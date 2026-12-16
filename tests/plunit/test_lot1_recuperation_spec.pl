@@ -1,17 +1,33 @@
-/*  TESTS DE SPÉCIFICATION du lot 1 de récupération constructive (chantier A) : la levée de deux gardes non fondées,
-    F1 (`parenthese_non_lue` d'un renvoi biblique sans verset) et L11s (`evenement_sans_participant` d'un libellé réduit à un
-    verbe seul), sans changer Q_s ni Q_n.
+/*  TESTS DE SPÉCIFICATION du lot 1 de récupération constructive (chantier A), VERSION APRÈS SCISSION (16/12) : le lot proposé à la fusion ne
+    contient que L11s (`evenement_sans_participant` d'un libellé réduit à un verbe seul), sans changer Q_s ni Q_n. F1 (`parenthese_non_lue`
+    d'un renvoi biblique sans verset, F1-a) est RETENU : il n'est pas appliqué.
+
+    CONVERSION DES CAS F1 (SPEC_LOT1_SCISSION_1612.md, sha256 0c931b607357b1d734b94e0bd2d13e14afae1740e41a8f9f69256fb006dcd06e ; aucun cas F1 n'est
+    supprimé, chacun est converti). Une ligne dont le seul obstacle était une parenthèse « (Livre N) » RESTE `partielle` avec
+    `parenthese_non_lue(C)`, comme avant le lot, et AUCUNE note `recuperee(f1_renvoi)` n'est émise. L'oracle F1-a (f1_a/1) est gardé : il ne dit plus
+    ce que le lot lève, il dit quelles marques F1-a AURAIT visées (la prémisse des cas convertis) ; une marque que F1-a ne vise pas (livre hors liste,
+    « 4 Samuel », nombre seul, forme composée) reste ce qu'elle était, et le test le dit aussi. Cas convertis :
+      f1_levee/3 (deviennent f1_reste/3), verifier_f1_levee -> verifier_f1_reste, levee_compiler3/levee_voisins -> reste_compiler3/reste_voisins,
+      reste_partielle_71C115_en, reste_partielle_71E315_voisins, levee_71E315_compiler3 (-> 71E315_compiler3_reste), reste_partielle_12A222_fr_voisins,
+      tm1_renvoi_sans_verset, tm8_possessif_non_lie, tm8_temoin_sans_possessif, tm7_un_seul_cote, tm7_les_deux_cotes, f1a_espaces_normalises,
+      attendu_renvoi/borne_f1 (leve -> reste_f1a), les deux générateurs de renvois (cible `leve` -> `reste_f1a`), f1_dans_l_ensemble_raison_levee
+      (-> raison_reste), tm8_dans_l_ensemble, l'oracle d'index synthétique (verifier_oracle_index), levable/3 et viol/4 de la comparaison avant/après (la
+      part F1 de `levable` est retirée : une ligne F1 doit être IDENTIQUE à celle d'avant, I2), note_f1_declaree (-> note_parenthese_pas_une_note).
+    Les attentes F1 d'origine restent sur la branche claude/a-lot1-recuperation (commit 4c9bce2) et seront rejouées quand F1 reviendra avec ses
+    détecteurs. Compte attendu après scission : compilee 11 168 -> 11 231 (+63), exactement les 63 lignes de LOT1_candidats_L11.tsv
+    (lot1_index_complet ; chemin du TSV : OEDIPAMAAS_LOT1_CANDIDATS_L11, par défaut sous /home/user/donnees/etudes/compilation_A_1412/triage_1512/).
 
     SPÉCIFICATION. SPEC_LOT1.md (architecte formel ; copie de travail : /home/user/scratch/test-engineer_lot1/SPEC_LOT1.md,
-    SHA-256 08dfacd8640891e99a1bf2b24b3a5fcd02d2fee744c62427a6b37f2d8c8a3ad7), citée par « § n », « F1-a », « B1 » à « B4 »,
+    SHA-256 08dfacd8640891e99a1bf2b24b3a5fcd02d2fee744c62427a6b37f2d8c8a3ad7), SPEC_LOT1_PRECISIONS_1612.md et SPEC_LOT1_SCISSION_1612.md,
+    citées par « § n », « F1-a », « B1 » à « B4 »,
     « C-1 », « C-2 », « I1 » à « I7 », « TM1 » à « TM8 ». Les attendus viennent de cette spécification et de rien d'autre : ni du
     code testé, ni de ses sorties. Le code n'a servi qu'à lire des interfaces (en-têtes de modules, formes des lectures
     libelles_lus:partie/7, des raisons et des notes).
 
     CE QUE LE FICHIER TIENT
       lot1_notes            (sans base) C-2 : recuperee(f1_renvoi) et recuperee(l11_verbe_seul) sont des notes déclarées ; une raison n'en est pas une.
-      lot1_spec_f1_reel     § 4, F1 : les lignes de l'index réel (base OEDIPAMAAS_BASE) dont la raison est levée / dont la ligne reste partielle,
-                            sur compiler/3 puis compiler_avec_voisins/3 (statut, raisons, notes).
+      lot1_spec_f1_reel     § 4, F1 (converti : F1 non appliqué) : les lignes de l'index réel (base OEDIPAMAAS_BASE) dont la parenthèse reste une raison, la ligne
+                            restant partielle, sans note, sur compiler/3 puis compiler_avec_voisins/3 (statut, raisons, notes).
       lot1_spec_l11s_reel   § 4, L11s : la garde levée, la garde qui reste (B1, B2), la garde qui reste par collision (B4).
       lot1_tm_synthetiques  TM1 à TM4, TM7, TM8 sur des lectures écrites à la main (partie/7 remplacée le temps du test), et deux générateurs à
                             graine (marques de renvoi ; formes verbales), l'oracle étant l'expression de F1-a et les conditions B1 à B3 écrites ici.
@@ -19,9 +35,10 @@
                             libelles_lus écrit ici) compilé par la VRAIE commande outils/requetes/compiler_tout.pl (--sans-registre) : c'est le
                             seul endroit qui décide « sur l'ensemble » (§ 1.2, B4), sans supposer quel prédicat l'implémente.
       lot1_avant_apres_reduit    (variable OEDIPAMAAS_INDEX_AVANT_LOT1) Q_s et Q_n des cas du § 4 égales à celles de l'index d'AVANT le lot.
-      lot1_index_complet    (variables OEDIPAMAAS_INDEX_AVANT_LOT1 et OEDIPAMAAS_INDEX_APRES_LOT1) I1 à I3, I6 sur toutes les lignes de deux index.
+      lot1_index_complet    (variables OEDIPAMAAS_INDEX_AVANT_LOT1 et OEDIPAMAAS_INDEX_APRES_LOT1) I1 à I3, I6 sur toutes les lignes de deux index ;
+                            compilee +63 exactement (les 63 lignes de LOT1_candidats_L11.tsv), aucune note f1_renvoi.
       lot1_generateurs      deux générateurs à graine (marques de renvoi ; formes verbales) et les bornes de F1-a.
-      lot1_tm1_marque_main_hors_f1a  une marque facultatif("… 22:1-3") écrite à la main n'est pas visée par F1-a : la ligne reste partielle (précisions du 16/12, A2).
+      lot1_tm1_marque_main_hors_f1a  une marque facultatif("… 22:1-3") écrite à la main : la ligne reste partielle (précisions du 16/12, A2 ; inchangé par la scission).
     Un groupe dont la condition est fausse est SAUTÉ AVEC UN AVERTISSEMENT sur la sortie d'erreur (jamais de saut silencieux).
 
     GRAINES. Les générateurs ont une graine fixée (20261216) ET une graine variable : OEDIPAMAAS_GRAINE (entier), sinon tirée de l'horloge ; elle est
@@ -235,9 +252,12 @@ recuperee_par(C, Note) :-
 % ================================================================================================================================
 
 :- begin_tests(lot1_notes).
-% positif : les deux notes sont déclarées dans analyse_corrigee:note/1 (une note ne change pas le statut)
-test(note_f1_declaree) :- assertion(analyse_corrigee:note(recuperee(f1_renvoi))).
+% positif : la note du lot est déclarée dans analyse_corrigee:note/1 (une note ne change pas le statut)
 test(note_l11_declaree) :- assertion(analyse_corrigee:note(recuperee(l11_verbe_seul))).
+% conversion de note_f1_declaree (F1 non appliqué) : la déclaration de recuperee(f1_renvoi) n'est ni exigée ni interdite ici (son ÉMISSION est interdite : spec_f1_reel,
+% index_complet) ; ce qui reste vrai de F1 : la parenthèse non lue est une raison propre, jamais une note, F1-a-conforme ou non
+test(note_parenthese_pas_une_note, [forall(member(C, ["Genesis 15", "Genèse 15", "1 Samuel 24", "Hesiod 3", "11 novembre"]))]) :-
+    assertion(\+ analyse_corrigee:note(parenthese_non_lue(C))).
 % négatif : une raison propre n'est pas une note (sinon la levée changerait ce que les outils de mesure comptent)
 test(les_gardes_levees_ne_sont_pas_des_notes) :-
     assertion(\+ analyse_corrigee:note(parenthese_non_lue("Genesis 15"))),
@@ -253,13 +273,14 @@ test(les_deux_notes_sont_distinctes_et_ont_un_argument) :-
 % § 4, F1 : les lignes de l'index réel
 % ================================================================================================================================
 
-% f1_levee(Notation, Langue, Contenu de la marque) : « la raison est levée » (le statut final est selon C-1)
-f1_levee('71C118', en, "Genesis 15").
-f1_levee('71C118', fr, "Genèse 15").
-f1_levee('12A221', fr, "Lévitique 13-14").
-f1_levee('71H23', en, "1 Samuel 24").
-f1_levee('71O91', fr, "Ézéchiel 1-3").
-f1_levee('71P54', fr, "Daniel 10-12").
+% f1_reste(Notation, Langue, Contenu de la marque) : les lignes que F1-a aurait levées (SPEC_LOT1.md § 4, cas « la raison est levée ») ; après scission, F1 n'étant pas
+% appliqué, la parenthèse reste une raison, la ligne reste partielle, sans note
+f1_reste('71C118', en, "Genesis 15").
+f1_reste('71C118', fr, "Genèse 15").
+f1_reste('12A221', fr, "Lévitique 13-14").
+f1_reste('71H23', en, "1 Samuel 24").
+f1_reste('71O91', fr, "Ézéchiel 1-3").
+f1_reste('71P54', fr, "Daniel 10-12").
 
 canal(compiler3, N, L, C) :- compiler3(N, L, C).
 canal(voisins, N, L, C) :- voisins(N, L, C).
@@ -267,48 +288,50 @@ canal(voisins, N, L, C) :- voisins(N, L, C).
 % la marque est bien dans la lecture de la base (la prémisse du cas, sans quoi le test serait vide)
 marque_reelle(N, L, C) :- libelles_lus:partie(N, L, _, _, _, Ms, _), memberchk(facultatif(C), Ms), !.
 
-% une raison levée : absente ; si aucune raison propre ne reste, compilee avec la note (une fois) ; sinon partielle sans note du lot
-verifier_f1_levee(Canal, N, L, Cont) :-
+% une parenthèse que F1-a aurait levée, F1 n'étant pas appliqué : la raison parenthese_non_lue(C) reste ; la ligne reste partielle ; aucune note du lot
+verifier_f1_reste(Canal, N, L, Cont) :-
     assertion(marque_reelle(N, L, Cont)),
-    assertion(f1_a(Cont)),                                     % la marque vérifie F1-a (oracle écrit ici d'après la spécification)
-    canal(Canal, N, L, C), c_raisons(C, Rs), c_statut(C, St), propres(Rs, Ps),
-    assertion(\+ a_parenthese(Rs, Cont)),
+    assertion(f1_a(Cont)),                                     % prémisse : la marque vérifie F1-a (oracle écrit ici) ; F1 non appliqué, elle n'est pas levée
+    canal(Canal, N, L, C), c_raisons(C, Rs),
+    assertion(a_parenthese(Rs, Cont)),
     assertion(coherente_apres_lot(C)),
-    (   Ps == [] -> assertion(St == compilee), assertion(recuperee_par(C, recuperee(f1_renvoi)))
-    ;   assertion(St == partielle), assertion(recuperees(Rs, []))
-    ),
+    assertion(c_statut(C, partielle)),
+    assertion(recuperees(Rs, [])),
+    assertion(\+ memberchk(recuperee(f1_renvoi), Rs)),
     assertion(\+ memberchk(recuperee(l11_verbe_seul), Rs)).
 
 :- begin_tests(lot1_spec_f1_reel, [condition(base_disponible), setup(charger_la_base)]).
 % positif (compiler/3) puis (compiler_avec_voisins/3)
-test(levee_compiler3, [forall(f1_levee(N, L, C))]) :- verifier_f1_levee(compiler3, N, L, C).
-test(levee_voisins, [forall(f1_levee(N, L, C))]) :- verifier_f1_levee(voisins, N, L, C).
+test(reste_compiler3, [forall(f1_reste(N, L, C))]) :- verifier_f1_reste(compiler3, N, L, C).
+test(reste_voisins, [forall(f1_reste(N, L, C))]) :- verifier_f1_reste(voisins, N, L, C).
 
-% 71C115 en : la garde non_lie reste (et la scène) ; la raison F1 est levée ; le livre ne devient pas un type
+% 71C115 en : la garde non_lie reste (et la scène) ; la parenthèse reste aussi (F1 non appliqué) ; le livre ne devient pas un type
 test(reste_partielle_71C115_en, [forall(member(Canal, [compiler3, voisins]))]) :-
     canal(Canal, '71C115', en, C), c_raisons(C, Rs),
-    assertion(\+ a_parenthese(Rs, "Genesis 13")),
+    assertion(a_parenthese(Rs, "Genesis 13")),
     assertion(c_statut(C, partielle)),
     assertion(( member(non_lie(_), Rs) )),
     assertion(recuperees(Rs, [])),
     c_suff(C, S), term_to_atom(S, A),
     assertion(\+ sub_atom(A, _, _, _, 'enesis')),
     assertion(\+ sub_atom(A, _, _, _, 'ENESIS')).
-% 71E315 en et fr : C9 monotone (compiler_avec_voisins/3) : la divergence retient les deux côtés ; la raison F1 est levée
-test(reste_partielle_71E315_voisins, [forall(member(L, [en, fr]))]) :-
+% 71E315 en et fr : C9 monotone (compiler_avec_voisins/3) : la divergence retient les deux côtés ; la parenthèse de chaque côté reste (F1 non appliqué)
+test(reste_partielle_71E315_voisins, [forall(member(L-Cont, [en-"Numbers 13-14", fr-"Nombres 13-14"]))]) :-
     voisins('71E315', L, C), c_raisons(C, Rs),
-    assertion(\+ a_parenthese(Rs, "Numbers 13-14")), assertion(\+ a_parenthese(Rs, "Nombres 13-14")),
+    assertion(a_parenthese(Rs, Cont)),
     assertion(c_statut(C, partielle)),
     assertion(memberchk(divergence_des_langues, Rs)),
     assertion(recuperees(Rs, [])).
-test(levee_71E315_compiler3, [forall(member(L, [en, fr]))]) :-
+test('71E315_compiler3_reste', [forall(member(L-Cont, [en-"Numbers 13-14", fr-"Nombres 13-14"]))]) :-
     compiler3('71E315', L, C), c_raisons(C, Rs),
-    assertion(\+ a_parenthese(Rs, "Numbers 13-14")), assertion(\+ a_parenthese(Rs, "Nombres 13-14")),
+    assertion(a_parenthese(Rs, Cont)),
+    assertion(c_statut(C, partielle)),
+    assertion(recuperees(Rs, [])),
     assertion(coherente_apres_lot(C)).
-% 12A222 fr : « Lévitique 15 », divergence
+% 12A222 fr : « Lévitique 15 », divergence ; la parenthèse reste
 test(reste_partielle_12A222_fr_voisins) :-
     voisins('12A222', fr, C), c_raisons(C, Rs),
-    assertion(\+ a_parenthese(Rs, "Lévitique 15")),
+    assertion(a_parenthese(Rs, "Lévitique 15")),
     assertion(c_statut(C, partielle)),
     assertion(memberchk(divergence_des_langues, Rs)),
     assertion(recuperees(Rs, [])).
@@ -464,15 +487,17 @@ test(tm1_base_compilee, [forall(( member(Canal, [compiler3, voisins]), member(L,
     base_abraham(Canal, L, C),
     assertion(c_statut(C, compilee)), c_raisons(C, Rs), assertion(propres(Rs, [])).
 
-% TM1 : la parenthèse « (Genesis 22) » (renvoi sans verset), lue comme le fait le lecteur des libellés (libelles_iconclass:pretraiter/3 : la
-% marque est facultatif("Genesis 22")), ne change ni statut, ni raisons propres, ni requêtes ; la note du lot y est, une fois
+% TM1 (converti, F1 non appliqué) : la parenthèse « (Genesis 22) » (renvoi sans verset), lue comme le fait le lecteur des libellés
+% (libelles_iconclass:pretraiter/3 : la marque est facultatif("Genesis 22")), rend la ligne partielle comme avant le lot : la seule raison propre est
+% parenthese_non_lue(C), les requêtes sont inchangées, aucune note
 test(tm1_renvoi_sans_verset, [forall(( member(Canal, [compiler3, voisins]), member(L, [en, fr]) ))]) :-
     base_abraham(Canal, L, C0),
+    ( L == en -> Cont = "Genesis 22" ; Cont = "Genèse 22" ),
     avec_parentheses(Canal, "Genesis 22", "Genèse 22", L, C),
-    assertion(c_statut(C, compilee)),
-    c_raisons(C0, R0), c_raisons(C, R), propres(R0, P0), propres(R, P), assertion(P == P0),
+    assertion(c_statut(C, partielle)),
+    c_raisons(C, R), propres(R, P), assertion(P == [parenthese_non_lue(Cont)]),
     c_requetes(C0, Q0), c_requetes(C, Q), assertion(Q == Q0),
-    assertion(recuperee_par(C, recuperee(f1_renvoi))).
+    assertion(recuperees(R, [])).
 % TM1 : « (Genesis 22:1-3) » est déjà un renvoi (le lecteur en fait la marque `renvoi`, hors définition) : AUCUN changement, pas même une note
 test(tm1_renvoi_avec_verset_inchange, [forall(( member(Canal, [compiler3, voisins]), member(L, [en, fr]) ))]) :-
     base_abraham(Canal, L, C0),
@@ -516,7 +541,10 @@ test(f1a_forme_composee_non_visee, [forall(member(Canal, [compiler3, voisins]))]
     avec_parentheses(Canal, "Judges 6-8, 12", "Juges 6-8, 12", en, C),
     assertion(c_statut(C, partielle)), c_raisons(C, R), assertion(a_parenthese(R, "Judges 6-8, 12")), assertion(recuperees(R, [])).
 
-% TM8 : le reste de la lecture porte un possessif non lié : la ligne reste partielle par C10, non par la parenthèse (C-1 : tous les détecteurs)
+% TM8 (converti) : le reste de la lecture porte un possessif non lié et la parenthèse « (Genesis 17) » : F1 non appliqué, la ligne reste partielle avec
+% parenthese_non_lue(C), comme avant le lot ; aucune note. La spécification d'après scission n'exige PAS que C10 s'ajoute à la parenthèse (elle ne le dit
+% pas : C10 est la raison de la ligne quand la parenthèse est levée, ce qui n'arrive plus) : la présence de possessif_non_lie(his) n'est ni exigée ni interdite ici ;
+% le détecteur C10 lui-même est couvert par tm8_premisse_possessif_sans_parenthese (sans parenthèse)
 test(tm8_possessif_non_lie, [forall(member(Canal, [compiler3, voisins]))]) :-
     notation_abraham(N),
     Ws = [ w(his, his, 'PRON', ['Case'='Gen', 'Gender'='Masc', 'Number'='Sing', 'Person'='3', 'Poss'='Yes', 'PronType'='Prs'], 2, 'nmod:poss'),
@@ -528,13 +556,15 @@ test(tm8_possessif_non_lie, [forall(member(Canal, [compiler3, voisins]))]) :-
     sous_lectures([PEn, sans(N, fr)], canal(Canal, N, en, C)),
     c_raisons(C, Rs),
     assertion(c_statut(C, partielle)),
-    assertion(memberchk(possessif_non_lie(his), Rs)),
-    assertion(\+ a_parenthese(Rs, "Genesis 17")),
+    assertion(a_parenthese(Rs, "Genesis 17")),
     assertion(recuperees(Rs, [])).
-% TM8 (témoin) : le même libellé sans possessif : la parenthèse levée suffit, la ligne est compilee
+% TM8 (témoin, converti) : le même libellé sans possessif : la parenthèse non levée suffit à retenir la ligne : partielle, parenthese_non_lue seule, aucune note
 test(tm8_temoin_sans_possessif, [forall(member(Canal, [compiler3, voisins]))]) :-
     avec_parentheses(Canal, "Genesis 17", "Genèse 17", en, C),
-    assertion(recuperee_par(C, recuperee(f1_renvoi))).
+    c_raisons(C, Rs), propres(Rs, Ps),
+    assertion(c_statut(C, partielle)),
+    assertion(Ps == [parenthese_non_lue("Genesis 17")]),
+    assertion(recuperees(Rs, [])).
 
 % TM8 (prémisse, vraie avant et après le lot) : sans la parenthèse, le même libellé est partiel par C10
 test(tm8_premisse_possessif_sans_parenthese, [forall(member(Canal, [compiler3, voisins]))]) :-
@@ -621,24 +651,23 @@ test(tm7_premisse_divergence_sans_parentheses, [forall(member(L, [en, fr]))]) :-
     parties_divergentes("Hesiod 3", "Hésiode 3", Ps),
     sous(Ps, voisins, N, L, C), c_raisons(C, Rs),
     assertion(memberchk(divergence_des_langues, Rs)), assertion(c_statut(C, partielle)).
-% F1 levée du côté anglais seul (le français garde un livre hors liste)
-test(tm7_un_seul_cote, [forall(member(L, [en, fr]))]) :-
+% (converti, F1 non appliqué) un côté F1-a-conforme (« Genesis 22 »), l'autre un livre hors liste : les deux côtés gardent leur parenthèse et la divergence
+test(tm7_un_seul_cote, [forall(member(L-Cont, [en-"Genesis 22", fr-"Hésiode 3"]))]) :-
     notation_abraham(N),
     parties_divergentes("Genesis 22", "Hésiode 3", Ps),
     sous(Ps, voisins, N, L, C), c_raisons(C, Rs),
     assertion(c_statut(C, partielle)),
     assertion(memberchk(divergence_des_langues, Rs)),
-    assertion(\+ a_parenthese(Rs, "Genesis 22")),
-    assertion(recuperees(Rs, [])),
-    (   L == fr -> assertion(a_parenthese(Rs, "Hésiode 3")) ; true ).
-% F1 levée des deux côtés : C9 retient les deux (la forme de 71E315)
-test(tm7_les_deux_cotes, [forall(member(L, [en, fr]))]) :-
+    assertion(a_parenthese(Rs, Cont)),
+    assertion(recuperees(Rs, [])).
+% (converti) les deux côtés F1-a-conformes : aucun n'est levé ; C9 retient les deux (la forme de 71E315)
+test(tm7_les_deux_cotes, [forall(member(L-Cont, [en-"Genesis 22", fr-"Genèse 22"]))]) :-
     notation_abraham(N),
     parties_divergentes("Genesis 22", "Genèse 22", Ps),
     sous(Ps, voisins, N, L, C), c_raisons(C, Rs),
     assertion(c_statut(C, partielle)),
     assertion(memberchk(divergence_des_langues, Rs)),
-    assertion(\+ a_parenthese(Rs, "Genesis 22")), assertion(\+ a_parenthese(Rs, "Genèse 22")),
+    assertion(a_parenthese(Rs, Cont)),
     assertion(recuperees(Rs, [])).
 
 
@@ -672,9 +701,10 @@ aleatoire_renvoi(Texte) :-
     random_member(Num, ['15', '13-14', '1-3', '6-8-12', '22:1-3', '15,3', '15.3', '15a', '15-', '', '6-8, 12', 'x']),
     atomic_list_concat([Pre, Livre, Point, Esp, Num], Texte0), atom_string(Texte0, Texte).
 
-% l'attendu d'une marque : unchanged (un renvoi déjà classé), leve (F1-a), reste (une raison parenthese_non_lue(C)) ou hors_champ (autre sorte de marque)
+% l'attendu d'une marque (F1 non appliqué) : inchange (un renvoi déjà classé, aucun effet), reste_f1a (marque que F1-a aurait levée : la raison parenthese_non_lue(C) reste
+% quand même), reste (marque que F1-a n'aurait pas levée : la raison reste) ou hors_champ (autre sorte de marque)
 attendu_renvoi([renvoi], inchange) :- !.
-attendu_renvoi([facultatif(C)], Att) :- !, ( f1_a(C) -> Att = leve ; Att = reste ).
+attendu_renvoi([facultatif(C)], Att) :- !, ( f1_a(C) -> Att = reste_f1a ; Att = reste ).
 attendu_renvoi(_, hors_champ).
 
 % un texte de parenthèse dont l'attendu est la cible (tirage par rejet : la cible est atteinte, jamais une série vide)
@@ -690,10 +720,9 @@ verifier_renvoi_aleatoire(Canal, Texte) :-
         c_raisons(C, Rs),
         (   Att == inchange -> assertion(C == C0)
         ;   Ms = [facultatif(Cont)],
-            (   Att == leve
-            ->  assertion(\+ a_parenthese(Rs, Cont)), assertion(recuperee_par(C, recuperee(f1_renvoi)))
-            ;   assertion(a_parenthese(Rs, Cont)), assertion(c_statut(C, partielle)), assertion(recuperees(Rs, []))
-            )
+            assertion(a_parenthese(Rs, Cont)), assertion(c_statut(C, partielle)), assertion(recuperees(Rs, [])),
+            assertion(\+ memberchk(recuperee(f1_renvoi), Rs)),
+            c_requetes(C0, Q0), c_requetes(C, Q), assertion(Q == Q0)
         )
     ).
 
@@ -704,9 +733,9 @@ test(renvois_aleatoires_graine_fixee, [forall(member(Canal, [compiler3, voisins]
 test(renvois_aleatoires_graine_variable, [forall(member(Canal, [compiler3, voisins]))]) :-
     graine_variable(S), format(user_error, "generateurs:renvois_aleatoires_graine_variable graine ~d~n", [S]),
     avec_graine(S, serie_de_renvois(Canal, 36)).
-% une série de N renvois, un tiers par cible (leve, reste, inchange) : le nombre de cas de chaque cible est connu, le test n'est jamais vide
+% une série de N renvois, un tiers par cible (reste_f1a, reste, inchange) : le nombre de cas de chaque cible est connu, le test n'est jamais vide
 serie_de_renvois(Canal, N) :-
-    forall(( between(1, N, I), K is I mod 3, nth0(K, [leve, reste, inchange], Cible) ),
+    forall(( between(1, N, I), K is I mod 3, nth0(K, [reste_f1a, reste, inchange], Cible) ),
            ( renvoi_de_cible(Cible, T), verifier_renvoi_aleatoire(Canal, T) )),
     Tiers is N // 3, assertion(Tiers >= 10).
 % cas limite (I3) : une parenthèse qui commence par un chiffre collé à une lettre (« 2Samuel 7 ») n'était déjà pas une raison : la ligne était compilee,
@@ -716,23 +745,26 @@ test(i3_marque_deja_ignoree_aucun_changement, [forall(( member(Canal, [compiler3
     base_abraham(Canal, en, C0), avec_marques_abraham(Canal, Ms, Ms, en, C0b),
     assertion(c_statut(C0b, compilee)),                         % prémisse : la lecture n'avait pas de raison avant le lot
     assertion(C0b == C0).
-% F1-a : « C, espaces normalisés » : une marque écrite à la main avec des espaces en trop (le lecteur des libellés les normalise déjà, ce test les lui retire)
+% (converti) F1-a : « C, espaces normalisés » : une marque écrite à la main avec des espaces en trop : l'oracle F1-a la dit visée, F1 n'étant pas appliqué la ligne reste
+% partielle avec parenthese_non_lue(C), sans note
 test(f1a_espaces_normalises, [forall(( member(Canal, [compiler3, voisins]), member(Cont, ["Genesis  15", " Genesis 15 ", "1  Samuel   24"]) ))]) :-
     assertion(f1_a(Cont)),
     avec_marques_abraham(Canal, [facultatif(Cont)], [facultatif(Cont)], en, C),
     c_raisons(C, Rs),
-    assertion(\+ a_parenthese(Rs, Cont)),
-    assertion(recuperee_par(C, recuperee(f1_renvoi))).
+    assertion(a_parenthese(Rs, Cont)),
+    assertion(c_statut(C, partielle)),
+    assertion(recuperees(Rs, [])).
 % un cas limite explicite pour chaque borne de F1-a, écrit à la main (pas de hasard)
 test(bornes_de_f1_a, [forall(borne_f1(Texte, Att))]) :-
     verifier_renvoi_attendu(Texte, Att).
-borne_f1("Genesis 15", leve).
-borne_f1("Genesis. 15", leve).
-borne_f1("Genesis 15-17-19", leve).
-borne_f1("1 Samuel 24", leve).
-borne_f1("3 Rois 1-2", leve).
-borne_f1("Ézéchiel 1-3", leve).
-borne_f1("Psalms 22", leve).
+% reste_f1a : la marque vérifie F1-a (oracle), mais F1 n'est pas appliqué : la ligne reste partielle avec la raison ; reste : F1-a ne la visait pas non plus
+borne_f1("Genesis 15", reste_f1a).
+borne_f1("Genesis. 15", reste_f1a).
+borne_f1("Genesis 15-17-19", reste_f1a).
+borne_f1("1 Samuel 24", reste_f1a).
+borne_f1("3 Rois 1-2", reste_f1a).
+borne_f1("Ézéchiel 1-3", reste_f1a).
+borne_f1("Psalms 22", reste_f1a).
 borne_f1("4 Samuel 3", reste).        % [1-3] : un 4 n'est pas un préfixe
 borne_f1("Genesis15", reste).          % l'espace est obligatoire
 borne_f1("Genesis 15a", reste).
@@ -1014,9 +1046,11 @@ verifier_oracle_index(S, Cs) :-
                assertion(sans_erreur_de_detecteur(C)),
                (   partie_du_scenario(S, N, L, Ms, Ph) -> true ; throw(ligne_hors_scenario(N, L)) ),
                recuperees(Rs, Nt),
-               % F1 : la note f1_renvoi est portée par une compilee qui a une marque F1-a
-               (   memberchk(recuperee(f1_renvoi), Nt)
-               ->  assertion(St == compilee), assertion(f1_mark_dans(Ms))
+               % F1 (converti, non appliqué) : la note f1_renvoi n'est sur aucune ligne ; une ligne à marque F1-a qui a une lecture (ni non_prise_en_charge, ni invalide)
+               % reste partielle avec la parenthèse comme raison, sans note
+               assertion(\+ memberchk(recuperee(f1_renvoi), Nt)),
+               (   f1_mark_dans(Ms), \+ memberchk(St, [non_prise_en_charge, invalide])
+               ->  assertion(St == partielle), once(( member(facultatif(Cf), Ms), f1_a(Cf) )), assertion(a_parenthese(Rs, Cf)), assertion(Nt == [])
                ;   true ),
                % L11s : la note l11_verbe_seul est portée par une compilee B1 + B2 + B3, sans collision
                (   memberchk(recuperee(l11_verbe_seul), Nt)
@@ -1025,8 +1059,7 @@ verifier_oracle_index(S, Cs) :-
                    assertion(Su = requete(N, evenement(v(_), _))),
                    Su = requete(_, F), assertion(\+ collision_b4(Cs, N, L, F))
                ;   true ),
-               % complétude : une compilee à marque F1-a n'a pas d'autre raison propre => note f1 ; une compilee B1-B3 sans collision => note l11
-               (   St == compilee, f1_mark_dans(Ms) -> assertion(memberchk(recuperee(f1_renvoi), Nt)) ; true ),
+               % complétude : une compilee B1-B3 sans collision => note l11
                (   Su = requete(N, evenement(v(_), Lm)), Ms == [], un_mot_verbe(Ph, M0), b2(L, M0), M0 = mot(_, _, Lm0, _, _, _, _, _, _), Lm0 == Lm
                ->  Su = requete(_, F0),
                    (   collision_b4(Cs, N, L, F0)
@@ -1109,15 +1142,18 @@ test(f1_dans_l_ensemble_independant_de_L11, [forall(( f1_ligne(N, L), member(S, 
     index_du_scenario(s1_collision, Cs1), ligne_de(Cs1, N, L, C1),
     index_du_scenario(S, Cs), ligne_de(Cs, N, L, C),
     assertion(C == C1).
-test(f1_dans_l_ensemble_raison_levee, [forall(member(N-L-Cont, ['71O91'-fr-"Ézéchiel 1-3", '12A221'-fr-"Lévitique 13-14", '71O91'-en-"Ezekiel 1-3", '12A221'-en-"Leviticus 13-14"]))]) :-
+% (converti, F1 non appliqué) la parenthèse que F1-a aurait levée reste une raison dans l'ensemble : partielle, parenthese_non_lue(C), aucune note
+test(f1_dans_l_ensemble_raison_reste, [forall(member(N-L-Cont, ['71O91'-fr-"Ézéchiel 1-3", '12A221'-fr-"Lévitique 13-14", '71O91'-en-"Ezekiel 1-3", '12A221'-en-"Leviticus 13-14"]))]) :-
     assertion(f1_a(Cont)),
     index_du_scenario(s1_collision, Cs), ligne_de(Cs, N, L, C), c_raisons(C, Rs),
-    assertion(\+ a_parenthese(Rs, Cont)).
-% C-1 dans l'ensemble (TM8) : un possessif non lié retient la ligne, la note n'y est pas
+    assertion(a_parenthese(Rs, Cont)),
+    assertion(c_statut(C, partielle)),
+    assertion(recuperees(Rs, [])).
+% (TM8 converti) dans l'ensemble : la ligne à possessif non lié et à parenthèse reste partielle avec parenthese_non_lue(C), sans note (voir tm8_possessif_non_lie : C10 non exigé)
 test(tm8_dans_l_ensemble) :-
     index_du_scenario(s1_collision, Cs), ligne_de(Cs, '12A222', en, C), c_raisons(C, Rs),
-    assertion(c_statut(C, partielle)), assertion(memberchk(possessif_non_lie(his), Rs)),
-    assertion(\+ a_parenthese(Rs, "Genesis 17")), assertion(recuperees(Rs, [])).
+    assertion(c_statut(C, partielle)),
+    assertion(a_parenthese(Rs, "Genesis 17")), assertion(recuperees(Rs, [])).
 
 % I6, I2, I7 : l'oracle écrit ici, ligne par ligne, sur chaque scénario
 test(oracle_de_l_index, [forall(( tous_scenarios(Ss), member(S, Ss) ))]) :-
@@ -1128,14 +1164,10 @@ test(oracle_de_l_index, [forall(( tous_scenarios(Ss), member(S, Ss) ))]) :-
 % La comparaison avant / après : une transition de ligne (I1 à I3, I6, I7), l'oracle écrit ici d'après § 3
 % ================================================================================================================================
 
-% les raisons que le lot peut lever sur une ligne de l'index d'avant : (a) F1 : parenthese_non_lue(C), C vérifiant F1-a ; (b) L11s : la garde du verbe
-% seul quand B1 à B4 valent (la lecture : libelles_lus de la base ; B3 : la suffisante ; B4 : les suffisantes de l'index d'AVANT)
+% la seule raison que le lot peut lever sur une ligne de l'index d'avant (après scission : F1 n'est pas appliqué, aucune parenthese_non_lue n'est levable) : la
+% garde L11s du verbe seul quand B1 à B4 valent (la lecture : libelles_lus de la base ; B3 : la suffisante ; B4 : les suffisantes de l'index d'AVANT)
 levable(Collisions, compilation(N, L, _, Su, _, _, Rs, _), Lv) :-
-    % F1-a : le contenu d'une marque facultatif(C) de la PARTIE 1 de (N, L) (§ 1.1) ; une parenthèse d'une autre partie n'est pas visée
-    findall(R, ( member(R, Rs), R = parenthese_non_lue(C), f1_a(C), libelles_lus:partie(N, L, 1, _, _, Ms1, _), memberchk(facultatif(C), Ms1) ), F10),
-    sort(F10, F1s),
-    (   l11_eligible(Collisions, N, L, Su), member(G, Rs), G = evenement_sans_participant(_) -> L11 = [G] ; L11 = [] ),
-    append(F1s, L11, Lv).
+    (   l11_eligible(Collisions, N, L, Su), member(G, Rs), G = evenement_sans_participant(_) -> Lv = [G] ; Lv = [] ).
 
 l11_eligible(Collisions, N, L, requete(N, F)) :-
     F = evenement(v(V), Lm), atom(V),
@@ -1165,6 +1197,11 @@ viol(_, A, P, v(i1, N-L)) :- A = compilation(N, L, _, _, _, _, _, _), c_requetes
 viol(_, _, P, v(i7, N-L)) :- P = compilation(N, L, _, _, _, _, _, _), \+ sans_erreur_de_detecteur(P).                             % I7
 viol(_, A, P, v(i3, N-L, StA)) :-                                                                                                  % I3
     A = compilation(N, L, _, _, _, StA, _, _), memberchk(StA, [non_prise_en_charge, invalide, compilee]), A \== P.
+viol(_, _, P, v(f1_note_emise, N-L)) :-                                                                                            % F1 non appliqué : aucune note f1_renvoi, nulle part
+    P = compilation(N, L, _, _, _, _, RsP, _), memberchk(recuperee(f1_renvoi), RsP).
+viol(_, A, P, v(f1_parenthese_levee, N-L, R)) :-                                                                                   % F1 non appliqué : une parenthese_non_lue d'avant reste
+    A = compilation(N, L, _, _, _, _, RsA, _), P = compilation(_, _, _, _, _, _, RsP, _),
+    member(R, RsA), R = parenthese_non_lue(_), \+ memberchk(R, RsP).
 viol(Col, A, P, V) :-
     A = compilation(N, L, _, _, _, partielle, RsA, _), P = compilation(_, _, _, _, _, StP, RsP, _),
     levable(Col, A, Lv),
@@ -1179,7 +1216,7 @@ viol(Col, A, P, V) :-
         ;   PP \== [], StP \== partielle, V = v(i2_statut, N-L, StP)
         ;   recuperees(RsP, Nt), PP \== [], Nt \== [], V = v(c2_note_sur_partielle, N-L, Nt)
         ;   recuperees(RsP, Nt), PP == [],
-            findall(Nom, ( member(R, Lv), ( R = parenthese_non_lue(_) -> Nom = recuperee(f1_renvoi) ; Nom = recuperee(l11_verbe_seul) ) ), Nms0), sort(Nms0, Nms),
+            Nms = [recuperee(l11_verbe_seul)],                                                                                      % la seule note du lot : celle de L11s
             msort(Nt, NtS), NtS \== Nms, V = v(c2_notes, N-L, attendu(Nms), obtenu(NtS))
         )
     ).
@@ -1200,9 +1237,13 @@ lire_fichier_index(S, Cles, Cs) :-
 :- begin_tests(lot1_avant_apres_reduit, [condition(avant_disponible), setup(charger_la_base)]).
 % tous les cas du § 4 : la ligne compilée en direct (compiler_avec_voisins/3) comparée à celle de l'index d'avant : I1 (Q_s, Q_n, type, famille), I2, I3
 cas_du_paragraphe_4(Cas) :-
-    findall(N-L, f1_levee(N, L, _), A), findall(N-L, l11_levee(N, L), B), findall(N-L, l11_reste_b1b2(N, L), C), findall(N-L, l11_reste_b4(N, L), D),
+    findall(N-L, f1_reste(N, L, _), A), findall(N-L, l11_levee(N, L), B), findall(N-L, l11_reste_b1b2(N, L), C), findall(N-L, l11_reste_b4(N, L), D),
     Extra = ['71C115'-en, '71E315'-en, '71E315'-fr, '12A222'-fr, '43A1453'-fr],
     append([A, B, C, D, Extra], Cas0), sort(Cas0, Cas), Cas \== [].
+
+% les cas F1 (convertis) : leur ligne doit être IDENTIQUE à celle d'avant (F1 non appliqué)
+cas_f1(N-L) :- f1_reste(N, L, _).
+cas_f1('71C115'-en). cas_f1('71E315'-en). cas_f1('71E315'-fr). cas_f1('12A222'-fr). cas_f1('43A1453'-fr).
 
 test(avant_apres_des_cas_du_paragraphe_4, [forall(( cas_du_paragraphe_4(Cas), member(N-L, Cas) ))]) :-
     index_avant(P), lire_index_fichier(P, [N-L], Avants),
@@ -1215,11 +1256,12 @@ test(avant_apres_des_cas_du_paragraphe_4, [forall(( cas_du_paragraphe_4(Cas), me
     c_raisons(Avant, RA), c_raisons(Apres, RP), propres(RA, PA), propres(RP, PP),
     (   l11_reste_b1b2(N, L) -> assertion(Apres == Avant)
     ;   l11_reste_b4(N, L) -> assertion(Apres == Avant)
-    ;   N-L == '43A1453'-fr -> assertion(Apres == Avant)
+    ;   cas_f1(N-L) -> assertion(Apres == Avant),                    % F1 non appliqué : la ligne est celle d'avant, parenthèse comprise, sans note
+        assertion(\+ memberchk(recuperee(f1_renvoi), RP))
     ;   true
     ),
-    % ce qui n'est pas une garde du lot ne disparaît jamais
-    forall(( member(R, PA), R \= parenthese_non_lue(_), R \= evenement_sans_participant(_) ), assertion(memberchk(R, PP))),
+    % ce qui n'est pas la garde du lot ne disparaît jamais (la parenthese_non_lue en fait partie : F1 n'est pas appliqué)
+    forall(( member(R, PA), R \= evenement_sans_participant(_) ), assertion(memberchk(R, PP))),
     % les raisons ajoutées sont celles des détecteurs
     forall(( member(R, PP), \+ memberchk(R, PA) ), assertion(raison_de_detecteur(R))),
     assertion(sans_erreur_de_detecteur(Apres)).
@@ -1239,11 +1281,40 @@ test(transitions_sur_tout_l_index) :-
     length(Viols, NV), format(user_error, "index_complet : ~d violations~n", [NV]),
     findall(Inv-F, ( member(V, Viols), V =.. [Inv, _, R|_], ( compound(R) -> functor(R, F, _) ; F = R ) ), IFs0), msort(IFs0, IFs), clumped(IFs, ParKind),
     format(user_error, "index_complet : violations par invariant et raison : ~q~n", [ParKind]),
-    findall(N-L, ( member(_-Vs, Rs), member(v(i2_raison_non_levee, N-L, R), Vs), R = parenthese_non_lue(_) ), F1L0), sort(F1L0, F1L), length(F1L, NF1),
     findall(N-L, ( member(_-Vs, Rs), member(v(i2_raison_non_levee, N-L, R), Vs), R = evenement_sans_participant(_) ), L11L0), sort(L11L0, L11L), length(L11L, NL11),
-    format(user_error, "index_complet : lignes à raison levable : F1 ~d, L11s ~d (spec § 5 : F1 151 + 148 = 299 lignes ; L11s 73 sans autre raison propre, après B4)~n", [NF1, NL11]),
+    format(user_error, "index_complet : lignes à garde L11s non levée malgré B1 à B4 : ~d (F1 : non appliqué, aucune ligne F1 n'est levable)~n", [NL11]),
     forall(( member(V, Viols), nth1(Ix, Viols, V), Ix =< 12 ), format(user_error, "  violation : ~q~n", [V])),
-    assertion(Viols == []).
+    assertion(Viols == []),
+    % la mesure attendue après scission (SPEC_LOT1_SCISSION_1612.md) : compilee 11 168 -> 11 231, soit +63 exactement
+    aggregate_all(count, ( member(compilation(_, _, _, _, _, compilee, _, _), As) ), NCA),
+    aggregate_all(count, ( member(compilation(_, _, _, _, _, compilee, _, _), Ps) ), NCP),
+    format(user_error, "index_complet : compilee ~d -> ~d (attendu 11168 -> 11231, +63)~n", [NCA, NCP]),
+    assertion(NCA == 11168), assertion(NCP == 11231), assertion(NCP - NCA =:= 63),
+    findall(N-L, ( nth1(Ix2, As, compilation(N, L, _, _, _, SA, _, _)), SA \== compilee, nth1(Ix2, Ps, compilation(_, _, _, _, _, compilee, _, _)) ), Dev0),
+    msort(Dev0, Dev), length(Dev, ND),
+    assertion(ND =:= 63),
+    % toute note émise par le lot est recuperee(l11_verbe_seul) : aucune f1_renvoi, aucune autre ; toute ligne devenue compilee la porte, une fois
+    forall(member(G-_, Rs), ( G = devenue_compilee(Nt) -> assertion(Nt == [recuperee(l11_verbe_seul)]) ; true )),
+    forall(member(compilation(_, _, _, _, _, _, RsP, _), Ps), assertion(\+ memberchk(recuperee(f1_renvoi), RsP))),
+    % exactement les 63 lignes de LOT1_candidats_L11.tsv (le chemin : OEDIPAMAAS_LOT1_CANDIDATS_L11)
+    candidats_l11(CandL11),
+    (   CandL11 == absent
+    ->  format(user_error, "test_lot1_recuperation_spec : ATTENTION : LOT1_candidats_L11.tsv introuvable (OEDIPAMAAS_LOT1_CANDIDATS_L11) : l'égalité des 63 lignes n'est PAS vérifiée (le compte +63 l'est)~n", [])
+    ;   length(CandL11, NCand), assertion(NCand =:= 63),
+        assertion(Dev == CandL11),
+        subtract(Dev, CandL11, Hors), subtract(CandL11, Dev, Manque),
+        format(user_error, "index_complet : lignes devenues compilee hors du TSV : ~q ; lignes du TSV non devenues compilee : ~q~n", [Hors, Manque])
+    ).
+% les 63 lignes (Notation-Langue) du fichier des candidats L11s, triées ; `absent` si le fichier n'existe pas
+candidats_l11(Cands) :-
+    (   getenv('OEDIPAMAAS_LOT1_CANDIDATS_L11', F), F \== '' -> true
+    ;   F = '/home/user/donnees/etudes/compilation_A_1412/triage_1512/LOT1_candidats_L11.tsv' ),
+    (   exists_file(F)
+    ->  read_file_to_string(F, Str, [encoding(utf8)]),
+        split_string(Str, "\n", "\r ", Ls0), exclude(==(""), Ls0, Ls),
+        findall(N-L, ( member(Ln, Ls), split_string(Ln, "\t", " ", [Ns, Lg|_]), atom_string(N, Ns), atom_string(L, Lg) ), C0),
+        msort(C0, Cands)
+    ;   Cands = absent ).
 genre_cle(inchangee, inchangee).
 genre_cle(change, change).
 genre_cle(devenue_compilee(N), devenue_compilee(N)).
