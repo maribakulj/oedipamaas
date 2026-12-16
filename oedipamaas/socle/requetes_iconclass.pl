@@ -29,6 +29,9 @@
     residuel_non_represente (C6), reference_textuelle (C7). C8 (collision_de_soeurs(N2)) et C9 (divergence_des_langues) portent sur
     plusieurs compilations : fidelite:corriger_voisinage/2 (outils/requetes/compiler_tout.pl), ou compiler_avec_voisins/3. Les
     raisons nouvelles ne s'ajoutent qu'à une compilation qui serait compilee : toute autre compilation est inchangée.
+    C14 (defaut_de_ressource(Id), docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 8) vient après C8 et C9, ligne par ligne, sur le
+    registre des défauts de la base (fidelite:corriger_defauts/2) : compiler_tout.pl l'applique sur l'ensemble, compiler_avec_voisins/3
+    sur les compilations qu'elle calcule, d'après le registre de la base (fidelite:charger_registre_de_la_base/1) ou son absence déclarée. compiler/3, seul, n'applique ni C8, ni C9, ni C14.
 
     Corrections après la revue ciblée (R1 à R5, C10 à C13 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6), qui ne font de même que
     retirer : R1 (titre cité en tête), R2 (mot à trait d'union), C12 (mots restrictifs à couvrir) précisent C2 ; R3 (ellipse), R4
@@ -231,7 +234,11 @@ compiler_avec_voisins(N, L, C) :-
     findall(M-Lg, ( member(M, Es), member(Lg, [en, fr]), libelles_lus:partie(M, Lg, 1, _, _, _, _) ), Ps0),
     sort([N-L|Ps0], Ps),
     findall(C0, ( member(M-Lg, Ps), compiler(M, Lg, C0) ), Cs0),
-    fidelite:corriger_voisinage(Cs0, Cs),
+    fidelite:corriger_voisinage(Cs0, Cs1),
+    % C14 (défaut de la ressource), APRÈS C8 et C9 : ne change que les lignes qui portent un défaut du registre. Le registre est celui de la
+    % base (fidelite:charger_registre_de_la_base/1, à appeler après charger_base) : chargé, ou son absence déclarée (sans_registre dans
+    % l'empreinte de l'index). Ni l'un ni l'autre : erreur explicite (corriger_defauts/2), jamais un repli silencieux.
+    (   fidelite:registre_absent_declare -> Cs = Cs1 ; fidelite:corriger_defauts(Cs1, Cs) ),
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 

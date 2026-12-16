@@ -70,6 +70,7 @@ charger_la_base :-
         oedipamaas:charger_base(Base),
         forall(member(F, [ressources, libelles_lus, definitions_index]), charger_fichier(Base, F)),
         use_module('../../oedipamaas/socle/requetes_iconclass'),
+        fidelite:charger_registre_de_la_base(Base),               % C14 : le registre de la base, ou son absence déclarée (compiler_avec_voisins/3)
         graine(G), format(user_error, "test_compilation_fidelite : graine ~d (OEDIPAMAAS_GRAINE)~n", [G]),
         assertz(base_chargee)
     ).
@@ -1591,6 +1592,7 @@ go :-
     oedipamaas:~w(~q),
     forall(member(F, [ressources, libelles_lus, definitions_index]), charger_f(~q, F)),
     use_module(socle(requetes_iconclass)),
+    fidelite:charger_registre_de_la_base(~q),
     S = ~w,
     essai(S, possessifs_94B231_en, fidelite:possessifs_non_lies('94B231', en, ~q, Ws1), Ws1),
     essai(S, possessifs_42B541_fr, fidelite:possessifs_non_lies('42B541', fr, ~q, Ws2), Ws2),
@@ -1604,7 +1606,7 @@ go :-
     essai(S, compiler_sans_libelle, ( requetes_iconclass:compiler('n_existe_pas', en, compilation(_, _, _, _, _, St2, Rs2, _)), Out2 = St2-Rs2 ), Out2),
     essai(S, voisins_11D3279_en, ( requetes_iconclass:compiler_avec_voisins('11D3279', en, compilation(_, _, _, _, _, St3, Rs3, _)), Out3 = St3-Rs3 ), Out3),
     essai(S, compiler_11D3279_en, ( requetes_iconclass:compiler('11D3279', en, compilation(_, _, _, _, _, St4, Rs4, _)), Out4 = St4-Rs4 ), Out4).
-~w", [Socle, Charge, Base, Base, Mode, Su1, Su2, Fin]).
+~w", [Socle, Charge, Base, Base, Base, Mode, Su1, Su2, Fin]).
 
 % les requêtes des cas synthétiques d'avant (le § 1 : la lecture des atomes ne change pas ; les termes sont ceux du code d'avant les corrections)
 requete_63(c10s_tiers, requete('42B', et([type(v(e_1_1),man),type(v(e_1_3),horse),type(v(e_1_6),hat),relation(v(e_1_1),near,v(e_1_3)),relation(v(e_1_3),with,v(e_1_6))]))).

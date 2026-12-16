@@ -12,7 +12,9 @@
                   requêtes : transmise telle quelle à satisfaire_lot/5, qui la contrôle ; passée, une requête rend
                   resultat(incomplet, [temps_depasse], incomplet), donc un code « incomplet » ; docs/NOYAU.md, § 4.5) ;
                   derivations(oui) (la passe des assertions dérivées par les règles
-                  hypothétiques de la normalisation, avec leur provenance : plus bas, lot 3)
+                  hypothétiques de la normalisation, avec leur provenance : plus bas, lot 3) ;
+                  preference(Nom) (la politique de préférence entre preuves admissibles, transmise telle quelle au noyau :
+                  satisfaction.pl, docs/POLITIQUE_PREFERENCE.md ; sans elle, historique)
         Resultats : [code(N, Statut, Detail, annexe(Complet, Necessaire))], triés.
           Statut, d'après la condition SUFFISANTE seule :
             etabli          la suffisante est établie, la compilation est « compilee », sa famille de constructions est
@@ -184,7 +186,8 @@ coder(L, Fs, Mode, Opts, Resultats) :-
     ( memberchk(normaliser(non), Opts) -> G = Fs ; normalisation:enrichir(L, Fs, G) ),
     candidates(K, L, G, Mode, Ns),
     ( memberchk(budget(B), Opts) -> Ob0 = [budget(B)] ; Ob0 = [] ),
-    ( memberchk(echeance(T), Opts) -> Ob = [echeance(T)|Ob0] ; Ob = Ob0 ),
+    ( memberchk(echeance(T), Opts) -> Ob1 = [echeance(T)|Ob0] ; Ob1 = Ob0 ),
+    ( memberchk(preference(Pref), Opts) -> Ob = [preference(Pref)|Ob1] ; Ob = Ob1 ),
     codes(K, L, G, Ns, Ob, R1),
     (   memberchk(derivations(oui), Opts) -> sous_derivations(K, L, G, Mode, Ob, R1, Resultats)
     ;   Resultats = R1

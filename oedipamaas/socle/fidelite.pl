@@ -13,6 +13,8 @@
       C8, C9  corriger_voisinage/2   (sur l'ensemble des compilations) collision de sœurs, divergence des deux langues
       C10     possessifs_non_lies/4  un déterminant possessif que la suffisante ne lie pas
       C11     groupe_lu_comme_union/4 un groupe (numéral, « together »…) lu comme l'union de ses membres
+      C14     corriger_defauts/2     (sur l'ensemble, après C8 et C9) une ligne (notation, langue) dont le libellé est un défaut établi
+                                     de la ressource (registre des défauts : defauts_ressource.pl de la base)
     et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
     de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
     se trouvent leurs données ; leurs énoncés sont donnés ci-dessous avec les autres.
@@ -104,12 +106,24 @@
           uniquement, un, une, deux) ne sont pas de classe fermée au sens de C2 : ils doivent être couverts (en français, « un » et
           « une » seulement si l'étiqueteur les range en NUM : l'article n'est pas visé).
 
+    C14 -- défaut de la ressource (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 8). Le registre des défauts de la ressource
+    Iconclass, tiré par outils/requetes/defauts_ressource.pl dans BASE/defauts_ressource.pl (module defauts_ressource), donne des
+    lignes (notation, langue) dont le LIBELLÉ est un défaut établi (erreur_confirmee, erreur_de_langue, erreur_de_traduction ; ni les
+    anomalies suspectées, ni les ambiguïtés, ni les divergences) : libellé d'une autre notation, libellé dans une autre langue, traduction
+    fautive. Une compilation qui serait compilee pour une telle ligne est lue sur un texte qui ne décrit pas la notation : elle devient
+    partielle, avec une raison defaut_de_ressource(Id) par entrée du registre. Les données de la ressource ne sont pas corrigées.
+    Point d'application : APRÈS corriger_voisinage/2, ligne par ligne (corriger_defauts/2), jamais dans compiler/3 ni avant C8 et C9 : une
+    ligne est changée si et seulement si elle porte un défaut ; aucune autre (ni la jumelle de l'autre langue, ni une sœur) ne change de
+    statut, puisque la décision ne dépend que de la ligne et du registre, et que C8 et C9 ont déjà décidé sur l'état d'avant C14.
+
     Les unités déjà partielles, non prises en charge ou invalides ne changent pas (ni statut ni raisons) : l'index avant et après
     ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées.
 */
 :- module(fidelite, [ union_non_resolue/4, contexte_coupe/3, marques_non_representees/3, reference_textuelle/2,
                       possessifs_non_lies/4, groupe_lu_comme_union/4, mot_restrictif/2,
-                      corriger_voisinage/2, canon_requete/2, signature_requete/2, divergence/2 ]).
+                      corriger_voisinage/2, corriger_defauts/2, registre_des_defauts_charge/0,
+                      charger_registre_de_la_base/1, charger_registre_fichier/1, registre_absent_declare/0,
+                      canon_requete/2, signature_requete/2, divergence/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -539,3 +553,142 @@ appliquer(AjA, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
     sort(Rajoutes, Rs1), findall(R, ( member(R, Rs1), \+ memberchk(R, Rs) ), Rs2), append(Rs, Rs2, Rs3),
     C = compilation(N, L, T, S, Ne, partielle, Rs3, Fa).
 appliquer(_, C, C).
+
+% --- C14 : défaut de la ressource -------------------------------------------------------------------------------------------
+
+:- dynamic registre_absent_declare/0.
+:- dynamic chargement_surveille/0, message_de_chargement/2.
+:- multifile user:message_hook/3.
+:- dynamic user:message_hook/3.
+
+% pendant la charge de BASE/defauts_ressource.pl, toute erreur ou tout avertissement est retenu (puis levé : charger_registre_fichier/1)
+user:message_hook(Term, Kind, _) :-
+    memberchk(Kind, [error, warning]), fidelite:chargement_surveille,
+    assertz(fidelite:message_de_chargement(Kind, Term)), fail.
+
+% charger_registre_fichier(+Fichier) : charge le registre de la base, et remplace tout état précédent (le registre déjà chargé, d'une autre
+% base ou de cette base avant modification, est déchargé ; registre_absent_declare/0 est effacé). Aucune erreur ni aucun avertissement de la
+% charge ne se tait : une exception error(registre_corrompu(Messages), _). Le nombre de clauses chargées doit égaler le bilan du fichier
+% (bilan_registre/1) : defaut_ressource/4, et defaut_ecarte/4.
+charger_registre_fichier(F) :-
+    effacer_etat_du_registre,
+    retractall(message_de_chargement(_, _)),
+    setup_call_cleanup(assertz(chargement_surveille),
+                       load_files(F, [silent(true), if(true)]),
+                       retractall(chargement_surveille)),
+    findall(K-T, retract(message_de_chargement(K, T)), Ms),
+    (   Ms == [] -> true
+    ;   throw(error(registre_corrompu(Ms), context(charger_registre_fichier/1, F))) ),
+    (   current_predicate(defauts_ressource:bilan_registre/1), defauts_ressource:bilan_registre(bilan(_, NR, _, EcM)),
+        current_predicate(defauts_ressource:defaut_ressource/4), current_predicate(defauts_ressource:defaut_ecarte/4)
+    ->  aggregate_all(count, defauts_ressource:defaut_ressource(_, _, _, _), CR),
+        aggregate_all(count, defauts_ressource:defaut_ecarte(_, _, _, _), CE),
+        findall(N, member(_-N, EcM), Ns), sum_list(Ns, NE),
+        (   CR =:= NR, CE =:= NE -> true
+        ;   throw(error(registre_corrompu(clauses(defaut_ressource(CR, attendu(NR)), defaut_ecarte(CE, attendu(NE)))),
+                        context(charger_registre_fichier/1, F))) )
+    ;   throw(error(registre_corrompu(predicats_manquants), context(charger_registre_fichier/1, F)))
+    ).
+
+effacer_etat_du_registre :-
+    retractall(registre_absent_declare),
+    (   module_property(defauts_ressource, file(Old)) -> unload_file(Old) ; true ).
+
+% charger_registre_de_la_base(+Base) : ce que fait toute commande qui compile avec voisins sur une base (compiler_avec_voisins/3) :
+%   - BASE/defauts_ressource.pl existe : il est chargé (le registre de la base) ;
+%   - sinon, BASE/requetes_index.code.empreinte déclare sans_registre dans ses paramètres : l'absence du registre est DÉCLARÉE
+%     (registre_absent_declare/0), C14 n'est pas appliquée ;
+%   - sinon : erreur explicite. Aucun repli : ce qui décide n'est pas ce qui se trouve chargé par hasard, mais la base.
+% L'état précédent (un registre d'une autre base, une absence déclarée) est remplacé dans tous les cas, y compris l'erreur.
+charger_registre_de_la_base(Base) :-
+    must_be(atom, Base),
+    directory_file_path(Base, 'defauts_ressource.pl', F),
+    directory_file_path(Base, 'requetes_index.code.empreinte', E),
+    effacer_etat_du_registre,
+    (   exists_file(F) -> charger_registre_fichier(F)
+    ;   exists_file(E), params_de_l_empreinte(E, Ps), memberchk(sans_registre, Ps) -> assertz(registre_absent_declare)
+    ;   throw(error(existence_error(file, F),
+                    context(charger_registre_de_la_base/1,
+                            'ni defauts_ressource.pl dans la base, ni sans_registre dans les paramètres de requetes_index.code.empreinte : produire le registre (outils/requetes/defauts_ressource.pl) ou compiler l\'index avec --sans-registre')))
+    ).
+
+params_de_l_empreinte(E, Ps) :-
+    setup_call_cleanup(open(E, read, S, [encoding(utf8)]), read_term(S, T, []), close(S)),
+    (   T = code_produit(_, _, _, _, _, _, Ps0), is_list(Ps0) -> Ps = Ps0
+    ;   throw(error(domain_error(code_produit, T), context(charger_registre_de_la_base/1, E))) ).
+
+% registre_des_defauts_charge : le fichier BASE/defauts_ressource.pl (outils/requetes/defauts_ressource.pl) est chargé
+registre_des_defauts_charge :-
+    current_predicate(defauts_ressource:defaut_ressource/4),
+    current_predicate(defauts_ressource:version_registre/2).
+
+% corriger_defauts(+Compilations0, -Compilations) : C14 sur la liste de compilation/8, en deux temps, tous deux sur l'état d'avant C14 :
+%   1. une compilation compilee dont la ligne (notation, langue) a un defaut_ressource devient partielle, raison defaut_de_ressource(Id)
+%      par entrée (triées, après les raisons d'avant) ;
+%   2. (S1, clés importées) une compilation compilee de type individu ou recit, NON désignée, dont la suffisante a un atome nom/2 avec une
+%      clé IMPORTÉE du libellé d'une ligne désignée de la même notation (l'autre langue), devient partielle, raison
+%      defaut_de_ressource_importe(Id). Voir « Clés importées » ci-dessous.
+% Requête, type et famille ne changent pas ; toute autre compilation est rendue telle quelle. Sans le registre : erreur explicite (aucun
+% repli) ; l'index « sans registre » se déclare par l'option sans_registre de compiler_tout.pl, qui n'appelle pas ce prédicat.
+%
+% Clés importées. definitions.pl (conditions/7, individu et récit) fait la liste des noms d'une notation avec, en plus des siens (nom de la
+% notation, premier segment de son libellé, variantes, mots clés de sa langue), ceux de l'AUTRE langue (autre_langue/3 : libellé de la
+% jumelle ; mots clés de l'autre langue). Le libellé défectueux d'une ligne désignée (95B(HELEN) fr : « Hypsipylé ») entre ainsi dans la
+% suffisante de sa jumelle (95B(HELEN) en : nom(v(p), ['HELEN','HYPSIPYLE'])), qui est établie par une description d'Hypsipyle. La
+% provenance est établie proprement : les clés PROPRES d'une ligne sont celles que conditions/7 tire de sa langue seule (cles_propres/3 :
+% la même lecture, sans autre_langue/3 ni les mots clés de l'autre langue) ; une clé de la suffisante de la ligne désignée qui figure dans
+% un atome nom de la jumelle et n'est pas propre à la jumelle est importée. La requête n'est pas modifiée, aucune clé n'est retirée.
+% Hors périmètre : les noms hérités d'un ancêtre (heritage/4), les mots clés seuls (kw) d'une ligne non désignée, tout type autre
+% qu'individu et récit (leur suffisante ne lit pas la langue jumelle).
+corriger_defauts(Cs0, Cs) :-
+    must_be(list, Cs0),
+    (   registre_des_defauts_charge -> true
+    ;   throw(error(existence_error(ressource, registre_des_defauts),
+                    context(corriger_defauts/2, 'defauts_ressource.pl de la base n''est pas chargé : le produire (outils/requetes/defauts_ressource.pl) ou déclarer l''absence de registre (sans_registre)')))
+    ),
+    findall((N-L)-Id, defauts_ressource:defaut_ressource(N, L, Id, _), Ds0),
+    keysort(Ds0, Ds1), group_pairs_by_key(Ds1, Groupes),
+    list_to_assoc(Groupes, Assoc),
+    % les clés nom de la suffisante de chaque ligne désignée, par (notation, langue)
+    findall((N-L)-K, ( member(compilation(N, L, _, requete(_, F), _, _, _, _), Cs0), get_assoc(N-L, Assoc, _), cles_nom(F, K) ), Ks0),
+    sort(Ks0, Ks1), group_pairs_by_key(Ks1, KsG), list_to_assoc(KsG, CleAssoc),
+    maplist(appliquer_defauts(Assoc, CleAssoc), Cs0, Cs).
+
+appliquer_defauts(Assoc, _, compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
+    get_assoc(N-L, Assoc, Ids0), !,
+    sort(Ids0, Ids), findall(defaut_de_ressource(Id), member(Id, Ids), Rn),
+    append(Rs, Rn, Rs1),
+    C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa).
+appliquer_defauts(Assoc, CleAssoc, compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
+    memberchk(T, [individu, recit]), S = requete(_, F),
+    \+ get_assoc(N-L, Assoc, _),
+    findall(Id, ( member(L2, [en, fr]), L2 \== L, get_assoc(N-L2, Assoc, Ids2), member(Id, Ids2),
+                  get_assoc(N-L2, CleAssoc, KsD), cle_importee(N, L, F, KsD) ), Ids0),
+    Ids0 \== [], !,
+    sort(Ids0, Ids), findall(defaut_de_ressource_importe(Id), member(Id, Ids), Rn),
+    append(Rs, Rn, Rs1),
+    C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa).
+appliquer_defauts(_, _, C, C).
+
+% les clés des atomes nom/2 d'une formule
+cles_nom(F, K) :- sub_term(nom(_, Ks), F), is_list(Ks), member(K, Ks).
+
+% une clé nom de la suffisante F de (N, L) qui est dans KsD (la suffisante de la ligne désignée jumelle) et n'est pas propre à (N, L)
+cle_importee(N, L, F, KsD) :-
+    once(cles_propres(N, L, Propres)),
+    cles_nom(F, K), memberchk(K, KsD), \+ memberchk(K, Propres), !.
+
+% cles_propres(+N, +L, -Ks) : les noms que definitions:conditions/7 (individu, récit) tire de la langue L seule : nom de la notation, noms du
+% premier segment du libellé, variantes, mots clés de la langue L. (Même lecture : le code de conditions/7 sans autre_langue/3.)
+cles_propres(N, L, Ks) :-
+    b_setval(definitions_langue, L),
+    libelles_lus:partie(N, L, 1, _, _, Ms, Ph),
+    definitions:mots(Ph, Ws), definitions:avant_deux_points(Ws, Ws0), definitions:premier_segment(Ws0, Ws1),
+    definitions:nom_de_la_notation(N, Kn),
+    definitions:noms(Ws1, Ks00), definitions:noms_de_la_personne(Kn, Ks00, Ks0),
+    findall(K, ( member(variante(V), Ms), definitions:variante_propre(L, V), raisonnement:normaliser_nom(V, K) ), Vs),
+    findall(K, ( iconclass:mot_cle(N, L, Mc), sub_atom(Mc, _, _, _, ' ('),
+                 sub_atom(Mc, 0, 1, _, Ini), char_type(Ini, upper(_)),
+                 raisonnement:tete_mot_cle(Mc, Nom), raisonnement:normaliser_nom(Nom, K),
+                 definitions:nom_de_la_personne(Mc, K, Kn) ), Kc),
+    append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks).

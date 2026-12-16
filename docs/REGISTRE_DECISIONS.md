@@ -1,0 +1,321 @@
+# Registre des décisions
+
+Registre textuel et versionné des décisions du projet (décision F-23 (c) de la propriétaire, 15/12). Il ne dépend
+d'aucun outil : on le lit et on le modifie comme tout document du dépôt, et git en garde l'historique.
+
+## Règles du registre
+
+- **Une entrée par décision**, avec : identifiant, date, question, options, décision, auteur, conditions et réserves,
+  suites, fichiers. Les options écartées restent écrites.
+- **Rien ne s'efface.** Une décision révisée garde son entrée ; une nouvelle entrée la remplace et chaque entrée renvoie
+  à l'autre (« remplacée par », « remplace »).
+- **Auteur.** `propriétaire` pour une décision de la propriétaire ; `orchestrateur` pour une décision prise dans le
+  cadre qu'elle a fixé (révisable par elle). Aucun agent ne prend une décision de la propriétaire : il la formule, avec
+  ses options, dans la section « Questions ouvertes ».
+- **Identifiants préfixés.** Plusieurs documents emploient les mêmes noms courts (« Q1 » désigne quatre questions,
+  « D1 » deux). Le registre les préfixe toujours par leur document ou leur arbitrage : `F-28.Q1`, `F-18.D1`,
+  `SEL.Q1` (`docs/ETUDE_SELECTION_CONTEXTUELLE.md`, § 7), `Q1-exh` (`docs/DECISION_Q1_EXHAUSTIVITE.md`), `PREF.Q1`
+  (`docs/POLITIQUE_PREFERENCE.md`, § 10 et 12), `O3.Q1` (étude O3).
+- **États d'une entrée.** `décidée` ; `en cours d'exécution` ; `exécutée` (avec la PR) ; `remplacée`. Les suites
+  renvoient aux PR et aux mesures.
+- **Antériorité.** Les décisions antérieures au 15/12 restent dans leurs documents (`DECISIONS.md` D1 à D20,
+  `docs/DECISIONS_PHASE1.md`, `docs/BILAN_NOYAU_0_4.md` § 4.A à D-9). Le registre ne les recopie pas ; il commence
+  avec les arbitrages F-0 à F-30 du bilan numéroté.
+
+Les options et leurs conséquences détaillées sont dans `docs/BILAN_NOYAU_0_4.md`, § 4.F ; ce registre en donne le
+résumé et la décision. Décisions de la propriétaire du 15/12 : message du 15/12 sur le bilan #43 (sections I à IX),
+reproduites ci-dessous sans reformulation de leur portée. Les précisions ajoutées par l'orchestrateur sont
+marquées « *(glose de l'orchestrateur)* ».
+
+---
+
+## I. Noyau et individus
+
+### F-0. Décisions autonomes de l'orchestrateur depuis le 14/12
+- **Date :** 15/12. **Auteur :** propriétaire (ratification). **État :** décidée.
+- **Question :** ratifier les décisions prises par l'orchestrateur (B5 (b'), précondition INV-X1, § 6.2 et 6.3 du
+  chantier A, règle d'attribution du chantier B, PREF.Q1 à PREF.Q8).
+- **Décision :** ratifiées, **sous réserve de conserver explicitement leurs limites**, notamment celle de B5 : la règle
+  est par couple ; la lecture exacte (un chemin qui évite des couples interdits) est NP-complète ; la limite du nœud
+  intermédiaire reste déclarée (`docs/NOYAU_0_4.md`, § 6) ; B5 ne fait que retirer des preuves.
+- **Fichiers :** `docs/NOYAU_0_4.md` § 6 ; `docs/POLITIQUE_PREFERENCE.md` § 12.
+
+### F-1. Clôture d'une désignation par postulat ; source de la clôture en production (P-1)
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** clôture par postulat (a) fait certain affiché dans `postulats`, (b) vaut absence, (c) `complet`
+  seulement ; source (a) aucune, (b) relecteur humain nommé clé par clé, (c) règle par ressource qualifiée, (d) postulat
+  du K nommé.
+- **Décision :** postulat **(a)**, avec B1 et l'affichage systématique des postulats nécessaires. Source : **(a)
+  maintenant, puis (b)** sur les clés prioritaires. **Pas de clôture générale conventionnelle**. *(Glose de l'orchestrateur : (d) est donc écartée ; (c) n'est ni
+  retenue ni écartée.)*
+- **Réserves :** une clôture postulée n'est pas une attestation empirique ; elle ne suffit jamais, à elle seule, à
+  qualifier une donnée d'entraînement comme fiable.
+- **Suites :** dresser la liste des clés prioritaires (les plus fréquentes des bancs) et le protocole de relecture (b).
+
+### F-2. Alias non certain contre `distincts` certain (option (c) de B5)
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a)** : le conflit reste dans K, neutralisé par le noyau pour INC-5. **Mesurer la fréquence des
+  conflits dans le K Iconclass avant toute modification des invariants de K** ((b) invariant de construction, (c) alias
+  « contesté » : non retenues pour l'instant).
+
+### F-3. INC-6 sous B5
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a)** maintenir. **Revenir sur INC-6 si les mesures démontrent une perte significative de preuves
+  pertinentes** ((b), changement non monotone, demanderait revue de sûreté, oracle et différentiel).
+
+## II. Compilation Iconclass (chantier A)
+
+### F-4. D-R0 : règles de récupération (qui ajoutent des conclusions)
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a)**, règle par règle, sous les cinq conditions : preuve Q ⊑ Φ (ou de sa sorte) écrite et revue ;
+  tests écrits avant ; contrôles mécaniques passés ; mesure sur la partition de développement ; statut au plus
+  `etablissable` jusqu'au banc indépendant. **Aucune autorisation de la propriétaire n'est requise pour une règle
+  conforme à ce cadre** ((b) et (c) écartées).
+
+### F-5. A7 : la requête nécessaire Q_n
+- **Date :** 15/12 (premier message). **Auteur :** propriétaire. **État :** (b) exécutée (PR #41) ; (a) en cours
+  (branche `claude/a-f5a-necessaire`), fusion soumise à la mesure de F-27.
+- **Décision :** **(b), puis (a)**, maintenue le 15/12.
+
+### F-6. A3 et (d3) : libellés ambigus, indice « l'autre langue énumère aussi »
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **A3 (a)** (la rencontre), dans le périmètre restreint proposé {énumération, alternative,
+  coprésence, paire}, et **(d3) (c)** (l'indice remplacé par la rencontre).
+- **Réserves :** la rencontre ne doit pas devenir une solution générale aux coordinations ambiguës ; **la
+  compatibilité avec toutes les lectures admissibles doit être établie**. *(Glose de l'orchestrateur : pour chaque usage.)*
+
+### F-7. A1 : formes positives des fonctions reconnues
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(b), puis (a)**. Exploiter d'abord le langage existant ; **toute extension importante doit être
+  motivée par des limites d'expressivité démontrées**.
+
+### F-8. A2, A4, A5, A6
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **A2 (a)** (note `recuperee(R)`, famille indexée par règle), **A4 (a)** (désignation par le nom après
+  qualification sur S13 et S19), **A5 (b)** (clôture par les descendants au codage, héritage typé), **A6 (a)** (autres
+  sources de la lecture admises, avec citation).
+- **Réserves :** qualification **par construction et par règle** ; **héritage typé** ; **provenance explicite** des
+  informations utilisées.
+
+### F-9. R-ctx : « X ~ Y », « contexte : termes »
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée (mesure d'abord).
+- **Décision :** **mesurer la strate S23 avant toute décision.** La coprésence ne suffit pas à démontrer une relation
+  contextuelle. La ligne reste `partielle` en attendant ((a) et (b) restent ouvertes).
+
+### F-10. Défauts et sujets : E2b, « (in general) », E2a
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **E2b (c)** (`partielle`) jusqu'à V7, **puis nouvel arbitrage avant l'introduction d'INC-7** (la
+  bascule vers (a) n'est pas acquise) ; **E2a (b)** jusqu'après V3 ; **« (in general) » : attendre les résultats de la
+  strate S15**.
+
+### F-11. Le § 6.2 : maintenir, restreindre ou adjuger
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée ; (c) à réaliser en priorité.
+- **Décision :** **maintenir (a)**, **réaliser (c)** (banc stratifié à deux juges), **puis envisager (b)** si la
+  restriction est effectivement qualifiée. *(Glose de l'orchestrateur, d'après la recommandation et non la décision :
+  « qualifiée » s'entend d'une restriction qui garde les infidèles hors de `compilee`.)*
+- **Motif noté par la propriétaire :** 33 lignes fidèles sur 40 [0,68 ; 0,91] indiquent que le contrôle actuel peut
+  être excessivement conservateur. **Étude à mener rapidement.**
+
+### F-12. « Sûr d'abord » contre FONDEMENTS § 3.2
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée ; exécution : révision de `docs/FONDEMENTS.md` § 3.2.
+- **Décision :** **(a)** : réviser FONDEMENTS § 3.2 sans attendre (union seulement pour les énumérations reconnues, A3 ;
+  ailleurs `partielle` ; pas de règle générale de conjonction ; renvoi à Q1-bis).
+
+### F-13. A8 : gel des familles
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** A8 ratifié ; **gel des familles jusqu'à leur qualification** (aucune justification de famille ni
+  attestation d'exhaustivité avant).
+
+### F-24. Tailles du banc indépendant de compilation ; passage au scellé
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée ; scellé non tiré.
+- **Décision :** **(a) en deux phases (c)** : 60 `compilee` et 20 non `compilee` par strate × langue, phase 1 (S3, S7,
+  S8, S9, S10, S12, S13, S14, S16, S17) puis phase 2.
+- **Réserves :**
+  - distinguer **la qualification initiale d'une construction** et **la qualification des familles destinées à produire
+    automatiquement des données d'entraînement** ;
+  - les familles prioritaires pour cette production reçoivent une **qualification statistique renforcée, pouvant
+    atteindre 300 cas ou davantage** selon les objectifs de précision ;
+  - tenir compte des dépendances entre notations apparentées (groupes de fratrie), des tailles effectives des
+    échantillons, des intervalles de confiance et des limites de l'annotation par agents ;
+  - **ne pas tirer ni ouvrir le jeu scellé avant la fixation définitive du protocole.**
+- **Suites :** protocole de qualification renforcée à écrire (taille effective sous dépendance, objectifs de
+  précision par famille) avant tout tirage.
+
+### F-25. Φ et les conditions des ancêtres
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(c)** : deux mesures distinctes, **fidélité au libellé local** et **fidélité à la notation
+  contextualisée dans sa hiérarchie**.
+- **Réserves :**
+  - pour la qualification finale destinée à la production, la fidélité au seul libellé local **ne suffit pas** lorsqu'une
+    contrainte pertinente héritée est absente ;
+  - distinguer les véritables relations de **subsomption sémantique** des relations hiérarchiques **documentaires,
+    thématiques et narratives** ; **ne pas transformer automatiquement toute hiérarchie Iconclass en héritage logique.**
+
+### F-28. Renforcer la suffisante (F-28.Q1, F-28.Q2, F-28.Q4)
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution (fil dédié ; spécification
+  `docs/RENFORCEMENT_SUFFISANTE.md` à venir).
+- **Décision :**
+  - **F-28.Q1 (a)** : une suffisante renforcée peut être `compilee` si son implication vers **toutes** les lectures
+    admissibles du libellé est établie, documentée et revue. La note `renforcee(Regle)` reste explicite ; **pas de
+    nouveau statut logique** pour l'instant. Les mesures distinguent toujours **compilations équivalentes** et
+    **compilations suffisantes renforcées**. Une compilation renforcée reste **au plus `etablissable`** jusqu'à
+    qualification indépendante.
+  - **F-28.Q2 (a)** maintenant ; (c) étudiable après Q1, seulement si le caractère autonome du libellé et la validité de
+    l'implication sont démontrés. **La présence héritée d'un personnage ne vaut jamais automatiquement participation.**
+  - **F-28.Q4 (b)** après Q1, sous les mêmes garanties. **Ne pas fusionner fréquence, possibilité et caractère
+    facultatif dans une catégorie unique** ((c) écartée).
+
+### F-29. Instancier un gabarit à nom par un nom hors index
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a)**. **Aucune notation hors index dans les sorties qualifiées.** Une instanciation exploratoire de
+  gabarits pourra être étudiée séparément, sans être confondue avec une notation Iconclass effectivement publiée.
+
+### F-30. Guide d'adjudication v2.2
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a) et (c)** (v2.2 pour les campagnes futures ; second arbitre pour toute réouverture d'un accord) ;
+  **(b) pour les seuls cas qui ont une incidence sur la référence de développement**, en conservant les versions
+  précédentes.
+
+## III. Lexicalisation française (chantier B)
+
+### F-14. Ambiguïté de `pivot_polysemique`
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(c)** : garder les deux lectures (large 38,8 %, stricte 25,5 %) ; **écrire la règle d'attribution v2
+  avant toute nouvelle campagne.**
+
+### F-15. Les 26 couples incohérents
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a)** : hors classe, avec leurs bornes (47,0 % à 51,1 %). Un contrôle indépendant ciblé est
+  possible, **sans modifier rétrospectivement les résultats initiaux**.
+
+### F-16. K français : O1 à O7
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée ; études O3 et licences rendues le 15/12.
+- **Décision :**
+  - **O1** (classes de preuve et provenance dans K) et **O2** (pivots monosémiques) validées **comme variante
+    expérimentale** ;
+  - **O3 devient un objectif prioritaire du chantier B** : étude bibliographique, spécification et prototypes
+    d'alignement au niveau du sens (sens sources DBnary → synsets) ;
+  - O1, O2 et O3 sont préparées **en parallèle** et comparées sur : précision des couples lexicaux, couverture lexicale,
+    précision du codage libre, omissions ;
+  - **O1 améliore la provenance et le classement, il ne corrige pas les alignements faux** : ne pas confondre les deux
+    objectifs ;
+  - les couples dont l'alignement est **démontré faux** doivent être distingués des couples **simplement incertains** ;
+    ne pas conserver indéfiniment une erreur connue sous prétexte qu'elle est hypothétique ;
+  - **O5 et O6** : étude de licences et de pertinence avant intégration ;
+  - **O7** : diagnostic séparé pour les verbes et les adjectifs, sans extrapoler les résultats nominaux.
+- **Fichiers :** études du 15/12 : `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md`,
+  `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md`.
+  Archive : branche `donnees/banc-graphes`, dossier `etudes_1512/`.
+
+### F-17. Indications de sens de DBnary
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **diagnostiques** tant que leur fiabilité n'est pas qualifiée ; elles peuvent être étudiées comme
+  **signal expérimental dans O3**. *(Glose de l'orchestrateur : toujours rapportées en ablation.)*
+
+## IV. Désambiguïsation et pertinence iconographique (chantier C)
+
+### F-18. D1 à D7 (critère E3)
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **F-18.D1 (b)**, en conservant les sous-critères séparés ; **F-18.D2 (a) puis (b)** ; **F-18.D3 (b)** ;
+  **F-18.D4 (b)** ; **F-18.D5** : C1 à C7 ratifiés ; **F-18.D6 (b)**, 15 % de contre-annotation humaine ; **F-18.D7** :
+  étude des licences (rendue le 15/12, voir F-16).
+- **Maintenu :** **I8** : E3 n'est jamais une exclusion logique ni une condition de vérité.
+- **Réserve :** distinguer la **pertinence iconographique générale d'un sens**, sa **pertinence dans un texte donné** et
+  la **pertinence de la notation Iconclass proposée**.
+
+## V. Préférence entre preuves
+
+### F-19. Le coût qui ne doit pas changer
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a)** provisoirement. **Documenter que la minimisation actuelle est locale et non globale**, ainsi
+  que les variations du nombre total d'hypothèses observées dans M3. **Pas de second parcours coûteux** sans
+  démonstration de son intérêt scientifique ou opérationnel.
+
+### F-20. La politique de rang comme défaut
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(b)** : `historique` reste la politique par défaut ; `rang_traduction_cumule` reste une politique
+  **expérimentale documentée**. Motif : gains de justesse des sens témoins trop modestes (+1 à +3 pt), surcoût français
+  (10 à 12 %), aucun gain démontré sur la précision des codes.
+
+### F-26. Garantie G1 et critère A
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** G1 implémentée, revue (accepter avec corrections, faites) ;
+  PR de la branche `claude/project-thread-fg1g4c`. Mesure de l'incomplétude sur bancs réels : à faire.
+- **Décision :** **(b), garantie structurelle G1** : la politique de préférence ne peut pas modifier l'ordre des
+  candidats des atomes `nom` ; la restriction est **inscrite dans le contrat de l'interface**, pas seulement garantie
+  par G3 et des tests. **Revue ciblée** de la modification. **Critère A et parcours en deux phases : ne pas les
+  implémenter** ; mesurer d'abord la fréquence de l'incomplétude sur les bancs réels avec K Iconclass et ses
+  conséquences sur la couverture.
+
+## VI. Méthode scientifique
+
+### F-21. Justesse des annotations
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée ; préparation à faire.
+- **Décision :** **(b)** : contre-annotation humaine **stratifiée de 10 à 15 % par campagne**, incluant des éléments sur
+  lesquels les agents étaient d'accord. Préparer les feuilles, les consignes, le protocole et une estimation de la
+  charge humaine. **Ne pas présenter cette validation comme réalisée tant qu'elle ne l'est pas.**
+
+### F-22. Protocole d'adjudication
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(b)** : l'adjudicateur juge d'abord seul (aveugle total), puis voit les avis ; **les deux lectures de
+  l'arbitre sont conservées**.
+
+### F-23. Registre des décisions
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** exécutée (ce document).
+- **Décision :** **(c)** : registre textuel versionné dans le dépôt. Pas de nouvelle dépendance à beads pour le moment.
+
+## VII. Nouveaux arbitrages
+
+### F-27. Q_n et la complétude du document ; `necessaire: null`
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution (fil dédié).
+- **Décision :** **option (2)** : découpler la condition nécessaire Q_n de la complétude décisionnelle du document.
+  Distinguer **la complétude des calculs susceptibles de modifier une conclusion**, **la complétude des calculs
+  diagnostiques** et **l'exploitabilité effective des codes**. L'interruption d'un calcul diagnostique ne rend pas
+  inexploitable une conclusion indépendante, mais reste visible. Le format de sortie distingue **une condition
+  nécessaire absente** et **un calcul de condition nécessaire interrompu**. L'évolution du protocole est versionnée et
+  documentée.
+- **Condition :** avant la fusion de F-5 (a), mesurer les effets du découplage sur la complétude, l'exploitabilité, les
+  statuts, les preuves et les interruptions ; vérifier que tout code nouvellement exploitable l'est pour une raison
+  conforme au nouveau contrat, et non par la suppression d'une garantie.
+
+## VIII. Priorités de développement (15/12)
+- **Auteur :** propriétaire.
+- Trois objectifs mesurables : (1) **la récupération constructive de compilations sémantiquement fidèles** ; (2) **la
+  correction structurelle des alignements lexicaux français** ; (3) **l'amélioration de la sélection contextuelle des
+  sens et de la pertinence effective des codes**.
+- **Le noyau ne doit plus être étendu systématiquement lorsque les erreurs proviennent de la compilation ou de K.**
+- Préparer **une nouvelle campagne comparable à la baseline du 14/12** sur la précision du codage libre, après la
+  reconstruction des index et l'intégration des premières récupérations constructives. Distinguer les gains obtenus
+  **par abstention**, **par correction des connaissances**, **par amélioration de la compilation** et **par sélection des
+  preuves**.
+- Objectif de la V1 : démontrer des propriétés formelles **et** produire des annotations Iconclass empiriquement
+  fiables et utilisables pour l'entraînement d'un modèle.
+
+## IX. Bilan et intégration (15/12)
+- **Auteur :** propriétaire.
+- Le bilan #43 (`docs/BILAN_NOYAU_0_4.md`) est le **document historique de référence**. Les décisions y sont intégrées
+  (§ D-10) sans effacer les résultats antérieurs ni les options écartées. Fusion de la PR #43 autorisée après
+  vérification de la cohérence documentaire.
+- Les travaux conformes aux décisions validées se poursuivent en autonomie. Les nouveaux arbitrages réellement
+  structurants sont regroupés ; les chantiers indépendants ne sont pas suspendus dans l'attente des réponses.
+
+---
+
+## Questions ouvertes (non tranchées)
+
+Ces questions ont été formulées par des études ; **la propriétaire ne les a pas tranchées**. Le rattachement à une
+décision existante est indiqué quand il y en a un ; il ne vaut pas décision.
+
+| identifiant | question | source | rattachement |
+|---|---|---|---|
+| SEL.Q1 | qui annote le jeu indépendant de sélection des sens | `docs/ETUDE_SELECTION_CONTEXTUELLE.md` § 7 | encadrée par F-21 (b) et F-18.D6 (b) : au moins 10 à 15 % humains ; le dispositif reste à choisir |
+| SEL.Q2 | borne neuronale d'évaluation (modèles non commerciaux) | idem | touche F-18.D7, F-16 (O5/O6) ; ouverte |
+| SEL.Q3 | restriction des sens admissibles | idem | encadrée par I8 (F-18) : jamais d'exclusion logique ; (b) et (c) restent ouvertes |
+| SEL.Q4 | textes du jeu ; détenteur de la liste d'exclusion | idem | ouverte |
+| SEL.Q5 | granularité de la métrique principale | idem | ouverte |
+| SEL.Q6 | licences des tables dérivées (partage à l'identique) | idem | rejoint l'étude de licences du 15/12 (LIC.Q*) ; ouverte |
+| SEL.Q7 | usage des corpus RKD, Wikidata, Joconde | idem | ouverte |
+| SEL.Q8 | vocabulaire RG1 à RG4 | idem | ouverte |
+| SEL.Q9 | sens du « classement historique » | idem | réglée de fait par la politique `historique` (F-0, F-20) ; à confirmer |
+| SEL.Q10 | ordre et budget de X7.0 et X7.1 | idem | ouverte ; priorité VIII (3) |
+| O3.Q1 à O3.Q10 | « faux démontré » pour une règle automatique, statut K des classes, etc. | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` § 6 | à regrouper avec les prochains arbitrages structurants |
+| LIC.Q1 à LIC.Q9 | contacts auteurs DBnary et WoNeF, couche SA dans K, preuves dans le jeu d'entraînement, etc. | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` | à regrouper avec les prochains arbitrages structurants |
