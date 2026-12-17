@@ -9,7 +9,7 @@
             Cas = gcas(Id, Famille, Marques, LT, LQ, Graphe, Requete, Meta)
             Marques : le K de la couche I (marques de ksa_k.pl) ; Graphe et Requete : le format de ksa_cas.pl ; Meta : [variante(V)].
         ksa_effectif(?Famille, ?N)         1000 cas par graine pour F1 à F9, 300 pour F10 (§ 3.1)
-        ksa_graines(-Graines)              les trois graines de KSA-1
+        ksa_graines(-Graines)              les trois graines de KSA-2
 
     Les bornes du fragment d'O2 (§ 3.1) : au plus 6 identifiants d'individus, 3 entités, 4 clés, 2 langues, 3 atomes de requête
     (contrôlées par ksa_struct:ksa_bornes/6). Tout K généré hors de F10 est VALIDE dans les deux modes (INV-K1, INV-K5, INV-X1) ;

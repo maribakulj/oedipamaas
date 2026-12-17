@@ -1,10 +1,13 @@
 :- encoding(utf8).
-/*  KSA-1 : les cas ciblés de la campagne A (couche I) et les attendus de la couche C.
+/*  KSA-2 : les cas ciblés de la campagne A (couche I) et les attendus de la couche C.
     Spécification : /home/user/donnees/etudes/campagne_a_1712/SPEC_CAMPAGNE_A.md (§ 2.5, § 3.1, § 3.2), lot A1.
     Données seulement : les attendus sont écrits d'après le contrat (docs/NOYAU_0_4.md, docs/POLITIQUE_PREFERENCE.md,
     la spécification de la campagne), à la main, AVANT toute exécution du noyau, de la référence ou de l'oracle.
     Un attendu ne change jamais d'après une sortie du noyau : tout désaccord est escaladé ; une correction justifiée par
-    le texte du contrat crée une version nouvelle (KSA-2…), l'ancienne reste. Le format est décrit dans LISEZMOI.md.
+    le texte du contrat crée une version nouvelle (KSA-3…), l'ancienne reste. Le format est décrit dans LISEZMOI.md.
+    KSA-2 (17/12) remplace KSA-1 (SPEC_CAMPAGNE_A.md, § 3.3 : un attendu modifié ou ajouté donne une version nouvelle) : attendus de la couche C modifiés par
+    l'adjudication INV-X2 du 17/12 (version_jeu_anterieure/3 ; traces ksa_c_attendu_ancien/4 et ksa_c_cloture_inv_x2/5), et un cas ajouté, f4_09 (le séparateur du
+    mutant MN12, proposé par le lot A5 dans tests/mutations/cas_proposes.pl). Les mesures de KSA-1 restent sous /home/user/donnees/campagne_a/KSA-1/.
 
     FORMAT (résumé ; détail dans LISEZMOI.md)
       ksa_k(Nom, Faits)                      un K de la couche I ; Faits : att(F,Ref) | post(Id,F,Ref) | prop(F,Ref) | cont(F,Ref)
@@ -16,7 +19,9 @@
       ksa_monde(Id, Pi, Valeur) ; ksa_attend(Question, Id, Attendu) ; ksa_question_ouverte(Question, Id, Texte)
       ksa_non_deductible(Id, Question) ; ksa_a_relire(Id, Raison) ; ksa_regle(Code, Document, Paragraphe)
 */
-version_jeu('KSA-1', '2026-12-17').
+version_jeu('KSA-2', '2026-12-17').
+% La version précédente et l'empreinte de son fichier de cas (SHA-256 de ksa_cas.pl au commit du lot A1, celui que le manifeste de KSA-1 couvre) :
+version_jeu_anterieure('KSA-1', '2026-12-17', '654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9').
 
 :- discontiguous ksa_k/2, ksa_k_variante/4, ksa_graphe/2, ksa_requete/2, ksa_cas/9, ksa_monde/3,
                  ksa_attend/3, ksa_question_ouverte/3, ksa_non_deductible/2, ksa_a_relire/2, ksa_regle/3.
@@ -307,6 +312,27 @@ ksa_cas(f4_08, f4, k_f4, en, en, g_esau_et_jacob, q_esau_et_jacob,
         [attendu([modes([complet, attestees_seules])], non_certifiee, sans_objet, sans_objet, [], [n6_inc5])],
         'une meme entite nommee esau et jacob, designations closes et individus sans lien : INC-5 etendue, aucune preuve compatible').
 ksa_monde(f4_08, pi_tous, vide).
+
+% f4_09 (KSA-2) : la distinction documentaire ne passe pas par un alias seulement PROPOSE (le séparateur du mutant MN12 : lot A5, tests/mutations/cas_proposes.pl,
+% cas mn12_alias_pendant). Attendu DEDUIT DU CONTRAT avant toute exécution :
+%   NOYAU_0_4.md, § 6 « Distinction documentaire certaine » : les noms admissibles de chaque classe ont une désignation certainement exhaustive et non vide, aux
+%   `designe` certains (ALPHA : Dom = {i_a}, BETA : Dom = {i_b}, closes : satisfait), « et chaque couple de candidats est certainement `distincts` (aux alias certains
+%   près) » : le couple (i_a, i_b) n'a pas de `distincts` entre les CLASSES D'ALIAS CERTAINS de i_a et de i_b ({i_a} et {i_b} : les alias (i_a, i_x) et (i_b, i_y)
+%   sont seulement proposés, donc non certains) ; le seul `distincts` certain est entre i_x et i_y, qui ne sont pas des candidats. La condition échoue, D26 n'est pas
+%   à examiner (aucune chaîne d'alias n'unit i_a à i_b, de toute façon). « Seule elle réfute `meme` » : aucune réfutation (statut différent de `ecartee`).
+%   Appui positif de meme(x, y) : « même classe » (NOYAU.md, § 4.1) ; x ne peut lier que la classe de e1 (ALPHA), y que celle de e2 (BETA) : désignations closes, aucune
+%   chaîne de i_b à i_a, pas de « par la clé » (closes) ; deux entités sans coréférence : aucun appui positif. Ni appui négatif ni positif : `inconnue`
+%   (NOYAU.md, § 4.4 : « rien de cela »), sans hypothèse (rien n'est supposé). En `attestees_seules`, les deux alias proposés ne sont pas visibles (§ 1.4) : même
+%   conclusion, par la même condition qui échoue. Cas voisin f4_05 (désignations non closes : « la distinction de K n'est que possible et ne refute rien »).
+ksa_k(k_f4_09, [att(designe(en,'ALPHA',i_a), r_da), att(exhaustif(designe(en,'ALPHA')), r_xa),
+                att(designe(en,'BETA',i_b), r_db), att(exhaustif(designe(en,'BETA')), r_xb),
+                att(distincts(i_x,i_y,bible), r_dxy), prop(alias(i_a,i_x), r_p1), prop(alias(i_b,i_y), r_p2)]).
+ksa_graphe(g_alpha_beta, [entite(e1, homme, p_1), nom(n1, e1, alpha, p_2), entite(e2, homme, p_3), nom(n2, e2, beta, p_4)]).
+ksa_requete(q_meme_ab, requete(q, et([nom(v(x), ['ALPHA']), nom(v(y), ['BETA']), meme(v(x), v(y))]))).
+ksa_cas(f4_09, f4, k_f4_09, en, en, g_alpha_beta, q_meme_ab,
+        [attendu([modes([complet, attestees_seules])], inconnue, sans_objet, sans_objet, [], [n6_doc, n6_alias_certains, n6_doc_refute, spec_s_def, n34_statuts])],
+        'alias PENDANT : les extremites du distincts certain (i_x, i_y) ne sont reliees a i_a et i_b que par des alias proposes ; pas de distinction documentaire certaine entre ALPHA et BETA, donc meme n est pas refute (pas ecartee) ; aucune preuve positive : inconnue').
+ksa_monde(f4_09, pi_tous, contingent).
 
 % =====================================================================================================================
 % F5 : homonymes (≥ 2 individus d'une même clé ; formes à diacritiques de même cle_de_nom ; clos / non clos ; deux entités distinguées)
@@ -715,6 +741,7 @@ ksa_regle(n6_neg_nom,   'docs/NOYAU_0_4.md', '§ 6, Negation d un nom (touche Kq
 ksa_regle(n6_premisse,  'docs/NOYAU_0_4.md', '§ 6, La premisse d un appui de nom ; negation_autre_designation').
 ksa_regle(n6_doc,       'docs/NOYAU_0_4.md', '§ 6, Distinction documentaire certaine ; documentaire(I1,I2,Src,Cles1,Cles2)').
 ksa_regle(n6_doc_refute,'docs/NOYAU_0_4.md', '§ 6 : seule la distinction documentaire certaine refute meme (fondement documentaire(Source))').
+ksa_regle(n6_alias_certains, 'docs/NOYAU_0_4.md', '§ 6, Distinction documentaire certaine : chaque couple de candidats est certainement distincts (aux alias certains pres) ; D26 sur les alias quelconques ne s ajoute qu une fois cette condition remplie').
 ksa_regle(n6_distincts_suppose, 'docs/NOYAU_0_4.md', '§ 6 : distincts(X,Y) : etablie, documentaire certaine, sinon distinction_supposee (aucune cle commune ni candidat relie)').
 ksa_regle(n6_inc5,      'docs/NOYAU_0_4.md', '§ 6, INC-5 et arbitrage « INC-5 etendue » (tous les appuis de nom)').
 ksa_regle(n6_inc6,      'docs/NOYAU_0_4.md', '§ 6, INC-6 et arbitrage « INC-6 etendue »').

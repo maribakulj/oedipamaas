@@ -2,16 +2,16 @@
 /*  Campagne A, lot A2 : tests du module de K de la couche I, des générateurs F1 à F10, de l'export JSON et du harnais
     (SPEC_CAMPAGNE_A.md, § 1.1, § 3.1, § 4.3, § 7 ligne A2 ; tests/plunit/campagne_a/, tests/plunit/donnees_campagne_a/).
 
-    Ce que ces tests vérifient (et rien de plus : ils ne lisent AUCUN attendu des 76 cas, ils ne comparent jamais un statut du noyau
+    Ce que ces tests vérifient (et rien de plus : ils ne lisent AUCUN attendu des 77 cas, ils ne comparent jamais un statut du noyau
     à un attendu ; c'est le lot A7) :
       ksa_k            les fondements rendus par le module de K, la visibilité par mode, la clé du K réel, la provenance de ksa_cas.pl
-      ksa_cas          les 76 cas se chargent, par famille ; les conflits déclarés égalent les conflits structurels ; le graphe est celui
+      ksa_cas          les 77 cas se chargent, par famille ; les conflits déclarés égalent les conflits structurels ; le graphe est celui
                        de t_harnais:graphe_de/3
       ksa_gen          reproductibilité (même graine, mêmes empreintes ; autre graine, autres cas ; indépendance de l'ordre), effectifs,
                        bornes du fragment d'O2, validité des K, couverture ≥ 5 % du mécanisme visé de chaque famille
       ksa_export       aller-retour de chaque instance (JSON relu, instance reconstruite, vue recalculée), fichiers identiques d'une
                        exécution à l'autre, le dépôt refuse la sortie
-      ksa_harnais      les 76 cas s'exécutent dans les deux modes, sans erreur hors celles que le cas annonce ; la structure et le noyau
+      ksa_harnais      les 77 cas s'exécutent dans les deux modes, sans erreur hors celles que le cas annonce ; la structure et le noyau
                        s'accordent sur la validité d'un K généré ; l'exécution est déterministe
     La taille est celle d'un sous-ensemble court pour la CI (cas ciblés + quelques dizaines de cas générés par famille, § 6 : « ne bloque
     pas les tests du noyau »). OEDIPAMAAS_CAS_CAMPAGNE_A (entier) change le nombre de cas générés par famille (défaut 40).
@@ -106,15 +106,22 @@ ksa_k_fondements_ok(K) :-
     assertion(K:fondement(exhaustif(designe(en,'DAVID')), postulat(p_clot, P3))),
     assertion(K:fondement(alias(i_d,i_x), hypothese(connaissance_contestee, PC, conditions(toutes, essai)))),
     assertion(K:fondement(alias(i_d,i_y), hypothese(connaissance_non_attestee, P5, conditions(toutes, essai)))),
-    assertion(K:version(ksa('KSA-1', t_fond, complet))).
+    assertion(K:version(ksa('KSA-2', t_fond, complet))).
 
 % =====================================================================================================================
 :- begin_tests(ksa_cas).
 
-test(les_76_cas_par_famille) :-
-    ksa_cas_ids(Ids), length(Ids, N), assertion(N == 76),
-    forall(member(F-Eff, [f1-8, f2-6, f3-8, f4-8, f5-6, f6-6, f7-8, f8-12, f9-8, f10-6]),
+test(les_77_cas_par_famille) :-
+    ksa_cas_ids(Ids), length(Ids, N), assertion(N == 77),
+    forall(member(F-Eff, [f1-8, f2-6, f3-8, f4-9, f5-6, f6-6, f7-8, f8-12, f9-8, f10-6]),
            ( aggregate_all(count, ksa_cas:ksa_cas(_, F, _, _, _, _, _, _, _), C), assertion(F-C == F-Eff) )).
+
+% KSA-2 : l'étiquette du jeu, la trace de la version précédente (SPEC_CAMPAGNE_A.md, § 3.3), et le cas f4_09 (séparateur de MN12) dans sa famille
+test(version_du_jeu_et_trace_de_ksa1) :-
+    ksa_charger_cas,
+    assertion(ksa_cas:version_jeu('KSA-2', _)),
+    assertion(ksa_cas:version_jeu_anterieure('KSA-1', _, '654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9')),
+    assertion(ksa_cas:ksa_cas(f4_09, f4, _, _, _, _, _, _, _)).
 
 test(chaque_cas_a_une_instance_par_mode) :-
     ksa_cas_ids(Ids),

@@ -1,4 +1,4 @@
-# KSA-1 : format d'export des instances (lot A2, spécification § 4.3)
+# KSA-2 : format d'export des instances (lot A2, spécification § 4.3)
 
 Source : `SPEC_CAMPAGNE_A.md` (§ 4.3, § 2.0) ; aligné sur le format provisoire de l'en-tête de `tests/oracle/oracle_monde_t2.py` (branche du lot A4),
 dont seules les 120 premières lignes ont été lues. Code : `tests/plunit/campagne_a/ksa_export.pl`. Version du format : `KSA-export-1`.
@@ -10,18 +10,18 @@ identique d'une machine à l'autre. L'unité est l'**instance** : un cas, un mod
 variante de K, de graphe, d'interrupteur d'INC-6 ou de politique que les conditions de ses attendus nomment (les attendus ne sont lus que pour
 énumérer ces conditions). Les deux oracles et le harnais lisent le même fichier ; son SHA-256 est dans `manifeste.json`.
 
-    ksa1/instances.jsonl                  les 76 cas ciblés (172 instances en KSA-1)
+    ksa1/instances.jsonl                  les 77 cas ciblés (174 instances en KSA-2)
     generes/<famille>_<graine>.jsonl      les cas générés, dans les deux modes
     couverture.json, manifeste.json       couverture par famille et par graine ; versions, graines, empreintes, SHA-256
 
-Commande : `swipl -g main -t halt tests/plunit/campagne_a/ksa_cli.pl -- exporter --sortie /home/user/donnees/campagne_a/KSA-1 [--n N]`
+Commande : `swipl -g main -t halt tests/plunit/campagne_a/ksa_cli.pl -- exporter --sortie /home/user/donnees/campagne_a/KSA-2 [--n N]`
 (une sortie dans le dépôt est refusée).
 
 ## L'objet
 
 | champ | contenu |
 |---|---|
-| `format`, `jeu` | `"KSA-export-1"`, `"KSA-1"` |
+| `format`, `jeu` | `"KSA-export-1"`, `"KSA-2"` |
 | `instance`, `id` | identifiant unique de l'instance (`cf_01@complet`, `cf3_01@complet@inc=sans_inc6`, `g_f8_17120001_00012@complet`) ; identifiant du cas |
 | `source`, `famille` | `{"genre":"ksa1"}` ou `{"genre":"genere","graine":…,"indice":…}` ; `"f1"` à `"f10"` |
 | `k`, `graphe_nom`, `requete_nom` | noms du fichier de cas (`null` pour un cas généré) |
@@ -43,7 +43,7 @@ Les fondements de la vue sont ceux que `K:fondement/2` rend (même terme, avec p
 
 1. `id` n'identifie pas une instance (un cas a plusieurs instances) : la clé unique est `instance`.
 2. `entite` porte aussi `type` et `porteur` ; `nom.conteste` vaut `true` quand une modalité `mod(Id, M)` autre que `affirme` vise le nom, et `enonciateur` vient de `enon/2`.
-3. Éléments de graphe en plus : `mod`, `por`, `enon` (les cas KSA-1 n'emploient que `entite`, `nom`, `neg`, `distinct`).
+3. Éléments de graphe en plus : `mod`, `por`, `enon` (les cas KSA-2 n'emploient que `entite`, `nom`, `neg`, `distinct`).
 4. `vue` ne contient que les quatre types d'individus d'O2 ; `sens`, `sous`, `exhaustif_sens`, `inclus` sont dans `vue_lexicale` (qu'O2 ignore ; ces cas ont un atome `type` : `hors_fragment`).
 5. Le fondement d'un élément de `vue` porte des champs de plus (`prov`, `nature`, `conditions`) ; `genre` et `id` sont ceux d'O2. Pour un K invalide (F10), un fait
    `sans_fondement` a `"fondement":null` et un fait `multi_fondement` apparaît une fois par fondement : O2 doit lever son erreur nommée (entrée invalide), non les lire.

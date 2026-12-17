@@ -1,4 +1,4 @@
-"""Campagne A, lot A5 : le JUGE de l'oracle O1 (et de ses mutants MO1 à MO5) sur les instances de KSA-1 (SPEC_CAMPAGNE_A.md, § 5.4, § 7 ligne A5).
+"""Campagne A, lot A5 : le JUGE de l'oracle O1 (et de ses mutants MO1 à MO5) sur les instances de KSA-2 (SPEC_CAMPAGNE_A.md, § 5.4, § 7 ligne A5).
 
     python3 tests/mutations/juge_o1.py --instances INSTANCES.jsonl --attendus ATTENDUS.jsonl [--sortie SORTIE.jsonl]
     ORACLE04_REPERTOIRE=<dossier contenant oracle_noyau.py et oracle_noyau_04.py, éventuellement muté> python3 ... (comme tests/test_oracle_campagne_a3.py)

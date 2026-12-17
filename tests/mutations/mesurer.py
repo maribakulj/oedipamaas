@@ -1,10 +1,10 @@
 """Campagne A, lot A5 : mesure les mutants (tests/mutations/mutants.py, appliqués par appliquer.py) contre les attendus figés d'A1 et l'oracle O1.
 
-    python3 tests/mutations/mesurer.py [--mutants /home/user/donnees/campagne_a/KSA-1/mutants] [--id MN1,MO2,…] [--jobs 4] [--sans-pytest]
+    python3 tests/mutations/mesurer.py [--mutants /home/user/donnees/campagne_a/KSA-2/mutants] [--id MN1,MO2,…] [--jobs 4] [--sans-pytest]
 
 Pour chaque mutant, un ARBRE DE TRAVAIL temporaire (copie de `oedipamaas/`, de `tests/plunit/campagne_a/`, de `tests/plunit/donnees_campagne_a/` et de `tests/oracle/`)
 reçoit la copie modifiée du fichier ; le dépôt n'est jamais touché. Le juge tourne dans l'arbre :
-  MN (noyau)       tests/plunit/campagne_a/ksa_juge.pl : les instances de KSA-1 exécutées par le harnais d'A2, comparées aux attendus d'A1 ;
+  MN (noyau)       tests/plunit/campagne_a/ksa_juge.pl : les instances de KSA-2 exécutées par le harnais d'A2, comparées aux attendus d'A1 ;
   MO (oracle O1)   tests/mutations/juge_o1.py (les mêmes instances et attendus, jugés par l'oracle muté) et la batterie tests/test_oracle_campagne_a3.py
                    (ORACLE04_REPERTOIRE = la copie de tests/oracle/) ;
   MC (constructeur) en attente de la couche C (lot A6) : la copie est seulement vérifiée (elle se charge) ; une mesure INDICATIVE sur les tests existants du
@@ -28,8 +28,8 @@ DEPOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mutants import MUTANTS  # noqa: E402
 
-MUTANTS_DEFAUT = Path("/home/user/donnees/campagne_a/KSA-1/mutants")
-INSTANCES_DEFAUT = Path("/home/user/donnees/campagne_a/KSA-1/ksa1/instances.jsonl")
+MUTANTS_DEFAUT = Path("/home/user/donnees/campagne_a/KSA-2/mutants")
+INSTANCES_DEFAUT = Path("/home/user/donnees/campagne_a/KSA-2/ksa1/instances.jsonl")
 ENV = dict(os.environ, LANG="C.UTF-8", LC_ALL="C.UTF-8", PYTHONDONTWRITEBYTECODE="1")
 COPIES = ["oedipamaas", "tests/plunit/campagne_a", "tests/plunit/donnees_campagne_a", "tests/oracle", "tests/mutations", "tests/test_oracle_campagne_a3.py"]
 
@@ -120,7 +120,7 @@ def mesurer_noyau(m: dict, dossier: Path, original: list, tmp: Path, avec_mk: bo
 
 
 def mk_sur_arbre(racine: Path, tmp: Path) -> dict:
-    """Les mutations de K (ksa_mk.pl, instances de KSA-1) sur le noyau de l'arbre : comptes par verdict et par opérateur (voie de détection supplémentaire, non comptée au score)."""
+    """Les mutations de K (ksa_mk.pl, instances de KSA-2) sur le noyau de l'arbre : comptes par verdict et par opérateur (voie de détection supplémentaire, non comptée au score)."""
     sortie = tmp / "mk.jsonl"
     cmd = ["swipl", "-g", "main", "-t", "halt", str(racine / "tests/plunit/campagne_a/ksa_mk.pl"), "--", "--ksa1", "--sortie", str(sortie)]
     try:
@@ -195,7 +195,7 @@ def main(argv=None):
     resultats.mkdir(parents=True, exist_ok=True)
     instances = Path(a.instances)
     if not instances.exists():
-        raise SystemExit(f"instances absentes : {instances} (python3 -I … ksa_cli.pl exporter --sortie …/KSA-1 : voir FORMAT_EXPORT.md)")
+        raise SystemExit(f"instances absentes : {instances} (python3 -I … ksa_cli.pl exporter --sortie …/KSA-2 : voir FORMAT_EXPORT.md)")
     ids = set(a.id.split(",")) if a.id else None
     with tempfile.TemporaryDirectory(prefix="ksa_mutants_") as t:
         tmp = Path(t)

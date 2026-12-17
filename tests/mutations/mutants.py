@@ -1,7 +1,7 @@
 """Campagne A, lot A5 : la définition des mutants du noyau (MN), du constructeur (MC) et de l'oracle (MO) (SPEC_CAMPAGNE_A.md, § 5.2, § 5.3, § 5.4).
 
 Un mutant est une COPIE modifiée d'un fichier du dépôt : une liste de remplacements exacts (`ancien` doit apparaître UNE fois dans le fichier, sinon l'application
-échoue : jamais de repli). Les copies, les diff et les empreintes sont écrits par `appliquer.py` sous `/home/user/donnees/campagne_a/KSA-1/mutants/<id>/`, jamais dans le
+échoue : jamais de repli). Les copies, les diff et les empreintes sont écrits par `appliquer.py` sous `/home/user/donnees/campagne_a/KSA-2/mutants/<id>/`, jamais dans le
 dépôt ; aucun fichier du dépôt n'est modifié.
 
 Champs : `id` ; `famille` (MN | MC | MO | extra) ; `fichiers` : {chemin relatif au dépôt : [(ancien, nouveau), …]} ; `description` ; `tueurs_spec` : les cas ciblés que le

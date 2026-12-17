@@ -5,7 +5,7 @@
 
       exporter  --sortie DIR [--ksa1] [--generes] [--n N] [--graines g1,g2,g3] [--familles f1,f2,…]
                   écrit sous DIR (jamais dans le dépôt) :
-                    ksa1/instances.jsonl         les instances des 76 cas ciblés (une ligne JSON par instance)
+                    ksa1/instances.jsonl         les instances des 77 cas ciblés (une ligne JSON par instance)
                     generes/<famille>_<graine>.jsonl   les cas générés, dans chacun des deux modes
                     couverture.json              la couverture par famille et par graine (ksa_couverture.pl)
                     manifeste.json               versions, graines, empreintes des cas, SHA-256 de chaque fichier
@@ -16,7 +16,7 @@
                   (octet pour octet), et le SHA-256 de chaque fichier est celui du manifeste ; échoue au premier écart
       executer  [--ksa1] [--generes] [--n N] [--graines …] [--familles …]    exécute les instances (harnais) et écrit le résumé
 
-    Les données générées vont sous /home/user/donnees/campagne_a/KSA-1/ (--sortie est obligatoire : aucun défaut ne peut écrire dans le
+    Les données générées vont sous /home/user/donnees/campagne_a/KSA-2/ (--sortie est obligatoire : aucun défaut ne peut écrire dans le
     dépôt, et un chemin dans le dépôt est refusé). Aucun repli : une option inconnue, un nombre invalide ou une famille inconnue est une erreur.  */
 :- module(ksa_cli, [ main/0, controler_sortie/1 ]).
 :- use_module(library(lists)).
@@ -139,7 +139,7 @@ couverture_json(Opts, Texte) :-
               ksa_couverture(Fam, G, N, Couv), couv_json(Couv, Famille) ),
             Items),
     ksa_seuil_couverture(Seuil), format(string(SeuilS), "~w", [Seuil]),
-    with_output_to(string(Texte), json_ecrire(current_output, obj([jeu-"KSA-1", seuil-SeuilS, couvertures-Items]))).
+    with_output_to(string(Texte), json_ecrire(current_output, obj([jeu-"KSA-2", seuil-SeuilS, couvertures-Items]))).
 
 couv_json(couv(Fam, G, N, Valides, Invalides, Flags, SousSeuil, Bornes),
           obj([famille-FamS, graine-G, n-N, valides-Valides, invalides-Invalides, depassent_les_bornes-Bornes,
@@ -225,7 +225,7 @@ manifeste(D, Opts, Fichiers, Empreintes) :-
     findall(N, ( member(F2, Fs), n_de(Opts, F2, N) ), Ns),
     with_output_to(string(T),
         json_ecrire(current_output,
-                    obj([jeu-"KSA-1", format_export-FmtS, swi_prolog-VS, depot_head-Head, graines-Gs, familles-FamS, cas_par_famille_et_graine-Ns,
+                    obj([jeu-"KSA-2", jeu_anterieur-obj([jeu-"KSA-1", date-"2026-12-17", sha256_ksa_cas-"654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9"]), format_export-FmtS, swi_prolog-VS, depot_head-Head, graines-Gs, familles-FamS, cas_par_famille_et_graine-Ns,
                          fichiers_exportes-FJ, empreintes_des_cas-EJ, fichiers_du_code-CJ]))),
     directory_file_path(D, 'manifeste.json', FM), ecrire_texte(FM, T),
     format(user_error, "manifeste -> ~w~n", [FM]).

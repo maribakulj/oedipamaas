@@ -4,7 +4,7 @@
     Une instance est une exécution à définir complètement : un cas, un mode, un K (le K du cas ou une variante), un graphe, des
     options (interrupteur d'INC-6, politique de préférence). Les instances viennent de deux sources :
 
-      KSA-1 (les 76 cas de ksa_cas.pl, chargés dans le module `ksa_cas`) : pour chaque cas, l'instance de base dans CHACUN des deux modes
+      KSA-2 (les 77 cas de ksa_cas.pl, chargés dans le module `ksa_cas`) : pour chaque cas, l'instance de base dans CHACUN des deux modes
         (complet, attestees_seules) ; puis, pour chaque attendu du cas, l'instance que ses conditions décrivent (mode(M) | modes(Ms),
         k(Variante), graphe(Nom), inc(I), politique(P)) si elle n'est pas déjà une instance de base. Les ATTENDUS NE SONT LUS QUE POUR
         ÉNUMÉRER LES CONDITIONS (et dire si le cas annonce une erreur) : leur contenu (statuts, hypothèses, postulats) n'est jamais lu ici.

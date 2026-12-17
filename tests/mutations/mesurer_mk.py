@@ -1,9 +1,9 @@
 """Campagne A, lot A5 : mesure les MUTATIONS DE K (MK1 à MK11, SPEC_CAMPAGNE_A.md, § 5.1) sur le noyau du dépôt et sur O1.
 
-    python3 tests/mutations/mesurer_mk.py [--sortie /home/user/donnees/campagne_a/KSA-1/mutants/resultats] [--n 100] [--graines 17120001,17120002]
+    python3 tests/mutations/mesurer_mk.py [--sortie /home/user/donnees/campagne_a/KSA-2/mutants/resultats] [--n 100] [--graines 17120001,17120002]
 
-  - noyau : tests/plunit/campagne_a/ksa_mk.pl sur les instances de KSA-1 (sans interrupteur ni politique) puis sur N cas générés par famille et par graine, dans les deux modes ;
-  - O1    : tests/mutations/mk_o1.py (MK6 (ii) et (iv), MK4 : F26-P1) sur les mêmes instances, d'après les fichiers d'export d'A2 (KSA-1/ksa1/instances.jsonl et KSA-1/generes/).
+  - noyau : tests/plunit/campagne_a/ksa_mk.pl sur les instances de KSA-2 (sans interrupteur ni politique) puis sur N cas générés par famille et par graine, dans les deux modes ;
+  - O1    : tests/mutations/mk_o1.py (MK6 (ii) et (iv), MK4 : F26-P1) sur les mêmes instances, d'après les fichiers d'export d'A2 (KSA-2/ksa1/instances.jsonl et KSA-2/generes/).
 Variables d'environnement : OEDIPAMAAS_KSA_GRAINES (liste de graines de générateur, défaut 17120001) et OEDIPAMAAS_KSA_MK_GRAINE (graine des permutations de MK8, défaut 20261217) :
 une graine variable est reproductible en la donnant. Sortie : mk_ksa1.jsonl, mk_generes_<graine>.jsonl, mk_o1_ksa1.jsonl, mk_o1_generes_<graine>.jsonl."""
 import argparse
@@ -14,7 +14,7 @@ from pathlib import Path
 
 DEPOT = Path(__file__).resolve().parents[2]
 ENV = dict(os.environ, LANG="C.UTF-8", LC_ALL="C.UTF-8", PYTHONDONTWRITEBYTECODE="1")
-KSA = Path("/home/user/donnees/campagne_a/KSA-1")
+KSA = Path("/home/user/donnees/campagne_a/KSA-2")
 FAMILLES = ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10"]
 
 

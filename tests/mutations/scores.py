@@ -1,6 +1,6 @@
-"""Campagne A, lot A5 : calcule et publie le tableau des scores (SPEC_CAMPAGNE_A.md, § 5) : /home/user/donnees/campagne_a/KSA-1/mutants/SCORES.md
+"""Campagne A, lot A5 : calcule et publie le tableau des scores (SPEC_CAMPAGNE_A.md, § 5) : /home/user/donnees/campagne_a/KSA-2/mutants/SCORES.md
 
-    python3 tests/mutations/scores.py [--mutants /home/user/donnees/campagne_a/KSA-1/mutants]
+    python3 tests/mutations/scores.py [--mutants /home/user/donnees/campagne_a/KSA-2/mutants]
 
 Lit les résultats de `mesurer.py` (resultats/<id>.json, original_*.jsonl) et de `mesurer_mk.py` (resultats/mk_*.jsonl) ; ne calcule rien d'autre. Les nombres du texte sont ceux des fichiers :
 aucun n'est écrit à la main, sauf les définitions."""
@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mesurer as M  # noqa: E402
 from mutants import MUTANTS  # noqa: E402
 
-KSA = Path("/home/user/donnees/campagne_a/KSA-1")
+KSA = Path("/home/user/donnees/campagne_a/KSA-2")
 OPS = ["mk1", "mk2", "mk3", "mk4", "mk5", "mk6", "mk7", "mk8", "mk9", "mk10", "mk11"]
 
 
@@ -51,12 +51,12 @@ def main(argv=None):
     L = []
     w = L.append
     head = sortie(["git", "-C", str(DEPOT), "rev-parse", "HEAD"])
-    w("# Campagne A, lot A5 : scores des mutants et des mutations de K (KSA-1)\n")
+    w("# Campagne A, lot A5 : scores des mutants et des mutations de K (KSA-2)\n")
     w("Source : `SPEC_CAMPAGNE_A.md`, § 5 (score), § 7 ligne A5. Juges : les attendus figés d'A1 (`tests/plunit/donnees_campagne_a/ksa_cas.pl`) et l'oracle O1 ; "
       "aucun attendu n'a été écrit ni modifié. Tout vient de `tests/mutations/` et de `tests/plunit/campagne_a/ksa_juge.pl`, `ksa_mk.pl` (reproductible : voir la fin). "
       "Les nombres de ce fichier sont lus des fichiers de résultats (`resultats/`), non recopiés.\n")
     w("## Manifeste\n")
-    w(f"- jeu : KSA-1 ; HEAD du dépôt (base du lot) : `{head}` (le lot A5 est un commit local par-dessus) ; SWI-Prolog : `{sortie(['swipl', '--version'])}` ; Python : `{sys.version.split()[0]}`")
+    w(f"- jeu : KSA-2 ; HEAD du dépôt (base du lot) : `{head}` (le lot A5 est un commit local par-dessus) ; SWI-Prolog : `{sortie(['swipl', '--version'])}` ; Python : `{sys.version.split()[0]}`")
     for rel in ["tests/plunit/donnees_campagne_a/ksa_cas.pl", "tests/plunit/campagne_a/ksa_juge.pl", "tests/plunit/campagne_a/ksa_mk.pl", "tests/mutations/mutants.py",
                 "tests/mutations/juge_o1.py", "tests/mutations/mk_o1.py", "tests/oracle/oracle_noyau_04.py"]:
         w(f"- SHA-256 `{rel}` : `{sha(DEPOT / rel)}`")
@@ -68,7 +68,7 @@ def main(argv=None):
     # ------------------------------------------------------------------------------------------------ l'original
     on, o1 = lire(dossier / "resultats" / "original_noyau.jsonl"), lire(dossier / "resultats" / "original_o1.jsonl")
     w("## 0. L'original (la condition du jugement)\n")
-    w(f"Le juge du noyau (harnais d'A2 + attendus d'A1) rend sur le noyau du dépôt : {dict(Counter(x['verdict'] for x in on))} sur {len(on)} instances de KSA-1 ; "
+    w(f"Le juge du noyau (harnais d'A2 + attendus d'A1) rend sur le noyau du dépôt : {dict(Counter(x['verdict'] for x in on))} sur {len(on)} instances de KSA-2 ; "
       f"le juge d'O1 (adaptateur `juge_o1.py`) : {dict(Counter(x['verdict'] for x in o1))}. **Aucun écart sur l'original** : un mutant n'est jugé que contre un original conforme. "
       "Les instances `non_juge` sont dites, jamais ignorées : interrupteurs `inc(_)` (le noyau n'en a pas : jugés par O1), politiques à index absent, K à fondement absent/multiple "
       "(O1 ne les représente pas), `inc6_couple` (absent d'O1), instances sans attendu écrit par A1 (mode `attestees_seules` de certains cas F8, F9, F10).\n")
@@ -102,9 +102,9 @@ def main(argv=None):
 
     # ------------------------------------------------------------------------------------------------ le détail par mutant
     w("## 2. Le détail : quel cas ciblé tue quel mutant\n")
-    w("`tué par` : les cas ciblés de KSA-1 dont l'instance, conforme à son attendu sur l'original, ne l'est plus sur le mutant (ils sont tous cités ; une même instance peut être un mode "
+    w("`tué par` : les cas ciblés de KSA-2 dont l'instance, conforme à son attendu sur l'original, ne l'est plus sur le mutant (ils sont tous cités ; une même instance peut être un mode "
       "ou une variante du cas). `spec` : les tueurs que le § 5 annonce ; `✗` : annoncé mais non tueur ici (le cas ne sépare pas le mutant : écart de la spécification de campagne, "
-      "pas du noyau) ; `hors KSA-1` : un test existant du noyau (`t2_20`), non rejoué ici. `MK` : violations des mutations de K (`ksa_mk.pl`, KSA-1) rejouées sur le mutant "
+      "pas du noyau) ; `hors KSA-2` : un test existant du noyau (`t2_20`), non rejoué ici. `MK` : violations des mutations de K (`ksa_mk.pl`, KSA-2) rejouées sur le mutant "
       "(voie supplémentaire, non comptée).\n")
     w("| mutant | description | statut | tué par | spec | MK |")
     w("|---|---|---|---|---|---|")
@@ -122,7 +122,7 @@ def main(argv=None):
             elif k == "cas F9":
                 spec.append(f"cas F9 {'✓' if any(t.startswith(('f9_', 'cf26_')) for t in tueurs) else '✗'}")
             else:
-                spec.append(f"{k} (hors KSA-1)")
+                spec.append(f"{k} (hors KSA-2)")
         if r["famille"] == "MO" and "pytest_oracle_a3" in r:
             py = r["pytest_oracle_a3"]
             tueurs_txt = ", ".join(tueurs) + (f" ; pytest A3 : {len(py['echecs'])} échecs ({', '.join(py['echecs'][:4])}{'…' if len(py['echecs']) > 4 else ''})" if py["echecs"] else "")
@@ -154,8 +154,8 @@ def main(argv=None):
     for i in surv_ids:
         m = next(x for x in MUTANTS if x["id"] == i)
         w(f"### {i} : {m['description']}\n")
-        w(f"Aucun des cas ciblés de KSA-1 ne sépare {i} de l'original (spec : {', '.join(m['tueurs_spec'])}). **Non équivalent** : démonstration par un cas qui les sépare "
-          "(`tests/mutations/cas_proposes.pl`, cas `mn12_alias_pendant`, hors KSA-1, aucun attendu écrit d'après une sortie) :\n")
+        w(f"Aucun des cas ciblés de KSA-1 (jeu mesuré à l'origine par le lot A5) ne sépare {i} de l'original (spec : {', '.join(m['tueurs_spec'])}). **Non équivalent** : démonstration par un cas qui les sépare "
+          "(`tests/mutations/cas_proposes.pl`, cas `mn12_alias_pendant`, adopté dans KSA-2 sous `f4_09`, attendu déduit du contrat) :\n")
         orig = sortie(["swipl", "-g", "main", "-t", "halt", str(DEPOT / "tests/mutations/cas_proposes.pl")], env=M.ENV, cwd=DEPOT).splitlines()
         racine = M.arbre(Path("/tmp") / f"_scores_{i}", dossier / i, list(m["fichiers"]))
         mut = sortie(["swipl", "-g", "main", "-t", "halt", str(DEPOT / "tests/mutations/cas_proposes.pl"), "--", str(racine)], env=M.ENV, cwd=DEPOT).splitlines()
@@ -169,10 +169,9 @@ def main(argv=None):
         w("**Pourquoi CF-05 et CF-06 ne le tuent pas** : l'alias proposé y relie directement i_d à i_g ; D26 (qui, elle, vaut sur les alias quelconques) exclut déjà la distinction "
           "documentaire dans l'original comme dans le mutant. Le cas manquant est un alias PENDANT : un alias proposé qui accroche à chaque extrémité du `distincts` certain un "
           "individu portant les noms de la requête, sans relier ces deux individus entre eux.\n")
-        w("**Cas ciblé proposé (pour KSA-2, à relire par A1 / l'orchestrateur ; non ajouté aux attendus)** : famille F4 ou F8, K = `ALPHA` clos sur i_a, `BETA` clos sur i_b (attestés), "
+        w("**Cas ciblé proposé (adopté dans KSA-2 sous `f4_09`, avec l'attendu `inconnue` déduit du contrat avant toute exécution)** : famille F4 ou F8, K = `ALPHA` clos sur i_a, `BETA` clos sur i_b (attestés), "
           "`att(distincts(i_x, i_y, bible))`, `prop(alias(i_a, i_x))`, `prop(alias(i_b, i_y))` ; graphe : e1 « alpha », e2 « beta » ; requête `et([nom(x, [ALPHA]), nom(y, [BETA]), meme(x, y)])`. "
-          "Attendu déductible du contrat : **pas `ecartee`** (aucune réfutation documentaire) ; les statuts exacts (`inconnue` ?) et le mode `attestees_seules` sont à fixer par A1 d'après "
-          "le § 6, non d'après une sortie. Variante symétrique : `distincts(x, y)` au lieu de `meme(x, y)` (les mêmes classes d'alias).\n")
+          "Attendu déduit du contrat : **`inconnue`**, dans les deux modes (aucune réfutation documentaire, aucune preuve positive de `meme`), voir `f4_09` de `ksa_cas.pl`. Variante symétrique : `distincts(x, y)` au lieu de `meme(x, y)` (les mêmes classes d'alias).\n")
 
     # ------------------------------------------------------------------------------------------------ MK
     w("## 4. Mutations de K (MK1 à MK11, § 5.1)\n")
@@ -182,7 +181,7 @@ def main(argv=None):
     ksa = table_mk(lire(dossier / "resultats" / "mk_ksa1.jsonl"))
     gens = sorted((dossier / "resultats").glob("mk_generes_*.jsonl"))
     gtabs = [(g.stem.split("_")[-1], table_mk(lire(g))) for g in gens]
-    entete = "| opérateur | KSA-1 : sites | mordants | conformes | écarts spec | violations |" + "".join(f" gén. {g} : sites | mordants | conf. | écarts | viol. |" for g, _ in gtabs)
+    entete = "| opérateur | KSA-2 : sites | mordants | conformes | écarts spec | violations |" + "".join(f" gén. {g} : sites | mordants | conf. | écarts | viol. |" for g, _ in gtabs)
     w(entete)
     w("|---|---|---|---|---|---|" + "---|---|---|---|---|" * len(gtabs))
     tot = Counter()
@@ -206,7 +205,7 @@ def main(argv=None):
     o1g = [x for g in sorted((dossier / "resultats").glob("mk_o1_generes_*.jsonl")) for x in lire(g)]
     c1, c2 = Counter((x["op"], x["verdict"]) for x in o1k), Counter((x["op"], x["verdict"]) for x in o1g)
     w("Clauses jugées par l'oracle O1 (`mk_o1.py`) : MK6 (ii) existence d'une combinaison sans hypothèse et (iv) INC-5 par couple ; MK4 : F26-P1 (aucune incomplétude sans clôture certaine de LT) : "
-      f"KSA-1 {dict(c1)} ; générés {dict(c2)}.\n")
+      f"KSA-2 {dict(c1)} ; générés {dict(c2)}.\n")
     w("Mesures et limites :")
     w("- **MK2 : écarts de spécification, à décider** (non comptés conformes, non cachés). Le § 5.1 dit « jamais plus fort ». Lu littéralement, c'est faux dans deux cas que le contrat "
       "lui-même prévoit : (a) un passage vers `etablie_sous_hypotheses` depuis un statut moins élevé du tableau de NOYAU.md § 4.4 (`contradictoire` : la négation d'un nom exige une "
@@ -227,7 +226,7 @@ def main(argv=None):
     w("## 5. Reproduire\n")
     w("```\n"
       "export LANG=C.UTF-8\n"
-      "# l'export d'A2 (instances) : swipl -g main -t halt tests/plunit/campagne_a/ksa_cli.pl -- exporter --sortie /home/user/donnees/campagne_a/KSA-1\n"
+      "# l'export d'A2 (instances) : swipl -g main -t halt tests/plunit/campagne_a/ksa_cli.pl -- exporter --sortie /home/user/donnees/campagne_a/KSA-2\n"
       "python3 tests/mutations/appliquer.py            # écrit les copies modifiées, les diff et les empreintes sous mutants/<id>/\n"
       "python3 tests/mutations/mesurer.py --indicatif-mc   # juge chaque mutant (arbres de travail temporaires) -> mutants/resultats/\n"
       "python3 tests/mutations/mesurer_mk.py --graines 17120001,17120002   # MK1 à MK11 (noyau et O1)\n"

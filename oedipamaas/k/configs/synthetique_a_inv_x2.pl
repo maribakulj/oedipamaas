@@ -9,7 +9,7 @@
 % 2 proposées) ; 4 groupes d'homonymes ; 2 noms qui sont aussi des lemmes de l'extrait de CI ; 19 déclarations de clôture de désignation (17 conformes : 6 attestées, 6 postulées,
 % 2 par les deux, 3 proposées ; et 2 non conformes à INV-X2 ; soit 13 relations jugées rd/4 et 8 postulats rp/3) ; 3 conflits F-2 déclarés (alias non certain contre distinction attestée), qui NE SONT PAS compilés (G-1).
 % Les chemins sont relatifs à la racine du dépôt (comme ci.pl) :
-%     swipl oedipamaas/k/construire.pl --config oedipamaas/k/configs/synthetique_a_inv_x2.pl --sortie /home/user/donnees/campagne_a/KSA-1/couche_c/inv_x2
+%     swipl oedipamaas/k/construire.pl --config oedipamaas/k/configs/synthetique_a_inv_x2.pl --sortie /home/user/donnees/campagne_a/KSA-2/couche_c/inv_x2
 % Sorties de construction : sous /home/user/donnees/, jamais dans le dépôt.
 
 config(nom_de_la_configuration, 'synthetique_a inv_x2').
@@ -167,11 +167,11 @@ config(relation_postulat, rp(p_c_landry, exhaustivite_designation, [fr, 'LANDRY'
 config(relation_postulat, rp(p_c_maelys, exhaustivite_designation, [en, 'MAELYS', [i13]])).
 
 % --- les postulats de clôture, avec leurs contre-exemples (INV-P1) ; ce sont des postulats d'essai, jamais des attestations ----------------------------------
-postulat(p_c_hildegarde, 'toutes les personnes nommees HILDEGARDE en fr sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_1, [cas_p_c_hildegarde], [contre_exemple_p_c_hildegarde]).
-postulat(p_c_ivon, 'toutes les personnes nommees IVON en en sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_1, [cas_p_c_ivon], [contre_exemple_p_c_ivon]).
-postulat(p_c_paris, 'toutes les personnes nommees PARIS en fr sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_1, [cas_p_c_paris], [contre_exemple_p_c_paris]).
-postulat(p_c_evrard, 'toutes les personnes nommees EVRARD en en sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_1, [cas_p_c_evrard], [contre_exemple_p_c_evrard]).
-postulat(p_c_jovin, 'toutes les personnes nommees JOVIN en fr sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_1, [cas_p_c_jovin], [contre_exemple_p_c_jovin]).
-postulat(p_c_kerlan, 'toutes les personnes nommees KERLAN en en sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_1, [cas_p_c_kerlan], [contre_exemple_p_c_kerlan]).
-postulat(p_c_landry, 'toutes les personnes nommees LANDRY en fr sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_1, [cas_p_c_landry], [contre_exemple_p_c_landry]).
-postulat(p_c_maelys, 'toutes les personnes nommees MAELYS en en sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_1, [cas_p_c_maelys], [contre_exemple_p_c_maelys]).
+postulat(p_c_hildegarde, 'toutes les personnes nommees HILDEGARDE en fr sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_2, [cas_p_c_hildegarde], [contre_exemple_p_c_hildegarde]).
+postulat(p_c_ivon, 'toutes les personnes nommees IVON en en sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_2, [cas_p_c_ivon], [contre_exemple_p_c_ivon]).
+postulat(p_c_paris, 'toutes les personnes nommees PARIS en fr sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_2, [cas_p_c_paris], [contre_exemple_p_c_paris]).
+postulat(p_c_evrard, 'toutes les personnes nommees EVRARD en en sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_2, [cas_p_c_evrard], [contre_exemple_p_c_evrard]).
+postulat(p_c_jovin, 'toutes les personnes nommees JOVIN en fr sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_2, [cas_p_c_jovin], [contre_exemple_p_c_jovin]).
+postulat(p_c_kerlan, 'toutes les personnes nommees KERLAN en en sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_2, [cas_p_c_kerlan], [contre_exemple_p_c_kerlan]).
+postulat(p_c_landry, 'toutes les personnes nommees LANDRY en fr sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_2, [cas_p_c_landry], [contre_exemple_p_c_landry]).
+postulat(p_c_maelys, 'toutes les personnes nommees MAELYS en en sont dans la liste declaree', 'postulat de cloture d essai de la campagne A : jamais une attestation empirique', ksa_2, [cas_p_c_maelys], [contre_exemple_p_c_maelys]).

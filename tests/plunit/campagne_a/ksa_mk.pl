@@ -3,7 +3,7 @@
 
     swipl -g main -t halt tests/plunit/campagne_a/ksa_mk.pl -- [--ksa1] [--generes] [--n N] [--graines g1,g2,…] [--familles f1,…] [--ops mk1,mk2,…] [--sortie F.jsonl]
 
-    Pour chaque instance de base (les instances de KSA-1 sans interrupteur ni politique, puis N cas générés par famille et par graine, dans les deux modes) et chaque
+    Pour chaque instance de base (les instances de KSA-2 sans interrupteur ni politique, puis N cas générés par famille et par graine, dans les deux modes) et chaque
     opérateur, on énumère les SITES où l'opérateur s'applique (calculés sur les MARQUES de K, jamais sur une sortie du noyau), on exécute l'instance de base et
     l'instance mutée par le noyau (le harnais d'A2), et on vérifie l'EFFET EXIGÉ du § 5.1. Un site est `conforme` ou `violation(Raisons)` ; un opérateur sans site est
     `sans_site`. Le score d'un opérateur est conformes / sites. Le compte des sites MORDANTS (l'observation du noyau change : statut, hypothèses, postulats, erreur) dit si

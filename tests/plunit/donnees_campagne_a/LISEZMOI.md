@@ -1,16 +1,32 @@
-# KSA-1 : cas ciblés de la campagne A (lot A1)
+# KSA-2 : cas ciblés de la campagne A (lot A1, version KSA-2 du 17/12)
 
 Source : `SPEC_CAMPAGNE_A.md` (§ 2.5, § 3.1, § 3.2, § 7 ligne A1). Fichier : `ksa_cas.pl` (données seulement, chargeable
 par `swipl -g halt ksa_cas.pl`). Les attendus sont écrits à la main d'après le contrat (`docs/NOYAU_0_4.md`,
 `docs/POLITIQUE_PREFERENCE.md`, la spécification de campagne), **avant** toute exécution du noyau, de la référence ou de l'oracle.
 Un attendu ne change jamais d'après une sortie : un désaccord est escaladé ; une correction justifiée par le texte du contrat
-crée KSA-2 (l'ancienne version reste). Q-A1 (c) : couche I, constructeur inchangé.
+crée une version nouvelle (§ 3.3 de la spécification : l'ancienne reste). Q-A1 (c) : couche I, constructeur inchangé.
 
-## Effectifs (76 cas, § 3.1)
+## De KSA-1 à KSA-2 (17/12)
 
-f1 : 8 · f2 : 6 · f3 : 8 · f4 : 8 · f5 : 6 · f6 : 6 · f7 : 8 · f8 : 12 · f9 : 8 · f10 : 6. Les 31 cas du § 2.5 sont repris sous leurs
+Le jeu se nomme **KSA-2** depuis que des attendus ont été modifiés (adjudication INV-X2 de la couche C, ci-dessous) et qu'un cas a été ajouté (`f4_09`) : § 3.3 de la
+spécification de campagne. **KSA-1** reste identifiable : c'est le fichier `ksa_cas.pl` du commit du lot A1 (SHA-256
+`654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9`, aussi dans `version_jeu_anterieure/3` et dans le champ `jeu_anterieur` du manifeste d'export) ;
+les anciens attendus sont conservés en trace (`ksa_c_attendu_ancien/4`, `ksa_c_cloture_inv_x2/5`) ; les données et mesures déjà produites restent sous
+`/home/user/donnees/campagne_a/KSA-1/` (archive de KSA-1, non modifiée) ; les nouvelles sortent sous `.../KSA-2/`. L'étiquette est portée par `version_jeu/2`, le K de la
+campagne (`ksa(KSA-2, …)`), les manifestes et le champ `jeu` de l'export, les configurations de la couche C (version `ksa_2` des jugements et postulats d'essai) et les
+scripts de mesure. Les noms de format (`KSA-export-1`) et de dossier (`ksa1/`) ne changent pas : ils nomment le format et le genre de source, non le jeu.
+
+**`f4_09`** (nouveau) : le séparateur du mutant MN12 proposé par le lot A5 (`tests/mutations/cas_proposes.pl`, `mn12_alias_pendant`). K : ALPHA clos sur i_a, BETA clos sur i_b,
+`distincts(i_x, i_y)` certain, alias seulement proposés (i_a, i_x) et (i_b, i_y) ; requête `meme(x, y)` entre les entités ALPHA et BETA. Attendu **déduit du contrat** (§ 6 : chaque couple de
+candidats certainement distincts « aux alias certains près » ; ici le couple (i_a, i_b) ne l'est pas, les alias qui joignent i_a à i_x et i_b à i_y n'étant pas certains)
+avant toute lecture d'une sortie : pas de réfutation documentaire, pas d'appui positif de `meme` (deux entités sans coréférence) : **`inconnue`**, sans hypothèse, dans les
+deux modes. Déduction sans ambiguïté, rien de non déductible.
+
+## Effectifs (77 cas, § 3.1)
+
+f1 : 8 · f2 : 6 · f3 : 8 · f4 : 9 · f5 : 6 · f6 : 6 · f7 : 8 · f8 : 12 · f9 : 8 · f10 : 6. Les 31 cas du § 2.5 sont repris sous leurs
 identifiants (`ca_01` à `ca_08`, `ch_01` à `ch_03`, `ci_01`, `ci_02`, `cf_01` à `cf_06`, `cf3_01` à `cf3_04`, `cp_01`, `cp_02`,
-`cf26_01` à `cf26_06`) ; les 45 autres s'appellent `f<famille>_<n>`. Rattachement : `ca_07`, `ca_08` en f10 ; `ca_02` en f1 ; `cf3_03` en f3 ;
+`cf26_01` à `cf26_06`) ; les 46 autres s'appellent `f<famille>_<n>` (dont `f4_09`, ajouté en KSA-2). Rattachement : `ca_07`, `ca_08` en f10 ; `ca_02` en f1 ; `cf3_03` en f3 ;
 `cf3_04` en f5 ; `cf3_01`, `cf3_02` en f8 ; `ca_03` à `ca_06`, `cp_01`, `cp_02` en f7.
 
 ## Format
@@ -76,8 +92,8 @@ comptées) contredisait donc le contrat. Correction :
    11 `rd` + 8 `rp` = 19 ; en `attestees_seules`, les 3 `rd` proposées sont des hypothèses, invisibles hors `complet` : 16. Le compteur du manifeste est ce champ. L'ancienne lecture (17 / 14, par couple langue-clé)
    est exclue par AFF-4. (Le constructeur produit 19 et 16 : l'attendu est écrit d'après le tableau de la spécification ; la concordance n'est pas un ajustement.)
 5. **Vue croisée I/C** (`ksa_c_vue/3`) : inchangée pour `complet` et `attestees_seules` (elle ne comptait que les clôtures conformes) ; ajout de la vue `inv_x2` = celle de `complet`.
-6. **Traces** : les anciens attendus restent dans `ksa_c_attendu_ancien/4` ; les deux clôtures non conformes dans `ksa_c_cloture_inv_x2/5`. Le jeu garde l'étiquette KSA-1 (décision de l'orchestrateur ;
-   la règle de versionnage du § 3.3 de la spécification de campagne y verrait une KSA-2 : à confirmer).
+6. **Traces** : les anciens attendus restent dans `ksa_c_attendu_ancien/4` ; les deux clôtures non conformes dans `ksa_c_cloture_inv_x2/5`. Décision de l'orchestrateur (17/12) : cette adjudication
+   change des attendus ; le jeu devient donc **KSA-2** (§ 3.3), KSA-1 restant identifiable (voir « De KSA-1 à KSA-2 »).
 
 Règles citées : `spec_k_6_3`, `inv_x2`, `adjudication_17_12`, `aff4_deux_sources` (`ksa_regle/3`). Tests : `tests/plunit/test_campagne_a_couche_c.pl` (tests `neg_*` pour la configuration négative).
 

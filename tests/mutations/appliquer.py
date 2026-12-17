@@ -1,6 +1,6 @@
 """Campagne A, lot A5 : applique les mutants (tests/mutations/mutants.py) : écrit, pour chacun, une COPIE modifiée du ou des fichiers du dépôt, son diff, ses empreintes.
 
-    python3 tests/mutations/appliquer.py [--dest /home/user/donnees/campagne_a/KSA-1/mutants] [--id MN1,MN2,…]
+    python3 tests/mutations/appliquer.py [--dest /home/user/donnees/campagne_a/KSA-2/mutants] [--id MN1,MN2,…]
 
 Sortie, par mutant : <dest>/<id>/<chemin du fichier dans le dépôt> (la copie modifiée), <dest>/<id>/diff.patch, <dest>/<id>/SHA256SUMS (original et muté),
 <dest>/<id>/mutant.json. Aucun fichier du dépôt n'est modifié ; une destination dans le dépôt est refusée. Un remplacement dont l'ancien texte n'apparaît pas exactement
@@ -16,7 +16,7 @@ DEPOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mutants import MUTANTS  # noqa: E402
 
-DEST_DEFAUT = Path("/home/user/donnees/campagne_a/KSA-1/mutants")
+DEST_DEFAUT = Path("/home/user/donnees/campagne_a/KSA-2/mutants")
 
 
 def sha(t: bytes) -> str:

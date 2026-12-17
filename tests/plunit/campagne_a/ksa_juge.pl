@@ -3,9 +3,9 @@
 
     swipl -g main -t halt tests/plunit/campagne_a/ksa_juge.pl -- [--cas Id1,Id2,…] [--sortie FICHIER.jsonl]
     swipl -g main -t halt tests/plunit/campagne_a/ksa_juge.pl -- --attendus FICHIER.jsonl
-        (exporte, pour chaque instance de KSA-1, l'attendu qui s'y applique, mis en texte normalisé : lu par tests/mutations/juge_o1.py)
+        (exporte, pour chaque instance de KSA-2, l'attendu qui s'y applique, mis en texte normalisé : lu par tests/mutations/juge_o1.py)
 
-    Pour chaque instance de KSA-1 que le harnais exécute (ksa_instances.pl, ksa_harnais.pl), le juge compare le résultat du NOYAU aux ATTENDUS
+    Pour chaque instance de KSA-2 que le harnais exécute (ksa_instances.pl, ksa_harnais.pl), le juge compare le résultat du NOYAU aux ATTENDUS
     FIGÉS d'A1 (tests/plunit/donnees_campagne_a/ksa_cas.pl). Il n'écrit et ne modifie aucun attendu ; il ne lit jamais une sortie pour
     la changer en attendu. Le noyau jugé est celui que les chemins relatifs du harnais désignent : le dépôt, ou, pour un mutant, la copie de
     l'arbre où le fichier muté a été posé (tests/mutations/mesurer.py).

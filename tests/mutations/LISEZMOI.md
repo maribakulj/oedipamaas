@@ -1,7 +1,7 @@
 # Campagne A, lot A5 : mutations (SPEC_CAMPAGNE_A.md, § 5, § 7 ligne A5)
 
 Aucun mutant n'est dans le dépôt : `mutants.py` ne contient que des remplacements de texte ; les copies modifiées, les diff et les empreintes sont écrits sous
-`/home/user/donnees/campagne_a/KSA-1/mutants/<id>/`. Le tableau des scores est `/home/user/donnees/campagne_a/KSA-1/mutants/SCORES.md`.
+`/home/user/donnees/campagne_a/KSA-2/mutants/<id>/`. Le tableau des scores est `/home/user/donnees/campagne_a/KSA-2/mutants/SCORES.md`.
 
 | fichier | rôle |
 |---|---|

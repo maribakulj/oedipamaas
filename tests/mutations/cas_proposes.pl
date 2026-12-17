@@ -20,6 +20,9 @@
 % la distinction documentaire de ALPHA et de BETA exige un `distincts` certain entre les classes d'alias CERTAINS de i_a et de i_b : il n'y en a pas (les alias qui relient
 % i_a à i_x et i_b à i_y sont seulement proposés). Donc aucune réfutation documentaire de meme(x, y) : le statut n'est PAS `ecartee`. Le mutant MN12 (alias quelconques)
 % voit la distinction (i_x et i_y sont distincts), et D26 ne l'en empêche pas (i_a et i_b ne sont reliés par aucune chaîne d'alias) : il rend `ecartee`.
+% ADOPTÉ DANS KSA-2 sous `f4_09` (tests/plunit/donnees_campagne_a/ksa_cas.pl) : ATTENDU `inconnue` dans les deux modes, sans hypothèse, déduit du contrat (§ 6, « chaque couple de
+% candidats est certainement distincts (aux alias certains près) » : (i_a, i_b) ne l'est pas ; NOYAU.md § 4.1 : appui positif de `meme` = même classe, ici deux entités sans
+% coréférence ; § 4.4 : « rien de cela » = `inconnue`). Règles : n6_doc, n6_alias_certains, n6_doc_refute, spec_s_def, n34_statuts. Écrit avant toute lecture d'une sortie.
 % CF-05/CF-06 ne le séparent pas : l'alias y relie directement i_d à i_g, ce que D26 (alias quelconques) exclut dans l'original comme dans le mutant.
 cas_propose(mn12_alias_pendant, 'MN12',
     [att(designe(en,'ALPHA',i_a), r_a), att(exhaustif(designe(en,'ALPHA')), r_xa),
