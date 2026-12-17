@@ -2,13 +2,17 @@
 # Construit la base compilée de la CI (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl, ...) à partir des
 # EXTRAITS REDISTRIBUABLES de tests/donnees_ci/ (outils/ci/extraire_donnees_ci.py), jamais des ressources intégrales.
 #
-#   outils/ci/construire_base_ci.sh DOSSIER_DE_LA_BASE
+#   OEDIPAMAAS_MORPHOSEM_XLS=/chemin/morphosemantic-links.xls SHA_MORPHOSEM=<sha256> outils/ci/construire_base_ci.sh DOSSIER_DE_LA_BASE
 #
 # Ce sont les étapes de docs/INSTALLATION.md (« Base compilée »), puis celles que les outils décrivent en tête de leurs
 # fichiers (lecture des libellés, définitions, requêtes compilées), sur les extraits. Écarts avec la base intégrale, tous
 # déclarés :
-#   - les liens morphosémantiques de Princeton ne sont pas redistribués : ressources.pl est compilé SANS eux
-#     (compiler_ressources.py --sans-morphosemantique ; morphosem/5 échoue) ;
+#   - les liens morphosémantiques de Princeton (morphosemantic-links.xls) ne sont PAS dans le dépôt (leur licence n'est pas vérifiée :
+#     le README de Princeton n'en mentionne aucune ; tests/donnees_ci/LICENCES.md). Comme les modèles d'UDPipe, la CI les TÉLÉCHARGE
+#     à chaque exécution (.github/workflows/tests.yml : MORPHOSEM_URL, SHA_MORPHOSEM) et ce script les exige : le chemin du fichier
+#     (OEDIPAMAAS_MORPHOSEM_XLS) et son empreinte SHA-256 attendue (SHA_MORPHOSEM) sont des variables explicites ; si le fichier manque
+#     ou si son empreinte diffère, le script ÉCHOUE, sans repli vers --sans-morphosemantique. ressources.pl est compilé AVEC les liens
+#     (morphosem/5 non vide ; demande xlrd, dépendance de compilation, épinglée dans outils/ci/requirements-ci.in) ;
 #   - les libellés d'Iconclass sont lus par UDPipe 1 (OEDIPAMAAS_LIBELLES_UDPIPE=1) et non par Stanza, le lecteur de la base
 #     intégrale (D18) : la CI n'a pas les modèles de Stanza ;
 #   - les trois maillons dérivés du code (libelles_lus.pl, definitions_index.pl, requetes_index.pl) sont produits par
@@ -23,14 +27,18 @@
 #     passera au registre extrait (même procédure que les autres extraits : outils/ci/extraire_donnees_ci.py). Le chemin avec
 #     registre (defauts_ressource.pl, C14) est couvert par des tests sur un registre synthétique ;
 #   - tout vient d'extraits : peu de notations, un WordNet restreint.
-# Demande : swipl, python3 avec janus-swi, et UDPipe (OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES) pour la lecture des libellés.
+# Demande : swipl, python3 avec janus-swi et xlrd, UDPipe (OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES) pour la lecture des libellés, et le
+# fichier des liens morphosémantiques (OEDIPAMAAS_MORPHOSEM_XLS, SHA_MORPHOSEM).
 set -euo pipefail
 
 RACINE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-BASE="${1:?usage : construire_base_ci.sh DOSSIER_DE_LA_BASE}"
+BASE="${1:?usage : OEDIPAMAAS_MORPHOSEM_XLS=FICHIER SHA_MORPHOSEM=EMPREINTE construire_base_ci.sh DOSSIER_DE_LA_BASE}"
 D="$RACINE/tests/donnees_ci"
 : "${OEDIPAMAAS_UDPIPE:?OEDIPAMAAS_UDPIPE (le binaire d'UDPipe) est requis pour lire les libellés}"
 : "${OEDIPAMAAS_MODELES:?OEDIPAMAAS_MODELES (le dossier des modèles d'UDPipe) est requis}"
+: "${OEDIPAMAAS_MORPHOSEM_XLS:?OEDIPAMAAS_MORPHOSEM_XLS (le fichier morphosemantic-links.xls de Princeton, téléchargé ; jamais dans le dépôt) est requis : la base de la CI est compilée avec les liens morphosémantiques, sans repli}"
+: "${SHA_MORPHOSEM:?SHA_MORPHOSEM (empreinte SHA-256 attendue de morphosemantic-links.xls) est requise}"
+test -f "$OEDIPAMAAS_MORPHOSEM_XLS" || { echo "base de la CI : le fichier des liens morphosémantiques est absent : $OEDIPAMAAS_MORPHOSEM_XLS (pas de repli vers --sans-morphosemantique)" >&2; exit 1; }
 
 mkdir -p "$BASE"
 BASE="$(cd "$BASE" && pwd)"
@@ -42,10 +50,19 @@ export LC_ALL=C.UTF-8
 # WOLF dans la disposition que lit compiler_ressources.py (omw/omw-1.4/fra/wn-data-fra.tab)
 mkdir -p "$TMP/ressources/omw/omw-1.4/fra"
 cp "$D/wolf/wn-data-fra.tab" "$TMP/ressources/omw/omw-1.4/fra/"
+# les liens morphosémantiques : COPIÉS puis contrôlés (l'empreinte est celle du fichier que le compilateur lira), jamais lus sans contrôle
+cp "$OEDIPAMAAS_MORPHOSEM_XLS" "$TMP/ressources/morphosemantic-links.xls"
+SHA_EFFECTIF="$(sha256sum "$TMP/ressources/morphosemantic-links.xls" | cut -d' ' -f1)"
+if [ "$SHA_EFFECTIF" != "$SHA_MORPHOSEM" ]; then
+  echo "base de la CI : morphosemantic-links.xls : empreinte SHA-256 différente de celle attendue (pas de repli vers --sans-morphosemantique)" >&2
+  echo "  attendue : $SHA_MORPHOSEM" >&2
+  echo "  effective : $SHA_EFFECTIF  ($OEDIPAMAAS_MORPHOSEM_XLS)" >&2
+  exit 1
+fi
 
 python3 -m oedipamaas.socle.compiler_iconclass "$D/iconclass" "$BASE"
 python3 -m oedipamaas.socle.compiler_wordnet "$D/wordnet/prolog" "$D/wordnet/dict" "$BASE"
-python3 -m oedipamaas.socle.compiler_ressources "$TMP/ressources" "$BASE" --sans-morphosemantique
+python3 -m oedipamaas.socle.compiler_ressources "$TMP/ressources" "$BASE"      # SANS --sans-morphosemantique : le fichier est exigé, sans repli
 (cd "$BASE" && swipl -g "qcompile('iconclass.pl'), qcompile('wordnet.pl'), qcompile('ressources.pl')" -t halt)
 python3 -m oedipamaas.socle.construire_base "$BASE"
 # la chaîne des trois maillons (libelles_lus, definitions_index, requetes_index), refaite en entier par le script de la base, avec UDPipe 1
@@ -58,6 +75,11 @@ case "$CONTROLE" in *"chaîne à jour"*) ;; *) echo "base de la CI : le contrôl
 # l'absence du registre est déclarée dans l'empreinte de l'index, et aucun fichier de défauts n'est dans la base de la CI
 grep -q 'sans_registre' "$BASE/requetes_index.code.empreinte" || { echo "base de la CI : requetes_index.code.empreinte ne déclare pas sans_registre" >&2; exit 1; }
 test ! -e "$BASE/defauts_ressource.pl" || { echo "base de la CI : defauts_ressource.pl ne doit pas figurer dans la base de la CI (la CI déclare l'absence du registre)" >&2; exit 1; }
+
+# les liens sont bien compilés : le manifeste le dit, le compte est non nul, ressources.pl porte des faits morphosem/5
+python3 -c 'import json, sys; m = json.load(open(sys.argv[1], encoding="utf-8")); assert m["morphosem_compile"] is True and m["comptes"]["morphosem"] > 0, m' \
+  "$BASE/manifeste-ressources.json" || { echo "base de la CI : ressources compilées sans liens morphosémantiques" >&2; exit 1; }
+grep -q '^morphosem(' "$BASE/ressources.pl" || { echo "base de la CI : ressources.pl ne porte aucun fait morphosem/5" >&2; exit 1; }
 
 for f in iconclass.qlf wordnet.qlf ressources.qlf libelles_lus.pl libelles_lus.code.empreinte definitions_index.pl definitions_index.code.empreinte \
          requetes_index.pl requetes_index.code.empreinte; do

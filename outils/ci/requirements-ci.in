@@ -5,6 +5,12 @@
 # « CI : versions de référence et compatibilité »). Aucune dépendance du moteur n'y est ajoutée : ce sont les mêmes paquets
 # que le workflow installait sans version (janus-swi, pytest, numpy), plus leurs dépendances transitives, plus setuptools.
 #
+# xlrd 2.0.2 : lit morphosemantic-links.xls quand outils/ci/construire_base_ci.sh compile les liens morphosémantiques de la base de la CI
+# (oedipamaas/socle/compiler_ressources.py, « dépendance de compilation seulement »). Ce n'est PAS une nouvelle dépendance du projet :
+# xlrd est déjà déclaré pour la compilation (pyproject.toml, extras « compilation » ; docs/AUDIT_LANGAGES.md, § 1.3 ligne 13 et § 1.5). Il entre
+# seulement ici dans l'environnement ÉPINGLÉ de la CI, qui ne l'installait pas : la CI télécharge le fichier de Princeton à chaque
+# exécution (.github/workflows/tests.yml, MORPHOSEM_URL ; tests/donnees_ci/LICENCES.md) et le compile avec les liens.
+#
 # setuptools, l'outil de construction, est dans requirements-ci-build.in (installé avant : voir ce fichier).
 janus-swi==1.5.3
 numpy==2.5.3
@@ -13,3 +19,4 @@ iniconfig==2.3.0
 packaging==26.3
 pluggy==1.6.0
 Pygments==2.21.0
+xlrd==2.0.2
