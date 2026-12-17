@@ -1,0 +1,208 @@
+{
+ "anti_troncature": {
+  "total_aretes_dedoublonnees_comptees": 64152,
+  "tranches_aretes_ecart": [],
+  "tranches_controlees": 100,
+  "tranches_termes_ecart": []
+ },
+ "comparaison_2019": {
+  "aretes_2019_entre_concepts_communs": 50704,
+  "aretes_2026": 64152,
+  "aretes_2026_entre_concepts_communs": 34914,
+  "aretes_communes": 50044,
+  "aretes_generiques_2019": 50818,
+  "communs": 46008,
+  "concepts_2019": 46228,
+  "concepts_2026": 59414,
+  "concepts_avec_terme_en_2019": 47004,
+  "concepts_avec_terme_en_2026": 59413,
+  "concepts_avec_terme_en_communs_aux_deux": 46781,
+  "concepts_avec_terme_fr_2019": 10662,
+  "concepts_avec_terme_fr_2026": 18427,
+  "concepts_avec_terme_fr_communs_aux_deux": 10628,
+  "couples_concept_forme_en": {
+   "2019": 152275,
+   "2026": 161288,
+   "communs": 148917
+  },
+  "couples_concept_forme_fr": {
+   "2019": 13411,
+   "2026": 15080,
+   "communs": 13045
+  },
+  "prefLabel_en": {
+   "2019": 44710,
+   "2026": 56998,
+   "communs": 42603
+  },
+  "prefLabel_fr": {
+   "2019": 10175,
+   "2026": 11222,
+   "communs": 9804
+  },
+  "seulement_2019": 220,
+  "seulement_2026": 13406
+ },
+ "comptes": {
+  "aretes": 64152,
+  "concepts": 59414,
+  "concepts_avec_parent": 59305,
+  "concepts_avec_plusieurs_prefLabel_meme_langue": 15671,
+  "concepts_avec_prefLabel_en": 58487,
+  "concepts_avec_prefLabel_fr": 17650,
+  "concepts_avec_terme_en": 59413,
+  "concepts_avec_terme_fr": 18427,
+  "concepts_avec_terme_fr_et_en": 18427,
+  "liens_par_langue_et_statut": {
+   "en_altLabel": 113018,
+   "en_prefLabel": 76776,
+   "fr_altLabel": 4644,
+   "fr_prefLabel": 17881
+  }
+ },
+ "perimetre": {
+  "concepts_extraits": 59414,
+  "dont_deja_dans_concepts": 1,
+  "ecart_total_moins_concepts": 14,
+  "hors_plage_bas": 0,
+  "hors_plage_haut": 0,
+  "noeuds_e55_sans_p190_entier": 15,
+  "total_e55_type_aat": 59428
+ },
+ "refs": {
+  "concepts_2019": 46228,
+  "concepts_fr_reference": 18426,
+  "concepts_reference": 59412
+ },
+ "verification_vocab_getty_json": {
+  "detail": [
+   {
+    "concept": "300011125",
+    "differences_termes": {
+     "extraction_seulement": [],
+     "json_seulement": [],
+     "statut_ou_forme_different": []
+    },
+    "label_json": "muscovite (mica)",
+    "parents_extraction": [
+     "300011124",
+     "300379792"
+    ],
+    "parents_identiques": true,
+    "parents_json": [
+     "300011124",
+     "300379792"
+    ],
+    "termes_en_preferes": [
+     "muscovite (mica)"
+    ],
+    "termes_fr": [],
+    "termes_identiques": true,
+    "termes_json": 6,
+    "termes_k": 6
+   },
+   {
+    "concept": "300015372",
+    "differences_termes": {
+     "extraction_seulement": [],
+     "json_seulement": [],
+     "statut_ou_forme_different": []
+    },
+    "label_json": "pollutants",
+    "parents_extraction": [
+     "300015352"
+    ],
+    "parents_identiques": true,
+    "parents_json": [
+     "300015352"
+    ],
+    "termes_en_preferes": [
+     "pollutants"
+    ],
+    "termes_fr": [],
+    "termes_identiques": true,
+    "termes_json": 2,
+    "termes_k": 2
+   },
+   {
+    "concept": "300194507",
+    "differences_termes": {
+     "extraction_seulement": [],
+     "json_seulement": [],
+     "statut_ou_forme_different": []
+    },
+    "label_json": "<containers by form>",
+    "parents_extraction": [
+     "300197197"
+    ],
+    "parents_identiques": true,
+    "parents_json": [
+     "300197197"
+    ],
+    "termes_en_preferes": [
+     "<containers by form>"
+    ],
+    "termes_fr": [
+     "<contenants selon la fonction>"
+    ],
+    "termes_identiques": true,
+    "termes_json": 2,
+    "termes_k": 2
+   },
+   {
+    "concept": "300227821",
+    "differences_termes": {
+     "extraction_seulement": [],
+     "json_seulement": [],
+     "statut_ou_forme_different": []
+    },
+    "label_json": "runnered vehicles",
+    "parents_extraction": [
+     "300215717"
+    ],
+    "parents_identiques": true,
+    "parents_json": [
+     "300215717"
+    ],
+    "termes_en_preferes": [
+     "runnered vehicles"
+    ],
+    "termes_fr": [],
+    "termes_identiques": true,
+    "termes_json": 3,
+    "termes_k": 3
+   },
+   {
+    "concept": "300380054",
+    "differences_termes": {
+     "extraction_seulement": [],
+     "json_seulement": [],
+     "statut_ou_forme_different": []
+    },
+    "label_json": "fluorescent paint",
+    "parents_extraction": [
+     "300015073"
+    ],
+    "parents_identiques": true,
+    "parents_json": [
+     "300015073"
+    ],
+    "termes_en_preferes": [
+     "fluorescent paint"
+    ],
+    "termes_fr": [],
+    "termes_identiques": true,
+    "termes_json": 4,
+    "termes_k": 4
+   }
+  ],
+  "graine": 20261217,
+  "tirage": [
+   "300011125",
+   "300015372",
+   "300194507",
+   "300227821",
+   "300380054"
+  ]
+ }
+}

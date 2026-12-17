@@ -1,0 +1,68 @@
+{
+ "anomalies": {},
+ "aretes": 64152,
+ "aretes_ecartees_extremite_hors_concepts": 0,
+ "compte_par_membre": {
+  "AATOut_1Subjects.nt": 120661,
+  "AATOut_2Terms.nt": 424638,
+  "AATOut_HierarchicalRels.nt": 64152
+ },
+ "concepts": 59414,
+ "concepts_avec_parent": 59305,
+ "concepts_avec_plusieurs_prefLabel_meme_langue": 15671,
+ "concepts_avec_prefLabel_en": 58487,
+ "concepts_avec_prefLabel_fr": 17650,
+ "concepts_avec_terme_en": 59413,
+ "concepts_avec_terme_fr": 18427,
+ "concepts_avec_terme_fr_et_en": 18427,
+ "concepts_par_type_specifique": {
+  "Facet": 8,
+  "GuideTerm": 1785,
+  "Hierarchy": 40
+ },
+ "concepts_sans_type_specifique_(Concept seul)": 57581,
+ "concepts_types_p2_bruts": {
+  "300055147": 3,
+  "300379842": 2362,
+  "300386699": 8,
+  "300386700": 1785,
+  "300404629": 59414,
+  "300435108": 1188,
+  "300435109": 1067,
+  "300449152": 11570,
+  "300458857": 57581,
+  "300458867": 40
+ },
+ "empreintes_membres_nt": {
+  "AATOut_1Subjects.nt": "919cc3f1f0c8791affdb2f1d4757eea214971653a85d0b782059717867144e26",
+  "AATOut_2Terms.nt": "53256dc5836a3d35ef53eb452025a08978ac600bb62875da944ece29f58126cd",
+  "AATOut_HierarchicalRels.nt": "603156a21ecee2bc9f6c8b3988e4e266ef959929c99efb7f735f192924d5b02d"
+ },
+ "entrees": {
+  "manifeste_extraction.json": "45c3171fca63bc8dc85fca7ca5214d9e39955c8b976c4cff962350799089916e"
+ },
+ "liens_altLabel": 117662,
+ "liens_concept_terme_fr_en": 212319,
+ "liens_par_langue_et_statut": {
+  "en_altLabel": 113018,
+  "en_prefLabel": 76776,
+  "fr_altLabel": 4644,
+  "fr_prefLabel": 17881
+ },
+ "liens_prefLabel": 94657,
+ "lignes_brutes_termes": 378208,
+ "termes_distincts": 212319,
+ "zip": {
+  "chemin": "/home/user/donnees/ressources/aat_getty_202612/explicit_getty202612.zip",
+  "date_membres": [
+   2026,
+   12,
+   17,
+   0,
+   0,
+   0
+  ],
+  "sha256": "62659e79d81635a8506cb6c8eb4b5b73e46c9d5c3bd442064f0cbbcaf3e4b940",
+  "taille": 4503794
+ }
+}
