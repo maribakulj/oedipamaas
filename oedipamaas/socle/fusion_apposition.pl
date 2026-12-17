@@ -47,6 +47,7 @@
 :- use_module(library(error)).
 :- use_module(fidelite, []).
 :- use_module(analyse_corrigee, []).
+:- use_module(renforcement, []).
 :- use_module(requetes, []).
 :- use_module(requetes_iconclass, []).
 
@@ -276,12 +277,13 @@ garde_k7(Cs) :-
     forall(( member(compilation(N, L, _, _, _, _, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs) ),
            ( findall(apposition_fusionnee(G, R, Ds), member(apposition_fusionnee(G, R, Ds), Rs), Notes), garde_k7_ligne(N-L, Notes, Rs) )).
 
-% detecteurs_coherents(+Compilations) : l'invariant K-10 (L3-21), renforcé par L3-23 (R1) : une ligne compilee ne porte QUE DES NOTES (analyse_corrigee:note/1) ; en particulier aucune erreur de
+% detecteurs_coherents(+Compilations) : l'invariant K-10 (L3-21), renforcé par L3-23 (R1) : une ligne compilee ne porte QUE DES NOTES au sens de F-28 R1 (renforcement:note_de_compilation/1 : analyse_corrigee:note/1 ou renforcee(_)) ; en particulier aucune erreur de
 % détecteur (detecteur_en_erreur(_, _), detecteur_en_echec(_)), ni nouvelle(_) ni exception(_) ; échoue sinon (la liste des lignes fautives par detecteurs_incoherents/2)
 detecteurs_coherents(Cs) :- detecteurs_incoherents(Cs, []).
 detecteurs_incoherents(Cs, Ls) :-
     findall(N-L, ( member(compilation(N, L, _, _, _, compilee, Rs, _), Cs), member(R, Rs), raison_qui_n_est_pas_une_note(R) ), Ls0), sort(Ls0, Ls).
-raison_qui_n_est_pas_une_note(R) :- \+ ( nonvar(R), analyse_corrigee:note(R) ).
+% F-28 R1 (décision L3-27 A) : « une note » est renforcement:note_de_compilation/1 (analyse_corrigee:note/1 ou renforcee(_)), jamais la seule liste d'analyse_corrigee : une note renforcee(_) ne change pas le statut
+raison_qui_n_est_pas_une_note(R) :- \+ ( nonvar(R), renforcement:note_de_compilation(R) ).
 
 % retrogradees_a_l_entree(+Compilations, -Cles) : les lignes (N-L) compilee qui portent une raison qui n'est pas une note, donc que corriger_appositions/2 rétrograde à partielle dès l'entrée (K-10,
 % R1 ; L3-23, R2). Sur l'index, la liste est vide : une rétrogradation d'entrée masquerait un défaut en amont (un détecteur qui pose une erreur sans rétrograder).
@@ -334,7 +336,9 @@ corriger_divergence_apres_fusion(Cs0, Cs) :-
     ;   maplist(raison_apres_fusion(Ds), Cs0, Cs)
     ).
 
-est_une_note(R) :- nonvar(R), R = apposition_fusionnee(_, _, _).
+% les notes qui restent les dernières raisons (étape 4) : apposition_fusionnee/3 et, depuis F-28 R1 (L3-27 A), toute note renforcee(_) (renforcement:note_de_renforcement/1) ; les autres notes d'analyse_corrigee
+% (limite_necessaire, lemme_corrige…) gardent leur place d'avant la raison : l'ordre des raisons de l'index ne change pas
+est_une_note(R) :- nonvar(R), ( R = apposition_fusionnee(_, _, _) ; renforcement:note_de_renforcement(R) ), !.
 
 % les suffisantes (sans doublon) de toutes les lignes compilee ou partielle de la clé (N, L)
 suffisantes_de_la_notation(Cs, N, L, Fs) :-

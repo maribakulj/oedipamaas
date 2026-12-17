@@ -146,7 +146,9 @@ comptes_du_lot3(Cs2, Cs) :-
 % error(detecteur_en_erreur_sur_une_compilee(Cle, Lignes), _) sinon : aucun index n'est écrit) ; R2 : le compte des lignes compilee que la fusion a rétrogradées à l'entrée (0 attendu) est dit sur la sortie d'erreur.
 controler_invariants_k10(Entree, Final) :-
     fusion_apposition:retrogradees_a_l_entree(Entree, Rg), length(Rg, NRg),
-    format(user_error, "lot 3 suite : K-10, lignes compilee retrogradees a l'entree de la fusion (R2) : ~d~n", [NRg]),
+    findall(C, ( member(C, Entree), C = compilation(N, L, _, _, _, compilee, _, _), memberchk(N-L, Rg) ), Retrogradees),
+    texte_part_renforcee(Retrogradees, PartRg),
+    format(user_error, "lot 3 suite : K-10, lignes compilee retrogradees a l'entree de la fusion (R2) : ~d ; ~w~n", [NRg, PartRg]),
     (   fusion_apposition:detecteurs_coherents(Final)
     ->  format(user_error, "lot 3 suite : INVARIANT K-10 et R1 (une compilee ne porte que des notes) : 0 ligne fautive~n", [])
     ;   fusion_apposition:detecteurs_incoherents(Final, Ls),
@@ -159,7 +161,8 @@ controler_invariants_k10(Entree, Final) :-
 comptes_du_lot3_suite(Cs2, Cs3, Cs4, Cs5, Cs) :-
     forall(member(Nom-Liste, [apres_lot2-Cs2, apres_c20_c21-Cs3, apres_c22_c23_l3_14-Cs4, apres_fusion-Cs5, final-Cs]),
            (   findall(St-L, member(compilation(_, L, _, _, _, St, _, _), Liste), Ks0), msort(Ks0, Ks), clumped(Ks, Cl),
-               format(user_error, "lot 3 suite : statuts (statut-langue : nombre) ~w : ~q~n", [Nom, Cl]) )),
+               texte_part_renforcee(Liste, PartCompilee),
+               format(user_error, "lot 3 suite : statuts (statut-langue : nombre) ~w : ~q ; ~w~n", [Nom, Cl, PartCompilee]) )),
     forall(member(Motif-Etiquette, [ genitif_de_nom_d_action(_, _)-c22, suffisante_insatisfiable(_, _)-c23, identite_hors_domaine(_, _)-identite_hors_domaine,
                                      renforcement_non_inscrit(_)-renforcement_non_inscrit, apposition_fusionnee(_, _, _)-apposition_fusionnee,
                                      divergence_des_langues_apres_fusion-divergence_des_langues_apres_fusion,
@@ -173,24 +176,38 @@ comptes_du_lot3_suite(Cs2, Cs3, Cs4, Cs5, Cs) :-
                                      preposition_introuvable(_)-preposition_introuvable ]),
            (   findall(L, ( member(z(compilation(_, L, _, _, _, compilee, _, _), _, _, compilation(_, _, _, _, _, _, Rs, _)), Z), memberchk(Motif, Rs) ), Ls0), msort(Ls0, Ls), clumped(Ls, ClL),
                findall(L, ( member(z(_, compilation(_, L, _, _, _, compilee, _, _), _, compilation(_, _, _, _, _, _, Rs, _)), Z), memberchk(Motif, Rs) ), Ls1), msort(Ls1, Ls2), clumped(Ls2, ClL1),
-               format(user_error, "lot 3 suite : lignes compilee apres lot 2 qui recoivent ~w (langue : nombre) : ~q ; apres C20 et C21 : ~q~n", [Etiquette, ClL, ClL1]) )),
+               findall(C, ( member(z(C, _, _, compilation(_, _, _, _, _, _, Rs, _)), Z), C = compilation(_, _, _, _, _, compilee, _, _), memberchk(Motif, Rs) ), LignesL),
+               findall(C, ( member(z(_, C, _, compilation(_, _, _, _, _, _, Rs, _)), Z), C = compilation(_, _, _, _, _, compilee, _, _), memberchk(Motif, Rs) ), LignesL1),
+               texte_part_renforcee(LignesL, PartL), texte_part_renforcee(LignesL1, PartL1),
+               format(user_error, "lot 3 suite : lignes compilee apres lot 2 qui recoivent ~w (langue : nombre) : ~q ; apres C20 et C21 : ~q ; apres lot 2, ~w ; apres C20 et C21, ~w~n", [Etiquette, ClL, ClL1, PartL, PartL1]) )),
     % les transitions compilee -> partielle de l'étape (après C20 et C21 -> final), par ensemble de raisons nouvelles et par langue
     findall(Ds-L, ( member(z(_, compilation(_, L, _, _, _, compilee, _, _), _, compilation(_, _, _, _, _, partielle, Rs, _)), Z),
                     findall(D, ( member(D-Motif, [c22-genitif_de_nom_d_action(_, _), c23-suffisante_insatisfiable(_, _), identite_hors_domaine-identite_hors_domaine(_, _),
                                                   renforcement_non_inscrit-renforcement_non_inscrit(_),
                                                   divergence_apres_fusion-divergence_des_langues_apres_fusion, preposition_introuvable-preposition_introuvable(_)]), memberchk(Motif, Rs) ), Ds) ), Tr0),
     msort(Tr0, Tr1), clumped(Tr1, Tr),
-    length(Tr0, NTr), format(user_error, "lot 3 suite : ~d lignes compilee (apres C20 et C21) passent a partielle (raisons nouvelles-langue : nombre) : ~q~n", [NTr, Tr]),
+    findall(C, member(z(_, C, _, compilation(_, _, _, _, _, partielle, _, _)), Z), AvantPartielle), texte_part_renforcee(AvantPartielle, PartTr),
+    length(Tr0, NTr), format(user_error, "lot 3 suite : ~d lignes compilee (apres C20 et C21) passent a partielle (raisons nouvelles-langue : nombre) : ~q ; avant : ~w~n", [NTr, Tr, PartTr]),
     aggregate_all(count, member(z(_, compilation(_, _, _, _, _, partielle, _, _), _, compilation(_, _, _, _, _, compilee, _, _)), Z), PC),
-    format(user_error, "lot 3 suite : INVARIANT lignes partielle -> compilee : ~d~n", [PC]),
+    findall(C, member(z(_, compilation(_, _, _, _, _, partielle, _, _), _, C), Z), ApresCompilee), texte_part_renforcee(ApresCompilee, PartPC),
+    format(user_error, "lot 3 suite : INVARIANT lignes partielle -> compilee : ~d ; apres : ~w~n", [PC, PartPC]),
     aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), member(R, Rs), ( R = detecteur_en_erreur(Nm, _) ; R = detecteur_en_echec(Nm) ), memberchk(Nm, [c22, c23, l3_14, d_m1]) ), NE),
     format(user_error, "lot 3 suite : detecteur_en_erreur ou detecteur_en_echec (c22, c23, l3_14, d_m1) : ~d~n", [NE]),
     findall(St-L, ( member(compilation(_, L, _, _, _, St, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs) ), Fu0), msort(Fu0, Fu1), clumped(Fu1, Fu),
-    format(user_error, "lot 3 suite : lignes fusionnees (statut final-langue : nombre) : ~q~n", [Fu]),
+    findall(C, ( member(C, Cs), C = compilation(_, _, _, _, _, compilee, Rs, _), memberchk(apposition_fusionnee(_, _, _), Rs) ), Fusionnees), texte_part_renforcee(Fusionnees, PartFu),
+    format(user_error, "lot 3 suite : lignes fusionnees (statut final-langue : nombre) : ~q ; ~w~n", [Fu, PartFu]),
     aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), member(apposition_fusionnee(_, _, _), Rs) ), NNotes),
     format(user_error, "lot 3 suite : notes apposition_fusionnee (une par paire fusionnee) : ~d~n", [NNotes]),
-    aggregate_all(count, ( member(compilation(_, _, _, _, _, compilee, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs), memberchk(renforcee(_), Rs) ), NRenf),
+    renforcement:comptes_de_compilee(Fusionnees, comptes(_, RenfParLangue, _)), aggregate_all(sum(N), member(_-N, RenfParLangue), NRenf),   % F-28, L2 : la part renforcée par comptes_de_compilee/2
     format(user_error, "lot 3 suite : lignes compilee fusionnees qui portent aussi une note renforcee(_) : ~d~n", [NRenf]).
+
+% texte_part_renforcee(+Lignes, -Texte) : F-28, L2 (décision L3-27 B) : la part renforcée des lignes compilee de Lignes (les autres statuts sont ignorés), par
+% renforcement:comptes_de_compilee/2 (donc part_compilee/2), toujours dite, nulle comprise : « compilee : ~d, dont ~d renforcees (part renforcee : ~1f %) »
+texte_part_renforcee(Lignes, Texte) :-
+    renforcement:comptes_de_compilee(Lignes, comptes(Equivalentes, Renforcees, _)),
+    aggregate_all(sum(N), member(_-N, Equivalentes), Ne), aggregate_all(sum(N), member(_-N, Renforcees), Nr),
+    T is Ne + Nr, ( T =:= 0 -> Part = 0.0 ; Part is 100.0 * Nr / T ),
+    format(string(Texte), "compilee : ~d, dont ~d renforcees (part renforcee : ~1f %)", [T, Nr, Part]).
 
 % releve_des_defauts(+Base, +ApresVoisinage, +ApresC14, +Opt) : le relevé BASE/requetes_index.defauts.tsv, UNE LIGNE PAR LIGNE D'INDEX :
 %   - motif « designee » : chaque ligne (notation, langue) que le registre désigne, avec son statut avant et après C14 (changée ou non) ;
