@@ -7,7 +7,8 @@
 #
 # Ce qu'elle fait, dans l'ordre :
 #   1. retire de l'environnement les variables qui sautent ou réduisent des tests (liste ci-dessous), et le dit dans le journal ;
-#   2. refuse de commencer si une ressource intégrale, UDPipe ou un modèle manque (code 2) : jamais une campagne à moitié sautée ;
+#   2. refuse de commencer si une ressource intégrale, UDPipe, un modèle ou le fichier des liens morphosémantiques de Princeton
+#      (morphosemantic-links.xls, d'empreinte conforme) manque (code 2) : jamais une campagne à moitié sautée ;
 #   3. contrôle que les extraits redistribuables se reproduisent à l'octet près depuis les ressources intégrales
 #      (outils/ci/extraire_donnees_ci.py --verifier ; code 4 sinon) ;
 #   4. lance `python -m pytest -q -rs` sur TOUTE la suite (les tests plunit, dont la tranche verticale de K, y sont inclus) ;
@@ -45,6 +46,13 @@ export OEDIPAMAAS_BASE="${OEDIPAMAAS_BASE:-$DONNEES/base}"
 export OEDIPAMAAS_UDPIPE="${OEDIPAMAAS_UDPIPE:-$DONNEES/udpipe-src/src/udpipe}"
 export OEDIPAMAAS_MODELES="${OEDIPAMAAS_MODELES:-$DONNEES/udpipe-modeles}"
 export OEDIPAMAAS_CI_CHAINE=1          # la chaîne sur extraits est incluse, et un prérequis absent y est un échec
+# Les liens morphosémantiques de Princeton : la chaîne sur extraits construit la base de la CI (outils/ci/construire_base_ci.sh), qui les EXIGE,
+# sans repli vers --sans-morphosemantique (docs/INSTALLATION.md, « La CI et les extraits redistribuables »). Le fichier n'est pas dans le dépôt
+# (licence non vérifiée) : la copie locale des ressources, ou celle que l'environnement désigne. L'empreinte attendue a UNE source, le workflow
+# de la CI (.github/workflows/tests.yml, SHA_MORPHOSEM) : elle est lue là, jamais recopiée ici, et ne se surcharge pas par l'environnement.
+export OEDIPAMAAS_MORPHOSEM_XLS="${OEDIPAMAAS_MORPHOSEM_XLS:-$DONNEES/ressources/morphosemantic-links.xls}"
+SHA_MORPHOSEM="$(sed -n 's/^  SHA_MORPHOSEM: *\([0-9a-f]\{64\}\)\( .*\)\{0,1\}$/\1/p' "$RACINE/.github/workflows/tests.yml")"
+export SHA_MORPHOSEM
 export LC_ALL=C.UTF-8 LANG=C.UTF-8
 
 # --- 2. les prérequis -------------------------------------------------------------------------------------------------------
@@ -59,6 +67,13 @@ for f in "$ICONCLASS_DATA/notations.txt" "$WORDNET_PROLOG/wn_s.pl" "$WORDNET_DIC
          "$OEDIPAMAAS_MODELES/french-gsd-ud-2.5-191206.udpipe" "$OEDIPAMAAS_MODELES/english-ewt-ud-2.5-191206.udpipe"; do
   exige_fichier "$f"
 done
+if [ -z "$SHA_MORPHOSEM" ]; then
+  MANQUES+=(".github/workflows/tests.yml : SHA_MORPHOSEM introuvable (l'empreinte attendue de morphosemantic-links.xls)")
+elif [ ! -f "$OEDIPAMAAS_MORPHOSEM_XLS" ]; then
+  MANQUES+=("$OEDIPAMAAS_MORPHOSEM_XLS (les liens morphosémantiques de Princeton, morphosemantic-links.xls : OEDIPAMAAS_MORPHOSEM_XLS ; pas de repli)")
+elif [ "$(sha256sum "$OEDIPAMAAS_MORPHOSEM_XLS" | cut -d' ' -f1)" != "$SHA_MORPHOSEM" ]; then
+  MANQUES+=("$OEDIPAMAAS_MORPHOSEM_XLS : empreinte SHA-256 différente de celle du workflow ($SHA_MORPHOSEM)")
+fi
 [ -x "$OEDIPAMAAS_UDPIPE" ] || MANQUES+=("$OEDIPAMAAS_UDPIPE (exécutable)")
 command -v swipl >/dev/null 2>&1 || MANQUES+=("swipl")
 python3 -c "import pytest, janus_swi" 2>/dev/null || MANQUES+=("python3 avec pytest et janus_swi")
@@ -86,6 +101,7 @@ T0="$(date +%s)"
   echo "ressources        : $DONNEES"
   echo "base              : $OEDIPAMAAS_BASE"
   echo "udpipe            : $OEDIPAMAAS_UDPIPE ; modèles : $OEDIPAMAAS_MODELES"
+  echo "liens morphosém.  : $OEDIPAMAAS_MORPHOSEM_XLS (sha256 $SHA_MORPHOSEM, celui du workflow, contrôlé)"
   echo "variables retirées de l'environnement (saut ou réduction) : ${RETIREES[*]:-aucune}"
   if [ "$ARBRE" = "modifie" ]; then
     echo "ATTENTION : l'arbre de travail est modifié ; une campagne qui porte une publication se lance sur un arbre propre."

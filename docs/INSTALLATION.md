@@ -109,7 +109,7 @@ qui construisent la base (`chaine-complete-sur-extraits` et `compat-swipl`) le t
 ni dans le dépôt, ni dans un cache, ni dans un artefact. `outils/ci/construire_base_ci.sh` l'exige (`OEDIPAMAAS_MORPHOSEM_XLS`, le chemin du
 fichier, et `SHA_MORPHOSEM`, l'empreinte attendue) et compile `ressources.pl` AVEC les liens : un fichier absent, ou d'une autre empreinte,
 fait échouer la construction, **sans repli** vers `--sans-morphosemantique` (l'option de `compiler_ressources.py` reste, pour qui n'a pas le
-fichier et le dit ; la CI ne l'emploie plus). Le détecteur C22 exige `ressources:morphosem/5` chargé et non vide. `xlrd` (2.0.2), qui lit le
+fichier et le dit ; la CI ne l'emploie plus). Le détecteur C22, à venir (il n'est pas encore dans main), exigera `ressources:morphosem/5` chargé et non vide. `xlrd` (2.0.2), qui lit le
 `.xls`, est dans l'environnement épinglé de la CI (`outils/ci/requirements-ci.in`) : dépendance de compilation déjà déclarée
 (`pyproject.toml`, extras `compilation`), non une dépendance nouvelle du projet.
 
@@ -275,12 +275,20 @@ Sources de ce tableau (consultées le 14 décembre 2026) :
 
 **Aucune publication sans une campagne intégrale réussie sur le commit publié.** La campagne lance toute la suite sur les ressources
 intégrales, **sans aucune variable de saut ni de réduction** (`OEDIPAMAAS_K_SAUTER`, `OEDIPAMAAS_CAS_GENERATIFS`, `SEMREF_N`, etc.
-sont retirées de l'environnement, et le journal le dit), refuse de commencer si une ressource ou UDPipe manque, vérifie que les
-extraits de la CI se reproduisent, et range un journal daté :
+sont retirées de l'environnement, et le journal le dit), refuse de commencer si une ressource, UDPipe ou le fichier des liens morphosémantiques
+de Princeton manque, vérifie que les extraits de la CI se reproduisent, et range un journal daté :
 
 ```bash
 outils/campagne_integrale.sh            # journal dans /home/user/donnees/campagnes/campagne_AAAAMMJJ_HHMMSSZ_COMMIT.log (environ 25 minutes)
 ```
+
+**Les liens morphosémantiques.** La chaîne sur extraits que la campagne inclut construit la base de la CI avec `outils/ci/construire_base_ci.sh`,
+qui exige `morphosemantic-links.xls` (sans repli). La campagne pose donc `OEDIPAMAAS_MORPHOSEM_XLS` (par défaut
+`/home/user/donnees/ressources/morphosemantic-links.xls`, ou le dossier des données de la campagne, `OEDIPAMAAS_DONNEES` ; surchargeable par
+l'environnement) et `SHA_MORPHOSEM`, que le script **lit dans `.github/workflows/tests.yml`** (une seule source de vérité avec la CI ; elle ne se
+surcharge pas). Le fichier fait partie des prérequis vérifiés au départ : absent, ou d'une autre empreinte, la campagne s'arrête avec le code 2,
+avant tout test, sans repli vers une base sans liens. Le fichier vient de Princeton
+(`https://wordnetcode.princeton.edu/standoff-files/morphosemantic-links.xls`) et reste hors du dépôt.
 
 Codes de sortie : 0 tout réussi, aucun test sauté ; 1 des tests échouent ; 2 prérequis manquants ; 3 des tests sautés (un test sauté
 n'est pas un test réussi) ; 4 les extraits ne se reproduisent pas. Chaque campagne ajoute une ligne à
