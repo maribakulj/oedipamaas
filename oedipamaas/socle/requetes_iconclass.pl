@@ -34,7 +34,9 @@
     sur les compilations qu'elle calcule, d'après le registre de la base (fidelite:charger_registre_de_la_base/1) ou son absence déclarée. compiler/3, seul, n'applique ni C8, ni C9, ni C14.
     Lot 2 (C15 à C19 : negation_de_modificateur(Mot), genitif_lu_comme_identite(X, Y), absolue_lue_comme_apposition(X, Y), repere_temporel_perdu(Mot),
     adversaire_mal_rattache(X, Y) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10) : fidelite:corriger_lot2/2, après C14, au même endroit que C14 (compiler_tout.pl,
-    compiler_avec_voisins/3) ; compiler/3, seul, ne les applique pas.
+    compiler_avec_voisins/3) ; compiler/3, seul, ne les applique pas. F-28 R3 : après ces étapes d'ensemble, les raisons finales de chaque ligne
+    repassent par renforcement:controler_compilations/1 (une note renforcee(R) hors registre est une erreur, jamais un repli), dans compiler_avec_voisins/3
+    comme dans compiler_tout.pl, avant toute écriture.
 
     Corrections après la revue ciblée (R1 à R5, C10 à C13 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6), qui ne font de même que
     retirer : R1 (titre cité en tête), R2 (mot à trait d'union), C12 (mots restrictifs à couvrir) précisent C2 ; R3 (ellipse), R4
@@ -308,6 +310,7 @@ compiler_avec_voisins(N, L, C) :-
     (   fidelite:registre_absent_declare -> Cs14 = Cs1 ; fidelite:corriger_defauts(Cs1, Cs14) ),
     % lot 2 (C15 à C19), APRÈS C14, ligne par ligne : ajoute des raisons (la ligne devient partielle), ne change ni Q_s ni Q_n
     fidelite:corriger_lot2(Cs14, Cs),
+    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lot 2) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 

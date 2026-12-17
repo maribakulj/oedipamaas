@@ -32,7 +32,11 @@
 
     Lot 2 (C15 à C19 : négation de modificateur, génitif lu comme identité, absolue lue comme apposition, repère temporel perdu, adversaire mal rattaché ;
     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10) : fidelite:corriger_lot2/2, après C14, sur l'ensemble des lignes à suffisante (compilee,
-    partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.  */
+    partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.
+
+    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14 et le lot 2) passent par renforcement:controler_compilations/1 AVANT l'ouverture
+    de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),
+    la commande s'arrête et aucun fichier de l'index n'est écrit. Le registre est vide à ce jour : aucune sortie ne change.  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
@@ -68,6 +72,7 @@ main :-
     (   Sans == true -> Cs14 = Cs1 ; fidelite:corriger_defauts(Cs1, Cs14) ),
     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
     fidelite:corriger_lot2(Cs14, Cs),
+    renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
