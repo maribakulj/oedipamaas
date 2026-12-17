@@ -9,6 +9,13 @@ C2 (contextes, modalités, axiomes de disjonction explicites, exclusions et « (
 libellé dit est exigé, sauf ce que la grammaire d'Iconclass marque sûrement comme facultatif (alternatives, exemples,
 renvois, numéros, « possible attributes », biographie d'un individu) ; l'analyse syntaxique n'ajoute que des
 contraintes. Une erreur de lecture rend une définition trop forte, pas trop faible. Mesures : `docs/mesures/V2.md`.
+*(Note du 16/12, sur la date. Cet amendement est consigné le 24/11 par le commit 16240e8 ; la version 2 de ce
+document, datée « 25 novembre » elle aussi, l'est le même jour par le commit 373f869. Les autres documents disent
+« décision du 24/11 » (`oedipamaas/socle/definitions.pl`, `docs/BILAN_NOYAU_0_4.md`). La date attestée est donc le
+24/11 ; « 25 novembre » est la date portée par ce document, conservée telle quelle. Registre : F-12.)*
+*(Note du 16/12, sur la portée. Les alternatives ne sont facultatives qu'au sens où l'une suffit ; pour une
+coordination de têtes de classe, la fonction d'alternative ou d'énumération n'est retenue que si le critère C1 la
+reconnaît : § 3.2, révision du 15/12, et § 3.3, révision du 16/12.)*
 
 **Statut.** La version 1 de ce document (même jour) a été soumise à une contre-expertise indépendante. Verdict :
 « pas justes en l'état, réparables sans changer d'architecture, par des corrections de fond ». Les fautes relevées, et
@@ -79,12 +86,70 @@ d'Iconclass) et par WordNet, et chaque type a une sémantique, écrite une fois 
 | Type | Reconnu par | Sémantique de la notation |
 |---|---|---|
 | **rubrique** | division et section (un ou deux caractères), titres en majuscules, termes collectifs du métalangage | aucune condition propre ; atteinte seulement par ses descendants |
-| **classe** | un groupe nominal (« lion », « hearth and stove », « courtesan, hetaera ») ; « : » après une catégorie dont le terme est l'hyponyme (« other birds: dove ») | un référent figuré dont le type est sous l'une des têtes (« , » et « and » font une union de classes ; le nombre est neutre) |
+| **classe** | un groupe nominal (« lion », « hearth and stove », « courtesan, hetaera ») ; « : » après une catégorie dont le terme est l'hyponyme (« other birds: dove ») | un référent figuré dont le type est sous l'une des têtes (« , » et « and » font une union de classes ; le nombre est neutre) *[la parenthèse « « , » et « and » font une union de classes » est remplacée le 15/12 (F-12) : voir la révision sous le tableau ; « sous l'une des têtes » porte la même sémantique d'union et est remplacé de même]* |
 | **scène** | un prédicat avec ses participants (« David beheads Goliath with a sword », « bath of Venus ») | des référents et un événement ; voir désignation (§ 4.2) |
 | **individu** | une personne d'Iconclass (gabarits 11H(…), 11HH(…), 61B2(…), nom propre avec description biographique : « the apostle Peter, first bishop of Rome ») | **identité** : le nom (ou une variante) ; la description biographique n'est qu'une contrainte de compatibilité |
 | **attribut ou partie** | « attributes of X: Y », « parts of … : Y » (nom relationnel avant « : ») | une relation : Y figuré **et rattaché à** X |
 | **genre ou mode** | les mots de la représentation dans le libellé (« landscapes », « portrayed alone », « view of », « representations ») | un prédicat sur l'œuvre (classement, § 4.3), jamais un référent figuré |
 | **concept** | division 5, « (alleg.) », Ripa, personnifications (« Youth, Adolescence, 'Iuventus' ») | une désignation allégorique : exige un pont allégorique (« personified as », « symbolizing », « allegory of ») |
+
+**Révision du 15/12 : la coordination dans un libellé de classe (décision F-12 (a) de la propriétaire).** Registre :
+`docs/REGISTRE_DECISIONS.md`, F-12. Options et motifs : `docs/BILAN_NOYAU_0_4.md`, § 4.F, F-12. La parenthèse de la
+ligne **classe** disait que « , » et « and » font une union de classes. Le code ne la rend plus exploitable depuis le 14/12 : il compile
+encore l'union (`definitions:segments_complets/3`), et C1 la déclare `partielle` quand la fonction n'est pas reconnue
+(`fidelite:union_non_resolue/4`). Il suit ainsi l'amendement « sûr d'abord » (en tête de ce document ; commentaire de
+`definition/3` dans `oedipamaas/socle/definitions.pl`). Le texte
+ci-dessous remplace cette parenthèse. L'ancien texte reste dans le tableau, marqué.
+
+- **Ce qui ne change pas.** Le type se reconnaît comme avant : « hearth and stove » et « courtesan, hetaera » restent des
+  libellés de classe. Pour une seule tête, la sémantique est la même : un référent figuré dont le type est sous la tête.
+  Le nombre reste neutre.
+- **L'union, seulement pour une énumération ou une alternative reconnue.** Une coordination de têtes (« , », « ; »,
+  « and », « or », « et », « ou ») ne fait une union que si sa fonction d'énumération ou d'alternative est reconnue par un
+  critère écrit et déterministe. Ce critère est C1 **sans l'indice (d3)**, avec ses révisions R3 (l'ellipse) et R4 (l'autre langue) :
+  `docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 2 et § 6, et `oedipamaas/socle/fidelite.pl`. F-6 (d3) (c) remplace
+  l'indice (d3) par la rencontre (A3, ci-dessous). **Écart déclaré (d3) :** tant que la rencontre n'est pas
+  implémentée, `fidelite.pl` garde (d3). Il admet encore 208 unions qui ne tiennent qu'à lui (bilan, F-6), dont le témoin
+  41B2 « hearth and stove », qui est l'exemple même de la ligne « classe » et que ce texte ne légitime pas. Pour un individu ou
+  un récit, une union de noms n'est pas gardée quand le libellé désigne un groupe (C11).
+- **Ailleurs, la compilation est `partielle`** (sauf la rencontre, A3, ci-dessous, quand elle sera réalisée). Une coordination dont la fonction n'est pas reconnue donne une
+  compilation `partielle`, jamais exploitable, avec la raison `coordination_non_resolue` (ou `groupe_lu_comme_union`
+  pour C11). C'est le cas de la coprésence (« Scylla and Charybdis »), de l'objet composé (« flint and steel »), du thème
+  (« Christ and prayer »), de la possession (« Mercury and his children »), d'une portée de « or » (« four or six
+  wings ») et d'une paire lexicalisée (« cup and saucer »). On perd du rappel. On n'admet pas une requête plus faible que
+  la lecture la plus exigeante du libellé.
+- **Pas de règle générale de conjonction.** « and » ne devient pas une conjonction par défaut. C'est la décision de la
+  propriétaire du 14/12 sur Q1-bis (`docs/DECISION_Q1_EXHAUSTIVITE.md`, § « Décision de la propriétaire » ;
+  `docs/BILAN_NOYAU_0_4.md`, § 4.D-bis) : on étudie d'abord les fonctions de la coordination dans Iconclass
+  (chantier A).
+- **A3, la rencontre (décision F-6 (a) du 15/12), à réaliser.** Le cas visé est une coordination ambiguë dont les lectures
+  admissibles sont toutes dans le périmètre {énumération, alternative, coprésence, paire}. On peut alors compiler une
+  suffisante renforcée, qui implique chacune de ces lectures (la rencontre, lemme L3 de l'étude de récupération du
+  chantier A). Elle remplace l'indice (d3) de C1, « l'autre langue énumère aussi » (F-6, (d3) (c)). C'est en général une
+  requête renforcée, pas une union (bilan, F-6 : la rencontre regagne une part de C1 « en requêtes renforcées ») ; si
+  toutes les lectures admissibles sont des unions (énumération, alternative), la rencontre est l'union elle-même. Pour
+  la coprésence, elle a en pratique la forme d'une conjonction, restreinte et établie usage par usage : ce n'est pas la
+  « règle générale de conjonction » écartée ci-dessus. *(Lecture de l'orchestrateur, à confirmer par la propriétaire :
+  A3 est une suffisante renforcée distincte de l'union. Le texte de la décision F-12, « l'union seulement pour les
+  énumérations reconnues (A3) », peut aussi se lire « reconnues par A3 ». La lecture retenue s'appuie sur le bilan, F-6
+  (« en requêtes renforcées »), et sur F-28.Q1 (a) ; elle est inscrite aux questions ouvertes du registre, F-12.lecture.)*
+  Elle a cinq conditions :
+  - elle ne devient pas une solution générale aux coordinations ambiguës (réserve de F-6) ;
+  - pour chaque usage, son implication vers toutes les lectures admissibles est établie, documentée et revue (F-6,
+    F-28.Q1 (a)) ;
+  - c'est une règle de récupération, sous le cadre de F-4 (a) ;
+  - elle porte la note `renforcee(Regle)` et reste au plus `etablissable` jusqu'à la qualification indépendante
+    (F-28.Q1) ;
+  - **condition de sûreté posée par le bilan (F-6) :** elle n'est sûre que si l'exclusion du thème, de l'objet composé et
+    de la possession est complète, ce que le banc doit mesurer en premier. C'est cette exclusion qui garantit que les
+    lectures admissibles sont bien dans le périmètre {énumération, alternative, coprésence, paire}.
+
+  Au 15/12, la rencontre n'est pas implémentée, et le critère (d3) est encore dans le code (`fidelite.pl`, C1 (d3) : écart
+  déclaré ci-dessus, 208 unions dont 41B2).
+
+  **Renvoi.** La ligne « alternative » du § 3.3 (« or », « and/or », sans condition) reste en contradiction avec C1 : elle
+  n'est pas révisée par la décision F-12 et reste à traiter (registre, F-12, contradictions relevées). *(Traitée le
+  16/12 : § 3.3, révision du 16/12.)*
 
 ### 3.3 Les parenthèses et les connecteurs se classent, ils ne se jettent pas
 
@@ -94,13 +159,23 @@ d'Iconclass) et par WordNet, et chaque type a une sémantique, écrite une fois 
 | désambiguïsation | « Venus (planet) », « Tigris (river) » | garde le type |
 | définition | « Madonna (i.e. Mary with the Christ-child) » | fait partie de la définition |
 | valeur symbolique | « hand (Father), lamb (Son), dove (Holy Ghost) » | signifié |
-| alternative | « or », « alternatively », « (or standing beside) », « and/or » | ensemble de graphes alternatifs |
+| alternative | « or », « alternatively », « (or standing beside) », « and/or » | ensemble de graphes alternatifs ; pour une coordination de têtes de classe, **seulement si C1 reconnaît l'alternative** (révision du 16/12, ci-dessous) |
 | exclusion | « (not in biblical context) », « (except the earth) » | condition négative (§ 4.4) |
 | classe résiduelle | « (other) … » | défaut en monde fermé (§ 4.4) |
 | modificateur | « (high) », « (open) », « (nude) », « (female) », « (doctrine on) » | **exigé** : il porte parfois toute la distinction de la notation (jugement 4 des définitions, `docs/mesures/V2.md`) ; quand il n'est qu'un détail, la définition n'est que trop forte |
 | renvoi, numéro | « (Ripa) », « (Exodus 20:3-17) », « (11) » | hors définition ; le numéro d'un cycle (« the Twelve Labours: (11) ») est une variante de désignation (« Eleventh Labor ») |
 | « possible attributes: … » | listes des individus | indices d'identification, jamais des conditions |
 | « ~ » | « temple ~ Egyptian religion » | une qualification de la branche : exigée si elle distingue la notation de ses sœurs (§ 4.2), sinon compatible |
+
+**Révision du 16/12 : « or » et « and/or » dans une coordination de têtes (suite de F-12 (a)).** La ligne
+« alternative » donnait « or » et « and/or » pour des alternatives sans condition, alors que le § 3.2 (révision du
+15/12) et le critère C1 (`fidelite:union_non_resolue/4`) les soumettent à une reconnaissance. Entre des têtes de
+classe, une coordination par « or », « ou », « and/or » ou « et/ou » relève de C1, comme une coordination par « , »,
+« and » ou « et » : elle n'est une union (énumération ou alternative) que si C1 la reconnaît. Sinon, la fonction est ambiguë (portée de « or »
+dans « four or six wings ») et la compilation est `partielle`, avec la raison `coordination_non_resolue`. Pour les
+autres places (parenthèse « (or standing beside) », alternative d'une scène lue par le lecteur des textes), cette
+révision ne change rien. Elle ne décide pas non plus si ce traitement est fidèle : il relève du chantier A. La ligne
+du tableau est complétée, non remplacée. Registre : `docs/REGISTRE_DECISIONS.md`, F-12.
 
 ### 3.4 L'héritage est typé
 

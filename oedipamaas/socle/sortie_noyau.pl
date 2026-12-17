@@ -1,4 +1,4 @@
-/*  La sortie du noyau 0.4 dans le protocole 1.2 (docs/INTEGRATION_NOYAU.md, § 3 ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : les codes de
+/*  La sortie du noyau 0.4 dans le protocole 1.3 (docs/INTEGRATION_NOYAU.md, § 3 et « Protocole 1.3 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : les codes de
     codage:coder/5, tels que le noyau les rend, en dicts JSON. Aucune logique de raisonnement : chaque champ est lu dans les structures du noyau (statut,
     détail, annexe, preuves) ou dans l'index des requêtes compilées (statut de compilation et ses raisons). Ce que le noyau
     ne fournit pas est dit « disponible: false », jamais reconstruit.
@@ -14,14 +14,19 @@
                   n'a pas été commencée parce que l'échéance du document était passée (oedipamaas.pl : on ne COMMENCE plus de
                   vérification passé le délai, on n'interrompt jamais un appel du vérificateur). Un code `rejete_par_le_verificateur`
                   dont aucune preuve n'est rejetée et dont une preuve est ainsi non vérifiée n'est pas rejeté : il est écrit
-                  `incomplet` (complet: faux), avec ses preuves restituées « non_verifie » (C+ faux : jamais exploitable). EnRetard, les notations dont une requête a été interrompue par le délai
-                  du document (resultat(incomplet, [temps_depasse], incomplet) : l'échéance du noyau, relevée par la commande, oedipamaas.pl)
-        Codes : [code(Notation, Statut, Detail, annexe(Complet, Necessaire))] (codage.pl)
+                  `incomplet` (complet: faux), avec ses preuves restituées « non_verifie » (C+ faux : jamais exploitable). EnRetard, les notations dont une requête SUFFISANTE a été interrompue par le délai
+                  du document (resultat(incomplet, [temps_depasse], incomplet) : l'échéance du noyau, relevée par la commande, oedipamaas.pl ;
+                  depuis F-27 les requêtes nécessaires interrompues n'y sont plus : elles ne disent rien de l'établissement)
+        Codes : [code(Notation, Statut, Detail, annexe(Complet, Necessaire))] (codage.pl ; Complet : la complétude DÉCISIONNELLE du code ;
+                Necessaire : un statut du noyau, aucune, mal_formee ou interrompue(S) : F-27)
         Res   : sortie(Codes, Ecartes, SansSuffisante, Complet)
                   Codes : les dicts du protocole, sans les codes « sans_suffisante » (E4 : ils ne sont pas des candidats ;
                   leurs notations vont dans SansSuffisante, que la commande n'écrit qu'avec l'option diagnostic)
                   Ecartes : les réfutations (E2), une par substitution réfutée
-                  Complet : faux si le calcul de l'un des codes (sans_suffisante compris) s'est arrêté avant la fin
+                  Complet : la complétude DÉCISIONNELLE du document (F-27) : faux si le calcul de la suffisante ou la vérification de l'un
+                            des codes (sans_suffisante compris) s'est arrêté avant la fin ; l'arrêt d'une seule condition nécessaire n'y entre pas
+    diagnostic_des_codes(+Codes, -CompletDiagnostique, -NecessairesInterrompues) : la complétude DIAGNOSTIQUE d'un ensemble de codes du
+        noyau (sans_suffisante compris) : vraie si aucune nécessaire n'est interrompue(_) ; le nombre de codes dont elle l'est
     Une preuve (preuve/6 du noyau) est une solution certifiable (docs/NOYAU.md, § 4.3 et § 4.4 ; définitions 1 et 2 de
     docs/INTERPRETATIONS_ADMISSIBLES.md) : de l'existence d'une preuve se déduisent, sans calcul, belnap = "V" (valeur
     (1,0)), derivation.positive = vrai (arbre positif), derivation.negative = faux (chaque atome sélectionné est vrai, (1,0)),
@@ -39,11 +44,13 @@
       - qualification : K 0.3 ne porte aucun statut proposée, attestée ou rejetée : connaissances_non_attestees et
         connaissances_contestees valent null (indisponible), et non [] (qui dirait « rien de non attesté », alors qu'un
         sens_suppose peut reposer sur une connaissance non attestée) ;
-      - satisfaction.necessaire (annexe du noyau : le statut de la condition nécessaire), trois valeurs : vrai si elle est
-        établie (etablie, ou sous hypothèses) ; faux si elle n'est pas établie au terme d'un calcul complet (ecartee,
-        contradictoire, non_certifiee, inconnue : un non-établissement, pas une réfutation) ; null si la requête n'en a pas
-        (aucune : sans objet), si son calcul est incomplet (incomplet : D32, jamais de conclusion négative d'un calcul
-        interrompu) ou si elle est mal formée (mal_formee : non calculée) ;
+      - satisfaction.necessaire (annexe du noyau : la condition nécessaire), trois valeurs : vrai si elle est établie (etablie, ou
+        sous hypothèses, même si son calcul a été interrompu après cette conclusion) ; faux si elle n'est pas établie au terme d'un
+        calcul COMPLET (ecartee, contradictoire, non_certifiee, inconnue : un non-établissement, pas une réfutation) ; null si la
+        requête n'en a pas (aucune : sans objet), si son calcul est interrompu sans conclusion (interrompue(incomplet) : D32, jamais
+        de conclusion négative d'un calcul interrompu) ou si elle est mal formée (mal_formee : non calculée). Depuis la 1.3, le code
+        incomplet dit lui aussi sa nécessaire (elle est un calcul séparé) ; satisfaction.necessaire_etat (« absente », « calculee »,
+        « interrompue », « mal_formee ») distingue une nécessaire absente d'un calcul interrompu ;
       - verificateur (par preuve) : le verdict de verificateur:verifier/5 noté par la commande : accepte ; rejete ; non_verifie
         (codage.pl s'arrête à la première preuve rejetée : les suivantes ne sont pas examinées). certification.positive
         est vrai si la preuve est sans hypothèse ET acceptée ; une preuve rejetée a C+ faux et reste restituée ;
@@ -55,17 +62,24 @@
     preuve `appui_lexical`. C'est un classement de présentation, calculé d'après la forme des preuves et le statut déjà établi ; il
     ne change aucun champ existant (statut, preuves, hypothèses, exploitabilité, qualification, raisons) et ne rend jamais un code
     exploitable. classe_d_une_preuve/2, classe_d_un_code/2 et usage_d_un_code/5 en sont le calcul.
+    Le protocole 1.3 (F-27 : le découplage de la condition nécessaire et de la complétude décisionnelle) : `complet`, par code et pour le
+    document, est la complétude DÉCISIONNELLE (le calcul de ce qui peut changer un statut ou des preuves : la suffisante et la vérification
+    de ses preuves) ; `complet_diagnostic` (nouveau) est la complétude diagnostique (le calcul de la nécessaire s'est terminé, ou
+    elle est absente ou mal formée) ; l'exploitabilité ne lit que la complétude décisionnelle. Une nécessaire interrompue ne change
+    ni un statut, ni une preuve, ni une exploitabilité (INV-NEC) : elle se lit dans `necessaire_etat`, `complet_diagnostic` et, pour le
+    document, `interruption_diagnostique`. Elle n'ajoute aucune raison de non-établissement.
     Les statuts que le protocole 1.0 ne sait pas écrire (conditionnel_par_derivation, qui demande l'option derivations(oui),
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
 :- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, qualification_du_noyau/1, kctx_de/3,
                           classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6,
-                          usage_sans_appui_lexical/1 ]).
+                          usage_sans_appui_lexical/1, diagnostic_des_codes/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(yall)).
 :- use_module(protocole).
+:- use_module(renforcement, []).
 
 % la qualification du document (E9) : dite à chaque sortie, avec le nombre de familles justifiées que lit codage.pl
 qualification_du_noyau(Q) :-
@@ -73,7 +87,7 @@ qualification_du_noyau(Q) :-
     ->  length(Fs, N), format(string(F), "~d famille(s) justifiée(s)", [N])
     ;   F = "aucune famille justifiée"
     ),
-    format(string(Q), "noyau 0.4, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot", [F]).
+    format(string(Q), "noyau 0.4, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot ; complet est décisionnel (suffisantes et vérification), complet_diagnostic dit la complétude des conditions nécessaires (protocole 1.3)", [F]).
 
 % kctx_de(+Module, +Usage, -KCtx) : le contexte de K de la traduction : le module, sa version (K:version/1), son usage
 kctx_de(K, Usage, kctx(K, Version, Usage)) :-
@@ -95,12 +109,22 @@ codes_vers_json(Langue, Reglage, Codes, KCtx0, sortie(Js, Ecartes, SansSuff, Com
     maplist(reclasser(Verdicts), Codes, Codes1),
     findall(N, member(code(N, sans_suffisante, _, _), Codes1), SansSuff0), sort(SansSuff0, SansSuffN),
     maplist([N, S]>>format(string(S), "~w", [N]), SansSuffN, SansSuff),
+    % la complétude du document est DÉCISIONNELLE (F-27) : l'annexe Complet de chaque code ne dit que sa suffisante et sa vérification
     (   forall(member(code(_, _, _, annexe(Co, _)), Codes1), Co == complet) -> Complet = true ; Complet = false ),
     include(garder, Codes1, Gardes),
     maplist(un_code(Langue, Reg, Complet, K, Version, Usage), Gardes, Js),
     findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes1), member(R, Det), un_ecarte(N, R, E) ), Ecartes).
 
 garder(code(_, St, _, _)) :- St \== sans_suffisante.
+
+% diagnostic_des_codes(+Codes, -CompletDiagnostique, -NecessairesInterrompues) : la complétude diagnostique d'un ensemble de codes du
+% noyau, sans_suffisante compris : le calcul de la nécessaire de chaque code est terminé (ou absent, ou mal formé : non calculé n'est pas
+% interrompu) ; le nombre de codes dont la nécessaire est interrompue(_). Une annexe hors de la forme du noyau est un domain_error.
+diagnostic_des_codes(Codes, CompletDiag, N) :-
+    must_be(list, Codes),
+    findall(x, ( member(C, Codes), ( C = code(_, _, _, annexe(_, Ne)) -> true ; domain_error(codes_du_noyau, C) ), Ne = interrompue(_) ), Xs),
+    length(Xs, N),
+    ( N =:= 0 -> CompletDiag = true ; CompletDiag = false ).
 
 % reglage(Budget, DelaiMs, EnRetard) ou reglage(Budget, DelaiMs, EnRetard, Verdicts) : Verdicts, les verdicts du vérificateur
 % par preuve, [Empreinte-accepte|rejete|non_verifie] (l'empreinte est variant_sha1 de la preuve) ; sans eux, aucune preuve n'est vérifiée
@@ -112,10 +136,11 @@ reglage_complet(R, _) :- domain_error(reglage, R).
 % codage.pl rend `rejete_par_le_verificateur` dès qu'une preuve n'est pas acceptée : la commande ne commence plus de vérification
 % passé le délai du document, et note alors « non_verifie » pour chaque preuve non examinée. Un code dont aucune preuve n'est
 % rejetée, et dont une preuve au moins est ainsi non vérifiée, n'est pas rejeté par le vérificateur : son calcul s'est arrêté
-% avant la fin de la vérification. Il devient `incomplet` (complet: faux) ; ses preuves restent restituées, non vérifiées, et sa
-% condition nécessaire n'est pas dite (null : D32, un calcul interrompu ne conclut jamais).
+% avant la fin de la vérification. Il devient `incomplet` (complet: faux) ; ses preuves restent restituées, non vérifiées. Sa condition
+% nécessaire reste celle que le calcul a donnée (F-27 : elle est un calcul séparé, qui ne dépend pas de la vérification ; avant la 1.3
+% elle était dite null).
 
-reclasser(Verdicts, code(N, rejete_par_le_verificateur, Det, annexe(_, _)), code(N, incomplet, Det, annexe(incomplet, incomplet))) :-
+reclasser(Verdicts, code(N, rejete_par_le_verificateur, Det, annexe(_, Ne)), code(N, incomplet, Det, annexe(incomplet, Ne))) :-
     is_list(Det), Det \== [], forall(member(P, Det), P = preuve(_, _, _, _, _, _)),
     findall(V, ( member(P, Det), verdict_de(Verdicts, P, V) ), Vs),
     \+ memberchk("rejete", Vs), memberchk("non_verifie", Vs), !.
@@ -147,14 +172,16 @@ avec_appui_lexical(P, PJ0, PJ) :-
 un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
     ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_1, St) ),
     format(string(Notation), "~w", [N]),
-    compilation(N, Langue, CompSt, CompRs, Famille),
+    compilation(N, Langue, CompSt, CompRs, Famille, CompRaw),
     famille_justifiee(Famille, FJ),
     preuves_du_detail(St, Det, Ps),
     maplist(preuve_json(Verdicts), Ps, PJs),
     hypotheses_des_preuves(Ps, Hs),
     maplist(hypothese_json, Hs, HJs),
-    ( Co == complet -> CodeComplet = true ; CodeComplet = false ),
-    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, Expl),
+    ( Co == complet -> CodeComplet = true ; Co == incomplet -> CodeComplet = false ; domain_error(complet_du_code, Co) ),
+    necessaire(Ne, Nec, NecEtat),                         % la nécessaire, d'après son propre calcul
+    ( Ne = interrompue(_) -> CodeCompletDiag = false ; CodeCompletDiag = true ),
+    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Expl),
     % l'interruption du code : le délai du document (le noyau l'a relevée, ou la vérification n'a pas été commencée) ou le budget
     (   ( memberchk(N, EnRetard) ; St == incomplet, Ps \== [] )
     ->  ( Ps \== [] -> Interrompu = _{delai_ms: Delai, phase: "verification"} ; Interrompu = _{delai_ms: Delai} )
@@ -162,16 +189,15 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversio
     ),
     raisons(St, Det, Co, CompSt, CompRs, Interrompu, HJs, Raisons),
     atom_string(St, StS), atom_string(CompSt, CompStS),
-    % un code interrompu ne dit pas sa condition nécessaire (D32)
-    (   St == incomplet -> Nec = null ; necessaire(Ne, Nec) ),
     qualification_du_code(K, Ps, Hs, Kversion, FJ, Q),
     J = _{notation: Notation,
-          satisfaction: _{statut: StS, necessaire: Nec, preuves: PJs},
+          satisfaction: _{statut: StS, necessaire: Nec, necessaire_etat: NecEtat, preuves: PJs},
           compilation: _{statut: CompStS, raisons: CompRs},
           qualification: Q,
           exploitabilite: Expl,
           hypotheses: HJs,
           complet: CodeComplet,
+          complet_diagnostic: CodeCompletDiag,
           raisons_non_etablissement: Raisons}.
 
 % --- La qualification d'un code (NOYAU 0.4, § 7) -------------------------------------------------------------------------------
@@ -318,25 +344,38 @@ fait_du_chemin(K, LT, LQ, Cat, W, T, [S0|Ch], F) :-
     ;   append(_, [A, B|_], [S0|Ch]), ( K:inclus(A, B) -> F = inclus(A, B) ; F = sous(A, B) )
     ).
 
-% satisfaction.necessaire, à trois valeurs (5e précision ; D32 : un calcul interrompu ne donne jamais de conclusion négative) :
-%   true   la condition nécessaire est établie (etablie, ou sous hypothèses)
-%   false  elle n'est pas établie au terme d'un calcul complet (ecartee, contradictoire, non_certifiee, inconnue) : un
-%          non-établissement, pas une réfutation
-%   null   la requête n'a pas de condition nécessaire (aucune), ou son calcul est incomplet (incomplet), ou elle est mal
-%          formée (mal_formee : elle n'a pas été calculée)
-necessaire(Ne, Nec) :-
-    (   memberchk(Ne, [aucune, incomplet, mal_formee]) -> Nec = null
-    ;   memberchk(Ne, [etablie, etablie_sous_hypotheses]) -> Nec = true
-    ;   memberchk(Ne, [ecartee, contradictoire, non_certifiee, inconnue]) -> Nec = false
+% satisfaction.necessaire et satisfaction.necessaire_etat (5e précision ; D32 : un calcul interrompu ne donne jamais de conclusion négative ;
+% F-27 : la nécessaire est un calcul séparé, dont la valeur se dit d'après son propre calcul). necessaire(+Annexe, -Valeur, -Etat) :
+%   Valeur true   la condition nécessaire est établie (etablie, ou sous hypothèses), même si son calcul a été interrompu ensuite
+%          false  elle n'est pas établie au terme d'un calcul COMPLET (ecartee, contradictoire, non_certifiee, inconnue) : un
+%                 non-établissement, pas une réfutation
+%          null   la requête n'a pas de condition nécessaire (aucune), ou son calcul est interrompu sans conclusion
+%                 (interrompue(incomplet)), ou elle est mal formée (mal_formee : elle n'a pas été calculée)
+%   Etat   "absente" (aucune), "calculee" (calcul complet), "interrompue" (calcul arrêté avant la fin, quelle que soit la valeur),
+%          "mal_formee" : la distinction d'une nécessaire absente et d'un calcul interrompu. Jamais false avec « interrompue ».
+% Toute autre annexe (dont l'ancien `incomplet`, que codage.pl n'écrit plus) est un domain_error : pas de repli.
+necessaire(Ne, Nec, Etat) :-
+    (   Ne == aucune -> Nec = null, Etat = "absente"
+    ;   Ne == mal_formee -> Nec = null, Etat = "mal_formee"
+    ;   Ne = interrompue(S)
+    ->  Etat = "interrompue",
+        (   S == incomplet -> Nec = null
+        ;   memberchk(S, [etablie, etablie_sous_hypotheses]) -> Nec = true
+        ;   domain_error(statut_de_la_condition_necessaire_interrompue, S)
+        )
+    ;   memberchk(Ne, [etablie, etablie_sous_hypotheses]) -> Nec = true, Etat = "calculee"
+    ;   memberchk(Ne, [ecartee, contradictoire, non_certifiee, inconnue]) -> Nec = false, Etat = "calculee"
     ;   domain_error(statut_de_la_condition_necessaire, Ne)
     ).
 
 % le statut de compilation de la requête, et ses raisons : lus dans l'index compilé (jamais recalculés)
-compilation(N, L, St, Rs, Famille) :-
-    (   requetes_index:requete_compilee(N, L, _, _, _, St, Rs0, Famille) -> true
+% Rs : les raisons en texte (« ~q », ce que la sortie publie) ; Raw : les raisons de l'index telles quelles (termes, ou chaînes si l'index en porte : une
+% note bien formée en chaîne « renforcee(r) » équivaut partout au terme, § 5 ter), que lit la raison d'exploitabilité (renforcement:part_compilee/2)
+compilation(N, L, St, Rs, Famille, Raw) :-
+    (   requetes_index:requete_compilee(N, L, _, _, _, St, Raw, Famille) -> true
     ;   existence_error(requete_compilee, N-L)
     ),
-    maplist(terme_texte, Rs0, Rs).
+    maplist(terme_texte, Raw, Rs).
 
 % I3 : la famille de constructions de la requête est-elle justifiée ? codage.pl l'affirme (familles_justifiees/1), ou non
 famille_justifiee(Famille, Bool) :-
@@ -512,11 +551,26 @@ usage_sans_appui_lexical(Usage) :-
 % --- L'exploitabilité (§ 3 : les quatre dimensions) ----------------------------------------------------------------------
 % jamais exploitable : un statut autre qu'établi (un conditionnel, un établissable : la famille n'est pas justifiée), une
 % hypothèse (une connaissance non attestée ou contestée, ou un sens supposé), une compilation partielle, un code ou un document
-% incomplet, un K d'essai (usage tests : ses jugements sont d'essai, non validés)
+% incomplet, un K d'essai (usage tests : ses jugements sont d'essai, non validés). « Incomplet » s'entend au sens DÉCISIONNEL (F-27) : la
+% complétude diagnostique (la nécessaire) n'y entre pas
 
-exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, _{exploitable: Exp, raison: Raison}) :-
+% exploitabilite/7 : l'ancienne interface (protocole 1.1), sans la famille ni les raisons de compilation. Elle ne peut pas dire la cause du plafond
+% d'un code etablissable : pour ce statut, elle lève une erreur (appeler exploitabilite/9) ; pour les autres, elle est exploitabilite/9, dont les deux
+% arguments en plus ne servent pas.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, Expl) :-
+    (   St == etablissable
+    ->  throw(error(domain_error(statut_sans_cause_du_plafond, etablissable),
+                    context(sortie_noyau:exploitabilite/7, 'la cause du plafond d''un code etablissable demande la famille et les raisons de compilation : appeler exploitabilite/9')))
+    ;   exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, false, [], Expl)
+    ).
+
+% exploitabilite(+St, +Hs, +CompSt, +CodeComplet, +DocComplet, +Usage, +FJ, +CompRs, -Expl) : FJ (true | false), la famille de constructions du code
+% est-elle justifiée (famille_justifiee/2, d'après codage:famille_justifiee/1, comme le statut) ; CompRs, les raisons de compilation de la requête,
+% de l'index (termes, ou chaînes ; renforcement:part_compilee/2 lit les deux). Ils ne servent qu'à la raison d'un code etablissable
+% (L1, docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) ; `exploitable` ne dépend d'aucun des deux.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, _{exploitable: Exp, raison: Raison}) :-
     (   memberchk(St, [conditionnel, conditionnel_par_derivation]) -> Exp = false, Raison = "conditionnel"
-    ;   St == etablissable -> Exp = false, Raison = "etablissable : la famille de constructions n'est pas justifiée"
+    ;   St == etablissable -> Exp = false, raison_du_plafond(FJ, CompRs, Raison)
     ;   St \== etabli -> Exp = false, atom_string(St, Raison)
     ;   Usage == "tests" -> Exp = false, Raison = "K d'essai (usage tests) : jugements d'essai, non validés"
     ;   Hs \== [] -> Exp = false, Raison = "hypothèse non attestée"
@@ -525,6 +579,32 @@ exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, _{exploitable: Ex
     ;   DocComplet == false -> Exp = false, Raison = "document incomplet"
     ;   Exp = true, Raison = "etabli, complet, sans hypothèse, compilation complète"
     ).
+
+% raison_du_plafond(+FJ, +CompRs, -Raison) : L1. Les deux causes d'un statut etablissable, lues dans les données du statut (la famille ; la note
+% renforcee(_) des raisons de compilation, renforcement:part_compilee/2). Les quatre cas, et les seuls textes admis :
+%   famille non justifiée, sans note : « etablissable : la famille de constructions n'est pas justifiée »
+%   famille non justifiée, note R    : « etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (R) »
+%   famille justifiée, note R        : « etablissable : suffisante renforcée (R), plafond F-28 »
+%   famille justifiée, sans note     : ne se produit pas (le statut serait etabli) : erreur levée, aucun texte
+% R : les règles des notes, triées, séparées par « , ».
+raison_du_plafond(FJ, CompRs, Raison) :-
+    must_be(boolean, FJ),
+    renforcement:part_compilee(CompRs, Part),
+    (   FJ == false, Part == equivalente
+    ->  Raison = "etablissable : la famille de constructions n'est pas justifiée"
+    ;   FJ == false, Part = renforcee(Regles)
+    ->  regles_texte(Regles, R),
+        format(string(Raison), "etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (~s)", [R])
+    ;   FJ == true, Part = renforcee(Regles)
+    ->  regles_texte(Regles, R),
+        format(string(Raison), "etablissable : suffisante renforcée (~s), plafond F-28", [R])
+    ;   throw(error(domain_error(cause_du_plafond_etablissable, famille_justifiee_sans_note_renforcee),
+                    context(sortie_noyau:exploitabilite/9, 'un code etablissable dont la famille est justifiée doit porter une note renforcee(_) : sinon son statut serait etabli')))
+    ).
+
+regles_texte(Regles, Texte) :-
+    maplist([R, S]>>format(string(S), "~w", [R]), Regles, Ss),
+    atomic_list_concat(Ss, ', ', A), atom_string(A, Texte).
 
 % --- Les raisons de non-établissement ----------------------------------------------------------------------------------------
 % un code établi n'en a aucune. Sinon : celles que le noyau fournit, lues dans ses structures, puis celles de T1/T2 qu'il
