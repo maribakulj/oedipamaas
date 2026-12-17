@@ -218,6 +218,12 @@ detecteurs_de(Rs, Ds) :- findall(D, ( detecteur(D, _, _, _), a_raison(D, Rs) ), 
 raison_au_nom_du_lot(R) :- functor(R, Nom, _), detecteur(_, Nom, _, _), !.
 raison_du_lot_bien_formee(R) :- functor(R, Nom, Ar), detecteur(_, Nom, Ar, _), !.
 
+% lot 3 : (SPEC_LOT3_DETECTEURS.md §§ 1 et 2) les raisons C20 et C21, relation_generalisee(Prep, lieu|instrument), Prep atome, viennent d'un AUTRE lot : le code testé ici est
+% celui du dépôt, qui applique le lot 3 après le lot 2. raison_du_lot_bien_formee/1 ne les reconnaît toujours PAS (les contrôles du lot 2 restent entiers) ; on les reconnaît à
+% part, par raison_du_lot3_bien_formee/1, et on les retire (sans_raisons_du_lot3/3) là où le lot 2 compare les raisons ou le statut à ce qu'il a lui-même produit.
+raison_du_lot3_bien_formee(relation_generalisee(Prep, Role)) :- atom(Prep), memberchk(Role, [lieu, instrument]).
+sans_raisons_du_lot3(Rs, Lot3, Reste) :- partition(raison_du_lot3_bien_formee, Rs, Lot3, Reste).
+
 propres(Rs, Ps) :- exclude(analyse_corrigee:note, Rs, Ps).
 
 % aucune raison du lot dans la ligne
@@ -1185,15 +1191,23 @@ test(requetes_et_statut_des_lignes_du_diagnostic, [forall(( tsv_cle(N-L) ; echan
     index_avant(P), avant_de_la_ligne(P, N, L, Avant),
     voisins(N, L, Apres),
     c_requetes(Avant, QA), c_requetes(Apres, QP), assertion(QA == QP),
-    c_statut(Avant, StA), c_raisons(Avant, RA), c_raisons(Apres, RP), c_statut(Apres, StP),
+    c_statut(Avant, StA), c_raisons(Avant, RA), c_raisons(Apres, RP1), c_statut(Apres, StP),
     tsv_detecteurs_de(N, L, Ds),
+    % lot 3 : (SPEC_LOT3_DETECTEURS.md §§ 1 à 4) RP1 = les raisons de la compilation en direct (lots 2 et 3) ; RP = celles du lot 2 seules (les raisons C20/C21 en sont retirées,
+    % Lot3 = ces raisons). Toutes les raisons restantes sont contrôlées comme avant ; les raisons du lot 3 sont contrôlées à part (bien formées).
+    sans_raisons_du_lot3(RP1, Lot3, RP),
+    forall(member(R3, Lot3), assertion(raison_du_lot3_bien_formee(R3))),
     (   StA == compilee, propres(RA, [])
-    ->  (   Ds \== [] -> assertion(StP == partielle) ; assertion(StP == compilee) )
+    ->  (   Ds \== [] -> assertion(StP == partielle)
+        ;   Lot3 == [] -> assertion(StP == compilee)                    % lot 3 : sans raison du lot 3, inchangé : la ligne reste compilee
+        ;   assertion(StP == partielle),                                % lot 3 : C20/C21 rendent partielle une ligne que le lot 2 laisse compilee ; le lot 2 n'y ajoute alors AUCUNE raison
+            assertion(sans_raison_du_lot(RP))
+        )
     ;   StA == partielle -> assertion(StP == partielle)
     ;   true ),
     % aucune raison d'avant n'est perdue (hors le registre des défauts de ressource, que la compilation directe sans registre ne connaît pas)
     forall(( member(R, RA), \+ functor(R, defaut_de_ressource, _), \+ functor(R, defaut_de_ressource_importe, _) ), assertion(memberchk(R, RP))),
-    % les raisons ajoutées par rapport à l'index d'avant sont des raisons du lot 2 bien formées
+    % les raisons ajoutées par rapport à l'index d'avant sont des raisons du lot 2 bien formées (lot 3 : hors les raisons C20/C21, contrôlées ci-dessus)
     forall(( member(R, RP), \+ memberchk(R, RA) ), assertion(( raison_du_lot_bien_formee(R) ; functor(R, defaut_de_ressource, _) ; functor(R, defaut_de_ressource_importe, _) ))).
 % les lignes de l'échantillon : retenues par un détecteur ssi le TSV les retient (les 35 lignes du diagnostic, jugées compilee avant)
 test(echantillon_du_diagnostic_detecteur_par_detecteur, [forall(( echantillon_cle(N-L), detecteur(D, _, _, _) ))]) :-
@@ -1213,7 +1227,30 @@ avant_de_la_ligne(_, N, L, Avant) :-
 % ================================================================================================================================
 
 % transition d'une ligne : la liste des violations de l'invariant (§ 3 : « aucune ligne ne passe de partielle à compilee ; aucune Q_s ni Q_n ne change »)
+%
+% lot 3 : (SPEC_LOT3_DETECTEURS.md §§ 1 à 4) quand l'index « après » est celui du lot 3, il porte en plus l'effet du lot 3 ; la comparaison du lot 2 l'isole sans rien relâcher :
+% (a) les raisons C20/C21 bien formées sont retirées des raisons « après » (raison_du_lot3_bien_formee/1) avant les contrôles du lot 2, dont raison_du_lot_bien_formee/1,
+% qui ne les connaît toujours pas : toute autre raison ajoutée, ou une relation_generalisee mal formée, reste une violation ; (b) une ligne compilee qui devient partielle
+% sans raison du lot 2 ajoutée est une violation SAUF si elle porte une raison du lot 3 ; (c) une raison du lot 3 sur une ligne restée compilee est une violation ;
+% (d) les deux lignes du § 3 du lot 3 (73C72216 en, 43C734 en), les seules dont la Q_s change, sont reconnues par leur clé et vérifiées de près (partielle avant et après,
+% seule raison d'avant gerondif_reecrit(_, _), après gerondif_non_reecrit(perte([in|with])) et plus de gerondif_reecrit, même type). Sur un index « après » du lot 2,
+% (a) à (d) ne s'appliquent à aucune ligne : le verdict est celui d'avant.
 transition_violations(A, P, Vs) :-
+    (   gerondif_du_lot3(A, P)
+    ->  Vs = []
+    ;   P = compilation(N2, L2, Ty, Su, Ne, StP, RP1, Fa),
+        partition(raison_du_lot3_bien_formee, RP1, Lot3, RP),
+        transition_violations_lot2(A, compilation(N2, L2, Ty, Su, Ne, StP, RP, Fa), Lot3, Vs0),
+        (   StP == compilee, Lot3 \== [] -> Vs = [v(raison_du_lot3_sur_compilee, N2-L2, Lot3)|Vs0]
+        ;   Vs = Vs0 )
+    ).
+
+gerondif_du_lot3(compilation(N, L, Ty, _, _, partielle, [gerondif_reecrit(_, _)], _), compilation(N, L, Ty, _, _, partielle, RP, _)) :-
+    memberchk(N-L, ['73C72216'-en, '43C734'-en]),
+    memberchk(gerondif_non_reecrit(perte([Prep])), RP), memberchk(Prep, [in, with]),
+    \+ memberchk(gerondif_reecrit(_, _), RP).
+
+transition_violations_lot2(A, P, Lot3, Vs) :-
     A = compilation(N, L, _, _, _, StA, RA, _), P = compilation(N2, L2, _, _, _, StP, RP, _),
     findall(V,
             (   N-L \== N2-L2, V = v(cle, N-L, N2-L2)
@@ -1225,7 +1262,7 @@ transition_violations(A, P, Vs) :-
             ;   memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RA), \+ memberchk(R, RP), V = v(raison_perdue, N-L, R)       % P-7 : non_prise_en_charge aussi
             ;   memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RP), \+ memberchk(R, RA), \+ raison_du_lot_bien_formee(R), V = v(raison_ajoutee_inattendue, N-L, R)
             ;   StA == compilee, StP == compilee, A \== P, V = v(compilee_inchangee_modifiee, N-L)
-            ;   StA == compilee, StP == partielle, \+ ( member(R, RP), \+ memberchk(R, RA), raison_du_lot_bien_formee(R) ), V = v(partielle_sans_raison_du_lot, N-L)
+            ;   StA == compilee, StP == partielle, Lot3 == [], \+ ( member(R, RP), \+ memberchk(R, RA), raison_du_lot_bien_formee(R) ), V = v(partielle_sans_raison_du_lot, N-L)   % lot 3 : Lot3 == []
             ;   StA == compilee, StP == compilee, member(R, RP), raison_au_nom_du_lot(R), V = v(compilee_avec_raison_du_lot, N-L, R)
             ;   member(R, RP), raison_au_nom_du_lot(R), \+ raison_du_lot_bien_formee(R), V = v(raison_mal_formee, N-L, R)
             ), Vs).
