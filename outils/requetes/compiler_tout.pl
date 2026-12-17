@@ -36,7 +36,11 @@
 
     Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; § 11 du même document) : fidelite:corriger_lot3/2, après le lot 2, même règle.
     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
-    langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (raison preposition_introuvable(Role), L3-19 D5 ; fidelite:atomes_sans_preposition/2).  */
+    langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (raison preposition_introuvable(Role), L3-19 D5 ; fidelite:atomes_sans_preposition/2).
+
+    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3, sa suite, la fusion des appositions et la divergence après fusion)
+    passent par renforcement:controler_compilations/1 AVANT l'ouverture de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est
+    une erreur error(renforcement(regle_hors_registre(R)), _), la commande s'arrête et aucun fichier de l'index n'est écrit. Le registre est vide à ce jour.  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
@@ -84,6 +88,7 @@ main :-
     fusion_apposition:corriger_divergence_apres_fusion(Cs5, Cs),
     % L3-23, R3 : K-10 et R1 (une ligne compilee ne porte que des notes) se contrôlent AVANT l'écriture de l'index et de son empreinte
     controler_invariants_k10(Cs4, Cs),
+    renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),

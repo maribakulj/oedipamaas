@@ -40,6 +40,9 @@
     Lot 3, suite (C22 genitif_de_nom_d_action(N, X), C23 suffisante_insatisfiable(X, Y), L3-14 identite_hors_domaine(X, Y) et renforcement_non_inscrit(variantes_virgule)) :
     fidelite:corriger_lot3_suite/2, après corriger_lot3/2 ; puis la fusion des appositions M1 (L3-11 ; fusion_apposition:corriger_appositions/2), EN DERNIER : la seule étape qui change Q_s
     (sur le domaine D_M1 : les deux variables d'une apposition « nom commun, nom propre » deviennent une) ; elle ne change jamais Q_n. compiler/3, seul, n'applique aucune de ces étapes.
+    F-28 R3 : après ces étapes d'ensemble (la dernière comprise : la divergence après fusion), les raisons finales de chaque ligne repassent par
+    renforcement:controler_compilations/1 (une note renforcee(R) hors registre est une erreur, jamais un repli), dans compiler_avec_voisins/3 comme dans compiler_tout.pl,
+    avant toute écriture.
 
     Corrections après la revue ciblée (R1 à R5, C10 à C13 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6), qui ne font de même que
     retirer : R1 (titre cité en tête), R2 (mot à trait d'union), C12 (mots restrictifs à couvrir) précisent C2 ; R3 (ellipse), R4
@@ -322,6 +325,7 @@ compiler_avec_voisins(N, L, C) :-
     fusion_apposition:corriger_appositions(Cs4, Cs5),
     % C9 sur la forme quotient (SPEC_FUSION_M1.md v4.2, L3-20), APRÈS la fusion, dans les mêmes conditions : les notations à fusion seulement
     fusion_apposition:corriger_divergence_apres_fusion(Cs5, Cs),
+    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, suite, fusion, divergence) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 
