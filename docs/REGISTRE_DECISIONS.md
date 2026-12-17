@@ -51,17 +51,34 @@ marquées « *(glose de l'orchestrateur)* ».
 - **Réserves :** une clôture postulée n'est pas une attestation empirique ; elle ne suffit jamais, à elle seule, à
   qualifier une donnée d'entraînement comme fiable.
 - **Suites :** dresser la liste des clés prioritaires (les plus fréquentes des bancs) et le protocole de relecture (b).
+- **Décision du 17/12 (propriétaire) :** pas encore de relecteur humain. Deux campagnes distinctes :
+  **A. qualification fonctionnelle** sur un K synthétique représentatif et versionné (individus, alias certains et
+  incertains, distinctions certaines, homonymes, désignations ambiguës, clôtures attestées et postulées, conflits entre
+  alias et distinctions), avec mesures de F-2, F-3 et F-26, contre-exemples ciblés, oracle indépendant et tests de
+  mutation ; **B. préparation de la qualification documentaire** : 20 à 50 clés prioritaires, leurs individus
+  candidats, leurs sources et leurs ambiguïtés de désignation, et une procédure de relecture humaine (périmètre,
+  critères d'exhaustivité). L'attestation humaine d'exhaustivité n'est pas un prérequis à la qualification du
+  fonctionnement logique ; les tests du noyau ne l'attendent pas. **Aucune exhaustivité réelle ne s'infère de la seule
+  présence d'individus dans K ; aucune clôture par postulat n'est présentée comme une attestation empirique.** La
+  propriétaire n'est sollicitée à nouveau pour F-1 que lorsqu'une attestation humaine concrète est nécessaire, avec un
+  dossier (clés, sources, charge de relecture).
 
 ### F-2. Alias non certain contre `distincts` certain (option (c) de B5)
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
 - **Décision :** **(a)** : le conflit reste dans K, neutralisé par le noyau pour INC-5. **Mesurer la fréquence des
   conflits dans le K Iconclass avant toute modification des invariants de K** ((b) invariant de construction, (c) alias
   « contesté » : non retenues pour l'instant).
+- **Mesure du 17/12 (orchestrateur) :** sur K Iconclass construit avec l'AAT extraite par SPARQL le 17/12
+  (`explicit.zip` n'est plus servi par le Getty), 0 conflit, 0 incomplétude sur 7 certifications à au moins deux noms
+  (Wilson 95 % [0 ; 0,35]). **Résultat non informatif** : ce K ne déclare aucun individu, aucun alias, aucune
+  distinction (archive `donnees/banc-graphes`, `mesures_1712/f26_f2/`).
+- **Suite (17/12) :** mesure sur le K synthétique de la campagne A (voir F-1).
 
 ### F-3. INC-6 sous B5
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
 - **Décision :** **(a)** maintenir. **Revenir sur INC-6 si les mesures démontrent une perte significative de preuves
   pertinentes** ((b), changement non monotone, demanderait revue de sûreté, oracle et différentiel).
+- **Suite (17/12) :** mesure sur le K synthétique de la campagne A (voir F-1).
 
 ## II. Compilation Iconclass (chantier A)
 
@@ -73,8 +90,10 @@ marquées « *(glose de l'orchestrateur)* ».
   conforme à ce cadre** ((b) et (c) écartées).
 
 ### F-5. A7 : la requête nécessaire Q_n
-- **Date :** 15/12 (premier message). **Auteur :** propriétaire. **État :** (b) exécutée (PR #41) ; (a) en cours
-  (branche `claude/a-f5a-necessaire`), fusion soumise à la mesure de F-27.
+- **Date :** 15/12 (premier message). **Auteur :** propriétaire. **État :** exécutée : (b) PR #41 ; (a) PR #54,
+  fusionnée le 17/12 après la mesure de F-27 (PR #47). Le relevé des écarts de `test_chaine_ci_flux.py` demandé par
+  la propriétaire le 17/12 (champs du protocole 1.3, métadonnées de version, changements sémantiques ; aucune
+  référence historique régénérée d'après le code testé) est à rendre.
 - **Décision :** **(b), puis (a)**, maintenue le 15/12.
 
 ### F-6. A3 et (d3) : libellés ambigus, indice « l'autre langue énumère aussi »
@@ -122,10 +141,13 @@ marquées « *(glose de l'orchestrateur)* ».
 ### F-12. « Sûr d'abord » contre FONDEMENTS § 3.2
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** exécutée (PR #46 : `docs/FONDEMENTS.md` § 3.2, révision du
   15/12).
-- **Lecture retenue par l'orchestrateur** *(glose de l'orchestrateur, à confirmer par la propriétaire : question
-  ouverte `F-12.lecture`)* : l'union est gardée pour les énumérations et alternatives reconnues par C1 (sans l'indice
+- **Lecture retenue par l'orchestrateur, confirmée par la propriétaire le 17/12** (question `F-12.lecture` fermée) : l'union est gardée pour les énumérations et alternatives reconnues par C1 (sans l'indice
   (d3), que F-6 remplace par la rencontre) ; la rencontre A3 (F-6) produit une suffisante renforcée, distincte de
   l'union, et n'est pas encore implémentée.
+- **Précisions de la propriétaire (17/12) :** la rencontre A3 n'est pas une règle générale de conjonction ; elle doit
+  garantir que la requête implique chacune des lectures admissibles dans le périmètre autorisé ; elle porte
+  `renforcee(Regle)`, respecte le plafond `etablissable` et demande la preuve, la revue et la qualification de F-4 et
+  F-28. L'indice (d3) n'est remplacé qu'avec ces garanties ; les cas non résolus restent `partielle`.
 - **Contradictions relevées, traitées le 16/12 (PR #46, après la fusion de G1, PR #45) :**
   - FONDEMENTS § 3.3 (« or », « and/or » sans condition, alors que C1 les soumet à son critère) : révision du 16/12 du
     § 3.3 ; la ligne du tableau est complétée, non remplacée ;
@@ -222,6 +244,11 @@ marquées « *(glose de l'orchestrateur)* ».
     ne pas conserver indéfiniment une erreur connue sous prétexte qu'elle est hypothétique ;
   - **O5 et O6** : étude de licences et de pertinence avant intégration ;
   - **O7** : diagnostic séparé pour les verbes et les adjectifs, sans extrapoler les résultats nominaux.
+- **Décision du 17/12 (propriétaire), au vu des prototypes O1, O2, O3-A (PR #50) :** aucune variante ne réduit encore
+  assez les erreurs sans perte importante de couverture. **« Qualifier sans retirer »** est validée comme baseline
+  expérimentale. La recherche d'alignements au niveau du sens se poursuit, en distinguant précision lexicale, rappel
+  lexical et effets réels sur le codage libre. **Aucune restriction étudiée n'est intégrée automatiquement dans K de
+  production.**
 - **Fichiers :** études du 15/12 : `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md`,
   `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md`.
   Archive : branche `donnees/banc-graphes`, dossier `etudes_1512/`.
@@ -259,7 +286,8 @@ marquées « *(glose de l'orchestrateur)* ».
 
 ### F-26. Garantie G1 et critère A
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution : G1 exécutée (PR #45, fusionnée le
-  16/12, revue Opus faite) ; mesure de l'incomplétude sur bancs réels à faire (K Iconclass non construit faute d'AAT).
+  16/12, revue Opus faite) ; mesure de l'incomplétude sur bancs réels faite le 17/12, non informative (K sans
+  individus, voir F-2) ; reprise sur le K synthétique de la campagne A (F-1).
 - **Décision :** **(b), garantie structurelle G1** : la politique de préférence ne peut pas modifier l'ordre des
   candidats des atomes `nom` ; la restriction est **inscrite dans le contrat de l'interface**, pas seulement garantie
   par G3 et des tests. **Revue ciblée** de la modification. **Critère A et parcours en deux phases : ne pas les
@@ -289,8 +317,8 @@ marquées « *(glose de l'orchestrateur)* ».
 ## VII. Nouveaux arbitrages
 
 ### F-27. Q_n et la complétude du document ; `necessaire: null`
-- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution : implémentation et mesure faites, PR #47
-  en revue (16/12).
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** exécutée : PR #47 fusionnée le 17/12, CI verte. **Résultat validé
+  par la propriétaire le 17/12**, avec la réserve que le corpus ne contient aucun code actuellement exploitable.
 - **Exécution (16/12) :** protocole de sortie **1.3** : `complet` (décisionnel), `complet_diagnostic`,
   `necessaire_etat` ∈ {`absente`, `calculee`, `interrompue`, `mal_formee`}, `interruption_diagnostique`. Mesure avant
   la fusion de F-5 (a) : sans pression de temps, rien ne change ; sous un délai de 30 s, 8 documents incomplets avec main
@@ -349,5 +377,5 @@ décision existante est indiqué quand il y en a un ; il ne vaut pas décision.
 | SEL.Q10 | ordre et budget de X7.0 et X7.1 | idem | ouverte ; priorité VIII (3) |
 | O3.Q1 à O3.Q10 | « faux démontré » pour une règle automatique, statut K des classes, etc. | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` § 6 | à regrouper avec les prochains arbitrages structurants |
 | LIC.Q1 à LIC.Q9 | contacts auteurs DBnary et WoNeF, couche SA dans K, preuves dans le jeu d'entraînement, etc. | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` | à regrouper avec les prochains arbitrages structurants |
-| F-12.lecture | la rencontre A3 produit-elle une union ou une suffisante renforcée distincte de l'union ? (la décision F-12 dit « l'union seulement pour les énumérations reconnues, A3 », ce qui peut se lire « reconnues par A3 ») | `docs/FONDEMENTS.md` § 3.2 ; bilan, F-6 et F-12 | lecture de l'orchestrateur (suffisante renforcée, d'après le bilan, F-6, et F-28.Q1 (a)) ; **à confirmer par la propriétaire** |
+| ~~F-12.lecture~~ | *fermée le 17/12 : lecture confirmée par la propriétaire (voir F-12)* | | |
 | CAH.Q1 à CAH.Q14 | qui annote, nombre d'humains, rémunération, outil, fraction, forme pour le banc (dont la population du banc : 660 lignes ou 1 440), ordre des campagnes, campagnes perdues, seuil, règle du cas H1 d'accord avec les agents et H2 en désaccord, unité du tirage à deux degrés | `docs/CONTRE_ANNOTATION_HUMAINE.md` § 8 | mise en œuvre de F-21 (b) ; à regrouper avec les prochains arbitrages |
