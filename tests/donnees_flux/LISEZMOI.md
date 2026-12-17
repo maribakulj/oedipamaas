@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s)** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -70,6 +70,54 @@ Les trois fichiers résolus à la main sont gardés dans `provenance_f5a/`. Une 
 d'extractions `git archive`. Elle a obtenu les sept anciens et les sept nouveaux fichiers octet pour octet. Elle a aussi contrôlé que chaque résolution ne
 garde que les lignes du lot, et que les sept codes dont la nécessaire est vidée relèvent bien des règles de F-5 (a). Une étape suivante (un
 lot de la compilation) partira de cet arbre « après ».
+
+**Provenance, troisième étape : lot 1 (L11s)** (la levée de la garde `evenement_sans_participant(V)` pour les libellés d'un seul verbe, branche
+`claude/a-lot1-l11s`). La sortie de la commande change légitimement avec ce lot (quelques lignes de l'index passent de `partielle` à `compilee` et portent la note
+`recuperee(l11_verbe_seul)` ; l'empreinte de l'index dans `versions.base`) ; la version de référence a été refaite, une troisième fois, avec la MÊME procédure
+(un outil de réfection, hors du dépôt, qui enchaîne : classes gelées et relues AVANT toute production, arbre décrit, base, production, contrôle de l'arbre de départ, comparaison aux classes, installation) : l'arbre « après » de F-5 (a), **augmenté du seul diff du lot 1**, qui est
+`git diff 9c5aa552a97e33faf63dacbd8dc436e1bca9ac91 890a7a1c9ff758fe1684c00467dc5e921526a120` (main, tête poussée de la branche) restreint à quatre fichiers moteur (ni docs, ni
+tests), appliqué en trois voies. Le diff est établi contre main, qui contient en plus F-28, C14 et F-27, absents de cette version de référence : trois fichiers ont un contexte
+différent, et la résolution n'y garde que les lignes du lot qui s'appliquent. Chaque écart entre la résolution et le diff du lot est LISTÉ ligne par ligne par la procédure
+(contrôle hunk par hunk) et déclaré dans la configuration du lot avec sa raison :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/analyse_corrigee.pl` | diff du lot, sans conflit ; identique, octet pour octet, à celui de la branche |
+| `oedipamaas/socle/fidelite.pl` | diff du lot ; conflit de contexte résolu. Liste d'exports : celle de l'arbre de départ plus les seuls exports du lot (`corriger_voisinage/3`, `verbe_seul/3`, `candidats_l11s/2`, `lever_verbes_seuls/3`, `sans_recuperation/2`) ; NON REPRIS : les exports de C14 (`corriger_defauts/2`, `registre_des_defauts_charge/0`, `params_de_l_empreinte/2`, absents de cette version) et les deux hunks de `appliquer_defauts/4` (`sans_recuperation` après les ajouts de C14 : la clause n'existe pas ici) |
+| `oedipamaas/socle/requetes_iconclass.pl` | diff du lot ; conflit de contexte résolu. (1) `compiler_avec_voisins/3` : `corriger_voisinage(Cs0, Univers, Cs)` au lieu de `…, Cs1)` (`Cs1` ne sert qu'à l'étape C14 qui suit, absente ici) ; (2) **F-28** : dans `compiler_sans_garde_l11s/3`, les deux lignes `Compilation = compilation(_, …, Raisons, _)` et `renforcement:controler_raisons(Raisons)` ne sont PAS reprises (le module `renforcement` de F-28 n'existe pas dans cette version ; la clause finit sur `necessaire_separee:affiner_compilation(C0, Compilation).`, comme `compiler/3` dans F-5 (a) ; ce contrôle ne lève une erreur que sur une note `renforcee(R)` hors registre, qu'aucun code de cette version ne produit) ; (3) **dépendance C14 connue** : `fraicheur_de_l_index_charge/0` (clause du lot, reprise telle quelle) appelle `fidelite:params_de_l_empreinte/2`, défini par C14 et absent ici, sous `catch(…, _, fail)` : la journalisation d'un index partiel est donc muette dans cette version ; portée : `compiler_avec_voisins/3` seulement, ni la commande ni `compiler_tout.pl` ; sans effet sur l'index ni sur les références |
+| `outils/requetes/compiler_tout.pl` | diff du lot ; conflit de contexte résolu : `corriger_voisinage(Cs0, Univers, Cs)` sans l'étape `Sans`/`Cs1` de C14 |
+| tous les autres fichiers, dont `oedipamaas/socle/oedipamaas.pl` et `outils/preference/rangs_construction.pl` (le code du flux) | inchangés |
+
+Contrôles de la procédure (tous passés) : (1) **périmètre** : seuls les quatre fichiers du lot changent ; chaque ligne de résolution hors du lot et chaque ligne du lot non reprise
+est déclarée exactement ; (2) **prédicats indéfinis** : l'arbre « après » n'a qu'un prédicat indéfini de plus que l'arbre de départ (36 -> 37), `fidelite:params_de_l_empreinte/2` (ci-dessus, déclaré) ;
+(3) **construction de la base** de la CI dans une copie de l'arbre « après » ; (4) l'arbre AVANT le lot, avec la même base, reproduit les références de F-5 (a) octet pour octet ;
+(5) les classes ont été gelées et relues avant toute production ; l'écart est tout entier dans les classes du lot. **Une revue indépendante** a refait les résolutions et construit l'arbre
+résolu et la base : l'index obtenu est identique, octet pour octet, à celui de la branche (sha256 `81e81d87…717833d`).
+
+Écarts autorisés (classes `classes_lot1`, d'après la décision de classes du 17/12 avec son amendement S6) : l'index passe de `dd6c067b…` à `81e81d87…`, avec **4 lignes** de l'index
+modifiées, toutes en français et de type `scene` : `41C11` (ligne 644), `41C12` (648), `42A56` (702), `46B411` (966). Chacune : statut `partielle` -> `compilee` et raison
+`[evenement_sans_participant(v_1_1)]` -> `[recuperee(l11_verbe_seul)]` ; type, Q_s, Q_n et famille identiques. Dans les sorties, **5 codes** changent, dans trois documents de
+`descriptions_ci` : `41C12` (lignes 6, 8 et 9 du JSONL, en français) et `46B411` (lignes 6 et 9). Pour chacun : `compilation.statut` (`partielle` -> `compilee`), `compilation.raisons` (la
+garde remplacée par la note), et le retrait de la raison de non-établissement `compilation_partielle` (5 feuilles chacun). Les autres classes autorisées par la décision (statut du code,
+`complet`, exploitabilité, classe d'usage, comptes du manifeste) n'ont aucun écart : le statut des codes reste `conditionnel`, aucune preuve, aucune hypothèse, aucune nécessaire,
+aucun code ajouté, retiré ou déplacé ne change ; les manifestes ne changent que par l'empreinte de l'index dans `versions.base` (19 feuilles : 17 lignes de sortie et 2 manifestes) ; les récapitulatifs sont identiques.
+Les lignes d'index `41C11` et `42A56` n'ont aucun code dans ces extraits.
+
+**Arbre de référence du lot 1, pour le refaire** : la description est `arbre_apres_lot1.json` (rejouable : objet arbre git, fichiers remplacés avec leur sha256, résolutions dans
+`provenance_f5a/` et `provenance_lot1/`).
+- Arbre avant le lot : celui de F-5 (a) « après », `d5f26f2e2a9f4f180e3c07bdb9033193612516f6` (objet `0b6067c641d56264296ff91c3f14cd3c70693030` plus les cinq fichiers de F-5 (a)).
+- Arbre après le lot : `3cb6564851eb1d4ef5a670880fb9e06d9bc110ba`, avec six fichiers remplacés :
+
+| fichier | source | sha256 |
+|---|---|---|
+| `oedipamaas/socle/necessaire_separee.pl` | `370529a` (F-5 (a)) | `6a68ff4a0981ac5ce6dbcdebdd5673565ae4d45cd4e3bf7920889fb29b58b797` |
+| `oedipamaas/socle/empreinte_code.pl` | `provenance_f5a/empreinte_code.pl.resolu` (F-5 (a)) | `fe0457878527b56ea7bfb9707039256809ecb2bfa938a003ff4f8e50e072f6ed` |
+| `oedipamaas/socle/analyse_corrigee.pl` | `890a7a1` (la branche du lot 1) | `a5923e99273bb1c0ad8e6b278e9fbf1a78771542fef56ccfc5d509b21686b69c` |
+| `oedipamaas/socle/fidelite.pl` | `provenance_lot1/fidelite.pl.resolu` | `4f6aa526373d7f7915e24720bd7fafb3ae6d4cc57d3e5917decfeb67545209ea` |
+| `oedipamaas/socle/requetes_iconclass.pl` | `provenance_lot1/requetes_iconclass.pl.resolu` | `8f0823b321ec307bd27326950b878257d04199a172c7f682a5763ead5a0220d7` |
+| `outils/requetes/compiler_tout.pl` | `provenance_lot1/compiler_tout.pl.resolu` | `d9a99521aa1cbf92c8f4ca25364da2fcf758b62098f655792e0b9eec03ade041` |
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot1.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
