@@ -1823,10 +1823,32 @@ c9_jumelle_sans_suffisante_avec_raison_lot2(N, L, StJumelle, Nom, Ar) :-
     avec_voisins(N, L, compilation(_, _, _, SuA, _, StA, RsA, _)),
     avec_voisins(N, L2, compilation(_, _, _, _, _, StB, RsB, _)),
     findall(R, ( member(R, RsA), functor(R, Nom, Ar) ), [_]),                      % exactement une raison du lot 2 nommée
-    exclude([R]>>functor(R, Nom, Ar), RsA, RsA0),
-    (   StA == partielle, RsA0 =@= Rs, SuA =@= Su, StB == StJumelle, RsB =@= Rs2 -> true
-    ;   format(user_error, "C9 jumelle sans suffisante (lot 2) : ~w : ~w ~w ~q ; ~w ~w ~q~n", [N, L, StA, RsA, L2, StB, RsB]), fail ),
+    exclude(raison_de_nom(Nom, Ar), RsA, RsA1),                                     % lot 3 : but nommé (et non un lambda yall : ses variables Nom, Ar y sont locales, il retirait toute raison de même arité)
+    % lot 3 : (SPEC_LOT3_DETECTEURS.md §§ 1 à 4) la ligne reçoit aussi les raisons C20/C21 relation_generalisee(Prep, lieu|instrument) : « avec » / « with » (11H(MARK)51
+    % fr : « guérison … par St Marc avec … », jumelle en : with) est une préposition de lieu ou d'instrument que la requête perd. Comme pour la raison du lot 2, la
+    % prémisse « seules les raisons de compiler/3 » tombe par la spécification du lot 3, non par une sortie du moteur : on retire ces raisons AVEC leur contrôle de
+    % forme (relation_generalisee(Prep, lieu|instrument), Prep atome ; au moins une, sur la ligne cible) et on compare le reste, comme avant, à celles de compiler/3.
+    % Rien n'est relâché : la comparaison RsA0 =@= Rs et RsB0 =@= Rs2 reste une égalité (les raisons du lot 1, du lot 2 et de C1 à C9 sont donc toutes conservées, sans
+    % raison étrangère) et la jumelle reste sans divergence_des_langues. Les raisons du lot 3 sont des ajouts de raison, elles ne changent ni le statut ni la requête.
+    raisons_lot3_et_reste(RsA1, L3A, RsA0),
+    raisons_lot3_et_reste(RsB, _L3B, RsB0),
+    L3A \== [],                                                                     % lot 3 : la raison du lot 3 est bien là sur la ligne cible (la prémisse du cas)
+    (   StA == partielle, RsA0 =@= Rs, SuA =@= Su, StB == StJumelle, RsB0 =@= Rs2 -> true
+    ;   format(user_error, "C9 jumelle sans suffisante (lot 2, lot 3) : ~w : ~w ~w ~q ; ~w ~w ~q~n", [N, L, StA, RsA, L2, StB, RsB]), fail ),
     \+ memberchk(divergence_des_langues, RsA), \+ memberchk(divergence_des_langues, RsB).
+
+% lot 3 : la raison R a ce nom et cette arité
+raison_de_nom(Nom, Ar, R) :- functor(R, Nom, Ar).
+
+% lot 3 : sépare les raisons C20/C21 (relation_generalisee(Prep, lieu|instrument), Prep atome) du reste, dans l'ordre ; échoue sur une raison relation_generalisee/2 mal formée
+raisons_lot3_et_reste(Rs, Lot3, Reste) :- raisons_lot3_et_reste_(Rs, Lot3, Reste).
+raisons_lot3_et_reste_([], [], []).
+raisons_lot3_et_reste_([R|Rs], Lot3, Reste) :-
+    (   R = relation_generalisee(Prep, Role)
+    ->  atom(Prep), memberchk(Role, [lieu, instrument]), Lot3 = [R|Lot3T], Reste = ReT
+    ;   Lot3 = Lot3T, Reste = [R|ReT]
+    ),
+    raisons_lot3_et_reste_(Rs, Lot3T, ReT).
 
 % C8 positif : N1 `compilee`, N2 `partielle`, sœurs (même langue), suffisantes identiques, libellés non synonymes
 c8_monotone(N1, N2, L) :-

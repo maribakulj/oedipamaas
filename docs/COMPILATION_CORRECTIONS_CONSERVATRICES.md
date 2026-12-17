@@ -703,3 +703,111 @@ La ligne 98B(JASON)61 fr (« jusque », ADP) est retenue par le moteur et l'orac
   Une perte de ces atomes ne serait pas signalée. Ce sont des comptes d'atomes, non de pertes.
 - C19 ne retient pas les variantes à `type` (34C4, 94B162, deux pertes probables) : la clause « X n'a ni type ni evenement » écarte aussi, à raison, 71F215.
 - Hors lot 2 (spécification, § 5) : la convention `role lieu`, le nom d'action en `type`, les renforcements par identité (M1b), le lemmatiseur, « non-X » anglais.
+
+## 11. Lot 3 : les détecteurs C20 et C21, la relation généralisée en rôle (16/12)
+
+Rôle : ingénieur Prolog. Spécification : `SPEC_LOT3_DETECTEURS.md`, hors dépôt (sha256 309954d0…). Autorité : la décision F-33 de la propriétaire du 16/12 (la réduction d'une préposition
+spatiale au rôle `lieu` est une perte de précision nommée, mesurée à part, avec un détecteur ; le masquage dans `remplace/2` est supprimé ; garder la préposition est la direction, hors de ce lot),
+la décision du 14/12 (« signaler explicitement comme partielles les compilations dont une perte sémantique est démontrée ») et F-31 (c) (aucune équivalence entre un rôle et une préposition en
+attendant le pont). Comme aux lots précédents, le lot **ajoute des raisons** : il ne modifie ni Q_s ni Q_n (sauf pour les deux lignes du § 11.3, effet de `remplace/2`), n'emploie pas K, et ne fait
+passer aucune ligne de `partielle` à `compilee`.
+
+### 11.1 Le principe
+
+Le lecteur (`interpretation.pl`) range quatorze prépositions sous le rôle `lieu` (`lieu_case/1`) et deux sous `instrument` (`instrument_case/1`) sans garder la préposition :
+« derrière Sichem » satisfait la Q_s de « devant Sichem ». τ n'est pas injective sur ce que Φ distingue : la réécriture n'est pas une traduction admise, Q_s ⊑ Φ n'est pas établie, la ligne ne peut
+pas être `compilee`.
+
+### 11.2 Les détecteurs
+
+`fidelite:corriger_lot3/2` s'applique **après `corriger_lot2/2`**, au même endroit (`compiler_tout.pl` ; `requetes_iconclass:compiler_avec_voisins/3`), par la même règle de ligne que le lot 2
+(`ligne_a_raisons/3`, que `corriger_lot2/2` partage maintenant : C-1, P-7, une `compilee` qui reçoit une raison devient `partielle` et perd la note `recuperee(_)`, une `partielle` ou une
+`non_prise_en_charge` à requête reçoit la raison sans changer de statut, une ligne sans suffisante est rendue telle quelle). Les détecteurs lisent Q_s et la lecture corrigée de la ligne
+(`lecture_de_la_ligne/3`, P-8) ; l'échec ou l'exception d'un détecteur est une raison (`detecteur_en_echec(c20)`, `detecteur_en_erreur(c20, E)`), jamais un repli. Choix : `corriger_lot3/2` est
+un prédicat à côté de `corriger_lot2/2` (le lot 3 a sa liste de détecteurs, `detecteur_lot3/3`, son interrupteur et ses comptes ; un C22, F-32, s'y ajoute par une clause sans toucher à C20 ni à C21).
+
+| code | raison | condition |
+|---|---|---|
+| C20 | `relation_generalisee(Prep, lieu)` | pour chaque atome `role(E, lieu, X)` de Q_s : la préposition source `P` est le jeton `case` de lemme dans `lieu_case/1`, trouvé comme `role_syntaxique/6` (`interpretation.pl`, l. 412–418) le trouve : sur le mot de X (direct) ; sinon sur un ancêtre de X avant l'événement ; sinon sur un coordonné ; sinon, pour un pronom relatif, sur le `case` du pronom, enfant `obl` de la relative (`acl`) dont X est la tête (ou l'un des ancêtres). La raison est émise **sauf** si Q_s contient un `relation(_, R, X)` qui vise **X lui-même** avec `R` égal à `P` (forme ou lemme, casse non comptée). `Prep` est le lemme de `P`. |
+| C21 | `relation_generalisee(Prep, instrument)` | la même définition pour `role(E, instrument, X)` et `instrument_case/1` (« avec », « with »). |
+
+« Gardée ailleurs » ne garde pas le complément : dans « preaching in the synagogue in Ephesus », « in Ephesus » est gardé (relation), « in the synagogue » est perdu, la raison est émise.
+La lecture de la préposition source suit la mesure `lot3_mesures/prepositions_lieu` ; les détecteurs sont écrits à nouveau, proprement, dans `fidelite.pl` et testés (`test_lot3_detecteurs_impl.pl`).
+Chaque détecteur existe en deux formes, comme au lot 2 : `relation_generalisee_lieu/4` (N, L, F) lit la lecture de la ligne, `relation_generalisee_lieu_sur/3` (Ts, As) lit une lecture déjà tirée
+(les tests l'exercent sur des lectures écrites à la main) ; de même pour `_instrument`. La dépendance aux noms de variables est celle du lot 2 (`position_de_variable/3`, § 10.3) : X et l'événement E
+se lient à leur mot par `e_P_I` et `v_P_I`.
+
+**Préposition introuvable.** Si aucune préposition source n'est trouvée pour un atome (variable d'aspect `a1_e_…`, dont le libellé n'est pas lu ; construction non prévue ; ligne sans lecture),
+aucune raison n'est émise pour cet atome ; il est compté à part (`fidelite:atomes_sans_preposition/2`, sur la sortie d'erreur de `compiler_tout.pl` : `statut-rôle-cause-nombre`, cause
+`introuvable` ou `sans_lecture`). Un test garde que le compte est nul sur les lignes `compilee`.
+
+**L'interrupteur de C21.** La spécification subordonne l'activation de C21 à la revue sémantique (« avec », « with » réduits à `instrument` ne vérifient pas Q_s ⊑ Φ : lecture comitative,
+« covenant with Moses », « child playing with animals »). C21 est écrit et branché derrière un **fait**, `fidelite:interrupteur_detecteur(c21, actif)`, **activé par défaut** (une
+revue décidera s'il le reste). Inactif (`interrupteur_detecteur(c21, inactif)`), C21 n'est ni évalué ni compté ; un état hors de `{actif, inactif}` est une erreur (`must_be`). L'état est un
+fait de `fidelite.pl` : il est donc couvert par l'empreinte du code de `requetes_index.pl` (changer l'interrupteur, c'est changer le code, et l'index devient périmé). L'état est inscrit dans les comptes
+(`lot 3 : interrupteurs des detecteurs (nom-etat) : [c20-actif,c21-actif]`) et lisible par `fidelite:detecteurs_lot3/1`.
+
+### 11.3 `remplace/2`
+
+`requetes_iconclass.pl`, `remplace/2` (le contrôle de perte de contribution de la réécriture des gérondifs, `pertes_de_contribution/3`) tenait pour couverte une préposition dont le complément est lu
+comme un rôle, y compris `lieu` et `instrument`. **Il ne la tient plus pour couverte** quand la préposition est dans `lieu_case/1` ou `instrument_case/1` (`role_qui_efface_la_preposition/1`) : une perte
+que C20 et C21 nomment n'est pas « couverte » ailleurs. `agent_case/1` (« par », « by ») garde son comportement. Le masquage ne concernait que la réécriture des gérondifs (6 lectures sur 81 394) et ne
+cachait aucune ligne `compilee` : l'effet est limité à deux lignes déjà `partielle` (73C72216 en, « in Sychar » ; 43C734 en, « with animals »), qui perdent la réécriture du gérondif
+(trait `gerondif_non_reecrit(perte(...))`) ; leur nouvelle Q_s et leur statut sont rapportés au § 11.4. Le comportement ne dépend pas de l'interrupteur de C21 : si C21 est inactif, « avec »/« with »
+perdus par un gérondif ne sont pas couverts non plus (le côté conservateur : la compilation d'avant la réécriture).
+
+### 11.4 Mesure sur l'index complet (81 394 compilations)
+
+Avant : l'index du lot 2 (§ 10.4) ; après : ce code, C21 actif (reconstruction `reconstruire_chaine.pl --depuis=requetes_index`, même base, registre 1.0.1, palier p1).
+
+| | avant | après |
+|---|---|---|
+| `compilee` | 11 048 | 10 725 (-323) |
+| `partielle` | 53 886 | 54 209 (+323) |
+| `non_prise_en_charge` | 16 101 | 16 101 |
+| `invalide` | 359 | 359 |
+
+La seule transition de statut est `compilee` vers `partielle` (323 lignes) ; aucune ligne ne passe de `partielle` à `compilee` ; aucune `non_prise_en_charge` ne change de statut ; aucun
+`detecteur_en_erreur` ni `detecteur_en_echec`. Aucune Q_s, aucune Q_n, aucun type, aucune famille ne change, **sauf les deux lignes du § 11.3**.
+
+Lignes `compilee` d'avant retenues, par détecteur et par langue (lignes distinctes (notation, langue)) :
+
+| détecteur | en | fr | total | attendu (spécification) |
+|---|---|---|---|---|
+| C20 `lieu` | 152 | 106 | 258 | 258 (152 en, 106 fr) |
+| C21 `instrument` | 41 | 30 | 71 | 71 (41 en, 30 fr) |
+| union | 189 | 134 | 323 | 323 (les deux : 6, soit 4 en et 2 fr) |
+
+Test différentiel : l'ensemble (notation, langue, détecteur) des lignes `compilee` d'avant qui reçoivent C20 ou C21 (329) **égale** la liste de la mesure
+(`lot3_mesures/prepositions_lieu/lignes_compilee_lieu_instrument.tsv`, 329 couples) : zéro manquant, zéro en plus. Les raisons d'avant restent intactes et en tête (hors la note `recuperee(_)`).
+S'y ajoutent les lignes déjà `partielle` ou `non_prise_en_charge` à requête qui reçoivent la raison sans changer de statut (C-1, P-7). Au total 3 704 lignes changent (323 `compilee` -> `partielle`,
+3 164 `partielle` qui reçoivent une raison, 217 `non_prise_en_charge` qui en reçoivent une). Compteurs de la sortie d'erreur de `compiler_tout.pl` (« lot 3 : … ») : l'état des interrupteurs
+(`[c20-actif,c21-actif]`) ; 2 899 lignes portent `relation_generalisee(_, lieu)` et 998 `relation_generalisee(_, instrument)`, tous statuts ; les 323 lignes `compilee` qui passent à `partielle`, par
+rôle et langue ; et **les atomes sans préposition source** (aucune raison) : `partielle` 558 `lieu` et 181 `instrument`, `non_prise_en_charge` 4 `lieu` et 1 `instrument`, **zéro** sur les lignes
+`compilee` (variables d'aspect, dont le libellé n'est pas lu : les 744 atomes de la mesure).
+
+Rapport, sans effet sur la détection (lignes `compilee` d'avant retenues ; une ligne compte pour chaque classe qu'elle porte) : par préposition, `lieu` en : in 76, on 42, at 24, before 11, near 1 ;
+fr : dans 58, sur 33, devant 12, sous 3, derrière 1 ; `instrument` en : with 41 ; fr : avec 30. Par classe (proposition de la mesure, non décision) : générique (dans, in, at) 158 lignes (dont 156 n'ont que
+des prépositions génériques), topologique (sur, on) 75, position relative (devant, derrière, sous, près, before, behind, under, near, beside) 28. Les lignes dont le complément est temporel ou
+circonstanciel (« at night », « in a dream », « sur ordre ») sont celles de la colonne `complements_non_spatiaux_main` de la liste de la mesure (liste manuelle, approximative) : elles sont retenues comme
+les autres ; le détecteur ne les distingue pas.
+
+**Les deux lignes du § 11.3** (les deux sont `partielle` avant et après ; leur type ne change pas ; leur Q_s, leur Q_n et leur famille changent avec la lecture du gérondif) :
+- 73C72216 en (« Christ preaching in Sychar ») : la réécriture du gérondif est abandonnée, `gerondif_non_reecrit(perte([in]))`, qui remplace `gerondif_reecrit(preaching,preach)`. Q_s avant :
+  `et([nom(e_1_4,['SYCHAR']), type(e_1_1,christ), evenement(v_1_2,preach), role(v_1_2,agent,e_1_1), role(v_1_2,lieu,e_1_4)])` ; après :
+  `et([type(e_1_2,preaching), nom(e_1_4,['SYCHAR']), type(e_1_1,christ), relation(e_1_2,in,e_1_4)])` : la préposition « in » est gardée, le gérondif devient un `type`. Statut : `partielle`.
+- 43C734 en (« child playing with animals ») : `gerondif_non_reecrit(perte([with]))`. Q_s avant : `et([type(e_1_1,child), type(e_1_4,animal), evenement(v_1_2,play), role(v_1_2,agent,e_1_1), role(v_1_2,instrument,e_1_4)])` ;
+  après : `et([type(e_1_1,child), type(e_1_2,playing), type(e_1_4,animal), relation(e_1_2,with,e_1_4)])`. Statut : `partielle`.
+Aucune de ces deux Q_s ne porte plus de `role(_, lieu|instrument, _)` : C20 et C21 n'ont rien à y nommer.
+
+Détail : `/home/user/scratch/prolog-engineer_lot3/` (`RAPPORT.md`, `comparaison.txt`, `lignes_lot3.tsv`).
+
+### 11.5 Limites déclarées
+
+- La classe de prépositions lues est celle du lecteur : `lieu_case/1` (14 prépositions) et `instrument_case/1` (« avec », « with ») ; le français « à » n'est pas touché (`à Rome` reste une `relation`) : asymétrie
+  de langue avec « at » (en), signalée par la mesure.
+- Les atomes d'aspect (`a1_e_…`) ne sont pas couverts : leur préposition est introuvable (compte à part).
+- Les prépositions complexes (« in front of », « on top of ») sont lues `in` + un nom : `Prep` est `in` (le nom relationnel n'entre pas dans la raison).
+- Le détecteur nomme la perte par préposition et par rôle ; il ne dit rien du type sémantique du complément (temps, circonstance : « at night », « in a dream »), ni de la classe de la préposition (générique, topologique, position
+  relative) : ces classes servent à une future règle qualifiée (F-33 (a)), qui n'est pas ouverte ici.
+- La classe « relation généralisée » est proposée pour la prochaine révision de TYPOLOGIE.md (P7 par analogie, avec P18 « identité indue »).
