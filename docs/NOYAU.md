@@ -222,7 +222,13 @@ conjointes (§ 2). Elle est **vraie** si elle n'emploie aucune hypothèse, **vra
 liste de ses hypothèses).
 
 **Le choix des appuis** (lot 4). Les candidats d'un atome sont ses appuis certifiables, rangés par nombre
-d'hypothèses, puis dans l'ordre standard de (Hypothèses, Appui). Les appuis retenus d'une solution sont la première
+d'hypothèses (L, clé primaire posée par le noyau), puis dans l'ordre standard de (Hypothèses, Appui) sous la politique
+`historique`. Sous une autre politique de préférence (`POLITIQUE_PREFERENCE.md`, § 4.1), la clé de la politique
+départage à L égal, avant (Hypothèses, Appui) : l'ordre est (L, clé de la politique, Hypothèses, Appui-Atome de la
+clé). **Exception G1** (décision F-26 (b) de la propriétaire, PR #45, fusionnée le 16/12) : pour un atome `nom`, le
+noyau ne demande aucune clé ; ses candidats gardent l'ordre de `historique`, quelle que soit la politique. Le
+rangement est une permutation des candidats admissibles : la politique n'en ajoute ni n'en retire aucun.
+*(Révision du 16/12 : le texte antérieur omettait la clé de la politique et G1.)* Les appuis retenus d'une solution sont la première
 combinaison, dans l'ordre lexicographique des atomes de la sélection (dans l'ordre de leurs chemins), dont les lectures
 sont conjointes ; s'il n'y en a aucune, la solution n'est pas certifiable. Le moteur optimisé la trouve par un parcours
 en profondeur qui abandonne une combinaison partielle dès qu'elle n'a plus de lecture conjointe (une contrainte de plus
@@ -232,6 +238,22 @@ deux atomes `nom` couplés peuvent conduire le parcours à rendre une combinaiso
 combinaison sans hypothèse existe (`POLITIQUE_PREFERENCE.md`, § 6.1 bis ; correction du 15/12, la phrase antérieure
 affirmait le contraire). L'écart est sûr : la preuve rendue est valide, et la classe `vraie` n'est jamais rendue pour une
 preuve sous hypothèses.
+
+**Une minimisation locale (15/12, décision F-19 (a) de la propriétaire, provisoire).** Ce choix minimise le coût
+localement. Pour chaque atome, dans l'ordre de la sélection, les choix précédents étant fixés, il prend le premier
+candidat, donc d'abord le moins d'hypothèses, qui a une complétion conjointe. Ce n'est pas une minimisation globale. Le
+choix ne minimise ni le nombre total d'hypothèses de la preuve, ni la somme des coûts des appuis, ni leur vecteur. Ce
+total dépend donc des identifiants, et de la politique de préférence. La valeur et l'existence d'une certification ne
+dépendent pas de ce choix. En calcul complet, le statut ne change pas d'une politique à l'autre
+**dans le domaine des propositions 2 et 3** de `POLITIQUE_PREFERENCE.md` : une politique qui garde L en clé primaire et
+range les candidats des atomes `nom` dans l'ordre historique, comme `rang_traduction_cumule`. Une politique qui range
+les noms peut changer le statut (proposition 2 bis : contre-exemple exécutable, `historique` rend
+`etablie_sous_hypotheses` là où `prefere_n2` rend `etablie`, toutes les preuves étant acceptées). La garantie
+structurelle G1 (F-26) interdit ce cas depuis la fusion de la PR #45 (16/12) : toute politique est désormais dans ce
+domaine par construction de l'interface, et les tests de G3 restent un contrôle supplémentaire. La dépendance de la classe à l'ordre des noms (paragraphe précédent)
+est une question distincte. L'énoncé exact, le contre-exemple et les variations mesurées (M3) sont dans
+`POLITIQUE_PREFERENCE.md`, § 6.1 ter. Aucun second parcours coûteux, qui viserait un minimum global, n'est introduit sans
+une démonstration de son intérêt (`docs/REGISTRE_DECISIONS.md`, F-19).
 
 Une substitution de valeur vraie qui n'a aucune solution certifiable sous elle (sa vérité passe par un atome
 contradictoire, ou par la seule parole d'une source citée) est **non certifiable**. Un contradictoire est **interne**

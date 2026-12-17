@@ -20,7 +20,9 @@
             etabli          la suffisante est établie, la compilation est « compilee », sa famille de constructions est
                             justifiée (familles_justifiees/1 : C3.3, invariant I3), et le vérificateur accepte chaque
                             preuve (Detail : les preuves)
-            etablissable    tout cela, sauf que la famille n'est pas encore justifiée : un candidat, jamais un code
+            etablissable    tout cela, sauf que la famille n'est pas encore justifiée, ou que la compilation porte une note
+                            renforcee(_) (F-28, R4 : une suffisante renforcée est au plus etablissable, même d'une famille
+                            justifiée, jusqu'à une qualification indépendante ; renforcement.pl) : un candidat, jamais un code
             candidat        la suffisante est établie, mais la compilation n'est que partielle
             conditionnel    la suffisante n'est établie que sous hypothèses (distinction, sens, négation possible).
                             NE PAS EXPLOITER AUTOMATIQUEMENT (décision du 27/11). Depuis le lot 4, une hypothèse de
@@ -41,10 +43,27 @@
             sans_suffisante la suffisante est inconnue ; le code n'est donné que pour sa condition nécessaire
             suffisante_mal_formee  la suffisante n'est pas une requête bien formée (Detail : les erreurs) : un défaut du
                             compilateur, signalé ; une nécessaire mal formée donne Necessaire = mal_formee
-          Complet : complet | incomplet, si le calcul de l'une ou l'autre condition s'est arrêté avant la fin ; il est
-                    gardé jusqu'à la sortie (un calcul incomplet ne donne jamais de conclusion négative)
-          Necessaire : le statut du noyau pour la condition NÉCESSAIRE (etablie, ecartee, contradictoire, inconnue…),
-                    ou aucune ; une nécessaire écartée réfute des substitutions, jamais la notation pour le document
+          Complet : complet | incomplet : la complétude DÉCISIONNELLE (F-27 ; docs/INTEGRATION_NOYAU.md, « Protocole 1.3 »). Le code
+                    est complet si le calcul de ce qui peut changer son statut ou ses preuves s'est terminé : le lot de la
+                    SUFFISANTE et la vérification de ses preuves. Le calcul de la nécessaire n'y entre plus (avant F-27, il
+                    y entrait : un calcul diagnostique rendait un code incomplet). Il est gardé jusqu'à la sortie (un calcul
+                    incomplet ne donne jamais de conclusion négative)
+          Necessaire : la condition NÉCESSAIRE, un calcul diagnostique (INV-NEC : elle ne fonde aucun statut) :
+                    - le statut du noyau d'un calcul COMPLET : etablie, etablie_sous_hypotheses, contradictoire,
+                      non_certifiee, ecartee, inconnue ; une nécessaire écartée réfute des substitutions, jamais la
+                      notation pour le document ;
+                    - aucune : la requête n'a pas de nécessaire ;
+                    - mal_formee : la nécessaire n'est pas une requête bien formée (non calculée : pas une interruption) ;
+                    - interrompue(S) : le calcul de la nécessaire s'est arrêté avant la fin (budget, échéance) ; S est le
+                      statut atteint : incomplet (aucune conclusion), etablie ou etablie_sous_hypotheses (une conclusion
+                      positive trouvée avant l'arrêt). Jamais interrompue d'un autre statut (D32 : un calcul interrompu ne
+                      conclut jamais négativement) : domain_error.
+        L'ordre des calculs (§ 3.2 de la spécification F-27) : le lot des suffisantes, puis leurs statuts avec la vérification de
+        leurs preuves, PUIS le lot des nécessaires. En calcul complet, les résultats sont ceux de l'ordre précédent ; sous échéance,
+        la nécessaire ne prend pas le temps de la vérification. Le lot des nécessaires reçoit la même échéance : passée, ses requêtes
+        rendent resultat(incomplet, [temps_depasse], incomplet), donc interrompue(incomplet).
+        lot_en_cours(-Nature) : decisionnel | diagnostique, la nature du lot que coder/5 fait satisfaire (la commande, qui observe
+        les résultats de satisfaire_lot/5, y sépare les requêtes interrompues par l'échéance).
         Un code est donné si la suffisante ou la nécessaire n'est pas inconnue. Les notations sont toutes données, sans
         réduction aux plus précises : l'arbre d'Iconclass est une ascendance documentaire, pas une implication
         (docs/PLAN_V1.md, I11) ; la réduction est une présentation, à part.
@@ -74,7 +93,7 @@
     parmi celles du graphe. Toute requête qui peut être établie est donc essayée ; le mode exhaustif (toutes les
     requêtes) le vérifie (tests/plunit/test_codage.pl : mêmes résultats positifs dans les deux modes).
 */
-:- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1 ]).
+:- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1, lot_en_cours/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -84,6 +103,7 @@
 :- use_module(verificateur).
 :- use_module('../k/adaptateur_historique', []).
 :- use_module(normalisation, []).
+:- use_module(renforcement, []).
 :- use_module(connaissances_en, []).
 :- use_module(connaissances_fr, []).
 
@@ -201,15 +221,44 @@ candidates(K, L, G, Mode, Ns) :-
     ),
     sort(Ns0, Ns).
 
+% L'ordre des calculs (F-27, docs/INTEGRATION_NOYAU.md, « Protocole 1.3 ») : (1) le lot des suffisantes ; (2) ce que le noyau garde des
+% calculs interrompus ; (3) les statuts des suffisantes, dont la VÉRIFICATION de leurs preuves ; (4) le lot des nécessaires ; (5)
+% l'assemblage. La vérification ne dépend que du lot des suffisantes : en calcul complet (aucune échéance), les résultats sont ceux de
+% l'ordre précédent (nécessaires avant statuts). Sous échéance, la condition nécessaire (un calcul diagnostique : INV-NEC) ne prend plus
+% le temps de la vérification, et ne rend pas inexploitable une conclusion qu'elle ne fonde pas.
 codes(K, L, G, Ns, Ob, Resultats) :-
     findall(N-(Qs-Qn), ( member(N, Ns), requetes_index:requete_compilee(N, L, _, Qs, Qn, _, _, _) ), NQs),
     findall(Q, ( member(_-(Q-_), NQs), Q \== aucune ), Suff),
     findall(Q, ( member(_-(_-Q), NQs), Q \== aucune ), Nec),
     satisfaction:satisfaire_lot(K, G, Suff, [langue_requete(L)|Ob], Rs),
     noter_avant_interruption(G, NQs),                  % tout de suite : le lot suivant efface ce que le noyau garde
-    satisfaction:satisfaire_lot(K, G, Nec, [langue_requete(L)|Ob], Rn),
-    findall(Code, ( member(N-_, NQs), code(K, G, L, N, Rs, Rn, Code) ), Resultats0),
+    findall(N-s(Statut, Detail, Cs), ( member(N-_, NQs), suffisante_du_code(K, G, L, N, Rs, Statut, Detail, Cs) ), Ss),
+    lot_necessaires(K, G, Nec, [langue_requete(L)|Ob], Rn),
+    findall(Code, ( member(N-_, NQs), memberchk(N-S, Ss), code(L, N, S, Rn, Code) ), Resultats0),
     sort(Resultats0, Resultats).
+
+% --- Le lot des nécessaires : un calcul diagnostique ----------------------------------------------------------------------------
+% lot_en_cours(-Nature) : decisionnel | diagnostique : la nature du lot que codage:coder/5 fait satisfaire en ce moment (la commande,
+% qui observe les résultats de satisfaire_lot/5, y distingue les requêtes interrompues par l'échéance : oedipamaas.pl, noter_retards/2).
+% Tout lot hors du lot des nécessaires est décisionnel (suffisantes, dérivations) ; la marque est retirée au retour du lot, même par
+% une exception (l'échéance de la lecture, la garde).
+:- dynamic lot_diagnostique_/0.
+lot_en_cours(Nature) :- ( lot_diagnostique_ -> Nature = diagnostique ; Nature = decisionnel ).
+
+lot_necessaires(K, G, Qs, Opts, Rs) :-
+    setup_call_cleanup(assertz(lot_diagnostique_),
+                       satisfaction:satisfaire_lot(K, G, Qs, Opts, Rs),
+                       retractall(lot_diagnostique_)).
+
+% la suffisante d'une notation : son statut (avec la vérification de ses preuves) et la complétude de son calcul
+suffisante_du_code(K, G, L, N, Rs, Statut, Detail, Cs) :-
+    requetes_index:requete_compilee(N, L, _, Qs, _, St, Rc, Fa),
+    ( Qs \== aucune, memberchk(N-Res0, Rs) -> true ; Res0 = resultat(inconnue, [], complet) ),
+    % une requête mal formée est une erreur du compilateur : elle est dite, jamais perdue en silence (audit final)
+    ( Res0 = mal_formee(Es) -> Res = resultat(mal_formee, Es, complet) ; Res = Res0 ),
+    Res = resultat(Ss, Els, Cs),
+    must_be(oneof([complet, incomplet]), Cs),
+    statut_plafonne(K, G, L, Qs, St, Fa, Ss, Els, Rc, Statut, Detail).          % R4 bis (F-28) : la règle de statut, plafond compris
 
 % --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) ------------------------------------------------------------
 
@@ -242,7 +291,8 @@ noter_avant_interruption(G, NQs) :-
 %               celle de ce graphe), acceptées par le vérificateur ; si les hypothèses tirées des preuves ne suffisent
 %               pas (un appui dérivé que les preuves ne citent pas), toutes les dérivations sont prises, et la
 %               liste le dit : derivation(toutes(Hypotheses), Preuves)
-%   Necessaire  celle du graphe d'origine
+%   Complet     celui de la suffisante sur le graphe augmenté (complétude décisionnelle : F-27, § 3.3)
+%   Necessaire  celle du graphe d'origine, au sens de l'annexe de coder/5 (calcul diagnostique)
 % NE PAS EXPLOITER AUTOMATIQUEMENT : une lecture hypothétique du texte (docs/QUALIFICATION_NOYAU.md, § 10, L3).
 % Une notation que le graphe d'origine dit contradictoire, écartée, non certifiée ou incomplète n'est jamais reprise
 % (une assertion ajoutée peut retirer une négation : une entité niée cesse d'être « nue », NOYAU § 1).
@@ -274,12 +324,13 @@ code_derive(K, L, G0, Gd, Ds, Ob, R1, Rd, N, code(N, conditionnel_par_derivation
     (   etablie_verifiee(K, L, G1, Q, Ob, Ps, C1) -> Detail = derivation(Hs, Ps)
     ;   etablie_verifiee(K, L, Gd, Q, Ob, Ps, C1) -> Detail = derivation(toutes(Ds), Ps)
     ),
-    (   memberchk(code(N, _, _, annexe(Cn, Necessaire)), R1) -> true
-    ;   Qn == aucune -> Necessaire = aucune, Cn = complet
-    ;   satisfaction:satisfaire_lot(K, G0, [Qn], [langue_requete(L)|Ob], [_-Rn]),
-        ( Rn = mal_formee(_) -> Necessaire = mal_formee, Cn = complet ; Rn = resultat(Necessaire, _, Cn) )
+    % la nécessaire est celle du graphe d'origine (son calcul est diagnostique : il vient après la vérification des preuves ci-dessus) ;
+    % Complet est celui de la suffisante sur le graphe augmenté seulement
+    (   memberchk(code(N, _, _, annexe(_, Necessaire)), R1) -> true
+    ;   Qn == aucune -> Necessaire = aucune
+    ;   lot_necessaires(K, G0, [Qn], [langue_requete(L)|Ob], [_-Rn]), necessaire_annexe(Qn, Rn, Necessaire)
     ),
-    ( ( C1 == incomplet ; Cn == incomplet ) -> Complet = incomplet ; Complet = complet ).
+    ( C1 == incomplet -> Complet = incomplet ; Complet = complet ).
 
 etablie_verifiee(K, L, G, Q, Ob, Ps, C) :-
     satisfaction:satisfaire(K, G, Q, [langue_requete(L)|Ob], resultat(St, Ps, C)), memberchk(St, [etablie, etablie_sous_hypotheses]),
@@ -298,18 +349,56 @@ cite(F, _, Ids) :- arg(1, F, A), ord_memberchk(A, Ids).
 sous_terme(X, X).
 sous_terme(X, T) :- compound(T), arg(_, T, A), sous_terme(X, A).
 
-% le code d'une notation : la suffisante et la nécessaire, chacune pour elle-même
-code(K, G, L, N, Rs, Rn, code(N, Statut, Detail, annexe(Complet, Necessaire))) :-
-    requetes_index:requete_compilee(N, L, _, Qs, Qn, St, _, Fa),
-    ( Qs \== aucune, memberchk(N-Res0, Rs) -> true ; Res0 = resultat(inconnue, [], complet) ),
-    ( Qn \== aucune, memberchk(N-Ren, Rn) -> true ; Ren = resultat(aucune, [], complet) ),
-    % une requête mal formée est une erreur du compilateur : elle est dite, jamais perdue en silence (audit final)
-    ( Res0 = mal_formee(Es) -> Res = resultat(mal_formee, Es, complet) ; Res = Res0 ),
-    ( Ren = mal_formee(_) -> Necessaire = mal_formee, Cn = complet ; Ren = resultat(Necessaire, _, Cn) ),
-    Res = resultat(Ss, Els, Cs),
-    statut(K, G, L, Qs, St, Fa, Ss, Els, Statut, Detail),
-    ( ( Cs == incomplet ; Cn == incomplet ) -> Complet = incomplet ; Complet = complet ),
+% le code d'une notation : la suffisante et la nécessaire, chacune pour elle-même. Complet : la complétude DÉCISIONNELLE (le calcul de la
+% suffisante et la vérification de ses preuves), jamais celle de la nécessaire, qui se lit dans Necessaire (F-27).
+code(L, N, s(Statut, Detail, Cs), Rn, code(N, Statut, Detail, annexe(Complet, Necessaire))) :-
+    requetes_index:requete_compilee(N, L, _, _, Qn, _, _, _),
+    (   Qn == aucune -> Ren = aucune
+    ;   memberchk(N-Ren, Rn) -> true
+    ;   throw(error(erreur_interne(necessaire_sans_resultat(N)), _))
+    ),
+    necessaire_annexe(Qn, Ren, Necessaire),
+    ( Cs == incomplet -> Complet = incomplet ; Complet = complet ),
     ( Statut \== sans_suffisante -> true ; \+ memberchk(Necessaire, [aucune, inconnue]) ).
+
+% necessaire_annexe(+Requete, +Resultat, -Necessaire) : la nécessaire de l'annexe : le statut du noyau d'un calcul complet, aucune (pas de
+% requête), mal_formee (non calculée : une erreur du compilateur, pas une interruption), ou interrompue(S) quand le calcul s'est arrêté
+% avant la fin, S étant le statut atteint (incomplet, ou une conclusion positive trouvée avant l'arrêt : D32, jamais une négative)
+necessaire_annexe(aucune, _, aucune) :- !.
+necessaire_annexe(_, mal_formee(_), mal_formee) :- !.
+necessaire_annexe(_, resultat(S, _, complet), S) :- !,
+    (   memberchk(S, [etablie, etablie_sous_hypotheses, contradictoire, non_certifiee, ecartee, inconnue]) -> true
+    ;   domain_error(statut_de_la_necessaire_calculee, S)
+    ).
+necessaire_annexe(_, resultat(S, _, incomplet), interrompue(S)) :- !,
+    (   memberchk(S, [incomplet, etablie, etablie_sous_hypotheses]) -> true
+    ;   domain_error(statut_de_la_necessaire_interrompue, S)
+    ).
+necessaire_annexe(_, R, _) :- domain_error(resultat_de_la_necessaire, R).
+
+% R4 et R4 bis (F-28, docs/RENFORCEMENT_SUFFISANTE.md) : LA règle de statut d'un code est statut_plafonne/11, que tout outil qui calcule un statut
+% à partir d'une compilation appelle avec les raisons de celle-ci (code/7 ; outils/croise/croiser.pl, outils/bancs/mesurer_moteur.pl).
+% statut/10 est le statut avant le plafond : on ne l'appelle pas seul.
+% Raisons : la liste des raisons de la compilation, des termes (index) ou des chaînes (sorties JSON : COMPILEES.json, mesures) ;
+% ce n'est pas une liste : erreur de type (jamais un plafond qui s'abstient en silence).
+statut_plafonne(K, G, L, Q, St, Fa, Ss, Els, Raisons, Statut, Detail) :-
+    must_be(list, Raisons),
+    statut(K, G, L, Q, St, Fa, Ss, Els, Statut0, Detail),
+    plafond_de_renforcement(Raisons, Statut0, Statut).
+
+% plafond_de_renforcement(+Raisons, +Statut0, -Statut) : une compilation « compilee » dont les raisons portent une note renforcee(_) donne au
+% plus etablissable, même si sa famille est justifiée. Seul etabli est plafonné (statut/10 ne le rend que pour St == compilee) ;
+% tous les autres statuts suivent leurs règles, inchangées. Le passage à etabli demandera une qualification indépendante.
+% La note est lue par renforcement:part_compilee/2, comme les comptes et la raison d'exploitabilité : une note mal formée (§ 5 ter), en terme
+% comme en chaîne, lève domain_error(note_renforcee, _), quel que soit le statut : jamais un plafond qui s'abstient en silence.
+% Prédicat pur : les tests l'appellent sans base (codage:plafond_de_renforcement/3).
+plafond_de_renforcement(Raisons, Statut0, Statut) :-
+    must_be(list, Raisons),
+    renforcement:part_compilee(Raisons, Part),
+    (   Statut0 == etabli, Part = renforcee(_)
+    ->  Statut = etablissable
+    ;   Statut = Statut0
+    ).
 
 statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
     (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur
