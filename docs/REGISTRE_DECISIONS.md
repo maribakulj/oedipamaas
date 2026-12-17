@@ -62,6 +62,13 @@ marquées « *(glose de l'orchestrateur)* ».
   présence d'individus dans K ; aucune clôture par postulat n'est présentée comme une attestation empirique.** La
   propriétaire n'est sollicitée à nouveau pour F-1 que lorsqu'une attestation humaine concrète est nécessaire, avec un
   dossier (clés, sources, charge de relecture).
+- **Exécution (17/12) :** **A** : jeu KSA-2 (77 cas ciblés, 27 000 cas générés à graines fixes, couche compilée),
+  deux oracles indépendants, 27 mutants tués sur 27 ; mesures dans `docs/mesures/CAMPAGNE_A_1712.md`. Elle a révélé
+  le défaut G-8 du constructeur (clôtures par relation jamais compilées, PR #60) et des écarts au contrat (Q-A1 à Q-A4),
+  regroupés pour arbitrage. **B** : dossier présenté le 17/12 (48 clés, 174 individus candidats, procédure de relecture,
+  charge estimée 38 h pour 20 clés, 109 h pour 48 ; archive `donnees/banc-graphes`, `etudes_1712/campagne_b_1712/`).
+  Relecture non faite. Q-A4 constaté : un code fondé sur une clôture postulée est aujourd'hui `exploitable` sous usage
+  `normal`, contre la réserve ci-dessus ; latent (aucun K livré n'a de clôture).
 
 ### F-2. Alias non certain contre `distincts` certain (option (c) de B5)
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
@@ -73,12 +80,21 @@ marquées « *(glose de l'orchestrateur)* ».
   (Wilson 95 % [0 ; 0,35]). **Résultat non informatif** : ce K ne déclare aucun individu, aucun alias, aucune
   distinction (archive `donnees/banc-graphes`, `mesures_1712/f26_f2/`).
 - **Suite (17/12) :** mesure sur le K synthétique de la campagne A (voir F-1).
+- **Mesure du 17/12, campagne A (K synthétique KSA-2) :** familles F8 générées, 2 429 instances à conflit sur 3 000
+  (81,0 % [79,5 ; 82,3], par construction de la famille), 1 654 directs isolés, 775 sur chemin. Limite B5 observée :
+  162 instances où K est plus fort que K sans les arêtes réfutées. Sur la couche compilée : 0 conflit, **par structure**,
+  car le constructeur n'émet aucun alias ni aucune distinction non attestés (question Q-A1 ouverte). **Ces taux n'ont
+  aucune valeur de population** (`docs/mesures/CAMPAGNE_A_1712.md`).
 
 ### F-3. INC-6 sous B5
 - **Date :** 15/12. **Auteur :** propriétaire. **État :** décidée.
 - **Décision :** **(a)** maintenir. **Revenir sur INC-6 si les mesures démontrent une perte significative de preuves
   pertinentes** ((b), changement non monotone, demanderait revue de sûreté, oracle et différentiel).
 - **Suite (17/12) :** mesure sur le K synthétique de la campagne A (voir F-1).
+- **Mesure du 17/12, campagne A :** F8 générées, perte due à INC-6 sur 942 instances sur 3 000 (31,4 %), dont 526
+  (17,5 % [16,2 ; 18,9]) qu'INC-6 « par arête » (instrument de diagnostic, non sûr par couple) aurait évitées ; l'oracle
+  sémantique confirme que ces 526 conclusions valent dans tout monde admissible. Taux sans valeur de population : la
+  décision de revenir sur INC-6 attend des fréquences réelles (campagne B), question Q-P1.
 
 ## II. Compilation Iconclass (chantier A)
 
@@ -293,6 +309,11 @@ marquées « *(glose de l'orchestrateur)* ».
   par G3 et des tests. **Revue ciblée** de la modification. **Critère A et parcours en deux phases : ne pas les
   implémenter** ; mesurer d'abord la fréquence de l'incomplétude sur les bancs réels avec K Iconclass et ses
   conséquences sur la couverture.
+- **Mesure du 17/12, campagne A :** famille F9 générée, 277 certifications incomplètes sur 2 781 à au moins deux noms
+  (10,0 % [8,9 ; 11,1]) ; le crochet de mesure et la recherche exhaustive de l'oracle s'accordent sur 27 080 instances.
+  Le critère A, simulé dans l'oracle seulement, changerait ces 277 statuts. Sans clôture certaine, il n'y a aucune
+  incomplétude (ce qui explique le zéro des bancs réels). Taux sans valeur de population (Q-P1) ; le critère A reste non
+  implémenté.
 
 ## VI. Méthode scientifique
 
