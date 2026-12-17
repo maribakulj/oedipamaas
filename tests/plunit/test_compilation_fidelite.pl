@@ -925,7 +925,29 @@ apres_ok(Id) :-
     ;   format(user_error, "~w ~w (~w) : la raison ~q manque (raisons ~q)~n", [Id, N, L, Motif, Rs]), fail ),
     (   Ty == Ty0 -> true ; format(user_error, "~w : le type change : ~w -> ~w~n", [Id, Ty0, Ty]), fail ),
     (   meme_requete(Su, Su0) -> true ; format(user_error, "~w : la suffisante change :~n  ~q~n  ~q~n", [Id, Su0, Su]), fail ),
-    (   meme_requete(Ne, Ne0) -> true ; format(user_error, "~w : la nécessaire change :~n  ~q~n  ~q~n", [Id, Ne0, Ne]), fail ).
+    (   apres_necessaire_f5a(Id, NeA, NotesA)
+    ->  % F-5 (a) : la nécessaire n'est pas celle d'avant (la règle est postérieure à C1-C13) : elle est celle que dérive SPEC_F5A
+        (   Ne == NeA -> true ; format(user_error, "~w : la nécessaire est ~q, attendue (SPEC_F5A) ~q~n", [Id, Ne, NeA]), fail ),
+        findall(R, ( member(limite_necessaire(R), Rs) ), Ns0), msort(Ns0, Ns), findall(R, member(R, NotesA), NA0), msort(NA0, NA),
+        (   Ns == NA -> true ; format(user_error, "~w : les limites de la nécessaire sont ~q, attendues ~q~n", [Id, Ns, NA]), fail )
+    ;   meme_requete(Ne, Ne0) -> true ; format(user_error, "~w : la nécessaire change :~n  ~q~n  ~q~n", [Id, Ne0, Ne]), fail
+    ).
+
+% F-5 (a), palier P1 (docs : SPEC_F5A.md, § 3 et § 5) : la compilation séparée de la condition nécessaire AFFAIBLIT Q_n après les corrections
+% C1-C13 (qui, elles, la laissent inchangée). Le golden ci-dessus est celui d'avant F-5 (a) et ne change pas ; pour les cas où la règle de
+% F-5 (a) s'applique, la nécessaire attendue est celle que DÉRIVE la spécification, jamais une sortie du moteur. Un fait par cas :
+%   apres_necessaire_f5a(Id, Nec_attendue, Notes_attendues)     Notes_attendues : les R des notes limite_necessaire(R), dans un ordre quelconque
+%
+% ce39 : 92A en « the Olympian gods together: Jupiter, Juno, Neptune, Ceres, Apollo, Diana, Mars, Venus, Mercury, Minerva, Vulcan, Vesta (or Bacchus) ».
+%   N0 (le golden) : ou([nom(v(e_1_10),['NEPTUNE']), …, nom(v(e_1_28),['VESTA']), …, nom(v(e_1_8),['JUNO'])]) (12 disjoints, un par dieu).
+%   Marqueurs de la table de § 2 : l'alternative parenthésée « (or Bacchus) » (marque alternative(C), C = « or Bacchus », coupée après « Vesta »,
+%   mot 28 de la phrase 1) ; « together » n'est pas un marqueur (§ 2). Aucun autre marqueur.
+%   A-par (§ 3.3) : C après la conjonction = « Bacchus », que des DET/NUM/quantifieurs ? non. t = le dernier mot avant la coupe = « Vesta »,
+%   PROPN, et le mot avant t est « , » : antécédent d'un mot : région = {Vesta}, SANS limite.
+%   Retrait (§ 3.4.1) : nom(v(e_1_28),['VESTA']) a pour provenance {mot 28} ⊂ région : il devient ⊤.
+%   Simplification (§ 3.4.2) : un ou qui contient ⊤ est ⊤ (retirer un disjoint renforcerait la disjonction) : la racine est ⊤.
+%   § 3.4.3 : la racine ⊤ donne Nec = aucune (jamais invalide), limite necessaire_vide. Pas d'autre limite.
+apres_necessaire_f5a(ce39, aucune, [necessaire_vide]).
 
 % les graphes minimaux de la revue (§ 9 : la partie que la requête conserve, seule) : T-fin et T-statut
 gmin_revue(ce23, '11P1184', fr, [e(e1, nom_propre), n(n1, e1, 'Synagoga'), v(v1, dévoiler), r(v1, patient, e1)]).

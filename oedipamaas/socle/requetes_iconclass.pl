@@ -57,6 +57,12 @@
     gérondif, ou la réécriture perdrait une condition : analyse_corrigee/4), l'analyse d'origine est lue et la trace
     gerondif_non_reecrit(patient_possible | perte(Liste)) est aussi une note.
 
+    La condition nécessaire (Nec) est compilée à part, après tout le reste (F-5 (a), necessaire_separee.pl ; docs/INTEGRATION_NOYAU.md, § 8) :
+    compiler/3 appelle compiler_brute/3 (la compilation décrite ci-dessus, avec Nec = les seuls types, noms et genres de la
+    suffisante), puis necessaire_separee:affiner_compilation/2, qui remplace par ⊤ les atomes que le libellé ne donne que sous un marqueur
+    facultatif (« sometimes », « usually »…) ou comme un des termes d'une alternative (« (or X) », « A or B »). Elle ne change ni la
+    suffisante, ni le statut, ni les raisons propres, ni le type, ni la famille : elle affaiblit Nec et ajoute à la fin des raisons des
+    notes limite_necessaire(R) (analyse_corrigee:note/1) quand la portée d'un marqueur est incertaine.
     Une note de compilation (renforcement:note_de_compilation/1) est une note d'analyse (analyse_corrigee:note/1, liste fermée,
     inchangée) ou une note de renforcement renforcee(Regle) (F-28, Q1 ; renforcement.pl ; docs/RENFORCEMENT_SUFFISANTE.md, R1) : elle
     ne rend pas la compilation partielle. Aucune partie de ce module n'émet renforcee/1 (le registre des règles est vide) ; si une
@@ -78,9 +84,11 @@
 :- use_module(raisonnement, []).
 :- use_module(arbre).
 :- use_module(fidelite, []).
+:- use_module(necessaire_separee, []).
 
 compiler(N, L, Compilation) :-
-    compiler_brute(N, L, Compilation),
+    compiler_brute(N, L, C0),
+    necessaire_separee:affiner_compilation(C0, Compilation),        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
     renforcement:controler_raisons(Raisons).                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
 
