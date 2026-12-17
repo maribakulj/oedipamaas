@@ -384,7 +384,8 @@ renommer_var(Ps, V, W) :- ( memberchk(V-G, Ps) -> W = G ; W = V ).
 % genitif_attendu(+Langue, +Atomes, -Raisons, -Ignorees) : § 7 : relation(N, P, X) avec P dans {de, of, 's} et le lemme de la tête N satisfait C* (cstar.pl, sans K) ; les têtes à plusieurs types
 % (la spécification est muette) et celles d'un lemme que l'oracle ne connaît pas sont ignorées : Ignorees = [N-Cause, ...]
 % lot 3 suite v4.2 : D6 (DECISIONS L3-19) : C22 couvre aussi les formes contractées « du », « des » et « d' »
-prepositions_c22([de, of, '\'s', du, des, 'd\'']).
+% lot 3 suite v4.3 (L3-23, D-2) : C22 reconnaît aussi « d’ » et « ’s » avec l'apostrophe typographique (U+2019)
+prepositions_c22([de, of, '\'s', du, des, 'd\'', 'd’', '’s']).
 genitif_attendu(L, As, Rs, Ignorees) :- prepositions_c22(Ps), genitif_attendu(Ps, L, As, Rs, Ignorees).
 genitif_attendu(Ps, L, As, Rs, Ignorees) :-
     findall(genitif_de_nom_d_action(N, X),
@@ -504,6 +505,24 @@ test(d6_negatif_tete_non_marquee_avec_une_forme_contractee) :-        % l'exclus
 test(d6_limite_les_autres_prepositions_restent_hors_de_l_ensemble) :-  % les formes voisines ne sont pas des génitifs : « dans », « aux », « au », « de la » n'ont pas de raison
     forall(member(P, [dans, aux, au, 'de_la', 'd']),
            ( ligne_genitive(fr, P, 'prophétie', compilee, C0), suite_seule([C0], C), raisons_c22(C, Rs), assertion(P-Rs == P-[]) )).
+% lot 3 suite v4.3 : D-2 (DECISIONS L3-23) : « d’ » et « ’s » (apostrophe typographique U+2019) sont traités comme « d' » et « 's »
+test(d2_positif_apostrophe_typographique_d_et_possessif_s) :-
+    forall(( member(L-P-T, [fr-'d\u2019'-'prophétie', en-'\u2019s'-prophecy, fr-'\u2019s'-'prophétie', en-'d\u2019'-prophecy]) ),
+           ( ligne_genitive(L, P, T, compilee, C0), suite_seule([C0], C),
+             raisons_c22(C, Rs), assertion(L-P-Rs == L-P-[genitif_de_nom_d_action(e_1_2, e_1_5)]), statut_de(C, St), assertion(St == partielle) )).
+test(d2_les_deux_apostrophes_donnent_la_meme_raison_et_le_meme_statut) :-
+    forall(member(P-Q, ['d\''-'d\u2019', '\'s'-'\u2019s']),
+           ( ligne_genitive(fr, P, 'prophétie', compilee, C1), suite_seule([C1], R1),
+             ligne_genitive(fr, Q, 'prophétie', compilee, C2), suite_seule([C2], R2),
+             raisons_c22(R1, Rs1), raisons_c22(R2, Rs2), assertion(P-Q-Rs1 == P-Q-Rs2), statut_de(R1, S1), statut_de(R2, S2), assertion(S1 == S2) )).
+test(d2_negatif_tete_exclue_et_autres_marques_typographiques) :-
+    forall(( member(P, ['d\u2019', '\u2019s']), member(T, [symbole, maison, groupe]) ),
+           ( ligne_genitive(fr, P, T, compilee, C0), suite_seule([C0], C), raisons_c22(C, Rs), assertion(P-T-Rs == P-T-[]), statut_de(C, St), assertion(St == compilee) )),
+    forall(member(P, ['\u2018s', 'd\u2018', 'd`', 's']),         % une autre apostrophe n'est pas dans la liste : la spécification ne la nomme pas
+           ( ligne_genitive(fr, P, 'prophétie', compilee, C0), suite_seule([C0], C), raisons_c22(C, Rs), assertion(P-Rs == P-[]) )).
+test(d2_limite_l_apostrophe_typographique_sur_partielle_et_non_prise_en_charge, [forall(member(St, [partielle, non_prise_en_charge]))]) :-
+    ligne_genitive(fr, 'd\u2019', 'prophétie', St, C0), suite_seule([C0], C),
+    raisons_c22(C, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_5)]), statut_de(C, St1), assertion(St1 == St).
 test(positif_tete_ajoutee_en) :-
     forall(member(T, [prophecy, banquet, repentance, cult, passion, incensation]),
            ( ligne_genitive(en, of, T, compilee, C0), suite_seule([C0], C), raisons_c22(C, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_5)]) )).
@@ -970,8 +989,62 @@ test(k10_aucune_fusion_sur_une_ligne_qui_porte_deja_une_erreur_de_d_m1_quel_que_
              (   Issue = rendue(C)
              ->  C = compilation(_, _, _, requete(_, F), _, St1, Rs, _), q_p1_avant(Av),
                  assertion(St-E-F == St-E-Av), assertion(notes_fusion(Rs, [])), assertion(memberchk(E, Rs)),
-                 (   St == compilee -> assertion(St1 \== compilee) ; assertion(St1 == St) )
-             ;   true ) )).
+                 (   St == compilee -> assertion(St1 \== compilee), assertion(St1 == partielle) ; assertion(St1 == St) )
+             ;   true ),
+             % lot 3 suite v4.3 : L3-24 pt 4 : l'exception n'est plus acceptée ; le comportement est « non fusionnée, partielle, comptée »
+             assertion(Issue = rendue(_)) )).
+test(k10_v43_une_compilee_en_erreur_d_m1_est_non_fusionnee_partielle_et_comptee) :-       % DECISIONS L3-24 pt 4, L3-23 R2
+    forall(erreur_d_m1(E),
+           ( ligne_p1(compilee, [E], C0), q_p1_avant(Av),
+             fusion_apposition:retrogradees_a_l_entree([C0], Rg), C0 = compilation(N0, L0, _, _, _, _, _, _), assertion(Rg == [N0-L0]),          % comptée
+             avec_stderr(fusion_seule(C0, C), Err),                                                                                           % dite sur la sortie d'erreur
+             C = compilation(_, _, _, requete(_, F), _, St, Rs, _),
+             assertion(F == Av), assertion(St == partielle), assertion(notes_fusion(Rs, [])), assertion(memberchk(E, Rs)),
+             assertion(sub_string(Err, _, _, _, "1 ligne(s)")), assertion(sub_string(Err, _, _, _, "K-10")) )).
+test(k10_v43_partielle_et_non_prise_en_charge_en_erreur_d_m1_ne_sont_pas_comptees) :-
+    forall(( member(St0, [partielle, non_prise_en_charge]), erreur_d_m1(E) ),
+           ( ligne_p1(St0, [E], C0), fusion_apposition:retrogradees_a_l_entree([C0], Rg), assertion(Rg == []),
+             avec_stderr(fusion_seule(C0, C), Err), assertion(Err == ""), C = compilation(_, _, _, _, _, St, _, _), assertion(St == St0) )).
+
+% lot 3 suite v4.3 : R1 (DECISIONS L3-23) : « une ligne compilee ne porte que des notes ». À l'entrée de la fusion, une compilee qui porte toute autre raison devient partielle, et la rétrogradation
+% est comptée (R2) et dite sur la sortie d'erreur, jamais en silence.
+% les notes : lemme_corrige/3, gerondif_non_reecrit/1, limite_necessaire/1, recuperee/1, apposition_fusionnee/3 (ne sont pas des raisons)
+note_de_test(limite_necessaire(alternative_de_portee_incertaine)).
+note_de_test(recuperee(l11s)).
+note_de_test(gerondif_non_reecrit(perte([in]))).
+raison_non_note(detecteur_en_erreur(c22, essai)).
+raison_non_note(detecteur_en_echec(c23)).
+raison_non_note(genitif_de_nom_d_action(e_1_2, e_1_5)).
+raison_non_note(relation_generalisee(in, lieu)).
+raison_non_note(divergence_des_langues_apres_fusion).
+raison_non_note(non_lie([v(e_1_2)])).
+raison_non_note(preposition_introuvable(lieu)).
+test(r1_positif_une_compilee_qui_ne_porte_que_des_notes_reste_compilee_et_n_est_pas_comptee) :-
+    forall(note_de_test(Nt),
+           ( ligne_p1(compilee, [Nt], C0), fusion_apposition:retrogradees_a_l_entree([C0], Rg), assertion(Rg == []),
+             avec_stderr(fusion_seule(C0, C), Err), assertion(Err == ""),
+             C = compilation(_, _, _, _, _, St, Rs, _), assertion(Nt-St == Nt-compilee), assertion(memberchk(Nt, Rs)) )).
+test(r1_negatif_une_compilee_qui_porte_une_autre_raison_devient_partielle_et_la_raison_reste) :-
+    forall(raison_non_note(R),
+           ( ligne_p1(compilee, [R], C0), C0 = compilation(N0, L0, _, _, _, _, _, _),
+             fusion_apposition:retrogradees_a_l_entree([C0], Rg), assertion(R-Rg == R-[N0-L0]),
+             avec_stderr(fusion_seule(C0, C), Err), assertion(sub_string(Err, _, _, _, "retrograd")),
+             C = compilation(_, _, _, _, _, St, Rs, _), assertion(R-St == R-partielle), assertion(memberchk(R, Rs)) )).
+test(r1_limite_une_note_et_une_raison_ensemble_la_ligne_devient_partielle_sans_la_note_recuperee) :-
+    ligne_p1(compilee, [recuperee(l11s), relation_generalisee(in, lieu)], C0), fusion_seule(C0, C), C = compilation(_, _, _, _, _, St, Rs, _),
+    assertion(St == partielle), assertion(memberchk(relation_generalisee(in, lieu), Rs)), assertion(\+ memberchk(recuperee(_), Rs)).
+test(r1_les_statuts_partielle_et_non_prise_en_charge_gardent_leurs_raisons_sans_retrogradation, [forall(member(St0, [partielle, non_prise_en_charge]))]) :-
+    forall(raison_non_note(R),
+           ( ligne_p1(St0, [R], C0), fusion_apposition:retrogradees_a_l_entree([C0], Rg), assertion(Rg == []),
+             fusion_seule(C0, C), C = compilation(_, _, _, _, _, St, Rs, _), assertion(R-St == R-St0), assertion(memberchk(R, Rs)) )).
+test(r2_le_compte_est_celui_des_lignes_compilee_en_cause_et_le_message_le_dit) :-
+    ligne_p1(compilee, [relation_generalisee(in, lieu)], A), ligne_p1(compilee, [], B), ligne_p1(compilee, [detecteur_en_echec(c22)], D), ligne_p1(partielle, [detecteur_en_echec(c22)], E),
+    fusion_apposition:retrogradees_a_l_entree([A, B, D, E], Rg), assertion(length(Rg, 2)),
+    avec_stderr(fusion_apposition:corriger_appositions([A, B, D, E], _), Err), assertion(sub_string(Err, _, _, _, "2 ligne(s)")).
+test(r2_aucune_retrogradation_aucun_message) :-
+    ligne_p1(compilee, [], B), ligne_p1(partielle, [relation_generalisee(in, lieu)], E),
+    fusion_apposition:retrogradees_a_l_entree([B, E], Rg), assertion(Rg == []),
+    avec_stderr(fusion_apposition:corriger_appositions([B, E], _), Err), assertion(Err == "").
 test(k10_une_ligne_compilee_sans_erreur_de_detecteur_est_encore_fusionnee) :-       % témoin : la garde ne bloque pas la fusion hors erreur
     ligne_p1(compilee, [], C0), fusion_seule(C0, C), C = compilation(_, _, _, requete(_, F), _, _, Rs, _), q_p1_apres(Ap), assertion(F == Ap),
     assertion(notes_fusion(Rs, [_])), assertion(\+ ( member(R, Rs), nonvar(R), ( R = detecteur_en_echec(_) ; R = detecteur_en_erreur(_, _) ) )).
@@ -1290,7 +1363,7 @@ gen_q_c22(Lg, Q) :-
     random_between(1, 4, NV), findall(V, ( between(1, NV, I), atomic_list_concat([e, 1, I], '_', V) ), Vs),
     findall(type(v(V), T), ( member(V, Vs), tire(Pool, T) ), Ts0),
     ( tire([non, non, oui], Dbl), Dbl == oui, Vs = [V1|_], tire(Pool, T2) -> Ts = [type(v(V1), T2)|Ts0] ; Ts = Ts0 ),
-    random_between(1, 5, NR), findall(relation(v(A), P, v(B)), ( between(1, NR, _), tire(Vs, A), tire(Vs, B), tire([de, of, '\'s', du, des, 'd\'', dans, à, sur, with, by, to], P) ), Rels),
+    random_between(1, 5, NR), findall(relation(v(A), P, v(B)), ( between(1, NR, _), tire(Vs, A), tire(Vs, B), tire([de, of, '\'s', du, des, 'd\'', 'd’', '’s', dans, à, sur, with, by, to], P) ), Rels),
     append(Ts, Rels, As0), random_permutation(As0, As), Q = et(As).
 essais_c22(K) :-
     findall(Lg-Q-Obtenu-Attendu,
@@ -1342,6 +1415,13 @@ raisons_d_avant_gardees(Rs0, Rs1, Ajoutees) :-
     exclude(est_introuvable, Rs0, Rs0b), partition(est_introuvable, Rs1, Intro, Rs1b),
     separer_raisons(Rs0b, F0, C0), separer_raisons(Rs1b, F1, C1),
     append(F0, FA, F1), subtract(C0, C1, []), subtract(C1, C0, CA), append([FA, CA, Intro], Ajoutees).
+
+% lot 3 suite v4.3 : la sortie d'erreur d'un but, lue (R2 : la rétrogradation est dite, jamais en silence)
+avec_stderr(Goal, Texte) :-
+    stream_property(Old, alias(user_error)),
+    tmp_file_stream(text, Fichier, Out), set_stream(Out, alias(user_error)),
+    setup_call_cleanup(true, once(Goal), ( set_stream(Old, alias(user_error)), close(Out) )),
+    read_file_to_string(Fichier, Texte, []), delete_file(Fichier).
 
 est_recuperee(R) :- nonvar(R), R = recuperee(_).
 est_nouvelle_connue(R) :- nonvar(R), functor(R, Nom, Ar), memberchk(Nom/Ar, [genitif_de_nom_d_action/2, suffisante_insatisfiable/2, identite_hors_domaine/2, renforcement_non_inscrit/1, apposition_fusionnee/3,
@@ -1915,6 +1995,26 @@ test(c9f_la_presence_d_une_relation_ou_d_un_role_differe) :-       % divergence/
     Cen = compilation(N, en, T, requete(Id, et([type(v(e_1_2),roi), nom(v(e_1_2),['SALMANASAR']), nom(v(e_1_5),['SAMARIE']), evenement(v(v_1_4),assiéger)])), Ne, St, [], Fa),
     quotient([Cen, Cfr], Cs), forall(member(C, Cs), assertion(a_la_raison_c9(C))).
 
+% lot 3 suite v4.3 : D-1 sur le quotient C9 (DECISIONS L3-23)
+test(d1_quotient_une_divergence_sur_une_ligne_d_une_cle_en_double_suffit_dans_tous_les_ordres) :-
+    notation_p1_fusionnee(compilee, compilee, _, [Cen0, Cfr]), q_p1_en_avec_meme(Fav), q_p1_en_sans_meme(Fsans),
+    Cen0 = compilation(N, en, T, requete(Id, _), Ne, St, _, Fa),
+    Cen1 = compilation(N, en, T, requete(Id, Fav), Ne, St, [], Fa), Cen2 = compilation(N, en, T, requete(Id, Fsans), Ne, St, [], Fa),
+    resultats_de_tous_les_ordres(quotient_rs, [Cen1, Cen2, Cfr], Rs), sort(Rs, Distincts), assertion(length(Distincts, 1)),
+    Distincts = [R], assertion(length(R, 3)),
+    forall(member(compilation(_, _, _, _, _, S, Raisons, _), R), ( assertion(memberchk(divergence_des_langues_apres_fusion, Raisons)), assertion(S == partielle) )).
+test(d1_quotient_la_ligne_fusionnee_en_double_dont_une_copie_diverge_de_la_jumelle) :-
+    notation_p1_fusionnee(compilee, compilee, _, [Cen0, Cfr1]), q_p1_en_avec_meme(Fav), q_p1_en_sans_meme(Fsans),
+    Cen0 = compilation(N, en, T, requete(Id, _), Ne, St, _, Fa), Cen = compilation(N, en, T, requete(Id, Fav), Ne, St, [], Fa),
+    Cfr1 = compilation(N, fr, Tf, requete(Idf, _), Nef, Stf, _, Faf), Cfr2 = compilation(N, fr, Tf, requete(Idf, Fsans), Nef, Stf, [], Faf),
+    resultats_de_tous_les_ordres(quotient_rs, [Cen, Cfr1, Cfr2], Rs), sort(Rs, [R]),
+    forall(member(compilation(_, _, _, _, _, _, Raisons, _), R), assertion(memberchk(divergence_des_langues_apres_fusion, Raisons))).
+test(d1_quotient_negatif_aucune_copie_ne_diverge_aucune_raison_dans_tous_les_ordres) :-
+    notation_p1_fusionnee(compilee, compilee, _, [Cen0, Cfr]), q_p1_en_avec_meme(Fav),
+    Cen0 = compilation(N, en, T, requete(Id, _), Ne, St, _, Fa),
+    Cen1 = compilation(N, en, T, requete(Id, Fav), Ne, St, [], Fa), Cen2 = compilation(N, en, T, requete(Id, Fav), Ne, St, [], Fa),
+    resultats_de_tous_les_ordres(quotient_rs, [Cen1, Cen2, Cfr], Rs), sort(Rs, [R]),
+    msort([Cen1, Cen2, Cfr], Att), assertion(R == Att).
 :- end_tests(quotient_c9_synthetique).
 
 :- begin_tests(ordre_et_idempotence, [setup(( charger_lectures, charger_oracle_dm1 ))]).
@@ -2130,3 +2230,114 @@ test(c9f_le_quotient_rejoue_sur_les_notations_de_l_index_ne_change_rien) :-     
     sans_ecart(quotient_non_idempotent, Vs).
 
 :- end_tests(v42_index).
+
+% ================================================================================================================================
+% lot 3 suite v4.3 : corrections L3-23 (DECISIONS_ORCHESTRATEUR_LOT3.md, L3-23 à L3-25) : D-1, R1 et R2 sur l'index, R3
+% ================================================================================================================================
+
+% D-1 : C9 (fidelite:corriger_voisinage/2) et le quotient C9 portent sur TOUTES les lignes d'une clé (N, L) en double ; une divergence sur n'importe laquelle suffit ; le résultat ne dépend pas de l'ordre
+fq_egale(et([type(v(e_1_1), roi), nom(v(e_1_2), ['A']), relation(v(e_1_1), de, v(e_1_2))])).        % 2 variables, une relation
+fq_diverge(et([type(v(e_1_1), roi)])).                                                              % 1 variable, aucune relation : diverge de fq_egale
+ligne_c9(N, L, F, St, C) :- ligne_de(N, L, F, St, [], C).
+tous_les_ordres(Cs, Perms) :- findall(P, permutation(Cs, P), Perms).
+resultats_de_tous_les_ordres(Pred, Cs, Rs) :- tous_les_ordres(Cs, Perms), findall(R, ( member(P, Perms), call(Pred, P, R0), msort(R0, R) ), Rs).
+% C8 (collision de sœurs) lit l'arbre d'Iconclass (K), jamais chargé ici : pour juger C9 seule, arbre:parent/2 est neutralisé le temps du but (aucune sœur) ; C9 ne lit pas l'arbre
+c9(Cs0, Cs) :-
+    setup_call_cleanup(prolog_wrap:wrap_predicate(arbre:parent(_N, _P), sans_arbre_k, _W, fail),
+                       fidelite:corriger_voisinage(Cs0, Cs),
+                       prolog_wrap:unwrap_predicate(arbre:parent/2, sans_arbre_k)).
+
+quotient_rs(Cs0, Cs) :- fusion_apposition:corriger_divergence_apres_fusion(Cs0, Cs).
+
+:- begin_tests(l3_23_d1_cles_en_double).
+
+test(d1_c9_chaque_ordre_donne_le_meme_ensemble_et_toutes_les_lignes_de_la_cle_recoivent_la_raison) :-
+    fq_egale(Fe), fq_diverge(Fd), N = 'ZZD1',
+    ligne_c9(N, en, Fe, compilee, Cen), ligne_c9(N, fr, Fe, compilee, Cfr1), ligne_c9(N, fr, Fd, partielle, Cfr2),
+    resultats_de_tous_les_ordres(c9, [Cen, Cfr1, Cfr2], Rs), sort(Rs, Distincts), assertion(length(Distincts, 1)),
+    Distincts = [R], assertion(length(R, 3)),
+    forall(member(compilation(_, L, _, _, _, St, Raisons, _), R),
+           ( ( memberchk(divergence_des_langues, Raisons) -> Ok = oui ; Ok = non ), assertion(L-Ok == L-oui), assertion(St == partielle) )).
+test(d1_c9_la_divergence_peut_etre_sur_la_langue_en) :-
+    fq_egale(Fe), fq_diverge(Fd), N = 'ZZD2',
+    ligne_c9(N, en, Fe, compilee, Cen1), ligne_c9(N, en, Fd, compilee, Cen2), ligne_c9(N, fr, Fe, compilee, Cfr),
+    resultats_de_tous_les_ordres(c9, [Cen1, Cen2, Cfr], Rs), sort(Rs, [R]),
+    forall(member(compilation(_, _, _, _, _, St, Raisons, _), R), ( assertion(memberchk(divergence_des_langues, Raisons)), assertion(St == partielle) )).
+test(d1_c9_negatif_aucune_divergence_sur_aucune_ligne_aucune_raison_dans_tous_les_ordres) :-
+    fq_egale(Fe), N = 'ZZD3',
+    ligne_c9(N, en, Fe, compilee, Cen), ligne_c9(N, fr, Fe, compilee, Cfr1), ligne_c9(N, fr, Fe, partielle, Cfr2),
+    resultats_de_tous_les_ordres(c9, [Cen, Cfr1, Cfr2], Rs), sort(Rs, [R]),
+    forall(member(compilation(_, _, _, _, _, _, Raisons, _), R), assertion(\+ memberchk(divergence_des_langues, Raisons))),
+    msort([Cen, Cfr1, Cfr2], Att), assertion(R == Att).
+test(d1_c9_limite_une_ligne_sans_suffisante_ne_prend_pas_part_a_c9) :-         % non_prise_en_charge : aucune suffisante, ignorée quelle que soit sa place
+    fq_egale(Fe), fq_diverge(Fd), N = 'ZZD4',
+    ligne_c9(N, en, Fe, compilee, Cen), ligne_c9(N, fr, Fe, compilee, Cfr1), ligne_c9(N, fr, Fd, non_prise_en_charge, Cfr2),
+    resultats_de_tous_les_ordres(c9, [Cen, Cfr1, Cfr2], Rs), sort(Rs, [R]),
+    forall(member(compilation(_, _, _, _, _, _, Raisons, _), R), assertion(\+ memberchk(divergence_des_langues, Raisons))).
+test(d1_c9_une_cle_en_double_sans_jumelle_dans_l_autre_langue_ne_diverge_pas) :-
+    fq_egale(Fe), fq_diverge(Fd), N = 'ZZD5',
+    ligne_c9(N, fr, Fe, compilee, C1), ligne_c9(N, fr, Fd, compilee, C2),
+    resultats_de_tous_les_ordres(c9, [C1, C2], Rs), sort(Rs, [R]),
+    forall(member(compilation(_, _, _, _, _, St, Raisons, _), R), ( assertion(\+ memberchk(divergence_des_langues, Raisons)), assertion(St == compilee) )).
+
+test(d1_aucune_cle_en_double_de_l_index_ne_porte_une_fusion) :-            % L3-23 : « aucun effet attendu aujourd'hui, car aucune clé en double ne porte de fusion » ; L3-21 pt 7 : quatre clés en double (fr)
+    exiger_index(suite),
+    findall(N-L, ix(suite, N, L, _), Ks), msort(Ks, Ms), clumped(Ms, Cl),
+    findall(K, member(K-C, Cl), _), findall(N-L, ( member((N-L)-C, Cl), C > 1 ), Dups), length(Dups, KD), assertion(KD == 4),
+    forall(member(N-L, Dups), assertion(L == fr)),
+    findall(N-L-R, ( member(N-L, Dups), member(L2, [en, fr]), ix(suite, N, L2, CS), raisons_de(CS, Rs), member(R, Rs),
+                     ( est_note_fusion(R) ; R == divergence_des_langues_apres_fusion ) ), Vs),
+    sans_ecart(cle_en_double_avec_fusion_ou_quotient, Vs).
+
+:- end_tests(l3_23_d1_cles_en_double).
+
+% R1, R2 sur l'index ; R3 : le contrôle d'invariants de compiler_tout.pl
+:- begin_tests(l3_23_r1_r2_r3, [setup(charger_lectures)]).
+
+test(r1_toute_ligne_compilee_de_l_index_ne_porte_que_des_notes) :-
+    exiger_index(suite),
+    findall(N-L-R, ( ix(suite, N, L, CS), statut_de(CS, compilee), raisons_de(CS, Rs), member(R, Rs), \+ ( nonvar(R), analyse_corrigee:note(R) ) ), Vs),
+    sans_ecart(compilee_avec_une_raison_qui_n_est_pas_une_note, Vs).
+test(r2_le_compte_des_retrogradations_a_l_entree_de_la_fusion_vaut_0_sur_l_index_reel) :-
+    % l'entrée de la fusion = l'état après D5 (corriger_lot3) et la suite (corriger_lot3_suite), calculé ici à partir des lignes compilee de l'index du lot 3 (la fusion ne reçoit une compilee que de celles-là)
+    exiger_index(lot3), exiger_index(suite),
+    findall(C, ( ix(lot3, _, _, C), statut_de(C, compilee) ), Cs0),
+    fidelite:corriger_lot3(Cs0, Cs1), fidelite:corriger_lot3_suite(Cs1, Cs2),
+    fusion_apposition:retrogradees_a_l_entree(Cs2, Rg), length(Rg, K), msg("test_lot3_suite_spec : R2 : ~d rétrogradation(s) à l'entrée de la fusion sur ~d lignes compilee~n", [K, 10725]),
+    assertion(Rg == []), assertion(K == 0),
+    length(Cs0, K0), assertion(K0 >= 10725).
+test(r2_negatif_le_compte_n_est_pas_vide_sur_une_entree_qui_porte_une_raison_sur_une_compilee) :-            % le contrôle sait compter : une entrée artificielle
+    ligne_de('ZZR2', fr, et([type(v(e_1_1), roi)]), compilee, [relation_generalisee(in, lieu)], C),
+    fusion_apposition:retrogradees_a_l_entree([C], Rg), assertion(Rg == ['ZZR2'-fr]).
+
+% R3 (DECISIONS L3-23) : « K-10 est contrôlé avant l'écriture de l'index et de son empreinte » ; une violation de K-10 ou de R1 lève une erreur. controler_invariants_k10/2 (compiler_tout.pl, chargé sans
+% rien exécuter : le programme ne lance main que comme script) reçoit l'entrée de la fusion et l'état final.
+% compiler_tout.pl déclare initialization(main, main) : le charger dans CE processus change son statut de sortie et laisse main s'exécuter ; le contrôle se rejoue donc dans un processus fils
+% qui charge le fichier, appelle controler_invariants_k10/2 et sort par halt(0) avant main. Le fils n'ouvre aucune base et n'écrit aucun fichier. (L'écriture de l'index elle-même ne se teste pas de bout
+% en bout : compiler_tout.pl charge d'abord la base, donc le K Iconclass, qui ne doit pas être chargé ici ; voir le rapport.)
+controle_k10_externe(Entree, Final, Res, Err) :-
+    dossier_des_tests(Dt),
+    atomic_list_concat([Dt, '/../../outils/requetes/compiler_tout.pl'], P0), absolute_file_name(P0, P),
+    atomic_list_concat([Dt, '/../../oedipamaas/socle/fusion_apposition'], F0), absolute_file_name(F0, F),
+    format(atom(G), "load_files(~q, []), use_module(~q), catch(( user:controler_invariants_k10(~q, ~q) -> R = ok ; R = echec ), error(Er, _), R = erreur(Er)), print(R), nl, halt(0)", [P, F, Entree, Final]),
+    process_create(path(swipl), ['-q', '-g', G], [stdout(pipe(O)), stderr(pipe(E)), process(Pid)]),
+    read_string(O, _, Out), read_string(E, _, Err), close(O), close(E), process_wait(Pid, _),
+    split_string(Out, "\n", " \r", Ls), exclude(==(""), Ls, Ls1), last(Ls1, Der), Res = Der.
+violation_k10(compilation(n, fr, scene, aucune, aucune, compilee, [detecteur_en_echec(d_m1)], f)).
+violation_k10(compilation(n, fr, scene, aucune, aucune, compilee, [detecteur_en_erreur(c22, x)], f)).
+violation_k10(compilation(n, fr, scene, aucune, aucune, compilee, [relation_generalisee(in, lieu)], f)).
+violation_k10(compilation(n, fr, scene, aucune, aucune, compilee, [recuperee(l11s), divergence_des_langues_apres_fusion], f)).
+test(r3_une_violation_de_k10_ou_de_r1_dans_l_etat_final_leve_une_erreur_avant_toute_ecriture) :-
+    forall(violation_k10(C),
+           ( controle_k10_externe([C], [C], Res, _), assertion(sub_string(Res, 0, _, _, "erreur(")), assertion(\+ sub_string(Res, _, _, _, "existence_error")) )).
+test(r3_l_etat_final_coherent_passe_et_dit_le_compte) :-
+    Cs = [compilation(n, fr, scene, aucune, aucune, compilee, [limite_necessaire(alternative_de_portee_incertaine), recuperee(l11s)], f),
+          compilation(n, en, scene, aucune, aucune, partielle, [detecteur_en_echec(c22), relation_generalisee(in, lieu)], f),
+          compilation(m, en, scene, aucune, aucune, non_prise_en_charge, [detecteur_en_erreur(c23, x)], f)],
+    controle_k10_externe(Cs, Cs, Res, Err), assertion(Res == "ok"), assertion(sub_string(Err, _, _, _, "0")).
+test(r3_le_compte_de_r2_est_dit_quand_l_entree_a_des_retrogradations_et_l_etat_final_est_coherent) :-
+    Entree = [compilation(n, fr, scene, aucune, aucune, compilee, [relation_generalisee(in, lieu)], f)],
+    Final = [compilation(n, fr, scene, aucune, aucune, partielle, [relation_generalisee(in, lieu)], f)],
+    controle_k10_externe(Entree, Final, Res, Err), assertion(Res == "ok"), assertion(sub_string(Err, _, _, _, "1")).
+
+:- end_tests(l3_23_r1_r2_r3).
