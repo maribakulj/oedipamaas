@@ -3,7 +3,7 @@
     python3 -I tests/donnees_flux/produire_attendu.py BASE_DE_LA_CI [DOSSIER_DE_SORTIE]
 
 À lancer UNE FOIS, depuis la racine d'une extraction de la version SANS le flux : le commit c5f8ca7 (avant le passage au flux)
-fusionné avec c6745e4 (main), dont la provenance fichier par fichier est dans tests/donnees_flux/LISEZMOI.md (le commit c5f8ca7 seul
+fusionné avec c6745e4 (main), augmenté ensuite du seul changement de F-5 (a), dont la provenance fichier par fichier est dans tests/donnees_flux/LISEZMOI.md (le commit c5f8ca7 seul
 ne suffit plus : la sortie diffère des changements de main). Elle demande, copiés dans l'extraction, ce script, tests/test_chaine_ci_flux.py
 et tests/donnees_flux/entree_avec_fautes.jsonl ; la base de la CI est construite par outils/ci/construire_base_ci.sh DANS cette
 extraction. Jamais depuis une version modifiée : les fichiers produits sont la référence, ils ne se régénèrent pas d'après la sortie

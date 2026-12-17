@@ -1,8 +1,11 @@
 /*  Les définitions des notations d'Iconclass (docs/FONDEMENTS.md, § 3 ; étape 1 de § 9), dans le langage des
     assertions, selon le type du libellé (libelles_iconclass:type_de_libelle/4) :
 
-      classe    une union de têtes : un référent dont le type est l'une d'elles, avec ses modificateurs exigés
-                (« dead bird » : bird + dead) et ses compléments (« woman with a child »)
+      classe    une tête, ou une union de têtes : un référent dont le type est l'une d'elles, avec ses modificateurs
+                exigés (« dead bird » : bird + dead) et ses compléments (« woman with a child »). L'union n'est qu'une
+                lecture : elle n'est exploitable que si la coordination est reconnue énumération ou alternative (critère
+                C1, fidelite:union_non_resolue/4) ; sinon la compilation est partielle (FONDEMENTS § 3.2, révision du
+                15/12, et § 3.3, révision du 16/12 ; décision F-12 (a))
       individu  un nom et ses variantes (« Lucy (Lucia) », le nom français) ; la description biographique (« apostle »,
                 « first bishop of Rome ») n'est qu'une contrainte de compatibilité
       recit     la personne du récit (« (story of) Hercules (Heracles) »)
@@ -19,7 +22,7 @@
     definition(+N, +Langue, -Def)
         Def = def(Type, Conditions, Marques)
         Conditions, termes :
-          tete(R, [Mot…])               le référent R a pour type l'un de ces mots (union)
+          tete(R, [Mot…])               le référent R a pour type l'un de ces mots (union ; voir « classe » ci-dessus)
           nom(R, [Nom…])                le référent R porte l'un de ces noms (normalisés : PETER, LUCIA)
           propriete(R, Mot)             une propriété exigée du référent R
           complement(R, Rel, R2)        R est complété par R2 (« with », « avec », « of »)

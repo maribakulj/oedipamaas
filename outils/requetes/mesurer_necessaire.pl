@@ -11,13 +11,19 @@
         pris comme des propositions : chaque clause de la forme normale disjonctive de N0 satisfait N1) ; puis inclusion.pl (N0 ⊆ N1) ;
       - la règle rejouée sur N0 redonne N1 ; appliquée à N1 elle ne la change pas (idempotence).
     Écrit dans SORTIE : controle.txt, tableaux.txt, lignes_modifiees.tsv, compilee_modifiees.tsv, effets_indirects.txt,
-    echantillon_60.tsv (pour l'adjudication : libellé, N0, N ; rien de la règle), echantillon_60_cles.tsv (strates, limites).  */
+    echantillon_60.tsv (pour l'adjudication : libellé, N0, N ; rien de la règle), echantillon_60_cles.tsv (strates, limites).
+
+    Les comptes de lignes « compilee » (R7, L2 ; docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) ne sont pas calculés ici : la part de chaque ligne
+    est renforcement:part_compilee/2, les comptes sont renforcement:comptes_de_compilee/2, et ils s'écrivent par
+    renforcement:afficher_comptes_de_compilee/2 (le total, les deux parts, la part renforcée toujours dite, 0 compris), comme compiler_tout.pl.
+    Le registre est vide à ce jour : toutes les lignes sont « equivalente », les chiffres sont ceux d'avant.  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)),
    atom_concat(D, '/../../oedipamaas/k', K), asserta(user:file_search_path(k, K)).
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(necessaire_separee)).
 :- use_module(socle(requetes), []).
+:- use_module(socle(renforcement), []).
 :- use_module(socle(inclusion), []).
 :- prolog_load_context(directory, D0), atom_concat(D0, '/../../tests/plunit/', P0), asserta(user:file_search_path(plunit_aide, P0)).
 :- use_module(plunit_aide(connaissances_essai), []).
@@ -103,7 +109,7 @@ analyser(As, Bs, Sortie, Graine, Etude) :-
     verifier_idempotence(Ms),
     ecrire_lignes(Sortie, Ms),
     tableaux(Sortie, Ps, Ms),
-    compilee_modifiees(Sortie, Ms, Etude),
+    compilee_modifiees(Sortie, Ps, Ms, Etude),
     effets_indirects(Sortie, Ps),
     videes(Sortie, Ms),
     gardes(Sortie, Ps),
@@ -182,6 +188,45 @@ ecrire_lignes(Sortie, Ms) :-
                      format(S, "~w\t~w\t~w\t~w\t~q\t~q\t~d\t~d\t~w\t~q\t~q~n", [N, L, T, St, Cs, Notes, NT, NO, V, F0, F1]) )) ),
         close(S)).
 
+% --- Les comptes de « compilee » (R7, L2 ; docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) ------------------------------------------------
+%
+% Aucune réimplémentation : la part de chaque ligne est renforcement:part_compilee/2, les comptes sont renforcement:comptes_de_compilee/2,
+% l'écriture est renforcement:afficher_comptes_de_compilee/2 (le total, les deux parts, la part renforcée toujours dite, 0 compris). Une note
+% renforcee(_) mal formée lève domain_error(note_renforcee, _) : rien n'est ignoré.
+
+% modifiees_et_compilations(+Ps, +Ms, -MCs) : MCs = [M-C, ...], M un m/8 de Ms et C la ligne d'index « après » dont il vient (C porte les raisons).
+% Ms est construit sur Ps, dans l'ordre, pour les seules lignes à nécessaire modifiée : les deux listes vont de pair ; sinon, erreur.
+modifiees_et_compilations(Ps, Ms, MCs) :-
+    findall(B, ( member(A-B, Ps), A = compilation(_, _, _, _, Na, _, _, _), B = compilation(_, _, _, _, Nb, _, _, _), Na \== Nb ), Cs),
+    length(Ms, NM), length(Cs, NC),
+    (   NM =:= NC -> true ; throw(error(modifiees_et_lignes_de_tailles_differentes(NM, NC), _)) ),
+    pairs_a_pairs_cles(Ms, Cs, MCs).
+
+pairs_a_pairs_cles([], [], []).
+pairs_a_pairs_cles([M|Ms], [C|Cs], [M-C|MCs]) :-
+    M = m(N, L, _, St, _, _, _, _), C = compilation(N2, L2, _, _, _, St2, _, _),
+    (   N-L-St == N2-L2-St2 -> true ; throw(error(modifiee_et_ligne_discordantes(N-L-St, N2-L2-St2), _)) ),
+    pairs_a_pairs_cles(Ms, Cs, MCs).
+
+% ecrire_comptes_de_compilee(+Flux, +Titre, +Prefixe, +Langue, +Compilations, +Attendu) : écrit la ligne Titre, puis les comptes des Compilations (des
+% lignes d'index) ; Langue : en, fr ou toutes (alors les deux). Prefixe commence chaque ligne des comptes. Attendu : le nombre de lignes compilee comptées d'autre part ; le total des deux
+% parts doit lui être égal (sinon erreur : une ligne perdue ou comptée deux fois).
+ecrire_comptes_de_compilee(S, Titre, Prefixe, Langue, Cs, Attendu) :-
+    must_be(oneof([en, fr, toutes]), Langue),
+    renforcement:comptes_de_compilee(Cs, comptes(E0, R0, PR0)),
+    (   Langue == toutes -> Comptes = comptes(E0, R0, PR0)
+    ;   findall(L-N, ( member(L-N, E0), L == Langue ), E), findall(L-N, ( member(L-N, R0), L == Langue ), R),
+        findall(Rg-L-N, ( member(Rg-L-N, PR0), L == Langue ), PR),
+        Comptes = comptes(E, R, PR)
+    ),
+    Comptes = comptes(Es, Rs, _),
+    aggregate_all(sum(N), member(_-N, Es), TE), aggregate_all(sum(N), member(_-N, Rs), TR), Total is TE + TR,
+    (   Total =:= Attendu -> true ; throw(error(comptes_de_compilee_incoherents(Langue, Total, Attendu), _)) ),
+    with_output_to(string(T), renforcement:afficher_comptes_de_compilee(current_output, Comptes)),
+    split_string(T, "\n", "", Lns0), exclude(==(""), Lns0, Lns),
+    format(S, "~w~n", [Titre]),
+    forall(member(Ln, Lns), format(S, "~w~w~n", [Prefixe, Ln])).
+
 famille(frequence(_, _), f).
 famille(option(_), o).
 famille(alternative(_, _), a).
@@ -201,14 +246,20 @@ tableaux(Sortie, Ps, Ms) :-
 
 tableaux_(S, Ps, Ms) :-
     format(S, "# Palier P1 seul (le palier P2 n'est pas implémenté).~n~n", []),
+    modifiees_et_compilations(Ps, Ms, MCs),
     forall(member(L, [en, fr]),
         (   findall(M, ( member(M, Ms), M = m(_, L, _, _, _, _, _, _) ), ML),
+            findall(M-C, ( member(M-C, MCs), M = m(_, L, _, _, _, _, _, _) ), MCL),
             length(ML, NL),
             findall(1, ( member(compilation(_, L, T, _, requete(_, _), _, _, _)-_, Ps), memberchk(T, [scene, classe, gabarit, genre]) ), Vis), length(Vis, NVis),
             format(S, "## Langue ~w : ~d lignes à nécessaire modifiée (sur ~d lignes visées par le type)~n", [L, NL, NVis]),
             % par statut
             forall(member(St, [compilee, partielle, non_prise_en_charge, invalide]),
-                   (   aggregate_all(count, member(m(_, L, _, St, _, _, _, _), ML), K), format(S, "  statut ~w : ~d~n", [St, K]) )),
+                   (   St == compilee
+                   ->  findall(C, member(m(_, _, _, compilee, _, _, _, _)-C, MCL), CsC),
+                       aggregate_all(count, member(m(_, _, _, compilee, _, _, _, _), ML), KC0),
+                       ecrire_comptes_de_compilee(S, "  statut compilee :", "    ", L, CsC, KC0)                       % R7, L2
+                   ;   aggregate_all(count, member(m(_, L, _, St, _, _, _, _), ML), K), format(S, "  statut ~w : ~d~n", [St, K]) )),
             % par type
             forall(member(T, [scene, classe, gabarit, genre]),
                    (   aggregate_all(count, member(m(_, L, T, _, _, _, _, _), ML), K), format(S, "  type ~w : ~d~n", [T, K]) )),
@@ -216,8 +267,10 @@ tableaux_(S, Ps, Ms) :-
             forall(member(Fam-Nom, [f-'fréquence (F)', o-'option (O)', a-'alternative (A)', e-'etc. atome (E)']),
                    (   aggregate_all(count, ( member(m(_, L, _, _, _, _, _, info(Cs, _, _)), ML), familles_de(Cs, Fs), memberchk(Fam, Fs) ), K),
                        aggregate_all(count, ( member(m(_, L, _, _, _, _, _, info(Cs, _, _)), ML), categorie(Cs, Fam) ), KE),
-                       aggregate_all(count, ( member(m(_, L, _, St, _, _, _, info(Cs, _, _)), ML), St == compilee, familles_de(Cs, Fs), memberchk(Fam, Fs) ), KC),
-                       format(S, "  famille ~w : ~d lignes (dont ~d de cette seule famille, ~d compilee)~n", [Nom, K, KE, KC]) )),
+                       findall(C, ( member(m(_, _, _, compilee, _, _, _, info(Cs, _, _))-C, MCL), familles_de(Cs, Fs), memberchk(Fam, Fs) ), CsC),
+                       aggregate_all(count, ( member(m(_, L, _, compilee, _, _, _, info(Cs, _, _)), ML), familles_de(Cs, Fs), memberchk(Fam, Fs) ), KC0),
+                       format(S, "  famille ~w : ~d lignes (dont ~d de cette seule famille)~n", [Nom, K, KE]),
+                       ecrire_comptes_de_compilee(S, "    dont compilee :", "      ", L, CsC, KC0) )),                    % R7, L2
             aggregate_all(count, ( member(m(_, L, _, _, _, _, _, info(Cs, _, _)), ML), categorie(Cs, mixte) ), KM),
             format(S, "  familles mêlées : ~d~n", [KM]),
             % la spécification est muette sur l'alternance de nombre ou de déterminant d'un « ou » libre (« un, ou des, ange ») : la règle le
@@ -256,12 +309,15 @@ tableaux_(S, Ps, Ms) :-
                format(S, "  ~w : ~d lignes P1 hors « etc. »~n", [L, KH]) )).
 
 % les lignes `compilee` modifiées, et la liste de l'étude (§ 4.2) une à une
-compilee_modifiees(Sortie, Ms, Etude) :-
+compilee_modifiees(Sortie, Ps, Ms, Etude) :-
     directory_file_path(Sortie, 'compilee_modifiees.tsv', F),
     findall(m(N, L, T, F0, F1, Notes, Info), member(m(N, L, T, compilee, F0, F1, Notes, Info), Ms), Cm),
+    modifiees_et_compilations(Ps, Ms, MCs),
+    findall(C, member(m(_, _, _, compilee, _, _, _, _)-C, MCs), CsC),
     etude_liste(Liste),
     setup_call_cleanup(open(F, write, S, [encoding(utf8)]),
-        (   length(Cm, NCm), format(S, "# Lignes compilee à nécessaire modifiée : ~d~n", [NCm]),
+        (   length(Cm, NCm),
+            ecrire_comptes_de_compilee(S, "# Lignes compilee à nécessaire modifiée :", "# ", toutes, CsC, NCm),    % R7, L2 : en commentaire (« # »)
             format(S, "notation\tlangue\tdans_l_etude\tcauses\tN0\tN\tlimites\tatomes_retires_etude_bas\tatomes_retires_etude_haut~n", []),
             forall(member(m(N, L, _, F0, F1, Notes, info(Cs, _, _)), Cm),
                    (   ( memberchk(N-L, Liste) -> E = oui ; E = non ),
