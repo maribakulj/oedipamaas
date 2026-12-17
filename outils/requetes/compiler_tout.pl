@@ -9,6 +9,9 @@
     Les corrections conservatrices C1 à C7, C10 et C11 (et R1 à R5, C12, C13) sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui
     comparent plusieurs compilations, sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir
     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md. Sans morphologie la commande s'arrête (R5), elle ne produit pas d'index.
+    La levée de la garde L11s (lot 1 : un verbe seul, evenement_sans_participant ; collision B4 décidée sur l'index complet) est faite par
+    fidelite:corriger_voisinage/3, avant C8 et C9 (fidelite:lever_verbes_seuls/3), sur l'index complet seulement : avec LIMITE, pas de levée L11s, et un
+    message sur la sortie d'erreur.
 
     C14 (défaut de la ressource ; § 8 du même document) vient ensuite, sur l'ensemble : fidelite:corriger_defauts/2, d'après
     BASE/defauts_ressource.pl (produit par outils/requetes/defauts_ressource.pl à partir du registre des défauts). Ce fichier est une
@@ -49,7 +52,14 @@ main :-
     get_time(T0),
     concurrent_maplist(compiler_un, Ps, Cs0),
     % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
-    fidelite:corriger_voisinage(Cs0, Cs1),
+    % L11s (lot 1) : B4 se décide sur l'univers global : l'index COMPLET (Cs0, avant la levée : deux candidates se voient). Avec LIMITE l'index est
+    % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence).
+    (   Opt = [_|_]
+    ->  Univers = indisponible,
+        format(user_error, "LIMITE donnée : index partiel, la levée L11s du lot 1 n'est pas faite (B4 exige l'index complet)~n", [])
+    ;   Univers = []
+    ),
+    fidelite:corriger_voisinage(Cs0, Univers, Cs1),
     % C14 (défaut de la ressource) : après C8 et C9, ligne par ligne ; sans registre déclaré, rien
     (   Sans == true -> Cs = Cs1 ; fidelite:corriger_defauts(Cs1, Cs) ),
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),

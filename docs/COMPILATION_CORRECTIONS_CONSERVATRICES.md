@@ -503,3 +503,86 @@ après la contre-revue). Avant la décision D1, la première version de C14 éca
 les ambiguïtés ne sont pas des défauts établis ; les défauts hors des langues en et fr ; les libellés d'enfants qui s'appuieraient sur
 le libellé fautif d'un parent (aucune propagation ; S1 ne couvre que la jumelle d'une ligne désignée) ; les défauts non inventoriés par le registre (il n'est pas exhaustif). Les mots clés
 (`kw/fr`) fautifs ne sont pas lus par la compilation des libellés.
+
+## 9. Lot 1 de récupération constructive (16/12) : L11s
+
+Rôle : ingénieur Prolog. Spécification : `SPEC_LOT1.md` et ses précisions (`SPEC_LOT1_PRECISIONS_1612.md`), hors dépôt. Le lot **lève
+une garde** (L11s ; F1-a n'est pas retenue : voir § 9.1) sur un sous-ensemble fermé, sans toucher à la requête suffisante Q_s ni à la nécessaire Q_n (F-5 (a) et C14 intacts, la
+condition nécessaire séparée reste identique ligne à ligne). Aucune levée n'ajoute de requête : la ligne levée a la même suffisante, la
+même nécessaire, le même type et la même famille que la ligne gardée ; `fidelite:remplacer_levee/3` lève l'exception
+`lot1_incoherence` si l'un d'eux diffère.
+
+### 9.1 F1-a retenu (en réserve)
+
+F1-a (lever `parenthese_non_lue(C)` pour un renvoi biblique « Livre numéro(s) » sans verset) a été écrite et mesurée dans ce lot, puis
+**gardée en réserve, hors de la PR** : le juge de comparaison trouve que F1-a n'est pas sûre. Sur 24 lignes F1 de développement jugées, 5 sont déformées
+ou affaiblies (L021, L046, L047, L048, L036) et 4 lignes sont renforcées sans note. Lever la parenthèse fait passer la ligne par tous les
+détecteurs, et elle démasque des défauts de compilation que les autres détecteurs ne voient pas : « de » lu comme une apposition `meme`,
+« avant » / « before » perdu, rattachement de « against ». Les 28 lignes L11s jugées sont toutes équivalentes. Le comportement F1 est donc
+exactement celui d'avant le lot : une ligne qui porte un renvoi `(Livre N)` reste `partielle`, avec `parenthese_non_lue(C)`.
+
+L'état complet (F1-a et L11s) est sur la branche `claude/a-lot1-recuperation`, commit `4c9bce2`, pour un lot ultérieur (il faudra d'abord
+corriger les défauts démasqués). Le jugement est dans
+`/home/user/donnees/etudes/compilation_A_1412/lot1_adjudication/fidelite/JUGEMENT.md`.
+
+### 9.2 L11s : le verbe seul (global, B4 sur l'ensemble)
+
+La garde `evenement_sans_participant(V)` n'est pas émise pour une ligne dont l'événement `evenement(v(V), Lemme)` vérifie B1 à B3 :
+- **B1** : (N, L) a exactement une partie lue, sans marque, d'une seule phrase d'un seul mot, qui est la racine, de nature `VERB`, écrit
+  avec une minuscule initiale, sans trait `Voice` ; en anglais `VerbForm=Part`, `Tense=Pres` et une forme en `ing` ; en français
+  `VerbForm=Inf` (`fidelite:verbe_seul/3`) ;
+- **B2 et B3** : la ligne est `partielle`, porte la garde `evenement_sans_participant(V)`, et sa suffisante est exactement
+  `requete(N, evenement(v(V), Lemme))`, où Lemme est le lemme littéral lu du mot (un lemme corrigé par la ressource, comme « Ate » pour
+  92G6, n'est jamais levé) ;
+- **B4** : aucune autre ligne de la même langue, d'une autre notation, ne porte une suffisante `evenement(v(_), Lemme)` identique,
+  qu'elle soit `compilee` ou `partielle` (comptée avant la levée). Une collision laisse la garde en place, pour toutes les lignes en
+  cause.
+
+La levée s'applique aux lignes de type `scene` et de type `classe` (13 des 73 lignes levées sont des `classe`).
+
+**Où B4 est décidée (précision A1).** `compiler/3` seul ne lève **jamais** L11s (il ne voit pas l'ensemble). La levée se fait :
+- dans `outils/requetes/compiler_tout.pl`, sur l'index complet en construction (univers : toutes les lignes `compilee` ou `partielle`
+  de la langue, avant la levée), par `fidelite:corriger_voisinage/3` ;
+- dans `compiler_avec_voisins/3`, l'univers étant l'index chargé de la base (`requetes_index:requete_compilee/8`), global.
+
+`fidelite:corriger_voisinage/2` ne lève jamais L11s (univers inconnu). Avec une `LIMITE` donnée à `compiler_tout.pl`, l'index est partiel :
+pas de levée L11s, et un message sur `user_error` (« LIMITE donnée : index partiel… »). **Univers indisponible (index non chargé,
+index partiel) : la garde reste et le cas est journalisé sur `user_error`, jamais silencieux.** Dans `compiler_avec_voisins/3`,
+l'index chargé est contrôlé par les contrôles de fraîcheur existants (`empreinte_code:controler_produit/4` sur `requetes_index`, et le
+paramètre `limite(_)` de l'empreinte du produit) : s'il est périmé ou partiel, le message le dit sur `user_error`. **Limite déclarée :**
+un index chargé par des clauses assertées, sans fichier, n'est pas contrôlable ; le message le signale, la levée se fait sur l'univers
+tel qu'il est chargé.
+
+Une fois la garde retirée, la ligne est recompilée par `requetes_iconclass:compiler_sans_garde_l11s/3` (interne) et repasse par tous les
+détecteurs ; C8 et C9, décidés ensuite sur l'ensemble, peuvent la rendre `partielle` (10 lignes sont dans ce cas, § 9.5).
+
+### 9.3 C-1 et C-2
+
+- **C-1.** Une ligne levée passe par tous les détecteurs (C1 à C13, R1 à R5, C8, C9, C14) : la levée ne les contourne pas. Une ligne
+  qui reste `partielle` gagne donc les raisons que le détecteur lui trouve ; ce sont des raisons ajoutées à une ligne déjà `partielle`.
+- **C-2.** Une ligne levée qui devient `compilee` porte la note `recuperee(l11_verbe_seul)` (déclarée dans
+  `analyse_corrigee:note/1`). Une note ne change pas le statut ; aucun autre code ne la lit. **Précision A4** : aucune note `recuperee` sur
+  une ligne qui reste `partielle` (y compris quand C8, C9 ou C14 la rendent `partielle` : `fidelite:sans_recuperation/2` retire la note).
+
+### 9.4 Mesure sur l'index complet (81 394 compilations, copie de la base, registre 1.0.1, palier p1)
+
+Avant : `origin/claude/a-f5a-necessaire` ; après : ce code (L11s seul).
+
+| | avant | après |
+|---|---|---|
+| `compilee` | 11 168 | 11 231 (+63) |
+| `partielle` | 53 766 | 53 703 (-63) |
+
+63 = **L11s** : 22 en et 41 fr, exactement les 63 candidats de la liste ; aucune ligne hors de la liste. Seules 73 lignes changent (les 73
+lignes B1 à B4 : 63 deviennent `compilee`, 10 restent `partielle` par voisinage, sans raison ajoutée) ; aucune ligne F1 ne change (les 311
+lignes qui portent une `parenthese_non_lue` de forme « Livre N » la gardent). Les 73 lignes ont la même suffisante, la même nécessaire, le
+même type et la même famille qu'avant la levée. Zéro erreur ni échec de détecteur. Les autres lignes sont identiques (statut, requêtes,
+raisons). Détail : `/home/user/scratch/prolog-engineer_lot1_l11s/RAPPORT.md`.
+
+### 9.5 Limites déclarées
+
+- **L11s : 87 lignes B1 à B3, 14 en collision B4, 73 hors collision**, dont 63 deviennent `compilee` et 10 `partielle` par C8, C9 ou C14 (voisinage).
+- **`adaptateur_scene.pl` garde sa propre copie** du critère `parenthese_non_lue` et des raisons `scene_` : les adaptateurs de banc ne
+  reflètent pas le lot 1. Il n'est pas modifié.
+- **B3 sur lemme littéral** : un lemme corrigé n'est jamais levé, même sans collision.
+- **Univers de `compiler_avec_voisins/3`** : voir § 9.2 (index assertés non contrôlables ; index chargé périmé signalé, non refusé).
