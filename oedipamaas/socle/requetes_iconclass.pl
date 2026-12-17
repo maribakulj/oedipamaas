@@ -37,6 +37,9 @@
     compiler_avec_voisins/3) ; compiler/3, seul, ne les applique pas.
     Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 11) : fidelite:corriger_lot3/2,
     après le lot 2, au même endroit ; et remplace/2 ne tient plus pour couverte une préposition de lieu_case/1 ou d'instrument_case/1.
+    Lot 3, suite (C22 genitif_de_nom_d_action(N, X), C23 suffisante_insatisfiable(X, Y), L3-14 identite_hors_domaine(X, Y) et renforcement_non_inscrit(variantes_virgule)) :
+    fidelite:corriger_lot3_suite/2, après corriger_lot3/2 ; puis la fusion des appositions M1 (L3-11 ; fusion_apposition:corriger_appositions/2), EN DERNIER : la seule étape qui change Q_s
+    (sur le domaine D_M1 : les deux variables d'une apposition « nom commun, nom propre » deviennent une) ; elle ne change jamais Q_n. compiler/3, seul, n'applique aucune de ces étapes.
 
     Corrections après la revue ciblée (R1 à R5, C10 à C13 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6), qui ne font de même que
     retirer : R1 (titre cité en tête), R2 (mot à trait d'union), C12 (mots restrictifs à couvrir) précisent C2 ; R3 (ellipse), R4
@@ -89,6 +92,7 @@
 :- use_module(raisonnement, []).
 :- use_module(arbre).
 :- use_module(fidelite, []).
+:- use_module(fusion_apposition, []).
 :- use_module(necessaire_separee, []).
 :- use_module(empreinte_code, []).
 
@@ -275,7 +279,11 @@ compiler_avec_voisins(N, L, C) :-
     % lot 2 (C15 à C19), APRÈS C14, ligne par ligne : ajoute des raisons (la ligne devient partielle), ne change ni Q_s ni Q_n
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
-    fidelite:corriger_lot3(Cs2, Cs),
+    fidelite:corriger_lot3(Cs2, Cs3),
+    % lot 3, suite (C22, C23, L3-14), APRÈS C20 et C21, de même : raisons genitif_de_nom_d_action, suffisante_insatisfiable, identite_hors_domaine, renforcement_non_inscrit ; ni Q_s ni Q_n ne changent
+    fidelite:corriger_lot3_suite(Cs3, Cs4),
+    % la fusion des appositions M1 (L3-11), EN DERNIER : identite_hors_domaine hors de D_M1 ; Q_s fusionnée (jamais Q_n) sur D_M1
+    fusion_apposition:corriger_appositions(Cs4, Cs),
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 

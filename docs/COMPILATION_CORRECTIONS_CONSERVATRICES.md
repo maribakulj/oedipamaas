@@ -632,9 +632,13 @@ où la lecture corrigée diffère de la lecture brute, aucune raison ne change (
 
 ### 10.3 Dépendance aux noms de variables (déclarée, gardée par test)
 
-Q_s ne dit pas à quel mot du libellé une variable répond : le seul lien est le **nom** de la variable, `e_P_I` (entité) ou `v_P_I` (événement), où P est
-la phrase et I le rang du mot de la lecture (`interpretation.pl` ; `necessaire_separee.pl` lit déjà ces noms). C16 et C17 (positions de X et de Y) et
-C19 (« H précède X ») en dépendent, par `fidelite:position_de_variable/3`. Une variable d'un autre nom (`a1_e_1_2` d'un aspect, `p`, `x…`) n'a pas de
+Q_s ne dit pas à quel mot du libellé une variable répond : le seul lien est le **nom** de la variable, `e_P_I` (entité) ou `v_P_I` (événement). P est la phrase et I le rang du mot de la lecture (`interpretation.pl` ; `necessaire_separee.pl` lit déjà ces noms).
+
+**Exception déclarée : la fusion des appositions M1** (`SPEC_FUSION_M1.md`, hors dépôt, L3-11). Une variable fusionnée garde le nom G du mot qui porte ses `type`. Les atomes `nom`, `propriete`, `role`, `relation` et `distincts` du nom propre apposé y sont reportés. Le rang de ce nom propre n'est plus lisible dans Q_s : il est dans la note `apposition_fusionnee(G, R, Deplaces)`, par le nom R et par les atomes avant renommage. Pour une variable G qui porte une telle note, le nom donne donc le mot de ses `type`, et non celui de chacun de ses atomes.
+
+La fusion vient après tous les lecteurs de positions : C16, C17, C19, C20 à C22, F-5 (a). Aucun d'eux ne lit une requête fusionnée. Un lecteur de positions ajouté après la fusion doit lire la note.
+
+Une variable d'un autre nom (`a1_e_1_2` d'un aspect, `p`, `x…`) n'a pas de
 position : la condition n'est pas établie et ne retient pas. C15 (par le lemme de la tête) et C18 (par la forme de la préposition et les noms des
 relations) n'en dépendent pas. Le test `test_lot2_detecteurs_impl.pl` (groupe `positions`) garde la dépendance : sur la base, toute variable `e_P_I` ou
 `v_P_I` de toute ligne à suffisante est un mot de la lecture corrigée de la ligne (celle que lit le compilateur, P-8), sur les atomes `type(v(e_P_I), T)` à un mot le mot est T (forme ou lemme) pour au moins 99,5 % d'entre eux, sur les `evenement(v(v_P_I), Lemme)` le mot est le verbe de ce lemme pour au moins 99 %, et sur des lignes citées elle est le mot attendu. Les écarts mesurés (titres posés sur un nom propre, pluriels, composés) sont décrits dans le test ; si le compilateur changeait la convention des noms, ces taux tomberaient.
@@ -811,3 +815,105 @@ Détail : `/home/user/scratch/prolog-engineer_lot3/` (`RAPPORT.md`, `comparaison
 - Le détecteur nomme la perte par préposition et par rôle ; il ne dit rien du type sémantique du complément (temps, circonstance : « at night », « in a dream »), ni de la classe de la préposition (générique, topologique, position
   relative) : ces classes servent à une future règle qualifiée (F-33 (a)), qui n'est pas ouverte ici.
 - La classe « relation généralisée » est proposée pour la prochaine révision de TYPOLOGIE.md (P7 par analogie, avec P18 « identité indue »).
+
+### 11.6 Suite du lot 3 : C22, C23, L3-14 et la fusion M1 (17/12)
+
+Rôle : ingénieur Prolog. Spécifications (hors dépôt) : `SPEC_LOT3_DETECTEURS.md` § 7 (C22, critère gelé `genitif_nom_action_cstar/CRITERE_CSTAR.md`), `SPEC_FUSION_M1.md` v4 gelée (D_M1 = m0 à m18, C23, la fusion),
+`PREUVE_VARIANTES_VIRGULE.md` § 3 et § 9 (le domaine D) avec la revue ciblée (CE-1 à CE-4), et la décision L3-14 de l'orchestrateur. Même règle de ligne qu'au lot 3 (P-7) : une `compilee` qui reçoit une raison
+devient `partielle` (et perd sa note `recuperee(_)`), une `partielle` ou une `non_prise_en_charge` à requête reçoit la raison sans changer de statut ; les raisons déjà présentes ne sont pas dupliquées ; aucune
+ligne ne passe de `partielle` à `compilee` ; `raisonnement.pl` est intact ; aucune dépendance nouvelle.
+
+**La chaîne** (`compiler_avec_voisins/3`, `compiler_tout.pl`) : C8 et C9, C14, `corriger_lot2/2`, `corriger_lot3/2` (C20, C21), puis `fidelite:corriger_lot3_suite/2` (C22, C23, L3-14, dans cet ordre), puis, en dernier,
+`fusion_apposition:corriger_appositions/2`. `compiler/3` seul n'applique rien de cela. Un détecteur qui échoue ou qui lève une exception ne se tait pas : `detecteur_en_echec(Nom)`,
+`detecteur_en_erreur(Nom, E)` (`c22`, `c23`, `l3_14`, `d_m1`) ; la ligne est `partielle`, et la fusion n'a pas lieu sur une ligne en erreur de `d_m1`.
+
+- **C22 `genitif_de_nom_d_action(N, X)`** (`fidelite.pl`). Pour chaque atome `relation(v(N), P, v(X))` de Q_s avec P dans {`de`, `of`, `'s`} dont la tête N porte un `type` T qui satisfait C*(langue, T). **La base de
+  C\* est calculée par le moteur** à partir des ressources de la base (jamais lue dans `cstar_base.pl`, qui n'est que l'oracle différentiel) : C1b (un sens du lemme dans `noun.act`, `noun.event` ou `noun.process` :
+  WordNet, avec `noun.exc`, en ; WOLF, fr), C4ce (un même sens dans ces trois fichiers ou `noun.communication` avec un lien morphosémantique `event`), gérondif (en : lemme en -ing de plus de cinq lettres dont le radical est
+  un verbe de WordNet), suffixe (fr : lemme de plus de cinq lettres en ation, ition, ution, sion, tion, ement, ment, age, ure, ance, ence, aison, ade ou « ée »), moins les exclusions et plus les ajouts, listes
+  fermées de `cstar.pl` recopiées avec leurs justifications. Les drapeaux sont mémorisés par (langue, lemme). Une ressource absente ou vide est une erreur (`existence_error(ressource, Module:Pred/Arite)`,
+  `c22_ressources_accessibles/0`, appelé par `compiler_tout.pl`) : aucun repli. Aucune lecture, aucun K.
+- **C23 `suffisante_insatisfiable(X, Y)`**. Les conjoints de tête sont les atomes atteints depuis la racine par des `et` seulement (jamais par un `ou`, ni sous un `non`). Avec la clôture symétrique des `meme` de tête :
+  un `distincts(A, B)` avec A et B dans une même classe (A = B compris), ou deux `nombre` différents sur une même classe, donnent la raison, X et Y dans l'ordre du libellé (positions `e_P_I` de la même phrase), sinon dans
+  l'ordre des arguments.
+- **L3-14** (`decision_variantes_virgule/4`). Une paire commune (F-34) est un `meme(X, Y)` dont chaque variable porte un `type` et aucun `nom` ; une paire M1 est tout autre `meme` (les deux ensembles sont disjoints).
+  La règle de renforcement n'est pas inscrite : une paire commune dans D donne `renforcement_non_inscrit(variantes_virgule)` (une fois par ligne), une paire commune hors de D donne `identite_hors_domaine(X, Y)` (par paire).
+  D = d1 à d12 de la preuve, resserrées par CE-1 (d10 : Q_n est égale, à l'identité, à `requetes_iconclass:necessaire/2` de la suffisante), CE-3 (d6) et CE-4 (d7). En cas de doute, la paire est hors de D. Q_s et Q_n ne
+  changent pas.
+- **La fusion M1** (`fusion_apposition.pl`). `corriger_appositions/2` : C23, puis `identite_hors_domaine(X, Y)` pour chaque paire M1 hors de D_M1, puis le statut, puis la fusion de chaque paire dans D_M1, puis la famille
+  (`requetes_iconclass:famille/3`). `echecs_d_m1/9` est le port de `domaine_m1_v4.pl` (m0 à m18) sur la lecture corrigée de la ligne ; une condition non établie est fausse (la lecture indisponible donne hors domaine), m1
+  impose le préfixe `e`, L_êtres est une liste fermée, `Number=Plur` et `VerbForm=Part` se lisent dans les traits. La fusion garde G (la variable qui porte le `type`), retire R (celle qui porte le `nom`), le `meme`, renomme R en G,
+  retire les doublons dans chaque `et` (la récursion ne traverse que les `et`), conserve l'ordre, pose la note `apposition_fusionnee(G, R, Deplaces)` (une `note/1` de `analyse_corrigee.pl` : elle ne rend jamais la ligne
+  `partielle`) et lève `error(fusion_apposition(N-L, Erreurs), _)` si le résultat n'est pas bien formé. Les paires d'une ligne sont fusionnées une à une, dans l'ordre de leurs `meme` ; `Deplaces` se lit sur la suffisante
+  telle qu'elle est avant chaque pas. La fusion ne touche ni Q_n, ni le type, ni le statut, ni une autre paire, ni les autres raisons.
+
+**Mesure** (index complet, 81 394 compilations ; reconstruction `reconstruire_chaine.pl --depuis=requetes_index`, 300 s ; avant = l'index du § 11.4 ; détail : `/home/user/scratch/prolog-engineer_lot3b/`).
+
+| | après lot 3 (§ 11.4) | après la suite |
+|---|---|---|
+| `compilee` | 10 725 (en 5 485, fr 5 240) | 9 296 (en 4 858, fr 4 438) |
+| `partielle` | 54 209 | 55 638 |
+| `non_prise_en_charge` | 16 101 | 16 101 |
+| `invalide` | 359 | 359 |
+
+Les 1 429 lignes `compilee` (en 627, fr 802) qui passent à `partielle` sont les seules transitions de statut ; aucune ligne ne passe de `partielle` à `compilee` ; aucun `detecteur_en_erreur` ni `detecteur_en_echec`.
+Lignes `compilee` d'après le lot 3 qui reçoivent chaque raison (une ligne peut en recevoir plusieurs) :
+
+| raison | en | fr | total | attendu (spécifications, comptes d'après le lot 2) |
+|---|---|---|---|---|
+| C22 | 568 | 747 | 1 315 | 1 337 (fr 753, en 584) après le lot 2 ; 22 lignes sont déjà sorties de `compilee` par C20 et C21 |
+| C23 | 10 | 4 | 14 | 15 (fr 5, en 10) après le lot 2 ; une ligne sortie par C21 |
+| L3-14, `renforcement_non_inscrit` (D) | 5 | 111 | 116 | 116 (fr 111, en 5) |
+| L3-14, `identite_hors_domaine` sur une paire commune (hors D) | 36 | 39 | 75 | 75 (fr 39, en 36) |
+| `identite_hors_domaine` sur une paire M1 (hors D_M1) | 61 | 58 | 119 | |
+| `identite_hors_domaine` (union) | 94 | 95 | 189 | |
+| fusion (note `apposition_fusionnee`) | 14 | 35 | 49 | dont 37 restent `compilee` (en 10, fr 27) |
+
+Sur les lignes de tout statut : C22 16 078 (`partielle` 15 388, `non_prise_en_charge` 690) ; C23 364 (`partielle` 356, `non_prise_en_charge` 8) ; `identite_hors_domaine` 6 268 ; `renforcement_non_inscrit` 147 ;
+fusion 1 024 lignes (`compilee` 37, `partielle` 914, `non_prise_en_charge` 73), 1 080 notes, dont 54 lignes à deux notes ou plus.
+Par ensemble de raisons nouvelles (sortie « lot 3 suite : … » de `compiler_tout.pl`) : C22 seule 1 116 ; `identite_hors_domaine` seule 102 ; `renforcement_non_inscrit` seule 6 ; C23 jamais seule (les 14 lignes C23 portent aussi
+`identite_hors_domaine` : la paire contradictoire est une paire hors de D ou de D_M1) ; le reste est une combinaison.
+Effet net de la fusion sur les lignes `compilee` : 37 fusionnées restent `compilee` (en 10, fr 27, aucune note `renforcee(_)`) ; les 12 autres des 49 passent à `partielle` par C22.
+
+**Différentiels** (tous à zéro écart, rien n'a été ajusté d'un côté pour coller à l'autre) :
+- C22 : les 1 152 lemmes de `cstar_base.pl` et les 2 955 relations de `cstar_marques.tsv` (drapeaux et marques) : 0 écart ; sur l'index, les lignes `compilee` après le lot 2 qui reçoivent la raison sont celles de l'oracle
+  (1 337 ; fr 753, en 584), 0 manquante, 0 en plus.
+- C23 : l'ensemble des lignes de `c23.tsv` (364) et les témoins (X, Y) de ses 427 lignes : 0 écart.
+- L3-14 : les 4 177 paires communes de `paires_communes_tout_statut.tsv` : 147 dans D (comme la mesure de la preuve, malgré CE-1, CE-3 et CE-4), 4 030 hors ; les 193 lignes M1b `compilee` après le lot 2 : 116 dans D, 75 hors D,
+  2 à nom propre (hors F-34) ; 0 écart.
+- D_M1 : les 4 404 paires de `paires_D_M1.tsv` (1 080 dans, 3 324 hors) : 0 écart ; les 186 lignes de `lignes_m1_statut.tsv` : 0 écart de statut et de raisons (une ligne mixte, 11H(BARLAAM & JOSAPHAT)31 en, a une paire dans D_M1 et
+  une paire hors : l'étiquette de l'oracle v4.1 dit « mixte » ; la règle est « paire par paire », la paire dans D_M1 est fusionnée).
+- Fusion : sur les 1 024 lignes, Q_s d'après égale la fusion de référence de `fusion_controles.pl` appliquée à Q_s d'avant (1 024 égales, 0 différente) ; aucun `meme` ni `distincts` réflexif sur une paire fusionnée ;
+  aucune ligne `compilee` n'a d'atome `meme` sans note `renforcee(_)` (L-5) ; L-16 : aucune variable de Q_s d'avant citée par une raison n'est perdue sans être le R d'une note.
+- Invariants : aucun type, aucune Q_n ne change ; Q_s ne change que sur les 1 024 lignes à note (et sur chacune d'elles) ; la famille ne change que sur ces lignes ; les raisons d'avant sont intactes et en tête ; les seules
+  raisons ajoutées sont celles de la suite.
+
+**Limites déclarées et points laissés à la spécification.**
+- C* est large : « cat » (en) et « chat » (fr) ont un sens `noun.act` et sont marqués. C22 le dit : c'est la précision de C\*, mesurée par le critère gelé.
+- Une tête à plusieurs `type` est marquée si l'un des types satisfait C\* (la spécification est muette ; aucun cas dans l'index mesuré).
+- `Deplaces` de paires chaînées (54 lignes à deux notes ou plus) : la version 4.1 de la spécification (§ 2.9 (a)) tranche. `Deplaces` se calcule sur la Q_s d'origine de la ligne, avant toute fusion ; la condition (iii)
+  de `fusion_declaree` se lit sous la substitution simultanée de toutes les notes ; les notes ne dépendent pas de l'ordre des paires. Q_s est la fusion une à une, égale à la substitution simultanée. Le passage de
+  la version 4 (notes séquentielles) à la 4.1 change les notes de 50 lignes, et rien d'autre (aucune Q_s, aucun statut, aucune famille, aucune autre raison).
+- Ligne mixte (une paire dans D_M1, une autre hors) : la règle « paire par paire » fait foi (§ 2.9 (b)) ; l'oracle est corrigé (étiquette « mixte ») ; le code n'a pas changé.
+- Non mesurés ici : L-14 de la spécification de fusion (mesure avant/après sur les documents du banc de développement, `DocComplet`), L-13 (lecture corrigée et lecture brute), S-1 à S-5 et `b3` (comparateur et noyau).
+- Le test `positions` de `test_lot2_detecteurs_impl.pl` n'est pas modifié ; les tests (iii) et (iv) de `fusion_declaree` (v1 § 2.5) sont dans `test_lot3_suite_impl.pl`.
+
+**Tests.** Les tests de la suite du lot 3 sont dans `tests/plunit/test_lot3_suite_impl.pl` (nouveau fichier ; aucun fichier de test existant n'est modifié). Résultats (code de la branche, index reconstruit « d'après la suite ») :
+
+| suite | réglage | résultat |
+|---|---|---|
+| `test_lot3_suite_impl.pl` | sans base | 78 sur 78 |
+| `test_lot3_suite_impl.pl` | avec base, index d'avant la suite, tous les oracles (v4.1) | 87 sur 87 |
+| `test_necessaire_separee.pl` | base d'après, index « palier F5A vidé » reconstruit | 230 sur 230 |
+| `test_necessaire_separee_dev.pl` | idem | 38 sur 38 |
+| `test_lot1_recuperation_impl.pl`, `test_lot1_recuperation_spec.pl`, `test_defauts_ressource.pl`, `test_defauts_ressource_dev.pl` | base d'après | aucun échec |
+| `test_lot3_detecteurs_impl.pl` | sans base | 57 sur 57 |
+| `test_lot3_detecteurs_impl.pl` | index lot 3 d'avant la suite | 54 sur 54 |
+| `test_lot3_detecteurs_spec.pl` | index d'après la suite | 263 réussis, 2 échecs attendus |
+| `test_lot2_detecteurs_spec.pl`, `test_lot2_detecteurs_impl.pl`, `test_compilation_fidelite.pl`, `test_lot3_detecteurs_impl.pl` (index lot 2 comme « avant ») | base d'après | échecs attendus, listés ci-dessous |
+
+Échecs des suites existantes, tous dus au fait que la suite change des lignes qu'elles gardent figées ; ils sont à adapter par le propriétaire de ces suites, non par désactivation : `test_lot3_detecteurs_spec` (`lot3_index_complet:comptes_compilee_avant_apres` : 9 296 au lieu de 10 725 ;
+`invariants_sur_toutes_les_lignes` : raisons C22 ajoutées et Q_s fusionnées) ; `test_lot3_detecteurs_impl` avec l'index lot 2 comme « avant » (`index_avant:aucune_regression…`, `comptes_de_la_specification`) ;
+`test_lot2_detecteurs_spec` (`positif_reel` C19 `71Z25` en : la raison cite `e_1_6`, fusionnée ; `ligne_du_tsv_retenue` ; `c16_negatif_apposition_sans_de` : 71E1135 fr n'a plus son `meme`) ;
+`test_lot2_detecteurs_impl` (`e1135_en_reste_compilee`, `index_avant:i1…`) ; `test_compilation_fidelite` (`c8_c9_monotones`, même test en échec qu'au lot 3).
+Rejouer `corriger_lot3_suite` après la fusion change 3 lignes (`11D41161` fr, `98B(VALERIAN)6` fr, `98C(SEMIRAMIS)4` fr : variables renommées, CE-1 sur N0 et Ne) ; la fusion rejouée seule ne change aucune ligne (L-4).

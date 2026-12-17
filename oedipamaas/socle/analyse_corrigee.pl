@@ -81,6 +81,8 @@ note(limite_necessaire(_)).
 % une récupération constructive du lot 1 (fidelite.pl : L11s verbe seul) : la garde levée est tracée, la
 % note ne change jamais le statut et aucune sortie ne la lit (INV-NEC)
 note(recuperee(_)).
+% la fusion d'une apposition M1 (fusion_apposition.pl, L3-11) : le nom R de la variable retirée et les atomes reportés sur la variable gardée G ; une trace de provenance, jamais une raison de statut
+note(apposition_fusionnee(_, _, _)).
 
 corriger_analyse(en, Ph0, Ph) :- !, maplist(phrase_corrigee, Ph0, Ph).
 corriger_analyse(_, Ph, Ph).

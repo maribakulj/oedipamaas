@@ -47,6 +47,7 @@ main :-
     oedipamaas:charger_base(Base),
     forall(member(F, ['/ressources.qlf', '/libelles_lus', '/definitions_index']), ( atom_concat(Base, F, C), load_files(C, []) )),
     use_module(socle(requetes_iconclass)),
+    use_module(socle(fusion_apposition)),
     ( Sans == true -> true ; charger_registre(Base) ),
     requetes_iconclass:controler_morphologie,                    % R5 : lève l'exception documentée si la morphologie manque
     findall(N-L, ( distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)), member(L, [en, fr]),
@@ -69,7 +70,12 @@ main :-
     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
-    fidelite:corriger_lot3(Cs2, Cs),
+    fidelite:corriger_lot3(Cs2, Cs3),
+    % lot 3, suite (C22, C23, L3-14) : après C20 et C21, ligne par ligne ; C22 calcule sa base sur les ressources chargées (WordNet, WOLF, liens morphosémantiques) : une ressource absente est une erreur
+    fidelite:c22_ressources_accessibles,
+    fidelite:corriger_lot3_suite(Cs3, Cs4),
+    % la fusion des appositions M1 (L3-11), EN DERNIER : identite_hors_domaine hors de D_M1, Q_s fusionnée sur D_M1
+    fusion_apposition:corriger_appositions(Cs4, Cs),
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
@@ -95,7 +101,8 @@ main :-
     % P-9 : la trace comptée des atomes meme et contre/against que C16, C17 et C19 ne couvrent pas (variable sans position : variable d'aspect)
     fidelite:atomes_sans_position(Cs, SansPosition),
     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
-    comptes_du_lot3(Cs2, Cs),
+    comptes_du_lot3(Cs2, Cs3),
+    comptes_du_lot3_suite(Cs2, Cs3, Cs4, Cs),
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
 
 % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
@@ -115,6 +122,41 @@ comptes_du_lot3(Cs2, Cs) :-
     format(user_error, "lot 3 : ~d lignes compilee passent a partielle (roles-langue : nombre) : ~q~n", [NP, ParLangue]),
     fidelite:atomes_sans_preposition(Cs, SansPrep),
     format(user_error, "lot 3 : atomes sans preposition source, sans raison (statut-role-cause-nombre) : ~q~n", [SansPrep]).
+
+% comptes_du_lot3_suite(+ApresLot2, +ApresC20C21, +ApresC22C23L314, +Final) : sur la sortie d'erreur, par statut et par langue, les lignes compilee avant et après chaque étape (C22, C23, L3-14, fusion),
+% les lignes qui portent chaque raison (tous statuts), les lignes compilee d'avant qui la reçoivent (par langue), et les erreurs ou échecs des détecteurs nouveaux. Les comptes de la fusion : lignes
+% fusionnées par statut, paires M1 hors de D_M1.
+comptes_du_lot3_suite(Cs2, Cs3, Cs4, Cs) :-
+    forall(member(Nom-Liste, [apres_lot2-Cs2, apres_c20_c21-Cs3, apres_c22_c23_l3_14-Cs4, final-Cs]),
+           (   findall(St-L, member(compilation(_, L, _, _, _, St, _, _), Liste), Ks0), msort(Ks0, Ks), clumped(Ks, Cl),
+               format(user_error, "lot 3 suite : statuts (statut-langue : nombre) ~w : ~q~n", [Nom, Cl]) )),
+    forall(member(Motif-Etiquette, [ genitif_de_nom_d_action(_, _)-c22, suffisante_insatisfiable(_, _)-c23, identite_hors_domaine(_, _)-identite_hors_domaine,
+                                     renforcement_non_inscrit(_)-renforcement_non_inscrit, apposition_fusionnee(_, _, _)-apposition_fusionnee ]),
+           (   findall(St-L, ( member(compilation(_, L, _, _, _, St, Rs, _), Cs), memberchk(Motif, Rs) ), Ps0), msort(Ps0, Ps), clumped(Ps, ClP),
+               format(user_error, "lot 3 suite : lignes qui portent ~w (statut-langue : nombre) : ~q~n", [Etiquette, ClP]) )),
+    % les listes sont alignées (chaque étape rend les lignes dans le même ordre) : un élément z(Apres lot 2, Apres C20 et C21, Apres C22 C23 L3-14, Final) par ligne
+    z4(Cs2, Cs3, Cs4, Cs, Z),
+    forall(member(Motif-Etiquette, [ genitif_de_nom_d_action(_, _)-c22, suffisante_insatisfiable(_, _)-c23, identite_hors_domaine(_, _)-identite_hors_domaine,
+                                     renforcement_non_inscrit(_)-renforcement_non_inscrit ]),
+           (   findall(L, ( member(z(compilation(_, L, _, _, _, compilee, _, _), _, _, compilation(_, _, _, _, _, _, Rs, _)), Z), memberchk(Motif, Rs) ), Ls0), msort(Ls0, Ls), clumped(Ls, ClL),
+               findall(L, ( member(z(_, compilation(_, L, _, _, _, compilee, _, _), _, compilation(_, _, _, _, _, _, Rs, _)), Z), memberchk(Motif, Rs) ), Ls1), msort(Ls1, Ls2), clumped(Ls2, ClL1),
+               format(user_error, "lot 3 suite : lignes compilee apres lot 2 qui recoivent ~w (langue : nombre) : ~q ; apres C20 et C21 : ~q~n", [Etiquette, ClL, ClL1]) )),
+    % les transitions compilee -> partielle de l'étape (après C20 et C21 -> final), par ensemble de raisons nouvelles et par langue
+    findall(Ds-L, ( member(z(_, compilation(_, L, _, _, _, compilee, _, _), _, compilation(_, _, _, _, _, partielle, Rs, _)), Z),
+                    findall(D, ( member(D-Motif, [c22-genitif_de_nom_d_action(_, _), c23-suffisante_insatisfiable(_, _), identite_hors_domaine-identite_hors_domaine(_, _),
+                                                  renforcement_non_inscrit-renforcement_non_inscrit(_)]), memberchk(Motif, Rs) ), Ds) ), Tr0),
+    msort(Tr0, Tr1), clumped(Tr1, Tr),
+    length(Tr0, NTr), format(user_error, "lot 3 suite : ~d lignes compilee (apres C20 et C21) passent a partielle (raisons nouvelles-langue : nombre) : ~q~n", [NTr, Tr]),
+    aggregate_all(count, member(z(_, compilation(_, _, _, _, _, partielle, _, _), _, compilation(_, _, _, _, _, compilee, _, _)), Z), PC),
+    format(user_error, "lot 3 suite : INVARIANT lignes partielle -> compilee : ~d~n", [PC]),
+    aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), member(R, Rs), ( R = detecteur_en_erreur(Nm, _) ; R = detecteur_en_echec(Nm) ), memberchk(Nm, [c22, c23, l3_14, d_m1]) ), NE),
+    format(user_error, "lot 3 suite : detecteur_en_erreur ou detecteur_en_echec (c22, c23, l3_14, d_m1) : ~d~n", [NE]),
+    findall(St-L, ( member(compilation(_, L, _, _, _, St, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs) ), Fu0), msort(Fu0, Fu1), clumped(Fu1, Fu),
+    format(user_error, "lot 3 suite : lignes fusionnees (statut final-langue : nombre) : ~q~n", [Fu]),
+    aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), member(apposition_fusionnee(_, _, _), Rs) ), NNotes),
+    format(user_error, "lot 3 suite : notes apposition_fusionnee (une par paire fusionnee) : ~d~n", [NNotes]),
+    aggregate_all(count, ( member(compilation(_, _, _, _, _, compilee, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs), memberchk(renforcee(_), Rs) ), NRenf),
+    format(user_error, "lot 3 suite : lignes compilee fusionnees qui portent aussi une note renforcee(_) : ~d~n", [NRenf]).
 
 % releve_des_defauts(+Base, +ApresVoisinage, +ApresC14, +Opt) : le relevé BASE/requetes_index.defauts.tsv, UNE LIGNE PAR LIGNE D'INDEX :
 %   - motif « designee » : chaque ligne (notation, langue) que le registre désigne, avec son statut avant et après C14 (changée ou non) ;
@@ -185,3 +227,7 @@ charger_registre(Base) :-
     fidelite:charger_registre_fichier(F),
     (   fidelite:registre_des_defauts_charge -> true
     ;   throw(error(existence_error(ressource, registre_des_defauts), context(main/0, F))) ).
+
+% z4(+L1, +L2, +L3, +L4, -Zs) : les quatre listes alignées, un z(A, B, C, D) par ligne (échoue si les longueurs diffèrent)
+z4([], [], [], [], []).
+z4([A|As], [B|Bs], [C|Cs], [D|Ds], [z(A, B, C, D)|Zs]) :- z4(As, Bs, Cs, Ds, Zs).

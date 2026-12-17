@@ -19,6 +19,8 @@
                                      génitif lu comme identité, absolue lue comme apposition, repère temporel perdu, adversaire mal rattaché
       C20, C21   corriger_lot3/2     (sur l'ensemble, après le lot 2) la relation généralisée en rôle : une préposition de lieu_case/1 ou d'instrument_case/1 effacée par
                                      role(_, lieu|instrument, _) (relation_generalisee(Prep, Role) ; C21 derrière l'interrupteur interrupteur_detecteur(c21, _))
+      C22, C23, L3-14  corriger_lot3_suite/2  (sur l'ensemble, après corriger_lot3/2) le génitif d'un nom d'action (C22 : base de C* calculée sur les ressources), la suffisante insatisfiable (C23),
+                                     les paires communes (meme entre deux types sans nom) : identite_hors_domaine(X, Y) hors du domaine D, renforcement_non_inscrit(variantes_virgule) dans D (L3-14)
     et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
     de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
     se trouvent leurs données ; leurs énoncés sont donnés ci-dessous avec les autres.
@@ -168,7 +170,12 @@
                       position_de_variable/3, atomes_sans_position/2,
                       corriger_lot3/2, raisons_lot3/4, relation_generalisee_lieu/4, relation_generalisee_instrument/4,
                       relation_generalisee_lieu_sur/3, relation_generalisee_instrument_sur/3,
-                      detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2 ]).
+                      detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2,
+                      corriger_lot3_suite/2, raisons_lot3_suite/2, detecteurs_lot3_suite/1,
+                      genitif_de_nom_d_action/4, cstar_tete/2, cstar_drapeaux/5, c22_ressources_accessibles/0,
+                      suffisante_insatisfiable/4, decision_variantes_virgule/4, paires_communes/2,
+                      dans_l_ordre_du_libelle/4, atomes_de_la_formule/2, jetons_avec_traits/2, lecture_avec_traits/3,
+                      base_de_dependance/2, nombre_de_meme/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -1008,9 +1015,15 @@ corriger_lot2(Cs0, Cs) :-
     maplist(ligne_a_raisons(raisons_lot2), Cs0, Cs).
 
 % ligne_a_raisons(+Raisons, +Compilation0, -Compilation) : la règle commune aux lots 2 et 3 (call(Raisons, N, L, F, Rn) : les raisons de la suffisante F de la ligne)
-ligne_a_raisons(Raisons, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
-    memberchk(St, [compilee, partielle, non_prise_en_charge]), S = requete(_, F), !,
-    call(Raisons, N, L, F, Rn),
+ligne_a_raisons(Raisons, C0, C) :- ligne_a_raisons_c(raisons_de_la_suffisante(Raisons), C0, C).
+
+raisons_de_la_suffisante(Raisons, compilation(N, L, _, requete(_, F), _, _, _, _), Rn) :- call(Raisons, N, L, F, Rn).
+
+% ligne_a_raisons_c(+RaisonsC, +Compilation0, -Compilation) : la même règle, quand les raisons dépendent de la compilation entière (type, Q_n, raisons : L3-14 lit F-5 (a) et le type)
+% (call(RaisonsC, Compilation0, Raisons))
+ligne_a_raisons_c(RaisonsC, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
+    memberchk(St, [compilee, partielle, non_prise_en_charge]), S = requete(_, _), !,
+    call(RaisonsC, compilation(N, L, T, S, Ne, St, Rs, Fa), Rn),
     findall(R, ( member(R, Rn), \+ memberchk(R, Rs) ), Rn1),
     (   Rn1 == [] -> C = compilation(N, L, T, S, Ne, St, Rs, Fa)
     ;   append(Rs, Rn1, Rs0),
@@ -1018,7 +1031,7 @@ ligne_a_raisons(Raisons, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
         ;   sans_recuperation(Rs0, Rs1), C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa)
         )
     ).
-ligne_a_raisons(_, C, C).
+ligne_a_raisons_c(_, C, C).
 
 % atomes_sans_position(+Compilations, -Comptes) : P-9 et la trace comptée. Les atomes meme et relation(_, against|contre, _) d'une ligne à suffisante (compilee, partielle,
 % non_prise_en_charge) dont une variable n'a pas de position (variable d'aspect a1_, a2_, a3_… : le libellé d'un aspect n'est lu par aucun détecteur) ne sont pas couverts
@@ -1158,3 +1171,339 @@ atome_sans_preposition(N, L, Role, Ps, Cause) :-
     ->  member(E-X, Ps), \+ preposition_source(Ts, Role, E, X, _, _), Cause = introuvable
     ;   member(_-_, Ps), Cause = sans_lecture
     ).
+
+% --- Lot 3 (suite) : C22, C23 et L3-14 (SPEC_LOT3_DETECTEURS.md § 7 ; SPEC_FUSION_M1.md § 3 ; DECISIONS_ORCHESTRATEUR_LOT3.md, L3-14) ------------------------------------------
+%
+% Trois détecteurs de plus, une raison chacun, appliqués APRÈS corriger_lot3/2 (corriger_lot3_suite/2 : même règle de ligne, ligne_a_raisons_c/3 : P-7, une compilee qui reçoit une raison devient
+% partielle et perd la note recuperee(_), une partielle ou une non_prise_en_charge à requête reçoit la raison sans changer de statut). Ils ne changent ni Q_s ni Q_n ; ils n'emploient pas K.
+% Choix : un prédicat à côté de corriger_lot3/2 (et non des clauses de detecteur_lot3/3) : detecteur_lot3/3 et detecteurs_lot3/1 nomment les seuls détecteurs de rôle (C20, C21) et leurs
+% comptes (atomes_sans_preposition/2) ; la suite a sa propre liste, detecteur_lot3_suite/2.
+%
+%   C22 genitif_de_nom_d_action(N, X)           pour chaque atome relation(N, P, X) de Q_s avec P dans {de, of, 's} dont la tête N a un type (lemme) qui satisfait C* (CRITERE_CSTAR.md)
+%   C23 suffisante_insatisfiable(X, Y)          un distincts(A, B) de tête (conjoint atteint par des et seulement) avec A et B dans la même classe de meme de tête (clôture), ou deux nombre de tête
+%                                               différents sur une classe ; {X, Y} = {A, B} dans l'ordre du libellé si les deux ont une position (SPEC_FUSION_M1.md § 3)
+%   L3-14 identite_hors_domaine(X, Y)           une paire commune (meme entre deux variables qui portent un type et aucun nom) hors du domaine D (PREUVE_VARIANTES_VIRGULE.md § 3)
+%         renforcement_non_inscrit(variantes_virgule)   la ligne a une paire commune dans D : la règle de renforcement n'est pas inscrite (L3-14)
+%
+% C22 : LA BASE EST CALCULÉE PAR LE MOTEUR, à partir des ressources de la base (WordNet 3.0 : lexfile/2, s/6, exc/3 ; WOLF : ressources:wolf/2 ; liens morphosémantiques :
+% ressources:morphosem/5), et non lue dans cstar_base.pl, qui n'est que l'oracle différentiel (un lemme nouveau n'y figurerait pas). Les drapeaux d'un lemme (langue, lemme en minuscules) :
+%   C1b   un sens du lemme est dans noun.act, noun.event ou noun.process (en : les sens WordNet du lemme, avec noun.exc ; fr : les sens WOLF du lemme)
+%   C4ce  un MÊME sens est dans noun.act, noun.event, noun.process ou noun.communication et porte un lien morphosémantique `event` (morphosem(_, _, event, Sens, _))
+%   gérondif (en)  lemme en -ing de plus de cinq lettres dont le radical (sans -ing, avec -e, ou sans la consonne doublée) est un verbe de WordNet
+%   suffixe (fr)   lemme de plus de cinq lettres terminé par ation, ition, ution, sion, tion, ement, ment, age, ure, ance, ence, aison, ade ou « ée »
+% C*(Langue, Lemme) = non exclu(Classe, Langue, Lemme) et ( ajoute(Langue, Lemme) ou C1b ou C4ce ou gérondif (en) ou suffixe (fr) ). Les listes fermées exclu_liste/3 et cstar_ajoute/3 sont celles de
+% cstar.pl, telles quelles, avec leurs justifications. Si une ressource n'est pas accessible (module absent ou vide), c'est une erreur : jamais un repli (c22_ressources_accessibles/0).
+% Une tête qui a plusieurs types (aucun cas dans l'index mesuré : la spécification est muette) satisfait C* si l'un de ses types le satisfait (chaque lemme avec ses exclusions).
+
+detecteur_lot3_suite(c22, c22_raisons).
+detecteur_lot3_suite(c23, c23_raisons).
+detecteur_lot3_suite(l3_14, l3_14_raisons).
+
+detecteurs_lot3_suite(Noms) :- findall(Nom, detecteur_lot3_suite(Nom, _), Noms).
+
+% raisons_lot3_suite(+Compilation, -Raisons) : les raisons de C22, C23 et L3-14, dans l'ordre des détecteurs ; un détecteur qui échoue ou lève une exception ne se tait pas
+raisons_lot3_suite(C, Rs) :-
+    findall(R, ( detecteur_lot3_suite(Nom, Pred), detecter_suite(Nom, Pred, C, Rs1), member(R, Rs1) ), Rs).
+
+detecter_suite(Nom, Pred, C, Rs) :-
+    (   catch(call(Pred, C, Rs0), E, Rs0 = [detecteur_en_erreur(Nom, E)]) -> Rs = Rs0
+    ;   Rs = [detecteur_en_echec(Nom)]
+    ).
+
+% corriger_lot3_suite(+Compilations0, -Compilations) : C22, C23 et L3-14 sur la liste de compilation/8, APRÈS corriger_lot3/2, ligne par ligne
+corriger_lot3_suite(Cs0, Cs) :-
+    must_be(list, Cs0),
+    maplist(ligne_a_raisons_c(raisons_lot3_suite), Cs0, Cs).
+
+c22_raisons(compilation(N, L, _, requete(_, F), _, _, _, _), Rs) :- genitif_de_nom_d_action(N, L, F, Rs).
+c23_raisons(compilation(N, L, _, requete(_, F), _, _, _, _), Rs) :- suffisante_insatisfiable(N, L, F, Rs).
+l3_14_raisons(C, Rs) :- decision_variantes_virgule(C, _, _, Rs).
+
+% --- C22 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+% genitif_de_nom_d_action(+N, +L, +F, -Raisons) : N et L (notation, langue) ; F la suffisante. Aucune lecture, aucun K.
+genitif_de_nom_d_action(_N, L, F, Rs) :-
+    atomes_de_la_formule(F, As),
+    findall(genitif_de_nom_d_action(VN, VX),
+            ( member(relation(v(VN), P, v(VX)), As), memberchk(P, [de, of, '\'s']), tete_d_un_nom_d_action(L, As, VN) ), Rs0),
+    sort(Rs0, Rs).
+
+tete_d_un_nom_d_action(L, As, VN) :- member(type(v(VN), T), As), atom(T), cstar_tete(L, T), !.
+
+% cstar_tete(+Langue, +Lemme) : C* (fr | en). Le lemme est mis en minuscules ; une langue autre que fr ou en n'a aucune tête marquée.
+cstar_tete(Lang, Lemme) :-
+    memberchk(Lang, [fr, en]), downcase_atom(Lemme, L),
+    \+ cstar_exclu(_, Lang, L),
+    (   cstar_ajoute(Lang, L, _)
+    ;   cstar_base(Lang, L)
+    ), !.
+
+cstar_base(Lang, L) :- cstar_drapeaux(Lang, L, 1, _, _).                       % C1b
+cstar_base(Lang, L) :- cstar_drapeaux(Lang, L, _, 1, _).                       % C4ce
+cstar_base(en, L)   :- cstar_drapeaux(en, L, _, _, 1).                         % gérondif nominalisé
+cstar_base(fr, L)   :- cstar_suffixe_fr(L).                                    % suffixe nominal d'action
+
+cstar_suffixe_fr(L) :-
+    atom_length(L, N), N > 5,
+    member(S, [ation, ition, ution, sion, tion, ement, ment, age, ure, ance, ence, aison, ade, 'ée']),
+    sub_atom(L, _, _, 0, S), !.
+
+% cstar_drapeaux(+Langue, +Lemme, -C1b, -C4ce, -Gerondif) : les drapeaux (0 ou 1) calculés sur les ressources ; mémorisés par lemme
+:- dynamic cstar_drapeaux_memo/5, cstar_sens_en/2, cstar_sens_fr/2, cstar_verbe_en/1, cstar_exc_en/2, cstar_tables_pretes/0.
+
+cstar_drapeaux(Lang, L, C1b, C4ce, Ger) :-
+    (   cstar_drapeaux_memo(Lang, L, C1b0, C4ce0, Ger0) -> C1b = C1b0, C4ce = C4ce0, Ger = Ger0
+    ;   cstar_tables,
+        cstar_calcul(Lang, L, C1b0, C4ce0, Ger0),
+        assertz(cstar_drapeaux_memo(Lang, L, C1b0, C4ce0, Ger0)),
+        C1b = C1b0, C4ce = C4ce0, Ger = Ger0
+    ).
+
+cstar_calcul(en, L, C1b, C4ce, Ger) :-
+    cle_wordnet(L, K), sens_en_du_lemme(K, Ss),
+    drapeaux_des_sens(Ss, C1b, C4ce),
+    (   gerondif_en(L) -> Ger = 1 ; Ger = 0 ).
+cstar_calcul(fr, L, C1b, C4ce, 0) :-
+    findall(S, cstar_sens_fr(L, S), Ss0), sort(Ss0, Ss),
+    drapeaux_des_sens(Ss, C1b, C4ce).
+
+% les sens du lemme (WordNet : index des noms, puis noun.exc si le lemme n'y est pas : le premier radical connu)
+sens_en_du_lemme(K, Ss) :-
+    (   cstar_sens_en(K, _) -> findall(S, cstar_sens_en(K, S), Ss0)
+    ;   cstar_exc_en(K, B), cstar_sens_en(B, _) -> findall(S, cstar_sens_en(B, S), Ss0)
+    ;   Ss0 = []
+    ),
+    sort(Ss0, Ss).
+
+drapeaux_des_sens(Ss, C1b, C4ce) :-
+    (   member(S, Ss), wordnet:lexfile(S, Lf), memberchk(Lf, ['noun.act', 'noun.event', 'noun.process']) -> C1b = 1 ; C1b = 0 ),
+    (   member(S, Ss), wordnet:lexfile(S, Lf), memberchk(Lf, ['noun.act', 'noun.event', 'noun.process', 'noun.communication']),
+        ressources:morphosem(_, _, event, S, _) -> C4ce = 1 ; C4ce = 0 ).
+
+% le gérondif nominalisé : « -ing » (plus de cinq lettres) dont le radical, avec « e », ou sans la consonne doublée, est un verbe de WordNet
+gerondif_en(L) :-
+    atom_length(L, N), N > 5, sub_atom(L, _, _, 0, ing),
+    R is N - 3, sub_atom(L, 0, R, _, Radical),
+    (   Cand = Radical
+    ;   atom_concat(Radical, e, Cand)
+    ;   C4 is N - 4, C5 is N - 5, sub_atom(L, C4, 1, _, Ch), sub_atom(L, C5, 1, _, Ch), sub_atom(L, 0, C4, _, Cand)
+    ),
+    cstar_verbe_en(Cand), !.
+
+% le lemme en minuscules, les espaces en « _ » (la clé de l'index de WordNet)
+cle_wordnet(W, K) :- downcase_atom(W, W1), atomic_list_concat(Ps, ' ', W1), atomic_list_concat(Ps, '_', K).
+
+cstar_tables :-
+    (   cstar_tables_pretes -> true
+    ;   c22_ressources_accessibles,
+        forall(wordnet:s(S, _, W, n, _, _), ( cle_wordnet(W, K), assertz(cstar_sens_en(K, S)) )),
+        forall(wordnet:s(_, _, W, v, _, _), ( cle_wordnet(W, K), ( cstar_verbe_en(K) -> true ; assertz(cstar_verbe_en(K)) ) )),
+        forall(wordnet:exc(n, F, B), assertz(cstar_exc_en(F, B))),
+        forall(( ressources:wolf(S, W), integer(S), S >= 100000000, S < 200000000 ), ( downcase_atom(W, K), assertz(cstar_sens_fr(K, S)) )),
+        assertz(cstar_tables_pretes)
+    ).
+
+% c22_ressources_accessibles : les quatre ressources de C* sont chargées et non vides ; sinon une erreur (aucun repli)
+c22_ressources_accessibles :-
+    forall(member(M:P/A, [wordnet:s/6, wordnet:lexfile/2, wordnet:exc/3, ressources:wolf/2, ressources:morphosem/5]),
+           (   catch(( functor(G, P, A), \+ \+ M:clause(G, _) ), _, fail) -> true
+           ;   throw(error(existence_error(ressource, M:P/A),
+                           context(fidelite:c22_ressources_accessibles/0, 'C22 calcule sa base à partir de WordNet (lexfile, s, exc), de WOLF et des liens morphosémantiques : la base doit être chargée (oedipamaas:charger_base/1)')))
+           )).
+
+% Les listes fermées de C* (cstar.pl, gelé avec CRITERE_CSTAR.md), telles quelles.
+% exclu : une classe écarte des noms qui ne désignent pas un événement, un acte ni un processus mais qu'un sens secondaire (acte, événement, ou un lien verbal fortuit) fait entrer dans la base.
+cstar_exclu(Classe, Lang, Lemme) :- exclu_liste(Classe, Lang, Liste), memberchk(Lemme, Liste).
+
+% représentation : image, symbole, modèle, figure : la relation est « représente », jamais un rôle
+exclu_liste(representation, en, [caricature, figure, image, mark, model, painting, personification, portrait,
+                                 representation, sign, symbol, emblem, insignia, picture, likeness]).
+exclu_liste(representation, fr, [caricature, figure, image, insigne, marque, 'modèle', personnification,
+                                 'représentation', signe, symbole, peinture, portrait, 'emblème', effigie]).
+% partie : partie d'un tout (méronyme), partie du corps, bout, côté
+exclu_liste(partie, en, [part, piece, portion, section, fragment, half, remainder, side, tip, quarter, head, foot,
+                         hand, lip, bosom, arm, leg, eye, ear, shoulder, limb]).
+exclu_liste(partie, fr, [partie, 'pièce', portion, section, segment, 'moitié', reste, 'côté', bout, 'tête', main,
+                         pied, 'lèvre', chevelure, bras, jambe, oeil, 'œil', oreille, 'épaule', bouche, centre,
+                         'façade', quart]).
+% groupe : collectif, série, paire
+exclu_liste(groupe, en, [group, series, collection, couple, pair, set, army, fleet, people, family, offspring]).
+exclu_liste(groupe, fr, [groupe, 'série', collection, couple, paire, ensemble, 'armée', flotte, peuple, famille,
+                         'descendance', troupeau]).
+% type et forme : taxon, manière, aspect
+exclu_liste(type_forme, en, [type, kind, sort, form, shape, variant, manner, aspect, variety, species]).
+exclu_liste(type_forme, fr, [type, sorte, forme, aspect, variante, version, 'manière', 'espèce', apparence]).
+% texte et récit : le récit ou le livre est un thème ou un objet, non l'événement du libellé (guide v2.1, § 5.6) ; la classe noun.communication sans lien `event` est déjà écartée par la base
+% (C1b ne contient pas noun.communication, C4ce exige un lien `event` sur le même sens) ; cette liste écarte les textes dont un sens porte fortuitement ce lien
+exclu_liste(texte_recit, en, [story, history, legend, tale, riddle, parable, epistle, letter, book]).
+exclu_liste(texte_recit, fr, [histoire, 'récit', 'légende', conte, 'énigme', parabole, 'épître', lettre, livre, cantique]).
+% temps : point ou période du temps
+exclu_liste(temps, en, [time, period, moment, age, month, day, hour, season]).
+exclu_liste(temps, fr, [moment, 'période', saison, heure, 'journée', jour, mois, 'âge', temps, instant, 'époque']).
+% concret : objet, animal, personne, lieu, matière ; les noms en -ure, -age, -ment, -aison qui sont des objets
+exclu_liste(concret, en, [bird, bull, castle, field, ladder, rock, box, reel, rattle, wind, stream, doctor,
+                          attendant, soul, house, court, thunderbolt, mould, device, ball, deposit, sex, metalwork]).
+exclu_liste(concret, fr, [armure, ceinture, personnage, maison, 'vêtement', nourriture, 'château', 'cité', porte,
+                          piscine, pierre, rocher, rouleau, roulette, tuyau, fontaine, mer, 'vallée', champ, chemin,
+                          oiseau, taureau, sang, ossement, 'âme', atelier, docteur, courbe, cour, lieu, pays]).
+% discipline : l'art, la musique, la politique, la langue (domaine, non événement)
+exclu_liste(discipline, en, [art, music, politics, language]).
+exclu_liste(discipline, fr, [musique, politique, langage]).
+
+% cstar_ajoute(Langue, Lemme, Justification) : noms d'action au sens du guide (§ 5.6) que la base manque ; aucun n'est dans une liste d'exclusion
+cstar_ajoute(en, prophecy,    'acte de prophétiser (exemple de F-32) ; WordNet 3.0 ne relie pas prophecy à prophesy, le lien event est porté par un autre sens').
+cstar_ajoute(en, repentance,  'acte de se repentir ; sens non act dans WordNet').
+cstar_ajoute(en, incensation, 'acte d\'encenser ; absent de WordNet').
+cstar_ajoute(en, passion,     'la Passion du Christ, événement ; le sens d\'événement manque dans WordNet').
+cstar_ajoute(en, banquet,     'événement (festin) ; sens act/event absent dans WordNet').
+cstar_ajoute(en, cult,        'acte du culte (équivalent de « culte » en français, déjà marqué) ; sens act absent').
+cstar_ajoute(fr, 'prophétie', 'acte de prophétiser (exemple de F-32) ; hors C4ce comme prophecy').
+cstar_ajoute(fr, supplice,    'acte de supplicier ; hors WOLF').
+cstar_ajoute(fr, 'préparatif','acte de préparer (pluriel usuel) ; hors WOLF, sans suffixe').
+cstar_ajoute(fr, repentir,    'acte de se repentir ; sens non act dans WOLF').
+cstar_ajoute(fr, festin,      'événement (repas de fête) ; sens event absent dans WOLF').
+cstar_ajoute(fr, 'conquête',  'acte de conquérir ; sens non act dans WOLF').
+
+% --- C23 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+% suffisante_insatisfiable(+N, +L, +F, -Raisons) : les conjoints de tête de F sont les atomes atteints depuis la racine par des et seulement (jamais par un ou) ; ≡ est la clôture des
+% meme de tête. Un distincts(A, B) de tête avec A ≡ B (y compris A = B), ou deux nombre de tête différents sur une même classe, rend la suffisante insatisfiable : aucune substitution ne la
+% rend vraie (NOYAU § 4.2). Un ou ailleurs dans F n'empêche pas C23 sur les conjoints de tête. Aucune lecture, aucun K.
+suffisante_insatisfiable(_N, _L, F, Rs) :-
+    findall(H, conjoint_de_tete(F, H), Hs),
+    findall(R, conflit_de_tete(Hs, R), Rs0),
+    sort(Rs0, Rs).
+
+conjoint_de_tete(F, _) :- var(F), !, fail.
+conjoint_de_tete(et(As), A) :- !, member(B, As), conjoint_de_tete(B, A).
+conjoint_de_tete(ou(_), _) :- !, fail.
+conjoint_de_tete(A, A).
+
+conflit_de_tete(Hs, suffisante_insatisfiable(X, Y)) :-
+    member(distincts(v(A), v(B)), Hs), classe_de_meme(Hs, [A], C), memberchk(B, C),
+    dans_l_ordre_du_libelle(A, B, X, Y).
+conflit_de_tete(Hs, suffisante_insatisfiable(X, Y)) :-
+    member(nombre(v(A), K1), Hs), classe_de_meme(Hs, [A], C), member(B, C), member(nombre(v(B), K2), Hs), K1 \== K2,
+    dans_l_ordre_du_libelle(A, B, X, Y).
+
+% la classe de C0 sous la clôture des meme de tête
+classe_de_meme(Hs, C0, C) :-
+    findall(W, ( member(U, C0), ( member(meme(v(U), v(W)), Hs) ; member(meme(v(W), v(U)), Hs) ), \+ memberchk(W, C0) ), Ws0),
+    sort(Ws0, Ws),
+    (   Ws == [] -> C = C0 ; append(C0, Ws, C1), classe_de_meme(Hs, C1, C) ).
+
+% --- L3-14 : le domaine D de la règle `variantes_virgule` (F-34 ; PREUVE_VARIANTES_VIRGULE.md § 3) ------------------------------------------------------------------
+%
+% Une paire M1b est un meme(X, Y) de Q_s dont les deux variables portent chacune un type ; une paire COMMUNE n'a, en plus, aucun nom d'un côté ni de l'autre (une paire à nom propre relève de M1,
+% de la fusion). X et Y sont pris dans l'ordre du libellé. La règle de renforcement n'est pas inscrite (L3-14) : une paire commune dans D donne renforcement_non_inscrit(variantes_virgule), une
+% paire commune hors de D donne identite_hors_domaine(X, Y) ; les deux raisons rendent la ligne non compilee. La distinction ne sert qu'à NOMMER la raison. En cas de doute sur l'appartenance à
+% D, la paire est hors de D (identite_hors_domaine : le côté prudent).
+%
+% D = d1 à d12 de la preuve, resserrées par les quatre défauts de précision de la revue Opus (revue_opus/REVUE.md) :
+%   d1  X et Y ont une position, dans la même phrase, I < J              d2  X et Y figurent chacun dans un seul atome meme
+%   d3  le mot J a pour tête I, relation appos (ou appos:…)               d4  le mot I+1 est « , » (PUNCT) et tout mot entre la virgule et J a J pour tête
+%   d5  le mot I est la racine                                            d6  tout dépendant de I autre que J est un det ou une ponctuation, ou un adjectif épithète (non participe)
+%   d7  tout dépendant direct de J est un det, nummod, compound, flat ou punct, ou un adjectif épithète non participe, ou un nmod nominal introduit par un génitif
+%   d8  tout mot après J est dans le sous-arbre de J ou une ponctuation  d9  langue fr ou en
+%   d10 la ligne ne porte aucune note limite_necessaire(_) ET sa Q_n est N0, celle de requetes_iconclass:necessaire/2 (CE-1 : N1 = N0 à l'identité)
+%   d11 la requête est de type scene                                      d12 toute variable de Q_s a une position e_P_I ou v_P_I
+%   CE-3 (resserrement de d6) : un dépendant de I autre que J n'a pour dépendants que des ponctuations sans dépendant
+%   CE-4 (resserrement de d7) : un dépendant det, nummod, compound, flat ou punct de J, et un adjectif épithète, n'a pour dépendants que des ponctuations sans dépendant
+% CE-2 (plusieurs paires dans la nécessaire Q_n^D) n'a pas d'objet ici : la règle ne pose aucune Q_n^D (elle n'est pas inscrite).
+
+% decision_variantes_virgule(+Compilation, -Dans, -Hors, -Raisons) : Dans et Hors sont les paires communes (X-Y, dans l'ordre du libellé) dans D et hors de D
+decision_variantes_virgule(compilation(N, L, T, requete(_, F), Ne, _, Rs0, _), Dans, Hors, Rs) :-
+    atomes_de_la_formule(F, As),
+    paires_communes(As, Pc),
+    (   Pc == [] -> Dans = [], Hors = [], Rs = []
+    ;   conditions_de_ligne(L, T, F, Ne, Rs0, ok)
+    ->  findall(X-Y, ( member(X-Y, Pc), debut_de_d(As, X, Y) ), Candidates),
+        (   Candidates == [] -> Dans = [], Hors = Pc
+        ;   classer_les_paires(N, L, As, Pc, Dans, Hors)
+        )
+    ;   Dans = [], Hors = Pc
+    ),
+    findall(identite_hors_domaine(X, Y), member(X-Y, Hors), Ri0), sort(Ri0, Ri),
+    (   Dans == [] -> Rn = [] ; Rn = [renforcement_non_inscrit(variantes_virgule)] ),
+    append(Ri, Rn, Rs).
+
+classer_les_paires(N, L, As, Pc, Dans, Hors) :-
+    lecture_avec_traits(N, L, Ph), jetons_avec_traits(Ph, Ts),
+    partition(paire_dans_d(Ts, As), Pc, Dans, Hors).
+
+% les paires communes de Q_s (atomes à toute profondeur), dans l'ordre du libellé, sans doublon
+paires_communes(As, Ps) :-
+    findall(A-B, ( member(meme(v(X), v(Y)), As), member(type(v(X), _), As), member(type(v(Y), _), As),
+                   \+ member(nom(v(X), _), As), \+ member(nom(v(Y), _), As), dans_l_ordre_du_libelle(X, Y, A, B) ), Ps0),
+    sort(Ps0, Ps).
+
+% d9 à d12 et la part de d10 qui regarde la ligne
+conditions_de_ligne(L, T, F, Ne, Rs, Etat) :-
+    (   memberchk(L, [fr, en]), T == scene, \+ memberchk(limite_necessaire(_), Rs),
+        necessaire_de_la_suffisante(F, Ne),
+        \+ ( sub_term(v(V), F), \+ position_de_variable(V, _, _) )
+    ->  Etat = ok ; Etat = ko ).
+
+% N0 : requetes_iconclass:necessaire/2 sur les conjoints de F ; Ne doit lui être égale (l'identité)
+necessaire_de_la_suffisante(F, requete(_, FnE)) :-
+    (   F = et(Cs) -> true ; Cs = [F] ),
+    requetes_iconclass:necessaire(Cs, Fn0), Fn0 == FnE.
+
+% d1 et d2 : les seules conditions qui évitent de lire le libellé
+debut_de_d(As, X, Y) :-
+    position_de_variable(X, P, I), position_de_variable(Y, P, J), I < J,
+    nombre_de_meme(As, X, 1), nombre_de_meme(As, Y, 1).
+
+nombre_de_meme(As, V, K) :- findall(x, ( member(meme(v(A), v(B)), As), ( A == V ; B == V ) ), Xs), length(Xs, K).
+
+% d1 à d8 sur la lecture : jetons t(Phrase, Rang, Forme, Lemme, Etiquette, Tete, Dependance, Traits)
+paire_dans_d(Ts, As, X-Y) :-
+    debut_de_d(As, X, Y),
+    position_de_variable(X, P, I), position_de_variable(Y, P, J),
+    memberchk(t(P, J, _, _, _, I, DY, _), Ts), base_de_dependance(DY, appos),                                   % d3
+    I1 is I + 1, I1 < J, memberchk(t(P, I1, ',', _, 'PUNCT', _, _, _), Ts),                                   % d4
+    forall(( member(t(P, K, _, _, _, H, _, _), Ts), K > I1, K < J ), H == J),
+    memberchk(t(P, I, _, _, _, 0, _, _), Ts),                                                                 % d5
+    forall(( member(t(P, K, _, _, Pos, I, D, Tr), Ts), K \== J ), premier_terme_admis(Ts, P, K, Pos, D, Tr)),  % d6 (CE-3)
+    forall(member(t(P, K, _, _, Pos, J, D, Tr), Ts), second_terme_admis(Ts, P, K, Pos, D, Tr)),              % d7 (CE-4)
+    sous_arbre_de_j_ou_ponctuation(Ts, P, J).                                                                   % d8
+
+premier_terme_admis(Ts, P, K, Pos, D, Tr) :-
+    (   base_de_dependance(D, B), memberchk(B, [det, punct]) -> true
+    ;   Pos == 'ADJ', base_de_dependance(D, amod), \+ participe(Tr)
+    ),
+    sans_dependant_que_ponctuation(Ts, P, K).
+
+second_terme_admis(Ts, P, K, Pos, D, Tr) :-
+    (   base_de_dependance(D, B), memberchk(B, [det, nummod, compound, flat, punct])
+    ->  sans_dependant_que_ponctuation(Ts, P, K)
+    ;   Pos == 'ADJ', base_de_dependance(D, amod)
+    ->  \+ participe(Tr), sans_dependant_que_ponctuation(Ts, P, K)
+    ;   memberchk(Pos, ['NOUN', 'PROPN']), base_de_dependance(D, nmod)
+    ->  findall(W, ( member(t(P, _, F, _, 'ADP', K, Dc, _), Ts), base_de_dependance(Dc, case), lot2_minuscule(F, W) ), Cs),
+        findall(W, ( member(t(P, _, F, _, 'DET', K, Dd, _), Ts), base_de_dependance(Dd, det), lot2_minuscule(F, W), memberchk(W, [du, des]) ), Gs),
+        (   Cs \== [] -> forall(member(W, Cs), memberchk(W, [de, 'd\'', 'd’', du, des, of])) ; Gs \== [] )
+    ).
+
+participe(Tr) :- is_list(Tr), memberchk('VerbForm'='Part', Tr).
+
+% tout dépendant de K est une ponctuation (relation punct, étiquette PUNCT) qui n'a elle-même aucun dépendant
+sans_dependant_que_ponctuation(Ts, P, K) :-
+    forall(member(t(P, U, _, _, Pos, K, D, _), Ts),
+           ( Pos == 'PUNCT', base_de_dependance(D, punct), \+ member(t(P, _, _, _, _, U, _, _), Ts) )).
+
+sous_arbre_de_j_ou_ponctuation(Ts, P, J) :-
+    forall(( member(t(P, K, _, _, Pos, _, _, _), Ts), K > J ), ( Pos == 'PUNCT' ; descend_de(Ts, P, J, K) )).
+
+% K est dans le sous-arbre de J (J compris) : sa chaîne de têtes passe par J
+descend_de(Ts, P, J, K) :- descend_de(Ts, P, J, K, [K]).
+descend_de(_, _, J, J, _) :- !.
+descend_de(Ts, P, J, K, Vus) :-
+    memberchk(t(P, K, _, _, _, H, _, _), Ts), H \== 0, \+ memberchk(H, Vus), descend_de(Ts, P, J, H, [H|Vus]).
+
+% la lecture corrigée d'une ligne (P-8) sous la forme des phrases de la lecture ; une ligne sans lecture n'a aucune phrase (les conditions ne s'établissent pas : hors du domaine)
+lecture_avec_traits(N, L, Ph) :- ( requetes_iconclass:lecture_corrigee(N, L, Ph0) -> Ph = Ph0 ; Ph = [] ).
+
+% jetons_avec_traits(+Phrases, -Jetons) : t(Phrase, Rang, Forme, Lemme, Etiquette, Tete, Dependance, Traits)
+jetons_avec_traits(Ph, Ts) :-
+    findall(t(P, I, F, Le, Pos, H, D, Tr), ( nth1(P, Ph, phrase(Ms)), member(mot(I, F, Le, Pos, Tr, H, D, _, _), Ms) ), Ts).
