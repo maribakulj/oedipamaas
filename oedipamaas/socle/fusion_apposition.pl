@@ -39,13 +39,14 @@
 :- module(fusion_apposition, [ corriger_appositions/2,
                                paires_m1/2, echecs_d_m1/9, domaine_m1_sur/8, echecs_des_paires/6, decision_d_m1/8,
                                fusionner_paires/4, fusion_de_la_suffisante/4,
-                               corriger_divergence_apres_fusion/2, detecteurs_coherents/1, garde_k7/1, raisons_de_la_suite/1,
+                               corriger_divergence_apres_fusion/2, detecteurs_coherents/1, retrogradees_a_l_entree/2, garde_k7/1, raisons_de_la_suite/1,
                                etre/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(error)).
 :- use_module(fidelite, []).
+:- use_module(analyse_corrigee, []).
 :- use_module(requetes, []).
 :- use_module(requetes_iconclass, []).
 
@@ -275,10 +276,16 @@ garde_k7(Cs) :-
     forall(( member(compilation(N, L, _, _, _, _, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs) ),
            ( findall(apposition_fusionnee(G, R, Ds), member(apposition_fusionnee(G, R, Ds), Rs), Notes), garde_k7_ligne(N-L, Notes, Rs) )).
 
-% detecteurs_coherents(+Compilations) : l'invariant K-10 (L3-21) : aucune ligne compilee ne porte detecteur_en_erreur(_, _) ni detecteur_en_echec(_) ; échoue sinon (la liste des lignes fautives par detecteurs_incoherents/2)
+% detecteurs_coherents(+Compilations) : l'invariant K-10 (L3-21), renforcé par L3-23 (R1) : une ligne compilee ne porte QUE DES NOTES (analyse_corrigee:note/1) ; en particulier aucune erreur de
+% détecteur (detecteur_en_erreur(_, _), detecteur_en_echec(_)), ni nouvelle(_) ni exception(_) ; échoue sinon (la liste des lignes fautives par detecteurs_incoherents/2)
 detecteurs_coherents(Cs) :- detecteurs_incoherents(Cs, []).
 detecteurs_incoherents(Cs, Ls) :-
-    findall(N-L, ( member(compilation(N, L, _, _, _, compilee, Rs, _), Cs), member(R, Rs), erreur_de_detecteur(R) ), Ls0), sort(Ls0, Ls).
+    findall(N-L, ( member(compilation(N, L, _, _, _, compilee, Rs, _), Cs), member(R, Rs), raison_qui_n_est_pas_une_note(R) ), Ls0), sort(Ls0, Ls).
+raison_qui_n_est_pas_une_note(R) :- \+ ( nonvar(R), analyse_corrigee:note(R) ).
+
+% retrogradees_a_l_entree(+Compilations, -Cles) : les lignes (N-L) compilee qui portent une raison qui n'est pas une note, donc que corriger_appositions/2 rétrograde à partielle dès l'entrée (K-10,
+% R1 ; L3-23, R2). Sur l'index, la liste est vide : une rétrogradation d'entrée masquerait un défaut en amont (un détecteur qui pose une erreur sans rétrograder).
+retrogradees_a_l_entree(Cs, Ls) :- detecteurs_incoherents(Cs, Ls).
 erreur_de_detecteur(R) :- nonvar(R), ( R = detecteur_en_erreur(_, _) ; R = detecteur_en_echec(_) ).
 erreur_de_detecteur_d_m1(R) :- nonvar(R), ( R = detecteur_en_erreur(d_m1, _) ; R = detecteur_en_echec(d_m1) ).
 
@@ -308,17 +315,19 @@ classe_de_var(V, Cs, C) :- ( member(C0, Cs), memberchk(V, C0) -> C = C0 ; C = [V
 divergent(sig(G1, V1, R1), sig(G2, V2, R2)) :- ( memberchk(G1-G2, [ou-et, et-ou]) ; R1 \== R2 ; V1 =\= V2 ), !.
 
 % corriger_divergence_apres_fusion(+Compilations0, -Compilations) : la règle divergence_des_langues_apres_fusion, une raison bloquante qui n'est pas une note. Elle s'applique APRÈS
-% corriger_appositions/2, dans les deux chaînes, aux seules notations N qui ont une suffisante dans les deux langues (compilee ou partielle) et dont une ligne porte apposition_fusionnee(_, _, _) :
-% si les deux signatures quotient diffèrent, les deux lignes reçoivent la raison ; une compilee devient partielle (P-7, la note recuperee(_) est retirée), une partielle ou une non_prise_en_charge
-% la reçoit sans changer de statut ; une raison déjà présente n'est pas ajoutée (idempotence). C9 garde sa décision d'avant la fusion ; C8 ne se rejoue pas ; hors de ces notations, rien ne change.
-% Comme C9 (fidelite:c8_c9/2), la suffisante d'une clé (N, L) est celle de la première ligne de cette clé (l'index a quatre clés en double).
+% corriger_appositions/2, dans les deux chaînes, aux seules notations N dont une ligne compilee ou partielle porte apposition_fusionnee(_, _, _) et qui ont une suffisante (ligne compilee ou
+% partielle) dans les deux langues : si une suffisante en et une suffisante fr de N ont des signatures quotient qui diffèrent, TOUTES les lignes compilee ou partielle de N (en et fr) reçoivent la
+% raison ; une compilee devient partielle (P-7, la note recuperee(_) est retirée), une partielle la reçoit sans changer de statut ; une raison déjà présente n'est pas ajoutée (idempotence). Une
+% non_prise_en_charge (aucune suffisante) ne la reçoit pas et ne compte pas dans la comparaison. C9 garde sa décision d'avant la fusion ; C8 ne se rejoue pas ; hors de ces notations, rien ne change.
+% Une clé (N, L) peut porter plusieurs lignes (l'index en a quatre) : le quotient porte sur TOUTES les lignes de la clé, une divergence entre une ligne en et une ligne fr suffit (décision L3-23, D-1) ;
+% le résultat ne dépend donc pas de l'ordre de la liste. C9 (fidelite:c8_c9/2) suit la même règle.
 corriger_divergence_apres_fusion(Cs0, Cs) :-
     must_be(list, Cs0),
     findall(N, ( member(compilation(N, _, _, _, _, St, Rs, _), Cs0), memberchk(St, [compilee, partielle]), memberchk(apposition_fusionnee(_, _, _), Rs) ), Ns0),
     sort(Ns0, Ns),
-    findall(N-L, ( member(N, Ns), member(L, [en, fr]) ), Ks),
-    findall((N-L)-F, ( member(N-L, Ks), premiere_suffisante(Cs0, N, L, F) ), Fs),
-    findall(N, ( member(N, Ns), memberchk((N-en)-Fen, Fs), memberchk((N-fr)-Ffr, Fs),
+    findall(N, ( member(N, Ns),
+                 suffisantes_de_la_notation(Cs0, N, en, Fens), suffisantes_de_la_notation(Cs0, N, fr, Ffrs),
+                 member(Fen, Fens), member(Ffr, Ffrs),
                  qsignature_requete(Fen, S1), qsignature_requete(Ffr, S2), divergent(S1, S2) ), Ds0),
     sort(Ds0, Ds),
     (   Ds == [] -> Cs = Cs0
@@ -327,8 +336,9 @@ corriger_divergence_apres_fusion(Cs0, Cs) :-
 
 est_une_note(R) :- nonvar(R), R = apposition_fusionnee(_, _, _).
 
-premiere_suffisante(Cs, N, L, F) :-
-    member(compilation(N, L, _, requete(_, F), _, St, _, _), Cs), memberchk(St, [compilee, partielle]), !.
+% les suffisantes (sans doublon) de toutes les lignes compilee ou partielle de la clé (N, L)
+suffisantes_de_la_notation(Cs, N, L, Fs) :-
+    findall(F, ( member(compilation(N, L, _, requete(_, F), _, St, _, _), Cs), memberchk(St, [compilee, partielle]) ), Fs0), sort(Fs0, Fs).
 
 raison_apres_fusion(Ds, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
     memberchk(St, [compilee, partielle]), memberchk(N, Ds), memberchk(L, [en, fr]), !,
@@ -344,19 +354,26 @@ raison_apres_fusion(_, C, C).
 
 corriger_appositions(Cs0, Cs) :-
     must_be(list, Cs0),
+    % L3-23, R2 : la rétrogradation d'entrée est comptée et dite sur la sortie d'erreur, jamais en silence
+    retrogradees_a_l_entree(Cs0, Rg),
+    (   Rg == [] -> true
+    ;   length(Rg, NRg),
+        format(user_error, "K-10 : ~d ligne(s) compilee retrogradee(s) a partielle a l'entree de la fusion (une raison qui n'est pas une note) : ~q~n", [NRg, Rg])
+    ),
     maplist(ligne_d_apposition, Cs0, Cs),
     garde_k7(Cs),
     (   detecteurs_incoherents(Cs, []) -> true
     ;   detecteurs_incoherents(Cs, [Cle|_]),
-        throw(error(detecteur_en_erreur_sur_une_compilee(Cle), context(fusion_apposition:corriger_appositions/2, 'une ligne compilee porte une erreur de détecteur (K-10) : état incohérent refusé')))
+        throw(error(detecteur_en_erreur_sur_une_compilee(Cle), context(fusion_apposition:corriger_appositions/2, 'une ligne compilee porte autre chose que des notes (K-10, L3-23 R1) : état incohérent refusé')))
     ).
 
 ligne_d_apposition(C0, C) :-
     C0 = compilation(N, L, T, requete(Id, F), Ne, St0, Rs00, Fa),
     memberchk(St0, [compilee, partielle, non_prise_en_charge]), !,
-    % K-10 (L3-21) : une compilee qui porte une erreur de détecteur est un état incohérent : elle devient partielle, jamais fusionnée ; une ligne qui porte déjà detecteur_en_*(d_m1)
-    % n'est pas fusionnée, quel que soit son statut
-    (   St0 == compilee, member(R0, Rs00), erreur_de_detecteur(R0)
+    % K-10 (L3-21, R1 et R2 de L3-23) : une compilee qui porte autre chose que des notes (une erreur de détecteur, nouvelle(_), exception(_)…) est un état incohérent : elle devient partielle (la
+    % rétrogradation est comptée par corriger_appositions/2, jamais silencieuse). Elle est ensuite traitée comme une partielle : la fusion la laisse passer. SEULE une ligne qui porte déjà
+    % detecteur_en_erreur(d_m1, _) ou detecteur_en_echec(d_m1) n'est jamais fusionnée, quel que soit son statut (SPEC_FUSION_M1.md § 2.1, étape 4) ; l'erreur d'un autre détecteur ne l'empêche pas
+    (   St0 == compilee, member(R0, Rs00), raison_qui_n_est_pas_une_note(R0)
     ->  St = partielle, fidelite:sans_recuperation(Rs00, Rs)
     ;   St = St0, Rs = Rs00
     ),

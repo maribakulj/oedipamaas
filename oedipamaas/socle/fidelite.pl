@@ -591,11 +591,12 @@ c8_c9(Cs0, Cs) :-
     % § 6.2 : C8 et C9 sont monotones : toute compilation qui a une suffisante (compilee ou partielle) y prend part ; non_prise_en_charge
     % (aucune suffisante) et invalide n'y prennent pas part
     findall((N-L)-F, ( member(compilation(N, L, _, requete(_, F), _, St, _, _), Cs0), memberchk(St, [compilee, partielle]) ), Pleines0),
-    sort(1, @=<, Pleines0, Pleines1), remove_dups_cle(Pleines1, Pleines),       % l'index a des lignes en double (même N, même langue)
-    list_to_assoc(Pleines, Assoc),
-    % C9
+    sort(1, @=<, Pleines0, Pleines1), remove_dups_cle(Pleines1, Pleines),       % l'index a des lignes en double (même N, même langue) : C8 en garde la première
+    % C9 (décision L3-23, D-1) : sur TOUTES les lignes d'une clé (N, L) ; une divergence entre une ligne en et une ligne fr de la notation suffit ; le résultat ne dépend pas de l'ordre
+    group_pairs_by_key(Pleines1, GroupesC9), list_to_assoc(GroupesC9, Assoc),
     findall((N-L)-divergence_des_langues,
-            ( member((N-en)-Fen, Pleines), get_assoc(N-fr, Assoc, Ffr), divergence(Fen, Ffr), member(L, [en, fr]) ), A9),
+            ( member((N-en)-Fens, GroupesC9), get_assoc(N-fr, Assoc, Ffrs), member(Fen, Fens), member(Ffr, Ffrs), divergence(Fen, Ffr), member(L, [en, fr]) ), A9a),
+    sort(A9a, A9),
     % C8 : par (parent, langue, clé canonique)
     findall(k(P, L, Cle)-N,
             ( member((N-L)-F, Pleines), once(arbre:parent(N, P)), canon_requete(F, Cle) ), Ks0),
@@ -1233,8 +1234,8 @@ genitif_de_nom_d_action(_N, L, F, Rs) :-
             ( member(relation(v(VN), P, v(VX)), As), preposition_de_genitif(P), tete_d_un_nom_d_action(L, As, VN) ), Rs0),
     sort(Rs0, Rs).
 
-% la préposition d'un génitif (L3-19, D6) : « de », « of », « 's » et les formes contractées ou élidées « du », « des », « d' » (seule la forme de la préposition est élargie ; C* ne change pas)
-preposition_de_genitif(P) :- memberchk(P, [de, of, '\'s', du, des, 'd\'']).
+% la préposition d'un génitif (L3-19, D6) : « de », « of », « 's » et les formes contractées ou élidées « du », « des », « d' » et leurs apostrophes typographiques « d’ » et « ’s » (U+2019, L3-23, D-2) (seule la forme de la préposition est élargie ; C* ne change pas)
+preposition_de_genitif(P) :- memberchk(P, [de, of, '\'s', du, des, 'd\'', '’s', 'd’']).      % apostrophes droite et typographique (U+2019 ; décision L3-23, D-2)
 
 tete_d_un_nom_d_action(L, As, VN) :- member(type(v(VN), T), As), atom(T), cstar_tete(L, T), !.
 

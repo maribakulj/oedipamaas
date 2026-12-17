@@ -1095,6 +1095,7 @@ lecture_avec_sur([T1, T2, T3, T4]) :- jt(1, 'Moïse', 'Moïse', 'PROPN', 2, nsub
 
 % une notation à deux langues, à une apposition fusionnée (« le roi A ») : la ligne fr porte la note, la jumelle en a un référent de plus
 ligne_c9(N, L, F, St, Rs, compilation(N, L, scene, requete(N, F), aucune, St, Rs, scene/1/[[nom,type]])).
+resume_de_ligne(compilation(N, L, _, requete(_, F), _, St, Rs, _), N-L-F-St-Rs).
 note_fusion(apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3), ['A'])])).
 q_fusionnee(et([type(v(e_1_2), roi), nom(v(e_1_2), ['A'])])).
 q_jumelle_a_deux_referents(et([type(v(e_1_2), king), nom(v(e_1_3), ['A'])])).
@@ -1150,6 +1151,16 @@ test(d5_une_partielle_et_une_non_prise_en_charge_a_requete_recoivent_la_raison_s
 test(d6_du_des_d_apostrophe_donnent_le_genitif_comme_de, [forall(member(P, [de, du, des, 'd\'']))]) :-
     F = et([type(v(e_1_2), supplice), type(v(e_1_4), x), relation(v(e_1_2), P, v(e_1_4))]),
     fidelite:genitif_de_nom_d_action('N', fr, F, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_4)]).
+test(d6_d_2_les_apostrophes_typographiques_d_et_s_donnent_le_genitif_comme_les_droites, [forall(member(P-L-T, ['d’'-fr-supplice, '’s'-en-prophecy, 'd\''-fr-supplice, '\'s'-en-prophecy]))]) :-
+    % décision L3-23, D-2 : « d’ » et « ’s » (U+2019) comme « d' » et « 's » ; contre-exemple CE6 de la revue
+    F = et([type(v(e_1_2), T), type(v(e_1_4), x), relation(v(e_1_2), P, v(e_1_4))]),
+    fidelite:genitif_de_nom_d_action('N', L, F, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_4)]).
+test(d6_d_2_une_tete_exclue_reste_exclue_avec_d_typographique) :-
+    F = et([type(v(e_1_2), 'armée'), type(v(e_1_4), x), relation(v(e_1_2), 'd’', v(e_1_4))]),
+    fidelite:genitif_de_nom_d_action('N', fr, F, Rs), assertion(Rs == []).
+test(d6_d_2_la_liste_des_prepositions_de_genitif_est_exactement_celle_de_la_decision) :-
+    findall(P, ( member(P, [de, of, '\'s', du, des, 'd\'', '’s', 'd’', au, aux, sur, a, to, '’']), fidelite:preposition_de_genitif(P) ), Ps),
+    assertion(Ps == [de, of, '\'s', du, des, 'd\'', '’s', 'd’']).
 test(d6_les_prepositions_de_l_anglais_sont_inchangees, [forall(member(P, [of, '\'s']))]) :-
     F = et([type(v(e_1_2), prophecy), type(v(e_1_4), x), relation(v(e_1_2), P, v(e_1_4))]),
     fidelite:genitif_de_nom_d_action('N', en, F, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_4)]).
@@ -1290,6 +1301,98 @@ test(c9f_la_signature_quotient_compte_les_classes_de_meme) :-
     fusion_apposition:qsignature_requete(et([role(v(v), agent, v(a)), type(v(a), x)]), S2), assertion(S2 == sig(et, 2, oui)),
     fusion_apposition:qsignature_requete(et([meme(v(a), v(b)), meme(v(b), v(c)), type(v(a), x), type(v(d), z)]), S3), assertion(S3 == sig(et, 2, non)).
 
+% ---- D-1 (L3-23) : le quotient C9 porte sur TOUTES les lignes d'une clé (N, L) ; une divergence suffit ; le résultat ne dépend pas de l'ordre (contre-exemple CE1 de la revue)
+ce1_lignes([En, Fr1, Fr2]) :-
+    Qen = et([type(v(e_1_1), king), type(v(e_1_2), son)]),
+    Qfr1 = et([type(v(e_1_1), roi), type(v(e_1_2), fils)]),
+    Qfr2 = et([type(v(e_1_1), roi), nom(v(e_1_1), ['X'])]),
+    Nt = apposition_fusionnee(e_1_1, e_1_3, [nom(v(e_1_3), ['X'])]),
+    ligne_c9('D', en, Qen, compilee, [], En),
+    ligne_c9('D', fr, Qfr1, partielle, [non_lie([v(e_1_1), v(e_1_2)])], Fr1),
+    ligne_c9('D', fr, Qfr2, compilee, [Nt], Fr2).
+
+test(d1_ce1_les_signatures_de_l_exemple) :-
+    ce1_lignes([compilation(_, _, _, requete(_, Q1), _, _, _, _), compilation(_, _, _, requete(_, Q2), _, _, _, _), compilation(_, _, _, requete(_, Q3), _, _, _, _)]),
+    fusion_apposition:qsignature_requete(Q1, S1), fusion_apposition:qsignature_requete(Q2, S2), fusion_apposition:qsignature_requete(Q3, S3),
+    assertion(S1 == sig(et, 2, non)), assertion(S2 == sig(et, 2, non)), assertion(S3 == sig(et, 1, non)).
+test(d1_ce1_une_divergence_avec_la_seconde_ligne_de_la_cle_suffit_dans_les_deux_ordres) :-
+    ce1_lignes([En, Fr1, Fr2]),
+    forall(member(Ordre, [[En, Fr1, Fr2], [En, Fr2, Fr1], [Fr2, Fr1, En], [Fr1, Fr2, En]]),
+           (   fusion_apposition:corriger_divergence_apres_fusion(Ordre, Cs),
+               forall(member(C, Cs), ( statut_de_ligne(C, St), raisons_de_ligne(C, Rs),
+                                       assertion(St == partielle), assertion(memberchk(divergence_des_langues_apres_fusion, Rs)) )),
+               forall(member(C, Cs), ( raisons_de_ligne(C, Rs), ( member(R, Rs), est_note(R) -> last(Rs, Der), assertion(est_note(Der)) ; true ) )) )).
+test(d1_ce1_le_resultat_ne_depend_pas_de_l_ordre_de_la_liste) :-
+    ce1_lignes([En, Fr1, Fr2]),
+    findall(Rs, ( member(Ordre, [[En, Fr1, Fr2], [En, Fr2, Fr1], [Fr2, Fr1, En], [Fr1, En, Fr2], [Fr2, En, Fr1], [Fr1, Fr2, En]]),
+                  fusion_apposition:corriger_divergence_apres_fusion(Ordre, Cs), maplist(resume_de_ligne, Cs, R0), msort(R0, Rs) ), Tous),
+    sort(Tous, Distincts), assertion(length(Distincts, 1)).
+test(d1_sans_divergence_aucune_ligne_ne_change_dans_aucun_ordre) :-
+    Q = et([type(v(e_1_1), roi), nom(v(e_1_1), ['X'])]), Nt = apposition_fusionnee(e_1_1, e_1_3, [nom(v(e_1_3), ['X'])]),
+    QenA = et([type(v(e_1_1), king), nom(v(e_1_1), ['X'])]),
+    ligne_c9('D', en, QenA, compilee, [], En), ligne_c9('D', fr, Q, compilee, [Nt], Fr1), ligne_c9('D', fr, Q, partielle, [non_lie([v(e_1_9)])], Fr2),
+    forall(member(Ordre, [[En, Fr1, Fr2], [En, Fr2, Fr1], [Fr2, Fr1, En]]),
+           ( fusion_apposition:corriger_divergence_apres_fusion(Ordre, Cs), assertion(Cs == Ordre) )).
+test(d1_une_non_prise_en_charge_de_la_cle_ne_compte_pas_dans_la_comparaison) :-
+    ce1_lignes([En, Fr1, _]), Nt = apposition_fusionnee(e_1_1, e_1_3, []),
+    Qnp = et([type(v(e_1_1), roi), nom(v(e_1_1), ['X']), type(v(e_1_5), a), type(v(e_1_6), b)]),
+    ligne_c9('D', fr, Qnp, non_prise_en_charge, [construction_negative(x)], Np),
+    ligne_c9('D', fr, et([type(v(e_1_1), roi), type(v(e_1_2), fils)]), compilee, [Nt], Fr3),
+    fusion_apposition:corriger_divergence_apres_fusion([En, Np, Fr1, Fr3], Cs), assertion(Cs == [En, Np, Fr1, Fr3]).
+
+est_note(R) :- nonvar(R), analyse_corrigee:note(R).
+
+% ---- R1 (L3-23) : l'invariant « une ligne compilee ne porte que des notes »
+test(r1_une_compilee_qui_ne_porte_que_des_notes_est_coherente) :-
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, compilee, [recuperee(x), lemme_corrige(a, b, c), limite_necessaire(y)], C),
+    assertion(fusion_apposition:detecteurs_coherents([C])).
+test(r1_une_compilee_qui_porte_autre_chose_qu_une_note_est_incoherente, [forall(member(R, [nouvelle(detecteur_en_erreur(c1, e)), exception(e), detecteur_en_erreur(c22, e), detecteur_en_echec(c23), non_lie([v(a)]), foo]))]) :-
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, compilee, [recuperee(x), R], C), compilation_de('LS2', fr, Q, partielle, [R], P),
+    assertion(\+ fusion_apposition:detecteurs_coherents([C])), assertion(fusion_apposition:detecteurs_coherents([P])),
+    fusion_apposition:detecteurs_incoherents([C, P], Ls), assertion(Ls == ['LS1'-fr]).
+test(r1_ce3_corriger_appositions_retrograde_une_compilee_a_nouvelle_ou_exception, [forall(member(R, [nouvelle(detecteur_en_erreur(c1, e)), exception(e)]))]) :-
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, compilee, [R], C0),
+    capture_user_error(fusion_apposition:corriger_appositions([C0], [C]), _),
+    statut_de_ligne(C, St), raisons_de_ligne(C, Rs), assertion(St == partielle), assertion(memberchk(R, Rs)),
+    assertion(fusion_apposition:detecteurs_coherents([C])).
+test(r1_les_notes_seules_ne_retrogradent_pas_une_compilee) :-
+    Q = et([type(v(e_1_2), roi)]), compilation_de('LS2', fr, Q, compilee, [recuperee(x), lemme_corrige(a, b, c)], C0),
+    fusion_apposition:retrogradees_a_l_entree([C0], Rg), assertion(Rg == []),
+    capture_user_error(fusion_apposition:corriger_appositions([C0], [C]), Texte),
+    statut_de_ligne(C, St), assertion(St == compilee), assertion(\+ sub_string(Texte, _, _, _, "K-10")).
+
+% ---- R2 (L3-23) : la rétrogradation d'entrée est comptée et écrite sur la sortie d'erreur, jamais en silence
+test(r2_la_retrogradation_d_entree_est_comptee_et_dite_sur_la_sortie_d_erreur) :-
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, compilee, [detecteur_en_erreur(c22, e)], C1), compilation_de('LS1', en, Q, compilee, [exception(x)], C2),
+    compilation_de('LS3', fr, Q, compilee, [], C3),
+    fusion_apposition:retrogradees_a_l_entree([C1, C2, C3], Rg), assertion(Rg == ['LS1'-en, 'LS1'-fr]),
+    capture_user_error(fusion_apposition:corriger_appositions([C1, C2, C3], _), Texte),
+    assertion(sub_string(Texte, _, _, _, "K-10 : 2 ligne(s) compilee retrogradee(s)")), assertion(sub_string(Texte, _, _, _, "'LS1'-en")).
+test(r2_sans_retrogradation_rien_n_est_dit) :-
+    q_roi_salmanasar(Q), compilation_de('LS3', fr, Q, compilee, [], C3),
+    capture_user_error(fusion_apposition:corriger_appositions([C3], _), Texte), assertion(Texte == "").
+
+% ---- R3 (L3-23) : compiler_tout.pl contrôle K-10 et R1 avant d'écrire l'index et son empreinte
+test(r3_le_controle_precede_l_ecriture_de_l_index_et_de_l_empreinte) :-
+    source_de_compiler_tout(Texte),
+    once(sub_string(Texte, Appel, _, _, "controler_invariants_k10(Cs4, Cs),")),
+    once(sub_string(Texte, Ecriture, _, _, "open(Sortie, write, S")),
+    once(sub_string(Texte, Empreinte, _, _, "ecrire_empreinte_du_programme(Base, requetes_index")),
+    assertion(Appel < Ecriture), assertion(Ecriture < Empreinte),
+    assertion(\+ ( sub_string(Texte, A2, _, _, "controler_invariants_k10(Cs4, Cs)"), A2 > Ecriture )).
+source_de_compiler_tout(Texte) :-
+    source_file(fidelite:corriger_voisinage(_, _), F0), file_directory_name(F0, D0), file_directory_name(D0, D1), file_directory_name(D1, Racine),
+    atomic_list_concat([Racine, '/outils/requetes/compiler_tout.pl'], Fichier), read_file_to_string(Fichier, Texte, [encoding(utf8)]).
+
+% capture_user_error(:But, -Texte) : ce que But écrit sur la sortie d'erreur (une erreur levée par But reste levée)
+capture_user_error(But, Texte) :-
+    tmp_file_stream(Fichier, S0, [encoding(utf8), extension(txt)]),
+    stream_property(Ancien, alias(user_error)),
+    setup_call_cleanup(set_stream(S0, alias(user_error)),
+                       once(But),
+                       ( flush_output(S0), set_stream(Ancien, alias(user_error)), close(S0) )),
+    read_file_to_string(Fichier, Texte, [encoding(utf8)]), delete_file(Fichier).
+
 :- end_tests(reprise_l3_19).
 
 % ================================================================================================================================
@@ -1397,6 +1500,12 @@ test(d6_les_lignes_nouvellement_marquees_ne_portent_qu_une_relation_du_des_ou_d_
 % K-10 : une compilee ne porte aucune erreur de détecteur ; aucune ligne qui porte detecteur_en_*(d_m1) n'est fusionnée
 test(k10_aucune_compilee_ne_porte_d_erreur_de_detecteur) :-
     findall(N-L, ( requetes_index:requete_compilee(N, L, _, _, _, compilee, Rs, _), member(R, Rs), nonvar(R), ( R = detecteur_en_erreur(_, _) ; R = detecteur_en_echec(_) ) ), Ls), assertion(Ls == []).
+test(r1_toute_compilee_de_l_index_ne_porte_que_des_notes) :-
+    findall(N-L-R, ( requetes_index:requete_compilee(N, L, _, _, _, compilee, Rs, _), member(R, Rs), \+ ( nonvar(R), analyse_corrigee:note(R) ) ), Ls), assertion(Ls == []).
+test(r2_aucune_compilee_de_l_index_n_est_retrogradee_a_l_entree_de_la_fusion) :-
+    findall(compilation(N, L, T, S, Ne, St, Rs, Fa), requetes_index:requete_compilee(N, L, T, S, Ne, St, Rs, Fa), Cs),
+    fusion_apposition:retrogradees_a_l_entree(Cs, Rg), length(Rg, NRg), assertion(NRg == 0),
+    assertion(fusion_apposition:detecteurs_coherents(Cs)).
 test(k10_aucune_ligne_qui_porte_une_erreur_de_d_m1_n_est_fusionnee) :-
     findall(N-L, ( requetes_index:requete_compilee(N, L, _, _, _, _, Rs, _), member(R, Rs), nonvar(R), ( R = detecteur_en_erreur(d_m1, _) ; R = detecteur_en_echec(d_m1) ),
                    memberchk(apposition_fusionnee(_, _, _), Rs) ), Ls), assertion(Ls == []).
@@ -1427,5 +1536,26 @@ test(d6_c22_du_des_d_apostrophe_avec_une_tete_c_star_de_la_base) :-
     forall(member(P, [du, des, 'd\'']),
            ( F = et([type(v(e_1_2), 'destruction'), type(v(e_1_4), x), relation(v(e_1_2), P, v(e_1_4))]),
              fidelite:genitif_de_nom_d_action('N', fr, F, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_4)]) )).
+
+% D-1 (L3-23) : C9 lui-même porte sur toutes les lignes d'une clé (N, L) ; une divergence suffit ; le résultat ne dépend pas de l'ordre
+test(d1_c9_une_divergence_avec_la_seconde_ligne_de_la_cle_suffit_dans_tous_les_ordres) :-
+    Qen = et([type(v(e_1_1), king)]), Qfr1 = et([type(v(e_1_1), roi)]), Qfr2 = et([type(v(e_1_1), roi), type(v(e_1_2), fils)]),
+    assertion(\+ fidelite:divergence(Qen, Qfr1)), assertion(fidelite:divergence(Qen, Qfr2)),
+    ligne_c9('99Z99', en, Qen, compilee, [], En), ligne_c9('99Z99', fr, Qfr1, compilee, [], Fr1), ligne_c9('99Z99', fr, Qfr2, partielle, [non_lie([v(e_1_1)])], Fr2),
+    findall(Rs, ( member(Ordre, [[En, Fr1, Fr2], [En, Fr2, Fr1], [Fr2, Fr1, En], [Fr1, En, Fr2], [Fr2, En, Fr1], [Fr1, Fr2, En]]),
+                  fidelite:corriger_voisinage(Ordre, Cs), maplist(resume_de_ligne, Cs, R0), msort(R0, Rs) ), Tous),
+    sort(Tous, [Un]), assertion(length(Un, 3)),
+    forall(member(_-_-_-St-R, Un), ( assertion(St == partielle), assertion(memberchk(divergence_des_langues, R)) )).
+test(d1_c9_sans_divergence_aucune_ligne_ne_change_dans_aucun_ordre) :-
+    Qen = et([type(v(e_1_1), king)]), Qfr = et([type(v(e_1_1), roi)]),
+    ligne_c9('99Z99', en, Qen, compilee, [], En), ligne_c9('99Z99', fr, Qfr, compilee, [], Fr1), ligne_c9('99Z99', fr, Qfr, partielle, [non_lie([v(e_1_1)])], Fr2),
+    forall(member(Ordre, [[En, Fr1, Fr2], [En, Fr2, Fr1], [Fr2, Fr1, En]]), ( fidelite:corriger_voisinage(Ordre, Cs), assertion(Cs == Ordre) )).
+test(d1_c9_la_ligne_non_prise_en_charge_ne_compte_pas) :-
+    Qen = et([type(v(e_1_1), king)]), Qfr = et([type(v(e_1_1), roi)]), Qnp = et([type(v(e_1_1), roi), type(v(e_1_2), fils)]),
+    ligne_c9('99Z99', en, Qen, compilee, [], En), ligne_c9('99Z99', fr, Qfr, compilee, [], Fr), ligne_c9('99Z99', fr, Qnp, non_prise_en_charge, [construction_negative(x)], Np),
+    forall(member(Ordre, [[En, Fr, Np], [En, Np, Fr], [Np, Fr, En]]), ( fidelite:corriger_voisinage(Ordre, Cs), assertion(Cs == Ordre) )).
+test(d6_d_2_c22_d_typographique_avec_une_tete_c_star_de_la_base) :-
+    F = et([type(v(e_1_2), 'destruction'), type(v(e_1_4), x), relation(v(e_1_2), 'd’', v(e_1_4))]),
+    fidelite:genitif_de_nom_d_action('N', fr, F, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_4)]).
 
 :- end_tests(reprise_base).

@@ -78,6 +78,8 @@ main :-
     fusion_apposition:corriger_appositions(Cs4, Cs5),
     % C9 sur la forme quotient (SPEC_FUSION_M1.md v4.2, L3-20), APRÈS la fusion : les notations qui ont une fusion seulement, la raison divergence_des_langues_apres_fusion
     fusion_apposition:corriger_divergence_apres_fusion(Cs5, Cs),
+    % L3-23, R3 : K-10 et R1 (une ligne compilee ne porte que des notes) se contrôlent AVANT l'écriture de l'index et de son empreinte
+    controler_invariants_k10(Cs4, Cs),
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
@@ -125,6 +127,17 @@ comptes_du_lot3(Cs2, Cs) :-
     fidelite:atomes_sans_preposition(Cs, SansPrep),
     format(user_error, "lot 3 : atomes sans preposition source, raison preposition_introuvable (statut-role-cause-nombre) : ~q~n", [SansPrep]).
 
+% controler_invariants_k10(+EntreeDeLaFusion, +Final) : L3-23, R1, R2 et R3, AVANT l'écriture de l'index et de son empreinte. R1 : une ligne compilee ne porte que des notes (lève
+% error(detecteur_en_erreur_sur_une_compilee(Cle, Lignes), _) sinon : aucun index n'est écrit) ; R2 : le compte des lignes compilee que la fusion a rétrogradées à l'entrée (0 attendu) est dit sur la sortie d'erreur.
+controler_invariants_k10(Entree, Final) :-
+    fusion_apposition:retrogradees_a_l_entree(Entree, Rg), length(Rg, NRg),
+    format(user_error, "lot 3 suite : K-10, lignes compilee retrogradees a l'entree de la fusion (R2) : ~d~n", [NRg]),
+    (   fusion_apposition:detecteurs_coherents(Final)
+    ->  format(user_error, "lot 3 suite : INVARIANT K-10 et R1 (une compilee ne porte que des notes) : 0 ligne fautive~n", [])
+    ;   fusion_apposition:detecteurs_incoherents(Final, Ls),
+        throw(error(detecteur_en_erreur_sur_une_compilee(Ls), context(compiler_tout:controler_invariants_k10/2, 'K-10, R1 : une ligne compilee porte autre chose que des notes : aucun index n est ecrit')))
+    ).
+
 % comptes_du_lot3_suite(+ApresLot2, +ApresC20C21, +ApresC22C23L314, +Final) : sur la sortie d'erreur, par statut et par langue, les lignes compilee avant et après chaque étape (C22, C23, L3-14, fusion),
 % les lignes qui portent chaque raison (tous statuts), les lignes compilee d'avant qui la reçoivent (par langue), et les erreurs ou échecs des détecteurs nouveaux. Les comptes de la fusion : lignes
 % fusionnées par statut, paires M1 hors de D_M1.
@@ -157,9 +170,6 @@ comptes_du_lot3_suite(Cs2, Cs3, Cs4, Cs5, Cs) :-
     format(user_error, "lot 3 suite : INVARIANT lignes partielle -> compilee : ~d~n", [PC]),
     aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), member(R, Rs), ( R = detecteur_en_erreur(Nm, _) ; R = detecteur_en_echec(Nm) ), memberchk(Nm, [c22, c23, l3_14, d_m1]) ), NE),
     format(user_error, "lot 3 suite : detecteur_en_erreur ou detecteur_en_echec (c22, c23, l3_14, d_m1) : ~d~n", [NE]),
-    (   fusion_apposition:detecteurs_coherents(Cs) -> format(user_error, "lot 3 suite : INVARIANT K-10 (aucune compilee ne porte d'erreur de detecteur) : 0 ligne fautive~n", [])
-    ;   throw(error(detecteur_en_erreur_sur_une_compilee, context(compiler_tout:comptes_du_lot3_suite/5, 'K-10 : une ligne compilee porte une erreur de detecteur')))
-    ),
     findall(St-L, ( member(compilation(_, L, _, _, _, St, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs) ), Fu0), msort(Fu0, Fu1), clumped(Fu1, Fu),
     format(user_error, "lot 3 suite : lignes fusionnees (statut final-langue : nombre) : ~q~n", [Fu]),
     aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), member(apposition_fusionnee(_, _, _), Rs) ), NNotes),

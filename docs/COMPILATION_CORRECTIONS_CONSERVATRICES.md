@@ -945,3 +945,18 @@ Idempotence (L-4) : rejouer C20 et C21, `corriger_appositions/2` ou C9 sur la fo
 - D3 : la décision dit « aucune raison ne peut citer une variable retirée par la fusion » ; K-8 garde les raisons des lots précédents telles quelles (65 raisons `non_lie` et 1 `adversaire_mal_rattache` citent une variable retirée). La garde ne vise que les raisons posées par la suite ; le renommage d'une raison C22 est un choix, signalé.
 - La raison de C9 sur la forme quotient est placée avant les notes (les notes restent les dernières raisons) ; la spécification v4.2 est muette sur sa place.
 - D5 renverse les attendus « aucune raison pour une préposition introuvable » des tests des lots 3 (C20, C21, spécification et implémentation) ; ils sont à adapter par leur propriétaire.
+
+### 11.8 Corrections après la revue de 59edf6a (décisions L3-23 et L3-24, 17/12)
+
+Rôle : ingénieur Prolog. Aucun changement de statut ni de raison sur l'index : l'index reconstruit est identique, octet pour octet, à celui d'avant les corrections (aucune clé en double ne porte de fusion, aucun « d’ » ni « ’s » typographique n'est en P, K-10 et R1 sont déjà vrais).
+
+| point | changement |
+|---|---|
+| D-1 | le quotient (`corriger_divergence_apres_fusion/2`) et C9 (`fidelite:c8_c9/2`) portent sur TOUTES les lignes d'une clé (N, L) à suffisante (`compilee` ou `partielle`) : une divergence entre une suffisante en et une suffisante fr de la notation suffit ; toutes les lignes `compilee` ou `partielle` de la notation reçoivent la raison ; le résultat ne dépend plus de l'ordre de la liste. C8 garde la première ligne de la clé (hors décision). Contre-exemple CE1 de la revue : rejoué, `partielle` pour tous les ordres |
+| D-2 | `preposition_de_genitif/1` reconnaît aussi « d’ » et « ’s » (apostrophe typographique U+2019) ; C* gelé ; contre-exemple CE6 rejoué : la raison est posée |
+| R1 | l'invariant devient « une ligne `compilee` ne porte que des notes (`analyse_corrigee:note/1`) » (`detecteurs_coherents/1`) ; à l'entrée de `corriger_appositions/2`, une `compilee` qui porte une autre raison (erreur de détecteur, `nouvelle(_)`, `exception(_)`) devient `partielle` ; CE3 rejoué |
+| R2 | la rétrogradation d'entrée est comptée (`retrogradees_a_l_entree/2`) et dite sur la sortie d'erreur (« K-10 : N ligne(s) compilee retrogradee(s)… ») ; `compiler_tout.pl` écrit le compte (0 sur l'index) |
+| R3 | `compiler_tout.pl` appelle `controler_invariants_k10/2` (K-10 et R1) AVANT d'écrire l'index et son empreinte ; une erreur est levée, aucun index n'est écrit |
+| commentaires | `corriger_divergence_apres_fusion/2` (une `non_prise_en_charge` ne reçoit pas la raison) et `ligne_d_apposition/2` (seule une erreur de `d_m1` empêche la fusion) |
+
+Suivi (R5, hors de ce lot) : la garde K-7/F-13 de `garde_k7/1` ne joue qu'à la compilation ; elle devra être une condition de toute levée future de F-13 dans `codage`. Le compte de K-8 (« 115 `non_lie` citant v(R) ») est périmé depuis L-16 (0 sur l'index d'après).
