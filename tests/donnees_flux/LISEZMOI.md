@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21)** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -162,6 +162,48 @@ l'empreinte de l'index dans `versions.base` (19 feuilles : 17 lignes de sortie e
 | `outils/requetes/compiler_tout.pl` | `provenance_lot2/compiler_tout.pl.resolu` | `c5fec48e176eea7500f427cea8aaa4cd07a2f990f86cbe296e6cf8b30c02cfef` |
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot2.json`).
+
+**Provenance, cinquième étape : lot 3 (C20, C21)** (deux détecteurs de la perte du rôle d'une préposition de lieu ou d'instrument : C20, la préposition de lieu lue comme un rôle générique ; C21, la préposition d'instrument ; branche `claude/a-lot3-detecteurs`, tête `3fc66e908b7d77ab64d063a2070da3951335e956`, qui contient main `95a908b`, le lot 2 compris, et le contrôle R3 final).
+La sortie de la commande change légitimement avec ce lot (une raison `relation_generalisee(Prep, Rôle)` s'ajoute À LA FIN des raisons d'une ligne de l'index, par détecteur, C20 avant C21 ; l'empreinte de l'index dans `versions.base`). La version de référence a été refaite, une cinquième fois, avec la MÊME procédure
+(classes gelées et relues AVANT toute production, arbre décrit, base, production, contrôle de l'arbre de départ, comparaison aux classes, oracle indépendant, installation) : l'arbre « après » du lot 2, **augmenté du seul diff du lot 3**, qui est
+`git diff 95a908bd229935456b7127c4fc446e84c81f65a5 3fc66e908b7d77ab64d063a2070da3951335e956` (main, tête poussée de la branche) restreint à trois fichiers moteur (ni docs, ni
+tests, ni `renforcement.pl`), appliqué en trois voies. Le diff est établi contre main, qui contient en plus F-28 et C14, absents de cette version de référence : deux fichiers ont un contexte
+différent, et la résolution n'y garde que les lignes du lot qui s'appliquent. Chaque écart entre la résolution et le diff du lot est LISTÉ ligne par ligne par la procédure
+(contrôle hunk par hunk) et déclaré dans la configuration du lot avec sa raison :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/fidelite.pl` | diff du lot, fusion automatique sans conflit ni déclaration (`provenance_lot3/fidelite.pl.resolu` est le résultat de cette fusion) ; contient le fait `interrupteur_detecteur(c21, actif).`, contrôlé dans l'arbre « après » |
+| `oedipamaas/socle/requetes_iconclass.pl` | diff du lot ; conflit de contexte résolu : le texte du lot (`Cs2`, `corriger_lot3(Cs2, Cs)`, après `corriger_lot2(Cs14, Cs2)`) est repris ; la seule ligne non reprise est `renforcement:controler_compilations(Cs)` (F-28, absent ici : même précédent que les lots 1 et 2) |
+| `outils/requetes/compiler_tout.pl` | diff du lot ; conflits de contexte résolus : `comptes_du_lot3/2` et son appel sont repris ; le relevé des défauts de C14 (`releve_des_defauts/4`) n'est pas repris (de main, non du lot) ; la ligne `format(user_error, …, [SansPosition])` finit par une virgule pour accueillir l'appel. **Décision de l'orchestrateur** : l'arbre de référence n'appelle aucun prédicat absent du départ, même dans une branche que la CI n'exécute pas. L'ajout F-28 L2 du dernier commit du lot (`dont N renforcees avant`, qui appelle `renforcement:part_compilee/2`, du module absent d'ici) n'est donc PAS repris : la transition `compilee` -> `partielle` est gardée sans ce suffixe, comme avant ce commit (une ligne de la sortie d'erreur seulement ; 10 lignes du lot non reprises et 7 lignes en plus, toutes déclarées dans la configuration) |
+| tous les autres fichiers, dont `oedipamaas/socle/oedipamaas.pl` et `outils/preference/rangs_construction.pl` (le code du flux) | inchangés |
+
+Contrôles de la procédure (tous passés) : (1) **périmètre** : seuls les trois fichiers du lot changent ; chaque ligne de résolution hors du lot et chaque ligne du lot non reprise
+est déclarée exactement ; (2) **prédicats indéfinis** : l'arbre « après » n'a aucun prédicat indéfini de plus que l'arbre de départ (105 -> 105 ; le contrôle comprend, depuis ce lot, une passe statique qui lit TOUS les fichiers `.pl` de l'arbre, chargés ou non, et relève tout appel qualifié `Module:But` à toute profondeur vers un module absent de l'arbre) ; (3) **faits exigés** : `interrupteur_detecteur(c21, actif).` est le seul fait de ce genre de l'arbre « après » ; (4) **construction de la base** de la CI dans une copie de l'arbre « après » ;
+(5) l'arbre AVANT le lot, avec la même base, reproduit les références du lot 2 octet pour octet ; (6) les classes ont été gelées et relues avant toute production ; l'écart est tout entier dans les classes du lot ; (7) **oracle indépendant** (C15, C16, C18 recalculés ; C20 et C21 : conditions nécessaires de chaque raison émise) : 0 écart, 0 signalement.
+
+Écarts autorisés (classes `classes_lot3`, d'après la décision de classes du 17/12 avec son amendement) : l'index passe de `6b79896b…` à `04289bde…`, avec **15 lignes** de l'index modifiées, toutes `partielle` avant et après, par la seule raison
+`relation_generalisee(Prep, Rôle)` ajoutée à la fin (16 raisons : 12 de rôle `lieu`, 4 de rôle `instrument`) : `11D331` en (ligne 21, `with`/instrument), `11Q33` fr (114, `dans`), `25I1451` en et fr (303 et 304, `in` et `dans`), `25I14511` en (305, `in` puis `with`),
+`31A2313` en (355, `on`), `31A5111` en (445, `in`), `33A53` en (543, `in`), `33C231` en (563, `in`), `46A12532` en et fr (917 et 918, `with` et `sous`), `46C131` fr (986, `sur`), `47I2212` fr (1124, `avec`), `49L64` en (1281, `on`), `96A` en (1407, `in`).
+Aucune ligne ne passe de `compilee` à `partielle` (la CI n'a aucune ligne `compilee` portant un rôle `lieu` ou `instrument`) ; type, Q_s, Q_n et famille sont identiques.
+Dans les sorties, **un code** change : `47I2212`, document fr-04 de `descriptions_ci` (9e ligne du JSONL, en français) : `compilation.raisons` `[non_lie([v(e_1_10),v(e_1_7)])]` -> `[non_lie([v(e_1_10),v(e_1_7)]), relation_generalisee(avec,instrument)]`, et la recopie de cette raison dans la raison de non-établissement `compilation_partielle` (1 feuille ; le détail de la raison de non-établissement suit celui des raisons de compilation). Le statut du code reste `conditionnel` ; aucune preuve, hypothèse, nécessaire, qualification, aucun code ajouté, retiré ou déplacé ne change ; les manifestes ne changent que par
+l'empreinte de l'index dans `versions.base` (19 feuilles : 17 lignes de sortie et 2 manifestes) ; les récapitulatifs sont identiques. Aucune raison `detecteur_en_erreur` ni `detecteur_en_echec`. Les lignes d'index `73C72216` en et `43C734` en (exception I4 de la décision) ne sont pas dans ces extraits.
+
+**Arbre de référence du lot 3, pour le refaire** : la description est `arbre_apres_lot3.json` (rejouable : objet arbre git, fichiers remplacés avec leur sha256, résolutions dans
+`provenance_f5a/`, `provenance_lot1/`, `provenance_lot2/` et `provenance_lot3/`). Le dossier `provenance_lot3/` contient les trois fichiers résolus de ce lot.
+- Arbre avant le lot : celui du lot 2 « après », `4c0c33b57cc284468256ab2cb1b39d8b91b71697`.
+- Arbre après le lot : `3adbe6d9e5a004db2c20e4c5f1d4568efec5be41`, avec six fichiers remplacés :
+
+| fichier | source | sha256 |
+|---|---|---|
+| `oedipamaas/socle/necessaire_separee.pl` | `370529a` (F-5 (a)) | `6a68ff4a0981ac5ce6dbcdebdd5673565ae4d45cd4e3bf7920889fb29b58b797` |
+| `oedipamaas/socle/empreinte_code.pl` | `provenance_f5a/empreinte_code.pl.resolu` (F-5 (a)) | `fe0457878527b56ea7bfb9707039256809ecb2bfa938a003ff4f8e50e072f6ed` |
+| `oedipamaas/socle/analyse_corrigee.pl` | `890a7a1` (la branche du lot 1) | `a5923e99273bb1c0ad8e6b278e9fbf1a78771542fef56ccfc5d509b21686b69c` |
+| `oedipamaas/socle/fidelite.pl` | `provenance_lot3/fidelite.pl.resolu` | `ee9e30879386e91003a73314543d9807d21a2ca05fe22ef665dd428dea088b13` |
+| `oedipamaas/socle/requetes_iconclass.pl` | `provenance_lot3/requetes_iconclass.pl.resolu` | `1f5ffc51eed2c121c380dde0391dbdeb81637651cad07e52864477e309cc1c3a` |
+| `outils/requetes/compiler_tout.pl` | `provenance_lot3/compiler_tout.pl.resolu` | `ae9525307543338b8cc542d7578165c3de825216a64ab949776304fc3d80f517` |
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot3.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
