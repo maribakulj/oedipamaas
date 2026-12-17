@@ -718,6 +718,83 @@ detecteur_de(adversaire_mal_rattache(_, _), c19).
 
 en_parallele([A|As], [B|Bs], P) :- ( P = A-B ; en_parallele(As, Bs, P) ).
 
+% lot 3 : le verdict d'une ligne (défini ci-dessous, hors du groupe index_avant, pour être testé sans base ni index) : cas positifs et négatifs de l'isolation du lot 3
+:- begin_tests(verdict_isolation_lot3).
+% positif : une compilee qui devient partielle avec la seule raison du lot 3 est une transition du lot 3 ; avec une raison du lot 2 en plus, une transition du lot 2
+test(compilee_vers_partielle_par_le_lot3_seul) :-
+    verdict(k-en, f, k-en, f, compilee, [], partielle, [relation_generalisee(in, lieu)], V), assertion(V == compilee_vers_partielle_lot3).
+test(compilee_vers_partielle_par_le_lot2_et_le_lot3) :-
+    verdict(k-en, f, k-en, f, compilee, [], partielle, [negation_de_modificateur(x), relation_generalisee(with, instrument)], V), assertion(V == compilee_vers_partielle).
+test(partielle_qui_recoit_la_raison_du_lot3_est_inchangee) :-
+    verdict(k-en, f, k-en, f, partielle, [a], partielle, [a, relation_generalisee(in, lieu)], V), assertion(V == inchangee(partielle)).
+% négatif : rien n'est relâché pour le lot 2
+test(compilee_vers_partielle_sans_aucune_raison_reste_interdit) :-
+    verdict(k-en, f, k-en, f, compilee, [], partielle, [], V), assertion(V == interdit(statut_change_sans_raison(k-en))).
+test(raison_etrangere_reste_interdite) :-
+    verdict(k-en, f, k-en, f, compilee, [], partielle, [foo(x)], V), assertion(V == interdit(raison_etrangere(k-en))).
+test(raison_du_lot3_mal_formee_reste_etrangere) :-
+    verdict(k-en, f, k-en, f, partielle, [a], partielle, [a, relation_generalisee(in, temps)], V), assertion(V == interdit(raison_etrangere(k-en))).
+test(raison_du_lot3_sur_une_compilee_est_interdite) :-
+    verdict(k-en, f, k-en, f, compilee, [], compilee, [relation_generalisee(in, lieu)], V), assertion(V == interdit(raison_du_lot3_sur_compilee(k-en))).
+test(partielle_vers_compilee_reste_interdite) :-
+    verdict(k-en, f, k-en, f, partielle, [a], compilee, [a], V), assertion(V == interdit(partielle_vers(compilee, k-en))).
+% cas limite : les deux lignes du § 3 du lot 3 (Q_s changée), et elles seules
+test(gerondif_73C72216_en_du_lot3) :-
+    verdict('73C72216'-en, t-a-b-c, '73C72216'-en, t-d-e-g, partielle, [gerondif_reecrit(preaching, preach)], partielle, [gerondif_non_reecrit(perte([in])), non_lie([v(e_1_2)])], V),
+    assertion(V == gerondif_lot3('73C72216'-en)).
+test(autre_ligne_dont_la_q_s_change_reste_interdite) :-
+    verdict(x-en, t-a-b-c, x-en, t-d-e-g, partielle, [gerondif_reecrit(a, b)], partielle, [gerondif_non_reecrit(perte([in]))], V), assertion(V == interdit(i1(x-en))).
+test(les_deux_lignes_du_lot3_avec_une_autre_preposition_restent_interdites) :-
+    verdict('43C734'-en, t-a-b-c, '43C734'-en, t-d-e-g, partielle, [gerondif_reecrit(a, b)], partielle, [gerondif_non_reecrit(perte([near]))], V), assertion(V == interdit(i1('43C734'-en))).
+:- end_tests(verdict_isolation_lot3).
+
+% une ligne : clé, I1 (type, Q_s, Q_n, famille), jamais partielle -> compilee, les raisons d'avant intactes et en tête (hors la note recuperee(_), retirée d'une ligne qui
+% devient partielle), seules des raisons C15 à C19 ajoutées
+%
+% lot 3 : (SPEC_LOT3_DETECTEURS.md §§ 1 à 4) quand l'index « après » est celui du lot 3 (et non celui du lot 2), il porte en plus l'effet du lot 3. Ce groupe continue de
+% garantir ce que le lot 2 garantit, en isolant le lot 3 : (a) les raisons relation_generalisee(Prep, lieu|instrument) (C20, C21) sont retirées des raisons « après » AVANT
+% le contrôle « seules des raisons C15 à C19 ajoutées » (une autre raison étrangère, ou une relation_generalisee mal formée, reste interdite) ; (b) une ligne compilee qui
+% devient partielle sans autre raison ajoutée que celles du lot 3 est une transition du lot 3 (compilee_vers_partielle_lot3), non une transition « sans raison » du lot 2 ;
+% (c) une raison du lot 3 sur une ligne restée compilee est interdite ; (d) les deux lignes du § 3 du lot 3 (73C72216 en, 43C734 en), les SEULES dont la Q_s change, sont
+% reconnues par leur clé et vérifiées de près (gerondif_reecrit -> gerondif_non_reecrit(perte([Prep])), même type, partielle avant et après). Sur un index « après » du lot 2,
+% (a) à (d) ne s'appliquent à aucune ligne : le verdict est celui d'avant. Rien n'est relâché pour les lignes du lot 2.
+verdict(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1x, V) :-
+    (   gerondif_du_lot3(K, K2, Fond, Fond2, St0, Rs0, St1, Rs1x)
+    ->  V = gerondif_lot3(K)
+    ;   raisons_du_lot3(Rs1x, Lot3, Rs1),
+        verdict_lot2(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1, Lot3, V)
+    ).
+
+% lot 3 : les raisons C20/C21 bien formées de la liste « après », et le reste, dans l'ordre
+raisons_du_lot3(Rs, Lot3, Reste) :-
+    partition([R]>>( R = relation_generalisee(Prep, Role), atom(Prep), memberchk(Role, [lieu, instrument]) ), Rs, Lot3, Reste).
+
+% lot 3 : § 3 de la spécification du lot 3, les deux lignes dont la Q_s change par le masquage de remplace/2 : déjà partielles avec gerondif_reecrit(_, _) comme seule raison,
+% elles restent partielles, de même type, et portent gerondif_non_reecrit(perte([in|with])) (la préposition perdue est celle de lieu_case/1 ou d'instrument_case/1)
+gerondif_du_lot3(K, K, Ty-_-_-_, Ty-_-_-_, partielle, Rs0, partielle, Rs1) :-
+    memberchk(K, [('73C72216'-en), ('43C734'-en)]),
+    Rs0 = [gerondif_reecrit(_, _)],
+    memberchk(gerondif_non_reecrit(perte([Prep])), Rs1), memberchk(Prep, [in, with]),
+    \+ memberchk(gerondif_reecrit(_, _), Rs1).
+
+verdict_lot2(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1, Lot3, V) :-
+    (   St1 \== compilee -> exclude([R]>>( R = recuperee(_) ), Rs0, Rs0b) ; Rs0b = Rs0 ),
+    (   K \== K2 -> V = interdit(cle(K))
+    ;   Fond \== Fond2 -> V = interdit(i1(K))
+    ;   St0 == partielle, St1 \== partielle -> V = interdit(partielle_vers(St1, K))
+    ;   \+ append(Rs0b, _, Rs1) -> V = interdit(raisons_d_avant_modifiees(K))
+    ;   append(Rs0b, Ajoutes, Rs1), member(R, Ajoutes), \+ lot2_raison(R) -> V = interdit(raison_etrangere(K))
+    ;   St1 == compilee, Lot3 \== [] -> V = interdit(raison_du_lot3_sur_compilee(K))            % lot 3 : (c)
+    ;   append(Rs0b, [], Rs1)
+    ->  (   St0 == St1 -> V = inchangee(St0)
+        ;   St0 == compilee, St1 == partielle, Lot3 \== [] -> V = compilee_vers_partielle_lot3       % lot 3 : (b)
+        ;   V = interdit(statut_change_sans_raison(K))
+        )
+    ;   St0 == compilee, St1 == partielle -> V = compilee_vers_partielle
+    ;   St0 == St1 -> V = raison_ajoutee(St0)
+    ;   V = interdit(statut(K, St0, St1))
+    ).
+
 :- begin_tests(index_avant, [condition(comparaison_disponible)]).
 
 test(i1_aucune_regression_et_seules_les_raisons_du_lot_2) :-
@@ -727,21 +804,6 @@ test(i1_aucune_regression_et_seules_les_raisons_du_lot_2) :-
     msort(Vs, V1), clumped(V1, Comptes),
     format(user_error, "test_lot2_detecteurs_impl : transitions ~q~n", [Comptes]),
     assertion(\+ memberchk(interdit(_)-_, Comptes)).
-
-% une ligne : clé, I1 (type, Q_s, Q_n, famille), jamais partielle -> compilee, les raisons d'avant intactes et en tête (hors la note recuperee(_), retirée d'une ligne qui
-% devient partielle), seules des raisons C15 à C19 ajoutées
-verdict(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1, V) :-
-    (   St1 \== compilee -> exclude([R]>>( R = recuperee(_) ), Rs0, Rs0b) ; Rs0b = Rs0 ),
-    (   K \== K2 -> V = interdit(cle(K))
-    ;   Fond \== Fond2 -> V = interdit(i1(K))
-    ;   St0 == partielle, St1 \== partielle -> V = interdit(partielle_vers(St1, K))
-    ;   \+ append(Rs0b, _, Rs1) -> V = interdit(raisons_d_avant_modifiees(K))
-    ;   append(Rs0b, Ajoutes, Rs1), member(R, Ajoutes), \+ lot2_raison(R) -> V = interdit(raison_etrangere(K))
-    ;   append(Rs0b, [], Rs1) -> ( St0 == St1 -> V = inchangee(St0) ; V = interdit(statut_change_sans_raison(K)) )
-    ;   St0 == compilee, St1 == partielle -> V = compilee_vers_partielle
-    ;   St0 == St1 -> V = raison_ajoutee(St0)
-    ;   V = interdit(statut(K, St0, St1))
-    ).
 
 % les comptes de la spécification (§ 2, « Attendu ») : lignes compilee d'avant retenues, par détecteur et par langue
 test(comptes_de_la_specification) :-
