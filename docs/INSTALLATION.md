@@ -99,8 +99,19 @@ Le lecteur : les modèles d'UDPipe (CC BY-NC-SA 4.0) ne se redistribuent pas. Le
 (`a0e72fc`, mis en cache) et télécharge les deux modèles depuis LINDAT à chaque exécution, avec contrôle de l'empreinte SHA-256
 (celles de la section « Analyseur syntaxique ») ; un modèle dont l'empreinte diffère fait échouer le job. Aucun modèle n'est dans
 le dépôt ni dans un cache. Écarts de la base de la CI avec la base intégrale : les libellés d'Iconclass sont lus par UDPipe 1 et non par
-Stanza ; les liens morphosémantiques de Princeton (licence non vérifiée) ne sont pas compilés
-(`compiler_ressources.py --sans-morphosemantique`) ; Iconclass, WordNet, WOLF, DBnary et l'AAT sont des extraits.
+Stanza ; Iconclass, WordNet, WOLF, DBnary et l'AAT sont des extraits.
+
+Les liens morphosémantiques de WordNet (`morphosemantic-links.xls`, Princeton ; 17 739 liens) : leur licence n'est pas vérifiée (le README
+de Princeton n'en mentionne aucune), le fichier n'est donc **pas redistribué**, et la CI suit le précédent des modèles d'UDPipe. Les jobs
+qui construisent la base (`chaine-complete-sur-extraits` et `compat-swipl`) le téléchargent à chaque exécution depuis
+`https://wordnetcode.princeton.edu/standoff-files/morphosemantic-links.xls` (`curl --fail`, avec reprises), contrôlent son SHA-256
+(`6fd954785e04295c62ab7dd81a802f4bc53ce90e39a1fa0e33e23cd3db99068b`, variable `SHA_MORPHOSEM` du workflow) et ne le gardent nulle part :
+ni dans le dépôt, ni dans un cache, ni dans un artefact. `outils/ci/construire_base_ci.sh` l'exige (`OEDIPAMAAS_MORPHOSEM_XLS`, le chemin du
+fichier, et `SHA_MORPHOSEM`, l'empreinte attendue) et compile `ressources.pl` AVEC les liens : un fichier absent, ou d'une autre empreinte,
+fait échouer la construction, **sans repli** vers `--sans-morphosemantique` (l'option de `compiler_ressources.py` reste, pour qui n'a pas le
+fichier et le dit ; la CI ne l'emploie plus). Le détecteur C22 exige `ressources:morphosem/5` chargé et non vide. `xlrd` (2.0.2), qui lit le
+`.xls`, est dans l'environnement épinglé de la CI (`outils/ci/requirements-ci.in`) : dépendance de compilation déjà déclarée
+(`pyproject.toml`, extras `compilation`), non une dépendance nouvelle du projet.
 
 Les extraits viennent du script `outils/ci/extraire_donnees_ci.py`, qui lit les ressources intégrales et redonne les mêmes octets
 (`--verifier` le contrôle) ; `tests/donnees_ci/MANIFESTE.json` porte les empreintes des sources et des extraits.
@@ -108,7 +119,9 @@ Les extraits viennent du script `outils/ci/extraire_donnees_ci.py`, qui lit les 
 ```bash
 python3 outils/ci/extraire_donnees_ci.py --donnees /home/user/donnees          # régénère tests/donnees_ci/ (environ 3 minutes)
 python3 outils/ci/extraire_donnees_ci.py --verifier --donnees /home/user/donnees   # compare, sans rien écrire
-bash outils/ci/construire_base_ci.sh /tmp/base_ci                              # la base de la CI (demande UDPipe)
+OEDIPAMAAS_MORPHOSEM_XLS=/home/user/donnees/ressources/morphosemantic-links.xls \
+  SHA_MORPHOSEM=6fd954785e04295c62ab7dd81a802f4bc53ce90e39a1fa0e33e23cd3db99068b \
+  bash outils/ci/construire_base_ci.sh /tmp/base_ci                            # la base de la CI (demande UDPipe, xlrd et le fichier des liens)
 OEDIPAMAAS_CI_CHAINE=1 python3 -m pytest -q tests/test_donnees_ci.py tests/test_chaine_ci.py
 ```
 
@@ -132,6 +145,7 @@ deux familles de jobs (`.github/workflows/tests.yml`).
 | Paquets pip, directs et transitifs, et setuptools | versions exactes **et** empreintes SHA-256, `--require-hashes --no-build-isolation --no-cache-dir` | `outils/ci/requirements-ci-build.in` et `requirements-ci.in` (la décision), les `.txt` du même nom (générés par `outils/ci/regenerer_requirements_ci.sh`) |
 | Actions GitHub | SHA de commit, le tag en commentaire (`actions/checkout`, `setup-python`, `cache`) | `.github/workflows/tests.yml`, `.github/actions/environnement-ci/action.yml` |
 | UDPipe et ses modèles | commit et SHA-256 (déjà le cas) | `.github/workflows/tests.yml` |
+| Liens morphosémantiques de Princeton (`morphosemantic-links.xls`) | URL et SHA-256, téléchargés à chaque exécution, jamais gardés (comme les modèles) | `.github/workflows/tests.yml` (`MORPHOSEM_URL`, `SHA_MORPHOSEM`) |
 | Contrôle | `outils/ci/verifier_versions.sh` échoue si l'environnement effectif diffère de ce qui est déclaré | étape « Contrôle des versions effectives » |
 
 `outils/ci/verifier_versions.sh` contrôle : la version de SWI-Prolog (mode référence) ; sa **provenance** (la marque laissée par
@@ -223,7 +237,7 @@ Aucun automatisme ne change `versions.conf`. Procédure :
   bibliothèques d'exécution que le binaire en cache charge. Une mise à jour de sécurité d'un de ces paquets est possible entre
   deux exécutions ; une incompatibilité ABI est improbable à l'intérieur d'une version d'Ubuntu, et le contrôle de versions charge
   les bibliothèques de SWI-Prolog pour la détecter. Les fixer demanderait un conteneur à digest fixe : voir « Options écartées ».
-- **Les services extérieurs** : `www.swi-prolog.org` (archive des sources), PyPI, LINDAT (modèles d'UDPipe), GitHub. Un échec de
+- **Les services extérieurs** : `www.swi-prolog.org` (archive des sources), PyPI, LINDAT (modèles d'UDPipe), Princeton (`wordnetcode.princeton.edu` : liens morphosémantiques), GitHub. Un échec de
   téléchargement est un échec de la CI, jamais un repli. L'archive de SWI-Prolog est contrôlée par SHA-256 ; garder une copie de
   l'archive et des modèles hors de GitHub est une option laissée à la propriétaire.
 - **Le cache de GitHub** : il est purgé après sept jours sans accès, et limité à 10 Go par dépôt ; un cache créé par une PR n'est lisible que par cette PR
