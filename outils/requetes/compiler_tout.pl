@@ -30,7 +30,11 @@
 
     Lot 2 (C15 à C19 : négation de modificateur, génitif lu comme identité, absolue lue comme apposition, repère temporel perdu, adversaire mal rattaché ;
     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10) : fidelite:corriger_lot2/2, après C14, sur l'ensemble des lignes à suffisante (compilee,
-    partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.  */
+    partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.
+
+    Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; § 11 du même document) : fidelite:corriger_lot3/2, après le lot 2, même règle.
+    Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
+    langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
@@ -63,7 +67,9 @@ main :-
     % C14 (défaut de la ressource) : après C8 et C9, ligne par ligne ; sans registre déclaré, rien
     (   Sans == true -> Cs14 = Cs1 ; fidelite:corriger_defauts(Cs1, Cs14) ),
     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
-    fidelite:corriger_lot2(Cs14, Cs),
+    fidelite:corriger_lot2(Cs14, Cs2),
+    % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
+    fidelite:corriger_lot3(Cs2, Cs),
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
@@ -89,7 +95,26 @@ main :-
     % P-9 : la trace comptée des atomes meme et contre/against que C16, C17 et C19 ne couvrent pas (variable sans position : variable d'aspect)
     fidelite:atomes_sans_position(Cs, SansPosition),
     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
+    comptes_du_lot3(Cs2, Cs),
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
+
+% comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
+% (notation, langue) qui passent de compilee à partielle par rôles réduits et par langue, et les atomes dont la préposition source est introuvable (aucune raison :
+% fidelite:atomes_sans_preposition/2), jamais en silence.
+comptes_du_lot3(Cs2, Cs) :-
+    fidelite:detecteurs_lot3(Etats),
+    format(user_error, "lot 3 : interrupteurs des detecteurs (nom-etat) : ~q~n", [Etats]),
+    forall(member(Role, [lieu, instrument]),
+           ( Motif = relation_generalisee(_, Role),
+             aggregate_all(count, ( member(compilation(_, _, _, _, _, St, Rs, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]), memberchk(Motif, Rs) ), NTous),
+             format(user_error, "lot 3 : ~d lignes portent relation_generalisee(_, ~w) (tous statuts)~n", [NTous, Role]) )),
+    maplist([A, B, A-B]>>true, Cs2, Cs, Paires),
+    findall(Roles-L, ( member(compilation(_, L, _, _, _, compilee, _, _)-compilation(_, _, _, _, _, _, Rs, _), Paires),
+                       findall(Role, ( member(Role, [lieu, instrument]), memberchk(relation_generalisee(_, Role), Rs) ), Roles), Roles \== [] ), Perdues),
+    length(Perdues, NP), msort(Perdues, Ks), clumped(Ks, ParLangue),
+    format(user_error, "lot 3 : ~d lignes compilee passent a partielle (roles-langue : nombre) : ~q~n", [NP, ParLangue]),
+    fidelite:atomes_sans_preposition(Cs, SansPrep),
+    format(user_error, "lot 3 : atomes sans preposition source, sans raison (statut-role-cause-nombre) : ~q~n", [SansPrep]).
 
 % releve_des_defauts(+Base, +ApresVoisinage, +ApresC14, +Opt) : le relevé BASE/requetes_index.defauts.tsv, UNE LIGNE PAR LIGNE D'INDEX :
 %   - motif « designee » : chaque ligne (notation, langue) que le registre désigne, avec son statut avant et après C14 (changée ou non) ;

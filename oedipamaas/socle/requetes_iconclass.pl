@@ -35,6 +35,8 @@
     Lot 2 (C15 à C19 : negation_de_modificateur(Mot), genitif_lu_comme_identite(X, Y), absolue_lue_comme_apposition(X, Y), repere_temporel_perdu(Mot),
     adversaire_mal_rattache(X, Y) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10) : fidelite:corriger_lot2/2, après C14, au même endroit que C14 (compiler_tout.pl,
     compiler_avec_voisins/3) ; compiler/3, seul, ne les applique pas.
+    Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 11) : fidelite:corriger_lot3/2,
+    après le lot 2, au même endroit ; et remplace/2 ne tient plus pour couverte une préposition de lieu_case/1 ou d'instrument_case/1.
 
     Corrections après la revue ciblée (R1 à R5, C10 à C13 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6), qui ne font de même que
     retirer : R1 (titre cité en tête), R2 (mot à trait d'union), C12 (mots restrictifs à couvrir) précisent C2 ; R3 (ellipse), R4
@@ -271,7 +273,9 @@ compiler_avec_voisins(N, L, C) :-
     % l'empreinte de l'index). Ni l'un ni l'autre : erreur explicite (corriger_defauts/2), jamais un repli silencieux.
     (   fidelite:registre_absent_declare -> Cs14 = Cs1 ; fidelite:corriger_defauts(Cs1, Cs14) ),
     % lot 2 (C15 à C19), APRÈS C14, ligne par ligne : ajoute des raisons (la ligne devient partielle), ne change ni Q_s ni Q_n
-    fidelite:corriger_lot2(Cs14, Cs),
+    fidelite:corriger_lot2(Cs14, Cs2),
+    % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
+    fidelite:corriger_lot3(Cs2, Cs),
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 
@@ -356,11 +360,18 @@ mot_couvert(L, Ph, Cs, M) :-
     ).
 
 % ce qui contribuait avant et ne contribue plus après ; une préposition dont le lien est lu comme un rôle du MÊME complément
-% (« in the wilderness » : relation -> rôle lieu de wilderness) contribue toujours
+% (« by the angel » : relation -> rôle agent de l'ange) contribue toujours. Lot 3 (F-33, § 3 de SPEC_LOT3_DETECTEURS.md) : une préposition de
+% lieu_case/1 ou d'instrument_case/1 n'est PLUS tenue pour couverte par un rôle lieu ou instrument : le rôle efface la préposition
+% (« derrière » et « devant » donnent lieu), une perte que C20 et C21 nomment n'est pas « couverte » ici (« in Sychar » : la perte de « in »
+% rend la réécriture du gérondif abandonnée, gerondif_non_reecrit(perte([in]))). Les autres prépositions (agent_case/1) gardent leur comportement.
 pertes_de_contribution(Avant, Apres, Pertes) :-
     findall(P, ( member(C-P, Avant), \+ memberchk(C-_, Apres), \+ remplace(C, Apres) ), Ps),
     sort(Ps, Pertes).
-remplace(r(P, E), Apres) :- role_de_preposition(P, Ro), memberchk(ro(Ro, E)-_, Apres).
+remplace(r(P, E), Apres) :-
+    role_de_preposition(P, Ro), \+ role_qui_efface_la_preposition(Ro),
+    memberchk(ro(Ro, E)-_, Apres).
+role_qui_efface_la_preposition(lieu).
+role_qui_efface_la_preposition(instrument).
 role_de_preposition(P, lieu) :- interpretation:lieu_case(P).
 role_de_preposition(P, instrument) :- interpretation:instrument_case(P).
 role_de_preposition(P, agent) :- interpretation:agent_case(P).
