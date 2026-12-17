@@ -37,10 +37,10 @@ identifiants (`ca_01` à `ca_08`, `ch_01` à `ch_03`, `ci_01`, `ci_02`, `cf_01` 
 
 ## Couche C (§ 3.2)
 
-La section finale fixe la composition de `k_synthetique_a` (30 individus, 12 alias, 8 distinctions, 19 relations de clôture dont 2 non
-conformes, 4 groupes d'homonymes, 2 clés lemmes à choisir par A6) et en déduit les attendus : `ksa_c_attendu/4` (comptes par mode :
-`compiler_designe` 60, `compiler_alias` 8, `compiler_distincts` 6, non attestées 6, exhaustifs 17 en `complet` et 14 en `attestees_seules`,
-non conformes 2, `cle_ambigue_k` 6, **conflits F-2 compilés 0 : zéro structurel (G-1, G-7)**, 3 conflits déclarés), les fondements des
+La section finale fixe la composition de `k_synthetique_a` (30 individus, 12 alias, 8 distinctions, 17 déclarations de clôture, toutes conformes à INV-X2 depuis
+l'adjudication du 17/12 ; les 2 non conformes sont dans la configuration négative `synthetique_a_inv_x2`, § « Adjudication du 17/12 » ci-dessous ; 4 groupes d'homonymes, 2 clés lemmes à choisir par A6) et en déduit les attendus : `ksa_c_attendu/4` (comptes par mode :
+`compiler_designe` 60, `compiler_alias` 8, `compiler_distincts` 6, non attestées 6, exhaustifs 19 en `complet` et 16 en `attestees_seules` (un fait par source, adjudication du 17/12),
+non conformes 0, `cle_ambigue_k` 6, **conflits F-2 compilés 0 : zéro structurel (G-1, G-7)**, 3 conflits déclarés), les fondements des
 clôtures (`ksa_c_fondement_attendu/4`, AFF-4), `usage(tests)` et non-exploitabilité (AFF-5), la vue attendue (`ksa_c_vue/3`) pour le contrôle croisé I/C.
 
 ## À relire (attendu écrit, avec une lecture ou une hypothèse) : `ksa_a_relire/2`
@@ -54,8 +54,32 @@ MN2 : lu comme les variantes qui gardent INC-6 ; sans INC-6, `etablie`) ; `f10_0
    aucun attendu écrit pour cette requête ; la requête par nom seul est écrite (aucune règle ne lit un fait non certain, § 2.0).
 2. `cf26_01` (et `cf26_04`, `cf26_05`, `f9_02`) : hypothèses exactes de la preuve rendue : non fixées ; attendu limité au statut, à la non-vacuité, aux
    postulats (`cf26_05` : `[p_aaa]` d'après le rangement du § 6.1 bis) et au compte d'incompletudes.
-3. Couche C : le champ du manifeste qui « compte les deux sources » (AFF-4) n'est pas nommé ; la définition exacte du compteur
-   `compiler_exhaustifs_designation` (faits compilés, tous fondements : 17 / 14, lecture retenue) ; en cas d'écart, escalade et non ajustement.
+3. ~~Couche C : le champ du manifeste qui « compte les deux sources » ; la définition du compteur `compiler_exhaustifs_designation`~~ : **résolu le 17/12** (lot A6 bis, après le
+   correctif G-8) : se déduit du contrat, voir ci-dessous (19 / 16). Ancienne lecture (17 / 14, par couple langue-clé) conservée en trace : `ksa_c_attendu_ancien/4`.
+
+## Adjudication du 17/12 (lot A6 bis) : la couche C se scinde en deux
+
+**Décision de l'orchestrateur**, fondée sur le contrat et non sur la sortie du moteur. `SPECIFICATION_K.md` : une liste déclarée différente de l'inventaire compilé viole
+INV-X2 (« le fait n'est pas compilé et la violation est rapportée ») ; cette violation est **primaire** (`valider.pl` ; test existant `x2_une_liste_declaree_differente`) ;
+« un K qui a une violation primaire n'est pas chargeable » (§ 6.3, précision du 29/11). L'attendu de A1 (construction code 0, K chargeable, 2 clôtures non conformes
+comptées) contredisait donc le contrat. Correction :
+
+1. **Configuration principale** `synthetique_a` (et `synthetique_a_attestees`), sans les deux `rd` non conformes (fr GAUDRIC [i23], en SOLENN [i18, i19]) ni leurs jugements
+   (retirés de `jugements_synthetique_a.pl`) : 17 déclarations (11 `rd` + 8 `rp` ; 6 attestées, 6 postulées, 2 par les deux, 3 proposées), **0** non conforme ; construction code 0 ; le K se charge.
+2. **Configuration négative** `synthetique_a_inv_x2` (mode `complet`, jugements : `jugements_synthetique_a_inv_x2.pl`) : la précédente configuration complète, avec les deux `rd` non conformes.
+   Attendus (`ksa_c_attendu_inv_x2/3`) : construction code 1 ; exactement deux violations INV-X2 primaires, sur ces deux relations (`declares` / `compiles` : [i23] / [i23, i24] ; [i18, i19] / [i18]) ;
+   `compiler_exhaustivites_designation_non_conformes` = 2 ; aucun `exhaustif_designe_k` pour fr GAUDRIC ni en SOLENN ; le chargeur du noyau refuse le K
+   (`error(k_lecture('INV-C3', violations, k_non_chargeable(primaires(2), derivees(0))), _)`).
+3. **Compteurs** de la configuration principale réécrits : `compiler_exhaustivites_designation_non_conformes` 2 -> 0 ; « dix-neuf déclarations de clôture » -> 17 déclarations.
+4. **`compiler_exhaustifs_designation`** (A1 : non déductible ; maintenant que G-8 est corrigé, déduit) : **19** en `complet`, **16** en `attestees_seules`. Règles : `SPEC_CAMPAGNE_A.md` § 1.2
+   (lignes `rd` et `rp` : chaque déclaration conforme compile un `exhaustif_designe_k(L, Cle, Source)` par source) et AFF-4 (« le manifeste compte les deux sources » d'une clôture par relation **et** postulat) :
+   11 `rd` + 8 `rp` = 19 ; en `attestees_seules`, les 3 `rd` proposées sont des hypothèses, invisibles hors `complet` : 16. Le compteur du manifeste est ce champ. L'ancienne lecture (17 / 14, par couple langue-clé)
+   est exclue par AFF-4. (Le constructeur produit 19 et 16 : l'attendu est écrit d'après le tableau de la spécification ; la concordance n'est pas un ajustement.)
+5. **Vue croisée I/C** (`ksa_c_vue/3`) : inchangée pour `complet` et `attestees_seules` (elle ne comptait que les clôtures conformes) ; ajout de la vue `inv_x2` = celle de `complet`.
+6. **Traces** : les anciens attendus restent dans `ksa_c_attendu_ancien/4` ; les deux clôtures non conformes dans `ksa_c_cloture_inv_x2/5`. Le jeu garde l'étiquette KSA-1 (décision de l'orchestrateur ;
+   la règle de versionnage du § 3.3 de la spécification de campagne y verrait une KSA-2 : à confirmer).
+
+Règles citées : `spec_k_6_3`, `inv_x2`, `adjudication_17_12`, `aff4_deux_sources` (`ksa_regle/3`). Tests : `tests/plunit/test_campagne_a_couche_c.pl` (tests `neg_*` pour la configuration négative).
 
 ## Points d'attention
 

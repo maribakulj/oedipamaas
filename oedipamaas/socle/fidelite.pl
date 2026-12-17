@@ -17,6 +17,8 @@
                                      de la ressource (registre des défauts : defauts_ressource.pl de la base)
       C15 à C19  corriger_lot2/2     (sur l'ensemble, après C14) les pertes démontrées que C1 à C14 laissent passer : négation de modificateur,
                                      génitif lu comme identité, absolue lue comme apposition, repère temporel perdu, adversaire mal rattaché
+      C20, C21   corriger_lot3/2     (sur l'ensemble, après le lot 2) la relation généralisée en rôle : une préposition de lieu_case/1 ou d'instrument_case/1 effacée par
+                                     role(_, lieu|instrument, _) (relation_generalisee(Prep, Role) ; C21 derrière l'interrupteur interrupteur_detecteur(c21, _))
     et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
     de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
     se trouvent leurs données ; leurs énoncés sont donnés ci-dessous avec les autres.
@@ -163,7 +165,10 @@
                       canon_requete/2, signature_requete/2, divergence/2,
                       corriger_lot2/2, raisons_lot2/4, negation_de_modificateur/4, genitif_lu_comme_identite/4,
                       absolue_lue_comme_apposition/4, repere_temporel_perdu/4, adversaire_mal_rattache/4,
-                      position_de_variable/3, atomes_sans_position/2 ]).
+                      position_de_variable/3, atomes_sans_position/2,
+                      corriger_lot3/2, raisons_lot3/4, relation_generalisee_lieu/4, relation_generalisee_instrument/4,
+                      relation_generalisee_lieu_sur/3, relation_generalisee_instrument_sur/3,
+                      detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -177,6 +182,7 @@
 :- use_module(compilation, []).
 :- use_module(libelles_iconclass, []).
 :- use_module(arbre, []).
+:- use_module(interpretation, []).          % lieu_case/1, instrument_case/1 (lot 3 : C20, C21)
 
 % --- les mots -------------------------------------------------------------------------------------------------------------
 
@@ -999,11 +1005,12 @@ detecter_lot2(Nom, Pred, N, L, F, Rs) :-
 % non_prise_en_charge -> partielle). Une ligne sans suffisante (non_prise_en_charge sans requête, invalide) est rendue telle quelle.
 corriger_lot2(Cs0, Cs) :-
     must_be(list, Cs0),
-    maplist(lot2_ligne, Cs0, Cs).
+    maplist(ligne_a_raisons(raisons_lot2), Cs0, Cs).
 
-lot2_ligne(compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
+% ligne_a_raisons(+Raisons, +Compilation0, -Compilation) : la règle commune aux lots 2 et 3 (call(Raisons, N, L, F, Rn) : les raisons de la suffisante F de la ligne)
+ligne_a_raisons(Raisons, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
     memberchk(St, [compilee, partielle, non_prise_en_charge]), S = requete(_, F), !,
-    raisons_lot2(N, L, F, Rn),
+    call(Raisons, N, L, F, Rn),
     findall(R, ( member(R, Rn), \+ memberchk(R, Rs) ), Rn1),
     (   Rn1 == [] -> C = compilation(N, L, T, S, Ne, St, Rs, Fa)
     ;   append(Rs, Rn1, Rs0),
@@ -1011,7 +1018,7 @@ lot2_ligne(compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
         ;   sans_recuperation(Rs0, Rs1), C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa)
         )
     ).
-lot2_ligne(C, C).
+ligne_a_raisons(_, C, C).
 
 % atomes_sans_position(+Compilations, -Comptes) : P-9 et la trace comptée. Les atomes meme et relation(_, against|contre, _) d'une ligne à suffisante (compilee, partielle,
 % non_prise_en_charge) dont une variable n'a pas de position (variable d'aspect a1_, a2_, a3_… : le libellé d'un aspect n'est lu par aucun détecteur) ne sont pas couverts
@@ -1023,3 +1030,131 @@ atomes_sans_position(Cs, Comptes) :-
     msort(Ks0, Ks), clumped(Ks, Cl), findall(K-P-N, member((K-P)-N, Cl), Comptes).
 atome_a_couvrir(meme(v(X), v(Y)), meme, [X, Y]).
 atome_a_couvrir(relation(v(X), R, v(Y)), contre, [X, Y]) :- atomic(R), downcase_atom(R, W), memberchk(W, [against, contre]).
+
+% --- Lot 3 : C20 et C21, la relation généralisée en rôle (SPEC_LOT3_DETECTEURS.md ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 11) --------------------------------
+%
+% Le lecteur range quatorze prépositions sous le rôle lieu (interpretation.pl, lieu_case/1) et deux sous le rôle instrument (instrument_case/1) sans garder la préposition :
+% « derrière Sichem » satisfait la Q_s de « devant Sichem », la réécriture n'est pas une traduction admise. Un détecteur ajoute une raison relation_generalisee(Prep, Role) ;
+% une ligne qui la porte n'est pas compilee. Ils lisent Q_s et la lecture corrigée de la ligne (lecture_de_la_ligne/3), comme ceux du lot 2 ; ils n'emploient pas K ; ils ne
+% changent ni Q_s ni Q_n. Même règle d'application que corriger_lot2/2 (ligne_a_raisons/3 : P-7, une partielle ou une non_prise_en_charge à requête reçoit aussi la raison).
+%
+%   C20 relation_generalisee(Prep, lieu)        pour chaque atome role(E, lieu, X) de Q_s dont la préposition source Prep n'est pas gardée comme relation(_, Prep, X)
+%   C21 relation_generalisee(Prep, instrument)  la même définition pour role(E, instrument, X) et instrument_case/1
+%
+% La préposition source est le jeton « case » dont le lemme est dans lieu_case/1 (instrument_case/1), trouvé comme role_syntaxique/6 le trouve (interpretation.pl) : sur le mot de X
+% (direct) ; sinon sur un ancêtre de X avant l'événement ; sinon sur un coordonné ; sinon, pour un pronom relatif (« sur laquelle »), sur le pronom, enfant de la relative dont X est la tête.
+% Elle est « gardée » seulement par un relation(_, R, X) qui vise X lui-même, R étant sa forme ou son lemme (casse non comptée) : « in Ephesus » gardé ne garde pas « in the synagogue ».
+% Si aucune préposition source n'est trouvée (variable d'aspect, a1_e_…, dont le libellé n'est pas lu ; construction non prévue), aucune raison n'est émise pour l'atome ; il est compté
+% à part (atomes_sans_preposition/2), jamais en silence.
+%
+% L'INTERRUPTEUR DE C21 est un fait, interrupteur_detecteur(c21, actif | inactif) : activé par défaut, une revue sémantique décide s'il le reste (la spécification subordonne l'activation de C21 à
+% la confirmation que « avec », « with » réduits à instrument ne vérifient pas Q_s ⊑ Φ : lecture comitative). Inactif, C21 n'est ni évalué ni compté (detecteurs_lot3/1 le dit) ; compiler_tout.pl
+% inscrit son état dans ses comptes. C22 (génitifs des noms d'action, F-32) s'ajoutera à detecteur_lot3/3 sans toucher à C20 ni C21.
+
+:- dynamic interrupteur_detecteur/2.
+interrupteur_detecteur(c21, actif).
+
+% detecteur_lot3(?Nom, ?Predicat, ?Role) : les détecteurs du lot 3 dans l'ordre de leurs raisons (Role : le rôle réduit dont le détecteur nomme la perte)
+detecteur_lot3(c20, relation_generalisee_lieu, lieu).
+detecteur_lot3(c21, relation_generalisee_instrument, instrument).
+
+% detecteurs_lot3(-Etats) : [c20-actif, c21-actif|inactif]. Un détecteur sans interrupteur est actif.
+detecteurs_lot3(Etats) :- findall(Nom-Etat, ( detecteur_lot3(Nom, _, _), etat_du_detecteur(Nom, Etat) ), Etats).
+etat_du_detecteur(Nom, Etat) :- ( interrupteur_detecteur(Nom, E) -> must_be(oneof([actif, inactif]), E), Etat = E ; Etat = actif ).
+
+% la classe de prépositions d'un rôle (les faits du lecteur, non recopiés)
+preposition_du_role(lieu, P) :- interpretation:lieu_case(P).
+preposition_du_role(instrument, P) :- interpretation:instrument_case(P).
+
+relation_generalisee_lieu(N, L, F, Rs) :- relation_generalisee(lieu, N, L, F, Rs).
+relation_generalisee_instrument(N, L, F, Rs) :- relation_generalisee(instrument, N, L, F, Rs).
+relation_generalisee_lieu_sur(Ts, As, Rs) :- relation_generalisee_sur(lieu, Ts, As, Rs).
+relation_generalisee_instrument_sur(Ts, As, Rs) :- relation_generalisee_sur(instrument, Ts, As, Rs).
+
+relation_generalisee(Role, N, L, F, Rs) :-
+    atomes_de_la_formule(F, As),
+    (   atomes_de_role(As, Role, []) -> Rs = []
+    ;   lecture_de_la_ligne(N, L, Ts), relation_generalisee_sur(Role, Ts, As, Rs)
+    ).
+
+% les couples E-X des atomes role(E, Role, X) de Q_s (variables)
+atomes_de_role(As, Role, Ps) :- findall(E-X, member(role(v(E), Role, v(X)), As), Ps0), sort(Ps0, Ps).
+
+relation_generalisee_sur(Role, Ts, As, Rs) :-
+    atomes_de_role(As, Role, Ps),
+    findall(relation_generalisee(Prep, Role),
+            ( member(E-X, Ps), preposition_source(Ts, Role, E, X, Prep, Forme), \+ preposition_gardee(As, Prep, Forme, X) ), Rs0),
+    sort(Rs0, Rs).
+
+% la préposition (lemme, forme) est la relation d'un atome qui vise X lui-même
+preposition_gardee(As, Prep, Forme, X) :-
+    member(relation(_, R, v(X)), As), atomic(R), lot2_minuscule(R, Rm),
+    ( lot2_minuscule(Prep, Rm) ; lot2_minuscule(Forme, Rm) ), !.
+
+% preposition_source(+Ts, +Role, +E, +X, -Prep, -Forme) : la préposition qui a fait lire X comme complément de rôle Role de l'événement E (échoue si elle n'est pas trouvée : l'atome est alors
+% « introuvable »). Même chemin que role_syntaxique/6 : le mot de X, un ancêtre de X avant l'événement, un coordonné de X, le pronom d'une relative dont X est la tête.
+preposition_source(Ts, Role, E, X, Prep, Forme) :-
+    position_de_variable(X, P, Ix),
+    (   position_de_variable(E, P, Ie) -> true ; Ie = 0 ),                    % l'événement sans position (aspect) : aucune borne pour les ancêtres, pas de relative
+    once(( case_de(Ts, Role, P, Ix, Prep, Forme)
+         ; ancetre_de(Ts, P, Ix, Ie, Ia), Ia \== Ix, case_de(Ts, Role, P, Ia, Prep, Forme)
+         ; coordonne_de(Ts, P, Ix, Ic), case_de(Ts, Role, P, Ic, Prep, Forme)
+         ; pronom_relatif_de(Ts, Role, P, Ix, Ie, Prep, Forme) )).
+
+% le jeton « case » du mot I dont le lemme est une préposition du rôle
+case_de(Ts, Role, P, I, Prep, Forme) :-
+    member(t(P, _, Forme, Prep, _, I, D), Ts), base_de_dependance(D, case), preposition_du_role(Role, Prep), !.
+
+base_de_dependance(D, B) :- ( sub_atom(D, Av, _, _, ':') -> sub_atom(D, 0, Av, _, B) ; B = D ).
+
+% I et ses ancêtres successifs (têtes), jusqu'à l'événement exclu ; dans l'ordre, du plus proche au plus lointain
+ancetre_de(Ts, P, I, Ie, A) :- chaine_des_tetes(Ts, P, I, Ie, [I], Chaine), member(A, Chaine).
+chaine_des_tetes(Ts, P, I, Ie, Vus, Chaine) :-
+    (   member(t(P, I, _, _, _, H, _), Ts), H > 0, H \== Ie, \+ memberchk(H, Vus)
+    ->  chaine_des_tetes(Ts, P, H, Ie, [H|Vus], Chaine)
+    ;   reverse(Vus, Chaine)
+    ).
+
+% le coordonné de I : sa tête quand I est un conj, ou un mot dont I est la tête par conj
+coordonne_de(Ts, P, I, Ic) :-
+    (   member(t(P, I, _, _, _, H, D), Ts), base_de_dependance(D, conj), H > 0, Ic = H
+    ;   member(t(P, Ic, _, _, _, I, D), Ts), base_de_dependance(D, conj)
+    ).
+
+% X est la tête d'une relative (l'événement E est son acl, rattaché à X ou à un ancêtre de X) : la préposition est le « case » du pronom relatif, enfant obl de E
+pronom_relatif_de(Ts, Role, P, Ix, Ie, Prep, Forme) :-
+    Ie > 0,
+    member(t(P, Ie, _, _, _, He, De), Ts), base_de_dependance(De, acl),
+    (   He == Ix ; chaine_des_tetes(Ts, P, Ix, Ie, [Ix], Chaine), memberchk(He, Chaine) ), !,
+    member(t(P, Ir, _, _, 'PRON', Ie, Dr), Ts), base_de_dependance(Dr, obl),
+    case_de(Ts, Role, P, Ir, Prep, Forme).
+
+% raisons_lot3(+N, +L, +F, -Raisons) : les raisons des détecteurs actifs du lot 3 pour la suffisante F de la ligne (N, L), dans l'ordre des détecteurs. Un détecteur qui échoue ou lève une exception
+% ne se tait pas : detecteur_en_echec(Nom), detecteur_en_erreur(Nom, Exception). Un détecteur inactif (interrupteur_detecteur/2) n'est pas appelé.
+raisons_lot3(N, L, F, Rs) :-                                                   % (detecter_lot2/6 : l'enveloppe commune, malgré son nom)
+    findall(R, ( detecteur_lot3(Nom, Pred, _), etat_du_detecteur(Nom, actif),
+                 detecter_lot2(Nom, Pred, N, L, F, Rs1), member(R, Rs1) ), Rs).
+
+% corriger_lot3(+Compilations0, -Compilations) : C20 et C21 sur la liste de compilation/8, APRÈS corriger_lot2/2, ligne par ligne, même règle (ligne_a_raisons/3) : Q_s, Q_n, type et famille ne changent pas,
+% une compilee qui reçoit une raison devient partielle, une partielle ou une non_prise_en_charge à requête reçoit la raison sans changer de statut.
+corriger_lot3(Cs0, Cs) :-
+    must_be(list, Cs0),
+    detecteurs_lot3(_),                                                        % l'état de chaque interrupteur est contrôlé avant toute ligne
+    maplist(ligne_a_raisons(raisons_lot3), Cs0, Cs).
+
+% atomes_sans_preposition(+Compilations, -Comptes) : la trace comptée des atomes role(_, Role, _) dont la préposition source n'est pas trouvée (aucune raison n'est émise pour eux), pour les détecteurs actifs,
+% sur les lignes à suffisante (compilee, partielle, non_prise_en_charge) : Comptes = [Statut-Role-Cause-N, ...], Cause = introuvable, ou sans_lecture (la ligne n'a pas de lecture : le détecteur
+% lève alors detecteur_en_erreur(_, _) et la ligne est partielle).
+atomes_sans_preposition(Cs, Comptes) :-
+    findall(St-Role-Cause, ( member(compilation(N, L, _, requete(_, F), _, St, _, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]),
+                             detecteur_lot3(Nom, _, Role), etat_du_detecteur(Nom, actif),
+                             atomes_de_la_formule(F, As), atomes_de_role(As, Role, Ps), Ps \== [],
+                             atome_sans_preposition(N, L, Role, Ps, Cause) ), Ks0),
+    msort(Ks0, Ks), clumped(Ks, Cl), findall(St-Role-Cause-N, member((St-Role-Cause)-N, Cl), Comptes).
+
+% un élément par atome sans préposition source ; la lecture est tirée une fois par (ligne, rôle)
+atome_sans_preposition(N, L, Role, Ps, Cause) :-
+    (   catch(lecture_de_la_ligne(N, L, Ts), error(existence_error(lecture, _), _), fail)
+    ->  member(E-X, Ps), \+ preposition_source(Ts, Role, E, X, _, _), Cause = introuvable
+    ;   member(_-_, Ps), Cause = sans_lecture
+    ).

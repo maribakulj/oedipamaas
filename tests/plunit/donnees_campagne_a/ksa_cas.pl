@@ -761,7 +761,7 @@ ksa_regle(g5_constate,  'SPEC_CAMPAGNE_A.md', '§ 1.4, G-5 (constate) ; question
 %   qu'aucun des 28 autres noms n'est un lemme de l'extrait (sinon il change le NOM, jamais l'attendu).
 ksa_c_langue(fr).
 ksa_c_langue(en).
-:- discontiguous ksa_c_individu/3, ksa_c_alias/4, ksa_c_distincts/4, ksa_c_cloture/5, ksa_c_attendu/4.
+:- discontiguous ksa_c_individu/3, ksa_c_alias/4, ksa_c_distincts/4, ksa_c_cloture/5, ksa_c_cloture_inv_x2/5, ksa_c_attendu/4.
 :- multifile ksa_c_lemme_choisi/3.
 :- dynamic ksa_c_lemme_choisi/3.
 
@@ -827,8 +827,14 @@ ksa_c_distincts(i25, i26, attestee, bible).
 ksa_c_distincts(i01, i02, proposee, bible).
 ksa_c_distincts(i27, i28, proposee, bible).
 
-% ksa_c_cloture(Langue, Cle, Individus, Declaration, Conformite) : les clôtures déclarées (19 relations ; 17 (L, Cle) distincts compilables)
-%   Declaration : relation | postulat(P) | relation_et_postulat(P) | relation_proposee ; Conformite : conforme | non_conforme (INV-X2)
+% ADJUDICATION DE L'ORCHESTRATEUR DU 17/12 (lot A6 bis) : la couche C se scinde en deux configurations.
+%   (a) la configuration principale `synthetique_a` (et `synthetique_a_attestees`) : 17 clôtures déclarées, toutes conformes à INV-X2 ; elle se construit avec le code 0 et se charge ;
+%   (b) la configuration négative `synthetique_a_inv_x2` (mode complet) : les 17 mêmes et les 2 non conformes ci-dessous (ksa_c_cloture_inv_x2/5) ; attendus : ksa_c_attendu_inv_x2/3.
+%   Motif : SPECIFICATION_K.md (INV-X2) : une liste déclarée différente de l'inventaire compilé n'est pas compilée et la violation est rapportée ; cette violation est PRIMAIRE
+%   (valider.pl ; test x2_une_liste_declaree_differente) ; « un K qui a une violation primaire n'est pas chargeable » (§ 6.3, précision du 29/11). L'attendu antérieur de ce fichier
+%   (construction code 0, K chargeable, 2 clôtures non conformes comptées) contredisait ce contrat ; il est conservé en trace (ksa_c_attendu_ancien/4), jamais ajusté sur une sortie.
+% ksa_c_cloture(Langue, Cle, Individus, Declaration, Conformite) : les clôtures déclarées de la configuration principale (17, toutes conformes)
+%   Declaration : relation | postulat(P) | relation_et_postulat(P) | relation_proposee ; Conformite : conforme (les non conformes à INV-X2 : ksa_c_cloture_inv_x2/5)
 % 6 attestées
 ksa_c_cloture(fr, 'ALDOVRAND', [i01],        relation, conforme).
 ksa_c_cloture(en, 'BERENGUER', [i02],        relation, conforme).
@@ -850,15 +856,18 @@ ksa_c_cloture(en, 'MAELYS',     [i13],       relation_et_postulat(p_c_maelys), c
 ksa_c_cloture(fr, 'NOLWENN',    [i14],       relation_proposee, conforme).
 ksa_c_cloture(en, 'OZANNE',     [i15],       relation_proposee, conforme).
 ksa_c_cloture(fr, 'PERRINE',    [i16],       relation_proposee, conforme).
-% 2 non conformes à INV-X2 (liste différente de Dom(L, Cle) compilé) : non compilées, comptées
-ksa_c_cloture(fr, 'GAUDRIC',    [i23],       relation, non_conforme).    % Dom(fr, GAUDRIC) = {i23, i24}
-ksa_c_cloture(en, 'SOLENN',     [i18, i19],  relation, non_conforme).    % Dom(en, SOLENN) = {i18}
+% 2 non conformes à INV-X2 (liste différente de Dom(L, Cle) compilé) : CONFIGURATION NÉGATIVE `synthetique_a_inv_x2` seulement (adjudication du 17/12) ; relations r_clo_fr_gaudric, r_clo_en_solenn
+ksa_c_cloture_inv_x2(fr, 'GAUDRIC',    [i23],       relation, non_conforme).    % Dom(fr, GAUDRIC) = {i23, i24}
+ksa_c_cloture_inv_x2(en, 'SOLENN',     [i18, i19],  relation, non_conforme).    % Dom(en, SOLENN) = {i18}
 
 ksa_c_cle(Id, Cle) :- ksa_c_individu(Id, _, Cles), member(C, Cles), ( C = lemme(N) -> ksa_c_lemme_choisi(N, _, Cle) ; Cle = C ).
 
 % --- La vue attendue de la couche C : le sous-ensemble constructible (relations attestées seulement : G-1) -----------------------
 % ksa_c_vue(Mode, Fait, Classe) ; Classe : attestee | postulat(P) | hypothese(connaissance_non_attestee)
 ksa_c_vue(Mode, Fait, Classe) :- member(Mode, [complet, attestees_seules]), ksa_c_vue_(Mode, Fait, Classe).
+% adjudication du 17/12 : la vue de la configuration négative (mode complet) égale celle de `complet` : les deux clôtures non conformes (ksa_c_cloture_inv_x2/5) n'y sont jamais compilées (INV-X2),
+% elles ne figuraient pas non plus dans la vue d'avant l'adjudication (conforme seulement) ; le contrôle croisé I/C de la configuration principale n'est donc pas modifié.
+ksa_c_vue(inv_x2, Fait, Classe) :- ksa_c_vue_(complet, Fait, Classe).
 ksa_c_vue_(_, designe(L, Cle, Id), attestee) :- ksa_c_langue(L), ksa_c_cle(Id, Cle).
 ksa_c_vue_(_, alias(U, V), attestee) :- ksa_c_alias(U, V, attestee, _).
 ksa_c_vue_(_, distincts(U, V), attestee) :- ksa_c_distincts(U, V, attestee, _).
@@ -877,21 +886,40 @@ ksa_c_attendu(compiler_distincts, complet, 6, [c_1_2_distinction]).
 ksa_c_attendu(compiler_distincts, attestees_seules, 6, [c_1_2_distinction]).
 ksa_c_attendu(compiler_relations_d_individus_non_attestees, complet, 6, [g1]).   % 2 alias proposés + 2 contestés + 2 distinctions proposées
 ksa_c_attendu(compiler_relations_d_individus_non_attestees, attestees_seules, 6, [g1]).
-ksa_c_attendu(compiler_exhaustifs_designation, complet, 17, [c_1_2_exhaustif, aff4]).        % 6 + 6 + 2 + 3 (le non conforme n'est pas compilé)
-ksa_c_attendu(compiler_exhaustifs_designation, attestees_seules, 14, [c_1_2_exhaustif, aff4]). % 6 + 6 + 2 : les 3 proposées sont invisibles
-ksa_c_attendu(compiler_exhaustivites_designation_non_conformes, complet, 2, [inv_x2]).
-ksa_c_attendu(compiler_exhaustivites_designation_non_conformes, attestees_seules, 2, [inv_x2]).
+% compiler_exhaustifs_designation : DÉDUIT après G-8 (lot A6 bis), non plus « non déductible ». Règle : SPEC_CAMPAGNE_A.md § 1.2 (lignes `rd` et `rp` du tableau) : chaque déclaration conforme compile
+%   un fait exhaustif_designe_k(L, Cle, Source) PAR SOURCE (relation(Rel) pour un rd, postulat(P, Rel) pour un rp) ; et AFF-4 : « le manifeste compte les deux sources » d'une clôture par relation ET postulat.
+%   Le compteur compte donc les faits compilés, un par source, et non les couples (L, Cle). Complet : 11 rd conformes (6 attestées + 2 par les deux + 3 proposées) + 8 rp (6 postulées + 2 par les deux) = 19.
+%   Attestees_seules : les 3 rd proposées sont des hypothèses, invisibles hors `complet` (§ 1.2, dernière colonne) : 19 - 3 = 16.
+ksa_c_attendu(compiler_exhaustifs_designation, complet, 19, [c_1_2_exhaustif, aff4_deux_sources]).
+ksa_c_attendu(compiler_exhaustifs_designation, attestees_seules, 16, [c_1_2_exhaustif, aff4_deux_sources, c_1_2_exhaustif_proposee_invisible]).
+ksa_c_attendu(compiler_exhaustivites_designation_non_conformes, complet, 0, [inv_x2, adjudication_17_12]).      % adjudication du 17/12 : 0 dans la configuration principale
+ksa_c_attendu(compiler_exhaustivites_designation_non_conformes, attestees_seules, 0, [inv_x2, adjudication_17_12]).
 ksa_c_attendu(cle_ambigue_k, complet, 6, [c_1_2_cle_ambigue]).                    % 4 clés d'homonymes + 2 clés lemmes (rapport seulement)
 ksa_c_attendu(cle_ambigue_k, attestees_seules, 6, [c_1_2_cle_ambigue]).
 ksa_c_attendu(conflits_f2_compiles, complet, 0, [g1, g7]).                        % ZÉRO STRUCTUREL (G-1 / G-7), pas une mesure : écrit comme tel
 ksa_c_attendu(conflits_f2_compiles, attestees_seules, 0, [g1, g7]).
 ksa_c_attendu(conflits_f2_declares, par_construction, 3, [spec_3_2]).             % 2 directs + 1 sur chemin, déclarés dans ce fichier
 
+% TRACE (KSA-1, version antérieure à l'adjudication du 17/12, conservée) : ksa_c_attendu_ancien(Compteur, Mode, Valeur, Motif)
+ksa_c_attendu_ancien(construction_code, complet, 0, 'K chargeable avec 2 clotures non conformes comptees : contredit SPECIFICATION_K (INV-X2 primaire ; K a violation primaire non chargeable)').
+ksa_c_attendu_ancien(compiler_exhaustivites_designation_non_conformes, complet, 2, 'configuration principale : devient 0 ; le 2 passe a la configuration negative synthetique_a_inv_x2').
+ksa_c_attendu_ancien(compiler_exhaustivites_designation_non_conformes, attestees_seules, 2, 'idem').
+ksa_c_attendu_ancien(compiler_exhaustifs_designation, complet, 17, 'lecture « couples (L, Cle) » de A1 ; non deductible par A1 ; remplace par 19 (un fait par source, AFF-4)').
+ksa_c_attendu_ancien(compiler_exhaustifs_designation, attestees_seules, 14, 'idem ; remplace par 16').
+
+% LA CONFIGURATION NÉGATIVE `synthetique_a_inv_x2` (adjudication du 17/12) : ksa_c_attendu_inv_x2(Objet, Valeur, Regles)
+%   Elle se construit avec le code 1 ; son K n'est pas chargeable ; les deux clôtures non conformes y sont rapportées comme violations PRIMAIRES et n'y sont pas compilées.
+ksa_c_attendu_inv_x2(construction_code, 1, [spec_k_6_3, inv_x2, adjudication_17_12]).
+ksa_c_attendu_inv_x2(violations_primaires_inv_x2, [fr-'GAUDRIC'-[i23]-[i23, i24], en-'SOLENN'-[i18, i19]-[i18]], [inv_x2, spec_k_6_3]).    % Langue-Cle-Declares-Compiles ; exactement ces deux, aucune autre primaire
+ksa_c_attendu_inv_x2(compiler_exhaustivites_designation_non_conformes, 2, [inv_x2]).
+ksa_c_attendu_inv_x2(sans_exhaustif_designe_k, [fr-'GAUDRIC', en-'SOLENN'], [inv_x2]).                          % aucun fait pour ces deux clés ; en GAUDRIC (conforme) reste compilé
+ksa_c_attendu_inv_x2(chargeur, k_non_chargeable(primaires(2)), [spec_k_6_3, adjudication_17_12]).               % error(k_lecture('INV-C3', violations, k_non_chargeable(primaires(2), derivees(0))), _)
+
 % les fondements des clôtures (AFF-4) : ksa_c_fondement_attendu(Langue, Cle, FondementComplet, FondementAttesteesSeules)
 %   attestee : attestee(prov_k(…, Jugements)) ; postulat(P) : postulat(P, prov_k([rel(Rel)], [])) ; hypothese : hypothese(connaissance_non_attestee, …,
 %   conditions(L, Perimetre)) ; invisible : aucun fait ; non_compilee : INV-X2
 ksa_c_fondement_attendu(L, Cle, F, Fa) :- ksa_c_cloture(L, Cle, _, D, C), ksa_c_fondement_(C, D, F, Fa).
-ksa_c_fondement_(non_conforme, _, non_compilee, non_compilee).
+ksa_c_fondement_inv_x2(L, Cle, non_compilee) :- ksa_c_cloture_inv_x2(L, Cle, _, _, non_conforme).    % INV-X2 : aucun fait compilé (configuration négative)
 ksa_c_fondement_(conforme, relation, attestee, attestee).
 ksa_c_fondement_(conforme, relation_et_postulat(_), attestee, attestee).      % AFF-4 : la relation attestée l'emporte
 ksa_c_fondement_(conforme, postulat(P), postulat(P), postulat(P)).            % jamais attestee/1 (MC1)
@@ -916,6 +944,10 @@ ksa_regle(g1,              'SPEC_CAMPAGNE_A.md', '§ 1.4, G-1 : le constructeur 
 ksa_regle(g7,              'SPEC_CAMPAGNE_A.md', '§ 1.4, G-7 : zero structurel de la mesure F-2 sur la couche C').
 ksa_regle(c_1_2_exhaustif, 'SPEC_CAMPAGNE_A.md', '§ 1.2 : exhaustif_designe_k si la liste egale Dom(L, Cle) compile, non vide (INV-X2) ; relation(Rel) ou postulat(P, Rel)').
 ksa_regle(aff4,            'SPEC_CAMPAGNE_A.md', '§ 2.1, AFF-4 : une cloture postulee seule a postulat/2 jamais attestee/1 ; relation et postulat : attestee/1').
+ksa_regle(aff4_deux_sources, 'SPEC_CAMPAGNE_A.md', '§ 1.2 (lignes rd et rp) et § 2.1, AFF-4 : un fait exhaustif_designe_k par source ; le manifeste compte les deux sources d une cloture par relation et postulat').
+ksa_regle(c_1_2_exhaustif_proposee_invisible, 'SPEC_CAMPAGNE_A.md', '§ 1.2 (ligne rd) : hypothese(...) si proposee ou contestee, visible en complet seulement').
+ksa_regle(spec_k_6_3,      'docs/SPECIFICATION_K.md', '§ 6.3, precision du 29/11 : un K qui a une violation primaire n est pas chargeable ; INV-X2 : liste declaree differente = violation primaire, fait non compile').
+ksa_regle(adjudication_17_12, 'SPEC_CAMPAGNE_A.md', 'adjudication de l orchestrateur du 17/12 (lot A6 bis) : la couche C se scinde en configuration principale (0 non conforme) et configuration negative synthetique_a_inv_x2').
 ksa_regle(inv_x2,          'docs/NOYAU_0_4.md', '§ 1.3, INV-X2 : la liste declaree egale l inventaire compile ; sinon le fait n est pas compile (violation rapportee)').
 ksa_regle(c_1_2_cle_ambigue,'SPEC_CAMPAGNE_A.md', '§ 1.2 : cle_ambigue_k(Cle, Individus, Causes) : plusieurs individus, ou cle aussi lemme d une ressource ; rapport seulement').
 ksa_regle(aff5,            'SPEC_CAMPAGNE_A.md', '§ 2.1, AFF-5 ; § 1.2 : source d essai personne(fixture_...) => usage(tests), aucun code exploitable (K d essai)').
@@ -923,5 +955,6 @@ ksa_regle(spec_3_2,        'SPEC_CAMPAGNE_A.md', '§ 3.2 : composition et attend
 
 % Les attendus non déductibles du contrat sans ambiguïté (aucun attendu n'est écrit, ou l'attendu est limité à ce que le contrat fixe)
 ksa_non_deductible(cf26_01, 'les hypotheses exactes de la preuve rendue pour ce_incompletude (et cf26_04, cf26_05, f9_02) ne sont pas fixees par le contrat : attendu limite au statut, a la non-vacuite des hypotheses, aux postulats et au compte d incompletudes').
-ksa_non_deductible(c_manifeste, 'le contrat dit que le manifeste « compte les deux sources » d une cloture par relation et postulat (AFF-4) sans nommer le champ : aucun attendu sur le manifeste au-dela de usage(tests)').
-ksa_non_deductible(c_compteur_exhaustifs, 'compiler_exhaustifs_designation : le compte est-il celui des faits compiles (17 complet, 14 attestees_seules) ou des relations attestees seulement ? l attendu suit la lecture « faits compiles, tous fondements » ; en cas d ecart de definition, escalade, pas d ajustement').
+% RÉSOLUS le 17/12 (lot A6 bis, après le correctif G-8 du constructeur) : c_manifeste et c_compteur_exhaustifs se déduisent du contrat (§ 1.2 lignes rd et rp, AFF-4 « le manifeste compte les deux sources ») :
+%   le champ est compiler_exhaustifs_designation, qui compte un fait par source ; attendus 19 (complet) et 16 (attestees_seules) : voir ksa_c_attendu/4. Anciennes lectures : ksa_c_attendu_ancien/4.
+%   Reste non déductible : AUCUN champ du manifeste autre que ce compteur n'est fixé par le contrat.
