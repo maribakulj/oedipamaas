@@ -58,11 +58,11 @@ croiser_un(Imax, Kn, Km, L, Gr, Qc, Qr, Fs, _{k: K, genre: G, langue: La, notati
     once(( member(Q, Qr), Q.k =:= K )),
     langue_requete(C, La, LqC), langue_requete(Q, La, LqR),
     graphe(L.faits, Gl), graphe(R.faits, Gref),
-    requetes_compilee(C, Sc, Nc, StC, FaC), requetes_reference(Q, Sr, Nr),
-    findall(Nom-V, ( member(Nom-Gx-Lq-Sx-Nx-StX-FaX, [lecteur_compilee-Gl-LqC-Sc-Nc-StC-FaC, lecteur_reference-Gl-LqR-Sr-Nr-compilee-reference,
-                                                        reference_compilee-Gref-LqC-Sc-Nc-StC-FaC,
-                                                        reference_reference-Gref-LqR-Sr-Nr-compilee-reference]),
-                     condition(Imax, Kn, La, Lq, Gx, Sx, Nx, StX, FaX, V) ), Ps),
+    requetes_compilee(C, Sc, Nc, StC, FaC, RsC), requetes_reference(Q, Sr, Nr),
+    findall(Nom-V, ( member(Nom-Gx-Lq-Sx-Nx-StX-FaX-RsX, [lecteur_compilee-Gl-LqC-Sc-Nc-StC-FaC-RsC, lecteur_reference-Gl-LqR-Sr-Nr-compilee-reference-[],
+                                                            reference_compilee-Gref-LqC-Sc-Nc-StC-FaC-RsC,
+                                                            reference_reference-Gref-LqR-Sr-Nr-compilee-reference-[]]),
+                     condition(Imax, Kn, La, Lq, Gx, Sx, Nx, StX, FaX, RsX, V) ), Ps),
     dict_pairs(Cs, c, Ps).
 
 % la langue d'une requête : son champ « langue » ; à défaut, celle du texte (la règle de codage.pl : les requêtes sont compilées par
@@ -78,17 +78,22 @@ arg_json(X, A) :- string(X), !, atom_string(A, X).
 arg_json(["cite", X], cite(A)) :- !, atom_string(A, X).
 arg_json(L, As) :- is_list(L), !, maplist(arg_json, L, As).
 
-requetes_compilee(C, Su, Ne, St, Fa) :-
-    atom_string(St, C.statut), atom_string(Fa, C.famille),
+% Rs : les raisons de la compilation, pour le plafond de renforcement (R4 bis). COMPILEES.json (compiler_vertical.pl) les écrit en une chaîne,
+% le « print » de la liste ; une liste de chaînes (« ~q » de chaque raison) est aussi lue ; renforcement:raison_renforcee/1 reconnaît la note
+% comme protocole.pl. Un champ absent ou qui n'est pas une liste est une erreur (aucun repli).
+requetes_compilee(C, Su, Ne, St, Fa, Rs) :-
+    atom_string(St, C.statut), atom_string(Fa, C.famille), raisons_compilees(C.raisons, Rs),
     texte_requete(C.suffisante, Su), texte_requete(C.necessaire, Ne).
 requetes_reference(Q, Su, Ne) :-
     texte_requete(Q.suffisante, Su), ( get_dict(necessaire, Q, N0), N0 \== null -> texte_requete(N0, Ne) ; Ne = aucune ).
+raisons_compilees(V, Rs) :- string(V), !, term_string(Rs0, V), must_be(list, Rs0), Rs = Rs0.
+raisons_compilees(V, Rs) :- must_be(list, V), Rs = V.
 texte_requete(S, aucune) :- ( S == "aucune" ; S == null ), !.
 texte_requete(S, Q) :- term_string(Q, S).
 
-condition(_, _, _, _, _, aucune, _, _, _, _{satisfaction: sans_requete, qualification: sans_requete}) :- !.
-condition(_, _, _, _, erreur, _, _, _, _, _{satisfaction: graphe_en_erreur, qualification: graphe_en_erreur}) :- !.
-condition(Imax, K, _, LQ, G, Su, Ne, St, Fa, _{satisfaction: Ss, partiel: Pj, hypotheses: Hj, qualification: Qu,
+condition(_, _, _, _, _, aucune, _, _, _, _, _{satisfaction: sans_requete, qualification: sans_requete}) :- !.
+condition(_, _, _, _, erreur, _, _, _, _, _, _{satisfaction: graphe_en_erreur, qualification: graphe_en_erreur}) :- !.
+condition(Imax, K, _, LQ, G, Su, Ne, St, Fa, Rs, _{satisfaction: Ss, partiel: Pj, hypotheses: Hj, qualification: Qu,
                                               necessaire: Sn, partiel_necessaire: Pnj, validation: Vj,
                                               etablissement: Et, natures_hypotheses: Nj}) :-
     assertions:valider(G, Ev), maplist(terme, Ev, Vj),
@@ -97,7 +102,7 @@ condition(Imax, K, _, LQ, G, Su, Ne, St, Fa, _{satisfaction: Ss, partiel: Pj, hy
     partiel_json(Ss, Els, Pj), hypotheses_json(Ss, Els, Hj),
     etablissement(Ss, Et), ( memberchk(Ss, [etablie, etablie_sous_hypotheses]) -> natures_hypotheses(Els, Nj) ; Nj = [] ),
     (   Res = resultat(Ss1, Els1, _)
-    ->  ( catch(codage:statut(K, G, LQ, Su, St, Fa, Ss1, Els1, Qu0, _), E, ( print_message(error, E), fail )) -> Qu = Qu0
+    ->  ( catch(codage:statut_plafonne(K, G, LQ, Su, St, Fa, Ss1, Els1, Rs, Qu0, _), E, ( print_message(error, E), fail )) -> Qu = Qu0
         ; Qu = erreur_de_qualification )
     ;   Qu = Ss
     ),

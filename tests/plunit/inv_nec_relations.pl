@@ -270,10 +270,14 @@ tuee(Goal, Raison) :-
 % La sortie : codes_vers_json/5, le document, R-JSON
 % ================================================================================================================================
 
-valeurs_de_annexe([etablie, etablie_sous_hypotheses, ecartee, contradictoire, non_certifiee, inconnue, aucune, mal_formee]).
+% F-27 (protocole 1.3) : l'annexe Necessaire d'un calcul interrompu est interrompue(S), S : incomplet, etablie ou etablie_sous_hypotheses (l'ancien
+% `incomplet` n'existe plus ; la traduction le refuse)
+valeurs_de_annexe([etablie, etablie_sous_hypotheses, ecartee, contradictoire, non_certifiee, inconnue, aucune, mal_formee,
+                   interrompue(incomplet), interrompue(etablie), interrompue(etablie_sous_hypotheses)]).
 
-% satisfaction.necessaire attendu d'après INTEGRATION_NOYAU.md, § 3 (5e précision) et § 8 : true (établie, sous hypothèses), false (ecartee,
-% contradictoire, non_certifiee, inconnue : un non-établissement au terme d'un calcul complet), null (aucune, incomplet, mal_formee)
+% satisfaction.necessaire attendu d'après INTEGRATION_NOYAU.md, § 3 (5e précision ; 1.3, F-27) et § 8 : true (établie, sous hypothèses, même interrompue
+% après cette conclusion), false (ecartee, contradictoire, non_certifiee, inconnue : un non-établissement au terme d'un calcul complet), null
+% (aucune, interrompue sans conclusion, mal_formee)
 necessaire_json(etablie, true).
 necessaire_json(etablie_sous_hypotheses, true).
 necessaire_json(ecartee, false).
@@ -281,7 +285,9 @@ necessaire_json(contradictoire, false).
 necessaire_json(non_certifiee, false).
 necessaire_json(inconnue, false).
 necessaire_json(aucune, null).
-necessaire_json(incomplet, null).
+necessaire_json(interrompue(incomplet), null).
+necessaire_json(interrompue(etablie), true).
+necessaire_json(interrompue(etablie_sous_hypotheses), true).
 necessaire_json(mal_formee, null).
 
 % avec_annexe(+Codes, +Valeur, -Codes') : la même liste de codes, l'annexe Necessaire de chacun remplacée
@@ -298,9 +304,12 @@ sortie_de(L, K, Usage, R, Sortie, _) :-
     verdicts_de(R, Vs),
     sortie_noyau:codes_vers_json(L, reglage(300000, 30000, [], Vs), R, KC, Sortie).
 
-% Js⁻ : le satisfaction.necessaire de chaque code est retiré
+% Js⁻ : ce que dit la condition nécessaire de chaque code est retiré : satisfaction.necessaire, et, depuis la 1.3 (F-27), satisfaction.necessaire_etat et
+% complet_diagnostic (qui ne lisent que la nécessaire : tout le reste du code, `complet` décisionnel compris, ne dépend pas d'elle)
 sans_necessaire(Js0, Js) :- maplist(retirer_un, Js0, Js).
-retirer_un(J0, J) :- get_dict(satisfaction, J0, S0), del_dict(necessaire, S0, _, S), J = J0.put(satisfaction, S).
+retirer_un(J0, J) :-
+    get_dict(satisfaction, J0, S0), del_dict(necessaire, S0, _, S1), del_dict(necessaire_etat, S1, _, S),
+    del_dict(complet_diagnostic, J0, _, J1), J = J1.put(satisfaction, S).
 retirer_necessaire_des_codes(Js0, Js) :- sans_necessaire(Js0, Js).
 
 % R-JSON : deux listes de codes C et C' qui ne diffèrent que par le second argument de annexe/2, à Complet égal :
@@ -315,7 +324,7 @@ violations_json(L, K, Usage, R1, R2, Vs) :-
     valide_le_document(Usage, sortie(J1, E1, S1, C1), W1), valide_le_document(Usage, sortie(J2, E2, S2, C2), W2),
     append([V1, V2, V3, V4, W1, W2], Vs).
 
-% le document 1.2 autour d'une sortie complète, contrôlé par le validateur (protocole:valider_sortie/2)
+% le document 1.3 autour d'une sortie complète, contrôlé par le validateur (protocole:valider_sortie/2)
 valide_le_document(Usage, Sortie, Vs) :-
     (   Sortie = sortie(_, _, _, true)
     ->  document_de(Sortie, "doc", Usage, Doc0), json_relu(Doc0, Doc), protocole:valider_sortie(Doc, Es),
@@ -330,9 +339,12 @@ json_relu(D, D1) :-
 
 document_de(sortie(Js, Ec, SS, Co), Id, Usage, Doc) :-
     (   Co == true -> Int = null ; Int = _{cause: "budget", phase: "satisfaction"} ),
-    Doc = _{ protocole: "1.2", document: Id, raisonneur: "noyau-0.4",
+    % F-27 : la complétude diagnostique du document d'après les codes écrits (les codes sans_suffisante ne sont pas écrits)
+    findall(x, ( member(J, Js), get_dict(complet_diagnostic, J, false) ), Xs), length(Xs, NI),
+    (   NI =:= 0 -> CD = true, IntD = null ; CD = false, IntD = _{cause: "budget", necessaires_interrompues: NI} ),
+    Doc = _{ protocole: "1.3", document: Id, raisonneur: "noyau-0.4", complet_diagnostic: CD, interruption_diagnostique: IntD,
              qualification: "noyau 0.4, non qualifié pour la production ; aucune famille justifiée",
-             versions: _{moteur: "1.2.0", noyau: "0.4", regles: "sha256:ab", base: "iconclass x ; wordnet 3.0", k: "k-04", analyseur: "udpipe 1.4",
+             versions: _{moteur: "1.3.0", noyau: "0.4", regles: "sha256:ab", base: "iconclass x ; wordnet 3.0", k: "k-04", analyseur: "udpipe 1.4",
                          reglages: _{refonte: false, genre_par_defaut: "inconnu", surete: [], budget: 300000, delai_ms: 30000, garde_ms: 65000,
                                      delai_doux: "noyau"},
                          k_mode: _{mode: "attestees_seules", options: [], usage: Usage}, langues: _{texte: "fr", requete: "fr"}},
@@ -508,10 +520,10 @@ etiqueter(Etiq, Vs0, Vs) :- findall(Etiq-V, member(V, Vs0), Vs).
 % R-JSON sur un résultat : l'annexe Necessaire de chaque code remplacée par une valeur, pour une liste de valeurs ; la table de satisfaction.necessaire
 relations_json(Etiq, L, K, R, Vs) :-
     (   R == [] -> Vs = []
-    ;   findall(V, ( member(Val, [etablie, ecartee]), avec_annexe(R, Val, R1), violations_json(L, K, "tests", R, R1, Vj), member(V, Vj) ), V1),
+    ;   findall(V, ( member(Val, [etablie, ecartee, interrompue(incomplet), interrompue(etablie)]), avec_annexe(R, Val, R1), violations_json(L, K, "tests", R, R1, Vj), member(V, Vj) ), V1),
         sortie_de(L, K, "tests", R, sortie(Js, _, _, _), _),
         findall(table_necessaire(N, Ne, Nec, attendu(Att)),
-                ( member(code(N0, S, _, annexe(_, Ne)), R), S \== sans_suffisante, S \== incomplet, format(string(N), "~w", [N0]),
+                ( member(code(N0, S, _, annexe(_, Ne)), R), S \== sans_suffisante, format(string(N), "~w", [N0]),
                   member(J, Js), get_dict(notation, J, N), get_dict(satisfaction, J, Sat), get_dict(necessaire, Sat, Nec),
                   necessaire_json(Ne, Att), Nec \== Att ),
                 V2),

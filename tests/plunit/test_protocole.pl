@@ -173,6 +173,20 @@ sup([K|Ks], D0, D) :- get_in(K, D0, X0), sup(Ks, X0, X), ( is_dict(D0) -> put_di
 get_in(K, D, X) :- ( is_dict(D) -> get_dict(K, D, X) ; nth0(K, D, X) ).
 set_nth(I, L0, X, L) :- length(P, I), append(P, [_|S], L0), append(P, [X|S], L).
 
+% F-27 (protocole 1.3) : un document dont les codes sortent de la traduction (sortie_noyau.pl), qui écrit désormais les champs 1.3, est un document 1.3 :
+% le champ de version, les deux champs du document (complétude diagnostique vraie : aucune nécessaire interrompue) et, pour chaque code écrit à la main
+% qui ne les a pas, complet_diagnostic et satisfaction.necessaire_etat (« absente » si necessaire est null, « calculee » sinon)
+en_1_3(D0, D) :-
+    maj([protocole], "1.3", D0, D1), maj([complet_diagnostic], true, D1, D2), maj([interruption_diagnostique], null, D2, D3),
+    get_dict(codes, D3, Cs0), maplist(code_en_1_3, Cs0, Cs), maj([codes], Cs, D3, D).
+code_en_1_3(C0, C) :-
+    (   get_dict(complet_diagnostic, C0, _) -> C1 = C0 ; put_dict(complet_diagnostic, C0, true, C1) ),
+    get_dict(satisfaction, C1, S0),
+    (   get_dict(necessaire_etat, S0, _) -> C = C1
+    ;   get_dict(necessaire, S0, Ne), ( Ne == null -> Et = "absente" ; Et = "calculee" ),
+        put_dict(necessaire_etat, S0, Et, S), put_dict(satisfaction, C1, S, C)
+    ).
+
 muter(Op, Doc) :- doc_conforme(Doc0), ( Op = maj(P, V) -> maj(P, V, Doc0, Doc) ; Op = sup(P) -> sup(P, Doc0, Doc) ).
 
 % un document interrompu : `complet` faux au niveau du document et des codes ; aucun code exploitable ; le premier
@@ -864,7 +878,7 @@ test(preuves_avant_interruption_vides_dans_un_document_complet) :-
 % --- les refus ---
 
 test(version_inconnue) :-
-    doc_conforme_1_1(D0), maj([protocole], "1.3", D0, D), refuse(D, Es), assertion(nomme(Es, [protocole])).
+    doc_conforme_1_1(D0), maj([protocole], "1.4", D0, D), refuse(D, Es), assertion(nomme(Es, [protocole])).    % F-27 : la 1.3 est connue
 
 test(raisonneur_noyau_0_3_avec_protocole_1_1) :-
     doc_conforme_1_1(D0), maj([raisonneur], "noyau-0.3", D0, D), refuse(D, Es), assertion(nomme(Es, [raisonneur])).
@@ -1128,7 +1142,7 @@ test(un_code_rejete_n_est_pas_exploitable) :-
 
 test(le_document_du_code_rejete_est_conforme_au_validateur) :-
     notation_d_essai(N), terme_rejete(N, T), traduit(T, J, sortie(_, Ecartes, _, Complet)),
-    doc_conforme_1_1(D00), maj([protocole], "1.2", D00, D0), maj([codes], [J], D0, D1), maj([ecartes], Ecartes, D1, D2),
+    doc_conforme_1_1(D00), maj([codes], [J], D00, D0a), en_1_3(D0a, D0), maj([ecartes], Ecartes, D0, D2),
     maj([complet], Complet, D2, D),
     valide(D, Es), assertion(Es == []).
 
@@ -1184,7 +1198,7 @@ test(une_hypothese_de_connaissance_dit_fait_provenance_conditions) :-
     assertion(J.qualification.connaissances_non_attestees == ["sens(fr,n,lion,1)"]),
     assertion(J.qualification.connaissances_contestees == []),
     assertion(J.qualification.postulats == []),
-    doc_conforme_1_1(D00), maj([protocole], "1.2", D00, D0), maj([codes], [J], D0, D1), maj([ecartes], [], D1, D2), maj([complet], Complet, D2, D),
+    doc_conforme_1_1(D00), maj([codes], [J], D00, D0a), en_1_3(D0a, D0), maj([ecartes], [], D0, D2), maj([complet], Complet, D2, D),
     valide(D, Es), assertion(Es == []).
 
 test(une_hypothese_de_lecture_n_ajoute_rien_a_la_qualification) :-
@@ -1209,7 +1223,9 @@ test(preuve_non_verifiee_apres_l_echeance_donne_un_code_incomplet) :-
     sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], [V1, V2]), [T], KC, sortie([J], _, _, Complet)),
     assertion(J.satisfaction.statut == "incomplet"),
     assertion(Complet == false), assertion(J.complet == false),
-    assertion(J.satisfaction.necessaire == null),
+    % 1.3 (SPEC F-27 § 4, exception de reclasser/3) : le code reclassé parce que sa vérification n'a pas été commencée garde sa
+    % nécessaire telle que calculée (elle ne dépend pas de la vérification) ; ici, Q_n établie au terme d'un calcul complet
+    assertion(J.satisfaction.necessaire == true), assertion(J.satisfaction.necessaire_etat == "calculee"),
     assertion(J.exploitabilite.exploitable == false),
     findall(Vd, ( member(Pj, J.satisfaction.preuves), Vd = Pj.verificateur ), Vs), assertion(Vs == ["accepte", "non_verifie"]),
     % C+ : vrai pour la preuve acceptée sans hypothèse, faux pour la preuve non vérifiée (jamais certifiée sans verdict)
@@ -1218,10 +1234,11 @@ test(preuve_non_verifiee_apres_l_echeance_donne_un_code_incomplet) :-
     -> assertion(R.detail.phase == "verification") ; assertion(fail) ),
     % le second code du document écrit à la main est un conditionnel incomplet, preuve acceptée de classe mot_egal_type (aucun appui
     % lexical) : usage exploratoire (règle 3 de USAGES_SORTIE, le code n'étant pas complet)
-    doc_interrompu_1_1(D00), maj([protocole], "1.2", D00, D0a),
+    doc_interrompu_1_1(D00),
     maj([codes, 1, usage], _{classe: "exploratoire", appui_lexical: "mot_egal_type", raison: "règle 3 : statut conditionnel, au moins une preuve acceptée",
-                             nature: "presentation"}, D0a, D0b),
-    maj([codes, 1, satisfaction, preuves, 0, appui_lexical], "mot_egal_type", D0b, D0), maj([codes, 0], J, D0, D),
+                             nature: "presentation"}, D00, D0b),
+    maj([codes, 1, satisfaction, preuves, 0, appui_lexical], "mot_egal_type", D0b, D0c), maj([codes, 0], J, D0c, D0d), en_1_3(D0d, D0),
+    D = D0,
     valide(D, Es), assertion(Es == []).
 
 test(une_preuve_rejetee_garde_le_code_rejete) :-               % contrôle négatif : un verdict « rejete » prime sur les non vérifiées
@@ -1398,8 +1415,8 @@ test(une_ligne_en_erreur_n_a_pas_de_codes, [forall(ligne_fautive(I, _, _))]) :-
     sortie_json(I, D), ( get_dict(codes, D, C) -> assertion(( C == null ; C == [] )) ; true ).
 
 test(ligne_valide_n_est_pas_arretee_par_les_fautives, [forall(ligne_valide(I, Id))]) :-
-    % la commande écrit la version 1.2 du protocole, quelle que soit la version déclarée par la ligne d'entrée (1.0, 1.1 ou 1.2)
-    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.2"), assertion(is_list(D.codes)),
+    % la commande écrit la version 1.3 du protocole (F-27), quelle que soit la version déclarée par la ligne d'entrée (1.0, 1.1, 1.2 ou 1.3)
+    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.3"), assertion(is_list(D.codes)),
     ( Id == 0 -> assertion(( D.document == 0 ; D.document == "0" )) ; assertion(D.document == Id) ).
 
 test(les_documents_valides_du_lot_sont_conformes, [forall(ligne_valide(I, _))]) :-

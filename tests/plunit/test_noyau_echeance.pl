@@ -250,12 +250,15 @@ test(echeance_lointaine_codes_identiques) :-
     lointaine(T), coder_e([], R0), coder_e([echeance(T)], R1), assertion(R0 == R1), assertion(R0 \== []).
 test(echeance_lointaine_avec_budget_codes_identiques) :-
     lointaine(T), coder_e([budget(1)], R0), coder_e([budget(1), echeance(T)], R1), assertion(R0 == R1).
+% F-27 (protocole 1.3, docs/INTEGRATION_NOYAU.md) : Complet est la complétude DÉCISIONNELLE (la suffisante et sa vérification), la nécessaire
+% interrompue se dit interrompue(incomplet) ; une suffisante mal formée n'a rien à calculer : elle est complète, seule sa nécessaire est interrompue
+% (avant F-27 : annexe(incomplet, incomplet), la nécessaire interrompue rendant le code incomplet)
 test(echeance_passee_tout_code_est_incomplet_sans_conclusion_negative) :-
     passee(T), coder_e([echeance(T)], R), assertion(R \== []),
     forall(member(code(N, S, Det, annexe(C, Ne)), R),
-           (   S == suffisante_mal_formee -> assertion(C == incomplet), assertion(Ne == incomplet)
+           (   S == suffisante_mal_formee -> assertion(C == complet), assertion(Ne == interrompue(incomplet))
            ;   assertion(C == incomplet), assertion(S == incomplet), assertion(Det == [temps_depasse]),
-               assertion(memberchk(Ne, [incomplet, aucune])), assertion(atom(N))
+               assertion(memberchk(Ne, [interrompue(incomplet), aucune])), assertion(atom(N))
            )),
     forall(( member(code(_, S, _, _), R) ),
            assertion(\+ memberchk(S, [etabli, etablissable, candidat, conditionnel, contradictoire, non_certifie,
@@ -263,19 +266,28 @@ test(echeance_passee_tout_code_est_incomplet_sans_conclusion_negative) :-
 test(echeance_passee_la_suffisante_mal_formee_reste_dite) :-
     passee(T), coder_e([echeance(T)], R), memberchk(code('G', S, Det, _), R),
     assertion(S == suffisante_mal_formee), assertion(Det = [_|_]).
+% F-27 : la nécessaire dont le calcul est interrompu sans conclusion reste null (D32), pour tous les codes, y compris celui dont la suffisante est
+% mal formée ; `complet` est décisionnel : faux pour une suffisante interrompue, vrai pour la suffisante mal formée (rien à calculer)
 test(echeance_passee_satisfaction_necessaire_nulle_dans_la_sortie) :-
     passee(T), coder_e([echeance(T)], R),
     sortie_noyau:codes_vers_json(essai, reglage(300000, 1, []), R, 'k de test', sortie(Js, _, _, Complet)),
     assertion(Complet == false), assertion(Js \== []),
-    forall(member(J, Js), ( assertion(J.satisfaction.necessaire == null), assertion(J.complet == false),
-                            assertion(J.satisfaction.preuves == []) )).
+    forall(member(J, Js), ( assertion(J.satisfaction.necessaire == null), assertion(J.satisfaction.preuves == []),
+                            (   J.satisfaction.statut == "suffisante_mal_formee"
+                            ->  assertion(J.complet == true), assertion(J.complet_diagnostic == false)
+                            ;   assertion(J.complet == false)
+                            ) )).
 test(les_notations_en_retard_disent_le_delai_pas_le_budget) :-
     passee(T), coder_e([echeance(T)], R),
     findall(N, member(code(N, _, _, _), R), Ns0), sort(Ns0, Ns),
     sortie_noyau:codes_vers_json(essai, reglage(300000, 7, Ns), R, 'k de test', sortie(Js, _, _, _)),
-    forall(member(J, Js),
+    % F-27 : la raison budget_interrompu ne vient que de l'interruption décisionnelle : le code à suffisante mal formée (complet, sa nécessaire seule
+    % est interrompue) n'en porte pas
+    forall(( member(J, Js), get_dict(complet, J, false) ),
            ( once(( member(Rn, J.raisons_non_etablissement), Rn.code == "budget_interrompu" )),
-             assertion(get_dict(delai_ms, Rn.detail, 7)) )).
+             assertion(get_dict(delai_ms, Rn.detail, 7)) )),
+    forall(( member(J, Js), get_dict(complet, J, true) ),
+           ( get_dict(raisons_non_etablissement, J, Rs), assertion(\+ ( member(Rn, Rs), get_dict(code, Rn, "budget_interrompu") )) )).
 
 :- end_tests(echeance_codage).
 
