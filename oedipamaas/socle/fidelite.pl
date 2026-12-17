@@ -15,6 +15,8 @@
       C11     groupe_lu_comme_union/4 un groupe (numéral, « together »…) lu comme l'union de ses membres
       C14     corriger_defauts/2     (sur l'ensemble, après C8 et C9) une ligne (notation, langue) dont le libellé est un défaut établi
                                      de la ressource (registre des défauts : defauts_ressource.pl de la base)
+      C15 à C19  corriger_lot2/2     (sur l'ensemble, après C14) les pertes démontrées que C1 à C14 laissent passer : négation de modificateur,
+                                     génitif lu comme identité, absolue lue comme apposition, repère temporel perdu, adversaire mal rattaché
     et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
     de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
     se trouvent leurs données ; leurs énoncés sont donnés ci-dessous avec les autres.
@@ -116,14 +118,52 @@
     ligne est changée si et seulement si elle porte un défaut ; aucune autre (ni la jumelle de l'autre langue, ni une sœur) ne change de
     statut, puisque la décision ne dépend que de la ligne et du registre, et que C8 et C9 ont déjà décidé sur l'état d'avant C14.
 
+    ----------------------------------------------------------------------------------------------------------------------
+    LOT 2 -- C15 à C19 (SPEC_LOT2_DETECTEURS.md ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10). Cinq détecteurs, une raison chacun, qui retiennent
+    des lignes dont la perte de sens est démontrée. Ils lisent Q_s (ses atomes) et la lecture du libellé (celle que lit le compilateur : requetes_iconclass:lecture_corrigee/3, partie 1 de libelles_lus:partie/7 corrigée par analyse_corrigee, P-8 : phrases, rang,
+    forme, lemme, étiquette, tête, dépendance) ; ils n'emploient pas K ; ils ne changent ni Q_s ni Q_n ; ils s'appliquent après C14, à toute ligne qui a une
+    suffisante (compilee ou partielle ; C-1 : une ligne déjà partielle reçoit aussi la raison ; P-7 : une non_prise_en_charge qui a une requête aussi, son statut ne change pas). Positions : celles de la lecture ; le lien entre une variable de
+    Q_s et son mot est le NOM de la variable (e_P_I, v_P_I : phrase P, rang I), seule dépendance aux noms, déclarée et gardée par test (position_de_variable/3).
+      C15 negation_de_modificateur(Mot)       « non » (ADV) ou « not » (PART) dont la tête a pour lemme Mot, lemme exigé positivement par un atome type(_, Mot) ou
+                                              propriete(_, Mot) de Q_s : le langage n'a pas de négation, le sens est inversé.
+      C16 genitif_lu_comme_identite(X, Y)     un meme(X, Y), X et Y pris dans l'ordre du libellé (P-3), X précédant Y dans la même phrase, sans ponctuation entre eux, le premier mot avant Y (déterminants autres
+                                              que du et des, adjectifs, numéraux sautés) étant de, d', du, des ou of, sans relation ni role entre X et Y (dans un sens
+                                              ou dans l'autre), et dont le mot de X (lemme ou forme) n'est pas dans la liste appositive fermée {ville, cité, île, mont,
+                                              montagne, royaume, pays, terre, fleuve, rivière, nom, ordre, mois, city, island, mount, kingdom, land, river, name, order,
+                                              month} : un complément en « de » lu comme une identité (« la mort du Pharaon »).
+      C17 absolue_lue_comme_apposition(X, Y)  un meme(X, Y), X et Y pris dans l'ordre du libellé (P-10), où Y suit une virgule (déterminants sautés) et a un dépendant nominal, introduit par à, au, aux ou in, dont le
+                                              lemme est dans {main, cou, tête, bras, épaule, pied, dos, hand, neck, head, arm, shoulder, foot, back} (« St Marc, une corde au cou »).
+      C18 repere_temporel_perdu(Mot)          une préposition (ADP, SCONJ) du libellé, fr : après, avant, pendant, durant, lors, depuis, jusqu' (forme ou lemme jusque, P-5) ; en : after, during, while,
+                                              since, until, sans forme ni lemme (casse et accents non comptés, P-1) parmi les relation(_, R, _) de Q_s ; en anglais « before » seulement si le libellé français de la même
+                                              notation a « avant » ou « après » étiqueté ADP (le « before » spatial n'est pas retenu).
+      C19 adversaire_mal_rattache(X, Y)       un relation(X, against|contre, Y) où X n'a ni type ni evenement, est l'objet d'un génitif relation(H, of|de|du|des|'s, X) ou
+                                              d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
+    Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
+
     Les unités déjà partielles, non prises en charge ou invalides ne changent pas (ni statut ni raisons) : l'index avant et après
-    ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées.
+    ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées (C8, C9 et C15 à C19 ajoutent aussi leur raison
+    à une partielle, sans changer son statut).
+
+    LOT 1 DE RÉCUPÉRATION CONSTRUCTIVE (chantier A ; SPEC_LOT1.md, D-R0-éq) : une garde dont le critère écrit montre qu'elle ne signale
+    aucune perte est LEVÉE sur un sous-ensemble fermé. Q_s et Q_n ne changent sur aucune ligne ; seuls le statut et les raisons des lignes
+    visées changent. Une ligne dont la garde est levée repasse par TOUS les détecteurs (C1 à C13, R1 à R5, puis C8, C9 et C14 sur l'ensemble) :
+    elle ne devient compilee que si aucune raison ne reste. Elle porte alors la note recuperee(Regle) (analyse_corrigee:note/1 : une note ne
+    change pas le statut). Seule L11s est retenue ; F1-a (renvoi biblique sans verset) n'est pas retenue (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 9).
+      L11s verbe_seul/3, lever_verbes_seuls/3   (sur l'ensemble, dans corriger_voisinage/2,3) la garde evenement_sans_participant(V)
+           n'est pas émise quand le libellé tout entier est un seul verbe au gérondif (en) ou à l'infinitif (fr), que la suffisante est
+           exactement evenement(v(V), Lemme) (B1 à B3, par ligne) et qu'aucune autre notation de même langue qui a une suffisante
+           (compilee ou partielle) n'a la même (B4, sur l'ensemble : un verbe nu prend son sens du contexte de la notation).
+           Note recuperee(l11_verbe_seul).
 */
 :- module(fidelite, [ union_non_resolue/4, contexte_coupe/3, marques_non_representees/3, reference_textuelle/2,
                       possessifs_non_lies/4, groupe_lu_comme_union/4, mot_restrictif/2,
-                      corriger_voisinage/2, corriger_defauts/2, registre_des_defauts_charge/0,
+                      corriger_voisinage/2, corriger_voisinage/3, corriger_defauts/2, registre_des_defauts_charge/0,
+                      verbe_seul/3, candidats_l11s/2, lever_verbes_seuls/3, sans_recuperation/2, params_de_l_empreinte/2,
                       charger_registre_de_la_base/1, charger_registre_fichier/1, registre_absent_declare/0,
-                      canon_requete/2, signature_requete/2, divergence/2 ]).
+                      canon_requete/2, signature_requete/2, divergence/2,
+                      corriger_lot2/2, raisons_lot2/4, negation_de_modificateur/4, genitif_lu_comme_identite/4,
+                      absolue_lue_comme_apposition/4, repere_temporel_perdu/4, adversaire_mal_rattache/4,
+                      position_de_variable/3, atomes_sans_position/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -522,7 +562,19 @@ non_synonymes(N1, N2, L) :-
 
 % corriger_voisinage(+Compilations0, -Compilations) : C8 et C9 sur la liste de compilation/8. Les deux se décident sur l'état
 % de l'ensemble avant C8 et C9 (l'ordre des deux est sans effet) ; une compilee devient partielle, une partielle reçoit la raison en plus.
-corriger_voisinage(Cs0, Cs) :-
+% Elle ne lève JAMAIS la garde L11s du lot 1 : B4 porte sur l'univers global, qu'une liste quelconque ne garantit pas (corriger_voisinage/3).
+corriger_voisinage(Cs0, Cs) :- c8_c9(Cs0, Cs).
+
+% corriger_voisinage(+Compilations0, +Univers, -Compilations) : la levée de la garde L11s (lever_verbes_seuls/3) AVANT C8 et C9, qui ne dépendent
+% que de la suffisante (inchangée), puis C8 et C9. Univers : [] quand Compilations0 est elle-même l'univers de B4, c'est-à-dire TOUTES les lignes de
+% l'index (compiler_tout.pl sans LIMITE : l'index en construction, avant la levée) ; la liste des lignes de l'index de la base chargé qui n'y
+% figurent pas (compiler_avec_voisins/3, qui ne compile que les voisines) ; indisponible quand l'univers n'est pas garanti (index non chargé, ou
+% partiel : LIMITE) : aucune levée, journalisée.
+corriger_voisinage(Cs00, Univers, Cs) :-
+    lever_verbes_seuls(Cs00, Univers, Cs0),
+    c8_c9(Cs0, Cs).
+
+c8_c9(Cs0, Cs) :-
     % § 6.2 : C8 et C9 sont monotones : toute compilation qui a une suffisante (compilee ou partielle) y prend part ; non_prise_en_charge
     % (aucune suffisante) et invalide n'y prennent pas part
     findall((N-L)-F, ( member(compilation(N, L, _, requete(_, F), _, St, _, _), Cs0), memberchk(St, [compilee, partielle]) ), Pleines0),
@@ -541,6 +593,65 @@ corriger_voisinage(Cs0, Cs) :-
     list_to_assoc(Ajouts, AjA),
     maplist(appliquer(AjA), Cs0, Cs).
 
+% --- L11s (lot 1) : le verbe seul -----------------------------------------------------------------------------------------------
+
+% verbe_seul(+N, +L, -Lemme) : B1 et B2 de SPEC_LOT1 § 1.2. (N, L) a exactement une partie lue, sans marque, d'une phrase et d'un seul mot, qui est
+% la racine, un VERBE écrit avec une minuscule initiale, sans trait Voice, et : en, un participe présent en « ing » (VerbForm=Part,
+% Tense=Pres) ; fr, un infinitif (VerbForm=Inf). Lemme est le lemme lu de ce mot.
+verbe_seul(N, L, Lemme) :-
+    findall(R, libelles_lus:partie(N, L, R, _, _, _, _), Rs0), sort(Rs0, [1]),
+    libelles_lus:partie(N, L, 1, propre, _, [], [phrase([M])]),
+    M = mot(1, F, Lemme, 'VERB', Traits, 0, root, _, _),
+    sub_atom(F, 0, 1, _, C0), char_type(C0, lower),
+    \+ memberchk('Voice'=_, Traits),
+    (   L == en -> memberchk('VerbForm'='Part', Traits), memberchk('Tense'='Pres', Traits), sub_atom(F, _, 3, 0, ing)
+    ;   L == fr -> memberchk('VerbForm'='Inf', Traits)
+    ), !.
+
+% lever_verbes_seuls(+Compilations0, +Autres, -Compilations) : la garde evenement_sans_participant(V) n'est pas émise pour une ligne partielle (N, L)
+% qui la porte, dont la suffisante est exactement requete(N, evenement(v(V), Lemme)) (B3) pour le verbe seul de B1 et B2 (verbe_seul/3), et dont la
+% suffisante n'est celle d'AUCUNE autre notation de la même langue qui a une suffisante, compilee ou partielle (B4, sur l'ensemble : Compilations0
+% et Autres, la liste des lignes de l'univers qui n'y figurent pas ; Autres = indisponible : aucune levée, journalisée). La ligne est recompilée sans la garde (requetes_iconclass:compiler_sans_garde_l11s/3 : elle repasse par tous les détecteurs) ;
+% sa requête, sa nécessaire, son type et sa famille ne changent pas, sinon erreur (aucun repli). Une ligne en collision garde exactement ses raisons.
+% candidats_l11s(+Compilations, -Candidates) : [L-Lemme-N] triées : les lignes partielles qui portent la garde et vérifient B1 à B3 (B4 non décidée)
+candidats_l11s(Cs0, Cands) :-
+    findall(L-Lemme-N, ( member(compilation(N, L, _, requete(N, evenement(v(V), Lemme)), _, partielle, Rs, _), Cs0),
+                         memberchk(evenement_sans_participant(V), Rs), verbe_seul(N, L, Lemme) ), Cands0),
+    sort(Cands0, Cands).
+
+lever_verbes_seuls(Cs0, Autres, Cs) :-
+    must_be(list, Cs0),
+    candidats_l11s(Cs0, Cands),
+    (   Cands == [] -> Cs = Cs0
+    ;   Autres == indisponible                                % pas d'univers : aucune levée sans B4 vérifié, et le cas est dit
+    ->  length(Cands, NC),
+        format(user_error, "lot 1, L11s : l'univers de B4 n'est pas garanti (index de la base non chargé, ou index partiel : LIMITE) : la garde evenement_sans_participant est conservée pour ~d ligne(s) ~q~n", [NC, Cands]),
+        Cs = Cs0
+    ;   must_be(list, Autres),
+        append(Cs0, Autres, Pool),
+        findall(L-Lemme-N2, ( member(compilation(N2, L, _, requete(_, evenement(v(_), Lemme)), _, St, _, _), Pool), memberchk(St, [compilee, partielle]) ), Ks0),
+        sort(Ks0, Ks),
+        findall((N-L)-C, ( member(L-Lemme-N, Cands), \+ ( member(L-Lemme-N2, Ks), N2 \== N ),
+                           requetes_iconclass:compiler_sans_garde_l11s(N, L, C) ), Levees0),
+        sort(1, @<, Levees0, Levees),
+        (   Levees == [] -> Cs = Cs0
+        ;   list_to_assoc(Levees, Assoc),
+            maplist(remplacer_levee(Assoc), Cs0, Cs)
+        )
+    ).
+
+remplacer_levee(Assoc, C0, C) :-
+    C0 = compilation(N, L, T, S, Ne, _, _, Fa),
+    (   get_assoc(N-L, Assoc, C1)
+    ->  (   C1 = compilation(N, L, T, S, Ne, _, _, Fa) -> C = C1
+        ;   throw(error(lot1_incoherence(N-L, avant(C0), apres(C1)), context(lever_verbes_seuls/3, 'la levée de L11s ne change ni la requête, ni la nécessaire, ni le type, ni la famille')))
+        )
+    ;   C = C0
+    ).
+
+% lot 1 (PRECISIONS_1612, A4) : la note recuperee(Regle) n'est portée que par une ligne qui est compilee à la fin (après C8, C9 et C14)
+sans_recuperation(Rs0, Rs) :- exclude([R]>>( R = recuperee(_) ), Rs0, Rs).
+
 % une seule ligne par clé (la première)
 remove_dups_cle([], []).
 remove_dups_cle([K-V|T], [K-V|R]) :- drop_cle(K, T, T1), remove_dups_cle(T1, R).
@@ -551,7 +662,8 @@ appliquer(AjA, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
     memberchk(St, [compilee, partielle]),
     get_assoc(N-L, AjA, Rajoutes), !,
     sort(Rajoutes, Rs1), findall(R, ( member(R, Rs1), \+ memberchk(R, Rs) ), Rs2), append(Rs, Rs2, Rs3),
-    C = compilation(N, L, T, S, Ne, partielle, Rs3, Fa).
+    sans_recuperation(Rs3, Rs4),                                  % lot 1 : une ligne qui reste partielle ne porte aucune note recuperee(_)
+    C = compilation(N, L, T, S, Ne, partielle, Rs4, Fa).
 appliquer(_, C, C).
 
 % --- C14 : défaut de la ressource -------------------------------------------------------------------------------------------
@@ -657,7 +769,7 @@ corriger_defauts(Cs0, Cs) :-
 appliquer_defauts(Assoc, _, compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
     get_assoc(N-L, Assoc, Ids0), !,
     sort(Ids0, Ids), findall(defaut_de_ressource(Id), member(Id, Ids), Rn),
-    append(Rs, Rn, Rs1),
+    append(Rs, Rn, Rs0), sans_recuperation(Rs0, Rs1),             % lot 1 : une ligne qui reste partielle ne porte aucune note recuperee(_)
     C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa).
 appliquer_defauts(Assoc, CleAssoc, compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
     memberchk(T, [individu, recit]), S = requete(_, F),
@@ -666,7 +778,7 @@ appliquer_defauts(Assoc, CleAssoc, compilation(N, L, T, S, Ne, compilee, Rs, Fa)
                   get_assoc(N-L2, CleAssoc, KsD), cle_importee(N, L, F, KsD) ), Ids0),
     Ids0 \== [], !,
     sort(Ids0, Ids), findall(defaut_de_ressource_importe(Id), member(Id, Ids), Rn),
-    append(Rs, Rn, Rs1),
+    append(Rs, Rn, Rs0), sans_recuperation(Rs0, Rs1),
     C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa).
 appliquer_defauts(_, _, C, C).
 
@@ -692,3 +804,222 @@ cles_propres(N, L, Ks) :-
                  raisonnement:tete_mot_cle(Mc, Nom), raisonnement:normaliser_nom(Nom, K),
                  definitions:nom_de_la_personne(Mc, K, Kn) ), Kc),
     append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks).
+
+% --- Lot 2 : C15 à C19, les pertes démontrées que C1 à C14 laissent passer --------------------------------------------------------
+%
+% Chaque détecteur lit Q_s (ses atomes, où qu'ils soient dans la formule) et la lecture du libellé de la ligne (libelles_lus:partie/7, partie 1 :
+% phrases, rang du mot, forme, lemme, étiquette, tête, dépendance) ; aucun n'emploie K. Il rend la liste (triée, sans doublon) de ses raisons.
+%
+% DÉPENDANCE AUX NOMS DE VARIABLES (déclarée ; gardée par test_lot2_detecteurs_impl.pl, groupe positions). Q_s ne dit pas à quel mot du libellé une
+% variable répond : le seul lien est le NOM de la variable, e_P_I (une entité) ou v_P_I (un événement) = (phrase P, mot I de la lecture), que le
+% compilateur pose (interpretation.pl ; necessaire_separee.pl lit déjà ces noms : prov_variable/4) ; position_de_variable/3 le lit. C16 et C17 (positions de X et de Y), C19 (« H précède X ») en dépendent ; une variable d'un autre nom (a1_e_1_2 : aspect,
+% p : personne) n'a pas de position : la condition n'est pas établie, elle ne retient pas. C15 (par le lemme de la tête) et C18 (par la forme de la
+% préposition et les noms des relations) n'en dépendent pas.
+
+position_de_variable(V, P, I) :-
+    atom(V), atomic_list_concat([K, A, B], '_', V), memberchk(K, [e, v]), chiffres(A), chiffres(B),
+    atom_number(A, P), atom_number(B, I).
+
+chiffres(A) :- atom_codes(A, [C|Cs]), forall(member(X, [C|Cs]), code_type(X, digit)).
+
+% la lecture de la partie propre de la ligne : une liste de t(Phrase, Rang, Forme, Lemme, Etiquette, Tete, Dependance). Un libellé sans lecture, pour une ligne
+% qui a une suffisante, est une erreur (R5), non un repli.
+lecture_de_la_ligne(N, L, Ts) :-
+    (   requetes_iconclass:lecture_corrigee(N, L, Ph) -> jetons_de_la_lecture(Ph, Ts)
+    ;   throw(error(existence_error(lecture, N-L), context(fidelite:lecture_de_la_ligne/3, 'une ligne qui a une suffisante doit avoir sa lecture')))
+    ).
+jetons_de_la_lecture(Ph, Ts) :-
+    findall(t(P, I, F, Le, Pos, H, D), ( nth1(P, Ph, phrase(Ms)), member(mot(I, F, Le, Pos, _, H, D, _, _), Ms) ), Ts).
+
+atomes_de_la_formule(F, As) :- requetes:atomes(F, As0), findall(A, member(_-A, As0), As).
+
+lot2_minuscule(F, W) :- downcase_atom(F, W).
+
+% Chaque détecteur existe en deux formes : negation_de_modificateur/4 (N, L, F) lit la lecture de la ligne et rend ses raisons ; sa forme « _sur » (Ts, As) ne lit que
+% la lecture déjà tirée (Ts) et les atomes (As) : c'est ce que les tests exercent sur des lectures écrites à la main.
+
+% C15 negation_de_modificateur(Mot) : « non » (ADV) ou « not » (PART) dont la tête a pour lemme un lemme que Q_s exige positivement (type ou propriete).
+negation_de_modificateur(N, L, F, Rs) :-
+    atomes_de_la_formule(F, As),
+    (   exiges_positivement(As, []) -> Rs = []
+    ;   lecture_de_la_ligne(N, L, Ts), negation_de_modificateur_sur(Ts, As, Rs)
+    ).
+exiges_positivement(As, Exiges) :-
+    findall(Le, ( member(A, As), ( A = type(_, Le) ; A = propriete(_, Le) ), atom(Le) ), Exiges0), sort(Exiges0, Exiges).
+negation_de_modificateur_sur(Ts, As, Rs) :-
+    exiges_positivement(As, Exiges),
+    findall(negation_de_modificateur(Lt),
+            ( member(t(P, _, Fo, _, Pos, H, _), Ts), H > 0, mot_de_negation(Fo, Pos),
+              member(t(P, H, _, Lt, _, _, _), Ts), memberchk(Lt, Exiges) ), Rs0),
+    sort(Rs0, Rs).
+mot_de_negation(Fo, Pos) :- lot2_minuscule(Fo, W), ( Pos == 'ADV', W == non ; Pos == 'PART', W == not ), !.
+
+% les paires (X, Y) des atomes meme(X, Y) de Q_s, X et Y des variables
+paires_meme(As, Ps) :- findall(VX-VY, member(meme(v(VX), v(VY)), As), Ps0), sort(Ps0, Ps).
+
+% relie(+As, +A, +B) : un atome relation(A, _, B) ou role(A, _, B)
+relie(As, A, B) :- member(R, As), ( R = relation(v(A), _, v(B)) ; R = role(v(A), _, v(B)) ), !.
+
+% C16 genitif_lu_comme_identite(X, Y) : un meme(X, Y) dont Y suit X, dans la même phrase, sans ponctuation entre eux, derrière « de », « d' », « du », « des » ou
+% « of » (les déterminants autres que du et des, les adjectifs et les numéraux sautés), sans relation ni rôle entre X et Y, et dont X n'est pas un nom de la liste
+% appositive fermée (« la ville de Rome »).
+genitif_lu_comme_identite(N, L, F, Rs) :-
+    atomes_de_la_formule(F, As), paires_meme(As, Ps),
+    (   Ps == [] -> Rs = []
+    ;   lecture_de_la_ligne(N, L, Ts), genitif_lu_comme_identite_sur(Ts, As, Rs)
+    ).
+genitif_lu_comme_identite_sur(Ts, As, Rs) :-
+    paires_meme(As, Ps),
+    findall(genitif_lu_comme_identite(VA, VB), ( member(VX-VY, Ps), dans_l_ordre_du_libelle(VX, VY, VA, VB), genitif_comme_identite(Ts, As, VA, VB) ), Rs0),
+    sort(Rs0, Rs).
+
+% P-3 et P-10 (spécification, § 7) : pour C16 et pour C17, X et Y sont pris dans l'ordre du libellé, quel que soit l'ordre des arguments de meme (l'identité est symétrique)
+dans_l_ordre_du_libelle(VX, VY, VA, VB) :-
+    (   position_de_variable(VX, P, I), position_de_variable(VY, P, J), J < I -> VA = VY, VB = VX ; VA = VX, VB = VY ).
+
+genitif_comme_identite(Ts, As, VX, VY) :-
+    position_de_variable(VX, P, I), position_de_variable(VY, P, J), I < J,
+    sans_ponctuation_entre(Ts, P, I, J),
+    J1 is J - 1, premier_mot_avant(Ts, P, I, J1, W), memberchk(W, [de, 'd\'', du, des, of, 'd’']),
+    memberchk(t(P, I, Fx, Lx, _, _, _), Ts),
+    \+ ( ( lot2_minuscule(Lx, Wx) ; lot2_minuscule(Fx, Wx) ),
+         memberchk(Wx, [ville, cité, île, mont, montagne, royaume, pays, terre, fleuve, rivière, nom, ordre, mois, city, island, mount,
+                        kingdom, land, river, name, order, month]) ),
+    \+ relie(As, VX, VY), \+ relie(As, VY, VX).
+
+% aucun mot strictement entre les rangs I et J n'est une ponctuation (et chacun existe)
+sans_ponctuation_entre(Ts, P, I, J) :-
+    forall(( between(1, J, K), K > I, K < J ), ( memberchk(t(P, K, _, _, Pos, _, _), Ts), Pos \== 'PUNCT' )).
+
+% le premier mot au rang K ou avant, en sautant les déterminants autres que du et des, les adjectifs et les numéraux, sans remonter jusqu'au rang I
+premier_mot_avant(Ts, P, I, K, W) :-
+    K > I, memberchk(t(P, K, Fo, _, Pos, _, _), Ts), lot2_minuscule(Fo, Fl),
+    (   mot_saute(Pos, Fl) -> K1 is K - 1, premier_mot_avant(Ts, P, I, K1, W) ; W = Fl ).
+mot_saute('DET', Fl) :- \+ memberchk(Fl, [du, des]).
+mot_saute('ADJ', _).
+mot_saute('NUM', _).
+
+% C17 absolue_lue_comme_apposition(X, Y) : un meme(X, Y) où Y suit une virgule (les déterminants sautés) et a un dépendant nominal introduit par à, au, aux ou in
+% dont le lemme est une partie du corps de la liste fermée (« St Marc, une corde au cou »).
+absolue_lue_comme_apposition(N, L, F, Rs) :-
+    atomes_de_la_formule(F, As), paires_meme(As, Ps),
+    (   Ps == [] -> Rs = []
+    ;   lecture_de_la_ligne(N, L, Ts), absolue_lue_comme_apposition_sur(Ts, As, Rs)
+    ).
+absolue_lue_comme_apposition_sur(Ts, As, Rs) :-
+    paires_meme(As, Ps),
+    findall(absolue_lue_comme_apposition(VA, VB), ( member(VX-VY, Ps), dans_l_ordre_du_libelle(VX, VY, VA, VB), absolue_comme_apposition(Ts, VA, VB) ), Rs0),
+    sort(Rs0, Rs).
+
+absolue_comme_apposition(Ts, VX, VY) :-
+    position_de_variable(VX, P, I), position_de_variable(VY, P, J), I < J,
+    J1 is J - 1, virgule_avant(Ts, P, I, J1),
+    member(t(P, K, _, Le, Pos, J, _), Ts), memberchk(Pos, ['NOUN', 'PROPN']),
+    lot2_minuscule(Le, Wl),
+    memberchk(Wl, [main, cou, tête, bras, épaule, pied, dos, hand, neck, head, arm, shoulder, foot, back]),
+    member(t(P, _, Fc, _, _, K, case), Ts), lot2_minuscule(Fc, Wc), memberchk(Wc, [à, au, aux, in]), !.
+
+virgule_avant(Ts, P, I, K) :-
+    K > I, memberchk(t(P, K, Fo, _, Pos, _, _), Ts),
+    (   Pos == 'DET' -> K1 is K - 1, virgule_avant(Ts, P, I, K1) ; Fo == ',' ).
+
+% C18 repere_temporel_perdu(Mot) : une préposition (ADP ou SCONJ) temporelle du libellé qui n'a pas de forme parmi les noms des relations de Q_s ; en anglais,
+% « before » seulement si le libellé français de la même notation a « avant » ou « après » étiqueté ADP.
+repere_temporel_perdu(N, L, F, Rs) :-
+    atomes_de_la_formule(F, As),
+    lecture_de_la_ligne(N, L, Ts),
+    (   L == en, avant_ou_apres_adp_en_francais(N) -> AvantFr = oui ; AvantFr = non ),
+    repere_temporel_perdu_sur(L, AvantFr, Ts, As, Rs).
+repere_temporel_perdu_sur(L, AvantFr, Ts, As, Rs) :-
+    findall(W, ( member(relation(_, R, _), As), atomic(R), sans_casse_ni_accents(R, W) ), Rels0), sort(Rels0, Rels),
+    findall(W-Noms, ( member(t(_, _, Fo, Le, Pos, _, _), Ts), memberchk(Pos, ['ADP', 'SCONJ']), lot2_minuscule(Fo, W),
+                      findall(Nm, ( member(Nm0, [Fo, Le]), atomic(Nm0), sans_casse_ni_accents(Nm0, Nm) ), Noms0), sort(Noms0, Noms) ), Ws0), sort(Ws0, Ws),
+    % P-1 (spécification, § 7) : la préposition est représentée si un atome relation(_, R, _) a pour R sa forme de surface OU son lemme (casse et accents non comptés)
+    findall(repere_temporel_perdu(W),
+            ( member(W-Noms, Ws), \+ ( member(Nm, Noms), memberchk(Nm, Rels) ),
+              ( preposition_temporelle(L, W, Noms) ; L == en, W == before, AvantFr == oui ) ), Rs0),
+    sort(Rs0, Rs).
+
+% la forme en minuscules, sans accent (les lettres accentuées du français)
+sans_casse_ni_accents(A, B) :-
+    downcase_atom(A, A1), atom_chars(A1, Cs), maplist(sans_accent, Cs, Ds), atom_chars(B, Ds).
+sans_accent(C, D) :-
+    (   member(Ls-D0, [[à, â, ä]-a, [é, è, ê, ë]-e, [î, ï]-i, [ô, ö]-o, [ù, û, ü]-u, [ç]-c, [ÿ]-y]), memberchk(C, Ls) -> D = D0 ; D = C ).
+
+% P-5 (spécification, § 7) : « jusqu' » désigne la préposition de lemme « jusque » ; il est lu par sa forme OU son lemme (jusqu', jusque)
+preposition_temporelle(fr, W, Noms) :- ( memberchk(W, [après, avant, pendant, durant, lors, depuis]) ; memberchk('jusqu\'', Noms) ; memberchk(jusque, Noms) ), !.
+preposition_temporelle(en, W, _) :- memberchk(W, [after, during, while, since, until]).
+
+% le libellé français de la même notation (son absence avérée n'est pas une erreur : « before » n'est alors pas retenu)
+avant_ou_apres_adp_en_francais(N) :-
+    requetes_iconclass:lecture_corrigee(N, fr, Ph), jetons_de_la_lecture(Ph, Ts),
+    member(t(_, _, Fo, _, 'ADP', _, _), Ts), lot2_minuscule(Fo, W), memberchk(W, [avant, après]), !.
+
+% C19 adversaire_mal_rattache(X, Y) : relation(X, against|contre, Y), X sans type ni evenement, X complément d'un génitif (relation(H, of|de|du|des|'s, X)) ou d'un
+% rôle (role(E, _, X)) dont la tête H (ou E) précède X dans le libellé, sans relation ni rôle de H (ou E) à Y.
+adversaire_mal_rattache(N, L, F, Rs) :-
+    atomes_de_la_formule(F, As),
+    (   adversaires(As, []) -> Rs = []
+    ;   lecture_de_la_ligne(N, L, Ts), adversaire_mal_rattache_sur(Ts, As, Rs)
+    ).
+adversaires(As, Ps) :-
+    findall(VX-VY, ( member(relation(v(VX), R, v(VY)), As), atomic(R), lot2_minuscule(R, W), memberchk(W, [against, contre]) ), Ps0), sort(Ps0, Ps).
+adversaire_mal_rattache_sur(Ts, As, Rs) :-
+    adversaires(As, Ps),
+    findall(adversaire_mal_rattache(VX, VY), ( member(VX-VY, Ps), adversaire_rattache_a_la_tete(Ts, As, VX, VY) ), Rs0),
+    sort(Rs0, Rs).
+
+% (L'alternative '\'s' de la spécification est conservée : en anglais le génitif saxon met la tête APRÈS son complément (« Pharaoh's army »), donc « H précède X » l'écarte toujours ;
+% elle est sans effet sur les données (le test negatif_genitif_saxon… le montre) et gardée par fidélité à la spécification.)
+adversaire_rattache_a_la_tete(Ts, As, VX, VY) :-
+    \+ member(type(v(VX), _), As), \+ member(evenement(v(VX), _), As),
+    (   member(relation(v(H), G, v(VX)), As), memberchk(G, [of, de, du, des, '\'s'])
+    ;   member(role(v(H), _, v(VX)), As)
+    ),
+    position_de_variable(H, PH, IH), position_de_variable(VX, PX, IX), PH-IH @< PX-IX,
+    memberchk(t(PH, IH, _, _, _, _, _), Ts), memberchk(t(PX, IX, _, _, _, _, _), Ts),      % les deux positions sont des mots de la lecture
+    \+ relie(As, H, VY), !.
+
+% raisons_lot2(+N, +L, +F, -Raisons) : les raisons de C15 à C19 pour la suffisante F de la ligne (N, L), dans l'ordre des détecteurs. Un détecteur qui échoue ou qui
+% lève une exception ne se tait pas : detecteur_en_echec(Nom), detecteur_en_erreur(Nom, Exception), comme dans requetes_iconclass.pl.
+raisons_lot2(N, L, F, Rs) :-
+    findall(R, ( member(Nom-Pred, [c15-negation_de_modificateur, c16-genitif_lu_comme_identite, c17-absolue_lue_comme_apposition,
+                                    c18-repere_temporel_perdu, c19-adversaire_mal_rattache]),
+                 detecter_lot2(Nom, Pred, N, L, F, Rs1), member(R, Rs1) ), Rs).
+
+detecter_lot2(Nom, Pred, N, L, F, Rs) :-
+    (   catch(call(Pred, N, L, F, Rs0), E, ( Rs0 = [detecteur_en_erreur(Nom, E)] )) -> Rs = Rs0
+    ;   Rs = [detecteur_en_echec(Nom)]
+    ).
+
+% corriger_lot2(+Compilations0, -Compilations) : C15 à C19 sur la liste de compilation/8, APRÈS C14, ligne par ligne (la décision ne dépend que de la ligne et de sa
+% lecture : ni des sœurs ni de la jumelle, sauf « before » de C18, qui lit le libellé français de la même notation). Une ligne compilee ou partielle qui a une suffisante
+% porte les raisons en plus des siennes (C-1 : tous les détecteurs passent) et devient partielle ; requête, nécessaire, type et famille ne changent pas.
+% P-7 : une ligne non_prise_en_charge qui a une requête (construction négative ou modale) reçoit aussi les raisons, et son statut ne change pas (jamais
+% non_prise_en_charge -> partielle). Une ligne sans suffisante (non_prise_en_charge sans requête, invalide) est rendue telle quelle.
+corriger_lot2(Cs0, Cs) :-
+    must_be(list, Cs0),
+    maplist(lot2_ligne, Cs0, Cs).
+
+lot2_ligne(compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
+    memberchk(St, [compilee, partielle, non_prise_en_charge]), S = requete(_, F), !,
+    raisons_lot2(N, L, F, Rn),
+    findall(R, ( member(R, Rn), \+ memberchk(R, Rs) ), Rn1),
+    (   Rn1 == [] -> C = compilation(N, L, T, S, Ne, St, Rs, Fa)
+    ;   append(Rs, Rn1, Rs0),
+        (   St == non_prise_en_charge -> C = compilation(N, L, T, S, Ne, St, Rs0, Fa)
+        ;   sans_recuperation(Rs0, Rs1), C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa)
+        )
+    ).
+lot2_ligne(C, C).
+
+% atomes_sans_position(+Compilations, -Comptes) : P-9 et la trace comptée. Les atomes meme et relation(_, against|contre, _) d'une ligne à suffisante (compilee, partielle,
+% non_prise_en_charge) dont une variable n'a pas de position (variable d'aspect a1_, a2_, a3_… : le libellé d'un aspect n'est lu par aucun détecteur) ne sont pas couverts
+% par C16, C17 et C19 : Comptes = [meme-Prefixe-N, ...] et [contre-Prefixe-N, ...] (Prefixe : le début du nom de la première variable sans position, jusqu'au premier « _ »).
+atomes_sans_position(Cs, Comptes) :-
+    findall(K-P, ( member(compilation(_, _, _, requete(_, F), _, St, _, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]),
+                   atomes_de_la_formule(F, As), member(A, As), atome_a_couvrir(A, K, Vs), once(( member(V, Vs), \+ position_de_variable(V, _, _) )),
+                   atomic_list_concat([P|_], '_', V) ), Ks0),
+    msort(Ks0, Ks), clumped(Ks, Cl), findall(K-P-N, member((K-P)-N, Cl), Comptes).
+atome_a_couvrir(meme(v(X), v(Y)), meme, [X, Y]).
+atome_a_couvrir(relation(v(X), R, v(Y)), contre, [X, Y]) :- atomic(R), downcase_atom(R, W), memberchk(W, [against, contre]).

@@ -353,6 +353,13 @@ Chaque tâche importante y est inscrite, avec :
 | 15/12 | Revue Opus ciblée : PR 46 (F-12, F-19, F-21) | semantic-auditor | Opus (56) | high | lecture de F-12 à confirmer | accepter avec corrections ; archive `etudes_1512/revue_pr46/` |
 | 15/12 | PR 46 : corrections de revue | researcher | Sonnet (27) | high | — | `docs/` (6 fichiers) |
 | 15/12 | Reconstruction de la base locale (trois passages) | data-operator | Haiku (24, 20, 21) | low | WOLF, AAT, Stanza | `/home/user/donnees/base/RECONSTRUCTION_1512.md` |
+| 15/12 | F-27 : implémentation du découplage Q_n / complétude décisionnelle, protocole 1.3 | prolog-engineer | Sonnet 5.5 (rapport de l'agent) | défaut de l'agent | — | `/home/user/scratch/prolog-engineer_f27/RAPPORT.md` (hors dépôt) |
+| 15/12 | F-27 : tests d'après la spécification, sans lire l'implémentation | test-engineer | Sonnet 5.5 (idem) | défaut de l'agent | 8 ambiguïtés remontées (A1–A8), tranchées par l'orchestrateur | `/home/user/scratch/test-engineer_f27/RAPPORT.md` |
+| 15/12 | F-27 : revue ciblée de la modification critique | semantic-auditor | Opus 5.5 (idem) | défaut de l'agent | 3 bloquants (B1–B3), corrigés ; B3 tranché par l'orchestrateur (avenant A-1) | `/home/user/scratch/semantic-auditor_f27/REVUE.md` |
+| 15/12 | F-27 : corrections de la revue | prolog-engineer | Sonnet 5.5 (idem) | défaut de l'agent | — | même rapport, « Corrections de revue » |
+| 15/12 | F-27 : régénération des références du flux | data-operator | Haiku 5.5 (idem) | défaut de l'agent | oui : conflit avec la règle « jamais d'après le code testé » ; tâche annulée, références gardées | — |
+| 15/12 | F-27 : projection 1.3 → 1.2 dans les tests du flux | test-engineer | Sonnet 5.5 (idem) | défaut de l'agent | — | `/home/user/scratch/test-engineer_flux/RAPPORT.md` |
+| 16/12 | F-27 : fusion de main (F-28 Q1), alignement de deux tests F-28 sur la 1.3 | session principale | Opus 5.5 | — | — | conflits `codage.pl`, `sortie_noyau.pl` ; projection vérifiée des champs 1.3 dans `test_renforcement_limites_*` (modification mécanique, faite sans délégation) |
 
 Les délégations du 15/12 antérieures aux deux lignes du 15/12 « Étude O3 » et « Étude des licences O5, O6, D7 » (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
 pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.

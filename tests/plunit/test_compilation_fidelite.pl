@@ -925,7 +925,29 @@ apres_ok(Id) :-
     ;   format(user_error, "~w ~w (~w) : la raison ~q manque (raisons ~q)~n", [Id, N, L, Motif, Rs]), fail ),
     (   Ty == Ty0 -> true ; format(user_error, "~w : le type change : ~w -> ~w~n", [Id, Ty0, Ty]), fail ),
     (   meme_requete(Su, Su0) -> true ; format(user_error, "~w : la suffisante change :~n  ~q~n  ~q~n", [Id, Su0, Su]), fail ),
-    (   meme_requete(Ne, Ne0) -> true ; format(user_error, "~w : la nécessaire change :~n  ~q~n  ~q~n", [Id, Ne0, Ne]), fail ).
+    (   apres_necessaire_f5a(Id, NeA, NotesA)
+    ->  % F-5 (a) : la nécessaire n'est pas celle d'avant (la règle est postérieure à C1-C13) : elle est celle que dérive SPEC_F5A
+        (   Ne == NeA -> true ; format(user_error, "~w : la nécessaire est ~q, attendue (SPEC_F5A) ~q~n", [Id, Ne, NeA]), fail ),
+        findall(R, ( member(limite_necessaire(R), Rs) ), Ns0), msort(Ns0, Ns), findall(R, member(R, NotesA), NA0), msort(NA0, NA),
+        (   Ns == NA -> true ; format(user_error, "~w : les limites de la nécessaire sont ~q, attendues ~q~n", [Id, Ns, NA]), fail )
+    ;   meme_requete(Ne, Ne0) -> true ; format(user_error, "~w : la nécessaire change :~n  ~q~n  ~q~n", [Id, Ne0, Ne]), fail
+    ).
+
+% F-5 (a), palier P1 (docs : SPEC_F5A.md, § 3 et § 5) : la compilation séparée de la condition nécessaire AFFAIBLIT Q_n après les corrections
+% C1-C13 (qui, elles, la laissent inchangée). Le golden ci-dessus est celui d'avant F-5 (a) et ne change pas ; pour les cas où la règle de
+% F-5 (a) s'applique, la nécessaire attendue est celle que DÉRIVE la spécification, jamais une sortie du moteur. Un fait par cas :
+%   apres_necessaire_f5a(Id, Nec_attendue, Notes_attendues)     Notes_attendues : les R des notes limite_necessaire(R), dans un ordre quelconque
+%
+% ce39 : 92A en « the Olympian gods together: Jupiter, Juno, Neptune, Ceres, Apollo, Diana, Mars, Venus, Mercury, Minerva, Vulcan, Vesta (or Bacchus) ».
+%   N0 (le golden) : ou([nom(v(e_1_10),['NEPTUNE']), …, nom(v(e_1_28),['VESTA']), …, nom(v(e_1_8),['JUNO'])]) (12 disjoints, un par dieu).
+%   Marqueurs de la table de § 2 : l'alternative parenthésée « (or Bacchus) » (marque alternative(C), C = « or Bacchus », coupée après « Vesta »,
+%   mot 28 de la phrase 1) ; « together » n'est pas un marqueur (§ 2). Aucun autre marqueur.
+%   A-par (§ 3.3) : C après la conjonction = « Bacchus », que des DET/NUM/quantifieurs ? non. t = le dernier mot avant la coupe = « Vesta »,
+%   PROPN, et le mot avant t est « , » : antécédent d'un mot : région = {Vesta}, SANS limite.
+%   Retrait (§ 3.4.1) : nom(v(e_1_28),['VESTA']) a pour provenance {mot 28} ⊂ région : il devient ⊤.
+%   Simplification (§ 3.4.2) : un ou qui contient ⊤ est ⊤ (retirer un disjoint renforcerait la disjonction) : la racine est ⊤.
+%   § 3.4.3 : la racine ⊤ donne Nec = aucune (jamais invalide), limite necessaire_vide. Pas d'autre limite.
+apres_necessaire_f5a(ce39, aucune, [necessaire_vide]).
 
 % les graphes minimaux de la revue (§ 9 : la partie que la requête conserve, seule) : T-fin et T-statut
 gmin_revue(ce23, '11P1184', fr, [e(e1, nom_propre), n(n1, e1, 'Synagoga'), v(v1, dévoiler), r(v1, patient, e1)]).
@@ -1789,6 +1811,23 @@ c9_jumelle_sans_suffisante(N, L, StJumelle) :-
     ;   format(user_error, "C9 jumelle sans suffisante : ~w : ~w ~w ~q ; ~w ~w ~q~n", [N, L, StA, RsA, L2, StB, RsB]), fail ),
     \+ memberchk(divergence_des_langues, RsA), \+ memberchk(divergence_des_langues, RsB).
 
+% C9, jumelle sans suffisante, quand la ligne reçoit une raison du lot 2 (SPEC_LOT2_DETECTEURS.md § 7, P-4) : 11H(MARK)51 fr (« guérison miraculeuse du cordonnier
+% Anianus par St Marc… ») a meme(St Marc, cordonnier) : perte démontrée, retenue à bon droit par C16 (genitif_lu_comme_identite). La prémisse « compilee » du test
+% tombe par la spécification du lot 2, non par une sortie du moteur : elle devient « partielle avec cette seule raison de plus ». La propriété C9 reste entière :
+% la jumelle n'est pas comparée, les raisons de part et d'autre sont celles de compiler/3 (hors cette raison) et il n'y a pas de divergence_des_langues.
+c9_jumelle_sans_suffisante_avec_raison_lot2(N, L, StJumelle, Nom, Ar) :-
+    autre_langue(L, L2),
+    suffisante_de_compiler(N, L, St, Su, Rs), suffisante_de_compiler(N, L2, St2, _, Rs2),
+    (   St == compilee, St2 == StJumelle, Su = requete(_, _) -> true               % la prémisse de compiler/3, inchangée
+    ;   format(user_error, "prémisse : ~w : ~w ~w, ~w ~w (attendu compilee / ~w)~n", [N, L, St, L2, St2, StJumelle]), fail ),
+    avec_voisins(N, L, compilation(_, _, _, SuA, _, StA, RsA, _)),
+    avec_voisins(N, L2, compilation(_, _, _, _, _, StB, RsB, _)),
+    findall(R, ( member(R, RsA), functor(R, Nom, Ar) ), [_]),                      % exactement une raison du lot 2 nommée
+    exclude([R]>>functor(R, Nom, Ar), RsA, RsA0),
+    (   StA == partielle, RsA0 =@= Rs, SuA =@= Su, StB == StJumelle, RsB =@= Rs2 -> true
+    ;   format(user_error, "C9 jumelle sans suffisante (lot 2) : ~w : ~w ~w ~q ; ~w ~w ~q~n", [N, L, StA, RsA, L2, StB, RsB]), fail ),
+    \+ memberchk(divergence_des_langues, RsA), \+ memberchk(divergence_des_langues, RsB).
+
 % C8 positif : N1 `compilee`, N2 `partielle`, sœurs (même langue), suffisantes identiques, libellés non synonymes
 c8_monotone(N1, N2, L) :-
     suffisante_de_compiler(N1, L, St1, requete(_, F1), Rs1), suffisante_de_compiler(N2, L, St2, requete(_, F2), Rs2),
@@ -1840,7 +1879,7 @@ test(c9_equivalentes_12A91_fr_reste_compilee)      :- c9_sans_divergence('12A91'
 % C9 : la jumelle est invalide ou non_prise_en_charge : aucune comparaison
 test(c9_jumelle_invalide_11N12_en)                 :- c9_jumelle_sans_suffisante('11N12', en, invalide).
 test(c9_jumelle_invalide_11P3112_fr)               :- c9_jumelle_sans_suffisante('11P3112', fr, invalide).
-test(c9_jumelle_non_prise_en_charge_11H_MARK_51_fr) :- c9_jumelle_sans_suffisante('11H(MARK)51', fr, non_prise_en_charge).
+test(c9_jumelle_non_prise_en_charge_11H_MARK_51_fr) :- c9_jumelle_sans_suffisante_avec_raison_lot2('11H(MARK)51', fr, non_prise_en_charge, genitif_lu_comme_identite, 2).   % P-4
 % C8 : deux sœurs, une compilee et une partielle, suffisantes identiques, libellés non synonymes : collision_de_soeurs des deux côtés
 test(c8_soeurs_compilee_et_partielle_41A711_41A713_fr) :- c8_monotone('41A711', '41A713', fr).
 test(c8_soeurs_compilee_et_partielle_41C71_41C73_fr)   :- c8_monotone('41C71', '41C73', fr).

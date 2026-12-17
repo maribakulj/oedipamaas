@@ -400,10 +400,17 @@ charger_ref :-
 remplacer(S0, Old, New, S) :- atomic_list_concat(Parts, Old, S0), atomic_list_concat(Parts, New, S).
 
 % retire de la sortie les champs ajoutés par la 1.2 (usage, appui_lexical)
+% retire aussi les champs ajoutés par la 1.3 (F-27, découplage de Q_n) : complet_diagnostic et satisfaction.necessaire_etat ;
+% hors interruption d'un lot de nécessaires, ils valent true et "calculee" ou "absente", et le reste de la sortie est inchangé.
 sans_ajouts(J0, J) :-
-    ( del_dict(usage, J0, _, J1) -> true ; J1 = J0 ),
+    ( del_dict(usage, J0, _, J1a) -> true ; J1a = J0 ),
+    sans_ajouts_1_3(J1a, J1),
     lire(J1, [satisfaction, preuves], Ps0), maplist(sans_al_preuve, Ps0, Ps),
     lire(J1, [satisfaction], S0), put_dict(preuves, S0, Ps, S), put_dict(satisfaction, J1, S, J).
+sans_ajouts_1_3(J0, J) :-
+    del_dict(complet_diagnostic, J0, CD, J1), CD == true,
+    get_dict(satisfaction, J1, S0), del_dict(necessaire_etat, S0, NE, S1), memberchk(NE, ["calculee", "absente"]),
+    put_dict(satisfaction, J1, S1, J).
 sans_al_preuve(P0, P) :- ( del_dict(appui_lexical, P0, _, P) -> true ; P = P0 ).
 
 compilation_sans_note(compilee, []).

@@ -156,12 +156,13 @@ défaut 9.**
 - **le délai et le budget s'appliquent aux deux chemins :** sur la baseline aussi, un délai dépassé donne
   `delai_depasse` et `complet: false`. Aucun `catch` ne doit avaler l'interruption : une exception inattendue dans la
   traduction donne `erreur_interne`, jamais une valeur par défaut ;
-- **le manifeste compte comme incomplet** tout document interrompu, par le budget ou par le délai ;
+- **le manifeste compte comme incomplet** tout document interrompu, par le budget ou par le délai *(en 1.3 : au sens décisionnel ; les
+  documents dont seule une condition nécessaire est interrompue sont comptés à part, `incomplets_diagnostiques`)* ;
 - **le code de sortie** vaut 1 dès qu'un document est en `sortie_non_conforme` ou en `erreur_interne`, en mode
   `--texte` comme en lot ;
 - **`ecartes`** ne contient, avec le noyau 0.3, que les réfutations des conditions suffisantes, parce que `codage.pl` ne
   rend pas les autres. C'est une limite déclarée du noyau 0.3, signalée dans `qualification` ;
-- **un document interrompu** est un document dont `complet` vaut faux ;
+- **un document interrompu** est un document dont `complet` vaut faux *(en 1.3 : complet au sens décisionnel ; voir « Protocole 1.3 »)* ;
 - **`couts_ms`** donne les cinq phases du document. `chargement` n'est que dans le manifeste du lot, à
   `couts_ms.chargement` ;
 - **une entrée fautive** donne une sortie avec `erreur` pour ce document : un `id` absent, nul ou objet, une ligne qui
@@ -235,6 +236,8 @@ défaut 9.**
     - `null` : la requête n'a pas de condition nécessaire, ou son calcul est `incomplet`.
 
     Un calcul interrompu ne donne jamais `false` (D32 : une absence d'établissement n'est pas une réfutation).
+    *(Précisé en 1.3, F-27 : `null` ne dit plus à la fois « aucune », « calcul interrompu » et « mal formée » ; `necessaire_etat` les
+    distingue. Un code `incomplet` dit désormais sa nécessaire d'après son propre calcul. Voir « Protocole 1.3 ».)*
   - **Chaque preuve porte le verdict du vérificateur :** `verificateur` vaut `accepte`, `rejete` ou `non_verifie`.
     - `certification.positive: true` exige `verificateur: accepte`.
     - Une preuve rejetée a `certification.positive: false`, et elle reste restituée avec son verdict.
@@ -279,7 +282,9 @@ défaut 9.**
     § 4.5 pour la différence avec le budget). Une requête mal formée garde son erreur de compilation (`mal_formee` dans le
     lot), un graphe invalide son erreur : l'échéance ne les masque pas.
   - **Les garanties sont inchangées.** Un code dont le calcul est interrompu n'a jamais de conclusion négative ni
-    `etablie_sous_hypotheses` (D32), et son `satisfaction.necessaire` vaut `null`. Une preuve rendue avant l'échéance est
+    `etablie_sous_hypotheses` (D32), et son `satisfaction.necessaire` vaut `null`
+    *(en 1.3 : la nécessaire d'un code dont seule la suffisante est interrompue se dit d'après son propre calcul ; elle ne vaut `null` que si
+    c'est sa propre requête qui est interrompue sans conclusion)*. Une preuve rendue avant l'échéance est
     complète et passe par le vérificateur comme avant ; un calcul interrompu ne rend jamais de preuve partielle. La
     vérification n'est jamais interrompue par le délai doux : seule la garde l'arrête.
   - **Sans délai, la sortie ne change pas** : à `delai_ms` grand, les sorties sont identiques octet pour octet à celles de
@@ -390,7 +395,8 @@ deux chemins, et accepte `"1.0"` ou `"1.1"` en entrée. La sortie 1.0 de `noyau-
   `budget_interrompu {delai_ms, phase: "verification"}` ; le document est incomplet et garde ses codes ; un appel du
   vérificateur déjà commencé n'est jamais interrompu.
 
-**Version 1.2 (les usages de la sortie ; `docs/USAGES_SORTIE.md`).** La commande écrit `"protocole": "1.2"` ; la 1.0 et la 1.1
+**Version 1.2 (les usages de la sortie ; `docs/USAGES_SORTIE.md`).** La commande écrivait `"protocole": "1.2"` (elle écrit la 1.3 depuis F-27, voir la
+section suivante) ; la 1.0 et la 1.1
 restent valides pour le validateur (chacune avec sa forme : le schéma reste fermé), et la 1.0, la 1.1 et la 1.2 sont acceptées en entrée.
 Un champ ajouté : version mineure. Ajouts de la 1.2 (un classement de présentation, jamais un statut de vérité : les champs existants
 ne changent pas, aucun usage ne rend un code exploitable, l'ordre des codes est conservé) :
@@ -416,6 +422,110 @@ ne changent pas, aucun usage ne rend un code exploitable, l'ordre des codes est 
   d'après le seul document : le moteur le garantit et ses tests le contrôlent. Dans le manifeste 1.2,
   `codes_appui_lexical_direct_sans_appui_lexical` et `codes_omis_par_usage` sont obligatoires ; les manifestes 1.0 et 1.1 n'ont ni
   l'un ni l'autre.
+
+**Protocole 1.3 : complétude décisionnelle et diagnostique (F-27).** Décision de la propriétaire du 15/12 (F-27, option 2) : « Je valide le
+découplage entre la condition nécessaire Q_n et la complétude décisionnelle du document. Il faut distinguer : la complétude des calculs
+susceptibles de modifier une conclusion ; la complétude des calculs diagnostiques ; l'exploitabilité effective des codes. L'interruption
+d'un calcul diagnostique ne doit pas rendre inexploitable une conclusion indépendante, mais doit rester visible. Je valide également la
+distinction dans le format de sortie entre une condition nécessaire absente et un calcul de condition nécessaire interrompu. » Le
+fondement est INV-NEC (§ 8, `docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8) : Q_n ne fonde aucun statut ; rien de ce qu'elle calcule ne peut changer
+une conclusion ; son calcul est diagnostique. Avant la 1.3, l'interruption du calcul de Q_n rendait le code incomplet, puis le document
+(couplage), et `necessaire: null` disait à la fois « aucune », « calcul incomplet » et « mal formée ».
+
+La commande écrit `"protocole": "1.3"` ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
+fermé : un champ de la 1.3 dans un document 1.2 est refusé), et les quatre versions sont acceptées en entrée. C'est une version mineure :
+des champs ajoutés ; mais le **sens** de `complet` est précisé, ce qui est la raison d'une nouvelle version et non d'un simple ajout.
+
+*Les trois notions.*
+- **Complétude décisionnelle** (`complet`, par code et par document). Un code est complet quand le calcul de tout ce qui peut changer son
+  statut ou ses preuves s'est terminé : le lot de sa condition suffisante Q_s, et la vérification de ses preuves. Un document est complet
+  quand tous ses codes, ceux du diagnostic `sans_suffisante` compris, le sont, et qu'aucune phase décisionnelle (lecture, compilation,
+  indexation, satisfaction des suffisantes, vérification) n'a été interrompue. Un code `sans_suffisante` n'existe que par sa nécessaire :
+  sa suffisante est `inconnue` au terme d'un calcul complet (sinon il serait `incomplet`) ; il est donc toujours complet au sens
+  décisionnel, et l'interruption de sa Q_n est diagnostique.
+- **Complétude diagnostique** (`complet_diagnostic`, nouveau). Un code l'a quand le calcul de sa Q_n s'est terminé, ou qu'elle est absente
+  (`aucune`) ou mal formée (non calculée : ce n'est pas une interruption). Un document l'a quand tous ses codes, `sans_suffisante` compris,
+  l'ont.
+- **Exploitabilité.** Inchangée dans ses conditions, sauf que « code complet » et « document complet » s'entendent au sens décisionnel.
+  La complétude diagnostique n'y entre pas : elle reste visible, jamais décisive. Un code dont seule la Q_n est interrompue garde son statut,
+  ses preuves, leurs verdicts et son exploitabilité.
+
+*Par code.*
+- `complet` : la complétude décisionnelle.
+- `complet_diagnostic` (booléen, nouveau).
+- `satisfaction.necessaire` : trois valeurs. `true` : Q_n établie, sous hypothèses comprises, **même si son calcul a été interrompu après la
+  conclusion** ; `false` : non établie au terme d'un calcul **complet** (un non-établissement, jamais une réfutation) ; `null` : pas de Q_n
+  (`aucune`), calcul interrompu sans conclusion, ou Q_n mal formée. Un calcul interrompu ne donne jamais `false` (D32). La règle de la 5e
+  précision (« un code `incomplet` ne dit pas sa nécessaire ») est **retirée** : la nécessaire est un calcul séparé, dont la valeur se dit
+  d'après son propre calcul. Seule exception, qui n'en est pas une : le code reclassé `incomplet` parce que sa vérification n'a pas été
+  commencée (`sortie_noyau:reclasser/3`) garde sa nécessaire telle que calculée, car elle ne dépend pas de la vérification.
+- `satisfaction.necessaire_etat` (chaîne, nouveau, liste fermée) : `"absente"` (aucune requête nécessaire), `"calculee"` (calcul complet),
+  `"interrompue"` (calcul arrêté avant la fin, quelle que soit la valeur), `"mal_formee"`. C'est la distinction demandée entre une
+  condition nécessaire absente et un calcul interrompu. Le validateur contrôle : `"absente"` et `"mal_formee"` vont avec `necessaire: null` ;
+  `"calculee"` avec `true` ou `false` ; `"interrompue"` jamais avec `false` ; `complet_diagnostic: false` si et seulement si `"interrompue"`.
+- `raisons_non_etablissement` : `budget_interrompu` (budget ou délai) ne vient que de l'interruption **décisionnelle** ; un code complet ne la
+  porte pas (le validateur le contrôle). Une Q_n interrompue n'ajoute aucune raison : elle ne dit rien de l'établissement, et se lit dans
+  `necessaire_etat` et `complet_diagnostic`.
+- `exploitabilite.raison` : vocabulaire inchangé ; « code incomplet » et « document incomplet » au sens décisionnel.
+
+*Par document.*
+- `complet` : la complétude décisionnelle du document.
+- `complet_diagnostic` (booléen, nouveau).
+- `interruption` : nul si le document est complet au sens décisionnel ; sinon `{cause, phase}` comme avant, la cause et la phase étant celles
+  de l'interruption **décisionnelle**.
+- `interruption_diagnostique` (nouveau) : nul si `complet_diagnostic` ; sinon `{"cause": "delai" | "budget", "necessaires_interrompues": N}`,
+  N étant le nombre de codes, `sans_suffisante` compris, dont la Q_n est interrompue. **Un document interrompu avant tout lot de
+  nécessaires** (lecture, compilation, indexation, satisfaction des suffisantes : A-1 de l'avenant du 15/12 de la spécification F-27) écrit
+  `complet_diagnostic: false` et `{cause, necessaires_interrompues: 0}` : le diagnostic n'a pas été calculé, ce qui n'est pas une
+  complétude par vacuité (un document sans code n'est pas « complet » parce qu'il n'a rien à vérifier). `necessaires_interrompues` peut donc
+  valoir 0, mais seulement quand `interruption` n'est pas nul ; la cause est alors `"delai"` (la commande n'interrompt ces phases que par l'échéance). Une ligne en erreur écrit `complet_diagnostic: false` et `interruption_diagnostique: null`.
+  La baseline historique, qui n'a pas de Q_n, écrit `complet_diagnostic: true` et `interruption_diagnostique: null`.
+- **La garde dure pendant le lot des nécessaires** (A-3). La garde de la commande (2 × délai + 5 s) n'est pas assouplie : si elle tombe
+  pendant le lot des nécessaires, le document entier est une **ligne en erreur**, comme sur la baseline de main, et ses conclusions
+  décisionnelles, pourtant calculées, sont perdues (l'erreur n'a ni code ni `interruption_diagnostique`). Ce risque n'est pas nouveau : il
+  suppose une étape du noyau qui ne consulte pas l'échéance pendant plus que le délai et 5 s. Le découplage ne le réduit pas ; il se compte dans
+  la mesure de la régression R2 (les lignes de garde dont la phase courante était le lot des nécessaires).
+- `ecartes` et `diagnostic.sans_suffisante` : `null` seulement si le document est incomplet au sens décisionnel (la liste `sans_suffisante`
+  est complète dès que les suffisantes le sont : sa composition ne dépend que d'elles et de l'existence d'une Q_n non `inconnue` ; un
+  code dont la Q_n est interrompue y figure).
+- Le validateur contrôle : `complet_diagnostic` vrai si et seulement si `interruption_diagnostique` nul (hors erreur) ; aucun code écrit
+  dont la Q_n est interrompue dans un document `complet_diagnostic`; `necessaires_interrompues` au moins égal au nombre de codes écrits dont
+  la Q_n est interrompue, et au moins 1 si le document est complet au sens décisionnel ; une ligne en erreur n'a pas
+  d'`interruption_diagnostique`.
+
+*La chaîne `qualification`* du document change de texte : elle dit que `complet` est décisionnel et que `complet_diagnostic` dit celle des
+conditions nécessaires (A-2 de l'avenant : l'invariant « seuls des champs s'ajoutent » vaut pour les codes et les listes, pas pour cette phrase).
+
+*Le manifeste.* `incomplets` compte les documents incomplets au sens décisionnel (inchangé : tout document dont `interruption` n'est pas
+nul) ; `incomplets_diagnostiques` (nouveau, obligatoire en 1.3) compte ceux dont **seule** la complétude diagnostique manque (sans erreur,
+`interruption` nul, `complet_diagnostic: false`). Un document n'est compté que d'un côté : leur somme ne dépasse pas `documents`.
+
+*L'ordre des calculs (`codage.pl`).* Le lot des suffisantes, puis les statuts des suffisantes **avec la vérification de leurs preuves**, puis le lot
+des nécessaires. La vérification ne dépend que du lot des suffisantes : en calcul complet (aucune échéance), les résultats sont ceux de
+l'ordre précédent (nécessaires avant statuts). Sous échéance, le lot des nécessaires, qui reçoit la même échéance, ne prend plus le temps de la
+vérification : avant la 1.3, un lot de Q_n long pouvait faire passer l'échéance avant que la vérification des suffisantes commence, et leurs
+codes devenaient `incomplet` (un couplage indirect par le temps). Aucun temps supplémentaire n'est accordé au diagnostic. Pour les assertions
+dérivées (`derivations(oui)`, jamais demandées par la commande), `Complet` est celui de la suffisante sur le graphe augmenté et la nécessaire
+est celle du graphe d'origine.
+
+*L'annexe du noyau (`codage.pl`).* `code(N, Statut, Detail, annexe(Complet, Necessaire))` garde sa forme : `Complet` est la complétude
+décisionnelle (`complet` | `incomplet`) ; `Necessaire` est le statut du noyau d'un calcul complet (`etablie`, `etablie_sous_hypotheses`,
+`contradictoire`, `non_certifiee`, `ecartee`, `inconnue`), ou `aucune`, ou `mal_formee`, ou `interrompue(S)` quand le calcul de Q_n s'est arrêté avant
+la fin, S étant le statut atteint : `incomplet`, `etablie` ou `etablie_sous_hypotheses` (une conclusion positive trouvée avant l'arrêt). Jamais
+`interrompue` d'un autre statut (D32) : `domain_error`. L'ancienne valeur `incomplet` de l'annexe n'existe plus : la traduction la refuse.
+La règle d'émission d'un code est inchangée (un code est donné si la suffisante ou la nécessaire n'est pas `inconnue` ; `interrompue(_)` n'est
+ni `aucune` ni `inconnue`).
+
+*La commande.* `ids_en_retard` (les notations dont une requête a été interrompue par l'échéance) est séparé en deux listes : les suffisantes
+(`ids_en_retard`), dont la cause et la phase de l'interruption décisionnelle ne lisent que celles-ci, et les nécessaires
+(`ids_en_retard_necessaires`), que seule `interruption_diagnostique.cause` lit. Le lot est reconnu par `codage:lot_en_cours/1`.
+
+*L'équivalence avec l'ancien contrat* (contrôle de la mesure). Pour un même calcul, la vue couplée (1.2) se déduit de la 1.3 :
+`complet_1_2(code) = complet ∧ complet_diagnostic` ; `complet_1_2(document) = complet ∧ complet_diagnostic` ;
+`exploitable_1_2 = exploitable_1_3 ∧ complet_diagnostic(code) ∧ complet_diagnostic(document)`. En calcul complet (aucune interruption), la
+sortie 1.3 a les mêmes codes, statuts, preuves, verdicts, exploitabilités et `ecartes` que la 1.2 ; seuls s'ajoutent `complet_diagnostic: true`,
+`necessaire_etat` et `interruption_diagnostique: null`.
+
 
 ## 4. Les dépendances par catégorie
 
@@ -478,8 +588,8 @@ moteur garantit. Q_n est la condition nécessaire compilée d'une notation, Q_s 
 
 **Ce que la sortie garantit.**
 - **`satisfaction.statut`** ne dépend que de Q_s (`codage.pl`, `statut/10`). Q_n n'y entre pas.
-- **`satisfaction.necessaire`** vaut `true`, `false` ou `null` (§ 3, cinquième précision). `false` est la
-  non-satisfaction de Q_n au terme d'un calcul complet. Ce n'est ni une réfutation de la notation, ni un signal
+- **`satisfaction.necessaire`** vaut `true`, `false` ou `null` (§ 3, cinquième précision ; 1.3 : `necessaire_etat` dit pourquoi `null`).
+  `false` est la non-satisfaction de Q_n au terme d'un calcul complet. Ce n'est ni une réfutation de la notation, ni un signal
   d'exclusion. Un client ne filtre et ne rejette aucun code parce que ce champ vaut `false`.
 - **`ecartes`** ne contient que des réfutations de Q_s, de portée `substitution`. Aucune réfutation de Q_n n'y entre.
 - **`exploitabilite`, `usage` et `raisons_non_etablissement`** ne lisent pas la valeur de Q_n.
@@ -496,13 +606,16 @@ n'exclut une notation à partir de la non-satisfaction de Q_n.
    donc recevoir `suffisante_ecartee` et des entrées dans `ecartes`, qu'elle n'aurait pas sans Q_n. Ce sont des
    réfutations de Q_s, de portée `substitution`, fondées sur les atomes de Q_s : INV-NEC tient. Mais la liste `ecartes`
    d'un document dépend de Q_n en mode indexé ; elle n'en dépend pas en mode exhaustif.
-2. **L'annexe.** `codage:code/7` calcule le statut de Q_n à part (`satisfaire_lot/5`, après celui de Q_s). Il ne va que
-   dans `annexe(Complet, Necessaire)`, puis dans le champ `satisfaction.necessaire` (`sortie_noyau:necessaire/2`).
-3. **Le diagnostic.** La dernière condition de `codage:code/7` garde un code `sans_suffisante` si Q_n n'est ni absente
-   ni `inconnue`.
-4. **La complétude.** Un calcul de Q_n interrompu (budget ou délai) rend le code incomplet (`complet: false`). Le code
-   n'est alors pas exploitable (« code incomplet »), et le document est incomplet (`ecartes` et
-   `diagnostic.sans_suffisante` valent `null`). C'est une prudence, jamais une réfutation (D32).
+2. **L'annexe.** `codage:code/5` assemble le statut de Q_n à part (`satisfaire_lot/5`, calculé après le statut de Q_s et la
+   vérification de ses preuves : F-27). Il ne va que dans `annexe(Complet, Necessaire)`, puis dans les champs
+   `satisfaction.necessaire` et `satisfaction.necessaire_etat` (`sortie_noyau:necessaire/3`).
+3. **Le diagnostic.** La dernière condition de `codage:code/5` garde un code `sans_suffisante` si Q_n n'est ni absente
+   ni `inconnue` (une Q_n interrompue n'est ni l'une ni l'autre).
+4. **La complétude.** *(Remplacée par F-27, protocole 1.3.)* Avant la 1.3, un calcul de Q_n interrompu rendait le code incomplet,
+   puis le document. Depuis la 1.3, `complet` est la complétude décisionnelle (Q_s et la vérification) : l'interruption de Q_n ne rend
+   incomplet ni le code ni le document, n'ote aucune exploitabilité, et se lit dans `complet_diagnostic`, `necessaire_etat` et
+   `interruption_diagnostique`. Q_n n'a plus, par le temps, aucune influence sur une conclusion (l'ordre des calculs). Voir
+   « Protocole 1.3 : complétude décisionnelle et diagnostique (F-27) » au § 3.
 5. **La compilation.** Une Q_n mal formée rend la compilation `invalide`. Une Q_n impossible à construire
    (`necessaire/2` échoue) la rend aussi `invalide` (`echec`). C'est un défaut de compilation, pas une conclusion sur
    un document ; mais la notation n'est alors pas examinée, même si Q_s est bien formée.
@@ -532,7 +645,8 @@ Ils viennent d'une spécification écrite avant leur implémentation, et non des
 **Questions ouvertes** (à trancher, sans effet sur INV-NEC tel qu'il est écrit) :
 - la voie 1 : faut-il que `ecartes` ne dépende pas de Q_n en mode indexé ? Retirer les clés de Q_n de l'index le
   ferait, mais `diagnostic.sans_suffisante` perdrait des notations ;
-- la voie 4 : l'interruption de Q_n doit-elle rendre incomplet un code dont Q_s est établie, et le document entier ?
+- la voie 4 : l'interruption de Q_n doit-elle rendre incomplet un code dont Q_s est établie, et le document entier ? *(Tranchée le 15/12 par la
+  propriétaire, F-27 option 2 : non ; voir le § 3, « Protocole 1.3 ».)*
 - la voie 5 : une Q_n mal formée ou impossible doit-elle retirer de l'examen une notation dont Q_s est bien formée ? La
   compilation séparée (option (a)) peut lever ce couplage.
 
@@ -542,7 +656,8 @@ Ils viennent d'une spécification écrite avant leur implémentation, et non des
   contenu dépend des notations que les clés de l'index amènent (dont celles de Q_n). Les tests vérifient, en mode
   exhaustif, que retirer Q_n ne change aucune entrée de `ecartes` ; en mode indexé, que toute entrée de `ecartes` est
   fondée sur des atomes de Q_s seulement, et que les entrées du mode indexé sont incluses dans celles du mode exhaustif ;
-- voie 4 : gardée. Rendre incomplet un code dont le calcul n'est pas fini est une prudence, pas une réfutation ;
+- voie 4 : gardée à l'époque (rendre incomplet un code dont le calcul n'est pas fini est une prudence, pas une réfutation) ; **remplacée** par
+  la décision F-27 de la propriétaire (protocole 1.3 : la complétude décisionnelle ne dépend plus de Q_n) ;
 - voie 5 : renvoyée à la compilation séparée (option (a) de F-5), avec sa mesure ;
 - les noms exigés de `hypotheses.pl` : si ce filtre entre un jour dans le moteur ou la commande, INV-NEC s'y applique ;
 - la non-interférence complète (Q_n ne change rien d'autre que l'annexe et le diagnostic) n'est pas érigée en invariant ;

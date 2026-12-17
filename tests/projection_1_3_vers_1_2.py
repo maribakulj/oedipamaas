@@ -1,0 +1,216 @@
+"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), pour comparer la sortie à des références ÉCRITES EN 1.2.
+
+POURQUOI. La commande écrit le protocole 1.3 (F-27 ; spécification : SPEC_F27.md, § 4 et avenant § 7, A-1 à A-4). Les références de
+tests/donnees_flux/ (propriété (b) de tests/test_chaine_ci_flux.py) sont des sorties 1.2 de la version de référence SANS flux. Elles ne se
+régénèrent jamais d'après le code testé (tests/donnees_flux/LISEZMOI.md), et il n'existe pas de version de référence sans flux qui écrive la
+1.3. Décision de l'orchestrateur : les références restent intactes ; les tests (b) comparent la référence à la PROJECTION 1.3 -> 1.2 de la sortie,
+et un test séparé contrôle que la projection n'ôte (ou ne réécrit) que ce que la 1.3 ajoute (liste fermée : CLES_AJOUTEES_PAR_LA_1_3 et
+les réécritures ci-dessous).
+
+CE QUE LA PROJECTION FAIT (une ligne de sortie ; le manifeste est traité à part, `projeter_manifeste`).
+  Document : retire `complet_diagnostic` et `interruption_diagnostique` ; `protocole` "1.3" -> "1.2" ; la chaîne `qualification` perd EXACTEMENT
+  la phrase que la 1.3 y ajoute (PHRASE_QUALIFICATION_1_3 ; absente ou présente deux fois : erreur) ; `complet` 1.2 = complet ET complet_diagnostic
+  (vue couplée du § 4 ; pour une ligne en erreur, les deux sont faux : sans effet).
+  Code (chaque élément de `codes`) : retire `complet_diagnostic` et `satisfaction.necessaire_etat` ; `complet` 1.2 = complet ET complet_diagnostic du
+  code ; `satisfaction.necessaire` d'un code incomplet (au sens couplé) = null (A-4) ; `exploitabilite.exploitable` 1.2 = exploitable ET
+  complet_diagnostic du code ET complet_diagnostic du document.
+  Manifeste : `protocole` "1.2" ; retire `incomplets_diagnostiques` ; `incomplets` 1.2 = incomplets + incomplets_diagnostiques (couplé).
+
+DEUX MODES.
+  - Strict (défaut) : la projection n'est définie que si elle est une SIMPLE SUPPRESSION de ce que la 1.3 ajoute, c'est-à-dire si aucun document sans
+    erreur et aucun code n'a `complet_diagnostic` faux (calcul diagnostique complet : I-F27-2 du § 5, la sortie 1.3 est la sortie 1.2 plus des champs).
+    Sinon la 1.2 réelle n'est pas déductible de la 1.3 (un code dont seule la Q_n est interrompue garde son statut et ses preuves en 1.3, I-F27-3 ; en
+    1.2 il était `incomplet`) : ProjectionImpossible, jamais une projection approchée. C'est le mode des tests (b), dont les documents sont complets.
+  - `vue_couplee=True` : la VUE couplée du § 4 et de l'avenant A-4 (complet, exploitable, interruption, ecartes, sans_suffisante, nécessaire), faite
+    pour la mesure : ce n'est pas la ligne que la 1.2 aurait écrite (statut, preuves, usage, raisons de non-établissement peuvent différer). Pour un
+    document sans erreur, complet au sens décisionnel et incomplet au seul sens diagnostique : `interruption` = {cause: celle de
+    interruption_diagnostique, phase: "satisfaction"} (la phase où la commande 1.3 range les interruptions de la nécessaire ; la spécification ne la
+    nomme pas : A-4 dit seulement que le détail délai/budget par code n'est pas récupérable), `ecartes` = null et `diagnostic.sans_suffisante` = null
+    (celles du document incomplet en 1.2). `exploitabilite.raison`, quand l'exploitabilité passe de vrai à faux à cause de la complétude diagnostique :
+    "code incomplet" (si le code l'est) sinon "document incomplet" ; une exploitabilité déjà fausse garde sa raison (au mieux : la raison n'est pas dans
+    la liste d'A-4).
+
+TOUTE CLÉ OU VALEUR INATTENDUE LÈVE ProjectionImpossible : les ensembles de clés sont fermés (document, code, satisfaction, exploitabilité,
+interruption, interruption_diagnostique, manifeste), les booléens sont des booléens, `necessaire_etat` est dans la liste fermée du § 4 et cohérent avec
+`necessaire` (I-F27-4). Aucune projection silencieuse.
+
+SÉRIALISATION. La commande écrit chaque ligne par json_write_dict(Out, L, [width(0)]) de SWI-Prolog (mise en forme propre à ce prédicat : espaces
+après les deux-points des objets et listes non vides, ordre standard des clés). Elle n'est pas reproduite en Python : `serialiser_comme_la_commande`
+fait relire chaque ligne projetée par tests/serialiser_ligne_json.pl, qui l'écrit avec le même prédicat, les mêmes options. La comparaison reste donc
+octet pour octet. Le contrôle de cette équivalence est un test (la relecture d'une vraie sortie de la commande est identique à elle-même, octet pour octet).
+Le manifeste, lui, se compare comme objet JSON (la commande l'écrit avec width(80), et les tests (b) le comparaient déjà comme objet)."""
+import copy
+import json
+import subprocess
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[1]
+SERIALISEUR = RACINE / "tests" / "serialiser_ligne_json.pl"
+
+# La phrase que la 1.3 ajoute à la fin de `qualification` (sortie_noyau.pl, qualification_du_noyau/1 ; A-2 : « la chaîne qualification du document
+# peut changer pour dire la complétude décisionnelle, et l'écart est inscrit »). Le texte est celui du code de la 1.3 (la spécification ne le fixe
+# pas) : si la phrase change, la projection échoue (erreur), elle ne s'adapte pas.
+PHRASE_QUALIFICATION_1_3 = ("; complet est décisionnel (suffisantes et vérification), complet_diagnostic dit la complétude des conditions "
+                            "nécessaires (protocole 1.3)")
+
+# La liste fermée de ce que la 1.3 ajoute à une ligne (§ 4), par niveau ; les autres changements sont des réécritures (protocole, qualification,
+# valeurs dérivées par la vue couplée), dites dans le docstring.
+CLES_AJOUTEES_PAR_LA_1_3 = {
+    "document": ("complet_diagnostic", "interruption_diagnostique"),
+    "code": ("complet_diagnostic",),
+    "satisfaction": ("necessaire_etat",),
+    "manifeste": ("incomplets_diagnostiques",),
+}
+
+CLES_DOCUMENT_1_3 = {"protocole", "document", "raisonneur", "qualification", "versions", "complet", "complet_diagnostic", "interruption",
+                     "interruption_diagnostique", "codes", "ecartes", "diagnostic", "couts_ms", "erreur"}
+CLES_CODE_1_3 = {"notation", "satisfaction", "compilation", "qualification", "exploitabilite", "hypotheses", "complet", "complet_diagnostic",
+                 "raisons_non_etablissement", "usage"}
+CLES_SATISFACTION_1_3 = {"statut", "necessaire", "necessaire_etat", "preuves"}
+CLES_EXPLOITABILITE = {"exploitable", "raison"}
+CLES_INTERRUPTION = {"cause", "phase"}
+CLES_INTERRUPTION_DIAGNOSTIQUE = {"cause", "necessaires_interrompues"}
+ETATS_NECESSAIRE = ("absente", "calculee", "interrompue", "mal_formee")
+CAUSES = ("delai", "budget")
+PHASE_NECESSAIRES_1_2 = "satisfaction"
+
+
+class ProjectionImpossible(Exception):
+    """Une clé, une valeur ou un cas que la projection ne connaît pas (ou ne peut pas déduire) : jamais corrigé en silence."""
+
+
+def _exiger(condition, message):
+    if not condition:
+        raise ProjectionImpossible(message)
+
+
+def _cles(objet, attendues, ou):
+    _exiger(isinstance(objet, dict), f"{ou} : un objet est attendu, obtenu {type(objet).__name__}")
+    manque, en_trop = sorted(attendues - set(objet)), sorted(set(objet) - attendues)
+    _exiger(not manque and not en_trop, f"{ou} : clés manquantes {manque}, clés inattendues {en_trop}")
+
+
+def _bool(objet, cle, ou):
+    _exiger(isinstance(objet.get(cle), bool), f"{ou}.{cle} : un booléen est attendu, obtenu {objet.get(cle)!r}")
+    return objet[cle]
+
+
+def retirer_phrase_1_3(qualification):
+    """La chaîne `qualification` 1.2 : la phrase de la 1.3 retirée exactement (une fois, en fin de chaîne), sinon ProjectionImpossible.
+    La 1.2 se termine sur « ... de la machine et du lot » : la phrase de la 1.3 s'y accole après un « ; »."""
+    _exiger(isinstance(qualification, str), "qualification : une chaîne est attendue")
+    _exiger(qualification.count(PHRASE_QUALIFICATION_1_3) == 1 and qualification.endswith(PHRASE_QUALIFICATION_1_3),
+            "qualification : la phrase de la 1.3 doit être présente une seule fois, en fin de chaîne")
+    court = qualification[:-len(PHRASE_QUALIFICATION_1_3)]
+    _exiger(court.endswith(" "), "qualification : la phrase de la 1.3 doit suivre une espace")
+    court = court[:-1]
+    _exiger(court != "" and not court.endswith(";"), "qualification : reste inattendu après retrait de la phrase de la 1.3")
+    return court
+
+
+def _verifier_etat_necessaire(sat, ou):
+    etat, nec = sat["necessaire_etat"], sat["necessaire"]
+    _exiger(etat in ETATS_NECESSAIRE, f"{ou}.necessaire_etat : {etat!r} hors de la liste fermée {ETATS_NECESSAIRE}")
+    _exiger(nec is None or isinstance(nec, bool), f"{ou}.necessaire : null ou booléen attendu, obtenu {nec!r}")
+    if etat in ("absente", "mal_formee"):
+        _exiger(nec is None, f"{ou} : necessaire_etat {etat!r} exige necessaire null (I-F27-4)")
+    elif etat == "calculee":
+        _exiger(isinstance(nec, bool), f"{ou} : necessaire_etat 'calculee' exige necessaire booléen (I-F27-4)")
+    else:   # interrompue : jamais false (I-F27-4)
+        _exiger(nec is not False, f"{ou} : necessaire false avec necessaire_etat 'interrompue' (I-F27-4)")
+
+
+def _projeter_code(code, i, complet_document, complet_diag_document, vue_couplee):
+    ou = f"codes[{i}]"
+    _cles(code, CLES_CODE_1_3, ou)
+    complet, complet_diag = _bool(code, "complet", ou), _bool(code, "complet_diagnostic", ou)
+    _cles(code["satisfaction"], CLES_SATISFACTION_1_3, ou + ".satisfaction")
+    _cles(code["exploitabilite"], CLES_EXPLOITABILITE, ou + ".exploitabilite")
+    _verifier_etat_necessaire(code["satisfaction"], ou + ".satisfaction")
+    exploitable = _bool(code["exploitabilite"], "exploitable", ou + ".exploitabilite")
+    _exiger(not exploitable or (complet and complet_document),
+            f"{ou} : exploitable avec un code ou un document incomplet au sens décisionnel (I-F27-1)")
+    if not complet_diag and not vue_couplee:
+        raise ProjectionImpossible(f"{ou} : complet_diagnostic faux : la 1.2 réelle n'est pas déductible (mode strict) ; vue_couplee=True pour la vue de la mesure")
+    p = copy.deepcopy(code)
+    del p["complet_diagnostic"]
+    del p["satisfaction"]["necessaire_etat"]
+    p["complet"] = complet and complet_diag                                # la vue couplée (§ 4)
+    if not p["complet"]:
+        p["satisfaction"]["necessaire"] = None                             # A-4 : la nécessaire d'un code incomplet est null en 1.2
+    if exploitable and not (complet_diag and complet_diag_document):
+        p["exploitabilite"] = {"exploitable": False, "raison": "code incomplet" if not complet_diag else "document incomplet"}
+    elif not exploitable and not complet_diag and code["exploitabilite"]["raison"] == "document incomplet":
+        p["exploitabilite"] = {"exploitable": False, "raison": "code incomplet"}
+    return p
+
+
+def projeter_ligne(ligne, *, vue_couplee=False):
+    """La ligne de sortie 1.3 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
+    _cles(ligne, CLES_DOCUMENT_1_3, "document")
+    _exiger(ligne["protocole"] == "1.3", f"protocole : '1.3' attendu, obtenu {ligne['protocole']!r}")
+    complet, complet_diag = _bool(ligne, "complet", "document"), _bool(ligne, "complet_diagnostic", "document")
+    erreur, interruption, int_diag = ligne["erreur"], ligne["interruption"], ligne["interruption_diagnostique"]
+    if interruption is not None:
+        _cles(interruption, CLES_INTERRUPTION, "interruption")
+        _exiger(interruption["cause"] in CAUSES, f"interruption.cause : {interruption['cause']!r}")
+    _exiger((interruption is None) == complet or erreur is not None,
+            "interruption : nulle si et seulement si le document est complet au sens décisionnel (§ 4)")
+    p = copy.deepcopy(ligne)
+    p["protocole"] = "1.2"
+    p["qualification"] = retirer_phrase_1_3(ligne["qualification"])
+    del p["complet_diagnostic"], p["interruption_diagnostique"]
+    if erreur is not None:                                                 # une ligne en erreur : A-1, faux / null ; complet faux dans les deux protocoles
+        _exiger(complet is False and complet_diag is False and int_diag is None and ligne["codes"] is None,
+                "ligne en erreur : complet et complet_diagnostic faux, interruption_diagnostique null, codes null attendus (A-1)")
+        return p
+    if complet_diag:
+        _exiger(int_diag is None, "interruption_diagnostique doit être null si complet_diagnostic est vrai")
+    else:
+        _cles(int_diag, CLES_INTERRUPTION_DIAGNOSTIQUE, "interruption_diagnostique")
+        _exiger(int_diag["cause"] in CAUSES, f"interruption_diagnostique.cause : {int_diag['cause']!r}")
+        _exiger(isinstance(int_diag["necessaires_interrompues"], int) and not isinstance(int_diag["necessaires_interrompues"], bool)
+                and int_diag["necessaires_interrompues"] >= 0, "interruption_diagnostique.necessaires_interrompues : un entier >= 0")
+        if not vue_couplee:
+            raise ProjectionImpossible("document : complet_diagnostic faux : la 1.2 réelle n'est pas déductible (mode strict) ; vue_couplee=True pour la vue de la mesure")
+    _exiger(isinstance(ligne["codes"], list), "codes : une liste est attendue pour un document sans erreur")
+    p["codes"] = [_projeter_code(c, i, complet, complet_diag, vue_couplee) for i, c in enumerate(ligne["codes"])]
+    p["complet"] = complet and complet_diag
+    if complet and not complet_diag:                                       # incomplet au seul sens diagnostique : le document 1.2 est interrompu
+        p["interruption"] = {"cause": int_diag["cause"], "phase": PHASE_NECESSAIRES_1_2}
+        p["ecartes"] = None
+        if isinstance(p["diagnostic"], dict):
+            _exiger("sans_suffisante" in p["diagnostic"], "diagnostic : sans_suffisante attendu")
+            p["diagnostic"]["sans_suffisante"] = None
+    return p
+
+
+def projeter_manifeste(m, *, vue_couplee=False):
+    """Le manifeste 1.3 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques`, `incomplets` couplé (somme)."""
+    _exiger(isinstance(m, dict) and m.get("protocole") == "1.3", f"manifeste : protocole '1.3' attendu, obtenu {m.get('protocole') if isinstance(m, dict) else m!r}")
+    _exiger(isinstance(m.get("incomplets_diagnostiques"), int) and not isinstance(m["incomplets_diagnostiques"], bool)
+            and isinstance(m.get("incomplets"), int), "manifeste : incomplets et incomplets_diagnostiques sont des entiers")
+    if m["incomplets_diagnostiques"] and not vue_couplee:
+        raise ProjectionImpossible("manifeste : des documents incomplets au seul sens diagnostique : la 1.2 réelle n'est pas déductible (mode strict)")
+    p = copy.deepcopy(m)
+    p["protocole"] = "1.2"
+    p["incomplets"] = m["incomplets"] + m["incomplets_diagnostiques"]
+    del p["incomplets_diagnostiques"]
+    return p
+
+
+def serialiser_comme_la_commande(lignes):
+    """Une liste de dicts -> le texte JSONL que la commande écrirait (une ligne par dict, saut de ligne final), par json_write_dict(width(0)) de
+    SWI-Prolog (tests/serialiser_ligne_json.pl). Un échec du sérialiseur est une erreur."""
+    entree = "".join(json.dumps(l, ensure_ascii=False, allow_nan=False) + "\n" for l in lignes)
+    p = subprocess.run(["swipl", str(SERIALISEUR)], input=entree.encode("utf-8"), capture_output=True, cwd=RACINE,
+                       env={"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "PATH": __import__("os").environ["PATH"]})
+    if p.returncode != 0:
+        raise RuntimeError("tests/serialiser_ligne_json.pl : code %d : %s" % (p.returncode, p.stderr.decode("utf-8", "replace")[-500:]))
+    return p.stdout.decode("utf-8")
+
+
+def projeter_texte(texte, *, vue_couplee=False):
+    """Un JSONL de sortie 1.3 -> le JSONL de la projection 1.2, sérialisé comme la commande (voir le module)."""
+    lignes = [json.loads(l) for l in texte.splitlines()]
+    return serialiser_comme_la_commande([projeter_ligne(l, vue_couplee=vue_couplee) for l in lignes])

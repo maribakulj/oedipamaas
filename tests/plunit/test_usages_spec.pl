@@ -116,7 +116,9 @@ verdict_note(P, V, H-V) :- variant_sha1(P, H).
 
 code_u(I, St, Ps, Co, code(N, St, Det, annexe(Co, Ne))) :-
     notation_u(I, N), detail_u(St, Ps, Det),
-    ( Co == complet -> Ne = etablie ; Ne = incomplet ).
+    % F-27 (protocole 1.3) : la nécessaire d'un calcul interrompu sans conclusion s'écrit interrompue(incomplet) (l'ancien `incomplet` de l'annexe
+    % n'existe plus : la valeur est refusée par la traduction)
+    ( Co == complet -> Ne = etablie ; Ne = interrompue(incomplet) ).
 
 detail_u(St, Ps, Ps) :- memberchk(St, [etabli, conditionnel, etablissable, candidat, rejete_par_le_verificateur]), !.
 detail_u(incomplet, _, [temps_depasse]) :- !.
@@ -558,14 +560,25 @@ charger_ref :-
 remplacer(S0, Old, New, S) :-
     atomic_list_concat(Parts, Old, S0), atomic_list_concat(Parts, New, S).
 
-sortie_ref(Codes, Vds, KC, Js, Res) :-
+sortie_ref(Codes0, Vds, KC, Js, Res) :-
+    maplist(ancienne_annexe, Codes0, Codes),
     sortie_noyau_ref_usages:codes_vers_json(fr, reglage(300000, 30000, [], Vds), Codes, KC, Res), Res = sortie(Js, _, _, _).
 
-% retire de la sortie les champs ajoutés par la 1.2 (s'ils y sont)
+% F-27 : la référence figée est celle de la 1.1, dont l'annexe dit `incomplet` pour une nécessaire interrompue sans conclusion (la 1.3 : interrompue(incomplet))
+ancienne_annexe(code(N, S, D, annexe(C, interrompue(incomplet))), code(N, S, D, annexe(C, incomplet))) :- !.
+ancienne_annexe(C, C).
+
+% retire de la sortie les champs ajoutés par la 1.2 (s'ils y sont), et ceux de la 1.3 (F-27) : complet_diagnostic, satisfaction.necessaire_etat ;
+% et, pour un code de statut incomplet, satisfaction.necessaire : la 1.1 le disait null, la 1.3 le dit d'après son propre calcul (la nécessaire
+% est un calcul séparé : sa valeur ne dépend plus du statut de la suffisante)
 sans_ajouts(J0, J) :-
-    ( del_dict(usage, J0, _, J1) -> true ; J1 = J0 ),
+    ( del_dict(usage, J0, _, J1a) -> true ; J1a = J0 ),
+    ( del_dict(complet_diagnostic, J1a, _, J1) -> true ; J1 = J1a ),
     lire(J1, [satisfaction, preuves], Ps0), maplist(sans_al_preuve, Ps0, Ps),
-    lire(J1, [satisfaction], S0), put_dict(preuves, S0, Ps, S), put_dict(satisfaction, J1, S, J).
+    lire(J1, [satisfaction], S0a), put_dict(preuves, S0a, Ps, S0b),
+    ( del_dict(necessaire_etat, S0b, _, S0c) -> true ; S0c = S0b ),
+    (   get_dict(statut, S0c, "incomplet") -> put_dict(necessaire, S0c, null, S) ; S = S0c ),
+    put_dict(satisfaction, J1, S, J).
 sans_al_preuve(P0, P) :- ( del_dict(appui_lexical, P0, _, P) -> true ; P = P0 ).
 
 % L1 (docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) : la référence 1.1 ne connaît pas la note renforcee(_) ; elle n'est pas régénérée. La sortie courante
@@ -632,7 +645,7 @@ test(les_champs_ajoutes_sont_les_seuls, [forall(un_lot(_, Codes, Vds))]) :-
     kc(normal, KC), traduire(Codes, Vds, KC, Js), sortie_ref(Codes, Vds, KC, JsR, _),
     length(Js, N), length(JsR, NR), assertion(N == NR),
     forall(nth1(I, Js, J), ( nth1(I, JsR, JR), dict_keys(J, K), dict_keys(JR, KR), msort(K, KS), msort(KR, KRS),
-                             append(KRS, [usage], K1), msort(K1, K1S), assertion(KS == K1S) )).
+                             append(KRS, [usage, complet_diagnostic], K1), msort(K1, K1S), assertion(KS == K1S) )).    % F-27 : et complet_diagnostic (1.3)
 
 :- end_tests(invariants).
 
@@ -922,7 +935,8 @@ test(un_document_1_2_interrompu_conforme_est_accepte) :- fx_doc_1_2_interrompu(D
 test(un_document_1_2_sans_code_est_accepte) :-               % limite
     mut([maj([codes], []), maj([ecartes], [])], D), valide(D, Es), assertion(Es == []).
 
-test(une_version_inconnue_est_refusee, [forall(member(V, ["1.3", "2.0", "1.12", "1"]))]) :-
+% F-27 : la 1.3 est une version connue (la liste des inconnues passe de 1.3 à 1.4)
+test(une_version_inconnue_est_refusee, [forall(member(V, ["1.4", "2.0", "1.12", "1"]))]) :-
     mut(maj([protocole], V), D), refuse(D, Es), assertion(nomme(Es, [protocole])).
 
 test(usage_dans_un_document_1_1_est_refuse) :-               % 1.1 : sa forme n'a pas `usage` (schéma fermé)
