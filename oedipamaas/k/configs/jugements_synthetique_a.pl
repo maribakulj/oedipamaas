@@ -1,4 +1,5 @@
 % Les jugements d'essai de la couche C de la campagne A (oedipamaas/k/configs/synthetique_a.pl), écrits pour la campagne.
+% (Adjudication du 17/12, lot A6 bis : les jugements des deux clôtures non conformes à INV-X2 sont dans jugements_synthetique_a_inv_x2.pl, configuration négative ; ici, 0 clôture non conforme.)
 % jugement(Etiquette, Selecteur, Statut, Source, Methode, Perimetre, Version, Date, Justification, CitesParEtiquette)
 % Ce sont des jugements D'ESSAI : leurs sources (`fixture_campagne_a`, `fixture_campagne_b`) sont des relecteurs de test, pas des personnes, et le K construit
 % porte donc usage(tests). Une relation sans jugement reste `proposee` (alias, distinctions et clôtures proposés) ; un alias attesté par fixture_campagne_a et
@@ -30,5 +31,3 @@ jugement(j_r_clo_fr_ysoline, exhaustivite_designation(fr, 'YSOLINE'), attestee, 
 jugement(j_r_clo_en_gaudric, exhaustivite_designation(en, 'GAUDRIC'), attestee, personne(fixture_campagne_a), relecture_de_test, essai, ksa_1, '2026-12-17', 'attestation d essai d une cloture de designation', []).
 jugement(j_r_clo_fr_landry, exhaustivite_designation(fr, 'LANDRY'), attestee, personne(fixture_campagne_a), relecture_de_test, essai, ksa_1, '2026-12-17', 'attestation d essai d une cloture de designation', []).
 jugement(j_r_clo_en_maelys, exhaustivite_designation(en, 'MAELYS'), attestee, personne(fixture_campagne_a), relecture_de_test, essai, ksa_1, '2026-12-17', 'attestation d essai d une cloture de designation', []).
-jugement(j_r_clo_fr_gaudric, exhaustivite_designation(fr, 'GAUDRIC'), attestee, personne(fixture_campagne_a), relecture_de_test, essai, ksa_1, '2026-12-17', 'attestation d essai d une cloture de designation', []).
-jugement(j_r_clo_en_solenn, exhaustivite_designation(en, 'SOLENN'), attestee, personne(fixture_campagne_a), relecture_de_test, essai, ksa_1, '2026-12-17', 'attestation d essai d une cloture de designation', []).
