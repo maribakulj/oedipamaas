@@ -1,0 +1,279 @@
+{
+ "jeu": "KSA-2",
+ "date_mesure": "2026-12-17",
+ "depot": "/tmp/wt-ca",
+ "head": "2be3c828af86604f337c7a97c8596b38d581752e",
+ "branche": "claude/project-thread-fg1g4c-campagne-a",
+ "arbre_modifie": false,
+ "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux",
+ "python": "3.13.18",
+ "graines": [
+  17120001,
+  17120002,
+  17120003
+ ],
+ "variables_d_environnement": "LC_ALL=C.UTF-8",
+ "export_ksa2": [
+  {
+   "chemin": "ksa1/instances.jsonl",
+   "instances": 174,
+   "sha256": "ea7f9d3fc647e8e850fec9c06ee2cf4b4960f51f0fc485f236294588cdb0f0d6"
+  },
+  {
+   "chemin": "generes/f1_17120001.jsonl",
+   "instances": 2000,
+   "sha256": "6a52827ff343964149c7ffec56da296ccaa1d2c32bae3dae4869a485c698c3c3"
+  },
+  {
+   "chemin": "generes/f1_17120002.jsonl",
+   "instances": 2000,
+   "sha256": "75c0f181d58b0bf62314617daa909a6443804e1b5d203070e5638132375ad3dc"
+  },
+  {
+   "chemin": "generes/f1_17120003.jsonl",
+   "instances": 2000,
+   "sha256": "f2063cbcc490b56cc0611827d6aad6aa10b6e25bbfd4e7fc94d3ace6604dc7ad"
+  },
+  {
+   "chemin": "generes/f2_17120001.jsonl",
+   "instances": 2000,
+   "sha256": "b1099fed031c55e77ce4feacd4ab739116802578ab063a911f633a5c5b946037"
+  },
+  {
+   "chemin": "generes/f2_17120002.jsonl",
+   "instances": 2000,
+   "sha256": "b1df11a67a68f7a30ad1014be4d5c5b07672b732329d7a94f90601c55a76b5b6"
+  },
+  {
+   "chemin": "generes/f2_17120003.jsonl",
+   "instances": 2000,
+   "sha256": "bcf2866ca341df7ee14432619a6366095244cd1849fe82a58c00e9040bb6dfc2"
+  },
+  {
+   "chemin": "generes/f3_17120001.jsonl",
+   "instances": 2000,
+   "sha256": "2c8abe01c5672743cc91a13288834afe70482a15dd40d30979432f4611008fce"
+  },
+  {
+   "chemin": "generes/f3_17120002.jsonl",
+   "instances": 2000,
+   "sha256": "9aa12f7798bd5d345db3616a5df9ea7c6d38168eedadc7ef728d2038cb602b5b"
+  },
+  {
+   "chemin": "generes/f3_17120003.jsonl",
+   "instances": 2000,
+   "sha256": "1450309cf43fb5bddc537f9d0d4b6be3c478bd26cd7763d85bc897ab479820e0"
+  },
+  {
+   "chemin": "generes/f4_17120001.jsonl",
+   "instances": 2000,
+   "sha256": "58be23922b5b0a6c780f1e80f9bfa2023bc8526d9bf1e36a1988e31a9e8df999"
+  },
+  {
+   "chemin": "generes/f4_17120002.jsonl",
+   "instances": 2000,
+   "sha256": "8e1832c4c469e48b58579331088946502c4761afd9b4bb4263df7382023758a6"
+  },
+  {
+   "chemin": "generes/f4_17120003.jsonl",
+   "instances": 2000,
+   "sha256": "149eb42ed87fcf3b17360707b3f0581f93abe581c0f8cfe605f7970cfba591bc"
+  },
+  {
+   "chemin": "generes/f5_17120001.jsonl",
+   "instances": 2000,
+   "sha256": "0f0604278e742d410d6c186ee0b14055e72d6fb562e488a36084c07270c1511d"
+  },
+  {
+   "chemin": "generes/f5_17120002.jsonl",
+   "instances": 2000,
+   "sha256": "3a532bec03d2b13cb93f528aa762c83423cafc2548803069d0b6d01fad9a1756"
+  },
+  {
+   "chemin": "generes/f5_17120003.jsonl",
+   "instances": 2000,
+   "sha256": "2ea3901c4e75026d21c7fbbf368b7284d0275db52ad25b098cb537fac1c117a7"
+  },
+  {
+   "chemin": "generes/f6_17120001.jsonl",
+   "instances": 2000,
+   "sha256": "68a3f4573b24c98e9d735a73c6121ded8becbffb7fbe6d1f4fc5850d76692988"
+  },
+  {
+   "chemin": "generes/f6_17120002.jsonl",
+   "instances": 2000,
+   "sha256": "72d13381f40bd123e9e5f3da0c71be49fea42e57cefe1461b758cf495c067a55"
+  },
+  {
+   "chemin": "generes/f6_17120003.jsonl",
+   "instances": 2000,
+   "sha256": "5b7f7c7d1c46c4808b4cd3f4633efff9b80878af4fbc6bb451e0cd5f57e0dd44"
+  },
+  {
+   "chemin": "generes/f7_17120001.jsonl",
+   "instances": 2000,
+   "sha256": "cb7f722c9f65f005260d66237127528f0755e03959f110e02ae8d40b9fc58bd1"
+  },
+  {
+   "chemin": "generes/f7_17120002.jsonl",
+   "instances": 2000,
+   "sha256": "ad75cd1e3563707dc7d585c1c8cce7a29c8038bf9948cfd81a5e5db63f18c4ba"
+  },
+  {
+   "chemin": "generes/f7_17120003.jsonl",
+   "instances": 2000,
+   "sha256": "21e2f8d1edd6a774f2f6db57dfbb65e08e9db1e3c3cebf8ac02a8a355e846cf1"
+  },
+  {
+   "chemin": "generes/f8_17120001.jsonl",
+   "instances": 2000,
+   "sha256": "063e8d3e43b3e4908d5c32a0988e7ce225359550cfe63808e927af57feab2189"
+  },
+  {
+   "chemin": "generes/f8_17120002.jsonl",
+   "instances": 2000,
+   "sha256": "ab52684dc46d0382e834852faca2bc73db6a6bfc54376cfdf32baa40c7a016c0"
+  },
+  {
+   "chemin": "generes/f8_17120003.jsonl",
+   "instances": 2000,
+   "sha256": "9dfdfdc5cb104a73bf2ea12d5a7d633f043afaa537dc7c127c26e745cdb5c7dc"
+  },
+  {
+   "chemin": "generes/f9_17120001.jsonl",
+   "instances": 2000,
+   "sha256": "7f0ea587bd735196511672c5646a14aec893d81e2b11025c309eddd7fa084337"
+  },
+  {
+   "chemin": "generes/f9_17120002.jsonl",
+   "instances": 2000,
+   "sha256": "cb3978ccf0b34c3ad39a254e4e7fc66053c5296b9c698936e1530f82656be8ae"
+  },
+  {
+   "chemin": "generes/f9_17120003.jsonl",
+   "instances": 2000,
+   "sha256": "8bfed79c94de38179ed68fa9444ee1116070a48da9a9acb55459d3e3a5c1dea2"
+  },
+  {
+   "chemin": "generes/f10_17120001.jsonl",
+   "instances": 600,
+   "sha256": "2c09d15b50c32dce335feedd986394b6fb40e424071bae3e1b87f7233c1d8db6"
+  },
+  {
+   "chemin": "generes/f10_17120002.jsonl",
+   "instances": 600,
+   "sha256": "f7f829de99f62e2d44650f7839fa40f0dc8bfd0b42d7cc4ff88366cc62bdd9b4"
+  },
+  {
+   "chemin": "generes/f10_17120003.jsonl",
+   "instances": 600,
+   "sha256": "79060533e444789c466a60757f6e11bd58daa1f62e5d2c1f1e4d15858fd77182"
+  }
+ ],
+ "fichiers_du_depot": {
+  "cas_et_attendus": {
+   "tests/plunit/donnees_campagne_a/ksa_cas.pl": "ec035818d097de8055a957a963c4e6df725f5066fbaccaae30dd197cd6a6084e"
+  },
+  "generateurs_harnais_export": {
+   "tests/plunit/campagne_a/ksa_cli.pl": "32349764f927f7e2274fbb6410ad7820e0cbe1cdba931be447388a615978544c",
+   "tests/plunit/campagne_a/ksa_couverture.pl": "4fbad476d85178f982e548695be8721e678132011b388cc5b808885fbfd16432",
+   "tests/plunit/campagne_a/ksa_export.pl": "8457f7920f0130ab610ab7fb2e49b5ade99fed6b58093934743919f6db69ffb7",
+   "tests/plunit/campagne_a/ksa_gen.pl": "c84a47b1cd7cd59aa1babdeb2b230c5e44af34ac031fdaf76441f0e4fa197129",
+   "tests/plunit/campagne_a/ksa_harnais.pl": "0471798ce2da5ad4946bba53dad7a3838facdf43b23dedb0bf3582205b15fff7",
+   "tests/plunit/campagne_a/ksa_instances.pl": "307fbe64114a212a266d60e9d816cb935d59ce9f722b2a4c41ffd89217162a34",
+   "tests/plunit/campagne_a/ksa_juge.pl": "8ae023fa0737021b3ba72e693ea70216dc53c13fcdc3184a2496afc132d4a79b",
+   "tests/plunit/campagne_a/ksa_k.pl": "d537b7a1b8eb1c708685c73fd79cbf0af2633673aaf9ca6e0f3bde53ad1c6f1b",
+   "tests/plunit/campagne_a/ksa_mk.pl": "764028af7812316699c7a12f45b44376c360a4a9baa22f7a6f587ea95f323bdb",
+   "tests/plunit/campagne_a/ksa_struct.pl": "1725a9d67e96e04459fd358ebf72af3a5b1a3b9652fb8f81f328dd33ffc6d00c"
+  },
+  "oracles": {
+   "tests/oracle/oracle_noyau.py": "fca24ccdf15a67a92a18c420d7b6ae64999bdbba7df70825c5cb635d369f3ede",
+   "tests/oracle/oracle_noyau_04.py": "e493a42f88514fe311e0805dee78dc99ff6d21e596e112c6ae3c4652c8bf4cf7",
+   "tests/oracle/oracle_monde_t2.py": "1123c75853f6ec481891b196dd97aa3d8a649ea7ea9d7e9f5ce3cd3b3b106cc2"
+  },
+  "mutations": {
+   "tests/mutations/appliquer.py": "c37331686b9807b22ace3d0facb17f07fad4e30bf3802f8fea322fd1527bb590",
+   "tests/mutations/juge_o1.py": "f94144a196236dbd8f00dd43cf3575ec107adb1ce9f0ee0b4865657e666feb04",
+   "tests/mutations/mesurer.py": "b1568a860d9731a6deca30b00fa2b71290330cbc6f955e6befbcf33a2ae950be",
+   "tests/mutations/mesurer_mk.py": "92baae7f0986fccd6800570a6687a8ce4d15a17d777d427e8860370bf34fc346",
+   "tests/mutations/mk_o1.py": "83fc00b3a6096a38741ec752f210714c27412df007565bf6a2d3346c89193018",
+   "tests/mutations/mutants.py": "2a14f7f13eee42a1803c5552c87e4427539a47cec9ae3eb533a81d568aac636d",
+   "tests/mutations/scores.py": "3ca4f38389c0689ad71a5dea0a7be0741b96a6a22de57d4c6cdf0e31bcd11886",
+   "tests/mutations/cas_proposes.pl": "f9ce262a53a944e28614d40432c567a274b7b0f50fb424c428516de26018b282"
+  },
+  "couche_c": {
+   "oedipamaas/k/configs/jugements_synthetique_a.pl": "1c9f594195ebeef2bada2b1d441add2bf88759df979218995d9c105e931d3f05",
+   "oedipamaas/k/configs/jugements_synthetique_a_inv_x2.pl": "edc71ed8842de20854813c70b6edfdb734d130c29806a1726cfef5ac3aea3fc1",
+   "oedipamaas/k/configs/synthetique_a.pl": "a43dbb13f513f52e6b8e9f0550b7693a064660edc43c34d0f90ca6ed3e4c6e21",
+   "oedipamaas/k/configs/synthetique_a_attestees.pl": "df7c30a9540c7dce9012398aefb9756cffbef3d16d00d48b9556458a65336204",
+   "oedipamaas/k/configs/synthetique_a_inv_x2.pl": "4d27a52a955980d54bfe10ffc02e04ad7d92f7a5981f028ede2fedcb89ffb377",
+   "oedipamaas/k/compiler.pl": "9f0efa1c2745cd81b98e1089a321d56f836755afbe587628535b3f20106d3208",
+   "oedipamaas/k/construire.pl": "0ee9c653f788ae7d9c65f8ab408d9351a59661f26069609476edb8daed74ed11",
+   "oedipamaas/k/qualifier.pl": "e20b2a8bc09081cb116a085a24e8067f891681085fff806021990415766d3edb",
+   "tests/plunit/test_campagne_a_couche_c.pl": "83501a2377ba81b78de9425a349c7482418aa8cdd4b727b741abbd28107afcc1"
+  },
+  "noyau": {
+   "oedipamaas/socle/satisfaction.pl": "58a2c595c3422e703d8d4f149af3dd06ae1c08b215bbbcafbc14bb8cfc0974db",
+   "oedipamaas/socle/satisfaction_reference.pl": "7e6c4a0df59ce4c555ca2226ca3342efa00faf2c62abdb7a7fa2be33280ad946",
+   "oedipamaas/socle/verificateur.pl": "822bab61e05749d964fc1e6d7349b9cad2e747e10cea5a4a066ef0352dc85641",
+   "oedipamaas/socle/sortie_noyau.pl": "bf1e731effed79c92e79d25687759a07ab43e06e5828b2eb47b688f455e9e5c2",
+   "oedipamaas/socle/codage.pl": "1a2106fd0d0aee561f3b90ae41f66ad52e5933a878c43427c1e739d1edd7ebf2",
+   "oedipamaas/socle/preference.pl": "0ad164fa3a5cde4a2646e7d26c4f9458f59b8c2c2e93ed5658f994fb60d641bb"
+  }
+ },
+ "outils_anterieurs_reutilises": {
+  "hook_f26.pl": "a8f024eacf0f8211d32e64e705dee360b67571ed2910316f864130c06803fb4b",
+  "f2_conflits.pl": "df6add5a8047a576545edc23057359b36b8d97d085dfcfed789e7fdc3232ce6f",
+  "controle_positif_f26.pl": "445dcbba391a2b22d2b3e8376257cfb0039b953b38597ba04a264c33cb2aeebb"
+ },
+ "outils_a7": {
+  "agreger.py": "beecc0c683d8df377f0a5b194e78d4c603508c7237346b68b2fc73a36d9a3c42",
+  "cas_par_cas.py": "fdaf341c6e5bdb9790a8b7d9f7c4dd1822f73c8d4c9068400304ccfac1cc907c",
+  "essai_ecartes_cp02.pl": "1d384d150bc32185e55fe3db651f1d6ce9d044439a8e27685efb58d3372ea817",
+  "extraire_monde.pl": "ba36555df21bf61fba0f0fc7ac0f5cc2c062694961d56bc783b84cabf754aa25",
+  "f2_couche_c.pl": "1a0d91fde2044e05cd88c31a847a731f05afb4459b3c1682a2c3b82792876f39",
+  "f2_run.pl": "13ba12b7f0d89a91a9f5da8b98f12283856b38a054f99e10d8b304b432cedd61",
+  "hook_run.pl": "98c6f08bb0875af5fac844098c68818340392758c04848bcec804f299bfcf30a",
+  "juge_monde.py": "d3a724867fecd28f504b83a22fb08d7c6863fb7da63eabef882246fbf0534610",
+  "lancer_fichier.sh": "487bf6776d872be498de994c6ac3947c027ed2fa5fdd96f0afc41c635b22a258",
+  "manifeste.py": "e75556fc2516045220890fbbab039b9596e993f47bdc81e5b7ba81de3d0fca95",
+  "mesure_o1.py": "dfdcd24d8eba7dd7a301ecb7b130b017fcbad400c0b1d37be17f4089ef34cdef",
+  "mesure_o2.py": "d0d9f325fc54fa4f667ef319635e4942312ef0dbad6b6c4f38764cb9a405dc48",
+  "mesurer_mc.py": "6674e7e627945954d727f4383ff70eb4b91679943f196af4a1ab59eb002c1fdd",
+  "obs_noyau.pl": "a86b277abd415e1614335e64d8849f5360f94ae6a04097a24a59b62d422dffc8",
+  "relancer_o1_o2.sh": "d6554f9bec249da464f7c714eca488f890bcbc7c308cbf318b6d37074df3077a",
+  "relancer_o2_f2.sh": "bbce63b368b01bf8ad3e6a2994c5da072a61b0d80ef4f13f4e71bc8ebc2c660b",
+  "table_mutants.py": "017dc45cc8aca94b5535d0922d290864140756b9d590d05f2eb80a7e5015591a"
+ },
+ "mutants": {
+  "MC1": "8e6832a5de88a6f901050bb8572fd04270360711e54c9ebcffca665f3726cf1a",
+  "MC2": "b2acd1a0c6533a1ac0fa2e8980ab550b999e3ab3d2986e980bce39f521f0565d",
+  "MC3": "7e7f749bb89153496f6d7ec76a7ce79d3958c88ca3ec4706d9d8813f33ab768a",
+  "MC4": "667ef596e5d34ca58367f7d44c3d4105e640a21a710dc406b6acad23cedd90e9",
+  "MC5": "7ff8bd58e6fb56dd0cc4ed7127dcb6aed0f7b923c749e97d36ecfe36a28518a6",
+  "MN1": "7b6c5fbb79a28aca93f908834f9733676bf9212f1229641b4d450a959bad643c",
+  "MN10": "9536e1cb76f0f25842d3c3a81bbc2ffad20e09592d241f81a732d4fdd73020be",
+  "MN11": "9736e6d3bcee9bb5e05efa95e17ce3f0200272ee39c6493551b0b49617a674f8",
+  "MN12": "f2a2587ca747bc58248354fca708168e175f3ea995cad622cfaa3948dbaadc89",
+  "MN13": "d92e73558d057687b81be55f7de6a1400ff9dacb87a6d98d6c36df730a49489c",
+  "MN14": "10feb4301b87f001b35eb2ba355a8471adc9ea448e9bff837d68b8d5ec7f97ef",
+  "MN15": "d135487119626330c127da91b643e589a987dfa189c926787f5a4bf19ef26f6c",
+  "MN16": "a22e8efe3a35bce0c2208a05cbcd24788f1558273ff6ba0540195b7c3d32dc6f",
+  "MN2": "671b4d33159708d5b11deb4eb542a3e641ac74d0502f711af5f6fc742bb92d0c",
+  "MN3": "cbde1f459a0be9813695de1a58da461fb034356b08064df0aa8881422dad9ba0",
+  "MN3b": "16968436d80fb320dce843b1a97d8fb07d507ecc38b9600cfff9b13362af65e5",
+  "MN4": "d18b7c5578f4b3e57f76909f1492f613ef8516aeae57001397b2ad3b364525ea",
+  "MN5": "abdf51a542a43195fb56664025dcafda8a681adff3b442539d70952399a6e1b8",
+  "MN6": "f41ac096c451a0ea1ec801f017d48c1e7379fdfe751b091f8475bc1d9959c79a",
+  "MN6a": "587b6caf79dce4feae3dbafa9cb02a3149665cd319d1b3017b6015dbd101f633",
+  "MN6b": "a5cc293e20e7a82bb954bf2f51b19a6be5109bae09f4cade037c57cd91537942",
+  "MN7": "ac3e371e6df03311e5a82e9abfbf2bb334c3913219a5ecfc5165369b5ab83a40",
+  "MN8": "2261b240432ff1262b874b38f6886453a543ffbeab3e95ff3424fba4d04594f6",
+  "MN9": "3a79b9e05034a8d414989e69a8eec6666f87d43d7461364315bdd4fccbbe2fab",
+  "MO1": "b6cc080a54c6bd1fe8e3600004cbba4cbab6064e5f5fdf71692ab13f0dc34f17",
+  "MO2": "0e23f52451140d85cbaa3ed09f0e4ac4660cda70bbe7026b2c248f93eb966bfd",
+  "MO3": "8d7ee1ed237b55d72f7e79460a4183a74e371dd868f0b969394b25372664c940",
+  "MO4": "cfe9a5707dd49e9e1c79c89bdc4abef2b79472a7d6835b81b61aa4b934b9e39c",
+  "MO5": "cfe5b47edb86ed5827cae66e5524054e187eb52886fe1b67731e8ac76376bb7f"
+ }
+}

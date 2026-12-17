@@ -1,0 +1,1519 @@
+{
+ "n_instances": 55974,
+ "diff": {
+  "comparees": 55403,
+  "types": {},
+  "exemples": []
+ },
+ "o1_non_calcule": {
+  "None": 55403,
+  "fondement_absent_ou_multiple": 562,
+  "interrupteur_ou_politique": 9
+ },
+ "o2": {
+  "cible/f1": {
+   "evalue": 16,
+   "s4_n": 10,
+   "s4_prudence": 2,
+   "cause:hyp:designation": 2,
+   "s1_n": 8,
+   "aff2_code_n": 4,
+   "aff2_sigma_n": 4
+  },
+  "cible/f2": {
+   "evalue": 12,
+   "s1_n": 16,
+   "aff2_code_n": 8,
+   "aff2_sigma_n": 8,
+   "s4_n": 2
+  },
+  "cible/f3": {
+   "evalue": 16,
+   "s1_n": 10,
+   "aff2_code_n": 5,
+   "aff2_sigma_n": 5,
+   "s4_n": 6,
+   "s4_prudence": 2,
+   "cause:hyp:designation": 2
+  },
+  "cible/f4": {
+   "evalue": 18,
+   "s1_n": 16,
+   "aff2_code_n": 8,
+   "aff2_sigma_n": 8,
+   "s2_n": 2,
+   "aff3_noyau_non_applicable": 2,
+   "aff3_potentiel_o1_non_applicable": 2,
+   "s4_n": 2
+  },
+  "cible/f5": {
+   "evalue": 10,
+   "s1_n": 4,
+   "aff2_code_n": 2,
+   "aff2_sigma_n": 2,
+   "s4_n": 6,
+   "s4_prudence": 4,
+   "cause:hyp:designation": 4,
+   "hors_fragment": 2,
+   "sans_resultat_noyau": 3
+  },
+  "cible/f6": {
+   "evalue": 13,
+   "s1_n": 8,
+   "aff2_code_n": 4,
+   "aff2_sigma_n": 4,
+   "s4_n": 3,
+   "s4_prudence": 1,
+   "cause:hyp:connaissance_non_attestee": 1
+  },
+  "cible/f7": {
+   "evalue": 12,
+   "s1_n": 8,
+   "aff2_code_n": 4,
+   "aff2_sigma_n": 4,
+   "s4_n": 6,
+   "s4_prudence": 6,
+   "cause:hyp:designation": 5,
+   "hors_fragment": 4,
+   "s2_n": 2,
+   "aff3_noyau_applicable": 2,
+   "aff3_ecartee_noyau_applicable": 2,
+   "aff3_potentiel_o1_applicable": 2,
+   "aff3_potentiel_o1_identifie": 2,
+   "aff3_ecartee_potentiel_o1_applicable": 2,
+   "aff3_ecartee_potentiel_o1_identifie": 2,
+   "cause:hyp:connaissance_non_attestee": 1
+  },
+  "cible/f8": {
+   "evalue": 33,
+   "s2_n": 3,
+   "aff3_noyau_non_applicable": 3,
+   "aff3_potentiel_o1_non_applicable": 3,
+   "s1_n": 22,
+   "aff2_code_n": 11,
+   "aff2_sigma_n": 11,
+   "f3p2_n": 1,
+   "f3p2_confirme": 1,
+   "sans_resultat_noyau": 4
+  },
+  "cible/f9": {
+   "hors_fragment": 18,
+   "sans_resultat_noyau": 1
+  },
+  "cible/f10": {
+   "evalue": 1,
+   "s4_n": 1,
+   "s4_prudence": 1,
+   "cause:hyp:designation": 1,
+   "sans_resultat_noyau": 11
+  },
+  "genere/f1": {
+   "evalue": 6000,
+   "s1_n": 4476,
+   "aff2_code_n": 2238,
+   "aff2_sigma_n": 2238,
+   "s4_n": 3176,
+   "s4_prudence": 1718,
+   "cause:hyp:designation": 1718
+  },
+  "genere/f2": {
+   "evalue": 6000,
+   "s1_n": 7860,
+   "aff2_code_n": 3930,
+   "aff2_sigma_n": 3930,
+   "s4_n": 2070
+  },
+  "genere/f3": {
+   "evalue": 6000,
+   "s1_n": 1746,
+   "aff2_code_n": 873,
+   "aff2_sigma_n": 873,
+   "s4_n": 3000,
+   "s4_prudence": 873,
+   "cause:hyp:designation": 873
+  },
+  "genere/f4": {
+   "evalue": 6000,
+   "s1_n": 5100,
+   "aff2_code_n": 2550,
+   "aff2_sigma_n": 2550,
+   "s2_n": 988,
+   "aff3_noyau_applicable": 538,
+   "aff3_ecartee_noyau_applicable": 538,
+   "aff3_potentiel_o1_applicable": 538,
+   "aff3_potentiel_o1_identifie": 538,
+   "aff3_ecartee_potentiel_o1_applicable": 538,
+   "aff3_ecartee_potentiel_o1_identifie": 538,
+   "s4_n": 1486,
+   "s4_prudence": 470,
+   "cause:hyp:designation": 470,
+   "aff3_noyau_non_applicable": 450,
+   "aff3_potentiel_o1_non_applicable": 450
+  },
+  "genere/f5": {
+   "evalue": 6000,
+   "s1_n": 7944,
+   "aff2_code_n": 3972,
+   "aff2_sigma_n": 3972,
+   "s4_n": 1656,
+   "s4_prudence": 1656,
+   "cause:hyp:designation": 1656
+  },
+  "genere/f6": {
+   "evalue": 6000,
+   "s4_n": 4086,
+   "s1_n": 496,
+   "aff2_code_n": 248,
+   "aff2_sigma_n": 248,
+   "s4_prudence": 546,
+   "cause:hyp:connaissance_non_attestee": 389,
+   "cause:hyp:connaissance_contestee": 157
+  },
+  "genere/f7": {
+   "evalue": 6000,
+   "s1_n": 9620,
+   "aff2_code_n": 4810,
+   "aff2_sigma_n": 4810,
+   "s4_n": 870,
+   "s4_prudence": 870,
+   "cause:hyp:designation": 435,
+   "s2_n": 320,
+   "aff3_noyau_applicable": 320,
+   "aff3_ecartee_noyau_applicable": 320,
+   "aff3_potentiel_o1_applicable": 320,
+   "aff3_potentiel_o1_identifie": 320,
+   "aff3_ecartee_potentiel_o1_applicable": 320,
+   "aff3_ecartee_potentiel_o1_identifie": 320,
+   "cause:hyp:connaissance_non_attestee": 266,
+   "cause:hyp:connaissance_contestee": 169
+  },
+  "genere/f8": {
+   "evalue": 6000,
+   "s1_n": 3890,
+   "aff2_code_n": 1945,
+   "aff2_sigma_n": 1945,
+   "s2_n": 225,
+   "aff3_noyau_non_applicable": 191,
+   "aff3_potentiel_o1_non_applicable": 191,
+   "s4_n": 294,
+   "aff3_noyau_applicable": 34,
+   "aff3_ecartee_noyau_applicable": 34,
+   "aff3_potentiel_o1_applicable": 34,
+   "aff3_potentiel_o1_identifie": 34,
+   "aff3_ecartee_potentiel_o1_applicable": 34,
+   "aff3_ecartee_potentiel_o1_identifie": 34,
+   "f3p2_n": 526,
+   "f3p2_confirme": 526
+  },
+  "genere/f9": {
+   "hors_fragment": 6000
+  },
+  "genere/f10": {
+   "sans_resultat_noyau": 1573,
+   "evalue": 227,
+   "s4_n": 227,
+   "s4_prudence": 227,
+   "cause:hyp:designation": 227
+  }
+ },
+ "o2_hors_fragment_raisons": {
+  "atome_requete_hors_fragment:type": 6024,
+  "borne:atomes_requete": 2
+ },
+ "o2_violations": [],
+ "o2_n_violations": 0,
+ "o2_totaux": {
+  "cible": {
+   "evalue": 131,
+   "s4_n": 36,
+   "s4_prudence": 16,
+   "cause:hyp:designation": 14,
+   "s1_n": 92,
+   "aff2_code_n": 46,
+   "aff2_sigma_n": 46,
+   "s2_n": 7,
+   "aff3_noyau_non_applicable": 5,
+   "aff3_potentiel_o1_non_applicable": 5,
+   "hors_fragment": 24,
+   "sans_resultat_noyau": 19,
+   "cause:hyp:connaissance_non_attestee": 2,
+   "aff3_noyau_applicable": 2,
+   "aff3_ecartee_noyau_applicable": 2,
+   "aff3_potentiel_o1_applicable": 2,
+   "aff3_potentiel_o1_identifie": 2,
+   "aff3_ecartee_potentiel_o1_applicable": 2,
+   "aff3_ecartee_potentiel_o1_identifie": 2,
+   "f3p2_n": 1,
+   "f3p2_confirme": 1
+  },
+  "genere": {
+   "evalue": 48227,
+   "s1_n": 41132,
+   "aff2_code_n": 20566,
+   "aff2_sigma_n": 20566,
+   "s4_n": 16865,
+   "s4_prudence": 6360,
+   "cause:hyp:designation": 5379,
+   "s2_n": 1533,
+   "aff3_noyau_applicable": 892,
+   "aff3_ecartee_noyau_applicable": 892,
+   "aff3_potentiel_o1_applicable": 892,
+   "aff3_potentiel_o1_identifie": 892,
+   "aff3_ecartee_potentiel_o1_applicable": 892,
+   "aff3_ecartee_potentiel_o1_identifie": 892,
+   "aff3_noyau_non_applicable": 641,
+   "aff3_potentiel_o1_non_applicable": 641,
+   "cause:hyp:connaissance_non_attestee": 655,
+   "cause:hyp:connaissance_contestee": 326,
+   "f3p2_n": 526,
+   "f3p2_confirme": 526,
+   "hors_fragment": 6000,
+   "sans_resultat_noyau": 1573
+  }
+ },
+ "f2": {
+  "cible/f1": {
+   "n": 8,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 8,
+   "outil_n": 8,
+   "outil_egal": 8,
+   "outil_concordant": 8,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "cible/f2": {
+   "n": 6,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 6,
+   "outil_n": 6,
+   "outil_egal": 6,
+   "outil_concordant": 6,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "cible/f3": {
+   "n": 8,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 8,
+   "outil_n": 8,
+   "outil_egal": 8,
+   "outil_concordant": 8,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "cible/f4": {
+   "n": 9,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 9,
+   "outil_n": 9,
+   "outil_egal": 9,
+   "outil_concordant": 9,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "cible/f5": {
+   "n": 6,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 6,
+   "outil_n": 6,
+   "outil_egal": 6,
+   "outil_concordant": 6,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "cible/f6": {
+   "n": 7,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 7,
+   "outil_n": 7,
+   "outil_egal": 7,
+   "outil_concordant": 7,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "cible/f7": {
+   "n": 8,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 8,
+   "outil_n": 8,
+   "outil_egal": 8,
+   "outil_concordant": 8,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "cible/f8": {
+   "n": 19,
+   "aretes": 11,
+   "isole": 10,
+   "chemin": 1,
+   "paires_sans_arete": 0,
+   "declares": 11,
+   "avec_conflit": 11,
+   "declares_egal_o1": 19,
+   "outil_n": 19,
+   "outil_egal": 19,
+   "outil_concordant": 19,
+   "outil_paires": 11,
+   "outil_couples_ind": 12,
+   "outil_couples_cles": 9,
+   "outil_composantes": 11
+  },
+  "cible/f9": {
+   "n": 9,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 9,
+   "outil_n": 9,
+   "outil_egal": 9,
+   "outil_concordant": 9,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "cible/f10": {},
+  "genere/f1": {
+   "n": 3000,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 3000,
+   "outil_n": 3000,
+   "outil_egal": 3000,
+   "outil_concordant": 3000,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "genere/f2": {
+   "n": 3000,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 3000,
+   "outil_n": 3000,
+   "outil_egal": 3000,
+   "outil_concordant": 3000,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "genere/f3": {
+   "n": 3000,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 3000,
+   "outil_n": 3000,
+   "outil_egal": 3000,
+   "outil_concordant": 3000,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "genere/f4": {
+   "n": 3000,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 3000,
+   "outil_n": 3000,
+   "outil_egal": 3000,
+   "outil_concordant": 3000,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "genere/f5": {
+   "n": 3000,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 3000,
+   "outil_n": 3000,
+   "outil_egal": 3000,
+   "outil_concordant": 3000,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "genere/f6": {
+   "n": 3000,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 3000,
+   "outil_n": 3000,
+   "outil_egal": 3000,
+   "outil_concordant": 3000,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "genere/f7": {
+   "n": 3000,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 3000,
+   "outil_n": 3000,
+   "outil_egal": 3000,
+   "outil_concordant": 3000,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "genere/f8": {
+   "n": 3000,
+   "aretes": 2429,
+   "isole": 1654,
+   "chemin": 775,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "avec_conflit": 2429,
+   "outil_n": 3000,
+   "outil_egal": 3000,
+   "outil_concordant": 3000,
+   "outil_paires": 2429,
+   "outil_couples_ind": 2853,
+   "outil_couples_cles": 1380,
+   "outil_composantes": 2429,
+   "declares_egal_o1": 571
+  },
+  "genere/f9": {
+   "n": 3000,
+   "aretes": 0,
+   "isole": 0,
+   "chemin": 0,
+   "paires_sans_arete": 0,
+   "declares": 0,
+   "declares_egal_o1": 3000,
+   "outil_n": 3000,
+   "outil_egal": 3000,
+   "outil_concordant": 3000,
+   "outil_paires": 0,
+   "outil_couples_ind": 0,
+   "outil_couples_cles": 0,
+   "outil_composantes": 0
+  },
+  "genere/f10": {}
+ },
+ "f2_attestees_seules": {
+  "n": 27301,
+  "conflit": 0,
+  "outil_conflit": 0
+ },
+ "f8_variante_vs_o1": {
+  "direct": {
+   "n": 956,
+   "avec": 956,
+   "sans": 0,
+   "iso": 956,
+   "chem": 0,
+   "paire": 0
+  },
+  "symetrique": {
+   "n": 273,
+   "avec": 0,
+   "sans": 273,
+   "iso": 0,
+   "chem": 0,
+   "paire": 0
+  },
+  "chemin": {
+   "n": 775,
+   "avec": 775,
+   "sans": 0,
+   "iso": 0,
+   "chem": 775,
+   "paire": 0
+  },
+  "saul": {
+   "n": 274,
+   "avec": 274,
+   "sans": 0,
+   "iso": 274,
+   "chem": 0,
+   "paire": 0
+  },
+  "sans_conflit": {
+   "n": 298,
+   "avec": 0,
+   "sans": 298,
+   "iso": 0,
+   "chem": 0,
+   "paire": 0
+  },
+  "direct_par_pas_certain": {
+   "n": 424,
+   "avec": 424,
+   "sans": 0,
+   "iso": 424,
+   "chem": 0,
+   "paire": 0
+  }
+ },
+ "f2p2": {
+  "cible/f1": {},
+  "cible/f2": {},
+  "cible/f3": {},
+  "cible/f4": {},
+  "cible/f5": {},
+  "cible/f6": {},
+  "cible/f7": {},
+  "cible/f8": {
+   "n": 11,
+   "egal": 4,
+   "plus_fort": 1,
+   "pf:etablie->non_certifiee": 1,
+   "meme_force_statut_different": 4,
+   "nc:non_certifiee->inconnue": 3,
+   "nc:non_certifiee->ecartee": 1,
+   "moins_fort": 2,
+   "mf:inconnue->etablie": 1,
+   "moins_fort_inc6": 1,
+   "mf:non_certifiee->etablie": 1
+  },
+  "cible/f9": {},
+  "cible/f10": {},
+  "genere/f1": {},
+  "genere/f2": {},
+  "genere/f3": {},
+  "genere/f4": {},
+  "genere/f5": {},
+  "genere/f6": {},
+  "genere/f7": {},
+  "genere/f8": {
+   "n": 2429,
+   "meme_force_statut_different": 666,
+   "nc:non_certifiee->inconnue": 441,
+   "moins_fort": 850,
+   "moins_fort_inc6": 526,
+   "mf:non_certifiee->etablie": 526,
+   "egal": 751,
+   "nc:non_certifiee->ecartee": 225,
+   "plus_fort": 162,
+   "pf:etablie->non_certifiee": 162,
+   "mf:inconnue->etablie_sous_hypotheses": 110,
+   "mf:inconnue->etablie": 214
+  },
+  "genere/f9": {},
+  "genere/f10": {}
+ },
+ "f3": {
+  "cible/f1": {
+   "n": 8,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "cible/f2": {
+   "n": 6,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "cible/f3": {
+   "n": 8,
+   "l_tot": 2,
+   "l_arete": 0,
+   "inst_l_tot": 1,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 1,
+   "l_arete_vraie": 0,
+   "statut_perdu": 1,
+   "perdu_vers:non_certifiee": 1,
+   "arete_diff_sans": 1
+  },
+  "cible/f4": {
+   "n": 9,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "cible/f5": {
+   "n": 6,
+   "l_tot": 2,
+   "l_arete": 0,
+   "inst_l_tot": 1,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 2,
+   "l_arete_vraie": 0,
+   "statut_perdu": 1,
+   "perdu_vers:non_certifiee": 1,
+   "arete_diff_sans": 1
+  },
+  "cible/f6": {
+   "n": 7,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "cible/f7": {
+   "n": 8,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "cible/f8": {
+   "n": 19,
+   "l_tot": 3,
+   "l_arete": 1,
+   "inst_l_tot": 2,
+   "inst_l_arete": 1,
+   "l_tot_vraie": 3,
+   "l_arete_vraie": 1,
+   "perte_hors_inc6": 1,
+   "hors_inc6:inconnue->etablie": 1,
+   "statut_perdu": 2,
+   "perdu_vers:non_certifiee": 2,
+   "arete_diff_sans": 1
+  },
+  "cible/f9": {
+   "n": 9,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "cible/f10": {},
+  "genere/f1": {
+   "n": 3000,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "genere/f2": {
+   "n": 3000,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "genere/f3": {
+   "n": 3000,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "genere/f4": {
+   "n": 3000,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "genere/f5": {
+   "n": 3000,
+   "l_tot": 2166,
+   "l_arete": 0,
+   "inst_l_tot": 1083,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 1560,
+   "l_arete_vraie": 0,
+   "statut_perdu": 780,
+   "perdu_vers:non_certifiee": 780,
+   "arete_diff_sans": 1083
+  },
+  "genere/f6": {
+   "n": 3000,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "genere/f7": {
+   "n": 3000,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "genere/f8": {
+   "n": 3000,
+   "l_tot": 1358,
+   "l_arete": 526,
+   "inst_l_tot": 942,
+   "inst_l_arete": 526,
+   "l_tot_vraie": 1291,
+   "l_arete_vraie": 526,
+   "statut_perdu": 942,
+   "perdu_vers:non_certifiee": 942,
+   "arete_diff_sans": 416,
+   "perte_hors_inc6": 324,
+   "hors_inc6:inconnue->etablie_sous_hypotheses": 110,
+   "hors_inc6:inconnue->etablie": 214
+  },
+  "genere/f9": {
+   "n": 3000,
+   "l_tot": 0,
+   "l_arete": 0,
+   "inst_l_tot": 0,
+   "inst_l_arete": 0,
+   "l_tot_vraie": 0,
+   "l_arete_vraie": 0
+  },
+  "genere/f10": {}
+ },
+ "f26": {
+  "cible/f1": {
+   "n": 8,
+   "o1_2": 0,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 8,
+   "hook_2": 0,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 8,
+   "p1_inst": 5
+  },
+  "cible/f2": {
+   "n": 6,
+   "o1_2": 0,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 6,
+   "hook_2": 0,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 6,
+   "p1_inst": 1
+  },
+  "cible/f3": {
+   "n": 8,
+   "o1_2": 0,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 8,
+   "hook_2": 0,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 8
+  },
+  "cible/f4": {
+   "n": 9,
+   "o1_2": 4,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 9,
+   "hook_2": 4,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 9,
+   "p1_inst": 2
+  },
+  "cible/f5": {
+   "n": 6,
+   "o1_2": 1,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 6,
+   "hook_2": 1,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 6,
+   "p1_inst": 2
+  },
+  "cible/f6": {
+   "n": 7,
+   "o1_2": 0,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 7,
+   "hook_2": 0,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 7,
+   "p1_inst": 2
+  },
+  "cible/f7": {
+   "n": 8,
+   "o1_2": 0,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 8,
+   "hook_2": 0,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 8,
+   "p1_inst": 2
+  },
+  "cible/f8": {
+   "n": 19,
+   "o1_2": 3,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 19,
+   "hook_2": 3,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 19
+  },
+  "cible/f9": {
+   "n": 9,
+   "o1_2": 9,
+   "o1_inc": 5,
+   "crit_a": 5,
+   "inc_postulat": 1,
+   "inst_avec_inc": 5,
+   "hook_n": 9,
+   "hook_2": 9,
+   "hook_inc": 5,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 9,
+   "p1_inst": 1
+  },
+  "cible/f10": {},
+  "genere/f1": {
+   "n": 3000,
+   "o1_2": 0,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 3000,
+   "hook_2": 0,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 3000,
+   "p1_inst": 1762
+  },
+  "genere/f2": {
+   "n": 3000,
+   "o1_2": 0,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 3000,
+   "hook_2": 0,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 3000,
+   "p1_inst": 1035
+  },
+  "genere/f3": {
+   "n": 3000,
+   "o1_2": 0,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 3000,
+   "hook_2": 0,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 3000
+  },
+  "genere/f4": {
+   "n": 3000,
+   "o1_2": 959,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 3000,
+   "hook_2": 959,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 3000,
+   "p1_inst": 124
+  },
+  "genere/f5": {
+   "n": 3000,
+   "o1_2": 1794,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 3000,
+   "hook_2": 1794,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 3000,
+   "p1_inst": 859
+  },
+  "genere/f6": {
+   "n": 3000,
+   "o1_2": 0,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 3000,
+   "hook_2": 0,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 3000,
+   "p1_inst": 1242
+  },
+  "genere/f7": {
+   "n": 3000,
+   "o1_2": 747,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 3000,
+   "hook_2": 747,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 3000
+  },
+  "genere/f8": {
+   "n": 3000,
+   "o1_2": 448,
+   "o1_inc": 0,
+   "crit_a": 0,
+   "inc_postulat": 0,
+   "inst_avec_inc": 0,
+   "hook_n": 3000,
+   "hook_2": 448,
+   "hook_inc": 0,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 3000
+  },
+  "genere/f9": {
+   "n": 3000,
+   "o1_2": 2781,
+   "o1_inc": 277,
+   "crit_a": 277,
+   "inc_postulat": 91,
+   "inst_avec_inc": 277,
+   "hook_n": 3000,
+   "hook_2": 2781,
+   "hook_inc": 277,
+   "alertes": 0,
+   "hook_erreurs": 0,
+   "accord": 3000,
+   "p1_inst": 379
+  },
+  "genere/f10": {}
+ },
+ "attestees_seules": {
+  "cible/f1": {
+   "n": 8,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  },
+  "cible/f2": {
+   "n": 6,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  },
+  "cible/f3": {
+   "n": 8,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 1,
+   "ci": 0
+  },
+  "cible/f4": {
+   "n": 9,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 4,
+   "ci": 0
+  },
+  "cible/f5": {
+   "n": 6,
+   "lt": 1,
+   "la": 0,
+   "inc": 0,
+   "c2": 1,
+   "ci": 0
+  },
+  "cible/f6": {
+   "n": 6,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  },
+  "cible/f7": {
+   "n": 8,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  },
+  "cible/f8": {
+   "n": 14,
+   "lt": 1,
+   "la": 0,
+   "inc": 0,
+   "c2": 3,
+   "ci": 0
+  },
+  "cible/f9": {
+   "n": 8,
+   "lt": 0,
+   "la": 0,
+   "inc": 5,
+   "c2": 8,
+   "ci": 5
+  },
+  "cible/f10": {
+   "n": 1,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  },
+  "genere/f1": {
+   "n": 3000,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  },
+  "genere/f2": {
+   "n": 3000,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  },
+  "genere/f3": {
+   "n": 3000,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  },
+  "genere/f4": {
+   "n": 3000,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 959,
+   "ci": 0
+  },
+  "genere/f5": {
+   "n": 3000,
+   "lt": 1083,
+   "la": 0,
+   "inc": 0,
+   "c2": 1794,
+   "ci": 0
+  },
+  "genere/f6": {
+   "n": 3000,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  },
+  "genere/f7": {
+   "n": 3000,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 747,
+   "ci": 0
+  },
+  "genere/f8": {
+   "n": 3000,
+   "lt": 349,
+   "la": 0,
+   "inc": 0,
+   "c2": 1099,
+   "ci": 0
+  },
+  "genere/f9": {
+   "n": 3000,
+   "lt": 0,
+   "la": 0,
+   "inc": 277,
+   "c2": 2781,
+   "ci": 277
+  },
+  "genere/f10": {
+   "n": 227,
+   "lt": 0,
+   "la": 0,
+   "inc": 0,
+   "c2": 0,
+   "ci": 0
+  }
+ },
+ "g6": {
+  "cible/f1": {
+   "n": 16
+  },
+  "cible/f2": {
+   "n": 12,
+   "codes_postulat": 2,
+   "codes_cloture": 2,
+   "normal_exploitable": 2,
+   "etabli_cloture": 2
+  },
+  "cible/f3": {
+   "n": 16
+  },
+  "cible/f4": {
+   "n": 18,
+   "codes_postulat": 2,
+   "normal_exploitable": 2,
+   "etabli_autre": 2
+  },
+  "cible/f5": {
+   "n": 15
+  },
+  "cible/f6": {
+   "n": 13,
+   "codes_postulat": 1,
+   "codes_cloture": 1
+  },
+  "cible/f7": {
+   "n": 16,
+   "codes_postulat": 9,
+   "codes_cloture": 9,
+   "normal_exploitable": 8,
+   "etabli_cloture": 8
+  },
+  "cible/f8": {
+   "n": 37
+  },
+  "cible/f9": {
+   "n": 19,
+   "codes_postulat": 2,
+   "codes_cloture": 2
+  },
+  "cible/f10": {
+   "n": 12
+  },
+  "genere/f1": {
+   "n": 6000,
+   "codes_postulat": 1212,
+   "codes_cloture": 1212,
+   "normal_exploitable": 1212,
+   "etabli_cloture": 1212
+  },
+  "genere/f2": {
+   "n": 6000,
+   "codes_postulat": 3536,
+   "normal_exploitable": 2788,
+   "etabli_autre": 832,
+   "codes_cloture": 1956,
+   "etabli_cloture": 1956
+  },
+  "genere/f3": {
+   "n": 6000
+  },
+  "genere/f4": {
+   "n": 6000,
+   "codes_postulat": 1240,
+   "codes_cloture": 1146,
+   "normal_exploitable": 958,
+   "etabli_cloture": 864,
+   "etabli_autre": 94
+  },
+  "genere/f5": {
+   "n": 6000,
+   "codes_postulat": 756,
+   "codes_cloture": 756,
+   "normal_exploitable": 756,
+   "etabli_cloture": 756
+  },
+  "genere/f6": {
+   "n": 6000,
+   "codes_postulat": 546,
+   "codes_cloture": 546
+  },
+  "genere/f7": {
+   "n": 6000,
+   "codes_postulat": 4025,
+   "codes_cloture": 4025,
+   "normal_exploitable": 3590,
+   "etabli_cloture": 3590
+  },
+  "genere/f8": {
+   "n": 6000,
+   "codes_postulat": 336,
+   "codes_cloture": 336,
+   "normal_exploitable": 288,
+   "etabli_cloture": 288
+  },
+  "genere/f9": {
+   "n": 6000,
+   "codes_postulat": 1360,
+   "codes_cloture": 1360,
+   "normal_exploitable": 1088,
+   "etabli_cloture": 1088
+  },
+  "genere/f10": {
+   "n": 1800
+  }
+ },
+ "qa": {
+  "ca_03": {
+   "statut": "etablie",
+   "g6": {
+    "applicable": true,
+    "codes": [
+     {
+      "exploitable": true,
+      "notation": "ca_03",
+      "postulats": [
+       "p_clot_david"
+      ],
+      "raison": "etabli, complet, sans hypothèse, compilation complète",
+      "statut": "etabli"
+     }
+    ]
+   },
+   "ecartes": 0,
+   "refutations_o1": []
+  },
+  "f2_04": {
+   "statut": "etablie",
+   "g6": {
+    "applicable": true,
+    "codes": [
+     {
+      "exploitable": true,
+      "notation": "f2_04",
+      "postulats": [
+       "p_alias_jh",
+       "p_clot_jerome"
+      ],
+      "raison": "etabli, complet, sans hypothèse, compilation complète",
+      "statut": "etabli"
+     }
+    ]
+   },
+   "ecartes": 0,
+   "refutations_o1": []
+  },
+  "f4_03": {
+   "statut": "etablie",
+   "g6": {
+    "applicable": true,
+    "codes": [
+     {
+      "exploitable": true,
+      "notation": "f4_03",
+      "postulats": [
+       "p_dist_ej"
+      ],
+      "raison": "etabli, complet, sans hypothèse, compilation complète",
+      "statut": "etabli"
+     }
+    ]
+   },
+   "ecartes": 0,
+   "refutations_o1": []
+  },
+  "f7_01": {
+   "statut": "etablie",
+   "g6": {
+    "applicable": true,
+    "codes": [
+     {
+      "exploitable": true,
+      "notation": "f7_01",
+      "postulats": [
+       "p_clot_jean"
+      ],
+      "raison": "etabli, complet, sans hypothèse, compilation complète",
+      "statut": "etabli"
+     }
+    ]
+   },
+   "ecartes": 0,
+   "refutations_o1": []
+  },
+  "cp_01": {
+   "statut": "etablie",
+   "g6": {
+    "applicable": true,
+    "codes": [
+     {
+      "exploitable": true,
+      "notation": "cp_01",
+      "postulats": [
+       "p_roi"
+      ],
+      "raison": "etabli, complet, sans hypothèse, compilation complète",
+      "statut": "etabli"
+     }
+    ]
+   },
+   "ecartes": 0,
+   "refutations_o1": []
+  },
+  "cp_02": {
+   "statut": "ecartee",
+   "g6": {
+    "applicable": false
+   },
+   "ecartes": 1,
+   "refutations_o1": [
+    {
+     "postulats": [
+      "p_clot_david",
+      "p_clot_goliath"
+     ],
+     "raisons": [
+      [
+       "documentaire",
+       "bible"
+      ]
+     ],
+     "sigma": {
+      "x": "e1",
+      "y": "e2"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,68 @@
+Warning: /tmp/wt-ca/oedipamaas/socle/satisfaction.pl:85:
+Warning:    /tmp/wt-ca/oedipamaas/socle/satisfaction.pl:87:89: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/requetes.pl:9:
+Warning:    /tmp/wt-ca/oedipamaas/socle/requetes.pl:9:111: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/assertions.pl:10:
+Warning:    /tmp/wt-ca/oedipamaas/socle/assertions.pl:14:26: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/preference.pl:40:
+Warning:    /tmp/wt-ca/oedipamaas/socle/preference.pl:50:26: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/empreinte_code.pl:42:
+Warning:    /tmp/wt-ca/oedipamaas/socle/empreinte_code.pl:56:30: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/satisfaction_reference.pl:37:
+Warning:    /tmp/wt-ca/oedipamaas/socle/satisfaction_reference.pl:38:76: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/verificateur.pl:29:
+Warning:    /tmp/wt-ca/oedipamaas/socle/verificateur.pl:29:98: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/sortie_noyau.pl:74:
+Warning:    /tmp/wt-ca/oedipamaas/socle/sortie_noyau.pl:76:81: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/protocole.pl:45:
+Warning:    /tmp/wt-ca/oedipamaas/socle/protocole.pl:69:25: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/renforcement.pl:56:
+Warning:    /tmp/wt-ca/oedipamaas/socle/renforcement.pl:58:101: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/analyse_corrigee.pl:69:
+Warning:    /tmp/wt-ca/oedipamaas/socle/analyse_corrigee.pl:70:72: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/codage.pl:96:
+Warning:    /tmp/wt-ca/oedipamaas/socle/codage.pl:96:98: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/normalisation.pl:45:
+Warning:    /tmp/wt-ca/oedipamaas/socle/normalisation.pl:45:116: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/connaissances_en.pl:6:
+Warning:    /tmp/wt-ca/oedipamaas/socle/connaissances_en.pl:6:117: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/connaissances_commun.pl:3:
+Warning:    /tmp/wt-ca/oedipamaas/socle/connaissances_commun.pl:3:37: Illegal multibyte Sequence
+Warning: /tmp/wt-ca/oedipamaas/socle/connaissances_fr.pl:6:
+Warning:    /tmp/wt-ca/oedipamaas/socle/connaissances_fr.pl:6:117: Illegal multibyte Sequence
+ksa1 : 174 instances -> /home/user/donnees/campagne_a/KSA-2/ksa1/instances.jsonl
+f1 graine 17120001 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f1_17120001.jsonl
+f1 graine 17120002 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f1_17120002.jsonl
+f1 graine 17120003 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f1_17120003.jsonl
+f2 graine 17120001 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f2_17120001.jsonl
+f2 graine 17120002 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f2_17120002.jsonl
+f2 graine 17120003 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f2_17120003.jsonl
+f3 graine 17120001 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f3_17120001.jsonl
+f3 graine 17120002 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f3_17120002.jsonl
+f3 graine 17120003 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f3_17120003.jsonl
+f4 graine 17120001 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f4_17120001.jsonl
+f4 graine 17120002 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f4_17120002.jsonl
+f4 graine 17120003 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f4_17120003.jsonl
+f5 graine 17120001 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f5_17120001.jsonl
+f5 graine 17120002 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f5_17120002.jsonl
+f5 graine 17120003 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f5_17120003.jsonl
+f6 graine 17120001 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f6_17120001.jsonl
+f6 graine 17120002 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f6_17120002.jsonl
+f6 graine 17120003 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f6_17120003.jsonl
+f7 graine 17120001 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f7_17120001.jsonl
+f7 graine 17120002 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f7_17120002.jsonl
+f7 graine 17120003 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f7_17120003.jsonl
+f8 graine 17120001 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f8_17120001.jsonl
+f8 graine 17120002 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f8_17120002.jsonl
+f8 graine 17120003 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f8_17120003.jsonl
+f9 graine 17120001 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f9_17120001.jsonl
+f9 graine 17120002 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f9_17120002.jsonl
+f9 graine 17120003 : 1000 cas, 2000 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f9_17120003.jsonl
+f10 graine 17120001 : 300 cas, 600 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f10_17120001.jsonl
+f10 graine 17120002 : 300 cas, 600 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f10_17120002.jsonl
+f10 graine 17120003 : 300 cas, 600 instances -> /home/user/donnees/campagne_a/KSA-2/generes/f10_17120003.jsonl
+manifeste -> /home/user/donnees/campagne_a/KSA-2/manifeste.json
+
+real	0m58.498s
+user	0m57.212s
+sys	0m0.892s
