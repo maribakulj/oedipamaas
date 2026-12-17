@@ -344,10 +344,16 @@ corrigee(Specs, Texte, Ph0, Ph) :-
     requetes_iconclass:analyse_corrigee(en, Texte, Ph0, Ph).
 mot_trait(Ph, I, K, V) :- mot_(Ph, I, mot(_, _, _, _, Tr, _, _, _, _)), memberchk(K=V, Tr).
 
-% « hermit reading in the wilderness » : « in » devient le rôle lieu, rien n'est perdu : la réécriture est gardée
+% « hermit reading in the wilderness » : lot 3 : (SPEC_LOT3_DETECTEURS.md § 3, F-33) « in » est dans lieu_case/1 : le rôle lieu efface la préposition, qui n'est plus tenue pour
+% couverte ; la perte est nommée, la réécriture du gérondif est abandonnée (gerondif_non_reecrit(perte([in]))). L'attendu d'avant (réécriture gardée) tombe par la décision du § 3.
 test(rien_de_perdu_la_reecriture_est_gardee) :-
     corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(reading, reading, 'NOUN', 0, root), f(in, in, 'ADP', 5, case),
               f(the, the, 'DET', 5, det), f(wilderness, wilderness, 'NOUN', 2, nmod)], 'hermit reading in the wilderness', _, Ph),
+    \+ mot_trait(Ph, 2, 'Reecrit', gerondif),                                       % lot 3 : abandonnée (avant : réécriture gardée)
+    mot_trait(Ph, 2, 'NonReecrit', perte(Pertes)), assertion(Pertes == [in]).
+% lot 3 : le cas qui garde la réécriture : rien n'est perdu (aucune préposition à couvrir) ; les assertions d'avant, sur ce cas
+test(rien_de_perdu_sans_preposition_la_reecriture_est_gardee) :-
+    corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(dancing, dancing, 'NOUN', 0, root)], 'hermit dancing', _, Ph),     % « dancing » : intransitif (« reading » ferait un patient possible)
     mot_trait(Ph, 2, 'Reecrit', gerondif), \+ mot_trait(Ph, 2, 'NonReecrit', _).
 
 % « hermit reading in the wilderness, kneeling » : « kneeling », participe d'un gérondif nom, était une propriété ; sous un
@@ -384,11 +390,25 @@ test(preposition_perdue_malgre_un_autre_role_de_meme_classe) :-
               f(the, the, 'DET', 5, det), f(banquet, banquet, 'NOUN', 2, nmod)], 'Salome dancing by the banquet', _, Ph),
     mot_(Ph, 2, mot(2, dancing, dancing, 'NOUN', _, 0, root, _, _)),
     mot_trait(Ph, 2, 'NonReecrit', perte(Pertes)), memberchk(by, Pertes).
-% la même phrase avec « before » : le lien devient un rôle... « before » est une préposition de lieu ; rien n'est perdu
+% la même phrase avec « before » : lot 3 : (SPEC_LOT3_DETECTEURS.md § 3) « before » est dans lieu_case/1 : plus couverte par le rôle lieu : perte([before]), réécriture abandonnée
+% (avant : « le lien devient un rôle, rien n'est perdu, réécriture gardée »)
 test(preposition_de_lieu_gardee) :-
     corrigee([f('Salome', 'Salome', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root), f(before, before, 'ADP', 4, case),
               f('Herod', 'Herod', 'PROPN', 2, nmod)], 'Salome dancing before Herod', _, Ph),
-    mot_trait(Ph, 2, 'Reecrit', gerondif).
+    \+ mot_trait(Ph, 2, 'Reecrit', gerondif),                                       % lot 3 : abandonnée (avant : réécriture gardée)
+    mot_trait(Ph, 2, 'NonReecrit', perte(Pertes)), assertion(Pertes == [before]).
+
+% lot 3 : (§ 3) pertes_de_contribution/3, la comparaison elle-même, sur des contributions écrites à la main (r(Prép, Compl)-Prép avant ; ro(Rôle, Compl)-Rôle après).
+% Une préposition de lieu_case/1 ou d'instrument_case/1 n'est plus couverte par le rôle lieu / instrument ; une préposition HORS de ces deux listes (agent_case/1 : « by »,
+% « par ») reste couverte par son rôle agent, comme avant ; sans rôle du même complément, elle est perdue.
+test(lot3_lieu_et_instrument_ne_sont_plus_couverts, [forall(member(P-Ro, [in-lieu, on-lieu, before-lieu, near-lieu, dans-lieu, devant-lieu, with-instrument, avec-instrument]))]) :-
+    requetes_iconclass:pertes_de_contribution([r(P, e)-P], [ro(Ro, e)-Ro], Pertes), assertion(Pertes == [P]).
+test(lot3_hors_lieu_et_instrument_reste_couverte, [forall(member(P-Ro, [by-agent, par-agent]))]) :-
+    requetes_iconclass:pertes_de_contribution([r(P, e)-P], [ro(Ro, e)-Ro], Pertes), assertion(Pertes == []).
+test(lot3_role_d_un_autre_complement_ne_couvre_pas, [forall(member(P-Ro, [by-agent, in-lieu]))]) :-
+    requetes_iconclass:pertes_de_contribution([r(P, e)-P], [ro(Ro, autre)-Ro], Pertes), assertion(Pertes == [P]).
+test(lot3_contribution_encore_presente_n_est_pas_perdue) :-
+    requetes_iconclass:pertes_de_contribution([r(in, e)-in], [r(in, e)-in], Pertes), assertion(Pertes == []).
 
 % l'abstention vaut pour la définition entière : un autre gérondif réécrit sans perte est rendu à l'analyse d'origine, tracé de même
 test(abstention_de_la_definition_entiere) :-
