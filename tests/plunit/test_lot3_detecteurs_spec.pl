@@ -27,7 +27,11 @@
                                  (§ 2) contre l'index d'après, compte nul de prépositions introuvables sur les lignes compilee.
     UN INDEX ABSENT FAIT ÉCHOUER LE TEST AVEC UN MESSAGE « EN ATTENTE DE L'INDEX » (jamais de saut silencieux).
 
-    VARIABLES D'ENVIRONNEMENT : OEDIPAMAAS_BASE (défaut /home/user/donnees/base : wordnet.qlf, ressources.qlf, libelles_lus.pl) ;
+    SANS BASE. Sans OEDIPAMAAS_BASE (absente ou vide), les groupes qui demandent la base (tous ceux marqués « ressources » ou « lectures de la base » ci-dessus) sont
+    SAUTÉS, chacun avec un message sur la sortie d'erreur (comme la CI, qui n'a pas la base) ; lot3_listes_du_lecteur et lot3_remplace ne demandent rien et tournent.
+    Avec OEDIPAMAAS_BASE donnée, rien n'est sauté : une ressource, libelles_lus.pl ou un index manquant, ou un index d'après périmé, fait ÉCHOUER le test.
+
+    VARIABLES D'ENVIRONNEMENT : OEDIPAMAAS_BASE (sans défaut : dossier avec wordnet.qlf, ressources.qlf, libelles_lus.pl ; absente = groupes sautés) ;
     OEDIPAMAAS_INDEX_AVANT_LOT3 (index après lot 2 ; défaut /home/user/scratch/prolog-engineer_lot2/base_apres/requetes_index.pl) ;
     OEDIPAMAAS_INDEX_APRES_LOT3 (index reconstruit ; défaut /home/user/scratch/prolog-engineer_lot3/base_apres/requetes_index.pl) ;
     OEDIPAMAAS_MESURE_LOT3 (dossier lot3_mesures/prepositions_lieu/ ; défaut : celui de l'étude) ;
@@ -78,7 +82,33 @@ avec_c21(Etat, But) :-
 % Les ressources, les lectures, les index : conditions et chargements
 % ================================================================================================================================
 
-base_dir(B) :- ( getenv('OEDIPAMAAS_BASE', B0), B0 \== '' -> B = B0 ; B = '/home/user/donnees/base' ).
+% base_dir(-B) : le dossier de la base DONNÉ par l'environnement ; il n'y a pas de défaut (un défaut ferait lire une base locale sans que l'environnement la donne).
+% Une variable absente ou vide = « environnement sans base » : les groupes qui demandent la base sont SAUTÉS, avec un message (base_donnee/1).
+% Une variable donnée = « base donnée » : une ressource, une lecture ou un index qui manque (ou un index périmé) fait ÉCHOUER le test.
+base_dir(B) :- getenv('OEDIPAMAAS_BASE', B0), B0 \== '', B = B0.
+
+% base_donnee(+Groupe) : condition des groupes qui demandent la base. PL-Unit capte la sortie d'une condition et la jette quand elle échoue : le message du saut est
+% donc écrit au chargement (annoncer_sauts/0, ci-dessous), jamais ici. Un groupe absent de groupe_avec_base/1 est une erreur (la liste et les begin_tests restent d'accord).
+groupe_avec_base(lot3_c20_synthetiques).
+groupe_avec_base(lot3_c21_synthetiques).
+groupe_avec_base(lot3_invariants).
+groupe_avec_base(lot3_generateurs).
+groupe_avec_base(lot3_gerondif_reel).
+groupe_avec_base(lot3_lignes_reelles).
+groupe_avec_base(lot3_index_complet).
+base_donnee(Groupe) :-
+    (   groupe_avec_base(Groupe) -> true
+    ;   throw(error(existence_error(groupe_avec_base, Groupe), context(base_donnee/1, 'groupe absent de groupe_avec_base/1')))
+    ),
+    base_dir(_).
+
+% annoncer_sauts : sans base donnée, chaque groupe sauté le dit sur la sortie d'erreur (jamais de saut silencieux)
+:- initialization(annoncer_sauts).
+annoncer_sauts :-
+    (   base_dir(_) -> true
+    ;   forall(groupe_avec_base(G),
+               format(user_error, "test_lot3_detecteurs_spec : groupe ~w SAUTE : OEDIPAMAAS_BASE absente (environnement sans base) ; avec une base donnee, une ressource ou un index manquant fait ECHOUER le test~n", [G]))
+    ).
 env_ou(Var, Defaut, V) :- ( getenv(Var, V0), V0 \== '' -> V = V0 ; V = Defaut ).
 
 % WordNet, ressources et morphologie : ce que la lecture corrigée exige (aucun K Iconclass : iconclass.qlf n'est jamais chargé)
@@ -127,7 +157,7 @@ c21_attendu :- env_ou('OEDIPAMAAS_C21_ATTENDU', oui, V), V \== non.
 :- initialization(avertir).
 avertir :-
     ( c21_attendu -> C21 = oui ; C21 = non ),
-    format(user_error, "test_lot3_detecteurs_spec : les groupes lot3_lignes_reelles, lot3_gerondif_reel et lot3_index_complet exigent libelles_lus.pl et les index (absents : le test ECHOUE, il n'est jamais saute) ; C21 attendu : ~w~n", [C21]).
+    format(user_error, "test_lot3_detecteurs_spec : avec OEDIPAMAAS_BASE, les groupes lot3_lignes_reelles, lot3_gerondif_reel et lot3_index_complet exigent libelles_lus.pl et les index (absents : le test ECHOUE) ; sans OEDIPAMAAS_BASE ils sont sautes, avec un message ; C21 attendu : ~w~n", [C21]).
 
 % ================================================================================================================================
 % Les graines
@@ -401,7 +431,7 @@ test(forme_de_la_raison) :-
 % Groupe : C20 sur des lectures écrites à la main
 % ================================================================================================================================
 
-:- begin_tests(lot3_c20_synthetiques, [setup(charger_ressources)]).
+:- begin_tests(lot3_c20_synthetiques, [condition(base_donnee(lot3_c20_synthetiques)), setup(charger_ressources)]).
 
 % ---------------------------------------------------------------- positifs
 % positif : chacune des 14 prépositions de lieu_case, dans sa langue, lue sur le mot du complément (direct) : la raison exacte, la ligne n'est pas compilee
@@ -554,7 +584,7 @@ test(c20_limite_ligne_invalide) :-
 % Groupe : C21 et l'interrupteur
 % ================================================================================================================================
 
-:- begin_tests(lot3_c21_synthetiques, [setup(charger_ressources)]).
+:- begin_tests(lot3_c21_synthetiques, [condition(base_donnee(lot3_c21_synthetiques)), setup(charger_ressources)]).
 % positif : « avec », « with » réduits à `instrument` : la raison exacte, la ligne n'est pas compilee
 test(c21_positif_avec_with, [forall(member(L-P, [fr-avec, en-with]))]) :-
     ligne(positif, L, direct, P, instrument, rien, C0, C),
@@ -615,7 +645,7 @@ test(c21_interrupteur_debranche_ligne_lieu_et_instrument) :-
 % Groupe : les invariants (§ 1, § 4)
 % ================================================================================================================================
 
-:- begin_tests(lot3_invariants, [setup(charger_ressources)]).
+:- begin_tests(lot3_invariants, [condition(base_donnee(lot3_invariants)), setup(charger_ressources)]).
 % I1 : Q_s, Q_n, type et famille d'une ligne qui reçoit la raison sont inchangés (les détecteurs ne modifient jamais Q_s ni Q_n)
 test(q_s_et_q_n_inchangees, [forall(( member(L-P, [fr-devant, fr-sur, en-in, en-at, fr-avec, en-with]), member(Disp, [direct, ancetre, coordonne, relatif]) ))]) :-
     ( instr_ici(P) -> Role = instrument ; Role = lieu ),
@@ -694,7 +724,7 @@ attendu_tire(Att) :-
     random_member(Role, [lieu, lieu, instrument, patient]), pool_gen(L, Ps), random_member(Prep, Ps), random_member(Garde, [rien, rien, meme, autre, autre_prep]),
     ( attendu_gen(Role, Prep, Disp, Garde) -> Att = oui ; Att = non ).
 
-:- begin_tests(lot3_generateurs, [setup(charger_ressources)]).
+:- begin_tests(lot3_generateurs, [condition(base_donnee(lot3_generateurs)), setup(charger_ressources)]).
 test(graine_fixee) :- graine_fixee(S), avec_graine(S, serie_gen(60)).
 test(graine_variable) :- graine_variable(S), format(user_error, "generateurs:graine_variable graine ~d~n", [S]), avec_graine(S, serie_gen(60)).
 % garde de non-vacuité : le tirage donne des cas retenus ET des cas non retenus
@@ -745,7 +775,7 @@ test(une_perte_parmi_deux) :-
 perte_nonreecrit(Ph, Liste) :-
     member(phrase(Ms), Ph), member(mot(_, _, _, _, Tr, _, _, _, _), Ms), memberchk('NonReecrit'=perte(Liste), Tr), !.
 
-:- begin_tests(lot3_gerondif_reel, [setup(charger_lectures)]).
+:- begin_tests(lot3_gerondif_reel, [condition(base_donnee(lot3_gerondif_reel)), setup(charger_lectures)]).
 % positif : 73C72216 en (« Christ preaching in Sychar ») : « in » n'est plus couvert par le rôle lieu : la réécriture du gérondif est abandonnée, avec la trace
 test(t_73C72216_en_perd_la_reecriture) :-
     requetes_iconclass:lecture_corrigee('73C72216', en, Ph),
@@ -782,7 +812,7 @@ ligne_reelle(N, L, C0, C) :-
     index_lu(avant, Cs), member(C0, Cs), C0 = compilation(N, L, _, _, _, _, _, _), !,
     once(avec_c21(oui, appliquer_detecteurs([C0], [C]))).
 
-:- begin_tests(lot3_lignes_reelles, [setup(charger_lectures)]).
+:- begin_tests(lot3_lignes_reelles, [condition(base_donnee(lot3_lignes_reelles)), setup(charger_lectures)]).
 % positif : 73F223421 en (« preaching in the synagogue in Ephesus », § 2) : « in » est gardé sur Ephesus, perdu sur la synagogue : la raison est émise
 test(t_73F223421_en_preaching_in_the_synagogue_in_ephesus) :-
     ligne_reelle('73F223421', en, C0, C), assertion(c_statut(C0, compilee)),
@@ -823,7 +853,7 @@ raisons_apres(Apres, Rows) :-
               findall(P, member(relation_generalisee(P, Role), Rs), Ps0), Ps0 \== [], sort(Ps0, Ps) ), Rows0),
     sort(Rows0, Rows).
 
-:- begin_tests(lot3_index_complet, [setup(charger_lectures)]).
+:- begin_tests(lot3_index_complet, [condition(base_donnee(lot3_index_complet)), setup(charger_lectures)]).
 
 % § 4 : « compilee 11 048 -> 10 725 (-323 : 258 avec lieu, 71 avec instrument, 6 avec les deux) si C21 est activé ; sinon 11 048 - 258 = 10 790 »
 test(comptes_compilee_avant_apres) :-
