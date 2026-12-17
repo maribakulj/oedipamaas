@@ -264,6 +264,16 @@ rg(Rs, L) :- findall(P-R, member(relation_generalisee(P, R), Rs), L0), sort(L0, 
 % toute raison au nom du lot 3, quelle que soit son arité
 au_nom_du_lot(R) :- functor(R, relation_generalisee, _).
 bien_formee(relation_generalisee(P, R)) :- atom(P), memberchk(R, [lieu, instrument]).
+% lot 3 suite v4.2 : SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12 (L3-19, D5) : une préposition source introuvable pose la raison bloquante preposition_introuvable(Role), Role valant lieu ou
+% instrument. Elle est une raison du lot 3 (sa spécification l'a amendée) : bien formée, et jamais sur une compilee.
+bien_formee(preposition_introuvable(R)) :- memberchk(R, [lieu, instrument]).
+au_nom_du_lot_ou_introuvable(R) :- ( au_nom_du_lot(R) ; functor(R, preposition_introuvable, _) ), !.
+% lot 3 suite v4.2 : L-16 (SPEC_FUSION_M1.md v4.2 § 4.4, K-8) : le préfixe d'aspect (a<k>_) des variables citées par une raison n'est qu'un renommage ; les comparaisons de raisons d'avant se font modulo ce préfixe.
+sans_prefixe_aspect(T0, T) :-
+    (   atom(T0), atomic_list_concat([P1|Rest], '_', T0), Rest = [E|_], memberchk(E, [e, v]), atom_concat(a, Ds, P1), atom_number(Ds, _) -> atomic_list_concat(Rest, '_', T)
+    ;   compound(T0) -> T0 =.. [F|As], maplist(sans_prefixe_aspect, As, Bs), T =.. [F|Bs]
+    ;   T = T0 ).
+raison_conservee(R, Rs) :- sans_prefixe_aspect(R, Rn), member(X, Rs), sans_prefixe_aspect(X, Xn), Xn == Rn, !.
 % lot 3 suite : les effets des lots SUIVANTS (la suite du lot 3), reconnus par leur forme exacte ; ils ne sont pas du lot 3 et le lot 3 ne les juge pas.
 %   raisons : C22 genitif_de_nom_d_action/2, C23 suffisante_insatisfiable/2, L3-14 identite_hors_domaine/2 et renforcement_non_inscrit/1 ;
 %   note : apposition_fusionnee/3 (la fusion M1 change alors Q_s, jamais Q_n) ; erreurs de leurs détecteurs : detecteur_en_echec/1, detecteur_en_erreur/2 sur c22, c23, d_m1.
@@ -271,6 +281,8 @@ raison_de_la_suite(R) :- compound(R), functor(R, F, A), memberchk(F/A, [genitif_
                                                                           renforcement_non_inscrit/1, apposition_fusionnee/3]).
 raison_de_la_suite(detecteur_en_echec(D)) :- memberchk(D, [c22, c23, d_m1]).
 raison_de_la_suite(detecteur_en_erreur(D, _)) :- memberchk(D, [c22, c23, d_m1]).
+% lot 3 suite v4.2 : C9 rejoué après la fusion sur la forme quotient (SPEC_FUSION_M1.md v4.2 § 2.10, L3-20) : la raison bloquante divergence_des_langues_apres_fusion, une constante, n'est pas une note
+raison_de_la_suite(divergence_des_langues_apres_fusion).
 
 % isole_lot3(+Avant, +Apres, -ApresIsole) : « Apres » privé des seuls effets de la suite.
 %   (1) les raisons et notes de la suite qui ne sont PAS déjà dans la ligne d'avant sont retirées (une raison déjà présente avant reste : elle n'est pas de la suite) ;
@@ -287,6 +299,10 @@ isole_lot3(compilation(_, _, _, S0, _, St0, R0, F0), compilation(N, L, T, S, Ne,
     ->  St1 = compilee ; St1 = St ).
 % la ligne ne porte aucune raison du lot 3
 rg_vide(C) :- c_raisons(C, Rs), \+ ( member(R, Rs), au_nom_du_lot(R) ).
+% lot 3 suite v4.2 : D5 : la compilation C0 devient C par la seule raison preposition_introuvable(Role) (ajoutée à la fin) ; Q_s, Q_n, type et famille inchangés ; un statut compilee devient partielle, tout autre reste
+intro_pose(C0, C, Role) :-
+    c_requetes(C0, Q0), c_requetes(C, Q), Q0 == Q, c_raisons(C0, R0), c_raisons(C, R), append(R0, [preposition_introuvable(Role)], R),
+    c_statut(C0, S0), c_statut(C, S), ( S0 == compilee -> S == partielle ; S == S0 ).
 
 % ================================================================================================================================
 % L'oracle écrit ICI, d'après le § 2 de la spécification (sur la lecture corrigée et Q_s ; aucune connaissance K)
@@ -347,7 +363,10 @@ orc_atomes(Ts, F, Ats) :-
 orc_raisons(Ts, F, Rs) :-
     orc_atomes(Ts, F, Ats),
     findall(relation_generalisee(Lm, Role), ( member(at(Role, X, trouvee(Fo, Lm)), Ats), \+ gardee(F, X, Fo, Lm) ), Rs0),
-    sort(Rs0, Rs).
+    sort(Rs0, Rs1),
+    % lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12) : une préposition introuvable pose preposition_introuvable(Role), une fois par rôle, quelle que soit la garde
+    findall(preposition_introuvable(Role), member(at(Role, _, introuvable), Ats), Is0), sort(Is0, Is),
+    append(Rs1, Is, Rs).
 
 % ================================================================================================================================
 % Lecture de la liste de la mesure (le test différentiel du § 4) et de l'index
@@ -575,19 +594,23 @@ test(c20_negatif_role_lieu_avec_a) :-
     Ws = [ w('Abraham', 'Abraham', 'PROPN', [], 2, nsubj), w(prie, prier, 'VERB', ['VerbForm'='Fin', 'Tense'='Pres'], 0, root),
            w(à, à, 'ADP', [], 5, case), w(la, le, 'DET', ['Definite'='Def', 'PronType'='Art'], 5, det), w(maison, maison, 'NOUN', ['Number'='Sing'], 2, obl) ],
     At = [ nom(v(e_1_1), ['ABRAHAM']), type(v(e_1_5), maison), evenement(v(v_1_2), prier), role(v(v_1_2), agent, v(e_1_1)), role(v(v_1_2), lieu, v(e_1_5)) ],
-    synth(lieu_a, fr, Ws, At, compilee, [], C0, C), assertion(rg_vide(C)), assertion(C == C0).
+    % lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12) : « introuvable » pose preposition_introuvable(Role) : aucune relation_generalisee, la ligne est partielle, Q_s et Q_n inchangées.
+    synth(lieu_a, fr, Ws, At, compilee, [], C0, C), assertion(rg_vide(C)), assertion(intro_pose(C0, C, lieu)).
 % négatif : un rôle `lieu` sans aucune préposition trouvable (aucun `case` dans la lecture) : aucune raison (l'atome est compté à part par compiler_tout.pl)
 test(c20_negatif_preposition_introuvable, [forall(member(L, [fr, en]))]) :-
-    ligne(introuvable, L, aucun, dans, lieu, rien, C0, C), assertion(rg_vide(C)), assertion(C == C0).
+    % lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12) : « introuvable » pose preposition_introuvable(Role) : aucune relation_generalisee, la ligne est partielle, Q_s et Q_n inchangées.
+    ligne(introuvable, L, aucun, dans, lieu, rien, C0, C), assertion(rg_vide(C)), assertion(intro_pose(C0, C, lieu)).
 % négatif : une préposition de lieu sous un AUTRE rôle (patient, agent) : C20 ne lit que les atomes role(_, lieu, _)
 test(c20_negatif_autre_role, [forall(( member(Role, [patient, agent, destinataire]), member(L-P, [fr-sur, en-on]) ))]) :-
     ligne(autre_role, L, direct, P, Role, rien, C0, C), assertion(rg_vide(C)), assertion(C == C0).
 % négatif : un rôle `lieu` dont le `case` est « avec » / « with » (instrument_case, pas lieu_case) : pas de raison C20 pour lui
 test(c20_negatif_case_d_instrument_sous_role_lieu, [forall(member(L-P, [fr-avec, en-with]))]) :-
-    ligne(avec_lieu, L, direct, P, lieu, rien, C0, C), assertion(rg_vide(C)), assertion(C == C0).
+    % lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12) : « introuvable » pose preposition_introuvable(Role) : aucune relation_generalisee, la ligne est partielle, Q_s et Q_n inchangées.
+    ligne(avec_lieu, L, direct, P, lieu, rien, C0, C), assertion(rg_vide(C)), assertion(intro_pose(C0, C, lieu)).
 % négatif : les prépositions d'agent (par, by) et les autres (de, of) ne sont pas de lieu : aucune raison
 test(c20_negatif_prepositions_hors_liste, [forall(member(L-P, [fr-par, fr-de, fr-en, fr-à, en-by, en-of, en-to, en-from]))]) :-
-    ligne(hors_liste, L, direct, P, lieu, rien, C0, C), assertion(rg_vide(C)), assertion(C == C0).
+    % lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12) : « introuvable » pose preposition_introuvable(Role) : aucune relation_generalisee, la ligne est partielle, Q_s et Q_n inchangées.
+    ligne(hors_liste, L, direct, P, lieu, rien, C0, C), assertion(rg_vide(C)), assertion(intro_pose(C0, C, lieu)).
 
 % ---------------------------------------------------------------- cas limites
 % cas limite (§ 2 : « preaching in the synagogue in Ephesus ») : « in Ephesus » est gardé, « in the synagogue » est perdu : la raison est émise (la même
@@ -658,10 +681,12 @@ test(c21_limite_gardee_ailleurs_seulement, [forall(member(L-P, [fr-avec, en-with
     ligne(ailleurs, L, direct, P, instrument, autre, _, C), c_raisons(C, Rs), assertion(rg(Rs, [P-instrument])).
 % négatif : préposition introuvable (aucun `case`)
 test(c21_negatif_preposition_introuvable, [forall(member(L, [fr, en]))]) :-
-    ligne(introuvable, L, aucun, avec, instrument, rien, C0, C), assertion(rg_vide(C)), assertion(C == C0).
+    % lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12) : « introuvable » pose preposition_introuvable(Role) : aucune relation_generalisee, la ligne est partielle, Q_s et Q_n inchangées.
+    ligne(introuvable, L, aucun, avec, instrument, rien, C0, C), assertion(rg_vide(C)), assertion(intro_pose(C0, C, instrument)).
 % négatif : un rôle `instrument` dont le `case` est une préposition de LIEU (instrument_case seul pour C21) : aucune raison C21
 test(c21_negatif_case_de_lieu_sous_role_instrument, [forall(member(L-P, [fr-dans, fr-sur, en-in, en-on]))]) :-
-    ligne(lieu_instr, L, direct, P, instrument, rien, C0, C), assertion(rg_vide(C)), assertion(C == C0).
+    % lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12) : « introuvable » pose preposition_introuvable(Role) : aucune relation_generalisee, la ligne est partielle, Q_s et Q_n inchangées.
+    ligne(lieu_instr, L, direct, P, instrument, rien, C0, C), assertion(rg_vide(C)), assertion(intro_pose(C0, C, instrument)).
 % négatif : « avec » sous un autre rôle (patient) : pas de C21
 test(c21_negatif_autre_role, [forall(member(L-P, [fr-avec, en-with]))]) :-
     ligne(autre_role, L, direct, P, patient, rien, C0, C), assertion(rg_vide(C)), assertion(C == C0).
@@ -709,7 +734,9 @@ test(aucune_partielle_ne_devient_compilee, [forall(member(Rs0, [[non_lie([v(e_1_
     scene(fr, direct, dans, dans, Sc), Sc = sc(Ws, _, _, _, _, _), atomes_scene(Sc, lieu, [], At),
     synth(i2_avec, fr, Ws, At, partielle, Rs0, _, C), assertion(c_statut(C, partielle)),
     scene(fr, aucun, dans, dans, Sc2), Sc2 = sc(Ws2, _, _, _, _, _), atomes_scene(Sc2, lieu, [], At2),
-    synth(i2_sans, fr, Ws2, At2, partielle, Rs0, C0b, C2), assertion(c_statut(C2, partielle)), assertion(C2 == C0b).
+    synth(i2_sans, fr, Ws2, At2, partielle, Rs0, C0b, C2), assertion(c_statut(C2, partielle)),
+    % lot 3 suite v4.2 : la ligne « sans » n'a aucune préposition source (disposition aucun) : D5 lui ajoute preposition_introuvable(lieu), rien d'autre ; elle reste partielle
+    assertion(intro_pose(C0b, C2, lieu)).
 % I3 : une ligne compilee sans atome de lieu ni d'instrument est rendue strictement telle quelle (aucune raison du lot 3, aucun changement)
 test(compilee_sans_role_de_lieu_inchangee) :-
     scene(fr, direct, dans, dans, Sc), Sc = sc(Ws, X, E, A, N, V),
@@ -751,13 +778,20 @@ pool_prepositions(fr, [dans, sur, devant, derrière, sous, près, avec, de, à, 
 pool_prepositions(en, [in, on, before, behind, under, near, at, beside, with, of, to, by, from]).
 % « sans » sert de préposition gardée AUTRE (autre_prep) : on l'écarte du tirage de la préposition source pour ne pas la confondre
 pool_gen(L, Ps) :- pool_prepositions(L, Ps0), exclude(==(sans), Ps0, Ps).
+% lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12) : pour un atome lieu ou instrument, une préposition source INTROUVABLE (aucune disposition, ou une préposition source qui
+% n'est pas dans la liste du rôle) pose preposition_introuvable(Role), quelle que soit la garde ; elle n'est pas posée quand la source est trouvée (gardée ou perdue)
+attendu_introuvable(Role, Prep, Disp) :-
+    memberchk(Role, [lieu, instrument]),
+    \+ ( Disp \== aucun, ( Role == lieu, lieu_ici(Prep) ; Role == instrument, instr_ici(Prep) ) ).
 verifier_gen(L, Disp, Role, Prep, Garde) :-
     ligne(gen, L, Disp, Prep, Role, Garde, C0, C),
     c_raisons(C, Rs), rg(Rs, Obt),
     (   attendu_gen(Role, Prep, Disp, Garde) -> Att = [Prep-Role] ; Att = [] ),
-    (   Att == Obt -> true
-    ;   format(user_error, "generateur c20/c21 : ~q attendu ~q obtenu ~q~n", [g(L, Disp, Role, Prep, Garde), Att, Obt]), fail ),
-    (   Att == [] -> ( C == C0 -> true ; format(user_error, "generateur c20/c21 : ~q la ligne sans raison a change~n", [g(L, Disp, Role, Prep, Garde)]), fail )
+    (   attendu_introuvable(Role, Prep, Disp) -> AttI = [preposition_introuvable(Role)] ; AttI = [] ),
+    findall(Ri, ( member(Ri, Rs), Ri = preposition_introuvable(_) ), ObtI),
+    (   Att == Obt, AttI == ObtI -> true
+    ;   format(user_error, "generateur c20/c21 : ~q attendu ~q + ~q obtenu ~q + ~q~n", [g(L, Disp, Role, Prep, Garde), Att, AttI, Obt, ObtI]), fail ),
+    (   Att == [], AttI == [] -> ( C == C0 -> true ; format(user_error, "generateur c20/c21 : ~q la ligne sans raison a change~n", [g(L, Disp, Role, Prep, Garde)]), fail )
     ;   c_statut(C, partielle) -> true
     ;   format(user_error, "generateur c20/c21 : ~q la ligne avec raison n'est pas partielle~n", [g(L, Disp, Role, Prep, Garde)]), fail ).
 serie_gen(N) :-
@@ -780,6 +814,12 @@ test(graine_variable) :- graine_variable(S), format(user_error, "generateurs:gra
 % garde de non-vacuité : le tirage donne des cas retenus ET des cas non retenus
 test(non_vacuite) :-
     graine_fixee(S), avec_graine(S, ( findall(A, ( between(1, 60, _), attendu_tire(A) ), As), assertion(memberchk(oui, As)), assertion(memberchk(non, As)) )).
+% lot 3 suite v4.2 : garde de non-vacuité de D5 : le tirage donne des cas introuvables ET des cas trouvés
+test(non_vacuite_introuvable) :-
+    graine_fixee(S), avec_graine(S, ( findall(A, ( between(1, 60, _), random_member(Role, [lieu, lieu, instrument, patient]), random_member(Disp, [direct, ancetre, aucun]),
+                                                   random_member(L, [fr, en]), pool_gen(L, Ps), random_member(Prep, Ps),
+                                                   ( attendu_introuvable(Role, Prep, Disp) -> A = oui ; A = non ) ), As),
+                                      assertion(memberchk(oui, As)), assertion(memberchk(non, As)) )).
 :- end_tests(lot3_generateurs).
 
 % ================================================================================================================================
@@ -1008,12 +1048,12 @@ transition_violations(A, P, Vs) :-
             ;   StA == partielle, StP \== partielle, V = v(partielle_changee, N-L, StP)
             ;   memberchk(StA, [non_prise_en_charge, invalide]), StA \== StP, V = v(statut_change, N-L, StA, StP)
             ;   StA == compilee, \+ memberchk(StP, [compilee, partielle]), V = v(compilee_devenue, N-L, StP)
-            ;   Excep == non, memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RA), \+ memberchk(R, RP), V = v(raison_perdue, N-L, R)
-            ;   Excep == non, member(R, RP), \+ memberchk(R, RA), \+ bien_formee(R), V = v(raison_ajoutee_inattendue, N-L, R)
+            ;   Excep == non, memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RA), \+ raison_conservee(R, RP), V = v(raison_perdue, N-L, R)         % lot 3 suite v4.2 : modulo le préfixe d'aspect (L-16)
+            ;   Excep == non, member(R, RP), \+ raison_conservee(R, RA), \+ bien_formee(R), V = v(raison_ajoutee_inattendue, N-L, R)         % lot 3 suite v4.2 : modulo le préfixe d'aspect (L-16)
             ;   Excep == non, StA == compilee, StP == compilee, A \== P, V = v(compilee_inchangee_modifiee, N-L)
             ;   StA == compilee, StP == partielle, Excep == non, \+ ( member(R, RP), \+ memberchk(R, RA), bien_formee(R) ), V = v(partielle_sans_raison_du_lot, N-L)
-            ;   StP == compilee, member(R, RP), au_nom_du_lot(R), V = v(compilee_avec_raison_du_lot, N-L, R)
-            ;   member(R, RP), au_nom_du_lot(R), \+ bien_formee(R), V = v(raison_mal_formee, N-L, R)
+            ;   StP == compilee, member(R, RP), au_nom_du_lot_ou_introuvable(R), V = v(compilee_avec_raison_du_lot, N-L, R)         % lot 3 suite v4.2 : D5 comprise
+            ;   member(R, RP), au_nom_du_lot_ou_introuvable(R), \+ bien_formee(R), V = v(raison_mal_formee, N-L, R)
             ), Vs).
 test(invariants_sur_toutes_les_lignes) :-
     exiger_index(avant), exiger_index(apres),
@@ -1045,10 +1085,29 @@ test(les_deux_lignes_du_paragraphe_3_mesurees_et_rapportees) :-
 % aucune ligne compilee de l'index d'après ne porte de raison du lot 3 ; chaque raison du lot est sur une ligne partielle ou non_prise_en_charge
 test(aucune_compilee_avec_raison_du_lot) :-
     exiger_index(apres), index_lu(apres, Ps),
-    findall(N-L, ( member(compilation(N, L, _, _, _, compilee, Rs, _), Ps), member(R, Rs), au_nom_du_lot(R) ), Mal),
+    findall(N-L, ( member(compilation(N, L, _, _, _, compilee, Rs, _), Ps), member(R, Rs), au_nom_du_lot_ou_introuvable(R) ), Mal),         % lot 3 suite v4.2 : D5 comprise
     assertion(Mal == []),
-    findall(N-L-R, ( member(compilation(N, L, _, _, _, St, Rs, _), Ps), member(R, Rs), au_nom_du_lot(R), \+ memberchk(St, [partielle, non_prise_en_charge]) ), Mal2),
+    findall(N-L-R, ( member(compilation(N, L, _, _, _, St, Rs, _), Ps), member(R, Rs), au_nom_du_lot_ou_introuvable(R), \+ memberchk(St, [partielle, non_prise_en_charge]) ), Mal2),
     assertion(Mal2 == []).
+% lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12) : « La mesure du 17/12 la trouve sur 744 lignes, dont aucune compilee. » Une raison par rôle et par ligne, sur une ligne
+% qui a un atome de ce rôle ; le différentiel avec l'oracle écrit ici (orc_raisons/3) est fait par oracle_ici_egale_l_index_d_apres
+test(d5_744_lignes_aucune_compilee_une_seule_raison_par_role_et_sur_un_atome_de_ce_role) :-
+    exiger_index(apres), index_lu(apres, Ps),
+    findall(N-L, ( member(compilation(N, L, _, _, _, _, Rs, _), Ps), member(preposition_introuvable(_), Rs) ), Ls0), sort(Ls0, Ls), length(Ls, K),
+    format(user_error, "index_complet : D5 : ~d lignes portent preposition_introuvable~n", [K]),
+    assertion(K =:= 744),
+    findall(N-L, ( member(compilation(N, L, _, _, _, compilee, Rs, _), Ps), member(preposition_introuvable(_), Rs) ), MalC), assertion(MalC == []),
+    findall(N-L-Role, ( member(compilation(N, L, _, _, _, _, Rs, _), Ps), member(preposition_introuvable(Role), Rs), aggregate_all(count, member(preposition_introuvable(Role), Rs), Kr), Kr > 1 ), Dbl),
+    assertion(Dbl == []),
+    findall(N-L-Role, ( member(compilation(N, L, _, Su, _, _, Rs, _), Ps), member(preposition_introuvable(Role), Rs),
+                        \+ ( Su = requete(_, F), sub_term(S, F), nonvar(S), S = role(_, Role, _) ) ), SansAtome),
+    assertion(SansAtome == []),
+    findall(N-L-R, ( member(compilation(N, L, _, _, _, _, Rs, _), Ps), member(preposition_introuvable(R), Rs), \+ memberchk(R, [lieu, instrument]) ), MalF), assertion(MalF == []).
+test(d5_aucune_ligne_compilee_d_avant_ne_perd_son_statut_pour_une_preposition_introuvable_seule) :-
+    exiger_index(avant), exiger_index(apres), index_lu(avant, As), assoc_de(apres, AssP),
+    findall(N-L, ( member(compilation(N, L, _, _, _, compilee, _, _), As), get_assoc(N-L, AssP, Cs), member(compilation(_, _, _, _, _, _, Rs, _), Cs),
+                   member(preposition_introuvable(_), Rs) ), Mal),
+    assertion(Mal == []).
 % l'oracle écrit ici (§ 2, sur la lecture corrigée et Q_s) égale les raisons du lot 3 de l'index d'après, sur TOUTES les lignes à requête (compilee, partielle,
 % non_prise_en_charge : P-7) ; C21 débranché : seules les raisons de lieu sont attendues
 test(oracle_ici_egale_l_index_d_apres) :-
@@ -1056,13 +1115,13 @@ test(oracle_ici_egale_l_index_d_apres) :-
     findall(E, ( member(compilation(N, L, _, requete(_, F), _, St, Rs, _), Ps), memberchk(St, [compilee, partielle, non_prise_en_charge]),
                  sub_term(S, F), nonvar(S), S = role(_, R, _), memberchk(R, [lieu, instrument]),
                  jetons_lus(N, L, Ts), orc_raisons(Ts, F, Or0),
-                 ( c21_attendu -> Or = Or0 ; include([relation_generalisee(_, lieu)]>>true, Or0, Or) ),
-                 findall(Re, ( member(Re, Rs), au_nom_du_lot(Re) ), Eng0), sort(Eng0, Eng),
+                 ( c21_attendu -> Or = Or0 ; include([Rx]>>( Rx = relation_generalisee(_, lieu) ; Rx = preposition_introuvable(lieu) ), Or0, Or) ),
+                 findall(Re, ( member(Re, Rs), au_nom_du_lot_ou_introuvable(Re) ), Eng0), sort(Eng0, Eng),         % lot 3 suite v4.2 : D5 comprise (orc_raisons/3 la pose aussi)
                  (   member(Ra, Or), \+ memberchk(Ra, Eng), E = ecart(manquante, N-L, Ra)
                  ;   member(Ra, Eng), \+ memberchk(Ra, Or), E = ecart(surplus, N-L, Ra) ) ), Es0),
     sort(Es0, Es),
     % les lignes à raison du lot sans atome de lieu ou d'instrument : un surplus aussi
-    findall(ecart(surplus_sans_role, N-L, R), ( member(compilation(N, L, _, Su, _, _, Rs, _), Ps), member(R, Rs), au_nom_du_lot(R),
+    findall(ecart(surplus_sans_role, N-L, R), ( member(compilation(N, L, _, Su, _, _, Rs, _), Ps), member(R, Rs), au_nom_du_lot_ou_introuvable(R),
                                               \+ ( Su = requete(_, F), sub_term(S, F), nonvar(S), S = role(_, Ro, _), memberchk(Ro, [lieu, instrument]) ) ), Es1),
     append(Es, Es1, EsT), length(EsT, K),
     findall(Ty, member(ecart(Ty, _, _), EsT), Tys0), msort(Tys0, Tys), clumped(Tys, ParType),

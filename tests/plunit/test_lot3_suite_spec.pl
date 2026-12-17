@@ -58,7 +58,7 @@
 :- dynamic dossier_des_tests/1.
 :- prolog_load_context(directory, D), asserta(dossier_des_tests(D)).
 :- dynamic ressources_chargees/0, lectures_chargees/0, index_charge/1, ix/4, ix_statut/4, orc_charge/1, compteur_notation/1.
-:- dynamic o_paires_dm1/6, o_c23/4, o_lignes_m1/9, o_paires_communes/6, o_lignes_m1b/3, o_marque/4, o_tete/4, o_liste_c20_c21/2.
+:- dynamic o_paires_dm1/6, o_c23/4, o_lignes_m1/9, o_paires_communes/6, o_lignes_m1b/3, o_marque/4, o_tete/4, o_liste_c20_c21/2, o_c9f/8, o_c9q/4.
 
 % ================================================================================================================================
 % Chemins, messages, graines
@@ -195,6 +195,9 @@ orc_fichier(lignes_m1b, F) :- m1_dir('lignes_m1b_compilee_apres_lot2.tsv', F).
 orc_fichier(marques, F) :- cstar_dir('cstar_marques.tsv', F).
 orc_fichier(tetes, F) :- cstar_dir('relations_tetes.pl', F).
 orc_fichier(liste_c20_c21, F) :- chemin('lot3_mesures/prepositions_lieu/lignes_compilee_lieu_instrument.tsv', F).
+% lot 3 suite v4.2 : SPEC_FUSION_M1.md v4.2 § 2.10, mesures de l'oracle du quotient C9 (v4_2/c9f.out : une ligne par notation à fusion ; v4_2/c9q.out : les lignes fusionnées compilee avant le quotient)
+orc_fichier(c9f, F) :- m1_dir('m1/spec_fusion_v4/v4_2/c9f.out', F).
+orc_fichier(c9q, F) :- m1_dir('m1/spec_fusion_v4/v4_2/c9q.out', F).
 
 % les oracles sont rangés en faits indexés sur la notation :
 %   paires_dm1  : o_paires_dm1(N, L, Statut, X, Y, Dom)           c23 : o_c23(N, L, Statut, TemoinAtome)
@@ -210,6 +213,12 @@ charger_oracle(Nom) :-
 lire_oracle(tetes, F) :- !,
     (   exists_file(F) -> true ; echec_avec_message("test_lot3_suite_spec : oracle ~w absent : le test ECHOUE~n", [F]) ),
     setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_tetes(S), close(S)).
+% c9q.out n'a pas de ligne d'en-tête : toutes ses lignes sont des données
+lire_oracle(c9q, F) :- !,
+    (   exists_file(F) -> true ; echec_avec_message("test_lot3_suite_spec : oracle ~w absent : le test ECHOUE~n", [F]) ),
+    read_file_to_string(F, Str, [encoding(utf8)]),
+    split_string(Str, "\n", "\r", Ls0), exclude(==(""), Ls0, Ls),
+    forall(member(L0, Ls), ( decouper_ligne(L0, R), ligne_oracle(c9q, R, T) -> assertz(T) ; true )).
 lire_oracle(Nom, F) :-
     tsv_lignes(F, Rows),
     forall(member(R, Rows), ( ligne_oracle(Nom, R, T) -> assertz(T) ; true )).
@@ -227,6 +236,15 @@ ligne_oracle(paires_communes, [N0, L0, St0, X0, Y0, C0|_], o_paires_communes(N, 
 ligne_oracle(lignes_m1b, [N0, L0, _, _, Cl0|_], o_lignes_m1b(N, L, Cl)) :- maplist(champ, [N0, L0, Cl0], [N, L, Cl]).
 ligne_oracle(marques, [Num0, N0, L0, M0|_], o_marque(Num, N, L, M)) :- number_string(Num, Num0), number_string(M, M0), maplist(champ, [N0, L0], [N, L]).
 ligne_oracle(liste_c20_c21, [N0, L0|_], o_liste_c20_c21(N, L)) :- maplist(champ, [N0, L0], [N, L]).
+% o_c9f(N, StEn, FzEn, StFr, FzFr, B, Bq, Deja) : B = comparaison de C9 telle quelle après la fusion, Bq = sur la forme quotient (div ou egale), Deja = deja_c9 si C9 d'avant la fusion divergeait déjà
+ligne_oracle(c9f, [N0, E0, F0, B0, Bq0, D0], o_c9f(N, StEn, FzEn, StFr, FzFr, B, Bq, D)) :-
+    maplist(champ, [N0, D0], [N, D]),
+    split_string(E0, " ", "", ["en", SE, FE]), split_string(F0, " ", "", ["fr", SF, FF]),
+    split_string(B0, " ", "", ["b", B1]), split_string(Bq0, " ", "", ["bq", Bq1]),
+    maplist(champ, [SE, FE, SF, FF, B1, Bq1], [StEn, FzEn, StFr, FzFr, B, Bq]).
+% o_c9q(N, L, Quotient, Jumelle) : les lignes fusionnées (compilee avant le quotient) et le résultat du quotient (egale ou div) ; les notations « sans_jumelle_c9 » n'ont pas de ligne
+ligne_oracle(c9q, [N0, L0, _, _, Q0, J0], o_c9q(N, L, Q, J)) :-
+    maplist(champ, [N0, L0, J0], [N, L, J]), split_string(Q0, " ", "", ["quotient", Q1]), champ(Q1, Q).
 
 % ================================================================================================================================
 % Formules : atomes, conjoints de tête, variables (écrits ici d'après la spécification : SPEC_FUSION_M1_v1.md § 1.1 « atome de Q_s » et § 3.1)
@@ -281,6 +299,18 @@ remplacer_id(F, _, F).
 suite_seule([C0], C) :- fidelite:corriger_lot3_suite([C0], [C]).
 fusion_seule(C0, C) :- fusion_apposition:corriger_appositions([C0], [C]).
 chaine(C0, C) :- fidelite:corriger_lot3_suite([C0], [C1]), fusion_apposition:corriger_appositions([C1], [C]).
+% lot 3 suite v4.2 : la chaîne complète de l'index d'après la suite, au niveau de la NOTATION (SPEC_FUSION_M1.md v4.2 § 2.10 : « dans les deux chaînes, après corriger_appositions/2 ») :
+% D5 (corriger_lot3/2 : préposition introuvable), la suite (C22, C23, L3-14), la fusion, puis le quotient C9 sur les deux lignes de la notation
+chaine_notation(Cs0, Cs) :-
+    fidelite:corriger_lot3(Cs0, Cs1), fidelite:corriger_lot3_suite(Cs1, Cs2),
+    fusion_apposition:corriger_appositions(Cs2, Cs3), fusion_apposition:corriger_divergence_apres_fusion(Cs3, Cs).
+% deux compilations égales : mêmes champs, mêmes raisons modulo le préfixe d'aspect (L-16 : l'index d'après la suite renomme les variables d'aspect des raisons ; la chaîne rejouée part des lignes
+% de l'index du lot 3, qui ne les renomment pas) : raisons sans variable exactes dans l'ordre, raisons à variable comme ensemble
+compilations_egales_modulo_aspect(compilation(N, L, T, S, Ne, St, Rs1, Fa), compilation(N, L, T, S2, Ne2, St, Rs2, Fa2)) :-
+    sans_prefixe_aspect(S, Sx), sans_prefixe_aspect(S2, S2x), Sx == S2x,
+    sans_prefixe_aspect(Ne, Nex), sans_prefixe_aspect(Ne2, Ne2x), Nex == Ne2x,
+    Fa == Fa2,
+    separer_raisons(Rs1, F1, C1), separer_raisons(Rs2, F2, C2), F1 == F2, C1 == C2.
 
 est_note_fusion(R) :- nonvar(R), R = apposition_fusionnee(_, _, _).
 notes_fusion(Rs, Ns) :- include(est_note_fusion, Rs, Ns).
@@ -344,14 +374,24 @@ verdict_lemme(L, T, V) :-
     (   cstar:cstar_tete(L, T) -> V = oui
     ;   downcase_atom(T, Tm), ( cstar_base:base_lemme(L, Tm, _, _, _) ; cstar:ajoute(L, Tm, _) ; cstar:exclu(_, L, Tm) ) -> V = non
     ;   V = inconnu ).
+% renommer_r_en_g(+RaisonsDeLaLigne, +Attendues, -Renommees) : les notes apposition_fusionnee(G, R, _) de la ligne ; chaque variable R citée par une raison de la suite attendue devient G (K-7)
+renommer_r_en_g(Rs, Atts, Rens) :-
+    findall(R-G, member(apposition_fusionnee(G, R, _), Rs), Ps),
+    maplist(renommer_raison(Ps), Atts, Rens).
+renommer_raison(Ps, genitif_de_nom_d_action(A, B), genitif_de_nom_d_action(A1, B1)) :- !, renommer_var(Ps, A, A1), renommer_var(Ps, B, B1).
+renommer_raison(_, R, R).
+renommer_var(Ps, V, W) :- ( memberchk(V-G, Ps) -> W = G ; W = V ).
 % genitif_attendu(+Langue, +Atomes, -Raisons, -Ignorees) : § 7 : relation(N, P, X) avec P dans {de, of, 's} et le lemme de la tête N satisfait C* (cstar.pl, sans K) ; les têtes à plusieurs types
 % (la spécification est muette) et celles d'un lemme que l'oracle ne connaît pas sont ignorées : Ignorees = [N-Cause, ...]
-genitif_attendu(L, As, Rs, Ignorees) :-
+% lot 3 suite v4.2 : D6 (DECISIONS L3-19) : C22 couvre aussi les formes contractées « du », « des » et « d' »
+prepositions_c22([de, of, '\'s', du, des, 'd\'']).
+genitif_attendu(L, As, Rs, Ignorees) :- prepositions_c22(Ps), genitif_attendu(Ps, L, As, Rs, Ignorees).
+genitif_attendu(Ps, L, As, Rs, Ignorees) :-
     findall(genitif_de_nom_d_action(N, X),
-            ( member(relation(v(N), P, v(X)), As), memberchk(P, [de, of, '\'s']), types_de(As, N, [T]), atom(T), verdict_lemme(L, T, oui) ), Rs0),
+            ( member(relation(v(N), P, v(X)), As), memberchk(P, Ps), types_de(As, N, [T]), atom(T), verdict_lemme(L, T, oui) ), Rs0),
     sort(Rs0, Rs),
     findall(N-Cause,
-            ( member(relation(v(N), P, _), As), memberchk(P, [de, of, '\'s']), types_de(As, N, Ts),
+            ( member(relation(v(N), P, _), As), memberchk(P, Ps), types_de(As, N, Ts),
               (   Ts = [_, _|_] -> Cause = plusieurs_types ; Ts = [T], atom(T), verdict_lemme(L, T, inconnu) -> Cause = lemme_inconnu(T) ) ), Ig0),
     sort(Ig0, Ignorees).
 
@@ -415,10 +455,11 @@ test(index_lot2_est_celui_du_lot_2) :-                        % SPEC_LOT3_DETECT
 test(index_lot3_est_celui_du_lot_3) :-                         % § 4 : 11 048 -> 10 725
     exiger_index(lot3), nb_compilee(lot3, K), assertion(K == 10725).
 
-test(index_suite_est_a_jour_et_porte_les_comptes_de_l_orchestrateur) :-   % DECISIONS L3-18 : 10 725 -> 9 296 (en 4 858)
-    exiger_index(suite), nb_compilee(suite, K), assertion(K == 9296),
-    nb_compilee(suite, en, KEn), assertion(KEn == 4858),
-    nb_compilee(suite, fr, KFr), assertion(KFr == 4438).
+% lot 3 suite v4.2 : le quotient C9 (SPEC_FUSION_M1 v4.2 § 2.10) retire 16 lignes compilee : 9 296 -> 9 280 (en 4 858 -> 4 853, fr 4 438 -> 4 427) ; DECISIONS L3-20, L3-22
+test(index_suite_est_a_jour_et_porte_les_comptes_de_l_orchestrateur) :-   % DECISIONS L3-18 : 10 725 -> 9 296 (en 4 858) ; v4.2 : 9 280
+    exiger_index(suite), nb_compilee(suite, K), assertion(K == 9280),
+    nb_compilee(suite, en, KEn), assertion(KEn == 4853),
+    nb_compilee(suite, fr, KFr), assertion(KFr == 4427).
 
 test(les_trois_index_ont_les_memes_lignes) :-                  % L-15 : les clés de l'index sont identiques avant et après
     exiger_index(lot2), exiger_index(lot3), exiger_index(suite),
@@ -448,6 +489,21 @@ test(positif_tete_ajoutee_fr_trois_prepositions) :-             % § 3 : prophé
     forall(member(P, [de, of, '\'s']),
            ( ligne_genitive(fr, P, 'prophétie', compilee, C0), suite_seule([C0], C),
              raisons_c22(C, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_5)]), statut_de(C, St), assertion(St == partielle) )).
+% lot 3 suite v4.2 : D6 (DECISIONS L3-19) : « du », « des » et « d' » sont des formes contractées de « de » : la perte démontrée n'y doit pas rester sans signalement
+test(d6_positif_formes_contractees_du_des_d_apostrophe) :-
+    forall(member(P, [du, des, 'd\'']),
+           ( ligne_genitive(fr, P, 'prophétie', compilee, C0), suite_seule([C0], C),
+             raisons_c22(C, Rs), assertion(P-Rs == P-[genitif_de_nom_d_action(e_1_2, e_1_5)]), statut_de(C, St), assertion(St == partielle) )).
+test(d6_positif_formes_contractees_sur_partielle_et_non_prise_en_charge, [forall(member(St, [partielle, non_prise_en_charge]))]) :-
+    forall(member(P, [du, des, 'd\'']),
+           ( ligne_genitive(fr, P, 'prophétie', St, C0), suite_seule([C0], C),
+             raisons_c22(C, Rs), assertion(P-Rs == P-[genitif_de_nom_d_action(e_1_2, e_1_5)]), statut_de(C, St1), assertion(St1 == St) )).
+test(d6_negatif_tete_non_marquee_avec_une_forme_contractee) :-        % l'exclusion de C* l'emporte aussi sous « du », « des », « d' »
+    forall(( member(P, [du, des, 'd\'']), member(T, [symbole, maison, groupe]) ),
+           ( ligne_genitive(fr, P, T, compilee, C0), suite_seule([C0], C), raisons_c22(C, Rs), assertion(P-T-Rs == P-T-[]), statut_de(C, St), assertion(St == compilee) )).
+test(d6_limite_les_autres_prepositions_restent_hors_de_l_ensemble) :-  % les formes voisines ne sont pas des génitifs : « dans », « aux », « au », « de la » n'ont pas de raison
+    forall(member(P, [dans, aux, au, 'de_la', 'd']),
+           ( ligne_genitive(fr, P, 'prophétie', compilee, C0), suite_seule([C0], C), raisons_c22(C, Rs), assertion(P-Rs == P-[]) )).
 test(positif_tete_ajoutee_en) :-
     forall(member(T, [prophecy, banquet, repentance, cult, passion, incensation]),
            ( ligne_genitive(en, of, T, compilee, C0), suite_seule([C0], C), raisons_c22(C, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_5)]) )).
@@ -901,6 +957,28 @@ test(k10_rejouer_la_fusion_sur_une_ligne_en_erreur_de_d_m1_ne_change_rien) :-   
     ligne_de(N, L, Qs, compilee, [], C0), fusion_seule(C0, C1), fusion_seule(C1, C2), assertion(C1 == C2),
     qs_de(C2, F), assertion(F == Qs).
 
+% lot 3 suite v4.2 : K-10 (DECISIONS L3-21 pt 1) : la règle vaut quel que soit le statut : aucune fusion sur une ligne qui porte déjà une erreur detecteur_en_*(d_m1). L'état « compilee + erreur
+% de détecteur » est incohérent : le moteur le refuse (exception) ou rend une ligne qui n'est plus compilee ; il ne fusionne jamais.
+erreur_d_m1(detecteur_en_echec(d_m1)).
+erreur_d_m1(detecteur_en_erreur(d_m1, erreur_d_essai)).
+fusion_refusee_ou_sans_fusion(C0, Issue) :-
+    (   catch(fusion_seule(C0, C), error(_, _), fail) -> Issue = rendue(C) ; Issue = refus_par_exception ).
+test(k10_aucune_fusion_sur_une_ligne_qui_porte_deja_une_erreur_de_d_m1_quel_que_soit_le_statut) :-
+    forall(( member(St, [compilee, partielle, non_prise_en_charge]), erreur_d_m1(E) ),
+           ( ligne_p1(St, [E], C0), fusion_refusee_ou_sans_fusion(C0, Issue),
+             ( Issue = rendue(Cx) -> Cx = compilation(_, _, _, _, _, Sx, _, _), msg("K-10 : ~w + ~w : ligne rendue, statut ~w~n", [St, E, Sx]) ; msg("K-10 : ~w + ~w : refus par exception~n", [St, E]) ),
+             (   Issue = rendue(C)
+             ->  C = compilation(_, _, _, requete(_, F), _, St1, Rs, _), q_p1_avant(Av),
+                 assertion(St-E-F == St-E-Av), assertion(notes_fusion(Rs, [])), assertion(memberchk(E, Rs)),
+                 (   St == compilee -> assertion(St1 \== compilee) ; assertion(St1 == St) )
+             ;   true ) )).
+test(k10_une_ligne_compilee_sans_erreur_de_detecteur_est_encore_fusionnee) :-       % témoin : la garde ne bloque pas la fusion hors erreur
+    ligne_p1(compilee, [], C0), fusion_seule(C0, C), C = compilation(_, _, _, requete(_, F), _, _, Rs, _), q_p1_apres(Ap), assertion(F == Ap),
+    assertion(notes_fusion(Rs, [_])), assertion(\+ ( member(R, Rs), nonvar(R), ( R = detecteur_en_echec(_) ; R = detecteur_en_erreur(_, _) ) )).
+test(k10_limite_une_erreur_d_un_autre_detecteur_n_est_pas_la_regle_k10) :-          % K-10 vise d_m1 : la ligne qui porte l'erreur d'un autre détecteur n'est pas jugée ici (la spécification est muette sur la fusion)
+    ligne_p1(partielle, [detecteur_en_echec(c22)], C0), catch(fusion_seule(C0, C), error(_, _), C = refus),
+    (   C == refus -> true ; C = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(memberchk(detecteur_en_echec(c22), Rs)) ).
+
 % ---- C23 et la fusion : les raisons dans la chaîne de la spécification (suite, puis fusion en dernier)
 test(la_chaine_suite_puis_fusion_ne_pose_pas_deux_fois_la_meme_raison_c23) :-       % § 2.1 pt 1 : « sans doublon avec celles que corriger_lot3_suite a déjà posées »
     F = et([type(v(e_1_4), a), nom(v(e_1_6), ['B']), meme(v(e_1_4), v(e_1_6)), distincts(v(e_1_4), v(e_1_6))]),
@@ -1212,7 +1290,7 @@ gen_q_c22(Lg, Q) :-
     random_between(1, 4, NV), findall(V, ( between(1, NV, I), atomic_list_concat([e, 1, I], '_', V) ), Vs),
     findall(type(v(V), T), ( member(V, Vs), tire(Pool, T) ), Ts0),
     ( tire([non, non, oui], Dbl), Dbl == oui, Vs = [V1|_], tire(Pool, T2) -> Ts = [type(v(V1), T2)|Ts0] ; Ts = Ts0 ),
-    random_between(1, 5, NR), findall(relation(v(A), P, v(B)), ( between(1, NR, _), tire(Vs, A), tire(Vs, B), tire([de, of, '\'s', dans, à, sur, with, by, to], P) ), Rels),
+    random_between(1, 5, NR), findall(relation(v(A), P, v(B)), ( between(1, NR, _), tire(Vs, A), tire(Vs, B), tire([de, of, '\'s', du, des, 'd\'', dans, à, sur, with, by, to], P) ), Rels),
     append(Ts, Rels, As0), random_permutation(As0, As), Q = et(As).
 essais_c22(K) :-
     findall(Lg-Q-Obtenu-Attendu,
@@ -1242,8 +1320,32 @@ test(g4_c22_contre_cstar_graine_variable) :- graine_variable(S), avec_graine(S, 
 % L'index complet : invariants et différentiels (index lot 2, lot 3, suite ; les oracles de la spécification)
 % ================================================================================================================================
 
+% lot 3 suite v4.2 : comparaison modulo le préfixe d'aspect (L-16)
+sans_prefixe_aspect(T0, T) :-
+    (   var(T0) -> T = T0
+    ;   atom(T0), atomic_list_concat([P1|Rest], '_', T0), Rest = [E|_], memberchk(E, [e, v]), atom_concat(a, Ds, P1), atom_number(Ds, _) -> atomic_list_concat(Rest, '_', T)
+    ;   is_list(T0) -> maplist(sans_prefixe_aspect, T0, T)
+    ;   compound(T0) -> T0 =.. [F|As], maplist(sans_prefixe_aspect, As, Bs), T =.. [F|Bs]
+    ;   T = T0 ).
+variable_citee(A) :-
+    atom(A), atomic_list_concat(Ps0, '_', A),
+    (   Ps0 = [P1|Ps1], atom_concat(a, Ds, P1), atom_number(Ds, _) -> true ; Ps1 = Ps0 ),
+    (   Ps1 = [n|Ps2] -> true ; Ps2 = Ps1 ),
+    Ps2 = [E|Ds2], memberchk(E, [e, v]), Ds2 \== [], forall(member(D, Ds2), atom_number(D, _)).
+cite_une_variable(R) :- sub_term(T, R), ( T = v(_) ; variable_citee(T) ), !.
+separer_raisons(Rs, Fixes, Cites) :-
+    partition(cite_une_variable, Rs, Cs0, Fixes), maplist(sans_prefixe_aspect, Cs0, Cs1), sort(Cs1, Cites).
+% preposition_introuvable(Role) (D5) : la spécification (SPEC_LOT3_DETECTEURS § 2, amendée le 17/12) n'en fixe pas la place parmi les raisons ; le moteur la pose après les raisons de son détecteur, donc
+% avant celles du détecteur suivant : elle est mise de côté de la comparaison d'ordre et comptée parmi les nouvelles
+est_introuvable(R) :- nonvar(R), R = preposition_introuvable(_).
+raisons_d_avant_gardees(Rs0, Rs1, Ajoutees) :-
+    exclude(est_introuvable, Rs0, Rs0b), partition(est_introuvable, Rs1, Intro, Rs1b),
+    separer_raisons(Rs0b, F0, C0), separer_raisons(Rs1b, F1, C1),
+    append(F0, FA, F1), subtract(C0, C1, []), subtract(C1, C0, CA), append([FA, CA, Intro], Ajoutees).
+
 est_recuperee(R) :- nonvar(R), R = recuperee(_).
-est_nouvelle_connue(R) :- nonvar(R), functor(R, Nom, Ar), memberchk(Nom/Ar, [genitif_de_nom_d_action/2, suffisante_insatisfiable/2, identite_hors_domaine/2, renforcement_non_inscrit/1, apposition_fusionnee/3]).
+est_nouvelle_connue(R) :- nonvar(R), functor(R, Nom, Ar), memberchk(Nom/Ar, [genitif_de_nom_d_action/2, suffisante_insatisfiable/2, identite_hors_domaine/2, renforcement_non_inscrit/1, apposition_fusionnee/3,
+                                                                                preposition_introuvable/1, divergence_des_langues_apres_fusion/0]).     % lot 3 suite v4.2 : D5 (L3-19), quotient C9 (L3-22)
 est_detecteur_en_defaut(R) :- nonvar(R), ( R = detecteur_en_echec(_) ; R = detecteur_en_erreur(_, _) ).
 est_variable_nommee(T) :-
     atom(T), atomic_list_concat(Ps, '_', T),
@@ -1252,7 +1354,13 @@ est_variable_nommee(T) :-
 lignes_dans(Set) :- charger_oracle(paires_dm1), setof(N-L, X^Y^S^o_paires_dm1(N, L, S, X, Y, dans), Set).
 paires_dans_de(N, L, Ps) :- findall(X-Y, o_paires_dm1(N, L, _, X, Y, dans), Ps).
 exiger_les_trois :- exiger_index(lot2), exiger_index(lot3), exiger_index(suite).
-exiger_les_oracles :- forall(member(O, [paires_dm1, c23, lignes_m1, paires_communes, lignes_m1b, marques, tetes, liste_c20_c21]), charger_oracle(O)).
+% lot 3 suite v4.2 : l'oracle gelé lignes_m1_statut.tsv (v4.1) ne bouge pas. Le statut final v4.2 s'écrit d'après SPEC_FUSION_M1.md v4.2 § 2.10 : les 12 lignes fusionnées dont la forme quotient diverge
+% (c9q.out, « quotient div ») passent de compilee(fusionnee) à partielle ; les 37 lignes compilee fusionnées deviennent 25 (fr 16, en 9) (§ 0 et § 2.10).
+statut_final_v42(N, L, St) :-
+    o_lignes_m1(N, L, _, _, _, _, _, _, F),
+    (   F == 'compilee(fusionnee)', \+ o_c9q(N, L, div, _) -> St = compilee ; St = partielle ).
+paire_fr(_-fr).
+exiger_les_oracles :- forall(member(O, [paires_dm1, c23, lignes_m1, paires_communes, lignes_m1b, marques, tetes, liste_c20_c21, c9f, c9q]), charger_oracle(O)).
 
 % Q_s d'une compilation, ou aucune
 qs_ou_aucune(C, F) :- C = compilation(_, _, _, S, _, _, _, _), ( S = requete(_, F0) -> F = F0 ; F = aucune ).
@@ -1308,14 +1416,17 @@ test(les_notes_sont_les_dernieres_raisons_dans_l_ordre_des_meme_de_q0_et_il_y_en
               ;   Pb = notes_pas_a_la_fin ) ),
             Vs),
     sans_ecart(notes_a_la_fin, Vs).
+% lot 3 suite v4.2 : L-16 (SPEC_FUSION_M1.md v4.2 § 4.4, K-8 ; L3-22) renomme les variables d'aspect dans les raisons (préfixe a<k>_) : l'ordre et le dédoublonnage des raisons qui citent une variable
+% changent sur environ 1 600 lignes, et D5 (SPEC_LOT3 § 2, 17/12) glisse preposition_introuvable(Role) après les raisons de perte de chaque détecteur. Les raisons d'avant sont donc gardées ainsi : celles qui
+% ne citent aucune variable, exactement et dans l'ordre (en tête) ; celles qui en citent une, modulo le préfixe d'aspect, comme ensemble. Les nouvelles sont de noms connus et sans doublon.
 test(les_raisons_d_avant_sont_gardees_les_nouvelles_sont_a_la_fin_sans_doublon_et_de_noms_connus) :-
     exiger_les_trois,
     findall(N-L-Pb,
             ( ix(suite, N, L, CS), ix(lot3, N, L, C3), raisons_de(CS, Rs1), raisons_de(C3, Rs0), statut_de(C3, S0), statut_de(CS, S1),
               ( S0 == compilee, S1 == partielle -> exclude(est_recuperee, Rs0, Base) ; Base = Rs0 ),
-              (   append(Base, Nouv, Rs1)
+              (   raisons_d_avant_gardees(Base, Rs1, Nouv)
               ->  (   member(R, Nouv), \+ est_nouvelle_connue(R) -> Pb = nouvelle_raison_inconnue(R)
-                  ;   sort(Nouv, SN), length(Nouv, K1), length(SN, K2), K1 \== K2 -> Pb = doublon_dans_les_nouvelles
+                  ;   maplist(sans_prefixe_aspect, Nouv, NouvS), sort(NouvS, SN), length(NouvS, K1), length(SN, K2), K1 \== K2 -> Pb = doublon_dans_les_nouvelles
                   ;   fail )
               ;   Pb = raisons_d_avant_perdues_ou_reordonnees ) ),
             Vs),
@@ -1404,7 +1515,9 @@ test(l8_la_compilee_finale_est_celle_de_la_difference_des_oracles) :-           
     findall(N-L, o_liste_c20_c21(N, L), A1), findall(N-L, o_marque(_, N, L, 1), A2), findall(N-L, o_c23(N, L, compilee, _), A3),
     findall(N-L, ( o_lignes_m1b(N, L, Cl), memberchk(Cl, [dans_d, hors_d]) ), A4),
     findall(N-L, ( o_lignes_m1(N, L, _, _, _, _, _, _, F), F \== 'compilee(fusionnee)' ), A5),
-    append([A1, A2, A3, A4, A5], Ecartees0), sort(Ecartees0, Ecartees),
+    % lot 3 suite v4.2 : le quotient C9 (SPEC_FUSION_M1.md v4.2 § 2.10) écarte les deux lignes de toute notation dont la forme quotient diverge (c9f.out, colonne bq)
+    findall(N-L, ( o_c9f(N, _, _, _, _, _, div, _), member(L, [en, fr]) ), A6),
+    append([A1, A2, A3, A4, A5, A6], Ecartees0), sort(Ecartees0, Ecartees),
     ord_subtract(S2, Ecartees, Attendu),
     findall(N-L, ( ix(suite, N, L, CS), statut_de(CS, compilee) ), Obt0), sort(Obt0, Obtenu),
     ord_subtract(Attendu, Obtenu, Manquantes), ord_subtract(Obtenu, Attendu, EnPlus),
@@ -1500,7 +1613,8 @@ test(c22_toute_ligne_de_l_index_lot3_selon_cstar_pl_sur_sa_q_s_toutes_les_langue
             ( ix(lot3, N, L, C3), qs_ou_aucune(C3, F0), F0 \== aucune, atomes_de(F0, As), genitif_attendu(L, As, Att, Ig),
               ix(suite, N, L, CS), raisons_de(CS, Rs),
               findall(R, ( member(R, Rs), nonvar(R), R = genitif_de_nom_d_action(Nn, _), \+ memberchk(Nn-_, Ig) ), Obt0), sort(Obt0, Obt),
-              (   Obt \== Att -> Pb = attendu(Att)-obtenu(Obt)
+              renommer_r_en_g(Rs, Att, AttK), sort(AttK, AttS),          % lot 3 suite v4.2 : K-7 (D3) : une raison de la suite ne cite pas la variable R retirée par la fusion : elle cite G
+              (   Obt \== AttS -> Pb = attendu(AttS)-obtenu(Obt)
               ;   Ig \== [], ix_statut(lot2, N, L, compilee) -> Pb = lemme_hors_oracle_sur_une_ligne_compilee(Ig) ) ),
             Vs0),
     sort(Vs0, Vs),
@@ -1509,7 +1623,7 @@ test(c22_toute_ligne_de_l_index_lot3_selon_cstar_pl_sur_sa_q_s_toutes_les_langue
     sans_ecart(c22_par_ligne, Vs).
 test(c22_aucune_tete_a_plusieurs_types_dans_l_index) :-             % la spécification est muette sur ce cas : on vérifie qu'il n'a pas à être tranché
     exiger_index(lot3),
-    findall(N-L-V, ( ix(lot3, N, L, C3), qs_ou_aucune(C3, F0), F0 \== aucune, atomes_de(F0, As), member(relation(v(V), P, _), As), memberchk(P, [de, of, '\'s']), types_de(As, V, [_, _|_]) ), Vs0),
+    findall(N-L-V, ( ix(lot3, N, L, C3), qs_ou_aucune(C3, F0), F0 \== aucune, atomes_de(F0, As), member(relation(v(V), P, _), As), prepositions_c22(Ps), memberchk(P, Ps), types_de(As, V, [_, _|_]) ), Vs0),
     sort(Vs0, Vs), sans_ecart(tetes_a_plusieurs_types, Vs).
 test(c22_les_tetes_de_l_oracle_relations_tetes_sont_les_lemmes_des_types_de_l_index_lot2) :-
     exiger_index(lot3), exiger_les_oracles,
@@ -1561,20 +1675,28 @@ test(l3_14_les_lignes_m1b_hors_f34_nom_ne_recoivent_pas_de_raison_l3_14) :-     
     sans_ecart(m1b_nom_propre, Vs).
 
 % ---- v4.1 : lignes_m1_statut.tsv (les 186 lignes compilee après lot 2 qui ont une paire M1)
-test(m1_les_186_lignes_leur_statut_final_et_les_comptes_37_compilee_fr_27_en_10) :-
+test(m1_les_186_lignes_leur_statut_final_et_les_comptes_37_compilee_fr_27_en_10) :-    % v4.1 : 37 (fr 27, en 10) ; v4.2 : 25 (fr 16, en 9)
     exiger_index(lot2), exiger_index(suite), exiger_les_oracles,
     aggregate_all(count, o_lignes_m1(_, _, _, _, _, _, _, _, _), K), assertion(K == 186),
     findall(N-L-Pb,
-            ( o_lignes_m1(N, L, _, _, _, _, _, _, Final), ( ix_statut(lot2, N, L, S2) -> true ; S2 = absente ),
+            ( o_lignes_m1(N, L, _, _, _, _, _, _, _), statut_final_v42(N, L, Attendu), ( ix_statut(lot2, N, L, S2) -> true ; S2 = absente ),
               ix(suite, N, L, CS), statut_de(CS, S),
               (   S2 \== compilee -> Pb = pas_compilee_apres_lot2(S2)
-              ;   Final == 'compilee(fusionnee)', S \== compilee -> Pb = attendue_compilee(S)
-              ;   Final \== 'compilee(fusionnee)', S == compilee -> Pb = attendue_partielle ) ),
+              ;   Attendu == compilee, S \== compilee -> Pb = attendue_compilee(S)
+              ;   Attendu \== compilee, S == compilee -> Pb = attendue_partielle ) ),
             Vs),
     sans_ecart(m1_statuts, Vs),
-    aggregate_all(count, ( o_lignes_m1(N, L, _, _, _, _, _, _, 'compilee(fusionnee)'), ix(suite, N, L, CS), statut_de(CS, compilee) ), Kc), assertion(Kc == 37),
-    aggregate_all(count, ( o_lignes_m1(N, fr, _, _, _, _, _, _, 'compilee(fusionnee)'), ix(suite, N, fr, CS), statut_de(CS, compilee) ), Kfr), assertion(Kfr == 27),
-    aggregate_all(count, ( o_lignes_m1(N, en, _, _, _, _, _, _, 'compilee(fusionnee)'), ix(suite, N, en, CS), statut_de(CS, compilee) ), Ken), assertion(Ken == 10).
+    aggregate_all(count, ( statut_final_v42(N, L, compilee), ix(suite, N, L, CS), statut_de(CS, compilee) ), Kc), assertion(Kc == 25),
+    aggregate_all(count, ( statut_final_v42(N, fr, compilee), ix(suite, N, fr, CS), statut_de(CS, compilee) ), Kfr), assertion(Kfr == 16),
+    aggregate_all(count, ( statut_final_v42(N, en, compilee), ix(suite, N, en, CS), statut_de(CS, compilee) ), Ken), assertion(Ken == 9),
+    % les 12 écarts avec l'oracle gelé v4.1 sont exactement les 12 lignes fusionnées perdues par le quotient (c9q.out), et chacune est fr (11) ou en (1)
+    findall(N-L, ( o_lignes_m1(N, L, _, _, _, _, _, _, 'compilee(fusionnee)'), \+ statut_final_v42(N, L, compilee) ), Ecarts0), sort(Ecarts0, Ecarts),
+    findall(N-L, o_c9q(N, L, div, _), Div0), sort(Div0, Div),
+    assertion(Ecarts == Div), length(Ecarts, KE), assertion(KE == 12),
+    include(paire_fr, Ecarts, EF), length(EF, KEF), assertion(KEF == 11),
+    assertion(memberchk('94L3322'-en, Ecarts)),
+    % les 12 sont des lignes fusionnées compilee de l'oracle v4.1, et aucune ligne hors de l'oracle n'est signalée par c9q
+    forall(member(N-L, Ecarts), ( o_lignes_m1(N, L, _, _, _, _, _, _, F0), assertion(F0 == 'compilee(fusionnee)') )).
 test(m1_les_causes_de_chaque_ligne_selon_les_colonnes_de_l_oracle) :-
     exiger_index(suite), exiger_les_oracles,
     findall(N-L-Pb,
@@ -1617,7 +1739,7 @@ test(m1_la_ligne_mixte_barlaam_et_josaphat_une_paire_fusionnee_une_paire_hors) :
 
 ligne_reelle(N, L, C3, CS) :- ix(lot3, N, L, C3), ix(suite, N, L, CS), !.
 nec_formule(compilation(_, _, _, _, requete(_, F), _, _, _), F).
-statut_final_oracle(N, L, St) :- o_lignes_m1(N, L, _, _, _, _, _, _, F), ( F == 'compilee(fusionnee)' -> St = compilee ; St = partielle ).
+statut_final_oracle(N, L, St) :- statut_final_v42(N, L, St).        % lot 3 suite v4.2 : le statut final de v4.1 (TSV gelé) corrigé du quotient C9 (SPEC_FUSION_M1.md v4.2 § 2.10)
 
 % les lignes N de la spécification : « hors de D_M1 » (SPEC_FUSION_M1.md § 4.2) ; Variables = X, Y quand la spécification les donne
 ligne_hors('71R31', en, e_1_3-e_1_7).            % N1
@@ -1652,8 +1774,9 @@ test(p1_71k421_fr_la_q_s_la_note_la_nec_la_famille_exactes_de_la_specification) 
     qs_ou_aucune(C3, F0), q_p1_avant(Av), assertion(F0 == Av),                         % l'état d'avant porte le meme
     CS = compilation(_, _, T, requete(_, F), Ne, St, Rs, Fa), q_p1_apres(Ap), assertion(F == Ap),
     nec_p1(requete(_, Fn)), Ne = requete(_, Fn1), assertion(Fn1 == Fn),
-    assertion(Rs == [apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3),['SALMANASAR']), distincts(v(e_1_3),v(e_1_5))])]),
-    assertion(St == compilee), assertion(T == scene), assertion(Fa == scene/1/[[distincts,evenement,nom,role,type]]).
+    % lot 3 suite v4.2 : C9F-1 (SPEC_FUSION_M1.md v4.2 § 2.10) : 71K421 fr reçoit divergence_des_langues_apres_fusion, placée avant la note, et passe partielle (jumelle en : un référent de plus)
+    assertion(Rs == [divergence_des_langues_apres_fusion, apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3),['SALMANASAR']), distincts(v(e_1_3),v(e_1_5))])]),
+    assertion(St == partielle), assertion(T == scene), assertion(Fa == scene/1/[[distincts,evenement,nom,role,type]]).
 test(p2_73f21461_en_la_q_s_et_la_note) :-
     exiger_index(lot3), exiger_index(suite), exiger_les_oracles,
     ligne_reelle('73F21461', en, _, CS), qs_ou_aucune(CS, F), raisons_de(CS, Rs),
@@ -1719,6 +1842,81 @@ test(les_lignes_hors_f34_nom_de_l_oracle_sont_traitees_par_la_fusion_ou_hors_dom
 rejouer_fusion(N, L, C0, C) :- ix(lot3, N, L, C0), fusion_seule(C0, C).
 lignes_de_l_oracle(Ls) :- setof(N-L, S^X^Y^D^o_paires_dm1(N, L, S, X, Y, D), Ls).
 
+% ================================================================================================================================
+% lot 3 suite v4.2 : le quotient C9 (SPEC_FUSION_M1.md v4.2 § 2.10, DECISIONS L3-20 et L3-22) : lignes synthétiques
+% ================================================================================================================================
+%
+% La règle : sur toute notation qui a une suffisante dans les deux langues (compilee ou partielle) et dont une ligne porte apposition_fusionnee(_, _, _), on compare les signatures quotient
+% (genre, nombre de classes du graphe des meme sur les variables de Q_s, présence d'un relation ou d'un role). Si elles diffèrent, les deux lignes reçoivent divergence_des_langues_apres_fusion,
+% placée avant les notes ; une compilee devient partielle. Rejouer la règle ne change rien (C9F-5). Les cas de la spécification sont C9F-1 à C9F-7.
+
+% une notation à deux lignes : la ligne française fusionnée (la ligne P1 de la spécification : e_1_3 retiré, remplacé par e_1_2) et la ligne anglaise donnée
+q_p1_en_avec_meme(F) :- q_p1_avant(F).                            % même structure qu'avant la fusion, avec un meme non fusionné : 3 classes de variables
+q_p1_en_sans_meme(et([type(v(e_1_2),roi), nom(v(e_1_3),['SALMANASAR']), nom(v(e_1_5),['SAMARIE']), evenement(v(v_1_4),assiéger),
+                      role(v(v_1_4),agent,v(e_1_2)), role(v(v_1_4),patient,v(e_1_5)), distincts(v(e_1_3),v(e_1_5))])).        % le même texte sans meme : 4 classes, un référent de plus que la fusion
+notation_p1_fusionnee(StFr, StEn, FEn, [Cen, Cfr]) :-
+    ligne_p1(compilee, [], C0), fusion_seule(C0, C1),
+    C1 = compilation(N, fr, T, S, Ne, _, Rs, Fa), Cfr = compilation(N, fr, T, S, Ne, StFr, Rs, Fa),
+    nec_p1(requete(_, Fn)),
+    Cen = compilation(N, en, scene, requete(N, FEn), requete(N, Fn), StEn, [], scene/1/[[distincts,evenement,meme,nom,role,type]]).
+quotient(Cs0, Cs) :- fusion_apposition:corriger_divergence_apres_fusion(Cs0, Cs).
+a_la_raison_c9(C) :- raisons_de(C, Rs), memberchk(divergence_des_langues_apres_fusion, Rs).
+
+:- begin_tests(quotient_c9_synthetique, [setup(charger_ressources)]).
+
+test(c9f_1_une_jumelle_a_un_referent_de_plus_les_deux_lignes_recoivent_la_raison_et_la_compilee_devient_partielle) :-    % groupe B : C9F-1, C9F-4
+    notation_p1_fusionnee(compilee, compilee, FEn, Cs0), q_p1_en_sans_meme(FEn), quotient(Cs0, [Cen, Cfr]),
+    forall(member(C, [Cen, Cfr]), ( assertion(a_la_raison_c9(C)), statut_de(C, St), assertion(St == partielle) )).
+test(c9f_1_la_raison_est_posee_avant_la_note_et_la_note_reste_la_derniere) :-       % L3-22 pt 2 : « les notes restent les dernières raisons »
+    notation_p1_fusionnee(compilee, compilee, FEn, Cs0), q_p1_en_sans_meme(FEn), quotient(Cs0, [_, Cfr]), raisons_de(Cfr, Rs),
+    assertion(Rs = [divergence_des_langues_apres_fusion, apposition_fusionnee(_, _, _)]).
+test(c9f_1_q_s_q_n_type_et_famille_ne_changent_pas) :-
+    notation_p1_fusionnee(compilee, compilee, FEn, Cs0), q_p1_en_sans_meme(FEn), quotient(Cs0, Cs),
+    forall(( member(C0, Cs0), member(C, Cs), C0 = compilation(_, L, T, S, Ne, _, _, Fa), C = compilation(_, L, T1, S1, Ne1, _, _, Fa1) ),
+           assertion(T-S-Ne-Fa == T1-S1-Ne1-Fa1)).
+test(c9f_2_groupe_a_la_jumelle_a_le_meme_nombre_de_referents_avec_un_meme_non_fusionne_pas_de_raison) :-         % C9F-2 / C9F-7 (71O14 fr)
+    notation_p1_fusionnee(compilee, compilee, FEn, Cs0), q_p1_en_avec_meme(FEn), quotient(Cs0, Cs),
+    assertion(Cs == Cs0),
+    forall(member(C, Cs), ( \+ a_la_raison_c9(C), statut_de(C, St), assertion(St == compilee) )).
+test(c9f_3_deux_langues_fusionnees_dont_les_formes_quotient_different_les_deux_recoivent_la_raison) :-         % 94L3322 en : les deux langues fusionnées ; seule la forme quotient voit la divergence
+    notation_p1_fusionnee(compilee, compilee, _, [Cen0, Cfr]), q_p1_en_sans_meme(FEn),
+    Cen0 = compilation(N, en, T, requete(Id, _), Ne, St, _, Fa),
+    Cen = compilation(N, en, T, requete(Id, FEn), Ne, St, [apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3), ['SALMANASAR'])])], Fa),
+    quotient([Cen, Cfr], Cs), forall(member(C, Cs), ( assertion(a_la_raison_c9(C)), statut_de(C, S1), assertion(S1 == partielle) )).
+test(c9f_5_rejouer_la_regle_ne_change_rien) :-
+    notation_p1_fusionnee(compilee, compilee, FEn, Cs0), q_p1_en_sans_meme(FEn), quotient(Cs0, Cs1), quotient(Cs1, Cs2), assertion(Cs1 == Cs2),
+    forall(member(C, Cs2), ( raisons_de(C, Rs), include(==(divergence_des_langues_apres_fusion), Rs, Ds), assertion(length(Ds, 1)) )).
+test(c9f_6_sur_une_notation_sans_fusion_aucune_raison_meme_si_les_signatures_different) :-
+    notation_p1_fusionnee(compilee, compilee, FEn, [Cen, Cfr0]), q_p1_en_sans_meme(FEn),
+    Cfr0 = compilation(N, fr, T, requete(Id, _), Ne, St, _, Fa), q_p1_avant(Av),
+    Cfr = compilation(N, fr, T, requete(Id, Av), Ne, St, [], Fa),                    % ni note ni fusion : 3 classes en fr, 4 en en
+    quotient([Cen, Cfr], Cs), assertion(Cs == [Cen, Cfr]).
+test(c9f_6_une_langue_sans_suffisante_pas_de_raison) :-         % la règle demande une suffisante (compilee ou partielle) dans LES DEUX langues
+    notation_p1_fusionnee(compilee, non_prise_en_charge, FEn, [Cen, Cfr]), q_p1_en_sans_meme(FEn),
+    quotient([Cen, Cfr], Cs), assertion(Cs == [Cen, Cfr]).
+test(c9f_une_partielle_recoit_la_raison_sans_changer_de_statut_et_une_compilee_devient_partielle) :-          % P-7 : la raison passe aussi sur partielle
+    notation_p1_fusionnee(partielle, compilee, FEn, Cs0), q_p1_en_sans_meme(FEn), quotient(Cs0, [Cen, Cfr]),
+    assertion(a_la_raison_c9(Cfr)), statut_de(Cfr, SF), assertion(SF == partielle),
+    assertion(a_la_raison_c9(Cen)), statut_de(Cen, SE), assertion(SE == partielle).
+test(c9f_deux_partielles_la_raison_est_posee_sans_autre_changement_de_statut) :-
+    notation_p1_fusionnee(partielle, partielle, FEn, Cs0), q_p1_en_sans_meme(FEn), quotient(Cs0, Cs),
+    forall(member(C, Cs), ( assertion(a_la_raison_c9(C)), statut_de(C, St), assertion(St == partielle) )).
+test(c9f_la_note_recuperee_d_une_compilee_devenue_partielle_est_retiree) :-       % P-7 : une compilee qui reçoit une raison bloquante perd la note recuperee(_)
+    notation_p1_fusionnee(compilee, compilee, FEn, [Cen0, Cfr]), q_p1_en_sans_meme(FEn),
+    Cen0 = compilation(N, en, T, S, Ne, St, _, Fa), Cen1 = compilation(N, en, T, S, Ne, St, [recuperee(test)], Fa),
+    quotient([Cen1, Cfr], [Cen, _]), raisons_de(Cen, Rs), assertion(\+ memberchk(recuperee(_), Rs)), assertion(memberchk(divergence_des_langues_apres_fusion, Rs)).
+test(c9f_les_genres_ou_et_et_opposes_divergent) :-            % divergence/2 : « genres ou/et opposés »
+    notation_p1_fusionnee(compilee, compilee, _, [Cen0, Cfr]), q_p1_avant(et(As)),
+    Cen0 = compilation(N, en, T, requete(Id, _), Ne, St, _, Fa), Cen = compilation(N, en, T, requete(Id, ou(As)), Ne, St, [], Fa),
+    quotient([Cen, Cfr], Cs), forall(member(C, Cs), assertion(a_la_raison_c9(C))).
+test(c9f_la_presence_d_une_relation_ou_d_un_role_differe) :-       % divergence/2 : « présence différente »
+    notation_p1_fusionnee(compilee, compilee, _, [Cen0, Cfr]),
+    Cen0 = compilation(N, en, T, requete(Id, _), Ne, St, _, Fa),
+    Cen = compilation(N, en, T, requete(Id, et([type(v(e_1_2),roi), nom(v(e_1_2),['SALMANASAR']), nom(v(e_1_5),['SAMARIE']), evenement(v(v_1_4),assiéger)])), Ne, St, [], Fa),
+    quotient([Cen, Cfr], Cs), forall(member(C, Cs), assertion(a_la_raison_c9(C))).
+
+:- end_tests(quotient_c9_synthetique).
+
 :- begin_tests(ordre_et_idempotence, [setup(( charger_lectures, charger_oracle_dm1 ))]).
 
 test(d_m1_sur_les_lectures_reelles_la_decision_du_moteur_egale_l_oracle_gele_paire_par_paire) :-
@@ -1763,8 +1961,172 @@ test(la_chaine_complete_rejouee_sur_un_echantillon_egale_la_ligne_de_l_index_de_
     graine_fixee(S), set_random(seed(S)),
     findall(N-L, ix(lot3, N, L, _), Tous0), sort(Tous0, Tous), random_permutation(Tous, Perm), length(Echantillon, 1500), append(Echantillon, _, Perm),
     append(Dans, Echantillon, Cles0), sort(Cles0, Cles),
-    findall(N-L, ( member(N-L, Cles), ix(lot3, N, L, C0), C0 = compilation(_, _, _, S0, _, _, _, _), S0 \== aucune, chaine(C0, C), \+ ( ix(suite, N, L, Cs), Cs == C ) ), Vs),
+    % lot 3 suite v4.2 : la chaîne part de la notation entière (les deux langues) : D5, la suite, la fusion, puis le quotient C9 (qui compare les deux langues)
+    findall(N, member(N-_, Cles), Ns0), sort(Ns0, Ns),
+    findall(N-L, ( member(N, Ns), findall(C0, ( member(L0, [en, fr]), ix(lot3, N, L0, C0), C0 = compilation(_, _, _, S0, _, _, _, _), S0 \== aucune ), Cs0), Cs0 \== [],
+                   chaine_notation(Cs0, Cs), member(C, Cs), C = compilation(_, L, _, _, _, _, _, _),
+                   \+ ( ix(suite, N, L, Ci), compilations_egales_modulo_aspect(Ci, C) ) ), Vs),
     (   Vs == [] -> true
     ;   premiers(8, Vs, V8), msg("test_lot3_suite_spec : EN ATTENTE DE L'INDEX (suite) : ~d ligne(s) rejouees par le code different de l'index (premieres : ~q) : index peut-etre perime~n", [8, V8]), fail ).
 
 :- end_tests(ordre_et_idempotence).
+
+% ================================================================================================================================
+% lot 3 suite v4.2 : l'index d'après la suite : D6, K-10, L-16 (forme stricte), quotient C9 (c9f.out, c9q.out)
+% ================================================================================================================================
+
+% variables citées par une raison : toute variable nommée e_P_I, v_P_I ou a<k>_e_P_I qui est un atome de la raison ou un argument v(_)
+% (un identifiant d'assertion n_e_P_I, cité par construction_negative(A), n'est pas une variable de la requête : il est traité à part, par le test l16_..._identifiants_d_assertion)
+variables_citees_par(R, Vs) :- findall(V, ( sub_term(V, R), atom(V), variable_citee(V), \+ sub_atom(V, 0, _, _, n_) ), Vs0), sort(Vs0, Vs).
+variables_de_qs_ou_qn(C, Vs) :-
+    C = compilation(_, _, _, S, Ne, _, _, _),
+    findall(V, ( member(Q, [S, Ne]), nonvar(Q), Q = requete(_, F), sous_variable(F, V) ), Vs0), sort(Vs0, Vs).
+
+:- begin_tests(v42_index).
+
+% ---- D6 (DECISIONS L3-19 : C22 couvre « du », « des », « d' » ; L3-22 : +2 lignes, déjà partielle)
+test(d6_les_lignes_que_seules_les_formes_contractees_marquent_sont_2_deja_non_compilee_et_portent_la_raison) :-
+    % L3-22 : « D6 ajoute 2 lignes, déjà partielle ». Les lignes dont une raison C22 repose sur une paire (tête, X) reliée seulement par « du », « des » ou « d' » (aucune relation de, of ou 's sur la même paire)
+    exiger_index(lot3), exiger_index(suite), charger_cstar,
+    findall(N-L,
+            ( ix(lot3, N, L, C3), qs_ou_aucune(C3, F0), F0 \== aucune, atomes_de(F0, As),
+              member(relation(v(H), P, v(X)), As), memberchk(P, [du, des, 'd\'']),
+              \+ ( member(relation(v(H), P1, v(X)), As), memberchk(P1, [de, of, '\'s']) ),
+              ix(suite, N, L, CS), raisons_de(CS, Rs), renommer_r_en_g(Rs, [genitif_de_nom_d_action(H, X)], [Att]), memberchk(Att, Rs) ),
+            Ls0), sort(Ls0, Ls),
+    length(Ls, K), assertion(K == 2),
+    forall(member(N-L, Ls), ( ix(lot3, N, L, C3), statut_de(C3, S3), assertion(S3 \== compilee), ix(suite, N, L, CS), statut_de(CS, S1), assertion(S1 == S3) )),
+    % l'oracle de C* (cstar.pl), là où il sait juger la tête, ne trouve que des lignes de cet ensemble
+    findall(N-L,
+            ( ix(lot3, N, L, C3), qs_ou_aucune(C3, F0), F0 \== aucune, atomes_de(F0, As),
+              genitif_attendu([de, of, '\'s'], L, As, Sans, _), genitif_attendu([de, of, '\'s', du, des, 'd\''], L, As, Avec, _), Sans \== Avec ),
+            Os0), sort(Os0, Os), ord_subtract(Os, Ls, Hors), assertion(Hors == []).
+test(d6_aucune_relation_du_des_d_apostrophe_a_tete_marquee_n_est_sans_raison_dans_l_index) :-
+    exiger_index(lot3), exiger_index(suite), charger_cstar,
+    findall(N-L-H,
+            ( ix(lot3, N, L, C3), qs_ou_aucune(C3, F0), F0 \== aucune, atomes_de(F0, As),
+              member(relation(v(H), P, v(X)), As), memberchk(P, [du, des, 'd\'']), types_de(As, H, [T]), atom(T), verdict_lemme(L, T, oui),
+              ix(suite, N, L, CS), raisons_de(CS, Rs), \+ memberchk(genitif_de_nom_d_action(H, X), Rs),
+              \+ ( member(apposition_fusionnee(G, H, _), Rs), memberchk(genitif_de_nom_d_action(G, X), Rs) ) ),         % K-7 : la raison cite alors G, la variable gardée
+            Vs),
+    sans_ecart(d6_raison_manquante, Vs).
+
+% ---- K-10 (DECISIONS L3-21 pt 1)
+test(k10_aucune_ligne_fusionnee_ne_porte_d_erreur_d_m1_et_aucune_compilee_ne_porte_d_erreur_de_detecteur) :-
+    exiger_index(suite),
+    findall(N-L-R, ( ix(suite, N, L, CS), raisons_de(CS, Rs), notes_fusion(Rs, [_|_]), member(R, Rs), nonvar(R), ( R = detecteur_en_echec(d_m1) ; R = detecteur_en_erreur(d_m1, _) ) ), V1),
+    sans_ecart(fusionnee_avec_erreur_d_m1, V1),
+    findall(N-L-R, ( ix(suite, N, L, CS), statut_de(CS, compilee), raisons_de(CS, Rs), member(R, Rs), est_detecteur_en_defaut(R) ), V2),
+    sans_ecart(compilee_avec_erreur_de_detecteur, V2).
+test(k10_toute_ligne_qui_porte_une_erreur_d_m1_a_la_q_s_du_lot_3) :-          % pas de fusion : Q_s est celle d'avant la suite (la suite ne change pas Q_s)
+    exiger_index(lot3), exiger_index(suite),
+    findall(N-L, ( ix(suite, N, L, CS), raisons_de(CS, Rs), member(R, Rs), nonvar(R), ( R = detecteur_en_echec(d_m1) ; R = detecteur_en_erreur(d_m1, _) ),
+                   ix(lot3, N, L, C3), qs_ou_aucune(CS, F1), qs_ou_aucune(C3, F0), sans_prefixe_aspect(F1, F1s), sans_prefixe_aspect(F0, F0s), F1s \== F0s ), Vs),
+    sans_ecart(q_s_changee_sur_erreur_d_m1, Vs).
+
+% ---- L-16 sous sa forme stricte (SPEC_FUSION_M1.md v4.2 § 4.4, K-8 ; L3-22 : « il n'en reste aucune ») : toute variable citée par une raison est dans Q_s, dans Q_n, ou est le R d'une note
+% variables_citees_absentes(+Compilation, -Vs) : les variables citées par une raison qui ne sont ni dans Q_s, ni dans Q_n, ni le R d'une note de la ligne
+variables_citees_absentes(CS, Vs) :-
+    raisons_de(CS, Rs), variables_de_qs_ou_qn(CS, Vq),
+    findall(R, member(apposition_fusionnee(_, R, _), Rs), Rn),
+    findall(V, ( member(Raison, Rs), variables_citees_par(Raison, Vc), member(V, Vc), \+ memberchk(V, Vq), \+ memberchk(V, Rn) ), Vs0),
+    sort(Vs0, Vs).
+test(l16_forme_stricte_aucune_raison_ne_cite_une_variable_absente_de_q_s_de_q_n_et_des_r_des_notes) :-
+    exiger_index(suite),
+    findall(N-L-Vs, ( ix(suite, N, L, CS), variables_citees_absentes(CS, Vs), Vs \== [] ), Vs1),
+    sans_ecart(variable_citee_absente_forme_stricte, Vs1).
+test(l16_forme_stricte_identifiants_d_assertion_n_e_P_I_sont_les_copies_d_une_variable_de_la_ligne) :-       % construction_negative(n_e_1_7) : l'identifiant d'assertion de la variable e_1_7
+    exiger_index(suite),
+    findall(N-L-A,
+            ( ix(suite, N, L, CS), raisons_de(CS, Rs), variables_de_qs_ou_qn(CS, Vq), findall(R, member(apposition_fusionnee(_, R, _), Rs), Rn),
+              member(Raison, Rs), sub_term(A, Raison), atom(A), sub_atom(A, 0, _, _, n_), variable_citee(A), sub_atom(A, 2, _, 0, V),
+              \+ memberchk(V, Vq), \+ memberchk(V, Rn) ),
+            Vs0), sort(Vs0, Vs),
+    sans_ecart(identifiant_d_assertion_sans_variable, Vs).
+test(l16_forme_stricte_temoin_negatif_la_variable_nue_d_un_aspect_est_signalee) :-       % le contrôle sait voir le défaut d'avant la correction : non_lie([v(e_1_6)]) alors que Q_s porte a1_e_1_6
+    F = et([type(v(a1_e_1_6), roi), nom(v(a1_e_1_6), ['X'])]),
+    C = compilation('ZZ1', fr, scene, requete('ZZ1', F), requete('ZZ1', et([])), partielle, [non_lie([v(e_1_6)])], scene/1/[[nom, type]]),
+    variables_citees_absentes(C, Vs), assertion(Vs == [e_1_6]).
+test(l16_forme_stricte_temoin_positif_la_variable_d_aspect_telle_que_q_s_la_porte_est_acceptee) :-
+    F = et([type(v(a1_e_1_6), roi), nom(v(a1_e_1_6), ['X'])]),
+    C = compilation('ZZ1', fr, scene, requete('ZZ1', F), requete('ZZ1', et([])), partielle, [non_lie([v(a1_e_1_6)])], scene/1/[[nom, type]]),
+    variables_citees_absentes(C, Vs), assertion(Vs == []).
+test(l16_forme_stricte_limite_le_r_d_une_note_est_accepte_et_une_autre_variable_retiree_ne_l_est_pas) :-
+    F = et([type(v(e_1_2), roi), nom(v(e_1_2), ['X'])]),
+    Note = apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3), ['X'])]),
+    C1 = compilation('ZZ1', fr, scene, requete('ZZ1', F), requete('ZZ1', et([])), partielle, [non_lie([v(e_1_3)]), Note], scene/1/[[nom, type]]),
+    variables_citees_absentes(C1, Vs1), assertion(Vs1 == []),
+    C2 = compilation('ZZ1', fr, scene, requete('ZZ1', F), requete('ZZ1', et([])), partielle, [non_lie([v(e_1_4)]), Note], scene/1/[[nom, type]]),
+    variables_citees_absentes(C2, Vs2), assertion(Vs2 == [e_1_4]).
+
+% ---- le quotient C9 (SPEC_FUSION_M1.md v4.2 § 2.10) sur l'index
+test(c9f_les_lignes_qui_portent_la_raison_sont_les_deux_langues_des_448_notations_bq_div) :-
+    exiger_index(suite), exiger_les_oracles,
+    aggregate_all(count, o_c9f(_, _, _, _, _, _, _, _), KT), assertion(KT == 734),
+    findall(N, o_c9f(N, _, _, _, _, _, div, _), Ns0), sort(Ns0, Ns), length(Ns, KN), assertion(KN == 448),
+    findall(N-L, ( member(N, Ns), member(L, [en, fr]) ), Att0), sort(Att0, Att), length(Att, KA), assertion(KA == 896),
+    findall(N-L, ( ix(suite, N, L, CS), a_la_raison_c9(CS) ), Obt0), sort(Obt0, Obt),
+    ord_subtract(Att, Obt, Manq), ord_subtract(Obt, Att, Plus),
+    (   Manq == [], Plus == [] -> true ; premiers(8, Manq, M), premiers(8, Plus, P), msg("c9f : manquantes ~q ; en trop ~q~n", [M, P]), fail ).
+test(c9f_aucune_notation_sans_fusion_ni_sans_suffisante_dans_les_deux_langues_ne_porte_la_raison) :-       % C9F-6 : la règle vise les notations à fusion avec une suffisante dans les deux langues
+    exiger_index(suite), exiger_les_oracles,
+    findall(N-L, ( ix(suite, N, L, CS), a_la_raison_c9(CS), \+ o_c9f(N, _, _, _, _, _, _, _) ), Vs),
+    sans_ecart(raison_hors_des_notations_a_fusion, Vs).
+test(c9f_les_notations_a_la_raison_ont_une_note_de_fusion_sur_une_ligne_et_une_suffisante_dans_chaque_langue) :-
+    exiger_index(suite),
+    findall(N-Pb,
+            ( ix(suite, N, _, CS0), a_la_raison_c9(CS0),
+              (   \+ ( member(L, [en, fr]), ix(suite, N, L, C1), raisons_de(C1, Rs1), notes_fusion(Rs1, [_|_]) ) -> Pb = aucune_note
+              ;   member(L, [en, fr]), \+ ( ix(suite, N, L, C2), statut_de(C2, St), memberchk(St, [compilee, partielle]) ) -> Pb = pas_de_suffisante(L) ) ),
+            V1), sort(V1, V1s), sans_ecart(notation_a_la_raison_mal_formee, V1s).
+test(c9f_la_raison_est_bloquante_une_ligne_qui_la_porte_n_est_jamais_compilee_et_n_est_posee_qu_une_fois) :-
+    exiger_index(suite),
+    findall(N-L, ( ix(suite, N, L, CS), a_la_raison_c9(CS), statut_de(CS, compilee) ), V1), sans_ecart(compilee_avec_la_raison, V1),
+    findall(N-L, ( ix(suite, N, L, CS), raisons_de(CS, Rs), include(==(divergence_des_langues_apres_fusion), Rs, Ds), Ds = [_, _|_] ), V2), sans_ecart(raison_en_double, V2).
+test(c9f_la_raison_est_placee_avant_les_notes_apres_les_autres_raisons) :-       % L3-22 pt 2 : les notes restent les dernières raisons
+    exiger_index(suite),
+    findall(N-L,
+            ( ix(suite, N, L, CS), raisons_de(CS, Rs), nth0(I, Rs, divergence_des_langues_apres_fusion), notes_fusion(Rs, [_|_]),
+              nth0(J, Rs, R), est_note_fusion(R), J < I ),
+            Vs0), sort(Vs0, Vs),
+    sans_ecart(raison_apres_une_note, Vs),
+    aggregate_all(count, ( ix(suite, N, L, CS), raisons_de(CS, Rs), memberchk(divergence_des_langues_apres_fusion, Rs), notes_fusion(Rs, [_|_]) ), K),
+    assertion(K > 100).                                                       % non vacuité : des lignes fusionnées portent la raison
+test(c9f_1_71k421_les_deux_langues_ont_la_raison_et_sont_partielles) :-
+    exiger_index(suite),
+    forall(member(L, [fr, en]), ( ix(suite, '71K421', L, CS), assertion(a_la_raison_c9(CS)), statut_de(CS, St), assertion(St == partielle) )).
+test(c9f_2_71o14_fr_ne_recoit_pas_la_raison_groupe_a) :-
+    exiger_index(suite), forall(member(N, ['71O14', '92B321', '92H1212', '92N291', '94S21']), ( ix(suite, N, fr, CS), assertion(\+ a_la_raison_c9(CS)) )).
+test(c9f_3_94l3322_en_recoit_la_raison) :-
+    exiger_index(suite), ix(suite, '94L3322', en, CS), assertion(a_la_raison_c9(CS)), statut_de(CS, St), assertion(St == partielle).
+test(c9f_4_71z18_en_recoit_la_raison_et_une_compilee_non_fusionnee_devient_partielle) :-
+    exiger_index(lot3), exiger_index(suite),
+    ix(lot3, '71Z18', en, C3), !, statut_de(C3, S3), assertion(S3 == compilee),
+    ix(suite, '71Z18', en, CS), !, assertion(a_la_raison_c9(CS)), statut_de(CS, S1), assertion(S1 == partielle),
+    raisons_de(CS, Rs), assertion(notes_fusion(Rs, [])).
+test(c9f_les_16_lignes_compilee_perdues_sont_les_12_fusionnees_de_c9q_et_les_4_jumelles_en_de_la_specification) :-
+    exiger_index(lot2), exiger_index(suite), exiger_les_oracles,
+    findall(N-L, ix_statut(lot2, N, L, compilee), C2), sort(C2, S2),
+    findall(N-L, o_liste_c20_c21(N, L), A1), findall(N-L, o_marque(_, N, L, 1), A2), findall(N-L, o_c23(N, L, compilee, _), A3),
+    findall(N-L, ( o_lignes_m1b(N, L, Cl), memberchk(Cl, [dans_d, hors_d]) ), A4),
+    findall(N-L, ( o_lignes_m1(N, L, _, _, _, _, _, _, F), F \== 'compilee(fusionnee)' ), A5),
+    append([A1, A2, A3, A4, A5], E0), sort(E0, E),
+    ord_subtract(S2, E, Avant),                                              % la compilee finale de la v4.1 (sans le quotient)
+    findall(N-L, ( o_c9f(N, _, _, _, _, _, div, _), member(L, [en, fr]) ), Q0), sort(Q0, Q),
+    ord_intersection(Avant, Q, Perdues),
+    findall(N-L, o_c9q(N, L, div, _), F12), sort(F12, Fusionnees),
+    Jumelles = ['71Q34'-en, '73B751'-en, '71Z18'-en, '94L423'-en],           % § 2.10 : 71Q34, 73B751 (scellées), 71Z18, 94L423 (développement)
+    append(Fusionnees, Jumelles, T0), sort(T0, Attendues),
+    length(Perdues, KP), assertion(KP == 16), length(Attendues, KT), assertion(KT == 16),
+    assertion(Perdues == Attendues),
+    include(paire_fr, Perdues, Fr), length(Fr, KF), assertion(KF == 11),
+    forall(member(N-L, Perdues), ( ix(suite, N, L, CS), statut_de(CS, St), assertion(St \== compilee), assertion(a_la_raison_c9(CS)) )),
+    findall(N-L, ( ix(suite, N, L, CS), statut_de(CS, compilee) ), Obt0), sort(Obt0, Obt),
+    ord_subtract(Avant, Perdues, Apres), assertion(Apres == Obt), length(Apres, KA), assertion(KA == 9279).
+test(c9f_le_quotient_rejoue_sur_les_notations_de_l_index_ne_change_rien) :-      % C9F-5 sur l'index entier : la règle est idempotente
+    exiger_index(suite), exiger_les_oracles,
+    findall(N, o_c9f(N, _, _, _, _, _, _, _), Ns),
+    findall(N, ( member(N, Ns), findall(C, ( member(L, [en, fr]), ix(suite, N, L, C) ), Cs0), Cs0 \== [], quotient(Cs0, Cs1), Cs1 \== Cs0 ), Vs),
+    sans_ecart(quotient_non_idempotent, Vs).
+
+:- end_tests(v42_index).

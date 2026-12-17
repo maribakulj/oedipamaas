@@ -222,6 +222,18 @@ raison_du_lot_bien_formee(R) :- functor(R, Nom, Ar), detecteur(_, Nom, Ar, _), !
 % celui du dépôt, qui applique le lot 3 après le lot 2. raison_du_lot_bien_formee/1 ne les reconnaît toujours PAS (les contrôles du lot 2 restent entiers) ; on les reconnaît à
 % part, par raison_du_lot3_bien_formee/1, et on les retire (sans_raisons_du_lot3/3) là où le lot 2 compare les raisons ou le statut à ce qu'il a lui-même produit.
 raison_du_lot3_bien_formee(relation_generalisee(Prep, Role)) :- atom(Prep), memberchk(Role, [lieu, instrument]).
+% lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS § 2, amendée le 17/12 ; L3-19) : une préposition introuvable pose la raison bloquante preposition_introuvable(Role), Role = lieu ou instrument : encore un effet du lot 3
+raison_du_lot3_bien_formee(preposition_introuvable(Role)) :- memberchk(Role, [lieu, instrument]).
+
+% lot 3 suite v4.2 : L-16 (SPEC_FUSION_M1.md v4.2 § 4.4, K-8 ; L3-22) : le moteur renomme les variables d'aspect dans les raisons (préfixe a<k>_ : non_lie([v(e_1_6)]) devient non_lie([v(a1_e_1_6)]))
+% là où l'index d'avant, plus ancien, porte la variable nue. Une raison d'avant est donc « gardée » si la même raison, modulo ce préfixe, figure après ; de même pour « ajoutée ».
+sans_prefixe_aspect(T0, T) :-
+    (   var(T0) -> T = T0
+    ;   atom(T0), atomic_list_concat([P1|Rest], '_', T0), Rest = [E|_], memberchk(E, [e, v]), atom_concat(a, Ds, P1), atom_number(Ds, _) -> atomic_list_concat(Rest, '_', T)
+    ;   is_list(T0) -> maplist(sans_prefixe_aspect, T0, T)
+    ;   compound(T0) -> T0 =.. [F|As], maplist(sans_prefixe_aspect, As, Bs), T =.. [F|Bs]
+    ;   T = T0 ).
+raison_presente(R, Rs) :- sans_prefixe_aspect(R, R1), member(R2, Rs), sans_prefixe_aspect(R2, R3), R1 == R3, !.
 sans_raisons_du_lot3(Rs, Lot3, Reste) :- partition(raison_du_lot3_bien_formee, Rs, Lot3, Reste).
 
 % lot 3 suite : (SPEC_LOT3_DETECTEURS.md § 7, SPEC_FUSION_M1.md v4.1) le code testé ici applique, après le lot 3, la suite du lot 3 : C22 genitif_de_nom_d_action/2, C23
@@ -231,8 +243,9 @@ raison_de_la_suite(R) :- compound(R), functor(R, F, A), memberchk(F/A, [genitif_
                                                                           renforcement_non_inscrit/1, apposition_fusionnee/3]).
 raison_de_la_suite(detecteur_en_echec(D)) :- memberchk(D, [c22, c23, d_m1]).
 raison_de_la_suite(detecteur_en_erreur(D, _)) :- memberchk(D, [c22, c23, d_m1]).
+raison_de_la_suite(divergence_des_langues_apres_fusion).       % lot 3 suite v4.2 : C9 sur la forme quotient (SPEC_FUSION_M1.md v4.2 § 2.10), raison bloquante qui n'est pas une note
 raison_bloquante_de_la_suite(R) :- raison_de_la_suite(R), R \= apposition_fusionnee(_, _, _).   % une note ne change jamais le statut
-effet_nouveau_de_la_suite(RA, X) :- raison_de_la_suite(X), \+ memberchk(X, RA).
+effet_nouveau_de_la_suite(RA, X) :- raison_de_la_suite(X), \+ raison_presente(X, RA).
 
 % isole_suite(+Avant, +Apres, -ApresIsole) : « Apres » privé des seuls effets de la suite du lot 3 (ce qui n'est pas déjà dans la ligne d'avant).
 %   (1) les raisons et notes de la suite absentes d'Avant sont retirées ;
@@ -244,7 +257,7 @@ isole_suite(compilation(_, _, _, S0, _, St0, R0, F0), compilation(N, L, T, S, Ne
     exclude(effet_nouveau_de_la_suite(R0), R, R1),
     (   memberchk(apposition_fusionnee(_, _, _), R) -> S1 = S0, F1 = F0 ; S1 = S, F1 = F ),
     (   St0 == compilee, St == partielle, member(Y, R), raison_bloquante_de_la_suite(Y), \+ memberchk(Y, R0),          % la suite a posé au moins une raison bloquante...
-        \+ ( member(X, R1), \+ memberchk(X, R0) )                                                                       % ...et il ne reste aucune autre raison nouvelle
+        \+ ( member(X, R1), \+ raison_presente(X, R0) )                                                                 % ...et il ne reste aucune autre raison nouvelle (lot 3 suite v4.2 : modulo le préfixe d'aspect)
     ->  St1 = compilee ; St1 = St ).
 
 variables_de(T, Vs) :- findall(X, ( sub_term(v(X), T), atom(X) ), L), sort(L, Vs).
@@ -469,6 +482,32 @@ test(une_raison_de_la_suite_deja_presente_avant_reste) :-
 test(une_erreur_de_detecteur_hors_de_la_suite_reste) :-
     ligne(compilee, [], q, f, A), ligne(partielle, [detecteur_en_erreur(c20, x)], q, f, P),
     isole_suite(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [detecteur_en_erreur(c20, x)]).
+% lot 3 suite v4.2 : D5, quotient C9 et L-16 dans la vue isolée
+test(d5_preposition_introuvable_est_une_raison_du_lot_3_bien_formee_et_une_autre_valeur_ne_l_est_pas) :-
+    forall(member(Role, [lieu, instrument]), assertion(raison_du_lot3_bien_formee(preposition_introuvable(Role)))),
+    assertion(\+ raison_du_lot3_bien_formee(preposition_introuvable(temps))),
+    assertion(\+ raison_du_lot_bien_formee(preposition_introuvable(lieu))).               % le lot 2 ne la connaît toujours pas : elle se retire à part
+test(d5_une_ligne_qui_ne_porte_que_preposition_introuvable_sur_compilee_est_une_violation_du_lot_2) :-
+    A = compilation('X1', fr, scene, requete(r1, q), requete(n1, nn), compilee, [], f),
+    P = compilation('X1', fr, scene, requete(r1, q), requete(n1, nn), compilee, [preposition_introuvable(lieu)], f),
+    transition_violations(A, P, Vs), assertion(Vs = [v(raison_du_lot3_sur_compilee, _, _)|_]).
+test(c9_le_quotient_rend_la_ligne_a_compilee_s_il_est_seul_cause) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [divergence_des_langues_apres_fusion], q, f, P), isole_suite(A, P, I), assertion(I == A).
+test(c9_la_raison_du_quotient_avec_une_raison_du_lot_2_reste_partielle) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [negation_de_modificateur(non), divergence_des_langues_apres_fusion], q, f, P),
+    isole_suite(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [negation_de_modificateur(non)]).
+test(l16_une_raison_renommee_par_le_prefixe_d_aspect_est_la_meme_raison) :-
+    assertion(raison_presente(non_lie([v(e_1_6), v(e_1_8)]), [non_lie([v(a1_e_1_6), v(a1_e_1_8)])])),
+    assertion(raison_presente(non_lie([v(a2_e_1_6)]), [non_lie([v(e_1_6)])])),
+    assertion(raison_presente(construction_negative(a1_e_1_7), [construction_negative(e_1_7)])).
+test(l16_limite_une_autre_variable_ou_un_autre_nom_n_est_pas_la_meme_raison) :-
+    assertion(\+ raison_presente(non_lie([v(e_1_6)]), [non_lie([v(a1_e_1_7)])])),
+    assertion(\+ raison_presente(non_lie([v(e_1_6)]), [evenement_sans_participant(a1_e_1_6)])),
+    assertion(\+ raison_presente(construction_negative(n_e_1_7), [construction_negative(e_1_7)])).         % un identifiant d'assertion n'est pas une variable d'aspect
+test(l16_une_raison_renommee_n_est_pas_une_raison_nouvelle_pour_la_vue_isolee) :-
+    ligne(compilee, [], q, f, A0), A0 = compilation(N, L, T, S, Ne, _, _, F), A = compilation(N, L, T, S, Ne, partielle, [non_lie([v(e_1_6)])], F),
+    P = compilation(N, L, T, S, Ne, partielle, [non_lie([v(a1_e_1_6)]), genitif_de_nom_d_action(e_1_2, e_1_1)], F),
+    isole_suite(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [non_lie([v(a1_e_1_6)])]).
 test(fusion_coherente_la_variable_perdue_est_le_r_de_la_note) :-
     A = compilation('X1', fr, scene, requete(r1, et([type(v(e_1_1), roi), nom(v(e_1_2), [a]), meme(v(e_1_1), v(e_1_2))])), requete(n1, nn), compilee, [], f),
     P = compilation('X1', fr, scene, requete(r1, et([type(v(e_1_1), roi), nom(v(e_1_1), [a])])), requete(n1, nn), compilee, [apposition_fusionnee(e_1_1, e_1_2, [nom(v(e_1_2), [a])])], f),
@@ -1293,9 +1332,10 @@ test(requetes_et_statut_des_lignes_du_diagnostic, [forall(( tsv_cle(N-L) ; echan
     ;   StA == partielle -> assertion(StP == partielle)
     ;   true ),
     % aucune raison d'avant n'est perdue (hors le registre des défauts de ressource, que la compilation directe sans registre ne connaît pas)
-    forall(( member(R, RA), \+ functor(R, defaut_de_ressource, _), \+ functor(R, defaut_de_ressource_importe, _) ), assertion(memberchk(R, RP))),
+    % lot 3 suite v4.2 : modulo le préfixe d'aspect (L-16)
+    forall(( member(R, RA), \+ functor(R, defaut_de_ressource, _), \+ functor(R, defaut_de_ressource_importe, _) ), assertion(raison_presente(R, RP))),
     % les raisons ajoutées par rapport à l'index d'avant sont des raisons du lot 2 bien formées (lot 3 : hors les raisons C20/C21, contrôlées ci-dessus)
-    forall(( member(R, RP), \+ memberchk(R, RA) ), assertion(( raison_du_lot_bien_formee(R) ; functor(R, defaut_de_ressource, _) ; functor(R, defaut_de_ressource_importe, _) ))).
+    forall(( member(R, RP), \+ raison_presente(R, RA) ), assertion(( raison_du_lot_bien_formee(R) ; functor(R, defaut_de_ressource, _) ; functor(R, defaut_de_ressource_importe, _) ))).
 % les lignes de l'échantillon : retenues par un détecteur ssi le TSV les retient (les 35 lignes du diagnostic, jugées compilee avant)
 test(echantillon_du_diagnostic_detecteur_par_detecteur, [forall(( echantillon_cle(N-L), detecteur(D, _, _, _) ))]) :-
     tsv_charge, index_avant(P), avant_de_la_ligne(P, N, L, Avant),
@@ -1349,10 +1389,10 @@ transition_violations_lot2(A, P, Lot3, Vs) :-
             ;   StA == partielle, StP \== partielle, V = v(partielle_changee, N-L, StP)
             ;   memberchk(StA, [non_prise_en_charge, invalide]), StA \== StP, V = v(statut_change, N-L, StA, StP)
             ;   StA == compilee, \+ memberchk(StP, [compilee, partielle]), V = v(compilee_devenue, N-L, StP)
-            ;   memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RA), \+ memberchk(R, RP), V = v(raison_perdue, N-L, R)       % P-7 : non_prise_en_charge aussi
-            ;   memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RP), \+ memberchk(R, RA), \+ raison_du_lot_bien_formee(R), V = v(raison_ajoutee_inattendue, N-L, R)
+            ;   memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RA), \+ raison_presente(R, RP), V = v(raison_perdue, N-L, R)       % P-7 : non_prise_en_charge aussi
+            ;   memberchk(StA, [compilee, partielle, non_prise_en_charge]), member(R, RP), \+ raison_presente(R, RA), \+ raison_du_lot_bien_formee(R), V = v(raison_ajoutee_inattendue, N-L, R)     % lot 3 suite v4.2 : modulo le préfixe d'aspect (L-16)
             ;   StA == compilee, StP == compilee, A \== P, V = v(compilee_inchangee_modifiee, N-L)
-            ;   StA == compilee, StP == partielle, Lot3 == [], \+ ( member(R, RP), \+ memberchk(R, RA), raison_du_lot_bien_formee(R) ), V = v(partielle_sans_raison_du_lot, N-L)   % lot 3 : Lot3 == []
+            ;   StA == compilee, StP == partielle, Lot3 == [], \+ ( member(R, RP), \+ raison_presente(R, RA), raison_du_lot_bien_formee(R) ), V = v(partielle_sans_raison_du_lot, N-L)   % lot 3 : Lot3 == []
             ;   StA == compilee, StP == compilee, member(R, RP), raison_au_nom_du_lot(R), V = v(compilee_avec_raison_du_lot, N-L, R)
             ;   member(R, RP), raison_au_nom_du_lot(R), \+ raison_du_lot_bien_formee(R), V = v(raison_mal_formee, N-L, R)
             ), Vs).

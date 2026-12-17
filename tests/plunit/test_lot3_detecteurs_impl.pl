@@ -154,8 +154,9 @@ test(positif_par_un_ancetre) :-
 % l'ancêtre ne dépasse pas l'événement : un « case » de lieu porté par l'événement lui-même n'est pas la préposition d'un complément
 test(negatif_l_ancetre_s_arrete_a_l_evenement) :-
     j(1, in, in, 'ADP', 2, case, T1), j(2, live, live, 'VERB', 0, root, T2), j(3, 'Rome', 'Rome', 'PROPN', 2, obl, T3),
+% lot 3 suite v4.2 : SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12 (L3-19, D5) : une préposition source introuvable pose la raison bloquante preposition_introuvable(Role) ; l'attendu « aucune raison » devient [preposition_introuvable(Role)] (le silence laissait une perte possible sans signalement).
     fidelite:relation_generalisee_lieu_sur([T1, T2, T3], [evenement(v(v_1_2), live), role(v(v_1_2), lieu, v(e_1_3))], Rs),
-    assertion(Rs == []).
+    assertion(Rs == [preposition_introuvable(lieu)]).
 
 % la tête d'une coordination : « in Rome and Paris » : Paris (conj de Rome) n'a pas de case, son coordonné Rome l'a
 test(positif_par_la_tete_de_la_coordination) :-
@@ -180,23 +181,27 @@ test(positif_par_le_pronom_relatif) :-
 test(negatif_relatif_sans_acl) :-          % l'événement n'est pas la relative de X : aucune préposition source
     j(1, la, le, 'DET', 2, det, T1), j(2, croix, croix, 'NOUN', 0, root, T2), j(3, sur, sur, 'ADP', 4, case, T3), j(4, laquelle, lequel, 'PRON', 6, obl, T4),
     j(5, il, il, 'PRON', 6, nsubj, T5), j(6, meurt, mourir, 'VERB', 2, advcl, T6),
+% lot 3 suite v4.2 : SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12 (L3-19, D5) : une préposition source introuvable pose la raison bloquante preposition_introuvable(Role) ; l'attendu « aucune raison » devient [preposition_introuvable(Role)] (le silence laissait une perte possible sans signalement).
     fidelite:relation_generalisee_lieu_sur([T1, T2, T3, T4, T5, T6], [role(v(v_1_6), lieu, v(e_1_2))], Rs),
-    assertion(Rs == []).
+    assertion(Rs == [preposition_introuvable(lieu)]).
 
-test(negatif_preposition_introuvable_variable_d_aspect) :-       % le libellé d'un aspect n'est pas lu : aucune raison, l'atome est compté à part (groupe introuvables)
+test(negatif_preposition_introuvable_variable_d_aspect) :-       % le libellé d'un aspect n'est pas lu : l'atome est compté à part (groupe introuvables)
+% lot 3 suite v4.2 : SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12 (L3-19, D5) : une préposition source introuvable pose la raison bloquante preposition_introuvable(Role) ; l'attendu « aucune raison » devient [preposition_introuvable(Role)] (le silence laissait une perte possible sans signalement).
     lecture_synagogue(Ts),
     fidelite:relation_generalisee_lieu_sur(Ts, [role(v(a1_v_1_2), lieu, v(a1_e_1_5))], Rs),
-    assertion(Rs == []).
+    assertion(Rs == [preposition_introuvable(lieu)]).
 
 test(negatif_complement_sans_case) :-
     j(1, 'Paul', 'Paul', 'PROPN', 2, nsubj, T1), j(2, voit, voir, 'VERB', 0, root, T2), j(3, 'Rome', 'Rome', 'PROPN', 2, obl, T3),
+% lot 3 suite v4.2 : SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12 (L3-19, D5) : une préposition source introuvable pose la raison bloquante preposition_introuvable(Role) ; l'attendu « aucune raison » devient [preposition_introuvable(Role)] (le silence laissait une perte possible sans signalement).
     fidelite:relation_generalisee_lieu_sur([T1, T2, T3], [role(v(v_1_2), lieu, v(e_1_3))], Rs),
-    assertion(Rs == []).
+    assertion(Rs == [preposition_introuvable(lieu)]).
 
 test(negatif_case_qui_n_est_pas_de_lieu) :-     % « de » : pas dans lieu_case/1
     j(1, de, de, 'ADP', 2, case, T1), j(2, 'Rome', 'Rome', 'PROPN', 0, root, T2),
+% lot 3 suite v4.2 : SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12 (L3-19, D5) : une préposition source introuvable pose la raison bloquante preposition_introuvable(Role) ; l'attendu « aucune raison » devient [preposition_introuvable(Role)] (le silence laissait une perte possible sans signalement).
     fidelite:relation_generalisee_lieu_sur([T1, T2], [role(v(v_1_9), lieu, v(e_1_2))], Rs),
-    assertion(Rs == []).
+    assertion(Rs == [preposition_introuvable(lieu)]).
 
 test(negatif_aucun_atome_de_lieu) :-
     lecture_synagogue(Ts),
@@ -217,6 +222,24 @@ test(toutes_les_prepositions_de_lieu_case) :-
 test(determinisme) :-
     lecture_synagogue(Ts), q_synagogue(As),
     call_cleanup(fidelite:relation_generalisee_lieu_sur(Ts, As, _), Det = vrai), assertion(Det == vrai).
+
+% lot 3 suite v4.2 : D5, positifs, négatifs et cas limites de la raison preposition_introuvable(Role) (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12)
+test(d5_introuvable_et_perte_ensemble_les_deux_raisons_sont_posees) :-       % un atome perdu (« in the synagogue ») et un atome dont la préposition est introuvable (variable d'aspect)
+    lecture_synagogue(Ts), q_synagogue(As),
+    fidelite:relation_generalisee_lieu_sur(Ts, [role(v(a1_v_1_2), lieu, v(a1_e_1_5))|As], Rs),
+    assertion(memberchk(relation_generalisee(in, lieu), Rs)), assertion(memberchk(preposition_introuvable(lieu), Rs)).
+test(d5_deux_atomes_introuvables_une_seule_raison_par_role) :-
+    lecture_synagogue(Ts),
+    fidelite:relation_generalisee_lieu_sur(Ts, [role(v(a1_v_1_2), lieu, v(a1_e_1_5)), role(v(a2_v_1_2), lieu, v(a2_e_1_5))], Rs),
+    assertion(Rs == [preposition_introuvable(lieu)]).
+test(d5_aucune_raison_d_introuvable_quand_la_preposition_est_trouvee_et_gardee) :-
+    lecture_synagogue(Ts), q_synagogue(As),
+    fidelite:relation_generalisee_lieu_sur(Ts, [relation(v(v_1_2), in, v(e_1_5))|As], Rs),
+    assertion(Rs == []).
+test(d5_la_raison_introuvable_n_est_pas_une_relation_generalisee) :-
+    lecture_synagogue(Ts),
+    fidelite:relation_generalisee_lieu_sur(Ts, [role(v(a1_v_1_2), lieu, v(a1_e_1_5))], Rs),
+    assertion(\+ ( member(R, Rs), R = relation_generalisee(_, _) )).
 
 :- end_tests(c20).
 
@@ -256,14 +279,20 @@ test(c21_ne_lit_pas_les_prepositions_de_lieu_et_c20_ne_lit_pas_with) :-
     As = [role(v(v_1_1), instrument, v(e_1_3))],
     fidelite:relation_generalisee_lieu_sur(Ts, As, Rs1), assertion(Rs1 == []),
     j(1, in, in, 'ADP', 2, case, T1), j(2, 'Rome', 'Rome', 'PROPN', 0, root, T2),
-    fidelite:relation_generalisee_instrument_sur([T1, T2], [role(v(v_1_9), instrument, v(e_1_2))], Rs2), assertion(Rs2 == []),
+    fidelite:relation_generalisee_instrument_sur([T1, T2], [role(v(v_1_9), instrument, v(e_1_2))], Rs2), assertion(Rs2 == [preposition_introuvable(instrument)]),   % lot 3 suite v4.2 : D5 (« in » n'est pas une préposition d'instrument : introuvable)
     fidelite:relation_generalisee_instrument_sur([T1, T2], [role(v(v_1_9), lieu, v(e_1_2))], Rs3), assertion(Rs3 == []).
 
 test(negatif_preposition_introuvable) :-
     lecture_moses(Ts),
+% lot 3 suite v4.2 : SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12 (L3-19, D5) : une préposition source introuvable pose la raison bloquante preposition_introuvable(Role) ; l'attendu « aucune raison » devient [preposition_introuvable(Role)] (le silence laissait une perte possible sans signalement).
     fidelite:relation_generalisee_instrument_sur(Ts, [role(v(a1_v_1_1), instrument, v(a1_e_1_3))], Rs),
-    assertion(Rs == []).
+    assertion(Rs == [preposition_introuvable(instrument)]).
 
+% lot 3 suite v4.2 : D5, positifs, négatifs et cas limites de la raison preposition_introuvable(Role) (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12)
+test(d5_la_raison_d_un_role_n_est_pas_posee_pour_l_autre) :-
+    lecture_moses(Ts),
+    fidelite:relation_generalisee_lieu_sur(Ts, [role(v(a1_v_1_1), instrument, v(a1_e_1_3))], Rs1), assertion(Rs1 == []),
+    fidelite:relation_generalisee_instrument_sur(Ts, [role(v(a1_v_1_1), lieu, v(a1_e_1_3))], Rs2), assertion(Rs2 == []).
 test(toutes_les_prepositions_d_instrument_case) :-
     forall(interpretation:instrument_case(P),
            (   j(1, P, P, 'ADP', 2, case, T1), j(2, 'Moses', 'Moses', 'PROPN', 0, root, T2),
@@ -494,6 +523,7 @@ lire_termes(S, Ls) :-
     ).
 
 lot3_raison(relation_generalisee(_, _)).
+lot3_raison(preposition_introuvable(Role)) :- memberchk(Role, [lieu, instrument]).      % lot 3 suite v4.2 : D5 (SPEC_LOT3_DETECTEURS.md § 2, amendement du 17/12)
 role_de(relation_generalisee(_, R), R).
 en_parallele([A|As], [B|Bs], P) :- ( P = A-B ; en_parallele(As, Bs, P) ).
 
@@ -503,15 +533,36 @@ ligne_du_remplace('43C734', en).
 
 % une ligne : clé, Q_s, Q_n, type, famille inchangés (sauf § 3), jamais partielle -> compilee, les raisons d'avant intactes et en tête (hors la note recuperee(_)),
 % seules des raisons relation_generalisee ajoutées
+
+% lot 3 suite v4.2 : L-16 (SPEC_FUSION_M1.md v4.2 § 4.4, K-8 ; décision L3-22) : les raisons des aspects sont renommées (a<k>_ en préfixe des variables citées) : l'ORDRE et le DÉDOUBLONNAGE des raisons
+% qui citent des variables changent sur environ 1 600 lignes, sans effet de statut. Les raisons d'avant se comparent donc ainsi : celles qui ne citent aucune variable, exactement et dans l'ordre (en tête) ;
+% celles qui citent une variable, modulo le préfixe d'aspect, comme ensemble. Les ajoutées sont les raisons sans variable qui suivent les premières, et les raisons à variable absentes d'avant.
+sans_prefixe_aspect(T0, T) :-
+    (   atom(T0), atomic_list_concat([P1|Rest], '_', T0), Rest = [E|_], memberchk(E, [e, v]), atom_concat(a, Ds, P1), atom_number(Ds, _) -> atomic_list_concat(Rest, '_', T)
+    ;   compound(T0) -> T0 =.. [F|As], maplist(sans_prefixe_aspect, As, Bs), T =.. [F|Bs]
+    ;   T = T0 ).
+variable_citee(A) :-
+    atom(A), atomic_list_concat(Ps0, '_', A),
+    (   Ps0 = [P1|Ps1], atom_concat(a, Ds, P1), atom_number(Ds, _) -> true ; Ps1 = Ps0 ),
+    (   Ps1 = [n|Ps2] -> true ; Ps2 = Ps1 ),
+    Ps2 = [E|Ds2], memberchk(E, [e, v]), Ds2 \== [], forall(member(D, Ds2), atom_number(D, _)).
+cite_une_variable(R) :- sub_term(T, R), ( T = v(_) ; variable_citee(T) ), !.
+separer_raisons(Rs, Fixes, Cites) :-
+    partition(cite_une_variable, Rs, Cs0, Fixes), maplist(sans_prefixe_aspect, Cs0, Cs1), sort(Cs1, Cites).
+% raisons_d_avant_gardees(+Rs0, +Rs1, -Ajoutees) : Rs0 est gardée dans Rs1 (règle ci-dessus) ; Ajoutees : les raisons sans variable en plus, dans l'ordre, puis les raisons à variable nouvelles (modulo le préfixe)
+raisons_d_avant_gardees(Rs0, Rs1, Ajoutees) :-
+    separer_raisons(Rs0, F0, C0), separer_raisons(Rs1, F1, C1),
+    append(F0, FA, F1), subtract(C0, C1, []), subtract(C1, C0, CA), append(FA, CA, Ajoutees).
+
 verdict_lot3(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1, V) :-
     (   St1 \== compilee -> exclude([R]>>( R = recuperee(_) ), Rs0, Rs0b) ; Rs0b = Rs0 ),
     (   K \== K2 -> V = interdit(cle(K))
     ;   K = N-L, ligne_du_remplace(N, L) -> V = ligne_du_remplace(St0, St1)
     ;   Fond \== Fond2 -> V = interdit(i1(K))
     ;   St0 == partielle, St1 \== partielle -> V = interdit(partielle_vers(St1, K))
-    ;   \+ append(Rs0b, _, Rs1) -> V = interdit(raisons_d_avant_modifiees(K))
-    ;   append(Rs0b, Ajoutes, Rs1), member(R, Ajoutes), \+ lot3_raison(R) -> V = interdit(raison_etrangere(K))
-    ;   append(Rs0b, [], Rs1) -> ( St0 == St1 -> V = inchangee(St0) ; V = interdit(statut_change_sans_raison(K)) )
+    ;   \+ raisons_d_avant_gardees(Rs0b, Rs1, _) -> V = interdit(raisons_d_avant_modifiees(K))         % lot 3 suite v4.2 : L-16, modulo le préfixe d'aspect pour les raisons à variable
+    ;   raisons_d_avant_gardees(Rs0b, Rs1, Ajoutes), member(R, Ajoutes), \+ lot3_raison(R) -> V = interdit(raison_etrangere(K))
+    ;   raisons_d_avant_gardees(Rs0b, Rs1, []) -> ( St0 == St1 -> V = inchangee(St0) ; V = interdit(statut_change_sans_raison(K)) )
     ;   St0 == compilee, St1 == partielle -> V = compilee_vers_partielle
     ;   St0 == St1 -> V = raison_ajoutee(St0)
     ;   V = interdit(statut(K, St0, St1))
@@ -537,6 +588,7 @@ raison_de_la_suite(R) :- compound(R), functor(R, F, A), memberchk(F/A, [genitif_
                                                                           renforcement_non_inscrit/1, apposition_fusionnee/3]).
 raison_de_la_suite(detecteur_en_echec(D)) :- memberchk(D, [c22, c23, d_m1]).
 raison_de_la_suite(detecteur_en_erreur(D, _)) :- memberchk(D, [c22, c23, d_m1]).
+raison_de_la_suite(divergence_des_langues_apres_fusion).      % lot 3 suite v4.2 : C9 sur la forme quotient (SPEC_FUSION_M1.md v4.2 § 2.10)
 raison_bloquante_de_la_suite(R) :- raison_de_la_suite(R), R \= apposition_fusionnee(_, _, _).
 effet_nouveau_de_la_suite(Rs0, X) :- raison_de_la_suite(X), \+ memberchk(X, Rs0).
 
@@ -598,6 +650,25 @@ test(une_raison_de_la_suite_deja_presente_avant_n_est_pas_un_effet_de_la_suite) 
     verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [suffisante_insatisfiable(e_1_1, e_1_2)], partielle, [suffisante_insatisfiable(e_1_1, e_1_2)], V), assertion(V == inchangee(partielle)).
 test(les_deux_lignes_du_remplace_gardent_leur_verdict_propre) :-
     verdict('73C72216'-en, t-a-b-c, '73C72216'-en, t-d-e-g, partielle, [gerondif_reecrit(preaching, preach)], partielle, [gerondif_non_reecrit(perte([in]))], V), assertion(V == ligne_du_remplace(partielle, partielle)).
+% lot 3 suite v4.2 : D5, C9 quotient et L-16 (SPEC_LOT3_DETECTEURS.md § 2 amendé le 17/12 ; SPEC_FUSION_M1.md v4.2 §§ 2.10 et 4.4)
+test(d5_preposition_introuvable_est_une_raison_du_lot_3_la_compilee_devient_partielle) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [preposition_introuvable(lieu)], V), assertion(V == compilee_vers_partielle).
+test(d5_preposition_introuvable_mal_formee_est_etrangere) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [preposition_introuvable(temps)], V), assertion(V == interdit(raison_etrangere(k-fr))).
+test(d5_et_c9_quotient_ensemble_la_raison_du_lot_3_reste) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [preposition_introuvable(lieu), divergence_des_langues_apres_fusion], V), assertion(V == suite(compilee_vers_partielle)).
+test(c9_quotient_est_un_effet_de_la_suite_la_compilee_redevient_compilee_pour_le_lot_3) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [divergence_des_langues_apres_fusion], V), assertion(V == suite(inchangee(compilee))).
+test(l16_le_renommage_d_aspect_ne_change_pas_les_raisons_d_avant) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [non_lie([v(e_1_6), v(e_1_8)]), mot_non_couvert(a)], partielle, [non_lie([v(a1_e_1_6), v(a1_e_1_8)]), mot_non_couvert(a)], V), assertion(V == inchangee(partielle)).
+test(l16_l_ordre_des_raisons_a_variable_peut_changer) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [non_lie([v(e_1_1)]), non_lie([v(e_1_2)])], partielle, [non_lie([v(a1_e_1_2)]), non_lie([v(e_1_1)])], V), assertion(V == inchangee(partielle)).
+test(l16_une_raison_a_variable_perdue_reste_interdite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [non_lie([v(e_1_1)]), non_lie([v(e_1_2)])], partielle, [non_lie([v(a1_e_1_2)])], V), assertion(V == interdit(raisons_d_avant_modifiees(k-fr))).
+test(l16_l_ordre_des_raisons_sans_variable_reste_exige) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [mot_non_couvert(a), mot_non_couvert(b)], partielle, [mot_non_couvert(b), mot_non_couvert(a)], V), assertion(V == interdit(raisons_d_avant_modifiees(k-fr))).
+test(l16_une_raison_a_variable_etrangere_nouvelle_reste_interdite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [non_lie([v(e_1_1)])], partielle, [non_lie([v(e_1_1)]), non_lie([v(e_1_9)])], V), assertion(V == interdit(raison_etrangere(k-fr))).
 :- end_tests(verdict_isolation_suite).
 
 :- begin_tests(index_avant, [condition(comparaison_disponible)]).
