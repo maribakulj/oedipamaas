@@ -25,6 +25,11 @@
                                       ne rend pas la compilation partielle
     controler_raisons(+Raisons)       R3 : lève error(renforcement(regle_hors_registre(R)), context(renforcement:controler_raisons/1, _))
                                       si une raison est renforcee(R) avec R hors registre (R non atome compris) ; réussit sinon
+    controler_compilations(+Compilations)  R3 : controler_raisons/1 sur les raisons de CHAQUE compilation(_, _, _, _, _, _, Raisons, _) d'une liste. Les
+                                      étapes d'ensemble (C8/C9, C14, lot 2 : fidelite:corriger_voisinage/3, corriger_defauts/2,
+                                      corriger_lot2/2) peuvent ajouter des raisons que compiler/3 n'a pas vues : la liste FINALE est contrôlée avant
+                                      toute écriture (compiler_tout.pl, avant l'ouverture de l'index) et avant de rendre une compilation
+                                      (requetes_iconclass:compiler_avec_voisins/3). Un terme qui n'est pas une compilation est une erreur de type
     relancer_si_hors_registre(+E)     R3 bis : relance E si c'est error(renforcement(regle_hors_registre(_)), _), réussit sinon. Le
                                       traitement par lot (outils/requetes/compiler_tout.pl) l'appelle sur toute exception de compiler/3 :
                                       cette erreur arrête le lot, elle ne devient pas une ligne « invalide »
@@ -49,7 +54,7 @@
                                       même nulle
 */
 :- module(renforcement, [ regle_de_renforcement/3, note_de_renforcement/1, raison_renforcee/1, note_de_compilation/1,
-                          controler_raisons/1, relancer_si_hors_registre/1, controler_registre/0, controler_registre/1,
+                          controler_raisons/1, controler_compilations/1, relancer_si_hors_registre/1, controler_registre/0, controler_registre/1,
                           part_compilee/2, comptes_de_compilee/2, afficher_comptes_de_compilee/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -87,6 +92,14 @@ controler_raisons(Raisons) :-
     ->  throw(error(renforcement(regle_hors_registre(Regle)), context(renforcement:controler_raisons/1, _)))
     ;   true
     ).
+
+controler_compilations(Compilations) :-
+    must_be(list, Compilations),
+    forall(member(C, Compilations),
+           (   nonvar(C), C = compilation(_, _, _, _, _, _, Raisons, _)
+           ->  controler_raisons(Raisons)
+           ;   type_error(compilation, C)
+           )).
 
 relancer_si_hors_registre(E) :-
     (   nonvar(E), E = error(renforcement(regle_hors_registre(_)), _) -> throw(E) ; true ).

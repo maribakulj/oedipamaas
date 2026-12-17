@@ -14,7 +14,7 @@
  "raisonneur": "noyau-0.4",
  "versions": {
   "analyseur": "udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
-  "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:dd6c067b1569a160958694f96f8a25cd3d99c4a8420dc61fc4891c7e15169030",
+  "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:6b79896b149ef51149307597e5b55716aea267378c2fbcc4b73125971917aa50",
   "k": "adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
   "k_mode": {
    "mode": "historique",
