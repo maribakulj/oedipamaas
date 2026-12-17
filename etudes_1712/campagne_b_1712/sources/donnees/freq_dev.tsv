@@ -1,0 +1,487 @@
+cle	langue_texte	nb_textes	nb_cas	formes
+VIERGE	fr	69	24	Vierge
+VIRGIN	en	62	24	Virgin
+CHRIST	fr	78	23	Christ
+CHRIST	en	66	22	Christ
+ANVERS	fr	39	13	Anvers
+JOHN	en	39	12	John
+PARIS	en	36	11	Paris
+PARIS	fr	41	11	Paris|Pâris
+FRESCO	en	41	10	Fresco
+JOSEPH	fr	26	10	Joseph
+JEAN	fr	17	9	Jean
+JOSEPH	en	25	9	Joseph
+BRUGES	fr	20	7	Bruges
+OMBRIE	fr	12	7	Ombrie
+UMBRIA	en	37	7	Umbria
+BIBLE	en	16	6	Bible
+EAU-FORTE	fr	20	6	Eau-forte
+HOLOPHERNE	fr	15	6	Holopherne
+JEROME	fr	20	6	Jérôme
+JUDITH	fr	17	6	Judith
+PETER	en	19	6	Peter
+PIERRE	fr	19	6	Pierre
+VENICE	en	18	6	Venice
+VITRAIL	fr	34	6	Vitrail
+17TH	en	15	5	17th
+ANGLETERRE	fr	19	5	Angleterre
+BIBLE	fr	15	5	Bible
+BOOK	en	18	5	Book
+BRUXELLES	fr	14	5	Bruxelles
+ENGRAVING	en	15	5	Engraving
+ETCHING	en	15	5	Etching
+HERODE	fr	14	5	Hérode
+JEAN-BAPTISTE	fr	21	5	Jean-Baptiste
+JEROME	en	16	5	Jerome
+JUDITH	en	21	5	Judith
+ROME	en	10	5	Rome
+ROME	fr	24	5	Rome
+SIENA	en	15	5	Siena
+SIENNE	fr	21	5	Sienne
+TOBIAS	en	10	5	Tobias
+TOBIE	fr	26	5	Tobie
+VENISE	fr	22	5	Venise
+ANGEL RAPHAEL	en	8	4	angel Raphael
+ANTWERP	en	18	4	Antwerp
+COLOGNE	en	18	4	Cologne
+COLOGNE	fr	8	4	Cologne
+FLANDRES	fr	9	4	Flandres
+FLORENCE	fr	14	4	Florence
+LEIDEN	en	14	4	Leiden
+LEYDE	fr	14	4	Leyde
+MARIE	fr	15	4	Marie
+MARTIN	fr	18	4	Martin
+MARY MAGDALENE	en	13	4	Mary Magdalene
+PANNEAU	fr	18	4	Panneau
+RAPHAEL	fr	15	4	Raphaël
+SALOME	fr	16	4	Salomé
+TAPISSERIE	fr	8	4	Tapisserie
+TOURNAI	en	9	4	Tournai
+TOURNAI	fr	18	4	Tournai
+WOODCUT	en	18	4	Woodcut
+ABRAHAM	fr	12	3	Abraham
+ALTARPIECE	en	13	3	Altarpiece
+ANNE	fr	6	3	Anne
+AUGSBOURG	fr	8	3	Augsbourg
+AUGSBURG	en	13	3	Augsburg
+BAPTIST	en	7	3	Baptist
+BOLOGNA	en	13	3	Bologna
+BOLOGNE	fr	8	3	Bologne
+BRUSSELS	en	12	3	Brussels
+CATALOGNE	fr	17	3	Catalogne
+CATALONIA	en	3	3	Catalonia
+EGYPTE	fr	13	3	Égypte
+ENGLAND	en	3	3	England
+FRANCE	fr	8	3	France
+HOLLANDE	fr	3	3	Hollande
+HOLOFERNES	en	18	3	Holofernes
+HOURS	en	16	3	Hours
+ITALIE	fr	3	3	Italie
+JERUSALEM	en	4	3	Jerusalem
+JOHN THE EVANGELIST	en	6	3	John the Evangelist
+LEAF	en	7	3	Leaf
+LEGENDE	fr	3	3	Légende
+LOMBARDIE	fr	13	3	Lombardie
+LOMBARDY	en	9	3	Lombardy
+MARTIN	en	3	3	Martin
+MARY	en	3	3	Mary
+MINERVA	en	10	3	MINERVA|Minerva
+NOTTINGHAM	en	8	3	Nottingham
+NOTTINGHAM	fr	12	3	Nottingham
+PAYS-BAS	fr	8	3	Pays-Bas
+ROUEN	en	12	3	Rouen
+ROUEN	fr	8	3	Rouen
+STILL	en	9	3	Still
+TAPESTRY	en	13	3	Tapestry
+TOILE	fr	16	3	Toile
+ABEL	en	7	2	Abel
+ABEL	fr	7	2	Abel
+ABRAHAM	en	6	2	Abraham
+ALLEMAGNE	fr	11	2	Allemagne
+ARIMATHEA	en	10	2	Arimathea
+ARIMATHIE	fr	2	2	Arimathie
+BAPTISTE	fr	5	2	Baptiste
+BERNARD	en	6	2	Bernard
+BERNARD	fr	7	2	Bernard
+BOURGES	fr	7	2	Bourges
+CAIN	fr	7	2	Caïn
+CANVAS	en	2	2	Canvas
+CATHERINE	fr	2	2	Catherine
+CHILD	en	9	2	Child
+DAVID	en	4	2	David
+DAVID	fr	7	2	David
+DELFT	en	7	2	Delft
+DELFT	fr	8	2	Delft
+DUTCH	en	11	2	Dutch
+EGYPT	en	2	2	Egypt
+ENGLISH	en	11	2	English
+EVANGELIST	en	6	2	Evangelist
+FAMILLE	fr	7	2	Famille
+FLANDRE	fr	8	2	Flandre
+FLIGHT	en	2	2	Flight
+FLORENCE	en	7	2	Florence
+FRANCE	en	8	2	France
+GOD	en	2	2	God|god
+GOSPEL	en	2	2	Gospel
+HAARLEM	fr	2	2	Haarlem
+HEROD	en	7	2	Herod
+HERODIADE	fr	2	2	Hérodiade
+ISAAC	en	5	2	Isaac
+ISAAC	fr	6	2	Isaac
+JACOB	en	2	2	Jacob
+JACOB	fr	10	2	Jacob
+JEAN L'EVANGELISTE	fr	2	2	Jean l'Évangéliste
+JERUSALEM	fr	7	2	Jérusalem
+JOHN THE BAPTIST	en	2	2	John the Baptist
+LYON	en	12	2	Lyon
+LYON	fr	2	2	Lyon
+MAIOLICA	en	2	2	Maiolica
+MARIE-MADELEINE	fr	6	2	Marie-Madeleine
+MICHEL	fr	2	2	Michel
+MINERVE	fr	5	2	Minerve
+MISERICORDE	fr	2	2	Miséricorde
+NAPLES	fr	11	2	Naples
+NEAPOLITAN	en	2	2	Neapolitan
+NETHERLANDS	en	7	2	Netherlands
+NICOLAS	fr	2	2	Nicolas
+NUREMBERG	en	2	2	Nuremberg
+NUREMBERG	fr	12	2	Nuremberg
+PAUL	en	7	2	Paul
+PAUL	fr	4	2	Paul
+PEN	en	2	2	Pen
+PERSEUS	en	9	2	Perseus
+PHARAOH	en	6	2	Pharaoh
+PHARAON	fr	2	2	Pharaon
+ROMAN	en	2	2	Roman
+ROMANESQUE	en	12	2	Romanesque
+SALOME	en	7	2	Salome
+SOUABE	fr	13	2	Souabe
+SWABIA	en	2	2	Swabia
+TOSCANE	fr	8	2	Toscane
+TUSCANY	en	6	2	Tuscany
+URBINO	en	2	2	Urbino
+URBINO	fr	13	2	Urbino
+UTRECHT	en	7	2	Utrecht
+UTRECHT	fr	5	2	Utrecht
+VENUS	en	6	2	Venus
+VENUS	fr	6	2	Vénus
+VOLET	fr	6	2	Volet
+AARON	fr	1	1	Aaron
+ABBOT HUGO	en	4	1	Abbot Hugo
+ACHILLE	fr	1	1	Achille
+ACTES	fr	1	1	Actes
+ADAM	en	6	1	Adam
+ADAM	fr	1	1	Adam
+AGAMEMNON	fr	1	1	Agamemnon
+AGAR	fr	6	1	Agar
+ALABASTER	en	1	1	Alabaster
+ALEXANDRIA	en	1	1	Alexandria
+ALEXANDRIE	fr	6	1	Alexandrie
+AMSTERDAM	en	7	1	Amsterdam
+AMSTERDAM	fr	1	1	Amsterdam
+ANGEL GABRIEL	en	1	1	angel Gabriel
+ANNA	en	2	1	Anna
+ANNE	en	2	1	Anne
+ANNE DE BOURBON	en	4	1	Anne de Bourbon
+ANTEPENDIUM	fr	6	1	Antependium
+ANTHONY	en	1	1	Anthony
+ANTIQUITE	fr	1	1	Antiquité
+ANTOINE	fr	6	1	Antoine
+APOLLON	fr	1	1	Apollon
+APOTRES	fr	1	1	Apôtres
+AQUARELLE	fr	1	1	Aquarelle
+ARCHELAUS	en	1	1	Archelaus
+ARCHELAUS	fr	5	1	Archélaüs
+ARTS	fr	6	1	Arts
+ASSUERUS	fr	1	1	Assuérus
+ATHENA	en	3	1	Athena
+AUGUSTIN	fr	1	1	Augustin
+AUVERGNE	en	6	1	Auvergne
+AUVERGNE	fr	1	1	Auvergne
+BARBARA	en	1	1	Barbara
+BARBARA	fr	4	1	BARBARA
+BARBE	fr	6	1	Barbe
+BARE	en	1	1	Bare
+BERLIN	fr	1	1	Berlin
+BETHLEEM	fr	1	1	Bethléem
+BETHLEHEM	en	4	1	Bethlehem
+BLUE	en	1	1	Blue
+BOURBON	en	2	1	Bourbon
+BOURBON	fr	1	1	Bourbon
+BROAD	en	4	1	broad
+BUST	en	1	1	Bust
+BYZANCE	fr	1	1	Byzance
+BYZANTINE	en	6	1	Byzantine
+CAIN	en	6	1	Cain
+CALAIS	en	4	1	Calais
+CALAIS	fr	1	1	Calais
+CALOMNIE	fr	2	1	Calomnie
+CALUMNY	en	1	1	Calumny
+CALVAIRE	fr	3	1	Calvaire
+CALVARY	en	1	1	Calvary
+CAMPANIA	en	1	1	Campania
+CAMPANIE	fr	7	1	Campanie
+CANAAN	en	6	1	Canaan
+CANAAN	fr	1	1	Canaan
+CARAVAGGESQUE	en	1	1	Caravaggesque
+CHAMPAGNE	en	1	1	Champagne
+CHAMPAGNE	fr	5	1	Champagne
+CHARITY	en	3	1	Charity
+CHARTRES	fr	6	1	Chartres
+CHRIST BEFORE PETER	en	1	1	Christ before Peter
+CI-GIT	fr	1	1	Ci-gît
+COLISEE	fr	1	1	Colisée
+COLOSSEUM	en	6	1	Colosseum
+CONSTANTINOPLE	fr	1	1	Constantinople
+CONTI	fr	1	1	Conti
+CORNELIS VERMAELEN	en	1	1	Cornelis Vermaelen
+CORNELIS VERMAELEN	fr	5	1	Cornelis Vermaelen
+CRANE	fr	1	1	Crâne
+CRUCIFIXION	en	1	1	Crucifixion
+CRUCIFIXION	fr	1	1	Crucifixion
+DALILA	fr	7	1	Dalila
+DAME AGNES	en	1	1	Dame Agnes
+DAPHNE	fr	5	1	Daphné
+DARK	en	1	1	Dark
+DE	en	2	1	de
+DE CONTI	en	6	1	de Conti
+DELILAH	en	1	1	Delilah
+DIANA	en	6	1	Diana
+DIANE	fr	1	1	Diane
+DIDO	en	5	1	Dido
+DIDON	fr	1	1	Didon
+DIEU	fr	6	1	Dieu
+DIEU LE PERE	fr	1	1	Dieu le Père
+ECCE	fr	1	1	Ecce
+ELIE	fr	1	1	Élie
+ELIJAH	en	5	1	Elijah
+ELISEE	fr	1	1	Élisée
+ELISHA	en	6	1	Elisha
+ESTHER	en	2	1	Esther
+ESTHER	fr	1	1	Esther
+EULALIA	en	1	1	Eulalia
+EULALIE	fr	5	1	Eulalie
+EUSTACE	en	3	1	Eustace
+EUSTACHE	fr	1	1	Eustache
+EVANGILE	fr	1	1	Évangile
+EVE	en	6	1	Eve
+EVE	fr	1	1	Ève
+FAUX PROPHETE	fr	6	1	Faux Prophète
+FERRARA	en	1	1	Ferrara
+FERRARE	fr	5	1	Ferrare
+FORTITUDE	en	3	1	Fortitude
+FRO	en	6	1	Fro
+GABRIEL	fr	5	1	Gabriel
+GALATEA	en	1	1	Galatea
+GALATEE	fr	7	1	Galatée
+GALILEE	en	1	1	Galilee
+GALILEE	fr	5	1	Galilée
+GARDEN	en	1	1	Garden
+GAUTIER	fr	1	1	Gautier
+GENESIS	en	1	1	Genesis
+GEORGE	en	1	1	George
+GEORGES	fr	5	1	Georges
+GERMANY	en	1	1	Germany
+GIOVANNI BELLINI	en	6	1	Giovanni Bellini
+GIOVANNI BELLINI	fr	1	1	Giovanni Bellini
+GISANT	fr	1	1	Gisant
+GOLDEN LEGEND	en	4	1	Golden Legend
+GOLIATH	en	1	1	Goliath
+GOLIATH	fr	6	1	Goliath
+GRACES	fr	3	1	Grâces
+GRAMMAIRE	fr	1	1	Grammaire
+GRAMMAR	en	1	1	Grammar
+HAARLEM	en	6	1	Haarlem
+HAGAR	en	1	1	Hagar
+HAL	en	4	1	Hal
+HAL	fr	1	1	Hal
+HAND	en	1	1	Hand
+HERA	fr	1	1	Héra
+HERACLES	fr	1	1	Héraclès
+HERCOLE	fr	1	1	Hercole
+HERCULE	fr	5	1	Hercule
+HERODIAS	en	3	1	Herodias
+HIERONYMUS	en	1	1	HIERONYMUS
+HIERONYMUS WIERIX FECIT	en	1	1	HIERONYMUS WIERIX FECIT
+HIERONYMUS WIERIX FECIT	fr	1	1	HIERONYMUS WIERIX FECIT
+HOLLAND	en	1	1	Holland
+HUGUES	fr	1	1	Hugues
+HUILE	fr	5	1	Huile
+IACOBVS	en	4	1	IACOBVS
+IACOBVS	fr	1	1	IACOBVS
+ICARE	fr	1	1	Icare
+ICARUS	en	5	1	Icarus
+IOLAOS	fr	1	1	Iolaos
+ISHMAEL	en	1	1	Ishmael
+ISHMAELITE	en	1	1	Ishmaelite
+ISMAEL	fr	6	1	Ismaël
+ITALY	en	6	1	Italy
+J.-C	fr	7	1	J.-C
+JACQUES	fr	7	1	Jacques
+JAMES	en	1	1	James
+JAMES THE GREATER	en	1	1	James the Greater
+JEROME BOSCH	en	1	1	Jerome Bosch
+JEROME BOSCH	fr	5	1	Jérôme Bosch
+JESUS	fr	1	1	Jésus
+JOACHIM	en	1	1	Joachim
+JOACHIM	fr	6	1	Joachim
+JOHN THE BAPTIST PREACHING	en	1	1	John the Baptist Preaching
+JONAH	en	6	1	Jonah
+JONAS	fr	1	1	Jonas
+JORDAN	en	6	1	Jordan
+JORG MERTZ	en	1	1	Jörg Mertz
+JORG MERTZ	fr	1	1	Jörg Mertz
+JOURDAIN	fr	1	1	Jourdain
+JUDAEA	en	1	1	Judaea
+JUDAS	fr	1	1	Judas
+JUDEE	fr	6	1	Judée
+JUDITH BEHEADS HOLOFERNES	en	1	1	Judith beheads Holofernes
+JUGE	fr	1	1	Juge
+JUNO	en	1	1	Juno
+JUNON	fr	4	1	Junon
+JUSTICE	en	1	1	Justice
+JUSTICE	fr	1	1	Justice
+KATERINA	fr	1	1	KATERINA
+KATHERINA	en	1	1	KATHERINA
+KATHERINA	fr	5	1	KATHERINA
+KING	en	1	1	King
+KING AGAMEMNON	en	6	1	King Agamemnon
+KING AHASUERUS	en	4	1	King Ahasuerus
+KING HEROD	en	1	1	King Herod
+KINGS	en	1	1	Kings
+LERNAEAN HYDRA	en	1	1	Lernaean Hydra
+LERNE	fr	7	1	Lerne
+LEUVEN	en	6	1	Leuven
+LIMOGES	fr	1	1	Limoges
+LOMBARD	en	1	1	Lombard
+LORRAIN	fr	1	1	Lorrain
+LORRAINE	en	1	1	Lorraine
+LOTH	fr	1	1	Loth
+LOUVAIN	fr	1	1	Louvain
+LOWER	en	1	1	Lower
+LUC	fr	6	1	Luc
+LUKE	en	1	1	Luke
+MAGI	en	5	1	Magi
+MALINES	fr	1	1	Malines
+MARC	fr	6	1	Marc
+MARCO	fr	6	1	Marco
+MARGARET	en	5	1	Margaret
+MARGUERITE	fr	1	1	Marguerite
+MARIE	en	6	1	Marie
+MARIE MADELEINE	fr	1	1	Marie Madeleine
+MARIE MARECHAL	fr	1	1	Marie Maréchal
+MARIE-ANNE	fr	1	1	Marie-Anne
+MARK	en	1	1	Mark
+MASS	en	3	1	Mass
+MATTHEW	en	1	1	Matthew
+MATTHIEU	fr	3	1	Matthieu
+MECHELEN	en	6	1	Mechelen
+MEDICI	en	4	1	Medici
+MEDICIS	fr	1	1	Médicis
+MEDUSA	en	6	1	Medusa
+MEDUSE	fr	1	1	Méduse
+MEMENTO MORI	en	1	1	MEMENTO MORI
+MICHAEL	en	5	1	Michael
+MINERVA	fr	1	1	MINERVA
+MISERICORD	en	6	1	Misericord
+MOISE	fr	5	1	Moïse
+MOSES	en	1	1	Moses
+MUSIC	en	1	1	Music
+MUSICIANS	en	1	1	Musicians
+NAIM	fr	6	1	Naïm
+NAIN	en	1	1	Nain
+NATIVITY	en	1	1	Nativity
+NAZARETH	en	1	1	Nazareth
+NAZARETH	fr	5	1	Nazareth
+NEARBY	en	1	1	Nearby
+NICODEME	fr	1	1	Nicodème
+NICODEMUS	en	6	1	Nicodemus
+NICOLAVS	en	1	1	NICOLAVS
+NICOLAVS	fr	3	1	NICOLAVS
+NIL	fr	1	1	Nil
+NILE	en	5	1	Nile
+NORFOLK	en	6	1	Norfolk
+NORFOLK	fr	1	1	Norfolk
+NORMANDIE	fr	5	1	Normandie
+NORMANDY	en	1	1	Normandy
+NUREMBERG GOLDSMITH JORG MERTZ	en	4	1	Nuremberg goldsmith Jörg Mertz
+OLIVES	en	1	1	Olives
+OLIVIERS	fr	5	1	Oliviers
+ONUPHRIUS	en	1	1	Onuphrius
+OVIDE	fr	1	1	Ovide
+PADOUE	fr	1	1	Padoue
+PADUA	en	6	1	Padua
+PALIE	fr	1	1	Pâlie
+PALMIERS	fr	1	1	Palmiers
+PASSION	en	1	1	Passion
+PASSION	fr	4	1	Passion
+PATMOS	en	6	1	Patmos
+PATMOS	fr	1	1	Patmos
+PETRVS	en	1	1	PETRVS
+PHAETHON	en	1	1	Phaethon
+PHARISEE	en	5	1	Pharisee
+PHILISTINES	en	1	1	Philistines
+PHILISTINS	fr	3	1	Philistins
+PHINEE	fr	1	1	Phinée
+PHINEUS	en	1	1	Phineus
+PILATE	fr	1	1	Pilate
+PLAFOND	fr	1	1	Plafond
+PLEURANT	fr	1	1	Pleurant
+POLYPHEME	fr	1	1	Polyphème
+POLYPHEMUS	en	1	1	Polyphemus
+PRUDENCE MARECHAL	en	1	1	Prudence Maréchal
+PRUDENCE MARECHAL	fr	4	1	Prudence Maréchal
+PURBECK	fr	1	1	Purbeck
+PURBECK MARBLE	en	5	1	Purbeck marble
+QUEEN VASHTI	en	3	1	Queen Vashti|queen Vashti
+RAVEN	en	6	1	Raven
+RAVENNE	fr	1	1	Ravenne
+REGISTRE	fr	1	1	Registre
+REICHENAU	en	5	1	Reichenau
+REICHENAU	fr	1	1	Reichenau
+REVERS	fr	1	1	Revers
+RISEN CHRIST	en	5	1	risen Christ
+ROIS	fr	1	1	Rois
+SAINT-DENIS	fr	1	1	Saint-Denis
+SAINT-JACQUES	fr	1	1	Saint-Jacques
+SAMSON	en	1	1	Samson
+SAMSON	fr	7	1	Samson
+SAUL	fr	1	1	Saül
+SAUVEUR	fr	1	1	Sauveur
+SCUOLA	fr	6	1	Scuola
+SCUOLA GRANDE DI SAN MARCO	en	1	1	Scuola Grande di San Marco
+SEBASTIAN	en	1	1	Sebastian
+SEBASTIEN	fr	5	1	Sébastien
+SEVEN LIBERAL ARTS	en	1	1	seven Liberal Arts
+SEVILLE	en	5	1	Seville
+SEVILLE	fr	1	1	Séville
+SIMEON	en	1	1	Simeon
+SIMEON	fr	6	1	Siméon
+SIR WALTER	en	3	1	Sir Walter
+SODOM	en	2	1	Sodom
+SODOME	fr	1	1	Sodome
+SOUTH GERMAN	en	1	1	South German
+STATUETTE	en	6	1	Statuette
+STEPHEN	en	1	1	Stephen
+TEMPLE	en	1	1	Temple
+TEMPLE	fr	6	1	Temple
+TITRE	fr	3	1	Titre
+TOBIT	fr	1	1	Tobit
+TOMB EFFIGY	en	5	1	Tomb effigy
+TOMYRIS	en	1	1	Tomyris
+TOWNSPEOPLE	en	1	1	Townspeople
+TROYES	fr	6	1	Troyes
+TRUTH	en	1	1	Truth
+URSULA	en	1	1	Ursula
+VALENCE	fr	1	1	Valence
+VALENCIA	en	5	1	Valencia
+VASTHI	fr	1	1	Vasthi
+VERITE	fr	1	1	Vérité
+VICTORY	en	1	1	Victory
+WEEPING	en	3	1	Weeping
+WIERIX FECIT	en	4	1	WIERIX FECIT
+WOVEN	en	1	1	Woven
+ZACCARIA	en	1	1	Zaccaria
+ZACCARIA DE VENISE	fr	1	1	Zaccaria de Venise
+ZACCARIA IN VENICE	en	3	1	Zaccaria in Venice
+ZACCHAEUS	en	3	1	Zacchaeus

@@ -1,0 +1,13 @@
+parametre	bas	central	haut	unite	justification
+t_ouverture_famille	10	20	40	min	lire les notations Iconclass ancres, les exemples du banc et la fiche de la clé
+t_source	10	15	30	min	consulter une source et en tirer les individus pour la famille (par source)
+t_candidat_personne	6	12	25	min	établir un individu : identité, alias fr/en, éléments de distinction, référence
+t_candidat_groupe	4	8	15	min	vérifier un membre dont l'existence est donnée par le groupe : noms et variantes de listes
+t_fiche_par_cle	8	15	25	min	alias et ambiguïtés de désignation, par clé (langue, clé)
+t_cloture_famille	10	20	40	min	décision de clôture, périmètre, critères E1 à E7, relecture de la fiche
+majoration	0.10	0.20	0.30	part	pauses, navigation, interruptions
+cout_fixe_relecteur	5	8	14	h	prise en main (outils, Iconclass, procédure) et pilote hors lot sur deux familles, mesuré
+part_second_lecteur_R2	0.25	0.33	0.50	part	part des familles relues par un second lecteur (dispositif R2)
+rapport_temps_second_lecteur	0.4	0.6	0.8	rapport	vérifier une fiche coûte une part du temps de la construire
+discussion_par_famille_R3	10	15	30	min	résolution des désaccords entre deux relecteurs, par famille et par personne
+cout_fixe_second_lecteur	3	5	9	h	prise en main du second lecteur

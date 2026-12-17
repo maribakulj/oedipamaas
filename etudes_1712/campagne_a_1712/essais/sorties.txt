@@ -1,0 +1,46 @@
+# sorties brutes des essais de l'architecte formel, 17/12 ; HEAD 95a908bd229935456b7127c4fc446e84c81f65a5
+## swipl essai_refutation_postulat.pl
+attestee meme : resultat(ecartee,[refutation([v(x)-e1,v(y)-e2],substitution,[documentaire(bible)])],complet)
+attestee distincts : etablie ; justifs [j([1],nom(v(x),['DAVID']),appui(n1,e1,p_2,designation('DAVID',i_david,[[i_david]]))),j([2],nom(v(y),['GOLIATH']),appui(n2,e2,p_4,designation('GOLIATH',i_goliath,[[i_goliath]]))),j([3],distincts(v(x),v(y)),contrainte(documentaire(i_david,i_goliath,bible,['DAVID'],['GOLIATH'])))] ; hyps []
+postulee meme : resultat(ecartee,[refutation([v(x)-e1,v(y)-e2],substitution,[documentaire(bible)])],complet)
+postulee distincts : etablie ; justifs [j([1],nom(v(x),['DAVID']),appui(n1,e1,p_2,designation('DAVID',i_david,[[i_david]]))),j([2],nom(v(y),['GOLIATH']),appui(n2,e2,p_4,designation('GOLIATH',i_goliath,[[i_goliath]]))),j([3],distincts(v(x),v(y)),contrainte(documentaire(i_david,i_goliath,bible,['DAVID'],['GOLIATH'])))] ; hyps []
+## swipl essai_inc6_modes.pl
+sans_alias complet : etablie ; j([3],distincts(v(x),v(y)),contrainte(etablie(distinct(e1,e2)))) ; hyps []
+sans_alias attestees_seules : etablie ; j([3],distincts(v(x),v(y)),contrainte(etablie(distinct(e1,e2)))) ; hyps []
+alias_prop complet : non_certifiee
+alias_prop attestees_seules : etablie ; j([3],distincts(v(x),v(y)),contrainte(etablie(distinct(e1,e2)))) ; hyps []
+conflit complet : non_certifiee
+conflit attestees_seules : etablie ; j([3],distincts(v(x),v(y)),contrainte(etablie(distinct(e1,e2)))) ; hyps []
+## python3 -I essai_oracle_inc6.py
+sans_alias complet etablie | sans INC-6 : etablie
+sans_alias attestees_seules etablie | sans INC-6 : etablie
+alias_prop complet non_certifiee | sans INC-6 : etablie
+alias_prop attestees_seules etablie | sans INC-6 : etablie
+conflit complet non_certifiee | sans INC-6 : etablie
+conflit attestees_seules etablie | sans INC-6 : etablie
+## python3 -I essai_inc6_variantes.py
+amnon_conflit {'contrat': 'non_certifiee', 'sans_inc6': 'etablie', 'b_couple': 'etablie', 'b_arete': 'etablie'}
+saul_clos_alias_refute {'contrat': 'non_certifiee', 'sans_inc6': 'etablie', 'b_couple': 'etablie', 'b_arete': 'non_certifiee'}
+## python3 -I essai_b5_limite.py
+sans_arete_refutee non_certifiee | sans B5 : non_certifiee
+avec_arete_refutee etablie | sans B5 : etablie
+conflit_direct_isole non_certifiee | sans B5 : etablie
+temoin_sans_alias non_certifiee | sans B5 : non_certifiee
+## swipl essai_b5_limite_noyau.pl
+sans_arete_refutee : non_certifiee ; hyps sans_preuve
+avec_arete_refutee : etablie ; hyps []
+## python3 -I essai_cf05_cf06.py
+CF-05 meme sans_alias ecartee []
+CF-05 meme alias_propose non_certifiee []
+CF-06 distincts sans_alias etablie ['()']
+CF-06 distincts alias_propose inconnue []
+## python3 -I essai_attendus_table.py
+CA-01 complet etablie_sous_hypotheses (('hyp', 'designation', ('designation_supposee', 'n1', 'DAVID', ('DAVID',))),)
+CA-04 complet etablie_sous_hypotheses (('hyp', 'designation', ('designation_supposee', 'n1', 'DAVID', ('DAVID',))),)
+CA-06 complet etablie_sous_hypotheses (('hyp', 'connaissance_non_attestee', ('connaissance', ('designe', 'en', 'DAVID', 'i_e'), ('prov', 'essai'), ('conditions', 'en', 'essai'))),)
+CA-06 attestees_seules etablie_sous_hypotheses (('hyp', 'designation', ('designation_supposee', 'n1', 'DAVID', ('DAVID',))),)
+CA-07 complet ERREUR KInvalide [('INV-X1', 'en', 'DAVID', 'i_e')]
+CH-01 complet etablie ()
+CI-01 complet etablie ()
+CI-02 complet inconnue None
+CI-02-sans-clotures complet etablie_sous_hypotheses (('hyp', 'designation', ('designation_supposee', 'n1', 'PARIS', ('PARIS',))),)

@@ -1,0 +1,8 @@
+(notation, langue) à atome nom requis (condition suffisante) : 41397 ; clés (langue, clé) distinctes : 7770
+clés nécessaires (recouvrement glouton) pour toucher 10 % : 12
+clés nécessaires (recouvrement glouton) pour toucher 25 % : 64
+clés nécessaires (recouvrement glouton) pour toucher 50 % : 322
+clés nécessaires (recouvrement glouton) pour toucher 75 % : 782
+clés nécessaires (recouvrement glouton) pour toucher 90 % : 1267
+clés nécessaires (recouvrement glouton) pour toucher 100 % : 3153
+10 premières clés du recouvrement : en:DAVID, fr:DAVID, en:CHRIST, fr:JESUS-CHRIST, en:TESTAMENT, en:JUDAH, fr:JUDA, fr:CHRIST, en:MARY, fr:MARIE

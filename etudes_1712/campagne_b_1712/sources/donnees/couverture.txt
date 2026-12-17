@@ -1,0 +1,4 @@
+clés retenues (langue, clé) : 48
+(notation, langue) dont la condition suffisante compilée contient un atome nom : 42223 ; dont l'atome est requis : 41397
+parmi les atomes requis, ceux qui contiennent au moins une clé retenue : 3442 (8.3 %)
+parmi tous les atomes (requis ou non), ceux qui contiennent au moins une clé retenue : 3630 (8.6 %)

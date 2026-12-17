@@ -1,0 +1,49 @@
+langue	cle	famille	nature	remarque
+fr	VIERGE	F01	figure_sacree	appellation (titre) de Marie ; 26 notations 11H(...) l'emploient
+en	VIRGIN	F01	figure_sacree	appellation (titre) de Marie
+fr	MARIE	F01	figure_sacree	prénom ; plusieurs Marie
+en	MARY	F01	figure_sacree	prénom ; plusieurs Mary
+fr	CHRIST	F02	figure_sacree	titre devenu nom
+en	CHRIST	F02	figure_sacree	titre devenu nom
+en	JOHN	F03	personne	plusieurs Jean (apôtre, Baptiste, autres saints)
+fr	JEAN	F03	personne	idem
+en	JOHN THE EVANGELIST	F03	personne	nom complet
+en	BAPTIST	F03	personne	épithète lue comme nom par le moteur
+fr	JOSEPH	F04	personne	patriarche, époux de Marie, Joseph d'Arimathie
+en	JOSEPH	F04	personne	idem
+en	PETER	F05	personne	apôtre ; autres saints Pierre
+fr	PIERRE	F05	personne	idem
+fr	JEROME	F06	personne	Jérôme de Stridon ; homonymes
+en	JEROME	F06	personne	idem
+fr	JUDITH	F07	personne	héroïne du livre de Judith
+en	JUDITH	F07	personne	idem
+fr	HOLOPHERNE	F08	personne	général du livre de Judith
+en	HOLOFERNES	F08	personne	idem
+en	TOBIAS	F09	personne	Tobit (père) et Tobie (fils) portent des noms voisins
+fr	TOBIE	F09	personne	idem
+fr	HERODE	F10	personne	dynastie hérodienne
+fr	MARTIN	F11	personne	Martin de Tours ; autres Martin
+en	MARTIN	F11	personne	idem
+en	MARY MAGDALENE	F12	personne	Marie-Madeleine ; notation 11HH non compilée
+fr	RAPHAEL	F13	personne	archange Raphaël ; peintre Raphaël
+fr	SALOME	F14	personne	deux Salomé
+fr	ABRAHAM	F15	personne	patriarche
+en	ABRAHAM	F15	personne	idem
+fr	ANNE	F16	personne	Anne mère de Marie ; Anna
+en	MINERVA	F17	figure_mythologique	Minerve / Athéna
+fr	PARIS	F18	personne_et_lieu	Pâris (Troie) ; Paris (ville) ; Denis de Paris
+en	PARIS	F18	personne_et_lieu	idem
+fr	CAIN	F19	personne	fils d'Adam
+en	CAIN	F19	personne	idem
+fr	ABEL	F19	personne	fils d'Adam
+en	ABEL	F19	personne	idem
+en	ISAAC	F20	personne	patriarche
+en	MARGARET	F21	personne	plusieurs Marguerite ; clé aussi dans le groupe des Quatorze auxiliaires
+en	SEVEN SLEEPERS	G01	groupe_denombre	sept dormants d'Éphèse
+en	FOURTEEN HOLY HELPERS	G02	groupe_denombre	quatorze saints auxiliaires
+en	SEVEN MACCABEES	G03	groupe_denombre	sept frères Maccabées
+en	THREE HEBREWS	G04	groupe_denombre	trois jeunes Hébreux de la fournaise
+en	SEVEN SAGES	G05	groupe_denombre	sept sages de Grèce
+en	MUSES	G06	groupe_denombre	neuf Muses (nombre non porté par la clé)
+en	DIOSCURI	G07	groupe_denombre	Castor et Pollux
+en	CROWNED MARTYRS, FOUR	G08	groupe_denombre	quatre saints couronnés
