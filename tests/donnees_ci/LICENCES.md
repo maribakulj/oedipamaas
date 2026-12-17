@@ -20,8 +20,13 @@ de la ressource ; il n'a de valeur que pour tester la chaîne, jamais pour juger
 
 - WoNeF (licence en litige : site, TALN 2013 et GWC 2014 disent trois choses différentes) ;
 - les listes d'autorités de Joconde (Licence ouverte ou CC-BY-SA : en litige) ;
-- le fichier des liens morphosémantiques de WordNet (`morphosemantic-links.xls`, Princeton) : sa licence n'est pas vérifiée ;
-  la base de la CI est compilée sans ces liens (`compiler_ressources.py --sans-morphosemantique`) ;
+- le fichier des liens morphosémantiques de WordNet (`morphosemantic-links.xls`, Princeton) : sa licence n'est pas vérifiée (le
+  README de Princeton n'en mentionne aucune). Comme les modèles d'UDPipe, il reste HORS du dépôt : la CI le télécharge depuis
+  `https://wordnetcode.princeton.edu/standoff-files/morphosemantic-links.xls` à chaque exécution, avec contrôle de son SHA-256
+  (`6fd954785e04295c62ab7dd81a802f4bc53ce90e39a1fa0e33e23cd3db99068b`), et ne le commite, ne le met en cache et ne le publie nulle part
+  (`.github/workflows/tests.yml` : `MORPHOSEM_URL`, `SHA_MORPHOSEM`). La base de la CI est compilée AVEC ces liens
+  (`outils/ci/construire_base_ci.sh`, qui échoue sans le fichier ou si l'empreinte diffère, sans repli) ; la base compilée n'est pas non
+  plus publiée ;
 - les modèles d'UDPipe (CC BY-NC-SA 4.0, non commerciale) : la CI les télécharge depuis LINDAT, avec contrôle d'empreinte
   (`.github/workflows/tests.yml`), et ne les stocke dans aucun dépôt ;
 - les notices de la base Joconde (Licence ouverte 2.0) : aucune n'est utilisée ici, les textes sont écrits pour le jeu ;

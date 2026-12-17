@@ -20,3 +20,5 @@ pluggy==1.6.0 --hash=sha256:e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d83
 # Pygments==2.21.0 : pygments-2.21.0-py3-none-any.whl pygments-2.21.0.tar.gz
 Pygments==2.21.0 --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9 \
      --hash=sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c
+# xlrd==2.0.2 : xlrd-2.0.2.tar.gz
+xlrd==2.0.2 --hash=sha256:08b5e25de58f21ce71dc7db3b3b8106c1fa776f3024c54e45b45b374e89234c9

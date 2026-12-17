@@ -3,10 +3,10 @@
 Usage : python -m oedipamaas.socle.compiler_ressources DOSSIER_RESSOURCES SORTIE/ [--sans-morphosemantique]
 
   --sans-morphosemantique   ne compile PAS les liens morphosémantiques : aucun fait morphosem/5, et le manifeste le dit
-                            (« morphosem » : 0, « morphosem_compile » : false). Pour la chaîne de la CI sur extraits
-                            (tests/donnees_ci/, outils/ci/) : le fichier de Princeton n'est pas redistribué (licence non
-                            vérifiée), le dossier n'a donc pas de morphosemantic-links.xls ; WOLF reste compilé. Sans cette
-                            option, l'absence du fichier est une erreur : jamais de repli silencieux.
+                            (« morphosem » : 0, « morphosem_compile » : false). Pour qui n'a pas le fichier de Princeton (licence
+                            non vérifiée, non redistribué) et le déclare ; WOLF reste compilé. La chaîne de la CI sur extraits
+                            (outils/ci/construire_base_ci.sh) ne l'emploie PLUS : elle télécharge le fichier, contrôle son SHA-256 et
+                            compile avec les liens. Sans cette option, l'absence du fichier est une erreur : jamais de repli silencieux.
 
 Pour l'instant : les liens morphosémantiques de WordNet 3.0 (Princeton, « morphosemantic-links.xls », même licence que
 WordNet) : 17 739 liens entre un sens verbal et un sens nominal dérivé, typés (event, agent, instrument, result,
