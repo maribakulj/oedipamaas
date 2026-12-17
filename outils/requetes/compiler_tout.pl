@@ -130,10 +130,15 @@ comptes_du_lot3(Cs2, Cs) :-
              aggregate_all(count, ( member(compilation(_, _, _, _, _, St, Rs, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]), memberchk(Motif, Rs) ), NTous),
              format(user_error, "lot 3 : ~d lignes portent relation_generalisee(_, ~w) (tous statuts)~n", [NTous, Role]) )),
     maplist([A, B, A-B]>>true, Cs2, Cs, Paires),
-    findall(Roles-L, ( member(compilation(_, L, _, _, _, compilee, _, _)-compilation(_, _, _, _, _, _, Rs, _), Paires),
-                       findall(Role, ( member(Role, [lieu, instrument]), memberchk(relation_generalisee(_, Role), Rs) ), Roles), Roles \== [] ), Perdues),
+    % F-28, L2 (décision L3-27 B) : une transition reste une transition, mais elle dit aussi la part renforcée de ces lignes d'AVANT (renforcement:part_compilee/2 sur leurs raisons d'avant)
+    findall(Roles-L-Part, ( member(compilation(_, L, _, _, _, compilee, RsAvant, _)-compilation(_, _, _, _, _, _, Rs, _), Paires),
+                            findall(Role, ( member(Role, [lieu, instrument]), memberchk(relation_generalisee(_, Role), Rs) ), Roles), Roles \== [],
+                            renforcement:part_compilee(RsAvant, Part) ), Perdues3),
+    findall(Roles-L, member(Roles-L-_, Perdues3), Perdues),
+    aggregate_all(count, member(_-_-renforcee(_), Perdues3), NRenf),
     length(Perdues, NP), msort(Perdues, Ks), clumped(Ks, ParLangue),
-    format(user_error, "lot 3 : ~d lignes compilee passent a partielle (roles-langue : nombre) : ~q~n", [NP, ParLangue]),
+    (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
+    format(user_error, "lot 3 : ~d lignes compilee passent a partielle (roles-langue : nombre) : ~q ; dont ~d renforcees avant (part renforcee : ~1f %)~n", [NP, ParLangue, NRenf, PartRenf]),
     fidelite:atomes_sans_preposition(Cs, SansPrep),
     format(user_error, "lot 3 : atomes sans preposition source, raison preposition_introuvable (statut-role-cause-nombre) : ~q~n", [SansPrep]).
 
