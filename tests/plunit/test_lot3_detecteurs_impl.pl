@@ -501,19 +501,9 @@ en_parallele([A|As], [B|Bs], P) :- ( P = A-B ; en_parallele(As, Bs, P) ).
 ligne_du_remplace('73C72216', en).
 ligne_du_remplace('43C734', en).
 
-:- begin_tests(index_avant, [condition(comparaison_disponible)]).
-
-test(aucune_regression_et_seules_les_raisons_du_lot_3) :-
-    index_avant_lot3(A), index_apres_lot3(P), lire_index(A, Av), lire_index(P, Ap),
-    length(Av, NAv), length(Ap, NAp), assertion(NAv =:= NAp), assertion(NAv > 0),
-    findall(V, ( en_parallele(Av, Ap, lig(N, L, Ty, Su, Ne, St0, Rs0, Fa)-lig(N2, L2, Ty2, Su2, Ne2, St1, Rs1, Fa2)), verdict(N-L, Ty-Su-Ne-Fa, N2-L2, Ty2-Su2-Ne2-Fa2, St0, Rs0, St1, Rs1, V) ), Vs),
-    msort(Vs, V1), clumped(V1, Comptes),
-    format(user_error, "test_lot3_detecteurs_impl : transitions ~q~n", [Comptes]),
-    assertion(\+ memberchk(interdit(_)-_, Comptes)).
-
 % une ligne : clé, Q_s, Q_n, type, famille inchangés (sauf § 3), jamais partielle -> compilee, les raisons d'avant intactes et en tête (hors la note recuperee(_)),
 % seules des raisons relation_generalisee ajoutées
-verdict(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1, V) :-
+verdict_lot3(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1, V) :-
     (   St1 \== compilee -> exclude([R]>>( R = recuperee(_) ), Rs0, Rs0b) ; Rs0b = Rs0 ),
     (   K \== K2 -> V = interdit(cle(K))
     ;   K = N-L, ligne_du_remplace(N, L) -> V = ligne_du_remplace(St0, St1)
@@ -527,6 +517,99 @@ verdict(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1, V) :-
     ;   V = interdit(statut(K, St0, St1))
     ).
 
+%
+% lot 3 suite : (SPEC_LOT3_DETECTEURS.md § 7, SPEC_FUSION_M1.md v4.1) quand l'index « après » est celui de la suite du lot 3, il porte en plus l'effet de la suite : raisons C22
+% genitif_de_nom_d_action/2, C23 suffisante_insatisfiable/2, L3-14 identite_hors_domaine/2 et renforcement_non_inscrit/1, erreurs de leurs détecteurs (c22, c23, d_m1), note
+% apposition_fusionnee/3 (la fusion M1 change Q_s et la famille, jamais Q_n ni le type). Le verdict du lot 3 se rend sur la LIGNE ISOLÉE (isole_suite/10) : (a) les raisons de la
+% suite absentes d'avant sont retirées (sous leur forme exacte : toute autre est étrangère et reste) ; (b) avec une note de fusion, Q_s et la famille d'avant sont restituées APRÈS le
+% contrôle fusion_ok/3 (sans note Q_s est inchangée ; avec des notes, les seules variables perdues sont les R des notes ; le type et Q_n ne changent pas) ; (c) une compilee devenue
+% partielle dont la suite a posé au moins une raison bloquante et qui n'a plus aucune autre raison nouvelle n'a quitté compilee que par la suite : son statut est compilee. Un verdict
+% non interdit rendu sur une ligne qu'a touchée la suite s'écrit suite(Verdict), pour que le compte le dise. Rien n'est relâché pour les lignes du lot 3.
+verdict(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1x, V) :-
+    (   K = N-L, K == K2, ligne_du_remplace(N, L) -> verdict_lot3(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1x, V)
+    ;   \+ fusion_ok(Fond, Fond2, Rs1x) -> V = interdit(fusion_incoherente(K))
+    ;   isole_suite(Fond, Fond2, St0, Rs0, St1, Rs1x, Fond2i, St1i, Rs1y, Eff),
+        verdict_lot3(K, Fond, K2, Fond2i, St0, Rs0, St1i, Rs1y, V0),
+        (   Eff == oui, V0 \= interdit(_) -> V = suite(V0) ; V = V0 )
+    ).
+
+raison_de_la_suite(R) :- compound(R), functor(R, F, A), memberchk(F/A, [genitif_de_nom_d_action/2, suffisante_insatisfiable/2, identite_hors_domaine/2,
+                                                                          renforcement_non_inscrit/1, apposition_fusionnee/3]).
+raison_de_la_suite(detecteur_en_echec(D)) :- memberchk(D, [c22, c23, d_m1]).
+raison_de_la_suite(detecteur_en_erreur(D, _)) :- memberchk(D, [c22, c23, d_m1]).
+raison_bloquante_de_la_suite(R) :- raison_de_la_suite(R), R \= apposition_fusionnee(_, _, _).
+effet_nouveau_de_la_suite(Rs0, X) :- raison_de_la_suite(X), \+ memberchk(X, Rs0).
+
+variables_de(T, Vs) :- findall(X, ( sub_term(v(X), T), atom(X) ), L), sort(L, Vs).
+% fusion_ok(+Fond, +Fond2, +Raisons) : sans note, rien à contrôler ici (Fond \== Fond2 reste interdit par verdict_lot3/9) ; avec des notes, le type et Q_n sont inchangés et les seules
+% variables que Q_s perd sont les variables retirées R des notes (sans en gagner)
+fusion_ok(Fond, Fond2, Rs) :-
+    findall(R, member(apposition_fusionnee(_, R, _), Rs), Rm0), sort(Rm0, Rm),
+    (   Rm == [] -> true
+    ;   Fond = Ty-S0-Ne-_, Fond2 = Ty2-S2-Ne2-_, Ty == Ty2, Ne == Ne2,
+        variables_de(S0, V0), variables_de(S2, V2), subtract(V0, V2, P), sort(P, P1), P1 == Rm, subtract(V2, V0, Nouvelles), Nouvelles == [] ).
+
+% isole_suite(+Fond, +Fond2, +St0, +Rs0, +St1, +Rs1x, -Fond2i, -St1i, -Rs1y, -Eff)
+isole_suite(Fond, Fond2, St0, Rs0, St1, Rs1x, Fond2i, St1i, Rs1y, Eff) :-
+    exclude(effet_nouveau_de_la_suite(Rs0), Rs1x, Rs1y),
+    (   memberchk(apposition_fusionnee(_, _, _), Rs1x), Fond = _-Su0-_-Fa0, Fond2 = Ty2-_-Ne2-_ -> Fond2i = Ty2-Su0-Ne2-Fa0 ; Fond2i = Fond2 ),
+    (   St0 == compilee, St1 == partielle, member(Xs, Rs1x), raison_bloquante_de_la_suite(Xs), \+ memberchk(Xs, Rs0),
+        \+ ( member(X, Rs1y), \+ memberchk(X, Rs0) )
+    ->  St1i = compilee ; St1i = St1 ),
+    (   ( Rs1y \== Rs1x ; St1i \== St1 ; Fond2i \== Fond2 ) -> Eff = oui ; Eff = non ).
+
+% le compte de lignes compilee de l'index d'après, sur la vue isolée de la suite (lignes appariées une à une, dans l'ordre : les clés dupliquées de l'index comptent chacune)
+compilee_isolee(Av, Ap, K) :-
+    aggregate_all(count, ( en_parallele(Av, Ap, lig(_, _, Ty, Su, Ne, St0, Rs0, Fa)-lig(_, _, Ty2, Su2, Ne2, St1, Rs1, Fa2)),
+                           isole_suite(Ty-Su-Ne-Fa, Ty2-Su2-Ne2-Fa2, St0, Rs0, St1, Rs1, _, compilee, _, _) ), K).
+
+% lot 3 suite : l'isolation de l'effet de la suite (C22, C23, L3-14, fusion M1) : positifs, négatifs, cas limites ; rien n'est relâché pour le lot 3
+:- begin_tests(verdict_isolation_suite).
+test(compilee_vers_partielle_par_c22_seule) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [genitif_de_nom_d_action(e_1_2, e_1_1)], V), assertion(V == suite(inchangee(compilee))).
+test(compilee_vers_partielle_par_identite_hors_domaine_et_renforcement) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [identite_hors_domaine(e_1_1, e_1_3), renforcement_non_inscrit(variantes_virgule)], V), assertion(V == suite(inchangee(compilee))).
+test(la_fusion_avec_note_restitue_q_s_et_la_famille) :-
+    Q0 = requete(r, et([type(v(a), t), nom(v(b), [x]), meme(v(a), v(b))])), Q1 = requete(r, et([type(v(a), t), nom(v(a), [x])])),
+    verdict(k-fr, t-Q0-n-f0, k-fr, t-Q1-n-f1, compilee, [], compilee, [apposition_fusionnee(a, b, [nom(v(b), [x])])], V), assertion(V == suite(inchangee(compilee))).
+test(raison_du_lot_3_en_plus_de_la_suite_reste_une_transition_du_lot_3) :-
+    verdict(k-en, t-q-n-f, k-en, t-q-n-f, compilee, [], partielle, [relation_generalisee(in, lieu), genitif_de_nom_d_action(e_1_2, e_1_1)], V), assertion(V == suite(compilee_vers_partielle)).
+test(partielle_qui_recoit_une_raison_de_la_suite_est_inchangee) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [a], partielle, [a, suffisante_insatisfiable(e_1_1, e_1_2)], V), assertion(V == suite(inchangee(partielle))).
+test(compilee_vers_partielle_sans_aucune_raison_reste_interdite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [], V), assertion(V == interdit(statut_change_sans_raison(k-fr))).
+test(compilee_vers_partielle_avec_seulement_une_note_de_fusion_reste_interdite) :-
+    Q0 = requete(r, et([type(v(a), t), nom(v(b), [x]), meme(v(a), v(b))])), Q1 = requete(r, et([type(v(a), t), nom(v(a), [x])])),
+    verdict(k-fr, t-Q0-n-f0, k-fr, t-Q1-n-f1, compilee, [], partielle, [apposition_fusionnee(a, b, [nom(v(b), [x])])], V), assertion(V == interdit(statut_change_sans_raison(k-fr))).
+test(raison_etrangere_reste_interdite_meme_avec_une_raison_de_la_suite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [foo(x), genitif_de_nom_d_action(e_1_2, e_1_1)], V), assertion(V == interdit(raison_etrangere(k-fr))).
+test(raison_de_la_suite_mal_formee_est_etrangere) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [genitif_de_nom_d_action(e_1_2)], V), assertion(V == interdit(raison_etrangere(k-fr))).
+test(partielle_vers_compilee_reste_interdite_malgre_la_suite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [a], compilee, [a, identite_hors_domaine(e_1_1, e_1_2)], V), assertion(V == interdit(partielle_vers(compilee, k-fr))).
+test(q_s_changee_sans_note_reste_interdite) :-
+    verdict(k-fr, t-q0-n-f, k-fr, t-q1-n-f, compilee, [], compilee, [], V), assertion(V == interdit(i1(k-fr))).
+test(q_n_changee_avec_une_note_est_une_fusion_incoherente) :-
+    verdict(k-fr, t-q0-n0-f0, k-fr, t-q1-n1-f1, compilee, [], compilee, [apposition_fusionnee(e_1_1, e_1_2, [])], V), assertion(V == interdit(fusion_incoherente(k-fr))).
+test(la_fusion_qui_perd_une_variable_autre_que_le_r_de_la_note_est_incoherente) :-
+    Q0 = requete(r, et([type(v(a), t), nom(v(b), [x]), nom(v(c), [y])])), Q1 = requete(r, et([type(v(a), t), nom(v(a), [x])])),
+    verdict(k-fr, t-Q0-n-f0, k-fr, t-Q1-n-f1, compilee, [], compilee, [apposition_fusionnee(a, b, [nom(v(b), [x])])], V), assertion(V == interdit(fusion_incoherente(k-fr))).
+test(une_raison_de_la_suite_deja_presente_avant_n_est_pas_un_effet_de_la_suite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [suffisante_insatisfiable(e_1_1, e_1_2)], partielle, [suffisante_insatisfiable(e_1_1, e_1_2)], V), assertion(V == inchangee(partielle)).
+test(les_deux_lignes_du_remplace_gardent_leur_verdict_propre) :-
+    verdict('73C72216'-en, t-a-b-c, '73C72216'-en, t-d-e-g, partielle, [gerondif_reecrit(preaching, preach)], partielle, [gerondif_non_reecrit(perte([in]))], V), assertion(V == ligne_du_remplace(partielle, partielle)).
+:- end_tests(verdict_isolation_suite).
+
+:- begin_tests(index_avant, [condition(comparaison_disponible)]).
+
+test(aucune_regression_et_seules_les_raisons_du_lot_3) :-
+    index_avant_lot3(A), index_apres_lot3(P), lire_index(A, Av), lire_index(P, Ap),
+    length(Av, NAv), length(Ap, NAp), assertion(NAv =:= NAp), assertion(NAv > 0),
+    findall(V, ( en_parallele(Av, Ap, lig(N, L, Ty, Su, Ne, St0, Rs0, Fa)-lig(N2, L2, Ty2, Su2, Ne2, St1, Rs1, Fa2)), verdict(N-L, Ty-Su-Ne-Fa, N2-L2, Ty2-Su2-Ne2-Fa2, St0, Rs0, St1, Rs1, V) ), Vs),
+    msort(Vs, V1), clumped(V1, Comptes),
+    format(user_error, "test_lot3_detecteurs_impl : transitions ~q~n", [Comptes]),
+    assertion(\+ memberchk(interdit(_)-_, Comptes)).
+
 % les deux lignes du § 3 : la réécriture du gérondif est abandonnée (trait gerondif_non_reecrit(perte(...))) ; elles sont partielle avant et après, leur type ne change pas (leur Q_s, leur Q_n et leur famille changent avec la lecture)
 test(les_deux_lignes_du_remplace) :-
     index_avant_lot3(A), index_apres_lot3(P), lire_index(A, Av), lire_index(P, Ap),
@@ -537,8 +620,11 @@ test(les_deux_lignes_du_remplace) :-
 % les comptes de la spécification (§ 4) : 11 048 -> 10 725 avec C21 (10 790 sans), par détecteur et par langue
 test(comptes_de_la_specification) :-
     index_avant_lot3(A), index_apres_lot3(P), lire_index(A, Av), lire_index(P, Ap),
-    aggregate_all(count, member(lig(_, _, _, _, _, compilee, _, _), Av), NAv), aggregate_all(count, member(lig(_, _, _, _, _, compilee, _, _), Ap), NAp),
-    format(user_error, "test_lot3_detecteurs_impl : compilee ~d -> ~d~n", [NAv, NAp]),
+    aggregate_all(count, member(lig(_, _, _, _, _, compilee, _, _), Av), NAv), aggregate_all(count, member(lig(_, _, _, _, _, compilee, _, _), Ap), NAp0),
+    % lot 3 suite : le compte du lot 3 se lit sur la vue isolée de la suite (les lignes que la suite seule fait sortir de compilee y restent compilee) ; le compte de l'index complet est rapporté
+    compilee_isolee(Av, Ap, NAp),
+    format(user_error, "test_lot3_detecteurs_impl : compilee ~d -> ~d (vue isolee du lot 3) ; index complet de la suite ~d~n", [NAv, NAp, NAp0]),
+    assertion(NAp0 =< NAp),
     findall(R-L-N, ( en_parallele(Av, Ap, lig(N, L, _, _, _, compilee, _, _)-lig(N, L, _, _, _, _, Rs1, _)), member(Ra, Rs1), lot3_raison(Ra), role_de(Ra, R) ), Ps0), sort(Ps0, Ps),
     findall(L-N, ( member(lieu-L-N, Ps) ), Lieu), findall(L-N, ( member(instrument-L-N, Ps) ), Instr),
     aggregate_all(count, member(en-_, Lieu), LEn), aggregate_all(count, member(fr-_, Lieu), LFr),

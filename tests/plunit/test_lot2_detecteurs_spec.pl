@@ -224,6 +224,38 @@ raison_du_lot_bien_formee(R) :- functor(R, Nom, Ar), detecteur(_, Nom, Ar, _), !
 raison_du_lot3_bien_formee(relation_generalisee(Prep, Role)) :- atom(Prep), memberchk(Role, [lieu, instrument]).
 sans_raisons_du_lot3(Rs, Lot3, Reste) :- partition(raison_du_lot3_bien_formee, Rs, Lot3, Reste).
 
+% lot 3 suite : (SPEC_LOT3_DETECTEURS.md § 7, SPEC_FUSION_M1.md v4.1) le code testé ici applique, après le lot 3, la suite du lot 3 : C22 genitif_de_nom_d_action/2, C23
+% suffisante_insatisfiable/2, L3-14 identite_hors_domaine/2 et renforcement_non_inscrit/1, la fusion des appositions M1 (note apposition_fusionnee/3 ; Q_s et famille changent, Q_n jamais),
+% et les erreurs de leurs détecteurs (c22, c23, d_m1). Ce sont les effets d'un AUTRE lot : le lot 2 ne les juge pas, mais il ne les laisse passer que sous leur forme exacte.
+raison_de_la_suite(R) :- compound(R), functor(R, F, A), memberchk(F/A, [genitif_de_nom_d_action/2, suffisante_insatisfiable/2, identite_hors_domaine/2,
+                                                                          renforcement_non_inscrit/1, apposition_fusionnee/3]).
+raison_de_la_suite(detecteur_en_echec(D)) :- memberchk(D, [c22, c23, d_m1]).
+raison_de_la_suite(detecteur_en_erreur(D, _)) :- memberchk(D, [c22, c23, d_m1]).
+raison_bloquante_de_la_suite(R) :- raison_de_la_suite(R), R \= apposition_fusionnee(_, _, _).   % une note ne change jamais le statut
+effet_nouveau_de_la_suite(RA, X) :- raison_de_la_suite(X), \+ memberchk(X, RA).
+
+% isole_suite(+Avant, +Apres, -ApresIsole) : « Apres » privé des seuls effets de la suite du lot 3 (ce qui n'est pas déjà dans la ligne d'avant).
+%   (1) les raisons et notes de la suite absentes d'Avant sont retirées ;
+%   (2) si une note apposition_fusionnee/3 est présente, Q_s et la famille sont ceux d'Avant (la fusion les a changées ; Q_n et le type restent comparés tels quels, et
+%       fusion_coherente/2 contrôle que la fusion n'a changé que cela) ;
+%   (3) une ligne passée de compilee à partielle qu'il ne reste aucune raison nouvelle une fois ce retrait fait n'a quitté compilee que par la suite : son statut est compilee.
+%   Toute autre raison nouvelle (lot 2, lot 3, étrangère) reste, et avec elle le statut : c'est ce que le lot 2 juge.
+isole_suite(compilation(_, _, _, S0, _, St0, R0, F0), compilation(N, L, T, S, Ne, St, R, F), compilation(N, L, T, S1, Ne, St1, R1, F1)) :-
+    exclude(effet_nouveau_de_la_suite(R0), R, R1),
+    (   memberchk(apposition_fusionnee(_, _, _), R) -> S1 = S0, F1 = F0 ; S1 = S, F1 = F ),
+    (   St0 == compilee, St == partielle, member(Y, R), raison_bloquante_de_la_suite(Y), \+ memberchk(Y, R0),          % la suite a posé au moins une raison bloquante...
+        \+ ( member(X, R1), \+ memberchk(X, R0) )                                                                       % ...et il ne reste aucune autre raison nouvelle
+    ->  St1 = compilee ; St1 = St ).
+
+variables_de(T, Vs) :- findall(X, ( sub_term(v(X), T), atom(X) ), L), sort(L, Vs).
+% fusion_coherente(+Avant, +ApresComplet) : sans note, Q_s est inchangée ; avec des notes, les seules variables perdues par Q_s sont les variables retirées R des notes
+% (le rôle de la fusion), et Q_n n'a pas changé.
+fusion_coherente(compilation(_, _, _, S0, Ne0, _, _, _), compilation(_, _, _, S, Ne, _, Rs, _)) :-
+    Ne0 == Ne,
+    findall(R, member(apposition_fusionnee(_, R, _), Rs), Rm0), sort(Rm0, Rm),
+    (   Rm == [] -> S0 == S
+    ;   variables_de(S0, V0), variables_de(S, V), subtract(V0, V, Perdues), sort(Perdues, P1), P1 == Rm, subtract(V, V0, Nouvelles), Nouvelles == [] ).
+
 propres(Rs, Ps) :- exclude(analyse_corrigee:note, Rs, Ps).
 
 % aucune raison du lot dans la ligne
@@ -239,7 +271,12 @@ atomes_de(_, []).
 atomes_f(et(L), As) :- !, findall(A, ( member(F, L), atomes_f(F, Sub), member(A, Sub) ), As).
 atomes_f(ou(L), As) :- !, findall(A, ( member(F, L), atomes_f(F, Sub), member(A, Sub) ), As).
 atomes_f(A, [A]).
-atomes_du(C, As) :- c_suff(C, S), atomes_de(S, As).
+% lot 3 suite : les atomes de Q_s tels que le lot 2 les a lus AVANT la fusion des appositions M1 : Q_s, plus, pour chaque note apposition_fusionnee(G, R, Deplaces), les atomes d'origine
+% où figure v(R) (Deplaces, v4.1 § 2.9 (a)) et le meme(G, R) que la fusion a retiré (son orientation n'est pas dans la note : les deux). Sans note, c'est Q_s, telle quelle.
+atomes_du(C, As) :- c_suff(C, S), c_raisons(C, Rs), atomes_de(S, As0), atomes_d_avant_fusion(Rs, Ex), append(As0, Ex, As).
+atomes_d_avant_fusion(Rs, Ex) :-
+    findall(A, ( member(apposition_fusionnee(G, R, Dep), Rs), ( member(A, Dep) ; A = meme(v(G), v(R)) ; A = meme(v(R), v(G)) ) ), Ex).
+atomes_de_la_ligne(Su, Rs, As) :- atomes_de(Su, As0), atomes_d_avant_fusion(Rs, Ex), append(As0, Ex, As).
 
 sans_v(v(X), X) :- !.
 sans_v(X, X).
@@ -401,6 +438,54 @@ ligne_assoc(Cs, Assoc) :-
 % ================================================================================================================================
 % notes : une raison de détecteur n'est pas une note (une note ne change pas le statut ; § 1 : « une raison... n'est pas compilee »)
 % ================================================================================================================================
+
+% ================================================================================================================================
+% lot 3 suite : l'isolation de l'effet des lots suivants (sans base) : ce que la vue isolée retire, et ce qu'elle laisse
+% ================================================================================================================================
+
+:- begin_tests(lot2_suite_isolation).
+ligne(St, Rs, S, F, compilation('X1', fr, scene, requete(r1, S), requete(n1, nn), St, Rs, F)).
+test(c22_seule_rend_la_ligne_a_compilee) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [genitif_de_nom_d_action(e_1_2, e_1_1)], q, f, P), isole_suite(A, P, I), assertion(I == A).
+test(compilee_vers_partielle_sans_aucune_raison_reste_partielle) :-          % rien n'explique la perte de compilee : la vue isolée ne l'excuse pas
+    ligne(compilee, [], q, f, A), ligne(partielle, [], q, f, P), isole_suite(A, P, I), I = compilation(_, _, _, _, _, St, _, _), assertion(St == partielle).
+test(compilee_vers_partielle_avec_une_note_seule_reste_partielle) :-          % une note ne change jamais le statut
+    ligne(compilee, [], q, f, A), ligne(partielle, [apposition_fusionnee(e_1_2, e_1_1, [])], q, f, P), isole_suite(A, P, I), I = compilation(_, _, _, _, _, St, _, _), assertion(St == partielle).
+test(une_raison_du_lot_2_reste_et_le_statut_aussi) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [negation_de_modificateur(non), genitif_de_nom_d_action(e_1_2, e_1_1)], q, f, P),
+    isole_suite(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [negation_de_modificateur(non)]).
+test(une_raison_du_lot_3_reste_et_le_statut_aussi) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [relation_generalisee(in, lieu), identite_hors_domaine(e_1_1, e_1_2)], q, f, P),
+    isole_suite(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [relation_generalisee(in, lieu)]).
+test(la_fusion_restitue_q_s_et_la_famille_mais_pas_q_n) :-
+    A = compilation('X1', fr, scene, requete(r1, q0), requete(n1, nn), compilee, [], f0),
+    P = compilation('X1', fr, scene, requete(r1, q1), requete(n1, nn2), compilee, [apposition_fusionnee(e_1_2, e_1_1, [])], f1),
+    isole_suite(A, P, I), I = compilation(_, _, _, S, Ne, _, Rs, F), assertion(S == requete(r1, q0)), assertion(F == f0), assertion(Ne == requete(n1, nn2)), assertion(Rs == []).
+test(sans_note_q_s_n_est_pas_restituee_un_changement_reste_visible) :-
+    ligne(compilee, [], q, f, A), ligne(compilee, [], q2, f, P), isole_suite(A, P, I), I = compilation(_, _, _, S, _, _, _, _), assertion(S == requete(r1, q2)).
+test(une_raison_de_la_suite_deja_presente_avant_reste) :-
+    ligne(partielle, [suffisante_insatisfiable(e_1_1, e_1_2)], q, f, A), ligne(partielle, [suffisante_insatisfiable(e_1_1, e_1_2), identite_hors_domaine(e_1_1, e_1_3)], q, f, P),
+    isole_suite(A, P, I), assertion(I == A).
+test(une_erreur_de_detecteur_hors_de_la_suite_reste) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [detecteur_en_erreur(c20, x)], q, f, P),
+    isole_suite(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [detecteur_en_erreur(c20, x)]).
+test(fusion_coherente_la_variable_perdue_est_le_r_de_la_note) :-
+    A = compilation('X1', fr, scene, requete(r1, et([type(v(e_1_1), roi), nom(v(e_1_2), [a]), meme(v(e_1_1), v(e_1_2))])), requete(n1, nn), compilee, [], f),
+    P = compilation('X1', fr, scene, requete(r1, et([type(v(e_1_1), roi), nom(v(e_1_1), [a])])), requete(n1, nn), compilee, [apposition_fusionnee(e_1_1, e_1_2, [nom(v(e_1_2), [a])])], f),
+    assertion(fusion_coherente(A, P)).
+test(fusion_incoherente_une_variable_perdue_sans_note, [fail]) :-
+    A = compilation('X1', fr, scene, requete(r1, et([type(v(e_1_1), roi), nom(v(e_1_2), [a])])), requete(n1, nn), compilee, [], f),
+    P = compilation('X1', fr, scene, requete(r1, et([type(v(e_1_1), roi)])), requete(n1, nn), compilee, [], f),
+    fusion_coherente(A, P).
+test(fusion_incoherente_q_n_changee, [fail]) :-
+    A = compilation('X1', fr, scene, requete(r1, q), requete(n1, nn), compilee, [], f),
+    P = compilation('X1', fr, scene, requete(r1, q), requete(n1, nn2), compilee, [], f),
+    fusion_coherente(A, P).
+test(atomes_d_avant_fusion_ajoute_les_deplaces_et_le_meme) :-
+    atomes_d_avant_fusion([apposition_fusionnee(g, r, [nom(v(r), [a])])], Ex),
+    assertion(memberchk(nom(v(r), [a]), Ex)), assertion(memberchk(meme(v(g), v(r)), Ex)), assertion(memberchk(meme(v(r), v(g)), Ex)).
+test(atomes_d_avant_fusion_sans_note_est_vide) :- atomes_d_avant_fusion([negation_de_modificateur(non)], Ex), assertion(Ex == []).
+:- end_tests(lot2_suite_isolation).
 
 :- begin_tests(lot2_raisons_declarees).
 % positif : les cinq raisons existent comme termes de la forme prescrite (nom et arité du § 2)
@@ -1189,7 +1274,9 @@ test(oracle_ici_egale_le_diagnostic_sur_l_index_d_avant) :-
 % compilee sans raison propre avant -> partielle ssi le TSV la retient (sinon : la même ligne), jamais l'inverse
 test(requetes_et_statut_des_lignes_du_diagnostic, [forall(( tsv_cle(N-L) ; echantillon_cle(N-L) ))]) :-
     index_avant(P), avant_de_la_ligne(P, N, L, Avant),
-    voisins(N, L, Apres),
+    voisins(N, L, Apres0),
+    % lot 3 suite : la ligne est jugée sur sa vue isolée des effets de la suite (isole_suite/3) ; la fusion ne change que ce que fusion_coherente/2 dit
+    assertion(fusion_coherente(Avant, Apres0)), isole_suite(Avant, Apres0, Apres),
     c_requetes(Avant, QA), c_requetes(Apres, QP), assertion(QA == QP),
     c_statut(Avant, StA), c_raisons(Avant, RA), c_raisons(Apres, RP1), c_statut(Apres, StP),
     tsv_detecteurs_de(N, L, Ds),
@@ -1235,9 +1322,12 @@ avant_de_la_ligne(_, N, L, Avant) :-
 % (d) les deux lignes du § 3 du lot 3 (73C72216 en, 43C734 en), les seules dont la Q_s change, sont reconnues par leur clé et vérifiées de près (partielle avant et après,
 % seule raison d'avant gerondif_reecrit(_, _), après gerondif_non_reecrit(perte([in|with])) et plus de gerondif_reecrit, même type). Sur un index « après » du lot 2,
 % (a) à (d) ne s'appliquent à aucune ligne : le verdict est celui d'avant.
-transition_violations(A, P, Vs) :-
-    (   gerondif_du_lot3(A, P)
+transition_violations(A, P0, Vs) :-
+    % lot 3 suite : la transition est jugée sur la vue isolée de l'effet de la suite ; fusion_coherente/2 est contrôlée à part (violation v(fusion_incoherente, N-L))
+    isole_suite(A, P0, P),
+    (   gerondif_du_lot3(A, P)                    % les deux lignes du § 3 du lot 3 : leur Q_s change par le lot 3 (réécriture abandonnée), vérifiées de près ci-dessous
     ->  Vs = []
+    ;   \+ fusion_coherente(A, P0) -> A = compilation(Nf, Lf, _, _, _, _, _, _), Vs = [v(fusion_incoherente, Nf-Lf)]
     ;   P = compilation(N2, L2, Ty, Su, Ne, StP, RP1, Fa),
         partition(raison_du_lot3_bien_formee, RP1, Lot3, RP),
         transition_violations_lot2(A, compilation(N2, L2, Ty, Su, Ne, StP, RP, Fa), Lot3, Vs0),
@@ -1361,16 +1451,16 @@ test(p7_non_prise_en_charge_avec_requete) :-
 % C16 : aucune relation ni role entre X et Y ; C19 : X sans type ni evenement
 test(arguments_des_raisons_sur_tout_l_index) :-
     index_lu(apres, Ps),
-    findall(v(D, N-L, R), ( member(compilation(N, L, _, Su, _, St, Rs, _), Ps), memberchk(St, [compilee, partielle]), atomes_de(Su, As),
+    findall(v(D, N-L, R), ( member(compilation(N, L, _, Su, _, St, Rs, _), Ps), memberchk(St, [compilee, partielle]), atomes_de_la_ligne(Su, Rs, As),
                             member(D, [c15, c16, c17, c18, c19]), raison_de(D, Rs, R), \+ arguments_coherents(D, R, As) ), Mal0),
     sort(Mal0, Mal), length(Mal, K), format(user_error, "index_complet : ~d raisons aux arguments incoherents avec Q_s~n", [K]),
     forall(( nth1(I, Mal, M), I =< 12 ), format(user_error, "  ~q~n", [M])),
     assertion(Mal == []),
-    findall(N-L, ( member(compilation(N, L, _, Su, _, St, Rs, _), Ps), memberchk(St, [compilee, partielle]), atomes_de(Su, As),
+    findall(N-L, ( member(compilation(N, L, _, Su, _, St, Rs, _), Ps), memberchk(St, [compilee, partielle]), atomes_de_la_ligne(Su, Rs, As),
                    raison_de(c16, Rs, genitif_lu_comme_identite(X, Y)), member(meme(X1, Y1), As), ( meme_variable(X, X1), meme_variable(Y, Y1) ; meme_variable(X, Y1), meme_variable(Y, X1) ),
                    relie(As, X1, Y1) ), Rel0),
     sort(Rel0, Rel), assertion(Rel == []),
-    findall(N-L, ( member(compilation(N, L, _, Su, _, St, Rs, _), Ps), memberchk(St, [compilee, partielle]), atomes_de(Su, As),
+    findall(N-L, ( member(compilation(N, L, _, Su, _, St, Rs, _), Ps), memberchk(St, [compilee, partielle]), atomes_de_la_ligne(Su, Rs, As),
                    raison_de(c19, Rs, adversaire_mal_rattache(X, Y)), meme_variable(X, X1), meme_variable(Y, Y1),
                    member(relation(X1, Rel0x, Y1), As), memberchk(Rel0x, [against, contre]),
                    ( member(type(X1, _), As) ; member(evenement(X1, _), As) ) ), Typ0),

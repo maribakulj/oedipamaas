@@ -106,7 +106,9 @@ charger_lectures :-
     ).
 
 index_chemin(avant, P) :- env_ou('OEDIPAMAAS_INDEX_AVANT_LOT3', '/home/user/scratch/prolog-engineer_lot2/base_apres/requetes_index.pl', P).
-index_chemin(apres, P) :- env_ou('OEDIPAMAAS_INDEX_APRES_LOT3', '/home/user/scratch/prolog-engineer_lot3/base_apres/requetes_index.pl', P).
+% lot 3 suite : l'index d'APRÈS est celui de la chaîne complète (lot 3, puis la suite du lot 3 : C22, C23, L3-14, fusion M1). Les garanties du lot 3 se vérifient sur
+% la VUE ISOLÉE de cet index (isole_lot3/3 : les effets de la suite retirés, un à un, et nommés) ; l'ancien index du lot 3 serait périmé face au code de la suite.
+index_chemin(apres, P) :- env_ou('OEDIPAMAAS_INDEX_APRES_LOT3', '/home/user/scratch/prolog-engineer_lot3b/base_apres/requetes_index.pl', P).
 % exiger_index(+Nom) : échoue, avec un message, si l'index n'existe pas, ou si l'index d'APRÈS est plus ancien que le code des détecteurs (index périmé : il n'a pas été
 % reconstruit avec ce code) ; jamais de saut silencieux
 exiger_index(Nom) :-
@@ -262,6 +264,27 @@ rg(Rs, L) :- findall(P-R, member(relation_generalisee(P, R), Rs), L0), sort(L0, 
 % toute raison au nom du lot 3, quelle que soit son arité
 au_nom_du_lot(R) :- functor(R, relation_generalisee, _).
 bien_formee(relation_generalisee(P, R)) :- atom(P), memberchk(R, [lieu, instrument]).
+% lot 3 suite : les effets des lots SUIVANTS (la suite du lot 3), reconnus par leur forme exacte ; ils ne sont pas du lot 3 et le lot 3 ne les juge pas.
+%   raisons : C22 genitif_de_nom_d_action/2, C23 suffisante_insatisfiable/2, L3-14 identite_hors_domaine/2 et renforcement_non_inscrit/1 ;
+%   note : apposition_fusionnee/3 (la fusion M1 change alors Q_s, jamais Q_n) ; erreurs de leurs détecteurs : detecteur_en_echec/1, detecteur_en_erreur/2 sur c22, c23, d_m1.
+raison_de_la_suite(R) :- compound(R), functor(R, F, A), memberchk(F/A, [genitif_de_nom_d_action/2, suffisante_insatisfiable/2, identite_hors_domaine/2,
+                                                                          renforcement_non_inscrit/1, apposition_fusionnee/3]).
+raison_de_la_suite(detecteur_en_echec(D)) :- memberchk(D, [c22, c23, d_m1]).
+raison_de_la_suite(detecteur_en_erreur(D, _)) :- memberchk(D, [c22, c23, d_m1]).
+
+% isole_lot3(+Avant, +Apres, -ApresIsole) : « Apres » privé des seuls effets de la suite.
+%   (1) les raisons et notes de la suite qui ne sont PAS déjà dans la ligne d'avant sont retirées (une raison déjà présente avant reste : elle n'est pas de la suite) ;
+%   (2) si une note apposition_fusionnee/3 était présente, Q_s et la famille sont ceux d'avant (la fusion les a changées ; Q_n et le type restent comparés tels quels) ;
+%   (3) si la ligne est passée de compilee à partielle et qu'après ce retrait il ne reste AUCUNE raison nouvelle, la suite est la seule cause : le statut est compilee.
+%   Une raison nouvelle d'un autre nom (relation_generalisee/2, ou une raison étrangère) reste, et avec elle le statut : le lot 3 la juge.
+raison_bloquante_de_la_suite(R) :- raison_de_la_suite(R), R \= apposition_fusionnee(_, _, _).   % une note ne change jamais le statut
+effet_nouveau_de_la_suite(R0, X) :- raison_de_la_suite(X), \+ memberchk(X, R0).
+isole_lot3(compilation(_, _, _, S0, _, St0, R0, F0), compilation(N, L, T, S, Ne, St, R, F), compilation(N, L, T, S1, Ne, St1, R1, F1)) :-
+    exclude(effet_nouveau_de_la_suite(R0), R, R1),
+    (   memberchk(apposition_fusionnee(_, _, _), R) -> S1 = S0, F1 = F0 ; S1 = S, F1 = F ),
+    (   St0 == compilee, St == partielle, member(Y, R), raison_bloquante_de_la_suite(Y), \+ memberchk(Y, R0),          % la suite a posé au moins une raison bloquante...
+        \+ ( member(X, R1), \+ memberchk(X, R0) )                                                                       % ...et il ne reste aucune autre raison nouvelle
+    ->  St1 = compilee ; St1 = St ).
 % la ligne ne porte aucune raison du lot 3
 rg_vide(C) :- c_raisons(C, Rs), \+ ( member(R, Rs), au_nom_du_lot(R) ).
 
@@ -370,6 +393,63 @@ dix_premiers(Xs, Ys) :- length(Xs, K), ( K =< 10 -> Ys = Xs ; length(Ys, 10), ap
 % ================================================================================================================================
 % Groupe : les listes du lecteur et la forme des raisons
 % ================================================================================================================================
+
+% ================================================================================================================================
+% lot 3 suite : l'isolation de l'effet des lots suivants (sans base) : ce que la vue isolée retire, et ce qu'elle ne retire pas
+% ================================================================================================================================
+
+:- begin_tests(lot3_suite_isolation).
+
+ligne(St, Rs, S, F, compilation('X1', fr, scene, requete(r1, S), requete(n1, nn), St, Rs, F)).
+
+% positif : une ligne compilee que C22 seul fait passer en partielle est, sur la vue isolée, compilee et égale à la ligne d'avant
+test(c22_seule_la_ligne_redevient_compilee_et_egale_a_l_avant) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [genitif_de_nom_d_action(e_1_2, e_1_1)], q, f, P),
+    isole_lot3(A, P, I), assertion(I == A).
+test(identite_hors_domaine_et_renforcement_non_inscrit_retires_de_meme) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [identite_hors_domaine(e_1_1, e_1_3), renforcement_non_inscrit(variantes_virgule)], q, f, P),
+    isole_lot3(A, P, I), assertion(I == A).
+test(la_fusion_restitue_q_s_et_la_famille_d_avant_mais_pas_q_n) :-
+    A = compilation('X1', fr, scene, requete(r1, q0), requete(n1, nn), compilee, [], f0),
+    P = compilation('X1', fr, scene, requete(r1, q1), requete(n1, nn2), partielle, [apposition_fusionnee(e_1_2, e_1_1, []), identite_hors_domaine(e_1_1, e_1_5)], f1),
+    isole_lot3(A, P, I), I = compilation(_, _, _, S, Ne, St, Rs, F),
+    assertion(S == requete(r1, q0)), assertion(F == f0), assertion(Ne == requete(n1, nn2)),     % Q_n fusionnée : visible, jugée par le lot 3
+    assertion(St == compilee), assertion(Rs == []).
+% négatif : une raison du lot 3 ou une raison étrangère n'est pas retirée, et avec elle le statut partielle
+test(compilee_vers_partielle_sans_aucune_raison_reste_partielle) :-          % rien n'explique la perte de compilee : la vue isolée ne l'excuse pas
+    ligne(compilee, [], q, f, A), ligne(partielle, [], q, f, P), isole_lot3(A, P, I), I = compilation(_, _, _, _, _, St, _, _), assertion(St == partielle).
+test(compilee_vers_partielle_avec_une_note_seule_reste_partielle) :-          % une note ne change jamais le statut
+    ligne(compilee, [], q, f, A), ligne(partielle, [apposition_fusionnee(e_1_2, e_1_1, [])], q, f, P), isole_lot3(A, P, I), I = compilation(_, _, _, _, _, St, _, _), assertion(St == partielle).
+test(une_raison_du_lot_3_reste_et_le_statut_aussi) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [relation_generalisee(in, lieu), genitif_de_nom_d_action(e_1_2, e_1_1)], q, f, P),
+    isole_lot3(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [relation_generalisee(in, lieu)]).
+test(une_raison_etrangere_reste) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [genitif_de_nom_d_action(e_1_2, e_1_1), c99(x)], q, f, P),
+    isole_lot3(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [c99(x)]).
+test(une_raison_de_la_suite_mal_formee_arite_est_etrangere_et_reste) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [genitif_de_nom_d_action(e_1_2)], q, f, P),
+    isole_lot3(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [genitif_de_nom_d_action(e_1_2)]).
+test(une_erreur_de_detecteur_hors_de_la_suite_reste) :-
+    ligne(compilee, [], q, f, A), ligne(partielle, [detecteur_en_erreur(c20, boum)], q, f, P),
+    isole_lot3(A, P, I), I = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(Rs == [detecteur_en_erreur(c20, boum)]).
+% cas limites
+test(une_raison_de_la_suite_deja_presente_avant_n_est_pas_retiree) :-
+    ligne(partielle, [suffisante_insatisfiable(e_1_1, e_1_2)], q, f, A),
+    ligne(partielle, [suffisante_insatisfiable(e_1_1, e_1_2), genitif_de_nom_d_action(e_1_3, e_1_1)], q, f, P),
+    isole_lot3(A, P, I), assertion(I == A).
+test(une_ligne_partielle_reste_partielle_sans_raison_nouvelle) :-
+    ligne(partielle, [raison_d_avant], q, f, A), ligne(partielle, [raison_d_avant, identite_hors_domaine(e_1_1, e_1_2)], q, f, P),
+    isole_lot3(A, P, I), assertion(I == A).
+test(une_ligne_non_prise_en_charge_garde_son_statut) :-
+    ligne(non_prise_en_charge, [r0], q, f, A), ligne(non_prise_en_charge, [r0, suffisante_insatisfiable(e_1_1, e_1_2)], q, f, P),
+    isole_lot3(A, P, I), assertion(I == A).
+test(une_ligne_sans_effet_de_la_suite_est_rendue_telle_quelle) :-
+    ligne(compilee, [], q, f, A), isole_lot3(A, A, I), assertion(I == A).
+test(la_ligne_compilee_apres_n_est_jamais_rendue_partielle) :-
+    ligne(compilee, [], q, f, A), ligne(compilee, [], q2, f, P), isole_lot3(A, P, I), I = compilation(_, _, _, _, _, St, _, _), assertion(St == compilee),
+    I = compilation(_, _, _, S, _, _, _, _), assertion(S == requete(r1, q2)).     % sans note de fusion, Q_s n'est pas restituée : un changement de Q_s reste visible
+
+:- end_tests(lot3_suite_isolation).
 
 :- begin_tests(lot3_listes_du_lecteur).
 % positif : les 14 prépositions de lieu_case/1 (§ 1) et les deux de instrument_case/1
@@ -828,14 +908,20 @@ raisons_apres(Apres, Rows) :-
 % § 4 : « compilee 11 048 -> 10 725 (-323 : 258 avec lieu, 71 avec instrument, 6 avec les deux) si C21 est activé ; sinon 11 048 - 258 = 10 790 »
 test(comptes_compilee_avant_apres) :-
     exiger_index(avant), exiger_index(apres),
-    index_lu(avant, As), index_lu(apres, Ps),
+    index_lu(avant, As), index_lu(apres, Ps0),
+    % lot 3 suite : le compte du lot 3 se lit sur la vue isolée (les lignes que la suite seule fait sortir de compilee y sont comptées compilee) ; le compte
+    % de l'index complet et l'écart dû à la suite sont rapportés (jamais cachés)
+    maplist(isole_lot3, As, Ps0, Ps),
     aggregate_all(count, ( member(C, As), c_suff(C, requete(_, _)), c_statut(C, compilee) ), KA),
     aggregate_all(count, ( member(C, Ps), c_suff(C, requete(_, _)), c_statut(C, compilee) ), KP),
     aggregate_all(count, ( member(C, As), c_statut(C, compilee) ), KA2), aggregate_all(count, ( member(C, Ps), c_statut(C, compilee) ), KP2),
-    format(user_error, "index_complet : compilee avant ~d (~d avec requete) ; apres ~d (~d avec requete)~n", [KA2, KA, KP2, KP]),
+    aggregate_all(count, ( member(C, Ps0), c_statut(C, compilee) ), KP0),
+    Ecart is KP2 - KP0,
+    format(user_error, "index_complet : compilee avant ~d (~d avec requete) ; apres (vue isolee du lot 3) ~d (~d avec requete) ; index complet de la suite ~d (ecart de la suite ~d)~n", [KA2, KA, KP2, KP, KP0, Ecart]),
     assertion(KA2 =:= 11048),                                              % la prémisse : l'index d'avant est celui de la spécification
     (   c21_attendu -> Att = 10725 ; Att = 10790 ),
-    assertion(KP2 =:= Att).
+    assertion(KP2 =:= Att),
+    assertion(KP0 =< KP2).
 % § 4 : par langue : lieu en 152, fr 106 ; instrument en 41, fr 30 (les lignes compilee d'avant qui reçoivent chaque raison)
 test(comptes_par_langue_et_par_role) :-
     exiger_index(avant), exiger_index(apres),
@@ -931,9 +1017,11 @@ transition_violations(A, P, Vs) :-
             ), Vs).
 test(invariants_sur_toutes_les_lignes) :-
     exiger_index(avant), exiger_index(apres),
-    index_lu(avant, As), index_lu(apres, Ps),
-    length(As, K), length(Ps, K1), format(user_error, "index_complet : ~d lignes avant, ~d apres~n", [K, K1]),
+    index_lu(avant, As), index_lu(apres, Ps0),
+    length(As, K), length(Ps0, K1), format(user_error, "index_complet : ~d lignes avant, ~d apres~n", [K, K1]),
     assertion(K =:= K1),
+    % lot 3 suite : chaque invariant du lot 3 est jugé sur la vue isolée (isole_lot3/3), ligne à ligne, sans en relâcher aucun
+    maplist(isole_lot3, As, Ps0, Ps),
     maplist([A, P, A-P]>>true, As, Ps, Paires),
     findall(V, ( member(A-P, Paires), transition_violations(A, P, Vs), member(V, Vs) ), Viols),
     length(Viols, NV),

@@ -674,7 +674,12 @@ test(e1135_fr_devient_partielle_avec_la_raison_sans_changer_la_requete) :-
 
 test(e1135_en_reste_compilee) :-
     requetes_iconclass:compiler_avec_voisins('71E1135', en, compilation(_, _, _, _, _, St, Rs, _)),
-    assertion(St == compilee), assertion(\+ ( member(R, Rs), user:fidelite_lot2(R) )).
+    % lot 3 suite : « death of Pharaoh » (en) porte genitif_de_nom_d_action/2 (C22, SPEC_LOT3_DETECTEURS.md § 7 : « death » est un nom d'action et « of » est dans {de, of, 's}) :
+    % la ligne est partielle par la SUITE, non par le lot 2. Le lot 2 la laisse compilee : aucune raison du lot 2 ; sans raison bloquante de la suite le statut reste compilee, avec
+    % une raison bloquante de la suite il est partielle (une note de fusion ne change jamais le statut).
+    assertion(\+ ( member(R, Rs), user:fidelite_lot2(R) )),
+    (   member(R1, Rs), raison_bloquante_de_la_suite(R1) -> assertion(St == partielle) ; assertion(St == compilee) ),
+    assertion(memberchk(genitif_de_nom_d_action(_, _), Rs)).
 
 test(compiler_seul_n_applique_pas_le_lot_2) :-          % comme C8, C9 et C14 : la décision se prend dans compiler_avec_voisins/3 et compiler_tout.pl
     requetes_iconclass:compiler('71E1135', fr, compilation(_, _, _, _, _, St, Rs, _)),
@@ -748,6 +753,49 @@ test(les_deux_lignes_du_lot3_avec_une_autre_preposition_restent_interdites) :-
     verdict('43C734'-en, t-a-b-c, '43C734'-en, t-d-e-g, partielle, [gerondif_reecrit(a, b)], partielle, [gerondif_non_reecrit(perte([near]))], V), assertion(V == interdit(i1('43C734'-en))).
 :- end_tests(verdict_isolation_lot3).
 
+% lot 3 suite : l'isolation de l'effet de la suite (C22, C23, L3-14, fusion M1) : positifs, négatifs, cas limites ; rien n'est relâché pour le lot 2
+:- begin_tests(verdict_isolation_suite).
+% positif : une compilee que la seule suite fait passer en partielle est, pour le lot 2, inchangée (et le compte le dit : suite(...))
+test(compilee_vers_partielle_par_c22_seule) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [genitif_de_nom_d_action(e_1_2, e_1_1)], V), assertion(V == suite(inchangee(compilee))).
+test(compilee_vers_partielle_par_identite_hors_domaine_et_renforcement) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [identite_hors_domaine(e_1_1, e_1_3), renforcement_non_inscrit(variantes_virgule)], V), assertion(V == suite(inchangee(compilee))).
+test(la_fusion_avec_note_restitue_q_s_et_la_famille) :-
+    Q0 = requete(r, et([type(v(a), t), nom(v(b), [x]), meme(v(a), v(b))])), Q1 = requete(r, et([type(v(a), t), nom(v(a), [x])])),
+    verdict(k-fr, t-Q0-n-f0, k-fr, t-Q1-n-f1, compilee, [], compilee, [apposition_fusionnee(a, b, [nom(v(b), [x])])], V), assertion(V == suite(inchangee(compilee))).
+test(partielle_qui_recoit_une_raison_de_la_suite_est_inchangee) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [a], partielle, [a, suffisante_insatisfiable(e_1_1, e_1_2)], V), assertion(V == suite(inchangee(partielle))).
+test(la_raison_du_lot_2_en_plus_de_la_suite_reste_une_transition_du_lot_2) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [negation_de_modificateur(x), genitif_de_nom_d_action(e_1_2, e_1_1)], V), assertion(V == suite(compilee_vers_partielle)).
+% négatif : aucune transition interdite n'est relâchée
+test(compilee_vers_partielle_sans_aucune_raison_reste_interdite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [], V), assertion(V == interdit(statut_change_sans_raison(k-fr))).
+test(compilee_vers_partielle_avec_seulement_une_note_de_fusion_reste_interdite) :-       % une note ne change jamais le statut : elle n'explique pas la perte de compilee
+    Q0 = requete(r, et([type(v(a), t), nom(v(b), [x]), meme(v(a), v(b))])), Q1 = requete(r, et([type(v(a), t), nom(v(a), [x])])),
+    verdict(k-fr, t-Q0-n-f0, k-fr, t-Q1-n-f1, compilee, [], partielle, [apposition_fusionnee(a, b, [nom(v(b), [x])])], V), assertion(V == interdit(statut_change_sans_raison(k-fr))).
+test(raison_etrangere_reste_interdite_meme_avec_une_raison_de_la_suite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [foo(x), genitif_de_nom_d_action(e_1_2, e_1_1)], V), assertion(V == interdit(raison_etrangere(k-fr))).
+test(raison_de_la_suite_mal_formee_est_etrangere) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [genitif_de_nom_d_action(e_1_2)], V), assertion(V == interdit(raison_etrangere(k-fr))).
+test(erreur_d_un_detecteur_hors_de_la_suite_reste_etrangere) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, compilee, [], partielle, [detecteur_en_erreur(c20, x)], V), assertion(V == interdit(raison_etrangere(k-fr))).
+test(partielle_vers_compilee_reste_interdite_malgre_la_suite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [a], compilee, [a, identite_hors_domaine(e_1_1, e_1_2)], V), assertion(V == interdit(partielle_vers(compilee, k-fr))).
+test(q_s_changee_sans_note_reste_interdite) :-
+    verdict(k-fr, t-q0-n-f, k-fr, t-q1-n-f, compilee, [], compilee, [], V), assertion(V == interdit(i1(k-fr))).
+test(q_n_changee_avec_une_note_est_une_fusion_incoherente) :-
+    verdict(k-fr, t-q0-n0-f0, k-fr, t-q1-n1-f1, compilee, [], compilee, [apposition_fusionnee(e_1_1, e_1_2, [])], V), assertion(V == interdit(fusion_incoherente(k-fr))).
+test(la_fusion_qui_perd_une_variable_autre_que_le_r_de_la_note_est_incoherente) :-
+    Q0 = requete(r, et([type(v(a), t), nom(v(b), [x]), nom(v(c), [y])])), Q1 = requete(r, et([type(v(a), t), nom(v(a), [x])])),
+    verdict(k-fr, t-Q0-n-f0, k-fr, t-Q1-n-f1, compilee, [], compilee, [apposition_fusionnee(a, b, [nom(v(b), [x])])], V), assertion(V == interdit(fusion_incoherente(k-fr))).
+% cas limite : la fusion qui ne perd que le R de la note est cohérente
+test(la_fusion_qui_ne_perd_que_le_r_de_la_note_est_coherente) :-
+    Q0 = requete(r, et([type(v(a), t), nom(v(b), [x]), meme(v(a), v(b))])), Q1 = requete(r, et([type(v(a), t), nom(v(a), [x])])),
+    verdict(k-fr, t-Q0-n-f0, k-fr, t-Q1-n-f1, compilee, [], compilee, [apposition_fusionnee(a, b, [nom(v(b), [x])])], V), assertion(V == suite(inchangee(compilee))).
+test(une_raison_de_la_suite_deja_presente_avant_n_est_pas_un_effet_de_la_suite) :-
+    verdict(k-fr, t-q-n-f, k-fr, t-q-n-f, partielle, [suffisante_insatisfiable(e_1_1, e_1_2)], partielle, [suffisante_insatisfiable(e_1_1, e_1_2)], V), assertion(V == inchangee(partielle)).
+:- end_tests(verdict_isolation_suite).
+
 % une ligne : clé, I1 (type, Q_s, Q_n, famille), jamais partielle -> compilee, les raisons d'avant intactes et en tête (hors la note recuperee(_), retirée d'une ligne qui
 % devient partielle), seules des raisons C15 à C19 ajoutées
 %
@@ -758,12 +806,48 @@ test(les_deux_lignes_du_lot3_avec_une_autre_preposition_restent_interdites) :-
 % (c) une raison du lot 3 sur une ligne restée compilee est interdite ; (d) les deux lignes du § 3 du lot 3 (73C72216 en, 43C734 en), les SEULES dont la Q_s change, sont
 % reconnues par leur clé et vérifiées de près (gerondif_reecrit -> gerondif_non_reecrit(perte([Prep])), même type, partielle avant et après). Sur un index « après » du lot 2,
 % (a) à (d) ne s'appliquent à aucune ligne : le verdict est celui d'avant. Rien n'est relâché pour les lignes du lot 2.
+%
+% lot 3 suite : (SPEC_LOT3_DETECTEURS.md § 7, SPEC_FUSION_M1.md v4.1) quand l'index « après » est celui de la suite du lot 3, il porte en plus l'effet de la suite : raisons C22
+% genitif_de_nom_d_action/2, C23 suffisante_insatisfiable/2, L3-14 identite_hors_domaine/2 et renforcement_non_inscrit/1, erreurs de leurs détecteurs (c22, c23, d_m1), note
+% apposition_fusionnee/3 (la fusion M1 change Q_s et la famille, jamais Q_n ni le type). Le verdict du lot 2 se rend sur la LIGNE ISOLÉE (isole_suite/10) : (a) les raisons de la suite
+% absentes d'avant sont retirées (sous leur forme exacte : toute autre est étrangère et reste) ; (b) avec une note de fusion, Q_s et la famille d'avant sont restituées APRÈS le
+% contrôle fusion_ok/4 (sans note Q_s est inchangée ; avec des notes, les seules variables perdues sont les R des notes) ; (c) une compilee devenue partielle qui n'a plus de raison
+% nouvelle une fois ce retrait fait n'a quitté compilee que par la suite : son statut est compilee. Un verdict non interdit rendu sur une ligne qu'a touchée la suite s'écrit
+% suite(Verdict), pour que le compte le dise. Rien n'est relâché pour les lignes du lot 2 : les transitions interdites restent interdites.
 verdict(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1x, V) :-
     (   gerondif_du_lot3(K, K2, Fond, Fond2, St0, Rs0, St1, Rs1x)
     ->  V = gerondif_lot3(K)
-    ;   raisons_du_lot3(Rs1x, Lot3, Rs1),
-        verdict_lot2(K, Fond, K2, Fond2, St0, Rs0, St1, Rs1, Lot3, V)
+    ;   \+ fusion_ok(Fond, Fond2, Rs1x) -> V = interdit(fusion_incoherente(K))
+    ;   isole_suite(Fond, Fond2, St0, Rs0, St1, Rs1x, Fond2i, St1i, Rs1y, Eff),
+        raisons_du_lot3(Rs1y, Lot3, Rs1),
+        verdict_lot2(K, Fond, K2, Fond2i, St0, Rs0, St1i, Rs1, Lot3, V0),
+        (   Eff == oui, V0 \= interdit(_) -> V = suite(V0) ; V = V0 )
     ).
+
+raison_de_la_suite(R) :- compound(R), functor(R, F, A), memberchk(F/A, [genitif_de_nom_d_action/2, suffisante_insatisfiable/2, identite_hors_domaine/2,
+                                                                          renforcement_non_inscrit/1, apposition_fusionnee/3]).
+raison_de_la_suite(detecteur_en_echec(D)) :- memberchk(D, [c22, c23, d_m1]).
+raison_de_la_suite(detecteur_en_erreur(D, _)) :- memberchk(D, [c22, c23, d_m1]).
+raison_bloquante_de_la_suite(R) :- raison_de_la_suite(R), R \= apposition_fusionnee(_, _, _).
+effet_nouveau_de_la_suite(Rs0, X) :- raison_de_la_suite(X), \+ memberchk(X, Rs0).
+
+variables_de(T, Vs) :- findall(X, ( sub_term(v(X), T), atom(X) ), L), sort(L, Vs).
+% fusion_ok(+Fond, +Fond2, +Raisons) : sans note, rien à contrôler ici (Fond \== Fond2 reste interdit par verdict_lot2/10) ; avec des notes, le type et Q_n sont inchangés et les seules
+% variables que Q_s perd sont les variables retirées R des notes (sans en gagner)
+fusion_ok(Fond, Fond2, Rs) :-
+    findall(R, member(apposition_fusionnee(_, R, _), Rs), Rm0), sort(Rm0, Rm),
+    (   Rm == [] -> true
+    ;   Fond = Ty-S0-Ne-_, Fond2 = Ty2-S2-Ne2-_, Ty == Ty2, Ne == Ne2,
+        variables_de(S0, V0), variables_de(S2, V2), subtract(V0, V2, P), sort(P, P1), P1 == Rm, subtract(V2, V0, Nouvelles), Nouvelles == [] ).
+
+% isole_suite(+Fond, +Fond2, +St0, +Rs0, +St1, +Rs1x, -Fond2i, -St1i, -Rs1y, -Eff)
+isole_suite(Fond, Fond2, St0, Rs0, St1, Rs1x, Fond2i, St1i, Rs1y, Eff) :-
+    exclude(effet_nouveau_de_la_suite(Rs0), Rs1x, Rs1y),
+    (   memberchk(apposition_fusionnee(_, _, _), Rs1x), Fond = _-Su0-_-Fa0, Fond2 = Ty2-_-Ne2-_ -> Fond2i = Ty2-Su0-Ne2-Fa0 ; Fond2i = Fond2 ),
+    (   St0 == compilee, St1 == partielle, member(Xs, Rs1x), raison_bloquante_de_la_suite(Xs), \+ memberchk(Xs, Rs0),      % la suite a posé au moins une raison bloquante...
+        \+ ( member(X, Rs1y), \+ memberchk(X, Rs0) )                                                                       % ...et il ne reste aucune autre raison nouvelle
+    ->  St1i = compilee ; St1i = St1 ),
+    (   ( Rs1y \== Rs1x ; St1i \== St1 ; Fond2i \== Fond2 ) -> Eff = oui ; Eff = non ).
 
 % lot 3 : les raisons C20/C21 bien formées de la liste « après », et le reste, dans l'ordre
 raisons_du_lot3(Rs, Lot3, Reste) :-

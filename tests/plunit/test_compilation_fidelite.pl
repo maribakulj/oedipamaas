@@ -1830,8 +1830,16 @@ c9_jumelle_sans_suffisante_avec_raison_lot2(N, L, StJumelle, Nom, Ar) :-
     % forme (relation_generalisee(Prep, lieu|instrument), Prep atome ; au moins une, sur la ligne cible) et on compare le reste, comme avant, à celles de compiler/3.
     % Rien n'est relâché : la comparaison RsA0 =@= Rs et RsB0 =@= Rs2 reste une égalité (les raisons du lot 1, du lot 2 et de C1 à C9 sont donc toutes conservées, sans
     % raison étrangère) et la jumelle reste sans divergence_des_langues. Les raisons du lot 3 sont des ajouts de raison, elles ne changent ni le statut ni la requête.
-    raisons_lot3_et_reste(RsA1, L3A, RsA0),
-    raisons_lot3_et_reste(RsB, _L3B, RsB0),
+    raisons_lot3_et_reste(RsA1, L3A, RsA00),
+    raisons_lot3_et_reste(RsB, _L3B, RsB00),
+    % lot 3 suite : (SPEC_LOT3_DETECTEURS.md § 7, SPEC_FUSION_M1.md v4.1) la chaîne applique aussi la suite du lot 3 : C23 suffisante_insatisfiable(X, Y), L3-14
+    % identite_hors_domaine(X, Y) (hors du domaine D_M1 : 11H(MARK)51 fr a meme(St Marc, cordonnier) et d'autres paires ; la jumelle en non_prise_en_charge porte aussi sa paire hors
+    % domaine, P-7), C22, renforcement_non_inscrit/1 et la note de fusion. Comme pour le lot 3, ces raisons d'un AUTRE lot sont retirées AVEC leur contrôle de forme (une raison de ces
+    % noms mal formée échoue : elle resterait étrangère) et le reste est comparé, comme avant, en égalité (=@=) à celui de compiler/3. La ligne cible n'est pas fusionnée (SuA =@= Su
+    % reste exigée : une fusion changerait Q_s) et le statut de la jumelle reste celui du cas (la suite ne change jamais un statut non compilee).
+    raisons_suite_et_reste(RsA00, SuiteA, RsA0),
+    raisons_suite_et_reste(RsB00, _SuiteB, RsB0),
+    assertion(\+ memberchk(apposition_fusionnee(_, _, _), SuiteA)),
     L3A \== [],                                                                     % lot 3 : la raison du lot 3 est bien là sur la ligne cible (la prémisse du cas)
     (   StA == partielle, RsA0 =@= Rs, SuA =@= Su, StB == StJumelle, RsB0 =@= Rs2 -> true
     ;   format(user_error, "C9 jumelle sans suffisante (lot 2, lot 3) : ~w : ~w ~w ~q ; ~w ~w ~q~n", [N, L, StA, RsA, L2, StB, RsB]), fail ),
@@ -1849,6 +1857,17 @@ raisons_lot3_et_reste_([R|Rs], Lot3, Reste) :-
     ;   Lot3 = Lot3T, Reste = [R|ReT]
     ),
     raisons_lot3_et_reste_(Rs, Lot3T, ReT).
+
+% lot 3 suite : sépare les raisons de la suite du lot 3 (C22 genitif_de_nom_d_action/2, C23 suffisante_insatisfiable/2, L3-14 identite_hors_domaine/2 et renforcement_non_inscrit/1,
+% la note apposition_fusionnee/3, les erreurs de c22, c23, d_m1) du reste, dans l'ordre ; une raison de ces noms d'une autre arité reste dans le reste (étrangère)
+raisons_suite_et_reste([], [], []).
+raisons_suite_et_reste([R|Rs], Suite, Reste) :-
+    (   raison_de_la_suite_bien_formee(R) -> Suite = [R|SuiteT], Reste = ReT ; Suite = SuiteT, Reste = [R|ReT] ),
+    raisons_suite_et_reste(Rs, SuiteT, ReT).
+raison_de_la_suite_bien_formee(R) :- compound(R), functor(R, F, A), memberchk(F/A, [genitif_de_nom_d_action/2, suffisante_insatisfiable/2, identite_hors_domaine/2,
+                                                                                      renforcement_non_inscrit/1, apposition_fusionnee/3]).
+raison_de_la_suite_bien_formee(detecteur_en_echec(D)) :- memberchk(D, [c22, c23, d_m1]).
+raison_de_la_suite_bien_formee(detecteur_en_erreur(D, _)) :- memberchk(D, [c22, c23, d_m1]).
 
 % C8 positif : N1 `compilee`, N2 `partielle`, sœurs (même langue), suffisantes identiques, libellés non synonymes
 c8_monotone(N1, N2, L) :-
@@ -1967,3 +1986,26 @@ test(aucune_transition_vers_compilee_et_requetes_inchangees) :-
     ;   length(Vs, K), ( K > 10 -> length(Pre, 10), append(Pre, _, Vs) ; Pre = Vs ),
         format(user_error, "index_monotone : ~d violations, les premières : ~q~n", [K, Pre]), fail ).
 :- end_tests(index_monotone).
+
+% ================================================================================================================================
+% lot 3 suite : la séparation des raisons de la suite du lot 3 (sans base) : positifs, négatifs, cas limites
+% ================================================================================================================================
+
+:- begin_tests(lot3_suite_separation).
+test(les_raisons_de_la_suite_sont_separees_dans_l_ordre_le_reste_est_intact) :-
+    raisons_suite_et_reste([a, identite_hors_domaine(e_1_1, e_1_2), b, suffisante_insatisfiable(e_1_1, e_1_3), genitif_de_nom_d_action(e_1_4, e_1_1),
+                            renforcement_non_inscrit(variantes_virgule), apposition_fusionnee(e_1_1, e_1_2, [])], Suite, Reste),
+    assertion(Reste == [a, b]), assertion(length(Suite, 5)).
+test(les_erreurs_de_detecteur_de_la_suite_sont_de_la_suite) :-
+    raisons_suite_et_reste([detecteur_en_echec(d_m1), detecteur_en_erreur(c23, x), detecteur_en_echec(c22)], Suite, Reste), assertion(Reste == []), assertion(length(Suite, 3)).
+% négatif : une raison étrangère, une raison de ces noms d'une autre arité, une erreur d'un détecteur d'un autre lot restent dans le reste
+test(une_raison_etrangere_reste) :- raisons_suite_et_reste([foo(x), identite_hors_domaine(e_1_1, e_1_2)], Suite, Reste), assertion(Reste == [foo(x)]), assertion(length(Suite, 1)).
+test(une_raison_de_la_suite_mal_formee_reste_etrangere) :-
+    raisons_suite_et_reste([identite_hors_domaine(e_1_1), genitif_de_nom_d_action(a, b, c)], Suite, Reste), assertion(Suite == []), assertion(length(Reste, 2)).
+test(une_erreur_d_un_detecteur_d_un_autre_lot_reste) :-
+    raisons_suite_et_reste([detecteur_en_echec(c20), detecteur_en_erreur(c15, x)], Suite, Reste), assertion(Suite == []), assertion(length(Reste, 2)).
+% cas limite : liste vide, et relation_generalisee/2 (lot 3) n'est pas de la suite
+test(liste_vide) :- raisons_suite_et_reste([], Suite, Reste), assertion(Suite == []), assertion(Reste == []).
+test(relation_generalisee_n_est_pas_de_la_suite) :-
+    raisons_suite_et_reste([relation_generalisee(in, lieu)], Suite, Reste), assertion(Suite == []), assertion(Reste == [relation_generalisee(in, lieu)]).
+:- end_tests(lot3_suite_separation).
