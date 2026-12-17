@@ -218,8 +218,10 @@ controle(a7, Vs) :-
 
 % A-8 (Qn interrompue, Qs complète). P : Qs = « un homme » ; Qn = six types sur des variables distinctes, chacun présent trois fois dans le graphe,
 % et trois distinctions entre variables de même type (la recherche énumère). Le budget est RÉGLÉ pour que Qs finisse et Qn non (« à régler »,
-% spécification A-8) ; les préconditions le contrôlent : une erreur du test sinon. On n'asserte ni l'exploitabilité ni le `complet` du document
-% (la question ouverte « voie 4 », INTEGRATION_NOYAU.md, § 8).
+% spécification A-8) ; les préconditions le contrôlent : une erreur du test sinon.
+% F-27 (protocole 1.3, décision de la propriétaire du 15/12 : la « voie 4 » d'INTEGRATION_NOYAU.md, § 8, est tranchée) : l'interruption de Qn ne rend
+% plus le code, ni le document, incomplets. L'annexe est annexe(complet, interrompue(incomplet)) ; `complet` (décisionnel) reste vrai, `complet_diagnostic`
+% est faux. Avant F-27, ce cas attendait annexe(incomplet, incomplet) et complet faux (le couplage).
 budget_a8(12).
 qn_a8(et([type(v(x1), homme), type(v(x2), femme), type(v(x3), homme), type(v(x4), femme), type(v(x5), homme), type(v(x6), femme),
           distincts(v(x1), v(x3)), distincts(v(x3), v(x5)), distincts(v(x1), v(x5))])).
@@ -232,7 +234,7 @@ controle(a8, Vs) :-
     executer(Ls, essai, G, K, exhaustif, Opts, R), executer(Ls0, essai, G, K, exhaustif, Opts, R0),
     % préconditions du réglage : Qs finit (complet) ; l'annexe de Qn est incomplet ; sinon, une erreur du test
     satisfaction:satisfaire(K, G, requete('P', type(v(x), homme)), [langue_requete(essai), budget(B)], resultat(_, _, CQs)),
-    (   CQs == complet, memberchk(code('P', _, _, annexe(incomplet, incomplet)), R), memberchk(code('P', _, _, annexe(complet, aucune)), R0)
+    (   CQs == complet, memberchk(code('P', _, _, annexe(complet, interrompue(incomplet))), R), memberchk(code('P', _, _, annexe(complet, aucune)), R0)
     ->  true
     ;   throw(error(inv_nec_a8_budget_mal_regle(B, CQs, R, R0), _))
     ),
@@ -241,7 +243,9 @@ controle(a8, Vs) :-
     violations_une_sortie(Ls, essai, G, K, R, V1), violations_voc(R0, V2),
     phrase(( attend(( S == S0, S0 == etablissable, D == D0 ), a8_statut_comme_sans_qn),
              attend(json_necessaire(Js, "P", null), a8_necessaire_null),
-             attend(( Co0 == true, Co == false ), a8_complet),
+             attend(( Co0 == true, Co == true ), a8_complet_decisionnel),                  % F-27 : la nécessaire interrompue ne rend pas le document incomplet
+             attend(( member(J, Js), get_dict(notation, J, "P"), get_dict(complet, J, true), get_dict(complet_diagnostic, J, false),
+                      get_dict(satisfaction, J, Sa), get_dict(necessaire_etat, Sa, "interrompue") ), a8_complet_diagnostic_faux),
              attend(( Co0 \== true ; Ec =@= Ec0 ), a8_ecartes),
              viols(V1), viols(V2)
            ), Vs).
@@ -448,11 +452,11 @@ verif_g4_corps(Usage, cas(G, Ls), Res) :-
     ;   Res = rejete(completude)
     ).
 annexe_tiree(Valeurs, code(N, S, D, annexe(C, _)), code(N, S, D, annexe(C, V))) :- un_de(Valeurs, V).
-% satisfaction.necessaire d'un code complet : la table de la spécification (null pour un statut incomplet)
+% satisfaction.necessaire d'un code : la table de la spécification (1.3, F-27 : un code incomplet dit lui aussi sa nécessaire d'après son propre calcul)
 violations_table_necessaire(L, K, Usage, R, Vs) :-
     sortie_de(L, K, Usage, R, sortie(Js, _, _, _), _),
     findall(table_necessaire(N, Ne, Nec, attendu(Att)),
-            ( member(code(N0, S, _, annexe(_, Ne)), R), S \== sans_suffisante, S \== incomplet, format(string(N), "~w", [N0]),
+            ( member(code(N0, S, _, annexe(_, Ne)), R), S \== sans_suffisante, format(string(N), "~w", [N0]),
               json_necessaire(Js, N, Nec), necessaire_json(Ne, Att), Nec \== Att ),
             Vs).
 violations_usages(L, K, Usage, R1, R2, Vs) :-
@@ -589,7 +593,8 @@ test(r_json_positif_negatif) :-
     violations_json(essai, K, "tests", R, [], V2), assertion(V2 \== []).
 test(r_json_table_du_necessaire) :-
     forall(member(Ne-Nec, [etablie-true, etablie_sous_hypotheses-true, ecartee-false, contradictoire-false, non_certifiee-false, inconnue-false,
-                           aucune-null, incomplet-null, mal_formee-null]),
+                           aucune-null, interrompue(incomplet)-null, interrompue(etablie)-true,
+                           interrompue(etablie_sous_hypotheses)-true, mal_formee-null]),            % F-27 : l'ancien `incomplet` est refusé
            ( necessaire_json(Ne, Att), assertion(Att == Nec) )).
 
 % le validateur est bien appelé : un document altéré est refusé (le test négatif de la validation de R-JSON)
@@ -629,9 +634,16 @@ test(precondition_identifiant_de_qn_correct) :-
     ligne(n1, essai, type(v(x), homme), type(v(y), lion), compilee, L), controler_lignes([L]).
 test(precondition_identifiant_de_qs_different_de_la_notation, [throws(error(inv_nec_identifiant_de_requete_different_de_la_notation(_, _, _), _))]) :-
     controler_lignes([rc(n1, essai, classe, requete(autre, type(v(x), homme)), aucune, compilee, [], f)]).
+% F-27 : la complétude de P-C est la complétude DÉCISIONNELLE (la suffisante et sa vérification) ; une échéance passée interrompt la suffisante
 test(precondition_de_completude_un_calcul_interrompu_est_une_erreur, [throws(error(inv_nec_precondition_de_completude(_, _), _))]) :-
     g_a8(G), k_de_test_fixe(K), qn_a8(Qn), ligne('P', essai, type(v(x), homme), Qn, compilee, L1),
-    executer_complet([L1], essai, G, K, exhaustif, [budget(12)], _).
+    get_time(Maintenant), Passee is Maintenant - 1.0,
+    executer_complet([L1], essai, G, K, exhaustif, [echeance(Passee)], _).
+% F-27 : une nécessaire interrompue (budget réglé pour que Qs finisse et Qn non) n'est plus une violation de la précondition de complétude
+test(precondition_de_completude_une_necessaire_interrompue_n_est_plus_une_erreur) :-
+    g_a8(G), k_de_test_fixe(K), qn_a8(Qn), ligne('P', essai, type(v(x), homme), Qn, compilee, L1),
+    executer_complet([L1], essai, G, K, exhaustif, [budget(12)], R),
+    assertion(memberchk(code('P', _, _, annexe(complet, interrompue(incomplet))), R)).
 
 % les cas limites : un index vide, aucune Qn nulle part, un graphe sans assertion
 test(limite_index_vide) :-
@@ -697,6 +709,9 @@ tues_par(Tues) :-
     controles_des_mutants(Cs), findall(C-R, ( member(C, Cs), joue_controle(C, R), R \== tient ), Tues).
 
 % mutant(+Id, -Installation, -Retrait)
+% F-27 : l'assemblage d'un code, codage:code/7 (K, G, L, N, Rs, Rn, Code), est devenu codage:code/5 (L, N, Suffisante, Rn, Code) : les statuts des
+% suffisantes, avec la vérification de leurs preuves, sont calculés AVANT le lot des nécessaires (ordre des calculs, § 3.2 de la spécification) ; le
+% dernier argument, le code, et donc les mutants MU-1, MU-2 et MU-4, sont inchangés
 mutant(mu1, installer_mu1, retirer_mu1).
 mutant(mu2, installer_mu2, retirer_mu2).
 mutant(mu3, installer_mu3, retirer_mu3).
@@ -709,32 +724,32 @@ mutant(mu8, installer_mu8, retirer_mu8).
 mutant(mu9, installer_mu9, retirer_mu9).
 mutant(mu10, installer_mu10, retirer_mu10).
 
-% MU-1 : codage:code/7 : si Necessaire ∈ {ecartee, contradictoire}, Statut := suffisante_ecartee, Detail := []
+% MU-1 : codage:code/5 : si Necessaire ∈ {ecartee, contradictoire}, Statut := suffisante_ecartee, Detail := []
 installer_mu1 :-
-    wrap_predicate(codage:code(_K, _G, _L, _N, _Rs, _Rn, Code), mu1, W,
+    wrap_predicate(codage:code(_L, _N, _S, _Rn, Code), mu1, W,
                    ( copy_term(Code-W, Code2-W2), call(W2),
                      (   Code2 = code(N2, _, _, annexe(C2, Ne2)), memberchk(Ne2, [ecartee, contradictoire])
                      ->  Code = code(N2, suffisante_ecartee, [], annexe(C2, Ne2))
                      ;   Code = Code2 ) )).
-retirer_mu1 :- unwrap_predicate(codage:code/7, mu1).
-% MU-2 : codage:code/7 : si Necessaire = ecartee, échouer (le code disparaît)
+retirer_mu1 :- unwrap_predicate(codage:code/5, mu1).
+% MU-2 : codage:code/5 : si Necessaire = ecartee, échouer (le code disparaît)
 installer_mu2 :-
-    wrap_predicate(codage:code(_K, _G, _L, _N, _Rs, _Rn, Code), mu2, W,
+    wrap_predicate(codage:code(_L, _N, _S, _Rn, Code), mu2, W,
                    ( copy_term(Code-W, Code2-W2), call(W2), Code2 = code(_, _, _, annexe(_, Ne2)), Ne2 \== ecartee, Code = Code2 )).
-retirer_mu2 :- unwrap_predicate(codage:code/7, mu2).
+retirer_mu2 :- unwrap_predicate(codage:code/5, mu2).
 % MU-3 : codage:codes/6 : retirer de Resultats les codes dont Necessaire ∉ {etablie, etablie_sous_hypotheses, aucune}
 installer_mu3 :-
     wrap_predicate(codage:codes(_K, _L, _G, _Ns, _Ob, Rs), mu3, W,
                    ( copy_term(Rs-W, Rs2-W2), call(W2),
                      include([code(_, _, _, annexe(_, Ne))]>>memberchk(Ne, [etablie, etablie_sous_hypotheses, aucune]), Rs2, Rs ) )).
 retirer_mu3 :- unwrap_predicate(codage:codes/6, mu3).
-% MU-4 : codage:code/7 : si Necessaire = ecartee, Statut := ecarte (un statut « notation réfutée ») ; à la sortie, l'erreur statut_des_usages est lue
+% MU-4 : codage:code/5 : si Necessaire = ecartee, Statut := ecarte (un statut « notation réfutée ») ; à la sortie, l'erreur statut_des_usages est lue
 % comme un échec du contrôle (joue_controle/2 attrape l'exception), jamais comme un saut
 installer_mu4 :-
-    wrap_predicate(codage:code(_K, _G, _L, _N, _Rs, _Rn, Code), mu4, W,
+    wrap_predicate(codage:code(_L, _N, _S, _Rn, Code), mu4, W,
                    ( copy_term(Code-W, Code2-W2), call(W2),
                      (   Code2 = code(N2, _, D2, annexe(C2, ecartee)) -> Code = code(N2, ecarte, D2, annexe(C2, ecartee)) ; Code = Code2 ) )).
-retirer_mu4 :- unwrap_predicate(codage:code/7, mu4).
+retirer_mu4 :- unwrap_predicate(codage:code/5, mu4).
 % MU-5 : codage:candidates/5 (mode indexé) : ne garder une notation que si une clé de sa Qn est aussi une clé du graphe (une notation sans Qn : non gardée)
 installer_mu5 :- installer_candidates(mu5, strict).
 retirer_mu5 :- unwrap_predicate(codage:candidates/5, mu5).
@@ -817,7 +832,7 @@ test(mu10_derivations_exclut_les_qn_ecartees) :- tuer(mu10).
 
 % l'enveloppe est retirée après chaque mutant (aucun état laissé derrière les tests)
 test(les_enveloppes_sont_retirees) :-
-    forall(member(Id-PI-Nom, [mu1-(codage:code/7)-mu1, mu3-(codage:codes/6)-mu3, mu5-(codage:candidates/5)-mu5, mu7-(sortie_noyau:garder/1)-mu7,
+    forall(member(Id-PI-Nom, [mu1-(codage:code/5)-mu1, mu3-(codage:codes/6)-mu3, mu5-(codage:candidates/5)-mu5, mu7-(sortie_noyau:garder/1)-mu7,
                               mu9-(oedipamaas:usages_du_document/4)-mu9, mu10-(codage:code_derive/10)-mu10]),
            ( PI = M:N/A, functor(H, N, A), assertion(\+ current_predicate_wrapper(M:H, Nom, _, _)), atom(Id) )).
 
