@@ -818,6 +818,8 @@ Détail : `/home/user/scratch/prolog-engineer_lot3/` (`RAPPORT.md`, `comparaison
 
 ### 11.6 Suite du lot 3 : C22, C23, L3-14 et la fusion M1 (17/12)
 
+*Les comptes de ce paragraphe sont ceux de la suite avant la reprise du § 11.7 (D5, D6, D3, K-10, L-16, C9 sur la forme quotient) ; ils sont gardés tels quels.*
+
 Rôle : ingénieur Prolog. Spécifications (hors dépôt) : `SPEC_LOT3_DETECTEURS.md` § 7 (C22, critère gelé `genitif_nom_action_cstar/CRITERE_CSTAR.md`), `SPEC_FUSION_M1.md` v4 gelée (D_M1 = m0 à m18, C23, la fusion),
 `PREUVE_VARIANTES_VIRGULE.md` § 3 et § 9 (le domaine D) avec la revue ciblée (CE-1 à CE-4), et la décision L3-14 de l'orchestrateur. Même règle de ligne qu'au lot 3 (P-7) : une `compilee` qui reçoit une raison
 devient `partielle` (et perd sa note `recuperee(_)`), une `partielle` ou une `non_prise_en_charge` à requête reçoit la raison sans changer de statut ; les raisons déjà présentes ne sont pas dupliquées ; aucune
@@ -917,3 +919,29 @@ Effet net de la fusion sur les lignes `compilee` : 37 fusionnées restent `compi
 `test_lot2_detecteurs_spec` (`positif_reel` C19 `71Z25` en : la raison cite `e_1_6`, fusionnée ; `ligne_du_tsv_retenue` ; `c16_negatif_apposition_sans_de` : 71E1135 fr n'a plus son `meme`) ;
 `test_lot2_detecteurs_impl` (`e1135_en_reste_compilee`, `index_avant:i1…`) ; `test_compilation_fidelite` (`c8_c9_monotones`, même test en échec qu'au lot 3).
 Rejouer `corriger_lot3_suite` après la fusion change 3 lignes (`11D41161` fr, `98B(VALERIAN)6` fr, `98C(SEMIRAMIS)4` fr : variables renommées, CE-1 sur N0 et Ne) ; la fusion rejouée seule ne change aucune ligne (L-4).
+
+### 11.7 Reprise de la suite du lot 3 : décisions L3-19, L3-20 et L3-21 (17/12)
+
+Rôle : ingénieur Prolog. Sources : `DECISIONS_ORCHESTRATEUR_LOT3.md` (L3-19, L3-20, L3-21), la revue Opus du code (`revue_opus_code/REVUE.md`), `SPEC_FUSION_M1.md` v4.2 § 2.10 et `m1/spec_fusion_v4/v4_2/` (c9q.out, c9f.out). L'index d'après est reconstruit
+en entier (`compilee` : 9 296 avant la reprise, **9 280** après, en 4 853 et fr 4 427). Les types, les Q_n, les Q_s et les familles ne changent sur aucune ligne ; aucune `partielle` ne devient `compilee` ; la seule transition de statut est
+`compilee` vers `partielle` (16 lignes, toutes par C9 sur la forme quotient).
+
+| point | changement | mesure |
+|---|---|---|
+| D5 | `relation_generalisee_sur/4` (C20, C21) pose la raison bloquante `preposition_introuvable(Role)` (une par rôle, après les raisons de perte) quand un atome `role(_, Role, X)` n'a pas de préposition source | 744 lignes la portent (`partielle` 739 : lieu en 371, lieu fr 187, instrument en 181 ; `non_prise_en_charge` 5) ; **0 ligne `compilee`** (revue : « aucune ligne `compilee` touchée ») ; aucun statut ne change |
+| D6 | C22 couvre aussi « du », « des » et « d' » (`preposition_de_genitif/1`) ; C* est inchangé | 2 lignes de plus portent C22 (16 078 → 16 080) : `11H(FRANCIS)51` fr et `96B82` fr, toutes deux `partielle` ; `compilee` inchangé (C22 sur les `compilee` d'après le lot 2 : 1 337, fr 753, en 584, comme avant) |
+| D3 | garde K-7 : `fusion_apposition:garde_k7/1` (appelée par `corriger_appositions/2`) refuse par une erreur des familles déclarées justifiées (`codage:familles_justifiees/1` non vide) tant qu'une ligne fusionnée existe ; aucune raison POSÉE PAR LA SUITE (C22, C23) ne cite une variable retirée : elle est lue avec le renommage de la fusion (R devient G), puis contrôlée par une erreur | 1 ligne renommée : `11D41161` fr (la variable retirée e_1_15 devient e_1_17 dans `genitif_de_nom_d_action`) ; les raisons des lots précédents restent telles quelles (K-8) |
+| N1 | `drapeaux_des_sens/3` : variables propres à chaque `if-then-else` | `cstar_drapeaux/5` égale `cstar_base.pl` drapeau par drapeau sur les 1 152 lemmes (84 lemmes avaient C4ce à 0 à tort) ; aucune décision C* ne change |
+| N2 | `echecs_des_paires/6` : une décision par paire (`maplist`), sinon l'échec de la ligne, qui devient `detecteur_en_echec(d_m1)` | test avec une paire sans décision |
+| K-10 | une ligne qui porte `detecteur_en_erreur(d_m1, _)` ou `detecteur_en_echec(d_m1)` n'est jamais fusionnée, quel que soit son statut ; une `compilee` qui porte une erreur de détecteur est un état incohérent : elle devient `partielle` (et perd `recuperee(_)`) ; `detecteurs_coherents/1` est un invariant contrôlé en fin de `corriger_appositions/2` (erreur levée) et par `compiler_tout.pl` | 0 ligne `compilee` ne porte d'erreur de détecteur ; 0 ligne à erreur de `d_m1` n'est fusionnée |
+| L-16 | `aspects/4` renomme aussi les raisons de chaque aspect avec la requête de l'aspect (préfixe `a<I>_`) : `non_lie`, `evenement_sans_participant(V)`, `construction_negative(A)` si A est une variable | avant : 20 593 raisons (9 058 lignes) nommaient une variable absente de Q_s et de Q_n ; après : **0** ; 10 807 lignes changent de raisons (9 164 par simple renommage, le reste par un tri différent ou un dédoublonnage différent), aucun statut ne change |
+| C9 quotient (L3-20) | `fusion_apposition:corriger_divergence_apres_fusion/2`, APRÈS `corriger_appositions/2` dans les deux chaînes : raison `divergence_des_langues_apres_fusion` (placée avant les notes) sur les deux lignes d'une notation à fusion dont les signatures quotient (genre, nombre de classes de `meme`, présence de `relation`/`role`) diffèrent | 448 notations, 896 lignes la portent ; `compilee` 9 296 → 9 280 : 16 lignes (12 fusionnées : fr 11, en 1 ; 4 jumelles en : 71Q34, 73B751, 71Z18, 94L423) ; lignes `compilee` fusionnées 37 → 25 (fr 16, en 9) ; accord exact avec `c9q.out` (36 lignes) et `c9f.out` (448 notations) |
+
+**`compilee` après la reprise** : final en 4 853, fr 4 427 (avant : en 4 858, fr 4 438).
+Écarts à `lignes_m1_statut.tsv` (v4.1, antérieur à C9 sur la forme quotient) : 12 lignes `compilee` fusionnées de l'oracle sont `partielle` ici, toutes celles qui portent `divergence_des_langues_apres_fusion` ; les 174 autres égalent l'oracle.
+Idempotence (L-4) : rejouer C20 et C21, `corriger_appositions/2` ou C9 sur la forme quotient sur l'index d'après ne change aucune ligne (0 sur 81 394 pour chacune des quatre rejeux ; L-4 et L-10 de `corriger_appositions/2` : 0).
+
+**Limites et doutes déclarés.**
+- D3 : la décision dit « aucune raison ne peut citer une variable retirée par la fusion » ; K-8 garde les raisons des lots précédents telles quelles (65 raisons `non_lie` et 1 `adversaire_mal_rattache` citent une variable retirée). La garde ne vise que les raisons posées par la suite ; le renommage d'une raison C22 est un choix, signalé.
+- La raison de C9 sur la forme quotient est placée avant les notes (les notes restent les dernières raisons) ; la spécification v4.2 est muette sur sa place.
+- D5 renverse les attendus « aucune raison pour une préposition introuvable » des tests des lots 3 (C20, C21, spécification et implémentation) ; ils sont à adapter par leur propriétaire.

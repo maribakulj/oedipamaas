@@ -1057,8 +1057,8 @@ atome_a_couvrir(relation(v(X), R, v(Y)), contre, [X, Y]) :- atomic(R), downcase_
 % La préposition source est le jeton « case » dont le lemme est dans lieu_case/1 (instrument_case/1), trouvé comme role_syntaxique/6 le trouve (interpretation.pl) : sur le mot de X
 % (direct) ; sinon sur un ancêtre de X avant l'événement ; sinon sur un coordonné ; sinon, pour un pronom relatif (« sur laquelle »), sur le pronom, enfant de la relative dont X est la tête.
 % Elle est « gardée » seulement par un relation(_, R, X) qui vise X lui-même, R étant sa forme ou son lemme (casse non comptée) : « in Ephesus » gardé ne garde pas « in the synagogue ».
-% Si aucune préposition source n'est trouvée (variable d'aspect, a1_e_…, dont le libellé n'est pas lu ; construction non prévue), aucune raison n'est émise pour l'atome ; il est compté
-% à part (atomes_sans_preposition/2), jamais en silence.
+% Si aucune préposition source n'est trouvée (variable d'aspect, a1_e_…, dont le libellé n'est pas lu ; construction non prévue), la raison bloquante preposition_introuvable(Role) est émise (une par
+% rôle ; L3-19, D5) : c'est un échec du détecteur, non une absence de perte. L'atome est aussi compté à part (atomes_sans_preposition/2), jamais en silence.
 %
 % L'INTERRUPTEUR DE C21 est un fait, interrupteur_detecteur(c21, actif | inactif) : activé par défaut, une revue sémantique décide s'il le reste (la spécification subordonne l'activation de C21 à
 % la confirmation que « avec », « with » réduits à instrument ne vérifient pas Q_s ⊑ Φ : lecture comitative). Inactif, C21 n'est ni évalué ni compté (detecteurs_lot3/1 le dit) ; compiler_tout.pl
@@ -1097,7 +1097,12 @@ relation_generalisee_sur(Role, Ts, As, Rs) :-
     atomes_de_role(As, Role, Ps),
     findall(relation_generalisee(Prep, Role),
             ( member(E-X, Ps), preposition_source(Ts, Role, E, X, Prep, Forme), \+ preposition_gardee(As, Prep, Forme, X) ), Rs0),
-    sort(Rs0, Rs).
+    sort(Rs0, Rs1),
+    % D5 (L3-19) : un atome de ce rôle dont la préposition source n'est pas trouvée est un échec du détecteur, non une absence de perte (le lecteur n'écrit lieu ou instrument que par
+    % une préposition de lieu_case/1 ou d'instrument_case/1, donc effacée) : raison bloquante, une par rôle, après les raisons de perte
+    (   member(E-X, Ps), \+ preposition_source(Ts, Role, E, X, _, _) -> append(Rs1, [preposition_introuvable(Role)], Rs)
+    ;   Rs = Rs1
+    ).
 
 % la préposition (lemme, forme) est la relation d'un atome qui vise X lui-même
 preposition_gardee(As, Prep, Forme, X) :-
@@ -1179,7 +1184,7 @@ atome_sans_preposition(N, L, Role, Ps, Cause) :-
 % Choix : un prédicat à côté de corriger_lot3/2 (et non des clauses de detecteur_lot3/3) : detecteur_lot3/3 et detecteurs_lot3/1 nomment les seuls détecteurs de rôle (C20, C21) et leurs
 % comptes (atomes_sans_preposition/2) ; la suite a sa propre liste, detecteur_lot3_suite/2.
 %
-%   C22 genitif_de_nom_d_action(N, X)           pour chaque atome relation(N, P, X) de Q_s avec P dans {de, of, 's} dont la tête N a un type (lemme) qui satisfait C* (CRITERE_CSTAR.md)
+%   C22 genitif_de_nom_d_action(N, X)           pour chaque atome relation(N, P, X) de Q_s avec P dans {de, du, des, d', of, 's} (L3-19, D6) dont la tête N a un type (lemme) qui satisfait C* (CRITERE_CSTAR.md)
 %   C23 suffisante_insatisfiable(X, Y)          un distincts(A, B) de tête (conjoint atteint par des et seulement) avec A et B dans la même classe de meme de tête (clôture), ou deux nombre de tête
 %                                               différents sur une classe ; {X, Y} = {A, B} dans l'ordre du libellé si les deux ont une position (SPEC_FUSION_M1.md § 3)
 %   L3-14 identite_hors_domaine(X, Y)           une paire commune (meme entre deux variables qui portent un type et aucun nom) hors du domaine D (PREUVE_VARIANTES_VIRGULE.md § 3)
@@ -1225,8 +1230,11 @@ l3_14_raisons(C, Rs) :- decision_variantes_virgule(C, _, _, Rs).
 genitif_de_nom_d_action(_N, L, F, Rs) :-
     atomes_de_la_formule(F, As),
     findall(genitif_de_nom_d_action(VN, VX),
-            ( member(relation(v(VN), P, v(VX)), As), memberchk(P, [de, of, '\'s']), tete_d_un_nom_d_action(L, As, VN) ), Rs0),
+            ( member(relation(v(VN), P, v(VX)), As), preposition_de_genitif(P), tete_d_un_nom_d_action(L, As, VN) ), Rs0),
     sort(Rs0, Rs).
+
+% la préposition d'un génitif (L3-19, D6) : « de », « of », « 's » et les formes contractées ou élidées « du », « des », « d' » (seule la forme de la préposition est élargie ; C* ne change pas)
+preposition_de_genitif(P) :- memberchk(P, [de, of, '\'s', du, des, 'd\'']).
 
 tete_d_un_nom_d_action(L, As, VN) :- member(type(v(VN), T), As), atom(T), cstar_tete(L, T), !.
 
@@ -1276,9 +1284,10 @@ sens_en_du_lemme(K, Ss) :-
     sort(Ss0, Ss).
 
 drapeaux_des_sens(Ss, C1b, C4ce) :-
-    (   member(S, Ss), wordnet:lexfile(S, Lf), memberchk(Lf, ['noun.act', 'noun.event', 'noun.process']) -> C1b = 1 ; C1b = 0 ),
-    (   member(S, Ss), wordnet:lexfile(S, Lf), memberchk(Lf, ['noun.act', 'noun.event', 'noun.process', 'noun.communication']),
-        ressources:morphosem(_, _, event, S, _) -> C4ce = 1 ; C4ce = 0 ).
+    % N1 (revue Opus, L3-19) : chaque if-then-else a ses propres variables (S1, Lf1 ; S2, Lf2) ; partagées, S restait lié au premier sens qui qualifie C1b et C4ce n'examinait que ce sens
+    (   member(S1, Ss), wordnet:lexfile(S1, Lf1), memberchk(Lf1, ['noun.act', 'noun.event', 'noun.process']) -> C1b = 1 ; C1b = 0 ),
+    (   member(S2, Ss), wordnet:lexfile(S2, Lf2), memberchk(Lf2, ['noun.act', 'noun.event', 'noun.process', 'noun.communication']),
+        ressources:morphosem(_, _, event, S2, _) -> C4ce = 1 ; C4ce = 0 ).
 
 % le gérondif nominalisé : « -ing » (plus de cinq lettres) dont le radical, avec « e », ou sans la consonne doublée, est un verbe de WordNet
 gerondif_en(L) :-

@@ -283,7 +283,9 @@ compiler_avec_voisins(N, L, C) :-
     % lot 3, suite (C22, C23, L3-14), APRÈS C20 et C21, de même : raisons genitif_de_nom_d_action, suffisante_insatisfiable, identite_hors_domaine, renforcement_non_inscrit ; ni Q_s ni Q_n ne changent
     fidelite:corriger_lot3_suite(Cs3, Cs4),
     % la fusion des appositions M1 (L3-11), EN DERNIER : identite_hors_domaine hors de D_M1 ; Q_s fusionnée (jamais Q_n) sur D_M1
-    fusion_apposition:corriger_appositions(Cs4, Cs),
+    fusion_apposition:corriger_appositions(Cs4, Cs5),
+    % C9 sur la forme quotient (SPEC_FUSION_M1.md v4.2, L3-20), APRÈS la fusion, dans les mêmes conditions : les notations à fusion seulement
+    fusion_apposition:corriger_divergence_apres_fusion(Cs5, Cs),
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 
@@ -623,7 +625,7 @@ aspects(N, L, Gs, Rs) :-
     findall(F-Ra, ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph0), R > 1, \+ definitions:lettres_doublees(Net),
                     analyse_corrigee(L, Net, Ph0, Ph), graphe(N, L, Net, Ph, Fs), graphe_requete(Fs, Ph, all, Cs, Ra0), Cs \== [],
                     et_ou_un(Cs, F), Ra = [aspect_non_lie_a_la_personne|Ra0] ), Ps),
-    pairs_keys_values(Ps, Gs0, Rss), renommer_aspects(Gs0, 1, Gs), append(Rss, Rs1),
+    pairs_keys_values(Ps, Gs0, Rss0), renommer_aspects(Gs0, 1, Gs), renommer_raisons_d_aspects(Rss0, 1, Rss), append(Rss, Rs1),
     % une partie de gabarit dont la lecture ne donne aucune condition (« ~ cold », un adjectif seul) n'est pas lue :
     % la requête n'en dit pas tout
     findall(aspect_non_lu(Net), ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph0), R > 1,
@@ -641,6 +643,15 @@ aspects(N, L, Gs, Rs) :-
     append([Rs1, Rs2, Rs3], Rs0), sort(Rs0, Rs).
 renommer_aspects([], _, []).
 renommer_aspects([G|Gs], I, [G1|Gs1]) :- prefixer(I, G, G1), I1 is I + 1, renommer_aspects(Gs, I1, Gs1).
+% L-16 (L3-21, point 3) : une raison d'un aspect nomme les variables de la requête de cet aspect ; la requête les renomme (prefixer/3, « a<I>_ »), la raison doit les renommer de même
+% (sinon elle cite e_1_6 là où Q_s porte a1_e_1_6 : 20 625 raisons non_lie, evenement_sans_participant, construction_negative). Les variables sont dans les termes v(X) (non_lie) ou, en nom nu, dans
+% evenement_sans_participant(V) et construction_negative(A) quand A est une variable de la requête de l'aspect (un identifiant d'assertion n_e_… n'en est pas une).
+renommer_raisons_d_aspects([], _, []).
+renommer_raisons_d_aspects([Ra|Ras], I, [Ra1|Ras1]) :- renommer_raisons_d_un_aspect(Ra, I, Ra1), I1 is I + 1, renommer_raisons_d_aspects(Ras, I1, Ras1).
+renommer_raisons_d_un_aspect(Ra, I, Ra1) :- maplist(raison_d_aspect(I), Ra, Ra1).
+raison_d_aspect(I, R0, R) :- R0 = evenement_sans_participant(V), atom(V), !, format(atom(V1), "a~w_~w", [I, V]), R = evenement_sans_participant(V1).
+raison_d_aspect(I, R0, R) :- R0 = construction_negative(A), atom(A), \+ sub_atom(A, 0, _, _, n_), !, format(atom(A1), "a~w_~w", [I, A]), R = construction_negative(A1).
+raison_d_aspect(I, R0, R) :- prefixer(I, R0, R).
 prefixer(I, v(X), v(Y)) :- !, format(atom(Y), "a~w_~w", [I, X]).
 prefixer(I, T, T1) :- compound(T), !, T =.. [F|As], maplist(prefixer(I), As, As1), T1 =.. [F|As1].
 prefixer(_, T, T).

@@ -39,6 +39,7 @@
 :- module(fusion_apposition, [ corriger_appositions/2,
                                paires_m1/2, echecs_d_m1/9, domaine_m1_sur/8, echecs_des_paires/6, decision_d_m1/8,
                                fusionner_paires/4, fusion_de_la_suffisante/4,
+                               corriger_divergence_apres_fusion/2, detecteurs_coherents/1, garde_k7/1, raisons_de_la_suite/1,
                                etre/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -227,8 +228,11 @@ dedoublonner(A, A).
 sans_doublon([], []).
 sans_doublon([A|As], [A|Bs]) :- exclude(==(A), As, As1), sans_doublon(As1, Bs).
 
-% fusionner_paires(+Compilation0, +Paires, -Compilation, -Notes) : la suffisante et la famille d'une compilation ; une fusion mal formée est une erreur levée
-fusionner_paires(compilation(N, L, T, requete(Id, F0), Ne, St, Rs, Fa0), Paires, compilation(N, L, T, requete(Id, F), Ne, St, Rs1, Fa), Notes) :-
+% fusionner_paires(+Compilation0, +Paires, -Compilation, -Notes) : la suffisante et la famille d'une compilation ; une fusion mal formée est une erreur levée.
+% K-7 (L3-19, D3) : aucune raison POSÉE PAR LA SUITE (raisons_de_la_suite/1 : C22, C23) ne cite une variable retirée par la fusion : une telle raison est lue avec le renommage de la fusion
+% (R devient G, la substitution simultanée des notes de la ligne) ; les raisons des lots précédents restent telles quelles (K-8 : elles se lisent par la note, test L-16). Le contrôle qui suit
+% lève une erreur si une raison de la suite cite encore une variable retirée (jamais un repli).
+fusionner_paires(compilation(N, L, T, requete(Id, F0), Ne, St, Rs0, Fa0), Paires, compilation(N, L, T, requete(Id, F), Ne, St, Rs1, Fa), Notes) :-
     fusion_de_la_suffisante(F0, Paires, F, Notes),
     requetes:bien_formee(requete(Id, F), Es),
     (   Es == [] -> true
@@ -237,23 +241,133 @@ fusionner_paires(compilation(N, L, T, requete(Id, F0), Ne, St, Rs, Fa0), Paires,
     (   Paires == [] -> Fa = Fa0
     ;   requetes_iconclass:famille(T, F, Fa)
     ),
-    append(Rs, Notes, Rs1).
+    maplist(raison_renommee(Notes), Rs0, Rs2), sans_doublon(Rs2, Rs3),
+    garde_k7_ligne(N-L, Notes, Rs3),
+    append(Rs3, Notes, Rs1).
+
+% raisons_de_la_suite(-Formes) : les raisons que la suite du lot 3 pose sur des variables (C22, C23)
+raisons_de_la_suite([genitif_de_nom_d_action(_, _), suffisante_insatisfiable(_, _)]).
+
+raison_renommee(Notes, R0, R) :-
+    (   raisons_de_la_suite(Fs), member(F, Fs), subsumes_term(F, R0)
+    ->  R0 =.. [Fo|Args], foldl(renommer_note, Notes, Args, Args1), R =.. [Fo|Args1]
+    ;   R = R0
+    ).
+renommer_note(apposition_fusionnee(G, R, _), Args0, Args) :- maplist(nom_renomme(R, G), Args0, Args).
+nom_renomme(R, G, A0, A) :- ( A0 == R -> A = G ; A = A0 ).
+
+garde_k7_ligne(Cle, Notes, Rs) :-
+    (   member(apposition_fusionnee(_, R, _), Notes), member(Ra, Rs), raisons_de_la_suite(Fs), member(F, Fs), subsumes_term(F, Ra), Ra =.. [_|Args], memberchk(R, Args)
+    ->  throw(error(k7_raison_sur_variable_retiree(Cle, Ra, R), context(fusion_apposition:garde_k7/1, 'une raison de la suite cite une variable retirée par la fusion')))
+    ;   true
+    ).
+
+% garde_k7(+Compilations) : K-7 (SPEC_FUSION_M1.md § 2.4, L3-19 D3). La justesse des lignes qui portent apposition_fusionnee(_, _, _) repose sur H-L_M1, mesurée à part (F-35) : tant que de telles
+% lignes existent, aucune famille ne peut être déclarée justifiée (codage:familles_justifiees/1, la levée de F-13) sans stratifier ces lignes ou indexer leur famille par la note. L'état est refusé
+% par une erreur, jamais accepté en silence ; et une raison de la suite ne cite aucune variable retirée.
+garde_k7(Cs) :-
+    must_be(list, Cs),
+    (   current_predicate(codage:familles_justifiees/1), codage:familles_justifiees(Fs), Fs \== [],
+        member(compilation(N, L, _, _, _, _, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs)
+    ->  throw(error(k7_levee_de_f13_sans_obligation(N-L, Fs), context(fusion_apposition:garde_k7/1, 'des familles sont déclarées justifiées alors que des lignes fusionnées existent (K-7) : stratifier ces lignes ou indexer leur famille par la note')))
+    ;   true
+    ),
+    forall(( member(compilation(N, L, _, _, _, _, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs) ),
+           ( findall(apposition_fusionnee(G, R, Ds), member(apposition_fusionnee(G, R, Ds), Rs), Notes), garde_k7_ligne(N-L, Notes, Rs) )).
+
+% detecteurs_coherents(+Compilations) : l'invariant K-10 (L3-21) : aucune ligne compilee ne porte detecteur_en_erreur(_, _) ni detecteur_en_echec(_) ; échoue sinon (la liste des lignes fautives par detecteurs_incoherents/2)
+detecteurs_coherents(Cs) :- detecteurs_incoherents(Cs, []).
+detecteurs_incoherents(Cs, Ls) :-
+    findall(N-L, ( member(compilation(N, L, _, _, _, compilee, Rs, _), Cs), member(R, Rs), erreur_de_detecteur(R) ), Ls0), sort(Ls0, Ls).
+erreur_de_detecteur(R) :- nonvar(R), ( R = detecteur_en_erreur(_, _) ; R = detecteur_en_echec(_) ).
+erreur_de_detecteur_d_m1(R) :- nonvar(R), ( R = detecteur_en_erreur(d_m1, _) ; R = detecteur_en_echec(d_m1) ).
+
+% --- C9 après la fusion, sur la forme quotient (SPEC_FUSION_M1.md v4.2, § 2.10 ; décision L3-20) ----------------------------------------------------------------------------
+
+% qsignature_requete(+F, -sig(Genre, NClasses, Rel)) : la signature de la forme quotient d'une suffisante : le genre (ou, et, atome), le NOMBRE DE CLASSES du graphe des meme sur les variables de F
+% (une apposition fusionnée et sa jumelle non fusionnée à meme comptent un référent), la présence d'un relation ou d'un role (le meme n'est plus compté comme une relation)
+qsignature_requete(F, sig(Genre, NC, Rel)) :-
+    (   F = ou(_) -> Genre = ou ; F = et(_) -> Genre = et ; Genre = atome ),
+    findall(V, sub_term(v(V), F), Vs0), sort(Vs0, Vs),
+    findall(A-B, ( sub_term(meme(v(A), v(B)), F) ), Es0), sort(Es0, Es),
+    classes_de_meme(Vs, Es, NC),
+    (   sub_term(T, F), compound(T), functor(T, P, _), memberchk(P, [relation, role]) -> Rel = oui ; Rel = non ).
+
+% le nombre de composantes connexes du graphe non orienté (Vs, Es)
+classes_de_meme(Vs, Es, NC) :-
+    maplist(classe_seule, Vs, C0), foldl(fusionner_classes, Es, C0, C), length(C, NC).
+classe_seule(V, [V]).
+fusionner_classes(A-B, C0, C) :-
+    classe_de_var(A, C0, CA), classe_de_var(B, C0, CB),
+    (   CA == CB -> C = C0
+    ;   exclude(==(CA), C0, C1), exclude(==(CB), C1, C2), append(CA, CB, CN), C = [CN|C2]
+    ).
+classe_de_var(V, Cs, C) :- ( member(C0, Cs), memberchk(V, C0) -> C = C0 ; C = [V] ).
+
+% divergent(+Sig1, +Sig2) : le critère de fidelite:divergence/2 (genres ou/et opposés, présence d'un relation|role différente, nombre différent), sur des signatures de la forme quotient
+divergent(sig(G1, V1, R1), sig(G2, V2, R2)) :- ( memberchk(G1-G2, [ou-et, et-ou]) ; R1 \== R2 ; V1 =\= V2 ), !.
+
+% corriger_divergence_apres_fusion(+Compilations0, -Compilations) : la règle divergence_des_langues_apres_fusion, une raison bloquante qui n'est pas une note. Elle s'applique APRÈS
+% corriger_appositions/2, dans les deux chaînes, aux seules notations N qui ont une suffisante dans les deux langues (compilee ou partielle) et dont une ligne porte apposition_fusionnee(_, _, _) :
+% si les deux signatures quotient diffèrent, les deux lignes reçoivent la raison ; une compilee devient partielle (P-7, la note recuperee(_) est retirée), une partielle ou une non_prise_en_charge
+% la reçoit sans changer de statut ; une raison déjà présente n'est pas ajoutée (idempotence). C9 garde sa décision d'avant la fusion ; C8 ne se rejoue pas ; hors de ces notations, rien ne change.
+% Comme C9 (fidelite:c8_c9/2), la suffisante d'une clé (N, L) est celle de la première ligne de cette clé (l'index a quatre clés en double).
+corriger_divergence_apres_fusion(Cs0, Cs) :-
+    must_be(list, Cs0),
+    findall(N, ( member(compilation(N, _, _, _, _, St, Rs, _), Cs0), memberchk(St, [compilee, partielle]), memberchk(apposition_fusionnee(_, _, _), Rs) ), Ns0),
+    sort(Ns0, Ns),
+    findall(N-L, ( member(N, Ns), member(L, [en, fr]) ), Ks),
+    findall((N-L)-F, ( member(N-L, Ks), premiere_suffisante(Cs0, N, L, F) ), Fs),
+    findall(N, ( member(N, Ns), memberchk((N-en)-Fen, Fs), memberchk((N-fr)-Ffr, Fs),
+                 qsignature_requete(Fen, S1), qsignature_requete(Ffr, S2), divergent(S1, S2) ), Ds0),
+    sort(Ds0, Ds),
+    (   Ds == [] -> Cs = Cs0
+    ;   maplist(raison_apres_fusion(Ds), Cs0, Cs)
+    ).
+
+est_une_note(R) :- nonvar(R), R = apposition_fusionnee(_, _, _).
+
+premiere_suffisante(Cs, N, L, F) :-
+    member(compilation(N, L, _, requete(_, F), _, St, _, _), Cs), memberchk(St, [compilee, partielle]), !.
+
+raison_apres_fusion(Ds, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
+    memberchk(St, [compilee, partielle]), memberchk(N, Ds), memberchk(L, [en, fr]), !,
+    (   memberchk(divergence_des_langues_apres_fusion, Rs) -> C = compilation(N, L, T, S, Ne, St, Rs, Fa)
+    ;   % la raison se place AVANT les notes apposition_fusionnee : les notes restent les dernières raisons (SPEC_FUSION_M1.md § 2.1, étape 4 ; la raison n'est pas une note)
+        exclude(est_une_note, Rs, Autres), include(est_une_note, Rs, Notes),
+        append([Autres, [divergence_des_langues_apres_fusion], Notes], Rs0), fidelite:sans_recuperation(Rs0, Rs1),
+        C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa)
+    ).
+raison_apres_fusion(_, C, C).
 
 % --- la ligne et la liste -------------------------------------------------------------------------------------------------------------------------------------
 
 corriger_appositions(Cs0, Cs) :-
     must_be(list, Cs0),
-    maplist(ligne_d_apposition, Cs0, Cs).
+    maplist(ligne_d_apposition, Cs0, Cs),
+    garde_k7(Cs),
+    (   detecteurs_incoherents(Cs, []) -> true
+    ;   detecteurs_incoherents(Cs, [Cle|_]),
+        throw(error(detecteur_en_erreur_sur_une_compilee(Cle), context(fusion_apposition:corriger_appositions/2, 'une ligne compilee porte une erreur de détecteur (K-10) : état incohérent refusé')))
+    ).
 
 ligne_d_apposition(C0, C) :-
-    C0 = compilation(N, L, T, requete(Id, F), Ne, St, Rs, Fa),
-    memberchk(St, [compilee, partielle, non_prise_en_charge]), !,
+    C0 = compilation(N, L, T, requete(Id, F), Ne, St0, Rs00, Fa),
+    memberchk(St0, [compilee, partielle, non_prise_en_charge]), !,
+    % K-10 (L3-21) : une compilee qui porte une erreur de détecteur est un état incohérent : elle devient partielle, jamais fusionnée ; une ligne qui porte déjà detecteur_en_*(d_m1)
+    % n'est pas fusionnée, quel que soit son statut
+    (   St0 == compilee, member(R0, Rs00), erreur_de_detecteur(R0)
+    ->  St = partielle, fidelite:sans_recuperation(Rs00, Rs)
+    ;   St = St0, Rs = Rs00
+    ),
     fidelite:atomes_de_la_formule(F, As),
     % 1. C23
     (   catch(fidelite:suffisante_insatisfiable(N, L, F, R23), E23, R23 = [detecteur_en_erreur(c23, E23)]) -> true ; R23 = [detecteur_en_echec(c23)] ),
     % 2. D_M1 : les paires M1 dans et hors du domaine
     paires_m1(As, Ps0),
-    decision_d_m1(N, L, Rs, F, Ps0, Dans, Hors, Rd),
+    (   member(Rk, Rs), erreur_de_detecteur_d_m1(Rk) -> Dans = [], Hors = [], Rd = []
+    ;   decision_d_m1(N, L, Rs, F, Ps0, Dans, Hors, Rd)
+    ),
     findall(identite_hors_domaine(X, Y), member(X-Y, Hors), Ri0), sort(Ri0, Ri),
     % 3. le statut
     append([R23, Ri, Rd], Rn),
@@ -288,4 +402,8 @@ decider_d_m1(N, L, Rs, F, Ps0, Dans, Hors) :-
 % echecs_des_paires(+N, +L, +Rs, +F, +Paires, -Decisions) : Decisions = [d(X, Y, Echecs), ...], une par paire M1 ([] : dans D_M1) ; la lecture est la lecture corrigée de la ligne
 echecs_des_paires(N, L, Rs, F, Ps0, Ds) :-
     (   catch(requetes_iconclass:lecture_corrigee(N, L, Ph0), error(existence_error(_, _), _), fail) -> Ph = Ph0 ; Ph = [] ),
-    findall(d(X, Y, Es), ( member(A-B, Ps0), echecs_d_m1(F, Rs, L, Ph, A, B, X, Y, Es) ), Ds).
+    % N2 (revue Opus, L3-19) : UNE décision par paire ou l'échec de tout le prédicat (decision_d_m1/8 le dit : detecteur_en_echec(d_m1)) ; un findall effacerait en silence une paire
+    % dont echecs_d_m1/9 échoue, et laisserait un meme sur une ligne compilee sans aucune raison (règle R5 : aucun repli silencieux)
+    maplist(decision_de_la_paire(F, Rs, L, Ph), Ps0, Ds).
+
+decision_de_la_paire(F, Rs, L, Ph, A-B, d(X, Y, Es)) :- echecs_d_m1(F, Rs, L, Ph, A, B, X, Y, Es).

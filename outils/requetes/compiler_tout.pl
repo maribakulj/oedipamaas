@@ -34,7 +34,7 @@
 
     Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; § 11 du même document) : fidelite:corriger_lot3/2, après le lot 2, même règle.
     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
-    langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).  */
+    langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (raison preposition_introuvable(Role), L3-19 D5 ; fidelite:atomes_sans_preposition/2).  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
@@ -75,7 +75,9 @@ main :-
     fidelite:c22_ressources_accessibles,
     fidelite:corriger_lot3_suite(Cs3, Cs4),
     % la fusion des appositions M1 (L3-11), EN DERNIER : identite_hors_domaine hors de D_M1, Q_s fusionnée sur D_M1
-    fusion_apposition:corriger_appositions(Cs4, Cs),
+    fusion_apposition:corriger_appositions(Cs4, Cs5),
+    % C9 sur la forme quotient (SPEC_FUSION_M1.md v4.2, L3-20), APRÈS la fusion : les notations qui ont une fusion seulement, la raison divergence_des_langues_apres_fusion
+    fusion_apposition:corriger_divergence_apres_fusion(Cs5, Cs),
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
@@ -102,11 +104,11 @@ main :-
     fidelite:atomes_sans_position(Cs, SansPosition),
     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
     comptes_du_lot3(Cs2, Cs3),
-    comptes_du_lot3_suite(Cs2, Cs3, Cs4, Cs),
+    comptes_du_lot3_suite(Cs2, Cs3, Cs4, Cs5, Cs),
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
 
 % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
-% (notation, langue) qui passent de compilee à partielle par rôles réduits et par langue, et les atomes dont la préposition source est introuvable (aucune raison :
+% (notation, langue) qui passent de compilee à partielle par rôles réduits et par langue, et les atomes dont la préposition source est introuvable (raison preposition_introuvable(Role), L3-19 D5 :
 % fidelite:atomes_sans_preposition/2), jamais en silence.
 comptes_du_lot3(Cs2, Cs) :-
     fidelite:detecteurs_lot3(Etats),
@@ -121,36 +123,43 @@ comptes_du_lot3(Cs2, Cs) :-
     length(Perdues, NP), msort(Perdues, Ks), clumped(Ks, ParLangue),
     format(user_error, "lot 3 : ~d lignes compilee passent a partielle (roles-langue : nombre) : ~q~n", [NP, ParLangue]),
     fidelite:atomes_sans_preposition(Cs, SansPrep),
-    format(user_error, "lot 3 : atomes sans preposition source, sans raison (statut-role-cause-nombre) : ~q~n", [SansPrep]).
+    format(user_error, "lot 3 : atomes sans preposition source, raison preposition_introuvable (statut-role-cause-nombre) : ~q~n", [SansPrep]).
 
 % comptes_du_lot3_suite(+ApresLot2, +ApresC20C21, +ApresC22C23L314, +Final) : sur la sortie d'erreur, par statut et par langue, les lignes compilee avant et après chaque étape (C22, C23, L3-14, fusion),
 % les lignes qui portent chaque raison (tous statuts), les lignes compilee d'avant qui la reçoivent (par langue), et les erreurs ou échecs des détecteurs nouveaux. Les comptes de la fusion : lignes
 % fusionnées par statut, paires M1 hors de D_M1.
-comptes_du_lot3_suite(Cs2, Cs3, Cs4, Cs) :-
-    forall(member(Nom-Liste, [apres_lot2-Cs2, apres_c20_c21-Cs3, apres_c22_c23_l3_14-Cs4, final-Cs]),
+comptes_du_lot3_suite(Cs2, Cs3, Cs4, Cs5, Cs) :-
+    forall(member(Nom-Liste, [apres_lot2-Cs2, apres_c20_c21-Cs3, apres_c22_c23_l3_14-Cs4, apres_fusion-Cs5, final-Cs]),
            (   findall(St-L, member(compilation(_, L, _, _, _, St, _, _), Liste), Ks0), msort(Ks0, Ks), clumped(Ks, Cl),
                format(user_error, "lot 3 suite : statuts (statut-langue : nombre) ~w : ~q~n", [Nom, Cl]) )),
     forall(member(Motif-Etiquette, [ genitif_de_nom_d_action(_, _)-c22, suffisante_insatisfiable(_, _)-c23, identite_hors_domaine(_, _)-identite_hors_domaine,
-                                     renforcement_non_inscrit(_)-renforcement_non_inscrit, apposition_fusionnee(_, _, _)-apposition_fusionnee ]),
+                                     renforcement_non_inscrit(_)-renforcement_non_inscrit, apposition_fusionnee(_, _, _)-apposition_fusionnee,
+                                     divergence_des_langues_apres_fusion-divergence_des_langues_apres_fusion,
+                                     preposition_introuvable(_)-preposition_introuvable ]),
            (   findall(St-L, ( member(compilation(_, L, _, _, _, St, Rs, _), Cs), memberchk(Motif, Rs) ), Ps0), msort(Ps0, Ps), clumped(Ps, ClP),
                format(user_error, "lot 3 suite : lignes qui portent ~w (statut-langue : nombre) : ~q~n", [Etiquette, ClP]) )),
     % les listes sont alignées (chaque étape rend les lignes dans le même ordre) : un élément z(Apres lot 2, Apres C20 et C21, Apres C22 C23 L3-14, Final) par ligne
     z4(Cs2, Cs3, Cs4, Cs, Z),
     forall(member(Motif-Etiquette, [ genitif_de_nom_d_action(_, _)-c22, suffisante_insatisfiable(_, _)-c23, identite_hors_domaine(_, _)-identite_hors_domaine,
-                                     renforcement_non_inscrit(_)-renforcement_non_inscrit ]),
+                                     renforcement_non_inscrit(_)-renforcement_non_inscrit, divergence_des_langues_apres_fusion-divergence_des_langues_apres_fusion,
+                                     preposition_introuvable(_)-preposition_introuvable ]),
            (   findall(L, ( member(z(compilation(_, L, _, _, _, compilee, _, _), _, _, compilation(_, _, _, _, _, _, Rs, _)), Z), memberchk(Motif, Rs) ), Ls0), msort(Ls0, Ls), clumped(Ls, ClL),
                findall(L, ( member(z(_, compilation(_, L, _, _, _, compilee, _, _), _, compilation(_, _, _, _, _, _, Rs, _)), Z), memberchk(Motif, Rs) ), Ls1), msort(Ls1, Ls2), clumped(Ls2, ClL1),
                format(user_error, "lot 3 suite : lignes compilee apres lot 2 qui recoivent ~w (langue : nombre) : ~q ; apres C20 et C21 : ~q~n", [Etiquette, ClL, ClL1]) )),
     % les transitions compilee -> partielle de l'étape (après C20 et C21 -> final), par ensemble de raisons nouvelles et par langue
     findall(Ds-L, ( member(z(_, compilation(_, L, _, _, _, compilee, _, _), _, compilation(_, _, _, _, _, partielle, Rs, _)), Z),
                     findall(D, ( member(D-Motif, [c22-genitif_de_nom_d_action(_, _), c23-suffisante_insatisfiable(_, _), identite_hors_domaine-identite_hors_domaine(_, _),
-                                                  renforcement_non_inscrit-renforcement_non_inscrit(_)]), memberchk(Motif, Rs) ), Ds) ), Tr0),
+                                                  renforcement_non_inscrit-renforcement_non_inscrit(_),
+                                                  divergence_apres_fusion-divergence_des_langues_apres_fusion, preposition_introuvable-preposition_introuvable(_)]), memberchk(Motif, Rs) ), Ds) ), Tr0),
     msort(Tr0, Tr1), clumped(Tr1, Tr),
     length(Tr0, NTr), format(user_error, "lot 3 suite : ~d lignes compilee (apres C20 et C21) passent a partielle (raisons nouvelles-langue : nombre) : ~q~n", [NTr, Tr]),
     aggregate_all(count, member(z(_, compilation(_, _, _, _, _, partielle, _, _), _, compilation(_, _, _, _, _, compilee, _, _)), Z), PC),
     format(user_error, "lot 3 suite : INVARIANT lignes partielle -> compilee : ~d~n", [PC]),
     aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), member(R, Rs), ( R = detecteur_en_erreur(Nm, _) ; R = detecteur_en_echec(Nm) ), memberchk(Nm, [c22, c23, l3_14, d_m1]) ), NE),
     format(user_error, "lot 3 suite : detecteur_en_erreur ou detecteur_en_echec (c22, c23, l3_14, d_m1) : ~d~n", [NE]),
+    (   fusion_apposition:detecteurs_coherents(Cs) -> format(user_error, "lot 3 suite : INVARIANT K-10 (aucune compilee ne porte d'erreur de detecteur) : 0 ligne fautive~n", [])
+    ;   throw(error(detecteur_en_erreur_sur_une_compilee, context(compiler_tout:comptes_du_lot3_suite/5, 'K-10 : une ligne compilee porte une erreur de detecteur')))
+    ),
     findall(St-L, ( member(compilation(_, L, _, _, _, St, Rs, _), Cs), memberchk(apposition_fusionnee(_, _, _), Rs) ), Fu0), msort(Fu0, Fu1), clumped(Fu1, Fu),
     format(user_error, "lot 3 suite : lignes fusionnees (statut final-langue : nombre) : ~q~n", [Fu]),
     aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), member(apposition_fusionnee(_, _, _), Rs) ), NNotes),

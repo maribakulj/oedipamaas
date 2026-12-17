@@ -18,7 +18,11 @@
       reel            (OEDIPAMAAS_BASE, un index produit avec la suite) les lignes citées par les spécifications.
       index_suite     OEDIPAMAAS_INDEX_AVANT_SUITE = un requetes_index.pl produit AVANT la suite (index du lot 3) : contre l'index de OEDIPAMAAS_BASE (« après »), les invariants, les
                       comptes, la fusion de référence, fusion_declaree (v1 § 2.5 (iii) et (iv)) et, si les chemins sont donnés, les oracles (OEDIPAMAAS_C23_TSV,
-                      OEDIPAMAAS_PAIRES_M1_TSV, OEDIPAMAAS_LIGNES_M1_TSV, OEDIPAMAAS_CSTAR_MARQUES + OEDIPAMAAS_INDEX_LOT2).  */
+                      OEDIPAMAAS_PAIRES_M1_TSV, OEDIPAMAAS_LIGNES_M1_TSV, OEDIPAMAAS_CSTAR_MARQUES + OEDIPAMAAS_INDEX_LOT2).
+      reprise_l3_19   D5 (preposition_introuvable), D6 (du, des, d'), D3 (garde K-7), N2 (une décision par paire), K-10 (aucune fusion sur une erreur de D_M1 ; une compilee ne porte aucune erreur de
+                      détecteur), C9 sur la forme quotient (C9F-1 à C9F-7, SPEC_FUSION_M1.md v4.2 § 2.10), L-16 (les raisons d'un aspect nomment des variables de Q_s).
+      reprise_base    (avec la base) N1 : les drapeaux de cstar_drapeaux/5 contre cstar_base.pl, drapeau par drapeau (OEDIPAMAAS_CSTAR_BASE) ; C22 sur du, des, d' avec C* inchangé.
+      reprise_index   (avec l'index d'après et celui d'avant) C9F-1 à C9F-6 sur les lignes réelles, les comptes, K-10, L-16 sur toutes les lignes.  */
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module('../../oedipamaas/socle/fidelite', []).
 :- use_module('../../oedipamaas/socle/requetes', []).
@@ -443,12 +447,12 @@ test(p7_une_ligne_partielle_recoit_la_raison_sans_changer_de_statut_et_une_non_p
     assertion(St2 == non_prise_en_charge), assertion(Rs2 == [construction_negative(x), identite_hors_domaine(e_1_2, e_1_3)]).
 
 test(une_partielle_dans_d_m1_est_fusionnee_et_reste_partielle) :-       % P5 : fusionnée et partielle ; les raisons d'avant sont inchangées
-    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, partielle, [genitif_de_nom_d_action(e_1_2, e_1_3)], C0),
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, partielle, [genitif_de_nom_d_action(e_1_2, e_1_4)], C0),
     fusion_apposition:corriger_appositions([C0], [C]),
     C = compilation(_, _, _, requete(_, F), _, St, Rs, _),
     assertion(F == et([type(v(e_1_2),roi), nom(v(e_1_2),['SALMANASAR'])])),
     assertion(St == partielle),
-    assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_3), apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3),['SALMANASAR'])])]).
+    assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_4), apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3),['SALMANASAR'])])]).
 
 test(les_lignes_sans_suffisante_ou_invalides_sont_rendues_telles_quelles) :-
     C1 = compilation('LS1', fr, rubrique, aucune, aucune, non_prise_en_charge, [type(rubrique)], rubrique-aucune),
@@ -822,9 +826,10 @@ test(fusion_n6_73f223352_fr) :-
 test(fusion_p1_71k421_fr_q_s_note_nec_famille_exactes) :-
     ligne_reelle('71K421', fr, compilation(_, _, T, requete(_, F), Ne, St, Rs, Fa)),
     q_71k421_apres(Att), assertion(F == Att),
-    assertion(Rs == [apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3),['SALMANASAR']), distincts(v(e_1_3),v(e_1_5))])]),
+    % v4.2 (C9F-1, L3-20) : 71K421 fr est partielle par C9 sur la forme quotient (sa jumelle en a un référent de plus) ; sa Q_s, sa note, sa Nec et sa famille sont celles du § 2.3
+    assertion(Rs == [divergence_des_langues_apres_fusion, apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3),['SALMANASAR']), distincts(v(e_1_3),v(e_1_5))])]),
     assertion(Ne == requete('71K421', et([type(v(e_1_2),roi), nom(v(e_1_3),['SALMANASAR']), nom(v(e_1_5),['SAMARIE'])]))),
-    assertion(Fa == scene/1/[[distincts,evenement,nom,role,type]]), assertion(T == scene), assertion(St == compilee).
+    assertion(Fa == scene/1/[[distincts,evenement,nom,role,type]]), assertion(T == scene), assertion(St == partielle).
 test(fusion_p2_73f21461_en) :-
     ligne_reelle('73F21461', en, compilation(_, _, _, requete(_, F), _, St, Rs, _)),
     q_73f21461_apres(Att), assertion(F == Att), assertion(St == compilee),
@@ -879,7 +884,8 @@ pairs_alignes([], [], []).
 pairs_alignes([A|As], [B|Bs], [A-B|Ps]) :- A = lig(N, L, _, _, _, _, _, _), B = lig(N, L, _, _, _, _, _, _), pairs_alignes(As, Bs, Ps).
 paire(A, B) :- les_paires(Ps), member(A-B, Ps).
 
-nouvelle(R) :- memberchk(R, [genitif_de_nom_d_action(_, _), suffisante_insatisfiable(_, _), identite_hors_domaine(_, _), renforcement_non_inscrit(_), apposition_fusionnee(_, _, _)]), !.
+nouvelle(R) :- memberchk(R, [genitif_de_nom_d_action(_, _), suffisante_insatisfiable(_, _), identite_hors_domaine(_, _), renforcement_non_inscrit(_), apposition_fusionnee(_, _, _),
+                               divergence_des_langues_apres_fusion, preposition_introuvable(_)]), !.
 nouvelle(detecteur_en_erreur(N, _)) :- memberchk(N, [c22, c23, l3_14, d_m1]).
 nouvelle(detecteur_en_echec(N)) :- memberchk(N, [c22, c23, l3_14, d_m1]).
 sans_note_recuperee(Rs0, Rs) :- exclude(est_recuperee, Rs0, Rs).
@@ -902,10 +908,25 @@ test(q_s_ne_change_que_sur_les_lignes_a_note_et_les_notes_sont_suivies_d_un_chan
 test(aucune_partielle_ne_devient_compilee_et_les_seules_transitions_sont_compilee_vers_partielle) :-
     findall(S0-S1, ( paire(lig(_, _, _, _, _, S0, _, _), lig(_, _, _, _, _, S1, _, _)), S0 \== S1, \+ ( S0 == compilee, S1 == partielle ) ), Ts), assertion(Ts == []).
 
+% Les raisons d'avant (l'index du lot 3) sont intactes et en tête ; les ajoutées sont de la suite. Une seule exception, déclarée : le renommage L-16 (L3-21, point 3), qui donne aux raisons des aspects les
+% variables préfixées de leur requête (a<I>_) : sur ces lignes les raisons d'avant se lisent modulo le préfixe d'aspect, comme un ensemble (le tri des raisons change avec les noms).
 test(les_raisons_d_avant_sont_intactes_et_en_tete_les_ajoutees_sont_de_la_suite) :-
-    findall(N-L, ( paire(lig(N, L, _, _, _, _, R0, _), lig(_, _, _, _, _, _, R1, _)), sans_note_recuperee(R0, R0b), sans_note_recuperee(R1, R1b), \+ append(R0b, _, R1b) ), Casses),
+    findall(N-L, ( paire(lig(N, L, _, _, _, _, R0, _), lig(_, _, _, _, _, _, R1, _)), sans_note_recuperee(R0, R0b), sans_note_recuperee(R1, R1b),
+                   \+ append(R0b, _, R1b), \+ intactes_modulo_aspects(R0b, R1b) ), Casses),
     assertion(Casses == []),
-    findall(R, ( paire(lig(_, _, _, _, _, _, R0, _), lig(_, _, _, _, _, _, R1, _)), member(R, R1), \+ memberchk(R, R0), \+ nouvelle(R) ), Etr), assertion(Etr == []).
+    findall(R, ( paire(lig(_, _, _, _, _, _, R0, _), lig(_, _, _, _, _, _, R1, _)), member(R, R1), \+ memberchk(R, R0), \+ nouvelle(R), \+ nom_d_aspect_renomme(R0, R) ), Etr), assertion(Etr == []).
+
+% R1 contient toutes les raisons de R0 à un préfixe d'aspect près, et ses autres raisons sont de la suite
+intactes_modulo_aspects(R0, R1) :-
+    maplist(sans_prefixe_d_aspect, R0, N0), maplist(sans_prefixe_d_aspect, R1, N1),
+    forall(member(R, N0), memberchk(R, N1)),
+    forall(( member(R, R1), \+ nouvelle(R) ), ( sans_prefixe_d_aspect(R, Rn), memberchk(Rn, N0) )).
+nom_d_aspect_renomme(R0, R) :- sans_prefixe_d_aspect(R, Rn), maplist(sans_prefixe_d_aspect, R0, N0), memberchk(Rn, N0).
+sans_prefixe_d_aspect(T, T1) :-
+    (   atom(T), sub_atom(T, 0, 1, _, a), sub_atom(T, 1, _, 0, Rest), atomic_list_concat(Parts, '_', Rest), Parts = [I, E|Suite], atom_number(I, _), memberchk(E, [e, v])
+    ->  atomic_list_concat([E|Suite], '_', T1)
+    ;   compound(T) -> T =.. [F|As], maplist(sans_prefixe_d_aspect, As, Bs), T1 =.. [F|Bs]
+    ;   T1 = T ).
 
 test(aucune_erreur_ni_echec_de_detecteur_dans_l_index_apres) :-
     findall(N-L-R, ( requetes_index:requete_compilee(N, L, _, _, _, _, Rs, _), member(R, Rs), ( R = detecteur_en_erreur(_, _) ; R = detecteur_en_echec(_) ) ), Es), assertion(Es == []).
@@ -917,12 +938,12 @@ test(l12_la_famille_est_celle_de_la_suffisante_finale_sur_les_lignes_fusionnees)
     findall(N-L, ( requetes_index:requete_compilee(N, L, T, requete(_, F), _, _, Rs, Fa), memberchk(apposition_fusionnee(_, _, _), Rs), requetes_iconclass:famille(T, F, Fa1), Fa1 \== Fa ), Ls),
     assertion(Ls == []).
 
-test(les_comptes_de_la_fusion_1024_lignes_37_compilee_fr_27_en_10) :-
+test(les_comptes_de_la_fusion_1024_lignes_dont_25_compilee_fr_16_en_9) :-       % v4.2 § 2.10 : 37 (fr 27, en 10) avant C9 sur la forme quotient, 25 (fr 16, en 9) après
     aggregate_all(count, ( requetes_index:requete_compilee(_, _, _, _, _, _, Rs, _), memberchk(apposition_fusionnee(_, _, _), Rs) ), N1),
     assertion(N1 == 1024),
     findall(L, ( requetes_index:requete_compilee(_, L, _, _, _, compilee, Rs, _), memberchk(apposition_fusionnee(_, _, _), Rs) ), Ls),
     msort(Ls, Ss), aggregate_all(count, member(fr, Ss), Fr), aggregate_all(count, member(en, Ss), En), length(Ls, Tot),
-    assertion(Tot == 37), assertion(Fr == 27), assertion(En == 10).
+    assertion(Tot == 25), assertion(Fr == 16), assertion(En == 9).
 
 test(les_comptes_de_l3_14_116_renforcees_et_75_hors_d_parmi_les_compilee_d_avant) :-
     findall(L, ( paire(lig(N, L, _, _, _, compilee, _, _), lig(N, L, _, _, _, _, Rs, _)), memberchk(renforcement_non_inscrit(_), Rs) ), Ls),
@@ -956,7 +977,7 @@ est_note(apposition_fusionnee(_, _, _)).
 % (iii) : G et R ont une position e_P_I dans la même phrase ; R ne figure plus dans Q_s, ni G dans un atome de Ds ; chaque atome de Ds, R renommé en G, est un conjoint de Q_s ;
 % Ds contient un nom(v(R), _) ; le mot de rang max a pour tête le mot de rang min, relation appos. Version 4.1 (§ 2.9 (a)) : « chaque atome de Ds, R renommé en G » se lit sous la substitution
 % SIMULTANÉE de toutes les notes de la ligne (Deplaces est calculée sur la Q_s d'origine).
-probleme_de_fusion(N, L, F, Notes, K, G, R, Ds, Pb) :-
+probleme_de_fusion(N, L, F, Notes, _, G, R, Ds, Pb) :-
     fidelite:atomes_de_la_formule(F, As),
     (   \+ ( fidelite:position_de_variable(G, P, I), fidelite:position_de_variable(R, P, J), I \== J ) -> Pb = positions
     ;   fidelite:position_de_variable(G, P, I), fidelite:position_de_variable(R, P, J),
@@ -991,7 +1012,7 @@ probleme_v4_1(F0, F, Notes, Pb) :-
     ).
 
 test(fusion_declaree_iv_71k421_fr_g_roi_r_salmanasar) :-
-    ligne_reelle('71K421', fr, compilation(_, _, _, _, _, _, [apposition_fusionnee(G, R, _)], _)),
+    ligne_reelle('71K421', fr, compilation(_, _, _, _, _, _, Rs71, _)), memberchk(apposition_fusionnee(G, R, _), Rs71),
     assertion(G == e_1_2), assertion(R == e_1_3),
     requetes_iconclass:lecture_corrigee('71K421', fr, Ph), fidelite:jetons_de_la_lecture(Ph, Ts),
     assertion(memberchk(t(1, 2, 'roi', _, _, _, _), Ts)), assertion(memberchk(t(1, 3, 'Salmanasar', _, _, _, _), Ts)).
@@ -1042,7 +1063,9 @@ ligne_m1_ecart(N, L, Dom, C2021, C22, C23, SF, Pb) :-
     mots_de(SF, W0), ( C2021 == '' -> W1 = [] ; downcase_atom(C2021, W1a), W1 = [W1a] ),
     ( C22 == oui -> W2 = [c22] ; W2 = [] ), ( C23 == oui -> W3 = [c23] ; W3 = [] ),
     append([W0, W1, W2, W3], Wo00), sort(Wo00, Wo0),
-    ( Dom == mixte -> subtract(Wo0, [en, partie], Wo) ; Wo = Wo0 ),       % v4.1 : l'étiquette « mixte » dit « fusionnee en partie »
+    ( Dom == mixte -> subtract(Wo0, [en, partie], Wo1) ; Wo1 = Wo0 ),       % v4.1 : l'étiquette « mixte » dit « fusionnee en partie »
+    % v4.2 : lignes_m1_statut.tsv (v4.1) précède C9 sur la forme quotient : une ligne qui porte divergence_des_langues_apres_fusion est partielle, là où l'oracle v4.1 la dit compilee
+    ( memberchk(divergence_des_langues_apres_fusion, Rs), memberchk(compilee, Wo1) -> subtract(Wo1, [compilee], Wo2), sort([partielle|Wo2], Wo) ; Wo = Wo1 ),
     findall(T, ( member(R, Rs), etiquette(R, T) ), Ts0), sort([St|Ts0], We0),
     (   Dom == hors -> exclude(ignore_hors, We0, We) ; Dom == mixte -> exclude(==('l3-14'), We0, We) ; We = We0 ),
     (   Wo == We -> fail ; Pb = ecart(Wo, We) ).
@@ -1059,3 +1082,350 @@ mots_de(At, Ws) :-
     atomic_list_concat(P2, ';', S2), atomic_list_concat(P2, ' ', S3), atomic_list_concat(Ws0, ' ', S3), exclude(==(''), Ws0, Ws).
 
 :- end_tests(index_suite).
+
+% ================================================================================================================================
+% La reprise (décisions L3-19, L3-20, L3-21) : D5, D6, D3, N2, K-10, C9 sur la forme quotient, L-16
+% ================================================================================================================================
+
+jt(I, F, Le, Pos, H, D, t(1, I, F, Le, Pos, H, D)).
+
+% une lecture « Moïse prie sur la montagne » sans et avec la préposition « sur » (jetons t(Phrase, Rang, Forme, Lemme, Etiquette, Tete, Dependance))
+lecture_sans_case([T1, T2, T3]) :- jt(1, 'Moïse', 'Moïse', 'PROPN', 2, nsubj, T1), jt(2, prie, prier, 'VERB', 0, root, T2), jt(3, montagne, montagne, 'NOUN', 2, obl, T3).
+lecture_avec_sur([T1, T2, T3, T4]) :- jt(1, 'Moïse', 'Moïse', 'PROPN', 2, nsubj, T1), jt(2, prie, prier, 'VERB', 0, root, T2), jt(3, sur, sur, 'ADP', 4, case, T3), jt(4, montagne, montagne, 'NOUN', 2, obl, T4).
+
+% une notation à deux langues, à une apposition fusionnée (« le roi A ») : la ligne fr porte la note, la jumelle en a un référent de plus
+ligne_c9(N, L, F, St, Rs, compilation(N, L, scene, requete(N, F), aucune, St, Rs, scene/1/[[nom,type]])).
+note_fusion(apposition_fusionnee(e_1_2, e_1_3, [nom(v(e_1_3), ['A'])])).
+q_fusionnee(et([type(v(e_1_2), roi), nom(v(e_1_2), ['A'])])).
+q_jumelle_a_deux_referents(et([type(v(e_1_2), king), nom(v(e_1_3), ['A'])])).
+q_jumelle_a_meme_non_fusionne(et([type(v(e_1_2), king), nom(v(e_1_3), ['A']), meme(v(e_1_2), v(e_1_3))])).
+
+raisons_de_ligne(compilation(_, _, _, _, _, _, Rs, _), Rs).
+statut_de_ligne(compilation(_, _, _, _, _, St, _, _), St).
+
+:- begin_tests(reprise_l3_19, [condition(sans_base), setup(prepare_lignes)]).
+
+% ---- D5 : la raison bloquante preposition_introuvable(Role)
+test(d5_un_atome_de_lieu_sans_case_donne_preposition_introuvable_lieu) :-
+    lecture_sans_case(Ts),
+    fidelite:relation_generalisee_lieu_sur(Ts, [role(v(v_1_2), lieu, v(e_1_3))], Rs),
+    assertion(Rs == [preposition_introuvable(lieu)]).
+test(d5_un_atome_d_instrument_sans_case_donne_preposition_introuvable_instrument) :-
+    lecture_sans_case(Ts),
+    fidelite:relation_generalisee_instrument_sur(Ts, [role(v(v_1_2), instrument, v(e_1_3))], Rs),
+    assertion(Rs == [preposition_introuvable(instrument)]).
+test(d5_une_variable_d_aspect_sans_position_donne_la_raison) :-
+    lecture_sans_case(Ts),
+    fidelite:relation_generalisee_lieu_sur(Ts, [role(v(a1_v_1_2), lieu, v(a1_e_1_5))], Rs),
+    assertion(Rs == [preposition_introuvable(lieu)]).
+test(d5_une_preposition_trouvee_ne_donne_pas_preposition_introuvable) :-
+    lecture_avec_sur(Ts),
+    fidelite:relation_generalisee_lieu_sur(Ts, [role(v(v_1_2), lieu, v(e_1_4))], Rs),
+    assertion(Rs == [relation_generalisee(sur, lieu)]).
+test(d5_deux_atomes_dont_un_introuvable_une_raison_de_perte_puis_la_raison_une_seule_fois_par_role) :-
+    lecture_avec_sur(Ts),
+    fidelite:relation_generalisee_lieu_sur(Ts, [role(v(v_1_2), lieu, v(e_1_4)), role(v(v_1_2), lieu, v(e_1_9)), role(v(v_1_2), lieu, v(e_1_8))], Rs),
+    assertion(Rs == [relation_generalisee(sur, lieu), preposition_introuvable(lieu)]).
+test(d5_la_preposition_gardee_ne_donne_rien) :-
+    lecture_avec_sur(Ts),
+    fidelite:relation_generalisee_lieu_sur(Ts, [role(v(v_1_2), lieu, v(e_1_4)), relation(v(e_1_2), sur, v(e_1_4))], Rs),
+    assertion(Rs == []).
+test(d5_une_ligne_compilee_dont_la_preposition_est_introuvable_devient_partielle_avec_la_raison) :-
+    N = 'LS5', pose_lecture(N, fr, [m(1,homme,'NOUN',2,nsubj), m(2,prie,'VERB',0,root), m(3,montagne,'NOUN',2,obl)]),
+    F = et([type(v(e_1_1), homme), type(v(e_1_3), montagne), evenement(v(v_1_2), prier), role(v(v_1_2), agent, v(e_1_1)), role(v(v_1_2), lieu, v(e_1_3))]),
+    compilation_de(N, fr, F, compilee, [recuperee(x)], C0),
+    fidelite:corriger_lot3([C0], [C]),
+    C = compilation(_, _, _, S, Ne, St, Rs, _), C0 = compilation(_, _, _, S0, Ne0, _, _, _),
+    assertion(St == partielle), assertion(Rs == [preposition_introuvable(lieu)]), assertion(S == S0), assertion(Ne == Ne0).
+test(d5_une_partielle_et_une_non_prise_en_charge_a_requete_recoivent_la_raison_sans_changer_de_statut) :-
+    N = 'LS5', pose_lecture(N, fr, [m(1,homme,'NOUN',2,nsubj), m(2,prie,'VERB',0,root), m(3,montagne,'NOUN',2,obl)]),
+    F = et([type(v(e_1_1), homme), type(v(e_1_3), montagne), evenement(v(v_1_2), prier), role(v(v_1_2), agent, v(e_1_1)), role(v(v_1_2), lieu, v(e_1_3))]),
+    compilation_de(N, fr, F, partielle, [non_couvert(x)], C1), compilation_de(N, fr, F, non_prise_en_charge, [construction_negative(x)], C2),
+    fidelite:corriger_lot3([C1, C2], [D1, D2]),
+    statut_de_ligne(D1, S1), raisons_de_ligne(D1, R1), statut_de_ligne(D2, S2), raisons_de_ligne(D2, R2),
+    assertion(S1 == partielle), assertion(R1 == [non_couvert(x), preposition_introuvable(lieu)]),
+    assertion(S2 == non_prise_en_charge), assertion(R2 == [construction_negative(x), preposition_introuvable(lieu)]).
+
+% ---- D6 : « du », « des » et « d' » sont des prépositions de génitif pour C22 (C* ne change pas : « supplice » est dans la liste des têtes ajoutées)
+test(d6_du_des_d_apostrophe_donnent_le_genitif_comme_de, [forall(member(P, [de, du, des, 'd\'']))]) :-
+    F = et([type(v(e_1_2), supplice), type(v(e_1_4), x), relation(v(e_1_2), P, v(e_1_4))]),
+    fidelite:genitif_de_nom_d_action('N', fr, F, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_4)]).
+test(d6_les_prepositions_de_l_anglais_sont_inchangees, [forall(member(P, [of, '\'s']))]) :-
+    F = et([type(v(e_1_2), prophecy), type(v(e_1_4), x), relation(v(e_1_2), P, v(e_1_4))]),
+    fidelite:genitif_de_nom_d_action('N', en, F, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_4)]).
+test(d6_une_autre_preposition_ne_donne_rien, [forall(member(P, [au, aux, sur, dans, a, en, to, in]))]) :-
+    F = et([type(v(e_1_2), supplice), type(v(e_1_4), x), relation(v(e_1_2), P, v(e_1_4))]),
+    fidelite:genitif_de_nom_d_action('N', fr, F, Rs), assertion(Rs == []).
+test(d6_une_tete_exclue_reste_exclue_avec_du, [forall(member(P, [du, des, 'd\'']))]) :-
+    F = et([type(v(e_1_2), 'armée'), type(v(e_1_4), x), relation(v(e_1_2), P, v(e_1_4))]),
+    fidelite:genitif_de_nom_d_action('N', fr, F, Rs), assertion(Rs == []).
+
+% ---- N2 : une décision par paire, ou l'échec visible (jamais une paire effacée en silence)
+test(n2_une_paire_sans_decision_fait_echouer_echecs_des_paires) :-
+    F = et([type(v(e_1_2), roi), nom(v(e_1_3), ['A']), meme(v(e_1_2), v(e_1_3))]),
+    assertion(\+ fusion_apposition:echecs_des_paires('N', fr, [], F, [e_1_2-e_1_3, pas_une_paire], _)).
+test(n2_la_decision_de_la_ligne_est_alors_detecteur_en_echec_d_m1_sans_dans_ni_hors) :-
+    F = et([type(v(e_1_2), roi), nom(v(e_1_3), ['A']), meme(v(e_1_2), v(e_1_3))]),
+    fusion_apposition:decision_d_m1('N', fr, [], F, [e_1_2-e_1_3, pas_une_paire], Dans, Hors, Rd),
+    assertion(Dans == []), assertion(Hors == []), assertion(Rd == [detecteur_en_echec(d_m1)]).
+test(n2_une_decision_par_paire_quand_tout_va_bien) :-
+    F = et([type(v(e_1_2), roi), nom(v(e_1_3), ['A']), type(v(e_1_5), reine), nom(v(e_1_6), ['B']), meme(v(e_1_2), v(e_1_3)), meme(v(e_1_5), v(e_1_6))]),
+    fusion_apposition:echecs_des_paires('N', fr, [], F, [e_1_2-e_1_3, e_1_5-e_1_6], Ds), assertion(length(Ds, 2)).
+
+% ---- K-10 : aucune fusion sur une ligne qui porte detecteur_en_*(d_m1), quel que soit son statut ; une compilee ne porte aucune erreur de détecteur
+test(k10_une_compilee_qui_porte_detecteur_en_echec_d_m1_est_refusee_non_fusionnee_et_partielle) :-
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, compilee, [detecteur_en_echec(d_m1)], C0),
+    fusion_apposition:corriger_appositions([C0], [C]),
+    C = compilation(_, _, _, requete(_, F), _, St, Rs, _), assertion(F == Q), assertion(St == partielle),
+    assertion(Rs == [detecteur_en_echec(d_m1)]).
+test(k10_idem_pour_detecteur_en_erreur_d_m1_et_pour_une_partielle_ou_une_non_prise_en_charge, [forall(member(St0, [compilee, partielle, non_prise_en_charge]))]) :-
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, St0, [detecteur_en_erreur(d_m1, error(x, y))], C0),
+    fusion_apposition:corriger_appositions([C0], [C]),
+    C = compilation(_, _, _, requete(_, F), _, St, Rs, _), assertion(F == Q),
+    ( St0 == compilee -> assertion(St == partielle) ; assertion(St == St0) ),
+    assertion(Rs == [detecteur_en_erreur(d_m1, error(x, y))]).
+test(k10_une_compilee_qui_porte_une_autre_erreur_de_detecteur_devient_partielle_et_sa_paire_dans_d_m1_reste_fusionnee) :-
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, compilee, [detecteur_en_echec(c22)], C0),
+    fusion_apposition:corriger_appositions([C0], [C]),
+    C = compilation(_, _, _, _, _, St, Rs, _), assertion(St == partielle), assertion(memberchk(detecteur_en_echec(c22), Rs)), assertion(memberchk(apposition_fusionnee(_, _, _), Rs)).
+test(k10_invariant_detecteurs_coherents) :-
+    q_roi_salmanasar(Q),
+    compilation_de('LS1', fr, Q, partielle, [detecteur_en_echec(c22)], A), compilation_de('LS1', fr, Q, compilee, [], B),
+    compilation_de('LS1', fr, Q, compilee, [detecteur_en_erreur(c23, e)], Mauvaise),
+    assertion(fusion_apposition:detecteurs_coherents([A, B])), assertion(\+ fusion_apposition:detecteurs_coherents([A, B, Mauvaise])),
+    fusion_apposition:corriger_appositions([A, B, Mauvaise], Cs), assertion(fusion_apposition:detecteurs_coherents(Cs)).
+
+% ---- D3 : la garde K-7
+test(k7_des_familles_justifiees_avec_une_ligne_fusionnee_est_refuse_par_une_erreur) :-
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, compilee, [], C0),
+    setup_call_cleanup(assertz(codage:familles_justifiees([scene/1/[[nom,type]]])),
+                       catch(( fusion_apposition:corriger_appositions([C0], _), R = accepte ), error(k7_levee_de_f13_sans_obligation(_, _), _), R = refuse),
+                       retract(codage:familles_justifiees([scene/1/[[nom,type]]]))),
+    assertion(R == refuse).
+test(k7_sans_famille_justifiee_ou_sans_ligne_fusionnee_aucune_erreur) :-
+    q_roi_salmanasar(Q), compilation_de('LS1', fr, Q, compilee, [], C0), q_chat_salmanasar(Q2), compilation_de('LS2', fr, Q2, compilee, [], C1),
+    assertion(\+ codage:familles_justifiees(_)),
+    fusion_apposition:corriger_appositions([C0], _),
+    setup_call_cleanup(assertz(codage:familles_justifiees([f])), fusion_apposition:corriger_appositions([C1], [D1]), retract(codage:familles_justifiees([f]))),
+    raisons_de_ligne(D1, Rs1), assertion(\+ memberchk(apposition_fusionnee(_, _, _), Rs1)).
+test(k7_une_raison_c22_qui_cite_la_variable_retiree_est_lue_avec_le_renommage_de_la_fusion) :-
+    % « le supplice du roi Salmanasar » : relation(e_1_5, de, e_1_3) où e_1_3 est le nom propre R de la paire (e_1_2, e_1_3)
+    pose_lecture('LS6', fr, [m(1,le,'DET',2,det), m(2,roi,'NOUN',0,root), m(3,'Salmanasar','PROPN',2,appos)]),
+    F = et([type(v(e_1_2), roi), nom(v(e_1_3), ['SALMANASAR']), type(v(e_1_5), supplice), relation(v(e_1_5), de, v(e_1_3)), meme(v(e_1_2), v(e_1_3))]),
+    compilation_de('LS6', fr, F, partielle, [genitif_de_nom_d_action(e_1_5, e_1_3), non_lie([v(e_1_3)])], C0),
+    fusion_apposition:corriger_appositions([C0], [C]),
+    C = compilation(_, _, _, requete(_, F1), _, _, Rs, _),
+    F1 = et(As), assertion(memberchk(relation(v(e_1_5), de, v(e_1_2)), As)),
+    assertion(memberchk(genitif_de_nom_d_action(e_1_5, e_1_2), Rs)), assertion(\+ memberchk(genitif_de_nom_d_action(e_1_5, e_1_3), Rs)),
+    assertion(memberchk(non_lie([v(e_1_3)]), Rs)),                               % K-8 : une raison des lots précédents reste telle quelle, elle se lit par la note
+    assertion(memberchk(apposition_fusionnee(e_1_2, e_1_3, _), Rs)).
+test(k7_la_garde_leve_une_erreur_si_une_raison_de_la_suite_cite_une_variable_retiree) :-
+    C = compilation('LS1', fr, scene, requete('LS1', et([type(v(e_1_2), roi)])), aucune, partielle,
+                    [genitif_de_nom_d_action(e_1_5, e_1_3), apposition_fusionnee(e_1_2, e_1_3, [])], f),
+    catch(( fusion_apposition:garde_k7([C]), R = accepte ), error(k7_raison_sur_variable_retiree(_, _, _), _), R = refuse),
+    assertion(R == refuse).
+
+% ---- L-16 : une raison d'un aspect est renommée avec la requête de l'aspect (le préfixe a<I>_)
+test(l16_les_raisons_d_un_aspect_nomment_les_variables_prefixees_de_q_s) :-
+    Rss = [[aspect_non_lie_a_la_personne, evenement_sans_participant(v_1_2), non_lie([v(e_1_6), v(v_1_2)]), construction_negative(e_1_6), construction_negative(n_e_1_6), metalangage(w)],
+           [non_lie([v(e_1_1), v(e_1_3)])]],
+    requetes_iconclass:renommer_raisons_d_aspects(Rss, 1, Rs),
+    assertion(Rs == [[aspect_non_lie_a_la_personne, evenement_sans_participant(a1_v_1_2), non_lie([v(a1_e_1_6), v(a1_v_1_2)]), construction_negative(a1_e_1_6), construction_negative(n_e_1_6), metalangage(w)],
+                     [non_lie([v(a2_e_1_1), v(a2_e_1_3)])]]).
+
+% ---- C9 sur la forme quotient (SPEC_FUSION_M1.md v4.2 § 2.10) : C9F-5, C9F-6, C9F-7 sur des lignes synthétiques
+test(c9f_une_notation_fusionnee_dont_la_jumelle_a_un_referent_de_plus_recoit_la_raison_sur_les_deux_lignes) :-
+    q_fusionnee(Qf), q_jumelle_a_deux_referents(Qe), note_fusion(Nt),
+    ligne_c9('Q1', fr, Qf, compilee, [Nt], Cf), ligne_c9('Q1', en, Qe, compilee, [], Ce),
+    fusion_apposition:corriger_divergence_apres_fusion([Cf, Ce], [Df, De]),
+    statut_de_ligne(Df, S1), statut_de_ligne(De, S2), raisons_de_ligne(Df, R1), raisons_de_ligne(De, R2),
+    assertion(S1 == partielle), assertion(S2 == partielle),
+    assertion(R1 == [divergence_des_langues_apres_fusion, Nt]), assertion(R2 == [divergence_des_langues_apres_fusion]),
+    Df = compilation(_, _, _, SF, NF, _, _, FaF), Cf = compilation(_, _, _, SF0, NF0, _, _, FaF0), assertion(SF == SF0), assertion(NF == NF0), assertion(FaF == FaF0).
+test(c9f_la_note_recuperee_est_retiree_d_une_compilee_qui_devient_partielle) :-
+    q_fusionnee(Qf), q_jumelle_a_deux_referents(Qe), note_fusion(Nt),
+    ligne_c9('Q1', fr, Qf, compilee, [recuperee(x), Nt], Cf), ligne_c9('Q1', en, Qe, compilee, [recuperee(y)], Ce),
+    fusion_apposition:corriger_divergence_apres_fusion([Cf, Ce], [Df, De]),
+    raisons_de_ligne(Df, R1), raisons_de_ligne(De, R2),
+    assertion(R1 == [divergence_des_langues_apres_fusion, Nt]), assertion(R2 == [divergence_des_langues_apres_fusion]).
+test(c9f_une_partielle_recoit_la_raison_sans_changer_de_statut_et_une_non_prise_en_charge_est_ignoree) :-
+    q_fusionnee(Qf), q_jumelle_a_deux_referents(Qe), note_fusion(Nt),
+    ligne_c9('Q1', fr, Qf, partielle, [Nt, non_couvert(x)], Cf), ligne_c9('Q1', en, Qe, partielle, [non_lie([v(e_1_2)])], Ce),
+    fusion_apposition:corriger_divergence_apres_fusion([Cf, Ce], [Df, De]),
+    statut_de_ligne(Df, S1), statut_de_ligne(De, S2), raisons_de_ligne(Df, R1), raisons_de_ligne(De, R2),
+    assertion(S1 == partielle), assertion(S2 == partielle),
+    assertion(R1 == [non_couvert(x), divergence_des_langues_apres_fusion, Nt]), assertion(R2 == [non_lie([v(e_1_2)]), divergence_des_langues_apres_fusion]),
+    ligne_c9('Q1', en, Qe, non_prise_en_charge, [construction_negative(x)], Cn),
+    fusion_apposition:corriger_divergence_apres_fusion([Cf, Cn], Cs), assertion(Cs == [Cf, Cn]).
+test(c9f_5_rejouer_la_regle_ne_change_rien) :-
+    q_fusionnee(Qf), q_jumelle_a_deux_referents(Qe), note_fusion(Nt),
+    ligne_c9('Q1', fr, Qf, compilee, [Nt], Cf), ligne_c9('Q1', en, Qe, compilee, [], Ce),
+    fusion_apposition:corriger_divergence_apres_fusion([Cf, Ce], Cs1), fusion_apposition:corriger_divergence_apres_fusion(Cs1, Cs2),
+    assertion(Cs1 == Cs2).
+test(c9f_6_sur_une_notation_sans_fusion_aucune_raison_n_est_ajoutee) :-
+    q_fusionnee(Qf), q_jumelle_a_deux_referents(Qe),
+    ligne_c9('Q2', fr, Qf, compilee, [], Cf), ligne_c9('Q2', en, Qe, compilee, [], Ce),
+    fusion_apposition:corriger_divergence_apres_fusion([Cf, Ce], Cs), assertion(Cs == [Cf, Ce]).
+test(c9f_7_une_jumelle_a_meme_non_fusionne_et_de_meme_structure_ne_recoit_pas_la_raison) :-
+    % groupe A : la signature de C9 divergerait (le meme compte comme une relation), la forme quotient est égale
+    q_fusionnee(Qf), q_jumelle_a_meme_non_fusionne(Qe), note_fusion(Nt),
+    ligne_c9('Q3', fr, Qf, compilee, [Nt], Cf), ligne_c9('Q3', en, Qe, compilee, [], Ce),
+    assertion(fidelite:divergence(Qf, Qe)),                               % C9 tel quel diverge : c'est l'artefact de la fusion
+    fusion_apposition:corriger_divergence_apres_fusion([Cf, Ce], Cs), assertion(Cs == [Cf, Ce]).
+test(c9f_les_trois_criteres_de_divergence_de_la_forme_quotient, [forall(member(Cas, [genre, relation, nombre]))]) :-
+    note_fusion(Nt),
+    Qf = et([type(v(e_1_2), roi), nom(v(e_1_2), ['A'])]),
+    (   Cas == genre -> Qe = ou([type(v(e_1_2), king), nom(v(e_1_2), ['A'])])
+    ;   Cas == relation -> Qe = et([type(v(e_1_2), king), nom(v(e_1_2), ['A']), relation(v(e_1_2), of, v(e_1_2))])
+    ;   Qe = et([type(v(e_1_2), king), nom(v(e_1_3), ['A'])]) ),
+    ligne_c9('Q4', fr, Qf, compilee, [Nt], Cf), ligne_c9('Q4', en, Qe, compilee, [], Ce),
+    fusion_apposition:corriger_divergence_apres_fusion([Cf, Ce], [Df, De]),
+    statut_de_ligne(Df, S1), statut_de_ligne(De, S2), raisons_de_ligne(De, R2),
+    assertion(S1 == partielle), assertion(S2 == partielle), assertion(R2 == [divergence_des_langues_apres_fusion]).
+test(c9f_une_notation_a_une_seule_langue_n_est_pas_comparee) :-
+    q_fusionnee(Qf), note_fusion(Nt), ligne_c9('Q5', fr, Qf, compilee, [Nt], Cf),
+    fusion_apposition:corriger_divergence_apres_fusion([Cf], Cs), assertion(Cs == [Cf]).
+test(c9f_la_signature_quotient_compte_les_classes_de_meme) :-
+    fusion_apposition:qsignature_requete(et([type(v(a), x), nom(v(b), ['B']), meme(v(a), v(b)), type(v(c), y)]), S1), assertion(S1 == sig(et, 2, non)),
+    fusion_apposition:qsignature_requete(et([role(v(v), agent, v(a)), type(v(a), x)]), S2), assertion(S2 == sig(et, 2, oui)),
+    fusion_apposition:qsignature_requete(et([meme(v(a), v(b)), meme(v(b), v(c)), type(v(a), x), type(v(d), z)]), S3), assertion(S3 == sig(et, 2, non)).
+
+:- end_tests(reprise_l3_19).
+
+% ================================================================================================================================
+% La reprise sur l'index : OEDIPAMAAS_BASE = l'index d'après la reprise ; OEDIPAMAAS_INDEX_V41 = l'index d'avant la reprise (suite du lot 3 en v4.1)
+% ================================================================================================================================
+index_v41_dispo :- getenv('OEDIPAMAAS_INDEX_V41', F), exists_file(F), base_disponible.
+
+:- dynamic v41/8, paires41_memo/1.
+charge_v41 :-
+    (   v41(_, _, _, _, _, _, _, _) -> true
+    ;   getenv('OEDIPAMAAS_INDEX_V41', F),
+        setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_v41(S), close(S))
+    ).
+lire_v41(S) :-
+    read_term(S, T, []),
+    (   T == end_of_file -> true
+    ;   ( T = requete_compilee(N, L, Ty, Su, Ne, St, Rs, Fa) -> assertz(v41(N, L, Ty, Su, Ne, St, Rs, Fa)) ; true ), lire_v41(S)
+    ).
+les_paires41(Ps) :-
+    (   paires41_memo(Ps0) -> Ps = Ps0
+    ;   findall(lig(N, L, Ty, Su, Ne, St, Rs, Fa), v41(N, L, Ty, Su, Ne, St, Rs, Fa), As),
+        findall(lig(N, L, Ty, Su, Ne, St, Rs, Fa), requetes_index:requete_compilee(N, L, Ty, Su, Ne, St, Rs, Fa), Bs),
+        pairs_alignes(As, Bs, Ps), assertz(paires41_memo(Ps))
+    ).
+paire41(A, B) :- les_paires41(Ps), member(A-B, Ps).
+
+% un nom de variable de requête : e_P_I, v_P_I, avec le préfixe d'aspect a<I>_ éventuel
+nom_de_variable(A) :- atom(A), atom_codes(A, Cs), phrase(nomvar_dcg, Cs).
+nomvar_dcg --> ( "a", chiffres, "_" -> [] ; [] ), ( "e" ; "v" ), "_", chiffres, "_", chiffres.
+chiffres --> [C], { code_type(C, digit) }, chiffres_.
+chiffres_ --> [C], { code_type(C, digit) }, !, chiffres_.
+chiffres_ --> [].
+variables_de(T, Vs) :- findall(V, sub_term(v(V), T), Vs0), sort(Vs0, Vs).
+
+:- begin_tests(reprise_index, [condition(index_v41_dispo), setup(( charger_la_base, charge_v41 ))]).
+
+test(i0_les_cles_sont_les_memes_ligne_a_ligne) :-
+    aggregate_all(count, v41(_, _, _, _, _, _, _, _), NA), aggregate_all(count, requetes_index:requete_compilee(_, _, _, _, _, _, _, _), NP),
+    assertion(NA == NP), assertion(NP == 81394), aggregate_all(count, paire41(_, _), NPr), assertion(NPr == NP).
+
+% L-16 (L3-21 point 3) : toute variable nommée par une raison (v(X), ou en nom nu) est dans Q_s ou Q_n, ou est le R d'une note de la ligne (K-8) ; l'identifiant d'assertion n_e_… n'est pas une variable
+test(l16_chaque_raison_ne_nomme_que_des_variables_de_q_s_ou_de_q_n_ou_le_r_d_une_note) :-
+    findall(N-L-Nm-X, ( requetes_index:requete_compilee(N, L, _, Su, Ne, _, Rs, _), variables_de(Su, V1), variables_de(Ne, V2), append(V1, V2, Vq),
+                        findall(R, member(apposition_fusionnee(_, R, _), Rs), Rr),
+                        member(Ra, Rs), Ra \= apposition_fusionnee(_, _, _), Ra \= recuperee(_), functor(Ra, Nm, _),
+                        ( sub_term(v(X), Ra) ; sub_term(X, Ra), nom_de_variable(X) ), \+ memberchk(X, Vq), \+ memberchk(X, Rr) ), Ps0),
+    sort(Ps0, Ps), length(Ps, K), format(user_error, "reprise : raisons qui nomment une variable absente de Q_s et de Q_n : ~d~n", [K]),
+    assertion(Ps == []).
+
+% la reprise ne change ni le type, ni Q_n, ni Q_s, ni la famille ; aucune partielle ne devient compilee ; la seule transition est compilee -> partielle, par la raison de C9 sur la forme quotient
+test(la_reprise_ne_change_ni_le_type_ni_q_n_ni_q_s_ni_la_famille) :-
+    findall(N-L, ( paire41(lig(N, L, Ty, Su, Ne, _, _, Fa), lig(_, _, Ty2, Su2, Ne2, _, _, Fa2)), ( Ty, Su, Ne, Fa ) \== ( Ty2, Su2, Ne2, Fa2 ) ), Ch), assertion(Ch == []).
+test(les_seules_transitions_sont_compilee_vers_partielle_et_elles_portent_la_raison_de_c9_quotient) :-
+    findall(S0-S1, ( paire41(lig(_, _, _, _, _, S0, _, _), lig(_, _, _, _, _, S1, _, _)), S0 \== S1, \+ ( S0 == compilee, S1 == partielle ) ), Ts), assertion(Ts == []),
+    findall(N-L, ( paire41(lig(N, L, _, _, _, compilee, _, _), lig(_, _, _, _, _, partielle, Rs, _)), \+ memberchk(divergence_des_langues_apres_fusion, Rs) ), Sans), assertion(Sans == []).
+test(c9f_les_lignes_compilee_perdues_sont_les_16_de_la_specification_v4_2) :-
+    findall(N-L, ( paire41(lig(N, L, _, _, _, compilee, _, _), lig(_, _, _, _, _, partielle, _, _)) ), Ls0), sort(Ls0, Ls), length(Ls, K),
+    format(user_error, "reprise : lignes compilee perdues par C9 sur la forme quotient : ~d ~q~n", [K, Ls]),
+    assertion(K == 16).
+test(c9f_1_71k421_fr_et_sa_jumelle_en_recoivent_la_raison) :-
+    forall(member(L, [fr, en]), ( ligne_reelle('71K421', L, compilation(_, _, _, _, _, _, Rs, _)), assertion(memberchk(divergence_des_langues_apres_fusion, Rs)) )).
+test(c9f_2_71o14_fr_ne_la_recoit_pas_groupe_a) :-
+    ligne_reelle('71O14', fr, compilation(_, _, _, _, _, _, Rs, _)), assertion(\+ memberchk(divergence_des_langues_apres_fusion, Rs)).
+test(c9f_3_94l3322_en_la_recoit) :-
+    ligne_reelle('94L3322', en, compilation(_, _, _, _, _, _, Rs, _)), assertion(memberchk(divergence_des_langues_apres_fusion, Rs)).
+test(c9f_4_71z18_en_la_recoit_et_passe_de_compilee_a_partielle) :-
+    findall(S, v41('71Z18', en, _, _, _, S, _, _), [S0|_]), assertion(S0 == compilee),
+    ligne_reelle('71Z18', en, compilation(_, _, _, _, _, S1, Rs, _)), assertion(S1 == partielle), assertion(memberchk(divergence_des_langues_apres_fusion, Rs)).
+test(c9f_5_la_raison_n_est_posee_que_sur_des_notations_qui_ont_une_fusion_et_deux_langues) :-
+    findall(N, ( requetes_index:requete_compilee(N, _, _, _, _, _, Rs, _), memberchk(divergence_des_langues_apres_fusion, Rs) ), Ns0), sort(Ns0, Ns),
+    findall(N, ( member(N, Ns), \+ ( requetes_index:requete_compilee(N, _, _, _, _, _, Rs, _), memberchk(apposition_fusionnee(_, _, _), Rs) ) ), Sans), assertion(Sans == []),
+    findall(N, ( member(N, Ns), \+ ( requetes_index:requete_compilee(N, en, _, _, _, S1, _, _), memberchk(S1, [compilee, partielle]) ) ), SansEn), assertion(SansEn == []),
+    findall(N, ( member(N, Ns), \+ ( requetes_index:requete_compilee(N, fr, _, _, _, S2, _, _), memberchk(S2, [compilee, partielle]) ) ), SansFr), assertion(SansFr == []).
+test(c9f_6_les_lignes_compilee_fusionnees_restantes_sont_25_fr_16_en_9) :-
+    findall(L, ( requetes_index:requete_compilee(_, L, _, _, _, compilee, Rs, _), memberchk(apposition_fusionnee(_, _, _), Rs) ), Ls),
+    msort(Ls, Ss), aggregate_all(count, member(fr, Ss), Fr), aggregate_all(count, member(en, Ss), En), length(Ls, Tot),
+    format(user_error, "reprise : lignes compilee fusionnees : ~d (fr ~d, en ~d)~n", [Tot, Fr, En]),
+    assertion(Tot == 25), assertion(Fr == 16), assertion(En == 9).
+
+% les notes apposition_fusionnee restent les dernières raisons de la ligne (la raison de C9 sur la forme quotient n'est pas une note : elle se place avant elles)
+test(les_notes_sont_toujours_les_dernieres_raisons_et_la_raison_de_c9_quotient_les_precede) :-
+    findall(N-L, ( requetes_index:requete_compilee(N, L, _, _, _, _, Rs, _), memberchk(apposition_fusionnee(_, _, _), Rs),
+                   nth1(I, Rs, apposition_fusionnee(_, _, _)), nth1(J, Rs, X), J > I, X \= apposition_fusionnee(_, _, _) ), Mal),
+    assertion(Mal == []),
+    findall(N-L, ( requetes_index:requete_compilee(N, L, _, _, _, _, Rs, _), memberchk(apposition_fusionnee(_, _, _), Rs), nth1(I, Rs, divergence_des_langues_apres_fusion),
+                   nth1(J, Rs, apposition_fusionnee(_, _, _)), J < I ), Apres), assertion(Apres == []).
+
+% D5 : aucune ligne compilee n'est touchée (revue Opus : « Aucune ligne compilee n'est touchée aujourd'hui »)
+test(d5_aucune_ligne_compilee_d_avant_ne_recoit_preposition_introuvable) :-
+    findall(N-L, ( paire41(lig(N, L, _, _, _, compilee, _, _), lig(_, _, _, _, _, _, Rs, _)), memberchk(preposition_introuvable(_), Rs) ), Ls), assertion(Ls == []).
+test(d5_la_raison_est_posee_sur_des_lignes_partielle_et_non_prise_en_charge_sans_changer_leur_statut) :-
+    findall(St, ( paire41(lig(_, _, _, _, _, St0, _, _), lig(_, _, _, _, _, St, Rs, _)), memberchk(preposition_introuvable(_), Rs), St \== St0 ), Ch), assertion(Ch == []),
+    aggregate_all(count, ( requetes_index:requete_compilee(_, _, _, _, _, _, Rs, _), memberchk(preposition_introuvable(_), Rs) ), K),
+    format(user_error, "reprise : lignes qui portent preposition_introuvable(_) : ~d~n", [K]), assertion(K > 0).
+
+% D6 : aucune ligne compilee d'avant ne reçoit C22 par du, des, d' ; les lignes qui reçoivent la raison portent une relation du, des ou d' vers X
+test(d6_aucune_ligne_compilee_d_avant_ne_change_par_du_des_d_apostrophe) :-
+    findall(N-L, ( paire41(lig(N, L, _, _, _, compilee, Rs0, _), lig(_, _, _, requete(_, F), _, _, Rs, _)), member(genitif_de_nom_d_action(A, B), Rs), \+ memberchk(genitif_de_nom_d_action(A, B), Rs0),
+                   fidelite:atomes_de_la_formule(F, As), memberchk(relation(v(A), P, v(B)), As), memberchk(P, [du, des, 'd\'']) ), Ls),
+    assertion(Ls == []).
+test(d6_les_lignes_nouvellement_marquees_ne_portent_qu_une_relation_du_des_ou_d_apostrophe) :-
+    findall(N-L-A-B, ( paire41(lig(N, L, _, _, _, _, Rs0, _), lig(_, _, _, requete(_, _), _, _, Rs, _)), member(genitif_de_nom_d_action(A, B), Rs), \+ memberchk(genitif_de_nom_d_action(A, B), Rs0) ), Ks0),
+    sort(Ks0, Ks), length(Ks, K), format(user_error, "reprise : raisons genitif_de_nom_d_action nouvelles (D6, K-7 compris) : ~d ~q~n", [K, Ks]).
+
+% K-10 : une compilee ne porte aucune erreur de détecteur ; aucune ligne qui porte detecteur_en_*(d_m1) n'est fusionnée
+test(k10_aucune_compilee_ne_porte_d_erreur_de_detecteur) :-
+    findall(N-L, ( requetes_index:requete_compilee(N, L, _, _, _, compilee, Rs, _), member(R, Rs), nonvar(R), ( R = detecteur_en_erreur(_, _) ; R = detecteur_en_echec(_) ) ), Ls), assertion(Ls == []).
+test(k10_aucune_ligne_qui_porte_une_erreur_de_d_m1_n_est_fusionnee) :-
+    findall(N-L, ( requetes_index:requete_compilee(N, L, _, _, _, _, Rs, _), member(R, Rs), nonvar(R), ( R = detecteur_en_erreur(d_m1, _) ; R = detecteur_en_echec(d_m1) ),
+                   memberchk(apposition_fusionnee(_, _, _), Rs) ), Ls), assertion(Ls == []).
+
+% D3 : aucune raison de la suite (C22, C23) ne cite une variable retirée par la fusion
+test(k7_aucune_raison_de_la_suite_ne_cite_une_variable_retiree_par_la_fusion) :-
+    fusion_apposition:raisons_de_la_suite(Fs),
+    findall(N-L-Ra, ( requetes_index:requete_compilee(N, L, _, _, _, _, Rs, _), member(apposition_fusionnee(_, R, _), Rs), member(Ra, Rs), member(Fo, Fs), subsumes_term(Fo, Ra),
+                      Ra =.. [_|Args], memberchk(R, Args) ), Ls), assertion(Ls == []).
+
+:- end_tests(reprise_index).
+
+% N1 (revue Opus, L3-19) : les drapeaux exportés par cstar_drapeaux/5 égalent ceux de l'oracle cstar_base.pl (OEDIPAMAAS_CSTAR_BASE), drapeau par drapeau, sur les 1 152 lemmes
+cstar_base_dispo :- base_disponible, getenv('OEDIPAMAAS_CSTAR_BASE', F), exists_file(F).
+
+:- begin_tests(reprise_base, [condition(base_disponible), setup(charger_la_base)]).
+
+test(n1_death_a_c1b_et_c4ce_a_un) :-          % « death » : le sens 107355491 (noun.event) porte un lien event ; l'oracle a 1 1 0
+    fidelite:cstar_drapeaux(en, death, C1b, C4ce, Ger), assertion([C1b, C4ce, Ger] == [1, 1, 0]).
+test(n1_c4ce_est_calcule_meme_quand_c1b_est_vrai, [forall(member(L, [death, destruction, baptism]))]) :-
+    fidelite:cstar_drapeaux(en, L, C1b, _, _), assertion(C1b == 1).
+test(n1_les_drapeaux_egalent_cstar_base_pl_drapeau_par_drapeau, [condition(cstar_base_dispo)]) :-
+    getenv('OEDIPAMAAS_CSTAR_BASE', F), load_files(F, [module(cstar_base_oracle), silent(true)]),
+    findall(Lg-Lm-O-M, ( cstar_base_oracle:base_lemme(Lg, Lm, A, B, C), O = [A, B, C], fidelite:cstar_drapeaux(Lg, Lm, A1, B1, C1), M = [A1, B1, C1], O \== M ), Ecarts),
+    aggregate_all(count, cstar_base_oracle:base_lemme(_, _, _, _, _), NL), format(user_error, "reprise : N1, ~d lemmes de l'oracle, ecarts de drapeaux : ~q~n", [NL, Ecarts]),
+    assertion(NL == 1152), assertion(Ecarts == []).
+test(d6_c22_du_des_d_apostrophe_avec_une_tete_c_star_de_la_base) :-
+    forall(member(P, [du, des, 'd\'']),
+           ( F = et([type(v(e_1_2), 'destruction'), type(v(e_1_4), x), relation(v(e_1_2), P, v(e_1_4))]),
+             fidelite:genitif_de_nom_d_action('N', fr, F, Rs), assertion(Rs == [genitif_de_nom_d_action(e_1_2, e_1_4)]) )).
+
+:- end_tests(reprise_base).
