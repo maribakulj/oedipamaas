@@ -1,0 +1,80 @@
+/*  Compile en requêtes (requetes_iconclass.pl) toutes les notations de la base, dans les deux langues, en parallèle.
+        swipl outils/requetes/compiler_tout.pl BASE [LIMITE]
+    Écrit BASE/requetes_index.pl : requete_compilee(N, Langue, Type, Suff, Nec, Statut, Raisons, Famille)
+    (LIMITE : les LIMITE premières notations seulement, pour mesurer le temps). Comptes par statut sur la sortie
+    d'erreur.
+
+    Les corrections conservatrices C1 à C7, C10 et C11 (et R1 à R5, C12, C13) sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui
+    comparent plusieurs compilations, sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir
+    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md. Sans morphologie la commande s'arrête (R5), elle ne produit pas d'index.
+    La levée de la garde L11s (lot 1 : un verbe seul, evenement_sans_participant ; collision B4 décidée sur l'index complet) est faite par
+    fidelite:corriger_voisinage/3, avant C8 et C9 (fidelite:lever_verbes_seuls/3), sur l'index complet seulement : avec LIMITE, pas de levée L11s, et un
+    message sur la sortie d'erreur.
+
+    Écrit aussi BASE/requetes_index.code.empreinte : le sha256 de l'index, de chaque fichier source du dépôt que ce programme a chargé
+    et de chaque fichier de la base qu'il a lu (source_file/1, à la fin : socle/empreinte_code.pl). La commande refuse un index dont
+    cette empreinte n'est pas celle du code qu'elle charge ni celle de ses entrées (libelles_lus.pl, definitions_index.pl…) : après
+    toute modification de ces fichiers, reconstruire la chaîne (outils/base/reconstruire_chaine.pl ; docs/INSTALLATION.md).
+
+    Lot 2 (C15 à C19 : négation de modificateur, génitif lu comme identité, absolue lue comme apposition, repère temporel perdu, adversaire mal rattaché ;
+    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10) : fidelite:corriger_lot2/2, après C14, sur l'ensemble des lignes à suffisante (compilee,
+    partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.
+
+    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14 et le lot 2) passent par renforcement:controler_compilations/1 AVANT l'ouverture
+    de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),
+    la commande s'arrête et aucun fichier de l'index n'est écrit. Le registre est vide à ce jour : aucune sortie ne change.  */
+:- initialization(main, main).
+:- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
+:- use_module(socle(oedipamaas)).
+:- use_module(socle(empreinte_code)).
+
+main :-
+    current_prolog_flag(argv, [Base|Opt]),
+    oedipamaas:charger_base(Base),
+    forall(member(F, ['/ressources.qlf', '/libelles_lus', '/definitions_index']), ( atom_concat(Base, F, C), load_files(C, []) )),
+    use_module(socle(requetes_iconclass)),
+    requetes_iconclass:controler_morphologie,                    % R5 : lève l'exception documentée si la morphologie manque
+    findall(N-L, ( distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)), member(L, [en, fr]),
+                   libelles_lus:partie(N, L, 1, _, _, _, _) ), Ps0),
+    ( Opt = [Lim0|_] -> atom_number(Lim0, Lim), length(Ps, Lim), append(Ps, _, Ps0) ; Ps = Ps0 ),
+    length(Ps, Total), format(user_error, "~d compilations~n", [Total]),
+    get_time(T0),
+    concurrent_maplist(compiler_un, Ps, Cs0),
+    % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
+    % L11s (lot 1) : B4 se décide sur l'univers global : l'index COMPLET (Cs0, avant la levée : deux candidates se voient). Avec LIMITE l'index est
+    % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence).
+    (   Opt = [_|_]
+    ->  Univers = indisponible,
+        format(user_error, "LIMITE donnée : index partiel, la levée L11s du lot 1 n'est pas faite (B4 exige l'index complet)~n", [])
+    ;   Univers = []
+    ),
+    fidelite:corriger_voisinage(Cs0, Univers, Cs14),
+    % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
+    fidelite:corriger_lot2(Cs14, Cs),
+    get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
+    atom_concat(Base, '/requetes_index.pl', Sortie),
+    setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
+        ( format(S, ":- module(requetes_index, [requete_compilee/8]).~n:- encoding(utf8).~n", []),
+          forall(member(C, Cs), ( C = compilation(A, B, T, Su, Ne, St, Rs, Fa),
+                                  format(S, "requete_compilee(~q, ~q, ~q, ~q, ~q, ~q, ~q, ~q).~n", [A, B, T, Su, Ne, St, Rs, Fa]) )) ),
+        close(S)),
+    % l'empreinte du code qui a compilé et de ses entrées : tout est chargé (le compilateur, ses modules, la commande qui charge la base)
+    ( Opt = [Lim1|_] -> Params0 = [limite(Lim1)] ; Params0 = [] ),
+    necessaire_separee:paliers_actifs(Paliers),                       % le palier de la nécessaire séparée (empreinte_code.pl) : écrit s'il n'est pas le défaut
+    ( Paliers == [p1] -> Params = Params0 ; Params = [paliers(Paliers)|Params0] ),
+    ecrire_empreinte_du_programme(Base, requetes_index, [], Params),
+    findall(St, member(compilation(_, _, _, _, _, St, _, _), Cs), Sts), msort(Sts, Ss), clumped(Ss, Cl),
+    format(user_error, "~w~n", [Cl]),
+    forall(member(D-Ar, [negation_de_modificateur-1, genitif_lu_comme_identite-2, absolue_lue_comme_apposition-2, repere_temporel_perdu-1, adversaire_mal_rattache-2]),
+           ( functor(Motif, D, Ar),
+             aggregate_all(count, ( member(compilation(_, _, _, _, _, St, Rs, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]), memberchk(Motif, Rs) ), ND2),
+             format(user_error, "lot 2 : ~d lignes portent ~w/~d~n", [ND2, D, Ar]) )),
+    % P-9 : la trace comptée des atomes meme et contre/against que C16, C17 et C19 ne couvrent pas (variable sans position : variable d'aspect)
+    fidelite:atomes_sans_position(Cs, SansPosition),
+    format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]).
+
+compiler_un(N-L, C) :-
+    (   catch(requetes_iconclass:compiler(N, L, C0), E, ( C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
+    ->  C = C0
+    ;   C = compilation(N, L, inconnu, aucune, aucune, invalide, [echec], aucune)
+    ).

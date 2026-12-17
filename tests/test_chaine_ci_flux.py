@@ -11,7 +11,7 @@ les lanceurs de production (--base BASE --entree E.jsonl --sortie S.jsonl). Prop
       sortie. Pour le i-ième document valide, ce nombre est celui des lignes d'entrée non vides qui le précèdent (chacune donne une
       ligne de sortie, document traité ou erreur). Une sortie écrite seulement à la fin, ou gardée en tampon, donne 0 partout.
   (b) IDENTITÉ AVEC LA RÉFÉRENCE : la sortie complète est identique, octet pour octet, à celle de la version de référence
-      (commit c5f8ca7 fusionné avec c6745e4 de main, augmenté du seul changement de F-5 (a), SANS le passage au flux) sur la même entrée. Les valeurs attendues sont dans
+      (commit c5f8ca7 fusionné avec c6745e4 de main, augmenté des seuls changements de F-5 (a), du lot 1 (L11s) et du lot 2 (C15 à C19), SANS le passage au flux) sur la même entrée. Les valeurs attendues sont dans
       tests/donnees_flux/ (produites avec ce code sans flux, jamais avec le code testé ; provenance et procédure :
       tests/donnees_flux/LISEZMOI.md). Seuls les champs que deux exécutions de la MÊME version ne
       reproduisent pas sont neutralisés, avant la comparaison : les coûts mesurés en ms (`couts_ms`, `duree_s`, `chargement_ms`,
@@ -157,7 +157,7 @@ def test_b_la_commande_rend_le_code_0_et_la_sortie_existe(lots, nom):
 @pytest.mark.parametrize("nom", sorted(LOTS))
 def test_b_la_sortie_est_identique_a_la_reference_octet_pour_octet(lots, nom):
     """Positif : la PROJECTION 1.3 -> 1.2 de la sortie JSONL, normalisée (seules les mesures et l'empreinte des sources neutralisées), est égale,
-    octet pour octet, à la référence 1.2 produite par c5f8ca7 fusionné avec c6745e4 (main) puis augmenté de F-5 (a), sans le flux (provenance :
+    octet pour octet, à la référence 1.2 produite par c5f8ca7 fusionné avec c6745e4 (main) puis augmenté de F-5 (a), du lot 1 (L11s) et du lot 2 (C15 à C19), sans le flux (provenance :
     tests/donnees_flux/LISEZMOI.md). La projection est celle du mode strict : elle ne fait que retirer ce que la 1.3 ajoute (F-27 ; voir le
     docstring du module et celui de tests/projection_1_3_vers_1_2.py)."""
     _, sortie = lots[nom]

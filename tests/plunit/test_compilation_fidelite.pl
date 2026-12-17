@@ -1811,6 +1811,23 @@ c9_jumelle_sans_suffisante(N, L, StJumelle) :-
     ;   format(user_error, "C9 jumelle sans suffisante : ~w : ~w ~w ~q ; ~w ~w ~q~n", [N, L, StA, RsA, L2, StB, RsB]), fail ),
     \+ memberchk(divergence_des_langues, RsA), \+ memberchk(divergence_des_langues, RsB).
 
+% C9, jumelle sans suffisante, quand la ligne reçoit une raison du lot 2 (SPEC_LOT2_DETECTEURS.md § 7, P-4) : 11H(MARK)51 fr (« guérison miraculeuse du cordonnier
+% Anianus par St Marc… ») a meme(St Marc, cordonnier) : perte démontrée, retenue à bon droit par C16 (genitif_lu_comme_identite). La prémisse « compilee » du test
+% tombe par la spécification du lot 2, non par une sortie du moteur : elle devient « partielle avec cette seule raison de plus ». La propriété C9 reste entière :
+% la jumelle n'est pas comparée, les raisons de part et d'autre sont celles de compiler/3 (hors cette raison) et il n'y a pas de divergence_des_langues.
+c9_jumelle_sans_suffisante_avec_raison_lot2(N, L, StJumelle, Nom, Ar) :-
+    autre_langue(L, L2),
+    suffisante_de_compiler(N, L, St, Su, Rs), suffisante_de_compiler(N, L2, St2, _, Rs2),
+    (   St == compilee, St2 == StJumelle, Su = requete(_, _) -> true               % la prémisse de compiler/3, inchangée
+    ;   format(user_error, "prémisse : ~w : ~w ~w, ~w ~w (attendu compilee / ~w)~n", [N, L, St, L2, St2, StJumelle]), fail ),
+    avec_voisins(N, L, compilation(_, _, _, SuA, _, StA, RsA, _)),
+    avec_voisins(N, L2, compilation(_, _, _, _, _, StB, RsB, _)),
+    findall(R, ( member(R, RsA), functor(R, Nom, Ar) ), [_]),                      % exactement une raison du lot 2 nommée
+    exclude([R]>>functor(R, Nom, Ar), RsA, RsA0),
+    (   StA == partielle, RsA0 =@= Rs, SuA =@= Su, StB == StJumelle, RsB =@= Rs2 -> true
+    ;   format(user_error, "C9 jumelle sans suffisante (lot 2) : ~w : ~w ~w ~q ; ~w ~w ~q~n", [N, L, StA, RsA, L2, StB, RsB]), fail ),
+    \+ memberchk(divergence_des_langues, RsA), \+ memberchk(divergence_des_langues, RsB).
+
 % C8 positif : N1 `compilee`, N2 `partielle`, sœurs (même langue), suffisantes identiques, libellés non synonymes
 c8_monotone(N1, N2, L) :-
     suffisante_de_compiler(N1, L, St1, requete(_, F1), Rs1), suffisante_de_compiler(N2, L, St2, requete(_, F2), Rs2),
@@ -1862,7 +1879,7 @@ test(c9_equivalentes_12A91_fr_reste_compilee)      :- c9_sans_divergence('12A91'
 % C9 : la jumelle est invalide ou non_prise_en_charge : aucune comparaison
 test(c9_jumelle_invalide_11N12_en)                 :- c9_jumelle_sans_suffisante('11N12', en, invalide).
 test(c9_jumelle_invalide_11P3112_fr)               :- c9_jumelle_sans_suffisante('11P3112', fr, invalide).
-test(c9_jumelle_non_prise_en_charge_11H_MARK_51_fr) :- c9_jumelle_sans_suffisante('11H(MARK)51', fr, non_prise_en_charge).
+test(c9_jumelle_non_prise_en_charge_11H_MARK_51_fr) :- c9_jumelle_sans_suffisante_avec_raison_lot2('11H(MARK)51', fr, non_prise_en_charge, genitif_lu_comme_identite, 2).   % P-4
 % C8 : deux sœurs, une compilee et une partielle, suffisantes identiques, libellés non synonymes : collision_de_soeurs des deux côtés
 test(c8_soeurs_compilee_et_partielle_41A711_41A713_fr) :- c8_monotone('41A711', '41A713', fr).
 test(c8_soeurs_compilee_et_partielle_41C71_41C73_fr)   :- c8_monotone('41C71', '41C73', fr).

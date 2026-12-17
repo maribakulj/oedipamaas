@@ -32,6 +32,11 @@
     C14 (defaut_de_ressource(Id), docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 8) vient après C8 et C9, ligne par ligne, sur le
     registre des défauts de la base (fidelite:corriger_defauts/2) : compiler_tout.pl l'applique sur l'ensemble, compiler_avec_voisins/3
     sur les compilations qu'elle calcule, d'après le registre de la base (fidelite:charger_registre_de_la_base/1) ou son absence déclarée. compiler/3, seul, n'applique ni C8, ni C9, ni C14.
+    Lot 2 (C15 à C19 : negation_de_modificateur(Mot), genitif_lu_comme_identite(X, Y), absolue_lue_comme_apposition(X, Y), repere_temporel_perdu(Mot),
+    adversaire_mal_rattache(X, Y) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10) : fidelite:corriger_lot2/2, après C14, au même endroit que C14 (compiler_tout.pl,
+    compiler_avec_voisins/3) ; compiler/3, seul, ne les applique pas. F-28 R3 : après ces étapes d'ensemble, les raisons finales de chaque ligne
+    repassent par renforcement:controler_compilations/1 (une note renforcee(R) hors registre est une erreur, jamais un repli), dans compiler_avec_voisins/3
+    comme dans compiler_tout.pl, avant toute écriture.
 
     Corrections après la revue ciblée (R1 à R5, C10 à C13 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6), qui ne font de même que
     retirer : R1 (titre cité en tête), R2 (mot à trait d'union), C12 (mots restrictifs à couvrir) précisent C2 ; R3 (ellipse), R4
@@ -75,7 +80,7 @@
     raison finale en porte une dont la règle n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
     (R3), il ne la rend ni compilee ni partielle en silence. Au codage une compilation renforcée est au plus etablissable (R4).
 */
-:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0 ]).
+:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -302,7 +307,10 @@ compiler_avec_voisins(N, L, C) :-
     % C14 (défaut de la ressource), APRÈS C8 et C9 : ne change que les lignes qui portent un défaut du registre. Le registre est celui de la
     % base (fidelite:charger_registre_de_la_base/1, à appeler après charger_base) : chargé, ou son absence déclarée (sans_registre dans
     % l'empreinte de l'index). Ni l'un ni l'autre : erreur explicite (corriger_defauts/2), jamais un repli silencieux.
-    (   fidelite:registre_absent_declare -> Cs = Cs1 ; fidelite:corriger_defauts(Cs1, Cs) ),
+    (   fidelite:registre_absent_declare -> Cs14 = Cs1 ; fidelite:corriger_defauts(Cs1, Cs14) ),
+    % lot 2 (C15 à C19), APRÈS C14, ligne par ligne : ajoute des raisons (la ligne devient partielle), ne change ni Q_s ni Q_n
+    fidelite:corriger_lot2(Cs14, Cs),
+    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lot 2) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 
@@ -343,6 +351,10 @@ fraicheur_de_l_index_charge :-
     ).
 
 partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph0), !, analyse_corrigee(L, Net, Ph0, Ph).
+
+% lecture_corrigee(+N, +L, -Phrases) : la lecture que le compilateur lit (partie 1 du libellé, corrigée par analyse_corrigee/4) ; échoue si (N, L) n'a pas de libellé.
+% Les détecteurs C15 à C19 de fidelite.pl la lisent (lot 2, P-8 : la même lecture que le compilateur, non la lecture brute).
+lecture_corrigee(N, L, Ph) :- partie(N, L, _, Ph).
 
 % l'analyse du libellé, corrigée avant d'être lue (analyse_corrigee.pl : gérondif étiqueté nom, lemme verbal). Une
 % réécriture de gérondif ne doit perdre aucune condition (C1) : chaque mot plein du libellé (nom, verbe, adjectif) et chaque
