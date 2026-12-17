@@ -5,7 +5,7 @@
           Suff, Nec   requete(N, Formule) | aucune   la condition suffisante, la condition nécessaire
           Statut      compilee | partielle | non_prise_en_charge | invalide
           Raisons     ce qui rend la compilation partielle, ou pourquoi elle n'est pas prise en charge ; et les notes
-                      (lemme_corrige/3), qui ne la rendent pas partielle
+                      (lemme_corrige/3, renforcee/1), qui ne la rendent pas partielle
           Famille     la famille de constructions (le type du libellé et la forme de la requête), unité de la mesure de
                       la suffisance (C3.3) : une famille se justifie par jugement, pas une définition
 
@@ -60,15 +60,20 @@
     Lot 1 de récupération constructive (SPEC_LOT1.md ; fidelite.pl, en-tête) : une garde est LEVÉE sur un sous-ensemble fermé, Q_s et Q_n
     inchangées (L11s ; F1-a n'est pas retenue). La garde evenement_sans_participant(V) n'est pas émise pour un libellé qui est un seul verbe (gérondif en, infinitif fr), si aucune autre
     notation de la langue n'a la même suffisante (B4, décidée sur l'ensemble par fidelite:corriger_voisinage/2,3 : compiler/3 seul ne la lève JAMAIS ;
-    compiler_sans_garde_l11s/3 (interne) recompile la ligne sans elle). La ligne repasse par tous les détecteurs ; si elle devient compilee, elle porte la
+    compiler_sans_garde_l11s/3 (interne) recompile la ligne sans elle, par compiler_brute/4 (Levees = [l11s]), puis necessaire_separee:affiner_compilation/2 et le contrôle R3). La ligne repasse par tous les détecteurs ; si elle devient compilee, elle porte la
     note recuperee(l11_verbe_seul) (analyse_corrigee:note/1) ; sinon la note est retirée (retirer_recuperations/3).
 
     La condition nécessaire (Nec) est compilée à part, après tout le reste (F-5 (a), necessaire_separee.pl ; docs/INTEGRATION_NOYAU.md, § 8) :
-    compiler/3 appelle compiler_sans_separation/4 (la compilation décrite ci-dessus, avec Nec = les seuls types, noms et genres de la
+    compiler/3 appelle compiler_brute/3 (= compiler_brute/4 sans garde levée ; la compilation décrite ci-dessus, avec Nec = les seuls types, noms et genres de la
     suffisante), puis necessaire_separee:affiner_compilation/2, qui remplace par ⊤ les atomes que le libellé ne donne que sous un marqueur
     facultatif (« sometimes », « usually »…) ou comme un des termes d'une alternative (« (or X) », « A or B »). Elle ne change ni la
     suffisante, ni le statut, ni les raisons propres, ni le type, ni la famille : elle affaiblit Nec et ajoute à la fin des raisons des
     notes limite_necessaire(R) (analyse_corrigee:note/1) quand la portée d'un marqueur est incertaine.
+    Une note de compilation (renforcement:note_de_compilation/1) est une note d'analyse (analyse_corrigee:note/1, liste fermée,
+    inchangée) ou une note de renforcement renforcee(Regle) (F-28, Q1 ; renforcement.pl ; docs/RENFORCEMENT_SUFFISANTE.md, R1) : elle
+    ne rend pas la compilation partielle. Aucune partie de ce module n'émet renforcee/1 (le registre des règles est vide) ; si une
+    raison finale en porte une dont la règle n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
+    (R3), il ne la rend ni compilee ni partielle en silence. Au codage une compilation renforcée est au plus etablissable (R4).
 */
 :- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0 ]).
 :- encoding(utf8).
@@ -78,6 +83,7 @@
 :- use_module(library(yall)).
 :- use_module(requetes).
 :- use_module(analyse_corrigee, []).
+:- use_module(renforcement, []).
 :- use_module(definitions, []).
 :- use_module(libelles_iconclass, []).
 :- use_module(interpretation, []).
@@ -88,26 +94,34 @@
 :- use_module(empreinte_code, []).
 
 compiler(N, L, Compilation) :-
-    compiler_sans_separation(N, L, [], C0),
-    necessaire_separee:affiner_compilation(C0, Compilation).         % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
+    compiler_brute(N, L, C0),
+    necessaire_separee:affiner_compilation(C0, Compilation),        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
+    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+    renforcement:controler_raisons(Raisons).                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
 
 % compiler_sans_garde_l11s(+N, +L, -Compilation) : INTERNE (non exporté ; appelé par fidelite:lever_verbes_seuls/3, qui décide B4 sur l'ensemble et ne
 % l'appelle que pour une ligne qui vérifie B1 à B3 et n'a aucune collision). compiler/3 SANS la garde evenement_sans_participant(V) (L11s, lot 1),
 % levée seulement si la suffisante est exactement evenement(v(V), Lemme) pour le verbe seul de la lecture (B3, fidelite:verbe_seul/3). Sans B4
-% vérifié, ne jamais l'appeler : il lève la garde sans collision.
+% vérifié, ne jamais l'appeler : il lève la garde sans collision. R3 (renforcement:controler_raisons/1) vaut aussi pour ce chemin.
 compiler_sans_garde_l11s(N, L, Compilation) :-
-    compiler_sans_separation(N, L, [l11s], C0),
-    necessaire_separee:affiner_compilation(C0, Compilation).
+    compiler_brute(N, L, [l11s], C0),
+    necessaire_separee:affiner_compilation(C0, Compilation),
+    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+    renforcement:controler_raisons(Raisons).
 
 % une récupération du lot 1 n'est tracée (note recuperee(_)) que sur une ligne qui devient compilee : toute autre garde les reste, sans trace
 retirer_recuperations(compilee, Rs, Rs) :- !.
 retirer_recuperations(_, Rs0, Rs) :- fidelite:sans_recuperation(Rs0, Rs).
 
-compiler_sans_separation(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
-    compiler_sans_separation_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons0, Famille)),
+% compiler_brute(+N, +L, -Compilation) : la compilation sans la séparation de Nec (F-5 (a)), sans garde levée
+compiler_brute(N, L, C) :- compiler_brute(N, L, [], C).
+
+% compiler_brute(+N, +L, +Levees, -Compilation) : Levees = [] ou [l11s] (lot 1) ; les notes recuperee(_) d'une ligne qui n'est pas compilee sont retirées
+compiler_brute(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+    compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons0, Famille)),
     retirer_recuperations(Statut, Raisons0, Raisons).
 
-compiler_sans_separation_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
     controler_morphologie,                                  % R5 : pas de lecture sans morphologie
     ( definitions:type_libelle(N, Type0) -> true ; Type0 = inconnu ),
     b_setval(definitions_langue, L),
@@ -121,22 +135,44 @@ compiler_sans_separation_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statu
             requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
             append([Es, Esn], Ef),
             Famille0 = Type,
-            (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
-            ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)])
-            ->  Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
-            ;   exclude(analyse_corrigee:note, Rs0, [])                     % compilee jusqu'ici : les corrections conservatrices
+            decision_de_statut(Ef, Rs0, Decision),
+            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
+            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+            ;   Decision == corriger                                         % compilee jusqu'ici : les corrections conservatrices
             ->  corrections_conservatrices(N, L, Type, F, Nv0, Nv),
-                (   memberchk(nouvelle(reference_textuelle), Nv)                % C7 : non prise en charge, jamais une requête
-                ->  Statut = non_prise_en_charge, Raisons = [reference_textuelle], Suff = aucune, Nec = aucune
-                ;   Nv == [] -> Statut = compilee, Raisons = Rs0, Suff = S0, Nec = N0
-                ;   Statut = partielle, Suff = S0, Nec = N0,
-                    findall(Rn, member(nouvelle(Rn), Nv), Rns0), sort(Rns0, Rns), append(Rs0, Rns, Raisons)
+                statut_apres_corrections(Nv, Rs0, Statut, Raisons),
+                (   Statut == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
+                ;   Suff = S0, Nec = N0
                 )
             ;   Statut = partielle, Raisons = Rs0, Suff = S0, Nec = N0
             ),
             (   Suff == aucune -> Famille = Famille0-aucune ; famille(Type, F, Famille) )
         )
     ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons = [echec], Famille = Type0-aucune
+    ).
+
+% decision_de_statut(+Mal_formees, +Raisons, -Decision) : la décision de statut de compiler/3 avant les corrections conservatrices, sur les
+% raisons (sans les « nouvelle(_) ») d'une requête qui existe. Prédicat pur (sans base), point d'injection des tests de branchement.
+%   invalide            la requête est mal formée (Mal_formees \== [])
+%   non_prise_en_charge une raison construction_negative(_) ou construction_modale(_)
+%   corriger            toutes les raisons sont des notes de compilation (renforcement:note_de_compilation/1, F-28 R1 : lemme_corrige/3,
+%                       renforcee/1…) : « compilee » jusqu'ici, les corrections conservatrices (C6, C7, C10, C11) restent à passer
+%   partielle           sinon : une raison n'est pas une note
+decision_de_statut(Ef, Rs0, Decision) :-
+    (   Ef \== [] -> Decision = invalide
+    ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)]) -> Decision = non_prise_en_charge
+    ;   exclude(renforcement:note_de_compilation, Rs0, []) -> Decision = corriger
+    ;   Decision = partielle
+    ).
+
+% statut_apres_corrections(+Nouvelles, +Raisons, -Statut, -RaisonsFinales) : le statut d'une compilation « compilee » jusqu'ici, après les
+% corrections conservatrices (Nouvelles : les nouvelle(_) de compiler_/7 et des détecteurs). Pur. Les notes de Raisons sont gardées
+% (R6) : C7 (nouvelle(reference_textuelle)) rend non_prise_en_charge avec [reference_textuelle] seul, sans les notes.
+statut_apres_corrections(Nv, Rs0, Statut, Raisons) :-
+    (   memberchk(nouvelle(reference_textuelle), Nv) -> Statut = non_prise_en_charge, Raisons = [reference_textuelle]
+    ;   Nv == [] -> Statut = compilee, Raisons = Rs0
+    ;   Statut = partielle,
+        findall(Rn, member(nouvelle(Rn), Nv), Rns0), sort(Rns0, Rns), append(Rs0, Rns, Raisons)
     ).
 
 % R5 : la morphologie (lemmes de WordNet, morphologie.pl) est exigée. Chargée par oedipamaas:charger_base/1 ; sans elle (module

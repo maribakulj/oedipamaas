@@ -2,7 +2,9 @@
         swipl outils/requetes/compiler_tout.pl BASE [LIMITE] [--sans-registre]
     Écrit BASE/requetes_index.pl : requete_compilee(N, Langue, Type, Suff, Nec, Statut, Raisons, Famille)
     (LIMITE : les LIMITE premières notations seulement, pour mesurer le temps). Comptes par statut sur la sortie
-    d'erreur.
+    d'erreur, puis (F-28, R7 ; docs/RENFORCEMENT_SUFFISANTE.md) les comptes de « compilee » en deux parts, par langue : les
+    équivalentes (sans note renforcee) et les renforcées (avec une note renforcee(_)), et les renforcées par règle ; la part renforcée
+    s'affiche toujours, nulle comprise (le registre, renforcement.pl, est vide à ce jour). Le calcul est renforcement:comptes_de_compilee/2 (la part de chaque ligne : renforcement:part_compilee/2 ; l'affichage dit aussi le total).
 
     Les corrections conservatrices C1 à C7, C10 et C11 (et R1 à R5, C12, C13) sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui
     comparent plusieurs compilations, sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir
@@ -31,11 +33,13 @@
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(empreinte_code)).
+:- use_module(socle(renforcement), []).
 
 main :-
     current_prolog_flag(argv, [Base|Opt0]),
     options(Opt0, Opt, Sans),
     verifier_registre(Base, Sans),                               % avant toute charge : l'erreur est immédiate
+    renforcement:controler_registre,                             % R3 : le registre des règles de renforcement est contrôlé (vide : rien à lire)
     oedipamaas:charger_base(Base),
     forall(member(F, ['/ressources.qlf', '/libelles_lus', '/definitions_index']), ( atom_concat(Base, F, C), load_files(C, []) )),
     use_module(socle(requetes_iconclass)),
@@ -73,6 +77,7 @@ main :-
     ecrire_empreinte_du_programme(Base, requetes_index, [], Params),
     findall(St, member(compilation(_, _, _, _, _, St, _, _), Cs), Sts), msort(Sts, Ss), clumped(Ss, Cl),
     format(user_error, "~w~n", [Cl]),
+    renforcement:comptes_de_compilee(Cs, Comptes), renforcement:afficher_comptes_de_compilee(user_error, Comptes),   % R7
     findall(N-L, ( member(compilation(N, L, _, _, _, partielle, Rs, _), Cs), member(defaut_de_ressource(_), Rs) ), Ds),
     findall(N-L, ( member(compilation(N, L, _, _, _, partielle, Rs, _), Cs), member(defaut_de_ressource_importe(_), Rs) ), Is),
     length(Ds, ND), length(Is, NI), format(user_error, "C14 : ~d lignes portent defaut_de_ressource, ~d defaut_de_ressource_importe~n", [ND, NI]),
@@ -111,8 +116,12 @@ releve_des_defauts(Base, Cs1, Cs, Opt) :-
     findall(M-A-B, member(l(M, _, _, A, B, _), Tout), Cp0), msort(Cp0, Cp1), clumped(Cp1, Comptes),
     format(user_error, "C14, relevé (motif-avant-après : nombre de lignes d'index) : ~w ; relevé : ~w~n", [Comptes, F]).
 
+% R3 bis (docs/RENFORCEMENT_SUFFISANTE.md) : une note renforcee(R) hors registre (renforcement(regle_hors_registre(R))) arrête le lot : elle est
+% relancée, elle ne devient pas une ligne « invalide ». Les autres exceptions gardent leur traitement.
 compiler_un(N-L, C) :-
-    (   catch(requetes_iconclass:compiler(N, L, C0), E, ( C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
+    (   catch(requetes_iconclass:compiler(N, L, C0), E,
+              ( renforcement:relancer_si_hors_registre(E),          % R3 bis : arrête le lot (sinon : réussit, et l'exception devient une ligne invalide)
+                C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
     ->  C = C0
     ;   C = compilation(N, L, inconnu, aucune, aucune, invalide, [echec], aucune)
     ).

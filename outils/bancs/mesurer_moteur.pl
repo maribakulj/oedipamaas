@@ -134,11 +134,11 @@ mesurer(K, La, Id, N, T, Phrases, Comp, Imax, Tmax, Wa, J) :-
     ;   Lecture = erreur, Fs = erreur
     ),
     statistics(cputime, T1), Tl is T1 - T0,
-    Comp = compilation(_, Lq, _, Su, _, St, _, Fa),
+    Comp = compilation(_, Lq, _, Su, _, St, Rs, Fa),
     (   Fs == erreur -> V = _{statut: erreur, etape: lecture}, Vj = []
     ;   catch(assertions:valider(Fs, Ev), _, Ev = [validation_impossible]), maplist(terme, Ev, Vj),
         (   Su == aucune -> V = _{statut: sans_requete, etape: compilation}
-        ;   evaluer(K, La, Lq, Fs, Su, St, Fa, Imax, Tmax, V)
+        ;   evaluer(K, La, Lq, Fs, Su, St, Fa, Rs, Imax, Tmax, V)
         )
     ),
     statistics(cputime, T2), Tn is T2 - T1,
@@ -148,7 +148,7 @@ mesurer(K, La, Id, N, T, Phrases, Comp, Imax, Tmax, Wa, J) :-
           temps: _{analyse_moyenne: Wa, lecture: Tl, noyau: Tn}}.
 
 % LT = La (la langue du texte, celle de doc/2 du graphe), LQ = Lq (celle de la compilation de la définition)
-evaluer(K, La, Lq, G, Su, St, Fa, Imax, Tmax, V) :-
+evaluer(K, La, Lq, G, Su, St, Fa, Rs, Imax, Tmax, V) :-
     catch(call_with_inference_limit(satisfaction:satisfaire(K, G, Su, [langue_requete(Lq), temps(Tmax)], R0), Imax, I), E,
           ( print_message(error, E), I = erreur(E) )),
     (   I == inference_limit_exceeded -> V = _{statut: incomplet, etape: noyau, detail: limite_d_inferences}
@@ -156,7 +156,7 @@ evaluer(K, La, Lq, G, Su, St, Fa, Imax, Tmax, V) :-
     ;   R0 = resultat(Ss, Els, Complet),
         partiel_json(Ss, Els, Pj), hypotheses_json(Ss, Els, Hj),
         etablissement(Ss, Et), ( memberchk(Ss, [etablie, etablie_sous_hypotheses]) -> natures_hypotheses(Els, Nj) ; Nj = [] ),
-        (   catch(codage:statut(K, G, Lq, Su, St, Fa, Ss, Els, Qu0, _), E2, ( print_message(error, E2), fail )) -> Qu = Qu0
+        (   catch(codage:statut_plafonne(K, G, Lq, Su, St, Fa, Ss, Els, Rs, Qu0, _), E2, ( print_message(error, E2), fail )) -> Qu = Qu0
         ;   Qu = erreur_de_qualification
         ),
         ( Els = [temps_depasse] -> Det = temps_depasse ; Det = Complet ),
