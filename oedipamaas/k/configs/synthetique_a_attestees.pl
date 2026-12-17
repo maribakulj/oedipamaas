@@ -5,8 +5,9 @@
 % (`fixture_campagne_a`, `fixture_campagne_b`) : le manifeste porte usage(tests) et aucun code tiré de ce K n'est exploitable. Une clôture
 % « attestée » ici est une attestation D'ESSAI ; une clôture « postulée » est un postulat nommé, jamais une attestation.
 % Composition (ksa_cas.pl, section « couche C », lot A1) : 30 individus ; 12 relations d'alias (8 attestées, 2 proposées, 2 contestées) ; 8 distinctions (6 attestées,
-% 2 proposées) ; 4 groupes d'homonymes ; 2 noms qui sont aussi des lemmes de l'extrait de CI ; 19 déclarations de clôture de désignation (6 attestées, 6 postulées,
-% 2 par les deux, 3 proposées, 2 non conformes à INV-X2 ; soit 13 relations jugées rd/4 et 8 postulats rp/3) ; 3 conflits F-2 déclarés (alias non certain contre distinction attestée), qui NE SONT PAS compilés (G-1).
+% 2 proposées) ; 4 groupes d'homonymes ; 2 noms qui sont aussi des lemmes de l'extrait de CI ; 17 déclarations de clôture de désignation (6 attestées, 6 postulées,
+% 2 par les deux, 3 proposées ; soit 11 relations jugées rd/4 et 8 postulats rp/3 ; AUCUNE non conforme à INV-X2 : adjudication du 17/12, les deux clôtures non conformes sont
+% dans la configuration négative synthetique_a_inv_x2.pl, car un K qui en porte une a une violation primaire et n'est pas chargeable) ; 3 conflits F-2 déclarés (alias non certain contre distinction attestée), qui NE SONT PAS compilés (G-1).
 % Les chemins sont relatifs à la racine du dépôt (comme ci.pl) :
 %     swipl oedipamaas/k/construire.pl --config oedipamaas/k/configs/synthetique_a_attestees.pl --sortie /home/user/donnees/campagne_a/KSA-1/couche_c/attestees_seules
 % Sorties de construction : sous /home/user/donnees/, jamais dans le dépôt.
@@ -154,8 +155,6 @@ config(relation_exhaustivite_designation, rd(r_clo_en_maelys, en, 'MAELYS', [i13
 config(relation_exhaustivite_designation, rd(r_clo_fr_nolwenn, fr, 'NOLWENN', [i14])).
 config(relation_exhaustivite_designation, rd(r_clo_en_ozanne, en, 'OZANNE', [i15])).
 config(relation_exhaustivite_designation, rd(r_clo_fr_perrine, fr, 'PERRINE', [i16])).
-config(relation_exhaustivite_designation, rd(r_clo_fr_gaudric, fr, 'GAUDRIC', [i23])).
-config(relation_exhaustivite_designation, rd(r_clo_en_solenn, en, 'SOLENN', [i18, i19])).
 config(relation_postulat, rp(p_c_hildegarde, exhaustivite_designation, [fr, 'HILDEGARDE', [i08]])).
 config(relation_postulat, rp(p_c_ivon, exhaustivite_designation, [en, 'IVON', [i09]])).
 config(relation_postulat, rp(p_c_paris, exhaustivite_designation, [fr, 'PARIS', [i21, i22]])).

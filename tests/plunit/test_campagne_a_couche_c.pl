@@ -13,14 +13,11 @@
 
     LES ÉCARTS SONT DES ÉCHECS. Un compte ou un fondement que le constructeur ne produit pas comme l'attendu l'a écrit fait échouer le test et écrit sur la
     sortie d'erreur la différence exacte (manque / en plus) ; l'attendu et la configuration ne sont pas ajustés pour faire passer (consigne du lot, § 3.3).
-    Un écart constaté à la rédaction (voir le rapport du lot) : les relations d'espèce `exhaustivite_designation` déclarées par
-    config(relation_exhaustivite_designation, rd(...)) ne sont jamais émises par le qualifier (oedipamaas/k/qualifier.pl : `RelsExD` est jugée mais n'est pas dans
-    le résultat), donc jamais compilées ni comptées (INV-X2), et un K qui porte des jugements sur elles est refusé par le chargeur du noyau
-    (qualifications_recalculees_differentes). Les tests du chargeur et des fondements par relation échouent donc tant que le constructeur n'est pas corrigé
-    (décision de l'orchestrateur : le constructeur n'est pas modifié dans ce lot).
-
-    Les attendus déclarés non déductibles par A1 (ksa_non_deductible/2) ne sont pas des attendus ici : le compteur `compiler_exhaustifs_designation` n'est
-    comparé qu'à ce que contient le K lui-même (cohérence interne), et la valeur produite est rapportée ; le champ du manifeste « deux sources » n'est pas testé.
+    ADJUDICATION DE L'ORCHESTRATEUR DU 17/12 (lot A6 bis) : la couche C se scinde en deux. La configuration principale (`synthetique_a`, `synthetique_a_attestees`) n'a AUCUNE clôture non conforme
+    à INV-X2 : elle se construit avec le code 0 et se charge. La configuration négative `synthetique_a_inv_x2` (mode complet) porte les deux clôtures non conformes (fr GAUDRIC [i23], en SOLENN
+    [i18, i19]) : construction code 1, violations INV-X2 primaires sur ces deux relations seulement, K non chargeable (SPECIFICATION_K.md, § 6.3, précision du 29/11 ; INV-X2). Motifs et règles :
+    tests/plunit/donnees_campagne_a/LISEZMOI.md. Le correctif G-8 du constructeur (le qualifier émet les relations `rd`) est en place ; les attendus que A1 déclarait non déductibles
+    (compteur `compiler_exhaustifs_designation`) sont écrits dans ksa_cas.pl d'après la spécification (§ 1.2, AFF-4), non d'après la sortie du constructeur.
 
     Aucune ressource hors du dépôt : ce fichier court dans la CI ordinaire. Les K construits vont dans des dossiers temporaires, jamais dans le dépôt. */
 :- use_module(library(plunit)).
@@ -45,7 +42,9 @@ racine(R) :- ici_(D), file_directory_name(D, D1), file_directory_name(D1, R).
 construire_pl(P) :- racine(R), directory_file_path(R, 'oedipamaas/k/construire.pl', P).
 fichier_config(complet, 'oedipamaas/k/configs/synthetique_a.pl').
 fichier_config(attestees_seules, 'oedipamaas/k/configs/synthetique_a_attestees.pl').
+fichier_config(inv_x2, 'oedipamaas/k/configs/synthetique_a_inv_x2.pl').      % la configuration négative (adjudication du 17/12)
 jugements_fichier('oedipamaas/k/configs/jugements_synthetique_a.pl').
+jugements_fichier_inv_x2('oedipamaas/k/configs/jugements_synthetique_a_inv_x2.pl').
 modes([complet, attestees_seules]).
 
 % construire(+Nom, +Mode, -Dossier, -Code) : une construction par commande, dans un dossier temporaire neuf (mémorisée par nom)
@@ -58,7 +57,7 @@ construire(Nom, Mode, Dossier, Code) :-
         read_string(O, _, _), read_string(E, _, Err), close(O), close(E),
         process_wait(Pid, Statut),
         (   Statut = exit(Code) -> true ; Code = Statut ),
-        (   Code == 0 -> true ; format(user_error, "construction de K (~w) : ~w~n~s~n", [Mode, Statut, Err]) ),
+        (   ( Code == 0 ; Nom == inv_x2 ) -> true ; format(user_error, "construction de K (~w) : ~w~n~s~n", [Mode, Statut, Err]) ),
         assertz(dossier_(Nom, Dossier)), assertz(code_(Nom, Code))
     ).
 
@@ -69,6 +68,7 @@ termes_k(Mode, Ts) :- ( cache_k(Mode, Ts0) -> Ts = Ts0 ; dossier(Mode, D), direc
 manifeste(Mode, M) :- dossier(Mode, D), directory_file_path(D, 'manifeste.pl', F), lire_termes(F, manifeste, M).
 violations(Mode, Vs) :- dossier(Mode, D), directory_file_path(D, 'violations.pl', F), lire_termes(F, violations, Vs).
 config_termes(Mode, Cfg) :- racine(R), fichier_config(Mode, C), directory_file_path(R, C, F), lire_termes(F, config, Cfg).
+jugements_termes_inv_x2(Js) :- racine(R), jugements_fichier_inv_x2(J), directory_file_path(R, J, F), lire_termes(F, jugements, Js).
 jugements_termes(Js) :- racine(R), jugements_fichier(J), directory_file_path(R, J, F), lire_termes(F, jugements, Js).
 
 preparer :-
@@ -195,13 +195,17 @@ statut_d(Js, Sel, St) :-
     ;   Ss == [attestee, rejetee] -> St = contestee
     ).
 
-% les clôtures déclarées : 19 déclarations (6 attestées, 6 postulées, 2 par les deux, 3 proposées, 2 non conformes) = 13 relations jugées (rd) + 6 postulats seuls ; 8 postulats complets cités (rp)
-test(dix_neuf_declarations_de_cloture_treize_relations_et_huit_postulats_cites) :-
+% les clôtures déclarées : 17 déclarations (6 attestées, 6 postulées, 2 par les deux, 3 proposées ; 0 non conforme : adjudication du 17/12) = 11 relations jugées (rd) + 6 postulats seuls ; 8 postulats complets cités (rp)
+test(dix_sept_declarations_de_cloture_onze_relations_et_huit_postulats_cites) :-
     config_termes(complet, Cfg), jugements_termes(Js),
-    findall(L-Cle-Is, member(config(relation_exhaustivite_designation, rd(_, L, Cle, Is)), Cfg), Rd), length(Rd, 13),
+    findall(L-Cle-Is, member(config(relation_exhaustivite_designation, rd(_, L, Cle, Is)), Cfg), Rd), length(Rd, 11),
     findall(L-Cle-Is, ( ksa_cas_t:ksa_c_cloture(L, Cle, Is, D, _), D \= postulat(_) ), RdA),
     egal(relations_de_cloture, RdA, Rd),
-    aggregate_all(count, ksa_cas_t:ksa_c_cloture(_, _, _, _, _), 19),
+    aggregate_all(count, ksa_cas_t:ksa_c_cloture(_, _, _, _, _), 17),
+    % aucune des deux clôtures non conformes à INV-X2 (ni de leurs jugements) dans la configuration principale
+    forall(ksa_cas_t:ksa_c_cloture_inv_x2(L0, C0, _, _, _),
+           (   \+ member(config(relation_exhaustivite_designation, rd(_, L0, C0, _)), Cfg),
+               \+ member(jugement(_, exhaustivite_designation(L0, C0), _, _, _, _, _, _, _, _), Js) )),
     findall(P-[L, Cle, Is], member(config(relation_postulat, rp(P, exhaustivite_designation, [L, Cle, Is])), Cfg), Rp),
     findall(P-[L, Cle, Is], ( ksa_cas_t:ksa_c_cloture(L, Cle, Is, D, _), ( D = postulat(P) ; D = relation_et_postulat(P) ) ), RpA),
     egal(relations_de_postulat, RpA, Rp), length(Rp, 8),
@@ -244,17 +248,26 @@ test(compiler_distincts_6, [forall(member(Mode, [complet, attestees_seules]))]) 
 test(relations_d_individus_non_attestees_6_g1, [forall(member(Mode, [complet, attestees_seules]))]) :-
     ksa_cas_t:ksa_c_attendu(compiler_relations_d_individus_non_attestees, Mode, A, _),
     compte(Mode, compiler_relations_d_individus_non_attestees, N), egal_nombre(non_attestees(Mode), A, N).
-test(exhaustivites_designation_non_conformes_2_inv_x2, [forall(member(Mode, [complet, attestees_seules]))]) :-
+test(exhaustivites_designation_non_conformes_0_adjudication_17_12, [forall(member(Mode, [complet, attestees_seules]))]) :-
     ksa_cas_t:ksa_c_attendu(compiler_exhaustivites_designation_non_conformes, Mode, A, _),
     compte(Mode, compiler_exhaustivites_designation_non_conformes, N), egal_nombre(non_conformes(Mode), A, N).
 test(cles_ambigues_6_rapport_seulement, [forall(member(Mode, [complet, attestees_seules]))]) :-
     ksa_cas_t:ksa_c_attendu(cle_ambigue_k, Mode, A, _),
     termes_k(Mode, Ts), aggregate_all(count, member(cle_ambigue_k(_, _, _), Ts), N), egal_nombre(cle_ambigue_k(Mode), A, N),
     compte(Mode, compiler_cles_ambigues_rapport, N).
-% compiler_exhaustifs_designation : NON déductible par A1 (ksa_non_deductible/2) : aucun attendu ; seule la cohérence interne (le manifeste compte les faits du K)
+% compiler_exhaustifs_designation : 19 (complet) et 16 (attestees_seules) : un fait par source (SPEC_CAMPAGNE_A.md § 1.2, lignes rd et rp ; AFF-4 « le manifeste compte les deux sources »)
+test(compiler_exhaustifs_designation_un_fait_par_source_19_16, [forall(member(Mode, [complet, attestees_seules]))]) :-
+    ksa_cas_t:ksa_c_attendu(compiler_exhaustifs_designation, Mode, A, _), compte(Mode, compiler_exhaustifs_designation, N), egal_nombre(compiler_exhaustifs_designation(Mode), A, N).
+% cohérence interne : le compteur compte les faits exhaustif_designe_k du K lui-même
 test(le_compteur_d_exhaustifs_de_designation_compte_les_faits_du_k, [forall(member(Mode, [complet, attestees_seules]))]) :-
     termes_k(Mode, Ts), aggregate_all(count, member(exhaustif_designe_k(_, _, _), Ts), N),
     compte(Mode, compiler_exhaustifs_designation, C), egal_nombre(compteur_exhaustifs(Mode), N, C).
+% AFF-4 : une clôture par relation ET postulat compte deux sources (deux faits pour la même clé), une clôture à une seule source en compte une
+test(aff4_une_cloture_par_les_deux_sources_est_comptee_deux_fois, [forall(member(Mode, [complet, attestees_seules]))]) :-
+    termes_k(Mode, Ts),
+    findall(L-C-N, ( ksa_cas_t:ksa_c_cloture(L, C, _, D, _), D \= relation_proposee, ( D = relation_et_postulat(_) -> N = 2 ; N = 1 ) ), Att),
+    findall(L-C-N, ( member(L-C-_, Att), aggregate_all(count, member(exhaustif_designe_k(L, C, _), Ts), N) ), Obt),
+    egal(sources_par_cloture(Mode), Att, Obt).
 
 % G-1 et G-7 : zéro conflit F-2 compilé, STRUCTUREL (le constructeur ne compile aucun alias ni aucune distinction non attestés) ; ce n'est pas une mesure
 test(zero_conflit_f2_compile_structurel, [forall(member(Mode, [complet, attestees_seules]))]) :-
@@ -324,11 +337,6 @@ test(inv_x2_la_liste_declaree_egale_le_domaine_compile, [forall(member(Mode, [co
     forall(member(exhaustif_designe_k(L, C, _), Ts),
            (   findall(I, member(designe_k(L, C, I, _), Ts), Dom0), sort(Dom0, Dom), Dom \== [],
                ksa_cas_t:ksa_c_cloture(L, C, Is, _, conforme), sort(Is, Dom) )).
-% INV-X2 : une clôture non conforme n'est pas compilée (ni sous son nom ni sous un autre)
-test(inv_x2_une_cloture_non_conforme_n_est_pas_compilee, [forall(member(Mode, [complet, attestees_seules]))]) :-
-    termes_k(Mode, Ts),
-    forall(ksa_cas_t:ksa_c_cloture(L, C, _, _, non_conforme), \+ member(exhaustif_designe_k(L, C, _), Ts)).
-
 % AFF-4 : les fondements des clôtures, par genre de déclaration (ksa_c_fondement_attendu/4) ; fondement compilé d'une clôture, ou non_compilee / invisible
 fondement_obtenu(Ts, L, C, Resultat) :-
     (   \+ member(exhaustif_designe_k(L, C, _), Ts) -> ( member(fondement_k(exhaustif(designe(L, C)), _), Ts) -> Resultat = fondement_sans_fait ; Resultat = non_compilee_ou_invisible )
@@ -351,13 +359,11 @@ genre(relation, conforme, relation).
 genre(relation_et_postulat(_), conforme, relation_et_postulat).
 genre(postulat(_), conforme, postulat).
 genre(relation_proposee, conforme, proposee).
-genre(_, non_conforme, non_conforme).
 
 test(aff4_une_cloture_attestee_par_relation_a_le_fondement_attestee, [forall(member(Mode, [complet, attestees_seules]))]) :- aff4(relation, Mode).
 test(aff4_une_cloture_par_relation_et_postulat_a_le_fondement_attestee, [forall(member(Mode, [complet, attestees_seules]))]) :- aff4(relation_et_postulat, Mode).
 test(aff4_une_cloture_postulee_seule_a_le_fondement_postulat_jamais_attestee, [forall(member(Mode, [complet, attestees_seules]))]) :- aff4(postulat, Mode).
 test(aff4_une_cloture_proposee_est_une_hypothese_en_complet_invisible_en_attestees, [forall(member(Mode, [complet, attestees_seules]))]) :- aff4(proposee, Mode).
-test(aff4_une_cloture_non_conforme_n_a_aucun_fait, [forall(member(Mode, [complet, attestees_seules]))]) :- aff4(non_conforme, Mode).
 
 % MC1 (AFF-4) : aucune clôture déclarée seulement par postulat n'est présentée comme attestée, ni l'inverse ; le postulat est celui de la déclaration
 test(aucune_cloture_postulee_n_est_presentee_comme_attestee, [forall(member(Mode, [complet, attestees_seules]))]) :-
@@ -400,5 +406,66 @@ test(un_code_etabli_tire_de_ce_k_n_est_pas_exploitable, [forall(member(Mode, [co
     get_dict(exploitable, Expl, false), get_dict(raison, Expl, R),
     atom_string(Raison, Rs), split_string(R, "'", "", Parts), atomic_list_concat(Parts, ' ', R1), atom_string(R1, R2),
     once(sub_string(R2, _, _, _, Rs)).      % l'attendu de A1 s'écrit « K d essai » (sans apostrophe, comme les autres textes d'attendus)
+
+% === la configuration négative `synthetique_a_inv_x2` (adjudication du 17/12) ==================================================================
+% SPECIFICATION_K.md : INV-X2 (liste déclarée différente de l'inventaire compilé : le fait n'est pas compilé, la violation est rapportée) ; la violation est primaire ;
+% « un K qui a une violation primaire n'est pas chargeable » (§ 6.3, précision du 29/11).
+test(neg_construction_code_1) :-
+    ksa_cas_t:ksa_c_attendu_inv_x2(construction_code, A, _), construire(inv_x2, inv_x2, _, Code), egal_nombre(construction_code_inv_x2, A, Code).
+test(neg_exactement_deux_violations_primaires_inv_x2_sur_les_deux_relations) :-
+    violations(inv_x2, Vs),
+    findall(L-C-D-K, member(violation('INV-X2', primaire, relation(_), liste_declaree_differente_designation(L, C, declares(D), compiles(K))), Vs), Obt),
+    ksa_cas_t:ksa_c_attendu_inv_x2(violations_primaires_inv_x2, Att, _),
+    egal(violations_inv_x2, Att, Obt),
+    % aucune autre violation primaire ni dérivée
+    findall(V, ( member(V, Vs), V = violation(R, N, _, _), N \== signalement, \+ ( R == 'INV-X2', N == primaire ) ), Autres),
+    (   Autres == [] -> true ; format(user_error, "~nECART autres violations (inv_x2) : ~q~n", [Autres]), fail ).
+test(neg_les_deux_relations_en_cause_sont_celles_des_clotures_non_conformes) :-
+    termes_k(inv_x2, Ts), violations(inv_x2, Vs),
+    forall(( ksa_cas_t:ksa_c_cloture_inv_x2(L, C, _, _, _) ),
+           (   member(violation('INV-X2', primaire, relation(R), liste_declaree_differente_designation(L, C, _, _)), Vs),
+               member(relation(R, exhaustivite_designation, [L, C, _], _, _, _), Ts) )).
+test(neg_compteur_des_non_conformes_2) :-
+    ksa_cas_t:ksa_c_attendu_inv_x2(compiler_exhaustivites_designation_non_conformes, A, _),
+    compte(inv_x2, compiler_exhaustivites_designation_non_conformes, N), egal_nombre(non_conformes_inv_x2, A, N).
+test(neg_le_manifeste_compte_deux_primaires_et_aucune_derivee) :-
+    manifeste(inv_x2, M), memberchk(violations(P, D, _), M), egal_nombre(primaires_manifeste, 2, P), egal_nombre(derivees_manifeste, 0, D).
+test(neg_aucun_exhaustif_designe_k_pour_ces_deux_cles_et_aucune_autre_cle_perdue) :-
+    termes_k(inv_x2, Ts),
+    ksa_cas_t:ksa_c_attendu_inv_x2(sans_exhaustif_designe_k, Cles, _),
+    forall(member(L-C, Cles), \+ member(exhaustif_designe_k(L, C, _), Ts)),
+    forall(member(L-C, Cles), \+ member(fondement_k(exhaustif(designe(L, C)), _), Ts)),
+    % les 17 autres clôtures conformes sont compilées comme dans la configuration complète (rien d'autre n'est perdu) ; en GAUDRIC reste compilé
+    memberchk(exhaustif_designe_k(en, 'GAUDRIC', _), Ts),
+    forall(ksa_cas_t:ksa_c_cloture(L, C, _, _, conforme), member(exhaustif_designe_k(L, C, _), Ts)).
+test(neg_le_k_n_est_pas_chargeable_k_non_chargeable_primaires_2) :-
+    dossier(inv_x2, D),
+    ksa_cas_t:ksa_c_attendu_inv_x2(chargeur, k_non_chargeable(primaires(Np)), _),
+    catch(( connaissances_k:charger(D), Obt = charge ), error(E, _), Obt = E),
+    (   Obt = k_lecture('INV-C3', violations, k_non_chargeable(primaires(Np), derivees(_))) -> true
+    ;   format(user_error, "~nECART chargeur (inv_x2) : attendu k_non_chargeable(primaires(~w), ...), obtenu ~q~n", [Np, Obt]), fail ).
+% la vue de la configuration négative = la vue attendue (les deux non conformes n'y sont jamais compilées)
+test(neg_la_vue_compilee_egale_la_vue_attendue) :-
+    termes_k(inv_x2, Ts), vue_compilee(Ts, Obt), attendue(inv_x2, Att), egal(vue_croisee(inv_x2), Att, Obt).
+% la configuration négative ne diffère de la complète que par les deux clôtures non conformes (et leur jugements), le nom, le K nommé et les chemins
+test(neg_la_configuration_ne_differe_de_la_complete_que_par_les_deux_clotures_non_conformes) :-
+    config_termes(inv_x2, N), config_termes(complet, C),
+    findall(rd(E, L, Cl, Is), member(config(relation_exhaustivite_designation, rd(E, L, Cl, Is)), N), RdN0), sort(RdN0, RdN),
+    findall(rd(E, L, Cl, Is), member(config(relation_exhaustivite_designation, rd(E, L, Cl, Is)), C), RdC0), sort(RdC0, RdC),
+    ord_subtract(RdN, RdC, EnPlus), ord_subtract(RdC, RdN, EnMoins),
+    findall(L-Cl-Is, member(rd(_, L, Cl, Is), EnPlus), Plus),
+    findall(L-Cl-Is, ksa_cas_t:ksa_c_cloture_inv_x2(L, Cl, Is, _, _), Att),
+    egal(rd_en_plus, Att, Plus), EnMoins == [],
+    % tout le reste de la configuration est identique (sauf nom, jugements, fichier de rédaction, K nommé)
+    findall(T, ( member(T, N), \+ T = config(relation_exhaustivite_designation, _), \+ T = config(nom_de_la_configuration, _), \+ T = config(jugements, _),
+                 \+ T = config(redaction_fichier, _), \+ T = k_nomme(_, _, _, _, _, _) ), RN),
+    findall(T, ( member(T, C), \+ T = config(relation_exhaustivite_designation, _), \+ T = config(nom_de_la_configuration, _), \+ T = config(jugements, _),
+                 \+ T = config(redaction_fichier, _), \+ T = k_nomme(_, _, _, _, _, _) ), RC),
+    egal(reste_de_la_configuration, RC, RN),
+    % les jugements : ceux de la principale, plus ceux des deux clôtures non conformes
+    jugements_termes(J1), jugements_termes_inv_x2(J2),
+    findall(E, ( member(E, J2), \+ memberchk(E, J1) ), Sup), length(Sup, 2),
+    forall(ksa_cas_t:ksa_c_cloture_inv_x2(L, Cl, _, _, _), ( member(jugement(_, exhaustivite_designation(L, Cl), attestee, _, _, _, _, _, _, _), Sup) )),
+    forall(member(E, J1), memberchk(E, J2)).
 
 :- end_tests(ksa_couche_c).
