@@ -383,6 +383,33 @@ sens ; elle avait servi à juger fidèles 11 lignes F1 du lot 1.
   licence ; les fichiers exclus ne sont pas publiés.
 - **Reste ouvert :** la licence du reste de l'archive de données.
 
+## XI. Chantier R : connaissances narratives implicites (18/12)
+
+L'étude est hors dépôt : la copie de travail est dans `/home/user/donnees/etudes/chantier_recits/` et l'archive publique
+dans `etudes_1812/chantier_recits/` sur la branche `donnees/banc-graphes`. La question est au § 7 de
+`R4_architectures/PROPOSITIONS_V2.md`, et le constat est l'écart E1 de `R1A_audit/AUDIT.md` : `genre: "titre"` fait du
+titre une prémisse `affirme`/`represente`. Mesuré sur le banc R (développement, C3), cela donne 82 transferts vers la
+figure.
+
+### F-37. Le sens de `genre: "titre"` (Q-R1, E1)
+- **Date :** 18/12. **Auteur :** propriétaire. **État :** décidée ; mise en œuvre dans le lot D0.
+- **Options :**
+  - (a) une déclaration de titre, routée hors du processus de figure (S0) ;
+  - (b) un genre sans effet, documenté ;
+  - (c) un refus.
+- **Décision :** **(a).** Un texte de genre `titre` est la déclaration du titre de l'œuvre. Il n'entre pas dans le
+  processus de figure. Aucune assertion `affirme`/`represente` n'est tirée d'un titre (D15/I2 : un titre n'est pas une
+  preuve de figuration).
+- **Conséquences :**
+  - **Effet écrit d'avance (X0-titre) :** la sortie de figure ne dépend ni du titre ni du sujet déclaré. Les écarts
+    connus sous 16e54e6 doivent disparaître : `r_1_10` (fils-prodigue-taverne-F6.en), puis 34F et 41A1
+    (mort-harold-F7.fr). Il ne doit rester aucun transfert C3.
+  - **Test existant :** `test_bout_en_bout.pl:54-56`, qui porte sur le chemin historique, est relu.
+  - **Lecture du titre :** elle relève du canal documentaire (A⁻), qui dépend de Q-R3, Q-R4 et Q-R15.
+- **Non tranché ici :**
+  - Q-R2 : les autres genres non descriptifs, dont `notice` (C4), et la sous-question `inconnu` ;
+  - Q-R0, Q-R13 et les suivantes.
+
 ---
 
 ## Questions ouvertes (non tranchées)
