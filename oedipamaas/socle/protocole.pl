@@ -19,6 +19,9 @@
     conditions ; la liste fermée de six natures ; qualification.connaissances_non_attestees et connaissances_contestees en
     listes (null reste réservé à noyau-0.3) ; qualification.postulats ; diagnostic.preuves_avant_interruption (Q3).
 
+    F-37 (18/12, additif : la version ne change pas) : par document 1.3, `declarations` {titre} (la déclaration de titre, rendue telle quelle ;
+    absent sans titre) et `figure` (« sans_description » : le document n'a pas de texte de figure ; aucun code), tous deux facultatifs.
+
     lire_entree(+Dict, -Resultat, +GenreParDefaut)
         Resultat : ok(Doc) (Doc : _{id, texte|titre|description, langue, genre, options}, langue et genre en atomes,
                    les options en dict avec budget, delai_ms, diagnostic, usages éventuels)
@@ -256,7 +259,9 @@ champs_du_document(D, Tous) :-
     Base = [protocole, document, raisonneur, qualification, versions, complet, interruption, codes, ecartes,
             diagnostic, couts_ms, erreur, historique],
     (   depuis_1_2(D) -> append(Base, [usages_filtres], Tous1) ; Tous1 = Base ),
-    (   depuis_1_3(D) -> append(Tous1, [complet_diagnostic, interruption_diagnostique], Tous) ; Tous = Tous1 ).
+    % F-37 (additif, sans changer la version : un document sans titre et avec description garde la même sortie) : `declarations` et `figure`,
+    % facultatifs, sur les documents 1.3 que la commande écrit
+    (   depuis_1_3(D) -> append(Tous1, [complet_diagnostic, interruption_diagnostique, declarations, figure], Tous) ; Tous = Tous1 ).
 
 racine(D, E) :- \+ is_dict(D), err('', "objet attendu", E).
 racine(D, E) :-
@@ -287,6 +292,8 @@ racine(D, E) :- is_dict(D), enfant('', D, diagnostic, c_diagnostic(D), E).
 racine(D, E) :- is_dict(D), enfant('', D, couts_ms, sauf_erreur(D, c_couts(D)), E).
 racine(D, E) :- is_dict(D), enfant('', D, historique, c_historique(D), E).
 racine(D, E) :- is_dict(D), enfant('', D, usages_filtres, c_usages_filtres(D), E).
+racine(D, E) :- is_dict(D), depuis_1_3(D), enfant('', D, declarations, c_declarations, E).
+racine(D, E) :- is_dict(D), depuis_1_3(D), enfant('', D, figure, c_figure(D), E).
 racine(D, E) :- is_dict(D), \+ get_dict(historique, D, _), absence_d_historique(D, E).
 racine(D, E) :- is_dict(D), coherence_document(D, E).
 
@@ -723,6 +730,24 @@ c_usage(Ch, U, E) :-
     ;   enfant(Ch, U, nature, t_vocabulaire_chaines(["presentation"]), E)
     ).
 c_classe_d_usage(Ch, X, E) :- usages_de_sortie(Vs), t_vocabulaire(Vs, Ch, X, E).
+
+% F-37 : declarations : {titre} (la déclaration de titre du document, rendue telle quelle : une chaîne non vide) ; absent sans titre.
+% figure : « sans_description » seulement (liste fermée) : le document n'a pas de texte de figure (titre seul), rien n'a été lu ni raisonné :
+% aucun code, aucun écart, complet, sans interruption
+c_declarations(Ch, X, E) :-
+    (   X == null -> err(Ch, "objet attendu", E)
+    ;   objet(Ch, X, [titre], [], E)
+    ;   enfant(Ch, X, titre, t_chaine, E)
+    ).
+c_figure(D, Ch, X, E) :-
+    (   \+ X == "sans_description" -> err(Ch, "valeur hors vocabulaire (sans_description)", E)
+    ;   noeud(D, erreur, null),
+        (   \+ noeud(D, codes, []) -> err(codes, "un document sans description n'a aucun code", E)
+        ;   \+ noeud(D, ecartes, []) -> err(ecartes, "un document sans description n'a aucun écart", E)
+        ;   \+ noeud(D, complet, true) -> err(complet, "un document sans description est complet (rien n'a été interrompu)", E)
+        ;   \+ noeud(D, interruption, null) -> err(interruption, "un document sans description n'a pas d'interruption", E)
+        )
+    ).
 
 % usages_filtres : {retenus, omis} ; retenus, une liste non vide de classes sans doublon ; omis, un entier >= 0 pour chaque classe non
 % retenue (et seulement elles)

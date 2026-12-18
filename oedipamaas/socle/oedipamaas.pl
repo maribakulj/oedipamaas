@@ -37,7 +37,9 @@
     que le point d'entrée)
 */
 :- module(oedipamaas, [ analyser_documents/3,  % +Base, +Documents (dicts), -Resultats (dicts)
-                        texte_et_titre/3,      % +Document, -Texte analysé, -Fin du titre (0 sans titre)
+                        texte_et_titre/3,      % +Document, -Texte analysé, -Fin du titre (0 sans titre) : CHEMIN HISTORIQUE et outils, jamais le noyau
+                        texte_de_figure/2,     % +Document, -Texte de figure (le chemin du noyau ; échoue s'il n'y en a pas) : F-37
+                        declaration_de_titre/2, % +Document, -Déclaration de titre rendue telle quelle (échoue s'il n'y en a pas) : F-37
                         main/1,                % +Argv : la commande (socle/commande.pl)
                         charger_requetes/2,    % +Base, -Statut : requetes_index par son .qlf (valide, ou régénéré)
                         controler_index_requetes/1,  % +Base : l'index a été produit par le code chargé, ou refus (index_perime)
@@ -137,6 +139,7 @@ usage(Texte) :-
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
   --entree, --sortie   un lot : un document JSON par ligne ; SORTIE.jsonl et SORTIE.manifeste.json
   --genre G            le genre des documents sans genre : titre, cartel, notice, description, savant, inconnu (par défaut)
+                       (noyau : avec le genre titre, le texte est le titre de l'œuvre, rendu tel quel dans `declarations`, jamais lu)
   --raisonneur R       noyau (par défaut : le noyau 0.4, non qualifié pour la production) ou historique-t1t2 (la baseline)
   --k K                le K du noyau : historique (par défaut : WordNet et WOLF par l'adaptateur du K historique, sans aucune
                        convention) ou le dossier d'un K compilé (construire.pl), refusé s'il n'est pas chargeable
@@ -705,8 +708,8 @@ echauffer_langue(L, T, KInfo) :-
     ( KInfo == aucun -> domain_error(k_du_noyau, aucun) ; true ),
     udpipe:analyser_lot([T], L, [Phrases]),
     interpretation:interpreter(T, L, inconnu, 0, Phrases, Fs0),
-    dit_par_le_titre(0, Fs0, Fs), assertions:valider(Fs, []),
-    codage:coder(L, Fs, indexe, [budget(100), k(KInfo.module)], Codes),
+    assertions:valider(Fs0, []),
+    codage:coder(L, Fs0, indexe, [budget(100), k(KInfo.module)], Codes),
     kctx_de(KInfo.module, KInfo.usage, KCtx),
     codes_vers_json(L, reglage(100, 1, []), Codes, KCtx, _).
 
@@ -911,16 +914,23 @@ lecture_par_langue(Items, Analyses) :-
     list_to_assoc(Analyses0, Analyses).
 
 analyse_de_langue(Items, L, As) :-
-    findall(N-T, ( member(item(N, ok(D)), Items), get_dict(langue, D, L), texte_et_titre(D, T, _) ), Paires),
+    % F-37 : seul le texte de figure est lu (texte_de_figure/2) ; un titre n'est jamais analysé. Un document sans texte de figure (titre
+    % seul, ou texte de genre titre) n'est pas envoyé à l'analyseur : son entrée est N-sans_description (R5)
+    findall(N-T, ( member(item(N, ok(D)), Items), get_dict(langue, D, L), texte_de_figure(D, T) ), Paires),
+    findall(N-sans_description, ( member(item(N, ok(D)), Items), get_dict(langue, D, L), \+ texte_de_figure(D, _) ), Sans),
     pairs_keys_values(Paires, Ns, Ts), length(Ns, Nb),
-    get_time(T0),
-    (   catch(udpipe:analyser_lot(Ts, L, Ps), Err, ( message_texte(Err, Msg), Ps = erreur(Msg) ))
-    ->  true
-    ;   Ps = erreur("l'analyseur a échoué")
-    ),
-    get_time(T1), Part is (T1 - T0) / max(1, Nb),
-    (   Ps = erreur(Msg1) -> findall(N-erreur(Msg1), member(N, Ns), As)
-    ;   findall(N-analyse(P, Part), ( nth1(I, Ns, N), nth1(I, Ps, P) ), As)
+    (   Ts == []
+    ->  As = Sans                                    % aucun texte à lire dans cette langue : l'analyseur n'est pas appelé
+    ;   get_time(T0),
+        (   catch(udpipe:analyser_lot(Ts, L, Ps), Err, ( message_texte(Err, Msg), Ps = erreur(Msg) ))
+        ->  true
+        ;   Ps = erreur("l'analyseur a échoué")
+        ),
+        get_time(T1), Part is (T1 - T0) / max(1, Nb),
+        (   Ps = erreur(Msg1) -> findall(N-erreur(Msg1), member(N, Ns), As0)
+        ;   findall(N-analyse(P, Part), ( nth1(I, Ns, N), nth1(I, Ps, P) ), As0)
+        ),
+        append(As0, Sans, As)
     ).
 
 ligne_noyau(Ctx, Vs, _, item(_, erreur(Id, Code, Champ, Msg)), Ligne-m(erreur)) :- !,
@@ -933,10 +943,22 @@ ligne_noyau(Ctx, Vs, Analyses, item(N, ok(Doc)), Ligne-Mes) :-
 traiter_un_noyau(Ctx, Vs0, Doc, A, L, Mes) :-
     % la langue du texte et celle des requêtes du document (le noyau lit les requêtes compilées dans la langue du document)
     atom_string(Doc.langue, LS), Vs = Vs0.put(langues, _{texte: LS, requete: LS}),
-    traiter_un_noyau_(Ctx, Vs, Doc, A, L, Mes).
+    traiter_un_noyau_(Ctx, Vs, Doc, A, L0, Mes),
+    avec_declaration(Doc, L0, L).
+
+% F-37 : la déclaration de titre du document, rendue telle quelle (sans analyse), dans le champ additif `declarations` ({titre: chaîne}) ;
+% absente (aucun champ) quand le document n'a pas de titre : la sortie d'un document sans titre ne change pas d'un octet
+avec_declaration(Doc, L0, L) :-
+    (   declaration_de_titre(Doc, T) -> L = L0.put(declarations, _{titre: T}) ; L = L0 ).
 
 traiter_un_noyau_(Ctx, Vs, Doc, erreur(Msg), L, m(erreur)) :- !,
     ligne_en_erreur(Ctx, Vs, Doc.id, analyse_impossible, langue, Msg, L).
+% R5 (F-37) : un document sans texte de figure (titre seul, ou texte de genre titre sans description) : ni lecteur ni noyau, aucun code,
+% rien d'interrompu ; la sortie dit « figure : sans_description »
+traiter_un_noyau_(Ctx, Vs, Doc, sans_description, L, m(Couts, 0.0)) :- !,
+    diagnostic_du_document(Ctx, Doc, Diag),
+    mapmap_ms([lecture-0.0, compilation-0.0, indexation-0.0, raisonnement-0.0, verification-0.0], Couts),
+    document_du_calcul(Ctx, Vs, Doc, sans_description, 0, lecture, Couts, Diag, L).
 traiter_un_noyau_(Ctx, Vs, Doc, analyse(Phrases, Part), L, Mes) :-
     remettre_couts,
     delai_du_document(Ctx, Doc, Delai), budget_du_document(Ctx, Doc, Budget),
@@ -981,6 +1003,13 @@ document_du_calcul(_, Vs, Doc, ok(Codes0, Ecartes, SansSuff, Complet, Cause, Pha
     enveloppe(Doc.id, "noyau-0.4", Q, Vs,
               _{complet: Complet, complet_diagnostic: CompletDiag, interruption: Int, interruption_diagnostique: IntDiag,
                 codes: Codes, ecartes: Ec, diagnostic: Dg, couts_ms: Couts, erreur: null}.put(Filtres), L).
+document_du_calcul(_, Vs, Doc, sans_description, _, _, Couts, Diag, L) :- !,
+    qualification_du_noyau(Q),
+    diagnostic_de_sortie(Diag, [], [], Dg),
+    usages_du_document(Doc, [], Codes, Filtres),
+    enveloppe(Doc.id, "noyau-0.4", Q, Vs,
+              _{complet: true, complet_diagnostic: true, interruption: null, interruption_diagnostique: null,
+                codes: Codes, ecartes: [], diagnostic: Dg, couts_ms: Couts, erreur: null, figure: "sans_description"}.put(Filtres), L).
 document_du_calcul(_, Vs, Doc, interrompu(Phase), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     atom_string(Phase, PhaseS),
@@ -1046,11 +1075,13 @@ phase_d_interruption(P, S) :- ( phases_interruption(Ps), memberchk(P, Ps) -> ato
 calcul_noyau(Ctx, Doc, Phrases, Budget, Delai, Diag, Res) :-
     catch(calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, Diag, Res), soft(Phase), Res = interrompu(Phase)).
 calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
-    texte_et_titre(Doc, Texte, FinTitre), get_dict(langue, Doc, L), get_dict(genre, Doc, G),
+    % F-37 : le processus de figure ne reçoit que le texte de figure (texte_de_figure/2) ; le titre n'y est jamais : FinTitre vaut 0 et
+    % dit_par_le_titre/3 n'est plus appelé (aucune assertion de modalité titre)
+    texte_de_figure(Doc, Texte), get_dict(langue, Doc, L), get_dict(genre, Doc, G),
     nb_setval(phase_courante, lecture),
     get_time(T0),
-    (   soft_appel(lecture, interpretation:interpreter(Texte, L, G, FinTitre, Phrases, Fs0))
-    ->  dit_par_le_titre(FinTitre, Fs0, Fs), assertions:valider(Fs, Err)
+    (   soft_appel(lecture, interpretation:interpreter(Texte, L, G, 0, Phrases, Fs))
+    ->  assertions:valider(Fs, Err)
     ;   Err = lecteur_en_echec, Fs = []
     ),
     get_time(T1), ajouter_cout(lecture_propre, T1 - T0),
@@ -1323,6 +1354,21 @@ texte_et_titre(D, T, FinTitre) :-
     string_length(Ti, FinTitre),
     (   De == "" -> T = Ti ; atomic_list_concat([Ti, '. ', De], A), atom_string(A, T) ).
 texte_et_titre(D, T, 0) :- ( champ(D, description, T) -> true ; champ(D, texte, T) ).
+% F-37 (décision de la propriétaire, Q-R1 (a)) : un titre est une déclaration rendue telle quelle ; il n'entre pas dans le processus de figure.
+%   texte_de_figure(+Doc, -T) : le texte que le lecteur et le noyau reçoivent : « description » s'il est présent et non vide ; sinon « texte »,
+%     sauf si le genre effectif du document est titre (le texte est alors le titre). Jamais le champ « titre ». Échoue s'il n'y en a pas.
+%   declaration_de_titre(+Doc, -T) : « titre » s'il est présent et non vide ; sinon « texte » si le genre effectif est titre. Si les deux
+%     existent, la déclaration est le champ « titre » et le texte de genre titre n'est ni une description ni rendu (docs/INTEGRATION_NOYAU.md).
+%   Le genre effectif est celui du document (lire_entree/3 y a déjà mis le genre par défaut quand il n'en a pas).
+texte_de_figure(D, T) :-
+    (   champ(D, description, T0) -> T = T0
+    ;   \+ genre_titre(D), champ(D, texte, T0) -> T = T0
+    ).
+declaration_de_titre(D, T) :-
+    (   champ(D, titre, T0) -> T = T0
+    ;   genre_titre(D), champ(D, texte, T0) -> T = T0
+    ).
+genre_titre(D) :- get_dict(genre, D, G), ( G == titre ; G == "titre" ), !.
 champ(D, K, V) :- get_dict(K, D, V0), string(V0), split_string(V0, "", " \t\n", [V]), V \== "".
 
 resultat(Vs, ParLangue, D, R) :-
