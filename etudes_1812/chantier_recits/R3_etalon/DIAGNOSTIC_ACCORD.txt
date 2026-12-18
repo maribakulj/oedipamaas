@@ -1,0 +1,22 @@
+C_ancetres                                                             109
+C_bases                                                                83
+C_seul_base->adjuge:exact/motif                                        27
+C_seul_base->adjuge:exact/theme                                        10
+C_seul_base->adjuge:exact/theme (basse)                                2
+C_seul_base->adjuge:generalisation                                     10
+C_seul_base->adjuge:hors_etalon                                        1
+C_seul_base->adjuge:interdit:accomplissement_presume                   6
+C_seul_base->adjuge:interdit:autre (basse)                             1
+C_seul_base:meme_ligne                                                 3
+C_seul_base:sans_lien                                                  54
+D_ancetres                                                             90
+D_bases                                                                55
+D_seul_base->adjuge:exact/motif                                        8
+D_seul_base->adjuge:exact/theme                                        17
+D_seul_base->adjuge:exact/theme (basse)                                2
+D_seul_base->adjuge:generalisation                                     1
+D_seul_base->adjuge:interdit:transfert_titre_vers_figure               1
+D_seul_base:meme_ligne                                                 3
+D_seul_base:sans_lien                                                  26
+ecart_ancetres                                                         128
+ecart_total_entrees                                                    211

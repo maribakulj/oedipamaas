@@ -1,0 +1,79 @@
+## Contrôle 1 : identifiants de groupes ou cas scellés dans l'archive (attendu : 0)
+occurrences : 0 (fichiers touchés : 0)
+
+## Contrôle 2 : suites de 12 mots d'un extrait source (attendu : 0)
+extraits source lus : 1830 ; suites de 12 mots distinctes : 16516
+suites trouvées : 0 (fichiers touchés : 0)
+
+## Contrôle 3 : chaînes wolf, omw, sens(fr,, sens(en, (liste pour jugement)
+dans des .md : 7 fichiers, 19 lignes
+hors .md : 19 fichiers, 24423 lignes
+  EXCLUSIONS.tsv : 134 lignes (ex. 27,28,33,34,35,36,37,38)
+  R1A_audit/sorties_sondes_developpement.jsonl : 15 lignes (ex. 1,2,3,4,5,6,7,8)
+  R3_mesures/comparaison/codes_par_ligne_developpement.jsonl : 4 lignes (ex. 8,72,648,712)
+  R3_mesures/complet/manifeste.json : 10 lignes (ex. 282,420,555,691,823,960,1097,1232)
+  R3_mesures/contraint/manifeste.json : 10 lignes (ex. 282,420,555,691,823,961,1099,1234)
+  R3_mesures/mesures_complet/par_ligne_developpement.jsonl : 2 lignes (ex. 8,72)
+  R3_mesures/mesures_contraint/par_ligne_developpement.jsonl : 2 lignes (ex. 8,72)
+  R3_typologie/ECHANTILLON_AVEUGLE_developpement.jsonl : 2 lignes (ex. 27,28)
+  R3_typologie/ECHANTILLON_VERIFICATION_developpement.jsonl : 2 lignes (ex. 27,28)
+  R3_typologie/construire_typologie.py : 2 lignes (ex. 87,89)
+  R3_typologie/contrefactuel.py : 7 lignes (ex. 11,152,153,158,159,163,173)
+  R3_typologie/surgeneration.py : 1 lignes (ex. 38)
+  R3_typologie/typologie_developpement.jsonl : 12113 lignes (ex. 3450,3451,3452,3453,3454,3455,3456,3457)
+  R3_typologie/typologie_v1_developpement.jsonl : 12113 lignes (ex. 3450,3451,3452,3453,3454,3455,3456,3457)
+  R3_typologie/verification/classements_developpement.jsonl : 1 lignes (ex. 27)
+  R4_architectures/esquisses_v2.pl : 1 lignes (ex. 111)
+  R4_architectures/strates_non_interference.pl : 1 lignes (ex. 44)
+  R4_contradiction/cm_C.pl : 2 lignes (ex. 9,34)
+  R4_contradiction/cm_ni_graphe_realiste.pl : 1 lignes (ex. 39)
+
+## Contrôle 4 : taille et nombre de fichiers
+fichiers : 159 ; taille totale : 51692920 octets (49.30 Mo)
+
+## Contrôle 5 : enregistrements de développement, source contre archive
+  R1A_audit/sondes_developpement.jsonl : source dev 15 ; archive 15 ; OK
+  R1A_audit/sorties_sondes_developpement.jsonl : source dev 15 ; archive 15 ; OK
+  R2_accord/desaccords_developpement.jsonl : source dev 12 ; archive 12 ; OK
+  R2_accord/desaccords_v1_1_developpement.jsonl : source dev 9 ; archive 9 ; OK
+  R2_accord/ecarts_etalon_developpement.jsonl : source dev 32 ; archive 32 ; OK
+  R2_reference/fiches_reference_developpement.jsonl : source dev 60 ; archive 60 ; OK
+  R2_reference/reference_developpement.jsonl : source dev 500 ; archive 500 ; OK
+  R2_reference/v1_1/fiches_reference_v1_1_developpement.jsonl : source dev 64 ; archive 64 ; OK
+  R2_reference/v1_1/reference_v1_1_developpement.jsonl : source dev 644 ; archive 644 ; OK
+  R3_etalon/etalon_adjuge_developpement.jsonl : source dev 32 ; archive 32 ; OK
+  R3_etalon/etalon_gele_developpement.jsonl : source dev 32 ; archive 32 ; OK
+  R3_etalon_verif/abaissees_developpement.jsonl : source dev 4 ; archive 4 ; OK
+  R3_etalon_verif/cles_SCELLEES.jsonl : source dev 156 ; archive 156 ; OK
+  R3_etalon_verif/etalon_gele_developpement.jsonl : source dev 32 ; archive 32 ; OK
+  R3_etalon_verif/items_developpement.jsonl : source dev 156 ; archive 156 ; OK
+  R3_etalon_verif/verification_developpement.jsonl : source dev 156 ; archive 156 ; OK
+  R3_hors_etalon/cles_SCELLEES.jsonl : source dev 190 ; archive 190 ; OK
+  R3_hors_etalon/items_developpement.jsonl : source dev 190 ; archive 190 ; OK
+  R3_hors_etalon/jugements_developpement.jsonl : source dev 190 ; archive 190 ; OK
+  R3_mesures/comparaison/codes_par_ligne_developpement.jsonl : source dev 1280 ; archive 1280 ; OK
+  R3_mesures/comparaison/doutes_etalon_developpement.jsonl : source dev 9 ; archive 9 ; OK
+  R3_mesures/comparaison/transferts_detail_developpement.jsonl : source dev 990 ; archive 990 ; OK
+  R3_mesures/complet/resultats_developpement.jsonl : source dev 640 ; archive 640 ; OK
+  R3_mesures/contraint/resultats_developpement.jsonl : source dev 640 ; archive 640 ; OK
+  R3_mesures/doutes_etalon/doutes_jugés_developpement.jsonl : source dev 9 ; archive 9 ; OK
+  R3_mesures/mesures_complet/par_ligne_developpement.jsonl : source dev 768 ; archive 768 ; OK
+  R3_mesures/mesures_contraint/par_ligne_developpement.jsonl : source dev 768 ; archive 768 ; OK
+  R3_typologie/ECHANTILLON_AVEUGLE_developpement.jsonl : source dev 30 ; archive 30 ; OK
+  R3_typologie/ECHANTILLON_VERIFICATION_developpement.jsonl : source dev 30 ; archive 30 ; OK
+  R3_typologie/distinctions_developpement.jsonl : source dev 644 ; archive 644 ; OK
+  R3_typologie/typologie_developpement.jsonl : source dev 15594 ; archive 15594 ; OK
+  R3_typologie/typologie_v1_developpement.jsonl : source dev 15594 ; archive 15594 ; OK
+  R3_typologie/validation_manuelle_developpement.jsonl : source dev 58 ; archive 58 ; OK
+  R3_typologie/verification/classements_developpement.jsonl : source dev 30 ; archive 30 ; OK
+  banc/A_ANNOTER_V1_1_developpement.tsv : source dev 178 ; archive 178 ; OK
+  banc/DELTA_V1_1_developpement.jsonl : source dev 160 ; archive 160 ; OK
+  banc/cas_developpement.jsonl : source dev 60 ; archive 60 ; OK
+  banc/cas_v1_1_developpement.jsonl : source dev 64 ; archive 64 ; OK
+  banc/vue_annotateurs_developpement.jsonl : source dev 60 ; archive 60 ; OK
+  banc/vue_annotateurs_v1_1_developpement.jsonl : source dev 64 ; archive 64 ; OK
+
+## Synthèse
+contrôle 1 : OK
+contrôle 2 : OK
+contrôle 5 : OK

@@ -1,0 +1,4 @@
+verdicts {'neutre': 11, 'faux': 130, 'figure': 29, 'interdit': 20}
+erreurs {'identification_par_titre': 11, 'transfert_recit_vers_figure': 3, 'transfert_titre_vers_figure': 2, 'accomplissement_presume': 4}
+certitudes {'basse': 10, 'haute': 150, 'moyenne': 30}
+CONTROLE OK

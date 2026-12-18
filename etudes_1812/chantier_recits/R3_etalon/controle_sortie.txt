@@ -1,0 +1,15 @@
+cas : 32 ; attendus : 32 ; mêmes cas : True
+notations distinctes : 461
+présentes seulement dans txt/en (absentes de txt/fr) : aucune
+libellé de txt/fr identique au libellé anglais (non traduit) : ['11H', '25F4', '33C5', '46C2823', '98B(AUGUSTUS)9', '98B(CAESAR)9']
+absentes de notations.txt (présentes dans txt) : ['45k32']
+figure (bases) : 176 ; fermeture : 304 ; sujet : 45 ; interdits : 203
+certitude figure : {'moyenne': 30, 'haute': 126, 'basse': 20}
+rang figure : {'theme': 62, 'motif': 114}
+certitude sujet : {'moyenne': 6, 'haute': 36, 'basse': 3}
+erreurs interdits : {'identification_par_titre': 85, 'transfert_recit_vers_figure': 61, 'accomplissement_presume': 26, 'transfert_titre_vers_figure': 19, 'autre': 3, 'lecture_litterale': 9}
+certitude interdits : {'haute': 92, 'moyenne': 94, 'basse': 17}
+origine figure : {'C+D': 28, 'C': 39, 'auditeur': 84, 'D': 25}
+origine sujet : {'C+D': 37, 'D': 6, 'C': 2}
+origine interdits : {'C+D': 89, 'C': 27, 'auditeur': 42, 'D': 45}
+RESULTAT OK

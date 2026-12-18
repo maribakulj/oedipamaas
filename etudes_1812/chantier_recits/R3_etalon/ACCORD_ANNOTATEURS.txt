@@ -1,0 +1,42 @@
+===== Annotateur C -> étalon adjugé =====
+FIGURE (codes de base de l annotateur classés par la règle de comparaison) :
+   exact                                         62
+   generalisation                                10
+   interdit:accomplissement_presume              6
+   exact (basse)                                 3
+   hors_etalon                                   1
+   interdit:autre (basse)                        1
+   précision stricte moyenne par cas (basse exclue) : 0.898
+   rappel des bases adjugées (haute+moyenne) : micro 64/156 = 0.410 ; moyenne par cas 0.407
+   rappel des thèmes : micro 24/52 = 0.462 ; moyenne par cas 0.473
+   hP 0.860 ; hR 0.466
+   Jaccard exact bases/bases adjugées (moyenne par cas) : 0.357 ; toutes entrées / bases+fermeture : 0.343
+SUJET : Jaccard exact (bases) moyen 0.669 ; codes de l annotateur égaux ou sur la même ligne hiérarchique qu un code adjugé : 56/57
+INTERDITS : Jaccard exact moyen 0.591 ; interdits de l annotateur couverts par un interdit adjugé (règle de portée) : 124/124 ; même type d erreur : 68/124
+CONFLITS figure/interdit avec l étalon adjugé : 9
+   cain-abel-F1:31E23421 (figure chez C, interdit adjugé accomplissement_presume)
+   cain-abel-F1:31E2342 (figure chez C, interdit adjugé accomplissement_presume)
+   crucifixion-erection-F6:31E2356 (figure chez C, interdit adjugé accomplissement_presume)
+   david-goliath-F4:31E23422 (figure chez C, interdit adjugé accomplissement_presume)
+   david-goliath-F4:31E2342 (figure chez C, interdit adjugé accomplissement_presume)
+   oedipe-jocaste-F4:31E2355 (figure chez C, interdit adjugé accomplissement_presume)
+   oedipe-jocaste-F4:31E23625 (figure chez C, interdit adjugé accomplissement_presume)
+   orphee-eurydice-F2:93E4 (figure chez C, interdit adjugé autre)
+   sacrifice-isaac-F2:33B6 (figure chez C, interdit adjugé accomplissement_presume)
+
+===== Annotateur D -> étalon adjugé =====
+FIGURE (codes de base de l annotateur classés par la règle de comparaison) :
+   exact                                         50
+   exact (basse)                                 3
+   generalisation                                1
+   interdit:transfert_titre_vers_figure          1
+   précision stricte moyenne par cas (basse exclue) : 0.989
+   rappel des bases adjugées (haute+moyenne) : micro 50/156 = 0.321 ; moyenne par cas 0.391
+   rappel des thèmes : micro 29/52 = 0.558 ; moyenne par cas 0.637
+   hP 0.933 ; hR 0.412
+   Jaccard exact bases/bases adjugées (moyenne par cas) : 0.366 ; toutes entrées / bases+fermeture : 0.316
+SUJET : Jaccard exact (bases) moyen 0.943 ; codes de l annotateur égaux ou sur la même ligne hiérarchique qu un code adjugé : 42/42
+INTERDITS : Jaccard exact moyen 0.620 ; interdits de l annotateur couverts par un interdit adjugé (règle de portée) : 144/147 ; même type d erreur : 120/144
+CONFLITS figure/interdit avec l étalon adjugé : 1
+   vanite-nature-morte-F5:11R6 (figure chez D, interdit adjugé transfert_titre_vers_figure)
+

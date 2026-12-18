@@ -1,0 +1,9 @@
+('C+D', 'codes_figure', True) 3
+('C+D', 'codes_interdits_figure', True) 27
+('auditeur', 'codes_figure', False) 3
+('auditeur', 'codes_figure', True) 81
+('auditeur', 'codes_interdits_figure', False) 1
+('auditeur', 'codes_interdits_figure', True) 41
+auditeur: accord 122/126 = 0.968
+C+D: accord 30/30 = 1.000
+entrées abaissées : 4

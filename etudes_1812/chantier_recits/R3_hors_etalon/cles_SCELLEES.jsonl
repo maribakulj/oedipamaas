@@ -1,0 +1,190 @@
+{"classe": "hors_etalon", "item": "it001", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it002", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it003", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it004", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it005", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it006", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it007", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it008", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "base_figure", "item": "it009", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"classe": "hors_etalon", "item": "it010", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it011", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it012", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it013", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it014", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it015", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it016", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it017", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it018", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it019", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it020", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "interdit:identification_par_titre", "item": "it021", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "auditeur", "statut": null}
+{"certitude_etalon": "haute", "classe": "interdit:transfert_recit_vers_figure", "item": "it022", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "D", "statut": null}
+{"certitude_etalon": "haute", "classe": "interdit:identification_par_titre", "item": "it023", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it024", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it025", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it026", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it027", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it028", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it029", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "interdit:transfert_titre_vers_figure", "item": "it030", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it031", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it032", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it033", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it034", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it035", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it036", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"certitude_etalon": "haute", "classe": "interdit:identification_par_titre", "item": "it037", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it038", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it039", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it040", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it041", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it042", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it043", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it044", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it045", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it046", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"classe": "hors_etalon", "item": "it047", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it048", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "interdit:identification_par_titre", "item": "it049", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it050", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"classe": "hors_etalon", "item": "it051", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it052", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it053", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it054", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "interdit:identification_par_titre", "item": "it055", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it056", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"classe": "hors_etalon", "item": "it057", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it058", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it059", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it060", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it061", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it062", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it063", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it064", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it065", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it066", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it067", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it068", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it069", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it070", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it071", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it072", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "interdit:accomplissement_presume", "item": "it073", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it074", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "D", "statut": null}
+{"classe": "hors_etalon", "item": "it075", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it076", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it077", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it078", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it079", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it080", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it081", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it082", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it083", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it084", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it085", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it086", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it087", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it088", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"classe": "hors_etalon", "item": "it089", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it090", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "base_figure", "item": "it091", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it092", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "C", "statut": null}
+{"classe": "hors_etalon", "item": "it093", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it094", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it095", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it096", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it097", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it098", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it099", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it100", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it101", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"classe": "hors_etalon", "item": "it102", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "interdit:identification_par_titre", "item": "it103", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "auditeur", "statut": null}
+{"classe": "hors_etalon", "item": "it104", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "interdit:transfert_recit_vers_figure", "item": "it105", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"certitude_etalon": "moyenne", "classe": "interdit:accomplissement_presume", "item": "it106", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"certitude_etalon": "haute", "classe": "interdit:identification_par_titre", "item": "it107", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it108", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it109", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it110", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it111", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it112", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it113", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"classe": "hors_etalon", "item": "it114", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it115", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it116", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it117", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it118", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it119", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it120", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it121", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it122", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it123", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it124", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it125", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it126", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it127", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it128", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it129", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it130", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it131", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it132", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "interdit:accomplissement_presume", "item": "it133", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "auditeur", "statut": null}
+{"certitude_etalon": "haute", "classe": "interdit:identification_par_titre", "item": "it134", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it135", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "base_figure", "item": "it136", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "D", "statut": null}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it137", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "C", "statut": null}
+{"classe": "hors_etalon", "item": "it138", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it139", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it140", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it141", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it142", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it143", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it144", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "interdit:transfert_recit_vers_figure", "item": "it145", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it146", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it147", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it148", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it149", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it150", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it151", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it152", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it153", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it154", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it155", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it156", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it157", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it158", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "D", "statut": null}
+{"classe": "hors_etalon", "item": "it159", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "interdit:identification_par_titre", "item": "it160", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "auditeur", "statut": null}
+{"classe": "hors_etalon", "item": "it161", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it162", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it163", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it164", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it165", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it166", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it167", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "moyenne", "classe": "interdit:accomplissement_presume", "item": "it168", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "D", "statut": null}
+{"classe": "hors_etalon", "item": "it169", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it170", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it171", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "C", "statut": null}
+{"classe": "hors_etalon", "item": "it172", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it173", "langues": ["en", "fr"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel", "fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it174", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "interdit:accomplissement_presume", "item": "it175", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it176", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it177", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it178", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it179", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it180", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "auditeur", "statut": null}
+{"certitude_etalon": "haute", "classe": "interdit:identification_par_titre", "item": "it181", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"classe": "hors_etalon", "item": "it182", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it183", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it184", "langues": ["en"], "origine": "hors_etalon_moteur", "statut": {"en": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it185", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"classe": "hors_etalon", "item": "it186", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "interdit:transfert_titre_vers_figure", "item": "it187", "langues": ["fr", "en"], "origine": "temoin_interdit", "origine_etalon": "C+D", "statut": null}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it188", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "C", "statut": null}
+{"classe": "hors_etalon", "item": "it189", "langues": ["fr"], "origine": "hors_etalon_moteur", "statut": {"fr": "conditionnel"}}
+{"certitude_etalon": "haute", "classe": "base_figure", "item": "it190", "langues": ["fr", "en"], "origine": "temoin_base_figure", "origine_etalon": "C", "statut": null}

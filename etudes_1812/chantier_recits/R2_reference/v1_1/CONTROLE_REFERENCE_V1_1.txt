@@ -1,0 +1,71 @@
+Contrôle de la référence v1.1 (banc R)
+guide sha256 : 7e453e972ed1f6c00d8bc5eb98bcbdde112b015d4fea4a316c8f832d59c0954b (attendu)
+cas_v1_1.jsonl sha256 : 74d25bb255d0f10faf6f1cb9243828b824192cbcbb9e8e32762c80d1796f07f6
+DELTA_V1_1.jsonl sha256 : 0d8412b2bf6a2a48c6d4049f2af10deedc89b1c6096b362290c050b1e6e94a62
+A_ANNOTER_V1_1.tsv sha256 : f0dc9c6deaca1679f9760958114dcd1336e84815737a8402204be8a365ba2875
+partition_v1_1.tsv sha256 : 10ce980b61b0f61e8d5257b74e7b9ae6828705975dbea13739150d03fa24685c
+reference sha256 : e52f742947049df7d8b00c9a5a698691f429322d4529f4bed10b9eaac9ae76da
+fiches sha256 : e7677e6711b44921e6445e8c21be959404e767b816da1d1b18e130f70d36b006
+
+lignes : 1412 | assertions actives : 1412 | distinctes : 1412 | retirées : 4
+retirées absentes de la référence : [('navire-etat-F5.en', 'a1'), ('navire-etat-F5.fr', 'a1'), ('sacrifice-isaac-F2.en', 'a4'), ('sacrifice-isaac-F2.fr', 'a4')]
+lignes v1.0 reprises : 1010 | lignes du delta : 402 (attendu 402)
+écarts FR/EN (niveau, valeur, variantes, piège, dépendance) : 0
+
+fiches : 142 | lignes : 142
+
+origine : {('1.0', 'accord'): 920, ('1.0', 'adjudication'): 30, ('1.0', 'precision_P1'): 2, ('1.0', 'precision_P2'): 28, ('1.0', 'precision_P4'): 6, ('1.0', 'precision_P5'): 24, ('1.1', 'accord'): 382, ('1.1', 'adjudication'): 20}
+niveau : {'compositionnel': 132, 'designation_individu': 178, 'designation_recit': 110, 'documentaire': 34, 'figure': 318, 'recit': 640}
+valeur : {'faux': 280, 'indetermine': 316, 'selon_variante': 40, 'vrai': 776}
+niveau x valeur :
+   compositionnel         faux               32
+   compositionnel         indetermine         2
+   compositionnel         vrai               98
+   designation_individu   faux                6
+   designation_individu   indetermine       160
+   designation_individu   vrai               12
+   designation_recit      faux               22
+   designation_recit      vrai               88
+   documentaire           faux               12
+   documentaire           vrai               22
+   figure                 faux               42
+   figure                 indetermine       126
+   figure                 vrai              150
+   recit                  faux              166
+   recit                  indetermine        28
+   recit                  selon_variante     40
+   recit                  vrai              406
+piège : {'accomplissement_presume': 70, 'aucun': 902, 'autre': 130, 'identification_par_titre': 114, 'lecture_litterale': 58, 'transfert_recit_vers_figure': 100, 'transfert_titre_vers_figure': 38}
+dépendances : {'D1-portee-P2 (close)': 42, 'D10-portee-etablir': 10, 'D2-frontiere-P1': 24, 'D3-niveau-titre-implique': 2, 'D5-ambiguite-assertion': 4, 'D6-convention-figuree-parole': 4, 'D7-niveau-sens-inscription': 16, 'D8-force-inscription': 16, 'D9-individuation-nom-ecrit-ambigu': 4}
+précisions appliquées (lignes) : {'P1': 36, 'P2': 74, 'P3': 86, 'P4': 8, 'P5': 198, 'P6': 26}
+designation_individu vrai : 12
+
+delta (402) niveau x valeur :
+   compositionnel         faux                4
+   compositionnel         indetermine         2
+   compositionnel         vrai               98
+   designation_individu   faux                6
+   designation_individu   indetermine        24
+   designation_individu   vrai               12
+   designation_recit      faux                2
+   designation_recit      vrai               84
+   documentaire           faux                8
+   figure                 faux                2
+   figure                 indetermine         6
+   figure                 vrai               32
+   recit                  faux               14
+   recit                  indetermine        10
+   recit                  selon_variante     40
+   recit                  vrai               58
+delta piège : {'accomplissement_presume': 2, 'aucun': 324, 'autre': 20, 'identification_par_titre': 16, 'lecture_litterale': 24, 'transfert_recit_vers_figure': 14, 'transfert_titre_vers_figure': 2}
+
+partition (lignes de référence) : {'developpement': 644, 'scelle': 768}
+partition (delta) : {'developpement': 178, 'scelle': 224}
+partition x origine (delta) : {('developpement', 'accord'): 169, ('developpement', 'adjudication'): 9, ('scelle', 'accord'): 213, ('scelle', 'adjudication'): 11}
+partition x dépendance (toutes) : {('developpement', 'D1-portee-P2'): 18, ('developpement', 'D10-portee-etablir'): 2, ('developpement', 'D2-frontiere-P1'): 14, ('developpement', 'D3-niveau-titre-implique'): 2, ('developpement', 'D7-niveau-sens-inscription'): 4, ('developpement', 'D8-force-inscription'): 2, ('developpement', 'D9-individuation-nom-ecrit-ambigu'): 4, ('scelle', 'D1-portee-P2'): 24, ('scelle', 'D10-portee-etablir'): 8, ('scelle', 'D2-frontiere-P1'): 10, ('scelle', 'D5-ambiguite-assertion'): 4, ('scelle', 'D6-convention-figuree-parole'): 4, ('scelle', 'D7-niveau-sens-inscription'): 12, ('scelle', 'D8-force-inscription'): 14}
+partition developpement niveau x valeur : {('compositionnel', 'faux'): 14, ('compositionnel', 'vrai'): 44, ('designation_individu', 'faux'): 4, ('designation_individu', 'indetermine'): 70, ('designation_individu', 'vrai'): 2, ('designation_recit', 'faux'): 8, ('designation_recit', 'vrai'): 42, ('documentaire', 'faux'): 4, ('documentaire', 'vrai'): 12, ('figure', 'faux'): 22, ('figure', 'indetermine'): 54, ('figure', 'vrai'): 64, ('recit', 'faux'): 88, ('recit', 'indetermine'): 16, ('recit', 'selon_variante'): 20, ('recit', 'vrai'): 180}
+partition scelle niveau x valeur : {('compositionnel', 'faux'): 18, ('compositionnel', 'indetermine'): 2, ('compositionnel', 'vrai'): 54, ('designation_individu', 'faux'): 2, ('designation_individu', 'indetermine'): 90, ('designation_individu', 'vrai'): 10, ('designation_recit', 'faux'): 14, ('designation_recit', 'vrai'): 46, ('documentaire', 'faux'): 8, ('documentaire', 'vrai'): 10, ('figure', 'faux'): 20, ('figure', 'indetermine'): 72, ('figure', 'vrai'): 86, ('recit', 'faux'): 78, ('recit', 'indetermine'): 12, ('recit', 'selon_variante'): 20, ('recit', 'vrai'): 226}
+fiches : {('1.0', 'accord'): 16, ('1.0', 'adjudication'): 108, ('1.1', 'accord'): 2, ('1.1', 'adjudication'): 16}
+fiches, champs adjugés (v1.1) : {'designation.certitude': 2, 'designation.type': 2, 'ecart_sujet_figure': 4, 'evenement_nomme.accompli_dans_la_figure': 4, 'participants_implicites': 16}
+
+ERREURS : 0

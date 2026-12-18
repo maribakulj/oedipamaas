@@ -1,0 +1,9 @@
+origines {'hors_etalon': 150, 'temoin_base_figure': 20, 'temoin_interdit': 20}
+calibration témoins {('temoin_base_figure', True): 20, ('temoin_interdit', True): 20}
+hors-étalon n= 150 {'neutre': 11, 'faux': 130, 'figure': 9}
+interdits par type {}
+figure (juste)  9/150 = 0.060 [0.032 ; 0.110]  extrapolé au pool 10111 : 607 [322 ; 1113]
+faux            130/150 = 0.867 [0.803 ; 0.912]  extrapolé au pool 10111 : 8763 [8119 ; 9221]
+interdit        0/150 = 0.000 [0.000 ; 0.025]  extrapolé au pool 10111 : 0 [0 ; 252]
+neutre          11/150 = 0.073 [0.041 ; 0.127]  extrapolé au pool 10111 : 741 [419 ; 1279]
+statuts {(('conditionnel',), 'neutre'): 11, (('conditionnel',), 'faux'): 130, (('conditionnel',), 'figure'): 9}

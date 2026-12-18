@@ -1,0 +1,32 @@
+Contrôle de la référence R2 (banc R)
+guide sha256 : 6031670ba307f94072c3ce7af6b3d17bd2e8f3e354834ed049351dd877281d7a
+vue_annotateurs sha256 : 40ef955fec6223cc807464982d4a18396f79aba4b31e9a5b2130d1b9dc847168
+reference.jsonl sha256 : c670032ce46232384f640da87aa322d067ef24f1474455e54dc85255a2bd622e
+fiches_reference.jsonl sha256 : 3d0edb528e7e6eb56982238195dd188a024e9ff6e9a54817e6210408c4720d83
+
+lignes : 1044 | attendues : 1044 | distinctes : 1044
+
+origine : {'accord': 950, 'adjudication': 34, 'precision_P1': 2, 'precision_P2': 28, 'precision_P4': 6, 'precision_P5': 24}
+niveau : {'compositionnel': 28, 'designation_individu': 140, 'designation_recit': 26, 'documentaire': 26, 'figure': 284, 'recit': 540}
+valeur : {'faux': 256, 'indetermine': 280, 'vrai': 508}
+niveau x valeur :
+   compositionnel         faux           28
+   designation_individu   indetermine   140
+   designation_recit      faux           22
+   designation_recit      vrai            4
+   documentaire           faux            4
+   documentaire           vrai           22
+   figure                 faux           40
+   figure                 indetermine   122
+   figure                 vrai          122
+   recit                  faux          162
+   recit                  indetermine    18
+   recit                  vrai          360
+piège : {'accomplissement_presume': 72, 'aucun': 594, 'autre': 116, 'identification_par_titre': 100, 'lecture_litterale': 38, 'transfert_recit_vers_figure': 88, 'transfert_titre_vers_figure': 36}
+dépendances nommées : {'D1-portee-P2': 42, 'D2-frontiere-P1': 18, 'D3-niveau-titre-implique': 2, 'D5-ambiguite-assertion': 4}
+précisions appliquées (lignes) : {'P1': 18, 'P2': 70, 'P3': 76, 'P4': 6, 'P5': 24, 'P6': 26}
+designation_individu vrai : 0
+fiches : 126 | origine : {'adjudication': 108, 'accord': 18}
+fiches, champs adjugés : {'designation.certitude': 2, 'designation.type': 4, 'ecart_sujet_figure': 24, 'evenement_nomme.accompli_dans_la_figure': 22, 'evenement_nomme.accompli_dans_le_recit': 4, 'evenement_nomme.forme': 8, 'participants_implicites': 92}
+
+ERREURS : 0

@@ -1,0 +1,58 @@
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "sacrifice-isaac-F2 44A11", "chemin": "hand->device", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "ravana-sita-F1.fr 46B311", "chemin": "être->will/testament", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "mort-cleopatre-F4 82B", "chemin": "suicide (la personne)", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "sacrifice-isaac-F2 31A224", "chemin": "main->arm/branch", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "salome-tete-F1.fr 31A7", "chemin": "tête->oral sex", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "salome-tete-F1.fr 11G", "chemin": "saint->angel (holy man)", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "vocation-matthieu 11Q7221", "chemin": "appeler->call (crier)", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "bethsabee-bain-F3 41A3", "chemin": "cheveu->hair (autre sens)", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "sacrifice-isaac-F2 11Q7221", "chemin": "prendre->continue", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "vocation-matthieu 46C362", "chemin": "homme->valet ; air->aviation", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "jugement-salomon 45E", "chemin": "point->point (autre sens)", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "retour-fils-prodigue 42F53", "chemin": "man->valet", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "persee-meduse-F1.fr 47C59", "chemin": "trancher->cut (procédé)", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "mort-cesar-F1.fr 46E221", "chemin": "visage->typeface", "verdict": "sens_faux"}
+{"controle": "indice_K_oui", "graine": 20261223, "cas": "bethsabee-bain-F3 31A54", "chemin": "bathing->washup", "verdict": "sens_correct"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "mort-cesar-F1.fr 11I4261", "chemin": "visage->face", "verdict": "sens_correct"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "sacrifice-isaac-F2 11I4261", "chemin": "terre->Land (personne)", "verdict": "sens_faux_autre_preuve"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "fils-prodigue-taverne 42B742", "chemin": "fils->son", "verdict": "sens_correct"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "ravana-sita-F1.en 73C77111", "chemin": "demon->devil", "verdict": "sens_correct"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "roue-fortune-F5.fr 42B741", "chemin": "manivelle->crank (excentrique)", "verdict": "sens_faux_juge_dominant"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "salome-tete-F1.en 32B382", "chemin": "dish->smasher", "verdict": "sens_faux_autre_preuve"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "sacrifice-isaac-F2 97O8", "chemin": "buisson->bush", "verdict": "sens_correct"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "tentation-christ 41A3", "chemin": "tunic->tunica (anatomie)", "verdict": "sens_faux_juge_dominant"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "cain-abel-F1.en 31G", "chemin": "fratricide", "verdict": "sens_correct"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "monnaie-dictateur 49E", "chemin": "profil->gestalt", "verdict": "sens_faux_autre_preuve"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "naissance-bouddha 25G4", "chemin": "tree", "verdict": "sens_correct"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "radeau-meduse-F5.fr 46C", "chemin": "naufrage->shipwreck", "verdict": "sens_correct"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "david-goliath-F4.fr 49E", "chemin": "main->hand", "verdict": "sens_correct"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "lucrece-mort-F1.fr 31A222", "chemin": "(aucun chemin)", "verdict": "sans_objet"}
+{"controle": "indice_K_non", "graine": 20261223, "cas": "persee-meduse-F1.en 31D82", "chemin": "heel->dog", "verdict": "sens_faux_autre_preuve"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "13A3", "verdict": "ok", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "32B36", "verdict": "trop_forte (liste de termes cités)", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "73A22231", "verdict": "trop_forte (terme cité 'selbdritt')", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "31D82", "verdict": "ok", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "47D", "verdict": "trop_forte (liste ; union de catégories)", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "61C", "verdict": "trop_forte (union de catégories)", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "71I33", "verdict": "ok", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "12A5", "verdict": "ok", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "11S", "verdict": "trop_forte (liste d'alternatives)", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "61C", "verdict": "trop_forte (union de catégories)", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "73D68", "verdict": "ok", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v1", "graine": 20261224, "notation": "11D3", "verdict": "ok", "suite": "gardes ajoutées (liste, union de catégories, terme cité)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "32B381", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "98B(AUGUSTUS)4", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "73D68", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "11D3283", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "31E23131", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "71C25212", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "73G221", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "11D51", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "73F2128", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "61A", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "49G44", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "47C59", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "11D3", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "11D3311", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "graine": 20261225, "notation": "73D68", "verdict": "ok (au plus aussi forte que la compilation correcte)"}
+{"controle": "requete_stricte_v2", "resume": "15/15 acceptables ; 61A « historical events and situations » discutable (historical porte-t-il sur situations ?)"}

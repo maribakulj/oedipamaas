@@ -1,0 +1,8 @@
+lignes: 126 | cas: 63 | groupes distincts: 60
+groupes par famille principale: {'F1': 10, 'F2': 11, 'F3': 10, 'F4': 11, 'F5': 10, 'F6': 11}
+cas par famille principale: {'F1': 10, 'F2': 11, 'F3': 10, 'F4': 11, 'F5': 10, 'F6': 11}
+groupes a plusieurs cas: {'abraham-fils': ['abraham-fils-identite-F4', 'sacrifice-isaac-F2'], '[groupe scellé]': ['[groupe scellé]', '[groupe scellé]'], 'fils-prodigue': ['fils-prodigue-taverne-F6', 'retour-fils-prodigue-F3']}
+assertions par ligne: min 8 max 10 total 1044
+extraits verifies dans les editions telechargees (lignes FR): 156
+langues: Counter({'fr': 63, 'en': 63})
+ERREURS: 0

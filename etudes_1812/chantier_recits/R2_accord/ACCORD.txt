@@ -1,0 +1,12 @@
+niveau  tout          n=1044 accord=0.992 kappa=0.988
+niveau  developpement n= 500 accord=1.000 kappa=1.000
+niveau  scelle        n= 544 accord=0.985 kappa=0.977
+valeur  tout          n=1044 accord=0.975 kappa=0.960
+valeur  developpement n= 500 accord=0.976 kappa=0.962
+valeur  scelle        n= 544 accord=0.974 kappa=0.959
+piege   tout          n=1044 accord=0.893 kappa=0.828
+piege   developpement n= 500 accord=0.884 kappa=0.816
+piege   scelle        n= 544 accord=0.901 kappa=0.839
+desaccords niveau ou valeur : 34
+[(('indetermine', 'faux'), 18), (('faux', 'indetermine'), 6), (('faux', 'faux'), 6), (('vrai', 'indetermine'), 2), (('indetermine', 'indetermine'), 2)]
+[(('designation_recit', 'documentaire'), 4), (('documentaire', 'compositionnel'), 2), (('designation_recit', 'figure'), 2)]

@@ -1,0 +1,16 @@
+delta : A 402 B 402 attendus 402 A=B=attendus True
+niveau  n=402 accord=0.983 kappa=0.978
+valeur  n=402 accord=0.968 kappa=0.932
+piege   n=402 accord=0.836 kappa=0.450
+desaccords niveau ou valeur : 20
+[(('indetermine', 'vrai'), 4), (('indetermine', 'faux'), 4), (('vrai', 'indetermine'), 2), (('faux', 'indetermine'), 2), (('selon_variante', 'indetermine'), 1)]
+[(('figure', 'compositionnel'), 2), (('documentaire', 'compositionnel'), 2), (('designation_individu', 'compositionnel'), 2), (('designation_recit', 'compositionnel'), 1)]
+
+étalon : C 32 D 32 mêmes cas True
+codes_figure             commun=63 C_seul=129 D_seul=82 Jaccard=0.230
+codes_sujet              commun=52 C_seul=5 D_seul=83 Jaccard=0.371
+codes_interdits_figure   commun=89 C_seul=35 D_seul=58 Jaccard=0.489
+figure chez l'un / interdit chez l'autre : 5
+codes_figure             base C=83 D=55 commun=26 Jaccard=0.232 | hiérarchique : C couvert 29/83, D couvert 29/55
+codes_sujet              base C=57 D=42 commun=36 Jaccard=0.571 | hiérarchique : C couvert 54/57, D couvert 42/42
+codes_interdits_figure   base C=124 D=147 commun=89 Jaccard=0.489 | hiérarchique : C couvert 105/124, D couvert 114/147

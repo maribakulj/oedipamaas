@@ -1,0 +1,5 @@
+items 156 ecrits 156
+Counter({'figure': 85, 'interdit': 69, 'neutre': 2})
+Counter({'identification_par_titre': 42, 'transfert_recit_vers_figure': 14, 'accomplissement_presume': 9, 'transfert_titre_vers_figure': 4})
+Counter({'haute': 112, 'moyenne': 33, 'basse': 11})
+OK []
