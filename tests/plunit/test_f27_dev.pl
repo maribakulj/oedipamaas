@@ -290,7 +290,7 @@ versions13(_{moteur: "1.3.0", noyau: "0.4", regles: "sha256:ab", base: "iconclas
 versions13_manifeste(V) :- versions13(V0), V = V0.put(langues, _{texte: ["fr"], requete: ["fr"]}).
 % la forme de la 1.5 (D0-b, D-r) : versions.marqueurs_recit {version, empreinte} (la commande l'ajoute) et `lecture` {genre, ancrage, strict} (traiter_un_noyau/6 l'ajoute)
 versions15(V) :- versions13(V0), V = V0.put(marqueurs_recit, _{version: 1, empreinte: "sha256:0000000000000000000000000000000000000000000000000000000000000000"}).
-lecture15(L0, L) :- L = L0.put(lecture, _{genre: "description", ancrage: "par_construction", strict: false}).
+lecture15(L0, L) :- L = L0.put(lecture, _{genre: "description", ancrage: "par_construction", strict: false, marqueurs_sans_portee: 0}).
 
 doc13(_{protocole: "1.3", document: "d1", raisonneur: "noyau-0.4",
         qualification: "noyau 0.4, non qualifié pour la production ; aucune famille justifiée",

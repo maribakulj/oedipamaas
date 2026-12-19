@@ -70,7 +70,7 @@ PHRASE_QUALIFICATION_1_3 = ("; complet est décisionnel (suffisantes et vérific
 # valeurs dérivées par la vue couplée), dites dans le docstring.
 VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5")
 CLES_AJOUTEES_PAR_LA_1_5 = {"document": ("lecture", "versions.marqueurs_recit"), "manifeste": ("documents_par_ancrage",)}
-CLES_LECTURE = {"genre", "ancrage", "strict"}
+CLES_LECTURE = {"genre", "ancrage", "strict", "marqueurs_sans_portee"}
 CLES_AJOUTEES_PAR_LA_1_4 = {"document": ("declarations", "figure"), "manifeste": ("documents_sans_description",)}
 CLES_DECLARATIONS = {"titre", "titre_texte"}
 CLES_AJOUTEES_PAR_LA_1_3 = {
@@ -187,7 +187,8 @@ def _retirer_ajouts_1_5(ligne):
     if "lecture" in ligne:
         lec = ligne.pop("lecture")
         _exiger(isinstance(lec, dict) and set(lec) == CLES_LECTURE and isinstance(lec["genre"], str) and isinstance(lec["ancrage"], str)
-                and isinstance(lec["strict"], bool), f"lecture : {{genre, ancrage, strict}} attendu, obtenu {lec!r}")
+                and isinstance(lec["strict"], bool) and isinstance(lec["marqueurs_sans_portee"], int) and not isinstance(lec["marqueurs_sans_portee"], bool)
+                and lec["marqueurs_sans_portee"] >= 0, f"lecture : {{genre, ancrage, strict, marqueurs_sans_portee}} attendu, obtenu {lec!r}")
     if isinstance(ligne.get("versions"), dict) and "marqueurs_recit" in ligne["versions"]:
         mr = ligne["versions"]["marqueurs_recit"]
         _exiger(isinstance(mr, dict) and set(mr) == {"version", "empreinte"}, f"versions.marqueurs_recit : {{version, empreinte}} attendu, obtenu {mr!r}")

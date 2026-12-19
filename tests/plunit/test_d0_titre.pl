@@ -1118,7 +1118,7 @@ test(figure_avec_un_defaut_de_codes_calcules_est_refusee, [forall(defaut_figure(
     mutation_figure(Nom, L0, L1),
     erreurs_de(L1, Es), ok(Es \== [], Nom-L1),                                                                   % refusée avec figure
     del(figure, L1, L2), del(declarations, L2, L2b),
-    L3 = L2b.put(lecture, _{genre: "description", ancrage: "par_construction", strict: false}),       % un document analysé ordinaire porte `lecture` en 1.5 (D0-b)
+    L3 = L2b.put(lecture, _{genre: "description", ancrage: "par_construction", strict: false, marqueurs_sans_portee: 0}),       % un document analysé ordinaire porte `lecture` en 1.5 (D0-b)
     erreurs_de(L3, Es3),
     ( Es3 == [] -> true ; format(user_error, "  contrôle ~w : mutation mal formée sans figure : ~p~n", [Nom, Es3]), fail ).
 
