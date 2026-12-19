@@ -757,7 +757,8 @@ refutation_avec_postulats(K, N, refutation(S, P, Fd), refutation(S, P, Fd1)) :- 
         append(Fd, Ps, Fd1)
     ;   Fd1 = Fd
     ).
-refutation_avec_postulats(_, _, R, _) :- domain_error(refutation_du_noyau, R).
+% un élément qui n'est pas une réfutation du noyau passe tel quel (comportement antérieur : un_ecarte/3 ne retient que refutation/3)
+refutation_avec_postulats(_, _, R, R).
 
 % les fondements en chaînes : ceux du noyau (~q), puis les postulats (« postulat(P) » : P écrit comme ~w), triés
 fondements_textes(Fd, Fs) :-

@@ -1048,7 +1048,6 @@ documentee_dans(K, M, R, Src) :- documentee_dans_(K, M, R, Src, _).
 documentee_dans_(K, M, R, Src, documentaire(I0, J0, Src, [C1], [C2])) :-
     M:langues(LT, _), noms_admissibles(K, M, R, Ns), member(C1, Ns), member(C2, Ns), C1 @< C2,
     candidats_certains(K, LT, [C1], D1), candidats_certains(K, LT, [C2], D2), tous_distincts(K, D1, D2, I0-J0-Src), !.
-source_documentee_dans(K, M, R, Src) :- documentee_dans(K, M, R, Src).
 % la même classe, deux noms admissibles dont un couple de candidats est seulement possiblement distinct : `meme` y est vrai, sous
 % negation_autre_designation(meme(X, Y)) (§ 6)
 documentee_possible_dans(K, M, R) :-

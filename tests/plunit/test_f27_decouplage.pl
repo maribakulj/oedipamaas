@@ -32,7 +32,7 @@
 
     Un test qui échoue contre le moteur est un résultat : il ne s'ajuste pas.  */
 :- use_module(inv_nec_relations, [graphe_cas/2, ligne/6, installer_index/1, sauver_index/0, retablir_index/0,
-                                  k_de_test_fixe/1, k_de_test_generatif/1]).
+                                  k_de_test_fixe/1, k_de_test_cloture_attestee/1, k_de_test_generatif/1]).
 :- use_module('../../oedipamaas/socle/codage', [coder/5]).
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
@@ -768,6 +768,95 @@ test(echeance_passee_avant_les_suffisantes_aucun_code_exploitable) :-
                     assertion(Ex == false), assertion(Cp == false), assertion(Co == false) ))) ).
 
 :- end_tests(ordre_des_calculs).
+
+% ================================================================================================================================
+% I-F27-1 et I-F27-7 sur le K « clôtures attestées d'essai » (Q-A4 (a), 19/12) : les attendus d'origine, `exploitable: true` RÉEL
+%
+% Le K d30 (k_de_test_fixe) postule ses clôtures : ses codes établis sont inexploitables (« clôture postulée »), ce que les requalifications
+% ci-dessus vérifient (avec l'exploitabilité « sans clôture » calculée par sortie_noyau:exploitabilite/9). Pour que l'intention de F-27 (une
+% nécessaire interrompue ne rend pas un code établi inexploitable) soit AUSSI testée sans passer par ce calcul, les mêmes cas tournent ici sur
+% k_de_test_cloture_attestee/1 : le même K, mais chaque exhaustif(_) est fondé par prov(essai, relecteur(fixture_qa4), cloture_d_essai)
+% (inv_nec_relations.pl). Les attendus sont ceux d'AVANT Q-A4 (a), inchangés.
+% ================================================================================================================================
+
+executer_doc10_ca(Ls, Opts, K, G, R) :- g10(G), k_de_test_cloture_attestee(K), executer(Ls, G, K, Opts, R).
+traduire_un_code_ca(N, A, J, Res) :-
+    precondition_doc10, budget_10(B), lignes_doc10(Ls), executer_doc10_ca(Ls, [budget(B)], K, _, R0),
+    memberchk(code(N, S, D, _), R0), traduire(K, [code(N, S, D, A)], Res), champs(Res, Js, _, _, _), jcode(Js, N, J).
+% (l'oracle de I-F27-1 de sortie_1_3_codes, recopié : il est local à cette unité)
+cs_complete_selon_le_noyau_ca(K, G, Opts, Ls, N) :-
+    memberchk(rc(N, _, _, requete(_, F), _, _, _, _), Ls),
+    findall(O, ( member(O, Opts), ( O = budget(_) ; O = echeance(_) ) ), Os),
+    satisfaction:satisfaire(K, G, requete(N, F), [langue_requete(essai)|Os], resultat(_, _, C)), C == complet.
+exploitable_attendu_ca(J, K, G, Opts, Ls, CoDocAttendu) :-
+    val(J, [satisfaction, statut], "etabli"), val(J, [hypotheses], []), val(J, [compilation, statut], "compilee"),
+    val(J, [notation], NS), atom_string(N, NS), cs_complete_selon_le_noyau_ca(K, G, Opts, Ls, N), CoDocAttendu == true.
+traduire_doc10_q_n_seules_ca(K, R, Res) :-
+    precondition_doc10, budget_10(B), lignes_doc10_q_n_seules(Ls), executer_doc10_ca(Ls, [budget(B)], K, _, R), traduire(K, R, Res).
+
+:- begin_tests(exploitable_cloture_attestee, [setup(sauver_index), cleanup(retablir_index)]).
+
+% la fixture est fidèle : mêmes statuts, mêmes annexes que le K d30 sur le document DOC10 ; seul le fondement des clôtures change
+test(le_k_cloture_attestee_donne_les_memes_codes_que_le_k_d30) :-
+    avec_fj(( precondition_doc10, budget_10(B), lignes_doc10(Ls),
+              executer_doc10(Ls, [budget(B)], _, _, R30), executer_doc10_ca(Ls, [budget(B)], _, _, Rca),
+              findall(N-S-A, member(code(N, S, _, A), R30), L30), findall(N-S-A, member(code(N, S, _, A), Rca), Lca),
+              assertion(L30 == Lca), assertion(L30 \== []) )).
+% un K « clôtures attestées » : aucun postulat de clôture (la raison « clôture postulée » est absente)
+test(le_k_cloture_attestee_ne_postule_aucune_cloture) :-
+    avec_fj(( traduire_un_code_ca('A', annexe(complet, etablie), J, _),
+              val(J, [exploitabilite, raison], Rs), assertion(Rs \== "clôture postulée") )).
+
+% I-F27-1 (attendu d'origine) : établi, complet, sans hypothèse, compilé, K normal, document complet : exploitable, quelle que soit la Q_n
+test(code_etabli_exploitable_malgre_sa_qn_interrompue_ca, [forall(member(Ne, [interrompue(incomplet), interrompue(etablie), interrompue(etablie_sous_hypotheses)]))]) :-
+    avec_fj(( traduire_un_code_ca('A', annexe(complet, Ne), J, Res), champs(Res, _, _, _, Co),
+              val(J, [exploitabilite, exploitable], Ex), assertion(Ne-Ex == Ne-true),
+              val(J, [complet], Cj), assertion(Cj == true), assertion(Co == true) )).
+test(code_etabli_exploitable_malgre_la_qn_interrompue_d_un_autre_code_ca) :-
+    avec_fj(( traduire_doc10_q_n_seules_ca(_, _, Res), champs(Res, Js, _, _, Co), assertion(Co == true),
+              forall(member(N, ['A', 'B', 'C', 'J', 'K']),
+                     ( jcode(Js, N, J), val(J, [exploitabilite, exploitable], Ex), assertion(N-Ex == N-true),
+                       val(J, [complet], Cj), assertion(N-Cj == N-true) )) )).
+% le témoin des autres raisons d'inexploitabilité : K d'essai (usage tests) jamais exploitable ; même code, K normal : exploitable
+test(temoin_k_normal_exploitable_k_d_essai_non_ca) :-
+    avec_fj(( precondition_doc10, budget_10(B), g10(G), k_de_test_cloture_attestee(K), lion(Li), dur(Du),
+              ligne('Y', essai, Li, Du, compilee, LY), executer([LY], G, K, [budget(B)], R2),
+              assertion(memberchk(code('Y', etabli, _, annexe(_, interrompue(_))), R2)),
+              verdicts_de(R2, Vs2), traduire(K, "tests", R2, Vs2, Res2), champs(Res2, Js2, _, _, _), jcode(Js2, 'Y', JY),
+              val(JY, [exploitabilite, exploitable], E2), assertion(E2 == false),
+              traduire(K, "normal", R2, Vs2, Res3), champs(Res3, Js3, _, _, _), jcode(Js3, 'Y', JY3),
+              val(JY3, [exploitabilite, exploitable], E3), assertion(E3 == true) )).
+% I-F27-1 comme propriété, sur cinq calculs : exploitable <=> les conditions existantes (attendu d'origine, sans requalification)
+test(i_f27_1_exploitable_si_et_seulement_si_les_conditions_existantes_sur_cinq_calculs_ca) :-
+    avec_fj(( precondition_doc10, budget_10(B), g10(G), k_de_test_cloture_attestee(K), lignes_doc10(Ls),
+              get_time(T0), Passee is T0 - 1.0,
+              forall(member(Opts-Sel, [[budget(B)]-tous, []-tous, [budget(B)]-q_n_seules, [budget(2)]-tous, [echeance(Passee)]-q_n_seules]),
+                     (   ( Sel == tous -> Ls1 = Ls ; lignes_doc10_q_n_seules(Ls1) ),
+                         executer(Ls1, G, K, Opts, R), traduire(K, R, Res), champs(Res, Js, _, _, Co),
+                         ( forall(member(rc(N, _, _, _, _, _, _, _), Ls1), cs_complete_selon_le_noyau_ca(K, G, Opts, Ls1, N)) -> CoAtt = true ; CoAtt = false ),
+                         assertion(Opts-Co == Opts-CoAtt),
+                         forall(member(J, Js),
+                                ( val(J, [exploitabilite, exploitable], Ex),
+                                  ( exploitable_attendu_ca(J, K, G, Opts, Ls1, CoAtt) -> Att = true ; Att = false ),
+                                  val(J, [notation], N),
+                                  assertion(Opts-N-Ex == Opts-N-Att) )) )) )).
+% I-F27-7 (attendu d'origine) : l'échéance tombe pendant les nécessaires ; le code V est établi, EXPLOITABLE, le document complet ; seul le diagnostic est interrompu
+test(i_f27_7_le_code_est_exploitable_quand_l_echeance_tombe_pendant_les_necessaires_ca) :-
+    graphe_ordre(G), ligne_ordre(L), k_de_test_cloture_attestee(K), get_time(T0), Loin is T0 + 3600.0, Future is T0 + 3600.0,
+    avec_fj(( installer_index([L]),
+              avec_verdicts_notes(
+                  ( nb_setval(verification_limite, Future),
+                    avec_echeance_simulee_pendant_les_necessaires(coder(essai, G, exhaustif, [k(K), normaliser(non), echeance(Loin)], R)),
+                    findall(H-V, oedipamaas:verdict_preuve(H, V), Verdicts),
+                    attend_annexe(R, 'V', annexe(complet, interrompue(incomplet))),
+                    memberchk(code('V', St, [_], _), R), assertion(St == etabli),
+                    sortie_noyau:kctx_de(K, "normal", KC),
+                    sortie_noyau:codes_vers_json(essai, reglage(300000, 30000, [], Verdicts), R, KC, Res),
+                    champs(Res, Js, _, _, Co), jcode(Js, 'V', J),
+                    val(J, [exploitabilite, exploitable], Ex), val(J, [complet_diagnostic], Cd), val(J, [satisfaction, statut], SJ),
+                    assertion(SJ == "etabli"), assertion(Ex == true), assertion(Co == true), assertion(Cd == false) )))).
+
+:- end_tests(exploitable_cloture_attestee).
 
 % ================================================================================================================================
 % I-F27-2 et I-F27-5 : l'équivalence avec l'ancien contrat (SPEC § 4, « Équivalence avec l'ancien contrat ») : « pour un même calcul, la
