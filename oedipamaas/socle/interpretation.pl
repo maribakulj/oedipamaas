@@ -26,10 +26,13 @@
     - portée : ce qui suit « d'après », « after » (une autre œuvre) ; les matériaux et techniques (l'œuvre).
 */
 :- module(interpretation, [ interpreter/5,  % +Texte, +Langue, +Genre, +Phrases, -Faits
-                            interpreter/6   % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits
+                            interpreter/6,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits
+                            interpreter/7,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits, +Options : le chemin du noyau (D0-b, D-r)
+                            ancrage_du_genre/3  % +Genre, +Strict, -Ancrage : requis | par_construction (D0-b, Q-R2 (b))
                           ]).
 :- encoding(utf8).
 :- use_module(mondes, []).                 % l'ancrage, version 2
+:- use_module(marqueurs_recit).            % la liste M du récit rapporté (D-r)
 :- use_module(satisfaction, []).           % les liens lexicaux de K, pour les options de sûreté (X2)
 :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
 :- use_module(connaissances_fr, []).       % K (WOLF)
@@ -93,8 +96,20 @@ agent_case(par). agent_case(by).
 
 interpreter(Texte, Langue, Genre, Phrases, Faits) :- interpreter(Texte, Langue, Genre, 0, Phrases, Faits).
 % FinTitre : la fin du titre en tête du texte (0 sans titre) ; le titre n'est jamais ce qui annonce le sujet (D15)
-interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :-
+interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, []).
+
+% Les OPTIONS (D0-b, D-r ; docs/CHANTIER_R.md, §§ 4.1 et 4.2) : une liste, passée seulement par le chemin du noyau (commande, oedipamaas.pl).
+% Sans option (interpreter/5 et /6 : le chemin historique, les compilateurs, les outils), le lecteur est celui d'avant : l'ancrage requis
+% suit OEDIPAMAAS_REFONTE (prototype de la refonte) et aucun marqueur de récit n'est lu. Les options :
+%   ancrage(requis | par_construction) : l'ancrage dans l'image est requis (le texte doit rattacher une assertion à l'image pour qu'elle garde la
+%       portée `represente`, ancrage v2 de mondes.pl) ou acquis par construction (une description visuelle). Avec cette option,
+%       OEDIPAMAAS_REFONTE ne gouverne plus le lecteur (ni l'ancrage, ni les noms de cadre) : la politique est celle de ancrage_du_genre/3,
+%       décidée par le genre et le mode strict, jamais par une variable d'environnement. OEDIPAMAAS_ANCRAGE=v1 reste un réglage de comparaison.
+%   recit_rapporte(true) : les assertions dans la portée d'un marqueur de la liste M (marqueurs_recit.pl) prennent la portée `source`.
+interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
+    must_be(list, Options),
     b_setval(interpretation_langue, Langue),
+    b_setval(interpretation_options, Options),
     jetons(Phrases, Ts),
     entites(Ts, Ents),                       % liste de ent(E, Tete, ToksDuNom, TokTete, TokNom-ou-rien)
     findall(F, fait(Ts, Ents, F), Fs000),
@@ -102,7 +117,8 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :-
     maplist(nom_du_texte(Texte), Fs00, Fs01),
     identifiants_uniques(Fs01, Fs0),
     qualifier(Ts, Ents, Fs0, Fs10),
-    ancrer(Genre, FinTitre, Ts, Ents, Fs10, Fs1),
+    ancrer(Genre, FinTitre, Ts, Ents, Fs10, Fs11),
+    recit_rapporte(Options, Ts, Ents, Fs11, Fs1),
     passages(Texte, Ts, Fs1, Ps),
     append([[texte(Texte), doc(Langue, Genre)], Ps, Fs1], Faits0),
     sort(Faits0, Faits1),
@@ -253,7 +269,7 @@ entite_de(Ts, ent(E, L, [], T, [T])) :-
 % (prototype de la refonte, actif avec OEDIPAMAAS_REFONTE=1 ; défaut connu : le partitif nié « pas d'épée » est pris
 % pour une locution)
 nom_de_cadre_ou_de_locution(Ts, T) :-
-    getenv('OEDIPAMAAS_REFONTE', '1'),
+    refonte_active,
     T = t(S, I, _, L, 'NOUN', _, _, _, _, _),
     (   cadre_spatial(L) -> true
     ;   enfant(Ts, S, I, case, _), \+ enfant(Ts, S, I, det, _), \+ enfant(Ts, S, I, 'nmod:poss', _),
@@ -895,12 +911,35 @@ passage_sans_bornes(passage(_, D, F)) :- \+ ( integer(D), integer(F), D >= 0, D 
 % de posture ; l'ancrage se propage par les relations, les rôles d'un même événement, la coordination, les compléments
 % du nom et la coréférence. Le reste a la portée « non_ancre » : il n'établit rien.
 
-% prototype de la refonte : actif seulement avec OEDIPAMAAS_REFONTE=1 (banc d'essai), en attendant la décision
-ancrage_requis(Genre) :- getenv('OEDIPAMAAS_REFONTE', '1'), \+ memberchk(Genre, [description]).
+% L'ancrage requis, D0-b (Q-R2 (b)) : sur le chemin du noyau, il est décidé par le genre et le mode strict, plus par OEDIPAMAAS_REFONTE.
+%   - description : jamais (ancrée par construction) ;
+%   - cartel, notice, savant : toujours (le texte ne parle pas que de ce que l'image montre) ;
+%   - inconnu : hors mode strict, lu comme une description (compatibilité, Q-R2 sous-question (i)) ; en mode strict, ancrage requis ;
+% Le genre titre n'est jamais lu (F-37 ; genre_de_lecture/3 de la commande) : il n'est pas dans cette table, qui lève domain_error(genre, _)
+% pour lui comme pour tout genre inconnu (jamais un repli).
+ancrage_du_genre(Genre, Strict, Ancrage) :-
+    must_be(boolean, Strict),
+    (   Genre == description -> Ancrage = par_construction
+    ;   memberchk(Genre, [cartel, notice, savant]) -> Ancrage = requis
+    ;   Genre == inconnu -> ( Strict == true -> Ancrage = requis ; Ancrage = par_construction )
+    ;   domain_error(genre, Genre)
+    ).
+
+% le prototype de la refonte (banc d'essai) : sans l'option ancrage(_) du chemin du noyau, OEDIPAMAAS_REFONTE=1
+refonte_active :-
+    \+ option_de_lecture(ancrage(_)),
+    getenv('OEDIPAMAAS_REFONTE', '1').
+
+option_de_lecture(O) :- b_getval(interpretation_options, Os), memberchk(O, Os).
+
+ancrage_requis(Genre) :-
+    (   option_de_lecture(ancrage(A)) -> A == requis
+    ;   getenv('OEDIPAMAAS_REFONTE', '1'), \+ memberchk(Genre, [description])
+    ).
 
 ancrer(Genre, _, _, _, Fs, Fs) :- \+ ancrage_requis(Genre), !.
-ancrer(_, FinTitre, Ts, Ents, Fs0, Fs) :-                % version 2, les deux mondes (mondes.pl) ; la version 1
-    \+ getenv('OEDIPAMAAS_ANCRAGE', v1), !,               % reste pour la comparaison (OEDIPAMAAS_ANCRAGE=v1)
+ancrer(_, FinTitre, Ts, Ents, Fs0, Fs) :-               % version 2, les deux mondes (mondes.pl) ; la version 1
+    \+ getenv('OEDIPAMAAS_ANCRAGE', v1), !,              % reste pour la comparaison (OEDIPAMAAS_ANCRAGE=v1)
     mondes:mondes(FinTitre, Ts, Ents, Fs0, Fs).
 ancrer(_, _, Ts, Ents, Fs0, Fs) :-
     findall(E, ( member(ent(E, _, _, T, _), Ents), ancre_base(Ts, T) ), B0), sort(B0, B),
@@ -983,3 +1022,189 @@ voisin_ancre(Ts, Ents, _, E1, E2) :-                    % coordination et compl�
     ),
     member(ent(E2, _, _, T2, _), Ents).
 
+
+% --- Le récit rapporté (D-r, Q-R13 (a) ; docs/CHANTIER_R.md, § 4.2 ; la liste M : marqueurs_recit.pl) ----------------------------------
+%
+% Une description qui rapporte le récit (« selon la Genèse, Abraham sacrifie Isaac ») ne dit pas ce que l'image montre. Quand le chemin du
+% noyau passe l'option recit_rapporte(true), chaque marqueur de M (quatre formes, voir marqueurs_recit.pl) ouvre une PORTÉE : les
+% jetons de la proposition qu'il gouverne (la tête gouvernée et tout ce qui en dépend, ses compléments xcomp, ccomp, advcl, ses conjoints sans
+% sujet propre ; un conjoint qui a son sujet, une parataxe, n'en font pas partie), et son propre syntagme (la source n'est pas une figure).
+% Toute assertion dont le jeton est dans une portée prend portee(A, source) et enonciateur(A, cite(Src)), Src le nom de la source ou
+% recit_non_nomme. Une assertion de portée `source` n'appuie rien (satisfaction:qualifie/5 exige `represente`, ou `oeuvre`).
+%   - Un marqueur rattaché à un NOM n'ouvre aucune portée (« gravure d'après Rubens », § 4.2 point 2) ; sa tête gouvernée doit être un
+%     prédicat de proposition (un verbe, ou un mot qui a un sujet, une copule ou un auxiliaire).
+%   - Un référent dont la seule mention est dans la portée a la portée source (son assertion `entite`) ; un référent coréférent (coref) d'un
+%     référent figuré (portée `represente`) hors de toute portée garde la sienne pour son assertion `entite` ; ses autres assertions dans la portée
+%     (nom, propriété, relation, événement) sont dites de la source.
+%   - REPLIS DÉCLARÉS (une analyse défaillante ne doit pas laisser passer le récit ; chacun ne peut que retirer des appuis) : un marqueur sans tête
+%     gouvernante (la racine de l'analyse) a pour portée le reste de sa phrase ; un verbe de récit suivi de « que » / « that » sans ccomp dans
+%     l'analyse a pour portée la fin de la phrase après « que » / « that ».
+%   - saillance(E, principal) d'un référent de portée `source` est retirée : un sujet de l'image ne vient pas d'un récit.
+% Les phrases à récit non marqué (aucun marqueur de M) ne sont pas touchées : hors garantie déclarée (R1).
+
+recit_rapporte(Options, Ts, Ents, Fs0, Fs) :-
+    (   memberchk(recit_rapporte(true), Options)
+    ->  b_getval(interpretation_langue, La),
+        findall(R, marqueur_de_recit(La, Ts, Ents, R), Rs0), sort(Rs0, Rs),
+        (   Rs == [] -> Fs = Fs0 ; appliquer_recits(Rs, Ts, Ents, Fs0, Fs) )
+    ;   Fs = Fs0
+    ).
+
+marqueur_de_recit(La, Ts, Ents, R) :- m_prep(La, Ts, Ents, R).
+marqueur_de_recit(La, Ts, Ents, R) :- m_nom_de_recit(La, Ts, Ents, R).
+marqueur_de_recit(La, Ts, Ents, R) :- m_verbe_de_recit(La, Ts, Ents, R).
+marqueur_de_recit(La, Ts, Ents, R) :- m_comme_raconte(La, Ts, Ents, R).
+
+% prep_source : « selon X », « d'après X », « according to X »
+m_prep(La, Ts, Ents, recit(S, Idx, Src)) :-
+    member(X, Ts), X = t(S, IX, _, _, CX, _, _, _, _, _), memberchk(CX, ['NOUN', 'PROPN']),
+    enfant(Ts, S, IX, case, C), cas_de_citation(Ts, S, C),
+    source_admise(La, X),
+    gouverneur(Ts, X, G),
+    groupe_nominal(Ts, S, IX, Marq),
+    etendue(Ts, S, G, Marq, Idx),
+    nom_de_la_source(Ts, Ents, La, X, Src).
+
+% nom_de_recit_obl : « dans le récit (de X) », « in the (biblical) story (of X) »
+m_nom_de_recit(La, Ts, Ents, recit(S, Idx, Src)) :-
+    member(N, Ts), N = t(S, IN, _, LN, 'NOUN', _, _, _, _, _), nom_de_recit(La, LN),
+    enfant(Ts, S, IN, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), memberchk(LC, [dans, in]),
+    \+ ( LN == histoire, enfant(Ts, S, IN, nmod, D), D = t(_, _, _, LD, _, _, _, _, _, _), histoire_de_discipline(LD) ),
+    gouverneur(Ts, N, G),
+    groupe_nominal(Ts, S, IN, Marq),
+    etendue(Ts, S, G, Marq, Idx),
+    nom_de_la_source(Ts, Ents, La, N, Src).
+
+% verbe_de_recit_que : « X raconte que », « la légende veut que », « the legend tells that »
+m_verbe_de_recit(La, Ts, Ents, recit(S, Idx, Src)) :-
+    member(V, Ts), V = t(S, IV, _, LV, _, _, _, _, _, _),
+    K is IV + 1, jeton(Ts, S, K, Kt), complementeur(Kt),
+    sujet_du_verbe_de_recit(La, Ts, V, LV, Sj),
+    (   Sj = t(_, ISj, _, _, _, _, _, _, _, _), enfant(Ts, S, IV, nsubj, Sj)
+    ->  groupe_nominal(Ts, S, ISj, MSj)
+    ;   Sj = t(_, ISj, _, _, _, _, _, _, _, _), MSj = [ISj]
+    ),
+    sort([IV, K|MSj], Marq),
+    (   enfant(Ts, S, IV, ccomp, Cc)
+    ->  Cc = t(_, ICc, _, _, _, _, _, _, _, _), sous_arbre_portee(Ts, S, ICc, Sa), union(Sa, Marq, Idx0), sort(Idx0, Idx)
+    ;   findall(I, ( indice_de_phrase(Ts, S, I), I > K ), Apres), union(Apres, Marq, Idx0), sort(Idx0, Idx)
+    ),
+    nom_de_la_source(Ts, Ents, La, Sj, Src).
+
+sujet_du_verbe_de_recit(La, Ts, V, LV, Sj) :-
+    V = t(S, IV, _, _, _, _, _, _, _, _),
+    (   enfant(Ts, S, IV, nsubj, Sj0) -> Sj = Sj0
+    ;   IV > 1, J is IV - 1, jeton(Ts, S, J, Sj0), Sj0 = t(_, _, _, _, CJ, _, _, _, _, _), CJ \== 'PUNCT' -> Sj = Sj0
+    ),
+    (   verbe_de_recit(La, LV) -> true
+    ;   verbe_de_legende(La, LV), Sj = t(_, _, _, LSj, _, _, _, _, _, _), sujet_de_legende(La, LSj)
+    ).
+
+complementeur(t(_, _, Fo, _, _, _, _, _, _, _)) :- downcase_atom(Fo, F), memberchk(F, [que, that, 'qu\'', 'qu’']).
+
+% comme_raconte : « as told in X », « comme le raconte X »
+m_comme_raconte(La, Ts, Ents, recit(S, Idx, Src)) :-
+    member(A, Ts), A = t(S, IA, _, LA, _, _, _, _, _, _),
+    participe_de_recit(La, LA),
+    enfant(Ts, S, IA, mark, Mk), Mk = t(_, _, FoM, _, _, _, _, _, _, _), downcase_atom(FoM, FM), memberchk(FM, [as, comme]),
+    enfant(Ts, S, IA, Rs, X), memberchk(Rs, [obl, nsubj, obj]), nominal(X), source_admise(La, X),
+    gouverneur(Ts, A, G),
+    X = t(_, IX, _, _, _, _, _, _, _, _),
+    groupe_nominal(Ts, S, IX, MX),
+    findall(I, ( enfant(Ts, S, IA, R2, T2), memberchk(R2, [mark, aux, cop, advmod]), T2 = t(_, I, _, _, _, _, _, _, _, _) ), Ms),
+    sort([IA, IX|Ms], Marq0), union(Marq0, MX, Marq1), sort(Marq1, Marq),
+    etendue(Ts, S, G, Marq, Idx),
+    nom_de_la_source(Ts, Ents, La, X, Src).
+
+% « selon », « d'après » (« d' » + « après » en locution), « according to »
+cas_de_citation(Ts, S, t(_, IC, Fo, _, _, _, _, _, _, _)) :-
+    downcase_atom(Fo, F),
+    (   memberchk(F, [selon, according]) -> true
+    ;   enfant(Ts, S, IC, fixed, Fx), Fx = t(_, _, FoX, _, _, _, _, _, _, _), downcase_atom(FoX, FX), memberchk(FX, [après, apres]) -> true
+    ;   memberchk(F, [après, apres]), IC > 1, J is IC - 1, jeton(Ts, S, J, P), P = t(_, _, FoP, _, _, _, _, _, _, _),
+        downcase_atom(FoP, FP), memberchk(FP, ['d\'', 'd’'])
+    ), !.
+
+% une source : un nom propre, ou un nom commun de la liste (jamais « axe », « inscription »…)
+source_admise(La, X) :-
+    (   propre(X) -> true
+    ;   X = t(_, _, _, L, 'NOUN', _, _, _, _, _), source_commune(La, L)
+    ), !.
+
+% la tête gouvernée d'un marqueur : racine (analyse défaillante : repli déclaré), ou un prédicat de proposition auquel il est rattaché
+% (obl, advcl, advmod) ; un marqueur rattaché à un nom échoue : aucune portée
+gouverneur(Ts, t(S, _, _, _, _, _, H, R, _, _), G) :-
+    rel_de_base(R, RB),
+    (   H =:= 0 -> G = racine
+    ;   memberchk(RB, [obl, advcl, advmod]), jeton(Ts, S, H, Hd), predicat_de_proposition(Ts, Hd) -> G = tete(H)
+    ).
+
+predicat_de_proposition(Ts, t(S, I, _, _, C, _, _, _, _, _)) :-
+    (   memberchk(C, ['VERB', 'AUX']) -> true
+    ;   enfant(Ts, S, I, R, _), memberchk(R, [nsubj, csubj, cop, aux])
+    ), !.
+
+% l'étendue d'un marqueur : son syntagme et sa portée (les indices de jetons de sa phrase, triés)
+etendue(Ts, S, racine, Marq, Idx) :- findall(I, indice_de_phrase(Ts, S, I), Is), union(Is, Marq, Idx0), sort(Idx0, Idx).
+etendue(Ts, S, tete(H), Marq, Idx) :- sous_arbre_portee(Ts, S, H, Sa), union(Sa, Marq, Idx0), sort(Idx0, Idx).
+
+% les indices des jetons de la phrase S (jeton/4 ne rend qu'une solution : il sert à retrouver un jeton connu)
+indice_de_phrase(Ts, S, I) :- member(t(S, I, _, _, _, _, _, _, _, _), Ts).
+
+% H et ses dépendants, sauf un conjoint qui a son sujet propre et une parataxe (avec leurs dépendants)
+sous_arbre_portee(Ts, S, I, [I|Is]) :-
+    findall(Js, ( enfant(Ts, S, I, C), C = t(_, IC, _, _, _, _, _, R, _, _), rel_de_base(R, RB), \+ memberchk(RB, [parataxis]),
+                  \+ ( RB == conj, ( enfant(Ts, S, IC, nsubj, _) ; enfant(Ts, S, IC, csubj, _) ) ),
+                  sous_arbre_portee(Ts, S, IC, Js) ), Jss),
+    append(Jss, Is).
+
+% le syntagme nominal d'un marqueur : sa tête et ses déterminants, cas, épithètes, compléments du nom, noms composés
+groupe_nominal(Ts, S, I, Is) :-
+    findall(Js, ( enfant(Ts, S, I, C), C = t(_, IC, _, _, _, _, _, R, _, _), rel_de_base(R, RB),
+                  memberchk(RB, [det, case, amod, flat, compound, fixed, nmod, nummod, appos]),
+                  groupe_nominal(Ts, S, IC, Js) ), Jss),
+    append(Jss, Is0), sort([I|Is0], Is).
+
+% la source nommée : le nom propre de X (ou, sous un nom commun, celui de son complément nmod/flat/appos/compound) ; sinon recit_non_nomme
+nom_de_la_source(Ts, Ents, La, X, Src) :-
+    (   X = t(S, I, _, _, _, _, _, _, _, _),
+        (   propre(X), T = X
+        ;   enfant(Ts, S, I, R, T), memberchk(R, [nmod, flat, appos, compound]), propre(T)
+        ;   \+ propre(X), X = t(_, _, Fo, L, _, _, _, _, _, _), capitale(Fo), \+ source_commune(La, L), \+ nom_de_recit(La, L), T = X
+        )
+    ->  nom_du_jeton(Ents, T, Src)
+    ;   Src = recit_non_nomme
+    ).
+
+nom_du_jeton(Ents, T, Src) :-
+    (   member(ent(_, _, Ns, _, Ms), Ents), memberchk(T, Ms), Ns \== []
+    ->  findall(Fo, member(t(_, _, Fo, _, _, _, _, _, _, _), Ns), Fos), atomic_list_concat(Fos, ' ', Src)
+    ;   T = t(_, _, Src, _, _, _, _, _, _, _)
+    ).
+
+% appliquer_recits(+Recits, +Ts, +Ents, +Fs0, -Fs) : les assertions dont le jeton est dans une portée prennent portee source et enonciateur cite(Src)
+appliquer_recits(Rs, Ts, Ents, Fs0, Fs) :-
+    findall(A-Src, ( member(F, Fs0), id_assertion(F, A), jeton_de_assertion(Ts, Ents, Fs0, A, t(S, I, _, _, _, _, _, _, _, _)),
+                     once(( member(recit(S, Idx, Src), Rs), memberchk(I, Idx) )) ),
+            Pris0),
+    sort(Pris0, Pris1),
+    findall(A-Src, ( member(A-Src, Pris1), \+ ( memberchk(entite(A, _, _), Fs0), referent_figure_hors_portee(Fs0, Pris1, A) ) ), Pris),
+    maplist(recit_sur_assertion(Pris), Fs0, Fs1),
+    exclude(saillance_d_une_source(Pris), Fs1, Fs).
+
+% un référent coréférent d'un référent figuré (portée `represente`) dont la mention n'est dans aucune portée garde sa portée (§ 4.2, point 3)
+referent_figure_hors_portee(Fs, Pris, E) :-
+    coref_atteint(Fs, [E], Atteints),
+    member(E2, Atteints), E2 \== E,
+    \+ memberchk(E2-_, Pris), memberchk(entite(E2, _, _), Fs), memberchk(portee(E2, represente), Fs), !.
+
+coref_atteint(Fs, Vus, Tous) :-
+    findall(E2, ( member(E1, Vus), ( member(coref(E1, E2), Fs) ; member(coref(E2, E1), Fs) ), \+ memberchk(E2, Vus) ), Nouveaux0),
+    sort(Nouveaux0, Nouveaux),
+    (   Nouveaux == [] -> Tous = Vus ; append(Vus, Nouveaux, Vus1), coref_atteint(Fs, Vus1, Tous) ).
+
+recit_sur_assertion(Pris, portee(A, _), portee(A, source)) :- memberchk(A-_, Pris), !.
+recit_sur_assertion(Pris, enonciateur(A, _), enonciateur(A, cite(Src))) :- memberchk(A-Src, Pris), !.
+recit_sur_assertion(_, F, F).
+
+saillance_d_une_source(Pris, saillance(E, _)) :- memberchk(E-_, Pris).

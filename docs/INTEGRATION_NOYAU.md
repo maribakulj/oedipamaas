@@ -432,7 +432,7 @@ fondement est INV-NEC (§ 8, `docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8) : Q_n ne 
 une conclusion ; son calcul est diagnostique. Avant la 1.3, l'interruption du calcul de Q_n rendait le code incomplet, puis le document
 (couplage), et `necessaire: null` disait à la fois « aucune », « calcul incomplet » et « mal formée ».
 
-La commande écrivait `"protocole": "1.3"` (elle écrit la 1.4 depuis F-37, voir « Protocole 1.4 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
+La commande écrivait `"protocole": "1.3"` (elle écrit la 1.5 depuis le chantier R, voir « Protocole 1.4 » et « Protocole 1.5 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
 fermé : un champ de la 1.3 dans un document 1.2 est refusé), et les quatre versions sont acceptées en entrée. C'est une version mineure :
 des champs ajoutés ; mais le **sens** de `complet` est précisé, ce qui est la raison d'une nouvelle version et non d'un simple ajout.
 
@@ -593,6 +593,46 @@ le champ `protocole`**, hors `couts_ms` (temps mesurés) et hors `versions.regle
   et l'outil `outils/sujets/scenes.pl` y appartiennent.
 - **Un défaut antérieur, consigné, non changé** : `champ/3` retire `" \t\n"` mais pas `\r`, alors que le contrôle d'entrée (`texte_present`) retire aussi
   `\r`. Une déclaration ou un texte de figure peut donc garder un `\r` de bord. Le corriger changerait la sortie de documents sans titre.
+
+**Protocole 1.5 : le genre de lecture, le mode strict et le récit rapporté (chantier R : lots D0-b et D-r ; décisions de la propriétaire du 19/12, Q-R2 (b)
+et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La commande écrit `"protocole": "1.5"` sur toutes les lignes et dans le manifeste ; la 1.0
+à la 1.4 restent valides pour le validateur, chacune avec sa forme (le schéma est fermé : `lecture`, `versions.marqueurs_recit` et
+`documents_par_ancrage` sont refusés hors 1.5), et les six versions sont acceptées en entrée.
+
+- **Ce qui change de sens.** Sur le chemin du noyau, l'ancrage dans l'image est **requis** pour les genres `cartel`, `notice` et `savant` : une assertion n'y
+  garde la portée `represente` que si le texte la rattache à l'image (ancrage v2, `mondes.pl`, REFONTE F1) ; sinon elle prend une autre portée (`histoire`,
+  `oeuvre`, `non_ancre`) et n'appuie rien (`qualifie/5` exige `represente`). Le genre `description` n'y est jamais soumis. `inconnu` est lu comme une
+  description hors mode strict (compatibilité), comme un genre non descriptif en mode strict. Aucun refus de la commande. `OEDIPAMAAS_REFONTE` ne gouverne
+  plus le chemin du noyau (ni l'ancrage, ni les noms de cadre) : le lecteur reçoit l'ancrage par l'option `ancrage(requis | par_construction)` que seule la commande
+  passe (`interpretation:interpreter/7`) ; sans option (`interpreter/5`, `/6` : chemin historique, compilateurs, outils), le lecteur est celui d'avant.
+  `OEDIPAMAAS_ANCRAGE=v1` reste un réglage de comparaison, dit par `versions.reglages.ancrage`.
+- **Le mode strict.** `--strict` (lot et `--texte`, le noyau seulement : avec `--raisonneur historique-t1t2`, erreur d'usage, code 2) ou l'option de document
+  `options.strict` (booléen, qui l'emporte sur `--strict`, y compris pour la mettre à `false`). Par défaut non strict. Sur la baseline, `options.strict` est sans effet.
+- **`lecture`** (champ du document, obligatoire en 1.5 sur toute ligne du noyau sans erreur qui a un texte de figure ; absent d'une ligne en erreur, d'une ligne
+  `figure: "sans_description"`, et de la baseline) : `{"genre": <genre effectif de la lecture>, "ancrage": "requis" | "par_construction", "strict": <booléen>}`.
+  Le genre effectif est celui de `genre_de_lecture/3` (jamais `titre`). Table, contrôlée par le validateur : `description` : `par_construction` ;
+  `cartel`, `notice`, `savant` : `requis` ; `inconnu` : `par_construction` si `strict` est faux, `requis` s'il est vrai. Un usage d'entraînement peut ainsi exiger
+  `ancrage = requis` ou `genre = description`, et refuser `inconnu` hors mode strict.
+- **Le manifeste** compte les documents par valeur d'ancrage : `documents_par_ancrage` `{requis, par_construction}` (obligatoire en 1.5, entiers >= 0, somme
+  au plus égale à `documents - erreurs - documents_sans_description` ; 0 et 0 avec la baseline).
+- **Le récit rapporté (D-r).** Une liste M de marqueurs (`oedipamaas/socle/marqueurs_recit.pl` : données, avec un exemple et un contre-exemple par marqueur ;
+  « selon X », « d'après X », « according to X », « dans le récit (de X) », « in the story (of X) », « X raconte que », « la légende veut que », « as told in X »)
+  ouvre une portée : les assertions de la proposition gouvernée prennent `portee(A, source)` et `enonciateur(A, cite(X))` (`cite(recit_non_nomme)` sans source
+  nommée) ; elles n'appuient rien. Actif par défaut pour tous les genres, sans changement de forme de la sortie ; **une description sans marqueur de M a la même
+  sortie qu'avant**. Un marqueur rattaché à un nom (« gravure d'après Rubens ») n'ouvre aucune portée ; « selon un axe diagonal » et « according to the inscription »
+  n'en ouvrent pas (X n'est pas une source). Repli déclaré : un marqueur sans tête gouvernante, ou un verbe de récit sans complément dans l'analyse, couvre le reste de
+  la phrase (une analyse défaillante ne laisse pas passer le récit : le repli ne peut que retirer des appuis). Hors garantie : tout récit sans marqueur de M, tout
+  marqueur rattaché à un nom par l'analyseur, toute source hors de la liste. La liste a une version et une empreinte (celle du contenu, indépendante des commentaires) :
+  `versions.marqueurs_recit` `{version, empreinte}` (obligatoire pour le noyau en 1.5, absent de la baseline).
+- **Ce qui ne change pas.** Le chemin historique, à l'octet près, hors `protocole` et `versions.regles` (l'empreinte du code, qui change avec toute modification
+  du moteur : `interpretation.pl` et `oedipamaas.pl` en font partie). Un document `description`, ou `inconnu` hors mode strict, sans marqueur de M : la même ligne
+  qu'en 1.4, hors `protocole`, `versions.regles`, `versions.marqueurs_recit`, `couts_ms` et `lecture`. Le noyau 0.4, son vérificateur et son oracle ne sont pas modifiés.
+- **Conséquence d'exploitation.** `interpretation.pl` fait partie du code qui produit l'index des requêtes compilées (`empreinte_code.pl`) : toute modification de ce
+  fichier rend l'index de la base périmé (`index_perime`, code 2) jusqu'à sa reconstruction (`outils/base/reconstruire_chaine.pl`, `docs/INSTALLATION.md`). Le contenu
+  de l'index ne change pas (les compilateurs appellent `interpreter/5` et `/6`, dont le comportement est inchangé).
+- **Un contrôle d'acceptation en suspens (A3).** L'ancrage v2 lit au présent, ou sans verbe, un texte comme figuré (« la description d'une image se fait au présent, ou
+  sans verbe : une notice décrit », `mondes.pl`) : « Le Sacrifice d'Isaac. », « Abraham sacrifie son fils Isaac. » et « Saint Jérôme, vers 1603. » en genre `notice`
+  gardent la portée `represente` et donnent des codes `conditionnel`. L'ancrage v1 (`OEDIPAMAAS_ANCRAGE=v1`) n'en donne aucun. Voir le rapport du lot.
 
 ## 4. Les dépendances par catégorie
 
