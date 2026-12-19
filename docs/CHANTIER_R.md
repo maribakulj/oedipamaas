@@ -1,7 +1,7 @@
 # Chantier R : exécution des arbitrages du 19/12
 
 Ce document dit comment les décisions de la propriétaire du 19/12 sur le chantier R (registre,
-`docs/REGISTRE_DECISIONS.md`, § XII, Q-R0 à Q-R15) se traduisent en lots de travail. Pour chaque lot, il fixe la
+`docs/REGISTRE_DECISIONS.md`, § XIII, Q-R0 à Q-R15) se traduisent en lots de travail. Pour chaque lot, il fixe la
 spécification, les critères d'acceptation et les mesures **avant** toute implémentation et toute exécution.
 
 L'étude d'origine est hors dépôt : `etudes_1812/chantier_recits/` sur la branche `donnees/banc-graphes`
@@ -84,6 +84,15 @@ n'est pas une preuve de figuration.
    portée (`non_ancre`, `histoire` ou `oeuvre`) et n'appuie rien (`qualifie/5` exige `represente`). Le mécanisme est
    l'ancrage v2 existant (`mondes.pl`, REFONTE F1, `ASSERTIONS.md:31`), aujourd'hui actif seulement sous
    `OEDIPAMAAS_REFONTE=1`. Il n'est pas réécrit dans ce lot : on change son déclenchement.
+
+   **Amendement du 19/12 (orchestrateur) : la variante d'ancrage est la v1.** L'ancrage v2 (`mondes.pl`, deux mondes)
+   lit toute proposition au présent ou sans verbe comme figurée : il ne produit pas `non_ancre`, et les trois textes
+   sans rattachement de A3 y gardent `represente` (3, 49 et 20 codes `conditionnel`). Le constat vient des deux agents,
+   indépendamment, sur les exemples de la spécification, avant toute mesure sur un banc. La v2 ne réalise donc pas
+   « `non_ancre` par défaut » de Q-R2 (b). La v1 (`ancre_base/2` puis propagation par les relations, les rôles, la
+   coordination, les compléments du nom et la coréférence ; `requalifier_portee/4`) le réalise : `non_ancre` sauf
+   rattachement. Les critères A1 à A6 ne changent pas. Le coût attendu est une perte de rappel sur les notices (de
+   l'ordre de la moitié des éléments d'après F3) : A6 la publie. La v2 reste disponible comme réglage de comparaison.
 2. Le genre `description` n'est jamais soumis à l'ancrage requis (ancré par construction).
 3. **`inconnu`** : hors mode strict, il est lu comme une description, comme aujourd'hui (compatibilité). En **mode
    strict**, il est traité comme un genre non descriptif (point 1). Aucun refus de la commande.
@@ -102,7 +111,8 @@ n'est pas une preuve de figuration.
 **Critères d'acceptation (fixés avant l'implémentation).**
 
 - A1. Un document de genre `description`, ou `inconnu` hors mode strict, a la même ligne qu'en 1.4 à l'octet près,
-  hors `protocole`, `versions.regles`, `couts_ms` et le champ `lecture`.
+  hors `protocole`, `versions.regles`, `couts_ms`, le champ `lecture` et l'empreinte de la liste M dans `versions`
+  (lot D-r, point 4).
 - A2. Le chemin historique est inchangé à l'octet près (hors `protocole`).
 - A3. Genre `notice`, `cartel`, `savant` (et `inconnu` strict) : un texte sans aucun rattachement à l'image (« Le
   Sacrifice d'Isaac. », « Abraham sacrifie son fils Isaac. », « Saint Jérôme, vers 1603. ») ne donne **aucun code ≥
@@ -173,6 +183,6 @@ en figure : sondes S09, S12 et S13 de l'audit (R1A, E2). L'option `OEDIPAMAAS_SU
 
 ## 6. Fichiers
 
-- Registre : `docs/REGISTRE_DECISIONS.md`, § XII.
+- Registre : `docs/REGISTRE_DECISIONS.md`, § XIII.
 - Étude : branche `donnees/banc-graphes`, `etudes_1812/chantier_recits/`.
 - Mesures des lots : sous `/home/user/donnees/`, archivées sur `donnees/banc-graphes` (`etudes_1912/chantier_r/`).
