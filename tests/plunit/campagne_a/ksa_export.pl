@@ -254,7 +254,7 @@ ksa_export_instance(I, Json) :-
     s(Id, IdS), s(Cas, CasS), s(Fam, FamS), s(Mode, ModeS), s(LT, LTS), s(LQ, LQS), s(Pol, PolS), s(QId, QIdS),
     get_dict(erreur_prevue, I, EPv), ( EPv == true -> EP = true ; EP = false ),
     get_dict(meta, I, Meta), meta_json(Meta, MJ),
-    Json = obj([format-FmtS, jeu-"KSA-2", instance-IdS, id-CasS, source-SJ, famille-FamS, k-KJ, graphe_nom-GNJ, requete_nom-RNJ,
+    Json = obj([format-FmtS, jeu-"KSA-3", instance-IdS, id-CasS, source-SJ, famille-FamS, k-KJ, graphe_nom-GNJ, requete_nom-RNJ,
                 mode-ModeS, 'LT'-LTS, 'LQ'-LQS, politique-PolS, inc-IncJ, erreur_prevue-EP,
                 faits-Faits, vue-Vue, vue_lexicale-VueLex, cles-Cles, graphe-GJ, requete_id-QIdS, requete-FJ,
                 conflits_declares-DsJ, meta-MJ]).

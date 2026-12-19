@@ -666,8 +666,15 @@ dom_declare(DesK, L, Cle, Liste) :-
 % un fait designe_k(Langue, Cle, Id, Source), de fondement `attestee` citant l'individu (SPECIFICATION_K.md, § 4 : un identifiant de K est déclaré avec sa
 % source). Les alias et les distinctions portent sur des IDENTIFIANTS : alias_k(I1, I2, ...), distincts_k(I1, I2, ...), chacun avec son fondement ; ils
 % ne sont plus filtrés par une clé ambiguë (une clé ambiguë, plusieurs individus ou aussi lemme d'une ressource, n'est plus qu'un rapport : cle_ambigue_k/3).
-% Seules les relations attestées et non contestées sont émises (comme en tranche 1) : un fait non certain n'est pas compilé.
-individus_k(_Cfg, Termes, Env, Perimetre, IndsK, Ambigues, DesK, Alias, Distincts, DistInd, FondInd) :-
+% Les relations d'individus (alias, distinctions) suivent le mode (Q-A1 (a), 19/12 ; SPECIFICATION_K.md, § 7.2 ; NOYAU_0_4.md, § 1.4) : en attestees_seules, seules les
+% relations attestées et non contestées sont émises ; en complet, toutes celles qui ne sont pas rejetées (visible_selon/2), donc aussi les proposées et les contestées,
+% avec le fondement que rend fondement_des/5 : hypothese(connaissance_non_attestee | connaissance_contestee, prov_k(...), conditions(toutes, Perimetre)), groupé
+% par fait. Une relation rejetée n'est jamais compilée, dans aucun mode ; elle n'entre pas non plus dans le fondement (le rejet n'est qu'une trace). Un alias non
+% certain entre deux individus certainement distincts est admis (le conflit reste dans K, INV-K5 ne porte que sur les alias certains). LIMITE (G-3) : le format
+% `individu(Id, Source, Noms)` n'a pas de statut par nom ; aucune désignation proposée ou contestée n'est constructible, et les designe_k restent tous attestés
+% (une désignation non attestée demandera une extension du format de configuration). Compteurs : compiler_alias_non_certains, compiler_distincts_non_certains
+% (faits compilés de fondement hypothese ; 0 en attestees_seules) ; compiler_relations_d_individus_non_attestees compte les relations non attestées rencontrées.
+individus_k(Cfg, Termes, Env, Perimetre, IndsK, Ambigues, DesK, Alias, Distincts, DistInd, FondInd) :-
     findall(individu_k(Id, Noms, Cles),
             ( member(individu(Id, _, Noms), Termes), maplist(cle_noyau:cle_de_nom, Noms, Cles0), sort(Cles0, Cles) ),
             IndsK),
@@ -691,25 +698,26 @@ individus_k(_Cfg, Termes, Env, Perimetre, IndsK, Ambigues, DesK, Alias, Distinct
               sort(Causes0, Causes), Causes \== [] ),
             Ambigues),
     length(Ambigues, NAmb), compter(compiler_cles_ambigues_rapport, NAmb),
+    memberchk(k_nomme(_, _, _, _, _, Mode), Cfg),
     % les alias : sur les identifiants, sans filtre par clé ; un fondement par couple
-    findall((I1-I2)-(rel(Rel, attestee)-alias_k(I1, I2, Src, Rel, Prov)),
+    findall((I1-I2)-(rel(Rel, Cls)-alias_k(I1, I2, Src, Rel, Prov)),
             ( member(relation_individus_k(Nom, alias, I1, I2, Src), Termes),
               member(relation(Rel, alias, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),
-              appui_permis(Rel, Env) ),
+              appui_individus(Mode, Rel, Env, Cls) ),
             Al0), sort(Al0, Al1),
     findall(Fk, ( group_pairs_by_key(Al1, AlG), member((I1-I2)-Ms, AlG), fondement_groupe(Ms, Env, Perimetre, fondement_k(alias(I1, I2), _), Fk) ), FondAl),
     findall(Fa, ( member(_-(_-Fa), Al1) ), Alias0), sort(Alias0, Alias),
-    findall((I1-I2-Src)-(rel(Rel, attestee)-distincts_k(I1, I2, Src, Rel, Prov)),
+    findall((I1-I2-Src)-(rel(Rel, Cls)-distincts_k(I1, I2, Src, Rel, Prov)),
             ( member(relation_individus_k(Nom, distinction, I1, I2, Src), Termes),
               member(relation(Rel, distinction, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),
-              appui_permis(Rel, Env) ),
+              appui_individus(Mode, Rel, Env, Cls) ),
             Di0), sort(Di0, Di1),
     findall(Fk, ( group_pairs_by_key(Di1, DiG), member((I1-I2-Src)-Ms, DiG), fondement_groupe(Ms, Env, Perimetre, fondement_k(distincts(I1, I2, Src), _), Fk) ), FondDi),
     findall(Fd, ( member(_-(_-Fd), Di1) ), Distincts0), sort(Distincts0, Distincts),
     findall(distinction_individus_k(I1, I2, Src, Rel, Prov),
             ( member(relation_individus_k(Nom, distinction, I1, I2, Src), Termes),
               member(relation(Rel, distinction, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),
-              appui_permis(Rel, Env) ),
+              appui_individus(Mode, Rel, Env, _) ),
             DistInd0), sort(DistInd0, DistInd),
     % une relation d'individus qui n'est pas attestée n'est pas compilée : comptée, jamais perdue
     findall(x, ( member(relation_individus_k(Nom, Esp, I1, I2, _), Termes), memberchk(Esp, [alias, distinction]),
@@ -717,7 +725,17 @@ individus_k(_Cfg, Termes, Env, Perimetre, IndsK, Ambigues, DesK, Alias, Distinct
     length(NonAtt, NNA), compter(compiler_relations_d_individus_non_attestees, NNA),
     append([FondDes, FondAl, FondDi], FondInd0), sort(FondInd0, FondInd),
     length(DesK, ND), compter(compiler_designe, ND),
-    length(Alias, NA), compter(compiler_alias, NA), length(Distincts, NDi), compter(compiler_distincts, NDi).
+    length(Alias, NA), compter(compiler_alias, NA), length(Distincts, NDi), compter(compiler_distincts, NDi),
+    % les faits compilés dont le fondement est une hypothèse (proposée ou contestée) : 0 en attestees_seules
+    aggregate_all(count, ( member(alias_k(I1, I2, _, _, _), Alias), memberchk(fondement_k(alias(I1, I2), hypothese(_, _, _)), FondAl) ), NAlNC),
+    compter(compiler_alias_non_certains, NAlNC),
+    aggregate_all(count, ( member(distincts_k(I1, I2, Src, _, _), Distincts), memberchk(fondement_k(distincts(I1, I2, Src), hypothese(_, _, _)), FondDi) ), NDiNC),
+    compter(compiler_distincts_non_certains, NDiNC).
+
+% la relation d'individus (alias, distinction) est un appui dans le mode : sa classe (attestee | contestee | proposee) est visible selon le mode ; une relation rejetée,
+% ou sans qualification, ne l'est jamais. En attestees_seules, cela revient à appui_permis/2.
+appui_individus(Mode, Rel, Env, Cls) :-
+    classe(Rel, Env, Cls), visible_selon(Mode, Cls).
 
 % le fondement d'un groupe de relations qui portent le même fait : attestee, citant les relations et leurs jugements
 fondement_groupe(Ms, Env, Perimetre, fondement_k(Fait, _), fondement_k(Fait, Fond)) :-
