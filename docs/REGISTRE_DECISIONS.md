@@ -467,6 +467,90 @@ figure.
   - Q-R2 : les autres genres non descriptifs, dont `notice` (C4), et la sous-question `inconnu` ;
   - Q-R0, Q-R13 et les suivantes.
 
+## XII. Arbitrages du 19/12 : intégration, campagne A, campagne B, priorités
+
+Message de la propriétaire du 19/12 (« Arbitrages du 19/12 — suite du développement »), après examen des résultats des
+campagnes A et B, des propositions v2 du chantier R et de l'état des PR. Les décisions sur le chantier R (partie 4 du
+message, Q-R0 à Q-R15) sont inscrites à part, dans la section XIII (PR #63). Les identifiants sont ceux des études
+(`docs/mesures/CAMPAGNE_A_1712.md`, § 5 ; spécification de la campagne A, § 8, archive `donnees/banc-graphes`,
+`etudes_1712/`) : des arbitrages du même jour sont inscrits en parallèle, et des numéros F- simultanés se heurteraient.
+
+### INT-19. Intégration des PR
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** en cours d'exécution.
+- **Décision :** fusionner #60, puis #61 après rebasage et contrôle de la CI ; fusionner #57 ; actualiser #53 sans
+  perdre les amendements plus récents du registre. Pour #62, le principe de F-37 est validé ; **avant la fusion :
+  exécuter explicitement les tests d'acceptation D0 et assurer l'archivage reproductible des résultats X0-titre.**
+
+### Q-A1. Relations d'individus non attestées dans le constructeur (G-1)
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée ; à préparer.
+- **Options :** (a) aligner le constructeur : émettre en `complet` les alias, distinctions et désignations non attestés,
+  avec leur fondement `hypothese(…)`, invisibles en `attestees_seules` ; (b) garder le constructeur et amender
+  `NOYAU_0_4.md` § 1.4 et `SPECIFICATION_K.md` § 7.2 ; (c) ne rien décider avant la campagne B.
+- **Décision :** **(a), à préparer avant la construction du K de la campagne B, avec une revue ciblée des effets des
+  relations non attestées.** La conduite provisoire (c) de la campagne A prend fin.
+
+### Q-A2. La propriété (b2) en tranche 2
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) restreindre (b2) au domaine où elle est valide et l'écrire au contrat ; (b) faire voir à
+  `attestees_seules`, pour INC-6, les alias non certains ; (c) faire lire à INC-6 les seuls alias certains.
+- **Décision :** **(a). Restreindre formellement (b2) au domaine où elle est valide.**
+- **Réserve :** « une conclusion devenue plus forte uniquement par masquage d'une information incertaine pertinente ne
+  doit pas être considérée comme fiable pour l'entraînement sans vérification complémentaire ».
+
+### Q-A3. Postulats des réfutations (G-5)
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) la sortie `ecartes` liste, par réfutation, les postulats des faits de la contrainte ; (b) les porter
+  dans le terme de réfutation ; (c) déclarer la limite.
+- **Décision :** **(a). Afficher les postulats nécessaires aux réfutations.**
+
+### Q-A4. Exploitabilité d'une conclusion à clôture postulée (G-6)
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) `exploitable: false`, raison « clôture postulée », dès qu'un postulat de clôture est employé ;
+  (b) idem pour tout postulat ; (c) interdire les clôtures postulées dans tout K d'usage `normal` ; (d) ne rien changer.
+- **Décision :** **(a).** « Toute conclusion dépendant d'une clôture postulée doit rester accessible, mais être
+  inexploitable pour la production de données d'entraînement fiables. »
+
+### Q-A5. INC-6 par arête
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** INC-6 par arête est retenue **comme instrument de diagnostic uniquement**.
+
+### Q-P1. Portée des mesures synthétiques
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) attendre les fréquences réelles ; (b) pondérer les familles synthétiques ; (c) fixer un seuil sur le
+  jeu synthétique.
+- **Décision :** **(a). Attendre les fréquences réelles avant de modifier INC-6 (F-3) ou d'implémenter le critère A
+  (F-26).**
+
+### A-19. Études séparées de la campagne A
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée ; à conduire.
+- **Décision :** examiner séparément le contre-exemple F2-L1 et les limites de B5, notamment les cas où une conclusion
+  devient inconditionnelle malgré l'introduction d'un alias réfuté (Q-P2 de la spécification de la campagne A).
+
+### B-19. Campagne B : premier pilote
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :**
+  - les 29 familles de relecture ne sont pas lancées immédiatement ;
+  - confirmer l'usage des **clés du moteur**, distinctes des clés `(+...)` d'Iconclass ;
+  - limiter le premier pilote aux **personnes et groupes nommés** ; préparer **deux familles contrastées** ; recalculer
+    les priorités avec un échantillon de véritables descriptions ;
+  - favoriser une **représentation explicite du périmètre des clôtures** : une attestation relative à un corpus ne peut
+    pas être transformée implicitement en exhaustivité globale ;
+  - préparer la résolution des défauts de compilation des noms, des appariements manqués et des notations 11HH avant
+    un investissement humain important sur ces familles.
+
+### P-19. Priorités scientifiques
+- **Date :** 19/12. **Auteur :** propriétaire.
+- Poursuivre les chantiers A, B et C indépendamment du chantier R.
+- La précision du codage libre reste insuffisante ; la campagne R confirme une surgénération importante et des
+  difficultés de compilation et de sélection lexicale.
+- **Nouvelle campagne comparable à la baseline du 14/12, avec des ablations** permettant d'attribuer chaque gain à sa
+  véritable cause (voir VIII).
+- Maintenir « qualifier sans retirer » comme baseline lexicale. Préparer le dispositif de **contre-annotation humaine**,
+  en commençant par P1 et c5, et le **jeu indépendant de sélection contextuelle** avec plusieurs sens de référence
+  admissibles.
+- Les arbitrages différés et les choix techniques conformes aux décisions existantes ne bloquent pas les autres travaux.
+- **Pas de nouveau chantier théorique sans limitation démontrée ni objectif empirique mesurable.**
+
 ---
 
 ## Questions ouvertes (non tranchées)
