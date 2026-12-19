@@ -12,10 +12,14 @@
     LES QUATRE FORMES de marqueur (le champ Forme de marqueur/6 ; chacune est une construction, pas une chaîne de caractères) :
 
       prep_source        un complément oblique d'un PRÉDICAT DE PROPOSITION introduit par « selon », « d'après », « according to », dont le nom
-                         est une source (un nom propre, ou un nom commun de source_commune/2) : portée = la proposition que le prédicat gouverne.
+                         est une source (un nom propre, un nom commun de source_commune/2, ou un nom de source_a_complement/2 qui a un nom propre pour
+                         complément : « le livre de Tobie ») : portée = la proposition que le prédicat gouverne. Un oblique de la RACINE de l'analyse
+                         est un oblique d'un prédicat, même si la racine est un nom (analyse nominale d'une proposition).
       nom_de_recit_obl   un complément oblique d'un prédicat de proposition introduit par « dans », « in », dont le nom est un nom de récit
                          (nom_de_recit/2) : « dans l'histoire (de X) », « dans le récit », « in the (biblical) story (of X) ».
-      verbe_de_recit_que un verbe de récit (verbe_de_recit/2) suivi de « que » / « that » : « X raconte que… », « the legend tells that… » ;
+      verbe_de_recit_que un verbe de récit (verbe_de_recit/2) suivi de « que » / « that » : « X raconte que… », « the legend tells that… » ; « that » est
+                         facultatif quand le sujet est un nom de récit placé juste avant le verbe (« the legend tells (that) » : « the legend tells Saint Martin
+                         cuts his cloak ») ;
                          et les verbes de la légende (verbe_de_legende/2 : « la légende veut que… ») dont le sujet est un nom de récit.
                          Portée = la proposition complément (ccomp) ; à défaut de ccomp dans l'analyse, la fin de la phrase après « que » / « that »
                          (REPLI DÉCLARÉ : une analyse défaillante ne doit pas laisser passer le récit).
@@ -40,6 +44,7 @@
                              marqueur/6,
                              contre_exemple/3,
                              source_commune/2,
+                             source_a_complement/2,
                              nom_de_recit/2,
                              sujet_de_legende/2,
                              verbe_de_recit/2,
@@ -74,7 +79,7 @@ marqueur(in_the_story_en, en, nom_de_recit_obl, "in the (biblical) story / legen
 marqueur(legende_veut_fr, fr, verbe_de_recit_que, "la légende veut que, la tradition veut que",
          "La légende veut que le saint tue le dragon.",
          "Le peintre veut que la lumière vienne de la gauche.").
-marqueur(legend_tells_en, en, verbe_de_recit_que, "the legend tells that, the story says that",
+marqueur(legend_tells_en, en, verbe_de_recit_que, "the legend tells (that), the story says that",
          "The legend tells that the saint slays the dragon.",
          "The painter tells the model to turn her head.").
 marqueur(raconte_que_fr, fr, verbe_de_recit_que, "X raconte que, X relate que, X rapporte que",
@@ -107,6 +112,11 @@ source_commune(en, L) :- memberchk(L, [bible, gospel, genesis, exodus, scripture
     tale, narrative, legend, tradition, myth, mythology, fable, chronicle, text, source, author, poet, historian, chronicler,
     biographer, hagiographer, evangelist, narrator, writer, version, midrash, koran, quran]).
 
+% les noms qui ne désignent une source qu'avec un nom propre pour complément : « d'après le livre de Tobie », « according to the Book of Genesis »
+% (jamais seuls : « selon le livre » peut être un objet de la figure)
+source_a_complement(fr, L) :- memberchk(L, [livre, épître]).
+source_a_complement(en, L) :- memberchk(L, [book, epistle]).
+
 % les noms de récit : « dans le récit », « in the story » ; « histoire » est ambigu (l'histoire d'une discipline : voir histoire_de_discipline/1)
 % (ni « tradition » — « dans la tradition de Caravage » est un style —, ni « épisode », ni « account » : trop ambigus ; « selon la tradition » reste une source)
 nom_de_recit(fr, L) :- memberchk(L, [histoire, récit, légende, conte, fable, mythe]).
@@ -136,7 +146,7 @@ participe_de_recit(en, L) :- memberchk(L, [tell, tells, told, recount, recounts,
 
 % le contenu de M : toutes les clauses des prédicats de données, sous forme canonique (les commentaires et la mise en page n'y comptent pas)
 contenu_m(Termes) :-
-    findall(T, ( member(F/N, [version_m/1, marqueur/6, contre_exemple/3, source_commune/2, nom_de_recit/2, sujet_de_legende/2, verbe_de_recit/2,
+    findall(T, ( member(F/N, [version_m/1, marqueur/6, contre_exemple/3, source_commune/2, source_a_complement/2, nom_de_recit/2, sujet_de_legende/2, verbe_de_recit/2,
                               verbe_de_legende/2, participe_de_recit/2, histoire_de_discipline/1]),
                  functor(Tete, F, N), clause(Tete, Corps), ( Corps == true -> T = Tete ; T = (Tete :- Corps) ) ),
             Termes).

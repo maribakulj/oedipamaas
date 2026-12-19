@@ -898,7 +898,7 @@ versions_du_chemin(Ctx, Vs, V0) :-
                analyseur: V0.analyseur, reglages: Rg}
     ).
 
-% tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (v1 : l'ancien ancrage),
+% tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (noyau : v2, la comparaison ; baseline : v1),
 % OEDIPAMAAS_SANS_SENS (sans la couche de sens, T1/T2), OEDIPAMAAS_SENS_EN (premier : un seul sens de WordNet, mesure),
 % le genre par défaut, le budget, le délai et la garde dure
 reglages(Ctx, Reglages) :-
@@ -906,7 +906,11 @@ reglages(Ctx, Reglages) :-
            delai_doux: DelaiDoux, ancrage: Ancrage, sans_sens: SansSens, sens_en: SensEn},
     % le délai doux est transmis au noyau (l'option echeance(T) de satisfaire_lot/5) ; la baseline n'a pas de délai doux
     ( get_dict(raisonneur, Ctx, noyau) -> DelaiDoux = "noyau" ; DelaiDoux = "aucun" ),
-    ( getenv('OEDIPAMAAS_ANCRAGE', v1) -> Ancrage = "v1" ; Ancrage = "defaut" ),
+    % le noyau : la v1 est le défaut (amendement du 19/12), la v2 est déclarée si elle est demandée ; la baseline : OEDIPAMAAS_ANCRAGE=v1 comme avant
+    (   get_dict(raisonneur, Ctx, noyau)
+    ->  ( getenv('OEDIPAMAAS_ANCRAGE', v2) -> Ancrage = "v2" ; Ancrage = "defaut" )
+    ;   ( getenv('OEDIPAMAAS_ANCRAGE', v1) -> Ancrage = "v1" ; Ancrage = "defaut" )
+    ),
     ( getenv('OEDIPAMAAS_SANS_SENS', _) -> SansSens = true ; SansSens = false ),
     ( getenv('OEDIPAMAAS_SENS_EN', premier) -> SensEn = "premier" ; SensEn = "tous" ),
     ( getenv('OEDIPAMAAS_REFONTE', '1') -> Refonte = true ; Refonte = false ),
@@ -1172,10 +1176,15 @@ lire_la_figure(Ctx, Doc, Phrases, Fs) :-
     interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, Os).
 
 % options_de_lecture(+Ctx, +Doc, -GenreEffectif, -Options) : le genre de lecture et les options du lecteur
-options_de_lecture(Ctx, Doc, G, [ancrage(A), recit_rapporte(true)]) :-
+% L'ancrage requis est la v1 (amendement du 19/12) ; OEDIPAMAAS_ANCRAGE=v2 demande la v2 (mondes.pl), réglage de comparaison, déclaré dans
+% versions.reglages.ancrage ; l'environnement n'est lu qu'ici et ne décide ni du genre ni du mode strict.
+options_de_lecture(Ctx, Doc, G, Os) :-
     get_dict(genre, Doc, G0), genre_de_lecture(Ctx, G0, G),
     mode_strict(Ctx, Doc, Strict),
-    interpretation:ancrage_du_genre(G, Strict, A).
+    interpretation:ancrage_du_genre(G, Strict, A),
+    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os = [ancrage(A), recit_rapporte(true), variante_ancrage(v2)]
+    ;   Os = [ancrage(A), recit_rapporte(true)]
+    ).
 
 % le mode strict du document : son option `strict` l'emporte sur celle de la commande (--strict) ; non strict par défaut
 mode_strict(Ctx, Doc, Strict) :-

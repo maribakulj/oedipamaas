@@ -74,7 +74,8 @@ test(strict_non_booleen, [throws(error(type_error(boolean, oui), _))]) :- ancrag
 % l'option ancrage(_) ne dépend pas de l'environnement : OEDIPAMAAS_REFONTE n'y change rien
 test(ancrage_requis_par_l_option) :-
     peintre(Ws), T = 'The painter places the figure.',
-    lire([ancrage(requis)], T, Ws, Fs), portee(Fs, e_1_2, histoire),
+    lire([ancrage(requis)], T, Ws, Fs), portee(Fs, e_1_2, non_ancre),                    % l'ancrage requis est la v1 : non_ancre sauf rattachement (amendement du 19/12)
+    lire([ancrage(requis), variante_ancrage(v2)], T, Ws, Fv2), portee(Fv2, e_1_2, histoire),   % la v2 (mondes.pl) : réglage de comparaison, demandé par l'option
     lire([ancrage(par_construction)], T, Ws, F0), portee(F0, e_1_2, represente),
     setenv('OEDIPAMAAS_REFONTE', '1'),
     call_cleanup(( lire([ancrage(par_construction)], T, Ws, F1), portee(F1, e_1_2, represente) ), unsetenv('OEDIPAMAAS_REFONTE')).
@@ -123,6 +124,49 @@ test(contre_exemple_inscription) :-
     portee(Fs, v_1_8, represente).
 test(un_marqueur_rattache_a_un_nom_n_ouvre_aucune_portee) :-
     gravure(Ws), T = 'The engraving after Rubens shows a lion.',
+    lire([recit_rapporte(true)], T, Ws, Fs), lire([], T, Ws, F0), Fs == F0.
+% « In the story of Jonas, a whale swallows the prophet. » : l'analyse fait de « whale » la racine, et de « story » un oblique (obl) de la racine : la racine est le prédicat
+test(un_oblique_de_la_racine_ouvre_la_portee) :-
+    T = 'In the story of Jonas, a whale swallows the prophet.',
+    Ws = [w('In', in, 'ADP', [], 3, case), w(the, the, 'DET', ['Definite'='Def'], 3, det), w(story, story, 'NOUN', [], 7, obl),
+          w(of, of, 'ADP', [], 5, case), w('Jonas', 'Jonas', 'PROPN', [], 3, nmod), w(',', ',', 'PUNCT', [], 3, punct),
+          w(whale, whale, 'NOUN', [], 0, root), w(swallows, swallow, 'ADJ', [], 7, amod), w(the, the, 'DET', ['Definite'='Def'], 10, det),
+          w(prophet, prophet, 'NOUN', [], 7, appos)],
+    lire([recit_rapporte(true)], T, Ws, Fs), \+ memberchk(portee(_, represente), Fs), memberchk(enonciateur(_, cite('Jonas')), Fs).
+% « Engraving after Rubens. » : un nom racine avec un complément du nom (nmod) : aucune portée
+test(un_nom_racine_avec_nmod_n_ouvre_aucune_portee) :-
+    T = 'Engraving after Rubens.',
+    Ws = [w('Engraving', engraving, 'NOUN', [], 0, root), w(after, after, 'ADP', [], 3, case), w('Rubens', 'Rubens', 'PROPN', [], 1, nmod),
+          w('.', '.', 'PUNCT', [], 1, punct)],
+    lire([recit_rapporte(true)], T, Ws, Fs), lire([], T, Ws, F0), Fs == F0.
+% « According to the book of Tobit, an angel guides the boy. » : « book » est une source avec un nom propre pour complément
+test(le_livre_de_tobit_est_une_source) :-
+    T = 'According to the book of Tobit, an angel guides the boy.',
+    Ws = [w('According', accord, 'VERB', ['VerbForm'='Ger'], 4, case), w(to, to, 'ADP', [], 1, fixed), w(the, the, 'DET', ['Definite'='Def'], 4, det),
+          w(book, book, 'NOUN', [], 10, obl), w(of, of, 'ADP', [], 6, case), w('Tobit', 'Tobit', 'PROPN', [], 4, nmod), w(',', ',', 'PUNCT', [], 10, punct),
+          w(an, a, 'DET', ['Definite'='Ind'], 9, det), w(angel, angel, 'NOUN', [], 10, nsubj), w(guides, guide, 'VERB', [], 0, root),
+          w(the, the, 'DET', ['Definite'='Def'], 12, det), w(boy, boy, 'NOUN', [], 10, obj)],
+    lire([recit_rapporte(true)], T, Ws, Fs), \+ memberchk(portee(_, represente), Fs), memberchk(enonciateur(_, cite('Tobit')), Fs).
+% « the book » seul (sans nom propre) n'est pas une source : « according to the book, the man reads » reste figuré
+test(le_livre_seul_n_est_pas_une_source) :-
+    T = 'According to the book, the man reads.',
+    Ws = [w('According', accord, 'VERB', ['VerbForm'='Ger'], 4, case), w(to, to, 'ADP', [], 1, fixed), w(the, the, 'DET', ['Definite'='Def'], 4, det),
+          w(book, book, 'NOUN', [], 8, obl), w(',', ',', 'PUNCT', [], 8, punct), w(the, the, 'DET', ['Definite'='Def'], 7, det),
+          w(man, man, 'NOUN', [], 8, nsubj), w(reads, read, 'VERB', [], 0, root)],
+    lire([recit_rapporte(true)], T, Ws, Fs), lire([], T, Ws, F0), Fs == F0.
+% « The legend tells Saint Martin cuts his cloak. » : la spécification écrit « the legend tells (that) » : « that » est facultatif ; l'analyse prend « tells » pour un nom
+test(verbe_de_recit_sans_that) :-
+    T = 'The legend tells Saint Martin cuts his cloak.',
+    Ws = [w('The', the, 'DET', ['Definite'='Def'], 3, det), w(legend, legend, 'NOUN', [], 3, compound), w(tells, tell, 'NOUN', [], 6, nsubj),
+          w('Saint', 'Saint', 'PROPN', [], 3, appos), w('Martin', 'Martin', 'PROPN', [], 4, flat), w(cuts, cut, 'VERB', [], 0, root),
+          w(his, he, 'PRON', [], 8, 'nmod:poss'), w(cloak, cloak, 'NOUN', [], 6, obj), w('.', '.', 'PUNCT', [], 6, punct)],
+    lire([recit_rapporte(true)], T, Ws, Fs), \+ memberchk(portee(_, represente), Fs), memberchk(enonciateur(_, cite(recit_non_nomme)), Fs).
+% « The painter tells the model to turn her head. » : le sujet n'est pas un nom de récit : aucune portée
+test(un_verbe_de_recit_sans_sujet_de_recit_n_ouvre_aucune_portee) :-
+    T = 'The painter tells the model to turn her head.',
+    Ws = [w('The', the, 'DET', ['Definite'='Def'], 2, det), w(painter, painter, 'NOUN', [], 3, nsubj), w(tells, tell, 'VERB', [], 0, root),
+          w(the, the, 'DET', ['Definite'='Def'], 5, det), w(model, model, 'NOUN', [], 3, obj), w(to, to, 'PART', [], 7, mark),
+          w(turn, turn, 'VERB', [], 3, xcomp), w(her, she, 'PRON', [], 9, 'nmod:poss'), w(head, head, 'NOUN', [], 7, obj), w('.', '.', 'PUNCT', [], 3, punct)],
     lire([recit_rapporte(true)], T, Ws, Fs), lire([], T, Ws, F0), Fs == F0.
 test(sans_option_aucun_changement) :-
     vasari(Ws), T = 'According to Vasari, the bishop holds a book.',

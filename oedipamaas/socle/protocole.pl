@@ -22,7 +22,7 @@
     Ce que la 1.5 ajoute (D0-b et D-r, chantier R ; docs/CHANTIER_R.md, §§ 4.1 et 4.2 ; version mineure, schéma toujours fermé) : par document du noyau
     sans erreur qui a un texte de figure, `lecture` {genre, ancrage, strict} (obligatoire ; le genre effectif de la lecture, l'ancrage dans l'image
     « requis » ou « par_construction », le mode strict ; la table genre/ancrage/strict est contrôlée) ; `versions.marqueurs_recit` {version, empreinte}
-    (la liste M du récit rapporté ; obligatoire pour le noyau, absente de la baseline) ; au manifeste, `documents_par_ancrage` {requis, par_construction}
+    (la liste M du récit rapporté ; obligatoire pour le noyau en 1.5, absente de la baseline ; facultative, et contrôlée si elle est là, dans les lignes du noyau 1.1 à 1.4 : un champ additif) ; au manifeste, `documents_par_ancrage` {requis, par_construction}
     (obligatoire) ; l'option d'entrée `options.strict` (booléen).
 
     Ce que la 1.4 ajoute (F-37, A1 : le titre est une déclaration, hors du processus de figure ; version mineure, schéma toujours fermé) :
@@ -189,7 +189,7 @@ options_(D, Os, Ch, Msg) :-
         ->  Os = erreur, atom_concat('options.', K, Ch), Msg = "entier >= 1 attendu"
         ;   get_dict(diagnostic, O, B), B \== null, \+ memberchk(B, [true, false])
         ->  Os = erreur, Ch = 'options.diagnostic', Msg = "booléen attendu"
-        ;   get_dict(strict, O, B2), B2 \== null, \+ memberchk(B2, [true, false])
+        ;   get_dict(strict, O, B2), \+ memberchk(B2, [true, false])      % null n'est pas un booléen : un mode ne se déduit pas d'une valeur absente
         ->  Os = erreur, Ch = 'options.strict', Msg = "booléen attendu"
         ;   get_dict(usages, O, U), U \== null, \+ usages_valides(U, _)
         ->  Os = erreur, Ch = 'options.usages', Msg = "liste non vide de classes, chacune une fois, attendue (certifie, appui_lexical_direct, exploratoire, hors_usage)"
@@ -376,12 +376,14 @@ c_qualification(D, Ch, X, E) :-
 c_versions(D, Ch, V, E) :-
     (   noyau_1_5(D)
     ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues, marqueurs_recit], [preference], E)
+    ;   depuis_1_1(D), noeud(D, raisonneur, "noyau-0.4")
+    ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues], [preference, marqueurs_recit], E)   % 1.1 à 1.4 : marqueurs_recit toléré (additif)
     ;   depuis_1_1(D)
     ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues], [preference], E)
     ;   objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages], [], E)
     ).
 % 1.5 (D-r) : versions.marqueurs_recit : la liste M du récit rapporté {version, empreinte} ; la baseline n'en a pas (elle ne lit aucun marqueur)
-c_versions(D, Ch, V, E) :- noyau_1_5(D), enfant(Ch, V, marqueurs_recit, c_marqueurs_recit, E).
+c_versions(D, Ch, V, E) :- depuis_1_1(D), noeud(D, raisonneur, "noyau-0.4"), enfant(Ch, V, marqueurs_recit, c_marqueurs_recit, E).
 c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, k_mode, c_k_mode(D), E).
 c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, langues, c_langues(D), E).
 % depuis 1.1 (1.1 et 1.2) : versions.preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique de préférence entre preuves admissibles du lot
@@ -1143,11 +1145,6 @@ manifeste(D, E) :-
     integer(N), integer(Ne), integer(Ns), Ns > N - Ne,
     err(documents_sans_description, "il ne peut y avoir plus de documents sans description que de documents sans erreur (documents - erreurs)", E).
 manifeste(D, E) :- depuis_1_5(D), enfant('', D, documents_par_ancrage, c_documents_par_ancrage(D), E).
-manifeste(D, E) :-
-    depuis_1_5(D), noeud(D, documents, N), noeud(D, erreurs, Ne), noeud(D, documents_sans_description, Ns),
-    noeud(D, documents_par_ancrage, P), is_dict(P), noeud(P, requis, R), noeud(P, par_construction, C),
-    integer(N), integer(Ne), integer(Ns), integer(R), integer(C), R + C > N - Ne - Ns,
-    err(documents_par_ancrage, "il ne peut y avoir plus de documents lus que de documents sans erreur ni sans description", E).
 manifeste(D, E) :- enfant('', D, protocole, c_protocole, E).
 manifeste(D, E) :- enfant('', D, raisonneur, c_raisonneur(D), E).
 manifeste(D, E) :- enfant('', D, versions, c_versions(D), E).

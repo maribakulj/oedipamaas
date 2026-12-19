@@ -102,9 +102,11 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 % Sans option (interpreter/5 et /6 : le chemin historique, les compilateurs, les outils), le lecteur est celui d'avant : l'ancrage requis
 % suit OEDIPAMAAS_REFONTE (prototype de la refonte) et aucun marqueur de récit n'est lu. Les options :
 %   ancrage(requis | par_construction) : l'ancrage dans l'image est requis (le texte doit rattacher une assertion à l'image pour qu'elle garde la
-%       portée `represente`, ancrage v2 de mondes.pl) ou acquis par construction (une description visuelle). Avec cette option,
+%       portée `represente`, ancrage v1) ou acquis par construction (une description visuelle). Avec cette option,
 %       OEDIPAMAAS_REFONTE ne gouverne plus le lecteur (ni l'ancrage, ni les noms de cadre) : la politique est celle de ancrage_du_genre/3,
-%       décidée par le genre et le mode strict, jamais par une variable d'environnement. OEDIPAMAAS_ANCRAGE=v1 reste un réglage de comparaison.
+%       décidée par le genre et le mode strict, jamais par une variable d'environnement. Cet ancrage est la v1 (ancre_base/2, propagation,
+%       requalifier_portee/4 : non_ancre sauf rattachement ; amendement du 19/12) ; la v2 de mondes.pl n'est qu'un réglage de comparaison (option suivante).
+%   variante_ancrage(v2) : avec ancrage(requis), la v2 (mondes.pl) à la place de la v1 (comparaison seulement ; la commande la déclare dans versions).
 %   recit_rapporte(true) : les assertions dans la portée d'un marqueur de la liste M (marqueurs_recit.pl) prennent la portée `source`.
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
     must_be(list, Options),
@@ -937,9 +939,19 @@ ancrage_requis(Genre) :-
     ;   getenv('OEDIPAMAAS_REFONTE', '1'), \+ memberchk(Genre, [description])
     ).
 
+% La variante d'ancrage. Sur le chemin du noyau (option ancrage(_)), l'ancrage est la VERSION 1 (ancre_base/2, propagation, requalifier_portee/4 :
+% non_ancre sauf rattachement ; amendement du 19/12 de CHANTIER_R.md, § 4.1) : la v2 (mondes.pl) ne produit pas non_ancre pour une proposition au
+% présent ou sans verbe, elle n'est qu'un réglage de COMPARAISON, demandé par l'option variante_ancrage(v2) (que la commande pose quand
+% OEDIPAMAAS_ANCRAGE=v2 est dans l'environnement, et déclare dans versions.reglages). Sans option ancrage(_) (le chemin historique, les outils), rien ne
+% change : la v2 est le défaut du prototype de la refonte, et OEDIPAMAAS_ANCRAGE=v1 demande la v1.
+ancrage_v2 :-
+    (   option_de_lecture(ancrage(_)) -> option_de_lecture(variante_ancrage(v2))
+    ;   \+ getenv('OEDIPAMAAS_ANCRAGE', v1)
+    ).
+
 ancrer(Genre, _, _, _, Fs, Fs) :- \+ ancrage_requis(Genre), !.
-ancrer(_, FinTitre, Ts, Ents, Fs0, Fs) :-               % version 2, les deux mondes (mondes.pl) ; la version 1
-    \+ getenv('OEDIPAMAAS_ANCRAGE', v1), !,              % reste pour la comparaison (OEDIPAMAAS_ANCRAGE=v1)
+ancrer(_, FinTitre, Ts, Ents, Fs0, Fs) :-               % version 2, les deux mondes (mondes.pl)
+    ancrage_v2, !,
     mondes:mondes(FinTitre, Ts, Ents, Fs0, Fs).
 ancrer(_, _, Ts, Ents, Fs0, Fs) :-
     findall(E, ( member(ent(E, _, _, T, _), Ents), ancre_base(Ts, T) ), B0), sort(B0, B),
@@ -1059,7 +1071,7 @@ marqueur_de_recit(La, Ts, Ents, R) :- m_comme_raconte(La, Ts, Ents, R).
 m_prep(La, Ts, Ents, recit(S, Idx, Src)) :-
     member(X, Ts), X = t(S, IX, _, _, CX, _, _, _, _, _), memberchk(CX, ['NOUN', 'PROPN']),
     enfant(Ts, S, IX, case, C), cas_de_citation(Ts, S, C),
-    source_admise(La, X),
+    source_admise(La, Ts, X),
     gouverneur(Ts, X, G),
     groupe_nominal(Ts, S, IX, Marq),
     etendue(Ts, S, G, Marq, Idx),
@@ -1091,6 +1103,22 @@ m_verbe_de_recit(La, Ts, Ents, recit(S, Idx, Src)) :-
     ),
     nom_de_la_source(Ts, Ents, La, Sj, Src).
 
+% le même verbe de récit sans « que » / « that » (« the legend tells Saint Martin cuts his cloak » : la spécification écrit « the legend tells (that) »),
+% quand son sujet est un nom de récit placé juste avant lui (le sujet n'est pas lu dans l'arbre : l'analyseur étiquette parfois « tells » un nom) ;
+% portée : la proposition complément (ccomp), ou à défaut le reste de la phrase après le verbe (REPLI DÉCLARÉ, comme avec « that »)
+m_verbe_de_recit(La, Ts, Ents, recit(S, Idx, Src)) :-
+    member(V, Ts), V = t(S, IV, _, LV, _, _, _, _, _, _), IV > 1,
+    verbe_de_recit(La, LV),
+    J is IV - 1, jeton(Ts, S, J, Sj), Sj = t(_, _, _, LSj, CSj, _, _, _, _, _), memberchk(CSj, ['NOUN', 'PROPN']), sujet_de_legende(La, LSj),
+    K is IV + 1, jeton(Ts, S, K, Kt), Kt = t(_, _, _, _, CK, _, _, _, _, _), CK \== 'PUNCT', \+ complementeur(Kt),
+    groupe_nominal(Ts, S, J, MSj),
+    sort([IV|MSj], Marq),
+    (   enfant(Ts, S, IV, ccomp, Cc)
+    ->  Cc = t(_, ICc, _, _, _, _, _, _, _, _), sous_arbre_portee(Ts, S, ICc, Sa), union(Sa, Marq, Idx0), sort(Idx0, Idx)
+    ;   findall(I, ( indice_de_phrase(Ts, S, I), I > IV ), Apres), union(Apres, Marq, Idx0), sort(Idx0, Idx)
+    ),
+    nom_de_la_source(Ts, Ents, La, Sj, Src).
+
 sujet_du_verbe_de_recit(La, Ts, V, LV, Sj) :-
     V = t(S, IV, _, _, _, _, _, _, _, _),
     (   enfant(Ts, S, IV, nsubj, Sj0) -> Sj = Sj0
@@ -1107,7 +1135,7 @@ m_comme_raconte(La, Ts, Ents, recit(S, Idx, Src)) :-
     member(A, Ts), A = t(S, IA, FoA, LA, _, _, _, _, _, _),
     downcase_atom(FoA, FA), once(( participe_de_recit(La, LA) ; participe_de_recit(La, FA) )),
     enfant(Ts, S, IA, mark, Mk), Mk = t(_, _, FoM, _, _, _, _, _, _, _), downcase_atom(FoM, FM), memberchk(FM, [as, comme]),
-    enfant(Ts, S, IA, Rs, X), memberchk(Rs, [obl, nsubj, obj]), nominal(X), source_admise(La, X),
+    enfant(Ts, S, IA, Rs, X), memberchk(Rs, [obl, nsubj, obj]), nominal(X), source_admise(La, Ts, X),
     gouverneur(Ts, A, G),
     X = t(_, IX, _, _, _, _, _, _, _, _),
     groupe_nominal(Ts, S, IX, MX),
@@ -1126,9 +1154,11 @@ cas_de_citation(Ts, S, t(_, IC, Fo, _, _, _, _, _, _, _)) :-
     ), !.
 
 % une source : un nom propre, ou un nom commun de la liste (jamais « axe », « inscription »…)
-source_admise(La, X) :-
+source_admise(La, Ts0, X) :-
     (   propre(X) -> true
-    ;   X = t(_, _, _, L, 'NOUN', _, _, _, _, _), source_commune(La, L)
+    ;   X = t(_, _, _, L, 'NOUN', _, _, _, _, _), source_commune(La, L) -> true
+    ;   X = t(S, I, _, L, 'NOUN', _, _, _, _, _), source_a_complement(La, L),            % « le livre de Tobie », « the Book of Genesis »
+        enfant(Ts0, S, I, R, T), memberchk(R, [nmod, flat, appos, compound]), propre(T)
     ), !.
 
 % la tête gouvernée d'un marqueur : racine (analyse défaillante : repli déclaré), ou un prédicat de proposition auquel il est rattaché
@@ -1137,6 +1167,7 @@ gouverneur(Ts, t(S, _, _, _, _, _, H, R, _, _), G) :-
     rel_de_base(R, RB),
     (   H =:= 0 -> G = racine
     ;   memberchk(RB, [obl, advcl, advmod]), jeton(Ts, S, H, Hd), predicat_de_proposition(Ts, Hd) -> G = tete(H)
+    ;   RB == obl, jeton(Ts, S, H, Hd), Hd = t(_, _, _, _, _, _, 0, _, _, _) -> G = tete(H)     % un oblique de la racine : la racine est le prédicat (analyse nominale)
     ).
 
 predicat_de_proposition(Ts, t(S, I, _, _, C, _, _, _, _, _)) :-
