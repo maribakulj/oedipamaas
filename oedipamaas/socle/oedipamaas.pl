@@ -38,7 +38,8 @@
     --texte) ou l'option de document `options.strict` (booléen, qui l'emporte) ; par défaut, non strict. Le genre `description` est ancré par
     construction ; `cartel`, `notice`, `savant` demandent l'ancrage dans l'image (une assertion n'y garde la portée `represente` que si le
     texte la rattache à l'image) ; `inconnu` est lu comme une description, et, en mode strict, comme un genre non descriptif. Chaque ligne du
-    noyau qui a un texte de figure écrit `lecture` {genre, ancrage, strict}. Le récit rapporté (marqueurs_recit.pl) est actif pour tous les genres.
+    noyau qui a un texte de figure écrit `lecture` {genre, ancrage, strict, marqueurs_sans_portee} (ce dernier : les occurrences d'un marqueur de la liste M qui n'ont ouvert
+    aucune portée). Le récit rapporté (marqueurs_recit.pl) est actif pour tous les genres.
     (ce module est aussi une bibliothèque : analyser_documents/3 est l'ancien chemin T1/T2, inchangé ; commande.pl n'est
     que le point d'entrée)
 */
@@ -873,7 +874,7 @@ remettre_couts :-
     forall(member(P, Ps), ( cout_cle(P, K), nb_setval(K, 0.0) )),
     retractall(verdict_preuve(_, _)),
     nb_setval(ids_en_retard, []), nb_setval(ids_en_retard_necessaires, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false),
-    nb_setval(verification_limite, aucune), nb_setval(verification_sautee, false).
+    nb_setval(verification_limite, aucune), nb_setval(verification_sautee, false), nb_setval(marqueurs_sans_portee, aucun).
 lire_cout(Phase, S) :- cout_cle(Phase, K), ( nb_current(K, S) -> true ; S = 0.0 ).
 en_ms(S, Ms) :- Ms is round(S * 1000000) / 1000.0.
 
@@ -988,13 +989,13 @@ traiter_un_noyau(Ctx, Vs0, Doc, A, L, Mes) :-
     atom_string(Doc.langue, LS), Vs = Vs0.put(langues, _{texte: LS, requete: LS}),
     traiter_un_noyau_(Ctx, Vs, Doc, A, L0, Mes),
     avec_declaration(Doc, L0, L1),
-    avec_lecture(Ctx, Doc, L1, L).
+    avec_lecture(Ctx, Doc, A, L1, L).
 
-% protocole 1.5 : le champ `lecture` {genre, ancrage, strict} de toute ligne sans erreur qui a un texte de figure (pas celle d'un document sans
-% description, ni une ligne en erreur : rien n'y a été conclu)
-avec_lecture(Ctx, Doc, L0, L) :-
+% protocole 1.5 : le champ `lecture` {genre, ancrage, strict, marqueurs_sans_portee} de toute ligne sans erreur qui a un texte de figure (pas celle d'un document
+% sans description, ni une ligne en erreur : rien n'y a été conclu)
+avec_lecture(Ctx, Doc, A, L0, L) :-
     (   get_dict(erreur, L0, null), \+ get_dict(figure, L0, _)
-    ->  lecture_du_document(Ctx, Doc, Lec), L = L0.put(lecture, Lec)
+    ->  lecture_du_document(Ctx, Doc, A, Lec), L = L0.put(lecture, Lec)
     ;   L = L0
     ).
 
@@ -1136,8 +1137,9 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
     get_dict(langue, Doc, L),
     nb_setval(phase_courante, lecture),
     get_time(T0),
-    (   soft_appel(lecture, oedipamaas:lire_la_figure(Ctx, Doc, Phrases, Fs))
-    ->  assertions:valider(Fs, Err)
+    (   soft_appel(lecture, oedipamaas:lire_la_figure(Ctx, Doc, Phrases, Fs, MarqSansPortee))
+    ->  nb_setval(marqueurs_sans_portee, document(Doc.id, MarqSansPortee)),
+        assertions:valider(Fs, Err)
     ;   Err = lecteur_en_echec, Fs = []
     ),
     get_time(T1), ajouter_cout(lecture_propre, T1 - T0),
@@ -1170,10 +1172,13 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
 % La lecture de la figure (D0-b, D-r) : le texte de figure du document, lu avec le genre effectif (genre_de_lecture/3), l'ancrage que ce genre et
 % le mode strict décident (interpretation:ancrage_du_genre/3), et le récit rapporté. C'est le seul endroit où le chemin du noyau appelle le
 % lecteur pour un document : calcul_noyau_/7 et assertions_de_figure/3 y passent tous deux. Échoue sans texte de figure.
-lire_la_figure(Ctx, Doc, Phrases, Fs) :-
+lire_la_figure(Ctx, Doc, Phrases, Fs) :- lire_la_figure(Ctx, Doc, Phrases, Fs, _).
+
+% MarqSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (lecture.marqueurs_sans_portee ; amendement 3 du 19/12)
+lire_la_figure(Ctx, Doc, Phrases, Fs, MarqSansPortee) :-
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, L),
     options_de_lecture(Ctx, Doc, G, Os),
-    interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, Os).
+    interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, Os, MarqSansPortee).
 
 % options_de_lecture(+Ctx, +Doc, -GenreEffectif, -Options) : le genre de lecture et les options du lecteur
 % L'ancrage requis est la v1 (amendement du 19/12) ; OEDIPAMAAS_ANCRAGE=v2 demande la v2 (mondes.pl), réglage de comparaison, déclaré dans
@@ -1193,11 +1198,20 @@ mode_strict(Ctx, Doc, Strict) :-
     ;   Strict = false
     ).
 
-% lecture (protocole 1.5) : {genre, ancrage, strict} de la ligne d'un document du noyau qui a un texte de figure
-lecture_du_document(Ctx, Doc, _{genre: GS, ancrage: AS, strict: Strict}) :-
-    options_de_lecture(Ctx, Doc, G, Os), memberchk(ancrage(A), Os),
+% lecture (protocole 1.5) : {genre, ancrage, strict, marqueurs_sans_portee} de la ligne d'un document du noyau qui a un texte de figure
+% marqueurs_sans_portee : compté par la lecture du document (calcul_noyau_/7). Si cette lecture n'a pas abouti (interrompue par le délai pendant la phase de lecture :
+% la ligne n'a aucun code), le compte est refait ici, sur la même analyse, sans délai : une lecture est déterministe, et la ligne ne dit jamais 0 faute de savoir.
+lecture_du_document(Ctx, Doc, A, _{genre: GS, ancrage: AS, strict: Strict, marqueurs_sans_portee: N}) :-
+    options_de_lecture(Ctx, Doc, G, Os), memberchk(ancrage(An), Os),
     mode_strict(Ctx, Doc, Strict),
-    atom_string(G, GS), atom_string(A, AS).
+    atom_string(G, GS), atom_string(An, AS),
+    marqueurs_sans_portee_du_document(Ctx, Doc, A, N).
+
+marqueurs_sans_portee_du_document(Ctx, Doc, A, N) :-
+    (   nb_current(marqueurs_sans_portee, document(Id, N0)), Id == Doc.id -> N = N0
+    ;   A = analyse(Phrases, _), lire_la_figure(Ctx, Doc, Phrases, _, N) -> true
+    ;   throw(error(lecture_sans_compte_de_marqueurs(Doc.id), _))
+    ).
 
 %   assertions_de_figure(+Base, +Document, -Assertions) : les assertions (liste de termes validée par assertions:valider/2) que le chemin du noyau
 %     passe au codage pour ce document : l'analyse du texte de figure (UDPipe, OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES), puis le lecteur, avec

@@ -8,6 +8,7 @@
 :- use_module('../../oedipamaas/socle/interpretation').
 :- use_module('../../oedipamaas/socle/marqueurs_recit').
 :- use_module('../../oedipamaas/socle/protocole', []).
+:- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(process)).
@@ -405,6 +406,245 @@ ws_coord_fr(Ws) :- Ws = [w('Selon', selon, 'ADP', [], 3, case),
     w(bras, bras, 'NOUN', ['Gender'='Masc', 'Number'='Sing'], 12, obj),
     w('.', '.', 'PUNCT', [], 6, punct)].
 
+% --- les analyses écrites à la main de l'amendement 3 du 19/12 (sorties de l'analyseur, relevées une fois ; les lemmes « portrait » sont ceux de l'analyse corrigée) ----------
+% « Le Christ apparaît à Marie-Madeleine. »
+ws_apparait_fr(Ws) :- Ws = [w('Le', le, 'DET', ['Definite'='Def','Gender'='Masc','Number'='Sing','PronType'='Art'], 2, det),
+    w('Christ', 'Christ', 'PROPN', [], 3, nsubj),
+    w(apparaît, apparaître, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(à, à, 'ADP', [], 5, case),
+    w('Marie-Madeleine', 'Marie-Madeleine', 'PROPN', [], 3, 'obl:arg'),
+    w('.', '.', 'PUNCT', [], 3, punct)].
+
+% « The angel appeared to the shepherds. »
+ws_appeared_en(Ws) :- Ws = [w('The', the, 'DET', ['Definite'='Def','PronType'='Art'], 2, det),
+    w(angel, angel, 'NOUN', ['Number'='Sing'], 3, nsubj),
+    w(appeared, appear, 'VERB', ['Mood'='Ind','Tense'='Past','VerbForm'='Fin'], 0, root),
+    w(to, to, 'ADP', [], 6, case),
+    w(the, the, 'DET', ['Definite'='Def','PronType'='Art'], 6, det),
+    w(shepherds, shepherd, 'NOUN', ['Number'='Plur'], 3, obl),
+    w('.', '.', 'PUNCT', [], 3, punct)].
+
+% « Un lion figure à gauche. »
+ws_figure_gauche(Ws) :- Ws = [w('Un', un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 2, det),
+    w(lion, lion, 'NOUN', ['Gender'='Fem','Number'='Sing'], 3, nsubj),
+    w(figure, figurer, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(à, à, 'ADP', [], 5, case),
+    w(gauche, gauche, 'NOUN', ['Gender'='Fem','Number'='Sing'], 3, 'obl:arg'),
+    w('.', '.', 'PUNCT', [], 3, punct)].
+
+% « Saint Georges figure parmi les quatorze saints auxiliaires. »
+ws_figure_parmi(Ws) :- Ws = [w('Saint', saint, 'PROPN', [], 3, nsubj),
+    w('Georges', 'Georges', 'PROPN', [], 1, 'flat:name'),
+    w(figure, figurer, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(parmi, parmi, 'ADP', [], 7, case),
+    w(les, le, 'DET', ['Definite'='Def','Gender'='Masc','Number'='Plur','PronType'='Art'], 7, det),
+    w(quatorze, quatorze, 'NUM', [], 7, nummod),
+    w(saints, saint, 'NOUN', ['Gender'='Masc','Number'='Plur'], 3, obl),
+    w(auxiliaires, auxiliaire, 'ADJ', ['Gender'='Masc','Number'='Plur'], 7, amod),
+    w('.', '.', 'PUNCT', [], 3, punct)].
+
+% « Dieu créa l'homme à l'image de Dieu. »
+ws_image_de_dieu(Ws) :- Ws = [w('Dieu', 'Dieu', 'PROPN', [], 2, nsubj),
+    w(créa, créer, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'], 0, root),
+    w('l\'', le, 'DET', ['Definite'='Def','Gender'='Masc','Number'='Sing','PronType'='Art'], 4, det),
+    w(homme, homme, 'NOUN', ['Gender'='Masc','Number'='Sing'], 2, obj),
+    w(à, à, 'ADP', [], 7, case),
+    w('l\'', le, 'DET', ['Definite'='Def','Gender'='Fem','Number'='Sing','PronType'='Art'], 7, det),
+    w(image, image, 'NOUN', ['Gender'='Fem','Number'='Sing'], 2, 'obl:mod'),
+    w(de, de, 'ADP', [], 9, case),
+    w('Dieu', 'Dieu', 'PROPN', [], 7, nmod),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+
+% « In view of the danger, Saint Peter fled from Rome. »
+ws_in_view_of(Ws) :- Ws = [w('In', in, 'ADP', [], 2, case),
+    w(view, view, 'NOUN', ['Number'='Sing'], 9, obl),
+    w(of, of, 'ADP', [], 5, case),
+    w(the, the, 'DET', ['Definite'='Def','PronType'='Art'], 5, det),
+    w(danger, danger, 'NOUN', ['Number'='Sing'], 2, nmod),
+    w(',', ',', 'PUNCT', [], 9, punct),
+    w('Saint', 'Saint', 'PROPN', ['Number'='Sing'], 9, nsubj),
+    w('Peter', 'Peter', 'PROPN', ['Number'='Sing'], 7, flat),
+    w(fled, fle, 'VERB', ['Mood'='Ind','Tense'='Past','VerbForm'='Fin'], 0, root),
+    w(from, from, 'ADP', [], 11, case),
+    w('Rome', 'Rome', 'PROPN', ['Number'='Sing'], 9, obl),
+    w('.', '.', 'PUNCT', [], 9, punct)].
+
+% « Moïse montre les tables de la Loi. »
+ws_montre_fr(Ws) :- Ws = [w('Moïse', 'Moïse', 'PROPN', [], 2, nsubj),
+    w(montre, montrer, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(les, le, 'DET', ['Definite'='Def','Gender'='Fem','Number'='Plur','PronType'='Art'], 4, det),
+    w(tables, table, 'NOUN', ['Gender'='Fem','Number'='Plur'], 2, obj),
+    w(de, de, 'ADP', [], 7, case),
+    w(la, le, 'DET', ['Definite'='Def','Gender'='Fem','Number'='Sing','PronType'='Art'], 7, det),
+    w('Loi', 'Loi', 'NOUN', ['Gender'='Fem','Number'='Sing'], 4, nmod),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+
+% « Moses showed the tablets to the people. »
+ws_showed_en(Ws) :- Ws = [w('Moses', 'Mose', 'NOUN', ['Number'='Plur'], 2, nsubj),
+    w(showed, show, 'VERB', ['Mood'='Ind','Tense'='Past','VerbForm'='Fin'], 0, root),
+    w(the, the, 'DET', ['Definite'='Def','PronType'='Art'], 4, det),
+    w(tablets, tablet, 'NOUN', ['Number'='Plur'], 2, obj),
+    w(to, to, 'ADP', [], 7, case),
+    w(the, the, 'DET', ['Definite'='Def','PronType'='Art'], 7, det),
+    w(people, people, 'NOUN', ['Number'='Plur'], 4, nmod),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+
+% « Saint Pierre fut vu à Rome. »
+ws_fut_vu(Ws) :- Ws = [w('Saint', saint, 'NOUN', ['Gender'='Masc','Number'='Sing'], 2, nmod),
+    w('Pierre', 'Pierre', 'PROPN', [], 4, 'nsubj:pass'),
+    w(fut, être, 'AUX', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'], 4, 'aux:pass'),
+    w(vu, voir, 'VERB', ['Gender'='Masc','Number'='Sing','Tense'='Past','VerbForm'='Part'], 0, root),
+    w(à, à, 'ADP', [], 6, case),
+    w('Rome', 'Rome', 'PROPN', [], 4, 'obl:arg'),
+    w('.', '.', 'PUNCT', [], 4, punct)].
+
+% « Saint Peter was seen in Rome. »
+ws_was_seen(Ws) :- Ws = [w('Saint', 'Saint', 'PROPN', ['Number'='Sing'], 4, 'nsubj:pass'),
+    w('Peter', 'Peter', 'PROPN', ['Number'='Sing'], 1, flat),
+    w(was, be, 'AUX', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'], 4, 'aux:pass'),
+    w(seen, see, 'VERB', ['Tense'='Past','VerbForm'='Part','Voice'='Pass'], 0, root),
+    w(in, in, 'ADP', [], 6, case),
+    w('Rome', 'Rome', 'PROPN', ['Number'='Sing'], 4, obl),
+    w('.', '.', 'PUNCT', [], 4, punct)].
+
+% « On voit un lion. »
+ws_on_voit(Ws) :- Ws = [w('On', on, 'PRON', ['Gender'='Masc','Number'='Sing','Person'='3'], 2, nsubj),
+    w(voit, voir, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 2, obj),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+
+% « Vu de dos, un homme marche. »
+ws_vu_de_dos(Ws) :- Ws = [w('Vu', vu, 'VERB', ['Gender'='Masc','Number'='Sing','Tense'='Past','VerbForm'='Part'], 6, acl),
+    w(de, de, 'ADP', [], 3, case),
+    w(dos, dos, 'NOUN', ['Gender'='Masc','Number'='Sing'], 1, 'obl:arg'),
+    w(',', ',', 'PUNCT', [], 1, punct),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 6, det),
+    w(homme, homme, 'NOUN', ['Gender'='Masc','Number'='Sing'], 0, root),
+    w(marche, marche, 'NOUN', ['Gender'='Fem','Number'='Sing'], 6, appos),
+    w('.', '.', 'PUNCT', [], 6, punct)].
+
+% « Portrait de Charles Quint, vainqueur à Tunis. »
+ws_vainqueur_fr(Ws) :- Ws = [w('Portrait', portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 0, root),
+    w(de, de, 'ADP', [], 3, case),
+    w('Charles', 'Charles', 'PROPN', [], 1, nmod),
+    w('Quint', 'Quint', 'PROPN', [], 3, 'flat:name'),
+    w(',', ',', 'PUNCT', [], 6, punct),
+    w(vainqueur, vainqueur, 'NOUN', ['Gender'='Masc','Number'='Sing'], 1, appos),
+    w(à, à, 'ADP', [], 8, case),
+    w('Tunis', 'Tunis', 'PROPN', [], 6, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+
+% « Portrait of Charles V, victor over the Turks. »
+ws_victor_en(Ws) :- Ws = [w('Portrait', portrait, 'NOUN', ['Number'='Sing'], 0, root),
+    w(of, of, 'ADP', [], 3, case),
+    w('Charles', 'Charles', 'PROPN', ['Number'='Sing'], 1, nmod),
+    w('V', 'V', 'PROPN', ['Number'='Sing'], 3, flat),
+    w(',', ',', 'PUNCT', [], 1, punct),
+    w(victor, victor, 'NOUN', ['Number'='Sing'], 1, appos),
+    w(over, over, 'ADP', [], 9, case),
+    w(the, the, 'DET', ['Definite'='Def','PronType'='Art'], 9, det),
+    w('Turks', 'Turks', 'NOUN', ['Number'='Plur'], 6, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+
+% « Abraham (selon la Bible) lève son couteau sur Isaac. »
+ws_incise_paren_fr(Ws) :- Ws = [w('Abraham', 'Abraham', 'PROPN', [], 7, nsubj),
+    w('(', '(', 'PUNCT', [], 5, punct),
+    w(selon, selon, 'ADP', [], 5, case),
+    w(la, le, 'DET', ['Definite'='Def','Gender'='Fem','Number'='Sing','PronType'='Art'], 5, det),
+    w('Bible', 'Bible', 'PROPN', [], 1, nmod),
+    w(')', ')', 'PUNCT', [], 5, punct),
+    w(lève, lever, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(son, son, 'DET', ['Gender'='Masc','Number'='Sing','Poss'='Yes','PronType'='Prs'], 9, det),
+    w(couteau, couteau, 'NOUN', ['Gender'='Masc','Number'='Sing'], 7, obj),
+    w(sur, sur, 'ADP', [], 11, case),
+    w('Isaac', 'Isaac', 'PROPN', [], 7, obl),
+    w('.', '.', 'PUNCT', [], 7, punct)].
+
+% « Abraham – selon la Bible – lève son couteau sur Isaac. »
+ws_incise_tirets_fr(Ws) :- Ws = [w('Abraham', 'Abraham', 'PROPN', [], 7, nsubj),
+    w(–, –, 'PUNCT', [], 5, punct),
+    w(selon, selon, 'ADP', [], 5, case),
+    w(la, le, 'DET', ['Definite'='Def','Gender'='Fem','Number'='Sing','PronType'='Art'], 5, det),
+    w('Bible', 'Bible', 'PROPN', [], 1, nmod),
+    w(–, –, 'PUNCT', [], 5, punct),
+    w(lève, lever, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(son, son, 'DET', ['Gender'='Masc','Number'='Sing','Poss'='Yes','PronType'='Prs'], 9, det),
+    w(couteau, couteau, 'NOUN', ['Gender'='Masc','Number'='Sing'], 7, obj),
+    w(sur, sur, 'ADP', [], 11, case),
+    w('Isaac', 'Isaac', 'PROPN', [], 7, obl),
+    w('.', '.', 'PUNCT', [], 7, punct)].
+
+% « Abraham (according to Genesis) raises his knife over Isaac. »
+ws_incise_paren_en(Ws) :- Ws = [w('Abraham', 'Abraham', 'PROPN', ['Number'='Sing'], 7, nsubj),
+    w('(', '(', 'PUNCT', [], 5, punct),
+    w(according, accord, 'VERB', ['VerbForm'='Ger'], 5, case),
+    w(to, to, 'ADP', [], 3, fixed),
+    w('Genesis', 'Genesis', 'PROPN', ['Number'='Sing'], 1, nmod),
+    w(')', ')', 'PUNCT', [], 5, punct),
+    w(raises, raise, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(his, he, 'PRON', ['Gender'='Masc','Number'='Sing','Person'='3','Poss'='Yes','PronType'='Prs'], 9, 'nmod:poss'),
+    w(knife, knife, 'NOUN', ['Number'='Sing'], 7, obj),
+    w(over, over, 'ADP', [], 11, case),
+    w('Isaac', 'Isaac', 'PROPN', ['Number'='Sing'], 7, obl),
+    w('.', '.', 'PUNCT', [], 7, punct)].
+
+% « Abraham - according to Genesis - raises his knife over Isaac. »
+ws_incise_tirets_en(Ws) :- Ws = [w('Abraham', 'Abraham', 'INTJ', [], 5, discourse),
+    w(-, -, 'PUNCT', [], 1, punct),
+    w(according, accord, 'VERB', ['VerbForm'='Ger'], 5, case),
+    w(to, to, 'ADP', [], 3, fixed),
+    w('Genesis', 'Genesis', 'PROPN', ['Number'='Sing'], 0, root),
+    w(-, -, 'PUNCT', [], 5, punct),
+    w(raises, raise, 'AUX', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 9, cop),
+    w(his, he, 'PRON', ['Gender'='Masc','Number'='Sing','Person'='3','Poss'='Yes','PronType'='Prs'], 9, 'nmod:poss'),
+    w(knife, knife, 'NOUN', ['Number'='Sing'], 5, appos),
+    w(over, over, 'ADP', [], 11, case),
+    w('Isaac', 'Isaac', 'PROPN', ['Number'='Sing'], 9, nmod),
+    w('.', '.', 'PUNCT', [], 5, punct)].
+
+% « Abraham (selon la Bible lève son couteau sur Isaac. »
+ws_incise_ouverte_fr(Ws) :- Ws = [w('Abraham', 'Abraham', 'PROPN', [], 6, nsubj),
+    w('(', '(', 'PUNCT', [], 5, punct),
+    w(selon, selon, 'ADP', [], 5, case),
+    w(la, le, 'DET', ['Definite'='Def','Gender'='Fem','Number'='Sing','PronType'='Art'], 5, det),
+    w('Bible', 'Bible', 'PROPN', [], 1, nmod),
+    w(lève, lever, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(son, son, 'DET', ['Gender'='Masc','Number'='Sing','Poss'='Yes','PronType'='Prs'], 8, det),
+    w(couteau, couteau, 'NOUN', ['Gender'='Masc','Number'='Sing'], 6, obj),
+    w(sur, sur, 'ADP', [], 10, case),
+    w('Isaac', 'Isaac', 'PROPN', [], 6, obl),
+    w('.', '.', 'PUNCT', [], 6, punct)].
+
+% « Le tableau représente un lion. »
+ws_tableau_lion(Ws) :- Ws = [w('Le', le, 'DET', ['Definite'='Def','Gender'='Masc','Number'='Sing','PronType'='Art'], 2, det),
+    w(tableau, tableau, 'NOUN', ['Gender'='Masc','Number'='Sing'], 3, nsubj),
+    w(représente, représenter, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 5, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 3, obj),
+    w('.', '.', 'PUNCT', [], 3, punct)].
+
+% « Rubens a représenté un lion. »
+ws_rubens_a_represente(Ws) :- Ws = [w('Rubens', 'Rubens', 'PROPN', [], 3, nsubj),
+    w(a, avoir, 'AUX', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 3, 'aux:tense'),
+    w(représenté, représenter, 'VERB', ['Gender'='Masc','Number'='Sing','Tense'='Past','VerbForm'='Part'], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 5, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 3, obj),
+    w('.', '.', 'PUNCT', [], 3, punct)].
+
+
+% « La gravure d'après Rubens montre un lion. »
+ws_gravure_apres(Ws) :- Ws = [w('La', le, 'DET', ['Definite'='Def','Gender'='Fem','Number'='Sing','PronType'='Art'], 2, det),
+    w(gravure, gravure, 'NOUN', ['Gender'='Fem','Number'='Sing'], 6, nsubj),
+    w('d\'', de, 'ADP', [], 5, case),
+    w(après, après, 'ADP', [], 3, fixed),
+    w('Rubens', 'Rubens', 'PROPN', [], 2, nmod),
+    w(montre, montrer, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 8, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 6, obj),
+    w('.', '.', 'PUNCT', [], 6, punct)].
+
+
 :- begin_tests(d0b_ancrage).
 
 test(table_des_genres) :-
@@ -572,10 +812,10 @@ test(george_who_according_to_the_legend_kills) :-
 test(on_y_voit_un_ange_qui_retient_le_bras_d_abraham) :-
     ws_ange(Ws), anc(fr, 'On y voit un ange qui retient le bras d\'Abraham.', Ws, Fs),
     portee_de_l_entite(Fs, ange, represente), portee_de_l_entite(Fs, bras, represente), portee_du_nom(Fs, 'Abraham', represente),
-    portee_de_l_evenement(Fs, retenir, represente), portee_de_l_evenement(Fs, voir, represente).
+    portee_de_l_evenement(Fs, retenir, represente), portee_de_l_evenement(Fs, voir, non_ancre).       % l'événement pont n'est pas figuré (amendement 3 du 19/12)
 test(the_painting_shows_a_lion) :-
     ws_lion(Ws), anc(en, 'The painting shows a lion.', Ws, Fs),
-    portee_de_l_entite(Fs, lion, represente), portee_de_l_evenement(Fs, show, represente).
+    portee_de_l_entite(Fs, lion, represente), portee_de_l_evenement(Fs, show, non_ancre), portee_de_l_entite(Fs, painting, non_ancre).   % le pont et son sujet œuvre : non_ancre (amendement 3)
 test(a_gauche_un_homme) :-                             % le cadre de l'image : « à gauche » (sûr)
     ws_gauche(Ws), anc(fr, 'À gauche, un homme lit un livre.', Ws, Fs), portee_de_l_entite(Fs, homme, represente).
 test(au_milieu_sans_complement) :-                     % « milieu » sans complément : l'image ; avec « du tableau » : l'image
@@ -631,6 +871,157 @@ test(sans_l_option_la_v1_d_avant_est_inchangee) :-
 
 :- end_tests(d0b_ancrage_restreint).
 
+
+% --- l'amendement 3 du 19/12 (seconde revue de sûreté) : N1 à N6 sous ancrage requis, N7 et le compteur pour tous les genres -------------------------------------
+:- begin_tests(d0b_ancrage_amendement3).
+
+anc3(Langue, Texte, Ws, Fs) :- lire_l(Langue, [ancrage(requis)], Texte, Ws, Fs).
+aucun_represente3(Fs) :- \+ memberchk(portee(_, represente), Fs).
+portee_de_l_entite3(Fs, L, P) :- memberchk(entite(E, L, _), Fs), memberchk(portee(E, P), Fs).
+portee_de_l_evenement3(Fs, L, P) :- memberchk(evenement(V, L, _), Fs), memberchk(portee(V, P), Fs).
+portee_du_nom3(Fs, N, P) :- memberchk(nom(A, _, N, _), Fs), memberchk(portee(A, P), Fs).
+
+% N1 : le sujet d'un verbe d'apparition n'est pas une ancre (ni ses compléments : le verbe d'apparition n'est pas un pont pour une personne)
+test(n1_le_christ_apparait_a_marie_madeleine) :-
+    ws_apparait_fr(Ws), anc3(fr, 'Le Christ apparaît à Marie-Madeleine.', Ws, Fs), aucun_represente3(Fs).
+test(n1_the_angel_appeared_to_the_shepherds) :-
+    ws_appeared_en(Ws), anc3(en, 'The angel appeared to the shepherds.', Ws, Fs), aucun_represente3(Fs).
+test(n1_saint_georges_figure_parmi_les_saints_auxiliaires) :-
+    ws_figure_parmi(Ws), anc3(fr, 'Saint Georges figure parmi les quatorze saints auxiliaires.', Ws, Fs), aucun_represente3(Fs).
+test(n1_un_lion_qui_figure_a_gauche_est_ancre_par_le_cadre) :-       % contrôle positif : l'ancre est le cadre, pas le verbe
+    ws_figure_gauche(Ws), anc3(fr, 'Un lion figure à gauche.', Ws, Fs), portee_de_l_entite3(Fs, lion, represente).
+
+% N2 : un nom de pont dans une locution n'ancre rien
+test(n2_a_l_image_de_dieu) :-
+    ws_image_de_dieu(Ws), anc3(fr, 'Dieu créa l\'homme à l\'image de Dieu.', Ws, Fs), aucun_represente3(Fs).
+test(n2_in_view_of_the_danger) :-
+    ws_in_view_of(Ws), anc3(en, 'In view of the danger, Saint Peter fled from Rome.', Ws, Fs), aucun_represente3(Fs).
+test(n2_la_locution_est_la_liste_fermee) :-                            % « à l'image de » : la préposition et le nom de la liste ; « portrait de » n'est pas une locution
+    forall(member(N-P, [image-à, vue-en, figure-à, view-in, image-in, likeness-in]), interpretation:locution_de_pont(N, P)),
+    \+ interpretation:locution_de_pont(portrait, à), \+ interpretation:locution_de_pont(image, de).
+
+% N3 : un pont verbal à sujet personne est une action du récit ; l'œuvre ou le spectateur ouvre le pont
+test(n3_moise_montre_les_tables_de_la_loi) :-
+    ws_montre_fr(Ws), anc3(fr, 'Moïse montre les tables de la Loi.', Ws, Fs), aucun_represente3(Fs).
+test(n3_moses_showed_the_tablets) :-
+    ws_showed_en(Ws), anc3(en, 'Moses showed the tablets to the people.', Ws, Fs), aucun_represente3(Fs).
+test(n3_rubens_a_represente_un_lion) :-                                % perte de rappel acceptée
+    ws_rubens_a_represente(Ws), anc3(fr, 'Rubens a représenté un lion.', Ws, Fs), aucun_represente3(Fs).
+test(n3_controles_le_tableau_et_on) :-
+    ws_tableau_lion(Ws), anc3(fr, 'Le tableau représente un lion.', Ws, Fs), portee_de_l_entite3(Fs, lion, represente),
+    ws_on_voit(Ws2), anc3(fr, 'On voit un lion.', Ws2, F2), portee_de_l_entite3(F2, lion, represente),
+    ws_lion(Ws3), anc3(en, 'The painting shows a lion.', Ws3, F3), portee_de_l_entite3(F3, lion, represente).
+
+% N4 : « voir » / « see » au passif passé fini n'ancre rien ; le participe sans auxiliaire ou le présent, si
+test(n4_saint_pierre_fut_vu_a_rome) :-
+    ws_fut_vu(Ws), anc3(fr, 'Saint Pierre fut vu à Rome.', Ws, Fs), aucun_represente3(Fs).
+test(n4_saint_peter_was_seen_in_rome) :-
+    ws_was_seen(Ws), anc3(en, 'Saint Peter was seen in Rome.', Ws, Fs), aucun_represente3(Fs).
+test(n4_controles_participe_et_present) :-
+    ws_vu_de_dos(Ws), anc3(fr, 'Vu de dos, un homme marche.', Ws, Fs), portee_de_l_entite3(Fs, homme, represente),
+    ws_lion_vu(Ws2), anc3(en, 'A lion is seen.', Ws2, F2), portee_de_l_entite3(F2, lion, represente).
+
+% N5 : l'événement pont et son sujet œuvre ne sont pas figurés, et rien ne se propage par leurs rôles
+test(n5_l_evenement_pont_et_son_sujet_oeuvre) :-
+    ws_lion(Ws), anc3(en, 'The painting shows a lion.', Ws, Fs),
+    portee_de_l_entite3(Fs, lion, represente), portee_de_l_entite3(Fs, painting, non_ancre), portee_de_l_evenement3(Fs, show, non_ancre),
+    ws_tableau_lion(Ws2), anc3(fr, 'Le tableau représente un lion.', Ws2, F2),
+    portee_de_l_entite3(F2, lion, represente), portee_de_l_entite3(F2, tableau, non_ancre), portee_de_l_evenement3(F2, représenter, non_ancre),
+    ws_on_voit(Ws3), anc3(fr, 'On voit un lion.', Ws3, F3), portee_de_l_evenement3(F3, voir, non_ancre).
+test(n5_un_verbe_de_monstration_a_sujet_ancre_reste_figure) :-         % le pont fermé (sujet personne) n'est pas un pont : l'événement d'un homme du cadre reste figuré
+    T = 'Un lion figure à gauche.', ws_figure_gauche(Ws), anc3(fr, T, Ws, Fs), portee_de_l_evenement3(Fs, figurer, represente).
+
+% N6 : aucune propagation par une apposition ni par les compléments du nom d'une apposition
+test(n6_portrait_de_charles_quint_vainqueur) :-
+    ws_vainqueur_fr(Ws), T = 'Portrait de Charles Quint, vainqueur à Tunis.', anc3(fr, T, Ws, Fs),
+    portee_du_nom3(Fs, 'Charles Quint', represente), portee_de_l_entite3(Fs, portrait, represente),
+    portee_de_l_entite3(Fs, vainqueur, non_ancre), portee_du_nom3(Fs, 'Tunis', non_ancre),
+    ws_victor_en(Ws2), T2 = 'Portrait of Charles V, victor over the Turks.', anc3(en, T2, Ws2, F2),
+    portee_du_nom3(F2, 'Charles', represente), portee_de_l_entite3(F2, victor, non_ancre), portee_de_l_entite3(F2, turks, non_ancre).
+
+:- end_tests(d0b_ancrage_amendement3).
+
+% --- l'amendement 3 du 19/12, D-r : l'incise entre parenthèses ou entre tirets ; le compteur de marqueurs sans portée -------------------------------------------
+:- begin_tests(dr_incise_et_compteur).
+
+lire_c(Langue, Options, Texte, Ws, Fs, N) :-
+    phrase_de(Texte, Ws, P),
+    unsetenv('OEDIPAMAAS_SURETE'), unsetenv('OEDIPAMAAS_REFONTE'),
+    once(interpretation:interpreter(Texte, Langue, description, 0, [P], Fs, Options, N)).
+aucun_represente4(Fs) :- \+ memberchk(portee(_, represente), Fs).
+
+% N7 : une incise entre parenthèses ou entre tirets vaut une incise entre virgules (genre description : aucun `represente` dans la portée)
+test(n7_incise_entre_parentheses_fr) :-
+    ws_incise_paren_fr(Ws), T = 'Abraham (selon la Bible) lève son couteau sur Isaac.',
+    lire_c(fr, [recit_rapporte(true)], T, Ws, Fs, N), aucun_represente4(Fs), memberchk(enonciateur(_, cite('Bible')), Fs), N == 0,
+    lire_c(fr, [], T, Ws, F0, N0), memberchk(portee(_, represente), F0), N0 == 0.
+test(n7_incise_entre_tirets_fr) :-
+    ws_incise_tirets_fr(Ws), T = 'Abraham – selon la Bible – lève son couteau sur Isaac.',
+    lire_c(fr, [recit_rapporte(true)], T, Ws, Fs, N), aucun_represente4(Fs), N == 0.
+test(n7_incise_entre_parentheses_en) :-
+    ws_incise_paren_en(Ws), T = 'Abraham (according to Genesis) raises his knife over Isaac.',
+    lire_c(en, [recit_rapporte(true)], T, Ws, Fs, N), aucun_represente4(Fs), N == 0.
+test(n7_incise_entre_tirets_en) :-
+    ws_incise_tirets_en(Ws), T = 'Abraham - according to Genesis - raises his knife over Isaac.',
+    lire_c(en, [recit_rapporte(true)], T, Ws, Fs, N), aucun_represente4(Fs), N == 0.
+test(n7_une_incise_non_fermee_n_ouvre_rien_et_se_compte) :-          % « Abraham (selon la Bible lève… » : la parenthèse n'est pas fermée
+    ws_incise_ouverte_fr(Ws), T = 'Abraham (selon la Bible lève son couteau sur Isaac.',
+    lire_c(fr, [recit_rapporte(true)], T, Ws, Fs, N), N == 1, lire_c(fr, [], T, Ws, F0, _), Fs == F0.
+
+% le compteur : les occurrences d'un marqueur de M qui n'ont ouvert aucune portée
+test(compteur_nul_quand_chaque_marqueur_ouvre_une_portee) :-
+    vasari(Ws), lire_c(en, [recit_rapporte(true)], 'According to Vasari, the bishop holds a book.', Ws, _, 0),
+    vasari_droite(Ws2), lire_c(en, [recit_rapporte(true)], 'The bishop holds a book according to Vasari.', Ws2, _, 0),
+    ws_abraham_incise_fr(Ws3), lire_c(fr, [recit_rapporte(true)], 'Abraham, selon la Bible, lève son couteau sur Isaac.', Ws3, _, 0),
+    ws_coord_fr(Ws4), lire_c(fr, [recit_rapporte(true)], 'Selon la Genèse, Abraham sacrifie Isaac, et un ange arrête son bras.', Ws4, _, 0).
+test(compteur_un_marqueur_rattache_a_un_nom) :-
+    ws_gravure_apres(Ws), lire_c(fr, [recit_rapporte(true)], 'La gravure d\'après Rubens montre un lion.', Ws, Fs, 1), lire_c(fr, [], 'La gravure d\'après Rubens montre un lion.', Ws, F0, _), Fs == F0.
+test(compteur_une_incise_sur_un_nom_d_oeuvre) :-
+    ws_gravure_incise(Ws), lire_c(fr, [recit_rapporte(true)], 'Gravure, d\'après Rubens, montre un lion.', Ws, _, 1).
+test(compteur_un_contre_exemple_n_est_pas_une_occurrence) :-         % « according to the inscription » : X désigne une partie de l'œuvre, pas une source
+    inscription(Ws), lire_c(en, [recit_rapporte(true)], 'According to the inscription, the bishop holds a book.', Ws, _, 0).
+test(compteur_sans_la_liste_m_est_nul) :-                            % sans l'option, la liste M n'est pas lue
+    gravure(Ws), lire_c(en, [], 'The engraving after Rubens shows a lion.', Ws, _, 0).
+test(compteur_deterministe) :-
+    gravure(Ws), T = 'The engraving after Rubens shows a lion.',
+    lire_c(en, [recit_rapporte(true)], T, Ws, F1, N1), lire_c(en, [recit_rapporte(true)], T, Ws, F2, N2), F1 == F2, N1 == N2.
+test(interpreter_7_est_interpreter_8_sans_le_compte) :-
+    gravure(Ws), T = 'The engraving after Rubens shows a lion.', phrase_de(T, Ws, P),
+    unsetenv('OEDIPAMAAS_SURETE'), unsetenv('OEDIPAMAAS_REFONTE'),
+    interpretation:interpreter(T, en, description, 0, [P], F7, [recit_rapporte(true)]),
+    interpretation:interpreter(T, en, description, 0, [P], F8, [recit_rapporte(true)], _), F7 == F8.
+
+:- end_tests(dr_incise_et_compteur).
+
+
+% --- lecture.marqueurs_sans_portee : d'où vient le compte (oedipamaas.pl) ---------------------------------------------------------------------------------
+:- begin_tests(d0b_lecture_du_document).
+
+doc_de_lecture(Doc) :-
+    oedipamaas:lire_entree(_{id: "x1", texte: "La gravure d'après Rubens montre un lion.", langue: "fr", genre: "notice"}, ok(Doc), inconnu).
+
+% la lecture a abouti : son compte est celui de la ligne
+test(le_compte_de_la_lecture_est_celui_de_la_ligne) :-
+    doc_de_lecture(Doc), Ctx = ctx{genre: inconnu, strict: false},
+    nb_setval(marqueurs_sans_portee, document("x1", 5)),
+    oedipamaas:lecture_du_document(Ctx, Doc, analyse([], 0), Lec), Lec.marqueurs_sans_portee == 5, Lec.genre == "notice", Lec.ancrage == "requis".
+% la lecture n'a pas abouti (interrompue par le délai pendant la phase de lecture : la ligne n'a aucun code) : le compte est refait sur la même analyse ;
+% celui d'un autre document n'est jamais repris
+test(une_lecture_interrompue_voit_son_compte_refait) :-
+    doc_de_lecture(Doc), Ctx = ctx{genre: inconnu, strict: false},
+    ws_gravure_apres(Ws), phrase_de('La gravure d\'après Rubens montre un lion.', Ws, P),
+    nb_setval(marqueurs_sans_portee, aucun),
+    oedipamaas:lecture_du_document(Ctx, Doc, analyse([P], 0), Lec1), Lec1.marqueurs_sans_portee == 1,
+    nb_setval(marqueurs_sans_portee, document("autre", 7)),
+    oedipamaas:lecture_du_document(Ctx, Doc, analyse([P], 0), Lec2), Lec2.marqueurs_sans_portee == 1.
+% ni analyse ni compte : le compte ne se devine pas, jamais 0 par défaut
+test(sans_analyse_le_compte_ne_se_devine_pas, [throws(error(lecture_sans_compte_de_marqueurs("x1"), _))]) :-
+    doc_de_lecture(Doc), Ctx = ctx{genre: inconnu, strict: false},
+    nb_setval(marqueurs_sans_portee, aucun),
+    oedipamaas:lecture_du_document(Ctx, Doc, erreur("x"), _).
+
+:- end_tests(d0b_lecture_du_document).
+
 % --- de bout en bout ------------------------------------------------------------------------------------------------------
 
 prerequis_manquants(Ms) :-
@@ -662,6 +1053,7 @@ test(lecture_par_genre_et_strict) :-
                L.protocole == "1.5", L.erreur == null,
                L.lecture.ancrage == Anc, atom_string(G, GS), L.lecture.genre == GS,
                ( Strict == [] -> Sv = false ; Sv = true ), L.lecture.strict == Sv,
+               L.lecture.marqueurs_sans_portee == 0,
                protocole:valider_sortie(L, [])
            )).
 test(l_option_du_document_l_emporte, [setup(tmp_file(jsonl, F)), cleanup(delete_file(F))]) :-
@@ -673,9 +1065,9 @@ test(l_option_du_document_l_emporte, [setup(tmp_file(jsonl, F)), cleanup(delete_
     tmp_file(jsonl, Sortie),
     commande(['--entree', F, '--sortie', Sortie, '--strict'], _),
     setup_call_cleanup(open(Sortie, read, I, [encoding(utf8)]), lire_lignes(I, [A, B, C]), close(I)),
-    A.lecture = _{genre: "inconnu", ancrage: "par_construction", strict: false},
-    B.lecture = _{genre: "inconnu", ancrage: "requis", strict: true},
-    C.lecture = _{genre: "notice", ancrage: "requis", strict: true},
+    A.lecture = _{genre: "inconnu", ancrage: "par_construction", strict: false, marqueurs_sans_portee: 0},
+    B.lecture = _{genre: "inconnu", ancrage: "requis", strict: true, marqueurs_sans_portee: 0},
+    C.lecture = _{genre: "notice", ancrage: "requis", strict: true, marqueurs_sans_portee: 0},
     file_name_extension(Racine, _, Sortie), atom_concat(Racine, '.manifeste.json', FM),
     setup_call_cleanup(open(FM, read, M, [encoding(utf8)]), json_read_dict(M, Man), close(M)),
     Man.documents_par_ancrage = _{requis: 2, par_construction: 1}, Man.protocole == "1.5",
@@ -688,6 +1080,9 @@ test(le_validateur_refuse) :-
     L1 = L.put(lecture, L.lecture.put(ancrage, "par_construction")), protocole:valider_sortie(L1, [_|_]),
     L2 = L.put(lecture, L.lecture.put(genre, "titre")), protocole:valider_sortie(L2, [_|_]),
     L3 = L.put(lecture, L.lecture.put(extra, 1)), protocole:valider_sortie(L3, [_|_]),
+    del_dict(marqueurs_sans_portee, L.lecture, _, Lec5), L5 = L.put(lecture, Lec5), protocole:valider_sortie(L5, [_|_]),            % le compte est obligatoire
+    forall(member(V, [-1, 1.5, "0", null, true]), ( L6 = L.put(lecture, L.lecture.put(marqueurs_sans_portee, V)), protocole:valider_sortie(L6, [_|_]) )),
+    L7 = L.put(lecture, L.lecture.put(marqueurs_sans_portee, 3)), protocole:valider_sortie(L7, []),
     L4 = L.put(protocole, "1.4"), protocole:valider_sortie(L4, [_|_]).
 test(strict_refuse_avec_la_baseline) :-
     dossier_des_tests(D), directory_file_path(D, '../../oedipamaas/socle/commande.pl', C0), absolute_file_name(C0, C),
@@ -737,7 +1132,29 @@ contre_exemple_e2e(Id, Langue, Genre, Strict, Texte) :-
           k26-fr-savant-false-'Saint Georges, qui selon la légende tue le dragon, est originaire de Cappadoce.',
           k28-en-inconnu-true-'David killed Goliath with a stone.',
           k29-fr-savant-false-'Selon la Genèse, Abraham sacrifie Isaac, et un ange arrête son bras.',
-          k30-en-cartel-false-'Saint Jerome lived in the desert and wore a red hat.' ]).
+          k30-en-cartel-false-'Saint Jerome lived in the desert and wore a red hat.',
+          % amendement 3 du 19/12, la seconde revue de sûreté : N1 (le sujet d'un verbe d'apparition), N2 (un nom de pont dans une locution), N3 (un pont verbal à
+          % sujet personne), N4 (« voir » au passif passé fini), N7 (l'incise entre parenthèses ou tirets : genre description, rien dans la portée)
+          n1a-fr-notice-false-'Le Christ apparaît à Marie-Madeleine.',
+          n1b-en-notice-false-'The angel appeared to the shepherds.',
+          n1c-fr-notice-false-'Saint Georges figure parmi les quatorze saints auxiliaires.',
+          n1d-en-notice-false-'An angel appears to Joseph in a dream.',
+          n1e-fr-notice-false-'Le Christ apparut à Marie-Madeleine après sa résurrection.',
+          n1f-fr-inconnu-true-'Le Christ apparaît aux apôtres.',
+          n2a-fr-notice-false-'Saint François vécut à l\'image du Christ.',
+          n2b-en-notice-false-'In view of the danger, Saint Peter fled from Rome.',
+          n2c-fr-notice-false-'Dieu créa l\'homme à l\'image de Dieu.',
+          n2d-fr-cartel-false-'L\'homme est créé à l\'image de Dieu.',
+          n3a-fr-notice-false-'Moïse montre les tables de la Loi au peuple.',
+          n3b-fr-notice-false-'Le Christ montre ses plaies à saint Thomas.',
+          n3c-en-notice-false-'Moses showed the tablets to the people.',
+          n3d-fr-savant-false-'Talleyrand représenta la France au congrès de Vienne.',
+          n4a-fr-notice-false-'Saint Pierre fut vu à Rome.',
+          n4b-en-notice-false-'Saint Peter was seen in Rome.',
+          n4c-en-inconnu-true-'Saint Peter was seen in Rome.',
+          n7a-fr-description-false-'Abraham (selon la Bible) lève son couteau sur Isaac.',
+          n7b-fr-description-false-'Abraham – selon la Bible – lève son couteau sur Isaac.',
+          n7c-fr-inconnu-false-'Abraham (selon la Bible) lève son couteau sur Isaac.' ]).
 % les contrôles positifs (le lion de saint Marc : le lion est représenté, des codes restent) : au moins un code >= conditionnel
 controle_positif_e2e(Id, Langue, Genre, Strict, Texte) :-
     member(Id-Langue-Genre-Strict-Texte,
@@ -747,13 +1164,29 @@ controle_positif_e2e(Id, Langue, Genre, Strict, Texte) :-
           c04-fr-cartel-false-'On y voit un ange qui retient le bras d\'Abraham.',
           c05-en-inconnu-true-'The painting shows a lion.',
           c06-fr-savant-false-'Au premier plan, un homme lit.',
-          k14-fr-notice-false-'Le tableau représente le lion de saint Marc, qui mourut à Alexandrie.' ]).
+          k14-fr-notice-false-'Le tableau représente le lion de saint Marc, qui mourut à Alexandrie.',
+          % amendement 3 : les contrôles positifs de la seconde revue
+          p01-fr-notice-false-'On voit un lion.',
+          p02-en-notice-false-'A lion is visible.',
+          p03-fr-notice-false-'Au premier plan, un homme lit.',
+          p04-fr-notice-false-'Un lion figure au centre.',
+          p05-fr-notice-false-'Vu de dos, un homme marche.',
+          p06-en-savant-false-'Roman silver denarius, portrait of Augustus.',
+          p07-fr-notice-false-'Le tableau représente un lion.',
+          p08-en-cartel-false-'The painting shows a lion.',
+          p09-fr-inconnu-true-'On voit un lion.' ]).
+% N6 : une apposition ne propage pas l'ancrage (« Portrait de Charles Quint, vainqueur des Turcs à Tunis. ») : les mêmes codes que le portrait seul
+paires_n6([n6a-n6b, n6c-n6d]).
+paire_e2e(n6a, fr, notice, false, 'Portrait de Charles Quint, vainqueur des Turcs à Tunis.').
+paire_e2e(n6b, fr, notice, false, 'Portrait de Charles Quint.').
+paire_e2e(n6c, en, notice, false, 'Portrait of Charles V, victor over the Turks.').
+paire_e2e(n6d, en, notice, false, 'Portrait of Charles V.').
 
 :- begin_tests(d0b_contre_exemples_e2e, [condition(groupe_voulu(d0b_contre_exemples_e2e))]).
 
 test(zero_code_pour_les_contre_exemples_et_des_codes_pour_les_controles, [setup(tmp_file(jsonl, F)), cleanup(( catch(delete_file(F), _, true) ))]) :-
     setup_call_cleanup(open(F, write, S, [encoding(utf8)]),
-        forall(( contre_exemple_e2e(Id, La, G, St, T) ; controle_positif_e2e(Id, La, G, St, T) ),
+        forall(( contre_exemple_e2e(Id, La, G, St, T) ; controle_positif_e2e(Id, La, G, St, T) ; paire_e2e(Id, La, G, St, T) ),
                format(S, '{"id": "~w", "texte": "~w", "langue": "~w", "genre": "~w", "options": {"strict": ~w}}~n', [Id, T, La, G, St])),
         close(S)),
     tmp_file(jsonl, Sortie),
@@ -764,7 +1197,16 @@ test(zero_code_pour_les_contre_exemples_et_des_codes_pour_les_controles, [setup(
     forall(contre_exemple_e2e(Id, _, _, _, _),
            ( ligne_du_document(Ls, Id, L), get_dict(erreur, L, Er), assertion(Er == null), codes_forts(L, Cs), assertion(Cs == []) )),
     forall(controle_positif_e2e(Id, _, _, _, _),
-           ( ligne_du_document(Ls, Id, L), get_dict(erreur, L, Er), assertion(Er == null), codes_forts(L, Cs), assertion(Cs \== []) )).
+           ( ligne_du_document(Ls, Id, L), get_dict(erreur, L, Er), assertion(Er == null), codes_forts(L, Cs), assertion(Cs \== []) )),
+    % N6 : les mêmes codes qu'avec le portrait seul
+    forall(( paires_n6(Ps), member(A-B, Ps) ),
+           ( ligne_du_document(Ls, A, LA), ligne_du_document(Ls, B, LB), codes_forts(LA, CA), codes_forts(LB, CB),
+             assertion(CB \== []), assertion(CA == CB) )),
+    % « Roman silver denarius, portrait of Augustus. » garde Augustus
+    ligne_du_document(Ls, p06, L06), codes_forts(L06, C06), assertion(( member(N, C06), sub_string(N, _, _, _, "AUGUSTUS") )),
+    % chaque ligne : lecture.marqueurs_sans_portee entier >= 0, et la ligne est valide
+    forall(( member(L, Ls) ),
+           ( get_dict(lecture, L, Lec), get_dict(marqueurs_sans_portee, Lec, M), assertion(( integer(M), M >= 0 )), assertion(protocole:valider_sortie(L, [])) )).
 
 lignes_json(I, Ls) :-
     read_line_to_string(I, X),

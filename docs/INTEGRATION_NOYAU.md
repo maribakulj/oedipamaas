@@ -613,13 +613,18 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
   **`options.strict: null` est refusé** (`champ_invalide`, `options.strict`) : un nul n'est ni vrai ni faux, et le lire comme « non fourni » serait un repli silencieux ; pour ne pas
   fixer le mode dans le document, on omet la clé.
 - **`lecture`** (champ du document, obligatoire en 1.5 sur toute ligne du noyau sans erreur qui a un texte de figure ; absent d'une ligne en erreur, d'une ligne
-  `figure: "sans_description"`, et de la baseline) : `{"genre": <genre effectif de la lecture>, "ancrage": "requis" | "par_construction", "strict": <booléen>}`.
+  `figure: "sans_description"`, et de la baseline) : `{"genre": <genre effectif de la lecture>, "ancrage": "requis" | "par_construction", "strict": <booléen>, "marqueurs_sans_portee": <entier >= 0>}`.
   Le genre effectif est celui de `genre_de_lecture/3` (jamais `titre`). Table, contrôlée par le validateur : `description` : `par_construction` ;
   `cartel`, `notice`, `savant` : `requis` ; `inconnu` : `par_construction` si `strict` est faux, `requis` s'il est vrai. Un usage d'entraînement peut ainsi exiger
   `ancrage = requis` ou `genre = description`, et refuser `inconnu` hors mode strict. **`lecture.ancrage` ne dit pas la variante d'ancrage** : il dit seulement si
   l'ancrage est requis par le genre (`requis`) ou acquis par construction (`par_construction`). La variante employée, quand c'est la v2 de comparaison
   (`OEDIPAMAAS_ANCRAGE=v2`), est dite par `versions.reglages.ancrage` (`"v2"` ; `"defaut"` sinon, c'est-à-dire la v1 restreinte) : un usage d'entraînement qui
   exige `ancrage = requis` doit aussi lire `versions.reglages.ancrage` et refuser `"v2"`, qui lit comme figurée toute proposition au présent ou sans verbe.
+  **`lecture.marqueurs_sans_portee`** (amendement 3 du 19/12, D-r ; obligatoire dans `lecture`, entier >= 0, schéma fermé ; pour tous les genres) : le nombre d'**occurrences d'un marqueur
+  de la liste M qui n'ont ouvert aucune portée** (marqueur rattaché à un nom : « gravure d'après Rubens » ; parataxe ; incise non fermée ; marqueur sans tête gouvernante reconnue). Il ne dit rien de ce
+  qui n'est pas un marqueur (« selon un axe diagonal », « according to the inscription » : X n'est pas une source) ni du récit non marqué. **Un usage d'entraînement exclut les documents où ce nombre
+  n'est pas nul** : le récit rapporté qui n'a pas pu être borné par l'analyse reste lisible comme une figure. Un document dont la lecture a été interrompue par le délai (aucun code) a le même compte :
+  il est refait sur la même analyse, jamais écrit 0 faute de savoir.
 - **Le manifeste** compte les documents par valeur d'ancrage : `documents_par_ancrage` `{requis, par_construction}` (obligatoire en 1.5, entiers >= 0 ; 0 et 0 avec la baseline).
 - **Le récit rapporté (D-r).** Une liste M de marqueurs (`oedipamaas/socle/marqueurs_recit.pl` : données, avec un exemple et un contre-exemple par marqueur ;
   « selon X », « d'après X », « according to X », « dans le récit (de X) », « in the story (of X) », « X raconte que », « la légende veut que », « as told in X »)
@@ -641,8 +646,8 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
   - **ancres** : le complément d'un pont (verbe de représentation ou de monstration, nom de représentation « portrait de X », « image of X », « visible »,
     `interpretation.pl`, `ar_ancre_base/2`) ; une entité placée dans un cadre de l'image ; « voir » / « see » seulement si celui qui voit est le spectateur
     (on, nous, we, one, the viewer, le spectateur, un nom d'œuvre) ou au passif sans complément d'agent (« vue par David » ne rattache rien). Un verbe d'action, une
-    posture, un cadre non pictural n'ancrent rien. Le complément d'agent d'un pont (« représenté par Rubens ») n'est pas une ancre ; le sujet actif d'un pont n'en est une
-    que pour figurer, apparaître, appear (le sujet d'un passif en est une).
+    posture, un cadre non pictural n'ancrent rien. Le complément d'agent d'un pont (« représenté par Rubens ») n'est pas une ancre ; le sujet d'un passif en est une. **Amendement 3 du 19/12** :
+    le sujet actif d'un pont n'est plus une ancre, pour aucun verbe (le sujet d'un verbe d'apparition, « Le Christ apparaît à Marie-Madeleine » ; l'ancre d'« un lion figure au centre » est le cadre).
   - **cadre de l'image** : plan, premier plan, arrière-plan, gauche, droite (foreground, background, left, right) sont toujours de l'image ; coin, angle, fond, centre,
     milieu, distance, côté, haut, bas (corner, center, middle, distance, side, top, bottom) sont ambigus (« au milieu du désert », « au fond de la mer ») : de l'image sans
     complément du nom (« au centre, un homme lit ») ou avec un complément qui est l'image (une œuvre ou un autre nom de cadre : « au centre du tableau »), sinon **prudence : pas d'ancre**.
@@ -651,12 +656,27 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
     (« Le tableau représente le lion de saint Marc, qui mourut à Alexandrie » : le lion est représenté, mourir et Alexandrie ne le sont pas). Les relations, la coordination,
     les compléments du nom et la coréférence propagent comme avant.
   - **événement ou assertion sans participant** : `non_ancre` (« Il mourut en 1520. »).
+  - **Amendement 3 du 19/12, après la seconde revue de sûreté** (même option `ancrage(requis)` seulement) :
+    - **un pont verbal** (représenter, montrer, peindre, depict, show…, `voir` compris) **n'ancre son complément que si celui qui représente est le spectateur, l'œuvre (un nom d'œuvre) ou absent** : au passif sans
+      complément d'agent, ou avec un agent qui est le spectateur ou l'œuvre ; un participe actif ou une relative prend pour sujet sa tête (« un tableau montrant saint Jérôme » : l'œuvre ; « un homme montrant un livre » :
+      une personne), un infinitif ou un conjoint le sujet de son verbe gouverneur. Un sujet personne en fait une action du récit (« Moïse montre les tables de la Loi au peuple. ») : « Rubens a représenté un lion » perd son
+      ancre (perte de rappel acceptée) ;
+    - **un nom de pont dans une locution n'ancre rien** : « à l'image de », « en vue de », « à la figure de », « in view of », « in the image of », « in the likeness of » (liste fermée `locution_de_pont/2`) ;
+      « portrait de X » reste un pont ;
+    - **« voir » / « see » au passif n'ancre que sous forme de participe sans auxiliaire ou au présent** (« vu de dos », « seen at left », « A lion is seen ») ; jamais au passé fini (« Saint Pierre fut vu à Rome »,
+      « Saint Peter was seen in Rome » ; passé composé compris). Les participes « vu », « vue », « vus », « vues » que l'analyseur donne pour lemme sont lus comme « voir » (ancrage requis seulement) ;
+    - **l'événement pont et son sujet œuvre sont `non_ancre`**, et rien ne se propage par les rôles de cet événement (« The painting shows a lion. » : le lion est représenté ; « painting » et « show » ne le sont pas) ;
+    - **aucune propagation par une apposition**, ni par une coréférence née d'une apposition, ni par les compléments du nom d'une apposition (« Portrait de Charles Quint, vainqueur des Turcs à Tunis. » : Charles Quint est
+      représenté, « vainqueur », « Turcs » et « Tunis » non).
   - **ordre D-r** : les portées de M sont calculées **avant** l'ancrage ; un jeton en portée n'est jamais une ancre, et rien ne se propage par les rôles ni les relations d'une
     assertion en portée. Pour tous les genres (chemin du noyau) : un marqueur **en incise** (entre deux virgules) que l'analyseur rattache à un argument (`nsubj`, `obj`, `obl`) d'un
     prédicat ouvre la portée du prédicat, sauf si l'argument est un nom d'œuvre (« Gravure, d'après Rubens, montre un lion » : aucune portée de récit) ; un marqueur **en tête de phrase**
-    qui gouverne la racine couvre aussi les propositions coordonnées (`conj`) à la principale, même avec leur propre sujet.
+    qui gouverne la racine couvre aussi les propositions coordonnées (`conj`) à la principale, même avec leur propre sujet. **Amendement 3 du 19/12 (D-r, tous les genres)** : une incise
+    **entre parenthèses ou entre tirets** vaut une incise entre virgules (« Abraham (selon la Bible) lève son couteau », « Abraham – selon la Bible – lève son couteau ») ; le compte de ce qui n'a ouvert aucune portée est
+    dit par `lecture.marqueurs_sans_portee`.
   - **Hors garantie** de l'ancrage restreint : l'étiquetage de l'analyseur (un verbe au présent étiqueté au passé, « lit » étiqueté `Tense=Past`, perd l'appui de l'événement ; un
-    verbe passé étiqueté au présent le garde) ; un « voir » dont le sujet n'est pas dans la liste des spectateurs (« you », « vous », « the visitor ») ; les propriétés
+    verbe passé étiqueté au présent le garde ; une analyse qui ne donne pas un participe pour un participe, ou qui rattache mal une incise : « Judith, d'après la Bible, tua Holopherne » est comptée dans
+    `marqueurs_sans_portee`, elle n'ouvre rien) ; un « voir » dont le sujet n'est pas dans la liste des spectateurs (« you », « vous », « the visitor ») ; les propriétés
     (`propriete`) issues d'un verbe passé (« He was old », « il fut roi ») : la restriction au passé ne porte que sur les événements ; les noms de pont et d'œuvre absents des listes
     fermées de `interpretation.pl` (`nom_de_pont/1`, `nom_d_oeuvre_ferme/1` : aucune lecture de K par l'ancrage) ; les cadres ambigus avec un complément autre que l'image (« au milieu
     du tableau » est de l'image ; « au milieu de la place » ne l'est pas, même si la place est peinte).

@@ -20,8 +20,9 @@
     listes (null reste réservé à noyau-0.3) ; qualification.postulats ; diagnostic.preuves_avant_interruption (Q3).
 
     Ce que la 1.5 ajoute (D0-b et D-r, chantier R ; docs/CHANTIER_R.md, §§ 4.1 et 4.2 ; version mineure, schéma toujours fermé) : par document du noyau
-    sans erreur qui a un texte de figure, `lecture` {genre, ancrage, strict} (obligatoire ; le genre effectif de la lecture, l'ancrage dans l'image
-    « requis » ou « par_construction », le mode strict ; la table genre/ancrage/strict est contrôlée) ; `versions.marqueurs_recit` {version, empreinte}
+    sans erreur qui a un texte de figure, `lecture` {genre, ancrage, strict, marqueurs_sans_portee} (obligatoire ; le genre effectif de la lecture, l'ancrage dans l'image
+    « requis » ou « par_construction », le mode strict, le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (entier >= 0 : amendement 3
+    du 19/12) ; la table genre/ancrage/strict est contrôlée) ; `versions.marqueurs_recit` {version, empreinte}
     (la liste M du récit rapporté ; obligatoire pour le noyau en 1.5, absente de la baseline ; facultative, et contrôlée si elle est là, dans les lignes du noyau 1.1 à 1.4 : un champ additif) ; au manifeste, `documents_par_ancrage` {requis, par_construction}
     (obligatoire) ; l'option d'entrée `options.strict` (booléen).
 
@@ -1097,19 +1098,21 @@ c_empreinte_sha256(Ch, X, E) :-
     ;   err(Ch, "« sha256: » suivi de 64 chiffres hexadécimaux attendu", E)
     ).
 
-% 1.5 (D0-b, Q-R2 (b)) : lecture : {genre, ancrage, strict} : le genre EFFECTIF de la lecture (jamais `titre` : un titre n'est pas lu), l'ancrage dans
+% 1.5 (D0-b, Q-R2 (b)) : lecture : {genre, ancrage, strict, marqueurs_sans_portee} : le genre EFFECTIF de la lecture (jamais `titre` : un titre n'est pas lu), l'ancrage dans
 % l'image (requis | par_construction) et le mode strict. La table est celle de interpretation:ancrage_du_genre/3 : description : par_construction ;
 % cartel, notice, savant : requis ; inconnu : par_construction hors mode strict, requis en mode strict. Le noyau seulement ; une ligne en
-% erreur, ou sans description (figure), n'en a pas.
+% erreur, ou sans description (figure), n'en a pas. marqueurs_sans_portee (amendement 3 du 19/12, D-r) : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert
+% aucune portée (marqueur rattaché à un nom, parataxe, incise non fermée) : entier >= 0, obligatoire ; un usage d'entraînement exclut les documents où il n'est pas nul.
 c_lecture(D, Ch, X, E) :-
     (   X == null -> err(Ch, "objet attendu", E)
     ;   noeud(D, raisonneur, "historique-t1t2") -> err(Ch, "la baseline n'a pas de lecture par genre", E)
     ;   \+ noeud(D, erreur, null) -> err(Ch, "une ligne en erreur n'a pas de lecture : rien n'y a été conclu", E)
     ;   noeud(D, figure, _) -> err(Ch, "un document sans description n'a pas de lecture : rien n'a été lu", E)
-    ;   objet(Ch, X, [genre, ancrage, strict], [], E)
+    ;   objet(Ch, X, [genre, ancrage, strict, marqueurs_sans_portee], [], E)
     ;   enfant(Ch, X, genre, t_vocabulaire_chaines(["cartel", "notice", "description", "savant", "inconnu"]), E)
     ;   enfant(Ch, X, ancrage, t_vocabulaire_chaines(["requis", "par_construction"]), E)
     ;   enfant(Ch, X, strict, t_bool, E)
+    ;   enfant(Ch, X, marqueurs_sans_portee, entier_positif_ou_nul, E)
     ;   is_dict(X), noeud(X, genre, G), noeud(X, ancrage, A), noeud(X, strict, S),
         lecture_incoherente(G, A, S, Msg), err(Ch, Msg, E)
     ).

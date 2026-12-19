@@ -28,6 +28,7 @@
 :- module(interpretation, [ interpreter/5,  % +Texte, +Langue, +Genre, +Phrases, -Faits
                             interpreter/6,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits
                             interpreter/7,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits, +Options : le chemin du noyau (D0-b, D-r)
+                            interpreter/8,  % idem, et -MarqueursSansPortee : le nombre d'occurrences d'un marqueur de M qui n'ont ouvert aucune portée (amendement 3 du 19/12)
                             ancrage_du_genre/3  % +Genre, +Strict, -Ancrage : requis | par_construction (D0-b, Q-R2 (b))
                           ]).
 :- encoding(utf8).
@@ -111,7 +112,11 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %   variante_ancrage(v2) : avec ancrage(requis), la v2 (mondes.pl) à la place de la v1 (comparaison seulement ; la commande la déclare dans versions).
 %   recit_rapporte(true) : les assertions dans la portée d'un marqueur de la liste M (marqueurs_recit.pl) prennent la portée `source`. Les portées sont calculées
 %       AVANT l'ancrage (amendement 2 du 19/12) : un jeton en portée n'est jamais une ancre.
-interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
+interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, _).
+
+% MarqueursSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (marqueur rattaché à un nom, parataxe, incise non
+% fermée ; amendement 3 du 19/12) ; 0 sans l'option recit_rapporte(true) (la liste M n'est pas lue)
+interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSansPortee) :-
     must_be(list, Options),
     b_setval(interpretation_langue, Langue),
     b_setval(interpretation_options, Options),
@@ -122,7 +127,7 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
     maplist(nom_du_texte(Texte), Fs00, Fs01),
     identifiants_uniques(Fs01, Fs0),
     qualifier(Ts, Ents, Fs0, Fs10),
-    recits(Options, Ts, Ents, Rs),           % les portées de M sont calculées AVANT l'ancrage (D-r, amendement 2 du 19/12)
+    recits(Options, Ts, Ents, Rs, MarqueursSansPortee),    % les portées de M sont calculées AVANT l'ancrage (D-r, amendement 2 du 19/12)
     ancrer(Genre, FinTitre, Ts, Ents, Rs, Fs10, Fs11),
     recit_rapporte(Rs, Ts, Ents, Fs11, Fs1),
     passages(Texte, Ts, Fs1, Ps),
@@ -1053,8 +1058,14 @@ voisin_par_coordination(Ts, Ents, E1, E2) :-                % coordination et co
 %     (ar_cadre_de/2) ; (3) « voir » / « see » ne sont un pont que si celui qui voit est le spectateur (ar_spectateur/1 : on, nous, we, one, the
 %     viewer, un nom d'œuvre) ou si le verbe est au passif sans complément d'agent (« vue par David » ne rattache rien ; « seen at left » rattache).
 %     Un verbe d'action, une posture, un cadre non pictural (« au milieu du désert ») n'ancrent rien. Le complément d'agent d'un pont (« représenté
-%     par Rubens ») n'est pas ce qui est représenté : il n'est pas une ancre. Le sujet actif d'un pont n'est pas son complément : il n'est une ancre que
-%     pour les verbes d'apparition (figurer, apparaître, appear : « un lion figure au centre ») ; le sujet d'un passif l'est.
+%     par Rubens ») n'est pas ce qui est représenté : il n'est pas une ancre. Le sujet actif d'un pont n'est pas son complément : il n'est jamais une ancre
+%     (amendement 3 : pas même pour un verbe d'apparition, « Le Christ apparaît à Marie-Madeleine » ; l'ancre d'« un lion figure au centre » est le cadre) ;
+%     le sujet d'un passif l'est.
+%   - AMENDEMENT 3 du 19/12 (seconde revue) : (a) un pont verbal n'ancre son complément que si celui qui représente est le spectateur, l'œuvre ou absent
+%     (ar_pont_ouvert/2 : « Moïse montre les tables de la Loi » n'ancre rien) ; (b) un nom de pont dans une locution n'ancre rien (« à l'image de », « in view of » :
+%     locution_de_pont/2) ; (c) « voir » / « see » au passif : jamais au passé fini (« fut vu à Rome ») ; (d) l'événement pont et son sujet œuvre sont non_ancre,
+%     et rien ne se propage par ses rôles (ar_evenement_pont/4, ar_sujets_oeuvre/3) ; (e) aucune propagation par une apposition, par une coréférence née d'une
+%     apposition, ni par les compléments du nom d'une apposition (ar_voisin_par_coordination/4, ar_par_apposition/3).
 %   - CADRE de l'image : plan, premier plan, arrière-plan, gauche, droite (foreground, background, left, right) sont des noms de l'image ; coin, angle,
 %     fond, centre, milieu, distance, côté, haut, bas (corner, center, middle, distance, side, top, bottom) sont ambigus (« au milieu du désert », « au
 %     fond de la mer ») : ils placent dans l'image seulement SANS complément du nom (« au centre, un homme lit ») ou avec un complément qui est l'image
@@ -1068,17 +1079,32 @@ voisin_par_coordination(Ts, Ents, E1, E2) :-                % coordination et co
 %     relations d'une assertion en portée.
 
 ancrer_restreint(Ts, Ents, Rs, Fs0, Fs) :-
-    findall(E, ( member(ent(E, _, _, T, _), Ents), \+ jeton_en_portee(Rs, T), ar_ancre_base(Ts, T) ), B0), sort(B0, B),
-    ar_propager(Ts, Ents, Rs, Fs0, B, Anc),
-    maplist(ar_requalifier_portee(Ts, Ents, Fs0, Anc), Fs0, Fs).
+    ar_sujets_oeuvre(Ts, Ents, Ex),
+    findall(E, ( member(ent(E, _, _, T, _), Ents), \+ jeton_en_portee(Rs, T), \+ memberchk(E, Ex), ar_ancre_base(Ts, T) ), B0), sort(B0, B),
+    ar_propager(Ts, Ents, Rs, Fs0, Ex, B, Anc),
+    maplist(ar_requalifier_portee(Ts, Ents, Fs0, Ex, Anc), Fs0, Fs).
 
-ar_requalifier_portee(Ts, Ents, Fs, Anc, portee(A, represente), portee(A, P)) :- !,
-    (   entites_concernees(Fs, A, Es), Es \== [], member(E, Es), memberchk(E, Anc),
+ar_requalifier_portee(Ts, Ents, Fs, Ex, Anc, portee(A, represente), portee(A, P)) :- !,
+    (   \+ memberchk(A, Ex), \+ ar_evenement_pont(Ts, Ents, Fs, A),         % le sujet œuvre d'un pont et l'événement pont : jamais figurés (amendement 3)
+        entites_concernees(Fs, A, Es), Es \== [], member(E, Es), memberchk(E, Anc),
         \+ ar_evenement_non_figure(Ts, Ents, Fs, A)
     ->  P = represente
     ;   P = non_ancre
     ).
-ar_requalifier_portee(_, _, _, _, F, F).
+ar_requalifier_portee(_, _, _, _, _, F, F).
+
+% l'événement pont : celui d'un verbe de représentation ou de monstration dont le pont est ouvert (le sujet est le spectateur, l'œuvre, ou absent) ; il montre
+% ce qui est représenté, il ne l'est pas lui-même (amendement 3 du 19/12 : ni lui, ni son sujet œuvre ne sont figurés, et rien ne se propage par ses rôles)
+ar_evenement_pont(Ts, Ents, Fs, A) :-
+    memberchk(evenement(A, _, _), Fs),
+    jeton_de_assertion(Ts, Ents, Fs, A, V), ar_verbe_de_pont(V), ar_pont_ouvert(Ts, V), !.
+
+% les entités qui sont le sujet (actif) d'un pont ouvert et un nom d'œuvre : « The painting shows a lion » (« painting »)
+ar_sujets_oeuvre(Ts, Ents, Ex) :-
+    findall(E, ( member(ent(E, _, _, T, _), Ents), T = t(S, _, _, _, _, _, H, R, _, _), R == nsubj, H > 0,
+                 jeton(Ts, S, H, V), ar_verbe_de_pont(V),
+                 ar_spectateur(T), ar_pont_ouvert(Ts, V) ), Ex0),
+    sort(Ex0, Ex).
 
 % un événement fini au passé : il raconte, il ne montre pas
 ar_evenement_non_figure(Ts, Ents, Fs, A) :-
@@ -1101,19 +1127,37 @@ ar_passe_fini(Ts, V) :-
 ar_temps_passe_fini(V) :- trait(V, 'VerbForm', 'Fin'), trait(V, 'Tense', Tn), memberchk(Tn, ['Past', 'Imp', 'Pqp']), !.
 
 % les entités qui se propagent d'une ancre aux autres (le point fixe de propager/5, restreint)
-ar_propager(Ts, Ents, Rs, Fs, A0, A) :-
-    findall(E2, ( member(E1, A0), ar_voisin(Ts, Ents, Rs, Fs, E1, E2), \+ memberchk(E2, A0),
+ar_propager(Ts, Ents, Rs, Fs, Ex, A0, A) :-
+    findall(E2, ( member(E1, A0), ar_voisin(Ts, Ents, Rs, Fs, E1, E2), \+ memberchk(E2, A0), \+ memberchk(E2, Ex),
                   \+ ( member(ent(E2, _, _, T2, _), Ents), jeton_en_portee(Rs, T2) ) ), N0), sort(N0, N),
-    (   N == [] -> A = A0 ; append(A0, N, A1), sort(A1, A2), ar_propager(Ts, Ents, Rs, Fs, A2, A) ).
+    (   N == [] -> A = A0 ; append(A0, N, A1), sort(A1, A2), ar_propager(Ts, Ents, Rs, Fs, Ex, A2, A) ).
 
 ar_voisin(Ts, Ents, Rs, Fs, E1, E2) :-                  % une relation, sauf celle d'une assertion en portée
     (   member(relation(A, E1, _, E2, _), Fs) ; member(relation(A, E2, _, E1, _), Fs) ),
     \+ ar_assertion_en_portee(Ts, Ents, Rs, Fs, A).
-ar_voisin(Ts, Ents, Rs, Fs, E1, E2) :-                  % un événement figurable (ni en portée, ni fini au passé) dont E1 et E2 sont des participants
+ar_voisin(Ts, Ents, Rs, Fs, E1, E2) :-                  % un événement figurable (ni en portée, ni fini au passé, ni un pont) dont E1 et E2 sont des participants
     member(role(V, _, E1), Fs), member(role(V, _, E2), Fs), E2 \== E1,
-    \+ ar_assertion_en_portee(Ts, Ents, Rs, Fs, V), \+ ar_evenement_non_figure(Ts, Ents, Fs, V).
-ar_voisin(_, _, _, Fs, E1, E2) :- ( member(coref(E1, E2), Fs) ; member(coref(E2, E1), Fs) ).
-ar_voisin(Ts, Ents, _, _, E1, E2) :- voisin_par_coordination(Ts, Ents, E1, E2).
+    \+ ar_assertion_en_portee(Ts, Ents, Rs, Fs, V), \+ ar_evenement_non_figure(Ts, Ents, Fs, V), \+ ar_evenement_pont(Ts, Ents, Fs, V).
+ar_voisin(_, Ents, _, Fs, E1, E2) :-                    % une coréférence, sauf celle d'une apposition (« Portrait de Charles Quint, vainqueur des Turcs »)
+    ( member(coref(E1, E2), Fs) ; member(coref(E2, E1), Fs) ), \+ ar_par_apposition(Ents, E1, E2).
+ar_voisin(Ts, Ents, _, _, E1, E2) :- ar_voisin_par_coordination(Ts, Ents, E1, E2).
+
+% la coordination et les compléments du nom ; JAMAIS une apposition, ni les compléments du nom d'une apposition (amendement 3 du 19/12)
+ar_voisin_par_coordination(Ts, Ents, E1, E2) :-
+    member(ent(E1, _, _, T1, _), Ents), T1 = t(S, I1, _, _, _, _, H1, R1, _, _),
+    (   rel_de_base(R1, RB1), RB1 \== appos, enfant(Ts, S, I1, nmod, T2)
+    ;   enfant(Ts, S, I1, conj, T2)
+    ;   rel_de_base(R1, conj), H1 > 0, jeton(Ts, S, H1, T2)
+    ),
+    member(ent(E2, _, _, T2, _), Ents).
+
+% deux entités dont l'une est l'apposition de l'autre (même phrase, rattachement direct appos)
+ar_par_apposition(Ents, E1, E2) :-
+    member(ent(E1, _, _, t(S, I1, _, _, _, _, H1, R1, _, _), _), Ents),
+    member(ent(E2, _, _, t(S, I2, _, _, _, _, H2, R2, _, _), _), Ents),
+    (   rel_de_base(R2, appos), H2 =:= I1
+    ;   rel_de_base(R1, appos), H1 =:= I2
+    ), !.
 
 jeton_en_portee(Rs, t(S, I, _, _, _, _, _, _, _, _)) :- member(recit(S, Idx, _), Rs), memberchk(I, Idx), !.
 
@@ -1124,13 +1168,14 @@ ar_assertion_en_portee(Ts, Ents, Rs, Fs, A) :-
 ar_ancre_base(Ts, T) :-
     T = t(S, I, _, _, _, _, H, R, _, _), rel_de_base(R, RB),
     (   % le complément d'un verbe de représentation ou de monstration
-        H > 0, jeton(Ts, S, H, V), V = t(_, _, _, LV, _, _, _, _, _, _), verbe_de_representation(LV),
-        ar_complement_de_pont(Ts, T, R, RB, V, LV)
-    ;   % un nom que complète un participe de représentation (« a devout woman, shown at lower right »)
-        enfant(Ts, S, I, acl, P), P = t(_, _, _, LP, _, _, _, _, _, _), verbe_de_representation(LP),
-        ar_pont_ouvert(Ts, P, LP)
-    ;   % le complément d'un nom de représentation (« portrait de X », « view of X »)
-        H > 0, RB == nmod, jeton(Ts, S, H, N), N = t(_, _, _, LN, 'NOUN', _, _, _, _, _), nom_de_pont(LN)
+        H > 0, jeton(Ts, S, H, V), ar_verbe_de_pont(V),
+        ar_complement_de_pont(Ts, T, R, RB, V)
+    ;   % un nom que complète un participe PASSIF de représentation (« a devout woman, shown at lower right ») : la tête du participe est ce qui est représenté ;
+        % un participe actif (« un homme montrant un livre ») fait de la tête son sujet : elle n'est pas une ancre
+        enfant(Ts, S, I, acl, P), ar_verbe_de_pont(P),
+        ar_passif(Ts, P), ar_pont_ouvert(Ts, P)
+    ;   % le complément d'un nom de représentation (« portrait de X », « view of X »), sauf dans une locution (« à l'image de », « in view of »)
+        H > 0, RB == nmod, jeton(Ts, S, H, N), N = t(_, IN, _, LN, 'NOUN', _, _, _, _, _), nom_de_pont(LN), \+ ar_locution_de_pont(Ts, S, IN, LN)
     ;   % le sujet de « visible » (« un lion est visible »)
         H > 0, RB == nsubj, jeton(Ts, S, H, A), A = t(_, _, _, LA, _, _, _, _, _, _), memberchk(LA, [visible, visibles])
     ;   ar_cadre_de(Ts, T)
@@ -1139,23 +1184,52 @@ ar_ancre_base(Ts, T) :-
 nom_de_pont(L) :- memberchk(L, [portrait, représentation, image, vue, effigie, figuration, autoportrait, depiction, representation, view,
     picture, likeness, portrayal, illustration, 'self-portrait']).
 
-ar_complement_de_pont(Ts, T, R, RB, V, LV) :-
+% une locution où le nom de pont ne représente rien (amendement 3 du 19/12) : « à l'image de », « en vue de », « à la figure de », « in view of »,
+% « in the image of », « in the likeness of » : le nom est introduit par la préposition de la locution
+ar_locution_de_pont(Ts, S, IN, LN) :-
+    enfant(Ts, S, IN, case, C), C = t(_, _, Fo, _, _, _, _, _, _, _), downcase_atom(Fo, F),
+    locution_de_pont(LN, F), !.
+locution_de_pont(image, à). locution_de_pont(vue, en). locution_de_pont(figure, à). locution_de_pont(view, in).
+locution_de_pont(image, in). locution_de_pont(likeness, in).
+
+% le complément d'un pont verbal : son complément (obj, obl, xcomp, ccomp, iobj) ou, au passif, son sujet ; JAMAIS son sujet actif (un verbe d'apparition :
+% « Le Christ apparaît à Marie-Madeleine » ; l'ancre d'« un lion figure au centre » est le cadre) ; et seulement si le pont est ouvert
+ar_complement_de_pont(Ts, T, R, RB, V) :-
     \+ ar_est_agent(Ts, T),
     (   memberchk(RB, [obj, obl, xcomp, ccomp, iobj]) -> true
     ;   RB == nsubj, ( R == 'nsubj:pass' ; passif(Ts, V) ) -> true      % le sujet d'un passif est ce qui est représenté
-    ;   RB == nsubj, memberchk(LV, [figurer, apparaître, appear])       % un verbe d'apparition : son sujet apparaît
     ),
-    ar_pont_ouvert(Ts, V, LV).
+    ar_pont_ouvert(Ts, V).
 
-% « voir » / « see » ne sont un pont que sous le regard du spectateur
-ar_pont_ouvert(Ts, V, LV) :- ( memberchk(LV, [voir, see]) -> ar_voyeur_spectateur(Ts, V) ; true ).
+% un verbe de représentation ou de monstration ; l'analyseur donne parfois pour lemme le participe lui-même (« Vu de dos » : lemme « vu »)
+ar_verbe_de_pont(V) :- V = t(_, _, _, L, _, _, _, _, _, _), ar_lemme_de_pont(L, LN), verbe_de_representation(LN), !.
+ar_lemme_de_pont(L, LN) :- ( memberchk(L, [vu, vue, vus, vues]) -> LN = voir ; LN = L ).
 
-ar_voyeur_spectateur(Ts, V) :-
-    V = t(S, I, _, _, _, _, _, _, _, _),
+% un pont verbal est ouvert quand celui qui représente ou montre est le spectateur, l'œuvre, ou absent (amendement 3 du 19/12) ; un sujet personne en fait une
+% action du récit (« Moïse montre les tables de la Loi au peuple », « Rubens a représenté un lion ») ; « voir » / « see » au passif : jamais au passé fini
+% (« Saint Pierre fut vu à Rome ») ; seulement un participe sans auxiliaire ou au présent (« vu de dos », « seen at left », « est vu »)
+ar_pont_ouvert(Ts, V) :-
+    V = t(_, _, _, L, _, _, _, _, _, _), ar_lemme_de_pont(L, LV),
+    ar_sujet_admis(Ts, V),
+    (   memberchk(LV, [voir, see]), ar_passif(Ts, V) -> \+ ar_passe_fini(Ts, V) ; true ).
+
+% celui qui représente : au passif, l'agent (absent, ou le spectateur) ; à l'actif, le sujet, propre ou hérité (la tête d'un participe ou d'une relative, le sujet du
+% verbe gouverneur d'un infinitif ou d'un conjoint) ; sans sujet nulle part : absent
+ar_sujet_admis(Ts, V) :-
     (   ar_passif(Ts, V)
     ->  ( ar_complement_d_agent(Ts, V, Ag) -> ar_spectateur(Ag) ; true )
-    ;   enfant(Ts, S, I, nsubj, Sj), ar_spectateur(Sj)
+    ;   ar_sujet_de(Ts, V, Sj) -> ar_spectateur(Sj)
+    ;   true
     ), !.
+
+ar_sujet_de(Ts, V, Sj) :-
+    V = t(S, I, _, _, _, _, H, R, _, _), rel_de_base(R, RB),
+    (   enfant(Ts, S, I, nsubj, Sj0)
+    ->  (   trait(Sj0, 'PronType', 'Rel'), H > 0 -> jeton(Ts, S, H, Sj) ; Sj = Sj0 )
+    ;   enfant(Ts, S, I, csubj, Sj0) -> Sj = Sj0
+    ;   H > 0, RB == acl -> jeton(Ts, S, H, Sj)
+    ;   H > 0, memberchk(RB, [xcomp, advcl, conj]), jeton(Ts, S, H, Hd), ar_sujet_de(Ts, Hd, Sj)
+    ).
 
 % au passif : un auxiliaire ou un sujet passif, ou un participe passé sans auxiliaire (« vue par David », « seen at left »)
 ar_passif(Ts, V) :-
@@ -1238,44 +1312,56 @@ cadre_de_l_image(L) :- memberchk(L, [plan, 'premier-plan', 'arrière-plan', gauc
 %     les propositions coordonnées (conj) à la principale, même avec leur propre sujet (etendue/5, sous_arbre_portee/5 en mode avec_conjoints).
 % Les phrases à récit non marqué (aucun marqueur de M) ne sont pas touchées : hors garantie déclarée (R1).
 
-% recits(+Options, +Ts, +Ents, -Rs) : les portées des marqueurs de M (recit(S, Indices, Source)), [] sans l'option ; calculées avant l'ancrage
-recits(Options, Ts, Ents, Rs) :-
+% recits(+Options, +Ts, +Ents, -Rs, -SansPortee) : les portées des marqueurs de M (recit(S, Indices, Source)), [] sans l'option ; calculées avant l'ancrage.
+% SansPortee : le nombre d'occurrences de marqueur (distinctes) qui n'ont ouvert aucune portée (amendement 3 du 19/12)
+recits(Options, Ts, Ents, Rs, SansPortee) :-
     (   memberchk(recit_rapporte(true), Options)
     ->  b_getval(interpretation_langue, La),
-        findall(R, marqueur_de_recit(La, Ts, Ents, R), Rs0), sort(Rs0, Rs)
-    ;   Rs = []
+        findall(R, marqueur_de_recit(La, Ts, Ents, R), Rs0), sort(Rs0, Rs),
+        marqueurs_sans_portee(La, Ts, Ents, SansPortee)
+    ;   Rs = [], SansPortee = 0
     ).
+
+% une OCCURRENCE de marqueur (occ(Genre, Phrase, Pivot, ...)) : le marqueur de M reconnu dans le texte, avant de savoir s'il ouvre une portée ;
+% ouverture_de_marqueur/5 : la portée qu'elle ouvre (échoue si elle n'en ouvre aucune)
+marqueur_de_recit(La, Ts, Ents, R) :- occurrence_de_marqueur(La, Ts, Occ), ouverture_de_marqueur(Occ, La, Ts, Ents, R).
+
+marqueurs_sans_portee(La, Ts, Ents, N) :-
+    findall(Occ, occurrence_de_marqueur(La, Ts, Occ), Os0), sort(Os0, Os),
+    aggregate_all(count, ( member(Occ, Os), \+ ouverture_de_marqueur(Occ, La, Ts, Ents, _) ), N).
 
 recit_rapporte(Rs, Ts, Ents, Fs0, Fs) :-
     (   Rs == [] -> Fs = Fs0 ; appliquer_recits(Rs, Ts, Ents, Fs0, Fs) ).
 
-marqueur_de_recit(La, Ts, Ents, R) :- m_prep(La, Ts, Ents, R).
-marqueur_de_recit(La, Ts, Ents, R) :- m_nom_de_recit(La, Ts, Ents, R).
-marqueur_de_recit(La, Ts, Ents, R) :- m_verbe_de_recit(La, Ts, Ents, R).
-marqueur_de_recit(La, Ts, Ents, R) :- m_comme_raconte(La, Ts, Ents, R).
+:- discontiguous occurrence_de_marqueur/3, ouverture_de_marqueur/5.   % chaque occurrence est suivie de son ouverture
 
+% --- les occurrences de marqueur ------------------------------------------------------------------------------------------------------------------
 % prep_source : « selon X », « d'après X », « according to X »
-m_prep(La, Ts, Ents, recit(S, Idx, Src)) :-
+occurrence_de_marqueur(La, Ts, occ(prep, S, IX, Marq)) :-
     member(X, Ts), X = t(S, IX, _, _, CX, _, _, _, _, _), memberchk(CX, ['NOUN', 'PROPN']),
     enfant(Ts, S, IX, case, C), cas_de_citation(Ts, S, C),
     source_admise(La, Ts, X),
-    groupe_nominal(Ts, S, IX, Marq),
+    groupe_nominal(Ts, S, IX, Marq).
+ouverture_de_marqueur(occ(prep, S, IX, Marq), La, Ts, Ents, recit(S, Idx, Src)) :-
+    jeton(Ts, S, IX, X),
     gouverneur_ou_incise(Ts, X, Marq, G),
     etendue(Ts, S, G, Marq, Idx),
     nom_de_la_source(Ts, Ents, La, X, Src).
 
 % nom_de_recit_obl : « dans le récit (de X) », « in the (biblical) story (of X) »
-m_nom_de_recit(La, Ts, Ents, recit(S, Idx, Src)) :-
+occurrence_de_marqueur(La, Ts, occ(nom_de_recit, S, IN, Marq)) :-
     member(N, Ts), N = t(S, IN, _, LN, 'NOUN', _, _, _, _, _), nom_de_recit(La, LN),
     enfant(Ts, S, IN, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), memberchk(LC, [dans, in]),
     \+ ( LN == histoire, enfant(Ts, S, IN, nmod, D), D = t(_, _, _, LD, _, _, _, _, _, _), histoire_de_discipline(LD) ),
-    groupe_nominal(Ts, S, IN, Marq),
+    groupe_nominal(Ts, S, IN, Marq).
+ouverture_de_marqueur(occ(nom_de_recit, S, IN, Marq), La, Ts, Ents, recit(S, Idx, Src)) :-
+    jeton(Ts, S, IN, N),
     gouverneur_ou_incise(Ts, N, Marq, G),
     etendue(Ts, S, G, Marq, Idx),
     nom_de_la_source(Ts, Ents, La, N, Src).
 
 % verbe_de_recit_que : « X raconte que », « la légende veut que », « the legend tells that »
-m_verbe_de_recit(La, Ts, Ents, recit(S, Idx, Src)) :-
+occurrence_de_marqueur(La, Ts, occ(verbe_que, S, IV, ISj, Marq)) :-
     member(V, Ts), V = t(S, IV, _, LV, _, _, _, _, _, _),
     K is IV + 1, jeton(Ts, S, K, Kt), complementeur(Kt),
     sujet_du_verbe_de_recit(La, Ts, V, LV, Sj),
@@ -1283,28 +1369,49 @@ m_verbe_de_recit(La, Ts, Ents, recit(S, Idx, Src)) :-
     ->  groupe_nominal(Ts, S, ISj, MSj)
     ;   Sj = t(_, ISj, _, _, _, _, _, _, _, _), MSj = [ISj]
     ),
-    sort([IV, K|MSj], Marq),
+    sort([IV, K|MSj], Marq).
+ouverture_de_marqueur(occ(verbe_que, S, IV, ISj, Marq), La, Ts, Ents, recit(S, Idx, Src)) :-
+    K is IV + 1,
     (   enfant(Ts, S, IV, ccomp, Cc)
     ->  Cc = t(_, ICc, _, _, _, _, _, _, _, _), sous_arbre_portee(Ts, S, ICc, Sa), union(Sa, Marq, Idx0), sort(Idx0, Idx)
     ;   findall(I, ( indice_de_phrase(Ts, S, I), I > K ), Apres), union(Apres, Marq, Idx0), sort(Idx0, Idx)
     ),
+    jeton(Ts, S, ISj, Sj),
     nom_de_la_source(Ts, Ents, La, Sj, Src).
 
 % le même verbe de récit sans « que » / « that » (« the legend tells Saint Martin cuts his cloak » : la spécification écrit « the legend tells (that) »),
 % quand son sujet est un nom de récit placé juste avant lui (le sujet n'est pas lu dans l'arbre : l'analyseur étiquette parfois « tells » un nom) ;
-% portée : la proposition complément (ccomp), ou à défaut le reste de la phrase après le verbe (REPLI DÉCLARÉ, comme avec « that »)
-m_verbe_de_recit(La, Ts, Ents, recit(S, Idx, Src)) :-
+% portée : la proposition complément (ccomp), ou à défaut le reste de la phrase après le verbe (REPLI DÉCLARÉ, comme avec « que »)
+occurrence_de_marqueur(La, Ts, occ(verbe_sans_que, S, IV, J, Marq)) :-
     member(V, Ts), V = t(S, IV, _, LV, _, _, _, _, _, _), IV > 1,
     verbe_de_recit(La, LV),
     J is IV - 1, jeton(Ts, S, J, Sj), Sj = t(_, _, _, LSj, CSj, _, _, _, _, _), memberchk(CSj, ['NOUN', 'PROPN']), sujet_de_legende(La, LSj),
     K is IV + 1, jeton(Ts, S, K, Kt), Kt = t(_, _, _, _, CK, _, _, _, _, _), CK \== 'PUNCT', \+ complementeur(Kt),
     groupe_nominal(Ts, S, J, MSj),
-    sort([IV|MSj], Marq),
+    sort([IV|MSj], Marq).
+ouverture_de_marqueur(occ(verbe_sans_que, S, IV, J, Marq), La, Ts, Ents, recit(S, Idx, Src)) :-
     (   enfant(Ts, S, IV, ccomp, Cc)
     ->  Cc = t(_, ICc, _, _, _, _, _, _, _, _), sous_arbre_portee(Ts, S, ICc, Sa), union(Sa, Marq, Idx0), sort(Idx0, Idx)
     ;   findall(I, ( indice_de_phrase(Ts, S, I), I > IV ), Apres), union(Apres, Marq, Idx0), sort(Idx0, Idx)
     ),
+    jeton(Ts, S, J, Sj),
     nom_de_la_source(Ts, Ents, La, Sj, Src).
+
+% comme_raconte : « as told in X », « comme le raconte X »
+occurrence_de_marqueur(La, Ts, occ(comme_raconte, S, IA, IX, Marq)) :-
+    member(A, Ts), A = t(S, IA, FoA, LA, _, _, _, _, _, _),
+    downcase_atom(FoA, FA), once(( participe_de_recit(La, LA) ; participe_de_recit(La, FA) )),
+    enfant(Ts, S, IA, mark, Mk), Mk = t(_, _, FoM, _, _, _, _, _, _, _), downcase_atom(FoM, FM), memberchk(FM, [as, comme]),
+    enfant(Ts, S, IA, Rs, X), memberchk(Rs, [obl, nsubj, obj]), nominal(X), source_admise(La, Ts, X),
+    X = t(_, IX, _, _, _, _, _, _, _, _),
+    groupe_nominal(Ts, S, IX, MX),
+    findall(I, ( enfant(Ts, S, IA, R2, T2), memberchk(R2, [mark, aux, cop, advmod]), T2 = t(_, I, _, _, _, _, _, _, _, _) ), Ms),
+    sort([IA, IX|Ms], Marq0), union(Marq0, MX, Marq1), sort(Marq1, Marq).
+ouverture_de_marqueur(occ(comme_raconte, S, IA, IX, Marq), La, Ts, Ents, recit(S, Idx, Src)) :-
+    jeton(Ts, S, IA, A), jeton(Ts, S, IX, X),
+    gouverneur(Ts, A, G),
+    etendue(Ts, S, G, Marq, Idx),
+    nom_de_la_source(Ts, Ents, La, X, Src).
 
 sujet_du_verbe_de_recit(La, Ts, V, LV, Sj) :-
     V = t(S, IV, _, _, _, _, _, _, _, _),
@@ -1357,9 +1464,9 @@ gouverneur(Ts, t(S, _, _, _, _, _, H, R, _, _), G) :-
     ;   RB == obl, jeton(Ts, S, H, Hd), Hd = t(_, _, _, _, _, _, 0, _, _, _) -> G = tete(H)     % un oblique de la racine : la racine est le prédicat (analyse nominale)
     ).
 
-% un marqueur en INCISE (entre virgules) rattaché à un ARGUMENT d'un prédicat de proposition (nsubj, obj, obl : « Abraham, selon la Bible, lève son
+% un marqueur en INCISE (entre virgules, entre parenthèses ou entre tirets : amendement 3 du 19/12) rattaché à un ARGUMENT d'un prédicat de proposition (nsubj, obj, obl : « Abraham, selon la Bible, lève son
 % couteau », où l'analyse rattache « selon la Bible » à « Abraham ») ouvre la portée du prédicat (amendement 2 du 19/12, D-r), sauf si l'argument est
-% un nom d'œuvre (« Gravure, d'après Rubens, … » : autre_oeuvre). Sans virgules des deux côtés, ou rattaché à un autre nom, il n'ouvre aucune portée.
+% un nom d'œuvre (« Gravure, d'après Rubens, … » : autre_oeuvre). Sans délimiteurs des deux côtés, ou rattaché à un autre nom, il n'ouvre aucune portée.
 gouverneur_ou_incise(Ts, X, Marq, G) :-
     (   gouverneur(Ts, X, G0) -> G = G0
     ;   gouverneur_incise(Ts, X, Marq, G)
@@ -1371,9 +1478,19 @@ gouverneur_incise(Ts, t(S, _, _, _, _, _, H, R, _, _), Marq, tete(HA)) :-
     HA > 0, jeton(Ts, S, HA, Pred), predicat_de_proposition(Ts, Pred),
     \+ ( nom_d_oeuvre_ferme(LA) ; downcase_atom(FoA, FA), nom_d_oeuvre_ferme(FA) ),
     min_list(Marq, Min), max_list(Marq, Max), Av is Min - 1, Ap is Max + 1,
-    virgule(Ts, S, Av), virgule(Ts, S, Ap).
+    incise_fermee(Ts, S, Av, Ap).
 
-virgule(Ts, S, I) :- I > 0, jeton(Ts, S, I, t(_, _, ',', _, _, _, _, _, _, _)).
+% une incise : entre deux virgules, entre parenthèses ou entre tirets (amendement 3 du 19/12 : une incise entre parenthèses ou entre tirets vaut une
+% incise entre virgules) ; le délimiteur ouvrant juste avant le marqueur et le fermant juste après
+incise_fermee(Ts, S, Av, Ap) :-
+    (   virgule(Ts, S, Av), virgule(Ts, S, Ap)
+    ;   delimiteur(Ts, S, Av, '('), delimiteur(Ts, S, Ap, ')')
+    ;   tiret(Ts, S, Av), tiret(Ts, S, Ap)
+    ), !.
+
+virgule(Ts, S, I) :- delimiteur(Ts, S, I, ',').
+delimiteur(Ts, S, I, D) :- I > 0, jeton(Ts, S, I, t(_, _, D, _, _, _, _, _, _, _)).
+tiret(Ts, S, I) :- member(D, ['–', '—', '‒', '―', '-']), delimiteur(Ts, S, I, D), !.
 
 predicat_de_proposition(Ts, t(S, I, _, _, C, _, _, _, _, _)) :-
     (   memberchk(C, ['VERB', 'AUX']) -> true
