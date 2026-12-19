@@ -503,3 +503,311 @@ après la contre-revue). Avant la décision D1, la première version de C14 éca
 les ambiguïtés ne sont pas des défauts établis ; les défauts hors des langues en et fr ; les libellés d'enfants qui s'appuieraient sur
 le libellé fautif d'un parent (aucune propagation ; S1 ne couvre que la jumelle d'une ligne désignée) ; les défauts non inventoriés par le registre (il n'est pas exhaustif). Les mots clés
 (`kw/fr`) fautifs ne sont pas lus par la compilation des libellés.
+
+## 9. Lot 1 de récupération constructive (16/12) : L11s
+
+Rôle : ingénieur Prolog. Spécification : `SPEC_LOT1.md` et ses précisions (`SPEC_LOT1_PRECISIONS_1612.md`), hors dépôt. Le lot **lève
+une garde** (L11s ; F1-a n'est pas retenue : voir § 9.1) sur un sous-ensemble fermé, sans toucher à la requête suffisante Q_s ni à la nécessaire Q_n (F-5 (a) et C14 intacts, la
+condition nécessaire séparée reste identique ligne à ligne). Aucune levée n'ajoute de requête : la ligne levée a la même suffisante, la
+même nécessaire, le même type et la même famille que la ligne gardée ; `fidelite:remplacer_levee/3` lève l'exception
+`lot1_incoherence` si l'un d'eux diffère.
+
+### 9.1 F1-a retenu (en réserve)
+
+F1-a (lever `parenthese_non_lue(C)` pour un renvoi biblique « Livre numéro(s) » sans verset) a été écrite et mesurée dans ce lot, puis
+**gardée en réserve, hors de la PR** : le juge de comparaison trouve que F1-a n'est pas sûre. Sur 24 lignes F1 de développement jugées, 5 sont déformées
+ou affaiblies (L021, L046, L047, L048, L036) et 4 lignes sont renforcées sans note. Lever la parenthèse fait passer la ligne par tous les
+détecteurs, et elle démasque des défauts de compilation que les autres détecteurs ne voient pas : « de » lu comme une apposition `meme`,
+« avant » / « before » perdu, rattachement de « against ». Les 28 lignes L11s jugées sont toutes équivalentes. Le comportement F1 est donc
+exactement celui d'avant le lot : une ligne qui porte un renvoi `(Livre N)` reste `partielle`, avec `parenthese_non_lue(C)`.
+
+L'état complet (F1-a et L11s) est sur la branche `claude/a-lot1-recuperation`, commit `4c9bce2`, pour un lot ultérieur (il faudra d'abord
+corriger les défauts démasqués). Le jugement est dans
+`/home/user/donnees/etudes/compilation_A_1412/lot1_adjudication/fidelite/JUGEMENT.md`.
+
+### 9.2 L11s : le verbe seul (global, B4 sur l'ensemble)
+
+La garde `evenement_sans_participant(V)` n'est pas émise pour une ligne dont l'événement `evenement(v(V), Lemme)` vérifie B1 à B3 :
+- **B1** : (N, L) a exactement une partie lue, sans marque, d'une seule phrase d'un seul mot, qui est la racine, de nature `VERB`, écrit
+  avec une minuscule initiale, sans trait `Voice` ; en anglais `VerbForm=Part`, `Tense=Pres` et une forme en `ing` ; en français
+  `VerbForm=Inf` (`fidelite:verbe_seul/3`) ;
+- **B2 et B3** : la ligne est `partielle`, porte la garde `evenement_sans_participant(V)`, et sa suffisante est exactement
+  `requete(N, evenement(v(V), Lemme))`, où Lemme est le lemme littéral lu du mot (un lemme corrigé par la ressource, comme « Ate » pour
+  92G6, n'est jamais levé) ;
+- **B4** : aucune autre ligne de la même langue, d'une autre notation, ne porte une suffisante `evenement(v(_), Lemme)` identique,
+  qu'elle soit `compilee` ou `partielle` (comptée avant la levée). Une collision laisse la garde en place, pour toutes les lignes en
+  cause.
+
+La levée s'applique aux lignes de type `scene` et de type `classe` (13 des 73 lignes levées sont des `classe`).
+
+**Où B4 est décidée (précision A1).** `compiler/3` seul ne lève **jamais** L11s (il ne voit pas l'ensemble). La levée se fait :
+- dans `outils/requetes/compiler_tout.pl`, sur l'index complet en construction (univers : toutes les lignes `compilee` ou `partielle`
+  de la langue, avant la levée), par `fidelite:corriger_voisinage/3` ;
+- dans `compiler_avec_voisins/3`, l'univers étant l'index chargé de la base (`requetes_index:requete_compilee/8`), global.
+
+`fidelite:corriger_voisinage/2` ne lève jamais L11s (univers inconnu). Avec une `LIMITE` donnée à `compiler_tout.pl`, l'index est partiel :
+pas de levée L11s, et un message sur `user_error` (« LIMITE donnée : index partiel… »). **Univers indisponible (index non chargé,
+index partiel) : la garde reste et le cas est journalisé sur `user_error`, jamais silencieux.** Dans `compiler_avec_voisins/3`,
+l'index chargé est contrôlé par les contrôles de fraîcheur existants (`empreinte_code:controler_produit/4` sur `requetes_index`, et le
+paramètre `limite(_)` de l'empreinte du produit) : s'il est périmé ou partiel, le message le dit sur `user_error`. **Limite déclarée :**
+un index chargé par des clauses assertées, sans fichier, n'est pas contrôlable ; le message le signale, la levée se fait sur l'univers
+tel qu'il est chargé.
+
+Une fois la garde retirée, la ligne est recompilée par `requetes_iconclass:compiler_sans_garde_l11s/3` (interne) et repasse par tous les
+détecteurs ; C8 et C9, décidés ensuite sur l'ensemble, peuvent la rendre `partielle` (10 lignes sont dans ce cas, § 9.5).
+
+### 9.3 C-1 et C-2
+
+- **C-1.** Une ligne levée passe par tous les détecteurs (C1 à C13, R1 à R5, C8, C9, C14) : la levée ne les contourne pas. Une ligne
+  qui reste `partielle` gagne donc les raisons que le détecteur lui trouve ; ce sont des raisons ajoutées à une ligne déjà `partielle`.
+- **C-2.** Une ligne levée qui devient `compilee` porte la note `recuperee(l11_verbe_seul)` (déclarée dans
+  `analyse_corrigee:note/1`). Une note ne change pas le statut ; aucun autre code ne la lit. **Précision A4** : aucune note `recuperee` sur
+  une ligne qui reste `partielle` (y compris quand C8, C9 ou C14 la rendent `partielle` : `fidelite:sans_recuperation/2` retire la note).
+
+### 9.4 Mesure sur l'index complet (81 394 compilations, copie de la base, registre 1.0.1, palier p1)
+
+Avant : `origin/claude/a-f5a-necessaire` ; après : ce code (L11s seul).
+
+| | avant | après |
+|---|---|---|
+| `compilee` | 11 168 | 11 231 (+63) |
+| `partielle` | 53 766 | 53 703 (-63) |
+
+63 = **L11s** : 22 en et 41 fr, exactement les 63 candidats de la liste ; aucune ligne hors de la liste. Seules 73 lignes changent (les 73
+lignes B1 à B4 : 63 deviennent `compilee`, 10 restent `partielle` par voisinage, sans raison ajoutée) ; aucune ligne F1 ne change (les 311
+lignes qui portent une `parenthese_non_lue` de forme « Livre N » la gardent). Les 73 lignes ont la même suffisante, la même nécessaire, le
+même type et la même famille qu'avant la levée. Zéro erreur ni échec de détecteur. Les autres lignes sont identiques (statut, requêtes,
+raisons). Détail : `/home/user/scratch/prolog-engineer_lot1_l11s/RAPPORT.md`.
+
+### 9.5 Limites déclarées
+
+- **L11s : 87 lignes B1 à B3, 14 en collision B4, 73 hors collision**, dont 63 deviennent `compilee` et 10 `partielle` par C8, C9 ou C14 (voisinage).
+- **`adaptateur_scene.pl` garde sa propre copie** du critère `parenthese_non_lue` et des raisons `scene_` : les adaptateurs de banc ne
+  reflètent pas le lot 1. Il n'est pas modifié.
+- **B3 sur lemme littéral** : un lemme corrigé n'est jamais levé, même sans collision.
+- **Univers de `compiler_avec_voisins/3`** : voir § 9.2 (index assertés non contrôlables ; index chargé périmé signalé, non refusé).
+
+## 10. Lot 2 : les détecteurs C15 à C19 (16/12)
+
+Rôle : ingénieur Prolog. Spécification : `SPEC_LOT2_DETECTEURS.md`, hors dépôt (empreinte actuelle : sha256 53199f94…, avec les précisions P-1 à P-10 ; les en-têtes des tests citent encore 1a233bd6…, empreinte de la première version), qui s'appuie sur le diagnostic des
+motifs masqués du lot 1 (§ 3 et § 6) et sur le résultat du second échantillon de C16 (§ 6 de la spécification : 15 pertes sur 15, C16 est activée
+telle que spécifiée). Autorité : la décision de la propriétaire du 14/12 (« signaler explicitement comme partielles les compilations dont une perte
+sémantique est démontrée »). Le lot **ajoute des raisons** : il ne modifie ni Q_s ni Q_n, n'emploie pas K, et ne fait passer aucune ligne de
+`partielle` à `compilee`.
+
+Les précisions de l'orchestrateur (§ 7 de la spécification) sont appliquées : **P-1** (C18 : une préposition est représentée si une
+`relation` a pour nom sa forme de surface ou son lemme, casse et accents non comptés : « jusqu'à », `relation(_, jusque, _)`, 73B95 fr et 73D7 fr, n'est pas retenu) ;
+**P-5** (C18, liste française : « jusqu' » est lu par sa forme ou par son lemme, jusqu', jusque) ; **P-6** (le test `index_avant:i1_i3_i7_sur_tout_l_index` du lot 1 porte sur la transition du lot 1 et se lance avec l'index d'après du lot 1, non avec celui du lot 2 : il n'est pas modifié) ;
+**P-2** (C18 ne retient que ADP et SCONJ ; l'écart avec l'oracle sur ADV est déclaré, non ajusté) ; **P-3** (C16 : X et Y pris dans l'ordre du libellé, quel que soit
+l'ordre des arguments de `meme` ; atomes de Q_s au sens large, alternatives d'un `ou` comprises) ; **P-4** (le test ancien `c9_jumelle_non_prise_en_charge_11H_MARK_51_fr` est adapté par le testeur : la ligne est retenue à bon droit par C16) ;
+**P-7** (les détecteurs passent aussi sur les lignes `non_prise_en_charge` qui ont une requête : elles reçoivent les raisons, leur statut ne change pas, jamais de `non_prise_en_charge` vers `partielle`) ;
+**P-8** (les détecteurs lisent la lecture corrigée, `requetes_iconclass:lecture_corrigee/3`, celle du compilateur : lemmes verbaux et gérondifs corrigés) ;
+**P-9** (les variables d'aspect ne sont pas couvertes : § 10.6) ; **P-10** (P-3 vaut aussi pour C17 : X et Y pris dans l'ordre du libellé).
+
+Lectures déclarées, acceptées par l'orchestrateur : C19, « aucune `relation` ni aucun `role` ne relie H (ou E) à Y » est lu de H vers Y (tout `relation` ou `role` de H à Y), et « H (ou E) précède X » par existence d'une tête H (ou E) qui précède ; C17, le dépendant est lu par son lemme (l'oracle lit sa forme). Le réordonnancement de `meme(X, Y)` d'abord non fait pour C17 est levé par **P-10** : `meme` est symétrique et X, Y se prennent dans l'ordre du libellé pour C16 et pour C17 (Y est celui qui suit la virgule), quel que soit l'ordre des arguments. Effet de la lecture par le lemme : § 10.5.
+
+### 10.1 Où et comment
+
+`fidelite:corriger_lot2/2` s'applique **après C14**, ligne par ligne, à toute ligne `compilee`, `partielle` ou `non_prise_en_charge` qui a une suffisante (C-1 et P-7 : tous les
+détecteurs passent sur toutes les lignes qui ont une requête ; une ligne déjà `partielle` ou `non_prise_en_charge` reçoit aussi la raison, sans changer de statut). Il est appelé au même endroit
+que C14 : par `outils/requetes/compiler_tout.pl` (avec ou sans registre) et par `requetes_iconclass:compiler_avec_voisins/3` ; `compiler/3` seul ne
+l'applique pas. Une `compilee` qui reçoit une raison devient `partielle` (la note `recuperee(_)` est alors retirée : `sans_recuperation/2`).
+Une ligne sans suffisante (`non_prise_en_charge` sans requête, `invalide`) est rendue telle quelle ; une `non_prise_en_charge` qui a une requête reçoit les raisons mais garde son statut. Un détecteur qui échoue ou lève une exception
+ne se tait pas : `detecteur_en_echec(c15..c19)` ou `detecteur_en_erreur(c15..c19, E)`, et la ligne est `partielle`. Chaque détecteur rend la liste triée,
+sans doublon, de ses raisons ; chacun existe en deux formes (`C/4` lit la lecture de la ligne, corrigée (P-8) ; `C_sur/3` lit une lecture déjà tirée, `repere_temporel_perdu_sur/5` avec en plus la langue et le
+vrai/faux « avant » français : les tests l'exercent sur des lectures écrites à la main). Les détecteurs lisent la lecture corrigée, comme le compilateur : sur les 379 lignes
+où la lecture corrigée diffère de la lecture brute, aucune raison ne change (§ 10.4).
+
+### 10.2 Les détecteurs
+
+| code | raison | condition (lecture du libellé et atomes de Q_s) |
+|---|---|---|
+| C15 | `negation_de_modificateur(Mot)` | « non » (ADV) ou « not » (PART) dont la tête a pour lemme `Mot`, exigé positivement par un atome `type(_, Mot)` ou `propriete(_, Mot)` de Q_s. Le langage n'a pas de négation : le sens est inversé (« activités non agressives » donne `propriete(agressif)`). |
+| C16 | `genitif_lu_comme_identite(X, Y)` | un `meme(X, Y)` où X et Y, pris dans l'ordre du libellé (P-3 : l'identité est symétrique), sont dans la même phrase, sans ponctuation entre eux, le premier mot avant Y (déterminants autres que du et des, adjectifs, numéraux sautés) étant « de », « d' », « du », « des » ou « of », sans `relation` ni `role` entre X et Y (dans un sens ou dans l'autre), et dont le mot de X (lemme ou forme) n'est pas dans la liste appositive fermée {ville, cité, île, mont, montagne, royaume, pays, terre, fleuve, rivière, nom, ordre, mois, city, island, mount, kingdom, land, river, name, order, month}. |
+| C17 | `absolue_lue_comme_apposition(X, Y)` | un `meme(X, Y)` où Y suit une virgule (déterminants sautés) et a un dépendant nominal introduit par « à », « au », « aux » ou « in » dont le lemme est dans {main, cou, tête, bras, épaule, pied, dos, hand, neck, head, arm, shoulder, foot, back}. |
+| C18 | `repere_temporel_perdu(Mot)` | une préposition (ADP ou SCONJ) du libellé, fr {après, avant, pendant, durant, lors, depuis, jusqu'}, en {after, during, while, since, until}, sans forme de surface ni lemme (casse et accents non comptés, P-1) parmi les `R` des `relation(_, R, _)` de Q_s ; en anglais « before » seulement si le libellé français de la même notation contient « avant » ou « après » étiqueté ADP. |
+| C19 | `adversaire_mal_rattache(X, Y)` | un `relation(X, against\|contre, Y)` où X n'a ni `type` ni `evenement`, est l'objet d'un `relation(H, of\|de\|du\|des\|'s, X)` ou d'un `role(E, _, X)` dont la tête H (ou E) précède X dans le libellé, sans `relation` ni `role` de H (ou E) à Y. |
+
+`Mot` de C15 est le lemme de la tête niée ; `Mot` de C18 est la forme (minuscule) de la préposition ; X et Y sont les noms de variable de Q_s (`e_1_2`).
+
+### 10.3 Dépendance aux noms de variables (déclarée, gardée par test)
+
+Q_s ne dit pas à quel mot du libellé une variable répond : le seul lien est le **nom** de la variable, `e_P_I` (entité) ou `v_P_I` (événement), où P est
+la phrase et I le rang du mot de la lecture (`interpretation.pl` ; `necessaire_separee.pl` lit déjà ces noms). C16 et C17 (positions de X et de Y) et
+C19 (« H précède X ») en dépendent, par `fidelite:position_de_variable/3`. Une variable d'un autre nom (`a1_e_1_2` d'un aspect, `p`, `x…`) n'a pas de
+position : la condition n'est pas établie et ne retient pas. C15 (par le lemme de la tête) et C18 (par la forme de la préposition et les noms des
+relations) n'en dépendent pas. Le test `test_lot2_detecteurs_impl.pl` (groupe `positions`) garde la dépendance : sur la base, toute variable `e_P_I` ou
+`v_P_I` de toute ligne à suffisante est un mot de la lecture corrigée de la ligne (celle que lit le compilateur, P-8), sur les atomes `type(v(e_P_I), T)` à un mot le mot est T (forme ou lemme) pour au moins 99,5 % d'entre eux, sur les `evenement(v(v_P_I), Lemme)` le mot est le verbe de ce lemme pour au moins 99 %, et sur des lignes citées elle est le mot attendu. Les écarts mesurés (titres posés sur un nom propre, pluriels, composés) sont décrits dans le test ; si le compilateur changeait la convention des noms, ces taux tomberaient.
+
+### 10.4 Mesure sur l'index complet (81 394 compilations, base de la mesure L11s, registre 1.0.1, palier p1)
+
+Avant : l'index de § 9.4 (L11s seul) ; après : ce code.
+
+| | avant | après |
+|---|---|---|
+| `compilee` | 11 231 | 11 048 (-183) |
+| `partielle` | 53 703 | 53 886 (+183) |
+| `non_prise_en_charge` | 16 101 | 16 101 |
+| `invalide` | 359 | 359 |
+
+Aucune Q_s, aucune Q_n, aucun type, aucune famille ne change. Aucune ligne ne passe de `partielle` à `compilee` ; la seule transition est `compilee`
+vers `partielle` (183 lignes) ; aucune `non_prise_en_charge` ne change de statut. Les raisons d'avant restent intactes et en tête (hors la note `recuperee(_)`). Zéro erreur ni échec de détecteur.
+
+Lecture corrigée (P-8) : sur les 379 lignes où la lecture corrigée diffère de la lecture brute, comme sur toutes les lignes `compilee`, `partielle` et `non_prise_en_charge`
+à requête, aucune raison n'est changée, perdue ni ajoutée par le passage à la lecture corrigée (mesure : les raisons de la lecture brute sont toutes retrouvées, zéro de plus).
+
+Compteurs sur la sortie d'erreur de `compiler_tout.pl` (« lot 2 : … lignes portent … », une ligne par détecteur ; lignes `compilee`, `partielle` et `non_prise_en_charge` confondues) : C15 158, C16 575, C17 8, C18 759, C19 13.
+
+Lignes `compilee` d'avant retenues, par détecteur et par langue (lignes distinctes) :
+
+| détecteur | fr | en | total | attendu (spécification) |
+|---|---|---|---|---|
+| C15 | 90 | 0 | 90 | 90 |
+| C16 | 76 | 0 | 76 | 76 |
+| C17 | 2 | 0 | 2 | 2 |
+| C18 | 5 | 5 | 10 | 10 (5 fr, 5 en) |
+| C19 | 1 | 4 | 5 | 5 |
+| union | 174 | 9 | 183 | environ 180 |
+
+Aucune ligne `compilee` ne porte deux détecteurs. S'y ajoutent 1 129 lignes déjà `partielle` qui reçoivent une raison (C-1) sans changer de statut,
+dont 15 portent plusieurs détecteurs, et **179 lignes `non_prise_en_charge` qui ont une requête** (P-7) et reçoivent 195 raisons, sans changer de statut (C15 11 lignes, C16 37, C17 1, C18 135, C19 0 ;
+aucune `invalide` ne reçoit de raison). Au total 1 491 lignes changent (183 + 1 129 + 179). Les 183 lignes sont les seules à perdre le statut `compilee` ; 141 sont dans des groupes `scelle` du banc de
+compilation (comptées, non jugées ; appartenance approchée par le plus proche ancêtre identifiant de groupe) et 42 en développement. Le détail est dans
+`/home/user/scratch/prolog-engineer_lot2/` (`RAPPORT.md`, `changees.tsv`, `differentiel_oracle.tsv`).
+
+### 10.5 Oracle indépendant et écarts
+
+L'oracle (`lot2_detecteurs/oracle/detecteurs_final.py`, sha256 b524a006…, non modifié) est exécuté tel quel sur l'index produit ; il ne porte pas C15 (N) :
+C15 est comparé à un second calcul écrit à part (`oracle_N.py`, d'après l'énoncé du diagnostic) et à la liste des 90 lignes du diagnostic (identique).
+Le comparateur lit les lignes à suffisante `compilee`, `partielle` et `non_prise_en_charge` (P-7 : 66 214 lignes) ; l'oracle lit la lecture brute (ses propres jetons), le moteur la lecture corrigée.
+L'ensemble (notation, langue, détecteur) du moteur égale celui de l'oracle pour C15 (158 lignes communes), C16 (575) et C17 (7 communes) et C19 (13 communes), et pour C18 sur toutes les lignes
+`compilee`. Il reste 54 lignes C18 que l'oracle retient et pas le moteur, aucune `compilee` (aucun changement de statut ni de compte sur les `compilee`) :
+- 52 lignes (50 `partielle`, 2 `non_prise_en_charge` : 73F29211 fr, 98B(LAENAS, C.P.)51 fr) : une forme étiquetée ADV (« avant », « lors », « après ») ; **P-2** : C18 ne retient que ADP et SCONJ, l'oracle retient aussi ADV (écart déclaré, non ajusté) ;
+- 2 lignes (73B95 fr, 73D7 fr) : « jusqu'à », `relation(_, jusque, _)` ; **P-1** : la préposition est représentée par son lemme, l'oracle ne compare que la forme de surface.
+
+Deux écarts de plus, tous deux sur une ligne `non_prise_en_charge` (que P-7 ajoute) :
+- 94L3312 fr, C17, **moteur seul** (deux paires) : le dépendant, « têtes » (lemme « tête »), est lu par son lemme, l'oracle le lit par sa forme (« têtes » n'est pas dans sa liste) : lecture déclarée de C17 ;
+- 94B171 fr, C19, **oracle seul** : l'atome `relation(a1_e_1_5, contre, a1_e_1_7)` ne porte que des variables d'aspect : le moteur ne lit pas leur position (**P-9**, § 10.6), l'oracle les lit par le suffixe `e_P_I`.
+La ligne 98B(JASON)61 fr (« jusque », ADP) est retenue par le moteur et l'oracle (**P-5**).
+
+### 10.6 Limites déclarées
+
+- C16 repose sur une liste d'exclusion écrite à la main (second échantillon : 15 pertes sur 15 ; la liste n'est pas revue). Elle bloque à tort un génitif appositif
+  absent de la liste (« la fête de Pâques »), et laisse passer les appositions mal rattachées (virgule), les génitifs séparés par une ponctuation et le génitif
+  anglais en « 's » (la tête y suit son complément ; l'alternative « 's » de C19 est conservée par fidélité à la spécification mais « H précède X » l'écarte toujours : sans effet sur les données).
+- C17 est étroite (liste du corps) : « la corde des pénitents au cou » n'est pas retenue.
+- C18 laisse passer un « before » temporel sans libellé français ou dont le français dit autre chose, et bloque à tort un « avant » spatial étiqueté ADP.
+- **P-9 : les variables d'aspect (`a1_…`, `a2_…`, `a3_…`) ne sont pas couvertes** par C16, C17 ni C19. Le libellé d'un aspect n'est pas lu : une variable d'aspect n'a pas de position
+  (`position_de_variable/3` ne lit que `e_P_I` et `v_P_I`). Sur l'index complet (lignes `compilee`, `partielle`, `non_prise_en_charge` à requête), les atomes qui en portent
+  sont, par genre et par préfixe de la première variable sans position (sortie d'erreur de `compiler_tout.pl`) : `meme` 3 030 (`a1` 2 703, `a2` 274, `a3` 53) et `relation(_, contre|against, _)` 22 (`a1`).
+  Une perte de ces atomes ne serait pas signalée. Ce sont des comptes d'atomes, non de pertes.
+- C19 ne retient pas les variantes à `type` (34C4, 94B162, deux pertes probables) : la clause « X n'a ni type ni evenement » écarte aussi, à raison, 71F215.
+- Hors lot 2 (spécification, § 5) : la convention `role lieu`, le nom d'action en `type`, les renforcements par identité (M1b), le lemmatiseur, « non-X » anglais.
+
+## 11. Lot 3 : les détecteurs C20 et C21, la relation généralisée en rôle (16/12)
+
+Rôle : ingénieur Prolog. Spécification : `SPEC_LOT3_DETECTEURS.md`, hors dépôt (sha256 309954d0…). Autorité : la décision F-33 de la propriétaire du 16/12 (la réduction d'une préposition
+spatiale au rôle `lieu` est une perte de précision nommée, mesurée à part, avec un détecteur ; le masquage dans `remplace/2` est supprimé ; garder la préposition est la direction, hors de ce lot),
+la décision du 14/12 (« signaler explicitement comme partielles les compilations dont une perte sémantique est démontrée ») et F-31 (c) (aucune équivalence entre un rôle et une préposition en
+attendant le pont). Comme aux lots précédents, le lot **ajoute des raisons** : il ne modifie ni Q_s ni Q_n (sauf pour les deux lignes du § 11.3, effet de `remplace/2`), n'emploie pas K, et ne fait
+passer aucune ligne de `partielle` à `compilee`.
+
+### 11.1 Le principe
+
+Le lecteur (`interpretation.pl`) range quatorze prépositions sous le rôle `lieu` (`lieu_case/1`) et deux sous `instrument` (`instrument_case/1`) sans garder la préposition :
+« derrière Sichem » satisfait la Q_s de « devant Sichem ». τ n'est pas injective sur ce que Φ distingue : la réécriture n'est pas une traduction admise, Q_s ⊑ Φ n'est pas établie, la ligne ne peut
+pas être `compilee`.
+
+### 11.2 Les détecteurs
+
+`fidelite:corriger_lot3/2` s'applique **après `corriger_lot2/2`**, au même endroit (`compiler_tout.pl` ; `requetes_iconclass:compiler_avec_voisins/3`), par la même règle de ligne que le lot 2
+(`ligne_a_raisons/3`, que `corriger_lot2/2` partage maintenant : C-1, P-7, une `compilee` qui reçoit une raison devient `partielle` et perd la note `recuperee(_)`, une `partielle` ou une
+`non_prise_en_charge` à requête reçoit la raison sans changer de statut, une ligne sans suffisante est rendue telle quelle). Les détecteurs lisent Q_s et la lecture corrigée de la ligne
+(`lecture_de_la_ligne/3`, P-8) ; l'échec ou l'exception d'un détecteur est une raison (`detecteur_en_echec(c20)`, `detecteur_en_erreur(c20, E)`), jamais un repli. Choix : `corriger_lot3/2` est
+un prédicat à côté de `corriger_lot2/2` (le lot 3 a sa liste de détecteurs, `detecteur_lot3/3`, son interrupteur et ses comptes ; un C22, F-32, s'y ajoute par une clause sans toucher à C20 ni à C21).
+
+| code | raison | condition |
+|---|---|---|
+| C20 | `relation_generalisee(Prep, lieu)` | pour chaque atome `role(E, lieu, X)` de Q_s : la préposition source `P` est le jeton `case` de lemme dans `lieu_case/1`, trouvé comme `role_syntaxique/6` (`interpretation.pl`, l. 412–418) le trouve : sur le mot de X (direct) ; sinon sur un ancêtre de X avant l'événement ; sinon sur un coordonné ; sinon, pour un pronom relatif, sur le `case` du pronom, enfant `obl` de la relative (`acl`) dont X est la tête (ou l'un des ancêtres). La raison est émise **sauf** si Q_s contient un `relation(_, R, X)` qui vise **X lui-même** avec `R` égal à `P` (forme ou lemme, casse non comptée). `Prep` est le lemme de `P`. |
+| C21 | `relation_generalisee(Prep, instrument)` | la même définition pour `role(E, instrument, X)` et `instrument_case/1` (« avec », « with »). |
+
+« Gardée ailleurs » ne garde pas le complément : dans « preaching in the synagogue in Ephesus », « in Ephesus » est gardé (relation), « in the synagogue » est perdu, la raison est émise.
+La lecture de la préposition source suit la mesure `lot3_mesures/prepositions_lieu` ; les détecteurs sont écrits à nouveau, proprement, dans `fidelite.pl` et testés (`test_lot3_detecteurs_impl.pl`).
+Chaque détecteur existe en deux formes, comme au lot 2 : `relation_generalisee_lieu/4` (N, L, F) lit la lecture de la ligne, `relation_generalisee_lieu_sur/3` (Ts, As) lit une lecture déjà tirée
+(les tests l'exercent sur des lectures écrites à la main) ; de même pour `_instrument`. La dépendance aux noms de variables est celle du lot 2 (`position_de_variable/3`, § 10.3) : X et l'événement E
+se lient à leur mot par `e_P_I` et `v_P_I`.
+
+**Préposition introuvable.** Si aucune préposition source n'est trouvée pour un atome (variable d'aspect `a1_e_…`, dont le libellé n'est pas lu ; construction non prévue ; ligne sans lecture),
+aucune raison n'est émise pour cet atome ; il est compté à part (`fidelite:atomes_sans_preposition/2`, sur la sortie d'erreur de `compiler_tout.pl` : `statut-rôle-cause-nombre`, cause
+`introuvable` ou `sans_lecture`). Un test garde que le compte est nul sur les lignes `compilee`.
+
+**L'interrupteur de C21.** La spécification subordonne l'activation de C21 à la revue sémantique (« avec », « with » réduits à `instrument` ne vérifient pas Q_s ⊑ Φ : lecture comitative,
+« covenant with Moses », « child playing with animals »). C21 est écrit et branché derrière un **fait**, `fidelite:interrupteur_detecteur(c21, actif)`, **activé par défaut** (une
+revue décidera s'il le reste). Inactif (`interrupteur_detecteur(c21, inactif)`), C21 n'est ni évalué ni compté ; un état hors de `{actif, inactif}` est une erreur (`must_be`). L'état est un
+fait de `fidelite.pl` : il est donc couvert par l'empreinte du code de `requetes_index.pl` (changer l'interrupteur, c'est changer le code, et l'index devient périmé). L'état est inscrit dans les comptes
+(`lot 3 : interrupteurs des detecteurs (nom-etat) : [c20-actif,c21-actif]`) et lisible par `fidelite:detecteurs_lot3/1`.
+
+### 11.3 `remplace/2`
+
+`requetes_iconclass.pl`, `remplace/2` (le contrôle de perte de contribution de la réécriture des gérondifs, `pertes_de_contribution/3`) tenait pour couverte une préposition dont le complément est lu
+comme un rôle, y compris `lieu` et `instrument`. **Il ne la tient plus pour couverte** quand la préposition est dans `lieu_case/1` ou `instrument_case/1` (`role_qui_efface_la_preposition/1`) : une perte
+que C20 et C21 nomment n'est pas « couverte » ailleurs. `agent_case/1` (« par », « by ») garde son comportement. Le masquage ne concernait que la réécriture des gérondifs (6 lectures sur 81 394) et ne
+cachait aucune ligne `compilee` : l'effet est limité à deux lignes déjà `partielle` (73C72216 en, « in Sychar » ; 43C734 en, « with animals »), qui perdent la réécriture du gérondif
+(trait `gerondif_non_reecrit(perte(...))`) ; leur nouvelle Q_s et leur statut sont rapportés au § 11.4. Le comportement ne dépend pas de l'interrupteur de C21 : si C21 est inactif, « avec »/« with »
+perdus par un gérondif ne sont pas couverts non plus (le côté conservateur : la compilation d'avant la réécriture).
+
+### 11.4 Mesure sur l'index complet (81 394 compilations)
+
+Avant : l'index du lot 2 (§ 10.4) ; après : ce code, C21 actif (reconstruction `reconstruire_chaine.pl --depuis=requetes_index`, même base, registre 1.0.1, palier p1).
+
+| | avant | après |
+|---|---|---|
+| `compilee` | 11 048 | 10 725 (-323) |
+| `partielle` | 53 886 | 54 209 (+323) |
+| `non_prise_en_charge` | 16 101 | 16 101 |
+| `invalide` | 359 | 359 |
+
+La seule transition de statut est `compilee` vers `partielle` (323 lignes) ; aucune ligne ne passe de `partielle` à `compilee` ; aucune `non_prise_en_charge` ne change de statut ; aucun
+`detecteur_en_erreur` ni `detecteur_en_echec`. Aucune Q_s, aucune Q_n, aucun type, aucune famille ne change, **sauf les deux lignes du § 11.3**.
+
+Lignes `compilee` d'avant retenues, par détecteur et par langue (lignes distinctes (notation, langue)) :
+
+| détecteur | en | fr | total | attendu (spécification) |
+|---|---|---|---|---|
+| C20 `lieu` | 152 | 106 | 258 | 258 (152 en, 106 fr) |
+| C21 `instrument` | 41 | 30 | 71 | 71 (41 en, 30 fr) |
+| union | 189 | 134 | 323 | 323 (les deux : 6, soit 4 en et 2 fr) |
+
+Test différentiel : l'ensemble (notation, langue, détecteur) des lignes `compilee` d'avant qui reçoivent C20 ou C21 (329) **égale** la liste de la mesure
+(`lot3_mesures/prepositions_lieu/lignes_compilee_lieu_instrument.tsv`, 329 couples) : zéro manquant, zéro en plus. Les raisons d'avant restent intactes et en tête (hors la note `recuperee(_)`).
+S'y ajoutent les lignes déjà `partielle` ou `non_prise_en_charge` à requête qui reçoivent la raison sans changer de statut (C-1, P-7). Au total 3 704 lignes changent (323 `compilee` -> `partielle`,
+3 164 `partielle` qui reçoivent une raison, 217 `non_prise_en_charge` qui en reçoivent une). Compteurs de la sortie d'erreur de `compiler_tout.pl` (« lot 3 : … ») : l'état des interrupteurs
+(`[c20-actif,c21-actif]`) ; 2 899 lignes portent `relation_generalisee(_, lieu)` et 998 `relation_generalisee(_, instrument)`, tous statuts ; les 323 lignes `compilee` qui passent à `partielle`, par
+rôle et langue ; et **les atomes sans préposition source** (aucune raison) : `partielle` 558 `lieu` et 181 `instrument`, `non_prise_en_charge` 4 `lieu` et 1 `instrument`, **zéro** sur les lignes
+`compilee` (variables d'aspect, dont le libellé n'est pas lu : les 744 atomes de la mesure).
+
+Rapport, sans effet sur la détection (lignes `compilee` d'avant retenues ; une ligne compte pour chaque classe qu'elle porte) : par préposition, `lieu` en : in 76, on 42, at 24, before 11, near 1 ;
+fr : dans 58, sur 33, devant 12, sous 3, derrière 1 ; `instrument` en : with 41 ; fr : avec 30. Par classe (proposition de la mesure, non décision) : générique (dans, in, at) 158 lignes (dont 156 n'ont que
+des prépositions génériques), topologique (sur, on) 75, position relative (devant, derrière, sous, près, before, behind, under, near, beside) 28. Les lignes dont le complément est temporel ou
+circonstanciel (« at night », « in a dream », « sur ordre ») sont celles de la colonne `complements_non_spatiaux_main` de la liste de la mesure (liste manuelle, approximative) : elles sont retenues comme
+les autres ; le détecteur ne les distingue pas.
+
+**Les deux lignes du § 11.3** (les deux sont `partielle` avant et après ; leur type ne change pas ; leur Q_s, leur Q_n et leur famille changent avec la lecture du gérondif) :
+- 73C72216 en (« Christ preaching in Sychar ») : la réécriture du gérondif est abandonnée, `gerondif_non_reecrit(perte([in]))`, qui remplace `gerondif_reecrit(preaching,preach)`. Q_s avant :
+  `et([nom(e_1_4,['SYCHAR']), type(e_1_1,christ), evenement(v_1_2,preach), role(v_1_2,agent,e_1_1), role(v_1_2,lieu,e_1_4)])` ; après :
+  `et([type(e_1_2,preaching), nom(e_1_4,['SYCHAR']), type(e_1_1,christ), relation(e_1_2,in,e_1_4)])` : la préposition « in » est gardée, le gérondif devient un `type`. Statut : `partielle`.
+- 43C734 en (« child playing with animals ») : `gerondif_non_reecrit(perte([with]))`. Q_s avant : `et([type(e_1_1,child), type(e_1_4,animal), evenement(v_1_2,play), role(v_1_2,agent,e_1_1), role(v_1_2,instrument,e_1_4)])` ;
+  après : `et([type(e_1_1,child), type(e_1_2,playing), type(e_1_4,animal), relation(e_1_2,with,e_1_4)])`. Statut : `partielle`.
+Aucune de ces deux Q_s ne porte plus de `role(_, lieu|instrument, _)` : C20 et C21 n'ont rien à y nommer.
+
+Détail : `/home/user/scratch/prolog-engineer_lot3/` (`RAPPORT.md`, `comparaison.txt`, `lignes_lot3.tsv`).
+
+### 11.5 Limites déclarées
+
+- La classe de prépositions lues est celle du lecteur : `lieu_case/1` (14 prépositions) et `instrument_case/1` (« avec », « with ») ; le français « à » n'est pas touché (`à Rome` reste une `relation`) : asymétrie
+  de langue avec « at » (en), signalée par la mesure.
+- Les atomes d'aspect (`a1_e_…`) ne sont pas couverts : leur préposition est introuvable (compte à part).
+- Les prépositions complexes (« in front of », « on top of ») sont lues `in` + un nom : `Prep` est `in` (le nom relationnel n'entre pas dans la raison).
+- Le détecteur nomme la perte par préposition et par rôle ; il ne dit rien du type sémantique du complément (temps, circonstance : « at night », « in a dream »), ni de la classe de la préposition (générique, topologique, position
+  relative) : ces classes servent à une future règle qualifiée (F-33 (a)), qui n'est pas ouverte ici.
+- La classe « relation généralisée » est proposée pour la prochaine révision de TYPOLOGIE.md (P7 par analogie, avec P18 « identité indue »).

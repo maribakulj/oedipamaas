@@ -62,7 +62,7 @@ qualifier(Cfg, Termes, Resultat) :-
     length(Qs, NQ), compter(qualifier_qualifications, NQ),
     findall(Q, ( member(Q, Qs), Q = qualification(_, _, contestee, _, _) ), Cont), length(Cont, NCont),
     compter(qualifier_relations_contestees, NCont),
-    append([Jugements, ViosJ, RelsInd, RelsEx, Postulats, RelsPost, Individus, Qs], Resultat).
+    append([Jugements, ViosJ, RelsInd, RelsEx, RelsExD, Postulats, RelsPost, Individus, Qs], Resultat).
 
 %!  calculer_qualifications(+Termes, +Perimetre, +FamillesEditoriales, -Qualifications)
 %   Le statut effectif de chaque relation d'origine ressource_externe et de chaque règle de passage de Termes (ressource/6,
@@ -104,7 +104,8 @@ relations_exhaustivite(Cfg, IdF, Rels) :-
             Rels).
 
 % les relations d'exhaustivité d'une désignation (NOYAU_0_4.md, § 6, P5) : « les individus de cette clé, dans cette langue, sont exactement cette liste », une relation
-% d'espèce `exhaustivite_designation` jugée comme toute relation ; config(relation_exhaustivite_designation, rd(Etiquette, Langue, Cle, Individus)). Aucune n'est déclarée à ce jour
+% d'espèce `exhaustivite_designation` jugée comme toute relation ; config(relation_exhaustivite_designation, rd(Etiquette, Langue, Cle, Individus)). Comme les relations d'exhaustivité de sens, elle est émise dans
+% le résultat (le compilateur et le chargeur du noyau la lisent dans k.pl) ; sa conformité à Dom(L, Cle) (INV-X2) est jugée à la compilation
 relations_exhaustivite_designation(Cfg, IdF, Rels) :-
     findall(relation(Id, exhaustivite_designation, [L, Cle, Is], redaction, ressource_externe, prov(IdF, bloc(Nom), Nom)),
             ( member(config(relation_exhaustivite_designation, rd(Nom, L, Cle, Is)), Cfg),

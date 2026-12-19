@@ -116,7 +116,9 @@ verdict_note(P, V, H-V) :- variant_sha1(P, H).
 
 code_u(I, St, Ps, Co, code(N, St, Det, annexe(Co, Ne))) :-
     notation_u(I, N), detail_u(St, Ps, Det),
-    ( Co == complet -> Ne = etablie ; Ne = incomplet ).
+    % F-27 (protocole 1.3) : la nécessaire d'un calcul interrompu sans conclusion s'écrit interrompue(incomplet) (l'ancien `incomplet` de l'annexe
+    % n'existe plus : la valeur est refusée par la traduction)
+    ( Co == complet -> Ne = etablie ; Ne = interrompue(incomplet) ).
 
 detail_u(St, Ps, Ps) :- memberchk(St, [etabli, conditionnel, etablissable, candidat, rejete_par_le_verificateur]), !.
 detail_u(incomplet, _, [temps_depasse]) :- !.
@@ -558,15 +560,68 @@ charger_ref :-
 remplacer(S0, Old, New, S) :-
     atomic_list_concat(Parts, Old, S0), atomic_list_concat(Parts, New, S).
 
-sortie_ref(Codes, Vds, KC, Js, Res) :-
+sortie_ref(Codes0, Vds, KC, Js, Res) :-
+    maplist(ancienne_annexe, Codes0, Codes),
     sortie_noyau_ref_usages:codes_vers_json(fr, reglage(300000, 30000, [], Vds), Codes, KC, Res), Res = sortie(Js, _, _, _).
 
-% retire de la sortie les champs ajoutés par la 1.2 (s'ils y sont)
+% F-27 : la référence figée est celle de la 1.1, dont l'annexe dit `incomplet` pour une nécessaire interrompue sans conclusion (la 1.3 : interrompue(incomplet))
+ancienne_annexe(code(N, S, D, annexe(C, interrompue(incomplet))), code(N, S, D, annexe(C, incomplet))) :- !.
+ancienne_annexe(C, C).
+
+% retire de la sortie les champs ajoutés par la 1.2 (s'ils y sont), et ceux de la 1.3 (F-27) : complet_diagnostic, satisfaction.necessaire_etat ;
+% et, pour un code de statut incomplet, satisfaction.necessaire : la 1.1 le disait null, la 1.3 le dit d'après son propre calcul (la nécessaire
+% est un calcul séparé : sa valeur ne dépend plus du statut de la suffisante)
 sans_ajouts(J0, J) :-
-    ( del_dict(usage, J0, _, J1) -> true ; J1 = J0 ),
+    ( del_dict(usage, J0, _, J1a) -> true ; J1a = J0 ),
+    ( del_dict(complet_diagnostic, J1a, _, J1) -> true ; J1 = J1a ),
     lire(J1, [satisfaction, preuves], Ps0), maplist(sans_al_preuve, Ps0, Ps),
-    lire(J1, [satisfaction], S0), put_dict(preuves, S0, Ps, S), put_dict(satisfaction, J1, S, J).
+    lire(J1, [satisfaction], S0a), put_dict(preuves, S0a, Ps, S0b),
+    ( del_dict(necessaire_etat, S0b, _, S0c) -> true ; S0c = S0b ),
+    (   get_dict(statut, S0c, "incomplet") -> put_dict(necessaire, S0c, null, S) ; S = S0c ),
+    put_dict(satisfaction, J1, S, J).
 sans_al_preuve(P0, P) :- ( del_dict(appui_lexical, P0, _, P) -> true ; P = P0 ).
+
+% L1 (docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) : la référence 1.1 ne connaît pas la note renforcee(_) ; elle n'est pas régénérée. La sortie courante
+% peut s'en écarter, et SEULEMENT par le champ exploitabilite.raison, pour un code qui porte la note dans ses raisons de compilation. L'exception est
+% écrite d'après le § 5 ter, non d'après la sortie : le code porte une note renforcee(_) (compilation.raisons) ET son statut est « etablissable » (seul
+% statut dont la raison L1 corrige) ; la référence garde le texte inchangé ; la sortie courante dit l'un des deux textes du tableau qui portent la note
+% (selon la famille) ; tout le reste du code (tous les autres champs, `exploitable` compris) est identique. Pas de note : égalité stricte.
+egales_a_la_reference_1_1(Js, JsR) :-
+    length(Js, N), length(JsR, N),
+    maplist(egal_a_la_reference_1_1, Js, JsR).
+
+egal_a_la_reference_1_1(J, JR) :-
+    (   code_qui_porte_la_note(J), lire(J, [satisfaction, statut], "etablissable")
+    ->  lire(JR, [exploitabilite, raison], "etablissable : la famille de constructions n'est pas justifiée"),
+        lire(J, [exploitabilite, raison], Raison), lire(J, [qualification, famille_justifiee], FJ),
+        regles_des_notes(J, R),                       % R est recalculé d'après les raisons de compilation, non lu dans la sortie
+        raison_l1_exacte(FJ, R, Texte), Raison == Texte,
+        lire(J, [exploitabilite], E), lire(JR, [exploitabilite], ER),
+        put_dict(raison, E, "-", E1), put_dict(raison, ER, "-", E1R),
+        put_dict(exploitabilite, J, E1, J1), put_dict(exploitabilite, JR, E1R, J1R),
+        J1 =@= J1R
+    ;   J =@= JR
+    ).
+
+% les deux seuls textes que L1 donne à un code etablissable qui porte la note (le tableau du § 5 ter), selon que sa famille est justifiée : EXACTS
+raison_l1_exacte(false, R, Texte) :-
+    format(string(Texte), "etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (~s)", [R]).
+raison_l1_exacte(true, R, Texte) :-
+    format(string(Texte), "etablissable : suffisante renforcée (~s), plafond F-28", [R]).
+
+% regles_des_notes(+J, -R) : les règles des notes renforcee(Regle) des raisons de compilation (chaînes « ~q »), triées, sans doublon, séparées par « , » ;
+% écrit ici d'après le § 5 ter, sans appeler renforcement:part_compilee/2. Une note qui n'est pas renforcee(atome) fait échouer (et donc refuser) le code.
+regles_des_notes(J, R) :-
+    lire(J, [compilation, raisons], Rs),
+    findall(A, ( member(X, Rs), string(X), sub_string(X, 0, _, _, "renforcee("), term_string(T, X), T = renforcee(A), atom(A) ), As0),
+    findall(X, ( member(X, Rs), string(X), sub_string(X, 0, _, _, "renforcee(") ), Notes),
+    length(Notes, NN), length(As0, NN),
+    sort(As0, As), As \== [],
+    atomic_list_concat(As, ', ', R0), atom_string(R0, R).
+
+code_qui_porte_la_note(J) :-
+    lire(J, [compilation, raisons], Rs), is_list(Rs),
+    member(R, Rs), string(R), sub_string(R, 0, _, _, "renforcee(").
 
 :- begin_tests(invariants, [setup(charger_ref)]).
 
@@ -576,7 +631,7 @@ test(la_sortie_privee_de_usage_est_celle_de_la_reference, [forall(un_lot(Nom, Co
              traduire(Codes, Vds, KC, Js, sortie(_, Ec, SS, Co)),
              sortie_ref(Codes, Vds, KC, JsR, sortie(_, EcR, SSR, CoR)),
              maplist(sans_ajouts, Js, Js1),
-             (   Js1 =@= JsR, Ec =@= EcR, SS == SSR, Co == CoR -> true
+             (   egales_a_la_reference_1_1(Js1, JsR), Ec =@= EcR, SS == SSR, Co == CoR -> true
              ;   format(user_error, "lot ~w, K ~w : sortie différente de la référence~n", [Nom, Usage]), fail ) )).
 
 test(chaque_code_a_un_usage_et_chaque_preuve_un_appui_lexical, [forall(un_lot(_, Codes, Vds))]) :-
@@ -590,9 +645,69 @@ test(les_champs_ajoutes_sont_les_seuls, [forall(un_lot(_, Codes, Vds))]) :-
     kc(normal, KC), traduire(Codes, Vds, KC, Js), sortie_ref(Codes, Vds, KC, JsR, _),
     length(Js, N), length(JsR, NR), assertion(N == NR),
     forall(nth1(I, Js, J), ( nth1(I, JsR, JR), dict_keys(J, K), dict_keys(JR, KR), msort(K, KS), msort(KR, KRS),
-                             append(KRS, [usage], K1), msort(K1, K1S), assertion(KS == K1S) )).
+                             append(KRS, [usage, complet_diagnostic], K1), msort(K1, K1S), assertion(KS == K1S) )).    % F-27 : et complet_diagnostic (1.3)
 
 :- end_tests(invariants).
+
+% L'exception exercée sur un code qui porte la note (les lots d'`invariants` n'en ont aucune) : le témoin passe, les mutants de la raison et des autres champs
+% sont refusés. Un code etablissable (sans preuve) dont l'index d'essai porte deux notes renforcee(r1) et renforcee(r2) ; famille justifiée ou non.
+:- dynamic requetes_index:requete_compilee/8.
+
+note_famille(false, 'u_note_f', g).
+note_famille(true, 'u_note_t', f).
+
+un_code_note(FJ, J, JR) :-
+    note_famille(FJ, N, Fam),
+    retractall(requetes_index:requete_compilee(N, fr, _, _, _, _, _, _)),
+    assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, type(v(x), a)), aucune, compilee, [renforcee(r2), renforcee(r1)], Fam)),
+    retractall(codage:familles_justifiees(_)), ( FJ == true -> assertz(codage:familles_justifiees([f])) ; true ),
+    Code = code(N, etablissable, [], annexe(complet, etablie)), kc(normal, KC),
+    sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], []), [Code], KC, sortie([J0], _, _, _)),
+    sortie_noyau_ref_usages:codes_vers_json(fr, reglage(300000, 30000, [], []), [Code], KC, sortie([JR], _, _, _)),
+    retractall(codage:familles_justifiees(_)), retractall(requetes_index:requete_compilee(N, fr, _, _, _, _, _, _)),
+    sans_ajouts(J0, J).
+
+avec_raison(J0, Texte, J) :- lire(J0, [exploitabilite], E0), put_dict(raison, E0, Texte, E), put_dict(exploitabilite, J0, E, J).
+
+% les six mutants de R (règle fausse, vide, omise, ordre, séparateur, ajout parasite) pour la famille FJ
+mutant_de_r(false, M, Texte) :- mutant_r(M, R), format(string(Texte), "etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (~s)", [R]).
+mutant_de_r(true, M, Texte) :- mutant_r(M, R), format(string(Texte), "etablissable : suffisante renforcée (~s), plafond F-28", [R]).
+mutant_r(regle_fausse, "zzz, r2").
+mutant_r(regle_vide, "").
+mutant_r(regle_omise, "r1").
+mutant_r(ordre_non_trie, "r2, r1").
+mutant_r(separateur_faux, "r1;r2").
+mutant_r(ajout_parasite, "r1, r2), plafond F-28 ; etabli").
+
+:- begin_tests(exception_1_1_code_note, [setup(charger_ref), cleanup(retractall(codage:familles_justifiees(_)))]).
+
+test(le_temoin_est_admis, [forall(member(FJ, [false, true]))]) :-
+    un_code_note(FJ, J, JR), assertion(J \=@= JR), assertion(egal_a_la_reference_1_1(J, JR)).
+test(le_texte_exact_de_la_famille_non_justifiee, [true(T == "etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (r1, r2)")]) :-
+    un_code_note(false, J, _), lire(J, [exploitabilite, raison], T).
+test(le_texte_exact_de_la_famille_justifiee, [true(T == "etablissable : suffisante renforcée (r1, r2), plafond F-28")]) :-
+    un_code_note(true, J, _), lire(J, [exploitabilite, raison], T).
+test(un_mutant_de_r_est_refuse, [forall(( member(FJ, [false, true]), mutant_r(M, _) ))]) :-
+    un_code_note(FJ, J, JR), mutant_de_r(FJ, M, Texte), avec_raison(J, Texte, Jm),
+    (   egal_a_la_reference_1_1(Jm, JR) -> format(user_error, "mutant ~w admis (famille justifiee ~w)~n", [M, FJ]), fail ; true ).
+test(le_texte_de_l_autre_famille_est_refuse, [forall(member(FJ, [false, true]))]) :-
+    un_code_note(FJ, J, JR), ( FJ == true -> Autre = false ; Autre = true ), raison_l1_exacte(Autre, "r1, r2", T), avec_raison(J, T, Jm),
+    \+ egal_a_la_reference_1_1(Jm, JR).
+test(l_ancien_texte_garde_malgre_la_note_est_refuse, [forall(member(FJ, [false, true]))]) :-
+    un_code_note(FJ, J, JR), lire(JR, [exploitabilite, raison], Ancien), avec_raison(J, Ancien, Jm), \+ egal_a_la_reference_1_1(Jm, JR).
+test(exploitable_promu_est_refuse, [forall(member(FJ, [false, true]))]) :-
+    un_code_note(FJ, J, JR), lire(J, [exploitabilite], E0), put_dict(exploitable, E0, true, E), put_dict(exploitabilite, J, E, Jm),
+    \+ egal_a_la_reference_1_1(Jm, JR).
+test(un_autre_champ_change_est_refuse, [forall(member(FJ, [false, true]))]) :-
+    un_code_note(FJ, J, JR), put_dict(complet, J, false, Jm), \+ egal_a_la_reference_1_1(Jm, JR).
+test(un_statut_autre_qu_etablissable_exige_l_egalite_stricte) :-
+    un_code_note(false, J, JR), lire(J, [satisfaction], S0), put_dict(statut, S0, "etabli", S), put_dict(satisfaction, J, S, Jm),
+    \+ egal_a_la_reference_1_1(Jm, JR).
+test(sans_la_note_l_egalite_est_stricte) :-
+    un_code_note(false, J, JR), lire(J, [compilation], C0), put_dict(raisons, C0, [], C), put_dict(compilation, J, C, Jm),
+    \+ egal_a_la_reference_1_1(Jm, JR).
+
+:- end_tests(exception_1_1_code_note).
 
 :- begin_tests(invariants_sans_reference).
 
@@ -820,7 +935,8 @@ test(un_document_1_2_interrompu_conforme_est_accepte) :- fx_doc_1_2_interrompu(D
 test(un_document_1_2_sans_code_est_accepte) :-               % limite
     mut([maj([codes], []), maj([ecartes], [])], D), valide(D, Es), assertion(Es == []).
 
-test(une_version_inconnue_est_refusee, [forall(member(V, ["1.3", "2.0", "1.12", "1"]))]) :-
+% F-27 : la 1.3 est une version connue (la liste des inconnues passe de 1.3 à 1.4)
+test(une_version_inconnue_est_refusee, [forall(member(V, ["1.4", "2.0", "1.12", "1"]))]) :-
     mut(maj([protocole], V), D), refuse(D, Es), assertion(nomme(Es, [protocole])).
 
 test(usage_dans_un_document_1_1_est_refuse) :-               % 1.1 : sa forme n'a pas `usage` (schéma fermé)

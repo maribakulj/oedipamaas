@@ -31,7 +31,9 @@
       4. la suffisante et_ou_un(Cs1), la nécessaire necessaire/2, les mots non couverts mots_non_couverts/4, les
          parenthèses non lues (sur les marques du prétraitement, comme parentheses_non_lues/3) ;
       5. le statut, comme compiler/3 : invalide si la requête est mal formée, non_prise_en_charge si une construction
-         négative ou modale, compilee sans raison (hors notes de correction du lemme), partielle sinon ; la famille, famille/3.
+         négative ou modale, compilee sans raison (hors notes de compilation : renforcement:note_de_compilation/1, les notes d'analyse
+         corrigée et renforcee/1, comme requetes_iconclass.pl), partielle sinon ; la famille, famille/3. Une raison renforcee(R)
+         hors du registre est une erreur (renforcement:controler_raisons/1, R3), comme dans compiler/3.
     Rien n'est changé au compilateur : ce module n'appelle que ses prédicats (dont la correction de l'analyse).  */
 :- module(adaptateur_scene, [ compiler_definition/4, pretraiter_definition/4, chemin_reel/3 ]).
 :- encoding(utf8).
@@ -60,7 +62,9 @@ compiler_definition(Id, Texte, Ph, adaptation(Compilation, Chemin, Limites, Fait
     pretraiter_definition(Texte, Net, Ms, Autres),
     chemin_reel(Ph, Ms, Chemin),
     findall(L, limite(Chemin, Autres, L), Limites),
-    compiler_scene(Id, Net, Ms, Ph, Compilation, Faits).
+    compiler_scene(Id, Net, Ms, Ph, Compilation, Faits),
+    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+    renforcement:controler_raisons(Raisons).
 
 limite(_, _, sans_heritage).
 limite(_, _, sans_aspects).
@@ -75,7 +79,7 @@ compiler_scene(Id, Net, Ms, Ph, compilation(Id, en, scene, Suff, Nec, Statut, Ra
             (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons)
             ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)])
             ->  Statut = non_prise_en_charge, Raisons = Rs0
-            ;   exclude(analyse_corrigee:note, Rs0, []) -> Statut = compilee, Raisons = Rs0
+            ;   exclude(renforcement:note_de_compilation, Rs0, []) -> Statut = compilee, Raisons = Rs0
             ;   Statut = partielle, Raisons = Rs0
             ),
             requetes_iconclass:famille(scene, F, Famille)
