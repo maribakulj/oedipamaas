@@ -1,0 +1,61 @@
+langue	cle	n_textes	n_occurrences	formes	type	variante_avec_notation	cle_variante	notations_variante
+fr	CHINE	47	51	Chine (51)	technique			
+fr	TITRE	36	36	Titre (36)	non_nom			
+fr	FOLIO	26	27	Folio (27)	non_nom			
+fr	QU’	22	28	qu’ (28)	non_nom			
+fr	AUMALE	19	31	Aumale (31)	personne			
+fr	FEMME	19	19	Femme (19)	non_nom			
+fr	ALBUM OZANNE PIERRE	18	18	Album Ozanne Pierre (18)	objet			
+fr	:OZANNE	17	17	:Ozanne (17)	personne			
+fr	CRAYON	16	16	Crayon (16)	technique			
+fr	PLATRE	16	16	Plâtre (16)	technique			
+fr	NAVAL	15	15	Naval (15)	non_nom			
+fr	LEGENDE	14	14	Légende (14)	non_nom			
+fr	CHANTILLY	13	23	Chantilly (23)	lieu			
+fr	PAYSAGE	13	13	Paysage (13)	non_nom			
+fr	PLANCHE	13	16	Planche (16)	non_nom			
+fr	SCENE	13	14	Scène (14)	non_nom			
+fr	CARNET	12	14	Carnet (14)	non_nom			
+fr	ESTAMPE	12	12	Estampe (11)|estampe (1)	non_nom			
+fr	ORLEANS	12	23	Orléans (20)|Orleans (2)|ORLEANS (1)	personne_ou_lieu			
+fr	ALGERIE	11	11	Algérie (11)	lieu			
+fr	BOURBON	11	20	Bourbon (20)	groupe_nomme			
+fr	ETUDE	11	11	Etude (11)	non_nom			
+fr	SEINE	11	14	Seine (14)	lieu			
+fr	ARCHES	10	10	Arches (10)	technique			
+fr	DESSIN	10	10	Dessin (10)	non_nom			
+fr	ENCRE	10	10	Encre (10)	technique			
+fr	OZANNE	10	10	Ozanne (10)	personne			
+fr	AQUARELLE	9	9	Aquarelle (9)	technique			
+fr	BORDEAUX	9	21	Bordeaux (21)	lieu			
+fr	DE	9	17	DE (17)	non_nom			
+en	ART INSTITUTE	81	85	Art Institute (85)	lieu			
+en	CHICAGO	76	120	Chicago (120)	lieu			
+en	NEW YORK	62	65	New York (65)	lieu			
+en	ART	51	56	Art (56)	non_nom			
+en	BUDDHIST	44	53	Buddhist (53)	autre			
+en	CHINA	42	47	China (47)	lieu			
+en	UNITED STATES	33	36	United States (36)	lieu			
+en	SPAIN	27	31	Spain (31)	lieu			
+en	CMA	26	29	CMA (29)	autre			
+en	PAINTING	25	28	Painting (28)	non_nom			
+en	CLEVELAND	22	27	Cleveland (27)	lieu			
+en	METROPOLITAN MUSEUM	22	22	Metropolitan Museum (22)	lieu			
+en	PRADO MUSEUM	20	20	Prado Museum (20)	lieu			
+en	WOMAN	20	21	Woman (21)	non_nom			
+en	BEN BELITT	19	19	Ben Belitt (19)	personne			
+en	JOHN MCKENDRY	19	19	John McKendry (19)	personne			
+en	LA PINTURA	19	38	la Pintura (38)	objet			
+en	MEXICO	19	22	Mexico (22)	lieu			
+en	MOTHERWELL	19	57	Motherwell (57)	personne			
+en	PINTURA	19	19	Pintura (19)	objet			
+en	RAPHAEL ALBERTI	19	38	Raphael Alberti (38)	personne			
+en	ROBERT MOTHERWELL	19	38	Robert Motherwell (38)	personne			
+en	SPANIARD PABLO PICASSO	19	19	Spaniard Pablo Picasso (19)	personne			
+en	17TH	18	18	17th (18)	non_nom			
+en	ALBRECHT DURER	18	18	Albrecht Dürer (18)	personne			
+en	IRAN	18	22	Iran (22)	lieu			
+en	KYOTO	18	23	Kyoto (23)	lieu			
+en	LEAF	18	18	Leaf (18)	non_nom			
+en	ROCOCO	18	22	Rococo (22)	autre			
+en	SCHOOL	18	18	School (18)	non_nom			

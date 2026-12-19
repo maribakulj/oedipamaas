@@ -1,0 +1,6 @@
+## [base D3-V1, copie du dépôt] Sainte Barbara dans sa tour. | fr | ^11HH\(BARBARA\)$
+11HH(BARBARA)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_1,'BARBARA',['BARBARA'])
+## [base D3-V1, copie du dépôt] Marie-Madeleine au pied de la croix. | fr | ^11HH\(MARY MAGDALENE\)$
+## [base D3-V1, copie du dépôt] Marie Madeleine au pied de la croix. | fr | ^11HH\(MARY MAGDALENE\)$
+11HH(MARY MAGDALENE)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_1,'MARIE MADELEINE',['MARIE MADELEINE'])
+## [base D3-V1, copie du dépôt] Saint Anne teaching the Virgin. | en | ^11HH\(ANNE\)$

@@ -1,0 +1,32 @@
+| langues | k | ordre des clés | clés prises | occurrences couvertes | occurrences P/G typées (dénominateur) | part (dénominateur typé) | part (dénominateur corrigé par l'audit) | part pondérée (dén. typé) | part des textes touchés |
+|---|---|---|---|---|---|---|---|---|---|
+| fr | 10 | ordre_critere_A | 10 | 422 | 975 | 43.3 % | 14.5 % | 48.5 % | 10.0 % |
+| fr | 10 | ordre_occurrences_(borne_haute) | 10 | 437 | 975 | 44.8 % | 15.0 % | 46.2 % | 10.2 % |
+| fr | 20 | ordre_critere_A | 20 | 530 | 975 | 54.4 % | 18.2 % | 62.6 % | 12.3 % |
+| fr | 20 | ordre_occurrences_(borne_haute) | 20 | 603 | 975 | 61.9 % | 20.8 % | 64.2 % | 13.1 % |
+| fr | 48 | ordre_critere_A | 43 | 669 | 975 | 68.6 % | 23.0 % | 77.8 % | 14.9 % |
+| fr | 48 | ordre_occurrences_(borne_haute) | 48 | 820 | 975 | 84.1 % | 28.2 % | 85.9 % | 17.3 % |
+| fr | 100 | ordre_critere_A | 43 | 669 | 975 | 68.6 % | 23.0 % | 77.8 % | 14.9 % |
+| fr | 100 | ordre_occurrences_(borne_haute) | 89 | 975 | 975 | 100.0 % | 33.6 % | 100.0 % | 20.8 % |
+| en | 10 | ordre_critere_A | 10 | 428 | 2379 | 18.0 % | 8.0 % | 19.1 % | 11.2 % |
+| en | 10 | ordre_occurrences_(borne_haute) | 10 | 516 | 2379 | 21.7 % | 9.7 % | 21.4 % | 11.7 % |
+| en | 20 | ordre_critere_A | 20 | 553 | 2379 | 23.2 % | 10.3 % | 24.4 % | 14.1 % |
+| en | 20 | ordre_occurrences_(borne_haute) | 20 | 733 | 2379 | 30.8 % | 13.7 % | 30.3 % | 14.6 % |
+| en | 48 | ordre_critere_A | 48 | 781 | 2379 | 32.8 % | 14.6 % | 34.4 % | 17.6 % |
+| en | 48 | ordre_occurrences_(borne_haute) | 48 | 1125 | 2379 | 47.3 % | 21.1 % | 46.8 % | 22.4 % |
+| en | 100 | ordre_critere_A | 78 | 925 | 2379 | 38.9 % | 17.3 % | 40.4 % | 19.9 % |
+| en | 100 | ordre_occurrences_(borne_haute) | 100 | 1592 | 2379 | 66.9 % | 29.8 % | 66.5 % | 30.3 % |
+| deux | 10 | ordre_critere_A | 10 | 600 | 3354 | 17.9 % | 7.3 % | 25.5 % | 9.0 % |
+| deux | 10 | ordre_occurrences_(borne_haute) | 10 | 621 | 3354 | 18.5 % | 7.5 % | 24.2 % | 9.2 % |
+| deux | 20 | ordre_critere_A | 20 | 850 | 3354 | 25.3 % | 10.3 % | 33.8 % | 10.6 % |
+| deux | 20 | ordre_occurrences_(borne_haute) | 20 | 959 | 3354 | 28.6 % | 11.6 % | 34.1 % | 11.0 % |
+| deux | 48 | ordre_critere_A | 48 | 1143 | 3354 | 34.1 % | 13.9 % | 43.7 % | 13.5 % |
+| deux | 48 | ordre_occurrences_(borne_haute) | 48 | 1477 | 3354 | 44.0 % | 17.9 % | 48.1 % | 15.3 % |
+| deux | 100 | ordre_critere_A | 100 | 1490 | 3354 | 44.4 % | 18.1 % | 55.8 % | 16.7 % |
+| deux | 100 | ordre_occurrences_(borne_haute) | 100 | 2049 | 3354 | 61.1 % | 24.8 % | 62.9 % | 20.8 % |
+| fr | 18 | les_48_du_17_12 | 18 | 277 | 975 | 28.4 % | 9.5 % | 31.5 % | 7.3 % |
+| en | 28 | les_48_du_17_12 | 28 | 373 | 2379 | 15.7 % | 7.0 % | 16.4 % | 9.6 % |
+| deux | 46 | les_48_du_17_12 | 46 | 650 | 3354 | 19.4 % | 7.9 % | 23.9 % | 8.4 % |
+| fr | 16 | les_33_A_du_17_12 | 16 | 277 | 975 | 28.4 % | 9.5 % | 31.5 % | 7.3 % |
+| en | 15 | les_33_A_du_17_12 | 15 | 357 | 2379 | 15.0 % | 6.7 % | 15.6 % | 9.2 % |
+| deux | 31 | les_33_A_du_17_12 | 31 | 634 | 3354 | 18.9 % | 7.7 % | 23.6 % | 8.2 % |

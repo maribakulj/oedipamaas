@@ -1,0 +1,49 @@
+rang_ancien	tier_ancien	famille	langue	cle	cas_dev_ancien	textes_dev_ancien	S_ancien	hyp_ancien	hyp_nouveau	n_textes_reel	n_occurrences_reel	part_ponderee_reelle	S_nouveau	n_notations_nouveau	type_nouveau	rang_A_deux_nouveau	rang_freq_deux_nouveau	dans_top48_nouveau
+1	A	F01	fr	VIERGE	24	69	26	0	13	21	39	0.007392	25	27	personne	9	11	oui
+2	A	F01	en	VIRGIN	24	62	6	1	0	21	34	0.011801	3	3	personne	11	9	oui
+3	A	F02	fr	CHRIST	23	78	251	0	25	28	49	0.011204	254	271	personne	7	7	oui
+4	A	F02	en	CHRIST	22	66	504	3	60	63	109	0.033626	551	600	personne	3	3	oui
+5	A	F03	en	JOHN	12	39	187	0	16	20	36	0.009467	179	195	personne	13	12	oui
+6	A	F18	en	PARIS	11	36	74	0	72	74	83	0.037734	73	76	personne_ou_lieu	1	1	oui
+7	A	F18	fr	PARIS	11	41	42	0	52	66	95	0.043181	39	42	personne_ou_lieu	2	2	oui
+8	A	F04	fr	JOSEPH	10	26	251	0	16	18	30	0.005623	252	256	personne	15	23	oui
+9	A	F04	en	JOSEPH	9	25	250	0	12	13	18	0.006491	249	252	personne	18	33	oui
+10	A	F03	fr	JEAN	9	17	106	0	10	14	19	0.010100	132	135	personne	17	29	oui
+11	A	F05	en	PETER	6	19	125	0	6	6	6	0.003150	117	120	personne	43	110	oui
+12	A	F05	fr	PIERRE	6	19	123	0	38	40	44	0.013679	124	126	technique			non
+13	A	F06	fr	JEROME	6	20	42	0	0	0	0	0			(non typé : < 3 textes) ; personne au 17/12			non
+14	A	F07	fr	JUDITH	6	17	29	0	1	1	2	0.000282	27	34	(non typé : < 3 textes) ; personne au 17/12			non
+15	A	F08	fr	HOLOPHERNE	6	15	24	0	1	1	2	0.000282	24	29	(non typé : < 3 textes) ; personne au 17/12			non
+16	A	F09	en	TOBIAS	5	10	48	0	0	1	1	0.000414	47	50	(non typé : < 3 textes) ; personne au 17/12			non
+17	A	F09	fr	TOBIE	5	26	48	0	0	1	1	0.000796	48	51	(non typé : < 3 textes) ; personne au 17/12			non
+18	A	F06	en	JEROME	5	16	41	0	4	5	6	0.002291	41	41	personne	62	156	non
+19	A	F07	en	JUDITH	5	21	29	0	3	3	10	0.001242	26	31	personne	104	308	non
+20	A	F10	fr	HERODE	5	14	27	0	0	0	0	0			(non typé : < 3 textes) ; personne au 17/12			non
+21	A	F01	fr	MARIE	4	15	265	0	18	20	27	0.007100	268	293	personne	12	13	oui
+22	A	F11	fr	MARTIN	4	18	41	0	1	1	2	0.000204	41	41	(non typé : < 3 textes) ; personne au 17/12			non
+23	A	F12	en	MARY MAGDALENE	4	13	39	0	0	3	3	0.001686	36	36	personne	100	270	non
+24	A	F14	fr	SALOME	4	16	15	0	1	1	1	0.000158	11	11	(non typé : < 3 textes) ; personne au 17/12			non
+25	A	F13	fr	RAPHAEL	4	15	7	0	0	3	3	0.001562	7	10	personne	115	290	non
+26	A	F01	en	MARY	3	3	288	0	15	16	24	0.008621	263	294	personne	16	25	oui
+27	A	F15	fr	ABRAHAM	3	12	163	0	2	2	4	0.000182	162	166	(non typé : < 3 textes) ; personne au 17/12			non
+28	A	F03	en	BAPTIST	3	7	75	0	4	7	9	0.003119	69	77	autre			non
+29	A	F16	fr	ANNE	3	6	73	0	1	2	3	0.000554	72	79	(non typé : < 3 textes) ; personne au 17/12			non
+30	A	F17	en	MINERVA	3	10	68	0	2	2	3	0.000828	66	70	(non typé : < 3 textes) ; figure_mythologique au 17/12			non
+31	A	F11	en	MARTIN	3	3	41	0	5	5	12	0.002514	41	41	personne	63	151	non
+32	A	F08	en	HOLOFERNES	3	18	26	0	3	3	8	0.001242	23	27	personne	108	310	non
+33	A	F03	en	JOHN THE EVANGELIST	3	6	25	0	3	4	4	0.002322	35	35	personne	79	178	non
+34	E	F21	en	MARGARET	1	5	30	2	0	0	0	0			(non typé : < 3 textes) ; personne au 17/12			non
+35	E	F15	en	ABRAHAM	2	6	163	1	5	5	10	0.002958	162	165	personne	53	140	non
+36	E	F20	en	ISAAC	2	5	90	1	1	1	2	0.000636	90	91	(non typé : < 3 textes) ; personne au 17/12			non
+37	E	F19	en	ABEL	2	7	39	1	0	0	0	0			(non typé : < 3 textes) ; personne au 17/12			non
+38	E	F19	fr	ABEL	2	7	39	1	0	0	0	0			(non typé : < 3 textes) ; personne au 17/12			non
+39	E	F19	en	CAIN	1	6	31	1	0	0	0	0			(non typé : < 3 textes) ; personne au 17/12			non
+40	E	F19	fr	CAIN	2	7	30	1	0	0	0	0			(non typé : < 3 textes) ; personne au 17/12			non
+41	B	G01	en	SEVEN SLEEPERS	0	0	34	0	0	0	0	0			(non typé : < 3 textes) ; groupe_denombre au 17/12			non
+42	B	G02	en	FOURTEEN HOLY HELPERS	0	0	30	0	0	0	0	0			(non typé : < 3 textes) ; groupe_denombre au 17/12			non
+43	B	G03	en	SEVEN MACCABEES	0	0	30	0	0	0	0	0			(non typé : < 3 textes) ; groupe_denombre au 17/12			non
+44	B	G06	en	MUSES	0	0	25	0	3	3	4	0.001464	13	16	groupe_nomme	114	294	non
+45	B	G07	en	DIOSCURI	0	0	19	0	0	0	0	0			(non typé : < 3 textes) ; groupe_denombre au 17/12			non
+46	B	G05	en	SEVEN SAGES	0	0	13	0	0	0	0	0			(non typé : < 3 textes) ; groupe_denombre au 17/12			non
+47	B	G04	en	THREE HEBREWS	0	0	10	0	0	0	0	0			(non typé : < 3 textes) ; groupe_denombre au 17/12			non
+48	B	G08	en	CROWNED MARTYRS, FOUR	0	0	5	0	0	0	0	0			(non typé : < 3 textes) ; groupe_denombre au 17/12			non

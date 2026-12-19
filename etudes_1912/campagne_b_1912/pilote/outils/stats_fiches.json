@@ -1,0 +1,272 @@
+{
+ "P-1": {
+  "cles_absentes": [
+   "fr:JOSEPH OF NAZARETH",
+   "fr:JOSEPH OF ARIMATHEA",
+   "fr:JOSEPH D’ARIMATHIE",
+   "fr:JOSEPH D'ARIMATHEE",
+   "fr:SAINT JOSEPH",
+   "fr:ST JOSEPH",
+   "fr:SAINT-JOSEPH",
+   "en:JOSEPH OF NAZARETH",
+   "en:JOSEPH OF ARIMATHEA",
+   "en:JOSEPH D’ARIMATHIE",
+   "en:JOSEPH D'ARIMATHEE",
+   "en:JOSEPH;",
+   "en:SAINT JOSEPH",
+   "en:ST JOSEPH",
+   "en:SAINT-JOSEPH"
+  ],
+  "cles_retenues": [
+   "fr:JOSEPH",
+   "fr:JOSEPH DE NAZARETH",
+   "fr:JOSEPH OF ARIMATHAEA",
+   "fr:JOSEPH D'ARIMATHIE",
+   "fr:JOSEPH;",
+   "en:JOSEPH",
+   "en:JOSEPH DE NAZARETH",
+   "en:JOSEPH OF ARIMATHAEA",
+   "en:JOSEPH D'ARIMATHIE"
+  ],
+  "effectifs": {
+   "en:JOSEPH": {
+    "N": 243,
+    "S": 249,
+    "base": true,
+    "corpus": true,
+    "individu": 32,
+    "n_institutions": 2,
+    "n_textes": 13,
+    "notations": 252,
+    "types": {
+     "classe": 32,
+     "individu": 32,
+     "scene": 188
+    }
+   },
+   "en:JOSEPH D'ARIMATHIE": {
+    "N": 31,
+    "S": 31,
+    "base": true,
+    "corpus": false,
+    "individu": 21,
+    "n_institutions": 0,
+    "n_textes": 0,
+    "notations": 31,
+    "types": {
+     "individu": 21,
+     "scene": 10
+    }
+   },
+   "en:JOSEPH DE NAZARETH": {
+    "N": 25,
+    "S": 25,
+    "base": true,
+    "corpus": false,
+    "individu": 24,
+    "n_institutions": 0,
+    "n_textes": 0,
+    "notations": 25,
+    "types": {
+     "individu": 24,
+     "scene": 1
+    }
+   },
+   "en:JOSEPH OF ARIMATHAEA": {
+    "N": 32,
+    "S": 32,
+    "base": true,
+    "corpus": false,
+    "individu": 22,
+    "n_institutions": 0,
+    "n_textes": 0,
+    "notations": 32,
+    "types": {
+     "individu": 22,
+     "scene": 10
+    }
+   },
+   "fr:JOSEPH": {
+    "N": 244,
+    "S": 252,
+    "base": true,
+    "corpus": true,
+    "individu": 32,
+    "n_institutions": 10,
+    "n_textes": 18,
+    "notations": 256,
+    "types": {
+     "classe": 33,
+     "individu": 32,
+     "scene": 191
+    }
+   },
+   "fr:JOSEPH D'ARIMATHIE": {
+    "N": 32,
+    "S": 32,
+    "base": true,
+    "corpus": false,
+    "individu": 21,
+    "n_institutions": 0,
+    "n_textes": 0,
+    "notations": 32,
+    "types": {
+     "individu": 21,
+     "scene": 11
+    }
+   },
+   "fr:JOSEPH DE NAZARETH": {
+    "N": 25,
+    "S": 25,
+    "base": true,
+    "corpus": false,
+    "individu": 24,
+    "n_institutions": 0,
+    "n_textes": 0,
+    "notations": 25,
+    "types": {
+     "individu": 24,
+     "scene": 1
+    }
+   },
+   "fr:JOSEPH OF ARIMATHAEA": {
+    "N": 32,
+    "S": 32,
+    "base": true,
+    "corpus": false,
+    "individu": 21,
+    "n_institutions": 0,
+    "n_textes": 0,
+    "notations": 32,
+    "types": {
+     "individu": 21,
+     "scene": 11
+    }
+   },
+   "fr:JOSEPH;": {
+    "N": 2,
+    "S": 2,
+    "base": true,
+    "corpus": false,
+    "individu": 0,
+    "n_institutions": 0,
+    "n_textes": 0,
+    "notations": 2,
+    "types": {
+     "scene": 2
+    }
+   }
+  },
+  "n_autres_notations": 217,
+  "n_bases_a_nom": 4,
+  "n_notations_candidates": 288,
+  "n_voisines": 14,
+  "n_voisines_corpus_seul_non_listees": 20,
+  "sha256_fiche": "708a641508dbddd49428f916653bd756edb79195dd2f72a85672cde7f7278764"
+ },
+ "P-2": {
+  "cles_absentes": [
+   "fr:JUPPITER",
+   "fr:IUPITER",
+   "fr:JOVE",
+   "fr:JOVIS",
+   "fr:ZEUS OLYMPIEN",
+   "fr:JUPITER AMMON",
+   "fr:JUPITER CAPITOLIN",
+   "fr:OLYMPIAN ZEUS",
+   "en:JUPPITER",
+   "en:IUPITER",
+   "en:JOVIS",
+   "en:ZEUS OLYMPIEN",
+   "en:JUPITER AMMON",
+   "en:JUPITER CAPITOLIN",
+   "en:OLYMPIAN ZEUS"
+  ],
+  "cles_retenues": [
+   "fr:JUPITER",
+   "fr:ZEUS",
+   "en:JUPITER",
+   "en:JOVE",
+   "en:ZEUS"
+  ],
+  "effectifs": {
+   "en:JOVE": {
+    "N": 0,
+    "S": 0,
+    "base": false,
+    "corpus": true,
+    "individu": 0,
+    "n_institutions": 1,
+    "n_textes": 1,
+    "notations": 0,
+    "types": {}
+   },
+   "en:JUPITER": {
+    "N": 117,
+    "S": 121,
+    "base": true,
+    "corpus": true,
+    "individu": 0,
+    "n_institutions": 2,
+    "n_textes": 8,
+    "notations": 124,
+    "types": {
+     "classe": 25,
+     "recit": 3,
+     "scene": 96
+    }
+   },
+   "en:ZEUS": {
+    "N": 51,
+    "S": 53,
+    "base": true,
+    "corpus": true,
+    "individu": 0,
+    "n_institutions": 2,
+    "n_textes": 6,
+    "notations": 53,
+    "types": {
+     "classe": 21,
+     "recit": 3,
+     "scene": 29
+    }
+   },
+   "fr:JUPITER": {
+    "N": 110,
+    "S": 113,
+    "base": true,
+    "corpus": true,
+    "individu": 0,
+    "n_institutions": 3,
+    "n_textes": 3,
+    "notations": 115,
+    "types": {
+     "classe": 23,
+     "recit": 3,
+     "scene": 89
+    }
+   },
+   "fr:ZEUS": {
+    "N": 51,
+    "S": 53,
+    "base": true,
+    "corpus": true,
+    "individu": 0,
+    "n_institutions": 1,
+    "n_textes": 1,
+    "notations": 53,
+    "types": {
+     "classe": 21,
+     "recit": 3,
+     "scene": 29
+    }
+   }
+  },
+  "n_autres_notations": 122,
+  "n_bases_a_nom": 4,
+  "n_notations_candidates": 126,
+  "n_voisines": 2,
+  "n_voisines_corpus_seul_non_listees": 1,
+  "sha256_fiche": "3ea852a5dfba0accddd5b0b1abf747ac26c9bc277fead127aa00ec0cedfcbeb5"
+ }
+}

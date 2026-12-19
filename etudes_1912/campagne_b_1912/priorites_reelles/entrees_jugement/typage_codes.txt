@@ -1,0 +1,1086 @@
+# Jugement de l'agent (python-engineer), 19/12/2026 : numéro = rang dans freq/cles_a_typer.tsv ; code : voir outils/typer_aide.py
+1 L institution de conservation
+2 L
+3 Q? Pâris (Troie) ou la ville ; contexte « Judgment of Paris »
+4 Ps
+5 L
+6 L
+7 L
+8 N fragment « Museum of Art »
+9 L
+10 L
+11 A
+12 L
+13 L
+14 A
+15 A
+16 Ps? God (figure) mêlé à god nom commun (8 formes minuscules)
+17 L
+18 L
+19 A
+20 L
+21 L
+22 A sigle du musée
+23 L
+24 L
+25 N
+26 L
+27 L
+28 L
+29 L institution
+30 L
+31 N
+32 Ps
+33 Ps
+34 Px prénom seul
+35 L institution
+36 N
+37 Pa traducteur
+38 Ps
+39 Ph conservateur
+40 O titre d'œuvre
+41 L
+42 Pa
+43 O
+44 Pa poète
+45 Pa
+46 Pa lecture fusionnée nationalité + nom
+47 N
+48 Pa
+49 L
+50 L
+51 N
+52 A
+53 N
+54 N
+55 A mois
+56 A atelier d'édition (sigle)
+57 A
+58 Px prénom seul
+59 Pa
+60 N
+61 Pa
+62 N
+63 L
+64 Pa
+65 A
+66 L
+67 N
+68 Pa
+69 T
+70 L
+71 N
+72 N
+73 Pa
+74 L
+75 Pa
+76 N
+77 L
+78 A
+79 Px fragment de Jean-Baptiste (D1)
+80 Ps
+81 T
+82 L
+83 L
+84 A
+85 L homonyme possible (prénom)
+86 L
+87 N
+88 Pm
+89 Pm
+90 A
+91 O titre d'estampe
+92 Pa
+93 L
+94 A
+95 L
+96 N
+97 O
+98 A
+99 N
+100 O
+101 N
+102 N
+103 A
+104 A
+105 N
+106 N
+107 N
+108 N
+109 A
+110 L
+111 O périodique
+112 N lecture fusionnée nom + mot (Lee Bontecou)
+113 L
+114 Pa? Raphaël peintre (contexte) ; archange dans Iconclass
+115 N
+116 Pa poète
+117 L
+118 Pa
+119 A
+120 Ps
+121 N fragment « the Great »
+122 N
+123 A
+124 Pa
+125 Ph Malcolm X
+126 T
+127 L
+128 Ph
+129 Pa
+130 L
+131 N
+132 Pm
+133 Pa
+134 N
+135 N
+136 L
+137 N
+138 N
+139 L
+140 Px prénom seul
+141 O film
+142 Ph
+143 Pa
+144 Pm
+145 Ph critique
+146 N
+147 A scène / événement
+148 L duché
+149 Px fragment
+150 Ps
+151 Pa
+152 Gd
+153 L
+154 N
+155 L
+156 Pa
+157 N
+158 Pa
+159 L
+160 Pa
+161 O
+162 N
+163 N
+164 N
+165 A
+166 Ph
+167 A
+168 Pa
+169 L
+170 A confession (Baptist congregations) ; épithète de John the Baptist ailleurs
+171 N
+172 A école
+173 L
+174 Pa
+175 Ps
+176 A
+177 Pa
+178 O
+179 Pa
+180 N
+181 Pa? artiste (Fish) ; aussi nom commun dans des titres
+182 Px? Sam Francis, saint François, François Ier : plusieurs référents
+183 A période
+184 Pa poète
+185 Pa
+186 N
+187 Ps
+188 A
+189 Px fragment (Ken Price)
+190 A
+191 Pa
+192 N
+193 N
+194 N
+195 Gx les Mages
+196 Pa
+197 Pa
+198 A manufacture ou ville
+199 Pa
+200 A
+201 Ph
+202 L
+203 O
+204 Pa
+205 Pm? dieu Pan ; sigle PAN (parti mexicain) dans 2 textes
+206 N
+207 L
+208 Pa
+209 N
+210 Pa
+211 L
+212 Pa
+213 A
+214 O
+215 N
+216 Pa poète
+217 A
+218 L
+219 Ps
+220 Pa
+221 Pa
+222 Gp
+223 Ph imprimeur
+224 L
+225 A
+226 L
+227 N
+228 N
+229 O
+230 N
+231 L institution
+232 N
+233 Pa
+234 Pm
+235 L
+236 N
+237 Pa
+238 N
+239 N
+240 Pa
+241 N
+242 Pa
+243 Ps? saint Georges ; prénom seul
+244 L
+245 A
+246 L
+247 A lieu mythique ou religieux
+248 Pa
+249 Pa
+250 N
+251 Ps
+252 N
+253 Pa
+254 Ph
+255 L
+256 Pa
+257 L
+258 Ps
+259 O
+260 Pa
+261 N
+262 L
+263 L
+264 O
+265 L
+266 L
+267 L
+268 Ps
+269 Pa
+270 A
+271 L
+272 L institution (sigle)
+273 A collectif d'artistes
+274 Ph
+275 L institution
+276 Pa
+277 A
+278 Pm
+279 N
+280 Ps
+281 N
+282 Ps
+283 N fragment « Victoria and Albert Museum »
+284 Ph
+285 L
+286 A
+287 Ph
+288 A
+289 Pa
+290 N
+291 N
+292 N
+293 L
+294 Ps
+295 Gx les dix rois des enfers
+296 L
+297 Pa
+298 L
+299 Px fragment
+300 N
+301 Pm
+302 N
+303 A
+304 N
+305 N
+306 Pm
+307 N
+308 O
+309 Pa
+310 Pa
+311 N
+312 N
+313 Ps
+314 N
+315 N
+316 A
+317 N
+318 Pa
+319 Pa
+320 N
+321 A dynastie
+322 N
+323 Pa
+324 Pa
+325 L
+326 N
+327 O
+328 A
+329 Ps
+330 Pa
+331 Ps
+332 Gp
+333 A
+334 Px personnage de fiction (Tuti-nama)
+335 N
+336 N
+337 A
+338 N
+339 Px? plusieurs référents (Martin, raison sociale)
+340 Pa
+341 L
+342 A
+343 L
+344 A dynastie
+345 A scène ou titre
+346 L
+347 L
+348 Pa
+349 N
+350 L
+351 N
+352 N
+353 N
+354 N fragment de titre (Shah Abbas)
+355 Pa
+356 Ps
+357 N
+358 N
+359 A dynastie
+360 N
+361 N
+362 N
+363 L
+364 A? raison sociale ou artiste
+365 N
+366 Pa
+367 L
+368 N
+369 N fragment « Victoria and Albert Museum »
+370 N
+371 N
+372 N
+373 Pa
+374 A
+375 L
+376 N
+377 Pa
+378 L
+379 L
+380 A
+381 L
+382 Pa
+383 Px fragment (Anne-Jeanne)
+384 A
+385 A manufacture
+386 Px prénom d'une historienne
+387 N
+388 L
+389 L
+390 N
+391 N
+392 Pa
+393 L
+394 Pa
+395 L
+396 Pa
+397 L lieu biblique
+398 Pa
+399 Pa
+400 L
+401 Px? plusieurs rois et personnes
+402 L
+403 Pa
+404 Pa
+405 L institution
+406 A manufacture
+407 Pa
+408 A
+409 N
+410 L
+411 N
+412 N
+413 N
+414 A scène
+415 A
+416 Px fragment (Daniel-Henry Kahnweiler)
+417 Pa
+418 Pa
+419 Px? David (peintre) ou David biblique
+420 L
+421 Pa
+422 Px
+423 N
+424 Ph
+425 N
+426 A
+427 N
+428 N
+429 Pa
+430 A
+431 Pa
+432 N
+433 N
+434 N
+435 Ph
+436 N
+437 L
+438 L
+439 N
+440 N
+441 N fragment de titre
+442 A
+443 Pa
+444 Ph
+445 O
+446 Ps
+447 L
+448 Ps
+449 Pa
+450 N
+451 Pa
+452 N
+453 N
+454 Pa
+455 Pa
+456 N
+457 O
+458 L
+459 L
+460 Pa
+461 N fragment de toponyme
+462 N fragment de raison sociale
+463 A collectif
+464 O
+465 L
+466 Pa
+467 Pa
+468 N
+469 Gp
+470 N
+471 N
+472 L
+473 A
+474 N? couleur ou maison d'Orange
+475 A
+476 Px? saint Paul (apôtre) ; ville de Saint Paul
+477 Pa
+478 N
+479 L institution
+480 Px fragment
+481 N
+482 A
+483 Ps
+484 A
+485 L
+486 N
+487 N
+488 Gp
+489 L institution
+490 Pa
+491 A
+492 L
+493 Ps
+494 Pm
+495 L
+496 N
+497 N
+498 A
+499 A
+500 N
+501 N
+502 L
+503 L
+504 A
+505 Pa
+506 L
+507 A atelier d'édition
+508 Pm
+509 A
+510 Q? George Washington / Washington D.C.
+511 A atelier
+512 Pa
+513 Pa
+514 A collection
+515 Pa
+516 Pa
+517 L
+518 Ps
+519 Gp
+520 O
+521 Ph marchand
+522 Pa fragment (Emma Amos)
+523 N
+524 Ps
+525 L
+526 Pa
+527 Ps
+528 L
+529 N
+530 N
+531 N
+532 N
+533 N
+534 Pa
+535 Pa
+536 N
+537 N
+538 L
+539 O
+540 L
+541 Ph
+542 N
+543 N fragment de toponyme
+544 Pa
+545 O
+546 A
+547 N
+548 N
+549 Pa
+550 Pa
+551 A
+552 A culture archéologique
+553 N
+554 A
+555 Pa
+556 Ph
+557 N fragment « Saint-Cloud »
+558 N
+559 N fragment
+560 N fragment
+561 N
+562 N
+563 L
+564 N fragment
+565 Pa
+566 N
+567 Ph auteur d'un cartel
+568 Pa
+569 N
+570 Pa
+571 Pm
+572 N
+573 Px fragment
+574 Pa
+575 L
+576 Pa
+577 Ph
+578 N fragment
+579 A
+580 Ps
+581 N
+582 A
+583 A marque de verre
+584 N fragment « Santa Fe »
+585 Px
+586 L
+587 Pa poète
+588 A
+589 N
+590 N
+591 A mouvement
+592 N
+593 A titre
+594 Pa
+595 Pa
+596 Pa
+597 Pa
+598 N
+599 N
+600 L
+601 N
+602 Pa
+603 Pa
+604 L lieu biblique
+605 L
+606 Pa
+607 A
+608 N
+609 Ph
+610 Pa
+611 N
+612 N
+613 N
+614 Px
+615 Px fragment
+616 L
+617 N
+618 Ps
+619 Gx
+620 Pa
+621 Pa
+622 N
+623 A mouvement
+624 O
+625 L
+626 O
+627 N fragment
+628 Px fragment
+629 A
+630 Px
+631 A
+632 Pa
+633 L
+634 Px fragment (Joan Miró)
+635 Pa
+636 Pa
+637 Pa
+638 Ps
+639 L
+640 Pa
+641 Pa
+642 Ph
+643 N
+644 A
+645 L
+646 N fragment
+647 N
+648 N
+649 L
+650 N
+651 O
+652 N
+653 N
+654 Pa
+655 Pa fragment (Jacques-Louis David)
+656 Ph
+657 Pa
+658 L
+659 Pa
+660 Pa
+661 N
+662 Ph
+663 Ps
+664 N
+665 N
+666 L
+667 Px fragment
+668 Ph
+669 Gp
+670 L
+671 N
+672 Pa
+673 N
+674 N
+675 Pa
+676 L
+677 Pa
+678 A
+679 N
+680 N
+681 Pa
+682 Gp
+683 Ps
+684 L
+685 Ps
+686 N
+687 Gp
+688 L
+689 Gx les Muses
+690 Pa
+691 N
+692 Pa
+693 L
+694 N
+695 N
+696 L
+697 N
+698 L
+699 L
+700 N
+701 A
+702 O
+703 L
+704 N
+705 L entité politique
+706 N fragment
+707 Pa
+708 A
+709 O
+710 N
+711 Ph
+712 N
+713 L fragment (Saint Petersburg)
+714 Px
+715 Ph
+716 Px fragment
+717 Pa
+718 L
+719 A
+720 Pa? artiste (Richard Prince) ; titre ailleurs
+721 Ph
+722 N
+723 N fragment de toponyme
+724 N
+725 L
+726 O
+727 N
+728 Ph lecture fusionnée
+729 Ps divinité
+730 N
+731 N
+732 N
+733 N
+734 N
+735 N
+736 A manufacture ou ville
+737 Ps
+738 N
+739 O
+740 O
+741 N
+742 N
+743 L
+744 L
+745 L
+746 N
+747 N
+748 Pa
+749 Pa lecture fragmentaire (Stanton Macdonald-Wright)
+750 N
+751 Pa
+752 Px fragment
+753 L
+754 A mouvement
+755 A
+756 N
+757 O
+758 N
+759 Pm
+760 L
+761 A
+762 A
+763 Pa architecte
+764 N
+765 A adjectif
+766 A
+767 N
+768 N
+769 L
+770 Ph
+771 Ps
+772 Pa
+773 Pa
+774 Pa
+775 Pa
+776 L
+777 Pa
+778 N
+779 L
+780 Q? Pâris (Troie) / la ville : la ville domine (93 formes « Paris », 2 « Pâris »)
+781 T? encre de Chine ; pays dans d'autres textes
+782 L
+783 T? pierre noire (technique) ; prénom ou saint ailleurs
+784 Ps
+785 N
+786 Px fragment (Louis XIII, Louis XIV...)
+787 Ps
+788 N
+789 Px
+790 L
+791 N
+792 Ps
+793 Ps
+794 Ph? titre (duc d'Aumale) ; ville d'Aumale
+795 N
+796 O cote d'album
+797 Ps
+798 Pa lecture avec ponctuation (:Ozanne)
+799 L
+800 T
+801 T
+802 N fragment (Musée Naval)
+803 Ps
+804 N
+805 L
+806 Px
+807 N
+808 N
+809 N
+810 N
+811 N
+812 Q? duc d'Orléans (maison) / ville
+813 L
+814 Gd? maison de Bourbon (François de Bourbon) ; aussi lieu
+815 Px
+816 N
+817 L
+818 T papier d'Arches
+819 N
+820 T
+821 T? papier Japon ; pays dans d'autres textes
+822 Pa
+823 T
+824 L? duc de Bordeaux (titre) / ville
+825 N
+826 L
+827 T
+828 L? maison de Lorraine (famille) / région
+829 T
+830 T
+831 T
+832 L
+833 L
+834 L
+835 N
+836 Gd? maison de Condé / lieu
+837 N
+838 Ps
+839 N
+840 T
+841 Px fragment de Jean-Baptiste (D1)
+842 N
+843 N
+844 T
+845 Ps
+846 O
+847 N
+848 N
+849 Pa
+850 L
+851 Ph auteur
+852 Pm? déesse Flore ; lieu-dit et navire
+853 L
+854 N
+855 Pa
+856 Ps
+857 N
+858 L
+859 L
+860 Pm
+861 Ph
+862 L? église ; la Vierge ailleurs
+863 Pa
+864 L
+865 L
+866 N
+867 Px fragment (Auguste Renoir)
+868 L
+869 Pa
+870 N
+871 N
+872 L
+873 L? ville ; titre « Jérusalem délivrée »
+874 N
+875 Pa
+876 Ph auteur
+877 L
+878 Pa
+879 L
+880 A
+881 N
+882 Pm
+883 Ps
+884 Pm
+885 N
+886 L
+887 L
+888 T
+889 N
+890 N
+891 Pm
+892 L
+893 L
+894 N
+895 T
+896 Px fragment (Georges V)
+897 T
+898 L
+899 Px
+900 N
+901 L
+902 N
+903 Ps
+904 Pm
+905 N
+906 N
+907 L
+908 Ps
+909 N
+910 Pa
+911 A
+912 L
+913 L
+914 A? « bleu de Sèvres » (manufacture) ou ville
+915 N
+916 L
+917 L
+918 N
+919 L
+920 O
+921 O
+922 Px
+923 L
+924 L
+925 T
+926 N
+927 Pm
+928 Ps
+929 L? duc de Berry (titre) / province
+930 N
+931 N
+932 L
+933 T
+934 L
+935 L
+936 T
+937 L? comte de Chambord (titre) / château
+938 N
+939 L
+940 N
+941 N fragment (Sainte Famille)
+942 Pa fragment (Jean de La Fontaine)
+943 N
+944 Ps? ange Gabriel ; Gabriel de Saint-Aubin (peintre)
+945 N
+946 Ps roi mage
+947 Pm
+948 N
+949 N
+950 N
+951 N
+952 Ph auteur
+953 Ph auteur
+954 Pm
+955 N
+956 T
+957 Ph
+958 Ps roi mage
+959 L
+960 Pm
+961 T papier
+962 A genre théâtral
+963 O
+964 N
+965 T
+966 N
+967 N
+968 Pa
+969 N
+970 N
+971 L
+972 Pa le Tasse (poète)
+973 N
+974 L
+975 L
+976 Ph auteur (botaniste)
+977 L
+978 N
+979 N
+980 Pa
+981 N
+982 Ph fondeur
+983 L
+984 N
+985 N
+986 O
+987 O
+988 O
+989 O
+990 N
+991 Pm? Amour (Éros) ; nom commun ailleurs
+992 L
+993 O navire et atlas
+994 N
+995 L
+996 L
+997 Ph auteur
+998 N
+999 O
+1000 L? ville ; « Richard 1er de Blois »
+1001 Ph auteur
+1002 N
+1003 N
+1004 T papier Canson
+1005 Ph horticulteur
+1006 N
+1007 N
+1008 Pa
+1009 Pm
+1010 N type d'objet
+1011 Ps? saint Denis ; décor « Denis polychrome »
+1012 Ph fragment (Dumont d'Urville)
+1013 Pa
+1014 L monument ou personne (Gustave Eiffel)
+1015 Ph
+1016 T
+1017 N
+1018 L
+1019 N
+1020 Ph auteur
+1021 N
+1022 A
+1023 N
+1024 N
+1025 L
+1026 L
+1027 Ph auteur
+1028 L
+1029 Px
+1030 Pm
+1031 L
+1032 N
+1033 L
+1034 N
+1035 Px
+1036 N
+1037 Ps
+1038 N
+1039 L
+1040 A
+1041 Pm
+1042 Ps? saint Laurent
+1043 Pm
+1044 Ph
+1045 Pa
+1046 Ps? la Madeleine (sainte) ; église de la Madeleine
+1047 T
+1048 N fragment (couvent Saint Marc)
+1049 N
+1050 L
+1051 Pa
+1052 N
+1053 L
+1054 L
+1055 Ps
+1056 N
+1057 L
+1058 O
+1059 N
+1060 N
+1061 N
+1062 N
+1063 L
+1064 Pa
+1065 N
+1066 N
+1067 L
+1068 Ps
+1069 Ps? Saint-Esprit ; ordre du Saint-Esprit
+1070 N fragment (coquille Saint-Jacques)
+1071 L? Mont Saint-Michel
+1072 L
+1073 L
+1074 L
+1075 N
+1076 N
+1077 N
+1078 N
+1079 Ph fragment (Dumont d'Urville)
+1080 L
+1081 L
+1082 N
+1083 L
+1084 N
+1085 N

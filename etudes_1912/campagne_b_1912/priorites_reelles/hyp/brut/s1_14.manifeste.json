@@ -1,0 +1,76 @@
+{
+  "codes": {"conditionnel":799,"incomplet":3186,"non_certifie":3},
+  "codes_appui_lexical_direct_sans_appui_lexical":22,
+  "codes_omis_par_usage": {},
+  "couts_ms": {
+    "chargement":12509.001,
+    "compilation": {
+      "documents":5,
+      "max":92.544,
+      "mediane":23.752,
+      "moyenne":36.028,
+      "somme":180.138
+    },
+    "indexation": {
+      "documents":5,
+      "max":1612.5,
+      "mediane":1086.103,
+      "moyenne":1107.929,
+      "somme":5539.645
+    },
+    "lecture": {
+      "documents":5,
+      "max":464.211,
+      "mediane":415.247,
+      "moyenne":414.356,
+      "somme":2071.78
+    },
+    "raisonnement": {
+      "documents":5,
+      "max":48850.653,
+      "mediane":5340.338,
+      "moyenne":15311.239,
+      "somme":76556.196
+    },
+    "verification": {
+      "documents":5,
+      "max":13593.634,
+      "mediane":3009.05,
+      "moyenne":5319.293,
+      "somme":26596.464
+    }
+  },
+  "documents":5,
+  "duree_s":133.52327728271484,
+  "entree":"/home/user/donnees/campagne_b_1912/priorites_reelles/hyp/brut/e1_14.jsonl",
+  "erreurs":0,
+  "incomplets":2,
+  "incomplets_diagnostiques":0,
+  "lignes_vides":0,
+  "protocole":"1.3",
+  "raisonneur":"noyau-0.4",
+  "sha256_sortie":"41ed534ce81335f2c7dc4ef889bbe5124bfe85298873d6c7f5aedbc3a489dfe8",
+  "versions": {
+    "analyseur":"udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+    "base":"iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:66f378d5059445a44b05d7fca9b1f3eb2c2524f6b0a516ebca48beb3924051ef",
+    "k":"adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
+    "k_mode": {"mode":"historique","options": [],"usage":"normal"},
+    "langues": {"requete": ["fr" ],"texte": ["fr" ]},
+    "moteur":"1.0.0-j1",
+    "noyau":"noyau 0.4",
+    "preference": {"index":null,"politique":"historique","version":1},
+    "reglages": {
+      "ancrage":"defaut",
+      "budget":300000,
+      "delai_doux":"noyau",
+      "delai_ms":30000,
+      "garde_ms":65000,
+      "genre_par_defaut":"inconnu",
+      "refonte":false,
+      "sans_sens":false,
+      "sens_en":"tous",
+      "surete": []
+    },
+    "regles":"sha256:b073905f02024d6aad65c258df13794f6e4ffdbdb4595d367cb419c8086d9373"
+  }
+}

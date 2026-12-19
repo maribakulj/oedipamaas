@@ -1,0 +1,5 @@
+## [base D2-V6, copie du dépôt] Le Christ en croix. | fr | ^11H\(JOSEPH\)$
+## [base D2-V6, copie du dépôt] A view of Paris with a bridge. | en | ^11H\(DENIS\)$
+## [base D2-V6, copie du dépôt] Mary and the child. | en | ^11H\(JOACHIM\)$
+## [base D2-V6, copie du dépôt] Saint Georges et le dragon. | fr | ^11H\((FOURTEEN HOLY HELPERS|GEORGE)\)$
+11H(GEORGE)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_1,'GEORGES',['GEORGES'])

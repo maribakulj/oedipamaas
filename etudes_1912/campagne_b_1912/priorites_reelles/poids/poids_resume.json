@@ -1,0 +1,24 @@
+{
+ "vivier_par_langue": {
+  "fr": {
+   "vivier_total": 295552,
+   "vivier_cellules_non_echantillonnees": 55522,
+   "part_non_echantillonnee": 0.18785865093113902,
+   "cellules_vivier": 837,
+   "cellules_echantillon": 374
+  },
+  "en": {
+   "vivier_total": 21880,
+   "vivier_cellules_non_echantillonnees": 0,
+   "part_non_echantillonnee": 0.0,
+   "cellules_vivier": 4,
+   "cellules_echantillon": 4
+  }
+ },
+ "n_echantillon": {
+  "fr": 2000,
+  "en": 2000
+ },
+ "cellules_fr_vivier_inferieur_a_echantillon": [],
+ "controles": "candidats et viviers par strate égaux à tirage.json (assertions du script)"
+}

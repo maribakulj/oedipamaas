@@ -1,0 +1,13 @@
+# texte | langue | motif ; puis lignes : notation, compilation, satisfaction, exploitabilite, hypotheses
+## Le Christ en croix. | fr | ^11H\(JOSEPH\)$
+11H(JOSEPH)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_2,'CHRIST',['CHRIST'])
+## Christ on the cross. | en | ^11H\(JOSEPH\)$
+## A view of Paris with a bridge. | en | ^11H\(DENIS\)$
+11H(DENIS)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_4,'PARIS',['PARIS'])
+## La Vierge Marie et l enfant. | fr | ^11H\(JOACHIM\)$
+## Mary and the child. | en | ^11H\(JOACHIM\)$
+11H(JOACHIM)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_1,'MARY',['MARY'])
+## Une vue de Paris avec un pont. | fr | ^11H\(DENIS\)$
+11H(FOURTEEN HOLY HELPERS)	partielle	conditionnel	conditionnel	designation_supposee(n_e_1_1,'GEORGES',['GEORGES'])
+11H(GEORGE)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_1,'GEORGES',['GEORGES'])
+11H(FOURTEEN HOLY HELPERS)	partielle	conditionnel	conditionnel	designation_supposee(n_e_1_1,'BARBARA',['BARBARA'])

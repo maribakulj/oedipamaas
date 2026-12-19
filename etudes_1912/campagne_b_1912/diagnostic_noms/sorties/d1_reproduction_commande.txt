@@ -1,0 +1,3 @@
+11H(JOSEPH)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_1,'JOSEPH',['JOSEPH']) ; designation_supposee(n_e_1_9,'CHRIST',['CHRIST'])
+11H(JOSEPH OF ARIMATHAEA)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_1,'JOSEPH OF ARIMATHAEA',['JOSEPH OF ARIMATHAEA'])
+11H(JOSEPH)	compilee	conditionnel	conditionnel	designation_supposee(n_e_1_10,'CHRIST',['CHRIST'])

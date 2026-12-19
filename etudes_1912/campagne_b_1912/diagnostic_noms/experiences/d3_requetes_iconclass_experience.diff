@@ -1,0 +1,19 @@
+--- /home/user/oedipamaas/oedipamaas/socle/requetes_iconclass.pl	2026-12-19 12:07:12.537668484 +0000
++++ /home/user/brouillons/prolog-engineer_diagnostic_noms_b/depot_d3/oedipamaas/socle/requetes_iconclass.pl	2026-12-19 12:57:26.187829392 +0000
+@@ -210,7 +210,15 @@
+ pas_pris_en_charge(_, T, type(T)) :- memberchk(T, [rubrique, attribut, concept, inconnu]), !.
+ % une section à lettres doublées (31AA : figure féminine ; 25FF : fabuleux ; 48CC, 25HH…) : le trait que la lettre
+ % doublée déclenche n'est pas dans le libellé de la notation ; sans lui la requête est trop faible (C8)
+-pas_pris_en_charge(N, _, lettres_doublees) :- lettres_doublees(N), !.
++pas_pris_en_charge(N, T, lettres_doublees) :- lettres_doublees(N), \+ leve_d3(N, T), !.
++% === EXPERIENCE DIAGNOSTIC D3 (copie de travail) : OEDIPAMAAS_D3 = 0 (dépôt), 1 (levée pour les types individu et recit),
++%     2 (levée pour toute notation à nom entre parenthèses), 3 (levée pour toutes : montre ce que l'exclusion évite)
++leve_d3(N, T) :- getenv('OEDIPAMAAS_D3', A), atom_number(A, V),
++    (   V == 1 -> memberchk(T, [individu, recit])
++    ;   V == 2 -> ( memberchk(T, [individu, recit]) ; nom_entre_parentheses(N) )
++    ;   V == 3
++    ).
++nom_entre_parentheses(N) :- sub_atom(N, B, 1, _, '('), \+ sub_atom(N, _, _, _, '(...)'), \+ sub_atom(N, _, _, _, '(+'), B > 0, !.
+ 
+ % --- Par type ---------------------------------------------------------------------------------------------------------
+ 

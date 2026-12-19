@@ -1,0 +1,211 @@
+{
+ "graine": 20261219,
+ "cible": 2000,
+ "part_longue": 0.6,
+ "seuil_mots": 15,
+ "plafond_musee_fr": 60,
+ "plafond_institution_en": 1000,
+ "bucket_tirage3": 128849018,
+ "ids_exclus_fournis": 0,
+ "joconde": {
+  "lignes": 1074350,
+  "hors_population": 325990,
+  "sans_titre": 74549,
+  "titre_seul": 369056,
+  "dans_tirage3_ecartes": 9203,
+  "candidats": 295552
+ },
+ "cleveland": {
+  "enregistrements": 68826,
+  "hors_population": 24235,
+  "sans_titre": 0,
+  "sans_description": 31678,
+  "types_hors_population": {
+   "Bound Volume": 6216,
+   "Jewelry": 1102,
+   "Tools and Equipment": 246,
+   "Photograph": 8317,
+   "Calligraphy": 57,
+   "Time-based Media": 139,
+   "Arms and Armor": 1311,
+   "Miscellaneous": 535,
+   "Plate": 72,
+   "Lamp": 21,
+   "Wood": 123,
+   "Lace": 1200,
+   "Cosmetic Objects": 20,
+   "Vessels": 129,
+   "Funerary Equipment": 281,
+   "Amulets": 101,
+   "Scarabs": 26,
+   "Seals": 5,
+   "Forgery": 7,
+   "Jade": 256,
+   "Garment": 262,
+   "Musical Instrument": 83,
+   "Velvet": 263,
+   "Knitting": 12,
+   "Stone": 85,
+   "Netsuke": 14,
+   "Coins": 564,
+   "Basketry": 128,
+   "Sampler": 84,
+   "Mask": 67,
+   "Plaque": 8,
+   "Carpet": 37,
+   "Portfolio": 1956,
+   "Leather": 13,
+   "Linoleum Block": 6,
+   "Book Binding": 1,
+   "Glyptic": 17,
+   "Spindle Whorl": 135,
+   "Lithographic Stone": 2,
+   "Monotype": 3,
+   "Mixed Media": 306,
+   "Timepiece": 3,
+   "Container": 2,
+   "Apparatus": 12,
+   "Process Print": 7,
+   "Frame": 1
+  },
+  "candidats": 12913
+ },
+ "aic": {
+  "enregistrements": 13873,
+  "hors_population": 4906,
+  "sans_titre": 0,
+  "sans_description": 0,
+  "types_hors_population": {
+   "Funerary Object": 37,
+   "Costume and Accessories": 352,
+   "Religious/Ritual Object": 66,
+   "Photograph": 2277,
+   "Coin": 953,
+   "Architectural fragment": 86,
+   "Book": 128,
+   "Coverings and Hangings": 54,
+   "Mask": 59,
+   "Furnishings": 11,
+   "Miniature room": 68,
+   "Film, Video, New Media": 79,
+   "Mixed Media": 61,
+   "Installation": 24,
+   "Armor": 62,
+   "Equipment": 2,
+   "Model": 44,
+   "Design": 135,
+   "Arms": 49,
+   "Basketry": 14,
+   "Medals": 1,
+   "Graphic Design": 85,
+   "Archives (groupings)": 229,
+   "non-art": 25,
+   "Time Based Media": 5
+  },
+  "candidats": 8967
+ },
+ "tirage_fr": {
+  "manque_comble": {},
+  "doublons_ecartes": 15,
+  "pool_apres_exclusion": 295552,
+  "pool_par_strate": {
+   "longue": 105758,
+   "courte": 189794
+  }
+ },
+ "tirage_en": {
+  "manque_comble": {
+   "aic:courte->longue": 389,
+   "cma:courte->longue": 322
+  },
+  "doublons_ecartes": 173,
+  "pool_apres_exclusion": 21880,
+  "pool_par_strate": {
+   "longue": 21786,
+   "courte": 94
+  }
+ },
+ "resultat": {
+  "fr": {
+   "n": 2000,
+   "musees": 267,
+   "par_strate": {
+    "longue": 1200,
+    "courte": 800
+   }
+  },
+  "en": {
+   "n": 2000,
+   "par_institution": {
+    "Art Institute of Chicago": 1000,
+    "Cleveland Museum of Art": 1000
+   },
+   "par_strate": {
+    "longue": 1911,
+    "courte": 89
+   }
+  }
+ },
+ "par_musee_fr": [
+  [
+   "M5031",
+   60
+  ],
+  [
+   "M5052",
+   55
+  ],
+  [
+   "M0607",
+   51
+  ],
+  [
+   "M0022",
+   48
+  ],
+  [
+   "M5044",
+   48
+  ],
+  [
+   "M0332",
+   47
+  ],
+  [
+   "M5019",
+   47
+  ],
+  [
+   "M0016",
+   43
+  ],
+  [
+   "M0619",
+   40
+  ],
+  [
+   "M1098",
+   34
+  ],
+  [
+   "M0639",
+   33
+  ],
+  [
+   "M1023",
+   33
+  ],
+  [
+   "M7050",
+   33
+  ],
+  [
+   "M0512",
+   32
+  ],
+  [
+   "M0066",
+   31
+  ]
+ ]
+}

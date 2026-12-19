@@ -1,0 +1,71 @@
+--- /home/user/oedipamaas/oedipamaas/socle/definitions.pl	2026-12-19 12:07:12.537668484 +0000
++++ /home/user/brouillons/prolog-engineer_diagnostic_noms_b/depot_copie/oedipamaas/socle/definitions.pl	2026-12-19 13:03:34.719238919 +0000
+@@ -351,6 +351,36 @@
+ suite([L, M|Ms], [L, M|S]) :-
+     L = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, W), memberchk(W, [of, the, de, du, 'd\'', 'd’']), propre(M), !, suite(Ms, S).
+ suite(_, []).
++% === EXPERIENCE DIAGNOSTIC D2 (copie de travail) : OEDIPAMAAS_D2 = 0 (dépôt), 1 (complément de nom commun exclu si la notation a un nom),
++%     2 (complément de nom commun exclu toujours, sauf s'il est le nom de la notation), 3 (= 2 + mot clé corroboré par une autre source)
++% V >= 3 : un mot clé « Nom (St) » n'est un nom de la notation que s'il est CORROBORÉ par une autre source du libellé (nom de la notation, mot partagé avec elle, nom du
++% premier segment, variante, nom de l'autre langue)
++corrobore_d2(Kn, K, Ks0, Vs, Ka) :-
++    variante_d2(V),
++    (   V < 3 -> true
++    ;   memberchk(K, Kn) ; memberchk(K, Ks0) ; memberchk(K, Vs) ; memberchk(K, Ka) ; Kn \== [], meme_personne(Kn, K)
++    ).
++variante_d2(V) :- ( getenv('OEDIPAMAAS_D2', A), atom_number(A, V) -> true ; V = 0 ).
++noms_f(Kn, Ms, Ks) :-
++    variante_d2(V),
++    (   ( V == 0 ; V >= 4 ) -> noms(Ms, Ks)
++    ;   findall(K, ( append(Avant, [M|Reste], Ms), propre(M), \+ dans_une_suite(Avant), suite(Reste, S1), noms_de([M|S1], K),
++                     \+ complement_exclu(V, Kn, Avant, K) ), Ks0), sort(Ks0, Ks)
++    ).
++% V = 4 : exclusion APRÈS le filtre noms_de_la_personne/3 (suppression pure), seulement si la notation a un nom ; V = 5 : de même, toujours
++post_complements(Kn, Ws, Ks0, Ks) :- exclus_complements(Kn, Ws, Ex0), subtract(Ks0, Ex0, Ks).
++exclus_complements(Kn, Ws, Ex0) :-
++    variante_d2(V),
++    (   V < 4 -> Ex0 = []
++    ;   findall(K, ( append(Avant, [M|Reste], Ws), propre(M), \+ dans_une_suite(Avant), suite(Reste, S1), noms_de([M|S1], K),
++                     complement_exclu(V, Kn, Avant, K) ), Ex0)
++    ).
++complement_exclu(V, Kn, Avant, K) :-
++    last(Avant, P), P = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, W), memberchk(W, [of, de, du, des, 'd\'', 'd’', von, van, da, di]),
++    append(Av2, [_], Avant), last(Av2, Q), \+ propre(Q),
++    (   ( V == 1 ; V == 4 ) -> Kn \== [] ; true ),
++    (   Kn == [] -> true ; \+ memberchk(K, Kn), \+ meme_personne(Kn, K) ).
++
+ noms_de(S, K) :-
+     findall(F, member(mot(_, F, _, _, _, _, _, _, _), S), Fs0),
+     exclude(titre, Fs0, Fs), Fs \== [],
+@@ -421,15 +451,16 @@
+ conditions(individu, N, L, _, Ph, Ms, Cs) :-
+     mots(Ph, Ws), avant_deux_points(Ws, Ws0), premier_segment(Ws0, Ws1),
+     nom_de_la_notation(N, Kn),
+-    noms(Ws1, Ks00), noms_de_la_personne(Kn, Ks00, Ks0),
++    noms_f(Kn, Ws1, Ks00), noms_de_la_personne(Kn, Ks00, Ks0a), post_complements(Kn, Ws1, Ks0a, Ks0),
+     findall(K, ( member(variante(V), Ms), variante_propre(L, V), raisonnement:normaliser_nom(V, K) ), Vs),
++    autre_langue(N, L, Ka0x), noms_de_la_personne(Kn, Ka0x, Kax0), b_getval(d2_ex_autre, ExAx), subtract(Kax0, ExAx, Kax),
+     findall(K, ( member(L2, [en, fr]), iconclass:mot_cle(N, L2, Mc), sub_atom(Mc, _, _, _, ' ('),
+                  sub_atom(Mc, 0, 1, _, Ini), char_type(Ini, upper(_)),
+                  raisonnement:tete_mot_cle(Mc, Nom), raisonnement:normaliser_nom(Nom, K),
+-                 nom_de_la_personne(Mc, K, Kn) ), Kc),
++                 nom_de_la_personne(Mc, K, Kn), corrobore_d2(Kn, K, Ks0, Vs, Kax) ), Kc),
+     append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks),
+     findall(compatible(r, W), ( member(M, Ws0), M = mot(_, _, _, 'NOUN', _, _, _, _, _), \+ propre(M), lemme(M, W) ), Cp),
+-    autre_langue(N, L, Ka0), noms_de_la_personne(Kn, Ka0, Ka),
++    autre_langue(N, L, Ka0), noms_de_la_personne(Kn, Ka0, Ka1), b_getval(d2_ex_autre, ExA2), subtract(Ka1, ExA2, Ka),
+     append(Ks, Ka, Ks2), sort(Ks2, Ks3),
+     (   Ks3 \== [] -> Cs = [nom(r, Ks3)|Cp]
+     ;   sub_atom(N, _, _, _, '(...)') -> Cs = [nom(r, a_remplir)|Cp]
+@@ -543,9 +574,9 @@
+ autre_langue(N, L, Ks) :-
+     ( L == en -> L2 = fr ; L2 = en ),
+     (   libelles_lus:partie(N, L2, 1, _, _, Ms, Ph)
+-    ->  mots(Ph, Ws), avant_deux_points(Ws, Ws0), premier_segment(Ws0, Ws1), noms(Ws1, Ks0),
++    ->  mots(Ph, Ws), avant_deux_points(Ws, Ws0), premier_segment(Ws0, Ws1), nom_de_la_notation(N, KnA), noms_f(KnA, Ws1, Ks0), exclus_complements(KnA, Ws1, ExA), b_setval(d2_ex_autre, ExA),
+         findall(K, ( member(variante(V), Ms), raisonnement:normaliser_nom(V, K) ), Vs), append(Ks0, Vs, Ks)
+-    ;   Ks = []
++    ;   Ks = [], b_setval(d2_ex_autre, [])
+     ).
+ 
+ % --- L'héritage (§ 3.4) : la personne du récit ou de l'individu dont la notation fait partie ------------------------

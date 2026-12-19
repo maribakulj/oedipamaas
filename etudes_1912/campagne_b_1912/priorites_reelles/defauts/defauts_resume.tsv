@@ -1,0 +1,104 @@
+defaut	langue	mesure	valeur
+SN	fr	clés distinctes lues	3464
+SN	fr	clés sans aucune notation	3090
+SN	fr	part des clés distinctes sans notation	0.8920
+SN	fr	occurrences de noms	6901
+SN	fr	occurrences de clés sans notation	5345
+SN	fr	part des occurrences sans notation	0.7745
+SN	fr	textes avec au moins un nom sans notation	1524 sur 2000 (0.7620)
+SN	fr	clés typées personne/groupe (>= 3 textes)	89
+SN	fr	dont sans aucune notation	45 (0.5056)
+SN	fr	occurrences de ces clés typées personne/groupe	975
+SN	fr	dont sans notation	302 (0.3097)
+SN	fr	clés sans notation dont une variante corrigée (trait d'union, pli complet des accents, mots minuscules retirés) a des notations	6
+SN	fr	occurrences de ces clés à variante	20
+SN	fr	clés typées P/G sans notation avec une variante qui en a	2
+SN	en	clés distinctes lues	6553
+SN	en	clés sans aucune notation	6020
+SN	en	part des clés distinctes sans notation	0.9187
+SN	en	occurrences de noms	14458
+SN	en	occurrences de clés sans notation	11625
+SN	en	part des occurrences sans notation	0.8041
+SN	en	textes avec au moins un nom sans notation	1937 sur 2000 (0.9685)
+SN	en	clés typées personne/groupe (>= 3 textes)	275
+SN	en	dont sans aucune notation	196 (0.7127)
+SN	en	occurrences de ces clés typées personne/groupe	2379
+SN	en	dont sans notation	1447 (0.6082)
+SN	en	clés sans notation dont une variante corrigée (trait d'union, pli complet des accents, mots minuscules retirés) a des notations	21
+SN	en	occurrences de ces clés à variante	26
+SN	en	clés typées P/G sans notation avec une variante qui en a	0
+D1a_trait_d_union	fr	clés touchées	310
+D1a_trait_d_union	fr	occurrences	487 (0.0706 des noms)
+D1a_trait_d_union	fr	textes touchés	317 sur 2000 (0.1585)
+D1a_trait_d_union	fr	dont clés typées personne/groupe (>= 3 textes) : clés, occurrences	9 ; 46
+D1a_trait_d_union	fr	clés touchées sans aucune notation : clés, occurrences	304 ; 462
+D1a_trait_d_union	fr	appariement manqué (clé sans notation, variante corrigée avec notation) : clés, occurrences, textes	4 ; 17 ; 15
+D1a_trait_d_union	en	clés touchées	36
+D1a_trait_d_union	en	occurrences	56 (0.0039 des noms)
+D1a_trait_d_union	en	textes touchés	54 sur 2000 (0.0270)
+D1a_trait_d_union	en	dont clés typées personne/groupe (>= 3 textes) : clés, occurrences	0 ; 0
+D1a_trait_d_union	en	clés touchées sans aucune notation : clés, occurrences	35 ; 55
+D1a_trait_d_union	en	appariement manqué (clé sans notation, variante corrigée avec notation) : clés, occurrences, textes	3 ; 3 ; 3
+D1b_minuscule	fr	clés touchées	89
+D1b_minuscule	fr	occurrences	135 (0.0196 des noms)
+D1b_minuscule	fr	textes touchés	105 sur 2000 (0.0525)
+D1b_minuscule	fr	dont clés typées personne/groupe (>= 3 textes) : clés, occurrences	0 ; 0
+D1b_minuscule	fr	clés touchées sans aucune notation : clés, occurrences	87 ; 132
+D1b_minuscule	fr	appariement manqué (clé sans notation, clé sans mots minuscules avec notation) : clés, occurrences, textes	2 ; 3 ; 3
+D1b_minuscule	fr	mots minuscules les plus fréquents (hors particules)	qu’ (28) ; jusqu’ (15) ; saint (9) ; épouse (2) ; sensō-e (2) ; hyakuban (2) ; in-folio (2) ; boa (2) ; émail (2) ; d'Alexandrie (2) ; liberata (1) ; familie (1) ; punch (1) ; -la-Jolie (1) ; mappa (1)
+D1b_minuscule	en	clés touchées	189
+D1b_minuscule	en	occurrences	263 (0.0182 des noms)
+D1b_minuscule	en	textes touchés	226 sur 2000 (0.1130)
+D1b_minuscule	en	dont clés typées personne/groupe (>= 3 textes) : clés, occurrences	2 ; 11
+D1b_minuscule	en	clés touchées sans aucune notation : clés, occurrences	172 ; 230
+D1b_minuscule	en	appariement manqué (clé sans notation, clé sans mots minuscules avec notation) : clés, occurrences, textes	18 ; 23 ; 22
+D1b_minuscule	en	mots minuscules les plus fréquents (hors particules)	god (28) ; 17th (18) ; royal (9) ; millefiori (9) ; in (7) ; with (7) ; 16th (6) ; era (5) ; series (5) ; en (4) ; pseudo-Kufic (4) ; myth (3) ; river (3) ; earth (3) ; president (3)
+D1c_particule_dans_le_nom_joint	fr	clés touchées	15
+D1c_particule_dans_le_nom_joint	fr	occurrences	16 (0.0023 des noms)
+D1c_particule_dans_le_nom_joint	fr	textes touchés	14 sur 2000 (0.0070)
+D1c_particule_dans_le_nom_joint	fr	dont clés typées personne/groupe (>= 3 textes) : clés, occurrences	0 ; 0
+D1c_particule_dans_le_nom_joint	fr	clés touchées sans aucune notation : clés, occurrences	14 ; 14
+D1c_particule_dans_le_nom_joint	en	clés touchées	118
+D1c_particule_dans_le_nom_joint	en	occurrences	160 (0.0111 des noms)
+D1c_particule_dans_le_nom_joint	en	textes touchés	114 sur 2000 (0.0570)
+D1c_particule_dans_le_nom_joint	en	dont clés typées personne/groupe (>= 3 textes) : clés, occurrences	0 ; 0
+D1c_particule_dans_le_nom_joint	en	clés touchées sans aucune notation : clés, occurrences	115 ; 153
+D4_accent_non_plie	fr	clés touchées	54
+D4_accent_non_plie	fr	occurrences	106 (0.0154 des noms)
+D4_accent_non_plie	fr	textes touchés	53 sur 2000 (0.0265)
+D4_accent_non_plie	fr	dont clés typées personne/groupe (>= 3 textes) : clés, occurrences	0 ; 0
+D4_accent_non_plie	fr	clés touchées sans aucune notation : clés, occurrences	54 ; 106
+D4_accent_non_plie	fr	appariement manqué (clé sans notation, variante corrigée avec notation) : clés, occurrences, textes	0 ; 0 ; 0
+D4_accent_non_plie	en	clés touchées	91
+D4_accent_non_plie	en	occurrences	147 (0.0102 des noms)
+D4_accent_non_plie	en	textes touchés	90 sur 2000 (0.0450)
+D4_accent_non_plie	en	dont clés typées personne/groupe (>= 3 textes) : clés, occurrences	1 ; 3
+D4_accent_non_plie	en	clés touchées sans aucune notation : clés, occurrences	91 ; 147
+D4_accent_non_plie	en	appariement manqué (clé sans notation, variante corrigée avec notation) : clés, occurrences, textes	0 ; 0 ; 0
+D1c_paires_disjointes_of_de	fr	paires « Nom of/de Nom » lues comme deux noms disjoints (deux majuscules)	367 dans 228 textes
+D1c_paires_disjointes_of_de	fr	dont la clé jointe existe (même graphie) dans Iconclass : paires, textes	8 ; 5
+D1c_paires_disjointes_of_de	fr	dont la clé gauche a des notations (peut déclencher un autre référent)	111
+D1c_paires_disjointes_of_de	en	paires « Nom of/de Nom » lues comme deux noms disjoints (deux majuscules)	392 dans 305 textes
+D1c_paires_disjointes_of_de	en	dont la clé jointe existe (même graphie) dans Iconclass : paires, textes	0 ; 0
+D1c_paires_disjointes_of_de	en	dont la clé gauche a des notations (peut déclencher un autre référent)	60
+D3	fr	noms PROPRES des notations 11HH(NOM) non compilées (le nom entre parenthèses) : clés ; lues dans le corpus	56 ; 6
+D3	fr	textes contenant un de ces noms propres	10 sur 2000 (0.0050)
+D3	fr	dont les noms propres sans AUCUNE autre notation (compilée ou partielle) contenant la clé : clés lues ; textes	2 ; 3 sur 2000 (0.0015)
+D3	fr	lignes d'index 11HH (notation, langue) lues dans definitions_index	2612
+D3	fr	clés de TOUTES les listes de noms des notations 11HH non compilées (lettres_doublees), y compris clés parasites des listes (D2)	185
+D3	fr	dont clés lues dans le corpus réel (>= 1 texte)	21
+D3	fr	textes contenant une de ces clés	65 sur 2000 (0.0325)
+D3	fr	occurrences de ces clés	84
+D3	fr	clés sans AUCUNE notation compilée : clés lues, textes	8 ; 11 sur 2000 (0.0055)
+D3	fr	textes avec clé de sainte non compilée ET typée personne/groupe (>= 3 textes)	0
+D3	en	noms PROPRES des notations 11HH(NOM) non compilées (le nom entre parenthèses) : clés ; lues dans le corpus	56 ; 13
+D3	en	textes contenant un de ces noms propres	24 sur 2000 (0.0120)
+D3	en	dont les noms propres sans AUCUNE autre notation (compilée ou partielle) contenant la clé : clés lues ; textes	3 ; 3 sur 2000 (0.0015)
+D3	en	lignes d'index 11HH (notation, langue) lues dans definitions_index	(total FR+EN ci-contre)
+D3	en	clés de TOUTES les listes de noms des notations 11HH non compilées (lettres_doublees), y compris clés parasites des listes (D2)	184
+D3	en	dont clés lues dans le corpus réel (>= 1 texte)	26
+D3	en	textes contenant une de ces clés	53 sur 2000 (0.0265)
+D3	en	occurrences de ces clés	74
+D3	en	clés sans AUCUNE notation compilée : clés lues, textes	9 ; 10 sur 2000 (0.0050)
+D3	en	textes avec clé de sainte non compilée ET typée personne/groupe (>= 3 textes)	38
+D3	fr+en	lignes d'index 11HH lues ; dont non compilées (lettres_doublees)	2612 ; 2612

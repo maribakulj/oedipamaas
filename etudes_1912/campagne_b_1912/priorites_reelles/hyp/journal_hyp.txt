@@ -1,0 +1,46 @@
+textes cibles : 705 (contiennent au moins une des 130 clés)
+PASSE 1 : 705 documents sans résultat (hors 0 suspects)
+  passe 1 fragment 0 : 50 documents, code de sortie 0, 360 s
+  passe 1 fragment 1 : 50 documents, code de sortie 0, 678 s
+  passe 1 fragment 2 : 50 documents, code de sortie 0, 407 s
+  passe 1 fragment 3 : 50 documents, code de sortie 0, 387 s
+  passe 1 fragment 4 : 50 documents, code de sortie 0, 367 s
+  passe 1 fragment 5 : 50 documents, code de sortie 0, 439 s
+  passe 1 fragment 6 : 50 documents, code de sortie 0, 512 s
+  passe 1 fragment 7 : 50 documents, code de sortie 0, 593 s
+  passe 1 fragment 8 : 50 documents, code de sortie 1, 1021 s
+
+  passe 1 fragment 9 : 50 documents, code de sortie 2, 131 s
+: [Thread main]   In:
+ERROR: [Thread main]     [2,567] json:json_string_codes(48, <stream>(0x559b9ee95310), _17278)
+ERROR: [Thread main]     [2,545] json:json_term_top(34, <stream>(0x559b9ee95310), _17300, <compound json_options/9>)
+ERROR: [Thread main]     [2,544] json:json_term(34, <stream>(0x559b9ee95310), _17330, _17332, <compound json_options/9>)
+ERROR: [Thread main]     [2,541] json:json_pairs(34, <stream>(0x559b9ee95310), [length:1|_17370], <compound json_options/9>)
+ERROR: [Thread main]     [2,537] json:json_term(123, <stream>(0x559b9ee95310), <compound json/1>, _17400, <compound json_options/9>)
+ERROR: [Thread main] 
+ERROR: [Thread main] Use the --stack_limit=size[KMG] command line option or
+ERROR: [Thread main] ?- set_prolog_flag(stack_limit, 2_147_483_648). to double the limit.
+
+  fragment 9 mort : premier document sans résultat = suspect joconde:04220059909
+  passe 1 fragment 10 : 50 documents, code de sortie 2, 783 s
+: [Thread main]   In:
+ERROR: [Thread main]     [2,503] json:json_string_codes(51, <stream>(0x558d713e6390), _19006)
+ERROR: [Thread main]     [2,482] json:json_term_top(34, <stream>(0x558d713e6390), _19028, <compound json_options/9>)
+ERROR: [Thread main]     [2,481] json:json_term(34, <stream>(0x558d713e6390), _19058, _19060, <compound json_options/9>)
+ERROR: [Thread main]     [2,478] json:json_pairs(34, <stream>(0x558d713e6390), [length:1|_19098], <compound json_options/9>)
+ERROR: [Thread main]     [2,474] json:json_term(123, <stream>(0x558d713e6390), <compound json/1>, _19128, <compound json_options/9>)
+ERROR: [Thread main] 
+ERROR: [Thread main] Use the --stack_limit=size[KMG] command line option or
+ERROR: [Thread main] ?- set_prolog_flag(stack_limit, 2_147_483_648). to double the limit.
+
+  fragment 10 mort : premier document sans résultat = suspect joconde:50030030258
+  passe 1 fragment 11 : 50 documents, code de sortie 0, 313 s
+  passe 1 fragment 12 : 50 documents, code de sortie 0, 862 s
+  passe 1 fragment 13 : 50 documents, code de sortie 0, 606 s
+  passe 1 fragment 14 : 5 documents, code de sortie 0, 134 s
+PASSE 2 : 48 documents sans résultat (hors 2 suspects)
+  passe 2 fragment 0 : 48 documents, code de sortie 0, 429 s
+PASSE 3 : 0 documents sans résultat (hors 2 suspects)
+  suspect joconde:04220059909 relancé seul : résultat obtenu (51 s)
+  suspect joconde:50030030258 relancé seul : résultat obtenu (53 s)
+documents traités : 705 sur 705 ; sans sortie : 0 ; statuts : {'ok': 623, 'interrompu': 80, 'erreur': 2}

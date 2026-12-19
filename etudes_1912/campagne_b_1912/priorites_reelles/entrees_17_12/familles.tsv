@@ -1,0 +1,30 @@
+famille	libelle	cles	n_cand_bas	n_cand_central	n_cand_haut	n_min_verifie	n_src_bas	n_src_central	n_src_haut	nature
+F01	Marie (la Vierge, Marie-Madeleine exclue)	fr:VIERGE fr:MARIE en:VIRGIN en:MARY	5	8	15	5	2	3	5	personnes
+F02	Jésus-Christ	fr:CHRIST en:CHRIST	1	2	4	1	2	3	4	personnes
+F03	Jean (Évangéliste, Baptiste, autres)	en:JOHN fr:JEAN en:JOHN THE EVANGELIST en:BAPTIST	6	12	25	3	2	3	5	personnes
+F04	Joseph	fr:JOSEPH en:JOSEPH	3	6	10	3	2	3	5	personnes
+F05	Pierre	en:PETER fr:PIERRE	3	6	12	2	2	3	5	personnes
+F06	Jérôme	fr:JEROME en:JEROME	3	5	8	5	2	3	5	personnes
+F07	Judith	fr:JUDITH en:JUDITH	1	2	4	1	2	3	5	personnes
+F08	Holopherne	fr:HOLOPHERNE en:HOLOFERNES	1	2	3	1	2	3	5	personnes
+F09	Tobie et Tobit	en:TOBIAS fr:TOBIE	2	3	5	2	2	3	5	personnes
+F10	Hérode	fr:HERODE	5	7	9	5	2	3	5	personnes
+F11	Martin	fr:MARTIN en:MARTIN	1	4	8	1	2	3	5	personnes
+F12	Marie-Madeleine	en:MARY MAGDALENE	1	2	4	1	2	3	5	personnes
+F13	Raphaël	fr:RAPHAEL	2	3	5	2	2	3	5	personnes
+F14	Salomé	fr:SALOME	2	3	4	2	2	3	5	personnes
+F15	Abraham	fr:ABRAHAM en:ABRAHAM	1	2	3	1	2	3	5	personnes
+F16	Anne	fr:ANNE	4	6	9	4	2	3	5	personnes
+F17	Minerve (Athéna)	en:MINERVA	1	2	3	1	2	3	5	personnes
+F18	Pâris (Troie, ville, saint Denis de Paris)	fr:PARIS en:PARIS	3	4	7	3	2	3	5	personnes_et_lieu
+F19	Caïn et Abel	fr:CAIN en:CAIN fr:ABEL en:ABEL	2	3	5	2	2	3	5	personnes
+F20	Isaac	en:ISAAC	1	2	4	1	2	3	5	personnes
+F21	Marguerite	en:MARGARET	3	5	8	3	2	3	5	personnes
+G01	Sept Dormants d'Éphèse	en:SEVEN SLEEPERS	7	21	28	7	3	4	6	groupe
+G02	Quatorze saints auxiliaires	en:FOURTEEN HOLY HELPERS	14	20	28	14	3	4	6	groupe
+G03	Sept Maccabées	en:SEVEN MACCABEES	7	9	10	7	3	4	6	groupe
+G04	Trois Hébreux de la fournaise	en:THREE HEBREWS	3	6	6	3	3	4	6	groupe
+G05	Sept Sages de la Grèce	en:SEVEN SAGES	7	11	14	8	3	4	6	groupe
+G06	Muses	en:MUSES	9	10	12	9	3	4	6	groupe
+G07	Dioscures	en:DIOSCURI	2	2	3	2	3	4	6	groupe
+G08	Quatre saints couronnés	en:CROWNED MARTYRS, FOUR	4	6	8	5	3	4	6	groupe

@@ -1,0 +1,49 @@
+rang_nouveau	langue	cle	type	n_textes	part_ponderee	n_suff_requis	rang_ancien	tier_ancien	statut
+1	en	PARIS	personne_ou_lieu	74	0.037734	73	6	A	conservée
+2	fr	PARIS	personne_ou_lieu	66	0.043181	39	7	A	conservée
+3	en	CHRIST	personne	63	0.033626	551	4	A	conservée
+4	fr	JESUS	personne	36	0.010552	194			ENTRÉE
+5	en	GOD	personne	35	0.018928	258			ENTRÉE
+6	fr	LOUIS	personne	32	0.018617	30			ENTRÉE
+7	fr	CHRIST	personne	28	0.011204	254	3	A	conservée
+8	fr	HENRI	personne	24	0.008917	8			ENTRÉE
+9	fr	VIERGE	personne	21	0.007392	25	1	A	conservée
+10	en	BUDDHA	personne	21	0.011579	17			ENTRÉE
+11	en	VIRGIN	personne	21	0.011801	3	2	A	conservée
+12	fr	MARIE	personne	20	0.007100	268	21	A	conservée
+13	en	JOHN	personne	20	0.009467	179	5	A	conservée
+14	en	JESUS	personne	19	0.010751	2			ENTRÉE
+15	fr	JOSEPH	personne	18	0.005623	252	8	A	conservée
+16	en	MARY	personne	16	0.008621	263	26	A	conservée
+17	fr	JEAN	personne	14	0.010100	132	10	A	conservée
+18	en	JOSEPH	personne	13	0.006491	249	9	A	conservée
+19	fr	FRANCOIS	personne	13	0.004680	57			ENTRÉE
+20	en	JEAN	personne	13	0.005825	8			ENTRÉE
+21	en	APOLLO	personne	11	0.005520	101			ENTRÉE
+22	en	BACCHUS	personne	11	0.006107	48			ENTRÉE
+23	fr	CHARLES	personne	11	0.012019	1			ENTRÉE
+24	en	RAPHAEL	personne	10	0.004805	3			ENTRÉE
+25	en	VENUS	personne	9	0.004391	82			ENTRÉE
+26	en	EVE	personne	9	0.004835	42			ENTRÉE
+27	fr	DIEU	personne	8	0.006215	199			ENTRÉE
+28	en	JUPITER	personne	8	0.003755	121			ENTRÉE
+29	en	MADONNA	personne	8	0.004422	50			ENTRÉE
+30	en	LOUIS	personne	8	0.003533	21			ENTRÉE
+31	fr	VIERGE MARIE	personne	8	0.005110	7			ENTRÉE
+32	en	MEDICI	groupe_nomme	8	0.003311	1			ENTRÉE
+33	fr	JESUS-CHRIST	personne	7	0.006428	476			ENTRÉE
+34	fr	MERCURE	personne	7	0.001916	60			ENTRÉE
+35	en	FRANCIS	personne	7	0.003119	48			ENTRÉE
+36	en	JOHN THE BAPTIST	personne	7	0.003786	47			ENTRÉE
+37	en	VIRGIN MARY	personne	7	0.003563	34			ENTRÉE
+38	en	PAN	personne	7	0.003642	30			ENTRÉE
+39	en	CATHERINE	personne	7	0.004008	29			ENTRÉE
+40	fr	FLORE	personne	7	0.001174	19			ENTRÉE
+41	en	OVID	personne	7	0.003341	13			ENTRÉE
+42	en	MAGI	groupe_nomme	7	0.004230	1			ENTRÉE
+43	en	PETER	personne	6	0.003150	117	11	A	conservée
+44	fr	VENUS	personne	6	0.006189	88			ENTRÉE
+45	en	GEORGE	personne	6	0.002927	73			ENTRÉE
+46	en	DIANA	personne	6	0.003372	60			ENTRÉE
+47	en	ZEUS	personne	6	0.003150	53			ENTRÉE
+48	en	MATTHEW	personne	6	0.003150	45			ENTRÉE

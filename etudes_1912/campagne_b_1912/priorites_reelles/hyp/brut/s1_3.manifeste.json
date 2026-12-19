@@ -1,0 +1,81 @@
+{
+  "codes": {
+    "conditionnel":9138,
+    "etablissable":1,
+    "incomplet":228,
+    "non_certifie":31
+  },
+  "codes_appui_lexical_direct_sans_appui_lexical":305,
+  "codes_omis_par_usage": {},
+  "couts_ms": {
+    "chargement":10083.999,
+    "compilation": {
+      "documents":50,
+      "max":61.412,
+      "mediane":10.214,
+      "moyenne":11.521,
+      "somme":576.055
+    },
+    "indexation": {
+      "documents":50,
+      "max":1537.461,
+      "mediane":844.306,
+      "moyenne":846.736,
+      "somme":42336.779
+    },
+    "lecture": {
+      "documents":50,
+      "max":247.672,
+      "mediane":105.101,
+      "moyenne":117.005,
+      "somme":5850.252
+    },
+    "raisonnement": {
+      "documents":50,
+      "max":4657.952,
+      "mediane":2107.694,
+      "moyenne":2169.954,
+      "somme":108497.709
+    },
+    "verification": {
+      "documents":50,
+      "max":26136.41,
+      "mediane":2572.372,
+      "moyenne":3985.703,
+      "somme":199285.147
+    }
+  },
+  "documents":50,
+  "duree_s":386.84541177749634,
+  "entree":"/home/user/donnees/campagne_b_1912/priorites_reelles/hyp/brut/e1_3.jsonl",
+  "erreurs":0,
+  "incomplets":2,
+  "incomplets_diagnostiques":0,
+  "lignes_vides":0,
+  "protocole":"1.3",
+  "raisonneur":"noyau-0.4",
+  "sha256_sortie":"2a66c36e88dbcc566056d1de01d093635b2e702a965d7bc5671f39df0f866374",
+  "versions": {
+    "analyseur":"udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+    "base":"iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:66f378d5059445a44b05d7fca9b1f3eb2c2524f6b0a516ebca48beb3924051ef",
+    "k":"adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
+    "k_mode": {"mode":"historique","options": [],"usage":"normal"},
+    "langues": {"requete": ["en" ],"texte": ["en" ]},
+    "moteur":"1.0.0-j1",
+    "noyau":"noyau 0.4",
+    "preference": {"index":null,"politique":"historique","version":1},
+    "reglages": {
+      "ancrage":"defaut",
+      "budget":300000,
+      "delai_doux":"noyau",
+      "delai_ms":30000,
+      "garde_ms":65000,
+      "genre_par_defaut":"inconnu",
+      "refonte":false,
+      "sans_sens":false,
+      "sens_en":"tous",
+      "surete": []
+    },
+    "regles":"sha256:b073905f02024d6aad65c258df13794f6e4ffdbdb4595d367cb419c8086d9373"
+  }
+}

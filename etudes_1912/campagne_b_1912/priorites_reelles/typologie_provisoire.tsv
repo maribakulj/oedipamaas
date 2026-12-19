@@ -1,0 +1,1086 @@
+langue	cle	type	sous_type	ambigu	note	n_textes	jugement
+en	ART INSTITUTE	lieu		non	institution de conservation	81	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHICAGO	lieu		non		76	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PARIS	personne_ou_lieu		oui	Pâris (Troie) ou la ville ; contexte « Judgment of Paris »	74	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHRIST	personne	sacree_ou_biblique	non		63	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NEW YORK	lieu		non		62	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROME	lieu		non		54	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRANCE	lieu		non		52	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ART	non_nom		non	fragment « Museum of Art »	51	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EUROPE	lieu		non		48	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ITALY	lieu		non		45	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BUDDHIST	autre		non		44	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHINA	lieu		non		42	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JAPAN	lieu		non		40	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROMAN	autre		non		40	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	RENAISSANCE	autre		non		36	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GOD	personne	sacree_ou_biblique	oui	God (figure) mêlé à god nom commun (8 formes minuscules)	35	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	UNITED STATES	lieu		non		33	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GERMANY	lieu		non		32	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GREEK	autre		non		28	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LONDON	lieu		non		28	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SPAIN	lieu		non		27	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CMA	autre		non	sigle du musée	26	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	INDIA	lieu		non		26	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MADRID	lieu		non		25	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PAINTING	non_nom		non		25	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EGYPT	lieu		non		23	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLEVELAND	lieu		non		22	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ENGLAND	lieu		non		22	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	METROPOLITAN MUSEUM	lieu		non	institution	22	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AMERICA	lieu		non		21	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BOOK	non_nom		non		21	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BUDDHA	personne	sacree_ou_biblique	non		21	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VIRGIN	personne	sacree_ou_biblique	non		21	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOHN	personne	autre	non	prénom seul	20	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PRADO MUSEUM	lieu		non	institution	20	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WOMAN	non_nom		non		20	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BEN BELITT	personne	artiste_ou_auteur	non	traducteur	19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JESUS	personne	sacree_ou_biblique	non		19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOHN MCKENDRY	personne	historique	non	conservateur	19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LA PINTURA	objet		non	titre d'œuvre	19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MEXICO	lieu		non		19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MOTHERWELL	personne	artiste_ou_auteur	non		19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PINTURA	objet		non		19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	RAPHAEL ALBERTI	personne	artiste_ou_auteur	non	poète	19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROBERT MOTHERWELL	personne	artiste_ou_auteur	non		19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SPANIARD PABLO PICASSO	personne	artiste_ou_auteur	non	lecture fusionnée nationalité + nom	19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	17TH	non_nom		non		18	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ALBRECHT DURER	personne	artiste_ou_auteur	non		18	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	IRAN	lieu		non		18	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KYOTO	lieu		non		18	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LEAF	non_nom		non		18	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROCOCO	autre		non		18	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SCHOOL	non_nom		non		18	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BOWL	non_nom		non		17	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MAY	autre		non	mois	17	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	U.L.A.E	autre		non	atelier d'édition (sigle)	17	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DUTCH	autre		non		16	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARY	personne	autre	non	prénom seul	16	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PICASSO	personne	artiste_ou_auteur	non		16	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PORTRAIT	non_nom		non		16	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BONTECOU	personne	artiste_ou_auteur	non		15	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KNOWN	non_nom		non		15	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NETHERLANDS	lieu		non		15	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PABLO PICASSO	personne	artiste_ou_auteur	non		15	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PERSIAN	autre		non		15	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VENICE	lieu		non		15	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VIEW	non_nom		non		15	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRANKENTHALER	personne	artiste_ou_auteur	non		14	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GLASS	technique		non		14	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GREECE	lieu		non		14	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MIRROR	non_nom		non		14	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WAR	non_nom		non		14	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	YOHEI III	personne	artiste_ou_auteur	non		14	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ANTWERP	lieu		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DURER	personne	artiste_ou_auteur	non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EAST	non_nom		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EDO	lieu		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ISLAMIC	autre		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JEAN	personne	autre	non	fragment de Jean-Baptiste (D1)	13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOSEPH	personne	sacree_ou_biblique	non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STONE	technique		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VIENNA	lieu		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BOSTON	lieu		non		12	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHRISTIAN	autre		non		12	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FLORENCE	lieu		non	homonyme possible (prénom)	12	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KOREA	lieu		non		12	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	UNTITLED	non_nom		non		12	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	APOLLO	personne	mythologique	non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BACCHUS	personne	mythologique	non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ENGLISH	autre		non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FIFTH STONE	objet		non	titre d'estampe	11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GOYA	personne	artiste_ou_auteur	non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ILLINOIS	lieu		non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NEW YEAR	autre		non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NEW YORK CITY	lieu		non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	POPE	non_nom		non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SIXTH STONE	objet		non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ARABIC	autre		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ARTS	non_nom		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BIBLE	objet		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BLACK	non_nom		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BLUE	non_nom		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BUDDHISM	autre		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BYZANTINE	autre		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DANCE	non_nom		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DE	non_nom		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DRAGON	non_nom		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FIFTH	non_nom		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ITALIAN	autre		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JERUSALEM	lieu		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LE CHARIVARI	objet		non	périodique	10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LEE BONTECOU—SIX	non_nom		non	lecture fusionnée nom + mot (Lee Bontecou)	10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LOS ANGELES	lieu		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	RAPHAEL	personne	artiste_ou_auteur	oui	Raphaël peintre (contexte) ; archange dans Iconclass	10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SIXTH	non_nom		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TONY TOWLE	personne	artiste_ou_auteur	non	poète	10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BERLIN	lieu		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DEGAS	personne	artiste_ou_auteur	non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EUROPEAN	autre		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EVE	personne	sacree_ou_biblique	non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GREAT	non_nom		non	fragment « the Great »	9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HEAD	non_nom		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JUNE	autre		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LENORE TAWNEY	personne	artiste_ou_auteur	non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MALCOLM	personne	historique	non	Malcolm X	9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MILLEFIORI	technique		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PHILADELPHIA	lieu		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SIGMUND FREUD	personne	historique	non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SMITH	personne	artiste_ou_auteur	non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SUZHOU	lieu		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	UNIVERSITY	non_nom		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VENUS	personne	mythologique	non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WHISTLER	personne	artiste_ou_auteur	non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WHITE	non_nom		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ALBUM	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ASIA	lieu		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BLACKNESS	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BORN	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BRUGES	lieu		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CARL	personne	autre	non	prénom seul	8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CASABLANCA	objet		non	film	8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DOLLY PARTON	personne	historique	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ED RUSCHA	personne	artiste_ou_auteur	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JUPITER	personne	mythologique	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KATHERINE KUH	personne	historique	non	critique	8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KING	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LAST SUPPER	autre		non	scène / événement	8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LORRAINE	lieu		non	duché	8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LOUIS	personne	autre	non	fragment	8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MADONNA	personne	sacree_ou_biblique	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MATISSE	personne	artiste_ou_auteur	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MEDICI	groupe_nomme	famille_ou_dynastie	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MUNICH	lieu		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MUSEUM	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NAPLES	lieu		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PETER PAUL RUBENS	personne	artiste_ou_auteur	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROSES	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROUSSEL	personne	artiste_ou_auteur	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SYRIA	lieu		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TAWNEY	personne	artiste_ou_auteur	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TUTI-NAMA	objet		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WEST	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WISDOM	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WORLD	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WORLD WAR	autre		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AKBAR	personne	historique	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AMERICANS	autre		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ANDREA MANTEGNA	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AUSTRIA	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BAPTIST	autre		non	confession (Baptist congregations) ; épithète de John the Baptist ailleurs	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BATTLE	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BAUHAUS	autre		non	école	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CALIFORNIA	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CASSATT	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CATHERINE	personne	sacree_ou_biblique	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHRISTIANITY	autre		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLAUDE MONET	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLUB ZEBRA	objet		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DAVID HOCKNEY	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EARTH	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FISH	personne	artiste_ou_auteur	oui	artiste (Fish) ; aussi nom commun dans des titres	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRANCIS	personne	autre	oui	Sam Francis, saint François, François Ier : plusieurs référents	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GORYEO	autre		non	période	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HARVEY MUDD	personne	artiste_ou_auteur	non	poète	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HIROSHIGE	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HOUSE	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOHN THE BAPTIST	personne	sacree_ou_biblique	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KABUKI	autre		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KEN	personne	autre	non	fragment (Ken Price)	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KOREAN	autre		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LARRY BELL	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LIFE	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LORD	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LOVE	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MAGI	groupe_nomme	autre	non	les Mages	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARIN	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARTIN SCHONGAUER	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MEISSEN	autre		non	manufacture ou ville	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MUDD	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MUGHAL	autre		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NAPOLEON	personne	historique	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NUREMBERG	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OLD TESTAMENT	objet		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OVID	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PAN	personne	mythologique	oui	dieu Pan ; sigle PAN (parti mexicain) dans 2 textes	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PLAIN	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	POLAND	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PRICE	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	RIVER	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROBERT IRWIN	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SAXONY	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SCHONGAUER	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SEPTEMBER	autre		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SMILING BATHER	objet		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SMOKES	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STEVENS	personne	artiste_ou_auteur	non	poète	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TANG	autre		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	UTRECHT	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VIRGIN MARY	personne	sacree_ou_biblique	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WALT WHITMAN	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WRIGHT	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	YORUBA	groupe_nomme	peuple	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ALDO CROMMELYNCK	personne	historique	non	imprimeur	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AMSTERDAM	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ART NOUVEAU	autre		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BAVARIA	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BC	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BISHOP	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BLUE GUITAR	objet		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BOY	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLEVELAND INSTITUTE	lieu		non	institution	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	COLOR	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DAUMIER	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DIANA	personne	mythologique	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DRESDEN	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DUKE	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EDWIN KAUFMAN	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ESPAÑOL	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRAGMENT	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRAGONARD	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GARDEN	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GAUGUIN	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GEORGE	personne	sacree_ou_biblique	oui	saint Georges ; prénom seul	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GHANA	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GREAT DEPRESSION	autre		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HANGZHOU	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HELL	autre		non	lieu mythique ou religieux	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HOCKNEY	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HOMER	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JAR	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KRISHNA	personne	sacree_ou_biblique	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LACE HANDKERCHIEF	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LAUTREC	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LOUIS XIV	personne	historique	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MANHATTAN	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARCANTONIO RAIMONDI	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MASSACHUSETTS	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MATTHEW	personne	sacree_ou_biblique	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	METAMORPHOSES	objet		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MICHELANGELO	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MOUNTAINS	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NANJING	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NEW MEXICO	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OLD GUITARIST	objet		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OSAKA	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PENNSYLVANIA	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PERSIA	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PETER	personne	sacree_ou_biblique	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	REMBRANDT VAN RIJN	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROMANTIC	autre		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	RUSSIA	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SAIC	lieu		non	institution (sigle)	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TALLER DE GRÁFICA POPULAR	autre		non	collectif d'artistes	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TATYANA GROSMAN	personne	historique	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WADSWORTH ATHENEUM	lieu		non	institution	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WALLACE STEVENS	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ZEN	autre		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ZEUS	personne	mythologique	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	16TH	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ABRAHAM	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ACADEMY	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ADAM	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ALBERT	non_nom		non	fragment « Victoria and Albert Museum »	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ALEXANDER	personne	historique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AMERICAS	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	APRIL	autre		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AUGUSTUS	personne	historique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BAROQUE	autre		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BAUMANN	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BLOWN	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BOTTLE	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BRIDGE	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BRITAIN	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BUDDHA SHAKYAMUNI	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BUDDHIST TEN KINGS	groupe_nomme	autre	non	les dix rois des enfers	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BURGUNDY	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CAULEEN SMITH	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CENTRAL ASIA	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLAUDE	personne	autre	non	fragment	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CO	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CUPID	personne	mythologique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DANCER	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DAOIST	autre		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DAY	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DEATH	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DIONYSOS	personne	mythologique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DISH	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DIVINE COMEDY	objet		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EDOUARD MANET	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EDOUARD VUILLARD	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ELDER	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EMPEROR	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ERLANG SHEN	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FIGURE	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FINE ARTS	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FIRST WORLD WAR	autre		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FLOWER	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GEORGE BELLOWS	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GEORGES BRAQUE	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GIFT	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HAN	autre		non	dynastie	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HANDKERCHIEF	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HEWIT	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HOKUSAI	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HOLLAND	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HOURS	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HUMAN_3.0 READING	objet		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	IMPRESSIONISM	autre		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JADE EMPEROR	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JAMES MCNEILL WHISTLER	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JEROME	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JEWS	groupe_nomme	peuple	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JULY	autre		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KHUJASTA	personne	autre	non	personnage de fiction (Tuti-nama)	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KINGS	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LANDSCAPE	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LATIN	autre		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LION	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARTIN	personne	autre	oui	plusieurs référents (Martin, raison sociale)	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MAURICE DENIS	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MEXICO CITY	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MIDDLE AGES	autre		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MIDDLE EAST	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MING	autre		non	dynastie	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NATIVITY	autre		non	scène ou titre	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OHIO	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PALESTINE	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PAUL GAUGUIN	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PITCHER	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PORTUGAL	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROYAL	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SAMPLER	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SATYR	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SHAH	non_nom		non	fragment de titre (Shah Abbas)	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SHAKESPEARE	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SHIVA	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SKETCH	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SON	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SONG	autre		non	dynastie	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STAND	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STILL LIFE	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STUDIES	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SWITZERLAND	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TIFFANY	autre		oui	raison sociale ou artiste	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TIME	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TITIAN	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TOKYO	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TUREEN	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VICTORIA	non_nom		non	fragment « Victoria and Albert Museum »	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WATER	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WINTER	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WOMEN	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	YOHEI	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ABSTRACT EXPRESSIONISM	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AFRICA	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AL	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ALBRIGHT	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ALEXANDRIA	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ALSACE	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AMERICAN	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ANDES	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ANDY WARHOL	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ANNE	personne	autre	non	fragment (Anne-Jeanne)	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AUGUST	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BACCARAT	autre		non	manufacture	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BARBARA	personne	autre	non	prénom d'une historienne	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BEACH	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BEIJING	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BELGIUM	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BFA	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BIRD	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BOUCHER	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BROOKLYN	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BURCHFIELD	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BURMA	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CALLOT	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CALVARY	lieu		non	lieu biblique	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CANALETTO	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CASPAR DAVID FRIEDRICH	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CENTRAL EUROPE	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHARLES	personne	autre	oui	plusieurs rois et personnes	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHICAGO RIVER	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHRISTOPHER DRESSER	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLAUDE MICHEL	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLEVELAND MUSEUM	lieu		non	institution	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLICHY	autre		non	manufacture	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLODION	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	COLUMBIAN EXPOSITION	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	COMPANY	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CONNECTICUT	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CONTAINER	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CRAFTS	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CROSS	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CRUCIFIXION	autre		non	scène	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CUBISM	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DANIEL	personne	autre	non	fragment (Daniel-Henry Kahnweiler)	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DANTE	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DANTE ALIGHIERI	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DAVID	personne	autre	oui	David (peintre) ou David biblique	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EAST ASIA	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EDVARD MUNCH	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EDWARD	personne	autre	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EL	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EMPEROR MAXIMILIAN	personne	historique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EN	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FEBRUARY	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FEMALE FIGURINE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FESTIVAL	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRANCOIS BOUCHER	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRENCH	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FUSELI	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GALLERY	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GENIUS	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GENTLEMAN	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GEORGE WASHINGTON	personne	historique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GREEN	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HIMALAYAS	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HUIZHOU	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	II	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	INITIAL	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ISE	non_nom		non	fragment de titre	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ISLAM	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JACQUES CALLOT	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JAHANGIR	personne	historique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JAZZ	objet		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JESUS CHRIST	personne	sacree_ou_biblique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JIANGNAN	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOHN THE EVANGELIST	personne	sacree_ou_biblique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOHNS	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KAMMAVACHA	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KAUFMAN	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LA	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LADY	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LEE	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LEONARDO DA VINCI	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LINKED ARCS	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LOS CAPRICHOS	objet		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MAINE	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MANTUA	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARCEL DUCHAMP	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARIA	non_nom		non	fragment de toponyme	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARSHALL	non_nom		non	fragment de raison sociale	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MEDU	autre		non	collectif	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MEISHO EDO	objet		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MILAN	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MOORE	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MORRIS	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MUSIC	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NAVAJO	groupe_nomme	peuple	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NONETHELESS	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NORTH	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NORTH AFRICA	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NOVEMBER	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ORANGE	non_nom		oui	couleur ou maison d'Orange	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PALI	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PAUL	personne	autre	oui	saint Paul (apôtre) ; ville de Saint Paul	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PAUL CEZANNE	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PERSPECTIVE VIEW	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PHILADELPHIA MUSEUM	lieu		non	institution	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PHILIPPE	personne	autre	non	fragment	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	POP	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PORTUGUESE	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PROPHET MUHAMMAD	personne	sacree_ou_biblique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PSEUDO-KUFIC	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PUEBLA	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	RAIN	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROAD	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROMANS	groupe_nomme	peuple	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROYAL ACADEMY	lieu		non	institution	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	RUBENS	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SANSKRIT	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SEOUL	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SHAKYAMUNI	personne	sacree_ou_biblique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SILENUS	personne	mythologique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SOUTH AMERICA	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STAG	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STORY	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SUNDAY	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SURREALISM	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TEA BOWL	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	THEMES	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TROY	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TURKEY	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TURKISH	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TURNER	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	U.S	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ULAE	autre		non	atelier d'édition	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ULYSSES	personne	mythologique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	UNIVERSAL LIMITED ART EDITIONS	autre		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WASHINGTON	personne_ou_lieu		oui	George Washington / Washington D.C.	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WIENER WERKSTÄTTE	autre		non	atelier	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WILLIAM MORRIS	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WILLIAM SHAKESPEARE	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WINTERBOTHAM COLLECTION	autre		non	collection	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ABRAHAM BLOEMAERT	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ADOMEIT	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AFGHANISTAN	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AHASUERUS	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AKAN	groupe_nomme	peuple	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ALTITUDES	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AMBROISE VOLLARD	personne	historique	non	marchand	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AMOS	personne	artiste_ou_auteur	non	fragment (Emma Amos)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ANGEL	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ANTHONY	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ARIZONA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ARTHUR DOVE	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AUGUSTINE	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	AUSTRALIA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BACK	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BAND	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BEAKER	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BEAUX	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BEGGAR	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BELLOWS	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BLOEMAERT	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BOAT	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BODHISATTVA	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BOTSWANA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BRONZE SMOKE	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	BURKINA FASO	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CAESAR	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CALLIGRAPHY	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CANNON	non_nom		non	fragment de toponyme	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CARAVAGGIO	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CARRIER GUATEMALA	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CATHOLIC	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CENTRAL	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHAPTER	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHARLES LE BRUN	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHARLOTTE MOORMAN	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHRISTMAS	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CHUPÍCUARO	autre		non	culture archéologique	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CITY	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CIVIL WAR	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLAUDE LORRAIN	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLEOPATRA	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CLOUD	non_nom		non	fragment « Saint-Cloud »	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	COAST	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CONGRESS	non_nom		non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	COTE	non_nom		non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	COUNT	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CUP	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	CYPRUS	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	D.C	non_nom		non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DAVID SMITH	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DECORATING	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DEFNE ERKAN	personne	historique	non	auteur d'un cartel	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DELACROIX	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DESIGN	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DIEGO RIVERA	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	DIONYSUS	personne	mythologique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EARL	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EDGAR	personne	autre	non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EDGAR DEGAS	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EDINBURGH	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EMMA AMOS	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EMPEROR NAPOLEON BONAPARTE	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ENGLISH ARTS	non_nom		non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ENLIGHTENMENT	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ESTHER	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EVANGELIST	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	EXPRESSIONISM	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FAVRILE	autre		non	marque de verre	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FE	non_nom		non	fragment « Santa Fe »	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FERDINAND	personne	autre	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FERRARA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FIRDAUSI	personne	artiste_ou_auteur	non	poète	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FLEMISH	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FLIGHT	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FLOWER PATTERN	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FLUXUS	autre		non	mouvement	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FOUR	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FOUR SEASONS	autre		non	titre	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRANCESCO GUARDI	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRANCOIS FENELON	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRANK LLOYD WRIGHT	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRANK WILCOX	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FRONT	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	FURNISHING FABRIC	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GALLERIA DEGLI UFFIZI	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GARDENER	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GEORG PENCZ	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GEORGIA O’KEEFFE	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GETHSEMANE	lieu		non	lieu biblique	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GIVERNY	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GOLDBERG	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GOTHIC	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GRAY	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GROSMAN	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	GUARDI	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HAIGA	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HAND	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HEAVEN	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HENRI	personne	autre	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HENRY	personne	autre	non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HILDESHEIM	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HOLINESS	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HOLOFERNES	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HOLY FAMILY	groupe_nomme	autre	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HUANG	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HUBER	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	HUNTING SCENE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	IMPRESSIONISTS	autre		non	mouvement	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	INFERNO	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	IRELAND	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	IRIS	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	IVOIRE	non_nom		non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JACQUES	personne	autre	non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JAIN	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JAN	personne	autre	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JANUARY	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JEAN DUVET	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JINGDEZHEN	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOAN	personne	autre	non	fragment (Joan Miró)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOHN HAMILTON MORTIMER	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOHN MILTON	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JOHNSON	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	JUDITH	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KASHMIR	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KELLY	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KIM	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KING LOUIS XIV	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KNIGHT	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	KUFIC	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LAKE ERIE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LAWRENCE	non_nom		non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LEGEND	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LEIDEN	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LES	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LIBER STUDIORUM	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LIBRARY	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LID	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LOUIS COMFORT TIFFANY	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LOUIS DAVID	personne	artiste_ou_auteur	non	fragment (Jacques-Louis David)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LOUIS PHILIPPE	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LUCAS CRANACH	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LURISTAN	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	LYONEL FEININGER	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MACDONALD	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MADE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARILYN MONROE	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MARY MAGDALENE	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MASK	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MASS	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MATHURA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MAX	personne	autre	non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MAXIMILIAN	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MAYA	groupe_nomme	peuple	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MEDITERRANEAN	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MEN	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MENDEZ	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MERCHANT	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MERCY	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MERIDA	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MICHIGAN AVENUE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MIES	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MINIMALISM	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MISERIES	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MODERN ART	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MONET	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MONGOL	groupe_nomme	peuple	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MONICA	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MOROCCO	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MOSES	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MOUNTAIN	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MUGHALS	groupe_nomme	peuple	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MUSEE DU LOUVRE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	MUSES	groupe_nomme	autre	non	les Muses	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NAM JUNE PAIK	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NAMA	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NARIHIRA	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NATIONAL GALLERY	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NATURE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NECK	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NEPAL	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NEW	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NORTH AMERICA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	NORTHERN EUROPE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OBJECTS	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OCTOBER	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ODYSSEY	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OKLAHOMA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OLD	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OTTOMAN EMPIRE	lieu		non	entité politique	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	OX	non_nom		non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PAIK	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PARIS SALON	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PARROT ADDRESSES KHUJASTA	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PATTERN	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PAULINE BONAPARTE	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PERSPECTIVE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PETERSBURG	lieu		non	fragment (Saint Petersburg)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PHILIP	personne	autre	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PHILIP IV	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PIERRE	personne	autre	non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PIERRE BONNARD	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PRAGUE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PRAIRIE SCHOOL	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PRINCE	personne	artiste_ou_auteur	oui	artiste (Richard Prince) ; titre ailleurs	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PRINCE CAMILLO BORGHESE	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PROFILE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	PROUT	non_nom		non	fragment de toponyme	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	QUEEN	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	RED SEA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	REVELATION OF SAINT JOHN	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROMAN GOD	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ROMAN NOBLEMAN CAMILLO BORGHESE	personne	historique	non	lecture fusionnée	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SANGO	personne	sacree_ou_biblique	non	divinité	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SCENES	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SCIENCES	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SCULPTURE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SERIES	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SERVICE MADE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SEVEN	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SEVRES	autre		non	manufacture ou ville	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SHAKYAMUNI BUDDHA	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SIXTH PRINCE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SONATA	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SONATA III	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SOON	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SOUTH	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SOUTH AFRICA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SOUTH SIDE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SOUTHWEST	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SQUARE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STANDING CUP	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STANLEY WILLIAM HAYTER	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STANTON MACDONALD	personne	artiste_ou_auteur	non	lecture fragmentaire (Stanton Macdonald-Wright)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STAR	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STEINBERG	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	STEPHANE	personne	autre	non	fragment	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SULMONA	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SURREALISTS	autre		non	mouvement	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	SYNCHROMISM	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TALE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TAROCCHI	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TEAPOT	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TELEMACHUS	personne	mythologique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TEXAS	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	THREE KINGDOMS	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TIFFANY STUDIOS	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TIGERMAN	personne	artiste_ou_auteur	non	architecte	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TOWER	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TROJAN	autre		non	adjectif	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TROJAN WAR	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TRUTH	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	TUNIC	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VATICAN	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VERA BERDICH	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VERONICA	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	VUILLARD	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WARHOL	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WENCESLAUS HOLLAR	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	WOLFGANG HUBER	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	YAN’AN	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	YOHEI II	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	YOUNGER	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+en	ZURICH	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PARIS	personne_ou_lieu		oui	Pâris (Troie) / la ville : la ville domine (93 formes « Paris », 2 « Pâris »)	66	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CHINE	technique		oui	encre de Chine ; pays dans d'autres textes	47	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FRANCE	lieu		non		45	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PIERRE	technique		oui	pierre noire (technique) ; prénom ou saint ailleurs	40	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JESUS	personne	sacree_ou_biblique	non		36	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TITRE	non_nom		non		36	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LOUIS	personne	autre	non	fragment (Louis XIII, Louis XIV...)	32	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CHRIST	personne	sacree_ou_biblique	non		28	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FOLIO	non_nom		non		26	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	HENRI	personne	autre	non		24	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ROME	lieu		non		24	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	QU’	non_nom		non		22	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VIERGE	personne	sacree_ou_biblique	non		21	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MARIE	personne	sacree_ou_biblique	non		20	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AUMALE	personne	historique	oui	titre (duc d'Aumale) ; ville d'Aumale	19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FEMME	non_nom		non		19	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALBUM OZANNE PIERRE	objet		non	cote d'album	18	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JOSEPH	personne	sacree_ou_biblique	non		18	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	:OZANNE	personne	artiste_ou_auteur	non	lecture avec ponctuation (:Ozanne)	17	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ITALIE	lieu		non		17	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CRAYON	technique		non		16	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PLATRE	technique		non		16	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	NAVAL	non_nom		non	fragment (Musée Naval)	15	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JEAN	personne	sacree_ou_biblique	non		14	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LEGENDE	non_nom		non		14	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CHANTILLY	lieu		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FRANCOIS	personne	autre	non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PAYSAGE	non_nom		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PLANCHE	non_nom		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SCENE	non_nom		non		13	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CARNET	non_nom		non		12	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ESTAMPE	non_nom		non		12	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ORLEANS	personne_ou_lieu		oui	duc d'Orléans (maison) / ville	12	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALGERIE	lieu		non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BOURBON	groupe_nomme	famille_ou_dynastie	oui	maison de Bourbon (François de Bourbon) ; aussi lieu	11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CHARLES	personne	autre	non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ETUDE	non_nom		non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SEINE	lieu		non		11	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ARCHES	technique		non	papier d'Arches	10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DESSIN	non_nom		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ENCRE	technique		non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JAPON	technique		oui	papier Japon ; pays dans d'autres textes	10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	OZANNE	personne	artiste_ou_auteur	non		10	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AQUARELLE	technique		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BORDEAUX	lieu		oui	duc de Bordeaux (titre) / ville	9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DE	non_nom		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DIJON	lieu		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EAU-FORTE	technique		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LORRAINE	lieu		oui	maison de Lorraine (famille) / région	9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PASTEL	technique		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PLUME	technique		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VERRE	technique		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VERSAILLES	lieu		non		9	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ANGLETERRE	lieu		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BOURGOGNE	lieu		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CAMPAGNE	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CONDE	groupe_nomme	famille_ou_dynastie	oui	maison de Condé / lieu	8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CROQUIS	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DIEU	personne	sacree_ou_biblique	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GALON	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	HUILE	technique		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JEAN-BAPTISTE	personne	autre	non	fragment de Jean-Baptiste (D1)	8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MEDAILLON	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	RUBAN	non_nom		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SANGUINE	technique		non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VIERGE MARIE	personne	sacree_ou_biblique	non		8	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALBUM REDOUTE PIERRE	objet		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ARTS	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BEAUX-ARTS	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BOUCHER	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	COMPIEGNE	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DANIEL CAZES	personne	historique	non	auteur	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FLORE	personne	mythologique	oui	déesse Flore ; lieu-dit et navire	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GOURIN	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	INV	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JEANNE-MARIE BARBEY	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JESUS-CHRIST	personne	sacree_ou_biblique	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JUSQU’	non_nom		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LOUVRE	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MALMAISON	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MERCURE	personne	mythologique	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	NAPOLEON	personne	historique	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	NOTRE-DAME	lieu		oui	église ; la Vierge ailleurs	7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	RAFFET	personne	artiste_ou_auteur	non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SAINT-PIERRE	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VENISE	lieu		non		7	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ANGE	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AUGUSTE	personne	autre	non	fragment (Auguste Renoir)	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BESANCON	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DELACROIX	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DUC	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ECOLE	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EGYPTE	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JERUSALEM	lieu		oui	ville ; titre « Jérusalem délivrée »	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LAMPE	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LANSYER	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LEBEL	personne	historique	non	auteur	6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LONDRES	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PASCAL CAPUS	personne	artiste_ou_auteur	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	RUEIL-MALMAISON	lieu		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SALON	autre		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VASE	non_nom		non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VENUS	personne	mythologique	non		6	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ANTOINE	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	APOLLON	personne	mythologique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ARC	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BETHLEEM	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CHARTRES	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CRAIE	technique		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CRECHE	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DECOR	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DIANE	personne	mythologique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DOUAI	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EUROPE	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FEMMES	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FUSAIN	technique		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GEORGES	personne	autre	non	fragment (Georges V)	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GOUACHE	technique		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GRAND EST	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GUILLAUME	personne	autre	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	HO	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LUXEMBOURG	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MAISON	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MARIE-MADELEINE	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	NEPTUNE	personne	mythologique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ORNEMENTS	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PALAIS	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PAU	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PAUL	personne	sacree_ou_biblique	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PRINCE	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	REDOUTE	personne	artiste_ou_auteur	non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	RENAISSANCE	autre		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ROUEN	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SAVOIE	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SEVRES	autre		oui	« bleu de Sèvres » (manufacture) ou ville	5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TABLEAU	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TOULOUSE	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TOURS	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TRADUCTION	non_nom		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VOSGES	lieu		non		5	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALBUM CHAPU HENRI	objet		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALBUM CHASSERIAU THEODORE	objet		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALEXANDRE	personne	autre	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALGER	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALSACE	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ARGILE	technique		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ART	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BACCHUS	personne	mythologique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BALTHAZAR	personne	sacree_ou_biblique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BERRY	lieu		oui	duc de Berry (titre) / province	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BOIS	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BOTANISTE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BOULOGNE	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BRONZE	technique		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CAEN	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CALAIS	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CALCAIRE	technique		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CHAMBORD	lieu		oui	comte de Chambord (titre) / château	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	COMBAT	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EPINAL	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EUD	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FAMILLE	non_nom		non	fragment (Sainte Famille)	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FONTAINE	personne	artiste_ou_auteur	non	fragment (Jean de La Fontaine)	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FRISE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GABRIEL	personne	sacree_ou_biblique	oui	ange Gabriel ; Gabriel de Saint-Aubin (peintre)	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GALERIE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GASPARD	personne	sacree_ou_biblique	non	roi mage	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	HERCULE	personne	mythologique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	HOTEL	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	IMPERATRICE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	INFORMATIONS	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	INVENTAIRE ARCHEOLOGIE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JANNET MONIQUE	personne	historique	non	auteur	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JOUBERT FABIENNE	personne	historique	non	auteur	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JUNON	personne	mythologique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	KRIPPE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LAVIS	technique		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MARIE-AMELIE	personne	historique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MELCHIORE	personne	sacree_ou_biblique	non	roi mage	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MEXIQUE	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MINERVE	personne	mythologique	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MONTVAL	technique		non	papier	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	NŌGAKU	autre		non	genre théâtral	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PETITES MARINES	objet		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PONT	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PORCELAINE	technique		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	RECTO	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	RF	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SHAKESPEARE	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SIEGE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SOUS-TITRE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	STRASBOURG	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TASSE	personne	artiste_ou_auteur	non	le Tasse (poète)	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TOME	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TUILERIES	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TURQUIE	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VENTENAT	personne	historique	non	auteur (botaniste)	4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VIENNE	lieu		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VOYAGE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VUE	non_nom		non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ZIEM	personne	artiste_ou_auteur	non		4	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	:ALBUM	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ADRIEN HEBRARD	personne	historique	non	fondeur	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AFRIQUE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AILE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALBUM	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALBUM COROT JEAN-BAPTISTE	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALBUM ECOLE	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALBUM FORTUNY MARIANO	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALBUM OZANNE NICOLAS	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ALLEGORIE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AMOUR	personne	mythologique	oui	Amour (Éros) ; nom commun ailleurs	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AMSTERDAM	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ASTROLABE	objet		non	navire et atlas	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AUTOPORTRAIT	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AUTRICHE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	AUXERRE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BERGER STEPHANIE	personne	historique	non	auteur	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BIBL	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BIBLE	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BLOIS	lieu		oui	ville ; « Richard 1er de Blois »	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BRAEMER	personne	historique	non	auteur	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BRAS	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	BRONZES	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CANSON	technique		non	papier Canson	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CELS	personne	historique	non	horticulteur	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CHAPELLE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	CLOCHER	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	COROT	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DAPHNE	personne	mythologique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DEESSE-MERE	non_nom		non	type d'objet	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DENIS	personne	sacree_ou_biblique	oui	saint Denis ; décor « Denis polychrome »	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DUMONT	personne	historique	non	fragment (Dumont d'Urville)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	DURER	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EIFFEL	lieu		non	monument ou personne (Gustave Eiffel)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ELISABETH-CHARLOTTE	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EMAIL	technique		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EPOUSE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ESPAGNE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ESQUISSE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EVELYNE UGAGLIA	personne	historique	non	auteur	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EX-VOTO	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	EXPOSITION UNIVERSELLE	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FETE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	FR	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GAULE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GOKTEPE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	GUERRIER	personne	historique	non	auteur	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	HALATTE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	HENRY	personne	autre	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	HERO	personne	mythologique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	HOLLANDE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ILE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	INDES	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	INVENTAIRE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ISABELLE	personne	autre	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	J.-C	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JACOB	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JAMBE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JOUX	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JUILLET	autre		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	JUPITER	personne	mythologique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LAURENT	personne	sacree_ou_biblique	oui	saint Laurent	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LEANDRE	personne	mythologique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LOUIS-PHILIPPE	personne	historique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	LUCE	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MADELEINE	personne	sacree_ou_biblique	oui	la Madeleine (sainte) ; église de la Madeleine	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MARBRE	technique		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MARC	non_nom		non	fragment (couvent Saint Marc)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MARECHAL	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MARSEILLE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MATISSE	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	MBMC	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	NANTES	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	NAPLES	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	NICOLAS	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PAIX	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PAYS-BAS	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PERE BARBANCON	objet		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PIECE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PLAN	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	POINTE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PROJET	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	PYRENEES	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	RAPHAEL	personne	artiste_ou_auteur	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	RENOMMEE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ROSES	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	RUSSIE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SAINT-ANTOINE	personne	sacree_ou_biblique	non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SAINT-ESPRIT	personne	sacree_ou_biblique	oui	Saint-Esprit ; ordre du Saint-Esprit	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SAINT-JACQUES	non_nom		non	fragment (coquille Saint-Jacques)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SAINT-MICHEL	lieu		oui	Mont Saint-Michel	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SARREGUEMINES	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SENLIS	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SICILE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	SOLDAT	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	STATUETTE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TAPISSERIE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	TYPE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	URVILLE	personne	historique	non	fragment (Dumont d'Urville)	3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VENDOME	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VERNON	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VERSO	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VESUVE	lieu		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	VILLE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers
+fr	ZOUAVE	non_nom		non		3	agent (python-engineer), 19/12/2026 : typage provisoire, non vérifié par un tiers

@@ -1,0 +1,70 @@
+{
+ "P-1": {
+  "cles_retenues": [
+   "fr:JOSEPH",
+   "fr:JOSEPH DE NAZARETH",
+   "fr:JOSEPH OF ARIMATHAEA",
+   "fr:JOSEPH D'ARIMATHIE",
+   "fr:JOSEPH;",
+   "en:JOSEPH",
+   "en:JOSEPH DE NAZARETH",
+   "en:JOSEPH OF ARIMATHAEA",
+   "en:JOSEPH D'ARIMATHIE"
+  ],
+  "cles_absentes": [
+   "fr:JOSEPH OF NAZARETH",
+   "fr:JOSEPH OF ARIMATHEA",
+   "fr:JOSEPH D’ARIMATHIE",
+   "fr:JOSEPH D'ARIMATHEE",
+   "fr:SAINT JOSEPH",
+   "fr:ST JOSEPH",
+   "fr:SAINT-JOSEPH",
+   "en:JOSEPH OF NAZARETH",
+   "en:JOSEPH OF ARIMATHEA",
+   "en:JOSEPH D’ARIMATHIE",
+   "en:JOSEPH D'ARIMATHEE",
+   "en:JOSEPH;",
+   "en:SAINT JOSEPH",
+   "en:ST JOSEPH",
+   "en:SAINT-JOSEPH"
+  ],
+  "n_notations_candidates": 288,
+  "n_bases_a_nom": 4,
+  "n_autres_notations": 217,
+  "n_voisines": 14,
+  "n_voisines_corpus_seul_non_listees": 20,
+  "sha256_fiche": "708a641508dbddd49428f916653bd756edb79195dd2f72a85672cde7f7278764"
+ },
+ "P-2": {
+  "cles_retenues": [
+   "fr:JUPITER",
+   "fr:ZEUS",
+   "en:JUPITER",
+   "en:JOVE",
+   "en:ZEUS"
+  ],
+  "cles_absentes": [
+   "fr:JUPPITER",
+   "fr:IUPITER",
+   "fr:JOVE",
+   "fr:JOVIS",
+   "fr:ZEUS OLYMPIEN",
+   "fr:JUPITER AMMON",
+   "fr:JUPITER CAPITOLIN",
+   "fr:OLYMPIAN ZEUS",
+   "en:JUPPITER",
+   "en:IUPITER",
+   "en:JOVIS",
+   "en:ZEUS OLYMPIEN",
+   "en:JUPITER AMMON",
+   "en:JUPITER CAPITOLIN",
+   "en:OLYMPIAN ZEUS"
+  ],
+  "n_notations_candidates": 126,
+  "n_bases_a_nom": 4,
+  "n_autres_notations": 122,
+  "n_voisines": 2,
+  "n_voisines_corpus_seul_non_listees": 1,
+  "sha256_fiche": "3ea852a5dfba0accddd5b0b1abf747ac26c9bc277fead127aa00ec0cedfcbeb5"
+ }
+}

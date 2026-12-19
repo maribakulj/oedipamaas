@@ -1,0 +1,760 @@
+id	langue	gauche	separateur	droite	cle_gauche	cle_droite	cle_jointe	jointe_dans_iconclass	gauche_a_notation	droite_a_notation
+joconde:00000060300	fr	Don Pedro	de	Tolède	DON PEDRO	TOLEDE	DON PEDRO DE TOLEDE	non	non	non
+joconde:00130123607	fr	Plan	de	Strasbourg	PLAN	STRASBOURG	PLAN DE STRASBOURG	non	non	non
+joconde:00130123607	fr	Plan	de	Strasbourg	PLAN	STRASBOURG	PLAN DE STRASBOURG	non	non	non
+joconde:00160007256	fr	Ringel	d'	Illzach	RINGEL	ILLZACH	RINGEL DE ILLZACH	non	non	non
+joconde:00290101150	fr	Casimir	de	Rathsamhausen	CASIMIR	RATHSAMHAUSEN	CASIMIR DE RATHSAMHAUSEN	non	non	non
+joconde:00290101150	fr	Casimir	de	Rathsamhausen	CASIMIR	RATHSAMHAUSEN	CASIMIR DE RATHSAMHAUSEN	non	non	non
+joconde:00660020218	fr	Duc	de	Bordeaux	DUC	BORDEAUX	DUC DE BORDEAUX	non	non	non
+joconde:00660020432	fr	Comte	de	Chambord	COMTE	CHAMBORD	COMTE DE CHAMBORD	non	non	non
+joconde:00660020485	fr	Tabac	de	Clérac	TABAC	CLERAC	TABAC DE CLERAC	non	non	non
+joconde:00660022660	fr	Duc	de	Bordeaux	DUC	BORDEAUX	DUC DE BORDEAUX	non	non	non
+joconde:00660022660	fr	Duc	de	Bordeaux	DUC	BORDEAUX	DUC DE BORDEAUX	non	non	non
+joconde:00660022809	fr	Duc	de	Bordeaux	DUC	BORDEAUX	DUC DE BORDEAUX	non	non	non
+joconde:00980000902	fr	Gave	de	Pau	GAVE	PAU	GAVE DE PAU	non	non	non
+joconde:00980002438	fr	Port	de	Monte-Carlo.	PORT	MONTE-CARLO	PORT DE MONTE-CARLO	non	non	non
+joconde:01370025229	fr	Ville	de	Dijon	VILLE	DIJON	VILLE DE DIJON	non	non	non
+joconde:01370056935	fr	États	de	Bourgogne	ETATS	BOURGOGNE	ETATS DE BOURGOGNE	non	non	non
+joconde:01370056935	fr	Beaux-arts	de	Dijon	BEAUX-ARTS	DIJON	BEAUX-ARTS DE DIJON	non	non	non
+joconde:01650993648	fr	Partisan	de	Pompée	PARTISAN	POMPEE	PARTISAN DE POMPEE	non	non	oui
+joconde:01720000670	fr	Eusèbe Girault	de	Saint-Fargeau	EUSEBE GIRAULT	SAINT-FARGEAU	EUSEBE GIRAULT DE SAINT-FARGEAU	non	non	non
+joconde:01720000670	fr	Pont	de	Saint-Laurent	PONT	SAINT-LAURENT	PONT DE SAINT-LAURENT	non	non	non
+joconde:01720003051	fr	Maison	du	Pain	MAISON	PAIN	MAISON DE PAIN	non	non	non
+joconde:01720003948	fr	Ecole	de	Saint-Cyr	ECOLE	SAINT-CYR	ECOLE DE SAINT-CYR	non	non	non
+joconde:01760000034	fr	Patron	des	Œuvres	PATRON	ŒUVRES	PATRON DE ŒUVRES	non	non	non
+joconde:01760000058	fr	Louis	de	Gonzague	LOUIS	GONZAGUE	LOUIS DE GONZAGUE	oui	oui	oui
+joconde:01760000058	fr	Louis	de	Gonzague	LOUIS	GONZAGUE	LOUIS DE GONZAGUE	oui	oui	oui
+joconde:01890001204	fr	Mânes	de	Génétodia	MANES	GENETODIA	MANES DE GENETODIA	non	oui	non
+joconde:01890004451	fr	Dehors	de	Fréparoy	DEHORS	FREPAROY	DEHORS DE FREPAROY	non	non	non
+joconde:02340012221	fr	Sulpice	de	Bourges	SULPICE	BOURGES	SULPICE DE BOURGES	non	non	non
+joconde:02340012221	fr	Hugues	de	Blois	HUGUES	BLOIS	HUGUES DE BLOIS	non	oui	non
+joconde:02410000211	fr	Notre-Dame	de	Dannemarche	NOTRE-DAME	DANNEMARCHE	NOTRE-DAME DE DANNEMARCHE	non	oui	non
+joconde:02410000230	fr	Georges Moreau	de	Tours	GEORGES MOREAU	TOURS	GEORGES MOREAU DE TOURS	non	non	non
+joconde:02410000316	fr	Adoration	des	Mages	ADORATION	MAGES	ADORATION DE MAGES	non	non	non
+joconde:02410000316	fr	Galerie	des	Offices	GALERIE	OFFICES	GALERIE DE OFFICES	non	oui	non
+joconde:02410000725	fr	Henri	d'	Orléans	HENRI	ORLEANS	HENRI DE ORLEANS	non	oui	non
+joconde:02410000725	fr	Henri	d’	Orléans	HENRI	ORLEANS	HENRI DE ORLEANS	non	oui	non
+joconde:02410000725	fr	Isabelle	d’	Orléans-Bragance	ISABELLE	ORLEANS-BRAGANCE	ISABELLE DE ORLEANS-BRAGANCE	non	non	non
+joconde:02410000725	fr	Henri	d’	Orléans	HENRI	ORLEANS	HENRI DE ORLEANS	non	oui	non
+joconde:02470000280	fr	Somogy-Editions	d’	Art	SOMOGY-EDITIONS	ART	SOMOGY-EDITIONS DE ART	non	non	non
+joconde:02650005798	fr	Antoine	de	Rivarol	ANTOINE	RIVAROL	ANTOINE DE RIVAROL	non	oui	non
+joconde:02650005798	fr	Antoine	de	Rivarol	ANTOINE	RIVAROL	ANTOINE DE RIVAROL	non	oui	non
+joconde:02650029790	fr	Monsieur Flandre	de	Brunville	MONSIEUR FLANDRE	BRUNVILLE	MONSIEUR FLANDRE DE BRUNVILLE	non	non	non
+joconde:02650029790	fr	Antoine	de	Flandre	ANTOINE	FLANDRE	ANTOINE DE FLANDRE	non	oui	non
+joconde:02650029790	fr	François-Pierre	du	Cluzel	FRANCOIS-PIERRE	CLUZEL	FRANCOIS-PIERRE DE CLUZEL	non	non	non
+joconde:02650029978	fr	Bacchus	du	Caravage	BACCHUS	CARAVAGE	BACCHUS DE CARAVAGE	non	oui	non
+joconde:02650029978	fr	Galerie	des	Offices	GALERIE	OFFICES	GALERIE DE OFFICES	non	oui	non
+joconde:03030024069	fr	Mariage	de	Marie	MARIAGE	MARIE	MARIAGE DE MARIE	non	oui	oui
+joconde:03030024069	fr	Marie	de	Bourgogne	MARIE	BOURGOGNE	MARIE DE BOURGOGNE	non	oui	non
+joconde:03030024069	fr	Maximilien	d'	Autriche	MAXIMILIEN	AUTRICHE	MAXIMILIEN DE AUTRICHE	non	non	non
+joconde:03110002322	fr	Henry	de	Lorraine	HENRY	LORRAINE	HENRY DE LORRAINE	non	oui	non
+joconde:03110041735	fr	Narcisse	de	Pompéi	NARCISSE	POMPEI	NARCISSE DE POMPEI	non	oui	non
+joconde:03110041946	fr	Hôtel Feret	de	Montlaurent	HOTEL FERET	MONTLAURENT	HOTEL FERET DE MONTLAURENT	non	non	non
+joconde:03110041946	fr	Hôtel Feret	de	Montlaurent	HOTEL FERET	MONTLAURENT	HOTEL FERET DE MONTLAURENT	non	non	non
+joconde:03110041946	fr	Feret	de	Montlaurent	FERET	MONTLAURENT	FERET DE MONTLAURENT	non	non	non
+joconde:03790008480	fr	Champs	de	Mars	CHAMPS	MARS	CHAMPS DE MARS	non	non	oui
+joconde:04000001516	fr	Bois	de	Boulogne	BOIS	BOULOGNE	BOIS DE BOULOGNE	non	non	non
+joconde:04000001621	fr	Bonnefoy	des	Aulnais	BONNEFOY	AULNAIS	BONNEFOY DE AULNAIS	non	non	non
+joconde:04000001621	fr	Bonnefoy	des	Aulnais	BONNEFOY	AULNAIS	BONNEFOY DE AULNAIS	non	non	non
+joconde:04000001621	fr	Bonnefoy	des	Aulnais	BONNEFOY	AULNAIS	BONNEFOY DE AULNAIS	non	non	non
+joconde:04000002908	fr	Charles-Alexandre-Emmanuel	de	Lorraine	CHARLES-ALEXANDRE-EMMANUEL	LORRAINE	CHARLES-ALEXANDRE-EMMANUEL DE LORRAINE	non	non	non
+joconde:04000002908	fr	Archiduc Charles	des	Pays-Bas	ARCHIDUC CHARLES	PAYS-BAS	ARCHIDUC CHARLES DE PAYS-BAS	non	non	non
+joconde:04000002908	fr	Élisabeth-Charlotte	d'	Orléans	ELISABETH-CHARLOTTE	ORLEANS	ELISABETH-CHARLOTTE DE ORLEANS	non	non	non
+joconde:04000002908	fr	Charles-Alexandre-Emmanuel	de	Lorraine	CHARLES-ALEXANDRE-EMMANUEL	LORRAINE	CHARLES-ALEXANDRE-EMMANUEL DE LORRAINE	non	non	non
+joconde:04000002908	fr	Maréchal	d'	Autriche	MARECHAL	AUTRICHE	MARECHAL DE AUTRICHE	non	non	non
+joconde:04000002908	fr	Charles-Alexandre-Emmanuel	de	Lorraine	CHARLES-ALEXANDRE-EMMANUEL	LORRAINE	CHARLES-ALEXANDRE-EMMANUEL DE LORRAINE	non	non	non
+joconde:04000002908	fr	Charles	de	Lorraine	CHARLES	LORRAINE	CHARLES DE LORRAINE	non	oui	non
+joconde:04000006515	fr	Falaises	de	Camaret	FALAISES	CAMARET	FALAISES DE CAMARET	non	non	non
+joconde:04110024975	fr	Tête	de	Femme	TETE	FEMME	TETE DE FEMME	non	non	non
+joconde:04110025283	fr	Tarot	des	Bohémiens	TAROT	BOHEMIENS	TAROT DE BOHEMIENS	non	non	non
+joconde:04110025283	fr	Archéomètre	d’	Alexandre Saint-Yves	ARCHEOMETRE	ALEXANDRE SAINT-YVES	ARCHEOMETRE DE ALEXANDRE SAINT-YVES	non	non	non
+joconde:04110025283	fr	Alexandre Saint-Yves	d’	Alveydre	ALEXANDRE SAINT-YVES	ALVEYDRE	ALEXANDRE SAINT-YVES DE ALVEYDRE	non	non	non
+joconde:04220060060	fr	Siège	de	Paris	SIEGE	PARIS	SIEGE DE PARIS	non	oui	oui
+joconde:04220060060	fr	Siège	de	Paris	SIEGE	PARIS	SIEGE DE PARIS	non	oui	oui
+joconde:04400000541	fr	Combat	de	Chrétiens	COMBAT	CHRETIENS	COMBAT DE CHRETIENS	non	non	non
+joconde:04880000062	fr	Déodat	de	Séverac	DEODAT	SEVERAC	DEODAT DE SEVERAC	non	non	non
+joconde:05060000334	fr	Gesetzmässigkeit	des	Lautes	GESETZMÄSSIGKEIT	LAUTES	GESETZMÄSSIGKEIT DE LAUTES	non	non	non
+joconde:05120010887	fr	Métamorphoses	d'	Ovide	METAMORPHOSES	OVIDE	METAMORPHOSES DE OVIDE	non	oui	oui
+joconde:05120014576	fr	Edmond	de	Goncourt	EDMOND	GONCOURT	EDMOND DE GONCOURT	non	oui	non
+joconde:05330000251	fr	Saint-André	de	Chalchicomula	SAINT-ANDRE	CHALCHICOMULA	SAINT-ANDRE DE CHALCHICOMULA	non	non	non
+joconde:05330002351	fr	Signe	des	Temps	SIGNE	TEMPS	SIGNE DE TEMPS	non	non	oui
+joconde:05330002351	fr	Signes	des	Temps	SIGNES	TEMPS	SIGNES DE TEMPS	non	non	oui
+joconde:05330010953	fr	Fayenceries	de	Sarreguemines	FAYENCERIES	SARREGUEMINES	FAYENCERIES DE SARREGUEMINES	non	non	non
+joconde:05620002519	fr	Colosse	de	Memnon	COLOSSE	MEMNON	COLOSSE DE MEMNON	non	non	oui
+joconde:05620010114	fr	Paule	de	Viguier	PAULE	VIGUIER	PAULE DE VIGUIER	non	oui	non
+joconde:05630000008	fr	Diane	de	Versailles	DIANE	VERSAILLES	DIANE DE VERSAILLES	non	oui	non
+joconde:05630000116	fr	Marbre	de	Göktepe	MARBRE	GOKTEPE	MARBRE DE GOKTEPE	non	non	non
+joconde:05630000128	fr	Epouse	d'	Auguste	EPOUSE	AUGUSTE	EPOUSE DE AUGUSTE	non	non	oui
+joconde:05630000279	fr	Vénus	de	Cnide	VENUS	CNIDE	VENUS DE CNIDE	non	oui	non
+joconde:05630000279	fr	Vénus	de	Cnide	VENUS	CNIDE	VENUS DE CNIDE	non	oui	non
+joconde:05630001257	fr	Lampes	de	Carthage	LAMPES	CARTHAGE	LAMPES DE CARTHAGE	non	non	oui
+joconde:05630029878	fr	Bardo	de	Tunis	BARDO	TUNIS	BARDO DE TUNIS	non	non	oui
+joconde:05630030012	fr	Rois	de	Toulouse	ROIS	TOULOUSE	ROIS DE TOULOUSE	non	oui	oui
+joconde:05940002395	fr	Francisco	de	Rojas	FRANCISCO	ROJAS	FRANCISCO DE ROJAS	non	non	non
+joconde:06070004518	fr	Don Pedro	de	Tolède	DON PEDRO	TOLEDE	DON PEDRO DE TOLEDE	non	non	non
+joconde:06070011732	fr	Notre-Dame-de-l'Annonciation	de	Moulins	NOTRE-DAME-DE-L'ANNONCIATION	MOULINS	NOTRE-DAME-DE-L'ANNONCIATION DE MOULINS	non	non	non
+joconde:06190006208	fr	Scène	d'	Intérieur	SCENE	INTERIEUR	SCENE DE INTERIEUR	non	non	non
+joconde:06190022706	fr	Télégraphe	de	Montmartre	TELEGRAPHE	MONTMARTRE	TELEGRAPHE DE MONTMARTRE	non	non	oui
+joconde:06190023265	fr	Beaux-arts	de	Nantes	BEAUX-ARTS	NANTES	BEAUX-ARTS DE NANTES	non	non	non
+joconde:06190026646	fr	Anna	de	Weert	ANNA	WEERT	ANNA DE WEERT	non	oui	non
+joconde:06190026658	fr	Prix	de	Rome	PRIX	ROME	PRIX DE ROME	non	non	oui
+joconde:06190027300	fr	Otton	de	Lalaing	OTTON	LALAING	OTTON DE LALAING	non	non	non
+joconde:06210000183	fr	Junon	de	Léon Comerre	JUNON	LEON COMERRE	JUNON DE LEON COMERRE	non	oui	non
+joconde:06210000192	fr	Abondance	de	Georges Bellenger	ABONDANCE	GEORGES BELLENGER	ABONDANCE DE GEORGES BELLENGER	non	oui	non
+joconde:06210000192	fr	Junon	de	Léon Comerre	JUNON	LEON COMERRE	JUNON DE LEON COMERRE	non	oui	non
+joconde:06270009190	fr	Poésies	de	Mallarmé	POESIES	MALLARME	POESIES DE MALLARME	non	non	non
+joconde:06350000113	fr	Fête	des	Incas	FETE	INCAS	FETE DE INCAS	non	oui	non
+joconde:06350000113	fr	Fête	des	Incas	FETE	INCAS	FETE DE INCAS	non	oui	non
+joconde:06430028550	fr	Dames	du	Temps	DAMES	TEMPS	DAMES DE TEMPS	non	non	oui
+joconde:06570016811	fr	Saint-Pierre	de	Caen	SAINT-PIERRE	CAEN	SAINT-PIERRE DE CAEN	non	non	non
+joconde:06570018068	fr	Charles	de	Créquy	CHARLES	CREQUY	CHARLES DE CREQUY	non	oui	non
+joconde:06570018491	fr	François	de	Bourbon	FRANCOIS	BOURBON	FRANCOIS DE BOURBON	non	oui	non
+joconde:06570018491	fr	Prince	de	Conty	PRINCE	CONTY	PRINCE DE CONTY	non	non	non
+joconde:06570018491	fr	François	de	Bourbon	FRANCOIS	BOURBON	FRANCOIS DE BOURBON	non	oui	non
+joconde:06570018776	fr	Jean-Paul-André	des	Razins	JEAN-PAUL-ANDRE	RAZINS	JEAN-PAUL-ANDRE DE RAZINS	non	non	non
+joconde:06570018882	fr	François	de	Salignac	FRANCOIS	SALIGNAC	FRANCOIS DE SALIGNAC	non	oui	non
+joconde:06570019222	fr	Souper	d'	Emmaüs	SOUPER	EMMAUS	SOUPER DE EMMAUS	non	non	oui
+joconde:06570019222	fr	Souper	d'	Emmaüs	SOUPER	EMMAUS	SOUPER DE EMMAUS	non	non	oui
+joconde:06580016872	fr	François	de	Malherbe	FRANCOIS	MALHERBE	FRANCOIS DE MALHERBE	non	oui	non
+joconde:06580016872	fr	Palais	de	Tokyo	PALAIS	TOKYO	PALAIS DE TOKYO	non	non	non
+joconde:06580016872	fr	Pont	du	Carrousel…	PONT	CARROUSEL…	PONT DE CARROUSEL…	non	non	non
+joconde:06850045020	fr	Celine-Marie-Thérèse	de	Grimaldi	CELINE-MARIE-THERESE	GRIMALDI	CELINE-MARIE-THERESE DE GRIMALDI	non	non	non
+joconde:07030017694	fr	Navarre	de	Joséphine	NAVARRE	JOSEPHINE	NAVARRE DE JOSEPHINE	non	non	non
+joconde:07030017694	fr	Joséphine	de	Beauharnais	JOSEPHINE	BEAUHARNAIS	JOSEPHINE DE BEAUHARNAIS	non	non	non
+joconde:07030017694	fr	Ducs	de	Bouillon	DUCS	BOUILLON	DUCS DE BOUILLON	non	non	oui
+joconde:07060014343	fr	François	d'	Assise	FRANCOIS	ASSISE	FRANCOIS DE ASSISE	oui	oui	oui
+joconde:07060014343	fr	François	d'	Assise	FRANCOIS	ASSISE	FRANCOIS DE ASSISE	oui	oui	oui
+joconde:07080005362	fr	Hôtel Dieu	de	Vernon	HOTEL DIEU	VERNON	HOTEL DIEU DE VERNON	non	non	non
+joconde:07150000366	fr	Vue	de	Rouen	VUE	ROUEN	VUE DE ROUEN	non	non	non
+joconde:07150000587	fr	Anne Louise	de	Bourbon Condé	ANNE LOUISE	BOURBON CONDE	ANNE LOUISE DE BOURBON CONDE	non	non	non
+joconde:07150000587	fr	Elisabeth Charlotte	d'	Orléans	ELISABETH CHARLOTTE	ORLEANS	ELISABETH CHARLOTTE DE ORLEANS	non	non	non
+joconde:07150000587	fr	Elisabeth-Charlotte	de	BAVIERE	ELISABETH-CHARLOTTE	BAVIERE	ELISABETH-CHARLOTTE DE BAVIERE	non	non	oui
+joconde:07150000587	fr	Anne-Louise	de	BOURBON-CONDE	ANNE-LOUISE	BOURBON-CONDE	ANNE-LOUISE DE BOURBON-CONDE	non	non	non
+joconde:07150000685	fr	Ziem	de	Martigues	ZIEM	MARTIGUES	ZIEM DE MARTIGUES	non	non	non
+joconde:07340238707	fr	Hospice-Général	de	Rouen	HOSPICE-GENERAL	ROUEN	HOSPICE-GENERAL DE ROUEN	non	non	non
+joconde:07430006436	fr	Notre-Dame	de	Paris	NOTRE-DAME	PARIS	NOTRE-DAME DE PARIS	non	oui	oui
+joconde:07450040618	fr	Magot	de	Chine	MAGOT	CHINE	MAGOT DE CHINE	non	non	non
+joconde:07450090858	fr	Duchesse	de	Guiche	DUCHESSE	GUICHE	DUCHESSE DE GUICHE	non	non	non
+joconde:07450090953	fr	Renouard	de	Bussière Sophie	RENOUARD	BUSSIERE SOPHIE	RENOUARD DE BUSSIERE SOPHIE	non	non	non
+joconde:07450090976	fr	Gravures	de	Dürer	GRAVURES	DURER	GRAVURES DE DURER	non	non	non
+joconde:07450091597	fr	Duchesse	de	Berry	DUCHESSE	BERRY	DUCHESSE DE BERRY	non	non	non
+joconde:07450091597	fr	Louise	d’	Artois	LOUISE	ARTOIS	LOUISE DE ARTOIS	non	non	non
+joconde:07480000798	fr	Ruines	d'	Italie	RUINES	ITALIE	RUINES DE ITALIE	non	non	oui
+joconde:07490033662	fr	Laure	de	Guiran	LAURE	GUIRAN	LAURE DE GUIRAN	non	non	non
+joconde:07490033662	fr	Laure	de	Guiran	LAURE	GUIRAN	LAURE DE GUIRAN	non	non	non
+joconde:07760001286	fr	Bulletin	de	Navarin	BULLETIN	NAVARIN	BULLETIN DE NAVARIN	non	non	non
+joconde:07980022551	fr	Evangile	de	Marc	EVANGILE	MARC	EVANGILE DE MARC	non	oui	oui
+joconde:07980022971	fr	Crucifixion	de	Jésus	CRUCIFIXION	JESUS	CRUCIFIXION DE JESUS	non	oui	oui
+joconde:08030000618	fr	Arc	de	Constantin	ARC	CONSTANTIN	ARC DE CONSTANTIN	non	non	oui
+joconde:08070000014	fr	Kasba	des	Cherarda	KASBA	CHERARDA	KASBA DE CHERARDA	non	non	non
+joconde:08070000014	fr	Kasba	du	Khemis	KASBA	KHEMIS	KASBA DE KHEMIS	non	non	non
+joconde:08070000014	fr	Kasba	des	Cherarda	KASBA	CHERARDA	KASBA DE CHERARDA	non	non	non
+joconde:08070000014	fr	Kasba	du	Khemis	KASBA	KHEMIS	KASBA DE KHEMIS	non	non	non
+joconde:08070006722	fr	Femme	de	Cantorbery	FEMME	CANTORBERY	FEMME DE CANTORBERY	non	non	non
+joconde:08120026971	fr	Jean	de	Hangest	JEAN	HANGEST	JEAN DE HANGEST	non	oui	non
+joconde:08120026971	fr	Tombeau	de	Jean	TOMBEAU	JEAN	TOMBEAU DE JEAN	non	non	oui
+joconde:08120026971	fr	Jean	de	Hangest	JEAN	HANGEST	JEAN DE HANGEST	non	oui	non
+joconde:08120026971	fr	Jean	de	Hangest	JEAN	HANGEST	JEAN DE HANGEST	non	oui	non
+joconde:08120040316	fr	Style	de	Gnathia	STYLE	GNATHIA	STYLE DE GNATHIA	non	non	non
+joconde:08120040316	fr	Style	de	Gnathia	STYLE	GNATHIA	STYLE DE GNATHIA	non	non	non
+joconde:08680000541	fr	Comte	de	Monte-Cristo	COMTE	MONTE-CRISTO	COMTE DE MONTE-CRISTO	non	non	non
+joconde:08680000667	fr	Pierre	des	Flandres	PIERRE	FLANDRES	PIERRE DE FLANDRES	non	oui	non
+joconde:08880000321	fr	Cambra	de	Ben	CAMBRA	BEN	CAMBRA DE BEN	non	non	non
+joconde:08890000024	fr	Dit	du	Genji	DIT	GENJI	DIT DE GENJI	non	non	non
+joconde:08890000024	fr	Contes	d'	Ise	CONTES	ISE	CONTES DE ISE	non	non	non
+joconde:08890000024	fr	Dit	des	Heike	DIT	HEIKE	DIT DE HEIKE	non	non	non
+joconde:08940000688	fr	Consulat	d'	Aix	CONSULAT	AIX	CONSULAT DE AIX	non	non	non
+joconde:09000000193	fr	Raison	de	Marseille	RAISON	MARSEILLE	RAISON DE MARSEILLE	non	non	oui
+joconde:09150100593	fr	Caisse	d'	Epargne	CAISSE	EPARGNE	CAISSE DE EPARGNE	non	non	non
+joconde:09150100593	fr	Epargne	de	Marseille	EPARGNE	MARSEILLE	EPARGNE DE MARSEILLE	non	non	oui
+joconde:09940004720	fr	Crépuscule	des	Dieux	CREPUSCULE	DIEUX	CREPUSCULE DE DIEUX	non	non	non
+joconde:09940005761	fr	Aiguilles	de	Warens	AIGUILLES	WARENS	AIGUILLES DE WARENS	non	non	non
+joconde:09940005761	fr	Dent	de	Crolles	DENT	CROLLES	DENT DE CROLLES	non	non	non
+joconde:09940005761	fr	Dent	de	Crolles	DENT	CROLLES	DENT DE CROLLES	non	non	non
+joconde:09940005761	fr	Aiguilles	de	Warens	AIGUILLES	WARENS	AIGUILLES DE WARENS	non	non	non
+joconde:09940007639	fr	Combat	de	Jacob	COMBAT	JACOB	COMBAT DE JACOB	non	non	oui
+joconde:10230008790	fr	Juliana	des	Pays-bas	JULIANA	PAYS-BAS	JULIANA DE PAYS-BAS	non	non	non
+joconde:10310027222	fr	Pierre	de	Charance	PIERRE	CHARANCE	PIERRE DE CHARANCE	non	oui	non
+joconde:10410001768	fr	Pierre Puvis	de	Chavannes	PIERRE PUVIS	CHAVANNES	PIERRE PUVIS DE CHAVANNES	non	non	non
+joconde:10480001822	fr	Col	du	Grand-Saint-Bernard	COL	GRAND-SAINT-BERNARD	COL DE GRAND-SAINT-BERNARD	non	non	non
+joconde:10480001822	fr	Pointe	de	Fontanille	POINTE	FONTANILLE	POINTE DE FONTANILLE	non	non	non
+joconde:10480005259	fr	Louis	de	Toulouse	LOUIS	TOULOUSE	LOUIS DE TOULOUSE	oui	oui	oui
+joconde:10570000536	fr	Panorama	de	Lausanne	PANORAMA	LAUSANNE	PANORAMA DE LAUSANNE	non	non	non
+joconde:10570000536	fr	Nord-Est	du	Léman	NORD-EST	LEMAN	NORD-EST DE LEMAN	non	non	non
+joconde:10570000546	fr	École	des	Beaux-Arts	ECOLE	BEAUX-ARTS	ECOLE DE BEAUX-ARTS	non	non	non
+joconde:10570000546	fr	Beaux-Arts	de	Turin	BEAUX-ARTS	TURIN	BEAUX-ARTS DE TURIN	non	non	non
+joconde:10980001463	fr	Encre	de	Chine	ENCRE	CHINE	ENCRE DE CHINE	non	non	non
+joconde:50030030258	fr	Sainte-Geneviève	de	Paris	SAINTE-GENEVIEVE	PARIS	SAINTE-GENEVIEVE DE PARIS	non	non	oui
+joconde:50060001166	fr	Empereur Wu	des	Liang	EMPEREUR WU	LIANG	EMPEREUR WU DE LIANG	non	non	non
+joconde:50170000180	fr	Delamotte	d'	Incamps	DELAMOTTE	INCAMPS	DELAMOTTE DE INCAMPS	non	non	non
+joconde:50170000461	fr	Chapelle	de	Pietat	CHAPELLE	PIETAT	CHAPELLE DE PIETAT	non	non	non
+joconde:50170001114	fr	Marie	de	Médicis	MARIE	MEDICIS	MARIE DE MEDICIS	non	oui	non
+joconde:50170001131	fr	Henri	de	Bourbon	HENRI	BOURBON	HENRI DE BOURBON	non	oui	non
+joconde:50170001131	fr	Prince	de	Béarn	PRINCE	BEARN	PRINCE DE BEARN	non	non	non
+joconde:50170003223	fr	Gabrielle	d'	Estrées	GABRIELLE	ESTREES	GABRIELLE DE ESTREES	non	non	non
+joconde:50170003223	fr	Gabrielle	d'	Estrées	GABRIELLE	ESTREES	GABRIELLE DE ESTREES	non	non	non
+joconde:50170005914	fr	Henri	de	Bourbon	HENRI	BOURBON	HENRI DE BOURBON	non	oui	non
+joconde:50190042155	fr	Heures	de	Raphaël	HEURES	RAPHAEL	HEURES DE RAPHAEL	non	oui	oui
+joconde:50190043217	fr	Bivouac	du	Bois	BIVOUAC	BOIS	BIVOUAC DE BOIS	non	non	non
+joconde:50190043217	fr	Bois	de	Boulogne	BOIS	BOULOGNE	BOIS DE BOULOGNE	non	non	non
+joconde:50190043228	fr	Bivouac	du	Bois	BIVOUAC	BOIS	BIVOUAC DE BOIS	non	non	non
+joconde:50190043228	fr	Bois	de	Boulogne	BOIS	BOULOGNE	BOIS DE BOULOGNE	non	non	non
+joconde:50210014722	fr	Berceau	du	Duc	BERCEAU	DUC	BERCEAU DE DUC	non	non	non
+joconde:50210014722	fr	Duc	de	Bordeaux	DUC	BORDEAUX	DUC DE BORDEAUX	non	non	non
+joconde:50280000436	fr	Romain	du	Roi'	ROMAIN	ROI'	ROMAIN DE ROI'	non	non	non
+joconde:50290000184	fr	Cantique	des	Cantiques	CANTIQUE	CANTIQUES	CANTIQUE DE CANTIQUES	non	oui	oui
+joconde:50290000184	fr	Cantique	des	Cantiques	CANTIQUE	CANTIQUES	CANTIQUE DE CANTIQUES	non	oui	oui
+joconde:50290000479	fr	Cantique	des	Cantiques	CANTIQUE	CANTIQUES	CANTIQUE DE CANTIQUES	non	oui	oui
+joconde:50290000479	fr	Cantique	des	Cantiques	CANTIQUE	CANTIQUES	CANTIQUE DE CANTIQUES	non	oui	oui
+joconde:50350002222	fr	Trône	de	Salomon	TRONE	SALOMON	TRONE DE SALOMON	non	non	oui
+joconde:50350014176	fr	Ecole	des	Ponts	ECOLE	PONTS	ECOLE DE PONTS	non	non	non
+joconde:50350014329	fr	Monsieur Hue	de	Miromesnil	MONSIEUR HUE	MIROMESNIL	MONSIEUR HUE DE MIROMESNIL	non	non	non
+joconde:50350014329	fr	Sacre	de	Louis	SACRE	LOUIS	SACRE DE LOUIS	non	non	oui
+joconde:50350014329	fr	Sacre	de	Louis	SACRE	LOUIS	SACRE DE LOUIS	non	non	oui
+joconde:50350014329	fr	Sacre	de	Louis	SACRE	LOUIS	SACRE DE LOUIS	non	non	oui
+joconde:50350014329	fr	Sacre	de	Louis	SACRE	LOUIS	SACRE DE LOUIS	non	non	oui
+joconde:50350019482	fr	Maréchal	de	Ségur	MARECHAL	SEGUR	MARECHAL DE SEGUR	non	non	non
+joconde:50350019482	fr	Louise-Anne-Madeleine	de	Vernon	LOUISE-ANNE-MADELEINE	VERNON	LOUISE-ANNE-MADELEINE DE VERNON	non	non	non
+joconde:50350019482	fr	Maréchal	de	France	MARECHAL	FRANCE	MARECHAL DE FRANCE	non	non	oui
+joconde:50350025054	fr	Ile	de	France	ILE	FRANCE	ILE DE FRANCE	non	non	oui
+joconde:50350031572	fr	Palais	des	Ducs	PALAIS	DUCS	PALAIS DE DUCS	non	non	non
+joconde:50350031572	fr	Ducs	de	Guise	DUCS	GUISE	DUCS DE GUISE	non	non	non
+joconde:50350037308	fr	Palais	du	Louvre	PALAIS	LOUVRE	PALAIS DE LOUVRE	non	non	non
+joconde:50350037308	fr	Pont	des	Arts	PONT	ARTS	PONT DE ARTS	non	non	oui
+joconde:50350101163	fr	Sibylle	de	Perse	SIBYLLE	PERSE	SIBYLLE DE PERSE	non	non	oui
+joconde:50350101163	fr	Sibylle	de	Perse	SIBYLLE	PERSE	SIBYLLE DE PERSE	non	non	oui
+joconde:50350210806	fr	Montagne	de	Carcoubion	MONTAGNE	CARCOUBION	MONTAGNE DE CARCOUBION	non	non	non
+joconde:50350210902	fr	Chateau	de	Rcife	CHATEAU	RCIFE	CHATEAU DE RCIFE	non	non	non
+joconde:50350210902	fr	Me	de	Naos	ME	NAOS	ME DE NAOS	non	non	non
+joconde:50350210975	fr	Pointe	des	Irois	POINTE	IROIS	POINTE DE IROIS	non	non	non
+joconde:50350210975	fr	Pointe	du	Vieuex Fort	POINTE	VIEUEX FORT	POINTE DE VIEUEX FORT	non	non	non
+joconde:50350212420	fr	Louis-Joseph-Xavier	de	France	LOUIS-JOSEPH-XAVIER	FRANCE	LOUIS-JOSEPH-XAVIER DE FRANCE	non	non	oui
+joconde:50350225448	fr	Voyage	de	Paris	VOYAGE	PARIS	VOYAGE DE PARIS	non	non	oui
+joconde:50350225448	fr	Arc	de	Trajan	ARC	TRAJAN	ARC DE TRAJAN	non	non	oui
+joconde:50350501754	fr	Combat	d'	Agouste	COMBAT	AGOUSTE	COMBAT DE AGOUSTE	non	non	non
+joconde:50350501754	fr	Ozanne	du	Louvre	OZANNE	LOUVRE	OZANNE DE LOUVRE	non	non	non
+joconde:50350501777	fr	Ozanne	du	Louvre	OZANNE	LOUVRE	OZANNE DE LOUVRE	non	non	non
+joconde:50350508303	fr	Cabinet	des	Estampes	CABINET	ESTAMPES	CABINET DE ESTAMPES	non	non	non
+joconde:50430002480	fr	Femmes	d'	Alger	FEMMES	ALGER	FEMMES DE ALGER	non	oui	non
+joconde:50430002505	fr	Femmes	d'	Alger	FEMMES	ALGER	FEMMES DE ALGER	non	oui	non
+joconde:50430003107	fr	Femmes	d'	Alger	FEMMES	ALGER	FEMMES DE ALGER	non	oui	non
+joconde:50440001630	fr	Aile	de	Gaston	AILE	GASTON	AILE DE GASTON	non	non	non
+joconde:50440001630	fr	Gaston	d'	Orléans	GASTON	ORLEANS	GASTON DE ORLEANS	non	non	non
+joconde:50440002175	fr	Notre-Dame	de	Paris	NOTRE-DAME	PARIS	NOTRE-DAME DE PARIS	non	oui	oui
+joconde:50440003577	fr	Saint-Germain	d'	Argentan	SAINT-GERMAIN	ARGENTAN	SAINT-GERMAIN DE ARGENTAN	non	non	non
+joconde:50520005443	fr	Siège	de	Rome	SIEGE	ROME	SIEGE DE ROME	non	oui	oui
+joconde:50520005443	fr	Siège	de	Rome	SIEGE	ROME	SIEGE DE ROME	non	oui	oui
+joconde:50520008587	fr	François	de	Bourbon	FRANCOIS	BOURBON	FRANCOIS DE BOURBON	non	oui	non
+joconde:50520009277	fr	Louis Joseph	de	Bourbon	LOUIS JOSEPH	BOURBON	LOUIS JOSEPH DE BOURBON	non	non	non
+joconde:50520009277	fr	Prince	de	Condé	PRINCE	CONDE	PRINCE DE CONDE	non	non	non
+joconde:50520009277	fr	Paul	de	Russie	PAUL	RUSSIE	PAUL DE RUSSIE	non	oui	oui
+joconde:50520009277	fr	Paul	de	Russie	PAUL	RUSSIE	PAUL DE RUSSIE	non	oui	oui
+joconde:50520009279	fr	Louis Joseph	de	Bourbon	LOUIS JOSEPH	BOURBON	LOUIS JOSEPH DE BOURBON	non	non	non
+joconde:50520009279	fr	Prince	de	Condé	PRINCE	CONDE	PRINCE DE CONDE	non	non	non
+joconde:50520009279	fr	Paul	de	Russie	PAUL	RUSSIE	PAUL DE RUSSIE	non	oui	oui
+joconde:50520009279	fr	Paul	de	Russie	PAUL	RUSSIE	PAUL DE RUSSIE	non	oui	oui
+joconde:50520010037	fr	Philippe	de	Béthune	PHILIPPE	BETHUNE	PHILIPPE DE BETHUNE	non	oui	non
+joconde:50520011928	fr	Limosin ruE	de	Geôre	LIMOSIN RUE	GEORE	LIMOSIN RUE DE GEORE	non	non	non
+joconde:50520011986	fr	Pomponne	de	Bellièvre	POMPONNE	BELLIEVRE	POMPONNE DE BELLIEVRE	non	non	non
+joconde:50520012469	fr	Henri	d’	Orléans	HENRI	ORLEANS	HENRI DE ORLEANS	non	oui	non
+joconde:50520012620	fr	Marie-Caroline	de	Bourbon-Siciles	MARIE-CAROLINE	BOURBON-SICILES	MARIE-CAROLINE DE BOURBON-SICILES	non	non	non
+joconde:50520013814	fr	BLD	des	Italiens	BLD	ITALIENS	BLD DE ITALIENS	non	non	non
+joconde:50520014032	fr	Carnet	d’	Inspection	CARNET	INSPECTION	CARNET DE INSPECTION	non	non	non
+joconde:50520014032	fr	Plomb	du	Cantal	PLOMB	CANTAL	PLOMB DE CANTAL	non	non	non
+joconde:50520014032	fr	Henri	d'	Orléans	HENRI	ORLEANS	HENRI DE ORLEANS	non	oui	non
+joconde:50520014032	fr	Carnet	d’	Inspection	CARNET	INSPECTION	CARNET DE INSPECTION	non	non	non
+joconde:70500005209	fr	Laurier	de	Saint-Antoine	LAURIER	SAINT-ANTOINE	LAURIER DE SAINT-ANTOINE	non	non	non
+joconde:70500006554	fr	Ornithogale	de	Gussone	ORNITHOGALE	GUSSONE	ORNITHOGALE DE GUSSONE	non	non	non
+joconde:70500006708	fr	Lis	des	Alpes	LIS	ALPES	LIS DE ALPES	non	non	oui
+joconde:M0010013052	fr	In Namen Gottes	des	Vaters	IN NAMEN GOTTES	VATERS	IN NAMEN GOTTES DE VATERS	non	non	non
+joconde:M0010070490	fr	Arivée	des	Bergers	ARIVEE	BERGERS	ARIVEE DE BERGERS	non	non	non
+joconde:M0022068667	fr	Louis	de	Gonzague	LOUIS	GONZAGUE	LOUIS DE GONZAGUE	oui	oui	oui
+joconde:M0022068667	fr	Antoine	de	Padoue	ANTOINE	PADOUE	ANTOINE DE PADOUE	oui	oui	oui
+joconde:M0022070517	fr	Eglise Saint-Augustin	de	Paris	EGLISE SAINT-AUGUSTIN	PARIS	EGLISE SAINT-AUGUSTIN DE PARIS	non	non	oui
+joconde:M0022070517	fr	Saint-Augustin	de	Paris	SAINT-AUGUSTIN	PARIS	SAINT-AUGUSTIN DE PARIS	non	non	oui
+joconde:M0022070517	fr	Halles	de	Paris	HALLES	PARIS	HALLES DE PARIS	non	non	oui
+joconde:M0022073407	fr	Jeanne	d'	Arc	JEANNE	ARC	JEANNE DE ARC	non	non	non
+joconde:M0022073407	fr	Jean	de	Talbot	JEAN	TALBOT	JEAN DE TALBOT	non	oui	non
+joconde:M0028002175	fr	Saint-Ulrich	de	Ribeauvillé	SAINT-ULRICH	RIBEAUVILLE	SAINT-ULRICH DE RIBEAUVILLE	non	non	non
+joconde:M0028002175	fr	Saint-Ulrich	de	Ribeauvillé	SAINT-ULRICH	RIBEAUVILLE	SAINT-ULRICH DE RIBEAUVILLE	non	non	non
+joconde:M0028003432	fr	Vierge	d'	Einsiedeln	VIERGE	EINSIEDELN	VIERGE DE EINSIEDELN	non	oui	non
+joconde:M0072003242	fr	Ange	de	Dieu	ANGE	DIEU	ANGE DE DIEU	non	non	oui
+joconde:M0120034847	fr	Saint-Cyr-et-Saint-Julitte	de	Nevers	SAINT-CYR-ET-SAINT-JULITTE	NEVERS	SAINT-CYR-ET-SAINT-JULITTE DE NEVERS	non	non	non
+joconde:M0120034847	fr	Saint-Martin	de	Clamecy Croquis	SAINT-MARTIN	CLAMECY CROQUIS	SAINT-MARTIN DE CLAMECY CROQUIS	non	oui	non
+joconde:M0120034847	fr	Laurent	de	Comagny Croquis	LAURENT	COMAGNY CROQUIS	LAURENT DE COMAGNY CROQUIS	non	oui	non
+joconde:M0120034847	fr	Germain	d’	Auxerre	GERMAIN	AUXERRE	GERMAIN DE AUXERRE	non	non	non
+joconde:M0120034847	fr	Auxerre	de	Rouy	AUXERRE	ROUY	AUXERRE DE ROUY	non	non	non
+joconde:M0120034847	fr	Marcel	de	Prémery	MARCEL	PREMERY	MARCEL DE PREMERY	non	non	non
+joconde:M0120034847	fr	Pierre	de	Varzy Croquis	PIERRE	VARZY CROQUIS	PIERRE DE VARZY CROQUIS	non	oui	non
+joconde:M0168000114	fr	Simon	de	Cyrène	SIMON	CYRENE	SIMON DE CYRENE	non	oui	oui
+joconde:M0250000537	fr	Henri Jules	de	Bourbon	HENRI JULES	BOURBON	HENRI JULES DE BOURBON	non	non	non
+joconde:M0250001682	fr	Colonne	de	Juillet	COLONNE	JUILLET	COLONNE DE JUILLET	non	non	non
+joconde:M0255000725	fr	Ile	de	Tours	ILE	TOURS	ILE DE TOURS	non	non	non
+joconde:M0255000725	fr	Ile	de	Tours	ILE	TOURS	ILE DE TOURS	non	non	non
+joconde:M0277002042	fr	Pierre	de	Ronsard	PIERRE	RONSARD	PIERRE DE RONSARD	non	oui	non
+joconde:M0277002042	fr	Pierre	de	Ronsard	PIERRE	RONSARD	PIERRE DE RONSARD	non	oui	non
+joconde:M0277002042	fr	Pierre	de	Ronsard	PIERRE	RONSARD	PIERRE DE RONSARD	non	oui	non
+joconde:M0277002248	fr	Antoine	de	Loménie	ANTOINE	LOMENIE	ANTOINE DE LOMENIE	non	oui	non
+joconde:M0277002248	fr	Antoine	de	Loménie	ANTOINE	LOMENIE	ANTOINE DE LOMENIE	non	oui	non
+joconde:M0277002248	fr	Anne	d'	Aubourg	ANNE	AUBOURG	ANNE DE AUBOURG	non	oui	non
+joconde:M0277002289	fr	Charles	de	Bourbon	CHARLES	BOURBON	CHARLES DE BOURBON	non	oui	non
+joconde:M0277002289	fr	Charles	de	Bourbon	CHARLES	BOURBON	CHARLES DE BOURBON	non	oui	non
+joconde:M0277002293	fr	François	de	Bourbon	FRANCOIS	BOURBON	FRANCOIS DE BOURBON	non	oui	non
+joconde:M0277002293	fr	François	de	Bourbon	FRANCOIS	BOURBON	FRANCOIS DE BOURBON	non	oui	non
+joconde:M0277002293	fr	François	de	Bourbon	FRANCOIS	BOURBON	FRANCOIS DE BOURBON	non	oui	non
+joconde:M0277002293	fr	Isabelle	de	Beauvau	ISABELLE	BEAUVAU	ISABELLE DE BEAUVAU	non	non	non
+joconde:M0277002293	fr	Louis	de	Joyeuse	LOUIS	JOYEUSE	LOUIS DE JOYEUSE	non	oui	non
+joconde:M0277002293	fr	François	de	Bourbon	FRANCOIS	BOURBON	FRANCOIS DE BOURBON	non	oui	non
+joconde:M0277002293	fr	Marie	de	Luxembourg	MARIE	LUXEMBOURG	MARIE DE LUXEMBOURG	non	oui	non
+joconde:M0280000237	fr	Neufve	d’	Orleans	NEUFVE	ORLEANS	NEUFVE DE ORLEANS	non	non	non
+joconde:M0284002279	fr	Henri	de	Toulouse-Lautrec	HENRI	TOULOUSE-LAUTREC	HENRI DE TOULOUSE-LAUTREC	non	oui	non
+joconde:M0315000840	fr	Jean	de	Brienne	JEAN	BRIENNE	JEAN DE BRIENNE	non	oui	non
+joconde:M0315000840	fr	Jean	de	Brienne	JEAN	BRIENNE	JEAN DE BRIENNE	non	oui	non
+joconde:M0332001969	fr	Duc	de	Nivernais	DUC	NIVERNAIS	DUC DE NIVERNAIS	non	non	non
+joconde:M0332004818	fr	NAPOLEON EMPEREUR	des	FRANCAIS.	NAPOLEON EMPEREUR	FRANCAIS	NAPOLEON EMPEREUR DE FRANCAIS	non	non	non
+joconde:M0332012854	fr	Pierre-Jacques-Onésyme Bergeret	de	Grandcourt	PIERRE-JACQUES-ONESYME BERGERET	GRANDCOURT	PIERRE-JACQUES-ONESYME BERGERET DE GRANDCOURT	non	non	non
+joconde:M0333002987	fr	Monseigneur François-Marie Petit-Benoit	de	Chaffoy	MONSEIGNEUR FRANCOIS-MARIE PETIT-BENOIT	CHAFFOY	MONSEIGNEUR FRANCOIS-MARIE PETIT-BENOIT DE CHAFFOY	non	non	non
+joconde:M0333002987	fr	Archevêché	de	Besançon	ARCHEVECHE	BESANCON	ARCHEVECHE DE BESANCON	non	non	non
+joconde:M0333002987	fr	Religieuses Hospitalières	de	Besançon	RELIGIEUSES HOSPITALIERES	BESANCON	RELIGIEUSES HOSPITALIERES DE BESANCON	non	non	non
+joconde:M0333002987	fr	Monseigneur	de	Chaffoy	MONSEIGNEUR	CHAFFOY	MONSEIGNEUR DE CHAFFOY	non	non	non
+joconde:M0339000182	fr	Tapis	d’	Orient	TAPIS	ORIENT	TAPIS DE ORIENT	non	non	oui
+joconde:M0340008480	fr	Grange	des	Pauvres	GRANGE	PAUVRES	GRANGE DE PAUVRES	non	non	non
+joconde:M0340008480	fr	Chaux	d'	Arçon	CHAUX	ARCON	CHAUX DE ARCON	non	non	non
+joconde:M0340008480	fr	Maison	des	Bois	MAISON	BOIS	MAISON DE BOIS	non	non	non
+joconde:M0341000635	fr	Sarret	de	Grozon	SARRET	GROZON	SARRET DE GROZON	non	non	non
+joconde:M0389002233	fr	Notre-Dame	de	Mantes-la-Jolie	NOTRE-DAME	MANTES-LA-JOLIE	NOTRE-DAME DE MANTES-LA-JOLIE	non	oui	non
+joconde:M0435001392	fr	Fort	de	Meulan	FORT	MEULAN	FORT DE MEULAN	non	non	non
+joconde:M0491000592	fr	Cimetière	d’	Elne	CIMETIERE	ELNE	CIMETIERE DE ELNE	non	non	non
+joconde:M0525000526	fr	François	de	Salignac	FRANCOIS	SALIGNAC	FRANCOIS DE SALIGNAC	non	oui	non
+joconde:M0525001403	fr	Catherine	de	Choiseul	CATHERINE	CHOISEUL	CATHERINE DE CHOISEUL	non	oui	non
+joconde:M0525002366	fr	François	de	Chevert	FRANCOIS	CHEVERT	FRANCOIS DE CHEVERT	non	oui	non
+joconde:M0525002366	fr	François	de	Chevert”..	FRANCOIS	CHEVERT”.	FRANCOIS DE CHEVERT”.	non	oui	non
+joconde:M0525002415	fr	François	de	Chevert	FRANCOIS	CHEVERT	FRANCOIS DE CHEVERT	non	oui	non
+joconde:M0537005565	fr	Geneviève	de	Brabant	GENEVIEVE	BRABANT	GENEVIEVE DE BRABANT	non	non	non
+joconde:M0537006007	fr	Nicolas	de	Bari	NICOLAS	BARI	NICOLAS DE BARI	non	oui	non
+joconde:M0537006007	fr	Nicolas	de	Myre	NICOLAS	MYRE	NICOLAS DE MYRE	oui	oui	oui
+joconde:M0537006007	fr	Nicolas	de	Bari	NICOLAS	BARI	NICOLAS DE BARI	non	oui	non
+joconde:M0537013454	fr	Christine	de	Tyr	CHRISTINE	TYR	CHRISTINE DE TYR	non	non	oui
+joconde:M0540002871	fr	Turquie	d’	Europe	TURQUIE	EUROPE	TURQUIE DE EUROPE	non	non	oui
+joconde:M0540002871	fr	Turquie	d’	Asie	TURQUIE	ASIE	TURQUIE DE ASIE	non	non	oui
+joconde:M06340039202	fr	Sacre	d'	Henri	SACRE	HENRI	SACRE DE HENRI	non	non	oui
+joconde:M06340039202	fr	Van der Paele	de	Van Dyck	VAN DER PAELE	VAN DYCK	VAN DER PAELE DE VAN DYCK	non	non	non
+joconde:M0650003051	fr	Oushebti	de	Naou-Irer	OUSHEBTI	NAOU-IRER	OUSHEBTI DE NAOU-IRER	non	non	non
+joconde:M0650014363	fr	Tapisserie	d'	Aubusson	TAPISSERIE	AUBUSSON	TAPISSERIE DE AUBUSSON	non	non	non
+joconde:M0794015901	fr	Guy	de	Beaudement	GUY	BEAUDEMENT	GUY DE BEAUDEMENT	non	non	non
+joconde:M0805002089	fr	Campagne	du	Mexique	CAMPAGNE	MEXIQUE	CAMPAGNE DE MEXIQUE	non	non	oui
+joconde:M0805002094	fr	Campagne	du	Mexique	CAMPAGNE	MEXIQUE	CAMPAGNE DE MEXIQUE	non	non	oui
+joconde:M0809005304	fr	Marie-Louise	de	Bourbon	MARIE-LOUISE	BOURBON	MARIE-LOUISE DE BOURBON	non	non	non
+joconde:M0809029343	fr	Archéologie	de	Senlis	ARCHEOLOGIE	SENLIS	ARCHEOLOGIE DE SENLIS	non	non	non
+joconde:M0810005012	fr	Alfred	de	Moline	ALFRED	MOLINE	ALFRED DE MOLINE	non	non	non
+joconde:M0810005012	fr	Auguste	de	Molins	AUGUSTE	MOLINS	AUGUSTE DE MOLINS	non	oui	non
+joconde:M0830029406	fr	Dumont	d'	Urville	DUMONT	URVILLE	DUMONT DE URVILLE	non	non	non
+joconde:M0830030934	fr	Dumont	d'	Urville	DUMONT	URVILLE	DUMONT DE URVILLE	non	non	non
+joconde:M0830031221	fr	Dumont	d'	Urville	DUMONT	URVILLE	DUMONT DE URVILLE	non	non	non
+joconde:M0872008540	fr	Vékétou Grand-prêtre	de	Nuku-hiva	VEKETOU GRAND-PRETRE	NUKU-HIVA	VEKETOU GRAND-PRETRE DE NUKU-HIVA	non	non	non
+joconde:M0872008540	fr	Adèle	de	Dombasle	ADELE	DOMBASLE	ADELE DE DOMBASLE	non	non	non
+joconde:M0872008540	fr	Adèle	de	Dombasle	ADELE	DOMBASLE	ADELE DE DOMBASLE	non	non	non
+joconde:M0949001167	fr	Joseph-Xavier-Nicolas	de	Vérot	JOSEPH-XAVIER-NICOLAS	VEROT	JOSEPH-XAVIER-NICOLAS DE VEROT	non	non	non
+joconde:M0949001167	fr	Vérot	de	Cavet	VEROT	CAVET	VEROT DE CAVET	non	non	non
+joconde:M0949001167	fr	Joseph-Xavier-Nicolas	de	Vérot	JOSEPH-XAVIER-NICOLAS	VEROT	JOSEPH-XAVIER-NICOLAS DE VEROT	non	non	non
+joconde:M0949001167	fr	Vérot	de	Cavet	VEROT	CAVET	VEROT DE CAVET	non	non	non
+joconde:M0949001167	fr	Elisabeth-Charlotte	de	Florans	ELISABETH-CHARLOTTE	FLORANS	ELISABETH-CHARLOTTE DE FLORANS	non	non	non
+joconde:M0949063754	fr	Etienne	de	Leuctre	ETIENNE	LEUCTRE	ETIENNE DE LEUCTRE	non	oui	non
+joconde:M0949063754	fr	Leuctre	de	Canillac	LEUCTRE	CANILLAC	LEUCTRE DE CANILLAC	non	non	non
+joconde:M0949063754	fr	Etienne	de	Leuctres	ETIENNE	LEUCTRES	ETIENNE DE LEUCTRES	non	oui	non
+joconde:M0949063754	fr	Etienne	de	Canillac	ETIENNE	CANILLAC	ETIENNE DE CANILLAC	non	oui	non
+joconde:M1039000335	fr	Pharmacie	de	Lyon	PHARMACIE	LYON	PHARMACIE DE LYON	non	non	oui
+joconde:M1039000335	fr	Arts	de	Lyon	ARTS	LYON	ARTS DE LYON	non	oui	oui
+joconde:M50672132566	fr	Archives	de	Rouen	ARCHIVES	ROUEN	ARCHIVES DE ROUEN	non	non	non
+aic:102105	en	Duke	of	Montpensier	DUKE	MONTPENSIER	DUKE OF MONTPENSIER	non	non	non
+aic:102105	en	King Louis Philippe	of	France	KING LOUIS PHILIPPE	FRANCE	KING LOUIS PHILIPPE OF FRANCE	non	non	oui
+aic:102963	en	School	of	Architecture	SCHOOL	ARCHITECTURE	SCHOOL OF ARCHITECTURE	non	non	non
+aic:102963	en	Illinois Institute	of	Technology	ILLINOIS INSTITUTE	TECHNOLOGY	ILLINOIS INSTITUTE OF TECHNOLOGY	non	non	non
+aic:105704	en	Gospel	of	Matthew	GOSPEL	MATTHEW	GOSPEL OF MATTHEW	non	oui	oui
+aic:107155	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:107159	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:107192	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:107221	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:107240	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:107255	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:107275	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:107279	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:107284	en	Perspective View	of	Plaza	PERSPECTIVE VIEW	PLAZA	PERSPECTIVE VIEW OF PLAZA	non	non	non
+aic:107284	en	Jacques Brownson	of	C.F.	JACQUES BROWNSON	C.F	JACQUES BROWNSON OF C.F	non	non	non
+aic:107284	en	William Hartmann	of	Skidmore	WILLIAM HARTMANN	SKIDMORE	WILLIAM HARTMANN OF SKIDMORE	non	non	non
+aic:109029	en	Troops	of	King Louis XIV	TROOPS	KING LOUIS XIV	TROOPS OF KING LOUIS XIV	non	non	non
+aic:109029	en	King Louis XIV	of	France	KING LOUIS XIV	FRANCE	KING LOUIS XIV OF FRANCE	non	non	oui
+aic:11094	en	Characteristic	of	Sui	CHARACTERISTIC	SUI	CHARACTERISTIC OF SUI	non	non	non
+aic:111251	en	Siege	of	Namur	SIEGE	NAMUR	SIEGE OF NAMUR	non	non	non
+aic:111400	en	Weimar School	of	Applied Arts	WEIMAR SCHOOL	APPLIED ARTS	WEIMAR SCHOOL OF APPLIED ARTS	non	non	non
+aic:111416	en	Duke	of	Lorraine	DUKE	LORRAINE	DUKE OF LORRAINE	non	non	non
+aic:112023	en	Book	of	Studies	BOOK	STUDIES	BOOK OF STUDIES	non	oui	non
+aic:113424	en	Drexel Institute	of	Art	DREXEL INSTITUTE	ART	DREXEL INSTITUTE OF ART	non	non	non
+aic:113716	en	Upper Right	of	Prophet Jeremiah	UPPER RIGHT	PROPHET JEREMIAH	UPPER RIGHT OF PROPHET JEREMIAH	non	non	non
+aic:113841	en	Sleeping Sons	of	Aloeus	SLEEPING SONS	ALOEUS	SLEEPING SONS OF ALOEUS	non	non	non
+aic:113841	en	Sleeping Sons	of	Aloeus	SLEEPING SONS	ALOEUS	SLEEPING SONS OF ALOEUS	non	non	non
+aic:113956	en	Sketch	of	Buildings	SKETCH	BUILDINGS	SKETCH OF BUILDINGS	non	non	non
+aic:116242	en	Joseph Wright	of	Derby	JOSEPH WRIGHT	DERBY	JOSEPH WRIGHT OF DERBY	non	non	non
+aic:117965	en	Ambassador	of	Poland	AMBASSADOR	POLAND	AMBASSADOR OF POLAND	non	non	oui
+aic:119521	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:121777	en	Little	of	Vile	LITTLE	VILE	LITTLE OF VILE	non	non	non
+aic:122142	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:122158	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:122161	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:122162	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:122164	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:124882	en	Disasters	of	War	DISASTERS	WAR	DISASTERS OF WAR	non	non	non
+aic:127851	en	New Book	of	Ornaments	NEW BOOK	ORNAMENTS	NEW BOOK OF ORNAMENTS	non	non	non
+aic:127851	en	New Book	of	Ornament Useful	NEW BOOK	ORNAMENT USEFUL	NEW BOOK OF ORNAMENT USEFUL	non	non	non
+aic:12895	en	View	of	Pirna	VIEW	PIRNA	VIEW OF PIRNA	non	non	non
+aic:129348	en	Sphere	of	Mars	SPHERE	MARS	SPHERE OF MARS	non	non	oui
+aic:130077	en	Eastern Desert	of	Egypt	EASTERN DESERT	EGYPT	EASTERN DESERT OF EGYPT	non	non	oui
+aic:131406	en	City	of	Nuremberg	CITY	NUREMBERG	CITY OF NUREMBERG	non	non	non
+aic:131408	en	City	of	Nuremberg	CITY	NUREMBERG	CITY OF NUREMBERG	non	non	non
+aic:132167	en	Mary	of	Burgundy	MARY	BURGUNDY	MARY OF BURGUNDY	non	oui	non
+aic:135498	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135498	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135570	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135570	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135572	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135572	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135573	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135573	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135579	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135579	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135585	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135585	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135587	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135587	en	Plain	of	Smokes	PLAIN	SMOKES	PLAIN OF SMOKES	non	non	non
+aic:135746	en	King Louis XVI	of	France	KING LOUIS XVI	FRANCE	KING LOUIS XVI OF FRANCE	non	non	oui
+aic:135761	en	Portrait	of	Louis XVI	PORTRAIT	LOUIS XVI	PORTRAIT OF LOUIS XVI	non	non	non
+aic:137044	en	University	of	Wisconsin	UNIVERSITY	WISCONSIN	UNIVERSITY OF WISCONSIN	non	non	non
+aic:137044	en	Cleveland Institute	of	Art	CLEVELAND INSTITUTE	ART	CLEVELAND INSTITUTE OF ART	non	non	non
+aic:142517	en	Lord	of	Dance	LORD	DANCE	LORD OF DANCE	non	oui	non
+aic:145242	en	Arts Club	of	Chicago	ARTS CLUB	CHICAGO	ARTS CLUB OF CHICAGO	non	non	non
+aic:147003	en	Philadelphia Museum	of	Art	PHILADELPHIA MUSEUM	ART	PHILADELPHIA MUSEUM OF ART	non	non	non
+aic:147056	en	Battle	of	Actium	BATTLE	ACTIUM	BATTLE OF ACTIUM	non	non	oui
+aic:147056	en	Story	of	Caesar	STORY	CAESAR	STORY OF CAESAR	non	non	oui
+aic:147145	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:147620	en	Works	of	Mercy	WORKS	MERCY	WORKS OF MERCY	non	non	oui
+aic:147620	en	Works	of	Mercy	WORKS	MERCY	WORKS OF MERCY	non	non	oui
+aic:147620	en	Seven Sacraments	of	Poussin	SEVEN SACRAMENTS	POUSSIN	SEVEN SACRAMENTS OF POUSSIN	non	non	non
+aic:149679	en	Blechen	of	Caspar David Friedrich	BLECHEN	CASPAR DAVID FRIEDRICH	BLECHEN OF CASPAR DAVID FRIEDRICH	non	non	non
+aic:150159	en	Kyoto City University	of	Arts	KYOTO CITY UNIVERSITY	ARTS	KYOTO CITY UNIVERSITY OF ARTS	non	non	non
+aic:150159	en	Seian College	of	Art	SEIAN COLLEGE	ART	SEIAN COLLEGE OF ART	non	non	non
+aic:150159	en	Art Gallery	of	Western Australia	ART GALLERY	WESTERN AUSTRALIA	ART GALLERY OF WESTERN AUSTRALIA	non	non	non
+aic:150159	en	Cleveland Museum	of	Art	CLEVELAND MUSEUM	ART	CLEVELAND MUSEUM OF ART	non	non	non
+aic:152747	en	Coast	of	Maine	COAST	MAINE	COAST OF MAINE	non	non	non
+aic:152750	en	Museum	of	Modern Art	MUSEUM	MODERN ART	MUSEUM OF MODERN ART	non	non	non
+aic:152956	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:152956	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:153498	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:154369	en	Triumph	of	Caesar	TRIUMPH	CAESAR	TRIUMPH OF CAESAR	non	non	oui
+aic:154853	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:155499	en	Garden	of	Gethsemane	GARDEN	GETHSEMANE	GARDEN OF GETHSEMANE	non	oui	oui
+aic:155990	en	University	of	Paris	UNIVERSITY	PARIS	UNIVERSITY OF PARIS	non	non	oui
+aic:155990	en	National Gallery	of	Art	NATIONAL GALLERY	ART	NATIONAL GALLERY OF ART	non	non	non
+aic:156582	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:156582	en	Abogunde	of	Ede	ABOGUNDE	EDE	ABOGUNDE OF EDE	non	non	non
+aic:156918	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:156918	en	Dean	of	Chicago Artists	DEAN	CHICAGO ARTISTS	DEAN OF CHICAGO ARTISTS	non	non	non
+aic:159864	en	Genius	of	Salvator Rosa	GENIUS	SALVATOR ROSA	GENIUS OF SALVATOR ROSA	non	non	non
+aic:159864	en	Genius	of	Salvator Rosa	GENIUS	SALVATOR ROSA	GENIUS OF SALVATOR ROSA	non	non	non
+aic:16171	en	Lamb	of	God	LAMB	GOD	LAMB OF GOD	non	oui	oui
+aic:16648	en	Museum	of	Modern Art	MUSEUM	MODERN ART	MUSEUM OF MODERN ART	non	non	non
+aic:180200	en	God	of	Longevity	GOD	LONGEVITY	GOD OF LONGEVITY	non	oui	non
+aic:180200	en	God	of	Longevity	GOD	LONGEVITY	GOD OF LONGEVITY	non	oui	non
+aic:180739	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:180739	en	Museum	of	Contemporary Art	MUSEUM	CONTEMPORARY ART	MUSEUM OF CONTEMPORARY ART	non	non	non
+aic:185147	en	University	of	Illinois	UNIVERSITY	ILLINOIS	UNIVERSITY OF ILLINOIS	non	non	non
+aic:185671	en	Republic	of	Benin	REPUBLIC	BENIN	REPUBLIC OF BENIN	non	oui	non
+aic:186722	en	Queen Louise	of	Prussia	QUEEN LOUISE	PRUSSIA	QUEEN LOUISE OF PRUSSIA	non	non	non
+aic:186722	en	Grand Duke	of	Mecklenburg	GRAND DUKE	MECKLENBURG	GRAND DUKE OF MECKLENBURG	non	non	non
+aic:187051	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:190214	en	School	of	Medicine	SCHOOL	MEDICINE	SCHOOL OF MEDICINE	non	non	non
+aic:191176	en	Freer Gallery	of	Art	FREER GALLERY	ART	FREER GALLERY OF ART	non	non	non
+aic:191176	en	Tokyo School	of	Fine Arts	TOKYO SCHOOL	FINE ARTS	TOKYO SCHOOL OF FINE ARTS	non	non	non
+aic:191176	en	Department	of	Printmaking	DEPARTMENT	PRINTMAKING	DEPARTMENT OF PRINTMAKING	non	non	non
+aic:191176	en	Freer Gallery	of	Art	FREER GALLERY	ART	FREER GALLERY OF ART	non	non	non
+aic:193266	en	Philadelphia Museum	of	Art	PHILADELPHIA MUSEUM	ART	PHILADELPHIA MUSEUM OF ART	non	non	non
+aic:193891	en	Count	of	Roche	COUNT	ROCHE	COUNT OF ROCHE	non	non	non
+aic:196323	en	Commercial Club	of	Chicago	COMMERCIAL CLUB	CHICAGO	COMMERCIAL CLUB OF CHICAGO	non	non	non
+aic:196375	en	Court	of	Honor	COURT	HONOR	COURT OF HONOR	non	non	non
+aic:198555	en	Public Library	of	Des Moines	PUBLIC LIBRARY	DES MOINES	PUBLIC LIBRARY OF DES MOINES	non	non	non
+aic:198870	en	King Ferdinand IV	of	Naples	KING FERDINAND IV	NAPLES	KING FERDINAND IV OF NAPLES	non	non	oui
+aic:201038	en	Pool	of	Tears	POOL	TEARS	POOL OF TEARS	non	non	non
+aic:201038	en	Pool	of	Tears	POOL	TEARS	POOL OF TEARS	non	non	non
+aic:202158	en	Palace	of	Aladin	PALACE	ALADIN	PALACE OF ALADIN	non	non	non
+aic:202387	en	Courtyard	of	Palazzo Pitti	COURTYARD	PALAZZO PITTI	COURTYARD OF PALAZZO PITTI	non	non	non
+aic:202387	en	Christine	of	Lorraine	CHRISTINE	LORRAINE	CHRISTINE OF LORRAINE	non	non	non
+aic:20350	en	Dauphin Louis with Marie Therese Infanta	of	Spain	DAUPHIN LOUIS WITH MARIE THERESE INFANTA	SPAIN	DAUPHIN LOUIS WITH MARIE THERESE INFANTA OF SPAIN	non	non	non
+aic:203597	en	Field Museum	of	Natural History	FIELD MUSEUM	NATURAL HISTORY	FIELD MUSEUM OF NATURAL HISTORY	non	non	non
+aic:203597	en	Oriental Institute	of	University	ORIENTAL INSTITUTE	UNIVERSITY	ORIENTAL INSTITUTE OF UNIVERSITY	non	non	non
+aic:203597	en	University	of	Chicago	UNIVERSITY	CHICAGO	UNIVERSITY OF CHICAGO	non	non	non
+aic:210158	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:210354	en	Statuary Group	of	Three Satyrs	STATUARY GROUP	THREE SATYRS	STATUARY GROUP OF THREE SATYRS	non	non	non
+aic:212300	en	Beach	of	Les Grands Sables	BEACH	LES GRANDS SABLES	BEACH OF LES GRANDS SABLES	non	non	non
+aic:218410	en	Head	of	Holofernes	HEAD	HOLOFERNES	HEAD OF HOLOFERNES	non	non	oui
+aic:221701	en	Dream	of	Silenus	DREAM	SILENUS	DREAM OF SILENUS	non	non	oui
+aic:221701	en	Academy	of	Fine Arts	ACADEMY	FINE ARTS	ACADEMY OF FINE ARTS	non	non	non
+aic:221823	en	State	of	Puebla	STATE	PUEBLA	STATE OF PUEBLA	non	non	non
+aic:22248	en	Gates	of	Jerusalem	GATES	JERUSALEM	GATES OF JERUSALEM	non	non	oui
+aic:22248	en	Story	of	Alexander	STORY	ALEXANDER	STORY OF ALEXANDER	non	non	oui
+aic:223257	en	Temple	of	Eden	TEMPLE	EDEN	TEMPLE OF EDEN	non	oui	oui
+aic:223257	en	Eden	of	Temple	EDEN	TEMPLE	EDEN OF TEMPLE	non	oui	oui
+aic:225660	en	Memory	of	Isabella Clara Eugenia	MEMORY	ISABELLA CLARA EUGENIA	MEMORY OF ISABELLA CLARA EUGENIA	non	non	non
+aic:225699	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:22635	en	Bulls	of	Bordeaux	BULLS	BORDEAUX	BULLS OF BORDEAUX	non	non	non
+aic:22635	en	Bulls	of	Bordeaux	BULLS	BORDEAUX	BULLS OF BORDEAUX	non	non	non
+aic:22639	en	Bulls	of	Bordeaux	BULLS	BORDEAUX	BULLS OF BORDEAUX	non	non	non
+aic:22639	en	Bulls	of	Bordeaux	BULLS	BORDEAUX	BULLS OF BORDEAUX	non	non	non
+aic:227615	en	Story	of	Esther	STORY	ESTHER	STORY OF ESTHER	non	non	oui
+aic:229767	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:23093	en	Miseries	of	War	MISERIES	WAR	MISERIES OF WAR	non	non	non
+aic:23109	en	Miseries	of	War	MISERIES	WAR	MISERIES OF WAR	non	non	non
+aic:241992	en	Sixth Prince	of	Sulmona	SIXTH PRINCE	SULMONA	SIXTH PRINCE OF SULMONA	non	non	non
+aic:242035	en	University	of	Melbourne	UNIVERSITY	MELBOURNE	UNIVERSITY OF MELBOURNE	non	non	non
+aic:243125	en	Sketch	of	Sensor Actuation Studies	SKETCH	SENSOR ACTUATION STUDIES	SKETCH OF SENSOR ACTUATION STUDIES	non	non	non
+aic:243125	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:244087	en	Shades	of	Change	SHADES	CHANGE	SHADES OF CHANGE	non	non	non
+aic:25174	en	Sixth Prince	of	Sulmona	SIXTH PRINCE	SULMONA	SIXTH PRINCE OF SULMONA	non	non	non
+aic:25200	en	Sixth Prince	of	Sulmona	SIXTH PRINCE	SULMONA	SIXTH PRINCE OF SULMONA	non	non	non
+aic:25293	en	Environs	of	Edo	ENVIRONS	EDO	ENVIRONS OF EDO	non	non	non
+aic:25983	en	Cleveland Institute	of	Art	CLEVELAND INSTITUTE	ART	CLEVELAND INSTITUTE OF ART	non	non	non
+aic:260710	en	African Festival	of	Arts	AFRICAN FESTIVAL	ARTS	AFRICAN FESTIVAL OF ARTS	non	non	non
+aic:30401	en	Art Institute	of	Chicago Suellen Rocca	ART INSTITUTE	CHICAGO SUELLEN ROCCA	ART INSTITUTE OF CHICAGO SUELLEN ROCCA	non	non	non
+aic:33249	en	Battle	of	Zama	BATTLE	ZAMA	BATTLE OF ZAMA	non	non	oui
+aic:36063	en	Apocalyptic Lamb	of	God	APOCALYPTIC LAMB	GOD	APOCALYPTIC LAMB OF GOD	non	non	oui
+aic:37890	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:40724	en	Story	of	Meleager	STORY	MELEAGER	STORY OF MELEAGER	non	non	oui
+aic:40826	en	Genius	of	Castiglione	GENIUS	CASTIGLIONE	GENIUS OF CASTIGLIONE	non	non	non
+aic:4102	en	Pommel	of	Emperor Maximilian	POMMEL	EMPEROR MAXIMILIAN	POMMEL OF EMPEROR MAXIMILIAN	non	non	oui
+aic:41162	en	House	of	Philemon	HOUSE	PHILEMON	HOUSE OF PHILEMON	non	oui	oui
+aic:41211	en	Portrait	of	Philip IV	PORTRAIT	PHILIP IV	PORTRAIT OF PHILIP IV	non	non	non
+aic:41211	en	King Philip IV	of	Spain	KING PHILIP IV	SPAIN	KING PHILIP IV OF SPAIN	non	non	non
+aic:4331	en	Head	of	Holofernes	HEAD	HOLOFERNES	HEAD OF HOLOFERNES	non	non	oui
+aic:4370	en	Allegory	of	Carnal Love	ALLEGORY	CARNAL LOVE	ALLEGORY OF CARNAL LOVE	non	non	non
+aic:4370	en	Allegory	of	Carnal	ALLEGORY	CARNAL	ALLEGORY OF CARNAL	non	non	non
+aic:4416	en	School	of	Fountainebleau	SCHOOL	FOUNTAINEBLEAU	SCHOOL OF FOUNTAINEBLEAU	non	non	non
+aic:44596	en	King Phillip IV	of	Spain	KING PHILLIP IV	SPAIN	KING PHILLIP IV OF SPAIN	non	non	non
+aic:44902	en	Royal Academy	of	Fine Arts	ROYAL ACADEMY	FINE ARTS	ROYAL ACADEMY OF FINE ARTS	non	non	non
+aic:49208	en	Duke	of	Burgundy	DUKE	BURGUNDY	DUKE OF BURGUNDY	non	non	non
+aic:50241	en	Duke	of	Lorraine	DUKE	LORRAINE	DUKE OF LORRAINE	non	non	non
+aic:50258	en	Port	of	Livorno	PORT	LIVORNO	PORT OF LIVORNO	non	non	non
+aic:52928	en	Duchess	of	Devonshire	DUCHESS	DEVONSHIRE	DUCHESS OF DEVONSHIRE	non	non	non
+aic:52928	en	Duchess	of	Devonshire	DUCHESS	DEVONSHIRE	DUCHESS OF DEVONSHIRE	non	non	non
+aic:53241	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:53241	en	University	of	Illinois	UNIVERSITY	ILLINOIS	UNIVERSITY OF ILLINOIS	non	non	non
+aic:53707	en	Head	of	Holofernes	HEAD	HOLOFERNES	HEAD OF HOLOFERNES	non	non	oui
+aic:58186	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:58186	en	Canto III	of	Dante Alighieri	CANTO III	DANTE ALIGHIERI	CANTO III OF DANTE ALIGHIERI	non	non	non
+aic:58206	en	Miseries	of	War	MISERIES	WAR	MISERIES OF WAR	non	non	non
+aic:6163	en	Emperor Maximilian	of	Mexico	EMPEROR MAXIMILIAN	MEXICO	EMPEROR MAXIMILIAN OF MEXICO	non	oui	non
+aic:62452	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:64571	en	Ancient City	of	Pesto	ANCIENT CITY	PESTO	ANCIENT CITY OF PESTO	non	non	non
+aic:656	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:69530	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:71528	en	University	of	Edinburgh	UNIVERSITY	EDINBURGH	UNIVERSITY OF EDINBURGH	non	non	non
+aic:71528	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:71679	en	Book	of	Studies	BOOK	STUDIES	BOOK OF STUDIES	non	oui	non
+aic:72380	en	Imperial Conservatory	of	Music	IMPERIAL CONSERVATORY	MUSIC	IMPERIAL CONSERVATORY OF MUSIC	non	non	non
+aic:73484	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:76031	en	Pennsylvania Academy	of	Art	PENNSYLVANIA ACADEMY	ART	PENNSYLVANIA ACADEMY OF ART	non	non	non
+aic:76585	en	Royal Academy	of	Arts Exhibition	ROYAL ACADEMY	ARTS EXHIBITION	ROYAL ACADEMY OF ARTS EXHIBITION	non	non	non
+aic:77199	en	University	of	Edinburgh	UNIVERSITY	EDINBURGH	UNIVERSITY OF EDINBURGH	non	non	non
+aic:77199	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:78591	en	Louis XIII	of	France	LOUIS XIII	FRANCE	LOUIS XIII OF FRANCE	non	non	oui
+aic:79178	en	University	of	Edinburgh	UNIVERSITY	EDINBURGH	UNIVERSITY OF EDINBURGH	non	non	non
+aic:79178	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:79600	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:80489	en	Philadelphia Museum	of	Art	PHILADELPHIA MUSEUM	ART	PHILADELPHIA MUSEUM OF ART	non	non	non
+aic:80539	en	House	of	Orange	HOUSE	ORANGE	HOUSE OF ORANGE	non	oui	non
+aic:81470	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+aic:82247	en	King	of	Rome	KING	ROME	KING OF ROME	non	oui	oui
+aic:8396	en	Magnanimous	of	Saxony	MAGNANIMOUS	SAXONY	MAGNANIMOUS OF SAXONY	non	non	non
+aic:86408	en	Prudish Savages	of	North America	PRUDISH SAVAGES	NORTH AMERICA	PRUDISH SAVAGES OF NORTH AMERICA	non	non	oui
+aic:86408	en	Philippe	of	Orléans	PHILIPPE	ORLEANS	PHILIPPE OF ORLEANS	non	oui	non
+aic:89486	en	Tournament Book	of	Duke Wilhelm IV	TOURNAMENT BOOK	DUKE WILHELM IV	TOURNAMENT BOOK OF DUKE WILHELM IV	non	non	non
+aic:89486	en	Duke Wilhelm IV	of	Bavaria	DUKE WILHELM IV	BAVARIA	DUKE WILHELM IV OF BAVARIA	non	non	oui
+aic:89486	en	Duke Wilhelm IV	of	Bavaria	DUKE WILHELM IV	BAVARIA	DUKE WILHELM IV OF BAVARIA	non	non	oui
+aic:95396	en	Book	of	Studies	BOOK	STUDIES	BOOK OF STUDIES	non	oui	non
+aic:96185	en	Liberation	of	Tyrsenus	LIBERATION	TYRSENUS	LIBERATION OF TYRSENUS	non	non	non
+aic:96185	en	Duke	of	Mantua	DUKE	MANTUA	DUKE OF MANTUA	non	non	non
+aic:97656	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:98043	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:98059	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:98063	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:98072	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:98119	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:98143	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+aic:99281	en	Bikini	of	God	BIKINI	GOD	BIKINI OF GOD	non	non	oui
+aic:99792	en	Art Institute	of	Chicago	ART INSTITUTE	CHICAGO	ART INSTITUTE OF CHICAGO	non	non	non
+cma:101264	en	God	of	Love	GOD	LOVE	GOD OF LOVE	non	oui	oui
+cma:105052	en	Mirror	of	Holiness	MIRROR	HOLINESS	MIRROR OF HOLINESS	non	non	non
+cma:106345	en	Book	of	Esdras	BOOK	ESDRAS	BOOK OF ESDRAS	non	oui	oui
+cma:106436	en	Bishop	of	Tours	BISHOP	TOURS	BISHOP OF TOURS	non	non	oui
+cma:106629	en	Engravings Gift	of	Leonard	ENGRAVINGS GIFT	LEONARD	ENGRAVINGS GIFT OF LEONARD	non	non	oui
+cma:106629	en	Bacchus Battle	of	Men	BACCHUS BATTLE	MEN	BACCHUS BATTLE OF MEN	non	non	oui
+cma:108894	en	Cleveland Museum	of	Art	CLEVELAND MUSEUM	ART	CLEVELAND MUSEUM OF ART	non	non	non
+cma:110599	en	Dance	of	Death	DANCE	DEATH	DANCE OF DEATH	non	non	oui
+cma:110863	en	Province	of	Quebec	PROVINCE	QUEBEC	PROVINCE OF QUEBEC	non	non	non
+cma:112625	en	Cod School	of	Art	COD SCHOOL	ART	COD SCHOOL OF ART	non	non	non
+cma:114142	en	National	of	Design	NATIONAL	DESIGN	NATIONAL OF DESIGN	non	non	non
+cma:114142	en	View	of	Greenwood Lake	VIEW	GREENWOOD LAKE	VIEW OF GREENWOOD LAKE	non	non	non
+cma:114204	en	House	of	David	HOUSE	DAVID	HOUSE OF DAVID	non	oui	oui
+cma:120850	en	Earl	of	Abingdon	EARL	ABINGDON	EARL OF ABINGDON	non	non	non
+cma:120897	en	West	of	Ireland	WEST	IRELAND	WEST OF IRELAND	non	oui	oui
+cma:122736	en	Cleveland School	of	Art	CLEVELAND SCHOOL	ART	CLEVELAND SCHOOL OF ART	non	non	non
+cma:122875	en	Raphael	of	Flowers	RAPHAEL	FLOWERS	RAPHAEL OF FLOWERS	non	oui	non
+cma:123615	en	Priest	of	Jerusalem	PRIEST	JERUSALEM	PRIEST OF JERUSALEM	non	non	oui
+cma:123963	en	Duke	of	Hamilton	DUKE	HAMILTON	DUKE OF HAMILTON	non	non	non
+cma:124118	en	Garden	of	Gethsemane	GARDEN	GETHSEMANE	GARDEN OF GETHSEMANE	non	oui	oui
+cma:124165	en	Book	of	Kings	BOOK	KINGS	BOOK OF KINGS	non	oui	non
+cma:125580	en	Book	of	Chingiz Khan	BOOK	CHINGIZ KHAN	BOOK OF CHINGIZ KHAN	non	oui	non
+cma:125580	en	Compendium	of	Chronicles	COMPENDIUM	CHRONICLES	COMPENDIUM OF CHRONICLES	non	non	non
+cma:125878	en	Tale	of	Genji	TALE	GENJI	TALE OF GENJI	non	non	non
+cma:125878	en	Tale	of	Genji	TALE	GENJI	TALE OF GENJI	non	non	non
+cma:126010	en	Chapter	of	Magdeburg Cathedral	CHAPTER	MAGDEBURG CATHEDRAL	CHAPTER OF MAGDEBURG CATHEDRAL	non	non	non
+cma:128838	en	Abbey	of	Schlägl	ABBEY	SCHLÄGL	ABBEY OF SCHLÄGL	non	non	non
+cma:129192	en	Bishop	of	Vich	BISHOP	VICH	BISHOP OF VICH	non	non	non
+cma:129218	en	Battle	of	Montaperti	BATTLE	MONTAPERTI	BATTLE OF MONTAPERTI	non	non	non
+cma:130524	en	Son	of	God	SON	GOD	SON OF GOD	non	oui	oui
+cma:130878	en	Cleveland School	of	Art	CLEVELAND SCHOOL	ART	CLEVELAND SCHOOL OF ART	non	non	non
+cma:130878	en	Cleveland Institute	of	Art	CLEVELAND INSTITUTE	ART	CLEVELAND INSTITUTE OF ART	non	non	non
+cma:130985	en	Book	of	Fountains	BOOK	FOUNTAINS	BOOK OF FOUNTAINS	non	oui	non
+cma:131363	en	Book	of	Hours	BOOK	HOURS	BOOK OF HOURS	non	oui	oui
+cma:132644	en	Three Sketches	of	Arches	THREE SKETCHES	ARCHES	THREE SKETCHES OF ARCHES	non	non	non
+cma:133601	en	Bowl	of	Eggs	BOWL	EGGS	BOWL OF EGGS	non	non	non
+cma:133714	en	Set	of	Ovid	SET	OVID	SET OF OVID	non	non	oui
+cma:135793	en	Earl	of	Arundel	EARL	ARUNDEL	EARL OF ARUNDEL	non	non	non
+cma:135793	en	Earl	of	Arundel	EARL	ARUNDEL	EARL OF ARUNDEL	non	non	non
+cma:135806	en	Fortieth Year	of	King Kisra Nushirwan	FORTIETH YEAR	KING KISRA NUSHIRWAN	FORTIETH YEAR OF KING KISRA NUSHIRWAN	non	non	non
+cma:135806	en	Portrait	of	Nushirwan	PORTRAIT	NUSHIRWAN	PORTRAIT OF NUSHIRWAN	non	non	non
+cma:135806	en	Book	of	Kings	BOOK	KINGS	BOOK OF KINGS	non	oui	non
+cma:136172	en	Madonna	of	Humility	MADONNA	HUMILITY	MADONNA OF HUMILITY	non	oui	non
+cma:136185	en	Queen	of	Heaven	QUEEN	HEAVEN	QUEEN OF HEAVEN	non	oui	oui
+cma:136420	en	Lord	of	Wisdom	LORD	WISDOM	LORD OF WISDOM	non	oui	oui
+cma:136420	en	Bodhisattva	of	Wisdom	BODHISATTVA	WISDOM	BODHISATTVA OF WISDOM	non	non	oui
+cma:137298	en	Chapter	of	Light	CHAPTER	LIGHT	CHAPTER OF LIGHT	non	non	non
+cma:137897	en	King	of	King	KING	KING	KING OF KING	non	oui	oui
+cma:137897	en	King	of	Kings	KING	KINGS	KING OF KINGS	non	oui	non
+cma:140054	en	Rear View	of	Seated Man	REAR VIEW	SEATED MAN	REAR VIEW OF SEATED MAN	non	non	non
+cma:140352	en	Tree	of	Life	TREE	LIFE	TREE OF LIFE	non	oui	oui
+cma:140443	en	Twelve Views	of	Tiger Hill	TWELVE VIEWS	TIGER HILL	TWELVE VIEWS OF TIGER HILL	non	non	non
+cma:140446	en	Twelve Views	of	Tiger Hill	TWELVE VIEWS	TIGER HILL	TWELVE VIEWS OF TIGER HILL	non	non	non
+cma:142209	en	Rape	of	Europa	RAPE	EUROPA	RAPE OF EUROPA	non	non	oui
+cma:142209	en	Rape	of	Europa	RAPE	EUROPA	RAPE OF EUROPA	non	non	oui
+cma:142361	en	Philadelphia Museum	of	Art	PHILADELPHIA MUSEUM	ART	PHILADELPHIA MUSEUM OF ART	non	non	non
+cma:143942	en	King Louis XIV	of	France	KING LOUIS XIV	FRANCE	KING LOUIS XIV OF FRANCE	non	non	oui
+cma:144213	en	Tomb	of	Cardinal Paolo Cesi	TOMB	CARDINAL PAOLO CESI	TOMB OF CARDINAL PAOLO CESI	non	non	non
+cma:146985	en	Curator	of	Renaissance	CURATOR	RENAISSANCE	CURATOR OF RENAISSANCE	non	non	oui
+cma:147744	en	Portrait	of	John VIII Palaoelogus	PORTRAIT	JOHN VIII PALAOELOGUS	PORTRAIT OF JOHN VIII PALAOELOGUS	non	non	non
+cma:147744	en	Emperor	of	Constantinople	EMPEROR	CONSTANTINOPLE	EMPEROR OF CONSTANTINOPLE	non	non	oui
+cma:147744	en	Council	of	Ferrara	COUNCIL	FERRARA	COUNCIL OF FERRARA	non	oui	non
+cma:148238	en	Album	of	Miscellaneous Subjects	ALBUM	MISCELLANEOUS SUBJECTS	ALBUM OF MISCELLANEOUS SUBJECTS	non	non	non
+cma:148301	en	Naming	of	John	NAMING	JOHN	NAMING OF JOHN	non	non	oui
+cma:148967	en	Portrait	of	Louison Köhler	PORTRAIT	LOUISON KOHLER	PORTRAIT OF LOUISON KOHLER	non	non	non
+cma:149041	en	English Duke	of	Kingston	ENGLISH DUKE	KINGSTON	ENGLISH DUKE OF KINGSTON	non	non	non
+cma:149598	en	Lavanyavati	of	Upendra Bhanja	LAVANYAVATI	UPENDRA BHANJA	LAVANYAVATI OF UPENDRA BHANJA	non	non	non
+cma:150064	en	King	of	France	KING	FRANCE	KING OF FRANCE	non	oui	oui
+cma:150066	en	King	of	France	KING	FRANCE	KING OF FRANCE	non	oui	oui
+cma:150368	en	Book	of	Feathers	BOOK	FEATHERS	BOOK OF FEATHERS	non	oui	non
+cma:150706	en	God	of	Death	GOD	DEATH	GOD OF DEATH	non	oui	oui
+cma:150822	en	Mercy	of	God	MERCY	GOD	MERCY OF GOD	non	oui	oui
+cma:150955	en	Anthony	of	Padua	ANTHONY	PADUA	ANTHONY OF PADUA	non	non	oui
+cma:151028	en	Album	of	Landscape Paintings Illustrating Old Poems	ALBUM	LANDSCAPE PAINTINGS ILLUSTRATING OLD POEMS	ALBUM OF LANDSCAPE PAINTINGS ILLUSTRATING OLD POEMS	non	non	non
+cma:151028	en	Eight Eccentrics	of	Yangzhou	EIGHT ECCENTRICS	YANGZHOU	EIGHT ECCENTRICS OF YANGZHOU	non	non	non
+cma:151981	en	Collection	of	Calligraphy	COLLECTION	CALLIGRAPHY	COLLECTION OF CALLIGRAPHY	non	non	non
+cma:151981	en	Garden Manual	of	Painting	GARDEN MANUAL	PAINTING	GARDEN MANUAL OF PAINTING	non	non	non
+cma:151983	en	Collection	of	Calligraphy	COLLECTION	CALLIGRAPHY	COLLECTION OF CALLIGRAPHY	non	non	non
+cma:151983	en	Garden Manual	of	Painting	GARDEN MANUAL	PAINTING	GARDEN MANUAL OF PAINTING	non	non	non
+cma:152807	en	Dominican Order	of	Preachers	DOMINICAN ORDER	PREACHERS	DOMINICAN ORDER OF PREACHERS	non	non	non
+cma:152862	en	Festival	of	Diana	FESTIVAL	DIANA	FESTIVAL OF DIANA	non	oui	oui
+cma:153230	en	Tale	of	Genji	TALE	GENJI	TALE OF GENJI	non	non	non
+cma:153665	en	National Museum	of	Korea	NATIONAL MUSEUM	KOREA	NATIONAL MUSEUM OF KOREA	non	non	non
+cma:154710	en	Son	of	Heaven	SON	HEAVEN	SON OF HEAVEN	non	oui	oui
+cma:155612	en	Grosvenor School	of	Modern Art	GROSVENOR SCHOOL	MODERN ART	GROSVENOR SCHOOL OF MODERN ART	non	non	non
+cma:155623	en	Age	of	Enlightenment	AGE	ENLIGHTENMENT	AGE OF ENLIGHTENMENT	non	non	non
+cma:156060	en	Cleveland Museum	of	Art	CLEVELAND MUSEUM	ART	CLEVELAND MUSEUM OF ART	non	non	non
+cma:156060	en	Gift	of	Carol	GIFT	CAROL	GIFT OF CAROL	non	non	non
+cma:157354	en	Cleveland Museum	of	Art	CLEVELAND MUSEUM	ART	CLEVELAND MUSEUM OF ART	non	non	non
+cma:157354	en	Gift	of	Mr.	GIFT	MR	GIFT OF MR	non	non	oui
+cma:159197	en	Bureau	of	Mirrors	BUREAU	MIRRORS	BUREAU OF MIRRORS	non	non	non
+cma:159369	en	Cleveland Institute	of	Art	CLEVELAND INSTITUTE	ART	CLEVELAND INSTITUTE OF ART	non	non	non
+cma:160059	en	Arrows	of	Stress	ARROWS	STRESS	ARROWS OF STRESS	non	non	non
+cma:160821	en	Book	of	Hours	BOOK	HOURS	BOOK OF HOURS	non	oui	oui
+cma:160821	en	Good	of	Burgundy	GOOD	BURGUNDY	GOOD OF BURGUNDY	non	oui	non
+cma:161025	en	Album	of	Calligraphy	ALBUM	CALLIGRAPHY	ALBUM OF CALLIGRAPHY	non	non	non
+cma:161249	en	Genius	of	Lithography	GENIUS	LITHOGRAPHY	GENIUS OF LITHOGRAPHY	non	non	non
+cma:161249	en	Genius	of	Lithography	GENIUS	LITHOGRAPHY	GENIUS OF LITHOGRAPHY	non	non	non
+cma:161502	en	Handful	of	Grains Map	HANDFUL	GRAINS MAP	HANDFUL OF GRAINS MAP	non	non	non
+cma:161684	en	Scenes	of	Merrymaking	SCENES	MERRYMAKING	SCENES OF MERRYMAKING	non	non	non
+cma:161707	en	California School	of	Fine Arts	CALIFORNIA SCHOOL	FINE ARTS	CALIFORNIA SCHOOL OF FINE ARTS	non	non	non
+cma:162216	en	Surmananda Ragaputra	of	Hindol	SURMANANDA RAGAPUTRA	HINDOL	SURMANANDA RAGAPUTRA OF HINDOL	non	non	non
+cma:162320	en	Gospel	of	John	GOSPEL	JOHN	GOSPEL OF JOHN	non	oui	oui
+cma:162494	en	Son	of	Arjuna	SON	ARJUNA	SON OF ARJUNA	non	oui	non
+cma:163105	en	Album	of	Daoist	ALBUM	DAOIST	ALBUM OF DAOIST	non	non	non
+cma:163105	en	Buddhist Ten Kings	of	Hell	BUDDHIST TEN KINGS	HELL	BUDDHIST TEN KINGS OF HELL	non	non	non
+cma:163126	en	Album	of	Daoist	ALBUM	DAOIST	ALBUM OF DAOIST	non	non	non
+cma:163129	en	Album	of	Daoist	ALBUM	DAOIST	ALBUM OF DAOIST	non	non	non
+cma:163140	en	Album	of	Daoist	ALBUM	DAOIST	ALBUM OF DAOIST	non	non	non
+cma:163142	en	Album	of	Daoist	ALBUM	DAOIST	ALBUM OF DAOIST	non	non	non
+cma:163142	en	Buddhist Ten Kings	of	Hell	BUDDHIST TEN KINGS	HELL	BUDDHIST TEN KINGS OF HELL	non	non	non
+cma:163646	en	Mirror	of	Holiness	MIRROR	HOLINESS	MIRROR OF HOLINESS	non	non	non
+cma:163646	en	Society	of	Jesus	SOCIETY	JESUS	SOCIETY OF JESUS	non	non	oui
+cma:163667	en	Mirror	of	Holiness	MIRROR	HOLINESS	MIRROR OF HOLINESS	non	non	non
+cma:163800	en	Book	of	Hours	BOOK	HOURS	BOOK OF HOURS	non	oui	oui
+cma:163800	en	Opening	of	Terce	OPENING	TERCE	OPENING OF TERCE	non	non	non
+cma:163800	en	Duke Philip the Good	of	Burgundy	DUKE PHILIP THE GOOD	BURGUNDY	DUKE PHILIP THE GOOD OF BURGUNDY	non	non	non
+cma:163802	en	Book	of	Hours	BOOK	HOURS	BOOK OF HOURS	non	oui	oui
+cma:166624	en	Academy	of	Beaux	ACADEMY	BEAUX	ACADEMY OF BEAUX	non	non	non
+cma:166624	en	Royal Academy	of	Painting	ROYAL ACADEMY	PAINTING	ROYAL ACADEMY OF PAINTING	non	non	non
+cma:168484	en	Cleveland Institute	of	Art	CLEVELAND INSTITUTE	ART	CLEVELAND INSTITUTE OF ART	non	non	non
+cma:169043	en	Stones	of	Venice	STONES	VENICE	STONES OF VENICE	non	non	oui
+cma:169320	en	Earl	of	Shaftesbury	EARL	SHAFTESBURY	EARL OF SHAFTESBURY	non	non	non
+cma:169320	en	Later Lady Sturt	of	Crichel	LATER LADY STURT	CRICHEL	LATER LADY STURT OF CRICHEL	non	non	non
+cma:169320	en	Earl	of	Shaftesbury	EARL	SHAFTESBURY	EARL OF SHAFTESBURY	non	non	non
+cma:169347	en	Alexander	of	Macedon	ALEXANDER	MACEDON	ALEXANDER OF MACEDON	non	oui	oui
+cma:169751	en	Book	of	Hours	BOOK	HOURS	BOOK OF HOURS	non	oui	oui
+cma:169758	en	Bishop	of	Hildesheim	BISHOP	HILDESHEIM	BISHOP OF HILDESHEIM	non	non	non
+cma:170259	en	State	of	Connecticut	STATE	CONNECTICUT	STATE OF CONNECTICUT	non	non	non
+cma:170436	en	Portrait	of	Philip II	PORTRAIT	PHILIP II	PORTRAIT OF PHILIP II	non	non	non
+cma:170436	en	King	of	Spain	KING	SPAIN	KING OF SPAIN	non	oui	non
+cma:170765	en	Book	of	Kings	BOOK	KINGS	BOOK OF KINGS	non	oui	non
+cma:171296	en	Vale	of	Kashmir	VALE	KASHMIR	VALE OF KASHMIR	non	non	non
+cma:296873	en	Metropolitan Museum	of	Art	METROPOLITAN MUSEUM	ART	METROPOLITAN MUSEUM OF ART	non	non	non
+cma:298099	en	Countess Gertrude	of	Brunswick	COUNTESS GERTRUDE	BRUNSWICK	COUNTESS GERTRUDE OF BRUNSWICK	non	non	non
+cma:299440	en	Band	of	Cloud	BAND	CLOUD	BAND OF CLOUD	non	non	non
+cma:299517	en	View	of	Benten	VIEW	BENTEN	VIEW OF BENTEN	non	non	non
+cma:304604	en	Cleveland Institute	of	Art	CLEVELAND INSTITUTE	ART	CLEVELAND INSTITUTE OF ART	non	non	non
+cma:309922	en	Library	of	Babel	LIBRARY	BABEL	LIBRARY OF BABEL	non	non	oui
+cma:310126	en	Library	of	Babel	LIBRARY	BABEL	LIBRARY OF BABEL	non	non	oui
+cma:314454	en	Singh	of	Mewar	SINGH	MEWAR	SINGH OF MEWAR	non	non	non
+cma:314457	en	Maharaja Balwant Singh	of	Ratlam	MAHARAJA BALWANT SINGH	RATLAM	MAHARAJA BALWANT SINGH OF RATLAM	non	non	non
+cma:380089	en	Flat Dish Made	of	Marbled Clay	FLAT DISH MADE	MARBLED CLAY	FLAT DISH MADE OF MARBLED CLAY	non	non	non
+cma:380089	en	Poetic Pattern	of	Song Ware	POETIC PATTERN	SONG WARE	POETIC PATTERN OF SONG WARE	non	non	non
+cma:387702	en	Book	of	Kings	BOOK	KINGS	BOOK OF KINGS	non	oui	non
+cma:417469	en	South Side	of	Chicago	SOUTH SIDE	CHICAGO	SOUTH SIDE OF CHICAGO	non	non	non
+cma:417484	en	South Side	of	Chicago	SOUTH SIDE	CHICAGO	SOUTH SIDE OF CHICAGO	non	non	non
+cma:438262	en	African Commune	of	Bad Relevant Artists	AFRICAN COMMUNE	BAD RELEVANT ARTISTS	AFRICAN COMMUNE OF BAD RELEVANT ARTISTS	non	non	non
+cma:447809	en	Seifu	of	Great Japan	SEIFU	GREAT JAPAN	SEIFU OF GREAT JAPAN	non	non	non
+cma:520249	en	Industrial Center	of	Kyoto Prefecture	INDUSTRIAL CENTER	KYOTO PREFECTURE	INDUSTRIAL CENTER OF KYOTO PREFECTURE	non	non	non
+cma:520308	en	Industrial Center	of	Kyoto Prefecture	INDUSTRIAL CENTER	KYOTO PREFECTURE	INDUSTRIAL CENTER OF KYOTO PREFECTURE	non	non	non
+cma:539040	en	Five Cosmic Buddhas	of	Esoteric Buddhism	FIVE COSMIC BUDDHAS	ESOTERIC BUDDHISM	FIVE COSMIC BUDDHAS OF ESOTERIC BUDDHISM	non	non	non
+cma:540615	en	Onrush	of	Time	ONRUSH	TIME	ONRUSH OF TIME	non	non	oui
+cma:670790	en	Times	of	Day	TIMES	DAY	TIMES OF DAY	non	non	oui
+cma:677050	en	Times	of	Day	TIMES	DAY	TIMES OF DAY	non	non	oui
+cma:679059	en	God	of	War	GOD	WAR	GOD OF WAR	non	oui	non
+cma:684923	en	Queen	of	Spain	QUEEN	SPAIN	QUEEN OF SPAIN	non	oui	non
+cma:684923	en	Maria Anna	of	Neuburg	MARIA ANNA	NEUBURG	MARIA ANNA OF NEUBURG	non	non	non
+cma:690333	en	Book	of	Genesis	BOOK	GENESIS	BOOK OF GENESIS	non	oui	oui
+cma:693408	en	Kingdom	of	Naples	KINGDOM	NAPLES	KINGDOM OF NAPLES	non	oui	oui
+cma:697013	en	Lu Xun Academy	of	Arts	LU XUN ACADEMY	ARTS	LU XUN ACADEMY OF ARTS	non	non	non
+cma:90269	en	Studio	of	Lofty Rusticity	STUDIO	LOFTY RUSTICITY	STUDIO OF LOFTY RUSTICITY	non	non	non
+cma:94978	en	Amphora	of	Panathenaic Shape	AMPHORA	PANATHENAIC SHAPE	AMPHORA OF PANATHENAIC SHAPE	non	non	non
+cma:96120	en	Battle	of	Lake Erie	BATTLE	LAKE ERIE	BATTLE OF LAKE ERIE	non	non	non
+cma:96120	en	Battle	of	Lake Erie	BATTLE	LAKE ERIE	BATTLE OF LAKE ERIE	non	non	non
+cma:96122	en	Battle	of	Lake Erie	BATTLE	LAKE ERIE	BATTLE OF LAKE ERIE	non	non	non
+cma:96122	en	Battle	of	Lake Erie	BATTLE	LAKE ERIE	BATTLE OF LAKE ERIE	non	non	non
+cma:97797	en	Gates	of	Hell	GATES	HELL	GATES OF HELL	non	non	non
+cma:99816	en	Church	of	Notre	CHURCH	NOTRE	CHURCH OF NOTRE	non	oui	non

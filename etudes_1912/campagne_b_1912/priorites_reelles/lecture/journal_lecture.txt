@@ -1,0 +1,10 @@
+fragment 0 : 1000 textes, code 0, 1570 s
+
+fragment 1 : 1000 textes, code 0, 1571 s
+
+fragment 2 : 1000 textes, code 0, 1171 s
+
+fragment 3 : 1000 textes, code 0, 1151 s
+
+textes : 4000 ; statuts écrits : 4000 ; sans statut : 0 ; durée 1571 s
+  ok : 4000

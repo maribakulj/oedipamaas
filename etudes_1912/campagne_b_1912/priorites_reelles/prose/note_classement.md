@@ -1,0 +1,5 @@
+Lecture du classement. « Textes » = nombre de textes (sur 2 000 par langue) où la clé est lue ; les IC sont de Wilson, sur la part brute. Rang du critère A : (textes, S) décroissants, avec S ≥ 1 ; **121 clés** (FR 43, EN 78) le remplissent, ce qui est le plafond du critère A à ce seuil (≥ 3 textes) : au-delà, la couverture n'augmente plus (§ 9). Le critère E (hyp ≥ 1) n'ajoute qu'une clé hors A. Le critère B (groupes de taille fixe) n'est pas rejoué : les groupes nommés typés sont 15 clés, trop peu pour un rang.
+
+Les clés marquées « (?) » sont ambiguës dans la typologie (PARIS, GOD, RAPHAEL, FRANCIS, PAN…) : la décision n° 1 de § 11 dit comment les traiter. Les colonnes hyp valent « non mesuré » hors des 130 clés passées par la commande complète.
+
+Un biais de lecture : S est très variable à fréquence égale (LOUIS FR : 32 textes, S = 30 ; JESUS EN : 19 textes, S = 2 ; GOD EN : S = 258 mais hyp = 2 sur 35 textes). Le rang A ne dit pas si la désignation par cette clé peut *aboutir* ; hyp et l'inspection des notations visées le diraient.

@@ -1,0 +1,44 @@
+{
+ "textes": {
+  "fr": 2000,
+  "en": 2000
+ },
+ "textes_lus_ok": {
+  "fr": 2000,
+  "en": 2000
+ },
+ "textes_en_echec": 0,
+ "part_echec": 0.0,
+ "repli_unitaire": 0,
+ "faits_nom": 21359,
+ "faits_nom_par_langue": {
+  "fr": 6901,
+  "en": 14458
+ },
+ "cles_distinctes": {
+  "fr": 3464,
+  "en": 6553
+ },
+ "cles_au_moins_3_textes": {
+  "fr": 306,
+  "en": 779
+ },
+ "somme_poids": {
+  "fr": [
+   240030.000002719,
+   295552.00000400003
+  ],
+  "en": [
+   21879.999998573,
+   21879.999996644998
+  ]
+ },
+ "taille_effective_kish": {
+  "fr": 660.8755253071879,
+  "en": 1843.1578249614545
+ },
+ "textes_sans_aucun_nom": {
+  "fr": 365,
+  "en": 33
+ }
+}
