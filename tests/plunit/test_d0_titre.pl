@@ -37,7 +37,7 @@
     CE GROUPE EST UN TEST D'ACCEPTATION DU LOT (A1, revue C4), non un invariant permanent : il ne tourne que si OEDIPAMAAS_D0_ACCEPTATION=1 (sans
     elle, il le dit sur la sortie d'erreur). La CI permanente a le test différentiel (groupe sans_titre_differentiel), qui ne dépend d'aucune empreinte figée.
     CHAMPS EXCLUS de la comparaison, et pourquoi : `couts_ms` (durées en ms, varient d'une exécution à l'autre : mesuré, c'est le seul champ
-    qui varie) ; `protocole` (1.3 -> 1.4, A1 V1 : la référence date de la 1.3) ; `versions.regles` (empreinte des sources du moteur : elle change avec tout changement de code, dont celui de ce lot) ;
+    qui varie) ; `protocole` (1.3 -> 1.5 : la référence date de la 1.3) ; `lecture` et `versions.marqueurs_recit` (champs de la 1.5) ; `versions.regles` (empreinte des sources du moteur : elle change avec tout changement de code, dont celui de ce lot) ;
     `versions.reglages.index_perime` (présent seulement si la base a été acceptée périmée par OEDIPAMAAS_INDEX_PERIME). Le reste, `versions`
     comprise, doit être inchangé.
 
@@ -83,9 +83,10 @@ commande_pl(P) :- racine(R), directory_file_path(R, 'oedipamaas/socle/commande.p
 cles_d_avant([codes, complet, complet_diagnostic, couts_ms, diagnostic, document, ecartes, erreur, interruption,
               interruption_diagnostique, protocole, qualification, raisonneur, versions, usages_filtres, historique]).
 
-% champs_additifs(+Sortie, -Cles) : les clés de premier niveau de la ligne qui n'existaient pas avant
+% champs_additifs(+Sortie, -Cles) : les clés de premier niveau de la ligne qui n'existaient pas avant, hors `lecture` (protocole 1.5, D0-b : le genre et le mode
+% de la lecture, un champ de tout document du noyau qui a un texte de figure, qui ne dépend pas du titre)
 champs_additifs(Sortie, Cles) :-
-    dict_pairs(Sortie, _, Ps), pairs_keys(Ps, Ks), cles_d_avant(Av), subtract(Ks, Av, Cles).
+    dict_pairs(Sortie, _, Ps), pairs_keys(Ps, Ks), cles_d_avant(Av), subtract(Ks, [lecture|Av], Cles).
 
 % valeurs_additives(+Sortie, -Valeurs) : les valeurs de ces champs
 valeurs_additives(Sortie, Vs) :- champs_additifs(Sortie, Cs), findall(V, ( member(C, Cs), get_dict(C, Sortie, V) ), Vs).
@@ -120,7 +121,8 @@ declaration_exacte(Sortie, Titre) :- declaration_titre(Sortie, Titre).
 
 % les clés du manifeste d'AVANT ce lot (1.3) ; un compteur de documents sans description y est une clé de plus (C3 : « un compteur nommé »)
 cles_manifeste_d_avant([codes, codes_appui_lexical_direct_sans_appui_lexical, codes_omis_par_usage, couts_ms, documents, duree_s, entree, erreurs,
-                        incomplets, incomplets_diagnostiques, lignes_vides, protocole, raisonneur, sha256_sortie, versions]).
+                        incomplets, incomplets_diagnostiques, lignes_vides, protocole, raisonneur, sha256_sortie, versions,
+                        documents_par_ancrage]).      % documents_par_ancrage : le compteur de la 1.5 (D0-b), qui n'est pas celui des documents sans description
 % compteur_sans_description(+Manifeste, -N) : la valeur entière de la clé ajoutée au manifeste (le nom n'est pas fixé par l'amendement)
 compteur_sans_description(M, N) :-
     dict_pairs(M, _, Ps), pairs_keys(Ps, Ks), cles_manifeste_d_avant(Av), subtract(Ks, Av, [K]), get_dict(K, M, N), integer(N).
@@ -659,11 +661,11 @@ empreintes_de(Sortie, ref(Id, N, Es)) :-
 chemin_valeur(versions, V, versions/SK, W) :- is_dict(V), !, dict_pairs(V, _, Ps), member(SK-W, Ps).
 chemin_valeur(K, V, K, V).
 
-% CHAMPS EXCLUS (voir l'en-tête) : couts_ms ; protocole (1.3 -> 1.4, A1 V1) ; versions.regles ; versions.reglages.index_perime
+% CHAMPS EXCLUS (voir l'en-tête) : couts_ms ; protocole (1.3 -> 1.5) ; lecture (1.5) ; versions.regles ; versions.marqueurs_recit (1.5) ; versions.reglages.index_perime
 normaliser_figee(Sortie, Figee) :-
-    del(couts_ms, Sortie, S0), del(protocole, S0, S1),
+    del(couts_ms, Sortie, S00), del(lecture, S00, S0), del(protocole, S0, S1),
     (   get_dict(versions, S1, V), is_dict(V)
-    ->  del(regles, V, V1),
+    ->  del(regles, V, V0), del(marqueurs_recit, V0, V1),
         (   get_dict(reglages, V1, Rg), is_dict(Rg) -> del(index_perime, Rg, Rg1), V2 = V1.put(reglages, Rg1) ; V2 = V1 ),
         Figee = S1.put(versions, V2)
     ;   Figee = S1
@@ -967,7 +969,7 @@ derniere_ligne_json(Out, D) :-
 
 % ------------------------------------------------------------------------------------------------------------------
 % A1 (C4, côté CI) : test DIFFÉRENTIEL, sans empreinte figée. Pour des documents sans titre, plusieurs écritures équivalentes d'après la doc (R1 : le texte d'un
-% genre autre que titre est la description ; le genre par défaut est `inconnu`) ont la même sortie, aucun champ additif, et le protocole est la 1.4.
+% genre autre que titre est la description ; le genre par défaut est `inconnu`) ont la même sortie, aucun champ additif, et le protocole est la 1.5.
 
 docs_differentiel(Docs) :-
     donnees_ci_descriptions(Ds), findall(T, member(d(fr, T), Ds), TFr), findall(T, member(d(en, T), Ds), TEn),
@@ -993,7 +995,7 @@ test(des_ecritures_equivalentes_sans_titre_ont_la_meme_sortie_sans_champ_additif
               member(V, [a, b, c, d, e]), format(string(Iv), "diff|~w|~w|~w", [N, V, B]), par_id(Sorties, Iv, Sv),
               (   get_dict(erreur, Sv, E), E \== null -> Pb = erreur(Iv)
               ;   champs_additifs(Sv, Cs), Cs \== [] -> Pb = champ_additif(Iv, Cs)
-              ;   get_dict(protocole, Sv, P), P \== "1.4" -> Pb = protocole(Iv, P)
+              ;   get_dict(protocole, Sv, P), P \== "1.5" -> Pb = protocole(Iv, P)
               ;   sortie_sans_id(Sv, Fv), Fv \== Fa -> cles_ecart(Fv, Fa, Cles), Pb = difference(Iv, Cles) ) ),
             Problemes),
     rapporter(Problemes), assertion(Problemes == []).
@@ -1013,7 +1015,7 @@ test(le_differentiel_n_est_pas_vide) :-
 
 % la 1.3 se déduit de la 1.4 en retirant ses champs additifs ; la 1.2 en retirant en plus les champs de la 1.3 (docs/INTEGRATION_NOYAU.md, « Protocole 1.3 ») ;
 % la 1.1 en retirant en plus ceux de la 1.2 (usage par code, appui_lexical par preuve)
-en_version(L14, "1.3", L) :- sans_additifs(L14, L0), L = L0.put(protocole, "1.3").
+en_version(L14, "1.3", L) :- sans_additifs(L14, L00), del(lecture, L00, L0), L = L0.put(protocole, "1.3").       % `lecture` est un champ de la 1.5
 en_version(L14, "1.2", L) :-
     en_version(L14, "1.3", L0), del(complet_diagnostic, L0, L1), del(interruption_diagnostique, L1, L2),
     sur_codes(retirer_1_3, L2, L3), L = L3.put(protocole, "1.2").
@@ -1058,10 +1060,10 @@ mentionne(Es, Champ) :- member(erreur(Champ, _), Es), !.
 
 :- begin_tests(protocole_1_4, [condition(chaine_ou_saut(protocole_1_4))]).
 
-% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.4
-test(toute_ligne_porte_le_protocole_1_4) :-
+% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.5 (version écrite depuis D0-b)
+test(toute_ligne_porte_le_protocole_1_5) :-
     lot_declaration(S1), lot_equivalence(S2), docs_differentiel(_), append(S1, S2, Toutes),
-    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.4", get_dict(document, S, Id) ), Pbs),
+    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.5", get_dict(document, S, Id) ), Pbs),
     rapporter(Pbs), assertion(Pbs == []),
     assertion(Toutes \== []).
 
@@ -1115,7 +1117,9 @@ test(figure_avec_un_defaut_de_codes_calcules_est_refusee, [forall(defaut_figure(
     sortie_decl(champ_titre_fr, L0), erreurs_de(L0, E0), ok(E0 == [], L0),                                       % la ligne de départ est conforme
     mutation_figure(Nom, L0, L1),
     erreurs_de(L1, Es), ok(Es \== [], Nom-L1),                                                                   % refusée avec figure
-    del(figure, L1, L2), del(declarations, L2, L3), erreurs_de(L3, Es3),
+    del(figure, L1, L2), del(declarations, L2, L2b),
+    L3 = L2b.put(lecture, _{genre: "description", ancrage: "par_construction", strict: false}),       % un document analysé ordinaire porte `lecture` en 1.5 (D0-b)
+    erreurs_de(L3, Es3),
     ( Es3 == [] -> true ; format(user_error, "  contrôle ~w : mutation mal formée sans figure : ~p~n", [Nom, Es3]), fail ).
 
 % A2 (A1-1), positif : la forme correcte (toutes les listes vides, aucune interruption, omis nuls) est acceptée
