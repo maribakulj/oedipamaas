@@ -34,6 +34,12 @@ Le mode 0.4 est ce module. Ce qui change, par section du contrat :
                 (« Arbitrage de la tranche 2 » de NOYAU_0_4.md) : l'oracle n'a plus de variante de lecture ; ce qu'il
                 suppose encore est noté « LECTURE ».
 
+Campagne A, lot A3 (SPEC_CAMPAGNE_A.md, § 4.1 ; section 7 de ce module) : les extensions de l'oracle O1, toutes des interrupteurs ou des
+calculs de DIAGNOSTIC qui ne changent pas le comportement par défaut : INC-6^arête (`vue(..., inc6="arete")`), le critère A simulé
+(`choix="deux_phases"`), la recherche exhaustive d'une combinaison sans hypothèse, K⁻, les postulats employés par une preuve (AFF-1), les
+réfutations et leurs fondements, l'export d'une ligne JSON par cas (`analyser`, `exporter_jsonl`). Un cas hors du contrat lève `HorsContrat`.
+Les lectures que la spécification ne tranche pas sont notées « L-A3-n » dans la section 7.
+
 Termes. Un terme Prolog est : un entier, un atome (str), un composé (tuple `(nom, arg, ...)`), une liste (`Liste`).
 L'ordre standard de Prolog (`ko`) est : Var < Nombre < Atome < Chaîne < Composé ; les nombres par valeur, les
 atomes par point de code, les composés par arité, puis nom, puis arguments de gauche à droite. Les nœuds manipulés
@@ -183,6 +189,12 @@ class ErreurK(Exception):
 class KInvalide(ErreurK):
     """§ 6, INV-K5 (et INV-K1, INV-X1 pour les faits d'individus) : le K viole un invariant que le compilateur refuse. L'oracle le
     signale (`vue(..., tranche=2)` lève cette erreur) : il ne raisonne pas dessus."""
+
+
+class HorsContrat(ErreurK):
+    """Campagne A, lot A3 (SPEC_CAMPAGNE_A, § 4.1) : « tout repli silencieux est interdit : un cas hors du contrat lève une erreur
+    nommée ». Levée pour une option ou un cas que le contrat ne définit pas (un interrupteur de diagnostic inconnu, une règle de choix
+    inconnue, une analyse demandée hors de la tranche 2)."""
 
 
 class K04:
@@ -648,6 +660,88 @@ class K04:
         """i et j sont reliés par des alias quelconques (certains ou non) (ou i = j) : § 6, INC-5, D26 sur les candidats."""
         return j in self.comp_alias(i, False)
 
+    # --- campagne A, lot A3 : arêtes d'alias réfutées, K⁻, témoins de la distinction documentaire --------------
+    def alias_non_certain_paire(self, a, b) -> bool:
+        """La paire {a, b} n'est portée que par des faits `alias` non certains (SPEC_CAMPAGNE_A, § 2.0 : « une arête d'alias non
+        certaine »). Une paire dont l'une des deux orientations est un fait certain est une arête certaine."""
+        for x, y in ((a, b), (b, a)):
+            f = ("alias", x, y)
+            if (x, y) in self.ind_alias and f in self.fond and self.certain(f):
+                return False
+        return True
+
+    def aretes_refutees(self) -> frozenset:
+        """SPEC_CAMPAGNE_A, § 2.0 : une arête d'alias non certaine (U, V) est RÉFUTÉE si `certainement_distincts(U, V)` : les classes
+        d'alias certains de U et de V sont séparées par un `distincts` certain (`distincts_entre(U, V, True)`). Rend l'ensemble des
+        paires `frozenset({U, V})`. Les alias certains ne sont jamais réfutés (INV-K5)."""
+        cache = self._cache("aretes_refutees")
+        if "r" not in cache:
+            cache["r"] = frozenset(frozenset((a, b)) for (a, b) in self.ind_alias
+                                   if a != b and self.alias_non_certain_paire(a, b) and self.distincts_entre(a, b, True))
+        return cache["r"]
+
+    def comp_alias_arete(self, i) -> frozenset:
+        """La composante de i dans le graphe d'alias PRIVÉ DE SES ARÊTES RÉFUTÉES (SPEC_CAMPAGNE_A, § 2.3 : INC-6^arête, mode de
+        diagnostic). Les arêtes sont les faits `alias` visibles, non orientés, sauf les arêtes réfutées."""
+        cache = self._cache("comp_alias_arete")
+        if "c" not in cache:
+            refutees = self.aretes_refutees()
+            comp = {}
+            for (a, b) in self.ind_alias:
+                if frozenset((a, b)) in refutees:
+                    continue
+                u = comp.get(a, {a}) | comp.get(b, {b})
+                for x in u:
+                    comp[x] = u
+            cache["c"] = {k: frozenset(v) for k, v in comp.items()}
+        return cache["c"].get(i, frozenset({i}))
+
+    def sans_aretes_refutees(self):
+        """K⁻ (SPEC_CAMPAGNE_A, § 2.0) : K privé de ses alias non certains réfutés. « K et K⁻ ont les mêmes mondes admissibles. » Le
+        mode, les `retenu` et la table des clés sont ceux de K."""
+        refutees = self.aretes_refutees()
+        k = copy.copy(self)
+        retires = {(a, b) for (a, b) in self.ind_alias if frozenset((a, b)) in refutees}
+        k.fond = {f: v for f, v in self.fond.items() if not (f[0] == "alias" and (f[1], f[2]) in retires)}
+        k.ind_alias = frozenset(self.ind_alias - retires)
+        k._init_index()
+        return k
+
+    def temoins_distincts(self, i, j) -> list:
+        """Les faits `distincts(a, b, src)` CERTAINS entre les classes d'alias certains de i et de j (dans un sens ou dans l'autre), dans
+        l'ordre (source, fait) de l'ordre standard : le premier est le témoin canonique (NOYAU_0_4.md, § 6 : « Src la plus petite source
+        d'un fait `distincts/3` certain entre leurs classes d'alias certains »)."""
+        ci, cj = self.comp_alias(i, True), self.comp_alias(j, True)
+        res = [("distincts", a, b, src) for (a, b, src) in self.ind_distincts
+               if ("distincts", a, b, src) in self.fond and self.certain(("distincts", a, b, src))
+               and ((a in ci and b in cj) or (b in ci and a in cj))]
+        return sorted(res, key=lambda f: (ko(f[3]), ko(f)))
+
+    def chemin_alias_certain(self, i, j) -> list:
+        """Les faits `alias` d'un plus court chemin d'alias CERTAINS de i à j (liste vide si i = j), à départage par l'ordre standard des
+        nœuds. Chaque pas est nommé comme au § 6 (« `alias(A, B)` si ce fait est certain, sinon `alias(B, A)` s'il est certain »)."""
+        if i == j:
+            return []
+        voisins = {}
+        for (a, b) in self.ind_alias:
+            if a != b and ("alias", a, b) in self.fond and self.certain(("alias", a, b)):
+                voisins.setdefault(a, set()).add(b)
+                voisins.setdefault(b, set()).add(a)
+        vus, file = {i: (i,)}, [i]
+        for x in file:
+            for y in sorted(voisins.get(x, ()), key=ko):
+                if y not in vus:
+                    vus[y] = vus[x] + (y,)
+                    file.append(y)
+        if j not in vus:
+            raise ErreurK(("pas_de_chemin_certain", i, j))
+        chemin = vus[j]
+
+        def nom_du_pas(x, y):
+            fxy = ("alias", x, y)
+            return fxy if (x, y) in self.ind_alias and fxy in self.fond and self.certain(fxy) else ("alias", y, x)
+        return [nom_du_pas(x, y) for x, y in zip(chemin, chemin[1:])]
+
     def distincts_entre(self, i, j, certains: bool) -> bool:
         """`distincts(I1', I2', _)` entre deux individus alias de i et de j (« aux alias certains près » si `certains`, et par des
         faits certains ; sinon aux alias quelconques près, par des faits quelconques)."""
@@ -756,6 +850,12 @@ def remplace_type(atome, T):
     raise ValueError(atome)
 
 
+# les règles de choix d'une combinaison (`Ctx.choix`) : voir `Ctx.certification`
+CHOIX = ("premier", "min", "deux_phases")
+# les lectures d'INC-6 (`Ctx2.inc6`) : le contrat, puis le mode de diagnostic INC-6^arête (SPEC_CAMPAGNE_A, § 2.3)
+INC6_MODES = ("quelconques", "arete")
+
+
 @dataclass(frozen=True)
 class Neg:
     """Une négation qui touche un atome : l'assertion niée N, son mot W2, sa catégorie, la classe, la langue LA et le type T
@@ -802,7 +902,11 @@ class Ctx:
     def __init__(self, g: O.Graphe, K: K04, LT: str, LQ: str, inc=(1, 2, 3, 4), choix: str = "premier", passages=None):
         self.g, self.K, self.LT, self.LQ, self.inc = g, K, LT, LQ, tuple(inc)
         self.passages = passages or {}      # assertion -> passage (le graphe de l'oracle n'en porte pas) ; absent : « p »
-        self.choix = choix      # 'premier' : la première combinaison conjointe (§ 3.2) ; 'min' : la moins chargée (diagnostic)
+        if choix not in CHOIX:              # SPEC_CAMPAGNE_A, § 4.1 : un cas hors du contrat lève une erreur nommée, jamais un repli
+            raise HorsContrat(("choix_inconnu", choix))
+        # 'premier' : la première combinaison conjointe (§ 3.2) ; 'min' : la moins chargée (diagnostic) ;
+        # 'deux_phases' : le critère A simulé (POLITIQUE_PREFERENCE.md, § 6.1 bis ; décision F-26 : NON implémenté dans le noyau)
+        self.choix = choix
         self.memo = {}
 
     # --- états : réutilisés de 0.3 -------------------------------------------------------------------------
@@ -1165,9 +1269,10 @@ class Ctx:
         return None
 
     # --- la certification d'une sélection (§ 4.3, lot 4 de 0.3, § 3.2) -------------------------------------
-    def certification(self, atomes, contraintes, sigma):
-        """Rend None (non certifiable) ou (hypothèses triées, détail) : la première combinaison, dans l'ordre lexicographique
-        des atomes de la sélection, des candidats rangés, qui satisfait INC-1 à INC-4."""
+    def preparer_certification(self, atomes, contraintes, sigma):
+        """Les données d'une certification, avant le parcours des combinaisons : rend None (non certifiable) ou
+        (listes de candidats par atome, hypothèses des contraintes, prémisses des contraintes, classes tenues pour distinctes
+        (INC-6), justifications des contraintes [(contrainte, source ou None)])."""
         listes = []
         for a in atomes:
             c = self.candidats(a, sigma)
@@ -1178,7 +1283,7 @@ class Ctx:
                 if not c:
                     return None
             listes.append(c)
-        chyps, cprem, tenues = {}, [], []
+        chyps, cprem, tenues, sources = {}, [], [], []
         for x in contraintes:
             r = self.contrainte_certifiee(x, sigma)
             if r is None:
@@ -1187,7 +1292,13 @@ class Ctx:
             cprem.extend(r[1])
             if len(r) > 2 and r[2] is not None:
                 tenues.append(r[2])                    # tranche 2 : deux classes que la preuve tient pour distinctes (INC-6)
-        meilleur = None
+            sources.append((x, r[3] if len(r) > 3 else None))
+        return listes, chyps, cprem, tenues, sources
+
+    def combinaisons_valides(self, atomes, listes, chyps, cprem, tenues, sigma):
+        """TOUTES les combinaisons de candidats qui satisfont INC-1 à INC-6 (celles du contrat : INC-6 se contrôle sur la combinaison
+        entière, NOYAU_0_4.md, § 6), dans l'ordre lexicographique des atomes, des candidats rangés : des couples
+        (hypothèses triées, combinaison). C'est l'ensemble V de POLITIQUE_PREFERENCE.md, § 6.1."""
         for combi in self.combinaisons(atomes, listes, sigma):
             hyps = {}
             fusion(hyps, chyps)
@@ -1202,12 +1313,50 @@ class Ctx:
                 continue
             if self.inc_tranche_2(combi, tenues):
                 continue
-            res = (triee(hyps), combi)
+            yield (triee(hyps), combi)
+
+    def certification(self, atomes, contraintes, sigma):
+        """Rend None (non certifiable) ou (hypothèses triées, détail) : la première combinaison, dans l'ordre lexicographique
+        des atomes de la sélection, des candidats rangés, qui satisfait INC-1 à INC-4 (et INC-5, INC-6 en tranche 2).
+        `choix` : « premier » (le contrat) ; « min » (la moins chargée, diagnostic) ; « deux_phases » (le critère A simulé de
+        POLITIQUE_PREFERENCE.md, § 6.1 bis : la première combinaison SANS hypothèse s'il en existe, sinon la première)."""
+        prep = self.preparer_certification(atomes, contraintes, sigma)
+        if prep is None:
+            return None
+        listes, chyps, cprem, tenues, _ = prep
+        meilleur = None
+        for res in self.combinaisons_valides(atomes, listes, chyps, cprem, tenues, sigma):
             if self.choix == "premier":
                 return res
+            if self.choix == "deux_phases":
+                if not res[0]:
+                    return res
+                if meilleur is None:
+                    meilleur = res
+                continue
             if meilleur is None or len(res[0]) < len(meilleur[0]):
                 meilleur = res
         return meilleur
+
+    def existe_combinaison_nulle(self, atomes, contraintes, sigma) -> bool:
+        """RECHERCHE EXHAUSTIVE (SPEC_CAMPAGNE_A, § 2.4 et § 4.1) : existe-t-il une combinaison atteignable SANS hypothèse
+        (Hc = [], INC-1 à INC-6 satisfaites) ? Elle parcourt les combinaisons valides jusqu'à la première combinaison nulle, et ne
+        s'arrête PAS à la première combinaison valide (qui peut avoir des hypothèses : c'est l'incomplétude de F-26)."""
+        prep = self.preparer_certification(atomes, contraintes, sigma)
+        if prep is None:
+            return False
+        listes, chyps, cprem, tenues, _ = prep
+        if chyps:
+            return False
+        return any(not hyps for hyps, _ in self.combinaisons_valides(atomes, listes, chyps, cprem, tenues, sigma))
+
+    def toutes_les_combinaisons(self, atomes, contraintes, sigma) -> list:
+        """Toutes les combinaisons valides (hypothèses triées, combinaison), dans l'ordre du parcours ; [] si non certifiable."""
+        prep = self.preparer_certification(atomes, contraintes, sigma)
+        if prep is None:
+            return []
+        listes, chyps, cprem, tenues, _ = prep
+        return list(self.combinaisons_valides(atomes, listes, chyps, cprem, tenues, sigma))
 
     def inc_tranche_2(self, combi, tenues):
         """INC-5 et INC-6 (§ 6) : propres à la tranche 2 (`Ctx2`) ; en tranche 1, aucune."""
@@ -1330,6 +1479,14 @@ class Ctx2(Ctx):
     § 6, la négation d'un nom (D24) : `touche`, `nom_negation` ; la distinction documentaire certaine, seule à réfuter `meme` :
         `doc_certaine` ; `distincts(X,Y)` : établie, documentaire certaine, sinon `distinction_supposee` ; INC-5, INC-6 :
         `inc_tranche_2`."""
+
+    def __init__(self, g, K, LT, LQ, inc=(1, 2, 3, 4), choix="premier", passages=None, inc6="quelconques"):
+        super().__init__(g, K, LT, LQ, inc, choix, passages)
+        # SPEC_CAMPAGNE_A, § 2.3 : INC-6 lit les composantes d'alias QUELCONQUES (le contrat, défaut) ou, en DIAGNOSTIC seulement
+        # (« arete », instrument de mesure de F-3, décision Q-A5), celles du graphe d'alias privé de ses arêtes réfutées.
+        if inc6 not in INC6_MODES:
+            raise HorsContrat(("inc6_inconnu", inc6))
+        self.inc6 = inc6
 
     # --- les noms d'une classe -----------------------------------------------------------------------------
     def assertions_nom(self, r, etat_voulu: str) -> list:
@@ -1581,7 +1738,10 @@ class Ctx2(Ctx):
                 if r1 == r2 and ret1 and ret2 and not any(self.relies_inc5(i, j) for i in ret1 for j in ret2):
                     return ("INC-5", h1, h2)
         if tenues and 6 in self.inc:
-            comp = lambda ret: frozenset(K.comp_alias(i, False) for i in ret)
+            if self.inc6 == "arete":                     # DIAGNOSTIC (SPEC_CAMPAGNE_A, § 2.3) : composantes sans arête réfutée
+                comp = lambda ret: frozenset(K.comp_alias_arete(i) for i in ret)
+            else:
+                comp = lambda ret: frozenset(K.comp_alias(i, False) for i in ret)
             eff = {}
             for (h, r, ret) in appuis:
                 if ret:
@@ -1690,20 +1850,22 @@ class Ctx2(Ctx):
             r = sigma[c[1]]
             if self.interne_possible(r):
                 x, y = ("v", c[1]), ("v", c[2])          # § 6 : X et Y sont les termes de la requête, comme dans distinction_supposee/4
-                return ({("hyp", "designation", ("negation_autre_designation", ("meme", x, y))): set()}, [], None)
-            return ({}, [], None)
+                return ({("hyp", "designation", ("negation_autre_designation", ("meme", x, y))): set()}, [], None, "egalite")
+            return ({}, [], None, "egalite")
         r1, r2 = sigma[c[1]], sigma[c[2]]
         etablies = [(a, b) for a, b in O.distinction_etablie(self.g, r1, r2)
                     if not self.existence_niee(a) and not self.existence_niee(b)]
         if O.LECTURES["distinction_niee"] == "etablie_prime" and O.distinction_etablie(self.g, r1, r2) and not etablies:
             return None
-        cands = [(*self.hyps_existence([a, b]), (r1, r2)) for a, b in etablies]      # INC-6 : toute contrainte distincts, tout fondement
+        # le 4e élément de chaque candidat est la SOURCE de la justification de la contrainte (campagne A, AFF-1 : seule une distinction
+        # `documentaire` emploie des faits de K ; l'ordre de préférence à hypothèses égales est celui du § 6 : établie, documentaire, supposée)
+        cands = [(*self.hyps_existence([a, b]), (r1, r2), "etablie") for a, b in etablies]      # INC-6 : toute contrainte distincts, tout fondement
         if self.doc_certaine(r1, r2):
-            cands.append(({}, [], (r1, r2)))
+            cands.append(({}, [], (r1, r2), "documentaire"))
         if self.distinction_supposee(r1, r2):
             n1, n2 = triee(self.noms_de_classe(r1)), triee(self.noms_de_classe(r2))
             h = ("hyp", "identite", ("distinction_supposee", ("v", c[1]), ("v", c[2]), Liste(n1), Liste(n2)))
-            cands.append(({h: set()}, [], (r1, r2)))
+            cands.append(({h: set()}, [], (r1, r2), "supposee"))
         return min(cands, key=lambda p: (len(p[0]), tuple(ko(h) for h in triee(p[0])))) if cands else None
 
 
@@ -1718,6 +1880,7 @@ class Vue04(O.Vue):
     `preuves` : les preuves du résultat (point 11), dans l'ordre standard des termes `preuve/6` (voir `preuves_du_resultat`)."""
     details: list = field(default_factory=list)
     preuves: list = field(default_factory=list)
+    ctx: object = field(default=None, compare=False, repr=False)       # le contexte de l'évaluation (campagne A : `analyser`)
 
 
 def terme_formule(f):
@@ -1805,11 +1968,19 @@ def solutions_certifiables(ctx: Ctx, f) -> tuple:
 
 
 def vue(g: O.Graphe, K: K04, requete, LT: str, LQ: str, ancrage: bool = True, inc=None,
-        choix: str = "premier", passages=None, tranche: int = 1) -> Vue04:
+        choix: str = "premier", passages=None, tranche: int = 1, inc6: str = "quelconques") -> Vue04:
     """§ 4.4 de 0.3 : mêmes substitutions, mêmes classes, même tableau des statuts ; une requête mal formée lève `O.MalFormee`.
     `tranche=2` : individus et noms propres (§ 6, `Ctx2`) ; un K qui viole INV-K5 (ou INV-K1, INV-X1 d'un fait d'individu) lève
-    `KInvalide` : l'oracle le signale, il ne raisonne pas dessus."""
+    `KInvalide` : l'oracle le signale, il ne raisonne pas dessus.
+    Campagne A (SPEC_CAMPAGNE_A, § 4.1), interrupteurs de DIAGNOSTIC, jamais le comportement par défaut : `choix="deux_phases"` (le
+    critère A simulé, POLITIQUE_PREFERENCE.md, § 6.1 bis) ; `inc6="arete"` (INC-6^arête, § 2.3 : INC-6 calculée sur les composantes
+    du graphe d'alias privé de ses arêtes réfutées ; tranche 2 seulement). Une valeur inconnue, ou `inc6` hors de la tranche 2, lève
+    `HorsContrat` : jamais de repli silencieux."""
     f = requete
+    if inc6 not in INC6_MODES:
+        raise HorsContrat(("inc6_inconnu", inc6))
+    if inc6 != "quelconques" and tranche != 2:
+        raise HorsContrat(("inc6_hors_tranche_2", inc6))
     inc = tuple(inc) if inc is not None else ((1, 2, 3, 4) if tranche == 1 else (1, 2, 3, 4, 5, 6))     # INC-5, INC-6 : tranche 2
     defaut = O.defaut_de_forme(f)
     if defaut:
@@ -1818,7 +1989,7 @@ def vue(g: O.Graphe, K: K04, requete, LT: str, LQ: str, ancrage: bool = True, in
         erreurs = K.valider_individus()
         if erreurs:
             raise KInvalide(erreurs)
-    ctx = (Ctx2 if tranche == 2 else Ctx)(g, K, LT, LQ, inc, choix, passages)
+    ctx = Ctx2(g, K, LT, LQ, inc, choix, passages, inc6) if tranche == 2 else Ctx(g, K, LT, LQ, inc, choix, passages)
     sols, details = solutions_certifiables(ctx, f)
     contra, fausses, vraies_nc = [], [], []
     for sigma in O.substitutions_partielles(g, f):
@@ -1844,7 +2015,7 @@ def vue(g: O.Graphe, K: K04, requete, LT: str, LQ: str, ancrage: bool = True, in
         s = "ecartee"
     else:
         s = "inconnue"
-    return Vue04(s, sols, contra, vraies_nc, fausses, details, preuves_du_resultat(ctx, f, s, sols, details))
+    return Vue04(s, sols, contra, vraies_nc, fausses, details, preuves_du_resultat(ctx, f, s, sols, details), ctx)
 
 
 def statut(g, K, requete, LT, LQ, **kw) -> str:
@@ -3338,6 +3509,227 @@ def couverture_inc(n: int = 1500, graine: int = 20261206) -> dict:
             if statut(cas.g, cas.K, cas.f, cas.LT, cas.LQ, inc=inc) != base:
                 res[k] += 1
     return res
+
+
+
+# ---------------------------------------------------------------------------------------------------------
+# 7. Campagne A, lot A3 : les extensions de l'oracle O1 (SPEC_CAMPAGNE_A, § 4.1)
+# ---------------------------------------------------------------------------------------------------------
+#
+# Ajouts (aucun ne change le comportement par défaut de `vue`) :
+#   - INC-6^arête : `vue(..., tranche=2, inc6="arete")`, `K04.comp_alias_arete` (§ 2.3) ; instrument de mesure de F-3 (Q-A5), pas le contrat ;
+#   - le critère A simulé : `vue(..., choix="deux_phases")` (POLITIQUE_PREFERENCE.md, § 6.1 bis) ;
+#   - la recherche exhaustive : `Ctx.existe_combinaison_nulle`, `Ctx.toutes_les_combinaisons` (§ 2.4) ;
+#   - K⁻ : `K04.sans_aretes_refutees` (§ 2.0) ;
+#   - les postulats employés par une preuve : `postulats_de_solution` (AFF-1, NOYAU_0_4.md, B1) ;
+#   - les réfutations et leurs fondements : `fondements_refutation` ;
+#   - l'export d'une ligne JSON par cas : `analyser`, `exporter_jsonl`.
+#
+# LECTURES (la spécification est muette ; chacune est une question remontée à l'orchestrateur, voir le rapport du lot) :
+#   L-A3-1  AFF-1, faits d'une distinction documentaire : un fait de K n'est « employé » que s'il fonde la distinction : pour chaque clé des
+#           noms admissibles des deux classes, `exhaustif(designe(LT, C))` et chaque `designe(LT, C, I)` ; pour CHAQUE couple de candidats, le
+#           `distincts` certain témoin (le premier dans l'ordre (source, fait)) et un plus court chemin d'alias certains de chaque candidat à
+#           l'extrémité de ce témoin. B1 (NOYAU_0_4.md) ne nomme que « les désignations closes, leur exhaustivité, les `designe` et les alias
+#           certains qui la fondent » ; AFF-1 y ajoute les `distincts` certains. Le choix du témoin quand plusieurs faits certains fondent un
+#           même couple n'est pas dit : sans effet sur les postulats tant qu'un seul fait certain fonde chaque couple.
+#   L-A3-2  AFF-1, `exhaustif(designe(LT, C))` d'un appui de nom R1 : employé quand il est certain (c'est lui qui retire
+#           `designation_supposee`) ; jamais employé par R2 ni par « par la clé » (qui exige son absence).
+#   L-A3-3  Les postulats d'un résultat (`qualification.postulats`) : l'union de ceux de ses preuves (`preuves_du_resultat`) ; vide hors
+#           `etablie` et `etablie_sous_hypotheses`.
+#   L-A3-4  Une distinction `distincts(X, Y)` que fonde aussi le texte (« établie ») n'emploie aucun fait de K : l'ordre de préférence à
+#           hypothèses égales est celui du § 6 (« établie, documentaire certaine, sinon distinction_supposee »).
+
+def temoin_k_invalide(K: K04):
+    """Le terme `k_invalide(T)` d'un K refusé, ou None si K est accepté. NOYAU_0_4.md, § 6 : « INV-K5 se contrôle d'abord, puis INV-X1 ;
+    un K qui viole les deux lève l'erreur d'INV-K5. Dans chacune, le témoin est le premier dans l'ordre standard des termes. »"""
+    erreurs = K.valider_individus()
+    k5 = [("inv_k5", e[1], e[2]) for e in erreurs if e[0] == "INV-K5"]
+    x1 = [("inv_x1", e[1], e[2], e[3]) for e in erreurs if e[0] == "INV-X1"]
+    termes = k5 or x1
+    if termes:
+        return ("k_invalide", min(termes, key=cle_standard))
+    if erreurs:
+        raise ErreurK(("k_invalide_hors_contrat", erreurs[0]))      # INV-K1 ... : pas de témoin au contrat, jamais un repli
+    return None
+
+
+def postulats_de_faits(K: K04, faits) -> frozenset:
+    """Les identifiants P des faits dont le fondement est `postulat(P, _)`."""
+    return frozenset(K.fond[f][1] for f in faits if f in K.fond and K.fond[f][0] == "postulat")
+
+
+def faits_du_candidat(ctx: Ctx, c: Cand) -> list:
+    """Les faits de K qu'emploie un appui (AFF-1) : ceux des chemins cités (`Cand.faits`) ; pour un appui de nom R1, aussi
+    `exhaustif(designe(LT, C))` quand il est certain (L-A3-2)."""
+    fs = list(c.faits)
+    if c.lien and c.lien[0] == "designation":
+        fx = ("exhaustif", ("designe", ctx.LT, c.mot))
+        if ctx.K.exh_designe_certain(ctx.LT, c.mot):
+            fs.append(fx)
+    return fs
+
+
+def faits_de_separation(ctx: Ctx2, cles1, cles2) -> list:
+    """Les faits de K qui fondent une distinction documentaire entre deux ensembles de clés (L-A3-1) : pour chaque clé, l'exhaustivité de
+    sa désignation et chacun de ses `designe` ; pour chaque couple de candidats, le `distincts` certain témoin et un plus court chemin
+    d'alias certains de chaque candidat à l'extrémité de ce témoin."""
+    K, LT = ctx.K, ctx.LT
+    faits = set()
+    for c in set(cles1) | set(cles2):
+        faits.add(("exhaustif", ("designe", LT, c)))
+        faits.update(("designe", LT, c, i) for i in K.dom(LT, c))
+    for i in ctx.candidats_de(cles1):
+        for j in ctx.candidats_de(cles2):
+            temoins = K.temoins_distincts(i, j)
+            if not temoins:
+                raise ErreurK(("pas_de_distincts_certain", i, j))
+            t = temoins[0]
+            ci = K.comp_alias(i, True)
+            x, y = (t[1], t[2]) if t[1] in ci else (t[2], t[1])        # x relié à i, y relié à j
+            faits.add(t)
+            faits.update(K.chemin_alias_certain(i, x))
+            faits.update(K.chemin_alias_certain(j, y))
+    return sorted(faits, key=ko)
+
+
+def source_documentaire(ctx: Ctx2, r1, r2):
+    """`Src` de `documentaire(I1, I2, Src, Cles1, Cles2)` (NOYAU_0_4.md, § 6) : I1 et I2 les plus petits candidats des classes, Src la plus
+    petite source d'un fait `distincts/3` certain entre leurs classes d'alias certains."""
+    i1 = min(ctx.candidats_de(ctx.noms_adm(r1)), key=ko)
+    i2 = min(ctx.candidats_de(ctx.noms_adm(r2)), key=ko)
+    return ctx.K.temoins_distincts(i1, i2)[0][3]
+
+
+def faits_de_la_solution(ctx: Ctx, sel, sigma: dict, combi) -> list:
+    """Les faits de K qu'emploie une solution : ceux de ses appuis, et ceux de ses contraintes `documentaire`."""
+    faits = []
+    for c in combi:
+        faits.extend(faits_du_candidat(ctx, c))
+    for _, x in sel:
+        if O.est_atome(x) or x[0] != "distincts":
+            continue
+        r = ctx.contrainte_certifiee(x, sigma)
+        if r is not None and len(r) > 3 and r[3] == "documentaire":
+            r1, r2 = sigma[x[1]], sigma[x[2]]
+            faits.extend(faits_de_separation(ctx, ctx.noms_adm(r1), ctx.noms_adm(r2)))
+    return faits
+
+
+def postulats_de_solution(ctx: Ctx, sel, sigma: dict, combi) -> frozenset:
+    """AFF-1 : les postulats employés par la preuve d'une solution (faits de ses chemins cités, exhaustivités, et faits de ses contraintes
+    `documentaire`)."""
+    return postulats_de_faits(ctx.K, faits_de_la_solution(ctx, sel, sigma, combi))
+
+
+def raisons_negatives(ctx: Ctx, f, sigma: dict) -> list:
+    """Les appuis négatifs d'une formule de valeur (·, 1) pour σ : « et » : chaque conjoint nié ; « ou » : tous ; un atome : sa négation
+    certaine ; `meme` : la distinction établie, documentaire ou interne. Chaque raison : un dict {nature, ...} ; une raison documentaire
+    porte sa source et les postulats des faits qui la fondent (AFF-3, G-5 : la sortie du noyau ne les porte pas aujourd'hui)."""
+    if f[0] in ("et", "ou"):
+        vs = [(e, ctx.valeur_formule(e, sigma)) for e in f[1]]
+        concernes = [e for e, (_, n) in vs if n] if f[0] == "et" else [e for e, _ in vs]
+        return [r for e in concernes for r in raisons_negatives(ctx, e, sigma)]
+    if O.est_atome(f):
+        nature = "nom_nie_certain" if f[0] == "nom" else "negation_certaine"
+        return [{"nature": nature, "atome": pl(terme_formule(f))}]
+    if f[0] == "meme" and isinstance(ctx, Ctx2):
+        r1, r2 = sigma[f[1]], sigma[f[2]]
+        raisons = []
+        if O.distinction_etablie(ctx.g, r1, r2):
+            raisons.append({"nature": "distinction_etablie", "postulats": []})
+        if ctx.doc_certaine(r1, r2):
+            n1, n2 = ctx.noms_adm(r1), ctx.noms_adm(r2)
+            raisons.append({"nature": "documentaire", "source": source_documentaire(ctx, r1, r2),
+                            "postulats": sorted(postulats_de_faits(ctx.K, faits_de_separation(ctx, n1, n2)), key=ko)})
+        if r1 == r2 and ctx.interne_certaine(r1):
+            K, LT = ctx.K, ctx.LT
+            for c1, c2 in itertools.combinations(sorted(ctx.noms_adm(r1)), 2):
+                if (K.dom_certain(LT, c1) and K.dom_certain(LT, c2)
+                        and ctx.pairs_certainement_distincts(K.dom(LT, c1), K.dom(LT, c2))):
+                    raisons.append({"nature": "documentaire_interne",
+                                    "postulats": sorted(postulats_de_faits(ctx.K, faits_de_separation(ctx, {c1}, {c2})), key=ko)})
+                    break
+        return raisons
+    return [{"nature": "contrainte_niee", "contrainte": pl(terme_formule(f))}]
+
+
+def fondements_refutation(ctx: Ctx, f, sigma: dict) -> dict:
+    """Une réfutation de f pour σ : ses raisons et l'union des postulats qu'elles emploient (AFF-3)."""
+    raisons = raisons_negatives(ctx, f, sigma)
+    postulats = sorted({p for r in raisons for p in r.get("postulats", [])}, key=ko)
+    return {"sigma": dict(sorted(sigma.items())), "raisons": raisons, "postulats": postulats}
+
+
+def _sigma_dict(sg) -> dict:
+    return dict(sorted(dict(sg).items()))
+
+
+def _classe(hyps) -> str:
+    """POLITIQUE_PREFERENCE.md, § 6.1 bis : la classe `vraie` n'est rendue que pour une preuve sans hypothèse."""
+    return "sous_hypotheses" if hyps else "vraie"
+
+
+def _resume_vue(v: Vue04) -> dict:
+    """Le résumé d'une vue de variante (statut, certifications : σ, classe, hypothèses)."""
+    return {"statut": v.statut,
+            "certifications": sorted(({"sigma": _sigma_dict(sg), "classe": _classe(h), "hypotheses": [pl(x) for x in h]}
+                                      for _, sg, h in v.certifiables), key=lambda d: (sorted(d["sigma"].items()), d["hypotheses"]))}
+
+
+def analyser(g: O.Graphe, K: K04, requete, LT: str, LQ: str, passages=None) -> dict:
+    """Le calcul de O1 pour un cas de la tranche 2 (SPEC_CAMPAGNE_A, § 4.1), en un dict JSON-able (`exporter_jsonl` : une ligne par cas) :
+    statut ; pour chaque certification : σ, classe, hypothèses, postulats employés, existence d'une combinaison nulle (recherche
+    exhaustive), incomplétude ; postulats du résultat (union de ceux de ses preuves) ; statut sous le critère A simulé, sous INC-1 à
+    INC-5 (sans INC-6), sous INC-6^arête ; arêtes réfutées et résultats sous K⁻ ; réfutations et leurs fondements.
+    Un K invalide rend {"erreur": "k_invalide", "temoin": ...} ; une requête mal formée {"erreur": "mal_formee"} : jamais de repli."""
+    base = {"mode": K.mode, "langues": {"texte": LT, "requete": LQ}, "requete": O.pl_formule(requete)}
+    try:
+        v = vue(g, K, requete, LT, LQ, tranche=2, passages=passages)
+    except O.MalFormee as e:
+        return dict(base, erreur="mal_formee", defaut=str(e))
+    except KInvalide:
+        return dict(base, erreur="k_invalide", temoin=pl(temoin_k_invalide(K)[1]))
+    ctx = v.ctx
+    certifs, postulats_preuves = [], []
+    for ((sel, sg, hyps), combi) in zip(v.certifiables, v.details):
+        sigma = dict(sg)
+        atomes = [x for _, x in sel if O.est_atome(x)]
+        contraintes = [x for _, x in sel if not O.est_atome(x)]
+        nulle = (not hyps) or ctx.existe_combinaison_nulle(atomes, contraintes, sigma)
+        postulats = postulats_de_solution(ctx, sel, sigma, combi)
+        certifs.append({"selection": [[list(ch), pl(terme_formule(x))] for ch, x in sel], "sigma": _sigma_dict(sg),
+                        "classe": _classe(hyps), "hypotheses": [pl(h) for h in hyps],
+                        "postulats": sorted(postulats, key=ko), "combinaison_nulle_existe": nulle,
+                        "incomplete": bool(hyps) and nulle})
+        if v.statut == "etablie_sous_hypotheses" or (v.statut == "etablie" and not hyps):
+            postulats_preuves.append(postulats)
+    kmoins = K.sans_aretes_refutees()
+    vm = vue(g, kmoins, requete, LT, LQ, tranche=2, passages=passages)
+    return dict(
+        base, statut=v.statut,
+        certifications=sorted(certifs, key=lambda d: (sorted(d["sigma"].items()), d["hypotheses"], d["selection"])),
+        postulats=sorted(frozenset().union(*postulats_preuves), key=ko) if postulats_preuves else [],
+        incompletudes=sum(1 for c in certifs if c["incomplete"]),
+        statut_critere_a=vue(g, K, requete, LT, LQ, tranche=2, choix="deux_phases", passages=passages).statut,
+        statut_sans_inc6=vue(g, K, requete, LT, LQ, tranche=2, inc=(1, 2, 3, 4, 5), passages=passages).statut,
+        statut_inc6_arete=vue(g, K, requete, LT, LQ, tranche=2, inc6="arete", passages=passages).statut,
+        aretes_refutees=sorted(sorted(p, key=ko) for p in K.aretes_refutees()),
+        k_moins=_resume_vue(vm),
+        refutations=[fondements_refutation(ctx, requete, dict(sg)) for sg in v.fausses])
+
+
+def exporter_jsonl(cas, chemin: str, prefixe: str = "cas") -> int:
+    """Écrit une ligne JSON par cas (`analyser`, plus l'identifiant `prefixe`-i) ; `cas` : des `Cas04` de la tranche 2. Rend le nombre de
+    lignes. Le format commun d'entrée des cas (lot A2) n'est pas encore défini : cet export est celui de O1 seulement."""
+    import json
+    n = 0
+    with open(chemin, "w", encoding="utf-8") as f:
+        for i, c in enumerate(cas):
+            rec = {"id": f"{prefixe}-{i}"}
+            rec.update(analyser(c.g, c.K, c.f, c.LT, c.LQ))
+            f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
+            n += 1
+    return n
 
 
 if __name__ == "__main__":

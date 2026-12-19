@@ -8,8 +8,9 @@
     Par défaut : le lecteur C7, puis codage.pl et le noyau 0.4 (le vérificateur certifie chaque preuve), sortie « noyau-0.4 »,
     qui se dit non qualifiée pour la production. Avec --raisonneur historique-t1t2 : l'ancien chemin (T1/T2), une baseline
     historique dont la sortie d'origine est gardée telle quelle dans le champ « historique ». Les deux chemins écrivent le
-    protocole 1.3 (protocole.pl ; la 1.0 de noyau-0.3, la 1.1 et la 1.2 restent valides pour le validateur ; docs/USAGES_SORTIE.md pour
-    les usages ; docs/INTEGRATION_NOYAU.md, « Protocole 1.3 », pour la complétude décisionnelle et diagnostique, F-27) ; chaque ligne écrite est contrôlée par son validateur avant d'être donnée.
+    protocole 1.4 (protocole.pl ; la 1.0 de noyau-0.3, la 1.1, la 1.2 et la 1.3 restent valides pour le validateur ; docs/USAGES_SORTIE.md pour
+    les usages ; docs/INTEGRATION_NOYAU.md, « Protocole 1.3 », pour la complétude décisionnelle et diagnostique, F-27, et « Protocole 1.4 »
+    pour le titre comme déclaration, F-37) ; chaque ligne écrite est contrôlée par son validateur avant d'être donnée.
 
     Le K du noyau : --k historique (par défaut : l'adaptateur du K historique, WordNet et WOLF, sans aucune convention ; la
     convention D30 de la comparaison avec 0.3 n'est active qu'avec --k-convention d30, et versions.k_mode la dit) ou
@@ -37,7 +38,10 @@
     que le point d'entrée)
 */
 :- module(oedipamaas, [ analyser_documents/3,  % +Base, +Documents (dicts), -Resultats (dicts)
-                        texte_et_titre/3,      % +Document, -Texte analysé, -Fin du titre (0 sans titre)
+                        texte_et_titre/3,      % +Document, -Texte analysé, -Fin du titre (0 sans titre) : CHEMIN HISTORIQUE et outils, jamais le noyau
+                        texte_de_figure/2,     % +Document, -Texte de figure (le chemin du noyau ; échoue s'il n'y en a pas) : F-37
+                        declaration_de_titre/2, % +Document, -Déclaration de titre rendue telle quelle (échoue s'il n'y en a pas) : F-37
+                        declaration_titre_texte/2, % +Document, -Le texte de genre titre, s'il y a aussi un champ titre et qu'il en diffère : F-37, A1 V3
                         main/1,                % +Argv : la commande (socle/commande.pl)
                         charger_requetes/2,    % +Base, -Statut : requetes_index par son .qlf (valide, ou régénéré)
                         controler_index_requetes/1,  % +Base : l'index a été produit par le code chargé, ou refus (index_perime)
@@ -137,6 +141,7 @@ usage(Texte) :-
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
   --entree, --sortie   un lot : un document JSON par ligne ; SORTIE.jsonl et SORTIE.manifeste.json
   --genre G            le genre des documents sans genre : titre, cartel, notice, description, savant, inconnu (par défaut)
+                       (noyau : avec le genre titre, le texte est le titre de l'œuvre, rendu tel quel dans `declarations`, jamais lu)
   --raisonneur R       noyau (par défaut : le noyau 0.4, non qualifié pour la production) ou historique-t1t2 (la baseline)
   --k K                le K du noyau : historique (par défaut : WordNet et WOLF par l'adaptateur du K historique, sans aucune
                        convention) ou le dossier d'un K compilé (construire.pl), refusé s'il n'est pas chargeable
@@ -362,13 +367,25 @@ charger_k_compile(Dossier, Opts, DirK, k{module: connaissances_k, version: Versi
 
 % --- Le lot ------------------------------------------------------------------------------------------------------------------
 
+% A2, C1 restreint au noyau : le chemin historique (gelé) garde en mode --texte l'item de 16e54e6, sans passer par lire_entree/3 (un texte
+% blanc donne alors erreur_historique, code 0). Le noyau n'accepte que ce que lire_entree/3 accepte.
 lancer(texte(T), L, Ctx, Code) :-
     atom_string(T, S),
-    Item = item(1, ok(_{id: "texte", texte: S, langue: L, genre: Ctx.genre, options: _{}})),
+    (   Ctx.raisonneur == historique
+    ->  Item = item(1, ok(_{id: "texte", texte: S, langue: L, genre: Ctx.genre, options: _{}})), Refus = non
+    ;   atom_string(L, LS), atom_string(Ctx.genre, GS),
+        % A1, C1 : le mode --texte du noyau n'accepte que ce que lire_entree/3 accepte (le même refus que le lot : texte_absent pour un texte blanc)
+        lire_entree(_{id: "texte", texte: S, langue: LS, genre: GS}, R, Ctx.genre),
+        (   R = ok(Doc) -> Item = item(1, ok(Doc)), Refus = non
+        ;   R = erreur(Cd, Ch, Msg), Item = item(1, erreur("texte", Cd, Ch, Msg)), Refus = oui
+        )
+    ),
     preparer(Ctx, [Item], Vs, _, Prep),
     une_ligne(Prep, Ctx, Vs, Item, Ligne-_),
     ecrire_ligne(current_output, Ligne),
-    code_de_sortie([Ligne], Code).
+    code_de_sortie([Ligne], Code0),
+    % une entrée refusée en mode --texte du noyau est un échec de la commande : code 1 (comme avant le lot D0, où le texte blanc faisait échouer main)
+    (   Refus == oui -> Code is max(1, Code0) ; Code = Code0 ).
 lancer(lot(E, S), _, Ctx, Code) :-
     get_time(T0),
     (   catch(lire_entree_jsonl(E, Ctx, Items, Vides), error(existence_error(source_sink, _), _), fail)
@@ -393,7 +410,9 @@ lancer(lot(E, S), _, Ctx, Code) :-
     verifier_manifeste(M),
     setup_call_cleanup(open(FM, write, Mo, [encoding(utf8)]), json_write_dict(Mo, M, [width(80)]), close(Mo)),
     N = Compte.documents, Ne = Compte.erreurs,
-    Ms is round(1000 * Duree / max(1, N)),
+    % A1, C3 : la durée par document ne compte pas les documents sans description (rien n'y a été analysé)
+    NAnalyses is N - Compte.sans_description,
+    (   NAnalyses =:= 0 -> Ms = 0 ; Ms is round(1000 * Duree / NAnalyses) ),
     json_write_dict(current_output, _{documents: N, erreurs: Ne, incomplets: M.incomplets, ms_par_document: Ms,
                                        chargement_ms: M.couts_ms.chargement}, [width(0)]), nl,
     Code = Compte.code.
@@ -403,11 +422,11 @@ ecrire_et_compter(Out, Ligne-Mes, C0, C) :-
     ecrire_ligne(Out, Ligne), flush_output(Out),
     compter_ligne(Ligne, Mes, C0, C).
 
-% Le compte du lot (les seules choses que le manifeste et le résumé lisent des lignes) : documents, erreurs, incomplets, codes par
+% Le compte du lot (les seules choses que le manifeste et le résumé lisent des lignes) : documents, erreurs, incomplets, sans_description (A1, C3), codes par
 % statut, couts (par phase, la liste des valeurs mesurées : les agrégats de phase en ont besoin, médiane comprise : un petit nombre par
 % document, jamais une ligne), langues des documents, code de sortie, sans_appui (les codes écrits d'usage appui_lexical_direct sans appui
 % lexical, protocole 1.2), omis (la liste des classe-somme des omis par classe, des documents qui ont l'option usages ; omis_de_ligne/3).
-compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: []}) :-
+compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, sans_description: 0, statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: []}) :-
     findall(P-[], ( phases_couts(Phs), member(P, Phs) ), Cs).
 
 compter_ligne(L, Mes, C0, C) :-
@@ -427,14 +446,16 @@ compter_ligne(L, Mes, C0, C) :-
     aggregate_all(count, ( get_dict(codes, L, Cs2), is_list(Cs2), member(C2, Cs2), get_dict(usage, C2, U2), usage_sans_appui_lexical(U2) ), Sa1),
     Sa is C0.sans_appui + Sa1,
     omis_de_ligne(L, C0.omis, Omis),
-    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis}).
+    (   get_dict(figure, L, "sans_description") -> Nsd is C0.sans_description + 1 ; Nsd = C0.sans_description ),
+    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, sans_description: Nsd, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis}).
 
 ajouter_statut(S, Ps0, Ps) :-
     (   select(S-N0, Ps0, Ps1) -> N is N0 + 1, Ps = [S-N|Ps1] ; Ps = [S-1|Ps0] ).
 
 % les valeurs de la phase des documents mesurés (les documents sans erreur)
 ajouter_couts(L, Mes, P-Vs0, P-Vs) :-
-    (   Mes = m(Couts, _), get_dict(erreur, L, null), get_dict(P, Couts, V), number(V) -> Vs = [V|Vs0] ; Vs = Vs0 ).
+    % A1, C3 : un document sans description (rien n'a été analysé) n'entre pas dans les agrégats de coûts : il est compté à part
+    (   Mes = m(Couts, _), get_dict(erreur, L, null), \+ get_dict(figure, L, _), get_dict(P, Couts, V), number(V) -> Vs = [V|Vs0] ; Vs = Vs0 ).
 
 verifier_manifeste(M) :-
     atom_json_dict_ecrit(M, M1), valider_manifeste(M1, Es),
@@ -705,8 +726,8 @@ echauffer_langue(L, T, KInfo) :-
     ( KInfo == aucun -> domain_error(k_du_noyau, aucun) ; true ),
     udpipe:analyser_lot([T], L, [Phrases]),
     interpretation:interpreter(T, L, inconnu, 0, Phrases, Fs0),
-    dit_par_le_titre(0, Fs0, Fs), assertions:valider(Fs, []),
-    codage:coder(L, Fs, indexe, [budget(100), k(KInfo.module)], Codes),
+    assertions:valider(Fs0, []),
+    codage:coder(L, Fs0, indexe, [budget(100), k(KInfo.module)], Codes),
     kctx_de(KInfo.module, KInfo.usage, KCtx),
     codes_vers_json(L, reglage(100, 1, []), Codes, KCtx, _).
 
@@ -911,16 +932,23 @@ lecture_par_langue(Items, Analyses) :-
     list_to_assoc(Analyses0, Analyses).
 
 analyse_de_langue(Items, L, As) :-
-    findall(N-T, ( member(item(N, ok(D)), Items), get_dict(langue, D, L), texte_et_titre(D, T, _) ), Paires),
+    % F-37 : seul le texte de figure est lu (texte_de_figure/2) ; un titre n'est jamais analysé. Un document sans texte de figure (titre
+    % seul, ou texte de genre titre) n'est pas envoyé à l'analyseur : son entrée est N-sans_description (R5)
+    findall(N-T, ( member(item(N, ok(D)), Items), get_dict(langue, D, L), texte_de_figure(D, T) ), Paires),
+    findall(N-sans_description, ( member(item(N, ok(D)), Items), get_dict(langue, D, L), \+ texte_de_figure(D, _) ), Sans),
     pairs_keys_values(Paires, Ns, Ts), length(Ns, Nb),
-    get_time(T0),
-    (   catch(udpipe:analyser_lot(Ts, L, Ps), Err, ( message_texte(Err, Msg), Ps = erreur(Msg) ))
-    ->  true
-    ;   Ps = erreur("l'analyseur a échoué")
-    ),
-    get_time(T1), Part is (T1 - T0) / max(1, Nb),
-    (   Ps = erreur(Msg1) -> findall(N-erreur(Msg1), member(N, Ns), As)
-    ;   findall(N-analyse(P, Part), ( nth1(I, Ns, N), nth1(I, Ps, P) ), As)
+    (   Ts == []
+    ->  As = Sans                                    % aucun texte à lire dans cette langue : l'analyseur n'est pas appelé
+    ;   get_time(T0),
+        (   catch(udpipe:analyser_lot(Ts, L, Ps), Err, ( message_texte(Err, Msg), Ps = erreur(Msg) ))
+        ->  true
+        ;   Ps = erreur("l'analyseur a échoué")
+        ),
+        get_time(T1), Part is (T1 - T0) / max(1, Nb),
+        (   Ps = erreur(Msg1) -> findall(N-erreur(Msg1), member(N, Ns), As0)
+        ;   findall(N-analyse(P, Part), ( nth1(I, Ns, N), nth1(I, Ps, P) ), As0)
+        ),
+        append(As0, Sans, As)
     ).
 
 ligne_noyau(Ctx, Vs, _, item(_, erreur(Id, Code, Champ, Msg)), Ligne-m(erreur)) :- !,
@@ -933,10 +961,26 @@ ligne_noyau(Ctx, Vs, Analyses, item(N, ok(Doc)), Ligne-Mes) :-
 traiter_un_noyau(Ctx, Vs0, Doc, A, L, Mes) :-
     % la langue du texte et celle des requêtes du document (le noyau lit les requêtes compilées dans la langue du document)
     atom_string(Doc.langue, LS), Vs = Vs0.put(langues, _{texte: LS, requete: LS}),
-    traiter_un_noyau_(Ctx, Vs, Doc, A, L, Mes).
+    traiter_un_noyau_(Ctx, Vs, Doc, A, L0, Mes),
+    avec_declaration(Doc, L0, L).
+
+% F-37 : la déclaration de titre du document, rendue telle quelle (sans analyse), dans le champ additif `declarations` ({titre, titre_texte?}) ;
+% absente (aucun champ) quand le document n'a pas de titre : la sortie d'un document sans titre ne change pas d'un octet
+avec_declaration(Doc, L0, L) :-
+    (   declaration_de_titre(Doc, T)
+    ->  (   declaration_titre_texte(Doc, Tt) -> Decl = _{titre: T, titre_texte: Tt} ; Decl = _{titre: T} ),
+        L = L0.put(declarations, Decl)
+    ;   L = L0
+    ).
 
 traiter_un_noyau_(Ctx, Vs, Doc, erreur(Msg), L, m(erreur)) :- !,
     ligne_en_erreur(Ctx, Vs, Doc.id, analyse_impossible, langue, Msg, L).
+% R5 (F-37) : un document sans texte de figure (titre seul, ou texte de genre titre sans description) : ni lecteur ni noyau, aucun code,
+% rien d'interrompu ; la sortie dit « figure : sans_description »
+traiter_un_noyau_(Ctx, Vs, Doc, sans_description, L, m(Couts, 0.0)) :- !,
+    diagnostic_du_document(Ctx, Doc, Diag),
+    mapmap_ms([lecture-0.0, compilation-0.0, indexation-0.0, raisonnement-0.0, verification-0.0], Couts),
+    document_du_calcul(Ctx, Vs, Doc, sans_description, 0, lecture, Couts, Diag, L).
 traiter_un_noyau_(Ctx, Vs, Doc, analyse(Phrases, Part), L, Mes) :-
     remettre_couts,
     delai_du_document(Ctx, Doc, Delai), budget_du_document(Ctx, Doc, Budget),
@@ -981,6 +1025,13 @@ document_du_calcul(_, Vs, Doc, ok(Codes0, Ecartes, SansSuff, Complet, Cause, Pha
     enveloppe(Doc.id, "noyau-0.4", Q, Vs,
               _{complet: Complet, complet_diagnostic: CompletDiag, interruption: Int, interruption_diagnostique: IntDiag,
                 codes: Codes, ecartes: Ec, diagnostic: Dg, couts_ms: Couts, erreur: null}.put(Filtres), L).
+document_du_calcul(_, Vs, Doc, sans_description, _, _, Couts, Diag, L) :- !,
+    qualification_du_noyau(Q),
+    diagnostic_de_sortie(Diag, [], [], Dg),
+    usages_du_document(Doc, [], Codes, Filtres),
+    enveloppe(Doc.id, "noyau-0.4", Q, Vs,
+              _{complet: true, complet_diagnostic: true, interruption: null, interruption_diagnostique: null,
+                codes: Codes, ecartes: [], diagnostic: Dg, couts_ms: Couts, erreur: null, figure: "sans_description"}.put(Filtres), L).
 document_du_calcul(_, Vs, Doc, interrompu(Phase), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     atom_string(Phase, PhaseS),
@@ -1046,11 +1097,14 @@ phase_d_interruption(P, S) :- ( phases_interruption(Ps), memberchk(P, Ps) -> ato
 calcul_noyau(Ctx, Doc, Phrases, Budget, Delai, Diag, Res) :-
     catch(calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, Diag, Res), soft(Phase), Res = interrompu(Phase)).
 calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
-    texte_et_titre(Doc, Texte, FinTitre), get_dict(langue, Doc, L), get_dict(genre, Doc, G),
+    % F-37 : le processus de figure ne reçoit que le texte de figure (texte_de_figure/2) ; le titre n'y est jamais : FinTitre vaut 0 et
+    % dit_par_le_titre/3 n'est plus appelé (aucune assertion de modalité titre)
+    texte_de_figure(Doc, Texte), get_dict(langue, Doc, L), get_dict(genre, Doc, G0),
+    genre_de_lecture(Ctx, G0, G),
     nb_setval(phase_courante, lecture),
     get_time(T0),
-    (   soft_appel(lecture, interpretation:interpreter(Texte, L, G, FinTitre, Phrases, Fs0))
-    ->  dit_par_le_titre(FinTitre, Fs0, Fs), assertions:valider(Fs, Err)
+    (   soft_appel(lecture, interpretation:interpreter(Texte, L, G, 0, Phrases, Fs))
+    ->  assertions:valider(Fs, Err)
     ;   Err = lecteur_en_echec, Fs = []
     ),
     get_time(T1), ajouter_cout(lecture_propre, T1 - T0),
@@ -1208,7 +1262,13 @@ valider_ligne(Ctx, Vs, L0, Ligne) :-
         format(string(M), "sortie non conforme au protocole (~d erreur(s)) : ~w : ~s", [N, Champ, Msg]),
         print_message(error, format("~s", [M])),
         ( get_dict(document, L0, Id) -> true ; Id = null ),
-        ligne_en_erreur(Ctx, Vs, Id, sortie_non_conforme, Champ, M, Ligne)
+        ligne_en_erreur(Ctx, Vs, Id, sortie_non_conforme, Champ, M, Ligne1),
+        % A1, C8 : la ligne d'un document qui a un titre garde sa déclaration, si la ligne ainsi complétée est elle-même conforme
+        (   get_dict(declarations, L0, Decl), Ligne2 = Ligne1.put(declarations, Decl),
+            atom_json_dict_ecrit(Ligne2, Ligne2J), valider_sortie(Ligne2J, [])
+        ->  Ligne = Ligne2
+        ;   Ligne = Ligne1
+        )
     ).
 
 % le dict tel que le relira un client : écrit en JSON puis relu
@@ -1244,7 +1304,7 @@ manifeste_du_lot(Ctx, Vs, Entree, Sortie, Compte, Vides, ChargementMs, Duree, M)
     ),
     M = _{protocole: P0, raisonneur: Rn, versions: Vm, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
           incomplets_diagnostiques: Nd, lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H,
-          codes_appui_lexical_direct_sans_appui_lexical: SansAppui}.put(OmisLot).
+          codes_appui_lexical_direct_sans_appui_lexical: SansAppui, documents_sans_description: Compte.sans_description}.put(OmisLot).
 
 % omis_du_lot(+Lignes, -Dict) : _{codes_omis_par_usage: {classe: n}}, toujours écrit : la somme des `omis` des documents du lot, une clé par
 % classe non retenue dans au moins un document (sa valeur peut être 0), dans l'ordre de présentation ; {} si aucun document du lot n'a
@@ -1323,6 +1383,32 @@ texte_et_titre(D, T, FinTitre) :-
     string_length(Ti, FinTitre),
     (   De == "" -> T = Ti ; atomic_list_concat([Ti, '. ', De], A), atom_string(A, T) ).
 texte_et_titre(D, T, 0) :- ( champ(D, description, T) -> true ; champ(D, texte, T) ).
+% A1, V2 : le genre `titre` qualifie le champ `texte` ; il ne gouverne jamais la lecture d'une description. Une description d'un document
+% de genre titre est lue avec le genre que le document aurait sans ce genre : le genre par défaut de la commande (--genre), ou inconnu si
+% ce défaut est lui-même titre. Les autres genres passent tels quels.
+genre_de_lecture(Ctx, G0, G) :-
+    (   G0 == titre -> ( Ctx.genre == titre -> G = inconnu ; G = Ctx.genre ) ; G = G0 ).
+
+% F-37 (décision de la propriétaire, Q-R1 (a)) : un titre est une déclaration rendue telle quelle ; il n'entre pas dans le processus de figure.
+%   texte_de_figure(+Doc, -T) : le texte que le lecteur et le noyau reçoivent : « description » s'il est présent et non vide ; sinon « texte »,
+%     sauf si le genre effectif du document est titre (le texte est alors le titre). Jamais le champ « titre ». Échoue s'il n'y en a pas.
+%   declaration_de_titre(+Doc, -T) : « titre » s'il est présent et non vide ; sinon « texte » si le genre effectif est titre. Si les deux
+%     existent, la déclaration est le champ « titre », et le texte de genre titre (qui n'est pas une description) est rendu à part
+%     (declaration_titre_texte/2 ; docs/INTEGRATION_NOYAU.md).
+%   Le genre effectif est celui du document (lire_entree/3 y a déjà mis le genre par défaut quand il n'en a pas).
+texte_de_figure(D, T) :-
+    (   champ(D, description, T0) -> T = T0
+    ;   \+ genre_titre(D), champ(D, texte, T0) -> T = T0
+    ).
+declaration_de_titre(D, T) :-
+    (   champ(D, titre, T0) -> T = T0
+    ;   genre_titre(D), champ(D, texte, T0) -> T = T0
+    ).
+%   declaration_titre_texte(+Doc, -T) : A1, V3 : quand le document a le champ « titre » ET un « texte » de genre titre, ce texte, s'il diffère
+%     du champ après le retrait des espaces de bord ; il est rendu dans declarations.titre_texte. Échoue sinon.
+declaration_titre_texte(D, T) :-
+    champ(D, titre, Ti), genre_titre(D), champ(D, texte, T), T \== Ti.
+genre_titre(D) :- get_dict(genre, D, G), ( G == titre ; G == "titre" ), !.
 champ(D, K, V) :- get_dict(K, D, V0), string(V0), split_string(V0, "", " \t\n", [V]), V \== "".
 
 resultat(Vs, ParLangue, D, R) :-
