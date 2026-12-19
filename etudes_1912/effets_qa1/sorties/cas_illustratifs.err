@@ -1,0 +1,3 @@
+Warning: /home/user/brouillon/effets_qa1/cas_illustratifs.pl:31:
+Warning:    Redefined static procedure main/0
+Warning:    Previously defined at /home/user/brouillon/effets_qa1/mesure_requetes.pl:107

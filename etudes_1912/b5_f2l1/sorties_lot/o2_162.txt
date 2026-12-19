@@ -1,0 +1,6 @@
+162 instances
+48 verdict Pi_tous, Pi_vide, K- Pi_tous, mêmes mondes K/K-, clôtures, alias : ('vraie', 'vraie', 'vraie', True, 'att', ('connaissance_contestee',))
+96 verdict Pi_tous, Pi_vide, K- Pi_tous, mêmes mondes K/K-, clôtures, alias : ('vraie', 'vraie', 'vraie', True, 'att', ('connaissance_non_attestee',))
+9 verdict Pi_tous, Pi_vide, K- Pi_tous, mêmes mondes K/K-, clôtures, alias : ('vraie', 'vraie', 'vraie', True, 'post', ('connaissance_contestee',))
+9 verdict Pi_tous, Pi_vide, K- Pi_tous, mêmes mondes K/K-, clôtures, alias : ('vraie', 'vraie', 'vraie', True, 'post', ('connaissance_non_attestee',))
+exemple : ('g_f8_17120001_00015@complet', {'nb_mondes': 3, 'nb_vrai': 3, 'nb_faux': 0, 'temoin_vrai': {'iota': {'i_a': 'p0', 'i_b': 'p0', 'i_c': 'p0', 'i_d': 'p1'}, 'rho': {'e1': 'p0'}, 'D': {'en/JAMES': ['p0'], 'en/STEPHEN': ['p0']}}, 'temoin_faux': None, 'vide': False, 's_vraie': True, 's_fausse': False, 'verdict': 'vraie', 'id': 'g_f8_17120001_00015', 'statut': 'evalue', 'sigma': {'x': 'e1'}, 'pi': ['p_ksa_1', 'p_ksa_2', 'p_ksa_3', 'p_ksa_4', 'p_ksa_5']})

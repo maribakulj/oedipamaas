@@ -1,0 +1,6 @@
+attestees_seules f2_l1 : non_certifiee
+attestees_seules l1_trois : non_certifiee
+attestees_seules inc6_direct : non_certifiee
+attestees_seules inc6_chemin : non_certifiee
+attestees_seules inc6_direct_non_vide : etablie
+attestees_seules chemin_sans_arete : non_certifiee

@@ -1,0 +1,4 @@
+reference inc6_direct : K etablie ; K- non_certifiee
+reference inc6_chemin : K etablie ; K- non_certifiee
+reference inc6_direct_non_vide : K etablie ; K- non_certifiee
+reference f2_l1 : K etablie ; K- non_certifiee

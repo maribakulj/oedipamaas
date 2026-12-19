@@ -1,0 +1,41 @@
+instances complet : 3000
+K plus fort que K- (noyau, ce lot) : 162 ; égal à la liste O1 du 17/12 : True
+etablie sous K : 640
+C_E = depend : 162 ; ensemble = K plus fort : True
+vérificateur rejette la preuve de K sous K- : 162 ; = C_E : True
+C_C = contamine : 162 ; C_E ⊆ C_C : True
+C_X = depend : 162 ; indetermine : 0 ; C_E(INC-5) ⊆ C_X ⊆ C_C : True
+C_C sans C_E (chemin réfuté sans arête réfutée retirable) : 0
+part de C_E parmi les etablie : 162/640 = 25.3 % [22.1 ; 28.8]
+part de C_E parmi les instances à conflit : 162/2429 = 6.7 % [5.7 ; 7.7]
+107 (('chemin', 'b4'), 'non_certifiee', '-')
+110 (('chemin', 'distincts'), 'inconnue', '-')
+162 (('chemin', 'inc5'), 'etablie', 'd(depend,depend,contamine')
+193 (('chemin', 'inc6'), 'non_certifiee', '-')
+118 (('chemin', 'meme'), 'non_certifiee', '-')
+85 (('chemin', 'neutre'), 'etablie', 'd(independant,independant,sain')
+145 (('direct', 'b4'), 'non_certifiee', '-')
+147 (('direct', 'distincts'), 'inconnue', '-')
+167 (('direct', 'inc5'), 'non_certifiee', '-')
+230 (('direct', 'inc6'), 'non_certifiee', '-')
+168 (('direct', 'meme'), 'non_certifiee', '-')
+99 (('direct', 'neutre'), 'etablie', 'd(independant,independant,sain')
+71 (('direct_par_pas_certain', 'b4'), 'non_certifiee', '-')
+67 (('direct_par_pas_certain', 'distincts'), 'inconnue', '-')
+87 (('direct_par_pas_certain', 'inc5'), 'non_certifiee', '-')
+103 (('direct_par_pas_certain', 'inc6'), 'non_certifiee', '-')
+57 (('direct_par_pas_certain', 'meme'), 'non_certifiee', '-')
+39 (('direct_par_pas_certain', 'neutre'), 'etablie', 'd(independant,independant,sain')
+46 (('sans_conflit', 'b4'), 'etablie_sous_hypotheses', 'd(independant,independant,sain')
+46 (('sans_conflit', 'distincts'), 'inconnue', '-')
+58 (('sans_conflit', 'inc5'), 'etablie', 'd(independant,independant,sain')
+67 (('sans_conflit', 'inc6'), 'non_certifiee', '-')
+46 (('sans_conflit', 'meme'), 'etablie_sous_hypotheses', 'd(independant,independant,sain')
+35 (('sans_conflit', 'neutre'), 'etablie', 'd(independant,independant,sain')
+274 (('saul', 'inc6'), 'non_certifiee', '-')
+38 (('symetrique', 'b4'), 'etablie', 'd(independant,independant,sain')
+36 (('symetrique', 'distincts'), 'inconnue', '-')
+58 (('symetrique', 'inc5'), 'etablie', 'd(independant,independant,sain')
+75 (('symetrique', 'inc6'), 'non_certifiee', '-')
+39 (('symetrique', 'meme'), 'etablie', 'd(independant,independant,sain')
+27 (('symetrique', 'neutre'), 'etablie', 'd(independant,independant,sain')

@@ -1,0 +1,155 @@
+Rapport de construction de K (spécification 0.2 ; construire 0.2 (verticale))
+
+Empreinte de K : c80c51fc03bbad899bc6b2f40bc7668d79a7efdcbe0669614927f74a737dd402
+Mode : complet (NOYAU_0_4.md, § 1.4 ; attestees_seules : seuls les faits certains ; un (langue, catégorie, clé) dont un sens n est pas certain est retenu et ne garde que ses sens certains (point 10) ; complet : toutes les relations non rejetées, avec leur fondement, et les sens ouverts ouvert(Id))
+Usage : tests
+  (un jugement vient d un relecteur d essai : ce K ne sert qu aux tests)
+Configuration : synthetique_a complet
+Périmètre restreint : true ; lexique partiel (NOYAU_0_4.md, point 13 : un mot sans sens/4 peut avoir des sens hors du périmètre), langues traitées déclarées : [en,fr]
+
+Comptes des termes de K
+  alias_k/5 : 12
+  alignement/10 : 290
+  cle/5 : 1420
+  cle_ambigue_k/3 : 6
+  concept/5 : 185
+  designe_k/4 : 60
+  distinction_individus_k/5 : 8
+  distincts_k/5 : 8
+  entree/6 : 1420
+  exhaustif_designe_k/3 : 19
+  familles_editoriales_k/1 : 1
+  fichier/5 : 11
+  fondement_k/2 : 2792
+  hierarchie_documentaire_k/4 : 186
+  inclusion_k/5 : 96
+  individu/3 : 30
+  individu_k/3 : 30
+  jugement/10 : 26
+  k_nomme/6 : 1
+  lexicalisation_k/7 : 696
+  lexique_partiel_k/1 : 2
+  licence/5 : 5
+  mode_k/1 : 1
+  ouvert_k/6 : 2023
+  perimetre_restreint_k/1 : 1
+  pivot_k/1 : 1
+  postulat/6 : 8
+  qualification/5 : 1010
+  regle_passage/7 : 1
+  regle_statut/3 : 1
+  relation/6 : 1017
+  relation_individus_k/5 : 20
+  ressource/6 : 5
+  sans_appui_k/6 : 9
+  sens_ouvert_k/6 : 1109
+  vote/6 : 172
+
+Comptes de la construction
+  aat_aretes_retenues : 186
+  aat_concepts_retenus : 91
+  aat_etiquettes_retenues : 310
+  aat_sens_ouverts : 59
+  compiler_alias : 12
+  compiler_alias_non_certains : 4
+  compiler_cles_ambigues_rapport : 6
+  compiler_designe : 60
+  compiler_distincts : 8
+  compiler_distincts_non_certains : 2
+  compiler_e1_langue_cle_liberes : 16
+  compiler_exhaustifs : 0
+  compiler_exhaustifs_designation : 19
+  compiler_exhaustivites_designation_non_conformes : 0
+  compiler_exhaustivites_non_conformes : 0
+  compiler_fondements : 2792
+  compiler_hierarchie_documentaire : 186
+  compiler_hyperonymies_hors_domaine : 0
+  compiler_inclusions : 96
+  compiler_lexicalisations : 696
+  compiler_lexique_partiel : 2
+  compiler_mots_retenus : 0
+  compiler_postulats_retenus : 0
+  compiler_regle_exhaustivite_hors_domaine : 0
+  compiler_relations_d_individus_non_attestees : 6
+  compiler_sans_appui : 9
+  compiler_sens_ouverts : 2028
+  compiler_sens_ouverts_visibles : 2023
+  construire_cles_de_l_extrait : 497
+  dbnary_dump_lu : 1
+  dbnary_entrees_ciblees : 281
+  dbnary_entrees_lues : 307
+  dbnary_entrees_retenues : 281
+  dbnary_liens_traduction_sens_lus : 467
+  dbnary_traductions_en_lues : 629
+  dbnary_traductions_retenues : 582
+  dbnary_traductions_sans_sens : 181
+  dbnary_triplets_lus : 8191
+  qualifier_jugements : 26
+  qualifier_qualifications : 1010
+  qualifier_relations_contestees : 2
+  transformer_alignements : 290
+  transformer_cles : 1420
+  transformer_formes_suspectes : 0
+  transformer_votes : 172
+  valider_violations : 63
+  wolf_lignes_entete : 1
+  wolf_lignes_hors_selection : 4411
+  wolf_lignes_lues : 4562
+  wolf_sens_ouverts : 702
+  wordnet_graines_trouvees : 17
+  wordnet_lignes_de_licence : 29
+  wordnet_sens_ouverts : 348
+  wordnet_synsets_lus : 1128
+  wordnet_synsets_retenus : 94
+  compiler_e1_liberes(en) : 16
+  compiler_mots_retenus_langue(en) : 0
+  compiler_mots_retenus_langue(fr) : 0
+  motif('http://www.w3.org/ns/lemon/vartrans#lexicalRel') : 34
+
+Inventaires de sens (NOYAU_0_4.md, E1 : par langue)
+  (langue, clé) retenus (mode attestees_seules ; inventaire de sens non attesté ; seuls les sens certains restent visibles) : 0
+    langue en : 0 retenus
+    langue fr : 0 retenus
+  (langue, clé) libérés par E1 (inventaire tout certain dans sa langue, non certain dans une autre de la même clé) : 16
+    langue en : 16 libérés
+    langue fr : 0 libérés
+  sens ouverts, non attestés (hors de l extrait, ou entrées et sens de DBnary sans lexicalisation non rejetée) : 2028 (visibles : 2023)
+  postulats retenus avec une clé retenue : 0
+  exhaustifs compilés : 0 (déclarations non conformes à l inventaire, INV-X2 : 0)
+  exhaustifs de désignation compilés (source déclarée seulement, NOYAU_0_4.md, § 6) : 19 (déclarations non conformes à Dom(L, Cle), INV-X2 : 0)
+  fondements attestee : 486
+  fondements postulat : 6
+  fondements connaissance_non_attestee : 2298
+  fondements connaissance_contestee : 2
+  (langue, clé) visibles du noyau : 528
+  clés ambiguës, rapport seulement (NOYAU_0_4.md, § 6 : plus aucun alias ni distinction n est filtré par elles) : 6 (dont 2 aussi lemme d une ressource importée)
+
+Hors de l extraction (nœuds anonymes, § 6.3)
+  dbnary_fr : http://www.w3.org/ns/lemon/vartrans#lexicalRel : 34
+    raison : relation lexicale réifiée vers une entrée imbriquée sans identifiant stable (spec. § 8.5)
+
+Anomalies et avertissements, rapportés et gardés tels quels
+  dbnary_fr : date_modification_posterieure : dcterms:modified 2026-11-30Z posterieure au telechargement 2026-11-28 (gardee telle quelle)
+  construire : usage : tests
+
+Limite déclarée : pour l archive zip (AAT), l empreinte d un membre est celle de ses octets décompressés tels que lus ; celle de l archive est calculée à part, avant puis après toutes les lectures, et comparée.
+
+Temps et mémoire par opération (pic de mémoire résidente cumulé du processus, en Ko)
+  k1_wordnet : 0.10 s réel, 0.15 s CPU, pic 20736 Ko
+  k1_wolf : 0.06 s réel, 0.07 s CPU, pic 20736 Ko
+  k1_aat : 0.09 s réel, 0.08 s CPU, pic 20880 Ko
+  k1_dbnary : 0.15 s réel, 0.14 s CPU, pic 23624 Ko
+  k1_wordnet_sens_ouverts : 0.06 s réel, 0.08 s CPU, pic 25876 Ko
+  k1_wolf_sens_ouverts : 0.03 s réel, 0.04 s CPU, pic 25876 Ko
+  k1_aat_sens_ouverts : 0.02 s réel, 0.02 s CPU, pic 25876 Ko
+  k2_transformer : 0.06 s réel, 0.06 s CPU, pic 25876 Ko
+  k3_qualifier : 0.01 s réel, 0.01 s CPU, pic 25876 Ko
+  k4_compiler : 0.09 s réel, 0.09 s CPU, pic 28704 Ko
+  k3_valider : 0.10 s réel, 0.10 s CPU, pic 30216 Ko
+
+Violations primaires : 0 ; dérivées : 0
+Signalements de données (INV-N1, N2, N3, ID3 : toujours rapportés, ne donnent pas le code 1) : 63
+  INV-N1 : 0 primaires, 0 dérivées, 55 signalements
+  INV-N2 : 0 primaires, 0 dérivées, 8 signalements
+
+Le détail de chaque violation est dans violations.pl.

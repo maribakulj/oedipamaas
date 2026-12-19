@@ -1,0 +1,108 @@
+=== forme b fr-fr [GONTRAN,IVON]
+  graphe : [entite(e1,homme,p_1),nom(n1,e1,gontran,p_2),nom(n2,e1,ivon,p_3)]
+  requete : et([nom(v(x),['GONTRAN']),nom(v(x),['IVON'])])
+  [connaissances_k] statut etablie_sous_hypotheses (complet)
+    preuve : sigma [v(x)-e1]
+      hypotheses [hyp(designation,designation_supposee(n1,'GONTRAN',['GONTRAN'])),hyp(designation,designation_supposee(n2,'IVON',['IVON']))]
+      appui nom(v(x),['GONTRAN']) (n1) lien designation_par_cle('GONTRAN')
+      appui nom(v(x),['IVON']) (n2) lien designation_par_cle('IVON')
+      critere_b5 : d(depend,depend,contamine,[inc5(e1,[i07],[i09]),inc5c(e1,[i07],[i09]),inc5x(e1,[i07],[i09])])
+  [kmoins] statut non_certifiee (complet)
+    element : [v(x)-e1]
+=== forme b en-en [HILDEGARDE,IVON]
+  graphe : [entite(e1,homme,p_1),nom(n1,e1,hildegarde,p_2),nom(n2,e1,ivon,p_3)]
+  requete : et([nom(v(x),['HILDEGARDE']),nom(v(x),['IVON'])])
+  [connaissances_k] statut etablie_sous_hypotheses (complet)
+    preuve : sigma [v(x)-e1]
+      hypotheses [hyp(connaissance_contestee,connaissance(alias(i08,i09),prov_k([rel('rel:6fd040e9847ac5d6a7290d2b')],['jug:5fba6c9ed4c42df4851fa0cd','jug:c982fddd2e7abdbd8172c5ee']),conditions(toutes,essai)))]
+      appui nom(v(x),['HILDEGARDE']) (n2) lien designation('IVON',i09,[[i09,i08]])
+      appui nom(v(x),['IVON']) (n2) lien designation('IVON',i09,[[i09]])
+      critere_b5 : d(independant,independant,contamine,[inc5c(e1,[i09],[i09])])
+  [kmoins] statut etablie_sous_hypotheses (complet)
+    preuve : sigma [v(x)-e1]
+      hypotheses [hyp(connaissance_contestee,connaissance(alias(i08,i09),prov_k([rel('rel:6fd040e9847ac5d6a7290d2b')],['jug:5fba6c9ed4c42df4851fa0cd','jug:c982fddd2e7abdbd8172c5ee']),conditions(toutes,essai)))]
+      appui nom(v(x),['HILDEGARDE']) (n2) lien designation('IVON',i09,[[i09,i08]])
+      appui nom(v(x),['IVON']) (n2) lien designation('IVON',i09,[[i09]])
+=== forme c fr-fr [CADOC,DAGOBERT]
+  graphe : [entite(e1,homme,p_1),nom(n1,e1,cadoc,p_2),entite(e2,homme,p_4),nom(n2,e2,dagobert,p_5),distinct(e1,e2)]
+  requete : et([nom(v(x),['CADOC']),nom(v(y),['DAGOBERT']),distincts(v(x),v(y))])
+  [connaissances_k] statut non_certifiee (complet)
+    element : [v(x)-e1,v(y)-e2]
+    element : [v(x)-e2,v(y)-e1]
+  [kmoins] statut etablie_sous_hypotheses (complet)
+    preuve : sigma [v(x)-e1,v(y)-e2]
+      hypotheses [hyp(designation,designation_supposee(n1,'CADOC',['CADOC']))]
+      appui nom(v(x),['CADOC']) (n1) lien designation_par_cle('CADOC')
+      appui nom(v(y),['DAGOBERT']) (n2) lien designation('DAGOBERT',i04,[[i04]])
+      distincts(v(x),v(y)) contrainte(etablie(distinct(e1,e2)))
+=== forme c en-en [HILDEGARDE,IVON]
+  graphe : [entite(e1,homme,p_1),nom(n1,e1,hildegarde,p_2),entite(e2,homme,p_4),nom(n2,e2,ivon,p_5),distinct(e1,e2)]
+  requete : et([nom(v(x),['HILDEGARDE']),nom(v(y),['IVON']),distincts(v(x),v(y))])
+  [connaissances_k] statut non_certifiee (complet)
+    element : [v(x)-e1,v(y)-e2]
+    element : [v(x)-e2,v(y)-e1]
+  [kmoins] statut non_certifiee (complet)
+    element : [v(x)-e1,v(y)-e2]
+    element : [v(x)-e2,v(y)-e1]
+=== forme d fr-fr [CADOC,DAGOBERT]
+  graphe : [entite(e1,homme,p_1),nom(n1,e1,cadoc,p_2),entite(e2,homme,p_4),nom(n2,e2,dagobert,p_5)]
+  requete : et([nom(v(x),['CADOC']),nom(v(y),['DAGOBERT']),distincts(v(x),v(y))])
+  [connaissances_k] statut inconnue (complet)
+    element : partiel([[1]-nom(v(x),['CADOC']),[2]-nom(v(y),['DAGOBERT'])],[])
+  [kmoins] statut etablie_sous_hypotheses (complet)
+    preuve : sigma [v(x)-e1,v(y)-e2]
+      hypotheses [hyp(designation,designation_supposee(n1,'CADOC',['CADOC'])),hyp(identite,distinction_supposee(v(x),v(y),['CADOC'],['DAGOBERT']))]
+      appui nom(v(x),['CADOC']) (n1) lien designation_par_cle('CADOC')
+      appui nom(v(y),['DAGOBERT']) (n2) lien designation('DAGOBERT',i04,[[i04]])
+      distincts(v(x),v(y)) contrainte(hypothese)
+=== forme e fr-fr [CADOC,DAGOBERT]
+  graphe : [entite(e1,homme,p_1),nom(n1,e1,cadoc,p_2),entite(e2,homme,p_4),nom(n2,e2,dagobert,p_5)]
+  requete : et([nom(v(x),['CADOC']),nom(v(y),['DAGOBERT']),meme(v(x),v(y))])
+  [connaissances_k] statut non_certifiee (complet)
+    element : [v(x)-e1,v(y)-e1]
+    element : [v(x)-e2,v(y)-e2]
+  [kmoins] statut inconnue (complet)
+    element : partiel([[1]-nom(v(x),['CADOC']),[2]-nom(v(y),['DAGOBERT'])],[])
+=== forme e en-en [HILDEGARDE,IVON]
+  graphe : [entite(e1,homme,p_1),nom(n1,e1,hildegarde,p_2),entite(e2,homme,p_4),nom(n2,e2,ivon,p_5)]
+  requete : et([nom(v(x),['HILDEGARDE']),nom(v(y),['IVON']),meme(v(x),v(y))])
+  [connaissances_k] statut etablie_sous_hypotheses (complet)
+    preuve : sigma [v(x)-e1,v(y)-e1]
+      hypotheses [hyp(connaissance_contestee,connaissance(alias(i08,i09),prov_k([rel('rel:6fd040e9847ac5d6a7290d2b')],['jug:5fba6c9ed4c42df4851fa0cd','jug:c982fddd2e7abdbd8172c5ee']),conditions(toutes,essai))),hyp(designation,designation_supposee(n1,'HILDEGARDE',['HILDEGARDE'])),hyp(designation,designation_supposee(n1,'HILDEGARDE',['IVON']))]
+      appui nom(v(x),['HILDEGARDE']) (n1) lien designation_par_cle('HILDEGARDE')
+      appui nom(v(y),['IVON']) (n1) lien designation('HILDEGARDE',i08,[[i08,i09]])
+      meme(v(x),v(y)) contrainte(egalite)
+      critere_b5 : d(independant,independant,contamine,[inc5c(e1,[i08],[i08])])
+    preuve : sigma [v(x)-e2,v(y)-e2]
+      hypotheses [hyp(connaissance_contestee,connaissance(alias(i08,i09),prov_k([rel('rel:6fd040e9847ac5d6a7290d2b')],['jug:5fba6c9ed4c42df4851fa0cd','jug:c982fddd2e7abdbd8172c5ee']),conditions(toutes,essai)))]
+      appui nom(v(x),['HILDEGARDE']) (n2) lien designation('IVON',i09,[[i09,i08]])
+      appui nom(v(y),['IVON']) (n2) lien designation('IVON',i09,[[i09]])
+      meme(v(x),v(y)) contrainte(egalite)
+      critere_b5 : d(independant,independant,contamine,[inc5c(e2,[i09],[i09])])
+  [kmoins] statut etablie_sous_hypotheses (complet)
+    preuve : sigma [v(x)-e1,v(y)-e1]
+      hypotheses [hyp(connaissance_contestee,connaissance(alias(i08,i09),prov_k([rel('rel:6fd040e9847ac5d6a7290d2b')],['jug:5fba6c9ed4c42df4851fa0cd','jug:c982fddd2e7abdbd8172c5ee']),conditions(toutes,essai))),hyp(designation,designation_supposee(n1,'HILDEGARDE',['HILDEGARDE'])),hyp(designation,designation_supposee(n1,'HILDEGARDE',['IVON']))]
+      appui nom(v(x),['HILDEGARDE']) (n1) lien designation_par_cle('HILDEGARDE')
+      appui nom(v(y),['IVON']) (n1) lien designation('HILDEGARDE',i08,[[i08,i09]])
+      meme(v(x),v(y)) contrainte(egalite)
+    preuve : sigma [v(x)-e2,v(y)-e2]
+      hypotheses [hyp(connaissance_contestee,connaissance(alias(i08,i09),prov_k([rel('rel:6fd040e9847ac5d6a7290d2b')],['jug:5fba6c9ed4c42df4851fa0cd','jug:c982fddd2e7abdbd8172c5ee']),conditions(toutes,essai)))]
+      appui nom(v(x),['HILDEGARDE']) (n2) lien designation('IVON',i09,[[i09,i08]])
+      appui nom(v(y),['IVON']) (n2) lien designation('IVON',i09,[[i09]])
+      meme(v(x),v(y)) contrainte(egalite)
+=== forme c fr-fr [ALDOVRAND,BERENGUER]
+  graphe : [entite(e1,homme,p_1),nom(n1,e1,aldovrand,p_2),entite(e2,homme,p_4),nom(n2,e2,berenguer,p_5),distinct(e1,e2)]
+  requete : et([nom(v(x),['ALDOVRAND']),nom(v(y),['BERENGUER']),distincts(v(x),v(y))])
+  [connaissances_k] statut etablie_sous_hypotheses (complet)
+    preuve : sigma [v(x)-e1,v(y)-e2]
+      hypotheses [hyp(designation,designation_supposee(n2,'BERENGUER',['BERENGUER']))]
+      appui nom(v(x),['ALDOVRAND']) (n1) lien designation('ALDOVRAND',i01,[[i01]])
+      appui nom(v(y),['BERENGUER']) (n2) lien designation_par_cle('BERENGUER')
+      distincts(v(x),v(y)) contrainte(etablie(distinct(e1,e2)))
+      critere_b5 : d(independant,independant,sain,[])
+  [kmoins] statut etablie_sous_hypotheses (complet)
+    preuve : sigma [v(x)-e1,v(y)-e2]
+      hypotheses [hyp(designation,designation_supposee(n2,'BERENGUER',['BERENGUER']))]
+      appui nom(v(x),['ALDOVRAND']) (n1) lien designation('ALDOVRAND',i01,[[i01]])
+      appui nom(v(y),['BERENGUER']) (n2) lien designation_par_cle('BERENGUER')
+      distincts(v(x),v(y)) contrainte(etablie(distinct(e1,e2)))

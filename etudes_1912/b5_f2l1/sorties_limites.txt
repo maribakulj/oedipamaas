@@ -1,0 +1,70 @@
+f2_l1  (F2-L1 (spec § 2.2) : arête réfutée intermédiaire)
+  aretes refutees [i_i-i_j]
+  K : etablie  hyps []
+  K- : non_certifiee
+  verificateur(preuve de K) sous K : accepte ; sous K- : rejete([incompatibilites])
+  critere : d(depend,depend,contamine,[inc5(e1,[i_x],[i_y]),inc5c(e1,[i_x],[i_y]),inc5x(e1,[i_x],[i_y])])
+
+l1_trois  (témoin à 3 identifiants : arête réfutée (i_x, i_m) en tête de chemin)
+  aretes refutees [i_x-i_m]
+  K : etablie  hyps []
+  K- : non_certifiee
+  verificateur(preuve de K) sous K : accepte ; sous K- : rejete([incompatibilites])
+  critere : d(depend,depend,contamine,[inc5(e1,[i_x],[i_y]),inc5c(e1,[i_x],[i_y]),inc5x(e1,[i_x],[i_y])])
+
+direct_isole  (conflit direct isolé (F2-P1) : B5 neutralise)
+  aretes refutees [i_x-i_y]
+  K : non_certifiee  hyps -
+  K- : non_certifiee
+  verificateur(preuve de K) sous K : - ; sous K- : -
+  critere : -
+
+chemin_sans_arete  (chemin réfuté sans arête réfutée (distincts(i_x, i_n)) : K = K⁻)
+  aretes refutees []
+  K : etablie  hyps []
+  K- : etablie
+  verificateur(preuve de K) sous K : accepte ; sous K- : accepte
+  critere : d(independant,depend,contamine,[inc5c(e1,[i_x],[i_y]),inc5x(e1,[i_x],[i_y])])
+
+inc6_direct  (INC-6 débloquée par un conflit direct isolé (p, q))
+  aretes refutees [i_p-i_q]
+  K : etablie  hyps []
+  K- : non_certifiee
+  verificateur(preuve de K) sous K : accepte ; sous K- : rejete([incompatibilites])
+  critere : d(depend,independant,sain,[inc6(e1,e2)])
+
+inc6_chemin  (INC-6 débloquée par une arête réfutée intermédiaire (m, n))
+  aretes refutees [i_m-i_n]
+  K : etablie  hyps []
+  K- : non_certifiee
+  verificateur(preuve de K) sous K : accepte ; sous K- : rejete([incompatibilites])
+  critere : d(depend,independant,sain,[inc6(e1,e2)])
+
+inc6_direct_non_vide  (INC-6 débloquée par un conflit direct isolé (p, q), mondes non vides (r possible))
+  aretes refutees [i_p-i_q]
+  K : etablie  hyps []
+  K- : non_certifiee
+  verificateur(preuve de K) sous K : accepte ; sous K- : rejete([incompatibilites])
+  critere : d(depend,independant,sain,[inc6(e1,e2)])
+
+cc_sur_approx  (C_C sur-approxime : chemin direct valide, composante contaminée par distincts(i_x, i_m))
+  aretes refutees []
+  K : etablie  hyps []
+  K- : etablie
+  verificateur(preuve de K) sous K : accepte ; sous K- : accepte
+  critere : d(independant,independant,contamine,[inc5c(e1,[i_x],[i_y])])
+
+temoin_neutre  (contrôle : alias certain (i_x, i_y), aucune réfutation)
+  aretes refutees []
+  K : etablie  hyps []
+  K- : etablie
+  verificateur(preuve de K) sous K : accepte ; sous K- : accepte
+  critere : d(independant,independant,sain,[])
+
+temoin_amnon  (contrôle F3-P2 (K moins fort que K⁻))
+  aretes refutees [i_a-i_b]
+  K : non_certifiee  hyps -
+  K- : etablie
+  verificateur(preuve de K) sous K : - ; sous K- : -
+  critere : -
+
