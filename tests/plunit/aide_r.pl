@@ -207,7 +207,12 @@ valeur_de(Sortie, Chemin, V) :-
     (   sub_atom(Chemin, 0, _, _, 'versions/')
     ->  sub_atom(Chemin, 9, _, 0, Sub),
         (   get_dict(versions, Sortie, Vs), is_dict(Vs), get_dict(Sub, Vs, X0) -> sans_index_perime(Sub, X0, V) ; V = absent )
-    ;   (   get_dict(Chemin, Sortie, V0) -> V = V0 ; V = absent )
+    ;   (   get_dict(Chemin, Sortie, V0) -> sans_regles_historiques(Chemin, V0, V) ; V = absent )
     ).
+% Arbitrage du 19/12 (orchestrateur ; docs/CHANTIER_R.md, § 4.1, A2) : `historique.versions.regles` est l'empreinte du code, comme
+% `versions.regles`, déjà exclu ; elle change avec toute modification d'un fichier source empreinté. Le reste du champ est comparé.
+sans_regles_historiques(historique, V0, V) :-
+    is_dict(V0), get_dict(versions, V0, Vs0), is_dict(Vs0), del_dict(regles, Vs0, _, Vs), !, V = V0.put(versions, Vs).
+sans_regles_historiques(_, V, V).
 sans_index_perime(reglages, X, X1) :- is_dict(X), del_dict(index_perime, X, _, X0), !, X1 = X0.
 sans_index_perime(_, X, X).

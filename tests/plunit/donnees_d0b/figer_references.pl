@@ -37,6 +37,8 @@ ecrire_champ(Id, versions, V) :- !,
     forall(( get_dict(K, V, X), K \== regles ),
            (   ( K == reglages -> sans_index_perime(X, X1) ; X1 = X ),
                aide_r:canon_sha(X1, H), format("champ(~q, 'versions/~w', ~q).~n", [Id, K, H]) )).
+% historique.versions.regles : l'empreinte du code, exclue comme versions.regles (arbitrage du 19/12, docs/CHANTIER_R.md, § 4.1, A2)
+ecrire_champ(Id, historique, V) :- !, aide_r:sans_regles_historiques(historique, V, V1), aide_r:canon_sha(V1, H), format("champ(~q, ~q, ~q).~n", [Id, historique, H]).
 ecrire_champ(Id, K, V) :- aide_r:canon_sha(V, H), format("champ(~q, ~q, ~q).~n", [Id, K, H]).
 
 sans_index_perime(X, X1) :- ( is_dict(X), del_dict(index_perime, X, _, X0) -> X1 = X0 ; X1 = X ).

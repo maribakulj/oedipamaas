@@ -1,9 +1,10 @@
+% Régénéré le 19/12 sur un export propre d'e0935dc, historique.versions.regles exclu (arbitrage, docs/CHANTIER_R.md § 4.1 A2) ; les autres champs sont identiques à la première production.
 % empreintes de la sortie 1.4 (e0935dc), mode historique, commande : code de sortie 0. Ne pas modifier.
 :- encoding(utf8).
 % versions.base : iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0
 ligne("a1_desc_fr").
 champ("a1_desc_fr", codes, '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945').
-champ("a1_desc_fr", historique, '4f44d54acacd70b14f768cb35ceeaaddf2a3d893afc20c5e598865d0e5c44962').
+champ("a1_desc_fr", historique, d17f814212087a6ae4416ce30c8b12bcc23abdf9395517b4539d839a7bab1e14).
 champ("a1_desc_fr", erreur, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_desc_fr", diagnostic, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_desc_fr", raisonneur, '8701b5c420ff1b585575ef426199f103f0ff62873c21e0a9c0a492683b0d6d60').
@@ -23,7 +24,7 @@ champ("a1_desc_fr", complet_diagnostic, b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd
 champ("a1_desc_fr", interruption_diagnostique, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 ligne("a1_desc_en").
 champ("a1_desc_en", codes, '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945').
-champ("a1_desc_en", historique, '17e9179ed469dd6c75a086d64a47bbc03e62f681b98059a6a24fa14774e7f30c').
+champ("a1_desc_en", historique, fdcab58b829fa3c77165535bd91cf27f0bc48428206ec83b1819303e2ca60f5f).
 champ("a1_desc_en", erreur, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_desc_en", diagnostic, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_desc_en", raisonneur, '8701b5c420ff1b585575ef426199f103f0ff62873c21e0a9c0a492683b0d6d60').
@@ -43,7 +44,7 @@ champ("a1_desc_en", complet_diagnostic, b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd
 champ("a1_desc_en", interruption_diagnostique, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 ligne("a1_inconnu_fr").
 champ("a1_inconnu_fr", codes, '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945').
-champ("a1_inconnu_fr", historique, beebd6fd635971987e656e2487008b9994dd3d93d4f105de8a8c87fe1ed7d4fa).
+champ("a1_inconnu_fr", historique, '2d026a804addccdee794e4846c898062f513699954b36ed0033af0e54c6dc6b9').
 champ("a1_inconnu_fr", erreur, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_inconnu_fr", diagnostic, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_inconnu_fr", raisonneur, '8701b5c420ff1b585575ef426199f103f0ff62873c21e0a9c0a492683b0d6d60').
@@ -63,7 +64,7 @@ champ("a1_inconnu_fr", complet_diagnostic, b5bea41b6c623f7c09f1bf24dcae58ebab3c0
 champ("a1_inconnu_fr", interruption_diagnostique, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 ligne("a1_sans_genre_en").
 champ("a1_sans_genre_en", codes, '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945').
-champ("a1_sans_genre_en", historique, cb996165377bbc426d2fc45d403b1efab8c3e3786d82f4719ea946d61c98437d).
+champ("a1_sans_genre_en", historique, '5aad1b93cb517841f12ed2465820a1004684b5c53b6ec335f969c2e040755b42').
 champ("a1_sans_genre_en", erreur, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_sans_genre_en", diagnostic, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_sans_genre_en", raisonneur, '8701b5c420ff1b585575ef426199f103f0ff62873c21e0a9c0a492683b0d6d60').
@@ -83,7 +84,7 @@ champ("a1_sans_genre_en", complet_diagnostic, b5bea41b6c623f7c09f1bf24dcae58ebab
 champ("a1_sans_genre_en", interruption_diagnostique, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 ligne("a1_titre_et_description").
 champ("a1_titre_et_description", codes, '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945').
-champ("a1_titre_et_description", historique, fbce7acc09437a4d25997e5a388462d5732215a19cee12651330565737bf5e40).
+champ("a1_titre_et_description", historique, '5cfcc4e27da0a259f28a0d730af1473340acb271fdb09bb327e563c7905badae').
 champ("a1_titre_et_description", erreur, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_titre_et_description", diagnostic, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_titre_et_description", raisonneur, '8701b5c420ff1b585575ef426199f103f0ff62873c21e0a9c0a492683b0d6d60').
@@ -103,7 +104,7 @@ champ("a1_titre_et_description", complet_diagnostic, b5bea41b6c623f7c09f1bf24dca
 champ("a1_titre_et_description", interruption_diagnostique, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 ligne("a1_titre_seul").
 champ("a1_titre_seul", codes, '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945').
-champ("a1_titre_seul", historique, ba18894fc35a1cb21ceedacc43054c3fcd10cacea0f80342036edb42ac65ff6c).
+champ("a1_titre_seul", historique, f61fe0569a7749e7e591dcc88e47265fdc76fd504951431b7f54cd4e4390794b).
 champ("a1_titre_seul", erreur, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_titre_seul", diagnostic, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_titre_seul", raisonneur, '8701b5c420ff1b585575ef426199f103f0ff62873c21e0a9c0a492683b0d6d60').
@@ -142,7 +143,7 @@ champ("a1_erreur_genre", complet_diagnostic, fcbcf165908dd18a9e49f7ff27810176db8
 champ("a1_erreur_genre", interruption_diagnostique, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 ligne("a1_budget_court").
 champ("a1_budget_court", codes, '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945').
-champ("a1_budget_court", historique, '0426a75e628a8ed5e67c6554ed8d90749c489bf032cbb08d53ad2a518cfc70a1').
+champ("a1_budget_court", historique, '359f7ffc641b26213ee72927c02b53f110ca08a954d7f5661943ddbf605bf83c').
 champ("a1_budget_court", erreur, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_budget_court", diagnostic, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b').
 champ("a1_budget_court", raisonneur, '8701b5c420ff1b585575ef426199f103f0ff62873c21e0a9c0a492683b0d6d60').
