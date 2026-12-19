@@ -61,8 +61,8 @@ Ce schéma est fixé avant A⁻ ; son implémentation vient avec A⁻ (premier c
 | lot | décision | état | dépend de |
 |---|---|---|---|
 | D0 | F-37 / Q-R1 | PR #62 (intégrée par un autre fil) | — |
-| **D0-b** | Q-R2 (b) + mode strict | spécifié ici (§ 4.1) ; implémentation sur #62 | D0 |
-| **D-r** | Q-R13 (a) | spécifié ici (§ 4.2) ; implémentation sur #62 | D0 |
+| **D0-b** | Q-R2 (b) + mode strict | implémenté (§ 4.1, § 4.4) | D0 |
+| **D-r** | Q-R13 (a) | implémenté (§ 4.2, § 4.4) | D0 |
 | D-c | récits dans la compilation (F-28.Q2) | chantier A | — |
 | A⁻ | Q-R3, Q-R4, Q-R15, CR-LIENS | après D0-b et D-r ; X-norm hors banc | D0 |
 | `ancrage/2`, D-p | Q-R12 (orchestrateur, D3 du 29/11) | après A⁻ ; revue Opus | — |
@@ -224,6 +224,42 @@ en figure : sondes S09, S12 et S13 de l'audit (R1A, E2). L'option `OEDIPAMAAS_SU
   appariements justes sans cible mesurée.
 - **N** : une vingtaine d'épisodes figés sans le banc, versions et sources explicites, licences par épisode ; aucun
   enrichissement avant la mesure d'utilité.
+
+### 4.4 État au 19/12 : résultats et réserves
+
+**Tests.** Acceptation D0-b 26/26 (+54 sous-tests), D-r 13/13 (+6) ; régressions de l'implémentation, 87 tests ;
+`test_d0_titre` 58/58 ; CI verte. Le jeu X-desc est celui qui a été figé (sel4 comprise).
+
+**Mesures** (banc R, développement ; `/home/user/donnees/etudes/chantier_r_1912/`, mesures 1 à 3) :
+
+| | avant (1.4) | mesure 1 (v1) | mesure 2 (am. 2) | mesure 3 (am. 3) |
+|---|---|---|---|---|
+| C4 et C8 à ancrage requis : codes ≥ conditionnel / documents | 2 033 / 62 | 99 / 4 | 9 / 1 | 9 / 1 |
+| C1, C2 (descriptions) : identité avec la 1.4 | — | 64/64 | 64/64 | 64/64 |
+| proxy hors critère « description lue comme notice » : rappel | 0,507 | 0,242 | 0,068 | 0,061 |
+
+- **A6.** Les 9 codes restants viennent d'un seul sujet déclaré, « Roman silver denarius, portrait of Augustus. », qui
+  contient un pont (« portrait of ») : il est rattaché à l'image, et A6 ne porte que sur les textes sans ancrage. Les 63
+  autres documents ont 0 code. A6 est tenu à la lettre ; ce cas est rapporté à part.
+- **X2 (C1)** : inchangé (rappel 0,5065 ; précision sur jugés 0,778). Le banc R ne contient aucun marqueur de M : il
+  n'exerce pas D-r, que seuls les tests R1 et R2 couvrent.
+- **Coût de Q-R2 (b).** Une description lue comme une notice perd presque tout son rappel (0,507 → 0,061 ; précision sur
+  jugés 0,778 → 0,925). Ce n'est qu'un proxy : le banc n'a pas de vraies notices. La mesure sur de vraies notices est à
+  faire avant tout usage d'entraînement de ce genre.
+- **Exclusion d'environnement** : `versions.reglages.index_perime` (l'index accepté périmé liste les sources modifiées).
+
+**Réserves de la revue finale (hors garantie déclarée ; à trancher si une mesure les montre fréquentes).** Toutes
+existaient avant l'amendement 3 avec autant ou plus de codes.
+- (a) Convention iconographique au passif : « Saint Georges a souvent été représenté à cheval. » (44 codes). Relève de la
+  mise en œuvre de Q-R14.
+- (b) « vu comme », « seen as » au sens de « considéré comme » (17 à 30 codes).
+- (c) Le nom de pont lui-même reste `represente` : « Portrait de X » donne 4 codes parasites (45E, 45E1, 48A71, 82B).
+  C'est la forme la plus fréquente des notices : à corriger en premier (symétrie avec le sujet œuvre de N5).
+- (d) « on » + voir au passé fini (« On voyait autrefois un ange… »).
+- (e) Un nom d'œuvre qui désigne une œuvre littéraire (« L'œuvre d'Ovide montre Narcisse… »).
+- (f) « Selon lui, … » : une source pronominale n'est pas dans M ; le compteur `marqueurs_sans_portee` vaut 0. Un compte
+  nul ne prouve pas que le récit est borné (suite du récit dans la phrase suivante, formes hors M).
+- Hypothèses non exécutées : « Le peintre fut présenté à Charles Quint. », « Le Christ, apparu à Marie-Madeleine, … ».
 
 ## 5. Études séparées (bornées)
 
