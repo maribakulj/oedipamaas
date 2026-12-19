@@ -80,6 +80,23 @@ executer(Ls, Lg, G, K, Opts, R) :-
 
 code_de(R, N, S, D, A) :- memberchk(code(N, S, D, A), R).
 annexe_de(R, N, A) :- memberchk(code(N, _, _, A), R).
+% REQUALIFICATION Q-A4 (a), 19/12 (arbitrage de la propriétaire : « toute conclusion dépendant d'une clôture postulée doit rester accessible, mais être
+% inexploitable ») : le K de test (k_de_test_fixe : adaptateur historique, exhaustivite(convention_d30)) déclare ses clôtures par le postulat
+% `convention:d30_inventaire_clos` ; ses codes établis ont donc `exploitable: false`, raison « clôture postulée » (R4-1, R4-2 : avant « code
+% incomplet » et « document incomplet »). L'intention de F-27 est gardée : l'interruption de la nécessaire ne rend pas le code inexploitable. Elle
+% se vérifie par (1) la raison, qui n'est ni « code incomplet » ni « document incomplet », (2) `complet` inchangé, (3) l'exploitabilité calculée SANS
+% la clôture postulée (sortie_noyau:exploitabilite/9, qui délègue sans clôture ni masquage) : `true`.
+exploitabilite_sans_cloture(J, DocCo, Expl) :-
+    val(J, [satisfaction, statut], StS), atom_string(St, StS), val(J, [compilation, statut], CsS), atom_string(CompSt, CsS),
+    val(J, [hypotheses], Hs), val(J, [complet], CC), val(J, [qualification, famille_justifiee], FJ), val(J, [compilation, raisons], CRs),
+    sortie_noyau:exploitabilite(St, Hs, CompSt, CC, DocCo, "normal", FJ, CRs, Expl).
+% l'attendu requalifié d'un code établi dont l'inexploitabilité vient de la seule clôture postulée
+attend_cloture_postulee_seule(Nt, J, DocCo) :-
+    val(J, [exploitabilite, exploitable], Ex), val(J, [exploitabilite, raison], Rs),
+    assertion(Nt-Ex == Nt-false), assertion(Nt-Rs == Nt-"clôture postulée"),
+    assertion(Rs \== "code incomplet"), assertion(Rs \== "document incomplet"),
+    exploitabilite_sans_cloture(J, DocCo, E0), get_dict(exploitable, E0, V0), assertion(Nt-V0 == Nt-true).
+
 % les attendus, avec un message court (les listes de codes portent des preuves : on n'en imprime pas)
 attend_annexe(R, N, Att) :- ( annexe_de(R, N, A) -> true ; A = aucun_code ), assertion(N-A == N-Att).
 attend_code(R, N, S, D, Att) :-
@@ -394,12 +411,14 @@ test(document_d_un_seul_code_sans_suffisante_a_qn_interrompue) :-
 % au sens décisionnel est exploitable, quelle que soit sa Q_n ou celle d'un autre code, interrompue ou non
 test(code_etabli_exploitable_malgre_sa_qn_interrompue, [forall(member(Ne, [interrompue(incomplet), interrompue(etablie), interrompue(etablie_sous_hypotheses)]))]) :-
     avec_fj(( traduire_un_code('A', annexe(complet, Ne), J, Res), champs(Res, _, _, _, Co),
-              val(J, [exploitabilite, exploitable], Ex), assertion(Ne-Ex == Ne-true), assertion(Co == true) )).
+              % REQUALIFIÉ (Q-A4 (a), 19/12). ANCIEN ATTENDU : val(J, [exploitabilite, exploitable], Ex), assertion(Ne-Ex == Ne-true)
+              attend_cloture_postulee_seule(Ne, J, Co), val(J, [complet], Cj), assertion(Cj == true), assertion(Co == true) )).
 test(code_etabli_exploitable_malgre_la_qn_interrompue_d_un_autre_code) :-
     avec_fj(( traduire_doc10_q_n_seules(_, _, Res), champs(Res, Js, _, _, Co), assertion(Co == true),
               % A (sans Q_n), J et K (Q_n complètes) : exploitables ; B et C (leur propre Q_n interrompue) aussi
               forall(member(N, ['A', 'B', 'C', 'J', 'K']),
-                     ( jcode(Js, N, J), val(J, [exploitabilite, exploitable], Ex), assertion(N-Ex == N-true) )) )).
+                     % REQUALIFIÉ (Q-A4 (a), 19/12). ANCIEN ATTENDU : assertion(N-Ex == N-true)
+                     ( jcode(Js, N, J), attend_cloture_postulee_seule(N, J, Co), val(J, [complet], Cj), assertion(N-Cj == N-true) )) )).
 % jamais exploitable : la suffisante incomplète (G, H, I : statut incomplet), même si leur Q_n est complète (I : interrompue ; G : aucune)
 test(code_dont_la_suffisante_est_incomplete_n_est_jamais_exploitable) :-
     avec_fj(( precondition_doc10, lignes_doc10(Ls), traduire_doc10(Ls, Res), champs(Res, Js, _, _, _),
@@ -410,13 +429,20 @@ test(code_dont_la_suffisante_est_incomplete_n_est_jamais_exploitable) :-
 test(code_etabli_a_cs_incomplete_n_est_pas_exploitable) :-
     avec_fj(( traduire_un_code('A', annexe(incomplet, aucune), J, _),
               val(J, [exploitabilite, exploitable], Ex), val(J, [exploitabilite, raison], Rs), val(J, [complet], Co),
-              assertion(Ex == false), assertion(Rs == "code incomplet"), assertion(Co == false) )).
+              % REQUALIFIÉ (Q-A4 (a), 19/12) : la raison « clôture postulée » précède « code incomplet » (R4-2). ANCIEN ATTENDU : Rs == "code incomplet".
+              % L'intention (un code dont Cs est incomplète n'est pas exploitable, pour la raison « code incomplet ») est gardée sans la clôture.
+              assertion(Ex == false), assertion(Rs == "clôture postulée"), assertion(Co == false),
+              exploitabilite_sans_cloture(J, true, E0), get_dict(exploitable, E0, V0), get_dict(raison, E0, R0),
+              assertion(V0 == false), assertion(R0 == "code incomplet") )).
 % un document décisionnellement incomplet : aucun code n'est exploitable ; la raison reste « document incomplet »
 test(document_incomplet_au_sens_decisionnel_aucun_code_exploitable) :-
     avec_fj(( precondition_doc10, lignes_doc10(Ls), traduire_doc10(Ls, Res), champs(Res, Js, _, _, Co), assertion(Co == false),
               forall(member(N, ['A', 'B', 'J', 'K']),
                      ( jcode(Js, N, J), val(J, [exploitabilite, exploitable], Ex), val(J, [exploitabilite, raison], Rs),
-                       assertion(N-Ex == N-false), assertion(N-Rs == N-"document incomplet") )) )).
+                       % REQUALIFIÉ (Q-A4 (a), 19/12) : « clôture postulée » précède « document incomplet » (R4-2). ANCIEN ATTENDU : N-Rs == N-"document incomplet"
+                       assertion(N-Ex == N-false), assertion(N-Rs == N-"clôture postulée"),
+                       exploitabilite_sans_cloture(J, false, E0), get_dict(exploitable, E0, V0), get_dict(raison, E0, R0),
+                       assertion(N-V0 == N-false), assertion(N-R0 == N-"document incomplet") )) )).
 % les autres raisons existantes : jamais exploitable, la Q_n interrompue n'y change rien : K d'essai, compilation partielle, conditionnel
 test(autres_raisons_d_inexploitabilite_gardees_avec_une_qn_interrompue) :-
     avec_fj(( precondition_doc10, budget_10(B), g10(G), k_de_test_fixe(K), lion(Li), dur(Du),
@@ -437,7 +463,10 @@ test(autres_raisons_d_inexploitabilite_gardees_avec_une_qn_interrompue) :-
               val(JY, [exploitabilite, exploitable], E2), assertion(E2 == false),
               % un code établi du même document et de même K normal est exploitable : le témoin
               traduire(K, "normal", R2, Vs2, Res3), champs(Res3, Js3, _, _, _), jcode(Js3, 'Y', JY3),
-              val(JY3, [exploitabilite, exploitable], E3), assertion(E3 == true) )).
+              % REQUALIFIÉ (Q-A4 (a), 19/12). ANCIEN ATTENDU : E3 == true. Le témoin est inexploitable pour la seule clôture postulée du K de test
+              val(JY3, [exploitabilite, exploitable], E3), assertion(E3 == false),
+              val(JY3, [exploitabilite, raison], R3), assertion(R3 == "clôture postulée"),
+              exploitabilite_sans_cloture(JY3, true, E30), get_dict(exploitable, E30, V30), assertion(V30 == true) )).
 % un conditionnel (hypothèse) : jamais exploitable, avec ou sans Q_n interrompue
 test(code_conditionnel_n_est_jamais_exploitable_avec_qn_interrompue) :-
     graphe_cas([entite(e6, pomme, p_6)], G), k_de_test_fixe(K), dur(Du),
@@ -513,7 +542,15 @@ test(i_f27_1_exploitable_si_et_seulement_si_les_conditions_existantes_sur_cinq_c
                          forall(member(J, Js),
                                 ( val(J, [exploitabilite, exploitable], Ex),
                                   ( exploitable_attendu(J, K, G, Opts, Ls1, CoAtt) -> Att = true ; Att = false ),
-                                  val(J, [notation], N), assertion(Opts-N-Ex == Opts-N-Att) )) )) )).
+                                  val(J, [notation], N),
+                                  % REQUALIFIÉ (Q-A4 (a), 19/12). ANCIEN ATTENDU : assertion(Opts-N-Ex == Opts-N-Att). Les conditions existantes (Att) sont
+                                  % l'exploitabilité SANS clôture postulée ; avec la clôture postulée du K de test, aucun code n'est exploitable ; un code qui
+                                  % remplit les conditions existantes l'est pour la seule raison « clôture postulée » (intention de I-F27-1 gardée).
+                                  assertion(Opts-N-Ex == Opts-N-false),
+                                  (   Att == true
+                                  ->  val(J, [exploitabilite, raison], Rs), assertion(Opts-N-Rs == Opts-N-"clôture postulée"),
+                                      exploitabilite_sans_cloture(J, CoAtt, E0), get_dict(exploitable, E0, V0), assertion(Opts-N-V0 == Opts-N-true)
+                                  ;   true ) )) )) )).
 
 :- end_tests(sortie_1_3_codes).
 
@@ -695,7 +732,11 @@ test(i_f27_7_la_verification_precede_l_echeance_qui_tombe_pendant_les_necessaire
                     sortie_noyau:codes_vers_json(essai, reglage(300000, 30000, [], Verdicts), R, KC, Res),
                     champs(Res, Js, _, _, Co), jcode(Js, 'V', J),
                     val(J, [exploitabilite, exploitable], Ex), val(J, [complet_diagnostic], Cd), val(J, [satisfaction, statut], SJ),
-                    assertion(SJ == "etabli"), assertion(Ex == true), assertion(Co == true), assertion(Cd == false) )))).
+                    % REQUALIFIÉ (Q-A4 (a), 19/12). ANCIEN ATTENDU : Ex == true. Inexploitable pour la seule clôture postulée du K de test ; le document
+                    % reste complet au sens décisionnel et seul le diagnostic est interrompu (intention de I-F27-7 gardée)
+                    assertion(SJ == "etabli"), assertion(Ex == false), assertion(Co == true), assertion(Cd == false),
+                    val(J, [exploitabilite, raison], Rs7), assertion(Rs7 == "clôture postulée"),
+                    exploitabilite_sans_cloture(J, Co, E70), get_dict(exploitable, E70, V70), assertion(V70 == true) )))).
 
 % témoin négatif (contrôle de l'enveloppe, indépendant de l'ordre) : l'enveloppe agit bien : sans elle, la vérification est faite et la
 % nécessaire est complète ; avec elle, la Q_n est interrompue : l'échéance simulée tombe bien sur le lot des nécessaires
@@ -827,7 +868,19 @@ test(i_f27_2_calcul_complet_meme_sortie_aux_champs_nouveaux_pres) :-
                      ( val(JN, [notation], Nt), jcode(JsO, Nt, JO),
                        val(JN, [complet_diagnostic], Cd), val(JN, [satisfaction, necessaire_etat], Et),
                        assertion(Nt-Cd == Nt-true), assertion(memberchk(Et, ["absente", "calculee", "mal_formee"])),
-                       retirer_champs_1_3(JN, JN12), assertion(Nt-JN12 =@= Nt-JO) )) )).
+                       % REQUALIFIÉ (Q-A4 (a), 19/12). ANCIEN ATTENDU : Nt-JN12 =@= Nt-JO, exploitabilité comprise. La sortie de main (bdfba75) n'a pas
+                       % la raison « clôture postulée » : l'exploitabilité du code 1.3 est celle de main, sauf que la clôture postulée du K de test la rend
+                       % inexploitable ; tout le reste (champs de F-27 retirés) est identique.
+                       % `usage` suit l'exploitabilité (USAGES_SORTIE : `certifie` ⇔ `exploitable`, R4-3) : lui aussi est requalifié.
+                       retirer_champs_1_3(JN, JN12), del_dict(exploitabilite, JN12, ExN, JN12a), del_dict(exploitabilite, JO, ExO, JOa),
+                       del_dict(usage, JN12a, UsN, JN12s), del_dict(usage, JOa, UsO, JOs),
+                       assertion(Nt-JN12s =@= Nt-JOs),
+                       exploitabilite_sans_cloture(JN, true, E0), assertion(Nt-E0 =@= Nt-ExO),
+                       get_dict(exploitable, ExO, VO), get_dict(exploitable, ExN, VN), get_dict(raison, ExN, RN),
+                       (   VO == true
+                       ->  assertion(Nt-VN == Nt-false), assertion(Nt-RN == Nt-"clôture postulée"),
+                           get_dict(classe, UsO, CO), get_dict(classe, UsN, CN), assertion(Nt-CO == Nt-"certifie"), assertion(Nt-CN \== Nt-"certifie")
+                       ;   assertion(Nt-ExN =@= Nt-ExO), assertion(Nt-UsN =@= Nt-UsO) ) )) )).
 
 retirer_champs_1_3(J0, J) :-
     ( del_dict(complet_diagnostic, J0, _, J1) -> true ; J1 = J0 ),

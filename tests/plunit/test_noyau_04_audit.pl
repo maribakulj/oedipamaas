@@ -308,6 +308,10 @@ pb_aucune_connaissance(Moteur, I, D, Pbs) :-
                  P = hypothese_de_connaissance(N, C) ), P1),
     append(P0, P1, Pbs).
 
+% Domaine de (b2) (Q-A2 (a), 19/12 ; docs/NOYAU_0_4.md, point 10) : un texte sans négation ET un K sans alias non certain visible en `complet`.
+% Les K de cette propriété sont tirés par t_gen.pl : des sens, des inclusions et des exhaustivités de mots, jamais un `alias` ni un `designe`
+% (aucun individu) : le domaine est donc respecté par construction, et aucune garde n'est nécessaire. Le contre-modèle hors domaine (un alias
+% proposé : INC-6 le lit en `complet`) est le cas cf3_03 de donnees_campagne_a/ksa_cas.pl. Aucun attendu ne change.
 % (b2) sur un texte SANS négation, le statut en attestees_seules n'est jamais plus fort que celui en complet (point 10). Hors du
 % champ : un texte avec une négation (cas 114 et 119 : légitimement plus fort, ou différent, voir cas_0_4.pl) ; un calcul incomplet.
 pb_pas_plus_fort(Moteur, I, D, Pbs) :-
