@@ -1,0 +1,8 @@
+{"id": "a1_desc_fr", "description": "Un berger porte un agneau sur ses épaules, entouré de moutons.", "langue": "fr", "genre": "description"}
+{"id": "a1_desc_en", "description": "A shepherd carries a lamb on his shoulders among the sheep beneath a tree.", "langue": "en", "genre": "description"}
+{"id": "a1_inconnu_fr", "texte": "Saint Jérôme dans son étude, un lion couché à ses pieds et un crâne sur la table.", "langue": "fr", "genre": "inconnu"}
+{"id": "a1_sans_genre_en", "texte": "Saint Jerome in his study, with a lion lying at his feet and an open book on the desk.", "langue": "en"}
+{"id": "a1_titre_et_description", "titre": "Saint Georges et le dragon", "description": "Un jeune homme nu tient une lance et regarde un cheval blanc.", "langue": "fr", "genre": "description"}
+{"id": "a1_titre_seul", "titre": "Saint Jérôme et le lion", "langue": "fr"}
+{"id": "a1_erreur_genre", "texte": "Un lion couché.", "genre": "peinture", "langue": "fr"}
+{"id": "a1_budget_court", "description": "An old man holds a knife above a child lying on an altar.", "langue": "en", "genre": "description", "options": {"budget": 20, "diagnostic": true}}
