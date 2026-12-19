@@ -1,0 +1,30 @@
+{"id": "en-01", "texte": "A hermit prays beside a sleeping lion and a skull on a table.", "langue": "en", "genre": "description"}
+{"id": "en-02", "texte": "Saint Jerome in his study, with a lion lying at his feet and an open book on the desk.", "langue": "en", "genre": "description"}
+{"id": "en-03", "texte": "A young woman holds a unicorn in her lap in a walled garden.", "langue": "en", "genre": "description"}
+{"id": "en-04", "texte": "Saint George on horseback spears a dragon while a princess watches from a hill.", "langue": "en", "genre": "description"}
+{"id": "en-05", "texte": "A shepherd carries a lamb on his shoulders among the sheep beneath a tree.", "langue": "en", "genre": "description"}
+{"id": "fr-01", "texte": "Saint Jérôme dans son étude, un lion couché à ses pieds et un crâne sur la table.", "langue": "fr", "genre": "description"}
+{"id": "fr-02", "texte": "Une jeune femme tient une licorne sur ses genoux dans un jardin clos.", "langue": "fr", "genre": "description"}
+{"id": "fr-03", "texte": "Saint Georges terrasse un dragon sous le regard d'une princesse.", "langue": "fr", "genre": "description"}
+{"id": "fr-04", "texte": "Un berger porte un agneau sur ses épaules, entouré de moutons.", "langue": "fr", "genre": "description"}
+{"id": "fr-05", "texte": "Un aigle aux ailes déployées tient un serpent dans ses serres.", "langue": "fr", "genre": "description"}
+{"id": "cartel-fr", "texte": "Saint Jérôme dans son étude, un lion couché à ses pieds et un crâne sur la table.", "langue": "fr", "genre": "cartel"}
+{"id": "notice-en", "texte": "Saint Jerome in his study, with a lion lying at his feet and an open book on the desk.", "langue": "en", "genre": "notice"}
+{"id": "inconnu-en", "texte": "A hermit prays beside a sleeping lion and a skull on a table.", "langue": "en", "genre": "inconnu"}
+{"id": "savant-fr", "texte": "Une jeune femme tient une licorne sur ses genoux dans un jardin clos.", "langue": "fr", "genre": "savant"}
+{"id": "sans-genre-fr", "texte": "Saint Georges terrasse un dragon sous le regard d'une princesse.", "langue": "fr"}
+{"id": "description-champ-en", "description": "A young woman holds a unicorn in her lap in a walled garden.", "langue": "en", "genre": "description"}
+{"id": "espaces-fr", "texte": "  Un berger porte un agneau sur ses épaules, entouré de moutons.  \n", "langue": "fr", "genre": "description"}
+{"id": "titre-vide-fr", "titre": "   ", "description": "Un berger porte un agneau sur ses épaules, entouré de moutons.", "langue": "fr"}
+{"id": "titre-vide-texte-en", "titre": "", "texte": "A shepherd carries a lamb on his shoulders among the sheep beneath a tree.", "langue": "en", "genre": "description"}
+{"id": "diag-fr", "texte": "Saint Jérôme dans son étude, un lion couché à ses pieds et un crâne sur la table.", "langue": "fr", "genre": "description", "options": {"diagnostic": true}}
+{"id": "budget5-en", "texte": "Saint Jerome in his study, with a lion lying at his feet and an open book on the desk.", "langue": "en", "genre": "description", "options": {"budget": 5}}
+{"id": "budget5-fr", "texte": "Saint Jérôme dans son étude, un lion couché à ses pieds et un crâne sur la table.", "langue": "fr", "genre": "description", "options": {"budget": 5, "diagnostic": true}}
+{"id": "budget20-en", "texte": "Saint Jerome in his study, with a lion lying at his feet and an open book on the desk.", "langue": "en", "genre": "description", "options": {"budget": 20}}
+{"id": "budget20-fr", "texte": "Saint Jérôme dans son étude, un lion couché à ses pieds et un crâne sur la table.", "langue": "fr", "genre": "description", "options": {"budget": 20, "diagnostic": true}}
+{"id": "budget40-en", "texte": "Saint Jerome in his study, with a lion lying at his feet and an open book on the desk.", "langue": "en", "genre": "description", "options": {"budget": 40}}
+{"id": "budget40-fr", "texte": "Saint Jérôme dans son étude, un lion couché à ses pieds et un crâne sur la table.", "langue": "fr", "genre": "description", "options": {"budget": 40, "diagnostic": true}}
+{"id": "sans-texte", "langue": "fr"}
+{"id": "texte-vide", "texte": "   ", "langue": "fr"}
+{"id": "genre-invalide", "texte": "A hermit prays beside a sleeping lion and a skull on a table.", "langue": "en", "genre": "peinture"}
+{"id": "langue-invalide", "texte": "A hermit prays beside a sleeping lion and a skull on a table.", "langue": "de"}
