@@ -18,7 +18,7 @@ les lanceurs de production (--base BASE --entree E.jsonl --sortie S.jsonl). Prop
       `ms_par_document`) et `versions.regles` (l'empreinte des sources du noyau, dont oedipamaas.pl : elle change avec tout changement de ce
       fichier, par construction). Tout le reste est comparé octet pour octet : codes, preuves, statuts, versions, ordre, erreurs.
 
-      PROJECTION 1.3 -> 1.2 (F-27). La commande écrit désormais le protocole 1.3 (spécification F-27, § 4 et avenant § 7). Les références de
+      PROJECTION 1.3 -> 1.2 (F-27). La commande écrit désormais le protocole 1.3 (spécification F-27, § 4 et avenant § 7), puis la 1.4 (D0, A1 : la 1.3 plus declarations, figure et documents_sans_description, que la projection retire). Les références de
       tests/donnees_flux/ sont des sorties 1.2 de la version de référence SANS flux ; elles ne se régénèrent jamais d'après le code testé (LISEZMOI),
       et il n'existe pas de version de référence sans flux qui écrive la 1.3 : elles restent donc INTACTES. Les tests test_b_* comparent la référence
       à la PROJECTION 1.3 -> 1.2 de la sortie (tests/projection_1_3_vers_1_2.py : ce qu'elle retire ou réécrit, ses deux modes, sa sérialisation à
@@ -243,7 +243,7 @@ def chemins_des_differences(a, b, chemin=""):
 # Pour un calcul complet (aucune interruption), tout ce que la 1.3 change : (liste fermée, § 4 de la spécification F-27)
 DIFFERENCES_PERMISES_DOCUMENT = {"protocole", "qualification", "complet_diagnostic", "interruption_diagnostique",
                                  "codes[].complet_diagnostic", "codes[].satisfaction.necessaire_etat"}
-DIFFERENCES_PERMISES_MANIFESTE = {"protocole", "incomplets_diagnostiques"}
+DIFFERENCES_PERMISES_MANIFESTE = {"protocole", "incomplets_diagnostiques", "documents_sans_description"}      # D0 (A1, C3) : la 1.4 ajoute le compteur
 
 
 @pytest.mark.parametrize("nom", sorted(LOTS))
@@ -262,7 +262,9 @@ def test_b_la_sortie_ne_differe_de_sa_projection_que_par_la_liste_fermee(lots, n
         diff = chemins_des_differences(o, q)
         assert diff <= DIFFERENCES_PERMISES_DOCUMENT, f"{o['document']!r} : différences hors de la liste fermée : {sorted(diff - DIFFERENCES_PERMISES_DOCUMENT)}"
         vues |= diff
-        assert (o["protocole"], q["protocole"]) == ("1.3", "1.2")
+        # D0 (A2, A1-3) : ces lots n'ont aucun titre ; declarations et figure n'y paraissent pas (leur apparition sur un document sans titre est un échec)
+        assert "declarations" not in o and "figure" not in o, o["document"]
+        assert (o["protocole"], q["protocole"]) == ("1.4", "1.2")      # D0 (A1, V1) : la commande écrit la 1.4
         assert o["qualification"] == q["qualification"] + " " + proj.PHRASE_QUALIFICATION_1_3
         assert "complet_diagnostic" not in q and "interruption_diagnostique" not in q
         assert q["complet"] == o["complet"]                              # couplé = décisionnel quand rien n'est interrompu
@@ -275,6 +277,7 @@ def test_b_la_sortie_ne_differe_de_sa_projection_que_par_la_liste_fermee(lots, n
     dm = chemins_des_differences(m, proj.projeter_manifeste(m))
     assert dm == DIFFERENCES_PERMISES_MANIFESTE, dm
     assert m["incomplets_diagnostiques"] == 0
+    assert m["documents_sans_description"] == 0      # D0 (A1, C3) : aucun document de ces lots n'est sans description
 
 
 def test_b_la_serialisation_de_la_projection_est_celle_de_la_commande(lots):
@@ -367,7 +370,7 @@ def test_b_projection_negatif_toute_cle_ou_valeur_inattendue_leve_une_erreur():
     casse(lambda m: m.pop("complet_diagnostic"))
     casse(lambda m: m.pop("interruption_diagnostique"))
     casse(lambda m: m.update(protocole="1.2"))
-    casse(lambda m: m.update(protocole="1.4"))
+    casse(lambda m: m.update(protocole="1.5"))      # D0 (A1) : la 1.4 est projetable ; la 1.5 est inconnue
     casse(lambda m: m.update(qualification=m["qualification"].replace(proj.PHRASE_QUALIFICATION_1_3, "")))                 # phrase absente
     casse(lambda m: m.update(qualification=m["qualification"] + " " + proj.PHRASE_QUALIFICATION_1_3))                      # phrase deux fois
     casse(lambda m: m.update(qualification=m["qualification"] + " fin"))                                                     # pas en fin de chaîne
@@ -400,6 +403,53 @@ def test_b_projection_negatif_toute_cle_ou_valeur_inattendue_leve_une_erreur():
         proj.projeter_manifeste({**m, "incomplets_diagnostiques": 2})
     # la ligne en erreur valide passe
     assert proj.projeter_ligne(erreur_ligne)["protocole"] == "1.2"
+
+
+def test_b_projection_1_4_retire_declarations_et_refuse_figure_et_ces_champs_dans_une_1_3():
+    """D0 (A1, V1 ; A2, A1-2). Positif : une ligne 1.4 qui porte `declarations` (avec ou sans `titre_texte`) et une description (des codes, aucun
+    `figure`) se projette comme la même ligne 1.3 ; un manifeste 1.4 dont `documents_sans_description` vaut 0 comme le manifeste 1.3 (au-dessus de 0 : erreur). Négatif : une ligne qui
+    porte `figure` (« sans_description ») lève ProjectionImpossible, même parfaitement formée : la 1.2 ne sait pas dire « rien n'a été lu », et projeter
+    un document complet sans code serait l'inférence interdite (C9). `declarations`, `figure` dans une ligne 1.3, `documents_sans_description` dans un
+    manifeste 1.3, un compteur hors bornes, un `declarations` mal formé sont aussi des erreurs, jamais une projection silencieuse."""
+    l13, ref = ligne_1_3_depuis_la_reference(0)
+    assert l13["codes"], "la ligne de départ doit avoir des codes (une description analysée)"
+    attendu = proj.projeter_ligne(l13)
+    for decl in ({"titre": "Un titre"}, {"titre": "Un titre", "titre_texte": "Autre texte"}):
+        l14 = {**copy.deepcopy(l13), "protocole": "1.4", "declarations": decl}
+        assert proj.projeter_ligne(l14) == attendu
+    avec = {**copy.deepcopy(l13), "declarations": {"titre": "Un titre"}}                 # 1.3 + declarations : refusé
+    for mauvais in (avec, {**copy.deepcopy(l13), "figure": "sans_description"}):
+        with pytest.raises(proj.ProjectionImpossible):
+            proj.projeter_ligne(mauvais)
+    l14 = {**copy.deepcopy(l13), "protocole": "1.4"}
+    # une ligne sans_description parfaitement formée : sans code, complète, coûts nuls, declarations présent : refusée à cause de `figure`
+    figure_bien_formee = {**l14, "codes": [], "ecartes": [], "complet": True, "complet_diagnostic": True, "interruption": None,
+                          "interruption_diagnostique": None, "diagnostic": None, "declarations": {"titre": "Un titre"}, "figure": "sans_description",
+                          "couts_ms": {k: 0.0 for k in ("lecture", "compilation", "indexation", "raisonnement", "verification")}}
+    with pytest.raises(proj.ProjectionImpossible):
+        proj.projeter_ligne(figure_bien_formee)
+    for mauvais in ({**l14, "figure": "sans_description"},                                  # figure sans declarations
+                    {**l14, "declarations": {"titre": "t"}, "figure": "autre"},
+                    {**figure_bien_formee, "codes": l13["codes"]},                          # figure avec des codes
+                    {**figure_bien_formee, "diagnostic": {"sans_suffisante": ["11H"], "preuves_avant_interruption": []}},
+                    {**figure_bien_formee, "couts_ms": {**figure_bien_formee["couts_ms"], "lecture": 3.0}},
+                    {**l14, "declarations": {"titre": ""}},
+                    {**l14, "declarations": {"titre": "t", "titre_texte": "t"}},          # titre_texte doit différer
+                    {**l14, "declarations": {"titre": "t", "autre": "x"}}):
+        with pytest.raises(proj.ProjectionImpossible):
+            proj.projeter_ligne(mauvais)
+    m13 = {"protocole": "1.3", "documents": 3, "incomplets": 0, "incomplets_diagnostiques": 0}
+    assert proj.projeter_manifeste({**m13, "protocole": "1.4", "documents_sans_description": 0}) == proj.projeter_manifeste(m13)     # limite : 0 se projette
+    for n in (1, 2, 3):                      # A2 : un manifeste 1.4 qui compte des documents sans description n'a pas de projection (la 1.2 ne dit pas « rien n'a été lu »)
+        with pytest.raises(proj.ProjectionImpossible):
+            proj.projeter_manifeste({**m13, "protocole": "1.4", "documents_sans_description": n})
+    for mauvais in ({**m13, "documents_sans_description": 1},                              # 1.3 + compteur
+                    {**m13, "protocole": "1.4"},                                           # 1.4 sans compteur
+                    {**m13, "protocole": "1.4", "documents_sans_description": 4},          # plus que de documents
+                    {**m13, "protocole": "1.4", "documents_sans_description": -1},
+                    {**m13, "protocole": "1.4", "documents_sans_description": True}):
+        with pytest.raises(proj.ProjectionImpossible):
+            proj.projeter_manifeste(mauvais)
 
 
 def test_b_projection_negatif_le_mode_strict_refuse_ce_que_la_1_2_ne_dit_pas_a_l_identique():
@@ -791,7 +841,7 @@ def test_e_lot_vide_un_fichier_vide_des_comptes_a_zero_et_le_code_0(base, tmp_pa
     assert (m["documents"], m["erreurs"], m["incomplets"], m["lignes_vides"], m["codes"]) == (0, 0, 0, 0, {})
     assert all(m["couts_ms"][ph] is None for ph in PHASES)               # aucune valeur mesurée : pas d'agrégat (null, que le validateur accepte)
     assert (recap["documents"], recap["erreurs"], recap["incomplets"]) == (0, 0, 0)
-    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.3"
+    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.4"
 
 
 def test_e_lot_de_lignes_blanches_aucune_ligne_de_sortie_et_les_lignes_vides_comptees(base, tmp_path):

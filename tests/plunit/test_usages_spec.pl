@@ -935,8 +935,8 @@ test(un_document_1_2_interrompu_conforme_est_accepte) :- fx_doc_1_2_interrompu(D
 test(un_document_1_2_sans_code_est_accepte) :-               % limite
     mut([maj([codes], []), maj([ecartes], [])], D), valide(D, Es), assertion(Es == []).
 
-% F-27 : la 1.3 est une version connue (la liste des inconnues passe de 1.3 à 1.4)
-test(une_version_inconnue_est_refusee, [forall(member(V, ["1.4", "2.0", "1.12", "1"]))]) :-
+% D0 (A1, V1) : la 1.4 est une version connue (la liste des inconnues passe de 1.4 à 1.5)
+test(une_version_inconnue_est_refusee, [forall(member(V, ["1.5", "2.0", "1.12", "1"]))]) :-
     mut(maj([protocole], V), D), refuse(D, Es), assertion(nomme(Es, [protocole])).
 
 test(usage_dans_un_document_1_1_est_refuse) :-               % 1.1 : sa forme n'a pas `usage` (schéma fermé)
