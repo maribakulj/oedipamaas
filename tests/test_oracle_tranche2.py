@@ -804,7 +804,9 @@ def test_arbitrage_E2_attestees_seules_une_cle_qui_perd_un_designe_perd_son_exha
     assert ka.dom("fr", "JEAN") == frozenset({"i_a"}) and ka.exh_designe_certain("en", "JOHN")      # JOHN garde le sien
     assert ka.ind_retenu == frozenset({("fr", "JEAN")}) and not ka.valider()
     va = vue(ka, g, q, "fr", "en")
-    assert va.statut == "etablie_sous_hypotheses"                    # jamais plus fort qu'en complet (propriété (b2))
+    # Q-A2 (a), 19/12 : (b2) vaut sur un texte sans négation et un K sans alias non certain visible en `complet` ; ce K n'a qu'un alias
+    # attesté (i_a, i_x), aucun alias proposé : dans le domaine, aucune garde nécessaire (contre-modèle hors domaine : cf3_03, ksa_cas.pl)
+    assert va.statut == "etablie_sous_hypotheses"                    # jamais plus fort qu'en complet (propriété (b2), dans son domaine)
     assert contenus(va) == ["designation_supposee"] and not any(h[1] in Q.NATURES_CONNAISSANCE for h in hyps(va))
 
 
