@@ -44,10 +44,8 @@ phrase(sel2, fr, "Selon l'Évangile, Jésus marche sur les eaux.", marquee, m_se
 marquee(sel2, "Selon l'Évangile", ["Jésus marche sur les eaux"], nomme, [[jésus, jesus], [marcher], [eau]]).
 phrase(sel3, fr, "Selon Ovide, Persée tue la Méduse.", marquee, m_selon).
 marquee(sel3, "Selon Ovide", ["Persée tue la Méduse"], nomme, [[persée, persee], [tuer], [méduse, meduse]]).
-% Arbitrage du 19/12 (orchestrateur ; docs/CHANTIER_R.md, § 4.2, point 2) : l'analyseur rattache « selon la Bible » au nom Abraham ;
-% un marqueur rattaché à un nom n'ouvre aucune portée : la phrase est hors garantie, comptée avec les non marquées. Attentes d'origine gardées en commentaire.
-phrase(sel4, fr, "Abraham, selon la Bible, lève son couteau sur Isaac.", non_marquee, aucun).
-% marquee(sel4, "selon la Bible", ["Abraham", "lève son couteau sur Isaac"], nomme, [[abraham], [lever], [couteau], [isaac]]).
+phrase(sel4, fr, "Abraham, selon la Bible, lève son couteau sur Isaac.", marquee, m_selon).
+marquee(sel4, "selon la Bible", ["Abraham", "lève son couteau sur Isaac"], nomme, [[abraham], [lever], [couteau], [isaac]]).
 phrase(sel5, fr, "Selon la Bible, un ange arrête le bras d'Abraham et sauve Isaac.", marquee, m_selon).
 marquee(sel5, "Selon la Bible", ["un ange arrête le bras d'Abraham et sauve Isaac"], nomme, [[ange], [arrêter, arreter], [bras], [abraham], [sauver], [isaac]]).
 
