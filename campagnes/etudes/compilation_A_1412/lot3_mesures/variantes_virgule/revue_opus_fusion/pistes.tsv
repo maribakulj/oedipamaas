@@ -1,0 +1,485 @@
+notation	langue	statut	X	Y	k1_verbe_entre	k2_conj_de_X_entre
+11F4	fr	partielle	e_1_6	e_1_7	garde	garde
+11F41	fr	partielle	e_1_7	e_1_8	garde	garde
+11F411	fr	partielle	e_1_7	e_1_8	garde	garde
+11F42	fr	partielle	e_1_13	e_1_14	garde	garde
+11F4221	fr	partielle	e_1_11	e_1_12	garde	garde
+11F4222	fr	partielle	e_1_11	e_1_12	garde	garde
+11F4223	fr	partielle	e_1_11	e_1_12	garde	garde
+11F43	fr	partielle	e_1_9	e_1_10	garde	garde
+11F431	fr	partielle	e_1_7	e_1_8	garde	garde
+11F432	fr	partielle	e_1_7	e_1_8	garde	garde
+11F44	fr	partielle	e_1_6	e_1_7	garde	garde
+11F441	fr	partielle	e_1_6	e_1_7	garde	garde
+11F45	fr	partielle	e_1_5	e_1_6	garde	garde
+11F46	fr	partielle	e_1_2	e_1_3	garde	garde
+11F7151	fr	partielle	e_1_2	e_1_3	garde	garde
+11F7152	fr	partielle	e_1_2	e_1_3	garde	garde
+11H(ANTONY ABBOT)	en	partielle	e_1_2	e_1_3	garde	garde
+11H(ANTONY OF PADUA)341	fr	partielle	e_1_13	e_1_14	garde	garde
+11H(ANTONY OF PADUA)341	fr	partielle	e_1_23	e_1_24	garde	garde
+11H(ANTONY OF PADUA)342	fr	partielle	e_1_2	e_1_3	garde	garde
+11H(ANTONY OF PADUA)343	en	partielle	e_1_11	e_1_13	garde	garde
+11H(ANTONY OF PADUA)51	en	partielle	e_1_4	e_1_6	garde	garde
+11H(AUGUSTINE)32	en	partielle	e_1_14	e_1_15	garde	garde
+11H(AUGUSTINE)32	fr	partielle	e_1_16	e_1_18	garde	garde
+11H(BARLAAM & JOSAPHAT)	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BARLAAM & JOSAPHAT)0	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)0	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)0	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BARLAAM & JOSAPHAT)1	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)1	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)1	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BARLAAM & JOSAPHAT)2	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)2	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)2	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BARLAAM & JOSAPHAT)4	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)4	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)4	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BARLAAM & JOSAPHAT)5	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)5	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)5	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BARLAAM & JOSAPHAT)6	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)6	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)6	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BARLAAM & JOSAPHAT)7	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)7	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)7	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BARLAAM & JOSAPHAT)8	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)8	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)8	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BARLAAM & JOSAPHAT)9	en	partielle	e_1_6	e_1_7	garde	garde
+11H(BARLAAM & JOSAPHAT)9	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(BARLAAM & JOSAPHAT)9	fr	partielle	e_1_9	e_1_10	garde	garde
+11H(BASIL THE GREAT)41	fr	partielle	e_1_8	e_1_9	garde	garde
+11H(CONSTANTINE)34	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(COSMAS & DAMIAN)112	fr	partielle	e_1_1	e_1_6	garde	exclu
+11H(CROWNED MARTYRS, FOUR)41	fr	partielle	e_1_2	e_1_3	garde	garde
+11H(CYRIACUS)51	en	partielle	e_1_14	e_1_17	garde	garde
+11H(FELIX)341	fr	partielle	e_1_13	e_1_14	garde	garde
+11H(FRANCIS)682	en	partielle	e_1_10	e_1_11	garde	garde
+11H(FRANCIS)682	fr	partielle	e_1_11	e_1_13	garde	garde
+11H(GREGORY)522	en	partielle	e_1_11	e_1_12	garde	garde
+11H(HENRY)681	en	partielle	e_1_14	e_1_15	garde	garde
+11H(HENRY)681	fr	partielle	e_1_17	e_1_18	garde	garde
+11H(JOHN NEPOMUK)61	fr	compilee	e_1_8	e_1_9	garde	garde
+11H(JOHN NEPOMUK)68	en	partielle	e_1_9	e_1_10	garde	garde
+11H(PETER NOLASCO)0	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(PETER NOLASCO)1	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(PETER NOLASCO)11	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(PETER NOLASCO)12	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(PETER NOLASCO)13	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(PETER NOLASCO)131	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(PETER NOLASCO)2	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(PETER NOLASCO)7	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(PETER NOLASCO)8	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(PETER NOLASCO)9	fr	partielle	e_1_1	e_1_3	garde	garde
+11H(SIMEON STYLITES)11	fr	non_prise_en_charge	e_1_2	e_1_3	garde	garde
+11H(SYLVESTER)41	fr	partielle	e_1_5	e_1_6	garde	garde
+11H(VINCENT FERRER)32	en	partielle	e_1_3	e_1_6	garde	garde
+11H(ZENO)51	en	partielle	e_1_9	e_1_10	garde	garde
+11H(ZENO)51	fr	partielle	e_1_8	e_1_9	garde	garde
+11I62(AARON)2	fr	compilee	e_1_1	e_1_5	garde	garde
+11I62(ADAM)1	fr	compilee	e_1_1	e_1_5	garde	garde
+12A63123	fr	partielle	e_1_10	e_1_11	garde	garde
+12C13(OSIRIS)11	en	partielle	e_1_1	e_1_3	garde	garde
+12C13(OSIRIS)12	en	partielle	e_1_1	e_1_3	garde	garde
+12C13(OSIRIS)681	en	partielle	e_1_6	e_1_7	garde	garde
+12C13(OSIRIS)681	fr	partielle	e_1_6	e_1_7	garde	garde
+12C13(THOTH)11	fr	partielle	e_1_1	e_1_3	garde	garde
+12C13(THOTH)12	fr	partielle	e_1_1	e_1_3	garde	garde
+12C13(THOTH)68	fr	partielle	e_1_1	e_1_3	garde	garde
+12C13(THOTH)69	fr	partielle	e_1_1	e_1_3	garde	garde
+12H13(BUDDHA)41	en	partielle	e_1_3	e_1_6	garde	garde
+12H13(KRISHNA)68	en	partielle	e_1_1	e_1_4	garde	garde
+12H13(KRISHNA)68	fr	partielle	e_1_1	e_1_4	garde	garde
+12H13(KRISHNA)69	en	partielle	e_1_1	e_1_4	garde	garde
+12H13(KRISHNA)69	fr	partielle	e_1_1	e_1_4	garde	garde
+12H13(RAMA)78	en	partielle	e_1_1	e_1_4	garde	garde
+12H13(RAMA)78	fr	partielle	e_1_1	e_1_4	garde	garde
+12H13(RAMA)79	en	partielle	e_1_1	e_1_4	garde	garde
+12H13(RAMA)79	fr	partielle	e_1_1	e_1_4	garde	garde
+12H13(VAMANA)11	en	partielle	e_1_3	e_1_6	garde	garde
+12H13(VAMANA)12	en	partielle	e_1_3	e_1_6	garde	garde
+12L13(THOR)1	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)11	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)12	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)2	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)3	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)6	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)68	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)69	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)7	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)8	fr	partielle	e_1_1	e_1_3	garde	garde
+12L13(THOR)9	fr	partielle	e_1_1	e_1_3	garde	garde
+46C2891	fr	partielle	e_1_2	e_1_3	garde	garde
+71B25	en	partielle	e_1_3	e_1_5	garde	garde
+71C11131	fr	partielle	e_1_5	e_1_6	garde	garde
+71C1291	fr	partielle	e_1_7	e_1_8	garde	garde
+71C2135	en	partielle	e_1_1	e_1_5	garde	garde
+71C2135	fr	partielle	e_1_1	e_1_4	garde	garde
+71C244	en	partielle	e_1_19	e_1_23	garde	garde
+71C244	en	partielle	e_1_7	e_1_11	garde	garde
+71C244	fr	partielle	e_1_22	e_1_25	garde	garde
+71C244	fr	partielle	e_1_8	e_1_11	garde	garde
+71C25211	fr	partielle	e_1_2	e_1_3	garde	garde
+71C3122	en	partielle	e_1_10	e_1_11	garde	garde
+71C3122	fr	partielle	e_1_12	e_1_13	garde	garde
+71C32221	fr	partielle	e_1_5	e_1_7	garde	garde
+71C3242	en	partielle	e_1_9	e_1_10	garde	garde
+71C3242	fr	partielle	e_1_9	e_1_10	garde	garde
+71E1114	en	partielle	e_1_3	e_1_9	garde	exclu
+71E1114	fr	partielle	e_1_5	e_1_11	garde	exclu
+71E11221	en	partielle	e_1_3	e_1_5	garde	garde
+71E11221	fr	partielle	e_1_1	e_1_4	garde	garde
+71E1132	en	partielle	e_1_10	e_1_13	garde	garde
+71E1132	fr	partielle	e_1_12	e_1_15	garde	garde
+71E11341	en	compilee	e_1_3	e_1_5	garde	garde
+71E12	fr	partielle	e_1_9	e_1_10	garde	garde
+71E1311	fr	partielle	e_1_4	e_1_5	garde	garde
+71E1312	fr	non_prise_en_charge	e_1_7	e_1_8	garde	garde
+71E1313	fr	compilee	e_1_4	e_1_5	garde	garde
+71E132	fr	partielle	e_1_5	e_1_6	garde	garde
+71E134	fr	compilee	e_1_4	e_1_5	garde	garde
+71E323	fr	partielle	e_1_8	e_1_9	garde	garde
+71E326	fr	partielle	e_1_10	e_1_11	garde	garde
+71E326	fr	partielle	e_1_6	e_1_7	garde	garde
+71E33122	fr	partielle	e_1_6	e_1_7	garde	garde
+71E33123	fr	partielle	e_1_11	e_1_12	garde	garde
+71E335	fr	partielle	e_1_21	e_1_25	garde	garde
+71E523	en	partielle	e_1_9	e_1_10	garde	garde
+71F21863	en	partielle	e_1_1	e_1_3	garde	garde
+71F21863	fr	partielle	e_1_1	e_1_3	garde	garde
+71F832	en	partielle	e_1_1	e_1_7	garde	exclu
+71F832	fr	partielle	e_1_1	e_1_6	garde	exclu
+71F8343	fr	non_prise_en_charge	e_1_13	e_1_15	garde	garde
+71G121	en	partielle	e_1_1	e_1_5	garde	garde
+71G121	fr	partielle	e_1_1	e_1_4	garde	garde
+71H115	fr	partielle	e_1_7	e_1_10	garde	garde
+71H1422	en	partielle	e_1_15	e_1_16	garde	garde
+71H1422	fr	partielle	e_1_15	e_1_16	garde	garde
+71H1551	fr	partielle	e_1_14	e_1_16	garde	garde
+71H2138	en	partielle	e_1_1	e_1_3	garde	garde
+71H2138	fr	partielle	e_1_1	e_1_4	garde	garde
+71H2232	en	non_prise_en_charge	e_1_2	e_1_3	garde	garde
+71H2232	fr	non_prise_en_charge	e_1_2	e_1_3	garde	garde
+71H5451	en	partielle	e_1_2	e_1_3	garde	garde
+71H5451	fr	partielle	e_1_2	e_1_3	garde	garde
+71H838	en	partielle	e_1_3	e_1_6	garde	garde
+71H838	fr	partielle	e_1_3	e_1_6	garde	garde
+71H884	fr	partielle	e_1_4	e_1_7	garde	garde
+71I421	fr	partielle	e_1_1	e_1_3	garde	garde
+71I432231	fr	partielle	e_1_9	e_1_11	garde	garde
+71I721	fr	partielle	e_1_9	e_1_10	garde	garde
+71K2122	fr	partielle	e_1_2	e_1_3	garde	garde
+71K2141	en	partielle	e_1_1	e_1_5	garde	garde
+71K2141	fr	partielle	e_1_1	e_1_4	garde	garde
+71K2142	en	partielle	e_1_27	e_1_28	garde	garde
+71K2142	fr	non_prise_en_charge	e_1_2	e_1_3	garde	garde
+71K2142	fr	non_prise_en_charge	e_1_28	e_1_29	garde	garde
+71K252	en	partielle	e_1_1	e_1_6	garde	garde
+71K252	fr	partielle	e_1_1	e_1_4	garde	garde
+71K27521	fr	partielle	e_1_7	e_1_8	garde	garde
+71K27522	fr	partielle	e_1_7	e_1_8	garde	garde
+71K27531	fr	partielle	e_1_5	e_1_6	garde	garde
+71K2911	fr	partielle	e_1_2	e_1_3	garde	garde
+71K2912	fr	partielle	e_1_2	e_1_3	garde	garde
+71K29231	fr	partielle	e_1_2	e_1_3	garde	garde
+71K293	fr	partielle	e_1_4	e_1_5	garde	garde
+71K3321	fr	partielle	e_1_10	e_1_11	garde	garde
+71K3321	fr	partielle	e_1_2	e_1_3	garde	garde
+71K3322	fr	partielle	e_1_4	e_1_5	garde	garde
+71K421	fr	compilee	e_1_2	e_1_3	garde	garde
+71L171	fr	partielle	e_1_11	e_1_13	garde	garde
+71L184	fr	partielle	e_1_2	e_1_3	garde	garde
+71L19211	fr	non_prise_en_charge	e_1_6	e_1_7	garde	garde
+71L2113	fr	partielle	e_1_2	e_1_3	garde	garde
+71L2121	en	partielle	e_1_14	e_1_17	garde	garde
+71L2121	fr	partielle	e_1_16	e_1_19	garde	garde
+71L2311	fr	partielle	e_1_2	e_1_3	garde	garde
+71L2312	fr	partielle	e_1_6	e_1_9	garde	garde
+71L24351	fr	partielle	e_1_2	e_1_3	garde	garde
+71L2441	fr	non_prise_en_charge	e_1_2	e_1_3	garde	garde
+71L2521	en	partielle	e_1_3	e_1_7	garde	exclu
+71L27211	fr	partielle	e_1_2	e_1_3	garde	garde
+71L2722	fr	partielle	e_1_9	e_1_10	garde	garde
+71L321	fr	partielle	e_1_3	e_1_6	garde	garde
+71L321	fr	partielle	e_1_8	e_1_10	garde	garde
+71L3231	en	partielle	e_1_1	e_1_3	garde	garde
+71L3231	fr	partielle	e_1_1	e_1_4	garde	garde
+71M21	fr	partielle	e_1_3	e_1_4	garde	garde
+71M54	fr	partielle	e_1_4	e_1_5	garde	garde
+71N161	en	partielle	e_1_1	e_1_3	garde	garde
+71N161	fr	partielle	e_1_1	e_1_3	garde	garde
+71O331	fr	partielle	e_1_16	e_1_17	garde	garde
+71O331	fr	partielle	e_1_20	e_1_21	garde	garde
+71O7432	fr	compilee	e_1_5	e_1_6	garde	garde
+71O751	fr	partielle	e_1_4	e_1_5	garde	garde
+71O76627	fr	partielle	e_1_2	e_1_4	garde	garde
+71P131	fr	partielle	e_1_2	e_1_3	garde	garde
+71P132	fr	partielle	e_1_15	e_1_16	garde	garde
+71P134	fr	non_prise_en_charge	e_1_2	e_1_3	garde	garde
+71P135	fr	non_prise_en_charge	e_1_22	e_1_23	garde	garde
+71P22	fr	partielle	e_1_16	e_1_17	garde	garde
+71P24	fr	non_prise_en_charge	e_1_7	e_1_8	garde	garde
+71P25	fr	partielle	e_1_7	e_1_8	garde	garde
+71P27	fr	compilee	e_1_3	e_1_4	garde	garde
+71P271	en	partielle	e_1_1	e_1_3	garde	garde
+71P341	fr	partielle	e_1_11	e_1_12	garde	garde
+71P342	fr	non_prise_en_charge	e_1_2	e_1_3	garde	garde
+71P343	fr	partielle	e_1_5	e_1_6	garde	garde
+71P421	fr	partielle	e_1_12	e_1_13	garde	garde
+71P422	fr	partielle	e_1_2	e_1_3	garde	garde
+71P425	fr	partielle	e_1_2	e_1_3	garde	garde
+71P4251	fr	partielle	e_1_4	e_1_5	garde	garde
+71Q21	fr	partielle	e_1_10	e_1_11	garde	garde
+71Q23	fr	partielle	e_1_8	e_1_9	garde	garde
+71Q232	fr	partielle	e_1_6	e_1_7	garde	garde
+71Q233	fr	partielle	e_1_5	e_1_6	garde	garde
+71Q2331	fr	non_prise_en_charge	e_1_2	e_1_3	garde	garde
+71Q7411	fr	partielle	e_1_2	e_1_3	garde	garde
+71Q7421	en	partielle	e_1_14	e_1_15	garde	garde
+71Q7421	fr	partielle	e_1_23	e_1_24	garde	garde
+71R142	fr	partielle	e_1_13	e_1_14	garde	garde
+71R14231	en	partielle	e_1_1	e_1_6	garde	garde
+71R14231	fr	partielle	e_1_1	e_1_4	garde	garde
+71R14231	fr	partielle	e_1_6	e_1_7	garde	garde
+71R321	fr	partielle	e_1_2	e_1_3	garde	garde
+71Z15	en	partielle	e_1_4	e_1_6	garde	garde
+71Z15	fr	partielle	e_1_4	e_1_7	garde	garde
+71Z18	fr	compilee	e_1_7	e_1_8	garde	garde
+71Z19	en	compilee	e_1_3	e_1_5	garde	garde
+71Z19	fr	compilee	e_1_3	e_1_6	garde	garde
+71Z25	en	partielle	e_1_6	e_1_8	garde	garde
+71Z25	fr	partielle	e_1_5	e_1_8	garde	garde
+71Z251	en	partielle	e_1_4	e_1_7	garde	garde
+71Z251	fr	compilee	e_1_5	e_1_8	garde	garde
+71Z32	en	compilee	e_1_1	e_1_5	garde	garde
+71Z32	fr	compilee	e_1_1	e_1_5	garde	garde
+71Z36	fr	partielle	e_1_5	e_1_6	garde	garde
+71Z43	en	partielle	e_1_12	e_1_13	garde	garde
+71Z43	fr	partielle	e_1_12	e_1_13	garde	garde
+73A2311	fr	partielle	e_1_4	e_1_5	garde	garde
+73A2313	fr	partielle	e_1_4	e_1_5	garde	garde
+73B2	fr	partielle	e_1_4	e_1_5	garde	garde
+73B21	fr	partielle	e_1_4	e_1_5	garde	garde
+73B22	en	partielle	e_1_8	e_1_11	garde	garde
+73B22	fr	compilee	e_1_4	e_1_5	garde	garde
+73B23	fr	partielle	e_1_4	e_1_5	garde	garde
+73B24	fr	partielle	e_1_4	e_1_5	garde	garde
+73B25	fr	partielle	e_1_4	e_1_5	garde	garde
+73B27	fr	partielle	e_1_6	e_1_7	garde	garde
+73B28	fr	partielle	e_1_2	e_1_3	garde	garde
+73B3	fr	partielle	e_1_5	e_1_6	garde	garde
+73B4	fr	partielle	e_1_4	e_1_5	garde	garde
+73B531	en	partielle	e_1_2	e_1_4	garde	garde
+73B731	fr	partielle	e_1_2	e_1_3	garde	garde
+73B732	fr	partielle	e_1_7	e_1_8	garde	garde
+73B733	fr	partielle	e_1_2	e_1_3	garde	garde
+73B734	fr	partielle	e_1_2	e_1_3	garde	garde
+73C121	en	partielle	e_1_6	e_1_7	garde	garde
+73C713	fr	partielle	e_1_15	e_1_16	garde	garde
+73C721322	en	partielle	e_1_3	e_1_8	garde	exclu
+73C721322	fr	partielle	e_1_3	e_1_8	garde	exclu
+73D324	fr	partielle	e_1_4	e_1_5	garde	garde
+73D6721	en	partielle	e_1_15	e_1_17	garde	garde
+73E22	fr	partielle	e_1_2	e_1_3	garde	garde
+73E376	en	non_prise_en_charge	e_1_9	e_1_11	garde	garde
+73F2141	fr	partielle	e_1_2	e_1_3	garde	garde
+73F2146	fr	partielle	e_1_8	e_1_10	garde	garde
+73F21461	en	compilee	e_1_1	e_1_4	garde	garde
+73F21461	fr	compilee	e_1_5	e_1_8	garde	garde
+73F2148	fr	partielle	e_1_2	e_1_3	garde	garde
+73F22313	en	partielle	e_1_9	e_1_14	garde	garde
+73F22313	fr	partielle	e_1_10	e_1_13	garde	garde
+73F223816	en	partielle	e_1_4	e_1_6	garde	garde
+73F223816	fr	partielle	e_1_4	e_1_6	garde	garde
+73F2432	en	partielle	e_1_9	e_1_12	garde	garde
+73F2432	fr	compilee	e_1_8	e_1_11	garde	garde
+73F2452	fr	partielle	e_1_1	e_1_3	garde	garde
+73F28611	fr	partielle	e_1_21	e_1_24	garde	garde
+73F2912	en	partielle	e_1_1	e_1_6	garde	garde
+73F29221	fr	partielle	e_1_2	e_1_3	garde	garde
+73F29222	fr	partielle	e_1_10	e_1_11	garde	garde
+73F29225	fr	partielle	e_1_2	e_1_3	garde	garde
+73F32321	fr	partielle	e_1_5	e_1_6	garde	garde
+92B1121	fr	partielle	e_1_14	e_1_16	garde	garde
+92B1121	fr	partielle	e_1_2	e_1_3	garde	garde
+92B1122	fr	partielle	e_1_8	e_1_9	garde	garde
+92B39111	en	non_prise_en_charge	e_1_11	e_1_13	garde	garde
+92B39111	fr	non_prise_en_charge	e_1_5	e_1_7	garde	garde
+92B39112	fr	partielle	e_1_7	e_1_8	garde	garde
+92B59111	en	partielle	e_1_8	e_1_11	garde	garde
+92B59111	fr	partielle	e_1_10	e_1_13	garde	garde
+92D153	en	partielle	e_1_16	e_1_17	garde	garde
+92L1121	en	partielle	e_1_4	e_1_5	garde	garde
+92L1121	fr	partielle	e_1_4	e_1_5	garde	garde
+92L32(AMALTHEA)	en	compilee	e_1_3	e_1_5	garde	garde
+92L32(AMALTHEA)	fr	non_prise_en_charge	e_1_1	e_1_7	exclu	garde
+92L32(CORYCIA)	en	compilee	e_1_3	e_1_5	garde	garde
+92L32(CORYCIA)	fr	non_prise_en_charge	e_1_1	e_1_7	exclu	garde
+92L32(ECHO)	fr	non_prise_en_charge	e_1_1	e_1_7	exclu	garde
+92L714111	en	partielle	e_1_8	e_1_11	garde	garde
+92L714111	fr	partielle	e_1_2	e_1_3	garde	garde
+92L714111	fr	partielle	e_1_8	e_1_10	garde	garde
+92L714113	en	partielle	e_1_13	e_1_14	garde	garde
+92L714113	fr	partielle	e_1_4	e_1_5	garde	garde
+92M13	en	partielle	e_1_10	e_1_11	garde	garde
+92M13	fr	partielle	e_1_9	e_1_10	garde	garde
+92M134	fr	partielle	e_1_13	e_1_14	garde	garde
+92M136	fr	compilee	e_1_5	e_1_6	garde	garde
+92N63	fr	compilee	e_1_1	e_1_4	garde	garde
+94A11	fr	partielle	e_1_16	e_1_17	garde	garde
+94A12	en	partielle	e_1_4	e_1_5	garde	garde
+94A12	fr	partielle	e_1_12	e_1_13	garde	garde
+94A3221	fr	partielle	e_1_1	e_1_4	garde	garde
+94B1311	en	partielle	e_1_14	e_1_17	garde	garde
+94B1313	fr	partielle	e_1_26	e_1_27	garde	garde
+94B1421	en	partielle	e_1_4	e_1_6	garde	garde
+94B1421	fr	partielle	e_1_1	e_1_3	garde	garde
+94B155	en	compilee	e_1_4	e_1_8	garde	garde
+94B155	fr	compilee	e_1_5	e_1_8	garde	garde
+94B161	en	partielle	e_1_1	e_1_3	garde	garde
+94B161	fr	partielle	e_1_1	e_1_3	garde	garde
+94B1621	en	partielle	e_1_7	e_1_11	garde	garde
+94B1621	fr	partielle	e_1_6	e_1_9	garde	garde
+94B231	fr	partielle	e_1_4	e_1_6	garde	garde
+94B233	en	partielle	e_1_11	e_1_15	garde	garde
+94B233	fr	partielle	e_1_8	e_1_9	garde	garde
+94B234	en	partielle	e_1_19	e_1_20	garde	garde
+94B234	fr	partielle	e_1_13	e_1_14	garde	garde
+94B236	en	partielle	e_1_7	e_1_8	garde	garde
+94B236	fr	partielle	e_1_10	e_1_11	garde	garde
+94G52	en	partielle	e_1_1	e_1_5	garde	garde
+94G52	fr	partielle	e_1_1	e_1_4	garde	garde
+94I173	en	partielle	e_1_17	e_1_18	garde	garde
+94I173	fr	partielle	e_1_20	e_1_21	garde	garde
+94I2341	fr	partielle	e_1_17	e_1_18	garde	garde
+94I2341	fr	partielle	e_1_21	e_1_22	garde	garde
+94I2342	en	partielle	e_1_3	e_1_7	garde	garde
+94I2342	fr	partielle	e_1_8	e_1_11	garde	garde
+94I422	en	compilee	e_1_2	e_1_3	garde	garde
+94I422	fr	partielle	e_1_1	e_1_4	garde	garde
+94I82	en	partielle	e_1_4	e_1_5	garde	garde
+94L3312	en	non_prise_en_charge	e_1_18	e_1_19	garde	garde
+94L3312	en	non_prise_en_charge	e_1_22	e_1_26	garde	garde
+94L3312	fr	non_prise_en_charge	e_1_17	e_1_20	garde	garde
+94L3322	en	compilee	e_1_3	e_1_6	garde	garde
+94L3322	fr	partielle	e_1_3	e_1_6	garde	garde
+94L4111	fr	partielle	e_1_3	e_1_6	garde	garde
+94L4112	fr	non_prise_en_charge	e_1_4	e_1_5	garde	garde
+94L4113	fr	partielle	e_1_2	e_1_3	garde	garde
+94L4114	fr	partielle	e_1_1	e_1_4	garde	garde
+94L4118	en	partielle	e_1_1	e_1_4	garde	garde
+94L4118	fr	partielle	e_1_1	e_1_3	garde	garde
+94L4121	en	partielle	e_1_19	e_1_24	garde	garde
+94L4121	fr	partielle	e_1_2	e_1_3	garde	garde
+94L4123	en	partielle	e_1_1	e_1_4	garde	garde
+94L421	en	partielle	e_1_5	e_1_9	garde	garde
+94L421	fr	partielle	e_1_1	e_1_6	exclu	garde
+94L423	fr	partielle	e_1_14	e_1_15	garde	garde
+94L424	en	non_prise_en_charge	e_1_14	e_1_19	garde	garde
+94L424	fr	non_prise_en_charge	e_1_14	e_1_17	garde	garde
+94M23	en	partielle	e_1_1	e_1_4	garde	garde
+94M23	fr	partielle	e_1_1	e_1_4	garde	garde
+94M24	en	non_prise_en_charge	e_1_1	e_1_4	garde	garde
+94M24	fr	non_prise_en_charge	e_1_1	e_1_4	garde	garde
+94M422	en	compilee	e_1_5	e_1_6	garde	garde
+94M422	fr	compilee	e_1_4	e_1_6	garde	garde
+94N11	fr	non_prise_en_charge	e_1_15	e_1_18	garde	garde
+94N68	fr	non_prise_en_charge	e_1_17	e_1_18	garde	garde
+94O6811	en	partielle	e_1_14	e_1_15	garde	garde
+94P123	fr	partielle	e_1_10	e_1_11	garde	garde
+94R21	en	compilee	e_1_3	e_1_6	garde	garde
+94T61	en	partielle	e_1_8	e_1_9	garde	garde
+94T61	fr	partielle	e_1_15	e_1_16	garde	garde
+96B62	fr	compilee	e_1_5	e_1_6	garde	garde
+96B8231	fr	partielle	e_1_8	e_1_9	garde	garde
+96B8232	en	partielle	e_1_2	e_1_3	garde	garde
+96B8232	fr	partielle	e_1_2	e_1_3	garde	garde
+96C(AENEAS)691	fr	partielle	e_1_2	e_1_3	garde	garde
+96C(METIUS CURTIUS)68	en	partielle	e_1_3	e_1_8	garde	garde
+97A2	en	non_prise_en_charge	e_1_11	e_1_14	garde	garde
+97A2	fr	non_prise_en_charge	e_1_11	e_1_13	garde	garde
+97H2	en	partielle	e_1_16	e_1_18	garde	garde
+97H2	fr	partielle	e_1_12	e_1_15	garde	garde
+97H4	en	partielle	e_1_18	e_1_20	garde	garde
+97H4	fr	partielle	e_1_11	e_1_12	garde	garde
+97H4	fr	partielle	e_1_14	e_1_16	garde	garde
+97I2	fr	non_prise_en_charge	e_1_22	e_1_27	garde	garde
+97I3	en	partielle	e_1_16	e_1_17	garde	garde
+97I3	fr	partielle	e_1_15	e_1_16	garde	garde
+97K1	fr	partielle	e_1_21	e_1_24	garde	garde
+97K2	en	partielle	e_1_14	e_1_15	garde	garde
+97K4	en	partielle	e_1_10	e_1_11	garde	garde
+97K4	fr	partielle	e_1_10	e_1_12	garde	garde
+97K5	en	non_prise_en_charge	e_1_27	e_1_30	garde	garde
+97L2	fr	partielle	e_1_49	e_1_51	garde	garde
+97L5	en	partielle	e_1_5	e_1_7	garde	garde
+97L5	fr	non_prise_en_charge	e_1_5	e_1_8	garde	garde
+97O2	fr	partielle	e_1_9	e_1_10	garde	garde
+98B(ABDALONYMUS)51	en	partielle	e_1_1	e_1_4	garde	garde
+98B(ABDALONYMUS)51	fr	compilee	e_1_1	e_1_4	garde	garde
+98B(ALEXANDER THE GREAT)5131	en	compilee	e_1_1	e_1_5	garde	garde
+98B(ALEXANDER THE GREAT)5131	fr	partielle	e_1_1	e_1_5	garde	garde
+98B(ALEXANDER THE GREAT)515	fr	partielle	e_1_14	e_1_24	exclu	garde
+98B(ALEXANDER THE GREAT)515	fr	partielle	e_1_2	e_1_3	garde	garde
+98B(ANTIPATER)51	en	partielle	e_1_1	e_1_3	garde	garde
+98B(ANTIPATER)51	fr	partielle	e_1_1	e_1_4	garde	garde
+98B(AUGUSTUS)11	en	partielle	e_1_5	e_1_6	garde	garde
+98B(CATO THE YOUNGER)69	en	partielle	e_1_5	e_1_9	garde	garde
+98B(COMMODUS)9	fr	compilee	e_1_4	e_1_5	garde	garde
+98B(CROESUS)51	en	partielle	e_1_1	e_1_3	garde	garde
+98B(CROESUS)51	fr	partielle	e_1_1	e_1_3	garde	garde
+98B(CYRUS)11	en	partielle	e_1_18	e_1_19	garde	garde
+98B(CYRUS)11	fr	non_prise_en_charge	e_1_10	e_1_11	garde	garde
+98B(CYRUS)11	fr	non_prise_en_charge	e_1_22	e_1_23	garde	garde
+98B(CYRUS)12	fr	compilee	e_1_2	e_1_3	garde	garde
+98B(CYRUS)41	en	partielle	e_1_1	e_1_5	garde	garde
+98B(CYRUS)41	fr	non_prise_en_charge	e_1_2	e_1_5	garde	garde
+98B(CYRUS)51	fr	partielle	e_1_9	e_1_12	garde	garde
+98B(DAMON)61	en	partielle	e_1_7	e_1_8	garde	garde
+98B(DAMON)61	fr	partielle	e_1_7	e_1_8	garde	garde
+98B(LEONIDAS II)41	en	partielle	e_1_9	e_1_10	garde	garde
+98B(LEONIDAS II)41	fr	partielle	e_1_1	e_1_3	garde	garde
+98B(LEONIDAS II)41	fr	partielle	e_1_9	e_1_10	garde	garde
+98B(MAGO)51	en	partielle	e_1_1	e_1_5	garde	garde
+98B(MAGO)51	fr	partielle	e_1_1	e_1_4	garde	garde
+98B(MARCUS AURELIUS)51	en	compilee	e_1_3	e_1_8	garde	garde
+98B(MARCUS AURELIUS)51	fr	compilee	e_1_4	e_1_6	garde	garde
+98B(MARIUS, C.)51	en	partielle	e_1_8	e_1_10	garde	garde
+98B(MASINISSA)21	en	partielle	e_1_2	e_1_3	garde	garde
+98B(MASINISSA)21	fr	partielle	e_1_7	e_1_8	garde	garde
+98B(METELLUS, L.C.)61	en	partielle	e_1_1	e_1_7	garde	garde
+98B(METELLUS, L.C.)61	fr	partielle	e_1_1	e_1_7	garde	garde
+98B(POLYCRATES)51	fr	partielle	e_1_1	e_1_3	garde	garde
+98B(POLYSTRATUS)51	en	partielle	e_1_1	e_1_5	garde	garde
+98B(POLYSTRATUS)51	en	partielle	e_1_9	e_1_10	garde	garde
+98B(POLYSTRATUS)51	fr	non_prise_en_charge	e_1_1	e_1_4	garde	garde
+98B(POMPEY)51	en	partielle	e_1_10	e_1_11	garde	garde
+98B(POMPEY)51	fr	partielle	e_1_7	e_1_8	garde	garde
+98B(POMPEY)52	fr	partielle	e_1_12	e_1_15	garde	garde
+98B(PSAMMETICHUS)21	en	partielle	e_1_1	e_1_3	garde	garde
+98B(PSAMMETICHUS)21	fr	partielle	e_1_4	e_1_5	garde	garde
+98B(SABINUS, J.)61	en	partielle	e_1_1	e_1_6	garde	garde
+98B(SABINUS, J.)61	en	partielle	e_1_14	e_1_15	garde	garde
+98B(SABINUS, J.)61	fr	partielle	e_1_1	e_1_5	garde	garde
+98B(SABINUS, J.)61	fr	partielle	e_1_14	e_1_15	garde	garde
+98B(SCIPIO AFRICANUS MAJOR)41	fr	partielle	e_1_1	e_1_3	garde	garde
+98B(SCYLURUS)69	en	partielle	e_1_5	e_1_7	garde	garde
+98B(SCYLURUS)69	fr	partielle	e_1_5	e_1_7	garde	garde
+98B(TRAJAN)5	fr	partielle	e_1_6	e_1_7	garde	garde
+98B(VALERIAN)68	fr	partielle	e_1_6	e_1_7	garde	garde
+98B(VALERIAN)69	fr	partielle	e_1_6	e_1_7	garde	garde
+98B(VESPASIAN)5	fr	partielle	e_1_6	e_1_7	garde	garde
+98C(AGRIPPINA THE ELDER)5	fr	partielle	e_1_5	e_1_7	garde	garde
+98C(ARSINOE IV)21	en	partielle	e_1_6	e_1_7	garde	garde
+98C(ARSINOE IV)21	fr	partielle	e_1_1	e_1_5	garde	garde
+98C(RHODOGUNE)51	en	partielle	e_1_1	e_1_5	garde	garde
+98C(RHODOGUNE)51	fr	partielle	e_1_1	e_1_4	garde	garde
+98C(TULLIA)41	en	partielle	e_1_11	e_1_12	garde	garde
+98C(TULLIA)41	fr	partielle	e_1_11	e_1_12	garde	garde
+98C(ZENOBIA SEPTIMIA)51	en	partielle	e_1_1	e_1_4	garde	garde
+98C(ZENOBIA SEPTIMIA)51	fr	partielle	e_1_1	e_1_3	garde	garde

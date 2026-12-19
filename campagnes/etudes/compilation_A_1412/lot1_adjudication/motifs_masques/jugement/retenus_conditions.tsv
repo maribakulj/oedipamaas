@@ -1,0 +1,281 @@
+source	condition	notation	langue	libelle	detail
+M1	G	11D121	fr	croix comme symbole du Christ	symbole=Christ
+M1	G	11D13121	fr	colombe comme symbole du Christ	symbole=Christ
+M1	G	11D13122	fr	aigle comme symbole du Christ	symbole=Christ
+M1	G	11D13123	fr	paon comme symbole du Christ	symbole=Christ
+M1	G	11D13124	fr	pélican comme symbole du Christ	symbole=Christ
+M1	G	11D13131	fr	biche comme symbole du Christ	symbole=Christ
+M1	G	11D13132	fr	dauphin comme symbole du Christ	symbole=Christ
+M1	G	11D13133	fr	lièvre comme symbole du Christ	symbole=Christ
+M1	G	11D13134	fr	lion comme symbole du Christ	symbole=Christ
+M1	G	11D13151	fr	griffon comme symbole du Christ	symbole=Christ
+M1	G	11D13152	fr	phénix comme symbole du Christ	symbole=Christ
+M1	G	11D13153	fr	licorne comme symbole du Christ	symbole=Christ
+M1	G	11D511	fr	l'Ame comme épouse du Christ	épouse=Christ
+M1	G	11H(BARLAAM & JOSAPHAT)31	fr	le jeune prince Josaphat est converti par l'ermite Barlaam, qui lui raconte la parabole de la vanité du bonheur humain	vanité=bonheur
+M1	G	11H(MARK)51	fr	guérison miraculeuse par St Marc du cordonnier, Anianus, qui s'était blessé la main avec un poinçon	St=cordonnier
+M1	A	11H(MARK)61	fr	St Marc, une corde au cou, est traîné sous une tempête de grêle par la ville d'Alexandrie	St=corde [cou]
+M1	G	11I62(DAVID)21	fr	David en patron des musiciens	David=musiciens
+M1	G	11M21	fr	l'arbre des Vertus	arbre=Vertus
+M1	G	11M22	fr	l'échelle des Vertus	échelle=Vertus
+M1	G	11P1111	fr	'Ecclesia' en tant que corps mystique du Christ	corps=Christ
+M1	G	11Q7613	fr	fête de la circoncision du Christ	circoncision=Christ
+M1	G	71D155	fr	Joseph interprétant les rêves du Pharaon	rêves=Pharaon
+M1	G	71D164	fr	Joseph comme surintendant du Pharaon	surintendant=Pharaon
+M1	G	71E1135	fr	la mort du Pharaon	mort=Pharaon
+M1	G	71E3115	fr	Aaron allume les lampes du Tabernacle	lampes=Tabernacle
+M1	G	71E325	fr	les Israélites en route vers la vallée des Moabites	vallée=Moabites
+M1	G	71E5223	fr	la traversée du Jourdain par les Israélites	traversée=Jourdain
+M1	G	71F543	fr	la fête annuelle du Seigneur à Silo	fête=Seigneur
+M1	G	71H26624	fr	l'esclave égyptien conduit David au campement des Amalécites	campement=Amalécites
+M1	G	71H2666	fr	David partage le butin des Amalécites	butin=Amalécites
+M1	G	71H5255	fr	David vainc l'armée de Shophak, l'allié des Ammonites	allié=Ammonites
+M1	G	71I51	fr	le mariage de Salomon avec la fille du Pharaon	fille=Pharaon
+M1	G	71O947	fr	parabole d'Ézéchiel du Messie-berger	parabole=Messie-berger
+M1	G	71S22	fr	les visions de Zacharie, qui lui sont expliquées par l'ange du Seigneur	ange=Seigneur
+M1	G	71S421	fr	la prophétie de Malachie de la venue au temple d'un messager du Seigneur	messager=Seigneur
+M1	G	71T2	fr	la piété du vieux Tobit	piété=Tobit
+M1	C	71Z25	en	battle of the Maccabees against Apollonius, governor of Coelesyria	e_1_4->e_1_6 (tete e_1_1)
+M1	G	73D6714	fr	le sang jaillissant des plaies du Christ	plaies=Christ
+M1	G	73D771	fr	le retour des funérailles du Christ	funérailles=Christ
+M1	G	73D7742	fr	les soldats gardant le tombeau du Christ	tombeau=Christ
+M1	G	92C172	fr	Junon en tant que reine du Ciel	reine=Ciel
+M1	G	94A542	fr	le dieu Triton accepte le trépied des Argonautes	trépied=Argonautes
+M1	G	94L3322	fr	Hercule abat Ladon, le dragon qui gardait l'arbre des Hespérides	arbre=Hespérides
+M1	G	94R2	fr	les amours des Dioscures	amours=Dioscures
+M1b	G	11H(BARLAAM & JOSAPHAT)31	fr	le jeune prince Josaphat est converti par l'ermite Barlaam, qui lui raconte la parabole de la vanité du bonheur humain	vanité=bonheur
+M1b	G	11H(MARK)51	fr	guérison miraculeuse par St Marc du cordonnier, Anianus, qui s'était blessé la main avec un poinçon	St=cordonnier
+M1b	A	11H(MARK)61	fr	St Marc, une corde au cou, est traîné sous une tempête de grêle par la ville d'Alexandrie	St=corde [cou]
+M1b	G	11I63(NAAMAH)21	fr	Naama avec quenouille, en inventrice du filage	inventrice=filage
+M1b	G	11P31591	fr	les abus sexuels des moines	abus=moines
+M1b	G	12A432	fr	la cour intérieure du Temple juif, la cour des prêtres	cour=Temple
+M1b	G	24C37	fr	Saturne comme représentation du plomb	représentation=plomb
+M1b	G	31A2361	fr	couché sur le dos avec la partie supérieure du corps surélevée	partie=corps
+M1b	G	31A57	fr	ôter les insectes du corps	insectes=corps
+M1b	G	41D223	fr	vêtements pour la partie supérieure du corps	partie=corps
+M1b	G	41D23	fr	vêtements pour la partie inférieure du corps	partie=corps
+M1b	G	42E51	fr	disposition des possessions du défunt	possessions=défunt
+M1b	G	44G153	fr	visiter le lieu du crime	lieu=crime
+M1b	G	49G312	fr	prendre la température du patient	température=patient
+M1b	G	49G313	fr	examiner la langue du patient	langue=patient
+M1b	G	71D14421	fr	Joseph interprète le rêve du panetier	rêve=panetier
+M1b	G	71E1112	fr	le Pharaon ordonne le harcèlement du peuple juif	harcèlement=peuple
+M1b	G	71E1127	fr	Moïse est élevé dans le palais du roi	palais=roi
+M1b	G	71E11724	fr	le fléau des mouches qui remplissent les maisons des Égyptiens	maisons=Égyptiens
+M1b	G	71F3271	fr	Samson trouve un essaim d'abeilles dans le cadavre du lion	cadavre=lion
+M1b	G	71H5255	fr	David vainc l'armée de Shophak, l'allié des Ammonites	allié=Ammonites
+M1b	G	71I3321	fr	Salomon résout l'énigme du sexe des enfants	énigme=sexe; sexe=enfants
+M1b	G	71I33211	fr	Salomon résout l'énigme du sexe des enfants au moyen de pommes	énigme=sexe; sexe=enfants
+M1b	G	71L1414	fr	Josaphat touche des tributs des rois voisins	tributs=rois
+M1b	G	71O7452	fr	Jérémie amène les Rékabites dans une pièce du temple	pièce=temple
+M1b	G	71O93451	fr	Ézéchiel dans le torrent engendré par la source miraculeuse du temple	source=temple
+M1b	G	71Q641	fr	Esther touche l'extrémité du sceptre	extrémité=sceptre
+M1b	G	71R133	fr	Artarxerxès interrompt la reconstruction du temple	reconstruction=temple
+M1b	G	71R324	fr	les adversaires de la reconstruction des murailles de Jérusalem	reconstruction=murailles
+M1b	G	73C4231	fr	le serviteur du centurion de Capharnaüm est guéri	serviteur=centurion
+M1b	G	73C5241	fr	Pierre déliant les cordes des mains de Lazare	cordes=mains
+M1b	G	73D431	fr	les 14 stations franciscaines du chemin de la croix	stations=chemin
+M1b	G	73F29215	fr	le bras démembré de l'échanson est apporté dans la salle du festin par un chien	salle=festin
+M1b	A	73G47	fr	les vainqueurs de la bête, des harpes à la main, se tiennent sur la mer de cristal	vainqueurs=harpes [main]
+M1b	G	92D851	fr	Ganymède comme échanson des dieux	échanson=dieux
+M1b	G	92E5531	fr	Éole ouvre la grotte des vents	grotte=vents
+M1b	G	98B(THEMISTOCLES)51	fr	Thémistocle devant le trône d'Artaxerxès à la cour du roi perse	cour=roi
+M1b	G	98C(LUCRETIA)683	fr	le corps de Lucrèce est exposé sur le chemin du forum romain	chemin=forum
+M2	T	31A5459	fr	'après le bain'	après
+M2	T	33C43	en	after the intercourse	after
+M2	T	33C43	fr	après l'accouplement	après
+M2	T	43C76	fr	avant et après le jeu	avant; après
+M2	T	45B8	en	after the completion of service	after
+M2	T	45I	en	after the battle	after
+M2	T	45I	fr	après la bataille	après
+M2	T	47F	en	before and after production	after; before
+M2	T	47F	fr	avant et après la production	avant; après
+M2	T	71F215	en	Gideon's men are selected before the raid against the Midianites	before
+M3	C	71E3262	en	battle of the Israelites against the Amorites during their journey through the desert	e_1_4->e_1_7 (tete e_1_1)
+M3	C	71K412	fr	Osée conspire avec l'Égypte contre l'Assyrie	e_1_5->e_1_8 (tete v_1_2)
+M3	C	71Z21	en	battle of the Maccabees against Bacchides	e_1_4->e_1_6 (tete e_1_1)
+M3	C	71Z25	en	battle of the Maccabees against Apollonius, governor of Coelesyria	e_1_4->e_1_6 (tete e_1_1)
+M3	C	91C41	en	battle of the Aloeids against the gods	e_1_4->e_1_7 (tete e_1_1)
+toutes_compilee	G	11D121	fr	croix comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13121	fr	colombe comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13122	fr	aigle comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13123	fr	paon comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13124	fr	pélican comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13131	fr	biche comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13132	fr	dauphin comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13133	fr	lièvre comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13134	fr	lion comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13151	fr	griffon comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13152	fr	phénix comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D13153	fr	licorne comme symbole du Christ	symbole=Christ
+toutes_compilee	G	11D511	fr	l'Ame comme épouse du Christ	épouse=Christ
+toutes_compilee	G	11H(BARLAAM & JOSAPHAT)31	fr	le jeune prince Josaphat est converti par l'ermite Barlaam, qui lui raconte la parabole de la vanité du bonheur humain	vanité=bonheur
+toutes_compilee	G	11H(MARK)51	fr	guérison miraculeuse par St Marc du cordonnier, Anianus, qui s'était blessé la main avec un poinçon	St=cordonnier
+toutes_compilee	A	11H(MARK)61	fr	St Marc, une corde au cou, est traîné sous une tempête de grêle par la ville d'Alexandrie	St=corde [cou]
+toutes_compilee	G	11I62(DAVID)21	fr	David en patron des musiciens	David=musiciens
+toutes_compilee	G	11I63(NAAMAH)21	fr	Naama avec quenouille, en inventrice du filage	inventrice=filage
+toutes_compilee	G	11M21	fr	l'arbre des Vertus	arbre=Vertus
+toutes_compilee	G	11M22	fr	l'échelle des Vertus	échelle=Vertus
+toutes_compilee	G	11P1111	fr	'Ecclesia' en tant que corps mystique du Christ	corps=Christ
+toutes_compilee	G	11P31591	fr	les abus sexuels des moines	abus=moines
+toutes_compilee	G	11Q7613	fr	fête de la circoncision du Christ	circoncision=Christ
+toutes_compilee	G	12A432	fr	la cour intérieure du Temple juif, la cour des prêtres	cour=Temple
+toutes_compilee	G	24C37	fr	Saturne comme représentation du plomb	représentation=plomb
+toutes_compilee	G	31A2361	fr	couché sur le dos avec la partie supérieure du corps surélevée	partie=corps
+toutes_compilee	T	31A5459	fr	'après le bain'	après
+toutes_compilee	G	31A57	fr	ôter les insectes du corps	insectes=corps
+toutes_compilee	T	33C43	en	after the intercourse	after
+toutes_compilee	T	33C43	fr	après l'accouplement	après
+toutes_compilee	G	41D223	fr	vêtements pour la partie supérieure du corps	partie=corps
+toutes_compilee	G	41D23	fr	vêtements pour la partie inférieure du corps	partie=corps
+toutes_compilee	G	42E51	fr	disposition des possessions du défunt	possessions=défunt
+toutes_compilee	T	43C76	fr	avant et après le jeu	avant; après
+toutes_compilee	G	44G153	fr	visiter le lieu du crime	lieu=crime
+toutes_compilee	T	45B8	en	after the completion of service	after
+toutes_compilee	T	45I	en	after the battle	after
+toutes_compilee	T	45I	fr	après la bataille	après
+toutes_compilee	T	47F	en	before and after production	after; before
+toutes_compilee	T	47F	fr	avant et après la production	avant; après
+toutes_compilee	G	49G312	fr	prendre la température du patient	température=patient
+toutes_compilee	G	49G313	fr	examiner la langue du patient	langue=patient
+toutes_compilee	G	71D14421	fr	Joseph interprète le rêve du panetier	rêve=panetier
+toutes_compilee	G	71D155	fr	Joseph interprétant les rêves du Pharaon	rêves=Pharaon
+toutes_compilee	G	71D164	fr	Joseph comme surintendant du Pharaon	surintendant=Pharaon
+toutes_compilee	G	71E1112	fr	le Pharaon ordonne le harcèlement du peuple juif	harcèlement=peuple
+toutes_compilee	G	71E1127	fr	Moïse est élevé dans le palais du roi	palais=roi
+toutes_compilee	G	71E1135	fr	la mort du Pharaon	mort=Pharaon
+toutes_compilee	G	71E11724	fr	le fléau des mouches qui remplissent les maisons des Égyptiens	maisons=Égyptiens
+toutes_compilee	G	71E3115	fr	Aaron allume les lampes du Tabernacle	lampes=Tabernacle
+toutes_compilee	G	71E325	fr	les Israélites en route vers la vallée des Moabites	vallée=Moabites
+toutes_compilee	C	71E3262	en	battle of the Israelites against the Amorites during their journey through the desert	e_1_4->e_1_7 (tete e_1_1)
+toutes_compilee	G	71E5223	fr	la traversée du Jourdain par les Israélites	traversée=Jourdain
+toutes_compilee	T	71F215	en	Gideon's men are selected before the raid against the Midianites	before
+toutes_compilee	G	71F3271	fr	Samson trouve un essaim d'abeilles dans le cadavre du lion	cadavre=lion
+toutes_compilee	G	71F543	fr	la fête annuelle du Seigneur à Silo	fête=Seigneur
+toutes_compilee	G	71H26624	fr	l'esclave égyptien conduit David au campement des Amalécites	campement=Amalécites
+toutes_compilee	G	71H2666	fr	David partage le butin des Amalécites	butin=Amalécites
+toutes_compilee	G	71H5255	fr	David vainc l'armée de Shophak, l'allié des Ammonites	allié=Ammonites
+toutes_compilee	G	71I3321	fr	Salomon résout l'énigme du sexe des enfants	énigme=sexe; sexe=enfants
+toutes_compilee	G	71I33211	fr	Salomon résout l'énigme du sexe des enfants au moyen de pommes	énigme=sexe; sexe=enfants
+toutes_compilee	G	71I51	fr	le mariage de Salomon avec la fille du Pharaon	fille=Pharaon
+toutes_compilee	C	71K412	fr	Osée conspire avec l'Égypte contre l'Assyrie	e_1_5->e_1_8 (tete v_1_2)
+toutes_compilee	G	71L1414	fr	Josaphat touche des tributs des rois voisins	tributs=rois
+toutes_compilee	G	71O7452	fr	Jérémie amène les Rékabites dans une pièce du temple	pièce=temple
+toutes_compilee	G	71O93451	fr	Ézéchiel dans le torrent engendré par la source miraculeuse du temple	source=temple
+toutes_compilee	G	71O947	fr	parabole d'Ézéchiel du Messie-berger	parabole=Messie-berger
+toutes_compilee	G	71Q641	fr	Esther touche l'extrémité du sceptre	extrémité=sceptre
+toutes_compilee	G	71R133	fr	Artarxerxès interrompt la reconstruction du temple	reconstruction=temple
+toutes_compilee	G	71R324	fr	les adversaires de la reconstruction des murailles de Jérusalem	reconstruction=murailles
+toutes_compilee	G	71S22	fr	les visions de Zacharie, qui lui sont expliquées par l'ange du Seigneur	ange=Seigneur
+toutes_compilee	G	71S421	fr	la prophétie de Malachie de la venue au temple d'un messager du Seigneur	messager=Seigneur
+toutes_compilee	G	71T2	fr	la piété du vieux Tobit	piété=Tobit
+toutes_compilee	C	71Z21	en	battle of the Maccabees against Bacchides	e_1_4->e_1_6 (tete e_1_1)
+toutes_compilee	C	71Z25	en	battle of the Maccabees against Apollonius, governor of Coelesyria	e_1_4->e_1_6 (tete e_1_1)
+toutes_compilee	G	73C4231	fr	le serviteur du centurion de Capharnaüm est guéri	serviteur=centurion
+toutes_compilee	G	73C5241	fr	Pierre déliant les cordes des mains de Lazare	cordes=mains
+toutes_compilee	G	73D431	fr	les 14 stations franciscaines du chemin de la croix	stations=chemin
+toutes_compilee	G	73D6714	fr	le sang jaillissant des plaies du Christ	plaies=Christ
+toutes_compilee	G	73D771	fr	le retour des funérailles du Christ	funérailles=Christ
+toutes_compilee	G	73D7742	fr	les soldats gardant le tombeau du Christ	tombeau=Christ
+toutes_compilee	G	73F29215	fr	le bras démembré de l'échanson est apporté dans la salle du festin par un chien	salle=festin
+toutes_compilee	A	73G47	fr	les vainqueurs de la bête, des harpes à la main, se tiennent sur la mer de cristal	vainqueurs=harpes [main]
+toutes_compilee	C	91C41	en	battle of the Aloeids against the gods	e_1_4->e_1_7 (tete e_1_1)
+toutes_compilee	G	92C172	fr	Junon en tant que reine du Ciel	reine=Ciel
+toutes_compilee	G	92D851	fr	Ganymède comme échanson des dieux	échanson=dieux
+toutes_compilee	G	92E5531	fr	Éole ouvre la grotte des vents	grotte=vents
+toutes_compilee	G	94A542	fr	le dieu Triton accepte le trépied des Argonautes	trépied=Argonautes
+toutes_compilee	G	94L3322	fr	Hercule abat Ladon, le dragon qui gardait l'arbre des Hespérides	arbre=Hespérides
+toutes_compilee	G	94M6121	fr	Hercule libère Thésée des Enfers	Thésée=Enfers
+toutes_compilee	G	94R2	fr	les amours des Dioscures	amours=Dioscures
+toutes_compilee	G	98B(THEMISTOCLES)51	fr	Thémistocle devant le trône d'Artaxerxès à la cour du roi perse	cour=roi
+toutes_compilee	G	98C(LUCRETIA)683	fr	le corps de Lucrèce est exposé sur le chemin du forum romain	chemin=forum
+toutes_compilee	N	11I19	fr	prophètes non bibliques	mot nié exigé : biblique
+toutes_compilee	N	25D12	fr	types de pierres non précieuses	mot nié exigé : précieux
+toutes_compilee	N	33C31	fr	amour non réciproque	mot nié exigé : réciproque
+toutes_compilee	N	44G89	fr	secourir une victime de la justice non officielle	mot nié exigé : officiel
+toutes_compilee	N	49D62	fr	géométries non euclidiennes	mot nié exigé : euclidien
+toutes_compilee	N	98B(ABDALONYMUS)5	fr	activités non agressives d'Abdalonymus	mot nié exigé : agressif
+toutes_compilee	N	98B(ALBINIUS, L.)5	fr	activités non agressives de Luccius Albinus	mot nié exigé : agressif
+toutes_compilee	N	98B(ALCIBIADES)5	fr	activités non agressives d'Alcibiade	mot nié exigé : agressif
+toutes_compilee	N	98B(ANACHARSIS)5	fr	activités non agressives d'Anacharsis	mot nié exigé : agressif
+toutes_compilee	N	98B(ANACREON)5	fr	activités non agressives d'Anacréon	mot nié exigé : agressif
+toutes_compilee	N	98B(ANCUS MARTIUS)5	fr	activités non agressives d'Ancus Martius	mot nié exigé : agressif
+toutes_compilee	N	98B(ANDROCLUS)5	fr	activités non agressives d'Androclès	mot nié exigé : agressif
+toutes_compilee	N	98B(ANTIPATER)5	fr	activités non agressives d'Antipater	mot nié exigé : agressif
+toutes_compilee	N	98B(APELLES)5	fr	activités non agressives d'Apelle	mot nié exigé : agressif
+toutes_compilee	N	98B(ARION)5	fr	activités non agressives d'Arion	mot nié exigé : agressif
+toutes_compilee	N	98B(AUGUSTUS)5	fr	activités non agressives d'Auguste	mot nié exigé : agressif
+toutes_compilee	N	98B(AURELIAN)5	fr	activités non agressives d'Aurélien	mot nié exigé : agressif
+toutes_compilee	N	98B(BRUTUS, M.J.)5	fr	activités non agressives de Marcus Junius Brutus	mot nié exigé : agressif
+toutes_compilee	N	98B(CAMBYSES)5	fr	activités non agressives de Cambyse	mot nié exigé : agressif
+toutes_compilee	N	98B(CATILINE)5	fr	activités non agressives de Lucius Sergius Catilina	mot nié exigé : agressif
+toutes_compilee	N	98B(CICERO)5	fr	activités non agressives de Cicéron	mot nié exigé : agressif
+toutes_compilee	N	98B(CIMON)5	fr	activités non agressives de Cimon l'Athénien	mot nié exigé : agressif
+toutes_compilee	N	98B(CINCINNATUS)5	fr	activités non agressives de Cincinnatus	mot nié exigé : agressif
+toutes_compilee	N	98B(CIVILIS)5	fr	activités non agressives de Julius Claudius Civilis	mot nié exigé : agressif
+toutes_compilee	N	98B(CLAUDIUS)5	fr	activités non agressives de Claude	mot nié exigé : agressif
+toutes_compilee	N	98B(CLAUDIUS, A.)5	fr	activités non agressives d'Appius Claudius Caecus	mot nié exigé : agressif
+toutes_compilee	N	98B(CLODIUS PULCHER, P.)5	fr	activités non agressives de Publius Clodius Pulcher	mot nié exigé : agressif
+toutes_compilee	N	98B(CORIOLANUS)5	fr	activités non agressives de Coriolan	mot nié exigé : agressif
+toutes_compilee	N	98B(CORVUS, M.V.)5	fr	activités non agressives de Marcus Valerius Corvus	mot nié exigé : agressif
+toutes_compilee	N	98B(CROESUS)5	fr	activités non agressives de Crésus	mot nié exigé : agressif
+toutes_compilee	N	98B(CYRUS)5	fr	activités non agressives de Cyrus	mot nié exigé : agressif
+toutes_compilee	N	98B(DARIUS)5	fr	activités non agressives de Darius I	mot nié exigé : agressif
+toutes_compilee	N	98B(DECIUS MUS)5	fr	activités non agressives de Decius Mus	mot nié exigé : agressif
+toutes_compilee	N	98B(DEMOCRITUS)5	fr	activités non agressives de Démocrite	mot nié exigé : agressif
+toutes_compilee	N	98B(DEMOSTHENES)5	fr	activités non agressives de Démosthène	mot nié exigé : agressif
+toutes_compilee	N	98B(DENTATUS, M'.C.)5	fr	activités non agressives de Manius Curius Dentatus	mot nié exigé : agressif
+toutes_compilee	N	98B(DIOGENES)5	fr	activités non agressives de Diogène	mot nié exigé : agressif
+toutes_compilee	N	98B(DUILIUS, C.)5	fr	activités non agressives de Caius Duilius	mot nié exigé : agressif
+toutes_compilee	N	98B(EPAMINONDAS)5	fr	activités non agressives d'Épaminondas	mot nié exigé : agressif
+toutes_compilee	N	98B(FABIUS DORSUO, C.)5	fr	activités non agressives de Fabius Dorsuo	mot nié exigé : agressif
+toutes_compilee	N	98B(GYGES)5	fr	activités non agressives de Gygès	mot nié exigé : agressif
+toutes_compilee	N	98B(HANNIBAL)5	fr	activités non agressives d'Hannibal	mot nié exigé : agressif
+toutes_compilee	N	98B(HERACLITUS)5	fr	activités non agressives d'Héraclite	mot nié exigé : agressif
+toutes_compilee	N	98B(HIPPOCRATES)5	fr	activités non agressives d'Hippocrate	mot nié exigé : agressif
+toutes_compilee	N	98B(MAGO)5	fr	activités non agressives de Mago	mot nié exigé : agressif
+toutes_compilee	N	98B(MARCUS AURELIUS)5	fr	activités non agressives de Marc Aurèle	mot nié exigé : agressif
+toutes_compilee	N	98B(MARIUS, C.)5	fr	activités non agressives de Caius Marius	mot nié exigé : agressif
+toutes_compilee	N	98B(MILON)5	fr	activités non agressives de Milon de Crotone	mot nié exigé : agressif
+toutes_compilee	N	98B(NAVIUS)5	fr	activités non agressives d'Attius Navius	mot nié exigé : agressif
+toutes_compilee	N	98B(NERO)5	fr	activités non agressives de Néron	mot nié exigé : agressif
+toutes_compilee	N	98B(OPPIUS, M.)5	fr	activités non agressives de Marcus Oppius	mot nié exigé : agressif
+toutes_compilee	N	98B(PAULUS, L.A.)5	fr	activités non agressives de Paul Émile	mot nié exigé : agressif
+toutes_compilee	N	98B(PERICLES)5	fr	activités non agressives de Périclès	mot nié exigé : agressif
+toutes_compilee	N	98B(PHILOPOEMEN)5	fr	activités non agressives de Philopoemen	mot nié exigé : agressif
+toutes_compilee	N	98B(POLYSTRATUS)5	fr	activités non agressives de Polystratus	mot nié exigé : agressif
+toutes_compilee	N	98B(POMPEIUS, S.)5	fr	activités non agressives de Sextus Pompeius	mot nié exigé : agressif
+toutes_compilee	N	98B(PSAMMETICHUS)5	fr	activités non agressives de Psammétique, roi d'Égypte	mot nié exigé : agressif
+toutes_compilee	N	98B(REGULUS, M.A.)5	fr	activités non agressives de Marcus Atilius Regulus	mot nié exigé : agressif
+toutes_compilee	N	98B(SARDANAPALUS)5	fr	activités non agressives de Sardanapale	mot nié exigé : agressif
+toutes_compilee	N	98B(SERTORIUS, Q.)5	fr	activités non agressives de Quintus Sertorius	mot nié exigé : agressif
+toutes_compilee	N	98B(SEVERUS, L.S.)5	fr	activités non agressives de Septime Sévère	mot nié exigé : agressif
+toutes_compilee	N	98B(SEXTUS, M.)5	fr	activités non agressives de Marcus Sextus	mot nié exigé : agressif
+toutes_compilee	N	98B(SOCRATES)5	fr	activités non agressives de Socrate	mot nié exigé : agressif
+toutes_compilee	N	98B(TARQUIN)5	fr	activités non agressives de Tarquin le Superbe	mot nié exigé : agressif
+toutes_compilee	N	98B(THEMISTOCLES)5	fr	activités non agressives de Thémistocle	mot nié exigé : agressif
+toutes_compilee	N	98B(TIMOLEON)5	fr	activités non agressives de Timoléon	mot nié exigé : agressif
+toutes_compilee	N	98B(TIMON)5	fr	activités non agressives de Timon d'Athènes	mot nié exigé : agressif
+toutes_compilee	N	98B(TITUS)5	fr	activités non agressives de l'empereur Titus	mot nié exigé : agressif
+toutes_compilee	N	98B(TRAJAN)5	fr	activités non agressives de l'empereur Trajan	mot nié exigé : agressif
+toutes_compilee	N	98B(VESPASIAN)5	fr	activités non agressives de l'empereur Vespasien	mot nié exigé : agressif
+toutes_compilee	N	98B(XENOPHON)5	fr	activités non agressives de Xénophon	mot nié exigé : agressif
+toutes_compilee	N	98B(ZEUXIS)5	fr	activités non agressives de Zeuxis	mot nié exigé : agressif
+toutes_compilee	N	98C(ASPASIA)5	fr	activités non agressives d'Aspasie	mot nié exigé : agressif
+toutes_compilee	N	98C(CAMMA)5	fr	activités non agressives de Camma	mot nié exigé : agressif
+toutes_compilee	N	98C(CLAUDIA QUINTA)5	fr	activités non agressives de Claudia Quinta	mot nié exigé : agressif
+toutes_compilee	N	98C(CLAUDIA)5	fr	activités non agressives de Claudia	mot nié exigé : agressif
+toutes_compilee	N	98C(CLEOPATRA)5	fr	activités non agressives de Cléopâtre	mot nié exigé : agressif
+toutes_compilee	N	98C(CLOELIA)5	fr	activités non agressives de Cloelia	mot nié exigé : agressif
+toutes_compilee	N	98C(CORNELIA)5	fr	activités non agressives de Cornélie	mot nié exigé : agressif
+toutes_compilee	N	98C(DEBUTADES)5	fr	activités non agressives de Debutades	mot nié exigé : agressif
+toutes_compilee	N	98C(HYPSICRATEA)5	fr	activités non agressives d'Hypsicratea	mot nié exigé : agressif
+toutes_compilee	N	98C(LIVIA)5	fr	activités non agressives de Livie	mot nié exigé : agressif
+toutes_compilee	N	98C(LUCRETIA)5	fr	activités non agressives de Lucrèce	mot nié exigé : agressif
+toutes_compilee	N	98C(PHRYNE)5	fr	activités non agressives de Phryné	mot nié exigé : agressif
+toutes_compilee	N	98C(RHODOGUNE)5	fr	activités non agressives de Rhodogune	mot nié exigé : agressif
+toutes_compilee	N	98C(SEMIRAMIS)3	fr	activités non agressives de la reine Sémiramis	mot nié exigé : agressif
+toutes_compilee	N	98C(SULPICIA)5	fr	activités non agressives de Sulpicia	mot nié exigé : agressif
+toutes_compilee	N	98C(TANAQUIL)5	fr	activités non agressives de Tanaquil	mot nié exigé : agressif
+toutes_compilee	N	98C(TUCCIA)5	fr	activités non agressives de Tuccia	mot nié exigé : agressif
+toutes_compilee	N	98C(ZENOBIA SEPTIMIA)5	fr	activités non agressives de Zénobie, reine de Palmyre	mot nié exigé : agressif

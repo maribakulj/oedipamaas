@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L050",
+    "notation": "31A65",
+    "langue": "fr"
+  },
+  "annotateur": "Y",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "31A6",
+      "mots": "besoins physiques",
+      "description": "le parent « besoins physiques », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement : cracher (sans participant dit)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:cracher",
+            "marque": "difference",
+            "mots": "cracher"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), cracher)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé. Φ ne dit que l'événement ; l'agent non dit n'est pas écrit (5.6, comme les êtres transformés de 97I). Le parent « besoins physiques » ne l'implique pas : différence."
+}

@@ -1,0 +1,97 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L051",
+    "notation": "71E137",
+    "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Exodus 34)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Exodus 34) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des tables, nouvelles, de la loi",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "tables",
+            "sorte": "entite",
+            "type": "lex:table"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "new",
+            "porte_sur": "e1",
+            "propriete": "lex:new"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "law",
+            "sorte": "individu",
+            "type": "lex:law"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "of",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e3"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), table), propriete(v(x), new), type(v(y), law), relation(v(x), of, v(y))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the new tables of the law » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« of/de » + chose (la loi) : pas de D4, une relation (3.7). Groupe en plusieurs mots non réduit à un type (aucune source ne le donne en un mot). « la loi » est repris du parent (conclusion de la loi) : non distinctif ; « nouvelles/new » (renouvellement) et les tables : différence (le parent ne parle pas de tables). Renvoi D6 hors de Φ."
+}

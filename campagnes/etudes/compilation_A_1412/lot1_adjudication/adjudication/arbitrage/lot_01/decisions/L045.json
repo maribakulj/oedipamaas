@@ -1,0 +1,92 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E331",
+    "langue": "fr"
+  },
+  "arbitre": "SA-L1",
+  "premiere": {
+    "chemin": "premiere/L045.json",
+    "empreinte": "30423dae8ecf7b4b945ef04b71a2214f4f4c7269976441aac9ece48aec6f8b98"
+  },
+  "fiches": {
+    "X": "paquets/lot_01/phase2/L045/fiche_X.json",
+    "Y": "paquets/lot_01/phase2/L045/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c1 : possession_parente sur « histoire de Balaam » (D4)",
+      "valeur_Y": "aucun D4",
+      "valeur_premiere": "D4 possession_parente sur « histoire de Balaam »",
+      "decision": "un D4 possession_parente sur « histoire de Balaam » (étendue du 2.2, article compris en anglais)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« histoire de Balaam » : « de » suivi d'une figure, après « histoire », qui n'est pas un nom d'action"
+        }
+      ],
+      "motif": "Le 2.1 compte « de » suivi d'une figure, tête non d'action, parmi les D4 ; il n'exempte que le préfixe entre parenthèses et le générique qui reprend X. R-19 : le D4 se relève, selon la lettre.",
+      "regles": [
+        "R-19"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent « histoire » (concept), relation lex:de vers Balaam, distincts : possession littérale",
+      "valeur_Y": "theme (sujets : Balaam ; aspect : « histoire »), sans relation lex:de",
+      "valeur_premiere": "theme (sujets : Balaam ; aspect : « histoire » et la relation lex:de)",
+      "decision": "theme : sujet Balaam ; aspect « histoire » (concept) et la relation lex:de (R-19)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "notation": "71E3312",
+          "citation": "« Balaam reçoit les messagers de Balaq, roi de Moab » : une image de l'enfant ne montre aucune « histoire » figurée"
+        }
+      ],
+      "motif": "R-19 écarte la possession littérale (un objet « histoire » figuré, distinct de Balaam) : les enfants relèvent de la notation sans en montrer. La lecture de Y est retenue ; R-19 place en plus la relation lex:de dans l'aspect, ce que la fiche adjugée ajoute. Remarque (sensibilité) : Balaam seul, si le préfixe « (story of) » valait sans parenthèses, serait representable_equivalente ; non retenu (le 4.9 ne l'étend pas, R-19 l'écarte).",
+      "regles": [
+        "R-19"
+      ]
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable (L1)",
+      "valeur_premiere": "non_representable (L1)",
+      "decision": "non_representable, limite L1 (le theme du mot de rubrique)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "notation": "71E3312",
+          "citation": "« Balaam reçoit les messagers de Balaq, roi de Moab » : une image de l'enfant ne montre aucune « histoire » figurée"
+        }
+      ],
+      "motif": "Conséquence du point l1.phi : la règle fixe du 7.2 rend non représentable une lecture qui contient un theme.",
+      "regles": [
+        "R-19"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/L045.json",
+  "regles_creees": []
+}

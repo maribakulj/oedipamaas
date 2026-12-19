@@ -1,0 +1,178 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "L036",
+  "notation": "71E332",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the Israelites' stay",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« Israelites' » : génitif saxon, déclencheur D4 (2.1) ; la tête « stay » est un nom d'action, le possesseur en est l'agent"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "their journey",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« their » : possessif, déclencheur D4 (2.1) ; antécédent « the Israelites » ; la tête « journey » est un nom d'action, le possesseur en est l'agent"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Numbers 25)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Numbers 25) » : un livre biblique suivi de numéros, entre parenthèses après un intitulé : un renvoi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Numbers 25 »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the second numbering of the Israelites (Numbers 26) » : le même gabarit de renvoi",
+     "notation": "71E333"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E33",
+   "mots": "Numbers (part III): events in Moab",
+   "description": "le livre des Nombres, 3e partie ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le séjour des Israélites à Shittim, pendant leur voyage à travers le désert",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "ISRAELITES",
+      "marque": "difference",
+      "mots": "Israelites"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:stay",
+      "marque": "difference",
+      "mots": "stay"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Israelites' stay"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SHITTIM",
+      "marque": "difference",
+      "mots": "Shittim"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:at",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "at"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:journey",
+      "marque": "difference",
+      "mots": "journey"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "their journey"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:desert",
+      "marque": "difference",
+      "mots": "desert"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:through",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "through"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:during",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "during"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(i), ['ISRAELITES']), evenement(v(s), stay), role(v(s), agent, v(i)), nom(v(h), ['SHITTIM']), relation(v(s), at, v(h)), evenement(v(j), journey), role(v(j), agent, v(i)), type(v(d), desert), relation(v(i), through, v(d)), relation(v(s), during, v(j))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux D4 (« 's », « their ») relevés selon la table 2.1, sur des noms d'action : Φ les dit par les rôles d'agent, sans relation de possession (voir les notes). « during » : préposition de temps, dans Φ (relation entre événements). « at Shittim » : cadre de lieu de la scène. Un seul groupe de figures : pas de D2."
+}

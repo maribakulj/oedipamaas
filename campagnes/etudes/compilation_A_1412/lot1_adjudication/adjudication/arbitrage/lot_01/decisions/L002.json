@@ -1,0 +1,40 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E544",
+    "langue": "fr"
+  },
+  "arbitre": "SA-L1",
+  "premiere": {
+    "chemin": "premiere/L002.json",
+    "empreinte": "09f482f5698d1f05049da9590271031aeb7be0a077cc9372fefbeee28b82c2fe"
+  },
+  "fiches": {
+    "X": "paquets/lot_01/phase2/L002/fiche_X.json",
+    "Y": "paquets/lot_01/phase2/L002/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "sorte de e2 (« refuge ») : concept",
+      "valeur_Y": "sorte de e2 (« refuge ») : individu",
+      "valeur_premiere": "sorte de e2 : concept",
+      "decision": "sorte de e2 : individu (point de sorte, écrit l1.phi faute d'un motif de sorte dans le schéma) ; Φ et q_ref identiques par ailleurs ; représentabilité finale : representable_equivalente",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "Les deux Φ ne diffèrent que par la sorte, qui ne passe pas dans q_ref. R-25 réserve concept à un référent que le libellé marque non figuré (aspect d'un theme, contenu d'une parole, cause ou but) ; « de refuge » n'a pas cette marque : individu. Aucune lecture alternative.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première donnait au refuge la sorte concept ; R-25, au journal, demande individu sans marque de non-figuration."
+  },
+  "fiche_adjugee": "adjugees/L002.json",
+  "regles_creees": []
+}

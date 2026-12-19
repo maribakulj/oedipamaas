@@ -1,0 +1,104 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L031",
+    "notation": "73F2231",
+    "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Actes 13-14)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Actes 13-14) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le premier voyage missionnaire accompli par Paul",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "non_distinctif",
+            "mots": "voyage",
+            "predicat": "lex:voyage"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "premier",
+            "porte_sur": "e1",
+            "propriete": "lex:premier"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "missionnaire",
+            "porte_sur": "e1",
+            "propriete": "lex:missionnaire"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Paul",
+            "sorte": "individu",
+            "nom": "PAUL"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "non_distinctif",
+            "mots": "de",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e4"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), voyage), propriete(v(e), premier), propriete(v(e), missionnaire), nom(v(p), ['PAUL']), role(v(e), agent, v(p))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« premier voyage missionnaire de Paul » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "L'ordinal est un modificateur (4.6), écrit en propriété de l'événement ; Paul agent du nom d'action (5.6), pas de D4. Le renvoi est un D6 hors de Φ. Le parent (voyages missionnaires de Paul) rend voyage, missionnaire et Paul non distinctifs ; seul le rang est une différence. Sœurs non fournies."
+}

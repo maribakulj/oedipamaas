@@ -1,0 +1,25 @@
+a1	Q_n^D bien formée (requetes:bien_formee/2)	[]	attendu []	ok
+a2	Q_n^D bien formée (requetes:bien_formee/2)	[]	attendu []	ok
+a3	Q_n^D bien formée (requetes:bien_formee/2)	[]	attendu []	ok
+a4	Q_n^D bien formée (requetes:bien_formee/2)	[]	attendu []	ok
+b1	Φ_app (une variable) / Φ_app² (meme) : le jumeau	contient	attendu contient	ok
+b2	Q_s (meme) / Φ_app² (meme) : la chaîne non vide	equivalentes	attendu equivalentes	ok
+c1	F-5 (a) sur « death, deathbed of Kilian. cross with head or bust of Christ » : N1 = et([type(v(e_1_1),death),type(v(e_1_3),deathbed),nom(v(e_1_5),['KILIAN']),type(v(e_2_1),cross),ou([type(v(e_2_3),head),et([type(v(e_2_5),bust),nom(v(e_2_7),['CHRIST'])])])]) ; notes = []
+c1	N1 ≠ N0 sans aucune note limite_necessaire : d10 (« aucune note : N1 = N0 ») est réfuté	ok
+c2	condition_d (d1 à d12) sur la ligne sans note	dans_d	attendu dans_d	ok
+c3	Q_n^D (qn_d.pl) à partir de N1 : et([ou([type(v(e_1_1),death),et([type(v(e_1_3),deathbed),nom(v(e_1_5),['KILIAN'])])]),type(v(e_2_1),cross),type(v(e_2_3),head),type(v(e_2_5),bust),nom(v(e_2_7),['CHRIST'])])
+c3	N1 ⇒ Q_n^D (propositionnel)	non	attendu non	ok
+c4	Φ (variantes étroit ; head ou bust of Christ) / Q_n^D de qn_d.pl	incomparables([type(v(v),death),type(v(c),cross),type(v(h),head),relation(v(c),with,v(h))],[type(v(e_1_1),death),type(v(e_2_1),cross),type(v(e_2_3),head),type(v(e_2_5),bust),nom(v(e_2_7),['CHRIST'])])	attendu incomparables	ok
+c5	Φ / Q_n^D qui garde le ou de N1 dans R0 (témoin)	incluse	attendu incluse	ok
+d1	les deux paires sont dans D	[dans_d,dans_d]	attendu [dans_d,dans_d]	ok
+d2	Q_n^D (qn_d.pl, deux paires) : et([ou([type(v(e_2_1),potion),et([type(v(e_2_3),philtre),type(v(e_2_5),amour)])]),type(v(e_1_1),souffrance),type(v(e_1_3),mésaventure),nom(v(e_1_5),['SOCRATE'])])
+d3	Φ_var^étr des deux paires / Q_n^D de qn_d.pl	incomparables([type(v(v),souffrance),type(v(p),potion)],[type(v(e_2_3),philtre),type(v(e_2_5),amour),type(v(e_1_1),souffrance),type(v(e_1_3),mésaventure),nom(v(e_1_5),['SOCRATE'])])	attendu incomparables	ok
+d4	Φ_var^étr des deux paires / Q_n^D partagée une fois en cinq groupes (témoin)	incluse	attendu incluse	ok
+e1	condition_d : un nom propre sous une ponctuation de X	dans_d	attendu dans_d	ok
+e2	Q_n^D : et([ou([type(v(e_1_4),souffrance),et([type(v(e_1_6),mésaventure),nom(v(e_1_8),['SOCRATE'])])]),nom(v(e_1_2),['PIERRE'])]) ; contrôles : ['ATOME_DE_LA_PHRASE_HORS_GROUPES']
+e3	Φ_var^étr (Pierre rattaché au premier terme) / Q_n^D	incomparables([type(v(v),mésaventure),nom(v(z),['SOCRATE']),relation(v(v),de,v(z))],[type(v(e_1_4),souffrance),nom(v(e_1_2),['PIERRE'])])	attendu incomparables	ok
+f1	condition_d : « homme, une corde au cou », cou en compound	dans_d	attendu dans_d	ok
+f2	C17 sur la même lecture	[absolue_lue_comme_apposition(e_1_1,e_1_4)]	attendu [absolue_lue_comme_apposition(e_1_1,e_1_4)]	ok
+f3	condition_d : la même, cou en flat	dans_d	attendu dans_d	ok
+f4	C17 sur la lecture flat	[absolue_lue_comme_apposition(e_1_1,e_1_4)]	attendu [absolue_lue_comme_apposition(e_1_1,e_1_4)]	ok
+f5	témoin : cou en nmod, d7 exclut	d7_second_terme	attendu d7_second_terme	ok

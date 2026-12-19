@@ -1,0 +1,151 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L004",
+    "notation": "71G3",
+    "langue": "en"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Saul's war against the Amalekites",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« war » (nom d'action) avec deux participants qui sont des figures : « Saul » et « the Amalekites »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Saul's war",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » : un déclencheur D4 de la liste, sans la restriction du nom d'action (2.1)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« war » est un nom d'action : avec « of », ce serait un rôle (3.7) ; le guide est muet pour « 's »"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(1 Samuel 15)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (1 Samuel 15) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71G",
+      "mots": "story of Saul",
+      "description": "le parent « story of Saul » : l'histoire de Saül comme rubrique ; Saül est repris dans Φ, la rubrique « story » non"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la guerre de Saül, menée contre les Amalécites",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:war",
+            "marque": "difference",
+            "mots": "war"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SAUL",
+            "marque": "non_distinctif",
+            "mots": "Saul"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "Saul's war"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:'s",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "'s"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "AMALEKITES",
+            "marque": "difference",
+            "mots": "Amalekites"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e5",
+            "marque": "difference",
+            "mots": "war against the Amalekites"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "against"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), war), nom(v(s), ['SAUL']), role(v(e), agent, v(s)), relation(v(e), '\\'s', v(s)), nom(v(a), ['AMALEKITES']), role(v(e), patient, v(a)), distincts(v(s), v(a))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Doutes : (1) « 's » devant un nom d'action : D4 relevé à la lettre (2.1), mais Φ double alors l'agent (D2) et la possession (relation 's) ; (2) rôle des Amalécites : patient (cible), faute de rôle adversaire ; co_agent ou agent réciproque possibles ; (3) groupe nommé écrit en nom (5.3). Saul est dans le parent : non distinctif."
+}

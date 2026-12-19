@@ -1,0 +1,83 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L002",
+    "notation": "71E544",
+    "langue": "fr"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Josué 20)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Josué 20) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E54",
+      "mots": "le partage du pays de Canaan",
+      "description": "le parent « le partage du pays de Canaan », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des villes (au moins une) qui sont de refuge",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:ville",
+            "marque": "difference",
+            "mots": "villes"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:refuge",
+            "marque": "difference",
+            "mots": "refuge"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "de"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(a), ville), type(v(b), refuge), relation(v(a), de, v(b))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« of/de » suivi d'une chose ou d'un lieu : pas de construction, relation lex:de de la tête vers le complément (3.7). Aucune source de la feuille ne fait de « ville de refuge » un seul mot : décomposé (5.2). Parent « le partage du pays de Canaan » : n'implique rien. Le renvoi n'entre pas dans Φ."
+}

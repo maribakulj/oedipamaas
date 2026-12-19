@@ -1,0 +1,23 @@
+notation	langue	statut	X	Y	verdict_auditeur	classe	forme
+11H(ANTONY OF PADUA)343	en	partielle	e_1_11	e_1_13	fausse_identite	frontiere_de_proposition	« at Arles, St. Francis … appears » : Arles = St (Francis)
+11H(ANTONY OF PADUA)51	en	partielle	e_1_4	e_1_6	fausse_identite	frontiere_de_proposition	« to convince a Jew, St. Antony … leads » : Jew = St (Antony)
+71L321	fr	partielle	e_1_8	e_1_10	fausse_identite	attribut_lu_en_apposition	« établit Mattaniah, l'oncle de Joachin, roi » : Joachin = roi (roi est l'attribut de Mattaniah)
+73B531	en	partielle	e_1_2	e_1_4	fausse_identite	erreur_d_etiquette	« Herod questions the Sanhedrin » : questions (verbe lu NOUN) = Sanhedrin
+73D6721	en	partielle	e_1_15	e_1_17	fausse_identite	frontiere_de_proposition	« the cross of Christ, e.g.: Hades » : Christ = e (e.g.)
+73E376	en	non_prise_en_charge	e_1_9	e_1_11	fausse_identite	frontiere_de_proposition	« pointing to a lamb, Peter perhaps with keys » : lamb = Peter
+73F28611	fr	partielle	e_1_21	e_1_24	fausse_identite	frontiere_de_proposition	« grâce à l'intervention de Matthieu, le palais d'Hirtacus » : Matthieu = palais
+94L421	fr	partielle	e_1_1	e_1_6	fausse_identite	proposition_entre_les_termes	« Hercule montant Aréion, le coursier ailé » : Hercule = coursier
+97I2	fr	non_prise_en_charge	e_1_22	e_1_27	fausse_identite	frontiere_de_proposition	« transformées par le dieu-fleuve en îles : les Échinades » : dieu-fleuve = Échinades
+98B(ALEXANDER THE GREAT)515	fr	partielle	e_1_14	e_1_24	fausse_identite	proposition_entre_les_termes	« devant Alexandre, qui le replace sur son trône : la clémence d'Alexandre » : Alexandre = clémence
+98B(MARIUS, C.)51	en	partielle	e_1_8	e_1_10	fausse_identite	frontiere_de_proposition	« the ruins of Carthage, C. Marius talks » : Carthage = C. (Marius)
+71C1291	fr	partielle	e_1_7	e_1_8	fausse_identite	rattachement_au_complement	« le chef de son armée Pikol » : armée = Pikol (Pikol est le chef)
+71Q7421	en	partielle	e_1_14	e_1_15	fausse_identite	frontiere_de_proposition	« on her couch King Ahasuerus returns » : couch = King
+71R321	fr	partielle	e_1_2	e_1_3	fausse_identite	erreur_d_analyse_contigue	« la nuit Néhémie inspecte » : nuit = Néhémie (partielle par C9 seul)
+94A11	fr	partielle	e_1_16	e_1_17	fausse_identite	frontiere_de_proposition	« en portant à travers la rivière Junon, déguisée » : rivière = Junon
+94N68	fr	non_prise_en_charge	e_1_17	e_1_18	fausse_identite	frontiere_de_proposition	« récupéré au préalable Méléagre meurt » : préalable = Méléagre
+71E1114	en	partielle	e_1_3	e_1_9	groupe_identifie_au_premier_conjoint	coordination_apposition_plurielle	« Shiphrah and Puah, the two midwives »
+71E1114	fr	partielle	e_1_5	e_1_11	groupe_identifie_au_premier_conjoint	coordination_apposition_plurielle	« Shiphra et Pua, les deux sages-femmes »
+71F832	en	partielle	e_1_1	e_1_7	groupe_identifie_au_premier_conjoint	coordination_apposition_plurielle	« Hophni and Phinehas, Eli's sons »
+71F832	fr	partielle	e_1_1	e_1_6	groupe_identifie_au_premier_conjoint	coordination_apposition_plurielle	« Hophni et Pinhas, les fils d'Éli »
+73C721322	en	partielle	e_1_3	e_1_8	groupe_identifie_au_premier_conjoint	coordination_apposition_plurielle	« James and John, the sons of Zebedee »
+73C721322	fr	partielle	e_1_3	e_1_8	groupe_identifie_au_premier_conjoint	coordination_apposition_plurielle	« Jacques et Jean, les fils de Zébédée »

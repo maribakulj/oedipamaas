@@ -1,0 +1,82 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L039",
+    "notation": "71E524",
+    "langue": "fr"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Josué 6)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Josué 6) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E52",
+      "mots": "la conquête du pays de Canaan par les Israélites sous le commandement de Josué (1ière part.)",
+      "description": "le parent « la conquête du pays de Canaan par les Israélites sous le commandement de Josué (1ière part.) », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la chute (de la ville) de Jéricho",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:chute",
+            "marque": "difference",
+            "mots": "chute"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JERICHO",
+            "marque": "difference",
+            "mots": "Jéricho"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "chute de Jéricho"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), chute), nom(v(j), ['JERICHO']), role(v(e), patient, v(j))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Nom d'action + « of/de » + un seul participant (un lieu) : pas de construction ; événement, et Jéricho patient (5.6 : le complément subit le changement). Le renvoi entre parenthèses n'entre pas dans Φ. Le parent (la conquête de Canaan) n'implique pas la chute de Jéricho : différence."
+}

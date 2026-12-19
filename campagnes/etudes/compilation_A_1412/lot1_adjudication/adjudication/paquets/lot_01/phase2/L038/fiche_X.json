@@ -1,0 +1,86 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "L038",
+  "notation": "71E544",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Joshua 20)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Joshua 20) » : un livre suivi de numéros, entre parenthèses, après un intitulé : un renvoi"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the territory assigned to the tribe of Judah (Joshua 14:6 - 15:63) » : le même gabarit",
+     "notation": "71E541"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Joshua 20 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des villes de refuge",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "marque": "difference",
+      "mots": "cities",
+      "type": "lex:city"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "marque": "difference",
+      "mots": "refuge",
+      "type": "lex:refuge"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), city), type(v(y), refuge), relation(v(x), of, v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Renvoi « (Joshua 20) » : D6, hors de Φ. « of refuge » : « of » suivi d'une chose, pas de construction (3.7) : deux référents et lex:of. Les mots-clés séparent « city » et « refuge » : pas de type composé. Parent et sœurs ne disent pas les villes de refuge : tout est différence."
+}

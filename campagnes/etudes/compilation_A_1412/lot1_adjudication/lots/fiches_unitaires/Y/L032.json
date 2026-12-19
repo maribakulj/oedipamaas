@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L032",
+    "notation": "31A2723",
+    "langue": "fr"
+  },
+  "annotateur": "Y",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "31A272",
+      "mots": "mouvement vers le haut ou le bas",
+      "description": "le parent « mouvement vers le haut ou le bas », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement : monter (sans participant dit)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:monter",
+            "marque": "difference",
+            "mots": "monter"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), monter)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé. Φ ne dit que l'événement ; l'agent non dit n'est pas écrit (5.6, comme les êtres transformés de 97I). Le parent « mouvement vers le haut ou le bas » ne l'implique pas : différence."
+}

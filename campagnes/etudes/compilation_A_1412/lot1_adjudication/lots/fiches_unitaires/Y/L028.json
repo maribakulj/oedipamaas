@@ -1,0 +1,163 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L028",
+    "notation": "73F2234",
+    "langue": "fr"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "le troisième voyage missionnaire de Paul : le séjour à Éphèse (Actes 19)",
+      "precisions": {
+        "deux_points_aspects": [
+          "contexte_restrictif"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« : » : ce qui suit (séjour) est un épisode situé dans le voyage nommé avant, que l'épisode ne contient pas"
+        },
+        {
+          "source": "parent",
+          "notation": "73F223",
+          "citation": "« voyages missionnaires de Paul » : le voyage est une unité de la rubrique"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "catégorie : « séjour » n'est pas une espèce de « voyage »"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Actes 19)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Actes 19) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le séjour à Éphèse, dans le cadre du troisième voyage missionnaire de Paul (le voyage est exigé)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:voyage",
+            "marque": "non_distinctif",
+            "mots": "voyage"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:troisième",
+            "marque": "difference",
+            "mots": "troisième"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:missionnaire",
+            "marque": "non_distinctif",
+            "mots": "missionnaire"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PAUL",
+            "marque": "non_distinctif",
+            "mots": "Paul"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "non_distinctif",
+            "mots": "voyage missionnaire de Paul"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:séjour",
+            "marque": "difference",
+            "mots": "séjour"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "EPHESE",
+            "marque": "difference",
+            "mots": "Éphèse"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "de": "e6",
+            "relation": "lex:à",
+            "vers": "e7",
+            "marque": "difference",
+            "mots": "à"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), voyage), propriete(v(e1), 'troisième'), propriete(v(e1), missionnaire), nom(v(p), ['PAUL']), role(v(e1), agent, v(p)), evenement(v(e2), 'séjour'), nom(v(x), ['EPHESE']), relation(v(e2), 'à', v(x))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le séjour comme espèce du troisième voyage (même référent, deux types)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "deux_points_aspects",
+          "precision": "categorie"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« séjour » n'est pas une espèce de « voyage » : incompatibilité analytique des deux noms d'action"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D9 `contexte_restrictif` : le voyage est un contexte exigé, le séjour n'en est pas une espèce. Le guide montre `categorie` pour « nom de scène : description » : doute, écarté par le sens des mots. Aucun lien dit entre voyage et séjour, aucun participant dit pour le séjour : rien n'est ajouté. Voyage, missionnaire, Paul : parent. « troisième », séjour, Éphèse : différence."
+}

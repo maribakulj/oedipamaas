@@ -1,0 +1,128 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L006",
+    "notation": "71G3",
+    "langue": "fr"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "la guerre de Saül contre les Amalécites",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« guerre » (nom d'action) avec deux participants qui sont des figures : « Saül » et « les Amalécites »"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« de Saül » après un nom d'action : pas de D4 (3.7)"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(1 Samuel 15)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (1 Samuel 15) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71G",
+      "mots": "histoire de Saül",
+      "description": "le parent « histoire de Saül » : l'histoire de Saül comme rubrique ; Saül est repris dans Φ, la rubrique « histoire » non"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la guerre de Saül, menée contre les Amalécites",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:guerre",
+            "marque": "difference",
+            "mots": "guerre"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SAUL",
+            "marque": "non_distinctif",
+            "mots": "Saül"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "guerre de Saül"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "AMALECITES",
+            "marque": "difference",
+            "mots": "Amalécites"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "guerre de Saül contre les Amalécites"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "contre"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), guerre), nom(v(s), ['SAUL']), role(v(e), agent, v(s)), nom(v(a), ['AMALECITES']), role(v(e), patient, v(a)), distincts(v(s), v(a))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Doute : rôle des Amalécites. « contre » n'a pas de rôle dans la liste : patient (cible de la guerre) ; co_agent ou agent (réciprocité, L5) restent possibles. Groupe nommé écrit en nom (5.3). Saül est dans le parent : non distinctif ; la guerre et l'adversaire distinguent."
+}

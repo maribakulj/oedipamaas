@@ -1,0 +1,63 @@
+{
+  "arbitre": "SA-L1",
+  "note": "Lectures alternatives notées pour un contrôle de sensibilité (consigne de l'orchestrateur) ; le schéma decision-arbitre/2 n'a pas de champ de remarque.",
+  "unites": {
+    "L028": {
+      "classe_retenue": "representable_equivalente",
+      "alternative": "partie du récit désignée par l'intitulé (source_texte « … : le séjour à Éphèse »), Paul non exigé",
+      "classe_alternative": "non_representable",
+      "limite": "L2",
+      "fondement": "enfants 73F22344, 73F22345 (sans Paul) ; dépendance de l'orchestrateur (lecture littérale, E-8)"
+    },
+    "L049": {
+      "classe_retenue": "representable_equivalente",
+      "alternative": "partie du récit désignée par l'intitulé (source_texte « … : le séjour à Éphèse »), Paul non exigé",
+      "classe_alternative": "non_representable",
+      "limite": "L2",
+      "fondement": "enfants 73F22344, 73F22345 (sans Paul) ; dépendance de l'orchestrateur (lecture littérale, E-8)"
+    },
+    "L001": {
+      "classe_retenue": "representable_equivalente",
+      "alternative": "contenu des prophéties contre Tyr (theme) ou partie du récit (source_texte), Ézéchiel non exigé",
+      "classe_alternative": "non_representable",
+      "limite": "L1 ou L2",
+      "fondement": "enfants 71O9521, 71O9522 (« ~ prophétie d'Ézéchiel ») ; dépendance de l'orchestrateur (E-8)"
+    },
+    "L002": {
+      "classe_retenue": "representable_equivalente",
+      "alternative": null,
+      "classe_alternative": null
+    },
+    "L038": {
+      "classe_retenue": "representable_equivalente",
+      "alternative": null,
+      "classe_alternative": null
+    },
+    "L036": {
+      "classe_retenue": "representable_equivalente",
+      "alternative": "« during their journey through the desert » écrit en source_texte (partie du récit désignée par le temps), voyage non figuré",
+      "classe_alternative": "non_representable",
+      "limite": "L2",
+      "fondement": "3.10 (partie d'un récit désignée par le temps), étendu d'un libellé entier à un complément ; non retenu sur consigne"
+    },
+    "L044": {
+      "classe_retenue": "non_representable",
+      "alternative": "Balaam seul (préfixe « (story of) » étendu sans parenthèses) ; ou possession littérale (référent « story » figuré)",
+      "classe_alternative": "representable_equivalente",
+      "fondement": "4.9 ne vise que le préfixe entre parenthèses ; R-19 écarte les deux écritures ; non retenues sur consigne"
+    },
+    "L045": {
+      "classe_retenue": "non_representable",
+      "alternative": "Balaam seul (préfixe « (story of) » étendu sans parenthèses) ; ou possession littérale (référent « histoire » figuré)",
+      "classe_alternative": "representable_equivalente",
+      "fondement": "4.9 ne vise que le préfixe entre parenthèses ; R-19 écarte les deux écritures ; non retenues sur consigne"
+    },
+    "L026": {
+      "classe_retenue": "representable_equivalente",
+      "alternative": "domaine de la mesure (theme : l'activité comme sujet), acte de mesurer non exigé",
+      "classe_alternative": "non_representable",
+      "limite": "L1",
+      "fondement": "enfant 49D521 « instruments de mesure » ; dépendance de l'orchestrateur (E-8)"
+    }
+  }
+}

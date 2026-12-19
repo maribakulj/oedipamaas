@@ -1,0 +1,485 @@
+fiche	notation	langue	X	Y	statut_apres_lot2	jugement	domaine_v2	domaine_v3	echecs_v3	note_juge
+F001	71I421	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F002	71P343	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F003	11H(BARLAAM & JOSAPHAT)1	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F004	71K2142	fr	e_1_28	e_1_29	non_prise_en_charge	oui	dans	dans		
+F005	71K3321	fr	e_1_10	e_1_11	partielle	oui	dans	dans		
+F006	12H13(KRISHNA)68	en	e_1_1	e_1_4	partielle	oui	dans	dans		
+F007	71H5451	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F008	11H(ZENO)51	en	e_1_9	e_1_10	partielle	oui	dans	dans		
+F009	71K29231	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F010	94L4121	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F011	11F4	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F012	92N63	fr	e_1_1	e_1_4	compilee	oui	hors	hors	m14_etre	
+F013	71K2141	en	e_1_1	e_1_5	partielle	oui	hors	hors	m11_nom_entre	
+F014	98B(CYRUS)41	en	e_1_1	e_1_5	partielle	oui	hors	hors	m11_nom_entre,m15_pluriel	
+F015	71E326	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F016	11F7152	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F017	46C2891	fr	e_1_2	e_1_3	partielle	douteux	hors	hors	m14_etre	'Hollandais volant' : Y est un adjectif épithète de X, nom composé ; pas une apposition de deux désignateurs
+F018	11H(BARLAAM & JOSAPHAT)5	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F019	71Q7421	fr	e_1_23	e_1_24	partielle	oui	dans	dans		
+F020	71O331	fr	e_1_16	e_1_17	partielle	oui	dans	dans		
+F021	98B(ABDALONYMUS)51	en	e_1_1	e_1_4	partielle	oui	dans	dans		
+F022	11H(BARLAAM & JOSAPHAT)	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F023	73F2141	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F024	73F21461	fr	e_1_5	e_1_8	compilee	oui	dans	dans		
+F025	94I173	fr	e_1_20	e_1_21	partielle	oui	dans	dans		
+F026	94I422	en	e_1_2	e_1_3	compilee	oui	dans	dans		
+F027	94G52	en	e_1_1	e_1_5	partielle	oui	hors	hors	m11_nom_entre	
+F028	71H884	fr	e_1_4	e_1_7	partielle	oui	dans	dans		
+F029	71R14231	en	e_1_1	e_1_6	partielle	oui	hors	hors	m11_nom_entre	
+F030	71O76627	fr	e_1_2	e_1_4	partielle	oui	dans	dans		
+F031	71K421	fr	e_1_2	e_1_3	compilee	oui	dans	dans		
+F032	96B62	fr	e_1_5	e_1_6	compilee	oui	dans	dans		
+F033	97O2	fr	e_1_9	e_1_10	partielle	oui	hors	hors	m14_etre	
+F034	11H(BARLAAM & JOSAPHAT)4	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F035	71E1313	fr	e_1_4	e_1_5	compilee	oui	hors	hors	m14_etre	
+F036	73B24	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F037	73F32321	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F038	11F46	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F039	98B(POMPEY)52	fr	e_1_12	e_1_15	partielle	oui	dans	dans		
+F040	94B155	en	e_1_4	e_1_8	compilee	oui	dans	dans		
+F041	71G121	en	e_1_1	e_1_5	partielle	oui	dans	dans		
+F042	94B231	fr	e_1_4	e_1_6	partielle	oui	dans	dans		
+F043	73A2311	fr	e_1_4	e_1_5	partielle	oui	hors	hors	m14_etre	
+F044	98B(COMMODUS)9	fr	e_1_4	e_1_5	compilee	oui	dans	dans		
+F045	98C(AGRIPPINA THE ELDER)5	fr	e_1_5	e_1_7	partielle	oui	hors	hors	m12_contigue,m14_etre	surnom (l'Aînée), même personne
+F046	73F2912	en	e_1_1	e_1_6	partielle	oui	hors	hors	m11_nom_entre,m14_etre	
+F047	11H(BARLAAM & JOSAPHAT)6	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F048	94B161	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F049	71C3122	fr	e_1_12	e_1_13	partielle	oui	hors	hors	m14_etre	
+F050	71C25211	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F051	71O751	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F052	71L171	fr	e_1_11	e_1_13	partielle	oui	hors	hors	m12_genitif_ponctue	
+F053	94I2342	en	e_1_3	e_1_7	partielle	oui	dans	dans		
+F054	94B1421	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F055	71H2232	en	e_1_2	e_1_3	non_prise_en_charge	oui	dans	dans		
+F056	98B(SABINUS, J.)61	en	e_1_14	e_1_15	partielle	oui	hors	hors	m14_etre	
+F057	11H(AUGUSTINE)32	fr	e_1_16	e_1_18	partielle	oui	hors	hors	m12_genitif_ponctue	
+F058	71Q23	fr	e_1_8	e_1_9	partielle	oui	dans	dans		
+F059	71O7432	fr	e_1_5	e_1_6	compilee	oui	dans	dans		
+F060	11H(CYRIACUS)51	en	e_1_14	e_1_17	partielle	non	hors	hors	m12_genitif_ponctue	Y=Artemia, fille de l'empereur Dioclétien, pas l'empereur
+F061	11F4223	fr	e_1_11	e_1_12	partielle	oui	dans	dans		
+F062	94L3312	en	e_1_18	e_1_19	non_prise_en_charge	oui	dans	dans		
+F063	71I432231	fr	e_1_9	e_1_11	partielle	oui	dans	dans		
+F064	71L3231	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F065	71C3242	en	e_1_9	e_1_10	partielle	oui	dans	dans		
+F066	98B(DAMON)61	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F067	97K4	en	e_1_10	e_1_11	partielle	oui	dans	dans		
+F068	12H13(KRISHNA)69	en	e_1_1	e_1_4	partielle	oui	dans	dans		
+F069	92B39112	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F070	71L27211	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F071	71C244	fr	e_1_8	e_1_11	partielle	oui	dans	dans		
+F072	92L714113	en	e_1_13	e_1_14	partielle	oui	dans	dans		
+F073	94B234	fr	e_1_13	e_1_14	partielle	oui	dans	dans		
+F074	11H(GREGORY)522	en	e_1_11	e_1_12	partielle	oui	dans	dans		
+F075	97H4	fr	e_1_11	e_1_12	partielle	oui	dans	dans		
+F076	73B28	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F077	94L3322	fr	e_1_3	e_1_6	partielle	oui	dans	dans		
+F078	97H2	fr	e_1_12	e_1_15	partielle	oui	dans	dans		
+F079	71Z19	en	e_1_3	e_1_5	compilee	oui	hors	hors	m12_genitif_ponctue	
+F080	71R321	fr	e_1_2	e_1_3	partielle	non	hors	hors	m14_etre	nuit = moment ; Néhémie est la personne qui inspecte
+F081	71E134	fr	e_1_4	e_1_5	compilee	oui	hors	hors	m14_etre	
+F082	98B(SCYLURUS)69	en	e_1_5	e_1_7	partielle	oui	hors	hors	m12_genitif_ponctue	
+F083	94L3312	en	e_1_22	e_1_26	non_prise_en_charge	oui	hors	hors	m14_etre	
+F084	71E326	fr	e_1_10	e_1_11	partielle	oui	dans	dans		
+F085	11H(VINCENT FERRER)32	en	e_1_3	e_1_6	partielle	non	hors	hors	m14_etre	Y='kneeling' = participe décrivant Vincent Ferrer, pas un second désignateur
+F086	98B(METELLUS, L.C.)61	en	e_1_1	e_1_7	partielle	oui	dans	dans		
+F087	92M13	en	e_1_10	e_1_11	partielle	oui	dans	dans		
+F088	71P27	fr	e_1_3	e_1_4	compilee	oui	dans	dans		
+F089	97H4	fr	e_1_14	e_1_16	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F090	94A12	en	e_1_4	e_1_5	partielle	oui	dans	dans		
+F091	71F8343	fr	e_1_13	e_1_15	non_prise_en_charge	oui	dans	dans		
+F092	94I82	en	e_1_4	e_1_5	partielle	oui	dans	dans		
+F093	94I422	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F094	11H(ANTONY OF PADUA)341	fr	e_1_23	e_1_24	partielle	oui	dans	dans		
+F095	73F29221	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F096	98C(ARSINOE IV)21	fr	e_1_1	e_1_5	partielle	oui	dans	dans		
+F097	71Z25	en	e_1_6	e_1_8	partielle	oui	dans	dans		
+F098	71C3122	en	e_1_10	e_1_11	partielle	oui	hors	hors	m14_etre	
+F099	71E323	fr	e_1_8	e_1_9	partielle	oui	dans	dans		Arad : nom de lieu pris pour le roi (le roi d'Arad) ; métonymie, lu comme titre
+F100	73E22	fr	e_1_2	e_1_3	partielle	douteux	hors	hors	m12_contigue,m15_pluriel	'Saintes Femmes' : nom composé (adjectif substantivé + nom), pas une apposition
+F101	11H(PETER NOLASCO)7	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F102	71E33122	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F103	92M134	fr	e_1_13	e_1_14	partielle	oui	dans	dans		
+F104	71E1132	fr	e_1_12	e_1_15	partielle	oui	hors	hors	m12_genitif_ponctue	
+F105	98C(TULLIA)41	fr	e_1_11	e_1_12	partielle	oui	dans	dans		
+F106	71C2135	en	e_1_1	e_1_5	partielle	oui	hors	hors	m11_nom_entre	
+F107	71E132	fr	e_1_5	e_1_6	partielle	oui	hors	hors	m14_etre	
+F108	71H2138	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F109	71C244	en	e_1_19	e_1_23	partielle	oui	hors	hors	m11_nom_entre	
+F110	71O331	fr	e_1_20	e_1_21	partielle	oui	dans	dans		
+F111	92L714111	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F112	12H13(KRISHNA)69	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F113	94M24	en	e_1_1	e_1_4	non_prise_en_charge	oui	dans	dans		
+F114	11H(BARLAAM & JOSAPHAT)0	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F115	11H(BARLAAM & JOSAPHAT)2	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F116	71L3231	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F117	73C713	fr	e_1_15	e_1_16	partielle	oui	hors	hors	m14_etre	
+F118	92L32(CORYCIA)	en	e_1_3	e_1_5	compilee	non	dans	hors	m15_pluriel	nymphes = classe plurielle ; Corycia en est un membre
+F119	11H(BARLAAM & JOSAPHAT)0	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F120	94M422	en	e_1_5	e_1_6	compilee	oui	dans	dans		
+F121	94L424	fr	e_1_14	e_1_17	non_prise_en_charge	oui	dans	dans		
+F122	71H1422	en	e_1_15	e_1_16	partielle	oui	dans	dans		
+F123	97L5	fr	e_1_5	e_1_8	non_prise_en_charge	oui	dans	dans		
+F124	94L421	en	e_1_5	e_1_9	partielle	oui	dans	dans		
+F125	71E12	fr	e_1_9	e_1_10	partielle	oui	hors	hors	m14_etre	
+F126	71Z36	fr	e_1_5	e_1_6	partielle	oui	dans	hors	m15_pluriel	
+F127	71L2311	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F128	11H(BARLAAM & JOSAPHAT)8	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F129	73F22313	en	e_1_9	e_1_14	partielle	oui	dans	dans		
+F130	98B(CYRUS)11	en	e_1_18	e_1_19	partielle	oui	dans	dans		
+F131	71P135	fr	e_1_22	e_1_23	non_prise_en_charge	oui	dans	dans		
+F132	94L4118	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F133	98C(ZENOBIA SEPTIMIA)51	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F134	73E376	en	e_1_9	e_1_11	non_prise_en_charge	non	hors	hors	m13_suite,m14_etre	Pierre est une autre figure que l'agneau (X)
+F135	73F2432	fr	e_1_8	e_1_11	compilee	oui	dans	dans		
+F136	94B155	fr	e_1_5	e_1_8	compilee	oui	dans	dans		
+F137	92B1121	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F138	94L421	fr	e_1_1	e_1_6	partielle	oui	hors	hors	m10_verbe_entre,m11_nom_entre	
+F139	71E11221	en	e_1_3	e_1_5	partielle	oui	dans	dans		
+F140	11F432	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F141	98B(LEONIDAS II)41	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F142	12H13(RAMA)78	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F143	11F43	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F144	11H(HENRY)681	en	e_1_14	e_1_15	partielle	oui	dans	dans		
+F145	73D324	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F146	73B23	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F147	94B1421	en	e_1_4	e_1_6	partielle	oui	hors	hors	m12_genitif_ponctue	
+F148	94L423	fr	e_1_14	e_1_15	partielle	oui	dans	dans		
+F149	97L2	fr	e_1_49	e_1_51	partielle	oui	hors	hors	m12_genitif_ponctue	
+F150	98B(POLYCRATES)51	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F151	71H1551	fr	e_1_14	e_1_16	partielle	oui	dans	dans		
+F152	11H(BARLAAM & JOSAPHAT)8	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F153	71I721	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F154	71L2121	en	e_1_14	e_1_17	partielle	oui	dans	dans		
+F155	11F41	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F156	11H(CROWNED MARTYRS, FOUR)41	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F157	71K2912	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F158	11H(BASIL THE GREAT)41	fr	e_1_8	e_1_9	partielle	oui	dans	dans		
+F159	71L2722	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F160	71R14231	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F161	11H(FRANCIS)682	fr	e_1_11	e_1_13	partielle	oui	dans	dans		
+F162	11H(ANTONY OF PADUA)341	fr	e_1_13	e_1_14	partielle	oui	dans	dans		
+F163	94T61	en	e_1_8	e_1_9	partielle	oui	dans	dans		
+F164	73A2313	fr	e_1_4	e_1_5	partielle	oui	dans	hors	m15_pluriel	
+F165	11H(SYLVESTER)41	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F166	71E1311	fr	e_1_4	e_1_5	partielle	oui	hors	hors	m14_etre	
+F167	92L32(AMALTHEA)	fr	e_1_1	e_1_7	non_prise_en_charge	non	hors	hors	m10_verbe_entre,m11_nom_entre,m15_pluriel	nymphes = groupe ; Amalthée = un membre
+F168	98B(VALERIAN)69	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F169	71K27522	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F170	73F29225	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F171	98B(ALEXANDER THE GREAT)515	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F172	11F441	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F173	98B(DAMON)61	en	e_1_7	e_1_8	partielle	oui	dans	dans		
+F174	71C1291	fr	e_1_7	e_1_8	partielle	non	hors	hors	m13_suite,m14_etre	Pikol est le chef de l'armée, pas l'armée
+F175	96C(AENEAS)691	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F176	71F21863	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F177	97H2	en	e_1_16	e_1_18	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F178	73C721322	fr	e_1_3	e_1_8	partielle	non	hors	hors	m11_nom_entre,m15_pluriel	Y=fils (Jacques et Jean) = groupe ; X=Jacques n'en est qu'un membre
+F179	98B(SABINUS, J.)61	fr	e_1_14	e_1_15	partielle	oui	dans	dans		
+F180	71K2142	en	e_1_27	e_1_28	partielle	oui	dans	dans		
+F181	71Z43	fr	e_1_12	e_1_13	partielle	oui	dans	dans		
+F182	71K2142	fr	e_1_2	e_1_3	non_prise_en_charge	oui	dans	dans		
+F183	94A11	fr	e_1_16	e_1_17	partielle	non	hors	hors	m14_etre	Junon est portée à travers la rivière ; Junon n'est pas la rivière
+F184	98C(TULLIA)41	en	e_1_11	e_1_12	partielle	oui	dans	dans		
+F185	71K293	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F186	73C121	en	e_1_6	e_1_7	partielle	oui	hors	hors	m14_etre	
+F187	96C(METIUS CURTIUS)68	en	e_1_3	e_1_8	partielle	oui	hors	hors	m11_nom_entre,m12_genitif_ponctue,m14_etre	
+F188	98B(CROESUS)51	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F189	94L4111	fr	e_1_3	e_1_6	partielle	oui	dans	dans		
+F190	71Z18	fr	e_1_7	e_1_8	compilee	oui	dans	dans		
+F191	12L13(THOR)3	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F192	12C13(THOTH)68	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F193	12C13(OSIRIS)11	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F194	11H(BARLAAM & JOSAPHAT)8	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F195	11H(BARLAAM & JOSAPHAT)4	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F196	94B1621	en	e_1_7	e_1_11	partielle	oui	hors	hors	m11_nom_entre,m14_etre	
+F197	12A63123	fr	e_1_10	e_1_11	partielle	oui	dans	dans		
+F198	71K2122	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F199	11H(BARLAAM & JOSAPHAT)7	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F200	11H(BARLAAM & JOSAPHAT)6	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F201	71P25	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F202	71C244	fr	e_1_22	e_1_25	partielle	oui	dans	dans		
+F203	98B(PSAMMETICHUS)21	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F204	71L321	fr	e_1_3	e_1_6	partielle	oui	hors	hors	m13_suite	
+F205	71C244	en	e_1_7	e_1_11	partielle	oui	hors	hors	m11_nom_entre	
+F206	11H(PETER NOLASCO)11	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F207	98B(MARCUS AURELIUS)51	fr	e_1_4	e_1_6	compilee	oui	dans	dans		
+F208	12L13(THOR)8	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F209	71K3321	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F210	94B236	fr	e_1_10	e_1_11	partielle	oui	hors	hors	m13_suite	
+F211	92B1122	fr	e_1_8	e_1_9	partielle	oui	dans	dans		
+F212	98B(MASINISSA)21	en	e_1_2	e_1_3	partielle	oui	dans	dans		
+F213	71R14231	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F214	11F44	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F215	98C(RHODOGUNE)51	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F216	71E1132	en	e_1_10	e_1_13	partielle	oui	hors	hors	m12_genitif_ponctue	
+F217	12L13(THOR)69	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F218	71P421	fr	e_1_12	e_1_13	partielle	oui	dans	dans		
+F219	71K27531	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F220	11H(HENRY)681	fr	e_1_17	e_1_18	partielle	oui	dans	dans		
+F221	11H(ANTONY OF PADUA)342	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F222	71L321	fr	e_1_8	e_1_10	partielle	non	hors	hors	m12_genitif_ponctue,m13_suite	Y=roi se rapporte à Mattaniah (fait roi), pas à Joachin
+F223	73B27	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F224	71H838	en	e_1_3	e_1_6	partielle	oui	dans	dans		
+F225	71M54	fr	e_1_4	e_1_5	partielle	oui	hors	hors	m14_etre	
+F226	98B(ALEXANDER THE GREAT)5131	en	e_1_1	e_1_5	compilee	oui	dans	dans		
+F227	73B22	fr	e_1_4	e_1_5	compilee	oui	dans	dans		
+F228	98B(MAGO)51	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F229	98B(MARIUS, C.)51	en	e_1_8	e_1_10	partielle	non	hors	hors	m12_genitif_ponctue,m13_point,m14_etre	Y='C.' = initiale de Marius ; Marius n'est pas Carthage
+F230	98B(MASINISSA)21	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F231	71L19211	fr	e_1_6	e_1_7	non_prise_en_charge	oui	dans	dans		
+F232	98B(SCYLURUS)69	fr	e_1_5	e_1_7	partielle	oui	hors	hors	m12_genitif_ponctue	
+F233	73B733	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F234	71P4251	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F235	71H2138	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F236	92L714113	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F237	12L13(THOR)2	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F238	94B1621	fr	e_1_6	e_1_9	partielle	oui	dans	dans		
+F239	11F411	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F240	94L3322	en	e_1_3	e_1_6	compilee	oui	dans	dans		
+F241	97A2	en	e_1_11	e_1_14	non_prise_en_charge	oui	dans	dans		
+F242	11H(BARLAAM & JOSAPHAT)7	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F243	71H2232	fr	e_1_2	e_1_3	non_prise_en_charge	oui	dans	dans		
+F244	71F832	en	e_1_1	e_1_7	partielle	non	hors	hors	m11_nom_entre,m15_pluriel	Y=fils = Hophni et Phinéas ensemble ; X=Hophni seul
+F245	94B233	en	e_1_11	e_1_15	partielle	oui	hors	hors	m11_nom_entre	
+F246	73B732	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F247	12H13(RAMA)79	en	e_1_1	e_1_4	partielle	oui	dans	dans		
+F248	11H(BARLAAM & JOSAPHAT)6	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F249	98B(ANTIPATER)51	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F250	71K252	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F251	11H(BARLAAM & JOSAPHAT)5	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F252	94L4123	en	e_1_1	e_1_4	partielle	oui	dans	dans		
+F253	98C(ARSINOE IV)21	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F254	98B(LEONIDAS II)41	en	e_1_9	e_1_10	partielle	oui	dans	dans		
+F255	11H(BARLAAM & JOSAPHAT)9	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F256	71L184	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F257	94B236	en	e_1_7	e_1_8	partielle	oui	dans	dans		
+F258	94L4114	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F259	92M136	fr	e_1_5	e_1_6	compilee	oui	dans	dans		
+F260	92L714111	fr	e_1_8	e_1_10	partielle	oui	hors	hors	m14_etre	
+F261	11H(JOHN NEPOMUK)68	en	e_1_9	e_1_10	partielle	oui	hors	hors	m14_etre	
+F262	11H(JOHN NEPOMUK)61	fr	e_1_8	e_1_9	compilee	oui	dans	dans		
+F263	73D6721	en	e_1_15	e_1_17	partielle	non	hors	hors	m12_genitif_ponctue,m13_point,m14_etre	Y='e' = fragment de 'e.g.' ; aucun référent
+F264	92B59111	fr	e_1_10	e_1_13	partielle	oui	dans	dans		
+F265	98B(CATO THE YOUNGER)69	en	e_1_5	e_1_9	partielle	oui	hors	hors	m12_contigue,m14_etre	Marcus et Younger : parties d'un même nom (Caton le Jeune)
+F266	11F45	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F267	71H5451	en	e_1_2	e_1_3	partielle	oui	dans	dans		
+F268	11H(BARLAAM & JOSAPHAT)2	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F269	98B(ANTIPATER)51	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F270	71L2312	fr	e_1_6	e_1_9	partielle	oui	dans	dans		
+F271	97K5	en	e_1_27	e_1_30	non_prise_en_charge	oui	dans	hors	m15_pluriel	
+F272	11H(CONSTANTINE)34	fr	e_1_5	e_1_6	partielle	oui	hors	hors	m14_etre	
+F273	11H(SIMEON STYLITES)11	fr	e_1_2	e_1_3	non_prise_en_charge	oui	dans	dans		
+F274	71Z251	en	e_1_4	e_1_7	partielle	oui	dans	dans		
+F275	98B(POMPEY)51	en	e_1_10	e_1_11	partielle	oui	dans	dans		
+F276	71E33123	fr	e_1_11	e_1_12	partielle	oui	dans	dans		
+F277	71H838	fr	e_1_3	e_1_6	partielle	oui	dans	dans		
+F278	71P425	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F279	71L24351	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F280	98B(CYRUS)11	fr	e_1_22	e_1_23	non_prise_en_charge	oui	hors	hors	m14_etre	
+F281	94T61	fr	e_1_15	e_1_16	partielle	oui	dans	dans		
+F282	73B22	en	e_1_8	e_1_11	partielle	non	hors	hors	m11_nom_entre,m12_contigue,m14_etre	Y='present' = prédicat (Jean Baptiste présent), non un désignateur
+F283	71P134	fr	e_1_2	e_1_3	non_prise_en_charge	oui	dans	dans		
+F284	92L1121	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F285	12H13(KRISHNA)68	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F286	98B(METELLUS, L.C.)61	fr	e_1_1	e_1_7	partielle	oui	dans	dans		
+F287	94G52	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F288	71Z251	fr	e_1_5	e_1_8	compilee	oui	dans	dans		
+F289	97K4	fr	e_1_10	e_1_12	partielle	oui	dans	dans		
+F290	71H115	fr	e_1_7	e_1_10	partielle	oui	hors	hors	m12_genitif_ponctue	
+F291	98B(POMPEY)51	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F292	12L13(THOR)11	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F293	92L32(CORYCIA)	fr	e_1_1	e_1_7	non_prise_en_charge	non	hors	hors	m10_verbe_entre,m11_nom_entre,m15_pluriel	nymphes = classe ; Corycie = un membre
+F294	71E1312	fr	e_1_7	e_1_8	non_prise_en_charge	oui	hors	hors	m14_etre	
+F295	73B4	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F296	92L32(AMALTHEA)	en	e_1_3	e_1_5	compilee	non	dans	hors	m15_pluriel	nymphes = classe ; Amalthea = un membre
+F297	11F4222	fr	e_1_11	e_1_12	partielle	oui	dans	dans		
+F298	71F21863	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F299	73B531	en	e_1_2	e_1_4	partielle	non	hors	hors	m14_etre,m15_pluriel	X='questions' = verbe ; Sanhedrin = objet, autre référent
+F300	94I2341	fr	e_1_21	e_1_22	partielle	oui	dans	dans		
+F301	71K27521	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F302	11H(ANTONY OF PADUA)343	en	e_1_11	e_1_13	partielle	non	hors	hors	m13_point,m14_etre	X=Arles (lieu) ; Y='St' appartient à St Francis
+F303	94A3221	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F304	71Q21	fr	e_1_10	e_1_11	partielle	oui	dans	dans		
+F305	71E1114	fr	e_1_5	e_1_11	partielle	non	hors	hors	m11_nom_entre,m14_etre,m15_pluriel	Y=sages-femmes (les deux) = groupe ; X=Shiphra n'en est qu'une
+F306	12L13(THOR)6	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F307	97I3	en	e_1_16	e_1_17	partielle	oui	dans	dans		
+F308	71P342	fr	e_1_2	e_1_3	non_prise_en_charge	oui	dans	dans		
+F309	11H(PETER NOLASCO)2	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F310	12C13(OSIRIS)681	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F311	98B(ALEXANDER THE GREAT)515	fr	e_1_14	e_1_24	partielle	non	hors	hors	m10_verbe_entre,m11_nom_entre,m14_etre	Y=clémence : qualité d'Alexandre, pas Alexandre lui-même
+F312	97I2	fr	e_1_22	e_1_27	non_prise_en_charge	non	hors	hors	m11_nom_entre,m15_pluriel	Échinades = îles issues des naïades ; le dieu-fleuve (Achéloüs) est autre chose
+F313	71E1114	en	e_1_3	e_1_9	partielle	non	hors	hors	m11_nom_entre,m14_etre,m15_pluriel	Y=midwives (les deux) = groupe ; X=Shiphrah seule
+F314	73F223816	fr	e_1_4	e_1_6	partielle	oui	hors	hors	m12_genitif_ponctue	
+F315	98B(MARCUS AURELIUS)51	en	e_1_3	e_1_8	compilee	oui	hors	hors	m12_genitif_ponctue	
+F316	94I2341	fr	e_1_17	e_1_18	partielle	oui	dans	dans		
+F317	12C13(OSIRIS)12	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F318	97A2	fr	e_1_11	e_1_13	non_prise_en_charge	oui	hors	hors	m12_contigue,m14_etre	
+F319	98C(RHODOGUNE)51	en	e_1_1	e_1_5	partielle	oui	dans	dans		
+F320	92L714111	en	e_1_8	e_1_11	partielle	oui	dans	dans		
+F321	98B(CYRUS)41	fr	e_1_2	e_1_5	non_prise_en_charge	oui	dans	dans		
+F322	94O6811	en	e_1_14	e_1_15	partielle	oui	hors	hors	m14_etre	
+F323	12H13(RAMA)79	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F324	98B(TRAJAN)5	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F325	73B731	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F326	92B1121	fr	e_1_14	e_1_16	partielle	oui	dans	dans		
+F327	98B(SABINUS, J.)61	en	e_1_1	e_1_6	partielle	oui	dans	dans		
+F328	12C13(THOTH)11	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F329	92D153	en	e_1_16	e_1_17	partielle	oui	hors	hors	m14_etre	
+F330	71C2135	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F331	71N161	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F332	11H(BARLAAM & JOSAPHAT)4	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F333	73F29222	fr	e_1_10	e_1_11	partielle	oui	dans	dans		
+F334	11H(BARLAAM & JOSAPHAT)7	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F335	98B(CROESUS)51	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F336	98B(POLYSTRATUS)51	en	e_1_1	e_1_5	partielle	oui	dans	dans		
+F337	12L13(THOR)12	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F338	73F2432	en	e_1_9	e_1_12	partielle	oui	dans	dans		
+F339	71P422	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F340	11H(PETER NOLASCO)1	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F341	71E11221	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F342	94B1313	fr	e_1_26	e_1_27	partielle	douteux	hors	hors	m14_etre,m15_pluriel	'jeux Néméens' : Y adjectif de X, nom composé ; pas deux désignateurs
+F343	94N11	fr	e_1_15	e_1_18	non_prise_en_charge	oui	dans	dans		
+F344	12C13(THOTH)69	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F345	11H(FELIX)341	fr	e_1_13	e_1_14	partielle	oui	dans	dans		
+F346	94B234	en	e_1_19	e_1_20	partielle	oui	dans	dans		
+F347	73F28611	fr	e_1_21	e_1_24	partielle	non	hors	hors	m12_genitif_ponctue,m14_etre	le palais d'Hirtacus ; Y='palais' ne se rapporte pas à Matthieu
+F348	71B25	en	e_1_3	e_1_5	partielle	oui	hors	hors	m12_genitif_ponctue,m13_suite	
+F349	11F7151	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F350	11H(FRANCIS)682	en	e_1_10	e_1_11	partielle	oui	dans	dans		
+F351	98B(PSAMMETICHUS)21	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F352	71Z19	fr	e_1_3	e_1_6	compilee	oui	hors	hors	m12_genitif_ponctue	
+F353	71Z32	fr	e_1_1	e_1_5	compilee	oui	dans	dans		
+F354	71Q2331	fr	e_1_2	e_1_3	non_prise_en_charge	oui	dans	dans		
+F355	12H13(VAMANA)12	en	e_1_3	e_1_6	partielle	oui	dans	dans		
+F356	98B(MAGO)51	en	e_1_1	e_1_5	partielle	oui	hors	hors	m11_nom_entre	
+F357	71C3242	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F358	11H(BARLAAM & JOSAPHAT)2	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F359	71Q7411	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F360	71Z15	fr	e_1_4	e_1_7	partielle	oui	dans	dans		
+F361	94L4118	en	e_1_1	e_1_4	partielle	oui	dans	dans		
+F362	12L13(THOR)9	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F363	71F832	fr	e_1_1	e_1_6	partielle	non	hors	hors	m11_nom_entre,m15_pluriel	Y=fils (Hophni et Pinhas) = groupe ; X=Hophni seul
+F364	94M422	fr	e_1_4	e_1_6	compilee	oui	dans	dans		
+F365	96B8232	en	e_1_2	e_1_3	partielle	oui	dans	dans		
+F366	94M23	en	e_1_1	e_1_4	partielle	oui	dans	dans		
+F367	98B(AUGUSTUS)11	en	e_1_5	e_1_6	partielle	oui	dans	dans		
+F368	94A12	fr	e_1_12	e_1_13	partielle	oui	dans	dans		
+F369	73B2	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F370	11F4221	fr	e_1_11	e_1_12	partielle	oui	dans	dans		
+F371	71E11341	en	e_1_3	e_1_5	compilee	oui	hors	hors	m12_genitif_ponctue	
+F372	71L2521	en	e_1_3	e_1_7	partielle	oui	hors	hors	m11_nom_entre	
+F373	94L4112	fr	e_1_4	e_1_5	non_prise_en_charge	oui	dans	dans		
+F374	73F2452	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F375	71Z43	en	e_1_12	e_1_13	partielle	oui	dans	dans		
+F376	97I3	fr	e_1_15	e_1_16	partielle	oui	dans	dans		
+F377	12H13(VAMANA)11	en	e_1_3	e_1_6	partielle	oui	dans	dans		
+F378	97L5	en	e_1_5	e_1_7	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F379	11H(PETER NOLASCO)131	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F380	98B(POLYSTRATUS)51	fr	e_1_1	e_1_4	non_prise_en_charge	oui	dans	dans		
+F381	71E335	fr	e_1_21	e_1_25	partielle	oui	hors	hors	m12_genitif_ponctue	
+F382	12L13(THOR)7	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F383	94I2342	fr	e_1_8	e_1_11	partielle	oui	dans	dans		
+F384	12H13(BUDDHA)41	en	e_1_3	e_1_6	partielle	oui	dans	dans		
+F385	94B233	fr	e_1_8	e_1_9	partielle	oui	dans	dans		
+F386	11I62(AARON)2	fr	e_1_1	e_1_5	compilee	oui	hors	hors	m11_nom_entre,m14_etre	
+F387	71L2441	fr	e_1_2	e_1_3	non_prise_en_charge	oui	dans	dans		
+F388	11H(BARLAAM & JOSAPHAT)1	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F389	11F42	fr	e_1_13	e_1_14	partielle	oui	dans	dans		
+F390	73F2148	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F391	94P123	fr	e_1_10	e_1_11	partielle	oui	dans	dans		
+F392	98B(LEONIDAS II)41	fr	e_1_9	e_1_10	partielle	oui	hors	hors	m14_etre	
+F393	73B3	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F394	71L2121	fr	e_1_16	e_1_19	partielle	oui	dans	dans		
+F395	71P341	fr	e_1_11	e_1_12	partielle	oui	dans	dans		
+F396	71Q7421	en	e_1_14	e_1_15	partielle	non	hors	hors	m13_suite,m14_etre	X=couch (divan d'Esther) ; King Ahasuerus est un autre référent
+F397	97K2	en	e_1_14	e_1_15	partielle	oui	hors	hors	m13_suite,m14_etre	
+F398	96B8232	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F399	12C13(THOTH)12	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F400	71P271	en	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F401	71P131	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F402	11H(PETER NOLASCO)9	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F403	11I62(ADAM)1	fr	e_1_1	e_1_5	compilee	oui	hors	hors	m11_nom_entre,m14_etre	
+F404	71K252	en	e_1_1	e_1_6	partielle	oui	hors	hors	m11_nom_entre	
+F405	11F431	fr	e_1_7	e_1_8	partielle	oui	dans	dans		
+F406	94R21	en	e_1_3	e_1_6	compilee	oui	dans	hors	m15_pluriel	
+F407	11H(PETER NOLASCO)13	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F408	71K3322	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F409	94L424	en	e_1_14	e_1_19	non_prise_en_charge	oui	hors	hors	m11_nom_entre	
+F410	71E523	en	e_1_9	e_1_10	partielle	oui	hors	hors	m14_etre	
+F411	12C13(OSIRIS)681	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F412	92B59111	en	e_1_8	e_1_11	partielle	oui	dans	dans		
+F413	98B(CYRUS)51	fr	e_1_9	e_1_12	partielle	oui	dans	dans		
+F414	98B(VALERIAN)68	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F415	11H(BARLAAM & JOSAPHAT)	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F416	73F21461	en	e_1_1	e_1_4	compilee	oui	dans	dans		
+F417	11H(AUGUSTINE)32	en	e_1_14	e_1_15	partielle	oui	dans	dans		
+F418	11H(ANTONY OF PADUA)51	en	e_1_4	e_1_6	partielle	non	hors	hors	m13_point,m14_etre	X=Jew (le Juif à convaincre) ; St Antony est un autre personnage
+F419	71K2911	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F420	11H(BARLAAM & JOSAPHAT)9	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F421	71L2113	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F422	97K1	fr	e_1_21	e_1_24	partielle	oui	dans	dans		
+F423	94L4121	en	e_1_19	e_1_24	partielle	oui	hors	hors	m11_nom_entre	
+F424	73B21	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F425	12L13(THOR)68	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F426	98B(SABINUS, J.)61	fr	e_1_1	e_1_5	partielle	oui	dans	dans		
+F427	71C11131	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F428	71Q233	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F429	11H(BARLAAM & JOSAPHAT)9	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F430	11H(COSMAS & DAMIAN)112	fr	e_1_1	e_1_6	partielle	oui	hors	hors	m11_nom_entre,m14_etre,m15_pluriel	
+F431	11H(BARLAAM & JOSAPHAT)0	en	e_1_6	e_1_7	partielle	oui	dans	dans		
+F432	71N161	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F433	94M24	fr	e_1_1	e_1_4	non_prise_en_charge	oui	dans	dans		
+F434	73F2146	fr	e_1_8	e_1_10	partielle	oui	hors	hors	m12_genitif_ponctue	Marie mère de Jean (Marc), apposition ; pas la Vierge
+F435	94L3312	fr	e_1_17	e_1_20	non_prise_en_charge	oui	dans	dans		
+F436	94N68	fr	e_1_17	e_1_18	non_prise_en_charge	non	hors	hors	m13_suite,m14_etre	X='préalable' = adverbe/locution ; Méléagre est le sujet qui meurt
+F437	94I173	en	e_1_17	e_1_18	partielle	oui	dans	dans		
+F438	73B734	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F439	12H13(RAMA)78	en	e_1_1	e_1_4	partielle	oui	dans	dans		
+F440	71Z15	en	e_1_4	e_1_6	partielle	oui	dans	dans		
+F441	98C(ZENOBIA SEPTIMIA)51	en	e_1_1	e_1_4	partielle	oui	dans	dans		
+F442	11H(PETER NOLASCO)8	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F443	11H(PETER NOLASCO)0	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F444	71K2141	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F445	92B39111	fr	e_1_5	e_1_7	non_prise_en_charge	oui	dans	dans		
+F446	98B(ALEXANDER THE GREAT)5131	fr	e_1_1	e_1_5	partielle	oui	dans	dans		
+F447	11H(PETER NOLASCO)12	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F448	71P22	fr	e_1_16	e_1_17	partielle	oui	dans	dans		
+F449	73F223816	en	e_1_4	e_1_6	partielle	oui	hors	hors	m12_genitif_ponctue	
+F450	71P132	fr	e_1_15	e_1_16	partielle	oui	hors	hors	m13_suite	
+F451	98B(ABDALONYMUS)51	fr	e_1_1	e_1_4	compilee	oui	dans	dans		
+F452	94B1311	en	e_1_14	e_1_17	partielle	oui	dans	dans		
+F453	92M13	fr	e_1_9	e_1_10	partielle	oui	dans	dans		
+F454	11H(ANTONY ABBOT)	en	e_1_2	e_1_3	partielle	oui	dans	dans		
+F455	71H1422	fr	e_1_15	e_1_16	partielle	oui	dans	dans		
+F456	98B(VESPASIAN)5	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F457	71M21	fr	e_1_3	e_1_4	partielle	oui	hors	hors	m14_etre	
+F458	73F22313	fr	e_1_10	e_1_13	partielle	oui	dans	dans		
+F459	96B8231	fr	e_1_8	e_1_9	partielle	oui	dans	dans		
+F460	71G121	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F461	98B(CYRUS)12	fr	e_1_2	e_1_3	compilee	oui	dans	dans		
+F462	71Z32	en	e_1_1	e_1_5	compilee	oui	dans	dans		
+F463	71Q232	fr	e_1_6	e_1_7	partielle	oui	dans	dans		
+F464	11H(BARLAAM & JOSAPHAT)	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F465	94B161	en	e_1_1	e_1_3	partielle	oui	dans	dans		
+F466	98B(POLYSTRATUS)51	en	e_1_9	e_1_10	partielle	douteux	hors	hors	m14_etre	'dying Darius' : X adjectif épithète de Y ; pas deux désignateurs, même référent par construction
+F467	92B39111	en	e_1_11	e_1_13	non_prise_en_charge	oui	dans	dans		
+F468	11H(BARLAAM & JOSAPHAT)1	fr	e_1_5	e_1_6	partielle	oui	dans	dans		
+F469	71C32221	fr	e_1_5	e_1_7	partielle	oui	hors	hors	m14_etre	Y=Israël est le nom reçu ; X='nom' le désigne
+F470	92L1121	en	e_1_4	e_1_5	partielle	oui	dans	dans		
+F471	11H(ZENO)51	fr	e_1_8	e_1_9	partielle	oui	dans	dans		
+F472	71R142	fr	e_1_13	e_1_14	partielle	oui	dans	dans		
+F473	98B(CYRUS)11	fr	e_1_10	e_1_11	non_prise_en_charge	oui	dans	dans		
+F474	71Z25	fr	e_1_5	e_1_8	partielle	oui	dans	dans		
+F475	94L4113	fr	e_1_2	e_1_3	partielle	oui	dans	dans		
+F476	98B(SCIPIO AFRICANUS MAJOR)41	fr	e_1_1	e_1_3	partielle	oui	hors	hors	m12_contigue,m14_etre	
+F477	97H4	en	e_1_18	e_1_20	partielle	oui	hors	hors	m12_contigue	
+F478	92L32(ECHO)	fr	e_1_1	e_1_7	non_prise_en_charge	non	hors	hors	m10_verbe_entre,m11_nom_entre,m15_pluriel	nymphes = classe ; Écho = un membre
+F479	73B25	fr	e_1_4	e_1_5	partielle	oui	dans	dans		
+F480	73C721322	en	e_1_3	e_1_8	partielle	non	hors	hors	m11_nom_entre,m15_pluriel	Y=sons (Jacques et Jean) = groupe ; X=James n'en est qu'un
+F481	94M23	fr	e_1_1	e_1_4	partielle	oui	dans	dans		
+F482	12L13(THOR)1	fr	e_1_1	e_1_3	partielle	oui	dans	dans		
+F483	71P24	fr	e_1_7	e_1_8	non_prise_en_charge	oui	dans	dans		
+F484	11H(BARLAAM & JOSAPHAT)5	en	e_1_6	e_1_7	partielle	oui	dans	dans		

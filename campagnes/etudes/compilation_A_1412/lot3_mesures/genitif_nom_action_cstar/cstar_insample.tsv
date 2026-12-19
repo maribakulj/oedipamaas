@@ -1,0 +1,13 @@
+# comptes bruts en echantillon (non ponderes) ; jugements non independants de la composition des listes
+# non apparies : 0
+langue	C*	jugement	effectif
+en	0	D	7
+en	0	N	165
+en	1	D	7
+en	1	N	4
+en	1	O	76
+fr	0	D	10
+fr	0	N	171
+fr	1	D	6
+fr	1	N	3
+fr	1	O	77

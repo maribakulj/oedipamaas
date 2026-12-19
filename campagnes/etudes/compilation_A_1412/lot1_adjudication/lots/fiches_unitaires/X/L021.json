@@ -1,0 +1,67 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L021",
+    "notation": "71E337",
+    "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Nombres 32-36)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Nombres 32-36) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les scènes du passage qui précède la traversée du Jourdain (partie d'un récit désignée par le temps)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "source_texte",
+            "marque": "difference",
+            "mots": "avant la traversée du Jourdain",
+            "reference": "avant la traversée du Jourdain"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e1"
+            ],
+            "limite": "L2",
+            "description": "une partie d'un récit désignée par le temps : un lien entre la scène et le texte, sans événement figuré"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Partie d'un récit désignée par le temps (3.10) : un source_texte de référence la partie du libellé ; l'événement de repère (la traversée) n'est pas figuré. Pas de construction pour « avant/before » ; le renvoi fait son D6, hors de Φ. Le parent (événements survenus à Moab) ne l'implique pas : différence."
+}

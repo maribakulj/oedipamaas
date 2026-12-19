@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L018",
+    "notation": "31A2732",
+    "langue": "en"
+  },
+  "annotateur": "Y",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "31A273",
+      "mots": "passive motion",
+      "description": "le parent « passive motion », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement : slip (sans participant dit)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:slip",
+            "marque": "difference",
+            "mots": "slipping"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), slip)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé. Φ ne dit que l'événement ; l'agent non dit n'est pas écrit (5.6, comme les êtres transformés de 97I). Le parent « passive motion » ne l'implique pas : différence. Gérondif lemmatisé en verbe (5.2) ; le nom d'action tel quel (lex:slipping) est l'autre écriture possible : le guide ne tranche pas."
+}

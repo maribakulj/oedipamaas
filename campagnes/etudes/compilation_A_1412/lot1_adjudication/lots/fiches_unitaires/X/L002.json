@@ -1,0 +1,95 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L002",
+    "notation": "71E544",
+    "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Josué 20)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Josué 20) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E54",
+      "mots": "le partage du pays de Canaan",
+      "description": "le cadre du parent, que le libellé ne reprend pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des villes, liées par « de » à un refuge (les villes de refuge)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "villes",
+            "sorte": "entite",
+            "type": "lex:ville"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "refuge",
+            "sorte": "individu",
+            "type": "lex:refuge"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "de",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), ville), type(v(y), refuge), relation(v(x), de, v(y))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« les villes de refuge » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun D4 : « of »/« de » + chose (3.7) : deux référents et une relation. Pas de source qui donne le groupe en un mot (autre langue : même forme) : décomposé (5.2). Le renvoi est un D6, hors de Φ. Rien dans le parent (le partage du pays) n'implique les villes : tout est différence."
+}

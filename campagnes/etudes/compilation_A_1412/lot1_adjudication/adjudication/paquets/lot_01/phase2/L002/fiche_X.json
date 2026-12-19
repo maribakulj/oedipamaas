@@ -1,0 +1,86 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "L002",
+  "notation": "71E544",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Josué 20)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Josué 20) » : un livre suivi de numéros, entre parenthèses, après un intitulé : un renvoi"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« le territoire attribué à Juda (Josué 14:6 -15:63) » : le même gabarit, intitulé puis renvoi",
+     "notation": "71E541"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Josué 20 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des villes de refuge",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "marque": "difference",
+      "mots": "villes",
+      "type": "lex:ville"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "marque": "difference",
+      "mots": "refuge",
+      "type": "lex:refuge"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), ville), type(v(y), refuge), relation(v(x), de, v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Renvoi « (Josué 20) » : D6, hors de Φ. « de refuge » : « de » suivi d'une chose, pas de construction (3.7) : deux référents et lex:de. Les mots-clés séparent « refuge » et « ville » : pas de type composé. Ni le parent (partage du pays) ni les sœurs ne disent les villes de refuge : tout est différence."
+}

@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L013",
+    "notation": "31A2762",
+    "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "31A276",
+      "mots": "movement in the air",
+      "description": "le parent range cette notation sous « movement in the air » ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement « flying », sans participant dit",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "flying",
+            "predicat": "lex:fly"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), fly)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:fly) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+}

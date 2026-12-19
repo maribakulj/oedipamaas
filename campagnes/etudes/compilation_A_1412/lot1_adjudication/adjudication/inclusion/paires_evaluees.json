@@ -1,0 +1,328 @@
+[
+ {
+  "lot": "01",
+  "unite": "L001",
+  "notation": "71O952",
+  "q_ref_X": "et([nom(v(x), ['EZECHIEL']), evenement(v(p), prophétie), role(v(p), agent, v(x)), nom(v(t), ['TYR']), relation(v(p), contre, v(t))])",
+  "q_ref_Y": "et([nom(v(x), ['EZECHIEL']), evenement(v(e), 'prophétie'), role(v(e), agent, v(x)), nom(v(t), ['TYR']), relation(v(x), contre, v(t))])",
+  "classe_X": "representable_equivalente",
+  "classe_Y": "representable_equivalente",
+  "statut": "a_juger",
+  "code": "traduction:sorte",
+  "raison": "traduction impossible. X : la variable p est employée comme événement (evenement) et comme référent (relation) : la sorte d'une variable est unique (NOYAU § 3)",
+  "sens": null,
+  "phi_identique_hors_sorte": false,
+  "ecart_vocabulaire_X": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "ecart_vocabulaire_Y": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "lecture_X": "l1",
+  "lecture_Y": "l1",
+  "appariee": false
+ },
+ {
+  "lot": "01",
+  "unite": "L002",
+  "notation": "71E544",
+  "q_ref_X": "et([type(v(x), ville), type(v(y), refuge), relation(v(x), de, v(y))])",
+  "q_ref_Y": "et([type(v(x), ville), type(v(y), refuge), relation(v(x), de, v(y))])",
+  "classe_X": "representable_equivalente",
+  "classe_Y": "representable_equivalente",
+  "traduction_X": "et(type(?x):lex:ville, type(?y):lex:refuge, relation(?x,?y):lex:de)",
+  "traduction_Y": "et(type(?x):lex:ville, type(?y):lex:refuge, relation(?x,?y):lex:de)",
+  "traduction_X_json": {
+   "et": [
+    {
+     "pred": "type",
+     "args": [
+      "?x"
+     ],
+     "type": "lex:ville"
+    },
+    {
+     "pred": "type",
+     "args": [
+      "?y"
+     ],
+     "type": "lex:refuge"
+    },
+    {
+     "pred": "relation",
+     "args": [
+      "?x",
+      "?y"
+     ],
+     "type": "lex:de"
+    }
+   ]
+  },
+  "traduction_Y_json": {
+   "et": [
+    {
+     "pred": "type",
+     "args": [
+      "?x"
+     ],
+     "type": "lex:ville"
+    },
+    {
+     "pred": "type",
+     "args": [
+      "?y"
+     ],
+     "type": "lex:refuge"
+    },
+    {
+     "pred": "relation",
+     "args": [
+      "?x",
+      "?y"
+     ],
+     "type": "lex:de"
+    }
+   ]
+  },
+  "sortes_X": {
+   "x": "entite",
+   "y": "entite"
+  },
+  "sortes_Y": {
+   "x": "entite",
+   "y": "entite"
+  },
+  "inclusion_X_dans_Y": "oui",
+  "raison_X_dans_Y": "",
+  "inclusion_Y_dans_X": "oui",
+  "raison_Y_dans_X": "",
+  "statut": "equivalente_par_inclusion",
+  "code": "inclusion_mutuelle",
+  "raison": "inclusion mutuelle démontrée",
+  "sens": null,
+  "phi_identique_hors_sorte": true,
+  "ecart_vocabulaire_X": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "ecart_vocabulaire_Y": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "lecture_X": "l1",
+  "lecture_Y": "l1",
+  "appariee": true
+ },
+ {
+  "lot": "01",
+  "unite": "L028",
+  "notation": "73F2234",
+  "q_ref_X": "et([nom(v(p), ['PAUL']), evenement(v(j), voyage), propriete(v(j), 'troisième'), propriete(v(j), missionnaire), role(v(j), agent, v(p)), evenement(v(s), 'séjour'), nom(v(h), ['EPHESE']), relation(v(s), 'à', v(h))])",
+  "q_ref_Y": "et([nom(v(p), ['PAUL']), evenement(v(j), voyage), propriete(v(j), missionnaire), propriete(v(j), troisième), role(v(j), agent, v(p)), evenement(v(s), séjour), nom(v(e), ['EPHESE']), role(v(s), lieu, v(e))])",
+  "classe_X": "representable_equivalente",
+  "classe_Y": "representable_equivalente",
+  "statut": "a_juger",
+  "code": "traduction:sorte+sorte",
+  "raison": "traduction impossible. X : la variable j est employée comme événement (evenement) et comme référent (propriete) : la sorte d'une variable est unique (NOYAU § 3) ; Y : la variable j est employée comme événement (evenement) et comme référent (propriete) : la sorte d'une variable est unique (NOYAU § 3)",
+  "sens": null,
+  "phi_identique_hors_sorte": false,
+  "ecart_vocabulaire_X": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "ecart_vocabulaire_Y": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "lecture_X": "l1",
+  "lecture_Y": "l1",
+  "appariee": false
+ },
+ {
+  "lot": "01",
+  "unite": "L036",
+  "notation": "71E332",
+  "q_ref_X": "et([nom(v(i), ['ISRAELITES']), evenement(v(s), stay), role(v(s), agent, v(i)), nom(v(h), ['SHITTIM']), role(v(s), lieu, v(h)), evenement(v(j), journey), role(v(j), agent, v(i)), type(v(d), desert), relation(v(i), through, v(d)), relation(v(s), during, v(j))])",
+  "q_ref_Y": "et([nom(v(i), ['ISRAELITES']), evenement(v(s), stay), role(v(s), agent, v(i)), nom(v(h), ['SHITTIM']), relation(v(s), at, v(h)), evenement(v(j), journey), role(v(j), agent, v(i)), type(v(d), desert), relation(v(i), through, v(d)), relation(v(s), during, v(j))])",
+  "classe_X": "representable_equivalente",
+  "classe_Y": "representable_equivalente",
+  "statut": "a_juger",
+  "code": "traduction:sorte+sorte",
+  "raison": "traduction impossible. X : la variable s est employée comme événement (evenement) et comme référent (relation) : la sorte d'une variable est unique (NOYAU § 3) ; Y : la variable s est employée comme événement (evenement) et comme référent (relation) : la sorte d'une variable est unique (NOYAU § 3)",
+  "sens": null,
+  "phi_identique_hors_sorte": false,
+  "ecart_vocabulaire_X": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "ecart_vocabulaire_Y": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "lecture_X": "l1",
+  "lecture_Y": "l1",
+  "appariee": false
+ },
+ {
+  "lot": "01",
+  "unite": "L038",
+  "notation": "71E544",
+  "q_ref_X": "et([type(v(x), city), type(v(y), refuge), relation(v(x), of, v(y))])",
+  "q_ref_Y": "et([type(v(x), city), type(v(y), refuge), relation(v(x), of, v(y))])",
+  "classe_X": "representable_equivalente",
+  "classe_Y": "representable_equivalente",
+  "traduction_X": "et(type(?x):lex:city, type(?y):lex:refuge, relation(?x,?y):lex:of)",
+  "traduction_Y": "et(type(?x):lex:city, type(?y):lex:refuge, relation(?x,?y):lex:of)",
+  "traduction_X_json": {
+   "et": [
+    {
+     "pred": "type",
+     "args": [
+      "?x"
+     ],
+     "type": "lex:city"
+    },
+    {
+     "pred": "type",
+     "args": [
+      "?y"
+     ],
+     "type": "lex:refuge"
+    },
+    {
+     "pred": "relation",
+     "args": [
+      "?x",
+      "?y"
+     ],
+     "type": "lex:of"
+    }
+   ]
+  },
+  "traduction_Y_json": {
+   "et": [
+    {
+     "pred": "type",
+     "args": [
+      "?x"
+     ],
+     "type": "lex:city"
+    },
+    {
+     "pred": "type",
+     "args": [
+      "?y"
+     ],
+     "type": "lex:refuge"
+    },
+    {
+     "pred": "relation",
+     "args": [
+      "?x",
+      "?y"
+     ],
+     "type": "lex:of"
+    }
+   ]
+  },
+  "sortes_X": {
+   "x": "entite",
+   "y": "entite"
+  },
+  "sortes_Y": {
+   "x": "entite",
+   "y": "entite"
+  },
+  "inclusion_X_dans_Y": "oui",
+  "raison_X_dans_Y": "",
+  "inclusion_Y_dans_X": "oui",
+  "raison_Y_dans_X": "",
+  "statut": "equivalente_par_inclusion",
+  "code": "inclusion_mutuelle",
+  "raison": "inclusion mutuelle démontrée",
+  "sens": null,
+  "phi_identique_hors_sorte": true,
+  "ecart_vocabulaire_X": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "ecart_vocabulaire_Y": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "lecture_X": "l1",
+  "lecture_Y": "l1",
+  "appariee": true
+ },
+ {
+  "lot": "01",
+  "unite": "L044",
+  "notation": "71E331",
+  "q_ref_X": null,
+  "q_ref_Y": "et([type(v(s), story), nom(v(b), ['BALAAM']), relation(v(s), of, v(b)), distincts(v(s), v(b))])",
+  "classe_X": "non_representable",
+  "classe_Y": "representable_equivalente",
+  "statut": "a_juger",
+  "code": "classe",
+  "raison": "non éligible : les deux lectures doivent être `representable_equivalente` (GUIDE_ANNOTATION § 7.2) ; classes : X non_representable, Y representable_equivalente",
+  "sens": null,
+  "phi_identique_hors_sorte": false,
+  "ecart_vocabulaire_X": null,
+  "ecart_vocabulaire_Y": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "lecture_X": "l1",
+  "lecture_Y": "l1",
+  "appariee": false
+ },
+ {
+  "lot": "01",
+  "unite": "L045",
+  "notation": "71E331",
+  "q_ref_X": "et([type(v(s), histoire), nom(v(b), ['BALAAM']), relation(v(s), de, v(b)), distincts(v(s), v(b))])",
+  "q_ref_Y": null,
+  "classe_X": "representable_equivalente",
+  "classe_Y": "non_representable",
+  "statut": "a_juger",
+  "code": "classe",
+  "raison": "non éligible : les deux lectures doivent être `representable_equivalente` (GUIDE_ANNOTATION § 7.2) ; classes : X representable_equivalente, Y non_representable",
+  "sens": null,
+  "phi_identique_hors_sorte": false,
+  "ecart_vocabulaire_X": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "ecart_vocabulaire_Y": null,
+  "lecture_X": "l1",
+  "lecture_Y": "l1",
+  "appariee": false
+ },
+ {
+  "lot": "01",
+  "unite": "L049",
+  "notation": "73F2234",
+  "q_ref_X": "et([nom(v(p), ['PAUL']), evenement(v(j), journey), propriete(v(j), missionary), propriete(v(j), third), role(v(j), agent, v(p)), evenement(v(s), stay), nom(v(e), ['EPHESUS']), role(v(s), lieu, v(e))])",
+  "q_ref_Y": "et([nom(v(p), ['PAUL']), evenement(v(j), journey), propriete(v(j), third), propriete(v(j), missionary), role(v(j), agent, v(p)), evenement(v(s), stay), nom(v(h), ['EPHESUS']), relation(v(s), in, v(h))])",
+  "classe_X": "representable_equivalente",
+  "classe_Y": "representable_equivalente",
+  "statut": "a_juger",
+  "code": "traduction:sorte+sorte",
+  "raison": "traduction impossible. X : la variable j est employée comme événement (evenement) et comme référent (propriete) : la sorte d'une variable est unique (NOYAU § 3) ; Y : la variable j est employée comme événement (evenement) et comme référent (propriete) : la sorte d'une variable est unique (NOYAU § 3)",
+  "sens": null,
+  "phi_identique_hors_sorte": false,
+  "ecart_vocabulaire_X": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "ecart_vocabulaire_Y": {
+   "phi_sans_q_ref": [],
+   "q_ref_sans_phi": []
+  },
+  "lecture_X": "l1",
+  "lecture_Y": "l1",
+  "appariee": false
+ }
+]

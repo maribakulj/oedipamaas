@@ -1,0 +1,156 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L036",
+    "notation": "71E332",
+    "langue": "en"
+  },
+  "annotateur": "SA-L1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Israelites' stay",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« Israelites' » : un génitif saxon, déclencheur D4 de la liste fermée (2.1)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« stay » est un nom d'action : par le sens, les Israélites en sont l'agent ; la liste ne lève le D4 devant un nom d'action que pour « of », « de »"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "their journey",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« their » : un possessif, qui renvoie aux Israélites"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« journey » est un nom d'action ; il est ici le repère temporel du séjour (3.10)"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Numbers 25)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé (3.10)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Numbers 25 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E33",
+      "mots": "Numbers (part III): events in Moab",
+      "description": "la troisième partie des Nombres, les événements survenus à Moab, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le séjour des Israélites à Shittim, dans la partie du récit qui se situe pendant leur traversée du désert",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "ISRAELITES",
+            "marque": "difference",
+            "mots": "Israelites"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:stay",
+            "marque": "difference",
+            "mots": "stay"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:'s",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "'"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SHITTIM",
+            "marque": "difference",
+            "mots": "Shittim"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:at",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "at"
+          },
+          {
+            "id": "e6",
+            "nature": "source_texte",
+            "reference": "during their journey through the desert",
+            "marque": "difference",
+            "mots": "during their journey through the desert"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L2",
+            "description": "« during their journey through the desert » : une partie du récit désignée par le temps (3.10) ; la traversée n'est pas figurée"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Groupe nommé, majuscule et article défini dans les deux langues : un nom (5.3). « Israelites' » et « their » font chacun un D4 à la lettre (2.1) ; Φ suit 3.7 (relation lex:'s du séjour vers les Israélites), bien que « stay » soit un nom d'action. « during … » : une partie du récit désignée par le temps, source_texte, L2 (3.10) ; le D4 « their journey » entre dans sa référence. Écrit en relation lex:during vers un voyage figuré, la lecture serait représentable. Renvoi hors de Φ. Doute signalé."
+}

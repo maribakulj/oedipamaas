@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L018",
+    "notation": "31A2732",
+    "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "31A273",
+      "mots": "passive motion",
+      "description": "le parent range cette notation sous « passive motion » ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement « slipping », sans participant dit",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "slipping",
+            "predicat": "lex:slip"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), slip)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:slip) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+}

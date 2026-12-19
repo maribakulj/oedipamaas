@@ -1,0 +1,125 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L015",
+    "notation": "73F2237",
+    "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Paul's journey",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » : génitif saxon, déclencheur D4 ; la tête « journey » est un nom d'action : Paul y est écrit comme agent (5.6), le guide ne dit pas comment écrire un « 's » sur un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Acts 27-28)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Acts 27-28) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73F223",
+      "mots": "missionary journeys of Paul",
+      "description": "voyage missionnaire : condition du parent que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le voyage que fait Paul, de Paul vers Rome",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "non_distinctif",
+            "mots": "journey",
+            "predicat": "lex:journey"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Paul",
+            "sorte": "individu",
+            "nom": "PAUL"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "non_distinctif",
+            "mots": "'s",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Rome",
+            "sorte": "individu",
+            "nom": "ROME"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "to",
+            "de": "e2",
+            "relation": "lex:to",
+            "vers": "e4"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), journey), nom(v(p), ['PAUL']), role(v(e), agent, v(p)), nom(v(r), ['ROME']), relation(v(p), to, v(r))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Paul's journey to Rome » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« 's » (D4) sur un nom d'action : écrit en rôle agent (lacune du guide). Le but « à/to Rome » est rattaché à la figure (3.6) et non à l'événement : un choix de rattachement. Parent « voyages missionnaires de Paul » : voyage et Paul non distinctifs ; « missionnaire » du parent hors de Φ."
+}

@@ -1,0 +1,39 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L026",
+    "notation": "49D52",
+    "langue": "fr"
+  },
+  "annotateur": "SA-L1-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'action de mesurer",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:mesurer",
+            "marque": "difference",
+            "mots": "mesurer"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), mesurer)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Un verbe seul, sans participant dit : un événement sans rôle (5.6). Le parent 49D5 énumère trois activités (une union) : il n'implique pas « mesurer », qui distingue la notation de ses sœurs : différence. L'enfant 49D521 « instruments de mesure » couvre des images sans acte de mesurer ; aucune lecture que le guide tire d'un verbe nu ne le couvre (une lecture de domaine, theme L1, n'a ni mot de rubrique ni « ~ » pour appui) : il n'exclut rien (pratique E-8). Doute signalé."
+}

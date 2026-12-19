@@ -1,0 +1,5 @@
+groupe	N	langue	statut	prepositions	lieu_ou_instrument_reduit	parent_probable	texte_hors_prepositions
+G1/compilee/parent_commun	47H461	en	non_prise_en_charge	without	non	47H46	weaving pattern
+G1/compilee/parent_commun	47H462	en	compilee	with	oui	47H46	weaving pattern
+G2/compilee/parent_commun	45B413	fr	compilee	avec	oui	45B41	saluer le drapeau
+G2/compilee/parent_commun	45B414	fr	compilee		non	45B41	saluer le drapeau

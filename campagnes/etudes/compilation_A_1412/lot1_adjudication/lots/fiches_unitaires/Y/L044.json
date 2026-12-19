@@ -1,0 +1,94 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L044",
+    "notation": "71E331",
+    "langue": "en"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Numbers 22-24)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Numbers 22-24) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E33",
+      "mots": "Numbers (part III): events in Moab",
+      "description": "le parent « Numbers (part III): events in Moab », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les scènes de l'histoire de Balaam (rubrique : Balaam, aspect histoire)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "BALAAM",
+            "marque": "difference",
+            "mots": "Balaam"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:story",
+            "marque": "difference",
+            "mots": "story"
+          },
+          {
+            "id": "e3",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "story of"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e3"
+            ],
+            "limite": "L1",
+            "description": "« au sujet de » : l'histoire de Balaam comme rubrique"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Doute principal : « story of X » avec X nommé dans le libellé, non en gabarit. « of » + figure après un mot de rubrique (story/histoire) : j'écris un `theme` (sujets : Balaam), par analogie avec 4.9 et 3.7, sans D4 ; la lettre de 2.1 donnerait un D4. Le guide ne traite que le générique et le préfixe entre parenthèses. Rien n'est dans le parent : différence."
+}

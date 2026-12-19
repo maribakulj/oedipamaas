@@ -1,0 +1,179 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L036",
+    "notation": "71E332",
+    "langue": "en"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "the Israelites' stay",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« Israelites' » : génitif saxon, déclencheur D4 (2.1)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« stay » est un nom d'action : le guide est muet pour « 's » (3.7 ne vise que « of/de »)"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "their journey",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« their » : possessif dont l'antécédent « the Israelites » est dans le libellé"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« journey » est un nom d'action : possessif devant un nom d'action, le guide ne dit rien"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Numbers 25)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Numbers 25) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E33",
+      "mots": "Numbers (part III): events in Moab",
+      "description": "le parent « Numbers (part III): events in Moab », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le séjour des Israélites à Shittim, pendant leur voyage à travers le désert",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:stay",
+            "marque": "difference",
+            "mots": "stay"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "ISRAELITES",
+            "marque": "difference",
+            "mots": "Israelites"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:'s",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "Israelites'"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SHITTIM",
+            "marque": "difference",
+            "mots": "Shittim"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:at",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "at"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:journey",
+            "marque": "difference",
+            "mots": "journey"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e6",
+            "relation": "lex:of",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "their"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:desert",
+            "marque": "difference",
+            "mots": "desert"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:through",
+            "vers": "e8",
+            "marque": "difference",
+            "mots": "through"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:during",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "during"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), stay), nom(v(i), ['ISRAELITES']), relation(v(e1), '\\'s', v(i)), nom(v(s), ['SHITTIM']), relation(v(e1), at, v(s)), evenement(v(e2), journey), relation(v(e2), of, v(i)), type(v(d), desert), relation(v(i), through, v(d)), relation(v(e1), during, v(e2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Doutes : (1) possessifs devant noms d'action : D4 à la lettre, relations 's et of d'un événement vers les Israélites (l'autre écriture serait des agents) ; (2) « during » : préposition de temps, écrite en relation entre les deux événements ; (3) « through the desert » : relation de la figure (3.6) ; (4) relation d'un événement : limite du langage non vérifiée. Aucune source du parent : tout est différence."
+}

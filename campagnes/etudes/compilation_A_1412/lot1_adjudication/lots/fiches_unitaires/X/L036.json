@@ -1,0 +1,175 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L036",
+    "notation": "71E332",
+    "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Israelites' stay",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "génitif « ' » (D4) sur le nom d'action « stay » : Israelites écrit comme agent (5.6)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "their journey",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« their » a pour antécédent « Israelites »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Numbers 25)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Numbers 25) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le séjour des Israélites à Shittim, pendant leur voyage à travers le désert",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Israelites",
+            "sorte": "entite",
+            "nom": "ISRAELITES"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "stay",
+            "predicat": "lex:stay"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "Israelites'",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Shittim",
+            "sorte": "individu",
+            "nom": "SHITTIM"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "at",
+            "de": "e2",
+            "relation": "lex:at",
+            "vers": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "journey",
+            "predicat": "lex:journey"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "their",
+            "evenement": "e6",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "during",
+            "de": "e2",
+            "relation": "lex:during",
+            "vers": "e6"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "desert",
+            "sorte": "individu",
+            "type": "lex:desert"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "through",
+            "de": "e6",
+            "relation": "lex:through",
+            "vers": "e9"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(i), ['ISRAELITES']), evenement(v(s), stay), role(v(s), agent, v(i)), nom(v(h), ['SHITTIM']), relation(v(s), at, v(h)), evenement(v(j), journey), role(v(j), agent, v(i)), relation(v(s), during, v(j)), type(v(d), desert), relation(v(j), through, v(d))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Israelites' stay at Shittim during their journey through the desert » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux D4 sur des noms d'action (génitif et « their ») : écrits en rôle agent, même référent (antécédent de « their »). « during » : relation entre événements ; sa représentabilité (relation sur variables d'événement) n'est pas réglée par le § 7.1 : douteux. Pas de D2 : une seule figure. Renvoi D6 hors de Φ."
+}

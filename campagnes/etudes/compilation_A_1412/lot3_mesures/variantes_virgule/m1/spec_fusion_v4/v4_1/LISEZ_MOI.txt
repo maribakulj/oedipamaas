@@ -1,0 +1,4 @@
+v4.1 (SPEC_FUSION_M1.md § 2.9) : précisions sans changement du domaine gelé de la v4 (GEL.txt du dossier parent).
+lancer_m1_v4_1.sh : lancer_m1_v4.sh avec l'étiquette « mixte » ; paires_D_M1.tsv, c23.tsv et fusion_controles.out rejoués : identiques aux gelés.
+lignes_m1_statut.tsv : seule différence avec le fichier v4 : 11H(BARLAAM & JOSAPHAT)31 en (hors -> mixte, fusion partielle).
+chaines.pl, chaines.out : les 54 lignes à plusieurs paires ; Q_s séquentielle = simultanée dans les deux ordres ; notes séquentielles dépendantes de l'ordre (50) ; notes sur Q0 indépendantes de l'ordre et test (iii) sous σ conforme (54).

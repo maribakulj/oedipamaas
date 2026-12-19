@@ -1,0 +1,24 @@
+s1	Q_s / Φ variantes, complément partagé	incluse	attendu incluse	ok
+s2	Q_s / Φ variantes, complément du second terme seul	incluse	attendu incluse	ok
+s3	Q_s / Φ apposition, une variable (stricte : jumeau)	incluse	attendu incluse	ok
+s4	Q_s / Φ apposition, deux variables et meme	equivalentes	attendu equivalentes	ok
+s5	Q_s / Φ énumération sans distinction	incluse	attendu incluse	ok
+s6	Q_s / Φ énumération avec distincts (hors des lectures sûres)	incomparables([type(v(x),souffrance),type(v(y),mesaventure),nom(v(z),['SOCRATE']),relation(v(y),de,v(z)),meme(v(x),v(y))],[type(v(v),souffrance),type(v(w),mesaventure),nom(v(z),['SOCRATE']),relation(v(w),de,v(z)),distincts(v(v),v(w))])	attendu incomparables	ok
+n1	Φ variantes partagé / Q_n de D	incluse	attendu incluse	ok
+n2	Φ variantes étroit / Q_n de D	incluse	attendu incluse	ok
+n3	Φ apposition / Q_n de D	incluse	attendu incluse	ok
+n4	Φ apposition, deux variables / Q_n de D	incluse	attendu incluse	ok
+n5	Φ énumération / Q_n de D	incluse	attendu incluse	ok
+n6	Φ variantes étroit / Q_n tirée de Q_s (N0)	contient	attendu contient	ok
+n7	Φ variantes étroit / Q_n par simple remplacement (ou des deux types)	incomparables([type(v(v),souffrance)],[type(v(y),mesaventure),nom(v(z),['SOCRATE'])])	attendu incomparables	ok
+n8	Φ variantes partagé / Q_n par simple remplacement	incluse	attendu incluse	ok
+n9	N0 / Q_n de D (affaiblissement)	incluse	attendu incluse	ok
+n10	Q_s / Q_n de D	incluse	attendu incluse	ok
+u1	Q_s en union (c) / Φ apposition	contient	attendu contient	ok
+u2	Q_s en union (c) / Φ variantes étroit (renforcement)	incluse	attendu incluse	ok
+h1	naissance de Gershom, fils de Moïse : Q_s / Φ	incomparables([type(v(n),naissance),nom(v(o),['GERSHOM']),relation(v(n),de,v(o)),type(v(f),fils),nom(v(l),['MOISE']),relation(v(f),de,v(l)),meme(v(n),v(f))],[type(v(n),naissance),nom(v(o),['GERSHOM']),relation(v(n),de,v(o)),type(v(o),fils),nom(v(l),['MOISE']),relation(v(o),de,v(l))])	attendu incomparables	ok
+h2	mariage, robe nuptiale (synthétique) : Q_s / Φ contexte sans lien	incluse	attendu incluse	ok
+h3	mariage, robe nuptiale (synthétique) : Q_s / Φ contexte avec lien	incomparables([type(v(b),mariage),type(v(g),robe),propriete(v(g),nuptial),meme(v(b),v(g))],[type(v(g),robe),propriete(v(g),nuptial),type(v(b),mariage),relation(v(g),pour,v(b))])	attendu incomparables	ok
+p1	13D41 fr : Q_s / Φ variantes étroit	incluse	attendu incluse	ok
+p2	13D41 fr : Φ variantes étroit / Q_n de D	incluse	attendu incluse	ok
+p3	13D41 fr : Q_n tirée de Q_s / Q_n de D	incluse	attendu incluse	ok

@@ -1,0 +1,127 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L044",
+    "notation": "71E331",
+    "langue": "en"
+  },
+  "annotateur": "SA-L1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "the story of Balaam",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'une figure, après une tête qui n'est pas un nom d'action : D4 (2.1)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« story » est un mot de rubrique (4.9) ; 3.7 ne lève le D4 après un mot de rubrique que devant le générique qui reprend X"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Numbers 22-24)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé (3.10)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Numbers 22-24 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E33",
+      "mots": "Numbers (part III): events in Moab",
+      "description": "la troisième partie des Nombres, les événements survenus à Moab, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite de Balaam sous l'aspect de son histoire (une scène de l'histoire de Balaam)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "BALAAM",
+            "marque": "difference",
+            "mots": "Balaam"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:story",
+            "marque": "difference",
+            "mots": "story"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:of",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e4",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "story"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L1",
+            "description": "« story » : mot de rubrique, un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« story » : mot de rubrique (4.9), un theme (sujets : Balaam), L1. Le D4 est relevé à la lettre (2.1 : « of » + figure, tête non nom d'action ; l'exception de 3.7 ne vise que le générique). Sans parenthèses, ce n'est pas le préfixe « (story of) » du 4.9 ; s'il l'était, Φ serait Balaam seul, représentable. Tous les enfants nomment Balaam : la lecture n'est pas trop étroite. Renvoi hors de Φ. Doute signalé."
+}

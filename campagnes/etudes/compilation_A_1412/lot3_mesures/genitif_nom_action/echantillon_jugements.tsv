@@ -1,0 +1,527 @@
+num	tour	code	langue	libelle	tete	prep	complement	tete_action_O_D_N	role_du_genitif	note	C1a	C1b	C2e	C2x	C3	C4	C5fr	alt_C1a	detecteur_final
+1	1	71O42	en	Micah's prophecies	prophecy	's	[n(['MICAH'])]	O	agent	prophéties de Micah	1	0	1	1	1	1	0	0	1
+2	1	82A(MEPHISTOPHELES)	fr	Méphistophélès, génie du mal dans les versions littéraires de la légende de Faust	génie	de	[t(mal)]	N	autre	génie : domaine	0	0	0	1	0	0	0	1	0
+3	1	31E2362193	fr	mauvais traitement de la tête d'une personne décapitée	tête	de	[p(décapiter),t(personne)]	N	autre	partie (tête)	1	1	1	1	0	1	0	1	1
+4	1	31F1	en	symbols of Death	symbol	of	[t(death)]	N	autre	symbole : représentation	1	0	0	1	1	1	0	0	1
+5	1	92N18	en	attributes of Pluto	attribute	of	[n(['HADES','PLUTO','PLUTON'])]	N	autre	attribut : possession	0	0	0	0	0	0	0	0	0
+6	1	73D332	en	repentance of Peter	repentance	of	[n(['PETER'])]	O	agent	repentance, expérienceur/agent	0	0	1	1	1	0	0	0	1
+7	1	45I52	fr	suspension des hostilités pour enterrer les morts	suspension	de	[t(hostilité)]	O	patient	suspension des hostilités	1	1	1	1	0	1	1	1	1
+8	1	73D1	en	prelude to Christ's Passion	passion	's	[n(['CHRIST'])]	O	patient	Passion du Christ (subit)	0	0	1	1	1	0	0	0	1
+9	1	11P31115	en	installation of a pope	installation	of	[t(pope)]	O	patient	installation	1	1	1	1	1	1	0	0	1
+10	1	34C	en	protection of animals	protection	of	[t(animal)]	O	patient	protection	1	1	1	1	1	1	0	0	1
+11	1	71B13	en	story of Mehujael	story	of	[n(['MEHUJAEL'])]	D	theme	story : récit, contenu ; événement possible	1	0	1	1	0	1	0	0	1
+12	1	94L431	fr	Hercule tue le lion de Cithéron	lion	de	[n(['CITHERON'])]	N	autre	origine/lieu	0	0	0	1	0	0	0	0	0
+13	1	94L8	fr	attributs d'Hercule	attribut	de	[n(['HERACLES','HERCULE','HERCULES'])]	N	autre	attribut : possession	0	0	0	0	0	0	0	1	0
+14	1	71X2	fr	le Cantique des Cantiques, le Chant de Salomon	cantique	de	[t(cantique)]	N	autre	Cantique des Cantiques : superlatif	1	0	1	1	0	1	0	1	1
+15	1	73G47	en	the conquerors of the beast, holding harps, stand on the sea of glass	conqueror	of	[t(beast)]	N	patient	nom d'agent (conqueror), non nom d'action ; complément patient	0	0	0	1	0	0	0	0	0
+16	1	46C3611	fr	parties d'un avion	partie	de	[t(avion)]	N	autre	partie	1	1	1	1	0	1	0	1	1
+17	1	73G4931	en	an angel announces the fall of Babylon	fall	of	[n(['BABYLON'])]	O	patient	chute de Babylone : subit	1	1	1	1	1	1	0	0	1
+18	1	71O81	en	Nahum's prophecies	prophecy	's	[n(['NAHUM'])]	O	agent	prophéties	1	0	1	1	1	1	0	0	1
+19	1	94I2	en	Ulysses' wanderings: from Calypso to the Phaeacians	wandering	's	[n(['ULYSSES'])]	O	agent	errances	1	1	0	1	0	1	0	0	1
+20	1	91C21	en	battle of the Giants against the gods: gigantomachy	battle	of	[n(['GIANTS'])]	O	agent	bataille : participants (co-agents)	1	1	1	1	1	1	0	0	1
+21	1	93E2	en	rivers of Hades	river	of	[n(['HADES'])]	N	autre	lieu/appartenance	0	0	0	0	0	0	0	0	0
+22	1	41A324	fr	ferronneries de la porte	ferronnerie	de	[t(porte)]	N	autre	partie	0	0	0	0	0	0	0	0	0
+23	1	42E19	en	violation of the corpse	violation	of	[t(corpse)]	O	patient	violation	1	1	1	1	1	1	0	0	1
+24	1	11L5411	en	doctrine of the Triune God	doctrine	of	[n(['TRIUNE GOD'])]	N	autre	doctrine : contenu	0	0	0	1	1	0	0	0	1
+25	1	71B422	fr	destruction de la Tour de Babel	destruction	de	[t(tour)]	O	patient	destruction	1	1	1	1	0	1	1	1	1
+26	1	71F25	en	the time of Ibzan	time	of	[n(['IBZAN'])]	N	autre	période	1	1	1	1	1	0	0	0	1
+27	1	71O934	en	Ezekiel's vision of the new temple (Ezekiel 40 || 47:12)	vision	's	[n(['EZEKIEL'])]	O	agent	vision : expérienceur	1	1	1	1	1	0	0	0	1
+28	1	49G6225	fr	modèle anatomique des nerfs	modèle	de	[t(nerf)]	N	autre	représentation/thème	1	1	1	1	0	1	0	1	1
+29	1	46A1512	fr	procession de mendiants	procession	de	[t(mendiant)]	O	agent	procession : participants	1	1	1	1	0	1	1	1	1
+30	1	96B18	en	first stay of Aeneas in Sicily	stay	of	[n(['AENEAS','ITALY'])]	O	agent	séjour	1	1	1	1	1	1	0	0	1
+31	1	71E1122	fr	naissance de Moïse	naissance	de	[n(['MOISE'])]	O	patient	naissance : subit	1	1	1	1	0	1	1	1	1
+32	1	96C(ROMULUS)322	fr	Romulus établit les fondations de Rome	fondation	de	[n(['ROME'])]	O	patient	fondation	1	1	1	1	0	1	1	1	1
+33	1	11Q7675	fr	le Jour des Morts	jour	de	[t(mort)]	N	autre	jour de fête	1	0	0	1	0	0	0	0	0
+34	1	44C32	en	war of classes	war	of	[t(class)]	O	agent	guerre : participants (co-agents)	1	1	1	1	1	1	0	0	1
+35	1	71S6	en	the book of Baruch	book	of	[n(['BARUCH'])]	N	autre	livre : auteur/thème	1	0	0	1	0	1	0	0	0
+36	1	71L2746	en	burial of Josiah	burial	of	[n(['AMON','JOSIAH','JUDAH','KINGS'])]	O	patient	enterrement	1	1	1	1	1	1	0	0	1
+37	1	97O1	fr	un héron s'élève des cendres de la ville d'Ardée	cendre	de	[t(ville)]	N	autre	matière/partie	0	0	1	1	0	0	0	0	0
+38	1	71F	fr	la période des Juges	période	de	[t(juge)]	N	autre	période	1	1	1	1	0	1	0	1	1
+39	1	71F121	fr	Otniel délivre les Israélites de Kushân-Rishéatayim, roi de Mésopotamie	israélite	de	[n(['KUSHAN-RISHEATAYIM'])]	N	autre	rattachement erroné (délivre ... de : source) ; tête personne	0	0	0	0	0	0	0	0	0
+40	1	71Y1	en	the book of Proverbs	book	of	[n(['PROVERBS'])]	N	autre	livre : titre	1	0	0	1	0	1	0	0	0
+41	1	11C1	en	symbols of God the Father	symbol	of	[n(['GOD'])]	N	autre	symbole	1	0	0	1	1	1	0	0	1
+42	1	11D13131	en	deer as a symbol of Christ	symbol	of	[n(['CHRIST'])]	N	autre	symbole	1	0	0	1	1	1	0	0	1
+43	1	71I4323	fr	consécration du temple de Salomon	temple	de	[n(['SALOMON'])]	N	autre	possession	0	0	0	0	0	0	0	1	0
+44	1	11Q742	fr	office des Morts	office	de	[t(mort)]	D	theme	office : service liturgique ; destinataire	1	1	1	1	0	1	0	1	1
+45	1	73F261	fr	récit du dragon chassé du temple de Mars	temple	de	[n(['MARS'])]	N	autre	possession/dédicataire	0	0	0	0	0	0	0	1	0
+46	1	42D23	fr	départ de la maison paternelle	départ	de	[p(paternel),t(maison)]	O	autre	départ : complément = lieu de départ (source)	1	1	1	1	0	1	0	1	1
+47	1	44B162	en	coronation of a ruler	coronation	of	[t(ruler)]	O	patient	couronnement	1	1	1	1	0	1	0	0	1
+48	1	71Z19	en	death of Nicanor, captain of the Syrian army	captain	of	[p(syrian),t(army)]	N	autre	capitaine : rôle/appartenance	0	0	0	1	1	0	0	0	1
+49	1	46E12	en	messenger's badge	badge	's	[t(messenger)]	N	autre	possession	1	0	0	1	0	1	0	0	0
+50	1	73D3521	en	preparations for Christ's crowning with thorns	crowning	's	[n(['CHRIST'])]	O	patient	couronnement	0	0	0	0	0	0	0	0	1
+51	1	11F4232	en	Madonna surrounded by a garland of flowers	garland	of	[t(flower)]	N	autre	matière/composition	1	0	0	1	0	0	0	0	0
+52	1	11H(FRANCIS XAVIER)681	en	discovery of the dead St. Francis Xavier by natives of the Indies	native	of	[n(['INDIES'])]	N	autre	origine (personne)	0	0	0	0	0	0	0	0	0
+53	1	98B(MARCUS AURELIUS)51	en	triumph of Marcus Aurelius, the Roman emperor	triumph	of	[n(['MARC AURELE','MARCUS AURELIUS'])]	O	agent	triomphe	1	1	1	1	1	1	0	0	1
+54	1	73F2852	fr	ensevelissement de Matthieu	ensevelissement	de	[n(['MATTHIEU'])]	O	patient	ensevelissement	0	0	0	0	0	0	1	0	1
+55	1	11Q73264	fr	bénédiction des nouveaux mariés	bénédiction	de	[p(nouveau),t(marié)]	O	patient	bénédiction	1	1	1	1	0	1	1	1	1
+56	1	71D1231	fr	Ruben intervient dans le complot de la mort de Joseph	mort	de	[n(['JOSEPH'])]	O	patient	mort	1	1	1	1	0	1	0	1	1
+57	1	71R31	en	Nehemiah's return to Jerusalem (Nehemiah 1 || 2:11)	return	's	[n(['NEHEMIAH'])]	O	agent	retour	1	1	1	1	1	1	0	0	1
+58	1	71O7	en	the book of Jeremiah	book	of	[n(['JEREMIAH'])]	N	autre	livre : auteur	1	0	0	1	0	1	0	0	0
+59	1	73D5	fr	la Crucifixion de Jésus-Christ : prélude de la mort de Jésus-Christ sur la croix	mort	de	[n(['JESUS-CHRIST'])]	O	patient	mort	1	1	1	1	0	1	0	1	1
+60	1	81G	fr	'Poèmes d'Ossian' : Utilisez 83	poème	de	[n(['OSSIAN'])]	N	autre	poème : auteur	1	0	0	0	0	0	0	1	0
+61	1	92B18	fr	attributs de Jupiter	attribut	de	[n(['JUPITER','ZEUS'])]	N	autre	attribut	0	0	0	0	0	0	0	1	0
+62	1	49G6221	fr	modèle anatomique du squelette	modèle	de	[t(squelette)]	N	autre	représentation	1	1	1	1	0	1	0	1	1
+63	1	71L122	en	Abijah's war against Jeroboam of Israel	war	's	[n(['ABIJAH','JUDAH','REHOBOAM'])]	O	agent	guerre : co-agent	1	1	1	1	1	1	0	0	1
+64	1	98B(PHILOPOEMEN)6	fr	souffrance, mésaventures de Philopoemen	mésaventure	de	[n(['PHILOPOEMEN'])]	O	patient	mésaventure : subit	0	0	0	0	0	0	1	1	1
+65	1	73D3531	fr	les Juifs insultent Jésus-Christ dans le palais de Caïphe	palais	de	[n(['CAIPHE'])]	N	autre	possession	0	0	0	0	0	0	0	0	0
+66	1	73F2752	en	discovery of the relics of Bartholomew	relic	of	[n(['BARTHOLOMEW'])]	N	autre	relique : appartenance	0	0	0	0	0	0	0	0	0
+67	1	92L11211	fr	Bacchus nourri par les nymphes de Nysa	nymphe	de	[n(['NYSA'])]	N	autre	origine/lieu	0	0	0	1	0	0	0	0	0
+68	1	31A710	fr	symbole de virilité	symbole	de	[t(virilité)]	N	autre	symbole : contenu	1	0	1	1	0	1	0	1	1
+69	1	73C6111	fr	préparations des noces de Cana	noce	de	[n(['CANA'])]	O	autre	noces de Cana : lieu	1	1	0	1	0	1	0	1	1
+70	1	45L22	en	division of the spoils of war	division	of	[t(spoil)]	O	patient	division	1	1	1	1	1	1	0	0	1
+71	1	47B171	en	manufacture of leather	manufacture	of	[t(leather)]	O	patient	fabrication	1	1	1	1	1	1	0	0	1
+72	1	98C(PANTHEA)6	fr	souffrance, mésaventures de Panthée	mésaventure	de	[n(['PANTHEA','PANTHEE'])]	O	patient	mésaventure	0	0	0	0	0	0	1	1	1
+73	1	71O93	en	Ezekiel's visions	vision	's	[n(['EZEKIEL'])]	O	agent	visions	1	1	1	1	1	0	0	0	1
+74	1	91D13	en	Pluto takes possession of the underworld	possession	of	[t(underworld)]	D	theme	possession dans « prendre possession » (verbe support)	1	1	1	1	1	1	0	0	1
+75	1	73D67141	fr	un, ou des, ange recueillant le sang de Jésus-Christ dans des coupes	sang	de	[n(['JESUS-CHRIST'])]	N	autre	partie/matière	1	1	1	1	0	1	0	0	1
+76	1	94I42	en	Telemachus' return to Ithaca	return	's	[n(['TELEMACHUS'])]	O	agent	retour	1	1	1	1	1	1	0	0	1
+77	1	94T11	en	birth of Oedipus, son of Laius, king of Thebes	son	of	[n(['LAIUS'])]	N	autre	parenté	0	0	0	0	0	0	0	0	0
+78	1	49E211	en	general principles of physics	principle	of	[t(physics)]	N	autre	principe : domaine	1	0	0	1	1	0	0	0	1
+79	1	94F83	fr	la douleur d'Achille à l'annonce de la mort de Patrocle	annonce	de	[t(mort)]	O	theme	annonce : contenu de l'annonce	1	0	1	1	0	1	0	1	1
+80	1	73F2233	en	the second missionary journey of Paul (Acts 16 || 18:21)	journey	of	[n(['PAUL'])]	O	agent	voyage	1	1	1	1	1	1	0	0	1
+81	1	73A2316	fr	naissance d'Anne	naissance	de	[n(['ANNE','JOACHIM'])]	O	patient	naissance	1	1	1	1	0	1	1	1	1
+82	1	71H7131	en	Bathsheba with David's letter	letter	's	[n(['DAVID'])]	N	autre	lettre : auteur (possession)	1	0	0	1	0	1	0	0	0
+83	1	92B38	en	attributes of Apollo	attribute	of	[n(['APOLLO','APOLLON','PHEBUS','PHOEBUS'])]	N	autre	attribut	0	0	0	0	0	0	0	0	0
+84	1	11F11	en	symbols of Mary	symbol	of	[n(['MARY'])]	N	autre	symbole	1	0	0	1	1	1	0	0	1
+85	1	42D432	en	second marriage of widow	marriage	of	[t(widow)]	O	agent	mariage : participant	1	1	0	1	1	1	0	0	1
+86	1	71R325	en	the completion of the rebuilding of the walls of Jerusalem	completion	of	[t(rebuilding)]	O	patient	achèvement	1	1	1	1	1	1	0	0	1
+87	1	98C(ARRIA)6	fr	souffrance, mésaventures d'Arria	mésaventure	de	[n(['ARRIA'])]	O	patient	mésaventure	0	0	0	0	0	0	1	1	1
+88	1	49E394211	en	Bird of Hermes	bird	of	[n(['HERMES'])]	N	autre	possession/appartenance	1	0	1	1	0	1	0	0	1
+89	1	94F42221	en	Aeneas is cured in Apollo's temple	temple	's	[n(['APOLLO'])]	N	autre	possession	0	0	0	0	0	0	0	0	0
+90	1	71H5	fr	consolidation de la royauté de David	consolidation	de	[t(royauté)]	O	patient	consolidation	1	1	1	1	0	1	1	1	1
+91	1	71F245	fr	l'histoire de la fille de Jephté	histoire	de	[t(fille)]	D	theme	histoire : récit ; contenu	1	0	1	1	0	1	0	1	1
+92	1	71S6	fr	le livre de Baruch	livre	de	[n(['BARUCH'])]	N	autre	livre	1	0	0	1	0	1	0	1	0
+93	1	73C432	fr	guérison d'un possédé muet	guérison	de	[p(muet),t(possédé)]	O	patient	guérison	1	1	0	1	0	1	0	1	1
+94	1	96C(AENEAS)6	fr	souffrance, mésaventure d'Énée	mésaventure	de	[n(['AENEAS','ENEE'])]	O	patient	mésaventure	0	0	0	0	0	0	1	1	1
+95	1	94F741	fr	Junon sollicite la ceinture de Vénus	ceinture	de	[n(['VENUS'])]	N	autre	possession	1	1	1	1	0	1	1	1	1
+96	1	94I8	fr	suites de la mort des prétendants	mort	de	[t(prétendant)]	O	patient	mort	1	1	1	1	0	1	0	1	1
+97	1	98B(TRAJAN)51	en	the story of the justice of Trajan	story	of	[t(justice)]	D	theme	story : récit	1	0	1	1	0	1	0	0	1
+98	1	71S42	fr	les prophéties de Malachie	prophétie	de	[n(['MALACHIE'])]	O	agent	prophéties	1	0	1	1	0	1	0	1	1
+99	1	94L3291	fr	Hercule prend la ceinture du cadavre d'Hippolyte, l'Amazone	cadavre	de	[n(['HIPPOLYTE'])]	N	autre	corps : identité/possession	0	0	0	0	0	0	0	1	0
+100	1	98B(ALEXANDER THE GREAT)5131	en	Jaddus, the high priest of Jerusalem, appears in a dream to Alexander	high priest	of	[n(['JERUSALEM'])]	N	autre	titre : lieu	0	0	0	0	0	0	0	0	0
+101	1	48C7110	en	inspiration of the composer	inspiration	of	[t(composer)]	O	patient	inspiration : expérienceur	1	1	1	1	1	1	0	0	1
+102	1	25D432	fr	pompage de pétrole	pompage	de	[t(pétrole)]	O	patient	pompage	0	0	0	0	0	0	1	0	1
+103	1	71E24	fr	le châtiment du blasphémateur	châtiment	de	[t(blasphémateur)]	O	patient	châtiment	1	1	1	1	0	1	1	1	1
+104	1	73C771	en	beatitudes of the sermon on the mount	beatitude	of	[t(sermon)]	N	autre	béatitude : partie/contenu	1	0	1	1	0	0	0	0	1
+105	1	71I3321	en	Solomon solving the riddle of the children's sex	riddle	of	[t(sex)]	N	autre	énigme : contenu	1	0	1	1	0	1	0	0	1
+106	1	71I3322	en	Solomon solving the riddle of the natural and the artificial flower	riddle	of	[p(natural),t('artificial flower')]	N	autre	énigme : contenu	1	0	1	1	0	1	0	0	1
+107	1	94P2	fr	les amours de Persée	amour	de	[n(['PERSEE','PERSEUS'])]	D	agent	amours : événements/état ; expérienceur	1	1	1	1	0	1	0	1	1
+108	1	11Q753	fr	consommation de nourriture bénite	consommation	de	[p(bénit),t(nourriture)]	O	patient	consommation	1	1	1	1	0	1	1	1	1
+109	1	71A912	fr	mort d'Adam	mort	de	[n(['ADAM'])]	O	patient	mort	1	1	1	1	0	1	0	1	1
+110	1	73C13531	en	the burning of the bones of John the Baptist at the order of Julian the Apostate	order	of	[n(['JULIAN THE APOSTATE'])]	O	agent	ordre : celui qui ordonne	1	1	1	1	1	1	0	0	1
+111	1	96B44	en	Aeneas' departure from Sicily	departure	's	[n(['AENEAS','ITALY'])]	O	agent	départ	1	1	1	1	1	1	0	0	1
+112	1	71O42	fr	prophéties de Michée	prophétie	de	[n(['MICHEE'])]	O	agent	prophéties	1	0	1	1	0	1	0	1	1
+113	1	71I4321	en	the building of the temple of Solomon	building	of	[t(temple)]	O	patient	construction (lecture d'action)	1	1	1	1	1	1	0	0	1
+114	1	71O336	fr	prophétie d'Isaïe de la chute de Babylone	prophétie	de	[t(chute)]	O	theme	prophétie : contenu (chute)	1	0	1	1	0	1	0	1	1
+115	1	45G1211	fr	obstructions des routes	obstruction	de	[t(route)]	O	patient	obstruction	1	1	1	1	0	1	1	1	1
+116	1	22C81	en	shadow of an object	shadow	of	[t(object)]	N	autre	ombre : projection/origine	1	0	1	1	1	0	0	0	1
+117	1	11R2	fr	symboles de la vie humaine	symbole	de	[p(humain),t(vie)]	N	autre	symbole	1	0	1	1	0	1	0	1	1
+118	1	44B165	en	ceremonial celebration of installation of a ruler	celebration	of	[t(installation)]	O	patient	célébration : l'événement célébré	1	1	1	1	1	1	0	0	1
+119	1	46C126	fr	moyens inusuels de transport	moyen	de	[t(transport)]	N	autre	moyen : finalité	1	1	0	1	0	0	0	1	1
+120	1	47I133	fr	reproduction des plantes	reproduction	de	[t(plante)]	O	agent	reproduction : sujet de l'intransitif	1	1	1	1	0	1	1	1	1
+121	1	71A542	en	punishment of Eve	punishment	of	[n(['EVE'])]	O	patient	punition	1	1	1	1	1	1	0	0	1
+122	1	71B422	en	destruction of the Tower of Babel	destruction	of	[n(['BABEL','TOWER'])]	O	patient	destruction	1	1	1	1	1	1	0	0	1
+123	1	47G7	en	transport of building materials	transport	of	[t('building material')]	O	patient	transport	1	1	1	1	1	1	0	0	1
+124	1	49K2	en	history of art	history	of	[t(art)]	N	autre	histoire : discipline, thème	1	0	1	1	1	1	0	0	1
+125	1	11Q7672	en	feast of Holy Heart	feast	of	[p(holy),t(heart)]	D	theme	fête : événement commémoratif ; objet de la fête	1	1	1	1	0	1	0	0	1
+126	1	96B4	fr	second séjour d'Énée en Sicile	séjour	de	[n(['ENEE'])]	O	agent	séjour	1	1	1	1	0	1	0	1	1
+127	1	71O712	en	Jeremiah's vision of the rod of almond	vision	's	[n(['JEREMIAH'])]	O	agent	vision : expérienceur	1	1	1	1	1	0	0	0	1
+128	1	92H18	en	attributes of Neptune	attribute	of	[n(['NEPTUNE','POSEIDON'])]	N	autre	attribut	0	0	0	0	0	0	0	0	0
+129	1	11Q73231	en	symbols of confession	symbol	of	[t(confession)]	N	autre	symbole	1	0	0	1	1	1	0	0	1
+130	1	11Q7672	fr	Fête du Sacré Coeur	fête	de	[p(sacré),t(cœur)]	D	theme	fête : événement commémoratif	1	1	1	1	0	1	0	1	1
+131	1	73A424	en	Mary's settlement in the house of Joseph	house	of	[n(['JOSEPH'])]	N	autre	possession	1	1	0	1	1	0	0	0	1
+132	1	96B	fr	le récit des pérégrinations d'Énée vers l'Italie	récit	de	[t(pérégrination)]	D	theme	récit : contenu	1	0	1	1	0	1	0	1	1
+133	1	42D432	fr	second mariage d'une veuve	mariage	de	[t(veuve)]	O	agent	mariage : participant	1	1	0	1	0	1	1	1	1
+134	1	71H521	en	David's war against the Philistines	war	's	[n(['DAVID'])]	O	agent	guerre : co-agent	1	1	1	1	1	1	0	0	1
+135	1	25I28	en	outskirts of village	outskirt	of	[t(village)]	N	autre	partie	0	0	0	0	0	0	0	0	0
+136	1	46B1	fr	lieux de commerce	lieu	de	[t(commerce)]	N	autre	lieu : finalité	1	1	1	1	0	1	0	1	1
+137	1	71W71	en	Job's former wealth is doubled	wealth	's	[t(job)]	N	autre	possession	0	0	0	0	0	0	0	0	0
+138	1	24A7	en	positions of the sun	position	of	[t(sun)]	N	autre	position : attribut	1	1	1	1	1	1	0	0	1
+139	1	71O9	fr	le livre d'Ézéchiel	livre	de	[n(['EZECHIEL'])]	N	autre	livre	1	0	0	1	0	1	0	1	0
+140	1	96A128	en	attributes of Janus	attribute	of	[n(['JANUS'])]	N	autre	attribut	0	0	0	0	0	0	0	0	0
+141	1	11F82	en	appearances of Mary	appearance	of	[n(['MARY'])]	O	agent	apparitions	1	1	1	1	1	1	0	0	1
+142	1	24C31	fr	le soleil comme représentation de l’or	représentation	de	[t(or)]	N	autre	représentation : symbolisme	1	1	1	1	0	1	1	1	1
+143	1	96C(AENEAS)69	fr	apothéose, déification d'Énée	déification	de	[n(['AENEAS','ENEE'])]	O	patient	déification	1	1	1	1	0	1	1	1	1
+144	1	71I8	en	death of Solomon	death	of	[n(['SOLOMON'])]	O	patient	mort	1	1	1	1	1	1	0	0	1
+145	1	71L251	fr	l'apostasie de Manassé	apostasie	de	[n(['EZEKIAS','JUDA','MANASSE'])]	O	agent	apostasie	1	1	1	1	0	1	0	1	1
+146	1	92C479	fr	culte de Vénus	culte	de	[n(['APHRODITE','VENUS'])]	O	patient	culte : objet du culte	1	1	1	1	0	1	0	1	1
+147	1	73C411	en	healing of the blind of Bethsaida	blind	of	[n(['BETHSAIDA'])]	N	autre	personne : origine	1	0	0	1	0	0	0	0	0
+148	1	73F271	en	youth of Bartholomew	youth	of	[n(['BARTHOLOMEW'])]	N	autre	jeunesse : période	0	0	0	0	0	0	0	0	0
+149	1	45L22	fr	partage du butin de guerre	partage	de	[t(butin)]	O	patient	partage	0	0	0	0	0	0	1	1	1
+150	1	11P3159	en	abuses of monks	abuse	of	[t(monk)]	O	agent	abus commis par	1	1	1	1	1	1	0	0	1
+151	1	92L28	en	attributes of Cybele	attribute	of	[n(['BERECYNTIA','CYBELE'])]	N	autre	attribut	0	0	0	0	0	0	0	0	0
+152	1	94A34	en	the Argonauts in the land of the Bebryces	land	of	[n(['BEBRYCES'])]	N	autre	lieu/possession	1	1	0	1	0	1	0	0	1
+153	1	73B1	en	story of the birth of Christ	birth	of	[n(['CHRIST'])]	O	patient	naissance du Christ	1	1	1	1	1	1	0	0	1
+154	1	43C4	en	games of skill	game	of	[t(skill)]	D	autre	jeu : caractérisation (de adresse)	1	1	1	1	1	0	0	0	1
+155	1	47I2231	en	transportation of milk	transportation	of	[t(milk)]	O	patient	transport	1	1	1	1	1	1	0	0	1
+156	1	73D35	fr	le supplice de Jésus-Christ	supplice	de	[n(['JESUS-CHRIST'])]	O	patient	supplice : subit	0	0	0	0	0	0	0	1	0
+157	1	98B(PINDAR)11	en	at the birth of Pindar a swarm of bees surrounds him	birth	of	[n(['PINDAR','PINDARE'])]	O	patient	naissance	1	1	1	1	1	1	0	0	1
+158	1	73C86462	en	festive reception of the prodigal son	reception	of	[p(prodigal),t(son)]	O	patient	accueil	1	1	1	1	1	1	0	0	1
+159	1	92D151	fr	Cupidon désarmant le fort; la Puissance de l'Amour	puissance	de	[t(amour)]	N	autre	puissance : source/objet	1	0	1	1	0	0	1	1	1
+160	1	92B38	fr	attributs d'Apollon	attribut	de	[n(['APOLLO','APOLLON','PHEBUS','PHOEBUS'])]	N	autre	attribut	0	0	0	0	0	0	0	1	0
+161	1	11D13124	en	pelican as a symbol of Christ	symbol	of	[n(['CHRIST'])]	N	autre	symbole	1	0	0	1	1	1	0	0	1
+162	1	46B46	en	contract of sale	contract	of	[t(sale)]	N	autre	contrat : objet	1	1	1	1	1	1	0	0	1
+163	1	73D33	en	story of the denial of Peter	denial	of	[n(['PETER'])]	O	agent	reniement	1	1	1	1	1	1	0	0	1
+164	1	71R323	fr	les Juifs reconstruisent les murailles de Jérusalem	muraille	de	[n(['JERUSALEM'])]	N	autre	partie	0	0	0	0	0	0	0	0	0
+165	1	71L2744	en	in the battle of Megiddo, Josiah is struck by Egyptian arrows	battle	of	[n(['MEGIDDO'])]	O	autre	bataille de Megiddo : lieu	1	1	1	1	1	1	0	0	1
+166	1	73F422	fr	épître de Paul à Tite	épître	de	[n(['PAUL'])]	N	autre	épître : auteur	1	0	0	0	0	0	0	1	0
+167	1	42D2311	fr	capture de la femme	capture	de	[t(femme)]	O	patient	capture	1	1	1	1	0	1	1	1	1
+168	1	91D12	en	Neptune takes possession of the sea	possession	of	[t(sea)]	D	theme	possession dans « prendre possession »	1	1	1	1	1	1	0	0	1
+169	1	31A22211	en	parts of the heart	part	of	[t(heart)]	N	autre	partie	1	1	1	1	1	1	0	0	1
+170	1	73F21282	fr	Pierre explique l'utilité de la maladie de Pétronille à la foule	maladie	de	[n(['PETRONILLE'])]	D	theme	maladie : état ; porteur	1	1	0	1	0	1	0	0	1
+171	1	47H2	fr	travail préparatoire à la fabrication du fil	fabrication	de	[t(fil)]	O	patient	fabrication	1	1	1	1	0	1	1	1	1
+172	1	42E49	fr	profanation de tombe	profanation	de	[t(tombe)]	O	patient	profanation	0	0	0	0	0	0	1	1	1
+173	1	31G31	fr	l'âme quittant le corps sous l'aspect d'un petit être humain	aspect	de	[p(petit),t('être humain')]	N	autre	aspect : apparence	1	1	1	1	0	1	0	1	1
+174	1	73F2254	en	Paul's head, found by shepherds, is reunited with the corpse	head	's	[n(['PAUL'])]	N	autre	partie	1	1	1	1	1	1	0	0	1
+175	1	71E3262	fr	combat des Israélites contre les Amorites durant leur traversée du désert	traversée	de	[t(désert)]	O	patient	traversée (transitif)	1	1	1	1	0	1	1	1	1
+176	1	11P31532	en	receiving the rules of an order	rule	of	[t(order)]	N	autre	règle : appartenance	1	0	1	1	1	1	0	0	1
+177	1	11D1132	fr	l'adoration du nom de Jésus-Christ	nom	de	[n(['JESUS-CHRIST'])]	N	autre	nom	1	0	1	1	0	1	0	1	1
+178	1	71R14	fr	Darius, roi de Perse, donne la permission de reconstruire le temple	roi	de	[n(['PERSE'])]	N	autre	titre : lieu	0	0	0	0	0	0	0	0	0
+179	1	73D5	en	the crucifixion of Christ: prelude to Christ's death on the cross	crucifixion	of	[n(['CHRIST'])]	O	patient	crucifixion	1	1	1	1	0	1	0	0	1
+180	1	92C178	en	triumph of Juno	triumph	of	[n(['HERA','JUNO','JUNON'])]	O	agent	triomphe	1	1	1	1	1	1	0	0	1
+181	1	71O6	fr	le livre de Habacuc	livre	de	[n(['HABACUC'])]	N	autre	livre	1	0	0	1	0	1	0	1	0
+182	1	71E121	en	journey of the Israelites from Succoth to the Red Sea	journey	of	[n(['ISRAELITES'])]	O	agent	voyage	1	1	1	1	1	1	0	0	1
+183	1	71H234	en	David cuts off a piece of Saul's robe	piece	of	[t(robe)]	N	autre	partie	1	1	0	1	0	1	0	0	1
+184	1	71I32	fr	le jugement de Salomon	jugement	de	[n(['SALOMON'])]	O	agent	jugement : juge	1	1	1	1	0	1	1	1	1
+185	1	73F2171	fr	translation des reliques de Pierre	relique	de	[n(['PIERRE'])]	N	autre	relique	0	0	0	0	0	0	0	0	0
+186	1	31F1	fr	symboles de la Mort	symbole	de	[t(mort)]	N	autre	symbole	1	0	1	1	0	1	0	1	1
+187	1	71H2122	en	David receives the sword of Goliath	sword	of	[n(['GOLIATH'])]	N	autre	possession	0	0	0	0	0	0	0	0	0
+188	1	71F378	en	the blinding of Samson	blinding	of	[n(['DELILAH','SAMSON'])]	O	patient	aveuglement	0	0	0	0	0	0	0	0	1
+189	1	31A46221	en	leper's rattle	rattle	's	[t(leper)]	N	autre	possession	1	1	1	1	0	1	0	0	1
+190	1	31E142	fr	la mort d'un enfant	mort	de	[t(enfant)]	O	patient	mort	1	1	1	1	0	1	0	1	1
+191	1	71B12	en	story of Irad	story	of	[n(['IRAD'])]	D	theme	story	1	0	1	1	0	1	0	0	1
+192	1	11D13132	en	dolphin as a symbol of Christ	symbol	of	[n(['CHRIST'])]	N	autre	symbole	1	0	0	1	1	1	0	0	1
+193	1	94H131	en	Neoptolemus receives Achilles' arms	arm	's	[n(['ACHILLES'])]	N	autre	possession	0	0	0	1	0	0	0	0	0
+194	1	71C1173	fr	Abraham rencontre le roi de Sodome	roi	de	[n(['SODOME'])]	N	autre	titre : lieu	0	0	0	0	0	0	0	0	0
+195	1	73F261	en	story of the banishment of a dragon out of the temple of Mars	temple	of	[n(['MARS'])]	N	autre	possession/dédicace	0	0	0	0	0	0	0	0	0
+196	1	47H3511	en	reel of yarn	reel	of	[t(yarn)]	N	autre	contenant/mesure	1	1	0	1	0	0	0	0	1
+197	1	31E34	fr	découverte d'une personne morte	découverte	de	[p(mourir),t(personne)]	O	patient	découverte	1	1	1	1	0	1	0	1	1
+198	1	71W5312	en	Job's wife pouring a bucket of water over him	wife	's	[t(job)]	N	autre	parenté	0	0	0	0	0	0	0	0	0
+199	1	94B2351	fr	Alcméon est tué par les fils de Phegée	fils	de	[n(['PHEGEE'])]	N	autre	parenté	0	0	0	0	0	0	0	0	0
+200	1	92N171	en	Pluto as king of the underworld	king	of	[t(underworld)]	N	autre	titre : lieu	0	0	0	0	0	0	0	0	0
+201	1	92H1219	fr	Neptune, sous la forme d'un bélier, courtise Théophané, métamorphosée par le dieu en mouton	forme	de	[t(bélier)]	N	autre	forme : apparence	1	0	1	1	0	1	0	1	1
+202	1	71Q24	fr	couronnement d'Esther	couronnement	de	[n(['ESTHER'])]	O	patient	couronnement	1	1	1	1	0	1	1	1	1
+203	1	11H(ROMUALD)13	fr	St Romuald, fondateur de l'ordre des Camaldules	fondateur	de	[t(ordre)]	N	patient	nom d'agent (fondateur), non nom d'action	0	0	0	1	0	0	0	0	0
+204	1	11H(KILIAN)623	en	Suicides of Kilian’s murderers	suicide	of	[t(murderer)]	O	agent	suicides	1	1	1	1	1	1	0	0	1
+205	1	71B16	en	the children of Lamech	child	of	[n(['LAMECH'])]	N	autre	parenté	0	0	0	0	0	0	0	0	0
+206	1	92C48	en	attributes of Venus	attribute	of	[n(['APHRODITE','VENUS'])]	N	autre	attribut	0	0	0	0	0	0	0	0	0
+207	1	71E11341	en	birth of Gershom, son of Moses	son	of	[n(['MOSES'])]	N	autre	parenté	0	0	0	0	0	0	0	0	0
+208	1	91E68	en	attributes of Pandora	attribute	of	[n(['PANDORA','PANDORE'])]	N	autre	attribut	0	0	0	0	0	0	0	0	0
+209	1	73F2221	en	Paul preaches in the synagogue of Damascus	synagogue	of	[n(['DAMASCUS'])]	N	autre	lieu	0	0	0	0	0	0	0	0	0
+210	1	71N621	en	burial of Elisha	burial	of	[n(['ELISHA'])]	O	patient	enterrement	1	1	1	1	1	1	0	0	1
+211	1	42E191	fr	mutilation du corps	mutilation	de	[t(corps)]	O	patient	mutilation	1	1	1	1	0	1	1	1	1
+212	1	98B(SENECA)6	fr	souffrance, mésaventures de Sénèque	mésaventure	de	[n(['SENECA','SENEQUE'])]	O	patient	mésaventure	0	0	0	0	0	0	1	1	1
+213	1	44B14	fr	apothéose d'un souverain	apothéose	de	[t(souverain)]	O	patient	apothéose	1	1	1	1	0	1	0	1	1
+214	1	71I15	en	Bathsheba enthroned at Solomon's right hand	right hand	's	[n(['SOLOMON'])]	N	autre	partie/lieu	0	0	0	0	0	0	0	0	0
+215	1	12H13(RAMA)	en	Rama, 7th incarnation of Vishnu	incarnation	of	[n(['VISHNU'])]	D	theme	incarnation : résultat/avatar	1	1	1	1	1	1	0	0	1
+216	1	23F	en	seasons of the year represented by landscapes	season	of	[t(year)]	N	autre	partie du temps	0	0	0	0	0	0	0	0	0
+217	1	11I62(JUBAL)31	en	Jubal as personification of music	personification	of	[t(music)]	N	autre	personnification : représentation	1	1	1	1	1	1	0	0	1
+218	1	71F2188	fr	la tour de Tébèç; la mort d'Abimélek	mort	de	[n(['ABIMELEK'])]	O	patient	mort	1	1	1	1	0	1	0	1	1
+219	1	73F2711	en	birth of Bartholomew	birth	of	[n(['BARTHOLOMEW'])]	O	patient	naissance	1	1	1	1	1	1	0	0	1
+220	1	71O934	fr	vision d'Ézéchiel du nouveau temple (Ézéchiel 40 || 47:12)	vision	de	[p(nouveau),t(temple)]	O	theme	vision : contenu	1	1	1	1	0	1	1	1	1
+221	1	73E111	en	the hand of God awakens Christ	hand	of	[n(['GOD'])]	N	autre	partie	1	1	1	1	1	1	0	0	1
+222	1	73F2752	fr	découverte des reliques de Barthélemy	relique	de	[n(['BARTHELEMY'])]	N	autre	relique	0	0	0	0	0	0	0	0	0
+223	1	92M18	fr	attributs de Cérès	attribut	de	[n(['CERES','DEMETER'])]	N	autre	attribut	0	0	0	0	0	0	0	1	0
+224	1	73D3511	en	preparations for the flagellation of Christ	flagellation	of	[n(['CHRIST'])]	O	patient	flagellation	1	1	1	1	1	1	0	0	1
+225	1	71O713	en	Jeremiah's vision of the seething pot	vision	of	[p(seethe),t(pot)]	O	theme	vision : contenu	1	1	1	1	1	0	0	0	1
+226	1	41A8	en	use of the house	use	of	[t(house)]	O	patient	usage	1	1	1	1	1	1	0	0	1
+227	1	71I4321	fr	édification du temple de Salomon	temple	de	[n(['SALOMON'])]	N	autre	possession (temple de Salomon)	0	0	0	0	0	0	0	1	0
+228	1	71H	en	story of David	story	of	[n(['DAVID'])]	D	theme	story	1	0	1	1	0	1	0	0	1
+229	1	31A2542	fr	imposition des mains	imposition	de	[t(main)]	O	patient	imposition	1	1	1	1	0	1	1	1	1
+230	1	25G211	fr	parties de fruits	partie	de	[t(fruit)]	N	autre	partie	1	1	1	1	0	1	0	1	1
+231	1	71A821	en	Abel's death	death	's	[n(['ABEL','CAIN'])]	O	patient	mort	1	1	1	1	1	1	0	0	1
+232	1	71W	fr	le livre de Job	livre	de	[n(['JOB'])]	N	autre	livre	1	0	0	1	0	1	0	1	0
+233	1	92C4521	fr	le bain de Vénus	bain	de	[n(['APHRODITE','VENUS'])]	O	agent	bain : l'action de se baigner	1	1	1	1	0	1	0	1	1
+234	1	31A22111	en	parts of the face	part	of	[t(face)]	N	autre	partie	1	1	1	1	1	1	0	0	1
+235	1	71G432	en	Saul's war against Ammon	war	's	[n(['SAUL'])]	O	agent	guerre	1	1	1	1	1	1	0	0	1
+236	1	96B1	fr	pérégrinations d'Énée vers l'Italie : de Troie à Carthage	pérégrination	de	[n(['TROIE'])]	O	autre	pérégrination : lieu de départ (source)	1	1	1	1	0	1	1	1	1
+237	1	71G43	en	Saul's wars	war	's	[n(['SAUL'])]	O	agent	guerres	1	1	1	1	1	1	0	0	1
+238	1	92C452	en	toilet of Venus	toilet	of	[n(['APHRODITE','VENUS'])]	O	agent	toilette : action	1	1	0	1	0	0	0	0	1
+239	1	73C462	en	healing of a man with a withered hand	healing	of	[t(man)]	O	patient	guérison	1	1	0	1	1	1	0	0	1
+240	1	73B22	fr	adoration de l'enfant Jésus par Marie, en présence de Jean Baptiste	présence	de	[n(['JEAN BAPTISTE'])]	D	theme	présence : état ; porteur	1	1	1	1	0	1	1	1	1
+241	1	11H(BERNARD)35	fr	tentations de la chair de St Bernard de Clairvaux	tentation	de	[t(chair)]	O	autre	tentation : nature/source (chair)	1	1	1	1	0	1	1	1	1
+242	1	49C41	fr	troubles, interruption de débat philosophique	interruption	de	[p(philosophique),t(débat)]	O	patient	interruption	1	1	1	1	0	1	1	1	1
+243	1	94G12	fr	départ d'Achille pour le champ de bataille	départ	de	[n(['ACHILLE'])]	O	agent	départ	1	1	1	1	0	1	0	1	1
+244	1	73F21293	en	the daughter of the gardener is raped by a stranger	daughter	of	[t(gardener)]	N	autre	parenté	0	0	0	0	0	0	0	0	0
+245	1	71F213	en	the destruction of the altar of Baal by Gideon	altar	of	[n(['BAAL'])]	N	autre	possession/dédicace	0	0	0	0	0	0	0	0	0
+246	1	71R141	fr	le banquet de Darius	banquet	de	[n(['DARIUS'])]	O	agent	banquet : hôte	1	1	1	1	0	1	0	1	1
+247	1	73F45	fr	épîtres de Pierre	épître	de	[n(['PIERRE'])]	N	autre	épître	1	0	0	0	0	0	0	1	0
+248	1	48C6241	en	reel of film	reel	of	[t(film)]	N	autre	contenant/mesure	1	1	0	1	0	0	0	0	1
+249	1	92H278	en	triumph of Amphitrite	triumph	of	[n(['AMPHITRITE'])]	O	agent	triomphe	1	1	1	1	1	1	0	0	1
+250	1	98B(PERILLUS)6	fr	souffrance, mésaventures de Perillus	mésaventure	de	[n(['PERILLE','PERILLUS'])]	O	patient	mésaventure	0	0	0	0	0	0	1	1	1
+251	1	71H9242	en	David gives Solomon the plan of the temple	plan	of	[t(temple)]	N	autre	plan : représentation	0	0	1	1	1	0	0	0	1
+252	1	11I425	en	anthropomorphic symbols of the evangelists	symbol	of	[t(evangelist)]	N	autre	symbole	1	0	0	1	1	1	0	0	1
+253	1	73C85211	fr	l'âme de Lazare entre les mains d'Abraham	main	de	[n(['ABRAHAM'])]	N	autre	partie	1	0	0	1	0	1	0	1	0
+254	1	94D131	fr	Agamemnon abat le cerf favori de Diane	cerf	de	[n(['DIANE'])]	N	autre	possession/dédicace	0	0	0	0	0	0	0	0	0
+255	1	71S61	en	the prophecies of Baruch	prophecy	of	[n(['BARUCH'])]	O	agent	prophéties	1	0	1	1	1	1	0	0	1
+256	1	24C35	fr	Mars comme représentation du fer	représentation	de	[t(fer)]	N	autre	représentation : symbolisme	1	1	1	1	0	1	1	1	1
+257	1	71L143	en	Jehoshaphat joins Ahaziah of Israel in the construction of a fleet at Ezion-gaber	construction	of	[t(fleet)]	O	patient	construction	1	1	1	1	1	1	0	0	1
+258	1	49D366	fr	diamètre d'un cercle	diamètre	de	[t(cercle)]	N	autre	attribut/partie	0	0	0	0	0	0	0	0	0
+259	1	96B	en	the story of Aeneas' wanderings to Italy	wandering	's	[n(['AENEAS'])]	O	agent	errances	1	1	0	1	0	1	0	0	1
+260	1	98B(ALEXANDER THE GREAT)5133	en	Alexander with Jaddus in the temple of Jerusalem	temple	of	[n(['JERUSALEM'])]	N	autre	lieu	0	0	0	0	0	0	0	0	0
+261	1	71F213	en	the destruction of the altar of Baal by Gideon	destruction	of	[t(altar)]	O	patient	destruction	1	1	1	1	1	1	0	0	1
+262	1	93A14	fr	nourriture des dieux	nourriture	de	[t(dieu)]	N	autre	nourriture : destinataire	1	1	1	1	0	1	1	1	1
+263	1	31A46223	en	leper's procession	procession	's	[t(leper)]	O	agent	procession	1	1	1	1	1	1	0	0	1
+264	2	98B(METTIUS FUFETIUS)6	fr	souffrance, mésaventures de Metius Suffetius	mésaventure	de	[n(['METIUS SUFFETIUS','METTIUS FUFETIUS'])]	O	patient	mésaventure	0	0	0	0	0	0	1	1	1
+265	2	92I212	fr	les amours de Thétis	amour	de	[n(['THETIS'])]	D	agent	amours	1	1	1	1	0	1	0	1	1
+266	2	71C2732	fr	Rébecca préparant le repas d'Isaac	repas	de	[n(['ISAAC'])]	D	autre	repas : plat ou événement ; possession/destinataire	0	0	1	1	0	0	0	0	0
+267	2	25I28	fr	périphérie d'un village	périphérie	de	[t(village)]	N	autre	partie	0	0	0	0	0	0	0	0	0
+268	2	73F2223	fr	les disciples descendent Paul dans une corbeille de la muraille de la ville	muraille	de	[t(ville)]	N	autre	partie	0	0	0	0	0	0	0	0	0
+269	2	11U3	en	symbols of Last Judgement	symbol	of	[p(last),t(judgement)]	N	autre	symbole	1	0	0	1	1	1	0	0	1
+270	2	73C524	en	Lazarus' shroud is removed	shroud	's	[n(['LAZARUS'])]	N	autre	possession	0	0	0	1	0	0	0	0	0
+271	2	71F21234	en	the angel of the Lord leaves Gideon	angel	of	[n(['LORD'])]	N	autre	messager : appartenance	0	0	0	1	0	0	0	0	0
+272	2	73F234	fr	miracles de Jean	miracle	de	[n(['JEAN'])]	O	agent	miracles	1	1	0	0	0	0	0	1	1
+273	2	73F412	en	epistles of Paul to the Corinthians	epistle	of	[n(['PAUL'])]	N	autre	épître	1	0	0	0	0	0	0	0	0
+274	2	71M4	fr	Élie défie les prêtres de Baal; fin de la sécheresse	prêtre	de	[n(['BAAL'])]	N	autre	fonction	0	0	0	0	0	0	0	1	0
+275	2	71M91	fr	naissance d'Élie	naissance	de	[n(['ELIE'])]	O	patient	naissance	1	1	1	1	0	1	1	1	1
+276	2	46C1692	fr	accident de bus, d'autocar	accident	de	[t(bus)]	O	theme	accident : véhicule impliqué	1	1	1	1	0	1	0	1	1
+277	2	92M1362	en	Ceres is told the whereabouts of Proserpina by Apollo	whereabouts	of	[n(['PROSERPINA'])]	N	autre	lieu où se trouve	0	0	0	0	1	0	0	0	1
+278	2	71D164	en	Joseph as overseer of Pharaoh	overseer	of	[n(['PHARAOH'])]	N	autre	nom d'agent (overseer) ; fonction	0	0	0	1	0	0	0	0	0
+279	2	13B31	fr	préparatifs du sabbat de sorcières	préparatif	de	[t(sabbat)]	O	patient	préparatifs	0	0	0	1	0	0	0	1	0
+280	2	31D1	en	the ages of man	age	of	[t(man)]	N	autre	âge : période	0	0	1	1	0	0	0	0	0
+281	2	46B341	fr	mesure du volume en unités cubiques	mesure	de	[t(volume)]	O	patient	mesure (action)	1	1	1	1	0	1	1	1	1
+282	2	46C3611	en	parts of aircraft	part	of	[t(aircraft)]	N	autre	partie	1	1	1	1	1	1	0	0	1
+283	2	71D13	en	Joseph in Potiphar's house; the chastity of Joseph	house	's	[n(['POTIPHAR'])]	N	autre	possession	1	1	0	1	1	0	0	0	1
+284	2	46A163	en	protection of wealth	protection	of	[t(wealth)]	O	patient	protection	1	1	1	1	1	1	0	0	1
+285	2	73F3153	en	removal of the relics of James	removal	of	[t(relic)]	O	patient	enlèvement	1	1	1	1	1	1	0	0	1
+286	2	71I212	en	Bathsheba brings Adoniah's request to Solomon	request	's	[n(['ADONIAH'])]	O	agent	requête	1	0	1	1	1	1	0	0	1
+287	2	25F21	fr	groupes de mammifères	groupe	de	[t(mammifère)]	N	autre	groupe : appartenance	0	0	0	1	0	0	0	1	0
+288	2	73B63	fr	le massacre des innocents	massacre	de	[t(innocent)]	O	patient	massacre	1	1	1	1	0	1	0	1	1
+289	2	71F421	fr	le sanctuaire illégal de Mika	sanctuaire	de	[n(['MIKA'])]	N	autre	possession	0	0	0	1	0	0	0	0	0
+290	2	71I333	en	the queen of Sheba enthroned at Solomon's side	queen	of	[n(['SHEBA'])]	N	autre	titre : lieu	0	0	0	1	0	0	0	0	0
+291	2	94N3	fr	exploits majeurs de Méléagre	exploit	de	[n(['MELEAGER','MELEAGRE'])]	O	agent	exploits	1	1	0	0	0	0	0	1	1
+292	2	31A22111	fr	parties du visage	partie	de	[t(visage)]	N	autre	partie	1	1	1	1	0	1	0	1	1
+293	2	25G14	en	groups of lower plants	group	of	[p(low),t(plant)]	N	autre	groupe	0	0	0	1	0	0	0	0	0
+294	2	11H(FRANCIS XAVIER)681	fr	découverte du corps de St François Xavier par des indigènes des Indes	indigène	de	[n(['INDES'])]	N	autre	origine	0	0	0	0	0	0	0	0	0
+295	2	71U332	en	Holofernes' rage at Achior's speech	speech	's	[n(['ACHIOR'])]	D	agent	discours : acte ou contenu	1	0	1	1	1	1	0	0	1
+296	2	13B11	en	groups of witches	group	of	[t(witch)]	N	autre	groupe	0	0	0	1	0	0	0	0	0
+297	2	71O32	fr	les visions d'Isaïe	vision	de	[n(['ISAIE'])]	O	agent	visions : expérienceur	1	1	1	1	0	1	1	1	1
+298	2	98B(LEONIDAS I)6	fr	souffrance, mésaventures de Léonidas	mésaventure	de	[n(['LEONIDAS','LEONIDAS I'])]	O	patient	mésaventure	0	0	0	0	0	0	1	1	1
+299	2	71F84321	en	anger of Samuel	anger	of	[n(['SAMUEL'])]	D	theme	colère : état ; porteur	1	1	0	1	1	1	0	0	1
+300	2	71F315	en	Samson's birth	birth	's	[n(['SAMSON'])]	O	patient	naissance	1	1	1	1	1	1	0	0	1
+301	2	93H	fr	la grotte des vents	grotte	de	[t(vent)]	N	autre	lieu : appartenance	0	0	0	1	0	0	0	0	0
+302	2	73A424	fr	installation de Marie dans la maison de Joseph	maison	de	[n(['JOSEPH'])]	N	autre	possession	1	1	0	1	0	0	1	1	1
+303	2	73F2341	en	John heals an old woman in the theatre of Ephesus	theatre	of	[n(['EPHESUS'])]	N	autre	lieu	1	0	0	0	0	0	0	0	0
+304	2	41C7111	en	glass of wine	glass	of	[t(wine)]	N	autre	contenant	0	0	0	1	0	0	0	0	0
+305	2	71H714	fr	Bethsabée vient au palais de David	palais	de	[n(['DAVID'])]	N	autre	possession	0	0	0	0	0	0	0	0	0
+306	2	73E232	fr	Marie Madeleine drapée du linceul de Jésus-Christ	linceul	de	[n(['JESUS-CHRIST'])]	N	autre	possession	0	0	0	1	0	0	0	0	0
+307	2	71I3131	fr	Salomon offre des sacrifices devant l'arche de l'alliance	arche	de	[t(alliance)]	N	autre	objet	0	0	0	0	0	0	0	0	0
+308	2	92E5531	en	Aeolus opens the cave of winds	cave	of	[t(wind)]	N	autre	lieu	0	0	0	1	0	0	0	0	0
+309	2	92B421	en	Mars woos Anna Perenna, the latter in the guise of Minerva	guise	of	[n(['MINERVA'])]	N	autre	apparence	0	0	0	0	1	0	0	0	1
+310	2	98B(CICERO)6	fr	souffrance, mésaventures de Cicéron	mésaventure	de	[n(['CICERO','CICERON'])]	O	patient	mésaventure	0	0	0	0	0	0	1	1	1
+311	2	92M1361	en	Ceres is told the whereabouts of Proserpina by Hecate	whereabouts	of	[n(['PROSERPINA'])]	N	autre	lieu	0	0	0	0	1	0	0	0	1
+312	2	94F83	en	grief of Achilles at the news of Patroclus' death	news	of	[t(death)]	N	autre	nouvelle : contenu	1	0	0	0	0	0	0	0	0
+313	2	11Q73111	en	first part of the Holy Mass	part	of	[n(['MASS']),p(holy)]	N	autre	partie	1	1	1	1	1	1	0	0	1
+314	2	13B21	fr	groupes de sorciers	groupe	de	[t(sorcier)]	N	autre	groupe	0	0	0	1	0	0	0	1	0
+315	2	42D431	fr	second mariage d'un veuf	mariage	de	[t(veuf)]	O	agent	mariage	1	1	0	1	0	1	1	1	1
+316	2	41D26512	fr	broderie de perles	broderie	de	[t(perle)]	D	autre	broderie : technique/produit ; matière	0	0	0	0	0	0	0	1	0
+317	2	71O75	en	Jeremiah in the reign of Jehoiachin	reign	of	[n(['JEHOIACHIN'])]	D	agent	règne : période/état ; souverain	0	0	1	1	1	0	0	0	1
+318	2	71H161	en	Saul commanding the death of David	death	of	[n(['DAVID'])]	O	patient	mort	1	1	1	1	1	1	0	0	1
+319	2	73E232	en	Mary Magdalene draped with the shroud of Christ	shroud	of	[n(['CHRIST'])]	N	autre	possession	0	0	0	1	0	0	0	0	0
+320	2	73D	en	Passion of Christ	passion	of	[n(['CHRIST'])]	O	patient	Passion	0	0	1	1	1	0	0	0	1
+321	2	71F121	fr	Otniel délivre les Israélites de Kushân-Rishéatayim, roi de Mésopotamie	roi	de	[n(['MESOPOTAMIE'])]	N	autre	titre : lieu	0	0	0	0	0	0	0	0	0
+322	2	71I811	fr	la tombe de Salomon	tombe	de	[n(['SALOMON'])]	N	autre	possession	1	0	0	0	0	0	0	1	0
+323	2	96D(ANNA)6	fr	souffrance, mésaventures d'Anne, soeur de Didon	soeur	de	[n(['DIDON'])]	N	autre	parenté	0	0	0	0	0	0	0	0	0
+324	2	11Q73232	en	parts of the confession	part	of	[t(confession)]	N	autre	partie	1	1	1	1	1	1	0	0	1
+325	2	71A3421	fr	Eve émerge du corps d'Adam	corps	de	[n(['ADAM'])]	N	autre	partie	0	0	0	1	0	0	0	1	0
+326	2	73G47	en	the conquerors of the beast, holding harps, stand on the sea of glass	sea	of	[t(glass)]	N	autre	matière	0	0	0	0	1	0	0	0	1
+327	2	94G411	en	Priam on his way to Achilles' tent, guided by Mercury	tent	's	[n(['ACHILLES'])]	N	autre	possession	0	0	0	1	0	0	0	0	0
+328	2	71R324	en	adversaries of the rebuilding of the walls of Jerusalem	wall	of	[n(['JERUSALEM'])]	N	autre	possession/partie	0	0	0	1	0	0	0	0	0
+329	2	94M421	fr	Thésée capture le taureau de Marathon	taureau	de	[n(['MARATHON'])]	N	autre	origine	1	1	0	1	0	1	0	1	1
+330	2	73F2643	fr	ensevelissement de Philippe	ensevelissement	de	[n(['PHILIPPE'])]	O	patient	ensevelissement	0	0	0	0	0	0	1	0	1
+331	2	11H(JOHN OF GOD)	fr	Jean de Dieu, de Grenade, fondateur de l'ordre des Hospitaliers; || mendiants, enfant, tronc, couronne d'épines, crucifix, grenade , malades	fondateur	de	[t(ordre)]	N	patient	nom d'agent (fondateur)	0	0	0	1	0	0	0	0	0
+332	2	49B431	fr	groupe de professeurs	groupe	de	[t(professeur)]	N	autre	groupe	0	0	0	1	0	0	0	1	0
+333	2	33C23	fr	couple d'amoureux	couple	de	[t(amoureux)]	N	autre	groupe	0	0	1	1	0	0	0	0	0
+334	2	73F21293	fr	la fille du jardinier est violée par un étranger	fille	de	[t(jardinier)]	N	autre	parenté	0	0	0	1	0	0	0	0	0
+335	2	11Q73111	fr	première partie de la Messe	partie	de	[t(messe)]	N	autre	partie	1	1	1	1	0	1	0	1	1
+336	2	73B95	en	further events in Christ's life up to his baptism	life	's	[n(['CHRIST','JERUSALEM'])]	D	theme	vie : état/processus ; porteur	1	0	0	1	1	0	0	0	1
+337	2	92B326	en	Apollo, in the guise of a shepherd, seduces Isse	guise	of	[t(shepherd)]	N	autre	apparence	0	0	0	0	1	0	0	0	1
+338	2	71K214	fr	mort d'Abiyya, fils de Jéroboam	mort	de	[n(['ABIYYA'])]	O	patient	mort	1	1	1	1	0	1	0	1	1
+339	2	23I2	fr	mois du deuxième quart de l'année	mois	de	[p(deuxième),t(quart)]	N	autre	période	0	0	0	1	0	0	0	0	0
+340	2	71F346	en	Samson dwells in a cave of the rock of Etam	cave	of	[t(rock)]	N	autre	lieu	0	0	0	1	0	0	0	0	0
+341	2	22D3	fr	mur du son	mur	de	[t(son)]	N	autre	mur du son : expression figée	0	0	0	1	0	0	0	0	0
+342	2	45A12	en	declaration of war	declaration	of	[t(war)]	O	patient	déclaration	1	0	1	1	1	1	0	0	1
+343	2	11A4	en	God's will	will	's	[t(god)]	N	autre	volonté : faculté ; porteur	1	0	1	1	1	1	0	0	1
+344	2	23R2	fr	journée du lever au coucher du soleil	journée	de	[t(lever)]	N	autre	période (analyse douteuse)	0	0	0	0	0	0	1	0	1
+345	2	92B341	en	musical contests of Apollo	contest	of	[n(['APOLLO','APOLLON','PHEBUS','PHOEBUS'])]	O	agent	concours : participant	1	1	1	1	1	1	0	0	1
+346	2	92B48	fr	attributs de Mars	attribut	de	[n(['ARES','MARS'])]	N	autre	attribut	0	0	0	0	0	0	0	1	0
+347	2	71I61	fr	l'armée de Salomon	armée	de	[n(['SALOMON'])]	N	autre	appartenance	1	1	0	1	0	0	0	0	1
+348	2	71O922	fr	Ézéchiel fait un pain d'orge : symbole de la famine à Jérusalem	symbole	de	[t(famine)]	N	autre	symbole	1	0	1	1	0	1	0	1	1
+349	2	13B34	fr	pacte avec le diable durant le sabbat de sorcières	sabbat	de	[t(sorcière)]	D	agent	sabbat : réunion rituelle ; participants	0	0	0	0	0	0	0	0	0
+350	2	71A821	fr	mort d'Abel	mort	de	[n(['ABEL','CAIN'])]	O	patient	mort	1	1	1	1	0	1	0	1	1
+351	2	92F271	fr	Esculape en tant que protecteur de la médecine	protecteur	de	[t(médecine)]	N	patient	nom d'agent (protecteur)	0	0	0	1	0	0	0	0	0
+352	2	71O7315	fr	Jérémie condamnant l'insincérité de Juda	insincérité	de	[n(['JUDA'])]	D	theme	insincérité : état ; porteur	0	0	0	0	0	0	0	0	0
+353	2	31A46221	fr	claquette des lépreux	claquette	de	[t(lépreux)]	N	autre	possession	0	0	0	0	0	0	0	1	0
+354	2	47L32	fr	voyage inaugural d'un navire	voyage	de	[t(navire)]	O	agent	voyage	1	1	1	1	0	1	1	1	1
+355	2	71I43212	fr	la construction du temple de Salomon	temple	de	[n(['SALOMON'])]	N	autre	possession	0	0	0	0	0	0	0	1	0
+356	2	98B(IBYCUS)6	fr	souffrance, mésaventures d'Ibycus	mésaventure	de	[n(['IBYCUS'])]	O	patient	mésaventure	0	0	0	0	0	0	1	1	1
+357	2	44B4212	en	proclamation of peace	proclamation	of	[t(peace)]	O	patient	proclamation	1	1	1	1	1	1	0	0	1
+358	2	31A46223	fr	procession de lépreux	procession	de	[t(lépreux)]	O	agent	procession	1	1	1	1	0	1	1	1	1
+359	3	48A23	en	theory of art	theory	of	[t(art)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+360	3	11H(JOHN OF GOD)	en	John of God of Granada, the founder of the order of the Brothers Hospitallers; || beggars, child, collecting-box, crown of thorns, crucifix, pomegranate , sick people	founder	of	[t(order)]	N	patient	nom d'agent (founder)	0	0	0	1	0	0	0	0	0
+361	3	11Q7675	en	All Souls' Day	day	's	[n(['SOULS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+362	3	73F2862	en	translocation of the relics of Matthew	relic	of	[n(['MATTHEW'])]	N	autre	relique : la tête est « relic » (l'action est « translocation », autre relation)	0	0	0	0	0	0	0	0	0
+363	3	73F41	en	epistles of Paul to communities	epistle	of	[n(['PAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	0	0
+364	3	71A9122	en	Adam's tomb	tomb	's	[n(['ADAM'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+365	3	11H(BARLAAM & JOSAPHAT)31	en	the conversion of the young prince Josaphat by the hermit Barlaam, who tells him the parable of the frailty of human happiness	parable	of	[t(frailty)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+366	3	73F23442	en	John raises a dead priest of Diana	priest	of	[n(['DIANA'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+367	3	71G215	en	the remainder of Saul's army gathered at Gibeah	remainder	of	[t(army)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+368	3	73C7214	en	disciples of Christ disobeying the Jewish laws	disciple	of	[n(['CHRIST'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+369	3	91E12	en	Cura making man with a clod of earth	clod	of	[t(earth)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+370	3	71I3	en	Solomon's wisdom	wisdom	's	[n(['SOLOMON'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	0	0
+371	3	42D313	en	married couple of unequal size	couple	of	[p(unequal),t(size)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	1	1	0	0	0	0	0
+372	3	71F421	en	the unlawful sanctuary of Micah	sanctuary	of	[n(['MICAH'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+373	3	73E113	en	David near the tomb of Christ	tomb	of	[n(['CHRIST'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+374	3	11Q731112	en	incensation of the altar	incensation	of	[t(altar)]	O	patient	incensation	0	0	0	0	0	0	0	0	0
+375	3	73F415	en	epistle of Paul to the Philippians	epistle	of	[n(['PAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	0	0
+376	3	25F21	en	groups of mammals	group	of	[t(mammal)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+377	3	11P31111	en	insignia of the pope, e.g. tiara	insignia	of	[t(pope)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	0	0
+378	3	73F322	en	a serpent bites Judas Thaddaeus' adversaries	adversary	's	[n(['JUDAS THADDAEUS'])]	N	patient	nom d'agent (adversary)	0	0	0	1	0	0	0	0	0
+379	3	31G332	en	opening of the book of life	book	of	[t(life)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+380	3	94F741	en	Juno requests Venus' girdle	girdle	's	[n(['VENUS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+381	3	71F2141	en	the Midianites invade the valley of Jezreel	valley	of	[n(['JEZREEL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+382	3	92L18	en	attributes of Bacchus	attribute	of	[n(['BACCHUS','DIONYSOS','DIONYSUS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+383	3	47C421	en	types of knots	type	of	[t(knot)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	1	1	0	1	0	0	1
+384	3	48C241	en	gallery of sculptures	gallery	of	[t(sculpture)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+385	3	71O947	en	Ezekiel's parable of the Messiah-shepherd	parable	's	[n(['EZEKIEL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+386	3	92C172	en	Juno as queen of Heaven	queen	of	[n(['HEAVEN'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+387	3	71O5	en	the book of Zephaniah	book	of	[n(['ZEPHANIAH'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+388	3	71F2165	en	pursuit of the Midianites by Gideon's men	man	's	[n(['GIDEON'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+389	3	71I335	en	the queen of Sheba admires Solomon's palace	palace	's	[n(['SOLOMON'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+390	3	92D18	en	attributes of Cupid	attribute	of	[n(['CUPID','CUPIDON'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+391	3	92E5	en	gods of the winds	god	of	[t(wind)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+392	3	73F423	en	epistle of Paul to Philemon	epistle	of	[n(['PAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	0	0
+393	3	48C73	fr	instruments de musique, groupe d'instruments de musique	groupe	de	[t('instrument de musique')]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+394	3	92I74914	fr	le sphinx de Thèbes	sphinx	de	[n(['THEBES'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+395	3	92H171	fr	Neptune en tant que seigneur de la mer	seigneur	de	[t(mer)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	0	0	0	0
+396	3	92B37112	fr	les chevaux d'Apollon	cheval	de	[n(['APOLLO','APOLLON','PHEBUS','PHOEBUS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+397	3	22C21	fr	rayons de lumière artificielle	rayon	de	[p(artificiel),t(lumière)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	1	1	0	0	0	1	0
+398	3	71H96	fr	la tombe de David	tombe	de	[n(['DAVID'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	1	0
+399	3	71C1273	fr	le festin d'Abraham au jour du sevrage d'Isaac	jour	de	[t(sevrage)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	0	0	0	0
+400	3	25A4	fr	plans de ville	plan	de	[t(ville)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	1	1	0	0	0	1	0
+401	3	71S32	fr	les prophéties d'Abdias	prophétie	de	[n(['ABDIAS'])]	O	agent	prophéties	1	0	1	1	0	1	0	1	1
+402	3	73A237	fr	vieillesse de Joachim	vieillesse	de	[n(['ANNE','JOACHIM'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	1	1	0	0	0	0	0
+403	3	11Q73215	fr	robe de baptême	robe	de	[t(baptême)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+404	3	73A2318	fr	jeunesse d'Anne	jeunesse	de	[n(['ANNE','JOACHIM'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+405	3	73F22373	fr	Paul guérit le père de Publius	père	de	[n(['PUBLIUS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+406	3	71L135	fr	la fin du règne d'Asa	règne	de	[n(['ABIAM','ASA','JUDA'])]	D	agent	règne : période/état ; souverain	0	0	1	1	0	0	0	0	0
+407	3	92I7118	fr	attributs de Méduse	attribut	de	[t(méduse)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+408	3	71F74	fr	la cécité d'Éli	cécité	de	[n(['ELI'])]	D	theme	cécité : état ; porteur	0	0	0	0	0	0	0	0	0
+409	3	11C1	fr	symboles de Dieu le Père	symbole	de	[n(['DIEU'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	1	1	0	1	0	1	1
+410	3	11F62	fr	types particuliers de Madone en compagnie d'autres	type	de	[n(['MADONE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	1	1	0	1	0	1	1
+411	3	71O2	fr	le livre d'Osée	livre	de	[n(['OSEE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+412	3	92F27911	fr	une ambassade romaine dans le temple d'Esculape à Épidaure	temple	de	[n(['AESCULAPIUS','ASCLEPIUS','ESCULAPE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+413	3	92D18	fr	attributs de Cupidon	attribut	de	[n(['CUPID','CUPIDON','EROS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+414	3	43C431	fr	lancer un palet dans le trou d'un tonneau	trou	de	[t(tonneau)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+415	3	92L28	fr	attributs de Cybèle	attribut	de	[n(['BERECYNTIA','CYBELE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+416	3	45F11	fr	plan de bataille	plan	de	[t(bataille)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	1	1	0	0	0	1	0
+417	3	31E3311	fr	le mineur de Falun	mineur	de	[n(['FALUN'])]	N	autre	nom d'agent (mineur)	0	0	0	1	0	0	0	0	0
+418	3	41A2	fr	intérieur de maison	intérieur	de	[t(maison)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+419	3	91E12	fr	Cura façonne l'homme d'une motte de terre	motte	de	[t(terre)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+420	3	71C1273	fr	le festin d'Abraham au jour du sevrage d'Isaac	festin	de	[n(['ABRAHAM'])]	O	agent	festin : hôte	0	0	1	1	0	0	0	1	0
+421	3	92L18	fr	attributs de Bacchus	attribut	de	[n(['BACCHUS','DIONYSOS','DIONYSUS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+422	3	73F2921	fr	récit du mariage de la fille du roi à Andrapolis	fille	de	[t(roi)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+423	3	71E11322	fr	Moïse abreuve les brebis des filles de Jéthro	fille	de	[n(['JETHRO'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+424	3	71O7423	fr	la parabole du potier	parabole	de	[t(potier)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+425	3	71D12711	fr	les frères de Joseph tachent la tunique de Joseph avec le sang du chevreau	tunique	de	[n(['JOSEPH'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+426	3	47H711	fr	mannequin de tailleur	mannequin	de	[t(tailleur)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+427	3	71E12521	fr	la gloire de Dieu apparaît	gloire	de	[n(['DIEU'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+428	3	71R326	fr	dédicace solennelle des murailles de Jérusalem	muraille	de	[n(['JERUSALEM'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+429	3	92F28	fr	attributs d'Esculape	attribut	de	[n(['AESCULAPIUS','ASCLEPIUS','ESCULAPE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+430	3	71F814	fr	Samuel grandissant dans le temple de Silo	temple	de	[n(['SILO'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+431	3	42A1111	fr	dispositifs de contraception	dispositif	de	[t(contraception)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+432	3	42D313	fr	couple d'époux de taille inégale	époux	de	[p(inégal),t(taille)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+433	3	71I332	fr	la reine de Saba devant Salomon, lui soumettant des questions	reine	de	[n(['SABA'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+434	3	73E413	fr	Jésus-Christ bénissant les apôtres sur le mont des Oliviers	mont	de	[n(['OLIVIERS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+435	3	11D123	fr	formes particulières de croix	forme	de	[t(croix)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	1	1	0	1	0	1	1
+436	3	71E5	fr	le livre de Josué	livre	de	[n(['JOSUE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+437	4	71U	en	the book of Judith	book	of	[n(['JUDITH'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+438	4	71N7	en	Elisha's bones	bone	's	[n(['ELISHA'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+439	4	45C212	en	baton of general	baton	of	[t(general)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+440	4	71F3271	en	Samson finds a swarm of bees in the lion's body	swarm	of	[t(bee)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+441	4	71S2	en	the book of Zechariah	book	of	[n(['ZECHARIAH'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+442	4	71Q643	en	Esther kisses the sceptre of Ahasuerus	sceptre	of	[n(['AHASUERUS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	0	0
+443	4	42D274	en	evidence of virginity	evidence	of	[t(virginity)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+444	4	71O2	en	the book of Hosea	book	of	[n(['HOSEA'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+445	4	96C(ROMULUS)33	en	Romulus as king of Rome	king	of	[n(['ROME'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+446	4	11D511	en	the Soul as bride of Christ	bride	of	[n(['CHRIST'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+447	4	91E48	en	attributes of Prometheus	attribute	of	[n(['PROMETHEE','PROMETHEUS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+448	4	98B(PINDAR)11	en	at the birth of Pindar a swarm of bees surrounds him	swarm	of	[t(bee)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+449	4	73F47	en	epistle of Jude	epistle	of	[n(['JUDE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	0	0
+450	4	92I7118	en	attributes of Medusa	attribute	of	[n(['MEDUSA'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+451	4	11D411	en	legend of the True Cross	legend	of	[n(['CROSS']),p(true)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+452	4	11D412	en	legend of the bleeding Holy Lance	legend	of	[n(['LANCE']),p(bleed),p(holy)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+453	4	71R32	en	the rebuilding of Jerusalem's walls (Nehemiah 2:12 || 4; 6)	wall	's	[n(['JERUSALEM'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+454	4	71R326	en	ceremonial dedication of the walls of Jerusalem	wall	of	[n(['JERUSALEM'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+455	4	73F2921	en	story of the wedding of the king's daughter in Andrapolis	daughter	's	[t(king)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+456	4	71T3	en	Tobit's blindness (Tobit 2 || 3:6)	blindness	's	[n(['TOBIT'])]	D	theme	cécité : état ; porteur	0	0	0	0	0	0	0	0	0
+457	4	73A2318	en	youth of Anna	youth	of	[n(['ANNA','EMERENTIA','STOL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+458	4	44F3	en	state of emergency	state	of	[t(emergency)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+459	4	71S1	en	the book of Haggai	book	of	[n(['HAGGAI'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+460	4	71C111	en	Abraham's youth	youth	's	[n(['ABRAHAM'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+461	4	71T2	en	the piety of the old Tobit	piety	of	[n(['TOBIT']),p(old)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+462	4	92B28	en	attributes of Vulcan	attribute	of	[n(['HEPHAESTUS','HEPHAISTOS','VULCAIN','VULCAN'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+463	4	71G215	en	the remainder of Saul's army gathered at Gibeah	army	's	[n(['SAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+464	4	31D21	en	the ages of man represented by a staircase	age	of	[t(man)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	1	1	0	0	0	0	0
+465	4	71O771	en	the book of Lamentation of Jeremiah	book	of	[n(['LAMENTATION'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+466	4	71O7421	en	the parable of the marred girdle	parable	of	[p(mar),t(girdle)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+467	4	71I4322	en	the decoration of the temple of Solomon	temple	of	[n(['SOLOMON'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+468	4	98B(SENECA)681	en	Nero viewing the body of Seneca	body	of	[n(['SENECA','SENEQUE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	0	0	0	0
+469	4	71H852	en	messengers bring David the news of Absalom's death	news	of	[t(death)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	0	0
+470	4	71T	en	the book of Tobit	book	of	[n(['TOBIT'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+471	4	73F351	en	youth of Stephen	youth	of	[n(['STEPHEN'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+472	4	71H324	en	Saul's body	body	's	[n(['SAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	0	0	0	0
+473	4	45E32	en	modern forms of military vehicles	form	of	[t('military vehicle')]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	0	0
+474	4	61C2	en	proper names of animals	proper name	of	[t(animal)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	0	0
+475	4	71W5312	en	Job's wife pouring a bucket of water over him	bucket	of	[t(water)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+476	4	71H32431	en	the Philistines place Saul's armour in the temple of Dagon	armour	's	[n(['SAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+477	4	94F8323	fr	le bouclier d'Achille	bouclier	de	[n(['ACHILLE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+478	4	44B15241	fr	attributs du bouffon de cour	attribut	de	[t(bouffon)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+479	4	44B1513	fr	les parents du souverain	parent	de	[t(souverain)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+480	4	73F322	fr	un serpent mord les adversaires de Jude Thaddée	adversaire	de	[n(['JUDE THADDEE'])]	N	patient	nom d'agent (adversaire)	0	0	0	1	0	0	0	0	0
+481	4	94I223	fr	Ulysse est jeté sur l'île de Schéria	île	de	[n(['SCHERIA'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+482	4	73F223812	fr	Paul guérissant l'oreille de Jérôme	oreille	de	[n(['JEROME'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+483	4	31A2154	fr	phalanges des orteils	phalange	de	[t(orteil)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+484	4	73F413	fr	épître de Paul aux Galates	épître	de	[n(['PAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	1	0
+485	4	23L1	fr	les mois du premier quart de l'année exprimés par des paysages	quart	de	[t(année)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	0	0	1	0
+486	4	71H222	fr	David dans la grotte d'Adullam	grotte	de	[n(['ADULLAM'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+487	4	73E36	fr	l'incrédulité de Thomas	incrédulité	de	[n(['THOMAS'])]	D	theme	incrédulité : attitude/état ; porteur	0	0	0	0	0	0	0	0	0
+488	4	45C15	fr	armes d'archer	arme	de	[t(archer)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	0	0	1	0
+489	4	11I15	fr	groupes de prophétesses	groupe	de	[t(prophétesse)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+490	4	71O4	fr	le livre de Michée	livre	de	[n(['MICHEE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+491	4	71F245	fr	l'histoire de la fille de Jephté	fille	de	[n(['JEPHTE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+492	4	49C213	fr	théorie de la connaissance	théorie	de	[t(connaissance)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+493	4	71E117221	fr	grenouiles envahissent le palais de Pharaon	palais	de	[n(['PHARAON'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+494	4	94G5321	fr	le combat pour le corps d'Achille	corps	de	[n(['ACHILLE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+495	4	71H713	fr	Bethsabée reçoit une lettre de David	lettre	de	[n(['DAVID'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+496	4	71O8	fr	le livre de Nahum	livre	de	[n(['NAHUM'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+497	4	71Y1	fr	le livre des Proverbes	livre	de	[t(proverbe)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+498	4	71M22	fr	Élie est ravitaillé par la veuve de Sarepta	veuve	de	[n(['SAREPTA'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+499	4	73D7331	fr	l'Homme de Douleurs avec Marie	homme	de	[t(douleur)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+500	4	71H32431	fr	les Philistins placent l'armure de Saül dans le temple de Dagon	temple	de	[n(['DAGON'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+501	4	23L4	fr	les mois du quatrième quart de l'année exprimés par des paysages	mois	de	[p(quatrième),t(quart)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+502	4	71H324	fr	la dépouille de Saül	dépouille	de	[n(['SAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+503	4	92M271	fr	Proserpine en tant que reine des Enfers	reine	de	[n(['ENFERS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+504	4	73F25341	fr	Stratocles attaque les bourreaux d'André	bourreau	de	[n(['ANDRE'])]	N	patient	nom d'agent (bourreau)	0	0	0	0	0	0	0	0	0
+505	4	71D12711	fr	les frères de Joseph tachent la tunique de Joseph avec le sang du chevreau	frère	de	[n(['JOSEPH'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+506	4	41C7211	fr	tasse de café	tasse	de	[t(café)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+507	4	71G1124	fr	Saül dort sur le toit de la maison de Samuel	toit	de	[t(maison)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+508	4	49D13	fr	systèmes de calcul arithmétique	système	de	[p(arithmétique),t(calcul)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+509	4	71C3321	fr	Juda épouse la fille de Shua	fille	de	[n(['SHUA'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+510	4	48C43	fr	oeuvre d'art monumental	oeuvre	de	[p(monumental),t(art)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	0	0
+511	4	94L331	fr	le troupeau de Géryon est capturé par Hercule	troupeau	de	[n(['GERYON'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+512	4	91E48	fr	attributs de Prométhée	attribut	de	[n(['PROMETHEE','PROMETHEUS'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	0	0	0	0	1	0
+513	4	49E211	fr	principes généraux de la physique	principe	de	[t(physique)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+514	4	92E5532	fr	Éole ferme la grotte des vents	grotte	de	[t(vent)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+515	4	71U	fr	le livre de Judith	livre	de	[n(['JUDITH'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+516	4	98B(COMMODUS)9	fr	portrait de l'empereur Commode	portrait	de	[t(empereur)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0
+517	4	71E1282	fr	Jéthro dans la tente de Moïse	tente	de	[n(['MOISE'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+518	4	46E11	fr	boîte de messager	boîte	de	[t(messager)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	0	0	1	0
+519	4	73F411	fr	épître de Paul aux Romains	épître	de	[n(['PAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	1	0
+520	4	41C7111	fr	verre de vin	verre	de	[t(vin)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+521	4	11V9	fr	oeuvres d'inclémence	oeuvres	de	[t(inclémence)]	D	autre	oeuvres : actes ; qualification (inclémence)	0	0	0	0	0	0	0	0	0
+522	4	92I7491	fr	enfants d'Échidna	enfant	de	[n(['ECHIDNA'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	1	0
+523	4	73F414	fr	épître de Paul aux Éphésiens	épître	de	[n(['PAUL'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	0	0	0	0	1	0
+524	4	73C7261	fr	le repas au domicile de Lévi	domicile	de	[n(['LEVI'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	1	1	0	0	0	1	0
+525	4	73F2713	fr	la mère de Barthélemy conclut un pacte avec le diable	mère	de	[n(['BARTHELEMY'])]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	0	0	0	1	0	0	0	0	0
+526	4	11Q76	fr	calendrier des fêtes ecclésiastiques	calendrier	de	[p(ecclésiastique),t(fête)]	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)	1	0	0	1	0	1	0	1	0

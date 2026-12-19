@@ -1,0 +1,97 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L001",
+    "notation": "71O952",
+    "langue": "fr"
+  },
+  "annotateur": "SA-L1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Ézéchiel 26-28)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé (3.10)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Ézéchiel 26-28 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Ézéchiel prophétise contre Tyr",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:prophétie",
+            "marque": "non_distinctif",
+            "mots": "prophéties"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "EZECHIEL",
+            "marque": "non_distinctif",
+            "mots": "Ézéchiel"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "d'Ézéchiel"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "TYR",
+            "marque": "difference",
+            "mots": "Tyr"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:contre",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "contre"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), 'prophétie'), nom(v(z), ['EZECHIEL']), role(v(e), agent, v(z)), nom(v(t), ['TYR']), relation(v(e), contre, v(t))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« prophéties d'Ézéchiel » : nom d'action + « de » + figure, pas de D4 ; Ézéchiel agent (5.6), non distinctif par le parent. Tyr est une ville, non une figure : pas de D2, une relation lex:contre de l'événement. Renvoi hors de Φ (3.10). Les enfants 71O9521 et 71O9522 mettent la prophétie dans l'aspect d'un « ~ » : leurs images n'exigent pas Ézéchiel. Aucune lecture que le guide tire de l'intitulé ne les couvre : ils n'excluent rien (pratique de l'errata E-8). Doute signalé."
+}

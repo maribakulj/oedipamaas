@@ -1,0 +1,85 @@
+lignes a fusionner (tout statut) : 1068
+  compilee : 60
+  partielle : 932
+  non_prise_en_charge : 76
+lignes fusionnees ou les deux variables restent : 0
+distincts reflexif apres fusion : 0
+relation ou role reflexif apres fusion : 0
+C9	71H547	en	jumelle compilee fusionnee	avant egales	apres egales
+FAM	71H547	en	[distincts,evenement,meme,nom,role,type]	[distincts,evenement,nom,role,type]
+C9	71H547	fr	jumelle compilee fusionnee	avant egales	apres egales
+FAM	71H547	fr	[distincts,evenement,meme,nom,role,type]	[distincts,evenement,nom,role,type]
+C9	71K273	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	71K273	fr	[evenement,meme,nom,role,type]	[evenement,nom,role,type]
+C9	71K421	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	71K421	fr	[distincts,evenement,meme,nom,role,type]	[distincts,evenement,nom,role,type]
+C9	71O14	fr	jumelle compilee non_fusionnee	avant egales	apres differentes
+FAM	71O14	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	71O7432	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	71O7432	fr	[distincts,evenement,meme,nom,role,type]	[distincts,evenement,nom,role,type]
+C9	71P1442	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	71P1442	fr	[distincts,evenement,meme,nom,role,type]	[distincts,evenement,nom,role,type]
+C9	71Q34	fr	jumelle compilee non_fusionnee	avant differentes	apres differentes
+FAM	71Q34	fr	[distincts,evenement,meme,nom,role,type]	[distincts,evenement,nom,role,type]
+C9	71R132	en	jumelle compilee fusionnee	avant egales	apres egales
+FAM	71R132	en	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	71R132	fr	jumelle compilee fusionnee	avant egales	apres egales
+FAM	71R132	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	71R14	en	jumelle compilee fusionnee	avant egales	apres egales
+FAM	71R14	en	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	71R14	fr	jumelle compilee fusionnee	avant egales	apres egales
+FAM	71R14	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	71Z251	fr	jumelle partielle fusionnee	avant egales	apres egales
+FAM	71Z251	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	71Z32	en	jumelle compilee fusionnee	avant egales	apres egales
+FAM	71Z32	en	[meme,nom,propriete,type]	[nom,propriete,type]
+C9	71Z32	fr	jumelle compilee fusionnee	avant egales	apres egales
+FAM	71Z32	fr	[meme,nom,propriete,type]	[nom,propriete,type]
+C9	73B751	fr	jumelle compilee non_fusionnee	avant differentes	apres differentes
+FAM	73B751	fr	[meme,nom,propriete,type]	[nom,propriete,type]
+C9	73F21461	en	jumelle compilee fusionnee	avant egales	apres egales
+FAM	73F21461	en	[distincts,evenement,meme,nom,role,type]	[distincts,evenement,nom,role,type]
+C9	73F21461	fr	jumelle compilee fusionnee	avant egales	apres egales
+FAM	73F21461	fr	[evenement,meme,nom,role,type]	[evenement,nom,role,type]
+C9	73F21512	en	jumelle non_prise_en_charge non_fusionnee	avant differentes	apres differentes
+FAM	73F21512	en	[evenement,meme,nom,relation,role,type]	[evenement,nom,relation,role,type]
+C9	73F2432	fr	jumelle partielle fusionnee	avant egales	apres egales
+FAM	73F2432	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	73F2952	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	73F2952	fr	[distincts,meme,nom,relation,type]	[distincts,nom,relation,type]
+C9	92B321	fr	jumelle compilee non_fusionnee	avant egales	apres differentes
+FAM	92B321	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	92H1212	fr	jumelle compilee non_fusionnee	avant egales	apres differentes
+FAM	92H1212	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	92M136	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	92M136	fr	[distincts,evenement,meme,nom,role,type]	[distincts,evenement,nom,role,type]
+C9	92N291	fr	jumelle compilee non_fusionnee	avant egales	apres differentes
+FAM	92N291	fr	[distincts,meme,nom,relation,type]	[distincts,nom,relation,type]
+C9	94L3322	en	jumelle partielle fusionnee	avant differentes	apres differentes
+FAM	94L3322	en	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	94M422	en	jumelle compilee fusionnee	avant egales	apres egales
+FAM	94M422	en	[distincts,evenement,meme,nom,propriete,relation,role,type]	[distincts,evenement,nom,propriete,relation,role,type]
+C9	94M422	fr	jumelle compilee fusionnee	avant egales	apres egales
+FAM	94M422	fr	[distincts,evenement,meme,nom,propriete,relation,role,type]	[distincts,evenement,nom,propriete,relation,role,type]
+C9	94S21	fr	jumelle partielle non_fusionnee	avant egales	apres differentes
+FAM	94S21	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	94S22	en	jumelle compilee fusionnee	avant egales	apres egales
+FAM	94S22	en	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	94S22	fr	jumelle compilee fusionnee	avant egales	apres egales
+FAM	94S22	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]
+C9	96B62	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	96B62	fr	[distincts,meme,nom,relation,type]	[distincts,nom,relation,type]
+C9	98B(ABDALONYMUS)51	fr	jumelle partielle fusionnee	avant egales	apres egales
+FAM	98B(ABDALONYMUS)51	fr	[distincts,evenement,meme,nom,propriete,relation,role,type]	[distincts,evenement,nom,propriete,relation,role,type]
+C9	98B(COMMODUS)9	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	98B(COMMODUS)9	fr	[meme,nom,relation,type]	[nom,relation,type]
+C9	98B(COMMODUS)91	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	98B(COMMODUS)91	fr	[distincts,meme,nom,relation,type]	[distincts,nom,relation,type]
+C9	98B(CYRUS)12	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	98B(CYRUS)12	fr	[evenement,meme,nom,role,type]	[evenement,nom,role,type]
+C9	98B(PERICLES)51	en	jumelle compilee fusionnee	avant egales	apres egales
+FAM	98B(PERICLES)51	en	[distincts,meme,nom,relation,type]	[distincts,nom,relation,type]
+C9	98B(PERICLES)51	fr	jumelle compilee fusionnee	avant egales	apres egales
+FAM	98B(PERICLES)51	fr	[distincts,meme,nom,relation,type]	[distincts,nom,relation,type]
+C9	98B(TITUS)41	fr	jumelle partielle non_fusionnee	avant differentes	apres differentes
+FAM	98B(TITUS)41	fr	[distincts,evenement,meme,nom,relation,role,type]	[distincts,evenement,nom,relation,role,type]

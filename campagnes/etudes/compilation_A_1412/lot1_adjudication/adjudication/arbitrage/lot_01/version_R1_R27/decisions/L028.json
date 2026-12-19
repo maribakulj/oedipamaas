@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F2234",
+    "langue": "fr"
+  },
+  "arbitre": "SA-L1",
+  "premiere": {
+    "chemin": "premiere/L028.json",
+    "empreinte": "cf62ed1b5ec62a4de6e916301de80ca174143f4689dffdd14ab804c324ae0467"
+  },
+  "fiches": {
+    "X": "paquets/lot_01/phase2/L028/fiche_X.json",
+    "Y": "paquets/lot_01/phase2/L028/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e8 : relation lex:à de l'événement séjour vers Éphèse (mots « à »)",
+      "valeur_Y": "e8 : rôle lieu du séjour tenu par Éphèse (mots « à Éphèse »)",
+      "valeur_premiere": "comme X (relation de l'événement)",
+      "decision": "« à Éphèse » : une relation lex:à de l'événement séjour vers la ville ; représentabilité finale : representable_equivalente",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« le séjour à Éphèse » : un lieu de position, et le libellé ne dit pas qui séjourne"
+        }
+      ],
+      "motif": "R-3 écrit le lieu d'une position par une relation lex:<préposition>, jamais par le rôle lieu ; la figure n'étant pas dite, la relation part de l'événement. Remarque (sensibilité, dépendance de l'orchestrateur) : la lecture « partie du récit » (source_texte, L2), qui couvrirait les enfants 73F22344 et 73F22345 sans Paul, serait non_representable ; non retenue (pratique E-8, lecture littérale).",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/L028.json",
+  "regles_creees": []
+}

@@ -1,0 +1,330 @@
+N	langue	role	prepositions	complements	complements_non_spatiaux_main	nb_atomes	gardee_meme_complement	gardee_ailleurs	V1_strict	V1_meme_complement	classe	texte
+11H(GEORGE)66	fr	instrument	avec	onglet		1	non	non	oui	oui	instrument	St Georges est déchiré avec des onglets de fer
+11H(IGNATIUS)82	fr	instrument	avec	huile		1	non	non	oui	oui	instrument	des malades sont guéris avec l' huile de la lampe , qui brûle devant l' image de St Ignace de Loyola
+12L13(THOR)41	en	instrument	with	giant		1	non	non	oui	oui	instrument	Thor fighting with giants
+26C6	en	instrument	with	cheek		1	non	non	oui	oui	instrument	wind as a human face , blowing with rounded cheeks
+26C6	fr	instrument	avec	joue		1	non	non	oui	oui	instrument	vent comme un visage humain , soufflant avec des joues arrondies
+31A2361	en	instrument	with	part		1	non	non	oui	oui	instrument	lying on the back with uplifted upper part of the body
+31A2365	en	instrument	with	hand		1	non	non	oui	oui	instrument	lying on the back with hands under the head
+31A2365	fr	instrument	avec	main		1	non	non	oui	oui	instrument	couché sur le dos avec les mains derrière la tête
+31A25331	fr	instrument	avec	index		1	non	non	oui	oui	instrument	pointer avec l' index vers le front
+31A25541	fr	instrument	avec	pouce		1	non	non	oui	oui	instrument	se frotter le bout de l' index avec le pouce
+31F32	fr	instrument	avec	personne		1	non	non	oui	oui	instrument	la Mort dansant avec une personne
+34A41	en	instrument	with	bear		1	non	non	oui	oui	instrument	earning money with bear
+34A41	fr	instrument	avec	ours		1	non	non	oui	oui	instrument	gagner de l' argent avec un ours
+34A42	en	instrument	with	monkey		1	non	non	oui	oui	instrument	earning money with monkey
+34A42	fr	instrument	avec	singe		1	non	non	oui	oui	instrument	gagner de l' argent avec un singe
+34F11	en	instrument	with	animal		1	non	non	oui	oui	instrument	man struggling with animals
+34F11	fr	instrument	avec	animal		1	non	non	oui	oui	instrument	homme se battant avec des animaux
+43C734	fr	instrument	avec	animal		1	non	non	oui	oui	instrument	enfant jouant avec des animaux
+45B413	en	instrument	with	flag		1	non	non	oui	oui	instrument	saluting with flag
+45B413	fr	instrument	avec	drapeau		1	non	non	oui	oui	instrument	saluer avec le drapeau
+47E241	en	instrument	with	control		1	non	non	oui	oui	instrument	officers trusted with control of quality
+47H462	en	instrument	with	pattern		1	non	non	oui	oui	instrument	weaving with pattern
+49M52	en	instrument	with	clasp		1	non	non	oui	oui	instrument	book with clasps
+71A31	fr	instrument	avec	limon		1	non	non	oui	oui	instrument	Dieu forme l' homme avec du limon
+71A7121	en	instrument	with	assistance		1	non	non	oui	oui	instrument	Adam bathes Abel with the assistance of Cain
+71A7121	fr	instrument	avec	aide		1	non	non	oui	oui	instrument	Adam baigne Abel avec l' aide de Caïn
+71C112	en	instrument	with	God		1	non	non	oui	oui	instrument	Abraham communicating with God
+71C112	fr	instrument	avec	Dieu		1	non	non	oui	oui	instrument	Abraham dialoguant avec Dieu
+71C1321	fr	instrument	avec	Éphrôn		1	non	non	oui	oui	instrument	Abraham négociant une sépulture avec Éphrôn
+71C317	en	instrument	with	God		1	non	non	oui	oui	instrument	Jacob communicating with God
+71C317	fr	instrument	avec	Dieu		1	non	non	oui	oui	instrument	Jacob dialoguant avec Dieu
+71D12711	en	instrument	with	blood		1	non	non	oui	oui	instrument	Joseph 's brothers stain Joseph 's coat with the kid 's blood
+71D12711	fr	instrument	avec	sang		1	non	non	oui	oui	instrument	les frères de Joseph tachent la tunique de Joseph avec le sang du chevreau
+71E115	en	instrument	with	God		1	non	non	oui	oui	instrument	Moses communicating with God
+71E115	fr	instrument	avec	Dieu		1	non	non	oui	oui	instrument	Moïse dialoguant avec Dieu
+71E133	en	instrument	with	sacrifice		1	non	oui	non	oui	instrument	God 's covenant with Moses is confirmed with a sacrifice
+71E51	en	instrument	with	God		1	non	non	oui	oui	instrument	Joshua communicating with God
+71E51	fr	instrument	avec	Dieu		1	non	non	oui	oui	instrument	Josué dialoguant avec Dieu
+71F326	en	instrument	with	woman		1	non	non	oui	oui	instrument	Samson talks with the woman of Timnath
+71F3732	en	instrument	with	rope		1	non	non	oui	oui	instrument	Samson is bound by Delilah with new ropes
+71F3732	fr	instrument	avec	corde		1	non	non	oui	oui	instrument	Samson est lié avec de nouvelles cordes par Dalila
+71F452	fr	instrument	avec	Danites		1	non	non	oui	oui	instrument	le prêtre Lévite part avec les Danites
+71F712	en	instrument	with	woman		1	non	non	oui	oui	instrument	Eli 's sons lying with women
+71F712	fr	instrument	avec	femme		1	non	non	oui	oui	instrument	les fils d' Éli couchant avec des femmes
+71F84322	en	instrument	with	God		1	non	non	oui	oui	instrument	Samuel communicating with God
+71F84322	fr	instrument	avec	Dieu		1	non	non	oui	oui	instrument	Samuel dialoguant avec Dieu
+71G11431	fr	instrument	avec	prophète		1	non	non	oui	oui	instrument	Saül prophétise avec les prophètes
+71G33	en	instrument	with	God		1	non	non	oui	oui	instrument	Saul communicating with God
+71G33	fr	instrument	avec	Dieu		1	non	non	oui	oui	instrument	Saül dialoguant avec Dieu
+71H1441	en	instrument	with	Goliath		1	non	non	oui	oui	instrument	David speaks with Goliath
+71H2255	en	instrument	with	God		1	non	non	oui	oui	instrument	David communicating with God
+71H2255	fr	instrument	avec	Dieu		1	non	non	oui	oui	instrument	David dialoguant avec Dieu
+71H3222	en	instrument	with	sword		1	non	non	oui	oui	instrument	Saul kills himself with a sword
+71I332	en	instrument	with	question		1	non	non	oui	oui	instrument	the queen of Sheba before Solomon , testing him with questions
+71O31	en	instrument	with	God		1	non	non	oui	oui	instrument	Isaiah communicating with God
+71O31	fr	instrument	avec	Dieu		1	non	non	oui	oui	instrument	Isaïe dialoguant avec Dieu
+71O72	en	instrument	with	God		1	non	non	oui	oui	instrument	Jeremiah communicating with God
+71O915	en	instrument	with	God		1	non	non	oui	oui	instrument	Ezekiel communicating with God
+71O915	fr	instrument	avec	Dieu		1	non	non	oui	oui	instrument	Ézéchiel dialoguant avec Dieu
+71Q642	en	instrument	with	sceptre		1	non	non	oui	oui	instrument	Ahasuerus touches Esther with the sceptre
+73C7216	en	instrument	with	Nicodemus		1	non	non	oui	oui	instrument	Christ talking with Nicodemus at night
+73D633	en	instrument	with	lance		1	non	non	oui	oui	instrument	Longinus pierces Christ 's side with a lance
+73E232	en	instrument	with	shroud		1	non	non	oui	oui	instrument	Mary Magdalene draped with the shroud of Christ
+73F2254	en	instrument	with	corpse		1	non	non	oui	oui	instrument	Paul 's head , found by shepherds , is reunited with the corpse
+73F2713	fr	instrument	avec	diable		1	non	non	oui	oui	instrument	la mère de Barthélemy conclut un pacte avec le diable
+91E12	en	instrument	with	clod		1	non	non	oui	oui	instrument	Cura making man with a clod of earth
+94B162	en	instrument	with	army		1	non	non	oui	oui	instrument	Theseus marches with an army against Creon
+94H122	en	instrument	with	arrow		1	non	non	oui	oui	instrument	Philoctetes shoots Paris with an arrow
+96A3431	en	instrument	with	dagger		1	non	non	oui	oui	instrument	Mithra , usually standing in a cave , stabs a bull with a dagger
+98B(CAMBYSES)41	en	instrument	with	arrow		1	non	non	oui	oui	instrument	Cambyses shoots Prexaspes ' son with an arrow
+98B(HANNIBAL)53	en	instrument	with	funeral		1	non	non	oui	oui	instrument	Hannibal has Marcellus honoured with a magnificent funeral
+11C3	en	lieu	at	hand		1	non	non	oui	oui	generique	Christ sitting at God 's right hand
+11F46	en	lieu	on	shoulder		1	non	non	oui	oui	topologique	Christ-child sitting on Mary 's shoulder
+11G26	en	lieu	on	horseback		1	non	non	oui	oui	topologique	angels riding on horseback
+11H(BONAVENTURA)32	fr	lieu	dans	ordre	ordre	1	non	non	oui	oui	generique	St Bonaventure entre dans l' ordre des Franciscains
+11H(CHARLES BORROMEO)413	fr	lieu	dans	procession	procession	1	non	non	oui	oui	generique	St Charles Borromée , la corde des pénitents au cou , défile dans une procession
+11H(CHRISTOPHER)63	fr	lieu	sur	tête		1	non	non	oui	oui	topologique	un casque rougi au feu est mis sur la tête de St Christophe
+11H(DENIS)61	fr	lieu	sur	gril		1	non	non	oui	oui	topologique	St Denis est rôti sur un gril de fer
+11H(IGNATIUS)82	fr	lieu	devant	image		1	non	non	oui	oui	specifique	des malades sont guéris avec l' huile de la lampe , qui brûle devant l' image de St Ignace de Loyola
+11H(JANUARIUS)62	fr	lieu	dans	fournaise		1	non	non	oui	oui	generique	St Janvier est jeté dans une fournaise ardente
+11H(JOHN NEPOMUK)61	fr	lieu	devant	roi		1	non	non	oui	oui	specifique	St Jean Népomucène est amené devant le roi Wenceslas de Germanie
+11H(KILIAN)441	en	lieu	in	presence	presence	1	non	non	oui	oui	generique	Kilian preaches in presence of Gozbert
+11H(ONUPHRIUS)41	en	lieu	in	desert		1	non	non	oui	oui	generique	the hermit Paphnutius visits St . Onuphrius in the desert
+11H(VINCENT)693	fr	lieu	sur	eau		1	non	non	oui	oui	topologique	le corps de St Vincent , flottant sur l' eau , est gardé par des corbeaux
+11I62(DAVID)37	en	lieu	in	setting	setting	1	non	non	oui	oui	generique	David making music in a pastoral setting
+11I62(DAVID)37	fr	lieu	dans	cadre	cadre	1	non	non	oui	oui	generique	David jouant de la musique dans un cadre champêtre
+11I62(SOLOMON)71	fr	lieu	devant	roi		1	non	non	oui	oui	specifique	Bélial dansant devant le roi Salomon
+11Q131	en	lieu	in	name	name	1	non	non	oui	oui	generique	suffering in Christ 's name
+11Q721	fr	lieu	dans	église		1	non	non	oui	oui	generique	entrer dans l' église
+11T52	en	lieu	in	cauldron		1	non	non	oui	oui	generique	the damned souls boiling in great cauldrons
+11T52	fr	lieu	dans	chaudron		1	non	non	oui	oui	generique	les âmes damnées cuisant dans des grands chaudrons
+12A63312	en	lieu	in	sukkah		1	non	non	oui	oui	generique	living in the ' sukkah '
+12A63312	fr	lieu	dans	sukkah		1	non	non	oui	oui	generique	on réside dans la ' sukkah '
+12H13(RAMA)61	fr	lieu	dans	forêt		1	non	non	oui	oui	generique	Rama en exile dans la forêt
+31A2351	en	lieu	on	ground		1	non	non	oui	oui	topologique	sitting on the ground
+31A2352	en	lieu	on	elevation		1	non	non	oui	oui	topologique	sitting on an elevation
+31A2352	fr	lieu	sur	élévation		1	non	non	oui	oui	topologique	assis sur une élévation
+31A2361	en	lieu	on	back		1	non	non	oui	oui	topologique	lying on the back with uplifted upper part of the body
+31A2365	en	lieu	on	back		1	non	non	oui	oui	topologique	lying on the back with hands under the head
+31A2365	fr	lieu	derrière,sur	dos,tête		2	non	non	oui	oui	specifique	couché sur le dos avec les mains derrière la tête
+31A25361	fr	lieu	sur	doigt		1	non	non	oui	oui	topologique	siffler sur les doigts
+31A25362	en	lieu	at	corner		1	non	non	oui	oui	generique	pulling at the corners of the mouth
+31A27121	en	lieu	on	knee		1	non	non	oui	oui	topologique	walking on the knees
+31A2717	en	lieu	on	hand		1	non	non	oui	oui	topologique	walking on the hands
+31A2717	fr	lieu	sur	main		1	non	non	oui	oui	topologique	marcher sur les mains
+31A2763	en	lieu	in	air		1	non	non	oui	oui	generique	floating in the air
+31A2763	fr	lieu	dans	air		1	non	non	oui	oui	generique	flotter dans l' air
+31A2779	en	lieu	on	water		1	non	non	oui	oui	topologique	walking on the water
+31A2779	fr	lieu	sur	eau		1	non	non	oui	oui	topologique	marcher sur l' eau
+31B11	en	lieu	in	bed		1	non	non	oui	oui	generique	sleeping in bed
+31B11	fr	lieu	dans	lit		1	non	non	oui	oui	generique	dormir dans un lit
+31B12	en	lieu	in	chair		1	non	non	oui	oui	generique	sleeping in chair
+31B12	fr	lieu	sur	chaise		1	non	non	oui	oui	topologique	dormir sur une chaise
+31E231211	en	lieu	on	gridiron		1	non	non	oui	oui	topologique	violent death by burning on the gridiron
+31E23531	en	lieu	on	wheel		1	non	non	oui	oui	topologique	violent death by breaking on the wheel
+31G31	en	lieu	in	shape	shape	1	non	non	oui	oui	generique	the soul leaving the body in the shape of a little human being
+31G31	fr	lieu	sous	aspect	aspect	1	non	non	oui	oui	specifique	l' âme quittant le corps sous l' aspect d' un petit être humain
+33C211	en	lieu	at	sight	sight	1	non	non	oui	oui	generique	love at first sight
+34B1141	en	lieu	on	leash		1	non	non	oui	oui	topologique	holding a dog on a leash
+34C11	en	lieu	in	winter	winter	1	non	non	oui	oui	generique	feeding wild animals in winter
+42A4211	en	lieu	on	back		1	non	non	oui	oui	topologique	carrying a child on the back
+42E14	en	lieu	in	coffin		1	non	non	oui	oui	generique	placing the corpse in the coffin
+42E14	fr	lieu	dans	cercueil		1	non	non	oui	oui	generique	placer le corps dans le cercueil
+42E24	en	lieu	at	grave		1	non	non	oui	oui	generique	address at open grave
+42E3731	fr	lieu	dans	arbre		1	non	non	oui	oui	generique	ensevelir dans un arbre
+43A41	en	lieu	on	occasion	occasion	1	non	non	oui	oui	topologique	rejoicing on special occasions
+43B41	en	lieu	in	wood		1	non	non	oui	oui	generique	playing in the woods
+43B41	fr	lieu	dans	bois		1	non	non	oui	oui	generique	jouer dans les bois
+43C312	en	lieu	on	trampoline		1	non	non	oui	oui	topologique	jumping on trampoline
+43C431	fr	lieu	dans	trou		1	non	non	oui	oui	generique	lancer un palet dans le trou d' un tonneau
+43C7114	en	lieu	in	ring		1	non	non	oui	oui	generique	running games played in a ring
+44B1322	en	lieu	before	ruler		1	non	non	oui	oui	specifique	kneeling before a ruler
+44B1322	fr	lieu	devant	souverain		1	non	non	oui	oui	specifique	s' agenouiller devant le souverain
+44G3152	en	lieu	in	way	way	1	non	non	oui	oui	generique	freeing a prisoner in a miraculous way
+45I71	en	lieu	before	victor		1	non	non	oui	oui	specifique	the defeated before the victor
+49B4411	en	lieu	at	night	night	1	non	non	oui	oui	generique	studying at night
+49E3913	en	lieu	at	work		1	non	non	oui	oui	generique	alchemist failing at work
+71A353	fr	lieu	sous	autorité	autorité	1	non	non	oui	oui	specifique	toutes les choses créées sont mises sous l' autorité d' Adam
+71A36	en	lieu	on	day	day	1	non	non	oui	oui	topologique	God rests on the seventh day
+71A52	en	lieu	in	Garden		1	non	non	oui	oui	generique	God walks in the Garden of Eden
+71A52	fr	lieu	dans	jardin		1	non	non	oui	oui	generique	Dieu se promenant dans le jardin d' Éden
+71C11822	fr	lieu	sur	carcasse		1	non	non	oui	oui	topologique	Abraham chasse les oiseaux qui s' abattent sur les carcasses
+71C1222	en	lieu	before	angel		1	non	non	oui	oui	specifique	Abraham kneels before the angels
+71C1222	fr	lieu	devant	ange		1	non	non	oui	oui	specifique	Abraham s' agenouille devant les anges
+71C2151	en	lieu	in	field		1	non	non	oui	oui	generique	Isaac , walking in the fields , meets Rebekah
+71C2151	fr	lieu	dans	champ		1	non	non	oui	oui	generique	Isaac , se promenant dans les champs , rencontre Rébecca
+71C216	fr	lieu	dans	tente		1	non	non	oui	oui	generique	Isaac conduit Rébecca dans la tente de Sara
+71D1161	fr	lieu	sur	rêve	rêve	1	non	non	oui	oui	topologique	Jacob méditant sur les rêves de Joseph
+71D1231	en	lieu	in	plotting	plotting	1	non	non	oui	oui	generique	Reuben intervenes in the plotting of Joseph 's death
+71D1231	fr	lieu	dans	complot	complot	1	non	non	oui	oui	generique	Ruben intervient dans le complot de la mort de Joseph
+71D1711	en	lieu	in	river		1	non	non	oui	oui	generique	Joseph drops wheat in the river
+71D1711	fr	lieu	dans	rivière		1	non	non	oui	oui	generique	Joseph jette du blé dans la rivière
+71E1127	en	lieu	in	palace		1	non	non	oui	oui	generique	Moses is educated in the king 's palace
+71E113121	en	lieu	in	sand		1	non	non	oui	oui	generique	Moses buries the body of the Egyptian taskmaster in the sand
+71E113121	fr	lieu	dans	sable		1	non	non	oui	oui	generique	Moïse enterre le corps du surveillant égyptien dans le sable
+71E1133	en	lieu	in	house		1	non	non	oui	oui	generique	Moses is received in Jethro 's house
+71E1133	fr	lieu	dans	maison		1	non	non	oui	oui	generique	Moïse est accueilli dans la maison de Jéthro
+71E1364	en	lieu	on	person		1	non	non	oui	oui	topologique	God sends a plague on the people
+71E1368	en	lieu	on	cliff		1	non	non	oui	oui	topologique	Moses , standing on a cliff , sees God from behind
+71E222	en	lieu	on	altar		1	non	non	oui	oui	topologique	God sends fire which consumes the offerings on the altar
+71E222	fr	lieu	sur	autel		1	non	non	oui	oui	topologique	Dieu envoie un feu qui consume les offrandes sur l' autel
+71E3264	fr	lieu	dans	ville		1	non	non	oui	oui	generique	Moïse envoie des espions dans la ville de Yazér
+71E5473	en	lieu	at	Shechem		1	non	non	oui	oui	generique	the bones of Joseph are buried at Shechem
+71F113	en	lieu	at	Bochim		1	non	non	oui	oui	generique	the Israelites are rebuked at Bochim by an angel of the Lord
+71F21671	fr	lieu	sur	rocher		1	non	non	oui	oui	topologique	Horeb est tué sur le rocher Horeb
+71F324	en	lieu	in	vineyard		1	non	non	oui	oui	generique	in the vineyards of Timnath Samson meets a roaring lion
+71F324	fr	lieu	dans	vigne		1	non	non	oui	oui	generique	dans les vignes de Timna Samson rencontre un lion rugissant
+71F3272	fr	lieu	dans	carcasse		1	non	non	oui	oui	generique	Samson mange le miel qu' il a trouvé dans la carcasse du lion
+71F346	en	lieu	in	cave		1	non	non	oui	oui	generique	Samson dwells in a cave of the rock of Etam
+71F346	fr	lieu	dans	grotte		1	non	non	oui	oui	generique	Samson demeure dans la grotte du rocher d' Étam
+71F814	fr	lieu	dans	temple		1	non	non	oui	oui	generique	Samuel grandissant dans le temple de Silo
+71F8142	en	lieu	in	temple		1	non	non	oui	oui	generique	Samuel serving in the temple
+71F8423	en	lieu	at	Eben-ezer		1	non	non	oui	oui	generique	Samuel placing a stone at Eben-ezer
+71G1124	en	lieu	on	roof		1	non	non	oui	oui	topologique	Saul sleeps on the roof of Samuel 's house
+71G1124	fr	lieu	sur	toit		1	non	non	oui	oui	topologique	Saül dort sur le toit de la maison de Samuel
+71G1164	en	lieu	at	kingship	kingship	1	non	non	oui	oui	generique	the people rejoice at the kingship of Saul
+71G124	en	lieu	at	Bezek		1	non	non	oui	oui	generique	Saul 's army gathers at Bezek
+71G215	en	lieu	at	Gibeah		1	non	non	oui	oui	generique	the remainder of Saul 's army gathered at Gibeah
+71G234	en	lieu	in	Aijalon		1	non	non	oui	oui	generique	Saul builds an altar in Aijalon
+71G321	en	lieu	on	advice	advice	1	non	non	oui	oui	topologique	the Kenites depart on the advice of Saul
+71G321	fr	lieu	sur	conseil	conseil	1	non	non	oui	oui	topologique	les Qenites s' en vont sur le conseil de Saül
+71H1442	en	lieu	at	forehead		1	non	non	oui	oui	generique	David slings a stone at Goliath 's forehead
+71H1624	en	lieu	on	David		1	non	non	oui	oui	topologique	a watch is kept on David
+71H1633	en	lieu	in	bed		1	non	non	oui	oui	generique	Michal lays an image in David 's bed
+71H1633	fr	lieu	dans	lit		1	non	non	oui	oui	generique	Mikal met une effigie dans le lit de David
+71H17331	en	lieu	before	Jonathan		1	non	non	oui	oui	specifique	David kneeling before Jonathan
+71H251	en	lieu	at	Hachilah		1	non	non	oui	oui	generique	Saul pursues David at Hachilah
+71H3243	en	lieu	in	temple		1	non	non	oui	oui	generique	the Philistines place Saul 's armour in the temple of Ashtaroth
+71H3243	fr	lieu	dans	temple		1	non	non	oui	oui	generique	les Philistins placent l' armure de Saül dans le temple d' Astarté
+71H32431	en	lieu	in	temple		1	non	non	oui	oui	generique	the Philistines place Saul 's armour in the temple of Dagon
+71H32431	fr	lieu	dans	temple		1	non	non	oui	oui	generique	les Philistins placent l' armure de Saül dans le temple de Dagon
+71H41	en	lieu	in	Hebron		1	non	non	oui	oui	generique	David made king in Hebron
+71H4822	fr	lieu	sur	pavoi		1	non	non	oui	oui	topologique	David est hissé sur le pavois
+71H513	en	lieu	in	Jerusalem		1	non	non	oui	oui	generique	David settles in Jerusalem
+71H8837	en	lieu	at	accession	accession	1	non	non	oui	oui	generique	David rejoices at Solomon 's accession to the throne
+71H911	en	lieu	before	David		1	non	non	oui	oui	specifique	the Israelites lead Abishag before David
+71H9111	en	lieu	before	David		1	non	non	oui	oui	specifique	Bathsheba leads Abishag before David
+71I13	en	lieu	before	Solomon		1	non	non	oui	oui	specifique	Bathsheba comes before Solomon
+71I14	fr	lieu	devant	Bethsabée		1	non	non	oui	oui	specifique	Salomon s' incline devant Bethsabée
+71I15	en	lieu	at	hand		1	non	non	oui	oui	generique	Bathsheba enthroned at Solomon 's right hand
+71I311	en	lieu	on	altar		1	non	non	oui	oui	topologique	Solomon offers sacrifices on the altar at Gibeon
+71I3111	en	lieu	in,on	altar,presence	presence	2	non	non	oui	oui	generique	Solomon offers sacrifices on the altar at Gibeon , in the presence of the Israelites
+71I3131	en	lieu	before	Ark		1	non	non	oui	oui	specifique	Solomon offers sacrifices before the Ark of the Covenant
+71I3131	fr	lieu	devant	arche		1	non	non	oui	oui	specifique	Salomon offre des sacrifices devant l' arche de l' alliance
+71I333	en	lieu	at	side		1	non	non	oui	oui	generique	the queen of Sheba enthroned at Solomon 's side
+71I411	en	lieu	in	Egypt		1	non	non	oui	oui	generique	Solomon buys horses in Egypt
+71L143	en	lieu	in	construction	construction	1	non	non	oui	oui	generique	Jehoshaphat joins Ahaziah of Israel in the construction of a fleet at Ezion-gaber
+71L2744	en	lieu	in	battle		1	non	non	oui	oui	generique	in the battle of Megiddo , Josiah is struck by Egyptian arrows
+71M64	fr	lieu	sur	main		1	non	non	oui	oui	topologique	Élisée versant de l' eau sur les mains d' Élie
+71N16111	fr	lieu	sur	Élisée		1	non	non	oui	oui	topologique	Naamân est renseigné sur Élisée
+71N34	fr	lieu	dans	ville		1	non	non	oui	oui	generique	Élisée conduit les Syriens aveugles dans la ville de Samarie
+71O342	fr	lieu	dans	Égypte		1	non	non	oui	oui	generique	Isaïe condamnant la confiance de Juda dans l' Égypte
+71O76623	en	lieu	in	prison		1	non	non	oui	oui	generique	Jeremiah is put in prison
+71O76625	fr	lieu	devant	cour		1	non	non	oui	oui	specifique	Jérémie est amené devant la cour de la prison
+71O76626	fr	lieu	dans	cachot		1	non	non	oui	oui	generique	les princes jettent Jérémie dans un cachot
+71O7831	en	lieu	in	idolatry	idolatry	1	non	oui	non	oui	generique	the Jews in Egypt persist in idolatry
+71O7831	fr	lieu	dans	idolâtrie	idolâtrie	1	non	non	oui	oui	generique	les Juifs en Égypte persistent dans l' idolâtrie
+71O9241	fr	lieu	dans	enceinte		1	non	non	oui	oui	generique	Ézéchiel perce un trou dans l' enceinte de la ville
+71Q222	en	lieu	in	quarter		1	non	non	oui	oui	generique	Esther is given special treatment in the women 's quarters of Ahasuerus ' palace
+71S31	en	lieu	at	Edom		1	non	non	oui	oui	generique	Obadiah prophesying at Edom
+71S521	en	lieu	in	Zion		1	non	non	oui	oui	generique	' blow the trumpet in Zion '
+71T33	en	lieu	at	night	night	1	non	non	oui	oui	generique	Tobit buries a dead man at night
+71U425	en	lieu	in	fountain		1	non	non	oui	oui	generique	Judith bathing in a fountain at night
+71U425	fr	lieu	dans	fontaine		1	non	non	oui	oui	generique	la nuit Judith se baigne dans une fontaine
+71U433	en	lieu	before	Judith		1	non	non	oui	oui	specifique	Achior kneels before Judith
+71U433	fr	lieu	devant	Judith		1	non	non	oui	oui	specifique	Achior s' agenouille devant Judith
+71Z18	fr	lieu	devant	roi		1	non	non	oui	oui	specifique	Alkime accuse Judas Maccabée devant le roi Démétrius
+73A573	en	lieu	before	priest		1	non	non	oui	oui	specifique	Mary drinking the water of ordeal before the high priest
+73B65	en	lieu	on	flight	flight	1	non	non	oui	oui	topologique	rest on the flight into Egypt
+73B691	en	lieu	on	return	return	1	non	non	oui	oui	topologique	rest on the return of the Holy Family to Israel
+73C1338	fr	lieu	sur	plat		1	non	non	oui	oui	topologique	la tête de Jean Baptiste reposant sur un plat
+73C13531	fr	lieu	sur	ordre	ordre	1	non	non	oui	oui	topologique	les ossements de Jean Baptiste sont brûlés sur ordre de Julien l' Apostat
+73C31	en	lieu	on	Sea		1	non	non	oui	oui	topologique	story of Christ stilling the storm on the Sea of Galilee
+73C32	en	lieu	on	water		1	non	non	oui	oui	topologique	story of Christ walking on the water , ' Navicella '
+73C32	fr	lieu	sur	eau		1	non	non	oui	oui	topologique	histoire de Jésus-Christ marchant sur les eaux , ' Navicella '
+73C324	fr	lieu	dans	eau		1	non	non	oui	oui	generique	Jésus-Christ sauve Pierre qui s' enfonçait dans l' eau
+73C71112	en	lieu	in	Christ		1	non	non	oui	oui	generique	Andrew recognizes in Christ the Messiah
+73C7216	en	lieu	at	night	night	1	non	non	oui	oui	generique	Christ talking with Nicodemus at night
+73C72322	en	lieu	in	middle,temple		2	non	non	oui	oui	generique	Christ is teaching in the temple in the middle of the feast of Tabernacles
+73C732	en	lieu	in	temple		1	non	non	oui	oui	generique	Christ preaching in the temple
+73C733	en	lieu	in	house		1	non	non	oui	oui	generique	Christ preaching in a house
+73C733	fr	lieu	dans	maison		1	non	non	oui	oui	generique	Jésus-Christ prêchant dans une maison
+73C734	en	lieu	in	open	open	1	non	non	oui	oui	generique	Christ preaching in the open
+73C7476	en	lieu	on	earth		1	non	non	oui	oui	topologique	Christ brings division on earth
+73D3531	en	lieu	in	palace		1	non	non	oui	oui	generique	in Caiaphas ' palace Christ is mocked by Jews
+73D3531	fr	lieu	dans	palais		1	non	non	oui	oui	generique	les Juifs insultent Jésus-Christ dans le palais de Caïphe
+73D3532	en	lieu	in	palace		1	non	non	oui	oui	generique	in Pilate 's palace Christ is mocked by soldiers
+73D522	en	lieu	near	cross		1	non	non	oui	oui	specifique	Christ standing near the cross
+73D551	fr	lieu	sur	croix		1	non	non	oui	oui	topologique	élévation de la croix sur laquelle Jésus-Christ est déjà fixé
+73D67141	en	lieu	in	cup		1	non	non	oui	oui	generique	angel catching Christ 's blood in cup
+73D67141	fr	lieu	dans	coupe		1	non	non	oui	oui	generique	un , ou des , ange recueillant le sang de Jésus-Christ dans des coupes
+73D7222	en	lieu	at	foot		1	non	non	oui	oui	generique	the dead Christ lying at Mary 's feet
+73D92	fr	lieu	dans	enfer		1	non	non	oui	oui	generique	Jésus-Christ entre dans l' enfer
+73D931	en	lieu	in	hell		1	non	non	oui	oui	generique	Christ preaching in hell
+73E3731	en	lieu	on	shore,water		2	non	non	oui	oui	topologique	Peter walking on the water towards Christ on the shore
+73E413	en	lieu	on	Mount		1	non	non	oui	oui	topologique	Christ blessing the apostles on the Mount of Olives
+73E413	fr	lieu	sur	mont		1	non	non	oui	oui	topologique	Jésus-Christ bénissant les apôtres sur le mont des Oliviers
+73E752	en	lieu	at	tomb		1	non	non	oui	oui	generique	the apostles keep watch at Mary 's tomb
+73F21531	en	lieu	in	Rome		1	non	non	oui	oui	generique	Peter preaching in Rome
+73F2168	en	lieu	in	tomb		1	non	non	oui	oui	generique	Peter is buried in the tomb of Marcellus
+73F2168	fr	lieu	dans	tombe		1	non	non	oui	oui	generique	Pierre est enterré dans la tombe de Marcellus
+73F2221	en	lieu	in	synagogue		1	non	non	oui	oui	generique	Paul preaches in the synagogue of Damascus
+73F2221	fr	lieu	dans	synagogue		1	non	non	oui	oui	generique	Paul prêche dans la synagogue de Damas
+73F2223	fr	lieu	dans	corbeille		1	non	non	oui	oui	generique	les disciples descendent Paul dans une corbeille de la muraille de la ville
+73F223362	en	lieu	before	Gallio		1	non	non	oui	oui	specifique	Jews bring Paul before Gallio , the proconsul
+73F223362	fr	lieu	devant	Gallion		1	non	non	oui	oui	specifique	les Juifs amènent Paul devant Gallion , le proconsul
+73F22342	en	lieu	in	Ephesus		1	non	non	oui	oui	generique	Paul preaching in Ephesus
+73F223421	en	lieu	in	synagogue		1	non	oui	non	oui	generique	Paul preaching in the synagogue in Ephesus
+73F223421	fr	lieu	dans	synagogue		1	non	non	oui	oui	generique	Paul prêchant dans la synagogue d' Éphèse
+73F223422	en	lieu	in	school		1	non	non	oui	oui	generique	Paul preaching in Tyrannus ' school
+73F223422	fr	lieu	dans	école		1	non	non	oui	oui	generique	Paul prêchant dans l' école de Tyrannos
+73F223441	en	lieu	in	public	public	1	non	non	oui	oui	generique	the Ephesians burn the exorcists ' books in public
+73F22366	fr	lieu	devant	Félix		1	non	non	oui	oui	specifique	Paul est accusé devant Félix par Tertullus
+73F2341	en	lieu	in	theatre		1	non	non	oui	oui	generique	John heals an old woman in the theatre of Ephesus
+73F2341	fr	lieu	dans	théâtre		1	non	non	oui	oui	generique	Jean guérit une vieille femme dans le théâtre d' Éphèse
+73F2441	en	lieu	on	stone		1	non	non	oui	oui	topologique	the corpse of James is laid on a stone
+73F2441	fr	lieu	sur	pierre		1	non	non	oui	oui	topologique	le corps de Jacques est posé sur une pierre
+73F252116	en	lieu	in	city		1	non	non	oui	oui	generique	Andrew founds a church in the city
+73F252116	fr	lieu	dans	cité		1	non	non	oui	oui	generique	André fonde une église dans la cité
+73F2632	en	lieu	in	chariot		1	non	non	oui	oui	generique	Philip meets the Eunuch , who is travelling in a chariot
+73F2954	fr	lieu	dans	fournaise		1	non	non	oui	oui	generique	Thomas est jeté dans une fournaise
+73F3443	en	lieu	in	Jerusalem		1	non	non	oui	oui	generique	Matthias buried in Jerusalem
+73G2211	en	lieu	on	throne		1	non	non	oui	oui	topologique	the Lamb takes the book from him who sits on the throne
+73G47	en	lieu	on	sea		1	non	non	oui	oui	topologique	the conquerors of the beast , holding harps , stand on the sea of glass
+91C11	en	lieu	in	Tartarus		1	non	non	oui	oui	generique	the Titans imprisoned in Tartarus
+91C11	fr	lieu	dans	Tartare		1	non	non	oui	oui	generique	les Titans sont enfermés dans le Tartare
+91C214	fr	lieu	sous	volcan		1	non	non	oui	oui	specifique	les Géants sont ensevelis sous des volcans
+91C412	fr	lieu	sur	mont		1	non	non	oui	oui	topologique	les Aloïdes pour atteindre l' Olympe entassent le mont Pélion sur le mont Ossa
+91E6113	fr	lieu	sur	terre		1	non	non	oui	oui	topologique	Pandore est portée sur terre par Mercure
+92B151	en	lieu	in	scale		1	non	non	oui	oui	generique	Jupiter weighing fates in the scales
+92B151	fr	lieu	dans	balance		1	non	non	oui	oui	generique	Jupiter pèse les destinées humaines dans la balance
+92B326	en	lieu	in	guise	guise	1	non	non	oui	oui	generique	Apollo , in the guise of a shepherd , seduces Isse
+92M1331	en	lieu	at	fountain		1	non	non	oui	oui	generique	Ceres meets the daughters of Celeus at a fountain
+93E85	fr	lieu	dans	récipient		1	non	non	oui	oui	generique	les Danaïdes versant de l' eau dans un récipient perforé
+94A54	en	lieu	in	Libya		1	non	non	oui	oui	generique	the Argonauts stranded in Libya
+94B155	en	lieu	on	Arion		1	non	non	oui	oui	topologique	Adrastus escapes on Arion , the winged horse
+94B155	fr	lieu	sur	Aréion		1	non	non	oui	oui	topologique	Adraste s' échappe sur Aréion , le coursier ailé
+94B1613	en	lieu	on	hearing	hearing	1	non	non	oui	oui	topologique	Eurydice , wife of Creon , kills herself on hearing of Haemon 's death
+94D211	en	lieu	on	ship		1	non	non	oui	oui	topologique	Tenes , who hurls a rock on the ships , is killed by Achilles
+94E211	en	lieu	in	temple		1	non	non	oui	oui	generique	Achilles kills Troilus in the temple of Apollo
+94E211	fr	lieu	dans	temple		1	non	non	oui	oui	generique	Achille tue Troïlus dans le temple d' Apollon
+94E231	en	lieu	in	tent		1	non	non	oui	oui	generique	gold is found in Palamedes ' tent
+94E231	fr	lieu	dans	tente		1	non	non	oui	oui	generique	de l' or est trouvé dans la tente de Palamède
+94F4221	en	lieu	in	hand		1	non	non	oui	oui	generique	Venus is wounded in the hand by Diomedes
+94F42221	en	lieu	in	temple		1	non	non	oui	oui	generique	Aeneas is cured in Apollo 's temple
+94F42221	fr	lieu	dans	temple		1	non	non	oui	oui	generique	Énée est guéri dans le temple d' Apollon
+94F53	en	lieu	in	presence	presence	1	non	non	oui	oui	generique	Hector rebukes Paris in Helen 's presence
+94F831	fr	lieu	sur	corps		1	non	non	oui	oui	topologique	Achille pleurant sur le corps de Patrocle
+94G531	en	lieu	in	temple		1	non	non	oui	oui	generique	Achilles is killed by Paris in the temple of Apollo
+94H243	en	lieu	on	tomb		1	non	non	oui	oui	topologique	Polyxena is sacrificed by Neoptolemus on Achilles ' tomb
+94H243	fr	lieu	sur	tombe		1	non	non	oui	oui	topologique	Polyxène est immolée sur la tombe d' Achille par Néoptolème
+94I1811	fr	lieu	dans	mer		1	non	non	oui	oui	generique	les Sirènes se précipitent dans la mer
+94I223	fr	lieu	sur	île		1	non	non	oui	oui	topologique	Ulysse est jeté sur l' île de Schéria
+94K21	en	lieu	in	storm		1	non	non	oui	oui	generique	Menelaus ' ship caught in a storm
+94K21	fr	lieu	dans	tempête		1	non	non	oui	oui	generique	le vaisseau de Ménélas est pris dans une tempête
+94M35	fr	lieu	dans	labyrinthe		1	non	non	oui	oui	generique	Thésée , tenant la pelote de fil , avance dans le Labyrinthe
+94M4211	en	lieu	on	Acropolis		1	non	non	oui	oui	topologique	Theseus sacrifices the bull of Marathon on the Acropolis
+94M4211	fr	lieu	sur	Acropole		1	non	non	oui	oui	topologique	Thésée sacrifie le taureau de Marathon sur l' Acropole
+94O681	fr	lieu	dans	Hèbre		1	non	non	oui	oui	generique	les femmes de Thrace jettent la tête d' Orphée dans l' Hèbre
+94S312	en	lieu	on	Pegasus		1	non	non	oui	oui	topologique	Bellerophon flying on Pegasus
+94S312	fr	lieu	sur	Pégase		1	non	non	oui	oui	topologique	Bellérophon volant sur Pégase
+96A3431	en	lieu	in	cave		1	non	non	oui	oui	generique	Mithra , usually standing in a cave , stabs a bull with a dagger
+96D(ANNA)53	en	lieu	in	dream	dream	1	non	non	oui	oui	generique	the ghost of Dido warns Anna in a dream for the jealousy of Lavinia
+96D(DIDO)51	en	lieu	in	dream	dream	1	non	non	oui	oui	generique	Dido 's murdered husband , Sichaius , appears to her in a dream
+98B(ALEXANDER THE GREAT)5131	en	lieu	in	dream	dream	1	non	non	oui	oui	generique	Jaddus , the high priest of Jerusalem , appears in a dream to Alexander
+98B(NERO)42	en	lieu	in,on	favour,pretence	favour,pretence	2	non	non	oui	oui	topologique	Nero divorces Octavia on pretence of barrenness in favour of Poppaea Sabina
+98B(PINDAR)11	en	lieu	at	birth	birth	1	non	non	oui	oui	generique	at the birth of Pindar a swarm of bees surrounds him
+98B(SOCRATES)61	fr	lieu	sur	tête		1	non	non	oui	oui	topologique	Xanthippe répand de l' eau sur la tête de Socrate
+98C(LUCRETIA)683	en	lieu	on	way	way	1	non	non	oui	oui	topologique	Lucretia 's body is displayed on the way to the Roman Forum

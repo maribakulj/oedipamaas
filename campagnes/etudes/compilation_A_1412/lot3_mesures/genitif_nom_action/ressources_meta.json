@@ -1,0 +1,38 @@
+{
+ "n_msl": 17739,
+ "rels_msl": {
+  "agent": 3043,
+  "material": 114,
+  "event": 8158,
+  "instrument": 813,
+  "location": 288,
+  "by-means-of": 1273,
+  "undergoer": 878,
+  "property": 318,
+  "result": 1439,
+  "state": 528,
+  "uses": 740,
+  "destination": 17,
+  "body-part": 43,
+  "vehicle": 87
+ },
+ "n_nomlex_entries": 5089,
+ "n_nomlex_verbnom": 3573,
+ "n_fra_noms": 44568,
+ "n_dbn": 94687,
+ "n_noun_syn": 82115,
+ "n_noun_index": 117798,
+ "nomlex_types": {
+  "VERB-NOM": 3573,
+  "SUBJECT": 1349,
+  "OBJECT": 93,
+  "IND-OBJ": 13,
+  "P-OBJ": 29,
+  "VERB-PART": 89,
+  "OBJECT-PART": 4,
+  "SUBJECT-PART": 4,
+  "COMP": 3,
+  "INSTRUMENT": 17,
+  "P-OBJ-PART": 2
+ }
+}

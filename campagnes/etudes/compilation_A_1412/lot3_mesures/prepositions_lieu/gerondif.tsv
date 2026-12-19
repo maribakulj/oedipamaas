@@ -1,0 +1,7 @@
+N	L	statut_index	pertes_reel	pertes_sans_lieu	pertes_sans_instrument	pertes_sans_lieu_ni_instrument	change_sans_lieu	change_sans_instrument
+11H(NICHOLAS)55	en	partielle	[]	[]	[]	[]	non	non
+42D213	en	partielle	[calling,for]	[calling,for]	[calling,for]	[calling,for]	non	non
+43C734	en	partielle	[]	[]	[with]	[with]	non	oui
+73C133	en	partielle	[during]	[during]	[during]	[during]	non	non
+73C72216	en	partielle	[]	[in]	[]	[in]	oui	non
+73D16	en	partielle	[over]	[over]	[over]	[over]	non	non

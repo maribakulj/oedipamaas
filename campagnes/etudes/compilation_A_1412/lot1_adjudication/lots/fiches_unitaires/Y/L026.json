@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L026",
+    "notation": "49D52",
+    "langue": "fr"
+  },
+  "annotateur": "Y",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "49D5",
+      "mots": "tracer des figures, mesurer, calculer",
+      "description": "le parent « tracer des figures, mesurer, calculer », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement : mesurer (sans participant dit)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:mesurer",
+            "marque": "difference",
+            "mots": "mesurer"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), mesurer)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé. Φ ne dit que l'événement ; l'agent non dit n'est pas écrit (5.6, comme les êtres transformés de 97I). Le parent « tracer des figures, mesurer, calculer » ne l'implique pas : différence. Le parent énumère « mesurer » avec d'autres termes : il ne l'implique pas seul."
+}

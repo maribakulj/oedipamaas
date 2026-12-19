@@ -1,0 +1,27 @@
+a1	rattachement erroné après virgule, X complément du vrai porteur : admis par m1-m9 (contre-exemple)	dans	attendu dans	ok
+a2	rattachement erroné contigu (forme de 71C1291 fr) : admis (contre-exemple)	dans	attendu dans	ok
+a3	proposition participiale entre les termes (forme de 94L421 fr) : admis (contre-exemple)	dans	attendu dans	ok
+a4	énumération lue en apposition : admis (contre-exemple, H-A/H-L_M1)	dans	attendu dans	ok
+a5	coordination + apposition plurielle (forme de 71F832 fr) : admis (le groupe identifié au premier conjoint)	dans	attendu dans	ok
+a6	référence sans parenthèse (« : », nummod) : admis ; m7 (b) et m8 (dep) sont les seuls gardes	dans	attendu dans	ok
+a7	témoin : 71R31 en tel que lu (« ( », dep) : hors	hors	attendu hors	ok
+a8	témoin : « Pierre, un soldat et une servante » (conj sur J) : hors	hors	attendu hors	ok
+b1	S-1 : Q_s face à F (« le roi S ») : Q_s plus forte	incluse	attendu incluse	ok
+b2	S-1 : F face à Φ_app (une variable) : équivalentes	equivalentes	attendu equivalentes	ok
+b3	a1/a2 : F face à Φ (le nom sur le vrai porteur) : incomparables, F ⋢ Φ (une perte)	incomparables	attendu incomparables	ok
+b4	a1/a2 : Q_s (avant fusion) face au même Φ : incomparables aussi (la perte précède la fusion)	incomparables	attendu incomparables	ok
+b5	71R321 fr : F face à Φ (la nuit et Néhémie, deux référents) : incluse stricte, renforcement sans note	incluse	attendu incluse	ok
+b6	a5 : F face à Φ (les deux fils) : contient (Φ ⊑ F, F ⋢ Φ : une perte)	contient	attendu contient	ok
+c1	S-2 jumeau : Q_s	contradictoire	attendu contradictoire	ok
+c2	S-2 jumeau : F	etablie	attendu etablie	ok
+c3	deux noms documentés distincts dans la classe : Q_s	contradictoire	attendu contradictoire	ok
+c4	deux noms documentés distincts dans la classe : F	etablie	attendu etablie	ok
+c5	S-4 : Q_s (réfutation locale par le meme)	ecartee	attendu ecartee	ok
+c6	S-4 : F (aucune substitution, ni écartée ni certifiée)	inconnue	attendu inconnue	ok
+c7	S-3 sans distinction : Q_s	etablie	attendu etablie	ok
+c8	S-3 sans distinction : F	etablie	attendu etablie	ok
+c9	C23 distincts : chaîne coréférente avec distinction interne	non_certifiee(ecartee)	attendu non_certifiee(contradictoire)	ÉCART
+c10	C23 distincts : une seule classe, sans distinction	non_certifiee(inconnue)	attendu non_certifiee(inconnue)	ok
+c11	C23 distincts : trois classes	non_certifiee(ecartee)	attendu non_certifiee(inconnue)	ÉCART
+c12	C23 nombre : deux nombres dans la classe	non_certifiee(contradictoire)	attendu non_certifiee(contradictoire)	ok
+c13	C23 nombre : deux classes	non_certifiee(ecartee)	attendu non_certifiee(inconnue)	ÉCART

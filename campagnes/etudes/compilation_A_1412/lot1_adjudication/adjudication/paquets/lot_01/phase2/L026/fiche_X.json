@@ -1,0 +1,39 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "L026",
+  "notation": "49D52",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'événement « mesurer », sans participant dit",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:mesurer",
+      "marque": "difference",
+      "mots": "mesurer"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "evenement(v(e), mesurer)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : un verbe ou un nom d'action seul. Le libellé ne nomme aucune figure : Φ est un événement nu, sans rôle (5.6) ; aucune sœur ni le parent ne le contient, donc différence."
+}

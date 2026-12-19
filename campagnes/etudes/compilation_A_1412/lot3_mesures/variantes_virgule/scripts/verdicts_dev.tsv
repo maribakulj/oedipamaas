@@ -1,0 +1,18 @@
+11H(KILIAN)68	en	variantes	« death » ou « deathbed » du saint ; Q_s exige les deux sur un même référent : sûre, d'un rappel à peu près nul
+13D2	fr	variantes	transformation ou métamorphose d'une personne
+13D41	fr	variantes	potion ou philtre d'amour (en « love potion, philtre »)
+11H(JOHN OF GOD)	en	sure_apposition	Jean de Dieu est le fondateur ; exclue par d4 et d6 (X a un génitif)
+11H(JOHN OF GOD)	fr	sure_apposition	idem
+11I62(AARON)2	en	sure_variantes	patron ou intercesseur ; exclue par d5 (X n'est pas la racine)
+11I62(ADAM)1	en	sure_variantes	fondateur ou initiateur ; exclue par d5
+31A26212	fr	perte	« un genou plié » : construction absolue, deux parties du corps distinctes
+33A34	en	perte	apposition mal rattachée : « orator » est la personne, non le groupe (X objet, non racine)
+33C32	fr	perte	apposition mal rattachée : « rôdeur » est le poursuivant, non la femme (X complément, non racine)
+33C3211	fr	sure_variantes	rivalité ; lutte pour la culotte ; « andouille » (segments après « ; »)
+42D119	fr	perte	« la proposition rejetée » glose la situation, non le refus
+71E11341	fr	perte	apposition mal rattachée : « fils » est Gershom, non la naissance (X a un génitif)
+71O7121	fr	perte	la Vierge est le contenu de la vision, non la vision (« : »)
+73B6411	en	perte	le fils n'est pas la fuite (« : »)
+73B6411	fr	perte	idem
+92D151	fr	perte	« la Puissance de l'Amour » glose la scène, non le fort (après « ; »)
+92L32(ECHO)	en	sure_apposition	Écho est une nymphe (« : »)

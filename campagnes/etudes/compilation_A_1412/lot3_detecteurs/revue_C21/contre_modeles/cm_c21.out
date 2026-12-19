@@ -1,0 +1,306 @@
+
+== CM1 : co_agent (guide § 3.5), en, 71H1441
+  libellé (en) : « David speaks with Goliath »
+  Q_s = [nom(v(e_1_1),['DAVID']),nom(v(e_1_4),['GOLIATH']),evenement(v(v_1_2),speak),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),instrument,v(e_1_4)),distincts(v(e_1_1),v(e_1_4))]
+  raisons du lecteur : []
+ Référence (le libellé lu comme un texte) :
+  texte (en) : « David speaks with Goliath »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_4,nom_propre,pn_1_4_4)
+    evenement(v_1_2,speak,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_4)
+    nom(n_e_1_1,e_1_1,'David',pn_1_1_1)
+    nom(n_e_1_4,e_1_4,'Goliath',pn_1_4_4)
+  => statut de Q_s sur G : etablie_sous_hypotheses (complet)
+     première preuve : preuve(q,[noyau('noyau 0.4'),connaissances('adapte_0_4(c21 1 (gen 1, clé normalisée) ; [exhaustivite(convention_d30),individus(convention_cle),langue(en),langue(fr),wolf(convention_d30)] ; [sens/3-10250,sous/2-10267,inclus/2-10268,cle_de_nom/2-10269,alias/2-10271,distincts_documentes/3-10270])'),graphe(cbca4a616b3a5d02c7ae68a4f6fbc84926d30291),langues(en,en)],figuration,[v(e_1_1)-e_1_1,v(e_1_4)-e_1_4,v(v_1_2)-v_1_2],[j([1],nom(v(e_1_1),['DAVID']),appui(n_e_1_1,e_1_1,pn_1_1_1,designation('DAVID',cle('DAVID'),[[cle('DAVID')]]))),j([2],nom(v(e_1_4),['GOLIATH']),appui(n_e_1_4,e_1_4,pn_1_4_4,designation('GOLIATH',cle('GOLIATH'),[[cle(…)]]))),j([3],evenement(v(v_1_2),speak),appui(v_1_2,v_1_2,p_1_2,couverture(speak,speak,[[…]]))),j([4],role(v(v_1_2),agent,v(e_1_1)),appui(role(v_1_2,agent,e_1_1),e_1_1,p_1_2,egal)),j([5],role(v(…),instrument,v(…)),appui(role(…,…,…),e_1_4,p_1_2,egal)),j([…],distincts(…,…),contrainte(…))],[hyp(identite,distinction_supposee(v(e_1_1),v(e_1_4),['DAVID'],['GOLIATH']))])
+ Contre-modèle :
+  texte (en) : « David speaks with Saul, with Goliath in the background. »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_10,background,pn_1_10_10)
+    entite(e_1_4,nom_propre,pn_1_4_4)
+    entite(e_1_7,nom_propre,pn_1_7_7)
+    evenement(v_1_2,speak,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_4)
+    role(v_1_2,instrument,e_1_7)
+    nom(n_e_1_1,e_1_1,'David',pn_1_1_1)
+    nom(n_e_1_4,e_1_4,'Saul',pn_1_4_4)
+    nom(n_e_1_7,e_1_7,'Goliath',pn_1_7_7)
+    relation(r_1_10,e_1_7,in,e_1_10,p_1_10)
+  => statut de Q_s sur G : etablie_sous_hypotheses (complet)
+     première preuve : preuve(q,[noyau('noyau 0.4'),connaissances('adapte_0_4(c21 1 (gen 1, clé normalisée) ; [exhaustivite(convention_d30),individus(convention_cle),langue(en),langue(fr),wolf(convention_d30)] ; [sens/3-10250,sous/2-10267,inclus/2-10268,cle_de_nom/2-10269,alias/2-10271,distincts_documentes/3-10270])'),graphe('6720ca87e0fdf922a70258e764c962436d7aa89f'),langues(en,en)],figuration,[v(e_1_1)-e_1_1,v(e_1_4)-e_1_7,v(v_1_2)-v_1_2],[j([1],nom(v(e_1_1),['DAVID']),appui(n_e_1_1,e_1_1,pn_1_1_1,designation('DAVID',cle('DAVID'),[[cle('DAVID')]]))),j([2],nom(v(e_1_4),['GOLIATH']),appui(n_e_1_7,e_1_7,pn_1_7_7,designation('GOLIATH',cle('GOLIATH'),[[cle(…)]]))),j([3],evenement(v(v_1_2),speak),appui(v_1_2,v_1_2,p_1_2,couverture(speak,speak,[[…]]))),j([4],role(v(v_1_2),agent,v(e_1_1)),appui(role(v_1_2,agent,e_1_1),e_1_1,p_1_2,egal)),j([5],role(v(…),instrument,v(…)),appui(role(…,…,…),e_1_7,p_1_2,egal)),j([…],distincts(…,…),contrainte(…))],[hyp(identite,distinction_supposee(v(e_1_1),v(e_1_4),['DAVID'],['GOLIATH']))])
+  Φ (lecture admissible, guide v2.1) : speak(e), agent(e, David), co_agent(e, Goliath) : Goliath est l'interlocuteur. Dans la scène, David parle à Saül ; Goliath, au fond, ne participe pas : Φ fausse.
+ Témoin (sans la préposition devant X) :
+  texte (en) : « David speaks with Saul. Goliath is in the background. »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_4,nom_propre,pn_1_4_4)
+    entite(e_2_1,nom_propre,pn_2_1_1)
+    entite(e_2_5,background,pn_2_5_5)
+    evenement(v_1_2,speak,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_4)
+    nom(n_e_1_1,e_1_1,'David',pn_1_1_1)
+    nom(n_e_1_4,e_1_4,'Saul',pn_1_4_4)
+    nom(n_e_2_1,e_2_1,'Goliath',pn_2_1_1)
+  => statut de Q_s sur G : inconnue (complet)
+     éléments : [partiel([[1]-nom(v(e_1_1),['DAVID']),[2]-nom(v(e_1_4),['GOLIATH']),[3]-evenement(v(v_1_2),speak),[4]-role(v(v_1_2),agent,v(e_1_1)),[5]-role(v(v_1_2),instrument,v(e_1_4))],[])]
+
+== CM2 : co_agent (guide § 3.5), fr, 71C112
+  libellé (fr) : « Abraham dialoguant avec Dieu »
+  Q_s = [nom(v(e_1_1),['ABRAHAM']),nom(v(e_1_4),['DIEU']),evenement(v(v_1_2),dialoguer),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),instrument,v(e_1_4)),distincts(v(e_1_1),v(e_1_4))]
+  raisons du lecteur : []
+ Référence (le libellé lu comme un texte) :
+  texte (fr) : « Abraham dialoguant avec Dieu »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_4,nom_propre,pn_1_4_4)
+    evenement(v_1_2,dialoguer,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_4)
+    nom(n_e_1_1,e_1_1,'Abraham',pn_1_1_1)
+    nom(n_e_1_4,e_1_4,'Dieu',pn_1_4_4)
+  => statut de Q_s sur G : etablie_sous_hypotheses (complet)
+     première preuve : preuve(q,[noyau('noyau 0.4'),connaissances('adapte_0_4(c21 1 (gen 1, clé normalisée) ; [exhaustivite(convention_d30),individus(convention_cle),langue(en),langue(fr),wolf(convention_d30)] ; [sens/3-10250,sous/2-10267,inclus/2-10268,cle_de_nom/2-10269,alias/2-10271,distincts_documentes/3-10270])'),graphe('526e46fa7125d5d29a40375c35b258d00c612ae9'),langues(fr,fr)],figuration,[v(e_1_1)-e_1_1,v(e_1_4)-e_1_4,v(v_1_2)-v_1_2],[j([1],nom(v(e_1_1),['ABRAHAM']),appui(n_e_1_1,e_1_1,pn_1_1_1,designation('ABRAHAM',cle('ABRAHAM'),[[cle('ABRAHAM')]]))),j([2],nom(v(e_1_4),['DIEU']),appui(n_e_1_4,e_1_4,pn_1_4_4,designation('DIEU',cle('DIEU'),[[cle(…)]]))),j([3],evenement(v(v_1_2),dialoguer),appui(v_1_2,v_1_2,p_1_2,couverture(dialoguer,dialoguer,[[…]]))),j([4],role(v(v_1_2),agent,v(e_1_1)),appui(role(v_1_2,agent,e_1_1),e_1_1,p_1_2,egal)),j([5],role(v(…),instrument,v(…)),appui(role(…,…,…),e_1_4,p_1_2,egal)),j([…],distincts(…,…),contrainte(…))],[hyp(identite,distinction_supposee(v(e_1_1),v(e_1_4),['ABRAHAM'],['DIEU']))])
+ Contre-modèle :
+  texte (fr) : « Abraham dialoguant avec un ange, avec Dieu dans les nuées »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_11,nuée,pn_1_11_11)
+    entite(e_1_5,ange,pn_1_5_5)
+    entite(e_1_8,nom_propre,pn_1_8_8)
+    evenement(v_1_2,dialoguer,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_5)
+    role(v_1_2,instrument,e_1_8)
+    nom(n_e_1_1,e_1_1,'Abraham',pn_1_1_1)
+    nom(n_e_1_8,e_1_8,'Dieu',pn_1_8_8)
+    relation(r_1_11,e_1_8,dans,e_1_11,p_1_11)
+  => statut de Q_s sur G : etablie_sous_hypotheses (complet)
+     première preuve : preuve(q,[noyau('noyau 0.4'),connaissances('adapte_0_4(c21 1 (gen 1, clé normalisée) ; [exhaustivite(convention_d30),individus(convention_cle),langue(en),langue(fr),wolf(convention_d30)] ; [sens/3-10250,sous/2-10267,inclus/2-10268,cle_de_nom/2-10269,alias/2-10271,distincts_documentes/3-10270])'),graphe('0065085311d108f0c75066b0cb228af5c480b5c4'),langues(fr,fr)],figuration,[v(e_1_1)-e_1_1,v(e_1_4)-e_1_8,v(v_1_2)-v_1_2],[j([1],nom(v(e_1_1),['ABRAHAM']),appui(n_e_1_1,e_1_1,pn_1_1_1,designation('ABRAHAM',cle('ABRAHAM'),[[cle('ABRAHAM')]]))),j([2],nom(v(e_1_4),['DIEU']),appui(n_e_1_8,e_1_8,pn_1_8_8,designation('DIEU',cle('DIEU'),[[cle(…)]]))),j([3],evenement(v(v_1_2),dialoguer),appui(v_1_2,v_1_2,p_1_2,couverture(dialoguer,dialoguer,[[…]]))),j([4],role(v(v_1_2),agent,v(e_1_1)),appui(role(v_1_2,agent,e_1_1),e_1_1,p_1_2,egal)),j([5],role(v(…),instrument,v(…)),appui(role(…,…,…),e_1_8,p_1_2,egal)),j([…],distincts(…,…),contrainte(…))],[hyp(identite,distinction_supposee(v(e_1_1),v(e_1_4),['ABRAHAM'],['DIEU']))])
+  Φ (lecture admissible, guide v2.1) : dialoguer(e), agent(e, Abraham), co_agent(e, Dieu). Dans la scène, l'interlocuteur est l'ange ; Dieu est dans les nuées : Φ fausse.
+ Témoin (sans la préposition devant X) :
+  texte (fr) : « Abraham dialoguant avec un ange ; Dieu dans les nuées »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_5,ange,pn_1_5_5)
+    entite(e_2_1,nom_propre,pn_2_1_1)
+    entite(e_2_4,nuée,pn_2_4_4)
+    evenement(v_1_2,dialoguer,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_5)
+    nom(n_e_1_1,e_1_1,'Abraham',pn_1_1_1)
+    nom(n_e_2_1,e_2_1,'Dieu',pn_2_1_1)
+    relation(r_2_4,e_2_1,dans,e_2_4,p_2_4)
+  => statut de Q_s sur G : inconnue (complet)
+     éléments : [partiel([[1]-nom(v(e_1_1),['ABRAHAM']),[2]-nom(v(e_1_4),['DIEU']),[3]-evenement(v(v_1_2),dialoguer),[4]-role(v(v_1_2),agent,v(e_1_1)),[5]-role(v(v_1_2),instrument,v(e_1_4))],[])]
+
+== CM3 : compagnon (guide § 3.6), fr, 71F452
+  libellé (fr) : « le prêtre Lévite part avec les Danites »
+  Q_s = [type(v(e_1_2),prêtre),nom(v(e_1_3),['LEVITE']),nom(v(e_1_7),['DANITES']),evenement(v(v_1_4),partir),role(v(v_1_4),agent,v(e_1_2)),role(v(v_1_4),instrument,v(e_1_7)),meme(v(e_1_2),v(e_1_3)),distincts(v(e_1_3),v(e_1_7))]
+  raisons du lecteur : []
+ Référence (le libellé lu comme un texte) :
+  texte (fr) : « le prêtre Lévite part avec les Danites »
+  assertions valides : []
+    entite(e_1_2,prêtre,pn_1_2_2)
+    entite(e_1_3,nom_propre,pn_1_3_3)
+    entite(e_1_7,nom_propre,pn_1_7_7)
+    evenement(v_1_4,partir,p_1_4)
+    role(v_1_4,agent,e_1_2)
+    role(v_1_4,instrument,e_1_7)
+    nom(n_e_1_3,e_1_3,'Lévite',pn_1_3_3)
+    nom(n_e_1_7,e_1_7,'Danites',pn_1_7_7)
+  => statut de Q_s sur G : etablie_sous_hypotheses (complet)
+     première preuve : preuve(q,[noyau('noyau 0.4'),connaissances('adapte_0_4(c21 1 (gen 1, clé normalisée) ; [exhaustivite(convention_d30),individus(convention_cle),langue(en),langue(fr),wolf(convention_d30)] ; [sens/3-10250,sous/2-10267,inclus/2-10268,cle_de_nom/2-10269,alias/2-10271,distincts_documentes/3-10270])'),graphe(c55c6c373e5a940702fd835516e709299bc1b895),langues(fr,fr)],figuration,[v(e_1_2)-e_1_2,v(e_1_3)-e_1_2,v(e_1_7)-e_1_7,v(v_1_4)-v_1_4],[j([1],type(v(e_1_2),prêtre),appui(e_1_2,e_1_2,pn_1_2_2,couverture(prêtre,prêtre,[[prêtre]]))),j([2],nom(v(e_1_3),['LEVITE']),appui(n_e_1_3,e_1_3,pn_1_3_3,designation('LEVITE',cle('LEVITE'),[[cle(…)]]))),j([3],nom(v(e_1_7),['DANITES']),appui(n_e_1_7,e_1_7,pn_1_7_7,designation('DANITES',cle('DANITES'),[[…]]))),j([4],evenement(v(v_1_4),partir),appui(v_1_4,v_1_4,p_1_4,couverture(partir,partir,[…]))),j([5],role(v(…),agent,v(…)),appui(role(…,…,…),e_1_2,p_1_4,egal)),j([…],role(…,…,…),appui(…,…,…,…)),j(…,…,…)|…],[hyp(identite,distinction_supposee(v(e_1_3),v(e_1_7),['LEVITE'],['DANITES']))])
+ Contre-modèle :
+  texte (fr) : « Le prêtre Lévite part sans eux, avec les Danites endormis dans la maison. »
+  assertions valides : []
+    entite(e_1_10,nom_propre,pn_1_10_10)
+    entite(e_1_14,maison,pn_1_14_14)
+    entite(e_1_2,prêtre,pn_1_2_2)
+    entite(e_1_3,nom_propre,pn_1_3_3)
+    evenement(v_1_4,partir,p_1_4)
+    role(v_1_4,agent,e_1_2)
+    role(v_1_4,instrument,e_1_10)
+    nom(n_e_1_10,e_1_10,'Danites',pn_1_10_10)
+    nom(n_e_1_3,e_1_3,'Lévite',pn_1_3_3)
+    propriete(q_1_11,e_1_10,endormettre,p_1_11)
+  => statut de Q_s sur G : etablie_sous_hypotheses (complet)
+     première preuve : preuve(q,[noyau('noyau 0.4'),connaissances('adapte_0_4(c21 1 (gen 1, clé normalisée) ; [exhaustivite(convention_d30),individus(convention_cle),langue(en),langue(fr),wolf(convention_d30)] ; [sens/3-10250,sous/2-10267,inclus/2-10268,cle_de_nom/2-10269,alias/2-10271,distincts_documentes/3-10270])'),graphe('73624a60c7ca5a3ce15bef385213576e6065649b'),langues(fr,fr)],figuration,[v(e_1_2)-e_1_2,v(e_1_3)-e_1_2,v(e_1_7)-e_1_10,v(v_1_4)-v_1_4],[j([1],type(v(e_1_2),prêtre),appui(e_1_2,e_1_2,pn_1_2_2,couverture(prêtre,prêtre,[[prêtre]]))),j([2],nom(v(e_1_3),['LEVITE']),appui(n_e_1_3,e_1_3,pn_1_3_3,designation('LEVITE',cle('LEVITE'),[[cle(…)]]))),j([3],nom(v(e_1_7),['DANITES']),appui(n_e_1_10,e_1_10,pn_1_10_10,designation('DANITES',cle('DANITES'),[[…]]))),j([4],evenement(v(v_1_4),partir),appui(v_1_4,v_1_4,p_1_4,couverture(partir,partir,[…]))),j([5],role(v(…),agent,v(…)),appui(role(…,…,…),e_1_2,p_1_4,egal)),j([…],role(…,…,…),appui(…,…,…,…)),j(…,…,…)|…],[hyp(identite,distinction_supposee(v(e_1_3),v(e_1_7),['LEVITE'],['DANITES']))])
+  Φ (lecture admissible, guide v2.1) : partir(e), agent(e, prêtre), relation(prêtre, lex:avec, Danites) : les Danites l'accompagnent. Dans la scène, le prêtre part seul, les Danites dorment dans la maison : Φ fausse.
+ Témoin (sans la préposition devant X) :
+  texte (fr) : « Le prêtre Lévite part sans eux ; les Danites sont endormis dans la maison. »
+  assertions valides : []
+    entite(e_1_14,maison,pn_1_14_14)
+    entite(e_1_2,prêtre,pn_1_2_2)
+    entite(e_1_3,nom_propre,pn_1_3_3)
+    entite(e_1_9,nom_propre,pn_1_9_9)
+    evenement(v_1_11,endormettre,p_1_11)
+    evenement(v_1_4,partir,p_1_4)
+    role(v_1_11,lieu,e_1_14)
+    role(v_1_11,patient,e_1_9)
+    role(v_1_4,agent,e_1_2)
+    nom(n_e_1_3,e_1_3,'Lévite',pn_1_3_3)
+    nom(n_e_1_9,e_1_9,'Danites',pn_1_9_9)
+  => statut de Q_s sur G : inconnue (complet)
+     éléments : [partiel([[1]-type(v(e_1_2),prêtre),[2]-nom(v(e_1_3),['LEVITE']),[3]-nom(v(e_1_7),['DANITES']),[4]-evenement(v(v_1_4),partir),[5]-role(v(v_1_4),agent,v(e_1_2))],[[6]-role(v(v_1_4),instrument,v(e_1_7))])]
+
+== CM4 : compagnon (guide § 3.6), en, 94B162
+  libellé (en) : « Theseus marches with an army against Creon »
+  Q_s = [type(v(e_1_5),army),nom(v(e_1_1),['THESEUS']),nom(v(e_1_7),['CREON']),evenement(v(v_1_2),march),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),instrument,v(e_1_5)),relation(v(e_1_5),against,v(e_1_7)),distincts(v(e_1_1),v(e_1_7))]
+  raisons du lecteur : []
+ Référence (le libellé lu comme un texte) :
+  texte (en) : « Theseus marches with an army against Creon »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_5,army,pn_1_5_5)
+    entite(e_1_7,nom_propre,pn_1_7_7)
+    evenement(v_1_2,march,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_5)
+    nom(n_e_1_1,e_1_1,'Theseus',pn_1_1_1)
+    nom(n_e_1_7,e_1_7,'Creon',pn_1_7_7)
+    relation(r_1_7,e_1_5,against,e_1_7,p_1_7)
+  => statut de Q_s sur G : etablie_sous_hypotheses (complet)
+     première preuve : preuve(q,[noyau('noyau 0.4'),connaissances('adapte_0_4(c21 1 (gen 1, clé normalisée) ; [exhaustivite(convention_d30),individus(convention_cle),langue(en),langue(fr),wolf(convention_d30)] ; [sens/3-10250,sous/2-10267,inclus/2-10268,cle_de_nom/2-10269,alias/2-10271,distincts_documentes/3-10270])'),graphe('37db039dd25bbd57f56b7cec2665360f1d8b58e8'),langues(en,en)],figuration,[v(e_1_1)-e_1_1,v(e_1_5)-e_1_5,v(e_1_7)-e_1_7,v(v_1_2)-v_1_2],[j([1],type(v(e_1_5),army),appui(e_1_5,e_1_5,pn_1_5_5,couverture(army,army,[[army]]))),j([2],nom(v(e_1_1),['THESEUS']),appui(n_e_1_1,e_1_1,pn_1_1_1,designation('THESEUS',cle('THESEUS'),[[cle(…)]]))),j([3],nom(v(e_1_7),['CREON']),appui(n_e_1_7,e_1_7,pn_1_7_7,designation('CREON',cle('CREON'),[[…]]))),j([4],evenement(v(v_1_2),march),appui(v_1_2,v_1_2,p_1_2,couverture(march,march,[…]))),j([5],role(v(…),agent,v(…)),appui(role(…,…,…),e_1_1,p_1_2,egal)),j([…],role(…,…,…),appui(…,…,…,…)),j(…,…,…)|…],[hyp(identite,distinction_supposee(v(e_1_1),v(e_1_7),['THESEUS'],['CREON']))])
+ Contre-modèle :
+  texte (en) : « Theseus marches with an army against Creon watching him from the walls. »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_12,wall,pn_1_12_12)
+    entite(e_1_5,army,pn_1_5_5)
+    entite(e_1_7,nom_propre,pn_1_7_7)
+    evenement(v_1_2,march,p_1_2)
+    evenement(v_1_8,watch,p_1_8)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_5)
+    nom(n_e_1_1,e_1_1,'Theseus',pn_1_1_1)
+    nom(n_e_1_7,e_1_7,'Creon',pn_1_7_7)
+    relation(r_1_7,e_1_5,against,e_1_7,p_1_7)
+  => statut de Q_s sur G : etablie_sous_hypotheses (complet)
+     première preuve : preuve(q,[noyau('noyau 0.4'),connaissances('adapte_0_4(c21 1 (gen 1, clé normalisée) ; [exhaustivite(convention_d30),individus(convention_cle),langue(en),langue(fr),wolf(convention_d30)] ; [sens/3-10250,sous/2-10267,inclus/2-10268,cle_de_nom/2-10269,alias/2-10271,distincts_documentes/3-10270])'),graphe('866aa76dbdb94ce2366f6f0b9bc1837a12116f6a'),langues(en,en)],figuration,[v(e_1_1)-e_1_1,v(e_1_5)-e_1_5,v(e_1_7)-e_1_7,v(v_1_2)-v_1_2],[j([1],type(v(e_1_5),army),appui(e_1_5,e_1_5,pn_1_5_5,couverture(army,army,[[army]]))),j([2],nom(v(e_1_1),['THESEUS']),appui(n_e_1_1,e_1_1,pn_1_1_1,designation('THESEUS',cle('THESEUS'),[[cle(…)]]))),j([3],nom(v(e_1_7),['CREON']),appui(n_e_1_7,e_1_7,pn_1_7_7,designation('CREON',cle('CREON'),[[…]]))),j([4],evenement(v(v_1_2),march),appui(v_1_2,v_1_2,p_1_2,couverture(march,march,[…]))),j([5],role(v(…),agent,v(…)),appui(role(…,…,…),e_1_1,p_1_2,egal)),j([…],role(…,…,…),appui(…,…,…,…)),j(…,…,…)|…],[hyp(identite,distinction_supposee(v(e_1_1),v(e_1_7),['THESEUS'],['CREON']))])
+  Φ (lecture admissible, guide v2.1) : march(e), agent(e, Theseus), relation(Theseus, lex:with, army), contre Créon : l'armée accompagne Thésée. Dans la scène, l'armée regarde depuis les murs : Φ fausse.
+ Témoin (sans la préposition devant X) :
+  texte (en) : « Theseus marches with a guard. An army against Creon is watching him from the walls. »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_5,guard,pn_1_5_5)
+    entite(e_2_10,wall,pn_2_10_10)
+    entite(e_2_2,army,pn_2_2_2)
+    entite(e_2_4,nom_propre,pn_2_4_4)
+    evenement(v_1_2,march,p_1_2)
+    evenement(v_2_6,watch,p_2_6)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_5)
+    role(v_2_6,agent,e_2_2)
+    nom(n_e_1_1,e_1_1,'Theseus',pn_1_1_1)
+    nom(n_e_2_4,e_2_4,'Creon',pn_2_4_4)
+    relation(r_2_4,e_2_2,against,e_2_4,p_2_4)
+  => statut de Q_s sur G : inconnue (complet)
+     éléments : [partiel([[1]-type(v(e_1_5),army),[2]-nom(v(e_1_1),['THESEUS']),[3]-nom(v(e_1_7),['CREON']),[4]-evenement(v(v_1_2),march),[5]-role(v(v_1_2),agent,v(e_1_1)),[6]-role(v(v_1_2),instrument,v(e_1_5)),[7]-relation(v(…),against,v(…))],[])]
+
+== CM5 : instrument (guide § 5.6), en, 96A3431 (proposition principale du libellé)
+  libellé (en) : « Mithra stabs a bull with a dagger »
+  Q_s = [type(v(e_1_4),bull),type(v(e_1_7),dagger),nom(v(e_1_1),['MITHRA']),evenement(v(v_1_2),stab),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),instrument,v(e_1_7)),role(v(v_1_2),patient,v(e_1_4))]
+  raisons du lecteur : []
+ Référence (le libellé lu comme un texte) :
+  texte (en) : « Mithra stabs a bull with a dagger »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_4,bull,pn_1_4_4)
+    entite(e_1_7,dagger,pn_1_7_7)
+    evenement(v_1_2,stab,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_7)
+    role(v_1_2,patient,e_1_4)
+    nom(n_e_1_1,e_1_1,'Mithra',pn_1_1_1)
+  => statut de Q_s sur G : etablie (complet)
+ Contre-modèle :
+  texte (en) : « Mithra stabs a bull with a sword, with a dagger in his belt. »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_11,dagger,pn_1_11_11)
+    entite(e_1_14,belt,pn_1_14_14)
+    entite(e_1_4,bull,pn_1_4_4)
+    entite(e_1_7,sword,pn_1_7_7)
+    evenement(v_1_2,stab,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_11)
+    role(v_1_2,instrument,e_1_7)
+    role(v_1_2,patient,e_1_4)
+    nom(n_e_1_1,e_1_1,'Mithra',pn_1_1_1)
+    relation(r_1_14,e_1_11,in,e_1_14,p_1_14)
+  => statut de Q_s sur G : etablie (complet)
+  Φ (lecture admissible, guide v2.1) : stab(e), agent(e, Mithra), patient(e, bull), instrument(e, dagger). Dans la scène, Mithra frappe avec l'épée ; le poignard reste à la ceinture : Φ fausse.
+ Témoin (sans la préposition devant X) :
+  texte (en) : « Mithra stabs a bull with a sword. A dagger is in his belt. »
+  assertions valides : []
+    entite(e_1_1,nom_propre,pn_1_1_1)
+    entite(e_1_4,bull,pn_1_4_4)
+    entite(e_1_7,sword,pn_1_7_7)
+    entite(e_2_2,dagger,pn_2_2_2)
+    entite(e_2_6,belt,pn_2_6_6)
+    evenement(v_1_2,stab,p_1_2)
+    role(v_1_2,agent,e_1_1)
+    role(v_1_2,instrument,e_1_7)
+    role(v_1_2,patient,e_1_4)
+    nom(n_e_1_1,e_1_1,'Mithra',pn_1_1_1)
+  => statut de Q_s sur G : inconnue (complet)
+     éléments : [partiel([[1]-type(v(e_1_4),bull),[2]-type(v(e_1_7),dagger),[3]-nom(v(e_1_1),['MITHRA']),[4]-evenement(v(v_1_2),stab),[5]-role(v(v_1_2),agent,v(e_1_1)),[6]-role(v(v_1_2),instrument,v(e_1_7)),[7]-role(v(…),patient,v(…))],[])]
+
+== CM6 : instrument (guide § 5.6), fr, 45B413
+  libellé (fr) : « saluer avec le drapeau »
+  Q_s = [type(v(e_1_4),drapeau),evenement(v(v_1_1),saluer),role(v(v_1_1),instrument,v(e_1_4))]
+  raisons du lecteur : []
+ Référence (le libellé lu comme un texte) :
+  texte (fr) : « saluer avec le drapeau »
+  assertions valides : []
+    entite(e_1_4,drapeau,pn_1_4_4)
+    evenement(v_1_1,saluer,p_1_1)
+    role(v_1_1,instrument,e_1_4)
+  => statut de Q_s sur G : etablie (complet)
+ Contre-modèle :
+  texte (fr) : « saluer avec la main, avec le drapeau à terre »
+  assertions valides : []
+    entite(e_1_10,terre,pn_1_10_10)
+    entite(e_1_4,main,pn_1_4_4)
+    entite(e_1_8,drapeau,pn_1_8_8)
+    evenement(v_1_1,saluer,p_1_1)
+    role(v_1_1,instrument,e_1_4)
+    role(v_1_1,instrument,e_1_8)
+    relation(r_1_10,e_1_8,à,e_1_10,p_1_10)
+  => statut de Q_s sur G : etablie (complet)
+  Φ (lecture admissible, guide v2.1) : saluer(e), instrument(e, drapeau) : on salue avec le drapeau (on l'incline, on l'agite). Dans la scène, on salue de la main, le drapeau est à terre : Φ fausse.
+ Témoin (sans la préposition devant X) :
+  texte (fr) : « saluer avec la main ; le drapeau est à terre »
+  assertions valides : []
+    entite(e_1_4,main,pn_1_4_4)
+    entite(e_2_2,drapeau,pn_2_2_2)
+    entite(e_2_5,terre,pn_2_5_5)
+    evenement(v_1_1,saluer,p_1_1)
+    role(v_1_1,instrument,e_1_4)
+  => statut de Q_s sur G : inconnue (complet)
+     éléments : [partiel([[1]-type(v(e_1_4),drapeau),[2]-evenement(v(v_1_1),saluer),[3]-role(v(v_1_1),instrument,v(e_1_4))],[])]
+
+== Q_s instrument / Φ co_agent (§ 3.5)
+  bonne forme Q_s : []
+  bonne forme Φ : [role_inconnu(co_agent)]
+  verdict : indetermine(requete_mal_formee)
+
+== Q_s instrument / q_ref du guide pour § 3.5 (co_agent écrit agent, L5)
+  bonne forme Q_s : []
+  bonne forme Φ : []
+  verdict : incomparables([evenement(v(e),speak),nom(v(d),['DAVID']),nom(v(g),['GOLIATH']),role(v(e),agent,v(d)),distincts(v(d),v(g)),role(v(e),instrument,v(g))],[evenement(v(e),speak),nom(v(d),['DAVID']),nom(v(g),['GOLIATH']),role(v(e),agent,v(d)),distincts(v(d),v(g)),role(v(e),agent,v(g))])
+
+== Q_s instrument / Φ relation with de la figure (§ 3.6)
+  bonne forme Q_s : []
+  bonne forme Φ : []
+  verdict : incomparables([evenement(v(e),speak),nom(v(d),['DAVID']),nom(v(g),['GOLIATH']),role(v(e),agent,v(d)),distincts(v(d),v(g)),role(v(e),instrument,v(g))],[evenement(v(e),speak),nom(v(d),['DAVID']),nom(v(g),['GOLIATH']),role(v(e),agent,v(d)),distincts(v(d),v(g)),relation(v(d),with,v(g))])
+
+== Q_s instrument / Φ instrument (§ 5.6) : la même écriture
+  bonne forme Q_s : []
+  bonne forme Φ : []
+  verdict : equivalentes

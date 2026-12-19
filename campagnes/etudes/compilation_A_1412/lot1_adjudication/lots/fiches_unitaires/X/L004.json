@@ -1,0 +1,143 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L004",
+    "notation": "71G3",
+    "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Saul's war",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » : génitif saxon (D4) sur le nom d'action « war » ; Saul écrit comme agent (5.6), le guide ne dit pas comment écrire un « 's » sur un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Saul's war against the Amalekites",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "nom d'action « war » avec deux participants figures : Saul/Saül et les Amalekites, reliés par « against »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(1 Samuel 15)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (1 Samuel 15) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une guerre menée par Saül contre les Amalécites",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "war",
+            "predicat": "lex:war"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Saul",
+            "sorte": "individu",
+            "nom": "SAUL"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "'s",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Amalekites",
+            "sorte": "entite",
+            "nom": "AMALEKITES"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "against",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "against",
+            "entre": [
+              "e2",
+              "e4"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), war), nom(v(s), ['SAUL']), role(v(e), agent, v(s)), nom(v(a), ['AMALEKITES']), role(v(e), patient, v(a)), distincts(v(s), v(a))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Saul's war against the Amalekites » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D4 « 's » (lacune du guide sur un nom d'action : écrit en agent) et D2. Agent / patient : « against/contre » = cible, choix non réglé par le guide. Saul : implicite dans le parent « story of Saul / histoire de Saül » : non distinctif ; son rôle d'agent et le reste : différence. Renvoi : D6 hors de Φ."
+}

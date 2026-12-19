@@ -1,0 +1,91 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L051",
+    "notation": "71E137",
+    "langue": "en"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Exodus 34)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Exodus 34) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E13",
+      "mots": "Exodus (part III): conclusion of the Sinaitic law and its renewal",
+      "description": "le parent « Exodus (part III): conclusion of the Sinaitic law and its renewal », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des tables nouvelles, « de la loi » (tables et loi décomposés)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:table",
+            "marque": "difference",
+            "mots": "tables"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:new",
+            "marque": "difference",
+            "mots": "new"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:law",
+            "marque": "non_distinctif",
+            "mots": "law"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(a), table), propriete(v(a), new), type(v(b), law), relation(v(a), of, v(b))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« of/de » + une chose : pas de construction, relation de la tête vers le complément (3.7). « tables of the law » est peut-être une locution : aucune source de la feuille ne le montre, décomposé (5.2). « law » : le parent parle de la loi (« conclusion of the Sinaitic law and its renewal ») : marqué non distinctif, avec doute. Tables, « new », relation : différence."
+}

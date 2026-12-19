@@ -1,0 +1,407 @@
+{
+  "version_regle": "o3a_0_1",
+  "date": "2026-12-16",
+  "specification": "SPEC_PROTOTYPES.md (SHA-256 8915130a372f9df4e80cb51dcc1f89d7acb73ce4149eae5d519901341110d9c8), ETUDE_O3_copie.md § 3.2 à 3.8 et § 5.A",
+  "entrees": [
+    {
+      "chemin": "/home/user/donnees/k/iconclass_04/intermediaires/dbnary_ent.trie",
+      "sha256": "d157f88e156fb9203bb86eb3c3b02e8052d876c229d8b1fa4875d1c5b03d7817",
+      "octets": 9739312
+    },
+    {
+      "chemin": "/home/user/donnees/k/iconclass_04/intermediaires/dbnary_lien.trie",
+      "sha256": "bdcbbcff9e43df51c2098fa539dcf67bca177b923ab9bd9fcd3814f5ab1246d9",
+      "octets": 10361679
+    },
+    {
+      "chemin": "/home/user/donnees/k/iconclass_04/intermediaires/dbnary_enh.trie",
+      "sha256": "af2e1f5190f120aac4d29b2c985db4f0383fe8f18c83cb963fd0cdd33fe8cedd",
+      "octets": 73859977
+    },
+    {
+      "chemin": "/home/user/donnees/WordNet-3.0/dict/data.noun",
+      "sha256": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc",
+      "octets": 15300280
+    },
+    {
+      "chemin": "/home/user/donnees/WordNet-3.0/dict/index.sense",
+      "sha256": "68b3a468cddfd8e92134b9b0624339a02a1b837159243c297c5f138a3d618392",
+      "octets": 7294043
+    },
+    {
+      "chemin": "/home/user/donnees/ressources/omw/omw-1.4/fra/wn-data-fra.tab",
+      "sha256": "0e6a4761389f6bcf30872a477e5a6c00d6f4f1e5fc73b58d8bd7be68699dc648",
+      "octets": 3269384
+    },
+    {
+      "chemin": "/home/user/donnees/etudes/chantier_B_prototypes_1612/sorties/entrees/synsets_nominaux_k0.txt",
+      "sha256": "7831b2a4bf94a1a4624b0cf20e762418f8a22cdc9408c5eeb7be5cfdacfda2e7",
+      "octets": 424336
+    },
+    {
+      "chemin": "/home/user/donnees/k/iconclass_04/manifeste.pl",
+      "sha256": "4c94c41a172823ebd0dc052316800a0ff35382b1c44a04338c64c52a894cdbbb",
+      "octets": 10583
+    }
+  ],
+  "code": [
+    {
+      "chemin": "oedipamaas/k/alignement_sens.pl",
+      "sha256": "686a980fd87244ecd326a922e47e7d30de8a7cdd659b26ee125e45a04bf0084a",
+      "octets": 31648
+    },
+    {
+      "chemin": "oedipamaas/k/cles.pl",
+      "sha256": "8c33f259c2f17071db020e9dbb730282cab853a0d721c761dbfc7371f356c7de",
+      "octets": 3859
+    },
+    {
+      "chemin": "oedipamaas/k/commun_k.pl",
+      "sha256": "72d6509e7d0784f796566de9de6f225b26eaba26a2353c398834ab556072d48f",
+      "octets": 12222
+    },
+    {
+      "chemin": "oedipamaas/k/flux.pl",
+      "sha256": "8828e5fc3a7da7dd543976e71badb226309dbb2b583cee357e70e04b2209eb3d",
+      "octets": 12662
+    },
+    {
+      "chemin": "oedipamaas/k/format_k.pl",
+      "sha256": "fb9c9338219e5551f617267f5247adfca047cc329350c07c7b6c97eb002d2416",
+      "octets": 23162
+    },
+    {
+      "chemin": "oedipamaas/k/importer_wordnet.pl",
+      "sha256": "264955192b0136d4f4d53759501af7d01772acb07a1079f4e41a79b08b3ff234",
+      "octets": 22036
+    },
+    {
+      "chemin": "oedipamaas/k/lire_k.pl",
+      "sha256": "4d685c49217c03f76377a3e886606b723b9e121f22b79348fa8770d547dd24be",
+      "octets": 6808
+    },
+    {
+      "chemin": "oedipamaas/socle/protocole.pl",
+      "sha256": "37d6775d3da6534ee916ffd524b8cbed168c365db78331361e3db1c17745d606",
+      "octets": 60397
+    },
+    {
+      "chemin": "outils/k/classer_alignements.pl",
+      "sha256": "19866b9d79d6a704bec27f23d666e9f05b2ff1ba60a073958e9673fb58005449",
+      "octets": 22925
+    }
+  ],
+  "sorties": [
+    {
+      "chemin": "/home/user/donnees/etudes/chantier_B_prototypes_1612/sorties/appuis.tsv",
+      "sha256": "73627648193ea724402a712b1f26b4eb938e11e65514a314ecc759f3aa23155d",
+      "octets": 68067239
+    },
+    {
+      "chemin": "/home/user/donnees/etudes/chantier_B_prototypes_1612/sorties/couples.tsv",
+      "sha256": "7525eb01416b4aaafff556e52665a15c87722ea4abd3cfca84d995a097de39ef",
+      "octets": 13762814
+    },
+    {
+      "chemin": "/home/user/donnees/etudes/chantier_B_prototypes_1612/sorties/comptes.tsv",
+      "sha256": "2407e68c26f8f9f6268e3bed66c0f3d1cde2e5b28a3551546767939eb294770d",
+      "octets": 317
+    },
+    {
+      "chemin": "/home/user/donnees/etudes/chantier_B_prototypes_1612/sorties/comptes_classes.tsv",
+      "sha256": "fbf12ed5452ede43d323b2e84257affc5ccc9cb85069d18ff3e2c4ca1b5d9694",
+      "octets": 1103
+    }
+  ],
+  "extraction_des_synsets_de_k": "grep -o \"^concept('wn30:[0-9]*-n',wordnet30,\" k.pl | sed -E \"s/^concept\\('(wn30:[0-9]+-n)'.*/\\1/\" | LC_ALL=C sort -u",
+  "population": {
+    "entrees_dbnary_lues": 32370,
+    "traductions_lues": 51193,
+    "synsets_nominaux_de_k": 26521,
+    "liens_wolf_de_k": 38121,
+    "appuis": 82000,
+    "couples": 74013,
+    "traductions_sans_candidat_wordnet": 4240
+  },
+  "comptes_par_variante": [
+    {
+      "nom": "K0",
+      "couples_retenus": 74013,
+      "lemmes_sans_sens": 0
+    },
+    {
+      "nom": "O2-r",
+      "couples_retenus": 39155,
+      "lemmes_sans_sens": 771
+    },
+    {
+      "nom": "O2-e",
+      "couples_retenus": 39194,
+      "lemmes_sans_sens": 771
+    },
+    {
+      "nom": "O3-A-R1",
+      "couples_retenus": 74013,
+      "lemmes_sans_sens": 0
+    },
+    {
+      "nom": "O3-A-R2",
+      "couples_retenus": 73127,
+      "lemmes_sans_sens": 7
+    },
+    {
+      "nom": "O3-A-R3",
+      "couples_retenus": 2999,
+      "lemmes_sans_sens": 16222
+    },
+    {
+      "nom": "O3-A+-R1",
+      "couples_retenus": 74013,
+      "lemmes_sans_sens": 0
+    },
+    {
+      "nom": "O3-A+-R2",
+      "couples_retenus": 73127,
+      "lemmes_sans_sens": 7
+    },
+    {
+      "nom": "O3-A+-R3",
+      "couples_retenus": 2768,
+      "lemmes_sans_sens": 16368
+    }
+  ],
+  "comptes_par_classe": [
+    {
+      "variante": "o1",
+      "niveau": "couple",
+      "classe": "DW",
+      "raison": "-",
+      "effectif": 23684
+    },
+    {
+      "variante": "o1",
+      "niveau": "couple",
+      "classe": "D_autre",
+      "raison": "-",
+      "effectif": 34819
+    },
+    {
+      "variante": "o1",
+      "niveau": "couple",
+      "classe": "D_exact_mono",
+      "raison": "-",
+      "effectif": 1976
+    },
+    {
+      "variante": "o1",
+      "niveau": "couple",
+      "classe": "W",
+      "raison": "-",
+      "effectif": 13534
+    },
+    {
+      "variante": "o3a",
+      "niveau": "appui",
+      "classe": "corrobore",
+      "raison": "s2_s1",
+      "effectif": 337
+    },
+    {
+      "variante": "o3a",
+      "niveau": "appui",
+      "classe": "corrobore",
+      "raison": "s2_s1_s7",
+      "effectif": 2147
+    },
+    {
+      "variante": "o3a",
+      "niveau": "appui",
+      "classe": "corrobore",
+      "raison": "s2_s7",
+      "effectif": 5393
+    },
+    {
+      "variante": "o3a",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "ambigu",
+      "effectif": 22008
+    },
+    {
+      "variante": "o3a",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "casse_seule",
+      "effectif": 448
+    },
+    {
+      "variante": "o3a",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "sans_signal",
+      "effectif": 38851
+    },
+    {
+      "variante": "o3a",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "sens_source_inconnu",
+      "effectif": 227
+    },
+    {
+      "variante": "o3a",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "signal_unique",
+      "effectif": 10562
+    },
+    {
+      "variante": "o3a",
+      "niveau": "appui",
+      "classe": "refute",
+      "raison": "casse",
+      "effectif": 2027
+    },
+    {
+      "variante": "o3a",
+      "niveau": "couple",
+      "classe": "couple_corrobore",
+      "raison": "-",
+      "effectif": 2999
+    },
+    {
+      "variante": "o3a",
+      "niveau": "couple",
+      "classe": "couple_incertain",
+      "raison": "-",
+      "effectif": 70128
+    },
+    {
+      "variante": "o3a",
+      "niveau": "couple",
+      "classe": "couple_non_soutenu",
+      "raison": "-",
+      "effectif": 886
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "corrobore",
+      "raison": "s2_s1",
+      "effectif": 318
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "corrobore",
+      "raison": "s2_s1_s7",
+      "effectif": 1995
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "corrobore",
+      "raison": "s2_s7",
+      "effectif": 3917
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "ambigu",
+      "effectif": 22541
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "casse_seule",
+      "effectif": 448
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "sans_signal",
+      "effectif": 39092
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "sens_source_inconnu",
+      "effectif": 227
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "incertain",
+      "raison": "signal_unique",
+      "effectif": 10516
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "refute",
+      "raison": "casse",
+      "effectif": 2027
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "appui",
+      "classe": "refute",
+      "raison": "sens_source_autre",
+      "effectif": 919
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "couple",
+      "classe": "couple_corrobore",
+      "raison": "-",
+      "effectif": 2768
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "couple",
+      "classe": "couple_incertain",
+      "raison": "-",
+      "effectif": 70359
+    },
+    {
+      "variante": "o3a+",
+      "niveau": "couple",
+      "classe": "couple_non_soutenu",
+      "raison": "-",
+      "effectif": 886
+    },
+    {
+      "variante": "source",
+      "niveau": "couple",
+      "classe": "D",
+      "raison": "-",
+      "effectif": 36795
+    },
+    {
+      "variante": "source",
+      "niveau": "couple",
+      "classe": "DW",
+      "raison": "-",
+      "effectif": 23684
+    },
+    {
+      "variante": "source",
+      "niveau": "couple",
+      "classe": "W",
+      "raison": "-",
+      "effectif": 13534
+    }
+  ],
+  "lectures": [
+    "N1 : NFC, _ lu comme une espace, blancs réduits ; ni articles, ni to, ni parenthèses retirés",
+    "S2 : intersection des lemmes du synset et des formes anglaises de l entrée (O3-A) ou du sens lié (O3-A+, maximum), casse exacte",
+    "R-F3 : sans S5 (définitions non lues), la condition S5 = 0 est remplacée par n2 < 2 pour tout sens lié",
+    "couple_corrobore : un appui corrobore ; le lien WOLF avec une famille indépendante s y ramène",
+    "conflit et lacune_cible : jamais émis au niveau de l appui ; lacune_cible est compté par traduction sans candidat",
+    "O1 : source DW < W < D_exact_mono < D_autre ; familles M, T, W décroissantes ; rang WordNet croissant (absent à la fin) ; synset"
+  ]
+}

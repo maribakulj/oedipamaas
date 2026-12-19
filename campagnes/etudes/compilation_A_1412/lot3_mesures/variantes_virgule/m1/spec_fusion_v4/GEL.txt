@@ -1,0 +1,14 @@
+D_M1 v4 : gelée le 2026-12-17 (SPEC_FUSION_M1.md, version 4), après la contre-revue (revue_opus_fusion/CONTRE_REVUE_V3.md,
+option B). Elle remplace la v3 (m1/spec_fusion_v3/GEL.txt), gardée pour l'historique.
+Définition gelée : conditions m0 à m18 du § 1.2 de la spécification ; oracle exécutable de référence : scripts/domaine_m1_v4.pl.
+Toute modification de l'une ou de l'autre est une nouvelle version, avec une nouvelle mesure.
+Empreintes :
+cfb8d565bb2698256a5d16a8637cd82c4148533b817853bdc1cb121da3d942ba  scripts/domaine_m1_v4.pl
+8ad869ce69125ab933ec313a3c401c201ecb13dd67be536c99868a14e8374f30  paires_D_M1.tsv
+140e1e020394b4643e8d7fb67a0a717f09d939bfaeb6338b7c85a0bd37ab448c  c23.tsv
+index mesuré (après lot 2) : 136477239259ec10b4f1092fc2fd8f0e981ce22f5b1d80435f3cc65020dc9307
+libellés lus : da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935
+jugement : f4528a90c190c6dd3883dc40635b9d01e60deec8edb00e3127a8c53b124c09d3  fiches_jugees.tsv
+clé : d56719b63b5645b698c37e2ba8eb7810fdd961311e18565b877bc3018ff6e217  cle.tsv
+contre-exemples : 26bf8adc5e76e7c2eb38eaf02b8703b18b0977a55c608de96641224d9fa48ec0  cm_v3.pl (rejoué en contre_exemples/cm_v4.pl)
+Précisions publiées (v2, v3, v4) : internes au développement, optimistes. Mesure non biaisée : F-35.

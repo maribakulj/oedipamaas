@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L005",
+    "notation": "31A63",
+    "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "31A6",
+      "mots": "besoins physiques",
+      "description": "le parent range cette notation sous « besoins physiques » ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement « vomir », sans participant dit",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "vomir",
+            "predicat": "lex:vomir"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), vomir)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+}

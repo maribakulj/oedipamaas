@@ -1,0 +1,32 @@
+# Comptes généraux (lignes distinctes N-langue ; un atome role(_, R, _) par complément)
+statut=compilee (11048 lignes avec requête) role=lieu : 258 lignes, 263 atomes ; préposition retrouvée : direct 262, ancêtre 0, relatif 1 ; NON retrouvée : sans_position (variable d'aspect) 0, non_resolue 0
+statut=compilee (11048 lignes avec requête) role=instrument : 71 lignes, 71 atomes ; préposition retrouvée : direct 71, ancêtre 0, relatif 0 ; NON retrouvée : sans_position (variable d'aspect) 0, non_resolue 0
+statut=partielle (53886 lignes avec requête) role=lieu : 3028 lignes, 3286 atomes ; préposition retrouvée : direct 2685, ancêtre 2, relatif 41 ; NON retrouvée : sans_position (variable d'aspect) 558, non_resolue 0
+statut=partielle (53886 lignes avec requête) role=instrument : 1044 lignes, 1058 atomes ; préposition retrouvée : direct 873, ancêtre 0, relatif 4 ; NON retrouvée : sans_position (variable d'aspect) 181, non_resolue 0
+statut=non_prise_en_charge (1280 lignes avec requête) role=lieu : 172 lignes, 196 atomes ; préposition retrouvée : direct 190, ancêtre 0, relatif 2 ; NON retrouvée : sans_position (variable d'aspect) 4, non_resolue 0
+statut=non_prise_en_charge (1280 lignes avec requête) role=instrument : 63 lignes, 66 atomes ; préposition retrouvée : direct 63, ancêtre 0, relatif 2 ; NON retrouvée : sans_position (variable d'aspect) 1, non_resolue 0
+
+# V1 : relation_generalisee(Prep, Role) fait passer la ligne en partielle
+préposition tenue pour gardée = strict : lieu seul −256 compilee (sur 258 lignes compilee avec role lieu) ; instrument seul −70 (sur 71) ; les deux ensemble −320 (intersection 6 ; 323 lignes compilee avec l'un ou l'autre) ; compilee 11048 -> 10728
+préposition tenue pour gardée = meme_complement : lieu seul −258 compilee (sur 258 lignes compilee avec role lieu) ; instrument seul −71 (sur 71) ; les deux ensemble −323 (intersection 6 ; 323 lignes compilee avec l'un ou l'autre) ; compilee 11048 -> 10725
+
+# lignes compilee à role lieu par classe de préposition (une ligne compte dans chaque classe qu'elle contient)
+classe generique : 158 lignes
+classe topologique : 75 lignes
+classe specifique : 28 lignes
+classe autre : 0 lignes
+lignes compilee ayant au moins un lieu de classe spécifique ou topologique (devant, derrière, sous, before, behind, under, near, beside, sur, on) : 102
+lignes compilee dont au moins un complément de lieu est NON spatial (liste manuelle, approximative ; voir lignes_compilee_lieu_instrument.tsv) : 42
+lignes compilee dont TOUS les lieux sont de classe générique : 156
+
+# V2 : remplace/2 sans couverture de lieu_case (contrôle de perte de la réécriture des gérondifs)
+libellés dont la lecture contient un gérondif réécrit (analyse_corrigee:gerondifs_reecrits) : 6 (sur 81394 parties 1)
+V2 (sans lieu_case) : 1 ligne(s) dont la perte devient visible : ['73C72216'-en-partielle] ; dont compilee : 0
+V2 (sans instrument_case, à part) : 1 ligne(s) : ['43C734'-en-partielle] ; dont compilee : 0
+
+# Sœurs : groupes de lignes de même langue, de Q_s identique à renommage de variables près, dont les prépositions lieu/instrument diffèrent
+groupes : 0 ; dont avec au moins une ligne compilee : 0 ; dont avec deux membres de parent probable commun (notation sans son dernier caractère) : 0 (avec une compilee : 0)
+lignes compilee appartenant à un tel groupe : 0
+
+# Sœurs de même parent probable (notation sans son dernier caractère, même langue), prépositions de lieu différentes (le reste du libellé peut différer)
+groupes (tous statuts) : 261 ; avec une ligne compilee : 42 ; dont toutes les lignes sont compilee : 2

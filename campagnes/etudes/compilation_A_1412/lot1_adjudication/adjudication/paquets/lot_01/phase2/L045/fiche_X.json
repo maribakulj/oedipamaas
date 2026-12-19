@@ -1,0 +1,115 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "L045",
+  "notation": "71E331",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "histoire de Balaam",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (Balaam), la tête « histoire » n'étant pas un nom d'action : D4 à la lettre"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« histoire » est un mot de rubrique (4.9) : l'autre lecture, un theme (sujets : Balaam), est possible ; le guide n'en fait pas une fonction de ce cas"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Nombres 22-24)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Nombres 22-24) » : un livre suivi de numéros, entre parenthèses, après un intitulé : un renvoi"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« les Israélites séjournent à Shittim lors de leur traversée du désert (Nombre25) » : le même gabarit",
+     "notation": "71E332"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Nombres 22-24 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une histoire de Balaam",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "marque": "difference",
+      "mots": "histoire",
+      "type": "lex:histoire"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "marque": "difference",
+      "mots": "Balaam",
+      "nom": "BALAAM"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(s), histoire), nom(v(b), ['BALAAM']), relation(v(s), de, v(b)), distincts(v(s), v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute sur « histoire de Balaam ». À la lettre : D4 (« de » + figure, tête non d'action), Φ = histoire, Balaam, lex:de, distincts, équivalent. Autre écriture : theme(sujets Balaam, aspect histoire), L1, non représentable (mot de rubrique, 4.9) ; non retenue, le § 4.9 ne vise que le tiret. Le « (histoire de) » entre parenthèses n'est pas ce cas. Renvoi D6 hors Φ."
+}

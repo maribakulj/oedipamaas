@@ -1,0 +1,236 @@
+{
+ "commandes": [
+  "python3 -I outil/preparer_adjudication.py preparer --lots-dir /home/user/donnees/etudes/compilation_A_1412/lot1_adjudication/lots_v1 [--sortie DOSSIER]",
+  "python3 -I /home/user/donnees/banc_compilation/outils_controle/controle_conformite.py --fiches <annotations_initiales/LETTRE/fiches.json> --sortie <dossier temporaire>   (une fois par annotateur des lots traités)"
+ ],
+ "environnement": "LANG=C.UTF-8 LC_ALL=C.UTF-8 ; python3 -I",
+ "graine": {
+  "tirage_xy": "sha256(\"xy-\" + id), premier octet pair : la fiche 1 du lot est X, sinon elle est Y",
+  "ordre_phase1": "sha256(\"adj-phase1-\" + id), ordre croissant de l'empreinte hexadécimale",
+  "prefixe_xy": "xy-",
+  "prefixe_ordre_phase1": "adj-phase1-"
+ },
+ "entrees_sha256": {
+  "cle_lots.tsv": "46641c0ad332273421429d88c59d99d6072ad764d4df7e3995dd1d6fd33e6027",
+  "annotations_initiales/SHA256SUMS.txt": "d5a4be06c248eb916d17f69298ebf86b4640bf8961b7a059f4b6a2ba1c87f374",
+  "annotations_initiales/E/fiches.json": "7e93803e14707d11ae399408fc73d357f87f2c7d24348c071c823da0f4e513a3",
+  "annotations_initiales/F/fiches.json": "edcd53bb4ad2f6fb9a6b04bc568c0f6f772a2b028db71c1072cdda1f94292401",
+  "lot_01/feuille_1.md": "57265bf4ba911d55cbab61a9053e1dbda109fd8deff6dd2361f3a705f20fa38e"
+ },
+ "scripts_sha256": {
+  "preparer_adjudication.py": "dda9c13e248b3a9ab4c27bc86223c3e1bff16bb6574986269ffaaf9b75569586",
+  "comparateur_inclusion.py": "67400381ea7b2db7d32e574053ea18972c701ac7f543a1cc1eb9311da723a67e",
+  "accord_lots_v21.py": "decf26fae57edde0cacf2ffcf71878669130c9255bd12d0a1282dfbf23874657",
+  "accord_pilote_v2.py": "6e21c5817d4f6a69bcf9b2c8e01f0050f1944ef38711899f7c63583cff89c608",
+  "accord_pilote.py": "2c9dd6a30496c624573191f3120428d152f4109d1d81fde5bc1b16a0c06871c3",
+  "controle_conformite.py": "59ceee4edb7c3b9771c7a708f38147b7705153e175a0af3b157a284f41be3e37"
+ },
+ "reglement_sha256": {
+  "GUIDE_ADJUDICATION.md": "f5b86a88fb80cf4d62c8627bf7ad6825a3fb338a5b76c5c185c16ac3d1477b24",
+  "ERRATA_GUIDE_V2_1.md": "a292791e641ab6bdf4f150a77bf6b68cf1f0f8d4adeedfe766099da297c0156e"
+ },
+ "comparateur_inclusion": {
+  "interpreteur": "semantique_reference/inclusion.py (langage de référence nr-1), lu en lecture seule dans le worktree de la branche claude/banc-compilation-v0",
+  "racine": "/home/user/oedipamaas-banc-wt",
+  "commit": "c4dff1501feeb7f090906773c8f9234c2d9dee55",
+  "modules_sha256": {
+   "semantique_reference/__init__.py": "168692b57539204aa642595302268b4b6e46efdad308435ebb63885c8490ac26",
+   "semantique_reference/banc.py": "f10ebc6b935e10958d371e9c446cf70ca36810d293493b1ed64eee0561f60d06",
+   "semantique_reference/connaissances.py": "8c81c489649fe7ac989d9670386bb1de5562c5101a1107952936635d08d56c67",
+   "semantique_reference/formation.py": "f7d5e0ccbf67a1e2847f8f22a5787c1418a312cbb76fdbdc5da94da4be45b7f0",
+   "semantique_reference/inclusion.py": "8441c952635069ba679f566e3625aa0689b5d3e5ee363d3f81e0a03dd451c641",
+   "semantique_reference/interprete.py": "60d53705f21607971229654e610efcc388efc0d542b1a106c560d5eb3b36da48",
+   "semantique_reference/json_concret.py": "8bdb767518fa0c991739e089a719fd9c140df75b093b8d3f8e1e6c944fad4a25",
+   "semantique_reference/syntaxe.py": "fcf21bd81b5323ed0b9e6c7c8c0f4d0d55cbfc5d2673b24c313b1e444b7998f6"
+  },
+  "lexique": "K vide",
+  "budgets": {
+   "max_selections": 64,
+   "max_atomes_par_selection": 60,
+   "max_variables": 30
+  },
+  "sortes_mixtes_admises": false
+ },
+ "lots_traites": [
+  {
+   "lot": "01",
+   "fiche_1": "E",
+   "fiche_2": "F"
+  }
+ ],
+ "lots_ignores": [
+  {
+   "lot": "02",
+   "annotateurs": [
+    "G",
+    "H"
+   ],
+   "raison": "absent : G, H, feuille_1.md (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "03",
+   "annotateurs": [
+    "I",
+    "J"
+   ],
+   "raison": "absent : I, J, feuille_1.md (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "04",
+   "annotateurs": [
+    "K",
+    "M"
+   ],
+   "raison": "absent : K, M, feuille_1.md (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "05",
+   "annotateurs": [
+    "N",
+    "O"
+   ],
+   "raison": "absent : N, O, feuille_1.md (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "06",
+   "annotateurs": [
+    "P",
+    "Q"
+   ],
+   "raison": "absent : P, Q, feuille_1.md (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "07",
+   "annotateurs": [
+    "R",
+    "T"
+   ],
+   "raison": "absent : R, T, feuille_1.md (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "08",
+   "annotateurs": [
+    "U",
+    "V"
+   ],
+   "raison": "absent : U, V, feuille_1.md (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "09",
+   "annotateurs": [
+    "W",
+    "X"
+   ],
+   "raison": "absent : W, X, feuille_1.md (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "10",
+   "annotateurs": [
+    "Y",
+    "Z"
+   ],
+   "raison": "absent : Y, Z, feuille_1.md (lot non annoté ou en cours d'annotation)"
+  }
+ ],
+ "effectifs_par_lot": {
+  "01": {
+   "unites": 52,
+   "a_adjuger": 9,
+   "avec_desaccord": 9,
+   "desaccord_majeur": 8,
+   "desaccord_mineur_seul": 1,
+   "constructions": 2,
+   "constructions_non_appariees": 2,
+   "constructions_fonctions_differentes": 0,
+   "ambiguite": 0,
+   "lectures": 6,
+   "a_adjuger_avant_inclusion": 9,
+   "sorties_par_inclusion": 0,
+   "sorties_par_inclusion_ou_les_phi_ne_different_que_par_la_sorte": 0,
+   "sorties_par_inclusion_avec_ecart_cle_E3": 0,
+   "sorte": 2,
+   "sorte_seul": 2,
+   "sorte_correspondance_non_etablie": 0,
+   "ecart_q_ref": 0,
+   "ecart_q_ref_seul": 0,
+   "sorte_et_ecart_q_ref_seuls": 0,
+   "a_adjuger_sans_motifs_sorte_ecart": 7,
+   "lectures_avant_inclusion": 8,
+   "paires_evaluees": 8,
+   "paires_non_eligibles_classe": 2,
+   "paires_eligibles": 6,
+   "paires_traduction_impossible": 4,
+   "paires_equivalentes_par_inclusion": 2,
+   "paires_differentes": 0,
+   "paires_indeterminees_ou_echec": 0,
+   "lectures_apparies_par_inclusion": 2,
+   "apparies_phi_identique_hors_sorte": 2,
+   "apparies_avec_ecart_de_vocabulaire": 0,
+   "lectures_paires_a_juger": 6,
+   "lectures_sans_candidate": 0,
+   "representabilite": 0,
+   "representabilite_dans_paires_a_juger": 2,
+   "marquage_mineur": 1,
+   "marquage_vu_seulement_par_le_type": 0,
+   "conformite_toutes": 0,
+   "conformite_seule": 0,
+   "conformite_avec_desaccord": 0,
+   "ecart_cle_E3": 0,
+   "ecart_cle_E3_seul_desaccord": 0,
+   "precisions_differentes_information": 0
+  }
+ },
+ "effectifs_total": {
+  "unites": 52,
+  "a_adjuger": 9,
+  "avec_desaccord": 9,
+  "desaccord_majeur": 8,
+  "desaccord_mineur_seul": 1,
+  "constructions": 2,
+  "constructions_non_appariees": 2,
+  "constructions_fonctions_differentes": 0,
+  "ambiguite": 0,
+  "lectures": 6,
+  "a_adjuger_avant_inclusion": 9,
+  "sorties_par_inclusion": 0,
+  "sorties_par_inclusion_ou_les_phi_ne_different_que_par_la_sorte": 0,
+  "sorties_par_inclusion_avec_ecart_cle_E3": 0,
+  "sorte": 2,
+  "sorte_seul": 2,
+  "sorte_correspondance_non_etablie": 0,
+  "ecart_q_ref": 0,
+  "ecart_q_ref_seul": 0,
+  "sorte_et_ecart_q_ref_seuls": 0,
+  "a_adjuger_sans_motifs_sorte_ecart": 7,
+  "lectures_avant_inclusion": 8,
+  "paires_evaluees": 8,
+  "paires_non_eligibles_classe": 2,
+  "paires_eligibles": 6,
+  "paires_traduction_impossible": 4,
+  "paires_equivalentes_par_inclusion": 2,
+  "paires_differentes": 0,
+  "paires_indeterminees_ou_echec": 0,
+  "lectures_apparies_par_inclusion": 2,
+  "apparies_phi_identique_hors_sorte": 2,
+  "apparies_avec_ecart_de_vocabulaire": 0,
+  "lectures_paires_a_juger": 6,
+  "lectures_sans_candidate": 0,
+  "representabilite": 0,
+  "representabilite_dans_paires_a_juger": 2,
+  "marquage_mineur": 1,
+  "marquage_vu_seulement_par_le_type": 0,
+  "conformite_toutes": 0,
+  "conformite_seule": 0,
+  "conformite_avec_desaccord": 0,
+  "ecart_cle_E3": 0,
+  "ecart_cle_E3_seul_desaccord": 0,
+  "precisions_differentes_information": 0
+ },
+ "regles": [
+  "GUIDE_ADJUDICATION.md § 1, § 2, § 3.1, § 4.4, § 6",
+  "ERRATA_GUIDE_V2_1.md E-3 (écart de clé : marqué, non retiré)",
+  "ERRATA_GUIDE_V2_1.md E-5 (motif conformité, décision de l'orchestrateur)",
+  "GUIDE_ADJUDICATION.md § 2, point 3 (comparateur d'inclusion) ; GUIDE_ANNOTATION.md § 7.1, § 7.2",
+  "décisions de l'orchestrateur : motifs « sorte » (sortes des référents correspondants) et « ecart_q_ref » (le `q_ref` doit dire Φ) sur les paires appariées par inclusion"
+ ]
+}

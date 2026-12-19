@@ -1,0 +1,128 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L047",
+    "notation": "71E336",
+    "langue": "en"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "war of the Israelites against the Midianites",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« war » (nom d'action) avec deux participants qui sont des figures : « Israelites » et « Midianites »"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« of/de » + figure après un nom d'action : pas de D4 (3.7)"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Numbers 31)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Numbers 31) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E33",
+      "mots": "Numbers (part III): events in Moab",
+      "description": "le parent « Numbers (part III): events in Moab », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la guerre menée par les Israélites contre les Madianites",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:war",
+            "marque": "difference",
+            "mots": "war"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "ISRAELITES",
+            "marque": "difference",
+            "mots": "Israelites"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "war of the Israelites"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "MIDIANITES",
+            "marque": "difference",
+            "mots": "Midianites"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "war of the Israelites against the Midianites"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "against"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), war), nom(v(i), ['ISRAELITES']), role(v(e), agent, v(i)), nom(v(m), ['MIDIANITES']), role(v(e), patient, v(m)), distincts(v(i), v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Doute : rôle du second camp. « contre/against » n'a pas de rôle dédié : patient (cible) ; co_agent ou agents réciproques (L5) restent possibles. Groupes nommés écrits en noms (5.3). Le parent (événements à Moab) n'implique rien : tout est différence."
+}

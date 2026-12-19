@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L026",
+    "notation": "49D52",
+    "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "49D5",
+      "mots": "tracer des figures, mesurer, calculer",
+      "description": "le parent range cette notation sous « tracer des figures, mesurer, calculer » ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement « mesurer », sans participant dit",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "mesurer",
+            "predicat": "lex:mesurer"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), mesurer)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+}

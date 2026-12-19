@@ -1,0 +1,154 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "L049",
+  "notation": "73F2234",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "the third missionary journey of Paul: the stay in Ephesus (Acts 19)",
+   "precisions": {
+    "deux_points_aspects": [
+     "contexte_restrictif"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « : » : le voyage est le contexte, le séjour la scène visée"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the third missionary journey of Paul: the tour (Acts 20 - 21:16) » : le même gabarit",
+     "notation": "73F2235"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« categorie » est possible (nom de scène suivi d'une description, 4.3) : même Φ ; je retiens contexte_restrictif car le séjour n'est pas une espèce du voyage"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Acts 19)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Acts 19) » : un livre suivi de numéros, entre parenthèses, après un intitulé : un renvoi"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the third missionary journey of Paul: the tour (Acts 20 - 21:16) » : le même gabarit",
+     "notation": "73F2235"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Acts 19 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le troisième voyage missionnaire de Paul, et le séjour à Éphèse",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "marque": "non_distinctif",
+      "mots": "Paul",
+      "nom": "PAUL"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:journey",
+      "marque": "non_distinctif",
+      "mots": "journey"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:missionary",
+      "marque": "non_distinctif",
+      "mots": "missionary"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:third",
+      "marque": "difference",
+      "mots": "third"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "journey of Paul"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:stay",
+      "marque": "difference",
+      "mots": "stay"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "individu",
+      "marque": "difference",
+      "mots": "Ephesus",
+      "nom": "EPHESUS"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "lieu",
+      "participant": "e7",
+      "marque": "difference",
+      "mots": "in Ephesus"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(p), ['PAUL']), evenement(v(j), journey), propriete(v(j), missionary), propriete(v(j), third), role(v(j), agent, v(p)), evenement(v(s), stay), nom(v(e), ['EPHESUS']), role(v(s), lieu, v(e))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Un D9 (« : »), un D6 (renvoi, hors Φ). Doute sur la précision du « : » : contexte_restrictif ou categorie, même Φ ; le guide ne tranche pas. Le séjour n'est pas dit être de Paul : pas d'agent hérité. « in Ephesus » : rôle lieu de l'événement (le séjour), non déplacement. Voyage, Paul, missionary : parent, non distinctif."
+}

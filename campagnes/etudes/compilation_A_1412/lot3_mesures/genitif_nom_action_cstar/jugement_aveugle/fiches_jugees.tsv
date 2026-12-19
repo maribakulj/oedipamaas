@@ -1,0 +1,181 @@
+fiche	notation	langue	libelle	tete_N	complement_X	tete_est_nom_d_action_O_D_N	role_du_genitif	note
+F001	98B(THERAMENES)6	fr	souffrance, mésaventures de Théramène	mésaventure	THERAMENE / THERAMENES	D	patient	mésaventure : événement subi / état de souffrance ; X éprouve
+F002	49D364	en	radius of a circle	radius	circle	N	autre	partie
+F003	48B142	fr	talent prodigieux du jeune artiste	talent	jeune ; artiste	N	autre	qualité de X
+F004	71E526	fr	la cité d'Aï prise par stratagème	cité	AI	N	autre	apposition (nom de la ville)
+F005	73F417	fr	épîtres de Paul aux Thessaloniciens	épître	PAUL	N	autre	texte ; auteur
+F006	71F23	fr	la période de Yaïr	période	YAIR	N	autre	période ; temps/ère de Yaïr
+F007	46A162	fr	exposition de ses richesses	exposition	richesse	O	patient	
+F008	71S52	en	Joel's prophecies	prophecy	JOEL	D	agent	prophétie : acte de prophétiser ou énoncé/texte
+F009	71I521	en	the harem of Solomon	harem	SOLOMON	N	autre	possession
+F010	71R133	en	Artaxerxes stops the rebuilding of the temple	rebuilding	temple	O	patient	tête relue : rebuilding
+F011	94M43	en	campaigns of Theseus	campaign	THESEE / THESEUS	O	agent	
+F012	47L22	en	ship's carpenter	carpenter	ship	N	autre	nom d'agent ; rattachement (carpenter on a ship)
+F013	71I521	fr	le harem de Salomon	harem	SALOMON	N	autre	possession
+F014	96D(DIDO)51	en	Dido's murdered husband, Sichaius , appears to her in a dream	husband	DIDO / DIDON	N	autre	parenté
+F015	71L251	en	Manasseh's apostasy	apostasy	HEZEKIAH / JUDAH / MANASSEH	O	agent	apostasie : acte de renier la foi
+F016	31E142	en	death of a child	death	child	O	patient	sujet de l'événement de mourir
+F017	71G1124	en	Saul sleeps on the roof of Samuel's house	roof	house	N	autre	partie
+F018	73F223812	en	Paul healing Hieronymus' ear	ear	HIERONYMUS	N	autre	partie du corps
+F019	73A33	fr	éducation de Marie	éducation	MARIE	O	patient	
+F020	11Q7442	en	offices of the Day	office	day	D	autre	office liturgique : rite/événement ; X = temps (jour)
+F021	73C4511	en	sacrifice of the healed leper	sacrifice	heal ; leper	O	agent	le lépreux guéri offre le sacrifice
+F022	96B44	fr	le départ d'Énée de Sicile	départ	ENEE	O	agent	
+F023	73F2533	en	flagellation of Andrew	flagellation	ANDREW	O	patient	
+F024	23O2	fr	signes zodiacaux du printemps	signe	printemps	N	autre	signe/symbole ; temps
+F025	94L68	en	death of Hercules	death	HERACLES / HERCULE / HERCULES	O	patient	sujet de la mort
+F026	71O94	en	parables of Ezekiel	parable	EZEKIEL	D	agent	parabole : genre de récit (texte) ou acte de parler ; X auteur/locuteur
+F027	73D771	en	the return from Christ's funeral	funeral	CHRIST	O	patient	funeral : événement ; X = le défunt
+F028	11H(BONAVENTURA)32	fr	St Bonaventure entre dans l'ordre des Franciscains	ordre	franciscain	N	autre	institution ; appartenance
+F029	47I4222	fr	grappe de raisins	grappe	raisin	N	autre	partie/composition
+F030	71H53122	fr	Meribaal à la table de David	table	DAVID	N	autre	possession
+F031	73A2316	en	birth of Anna	birth	ANNA / EMERENTIA / STOL	O	patient	naissance ; X = le nouveau-né
+F032	92B321	fr	Apollon courtisant Cassandre, la fille de Priam	fille	PRIAM	N	autre	parenté
+F033	48B25	en	the artist's genius unrecognized	genius	artist	N	autre	qualité de X (génie de l'artiste)
+F034	34C4	fr	défense des animaux contre les mauvais traitement	défense	animal	O	patient	défense = protection ; animaux protégés
+F035	11I5	fr	Docteurs de l'Église	docteur	église	N	autre	titre ; appartenance à l'Église
+F036	43A411	en	festivities on events of national importance	event	national ; importance	O	autre	event est un nom d'événement mais le complément est un génitif de qualité (importance)
+F037	71H3243	en	the Philistines place Saul's armour in the temple of Ashtaroth	temple	ASHTAROTH	N	autre	possession/dédicace
+F038	96D(ANNA)6	en	suffering, misfortune of Anna, Dido's sister	misfortune	ANNA / ANNE	D	patient	misfortune : événement subi / état ; X éprouve
+F039	48C12	fr	l'architecte dans ses moments de loisir	moment	loisir	N	autre	moment = période ; contenu temporel
+F040	47G9	en	demolition of building	demolition	building	O	patient	
+F041	46A163	fr	protection de sa fortune	protection	fortune	O	patient	
+F042	47F21	en	sorting of products	sorting	product	O	patient	
+F043	33C8122	en	proof of chastity	proof	chastity	D	theme	proof : épreuve (acte) ou preuve (objet) ; X = ce qui est prouvé
+F044	45D2	en	division of armed forces	division	armed ; force	O	patient	
+F045	71A842	fr	Caïn construisant la ville d'Hénok	ville	HENOK	N	autre	apposition / nom de la ville
+F046	71H6	en	religious deeds of David	deed	DAVID	O	agent	
+F047	49D1211	en	series of Fibonacci	series	FIBONACCI	N	autre	suite mathématique ; auteur/nom propre
+F048	42D274	fr	preuve de virginité	preuve	virginité	D	theme	preuve : épreuve (acte) ou preuve (objet) ; X = ce qui est prouvé
+F049	48C243	fr	caricature d'une oeuvre de sculpture	caricature	oeuvre	D	patient	caricature : œuvre produite ou acte de caricaturer
+F050	34E2	en	collection of animals	collection	animal	N	autre	ensemble ; composition
+F051	44G24	en	pursuit of the criminal	pursuit	criminal	O	patient	
+F052	34D1	fr	éradication d'animaux nuisibles	éradication	nuisible ; animal	O	patient	
+F053	45K52	fr	libération d'une ville assiégée	libération	assiéger ; ville	O	patient	
+F054	94C1132	en	the dream of Paris	dream	PARIS	D	agent	rêve : état/expérience vécue ; X = rêveur (ou contenu ?)
+F055	73F2443	en	burial of James	burial	JAMES	O	patient	
+F056	73D7742	en	soldiers guarding the sepulchre of Christ	sepulchre	CHRIST	N	autre	lieu ; possession/occupant
+F057	91E68	fr	attributs de Pandore	attribut	PANDORA / PANDORE	N	autre	attribut = symbole ; association
+F058	98C(SOPHONISBE)6	fr	souffrance, mésaventures de Sophonisbe	mésaventure	SOPHONISBE	D	patient	mésaventure : événement subi / état de souffrance
+F059	71U13	fr	Arphaxad est vaincu par Nabuchodonosor, la destruction d'Ecbatane	destruction	ECBATANE	O	patient	
+F060	71F712	fr	les fils d'Éli couchant avec des femmes	fils	ELI	N	autre	parenté
+F061	71E133	en	God's covenant with Moses is confirmed with a sacrifice	covenant	god	D	agent	covenant : alliance (accord/état) ou acte de conclure
+F062	92I71181	en	Gorgoneion, head of Medusa	head	MEDUSA	N	autre	partie
+F063	94H1223	fr	mariage d'Hélène avec Deiphobus	mariage	HELENE	O	agent	mariage : participants symétriques (Hélène / Deiphobus)
+F064	94H2311	en	Deiphobus, Helen's husband, is killed	husband	HELEN	N	autre	parenté
+F065	71C325	en	Jacob's stay at Bethel	stay	JACOB	O	agent	séjour : processus duratif ; X = lieu en réalité dans le libellé, ici Jacob
+F066	71E11724	en	the plague of flies which fill the houses of the Egyptians	plague	fly	D	autre	fléau : événement/calamité ; X = nature (les mouches sont aussi cause)
+F067	42A553	en	return of runaway child	return	runaway ; child	O	agent	
+F068	98B(PAULUS, L.A.)51	fr	triomphe de Paul Émile	triomphe	LUCIUS AEMILIUS PAUL / PAUL EMILE / PAULUS /  L.A.	O	agent	cérémonie ; X = le triomphateur (honoré)
+F069	48C8542	en	rhetorician's drama	drama	rhetorician	N	autre	œuvre ; auteur
+F070	11H(KILIAN)623	fr	Suicides des meurtriers de Kilian	suicide	meurtrier	O	agent	suicide : X agent et patient
+F071	71Q641	en	Esther touches the tip of the sceptre	tip	sceptre	N	autre	partie
+F072	98B(NUMA POMPILIUS)7	fr	événements posthumes de Numa Pompilius	événement	NUMA POMPILIUS	O	theme	événements concernant X (récit/ événements) ; X sujet
+F073	73F41	fr	épîtres de Paul aux communautés	épître	PAUL	N	autre	texte ; auteur
+F074	94H243	en	Polyxena is sacrificed by Neoptolemus on Achilles' tomb	tomb	ACHILLES	N	autre	possession/occupant
+F075	71H145	en	David with Goliath's head	head	GOLIATH	N	autre	partie
+F076	94M43	fr	les campagnes de Thésée	campagne	THESEE / THESEUS	O	agent	
+F077	46B46	fr	contrat de vente	contrat	vente	D	theme	contrat : acte juridique ou document ; X = objet du contrat
+F078	94E231	fr	de l'or est trouvé dans la tente de Palamède	tente	PALAMEDE	N	autre	possession
+F079	96A5	en	Roman personifications of abstract concepts	personification	abstract ; concept	N	autre	figure/représentation ; X = ce qui est personnifié
+F080	71C3112	en	Jacob's farewell	farewell	JACOB	O	agent	
+F081	73F2711	fr	naissance de Barthélemy	naissance	BARTHELEMY	O	patient	X = le nouveau-né
+F082	11Q7589	fr	perturbation de procession	perturbation	procession	O	patient	
+F083	71W12	en	the piety of Job	piety	JOB	D	agent	piété : état/qualité vécue
+F084	92C479	en	veneration of Venus	veneration	APHRODITE / VENUS	O	patient	
+F085	94F821	fr	le combat pour le corps de Patrocle	corps	PATROCLE	N	autre	partie/appartenance (corps de Patrocle, enjeu du combat)
+F086	98B(AUGUSTUS)52	fr	Auguste à la tombe d'Alexandre le Grand	tombe	ALEXANDRE LE GRAND	N	autre	possession/occupant
+F087	71S233	en	the repentance of Jerusalem	repentance	JERUSALEM	D	agent	repentance : attitude/état
+F088	73A234	fr	prière d'Anne	prière	ANNE / JOACHIM	O	agent	prière : acte ; peut aussi viser le texte
+F089	49B431	en	group of professors	group	professor	N	autre	composition
+F090	73E792	fr	couronnement de Marie par Jésus-Christ	couronnement	MARIE	O	patient	
+F091	44G253	fr	interrogation d'une personne arrêtée	interrogation	arrêter ; personne	O	patient	
+F092	71G4	en	further achievements of Saul	achievement	SAUL	O	agent	
+F093	73F252	en	miracles of Andrew	miracle	ANDREW	O	agent	miracle : événement accompli par X (ou sur X ?)
+F094	73F3153	fr	transfert des reliques de Jacques	transfert	relique	O	patient	X patient = reliques ; « de Jacques » = possesseur des reliques
+F095	45L23	fr	emporter le butin de guerre	butin	guerre	N	autre	butin = objet ; origine (guerre)
+F096	71F471	fr	les Danites dressent l'idole sculptée de Mika	idole	MIKA	N	autre	possession
+F097	11H(IGNATIUS)82	fr	des malades sont guéris avec l'huile de la lampe, qui brûle devant l'image de St Ignace de Loyola	huile	lampe	N	autre	matière/source
+F098	42A23	fr	marques annonçant la maison d'une femme en couches	maison	femme	N	autre	possession
+F099	43C61	en	game of forfeits	game	forfeit	D	autre	jeu : activité/processus ; X = nom/ type du jeu
+F100	73E752	en	the apostles keep watch at Mary's tomb	tomb	MARY	N	autre	possession/occupant
+F101	25H152	fr	forêt de conifères	forêt	conifère	N	autre	composition
+F102	11P116	fr	'Ecclesia' sous la protection d'un souverain	protection	souverain	O	agent	protection : le souverain protège Ecclesia
+F103	71F324	en	in the vineyards of Timnath Samson meets a roaring lion	vineyard	TIMNATH SAMSON	N	autre	lieu
+F104	71O7468	en	Jeremiah prophesies the death of Jehoiakim	death	JEHOIAKIM	O	patient	
+F105	71G432	fr	guerre de Saül contre Ammon	guerre	SAUL	O	agent	guerre menée par Saül (pas un nom propre d'événement)
+F106	11D91	fr	scène de la vie de l'Antéchrist	scène	vie	N	autre	scène = partie/épisode d'une vie
+F107	71Q8	fr	le triomphe des Juifs (Esther 8:1 || 10:3)	triomphe	juif	O	agent	triomphe = victoire
+F108	73A33	en	education of Mary	education	MARY	O	patient	
+F109	71W76	en	Job's death	death	job	O	patient	
+F110	71B352	en	the drunkenness of Noah	drunkenness	NOAH	D	agent	ivresse : état vécu
+F111	73D243	en	Christ predicting the denial of Peter	denial	PETER	O	agent	reniement : acte
+F112	71O772	en	Jeremiah witnesses the destruction of Jerusalem	destruction	JERUSALEM	O	patient	
+F113	92B52	fr	les amours de Mercure	amour	HERMES / MERCURE / MERCURY	D	agent	amours : liaisons (états/événements) ; X = amant
+F114	73D32	en	trial of Christ, Christ before his judges	trial	CHRIST	O	patient	
+F115	98B(GRACCHUS, C.S.)6	fr	souffrance, mésaventures de Caius Sempronius Gracchus	mésaventure	CAIUS SEMPRONIUS GRACCHUS / GAIUS SEMPRONIUS GRACCHUS / GRACCHUS /  C.S.	D	patient	mésaventure : événement subi / état de souffrance
+F116	71K292311	fr	l'écuyer de Jéhoram exprime des doutes	écuyer	ACHAB / ISRAEL / JEHORAM	N	autre	nom d'agent ; rattachement
+F117	96A128	fr	attributs de Janus	attribut	JANUS	N	autre	attribut = symbole ; association
+F118	49D363	en	circumference of a circle	circumference	circle	N	autre	partie
+F119	31A215	fr	os de la jambe	os	jambe	N	autre	partie
+F120	71X1	en	the book of Psalms	book	PSALMS	N	autre	texte ; contenu/titre
+F121	71H92	en	David's instructions to Solomon	instruction	DAVID	O	agent	instruction : acte d'instruire ou contenu (directives)
+F122	47K41	en	mending of fishing nets	mending	fishing net	O	patient	
+F123	45I4	fr	négociations de paix	négociation	paix	O	theme	X = objet de la négociation
+F124	71K2741	fr	Achab convoite la vigne de Naboth	vigne	NABOTH	N	autre	possession
+F125	45L23	en	carrying off the spoils of war	spoil	war	N	autre	butin = objet ; origine
+F126	71I4331	en	the building of Solomon's palace	building	palace	O	patient	tête relue : building (action de construire) ; X = palace
+F127	98B(PHOCION)681	en	an old woman gathers the ashes of Phocion	ash	PHOCION	N	autre	restes ; appartenance
+F128	92B16	fr	souffrance, mésaventures de Jupiter	mésaventure	JUPITER / ZEUS	D	patient	mésaventure : événement subi / état de souffrance
+F129	23Q	en	days of the week	day	week	N	autre	période ; partie
+F130	94I532	en	Ulysses' fight with Irus, the beggar	fight	ULYSSES	O	agent	fight : X participant (symétrique avec Irus)
+F131	34D5	fr	méthodes modernes d'éradication d'animaux nuisibles	éradication	nuisible ; animal	O	patient	
+F132	71F334	fr	la femme de Samson rapporte la solution aux Philistins	femme	SAMSON	N	autre	parenté
+F133	42A41	fr	meubles de bébé	meuble	bébé	N	autre	destinataire
+F134	46C2931	fr	sauver une personne de la noyade	personne	noyade	N	autre	tête relue : personne ; X = origine du danger (noyade) — non-action
+F135	11F42122	en	Madonna on the throne of Solomon, sometimes surrounded by virtues	throne	SOLOMON	N	autre	possession
+F136	33C22	en	lovers' meeting	meeting	lover	O	agent	meeting : participants symétriques
+F137	71O77	fr	lamentations de Jérémie sur la destruction de Jérusalem	lamentation	JEREMIE	O	agent	lamentation : acte de se lamenter (avec « sur la destruction ») 
+F138	73C711	en	calling of the apostles	calling	apostle	O	patient	calling : vocation, appel
+F139	12H13(KRISHNA)	fr	Krishna, huitième incarnation de Visnu	incarnation	VISNU	D	agent	incarnation : avatar (apposition) plutôt qu'acte
+F140	71G431	fr	guerre de Saül contre Moab	guerre	SAUL	O	agent	guerre menée par Saül
+F141	73C435	fr	guérison d'un garçon lunatique	guérison	lunatique ; garçon	O	patient	
+F142	31F111	fr	crâne comme symbole de danger	symbole	danger	N	autre	symbole ; signifié
+F143	24C3	fr	groupe de planètes comme une représentation symbolique des métaux	groupe	planète	N	autre	composition
+F144	34C41	en	organizations for the defence of animals	defence	animal	O	patient	défense = protection
+F145	49C	fr	aspects de la science	aspect	science	N	autre	partie/aspect
+F146	71O771	fr	le livre de lamentations de Jérémie	lamentation	JEREMIE	N	autre	titre de livre ; auteur ; lamentations = texte
+F147	71H526	en	David's heroes	hero	DAVID	N	autre	personnes ; rattachement
+F148	71B23	en	story of Mahalaleel	story	MAHALALEEL	D	theme	story : récit ; X = sujet
+F149	92B29111	en	the Cyclopes forging Jupiter's thunderbolt	thunderbolt	JUPITER	N	autre	possession
+F150	71S521	fr	'sonnez la trompette de Sion'	trompette	SION	N	autre	objet ; destinataire/nom
+F151	92N63	fr	Phantasus, le rêve prenant la forme d'objets inanimés	forme	inanimé ; objet	N	autre	forme ; matière/apparence
+F152	92I74914	en	sphinx of Thebes	sphinx	THEBES	N	autre	lieu
+F153	71A32	fr	Dieu plante le jardin d'Éden	jardin	EDEN	N	autre	apposition / lieu
+F154	71H226	en	David in the wilderness of Ziph	wilderness	ZIPH	N	autre	lieu
+F155	71W76	fr	la mort de Job	mort	JOB	O	patient	
+F156	94B142	fr	Tirésias prédit le sort de Thèbes	sort	THEBES	D	patient	sort : destin (état ou événement futur) ; X subit
+F157	71O1	en	the book of Amos	book	AMOS	N	autre	texte ; auteur/titre
+F158	94I234	fr	Ulysse à la cour d'Alcinoüs	cour	ALCINOUS	N	autre	lieu ; possession
+F159	96C(METIUS CURTIUS)6	fr	souffrance, mésaventures de Metius Curtius	mésaventure	METIUS CURTIUS	D	patient	mésaventure : événement subi / état de souffrance
+F160	96C(TURNUS)681	fr	funérailles de Turnus	funéraille	TURNUS	O	patient	
+F161	71E24	en	the blasphemer's punishment	punishment	blasphemer	O	patient	
+F162	26C22	en	scale of Beaufort	scale	BEAUFORT	N	autre	échelle ; auteur/nom
+F163	24A5	en	physical aspects of the sun	aspect	sun	N	autre	aspect ; partie
+F164	47H521	en	painting of cloth	painting	cloth	O	patient	
+F165	44B151	fr	famille du souverain	famille	souverain	N	autre	parenté
+F166	11P4433	fr	persécution d'hérétiques	persécution	hérétique	O	patient	
+F167	71I43233	en	speech of Solomon	speech	SOLOMON	O	agent	speech : acte de discours (peut être texte)
+F168	73B67	fr	séjour de la Sainte Famille en Égypte	séjour	FAMILLE ; sainte	O	agent	séjour
+F169	11D13152	en	phoenix as a symbol of Christ	symbol	CHRIST	N	autre	symbole ; signifié
+F170	94M2	fr	les amours de Thésée	amour	THESEE / THESEUS	D	agent	amours : liaisons ; X = amant
+F171	94H1	en	last months of the siege of Troy	siege	TROY	O	patient	siège ; X = ville assiégée
+F172	13E23	fr	divination à l'aide d'une baguette magique	aide	magique ; baguette	N	autre	tête relue : aide ; instrument
+F173	13B11	fr	groupes de sorcières	groupe	sorcière	N	autre	composition
+F174	71H26663	fr	David envoie une part du butin aux anciens de Judée	ancien	JUDEE	N	autre	personnes ; lieu
+F175	73F292	en	miracles of Thomas	miracle	THOMAS	O	agent	miracle : événement accompli par X (ou sur X ?)
+F176	73D6	fr	la crucifixion de Jésus-Christ : mort de Jésus-Christ sur la croix; Golgotha	mort	JESUS-CHRIST	O	patient	
+F177	33C32	fr	à la poursuite d'une femme, rôdeur	poursuite	femme	O	patient	
+F178	43C78711	en	doll's clothes	clothes	doll	N	autre	destinataire/possession
+F179	73A2323	fr	l'offrande de Joachim est refusée par les prêtres	offrande	ANNE / JOACHIM	D	agent	offrande : acte d'offrir ou objet offert
+F180	25D433	en	transportation of oil	transportation	oil	O	patient	

@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L011",
+    "notation": "31A463322",
+    "langue": "en"
+  },
+  "annotateur": "Y",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "31A46332",
+      "mots": "cold (disease)",
+      "description": "le parent « cold (disease) », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement : cough (sans participant dit)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:cough",
+            "marque": "difference",
+            "mots": "coughing"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), cough)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé. Φ ne dit que l'événement ; l'agent non dit n'est pas écrit (5.6, comme les êtres transformés de 97I). Le parent « cold (disease) » ne l'implique pas : différence. Gérondif lemmatisé en verbe (5.2) ; le nom d'action tel quel (lex:coughing) est l'autre écriture possible : le guide ne tranche pas."
+}

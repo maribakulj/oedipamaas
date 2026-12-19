@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L008",
+    "notation": "31B62341",
+    "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "31B6234",
+      "mots": "chewing",
+      "description": "le parent range cette notation sous « chewing » ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'événement « biting », sans participant dit",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "biting",
+            "predicat": "lex:bite"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "evenement(v(e), bite)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:bite) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+}

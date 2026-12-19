@@ -1,0 +1,92 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "L002",
+  "notation": "71E544",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Josué 20)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Josué 20) » : un livre biblique suivi de numéros, entre parenthèses après un intitulé : un renvoi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Josué 20 »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« le territoire attribué à Juda (Josué 14:6 -15:63) » : le même gabarit de renvoi",
+     "notation": "71E541"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E54",
+   "mots": "le partage du pays de Canaan",
+   "description": "le cadre du partage du pays de Canaan, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des villes, qui sont de refuge",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:ville",
+      "marque": "difference",
+      "mots": "villes"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:refuge",
+      "marque": "difference",
+      "mots": "refuge"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), ville), type(v(y), refuge), relation(v(x), de, v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« de/of » suivi d'une chose, non d'une figure : pas de construction, deux référents et une relation (3.7). Mots-clés « ville / refuge » séparés : le groupe se décompose (5.2). Le renvoi n'entre pas dans Φ. Rien dans le parent ni chez les sœurs : tout est différence."
+}

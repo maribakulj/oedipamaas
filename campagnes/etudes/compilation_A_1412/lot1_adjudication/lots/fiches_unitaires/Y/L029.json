@@ -1,0 +1,92 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L029",
+    "notation": "73F2231",
+    "langue": "en"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Acts 13-14)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Acts 13-14) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le premier voyage missionnaire de Paul",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:journey",
+            "marque": "non_distinctif",
+            "mots": "journey"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:first",
+            "marque": "difference",
+            "mots": "first"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:missionary",
+            "marque": "non_distinctif",
+            "mots": "missionary"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PAUL",
+            "marque": "non_distinctif",
+            "mots": "Paul"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "non_distinctif",
+            "mots": "journey of Paul"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), journey), propriete(v(e), first), propriete(v(e), missionary), nom(v(p), ['PAUL']), role(v(e), agent, v(p))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Nom d'action + « of/de » + une figure : pas de D4 ; Paul agent (5.6). L'ordinal « first/premier » est un modificateur, non un numéral (4.6), écrit en propriété de l'événement. Le parent « missionary journeys of Paul » implique voyage, missionnaire, Paul : non distinctif. L'ordinal distingue."
+}

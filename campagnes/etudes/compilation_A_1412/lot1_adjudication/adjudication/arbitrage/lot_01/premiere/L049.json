@@ -1,0 +1,150 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L049",
+    "notation": "73F2234",
+    "langue": "en"
+  },
+  "annotateur": "SA-L1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "the third missionary journey of Paul: the stay in Ephesus (Acts 19)",
+      "precisions": {
+        "deux_points_aspects": [
+          "contexte_restrictif"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« missionary journeys of Paul » : le voyage nommé avant le « : » est le cadre",
+          "notation": "73F223"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« the third missionary journey of Paul: the tour (Acts 20 - 21:16) » : le même gabarit",
+          "notation": "73F2235"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« the third missionary journey of Paul » peut se lire comme le nom d'une scène suivi d'une description (categorie, 4.3) ; Φ serait le même"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Acts 19)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé (3.10)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Acts 19 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Paul, au cours de son troisième voyage missionnaire, et un séjour à Éphèse",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:journey",
+            "marque": "non_distinctif",
+            "mots": "journey"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:third",
+            "marque": "difference",
+            "mots": "third"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:missionary",
+            "marque": "non_distinctif",
+            "mots": "missionary"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PAUL",
+            "marque": "non_distinctif",
+            "mots": "Paul"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "non_distinctif",
+            "mots": "of Paul"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:stay",
+            "marque": "difference",
+            "mots": "stay"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "EPHESUS",
+            "marque": "difference",
+            "mots": "Ephesus"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "de": "e6",
+            "relation": "lex:in",
+            "vers": "e7",
+            "marque": "difference",
+            "mots": "in"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(v), journey), propriete(v(v), third), propriete(v(v), missionary), nom(v(p), ['PAUL']), role(v(v), agent, v(p)), evenement(v(s), stay), nom(v(f), ['EPHESUS']), relation(v(s), in, v(f))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« : » : le voyage nommé est un contexte que le séjour ne contient pas (contexte_restrictif, exigé dans Φ) ; categorie donnerait le même Φ. Voyage : nom d'action + « of » : pas de D4, Paul agent. Ordinal : une propriété (4.6). Qui séjourne n'est pas dit : pas de rôle. Les enfants 73F22344 et 73F22345 couvrent des images sans Paul ; aucune lecture tirée de l'intitulé (3.10) ne les couvre : ils n'excluent rien (E-8). Doute signalé."
+}

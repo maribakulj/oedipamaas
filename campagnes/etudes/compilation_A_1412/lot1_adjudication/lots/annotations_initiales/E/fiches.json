@@ -1,0 +1,3938 @@
+[
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L001",
+   "notation": "71O952",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Ézéchiel 26-28)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Ézéchiel 26-28) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "des prophéties dont Ézéchiel est l'auteur, dirigées contre Tyr",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "prophéties",
+       "predicat": "lex:prophétie"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Ézéchiel",
+       "sorte": "individu",
+       "nom": "EZECHIEL"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "d'Ézéchiel",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Tyr",
+       "sorte": "individu",
+       "nom": "TYR"
+      },
+      {
+       "id": "e5",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "contre",
+       "de": "e1",
+       "relation": "lex:contre",
+       "vers": "e4"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), 'prophétie'), nom(v(x), ['EZECHIEL']), role(v(e), agent, v(x)), nom(v(t), ['TYR']), relation(v(e), contre, v(t))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« prophéties d'Ézéchiel contre Tyr » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« Ézéchiel » est l'agent d'un nom d'action (pas de D4, 3.7) ; Tyr est une ville, non une figure : pas de D2. Le renvoi (Ézéchiel 26-28) est un D6, hors de Φ. « contre Tyr » écrit comme relation de l'événement (rôle patient possible aussi ; le guide n'en dit rien). Parent : prophéties d'Ézéchiel (non distinctif)."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L002",
+   "notation": "71E544",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Josué 20)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Josué 20) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71E54",
+    "mots": "le partage du pays de Canaan",
+    "description": "le cadre du parent, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "des villes, liées par « de » à un refuge (les villes de refuge)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "villes",
+       "sorte": "entite",
+       "type": "lex:ville"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "refuge",
+       "sorte": "individu",
+       "type": "lex:refuge"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "de",
+       "de": "e1",
+       "relation": "lex:de",
+       "vers": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(x), ville), type(v(y), refuge), relation(v(x), de, v(y))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« les villes de refuge » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun D4 : « of »/« de » + chose (3.7) : deux référents et une relation. Pas de source qui donne le groupe en un mot (autre langue : même forme) : décomposé (5.2). Le renvoi est un D6, hors de Φ. Rien dans le parent (le partage du pays) n'implique les villes : tout est différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L003",
+   "notation": "31A2731",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A273",
+    "mots": "mouvement passif",
+    "description": "le parent range cette notation sous « mouvement passif » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « tomber », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "tomber",
+       "predicat": "lex:tomber"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), tomber)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L004",
+   "notation": "71G3",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "possession_parente"
+    ],
+    "etendue": "Saul's war",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« 's » : génitif saxon (D4) sur le nom d'action « war » ; Saul écrit comme agent (5.6), le guide ne dit pas comment écrire un « 's » sur un nom d'action"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "Saul's war against the Amalekites",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "nom d'action « war » avec deux participants figures : Saul/Saül et les Amalekites, reliés par « against »"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(1 Samuel 15)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (1 Samuel 15) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une guerre menée par Saül contre les Amalécites",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "war",
+       "predicat": "lex:war"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Saul",
+       "sorte": "individu",
+       "nom": "SAUL"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "'s",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Amalekites",
+       "sorte": "entite",
+       "nom": "AMALEKITES"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "against",
+       "evenement": "e1",
+       "role": "patient",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "against",
+       "entre": [
+        "e2",
+        "e4"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), war), nom(v(s), ['SAUL']), role(v(e), agent, v(s)), nom(v(a), ['AMALEKITES']), role(v(e), patient, v(a)), distincts(v(s), v(a))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« Saul's war against the Amalekites » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D4 « 's » (lacune du guide sur un nom d'action : écrit en agent) et D2. Agent / patient : « against/contre » = cible, choix non réglé par le guide. Saul : implicite dans le parent « story of Saul / histoire de Saül » : non distinctif ; son rôle d'agent et le reste : différence. Renvoi : D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L005",
+   "notation": "31A63",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A6",
+    "mots": "besoins physiques",
+    "description": "le parent range cette notation sous « besoins physiques » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « vomir », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "vomir",
+       "predicat": "lex:vomir"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), vomir)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L006",
+   "notation": "71G3",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "la guerre de Saül contre les Amalécites",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "nom d'action « guerre » avec deux participants figures : Saul/Saül et les Amalécites, reliés par « contre »"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(1 Samuel 15)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (1 Samuel 15) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une guerre menée par Saül contre les Amalécites",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "guerre",
+       "predicat": "lex:guerre"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Saül",
+       "sorte": "individu",
+       "nom": "SAUL"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "de",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Amalécites",
+       "sorte": "entite",
+       "nom": "AMALECITES"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "contre",
+       "evenement": "e1",
+       "role": "patient",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "contre",
+       "entre": [
+        "e2",
+        "e4"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), guerre), nom(v(s), ['SAUL']), role(v(e), agent, v(s)), nom(v(a), ['AMALECITES']), role(v(e), patient, v(a)), distincts(v(s), v(a))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« la guerre de Saül contre les Amalécites » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« de » + figure après un nom d'action : pas de D4 ; D2. Agent / patient : « against/contre » = cible, choix non réglé par le guide. Saul : implicite dans le parent « story of Saul / histoire de Saül » : non distinctif ; son rôle d'agent et le reste : différence. Renvoi : D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L007",
+   "notation": "31A22229",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A2222",
+    "mots": "lungs, bronchia",
+    "description": "le parent range cette notation sous « lungs, bronchia » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « suffocating », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "suffocating",
+       "predicat": "lex:suffocate"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), suffocate)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:suffocate) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L008",
+   "notation": "31B62341",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31B6234",
+    "mots": "chewing",
+    "description": "le parent range cette notation sous « chewing » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « biting », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "biting",
+       "predicat": "lex:bite"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), bite)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:bite) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L009",
+   "notation": "31A3341",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A334",
+    "mots": "gestes et actes ~ odeurs",
+    "description": "le parent range cette notation sous « gestes et actes ~ odeurs » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « renifler », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "renifler",
+       "predicat": "lex:renifler"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), renifler)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L010",
+   "notation": "43B141",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "43B14",
+    "mots": "jouir de la nature ~ plantes, herbes et fleurs",
+    "description": "le parent range cette notation sous « jouir de la nature ~ plantes, herbes et fleurs » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « herboriser », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "herboriser",
+       "predicat": "lex:herboriser"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), herboriser)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L011",
+   "notation": "31A463322",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A46332",
+    "mots": "cold (disease)",
+    "description": "le parent range cette notation sous « cold (disease) » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « coughing », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "coughing",
+       "predicat": "lex:cough"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), cough)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:cough) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L012",
+   "notation": "71E524",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Joshua 6)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Joshua 6) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71E52",
+    "mots": "the conquest of Canaan by the Israelites under Joshua's leadership (part I)",
+    "description": "le cadre du parent, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "la chute de la ville de Jéricho : un événement dont Jéricho est le patient (elle subit le changement)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "fall",
+       "predicat": "lex:fall"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Jericho",
+       "sorte": "individu",
+       "nom": "JERICHO"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "of",
+       "evenement": "e1",
+       "role": "patient",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), fall), nom(v(x), ['JERICHO']), role(v(e), patient, v(x))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« the fall of Jericho » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« of/de Jericho » après un nom d'action : un événement et le rôle patient (5.6, « death of X »), pas de D4. Un seul participant : pas de D2. Le renvoi est un D6 hors de Φ. Le parent (la conquête de Canaan) n'implique ni la chute ni Jéricho : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L013",
+   "notation": "31A2762",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A276",
+    "mots": "movement in the air",
+    "description": "le parent range cette notation sous « movement in the air » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « flying », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "flying",
+       "predicat": "lex:fly"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), fly)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:fly) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L014",
+   "notation": "47H44",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "47H4",
+    "mots": "fabrication à partir de fil",
+    "description": "le parent range cette notation sous « fabrication à partir de fil » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « tricoter », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "tricoter",
+       "predicat": "lex:tricoter"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), tricoter)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L015",
+   "notation": "73F2237",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "possession_parente"
+    ],
+    "etendue": "Paul's journey",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« 's » : génitif saxon, déclencheur D4 ; la tête « journey » est un nom d'action : Paul y est écrit comme agent (5.6), le guide ne dit pas comment écrire un « 's » sur un nom d'action"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Acts 27-28)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Acts 27-28) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "73F223",
+    "mots": "missionary journeys of Paul",
+    "description": "voyage missionnaire : condition du parent que le libellé ne redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le voyage que fait Paul, de Paul vers Rome",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "journey",
+       "predicat": "lex:journey"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Paul",
+       "sorte": "individu",
+       "nom": "PAUL"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "'s",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Rome",
+       "sorte": "individu",
+       "nom": "ROME"
+      },
+      {
+       "id": "e5",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "to",
+       "de": "e2",
+       "relation": "lex:to",
+       "vers": "e4"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), journey), nom(v(p), ['PAUL']), role(v(e), agent, v(p)), nom(v(r), ['ROME']), relation(v(p), to, v(r))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« Paul's journey to Rome » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« 's » (D4) sur un nom d'action : écrit en rôle agent (lacune du guide). Le but « à/to Rome » est rattaché à la figure (3.6) et non à l'événement : un choix de rattachement. Parent « voyages missionnaires de Paul » : voyage et Paul non distinctifs ; « missionnaire » du parent hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L016",
+   "notation": "31A22229",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A2222",
+    "mots": "poumons, bronches",
+    "description": "le parent range cette notation sous « poumons, bronches » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « suffoquer », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "suffoquer",
+       "predicat": "lex:suffoquer"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), suffoquer)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L017",
+   "notation": "47I144",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "47I14",
+    "mots": "moisson, récolte, vendange",
+    "description": "le parent range cette notation sous « moisson, récolte, vendange » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « glaner », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "glaner",
+       "predicat": "lex:glaner"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), glaner)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L018",
+   "notation": "31A2732",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A273",
+    "mots": "passive motion",
+    "description": "le parent range cette notation sous « passive motion » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « slipping », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "slipping",
+       "predicat": "lex:slip"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), slip)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:slip) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L019",
+   "notation": "31B62321",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31B6232",
+    "mots": "mouth slightly open",
+    "description": "le parent range cette notation sous « mouth slightly open » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « laughing », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "laughing",
+       "predicat": "lex:laugh"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), laugh)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:laugh) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L020",
+   "notation": "31B62313",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31B6231",
+    "mots": "lips pressed together",
+    "description": "le parent range cette notation sous « lips pressed together » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « smiling », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "smiling",
+       "predicat": "lex:smile"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), smile)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:smile) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L021",
+   "notation": "71E337",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Nombres 32-36)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Nombres 32-36) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "les scènes du passage qui précède la traversée du Jourdain (partie d'un récit désignée par le temps)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "source_texte",
+       "marque": "difference",
+       "mots": "avant la traversée du Jourdain",
+       "reference": "avant la traversée du Jourdain"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e1"
+       ],
+       "limite": "L2",
+       "description": "une partie d'un récit désignée par le temps : un lien entre la scène et le texte, sans événement figuré"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Partie d'un récit désignée par le temps (3.10) : un source_texte de référence la partie du libellé ; l'événement de repère (la traversée) n'est pas figuré. Pas de construction pour « avant/before » ; le renvoi fait son D6, hors de Φ. Le parent (événements survenus à Moab) ne l'implique pas : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L022",
+   "notation": "47H45",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "47H4",
+    "mots": "fabrication à partir de fil",
+    "description": "le parent range cette notation sous « fabrication à partir de fil » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « passementer », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "passementer",
+       "predicat": "lex:passementer"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), passementer)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L023",
+   "notation": "31A61",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A6",
+    "mots": "besoins physiques",
+    "description": "le parent range cette notation sous « besoins physiques » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « uriner », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "uriner",
+       "predicat": "lex:uriner"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), uriner)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L024",
+   "notation": "71E336",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "guerre des Israélites contre les Madianites",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "nom d'action « guerre » avec deux participants figures : Israélites et Madianites, reliés par « contre »"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Nombres 31)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Nombres 31) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une guerre menée par les Israélites contre les Madianites",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "guerre",
+       "predicat": "lex:guerre"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Israélites",
+       "sorte": "entite",
+       "nom": "ISRAELITES"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "des",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Madianites",
+       "sorte": "entite",
+       "nom": "MADIANITES"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "contre",
+       "evenement": "e1",
+       "role": "patient",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "contre",
+       "entre": [
+        "e2",
+        "e4"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), guerre), nom(v(i), ['ISRAELITES']), role(v(e), agent, v(i)), nom(v(m), ['MADIANITES']), role(v(e), patient, v(m)), distincts(v(i), v(m))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« guerre des Israélites contre les Madianites » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D2 sur un nom d'action à deux figures. Agent / patient : « contre » désigne la cible (patient) ; une guerre est réciproque, mais le guide n'écrit la réciprocité que pour « between » : choix non réglé. Groupes en nom (majuscule dans les deux langues, 5.3) : ethnonymes. Le renvoi est un D6 hors de Φ. Le parent (événements à Moab) n'implique rien : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L025",
+   "notation": "73F2237",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Actes 27-28)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Actes 27-28) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "73F223",
+    "mots": "voyages missionnaires de Paul",
+    "description": "voyage missionnaire : condition du parent que le libellé ne redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le voyage que fait Paul, de Paul vers Rome",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "voyage",
+       "predicat": "lex:voyage"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Paul",
+       "sorte": "individu",
+       "nom": "PAUL"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "de",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Rome",
+       "sorte": "individu",
+       "nom": "ROME"
+      },
+      {
+       "id": "e5",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "à",
+       "de": "e2",
+       "relation": "lex:à",
+       "vers": "e4"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), voyage), nom(v(p), ['PAUL']), role(v(e), agent, v(p)), nom(v(r), ['ROME']), relation(v(p), 'à', v(r))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« le voyage de Paul à Rome » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« de » + figure après un nom d'action : pas de D4 ; Paul agent (5.6). Le but « à/to Rome » est rattaché à la figure (3.6) et non à l'événement : un choix de rattachement. Parent « voyages missionnaires de Paul » : voyage et Paul non distinctifs ; « missionnaire » du parent hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L026",
+   "notation": "49D52",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "49D5",
+    "mots": "tracer des figures, mesurer, calculer",
+    "description": "le parent range cette notation sous « tracer des figures, mesurer, calculer » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « mesurer », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "mesurer",
+       "predicat": "lex:mesurer"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), mesurer)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L027",
+   "notation": "31B62341",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31B6234",
+    "mots": "mâcher",
+    "description": "le parent range cette notation sous « mâcher » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « mordre », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "mordre",
+       "predicat": "lex:mordre"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), mordre)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L028",
+   "notation": "73F2234",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "le troisième voyage missionnaire de Paul : le séjour à Éphèse (Actes 19)",
+    "precisions": {
+     "deux_points_aspects": [
+      "contexte_restrictif"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« : » entre le voyage de Paul et « le séjour à Éphèse » : le voyage est le cadre exigé, le séjour est ce qui est figuré"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Actes 19)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Actes 19) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le séjour à Éphèse, dans le cadre du troisième voyage missionnaire de Paul (le voyage est exigé comme contexte)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "voyage",
+       "predicat": "lex:voyage"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "troisième",
+       "porte_sur": "e1",
+       "propriete": "lex:troisième"
+      },
+      {
+       "id": "e3",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "missionnaire",
+       "porte_sur": "e1",
+       "propriete": "lex:missionnaire"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Paul",
+       "sorte": "individu",
+       "nom": "PAUL"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "de",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "séjour",
+       "predicat": "lex:séjour"
+      },
+      {
+       "id": "e7",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Éphèse",
+       "sorte": "individu",
+       "nom": "EPHESE"
+      },
+      {
+       "id": "e8",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "à",
+       "de": "e6",
+       "relation": "lex:à",
+       "vers": "e7"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), voyage), propriete(v(e), 'troisième'), propriete(v(e), missionnaire), nom(v(p), ['PAUL']), role(v(e), agent, v(p)), evenement(v(s), 'séjour'), nom(v(h), ['EPHESE']), relation(v(s), 'à', v(h))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "ce qui suit le « : » est une espèce de ce qui précède (le séjour est une sorte de voyage) : catégorie",
+    "point_structurel": "fonction",
+    "choix": {
+     "c1": {
+      "fonction": "deux_points_aspects",
+      "precision": "categorie"
+     }
+    },
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« séjour » n'est pas un « voyage » : incompatibilité analytique, le séjour n'est pas une espèce du voyage"
+     }
+    ]
+   },
+   {
+    "id": "x2",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« le troisième voyage missionnaire de Paul : le séjour à Éphèse » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D9 `contexte_restrictif` : le séjour n'est pas une espèce du voyage (libellé). Le contexte entre dans Φ, sans lien écrit entre séjour et voyage (le « : » n'en marque aucun) : lacune possible. « à/in Éphèse » rattaché à l'événement (pas de figure dite). Le parent rend voyage, missionnaire, Paul non distinctifs. Renvoi : D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L029",
+   "notation": "73F2231",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Acts 13-14)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Acts 13-14) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le premier voyage missionnaire accompli par Paul",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "journey",
+       "predicat": "lex:journey"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "first",
+       "porte_sur": "e1",
+       "propriete": "lex:first"
+      },
+      {
+       "id": "e3",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "missionary",
+       "porte_sur": "e1",
+       "propriete": "lex:missionary"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Paul",
+       "sorte": "individu",
+       "nom": "PAUL"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "of",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e4"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), journey), propriete(v(e), first), propriete(v(e), missionary), nom(v(p), ['PAUL']), role(v(e), agent, v(p))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« the first missionary journey of Paul » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "L'ordinal est un modificateur (4.6), écrit en propriété de l'événement ; Paul agent du nom d'action (5.6), pas de D4. Le renvoi est un D6 hors de Φ. Le parent (voyages missionnaires de Paul) rend voyage, missionnaire et Paul non distinctifs ; seul le rang est une différence. Sœurs non fournies."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L030",
+   "notation": "43B141",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "43B14",
+    "mots": "enjoying nature ~ plants, herbs and flowers",
+    "description": "le parent range cette notation sous « enjoying nature ~ plants, herbs and flowers » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « botanizing », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "botanizing",
+       "predicat": "lex:botanize"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), botanize)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:botanize) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L031",
+   "notation": "73F2231",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Actes 13-14)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Actes 13-14) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le premier voyage missionnaire accompli par Paul",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "voyage",
+       "predicat": "lex:voyage"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "premier",
+       "porte_sur": "e1",
+       "propriete": "lex:premier"
+      },
+      {
+       "id": "e3",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "missionnaire",
+       "porte_sur": "e1",
+       "propriete": "lex:missionnaire"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Paul",
+       "sorte": "individu",
+       "nom": "PAUL"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "de",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e4"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), voyage), propriete(v(e), premier), propriete(v(e), missionnaire), nom(v(p), ['PAUL']), role(v(e), agent, v(p))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« premier voyage missionnaire de Paul » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "L'ordinal est un modificateur (4.6), écrit en propriété de l'événement ; Paul agent du nom d'action (5.6), pas de D4. Le renvoi est un D6 hors de Φ. Le parent (voyages missionnaires de Paul) rend voyage, missionnaire et Paul non distinctifs ; seul le rang est une différence. Sœurs non fournies."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L032",
+   "notation": "31A2723",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A272",
+    "mots": "mouvement vers le haut ou le bas",
+    "description": "le parent range cette notation sous « mouvement vers le haut ou le bas » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « monter », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "monter",
+       "predicat": "lex:monter"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), monter)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L033",
+   "notation": "33B12",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "33B1",
+    "mots": "querelle, dispute",
+    "description": "le parent range cette notation sous « querelle, dispute » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « accuser », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "accuser",
+       "predicat": "lex:accuser"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), accuser)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L034",
+   "notation": "47I2232",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "47I223",
+    "mots": "milking",
+    "description": "le parent range cette notation sous « milking » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « churning », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "churning",
+       "predicat": "lex:churn"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), churn)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:churn) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L035",
+   "notation": "33A1",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "33A",
+    "mots": "relations non-agressives",
+    "description": "le parent range cette notation sous « relations non-agressives » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « saluer », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "saluer",
+       "predicat": "lex:saluer"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), saluer)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L036",
+   "notation": "71E332",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "possession_parente"
+    ],
+    "etendue": "Israelites' stay",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "génitif « ' » (D4) sur le nom d'action « stay » : Israelites écrit comme agent (5.6)"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "possession_parente"
+    ],
+    "etendue": "their journey",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« their » a pour antécédent « Israelites »"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Numbers 25)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Numbers 25) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le séjour des Israélites à Shittim, pendant leur voyage à travers le désert",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Israelites",
+       "sorte": "entite",
+       "nom": "ISRAELITES"
+      },
+      {
+       "id": "e2",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "stay",
+       "predicat": "lex:stay"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Israelites'",
+       "evenement": "e2",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Shittim",
+       "sorte": "individu",
+       "nom": "SHITTIM"
+      },
+      {
+       "id": "e5",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "at",
+       "de": "e2",
+       "relation": "lex:at",
+       "vers": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "journey",
+       "predicat": "lex:journey"
+      },
+      {
+       "id": "e7",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "their",
+       "evenement": "e6",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e8",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "during",
+       "de": "e2",
+       "relation": "lex:during",
+       "vers": "e6"
+      },
+      {
+       "id": "e9",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "desert",
+       "sorte": "individu",
+       "type": "lex:desert"
+      },
+      {
+       "id": "e10",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "through",
+       "de": "e6",
+       "relation": "lex:through",
+       "vers": "e9"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(i), ['ISRAELITES']), evenement(v(s), stay), role(v(s), agent, v(i)), nom(v(h), ['SHITTIM']), relation(v(s), at, v(h)), evenement(v(j), journey), role(v(j), agent, v(i)), relation(v(s), during, v(j)), type(v(d), desert), relation(v(j), through, v(d))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« the Israelites' stay at Shittim during their journey through the desert » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux D4 sur des noms d'action (génitif et « their ») : écrits en rôle agent, même référent (antécédent de « their »). « during » : relation entre événements ; sa représentabilité (relation sur variables d'événement) n'est pas réglée par le § 7.1 : douteux. Pas de D2 : une seule figure. Renvoi D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L037",
+   "notation": "71E137",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Exode 34)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Exode 34) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "des tables, nouvelles, de la loi",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "tables",
+       "sorte": "entite",
+       "type": "lex:table"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "nouvelles",
+       "porte_sur": "e1",
+       "propriete": "lex:nouveau"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "loi",
+       "sorte": "individu",
+       "type": "lex:loi"
+      },
+      {
+       "id": "e4",
+       "nature": "relation",
+       "marque": "non_distinctif",
+       "mots": "de",
+       "de": "e1",
+       "relation": "lex:de",
+       "vers": "e3"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(x), table), propriete(v(x), nouveau), type(v(y), loi), relation(v(x), de, v(y))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« les nouvelles tables de la loi » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« of/de » + chose (la loi) : pas de D4, une relation (3.7). Groupe en plusieurs mots non réduit à un type (aucune source ne le donne en un mot). « la loi » est repris du parent (conclusion de la loi) : non distinctif ; « nouvelles/new » (renouvellement) et les tables : différence (le parent ne parle pas de tables). Renvoi D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L038",
+   "notation": "71E544",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Joshua 20)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Joshua 20) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71E54",
+    "mots": "the division of Canaan",
+    "description": "le cadre du parent, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "cities, linked by « of » to a refuge (the cities of refuge)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "cities",
+       "sorte": "entite",
+       "type": "lex:city"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "refuge",
+       "sorte": "individu",
+       "type": "lex:refuge"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "of",
+       "de": "e1",
+       "relation": "lex:of",
+       "vers": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(x), city), type(v(y), refuge), relation(v(x), of, v(y))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« the cities of refuge » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun D4 : « of »/« de » + chose (3.7) : deux référents et une relation. Pas de source qui donne le groupe en un mot (autre langue : même forme) : décomposé (5.2). Le renvoi est un D6, hors de Φ. Rien dans le parent (le partage du pays) n'implique les villes : tout est différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L039",
+   "notation": "71E524",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Josué 6)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Josué 6) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71E52",
+    "mots": "la conquête du pays de Canaan par les Israélites sous le commandement de Josué (1ière part.)",
+    "description": "le cadre du parent, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "la chute de la ville de Jéricho : un événement dont Jéricho est le patient (elle subit le changement)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "chute",
+       "predicat": "lex:chute"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Jéricho",
+       "sorte": "individu",
+       "nom": "JERICHO"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "de",
+       "evenement": "e1",
+       "role": "patient",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), chute), nom(v(x), ['JERICHO']), role(v(e), patient, v(x))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« la chute de Jéricho » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« of/de Jericho » après un nom d'action : un événement et le rôle patient (5.6, « death of X »), pas de D4. Un seul participant : pas de D2. Le renvoi est un D6 hors de Φ. Le parent (la conquête de Canaan) n'implique ni la chute ni Jéricho : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L040",
+   "notation": "31A2725",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A272",
+    "mots": "upward and downward movement",
+    "description": "le parent range cette notation sous « upward and downward movement » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « descending », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "descending",
+       "predicat": "lex:descend"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), descend)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:descend) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L041",
+   "notation": "31B62322",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31B6232",
+    "mots": "mouth slightly open",
+    "description": "le parent range cette notation sous « mouth slightly open » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « grimacing », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "grimacing",
+       "predicat": "lex:grimace"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), grimace)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Lemme : le gérondif est rendu par l'infinitif (lex:grimace) ; le guide ne tranche pas entre verbe et nom d'action tel quel. Marquage d'après le parent seul."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L042",
+   "notation": "71E528",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Joshua 9)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Joshua 9) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71E52",
+    "mots": "the conquest of Canaan by the Israelites under Joshua's leadership (part I)",
+    "description": "le cadre du parent, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une ruse dont les Gabaonites sont les auteurs",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "ruse",
+       "predicat": "lex:ruse"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Gibeonites",
+       "sorte": "entite",
+       "nom": "GIBEONITES"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "of",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), ruse), nom(v(g), ['GIBEONITES']), role(v(e), agent, v(g))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« the ruse of the Gibeonites » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« ruse » lu comme nom d'action (agent : « la prière de X ») ; si la tête n'était pas un nom d'action, « of/de » + figure serait un D4. Aucune source de la feuille ne tranche : doute écrit, lecture unique retenue. Les Gabaonites : nom de groupe (majuscule dans les deux langues). Renvoi D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L043",
+   "notation": "31A5151",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A515",
+    "mots": "peinture du corps ou du visage",
+    "description": "le parent range cette notation sous « peinture du corps ou du visage » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « tatouer », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "tatouer",
+       "predicat": "lex:tatouer"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), tatouer)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L044",
+   "notation": "71E331",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Numbers 22-24)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Numbers 22-24) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une image qui traite de Balaam sous l'aspect de son histoire",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Balaam",
+       "sorte": "individu",
+       "nom": "BALAAM"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "story",
+       "sorte": "concept",
+       "type": "lex:story"
+      },
+      {
+       "id": "e3",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "story of",
+       "sujets": [
+        "e1"
+       ],
+       "aspect": [
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e3"
+       ],
+       "limite": "L1",
+       "description": "« au sujet de » : l'image traite de Balaam, que l'histoire (mot de rubrique) soit montrée ou non"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« the story of Balaam » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« story/histoire » est un mot de rubrique (4.9) : un theme (sujets : Balaam), pas de D4 sur « of/de ». Hors des parenthèses de gabarit « (story of) », le guide ne dit pas explicitement que la règle vaut ; la lecture « histoire » = objet possédé n'est exclue par aucune source de la feuille : doute. Renvoi D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L045",
+   "notation": "71E331",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Nombres 22-24)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Nombres 22-24) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une image qui traite de Balaam sous l'aspect de son histoire",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Balaam",
+       "sorte": "individu",
+       "nom": "BALAAM"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "histoire",
+       "sorte": "concept",
+       "type": "lex:histoire"
+      },
+      {
+       "id": "e3",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "histoire de",
+       "sujets": [
+        "e1"
+       ],
+       "aspect": [
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e3"
+       ],
+       "limite": "L1",
+       "description": "« au sujet de » : l'image traite de Balaam, que l'histoire (mot de rubrique) soit montrée ou non"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« histoire de Balaam » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« story/histoire » est un mot de rubrique (4.9) : un theme (sujets : Balaam), pas de D4 sur « of/de ». Hors des parenthèses de gabarit « (story of) », le guide ne dit pas explicitement que la règle vaut ; la lecture « histoire » = objet possédé n'est exclue par aucune source de la feuille : doute. Renvoi D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L046",
+   "notation": "71E528",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Josué 9)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Josué 9) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71E52",
+    "mots": "la conquête du pays de Canaan par les Israélites sous le commandement de Josué (1ière part.)",
+    "description": "le cadre du parent, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une ruse dont les Gabaonites sont les auteurs",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "ruse",
+       "predicat": "lex:ruse"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Gabaonites",
+       "sorte": "entite",
+       "nom": "GABAONITES"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "des",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), ruse), nom(v(g), ['GABAONITES']), role(v(e), agent, v(g))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« la ruse des Gabaonites » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« ruse » lu comme nom d'action (agent : « la prière de X ») ; si la tête n'était pas un nom d'action, « of/de » + figure serait un D4. Aucune source de la feuille ne tranche : doute écrit, lecture unique retenue. Les Gabaonites : nom de groupe (majuscule dans les deux langues). Renvoi D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L047",
+   "notation": "71E336",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "war of the Israelites against the Midianites",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "nom d'action « war » avec deux participants figures : Israelites et Midianites, reliés par « against »"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Numbers 31)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Numbers 31) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une guerre menée par les Israelites contre les Midianites",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "war",
+       "predicat": "lex:war"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Israelites",
+       "sorte": "entite",
+       "nom": "ISRAELITES"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "of",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Midianites",
+       "sorte": "entite",
+       "nom": "MIDIANITES"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "against",
+       "evenement": "e1",
+       "role": "patient",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "against",
+       "entre": [
+        "e2",
+        "e4"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), war), nom(v(i), ['ISRAELITES']), role(v(e), agent, v(i)), nom(v(m), ['MIDIANITES']), role(v(e), patient, v(m)), distincts(v(i), v(m))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« war of the Israelites against the Midianites » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D2 sur un nom d'action à deux figures. Agent / patient : « contre » désigne la cible (patient) ; une guerre est réciproque, mais le guide n'écrit la réciprocité que pour « between » : choix non réglé. Groupes en nom (majuscule dans les deux langues, 5.3) : ethnonymes. Le renvoi est un D6 hors de Φ. Le parent (événements à Moab) n'implique rien : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L048",
+   "notation": "71E337",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Numbers 32-36)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Numbers 32-36) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "les scènes du passage qui précède la traversée du Jourdain (partie d'un récit désignée par le temps)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "source_texte",
+       "marque": "difference",
+       "mots": "before crossing the Jordan",
+       "reference": "before crossing the Jordan"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e1"
+       ],
+       "limite": "L2",
+       "description": "une partie d'un récit désignée par le temps : un lien entre la scène et le texte, sans événement figuré"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Partie d'un récit désignée par le temps (3.10) : un source_texte de référence la partie du libellé ; l'événement de repère (la traversée) n'est pas figuré. Pas de construction pour « avant/before » ; le renvoi fait son D6, hors de Φ. Le parent (événements survenus à Moab) ne l'implique pas : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L049",
+   "notation": "73F2234",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "the third missionary journey of Paul: the stay in Ephesus (Acts 19)",
+    "precisions": {
+     "deux_points_aspects": [
+      "contexte_restrictif"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« : » entre le voyage de Paul et « the stay in Ephesus » : le voyage est le cadre exigé, le séjour est ce qui est figuré"
+     }
+    ],
+    "contre_indices": []
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Acts 19)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Acts 19) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le séjour à Éphèse, dans le cadre du troisième voyage missionnaire de Paul (le voyage est exigé comme contexte)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "journey",
+       "predicat": "lex:journey"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "third",
+       "porte_sur": "e1",
+       "propriete": "lex:third"
+      },
+      {
+       "id": "e3",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "missionary",
+       "porte_sur": "e1",
+       "propriete": "lex:missionary"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Paul",
+       "sorte": "individu",
+       "nom": "PAUL"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "of",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "stay",
+       "predicat": "lex:stay"
+      },
+      {
+       "id": "e7",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Ephesus",
+       "sorte": "individu",
+       "nom": "EPHESUS"
+      },
+      {
+       "id": "e8",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "in",
+       "de": "e6",
+       "relation": "lex:in",
+       "vers": "e7"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), journey), propriete(v(e), third), propriete(v(e), missionary), nom(v(p), ['PAUL']), role(v(e), agent, v(p)), evenement(v(s), stay), nom(v(h), ['EPHESUS']), relation(v(s), in, v(h))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "ce qui suit le « : » est une espèce de ce qui précède (le séjour est une sorte de voyage) : catégorie",
+    "point_structurel": "fonction",
+    "choix": {
+     "c1": {
+      "fonction": "deux_points_aspects",
+      "precision": "categorie"
+     }
+    },
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« stay » is not a « journey » : analytic incompatibility, the stay is not a kind of journey"
+     }
+    ]
+   },
+   {
+    "id": "x2",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« the third missionary journey of Paul: the stay in Ephesus » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D9 `contexte_restrictif` : le séjour n'est pas une espèce du voyage (libellé). Le contexte entre dans Φ, sans lien écrit entre séjour et voyage (le « : » n'en marque aucun) : lacune possible. « à/in Éphèse » rattaché à l'événement (pas de figure dite). Le parent rend voyage, missionnaire, Paul non distinctifs. Renvoi : D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L050",
+   "notation": "31A65",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A6",
+    "mots": "besoins physiques",
+    "description": "le parent range cette notation sous « besoins physiques » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « cracher », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "cracher",
+       "predicat": "lex:cracher"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), cracher)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L051",
+   "notation": "71E137",
+   "langue": "en"
+  },
+  "annotateur": "X",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Exodus 34)",
+    "precisions": {
+     "reference_texte": [
+      "renvoi_entre_parentheses"
+     ]
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (Exodus 34) » : un livre biblique et des numéros, entre parenthèses, après un intitulé"
+     }
+    ],
+    "contre_indices": []
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "des tables, nouvelles, de la loi",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "tables",
+       "sorte": "entite",
+       "type": "lex:table"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "new",
+       "porte_sur": "e1",
+       "propriete": "lex:new"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "law",
+       "sorte": "individu",
+       "type": "lex:law"
+      },
+      {
+       "id": "e4",
+       "nature": "relation",
+       "marque": "non_distinctif",
+       "mots": "of",
+       "de": "e1",
+       "relation": "lex:of",
+       "vers": "e3"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(x), table), propriete(v(x), new), type(v(y), law), relation(v(x), of, v(y))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (source_texte, `libelle_entier`)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« the new tables of the law » précède la référence : un intitulé suivi d'un renvoi entre parenthèses (3.10), non une référence seule"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« of/de » + chose (la loi) : pas de D4, une relation (3.7). Groupe en plusieurs mots non réduit à un type (aucune source ne le donne en un mot). « la loi » est repris du parent (conclusion de la loi) : non distinctif ; « nouvelles/new » (renouvellement) et les tables : différence (le parent ne parle pas de tables). Renvoi D6 hors de Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+   "id": "L052",
+   "notation": "31A2725",
+   "langue": "fr"
+  },
+  "annotateur": "X",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "31A272",
+    "mots": "mouvement vers le haut ou le bas",
+    "description": "le parent range cette notation sous « mouvement vers le haut ou le bas » ; le libellé ne le redit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'événement « descendre », sans participant dit",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "descendre",
+       "predicat": "lex:descendre"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "evenement(v(e), descendre)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à l'infinitif seul, sans participant nommé ; Φ ne contient que l'événement (le sujet implicite n'est pas dit, comme les êtres transformés de 97I). Marquage d'après le parent seul ; l'événement n'est pas impliqué par le parent : différence."
+ }
+]

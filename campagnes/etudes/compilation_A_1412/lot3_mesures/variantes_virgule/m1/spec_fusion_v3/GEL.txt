@@ -1,0 +1,11 @@
+D_M1 v3 : gelée le 2026-12-17 (SPEC_FUSION_M1.md, version 3), après le jugement aveugle de jugement_aveugle_m1/.
+Définition gelée : conditions m0 à m15 du § 1.2 de la spécification ; oracle exécutable de référence : scripts/domaine_m1_v3.pl.
+Toute modification de l'une ou de l'autre est une nouvelle version, avec une nouvelle mesure.
+Empreintes :
+c792a0b1911dee3775b8d9351700fc34f908d791ecce3e95fbb45bc777869ee2  scripts/domaine_m1_v3.pl
+9d4899247a9ffae8d3a9a8bab9ddd908ac0d496c73850ef7692c345ccc18d95c  paires_D_M1.tsv
+index mesuré (après lot 2) : 136477239259ec10b4f1092fc2fd8f0e981ce22f5b1d80435f3cc65020dc9307
+libellés lus : da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935
+jugement : f4528a90c190c6dd3883dc40635b9d01e60deec8edb00e3127a8c53b124c09d3  fiches_jugees.tsv
+clé : d56719b63b5645b698c37e2ba8eb7810fdd961311e18565b877bc3018ff6e217  cle.tsv
+Précision publiée après le gel : interne à l'échantillon, optimiste (m15 écrite d'après le jugement). Mesure non biaisée : F-35.

@@ -1,0 +1,87 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L002",
+    "notation": "71E544",
+    "langue": "fr"
+  },
+  "annotateur": "SA-L1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Josué 20)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé (3.10)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Josué 20 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E54",
+      "mots": "le partage du pays de Canaan",
+      "description": "le partage de Canaan, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des villes de refuge",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:ville",
+            "marque": "difference",
+            "mots": "villes"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:refuge",
+            "marque": "difference",
+            "mots": "refuge"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "de"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(v), ville), type(v(r), refuge), relation(v(v), de, v(r))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« villes de refuge » : ni l'autre langue (« cities of refuge ») ni les mots-clés (« ville », « refuge », séparés) n'en font un seul mot : décomposé, la tête en type, le complément en relation lex:de (5.2, 3.7 : « de » suivi d'une chose, pas de D4). L'enfant 71E5441 (six villes de refuge désignées) est couvert. Aucune sœur ne nomme ces villes : tout est différence. Renvoi hors de Φ (3.10)."
+}

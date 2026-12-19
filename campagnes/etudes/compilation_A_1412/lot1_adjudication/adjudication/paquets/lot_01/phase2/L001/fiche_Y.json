@@ -1,0 +1,119 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "L001",
+  "notation": "71O952",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ézéchiel 26-28)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Ézéchiel 26-28) » : un livre biblique suivi de numéros, entre parenthèses après un intitulé : un renvoi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Ézéchiel 26-28 »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Ézéchiel prophétise contre l'Égypte (Ézéchiel 29-32) » : le même gabarit, avec le renvoi entre parenthèses",
+     "notation": "71O953"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ézéchiel prophétise (des prophéties), contre Tyr",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "EZECHIEL",
+      "marque": "non_distinctif",
+      "mots": "Ézéchiel"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:prophétie",
+      "marque": "non_distinctif",
+      "mots": "prophéties"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "prophéties d'Ézéchiel"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "TYR",
+      "marque": "difference",
+      "mots": "Tyr"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:contre",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "contre"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['EZECHIEL']), evenement(v(e), 'prophétie'), role(v(e), agent, v(x)), nom(v(t), ['TYR']), relation(v(x), contre, v(t))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "des prophéties (une chose) possédées par Ézéchiel, avec un D4 « d'Ézéchiel » : « prophéties » pris comme un nom ordinaire, non comme un nom d'action",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« Ézéchiel prophétise contre l'Égypte » : le même gabarit, dit par un verbe conjugué dont Ézéchiel est le sujet",
+     "notation": "71O953"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Ezekiel prophesies against Tyrus » : un verbe, Ézéchiel en est l'agent"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« prophéties » est lu comme nom d'action (sœur 71O953 et en : verbe) : pas de D4, un événement à agent (3.7, 5.6). « contre Tyr » : Tyr est une ville, non une figure : pas de D2 ; relation de la figure vers lui (3.6, par analogie). Le renvoi n'entre pas dans Φ."
+}

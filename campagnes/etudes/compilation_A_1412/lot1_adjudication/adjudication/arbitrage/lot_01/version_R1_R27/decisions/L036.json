@@ -1,0 +1,52 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E332",
+    "langue": "en"
+  },
+  "arbitre": "SA-L1",
+  "premiere": {
+    "chemin": "premiere/L036.json",
+    "empreinte": "778acfd4d573509d61e2bfc223dec5404265b28953422468626ae5e85c6acea6"
+  },
+  "fiches": {
+    "X": "paquets/lot_01/phase2/L036/fiche_X.json",
+    "Y": "paquets/lot_01/phase2/L036/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e5 : rôle lieu du séjour tenu par Shittim (mots « at Shittim »)",
+      "valeur_Y": "e5 : relation lex:at de l'événement séjour vers Shittim (mots « at »)",
+      "valeur_premiere": "relation lex:at de l'événement séjour vers Shittim (comme Y)",
+      "decision": "« at Shittim » : relation lex:at de la figure (les Israélites) vers Shittim ; représentabilité finale : representable_equivalente",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Israelites' stay at Shittim » : le lieu d'une position, et la figure qui séjourne est dite (« Israelites' »)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« les Israélites séjournent à Shittim » : les Israélites sont le sujet du séjour"
+        }
+      ],
+      "motif": "R-3 : un complément de lieu d'une position s'écrit par une relation de la figure vers le lieu, jamais par le rôle lieu ; la relation ne part de l'événement que si la figure n'est pas dite. X prend le rôle lieu, Y (et la lecture première) partent de l'événement. Remarque (sensibilité) : « during their journey through the desert » en source_texte (L2) rendrait la lecture non_representable ; non retenu (consigne : le 3.10 ne vise qu'un libellé entier).",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Trois écarts. (1) « at Shittim » : la lecture première partait de l'événement, R-3 fait partir la relation de la figure dite. (2) « during … » : la lecture première écrivait un source_texte (L2) ; X et Y, d'accord, écrivent une relation entre événements, retenue parce que le 3.10 ne vise qu'un libellé entier désigné par le temps. (3) Les deux D4 : la lecture première écrivait des relations de possession (lex:'s, lex:of) ; X et Y, d'accord, écrivent des rôles agent, accord non rouvert."
+  },
+  "fiche_adjugee": "adjugees/L036.json",
+  "regles_creees": []
+}

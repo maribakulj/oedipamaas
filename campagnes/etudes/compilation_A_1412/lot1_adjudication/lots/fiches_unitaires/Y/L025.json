@@ -1,0 +1,93 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L025",
+    "notation": "73F2237",
+    "langue": "fr"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Actes 27-28)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Actes 27-28) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le voyage de Paul, jusqu'à Rome",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:voyage",
+            "marque": "non_distinctif",
+            "mots": "voyage"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PAUL",
+            "marque": "non_distinctif",
+            "mots": "Paul"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "voyage de Paul"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ROME",
+            "marque": "difference",
+            "mots": "Rome"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:à",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "à"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), voyage), nom(v(p), ['PAUL']), role(v(e), agent, v(p)), nom(v(r), ['ROME']), relation(v(p), 'à', v(r))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Nom d'action + « de » + une figure : pas de D4 ; Paul agent (5.6). « à Rome » : but du déplacement, relation de la figure vers le lieu (3.6) ; l'écriture depuis l'événement serait l'autre choix. Le parent « voyages missionnaires de Paul » implique voyage et Paul : non distinctif. Rome distingue."
+}

@@ -1,0 +1,3 @@
+- `lots/` : essai X/Y sur feuilles réduites (libellé et chemin seulement), gardé, non adjugé.
+- `lots_v1/` : annotations E/F sur feuilles complètes, adjugées.
+- Relevé et paquets de l'arbitre : `adjudication/` (sortie de `lots_v1/`).

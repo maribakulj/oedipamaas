@@ -1,0 +1,52 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71O952",
+    "langue": "fr"
+  },
+  "arbitre": "SA-L1",
+  "premiere": {
+    "chemin": "premiere/L001.json",
+    "empreinte": "bef04184f7c005ae8d75d005f8dd00362bf23f720b230e227a82ff6a66001ccd"
+  },
+  "fiches": {
+    "X": "paquets/lot_01/phase2/L001/fiche_X.json",
+    "Y": "paquets/lot_01/phase2/L001/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e5 : relation lex:contre de l'événement prophétie vers Tyr",
+      "valeur_Y": "e5 : relation lex:contre de la figure Ézéchiel vers Tyr",
+      "valeur_premiere": "comme X (relation de l'événement)",
+      "decision": "« contre Tyr » : Tyr est l'adversaire de l'action, rôle patient de l'événement prophétie (ni relation de l'événement, ni relation de la figure) ; représentabilité finale : representable_equivalente",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« prophéties d'Ézéchiel contre Tyr » : « contre » désigne l'adversaire de l'action"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Ezekiel prophesies against Tyrus » : « against », le même adversaire"
+        }
+      ],
+      "motif": "R-14 : l'adversaire d'une action (« against X », « contre X ») est un participant, rôle patient, non une relation. X (de l'événement) et Y (de la figure) écrivent une relation ; la lecture première aussi. Remarque (sensibilité) : une lecture « contenu des prophéties » ou « partie du récit » couvrirait les enfants 71O9521-2 ; elle serait non_representable (L1 ou L2) ; non retenue (E-8).",
+      "regles": [
+        "R-14"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « contre Tyr » par une relation de l'événement ; R-14, au journal, en fait un rôle patient."
+  },
+  "fiche_adjugee": "adjugees/L001.json",
+  "regles_creees": []
+}

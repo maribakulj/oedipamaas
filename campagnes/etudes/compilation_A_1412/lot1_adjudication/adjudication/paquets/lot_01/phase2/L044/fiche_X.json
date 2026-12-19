@@ -1,0 +1,103 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "L044",
+  "notation": "71E331",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Numbers 22-24)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Numbers 22-24) » : un livre biblique suivi de numéros, entre parenthèses après un intitulé : un renvoi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Numbers 22-24 »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the second numbering of the Israelites (Numbers 26) » : le même gabarit de renvoi",
+     "notation": "71E333"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E33",
+   "mots": "Numbers (part III): events in Moab",
+   "description": "le livre des Nombres, 3e partie ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite de Balaam sous l'aspect de son histoire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "BALAAM",
+      "marque": "difference",
+      "mots": "Balaam"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:story",
+      "marque": "difference",
+      "mots": "story"
+     },
+     {
+      "id": "e3",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "story of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L1",
+      "description": "« histoire de X » : mot de rubrique, un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Mot de rubrique « story » (4.9) : theme (sujets : Balaam), L1 ; le « of/de » n'est pas relevé comme D4 (voir les notes). Le renvoi n'entre pas dans Φ. Rien chez le parent ni les sœurs : tout est différence."
+}

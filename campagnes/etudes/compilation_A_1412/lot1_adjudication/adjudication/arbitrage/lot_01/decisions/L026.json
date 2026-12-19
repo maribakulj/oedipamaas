@@ -1,0 +1,52 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "49D52",
+    "langue": "fr"
+  },
+  "arbitre": "SA-L1",
+  "premiere": {
+    "chemin": "premiere/L026.json",
+    "empreinte": "265d8d8c82e7ec0a95d5a68256b4a3992ddad66771180b334e854ff20afe1c02"
+  },
+  "fiches": {
+    "X": "paquets/lot_01/phase2/L026/fiche_X.json",
+    "Y": "paquets/lot_01/phase2/L026/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e1",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "difference ; représentabilité finale : representable_equivalente",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "notation": "49D5",
+          "citation": "« tracer des figures, mesurer, calculer » : une énumération, qui n'exige qu'un de ses termes et n'implique donc pas « mesurer »"
+        },
+        {
+          "source": "soeurs",
+          "notation": "49D51",
+          "citation": "« figure (mathématique) » : la sœur ne contient pas « mesurer »"
+        }
+      ],
+      "motif": "R-32 : un parent fait d'une liste que les enfants reprennent un à un (49D51, 49D52, 49D53) n'implique aucun de ses termes ; aucune sœur ne mesure : « mesurer » est la différence. Remarque (sensibilité) : une lecture de domaine (theme, L1) couvrirait l'enfant 49D521 « instruments de mesure » ; elle serait non_representable ; non retenue (E-8).",
+      "regles": [
+        "R-32"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/L026.json",
+  "regles_creees": []
+}

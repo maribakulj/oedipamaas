@@ -1,0 +1,18 @@
+a1	rattachement erroné après virgule, X complément du vrai porteur : admis en v1	hors [m12_genitif_ponctue,m13_suite,m17_frontiere]	attendu hors	ok
+a2	rattachement erroné contigu (forme de 71C1291 fr) : admis en v1	hors [m13_suite,m14_etre,m18_complement_contigu]	attendu hors	ok
+a3	proposition participiale entre les termes (forme de 94L421 fr) : admis en v1	hors [m10_verbe_entre,m11_nom_entre]	attendu hors	ok
+a4	énumération lue en apposition : admis en v1	hors [m14_etre]	attendu hors	ok
+a5	coordination + apposition plurielle (forme de 71F832 fr) : admis en v1	hors [m11_nom_entre,m15_pluriel]	attendu hors	ok
+a6	référence sans parenthèse (« : », nummod) : admis en v1	hors [m11_nom_entre,m14_etre]	attendu hors	ok
+a7	témoin : 71R31 en tel que lu (« ( », dep) : hors	hors [m7_entre,m8_second_terme,m11_nom_entre,m14_etre]	attendu hors	ok
+a8	témoin : « Pierre, un soldat et une servante » (conj sur J) : hors	hors [m8_second_terme]	attendu hors	ok
+n1	énumération « Marie, l'ange et le roi Achaz », conj sur I : ange = Marie (fausse identité)	hors [m13_suite,m16_enumeration]	attendu hors	ok
+n1b	même ligne, seconde paire (roi, Achaz) : correcte	dans []	attendu dans	ok
+n2	énumération « Tobias, the angel and the dog », conj sur I : angel = Tobias	hors [m13_suite,m14_etre,m16_enumeration]	attendu hors	ok
+n3	énumération « Judith, sa servante et la tête d'Holopherne », conj sur I : servante = Judith	hors [m13_suite,m16_enumeration]	attendu hors	ok
+n4	frontière de proposition « pour convaincre le roi, Daniel, à genoux, prie » : roi = Daniel	hors [m17_frontiere]	attendu hors	ok
+n5	contigu « Naaman et le serviteur du prophète Guéhazi » : prophète = Guéhazi (lecture à juger)	hors [m18_complement_contigu]	attendu hors	ok
+n6	ponctué, X complément non génitif « the woman beside the king, Bathsheba, intercedes » : king = Bathsheba	hors [m17_frontiere]	attendu hors	ok
+b3	b3 (inchangé) : F face à Φ, nom sur le vrai porteur : incomparables	incomparables	attendu incomparables	ok
+b7	n1 : F face à Φ énumération sans distincts : F incluse stricte (renforcement sans note)	incluse	attendu incluse	ok
+b8	n1 : F face à Φ énumération avec distincts(Marie, ange) : incomparables	incomparables	attendu incomparables	ok

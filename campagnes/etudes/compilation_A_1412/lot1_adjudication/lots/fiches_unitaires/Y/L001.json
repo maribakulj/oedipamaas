@@ -1,0 +1,93 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L001",
+    "notation": "71O952",
+    "langue": "fr"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Ézéchiel 26-28)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Ézéchiel 26-28) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les prophéties d'Ézéchiel dirigées contre Tyr",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:prophétie",
+            "marque": "non_distinctif",
+            "mots": "prophéties"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "EZECHIEL",
+            "marque": "non_distinctif",
+            "mots": "Ézéchiel"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "prophéties d'Ézéchiel"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "TYR",
+            "marque": "difference",
+            "mots": "Tyr"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:contre",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "contre"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), 'prophétie'), nom(v(x), ['EZECHIEL']), role(v(e), agent, v(x)), nom(v(t), ['TYR']), relation(v(e), contre, v(t))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« prophéties » pris pour un nom d'action : « d'Ézéchiel » est un agent, non un D4 (3.7) ; si le mot se lit comme un objet (une parole), D4 possible. Tyr est une ville : pas de D2. « contre Tyr » : relation de l'événement vers Tyr, le guide ne dit rien du « contre ». Événement et agent sont dans le parent : non distinctif. Le renvoi n'entre pas dans Φ."
+}

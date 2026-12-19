@@ -1,0 +1,82 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "L042",
+    "notation": "71E528",
+    "langue": "en"
+  },
+  "annotateur": "Y",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Joshua 9)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (Joshua 9) » : un nom de livre biblique suivi de numéros, entre parenthèses après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E52",
+      "mots": "the conquest of Canaan by the Israelites under Joshua's leadership (part I)",
+      "description": "le parent « the conquest of Canaan by the Israelites under Joshua's leadership (part I) », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la ruse accomplie par les Gabaonites",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:ruse",
+            "marque": "difference",
+            "mots": "ruse"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "GIBEONITES",
+            "marque": "difference",
+            "mots": "Gibeonites"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "ruse of the Gibeonites"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), ruse), nom(v(g), ['GIBEONITES']), role(v(e), agent, v(g))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« ruse » pris pour un nom d'action : « of/de » + une figure, pas de D4 ; Gabaonites agent (5.6). Un seul participant : pas de D2. Groupe nommé écrit en nom (5.3). Le parent (conquête de Canaan sous Josué) n'implique rien : différence."
+}

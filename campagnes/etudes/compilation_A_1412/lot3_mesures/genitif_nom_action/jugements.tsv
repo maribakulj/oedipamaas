@@ -1,0 +1,527 @@
+num	tete_action	role_genitif	note
+1	O	agent	prophéties de Micah
+2	N	autre	génie : domaine
+3	N	autre	partie (tête)
+4	N	autre	symbole : représentation
+5	N	autre	attribut : possession
+6	O	agent	repentance, expérienceur/agent
+7	O	patient	suspension des hostilités
+8	O	patient	Passion du Christ (subit)
+9	O	patient	installation
+10	O	patient	protection
+11	D	theme	story : récit, contenu ; événement possible
+12	N	autre	origine/lieu
+13	N	autre	attribut : possession
+14	N	autre	Cantique des Cantiques : superlatif
+15	N	patient	nom d'agent (conqueror), non nom d'action ; complément patient
+16	N	autre	partie
+17	O	patient	chute de Babylone : subit
+18	O	agent	prophéties
+19	O	agent	errances
+20	O	agent	bataille : participants (co-agents)
+21	N	autre	lieu/appartenance
+22	N	autre	partie
+23	O	patient	violation
+24	N	autre	doctrine : contenu
+25	O	patient	destruction
+26	N	autre	période
+27	O	agent	vision : expérienceur
+28	N	autre	représentation/thème
+29	O	agent	procession : participants
+30	O	agent	séjour
+31	O	patient	naissance : subit
+32	O	patient	fondation
+33	N	autre	jour de fête
+34	O	agent	guerre : participants (co-agents)
+35	N	autre	livre : auteur/thème
+36	O	patient	enterrement
+37	N	autre	matière/partie
+38	N	autre	période
+39	N	autre	rattachement erroné (délivre ... de : source) ; tête personne
+40	N	autre	livre : titre
+41	N	autre	symbole
+42	N	autre	symbole
+43	N	autre	possession
+44	D	theme	office : service liturgique ; destinataire
+45	N	autre	possession/dédicataire
+46	O	autre	départ : complément = lieu de départ (source)
+47	O	patient	couronnement
+48	N	autre	capitaine : rôle/appartenance
+49	N	autre	possession
+50	O	patient	couronnement
+51	N	autre	matière/composition
+52	N	autre	origine (personne)
+53	O	agent	triomphe
+54	O	patient	ensevelissement
+55	O	patient	bénédiction
+56	O	patient	mort
+57	O	agent	retour
+58	N	autre	livre : auteur
+59	O	patient	mort
+60	N	autre	poème : auteur
+61	N	autre	attribut
+62	N	autre	représentation
+63	O	agent	guerre : co-agent
+64	O	patient	mésaventure : subit
+65	N	autre	possession
+66	N	autre	relique : appartenance
+67	N	autre	origine/lieu
+68	N	autre	symbole : contenu
+69	O	autre	noces de Cana : lieu
+70	O	patient	division
+71	O	patient	fabrication
+72	O	patient	mésaventure
+73	O	agent	visions
+74	D	theme	possession dans « prendre possession » (verbe support)
+75	N	autre	partie/matière
+76	O	agent	retour
+77	N	autre	parenté
+78	N	autre	principe : domaine
+79	O	theme	annonce : contenu de l'annonce
+80	O	agent	voyage
+81	O	patient	naissance
+82	N	autre	lettre : auteur (possession)
+83	N	autre	attribut
+84	N	autre	symbole
+85	O	agent	mariage : participant
+86	O	patient	achèvement
+87	O	patient	mésaventure
+88	N	autre	possession/appartenance
+89	N	autre	possession
+90	O	patient	consolidation
+91	D	theme	histoire : récit ; contenu
+92	N	autre	livre
+93	O	patient	guérison
+94	O	patient	mésaventure
+95	N	autre	possession
+96	O	patient	mort
+97	D	theme	story : récit
+98	O	agent	prophéties
+99	N	autre	corps : identité/possession
+100	N	autre	titre : lieu
+101	O	patient	inspiration : expérienceur
+102	O	patient	pompage
+103	O	patient	châtiment
+104	N	autre	béatitude : partie/contenu
+105	N	autre	énigme : contenu
+106	N	autre	énigme : contenu
+107	D	agent	amours : événements/état ; expérienceur
+108	O	patient	consommation
+109	O	patient	mort
+110	O	agent	ordre : celui qui ordonne
+111	O	agent	départ
+112	O	agent	prophéties
+113	O	patient	construction (lecture d'action)
+114	O	theme	prophétie : contenu (chute)
+115	O	patient	obstruction
+116	N	autre	ombre : projection/origine
+117	N	autre	symbole
+118	O	patient	célébration : l'événement célébré
+119	N	autre	moyen : finalité
+120	O	agent	reproduction : sujet de l'intransitif
+121	O	patient	punition
+122	O	patient	destruction
+123	O	patient	transport
+124	N	autre	histoire : discipline, thème
+125	D	theme	fête : événement commémoratif ; objet de la fête
+126	O	agent	séjour
+127	O	agent	vision : expérienceur
+128	N	autre	attribut
+129	N	autre	symbole
+130	D	theme	fête : événement commémoratif
+131	N	autre	possession
+132	D	theme	récit : contenu
+133	O	agent	mariage : participant
+134	O	agent	guerre : co-agent
+135	N	autre	partie
+136	N	autre	lieu : finalité
+137	N	autre	possession
+138	N	autre	position : attribut
+139	N	autre	livre
+140	N	autre	attribut
+141	O	agent	apparitions
+142	N	autre	représentation : symbolisme
+143	O	patient	déification
+144	O	patient	mort
+145	O	agent	apostasie
+146	O	patient	culte : objet du culte
+147	N	autre	personne : origine
+148	N	autre	jeunesse : période
+149	O	patient	partage
+150	O	agent	abus commis par
+151	N	autre	attribut
+152	N	autre	lieu/possession
+153	O	patient	naissance du Christ
+154	D	autre	jeu : caractérisation (de adresse)
+155	O	patient	transport
+156	O	patient	supplice : subit
+157	O	patient	naissance
+158	O	patient	accueil
+159	N	autre	puissance : source/objet
+160	N	autre	attribut
+161	N	autre	symbole
+162	N	autre	contrat : objet
+163	O	agent	reniement
+164	N	autre	partie
+165	O	autre	bataille de Megiddo : lieu
+166	N	autre	épître : auteur
+167	O	patient	capture
+168	D	theme	possession dans « prendre possession »
+169	N	autre	partie
+170	D	theme	maladie : état ; porteur
+171	O	patient	fabrication
+172	O	patient	profanation
+173	N	autre	aspect : apparence
+174	N	autre	partie
+175	O	patient	traversée (transitif)
+176	N	autre	règle : appartenance
+177	N	autre	nom
+178	N	autre	titre : lieu
+179	O	patient	crucifixion
+180	O	agent	triomphe
+181	N	autre	livre
+182	O	agent	voyage
+183	N	autre	partie
+184	O	agent	jugement : juge
+185	N	autre	relique
+186	N	autre	symbole
+187	N	autre	possession
+188	O	patient	aveuglement
+189	N	autre	possession
+190	O	patient	mort
+191	D	theme	story
+192	N	autre	symbole
+193	N	autre	possession
+194	N	autre	titre : lieu
+195	N	autre	possession/dédicace
+196	N	autre	contenant/mesure
+197	O	patient	découverte
+198	N	autre	parenté
+199	N	autre	parenté
+200	N	autre	titre : lieu
+201	N	autre	forme : apparence
+202	O	patient	couronnement
+203	N	patient	nom d'agent (fondateur), non nom d'action
+204	O	agent	suicides
+205	N	autre	parenté
+206	N	autre	attribut
+207	N	autre	parenté
+208	N	autre	attribut
+209	N	autre	lieu
+210	O	patient	enterrement
+211	O	patient	mutilation
+212	O	patient	mésaventure
+213	O	patient	apothéose
+214	N	autre	partie/lieu
+215	D	theme	incarnation : résultat/avatar
+216	N	autre	partie du temps
+217	N	autre	personnification : représentation
+218	O	patient	mort
+219	O	patient	naissance
+220	O	theme	vision : contenu
+221	N	autre	partie
+222	N	autre	relique
+223	N	autre	attribut
+224	O	patient	flagellation
+225	O	theme	vision : contenu
+226	O	patient	usage
+227	N	autre	possession (temple de Salomon)
+228	D	theme	story
+229	O	patient	imposition
+230	N	autre	partie
+231	O	patient	mort
+232	N	autre	livre
+233	O	agent	bain : l'action de se baigner
+234	N	autre	partie
+235	O	agent	guerre
+236	O	autre	pérégrination : lieu de départ (source)
+237	O	agent	guerres
+238	O	agent	toilette : action
+239	O	patient	guérison
+240	D	theme	présence : état ; porteur
+241	O	autre	tentation : nature/source (chair)
+242	O	patient	interruption
+243	O	agent	départ
+244	N	autre	parenté
+245	N	autre	possession/dédicace
+246	O	agent	banquet : hôte
+247	N	autre	épître
+248	N	autre	contenant/mesure
+249	O	agent	triomphe
+250	O	patient	mésaventure
+251	N	autre	plan : représentation
+252	N	autre	symbole
+253	N	autre	partie
+254	N	autre	possession/dédicace
+255	O	agent	prophéties
+256	N	autre	représentation : symbolisme
+257	O	patient	construction
+258	N	autre	attribut/partie
+259	O	agent	errances
+260	N	autre	lieu
+261	O	patient	destruction
+262	N	autre	nourriture : destinataire
+263	O	agent	procession
+264	O	patient	mésaventure
+265	D	agent	amours
+266	D	autre	repas : plat ou événement ; possession/destinataire
+267	N	autre	partie
+268	N	autre	partie
+269	N	autre	symbole
+270	N	autre	possession
+271	N	autre	messager : appartenance
+272	O	agent	miracles
+273	N	autre	épître
+274	N	autre	fonction
+275	O	patient	naissance
+276	O	theme	accident : véhicule impliqué
+277	N	autre	lieu où se trouve
+278	N	autre	nom d'agent (overseer) ; fonction
+279	O	patient	préparatifs
+280	N	autre	âge : période
+281	O	patient	mesure (action)
+282	N	autre	partie
+283	N	autre	possession
+284	O	patient	protection
+285	O	patient	enlèvement
+286	O	agent	requête
+287	N	autre	groupe : appartenance
+288	O	patient	massacre
+289	N	autre	possession
+290	N	autre	titre : lieu
+291	O	agent	exploits
+292	N	autre	partie
+293	N	autre	groupe
+294	N	autre	origine
+295	D	agent	discours : acte ou contenu
+296	N	autre	groupe
+297	O	agent	visions : expérienceur
+298	O	patient	mésaventure
+299	D	theme	colère : état ; porteur
+300	O	patient	naissance
+301	N	autre	lieu : appartenance
+302	N	autre	possession
+303	N	autre	lieu
+304	N	autre	contenant
+305	N	autre	possession
+306	N	autre	possession
+307	N	autre	objet
+308	N	autre	lieu
+309	N	autre	apparence
+310	O	patient	mésaventure
+311	N	autre	lieu
+312	N	autre	nouvelle : contenu
+313	N	autre	partie
+314	N	autre	groupe
+315	O	agent	mariage
+316	D	autre	broderie : technique/produit ; matière
+317	D	agent	règne : période/état ; souverain
+318	O	patient	mort
+319	N	autre	possession
+320	O	patient	Passion
+321	N	autre	titre : lieu
+322	N	autre	possession
+323	N	autre	parenté
+324	N	autre	partie
+325	N	autre	partie
+326	N	autre	matière
+327	N	autre	possession
+328	N	autre	possession/partie
+329	N	autre	origine
+330	O	patient	ensevelissement
+331	N	patient	nom d'agent (fondateur)
+332	N	autre	groupe
+333	N	autre	groupe
+334	N	autre	parenté
+335	N	autre	partie
+336	D	theme	vie : état/processus ; porteur
+337	N	autre	apparence
+338	O	patient	mort
+339	N	autre	période
+340	N	autre	lieu
+341	N	autre	mur du son : expression figée
+342	O	patient	déclaration
+343	N	autre	volonté : faculté ; porteur
+344	N	autre	période (analyse douteuse)
+345	O	agent	concours : participant
+346	N	autre	attribut
+347	N	autre	appartenance
+348	N	autre	symbole
+349	D	agent	sabbat : réunion rituelle ; participants
+350	O	patient	mort
+351	N	patient	nom d'agent (protecteur)
+352	D	theme	insincérité : état ; porteur
+353	N	autre	possession
+354	O	agent	voyage
+355	N	autre	possession
+356	O	patient	mésaventure
+357	O	patient	proclamation
+358	O	agent	procession
+359	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+360	N	patient	nom d'agent (founder)
+361	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+362	N	autre	relique : la tête est « relic » (l'action est « translocation », autre relation)
+363	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+364	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+365	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+366	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+367	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+368	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+369	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+370	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+371	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+372	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+373	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+374	O	patient	incensation
+375	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+376	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+377	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+378	N	patient	nom d'agent (adversary)
+379	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+380	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+381	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+382	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+383	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+384	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+385	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+386	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+387	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+388	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+389	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+390	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+391	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+392	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+393	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+394	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+395	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+396	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+397	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+398	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+399	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+400	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+401	O	agent	prophéties
+402	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+403	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+404	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+405	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+406	D	agent	règne : période/état ; souverain
+407	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+408	D	theme	cécité : état ; porteur
+409	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+410	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+411	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+412	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+413	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+414	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+415	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+416	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+417	N	autre	nom d'agent (mineur)
+418	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+419	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+420	O	agent	festin : hôte
+421	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+422	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+423	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+424	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+425	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+426	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+427	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+428	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+429	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+430	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+431	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+432	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+433	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+434	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+435	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+436	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+437	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+438	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+439	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+440	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+441	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+442	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+443	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+444	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+445	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+446	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+447	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+448	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+449	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+450	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+451	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+452	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+453	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+454	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+455	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+456	D	theme	cécité : état ; porteur
+457	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+458	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+459	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+460	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+461	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+462	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+463	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+464	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+465	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+466	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+467	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+468	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+469	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+470	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+471	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+472	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+473	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+474	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+475	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+476	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+477	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+478	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+479	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+480	N	patient	nom d'agent (adversaire)
+481	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+482	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+483	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+484	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+485	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+486	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+487	D	theme	incrédulité : attitude/état ; porteur
+488	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+489	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+490	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+491	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+492	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+493	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+494	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+495	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+496	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+497	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+498	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+499	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+500	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+501	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+502	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+503	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+504	N	patient	nom d'agent (bourreau)
+505	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+506	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+507	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+508	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+509	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+510	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+511	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+512	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+513	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+514	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+515	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+516	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+517	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+518	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+519	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+520	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+521	D	autre	oeuvres : actes ; qualification (inclémence)
+522	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+523	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+524	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+525	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)
+526	N	autre	non action (objet, partie, parenté, titre, texte, période ou qualité)

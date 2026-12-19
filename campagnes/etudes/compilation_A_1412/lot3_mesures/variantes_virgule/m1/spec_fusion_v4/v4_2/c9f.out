@@ -1,0 +1,735 @@
+notations a fusion (ligne compilee ou partielle) : 753
+11B321	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11D21	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D22	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11D23	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+11D231	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D232	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D233	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D234	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D235	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11D236	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D237	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11D238	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D24	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D242	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11D25	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D3111	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11D41161	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11D41171	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11D414	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11F4131	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11F4133	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11F42	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11F422	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11F4221	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F43	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11F431	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F4312	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F4313	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F4314	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F432	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F4321	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F4322	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F4323	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F4324	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F45	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F451	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F452	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F453	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F454	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F46	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11F71	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F711	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F712	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F713	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11F714	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F715	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F7151	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F7152	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F716	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F717	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F7171	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F7172	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F72	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F721	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F722	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F723	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F724	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F725	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F726	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F7269	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11F727	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+11F728	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11G183	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11G1831	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11G1832	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11G1833	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11G1834	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11G1835	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11G184	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11G1841	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+11G185	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11G31	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11G311	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11G32	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11H(ADRIAN)62	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(AMAND)41	en partielle fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+11H(AMBROSE)42	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(ANTONY ABBOT)	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+11H(ANTONY ABBOT)0	en partielle fusionnee	fr partielle non_fusionnee	b egale	bq div	deja_c9
+11H(ANTONY ABBOT)2	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+11H(ANTONY ABBOT)5	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+11H(ANTONY ABBOT)59	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+11H(ANTONY ABBOT)6	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+11H(ANTONY ABBOT)68	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+11H(ANTONY ABBOT)69	en partielle fusionnee	fr partielle non_fusionnee	b egale	bq div	deja_c9
+11H(ANTONY ABBOT)7	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+11H(ANTONY ABBOT)8	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+11H(ANTONY ABBOT)81	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+11H(ANTONY ABBOT)82	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+11H(ANTONY ABBOT)83	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+11H(ANTONY ABBOT)84	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+11H(ANTONY ABBOT)9	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+11H(ANTONY OF PADUA)341	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(ANTONY OF PADUA)342	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(AUGUSTINE)21	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(AUGUSTINE)32	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+11H(BARLAAM & JOSAPHAT)	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)0	en partielle fusionnee	fr partielle fusionnee	b div	bq div	-
+11H(BARLAAM & JOSAPHAT)1	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)11	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+11H(BARLAAM & JOSAPHAT)119	en partielle fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)12	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+11H(BARLAAM & JOSAPHAT)13	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)131	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+11H(BARLAAM & JOSAPHAT)2	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)31	en partielle fusionnee	fr partielle fusionnee	b div	bq div	-
+11H(BARLAAM & JOSAPHAT)4	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)5	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)59	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)6	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)68	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)69	en partielle fusionnee	fr partielle fusionnee	b div	bq div	-
+11H(BARLAAM & JOSAPHAT)7	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)8	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(BARLAAM & JOSAPHAT)81	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)82	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(BARLAAM & JOSAPHAT)83	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BARLAAM & JOSAPHAT)84	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+11H(BARLAAM & JOSAPHAT)9	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(BASIL THE GREAT)41	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(BENEDICT)41	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	-
+11H(CHRISTOPHER)511	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(CROWNED MARTYRS, FOUR)41	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11H(CROWNED MARTYRS, FOUR)61	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11H(FELIX)341	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(FRANCIS)344	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+11H(FRANCIS)682	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(GREGORY)522	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+11H(HENRY)681	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(JOHN NEPOMUK)61	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11H(LEONARD)43	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11H(LOUIS OF TOULOUSE)41	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+11H(MARTIN)21	en partielle fusionnee	fr partielle non_fusionnee	b egale	bq div	deja_c9
+11H(NICHOLAS)53	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(ONUPHRIUS)41	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+11H(SEVEN SLEEPERS)511	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+11H(SEVEN SLEEPERS)512	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(SIMON STOCK)34	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+11H(SYLVESTER)41	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+11H(VEDASTUS)53	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+11H(VITUS)51	en partielle fusionnee	fr partielle non_fusionnee	b egale	bq egale	deja_c9
+11I62(SOLOMON)71	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12A63123	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+12C13(AMON-RE)1	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)11	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)12	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)2	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)4	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)5	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)6	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)68	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)69	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)7	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)78	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)79	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)8	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(AMON-RE)9	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(HORUS)41	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12C13(OSIRIS)1	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)11	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)12	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)2	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)3	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)4	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)5	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)681	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+12C13(OSIRIS)7	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)78	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)79	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)8	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(OSIRIS)9	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12C13(THOTH)1	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12C13(THOTH)11	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)12	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)2	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)4	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)5	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)6	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)68	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)69	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)7	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)78	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)79	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)8	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12C13(THOTH)9	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+12H13(KRISHNA)1	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	-
+12H13(KRISHNA)11	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)12	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)2	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)3	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)4	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)6	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)68	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)69	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)7	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)78	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)79	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)8	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(KRISHNA)9	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+12H13(RAMA)1	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	-
+12H13(RAMA)11	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)12	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)2	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)3	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)41	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+12H13(RAMA)5	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)7	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)78	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)79	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)8	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(RAMA)9	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12H13(VAMANA)	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	deja_c9
+12H13(VAMANA)1	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12H13(VAMANA)11	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)12	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)2	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)4	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)5	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)6	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)68	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)69	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)7	en partielle fusionnee	fr partielle non_fusionnee	b egale	bq div	deja_c9
+12H13(VAMANA)78	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)79	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)8	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+12H13(VAMANA)9	en partielle fusionnee	fr partielle non_fusionnee	b egale	bq div	deja_c9
+12L13(LOKI)1	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)11	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)12	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)2	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)4	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)5	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)61	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(LOKI)7	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)78	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)79	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)8	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(LOKI)9	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+12L13(ODIN)1	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+12L13(ODIN)11	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)12	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)2	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)31	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12L13(ODIN)4	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)6	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)68	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)69	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)7	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12L13(ODIN)78	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)79	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)8	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(ODIN)9	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12L13(THOR)1	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+12L13(THOR)11	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)12	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)2	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)3	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)6	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)68	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)69	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)7	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+12L13(THOR)78	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)79	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)8	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+12L13(THOR)9	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71B151	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71B35211	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+71B3522	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71C11131	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71C2135	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71C244	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71C25211	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71C3114	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71C3153	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71C3154	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71C3155	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71C324	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71C3242	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71D1631	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+71E11221	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71E1123	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71E3123	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71E3175	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71E323	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71E326	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71E3263	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71E3265	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71E33122	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71E33123	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71E33131	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+71E3315	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71E331511	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71E331512	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71E331514	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71E33152	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+71E33153	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+71E3316	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+71E3322	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71E33221	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71E5331	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+71E54621	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+71F112	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71F121	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+71F131	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71F2161	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71F21863	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71F242	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71F452	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71F8111	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71G121	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71G323	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H133	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H1422	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71H155	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H1551	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71H156	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H2138	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H2211	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H244	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71H261	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H264	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71H42	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H421	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71H433	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H4333	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H453	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71H5141	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H5233	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71H52421	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H5251	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71H5261	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71H544	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71H545	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H5451	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H547	en compilee fusionnee	fr compilee fusionnee	b egale	bq egale	-
+71H8345	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71H838	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71H865	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+71H884	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71I421	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71I432231	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71I72	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71I721	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71K11	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71K21232	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71K21234	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71K2141	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71K241	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71K252	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71K2711	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K273	en partielle non_fusionnee	fr compilee fusionnee	b div	bq div	-
+71K2751	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K2752	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K27521	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71K27522	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71K27531	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K2911	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71K2912	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71K2921	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K29221	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K2923	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71K29231	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71K2925	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K293	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71K2931	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71K3115	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K3321	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K3322	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71K372	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71K381	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71K421	en partielle non_fusionnee	fr compilee fusionnee	b div	bq div	-
+71K431	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71L1121	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L1122	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71L1321	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L1332	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L134	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71L1431	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71L1512	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71L1811	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71L1832	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71L184	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L1841	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71L2113	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L2121	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71L2311	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71L2312	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71L2321	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+71L2322	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71L2333	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71L24132	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71L2432	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71L2435	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L24351	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L24521	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L2714	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L27211	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L2722	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71L2732	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71L293	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71L3122	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71L3231	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71M11	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71M311	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71M32	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71M72	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71M75	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71M911	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71N1312	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71N161	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71N42	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71N61	en partielle fusionnee	fr partielle fusionnee	b div	bq div	-
+71O11	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+71O14	en partielle non_fusionnee	fr compilee fusionnee	b div	bq egale	-
+71O331	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71O7432	en partielle non_fusionnee	fr compilee fusionnee	b div	bq div	-
+71O7464	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71O751	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71O763	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71O76611	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71O76627	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71P121	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71P122	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P123	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+71P1251	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71P131	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P141	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P142	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P143	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P144	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P1441	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71P1442	en partielle non_fusionnee	fr compilee fusionnee	b div	bq div	-
+71P145	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P22	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P25	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P27	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71P331	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71P341	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71P343	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71P411	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71P414	en partielle fusionnee	fr partielle non_fusionnee	b egale	bq egale	deja_c9
+71P421	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71P422	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71P425	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71P4251	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+71P4311	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71P4331	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71P4333	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71P4334	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71P52	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71P53	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71Q21	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71Q211	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71Q212	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71Q2121	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71Q213	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71Q2131	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71Q221	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71Q23	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71Q232	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71Q233	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71Q331	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71Q34	en compilee non_fusionnee	fr compilee fusionnee	b div	bq div	-
+71Q7411	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71Q7421	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71R11	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71R132	en compilee fusionnee	fr compilee fusionnee	b egale	bq egale	-
+71R135	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	-
+71R14	en compilee fusionnee	fr compilee fusionnee	b egale	bq egale	-
+71R142	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71R14231	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+71R311	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71T241	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71T242	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71T43	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71T51	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71T54	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+71T6421	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71T792	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+71U11	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+71V42	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+71Z15	en partielle fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+71Z171	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71Z18	en compilee non_fusionnee	fr partielle fusionnee	b div	bq div	-
+71Z25	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+71Z251	en partielle fusionnee	fr compilee fusionnee	b egale	bq egale	-
+71Z32	en compilee fusionnee	fr compilee fusionnee	b egale	bq egale	-
+71Z43	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B131	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+73B1324	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B2	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B21	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B22	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+73B23	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B24	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+73B25	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B27	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B28	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B3	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B31	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B4	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B42	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B53	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B57	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+73B61	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+73B641	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B6423	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B6424	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B73	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B731	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B732	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B733	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B734	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B751	en compilee non_fusionnee	fr compilee fusionnee	b div	bq div	-
+73B7511	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B752	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B7521	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B753	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B7531	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B7532	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B7533	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B7534	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B7536	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73B754	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73B83112	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73F2141	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73F21461	en compilee fusionnee	fr compilee fusionnee	b egale	bq egale	-
+73F2148	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73F22313	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73F22365	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+73F23451	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73F2432	en partielle fusionnee	fr compilee fusionnee	b egale	bq egale	-
+73F2442	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+73F2452	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+73F27224	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73F2741	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73F2744	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+73F2832	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73F29221	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73F29222	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73F29225	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73F32321	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+73F3571	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+92B1121	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+92B1122	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+92B1211	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+92B321	en partielle non_fusionnee	fr compilee fusionnee	b div	bq egale	-
+92B322	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+92B324	en partielle fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+92B325	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+92B3411	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+92B342	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	deja_c9
+92B345	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	deja_c9
+92B39112	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+92B441	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+92B59111	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+92C241	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+92D1621	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+92H1212	en partielle non_fusionnee	fr compilee fusionnee	b div	bq egale	-
+92L1121	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+92L152	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+92L521	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+92L714111	en partielle fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+92L714113	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+92M13	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+92M1333	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+92M134	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+92M136	en partielle non_fusionnee	fr compilee fusionnee	b div	bq div	-
+92N122	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+92N291	en partielle non_fusionnee	fr compilee fusionnee	b div	bq egale	-
+94A12	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+94A3221	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94A542	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+94A65	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94B111	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94B113	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94B1311	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	deja_c9
+94B1421	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+94B155	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94B161	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94B1613	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+94B1621	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+94B231	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+94B233	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+94B234	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	-
+94B2352	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94B236	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+94D12	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+94D13	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94E21	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+94F11	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+94F121	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+94F122	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+94F51	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94F8311	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+94G52	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+94H11	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94H13	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94H211	en partielle fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+94H2452	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+94I21	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94I2341	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94I2342	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+94I422	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94I821	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94L11	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94L231	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+94L3282	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+94L3322	en compilee fusionnee	fr partielle fusionnee	b egale	bq div	-
+94L4111	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94L4113	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+94L4118	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	-
+94L4121	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+94L4123	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+94L423	en compilee non_fusionnee	fr partielle fusionnee	b div	bq div	-
+94L511	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94M122	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+94M23	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94M411	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94M422	en compilee fusionnee	fr compilee fusionnee	b egale	bq egale	-
+94M44	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	-
+94M68	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+94N311	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+94P123	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94Q21	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	-
+94S21	en partielle non_fusionnee	fr compilee fusionnee	b div	bq egale	-
+94S22	en compilee fusionnee	fr compilee fusionnee	b egale	bq egale	-
+94S3	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+94T122	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+94T123	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+94T32	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+94T61	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+96B113	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+96B3311	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+96B631	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+96B6522	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+96B725	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+96B8231	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+96B8232	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+96B8321	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+96C(AENEAS)121	en partielle fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+96C(AENEAS)691	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+96C(EVANDER)51	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+96C(ROMULUS)123	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+96C(ROMULUS)124	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+96C(ROMULUS)69	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+96D(CAMILLA)121	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+97B4	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+97D111	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+97D16	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+97D17	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+97D18	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+97D19	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+97D28	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+97G1	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	-
+97G4	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+97H2	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+97H4	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+97I3	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+97K1	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+97K4	en partielle fusionnee	fr partielle non_fusionnee	b egale	bq div	deja_c9
+97M1	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+98B(ABDALONYMUS)51	en partielle fusionnee	fr compilee fusionnee	b egale	bq egale	-
+98B(ALEXANDER THE GREAT)22	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98B(ALEXANDER THE GREAT)414	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(ALEXANDER THE GREAT)42	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98B(ALEXANDER THE GREAT)44	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(ALEXANDER THE GREAT)45	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(ALEXANDER THE GREAT)5131	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98B(ALEXANDER THE GREAT)515	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(ALEXANDER THE GREAT)521	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+98B(ALEXANDER THE GREAT)522	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+98B(ALEXANDER THE GREAT)524	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(ALEXANDER THE GREAT)61	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(ANCUS MARTIUS)51	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+98B(ANTIPATER)51	en partielle fusionnee	fr partielle fusionnee	b div	bq egale	deja_c9
+98B(AUGUSTUS)11	en partielle fusionnee	fr partielle non_fusionnee	b div	bq egale	-
+98B(CAESAR)41	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98B(CAMBYSES)42	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(CARACALLA)41	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(COMMODUS)9	en partielle non_fusionnee	fr compilee fusionnee	b div	bq div	-
+98B(COMMODUS)91	en partielle non_fusionnee	fr compilee fusionnee	b div	bq div	-
+98B(CROESUS)51	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98B(CYRUS)12	en partielle non_fusionnee	fr compilee fusionnee	b div	bq div	-
+98B(CYRUS)51	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+98B(DAMON)61	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(DEMOCLES)68	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(DEMOCRITUS)51	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(DIONYSIUS II)51	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(JASON)61	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(LEONIDAS II)41	en partielle fusionnee	fr partielle fusionnee	b egale	bq div	-
+98B(MAGO)51	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(MARCUS AURELIUS)51	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+98B(MASINISSA)21	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(METELLUS, L.C.)61	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(NAVIUS)51	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+98B(NERO)52	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98B(NUMA POMPILIUS)21	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(PERICLES)51	en compilee fusionnee	fr compilee fusionnee	b egale	bq egale	-
+98B(POMPEY)51	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(PSAMMETICHUS)21	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(PYRRHUS)11	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98B(PYRRHUS)12	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+98B(SABINUS, J.)61	en partielle fusionnee	fr partielle fusionnee	b div	bq egale	-
+98B(SCIPIO AFRICANUS MAJOR)57	en partielle fusionnee	fr partielle non_fusionnee	b div	bq div	deja_c9
+98B(TITUS)4	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(TITUS)41	en partielle non_fusionnee	fr compilee fusionnee	b div	bq div	-
+98B(TITUS)5	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(TITUS)51	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(TRAJAN)5	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(VALERIAN)6	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(VALERIAN)68	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(VALERIAN)69	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(VESPASIAN)5	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98B(VESPASIAN)51	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98C(ARSINOE II)61	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98C(ARSINOE IV)21	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98C(ARTEMISIA)61	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98C(BERENICE II)51	en partielle non_fusionnee	fr partielle fusionnee	b div	bq egale	-
+98C(DEBUTADES)51	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+98C(JULIA)61	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq div	deja_c9
+98C(OLYMPIAS)21	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98C(RHODOGUNE)51	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98C(SEMIRAMIS)12	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+98C(SEMIRAMIS)2	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98C(SEMIRAMIS)4	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98C(SEMIRAMIS)5	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98C(SEMIRAMIS)6	en partielle non_fusionnee	fr partielle fusionnee	b egale	bq egale	deja_c9
+98C(SEMIRAMIS)68	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
+98C(SEMIRAMIS)69	en partielle non_fusionnee	fr partielle fusionnee	b div	bq div	-
+98C(TULLIA)41	en partielle fusionnee	fr partielle fusionnee	b egale	bq egale	-
+98C(ZENOBIA SEPTIMIA)51	en partielle fusionnee	fr partielle fusionnee	b div	bq div	deja_c9
