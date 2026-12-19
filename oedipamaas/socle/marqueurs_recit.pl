@@ -124,10 +124,13 @@ verbe_de_recit(fr, L) :- memberchk(L, [raconter, relater, narrer, conter, rappor
 verbe_de_recit(en, L) :- memberchk(L, [recount, relate, narrate, tell]).
 % les verbes qui ne sont un récit que sous un sujet de récit (« la légende veut que » ; « the legend says that »)
 verbe_de_legende(fr, L) :- memberchk(L, [vouloir, dire, prétendre, affirmer]).
-verbe_de_legende(en, L) :- memberchk(L, [say, hold, claim]).
+verbe_de_legende(en, L) :- memberchk(L, [say, hold, claim, go]).
 % les participes ou verbes de « comme le raconte X », « as told in X »
-participe_de_recit(fr, L) :- memberchk(L, [raconter, raconté, relater, relaté, rapporter, rapporté, narrer, narré, conter, conté]).
-participe_de_recit(en, L) :- memberchk(L, [tell, told, recount, recounted, relate, related, narrate, narrated, report, reported]).
+% (le lemme ou la forme : l'analyseur lemmatise parfois mal « raconte » ; lemme_ou_forme est testé par interpretation.pl)
+participe_de_recit(fr, L) :- memberchk(L, [raconter, raconte, racontent, raconté, relater, relate, relatent, relaté, rapporter, rapporte, rapportent,
+    rapporté, narrer, narre, narrent, narré, conter, conte, content, conté]).
+participe_de_recit(en, L) :- memberchk(L, [tell, tells, told, recount, recounts, recounted, relate, relates, related, narrate, narrates,
+    narrated, report, reports, reported]).
 
 % --- L'empreinte et le contrôle ----------------------------------------------------------------------------------------------
 

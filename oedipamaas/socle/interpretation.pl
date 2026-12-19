@@ -1104,8 +1104,8 @@ complementeur(t(_, _, Fo, _, _, _, _, _, _, _)) :- downcase_atom(Fo, F), memberc
 
 % comme_raconte : « as told in X », « comme le raconte X »
 m_comme_raconte(La, Ts, Ents, recit(S, Idx, Src)) :-
-    member(A, Ts), A = t(S, IA, _, LA, _, _, _, _, _, _),
-    participe_de_recit(La, LA),
+    member(A, Ts), A = t(S, IA, FoA, LA, _, _, _, _, _, _),
+    downcase_atom(FoA, FA), once(( participe_de_recit(La, LA) ; participe_de_recit(La, FA) )),
     enfant(Ts, S, IA, mark, Mk), Mk = t(_, _, FoM, _, _, _, _, _, _, _), downcase_atom(FoM, FM), memberchk(FM, [as, comme]),
     enfant(Ts, S, IA, Rs, X), memberchk(Rs, [obl, nsubj, obj]), nominal(X), source_admise(La, X),
     gouverneur(Ts, A, G),

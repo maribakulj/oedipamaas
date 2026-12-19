@@ -622,7 +622,10 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
   sortie qu'avant**. Un marqueur rattaché à un nom (« gravure d'après Rubens ») n'ouvre aucune portée ; « selon un axe diagonal » et « according to the inscription »
   n'en ouvrent pas (X n'est pas une source). Repli déclaré : un marqueur sans tête gouvernante, ou un verbe de récit sans complément dans l'analyse, couvre le reste de
   la phrase (une analyse défaillante ne laisse pas passer le récit : le repli ne peut que retirer des appuis). Hors garantie : tout récit sans marqueur de M, tout
-  marqueur rattaché à un nom par l'analyseur, toute source hors de la liste. La liste a une version et une empreinte (celle du contenu, indépendante des commentaires) :
+  marqueur rattaché à un nom par l'analyseur (l'analyseur attache souvent un « d'après X » ou un « according to X » placé après un nom au nom qui le précède :
+  « Abraham, d'après la Genèse, lève le couteau », « A saint reads a book, according to the legend » ne sont pas couverts ; mesuré sur des phrases d'essai,
+  non sur le banc), toute source hors de la liste (« Dans la Bible, … » : « dans » ne vaut que devant un nom de récit),
+  un récit dont la source n'est introduite par aucun des quatre motifs (« the story goes that » l'est ; « the story has it that » ne l'est pas). La liste a une version et une empreinte (celle du contenu, indépendante des commentaires) :
   `versions.marqueurs_recit` `{version, empreinte}` (obligatoire pour le noyau en 1.5, absent de la baseline).
 - **Ce qui ne change pas.** Le chemin historique, à l'octet près, hors `protocole` et `versions.regles` (l'empreinte du code, qui change avec toute modification
   du moteur : `interpretation.pl` et `oedipamaas.pl` en font partie). Un document `description`, ou `inconnu` hors mode strict, sans marqueur de M : la même ligne
