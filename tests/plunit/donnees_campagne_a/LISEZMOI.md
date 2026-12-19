@@ -1,0 +1,109 @@
+# KSA-2 : cas ciblés de la campagne A (lot A1, version KSA-2 du 17/12)
+
+Source : `SPEC_CAMPAGNE_A.md` (§ 2.5, § 3.1, § 3.2, § 7 ligne A1). Fichier : `ksa_cas.pl` (données seulement, chargeable
+par `swipl -g halt ksa_cas.pl`). Les attendus sont écrits à la main d'après le contrat (`docs/NOYAU_0_4.md`,
+`docs/POLITIQUE_PREFERENCE.md`, la spécification de campagne), **avant** toute exécution du noyau, de la référence ou de l'oracle.
+Un attendu ne change jamais d'après une sortie : un désaccord est escaladé ; une correction justifiée par le texte du contrat
+crée une version nouvelle (§ 3.3 de la spécification : l'ancienne reste). Q-A1 (c) : couche I, constructeur inchangé.
+
+## De KSA-1 à KSA-2 (17/12)
+
+Le jeu se nomme **KSA-2** depuis que des attendus ont été modifiés (adjudication INV-X2 de la couche C, ci-dessous) et qu'un cas a été ajouté (`f4_09`) : § 3.3 de la
+spécification de campagne. **KSA-1** reste identifiable : c'est le fichier `ksa_cas.pl` du commit du lot A1 (SHA-256
+`654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9`, aussi dans `version_jeu_anterieure/3` et dans le champ `jeu_anterieur` du manifeste d'export) ;
+les anciens attendus sont conservés en trace (`ksa_c_attendu_ancien/4`, `ksa_c_cloture_inv_x2/5`) ; les données et mesures déjà produites restent sous
+`/home/user/donnees/campagne_a/KSA-1/` (archive de KSA-1, non modifiée) ; les nouvelles sortent sous `.../KSA-2/`. L'étiquette est portée par `version_jeu/2`, le K de la
+campagne (`ksa(KSA-2, …)`), les manifestes et le champ `jeu` de l'export, les configurations de la couche C (version `ksa_2` des jugements et postulats d'essai) et les
+scripts de mesure. Les noms de format (`KSA-export-1`) et de dossier (`ksa1/`) ne changent pas : ils nomment le format et le genre de source, non le jeu.
+
+**`f4_09`** (nouveau) : le séparateur du mutant MN12 proposé par le lot A5 (`tests/mutations/cas_proposes.pl`, `mn12_alias_pendant`). K : ALPHA clos sur i_a, BETA clos sur i_b,
+`distincts(i_x, i_y)` certain, alias seulement proposés (i_a, i_x) et (i_b, i_y) ; requête `meme(x, y)` entre les entités ALPHA et BETA. Attendu **déduit du contrat** (§ 6 : chaque couple de
+candidats certainement distincts « aux alias certains près » ; ici le couple (i_a, i_b) ne l'est pas, les alias qui joignent i_a à i_x et i_b à i_y n'étant pas certains)
+avant toute lecture d'une sortie : pas de réfutation documentaire, pas d'appui positif de `meme` (deux entités sans coréférence) : **`inconnue`**, sans hypothèse, dans les
+deux modes. Déduction sans ambiguïté, rien de non déductible.
+
+## Effectifs (77 cas, § 3.1)
+
+f1 : 8 · f2 : 6 · f3 : 8 · f4 : 9 · f5 : 6 · f6 : 6 · f7 : 8 · f8 : 12 · f9 : 8 · f10 : 6. Les 31 cas du § 2.5 sont repris sous leurs
+identifiants (`ca_01` à `ca_08`, `ch_01` à `ch_03`, `ci_01`, `ci_02`, `cf_01` à `cf_06`, `cf3_01` à `cf3_04`, `cp_01`, `cp_02`,
+`cf26_01` à `cf26_06`) ; les 46 autres s'appellent `f<famille>_<n>` (dont `f4_09`, ajouté en KSA-2). Rattachement : `ca_07`, `ca_08` en f10 ; `ca_02` en f1 ; `cf3_03` en f3 ;
+`cf3_04` en f5 ; `cf3_01`, `cf3_02` en f8 ; `ca_03` à `ca_06`, `cp_01`, `cp_02` en f7.
+
+## Format
+
+- `ksa_k(Nom, Faits)`, `ksa_k_variante(Nom, Base, Retirer, Ajouter)` : un K de la couche I. Marques : `att(F, Ref)`, `post(Id, F, Ref)`,
+  `prop(F, Ref)`, `cont(F, Ref)`, avec `F` parmi `designe(L,Cle,I)`, `alias(I1,I2)`, `distincts(I1,I2,Src)`, `exhaustif(designe(L,Cle))`
+  (et, pour F7 et F9, `sens`, `sous`, `exhaustif(sens(…))`). `Ref` est un atome propre à l'espace du K ; la provenance complète est
+  `ksa_prov(Ref, Prov)` (`prov(essai_campagne_a, relecteur(fixture_campagne_a), Ref)`) et, pour `cont`, `ksa_prov_conteste/2` (deux
+  jugements `j(Ref,1)`, `j(Ref,2)`). Le module de K du lot A2 lit ces deux prédicats. Marques de K invalide : `sans_fondement(F)`,
+  `multi_fondement(F, [Marque, Marque|_])`. Métadonnée : `conflit_declare(U, V, direct | chemin)` dans la liste des faits (U, V : l'arête d'alias
+  non certaine réfutée ; `direct` = conflit direct isolé ; `chemin` = non isolé, § 2.2). Question : la spécification emploie parfois « direct non
+  isolé » comme troisième catégorie (F2-M) ; ce fichier n'en a que deux, d'après la définition de § 2.2.
+- `ksa_graphe/2`, `ksa_requete/2` : graphe et requête au format de `cas_0_4.pl`. `ksa_cas(Id, Famille, K, LT, LQ, Graphe, Requete, Attendus, Notes)`.
+- `attendu(Cond, Statut, Hypotheses, Postulats, Details, Regles)`. `Cond` : `mode(M)` ou `modes([M1, M2])` (même attendu dans les deux
+  modes), plus au besoin `k(Variante)`, `graphe(Nom)`, `inc(sans_inc6 | inc6_arete | inc6_couple)`, `politique(P)`. `Statut` : un statut du noyau, ou
+  `erreur(Terme)` (forme `error(Terme, _)`). `Hypotheses` : liste triée, `sans_objet`, ou `non_vides`. Une hypothèse `connaissance(Fait, Ref)`
+  se lit `connaissance(Fait, Prov(Ref), conditions(L, essai))`. `Postulats` : liste triée (`qualification.postulats`, AFF-1). `Details` :
+  `refutation(documentaire(Src))`, `incompletude(N)`, `combinaison_nulle(…)`, `existence_certification(oui)`.
+- `Regles` : codes résolus par `ksa_regle(Code, Document, Paragraphe)` (en bas du fichier). Chaque attendu en cite au moins un.
+- `ksa_monde(Id, pi_tous | pi_vide, vrai | faux | contingent | vide)` : valeur sémantique attendue pour O2 (§ 2.0), quand elle se déduit à la main ;
+  un cas `vide` est une vérité vide (S-3).
+- `ksa_question_ouverte(q_a2, cf3_03, …)` ; `ksa_attend(q_a3, Id, …)` et `ksa_attend(q_a4, Id, [option(a|b|c|d, …)])` : attendus écrits à
+  part, **à activer après décision, jamais désactivés** (affichage des postulats dans les réfutations ; exploitabilité sous usage `normal` forcé).
+
+## Couche C (§ 3.2)
+
+La section finale fixe la composition de `k_synthetique_a` (30 individus, 12 alias, 8 distinctions, 17 déclarations de clôture, toutes conformes à INV-X2 depuis
+l'adjudication du 17/12 ; les 2 non conformes sont dans la configuration négative `synthetique_a_inv_x2`, § « Adjudication du 17/12 » ci-dessous ; 4 groupes d'homonymes, 2 clés lemmes à choisir par A6) et en déduit les attendus : `ksa_c_attendu/4` (comptes par mode :
+`compiler_designe` 60, `compiler_alias` 8, `compiler_distincts` 6, non attestées 6, exhaustifs 19 en `complet` et 16 en `attestees_seules` (un fait par source, adjudication du 17/12),
+non conformes 0, `cle_ambigue_k` 6, **conflits F-2 compilés 0 : zéro structurel (G-1, G-7)**, 3 conflits déclarés), les fondements des
+clôtures (`ksa_c_fondement_attendu/4`, AFF-4), `usage(tests)` et non-exploitabilité (AFF-5), la vue attendue (`ksa_c_vue/3`) pour le contrôle croisé I/C.
+
+## À relire (attendu écrit, avec une lecture ou une hypothèse) : `ksa_a_relire/2`
+
+`f4_06` (liste complète des hypothèses) ; `ch_03` (clé de « Pâris » = `PARIS`, d'après la spécification) ; `cf3_04` (« sous toutes les variantes » contredit
+MN2 : lu comme les variantes qui gardent INC-6 ; sans INC-6, `etablie`) ; `f10_03`, `f10_04` (forme `error(fondement_absent(F), _)`).
+
+## Attendus non déductibles : `ksa_non_deductible/2`
+
+1. `f4_07` : effet d'un `distincts` non certain sur une requête qui porte `distincts(x, y)` (hypothèse de connaissance, `distinction_supposee`, rien ?) :
+   aucun attendu écrit pour cette requête ; la requête par nom seul est écrite (aucune règle ne lit un fait non certain, § 2.0).
+2. `cf26_01` (et `cf26_04`, `cf26_05`, `f9_02`) : hypothèses exactes de la preuve rendue : non fixées ; attendu limité au statut, à la non-vacuité, aux
+   postulats (`cf26_05` : `[p_aaa]` d'après le rangement du § 6.1 bis) et au compte d'incompletudes.
+3. ~~Couche C : le champ du manifeste qui « compte les deux sources » ; la définition du compteur `compiler_exhaustifs_designation`~~ : **résolu le 17/12** (lot A6 bis, après le
+   correctif G-8) : se déduit du contrat, voir ci-dessous (19 / 16). Ancienne lecture (17 / 14, par couple langue-clé) conservée en trace : `ksa_c_attendu_ancien/4`.
+
+## Adjudication du 17/12 (lot A6 bis) : la couche C se scinde en deux
+
+**Décision de l'orchestrateur**, fondée sur le contrat et non sur la sortie du moteur. `SPECIFICATION_K.md` : une liste déclarée différente de l'inventaire compilé viole
+INV-X2 (« le fait n'est pas compilé et la violation est rapportée ») ; cette violation est **primaire** (`valider.pl` ; test existant `x2_une_liste_declaree_differente`) ;
+« un K qui a une violation primaire n'est pas chargeable » (§ 6.3, précision du 29/11). L'attendu de A1 (construction code 0, K chargeable, 2 clôtures non conformes
+comptées) contredisait donc le contrat. Correction :
+
+1. **Configuration principale** `synthetique_a` (et `synthetique_a_attestees`), sans les deux `rd` non conformes (fr GAUDRIC [i23], en SOLENN [i18, i19]) ni leurs jugements
+   (retirés de `jugements_synthetique_a.pl`) : 17 déclarations (11 `rd` + 8 `rp` ; 6 attestées, 6 postulées, 2 par les deux, 3 proposées), **0** non conforme ; construction code 0 ; le K se charge.
+2. **Configuration négative** `synthetique_a_inv_x2` (mode `complet`, jugements : `jugements_synthetique_a_inv_x2.pl`) : la précédente configuration complète, avec les deux `rd` non conformes.
+   Attendus (`ksa_c_attendu_inv_x2/3`) : construction code 1 ; exactement deux violations INV-X2 primaires, sur ces deux relations (`declares` / `compiles` : [i23] / [i23, i24] ; [i18, i19] / [i18]) ;
+   `compiler_exhaustivites_designation_non_conformes` = 2 ; aucun `exhaustif_designe_k` pour fr GAUDRIC ni en SOLENN ; le chargeur du noyau refuse le K
+   (`error(k_lecture('INV-C3', violations, k_non_chargeable(primaires(2), derivees(0))), _)`).
+3. **Compteurs** de la configuration principale réécrits : `compiler_exhaustivites_designation_non_conformes` 2 -> 0 ; « dix-neuf déclarations de clôture » -> 17 déclarations.
+4. **`compiler_exhaustifs_designation`** (A1 : non déductible ; maintenant que G-8 est corrigé, déduit) : **19** en `complet`, **16** en `attestees_seules`. Règles : `SPEC_CAMPAGNE_A.md` § 1.2
+   (lignes `rd` et `rp` : chaque déclaration conforme compile un `exhaustif_designe_k(L, Cle, Source)` par source) et AFF-4 (« le manifeste compte les deux sources » d'une clôture par relation **et** postulat) :
+   11 `rd` + 8 `rp` = 19 ; en `attestees_seules`, les 3 `rd` proposées sont des hypothèses, invisibles hors `complet` : 16. Le compteur du manifeste est ce champ. L'ancienne lecture (17 / 14, par couple langue-clé)
+   est exclue par AFF-4. (Le constructeur produit 19 et 16 : l'attendu est écrit d'après le tableau de la spécification ; la concordance n'est pas un ajustement.)
+5. **Vue croisée I/C** (`ksa_c_vue/3`) : inchangée pour `complet` et `attestees_seules` (elle ne comptait que les clôtures conformes) ; ajout de la vue `inv_x2` = celle de `complet`.
+6. **Traces** : les anciens attendus restent dans `ksa_c_attendu_ancien/4` ; les deux clôtures non conformes dans `ksa_c_cloture_inv_x2/5`. Décision de l'orchestrateur (17/12) : cette adjudication
+   change des attendus ; le jeu devient donc **KSA-2** (§ 3.3), KSA-1 restant identifiable (voir « De KSA-1 à KSA-2 »).
+
+Règles citées : `spec_k_6_3`, `inv_x2`, `adjudication_17_12`, `aff4_deux_sources` (`ksa_regle/3`). Tests : `tests/plunit/test_campagne_a_couche_c.pl` (tests `neg_*` pour la configuration négative).
+
+## Points d'attention
+
+- Q-A2 : `cf3_03` garde le comportement actuel (INC-6 lit l'alias proposé en `complet`, `etablie` en `attestees_seules`), marqué question ouverte ;
+  aucun attendu ne s'appuie sur (b2) ; `f3_06`, `f3_07` (texte avec négation) notent que (b2) ne s'y applique pas.
+- Q-A3 : `cp_02` écrit le comportement constaté (réfutation identique au cas attesté) ; l'identification du postulat est dans `ksa_attend(q_a3, …)`.
+- Q-A4 : les cas à postulat de clôture (`ca_03`, `f2_04`, `f7_01`, `cp_01`) et `f4_03` (postulat de `distincts` seul) ont des attendus d'exploitabilité par option.
+- AFF-1 pour `f4_03` : la rédaction de B1 ne nomme pas le fait `distincts` (ambiguïté relevée par `test_tranche2_spec.pl`) ; l'attendu suit AFF-1 de la
+  spécification de campagne, qui l'inclut.
+- Les attendus des modes `attestees_seules` sont déduits de § 1.4 et § 6 (faits non certains invisibles, INV-K4 étendu) ; ils n'affirment pas (b2).
+- Les noms, clés et individus de la couche C (`Pâris`, `lemme(N)`) : A6 choisit les deux lemmes de l'extrait de CI et change un NOM, jamais un attendu.

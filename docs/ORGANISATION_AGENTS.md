@@ -368,3 +368,14 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 15/12 | F-28 Q1 : revue ciblée (codage, validateur, compilateur) | semantic-auditor | Opus 5.5 (rapport) | frontmatter | — | accepter avec corrections : plafond contourné dans deux outils de mesure (latent), 5 mutations vivantes |
 | 15/12 | F-28 Q1 : corrections de la revue (R3 bis, R4 bis) | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `codage:statut_plafonne/11`, preuves sous la racine, arrêt du lot |
 | 15/12 | F-28 Q1 : tests de branchement et mutations | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/plunit/test_renforcement_branchements.pl` (80 tests) ; 30 mutations sur 30 tuées |
+| 17/12 | Campagne A : spécification (K synthétique, oracles, mutations) | formal-architect | Opus 5.5 (frontmatter) | frontmatter | — | `SPEC_CAMPAGNE_A.md` (hors dépôt) ; (b2) réfutée, G-1, G-5, G-6 |
+| 17/12 | Campagne B : dossier de clés prioritaires et procédure de relecture | researcher | Sonnet 5.5 (frontmatter) | frontmatter | — | 48 clés, 174 individus candidats (hors dépôt) |
+| 17/12 | Campagne A, lot A1 : 76 cas ciblés et attendus | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/plunit/donnees_campagne_a/ksa_cas.pl` |
+| 17/12 | Campagne A, lot A3 : oracle O1 étendu | python-engineer | Sonnet 5.5 (rapport) | frontmatter | — | MO1 à MO5 tués |
+| 17/12 | Campagne A, lot A4 : oracle sémantique O2 | python-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/oracle/oracle_monde_t2.py`, sans lecture du noyau ni de O1 |
+| 17/12 | Campagne A, lot A2 : module de K, générateurs, export, harnais | prolog-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | `tests/plunit/campagne_a/` |
+| 17/12 | Campagne A, lot A5 : mutations | test-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | MN12 survivant, cas séparateur proposé |
+| 17/12 | Campagne A, lot A6 : couche compilée | prolog-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | défaut G-8 trouvé (escalade) |
+| 17/12 | G-8 : correctif du qualifier et test | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | PR #60 ; revue ciblée de l'orchestrateur sur le diff |
+| 17/12 | Campagne A : adjudication INV-X2 appliquée, KSA-2 | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | couche C scindée ; cas `f4_09` |
+| 17/12 | Campagne A, lot A7 : mesures | test-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | `docs/mesures/CAMPAGNE_A_1712.md` |
