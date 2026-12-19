@@ -394,7 +394,7 @@ doc_declaration(titre_et_description_fr, _{id: "titre_et_description_fr", titre:
                                            description: "Un berger porte un agneau sur ses épaules, entouré de moutons.", langue: "fr"}).
 % négatifs : un texte de genre autre que titre, ou sans genre, est une description : analysé, aucun champ additif
 doc_declaration(texte_sans_genre, _{id: "texte_sans_genre", texte: "Saint Jérôme et le lion", langue: "fr"}).
-doc_declaration(texte_cartel, _{id: "texte_cartel", texte: "Saint Jérôme et le lion", genre: "cartel", langue: "fr"}).
+doc_declaration(texte_cartel, _{id: "texte_cartel", texte: "On y voit saint Jérôme et le lion.", genre: "cartel", langue: "fr"}).      % D0-b : un cartel garde des codes si le texte rattache ses éléments à l'image (ancrage requis)
 doc_declaration(texte_description, _{id: "texte_description", texte: "Saint Jerome and the lion", genre: "description", langue: "en"}).
 
 lot_declaration(Sorties) :- docs_declaration(Docs), lot(declaration, Docs, [], Sorties).
