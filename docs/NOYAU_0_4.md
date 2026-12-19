@@ -326,6 +326,18 @@ doute. Ces décisions sont de rédaction ou de sûreté. Le seul point qui relè
     lecture exacte, plus stricte que la lettre antérieure.
   - INC-6 garde les alias quelconques : son excès de prudence (une preuve écartée à cause d'un alias que K réfute) est
     une limite déclarée. L'appliquer aussi à INC-6 (option (b)) rendrait des preuves : à décider plus tard, sur mesure.
+  - **Limite déclarée le 19/12 (réserve de F-0 ; étude `docs/mesures/ETUDE_B5_F2L1_1912.md`) : INC-6 n'est pas monotone par
+    rapport aux arêtes d'alias de K.** Un alias non certain que K réfute (extrémités certainement distinctes) peut **lever**
+    INC-6 en agrandissant une composante, même par un conflit direct isolé : la conclusion passe de `non_certifiee` (K sans
+    l'alias) à `etablie` sans hypothèse (K avec l'alias). Témoin `inc6_direct` : ABEL clos sur {i_a, i_p}, CAIN clos sur
+    {i_a, i_q}, SETH clos sur {i_a}, `distincts(i_p, i_q)` attesté, `alias(i_p, i_q)` proposé ; texte : e1 « abel » et « cain »,
+    e2 « seth », `distinct(e1, e2)`. Noyau, interpréteur de référence, vérificateur et O1 rendent `etablie` ; l'ensemble des
+    mondes admissibles est **vide** (texte et K incompatibles) : la conclusion n'est vraie que par vacuité, ce qu'INC-6
+    étendue devait empêcher. S-1 n'est pas violé (toute combinaison sans hypothèse est S-vraie sous Π_tous dans le fragment
+    d'O2 : INC-5 et INC-6 sont des gardes de prudence, non des conditions de S-1). La proposition F2-P1 (i)-(ii) de la
+    spécification de la campagne A est donc **fausse** ; F2-P1 (iv) (INC-5 sous un conflit direct isolé) tient. La limite B5
+    (nœud intermédiaire) et ce déblocage d'INC-6 sont détectés par preuve par le critère C_E de l'étude (polynomial, lu dans
+    la preuve et K). Leur traitement (exploitabilité) est une question pour la propriétaire (QB5-1, QB5-2).
   - Traiter le conflit dans K (refuser ou reclasser un alias non certain qui contredit un `distincts` certain, option
     (c)) touche la politique de K : question pour la propriétaire, au bilan numéroté.
 - **B2, critères des comparaisons (tests/test_oracle.py).**
