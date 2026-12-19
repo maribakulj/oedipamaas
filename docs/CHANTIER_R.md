@@ -112,6 +112,23 @@ n'est pas une preuve de figuration.
    - **événement ou assertion sans participant** : `non_ancre`.
    Les critères A1 à A6 ne changent pas. Les contre-exemples de la revue deviennent des tests de régression.
 
+   **Amendement 3 du 19/12 (orchestrateur), après la seconde revue.** Sous ancrage requis :
+   - le sujet d'un verbe d'apparition (« figurer », « apparaître », « appear ») n'est pas une ancre (« Le Christ apparaît
+     à Marie-Madeleine. ») ; un lion qui « figure au centre » est ancré par le cadre ;
+   - un nom de pont dans une locution n'ancre rien (« à l'image de », « en vue de », « à la figure de », « in view of »,
+     « in the image of », « in the likeness of ») ;
+   - **un pont verbal** (représenter, montrer, peindre, depict, show…) n'ancre son complément que si son sujet est le
+     spectateur, l'œuvre (un nom d'œuvre) ou absent (passif sans complément d'agent personnel), comme « voir » ; un
+     sujet personne en fait une action du récit (« Moïse montre les tables de la Loi au peuple. »). « Rubens a représenté
+     un lion » perd son ancre : perte de rappel acceptée ;
+   - « voir/see » au passif n'ancre que sous forme de participe sans auxiliaire ou au présent (« vu de dos », « seen at
+     left »), jamais au passé fini (« Saint Pierre fut vu à Rome. ») ;
+   - l'événement pont lui-même et son sujet œuvre sont `non_ancre`, sans propagation par leurs rôles ;
+   - pas de propagation par une apposition ni par les compléments du nom d'une apposition (« Portrait de Charles Quint,
+     vainqueur des Turcs à Tunis. »).
+   « Portrait de X » reste un pont : un sujet déclaré qui dit « portrait of Augustus » est rattaché à l'image, et ses
+   codes ne relèvent pas de A6 (« issu d'un texte sans ancrage »).
+
 2. Le genre `description` n'est jamais soumis à l'ancrage requis (ancré par construction).
 3. **`inconnu`** : hors mode strict, il est lu comme une description, comme aujourd'hui (compatibilité). En **mode
    strict**, il est traité comme un genre non descriptif (point 1). Aucun refus de la commande.
@@ -180,6 +197,10 @@ en figure : sondes S09, S12 et S13 de l'audit (R1A, E2). L'option `OEDIPAMAAS_SU
    - **Marqueur en tête de phrase** : il couvre aussi les propositions coordonnées à la principale, même avec leur propre
      sujet (« Selon la Genèse, Abraham sacrifie Isaac, et un ange arrête son bras. »).
    - Le jeu X-desc reste celui qui a été figé (sel4 comprise).
+7. **Amendement 3 du 19/12.** Une incise entre parenthèses ou entre tirets vaut une incise entre virgules. Chaque ligne
+   du noyau dit dans `lecture.marqueurs_sans_portee` le nombre d'occurrences d'un marqueur de M qui n'ont ouvert aucune
+   portée (marqueur rattaché à un nom, parataxe, incise non fermée) : un usage d'entraînement exclut les documents où
+   ce nombre n'est pas nul.
 
 **Critères d'acceptation (fixés avant l'implémentation).**
 
