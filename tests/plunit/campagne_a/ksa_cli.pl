@@ -139,7 +139,7 @@ couverture_json(Opts, Texte) :-
               ksa_couverture(Fam, G, N, Couv), couv_json(Couv, Famille) ),
             Items),
     ksa_seuil_couverture(Seuil), format(string(SeuilS), "~w", [Seuil]),
-    with_output_to(string(Texte), json_ecrire(current_output, obj([jeu-"KSA-2", seuil-SeuilS, couvertures-Items]))).
+    with_output_to(string(Texte), json_ecrire(current_output, obj([jeu-"KSA-3", seuil-SeuilS, couvertures-Items]))).
 
 couv_json(couv(Fam, G, N, Valides, Invalides, Flags, SousSeuil, Bornes),
           obj([famille-FamS, graine-G, n-N, valides-Valides, invalides-Invalides, depassent_les_bornes-Bornes,
@@ -225,7 +225,7 @@ manifeste(D, Opts, Fichiers, Empreintes) :-
     findall(N, ( member(F2, Fs), n_de(Opts, F2, N) ), Ns),
     with_output_to(string(T),
         json_ecrire(current_output,
-                    obj([jeu-"KSA-2", jeu_anterieur-obj([jeu-"KSA-1", date-"2026-12-17", sha256_ksa_cas-"654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9"]), format_export-FmtS, swi_prolog-VS, depot_head-Head, graines-Gs, familles-FamS, cas_par_famille_et_graine-Ns,
+                    obj([jeu-"KSA-3", jeu_anterieur-obj([jeu-"KSA-2", date-"2026-12-17", sha256_ksa_cas-"ec035818d097de8055a957a963c4e6df725f5066fbaccaae30dd197cd6a6084e", jeu_anterieur-obj([jeu-"KSA-1", date-"2026-12-17", sha256_ksa_cas-"654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9"])]), format_export-FmtS, swi_prolog-VS, depot_head-Head, graines-Gs, familles-FamS, cas_par_famille_et_graine-Ns,
                          fichiers_exportes-FJ, empreintes_des_cas-EJ, fichiers_du_code-CJ]))),
     directory_file_path(D, 'manifeste.json', FM), ecrire_texte(FM, T),
     format(user_error, "manifeste -> ~w~n", [FM]).

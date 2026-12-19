@@ -170,10 +170,13 @@ mutant("MC3", "MC", {COMPIL: [(
     "dom_declare(_DesK, _L, _Cle, _Liste).")]},
     "INV-X2 ignoré pour les désignations : la liste déclarée n'est plus comparée à Dom(L, Cle)", ["les 2 clôtures non conformes"], _ATT_A6)
 
+# REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN MUTANT MC4 (KSA-2, G-1) : « un alias proposé (ou contesté) compilé comme attesté : tout alias non rejeté est émis » (remplaçait `appui_permis(Rel, Env)` par
+# `\+ classe(Rel, Env, rejetee)` dans la compilation des alias). Depuis Q-A1 (a) ce comportement est CELUI DU MODE `complet` : le constructeur ne le contredit plus, le mutant ne s'applique plus au texte
+# du compilateur. Nouveau MC4 : l'alias non attesté est émis AUSSI en `attestees_seules` (le mode est ignoré pour les alias : Q1-2 violée), séparé par les comptes de la couche C et le contrôle croisé I/C.
 mutant("MC4", "MC", {COMPIL: [(
-    "              member(relation(Rel, alias, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),\n              appui_permis(Rel, Env) ),\n            Al0), sort(Al0, Al1),",
-    "              member(relation(Rel, alias, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),\n              \\+ classe(Rel, Env, rejetee) ),\n            Al0), sort(Al0, Al1),")]},
-    "un alias proposé (ou contesté) compilé comme attesté : tout alias non rejeté est émis", ["comptes de la couche C", "contrôle croisé I/C"], _ATT_A6)
+    "              member(relation(Rel, alias, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),\n              appui_individus(Mode, Rel, Env, Cls) ),\n            Al0), sort(Al0, Al1),",
+    "              member(relation(Rel, alias, [I1, I2], _, _, Prov), Termes), Prov = prov(_, bloc(Nom), _),\n              appui_individus(complet, Rel, Env, Cls) ),\n            Al0), sort(Al0, Al1),")]},
+    "un alias proposé (ou contesté) compilé aussi en attestees_seules : le mode est ignoré pour les alias (Q1-2 violée)", ["comptes de la couche C", "contrôle croisé I/C"], _ATT_A6)
 
 mutant("MC5", "MC", {CONSTR: [(
     "    (   member(jugement(_, _, _, Src, _, _, _, _, _, _), JugT), source_d_essai(Src) -> Usage = tests ; Usage = normal ),",
