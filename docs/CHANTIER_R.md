@@ -1,0 +1,188 @@
+# Chantier R : exécution des arbitrages du 19/12
+
+Ce document dit comment les décisions de la propriétaire du 19/12 sur le chantier R (registre,
+`docs/REGISTRE_DECISIONS.md`, § XIII, Q-R0 à Q-R15) se traduisent en lots de travail. Pour chaque lot, il fixe la
+spécification, les critères d'acceptation et les mesures **avant** toute implémentation et toute exécution.
+
+L'étude d'origine est hors dépôt : `etudes_1812/chantier_recits/` sur la branche `donnees/banc-graphes`
+(`R4_architectures/PROPOSITIONS_V2.md`, `R1A_audit/AUDIT.md`). On y renvoie par « l'étude », avec le paragraphe.
+
+## 1. Cadre
+
+- **Le chantier R ne bloque rien.** Les chantiers A (compilation), B (lexicalisation) et C (sélection des sens)
+  continuent sans l'attendre. Le lot D-c (récits dans la compilation) reste dans le chantier A.
+- **Pas de nouveau chantier théorique** sans limitation démontrée ni objectif mesurable. Chaque lot ci-dessous répond
+  à une limitation mesurée par l'étude (écarts E1, E2, sondes S05 à S13, transferts C3/C4) et a son critère.
+  Les deux études séparées demandées (Q-R5, Q-R13 (b)) sont bornées et mesurées (§ 5).
+- **Le noyau 0.4, son oracle et son vérificateur ne changent pas** (Q-R7 (a) ; Q-R0 (b)). Les lots D0-b et D-r
+  touchent le lecteur (`interpretation.pl`) et la commande. Ils reçoivent une revue Opus ciblée de sûreté, parce
+  qu'ils décident de ce qui peut appuyer une conclusion.
+- **Le chemin historique** (`--raisonneur historique-t1t2`) est une baseline figée : aucun lot ne le change.
+
+## 2. Les canaux et leurs invariants (Q-R0, Q-R3, Q-R4, Q-R8, Q-R10, Q-R14)
+
+| canal | contenu | invariant | usage d'entraînement |
+|---|---|---|---|
+| **figure** (`sortie_fig`, la sortie actuelle du noyau) | codes de ce que l'image montre, d'après la seule description | **NI stricte** : ni le titre, ni le sujet, ni N, ni `iconographie`, ni une identification n'y changent un code, un statut, une preuve, l'empreinte du graphe ou `complet` (X0, X0-titre : 0 différence) | le seul canal qui peut en fournir pour la figure |
+| **sujets déclarés** (A⁻, `sortie_sujet`) | désignations tirées du titre et du sujet, statuts de Q-R15 | processus séparé ; aucun statut sur l'échelle de la figure | données documentaires, qualifiées pour leur propre usage (Q-R4) |
+| **exploratoire** | conclusions sous identification (Q-R8 (b)), lectures d'un nom d'épisode autres que compositionnelles (Q-R5, étude), apports du titre ou du récit | statut ≤ `candidat` ; aucune certification positive ; jamais fusionné dans `sortie_fig` | aucun |
+| **présentation** (Q-R10) | un classement des codes de figure selon la désignation | vue calculée après coup, optionnelle et réversible ; ne change ni les codes, ni les statuts, ni les preuves, ni l'empreinte de `sortie_fig` | aucun |
+
+Ordre de réalisation (Q-R3) : figure (existe), puis sujets déclarés (A⁻), puis comparaisons (après `ancrage/2`), puis
+identifications (B1, hors noyau, Q-R7).
+
+Les trois mondes de C restent distincts (Q-R14 (a)) : `iconographie(E)` (convention de figuration lue dans Iconclass,
+jamais un fait du récit), `recit(E, V)` (faits du récit, par variante, non attestés), `recit_rapporte(Doc)` (ce que
+le document dit du récit, lot D-r). Aucune règle ne fait passer un fait d'un monde à l'autre.
+
+## 3. Les relations entre canaux (CR-LIENS)
+
+« La séparation des canaux ne doit pas entraîner la perte des relations entre eux. » Forme retenue *(orchestrateur,
+dans le cadre de la décision)* :
+
+- **Identifiants.** Chaque enregistrement de chaque canal a un identifiant stable :
+  `<document>/<canal>/<numéro>`, par exemple `doc-17/fig/3` pour le troisième code de figure, `doc-17/sujet/1`.
+  Le document garde son `id` d'entrée ; le canal est l'un de `fig`, `sujet`, `expl`, `doc` (déclarations).
+- **Provenance.** Chaque enregistrement dit d'où il vient : le champ d'entrée (`description`, `texte`, `titre`,
+  `sujet`), l'empreinte de ce texte, la ressource (Iconclass, Wikidata figé, N) et sa version, la règle.
+- **Correspondances.** Une correspondance est un enregistrement à part : `correspondance(Id1, Id2, Relation, Source)`,
+  avec `Relation` parmi `meme_code`, `code_plus_general`, `meme_episode`, `contredit`, `sans_rapport_etabli`, et la
+  règle ou le calcul qui l'établit. **Elle relie ; elle ne transporte aucun statut.** Un code de figure correspondant à
+  une désignation du titre garde son statut de figure, et la désignation garde le sien.
+- **Calcul.** Les correspondances se calculent en aval, sur les sorties sérialisées des canaux (S3′ de l'étude), dans
+  un processus distinct. La sortie de figure ne les lit jamais.
+- **Déjà réalisé :** les déclarations de titre de la 1.4 (`declarations.titre`, F-37) sont la première pièce du canal
+  `doc` ; elles portent l'`id` du document.
+
+Ce schéma est fixé avant A⁻ ; son implémentation vient avec A⁻ (premier canal qui en a besoin).
+
+## 4. Lots
+
+| lot | décision | état | dépend de |
+|---|---|---|---|
+| D0 | F-37 / Q-R1 | PR #62 (intégrée par un autre fil) | — |
+| **D0-b** | Q-R2 (b) + mode strict | spécifié ici (§ 4.1) ; implémentation sur #62 | D0 |
+| **D-r** | Q-R13 (a) | spécifié ici (§ 4.2) ; implémentation sur #62 | D0 |
+| D-c | récits dans la compilation (F-28.Q2) | chantier A | — |
+| A⁻ | Q-R3, Q-R4, Q-R15, CR-LIENS | après D0-b et D-r ; X-norm hors banc | D0 |
+| `ancrage/2`, D-p | Q-R12 (orchestrateur, D3 du 29/11) | après A⁻ ; revue Opus | — |
+| `iconographie(E)`, X-ic | Q-R14 (a) | après A⁻ | — |
+| N (C-txt) | Q-R6 : prototype d'une vingtaine d'épisodes | après X-ic | Q-R14 |
+| B1 | Q-R7 (a), Q-R8 (b) | en dernier, canal exploratoire | A⁻ |
+| `lettre` | Q-R11 (mot ≠ référent) | différé | lecteur de titres |
+
+### 4.1 Lot D0-b : les genres non descriptifs (Q-R2 (b))
+
+**Limitation démontrée.** Un `texte` de genre `notice`, `cartel` ou `savant` est lu comme une description : en C4
+(`texte` + `notice`), 2 033 codes, dont 41D2651 `candidat` (étude, § 3.1). Ce que le texte ne rattache pas à l'image
+n'est pas une preuve de figuration.
+
+**Spécification.**
+
+1. Sur le chemin du noyau, l'ancrage dans l'image est **requis** pour les genres `cartel`, `notice` et `savant` : une
+   assertion n'y garde la portée `represente` que si le texte la rattache à l'image ; sinon elle prend une autre
+   portée (`non_ancre`, `histoire` ou `oeuvre`) et n'appuie rien (`qualifie/5` exige `represente`). Le mécanisme est
+   l'ancrage v2 existant (`mondes.pl`, REFONTE F1, `ASSERTIONS.md:31`), aujourd'hui actif seulement sous
+   `OEDIPAMAAS_REFONTE=1`. Il n'est pas réécrit dans ce lot : on change son déclenchement.
+
+   **Amendement du 19/12 (orchestrateur) : la variante d'ancrage est la v1.** L'ancrage v2 (`mondes.pl`, deux mondes)
+   lit toute proposition au présent ou sans verbe comme figurée : il ne produit pas `non_ancre`, et les trois textes
+   sans rattachement de A3 y gardent `represente` (3, 49 et 20 codes `conditionnel`). Le constat vient des deux agents,
+   indépendamment, sur les exemples de la spécification, avant toute mesure sur un banc. La v2 ne réalise donc pas
+   « `non_ancre` par défaut » de Q-R2 (b). La v1 (`ancre_base/2` puis propagation par les relations, les rôles, la
+   coordination, les compléments du nom et la coréférence ; `requalifier_portee/4`) le réalise : `non_ancre` sauf
+   rattachement. Les critères A1 à A6 ne changent pas. Le coût attendu est une perte de rappel sur les notices (de
+   l'ordre de la moitié des éléments d'après F3) : A6 la publie. La v2 reste disponible comme réglage de comparaison.
+2. Le genre `description` n'est jamais soumis à l'ancrage requis (ancré par construction).
+3. **`inconnu`** : hors mode strict, il est lu comme une description, comme aujourd'hui (compatibilité). En **mode
+   strict**, il est traité comme un genre non descriptif (point 1). Aucun refus de la commande.
+4. **Mode strict** : option de lot `--strict` et option de document `options.strict` (booléen ; celle du document
+   l'emporte). Par défaut : non strict.
+5. **La sortie le dit.** Champ additif `lecture` sur chaque ligne du noyau qui a un texte de figure :
+   `{"genre": <genre effectif>, "ancrage": "requis" | "par_construction", "strict": <bool>}`. Le manifeste compte les
+   documents par valeur d'`ancrage`. Un usage d'entraînement peut ainsi exiger `ancrage = requis` ou `genre =
+   description`, et refuser `inconnu` hors mode strict. Champ ajouté : protocole **1.5** (les versions antérieures
+   restent valides pour le validateur).
+6. **Variables d'environnement** : `OEDIPAMAAS_REFONTE` ne gouverne plus le chemin du noyau ; elle garde son effet
+   ailleurs (outils de mesure). `OEDIPAMAAS_ANCRAGE=v1` reste un réglage de comparaison, déclaré dans `versions`
+   s'il est actif.
+7. Le chemin historique ne change pas.
+
+**Critères d'acceptation (fixés avant l'implémentation).**
+
+- A1. Un document de genre `description`, ou `inconnu` hors mode strict, a la même ligne qu'en 1.4 à l'octet près,
+  hors `protocole`, `versions.regles`, `couts_ms`, le champ `lecture` et l'empreinte de la liste M dans `versions`
+  (lot D-r, point 4).
+- A2. Le chemin historique est inchangé à l'octet près (hors `protocole`).
+- A3. Genre `notice`, `cartel`, `savant` (et `inconnu` strict) : un texte sans aucun rattachement à l'image (« Le
+  Sacrifice d'Isaac. », « Abraham sacrifie son fils Isaac. », « Saint Jérôme, vers 1603. ») ne donne **aucun code ≥
+  `conditionnel`** ; un texte rattaché (« On y voit un ange qui retient le bras d'Abraham. », « The painting shows a
+  lion. ») garde des assertions `represente` pour les référents rattachés.
+- A4. `options.strict` du document l'emporte sur `--strict` ; `inconnu` strict ≡ `notice` sur les assertions.
+- A5. Le validateur 1.5 refuse une ligne sans `lecture` quand il y a un texte de figure, et toute valeur hors schéma.
+- A6. Mesure sur le banc R (développement seulement) : X1 en C4 (`texte` + `notice`) et en C8 (`cartel`, `savant`,
+  `inconnu` strict) : **0 code ≥ `conditionnel`** issu d'un texte sans ancrage. Tout autre résultat est un échec,
+  rapporté tel quel. La perte de rappel sur les notices est publiée (étude F3 : ancrage v2, rappel 0,897), sans seuil.
+
+### 4.2 Lot D-r : le récit rapporté (Q-R13 (a))
+
+**Limitation démontrée.** Une description qui rapporte le récit (« selon la Genèse, Abraham sacrifie Isaac ») est lue
+en figure : sondes S09, S12 et S13 de l'audit (R1A, E2). L'option `OEDIPAMAAS_SURETE=citations` marque l'énonciateur
+`cite(X)`, mais `qualifie/5` accepte tout énonciateur : le marquage ne protège rien.
+
+**Spécification.**
+
+1. **La liste M**, déclarée, versionnée, dans un fichier de données Prolog du lecteur. Chaque marqueur a au moins un
+   exemple et un contre-exemple écrits dans le fichier :
+   - « selon X », « d'après X » (proposition), « according to X » ;
+   - « dans l'histoire / le récit (de X) », « in the (biblical) story (of X) », « la légende veut que »,
+     « the legend tells (that) » ;
+   - « X raconte que », « as told in X ».
+   Contre-exemples obligatoires : « gravure d'après Rubens » (complément d'un nom d'œuvre : `autre_oeuvre`, déjà
+   traité), « selon un axe diagonal », « according to the inscription » (si X désigne l'œuvre ou une de ses parties,
+   ce n'est pas un récit).
+2. **La portée syntaxique** d'un marqueur rattaché à un prédicat de proposition (`obl`, `advmod`, `advcl`, ou verbe
+   de récit dont la proposition est le `ccomp`) : la tête gouvernée et ses dépendants `xcomp`, `ccomp`, `advcl`, plus
+   les conjoints sans sujet propre. Un marqueur rattaché à un nom n'ouvre aucune portée.
+3. Dans cette portée, les assertions prennent `portee(A, source)` et `enonciateur(A, cite(X))`, ou
+   `cite(recit_non_nomme)` sans source nommée. Un référent introduit **seulement** dans la portée a la portée `source` ;
+   un référent qui a une mention figurée hors de la portée (coréférence) garde la sienne.
+4. Actif par défaut sur le chemin du noyau, pour tous les genres. Le chemin historique ne change pas. Pas de changement
+   de forme de la sortie (les assertions sont internes) ; la liste M a une empreinte, écrite dans `versions`.
+5. Le noyau n'est pas modifié : une assertion de portée `source` n'appuie rien.
+
+**Critères d'acceptation (fixés avant l'implémentation).**
+
+- R1. Le jeu X-desc (`tests/plunit/donnees_d_r/`), **écrit et figé avant l'implémentation, sans lire le banc** :
+  au moins 30 phrases (fr et en) avec un marqueur de M, 10 contre-exemples, 10 phrases à récit non marqué. Critère :
+  **0** assertion `affirme`/`represente` dans la portée d'un marqueur ; les contre-exemples gardent leur lecture ; les
+  phrases non marquées sont comptées et publiées comme hors garantie, sans seuil.
+- R2. Les sondes S09, S12 et S13 de l'audit (fichier de sondes, hors banc) : aucun code ≥ `conditionnel` tiré de la
+  portée.
+- R3. Une description sans marqueur de M a la même sortie qu'avant le lot, hors `versions`.
+- R4. Mesure sur le banc R (développement) : X1 et X2 du lot rapportés à part (gains et pertes, avec leur cause).
+
+### 4.3 Ce qui reste écrit d'avance pour plus tard
+
+- **A⁻** : statuts de Q-R15 (a) (`declare` seulement sur une référence explicite du sujet ; sinon
+  `designe_sous_hypothese(usage_conventionnel)`, au plus) ; normalisation déclarée (étude, § 4.1) ; table Iconclass et
+  Wikidata figé ; X-norm hors banc. Q-R4 : données documentaires, jamais de figure.
+- **Q-R5 (a), « sans accomplissement présumé »** : dès maintenant, aucune règle nouvelle ne présume l'accomplissement
+  d'un événement à partir d'un nom d'épisode. Les présomptions existantes (audit R1A, § 5) sont d'abord relevées par
+  l'étude du § 5 ; leur correction demande l'aspect (`ancrage/2`) et vient avec lui, sans quoi elle retirerait des
+  appariements justes sans cible mesurée.
+- **N** : une vingtaine d'épisodes figés sans le banc, versions et sources explicites, licences par épisode ; aucun
+  enrichissement avant la mesure d'utilité.
+
+## 5. Études séparées (bornées)
+
+| étude | question | mesure et borne |
+|---|---|---|
+| **Q-R5** désignation conventionnelle | un nom d'épisode dans une description (« le Sacrifice d'Isaac ») : quand désigne-t-il l'épisode plutôt que l'événement figuré ? Et où le moteur présume-t-il l'accomplissement (audit R1A, § 5 : nom compilé `type(e,sacrifice)`, hyperonymie WordNet sacrifice ⊑ kill) ? | relevé, sur le banc R de développement, des codes dont l'appui passe par un nom d'épisode ou par une hyperonymie d'accomplissement ; aucune lecture (b)/(c) hors du canal exploratoire. Décision ensuite, avec ses options |
+| **Q-R13 (b)** passé narratif | `non_ancre` pour le passé narratif sans ancrage visuel : quel coût de rappel ? | X1/X2 sur le banc R de développement, avec et sans ; comparaison avec les sondes ; rapport sans changement du défaut |
+
+## 6. Fichiers
+
+- Registre : `docs/REGISTRE_DECISIONS.md`, § XIII.
+- Étude : branche `donnees/banc-graphes`, `etudes_1812/chantier_recits/`.
+- Mesures des lots : sous `/home/user/donnees/`, archivées sur `donnees/banc-graphes` (`etudes_1912/chantier_r/`).
