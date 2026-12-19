@@ -1,0 +1,1 @@
+/home/user/donnees/base/lexique_index.pl

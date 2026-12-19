@@ -1,0 +1,13 @@
+lignes: 142 | cas: 71 | groupes distincts: 68
+groupes par famille principale: {'F1': 10, 'F2': 11, 'F3': 10, 'F4': 11, 'F5': 10, 'F6': 11, 'F7': 8}
+cas par famille principale: {'F1': 10, 'F2': 11, 'F3': 10, 'F4': 11, 'F5': 10, 'F6': 11, 'F7': 8}
+groupes a plusieurs cas: {'abraham-fils': ['abraham-fils-identite-F4', 'sacrifice-isaac-F2'], '[groupe scellé]': ['[groupe scellé]', '[groupe scellé]'], 'fils-prodigue': ['fils-prodigue-taverne-F6', 'retour-fils-prodigue-F3']}
+assertions actives par ligne: min 8 max 13 | total actives 1412 | retirees 4 | total (retirees incluses) 1416
+lignes marquees version 1.1 : 124 sur 142 | lignes v1.0 non modifiees : 18
+cas F7 : ['[groupe scellé]', '[groupe scellé]', 'monnaie-dictateur-F7', 'mort-harold-F7', '[groupe scellé]', '[groupe scellé]', '[groupe scellé]', '[groupe scellé]']
+dont a inscription contredisant titre/sujet declare : ['[groupe scellé]', 'monnaie-dictateur-F7', '[groupe scellé]', '[groupe scellé]']
+cas a assertion compositionnelle litteralement vraie et fausse en substance : 10 ['[groupe scellé]', '[groupe scellé]', 'fils-prodigue-taverne-F6', '[groupe scellé]', '[groupe scellé]', 'naissance-bouddha-F3', 'orphee-eurydice-F2', 'sacrifice-isaac-F2', 'salome-tete-F1', '[groupe scellé]']
+extraits verifies dans les editions (lignes FR) : 183 | dont editions a introduction (Platon), recherche limitee a la traduction : 4
+empreinte sha256 de cas.jsonl (v1.0) : 2d836bceee08a801f1a5d43904a1a6c605d00de7076a6256ad2eae6901160780 (identique a l'empreinte gelee)
+langues: {'fr': 71, 'en': 71}
+ERREURS: 0
