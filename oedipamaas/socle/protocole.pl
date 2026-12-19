@@ -1,8 +1,8 @@
-/*  Le protocole JSON/JSONL, versions 1.0 à 1.3 (docs/INTEGRATION_NOYAU.md, § 3 et « Protocole 1.3 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
+/*  Le protocole JSON/JSONL, versions 1.0 à 1.4 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 » et « Protocole 1.4 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
     document, et le validateur de schéma de la sortie. Le module ne dépend ni du lecteur ni du noyau : il ne lit que des dicts
     (json_read_dict).
 
-    Quatre versions. La 1.3 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 ») ; la 1.2, la 1.1
+    Cinq versions. La 1.4 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 ») ; la 1.2, la 1.1
     et la 1.0 (raisonneur « noyau-0.3 », ou « historique-t1t2 ») restent valides, contrôlées selon leur version, inchangées : un
     document dit sa version par `protocole`, et il est contrôlé selon elle. Ce que la 1.3 ajoute (F-27 : le découplage de la condition
     nécessaire et de la complétude décisionnelle ; version mineure : des champs ajoutés, schéma toujours fermé, et le SENS de `complet`
@@ -19,8 +19,10 @@
     conditions ; la liste fermée de six natures ; qualification.connaissances_non_attestees et connaissances_contestees en
     listes (null reste réservé à noyau-0.3) ; qualification.postulats ; diagnostic.preuves_avant_interruption (Q3).
 
-    F-37 (18/12, additif : la version ne change pas) : par document 1.3, `declarations` {titre} (la déclaration de titre, rendue telle quelle ;
-    absent sans titre) et `figure` (« sans_description » : le document n'a pas de texte de figure ; aucun code), tous deux facultatifs.
+    Ce que la 1.4 ajoute (F-37, A1 : le titre est une déclaration, hors du processus de figure ; version mineure, schéma toujours fermé) :
+    par document, `declarations` {titre, titre_texte?} (la déclaration de titre, rendue telle quelle ; `titre_texte` : le texte de genre titre
+    quand le document a aussi un champ titre qui en diffère ; absent sans titre) et `figure` (« sans_description » : le document n'a pas
+    de texte de figure ; aucun code ; exige `declarations`), tous deux facultatifs ; au manifeste, `documents_sans_description` (obligatoire).
 
     lire_entree(+Dict, -Resultat, +GenreParDefaut)
         Resultat : ok(Doc) (Doc : _{id, texte|titre|description, langue, genre, options}, langue et genre en atomes,
@@ -30,7 +32,7 @@
         champ_invalide. Une langue, un genre ou une option invalide est champ_invalide, de champ « langue », « genre » ou
         « options.CLE » ; un id vide est id_invalide. Les champs inconnus de l'entrée sont ignorés (semver : un champ ajouté
         ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 », « 1.1 », « 1.2 » ou
-        « 1.3 » (une entrée 1.0, 1.1 ou 1.2 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
+        « 1.3 » ou « 1.4 » (une entrée 1.0, 1.1, 1.2 ou 1.3 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
         est champ_invalide (options.usages).
 
     valider_sortie(+Dict, -Erreurs)
@@ -75,8 +77,8 @@
 :- use_module(library(apply)).
 
 % la version que la commande écrit ; la 1.0 (noyau-0.3), la 1.1 et la 1.2 restent valides pour le validateur
-version_protocole("1.3").
-versions_protocole(["1.0", "1.1", "1.2", "1.3"]).
+version_protocole("1.4").
+versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4"]).
 
 % les usages de la sortie (protocole 1.2, USAGES_SORTIE § 4), dans l'ordre de présentation ; les classes d'un appui lexical, de la meilleure
 % à la pire
@@ -102,6 +104,7 @@ raisonneurs_de("1.0", ["noyau-0.3", "historique-t1t2"]).
 raisonneurs_de("1.1", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.2", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.3", ["noyau-0.4", "historique-t1t2"]).
+raisonneurs_de("1.4", ["noyau-0.4", "historique-t1t2"]).
 % les raisons que le noyau fournit, dans l'ordre où la sortie les donne ; celles que T1/T2 donnait et que le noyau ne
 % fournit pas
 raisons_fournies([sans_suffisante, appui_manquant, hypothese_requise, contradiction, non_certifiable, refutation_locale,
@@ -137,7 +140,7 @@ lire_entree(D, R, GenreDefaut) :-
 
 entree_(D, GenreDefaut, R) :-
     (   get_dict(protocole, D, P), P \== null, \+ ( versions_protocole(Vp), memberchk(P, Vp) )
-    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\" ou \"1.3\")")
+    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\" ou \"1.4\")")
     ;   \+ ( get_dict(id, D, Id0), Id0 \== null )
     ->  R = erreur(id_manquant, id, "id absent ou nul")
     ;   get_dict(id, D, Id), \+ id_valide(Id)
@@ -259,9 +262,9 @@ champs_du_document(D, Tous) :-
     Base = [protocole, document, raisonneur, qualification, versions, complet, interruption, codes, ecartes,
             diagnostic, couts_ms, erreur, historique],
     (   depuis_1_2(D) -> append(Base, [usages_filtres], Tous1) ; Tous1 = Base ),
-    % F-37 (additif, sans changer la version : un document sans titre et avec description garde la même sortie) : `declarations` et `figure`,
-    % facultatifs, sur les documents 1.3 que la commande écrit
-    (   depuis_1_3(D) -> append(Tous1, [complet_diagnostic, interruption_diagnostique, declarations, figure], Tous) ; Tous = Tous1 ).
+    (   depuis_1_3(D) -> append(Tous1, [complet_diagnostic, interruption_diagnostique], Tous2) ; Tous2 = Tous1 ),
+    % F-37, A1 (1.4) : `declarations` et `figure`, facultatifs
+    (   depuis_1_4(D) -> append(Tous2, [declarations, figure], Tous) ; Tous = Tous2 ).
 
 racine(D, E) :- \+ is_dict(D), err('', "objet attendu", E).
 racine(D, E) :-
@@ -292,8 +295,8 @@ racine(D, E) :- is_dict(D), enfant('', D, diagnostic, c_diagnostic(D), E).
 racine(D, E) :- is_dict(D), enfant('', D, couts_ms, sauf_erreur(D, c_couts(D)), E).
 racine(D, E) :- is_dict(D), enfant('', D, historique, c_historique(D), E).
 racine(D, E) :- is_dict(D), enfant('', D, usages_filtres, c_usages_filtres(D), E).
-racine(D, E) :- is_dict(D), depuis_1_3(D), enfant('', D, declarations, c_declarations, E).
-racine(D, E) :- is_dict(D), depuis_1_3(D), enfant('', D, figure, c_figure(D), E).
+racine(D, E) :- is_dict(D), depuis_1_4(D), enfant('', D, declarations, c_declarations(D), E).
+racine(D, E) :- is_dict(D), depuis_1_4(D), enfant('', D, figure, c_figure(D), E).
 racine(D, E) :- is_dict(D), \+ get_dict(historique, D, _), absence_d_historique(D, E).
 racine(D, E) :- is_dict(D), coherence_document(D, E).
 
@@ -301,15 +304,17 @@ absence_d_historique(D, E) :-
     get_dict(erreur, D, null), get_dict(raisonneur, D, "historique-t1t2"),
     err(historique, "champ obligatoire absent (raisonneur historique)", E).
 
-c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\" ou \"1.3\" attendue", E).
+c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\" ou \"1.4\" attendue", E).
 
 % la version du protocole d'un document (ou du manifeste) ; « 1.0 » si elle est absente ou illisible (l'erreur est donnée ailleurs)
 version_du(D, V) :- ( is_dict(D), get_dict(protocole, D, V0), string(V0), versions_protocole(Vs), memberchk(V0, Vs) -> V = V0 ; V = "1.0" ).
 % les ajouts de la 1.1 valent aussi pour la 1.2 et la 1.3 (version mineure) ; ceux de la 1.2 (les usages) valent aussi pour la 1.3
-depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3"]).
-depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3"]).
-% ceux de la 1.3 (la complétude décisionnelle et diagnostique : F-27) ne valent que pour elle
-depuis_1_3(D) :- version_du(D, "1.3").
+depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4"]).
+depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4"]).
+% ceux de la 1.3 (la complétude décisionnelle et diagnostique : F-27) valent aussi pour la 1.4
+depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4"]).
+% ceux de la 1.4 (le titre comme déclaration : F-37) ne valent que pour elle
+depuis_1_4(D) :- version_du(D, "1.4").
 % le raisonneur : celui de la version du protocole (noyau-0.3 en 1.0, noyau-0.4 en 1.1 ; la baseline va avec les deux)
 c_raisonneur(D, Ch, X, E) :-
     version_du(D, P), raisonneurs_de(P, Rs),
@@ -731,22 +736,44 @@ c_usage(Ch, U, E) :-
     ).
 c_classe_d_usage(Ch, X, E) :- usages_de_sortie(Vs), t_vocabulaire(Vs, Ch, X, E).
 
-% F-37 : declarations : {titre} (la déclaration de titre du document, rendue telle quelle : une chaîne non vide) ; absent sans titre.
-% figure : « sans_description » seulement (liste fermée) : le document n'a pas de texte de figure (titre seul), rien n'a été lu ni raisonné :
-% aucun code, aucun écart, complet, sans interruption
-c_declarations(Ch, X, E) :-
+% F-37, A1 (1.4) : declarations : {titre, titre_texte?} : la déclaration de titre du document, rendue telle quelle (chaînes non vides) ; titre_texte :
+% le texte de genre titre d'un document qui a aussi un champ titre, seulement s'il en diffère (il n'a pas de sens sans titre). Absent sans titre.
+% Une ligne d'erreur d'entrée (sans document : document null, ou erreur d'un code d'entrée) n'a pas de déclaration.
+c_declarations(D, Ch, X, E) :-
     (   X == null -> err(Ch, "objet attendu", E)
-    ;   objet(Ch, X, [titre], [], E)
+    ;   objet(Ch, X, [titre], [titre_texte], E)
     ;   enfant(Ch, X, titre, t_chaine, E)
+    ;   enfant(Ch, X, titre_texte, t_chaine, E)
+    ;   noeud(X, titre, T), noeud(X, titre_texte, Tt), T == Tt, sous(Ch, titre_texte, C),
+        err(C, "titre_texte n'est rendu que s'il diffère de titre", E)
+    ;   ligne_d_erreur_d_entree(D), err(Ch, "une ligne d'erreur d'entrée n'a pas de déclaration (aucun document)", E)
     ).
+ligne_d_erreur_d_entree(D) :-
+    (   noeud(D, document, null)
+    ;   noeud(D, erreur, Er), is_dict(Er), noeud(Er, code, C), string(C), atom_string(A, C), codes_d_erreur_d_entree(Es), memberchk(A, Es)
+    ), !.
+% figure : « sans_description » seulement (liste fermée) : le document n'a pas de texte de figure (titre seul), rien n'a été lu ni raisonné :
+% déclaration présente, ligne sans erreur, aucun code, aucun écart, complet, sans interruption, coûts nuls
 c_figure(D, Ch, X, E) :-
     (   \+ X == "sans_description" -> err(Ch, "valeur hors vocabulaire (sans_description)", E)
-    ;   noeud(D, erreur, null),
-        (   \+ noeud(D, codes, []) -> err(codes, "un document sans description n'a aucun code", E)
-        ;   \+ noeud(D, ecartes, []) -> err(ecartes, "un document sans description n'a aucun écart", E)
-        ;   \+ noeud(D, complet, true) -> err(complet, "un document sans description est complet (rien n'a été interrompu)", E)
-        ;   \+ noeud(D, interruption, null) -> err(interruption, "un document sans description n'a pas d'interruption", E)
+    ;   \+ noeud(D, declarations, _) -> err(declarations, "un document sans description porte la déclaration de son titre", E)
+    ;   \+ noeud(D, erreur, null) -> err(figure, "une ligne en erreur n'a pas de figure : rien n'a été dit du texte", E)
+    ;   \+ noeud(D, codes, []) -> err(codes, "un document sans description n'a aucun code", E)
+    ;   \+ noeud(D, ecartes, []) -> err(ecartes, "un document sans description n'a aucun écart", E)
+    ;   \+ noeud(D, complet, true) -> err(complet, "un document sans description est complet (rien n'a été interrompu)", E)
+    ;   \+ noeud(D, interruption, null) -> err(interruption, "un document sans description n'a pas d'interruption", E)
+    ;   noeud(D, couts_ms, Cs), is_dict(Cs), get_dict(K, Cs, V), number(V), V =\= 0, sous(couts_ms, K, C),
+        err(C, "un document sans description n'a aucun coût (rien n'a été lu ni calculé)", E)
+    % A2, A1-1 : aucun code calculé, nulle part : aucune nécessaire interrompue, rien de omis, rien de sans suffisante ni d'avant interruption
+    ;   depuis_1_3(D), \+ noeud(D, complet_diagnostic, true) -> err(complet_diagnostic, "un document sans description n'a aucune nécessaire interrompue (complet_diagnostic vrai)", E)
+    ;   depuis_1_3(D), \+ noeud(D, interruption_diagnostique, null) -> err(interruption_diagnostique, "un document sans description n'a pas d'interruption diagnostique", E)
+    ;   noeud(D, diagnostic, Dg), Dg \== null,
+        (   \+ is_dict(Dg) -> err(diagnostic, "diagnostic : objet ou null attendu", E)
+        ;   \+ noeud(Dg, sans_suffisante, []) -> err('diagnostic/sans_suffisante', "un document sans description n'a aucun code sans suffisante", E)
+        ;   \+ noeud(Dg, preuves_avant_interruption, []) -> err('diagnostic/preuves_avant_interruption', "un document sans description n'a aucune preuve avant interruption", E)
         )
+    ;   noeud(D, usages_filtres, F), is_dict(F), noeud(F, omis, Om), is_dict(Om), get_dict(K, Om, V), V \== 0, sous('usages_filtres/omis', K, C),
+        err(C, "un document sans description n'a aucun code omis", E)
     ).
 
 % usages_filtres : {retenus, omis} ; retenus, une liste non vide de classes sans doublon ; omis, un entier >= 0 pour chaque classe non
@@ -1048,11 +1075,18 @@ manifeste(D, E) :-
     ;   Obl1 = Base, Fac = []
     ),
     % 1.3 : les documents incomplets au seul sens diagnostique (`incomplets` compte ceux qui le sont au sens décisionnel)
-    (   depuis_1_3(D) -> append(Obl1, [incomplets_diagnostiques], Obl) ; Obl = Obl1 ),
+    (   depuis_1_3(D) -> append(Obl1, [incomplets_diagnostiques], Obl2) ; Obl2 = Obl1 ),
+    % 1.4 (F-37, A1, C3) : le nombre de documents sans description, comptés à part et exclus des agrégats de coûts
+    (   depuis_1_4(D) -> append(Obl2, [documents_sans_description], Obl) ; Obl = Obl2 ),
     objet('', D, Obl, Fac, E).
 manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_appui_lexical_direct_sans_appui_lexical, entier_positif_ou_nul, E).
 manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_omis_par_usage, c_omis_du_lot, E).
 manifeste(D, E) :- depuis_1_3(D), enfant('', D, incomplets_diagnostiques, entier_positif_ou_nul, E).
+manifeste(D, E) :- depuis_1_4(D), enfant('', D, documents_sans_description, entier_positif_ou_nul, E).
+manifeste(D, E) :-
+    depuis_1_4(D), noeud(D, documents, N), noeud(D, erreurs, Ne), noeud(D, documents_sans_description, Ns),
+    integer(N), integer(Ne), integer(Ns), Ns > N - Ne,
+    err(documents_sans_description, "il ne peut y avoir plus de documents sans description que de documents sans erreur (documents - erreurs)", E).
 manifeste(D, E) :- enfant('', D, protocole, c_protocole, E).
 manifeste(D, E) :- enfant('', D, raisonneur, c_raisonneur(D), E).
 manifeste(D, E) :- enfant('', D, versions, c_versions(D), E).

@@ -77,7 +77,7 @@ Un client, en Python ou dans un autre langage, ne fait que l'écrire et le lire.
 |---|---|---|
 | `protocole` | facultatif | `"1.0"` |
 | `id` | obligatoire | une chaîne ou un entier |
-| `texte`, ou `titre` et `description` | au moins un | le texte de figure est `description`, sinon `texte` (jamais `titre`) ; sur le chemin du noyau, un `texte` de genre `titre` et le champ `titre` sont des déclarations de titre, rendues telles quelles et jamais lues (F-37, voir « Le titre est une déclaration » au § 3) |
+| `texte`, ou `titre` et `description` | au moins un | le texte de figure est `description`, sinon `texte` (jamais `titre`) ; sur le chemin du noyau, un `texte` de genre `titre` et le champ `titre` sont des déclarations de titre, rendues telles quelles et jamais lues (F-37, voir « Protocole 1.4 » au § 3) |
 | `langue` | facultatif | `"fr"` ou `"en"` |
 | `genre` | facultatif | `titre`, `cartel`, `notice`, `description`, `savant` ou `inconnu`. Sur le chemin du noyau, le genre `titre` dit que `texte` est le titre de l'œuvre, non sa description (F-37) |
 | `options` | facultatif | `{"budget": n, "delai_ms": n, "diagnostic": bool}` |
@@ -432,7 +432,7 @@ fondement est INV-NEC (§ 8, `docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8) : Q_n ne 
 une conclusion ; son calcul est diagnostique. Avant la 1.3, l'interruption du calcul de Q_n rendait le code incomplet, puis le document
 (couplage), et `necessaire: null` disait à la fois « aucune », « calcul incomplet » et « mal formée ».
 
-La commande écrit `"protocole": "1.3"` ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
+La commande écrivait `"protocole": "1.3"` (elle écrit la 1.4 depuis F-37, voir « Protocole 1.4 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
 fermé : un champ de la 1.3 dans un document 1.2 est refusé), et les quatre versions sont acceptées en entrée. C'est une version mineure :
 des champs ajoutés ; mais le **sens** de `complet` est précisé, ce qui est la raison d'une nouvelle version et non d'un simple ajout.
 
@@ -527,34 +527,72 @@ sortie 1.3 a les mêmes codes, statuts, preuves, verdicts, exploitabilités et `
 `necessaire_etat` et `interruption_diagnostique: null`.
 
 
-**Le titre est une déclaration (F-37, décision de la propriétaire du 18/12, Q-R1 option (a)).** Sur le chemin du noyau (le raisonneur
-`noyau`, la commande publique en lot comme en `--texte`), un titre n'entre pas dans le processus de figure : ce n'est pas une preuve de
-figuration (D15, I2), et le lecteur et le noyau ne reçoivent que `{id, description | texte, langue, genre, options}` (condition S0 de l'étude
-d'architecture). Le protocole ne change pas de version : le champ ajouté est facultatif et absent des documents sans titre, dont la sortie reste
-identique à l'octet près (aux coûts mesurés et à `versions.regles` près, l'empreinte du code, qui change avec toute modification du moteur).
+**Protocole 1.4 : le titre est une déclaration (F-37 ; décision de la propriétaire du 18/12, Q-R1 option (a) ; amendement A1).** La commande écrit
+`"protocole": "1.4"` sur toutes les lignes et dans le manifeste ; la 1.0, la 1.1, la 1.2 et la 1.3 restent valides pour le validateur, chacune avec sa
+forme (le schéma est fermé : `declarations` et `figure` sont refusés hors 1.4), et les cinq versions sont acceptées en entrée. Un champ ajouté fait
+monter la version mineure (semver, ci-dessus) : c'est ce qu'ont fait la 1.1, la 1.2 et la 1.3.
+
+**Un changement de sens, que le numéro de version signale.** Avant la 1.4, `{texte: X, genre: "titre"}` donnait des codes : le titre était lu comme
+une description (6 codes conditionnels pour « Le Sacrifice d'Isaac par Abraham »), et le champ `titre` entrait dans le texte analysé (« Titre.
+Description »). Depuis la 1.4, ni l'un ni l'autre : le document n'a pas de texte de figure, ou son texte de figure est la seule `description`. Sur le
+chemin du noyau (le raisonneur `noyau`, la commande publique en lot comme en `--texte`), un titre n'entre pas dans le processus de figure : ce n'est
+pas une preuve de figuration (D15, I2), et le lecteur et le noyau ne reçoivent que `{id, description | texte, langue, genre, options}` (condition S0
+de l'étude d'architecture). La sortie d'un document sans titre et de genre autre que `titre` est identique à celle de la 1.3, à l'octet près, **hors
+le champ `protocole`**, hors `couts_ms` (temps mesurés) et hors `versions.regles` (l'empreinte du code, qui change avec toute modification du moteur).
 
 - **Texte de figure** : le champ `description` s'il est présent et non vide ; sinon le champ `texte`, *sauf si le genre effectif du document est
   `titre`*. Le champ `titre` n'en fait jamais partie. Le genre effectif est celui du document, ou, s'il n'en a pas, le genre par défaut (`--genre`).
+- **Genre de lecture d'une description** (A1, V2). Le genre `titre` qualifie le champ `texte` ; il ne gouverne jamais la lecture d'une description.
+  Une description d'un document de genre `titre` est lue avec le genre que le document aurait sans ce genre : le genre par défaut de la commande
+  (`--genre`), ou `inconnu` si ce défaut est lui-même `titre`. Ainsi `{texte: X, genre: "titre", description: D}` a la même sortie de figure que
+  `{titre: X, description: D}` et que `{description: D}`, empreinte de graphe comprise (le graphe porte `doc(Langue, Genre)`).
 - **Déclaration de titre** : le champ `titre` s'il est présent et non vide ; sinon le champ `texte` si le genre effectif est `titre`. Si les deux
-  existent (un champ `titre` et un `texte` de genre `titre`), la déclaration est le champ `titre`, et le `texte` de genre `titre` n'est ni lu ni
-  rendu (il n'est pas une description) ; ce n'est pas une erreur.
+  existent (un champ `titre` et un `texte` de genre `titre`), les deux chaînes sont rendues (A1, V3) : `declarations.titre` est le champ `titre`, et
+  `declarations.titre_texte` le `texte` de genre `titre`, seulement s'il diffère du champ après le retrait des espaces de bord. Ce n'est pas une
+  erreur, et aucune chaîne d'entrée ne disparaît de la sortie.
 - **Aucune analyse du titre** : ni lecture (l'analyse par lot de l'analyseur ne reçoit que des textes de figure), ni assertion, ni requalification
   (`dit_par_le_titre/3` n'est plus appelé ; aucune assertion de modalité `titre` n'existe sur ce chemin). Le résultat de figure de
   `{titre: T, description: D}` est donc celui de `{description: D}` (codes, statuts, preuves, empreinte de graphe, `complet`, interruption), en
   calcul complet comme sous budget ; de même `{texte: X, genre: "titre"}` et `{titre: X}`. Sous délai (temps réel), l'égalité exacte n'est pas
   exigible, l'absence d'analyse du titre l'est.
-- **`declarations`** (champ facultatif du document) : `{"titre": "<la déclaration>"}`, la chaîne d'entrée, espaces de bord retirés. Absent quand le
-  document n'a pas de titre. Présent aussi sur une ligne en erreur d'un document valide. Le schéma est fermé : `declarations` n'a que `titre`
-  (chaîne non vide) ; le validateur l'accepte pour les documents 1.3.
+- **`declarations`** (champ facultatif du document) : `{"titre": "<la déclaration>"}`, plus `"titre_texte"` dans le cas ci-dessus ; les chaînes
+  d'entrée, espaces de bord retirés (`" \t\n"`). Absent quand le document n'a pas de titre. Présent sur toute ligne d'un document valide qui a un
+  titre, y compris une ligne en erreur de traitement (dont `sortie_non_conforme`, quand la ligne ainsi complétée est conforme). Absent d'une ligne
+  d'erreur d'entrée (aucun document) : le validateur la refuse. Le schéma est fermé : `titre` (chaîne non vide, obligatoire) et `titre_texte`
+  (chaîne non vide, facultative, différente de `titre`, sans sens sans `titre`).
 - **`figure`** (champ facultatif du document) : `"sans_description"`, seule valeur, quand le document n'a **pas de texte de figure** (un titre seul,
   ou un `texte` de genre `titre` sans `description`). Ce n'est pas une erreur : l'entrée est acceptée, ni le lecteur ni le noyau ne sont appelés, le
   document n'a aucun code (`codes: []`, `ecartes: []`), il est `complet` (rien n'a été interrompu : `interruption: null`) et ses coûts sont nuls.
-  Le champ dit le motif : aucune description n'a été analysée. Le validateur contrôle ces conséquences. Absent dès qu'il y a un texte de figure.
-- **Les empreintes d'entrée.** Le chemin du noyau n'écrit aucune empreinte du texte analysé. Seul le chemin historique écrit `versions.entree`
-  (sha256 du texte analysé) ; il est inchangé (voir ci-dessous).
+  Le champ dit le motif : aucune description n'a été analysée. Le validateur exige `declarations`, une ligne sans erreur, aucun code, aucun écart,
+  `complet`, aucune interruption et des coûts nuls ; en plus (A2) aucune liste de codes calculés : `complet_diagnostic` vrai et aucune
+  `interruption_diagnostique` (aucune nécessaire interrompue), `diagnostic` nul ou `{sans_suffisante: [], preuves_avant_interruption: []}`, et
+  tous les `usages_filtres.omis` à 0. Toute autre forme est refusée. Absent dès qu'il y a un texte de figure.
+- **Un document `figure: "sans_description"` ne dit rien du sujet de l'œuvre** (A1, C9). `complet: true` y est vrai par vacuité (aucune phase
+  décisionnelle n'a été interrompue, parce qu'aucune n'a eu lieu) ; l'absence de code n'est la preuve de rien, pas même de son titre. Aucune
+  inférence négative ne s'en tire.
+- **Le manifeste** (A1, C3) compte à part les documents sans description : `documents_sans_description` (obligatoire en 1.4, entier >= 0,
+  jamais supérieur à `documents - erreurs` : un document sans description n'est jamais en erreur). Ces documents sont **exclus** des agrégats de coûts par phase (`couts_ms.lecture`, `compilation`, `indexation`,
+  `raisonnement`, `verification` : somme, moyenne, médiane, max et `documents` ne comptent que les documents réellement analysés), et la durée par
+  document du résumé du lot (`ms_par_document`) est calculée sur les seuls documents analysés (0 s'il n'y en a aucun). Les compter à zéro tirerait les
+  médianes vers 0 : une mesure biaisée vers le favorable.
+- **Le mode `--texte` du noyau** (A1, C1 ; restreint au noyau par A2) n'accepte que ce que le lot accepte (`lire_entree/3`) : un texte blanc donne la
+  ligne d'erreur `texte_absent` (`document` vaut `"texte"`), écrite sur la sortie standard, et le code de sortie 1 (comme avant ce lot, où le texte blanc
+  faisait échouer la commande). Avec `--raisonneur historique-t1t2`, le chemin historique étant gelé, `--texte` garde exactement son comportement
+  d'avant ce lot : un texte blanc donne une ligne `erreur_historique` (« texte absent ou vide »), code de sortie 0. `texte_absent` ne vaut que pour le noyau.
+- **`--raisonneur`** : `noyau`, son alias documenté `noyau-0.4`, ou `historique-t1t2`, comme avant ce lot ; toute autre valeur est une erreur d'usage, code 2
+  (A2, A1-4 : le refus des valeurs inconnues existait déjà ; l'amendement A1, C10, qui retirait l'alias, est annulé).
+- **Les empreintes d'entrée** (A1, C7). Le chemin du noyau n'écrit pas de sha256 du texte analysé : seul le chemin historique écrit `versions.entree`,
+  et il est inchangé. Mais chaque terme de preuve porte `graphe(H)`, l'empreinte du graphe de la lecture, qui contient `texte(Texte)` et
+  `doc(Langue, Genre)` : elle porte désormais sur le texte de figure. **Elle change pour tout document qui a un champ `titre`** (le texte analysé n'inclut
+  plus le titre ; avant, « Titre. Description »), et, pour un document de genre `titre` qui a une description, selon le genre de lecture (V2). Elle ne
+  change pas pour un document sans titre. `versions.regles` change pour tous les documents.
 - **Le chemin historique** (`--raisonneur historique-t1t2`, baseline figée) n'est pas modifié : il concatène toujours « Titre. Description » et
-  analyse un `texte` de genre `titre` comme n'importe quel texte. Il n'est pas le chemin par défaut : la commande publique prend le noyau, sauf
-  `--raisonneur historique-t1t2` explicite.
+  analyse un `texte` de genre `titre` comme n'importe quel texte ; il écrit la 1.4 comme le noyau, sans jamais porter `declarations` ni `figure`.
+  Il n'applique pas le contrôle `lire_entree` du mode `--texte` (voir ci-dessus). Il n'est
+  pas le chemin par défaut : la commande publique prend le noyau, sauf `--raisonneur historique-t1t2` explicite. L'API exportée `analyser_documents/3`
+  et l'outil `outils/sujets/scenes.pl` y appartiennent.
+- **Un défaut antérieur, consigné, non changé** : `champ/3` retire `" \t\n"` mais pas `\r`, alors que le contrôle d'entrée (`texte_present`) retire aussi
+  `\r`. Une déclaration ou un texte de figure peut donc garder un `\r` de bord. Le corriger changerait la sortie de documents sans titre.
 
 ## 4. Les dépendances par catégorie
 
