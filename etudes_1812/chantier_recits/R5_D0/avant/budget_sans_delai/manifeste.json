@@ -1,0 +1,730 @@
+{
+ "outil": {
+  "nom": "executer.py",
+  "version": "r3-1",
+  "sha256_executer": "fbf8a389311a1a557eed94f5910bcedf31b5f8f10b1c852628634a65fb0a8640",
+  "sha256_lire_graphe": "ada2789d20b4d7dd0ac29c890f8cc3ad92fd3daa8b2d9a20c76366b8cd35cb5a",
+  "python": "3.13.18"
+ },
+ "debut": "2026-12-19T02:07:33Z",
+ "fin": "2026-12-19T02:27:46Z",
+ "duree_totale_s": 1213.4,
+ "code": {
+  "chemin": "/home/user/oedipamaas-r3-wt",
+  "sha": "16e54e63e5e9a9a5ded9e12fd32c8f1044573f44",
+  "modifie": false,
+  "statut_git": ""
+ },
+ "base": {
+  "chemin": "/home/user/donnees/base_mesure_r3",
+  "utilisee": "/home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/base_lecture",
+  "surcouche": true,
+  "fichiers": {
+   "PROVENANCE.md": {
+    "sha256": "c51147109250d64eb4ef73486d92f178774ed9ea396dba42cd701fcb93953a87",
+    "taille": 3562,
+    "cible": null
+   },
+   "defauts_ressource.pl": {
+    "sha256": "dfe0fb6b76f9778322bab61b72a70b0de43c0ce3e84cf28521070a93a42784a5",
+    "taille": 8765,
+    "cible": null
+   },
+   "definitions_index.code.empreinte": {
+    "sha256": "9ce8a1975f6329578773b1db45b59c83818a3a9a6f9d0d1651be139d70b5c22e",
+    "taille": 3595,
+    "cible": null
+   },
+   "definitions_index.pl": {
+    "sha256": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369",
+    "taille": 55455081,
+    "cible": null
+   },
+   "iconclass.pl": {
+    "sha256": "a644bc56ca15c0af3fed3a3bf8decc139c20ce8aba750947818fe69451debc1c",
+    "taille": 73770267,
+    "cible": "/home/user/donnees/base/iconclass.pl"
+   },
+   "iconclass.qlf": {
+    "sha256": "be6baaecd2a381189169b7c8ee796948e83f589a95c636d8f879478c907552cb",
+    "taille": 56835320,
+    "cible": "/home/user/donnees/base/iconclass.qlf"
+   },
+   "libelles_lus.code.empreinte": {
+    "sha256": "676e9d3b77205c358f803c404d81822826e85b07b21a45bc66501326537d9fe0",
+    "taille": 1862,
+    "cible": null
+   },
+   "libelles_lus.pl": {
+    "sha256": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935",
+    "taille": 67260773,
+    "cible": null
+   },
+   "manifeste-iconclass.json": {
+    "sha256": "869fb5efdf0f08a9c114465a4c8e1d35aafedd30718400972b10d56d402d0b04",
+    "taille": 527,
+    "cible": "/home/user/donnees/base/manifeste-iconclass.json"
+   },
+   "manifeste-ressources.json": {
+    "sha256": "82999776d86ebf20c21f35e689c739f91f177faf3bbfd56458987cb20ff5f221",
+    "taille": 552,
+    "cible": "/home/user/donnees/base/manifeste-ressources.json"
+   },
+   "manifeste-wordnet.json": {
+    "sha256": "baa6000c7f64044d8cae3ee515337dd50362077fd37aac0302f4a1ac39ac2b0a",
+    "taille": 1859,
+    "cible": "/home/user/donnees/base/manifeste-wordnet.json"
+   },
+   "requetes_index.code.empreinte": {
+    "sha256": "28fd274910a22467a37eb212eb4069adec251f553c80924fc9feb70a9b0e5bb6",
+    "taille": 4117,
+    "cible": null
+   },
+   "requetes_index.defauts.tsv": {
+    "sha256": "736dd6f76a640843633f562f471a227d57c121a2f4dc5e7a43a00ecffa5c2774",
+    "taille": 9045,
+    "cible": null
+   },
+   "requetes_index.pl": {
+    "sha256": "8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+    "taille": 31462124,
+    "cible": null
+   },
+   "ressources.pl": {
+    "sha256": "ada0cc4806b69afcf50975153c7dfe0d80b6727069f071a139e4a53ec417f1a0",
+    "taille": 4328817,
+    "cible": "/home/user/donnees/base/ressources.pl"
+   },
+   "ressources.qlf": {
+    "sha256": "966b58e1f5a56ff4aab9c592c423fcff5dc3c5b9f7351135b73e731379253853",
+    "taille": 3568817,
+    "cible": "/home/user/donnees/base/ressources.qlf"
+   },
+   "wordnet.pl": {
+    "sha256": "d9959039ac0cbe5239f6c98be08095a8c3fd28b7f39f179f0f60b905e39d86ec",
+    "taille": 17350484,
+    "cible": "/home/user/donnees/base/wordnet.pl"
+   },
+   "wordnet.qlf": {
+    "sha256": "0d99b0ce5c9a3ef36621da10a5dcc978e7a73581df2b284efa0f04525ddd2ca5",
+    "taille": 17515045,
+    "cible": "/home/user/donnees/base/wordnet.qlf"
+   }
+  },
+  "inchangee": true
+ },
+ "entree": {
+  "chemin": "/home/user/donnees/etudes/chantier_recits/R3_mesures/entree_developpement.jsonl",
+  "sha256": "85a693af8633a3e56a093bc472a3d5bd20b3518761c5deb6b274780bb1bff2cf",
+  "partition": "/home/user/donnees/etudes/chantier_recits/banc/partition_v1_1.tsv",
+  "sha256_partition": "10ce980b61b0f61e8d5257b74e7b9ae6828705975dbea13739150d03fa24685c",
+  "lignes_developpement_executees": 64,
+  "lignes_developpement_dans_l_entree": 64,
+  "lignes_scellees_ecartees": 0,
+  "selection": {
+   "ids": [],
+   "groupes": []
+  },
+  "refuser_scelle_present": true
+ },
+ "options": {
+  "configs": [
+   "C1",
+   "C2",
+   "C3",
+   "C5"
+  ],
+  "modes": [
+   "M0"
+  ],
+  "budget_passe": 50000,
+  "delai_ms_passe": 3600000,
+  "budget_et_delai": "valeurs par défaut de la commande si rien n'est passé ; valeurs effectives dans reglages_effectifs",
+  "ulimit_v_ko": 7300000,
+  "lang": {
+   "LANG": "C.UTF-8",
+   "LC_ALL": "C.UTF-8"
+  },
+  "timeout_outil_s": null
+ },
+ "environnement": {
+  "OEDIPAMAAS_MODELES": "/home/user/donnees/udpipe-modeles",
+  "OEDIPAMAAS_UDPIPE": "/home/user/donnees/udpipe-src/src/udpipe"
+ },
+ "reglages_effectifs": {
+  "ancrage": "defaut",
+  "budget": 50000,
+  "delai_doux": "noyau",
+  "delai_ms": 3600000,
+  "garde_ms": 7205000,
+  "genre_par_defaut": "inconnu",
+  "refonte": false,
+  "sans_sens": false,
+  "sens_en": "tous",
+  "surete": []
+ },
+ "documents": {
+  "construits": 320,
+  "non_construits": 0,
+  "statuts_par_mode_config": {
+   "M0/C1": {
+    "execute": 64
+   },
+   "M0/C2": {
+    "execute": 64
+   },
+   "M0/C3": {
+    "execute": 64
+   },
+   "M0/C5": {
+    "execute": 64
+   }
+  }
+ },
+ "runs": [
+  {
+   "mode": "M0",
+   "config": "C1",
+   "documents_envoyes": 64,
+   "commande": [
+    "bash",
+    "-c",
+    "ulimit -v 7300000; exec swipl oedipamaas/socle/commande.pl --base /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/base_lecture --entree /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/entrees/C1.jsonl --sortie /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/brut/M0/C1.jsonl --budget 50000 --delai-ms 3600000"
+   ],
+   "rc": 0,
+   "duree_s": 554.592,
+   "expire": false,
+   "sortie": "brut/M0/C1.jsonl",
+   "resume_stdout": "{\"chargement_ms\":18941.865,\"documents\":64,\"erreurs\":0,\"incomplets\":0,\"ms_par_document\":8644}",
+   "sha256_sortie": "77a3215468af35d2eed38d652b71daef3a4f0637f87fb9fd1c3cb06730fc2ce7",
+   "lignes_sortie": 64,
+   "manifeste_moteur": {
+    "codes": {
+     "candidat": 8,
+     "conditionnel": 12592,
+     "etablissable": 1,
+     "non_certifie": 43
+    },
+    "codes_appui_lexical_direct_sans_appui_lexical": 8,
+    "codes_omis_par_usage": {},
+    "couts_ms": {
+     "chargement": 18941.865,
+     "compilation": {
+      "documents": 64,
+      "max": 19.925,
+      "mediane": 10.174,
+      "moyenne": 10.123,
+      "somme": 647.859
+     },
+     "indexation": {
+      "documents": 64,
+      "max": 1588.496,
+      "mediane": 879.213,
+      "moyenne": 887.24,
+      "somme": 56783.357
+     },
+     "lecture": {
+      "documents": 64,
+      "max": 93.134,
+      "mediane": 80.903,
+      "moyenne": 81.252,
+      "somme": 5200.132
+     },
+     "raisonnement": {
+      "documents": 64,
+      "max": 90045.2,
+      "mediane": 1977.874,
+      "moyenne": 4897.439,
+      "somme": 313436.082
+     },
+     "verification": {
+      "documents": 64,
+      "max": 44741.788,
+      "mediane": 753.731,
+      "moyenne": 1975.736,
+      "somme": 126447.097
+     }
+    },
+    "documents": 64,
+    "duree_s": 553.233772277832,
+    "entree": "/home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/entrees/C1.jsonl",
+    "erreurs": 0,
+    "incomplets": 0,
+    "incomplets_diagnostiques": 0,
+    "lignes_vides": 0,
+    "protocole": "1.3",
+    "raisonneur": "noyau-0.4",
+    "sha256_sortie": "77a3215468af35d2eed38d652b71daef3a4f0637f87fb9fd1c3cb06730fc2ce7",
+    "versions": {
+     "analyseur": "udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+     "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+     "k": "adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
+     "k_mode": {
+      "mode": "historique",
+      "options": [],
+      "usage": "normal"
+     },
+     "langues": {
+      "requete": [
+       "en",
+       "fr"
+      ],
+      "texte": [
+       "en",
+       "fr"
+      ]
+     },
+     "moteur": "1.0.0-j1",
+     "noyau": "noyau 0.4",
+     "preference": {
+      "index": null,
+      "politique": "historique",
+      "version": 1
+     },
+     "reglages": {
+      "ancrage": "defaut",
+      "budget": 50000,
+      "delai_doux": "noyau",
+      "delai_ms": 3600000,
+      "garde_ms": 7205000,
+      "genre_par_defaut": "inconnu",
+      "refonte": false,
+      "sans_sens": false,
+      "sens_en": "tous",
+      "surete": []
+     },
+     "regles": "sha256:b073905f02024d6aad65c258df13794f6e4ffdbdb4595d367cb419c8086d9373"
+    }
+   },
+   "reglages_effectifs": {
+    "reglages": {
+     "ancrage": "defaut",
+     "budget": 50000,
+     "delai_doux": "noyau",
+     "delai_ms": 3600000,
+     "garde_ms": 7205000,
+     "genre_par_defaut": "inconnu",
+     "refonte": false,
+     "sans_sens": false,
+     "sens_en": "tous",
+     "surete": []
+    },
+    "distincts": 1,
+    "autres": null
+   },
+   "graphe": {
+    "rc": 0,
+    "duree_s": 6.545,
+    "sortie": "graphes/M0/C1.jsonl",
+    "lignes": 64
+   }
+  },
+  {
+   "mode": "M0",
+   "config": "C2",
+   "documents_envoyes": 64,
+   "commande": [
+    "bash",
+    "-c",
+    "ulimit -v 7300000; exec swipl oedipamaas/socle/commande.pl --base /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/base_lecture --entree /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/entrees/C2.jsonl --sortie /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/brut/M0/C2.jsonl --budget 50000 --delai-ms 3600000"
+   ],
+   "rc": 0,
+   "duree_s": 566.559,
+   "expire": false,
+   "sortie": "brut/M0/C2.jsonl",
+   "resume_stdout": "{\"chargement_ms\":14661.099,\"documents\":64,\"erreurs\":0,\"incomplets\":0,\"ms_par_document\":8832}",
+   "sha256_sortie": "7d36c335b4180caea8f519b22d91f9c0ed63195f1bd069c09e79fb9df404f093",
+   "lignes_sortie": 64,
+   "manifeste_moteur": {
+    "codes": {
+     "candidat": 8,
+     "conditionnel": 12592,
+     "etablissable": 1,
+     "non_certifie": 43
+    },
+    "codes_appui_lexical_direct_sans_appui_lexical": 8,
+    "codes_omis_par_usage": {},
+    "couts_ms": {
+     "chargement": 14661.099,
+     "compilation": {
+      "documents": 64,
+      "max": 48.558,
+      "mediane": 10.793,
+      "moyenne": 11.369,
+      "somme": 727.617
+     },
+     "indexation": {
+      "documents": 64,
+      "max": 2600.547,
+      "mediane": 919.701,
+      "moyenne": 1093.586,
+      "somme": 69989.518
+     },
+     "lecture": {
+      "documents": 64,
+      "max": 98.181,
+      "mediane": 91.707,
+      "moyenne": 85.471,
+      "somme": 5470.113
+     },
+     "raisonnement": {
+      "documents": 64,
+      "max": 95054.735,
+      "mediane": 2014.247,
+      "moyenne": 4854.034,
+      "somme": 310658.197
+     },
+     "verification": {
+      "documents": 64,
+      "max": 40441.618,
+      "mediane": 887.805,
+      "moyenne": 2049.605,
+      "somme": 131174.728
+     }
+    },
+    "documents": 64,
+    "duree_s": 565.2668008804321,
+    "entree": "/home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/entrees/C2.jsonl",
+    "erreurs": 0,
+    "incomplets": 0,
+    "incomplets_diagnostiques": 0,
+    "lignes_vides": 0,
+    "protocole": "1.3",
+    "raisonneur": "noyau-0.4",
+    "sha256_sortie": "7d36c335b4180caea8f519b22d91f9c0ed63195f1bd069c09e79fb9df404f093",
+    "versions": {
+     "analyseur": "udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+     "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+     "k": "adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
+     "k_mode": {
+      "mode": "historique",
+      "options": [],
+      "usage": "normal"
+     },
+     "langues": {
+      "requete": [
+       "en",
+       "fr"
+      ],
+      "texte": [
+       "en",
+       "fr"
+      ]
+     },
+     "moteur": "1.0.0-j1",
+     "noyau": "noyau 0.4",
+     "preference": {
+      "index": null,
+      "politique": "historique",
+      "version": 1
+     },
+     "reglages": {
+      "ancrage": "defaut",
+      "budget": 50000,
+      "delai_doux": "noyau",
+      "delai_ms": 3600000,
+      "garde_ms": 7205000,
+      "genre_par_defaut": "inconnu",
+      "refonte": false,
+      "sans_sens": false,
+      "sens_en": "tous",
+      "surete": []
+     },
+     "regles": "sha256:b073905f02024d6aad65c258df13794f6e4ffdbdb4595d367cb419c8086d9373"
+    }
+   },
+   "reglages_effectifs": {
+    "reglages": {
+     "ancrage": "defaut",
+     "budget": 50000,
+     "delai_doux": "noyau",
+     "delai_ms": 3600000,
+     "garde_ms": 7205000,
+     "genre_par_defaut": "inconnu",
+     "refonte": false,
+     "sans_sens": false,
+     "sens_en": "tous",
+     "surete": []
+    },
+    "distincts": 1,
+    "autres": null
+   },
+   "graphe": {
+    "rc": 0,
+    "duree_s": 6.821,
+    "sortie": "graphes/M0/C2.jsonl",
+    "lignes": 64
+   }
+  },
+  {
+   "mode": "M0",
+   "config": "C3",
+   "documents_envoyes": 64,
+   "commande": [
+    "bash",
+    "-c",
+    "ulimit -v 7300000; exec swipl oedipamaas/socle/commande.pl --base /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/base_lecture --entree /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/entrees/C3.jsonl --sortie /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/brut/M0/C3.jsonl --budget 50000 --delai-ms 3600000"
+   ],
+   "rc": 0,
+   "duree_s": 36.72,
+   "expire": false,
+   "sortie": "brut/M0/C3.jsonl",
+   "resume_stdout": "{\"chargement_ms\":14621.928,\"documents\":64,\"erreurs\":0,\"incomplets\":0,\"ms_par_document\":570}",
+   "sha256_sortie": "78bf8db848b6f9c21d0e141cbdb94012f7f34aeba9322cdb305c46bedd09111d",
+   "lignes_sortie": 64,
+   "manifeste_moteur": {
+    "codes": {
+     "conditionnel": 1017,
+     "non_certifie": 5
+    },
+    "codes_appui_lexical_direct_sans_appui_lexical": 95,
+    "codes_omis_par_usage": {},
+    "couts_ms": {
+     "chargement": 14621.928,
+     "compilation": {
+      "documents": 64,
+      "max": 10.949,
+      "mediane": 0.781,
+      "moyenne": 1.573,
+      "somme": 100.679
+     },
+     "indexation": {
+      "documents": 64,
+      "max": 505.113,
+      "mediane": 70.217,
+      "moyenne": 85.61,
+      "somme": 5479.022
+     },
+     "lecture": {
+      "documents": 64,
+      "max": 57.814,
+      "mediane": 49.736,
+      "moyenne": 49.356,
+      "somme": 3158.799
+     },
+     "raisonnement": {
+      "documents": 64,
+      "max": 1030.505,
+      "mediane": 80.201,
+      "moyenne": 144.798,
+      "somme": 9267.081
+     },
+     "verification": {
+      "documents": 64,
+      "max": 120.193,
+      "mediane": 3.124,
+      "moyenne": 10.22,
+      "somme": 654.104
+     }
+    },
+    "documents": 64,
+    "duree_s": 36.48643088340759,
+    "entree": "/home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/entrees/C3.jsonl",
+    "erreurs": 0,
+    "incomplets": 0,
+    "incomplets_diagnostiques": 0,
+    "lignes_vides": 0,
+    "protocole": "1.3",
+    "raisonneur": "noyau-0.4",
+    "sha256_sortie": "78bf8db848b6f9c21d0e141cbdb94012f7f34aeba9322cdb305c46bedd09111d",
+    "versions": {
+     "analyseur": "udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+     "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+     "k": "adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
+     "k_mode": {
+      "mode": "historique",
+      "options": [],
+      "usage": "normal"
+     },
+     "langues": {
+      "requete": [
+       "en",
+       "fr"
+      ],
+      "texte": [
+       "en",
+       "fr"
+      ]
+     },
+     "moteur": "1.0.0-j1",
+     "noyau": "noyau 0.4",
+     "preference": {
+      "index": null,
+      "politique": "historique",
+      "version": 1
+     },
+     "reglages": {
+      "ancrage": "defaut",
+      "budget": 50000,
+      "delai_doux": "noyau",
+      "delai_ms": 3600000,
+      "garde_ms": 7205000,
+      "genre_par_defaut": "inconnu",
+      "refonte": false,
+      "sans_sens": false,
+      "sens_en": "tous",
+      "surete": []
+     },
+     "regles": "sha256:b073905f02024d6aad65c258df13794f6e4ffdbdb4595d367cb419c8086d9373"
+    }
+   },
+   "reglages_effectifs": {
+    "reglages": {
+     "ancrage": "defaut",
+     "budget": 50000,
+     "delai_doux": "noyau",
+     "delai_ms": 3600000,
+     "garde_ms": 7205000,
+     "genre_par_defaut": "inconnu",
+     "refonte": false,
+     "sans_sens": false,
+     "sens_en": "tous",
+     "surete": []
+    },
+    "distincts": 1,
+    "autres": null
+   },
+   "graphe": {
+    "rc": 0,
+    "duree_s": 4.386,
+    "sortie": "graphes/M0/C3.jsonl",
+    "lignes": 64
+   }
+  },
+  {
+   "mode": "M0",
+   "config": "C5",
+   "documents_envoyes": 64,
+   "commande": [
+    "bash",
+    "-c",
+    "ulimit -v 7300000; exec swipl oedipamaas/socle/commande.pl --base /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/base_lecture --entree /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/entrees/C5.jsonl --sortie /home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/brut/M0/C5.jsonl --budget 50000 --delai-ms 3600000"
+   ],
+   "rc": 0,
+   "duree_s": 31.04,
+   "expire": false,
+   "sortie": "brut/M0/C5.jsonl",
+   "resume_stdout": "{\"chargement_ms\":14372.331,\"documents\":64,\"erreurs\":0,\"incomplets\":0,\"ms_par_document\":482}",
+   "sha256_sortie": "9fc30c8c817f48dfd8a346f5ca55f19dc536ba8373abd68408dee8170fc69369",
+   "lignes_sortie": 64,
+   "manifeste_moteur": {
+    "codes": {},
+    "codes_appui_lexical_direct_sans_appui_lexical": 0,
+    "codes_omis_par_usage": {},
+    "couts_ms": {
+     "chargement": 14372.331,
+     "compilation": {
+      "documents": 64,
+      "max": 8.368,
+      "mediane": 0.709,
+      "moyenne": 1.294,
+      "somme": 82.784
+     },
+     "indexation": {
+      "documents": 64,
+      "max": 501.121,
+      "mediane": 69.492,
+      "moyenne": 82.813,
+      "somme": 5300.004
+     },
+     "lecture": {
+      "documents": 64,
+      "max": 57.916,
+      "mediane": 49.96,
+      "moyenne": 49.585,
+      "somme": 3173.417
+     },
+     "raisonnement": {
+      "documents": 64,
+      "max": 436.869,
+      "mediane": 52.55,
+      "moyenne": 93.278,
+      "somme": 5969.781
+     },
+     "verification": {
+      "documents": 64,
+      "max": 0.0,
+      "mediane": 0.0,
+      "moyenne": 0.0,
+      "somme": 0.0
+     }
+    },
+    "documents": 64,
+    "duree_s": 30.8594331741333,
+    "entree": "/home/user/donnees/etudes/chantier_recits/R5_D0/avant/budget_sans_delai/entrees/C5.jsonl",
+    "erreurs": 0,
+    "incomplets": 0,
+    "incomplets_diagnostiques": 0,
+    "lignes_vides": 0,
+    "protocole": "1.3",
+    "raisonneur": "noyau-0.4",
+    "sha256_sortie": "9fc30c8c817f48dfd8a346f5ca55f19dc536ba8373abd68408dee8170fc69369",
+    "versions": {
+     "analyseur": "udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+     "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+     "k": "adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
+     "k_mode": {
+      "mode": "historique",
+      "options": [],
+      "usage": "normal"
+     },
+     "langues": {
+      "requete": [
+       "en",
+       "fr"
+      ],
+      "texte": [
+       "en",
+       "fr"
+      ]
+     },
+     "moteur": "1.0.0-j1",
+     "noyau": "noyau 0.4",
+     "preference": {
+      "index": null,
+      "politique": "historique",
+      "version": 1
+     },
+     "reglages": {
+      "ancrage": "defaut",
+      "budget": 50000,
+      "delai_doux": "noyau",
+      "delai_ms": 3600000,
+      "garde_ms": 7205000,
+      "genre_par_defaut": "inconnu",
+      "refonte": false,
+      "sans_sens": false,
+      "sens_en": "tous",
+      "surete": []
+     },
+     "regles": "sha256:b073905f02024d6aad65c258df13794f6e4ffdbdb4595d367cb419c8086d9373"
+    }
+   },
+   "reglages_effectifs": {
+    "reglages": {
+     "ancrage": "defaut",
+     "budget": 50000,
+     "delai_doux": "noyau",
+     "delai_ms": 3600000,
+     "garde_ms": 7205000,
+     "genre_par_defaut": "inconnu",
+     "refonte": false,
+     "sans_sens": false,
+     "sens_en": "tous",
+     "surete": []
+    },
+    "distincts": 1,
+    "autres": null
+   },
+   "graphe": {
+    "rc": 0,
+    "duree_s": 4.293,
+    "sortie": "graphes/M0/C5.jsonl",
+    "lignes": 64
+   }
+  }
+ ],
+ "anomalies": [],
+ "arret": null,
+ "code_de_sortie": 0
+}

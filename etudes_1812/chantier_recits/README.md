@@ -33,3 +33,10 @@ Les fichiers `cles_SCELLEES.jsonl` gardent leur nom d'origine : ce sont des clé
 
 Accord entre agents, **non validé humainement**. La licence des contenus originaux de l'archive n'est pas décidée
 (voir `NOTICES.md` à la racine du dépôt de données).
+
+## Ajout du 19/12 : `R5_D0/`
+
+Mesure X0-titre du lot D0, partie titre (F-37, PR maribakulj/oedipamaas#62), archivée selon les mêmes règles. Le dossier a
+son propre `README.md`, ses exclusions hachées (`EXCLUSIONS.tsv`) et son `MANIFESTE.sha256`. Ses lignes sont aussi
+ajoutées à `etudes_1812/MANIFESTE.sha256`. Il ajoute les outils d'exécution r3-1 de R3 (`R5_D0/outil/r3-1/`), absents
+jusqu'ici de cette archive.

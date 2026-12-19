@@ -1,0 +1,7 @@
+K1 : non évaluable : 114 document(s) sans fidélité des graphes D0
+K2 : atteint : C3 et C5, passages 1 et 2 : 0 code, tous complets, figure = sans_description
+K3 : atteint : C1 identique hors champs exclus, passages 1 et 2 sans délai (2 document(s) interrompu(s) du passage 1 comptés à part)
+K4 : non évaluable : 95 document(s) sans fidélité du graphe D0 aux preuves (A5) ; écarts avec C1 : 0 sans interruption, 3128 avec interruption (non exigés) ; 95 document(s) non évaluable(s) (écart de fidélité des graphes D0, A5) : principal/C1/bethsabee-bain-F3.en, principal/C1/cain-abel-F1.en, principal/C1/david-goliath-F4.en, principal/C1/david-goliath-F4.fr, principal/C1/fils-prodigue-taverne-F6.en…
+K5 : atteint : passage 1, M0, statut >= conditionnel, transferts jugés : C3 82 -> 0 (attendu 82 -> 0) ; C1 21 -> 21 (attendu 21)
+K6 : atteint : constat : C4 inchangé ; complet : 64/64 identiques, 0 écart(s) hors interrompus, 0 sur interrompus; contraint : 64/64 identiques, 0 écart(s) hors interrompus, 0 sur interrompus
+rapports : /home/user/donnees/etudes/chantier_recits/R5_D0/comparaison/rapport_x0.json, /home/user/donnees/etudes/chantier_recits/R5_D0/comparaison/rapport_x0.md

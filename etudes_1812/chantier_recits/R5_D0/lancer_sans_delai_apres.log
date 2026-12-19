@@ -1,0 +1,30 @@
+[executer 2026-12-19T03:02:52Z] empreintes de la base
+[executer 2026-12-19T03:02:53Z] M0/C1 : commande, 64 document(s)
+[executer 2026-12-19T03:11:55Z] M0/C1 : lecture du graphe
+[executer 2026-12-19T03:12:02Z] M0/C2 : commande, 64 document(s)
+[executer 2026-12-19T03:21:06Z] M0/C2 : lecture du graphe
+[executer 2026-12-19T03:21:12Z] M0/C3 : commande, 64 document(s)
+[executer 2026-12-19T03:21:29Z] M0/C3 : lecture du graphe
+[executer 2026-12-19T03:21:33Z] M0/C5 : commande, 64 document(s)
+[executer 2026-12-19T03:21:49Z] M0/C5 : lecture du graphe
+[executer 2026-12-19T03:21:54Z] terminé : code 0, 0 anomalie(s)
+[executer 2026-12-19T03:21:54Z] empreintes de la base
+[executer 2026-12-19T03:21:54Z] M0/C2 : commande, 64 document(s)
+[executer 2026-12-19T03:30:36Z] M0/C2 : lecture du graphe
+[executer 2026-12-19T03:30:43Z] terminé : code 0, 0 anomalie(s)
+[executer 2026-12-19T03:30:43Z] empreintes de la base
+[executer 2026-12-19T03:30:44Z] M0/C2 : commande, 64 document(s)
+[executer 2026-12-19T03:39:26Z] M0/C2 : lecture du graphe
+[executer 2026-12-19T03:39:33Z] terminé : code 0, 0 anomalie(s)
+2026-12-19T03:39:33Z apres/budget_sans_delai/ C1.jsonl
+2026-12-19T03:39:39Z apres/budget_sans_delai/ C2.jsonl
+2026-12-19T03:39:46Z apres/budget_sans_delai/ C3.jsonl
+2026-12-19T03:39:50Z apres/budget_sans_delai/ C5.jsonl
+2026-12-19T03:39:54Z apres/budget_sans_delai_INTERROMPU_limite_de_temps/ C1.jsonl
+2026-12-19T03:40:00Z apres/budget_sans_delai_INTERROMPU_limite_de_temps/ C2.jsonl
+2026-12-19T03:40:07Z apres/budget_sans_delai_INTERROMPU_limite_de_temps/ C3.jsonl
+2026-12-19T03:40:11Z apres/budget_sans_delai_INTERROMPU_limite_de_temps/ C5.jsonl
+2026-12-19T03:40:15Z apres/langue_budget_sans_delai/ C2.jsonl
+2026-12-19T03:40:22Z apres/perm_budget_sans_delai/ C2.jsonl
+FIN
+FIN_TOUT
