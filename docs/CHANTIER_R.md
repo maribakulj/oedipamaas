@@ -93,6 +93,25 @@ n'est pas une preuve de figuration.
    coordination, les compléments du nom et la coréférence ; `requalifier_portee/4`) le réalise : `non_ancre` sauf
    rattachement. Les critères A1 à A6 ne changent pas. Le coût attendu est une perte de rappel sur les notices (de
    l'ordre de la moitié des éléments d'après F3) : A6 la publie. La v2 reste disponible comme réglage de comparaison.
+   **Amendement 2 du 19/12 (orchestrateur), après la revue de sûreté et la mesure.** La v1 telle quelle ne réalise pas
+   non plus « `non_ancre` sauf rattachement » : elle prend pour ancres le sujet ou l'objet de tout verbe d'action
+   (« Judith tue Holopherne. », notice : 14 codes `conditionnel`), le porteur d'une posture, le sujet d'un verbe qui a
+   un cadre spatial (« vécut au milieu du désert ») ; elle laisse `represente` à un événement sans participant
+   (« Il mourut en 1520. ») ; elle propage l'ancrage d'une entité à tout événement dont elle est un participant (« le
+   lion de saint Marc, qui mourut à Alexandrie ») ; et elle ancre « voir » quelle que soit la personne qui voit
+   (« Bethsabée vue par David »). Sur le banc R, C4 passe de 2 033 à 99 codes, au lieu de 0. Sous ancrage requis, et
+   seulement là, le rattachement à l'image est donc restreint ainsi (le reste de la v1 est inchangé) :
+   - **ancres** : le complément d'un pont (verbe ou nom de représentation ou de monstration : « représenter »,
+     « montrer », « portrait de », « on y voit », « is visible ») ; une entité placée elle-même dans un cadre de l'image
+     (« au premier plan », « on the left ») ; « voir/see » n'est un pont que si celui qui voit est le spectateur
+     (« on », « nous », « we », « one », « the viewer », un nom d'œuvre) ou s'il est au passif sans complément d'agent.
+     Un verbe d'action, une posture ou un cadre non pictural (« au milieu du désert ») n'ancrent rien ;
+   - **propagation** : d'une entité ancrée vers un événement, seulement si l'événement n'est pas un verbe fini au passé
+     (`Tense=Past`, passé composé compris) ; les autres voies (relations, coordination, compléments du nom,
+     coréférence) inchangées ;
+   - **événement ou assertion sans participant** : `non_ancre`.
+   Les critères A1 à A6 ne changent pas. Les contre-exemples de la revue deviennent des tests de régression.
+
 2. Le genre `description` n'est jamais soumis à l'ancrage requis (ancré par construction).
 3. **`inconnu`** : hors mode strict, il est lu comme une description, comme aujourd'hui (compatibilité). En **mode
    strict**, il est traité comme un genre non descriptif (point 1). Aucun refus de la commande.
@@ -113,7 +132,8 @@ n'est pas une preuve de figuration.
 - A1. Un document de genre `description`, ou `inconnu` hors mode strict, a la même ligne qu'en 1.4 à l'octet près,
   hors `protocole`, `versions.regles`, `couts_ms`, le champ `lecture` et l'empreinte de la liste M dans `versions`
   (lot D-r, point 4).
-- A2. Le chemin historique est inchangé à l'octet près (hors `protocole`).
+- A2. Le chemin historique est inchangé à l'octet près (hors `protocole`, et hors `versions.regles` et
+  `historique.versions.regles`, l'empreinte du code, qui change avec toute modification des sources : précision du 19/12).
 - A3. Genre `notice`, `cartel`, `savant` (et `inconnu` strict) : un texte sans aucun rattachement à l'image (« Le
   Sacrifice d'Isaac. », « Abraham sacrifie son fils Isaac. », « Saint Jérôme, vers 1603. ») ne donne **aucun code ≥
   `conditionnel`** ; un texte rattaché (« On y voit un ange qui retient le bras d'Abraham. », « The painting shows a
@@ -150,6 +170,16 @@ en figure : sondes S09, S12 et S13 de l'audit (R1A, E2). L'option `OEDIPAMAAS_SU
 4. Actif par défaut sur le chemin du noyau, pour tous les genres. Le chemin historique ne change pas. Pas de changement
    de forme de la sortie (les assertions sont internes) ; la liste M a une empreinte, écrite dans `versions`.
 5. Le noyau n'est pas modifié : une assertion de portée `source` n'appuie rien.
+6. **Amendement 2 du 19/12 (orchestrateur), après la revue de sûreté.**
+   - **Ordre** : les portées de M se calculent **avant** l'ancrage ; un jeton dans une portée n'est jamais une ancre, et
+     l'ancrage ne se propage pas par les rôles ni les relations d'une assertion en portée (« Saint Georges, qui selon la
+     légende tue le dragon, est originaire de Cappadoce. » : Georges ne doit pas être ancré par le récit).
+   - **Marqueur en incise rattaché à un argument** (« Abraham, selon la Bible, lève son couteau ») : un marqueur de M
+     placé entre virgules et rattaché par l'analyseur à un argument (`nsubj`, `obj`, `obl`) d'un prédicat ouvre la portée
+     de ce prédicat, sauf si cet argument est un nom d'œuvre (« Gravure, d'après Rubens, … » reste `autre_oeuvre`).
+   - **Marqueur en tête de phrase** : il couvre aussi les propositions coordonnées à la principale, même avec leur propre
+     sujet (« Selon la Genèse, Abraham sacrifie Isaac, et un ange arrête son bras. »).
+   - Le jeu X-desc reste celui qui a été figé (sel4 comprise).
 
 **Critères d'acceptation (fixés avant l'implémentation).**
 
