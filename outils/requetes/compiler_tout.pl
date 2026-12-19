@@ -9,6 +9,9 @@
     Les corrections conservatrices C1 à C7, C10 et C11 (et R1 à R5, C12, C13) sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui
     comparent plusieurs compilations, sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir
     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md. Sans morphologie la commande s'arrête (R5), elle ne produit pas d'index.
+    La levée de la garde L11s (lot 1 : un verbe seul, evenement_sans_participant ; collision B4 décidée sur l'index complet) est faite par
+    fidelite:corriger_voisinage/3, avant C8 et C9 (fidelite:lever_verbes_seuls/3), sur l'index complet seulement : avec LIMITE, pas de levée L11s, et un
+    message sur la sortie d'erreur.
 
     C14 (défaut de la ressource ; § 8 du même document) vient ensuite, sur l'ensemble : fidelite:corriger_defauts/2, d'après
     BASE/defauts_ressource.pl (produit par outils/requetes/defauts_ressource.pl à partir du registre des défauts). Ce fichier est une
@@ -25,7 +28,19 @@
     Écrit aussi BASE/requetes_index.code.empreinte : le sha256 de l'index, de chaque fichier source du dépôt que ce programme a chargé
     et de chaque fichier de la base qu'il a lu (source_file/1, à la fin : socle/empreinte_code.pl). La commande refuse un index dont
     cette empreinte n'est pas celle du code qu'elle charge ni celle de ses entrées (libelles_lus.pl, definitions_index.pl…) : après
-    toute modification de ces fichiers, reconstruire la chaîne (outils/base/reconstruire_chaine.pl ; docs/INSTALLATION.md).  */
+    toute modification de ces fichiers, reconstruire la chaîne (outils/base/reconstruire_chaine.pl ; docs/INSTALLATION.md).
+
+    Lot 2 (C15 à C19 : négation de modificateur, génitif lu comme identité, absolue lue comme apposition, repère temporel perdu, adversaire mal rattaché ;
+    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 10) : fidelite:corriger_lot2/2, après C14, sur l'ensemble des lignes à suffisante (compilee,
+    partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.
+
+    Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; § 11 du même document) : fidelite:corriger_lot3/2, après le lot 2, même règle.
+    Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
+    langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
+
+    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2 et le lot 3) passent par renforcement:controler_compilations/1 AVANT l'ouverture
+    de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),
+    la commande s'arrête et aucun fichier de l'index n'est écrit. Le registre est vide à ce jour : aucune sortie ne change.  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
@@ -49,9 +64,21 @@ main :-
     get_time(T0),
     concurrent_maplist(compiler_un, Ps, Cs0),
     % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
-    fidelite:corriger_voisinage(Cs0, Cs1),
+    % L11s (lot 1) : B4 se décide sur l'univers global : l'index COMPLET (Cs0, avant la levée : deux candidates se voient). Avec LIMITE l'index est
+    % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence).
+    (   Opt = [_|_]
+    ->  Univers = indisponible,
+        format(user_error, "LIMITE donnée : index partiel, la levée L11s du lot 1 n'est pas faite (B4 exige l'index complet)~n", [])
+    ;   Univers = []
+    ),
+    fidelite:corriger_voisinage(Cs0, Univers, Cs1),
     % C14 (défaut de la ressource) : après C8 et C9, ligne par ligne ; sans registre déclaré, rien
-    (   Sans == true -> Cs = Cs1 ; fidelite:corriger_defauts(Cs1, Cs) ),
+    (   Sans == true -> Cs14 = Cs1 ; fidelite:corriger_defauts(Cs1, Cs14) ),
+    % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
+    fidelite:corriger_lot2(Cs14, Cs2),
+    % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
+    fidelite:corriger_lot3(Cs2, Cs),
+    renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
@@ -61,7 +88,9 @@ main :-
         close(S)),
     % l'empreinte du code qui a compilé et de ses entrées : tout est chargé (le compilateur, ses modules, la commande qui charge la base)
     ( Opt = [Lim1|_] -> Params0 = [limite(Lim1)] ; Params0 = [] ),
-    (   Sans == true -> Params = [sans_registre|Params0] ; Params = Params0 ),
+    necessaire_separee:paliers_actifs(Paliers),                       % le palier de la nécessaire séparée (empreinte_code.pl) : écrit s'il n'est pas le défaut
+    ( Paliers == [p1] -> Params1 = Params0 ; Params1 = [paliers(Paliers)|Params0] ),
+    (   Sans == true -> Params = [sans_registre|Params1] ; Params = Params1 ),
     ecrire_empreinte_du_programme(Base, requetes_index, [], Params),
     findall(St, member(compilation(_, _, _, _, _, St, _, _), Cs), Sts), msort(Sts, Ss), clumped(Ss, Cl),
     format(user_error, "~w~n", [Cl]),
@@ -69,7 +98,38 @@ main :-
     findall(N-L, ( member(compilation(N, L, _, _, _, partielle, Rs, _), Cs), member(defaut_de_ressource(_), Rs) ), Ds),
     findall(N-L, ( member(compilation(N, L, _, _, _, partielle, Rs, _), Cs), member(defaut_de_ressource_importe(_), Rs) ), Is),
     length(Ds, ND), length(Is, NI), format(user_error, "C14 : ~d lignes portent defaut_de_ressource, ~d defaut_de_ressource_importe~n", [ND, NI]),
-    (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs, Opt) ).
+    forall(member(D-Ar, [negation_de_modificateur-1, genitif_lu_comme_identite-2, absolue_lue_comme_apposition-2, repere_temporel_perdu-1, adversaire_mal_rattache-2]),
+           ( functor(Motif, D, Ar),
+             aggregate_all(count, ( member(compilation(_, _, _, _, _, St, Rs, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]), memberchk(Motif, Rs) ), ND2),
+             format(user_error, "lot 2 : ~d lignes portent ~w/~d~n", [ND2, D, Ar]) )),
+    % P-9 : la trace comptée des atomes meme et contre/against que C16, C17 et C19 ne couvrent pas (variable sans position : variable d'aspect)
+    fidelite:atomes_sans_position(Cs, SansPosition),
+    format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
+    comptes_du_lot3(Cs2, Cs),
+    (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
+
+% comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
+% (notation, langue) qui passent de compilee à partielle par rôles réduits et par langue, et les atomes dont la préposition source est introuvable (aucune raison :
+% fidelite:atomes_sans_preposition/2), jamais en silence.
+comptes_du_lot3(Cs2, Cs) :-
+    fidelite:detecteurs_lot3(Etats),
+    format(user_error, "lot 3 : interrupteurs des detecteurs (nom-etat) : ~q~n", [Etats]),
+    forall(member(Role, [lieu, instrument]),
+           ( Motif = relation_generalisee(_, Role),
+             aggregate_all(count, ( member(compilation(_, _, _, _, _, St, Rs, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]), memberchk(Motif, Rs) ), NTous),
+             format(user_error, "lot 3 : ~d lignes portent relation_generalisee(_, ~w) (tous statuts)~n", [NTous, Role]) )),
+    maplist([A, B, A-B]>>true, Cs2, Cs, Paires),
+    % F-28, L2 (décision L3-27 B) : une transition reste une transition, mais elle dit aussi la part renforcée de ces lignes d'AVANT (renforcement:part_compilee/2 sur leurs raisons d'avant)
+    findall(Roles-L-Part, ( member(compilation(_, L, _, _, _, compilee, RsAvant, _)-compilation(_, _, _, _, _, _, Rs, _), Paires),
+                            findall(Role, ( member(Role, [lieu, instrument]), memberchk(relation_generalisee(_, Role), Rs) ), Roles), Roles \== [],
+                            renforcement:part_compilee(RsAvant, Part) ), Perdues3),
+    findall(Roles-L, member(Roles-L-_, Perdues3), Perdues),
+    aggregate_all(count, member(_-_-renforcee(_), Perdues3), NRenf),
+    length(Perdues, NP), msort(Perdues, Ks), clumped(Ks, ParLangue),
+    (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
+    format(user_error, "lot 3 : ~d lignes compilee passent a partielle (roles-langue : nombre) : ~q ; dont ~d renforcees avant (part renforcee : ~1f %)~n", [NP, ParLangue, NRenf, PartRenf]),
+    fidelite:atomes_sans_preposition(Cs, SansPrep),
+    format(user_error, "lot 3 : atomes sans preposition source, sans raison (statut-role-cause-nombre) : ~q~n", [SansPrep]).
 
 % releve_des_defauts(+Base, +ApresVoisinage, +ApresC14, +Opt) : le relevé BASE/requetes_index.defauts.tsv, UNE LIGNE PAR LIGNE D'INDEX :
 %   - motif « designee » : chaque ligne (notation, langue) que le registre désigne, avec son statut avant et après C14 (changée ou non) ;

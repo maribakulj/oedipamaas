@@ -8,8 +8,8 @@
     Par défaut : le lecteur C7, puis codage.pl et le noyau 0.4 (le vérificateur certifie chaque preuve), sortie « noyau-0.4 »,
     qui se dit non qualifiée pour la production. Avec --raisonneur historique-t1t2 : l'ancien chemin (T1/T2), une baseline
     historique dont la sortie d'origine est gardée telle quelle dans le champ « historique ». Les deux chemins écrivent le
-    protocole 1.2 (protocole.pl ; la 1.0 de noyau-0.3 et la 1.1 restent valides pour le validateur ; docs/USAGES_SORTIE.md pour
-    les usages) ; chaque ligne écrite est contrôlée par son validateur avant d'être donnée.
+    protocole 1.3 (protocole.pl ; la 1.0 de noyau-0.3, la 1.1 et la 1.2 restent valides pour le validateur ; docs/USAGES_SORTIE.md pour
+    les usages ; docs/INTEGRATION_NOYAU.md, « Protocole 1.3 », pour la complétude décisionnelle et diagnostique, F-27) ; chaque ligne écrite est contrôlée par son validateur avant d'être donnée.
 
     Le K du noyau : --k historique (par défaut : l'adaptateur du K historique, WordNet et WOLF, sans aucune convention ; la
     convention D30 de la comparaison avec 0.3 n'est active qu'avec --k-convention d30, et versions.k_mode la dit) ou
@@ -407,7 +407,7 @@ ecrire_et_compter(Out, Ligne-Mes, C0, C) :-
 % statut, couts (par phase, la liste des valeurs mesurées : les agrégats de phase en ont besoin, médiane comprise : un petit nombre par
 % document, jamais une ligne), langues des documents, code de sortie, sans_appui (les codes écrits d'usage appui_lexical_direct sans appui
 % lexical, protocole 1.2), omis (la liste des classe-somme des omis par classe, des documents qui ont l'option usages ; omis_de_ligne/3).
-compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: []}) :-
+compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: []}) :-
     findall(P-[], ( phases_couts(Phs), member(P, Phs) ), Cs).
 
 compter_ligne(L, Mes, C0, C) :-
@@ -415,6 +415,9 @@ compter_ligne(L, Mes, C0, C) :-
     (   get_dict(erreur, L, E), E \== null -> Ne is C0.erreurs + 1 ; Ne = C0.erreurs ),
     % incomplet : tout document interrompu, par le budget ou par le délai (la garde dure y compte, parmi les erreurs aussi)
     (   get_dict(interruption, L, I), I \== null -> Ni is C0.incomplets + 1 ; Ni = C0.incomplets ),
+    % incomplet au seul sens diagnostique (F-27) : complet au sens décisionnel, sans erreur, et une nécessaire interrompue
+    (   get_dict(erreur, L, null), get_dict(interruption, L, null), get_dict(complet_diagnostic, L, false)
+    ->  Nd is C0.incomplets_diag + 1 ; Nd = C0.incomplets_diag ),
     findall(S, ( get_dict(codes, L, Cs), is_list(Cs), member(Co, Cs), S0 = Co.satisfaction.statut, atom_string(S, S0) ), Ss),
     foldl(ajouter_statut, Ss, C0.statuts, Sts),
     maplist(ajouter_couts(L, Mes), C0.couts, Couts),
@@ -424,7 +427,7 @@ compter_ligne(L, Mes, C0, C) :-
     aggregate_all(count, ( get_dict(codes, L, Cs2), is_list(Cs2), member(C2, Cs2), get_dict(usage, C2, U2), usage_sans_appui_lexical(U2) ), Sa1),
     Sa is C0.sans_appui + Sa1,
     omis_de_ligne(L, C0.omis, Omis),
-    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis}).
+    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis}).
 
 ajouter_statut(S, Ps0, Ps) :-
     (   select(S-N0, Ps0, Ps1) -> N is N0 + 1, Ps = [S-N|Ps1] ; Ps = [S-1|Ps0] ).
@@ -809,12 +812,18 @@ soft_appel(Phase, Goal) :-
         )
     ).
 
-% Les requêtes que le délai du document a interrompues : celles dont le noyau a rendu resultat(incomplet, [temps_depasse],
+% Les requêtes que le délai du document a interrompues (noter_retards/2) : celles dont le noyau a rendu resultat(incomplet, [temps_depasse],
 % incomplet) (le budget épuisé ne rend jamais [temps_depasse]). Seul le résultat de l'appel est lu ; rien n'est déduit d'ailleurs.
+% F-27 : deux listes. ids_en_retard : les requêtes décisionnelles (les suffisantes, et celles de la passe des dérivations) ; elles seules
+% donnent la cause et la phase de l'interruption du document. ids_en_retard_necessaires : les requêtes du lot des nécessaires (un calcul
+% diagnostique : INV-NEC) ; elles ne donnent que la cause de interruption_diagnostique. codage:lot_en_cours/1 dit à quel lot le résultat
+% appartient (la marque est celle de codage.pl, posée autour du seul lot des nécessaires).
 noter_retards(Rs, Goal) :-
     call(Goal),
+    codage:lot_en_cours(Lot),
+    ( Lot == diagnostique -> Cle = ids_en_retard_necessaires ; Cle = ids_en_retard ),
     forall(( is_list(Rs), member(Id-resultat(incomplet, [temps_depasse], incomplet), Rs) ),
-           ( nb_current(ids_en_retard, L) -> nb_setval(ids_en_retard, [Id|L]) ; nb_setval(ids_en_retard, [Id]) )).
+           ( nb_current(Cle, L) -> nb_setval(Cle, [Id|L]) ; nb_setval(Cle, [Id]) )).
 
 cout_cle(Phase, Cle) :- atom_concat(cout_, Phase, Cle).
 ajouter_cout(Phase, E) :- cout_cle(Phase, K), ( nb_current(K, V) -> true ; V = 0.0 ), V1 is V + E, nb_setval(K, V1).
@@ -822,7 +831,7 @@ remettre_couts :-
     phases_couts(Ps0), append(Ps0, [lecture_propre, coder_total], Ps),
     forall(member(P, Ps), ( cout_cle(P, K), nb_setval(K, 0.0) )),
     retractall(verdict_preuve(_, _)),
-    nb_setval(ids_en_retard, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false),
+    nb_setval(ids_en_retard, []), nb_setval(ids_en_retard_necessaires, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false),
     nb_setval(verification_limite, aucune), nb_setval(verification_sautee, false).
 lire_cout(Phase, S) :- cout_cle(Phase, K), ( nb_current(K, S) -> true ; S = 0.0 ).
 en_ms(S, Ms) :- Ms is round(S * 1000000) / 1000.0.
@@ -957,10 +966,11 @@ diagnostic_du_document(Ctx, Doc, D) :- ( get_dict(diagnostic, Doc.options, D0) -
 mapmap_ms(Ps, Dict) :- findall(K-V, ( member(K-S, Ps), en_ms(S, V) ), Vs), dict_pairs(Dict, couts, Vs).
 
 % la ligne d'un document d'après le résultat du calcul
-document_du_calcul(_, Vs, Doc, ok(Codes0, Ecartes, SansSuff, Complet, Cause, Phase, Avant), _, _, Couts, Diag, L) :- !,
+document_du_calcul(_, Vs, Doc, ok(Codes0, Ecartes, SansSuff, Complet, Cause, Phase, Avant, CompletDiag, IntDiag), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
-    % un document interrompu n'a pas pu calculer toutes ses listes : ecartes et diagnostic.sans_suffisante valent null, et non
-    % [] (5e précision) ; ses codes sont ceux qu'il a calculés, chacun avec son complet
+    % un document interrompu (au sens DÉCISIONNEL : la suffisante, sa vérification) n'a pas pu calculer toutes ses listes : ecartes et
+    % diagnostic.sans_suffisante valent null, et non [] (5e précision) ; ses codes sont ceux qu'il a calculés, chacun avec son complet.
+    % Un document seulement incomplet au sens diagnostique (une condition nécessaire interrompue) a toutes ses listes (F-27)
     (   Complet == true -> Int = null, Ec = Ecartes, Ss = SansSuff
     ;   Int = _{cause: Cause, phase: Phase},
         Ec = null,                              % une liste que le calcul interrompu n'a pas finie n'est pas rendue partielle
@@ -969,8 +979,8 @@ document_du_calcul(_, Vs, Doc, ok(Codes0, Ecartes, SansSuff, Complet, Cause, Pha
     diagnostic_de_sortie(Diag, Ss, Avant, Dg),
     usages_du_document(Doc, Codes0, Codes, Filtres),
     enveloppe(Doc.id, "noyau-0.4", Q, Vs,
-              _{complet: Complet, interruption: Int, codes: Codes, ecartes: Ec, diagnostic: Dg,
-                couts_ms: Couts, erreur: null}.put(Filtres), L).
+              _{complet: Complet, complet_diagnostic: CompletDiag, interruption: Int, interruption_diagnostique: IntDiag,
+                codes: Codes, ecartes: Ec, diagnostic: Dg, couts_ms: Couts, erreur: null}.put(Filtres), L).
 document_du_calcul(_, Vs, Doc, interrompu(Phase), _, _, Couts, Diag, L) :- !,
     qualification_du_noyau(Q),
     atom_string(Phase, PhaseS),
@@ -978,8 +988,9 @@ document_du_calcul(_, Vs, Doc, interrompu(Phase), _, _, Couts, Diag, L) :- !,
     diagnostic_de_sortie(Diag, null, [], Diagnostic),
     usages_du_document(Doc, [], Codes, Filtres),
     enveloppe(Doc.id, "noyau-0.4", Q, Vs,
-              _{complet: false, interruption: _{cause: "delai", phase: PhaseS}, codes: Codes, ecartes: null,
-                diagnostic: Diagnostic, couts_ms: Couts, erreur: null}.put(Filtres), L).
+              _{complet: false, complet_diagnostic: false, interruption: _{cause: "delai", phase: PhaseS},
+                interruption_diagnostique: _{cause: "delai", necessaires_interrompues: 0},      % aucune nécessaire calculée : aucun code
+                codes: Codes, ecartes: null, diagnostic: Diagnostic, couts_ms: Couts, erreur: null}.put(Filtres), L).
 document_du_calcul(Ctx, Vs, Doc, Res, Delai, PhaseCourante, _, _, L) :-
     erreur_du_calcul(Res, Delai, PhaseCourante, Code, Champ, Msg, Int),
     ligne_en_erreur(Ctx, Vs, Doc.id, Code, Champ, Msg, Int, L).
@@ -1028,7 +1039,10 @@ erreur_du_calcul(exception(E), _, _, erreur_interne, null, Msg, null) :- message
 phase_d_interruption(P, S) :- ( phases_interruption(Ps), memberchk(P, Ps) -> atom_string(P, S) ; S = "traduction" ).
 
 % le calcul d'un document : le lecteur, puis le noyau (codage.pl), qui certifie chaque preuve par le vérificateur.
-% Res : ok(Codes, Ecartes, SansSuffisante, Complet, Cause, Phase, PreuvesAvantInterruption) | interrompu(Phase) | echec(Code, Msg)
+% Res : ok(Codes, Ecartes, SansSuffisante, Complet, Cause, Phase, PreuvesAvantInterruption, CompletDiagnostique, InterruptionDiagnostique)
+%      | interrompu(Phase) | echec(Code, Msg)
+% Complet, Cause et Phase sont DÉCISIONNELS (la suffisante et la vérification : les requêtes de ids_en_retard, verification_sautee) ;
+% CompletDiagnostique et InterruptionDiagnostique (null, ou {cause, necessaires_interrompues}) disent le calcul des nécessaires (F-27)
 calcul_noyau(Ctx, Doc, Phrases, Budget, Delai, Diag, Res) :-
     catch(calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, Diag, Res), soft(Phase), Res = interrompu(Phase)).
 calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
@@ -1050,7 +1064,8 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         nb_setval(phase_courante, traduction),
         nb_setval(delai_actif, false),
         kctx_de(K.module, K.usage, KCtx),
-        nb_getval(ids_en_retard, EnRetard),
+        nb_getval(ids_en_retard, EnRetard),                    % les suffisantes seules (F-27)
+        nb_getval(ids_en_retard_necessaires, EnRetardN),
         % la vérification des codes est-elle sautée ? lu avant la vérification des preuves de Q3, qui peut l'être aussi sans que la
         % cause ni la phase du document en changent
         nb_getval(verification_sautee, Sautee),
@@ -1061,7 +1076,18 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         preuves_avant_interruption_json(Verdicts, Avant0, Avant),
         (   ( EnRetard \== [] ; Sautee == true ) -> Cause = "delai" ; Cause = "budget" ),
         ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),
-        Res = ok(Js, Ecartes, SansSuff, Complet, Cause, Phase, Avant)
+        interruption_diagnostique(Codes, EnRetardN, CompletDiag, IntDiag),
+        Res = ok(Js, Ecartes, SansSuff, Complet, Cause, Phase, Avant, CompletDiag, IntDiag)
+    ).
+
+% interruption_diagnostique(+Codes, +EnRetardN, -CompletDiag, -Int) : la complétude diagnostique du document (les codes du noyau,
+% sans_suffisante compris : sortie_noyau:diagnostic_des_codes/3) ; Int : null si elle est complète, sinon {cause, necessaires_interrompues}.
+% La cause est « delai » si une requête nécessaire a été interrompue par l'échéance du document (ids_en_retard_necessaires), sinon « budget ».
+interruption_diagnostique(Codes, EnRetardN, CompletDiag, Int) :-
+    diagnostic_des_codes(Codes, CompletDiag, N),
+    (   CompletDiag == true -> Int = null
+    ;   EnRetardN \== [] -> Int = _{cause: "delai", necessaires_interrompues: N}
+    ;   Int = _{cause: "budget", necessaires_interrompues: N}
     ).
 
 % --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) -----------------------------------------------------------------
@@ -1149,7 +1175,8 @@ ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, item(N, ok(Doc)), Ligne-Mes) :-
         ;   qualification_baseline(QB),
             usages_du_document(Doc, [], CodesB, FiltresB),
             enveloppe(Id, "historique-t1t2", QB, Vs,
-                      _{complet: true, interruption: null, codes: CodesB, ecartes: [], diagnostic: null, couts_ms: Couts,
+                      _{complet: true, complet_diagnostic: true, interruption: null, interruption_diagnostique: null,
+                        codes: CodesB, ecartes: [], diagnostic: null, couts_ms: Couts,
                         erreur: null, historique: Old}.put(FiltresB), L1)
         )
     ),
@@ -1168,7 +1195,8 @@ ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, Int, L) :-
     ( Champ == '' -> Ch = null ; Champ == null -> Ch = null ; atom_string(Champ, Ch) ),
     ( Ctx.raisonneur == noyau -> ( qualification_du_noyau(Q), R = "noyau-0.4" ) ; ( qualification_baseline(Q), R = "historique-t1t2" ) ),
     enveloppe(Id, R, Q, Vs,
-              _{complet: false, interruption: Int, codes: null, ecartes: null, diagnostic: null, couts_ms: null,
+              _{complet: false, complet_diagnostic: false, interruption: Int, interruption_diagnostique: null,
+                codes: null, ecartes: null, diagnostic: null, couts_ms: null,
                 erreur: _{code: CodeS, champ: Ch, message: Msg}}, L).
 
 % la ligne est contrôlée par le validateur sur son texte JSON relu ; une sortie non conforme n'est jamais écrite :
@@ -1195,7 +1223,7 @@ ecrire_ligne(Out, L) :- json_write_dict(Out, L, [width(0)]), nl(Out).
 % manifeste_du_lot(+Ctx, +Vs, +Entree, +Sortie, +Compte, +Vides, +ChargementMs, +Duree, -M) : Compte est le compte cumulé des lignes écrites
 % (compte_initial/1, compter_ligne/4) ; la somme de contrôle est celle des octets du fichier de sortie, lu par blocs
 manifeste_du_lot(Ctx, Vs, Entree, Sortie, Compte, Vides, ChargementMs, Duree, M) :-
-    N = Compte.documents, Ne = Compte.erreurs, Ni = Compte.incomplets,
+    N = Compte.documents, Ne = Compte.erreurs, Ni = Compte.incomplets, Nd = Compte.incomplets_diag,
     msort(Compte.statuts, Ss2),
     dict_pairs(Comptes, codes, Ss2),
     findall(P-Agg, ( phases_couts(Phs), member(P, Phs), memberchk(P-Vals, Compte.couts), agregat_phase(Vals, Agg) ), Aggs),
@@ -1215,7 +1243,7 @@ manifeste_du_lot(Ctx, Vs, Entree, Sortie, Compte, Vides, ChargementMs, Duree, M)
     ;   Vm = Vs
     ),
     M = _{protocole: P0, raisonneur: Rn, versions: Vm, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
-          lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H,
+          incomplets_diagnostiques: Nd, lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H,
           codes_appui_lexical_direct_sans_appui_lexical: SansAppui}.put(OmisLot).
 
 % omis_du_lot(+Lignes, -Dict) : _{codes_omis_par_usage: {classe: n}}, toujours écrit : la somme des `omis` des documents du lot, une clé par

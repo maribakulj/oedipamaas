@@ -11,12 +11,21 @@ les lanceurs de production (--base BASE --entree E.jsonl --sortie S.jsonl). Prop
       sortie. Pour le i-ième document valide, ce nombre est celui des lignes d'entrée non vides qui le précèdent (chacune donne une
       ligne de sortie, document traité ou erreur). Une sortie écrite seulement à la fin, ou gardée en tampon, donne 0 partout.
   (b) IDENTITÉ AVEC LA RÉFÉRENCE : la sortie complète est identique, octet pour octet, à celle de la version de référence
-      (commit c5f8ca7 fusionné avec c6745e4 de main, SANS le passage au flux) sur la même entrée. Les valeurs attendues sont dans
+      (commit c5f8ca7 fusionné avec c6745e4 de main, augmenté des seuls changements de F-5 (a), du lot 1 (L11s) et du lot 2 (C15 à C19), SANS le passage au flux) sur la même entrée. Les valeurs attendues sont dans
       tests/donnees_flux/ (produites avec ce code sans flux, jamais avec le code testé ; provenance et procédure :
       tests/donnees_flux/LISEZMOI.md). Seuls les champs que deux exécutions de la MÊME version ne
       reproduisent pas sont neutralisés, avant la comparaison : les coûts mesurés en ms (`couts_ms`, `duree_s`, `chargement_ms`,
       `ms_par_document`) et `versions.regles` (l'empreinte des sources du noyau, dont oedipamaas.pl : elle change avec tout changement de ce
       fichier, par construction). Tout le reste est comparé octet pour octet : codes, preuves, statuts, versions, ordre, erreurs.
+
+      PROJECTION 1.3 -> 1.2 (F-27). La commande écrit désormais le protocole 1.3 (spécification F-27, § 4 et avenant § 7). Les références de
+      tests/donnees_flux/ sont des sorties 1.2 de la version de référence SANS flux ; elles ne se régénèrent jamais d'après le code testé (LISEZMOI),
+      et il n'existe pas de version de référence sans flux qui écrive la 1.3 : elles restent donc INTACTES. Les tests test_b_* comparent la référence
+      à la PROJECTION 1.3 -> 1.2 de la sortie (tests/projection_1_3_vers_1_2.py : ce qu'elle retire ou réécrit, ses deux modes, sa sérialisation à
+      l'identique de la commande), et un test à part (test_b_la_sortie_ne_differe_de_sa_projection_que_par_la_liste_fermee) exige que la sortie 1.3
+      ne diffère de sa projection que par la liste fermée de ce que la 1.3 ajoute : une différence hors de la liste est un échec, la projection ne
+      s'élargit pas pour la faire passer. Les propriétés de la projection elle-même sont testées sur des lignes synthétiques construites à
+      partir de la référence (test_b_projection_*).
   (c) MÉMOIRE : elle ne croît pas avec le nombre de documents à cause des sorties. Test de charge léger : 200 documents factices
       minimes sous une pile Prolog limitée (--stack-limit=32m, plus bas que ce que retiendrait la sortie de 200 documents, et plus haut
       que ce qu'exige un document), le même réglage sur 50 documents servant de contrôle (la limite suffit à un document et à un petit
@@ -54,6 +63,7 @@ from pathlib import Path
 
 import pytest
 
+import projection_1_3_vers_1_2 as proj      # la projection 1.3 -> 1.2 de la sortie (F-27), pour comparer aux références 1.2
 import test_chaine_ci as chaine_ci          # les prérequis et la construction de la base de la CI : les mêmes
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -146,10 +156,12 @@ def test_b_la_commande_rend_le_code_0_et_la_sortie_existe(lots, nom):
 
 @pytest.mark.parametrize("nom", sorted(LOTS))
 def test_b_la_sortie_est_identique_a_la_reference_octet_pour_octet(lots, nom):
-    """Positif : la sortie JSONL normalisée (seules les mesures et l'empreinte des sources neutralisées) est égale, octet pour octet,
-    à la référence produite par c5f8ca7 fusionné avec c6745e4 (main), sans le flux (provenance : tests/donnees_flux/LISEZMOI.md)."""
+    """Positif : la PROJECTION 1.3 -> 1.2 de la sortie JSONL, normalisée (seules les mesures et l'empreinte des sources neutralisées), est égale,
+    octet pour octet, à la référence 1.2 produite par c5f8ca7 fusionné avec c6745e4 (main) puis augmenté de F-5 (a), du lot 1 (L11s) et du lot 2 (C15 à C19), sans le flux (provenance :
+    tests/donnees_flux/LISEZMOI.md). La projection est celle du mode strict : elle ne fait que retirer ce que la 1.3 ajoute (F-27 ; voir le
+    docstring du module et celui de tests/projection_1_3_vers_1_2.py)."""
     _, sortie = lots[nom]
-    obtenu = normaliser_texte(sortie.read_bytes().decode("utf-8")).encode("utf-8")
+    obtenu = normaliser_texte(proj.projeter_texte(sortie.read_bytes().decode("utf-8"))).encode("utf-8")
     attendu = lire_gz(f"sortie_reference_{nom}.jsonl.gz").encode("utf-8")
     if obtenu != attendu:
         lo, la = obtenu.decode("utf-8").splitlines(), attendu.decode("utf-8").splitlines()
@@ -163,7 +175,7 @@ def test_b_le_manifeste_et_le_recapitulatif_sont_ceux_de_la_reference(lots, nom)
     p, sortie = lots[nom]
     manifeste = json.loads(sortie.with_suffix(".manifeste.json").read_text(encoding="utf-8"))
     attendu = json.loads((FLUX / f"manifeste_reference_{nom}.json").read_text(encoding="utf-8"))
-    assert normaliser_manifeste(manifeste) == attendu
+    assert normaliser_manifeste(proj.projeter_manifeste(manifeste)) == attendu       # la référence est en 1.2 : projection 1.3 -> 1.2
     # le manifeste dit l'empreinte du fichier de sortie QUE LA COMMANDE A ÉCRIT (cohérence interne, pas une valeur de référence)
     assert manifeste["sha256_sortie"] == hashlib.sha256(sortie.read_bytes()).hexdigest()
     recap = json.loads(p.stdout.strip().splitlines()[-1])
@@ -171,10 +183,10 @@ def test_b_le_manifeste_et_le_recapitulatif_sont_ceux_de_la_reference(lots, nom)
 
 
 def test_b_le_mode_texte_est_celui_de_la_reference(base):
-    """Le mode un seul document (--texte) : sa ligne va sur la sortie standard ; identique à la référence."""
+    """Le mode un seul document (--texte) : sa ligne va sur la sortie standard ; sa projection 1.3 -> 1.2 est identique à la référence."""
     p = commande(["--base", str(base), "--texte", "A hermit prays beside a sleeping lion.", "--langue", "en"])
     assert p.returncode == 0, p.stdout[-1500:] + p.stderr[-1500:]
-    assert normaliser_texte(p.stdout) == lire_gz("sortie_reference_texte.jsonl.gz")
+    assert normaliser_texte(proj.projeter_texte(p.stdout)) == lire_gz("sortie_reference_texte.jsonl.gz")
 
 
 def test_b_negatif_la_neutralisation_ne_masque_que_les_mesures():
@@ -202,6 +214,274 @@ def test_b_la_reference_est_bien_formee():
     fautes = [json.loads(l) for l in lire_gz("sortie_reference_avec_fautes.jsonl.gz").splitlines()]
     assert [(l["document"], (l["erreur"] or {}).get("code")) for l in fautes] == [
         ("ok-1", None), (None, "ligne_illisible"), ("sans-texte", "texte_absent"), (None, "id_manquant"), ("ok-2", None), ("fr-1", None)]
+
+
+# --- (b) la projection 1.3 -> 1.2 : la liste fermée, et les propriétés de la projection elle-même -------------------------------------
+
+def chemins_des_differences(a, b, chemin=""):
+    """Les chemins (indices de liste remplacés par []) où deux valeurs JSON diffèrent : clé présente d'un seul côté, valeur différente,
+    listes de longueurs différentes (le chemin de la liste)."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = set()
+        for k in set(a) | set(b):
+            sous = f"{chemin}.{k}" if chemin else k
+            if k not in a or k not in b:
+                out.add(sous)
+            else:
+                out |= chemins_des_differences(a[k], b[k], sous)
+        return out
+    if isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            return {chemin}
+        out = set()
+        for x, y in zip(a, b):
+            out |= chemins_des_differences(x, y, chemin + "[]")
+        return out
+    return set() if (type(a) is type(b) and a == b) else {chemin}
+
+
+# Pour un calcul complet (aucune interruption), tout ce que la 1.3 change : (liste fermée, § 4 de la spécification F-27)
+DIFFERENCES_PERMISES_DOCUMENT = {"protocole", "qualification", "complet_diagnostic", "interruption_diagnostique",
+                                 "codes[].complet_diagnostic", "codes[].satisfaction.necessaire_etat"}
+DIFFERENCES_PERMISES_MANIFESTE = {"protocole", "incomplets_diagnostiques"}
+
+
+@pytest.mark.parametrize("nom", sorted(LOTS))
+def test_b_la_sortie_ne_differe_de_sa_projection_que_par_la_liste_fermee(lots, nom):
+    """Liste fermée : la sortie 1.3 et sa projection ne diffèrent QUE par `protocole` (1.3 / 1.2), la phrase de la 1.3 en fin de `qualification`,
+    `complet_diagnostic`, `interruption_diagnostique`, `codes[].complet_diagnostic`, `codes[].satisfaction.necessaire_etat` (ces quatre dernières
+    présentes d'un seul côté) ; le manifeste, que par `protocole` et `incomplets_diagnostiques`. Toute autre différence (un code, un statut, une
+    preuve, `complet`, une exploitabilité, `necessaire`, `ecartes`...) est un échec : la projection ne s'élargit pas. Les lots sont complets
+    (aucune interruption) : `complet`, `exploitable` et `necessaire` sont donc égaux des deux côtés (I-F27-2)."""
+    p, sortie = lots[nom]
+    obtenues = [json.loads(l) for l in sortie.read_text(encoding="utf-8").splitlines()]
+    projetees = [proj.projeter_ligne(l) for l in obtenues]
+    assert len(obtenues) == len(projetees) > 0
+    vues = set()
+    for o, q in zip(obtenues, projetees):
+        diff = chemins_des_differences(o, q)
+        assert diff <= DIFFERENCES_PERMISES_DOCUMENT, f"{o['document']!r} : différences hors de la liste fermée : {sorted(diff - DIFFERENCES_PERMISES_DOCUMENT)}"
+        vues |= diff
+        assert (o["protocole"], q["protocole"]) == ("1.3", "1.2")
+        assert o["qualification"] == q["qualification"] + " " + proj.PHRASE_QUALIFICATION_1_3
+        assert "complet_diagnostic" not in q and "interruption_diagnostique" not in q
+        assert q["complet"] == o["complet"]                              # couplé = décisionnel quand rien n'est interrompu
+    # la liste est atteinte : chaque différence permise est vue (une projection qui n'ôterait rien serait inutile, une sortie qui n'ajouterait
+    # rien ne serait pas la 1.3) ; les champs des codes seulement si le lot a des codes
+    assert {"protocole", "qualification", "complet_diagnostic", "interruption_diagnostique"} <= vues
+    if any(l.get("codes") for l in obtenues):
+        assert {"codes[].complet_diagnostic", "codes[].satisfaction.necessaire_etat"} <= vues
+    m = json.loads(sortie.with_suffix(".manifeste.json").read_text(encoding="utf-8"))
+    dm = chemins_des_differences(m, proj.projeter_manifeste(m))
+    assert dm == DIFFERENCES_PERMISES_MANIFESTE, dm
+    assert m["incomplets_diagnostiques"] == 0
+
+
+def test_b_la_serialisation_de_la_projection_est_celle_de_la_commande(lots):
+    """La relecture-réécriture par tests/serialiser_ligne_json.pl (json_write_dict, width(0)) d'une VRAIE sortie de la commande est identique,
+    octet pour octet, à cette sortie : la comparaison à la référence reste octet pour octet, sans reproduire la mise en forme en Python."""
+    for nom in sorted(LOTS):
+        brut = lots[nom][1].read_bytes().decode("utf-8")
+        assert proj.serialiser_comme_la_commande([json.loads(l) for l in brut.splitlines()]) == brut, nom
+
+
+def test_b_la_serialisation_ne_perd_rien_et_est_stable():
+    """Limite : des chaînes à échapper (guillemet, barre oblique inverse, saut de ligne, tabulation, accents, caractère hors plan de base), une liste
+    et un objet vides, des valeurs nulles et booléennes : rien ne se perd à la relecture, et la réécriture est stable (point fixe)."""
+    ligne = {"a": 'guillemet " barre \\ ligne\nsuivante\ttab é ç œ 😀', "b": [], "c": {}, "d": None, "e": [True, False, None, 1, 2.5], "f": {"x": [{"y": []}]}}
+    texte = proj.serialiser_comme_la_commande([ligne])
+    assert json.loads(texte) == ligne
+    assert proj.serialiser_comme_la_commande([json.loads(texte)]) == texte
+    assert texte.endswith("\n") and texte.count("\n") == 1
+
+
+def ligne_1_3_depuis_la_reference(i=0, nom="descriptions_ci"):
+    """Une ligne 1.3 SYNTHÉTIQUE : la ligne i de la référence 1.2, à laquelle on ajoute exactement ce que la 1.3 ajoute (§ 4) : protocole 1.3,
+    la phrase de qualification, `complet_diagnostic` vrai, `interruption_diagnostique` null, et par code `complet_diagnostic` vrai et
+    `necessaire_etat` (calculee si la nécessaire est un booléen, absente si elle est null). La projection doit rendre la référence."""
+    ref = json.loads(lire_gz(f"sortie_reference_{nom}.jsonl.gz").splitlines()[i])
+    ligne = copy.deepcopy(ref)
+    ligne["protocole"] = "1.3"
+    ligne["qualification"] += " " + proj.PHRASE_QUALIFICATION_1_3
+    ligne["complet_diagnostic"], ligne["interruption_diagnostique"] = (ref["erreur"] is None), None
+    for c in ligne["codes"] or []:
+        c["complet_diagnostic"] = True
+        c["satisfaction"]["necessaire_etat"] = "absente" if c["satisfaction"]["necessaire"] is None else "calculee"
+    return ligne, ref
+
+
+def test_b_projection_positif_ajouter_ce_que_la_1_3_ajoute_puis_projeter_rend_la_reference():
+    """Positif, sur chaque ligne des trois références (documents, erreurs d'entrée) : 1.2 + ce que la 1.3 ajoute, projeté, redonne la 1.2 ;
+    l'argument n'est pas modifié."""
+    n = 0
+    for nom in ("descriptions_ci", "avec_fautes", "texte"):
+        for i in range(len(lire_gz(f"sortie_reference_{nom}.jsonl.gz").splitlines())):
+            ligne, ref = ligne_1_3_depuis_la_reference(i, nom)
+            avant = copy.deepcopy(ligne)
+            assert proj.projeter_ligne(ligne) == ref
+            assert ligne == avant
+            n += 1
+    assert n >= 17
+
+
+def test_b_projection_negatif_la_projection_ne_masque_aucun_changement_de_contenu():
+    """Négatif : un statut, une preuve, une exploitabilité, un ordre de codes, `necessaire`, `ecartes` modifiés dans la sortie 1.3 restent visibles
+    après projection (la projection n'égalise que ce que la 1.3 ajoute)."""
+    ligne, ref = ligne_1_3_depuis_la_reference(0)
+    assert len(ref["codes"]) > 1 and ref["codes"][0]["satisfaction"]["preuves"]
+    mutations = [
+        lambda m: m["codes"][0]["satisfaction"].update(statut="etabli"),
+        lambda m: m["codes"][0]["satisfaction"]["preuves"][0].update(verificateur="rejete"),
+        lambda m: m["codes"][0]["exploitabilite"].update(exploitable=True),
+        lambda m: m["codes"].reverse(),
+        lambda m: m["codes"][0]["satisfaction"].update(necessaire=not ref["codes"][0]["satisfaction"]["necessaire"]
+                                                       if ref["codes"][0]["satisfaction"]["necessaire"] is not None else True,
+                                                       necessaire_etat="calculee"),
+        lambda m: m.update(ecartes=[{"notation": "x"}]),
+        lambda m: m["versions"].update(noyau="noyau 0.5"),
+        lambda m: m.update(document="autre"),
+    ]
+    for mutation in mutations:
+        m = copy.deepcopy(ligne)
+        mutation(m)
+        try:
+            projetee = proj.projeter_ligne(m)
+        except proj.ProjectionImpossible:       # (une mutation incohérente avec I-F27-1 est refusée : elle est vue aussi)
+            continue
+        assert projetee != ref
+
+
+def test_b_projection_negatif_toute_cle_ou_valeur_inattendue_leve_une_erreur():
+    """Négatif : chaque écart au format 1.3 attendu est une erreur (ProjectionImpossible), jamais une projection silencieuse."""
+    base_ligne, _ = ligne_1_3_depuis_la_reference(0)
+    erreur_ligne, _ = ligne_1_3_depuis_la_reference(1, "avec_fautes")      # une ligne en erreur d'entrée
+    assert erreur_ligne["erreur"] is not None
+
+    def casse(mutation, ligne=base_ligne):
+        m = copy.deepcopy(ligne)
+        mutation(m)
+        with pytest.raises(proj.ProjectionImpossible):
+            proj.projeter_ligne(m)
+
+    casse(lambda m: m.update(cle_en_trop=1))
+    casse(lambda m: m.pop("complet_diagnostic"))
+    casse(lambda m: m.pop("interruption_diagnostique"))
+    casse(lambda m: m.update(protocole="1.2"))
+    casse(lambda m: m.update(protocole="1.4"))
+    casse(lambda m: m.update(qualification=m["qualification"].replace(proj.PHRASE_QUALIFICATION_1_3, "")))                 # phrase absente
+    casse(lambda m: m.update(qualification=m["qualification"] + " " + proj.PHRASE_QUALIFICATION_1_3))                      # phrase deux fois
+    casse(lambda m: m.update(qualification=m["qualification"] + " fin"))                                                     # pas en fin de chaîne
+    casse(lambda m: m.update(qualification=m["qualification"].replace(proj.PHRASE_QUALIFICATION_1_3, proj.PHRASE_QUALIFICATION_1_3.replace("1.3", "1.4"))))
+    casse(lambda m: m.update(complet_diagnostic="vrai"))                                                                     # pas un booléen
+    casse(lambda m: m.update(complet="true"))
+    casse(lambda m: m.update(interruption_diagnostique={"cause": "delai", "necessaires_interrompues": 0}))                  # cd vrai mais interruption dite
+    casse(lambda m: m.update(interruption={"cause": "delai", "phase": "lecture"}))                                           # complet vrai mais interruption
+    casse(lambda m: m["codes"][0].pop("complet_diagnostic"))
+    casse(lambda m: m["codes"][0].update(autre=1))
+    casse(lambda m: m["codes"][0]["satisfaction"].pop("necessaire_etat"))
+    casse(lambda m: m["codes"][0]["satisfaction"].update(necessaire_etat="peut-etre"))
+    casse(lambda m: m["codes"][0]["satisfaction"].update(necessaire_etat="interrompue", necessaire=False))                  # I-F27-4
+    casse(lambda m: m["codes"][0]["satisfaction"].update(necessaire_etat="absente", necessaire=True))                       # I-F27-4
+    casse(lambda m: m["codes"][0]["satisfaction"].update(necessaire_etat="calculee", necessaire=None))                      # I-F27-4
+    casse(lambda m: m["codes"][0]["exploitabilite"].update(en_plus=1))
+    casse(lambda m: m["codes"][0].update(complet=False, exploitabilite={"exploitable": True, "raison": "x"}))             # I-F27-1
+    casse(lambda m: m.update(codes=None))
+    casse(lambda m: m.update(erreur={"code": "x", "champ": None, "message": "m"}))                                           # erreur avec codes et complet vrai
+    casse(lambda m: m.update(complet_diagnostic=True), erreur_ligne)                                                        # ligne en erreur : cd faux (A-1)
+    casse(lambda m: m.update(interruption_diagnostique={"cause": "delai", "necessaires_interrompues": 0}), erreur_ligne)
+    casse(lambda m: m.update(codes=[]), erreur_ligne)
+    # le manifeste
+    m = {"protocole": "1.3", "documents": 1, "incomplets": 0, "incomplets_diagnostiques": 0}
+    for mauvais in ({**m, "protocole": "1.2"}, {k: v for k, v in m.items() if k != "incomplets_diagnostiques"}, {**m, "incomplets_diagnostiques": "0"},
+                    {**m, "incomplets_diagnostiques": True}):
+        with pytest.raises(proj.ProjectionImpossible):
+            proj.projeter_manifeste(mauvais)
+    with pytest.raises(proj.ProjectionImpossible):                       # mode strict : des incomplets diagnostiques ne se projettent pas en 1.2 fidèle
+        proj.projeter_manifeste({**m, "incomplets_diagnostiques": 2})
+    # la ligne en erreur valide passe
+    assert proj.projeter_ligne(erreur_ligne)["protocole"] == "1.2"
+
+
+def test_b_projection_negatif_le_mode_strict_refuse_ce_que_la_1_2_ne_dit_pas_a_l_identique():
+    """Négatif : en mode strict, un document ou un code incomplet au seul sens diagnostique n'est pas projeté (en 1.2 le code serait `incomplet`,
+    avec un autre statut : I-F27-3) ; seule la vue couplée (vue_couplee=True) le projette."""
+    ligne, _ = ligne_1_3_depuis_la_reference(0)
+    ligne["complet_diagnostic"] = False
+    ligne["interruption_diagnostique"] = {"cause": "budget", "necessaires_interrompues": 1}
+    with pytest.raises(proj.ProjectionImpossible):
+        proj.projeter_ligne(ligne)
+    proj.projeter_ligne(ligne, vue_couplee=True)
+    ligne, _ = ligne_1_3_depuis_la_reference(0)
+    ligne["codes"][0]["complet_diagnostic"] = False
+    ligne["codes"][0]["satisfaction"].update(necessaire_etat="interrompue", necessaire=True)
+    with pytest.raises(proj.ProjectionImpossible):
+        proj.projeter_ligne(ligne)
+
+
+def test_b_projection_limite_la_vue_couplee_du_4_et_de_l_avenant_A_4():
+    """Limite : la vue couplée (§ 4 : complet 1.2 = complet ET complet_diagnostic ; exploitable 1.2 = exploitable ET complet_diagnostic du code et
+    du document ; avenant A-4 : nécessaire null pour un code incomplet, interruption, ecartes et sans_suffisante du document incomplet)."""
+    def exploitable_synthetique():
+        ligne, _ = ligne_1_3_depuis_la_reference(0)
+        ligne["diagnostic"] = {"sans_suffisante": ["11Q331"], "preuves_avant_interruption": []}
+        ligne["ecartes"] = [{"notation": "x"}]
+        for c in ligne["codes"]:                                         # tous les codes : établis, exploitables, nécessaire calculée vraie
+            c["satisfaction"].update(necessaire=True, necessaire_etat="calculee")
+            c["exploitabilite"] = {"exploitable": True, "raison": "etabli, complet, sans hypothèse, compilation complète"}
+        return ligne
+
+    # (1) un seul code a sa nécessaire interrompue : lui seul perd complet, nécessaire, exploitabilité ; le document est incomplet (couplé)
+    ligne = exploitable_synthetique()
+    ligne["complet_diagnostic"] = False
+    ligne["interruption_diagnostique"] = {"cause": "delai", "necessaires_interrompues": 1}
+    ligne["codes"][0]["complet_diagnostic"] = False
+    ligne["codes"][0]["satisfaction"].update(necessaire_etat="interrompue", necessaire=True)
+    q = proj.projeter_ligne(ligne, vue_couplee=True)
+    assert q["complet"] is False and q["interruption"] == {"cause": "delai", "phase": "satisfaction"}
+    assert q["ecartes"] is None and q["diagnostic"]["sans_suffisante"] is None and q["diagnostic"]["preuves_avant_interruption"] == []
+    assert "complet_diagnostic" not in q and "interruption_diagnostique" not in q
+    assert q["codes"][0]["complet"] is False and q["codes"][0]["satisfaction"]["necessaire"] is None
+    assert q["codes"][0]["exploitabilite"] == {"exploitable": False, "raison": "code incomplet"}
+    assert "necessaire_etat" not in q["codes"][0]["satisfaction"] and "complet_diagnostic" not in q["codes"][0]
+    # les autres codes (leur seule Q_n est complète) : complets, nécessaire gardée, mais non exploitables (le DOCUMENT est incomplet en 1.2)
+    for c in q["codes"][1:]:
+        assert c["complet"] is True and c["satisfaction"]["necessaire"] is True
+        assert c["exploitabilite"] == {"exploitable": False, "raison": "document incomplet"}
+    assert len(q["codes"]) > 1
+    # statuts et preuves restent ceux de la 1.3 (la vue ne les réécrit pas)
+    assert [c["satisfaction"]["statut"] for c in q["codes"]] == [c["satisfaction"]["statut"] for c in ligne["codes"]]
+    assert [c["satisfaction"]["preuves"] for c in q["codes"]] == [c["satisfaction"]["preuves"] for c in ligne["codes"]]
+
+    # (2) document complet partout au sens diagnostique : la vue est l'identité (hors champs retirés) ; l'exploitabilité est gardée
+    ligne = exploitable_synthetique()
+    q = proj.projeter_ligne(ligne, vue_couplee=True)
+    assert q["complet"] is True and q["interruption"] is None and q["ecartes"] == [{"notation": "x"}]
+    assert q["diagnostic"]["sans_suffisante"] == ["11Q331"]
+    assert all(c["exploitabilite"]["exploitable"] is True and c["satisfaction"]["necessaire"] is True for c in q["codes"])
+
+    # (3) une exploitabilité déjà fausse garde sa raison ; une interruption décisionnelle (complet faux) reste celle du document
+    ligne = exploitable_synthetique()
+    ligne["complet"], ligne["interruption"], ligne["ecartes"] = False, {"cause": "budget", "phase": "verification"}, None
+    ligne["diagnostic"]["sans_suffisante"] = None
+    ligne["complet_diagnostic"], ligne["interruption_diagnostique"] = False, {"cause": "delai", "necessaires_interrompues": 0}
+    for c in ligne["codes"]:
+        c["complet"], c["complet_diagnostic"] = False, False
+        c["satisfaction"].update(necessaire=None, necessaire_etat="interrompue")
+        c["exploitabilite"] = {"exploitable": False, "raison": "code incomplet"}
+    q = proj.projeter_ligne(ligne, vue_couplee=True)
+    assert q["interruption"] == {"cause": "budget", "phase": "verification"} and q["complet"] is False
+    assert all(c["exploitabilite"] == {"exploitable": False, "raison": "code incomplet"} and c["complet"] is False for c in q["codes"])
+
+    # (4) un document sans code (A-1 : interrompu avant toute nécessaire) : complet 1.2 faux, aucun code à projeter
+    ligne = exploitable_synthetique()
+    ligne.update(complet=False, interruption={"cause": "delai", "phase": "lecture"}, ecartes=None, codes=[],
+                 complet_diagnostic=False, interruption_diagnostique={"cause": "delai", "necessaires_interrompues": 0})
+    q = proj.projeter_ligne(ligne, vue_couplee=True)
+    assert q["codes"] == [] and q["complet"] is False and q["interruption"] == {"cause": "delai", "phase": "lecture"}
+
+    # (5) le manifeste couplé : incomplets 1.2 = incomplets + incomplets_diagnostiques
+    m = {"protocole": "1.3", "documents": 5, "incomplets": 1, "incomplets_diagnostiques": 2, "erreurs": 0}
+    assert proj.projeter_manifeste(m, vue_couplee=True) == {"protocole": "1.2", "documents": 5, "incomplets": 3, "erreurs": 0}
 
 
 # =====================================================================================================================================
@@ -386,6 +666,9 @@ def ecarts_comptes(lignes, manifeste, vides=0):
         "documents": len(lignes),
         "erreurs": sum(1 for l in lignes if l.get("erreur") is not None),
         "incomplets": sum(1 for l in lignes if l.get("interruption") is not None),
+        # F-27 (protocole 1.3) : incomplet au seul sens diagnostique (complet au sens décisionnel, sans erreur, une nécessaire interrompue)
+        "incomplets_diagnostiques": sum(1 for l in lignes if l.get("erreur") is None and l.get("interruption") is None
+                                        and l.get("complet_diagnostic") is False),
         "codes": dict(Counter(c["satisfaction"]["statut"] for l in lignes for c in (l.get("codes") or []))),
         "lignes_vides": vides,
     }
@@ -508,7 +791,7 @@ def test_e_lot_vide_un_fichier_vide_des_comptes_a_zero_et_le_code_0(base, tmp_pa
     assert (m["documents"], m["erreurs"], m["incomplets"], m["lignes_vides"], m["codes"]) == (0, 0, 0, 0, {})
     assert all(m["couts_ms"][ph] is None for ph in PHASES)               # aucune valeur mesurée : pas d'agrégat (null, que le validateur accepte)
     assert (recap["documents"], recap["erreurs"], recap["incomplets"]) == (0, 0, 0)
-    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.2"
+    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.3"
 
 
 def test_e_lot_de_lignes_blanches_aucune_ligne_de_sortie_et_les_lignes_vides_comptees(base, tmp_path):

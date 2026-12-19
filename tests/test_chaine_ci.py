@@ -1,14 +1,15 @@
 """La chaîne complète sur les EXTRAITS redistribuables de tests/donnees_ci/ (jamais sur les ressources intégrales).
 
-    base compilée (outils/ci/construire_base_ci.sh)  ->  lecteur (UDPipe)  ->  commande publique (noyau 0.4)  ->  protocole 1.2
+    base compilée (outils/ci/construire_base_ci.sh)  ->  lecteur (UDPipe)  ->  commande publique (noyau 0.4)  ->  protocole 1.3
 
 Ce que ce test établit, et ce qu'il ne dit pas :
   - il établit que la chaîne fonctionne de bout en bout sur dix descriptions (cinq françaises, cinq anglaises) : la base se
     construit, le lecteur analyse, le noyau raisonne, le vérificateur accepte des preuves, la sortie est conforme au validateur
     du protocole (docs/INTEGRATION_NOYAU.md, § 3), les codes de sortie sont ceux de la commande (§ 2) ;
   - il ne dit RIEN de la justesse des codes rendus ni de la couverture : l'Iconclass, WordNet et WOLF sont des extraits, les
-    libellés d'Iconclass sont lus par UDPipe 1 (la base intégrale utilise Stanza), les liens morphosémantiques de Princeton ne
-    sont pas redistribués. La qualification se fait sur la campagne intégrale (outils/campagne_integrale.sh).
+    libellés d'Iconclass sont lus par UDPipe 1 (la base intégrale utilise Stanza) ; les liens morphosémantiques de Princeton ne
+    sont pas redistribués (ils sont téléchargés par la CI, empreinte contrôlée, et la base est compilée avec eux ; la justesse de
+    ces liens n'est pas mesurée ici). La qualification se fait sur la campagne intégrale (outils/campagne_integrale.sh).
   - le français : la commande lit WOLF (K historique par défaut) et rend des codes ; le K de la CI (construit depuis les mêmes extraits,
     usage `tests`, accepté par `--k-essai` seulement) est lu par un lot distinct ; ses sens français visibles sont ceux que ses jugements
     d'essai attestent (tests/plunit/test_k_ci.pl, qui le constate sans l'affaiblir).
@@ -20,7 +21,9 @@ Les valeurs attendues viennent du protocole (docs/INTEGRATION_NOYAU.md), jamais 
 Prérequis : swipl, python3 avec janus-swi, bash, et UDPipe (OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES) avec les deux modèles dont les
 empreintes sont déclarées dans docs/INSTALLATION.md. Sans eux, le test est SAUTÉ, sauf si OEDIPAMAAS_CI_CHAINE=1 (le job de la CI
 « chaîne complète sur extraits ») : un prérequis absent y est alors un ÉCHEC, jamais un saut silencieux.
-Variable facultative : OEDIPAMAAS_CI_BASE, une base déjà construite par outils/ci/construire_base_ci.sh (un pas distinct du job)."""
+Variable facultative : OEDIPAMAAS_CI_BASE, une base déjà construite par outils/ci/construire_base_ci.sh (un pas distinct du job).
+Sans elle, le test construit la base : il demande alors OEDIPAMAAS_MORPHOSEM_XLS (le fichier des liens morphosémantiques de Princeton,
+téléchargé, jamais dans le dépôt) et SHA_MORPHOSEM (son empreinte SHA-256), sans repli vers une base sans liens."""
 import hashlib
 import json
 import os
@@ -69,6 +72,16 @@ def prerequis_manquants():
                 manques.append(f"modèle absent : {nom}")
             elif hashlib.sha256(f.read_bytes()).hexdigest() != sha:
                 manques.append(f"modèle {nom} : empreinte différente de celle de docs/INSTALLATION.md")
+    # la base est construite par le test (pas de OEDIPAMAAS_CI_BASE utilisable) : construire_base_ci.sh exige le fichier des liens, sans repli
+    base = os.environ.get("OEDIPAMAAS_CI_BASE", "")
+    if not (base and (Path(base) / "requetes_index.pl").exists()):
+        xls, attendue = os.environ.get("OEDIPAMAAS_MORPHOSEM_XLS", ""), os.environ.get("SHA_MORPHOSEM", "")
+        if not (xls and Path(xls).is_file()):
+            manques.append("OEDIPAMAAS_MORPHOSEM_XLS absent (morphosemantic-links.xls, téléchargé ; construire_base_ci.sh l'exige, sans repli)")
+        elif not attendue:
+            manques.append("SHA_MORPHOSEM absent (l'empreinte SHA-256 attendue de morphosemantic-links.xls)")
+        elif hashlib.sha256(Path(xls).read_bytes()).hexdigest() != attendue:
+            manques.append("morphosemantic-links.xls : empreinte différente de SHA_MORPHOSEM")
     return manques
 
 
@@ -138,12 +151,21 @@ def test_la_base_de_la_ci_est_complete(chaine):
     assert json.loads(n)["comptes"]["n"] < 5000
 
 
+def test_la_base_de_la_ci_est_compilee_avec_les_liens_morphosemantiques(chaine):
+    """La base de la CI porte les liens morphosémantiques de Princeton (téléchargés, empreinte contrôlée par construire_base_ci.sh) :
+    le manifeste le dit, le compte est non nul, la base n'est PAS la base « sans liens » (--sans-morphosemantique)."""
+    m = json.loads((chaine["base"] / "manifeste-ressources.json").read_text(encoding="utf-8"))
+    assert m["morphosem_compile"] is True, m
+    assert m["comptes"]["morphosem"] > 0, m
+    assert m["sha256_sources"]["morphosemantic-links.xls"], m
+
+
 def test_la_commande_sur_le_lot_rend_le_code_0_et_une_ligne_par_document(chaine):
     """§ 2 : code de sortie 0 ; § 3 : « une ligne JSON par document, dans l'ordre de l'entrée »."""
     p, lignes, _ = chaine["lot"][0]
     assert p.returncode == 0, p.stdout + p.stderr
     assert [l["document"] for l in lignes] == [d["id"] for d in chaine["entree"]]
-    assert all(l["protocole"] == "1.2" for l in lignes)      # NOYAU_0_4.md, § 7
+    assert all(l["protocole"] == "1.3" for l in lignes)      # NOYAU_0_4.md, § 7 ; F-27 : la commande écrit la 1.3
     assert all(l["erreur"] is None for l in lignes), [(l["document"], l["erreur"]) for l in lignes if l["erreur"]]
     # le récapitulatif sur la sortie standard : dix documents, aucune erreur
     recap = json.loads(p.stdout.strip().splitlines()[-1])
@@ -151,7 +173,7 @@ def test_la_commande_sur_le_lot_rend_le_code_0_et_une_ligne_par_document(chaine)
     # § 3 : SORTIE.manifeste.json (comptes, versions, coûts par phase)
     manifeste = json.loads(chaine["lot"][0][2].with_suffix(".manifeste.json").read_text(encoding="utf-8"))
     assert manifeste["documents"] == 10 and manifeste["erreurs"] == 0 and manifeste["incomplets"] == 0
-    assert manifeste["protocole"] == "1.2"
+    assert manifeste["protocole"] == "1.3"
 
 
 def test_toute_sortie_est_conforme_au_validateur_du_protocole(chaine):
@@ -186,7 +208,7 @@ def test_le_mode_texte_donne_une_ligne_sur_la_sortie_standard(chaine):
     p = lancer(["--base", str(chaine["base"]), "--texte", "A hermit prays beside a sleeping lion.", "--langue", "en"])
     assert p.returncode == 0, p.stdout + p.stderr
     ligne = json.loads(p.stdout.strip().splitlines()[-1])
-    assert ligne["protocole"] == "1.2" and ligne["erreur"] is None
+    assert ligne["protocole"] == "1.3" and ligne["erreur"] is None
     assert valider_lignes(chaine["dossier"], "texte", [ligne]) == [[]]
 
 

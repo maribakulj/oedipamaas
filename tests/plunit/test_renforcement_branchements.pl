@@ -23,8 +23,10 @@
       r3_compiler            R3      compiler/3 lève error(renforcement(regle_hors_registre(R)), _) pour une raison renforcee(R) hors registre, quel que soit
                                      le statut ; laisse passer la note inscrite et les autres raisons. TEST COMPORTEMENTAL, par enveloppement
                                      (wrap_predicate/4) de requetes_iconclass:compiler_brute/3, qui produit les raisons (sans base).
-      r3_compiler_statique   R3, R1  TEST STATIQUE : compiler/3 appelle controler_raisons ; compiler_brute appelle decision_de_statut et
-                                     statut_apres_corrections.
+      r3_compiler_statique   R3, R1  TEST STATIQUE : compiler/3 appelle controler_raisons ; compiler_brute (fermeture sur les appels du fichier,
+                                     fusion lot 1) atteint decision_de_statut et statut_apres_corrections.
+      r3_l11s, r3_l11s_statique  R3, R1  fusion lot 1 : le chemin de compiler_sans_garde_l11s/3 (interne) : même contrôle R3 (comportemental, par enveloppement de
+                                     compiler_brute/4 ; statique : l'appel à controler_raisons sur les raisons finales, les appels atteignables) ; note inscrite gardée.
       r3_scene               R3, R1  adaptateur_scene:compiler_definition/4 : même contrôle ; renforcee(r) est une note du statut de scène (compilee) ;
                                      elle ne masque aucune raison bloquante. Par enveloppement de scene_/7 et des appuis du prétraitement.
       r3bis_registre         R3 bis  une preuve absolue ou à segment « .. » est refusée (preuve_hors_depot) ; un chemin voisin ne l'est pas.
@@ -306,6 +308,26 @@ clauses_de(Termes, Nom/Arite, Clauses) :-
     findall((H :- B), ( member(T, Termes), ( T = (H :- B) -> true ; H = T, B = true ), \+ H = (:- _),
                         nonvar(H), functor(H, Nom, Arite) ), Clauses).
 
+% fusion lot 1 : atteignables(+Termes, +Depart, -Ens) : les prédicats Nom/Arite DU MÊME FICHIER atteignables depuis Depart en suivant, dans les corps des clauses, les
+% appels (qualifiés ou non) à un prédicat défini dans ce fichier ; Depart compris. Approximation par excès (tout sous-terme composé ou atome d'un corps dont le foncteur
+% est un prédicat du fichier compte comme un appel, y compris une donnée de même nom) ; un appel absent du corps ne peut donc pas être « trouvé » ailleurs que
+% dans un prédicat atteignable. Ne suit ni les appels dynamiques (call/N sur un nom construit) ni les prédicats d'autres fichiers.
+predicats_definis(Termes, Defs) :-
+    findall(N/A, ( member(T, Termes), ( T = (H :- _) -> true ; H = T ), nonvar(H), H \= (:- _), H \= (_ --> _), H \= (_ : _),
+                   callable(H), functor(H, N, A) ), Defs0),
+    sort(Defs0, Defs).
+atteignables(Termes, Depart, Ens) :-
+    predicats_definis(Termes, Defs), fermeture_des_appels(Termes, Defs, [Depart], [Depart], Ens0), sort(Ens0, Ens).
+fermeture_des_appels(_, _, [], Vus, Vus) :- !.
+fermeture_des_appels(Termes, Defs, [P|Reste], Vus, Ens) :-
+    clauses_de(Termes, P, Cs),
+    findall(Q, ( member((_ :- Corps), Cs), sub_term(S, Corps), nonvar(S), callable(S), \+ is_list(S), functor(S, N, A), Q = N/A,
+                 memberchk(Q, Defs), \+ memberchk(Q, Vus) ), Qs0),
+    sort(Qs0, Qs), append(Vus, Qs, Vus1), append(Reste, Qs, Reste1),
+    fermeture_des_appels(Termes, Defs, Reste1, Vus1, Ens).
+% atteint(+Termes, +Depart, +Cible) : Cible est atteignable depuis Depart (Cible \== Depart : un appel récursif ne compte pas)
+atteint(Termes, Depart, Cible) :- Cible \== Depart, atteignables(Termes, Depart, Ens), memberchk(Cible, Ens).
+
 % le terme est-il une variable partagée : apparaît au moins deux fois dans la clause
 variable_partagee(V, Clause) :- var(V), aggregate_all(count, ( sub_term(S, Clause), S == V ), N), N >= 2.
 
@@ -496,11 +518,22 @@ test(compiler_3_appelle_controler_raisons) :-
     termes_du_source('oedipamaas/socle/requetes_iconclass.pl', Ts), clauses_de(Ts, compiler/3, [(_ :- Corps)]),
     assertion(contient((renforcement:controler_raisons(_)), Corps)).
 test(compiler_brute_emploie_la_decision_et_les_corrections_de_statut) :-
-    % TEST STATIQUE. compiler_brute/3 passe par decision_de_statut/3 (R1 : la note renforcee ne rend pas partielle) et statut_apres_corrections/4
+    % TEST STATIQUE. compiler_brute/3 passe par decision_de_statut/3 (R1 : la note renforcee ne rend pas partielle) et statut_apres_corrections/4.
+    % fusion lot 1 : compiler_brute/3 délègue à compiler_brute/4, qui appelle compiler_brute_/4 (le corps) ; le test suit donc les appels internes au
+    % fichier depuis compiler_brute/3 (fermeture) et exige que les deux prédicats de décision y soient atteignables. Un appel retiré du corps le fait échouer.
     termes_du_source('oedipamaas/socle/requetes_iconclass.pl', Ts), clauses_de(Ts, compiler_brute/3, Cs),
     assertion(Cs = [_|_]),
-    assertion(( member((_ :- Corps), Cs), appelle(decision_de_statut/3, Corps) )),
-    assertion(( member((_ :- Corps2), Cs), appelle(statut_apres_corrections/4, Corps2) )).
+    assertion(atteint(Ts, compiler_brute/3, decision_de_statut/3)),
+    assertion(atteint(Ts, compiler_brute/3, statut_apres_corrections/4)).
+test(la_fermeture_suit_la_delegation_de_compiler_brute) :-
+    % fusion lot 1 : garde du test précédent (la fermeture est bien celle qu'on croit : elle traverse compiler_brute/4 puis compiler_brute_/4)
+    termes_du_source('oedipamaas/socle/requetes_iconclass.pl', Ts),
+    assertion(atteint(Ts, compiler_brute/3, compiler_brute/4)),
+    assertion(atteint(Ts, compiler_brute/4, compiler_brute_/4)),
+    assertion(atteint(Ts, compiler_brute_/4, decision_de_statut/3)),
+    % négatif : la décision n'appelle pas la compilation (aucune fermeture parasite par excès vers l'amont)
+    assertion(\+ atteint(Ts, decision_de_statut/3, compiler_brute_/4)),
+    assertion(\+ atteint(Ts, statut_apres_corrections/4, decision_de_statut/3)).
 test(decision_de_statut_emploie_note_de_compilation) :-
     % TEST STATIQUE. Mutation tuée : m3 revenu à analyse_corrigee:note dans la décision (la note renforcee rendrait partielle) : en plus du test
     % comportemental de r1_decision
@@ -509,6 +542,93 @@ test(decision_de_statut_emploie_note_de_compilation) :-
     assertion(\+ contient((analyse_corrigee:note), Corps)).
 
 :- end_tests(r3_compiler_statique).
+
+% fusion lot 1 : R3 sur le chemin de compiler_sans_garde_l11s/3 (interne, non exporté ; appelé par fidelite:lever_verbes_seuls/3). Il passe par
+% compiler_brute/4 (Levees = [l11s]) puis necessaire_separee:affiner_compilation/2 puis renforcement:controler_raisons/1. Comportemental : compiler_brute/4 est
+% enveloppé (wrap_predicate/4, sans base) pour imposer le statut et les raisons ET exiger Levees = [l11s] (sinon le chemin n'est pas celui de L11s : échec).
+% R1 sur ce chemin : la décision de statut est dans le corps de compiler_brute/4 (enveloppé ici) ; elle est testée en pur (r1_decision) et, ci-dessous,
+% par la fermeture des appels depuis compiler_sans_garde_l11s/3. Le test comportemental d'une note inscrite montre que ce chemin garde la note et
+% ne rend pas le statut partiel après le corps (affiner_compilation, contrôle).
+%   Mutations tuées : compiler_sans_garde_l11s/3 sans controler_raisons ; un contrôle sur les raisons de C0 (avant affiner_compilation) au lieu de celles de la
+%   compilation rendue ; une exception avalée ; un chemin L11s qui n'appelle plus compiler_brute/4 avec [l11s].
+:- meta_predicate avec_compiler_brute4(+, +, +, 0).
+avec_compiler_brute4(Levees, Statut, Raisons, But) :-
+    setup_call_cleanup(
+        wrap_predicate(requetes_iconclass:compiler_brute(N, L, Lev, C), essai_f28_l11s, _,
+                       ( Lev == Levees, C = compilation(N, L, classe, aucune, aucune, Statut, Raisons, f) )),
+        call(But),
+        unwrap_predicate(requetes_iconclass:compiler_brute/4, essai_f28_l11s)).
+
+:- begin_tests(r3_l11s).
+
+test(le_cadre_enveloppe_impose_la_garde_levee_l11s) :-
+    % témoin du cadre : compiler_sans_garde_l11s/3 appelle bien compiler_brute/4 avec [l11s] ; compiler/3, avec []
+    regle_ok(R),
+    avec_registre([R], avec_compiler_brute4([l11s], compilee, [renforcee(r_essai)],
+                                            verdict(requetes_iconclass:compiler_sans_garde_l11s('X', en, _), V1))),
+    assertion(V1 == ok),
+    avec_registre([R], avec_compiler_brute4([l11s], compilee, [renforcee(r_essai)], verdict(requetes_iconclass:compiler('X', en, _), V2))),
+    assertion(V2 == echec).
+test(raison_hors_registre_leve_une_exception_nommee, [forall(( member(St, [compilee, partielle, non_prise_en_charge, invalide]),
+                                                                member(R, [absente_f28, r_essai]) ))]) :-
+    % registre vide : toute note est hors registre ; R3 : une exception nommée, quel que soit le statut, sur le chemin L11s aussi
+    avec_compiler_brute4([l11s], St, [renforcee(R)], verdict(requetes_iconclass:compiler_sans_garde_l11s('X', en, _), V)),
+    assertion(V = exception(_)), V = exception(E), assertion(est_hors_registre(R, E)).
+test(la_note_hors_registre_parmi_d_autres_raisons_leve, [forall(member(Rs, [[lemme_corrige(a, b, c), renforcee(absente_f28)],
+                                                                             [renforcee(absente_f28), personne_heritee_non_liee],
+                                                                             [personne_heritee_non_liee, renforcee(absente_f28)]]))]) :-
+    avec_compiler_brute4([l11s], partielle, Rs, verdict(requetes_iconclass:compiler_sans_garde_l11s('X', en, _), V)),
+    assertion(V = exception(_)), V = exception(E), assertion(est_hors_registre(absente_f28, E)).
+test(une_note_inscrite_et_une_hors_registre_leve) :-
+    regle_ok(R),
+    avec_registre([R], avec_compiler_brute4([l11s], compilee, [renforcee(r_essai), renforcee(absente_f28)],
+                                            verdict(requetes_iconclass:compiler_sans_garde_l11s('X', en, _), V))),
+    assertion(V = exception(_)), V = exception(E), assertion(est_hors_registre(absente_f28, E)).
+test(l_exception_n_est_pas_un_repli_silencieux) :-
+    % R3 : ni succès ni échec
+    avec_compiler_brute4([l11s], compilee, [renforcee(absente_f28)], verdict(requetes_iconclass:compiler_sans_garde_l11s('X', en, _), V)),
+    assertion(V \== ok), assertion(V \== echec).
+test(la_note_inscrite_est_gardee_et_le_statut_n_est_pas_rendu_partiel) :-
+    % R1, R3 : la note d'une règle inscrite passe le contrôle ; la compilation est rendue compilee, avec sa note
+    regle_ok(R),
+    avec_registre([R], avec_compiler_brute4([l11s], compilee, [renforcee(r_essai)],
+                                            requetes_iconclass:compiler_sans_garde_l11s('X', en, C))),
+    assertion(C = compilation('X', en, _, _, _, compilee, [renforcee(r_essai)], _)).
+test(la_note_inscrite_ne_masque_pas_le_statut_partiel_impose) :-
+    % négatif : le chemin ne change pas un statut partiel imposé par ailleurs (la note inscrite est gardée, le statut reste partielle)
+    regle_ok(R),
+    avec_registre([R], avec_compiler_brute4([l11s], partielle, [renforcee(r_essai), personne_heritee_non_liee],
+                                            requetes_iconclass:compiler_sans_garde_l11s('X', en, C))),
+    assertion(C = compilation('X', en, _, _, _, partielle, [renforcee(r_essai), personne_heritee_non_liee], _)).
+test(sans_note_renforcee_rien_n_est_leve, [forall(member(Rs, [[], [lemme_corrige(a, b, c)], [personne_heritee_non_liee],
+                                                                [construction_modale(possible)], ["renforcee(x)"]]))]) :-
+    avec_compiler_brute4([l11s], partielle, Rs, requetes_iconclass:compiler_sans_garde_l11s('X', en, C)),
+    assertion(C = compilation('X', en, _, _, _, partielle, Rs, _)).
+
+:- end_tests(r3_l11s).
+
+:- begin_tests(r3_l11s_statique).
+
+test(compiler_sans_garde_l11s_appelle_controler_raisons) :-
+    % TEST STATIQUE. Mutation tuée : le chemin L11s sans controler_raisons (R3 : « vaut aussi pour ce chemin »). Appel dans le corps même de compiler_sans_garde_l11s/3
+    termes_du_source('oedipamaas/socle/requetes_iconclass.pl', Ts), clauses_de(Ts, compiler_sans_garde_l11s/3, [(_ :- Corps)]),
+    assertion(contient((renforcement:controler_raisons(_)), Corps)).
+test(le_controle_porte_sur_les_raisons_de_la_compilation_finale) :-
+    % TEST STATIQUE. La variable des raisons contrôlées est celle de la compilation rendue (pas celle de C0, d'avant affiner_compilation)
+    termes_du_source('oedipamaas/socle/requetes_iconclass.pl', Ts), clauses_de(Ts, compiler_sans_garde_l11s/3, [(compiler_sans_garde_l11s(_, _, Sortie) :- Corps)]),
+    assertion(( sub_term(S, Corps), nonvar(S), S = (Lg = compilation(_, _, _, _, _, _, Rs, _)), Lg == Sortie,
+                sub_term(Ctl, Corps), nonvar(Ctl), Ctl = renforcement:controler_raisons(Rs2), Rs2 == Rs )).
+test(compiler_sans_garde_l11s_atteint_les_gardes_de_l_etat_par_compiler_brute_4) :-
+    % TEST STATIQUE. Le chemin L11s passe par compiler_brute/4 (donc la décision de statut et les corrections) et par affiner_compilation/2
+    termes_du_source('oedipamaas/socle/requetes_iconclass.pl', Ts),
+    assertion(atteint(Ts, compiler_sans_garde_l11s/3, compiler_brute/4)),
+    assertion(atteint(Ts, compiler_sans_garde_l11s/3, decision_de_statut/3)),
+    assertion(atteint(Ts, compiler_sans_garde_l11s/3, statut_apres_corrections/4)),
+    clauses_de(Ts, compiler_sans_garde_l11s/3, [(_ :- Corps)]),
+    assertion(contient((necessaire_separee:affiner_compilation(_, _)), Corps)),
+    assertion(contient((compiler_brute(_, _, [l11s], _)), Corps)).
+
+:- end_tests(r3_l11s_statique).
 
 % ================================================================================================================================
 % R3, R1 : adaptateur_scene:compiler_definition/4. Les appuis du prétraitement et scene_/7 sont enveloppés (sans base) ; compiler_scene/6, qui

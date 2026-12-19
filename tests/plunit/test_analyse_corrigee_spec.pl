@@ -641,15 +641,37 @@ test(salome_during_abstention) :-
 test(salome_by_abstention) :-
     salome(by, S), corrigee(S, 'Salome dancing by the banquet', _, Ph),
     trait(Ph, 2, 'NonReecrit', perte(P)), memberchk(by, P).
-% positif : une préposition de lieu (« before ») garde son lien comme rôle : rien n'est perdu, la réécriture est gardée
+% une préposition de lieu (« before ») : lot 3 : (SPEC_LOT3_DETECTEURS.md § 3, F-33) « before » est dans lieu_case/1 : le rôle lieu efface la préposition, qui n'est plus tenue
+% pour couverte : perte([before]), la réécriture est abandonnée, l'analyse d'origine est rendue (avant : « garde son lien comme rôle, réécriture gardée »)
 test(salome_before_gardee) :-
     corrigee([f('Salome', 'Salome', 'PROPN', 2, compound), f(dancing, dancing, 'NOUN', 0, root), f(before, before, 'ADP', 4, case),
-              f('Herod', 'Herod', 'PROPN', 2, nmod)], 'Salome dancing before Herod', _, Ph),
-    trait(Ph, 2, 'Reecrit', gerondif), \+ trait(Ph, 2, 'NonReecrit', _), mot_(Ph, 2, mot(2, _, dance, 'VERB', _, 1, acl, _, _)).
+              f('Herod', 'Herod', 'PROPN', 2, nmod)], 'Salome dancing before Herod', Ph0, Ph),
+    \+ trait(Ph, 2, 'Reecrit', gerondif),                                           % lot 3 : abandonnée (avant : réécriture gardée)
+    trait(Ph, 2, 'NonReecrit', perte(P)), assertion(P == [before]),
+    mot_(Ph, 2, mot(2, dancing, dancing, 'NOUN', _, 0, root, _, _)),                % lot 3 : l'analyse d'origine
+    Ph0 = [phrase(M0)], Ph = [phrase(M1)],
+    maplist([mot(I, F, L, C, _, H, R, D, Fi), mot(I, F, L, C, _, H, R, D, Fi)]>>true, M0, M1).
 test(hermit_in_the_wilderness_gardee) :-
     corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(dancing, dancing, 'NOUN', 0, root), f(in, in, 'ADP', 5, case),
               f(the, the, 'DET', 5, det), f(wilderness, wilderness, 'NOUN', 2, nmod)], 'hermit dancing in the wilderness', _, Ph),
-    trait(Ph, 2, 'Reecrit', gerondif), \+ trait(Ph, 2, 'NonReecrit', _).
+    \+ trait(Ph, 2, 'Reecrit', gerondif),                                           % lot 3 : « in » est dans lieu_case/1 : abandonnée (avant : réécriture gardée)
+    trait(Ph, 2, 'NonReecrit', perte(P)), assertion(P == [in]).
+% lot 3 : le positif d'avant (réécriture gardée, rien n'est perdu) sur un cas sans préposition à couvrir ; ses assertions d'avant, inchangées
+test(sans_preposition_la_reecriture_est_gardee) :-
+    corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(dancing, dancing, 'NOUN', 0, root)], 'hermit dancing', _, Ph),
+    trait(Ph, 2, 'Reecrit', gerondif), \+ trait(Ph, 2, 'NonReecrit', _), mot_(Ph, 2, mot(2, _, dance, 'VERB', _, 1, acl, _, _)).
+% lot 3 : « with » est dans instrument_case/1 : plus couverte par le rôle instrument (§ 3 : le cas de 43C734, sur la fixture salome/2) : perte([with]), abandon
+test(salome_with_abandon) :-
+    salome(with, S), corrigee(S, 'Salome dancing with the banquet', _, Ph),
+    \+ trait(Ph, 2, 'Reecrit', gerondif), trait(Ph, 2, 'NonReecrit', perte(P)), assertion(P == [with]).
+% lot 3 : le symétrique : une préposition HORS de lieu_case/1 et d'instrument_case/1 (agent_case/1 : « by ») reste couverte par son rôle ; la comparaison elle-même
+% (pertes_de_contribution/3), sur des contributions écrites à la main : r(Prép, Compl)-Prép avant, ro(Rôle, Compl)-Rôle après
+test(lot3_preposition_de_lieu_ou_d_instrument_non_couverte, [forall(member(P-Ro, [in-lieu, on-lieu, before-lieu, at-lieu, dans-lieu, sous-lieu, with-instrument, avec-instrument]))]) :-
+    requetes_iconclass:pertes_de_contribution([r(P, e)-P], [ro(Ro, e)-Ro], Pertes), assertion(Pertes == [P]).
+test(lot3_preposition_hors_lieu_et_instrument_reste_couverte, [forall(member(P-Ro, [by-agent, par-agent]))]) :-
+    requetes_iconclass:pertes_de_contribution([r(P, e)-P], [ro(Ro, e)-Ro], Pertes), assertion(Pertes == []).
+test(lot3_role_d_un_autre_complement_ne_couvre_pas, [forall(member(P-Ro, [by-agent, in-lieu]))]) :-
+    requetes_iconclass:pertes_de_contribution([r(P, e)-P], [ro(Ro, autre)-Ro], Pertes), assertion(Pertes == [P]).
 % un mot plein perdu (un participe d'un gérondif nom, « kneeling », plus lu sous un verbe) : abstention
 test(mot_plein_perdu) :-
     corrigee([f(hermit, hermit, 'NOUN', 2, compound), f(dancing, dancing, 'NOUN', 0, root), f(',', ',', 'PUNCT', 5, punct),
@@ -702,8 +724,14 @@ man_spinning([f(a, a, 'DET', 2, det), f(man, man, 'NOUN', 0, root), f(spinning, 
               f(a, a, 'DET', 6, det), f(distaff, distaff, 'NOUN', 3, obl)]).
 
 % une définition réécrite reste partielle (décision de sûreté) ; la raison est gerondif_reecrit
+% lot 3 : (SPEC_LOT3_DETECTEURS.md § 3) « in » est dans lieu_case/1 : la réécriture de « hermit dancing in the wilderness » est abandonnée : gerondif_non_reecrit(perte([in])), plus de
+% gerondif_reecrit (avant : réécrite, partielle). Le statut d'une définition abandonnée n'est pas fixé par le § 3 : ce test ne l'affirme pas.
 test(gerondif_reecrit_est_partielle) :-
-    hermit_in_wilderness(S), adapte('hermit dancing in the wilderness', S, St, Rs),
+    hermit_in_wilderness(S), adapte('hermit dancing in the wilderness', S, _, Rs),
+    memberchk(gerondif_non_reecrit(perte([in])), Rs), \+ memberchk(gerondif_reecrit(_, _), Rs).
+% lot 3 : le positif d'avant (réécrite, partielle, raison gerondif_reecrit), sur un gérondif sans préposition à couvrir ; assertions d'avant inchangées
+test(gerondif_reecrit_sans_preposition_est_partielle) :-
+    adapte('hermit dancing', [f(hermit, hermit, 'NOUN', 2, compound), f(dancing, dancing, 'NOUN', 0, root)], St, Rs),
     St == partielle, memberchk(gerondif_reecrit(dancing, dance), Rs).
 test(gerondif_reecrit_pas_compilee) :-
     hermit_in_wilderness(S), adapte('hermit dancing in the wilderness', S, St, _), St \== compilee.
@@ -833,10 +861,12 @@ partielle_forcee(Rs) :-          % construction négative/modale ou forme invali
 :- begin_tests(spec_statut_base, [condition(base_disponible), setup(charger_base_reelle)]).
 
 % des définitions réelles : la notation, la phrase, le statut attendu d'après la règle (réécrite : partielle ; lemme corrigé seul : compilee)
+% lot 3 : (SPEC_LOT3_DETECTEURS.md § 3) 43C734 en (« with animals ») et 73C72216 en (« in Sychar ») perdent la réécriture du gérondif : gerondif_non_reecrit(perte([with])) et
+% gerondif_non_reecrit(perte([in])), plus de gerondif_reecrit ; déjà partielles, elles le restent (§ 4 : aucune ligne ne passe de partielle à compilee). Les noms de test sont gardés.
 test(reecrite_43C734_child_playing_with_animals) :-
-    once(base_r('43C734', en, St, Rs)), memberchk(gerondif_reecrit(playing, play), Rs), St == partielle.
+    once(base_r('43C734', en, St, Rs)), memberchk(gerondif_non_reecrit(perte([with])), Rs), \+ memberchk(gerondif_reecrit(_, _), Rs), St == partielle.
 test(reecrite_73C72216_christ_preaching_in_sychar) :-
-    once(base_r('73C72216', en, St, Rs)), memberchk(gerondif_reecrit(preaching, preach), Rs), St == partielle.
+    once(base_r('73C72216', en, St, Rs)), memberchk(gerondif_non_reecrit(perte([in])), Rs), \+ memberchk(gerondif_reecrit(_, _), Rs), St == partielle.
 test(lemme_corrige_11D322_christ_enthroned) :-
     once(base_r('11D322', en, St, Rs)), memberchk(lemme_corrige(enthroned, enthron, enthrone), Rs), St == compilee.
 test(lemme_corrige_11K5_worshipping_the_devil) :-

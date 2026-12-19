@@ -353,6 +353,13 @@ Chaque tâche importante y est inscrite, avec :
 | 15/12 | Revue Opus ciblée : PR 46 (F-12, F-19, F-21) | semantic-auditor | Opus (56) | high | lecture de F-12 à confirmer | accepter avec corrections ; archive `etudes_1512/revue_pr46/` |
 | 15/12 | PR 46 : corrections de revue | researcher | Sonnet (27) | high | — | `docs/` (6 fichiers) |
 | 15/12 | Reconstruction de la base locale (trois passages) | data-operator | Haiku (24, 20, 21) | low | WOLF, AAT, Stanza | `/home/user/donnees/base/RECONSTRUCTION_1512.md` |
+| 15/12 | F-27 : implémentation du découplage Q_n / complétude décisionnelle, protocole 1.3 | prolog-engineer | Sonnet 5.5 (rapport de l'agent) | défaut de l'agent | — | `/home/user/scratch/prolog-engineer_f27/RAPPORT.md` (hors dépôt) |
+| 15/12 | F-27 : tests d'après la spécification, sans lire l'implémentation | test-engineer | Sonnet 5.5 (idem) | défaut de l'agent | 8 ambiguïtés remontées (A1–A8), tranchées par l'orchestrateur | `/home/user/scratch/test-engineer_f27/RAPPORT.md` |
+| 15/12 | F-27 : revue ciblée de la modification critique | semantic-auditor | Opus 5.5 (idem) | défaut de l'agent | 3 bloquants (B1–B3), corrigés ; B3 tranché par l'orchestrateur (avenant A-1) | `/home/user/scratch/semantic-auditor_f27/REVUE.md` |
+| 15/12 | F-27 : corrections de la revue | prolog-engineer | Sonnet 5.5 (idem) | défaut de l'agent | — | même rapport, « Corrections de revue » |
+| 15/12 | F-27 : régénération des références du flux | data-operator | Haiku 5.5 (idem) | défaut de l'agent | oui : conflit avec la règle « jamais d'après le code testé » ; tâche annulée, références gardées | — |
+| 15/12 | F-27 : projection 1.3 → 1.2 dans les tests du flux | test-engineer | Sonnet 5.5 (idem) | défaut de l'agent | — | `/home/user/scratch/test-engineer_flux/RAPPORT.md` |
+| 16/12 | F-27 : fusion de main (F-28 Q1), alignement de deux tests F-28 sur la 1.3 | session principale | Opus 5.5 | — | — | conflits `codage.pl`, `sortie_noyau.pl` ; projection vérifiée des champs 1.3 dans `test_renforcement_limites_*` (modification mécanique, faite sans délégation) |
 
 Les délégations du 15/12 antérieures aux deux lignes du 15/12 « Étude O3 » et « Étude des licences O5, O6, D7 » (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
 pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.
@@ -361,3 +368,14 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 15/12 | F-28 Q1 : revue ciblée (codage, validateur, compilateur) | semantic-auditor | Opus 5.5 (rapport) | frontmatter | — | accepter avec corrections : plafond contourné dans deux outils de mesure (latent), 5 mutations vivantes |
 | 15/12 | F-28 Q1 : corrections de la revue (R3 bis, R4 bis) | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `codage:statut_plafonne/11`, preuves sous la racine, arrêt du lot |
 | 15/12 | F-28 Q1 : tests de branchement et mutations | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/plunit/test_renforcement_branchements.pl` (80 tests) ; 30 mutations sur 30 tuées |
+| 17/12 | Campagne A : spécification (K synthétique, oracles, mutations) | formal-architect | Opus 5.5 (frontmatter) | frontmatter | — | `SPEC_CAMPAGNE_A.md` (hors dépôt) ; (b2) réfutée, G-1, G-5, G-6 |
+| 17/12 | Campagne B : dossier de clés prioritaires et procédure de relecture | researcher | Sonnet 5.5 (frontmatter) | frontmatter | — | 48 clés, 174 individus candidats (hors dépôt) |
+| 17/12 | Campagne A, lot A1 : 76 cas ciblés et attendus | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/plunit/donnees_campagne_a/ksa_cas.pl` |
+| 17/12 | Campagne A, lot A3 : oracle O1 étendu | python-engineer | Sonnet 5.5 (rapport) | frontmatter | — | MO1 à MO5 tués |
+| 17/12 | Campagne A, lot A4 : oracle sémantique O2 | python-engineer | Sonnet 5.5 (rapport) | frontmatter | — | `tests/oracle/oracle_monde_t2.py`, sans lecture du noyau ni de O1 |
+| 17/12 | Campagne A, lot A2 : module de K, générateurs, export, harnais | prolog-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | `tests/plunit/campagne_a/` |
+| 17/12 | Campagne A, lot A5 : mutations | test-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | MN12 survivant, cas séparateur proposé |
+| 17/12 | Campagne A, lot A6 : couche compilée | prolog-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | défaut G-8 trouvé (escalade) |
+| 17/12 | G-8 : correctif du qualifier et test | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | PR #60 ; revue ciblée de l'orchestrateur sur le diff |
+| 17/12 | Campagne A : adjudication INV-X2 appliquée, KSA-2 | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | couche C scindée ; cas `f4_09` |
+| 17/12 | Campagne A, lot A7 : mesures | test-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | `docs/mesures/CAMPAGNE_A_1712.md` |
