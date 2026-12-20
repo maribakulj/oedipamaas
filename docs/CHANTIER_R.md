@@ -277,6 +277,21 @@ existaient avant l'amendement 3 avec autant ou plus de codes.
   désormais ancré). Le banc R ne contient aucune de ces formes en C1 : sa mesure ne change pas. Les tests d'acceptation
   sont inchangés et verts.
 
+**Amendement 4 bis (orchestrateur, 20/12, après revue ciblée : `/mnt/project-files/revues_2012/REVUE_AMENDEMENT4.md`).**
+L'amendement 4 doit être **strictement soustractif** : sous ancrage requis, l'ensemble des entités et relations ancrées
+avec l'amendement est inclus dans celui de la base sans amendement, sur toute entrée.
+- **Conjoint.** Le conjoint d'une entité de Np ne garde l'ancrage du pont que si la tête était elle-même une graine
+  avant l'amendement (hors sujet œuvre d'un pont, hors portée de récit), à chaque maillon (« À gauche, l'image et le
+  texte montrent un lion » : texte reste `non_ancre`).
+- **Coréférence.** La fermeture par apposition ou copule n'ajoute pas à Np une entité qui est elle-même une ancre de
+  base (« On voit un lion, image de la force » : lion reste `represente` ; « Portrait de Louis XIV, image du pouvoir
+  absolu » : Louis XIV reste `represente`). Le denarius, ancré par rien, reste dans Np.
+- **study, étude, sketch, esquisse** sont dans Np seulement : ils deviennent `non_ancre` mais ne créent aucune ancre
+  (« Study of a lion. » reste à 0 code ; « Vasari a écrit une étude du siège de Florence » : rien d'ancré).
+- **Test de monotonie** : sur un corpus fixé (phrases des tests D0-b et D-r, contre-exemples de la revue), l'ancrage
+  avec amendement est inclus dans l'ancrage de la base (commit de fusion avec main, interpretation.pl sans
+  amendement).
+
 **Mesure sur de vraies notices** (`/home/user/donnees/etudes/chantier_r_2012/`, privé ; empreintes et protocole
 archivés). 240 textes tirés avec une graine fixée : Cleveland Museum of Art (CC0, anglais) et Joconde (Licence
 Ouverte 2.0, français), 40 par langue et par strate : cartel (substitut : courte description), notice, description
