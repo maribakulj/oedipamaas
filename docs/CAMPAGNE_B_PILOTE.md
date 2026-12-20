@@ -223,6 +223,8 @@ procédure, question à la propriétaire quand le dossier est prêt).
 
 ## 7. Questions regroupées pour la propriétaire (aucune ne bloque les autres travaux)
 
+> **Tranchées le 20/12** (registre, section XIV) : voir le § 9. Le texte ci-dessous est gardé tel qu'il a été soumis.
+
 - **Q-B1. Mesure d'un postulat de portée.** Faut-il estimer, sur des descriptions réelles, la part des occurrences d'une
   clé dont le référent sort de la portée, et publier cette estimation à côté du postulat ? (a) oui, comme instrument de
   diagnostic, sans effet sur le fondement (recommandé) ; (b) non ; (c) oui, et une portée dont l'estimation passe un seuil
@@ -240,7 +242,7 @@ procédure, question à la propriétaire quand le dossier est prêt).
 
 ## 8. Données et reproduction
 
-| contenu | chemin local (`/home/user/donnees/campagne_b_1912/`) | archivé sur `donnees/banc-graphes` (`etudes_1912/campagne_b_1912/`, commit `1d7f96c2`) |
+| contenu | chemin local (`/home/user/donnees/campagne_b_1912/`) | archivé sur `donnees/banc-graphes` (`etudes_1912/campagne_b_1912/`, commits `1d7f96c2` et `417cd073` ; voir § 9.6) |
 |---|---|---|
 | échantillon réel, manifeste, liste d'exclusion | `corpus/`, `outils_corpus/` | manifeste, licences, liste d'exclusion et scripts ; **aucun texte** : ni Joconde (Q-B4), ni Cleveland et AIC (la branche déclare dans `NOTICES.md` ne contenir aucune suite de 12 mots commune avec des notices de musées) ; les fichiers filtrés ou retirés sont décrits, avec empreinte et régénération, dans `NON_ARCHIVES.md` |
 | diagnostic D1 à D4 | `diagnostic_noms/` | oui |
@@ -253,3 +255,77 @@ UDPipe 1, sans registre C14) ; non archivée, régénérable par `diagnostic_nom
 Observations hors périmètre, gardées : la segmentation d'UDPipe dépend du lot (lecture un texte par appel) ; la commande
 complète `commande.pl` consomme environ 4 Go par processus et dépasse sa pile vers 120 à 170 documents (contournement par
 blocs de 50 dans la mesure `hyp`).
+
+## 9. Arbitrages du 20/12 et compléments de méthode
+
+Les décisions sont inscrites au registre (`REGISTRE_DECISIONS.md`, section XIV) ; ce paragraphe dit seulement comment la
+campagne B les applique.
+
+### 9.1 Les cinq axes, appliqués à la campagne B
+
+| axe (arbitrage du 20/12, § 1) | ce qui le touche dans la campagne B | ce qui ne suffit pas à le régler |
+|---|---|---|
+| fidélité de la compilation au libellé et à la notation contextualisée | D2 (clés parasites), D3 (lettres doublées) | qu'une notation soit compilable |
+| fidélité de la représentation du texte | D1b (minuscules), D1c (« of / de »), clé v2 (D1a, D4) | qu'un nom soit lu |
+| validité formelle de la conclusion | portée et postulat de portée (§ 5) ; INV-X3, INV-X4 | qu'une liste soit relue |
+| pertinence empirique du code | rôle des noms (§ 3.3) ; mesure des référents hors portée (Q-B1) | une clôture, même attestée |
+| exploitabilité pour l'entraînement | fondement `postulat` de toute exhaustivité compilée ; F-1 (réserves) | une fréquence observée |
+
+Chaque mesure de la campagne déclare l'axe qu'elle mesure ; une amélioration sur un axe n'est jamais reportée sur un autre.
+
+### 9.2 Q-B1 : référents hors portée (diagnostic seulement)
+
+- **Objet** : pour une famille relue et une portée P, la proportion des occurrences réelles d'une clé dont le référent est
+  hors de P (« Joseph » désignant un donateur, un roi, un peintre ; « Jupiter » désignant la planète).
+- **Protocole** : tirage seedé des occurrences de la clé dans l'échantillon réel (§ 2), stratifié par langue et par
+  institution ; jugement du référent par deux agents isolés qui ne voient ni le moteur ni la fiche, adjudication à
+  l'aveugle des désaccords ; intervalle de Wilson (ou exact si l'effectif est petit) publié avec l'effectif ; résultat du
+  premier lecteur publié aussi.
+- **Ce que la mesure n'est pas** : une attestation d'exhaustivité, ni un critère qui change le fondement du postulat de
+  portée (§ 5.3). **Ne pas observer de référent hors portée dans un échantillon ne prouve pas qu'il n'y en a pas** : on
+  publie la borne haute de la proportion, jamais « aucun ».
+- Faite après la relecture du pilote (la portée doit être écrite par le relecteur, pas par l'instrument).
+
+### 9.3 Q-B2 : levée ciblée de l'exclusion des lettres doublées
+
+- **Périmètre** : notations de type `individu` et `recit` dont la lettre doublée est le seul obstacle (variante V1 du
+  diagnostic : 2 772 lignes). Classes, genres et scènes restent exclus.
+- **Analyse de fidélité avant la levée**, ligne par ligne ou par classe d'équivalence :
+  1. la requête compilée dit-elle ce que disent le libellé **et** la notation contextualisée (la lettre doublée a un sens :
+     11HH = sainte) ? Un nom porté par une seule notation (11HH(BARBARA) sans 11H(BARBARA)) : le trait n'ajoute rien à
+     l'individu ;
+  2. un nom porté à la fois par 11H(X) et 11HH(X), ou dont la clé couvre des individus de sexes différents (ANNE,
+     CHRISTINE / CHRISTIAN), ou un récit dont le libellé ne nomme pas la sainte : le trait distingue ; **`partielle`** avec
+     la raison `lettre_doublee_trait_implicite` ;
+  3. un cas indéterminé : **`partielle`**.
+- **Compilable n'est pas fidèle, fidèle n'est pas qualifié.** La levée change seulement le statut de compilation ; la
+  qualification d'une famille de notations reste celle de sa propre campagne. L'analyse de fidélité reçoit une revue
+  ciblée (modification de la compilation qui alimente le codage).
+
+### 9.4 Lots de correction
+
+- **Lot 1** (D2 : règles R-C et R-K ; D1b : majuscule exigée) : spécifié d'après le diagnostic, implémenté, testé
+  d'après la spécification par un autre agent, revu ; mesuré avant et après sur l'échantillon réel et sur le banc de
+  développement, sur un ensemble commun de textes dont l'exécution est complète ; résultats défavorables gardés.
+- **Clé v2** (D1a, D4) : inventaire des collisions (INV-N1 : rapportées, pas fusionnées), reconstruction versionnée de
+  tous les index, clé v1 gardée pour T1/T2 et pour les états historiques ; une base porte la version de sa clé dans son
+  manifeste.
+- **D1c** après la clé v2, mesuré sur la prose réelle avant adoption.
+
+### 9.5 Clôtures
+
+La portée explicite est confirmée (§ 5). Raisonner **relativement** à une portée dans le noyau, sans supposer son
+extension globale, est une étude à terme : elle n'est pas engagée avant la mesure d'utilité du pilote. D'ici là, le
+§ 5.2 (portée dans K, postulat de portée affiché, noyau inchangé) est la seule représentation.
+
+### 9.6 Pilote (Q-B3) et données (Q-B4)
+
+- La relecture de Joseph et de Jupiter (Zeus) est préparée **après le lot 1** : les fiches sont régénérées sur la base
+  corrigée (nouvelle version, l'ancienne gardée) ; la propriétaire désigne les relecteurs quand le dossier est prêt.
+- Q-B4 appliquée le 20/12 : textes Cleveland (CC0) et AIC (CC BY 4.0, attribution) archivés publiquement dans des
+  fichiers séparés par licence, avec provenance et licence par ligne, et une exception datée dans `NOTICES.md` de la
+  branche de données (commit `417cd073`) ; textes Joconde en conservation privée seulement (licence de réutilisation
+  incertaine), avec identifiants, empreintes et recette de récupération en public. Archive privée complète (campagne,
+  base compilée, ressources brutes) dans le dossier privé du projet ; **restauration vérifiée** dans un dossier neuf :
+  319 fichiers, 0 écart, base rechargée par SWI-Prolog.
+
