@@ -1368,6 +1368,25 @@ est_dans(Liste, X) :- memberchk(X, Liste).
 % la ligne N-L de la sonde
 ligne_sonde(Ts, N, L, C) :- member(ligne(_, N, L, C), Ts), !.
 
+% Adjudication de l'orchestrateur du 20/12 (C24, § 12 de docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md). Le détecteur C24 est évalué après
+% C14 (corriger_lot3) : la ligne 25F72(SQUID) fr (« + apothéose, déification »), désignée par RES-0001, est compilee à l'étape de C14, qui la
+% rend partielle (defaut_de_ressource), puis C24 lui ajoute parenthese_non_lue ; sans registre elle n'est partielle que par C24. Elle n'est donc
+% plus un passage compilee -> partielle imputable à C14 seule (la sonde « sans » la compte déjà partielle), mais elle garde ses raisons et
+% reçoit en plus celle de C14. Cette exception est l'UNIQUE ligne de ce cas : ses raisons sans registre sont exactement [parenthese_non_lue(_)],
+% son statut est partielle des deux côtés, tout le reste est identique, et ses raisons avec registre sont celles de sans plus une raison
+% defaut_de_ressource(Id) par entrée qui la désigne.
+ligne_c24_puis_c14('25F72(SQUID)', fr).
+
+ligne_partielle_par_c24_puis_c14(Retenus,
+                                 compilation(N, L, T, S, Ne, partielle, Rs0, Fa),
+                                 compilation(N, L, T, S, Ne, partielle, Rs1, Fa)) :-
+    ligne_c24_puis_c14(N, L), ids_de(Retenus, N, L, Ids), Ids \== [],
+    Rs0 = [parenthese_non_lue(_)],
+    findall(defaut_de_ressource(I), member(I, Ids), Nv), append(Rs0, Nv, At), msort(At, A1), msort(Rs1, A2), A1 == A2.
+
+% l'ensemble des passages de l'ancienne chaîne (sans C24) : les passages d'aujourd'hui et la ligne que C24 sort de l'ensemble
+ancien_ensemble_avant_c24(Passages, Ligne, Ancien) :- sort([Ligne|Passages], Ancien).
+
 :- begin_tests(c14_base_registre, [condition(base_et_registre), setup(preparer_sondes)]).
 
 test(le_registre_de_la_base_est_charge_ou_son_absence_declaree_sinon_erreur) :-
@@ -1388,6 +1407,7 @@ test(chaque_ligne_suit_la_regle_c14_et_s1_seules_les_designees_et_les_importees_
     forall(member(ligne(_, N, L, C0), TsS),
            (   ligne_sonde(TsA, N, L, C1)
            ->  (   verifier_ligne(prudent, Retenus, Cles, C0, C1) -> true
+               ;   ligne_partielle_par_c24_puis_c14(Retenus, C0, C1) -> true
                ;   format(user_error, "ligne ~w ~w :~n  sans ~q~n  avec ~q~n", [N, L, C0, C1]), fail )
            ;   format(user_error, "ligne ~w ~w absente de la sonde avec registre~n", [N, L]), fail )).
 
@@ -1402,10 +1422,26 @@ test(les_lignes_qui_passent_de_compilee_a_partielle_sont_celles_de_la_specificat
     sort(['25F72(SQUID)'-fr|Racines0], Anciennes),
     partition(est_dans(Anciennes), Passages, Anciens, Autres), length(Anciens, NAnc), length(Passages, NP),
     % § 8 : 40 lignes fr (39 racines 95B(NOM) et 25F72(SQUID)) ; décision du 15/12 : « 42 lignes » avec les deux lignes 25G3(ORANGE-TREE) fr
-    % de l'index : une même ligne (25G3(ORANGE-TREE), fr) écrite deux fois dans l'index, soit 41 lignes DISTINCTES (la sonde en compte une par ligne)
-    (   NAnc == 40, NP == 41 -> true
+    % de l'index : une même ligne (25G3(ORANGE-TREE), fr) écrite deux fois dans l'index, soit 41 lignes DISTINCTES (la sonde en compte une par ligne).
+    % Adjudication du 20/12 (C24) : le passage C14 se définit sur les lignes compilee SANS registre dans la chaîne complète, C24 comprise. La ligne
+    % 25F72(SQUID) fr (« + apothéose, déification ») porte parenthese_non_lue par C24 même sans registre : elle n'est plus compilee sans registre,
+    % donc plus un passage imputable à C14 seule. L'ancien compte (41 passages, dont 40 de l'ancien ensemble) devient 40 (dont 39) ; la différence
+    % est cette seule ligne, vérifiée ci-dessous (et non seulement par le nombre).
+    (   NAnc == 39, NP == 40 -> true
     ;   format(user_error, "passages (~d, dont ~d de l'ancien ensemble) : ~q~n", [NP, NAnc, Passages]) ),
-    assertion(NAnc == 40), assertion(NP == 41),
+    assertion(NAnc == 39), assertion(NP == 40),
+    % la différence avec l'ancien compte (40 / 41) est EXACTEMENT 25F72(SQUID) fr : partielle sans registre pour la seule raison C24, partielle avec
+    % registre, avec ses raisons plus celles de C14 ; c'est la seule ligne déjà non compilee sans registre dont les raisons changent avec le registre
+    ligne_c24_puis_c14(NS, LS),
+    ligne_sonde(TsS, NS, LS, CS0), ligne_sonde(TsA, NS, LS, CS1),
+    assertion(ligne_partielle_par_c24_puis_c14(Retenus, CS0, CS1)),
+    assertion(\+ memberchk(NS-LS, Passages)),
+    ancien_ensemble_avant_c24(Passages, NS-LS, AncienPassages), length(AncienPassages, NPAncien),
+    assertion(NPAncien == 41),
+    partition(est_dans(Anciennes), AncienPassages, AnciensAvantC24, _), length(AnciensAvantC24, NAncAvant), assertion(NAncAvant == 40),
+    findall(N1-L1, ( member(ligne(_, N1, L1, compilation(_, _, _, _, _, St0, Rs0b, _)), TsS), St0 \== compilee,
+                     ligne_sonde(TsA, N1, L1, compilation(_, _, _, _, _, _, Rs1b, _)), Rs0b \== Rs1b ), Changees0),
+    sort(Changees0, Changees), assertion(Changees == [NS-LS]),
     forall(member(_-L, Anciens), assertion(L == fr)),
     forall(member(N-L, Autres),
            (   member(N-L-Id-_, Retenus), memberchk(Id, ['RES-0119', 'RES-0120', 'RES-0125']) -> true
