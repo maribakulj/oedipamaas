@@ -122,6 +122,51 @@ notation, clés comprises). Une correspondance ne change aucun statut.
   la référence reste l'ensemble de ces sujets (P921 et P180 séparés dans la clé) ; n cible 200, sinon le maximum, dit.
   Les titres égaux à un libellé de L2 sont comptés à part (circularité).
 
+## 7 ter. Décisions du 20/12 (orchestrateur) après la revue ciblée de A⁻
+
+Arbitrages de l'orchestrateur sur les constats de la revue (B1 à B3, C1 à C5, lectures b, g, h). Ils précisent le § 4,
+le § 5 et le § 7 bis dans le sens prudent et l'emportent sur le § 9 là où ils diffèrent. La mesure X-norm faite sur la
+table v2 est gardée telle quelle.
+
+- **D1 (B1, lecture b). Un nom de personnage ne désigne jamais un épisode.** Si la forme normalisée égale un nom de
+  personnage de la table (clé Iconclass d'une notation `11H(NOM)` ou `11HH(NOM)`, ou libellé L1 ou L2 d'une telle
+  notation, la notation de personnage elle-même et non une notation qui la prolonge), seules des notations de
+  personnage sont retenues : `designation_partielle(nom_seul)` s'il y en a une, `ambigu` entre personnages s'il y en a
+  plusieurs. Toute autre notation qui porterait le même libellé (un épisode, une scène, `83(...)`) est écartée pour
+  cette déclaration. La règle s'applique avant l'égalité de libellé.
+- **D2 (lecture b, portée de « seul nom propre »).** Pour la seule comparaison avec les noms de personnage : un préfixe
+  initial `saint`, `sainte`, `st`, `st.`, `ste` est retiré, et les accents sont ôtés des deux côtés (« Saint Jérôme »,
+  « Saint Jerome » → `jerome`, égale la clé `JEROME`). La provenance d'une égalité avec la clé porte la langue de la
+  déclaration (fr ou en ; le schéma du § 6 n'admet pas d'autre valeur), la source `iconclass` et la clé comme libellé.
+- **D3 (B3). Référence nue.** Une déclaration entière lue comme référence (« Daniel 6 ») ne vaut `declare` que pour la
+  déclaration `sujet`. Dans `titre` et `titre_texte`, seule une parenthèse de référence finale (règle 4 du § 4) compte ;
+  une référence nue y est traitée comme une chaîne ordinaire.
+- **D4 (C1). Conflit entre référence et libellé.** Si la forme restante, après retrait de la parenthèse de référence,
+  désigne des notations dont aucune n'est égale, ancêtre ou descendante d'une notation de la référence, il n'y a pas de
+  `declare` : le statut est `ambigu` sur l'union des notations. `declare` exige une forme restante vide, non
+  désignante, ou compatible.
+- **D5 (C2, lecture g). L2 ne garde que des notations de L1.** Une ligne L2 dont la notation est absente de L1 (modèle
+  `(+…)`, casse non canonique, notation inconnue) est exclue et comptée par motif au manifeste.
+- **D6 (B2, lecture h). Classes d'œuvre fermées par sous-classes.** Un élément est une œuvre si l'une de ses classes P31
+  est égale ou sous-classe (P279*) d'« œuvre d'art visuel » (Q4502142) ou de l'une des 17 classes de la liste du
+  § 7 bis. La liste des classes d'œuvre effectivement rencontrées dans l'extrait est calculée une fois par une requête
+  reproductible, figée dans un fichier avec son empreinte, et passée à `construire_table.pl` par
+  `--classes-oeuvre FICHIER` ; le manifeste de table écrit le fichier, son empreinte et les comptes par classe. Sans
+  l'option, la liste intégrée de 17 QID s'applique et le manifeste l'écrit (« liste intégrée, P31 direct »). La liste
+  se fixe d'après l'extrait seul, jamais d'après les résultats d'une mesure.
+- **D7 (C3). Correspondances.** Deux lots sans document commun : erreur, code 2, rien n'est écrit. Les figures en
+  erreur ou sans code sont comptées au manifeste.
+- **D8 (C4). Entrées protégées.** Chaque commande refuse (code 2) une sortie, ou un manifeste de sortie, dont le chemin
+  réel est celui d'une de ses entrées. L'empreinte d'entrée du manifeste est calculée avant toute écriture.
+- **D9 (R1). `ambigu` garde son fondement** : les règles appliquées (`regles`) et la référence lue, s'il y en a une,
+  restent dans la sortie.
+- **D10 (R2). Hiérarchie** : une notation suivie d'une seconde clé (`25F23(LION)(+12)`) descend de `25F23(LION)`.
+- **D11 (R5 à R7).** Le manifeste de table porte l'empreinte du fichier de requête de l'extrait ; un test vérifie la
+  liste intégrée contre le manifeste v2 de l'extrait ; les documents dont un texte est ignoré faute de genre sont
+  comptés au manifeste de lot.
+- **Reste noté, non corrigé (R3).** `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre
+  (« … by Night »). La désignation reste sous hypothèse ; le point sera mesuré avant d'être changé.
+
 ## 8. Critères d'acceptation (fixés avant l'implémentation)
 
 - S1. **Processus séparé** : la commande de figure ne charge aucun module du canal (`prolog_xref` sur ses imports) ;
