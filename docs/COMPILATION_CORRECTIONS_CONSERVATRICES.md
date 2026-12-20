@@ -856,3 +856,12 @@ Les types `individu` et `recit` ne sont pas corrigés : la description n'y est q
 `tests/plunit/test_c24_parenthese_gabarit_spec.pl` (écrit avant l'implémentation, d'après la spécification) : des lignes écrites à la main, des générateurs à graine, la liste figée, l'index
 complet et le chemin `compiler_avec_voisins/3` (les groupes qui demandent la base sont sautés sans `OEDIPAMAAS_BASE`). Limite : la garde est celle de scene et classe, la partie 1 seule ; les mots
 de la parenthèse ne sont pas lus, la raison dit seulement qu'ils ne le sont pas.
+
+### 12.5 Interaction avec C14 (adjudication de l'orchestrateur, 20/12)
+
+C24 s'applique après C14. Une ligne `gabarit` que C14 seule faisait passer de `compilee` à `partielle` peut désormais être
+`partielle` sans registre, par C24 : c'est le cas, et le seul, de `25F72(SQUID)` fr (« + apothéose, déification »). Elle
+n'est plus comptée comme un passage dû à C14 (40 passages au lieu de 41 ; 39 au lieu de 40 sur l'ancien ensemble) ; avec
+le registre, elle garde la raison de C24 et reçoit en plus celle de C14. `tests/plunit/test_defauts_ressource.pl` le
+vérifie ligne à ligne, avec l'ancien et le nouveau compte. La règle « une compilation déjà partielle est inchangée,
+raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un détecteur postérieur s'ajoutent.
