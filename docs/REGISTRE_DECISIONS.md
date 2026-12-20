@@ -879,7 +879,7 @@ date (`ORI-20`, `INT-20`…). Pas de nouveaux numéros F-, comme aux § XII et X
   (Q-R5).
 
 ### EXT-20. Comparaisons externes et objectif de production
-- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée ; partie « comparaisons » remplacée par EXT-20b (§ XV).
 - Préparer un banc comparable de codage libre qui confronte Œdipamaas à des approches simples : appui lexical direct,
   BM25, recherche dense, classement contextuel, éventuellement codage direct par LLM hors ligne. Il ne s'agit pas de les
   substituer au moteur, mais de mesurer ce qu'apportent le raisonnement formel, la traçabilité et la qualification des
@@ -902,6 +902,51 @@ date (`ORI-20`, `INT-20`…). Pas de nouveaux numéros F-, comme aux § XII et X
 - Les travaux conformes avancent en parallèle sans attendre de nouveaux arbitrages. Ne sont soumises à la propriétaire
   que les questions qui modifient une garantie, introduisent un risque méthodologique important, engagent une dépense
   ou nécessitent une décision juridique ou scientifique véritable.
+
+## XV. Recentrage scientifique et politique d'intégration (20/12, soir)
+
+Message de la propriétaire du 20/12 au soir (« Recentrage scientifique et nouvelle politique d'intégration »).
+
+### OBJ-20. Objet du projet
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- Œdipamaas n'a pas pour objectif de concurrencer les LLM généralistes sur la classification automatique de textes.
+  Son objet reste la formalisation des définitions d'Iconclass, leur interprétation logique et la détermination des
+  conditions sous lesquelles un texte satisfait ces définitions.
+- Sa valeur : le caractère explicite, inspectable, reproductible et modifiable de ses connaissances et de ses
+  raisonnements, ses capacités d'abstention, et la production d'annotations justifiées à faible coût computationnel.
+  **Ne pas transformer le projet en compétition de performances brutes contre des modèles neuronaux.**
+
+### EXT-20b. Comparaisons externes (remplace en partie EXT-20)
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée. **Remplace** la partie « comparaisons » d'EXT-20.
+- La comparaison avec un LLM est facultative et secondaire ; pas de chantier spécifique coûteux à ce stade.
+- Les comparaisons lexicales simples sont conservées quand elles isolent l'apport réel du raisonnement.
+- **R7 est supprimé comme condition suspensive de qualification** : une famille d'annotations fiable ne devient pas
+  invalide parce qu'un autre système obtient de meilleures performances. Le protocole du banc comparatif (#68) est
+  corrigé en conséquence.
+- Le reste d'EXT-20 (familles prioritaires pour la production, qualification renforcée séparée, courbes
+  précision-couverture, critères fixés avant la mesure) est maintenu.
+
+### PERF-20. Performances computationnelles
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- Mesurer les performances réelles d'Œdipamaas, indépendamment des LLM : temps CPU et temps total par document ; débit
+  en traitement par lots ; mémoire ; coût de la compilation initiale ; coût du lecteur, du noyau et de la sélection,
+  séparément ; effets de la parallélisation, de l'indexation et de la mise en cache ; annotations justifiées par unité
+  de temps ; coût estimé par millier d'annotations exploitables.
+- Traiter des corpus patrimoniaux massifs sans dépendance à des GPU est un objectif à part entière.
+
+### INT-20b. Politique d'intégration
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée. **Remplace** la consigne générale « ne pas fusionner
+  automatiquement » (`CLAUDE.md`, PR).
+- Une PR est intégrée dès que : les tests pertinents passent sur une version actualisée de `main` ; la revue nécessaire
+  est terminée, sans point bloquant ; les invariants et décisions scientifiques existants sont respectés ; les résultats
+  et leurs limites sont documentés.
+- Corrections conservatrices, outils indépendants, documentations et résultats expérimentaux n'attendent pas
+  inutilement un arbitrage humain. Une expérimentation négative ou inachevée peut être intégrée si son statut est
+  documenté. **Fusionner un rapport ne certifie pas ses conclusions.**
+- Une PR ne reste ouverte que pour une raison explicite : test en échec, défaut identifié, dépendance non résolue ou
+  arbitrage conceptuel réellement nécessaire.
+- L'intégration est centralisée dans un seul fil, pour éviter les conflits entre agents ; `main` est vérifiée après
+  chaque fusion. La propriétaire n'autorise plus individuellement chaque opération d'intégration ordinaire.
 
 ---
 
