@@ -48,18 +48,23 @@ main :-
 options([], []).
 options(['--ksa1'|T], [ksa1|O]) :- !, options(T, O).
 options(['--generes'|T], [generes|O]) :- !, options(T, O).
+options(['--ksa4'|T], [ksa4|O]) :- !, options(T, O).
 options(['--sortie', D|T], [sortie(D)|O]) :- !, options(T, O).
 options(['--n', A|T], [n(N)|O]) :- !, ( atom_number(A, N), integer(N), N > 0 -> true ; domain_error(entier_positif, A) ), options(T, O).
 options(['--graines', A|T], [graines(Gs)|O]) :- !,
     atomic_list_concat(Parts, ',', A), maplist([P, G]>>( atom_number(P, G), integer(G) ), Parts, Gs), options(T, O).
 options(['--familles', A|T], [familles(Fs)|O]) :- !, atomic_list_concat(Fs, ',', A),
-    ksa_familles(Tous), ( forall(member(F, Fs), memberchk(F, Tous)) -> true ; domain_error(familles_de_ksa, A) ), options(T, O).
+    ksa_familles_ksa4(Tous), ( forall(member(F, Fs), memberchk(F, Tous)) -> true ; domain_error(familles_de_ksa, A) ), options(T, O).
 options([X|_], _) :- domain_error(option_de_ksa_cli, X).
 
 opt(Opts, Cle, Val, Defaut) :- T =.. [Cle, Val0], ( memberchk(T, Opts) -> Val = Val0 ; Val = Defaut ).
 
 graines_de(Opts, Gs) :- ksa_graines(G0), opt(Opts, graines, Gs, G0).
-familles_de(Opts, Fs) :- ksa_familles(F0), opt(Opts, familles, Fs, F0).
+% KSA-3 par défaut (f1 à f10) ; `--ksa4` : KSA-4 = KSA-3 + f8i (amendement du 20/12, § 3.3) ; `--familles` : la liste donnée (f8i admise)
+familles_de(Opts, Fs) :-
+    (   memberchk(familles(Fs0), Opts) -> Fs = Fs0
+    ;   memberchk(ksa4, Opts) -> ksa_familles_ksa4(Fs)
+    ;   ksa_familles(Fs) ).
 n_de(Opts, F, N) :- ( memberchk(n(N0), Opts) -> N = N0 ; ksa_effectif(F, N) ).
 
 % --- les commandes ---------------------------------------------------------------------------------------------------------
@@ -139,7 +144,8 @@ couverture_json(Opts, Texte) :-
               ksa_couverture(Fam, G, N, Couv), couv_json(Couv, Famille) ),
             Items),
     ksa_seuil_couverture(Seuil), format(string(SeuilS), "~w", [Seuil]),
-    with_output_to(string(Texte), json_ecrire(current_output, obj([jeu-"KSA-2", seuil-SeuilS, couvertures-Items]))).
+    ksa_jeu_de_familles(Fs, Jeu), atom_string(Jeu, JeuS),
+    with_output_to(string(Texte), json_ecrire(current_output, obj([jeu-JeuS, seuil-SeuilS, couvertures-Items]))).
 
 couv_json(couv(Fam, G, N, Valides, Invalides, Flags, SousSeuil, Bornes),
           obj([famille-FamS, graine-G, n-N, valides-Valides, invalides-Invalides, depassent_les_bornes-Bornes,
@@ -222,13 +228,19 @@ manifeste(D, Opts, Fichiers, Empreintes) :-
     current_prolog_flag(version, V), format(string(VS), "~w", [V]),
     ( git_head(Head) -> true ; Head = "indisponible" ),
     findall(FS, ( member(Fam, Fs), atom_string(Fam, FS) ), FamS),
+    ksa_jeu_de_familles(Fs, Jeu), atom_string(Jeu, JeuS), jeu_anterieur_json(Jeu, Anterieur),
     findall(N, ( member(F2, Fs), n_de(Opts, F2, N) ), Ns),
     with_output_to(string(T),
         json_ecrire(current_output,
-                    obj([jeu-"KSA-2", jeu_anterieur-obj([jeu-"KSA-1", date-"2026-12-17", sha256_ksa_cas-"654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9"]), format_export-FmtS, swi_prolog-VS, depot_head-Head, graines-Gs, familles-FamS, cas_par_famille_et_graine-Ns,
+                    obj([jeu-JeuS, jeu_anterieur-Anterieur, format_export-FmtS, swi_prolog-VS, depot_head-Head, graines-Gs, familles-FamS, cas_par_famille_et_graine-Ns,
                          fichiers_exportes-FJ, empreintes_des_cas-EJ, fichiers_du_code-CJ]))),
     directory_file_path(D, 'manifeste.json', FM), ecrire_texte(FM, T),
     format(user_error, "manifeste -> ~w~n", [FM]).
+
+% la chaîne des jeux antérieurs du manifeste : KSA-3 (inchangé) ; KSA-4 y ajoute KSA-3 en tête (les empreintes de KSA-3 sont celles de ses fichiers de cas, non changés)
+jeu_anterieur_json('KSA-3', obj([jeu-"KSA-2", date-"2026-12-17", sha256_ksa_cas-"ec035818d097de8055a957a963c4e6df725f5066fbaccaae30dd197cd6a6084e",
+                                 jeu_anterieur-obj([jeu-"KSA-1", date-"2026-12-17", sha256_ksa_cas-"654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9"])])).
+jeu_anterieur_json('KSA-4', obj([jeu-"KSA-3", date-"2026-12-19", jeu_anterieur-Anterieur])) :- jeu_anterieur_json('KSA-3', Anterieur).
 
 fichiers_du_code(Codes) :-
     ici(Ici), directory_files(Ici, Fs0), include([F]>>( file_name_extension(_, pl, F) ), Fs0, Fs1), msort(Fs1, Fs),

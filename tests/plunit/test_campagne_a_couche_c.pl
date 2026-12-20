@@ -3,9 +3,16 @@
 
     CE QUE CE FICHIER ÉTABLIT : la configuration oedipamaas/k/configs/synthetique_a.pl (mode complet) et synthetique_a_attestees.pl (mode attestees_seules) se
     construit par la commande du constructeur, sur l'extrait de la CI (tests/donnees_ci), et le K produit a la composition, les comptes, les fondements
-    (AFF-4), l'usage `tests` (AFF-5), l'absence de conflit F-2 compilé (G-1, G-7 : zéro STRUCTUREL, pas une mesure), la conformité à INV-X2 et la vue
+    (AFF-4), l'usage `tests` (AFF-5), les conflits F-2 compilés (REQUALIFIÉ (Q-A1 (a), 19/12) : les conflits déclarés de la configuration en `complet`, aucun en
+    `attestees_seules` ; ANCIEN ATTENDU : zéro STRUCTUREL, G-1/G-7), la conformité à INV-X2 et la vue
     croisée avec la couche I (le sous-ensemble constructible) que fixent les attendus du lot A1 : tests/plunit/donnees_campagne_a/ksa_cas.pl, section
     « LA COUCHE C ». Les attendus ne sont lus que dans ce fichier de données, jamais d'une sortie du constructeur ; ils ne sont pas modifiés ici.
+
+    Q-A1 (a), DÉCISION DU 19/12 (SPEC_QA1.md, règles Q1-1 à Q1-5) : le constructeur émet en `complet` les alias et distinctions d'individus proposés ou contestés (fondement
+    `hypothese(connaissance_non_attestee | connaissance_contestee, …)`) ; `attestees_seules` est inchangé ; une relation rejetée n'est jamais compilée. Les attendus de ce fichier
+    écrits sous G-1 (« aucun alias non attesté compilé », F-2 = 0 « par structure ») sont requalifiés : jeu KSA-3, ancien attendu gardé en trace (tests : « REQUALIFIÉ (Q-A1 (a),
+    19/12). ANCIEN ATTENDU : … » ; données : ksa_c_attendu_ancien/4, ksa_c_vue_ancien/2). Les nouveaux attendus sont écrits d'après la spécification et les statuts des relations
+    de la configuration (ksa_cas.pl), jamais d'après une sortie.
 
     CE QU'IL NE DIT PAS : que K est juste. Le K synthétique est d'ESSAI : ses jugements viennent de relecteurs d'essai (`fixture_campagne_a`,
     `fixture_campagne_b`), le manifeste porte usage(tests), et aucun code tiré de ce K n'est exploitable. Une clôture « attestée » est une attestation
@@ -99,6 +106,10 @@ egal_nombre(Titre, Attendu, Obtenu) :-
     ;   format(user_error, "~nECART ~w : attendu ~w, produit ~w (difference ~w)~n", [Titre, Attendu, Obtenu, Obtenu-Attendu]), fail ).
 
 compte(Mode, Nom, N) :- manifeste(Mode, M), memberchk(comptes(Nom, N), M).
+
+% les statuts dont les relations sont compilées dans un mode (Q1-1, Q1-2) : complet = toutes celles qui ne sont pas rejetées ; attestees_seules = les attestées
+statuts_visibles(complet, [attestee, proposee, contestee]).
+statuts_visibles(attestees_seules, [attestee]).
 
 % la classe d'un fondement (celle de ksa_c_vue/3)
 classe(attestee(_), attestee).
@@ -241,11 +252,27 @@ test(deux_cles_sont_aussi_des_lemmes_de_l_extrait_et_aucune_autre_cle_individuel
 % === les comptes de la compilation (A1, ksa_c_attendu/4) ========================================================================================
 test(compiler_designe_60, [forall(member(Mode, [complet, attestees_seules]))]) :-
     ksa_cas_t:ksa_c_attendu(compiler_designe, Mode, A, _), compte(Mode, compiler_designe, N), egal_nombre(compiler_designe(Mode), A, N).
-test(compiler_alias_8, [forall(member(Mode, [complet, attestees_seules]))]) :-
-    ksa_cas_t:ksa_c_attendu(compiler_alias, Mode, A, _), compte(Mode, compiler_alias, N), egal_nombre(compiler_alias(Mode), A, N).
-test(compiler_distincts_6, [forall(member(Mode, [complet, attestees_seules]))]) :-
-    ksa_cas_t:ksa_c_attendu(compiler_distincts, Mode, A, _), compte(Mode, compiler_distincts, N), egal_nombre(compiler_distincts(Mode), A, N).
-test(relations_d_individus_non_attestees_6_g1, [forall(member(Mode, [complet, attestees_seules]))]) :-
+% REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : compiler_alias = 8 dans les deux modes (test `compiler_alias_8` ; G-1 : seuls les alias attestés).
+% Nouvel attendu (Q1-1, Q1-2, Q1-5), compté sur les statuts de la configuration : complet 12 (8 attestés + 2 proposés + 2 contestés), attestees_seules 8.
+test(compiler_alias_12_en_complet_8_en_attestees_seules, [forall(member(Mode, [complet, attestees_seules]))]) :-
+    ksa_cas_t:ksa_c_attendu(compiler_alias, Mode, A, _), compte(Mode, compiler_alias, N), egal_nombre(compiler_alias(Mode), A, N),
+    statuts_visibles(Mode, SVs),
+    aggregate_all(count, ( ksa_cas_t:ksa_c_alias(_, _, St, _), memberchk(St, SVs) ), AttendusParStatut), egal_nombre(alias_par_statut(Mode), AttendusParStatut, N).
+% REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : compiler_distincts = 6 dans les deux modes (test `compiler_distincts_6`).
+% Nouvel attendu : complet 8 (6 attestées + 2 proposées), attestees_seules 6.
+test(compiler_distincts_8_en_complet_6_en_attestees_seules, [forall(member(Mode, [complet, attestees_seules]))]) :-
+    ksa_cas_t:ksa_c_attendu(compiler_distincts, Mode, A, _), compte(Mode, compiler_distincts, N), egal_nombre(compiler_distincts(Mode), A, N),
+    statuts_visibles(Mode, SVs),
+    aggregate_all(count, ( ksa_cas_t:ksa_c_distincts(_, _, St, _), memberchk(St, SVs) ), AttendusParStatut), egal_nombre(distincts_par_statut(Mode), AttendusParStatut, N).
+% nouveaux compteurs (Q1-5) : les faits compilés de fondement hypothese (alias : 2 proposés + 2 contestés ; distinctions : 2 proposées) ; 0 en attestees_seules
+test(compiler_alias_non_certains_4_en_complet_0_en_attestees_seules, [forall(member(Mode, [complet, attestees_seules]))]) :-
+    ksa_cas_t:ksa_c_attendu(compiler_alias_non_certains, Mode, A, _), compte(Mode, compiler_alias_non_certains, N), egal_nombre(compiler_alias_non_certains(Mode), A, N),
+    aggregate_all(count, ( ksa_cas_t:ksa_c_alias(_, _, St, _), St \== attestee, memberchk(St, [proposee, contestee]), Mode == complet ), Att), egal_nombre(alias_non_attestes_de_la_config(Mode), Att, N).
+test(compiler_distincts_non_certains_2_en_complet_0_en_attestees_seules, [forall(member(Mode, [complet, attestees_seules]))]) :-
+    ksa_cas_t:ksa_c_attendu(compiler_distincts_non_certains, Mode, A, _), compte(Mode, compiler_distincts_non_certains, N), egal_nombre(compiler_distincts_non_certains(Mode), A, N),
+    aggregate_all(count, ( ksa_cas_t:ksa_c_distincts(_, _, St, _), St == proposee, Mode == complet ), Att), egal_nombre(distincts_non_attestes_de_la_config(Mode), Att, N).
+% le sens du compteur est inchangé (Q1-5) : les relations non attestées RENCONTRÉES (2 alias proposés + 2 contestés + 2 distinctions proposées), compilées (complet) ou non
+test(relations_d_individus_non_attestees_6_sens_inchange, [forall(member(Mode, [complet, attestees_seules]))]) :-
     ksa_cas_t:ksa_c_attendu(compiler_relations_d_individus_non_attestees, Mode, A, _),
     compte(Mode, compiler_relations_d_individus_non_attestees, N), egal_nombre(non_attestees(Mode), A, N).
 test(exhaustivites_designation_non_conformes_0_adjudication_17_12, [forall(member(Mode, [complet, attestees_seules]))]) :-
@@ -269,38 +296,68 @@ test(aff4_une_cloture_par_les_deux_sources_est_comptee_deux_fois, [forall(member
     findall(L-C-N, ( member(L-C-_, Att), aggregate_all(count, member(exhaustif_designe_k(L, C, _), Ts), N) ), Obt),
     egal(sources_par_cloture(Mode), Att, Obt).
 
-% G-1 et G-7 : zéro conflit F-2 compilé, STRUCTUREL (le constructeur ne compile aucun alias ni aucune distinction non attestés) ; ce n'est pas une mesure
-test(zero_conflit_f2_compile_structurel, [forall(member(Mode, [complet, attestees_seules]))]) :-
+% REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : test `zero_conflit_f2_compile_structurel` : zéro conflit F-2 compilé dans les deux modes, STRUCTUREL (G-1 et G-7 : le constructeur ne compilait aucun
+% alias ni aucune distinction non attestés), le compte étant 0 + 0.
+% Nouvel attendu (Q1-1, Q1-2, Q1-4) : un conflit F-2 compilé est un alias non certain (fondement hypothese) dont les deux extrémités sont aussi reliées par une distinction CERTAINE
+% (fondement attestee) compilée. Leur nombre ne vient pas de la sortie mais des conflits DÉCLARÉS de la configuration (ksa_c_alias/4 conflit(_), 3 : 2 directs et 1 sur chemin) : en `complet`,
+% ces trois conflits sont compilés (les deux côtés sont émis, et admis : INV-K5 ne porte que sur les alias certains), en `attestees_seules` aucun (l'alias non certain est invisible).
+test(conflits_f2_compiles_egalent_les_conflits_declares_en_complet_et_aucun_en_attestees_seules, [forall(member(Mode, [complet, attestees_seules]))]) :-
     ksa_cas_t:ksa_c_attendu(conflits_f2_compiles, Mode, Attendu, _),
     termes_k(Mode, Ts),
-    % un conflit compilé serait un alias non certain (fondement qui n'est pas attestee/1) entre deux classes séparées par un distincts certain
-    aggregate_all(count, ( member(alias_k(U, V, _, _, _), Ts), member(fondement_k(alias(U, V), F), Ts), F \= attestee(_) ), NonCertains),
-    findall(P, ( ksa_cas_t:ksa_c_alias(U, V, _, conflit(_)), paire(U, V, P) ), Declares),
-    aggregate_all(count, ( member(alias_k(U, V, _, _, _), Ts), paire(U, V, P), memberchk(P, Declares) ), CompilesDeclares),
-    Obtenu is NonCertains + CompilesDeclares,
-    egal_nombre(conflits_f2_compiles(Mode), Attendu, Obtenu),
+    % l'attendu tiré de la configuration : tous les conflits déclarés en complet, aucun en attestees_seules
+    findall(P, ( ksa_cas_t:ksa_c_alias(U, V, _, conflit(_)), paire(U, V, P) ), Declares0), sort(Declares0, Declares),
+    (   Mode == complet -> length(Declares, AttenduConfig), AttenduPaires = Declares ; AttenduConfig = 0, AttenduPaires = [] ),
+    egal_nombre(attendu_data_contre_attendu_config(Mode), AttenduConfig, Attendu),
+    % le K : les alias non certains dont les extrémités sont aussi reliées par un distincts certain
+    findall(P, ( member(alias_k(U, V, _, _, _), Ts), member(fondement_k(alias(U, V), F), Ts), F \= attestee(_),
+                 member(distincts_k(X, Y, S, _, _), Ts), member(fondement_k(distincts(X, Y, S), attestee(_)), Ts), paire(X, Y, P), paire(U, V, P) ), Obtenus0),
+    sort(Obtenus0, Obtenus),
+    egal(paires_en_conflit_f2(Mode), AttenduPaires, Obtenus),
+    length(Obtenus, N), egal_nombre(conflits_f2_compiles(Mode), Attendu, N),
     ksa_cas_t:ksa_c_attendu(conflits_f2_declares, par_construction, 3, _),
-    length(Declares, 3).
-% les trois distinctions qui s'opposent aux alias non certains sont bien compilées (le côté certain du conflit existe ; le côté non certain, non : G-1)
-test(les_distinctions_des_conflits_declares_sont_compilees_pas_les_alias, [forall(member(Mode, [complet, attestees_seules]))]) :-
+    length(Declares, 3),
+    % les types déclarés : 2 directs, 1 sur chemin
+    findall(T, ksa_cas_t:ksa_c_alias(_, _, _, conflit(T)), Ts0), msort(Ts0, [chemin, direct, direct]).
+% les trois distinctions qui s'opposent aux alias non certains sont compilées dans les deux modes ; l'alias non certain n'est compilé qu'en complet, avec son fondement d'hypothèse
+% (la nature suit le statut : proposee -> connaissance_non_attestee, contestee -> connaissance_contestee)
+% REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : test `les_distinctions_des_conflits_declares_sont_compilees_pas_les_alias` : dans les deux modes la distinction est compilée et l'alias ne l'est JAMAIS (G-1).
+test(les_deux_cotes_des_conflits_declares_sont_compiles_en_complet_seule_la_distinction_en_attestees_seules, [forall(member(Mode, [complet, attestees_seules]))]) :-
     termes_k(Mode, Ts),
-    forall(ksa_cas_t:ksa_c_alias(U, V, _, conflit(_)),
-           (   ( member(distincts_k(U, V, _, _, _), Ts) ; member(distincts_k(V, U, _, _, _), Ts) ),
-               \+ member(alias_k(U, V, _, _, _), Ts), \+ member(alias_k(V, U, _, _, _), Ts) )).
+    forall(ksa_cas_t:ksa_c_alias(U, V, St, conflit(_)),
+           (   ( member(distincts_k(U, V, S, _, _), Ts), member(fondement_k(distincts(U, V, S), attestee(_)), Ts)
+               ; member(distincts_k(V, U, S, _, _), Ts), member(fondement_k(distincts(V, U, S), attestee(_)), Ts) ),
+               (   Mode == complet
+               ->  nature_hypothese(St, Nat),
+                   (   member(alias_k(U, V, _, _, _), Ts), member(fondement_k(alias(U, V), hypothese(Nat, _, _)), Ts)
+                   ;   member(alias_k(V, U, _, _, _), Ts), member(fondement_k(alias(V, U), hypothese(Nat, _, _)), Ts) )
+               ;   \+ member(alias_k(U, V, _, _, _), Ts), \+ member(alias_k(V, U, _, _, _), Ts) ) )).
+nature_hypothese(proposee, connaissance_non_attestee).
+nature_hypothese(contestee, connaissance_contestee).
 
-% le contenu : alias et distinctions compilés = les relations attestées (non les proposées ni les contestées) ; les désignations : 30 noms dans les 2 langues
-test(les_alias_compiles_sont_les_alias_attestes_seulement, [forall(member(Mode, [complet, attestees_seules]))]) :-
-    termes_k(Mode, Ts),
+% le contenu : alias et distinctions compilés = les relations de la vue du mode (Q1-1, Q1-2) ; les désignations : 30 noms dans les 2 langues
+% REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : test `les_alias_compiles_sont_les_alias_attestes_seulement` : alias compilés = alias attestés, dans les deux modes (« non les proposés ni les contestés »).
+% Nouvel attendu : complet = les 12 alias non rejetés (attestés, proposés, contestés) ; attestees_seules = les 8 attestés.
+test(les_alias_compiles_sont_les_non_rejetes_en_complet_et_les_attestes_en_attestees_seules, [forall(member(Mode, [complet, attestees_seules]))]) :-
+    termes_k(Mode, Ts), statuts_visibles(Mode, SVs),
     findall(P, ( member(alias_k(U, V, _, _, _), Ts), paire(U, V, P) ), Obt),
-    findall(P, ( ksa_cas_t:ksa_c_alias(U, V, attestee, _), paire(U, V, P) ), Att),
-    egal(alias_compiles(Mode), Att, Obt).
-test(les_distinctions_compilees_sont_les_distinctions_attestees_seulement, [forall(member(Mode, [complet, attestees_seules]))]) :-
-    termes_k(Mode, Ts),
+    findall(P, ( ksa_cas_t:ksa_c_alias(U, V, St, _), memberchk(St, SVs), paire(U, V, P) ), Att),
+    egal(alias_compiles(Mode), Att, Obt),
+    % le fondement de chaque alias compilé suit son statut : attestee -> attestee/1, proposee et contestee -> hypothese de la nature correspondante
+    forall(( ksa_cas_t:ksa_c_alias(U, V, St, _), memberchk(St, SVs) ),
+           (   member(fondement_k(alias(U, V), F), Ts),
+               (   St == attestee -> F = attestee(_) ; nature_hypothese(St, Nat), F = hypothese(Nat, _, conditions(toutes, essai)) ) )).
+% REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : test `les_distinctions_compilees_sont_les_distinctions_attestees_seulement` : distincts_k et distinction_individus_k = les distinctions attestées, dans les deux modes.
+% Nouvel attendu : complet = les 8 distinctions (6 attestées + 2 proposées) ; attestees_seules = les 6 attestées. Même ensemble pour distinction_individus_k (comme pour l'attestée, Q1-1).
+test(les_distinctions_compilees_sont_les_non_rejetees_en_complet_et_les_attestees_en_attestees_seules, [forall(member(Mode, [complet, attestees_seules]))]) :-
+    termes_k(Mode, Ts), statuts_visibles(Mode, SVs),
     findall(P, ( member(distincts_k(U, V, _, _, _), Ts), paire(U, V, P) ), Obt),
     findall(P, ( member(distinction_individus_k(U, V, _, _, _), Ts), paire(U, V, P) ), Obt2),
-    findall(P, ( ksa_cas_t:ksa_c_distincts(U, V, attestee, _), paire(U, V, P) ), Att),
+    findall(P, ( ksa_cas_t:ksa_c_distincts(U, V, St, _), memberchk(St, SVs), paire(U, V, P) ), Att),
     egal(distincts_compiles(Mode), Att, Obt),
-    egal(distinction_individus_compilees(Mode), Att, Obt2).
+    egal(distinction_individus_compilees(Mode), Att, Obt2),
+    forall(( ksa_cas_t:ksa_c_distincts(U, V, St, Src), memberchk(St, SVs) ),
+           (   member(fondement_k(distincts(U, V, Src), F), Ts),
+               (   St == attestee -> F = attestee(_) ; F = hypothese(connaissance_non_attestee, _, conditions(toutes, essai)) ) )).
 test(les_designations_sont_les_trente_noms_dans_chaque_langue_et_attestees, [forall(member(Mode, [complet, attestees_seules]))]) :-
     termes_k(Mode, Ts),
     findall(designe(L, C, I), member(designe_k(L, C, I, _), Ts), Obt),
@@ -381,13 +438,29 @@ test(une_cloture_attestee_cite_des_jugements_d_essai_une_postulee_aucun, [forall
            ;   true )).
 
 % === la vue de la couche C = la vue de la couche I restreinte au sous-ensemble constructible (contrôle croisé I/C) ===================================
+% REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU (KSA-2) : la vue de `complet` égalait la vue des relations ATTESTÉES seules (ksa_c_vue_ancien/2) ; elle comprend désormais les alias proposés
+% (hypothese(connaissance_non_attestee)), contestés (hypothese(connaissance_contestee)) et les distinctions proposées (hypothese(connaissance_non_attestee)). attestees_seules : inchangée.
 test(la_vue_de_la_couche_c_egale_la_vue_attendue_de_la_couche_i, [forall(member(Mode, [complet, attestees_seules]))]) :-
     termes_k(Mode, Ts), vue_compilee(Ts, Obt), attendue(Mode, Att),
     egal(vue_croisee(Mode), Att, Obt).
-% la vue par classe de fondement : aucun alias, distincts ni designe n'est une hypothèse (G-1, G-3, G-4)
-test(aucun_fait_d_individu_n_est_une_hypothese, [forall(member(Mode, [complet, attestees_seules]))]) :-
+% REQUALIFIÉ (Q-A1 (a), 19/12) : le test ci-dessous attend désormais la vue de KSA-3 (alias et distinctions proposés ou contestés en hypothèse, en complet). ANCIEN ATTENDU (KSA-2) : la vue ne
+% contenait que les alias et distinctions attestés (ksa_c_vue_ancien/2).
+% la vue par classe de fondement. REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : test `aucun_fait_d_individu_n_est_une_hypothese` : aucun alias, distincts ni designe n'est une hypothèse (G-1, G-3, G-4).
+% Nouvel attendu : les seules hypothèses sur des faits d'individus sont, en `complet`, les 4 alias non certains (2 proposés, 2 contestés) et les 2 distinctions proposées, avec la nature qui suit
+% le statut ; en `attestees_seules` aucune ; aucun designe n'est jamais une hypothèse (G-3, Q1-6 : les désignations restent attestées).
+test(les_hypotheses_d_individus_sont_les_relations_non_certaines_de_la_configuration_et_aucun_designe, [forall(member(Mode, [complet, attestees_seules]))]) :-
     termes_k(Mode, Ts), vue_compilee(Ts, Vue),
-    forall(( member(Fait-hypothese(_), Vue) ), Fait = exhaustif(designe(_, _))).
+    findall(alias(U, V)-hypothese(Nat), member(alias(U, V)-hypothese(Nat), Vue), Als0), sort(Als0, Als),
+    findall(distincts(U, V)-hypothese(Nat), member(distincts(U, V)-hypothese(Nat), Vue), Dis0), sort(Dis0, Dis),
+    (   Mode == complet
+    ->  findall(alias(U, V)-hypothese(Nat), ( ksa_cas_t:ksa_c_alias(U, V, St, _), St \== attestee, nature_hypothese(St, Nat) ), AttA0),
+        findall(distincts(U, V)-hypothese(connaissance_non_attestee), ksa_cas_t:ksa_c_distincts(U, V, proposee, _), AttD0)
+    ;   AttA0 = [], AttD0 = [] ),
+    sort(AttA0, AttA), sort(AttD0, AttD),
+    egal(alias_en_hypothese(Mode), AttA, Als), egal(distincts_en_hypothese(Mode), AttD, Dis),
+    forall(member(designe(_, _, _)-Cl, Vue), Cl == attestee),
+    % aucune autre hypothèse que celles-là et les clôtures proposées
+    forall(member(Fait-hypothese(_), Vue), ( Fait = alias(_, _) ; Fait = distincts(_, _) ; Fait = exhaustif(designe(_, _)) )).
 
 % === AFF-5 : l'usage ==============================================================================================================================
 test(le_manifeste_porte_usage_tests, [forall(member(Mode, [complet, attestees_seules]))]) :-
@@ -445,6 +518,8 @@ test(neg_le_k_n_est_pas_chargeable_k_non_chargeable_primaires_2) :-
     (   Obt = k_lecture('INV-C3', violations, k_non_chargeable(primaires(Np), derivees(_))) -> true
     ;   format(user_error, "~nECART chargeur (inv_x2) : attendu k_non_chargeable(primaires(~w), ...), obtenu ~q~n", [Np, Obt]), fail ).
 % la vue de la configuration négative = la vue attendue (les deux non conformes n'y sont jamais compilées)
+% REQUALIFIÉ (Q-A1 (a), 19/12) : la vue attendue de la configuration négative est celle de `complet` en KSA-3 (alias et distinctions non certains en hypothèse). ANCIEN ATTENDU : celle de
+% `complet` en KSA-2 (relations attestées seulement) ; ksa_c_vue_ancien(inv_x2, _).
 test(neg_la_vue_compilee_egale_la_vue_attendue) :-
     termes_k(inv_x2, Ts), vue_compilee(Ts, Obt), attendue(inv_x2, Att), egal(vue_croisee(inv_x2), Att, Obt).
 % la configuration négative ne diffère de la complète que par les deux clôtures non conformes (et leur jugements), le nom, le K nommé et les chemins
