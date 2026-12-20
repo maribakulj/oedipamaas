@@ -18,8 +18,44 @@ emploi un code se prête, d'après sa forme. **Il n'est jamais un statut de vér
   garde les conclusions qui reposent sur une inférence sémantique au-delà des mots du texte (inclusion, sens d'un autre
   mot), et aucun réglage par défaut ne les retire.
 - Aucun usage ne promeut un code vers `exploitable: true`. Aucun ne masque une hypothèse.
-- Deux raisons d'inexploitabilité s'ajoutent à celles de l'exploitabilité (arbitrages de la propriétaire du 19/12, Q-A2, Q-A4) ; elles viennent après
-  « K d'essai » et « hypothèse non attestée », dans cet ordre, et le code reste rendu en entier :
+- Trois raisons d'inexploitabilité s'ajoutent à celles de l'exploitabilité (arbitrages de la propriétaire du 19/12, Q-A2, Q-A4, et du 20/12, QB5-1 (a)) ;
+  elles viennent après « K d'essai » et « hypothèse non attestée », dans l'ordre : **« alias réfuté »** (C_E, ci-dessous), « clôture postulée »,
+  « K en mode attestees_seules… », et le code reste rendu en entier :
+  - **« alias réfuté »** (C_E ; décision de la propriétaire du 20/12, registre de décisions, section XIV) : un code `etabli` **sans hypothèse** dont K porte des alias
+    réfutés (un fait `alias(A, B)` non certain dont les extrémités sont certainement distinctes ; les alias certains ne sont jamais réfutés) et pour
+    lequel aucune preuve rendue n'a été observée tenir sans eux. **Seule la forme 1 établit, pour les preuves rendues, une dépendance** ; les formes 2 et
+    3 sont des qualifications prudentes (rejet pour un autre motif ; vérification incomplète). Le code reste accessible, entier ; il n'est pas `certifie` :
+    il est inexploitable pour produire des données d'entraînement fiables. Le critère est C_E : le vérificateur accepte la preuve sous K et la rejette
+    sous K⁻ (K privé de ses alias réfutés, mêmes autres connaissances) pour la seule raison `incompatibilites` (INC-5 ou INC-6). La commande rend
+    donc, pour chaque preuve rendue sans hypothèse et acceptée sous K, quand K a des alias réfutés, un second verdict du vérificateur indépendant sous K⁻ (aucune quatrième écriture d'INC-5 ni d'INC-6 ;
+    aucun changement du noyau) ; il n'est pas écrit dans la sortie, seule la raison l'est. Aucun champ nouveau : la raison est une chaîne libre
+    (comme `postulat(P)`) ; le protocole reste 1.3. Trois formes, selon ce que la vérification sous K⁻ a observé (R : voir plus bas) :
+    1. **« alias réfuté : aucune des N preuves rendues ne tient sans les alias réfutés (preuve indépendante non observée ; énumération des preuves non
+       exhaustive : son absence n'est pas établie) ; alias réfutés : R »** : toutes les N preuves rendues sont rejetées sous K⁻, chacune pour la seule
+       raison `incompatibilites` ;
+    2. **« alias réfuté : rejet sans les alias réfutés pour un autre motif (M) ; alias réfutés : R »** : une preuve rendue est rejetée sous K⁻ pour une
+       autre raison (M, les raisons du vérificateur). Ce cas n'est pas attendu (une preuve établie n'emploie un alias non certain que dans une lecture
+       d'INC-5 ou d'INC-6) ; il est nommé, jamais une erreur ni un repli silencieux ;
+    3. **« alias réfuté : vérification sans les alias réfutés incomplète (k sur N preuves examinées) ; alias réfutés : R »** : au moins une preuve sans
+       verdict sous K⁻ (échéance passée : on ne commence plus de vérification, un appel commencé n'est jamais interrompu), ou aucun verdict sous K⁻.
+    Si une preuve rendue est acceptée sous K⁻ (**preuve indépendante observée**), le code garde l'exploitabilité que donnent les autres règles. **L'unité
+    est le code, non la preuve** : si une preuve rendue tient sous K⁻, le code reste exploitable même si une autre preuve rendue du même code ne tient que
+    par un alias réfuté ; la sortie ne marque pas cette autre preuve (aucun champ par preuve : le protocole reste 1.3). Sur un K sans alias réfuté, la garde
+    est sans effet ni coût et la sortie est identique octet pour octet.
+    R, la liste des alias réfutés **pertinents** : ceux dont une extrémité est dans la composante d'alias quelconques (K complet) d'un identifiant
+    candidat d'une preuve rendue du code (sur-approximation des candidats d'INC-5 et d'INC-6) ; triés, **sans troncature** : la relation en cause est
+    toujours visible. Si cet ensemble était vide alors que la garde s'applique (cela ne devrait pas arriver), R est la liste de tous les alias réfutés de K
+    et le texte se termine par « (liste non restreinte) ». Chaque élément : `alias(A,B) [fondement F] réfuté par distincts(A',B',Src) [fondement F']`,
+    F et F' étant les fondements de K, provenance comprise.
+    **Ce que la raison n'affirme pas :** elle ne dit pas que toutes les preuves possibles sont contaminées, mais que **parmi les preuves rendues**
+    aucune indépendante n'a été observée ; l'énumération des preuves n'est pas exhaustive, l'absence d'une preuve indépendante n'est pas établie (aucune
+    « preuve d'absence » : elle demanderait de rejouer la satisfaction sous K⁻, hors périmètre). Elle ne couvre que les codes `etabli` sans hypothèse
+    (lot 1) : les codes sous hypothèses sont déjà inexploitables et ne sont pas qualifiés (lot 2 : diagnostic seulement, pas de garantie étendue).
+    **Limite (déclarée) : elle ne couvre que le déblocage par une arête réfutée.** Un chemin d'alias réfuté sans arête réfutée (p ~ m ~ q avec
+    `distincts(p, q)`, K = K⁻ : forme X1) n'est pas vu, même quand il donne une conclusion à vérité vide ; ni un tel chemin resté dans K⁻ à côté d'une
+    arête réfutée (forme X2, K ≠ K⁻) : la garde y observe une preuve « indépendante » et le code reste exploitable. Ces formes sont mesurées (famille F8i,
+    outil `outils/diagnostic_b5`) ; leur garde en production relève d'une décision de la propriétaire (`docs/NOYAU_0_4.md`, § 6 ; registre, section XIV).
+    Les garanties supposent des désignations attestées (limite G-3 : les désignations non attestées ne sont pas prises en charge par la garde).
   - **« clôture postulée »** (Q-A4 (a)) : une preuve du code emploie un `exhaustif(_)` (de désignation ou lexical) fondé par un postulat. Le code
     reste accessible mais n'est pas `certifie` : il est inexploitable pour produire des données d'entraînement fiables. Les postulats
     d'inclusion, de `distincts` et d'`alias` n'y comptent pas. Conséquence : avec l'adaptateur historique et `--k-convention d30`, dont les
@@ -27,7 +63,7 @@ emploi un code se prête, d'après sa forme. **Il n'est jamais un statut de vér
   - **« K en mode attestees_seules : information incertaine masquée (vérification en mode complet requise) »** (Q-A2 (a), R2-3) : un code tiré
     d'un K en `attestees_seules` peut devoir sa force au masquage d'une information incertaine pertinente ; la vérification
     complémentaire est le calcul sur la vue `complet`. Un K sans mode déclaré (adaptateur historique) n'est pas concerné.
-  Comme `certifie` ⇔ `exploitable`, un code `etabli` dans l'un de ces deux cas n'est jamais `certifie` ; il est classé selon
+  Comme `certifie` ⇔ `exploitable`, un code `etabli` dans l'un de ces cas n'est jamais `certifie` ; il est classé selon
   les règles suivantes du § 3 (`appui_lexical_direct` si sa preuve est de classe `mot_egal_type`, sinon `exploratoire`).
 - La précision des usages n'est pas mesurée par cette spécification. La mesure de précision du codage libre
   (`precision_codage_libre/`, strates S1 = appui lexical direct et S2 = les autres) la donnera.

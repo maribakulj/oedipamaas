@@ -6,6 +6,34 @@ par `swipl -g halt ksa_cas.pl`). Les attendus sont écrits à la main d'après l
 Un attendu ne change jamais d'après une sortie : un désaccord est escaladé ; une correction justifiée par le texte du contrat
 crée une version nouvelle (§ 3.3 de la spécification : l'ancienne reste). Q-A1 (c) : couche I, constructeur inchangé (couche I seulement : la couche C suit Q-A1 (a) depuis KSA-3).
 
+## KSA-4 (20/12) : CF-07 à CF-13 et la famille f8i
+
+Spécification : `AMENDEMENT_CAMPAGNE_A_V2.md` (arbitrages du 20/12), § 2.5 (CF-07 à CF-11), § 3.1 (famille F8i), § 3.3 (versionnage) ; revue sémantique du 20/12 pour CF-12 et CF-13 (formes X1 et X2). **KSA-4 = KSA-3 + F8i** (mêmes graines) :
+KSA-3 n'est ni régénéré ni réécrit, garde son nom, son fichier `ksa_cas.pl` (SHA-256 `0a3eafa2d036a64cc171a511ba11a83655fd1c95b14d0de453bf8b4a7e120a67`, **77 cas**, non modifié) et ses mesures.
+
+- **Les sept cas ciblés** sont dans un fichier **séparé**, `ksa_cas_ksa4.pl` (module chargé `ksa_cas_ksa4`, chargeur `campagne_a/ksa_cas4.pl`). Raison : `test_campagne_a_a2.pl` impose les 77 cas de
+  `ksa_cas.pl` et les empreintes de KSA-3 ; les ajouter à ce fichier changerait KSA-3. CF-07 `cf_07`, CF-08 `cf_08`, CF-09 `cf_09` (famille f8i), CF-10 `cf_10` (`l1_trois`, famille f8), CF-11 `cf_11`
+  (`chemin_sans_arete`, famille f8). Chaque cas donne ses attendus en `complet` (K), sous K⁻ (variante `k_cfNN_sans_arete` : K moins les arêtes réfutées) et en `attestees_seules` ;
+  `ksa_c_e/2` dit si la garde C_E doit marquer le code (oui pour CF-07 à CF-10, non pour CF-11, CF-12 et CF-13 : limites non couvertes, déclarées).
+  **CF-12** `cf_12` (famille f8i, forme **X1** : `p ~ m ~ q`, `distincts(p, q)`, aucune arête réfutée, K = K⁻, `etablie` à vérité vide : O2, 0 monde) et **CF-13** `cf_13` (famille f8, forme **X2** : F2-L1 plus le chemin
+  parallèle `x ~ m ~ n ~ y`, `distincts(x, n)` ; K⁻ perd l'arête (i, j), garde le chemin et reste `etablie` ; 27 mondes) : attendus d'O1 et d'O2 (`tests/test_oracle_ksa4_cibles.py`), jamais du noyau seul ;
+  l'attendu de la garde y est « sans effet » (L-INC6, limite déclarée non couverte).
+- **Origine des attendus.** CF-07 : le tableau de l'amendement (`etablie` sous K, `non_certifiee` sous K⁻, O2 : 0 monde admissible). CF-08 à CF-13 (« à rejouer » ; CF-12 et CF-13 : la revue du 20/12) : fixés après confrontation aux oracles O1
+  (`tests/oracle/oracle_noyau_04.py`) et O2 (`tests/oracle/oracle_monde_t2.py`), par `tests/test_oracle_ksa4_cibles.py`, **jamais d'après la seule sortie du noyau**. Le noyau, la référence et le vérificateur
+  s'accordent avec O1 et O2 sur les sept cas (`tests/plunit/test_campagne_a_ksa4_cibles.pl`) : aucune escalade.
+- **La famille f8i** (`campagne_a/ksa_gen.pl`, `gen(f8i, …)`) : trois clés closes (ABEL sur {i_a, i_p}, CAIN sur {i_a, i_q}, SETH sur {i_a} ou {i_a, i_r}), un conflit entre individus propres
+  (direct isolé, direct par un pas certain, sur chemin, non vide, ou témoin sans conflit), **ou un chemin réfuté sans arête réfutée** (variante `chemin_sans_arete`, forme X1 : `p ~ m ~ q`, `distincts(p, q)`, aucun
+  `conflit_declare/3`) **ou à côté d'une arête réfutée** (variante `chemin_parallele`, forme X2 : le chemin de CF-09 plus `p ~ u ~ q`, `distincts(p, q)` ; la seconde entité est close sur {i_a} seul : six individus au plus), requête à deux variables (motif Q6) ou à une variable (motif CF-01), `conflit_declare/3` comme F8.
+  Poids des variantes (sept, chacune >= 5 %) : direct 15, direct par un pas certain 12, chemin 13, non vide 12, sans conflit 12, X1 18, X2 18. **L'ajout d'X1 et d'X2 change les cas de f8i** (KSA-4 non publié) : aucune empreinte de f8i n'est figée ;
+  la première version de f8i (cinq variantes, jamais publiée) est remplacée. 1 000 cas par graine ; f1 à f10 ne changent pas (30 empreintes de famille vérifiées par `test_campagne_a_ksa4_f8i.pl`, tous les indices).
+  **Dérogation déclarée** : le motif Q6 a quatre feuilles et la borne des atomes de requête de § 3.1 en compte trois ; l'amendement impose le motif et dit « bornes du fragment d'O2 inchangées ».
+  `ksa_struct:ksa_bornes_famille/7` retire ce seul dépassement (`depasse(atomes_de_requete, 4, 3)`) pour f8i ; `ksa_bornes/6` ne change pas ; O2 est appelé avec `atomes_requete = 4` pour Q6. À confirmer.
+- **Le juge** (`ksa_juge:ksa_ecart_k_k_moins/2`) classe un écart « K plus fort que K⁻ » selon la famille : `l_inc6` (f8i), `limite_b5` (f8), `hors_limite_declaree` (autre : escalade).
+  Il range **à part** la limite L-INC6 **non couverte** : `limite_non_couverte(l_inc6, x1 | x2, etablie)` = famille f8i, mode `complet`, `etablie` sous K et sous K⁻, un chemin réfuté qui reste dans K⁻ (X1 : aucune arête réfutée, K = K⁻ ; X2 : une
+  arête réfutée à côté) et une **vérité vide** (`ksa_struct:ksa_verite_vide_structurelle/3`, lecture structurelle d'Adm : K et graphe). Ce critère de vacuité est confronté à O2 sur des cas générés par `tests/test_oracle_ksa4_f8i.py`.
+- **L'étiquette et la CLI** : `ksa_cli.pl --ksa4` (ou `--familles` avec f8i) produit un export étiqueté `KSA-4` (champ `jeu`, manifeste avec `jeu_anterieur` KSA-3 puis KSA-2 et KSA-1) ; sans option, l'export reste KSA-3.
+  `ksa_gen:ksa_familles/1` reste f1 à f10 ; `ksa_familles_ksa4/1` y ajoute f8i. Les cas générés ne sont jamais conservés dans le dépôt (données sous `/home/user/donnees/`).
+
 ## De KSA-2 à KSA-3 (19/12)
 
 Le jeu se nomme **KSA-3** depuis que des attendus de la couche C ont été modifiés (§ 3.3 de la spécification de campagne : un attendu modifié donne une version nouvelle). Motif : la décision

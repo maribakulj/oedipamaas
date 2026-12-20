@@ -132,9 +132,17 @@ défaut 9.**
     il met `famille_justifiee` à faux partout, et aucun de ses codes ne peut donc être `etabli` ;
   - **un code n'est `exploitable`** que s'il réunit trois conditions : il est `etabli`, il est complet, et sa compilation
     est `compilee`. Avec le noyau 0.3, qui ne rend aucun `etabli`, aucun code n'est donc exploitable : c'est attendu.
-    Avec le noyau 0.4, deux raisons s'y ajoutent (arbitrages de la propriétaire du 19/12, Q-A2 (a) et Q-A4 (a) ; ordre : « K d'essai »,
-    « hypothèse non attestée », puis ces deux-ci, puis « compilation partielle », « code incomplet », « document incomplet »). Le code reste
+    Avec le noyau 0.4, trois raisons s'y ajoutent (arbitrages de la propriétaire du 19/12, Q-A2 (a) et Q-A4 (a), et du 20/12, QB5-1 (a) ; ordre : « K d'essai »,
+    « hypothèse non attestée », « alias réfuté », « clôture postulée », « K en mode attestees_seules », puis « compilation partielle », « code incomplet », « document incomplet »). Le code reste
     rendu en entier (statut, preuves, `qualification.postulats`) ; il n'est pas `certifie` (`certifie` ⇔ `exploitable`, `docs/USAGES_SORTIE.md`) :
+    - **« alias réfuté »** (C_E ; décision de la propriétaire du 20/12, registre de décisions, section XIV ; `docs/USAGES_SORTIE.md` pour les trois
+      formes et pour ce que la raison n'affirme pas) : un code `etabli` sans hypothèse dont aucune preuve rendue ne tient sans les alias réfutés de
+      K (le vérificateur la rejette sous K⁻ pour la seule raison `incompatibilites`). Elle vient **avant** « clôture postulée » (elle reste visible
+      avec les K à clôtures postulées). Le raccord : `oedipamaas.pl` note, pour chaque preuve sans hypothèse acceptée sous K quand K a des alias
+      réfutés, un second verdict du vérificateur sous K⁻ (`verdict_preuve_moins/2`, hors de l'enveloppe des verdicts, sans écraser le verdict sous K,
+      soumis à l'échéance comme les autres : passée, `non_verifie` ; une erreur `error(_, _)` en construisant K⁻ ou sous K⁻ donne aussi `non_verifie`, avec un avertissement, jamais un document en erreur : ni `soft(_)` ni l'échéance dure ne sont rattrapés) ; `sortie_noyau:codes_vers_json/5` accepte `reglage(B, D, E, Vs, VsMoins)` en plus
+      de `reglage/3` et `/4` (VsMoins = []), et `exploitabilite/12` ajoute l'argument de qualification C_E (`/11` délègue avec `aucun`). Aucun champ
+      nouveau dans le protocole 1.3. Sur un K sans alias réfuté : aucun effet, sortie identique octet pour octet ;
     - **« clôture postulée »** : une preuve du code emploie un `exhaustif(_)` (de désignation ou lexical) fondé par un postulat. Les postulats
       d'inclusion, de `distincts` et d'`alias` n'y comptent pas. **Conséquence :** avec `--k-convention d30` (K historique), dont les clôtures
       sont déclarées par le postulat `convention:d30_inventaire_clos`, aucun code n'est exploitable (F-1 : pas de clôture générale
