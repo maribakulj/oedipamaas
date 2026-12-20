@@ -11,7 +11,7 @@ d'aucun outil : on le lit et on le modifie comme tout document du dépôt, et gi
   à l'autre (« remplacée par », « remplace »).
 - **Auteur.** `propriétaire` pour une décision de la propriétaire ; `orchestrateur` pour une décision prise dans le
   cadre qu'elle a fixé (révisable par elle). Aucun agent ne prend une décision de la propriétaire : il la formule, avec
-  ses options, dans la section « Questions ouvertes ».
+  ses options, dans l'« État des questions », § 4 (questions réellement ouvertes).
 - **Identifiants préfixés.** Plusieurs documents emploient les mêmes noms courts (« Q1 » désigne quatre questions,
   « D1 » deux). Le registre les préfixe toujours par leur document ou leur arbitrage : `F-28.Q1`, `F-18.D1`,
   `SEL.Q1` (`docs/ETUDE_SELECTION_CONTEXTUELLE.md`, § 7), `Q1-exh` (`docs/DECISION_Q1_EXHAUSTIVITE.md`), `PREF.Q1`
@@ -691,26 +691,299 @@ Elles ne prennent pas de numéro F-, comme les autres arbitrages du même jour (
 - **Q-R9** (postulats d'unicité) : relève de D5 du 29/11. **Q-R12** (R-PROJ, `ancrage/2`) : relève de D3 du 29/11,
   avec revue Opus. **Q-R16** (isolement par processus, S0 à S6) : orchestrateur. Aucune n'est ouverte ici.
 
+## XIV. Arbitrages du 20/12
+
+Message de la propriétaire du 20/12 (« Après examen des travaux du 19 et du 20 décembre… »), en onze parties. Les
+identifiants sont ceux des études quand elles en ont (`QB5-1`, `Q-B1`, `CAH.Q3`, `SEL.Q4`…) ; sinon, un identifiant de
+date (`ORI-20`, `INT-20`…). Pas de nouveaux numéros F-, comme aux § XII et XIII. Sources des questions :
+`docs/mesures/ETUDE_B5_F2L1_1912.md` § 7 (QB5, PR #64), `docs/CAMPAGNE_B_PILOTE.md` § 7 (Q-B, PR #66), `docs/CONTRE_ANNOTATION_HUMAINE.md`
+§ 8 (CAH), `docs/ETUDE_SELECTION_CONTEXTUELLE.md` § 7 (SEL), `docs/BILAN_QUESTIONS_OUVERTES_1612.md` (classement du 16/12).
+
+### ORI-20. Orientation scientifique générale
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- **Constat :** la campagne c5 montre que les améliorations récentes du noyau, de K et de la compilation ne se
+  traduisent pas encore par une amélioration substantielle de la précision du codage libre.
+- **Décision :** priorité « beaucoup plus importante » à la fidélité des interprétations, à la correction des alignements
+  lexicaux et à la sélection contextuelle des sens et des preuves. Les fondements, l'architecture Prolog et les garanties
+  formelles acquises sont conservés. Aucun nouveau chantier théorique important sans limitation démontrée et objectif
+  empirique mesurable.
+- **Distinctions à tenir systématiquement :** (1) la fidélité de la compilation au libellé et à la notation
+  contextualisée ; (2) la fidélité de la représentation du texte ; (3) la validité formelle de la conclusion ; (4) la
+  pertinence empirique du code ; (5) son exploitabilité pour produire des données d'entraînement fiables.
+
+### INT-20. Intégration des PR
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** en cours d'exécution.
+- **Décision :**
+  - #53, puis #63 après contrôle de la fusion d'essai ;
+  - #64 sous réserve du maintien des garanties et des tests de non-régression ;
+  - #65 : préparer le garde-fou relatif aux alias réfutés (QB5-1) avant son intégration définitive ; « ne pas considérer
+    les désignations non attestées comme prises en charge tant que leur statut individuel n'est pas effectivement
+    représentable » ;
+  - préparation documentaire de la campagne B (#66) et de la campagne c5 (#67), avec les compléments méthodologiques
+    ci-dessous ;
+  - #50 intégrée comme outils expérimentaux indépendants de la production ;
+  - #48 actualisée ou remplacée, pour qu'aucune liste d'arbitrages contradictoire ou périmée ne coexiste ;
+  - vérifier la CI et les références sur les états effectivement intégrés ; les fusions n'effacent aucune décision
+    ultérieure du registre.
+- **Exécution :** #48 est remplacée par la PR qui inscrit cette section : son bilan est versé au dépôt comme document
+  historique, et l'état des questions est tenu ici (« État des questions », en fin de registre).
+
+### QB5-1. Exploitabilité d'une certification qui dépend d'un alias réfuté
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** en cours d'exécution (PR #65) : appliquée aux conclusions
+  établies sans hypothèse ; conclusions sous hypothèses en diagnostic seulement (lot 2).
+- **Options :** (a) C_E ; (b) C_E et C_X (lecture exacte bornée, `indetermine` ⇒ inexploitable) ; (c) C_C (polynomial,
+  sur-approximé) ; (d) non, la limite reste déclarée.
+- **Décision :** **(a), C_E.** Une conclusion dont la certification dépend d'un alias réfuté reste accessible, mais n'est
+  pas exploitable pour la production de données d'entraînement fiables. Le motif, les relations concernées et leur
+  provenance restent visibles.
+- **Conditions :**
+  - le moteur ne dispose pas nécessairement d'une énumération exhaustive des preuves : ne pas affirmer que toutes les
+    preuves sont contaminées si seule la première a été examinée ; dans ce cas, qualification prudente de
+    l'exploitabilité, qui distingue **absence de preuve indépendante observée** et **preuve d'absence** ;
+  - traiter séparément l'application de C_E aux conclusions établies et son extension aux conclusions sous hypothèses ;
+    ne pas extrapoler les garanties formelles ;
+  - ajouter les contre-modèles de déblocage direct d'INC-6 (`inc6_direct`, `inc6_direct_non_vide`) à la spécification,
+    aux tests ciblés et au générateur F8 ; corriger les propositions réfutées (F2-P1) et les limites déclarées **sans
+    modifier rétroactivement les résultats antérieurs**.
+- **Exécution (20/12, #65, commit b27a35e6) :** `oedipamaas/socle/alias_refutes.pl` construit K⁻ (K privé de ses alias
+  réfutés) ; chaque preuve sans hypothèse acceptée sous K est rejouée par le vérificateur sous K⁻. Un code établi dont
+  aucune preuve rendue ne tient sans les alias réfutés devient inexploitable (raison « alias réfuté », relations et
+  provenance visibles). Si des preuves n'ont pas été examinées sous K⁻, la qualification est prudente, et aucune preuve
+  d'absence n'est affirmée. Seules les erreurs de construction de K⁻ ou du vérificateur sous K⁻ reçoivent cette
+  qualification prudente ; une K invalide (alias sans fondement) met toujours le document en erreur. Deux revues Opus
+  ciblées, sans constat bloquant (archive `etudes_1912/revue_ce/`). Sans alias réfuté, la sortie est identique octet pour octet. Contre-modèles CF-07 à CF-13,
+  famille f8i, jeu KSA-4. **Limites déclarées non couvertes :** chemin réfuté sans arête réfutée (X1), chemin
+  parallèle (X2). Outil de mesure QB5-2 : `outils/diagnostic_b5`, hors production. Spécifications : archive
+  `donnees/banc-graphes`, `etudes_1912/specs_arbitrages_ca/`.
+
+### QB5-2. Mesure avant toute modification de B5, d'INC-6 ou de F-26
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** mesurer C_E et C_X sur le K réel de la campagne B avant toute modification substantielle de B5, d'INC-6
+  ou de F-26. C_X et INC-6 par arête restent des instruments de diagnostic (Q-A5). **Aucun changement de noyau sur la
+  seule base des proportions synthétiques** (Q-P1).
+
+### Q-B1. Mesure d'un postulat de portée
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) estimer, comme instrument de diagnostic, sans effet sur le fondement ; (b) non ; (c) oui, avec un
+  seuil qui pourrait fonder autre chose qu'un postulat.
+- **Décision :** **(a).** Mesurer sur des textes réels la proportion de référents situés hors du périmètre d'une clôture,
+  à titre de diagnostic seulement. « Une fréquence statistique ne constitue pas une attestation d'exhaustivité. »
+
+### Q-B2. Notations à lettre doublée (D3)
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) lever l'exclusion pour les types `individu` et `recit` ; (b) `partielle` seulement ; (c) garder
+  l'exclusion.
+- **Décision :** **levée ciblée** de l'exclusion pour les constructions qui concernent les individus et les récits,
+  **sous réserve d'une analyse de leur fidélité sémantique**. Une notation compilable n'est pas pour autant fidèle ni
+  qualifiée. `partielle` dans les cas indéterminés.
+
+### Q-B3. Relecture du pilote
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée (préparation) ; identité des relecteurs réservée.
+- **Décision :** préparer la relecture de Joseph et de Jupiter/Zeus après correction du lot 1. La propriétaire décide de
+  l'identité des relecteurs quand le dossier est prêt.
+
+### Q-B4. Archivage des textes
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** archiver les textes dont la réutilisation est effectivement permise, avec provenance, attribution et
+  licences explicites. En cas d'incertitude : conservation privée autorisée, et archivage des identifiants, des
+  empreintes et des recettes de récupération. **Ne pas placer indistinctement les contenus tiers sous CC0** (voir F-36).
+
+### B-20. Campagne B : suite
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- Poursuivre les corrections D2 et D1b, puis la préparation des clés v2 : inventaire des collisions, reconstruction
+  versionnée des index, maintien des clés historiques.
+- Clôtures : le périmètre explicite est nécessaire (B-19). Étudier à terme un raisonnement relatif à ce périmètre, sans
+  supposer son extension globale. **Pas de modification du noyau avant la mesure d'utilité du pilote.**
+
+### C5-20. Nouvelle campagne c5
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- La vue (c) en français et la politique de rang en anglais sont des résultats intéressants, **non des politiques
+  définitives**. Le calcul intégral et les différentes vues restent disponibles.
+- La campagne suivante devra : corriger les intervalles dégénérés dans les strates sans code juste observé ; mesurer
+  l'incertitude sur la proportion de codes justes conservés ; distinguer les gains par abstention des gains par
+  correction effective des connaissances ; comparer les états sur un ensemble commun de textes à exécution complète, en
+  isolant les effets du délai ; contrôler la cohérence des dénombrements et des estimateurs ; inclure la séparation du
+  titre et les nouveaux traitements des genres documentaires dans des ablations distinctes ; distinguer les résultats
+  selon la langue, le genre, la famille de notations et la nature des appuis.
+- « Le fait de n'observer aucun code juste dans un échantillon de résultats écartés ne permet pas de conclure à
+  l'absence de perte de rappel dans la population. »
+- Préparer une mesure explicite des omissions et du rappel de bout en bout, qui attribue les omissions à la
+  compilation, à K, au lecteur, au noyau ou à la sélection des résultats.
+
+### LEX-20. Lexicalisation française
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- « Qualifier sans retirer » reste la baseline. Les mauvais résultats de la corroboration des alignements ne conduisent
+  pas à abandonner O3, mais à distinguer plus rigoureusement l'alignement entre ressources et le classement des sens.
+- Priorités : les erreurs structurelles (pivots polysémiques, replis de casse, confusions entre sens sources et synsets
+  cibles, alignements démontrés faux). Variantes expérimentales versionnées.
+- **O3.Q1 (« faux démontré ») :** une exclusion automatique ne peut être envisagée qu'après qualification indépendante,
+  contre-annotation humaine et seuil fixé avant la mesure. L'absence d'un appui n'est jamais interprétée comme sa
+  négation. Aucune variante expérimentale n'est intégrée silencieusement à K de production.
+
+### CAH-20. Contre-annotation humaine
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- **CAH.Q1 et Q2 :** un annotateur externe, avec second lecteur ciblé et arbitrage indépendant si nécessaire ; la
+  propriétaire peut être arbitre de dernier recours. Documenter les situations où l'aveugle est incomplet.
+- **CAH.Q3 :** contre-annotation stratifiée de 15 %, plancher de 40 éléments pour les petites campagnes prioritaires,
+  couverture suffisante des accords entre agents.
+- **CAH.Q4 :** préparer conditions, durées, compétences attendues, autorisations relatives aux textes et modalités de
+  rémunération. **Aucun engagement auprès d'un tiers sans l'accord de la propriétaire.**
+- **CAH.Q5 :** TSV pour le pilote (confirme C10 du 16/12).
+- **CAH.Q7 et Q9 :** P1 et la nouvelle campagne c5 en priorité ; garder les références antérieures et documenter les
+  données perdues.
+- **CAH.Q10 :** si la borne basse à 95 % du taux d'erreur sur les accords entre agents dépasse 5 %, réviser la consigne
+  et réannoter de façon appropriée. Les intervalles sont publiés même sans déclenchement.
+- **CAH.Q13 :** troisième lecteur à l'aveugle en cas de désaccord à adjuger ; les résultats du premier lecteur sont
+  publiés indépendamment de l'adjudication (confirme C13 du 16/12).
+- **CAH.Q14 :** résoudre les écarts dans les probabilités d'inclusion et tenir compte des dépendances entre textes,
+  lemmes et familles de notations avant le tirage définitif.
+- **CAH.Q12 (banc de compilation) :** le périmètre complet de développement plutôt qu'une restriction à 660 lignes. Le
+  protocole définitif est validé avant l'ouverture de tout scellé.
+
+### SEL-20. Sélection contextuelle
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- **SEL.Q1 (= CAH.Q11) :** deux agents indépendants et adjudication, cible de 25 % de contre-annotation humaine répartie
+  entre langues.
+- **SEL.Q2 :** comparaisons avec des méthodes neuronales autorisées en évaluation hors ligne, sous réserve des licences,
+  sans en faire des dépendances du moteur ni des références de vérité.
+- **SEL.Q3 :** priorité au classement et à l'abstention explicite. Une restriction sous budget indique les classes non
+  examinées et l'incomplétude éventuelle. Aucune exclusion définitive fondée sur le seul rang.
+- **SEL.Q4 :** principe du corpus préparé validé ; compléter le réservoir par des descriptions visuelles comparables en
+  français et en anglais (limiter la confusion entre langue, genre et établissement source). Autorisé : une liste
+  d'empreintes normalisées produite par un agent isolé du côté qualification, à partir des seuls textes d'entrée
+  autorisés, sans transmission des références, des identifiants, des jugements ni du contenu des scellés aux agents de
+  développement ; traiter aussi les quasi-doublons.
+- **SEL.Q5 :** plusieurs sens admissibles par occurrence, mesures à granularité fine, complément par supersens.
+- **SEL.Q6 :** couches lexicales dérivées séparables, distinctes du code et des contenus originaux, après analyse des
+  licences. DBnary traité prudemment comme BY-SA en attendant confirmation. Les demandes de clarification aux ayants
+  droit sont préparées, **jamais envoyées automatiquement**.
+- **SEL.Q7 :** signaux issus de corpus patrimoniaux externes autorisés, strictement partitionnés, avec mesure du risque de
+  circularité.
+- **SEL.Q8 :** le terme « plausibilité » est réservé aux méthodes effectivement évaluées indépendamment (confirme C7).
+- **SEL.Q10 :** lancer X7.0 et poursuivre X7.1 sans attendre les autres chantiers ; développer l'outil Prolog
+  d'extraction des sens candidats, puis le pilote une fois le protocole et les exclusions figés.
+- **Diagnostics :** distinguer un sens absent, un sens mal aligné, un sens lexicalement valide mais hors contexte, et un
+  sens valide mais peu pertinent pour l'iconographie.
+
+### R-20. Chantier R
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- Principes de séparation validés : figure, sujets déclarés, récit, convention iconographique, exploration. La
+  non-interférence de la sortie figurative principale reste stricte (Q-R0) ; les relations entre canaux sont
+  représentées explicitement, sans transfert automatique des statuts (CR-LIENS).
+- Corriger en priorité les codes parasites liés aux noms de pont (« portrait »). Mesurer les réserves restantes sur de
+  véritables notices et des descriptions mixtes avant de qualifier ces genres pour l'entraînement.
+- Construire ensuite le canal A⁻ des sujets déclarés, avec identifiants, provenances et correspondances. Poursuivre les
+  études sur l'aspect, la désignation conventionnelle et l'accomplissement des événements.
+- Prototype narratif limité à une vingtaine d'épisodes, avec variantes, versions et sources explicites (Q-R6). Aucun
+  enrichissement massif avant mesure d'utilité. Ne pas présumer un accomplissement à partir du seul nom d'un épisode
+  (Q-R5).
+
+### EXT-20. Comparaisons externes et objectif de production
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- Préparer un banc comparable de codage libre qui confronte Œdipamaas à des approches simples : appui lexical direct,
+  BM25, recherche dense, classement contextuel, éventuellement codage direct par LLM hors ligne. Il ne s'agit pas de les
+  substituer au moteur, mais de mesurer ce qu'apportent le raisonnement formel, la traçabilité et la qualification des
+  hypothèses.
+- Production de données d'entraînement : prioriser les familles de notations dont la fidélité, la pertinence et le
+  volume potentiel sont les plus intéressants. Séparer la qualification générale du moteur et la qualification
+  renforcée des familles destinées à cet usage.
+- Préparer des courbes précision-couverture, avec le nombre absolu de codes justes, les omissions et le coût de
+  production. Proposer des critères de qualification explicites **avant** leur mesure.
+
+### REP-20. Reproductibilité et organisation
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- Les pertes de textes, de bases et de versions de ressources constatées dans c5 ne doivent pas se reproduire : archives
+  privées complètes, archives publiques compatibles avec les licences, manifestes contrôlés, versions ou empreintes des
+  ressources, **vérification effective de restauration dans un environnement distinct**.
+- L'égalité des comptes de codes ne garantit pas l'identité de deux états du moteur : documenter précisément ce qui est
+  reproductible et ce qui ne l'est pas.
+- Le registre distingue à tout moment les décisions prises, les choix techniques réversibles, les limites démontrées et
+  les questions réellement ouvertes (« État des questions », ci-dessous).
+- Les travaux conformes avancent en parallèle sans attendre de nouveaux arbitrages. Ne sont soumises à la propriétaire
+  que les questions qui modifient une garantie, introduisent un risque méthodologique important, engagent une dépense
+  ou nécessitent une décision juridique ou scientifique véritable.
+
 ---
 
-## Questions ouvertes (non tranchées)
+## État des questions (tenu à jour ; dernière mise à jour : 20/12)
 
-Ces questions ont été formulées par des études ; **la propriétaire ne les a pas tranchées**. Le rattachement à une
-décision existante est indiqué quand il y en a un ; il ne vaut pas décision.
+Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
+CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
 
-| identifiant | question | source | rattachement |
+### 1. Décisions prises
+
+Toute entrée des sections I à XIV d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
+Questions du bilan du 16/12 tranchées depuis :
+
+| identifiant | tranchée par | date |
+|---|---|---|
+| SEL.Q1 (= CAH.Q11), Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q10 | SEL-20 | 20/12 |
+| CAH.Q1, Q2, Q3, Q4, Q5, Q7, Q9, Q10, Q12, Q13, Q14 | CAH-20 | 20/12 |
+| O3.Q1 (avec O3.Q8) : ce qu'une règle automatique peut retirer | LEX-20 : seulement après qualification indépendante, contre-annotation et seuil fixé d'avance | 20/12 |
+| LIC.Q4 (= SEL.Q6) : DBnary et le partage à l'identique | SEL-20 : traité comme BY-SA en attendant confirmation | 20/12 |
+| LIC.Q1 : contacts avec les auteurs | SEL-20 : demandes préparées, jamais envoyées automatiquement ; l'envoi reste à la propriétaire | 20/12 |
+| SEL.Q2, O3.Q6, LIC.Q8 (artefacts appris, B4 du bilan) | SEL-20 (SEL.Q2) : évaluation hors ligne seulement, jamais dépendance du moteur ni référence de vérité | 20/12 |
+| SEL.Q9 | réglée par correction de la prémisse (C8 du bilan) : B3 = politique `historique` | 16/12 |
+| F-12.lecture | F-12 | 17/12 |
+
+### 2. Choix techniques réversibles (orchestrateur)
+
+Pris dans le cadre fixé par la propriétaire ; aucun ne touche une garantie, une licence ou un critère d'acceptation.
+Révisables par elle.
+
+| n° | objet | choix | état |
 |---|---|---|---|
-| SEL.Q1 | qui annote le jeu indépendant de sélection des sens | `docs/ETUDE_SELECTION_CONTEXTUELLE.md` § 7 | encadrée par F-21 (b) et F-18.D6 (b) : au moins 10 à 15 % humains ; le dispositif reste à choisir |
-| SEL.Q2 | borne neuronale d'évaluation (modèles non commerciaux) | idem | touche F-18.D7, F-16 (O5/O6) ; ouverte |
-| SEL.Q3 | restriction des sens admissibles | idem | encadrée par I8 (F-18) : jamais d'exclusion logique ; (b) et (c) restent ouvertes |
-| SEL.Q4 | textes du jeu ; détenteur de la liste d'exclusion | idem | ouverte |
-| SEL.Q5 | granularité de la métrique principale | idem | ouverte |
-| SEL.Q6 | licences des tables dérivées (partage à l'identique) | idem | rejoint l'étude de licences du 15/12 (LIC.Q*) ; ouverte |
-| SEL.Q7 | usage des corpus RKD, Wikidata, Joconde | idem | ouverte |
-| SEL.Q8 | vocabulaire RG1 à RG4 | idem | ouverte |
-| SEL.Q9 | sens du « classement historique » | idem | réglée de fait par la politique `historique` (F-0, F-20) ; à confirmer |
-| SEL.Q10 | ordre et budget de X7.0 et X7.1 | idem | ouverte ; priorité VIII (3) |
-| O3.Q1 à O3.Q10 | « faux démontré » pour une règle automatique, statut K des classes, etc. | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` § 6 | à regrouper avec les prochains arbitrages structurants |
-| LIC.Q1 à LIC.Q9 | contacts auteurs DBnary et WoNeF, couche SA dans K, preuves dans le jeu d'entraînement, etc. | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` | à regrouper avec les prochains arbitrages structurants |
-| ~~F-12.lecture~~ | *fermée le 17/12 : lecture confirmée par la propriétaire (voir F-12)* | | |
-| CAH.Q1 à CAH.Q14 | qui annote, nombre d'humains, rémunération, outil, fraction, forme pour le banc (dont la population du banc : 660 lignes ou 1 440), ordre des campagnes, campagnes perdues, seuil, règle du cas H1 d'accord avec les agents et H2 en désaccord, unité du tirage à deux degrés | `docs/CONTRE_ANNOTATION_HUMAINE.md` § 8 | mise en œuvre de F-21 (b) ; à regrouper avec les prochains arbitrages |
+| C1 | O3.Q10 catégories | noms d'abord ; verbes et adjectifs par un diagnostic O7 séparé | en vigueur |
+| C2 | O3.Q2 statut K des classes | aucune nouvelle valeur de statut ; les classes qualifient la preuve d'un fait `proposee` | en vigueur |
+| C3 | O3.Q3 gloses et liens de sens de DBnary | signal expérimental, en ablation (F-17) | en vigueur |
+| C4 | O3.Q4 DBnary anglais | prototype C hors de K, sur échantillon, après A et B | en vigueur ; intégration encadrée par SEL-20 (SEL.Q6) |
+| C5 | O3.Q5 fichier OMW du Wiktionnaire | ne pas l'employer | en vigueur |
+| C6 | LIC.Q7 triangulation par wordnets étrangers | pas maintenant | en vigueur |
+| C7 | SEL.Q8 noms des classes RG1 à RG4 | « rang 1 », « rangs 2-3 », « rang ≥ 4 » | confirmé par SEL-20 |
+| C9 | SEL.Q10 ordre de X7.0 et X7.1 | X7.0 dès A2 et A4 tranchés | remplacé par SEL-20 (SEL.Q10) |
+| C10 | CAH.Q5 outil | TSV pour le pilote | confirmé par CAH-20 |
+| C11 | CAH.Q8 E3 dans X7.1 | pas de contre-annotation de E3 dans X7.1 (G0 le couvre) | en vigueur |
+| C12 | CAH.Q9 campagnes « perdues » | contre-annoter les populations archivées et concevoir la nouvelle campagne avec sa contre-annotation | encadré par CAH-20 (CAH.Q7, Q9) |
+| C13 | CAH.Q13 cas « H1 = agents ≠ H2 » | troisième lecteur à l'aveugle ; erreur selon H1 seul publiée | confirmé par CAH-20 |
+| C14 | CAH.Q14 unité de tirage | « grappe ∩ cellule », g_h fixé avant le tirage | en vigueur, avec la condition de CAH-20 (dépendances, probabilités d'inclusion) |
+| Q-A6 | emplacement des fichiers de la campagne A | cas ciblés et configuration de la couche C dans le dépôt, le reste sous `/home/user/donnees/` | en vigueur |
+| Q-R9, Q-R12, Q-R16 | retirées de la liste de la propriétaire | relèvent de D5, D3 (29/11) et de l'orchestrateur | voir § XIII |
+
+### 3. Limites démontrées
+
+Résultats établis (contre-modèle exécuté ou mesure), qui bornent une garantie ou une méthode. Elles restent écrites
+même quand une décision les traite.
+
+| identifiant | limite | preuve | traitement |
+|---|---|---|---|
+| L-F31 | l'équivalence génitif du moteur = rôle du guide est fausse dans les deux sens | contre-modèles de l'analyse des conventions (§ X) | F-31 |
+| L-F33 | 14 prépositions rangées sous le seul rôle `lieu` : « derrière » satisfait « devant » ; `remplace/2` masquait la perte | exécution (§ X) | F-33 |
+| L-F34 | variantes à virgule lues en identité : la nécessaire tirée de la suffisante n'est pas sûre | analyse § 6 (F-34) | F-34 |
+| L-B2 | (b2) fausse en tranche 2 : `attestees_seules` peut être plus fort que `complet` | CF3-03, noyau et oracle d'accord | Q-A2 (a) : (b2) restreinte |
+| L-INC6c | INC-6 « par couple » n'est pas sûre | CF3-02 | Q-A5 : INC-6 par arête, diagnostic seulement |
+| L-B5 | limite B5 (F2-L1) : un alias proposé que K réfute rend inconditionnelle une conclusion non certifiable sans lui | campagne A ; `docs/mesures/ETUDE_B5_F2L1_1912.md` | QB5-1 (a) ; mesure QB5-2 |
+| L-INC6d | déblocage direct d'INC-6 par un alias réfuté (conflit direct isolé, vérité vide) ; F2-P1 (i) et (ii) réfutées | `inc6_direct`, `inc6_direct_non_vide` (même étude, § 8) | QB5-1 : garde-fou C_E et contre-modèles CF-07 à CF-13, f8i (#65) |
+| L-X1X2 | C_E ne couvre ni un chemin réfuté sans arête réfutée (X1) ni un chemin parallèle (X2) | #65, spécification `etudes_1912/specs_arbitrages_ca/` | limites déclarées non couvertes |
+| L-DES | les désignations non attestées ne sont pas représentables : `individu/3` n'a pas de statut par nom | PR #65 | INT-20 : non prises en charge tant que le statut individuel n'est pas représentable |
+| L-O3 | aucune règle O1, O2-r, O3-A n'atteint le seuil strict (borne de Wilson de l'erreur ≤ 5 %) | PR #50 (moitié évaluation) | LEX-20 : « qualifier sans retirer » |
+| L-C5 | les améliorations du noyau, de K et de la compilation ne se traduisent pas encore en précision du codage libre | campagne c5 (#67) | ORI-20 |
+| L-ECH | aucun code juste observé dans un échantillon de résultats écartés ne prouve l'absence de perte de rappel | C5-20 | mesure des omissions de bout en bout |
+| L-REP | l'égalité des comptes de codes ne garantit pas l'identité de deux états du moteur | c5 (#67) | REP-20 |
+
+### 4. Questions réellement ouvertes
+
+Formulées par des études ; **la propriétaire ne les a pas tranchées**. Le rattachement indiqué ne vaut pas décision.
+
+| identifiant | question | source | rattachement, déclencheur |
+|---|---|---|---|
+| O3.Q2 à O3.Q10 (hors C1 à C5) | politique de rétention R1/R2/R3 (Q7), portée sur WOLF seul (Q9), etc. | `ETUDE_O3.md` § 6 ; bilan du 16/12, B1, B2 | B1 : après les courbes précision-couverture des prototypes ; B2 : après le prototype A |
+| LIC.Q2 | WoNeF | `ETUDE_LICENCES.md` ; bilan, B10 | avant le diagnostic O7 |
+| LIC.Q3, Q5, Q9 | séparation de la table E3 et du jeu d'annotations ; relecture juridique ; UDPipe 1 (NC) dans la V1 | bilan, B9 | avant toute diffusion de K, de la table E3 ou des annotations |
+| LIC.Q6 | seuil de gain pour DBnary anglais (O5) | bilan, B3 | à fixer **avant** le prototype C |
+| CAH.Q6 | banc de compilation : mode V ou E | `docs/CONTRE_ANNOTATION_HUMAINE.md` § 8 ; bilan, B8 | avant la contre-annotation du banc ; recommandation : mode V |
+| CAH.Q8 | E3 dans X7.1 | idem | choix C11 en vigueur ; révisable |
+| Q-B3 (identité) | qui relit Joseph et Jupiter/Zeus | `docs/CAMPAGNE_B_PILOTE.md` § 7 (PR #66) | quand le dossier du lot 1 est prêt |
+| DES-1 | extension du format de K pour un statut individuel des désignations | PR #65 | avant la construction du K de la campagne B, si nécessaire |
+| CLO-1 | raisonner relativement au périmètre d'une clôture, sans supposer son extension globale | B-20 | après la mesure d'utilité du pilote ; aucune modification du noyau avant |
+| CE-H | extension de C_E aux conclusions sous hypothèses | QB5-1 | à traiter séparément, sans extrapoler les garanties |
+| R-docs | qualification des genres `notice` et descriptions mixtes pour l'entraînement | R-20 | après mesure des réserves sur de véritables notices |
