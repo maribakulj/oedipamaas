@@ -1069,9 +1069,11 @@ voisin_par_coordination(Ts, Ents, E1, E2) :-                % coordination et co
 %   - AMENDEMENT 4 du 20/12 (réserve (c) de la revue finale) : le nom de pont lui-même (« portrait », « image »…), avec ou sans complément, et ce qui lui est coréférent
 %     (« Roman silver denarius, portrait of Augustus ») sont `non_ancre` : ni ancres, ni voies de propagation ; la relation qui le relie à son complément l'est aussi ;
 %     le complément (X de « portrait de X ») reste `represente` (ar_noms_de_pont/4).
-%     Noms de pont ajoutés : study, étude, sketch, esquisse (pas « figure », ambigu). Un conjoint d'une entité de Np qui est lui-même complément du même pont
-%     (« On voit un portrait et un lion. ») garde l'ancrage que lui donne le pont (ar_conjoint_de_nom_de_pont/4) : Np bloque la propagation qui partirait de lui,
-%     pas l'ancrage direct d'un conjoint.
+%     Noms de Np ajoutés : study, étude, sketch, esquisse (pas « figure », ambigu), qui sont `non_ancre` sans ancrer leur complément (nom_dans_np/1, amendement 4 bis).
+%     Un conjoint d'une entité de Np qui est lui-même complément du même pont (« On voit un portrait et un lion. ») garde l'ancrage que lui donne le pont, à condition que la
+%     tête de la coordination ait été une graine avant l'amendement : pas un sujet œuvre, pas en portée de récit, à chaque maillon (ar_conjoint_de_nom_de_pont/6) ; Np bloque
+%     la propagation qui partirait de lui. La fermeture par coréférence n'ajoute pas à Np une entité qui est elle-même une ancre de base (ar_fermeture_coref/5).
+%     L'amendement 4 bis le veut strictement soustractif : sous ancrage requis, ce qu'il ancre est inclus dans ce qu'ancre le moteur sans l'amendement 4.
 %   - CADRE de l'image : plan, premier plan, arrière-plan, gauche, droite (foreground, background, left, right) sont des noms de l'image ; coin, angle,
 %     fond, centre, milieu, distance, côté, haut, bas (corner, center, middle, distance, side, top, bottom) sont ambigus (« au milieu du désert », « au
 %     fond de la mer ») : ils placent dans l'image seulement SANS complément du nom (« au centre, un homme lit ») ou avec un complément qui est l'image
@@ -1086,10 +1088,10 @@ voisin_par_coordination(Ts, Ents, E1, E2) :-                % coordination et co
 
 ancrer_restreint(Ts, Ents, Rs, Fs0, Fs) :-
     ar_sujets_oeuvre(Ts, Ents, Ex0),
-    ar_noms_de_pont(Ts, Ents, Fs0, Np),                  % amendement 4 du 20/12 : le nom de pont lui-même, et ce qui lui est coréférent
+    ar_noms_de_pont(Ts, Ents, Fs0, Np),                  % amendements 4 et 4 bis du 20/12 : le nom de pont lui-même, et ce qui lui est coréférent
     append(Ex0, Np, Ex1), sort(Ex1, Ex),
     findall(E, ( member(ent(E, _, _, T, _), Ents), \+ jeton_en_portee(Rs, T), \+ memberchk(E, Ex),
-                 ( ar_ancre_base(Ts, T) ; ar_conjoint_de_nom_de_pont(Ts, Ents, Np, T) ) ), B0), sort(B0, B),
+                 ( ar_ancre_base(Ts, T) ; ar_conjoint_de_nom_de_pont(Ts, Ents, Rs, Ex0, Np, T) ) ), B0), sort(B0, B),
     ar_propager(Ts, Ents, Rs, Fs0, Ex, B, Anc),
     maplist(ar_requalifier_portee(Ts, Ents, Fs0, Ex, Np, Anc), Fs0, Fs).
 
@@ -1108,20 +1110,29 @@ ar_requalifier_portee(_, _, _, _, _, _, F, F).
 % et ce qui leur est coréférent (« Roman silver denarius, portrait of Augustus » : le denarius est le portrait). Elles ne sont ni des ancres ni des voies de propagation
 % (Ex), et les relations qui les relient à leur complément sont `non_ancre` ; le complément ancré, lui, reste `represente`, avec ce qui s'y rattache.
 ar_noms_de_pont(Ts, Ents, Fs, Np) :-
-    findall(E, ( member(ent(E, _, _, t(S, I, _, L, 'NOUN', _, _, _, _, _), _), Ents), nom_de_pont(L), \+ ar_locution_de_pont(Ts, S, I, L) ), N0),
+    findall(E, ( member(ent(E, _, _, t(S, I, _, L, 'NOUN', _, _, _, _, _), _), Ents), nom_dans_np(L), \+ ar_locution_de_pont(Ts, S, I, L) ), N0),
     sort(N0, N1),
-    ar_fermeture_coref(Fs, N1, Np).
+    ar_fermeture_coref(Ts, Ents, Fs, N1, Np).
 
-% un conjoint d'une entité de Np qui est lui-même complément du même pont (« On voit un portrait et un lion. ») garde l'ancrage que lui donne le pont : Np ne bloque que la
-% propagation qui partirait de lui, pas l'ancrage direct d'un conjoint (le conjoint est un complément du pont, rattaché par la coordination à la tête de Np)
-ar_conjoint_de_nom_de_pont(Ts, Ents, Np, t(S, _, _, _, _, _, H, R, _, _)) :-
+% AMENDEMENT 4 bis du 20/12 (revue ciblée de l'amendement 4) : l'amendement 4 est strictement soustractif. Sous ancrage requis, l'ensemble des entités ancrées
+% avec lui est inclus dans celui d'avant lui. Trois précisions :
+% (1) un conjoint d'une entité de Np n'est semé que si la tête de la coordination était une graine AVANT l'amendement : une ancre de base (ar_ancre_base/2), ni sujet œuvre
+%     d'un pont (Ex0), ni en portée de récit ; la condition vaut à chaque maillon d'une chaîne de conjoints (« À gauche, l'image et le texte montrent un lion. » : « image »
+%     est un sujet œuvre, « texte » reste `non_ancre`) ; avant l'amendement le conjoint n'était atteint que par la propagation, qui exclut Ex0 et les portées ;
+% (2) la fermeture par coréférence n'ajoute pas à Np une entité qui est elle-même une ancre de base (« On voit un lion, image de la force. » : « lion » reste figuré) ;
+% (3) study, étude, sketch, esquisse sont dans Np seulement (nom_dans_np/1) : ils deviennent `non_ancre`, mais leur complément n'est pas une ancre (nom_de_pont/1 ne les
+%     contient pas) : « Study of a lion. » n'ancre rien.
+ar_conjoint_de_nom_de_pont(Ts, Ents, Rs, Ex0, Np, t(S, _, _, _, _, _, H, R, _, _)) :-
     H > 0, rel_de_base(R, conj), jeton(Ts, S, H, Hd),
     member(ent(Eh, _, _, Hd, _), Ents), memberchk(Eh, Np),
-    (   ar_ancre_base(Ts, Hd) -> true ; ar_conjoint_de_nom_de_pont(Ts, Ents, Np, Hd) ), !.
+    \+ memberchk(Eh, Ex0), \+ jeton_en_portee(Rs, Hd),                  % la tête était une graine avant l'amendement, à chaque maillon
+    (   ar_ancre_base(Ts, Hd) -> true ; ar_conjoint_de_nom_de_pont(Ts, Ents, Rs, Ex0, Np, Hd) ), !.
 
-ar_fermeture_coref(Fs, N0, N) :-
-    findall(E2, ( member(E1, N0), ( member(coref(E1, E2), Fs) ; member(coref(E2, E1), Fs) ), \+ memberchk(E2, N0) ), M0), sort(M0, M),
-    (   M == [] -> N = N0 ; append(N0, M, N1), sort(N1, N2), ar_fermeture_coref(Fs, N2, N) ).
+% la fermeture par coréférence (apposition, copule) : sauf une entité qui est elle-même une ancre de base (amendement 4 bis)
+ar_fermeture_coref(Ts, Ents, Fs, N0, N) :-
+    findall(E2, ( member(E1, N0), ( member(coref(E1, E2), Fs) ; member(coref(E2, E1), Fs) ), \+ memberchk(E2, N0),
+                  \+ ( member(ent(E2, _, _, T2, _), Ents), ar_ancre_base(Ts, T2) ) ), M0), sort(M0, M),
+    (   M == [] -> N = N0 ; append(N0, M, N1), sort(N1, N2), ar_fermeture_coref(Ts, Ents, Fs, N2, N) ).
 
 % l'événement pont : celui d'un verbe de représentation ou de monstration dont le pont est ouvert (le sujet est le spectateur, l'œuvre, ou absent) ; il montre
 % ce qui est représenté, il ne l'est pas lui-même (amendement 3 du 19/12 : ni lui, ni son sujet œuvre ne sont figurés, et rien ne se propage par ses rôles)
@@ -1212,7 +1223,11 @@ ar_ancre_base(Ts, T) :-
     ), !.
 
 nom_de_pont(L) :- memberchk(L, [portrait, représentation, image, vue, effigie, figuration, autoportrait, depiction, representation, view,
-    picture, likeness, portrayal, illustration, 'self-portrait', study, étude, sketch, esquisse]).
+    picture, likeness, portrayal, illustration, 'self-portrait']).
+
+% les noms de Np (amendements 4 et 4 bis) : les noms de pont, et study, étude, sketch, esquisse, qui sont `non_ancre` mais n'ancrent pas leur complément
+nom_dans_np(L) :- nom_de_pont(L).
+nom_dans_np(L) :- memberchk(L, [study, étude, sketch, esquisse]).
 
 % une locution où le nom de pont ne représente rien (amendement 3 du 19/12) : « à l'image de », « en vue de », « à la figure de », « in view of »,
 % « in the image of », « in the likeness of » : le nom est introduit par la préposition de la locution

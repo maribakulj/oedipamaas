@@ -273,8 +273,8 @@ existaient avant l'amendement 3 avec autant ou plus de codes.
 - son complément ancré (« portrait **de X** ») reste `represente`, et un conjoint de ce complément aussi (« On voit un
   portrait et un lion » : le lion reste ancré) ;
 - effet : « Portrait de Charles Quint. » 4 → 0 codes parasites ; « Portrait of a man. » 35 → 30 ; « Roman silver
-  denarius, portrait of Augustus. » 9 → 3 (les trois codes d'Auguste) ; « Study of a lion. » 0 → 18 (le lion est
-  désormais ancré). Le banc R ne contient aucune de ces formes en C1 : sa mesure ne change pas. Les tests d'acceptation
+  denarius, portrait of Augustus. » 9 → 3 (les trois codes d'Auguste) ; « Study of a lion. » 0 → 0 (le lion n'est
+  pas ancré). Le banc R ne contient aucune de ces formes en C1 : sa mesure ne change pas. Les tests d'acceptation
   sont inchangés et verts.
 
 **Amendement 4 bis (orchestrateur, 20/12, après revue ciblée : `/mnt/project-files/revues_2012/REVUE_AMENDEMENT4.md`).**

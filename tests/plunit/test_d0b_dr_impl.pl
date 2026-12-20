@@ -1059,11 +1059,11 @@ test(le_complement_d_un_pont_verbal_reste_figure_et_le_nom_de_pont_non) :-
     portee_du_nom4(Fs, 'Charles Quint', represente), portee_de_l_entite4(Fs, portrait, non_ancre), portee_de_l_entite4(Fs, tableau, non_ancre).
 test(la_locution_n_est_pas_un_nom_de_pont_ancrant) :-                    % inchangé : « à l'image de » n'ancre rien (N2), et la locution n'ajoute rien à Np
     ws_image_de_dieu(Ws), anc3b(fr, 'Dieu créa l\'homme à l\'image de Dieu.', Ws, Fs), \+ memberchk(portee(_, represente), Fs).
-test(study_of_a_lion_etude_d_un_lion) :-                               % décision 1 de l'orchestrateur : study, étude (sketch, esquisse) sont des noms de pont
+test(study_of_a_lion_etude_d_un_lion) :-                               % amendement 4 bis : study, étude (sketch, esquisse) sont dans Np seulement : non_ancre, mais n'ancrent rien
     ws_study_lion(Ws), anc4(en, 'Study of a lion.', Ws, Fs),
-    portee_de_l_entite4(Fs, lion, represente), portee_de_l_entite4(Fs, study, non_ancre), representes4(Fs, [_]),
+    portee_de_l_entite4(Fs, lion, non_ancre), portee_de_l_entite4(Fs, study, non_ancre), representes4(Fs, []),
     ws_etude_lion(Ws2), anc4(fr, 'Étude d\'un lion.', Ws2, F2),
-    portee_de_l_entite4(F2, lion, represente), portee_de_l_entite4(F2, étude, non_ancre), representes4(F2, [_]).
+    portee_de_l_entite4(F2, lion, non_ancre), portee_de_l_entite4(F2, étude, non_ancre), representes4(F2, []).
 test(le_conjoint_d_un_nom_de_pont_garde_l_ancrage_du_pont_portrait_d_abord) :-   % décision 2 : « On voit un portrait et un lion. »
     ws_portrait_et_lion(Ws), anc4(fr, 'On voit un portrait et un lion.', Ws, Fs),
     portee_de_l_entite4(Fs, lion, represente), portee_de_l_entite4(Fs, portrait, non_ancre),
@@ -1082,6 +1082,204 @@ test(sous_ancrage_par_construction_le_nom_de_pont_est_inchange) :-       % A1 : 
 anc3b(Langue, Texte, Ws, Fs) :- lire_l(Langue, [ancrage(requis)], Texte, Ws, Fs).
 
 :- end_tests(d0b_ancrage_amendement4).
+
+% --- l'amendement 4 bis du 20/12 (revue ciblée de l'amendement 4) : les contre-exemples de la revue, analyses en dépendances écrites à la main ----------------------------
+% A-fr : « On voit un lion, image de la force. » (apposition d'un nom de pont à une entité figurée)
+ws_ce_a_fr(Ws) :- Ws = [w('On',on,'PRON',[],2,nsubj),
+    w(voit,voir,'VERB',['Mood'='Ind','Tense'='Pres','VerbForm'='Fin'],0,root),
+    w(un,un,'DET',[],4,det),
+    w(lion,lion,'NOUN',[],2,obj),
+    w(',',',','PUNCT',[],6,punct),
+    w(image,image,'NOUN',[],4,appos),
+    w(de,de,'ADP',[],9,case),
+    w(la,le,'DET',[],9,det),
+    w(force,force,'NOUN',[],6,nmod),
+    w('.','.','PUNCT',[],2,punct)].
+% A-en : « The painting shows a dog, an image of fidelity. » (idem, en anglais)
+ws_ce_a_en(Ws) :- Ws = [w('The',the,'DET',[],2,det),
+    w(painting,painting,'NOUN',[],3,nsubj),
+    w(shows,show,'VERB',['Mood'='Ind','Tense'='Pres','VerbForm'='Fin'],0,root),
+    w(a,a,'DET',[],5,det),
+    w(dog,dog,'NOUN',[],3,obj),
+    w(',',',','PUNCT',[],8,punct),
+    w(an,a,'DET',[],8,det),
+    w(image,image,'NOUN',[],5,appos),
+    w(of,of,'ADP',[],10,case),
+    w(fidelity,fidelity,'NOUN',[],8,nmod),
+    w('.','.','PUNCT',[],3,punct)].
+% A2-fr : « Au premier plan, la femme est une figuration de la Charité. » (copule)
+ws_ce_a2_fr(Ws) :- Ws = [w('Au',à,'ADP',[],3,case),
+    w(premier,premier,'ADJ',[],3,amod),
+    w(plan,plan,'NOUN',[],9,obl),
+    w(',',',','PUNCT',[],3,punct),
+    w(la,le,'DET',[],6,det),
+    w(femme,femme,'NOUN',[],9,nsubj),
+    w(est,être,'AUX',[],9,cop),
+    w(une,un,'DET',[],9,det),
+    w(figuration,figuration,'NOUN',[],0,root),
+    w(de,de,'ADP',[],12,case),
+    w(la,le,'DET',[],12,det),
+    w('Charité','Charité','PROPN',[],9,nmod),
+    w('.','.','PUNCT',[],9,punct)].
+% A3-fr : « Portrait de Louis XIV, image du pouvoir absolu. » (l'apposition rattachée au complément du portrait)
+ws_ce_a3_fr(Ws) :- Ws = [w('Portrait',portrait,'NOUN',[],0,root),
+    w(de,de,'ADP',[],3,case),
+    w('Louis','Louis','PROPN',[],1,nmod),
+    w('XIV','XIV','PROPN',[],3,'flat:name'),
+    w(',',',','PUNCT',[],6,punct),
+    w(image,image,'NOUN',[],3,appos),
+    w(du,de,'ADP',[],8,case),
+    w(pouvoir,pouvoir,'NOUN',[],6,nmod),
+    w(absolu,absolu,'ADJ',[],8,amod),
+    w('.','.','PUNCT',[],1,punct)].
+% A3-en : « Portrait of Louis XIV, an image of absolute power. » (idem, en anglais)
+ws_ce_a3_en(Ws) :- Ws = [w('Portrait',portrait,'NOUN',[],0,root),
+    w(of,of,'ADP',[],3,case),
+    w('Louis','Louis','PROPN',[],1,nmod),
+    w('XIV','XIV','PROPN',[],3,'flat:name'),
+    w(',',',','PUNCT',[],7,punct),
+    w(an,a,'DET',[],7,det),
+    w(image,image,'NOUN',[],3,appos),
+    w(of,of,'ADP',[],10,case),
+    w(absolute,absolute,'ADJ',[],10,amod),
+    w(power,power,'NOUN',[],7,nmod),
+    w('.','.','PUNCT',[],1,punct)].
+% B-fr : « À gauche, l'image et le texte montrent un lion. » (conjoint d'un nom de pont qui est sujet œuvre ancré par un cadre)
+ws_ce_b_fr(Ws) :- Ws = [w('À',à,'ADP',[],2,case),
+    w(gauche,gauche,'NOUN',[],9,obl),
+    w(',',',','PUNCT',[],2,punct),
+    w('l\'',le,'DET',[],5,det),
+    w(image,image,'NOUN',[],9,nsubj),
+    w(et,et,'CCONJ',[],8,cc),
+    w(le,le,'DET',[],8,det),
+    w(texte,texte,'NOUN',[],5,conj),
+    w(montrent,montrer,'VERB',['Mood'='Ind','Tense'='Pres','VerbForm'='Fin'],0,root),
+    w(un,un,'DET',[],11,det),
+    w(lion,lion,'NOUN',[],9,obj),
+    w('.','.','PUNCT',[],9,punct)].
+% B-en : « On the left, the picture and the caption show a lion. » (idem, en anglais)
+ws_ce_b_en(Ws) :- Ws = [w('On',on,'ADP',[],3,case),
+    w(the,the,'DET',[],3,det),
+    w(left,left,'NOUN',[],10,obl),
+    w(',',',','PUNCT',[],3,punct),
+    w(the,the,'DET',[],6,det),
+    w(picture,picture,'NOUN',[],10,nsubj),
+    w(and,and,'CCONJ',[],9,cc),
+    w(the,the,'DET',[],9,det),
+    w(caption,caption,'NOUN',[],6,conj),
+    w(show,show,'VERB',['Mood'='Ind','Tense'='Pres','VerbForm'='Fin'],0,root),
+    w(a,a,'DET',[],12,det),
+    w(lion,lion,'NOUN',[],10,obj),
+    w('.','.','PUNCT',[],10,punct)].
+% C-fr : « Vasari a écrit une étude du siège de Florence. » (« étude » au sens savant)
+ws_ce_c_fr(Ws) :- Ws = [w('Vasari','Vasari','PROPN',[],3,nsubj),
+    w(a,avoir,'AUX',['Mood'='Ind','Tense'='Pres','VerbForm'='Fin'],3,aux),
+    w(écrit,écrire,'VERB',['Tense'='Past','VerbForm'='Part'],0,root),
+    w(une,un,'DET',[],5,det),
+    w(étude,étude,'NOUN',[],3,obj),
+    w(du,de,'ADP',[],7,case),
+    w(siège,siège,'NOUN',[],5,nmod),
+    w(de,de,'ADP',[],9,case),
+    w('Florence','Florence','PROPN',[],7,nmod),
+    w('.','.','PUNCT',[],3,punct)].
+% C-en : « Panofsky published a study of the iconography of Saint Jerome. » (« study » au sens savant)
+ws_ce_c_en(Ws) :- Ws = [w('Panofsky','Panofsky','PROPN',[],2,nsubj),
+    w(published,publish,'VERB',['Mood'='Ind','Tense'='Past','VerbForm'='Fin'],0,root),
+    w(a,a,'DET',[],4,det),
+    w(study,study,'NOUN',[],2,obj),
+    w(of,of,'ADP',[],7,case),
+    w(the,the,'DET',[],7,det),
+    w(iconography,iconography,'NOUN',[],4,nmod),
+    w(of,of,'ADP',[],10,case),
+    w('Saint','Saint','PROPN',[],10,compound),
+    w('Jerome','Jerome','PROPN',[],7,nmod),
+    w('.','.','PUNCT',[],2,punct)].
+% D-fr : « Étude pour le plafond de la chapelle Sixtine. » (« étude » : le plafond est la destination, non ce qui est représenté)
+ws_ce_d_fr(Ws) :- Ws = [w('Étude',étude,'NOUN',[],0,root),
+    w(pour,pour,'ADP',[],4,case),
+    w(le,le,'DET',[],4,det),
+    w(plafond,plafond,'NOUN',[],1,nmod),
+    w(de,de,'ADP',[],7,case),
+    w(la,le,'DET',[],7,det),
+    w(chapelle,chapelle,'NOUN',[],4,nmod),
+    w('Sixtine','Sixtine','PROPN',[],7,amod),
+    w('.','.','PUNCT',[],1,punct)].
+% « Sketch of a lion. » et « Esquisse d'un lion. » : les deux autres noms de Np seulement
+ws_sketch_lion(Ws) :- Ws = [w('Sketch', sketch, 'NOUN', ['Number'='Sing'], 0, root),
+    w(of, of, 'ADP', [], 4, case),
+    w(a, a, 'DET', ['Definite'='Ind','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Number'='Sing'], 1, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+ws_esquisse_lion(Ws) :- Ws = [w('Esquisse', esquisse, 'NOUN', ['Gender'='Fem','Number'='Sing'], 0, root),
+    w('d\'', de, 'ADP', [], 4, case),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 1, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+
+:- begin_tests(d0b_ancrage_amendement4bis).
+
+anc4b(Langue, Texte, Ws, Fs) :- lire_l(Langue, [ancrage(requis)], Texte, Ws, Fs).
+entite4b(Fs, L, P) :- memberchk(entite(E, L, _), Fs), memberchk(portee(E, P), Fs).
+nom4b(Fs, N, P) :- memberchk(nom(A, _, N, _), Fs), memberchk(portee(A, P), Fs).
+evenement4b(Fs, L, P) :- memberchk(evenement(E, L, _), Fs), memberchk(portee(E, P), Fs).
+aucun_represente4b(Fs) :- \+ memberchk(portee(_, represente), Fs).
+
+% (1) le conjoint : la tête de la coordination doit avoir été une graine avant l'amendement (ni sujet œuvre, ni en portée de récit)
+test(b_fr_le_conjoint_d_un_sujet_oeuvre_reste_non_ancre) :-
+    ws_ce_b_fr(Ws), anc4b(fr, 'À gauche, l\'image et le texte montrent un lion.', Ws, Fs),
+    entite4b(Fs, texte, non_ancre), entite4b(Fs, image, non_ancre), entite4b(Fs, lion, represente), evenement4b(Fs, montrer, non_ancre).
+test(b_en_le_conjoint_d_un_sujet_oeuvre_reste_non_ancre) :-
+    ws_ce_b_en(Ws), anc4b(en, 'On the left, the picture and the caption show a lion.', Ws, Fs),
+    entite4b(Fs, caption, non_ancre), entite4b(Fs, picture, non_ancre), entite4b(Fs, lion, represente), evenement4b(Fs, show, non_ancre).
+test(le_conjoint_d_une_tete_graine_reste_figure_portrait_et_lion) :-      % le contrôle : « On voit un portrait et un lion. » (la tête « portrait » est complément de « voir »)
+    ws_portrait_et_lion(Ws), anc4b(fr, 'On voit un portrait et un lion.', Ws, Fs),
+    entite4b(Fs, lion, represente), entite4b(Fs, portrait, non_ancre), evenement4b(Fs, voir, non_ancre).
+
+% (2) la fermeture par coréférence n'ajoute pas à Np une entité qui est elle-même une ancre de base
+test(a_fr_le_lion_reste_figure_malgre_l_apposition_d_un_nom_de_pont) :-
+    ws_ce_a_fr(Ws), anc4b(fr, 'On voit un lion, image de la force.', Ws, Fs),
+    entite4b(Fs, lion, represente), entite4b(Fs, image, non_ancre),
+    memberchk(relation(R, _, de, _, _), Fs), memberchk(portee(R, non_ancre), Fs).
+test(a_en_le_chien_reste_figure_malgre_l_apposition_d_un_nom_de_pont) :-
+    ws_ce_a_en(Ws), anc4b(en, 'The painting shows a dog, an image of fidelity.', Ws, Fs),
+    entite4b(Fs, dog, represente), entite4b(Fs, image, non_ancre), entite4b(Fs, painting, non_ancre).
+test(a2_fr_la_femme_reste_figuree_malgre_la_copule) :-
+    ws_ce_a2_fr(Ws), anc4b(fr, 'Au premier plan, la femme est une figuration de la Charité.', Ws, Fs),
+    entite4b(Fs, femme, represente), entite4b(Fs, figuration, non_ancre).
+test(a3_fr_louis_xiv_reste_figure) :-
+    ws_ce_a3_fr(Ws), anc4b(fr, 'Portrait de Louis XIV, image du pouvoir absolu.', Ws, Fs),
+    nom4b(Fs, 'Louis XIV', represente), entite4b(Fs, portrait, non_ancre), entite4b(Fs, image, non_ancre).
+test(a3_en_louis_xiv_reste_figure) :-
+    ws_ce_a3_en(Ws), anc4b(en, 'Portrait of Louis XIV, an image of absolute power.', Ws, Fs),
+    nom4b(Fs, 'Louis XIV', represente), entite4b(Fs, portrait, non_ancre), entite4b(Fs, image, non_ancre).
+test(le_denarius_non_ancre_reste_dans_np_et_auguste_est_figure) :-       % la coréférence d'une entité non ancrée reste dans Np
+    ws_denarius(Ws), anc4b(en, 'Roman silver denarius, portrait of Augustus.', Ws, Fs),
+    entite4b(Fs, denarius, non_ancre), entite4b(Fs, portrait, non_ancre), nom4b(Fs, 'Augustus', represente).
+
+% (3) study, étude, sketch, esquisse : dans Np seulement, leur complément n'est pas une ancre
+test(c_fr_etude_du_siege_de_florence_n_ancre_rien) :-
+    ws_ce_c_fr(Ws), anc4b(fr, 'Vasari a écrit une étude du siège de Florence.', Ws, Fs), aucun_represente4b(Fs), entite4b(Fs, étude, non_ancre).
+test(c_en_study_of_the_iconography_n_ancre_rien) :-
+    ws_ce_c_en(Ws), anc4b(en, 'Panofsky published a study of the iconography of Saint Jerome.', Ws, Fs), aucun_represente4b(Fs), entite4b(Fs, study, non_ancre).
+test(d_fr_etude_pour_le_plafond_n_ancre_rien) :-
+    ws_ce_d_fr(Ws), anc4b(fr, 'Étude pour le plafond de la chapelle Sixtine.', Ws, Fs), aucun_represente4b(Fs), entite4b(Fs, étude, non_ancre).
+test(study_of_a_lion_n_ancre_rien) :-
+    ws_study_lion(Ws), anc4b(en, 'Study of a lion.', Ws, Fs), aucun_represente4b(Fs), entite4b(Fs, study, non_ancre), entite4b(Fs, lion, non_ancre).
+test(sketch_et_esquisse_n_ancrent_rien) :-
+    ws_sketch_lion(Ws), anc4b(en, 'Sketch of a lion.', Ws, Fs), aucun_represente4b(Fs), entite4b(Fs, sketch, non_ancre),
+    ws_esquisse_lion(Ws2), anc4b(fr, 'Esquisse d\'un lion.', Ws2, F2), aucun_represente4b(F2), entite4b(F2, esquisse, non_ancre).
+
+% les noms d'origine gardent leur comportement : leur complément reste figuré
+test(portrait_de_charles_quint_garde_son_complement) :-
+    ws_portrait_cq(Ws), anc4b(fr, 'Portrait de Charles Quint.', Ws, Fs), nom4b(Fs, 'Charles Quint', represente), entite4b(Fs, portrait, non_ancre).
+test(depiction_of_a_lion_garde_son_complement) :-
+    ws_depiction_lion(Ws), anc4b(en, 'Depiction of a lion.', Ws, Fs), entite4b(Fs, lion, represente), entite4b(Fs, depiction, non_ancre).
+
+% hors ancrage(requis), rien ne change : « Study of a lion. » sans l'option garde tout figuré
+test(sans_option_study_of_a_lion_est_inchange) :-
+    ws_study_lion(Ws), lire_l(en, [], 'Study of a lion.', Ws, Fs), entite4b(Fs, lion, represente), entite4b(Fs, study, represente).
+
+:- end_tests(d0b_ancrage_amendement4bis).
 
 % --- l'amendement 3 du 19/12, D-r : l'incise entre parenthèses ou entre tirets ; le compteur de marqueurs sans portée -------------------------------------------
 :- begin_tests(dr_incise_et_compteur).
