@@ -127,22 +127,26 @@ avertissements(L1, L2, As) :-
     append(A1, A2, As).
 
 % La liste fermée des classes d'œuvre (§ 7 bis) : un élément instance (P31) de l'une d'elles est une œuvre, non un nom de sujet.
+% SOURCE UNIQUE : le manifeste /home/user/donnees/ressources/wikidata_iconclass_2012/MANIFESTE_v2_2026-12-20.json, clé
+% `classes_d_oeuvre_liste_fermee.qid` (17 QID pour 14 classes ; plusieurs QID peuvent porter la même classe). Décision de l'orchestrateur :
+% cette liste est la seule référence ; toute évolution se fait d'abord au manifeste. La liste est une donnée du code, donc de son empreinte.
 classe_oeuvre('Q3305213',  "peinture").            % painting
 classe_oeuvre('Q93184',    "dessin").              % drawing
 classe_oeuvre('Q11060274', "estampe").             % print
 classe_oeuvre('Q860861',   "sculpture").           % sculpture
 classe_oeuvre('Q22669139', "fresque").             % fresco (œuvre)
-classe_oeuvre('Q21061279', "vitrail").             % stained-glass window
+classe_oeuvre('Q1473346',  "vitrail").             % stained glass (vitrail)
+classe_oeuvre('Q21061279', "vitrail").             % stained-glass window (verrière)
 classe_oeuvre('Q184296',   "tapisserie").          % tapestry
 classe_oeuvre('Q48498',    "manuscrit enluminé").  % illuminated manuscript (libellé fr de Wikidata : « enluminure »)
 classe_oeuvre('Q282129',   "miniature").           % miniature (very small painting)
-classe_oeuvre('Q245117',   "relief").              % relief sculpture
+classe_oeuvre('Q245117',   "relief").              % relief sculpture (relief)
+classe_oeuvre('Q14562306', "relief").              % bas-relief
 classe_oeuvre('Q132137',   "icône").               % icon
-classe_oeuvre('Q15711026', "retable").             % altarpiece
+classe_oeuvre('Q15711026', "retable").             % altarpiece (retable)
+classe_oeuvre('Q3714446',  "retable").             % retable (retable)
 classe_oeuvre('Q11835431', "gravure").             % engraving (œuvre produite par gravure)
 classe_oeuvre('Q125191',   "photographie").        % photograph
-% (QID relevés sur Wikidata le 20/12 par une requête SPARQL de contrôle sur les libellés ; la liste est une donnée du code, donc de
-% son empreinte ; elle est recopiée au manifeste)
 
 texte_non_vide(Nom, T) :-
     (   ( atom(T) ; string(T) ), text_to_string(T, S), split_string(S, "", " \t\n", [S1]), S1 \== "" -> true

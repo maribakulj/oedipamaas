@@ -358,8 +358,24 @@ test(oeuvres_exclues_par_classes_et_comptees) :-
     assertion(faits(F, libelle_wikidata('Q2', fr, label, _, '71C131'))), assertion(faits(F, libelle_wikidata('Q3', fr, label, _, '94O21'))),
     assertion(M.sources.wikidata.classes_extrait.lignes_avec_classes =:= 5),
     assertion(M.sources.wikidata.classes_extrait.lignes_sans_classes =:= 0),
-    assertion(length(M.sources.wikidata.classes_oeuvre_exclues, 14)),
+    assertion(length(M.sources.wikidata.classes_oeuvre_exclues, 17)),    % liste fermée du manifeste v2 : 17 QID pour 14 classes
     delete_directory_and_contents(T2).
+test(retable_q3714446_exclu_et_compte) :-          % Q3714446 (retable) est dans la liste fermée du manifeste v2 ; Q1473346 et Q14562306 aussi
+    ligne_l2("Q1", "71C131", "fr", "Retable de Gand", ",\"classes\":[\"Q3714446\"]", A),
+    ligne_l2("Q2", "71C131", "fr", "Vitrail de Chartres", ",\"classes\":[\"Q1473346\"]", B),
+    ligne_l2("Q3", "71C131", "fr", "Bas-relief de Reims", ",\"classes\":[\"Q14562306\"]", C),
+    ligne_l2("Q4", "71C131", "fr", "Ligature d'Isaac", ",\"classes\":[\"Q1190554\"]", D),
+    construire_avec_extrait([A, B, C, D], [], T2, M),
+    Cp = M.comptes, directory_file_path(T2, 'table_sujets.pl', F),
+    assertion(Cp.l2_elements_oeuvres_exclus =:= 3), assertion(Cp.l2_elements_gardes =:= 1), assertion(Cp.libelles_l2 =:= 1),
+    assertion(Cp.l2_elements_oeuvres_par_classe.'Q3714446' =:= 1),
+    assertion(Cp.l2_elements_oeuvres_par_classe.'Q1473346' =:= 1), assertion(Cp.l2_elements_oeuvres_par_classe.'Q14562306' =:= 1),
+    assertion(\+ faits(F, libelle_wikidata('Q1', _, _, _, _))), assertion(\+ faits(F, libelle_wikidata('Q2', _, _, _, _))),
+    assertion(\+ faits(F, libelle_wikidata('Q3', _, _, _, _))), assertion(faits(F, libelle_wikidata('Q4', fr, label, _, '71C131'))),
+    delete_directory_and_contents(T2).
+test(liste_fermee_17_qid_pour_14_classes) :-
+    findall(Q, classe_oeuvre(Q, _), Qs), sort(Qs, Qs1), assertion(length(Qs, 17)), assertion(length(Qs1, 17)),
+    findall(C, classe_oeuvre(_, C), Cs), sort(Cs, Cs1), assertion(length(Cs1, 14)).
 test(oeuvre_reconnue_sur_une_seule_ligne_de_l_element) :-          % la classe d'œuvre n'est portée que par une ligne : tout l'élément est une œuvre
     ligne_l2("Q1", "71C131", "fr", "Sacrifice d'Isaac", ",\"classes\":[\"Q3305213\"]", A),
     ligne_l2("Q1", "71C131", "en", "Sacrifice of Isaac", "", B),
