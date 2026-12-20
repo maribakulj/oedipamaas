@@ -1,0 +1,1650 @@
+......sssssssssssssssssssssssssss..sss......ssssssss.sssssssssssssssssEE [  7%]
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.F.F.EEFEEE.EEFFEEEEEEE.EEEEEEEEEEEEssEEEs [ 15%]
+sssss.....................................................ssssssssss.... [ 23%]
+...........................sss.......................................... [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+..........................................ssssssssssssssssssssss........ [ 70%]
+........................................................................ [ 78%]
+........................................................................ [ 86%]
+........................................................................ [ 94%]
+.................................................                        [100%]
+==================================== ERRORS ====================================
+____ ERROR at setup of test_toute_sortie_est_conforme_au_validateur[noyau] _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+__ ERROR at setup of test_toute_sortie_est_conforme_au_validateur[historique] __
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+____ ERROR at setup of test_toute_sortie_est_conforme_au_validateur[budget] ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_ ERROR at setup of test_toute_sortie_est_conforme_au_validateur[budget_defaut] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_ ERROR at setup of test_la_sortie_suit_l_ordre_de_l_entree_et_porte_le_protocole _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+________ ERROR at setup of test_pas_d_ancienne_forme_dans_le_protocole _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___________ ERROR at setup of test_raisonneur_noyau_et_qualification ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+______ ERROR at setup of test_le_noyau_n_affirme_aucune_famille_justifiee ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_____________ ERROR at setup of test_le_noyau_ne_rend_aucun_etabli _____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_________________ ERROR at setup of test_versions_et_reglages __________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_______ ERROR at setup of test_quatre_dimensions_presentes_et_distinctes _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___ ERROR at setup of test_les_preuves_separent_derivation_et_certification ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_________ ERROR at setup of test_un_conditionnel_n_est_pas_exploitable _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___ ERROR at setup of test_un_document_incomplet_n_a_aucun_code_exploitable ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_______ ERROR at setup of test_aucun_code_exploitable_avec_le_noyau_0_3 ________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___________ ERROR at setup of test_raisons_non_etablissement_schema ____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___________ ERROR at setup of test_raisons_exigees_par_la_coherence ____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_____ ERROR at setup of test_toute_raison_disponible_a_un_detail_du_noyau ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_________ ERROR at setup of test_un_conditionnel_porte_ses_hypotheses __________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+__________________ ERROR at setup of test_couts_ms_par_phase ___________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+______________ ERROR at setup of test_manifeste_agrege_les_couts _______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_______ ERROR at setup of test_ecartes_ont_une_portee_et_des_fondements ________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___________ ERROR at setup of test_diagnostic_seulement_sur_demande ____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_________ ERROR at setup of test_sans_suffisante_n_est_pas_un_candidat _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+________ ERROR at setup of test_historique_est_une_baseline_identifiee _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+____________ ERROR at setup of test_le_noyau_n_est_pas_la_baseline _____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___ ERROR at setup of test_la_baseline_produit_exactement_l_ancienne_sortie ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_____ ERROR at setup of test_budget_tres_petit_donne_un_document_incomplet _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_____ ERROR at setup of test_sans_budget_explicite_le_document_est_complet _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+__________ ERROR at setup of test_budget_dans_les_options_de_la_ligne __________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_________ ERROR at setup of test_deux_passages_donnent_les_memes_codes _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+________ ERROR at setup of test_les_textes_donnent_des_codes_differents ________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+____ ERROR at setup of test_lignes_en_erreur_conformes_au_validateur[noyau] ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_ ERROR at setup of test_lignes_en_erreur_conformes_au_validateur[historique] __
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_ ERROR at setup of test_delai_court_donne_un_document_incomplet_qui_garde_ce_qu_il_a_calcule _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def delais(tmp_path_factory):
+        d = tmp_path_factory.mktemp("delais")
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "delai_noyau", [DOC_FR, DOC_EN], "--delai-ms", "1")
+        r["historique"] = lot(d, "delai_historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2", "--delai-ms", "1")
+        for nom in ("noyau", "historique"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:681: AssertionError
+_______ ERROR at setup of test_delai_court_est_compte_dans_le_manifeste ________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def delais(tmp_path_factory):
+        d = tmp_path_factory.mktemp("delais")
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "delai_noyau", [DOC_FR, DOC_EN], "--delai-ms", "1")
+        r["historique"] = lot(d, "delai_historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2", "--delai-ms", "1")
+        for nom in ("noyau", "historique"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:681: AssertionError
+______________ ERROR at setup of test_la_baseline_obeit_au_delai _______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def delais(tmp_path_factory):
+        d = tmp_path_factory.mktemp("delais")
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "delai_noyau", [DOC_FR, DOC_EN], "--delai-ms", "1")
+        r["historique"] = lot(d, "delai_historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2", "--delai-ms", "1")
+        for nom in ("noyau", "historique"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:681: AssertionError
+_ ERROR at setup of test_documents_interrompus_conformes_au_validateur[noyau] __
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def delais(tmp_path_factory):
+        d = tmp_path_factory.mktemp("delais")
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "delai_noyau", [DOC_FR, DOC_EN], "--delai-ms", "1")
+        r["historique"] = lot(d, "delai_historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2", "--delai-ms", "1")
+        for nom in ("noyau", "historique"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:681: AssertionError
+_ ERROR at setup of test_documents_interrompus_conformes_au_validateur[historique] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def delais(tmp_path_factory):
+        d = tmp_path_factory.mktemp("delais")
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "delai_noyau", [DOC_FR, DOC_EN], "--delai-ms", "1")
+        r["historique"] = lot(d, "delai_historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2", "--delai-ms", "1")
+        for nom in ("noyau", "historique"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:681: AssertionError
+_____ ERROR at setup of test_la_sortie_d_un_document_ne_depend_pas_du_lot ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def independance(tmp_path_factory):
+        d = tmp_path_factory.mktemp("independance")
+        seul = {doc["id"]: lot(d, f"seul_{doc['id']}", [doc]) for doc in (DOC_FR, DOC_EN, DOC_FR2)}
+        melange = lot(d, "melange", [DOC_FR2, DOC_EN, {"id": "faute", "texte": "x", "langue": "de"}, DOC_FR, DOC_FR_BIS, DOC_EN])
+        for nom, (p, lignes, _) in {**seul, "melange": melange}.items():
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: fr1 : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:798: AssertionError
+_ ERROR at setup of test_un_document_en_double_dans_le_lot_donne_la_meme_sortie _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def independance(tmp_path_factory):
+        d = tmp_path_factory.mktemp("independance")
+        seul = {doc["id"]: lot(d, f"seul_{doc['id']}", [doc]) for doc in (DOC_FR, DOC_EN, DOC_FR2)}
+        melange = lot(d, "melange", [DOC_FR2, DOC_EN, {"id": "faute", "texte": "x", "langue": "de"}, DOC_FR, DOC_FR_BIS, DOC_EN])
+        for nom, (p, lignes, _) in {**seul, "melange": melange}.items():
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: fr1 : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:798: AssertionError
+_ ERROR at setup of test_connaissances_non_attestees_et_contestees_sont_des_listes _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+_ ERROR at setup of test_chaque_preuve_garde_ses_hypotheses_et_le_code_leur_reunion _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___________ ERROR at setup of test_la_satisfaction_porte_necessaire ____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+______ ERROR at setup of test_un_code_n_apparait_qu_une_fois_par_document ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___________ ERROR at setup of test_la_phase_compilation_est_mesuree ____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+____ ERROR at setup of test_texte_unique_code_de_sortie_et_sortie_conforme _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def sorties(tmp_path_factory):
+        d = tmp_path_factory.mktemp("noyau")
+        base = [DOC_FR, DOC_EN, DOC_DIAG, DOC_ENTIER]
+        r = {"dossier": d}
+        r["noyau"] = lot(d, "noyau", base)
+        r["noyau2"] = lot(d, "noyau2", base)
+        r["historique"] = lot(d, "historique", [DOC_FR, DOC_EN], "--raisonneur", "historique-t1t2")
+        r["budget"] = lot(d, "budget", [DOC_FR, DOC_EN], "--budget", "1")
+        r["budget_defaut"] = lot(d, "budget_defaut", [DOC_FR, DOC_EN])
+        for nom in ("noyau", "noyau2", "historique", "budget", "budget_defaut"):
+            p, lignes, _ = r[nom]
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:158: AssertionError
+___ ERROR at setup of test_necessaire_d_un_code_interrompu_n_est_jamais_faux ___
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def contre_exemples(tmp_path_factory):
+        d = tmp_path_factory.mktemp("contre")
+        doc = {"texte": TEXTE_11G, "langue": "fr", "options": {"diagnostic": True}}
+        noyau = lot(d, "noyau_6000", [{**doc, "id": "d6000", "options": {**doc["options"], "delai_ms": 6000}},
+                                       {**doc, "id": "complet", "options": {**doc["options"], "delai_ms": 300000}}],
+                    timeout=900)
+        bases = [{"id": f"t_d{x}", "texte": TEXTE_BASELINE_COURT, "langue": "fr", "options": {"delai_ms": x}} for x in (5, 20, 50)]
+        bases.append({"id": "t_sans", "texte": TEXTE_BASELINE_COURT, "langue": "fr"})
+        hist = lot(d, "baseline_delais", bases, "--raisonneur", "historique-t1t2", timeout=300)
+        for nom, r in (("noyau", noyau), ("historique", hist)):
+>           assert r[0].returncode == 0, f"{nom} : code {r[0].returncode}\n{r[0].stdout}\n{r[0].stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:956: AssertionError
+_ ERROR at setup of test_le_delai_transmis_au_noyau_garde_les_garanties_des_calculs_interrompus _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def contre_exemples(tmp_path_factory):
+        d = tmp_path_factory.mktemp("contre")
+        doc = {"texte": TEXTE_11G, "langue": "fr", "options": {"diagnostic": True}}
+        noyau = lot(d, "noyau_6000", [{**doc, "id": "d6000", "options": {**doc["options"], "delai_ms": 6000}},
+                                       {**doc, "id": "complet", "options": {**doc["options"], "delai_ms": 300000}}],
+                    timeout=900)
+        bases = [{"id": f"t_d{x}", "texte": TEXTE_BASELINE_COURT, "langue": "fr", "options": {"delai_ms": x}} for x in (5, 20, 50)]
+        bases.append({"id": "t_sans", "texte": TEXTE_BASELINE_COURT, "langue": "fr"})
+        hist = lot(d, "baseline_delais", bases, "--raisonneur", "historique-t1t2", timeout=300)
+        for nom, r in (("noyau", noyau), ("historique", hist)):
+>           assert r[0].returncode == 0, f"{nom} : code {r[0].returncode}\n{r[0].stdout}\n{r[0].stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:956: AssertionError
+_ ERROR at setup of test_le_document_interrompu_a_null_pour_les_listes_non_calculees _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def contre_exemples(tmp_path_factory):
+        d = tmp_path_factory.mktemp("contre")
+        doc = {"texte": TEXTE_11G, "langue": "fr", "options": {"diagnostic": True}}
+        noyau = lot(d, "noyau_6000", [{**doc, "id": "d6000", "options": {**doc["options"], "delai_ms": 6000}},
+                                       {**doc, "id": "complet", "options": {**doc["options"], "delai_ms": 300000}}],
+                    timeout=900)
+        bases = [{"id": f"t_d{x}", "texte": TEXTE_BASELINE_COURT, "langue": "fr", "options": {"delai_ms": x}} for x in (5, 20, 50)]
+        bases.append({"id": "t_sans", "texte": TEXTE_BASELINE_COURT, "langue": "fr"})
+        hist = lot(d, "baseline_delais", bases, "--raisonneur", "historique-t1t2", timeout=300)
+        for nom, r in (("noyau", noyau), ("historique", hist)):
+>           assert r[0].returncode == 0, f"{nom} : code {r[0].returncode}\n{r[0].stdout}\n{r[0].stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:956: AssertionError
+__ ERROR at setup of test_le_document_interrompu_et_le_complet_sont_conformes __
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def contre_exemples(tmp_path_factory):
+        d = tmp_path_factory.mktemp("contre")
+        doc = {"texte": TEXTE_11G, "langue": "fr", "options": {"diagnostic": True}}
+        noyau = lot(d, "noyau_6000", [{**doc, "id": "d6000", "options": {**doc["options"], "delai_ms": 6000}},
+                                       {**doc, "id": "complet", "options": {**doc["options"], "delai_ms": 300000}}],
+                    timeout=900)
+        bases = [{"id": f"t_d{x}", "texte": TEXTE_BASELINE_COURT, "langue": "fr", "options": {"delai_ms": x}} for x in (5, 20, 50)]
+        bases.append({"id": "t_sans", "texte": TEXTE_BASELINE_COURT, "langue": "fr"})
+        hist = lot(d, "baseline_delais", bases, "--raisonneur", "historique-t1t2", timeout=300)
+        for nom, r in (("noyau", noyau), ("historique", hist)):
+>           assert r[0].returncode == 0, f"{nom} : code {r[0].returncode}\n{r[0].stdout}\n{r[0].stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:956: AssertionError
+_______ ERROR at setup of test_la_baseline_controle_le_delai_apres_coup ________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def contre_exemples(tmp_path_factory):
+        d = tmp_path_factory.mktemp("contre")
+        doc = {"texte": TEXTE_11G, "langue": "fr", "options": {"diagnostic": True}}
+        noyau = lot(d, "noyau_6000", [{**doc, "id": "d6000", "options": {**doc["options"], "delai_ms": 6000}},
+                                       {**doc, "id": "complet", "options": {**doc["options"], "delai_ms": 300000}}],
+                    timeout=900)
+        bases = [{"id": f"t_d{x}", "texte": TEXTE_BASELINE_COURT, "langue": "fr", "options": {"delai_ms": x}} for x in (5, 20, 50)]
+        bases.append({"id": "t_sans", "texte": TEXTE_BASELINE_COURT, "langue": "fr"})
+        hist = lot(d, "baseline_delais", bases, "--raisonneur", "historique-t1t2", timeout=300)
+        for nom, r in (("noyau", noyau), ("historique", hist)):
+>           assert r[0].returncode == 0, f"{nom} : code {r[0].returncode}\n{r[0].stdout}\n{r[0].stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:956: AssertionError
+_ ERROR at setup of test_les_documents_de_la_baseline_en_retard_sont_conformes _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def contre_exemples(tmp_path_factory):
+        d = tmp_path_factory.mktemp("contre")
+        doc = {"texte": TEXTE_11G, "langue": "fr", "options": {"diagnostic": True}}
+        noyau = lot(d, "noyau_6000", [{**doc, "id": "d6000", "options": {**doc["options"], "delai_ms": 6000}},
+                                       {**doc, "id": "complet", "options": {**doc["options"], "delai_ms": 300000}}],
+                    timeout=900)
+        bases = [{"id": f"t_d{x}", "texte": TEXTE_BASELINE_COURT, "langue": "fr", "options": {"delai_ms": x}} for x in (5, 20, 50)]
+        bases.append({"id": "t_sans", "texte": TEXTE_BASELINE_COURT, "langue": "fr"})
+        hist = lot(d, "baseline_delais", bases, "--raisonneur", "historique-t1t2", timeout=300)
+        for nom, r in (("noyau", noyau), ("historique", hist)):
+>           assert r[0].returncode == 0, f"{nom} : code {r[0].returncode}\n{r[0].stdout}\n{r[0].stderr}"
+E           AssertionError: noyau : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:956: AssertionError
+_ ERROR at setup of test_k_par_defaut_est_l_adaptateur_historique_sans_convention _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def choix_du_k(tmp_path_factory):
+        """Un lot par choix de K : par défaut, avec la convention D30, et un K d'essai accepté par --k-essai."""
+        d = tmp_path_factory.mktemp("choix_k")
+        r = {"dossier": d}
+        r["defaut"] = lot(d, "defaut", [DOC_FR, DOC_EN])
+        r["historique"] = lot(d, "historique_explicite", [DOC_FR, DOC_EN], "--k", "historique")
+        r["d30"] = lot(d, "d30", [DOC_FR, DOC_EN], "--k", "historique", "--k-convention", "d30")
+        if K_ESSAI.is_dir():
+            r["essai"] = lot(d, "essai", [DOC_FR, DOC_EN, {**DOC_FR, "id": "fr_protocole_1_1", "protocole": "1.1"}],
+                             "--k", str(K_ESSAI), "--k-essai")
+        for nom, v in r.items():
+            if nom == "dossier":
+                continue
+            p, lignes, _ = v
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: defaut : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:1079: AssertionError
+___ ERROR at setup of test_le_choix_explicite_de_l_historique_ne_change_rien ___
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def choix_du_k(tmp_path_factory):
+        """Un lot par choix de K : par défaut, avec la convention D30, et un K d'essai accepté par --k-essai."""
+        d = tmp_path_factory.mktemp("choix_k")
+        r = {"dossier": d}
+        r["defaut"] = lot(d, "defaut", [DOC_FR, DOC_EN])
+        r["historique"] = lot(d, "historique_explicite", [DOC_FR, DOC_EN], "--k", "historique")
+        r["d30"] = lot(d, "d30", [DOC_FR, DOC_EN], "--k", "historique", "--k-convention", "d30")
+        if K_ESSAI.is_dir():
+            r["essai"] = lot(d, "essai", [DOC_FR, DOC_EN, {**DOC_FR, "id": "fr_protocole_1_1", "protocole": "1.1"}],
+                             "--k", str(K_ESSAI), "--k-essai")
+        for nom, v in r.items():
+            if nom == "dossier":
+                continue
+            p, lignes, _ = v
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: defaut : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:1079: AssertionError
+_ ERROR at setup of test_la_convention_d30_est_dite_et_change_la_version_de_k __
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def choix_du_k(tmp_path_factory):
+        """Un lot par choix de K : par défaut, avec la convention D30, et un K d'essai accepté par --k-essai."""
+        d = tmp_path_factory.mktemp("choix_k")
+        r = {"dossier": d}
+        r["defaut"] = lot(d, "defaut", [DOC_FR, DOC_EN])
+        r["historique"] = lot(d, "historique_explicite", [DOC_FR, DOC_EN], "--k", "historique")
+        r["d30"] = lot(d, "d30", [DOC_FR, DOC_EN], "--k", "historique", "--k-convention", "d30")
+        if K_ESSAI.is_dir():
+            r["essai"] = lot(d, "essai", [DOC_FR, DOC_EN, {**DOC_FR, "id": "fr_protocole_1_1", "protocole": "1.1"}],
+                             "--k", str(K_ESSAI), "--k-essai")
+        for nom, v in r.items():
+            if nom == "dossier":
+                continue
+            p, lignes, _ = v
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: defaut : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:1079: AssertionError
+___ ERROR at setup of test_les_sorties_du_choix_de_k_sont_conformes[defaut] ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def choix_du_k(tmp_path_factory):
+        """Un lot par choix de K : par défaut, avec la convention D30, et un K d'essai accepté par --k-essai."""
+        d = tmp_path_factory.mktemp("choix_k")
+        r = {"dossier": d}
+        r["defaut"] = lot(d, "defaut", [DOC_FR, DOC_EN])
+        r["historique"] = lot(d, "historique_explicite", [DOC_FR, DOC_EN], "--k", "historique")
+        r["d30"] = lot(d, "d30", [DOC_FR, DOC_EN], "--k", "historique", "--k-convention", "d30")
+        if K_ESSAI.is_dir():
+            r["essai"] = lot(d, "essai", [DOC_FR, DOC_EN, {**DOC_FR, "id": "fr_protocole_1_1", "protocole": "1.1"}],
+                             "--k", str(K_ESSAI), "--k-essai")
+        for nom, v in r.items():
+            if nom == "dossier":
+                continue
+            p, lignes, _ = v
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: defaut : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:1079: AssertionError
+_____ ERROR at setup of test_les_sorties_du_choix_de_k_sont_conformes[d30] _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def choix_du_k(tmp_path_factory):
+        """Un lot par choix de K : par défaut, avec la convention D30, et un K d'essai accepté par --k-essai."""
+        d = tmp_path_factory.mktemp("choix_k")
+        r = {"dossier": d}
+        r["defaut"] = lot(d, "defaut", [DOC_FR, DOC_EN])
+        r["historique"] = lot(d, "historique_explicite", [DOC_FR, DOC_EN], "--k", "historique")
+        r["d30"] = lot(d, "d30", [DOC_FR, DOC_EN], "--k", "historique", "--k-convention", "d30")
+        if K_ESSAI.is_dir():
+            r["essai"] = lot(d, "essai", [DOC_FR, DOC_EN, {**DOC_FR, "id": "fr_protocole_1_1", "protocole": "1.1"}],
+                             "--k", str(K_ESSAI), "--k-essai")
+        for nom, v in r.items():
+            if nom == "dossier":
+                continue
+            p, lignes, _ = v
+>           assert p.returncode == 0, f"{nom} : code {p.returncode}\n{p.stdout}\n{p.stderr}"
+E           AssertionError: defaut : code 2
+E             
+E             ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:1079: AssertionError
+_ ERROR at setup of test_apres_l_echeance_les_preuves_non_examinees_sont_non_verifiees _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def verification_bornee(tmp_path_factory):
+        d = tmp_path_factory.mktemp("verif_bornee")
+        docs = [{"id": f"vb{x}", "texte": TEXTE_11G, "langue": "fr", "options": {"delai_ms": x, "diagnostic": True}}
+                for x in DELAIS_BALAYES]
+        r = lot(d, "balayage", docs, timeout=900)
+>       assert r[0].returncode == 0, r[0].stdout + r[0].stderr
+E       AssertionError: ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:1168: AssertionError
+___ ERROR at setup of test_le_balayage_des_delais_est_conforme_au_validateur ___
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def verification_bornee(tmp_path_factory):
+        d = tmp_path_factory.mktemp("verif_bornee")
+        docs = [{"id": f"vb{x}", "texte": TEXTE_11G, "langue": "fr", "options": {"delai_ms": x, "diagnostic": True}}
+                for x in DELAIS_BALAYES]
+        r = lot(d, "balayage", docs, timeout=900)
+>       assert r[0].returncode == 0, r[0].stdout + r[0].stderr
+E       AssertionError: ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:1168: AssertionError
+_ ERROR at setup of test_preuves_avant_interruption_hors_de_codes_avec_la_mention _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f62b5937490>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-19'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def verification_bornee(tmp_path_factory):
+        d = tmp_path_factory.mktemp("verif_bornee")
+        docs = [{"id": f"vb{x}", "texte": TEXTE_11G, "langue": "fr", "options": {"delai_ms": x, "diagnostic": True}}
+                for x in DELAIS_BALAYES]
+        r = lot(d, "balayage", docs, timeout=900)
+>       assert r[0].returncode == 0, r[0].stdout + r[0].stderr
+E       AssertionError: ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:1168: AssertionError
+=================================== FAILURES ===================================
+___ test_entrees_fautives_ont_le_code_et_le_champ_de_la_specification[noyau] ___
+
+fautives = ({'noyau': (CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/do...'id'), ('champ_invalide', 'genre'), ('champ_invalide', 'options.budget'), ('champ_invalide', 'options.delai_ms'), ...])
+chemin = 'noyau'
+
+    @pytest.mark.parametrize("chemin", ["noyau", "historique"])
+    def test_entrees_fautives_ont_le_code_et_le_champ_de_la_specification(fautives, chemin):
+        """4e précision : les codes d'erreur d'entrée sont une liste fermée ; une langue, un genre ou une option invalides
+        donnent `champ_invalide` avec `champ` valant `langue`, `genre` ou `options.<clé>` ; un `id` vide est `id_invalide`.
+        Le code est vérifié, pas seulement le champ ; les deux chemins lisent l'entrée de la même façon."""
+        res, attendu = fautives
+        p, lignes, manif = res[chemin]
+>       assert p.returncode == 0, p.stdout + p.stderr
+E       AssertionError: ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main file `'/home/user/donnees/base/requetes_index.pl'' does not exist
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',.../wt-qa1/oedipamaas/socle/commande.pl:7: user:main file `'/home/user/donnees/base/requetes_index.pl'' does not exist\n").returncode
+
+tests/test_commande_noyau.py:636: AssertionError
+______________ test_lignes_vides_ne_sont_pas_des_documents[noyau] ______________
+
+fautives = ({'noyau': (CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/do...'id'), ('champ_invalide', 'genre'), ('champ_invalide', 'options.budget'), ('champ_invalide', 'options.delai_ms'), ...])
+chemin = 'noyau'
+
+    @pytest.mark.parametrize("chemin", ["noyau", "historique"])
+    def test_lignes_vides_ne_sont_pas_des_documents(fautives, chemin):
+        """4e précision : une ligne vide ou d'espaces donne aucune ligne de sortie, et le manifeste la compte dans
+        `lignes_vides`."""
+        res, attendu = fautives
+        _, lignes, manif = res[chemin]
+>       assert manif["lignes_vides"] == 3, manif
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_commande_noyau.py:653: TypeError
+______________________ test_un_id_vide_donne_id_invalide _______________________
+
+fautives = ({'noyau': (CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/do...'id'), ('champ_invalide', 'genre'), ('champ_invalide', 'options.budget'), ('champ_invalide', 'options.delai_ms'), ...])
+
+    def test_un_id_vide_donne_id_invalide(fautives):
+        """4e précision : `id: ""` est `id_invalide` (une chaîne vide n'est pas un identifiant)."""
+        lignes = fautives[0]["noyau"][1]
+>       assert lignes[2]["erreur"]["code"] == "id_invalide" and lignes[2]["erreur"]["champ"] == "id"
+               ^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_commande_noyau.py:668: IndexError
+_____ test_un_texte_long_rend_un_document_avant_la_garde_plus_une_seconde ______
+
+long_document = {'vide': (CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donn...: {'chargement': 7799.651, 'compilation': None, 'indexation': None, 'lecture': None, ...}, ...}), 'garde_s': 11.0, ...}
+
+    def test_un_texte_long_rend_un_document_avant_la_garde_plus_une_seconde(long_document):
+        """4e précision : « la garde est vérifiée : un document qui ne finirait pas sans elle s'arrête avant la garde, plus
+        une seconde ». On mesure le temps réel du processus, moins le chargement (une fois par processus, rapporté à part
+        dans le manifeste) et moins le coût d'un processus sans document (démarrage et sortie, mesuré sur une entrée fautive)."""
+        p, lignes, manif = long_document["long"]
+>       assert p.returncode == 0, p.stdout + p.stderr
+E       AssertionError: ERROR: [Thread main] /home/user/wt-qa1/oedipamaas/socle/commande.pl:7: user:main controler_index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donnees/base',..._index_requetes/1: file `'/home/user/donnees/base/requetes_index.pl'' does not exist (requetes_index.pl de la base)\n").returncode
+
+tests/test_commande_noyau.py:763: AssertionError
+___________ test_le_texte_long_interrompu_est_conforme_au_validateur ___________
+
+long_document = {'vide': (CompletedProcess(args=['swipl', '/home/user/wt-qa1/oedipamaas/socle/commande.pl', '--base', '/home/user/donn...: {'chargement': 7799.651, 'compilation': None, 'indexation': None, 'lecture': None, ...}, ...}), 'garde_s': 11.0, ...}
+
+    def test_le_texte_long_interrompu_est_conforme_au_validateur(long_document):
+        p, lignes, _ = long_document["long"]
+>       assert valider_lignes(long_document["dossier"], "long", lignes) == [[]]
+E       assert [] == [[]]
+E         
+E         Right contains one more item: []
+E         Use -v to get more diff
+
+tests/test_commande_noyau.py:782: AssertionError
+=============================== warnings summary ===============================
+tests/test_mutations_campagne_a.py:21
+  /home/user/wt-qa1/tests/test_mutations_campagne_a.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.campagne_a - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.campagne_a
+
+tests/test_oracle_campagne_a3.py:31
+  /home/user/wt-qa1/tests/test_oracle_campagne_a3.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.campagne_a - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.campagne_a
+
+tests/test_oracle_ksa4_cibles.py:28
+  /home/user/wt-qa1/tests/test_oracle_ksa4_cibles.py:28: PytestUnknownMarkWarning: Unknown pytest.mark.campagne_a - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.campagne_a
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_commande_noyau.py::test_entrees_fautives_ont_le_code_et_le_champ_de_la_specification[noyau]
+FAILED tests/test_commande_noyau.py::test_lignes_vides_ne_sont_pas_des_documents[noyau]
+FAILED tests/test_commande_noyau.py::test_un_id_vide_donne_id_invalide - Inde...
+FAILED tests/test_commande_noyau.py::test_un_texte_long_rend_un_document_avant_la_garde_plus_une_seconde
+FAILED tests/test_commande_noyau.py::test_le_texte_long_interrompu_est_conforme_au_validateur
+ERROR tests/test_commande_noyau.py::test_toute_sortie_est_conforme_au_validateur[noyau]
+ERROR tests/test_commande_noyau.py::test_toute_sortie_est_conforme_au_validateur[historique]
+ERROR tests/test_commande_noyau.py::test_toute_sortie_est_conforme_au_validateur[budget]
+ERROR tests/test_commande_noyau.py::test_toute_sortie_est_conforme_au_validateur[budget_defaut]
+ERROR tests/test_commande_noyau.py::test_la_sortie_suit_l_ordre_de_l_entree_et_porte_le_protocole
+ERROR tests/test_commande_noyau.py::test_pas_d_ancienne_forme_dans_le_protocole
+ERROR tests/test_commande_noyau.py::test_raisonneur_noyau_et_qualification - ...
+ERROR tests/test_commande_noyau.py::test_le_noyau_n_affirme_aucune_famille_justifiee
+ERROR tests/test_commande_noyau.py::test_le_noyau_ne_rend_aucun_etabli - Asse...
+ERROR tests/test_commande_noyau.py::test_versions_et_reglages - AssertionErro...
+ERROR tests/test_commande_noyau.py::test_quatre_dimensions_presentes_et_distinctes
+ERROR tests/test_commande_noyau.py::test_les_preuves_separent_derivation_et_certification
+ERROR tests/test_commande_noyau.py::test_un_conditionnel_n_est_pas_exploitable
+ERROR tests/test_commande_noyau.py::test_un_document_incomplet_n_a_aucun_code_exploitable
+ERROR tests/test_commande_noyau.py::test_aucun_code_exploitable_avec_le_noyau_0_3
+ERROR tests/test_commande_noyau.py::test_raisons_non_etablissement_schema - A...
+ERROR tests/test_commande_noyau.py::test_raisons_exigees_par_la_coherence - A...
+ERROR tests/test_commande_noyau.py::test_toute_raison_disponible_a_un_detail_du_noyau
+ERROR tests/test_commande_noyau.py::test_un_conditionnel_porte_ses_hypotheses
+ERROR tests/test_commande_noyau.py::test_couts_ms_par_phase - AssertionError:...
+ERROR tests/test_commande_noyau.py::test_manifeste_agrege_les_couts - Asserti...
+ERROR tests/test_commande_noyau.py::test_ecartes_ont_une_portee_et_des_fondements
+ERROR tests/test_commande_noyau.py::test_diagnostic_seulement_sur_demande - A...
+ERROR tests/test_commande_noyau.py::test_sans_suffisante_n_est_pas_un_candidat
+ERROR tests/test_commande_noyau.py::test_historique_est_une_baseline_identifiee
+ERROR tests/test_commande_noyau.py::test_le_noyau_n_est_pas_la_baseline - Ass...
+ERROR tests/test_commande_noyau.py::test_la_baseline_produit_exactement_l_ancienne_sortie
+ERROR tests/test_commande_noyau.py::test_budget_tres_petit_donne_un_document_incomplet
+ERROR tests/test_commande_noyau.py::test_sans_budget_explicite_le_document_est_complet
+ERROR tests/test_commande_noyau.py::test_budget_dans_les_options_de_la_ligne
+ERROR tests/test_commande_noyau.py::test_deux_passages_donnent_les_memes_codes
+ERROR tests/test_commande_noyau.py::test_les_textes_donnent_des_codes_differents
+ERROR tests/test_commande_noyau.py::test_lignes_en_erreur_conformes_au_validateur[noyau]
+ERROR tests/test_commande_noyau.py::test_lignes_en_erreur_conformes_au_validateur[historique]
+ERROR tests/test_commande_noyau.py::test_delai_court_donne_un_document_incomplet_qui_garde_ce_qu_il_a_calcule
+ERROR tests/test_commande_noyau.py::test_delai_court_est_compte_dans_le_manifeste
+ERROR tests/test_commande_noyau.py::test_la_baseline_obeit_au_delai - Asserti...
+ERROR tests/test_commande_noyau.py::test_documents_interrompus_conformes_au_validateur[noyau]
+ERROR tests/test_commande_noyau.py::test_documents_interrompus_conformes_au_validateur[historique]
+ERROR tests/test_commande_noyau.py::test_la_sortie_d_un_document_ne_depend_pas_du_lot
+ERROR tests/test_commande_noyau.py::test_un_document_en_double_dans_le_lot_donne_la_meme_sortie
+ERROR tests/test_commande_noyau.py::test_connaissances_non_attestees_et_contestees_sont_des_listes
+ERROR tests/test_commande_noyau.py::test_chaque_preuve_garde_ses_hypotheses_et_le_code_leur_reunion
+ERROR tests/test_commande_noyau.py::test_la_satisfaction_porte_necessaire - A...
+ERROR tests/test_commande_noyau.py::test_un_code_n_apparait_qu_une_fois_par_document
+ERROR tests/test_commande_noyau.py::test_la_phase_compilation_est_mesuree - A...
+ERROR tests/test_commande_noyau.py::test_texte_unique_code_de_sortie_et_sortie_conforme
+ERROR tests/test_commande_noyau.py::test_necessaire_d_un_code_interrompu_n_est_jamais_faux
+ERROR tests/test_commande_noyau.py::test_le_delai_transmis_au_noyau_garde_les_garanties_des_calculs_interrompus
+ERROR tests/test_commande_noyau.py::test_le_document_interrompu_a_null_pour_les_listes_non_calculees
+ERROR tests/test_commande_noyau.py::test_le_document_interrompu_et_le_complet_sont_conformes
+ERROR tests/test_commande_noyau.py::test_la_baseline_controle_le_delai_apres_coup
+ERROR tests/test_commande_noyau.py::test_les_documents_de_la_baseline_en_retard_sont_conformes
+ERROR tests/test_commande_noyau.py::test_k_par_defaut_est_l_adaptateur_historique_sans_convention
+ERROR tests/test_commande_noyau.py::test_le_choix_explicite_de_l_historique_ne_change_rien
+ERROR tests/test_commande_noyau.py::test_la_convention_d30_est_dite_et_change_la_version_de_k
+ERROR tests/test_commande_noyau.py::test_les_sorties_du_choix_de_k_sont_conformes[defaut]
+ERROR tests/test_commande_noyau.py::test_les_sorties_du_choix_de_k_sont_conformes[d30]
+ERROR tests/test_commande_noyau.py::test_apres_l_echeance_les_preuves_non_examinees_sont_non_verifiees
+ERROR tests/test_commande_noyau.py::test_le_balayage_des_delais_est_conforme_au_validateur
+ERROR tests/test_commande_noyau.py::test_preuves_avant_interruption_hors_de_codes_avec_la_mention

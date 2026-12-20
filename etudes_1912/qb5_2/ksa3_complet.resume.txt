@@ -1,0 +1,82 @@
+# Résumé QB5-2 : K KSA-3 de la campagne A et son jeu
+K : KSA-3
+mode : complet
+jeu : ksa1 et/ou cas générés
+conclusions traitées : 27986
+instances écartées (mode, INC-6 d'oracle, politique à index) : 88
+arrêt : fin
+durée totale (s) : 64.15
+temps cumulé des conclusions (ms) : 57148 ; maximum : 28
+
+## statuts sous K
+  contradictoire : 1
+  ecartee : 657
+  etablie : 10757
+  etablie_sous_hypotheses : 10460
+  inconnue : 2028
+  non_certifiee : 3177
+  erreur(erreur_prevue) : 906
+
+## statuts sous K⁻
+  - : 906
+  contradictoire : 1
+  ecartee : 883
+  etablie : 11336
+  etablie_sous_hypotheses : 10570
+  inconnue : 2147
+  non_certifiee : 2143
+
+écart des statuts K / K⁻ (conclusions où le statut diffère)
+  etablie->non_certifiee : 163
+  inconnue->etablie : 215
+  inconnue->etablie_sous_hypotheses : 110
+  non_certifiee->ecartee : 226
+  non_certifiee->etablie : 527
+  non_certifiee->inconnue : 444
+
+## lots
+  1 : 10757
+  2 : 10460
+  - : 6769
+
+## alias réfutés
+  conclusions dont K a au moins un alias réfuté : 2440
+
+## lot 1 (etablie sans hypothèse) : 10757 conclusions
+  C_E (toutes les preuves dépendent / aucune / mixte)
+    depend : 163
+    independant : 10594
+  C_X (diagnostic ; au-dela_borne si k > 16)
+    depend : 163
+    independant : 10594
+  C_C (diagnostic ; sur-approximation)
+    contamine : 163
+    sain : 10594
+  qualification du code (SPEC_CE.md, § 3)
+    aucun : 10370
+    independante_observee : 224
+    depend(1) : 163
+  C_E selon le vérificateur (acceptée sous K, rejetée sous K⁻ pour incompatibilites seule)
+    non : 10594
+    oui : 163
+  accord critère / vérificateur
+    oui : 10757
+  INC-6 par arête (diagnostic)
+    ne_viole_pas : 10757
+  verdict du vérificateur sous K⁻
+    accepte : 10594
+    rejete(incompatibilites) : 163
+  conclusions avec un rejet sous K⁻ pour un autre motif que incompatibilites (cas 4, non attendu) : 0
+
+## lot 2 (etablie_sous_hypotheses) : 10460 conclusions (diagnostic seulement : pas de qualification, SPEC_CE.md, § 4)
+  verdict du vérificateur sous K
+    accepte : 10460
+  verdict du vérificateur sous K⁻
+    accepte : 10460
+  critère du prototype appliqué (hors garantie)
+    E=independant,X=independant,C=sain : 10460
+  INC-6 par arête (diagnostic)
+    ne_viole_pas : 10460
+
+## erreurs
+  erreur_prevue : 906

@@ -1,0 +1,9 @@
+mode complet
+alias réfutés : 3
+  refute(alias(i03,i04),hypothese(connaissance_non_attestee,prov_k([rel('rel:39c2e55d046f2bdee0c03841')],[]),conditions(toutes,essai)),distincts(i03,i04,bible),attestee(prov_k([rel('rel:f691953b9e39c5dd5bd36102')],['jug:cb03228193cd0604fca7ebc7'])))
+  refute(alias(i05,i06),hypothese(connaissance_non_attestee,prov_k([rel('rel:87fef3a2d8d887fe87257b9f')],[]),conditions(toutes,essai)),distincts(i05,i06,bible),attestee(prov_k([rel('rel:e8a95bf07be50ce60b9a597e')],['jug:134673e441e7c9a4f91336de'])))
+  refute(alias(i07,i08),hypothese(connaissance_contestee,prov_k([rel('rel:3388f4d15321004397902bdb')],['jug:1ea113c8d418824414804d01','jug:8970855eed0263c40c7b7566']),conditions(toutes,essai)),distincts(i07,i08,bible),attestee(prov_k([rel('rel:f90d3730469d170a2e61fa41')],['jug:75f70f4d8ffbfcaf312dc44a'])))
+définition = implémentation
+alias/2 de K⁻ = K moins les réfutés
+fondement/2 identique
+version identique
