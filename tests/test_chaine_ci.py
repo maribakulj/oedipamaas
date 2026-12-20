@@ -1,6 +1,6 @@
 """La chaîne complète sur les EXTRAITS redistribuables de tests/donnees_ci/ (jamais sur les ressources intégrales).
 
-    base compilée (outils/ci/construire_base_ci.sh)  ->  lecteur (UDPipe)  ->  commande publique (noyau 0.4)  ->  protocole 1.3
+    base compilée (outils/ci/construire_base_ci.sh)  ->  lecteur (UDPipe)  ->  commande publique (noyau 0.4)  ->  protocole 1.5
 
 Ce que ce test établit, et ce qu'il ne dit pas :
   - il établit que la chaîne fonctionne de bout en bout sur dix descriptions (cinq françaises, cinq anglaises) : la base se
@@ -165,7 +165,7 @@ def test_la_commande_sur_le_lot_rend_le_code_0_et_une_ligne_par_document(chaine)
     p, lignes, _ = chaine["lot"][0]
     assert p.returncode == 0, p.stdout + p.stderr
     assert [l["document"] for l in lignes] == [d["id"] for d in chaine["entree"]]
-    assert all(l["protocole"] == "1.3" for l in lignes)      # NOYAU_0_4.md, § 7 ; F-27 : la commande écrit la 1.3
+    assert all(l["protocole"] == "1.5" for l in lignes)      # NOYAU_0_4.md, § 7 ; D0-b : la commande écrit la 1.5
     assert all(l["erreur"] is None for l in lignes), [(l["document"], l["erreur"]) for l in lignes if l["erreur"]]
     # le récapitulatif sur la sortie standard : dix documents, aucune erreur
     recap = json.loads(p.stdout.strip().splitlines()[-1])
@@ -173,7 +173,7 @@ def test_la_commande_sur_le_lot_rend_le_code_0_et_une_ligne_par_document(chaine)
     # § 3 : SORTIE.manifeste.json (comptes, versions, coûts par phase)
     manifeste = json.loads(chaine["lot"][0][2].with_suffix(".manifeste.json").read_text(encoding="utf-8"))
     assert manifeste["documents"] == 10 and manifeste["erreurs"] == 0 and manifeste["incomplets"] == 0
-    assert manifeste["protocole"] == "1.3"
+    assert manifeste["protocole"] == "1.5"
 
 
 def test_toute_sortie_est_conforme_au_validateur_du_protocole(chaine):
@@ -208,7 +208,7 @@ def test_le_mode_texte_donne_une_ligne_sur_la_sortie_standard(chaine):
     p = lancer(["--base", str(chaine["base"]), "--texte", "A hermit prays beside a sleeping lion.", "--langue", "en"])
     assert p.returncode == 0, p.stdout + p.stderr
     ligne = json.loads(p.stdout.strip().splitlines()[-1])
-    assert ligne["protocole"] == "1.3" and ligne["erreur"] is None
+    assert ligne["protocole"] == "1.5" and ligne["erreur"] is None
     assert valider_lignes(chaine["dossier"], "texte", [ligne]) == [[]]
 
 
