@@ -1,0 +1,8 @@
+{"campagne": "P1", "evenement": "feuille", "lot": "coeur-lot01", "n_elements": 51, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:6ee2af9cfe905aea1dc5966cc2c0bc5718b13e556300f8ad3dc0bb45352c8264"}
+{"campagne": "P1", "evenement": "feuille", "lot": "coeur-lot02", "n_elements": 51, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:d55b9c022556a8235e720bece93ad927379b73c19dc67601cbb57f337d8e37c5"}
+{"campagne": "P1", "evenement": "feuille", "lot": "extension-lot01", "n_elements": 25, "n_ids_reserves_sans_texte": 1, "somme_controle": "sha256:63060b7e80fe2e12cf65fc4dee43a7fbd4f66d3ebf04c71b6e24225a178daaf0"}
+{"campagne": "P1", "evenement": "feuille", "lot": "extension-lot02", "n_elements": 25, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:1061536dea1732ec6d07078b1cccb4dd0c2f5cbc6132c7b2e3cda8ad2c90a184"}
+{"campagne": "P1", "evenement": "feuille", "lot": "pilote", "n_elements": 10, "somme_controle": "sha256:4f66253d6a6dcf5119701cef1ab9452ad2fec242bd6ffbfc2516739fdf228362"}
+{"campagne": "C5", "evenement": "feuille", "lot": "coeur-lot01", "n_elements": 14, "n_ids_reserves_sans_texte": 8, "somme_controle": "sha256:dfdfa1958deb3ac4dec1929b7bf604d7ba8e5d5767eb241d68d7a2604bd0ab83"}
+{"campagne": "C5", "evenement": "feuille", "lot": "coeur-lot02", "n_elements": 17, "n_ids_reserves_sans_texte": 4, "somme_controle": "sha256:6db016058eac740dd22d0b228d347ab2fa3c15a040e6257c6fb19afc8f589af0"}
+{"campagne": "C5", "evenement": "feuille", "lot": "pilote", "n_elements": 10, "somme_controle": "sha256:f1b381c7083304526d967e1072f2b779c492b2833d23d13b42b9dc56fcd44d9c"}

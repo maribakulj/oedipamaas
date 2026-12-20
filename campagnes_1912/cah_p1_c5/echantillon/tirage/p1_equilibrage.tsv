@@ -1,0 +1,5 @@
+variable	modalite	N_population	n_10	n_15	modalite_de_plus_de_30	complement_de_couverture
+categorie	adjectif	92	6	11	oui	0
+categorie	inconnue	11	0	1	non	0
+categorie	nom	719	73	107	oui	0
+categorie	verbe	93	13	19	oui	0

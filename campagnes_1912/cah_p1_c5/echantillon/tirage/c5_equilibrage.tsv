@@ -1,0 +1,10 @@
+variable	modalite	N_population	n_10	n_15	modalite_de_plus_de_30	complement_de_couverture
+division_code	1	20	4	4	non	0
+division_code	2	23	8	8	non	0
+division_code	3	44	7	7	oui	0
+division_code	4	92	17	17	oui	0
+division_code	6	1	0	0	non	0
+division_code	7	13	4	4	non	0
+division_code	9	7	0	0	non	0
+genre	description	127	25	25	oui	0
+genre	inconnu	73	15	15	oui	0

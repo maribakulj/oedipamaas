@@ -1,0 +1,424 @@
+{
+  "cloisonnement": {
+    "controle": "chemin",
+    "lu": [],
+    "scelle": false
+  },
+  "date": "2026-12-19",
+  "exclus": [
+    {
+      "chemin": "cle/c5_attente_texte.tsv",
+      "motif": "clé de désaveuglement ou étiquette des agents : ne pas publier avant la contre-annotation humaine (CONTRE_ANNOTATION_HUMAINE § 2.4)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "db963f487c4818990d693681f54aedf41d71bb3e5deb03f0a516802cad2ab43b"
+    },
+    {
+      "chemin": "cle/c5_cle_pilote.tsv",
+      "motif": "clé de désaveuglement ou étiquette des agents : ne pas publier avant la contre-annotation humaine (CONTRE_ANNOTATION_HUMAINE § 2.4)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "af284e480afa0ef4e675a1f87905a4d2f028d50554a7571df2251fcba4a7066f"
+    },
+    {
+      "chemin": "cle/c5_cle_tirage.tsv",
+      "motif": "clé de désaveuglement ou étiquette des agents : ne pas publier avant la contre-annotation humaine (CONTRE_ANNOTATION_HUMAINE § 2.4)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "a6d2d049f3abe44a4a1023b8fe4ad9dfcd6804b5358fdeb5e189d313118b4e7d"
+    },
+    {
+      "chemin": "cle/p1_attente_texte.tsv",
+      "motif": "clé de désaveuglement ou étiquette des agents : ne pas publier avant la contre-annotation humaine (CONTRE_ANNOTATION_HUMAINE § 2.4)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "3b4d53362fe434b3d045d4028e237160e94be3e5e7def4b025aef4dd6314844f"
+    },
+    {
+      "chemin": "cle/p1_cle_pilote.tsv",
+      "motif": "clé de désaveuglement ou étiquette des agents : ne pas publier avant la contre-annotation humaine (CONTRE_ANNOTATION_HUMAINE § 2.4)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "3094eb3f5c46f33890497b6e8e264cde580c1a990b5c1f0f4733b5a579cd1a29"
+    },
+    {
+      "chemin": "cle/p1_cle_tirage.tsv",
+      "motif": "clé de désaveuglement ou étiquette des agents : ne pas publier avant la contre-annotation humaine (CONTRE_ANNOTATION_HUMAINE § 2.4)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "a5cb714350bf1f527658ce02115bf02d42031604e33e4754eb6bb6dd0e3af801"
+    },
+    {
+      "chemin": "feuilles/c5/C5_coeur-lot01.tsv",
+      "motif": "textes tiers de notices de musées, licence par texte non vérifiée (LISEZMOI, licence des textes)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "dfdfa1958deb3ac4dec1929b7bf604d7ba8e5d5767eb241d68d7a2604bd0ab83"
+    },
+    {
+      "chemin": "feuilles/c5/C5_coeur-lot02.tsv",
+      "motif": "textes tiers de notices de musées, licence par texte non vérifiée (LISEZMOI, licence des textes)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "6db016058eac740dd22d0b228d347ab2fa3c15a040e6257c6fb19afc8f589af0"
+    },
+    {
+      "chemin": "pilote/C5_pilote.tsv",
+      "motif": "textes tiers de notices de musées, licence par texte non vérifiée (LISEZMOI, licence des textes)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "f1b381c7083304526d967e1072f2b779c492b2833d23d13b42b9dc56fcd44d9c"
+    },
+    {
+      "chemin": "population/c5_contenu.jsonl",
+      "motif": "textes tiers de notices de musées, licence par texte non vérifiée (LISEZMOI, licence des textes)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "6ab2f53680fc4cac0a943fb44f8849eee3aa5de7bf020799658ea946ca551008"
+    },
+    {
+      "chemin": "population/c5_population.tsv",
+      "motif": "étiquettes finales, statuts ou poids par élément : clé de désaveuglement, ne pas publier avant la contre-annotation humaine (CONTRE_ANNOTATION_HUMAINE § 2.4)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "efb8f2f8d5988ffd828d90ce827c5b05b9567986b3f6013f0817dbb629ec308a"
+    },
+    {
+      "chemin": "population/empreintes.json",
+      "motif": "étiquettes finales, statuts ou poids par élément : clé de désaveuglement, ne pas publier avant la contre-annotation humaine (CONTRE_ANNOTATION_HUMAINE § 2.4)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "cacda5a1cae3eebc0bc948f3f705fd6959d14d5233ae97b574ddea160b5a6056"
+    },
+    {
+      "chemin": "population/p1_contenu.jsonl",
+      "motif": "contenus P1 avec gloses WordNet et lemmes de la population, exclu sur décision de l'orchestrateur",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "8b234253862849cc92b39e33efe9038c8b72f9f9c15f996fb5c7efd838095826"
+    },
+    {
+      "chemin": "population/p1_population.tsv",
+      "motif": "étiquettes finales, statuts ou poids par élément : clé de désaveuglement, ne pas publier avant la contre-annotation humaine (CONTRE_ANNOTATION_HUMAINE § 2.4)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "dc1d269201e6755e14848249a0f5a0aded6ac0db60ea9f253366d99220ed20ec"
+    },
+    {
+      "chemin": "tirage/c5_effectifs.tsv",
+      "motif": "cellules nommées par étiquette finale ou statut (clé de désaveuglement)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "f501c198b58f44a922558e80958c3b35daa2444c2ba5e091bbb7e0b965bba17e"
+    },
+    {
+      "chemin": "tirage/c5_poids_par_statut.tsv",
+      "motif": "colonne statut (accord ou adjudication) : résultat des réponses des agents",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "d13010c2a96e0af7f10bb86d36f25735ac6a6f4b78bd029362a2b45d748346d0"
+    },
+    {
+      "chemin": "tirage/journal_tirage.jsonl",
+      "motif": "cellules nommées par étiquette finale ou statut (clé de désaveuglement)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "65e1a79a505693b612b61c3898e6bccd5cb49a490ba9e5a42926f974f22c71b7"
+    },
+    {
+      "chemin": "tirage/p1_effectifs.tsv",
+      "motif": "cellules nommées par étiquette finale ou statut (clé de désaveuglement)",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "e7fd85e60f1f43ef46d45c4cf6277d8062baa6fc05024bf96c4fc78e1165bbc6"
+    },
+    {
+      "chemin": "tirage/p1_poids_par_statut.tsv",
+      "motif": "colonne statut (accord ou adjudication) : résultat des réponses des agents",
+      "recette": "régénérer par sh scripts/lancer.sh depuis les sources gelées ; copie privée du projet campagnes_1912_prive.tar.xz, sha256 5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9",
+      "sha256": "58c68b0068f5db853b3b5a7ea2423dfe185ece0a22d97bea0d4d2eb3f7f1d459"
+    }
+  ],
+  "fichiers": [
+    {
+      "chemin": "consignes/JOURNAL.md",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "consignes",
+      "sha256": "78eeae714f644fe23bf12e9c698cbc566a47a452e8f0d53402c2da6aa2722e9f",
+      "taille": 9954
+    },
+    {
+      "chemin": "consignes/LISEZMOI.md",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "consignes",
+      "sha256": "65121aae034125c7363718212149db3e6cb841585818bd53b8fe623ba6a1f517",
+      "taille": 9558
+    },
+    {
+      "chemin": "consignes/consignes/CONSIGNE_C5.md",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "consignes",
+      "sha256": "847d70cdd652c9ae9f57e092db607720dcb3f2f4df31051c2b2c655907658e80",
+      "taille": 5466
+    },
+    {
+      "chemin": "consignes/consignes/CONSIGNE_P1.md",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "consignes",
+      "sha256": "8a56f25f6abce3cd850ca6b683dda4f9efa7c3a4119d0d1e508cfd0c05a1950e",
+      "taille": 16544
+    },
+    {
+      "chemin": "consignes/feuilles/p1/P1_coeur-lot01.tsv",
+      "forme": "clair",
+      "licence": "mixte : CC0 1.0 pour les colonnes du projet ; gloses, lemmes anglais et relations hyperonymiques : WordNet 3.0 license (licences/WORDNET_LICENSE.txt, notice de copyright conservée) ; lemme français : population P1 issue de DBnary ou de WOLF (WOLF : CeCILL-C, licences/WOLF_CeCILL-C.txt), source par ligne non précisée, à confirmer",
+      "role": "consignes",
+      "sha256": "6ee2af9cfe905aea1dc5966cc2c0bc5718b13e556300f8ad3dc0bb45352c8264",
+      "taille": 13473
+    },
+    {
+      "chemin": "consignes/feuilles/p1/P1_coeur-lot02.tsv",
+      "forme": "clair",
+      "licence": "mixte : CC0 1.0 pour les colonnes du projet ; gloses, lemmes anglais et relations hyperonymiques : WordNet 3.0 license (licences/WORDNET_LICENSE.txt, notice de copyright conservée) ; lemme français : population P1 issue de DBnary ou de WOLF (WOLF : CeCILL-C, licences/WOLF_CeCILL-C.txt), source par ligne non précisée, à confirmer",
+      "role": "consignes",
+      "sha256": "d55b9c022556a8235e720bece93ad927379b73c19dc67601cbb57f337d8e37c5",
+      "taille": 13110
+    },
+    {
+      "chemin": "consignes/feuilles/p1/P1_extension-lot01.tsv",
+      "forme": "clair",
+      "licence": "mixte : CC0 1.0 pour les colonnes du projet ; gloses, lemmes anglais et relations hyperonymiques : WordNet 3.0 license (licences/WORDNET_LICENSE.txt, notice de copyright conservée) ; lemme français : population P1 issue de DBnary ou de WOLF (WOLF : CeCILL-C, licences/WOLF_CeCILL-C.txt), source par ligne non précisée, à confirmer",
+      "role": "consignes",
+      "sha256": "63060b7e80fe2e12cf65fc4dee43a7fbd4f66d3ebf04c71b6e24225a178daaf0",
+      "taille": 7247
+    },
+    {
+      "chemin": "consignes/feuilles/p1/P1_extension-lot02.tsv",
+      "forme": "clair",
+      "licence": "mixte : CC0 1.0 pour les colonnes du projet ; gloses, lemmes anglais et relations hyperonymiques : WordNet 3.0 license (licences/WORDNET_LICENSE.txt, notice de copyright conservée) ; lemme français : population P1 issue de DBnary ou de WOLF (WOLF : CeCILL-C, licences/WOLF_CeCILL-C.txt), source par ligne non précisée, à confirmer",
+      "role": "consignes",
+      "sha256": "1061536dea1732ec6d07078b1cccb4dd0c2f5cbc6132c7b2e3cda8ad2c90a184",
+      "taille": 6036
+    },
+    {
+      "chemin": "consignes/pilote/P1_pilote.tsv",
+      "forme": "clair",
+      "licence": "mixte : CC0 1.0 pour les colonnes du projet ; gloses, lemmes anglais et relations hyperonymiques : WordNet 3.0 license (licences/WORDNET_LICENSE.txt, notice de copyright conservée) ; lemme français : population P1 issue de DBnary ou de WOLF (WOLF : CeCILL-C, licences/WOLF_CeCILL-C.txt), source par ligne non précisée, à confirmer",
+      "role": "consignes",
+      "sha256": "4f66253d6a6dcf5119701cef1ab9452ad2fec242bd6ffbfc2516739fdf228362",
+      "taille": 2939
+    },
+    {
+      "chemin": "echantillon/tirage/c5_equilibrage.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "echantillon",
+      "sha256": "a1cc3c3c371a108ac830974d02604153b305b1d0dced0a4437fc7563b7dac660",
+      "taille": 355
+    },
+    {
+      "chemin": "echantillon/tirage/charge_p1_c5.md",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "echantillon",
+      "sha256": "5b06b5fc6d2261b13b10e5fd6e7e09691bada3e1ac078ab35477bc912a1259f9",
+      "taille": 3479
+    },
+    {
+      "chemin": "echantillon/tirage/charge_p1_c5.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "echantillon",
+      "sha256": "4ecf0c0135b8dcdda0d25e2120a15c86884397e9386337e3ab55715fea9c5ac5",
+      "taille": 1783
+    },
+    {
+      "chemin": "echantillon/tirage/controle.md",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "echantillon",
+      "sha256": "54f91f217c4be7d4fe691e79cc6b97f0f4ccb5320b79c0d53bf3e8e87aed1ca4",
+      "taille": 4026
+    },
+    {
+      "chemin": "echantillon/tirage/empreintes_consignes_gelees.json",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "echantillon",
+      "sha256": "0173f18039bccd43bfc68c947931f62bb8ede670bd54bd9b53711f96e25cb825",
+      "taille": 602
+    },
+    {
+      "chemin": "echantillon/tirage/journal_remise.jsonl",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "echantillon",
+      "sha256": "eab579e622240d77db624a548a4f81dd80ff153512d131fc10b7ee5ad0f144fb",
+      "taille": 1598
+    },
+    {
+      "chemin": "echantillon/tirage/p1_equilibrage.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "echantillon",
+      "sha256": "6aeace38915a3911ef99274c8aaac6e95997c2c8252f0888b2769a261d52ce30",
+      "taille": 216
+    },
+    {
+      "chemin": "echantillon/tirage/resume.json",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "echantillon",
+      "sha256": "a5f540f103e1996b7703dcd48432d9bd07cc0c5d8f0da81bca3ec6b4bcd60b41",
+      "taille": 926
+    },
+    {
+      "chemin": "scripts/SHA256SUMS",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "6647b641ba194ccc40ccd916c3eaac0cfbb05792c78277e15e3bbddd87839cef",
+      "taille": 4542
+    },
+    {
+      "chemin": "scripts/scripts/01_population.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "6a7a71a3dd30752fde0482b1591633aa58a02c83fcd5e90b26782500551dfe99",
+      "taille": 3023
+    },
+    {
+      "chemin": "scripts/scripts/02_tirage.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "3f8fee40f4f931e7bd77f770d4db90cd43648de4befd7fe3fb4fff8991f2fa5d",
+      "taille": 11519
+    },
+    {
+      "chemin": "scripts/scripts/03_feuilles.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "dd6479eeb37b4bb8edb79f274ac2af4021f0dd98f3b29dc63000606a5e4d632b",
+      "taille": 2724
+    },
+    {
+      "chemin": "scripts/scripts/04_consignes.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "4aa156eba9f59e2d7bd1d3d6d1c4abc1b6f3bc612efd24b353119151a6a42126",
+      "taille": 9846
+    },
+    {
+      "chemin": "scripts/scripts/05_charge.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "713a5ebda0b370f4841fcda4abd872efb4fd8a696e8b16af94071b1f33aae8ce",
+      "taille": 7315
+    },
+    {
+      "chemin": "scripts/scripts/06_controle.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "033b86e5f0e45ca7a9b68f1f3ce7bfc8eb8cef28d0c3da0640201bd42639484b",
+      "taille": 17052
+    },
+    {
+      "chemin": "scripts/scripts/07_sommes.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "e32232f28ae65b91d6e15dcbfcf9abb6220ccaba28f47ac589766223dcfb1dd1",
+      "taille": 1043
+    },
+    {
+      "chemin": "scripts/scripts/08_feuilles_h2.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "59fca58df3724dcd573856b5ccfc61c8bc41683cb34bbbdaf5f4ba866422199a",
+      "taille": 3816
+    },
+    {
+      "chemin": "scripts/scripts/cah_commun.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "4800ee9025ec1990427cf432bdedfc3dab0d6435d4cb30f0a1bb9afb550dc328",
+      "taille": 6518
+    },
+    {
+      "chemin": "scripts/scripts/cah_remise.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "e7266f8a5099cb5aa808c32d2471f45044ef10af3ef808eb65dd4fce16f87fd8",
+      "taille": 4421
+    },
+    {
+      "chemin": "scripts/scripts/cah_sources.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "e168400f41f6087000f0491a5f0b21639600e0403280d034bde3cb7181f5fb4a",
+      "taille": 13465
+    },
+    {
+      "chemin": "scripts/scripts/cah_tirage.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "1a7312d8bd35c1f7312fba29408a1204a879106774480ed3126fdf94c91d8adf",
+      "taille": 13641
+    },
+    {
+      "chemin": "scripts/scripts/lancer.sh",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "49934f2ed5eed0678ccbe7626a46a1c6db39c3b49663886fec8bd1ae627a5765",
+      "taille": 1033
+    },
+    {
+      "chemin": "scripts/scripts/test_cah.py",
+      "forme": "clair",
+      "licence": "CC0 1.0",
+      "role": "scripts",
+      "sha256": "992b99b926b5a7e981b3e803f5699880ca4a494ace7167fbf107a209d2bb5dc6",
+      "taille": 19877
+    }
+  ],
+  "identifiant": "cah_p1_c5",
+  "moteur": null,
+  "objet": "Préparation de la contre-annotation humaine P1 et c5 (19/12) : consignes, feuilles vides, pilote, tirage, journal, charge et contrôle. Aucune annotation humaine n'a été réalisée ; aucune mesure n'existe ; les effectifs sont des tailles de plan.",
+  "protocole": {
+    "chemin": "docs/CONTRE_ANNOTATION_HUMAINE.md",
+    "commit": "14d8db5b0c091006ca0c2987e36f1d8d5422dc90"
+  },
+  "ressources": [],
+  "sans_objet": [
+    {
+      "raison": "préparation, aucune annotation humaine réalisée",
+      "role": "adjudications"
+    },
+    {
+      "raison": "préparation, aucune annotation humaine réalisée",
+      "role": "annotations"
+    },
+    {
+      "raison": "préparation, aucune annotation humaine réalisée : aucune mesure de justesse",
+      "role": "mesures"
+    },
+    {
+      "raison": "aucune sortie du moteur dans ce dossier",
+      "role": "moteur"
+    },
+    {
+      "raison": "population gelée : étiquettes finales, statuts et poids par élément, et contenus tiers : tout est exclu (clé de désaveuglement)",
+      "role": "population"
+    },
+    {
+      "raison": "aucune ressource tierce copiée ; les licences tierces sont déclarées fichier par fichier (WordNet 3.0, WOLF, DBnary par son nom seul)",
+      "role": "ressources"
+    },
+    {
+      "raison": "préparation, aucune annotation humaine réalisée",
+      "role": "resultats_bruts"
+    }
+  ],
+  "verification": {
+    "date": "2026-12-20",
+    "resultat": "ok"
+  }
+}

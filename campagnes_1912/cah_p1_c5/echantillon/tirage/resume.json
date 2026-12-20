@@ -1,0 +1,44 @@
+{
+ "C5": {
+  "N": 200,
+  "adjudiques_10": 6,
+  "adjudiques_15": 6,
+  "complement_couverture": [],
+  "doublons_retest": 3,
+  "ecart_max_pi_formule_vs_simulation_10": 0.0342,
+  "ecart_max_pi_formule_vs_simulation_15": 0.0342,
+  "ecart_moyen_pi_10": 0.0122,
+  "ecart_moyen_pi_15": 0.0122,
+  "elements_en_attente_de_texte": 12,
+  "emboite": true,
+  "lignes_de_remise": 43,
+  "n_10": 40,
+  "n_15": 40,
+  "pilote": 10,
+  "tailles": {
+   "10": 40,
+   "15": 40
+  }
+ },
+ "P1": {
+  "N": 915,
+  "adjudiques_10": 23,
+  "adjudiques_15": 35,
+  "complement_couverture": [],
+  "doublons_retest": 15,
+  "ecart_max_pi_formule_vs_simulation_10": 0.0304,
+  "ecart_max_pi_formule_vs_simulation_15": 0.0293,
+  "ecart_moyen_pi_10": 0.0059,
+  "ecart_moyen_pi_15": 0.0075,
+  "elements_en_attente_de_texte": 1,
+  "emboite": true,
+  "lignes_de_remise": 153,
+  "n_10": 92,
+  "n_15": 138,
+  "pilote": 10,
+  "tailles": {
+   "10": 92,
+   "15": 138
+  }
+ }
+}
