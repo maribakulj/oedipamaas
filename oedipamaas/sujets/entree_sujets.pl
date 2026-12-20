@@ -5,8 +5,9 @@
     lire_entree_sujets(+Fichier, -Documents) : Documents = [doc(Id, Langue, Declarations)] dans l'ordre du fichier ;
       Id : chaîne ou entier tels qu'écrits ; Langue : fr | en | aucune ; Declarations : [decl(Sorte, Chaine)], Sorte ∈ titre,
       titre_texte, sujet, dans cet ordre, les chaînes SANS espaces de bord (« \t\r\n »), comme la commande de figure les rend :
-        titre        le champ `titre` ; à défaut, le champ `texte` si le genre est `titre`
-        titre_texte  le champ `texte` de genre `titre`, seulement s'il y a aussi un champ `titre` et que le texte en diffère
+        titre        le champ `titre`
+        titre_texte  le champ `texte` quand le genre est `titre` (§ 2, F-37), sauf s'il est identique au champ `titre` (même chaîne :
+                     une seule déclaration)
         sujet        le champ `sujet`
       Une chaîne vide (après retrait des espaces de bord) ou null vaut absence. Le genre effectif est le champ `genre` du document :
       la commande de figure retombe sur son réglage --genre, que le canal n'a pas ; sans champ `genre`, `texte` n'est donc pas une
@@ -65,10 +66,7 @@ texte_facultatif(N, V, K, T) :-
 
 % declarations_du_document(+decl_champs(Titre, Texte, Genre, Sujet), -_, -Declarations)
 declarations_du_document(decl_champs(Titre, Texte, Genre, Sujet), _, Decls) :-
-    (   Titre \== absent -> D1 = [decl(titre, Titre)]
-    ;   Genre == titre, Texte \== absent -> D1 = [decl(titre, Texte)]
-    ;   D1 = []
-    ),
-    (   Titre \== absent, Genre == titre, Texte \== absent, Texte \== Titre -> D2 = [decl(titre_texte, Texte)] ; D2 = [] ),
+    (   Titre \== absent -> D1 = [decl(titre, Titre)] ; D1 = [] ),
+    (   Genre == titre, Texte \== absent, Texte \== Titre -> D2 = [decl(titre_texte, Texte)] ; D2 = [] ),
     (   Sujet \== absent -> D3 = [decl(sujet, Sujet)] ; D3 = [] ),
     append([D1, D2, D3], Decls).

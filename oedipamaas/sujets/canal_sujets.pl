@@ -6,7 +6,7 @@
     avant d'être écrite : une ligne non conforme lève une erreur et rien n'est laissé (la sortie est écrite sous SORTIE.partiel, puis
     renommée à la fin normale ; le manifeste de même).
 
-    Fichiers : SORTIE.jsonl et SORTIE.manifeste.json (la racine de SORTIE, sans son extension, plus « .manifeste.json »).
+    Fichiers : SORTIE et SORTIE.manifeste.json (le chemin de SORTIE, tel que donné, plus « .manifeste.json »).
     Déterminisme (X8) : mêmes entrée, table et code, même sortie à l'octet : ordre des clés fixé, listes triées, aucune date, aucun
     compteur de temps, aucun identifiant tiré au hasard. Les identifiants sont « <document>/sujet/<n> », n = rang (à partir de 1)
     de la désignation dans la ligne (titre, titre_texte, sujet : seules les déclarations présentes comptent).
@@ -43,7 +43,7 @@ traiter_lot(Entree, Sortie, Table) :-
     json_en_chaine(Manifeste, MS), atom_json_dict(MS, MD, []),
     valider_manifeste(MD, Es),
     (   Es == [] -> true ; throw(error(manifeste_non_conforme(Es), context(traiter_lot/3, _))) ),
-    file_name_extension(Racine, _, Sortie), atom_concat(Racine, '.manifeste.json', FM),
+    atom_concat(Sortie, '.manifeste.json', FM),
     ecrire_fichier_atomique(FM, [O]>>( ecrire_json(O, Manifeste), nl(O) )).
 
 ecrire_sortie(Sortie, Docs, Versions, c(ND, NSD, NDecl, Statuts)) :-

@@ -4,10 +4,13 @@
       sortie(Dossier)        le dossier où écrire (existant, HORS du dépôt de code : les données vont sous /home/user/donnees/)
       iconclass(Dossier)     le dépôt iconclass-data (CC0) : txt/fr/, txt/en/ (les fichiers *_keys.txt sont des clés, pas des libellés)
       commit_iconclass(C)    facultatif : le commit déclaré (sinon `git rev-parse HEAD` dans le dépôt ; erreur s'il manque)
-      extrait_l2(Fichier)    l'extrait Wikidata figé, JSONL {qid, notation, langue, libelle, type: label|alias}
-      date_extrait(D), requete_extrait(Q)   la date et la requête de l'extrait (écrites dans le manifeste ; non vides)
-      defauts(Fichier)       le registre des défauts de ressource tiré par outils/requetes/defauts_ressource.pl
-                             (BASE/defauts_ressource.pl : faits defaut_ressource(Notation, Langue, Id, Categorie)) ; non vide
+      extrait_l2(Fichier)    l'extrait Wikidata figé, JSONL {qid, notation, langue, libelle, type: label|alias [, classes]} ;
+                             `classes` (facultatif) : la liste des QID P31 de l'élément (§ 7 bis)
+      date_extrait(D), requete_extrait(Q)   facultatifs : la date et la requête de l'extrait (écrites dans le manifeste, `null` si
+                             elles manquent ; non vides si données)
+      defauts(Fichier)       facultatif : le registre des défauts de ressource tiré par outils/requetes/defauts_ressource.pl
+                             (BASE/defauts_ressource.pl : faits defaut_ressource(Notation, Langue, Id, Categorie)) ; sans lui, le
+                             manifeste dit « aucune liste d'exclusion » (fichier null, entrées 0) ; donné, il est non vide
 
     L1 : les libellés Iconclass des notations des divisions 7, 8, 9 (dont 94 à 98), 11H et 11HH, en français et en anglais ;
     les modèles « (...) » (gabarits de noms) ne sont pas des libellés de sujet et sont comptés à part ; un libellé (notation, langue) du
@@ -19,7 +22,7 @@
     Pas de repli silencieux : fichier manquant, ligne illisible, format inattendu, ensemble attendu vide (aucun libellé L1, aucune ligne L2
     retenue, aucun défaut) lèvent une erreur. Sortie déterministe (triée, sans date de construction). La table ne se construit jamais en
     lisant un banc ni un texte de mesure : ses seules entrées sont les trois ci-dessus. */
-:- module(canal_sujets_construction, [construire_table/1, divisions_de_la_table/1, est_personnage/2, notation_dans_divisions/1]).
+:- module(canal_sujets_construction, [construire_table/1, classe_oeuvre/2, divisions_de_la_table/1, est_personnage/2, notation_dans_divisions/1]).
 :- encoding(utf8).
 :- use_module(library(pcre)).
 :- use_module(library(lists)).
@@ -53,9 +56,9 @@ construire_table(Opts) :-
     option(sortie(Sortie), Opts), must_be(atom, Sortie),
     option(iconclass(DirIc), Opts), must_be(atom, DirIc),
     option(extrait_l2(FichL2), Opts), must_be(atom, FichL2),
-    option(date_extrait(Date), Opts), texte_non_vide(date_extrait, Date),
-    option(requete_extrait(Requete), Opts), texte_non_vide(requete_extrait, Requete),
-    option(defauts(FichDef), Opts), must_be(atom, FichDef),
+    option_facultative(date_extrait, Opts, Date),
+    option_facultative(requete_extrait, Opts, Requete),
+    (   option(defauts(FichDef), Opts) -> must_be(atom, FichDef) ; FichDef = null ),
     (   exists_directory(Sortie) -> true ; existence_error(directory, Sortie) ),
     refuser_le_depot(Sortie),
     (   exists_directory(DirIc) -> true ; existence_error(directory, DirIc) ),
@@ -63,31 +66,37 @@ construire_table(Opts) :-
     lire_defauts(FichDef, Defauts, VersionRegistre),
     lire_l1(DirIc, L1Brut, FichiersL1, Comptes1),
     findall(N, member(l1(_, _, N), L1Brut), Ns0), sort(Ns0, NotationsL1),
-    (   L1Brut == [] -> throw(error(existence_error(libelles_l1, DirIc), context(construire_table/1, 'aucun libellé L1 dans les divisions'))) ; true ),
     exclure(L1Brut, Defauts, L1, NExclus),
     lire_l2(FichL2, NotationsL1, L2, Comptes2),
+    avertissements(L1, L2, Avertissements),
+    forall(member(Av, Avertissements), format(user_error, "construire_table : avertissement : ~s~n", [Av])),
     findall(N-C, ( member(N, NotationsL1), est_personnage(N, C0), atom_string(C0x, C0), atom_string(C0x, C) ), Persos0), sort(Persos0, Persos),
     findall(r(Cle, Chap, Vers, N, La, Lib),
             ( member(l1(La, Lib, N), L1), references_citees(Lib, Refs), member(ref(Cle, Chap, Vers, _), Refs) ),
             Rs0), sort(Rs0, Refs),
     ecrire_table(Sortie, L1, L2, Persos, Refs),
-    sha256_fichier(FichL2, ShaL2), sha256_fichier(FichDef, ShaDef),
+    sha256_fichier(FichL2, ShaL2),
+    (   FichDef == null -> ShaDef = null, BaseDef = null ; sha256_fichier(FichDef, ShaDef), file_base_name(FichDef, BaseDef) ),
     empreinte_des_defauts(Defauts, EmpDef),
     directory_file_path(Sortie, 'table_sujets.pl', Table), sha256_fichier(Table, ShaTable),
     empreinte_du_code(Code),
     divisions_de_la_table(Ds), atomic_list_concat(Ds, ',', _),
-    file_base_name(FichL2, BaseL2), file_base_name(FichDef, BaseDef),
+    file_base_name(FichL2, BaseL2),
     length(L1, NL1), length(L2, NL2), length(Persos, NP), length(Refs, NR), length(Defauts, ND),
     compter_langues(L1, CL1),
+    (   FichDef == null -> NoteExclusions = "aucune liste d'exclusion" ; NoteExclusions = null ),
+    findall(obj([qid-Q, etiquette_fr-Lab]), classe_oeuvre(Q, Lab), ClassesOeuvre),
     Manifeste = obj([ 'protocole_sujets'-"1.0",
                       type-"table_sujets",
                       "table"-obj([fichier-"table_sujets.pl", sha256-ShaTable]),
                       sources-obj([ iconclass-obj([ licence-"CC0", commit-Commit, divisions-Ds,
                                                     fichiers-FichiersL1 ]),
                                     wikidata-obj([ licence-"CC0", extrait-obj([fichier-BaseL2, sha256-ShaL2]),
-                                                   date-Date, requete-Requete ]) ]),
+                                                   date-Date, requete-Requete,
+                                                   classes_extrait-Comptes2.classes_extrait,
+                                                   classes_oeuvre_exclues-ClassesOeuvre ]) ]),
                       exclusions-obj([ fichier-BaseDef, sha256_fichier-ShaDef, empreinte-EmpDef,
-                                       version_registre-VersionRegistre, entrees-ND ]),
+                                       version_registre-VersionRegistre, entrees-ND, note-NoteExclusions ]),
                       comptes-obj([ libelles_l1-NL1, libelles_l1_par_langue-obj(CL1),
                                     l1_exclus_par_defaut-NExclus,
                                     l1_modeles_ignores-Comptes1.modeles, l1_commentaires-Comptes1.commentaires,
@@ -96,11 +105,44 @@ construire_table(Opts) :-
                                     l2_lignes_lues-Comptes2.lues, l2_doublons_ignores-Comptes2.doublons,
                                     l2_rejetees-obj([ langue_hors_fr_en-Comptes2.langue,
                                                       notation_hors_divisions-Comptes2.hors_divisions,
-                                                      notation_inconnue_de_l1-Comptes2.inconnue ]),
+                                                      element_oeuvre-Comptes2.lignes_oeuvres ]),
+                                    l2_elements_oeuvres_exclus-Comptes2.elements_oeuvres,
+                                    l2_elements_oeuvres_par_classe-obj(Comptes2.par_classe),
+                                    l2_elements_gardes-Comptes2.elements_gardes,
+                                    l2_notation_absente_de_l1-Comptes2.absente_de_l1,
                                     personnages-NP, references_associees-NR ]),
+                      avertissements-Avertissements,
                       code-obj([empreinte-Code]) ]),
     directory_file_path(Sortie, 'table_sujets.manifeste.json', FM),
     ecrire_fichier_atomique(FM, [O]>>( ecrire_json(O, Manifeste), nl(O) )).
+
+% option_facultative(+Cle, +Options, -Valeur) : la valeur (texte non vide) ou `null` (jamais une valeur de remplacement)
+option_facultative(Cle, Opts, V) :-
+    T =.. [Cle, V0],
+    (   memberchk(T, Opts) -> texte_non_vide(Cle, V0), V = V0 ; V = null ).
+
+avertissements(L1, L2, As) :-
+    findall(A, ( L1 == [], A = "aucun libellé L1 dans les divisions retenues" ), A1),
+    findall(A, ( L2 == [], A = "aucune ligne L2 retenue" ), A2),
+    append(A1, A2, As).
+
+% La liste fermée des classes d'œuvre (§ 7 bis) : un élément instance (P31) de l'une d'elles est une œuvre, non un nom de sujet.
+classe_oeuvre('Q3305213',  "peinture").            % painting
+classe_oeuvre('Q93184',    "dessin").              % drawing
+classe_oeuvre('Q11060274', "estampe").             % print
+classe_oeuvre('Q860861',   "sculpture").           % sculpture
+classe_oeuvre('Q22669139', "fresque").             % fresco (œuvre)
+classe_oeuvre('Q21061279', "vitrail").             % stained-glass window
+classe_oeuvre('Q184296',   "tapisserie").          % tapestry
+classe_oeuvre('Q48498',    "manuscrit enluminé").  % illuminated manuscript (libellé fr de Wikidata : « enluminure »)
+classe_oeuvre('Q282129',   "miniature").           % miniature (very small painting)
+classe_oeuvre('Q245117',   "relief").              % relief sculpture
+classe_oeuvre('Q132137',   "icône").               % icon
+classe_oeuvre('Q15711026', "retable").             % altarpiece
+classe_oeuvre('Q11835431', "gravure").             % engraving (œuvre produite par gravure)
+classe_oeuvre('Q125191',   "photographie").        % photograph
+% (QID relevés sur Wikidata le 20/12 par une requête SPARQL de contrôle sur les libellés ; la liste est une donnée du code, donc de
+% son empreinte ; elle est recopiée au manifeste)
 
 texte_non_vide(Nom, T) :-
     (   ( atom(T) ; string(T) ), text_to_string(T, S), split_string(S, "", " \t\n", [S1]), S1 \== "" -> true
@@ -117,11 +159,20 @@ refuser_le_depot(Sortie) :-
     ;   true
     ).
 
+% le commit déclaré, sinon celui du dépôt git du dossier SI le dossier est la racine de son propre dépôt ; sinon `null`
+% (le dossier n'a pas de commit propre : un commit d'un dépôt englobant ne décrirait pas la source ; l'absence est dite, jamais remplacée)
 commit_iconclass(Opts, DirIc, Commit) :-
     (   option(commit_iconclass(C0), Opts) -> texte_non_vide(commit_iconclass, C0), atom_string(C0, Commit)
-    ;   catch(git_head(DirIc, Commit), E,
+    ;   racine_de_depot_git(DirIc)
+    ->  catch(git_head(DirIc, Commit), E,
               throw(error(existence_error(commit_iconclass, DirIc), context(construire_table/1, E))))
+    ;   Commit = null
     ).
+
+racine_de_depot_git(Dir) :-
+    absolute_file_name(Dir, Abs, [file_type(directory)]),
+    directory_file_path(Abs, '.git', G),
+    ( exists_directory(G) ; exists_file(G) ), !.
 
 git_head(Dir, Commit) :-
     setup_call_cleanup(
@@ -134,7 +185,9 @@ git_head(Dir, Commit) :-
 
 % --- les défauts de ressource ------------------------------------------------------------------------------------------------------
 
-% lire_defauts(+Fichier, -Defauts, -Version) : Defauts = [Notation-Langue, ...] triés sans doublon ; non vide
+% lire_defauts(+Fichier, -Defauts, -Version) : Defauts = [Notation-Langue, ...] triés sans doublon ; Fichier = null : aucune liste
+% d'exclusion (Defauts = [], Version = null : l'absence est écrite au manifeste) ; un fichier donné doit être non vide
+lire_defauts(null, [], null) :- !.
 lire_defauts(F, Defauts, Version) :-
     (   exists_file(F) -> true ; existence_error(file, F) ),
     setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_termes(S, Ts), close(S)),
@@ -219,31 +272,67 @@ ajoute_contenu(M, A0, [C|A0]) :- get_dict(c, M, C).
 
 % --- L2 ---------------------------------------------------------------------------------------------------------------------------
 
-% lire_l2(+Fichier, +NotationsL1, -Entrees, -Comptes) : Entrees = [l2(Qid, Langue, Type, Libelle, Notation)] triées sans doublon
+% lire_l2(+Fichier, +NotationsL1, -Entrees, -Comptes) : Entrees = [l2(Qid, Langue, Type, Libelle, Notation)] triées sans doublon.
+% Un élément est une ŒUVRE si une de ses lignes porte `classes` (liste de QID P31) et que cette liste rencontre classe_oeuvre/2 : toutes ses
+% lignes sont alors exclues (§ 7 bis). Comptes : lignes lues, rejets par motif, éléments-œuvres exclus (dont par classe), états de `classes`.
 lire_l2(F, NotationsL1, Entrees, Comptes) :-
     lire_jsonl(F, Lignes),
-    foldl(lire_ligne_l2(F, NotationsL1), Lignes, acc([], c{lues: 0, langue: 0, hors_divisions: 0, inconnue: 0}), acc(Es0, C0)),
+    maplist(valider_ligne_l2(F), Lignes, Rows),
+    findall(Q, ( member(r(Q, _, _, _, _, Cl), Rows), Cl \== absent, member(C, Cl), classe_oeuvre(C, _) ), Qs0), sort(Qs0, Oeuvres),
+    foldl(trier_ligne_l2(NotationsL1, Oeuvres), Rows,
+          acc([], c{lues: 0, langue: 0, hors_divisions: 0, lignes_oeuvres: 0, absente_de_l1: 0}), acc(Es0, C0)),
     msort(Es0, Es1), sort(Es1, Entrees),
     length(Es1, N1), length(Entrees, N2), Dbl is N1 - N2,
-    Comptes = C0.put(doublons, Dbl),
-    (   Entrees == [] -> throw(error(existence_error(entrees_l2, F), context(lire_l2/4, 'aucune ligne retenue dans l''extrait L2'))) ; true ).
+    findall(Q, member(l2(Q, _, _, _, _), Entrees), Qg0), sort(Qg0, Qg), length(Qg, NGardes),
+    elements_oeuvres_retenus(Rows, Oeuvres, EO),
+    length(EO, NEO),
+    findall(C-N, ( classe_oeuvre(C, _),
+                   findall(Q, ( member(Q, EO), member(r(Q, _, _, _, _, Cl), Rows), Cl \== absent, memberchk(C, Cl) ), Qs1), sort(Qs1, Qs2),
+                   length(Qs2, N), N > 0 ), PC0),
+    sort(PC0, PC),
+    etat_classes(Rows, Etat),
+    Comptes = C0.put(_{doublons: Dbl, elements_gardes: NGardes, elements_oeuvres: NEO, par_classe: PC, classes_extrait: Etat}).
 
-lire_ligne_l2(F, NotationsL1, ligne(N, V), acc(Es0, C0), acc(Es, C)) :-
-    inc(C0, lues, C1),
+% les éléments-œuvres qui avaient au moins une ligne autrement retenue (fr/en, dans les divisions) : ceux que le filtre a réellement écartés
+elements_oeuvres_retenus(Rows, Oeuvres, EO) :-
+    findall(Q, ( member(r(Q, Not, La, _, _, _), Rows), memberchk(Q, Oeuvres), memberchk(La, [fr, en]), notation_dans_divisions(Not) ), Qs0),
+    sort(Qs0, EO).
+
+% etat_classes(+Rows, -Etat) : ce que l'extrait dit de `classes`, écrit au manifeste
+etat_classes(Rows, obj([champ-Champ, lignes_avec_classes-NAvec, lignes_sans_classes-NSans])) :-
+    aggregate_all(count, ( member(r(_, _, _, _, _, Cl), Rows), Cl \== absent ), NAvec),
+    aggregate_all(count, member(r(_, _, _, _, _, absent), Rows), NSans),
+    (   NAvec == 0 -> Champ = "absent : aucune ligne ne porte `classes` (aucun élément-œuvre n'a pu être exclu)"
+    ;   NSans == 0 -> Champ = "présent sur toutes les lignes"
+    ;   Champ = "présent sur certaines lignes seulement"
+    ).
+
+valider_ligne_l2(F, ligne(N, V), r(Qid, Not, La, Type, Lib, Classes)) :-
     (   is_dict(V), forall(member(K, [qid, notation, langue, libelle, type]), ( get_dict(K, V, X), string(X), X \== "" ))
     ->  true
     ;   throw(error(domain_error(ligne_l2, V), context(lire_l2/4, F:N)))
     ),
     (   re_match("^Q[0-9]+$", V.qid) -> true ; throw(error(domain_error(qid, V.qid), context(lire_l2/4, F:N))) ),
     (   memberchk(V.type, ["label", "alias"]) -> true ; throw(error(domain_error(type_label_ou_alias, V.type), context(lire_l2/4, F:N))) ),
+    (   get_dict(classes, V, Cs0)
+    ->  (   is_list(Cs0), forall(member(C, Cs0), ( string(C), re_match("^Q[0-9]+$", C) ))
+        ->  maplist([S, A]>>atom_string(A, S), Cs0, Cs1), sort(Cs1, Classes)
+        ;   throw(error(domain_error(classes_liste_de_qid, Cs0), context(lire_l2/4, F:N)))
+        )
+    ;   Classes = absent
+    ),
     split_string(V.notation, "", " \t", [Not0]), atom_string(Not, Not0),
     split_string(V.libelle, "", " \t", [Lib]),
     atom_string(Qid, V.qid), atom_string(Type, V.type), atom_string(La, V.langue),
-    (   Lib == "" -> throw(error(domain_error(libelle_non_vide, V), context(lire_l2/4, F:N))) ; true ),
+    (   Lib == "" -> throw(error(domain_error(libelle_non_vide, V), context(lire_l2/4, F:N))) ; true ).
+
+trier_ligne_l2(NotationsL1, Oeuvres, r(Qid, Not, La, Type, Lib, _), acc(Es0, C0), acc(Es, C)) :-
+    inc(C0, lues, C1),
     (   \+ memberchk(La, [fr, en]) -> inc(C1, langue, C), Es = Es0
     ;   \+ notation_dans_divisions(Not) -> inc(C1, hors_divisions, C), Es = Es0
-    ;   \+ memberchk(Not, NotationsL1) -> inc(C1, inconnue, C), Es = Es0
-    ;   C = C1, Es = [l2(Qid, La, Type, Lib, Not)|Es0]
+    ;   memberchk(Qid, Oeuvres) -> inc(C1, lignes_oeuvres, C), Es = Es0
+    ;   ( memberchk(Not, NotationsL1) -> C2 = C1 ; inc(C1, absente_de_l1, C2) ),
+        C = C2, Es = [l2(Qid, La, Type, Lib, Not)|Es0]
     ).
 
 % --- l'écriture -------------------------------------------------------------------------------------------------------------------

@@ -1,8 +1,11 @@
-/*  Construit la table des sujets (docs/CANAL_SUJETS.md, § 3 ; mise en œuvre : § 9 du même document).
-        swipl oedipamaas/sujets/construire_table.pl --sortie DOSSIER --extrait-l2 FICHIER.jsonl --date-extrait AAAA-MM-JJ
-              --requete-extrait TEXTE --defauts defauts_ressource.pl [--iconclass DOSSIER] [--commit-iconclass SHA]
+/*  Construit la table des sujets (docs/CANAL_SUJETS.md, § 3 et § 7 bis ; mise en œuvre : § 9 du même document).
+        swipl oedipamaas/sujets/construire_table.pl --sortie DOSSIER --extrait-l2 FICHIER.jsonl [--iconclass DOSSIER]
+              [--commit-iconclass SHA] [--date-extrait AAAA-MM-JJ] [--requete-extrait TEXTE] [--defauts defauts_ressource.pl]
+    `--wikidata FICHIER.jsonl` est un synonyme de `--extrait-l2` (les deux ensemble sont refusés).
     Écrit DOSSIER/table_sujets.pl et DOSSIER/table_sujets.manifeste.json (DOSSIER sous /home/user/donnees/, jamais dans le dépôt).
-    --iconclass : par défaut /home/user/donnees/iconclass-data. Code de sortie 0 ; 2 si une option manque ou si la construction échoue. */
+    --iconclass : par défaut /home/user/donnees/iconclass-data. --date-extrait, --requete-extrait, --defauts sont facultatives : leur
+    absence est écrite explicitement au manifeste (`null`, « aucune liste d'exclusion »), jamais remplacée par une valeur.
+    Code de sortie 0 ; 2 si une option manque ou si la construction échoue. */
 :- initialization(main, main).
 :- use_module(construction_table).
 :- use_module(commun).
@@ -14,11 +17,20 @@ main :-
     halt(0).
 
 run(Argv) :-
-    lire_options(Argv, [sortie, extrait_l2, date_extrait, requete_extrait, defauts, iconclass, commit_iconclass], Opts),
-    forall(member(K, [sortie, extrait_l2, date_extrait, requete_extrait, defauts]), exiger(Opts, K)),
-    (   memberchk(iconclass(Ic), Opts) -> true ; Ic = '/home/user/donnees/iconclass-data' ),
-    exclude([O]>>( functor(O, iconclass, 1) ), Opts, Autres),
+    lire_options(Argv, [sortie, extrait_l2, wikidata, date_extrait, requete_extrait, defauts, iconclass, commit_iconclass], Opts0),
+    synonyme_extrait(Opts0, Opts1),
+    forall(member(K, [sortie, extrait_l2]), exiger(Opts1, K)),
+    (   memberchk(iconclass(Ic), Opts1) -> true ; Ic = '/home/user/donnees/iconclass-data' ),
+    exclude([O]>>( functor(O, iconclass, 1) ), Opts1, Autres),
     construire_table([iconclass(Ic)|Autres]).
+
+% --wikidata = --extrait-l2
+synonyme_extrait(Opts0, Opts) :-
+    (   memberchk(wikidata(_), Opts0), memberchk(extrait_l2(_), Opts0)
+    ->  throw(error(domain_error(option_unique, '--wikidata/--extrait-l2'), context(main/0, 'synonymes : un seul des deux')))
+    ;   select(wikidata(F), Opts0, Reste) -> Opts = [extrait_l2(F)|Reste]
+    ;   Opts = Opts0
+    ).
 
 exiger(Opts, Cle) :-
     T =.. [Cle, _],

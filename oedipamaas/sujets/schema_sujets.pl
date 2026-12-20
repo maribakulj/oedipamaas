@@ -8,8 +8,9 @@
     Ce qu'il contrôle, au-delà de la présence et du type de chaque champ :
       - les vocabulaires : canal « sujets », protocole_sujets « 1.0 », declaration (titre, titre_texte, sujet), regles (les quatre
         règles de normalisation, dans l'ordre, sans doublon), source (iconclass, wikidata) ;
-      - les identifiants : « <document>/sujet/<n> », n = rang de la désignation dans la ligne, à partir de 1 ; une déclaration au plus
-        de chaque sorte, dans l'ordre titre, titre_texte, sujet ; titre_texte suppose titre ;
+      - les identifiants : « <document>/sujet/<n> », n = rang de la désignation dans la ligne, à partir de 1 ; une désignation au plus
+        par sorte de déclaration (titre, titre_texte, sujet ; l'ordre n'est pas imposé) (titre_texte peut figurer sans titre : un document de genre titre
+        dont le texte est la déclaration) ;
       - le statut (S2), relu comme un terme du § 5 : declare(reference(R)) (R non vide) ; designe_sous_hypothese(usage_conventionnel) ;
         designe_sous_hypothese(usage_conventionnel, designation_partielle(R)), R ∈ prefixe_de_titre, nom_seul ; ambigu(Liste) ;
         non_resolu. Tout autre terme est refusé : en particulier il n'existe pas de statut `designe` sans hypothèse, ni de `declare`
@@ -19,7 +20,7 @@
         (11H(NOM) ou 11HH(NOM)), jamais un épisode ; une notation n'a ni espace de bord ni parenthèses déséquilibrées ;
       - la provenance (S4) : non vide pour toute désignation autre que non_resolu (qui n'a ni notation ni provenance) ; chaque entrée
         iconclass a pour id une notation de la désignation, chaque entrée wikidata un QID ;
-      - versions : trois empreintes sha256 (64 hexadécimaux). */
+      - versions : trois empreintes (chaînes non vides ; § 6 n'en fixe pas la forme : la commande écrit des sha256 hexadécimaux). */
 :- module(canal_sujets_schema, [valider_ligne/2, valider_manifeste/2]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -71,7 +72,7 @@ identifiant_valide(V) :- ( string(V), V \== "" ; integer(V) ), !.
 erreur_versions(V, E) :-
     (   \+ is_dict(V) -> err(versions, "objet attendu", E)
     ;   cles_exactes(versions, V, [table, exclusions, regles], E)
-    ;   member(K, [table, exclusions, regles]), get_dict(K, V, S), \+ hexa64(S), sous(versions, K, C), err(C, "empreinte sha256 (64 hexadécimaux) attendue", E)
+    ;   member(K, [table, exclusions, regles]), get_dict(K, V, S), \+ ( string(S), S \== "" ), sous(versions, K, C), err(C, "empreinte (chaîne non vide) attendue", E)
     ).
 
 hexa64(S) :- string(S), re_match("^[0-9a-f]{64}$", S).
@@ -79,11 +80,10 @@ hexa64(S) :- string(S), re_match("^[0-9a-f]{64}$", S).
 declarations([titre, titre_texte, sujet]).
 
 erreurs_d_ordre(L, E) :-
-    declarations(Ds), findall(Dc, ( member(X, L), is_dict(X), get_dict(declaration, X, S), atom_string(Dc, S) ), Cs),
-    (   Cs \== [], findall(Dc, ( member(Dc, Ds), memberchk(Dc, Cs) ), Attendu), Cs \== Attendu
-    ->  err(designations, "une déclaration au plus de chaque sorte, dans l'ordre titre, titre_texte, sujet", E)
-    ;   memberchk(titre_texte, Cs), \+ memberchk(titre, Cs)
-    ->  err(designations, "titre_texte suppose titre", E)
+    findall(Dc, ( member(X, L), is_dict(X), get_dict(declaration, X, S), atom_string(Dc, S) ), Cs),
+    msort(Cs, Tri), sort(Cs, Uniques),
+    (   Tri \== Uniques
+    ->  err(designations, "une désignation au plus par sorte de déclaration (titre, titre_texte, sujet)", E)
     ).
 
 % --- une désignation ---------------------------------------------------------------------------------------------------------------------

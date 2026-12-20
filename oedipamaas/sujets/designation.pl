@@ -21,9 +21,10 @@
          et, si la déclaration cite des versets, les mêmes). Une seule notation : declare(reference(R)) (R : la référence canonique) ;
          plusieurs : ambigu(Liste), car la référence ne choisit pas entre elles. Une référence que la table n'associe à rien n'est
          pas un échec : la déclaration retombe sur les étapes suivantes (la désignation ne dit jamais « declare » sans référence).
-      2. l'ÉGALITÉ : la forme normalisée égale la forme normalisée d'un libellé de L1 ou de L2 (notations qui ne sont pas des
-         personnages) : designe_sous_hypothese(usage_conventionnel) ; plusieurs notations : ambigu(Liste).
-      3. nom_seul : la forme égale un nom de personnage (la clé de 11H(CLE), 11HH(CLE), ou un libellé L2 de cette notation) :
+      2. l'ÉGALITÉ : la forme normalisée égale la forme normalisée d'un libellé de L1 ou de L2, quelle que soit la notation (§ 5 : un libellé
+         de personnage ou d'épisode de saint est un libellé comme un autre) : designe_sous_hypothese(usage_conventionnel) ; plusieurs
+         notations : ambigu(Liste).
+      3. nom_seul : la forme égale la CLÉ Iconclass d'un personnage (11H(CLE), 11HH(CLE) ; langue « mul ») sans égaler un libellé :
          designe_sous_hypothese(usage_conventionnel, designation_partielle(nom_seul)), notation = le personnage (11H(...)), jamais un
          épisode ; plusieurs : ambigu(Liste) de personnages.
       4. prefixe_de_titre : la déclaration est un libellé (étape 2, jamais un personnage) suivi d'un complément d'agent ou de lieu :
@@ -78,12 +79,17 @@ par_reference(Refs, d(reference(R), Ns, Prov)) :-
 
 % --- 2. l'égalité ----------------------------------------------------------------------------------------------------------------------
 par_egalite(Langue, Forme, d(usage_conventionnel, Ns, Prov)) :-
-    entrees_non_personnages(Langue, Forme, Prov0), Prov0 \== [],
+    entrees_de_libelle(Langue, Forme, Prov0), Prov0 \== [],
     notations_de(Prov0, Ns), sort(Prov0, Prov).
 
-entrees_non_personnages(Langue, Forme, Es) :-
-    findall(E, ( entree_de_forme(Forme, E), E = e(_, _, La, _, N), langue_admise(Langue, La), \+ notation_est_personnage(N) ), Es0),
+% les entrées dont le libellé (L1 ou L2) a cette forme, toute notation comprise
+entrees_de_libelle(Langue, Forme, Es) :-
+    findall(E, ( entree_de_forme(Forme, E), E = e(_, _, La, _, _), langue_admise(Langue, La) ), Es0),
     sort(Es0, Es).
+% idem sans les notations de personnage : une désignation partielle (prefixe_de_titre) ne désigne jamais un personnage
+entrees_non_personnages(Langue, Forme, Es) :-
+    entrees_de_libelle(Langue, Forme, Es0),
+    exclude([e(_, _, _, _, N)]>>notation_est_personnage(N), Es0, Es).
 
 notations_de(Es, Ns) :- findall(N, member(e(_, _, _, _, N), Es), Ns0), sort(Ns0, Ns).
 
@@ -92,10 +98,8 @@ langue_admise(_, mul) :- !.
 langue_admise(L, L).
 
 % --- 3. nom_seul -----------------------------------------------------------------------------------------------------------------------
-par_nom_seul(Langue, Forme, d(partielle(nom_seul), Ns, Prov)) :-
-    findall(E, ( entree_de_forme(Forme, E), E = e(_, _, La, _, N), langue_admise(Langue, La), notation_est_personnage(N) ), Es1),
-    findall(E, nom_de_personnage(Forme, E), Es2),
-    append(Es1, Es2, Es0), Es0 \== [],
+par_nom_seul(_, Forme, d(partielle(nom_seul), Ns, Prov)) :-
+    findall(E, nom_de_personnage(Forme, E), Es0), Es0 \== [],
     sort(Es0, Prov), notations_de(Prov, Ns).
 
 % --- 4. prefixe_de_titre ---------------------------------------------------------------------------------------------------------------
