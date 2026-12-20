@@ -1,0 +1,2 @@
+# autre requête synthétique : empreinte différente
+SELECT ?item ?notation ?classe WHERE { ?item wdt:P1257 ?notation . ?item wdt:P31 ?classe }

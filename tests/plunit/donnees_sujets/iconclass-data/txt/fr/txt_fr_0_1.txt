@@ -1,0 +1,5 @@
+11F|la Vierge Marie
+11H(JEROME)|le moine et ermite Jérôme (Hieronymus)
+11H(JEROME)121|saint Jérôme traduisant l'Ancien et le Nouveau Testament en latin (la Vulgate)
+11H(JEROME OF PRAGUE)|le réformateur Jérôme de Prague
+11HH(BARBARA)|la martyre Barbe
