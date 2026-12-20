@@ -148,8 +148,21 @@ sources(mutee, Icon, Extrait) :-
     donnees('iconclass-data', Icon), donnees('extrait_wikidata.jsonl', Ex0),
     lignes_de(Ex0, L1), maplist(muter_ligne, L1, L2),
     sous_espace(mutee_src, Dir), directory_file_path(Dir, 'extrait.jsonl', Extrait), ecrire_lignes(Extrait, L2).
+% § 7 ter D5 : L2 ne garde que des notations de L1 ; l'extrait des témoins ne vaut donc que si L1 porte aussi ces notations (même libellé)
 sources(temoins, Icon, Extrait) :-
-    donnees('iconclass-data-vide', Icon), extrait_des_temoins(Extrait).
+    iconclass_des_temoins(Icon), extrait_des_temoins(Extrait).
+
+% tables du § 7 ter (D1 à D11) : mêmes données synthétiques écrites à la main, voir la section « 7 ter » plus bas
+sources(ter, Icon, Extrait) :- donnees('iconclass-data-7ter', Icon), donnees('extrait_wikidata_7ter.jsonl', Extrait).
+sources(ter_sans_absentes, Icon, Extrait) :- donnees('iconclass-data-7ter', Icon), extrait_ter_filtre(['Q9100020', 'Q9100021', 'Q9100022'], Extrait).
+sources(ter_classes, Icon, Extrait) :- sources(ter, Icon, Extrait).
+sources(ter_classes_autre, Icon, Extrait) :- sources(ter, Icon, Extrait).
+sources(ter_requete, Icon, Extrait) :- sources(ter, Icon, Extrait).
+sources(ter_requete_bis, Icon, Extrait) :- sources(ter, Icon, Extrait).
+args_table(ter_classes, ['--classes-oeuvre', F]) :- donnees('classes_oeuvre_7ter.json', F).
+args_table(ter_classes_autre, ['--classes-oeuvre', F]) :- donnees('classes_oeuvre_autre_7ter.json', F).
+args_table(ter_requete, ['--requete-extrait', F, '--date-extrait', '2026-12-19']) :- donnees('requete_extrait_7ter.rq', F).
+args_table(ter_requete_bis, ['--requete-extrait', F, '--date-extrait', '2026-12-19']) :- donnees('requete_extrait_7ter_bis.rq', F).
 
 muter_ligne(A, B) :-
     (   sub_string(A, _, _, _, "\"Q9000001\"")
@@ -170,6 +183,19 @@ calcul_extrait_temoins(Fichier) :-
     findall(D, ( nth1(I, Ps, L-E), notation_temoin(I, N), format(string(Q), "Q80000~|~`0t~d~2+", [I]),
                  D = _{qid: Q, notation: N, langue: L, libelle: E, type: "label"} ), Ds),
     ecrire_jsonl(Fichier, Ds).
+% dossier iconclass synthétique : une ligne L1 par (langue, épisode visé), la notation et le libellé étant ceux de l'extrait des témoins
+iconclass_des_temoins(Icon) :- memo(iconclass_temoins, calcul_iconclass_temoins, Icon).
+calcul_iconclass_temoins(Icon) :-
+    temoins(Ts),
+    findall(L-E, ( member(T, Ts), get_dict(langue, T, L0), atom_string(L, L0), get_dict(episode_vise, T, E) ), Ps0), sort(Ps0, Ps),
+    sous_espace(temoins_icon, Dir), directory_file_path(Dir, 'iconclass-data', Icon),
+    donnees('iconclass-data-vide/notations.txt', Nots), directory_file_path(Icon, 'notations.txt', NotsCopie),
+    make_directory_path(Icon), copy_file(Nots, NotsCopie),
+    forall(member(Lg, [fr, en]),
+           ( format(atom(Sub), "~w/txt/~w", [Icon, Lg]), make_directory_path(Sub),
+             format(atom(Fichier), "~w/txt_~w_5_6_7_8.txt", [Sub, Lg]),
+             findall(Ligne, ( nth1(I, Ps, Lg-E), notation_temoin(I, N), format(string(Ligne), "~w|~w", [N, E]) ), Lignes),
+             ecrire_lignes(Fichier, Lignes) )).
 notation_temoin(I, N) :- format(atom(N), "71Z9~|~`0t~d~2+", [I]).
 
 :- dynamic table_cache/3.
@@ -177,7 +203,9 @@ notation_temoin(I, N) :- format(atom(N), "71Z9~|~`0t~d~2+", [I]).
 table_dir(Nom, Dir, Exit) :- table_cache(Nom, Dir0, Exit0), !, Dir = Dir0, Exit = Exit0.
 table_dir(Nom, Dir, Exit) :-
     sources(Nom, Icon, Extrait), sous_espace(Nom, Dir0),
-    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Extrait, '--sortie', Dir0], [], Exit0, Out, Err),
+    ( args_table(Nom, Plus) -> true ; Plus = [] ),
+    append(['--iconclass', Icon, '--wikidata', Extrait, '--sortie', Dir0], Plus, ArgsT),
+    lancer('oedipamaas/sujets/construire_table.pl', ArgsT, [], Exit0, Out, Err),
     assertz(table_cache(Nom, Dir0, Exit0)),
     ( Exit0 == 0 -> true ; format(user_error, "construire_table (~w) : code ~w~n~s~s~n", [Nom, Exit0, Out, Err]) ),
     Dir = Dir0, Exit = Exit0.
@@ -616,16 +644,35 @@ test(la_designation_partielle_porte_l_hypothese_et_la_regle) :-
            ( designation_unique(Nom, D), classe(D, C), assertion(C == partielle), assertion(hypothese_usage(D)),
              assertion(statut_contient(D, "prefixe_de_titre")), notations_de(D, Ns), assertion(Ns == ['71C131']) )).
 
-% nom_seul : désignation du personnage, jamais d'un épisode (§ 4) ; ici, Jérôme est le personnage, 11H(JEROME)121 un épisode
+% nom_seul : désignation du personnage, jamais d'un épisode (§ 4) ; ici, Jérôme est le personnage, 11H(JEROME)121 un épisode.
+% CORRECTION (§ 7 ter, D1/D2) : l'ancienne version passait à vide (aucune désignation, ou un statut sans « nom_seul », ne faisait rien
+% échouer). Chaque cas exige maintenant au moins une désignation, un statut précis et des notations de personnage non vides.
 test(nom_seul_ne_designe_jamais_un_episode) :-
     forall(member(Nom, [p_nom_seul_fr, p_nom_seul_en, p_nom_ambigu]),
-           ( desigs(Nom, Ds), assertion(is_list(Ds)),
+           ( desigs(Nom, Ds), assertion(is_list(Ds)), assertion(Ds \== []),
              forall(member(D, Ds),
                     ( notations_de(D, Ns),
+                      assertion(Ns \== []),
                       assertion(subset(Ns, ['11H(JEROME)', '11H(JEROME OF PRAGUE)'])),
                       assertion(\+ memberchk('11H(JEROME)121', Ns)),
-                      (   statut_contient(D, "nom_seul") -> assertion(\+ ( member(N, Ns), \+ memberchk(N, ['11H(JEROME)', '11H(JEROME OF PRAGUE)']) )) ; true ),
-                      classe(D, Cl), assertion(Cl \== declare) )) )).
+                      classe(D, Cl), assertion(memberchk(Cl, [partielle, ambigu])),
+                      (   Cl == partielle -> assertion(statut_contient(D, "nom_seul")) ; true ) )) )).
+
+% « Saint Jerome » (en) : la clé JEROME seule est égale (D2) ; aucun libellé anglais de la table ancienne n'est égal à « jerome » :
+% nom_seul, sur 11H(JEROME) seul, avec l'hypothèse.
+test(nom_seul_en_saint_jerome_est_nom_seul_sur_le_seul_personnage) :-
+    designation_unique(p_nom_seul_en, D),
+    classe(D, C), assertion(C == partielle), assertion(statut_contient(D, "nom_seul")), assertion(hypothese_usage(D)),
+    notations_de(D, Ns), assertion(Ns == ['11H(JEROME)']).
+
+% « Saint Jérôme » (fr) : la clé JEROME (accents ôtés, « saint » retiré) ; la table ancienne a aussi l'alias fr « Jérôme » commun à deux
+% personnages. La spécification ne dit pas si l'alias L2 entre dans la comparaison de D2 : le résultat attendu est donc nom_seul sur 11H(JEROME)
+% ou ambigu entre les deux personnages, jamais autre chose (voir le rapport ; le cas sans alias partagé est testé strictement dans la section 7 ter).
+test(nom_seul_fr_saint_jerome_est_sur_le_personnage) :-
+    designation_unique(p_nom_seul_fr, D),
+    classe(D, C), assertion(memberchk(C, [partielle, ambigu])),
+    notations_de(D, Ns), assertion(memberchk('11H(JEROME)', Ns)), assertion(subset(Ns, ['11H(JEROME)', '11H(JEROME OF PRAGUE)'])),
+    (   C == partielle -> assertion(statut_contient(D, "nom_seul")), assertion(Ns == ['11H(JEROME)']) ; true ).
 
 test(le_nom_complet_de_l_alias_wikidata_designe_le_personnage) :-
     designation_unique(p_nom_complet, D),
@@ -1283,3 +1330,605 @@ notations_des_temoins(Nots) :-
     temoins(Ts),
     findall(L-E, ( member(T, Ts), get_dict(langue, T, L0), atom_string(L, L0), get_dict(episode_vise, T, E) ), Ps0), sort(Ps0, Ps),
     findall(L-E-N, ( nth1(I, Ps, L-E), notation_temoin(I, N) ), Nots).
+
+% ==================================================================================================================
+% § 7 TER : les décisions D1 à D11 (docs/CANAL_SUJETS.md, § 7 ter). Les données sont synthétiques (donnees_sujets/iconclass-data-7ter,
+% extrait_wikidata_7ter.jsonl, classes_oeuvre_*_7ter.json, requete_extrait_*_7ter*.rq) ; les valeurs attendues viennent des énoncés D1 à D11.
+%
+% LECTURES (la spécification est muette ; chacune est signalée au rapport) :
+%   - un libellé égal à celui d'un seul personnage (non la clé) : statut `designe` ou `designation_partielle(nom_seul)` (D1 dit « nom_seul s'il y
+%     en a une » mais § 5 / lectures retenues disent « se désigne comme tout libellé ») : les deux sont admis, avec exactement la notation du personnage ;
+%   - une égalité avec la clé seule : `designe_sous_hypothese(usage_conventionnel,designation_partielle(nom_seul))` (blancs ignorés) ;
+%   - les comptes du manifeste (D5, D6, D7, D11) n'ont pas de noms de clé fixés : le test compare un manifeste à un manifeste de référence où le
+%     fait compté est absent, sur les feuilles numériques (entiers ; longueurs de listes) dont le chemin contient un mot de la famille nommée.
+
+% l'extrait synthétique privé des éléments dont les QID sont donnés (la référence « sans les lignes exclues » de D5)
+extrait_ter_filtre(Qids, Fichier) :- memo(extrait_ter_filtre(Qids), extrait_ter_filtre_calcul(Qids), Fichier).
+extrait_ter_filtre_calcul(Qids, Fichier) :-
+    donnees('extrait_wikidata_7ter.jsonl', Source), lignes_de(Source, Ls),
+    exclude(ligne_de_l_un_des(Qids), Ls, Gardees),
+    sous_espace(ter_filtre_src, Dir), directory_file_path(Dir, 'extrait.jsonl', Fichier), ecrire_lignes(Fichier, Gardees).
+
+ligne_de_l_un_des(Qids, L) :- member(Q, Qids), format(string(Mot), "\"~w\"", [Q]), sub_string(L, _, _, _, Mot), !.
+
+ter_decl(d1_madeleine_fr, fr, titre, "Marie Madeleine").
+ter_decl(d1_madeleine_en, en, titre, "Mary Magdalene").
+ter_decl(d1_madeleine_sujet, fr, sujet, "Marie Madeleine").
+ter_decl(d1_cle_magdalene, en, titre, "Magdalene").
+ter_decl(d1_antoine, fr, titre, "Antoine").
+ter_decl(d1_anthony, en, titre, "Anthony").
+ter_decl(d1_scene_seule, fr, titre, "La Tour de Babel").
+ter_decl(d1_episode_saint_fr, fr, titre, "Saint Jérôme dans le désert").
+ter_decl(d1_episode_saint_en, en, titre, "Saint Jerome in the desert").
+ter_decl(d1_jerome_fr, fr, titre, "Jérôme").
+ter_decl(d1_jerome_en, en, titre, "Jerome").
+ter_decl(d1_jerome_prague, en, titre, "Jerome of Prague").
+ter_decl(d2_saint_jerome_fr, fr, titre, "Saint Jérôme").
+ter_decl(d2_saint_jerome_en, en, titre, "Saint Jerome").
+ter_decl(d2_st, en, titre, "St Jerome").
+ter_decl(d2_st_point, en, titre, "St. Jerome").
+ter_decl(d2_sainte_barbara, en, titre, "Sainte Barbara").
+ter_decl(d2_ste, en, titre, "Ste Barbara").
+ter_decl(d2_majuscules, en, titre, "SAINT JEROME").
+ter_decl(d2_sans_langue, sans, titre, "Saint Jerome").
+ter_decl(d2_prague, en, titre, "Saint Jerome of Prague").
+ter_decl(d2_san, en, titre, "San Jerome").
+ter_decl(d2_santo, en, titre, "Santo Jerome").
+ter_decl(d2_saint_seul, en, titre, "Saint").
+ter_decl(d2_accent_babel, fr, titre, "Tour de Babél").
+ter_decl(d2_saint_stridon, en, titre, "Saint Jerome of Stridon").
+ter_decl(d2_saint_barbe, fr, titre, "Saint Barbe").
+ter_decl(d3_titre_daniel, fr, titre, "Daniel 6").
+ter_decl(d3_sujet_daniel, fr, sujet, "Daniel 6").
+ter_decl(d3_sujet_daniel_en, en, sujet, "Daniel 6").
+ter_decl(d3_titre_genese, fr, titre, "Genèse 22").
+ter_decl(d3_titre_gn, en, titre, "Gn 22").
+ter_decl(d3_sujet_genese, fr, sujet, "Genèse 22").
+ter_decl(d3_titre_parenthese, fr, titre, "Daniel dans la fosse aux lions (Daniel 6)").
+ter_decl(d4_babel_gn, fr, titre, "La Tour de Babel (Gn 22)").
+ter_decl(d4_babel_genesis_en, en, titre, "The Tower of Babel (Genesis 22)").
+ter_decl(d4_sujet_babel_gn, fr, sujet, "La Tour de Babel (Gn 22)").
+ter_decl(d4_isaac_gn, fr, titre, "Le Sacrifice d'Isaac (Gn 22)").
+ter_decl(d4_couteau_gn, fr, titre, "Abraham saisit le couteau pour tuer Isaac (Gn 22)").
+ter_decl(d4_abraham_gn, fr, titre, "Abraham (Gn 22)").
+ter_decl(d4_vide_gn, fr, titre, "(Gn 22)").
+ter_decl(d9_paris, fr, titre, "LE jugement de Pâris").
+ter_decl(d5_fantome_fr, fr, titre, "Épisode fantôme").
+ter_decl(d5_fantome_en, en, titre, "Phantom episode").
+ter_decl(d5_minuscule, fr, titre, "Isaac minuscule").
+ter_decl(d5_modele, fr, titre, "Annonciation modèle").
+ter_decl(d5_ligature, fr, titre, "Ligature d'Isaac").
+ter_decl(d6_peinture, fr, titre, "Babel en peinture").
+ter_decl(d6_peinte, fr, titre, "Babel peinte").
+ter_decl(d6_nue, fr, titre, "Babel nue").
+ter_decl(d6_mixte, fr, titre, "Babel mixte").
+ter_decl(d6_en, en, titre, "Babel in paint").
+
+ter_struct(d3_titre_texte_daniel, _{id: "d3_titre_texte_daniel", langue: "fr", texte: "Daniel 6", genre: "titre"}).
+
+ter_doc(Nom, Doc) :-
+    ter_decl(Nom, L, Champ, Ch), atom_string(Nom, Id),
+    ( L == sans -> Base = _{id: Id} ; Base = _{id: Id, langue: L} ),
+    put_dict(Champ, Base, Ch, Doc).
+ter_doc(Nom, Doc) :- ter_struct(Nom, Doc).
+
+lot_ter(Table, R) :- memo(lot_ter(Table), lot_ter_calcul(Table), R).
+lot_ter_calcul(Table, R) :- findall(Doc, ter_doc(_, Doc), Docs), analyser(Docs, Table, R).
+
+ter(Table, Nom, Ds) :- lot_ter(Table, R), atom_string(Nom, Id), designations_du(R, Id, Ds).
+ter1(Table, Nom, D) :- ter(Table, Nom, Ds), assertion(is_list(Ds)), assertion(length(Ds, 1)), Ds = [D|_].
+
+statut_compact(D, C) :- statut_texte(D, T), split_string(T, " \t\n", "", Ps), atomic_list_concat(Ps, A), atom_string(A, C).
+
+% la forme canonique du § 7 bis, blancs ignorés
+canon_nom_seul("designe_sous_hypothese(usage_conventionnel,designation_partielle(nom_seul))").
+canon_designe("designe_sous_hypothese(usage_conventionnel)").
+
+attend_nom_seul(Table, Nom, Ns) :-
+    ter1(Table, Nom, D),
+    statut_compact(D, C), canon_nom_seul(Canon), assertion(C == Canon),
+    notations_de(D, N), assertion(N == Ns).
+% un libellé de personnage (non la clé) : `designe` ou nom_seul, avec la seule notation du personnage
+attend_personnage(Nom, Ns) :-
+    ter1(ter, Nom, D),
+    classe(D, C), assertion(memberchk(C, [designe, partielle])),
+    assertion(hypothese_usage(D)),
+    (   C == partielle -> assertion(statut_contient(D, "nom_seul")) ; true ),
+    notations_de(D, N), assertion(N == Ns).
+attend_non_resolu_ter(Table, Nom) :-
+    ter1(Table, Nom, D), classe(D, C), assertion(C == non_resolu), notations_de(D, N), assertion(N == []).
+
+% feuilles numériques d'un manifeste : Chemin-Valeur (entiers ; longueur des listes)
+man_feuilles(M, Fs) :- findall(Ch-V, man_feuille(M, [], Ch, V), Fs).
+man_feuille(D, Acc, Ch, V) :- is_dict(D), !, get_dict(K, D, X), man_feuille(X, [K|Acc], Ch, V).
+man_feuille(L, Acc, Ch, V) :- is_list(L), !, length(L, V), chemin_texte(Acc, Ch).
+man_feuille(I, Acc, Ch, I) :- integer(I), chemin_texte(Acc, Ch).
+chemin_texte(Acc, Ch) :- reverse(Acc, R), atomic_list_concat(R, '/', A0), downcase_atom(A0, A), atom_string(A, Ch).
+somme_filtre(Fs, Mots, S) :-
+    findall(V, ( member(Ch-V, Fs), member(M, Mots), sub_string(Ch, _, _, _, M) ), Vs0), msort(Vs0, Vs), sum_list(Vs, S).
+somme_hors(Fs, Mots, S) :-
+    findall(Ch-V, ( member(Ch-V, Fs), \+ ( member(M, Mots), sub_string(Ch, _, _, _, M) ) ), Ps0), sort(Ps0, Ps),
+    findall(V, member(_-V, Ps), Vs), sum_list(Vs, S).
+man_texte(M, T) :- with_output_to(string(T), json_write_dict(current_output, M, [width(0)])).
+man_table(Nom, M) :- table_dir(Nom, Dir, _), directory_file_path(Dir, 'table_sujets.manifeste.json', F), ( lire_json(F, M) -> true ; M = absent ).
+
+:- begin_tests(ter_d1).
+
+% D1 : un nom de personnage ne désigne jamais un épisode. « Marie Madeleine » est le libellé du personnage 11HH(MAGDALENE), de la scène 73D82 et de
+% 11HH(MAGDALENE)5 (qui prolonge le personnage) : seul le personnage reste.
+test(le_libelle_commun_a_un_personnage_et_a_une_scene_ne_donne_que_le_personnage_fr) :-
+    attend_personnage(d1_madeleine_fr, ['11HH(MAGDALENE)']).
+test(le_libelle_commun_a_un_personnage_et_a_une_scene_ne_donne_que_le_personnage_en) :-
+    attend_personnage(d1_madeleine_en, ['11HH(MAGDALENE)']).
+test(la_regle_vaut_aussi_pour_la_declaration_sujet) :-
+    attend_personnage(d1_madeleine_sujet, ['11HH(MAGDALENE)']).
+% la clé seule : nom_seul
+test(la_cle_seule_donne_nom_seul_sur_le_personnage) :-
+    attend_nom_seul(ter, d1_cle_magdalene, ['11HH(MAGDALENE)']).
+test(jerome_seul_est_nom_seul_et_jamais_l_episode) :-
+    attend_nom_seul(ter, d1_jerome_fr, ['11H(JEROME)']),
+    attend_nom_seul(ter, d1_jerome_en, ['11H(JEROME)']).
+test(la_cle_du_personnage_voisin_ne_prend_pas_l_autre_personnage) :-
+    attend_nom_seul(ter, d1_jerome_prague, ['11H(JEROME OF PRAGUE)']).
+% ambigu entre personnages : « Antoine » (alias L2 de deux personnages) est aussi le libellé de la scène 73D83, écartée
+test(ambigu_entre_personnages_ecarte_la_scene_au_meme_libelle_fr) :-
+    ter1(ter, d1_antoine, D), classe(D, C), assertion(C == ambigu),
+    notations_de(D, Ns), assertion(Ns == ['11H(ANTHONY ABBOT)', '11H(ANTHONY OF PADUA)']).
+test(ambigu_entre_personnages_ecarte_la_scene_au_meme_libelle_en) :-
+    ter1(ter, d1_anthony, D), classe(D, C), assertion(C == ambigu),
+    notations_de(D, Ns), assertion(Ns == ['11H(ANTHONY ABBOT)', '11H(ANTHONY OF PADUA)']).
+% contre-exemples : sans nom de personnage la règle ne joue pas ; une scène seule, un épisode d'un saint, restent désignés
+test(contre_exemple_une_scene_sans_personnage_reste_designee) :-
+    ter1(ter, d1_scene_seule, D), classe(D, C), assertion(C == designe), notations_de(D, Ns), assertion(Ns == ['71B42']).
+test(contre_exemple_un_episode_de_saint_a_libelle_entier_reste_designe) :-
+    ter1(ter, d1_episode_saint_fr, D1), classe(D1, C1), assertion(C1 == designe),
+    notations_de(D1, N1), assertion(N1 == ['11H(JEROME)121']), assertion(hypothese_usage(D1)),
+    ter1(ter, d1_episode_saint_en, D2), classe(D2, C2), assertion(C2 == designe),
+    notations_de(D2, N2), assertion(N2 == ['11H(JEROME)121']).
+% propriété : sur tout le lot, un nom_seul ne porte que des notations de personnage (11H(...) ou 11HH(...), sans prolongement)
+test(tout_nom_seul_du_lot_ne_porte_que_des_notations_de_personnage) :-
+    lot_ter(ter, R), assertion(is_list(R.lignes)),
+    findall(D, ( designations_de_toutes(R, D), statut_contient(D, "nom_seul") ), Nss), assertion(Nss \== []),
+    forall(member(D, Nss),
+           ( notations_de(D, Ns), assertion(Ns \== []),
+             forall(member(N, Ns), assertion(personnage_pur(N))) )).
+
+:- end_tests(ter_d1).
+
+% 11H(NOM) ou 11HH(NOM) : une clé entre parenthèses, rien après
+personnage_pur(N) :- atom_codes(N, Cs), phrase(personnage_pur_, Cs).
+personnage_pur_ --> "11H", ( "H" ; [] ), "(", clef_nom, ")".
+clef_nom --> [C], { C \== 0'(, C \== 0') }, clef_nom_reste.
+clef_nom_reste --> [] ; [C], { C \== 0'(, C \== 0') }, clef_nom_reste.
+
+:- begin_tests(ter_d2).
+
+% D2 : « saint », « sainte », « st », « st. », « ste » retirés ; accents ôtés ; la clé JEROME (resp. BARBARA) est égale
+test(saint_jerome_en_est_nom_seul_sur_la_cle) :- attend_nom_seul(ter, d2_saint_jerome_en, ['11H(JEROME)']).
+test(saint_jerome_fr_est_nom_seul_sur_la_cle) :- attend_nom_seul(ter, d2_saint_jerome_fr, ['11H(JEROME)']).
+test(st_et_st_point) :-
+    attend_nom_seul(ter, d2_st, ['11H(JEROME)']), attend_nom_seul(ter, d2_st_point, ['11H(JEROME)']).
+test(sainte_et_ste) :-
+    attend_nom_seul(ter, d2_sainte_barbara, ['11HH(BARBARA)']), attend_nom_seul(ter, d2_ste, ['11HH(BARBARA)']).
+test(la_casse_est_ignoree_avec_le_prefixe) :- attend_nom_seul(ter, d2_majuscules, ['11H(JEROME)']).
+test(la_cle_longue_est_comparee_entiere) :- attend_nom_seul(ter, d2_prague, ['11H(JEROME OF PRAGUE)']).
+% contre-exemples : un autre préfixe, le préfixe seul, un nom qui n'est pas une clé, les accents hors comparaison de personnage
+test(contre_exemple_san_et_santo_ne_sont_pas_des_prefixes_de_la_liste) :-
+    attend_non_resolu_ter(ter, d2_san), attend_non_resolu_ter(ter, d2_santo).
+test(contre_exemple_le_prefixe_seul_ne_designe_rien) :- attend_non_resolu_ter(ter, d2_saint_seul).
+test(contre_exemple_un_nom_qui_n_est_pas_une_cle_ne_designe_rien) :-
+    attend_non_resolu_ter(ter, d2_saint_stridon), attend_non_resolu_ter(ter, d2_saint_barbe).
+test(contre_exemple_les_accents_ne_sont_otes_que_pour_les_noms_de_personnage) :-
+    attend_non_resolu_ter(ter, d2_accent_babel).
+% provenance : source iconclass, la clé comme libellé et la notation comme identifiant ; langue de la déclaration, fr ou en
+test(la_provenance_de_l_egalite_avec_la_cle_porte_la_langue_de_la_declaration) :-
+    forall(member(Nom-Lg, [d2_saint_jerome_fr-"fr", d2_saint_jerome_en-"en", d2_st-"en", d1_jerome_fr-"fr"]),
+           ( ter1(ter, Nom, D), provenances(D, Ps),
+             assertion(( member(P, Ps), prov_texte(P, source, "iconclass"), prov_texte(P, id, "11H(JEROME)"),
+                         prov_texte(P, langue, Lg), prov_texte(P, libelle, "JEROME") )) )).
+test(sans_champ_langue_la_provenance_reste_fr_ou_en) :-
+    attend_nom_seul(ter, d2_sans_langue, ['11H(JEROME)']),
+    ter1(ter, d2_sans_langue, D), provenances(D, Ps), assertion(Ps \== []),
+    forall(member(P, Ps), ( prov_texte(P, langue, L), assertion(memberchk(L, ["fr", "en"])) )).
+% propriété : aucune provenance du lot n'a une autre langue, ni une autre source
+test(aucune_provenance_du_lot_n_a_de_langue_ou_de_source_hors_du_schema) :-
+    lot_ter(ter, R), assertion(is_list(R.lignes)),
+    findall(P, ( designations_de_toutes(R, D), provenances(D, Ps), member(P, Ps) ), Pt), assertion(Pt \== []),
+    forall(member(P, Pt),
+           ( prov_texte(P, langue, L), assertion(memberchk(L, ["fr", "en"])),
+             prov_texte(P, source, S), assertion(memberchk(S, ["iconclass", "wikidata"])) )),
+    forall(member(L, R.lignes), ( valide_ligne(L, Es), assertion(Es == []) )).
+
+% propriété générale (graine fixe 20261220 + 2, ou OEDIPAMAAS_GRAINE + 2 ; écrite sur la sortie d'erreur) : un préfixe de la liste de D2,
+% dans une casse quelconque, devant le nom du personnage (avec ou sans accents), donne nom_seul sur ce personnage seul ; un autre
+% préfixe, ou un mot ajouté derrière, ne donne rien
+test(p_d2_prefixe_casse_et_accents_au_hasard) :-
+    graine(S0), S is S0 + 2, set_random(seed(S)),
+    format(user_error, "ter_d2 propriété : graine ~d (OEDIPAMAAS_GRAINE + 2)~n", [S]),
+    findall(c(I, Lg, Titre, N),
+            ( between(1, 30, I), random_member(Lg, [fr, en]), random_member(Nom-N, ['Jérôme'-'11H(JEROME)', 'Jerome'-'11H(JEROME)',
+                'Barbara'-'11HH(BARBARA)', 'Magdalene'-'11HH(MAGDALENE)', 'Jerome of Prague'-'11H(JEROME OF PRAGUE)']),
+              random_member(Pre, ['saint', 'sainte', 'st', 'st.', 'ste']), random_member(Op, [bas, haut, cap]),
+              casse_prefixe(Op, Pre, Pre1), format(string(Titre), "~s ~s", [Pre1, Nom]) ), Cas),
+    findall(c(I, Lg, Titre), ( between(1, 30, I), random_member(Lg, [fr, en]), random_member(Nom, ['Jerome', 'Barbara', 'Magdalene']),
+                              random_member(Pre, ['san', 'santo', 'don', 'mister', 'doctor']),
+                              random_member(Suf, ['', ' hieronymus', ' abbot']),
+                              format(string(Titre), "~s ~s~s", [Pre, Nom, Suf]) ), Contre),
+    findall(_{id: Id, langue: Lg, titre: T}, ( member(c(I, Lg, T, _), Cas), format(string(Id), "pd2_~d", [I]) ), Docs1),
+    findall(_{id: Id, langue: Lg, titre: T}, ( member(c(I, Lg, T), Contre), format(string(Id), "pd2c_~d", [I]) ), Docs2),
+    append(Docs1, Docs2, Docs), analyser(Docs, ter, R), assertion(R.exit == 0), assertion(is_list(R.lignes)),
+    forall(member(c(I, _, T, N), Cas),
+           ( format(string(Id), "pd2_~d", [I]), designations_du(R, Id, Ds), assertion(Ds = [_]), Ds = [D|_],
+             statut_compact(D, C), canon_nom_seul(Canon), assertion(T-C == T-Canon),
+             atom_string(NA, N), notations_de(D, Ns), assertion(T-Ns == T-[NA]) )),
+    forall(member(c(I, _, T), Contre),
+           ( format(string(Id), "pd2c_~d", [I]), designations_du(R, Id, Ds), assertion(Ds = [_]), Ds = [D|_],
+             classe(D, C), notations_de(D, Ns), assertion(T-C == T-non_resolu), assertion(T-Ns == T-[]) )).
+
+:- end_tests(ter_d2).
+
+:- begin_tests(ter_d3).
+
+% D3 : une référence nue ne vaut `declare` que dans la déclaration `sujet`
+test(reference_nue_en_titre_n_est_pas_declare) :-
+    attend_non_resolu_ter(ter, d3_titre_daniel),
+    attend_non_resolu_ter(ter, d3_titre_genese),
+    attend_non_resolu_ter(ter, d3_titre_gn).
+test(reference_nue_en_titre_texte_n_est_pas_declare) :-
+    ter1(ter, d3_titre_texte_daniel, D), champ(D, declaration, K), assertion(K == "titre_texte"),
+    classe(D, C), assertion(C == non_resolu), notations_de(D, Ns), assertion(Ns == []).
+test(reference_nue_en_sujet_est_declare) :-
+    forall(member(Nom, [d3_sujet_daniel, d3_sujet_daniel_en]),
+           ( ter1(ter, Nom, D), classe(D, C), assertion(C == declare), notations_de(D, Ns), assertion(Ns == ['71Q61']),
+             provenances(D, Ps), assertion(Ps \== []) )),
+    ter1(ter, d3_sujet_genese, D2), classe(D2, C2), assertion(C2 == declare), notations_de(D2, N2), assertion(N2 == ['71C131']).
+% cas limite : la parenthèse de référence finale (règle 4) compte dans le titre
+test(la_parenthese_de_reference_finale_compte_en_titre) :-
+    ter1(ter, d3_titre_parenthese, D), classe(D, C), assertion(C == declare), notations_de(D, Ns), assertion(Ns == ['71Q61']).
+% propriété : aucun `declare` du lot n'a une déclaration `titre` ou `titre_texte` sans parenthèse finale
+test(aucun_declare_en_titre_sans_parenthese_de_reference) :-
+    lot_ter(ter, R), assertion(is_list(R.lignes)),
+    findall(D, ( designations_de_toutes(R, D), classe(D, declare), champ(D, declaration, K), memberchk(K, ["titre", "titre_texte"]) ), Ds),
+    assertion(Ds \== []),
+    forall(member(D, Ds), ( champ(D, chaine, Ch), assertion(sub_string(Ch, _, _, 0, ")")) )).
+
+:- end_tests(ter_d3).
+
+:- begin_tests(ter_d4_d9).
+
+% D4 : conflit entre la référence et le libellé restant
+test(la_tour_de_babel_avec_gn_22_n_est_pas_declare) :-
+    forall(member(Nom, [d4_babel_gn, d4_babel_genesis_en, d4_sujet_babel_gn]),
+           ( ter1(ter, Nom, D), classe(D, C), assertion(C == ambigu),
+             notations_de(D, Ns), assertion(Ns == ['71B42', '71C131']) )).
+% contre-exemples : forme restante égale, descendante, ou non désignante : `declare`
+test(forme_restante_egale_a_la_notation_de_la_reference_est_declare) :-
+    ter1(ter, d4_isaac_gn, D), classe(D, C), assertion(C == declare), notations_de(D, Ns), assertion(memberchk('71C131', Ns)).
+test(forme_restante_descendante_est_compatible) :-
+    ter1(ter, d4_couteau_gn, D), classe(D, C), assertion(C == declare),
+    notations_de(D, Ns), assertion(Ns \== []), assertion(subset(Ns, ['71C131', '71C1313'])).
+test(forme_restante_non_designante_est_declare) :-
+    ter1(ter, d4_abraham_gn, D), classe(D, C), assertion(C == declare), notations_de(D, Ns), assertion(Ns == ['71C131']).
+test(cas_limite_forme_restante_vide_est_declare) :-
+    ter1(ter, d4_vide_gn, D), classe(D, C), assertion(C == declare), notations_de(D, Ns), assertion(Ns == ['71C131']).
+% propriété : aucun `declare` du lot dont la forme restante désignerait seulement une autre branche (ici, aucune notation 71B42)
+test(aucun_declare_du_lot_ne_porte_71B42) :-
+    lot_ter(ter, R), assertion(is_list(R.lignes)),
+    forall(( designations_de_toutes(R, D), classe(D, declare) ), ( notations_de(D, Ns), assertion(\+ memberchk('71B42', Ns)) )).
+
+% D9 : `ambigu` garde son fondement : les règles appliquées et la référence lue
+test(ambigu_de_conflit_garde_les_regles_appliquees) :-
+    ter1(ter, d4_babel_gn, D), classe(D, C), assertion(C == ambigu),
+    champ(D, regles, Rs), assertion(is_list(Rs)), assertion(Rs \== []).
+test(ambigu_de_conflit_garde_la_reference_lue_dans_le_statut_ou_les_regles) :-
+    forall(member(Nom, [d4_babel_gn, d4_babel_genesis_en, d4_sujet_babel_gn]),
+           ( ter1(ter, Nom, D), classe(D, C), assertion(C == ambigu),
+             statut_texte(D, St), champ(D, regles, Rs), with_output_to(string(RsT), print(Rs)),
+             string_concat(St, RsT, T0), string_lower(T0, T),
+             assertion(sub_string(T, _, _, _, "22")),
+             assertion(( sub_string(T, _, _, _, "genesis") ; sub_string(T, _, _, _, "gn") )) )).
+test(ambigu_sans_reference_garde_aussi_ses_regles) :-
+    ter1(ter, d9_paris, D), classe(D, C), assertion(C == ambigu),
+    notations_de(D, Ns), assertion(Ns == ['94C113', '97D5']),
+    champ(D, regles, Rs), assertion(is_list(Rs)), assertion(Rs \== []),
+    champ(D, forme_normalisee, F), assertion(F == "jugement de pâris").
+% contre-exemple : une désignation sans parenthèse de référence ne porte pas de référence inventée
+test(ambigu_sans_reference_ne_porte_pas_de_reference) :-
+    ter1(ter, d9_paris, D), statut_texte(D, St), champ(D, regles, Rs), with_output_to(string(RsT), print(Rs)),
+    string_concat(St, RsT, T0), string_lower(T0, T),
+    assertion(\+ sub_string(T, _, _, _, "genesis")), assertion(\+ sub_string(T, _, _, _, "gn ")).
+
+:- end_tests(ter_d4_d9).
+
+:- begin_tests(ter_d5).
+
+% D5 : L2 ne garde que des notations de L1 ; une ligne dont la notation est absente de L1, inconnue, en casse non canonique, ou un modèle (+...), est exclue et comptée
+test(les_lignes_l2_a_notation_absente_de_l1_ne_designent_rien) :-
+    forall(member(Nom, [d5_fantome_fr, d5_fantome_en, d5_minuscule, d5_modele]), attend_non_resolu_ter(ter, Nom)).
+test(les_elements_exclus_n_entrent_pas_dans_la_table) :-
+    table_dir(ter, Dir, Exit), assertion(Exit == 0),
+    directory_file_path(Dir, 'table_sujets.pl', T), read_file_to_string(T, Txt, [encoding(utf8)]),
+    forall(member(Q, ["Q9100020", "Q9100021", "Q9100022"]), assertion(\+ sub_string(Txt, _, _, _, Q))),
+    forall(member(Ch, ["fantôme", "Phantom episode", "Isaac minuscule", "Annonciation modèle"]), assertion(\+ sub_string(Txt, _, _, _, Ch))).
+% contre-exemple : une ligne L2 dont la notation est dans L1 est gardée
+test(contre_exemple_une_ligne_l2_a_notation_de_l1_est_gardee) :-
+    ter1(ter, d5_ligature, D), classe(D, C), assertion(C == designe), notations_de(D, Ns), assertion(Ns == ['71C131']),
+    provenances(D, Ps), assertion(( member(P, Ps), prov_texte(P, source, "wikidata"), prov_texte(P, id, "Q9100023") )).
+test(les_lignes_exclues_sont_comptees_au_manifeste) :-
+    man_table(ter, M1), man_table(ter_sans_absentes, M0), assertion(is_dict(M1)), assertion(is_dict(M0)),
+    man_feuilles(M1, F1), man_feuilles(M0, F0),
+    Mots = ["exclu", "ignor", "rejet", "ecart", "écart", "refus", "absent", "motif"],
+    somme_filtre(F1, Mots, S1), somme_filtre(F0, Mots, S0),
+    D is S1 - S0, assertion(D >= 3).
+% propriété : l'extrait sans les trois lignes donne la même table que l'extrait complet (les lignes exclues ne changent rien aux libellés gardés)
+test(la_table_ne_depend_pas_des_lignes_exclues) :-
+    table_dir(ter, D1), table_dir(ter_sans_absentes, D0),
+    directory_file_path(D1, 'table_sujets.pl', T1), directory_file_path(D0, 'table_sujets.pl', T0),
+    lire_termes(T1, Ts1), lire_termes(T0, Ts0), msort(Ts1, S1), msort(Ts0, S0), assertion(S1 == S0).
+
+:- end_tests(ter_d5).
+
+:- begin_tests(ter_d6).
+
+% D6 : `--classes-oeuvre FICHIER` (JSON, clé `classes`, liste d'objets avec `qid`)
+test(sans_l_option_la_liste_integree_exclut_la_peinture_et_garde_le_reste) :-
+    attend_designe_ter(ter, d6_peinture, ['71B42']),
+    attend_designe_ter(ter, d6_en, ['71B42']),
+    attend_designe_ter(ter, d6_nue, ['71B42']),
+    attend_designe_ter(ter, d6_mixte, ['71B42']),
+    attend_non_resolu_ter(ter, d6_peinte).
+test(avec_l_option_une_classe_qui_n_est_que_dans_le_fichier_exclut_l_element) :-
+    attend_non_resolu_ter(ter_classes, d6_peinture),
+    attend_non_resolu_ter(ter_classes, d6_en),                    % toutes les lignes de l'élément sont exclues, alias compris
+    attend_non_resolu_ter(ter_classes, d6_mixte).                 % une seule de ses classes suffit
+test(contre_exemple_un_element_sans_classe_reste_avec_l_option) :-
+    attend_designe_ter(ter_classes, d6_nue, ['71B42']),
+    attend_designe_ter(ter_classes, d1_scene_seule, ['71B42']).
+test(contre_exemple_un_fichier_qui_ne_liste_pas_la_classe_ne_l_exclut_pas) :-
+    attend_designe_ter(ter_classes_autre, d6_peinture, ['71B42']),
+    attend_designe_ter(ter_classes_autre, d6_mixte, ['71B42']).
+test(le_manifeste_ecrit_la_liste_integree_sans_l_option) :-
+    man_table(ter, M), assertion(is_dict(M)), man_texte(M, T),
+    assertion(sub_string(T, _, _, _, "liste intégrée")), assertion(sub_string(T, _, _, _, "P31 direct")).
+test(le_manifeste_ecrit_le_fichier_son_empreinte_et_les_comptes_par_classe) :-
+    man_table(ter_classes, M), assertion(is_dict(M)), man_texte(M, T),
+    donnees('classes_oeuvre_7ter.json', F), sha_fichier(F, H),
+    assertion(sub_string(T, _, _, _, "classes_oeuvre_7ter.json")),
+    atom_string(H, HS), assertion(sub_string(T, _, _, _, HS)),
+    assertion(compte_classe(M, "Q9100001")),
+    % l'élément Q9100030 (2 lignes) et Q9100033 (1 ligne) : 2 éléments ou 3 lignes
+    compte_classe_valeur(M, "Q9100001", N), assertion(memberchk(N, [2, 3])).
+test(le_manifeste_sans_option_ne_cite_pas_le_fichier_de_classes) :-
+    man_table(ter, M), man_texte(M, T), assertion(\+ sub_string(T, _, _, _, "classes_oeuvre_7ter.json")).
+test(un_fichier_de_classes_absent_ou_illisible_est_refuse_sans_repli_silencieux) :-
+    sources(ter, Icon, Extrait),
+    sous_espace(classes_absent, D1), directory_file_path(D1, 'absent.json', Abs),
+    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Extrait, '--sortie', D1, '--classes-oeuvre', Abs], [], E1, _, _),
+    assertion(integer(E1)), assertion(E1 \== 0),
+    directory_file_path(D1, 'table_sujets.pl', T1), assertion(\+ exists_file(T1)),
+    sous_espace(classes_illisible, D2), directory_file_path(D2, 'mauvais.json', Mauvais), ecrire_lignes(Mauvais, ["ceci n'est pas du JSON"]),
+    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Extrait, '--sortie', D2, '--classes-oeuvre', Mauvais], [], E2, _, _),
+    assertion(integer(E2)), assertion(E2 \== 0),
+    directory_file_path(D2, 'table_sujets.pl', T2), assertion(\+ exists_file(T2)).
+test(un_fichier_de_classes_sans_la_cle_classes_est_refuse) :-
+    sources(ter, Icon, Extrait),
+    sous_espace(classes_sans_cle, D), directory_file_path(D, 'f.json', F), ecrire_lignes(F, ["{\"autre\": [{\"qid\": \"Q9100001\"}]}"]),
+    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Extrait, '--sortie', D, '--classes-oeuvre', F], [], E, _, _),
+    assertion(integer(E)), assertion(E \== 0),
+    directory_file_path(D, 'table_sujets.pl', T), assertion(\+ exists_file(T)).
+
+:- end_tests(ter_d6).
+
+attend_designe_ter(Table, Nom, Ns) :-
+    ter1(Table, Nom, D), classe(D, C), assertion(C == designe), assertion(hypothese_usage(D)),
+    notations_de(D, N), assertion(N == Ns).
+
+% le compte d'une classe au manifeste : une clé de ce nom (valeur entière), ou un objet portant ce QID et un entier
+compte_classe(M, Q) :- compte_classe_valeur(M, Q, _), !.
+compte_classe_valeur(M, Q, N) :- atom_string(QA, Q), sous_terme(M, X), is_dict(X), get_dict(QA, X, N), integer(N), !.
+compte_classe_valeur(M, Q, N) :-
+    sous_terme(M, X), is_dict(X), get_dict(_, X, V), V == Q, get_dict(_, X, N), integer(N), !.
+sous_terme(T, T).
+sous_terme(D, S) :- is_dict(D), get_dict(_, D, V), sous_terme(V, S).
+sous_terme(L, S) :- is_list(L), member(V, L), sous_terme(V, S).
+
+:- begin_tests(ter_d7_d8_d10).
+
+% -- D10 : hiérarchie, une notation suivie d'une seconde clé descend de la notation à une clé
+test(d10_une_notation_a_seconde_cle_descend_de_la_notation_a_une_cle) :-
+    d10_run(R), assertion(is_list(R.rows)),
+    relation_d10(R, "docT/fig/1", "docT/sujet/1", "code_plus_specifique"),     % fig 25F23(LION)(+12), sujet 25F23(LION)
+    relation_d10(R, "docT/fig/1", "docT/sujet/2", "meme_code"),
+    relation_d10(R, "docT/fig/2", "docT/sujet/1", "meme_code"),
+    relation_d10(R, "docT/fig/2", "docT/sujet/2", "code_plus_general"),          % sujet 25F23(LION)(+12) descend du code de figure 25F23(LION)
+    relation_d10(R, "docT/fig/4", "docT/sujet/2", "code_plus_specifique").
+test(d10_contre_exemple_une_cle_n_en_prefixe_pas_une_autre) :-
+    d10_run(R), assertion(is_list(R.rows)),
+    relation_d10(R, "docT/fig/3", "docT/sujet/1", "sans_rapport_etabli"),       % fig 25F23(LIONESS)
+    relation_d10(R, "docT/fig/3", "docT/sujet/2", "sans_rapport_etabli").
+test(d10_la_commande_s_acheve_et_les_entrees_sont_intactes) :-
+    d10_run(R), assertion(R.exit == 0), assertion(R.avant == R.apres).
+
+% -- D7 : deux lots sans document commun
+test(d7_deux_lots_sans_document_commun_sont_refuses_code_2_rien_n_est_ecrit) :-
+    donnees('figure_s5.jsonl', F),
+    sous_espace(d7_disjoint, Dir), directory_file_path(Dir, 'sujets.jsonl', S), directory_file_path(Dir, 'c.out', C),
+    atom_concat(C, '.manifeste.json', CM),
+    ligne_sujets("docZ", ['71C131'], L), ecrire_jsonl(S, [L]),
+    lancer('oedipamaas/sujets/correspondances.pl', ['--figure', F, '--sujets', S, '--sortie', C], [], Exit, _, _),
+    assertion(Exit == 2), assertion(\+ exists_file(C)), assertion(\+ exists_file(CM)).
+test(d7_contre_exemple_un_seul_document_commun_suffit) :-
+    donnees('figure_s5.jsonl', F),
+    sous_espace(d7_un_commun, Dir), directory_file_path(Dir, 'sujets.jsonl', S), directory_file_path(Dir, 'c.out', C),
+    ligne_sujets("docZ", ['71C131'], L1), ligne_sujets("docA", ['71C131'], L2), ecrire_jsonl(S, [L1, L2]),
+    lancer('oedipamaas/sujets/correspondances.pl', ['--figure', F, '--sujets', S, '--sortie', C], [], Exit, _, _),
+    assertion(Exit == 0), assertion(exists_file(C)).
+test(d7_les_figures_en_erreur_ou_sans_code_sont_comptees_au_manifeste) :-
+    d7_lot(avec_erreurs, M1), d7_lot(sans_erreurs, M0), assertion(is_dict(M1)), assertion(is_dict(M0)),
+    man_feuilles(M1, F1), man_feuilles(M0, F0),
+    Mots = ["erreur", "sans_code", "sans code", "sans_notation", "sans_correspondance", "ignor", "exclu", "vide"],
+    somme_filtre(F1, Mots, S1), somme_filtre(F0, Mots, S0),
+    D is S1 - S0, assertion(D >= 2).
+test(d7_une_figure_en_erreur_ou_sans_code_ne_donne_aucune_correspondance) :-
+    d7_lot(avec_erreurs, _), memo(d7_rows(avec_erreurs), _, Rows), assertion(is_list(Rows)),
+    assertion(\+ ( member(c(F, _, _, _), Rows), ( sub_string(F, 0, _, _, "docE/") ; sub_string(F, 0, _, _, "docF/") ) )),
+    assertion(( member(c(F2, _, _, _), Rows), sub_string(F2, 0, _, _, "docA/") )).
+
+% -- D8 : entrées protégées
+test(d8_canal_sortie_egale_entree) :-
+    d8_canal_prepare(E, S, TD, Dir), sha_fichier(E, H0),
+    canal(E, E, TD, Exit, _, _), assertion(Exit == 2), sha_fichier(E, H1), assertion(H0 == H1), assertion(exists_directory(Dir)), assertion(\+ exists_file(S)).
+test(d8_canal_sortie_par_un_lien_ou_un_chemin_detourne) :-
+    d8_canal_prepare(E, S, TD, Dir), sha_fichier(E, H0),
+    directory_file_path(Dir, 'lien.jsonl', Lien), link_file(E, Lien, symbolic),
+    canal(E, Lien, TD, Exit1, _, _), assertion(Exit1 == 2), sha_fichier(E, H1), assertion(H0 == H1),
+    format(atom(Detour), "~w/./~w", [Dir, 'entree.jsonl']),
+    canal(E, Detour, TD, Exit2, _, _), assertion(Exit2 == 2), sha_fichier(E, H2), assertion(H0 == H2),
+    canal(Lien, E, TD, Exit3, _, _), assertion(Exit3 == 2), sha_fichier(E, H3), assertion(H0 == H3),
+    assertion(\+ exists_file(S)).
+test(d8_canal_manifeste_de_sortie_egal_a_une_entree) :-
+    table_dir(ter, TD), sous_espace(d8_canal_manifeste, Dir),
+    directory_file_path(Dir, 'x.manifeste.json', E), directory_file_path(Dir, 'x', S),
+    ecrire_jsonl(E, [_{id: "m", langue: "fr", titre: "La Tour de Babel"}]), sha_fichier(E, H0),
+    canal(E, S, TD, Exit, _, _), assertion(Exit == 2), sha_fichier(E, H1), assertion(H0 == H1), assertion(\+ exists_file(S)).
+test(d8_canal_sortie_egale_au_fichier_de_la_table) :-
+    table_dir(ter, TD0), sous_espace(d8_canal_table, Dir), directory_file_path(Dir, 't', TD), copy_directory(TD0, TD),
+    directory_file_path(TD, 'table_sujets.pl', Tab), sha_fichier(Tab, H0),
+    directory_file_path(Dir, 'e.jsonl', E), ecrire_jsonl(E, [_{id: "m", langue: "fr", titre: "La Tour de Babel"}]),
+    canal(E, Tab, TD, Exit, _, _), assertion(Exit == 2), sha_fichier(Tab, H1), assertion(H0 == H1).
+test(d8_contre_exemple_des_chemins_distincts_sont_acceptes) :-
+    d8_canal_prepare(E, S, TD, _), canal(E, S, TD, Exit, _, _), assertion(Exit == 0), assertion(exists_file(S)).
+test(d8_construire_table_extrait_ecrase_par_la_sortie) :-
+    sources(ter, Icon, Extrait), sous_espace(d8_table_extrait, Dir), directory_file_path(Dir, 'table_sujets.pl', Cible),
+    copy_file(Extrait, Cible), sha_fichier(Cible, H0),
+    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Cible, '--sortie', Dir], [], Exit, _, _),
+    assertion(Exit == 2), sha_fichier(Cible, H1), assertion(H0 == H1).
+test(d8_construire_table_fichier_de_classes_ecrase_par_le_manifeste) :-
+    sources(ter, Icon, Extrait), sous_espace(d8_table_classes, Dir), directory_file_path(Dir, 'table_sujets.manifeste.json', Cible),
+    donnees('classes_oeuvre_7ter.json', Cl), copy_file(Cl, Cible), sha_fichier(Cible, H0),
+    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Extrait, '--sortie', Dir, '--classes-oeuvre', Cible], [], Exit, _, _),
+    assertion(Exit == 2), sha_fichier(Cible, H1), assertion(H0 == H1).
+test(d8_correspondances_sortie_egale_a_une_entree) :-
+    donnees('figure_s5.jsonl', F0), donnees('sujets_s5.jsonl', S0), sous_espace(d8_corr, Dir),
+    directory_file_path(Dir, 'f.jsonl', F), directory_file_path(Dir, 's.jsonl', S), copy_file(F0, F), copy_file(S0, S),
+    sha_fichier(F, HF), sha_fichier(S, HS),
+    lancer('oedipamaas/sujets/correspondances.pl', ['--figure', F, '--sujets', S, '--sortie', F], [], E1, _, _), assertion(E1 == 2),
+    lancer('oedipamaas/sujets/correspondances.pl', ['--figure', F, '--sujets', S, '--sortie', S], [], E2, _, _), assertion(E2 == 2),
+    directory_file_path(Dir, 'lien.out', Lien), link_file(S, Lien, symbolic),
+    lancer('oedipamaas/sujets/correspondances.pl', ['--figure', F, '--sujets', S, '--sortie', Lien], [], E3, _, _), assertion(E3 == 2),
+    sha_fichier(F, HF1), sha_fichier(S, HS1), assertion(HF == HF1), assertion(HS == HS1).
+test(d8_correspondances_manifeste_de_sortie_egal_a_une_entree) :-
+    donnees('figure_s5.jsonl', F0), donnees('sujets_s5.jsonl', S0), sous_espace(d8_corr_man, Dir),
+    directory_file_path(Dir, 'c.out.manifeste.json', F), directory_file_path(Dir, 's.jsonl', S), directory_file_path(Dir, 'c.out', C),
+    copy_file(F0, F), copy_file(S0, S), sha_fichier(F, HF),
+    lancer('oedipamaas/sujets/correspondances.pl', ['--figure', F, '--sujets', S, '--sortie', C], [], E1, _, _),
+    assertion(E1 == 2), sha_fichier(F, HF1), assertion(HF == HF1), assertion(\+ exists_file(C)).
+test(d8_l_empreinte_d_entree_du_manifeste_est_celle_du_fichier_d_entree) :-
+    lot_ter(ter, R), assertion(is_dict(R.manifeste)), man_texte(R.manifeste, T),
+    sha_fichier(R.entree, H), atom_string(H, HS), assertion(sub_string(T, _, _, _, HS)).
+
+:- end_tests(ter_d7_d8_d10).
+
+d8_canal_prepare(E, S, TD, Dir) :-
+    table_dir(ter, TD), sous_espace(d8_canal, Dir),
+    directory_file_path(Dir, 'entree.jsonl', E), directory_file_path(Dir, 'sortie.jsonl', S),
+    ecrire_jsonl(E, [_{id: "m", langue: "fr", titre: "La Tour de Babel"}]).
+
+% lignes de sujets écrites à la main (schéma § 6)
+ligne_sujets(Doc, Notations, L) :-
+    findall(D, ( nth1(I, Notations, N), format(string(Id), "~s/sujet/~d", [Doc, I]),
+                 nth1(I, ["titre", "titre_texte", "sujet"], Decl),     % au plus une désignation par sorte de déclaration (§ 6 : une par déclaration)
+                 D = _{id: Id, declaration: Decl, chaine: N, forme_normalisee: N,
+                       statut: "designe_sous_hypothese(usage_conventionnel)", notations: [N],
+                       provenance: [_{source: "iconclass", id: N, langue: "fr", libelle: "libellé synthétique"}], regles: []} ), Ds),
+    L = _{canal: "sujets", protocole_sujets: "1.0", document: Doc, designations: Ds,
+          versions: _{table: "sha256:aaaa", exclusions: "sha256:bbbb", regles: "sha256:cccc"}}.
+
+% une sortie de figure 1.5 construite sur docA de figure_s5.jsonl (la lecture n'utilise que `notation` des codes)
+figure_depuis_doc_a(Id, Notations, Doc) :-
+    donnees('figure_s5.jsonl', F), lire_jsonl(F, [A|_]), get_dict(codes, A, [C0|_]),
+    findall(C, ( member(N, Notations), atom_string(N, NS), put_dict(notation, C0, NS, C) ), Cs),
+    put_dict(_{document: Id, codes: Cs}, A, Doc).
+
+d10_run(R) :- memo(d10_run, d10_run_calcul, R).
+d10_run_calcul(R) :-
+    figure_depuis_doc_a("docT", ['25F23(LION)(+12)', '25F23(LION)', '25F23(LIONESS)', '25F23(LION)(+12)(+3)'], Doc),
+    valider_sortie(Doc, Es), assertion(Es == []),
+    sous_espace(d10, Dir), directory_file_path(Dir, 'f.jsonl', F), directory_file_path(Dir, 's.jsonl', S), directory_file_path(Dir, 'c.out', C),
+    ecrire_jsonl(F, [Doc]),
+    ligne_sujets("docT", ['25F23(LION)', '25F23(LION)(+12)'], L), ecrire_jsonl(S, [L]),
+    sha_fichier(F, HF), sha_fichier(S, HS),
+    lancer('oedipamaas/sujets/correspondances.pl', ['--figure', F, '--sujets', S, '--sortie', C], [], Exit, Out, Err),
+    sha_fichier(F, HF2), sha_fichier(S, HS2),
+    (   exists_file(C) -> catch(lire_corr(C, Rows), _, Rows = illisible) ; Rows = absente ),
+    R = res{exit: Exit, sortie: C, rows: Rows, out: Out, err: Err, avant: HF-HS, apres: HF2-HS2}.
+relation_d10(R, Fig, Suj, Rel) :-
+    findall(X, member(c(Fig, Suj, X, _), R.rows), Xs), assertion(Xs == [Rel]).
+
+% D7 : un lot où docE n'a aucun code et docF est en erreur, contre le même lot où ils ont un code
+d7_lot(Variante, Manifeste) :- memo(d7_man(Variante), d7_calcul(Variante), Manifeste).
+d7_calcul(Variante, Manifeste) :-
+    figure_depuis_doc_a("docA", ['71C131', '71C13'], DA),
+    (   Variante == avec_erreurs
+    ->  figure_depuis_doc_a("docE", [], DE), put_dict(codes, DE, [], DE1),
+        DF = _{protocole: "1.5", document: "docF", erreur: _{code: "analyse_impossible", champ: "texte", message: "essai"}}
+    ;   figure_depuis_doc_a("docE", ['71C131'], DE1), figure_depuis_doc_a("docF", ['71C131'], DF)
+    ),
+    forall(member(D, [DA, DE1, DF]), ( valider_sortie(D, Es), assertion(Es == []) )),
+    sous_espace(d7, Dir), directory_file_path(Dir, 'f.jsonl', F), directory_file_path(Dir, 's.jsonl', S), directory_file_path(Dir, 'c.out', C),
+    ecrire_jsonl(F, [DA, DE1, DF]),
+    findall(L, ( member(Id, ["docA", "docE", "docF"]), ligne_sujets(Id, ['71C131'], L) ), Ls), ecrire_jsonl(S, Ls),
+    lancer('oedipamaas/sujets/correspondances.pl', ['--figure', F, '--sujets', S, '--sortie', C], [], Exit, _, _),
+    assertion(Exit == 0),
+    (   exists_file(C) -> catch(lire_corr(C, Rows), _, Rows = illisible) ; Rows = absente ),
+    assertz(memo_v(d7_rows(Variante), Rows)),
+    atom_concat(C, '.manifeste.json', CM), ( exists_file(CM) -> lire_json(CM, Manifeste) ; Manifeste = absent ).
+
+:- begin_tests(ter_d11).
+
+% D11 : l'empreinte du fichier de requête de l'extrait au manifeste de table
+test(le_manifeste_porte_l_empreinte_du_fichier_de_requete) :-
+    man_table(ter_requete, M), assertion(is_dict(M)), man_texte(M, T),
+    donnees('requete_extrait_7ter.rq', Q), sha_fichier(Q, H), atom_string(H, HS), assertion(sub_string(T, _, _, _, HS)),
+    assertion(sub_string(T, _, _, _, "2026-12-19")).
+test(l_empreinte_suit_le_contenu_du_fichier_de_requete) :-
+    man_table(ter_requete, M1), man_table(ter_requete_bis, M2), man_texte(M1, T1), man_texte(M2, T2),
+    donnees('requete_extrait_7ter.rq', Q1), donnees('requete_extrait_7ter_bis.rq', Q2),
+    sha_fichier(Q1, H1), sha_fichier(Q2, H2), atom_string(H1, S1), atom_string(H2, S2), assertion(S1 \== S2),
+    assertion(sub_string(T1, _, _, _, S1)), assertion(\+ sub_string(T1, _, _, _, S2)),
+    assertion(sub_string(T2, _, _, _, S2)), assertion(\+ sub_string(T2, _, _, _, S1)).
+% cas limite : sans l'option, l'absence est écrite explicitement (null), jamais remplacée par une valeur
+test(sans_requete_ni_date_ni_defauts_le_manifeste_ecrit_null_et_aucune_liste_d_exclusion) :-
+    man_table(ter, M), assertion(is_dict(M)), man_texte(M, T),
+    assertion(( sous_terme(M, X), is_dict(X), get_dict(K, X, null), sub_atom(K, _, _, _, requete) )),
+    assertion(( sous_terme(M, X2), is_dict(X2), get_dict(K2, X2, null), sub_atom(K2, _, _, _, date) )),
+    assertion(sub_string(T, _, _, _, "aucune liste d'exclusion")).
+test(contre_exemple_avec_requete_la_cle_n_est_pas_null) :-
+    man_table(ter_requete, M),
+    assertion(( sous_terme(M, X), is_dict(X), get_dict(K, X, V), sub_atom(K, _, _, _, requete), V \== null )).
+% documents dont un texte est ignoré faute de genre : comptés au manifeste de lot
+% (les deux lots ont les mêmes documents, titres et désignations : seul le compte des textes ignorés peut changer une feuille numérique)
+test(les_documents_dont_le_texte_est_ignore_faute_de_genre_sont_comptes) :-
+    d11_lot(ignores, M1), d11_lot(sans_texte, M0), assertion(is_dict(M1)), assertion(is_dict(M0)),
+    man_feuilles(M1, F1), man_feuilles(M0, F0),
+    somme_hors(F1, [], S1), somme_hors(F0, [], S0), D is S1 - S0, assertion(D >= 3).
+% contre-exemple : un texte de genre « titre » est lu, il n'est pas compté comme ignoré
+test(contre_exemple_un_texte_de_genre_titre_n_est_pas_ignore) :-
+    d11_lot(titre, M2), d11_lot(sans_texte, M0), man_feuilles(M2, F2), man_feuilles(M0, F0),
+    Mots = ["ignor", "sans_genre", "faute"],
+    somme_filtre(F2, Mots, S2), somme_filtre(F0, Mots, S0), assertion(S2 == S0).
+
+:- end_tests(ter_d11).
+
+d11_lot(Variante, M) :- memo(d11(Variante), d11_calcul(Variante), M).
+d11_calcul(Variante, M) :-
+    findall(Doc, ( member(I, [1, 2, 3]), format(string(Id), "g~d", [I]), d11_doc(Variante, Id, Doc) ), Docs),
+    analyser(Docs, ter, R), assertion(R.exit == 0), M = R.manifeste.
+d11_doc(sans_texte, Id, _{id: Id, langue: "fr", titre: "La Tour de Babel"}).
+d11_doc(ignores, Id, _{id: Id, langue: "fr", titre: "La Tour de Babel", texte: "Le Sacrifice d'Isaac"}).
+d11_doc(titre, Id, _{id: Id, langue: "fr", titre: "La Tour de Babel", texte: "Le Sacrifice d'Isaac", genre: "titre"}).
+
+casse_prefixe(bas, P, P1) :- string_lower(P, P1).
+casse_prefixe(haut, P, P1) :- string_upper(P, P1).
+casse_prefixe(cap, P, P1) :-
+    sub_string(P, 0, 1, _, F), sub_string(P, 1, _, 0, R), string_upper(F, FU), string_concat(FU, R, P1).
