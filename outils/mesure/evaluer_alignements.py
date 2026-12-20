@@ -24,6 +24,13 @@ tout caractère non alphanumérique -> « _ », « + » -> « plus » ; la premi
                de la variante (k0, o1, o2_r, o2_e, o3_a_r1..r3, o3_a_plus_r1..r3 ; la classe d'O3-A peut être unique pour R1 à R3).
 Toute ambiguïté de format est une erreur explicite (ErreurFormat) : jamais de repli silencieux.
 
+VARIANTES STRUCTURELLES O3-S (extension ; spécification : SPEC_VARIANTES_STRUCTURELLES.md, noté [V § x], qui prolonge SPEC_PROTOTYPES.md). Si
+couples.tsv porte des colonnes `o3s_<nom>`, l'évaluateur ajoute une section O3-S à chaque moitié (evaluation d'abord, calibrage à part) : M1, M2, M3 par
+variante et par type d'erreur (strates N du pivot) ; M1b (précision de refute(R), borne basse de Wilson, critère ≥ 95 %) ; taux de faux de
+incertain(pivot_polyseme(N)) contre les autres couples ; classement (précision du premier sens et des deux premiers par lemme, différence appariée par
+lemme contre l'ordre actuel et contre O1, bootstrap par lemme à graine fixe) ; rappel lexical ; ablation F-17 avec et sans. Le format attendu est décrit
+au-dessus de `lire_o3s_couples` (colonnes type_erreur, classe_o3s_X, retenu_o3s_X, rang_o3s_X). Les références P1, P2a, P2b sont lues, jamais modifiées.
+
 DÉCOUPAGE [SPEC § 3 point 2] : `calibrage` si le premier octet du SHA-256 (UTF-8) de cle_recherche(lemme fr) est pair, sinon
 `evaluation`. cle_recherche reproduit oedipamaas/k/cles.pl (cle_recherche/2, version 0.1 : NFC, pliage de casse complet, NFC, suites
 de blancs White_Space réduites à une espace U+0020, sans retrait de diacritique).
@@ -432,13 +439,17 @@ def lire_appuis(chemin):
     c_p = _col(entete, "classe_o3_a_plus", "classe_a_plus", "classe_o3aplus")
     c_pr = _raison_de(entete, c_p, "raison_o3_a_plus", "raison_a_plus", "raison_o3aplus")
     c_n2, c_s1, c_s7 = ("n2" if "n2" in entete else None), ("s1" if "s1" in entete else None), ("s7" if "s7" in entete else None)
+    o3s = {n: d["cols"] for n, d in colonnes_o3s(entete).items() if "classe" in d["cols"]}  # [V § 3] classes O3-S par appui, facultatives
     sortie = []
     for l in lignes:
-        sortie.append({"lemme": l[c_lemme], "cle": cle_recherche(l[c_lemme]), "cle_fichier": l[c_cle], "entree": l[c_ent],
-                       "forme": normaliser_forme(l[c_forme]), "synset": normaliser_synset(l[c_syn]), "source": _source(l[c_src]),
-                       "A": _classe_appui(l[c_a], l[c_ar]), "Aplus": _classe_appui(l[c_p], l[c_pr]),
-                       "n2_fichier": int(l[c_n2]) if c_n2 else None, "s1_fichier": _vrai_faux(l[c_s1]) if c_s1 else None,
-                       "s7_fichier": _vrai_faux(l[c_s7]) if c_s7 else None})
+        row = {"lemme": l[c_lemme], "cle": cle_recherche(l[c_lemme]), "cle_fichier": l[c_cle], "entree": l[c_ent],
+               "forme": normaliser_forme(l[c_forme]), "synset": normaliser_synset(l[c_syn]), "source": _source(l[c_src]),
+               "A": _classe_appui(l[c_a], l[c_ar]), "Aplus": _classe_appui(l[c_p], l[c_pr]),
+               "n2_fichier": int(l[c_n2]) if c_n2 else None, "s1_fichier": _vrai_faux(l[c_s1]) if c_s1 else None,
+               "s7_fichier": _vrai_faux(l[c_s7]) if c_s7 else None}
+        for nom, c in o3s.items():
+            row[nom] = parse_classe_o3s(l[c["classe"]], l[c["raison"]] if "raison" in c else "")
+        sortie.append(row)
     return sortie
 
 
@@ -502,6 +513,7 @@ def lire_couples(chemin):
     for fam in ("O3-A", "O3-A+"):
         if not any(c[0] == fam for c in colonnes_classe):
             raise ErreurFormat("aucune colonne de classe pour %s ; en-têtes : %s" % (fam, ", ".join(entete)))
+    o3s_var, o3s_det = lire_o3s_couples(entete, lignes, c_lemme, c_syn, c_prv, c_rang)  # variantes O3-S [V § 1 à § 3] ; vide si aucune colonne O3-S
     couples, vus = {}, collections.Counter()
     for k, l in enumerate(lignes):
         cle = (cle_recherche(l[c_lemme]), normaliser_synset(l[c_syn]))
@@ -514,6 +526,8 @@ def lire_couples(chemin):
         rec = {"lemme": l[c_lemme], "preuve": l[c_prv], "rang": rang, "ordre_fichier": vus[cle[0]], "retenu_fichier": {}, "classe": {},
                "source": l[c_src] if c_src else None, "cle_fichier": l[c_cle] if c_cle else None}
         vus[cle[0]] += 1
+        if o3s_det[k] is not None:
+            rec["o3s_type"], rec["o3s"] = o3s_det[k]
         for (fam, pol), h in colonnes_retenu.items():
             if l[h].strip() not in ("0", "1"):
                 raise ErreurFormat("colonne %s : 0 ou 1 attendu, trouvé %r" % (h, l[h]))
@@ -524,7 +538,8 @@ def lire_couples(chemin):
             rec["classe"][(fam, pol)] = _classe_couple(l[h])
         couples[cle] = rec
     return couples, {"entete": entete, "retenu": {"%s%s" % (f, ("-" + p) if p else ""): h for (f, p), h in colonnes_retenu.items()},
-                     "classe": {"%s%s" % (f, ("-" + p) if p else ""): h for (f, p), h in colonnes_classe.items()}}
+                     "classe": {"%s%s" % (f, ("-" + p) if p else ""): h for (f, p), h in colonnes_classe.items()},
+                     "o3s": {n: d["cols"] for n, d in o3s_var.items()}, "o3s_variantes": o3s_var}
 
 
 def nom_variante(famille, politique):
@@ -779,7 +794,10 @@ def _statut(vue, v):
     """(écarté, rétrogradé, en tête) d'un couple pour la variante v. « Rétrogradé » n'a pas le même sens d'une variante à l'autre : O3 = classe
     autre que couple_corrobore ; O1 = rang > 1 ; K0 et O2 : jamais. Les colonnes qui l'utilisent ne se comparent donc pas entre familles."""
     ecarte = not vue["retenu"]
-    if v.startswith("O3"):
+    if v.startswith("O3S"):  # variantes O3-S : en tête = rang 1 dans l'ordre de la variante (qualifier sans retirer : pas de couple_corrobore)
+        tete = vue["retenu"] and vue["rang"] == 1
+        retrograde = vue["retenu"] and not tete
+    elif v.startswith("O3"):
         tete = vue["classe"] == "couple_corrobore"
         retrograde = vue["retenu"] and not tete
     elif v == "O1":
@@ -790,7 +808,7 @@ def _statut(vue, v):
     return ecarte, retrograde, tete
 
 
-def m3_m4_elements(elements, couples, vues, moitie_):
+def m3_m4_elements(elements, couples, vues, moitie_, variantes=None):
     """M3 (E1 = oui perdus sur les 152 éléments) et M4 (E1 != oui écartés ou rétrogradés ; corrects gardés en tête) [SPEC § 4].
     ÉLÉMENTS : couple (lemme, s0). Élément « non nominal » (5 sur 152) : hors portée, compté à part (le bilan les compte comme conservés) ;
     élément nominal absent de couples.tsv : compté à part. « Écarté » = non retenu par la variante. « Rétrogradé » = retenu mais pas en tête :
@@ -803,8 +821,9 @@ def m3_m4_elements(elements, couples, vues, moitie_):
     sel = [e for e in elements if e["moitie"] == moitie_]
     out = {"n_elements": len(sel), "non_nominaux": sum(1 for e in sel if not e["nominal"]),
            "absents": [e["id"] for e in sel if e["nominal"] and vue_element(e, couples, vues, "K0") is None], "variantes": {}}
+    variantes = VARIANTES if variantes is None else variantes
     e1_par_couple = {(cle_recherche(e["lemme"]), e["synset"]): e["e1"] for e in elements}
-    for v in VARIANTES:
+    for v in variantes:
         c = collections.Counter()
         for e in sel:
             if e["nominal"]:
@@ -852,7 +871,7 @@ def m3_m4_elements(elements, couples, vues, moitie_):
         if e["nominal"] and vue_element(e, couples, vues, "K0") is not None:
             lem_els[cle_recherche(e["lemme"])].append(e)
     out["m2_elements"] = {}
-    for v in VARIANTES:
+    for v in variantes:
         gardes = {c[0] for c, vue in vues[v].items() if vue["retenu"]}
         sans = [l for l in lem_els if l not in gardes]
         out["m2_elements"][v] = {"types": wilson_comptes(len(sans), len(lem_els)),
@@ -1043,6 +1062,588 @@ def reproduire_bilan(items):
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
+# Variantes structurelles O3-S : format des sorties, vues, mesures [V = SPEC_VARIANTES_STRUCTURELLES.md]
+# ---------------------------------------------------------------------------------------------------------------------------
+# FORMAT ATTENDU DES SORTIES O3-S (choix de l'évaluateur, à confirmer avec le classement ; toute autre forme est une ErreurFormat) :
+#   couples.tsv, en plus des colonnes de SPEC_PROTOTYPES :
+#     type_erreur (alias : type_erreur_presume, type_d_erreur, type_d_erreur_presume) : une seule colonne par couple [V § 1, S3], valeurs
+#         pivot_polyseme(N) (N >= 2), casse_repliee, sens_source_disperse(K) (K >= 2), refute_certifie(R), aucun ;
+#     pour chaque variante X de {casse, pivot, sens_source, faux, rang, tout} (identifiant o3s_X ; l'ablation F-17 de X porte le suffixe
+#         _sans_f17, p. ex. o3s_sens_source_sans_f17) : classe_o3s_X (corrobore | refute(R) | incertain(R) ; les alias couple_corrobore
+#         et couple_incertain sont acceptés ; couple_non_soutenu est REFUSÉ : un refute exige un certificat typé [V § 1, S2]), éventuellement
+#         raison_o3s_X ; retenu_o3s_X (0/1 ; obligatoire pour faux et tout, les vues avec retrait [V § 3] ; absent = tout retenu [V § 1, S1]) ;
+#         rang_o3s_X ou ordre_o3s_X (entier, permutation de 1..m par lemme ; obligatoire pour rang et tout [V § 2]).
+#   appuis.tsv (facultatif) : classe_o3s_X avec la même grammaire, appui par appui ; sert à la précision de refute(R) selon P2b.
+O3S_IDS = ("casse", "pivot", "sens_source", "faux", "rang", "tout")
+O3S_AVEC_CLASSE = ("casse", "pivot", "sens_source", "faux", "tout")
+O3S_AVEC_RETRAIT = ("faux", "tout")  # [V § 2, § 3] : « vue avec retrait »
+O3S_AVEC_ORDRE = ("rang", "tout")  # [V § 2] : ordre o3s_rang
+O3S_F17 = ("sens_source", "tout")  # [V § 1, S4 ; § 2] : utilisent les liens de sens ou les gloses de DBnary : ablation obligatoire
+SEUIL_REFUTE = 0.95  # [V § 3] : borne basse de Wilson 95 % de la précision de refute(R)
+ALIAS_TYPE_ERREUR = ("type_erreur", "type_erreur_presume", "type_d_erreur", "type_d_erreur_presume", "type_erreur_structurelle")
+_RE_O3S = re.compile(r"(?:^|_)o3_?s_(casse|pivot|sens_source|faux|rang|tout)(_sans_f17|_avec_f17)?(?:_|$)")
+_NATURES_O3S = {"classe": "classe", "raison": "raison", "retenu": "retenu", "rang": "ordre", "ordre": "ordre"}
+
+
+def nom_o3s(ident, ablation=False):
+    return "O3S-%s%s" % (ident, "/sans-F17" if ablation else "")
+
+
+def colonnes_o3s(entete):
+    """En-têtes normalisés -> {nom de variante: {"id", "ablation", "cols": {nature: en-tête}}}. Une colonne O3-S de nature inconnue ou en double
+    est une ErreurFormat (jamais de lecture approximative)."""
+    out = {}
+    for h in entete:
+        m = _RE_O3S.search(h)
+        if not m:
+            continue
+        ident, abl = m.group(1), m.group(2) == "_sans_f17"
+        nature = next((_NATURES_O3S[t] for t in h[:m.start()].split("_") if t in _NATURES_O3S), None)
+        if nature is None:
+            raise ErreurFormat("colonne O3-S de nature inconnue (attendu classe, raison, retenu, rang ou ordre) : %s" % h)
+        nom = nom_o3s(ident, abl)
+        d = out.setdefault(nom, {"id": ident, "ablation": abl, "cols": {}})
+        if nature in d["cols"]:
+            raise ErreurFormat("colonne O3-S en double (%s, %s) : %s et %s" % (nom, nature, d["cols"][nature], h))
+        d["cols"][nature] = h
+    return out
+
+
+def parse_classe_o3s(valeur, raison=""):
+    """Classe d'une variante O3-S -> (base, raison). Grammaire : corrobore | refute(R) | incertain(R) ; couple_corrobore, couple_incertain en
+    alias. `refute` sans raison (certificat typé) est une ErreurFormat [V § 1, S2] ; couple_non_soutenu aussi : il ne dit pas quel certificat."""
+    v = valeur.strip()
+    m = re.match(r"^(corrobore|refute|incertain|couple_corrobore|couple_incertain|couple_non_soutenu)\s*(?:\((.*)\))?$", v)
+    if not m:
+        raise ErreurFormat("classe O3-S inconnue : %r" % valeur)
+    base = {"couple_corrobore": "corrobore", "couple_incertain": "incertain"}.get(m.group(1), m.group(1))
+    if base == "couple_non_soutenu":
+        raise ErreurFormat("couple_non_soutenu refusé pour une variante O3-S : écrire refute(R) avec son certificat [V § 1, S2] : %r" % valeur)
+    r = (m.group(2) or raison or "").strip()
+    if base == "refute" and not r:
+        raise ErreurFormat("refute sans raison typée (certificat) [V § 1, S2] : %r" % valeur)
+    return base, r
+
+
+def parse_type_erreur(valeur):
+    """Type d'erreur présumé [V § 1, S3] -> (famille, paramètre) ; paramètre : N, K (entiers >= 2), R (texte) ou None."""
+    v = valeur.strip()
+    if v in ("aucun", "casse_repliee"):
+        return v, None
+    m = re.match(r"^(pivot_polyseme|sens_source_disperse|refute_certifie)\((.+)\)$", v)
+    if not m:
+        raise ErreurFormat("type d'erreur inconnu : %r (attendu pivot_polyseme(N), casse_repliee, sens_source_disperse(K), refute_certifie(R), aucun)" % valeur)
+    fam, p = m.group(1), m.group(2).strip()
+    if fam == "refute_certifie":
+        return fam, p
+    if not re.match(r"^\d+$", p) or int(p) < 2:
+        raise ErreurFormat("%s : entier >= 2 attendu, trouvé %r" % (fam, p))
+    return fam, int(p)
+
+
+def strate_pivot(n):
+    """Strates de N du pivot [V § 2, o3s_pivot] : 2, 3-4, >= 5 (N < 2 : pas un pivot polysémique)."""
+    if n < 2:
+        raise ErreurFormat("strate de pivot : N >= 2 attendu, trouvé %r" % n)
+    return "2" if n == 2 else ("3-4" if n <= 4 else ">=5")
+
+
+def _n_de_raison_pivot(raison):
+    m = re.match(r"^pivot_polyseme\((\d+)\)$", raison or "")
+    return int(m.group(1)) if m else None
+
+
+def lire_o3s_couples(entete, lignes, c_lemme, c_syn, c_prv, c_rang):
+    """Lit les colonnes O3-S de couples.tsv. Retourne (variantes, details par ligne : liste de (type, {nom: {classe, retenu, ordre}}))."""
+    var = colonnes_o3s(entete)
+    if not var:
+        return {}, [None] * len(lignes)
+    c_type = next((a for a in ALIAS_TYPE_ERREUR if a in entete), None)
+    if c_type is None:
+        raise ErreurFormat("colonnes O3-S présentes mais colonne du type d'erreur absente [V § 1, S3] (alias : %s) ; en-têtes : %s" % (", ".join(ALIAS_TYPE_ERREUR), ", ".join(entete)))
+    for nom, d in var.items():
+        c, i = d["cols"], d["id"]
+        if i in O3S_AVEC_CLASSE and "classe" not in c:
+            raise ErreurFormat("%s : colonne de classe absente" % nom)
+        if i in O3S_AVEC_RETRAIT and "retenu" not in c:
+            raise ErreurFormat("%s : colonne « retenu » absente (vue avec retrait) [V § 2, § 3]" % nom)
+        if i in O3S_AVEC_ORDRE and "ordre" not in c:
+            raise ErreurFormat("%s : colonne d'ordre (rang_%s ou ordre_%s) absente [V § 2]" % (nom, nom.lower().replace("-", "_"), nom.lower().replace("-", "_")))
+        if "raison" in c and "classe" not in c:
+            raise ErreurFormat("%s : raison sans classe" % nom)
+    details = []
+    for l in lignes:
+        t = parse_type_erreur(l[c_type])
+        par = {}
+        for nom, d in var.items():
+            c = d["cols"]
+            e = {"classe": None, "retenu": None, "ordre": None}
+            if "classe" in c:
+                e["classe"] = parse_classe_o3s(l[c["classe"]], l[c["raison"]] if "raison" in c else "")
+            if "retenu" in c:
+                if l[c["retenu"]].strip() not in ("0", "1"):
+                    raise ErreurFormat("colonne %s : 0 ou 1 attendu, trouvé %r" % (c["retenu"], l[c["retenu"]]))
+                e["retenu"] = l[c["retenu"]].strip() == "1"
+            if "ordre" in c:
+                try:
+                    e["ordre"] = int(l[c["ordre"]])
+                except ValueError:
+                    raise ErreurFormat("colonne %s : entier attendu, trouvé %r" % (c["ordre"], l[c["ordre"]]))
+            par[nom] = e
+        details.append((t, par))
+    # chaque ordre est une permutation de 1..m par lemme : un ordre « total déterministe » [V § 2]
+    for nom, d in var.items():
+        if "ordre" not in d["cols"]:
+            continue
+        par_lemme = collections.defaultdict(list)
+        for l, (t, par) in zip(lignes, details):
+            par_lemme[cle_recherche(l[c_lemme])].append(par[nom]["ordre"])
+        mauvais = [k for k, v in par_lemme.items() if sorted(v) != list(range(1, len(v) + 1))]
+        if mauvais:
+            raise ErreurFormat("%s : l'ordre n'est pas une permutation de 1..m pour %d lemme(s), p. ex. %r" % (nom, len(mauvais), mauvais[:3]))
+    return var, details
+
+
+def construire_vues_o3s(couples, variantes):
+    """Vue de chaque variante O3-S : retenu, classe, raison, type, rang (parmi les retenus), m. Retenu = colonne du fichier (obligatoire pour les
+    vues avec retrait), sinon tout [V § 1, S1]. Rang : colonne d'ordre de la variante si elle en a, sinon rang O1 [V § 2 : seul o3s_rang
+    et o3s_tout changent l'ordre] ; ordre total, ex æquo départagés par l'identifiant du synset."""
+    par_lemme = collections.defaultdict(list)
+    for cle in couples:
+        par_lemme[cle[0]].append(cle)
+    vues = {nom: {} for nom in variantes}
+    for lemme, cles in par_lemme.items():
+        for nom in variantes:
+            def get(c, k):
+                return couples[c]["o3s"][nom][k]
+            ret = {c: (get(c, "retenu") if get(c, "retenu") is not None else True) for c in cles}
+            garde = [c for c in cles if ret[c]]
+            if "ordre" in variantes[nom]["cols"]:
+                garde.sort(key=lambda c: (get(c, "ordre"), c[1]))
+            else:
+                garde.sort(key=lambda c: (couples[c]["rang"], c[1]))
+            rangs = {c: i + 1 for i, c in enumerate(garde)}
+            for c in cles:
+                cl = get(c, "classe")
+                vues[nom][c] = {"retenu": ret[c], "classe": cl[0] if cl else None, "raison": cl[1] if cl else "", "type": couples[c]["o3s_type"],
+                                "rang": rangs.get(c), "m": len(cles)}
+    return vues
+
+
+def divergences_o3s(couples, variantes):
+    """Contrôles de cohérence, listés et jamais corrigés : (a) retenu du fichier contre « sans refute » pour les vues avec retrait ;
+    (b) classe refute(R) contre type refute_certifie(R) ; (c) classe incertain(pivot_polyseme(N)) contre type pivot_polyseme(N)."""
+    out = {"retenu_contre_refute": collections.Counter(), "refute_sans_type": collections.Counter(), "type_sans_refute": collections.Counter(),
+           "pivot_classe_contre_type": collections.Counter()}
+    for cle, rec in couples.items():
+        t = rec["o3s_type"]
+        for nom, d in variantes.items():
+            e = rec["o3s"][nom]
+            cl = e["classe"]
+            if d["id"] in O3S_AVEC_RETRAIT and cl is not None and e["retenu"] != (cl[0] != "refute"):
+                out["retenu_contre_refute"][nom] += 1
+            if cl is not None and cl[0] == "refute" and t != ("refute_certifie", cl[1]):
+                out["refute_sans_type"][nom] += 1
+            if cl is not None and cl[0] != "refute" and t[0] == "refute_certifie" and d["id"] in ("faux", "tout") and not d["ablation"]:
+                out["type_sans_refute"][nom] += 1
+            n = _n_de_raison_pivot(cl[1]) if cl else None
+            if n is not None and t != ("pivot_polyseme", n):
+                out["pivot_classe_contre_type"][nom] += 1
+    return {k: dict(v) for k, v in out.items()}
+
+
+def ablations_manquantes(variantes):
+    """Variantes qui utilisent F-17 sans leur ablation `_sans_f17` dans les sorties [V § 1, S4 : « toujours rapporté avec et sans »]."""
+    return sorted(n for n, d in variantes.items() if d["id"] in O3S_F17 and not d["ablation"] and nom_o3s(d["id"], True) not in variantes)
+
+
+# --- groupes par type d'erreur ---------------------------------------------------------------------------------------------
+GROUPES_FIXES = ["pivot_polyseme N=2", "pivot_polyseme N=3-4", "pivot_polyseme N>=5", "pivot_polyseme (tous N)", "casse_repliee",
+                 "sens_source_disperse (tous K)", "refute_certifie (toutes R)", "aucun"]
+
+
+def groupes_du_type(t):
+    """Groupes (lignes de tableau) auxquels appartient un couple de type t [V § 3 : strates N du pivot]."""
+    fam, p = t
+    if fam == "pivot_polyseme":
+        st = strate_pivot(p)
+        return ["pivot_polyseme N" + ("=" if st[0].isdigit() else "") + st, "pivot_polyseme (tous N)"]
+    if fam == "sens_source_disperse":
+        return ["sens_source_disperse (tous K)"]
+    if fam == "refute_certifie":
+        return ["refute_certifie (toutes R)", "refute_certifie(%s)" % p]
+    return [fam]
+
+
+def rattacher_types(items, couples):
+    """it["groupes"] : groupes de type du couple P1 (liste vide si le couple n'est pas dans les sorties)."""
+    for it in items:
+        it["groupes"] = groupes_du_type(couples[it["cle_couple"]]["o3s_type"]) if it.get("vues") is not None else []
+
+
+def liste_groupes(couples):
+    dyn = sorted({g for r in couples.values() for g in groupes_du_type(r["o3s_type"])} - set(GROUPES_FIXES))
+    return GROUPES_FIXES[:-1] + dyn + GROUPES_FIXES[-1:]
+
+
+# --- mesures ---------------------------------------------------------------------------------------------------------------
+def a_retrait(vues, v):
+    return any(not x["retenu"] for x in vues[v].values())
+
+
+def _dom(moitie_):
+    return lambda it: it["moitie"] == moitie_ and it["vues"] is not None and _jugeable(it)
+
+
+def m_par_groupe(items, couples, vues, moitie_, v, groupe):
+    """M1, M2, M3 de la variante v sur les couples d'un type d'erreur (groupe) [V § 4]. Groupe sans couple P1 jugé : rapporté vide (estimation None),
+    jamais 0 %."""
+    dom = lambda it: _dom(moitie_)(it) and groupe in it["groupes"]
+    cles = {c for c, r in couples.items() if moitie(c[0]) == moitie_ and groupe in groupes_du_type(r["o3s_type"])}
+    lemmes = {c[0] for c in cles}
+    return {"m1": rapport(items, lambda it: it["label"] == "non", lambda it: dom(it) and it["vues"][v]["retenu"], _it_grappe),
+            "m2": m2_lemmes(couples, vues, v, moitie_, lemmes),
+            "m3": rapport(items, lambda it: not it["vues"][v]["retenu"], lambda it: dom(it) and it["label"] == "oui", _it_grappe),
+            "n_couples": len(cles), "n_p1_jugeables": sum(1 for it in items if dom(it)), "n_p1_oui": sum(1 for it in items if dom(it) and it["label"] == "oui")}
+
+
+def verdict_refute(w):
+    """Critère fixé [V § 3] : utile si la borne basse de Wilson 95 % de la précision (part de faux) est >= 95 % ; sinon non qualifiée ;
+    aucun couple refuté jugé : non évaluable (jamais « 0 % » ni « utile »)."""
+    if w is None or w["n"] == 0:
+        return "non évaluable (aucun couple refuté jugé)"
+    return "utile (borne basse >= %d %%)" % round(100 * SEUIL_REFUTE) if w["bas"] >= SEUIL_REFUTE else "non qualifiée"
+
+
+def classes_p1(items, v, moitie_):
+    """Table classe(raison) × étiquette P1 d'une variante, plus la ligne agrégée « refute (toutes R) » [V § 3]. Précision d'une classe = part de
+    `non` parmi les couples jugés (Wilson sur comptes bruts) ; la part pondérée par grappes est donnée à côté."""
+    cnt = collections.defaultdict(collections.Counter)
+    for it in items:
+        if it["moitie"] == moitie_ and it["vues"] is not None and it["vues"][v]["classe"] is not None:
+            vue = it["vues"][v]
+            cl = vue["classe"] + ("(%s)" % vue["raison"] if vue["raison"] else "")
+            cnt[cl][it["label"]] += 1
+            if vue["classe"] == "refute":
+                cnt["refute (toutes R)"][it["label"]] += 1
+    out = {}
+    for cl, c in sorted(cnt.items()):
+        sel = (lambda it, cl=cl: it["vues"] is not None and it["vues"][v]["classe"] is not None and
+               (it["vues"][v]["classe"] == "refute" if cl == "refute (toutes R)" else
+                it["vues"][v]["classe"] + ("(%s)" % it["vues"][v]["raison"] if it["vues"][v]["raison"] else "") == cl))
+        out[cl] = {"oui": c["oui"], "non": c["non"], "indecidable": c["indecidable"], "faux": wilson_comptes(c["non"], c["oui"] + c["non"]),
+                   "faux_pondere": rapport(items, lambda it: it["label"] == "non", lambda it: _dom(moitie_)(it) and sel(it), _it_grappe)}
+        if cl.startswith("refute"):
+            out[cl]["verdict"] = verdict_refute(out[cl]["faux"])
+    return out
+
+
+def refute_p2b(appariees, moitie_, v):
+    """Précision de refute(R) selon P2b : table classe d'appui × étiquette P2b (m1b_p2b, la clé de l'appui est le nom de la variante), restreinte
+    aux classes refute ; la ligne « mixte » (appuis d'une unité de classes différentes) est rapportée telle quelle."""
+    tab = m1b_p2b(appariees, moitie_, v)
+    out = {c: dict(x, verdict=verdict_refute(x["non"])) for c, x in tab.items() if c.startswith("refute(")}
+    n = sum(x["n"] for x in out.values())
+    k = sum(x["non"]["k"] for x in out.values())
+    if out:
+        out["refute (toutes R)"] = {"n": n, "non": wilson_comptes(k, n), "verdict": verdict_refute(wilson_comptes(k, n))}
+    return {"refute": out, "autres_classes": {c: x["n"] for c, x in tab.items() if not c.startswith("refute(")}}
+
+
+def taux_faux_pivot(items, vues, v, moitie_):
+    """Taux de faux de incertain(pivot_polyseme(N)) contre les autres couples de la variante v [V § 3] : par strate de N et pour tous N ;
+    intervalles par grappes (pondérés, principal) et de Wilson sur comptes bruts (rappel). Utile comme diagnostic si le taux du groupe est supérieur
+    à celui des autres et si les intervalles sont disjoints (borne basse du groupe > borne haute des autres) ; vérifié pour les deux séries."""
+    def n_pivot(it):
+        vue = it["vues"][v]
+        return _n_de_raison_pivot(vue["raison"]) if vue["classe"] == "incertain" else None
+    base = _dom(moitie_)
+    out = {}
+    faux = lambda it: it["label"] == "non"
+    for g in ("2", "3-4", ">=5", "tous N"):
+        dans = lambda it, g=g: base(it) and n_pivot(it) is not None and (g == "tous N" or strate_pivot(n_pivot(it)) == g)
+        hors = lambda it: base(it) and n_pivot(it) is None
+        a = rapport(items, faux, dans, _it_grappe)
+        b = rapport(items, faux, hors, _it_grappe)
+        na = sum(1 for it in items if dans(it))
+        ka = sum(1 for it in items if dans(it) and faux(it))
+        nb = sum(1 for it in items if hors(it))
+        kb = sum(1 for it in items if hors(it) and faux(it))
+        wa, wb = wilson_comptes(ka, na), wilson_comptes(kb, nb)
+        if a["estimation"] is None:
+            verd = "vide (aucun couple jugé dans la strate)"
+        elif b["estimation"] is None:
+            verd = "non évaluable (aucun autre couple jugé)"
+        else:
+            ok_p = a["estimation"] > b["estimation"] and a["bas"] > b["haut"]
+            ok_b = wa["p"] > wb["p"] and wa["bas"] > wb["haut"]
+            verd = ("utile comme diagnostic" if ok_p else "non établi (intervalles pondérés non disjoints ou taux non supérieur)") + \
+                   ("" if ok_p == ok_b else " ; comptes bruts : " + ("disjoints" if ok_b else "non disjoints"))
+        out[g] = {"groupe": a, "autres": b, "groupe_brut": wa, "autres_brut": wb, "verdict": verd}
+    return out
+
+
+def diff_rang_bootstrap(items, vA, vB, r, moitie_, graine, replicas=2000):
+    """Différence appariée par lemme des précisions du rang <= r : R_A - R_B, chacune étant l'estimateur de rapport pondéré (w = N_h/n_h) des couples
+    P1 jugeables de rang <= r dans l'ordre de la variante [V § 3, § 4]. Intervalle : bootstrap par lemme (les grappes sont les lemmes, tirés avec remise ;
+    les poids de strate restent ceux du plan) à graine fixée, percentiles 2,5 et 97,5, 2000 réplicats ; les réplicats où un dénominateur est nul sont
+    écartés et comptés. Justification : l'estimateur est un rapport de totaux pondérés de deux ensembles non emboîtés ; son loi n'est pas normale pour
+    quelques centaines de lemmes ; le bootstrap par lemme respecte la corrélation intra-lemme et l'appariement. Un intervalle linéarisé par grappes
+    (difference_rapports) est calculé à côté en recoupement."""
+    dom = _dom(moitie_)
+    par = collections.defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])
+    for it in items:
+        if not dom(it):
+            continue
+        w = it["N_h"] / it["n_h"]
+        ra, rb = it["vues"][vA]["rang"], it["vues"][vB]["rang"]
+        oui = it["label"] == "oui"
+        s = par[it["fkey"]]
+        if ra is not None and ra <= r:
+            s[1] += w
+            s[0] += w * oui
+        if rb is not None and rb <= r:
+            s[3] += w
+            s[2] += w * oui
+    lemmes = sorted(par)
+    na = sum(par[l][0] for l in lemmes); da = sum(par[l][1] for l in lemmes)
+    nb = sum(par[l][2] for l in lemmes); db = sum(par[l][3] for l in lemmes)
+    res = {"A": (na / da) if da else None, "B": (nb / db) if db else None, "n_lemmes": len(lemmes), "diff": None, "bas": None, "haut": None,
+           "replicas_valides": 0, "replicas": replicas}
+    if not da or not db:
+        return res
+    res["diff"] = na / da - nb / db
+    rng = random.Random("%d|%s|%s|%d|%s" % (graine, vA, vB, r, moitie_))
+    vals = []
+    for _ in range(replicas):
+        a = b = c = d = 0.0
+        for l in rng.choices(lemmes, k=len(lemmes)):
+            s = par[l]
+            a += s[0]; b += s[1]; c += s[2]; d += s[3]
+        if b > 0 and d > 0:
+            vals.append(a / b - c / d)
+    vals.sort()
+    res["replicas_valides"] = len(vals)
+    if len(vals) >= 50:
+        res["bas"], res["haut"] = vals[int(0.025 * len(vals))], vals[min(len(vals) - 1, int(0.975 * len(vals)))]
+    ra = lambda it, v: it["vues"][v]["rang"] is not None and it["vues"][v]["rang"] <= r
+    lin = difference_rapports(items, lambda it: it["label"] == "oui", lambda it: dom(it) and ra(it, vA),
+                              lambda it: it["label"] == "oui", lambda it: dom(it) and ra(it, vB), _it_grappe)
+    res["lineaire"] = lin
+    if res["bas"] is None:
+        res["conclusion"] = "intervalle non calculable"
+    elif res["bas"] > 0:
+        res["conclusion"] = "gain utile (intervalle de la différence au-dessus de 0)"
+    elif res["haut"] < 0:
+        res["conclusion"] = "perte (intervalle de la différence en dessous de 0)"
+    else:
+        res["conclusion"] = "non établi (l'intervalle contient 0)"
+    return res
+
+
+def tete_perdue(items, v, ref, moitie_):
+    """Rappel lexical, part des lemmes dont le bon sens n'est plus en tête [V § 4]. Lemmes : ceux qui ont au moins un couple P1 jugé `oui`
+    (dénominateur « bons sens connus »). Le bon sens est « en tête » dans un ordre si le couple P1 jugé, retenu, de meilleur rang est `oui`. Parmi
+    les lemmes dont le bon sens est en tête dans l'ordre de référence `ref` (sans retrait), on compte ceux où il ne l'est plus dans la variante v
+    (retiré, ou dépassé par un couple jugé `non`). P1 n'étiquette qu'une partie des couples d'un lemme : lecture sur les couples étiquetés."""
+    par = collections.defaultdict(list)
+    dom = _dom(moitie_)
+    for it in items:
+        if dom(it):
+            par[it["fkey"]].append(it)
+
+    def tete(L, nom):
+        ret = [it for it in L if it["vues"][nom]["retenu"] and it["vues"][nom]["rang"] is not None]
+        return min(ret, key=lambda it: it["vues"][nom]["rang"]) if ret else None
+    n_bons = n_ref = k = k_retire = 0
+    for L in par.values():
+        if not any(it["label"] == "oui" for it in L):
+            continue
+        n_bons += 1
+        t0 = tete(L, ref)
+        if t0 is None or t0["label"] != "oui":
+            continue
+        n_ref += 1
+        t1 = tete(L, v)
+        if t1 is None or t1["label"] != "oui":
+            k += 1
+            if all(not it["vues"][v]["retenu"] for it in L if it["label"] == "oui"):
+                k_retire += 1
+    return {"lemmes_bon_sens_connu": n_bons, "lemmes_bon_sens_en_tete_reference": n_ref, "perdus": wilson_comptes(k, n_ref), "dont_bon_sens_retire": k_retire}
+
+
+def mesurer_o3s(moitie_, items, couples, vues, elements, appariees, appuis_o3s, variantes, ordre_egal_o1, graine):
+    """Toutes les mesures O3-S d'une moitié [V § 3, § 4] ; appelée une fois pour `evaluation`, une fois pour `calibrage`."""
+    noms = list(variantes)
+    refs = [("ordre actuel (K0, offset croissant)", "K0@offset")] + ([] if ordre_egal_o1 else [("K0 (ordre du fichier)", "K0")]) + [("O1", "O1")]
+    out = {"variantes": {}, "par_type": {}, "refute": {}, "pivot": {}, "classement": [], "rappel": {}, "elements": None, "f17": [], "groupes": liste_groupes(couples)}
+    for v in ["K0"] + noms:
+        m1 = m1_variante(items, v, moitie_)
+        out["variantes"][v] = {"m1": m1, "m2": dict(m2_lemmes(couples, vues, v, moitie_), couples=comptes_couples(couples, vues, v, moitie_)),
+                               "m3": m3_p1(items, v, moitie_), "retrait": a_retrait(vues, v), "mcnemar": mcnemar_variante(items, v, moitie_),
+                               "delta": delta_precision(items, v, moitie_), "groupes_source": groupes_p1(items, moitie_, v)}
+    for g in out["groupes"]:
+        out["par_type"][g] = {v: m_par_groupe(items, couples, vues, moitie_, v, g) for v in ["K0"] + noms}
+    for v in noms:
+        if variantes[v]["id"] in O3S_AVEC_CLASSE:
+            out["refute"][v] = {"p1": classes_p1(items, v, moitie_), "p2b": refute_p2b(appariees, moitie_, v) if (appariees is not None and v in appuis_o3s) else None}
+            if any(x["classe"] == "incertain" and _n_de_raison_pivot(x["raison"]) is not None for x in vues[v].values()):
+                out["pivot"][v] = taux_faux_pivot(items, vues, v, moitie_)
+    for v in noms:
+        if "ordre" in variantes[v]["cols"]:
+            for nom_ref, ref in refs:
+                for r in (1, 2):
+                    out["classement"].append({"variante": v, "reference": nom_ref, "r": r, "bootstrap": diff_rang_bootstrap(items, v, ref, r, moitie_, graine),
+                                              "precision_variante": precision_rang(items, v, moitie_, r), "precision_reference": precision_rang(items, ref, moitie_, r)})
+    for v in noms:
+        if out["variantes"][v]["retrait"] or "ordre" in variantes[v]["cols"]:
+            out["rappel"][v] = {"vrais_perdus": out["variantes"][v]["m3"], "mcnemar": out["variantes"][v]["mcnemar"],
+                                "tete": {nom_ref: tete_perdue(items, v, ref, moitie_) for nom_ref, ref in refs}}
+    if elements is not None:
+        out["elements"] = m3_m4_elements(elements, couples, vues, moitie_, ["K0"] + noms)
+    for v in noms:
+        if variantes[v]["id"] in O3S_F17 and not variantes[v]["ablation"]:
+            s = nom_o3s(variantes[v]["id"], True)
+            if s in variantes:
+                dif = sum(1 for c, x in vues[v].items() if (x["classe"], x["raison"], x["retenu"]) != (vues[s][c]["classe"], vues[s][c]["raison"], vues[s][c]["retenu"])
+                          and moitie(c[0]) == moitie_)
+                out["f17"].append({"avec": v, "sans": s, "couples_differents": dif,
+                                   "retenus": {v: out["variantes"][v]["m2"]["couples"]["retenus"], s: out["variantes"][s]["m2"]["couples"]["retenus"]},
+                                   "m1": {v: out["variantes"][v]["m1"]["faux"], s: out["variantes"][s]["m1"]["faux"]},
+                                   "m3": {v: out["variantes"][v]["m3"], s: out["variantes"][s]["m3"]}})
+    return out
+
+
+# --- rapport O3-S ----------------------------------------------------------------------------------------------------------
+def icv(r, d=1):
+    """Comme `ic`, mais un domaine vide est écrit « vide » (jamais 0 %) [V § 3, strates]."""
+    if r is None or r.get("estimation") is None:
+        return "vide"
+    return ic(r, d)
+
+
+def icwv(w, d=1):
+    if w is None or w.get("p") is None:
+        return "vide (0)"
+    return icw(w, d)
+
+
+def _diff(x, d=1):
+    return "—" if x is None else ("%+.*f pt" % (d, 100 * x)).replace(".", ",")
+
+
+def rendre_o3s(r, variantes, ctx):
+    """Section O3-S d'une moitié (r = résultat de mesurer_o3s)."""
+    L = []
+    a = L.append
+    noms = [v for v in r["variantes"] if v != "K0"]
+    cols_retrait = ["K0"] + [v for v in noms if r["variantes"][v]["retrait"]]
+    a("### O3-S : variantes structurelles [V § 3, § 4]")
+    a("")
+    a("Variantes présentes : %s. Les variantes sans retrait ne changent pas l'ensemble retenu (qualifier, pas retirer [V § 1, S1]) : leurs M1, M2, M3 sont ceux de K0 et "
+      "ne sont donnés qu'une fois. « Vide » : aucun couple P1 jugé dans le domaine (ce n'est pas 0 %%)." % ", ".join(noms))
+    a("")
+    a("**M1, M2, M3 par variante** (couverture = part pondérée de K0 retenue ; M2 = lemmes sans aucun sens retenu ; M3 = couples P1 = oui perdus, pondéré) :")
+    a("")
+    lignes = []
+    for v in cols_retrait:
+        x = r["variantes"][v]
+        mc, d = x["mcnemar"], x["delta"]
+        lignes.append([v, "%d / %d" % (x["m2"]["couples"]["retenus"], x["m2"]["couples"]["total"]), icv(x["m1"]["couverture"]), icv(x["m1"]["faux"]), icwv(x["m2"]), icv(x["m3"]),
+                       "%d / %d" % (mc["c_faux_ecartes"], mc["b_vrais_perdus"]), "—" if d["estimation"] is None else "%s [%s ; %s]" % (_diff(d["estimation"]), _diff(d["bas"]), _diff(d["haut"]))])
+    a(tableau(["vue", "couples retenus", "couverture", "M1 : faux parmi retenus", "M2 : lemmes sans sens", "M3 : vrais perdus", "c faux écartés / b vrais perdus", "Δ faux − K0"], lignes))
+    a("")
+    a("**M1, M2, M3 par type d'erreur présumé** (S3 : le type stratifie la mesure, il ne vaut pas jugement ; strates N du pivot : 2, 3-4, ≥ 5). Colonnes : K0 et les vues avec retrait ; "
+      "première colonne : couples de K0 dans le groupe, couples P1 jugés (dont oui).")
+    a("")
+    for cle, titre in (("m1", "M1 : faux parmi les retenus du groupe"), ("m2", "M2 : lemmes du groupe sans aucun sens retenu"), ("m3", "M3 : vrais (P1 = oui) du groupe perdus")):
+        a("*%s*" % titre)
+        a("")
+        lignes = []
+        for g in r["groupes"]:
+            t = r["par_type"][g]["K0"]
+            ligne = [g, "%d ; %d (%d oui)" % (t["n_couples"], t["n_p1_jugeables"], t["n_p1_oui"])]
+            ligne += [icwv(r["par_type"][g][v][cle]) if cle == "m2" else icv(r["par_type"][g][v][cle]) for v in cols_retrait]
+            lignes.append(ligne)
+        a(tableau(["type", "couples K0 ; P1 jugés"] + cols_retrait, lignes))
+        a("")
+    a("**M1b : classe × étiquette P1, et précision de `refute(R)`** (précision = part de `non` parmi les couples jugés, Wilson sur comptes bruts ; critère fixé : borne basse ≥ %d %% [V § 3] ; "
+      "`non` = P1 = non, dont sens_voisin ; indécidables hors dénominateur) :" % round(100 * SEUIL_REFUTE))
+    a("")
+    for v, t in r["refute"].items():
+        a("*%s*" % v)
+        a("")
+        lignes = [[c, x["oui"], x["non"], x["indecidable"], icwv(x["faux"]), icv(x["faux_pondere"]), x.get("verdict", "")] for c, x in t["p1"].items()]
+        a(tableau(["classe(raison)", "oui", "non", "indécidable", "précision (non), Wilson brut", "part de non pondérée, grappes", "critère refute"], lignes) if lignes else "aucun couple classé.")
+        a("")
+        if t["p2b"] is not None:
+            lignes = [[c, x["n"], icwv(x["non"]), x["verdict"]] for c, x in t["p2b"]["refute"].items()]
+            a("Selon P2b (unités posées, appuis `refute`) ; autres classes d'appui (n) : %s :" % t["p2b"]["autres_classes"])
+            a("")
+            a(tableau(["classe d'appui", "n", "précision (non), Wilson", "critère refute"], lignes) if lignes else "aucun appui `refute` apparié.")
+            a("")
+    if r["pivot"]:
+        a("**`incertain(pivot_polyseme(N))` contre les autres couples** : taux de faux (P1 = non parmi les jugés), par strate de N ; intervalle pondéré par grappes (principal) et Wilson brut. "
+          "Utile comme diagnostic si le taux est supérieur et les intervalles disjoints [V § 3].")
+        a("")
+        for v, t in r["pivot"].items():
+            a("*%s*" % v)
+            a("")
+            a(tableau(["strate de N", "faux du groupe (pondéré)", "faux des autres (pondéré)", "groupe (brut)", "autres (brut)", "diagnostic"],
+                      [[g, icv(x["groupe"]), icv(x["autres"]), icwv(x["groupe_brut"]), icwv(x["autres_brut"]), x["verdict"]] for g, x in t.items()]))
+            a("")
+    if r["classement"]:
+        a("**Classement : précision du premier sens et des deux premiers par lemme** (part de `oui` parmi les couples P1 jugés de rang ≤ r, pondérée ; différence appariée par lemme "
+          "= variante − référence ; intervalle : bootstrap par lemme à graine fixe, 2000 réplicats ; recoupement : intervalle linéarisé par grappes, normal). Gain utile si l'intervalle exclut 0 [V § 3]. "
+          "**L'ordre « actuel » de K n'est pas défini** par les spécifications : deux lectures (offset croissant ; ordre du fichier si distinct de O1).")
+        a("")
+        lignes = []
+        for x in r["classement"]:
+            b = x["bootstrap"]
+            lin = b.get("lineaire")
+            lignes.append([x["variante"], x["reference"], "rang ≤ %d" % x["r"], pc(b["A"]) if b["A"] is not None else "vide", pc(b["B"]) if b["B"] is not None else "vide",
+                           "—" if b["diff"] is None else "%s [%s ; %s]" % (_diff(b["diff"]), _diff(b["bas"]), _diff(b["haut"])),
+                           "—" if not lin or lin["estimation"] is None else "[%s ; %s]" % (_diff(lin["bas"]), _diff(lin["haut"])),
+                           "%d (%d valides)" % (b["n_lemmes"], b["replicas_valides"]), b.get("conclusion", "vide : un des ordres n'a aucun couple jugé de ce rang")])
+        a(tableau(["ordre", "référence", "rang", "précision de l'ordre", "précision de la référence", "différence, bootstrap", "linéarisé", "lemmes (réplicats)", "conclusion"], lignes))
+        a("")
+    if r["rappel"]:
+        a("**Rappel lexical** [V § 4] : couples P1 = oui perdus par chaque vue avec retrait (M3, ci-dessus : pondéré ; brut ici), et part des lemmes dont le bon sens n'est plus en tête "
+          "(définition : voir `tete_perdue` ; lemmes dont le couple jugé `oui` de meilleur rang retenu était en tête dans l'ordre de référence).")
+        a("")
+        refs = list(next(iter(r["rappel"].values()))["tete"])
+        lignes = []
+        for v, x in r["rappel"].items():
+            mc = x["mcnemar"]
+            lignes.append([v, icv(x["vrais_perdus"]), mc["b_vrais_perdus"]] + ["%s (dont %d retirés)" % (icwv(x["tete"][ref]["perdus"]), x["tete"][ref]["dont_bon_sens_retire"]) for ref in refs])
+        a(tableau(["vue", "M3 vrais perdus (pondéré)", "vrais perdus (brut)"] + ["lemmes sans bon sens en tête, réf. %s" % ref for ref in refs], lignes))
+        a("")
+    if r["elements"] is not None:
+        e = r["elements"]
+        a("**M3 sur les 152 éléments (E1)** : éléments nominaux de la moitié ; non nominaux comptés à part : %d." % e["non_nominaux"])
+        a("")
+        lignes = []
+        for v in ["K0"] + noms:
+            c = e["variantes"][v]
+            g = lambda k: c.get(k, 0)
+            lignes.append([v, "%d / %d" % (g("E1=oui|elements|ecartes"), g("E1=oui|elements|total")), "%d / %d" % (g("E1!=oui|elements|ecartes"), g("E1!=oui|elements|total")),
+                           "%d / %d" % (g("E1=oui|elements|en_tete"), g("E1=oui|elements|total"))])
+        a(tableau(["vue", "E1 = oui perdus", "E1 ≠ oui écartés", "E1 = oui en tête (rang 1 dans l'ordre de la variante)"], lignes))
+        a("")
+    a("**Ablation F-17** (liens de sens et gloses de DBnary : signal expérimental, toujours rapporté avec et sans [V § 1, S4]) : les colonnes `…/sans-F17` sont les ablations ; chaque "
+      "variante qui l'utilise (%s) est lue à côté de la sienne dans tous les tableaux ci-dessus." % ", ".join(nom_o3s(i) for i in O3S_F17))
+    a("")
+    if r["f17"]:
+        a(tableau(["avec F-17", "sans F-17", "couples dont (classe, raison, retenu) diffère", "retenus avec / sans", "M1 avec", "M1 sans", "M3 avec", "M3 sans"],
+                  [[x["avec"], x["sans"], x["couples_differents"], "%d / %d" % (x["retenus"][x["avec"]], x["retenus"][x["sans"]]), icv(x["m1"][x["avec"]]), icv(x["m1"][x["sans"]]),
+                    icv(x["m3"][x["avec"]]), icv(x["m3"][x["sans"]])] for x in r["f17"]]))
+    else:
+        a("Aucune paire avec / sans F-17 dans les sorties.")
+    a("")
+    return L
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
 # Rapport
 # ---------------------------------------------------------------------------------------------------------------------------
 def pc(x, d=1):
@@ -1220,6 +1821,9 @@ def rendre(res, ctx):
             a(tableau(["classe(raison)", "n", "P2b oui", "P2b non (précision de refute)", "non hors sens_voisin", "motifs des non"],
                       [[c, v["n"], icw(v["oui"]), icw(v["non"]), icw(v["non_hors_sens_voisin"]), v["motifs"]] for c, v in t.items()]))
             a("")
+        if r.get("o3s") is not None:
+            for l in rendre_o3s(r["o3s"], ctx["o3s_variantes"], ctx):
+                a(l)
         ind = r["independance"] if "independance" in r else None
         if ind is not None:
             a("### Indépendance des familles T (S2) et W (S7), unités P2b de la moitié `calibrage` [SPEC § 2]")
@@ -1295,7 +1899,12 @@ def cmd_evaluer(args):
     couples, info_cols = lire_couples(sorties / "couples.tsv")
     manifeste = _json(sorties / "MANIFESTE.json")
     vues = construire_vues(couples)
+    o3s_var = info_cols["o3s_variantes"]
+    if o3s_var:
+        vues.update(construire_vues_o3s(couples, o3s_var))  # [V § 2] variantes structurelles : seulement si les sorties les contiennent
     absents, hors = preparer_p1(items_p1, couples, vues)
+    if o3s_var:
+        rattacher_types(items_p1, couples)
     elements, incoherents = charger_elements()
     unites = charger_p2b()
     idx = indexer_appuis(appuis)
@@ -1306,6 +1915,10 @@ def cmd_evaluer(args):
     for m in ("evaluation", "calibrage"):
         res[m] = mesurer_moitie(m, items_p1, couples, vues, elements, appariees, appuis, src_p1, args.graine)
         res[m]["independance"] = independance_T_W(appariees, appuis, src_p1, m, args.graine) if m == "calibrage" else None
+        res[m]["o3s"] = None
+        if o3s_var:
+            appuis_o3s = {n for n in o3s_var if appuis and all(n in x for x in appuis)}
+            res[m]["o3s"] = mesurer_o3s(m, items_p1, couples, vues, elements, appariees, appuis_o3s, o3s_var, _ordre_fichier_egal_o1(couples), args.graine)
     ecarts_ret, ex_ret = divergences_retenu(couples)
     coh = coherence_corrobore(appuis)
     par_lemme = collections.defaultdict(list)
@@ -1320,7 +1933,9 @@ def cmd_evaluer(args):
     ecart_mani = {v: (comptes_mesures[v], comptes_mani[v]) for v in comptes_mani if v in comptes_mesures and comptes_mesures[v] != comptes_mani[v]}
     cles_diff = sum(1 for a in appuis if a["cle_fichier"] != a["cle"])
     ordre_egal = _ordre_fichier_egal_o1(couples)
+    spec_v = DONNEES / "etudes" / "o3s_2012" / "SPEC_VARIANTES_STRUCTURELLES.md"
     ctx = {
+        "o3s_variantes": o3s_var,
         "ordre_fichier_egal_o1": ordre_egal,
         "sha_evaluateur": sha256_fichier(__file__),
         "entrees": collections.OrderedDict([
@@ -1360,6 +1975,19 @@ def cmd_evaluer(args):
             "Aucune référence n'est modifiée d'après ces sorties ; les mesures défavorables sont conservées.",
         ],
     }
+    if o3s_var:
+        ctx["controles"]["O3-S : SPEC_VARIANTES_STRUCTURELLES.md (SHA-256)"] = sha256_fichier(spec_v) if spec_v.exists() else "absente de cet environnement (non vérifiée)"
+        ctx["controles"]["O3-S : variantes lues"] = ", ".join(o3s_var)
+        ctx["controles"]["O3-S : incohérences internes des sorties (listées, non corrigées)"] = json.dumps(divergences_o3s(couples, o3s_var), ensure_ascii=False)
+        manque = ablations_manquantes(o3s_var)
+        ctx["controles"]["O3-S : ablation F-17"] = ("**ABLATION ABSENTE** pour %s : ces variantes utilisent F-17 et ne sont pas rapportées sans [V § 1, S4]" % ", ".join(manque)) if manque \
+            else "complète (chaque variante F-17 présente a son ablation `_sans_f17`)"
+        ctx["limites"] = list(ctx["limites"]) + [
+            "O3-S : les mesures par type d'erreur reposent sur des strates de P1 parfois vides ou à quelques couples : « vide » n'est pas 0 %, et un intervalle large ne conclut pas. "
+            "Le critère de refute(R) (borne basse de Wilson ≥ 95 %) se lit sur comptes bruts non pondérés ; la part pondérée par grappes est donnée à côté.",
+            "O3-S : « ordre actuel » (K0) n'est pas défini par les spécifications ; deux lectures sont données. Le rappel lexical (lemmes dont le bon sens n'est plus en tête) ne lit que les couples étiquetés par P1.",
+            "O3-S : M4 (appuis X7.1) et M5 (codage libre c5) ne sont pas calculés pour les variantes structurelles ; seul M3 sur les 152 éléments l'est.",
+        ]
     texte = rendre(res, ctx)
     (dest / "RESULTATS.md").write_text(texte, encoding="utf-8")
     (dest / "resultats.json").write_text(json.dumps({"res": res, "ctx": {k: v for k, v in ctx.items() if k != "limites"}}, ensure_ascii=False, indent=1, default=str), encoding="utf-8")

@@ -533,7 +533,7 @@ texte et ρ = 0,10, ou 2,0 pour ρ = 0,25. Écart minimal détectable (α 0,05, 
 | B0 | **aléatoire** | espérance sur tous les ordres : 1/|S| pour A@1 par occurrence |
 | B1 | **premier sens** | rang de fréquence de WordNet (`tag_cnt` de `cntlist`, RG1) ; en français, rang du synset parmi ceux que K donne au mot, par fréquence décroissante (définition de l'étude du 07/12) |
 | B2 | **rang de traduction cumulé** (DBnary + WordNet) | première politique de l'interface de préférence, en cours de finalisation |
-| B3 | **classement historique** | l'ordre d'émission du moteur c5 : la preuve émise en premier est celle d'appuis de rang minimal. **Définition supposée** : à confirmer (Q9) |
+| B3 | **classement historique** | la politique `historique` (`docs/POLITIQUE_PREFERENCE.md` § 4.1) : `msort` des candidats `(L-Hs)-Ap`, soit le moins d'hypothèses d'abord, puis l'ordre standard des termes ; ce n'est pas l'appui de rang minimal (définition corrigée le 16/12, `docs/BILAN_QUESTIONS_OUVERTES_1612.md`, C8 ; la supposition initiale est conservée au § 7, Q9) |
 | B4 | **meilleure combinaison sans contexte** | B2 plus provenance (WOLF et DBnary, WOLF seul) et désalignement, pour isoler ce que le contexte apporte réellement |
 | B5 | **borne neuronale** (évaluation seule) | seulement avec l'accord de la propriétaire (Q2) |
 | — | **plafond d'accord** | accord des annotateurs : une politique ne peut pas être « meilleure » que lui sans que la référence soit mise en cause |
@@ -689,6 +689,9 @@ les renommer (par exemple « rang 1 », « rangs 2-3 », « rang ≥ 4 ») pour 
 
 **Q9. Le « classement historique ».** J'ai supposé qu'il s'agit de l'ordre d'émission du moteur c5 (la preuve émise en premier est celle d'appuis de rang minimal), avec le rang de
 fréquence comme ordre de repli. Est-ce bien cela ?
+
+> **Réponse (16/12, `docs/BILAN_QUESTIONS_OUVERTES_1612.md`, C8).** Non : `historique` range par `msort` de `(L-Hs)-Ap`
+> (nombre d'hypothèses, puis ordre standard des termes), sans rang ni repli par fréquence. B3 est cette politique.
 
 **Q10. Ordre et budget.** L'étude recommande de commencer par X7.0 (le jeu) et X7.1 (le diagnostic), qui coûtent le plus et qui décident du reste. Souhaite-t-elle les
 lancer avant la fin du classement par rang de traduction (cela ne les retarde pas, mais les mesures de B2 attendront sa version finale) ?

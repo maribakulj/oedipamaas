@@ -42,5 +42,8 @@ vérifiables. Pas de LLM à l'exécution. Tout le travail (docs, commits, PR) es
 - **Les décisions de la propriétaire ne sont prises par aucun agent.** On les formule, avec leurs options.
 - **Aucune information personnelle de la propriétaire** dans une requête extérieure. Aucun identifiant de modèle dans
   les fichiers du dépôt, hormis le frontmatter des agents et le journal des délégations.
-- **Commits :** un message en français. Les **PR :** un corps en français, avec la mention « Ne pas fusionner
-  automatiquement ». **Fusions :** des commits de fusion, avec un contrôle de la CI après chacune.
+- **Commits :** un message en français. Les **PR :** un corps en français. **Intégration** (INT-20b du registre) : une PR
+  est fusionnée dès que ses tests passent sur `main` à jour, que la revue nécessaire est faite sans point bloquant, que
+  les invariants et décisions sont respectés et que ses résultats et limites sont documentés ; elle ne reste ouverte que
+  pour une raison explicite. L'intégration est centralisée dans un seul fil. **Fusions :** des commits de fusion, avec
+  un contrôle de la CI de `main` après chacune.

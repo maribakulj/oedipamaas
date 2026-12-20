@@ -811,3 +811,57 @@ Détail : `/home/user/scratch/prolog-engineer_lot3/` (`RAPPORT.md`, `comparaison
 - Le détecteur nomme la perte par préposition et par rôle ; il ne dit rien du type sémantique du complément (temps, circonstance : « at night », « in a dream »), ni de la classe de la préposition (générique, topologique, position
   relative) : ces classes servent à une future règle qualifiée (F-33 (a)), qui n'est pas ouverte ici.
 - La classe « relation généralisée » est proposée pour la prochaine révision de TYPOLOGIE.md (P7 par analogie, avec P18 « identité indue »).
+
+## 12. C24 : la parenthèse non classée d'une ligne `gabarit` (chantier A)
+
+Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, approuvée, qui répond à l'écart signalé par l'étude du lot 4 (`SPEC_LOT4.md`, § 4 « Écart hors du lot » et § 9, E-3 ; copie
+de référence sous `/home/user/donnees/etudes/lot4_f4_2012/`). Comme aux lots précédents, la correction **ajoute une raison** : elle ne modifie ni Q_s, ni Q_n, ni le type, ni la famille, et
+n'emploie pas K.
+
+### 12.1 Le constat
+
+La garde `requetes_iconclass:parentheses_non_lues/3` (§ 4 : « parenthèses non lues ») ne s'appliquait qu'aux branches `scene` et `classe`. Sur l'index de la base construite sur main `b4c6dae`
+(81 394 lignes), des lignes `compilee` portent une parenthèse non classée (`facultatif(C)` dans la partie 1 lue du libellé) dont les mots ne sont lus par aucune branche, parce que la
+grammaire des libellés l'exige (`definitions:mots_de_parenthese/3` donne au moins un mot) :
+
+| type | en | fr |
+|---|---|---|
+| `gabarit` | 14 | 17 |
+| `individu` | 22 | 30 |
+| `recit` | 8 | 27 |
+
+Exemple : 92N18(FORK) fr, « attributs de Pluton : fourche (à deux pointes) » : Q_s = `fourche` ET `attribut`, sans « à deux pointes ». La liste de ces lignes, figée avant l'implémentation
+(`/home/user/donnees/etudes/c24_2012/C24_candidats.tsv`, 120 lignes), est celle que la base redonne.
+
+### 12.2 La règle
+
+C24 est évaluée dans `fidelite:corriger_lot3/2`, après C20 et C21, sur les seules lignes de type `gabarit` (`ligne_c24/2`), avec la règle de ligne commune aux lots 2 et 3
+(`ligne_a_raisons/3` : une `compilee` qui reçoit la raison devient `partielle` et perd la note `recuperee(_)` ; une `partielle` ou une `non_prise_en_charge` à requête la reçoit sans changer
+de statut ; une ligne sans suffisante est rendue telle quelle). Pour chaque `facultatif(C)` de la partie 1 lue de (notation, langue) dont `definitions:mots_de_parenthese(Langue, C, Mots)` donne
+au moins un mot, la raison `parenthese_non_lue(C)` est ajoutée : la même forme que dans `scene` et `classe`. Sans partie 1 lue, une parenthèse sans mot, une parenthèse d'une autre partie
+(la garde ne lit que la partie 1) ou de l'autre langue : aucune raison. L'exception ou l'échec du détecteur est une raison (`detecteur_en_erreur(c24, E)`, `detecteur_en_echec(c24)`), comme aux lots 2 et 3.
+
+Choix de câblage : C24 est dans `corriger_lot3/2` (donc au même endroit que C20 et C21 : `compiler_avec_voisins/3` et `compiler_tout.pl`) et non dans la branche `gabarit` de `compiler_/7`. Le
+détecteur lit la ligne (type, statut) et sa partie lue, ce que fait le lot 3 ; la garde de `scene` et `classe` reste dans `compiler_/7`. Elle n'est pas dans `detecteur_lot3/3` (ni dans
+`detecteurs_lot3/1`) parce que ces détecteurs ne reçoivent pas le type de la ligne ; elle n'a pas d'interrupteur.
+
+### 12.3 `individu` et `recit` : non touchés, à examiner
+
+Les types `individu` et `recit` ne sont pas corrigés : la description n'y est qu'une compatibilité (`FONDEMENTS.md`, § 3.2) et l'omission d'une parenthèse y est peut-être légitime. Leurs 22 en,
+30 fr et 8 en, 27 fr lignes (§ 12.1) restent `compilee` ; le point est à examiner (décision de l'orchestrateur ou de la propriétaire). Les tests gardent l'absence de régression : une ligne
+`individu` ou `recit` n'est pas modifiée.
+
+### 12.4 Tests et limites
+
+`tests/plunit/test_c24_parenthese_gabarit_spec.pl` (écrit avant l'implémentation, d'après la spécification) : des lignes écrites à la main, des générateurs à graine, la liste figée, l'index
+complet et le chemin `compiler_avec_voisins/3` (les groupes qui demandent la base sont sautés sans `OEDIPAMAAS_BASE`). Limite : la garde est celle de scene et classe, la partie 1 seule ; les mots
+de la parenthèse ne sont pas lus, la raison dit seulement qu'ils ne le sont pas.
+
+### 12.5 Interaction avec C14 (adjudication de l'orchestrateur, 20/12)
+
+C24 s'applique après C14. Une ligne `gabarit` que C14 seule faisait passer de `compilee` à `partielle` peut désormais être
+`partielle` sans registre, par C24 : c'est le cas, et le seul, de `25F72(SQUID)` fr (« + apothéose, déification »). Elle
+n'est plus comptée comme un passage dû à C14 (40 passages au lieu de 41 ; 39 au lieu de 40 sur l'ancien ensemble) ; avec
+le registre, elle garde la raison de C24 et reçoit en plus celle de C14. `tests/plunit/test_defauts_ressource.pl` le
+vérifie ligne à ligne, avec l'ancien et le nouveau compte. La règle « une compilation déjà partielle est inchangée,
+raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un détecteur postérieur s'ajoutent.

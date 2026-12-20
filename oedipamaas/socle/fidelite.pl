@@ -19,6 +19,8 @@
                                      génitif lu comme identité, absolue lue comme apposition, repère temporel perdu, adversaire mal rattaché
       C20, C21   corriger_lot3/2     (sur l'ensemble, après le lot 2) la relation généralisée en rôle : une préposition de lieu_case/1 ou d'instrument_case/1 effacée par
                                      role(_, lieu|instrument, _) (relation_generalisee(Prep, Role) ; C21 derrière l'interrupteur interrupteur_detecteur(c21, _))
+      C24        corriger_lot3/2     (dans le même prédicat, après C20 et C21, sur les seules lignes de type gabarit) la parenthèse non classée dont les mots ne sont pas lus :
+                                     parenthese_non_lue(C), la garde de requetes_iconclass:parentheses_non_lues/3 étendue au gabarit
     et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
     de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
     se trouvent leurs données ; leurs énoncés sont donnés ci-dessous avec les autres.
@@ -168,7 +170,8 @@
                       position_de_variable/3, atomes_sans_position/2,
                       corriger_lot3/2, raisons_lot3/4, relation_generalisee_lieu/4, relation_generalisee_instrument/4,
                       relation_generalisee_lieu_sur/3, relation_generalisee_instrument_sur/3,
-                      detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2 ]).
+                      detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2,
+                      parenthese_gabarit_non_lue/4 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -1140,7 +1143,29 @@ raisons_lot3(N, L, F, Rs) :-                                                   %
 corriger_lot3(Cs0, Cs) :-
     must_be(list, Cs0),
     detecteurs_lot3(_),                                                        % l'état de chaque interrupteur est contrôlé avant toute ligne
-    maplist(ligne_a_raisons(raisons_lot3), Cs0, Cs).
+    maplist(ligne_a_raisons(raisons_lot3), Cs0, Cs1),
+    maplist(ligne_c24, Cs1, Cs).                                               % C24 : après C20 et C21, sur les lignes gabarit
+
+% --- C24 : la parenthèse non classée d'une ligne gabarit (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 12) ---------------------------------------------------------------
+%
+% La garde de requetes_iconclass:parentheses_non_lues/3 (scene, classe) : une parenthèse en minuscules exigée par la grammaire des libellés (facultatif(C) dans la partie 1 lue) dont
+% definitions:mots_de_parenthese/3 donne au moins un mot n'est pas lue par la branche gabarit de la compilation. La raison parenthese_non_lue(C) est ajoutée (même forme qu'en scene et classe) ;
+% la règle de ligne est celle des lots 2 et 3 (ligne_a_raisons/3) : une compilee qui la reçoit devient partielle, une partielle ou une non_prise_en_charge à requête la reçoit sans changer de statut,
+% une ligne sans suffisante est rendue telle quelle. Q_s, Q_n, type et famille ne changent pas. Seul le type gabarit est touché : individu et recit (une compatibilité, FONDEMENTS § 3.2) ne le sont pas.
+% Pas d'interrupteur ni de ligne dans detecteur_lot3/3 : C24 est conditionnée au type de la ligne, que raisons_lot3/4 ne reçoit pas.
+ligne_c24(C0, C) :-
+    C0 = compilation(_, _, gabarit, _, _, _, _, _), !,
+    ligne_a_raisons(raisons_c24, C0, C).
+ligne_c24(C, C).
+
+raisons_c24(N, L, F, Rs) :- detecter_lot2(c24, parenthese_gabarit_non_lue, N, L, F, Rs).
+
+% parenthese_gabarit_non_lue(+N, +L, +F, -Raisons) : un parenthese_non_lue(C) par facultatif(C) de la partie 1 lue de (N, L) dont la parenthèse a des mots ; [] sans partie 1 lue.
+parenthese_gabarit_non_lue(N, L, _, Rs) :-
+    must_be(oneof([en, fr]), L),
+    (   libelles_lus:partie(N, L, 1, _, _, Ms, _) -> true ; Ms = [] ),
+    findall(parenthese_non_lue(C), ( member(facultatif(C), Ms), definitions:mots_de_parenthese(L, C, [_|_]) ), Rs0),
+    list_to_set(Rs0, Rs).
 
 % atomes_sans_preposition(+Compilations, -Comptes) : la trace comptée des atomes role(_, Role, _) dont la préposition source n'est pas trouvée (aucune raison n'est émise pour eux), pour les détecteurs actifs,
 % sur les lignes à suffisante (compilee, partielle, non_prise_en_charge) : Comptes = [Statut-Role-Cause-N, ...], Cause = introuvable, ou sans_lecture (la ligne n'a pas de lecture : le détecteur

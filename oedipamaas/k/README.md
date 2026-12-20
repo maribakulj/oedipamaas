@@ -129,6 +129,13 @@ invisibles ne suffit pas : un mot qui a un sens attesté et d'autres sens propos
    clé dont un `designe` est retiré n'a aucun `exhaustif(designe)` visible. Aucune source n'est déclarée à ce jour (le choix d'une source en production revient à la propriétaire, P-1) : rien n'est
    émis sur les K actuels, et un K compilé laisse la désignation supposée.
    INV-K5 : aucun alias certain entre deux individus certainement distincts.
+   **Les relations d'individus suivent le mode (Q-A1 (a), 19/12).** En `attestees_seules`, seuls les alias et distinctions attestés et non contestés sont émis. En `complet`, les alias,
+   distinctions (`alias_k`, `distincts_k`, `distinction_individus_k`) proposés ou contestés le sont aussi, de fondement `hypothese(connaissance_non_attestee | connaissance_contestee, prov_k(...),
+   conditions(toutes, Perimetre))`, groupé par fait ; une relation rejetée n'est jamais compilée. Un alias non certain entre deux individus certainement distincts est admis (le conflit reste dans K,
+   neutralisé par le noyau ; INV-K5 ne porte que sur les alias certains). Compteurs du manifeste : `compiler_alias` et `compiler_distincts` (tous les faits émis), `compiler_alias_non_certains` et
+   `compiler_distincts_non_certains` (ceux de fondement `hypothese` ; 0 en `attestees_seules`), `compiler_relations_d_individus_non_attestees` (relations non attestées rencontrées, émises ou non).
+   **Limite (G-3) :** le format `individu(Id, Source, Noms)` n'a pas de statut par nom ; aucune désignation proposée ou contestée n'est constructible, et les `designe_k` restent tous attestés. Une
+   désignation non attestée demandera une extension du format de configuration, à décider avant la campagne B si elle en a besoin.
 5. **La langue d'une lexicalisation est gardée** (`lexicalisation_k/7`), et l'inventaire est **par langue** (E1, NOYAU_0_4.md) : l'union des langues de 0.3 est
    abandonnée. Le rapport compte, par langue, les retenus et les (langue, clé) que E1 libère.
 6. **Le manifeste et `K:version/1` portent le mode et l'usage.** Le mode est lu dans le manifeste, et un mode inconnu est refusé.

@@ -338,6 +338,24 @@ doute. Ces décisions sont de rédaction ou de sûreté. Le seul point qui relè
     spécification de la campagne A est donc **fausse** ; F2-P1 (iv) (INC-5 sous un conflit direct isolé) tient. La limite B5
     (nœud intermédiaire) et ce déblocage d'INC-6 sont détectés par preuve par le critère C_E de l'étude (polynomial, lu dans
     la preuve et K). Leur traitement (exploitabilité) est une question pour la propriétaire (QB5-1, QB5-2).
+  - **Garde C_E en sortie (décision de la propriétaire du 20/12, registre de décisions, section XIV ; `oedipamaas/socle/alias_refutes.pl`).** La
+    garde couvre le déblocage d'INC-6 **par une arête réfutée** (un fait `alias(A, B)` non certain dont les extrémités sont certainement
+    distinctes), et la limite B5 passant par une telle arête, **pour les conclusions établies sans hypothèse** : un code `etabli` dont toutes
+    les preuves rendues sont acceptées sous K et rejetées, pour la seule raison `incompatibilites`, sous K⁻ (K privé de ses alias réfutés)
+    est `exploitable: false`, raison « alias réfuté : ... » (`docs/USAGES_SORTIE.md`). C'est une qualification de sortie : **aucun
+    changement du noyau** (satisfaction, certification, INC-5, INC-6, B5, F-26) ; le vérificateur indépendant rejoue la preuve sous K⁻,
+    sans quatrième écriture d'INC-5 ni d'INC-6. **Formes non couvertes, déclarées** (revue sémantique du 20/12, cas exécutés ; mesurées par la
+    famille F8i du générateur, amendement de la campagne A, version 2) :
+    - **X1, le chemin réfuté sans arête réfutée** (p ~ m ~ q, `distincts(p, q)`, aucune arête réfutée : K = K⁻) : il touche INC-5 (la limite
+      B5) **et** INC-6 ; il lève INC-6 et donne `etablie`, exploitable, jusqu'à une conclusion à vérité vide (O2 : aucun monde admissible),
+      sans que la garde, ni C_E, C_X, C_C ni INC-6 « par arête » (outil `outils/diagnostic_b5`) le voient : seule la colonne
+      `inc6_composante_contaminee` de l'outil (diagnostic, sur-approximante) le signale ;
+    - **X2, un chemin réfuté resté dans K⁻ à côté d'une arête réfutée** (K ≠ K⁻) : une preuve acceptée sous K⁻ peut encore dépendre du chemin
+      réfuté ; la garde y lit une preuve « indépendante » et le code reste exploitable ;
+    - les conclusions sous hypothèses (lot 2 : diagnostic seulement, les garanties de l'étude B5 ne s'y étendent pas) ;
+    - l'absence d'une preuve indépendante non rendue (le critère dit « non observée », non « absente »).
+    Étendre la garde en production à X1 et X2 (par un critère sur-approximé, de composante) relève d'une **décision de la propriétaire**
+    (soumise ; registre, section XIV) : aucun agent ne la prend.
   - Traiter le conflit dans K (refuser ou reclasser un alias non certain qui contredit un `distincts` certain, option
     (c)) touche la politique de K : question pour la propriétaire, au bilan numéroté.
 - **B2, critères des comparaisons (tests/test_oracle.py).**

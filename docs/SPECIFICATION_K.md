@@ -519,6 +519,10 @@ Un second mode, **`complet`**, rend visibles toutes les relations non rejetées,
 (`K:fondement/2` : `attestee`, `postulat` ou `hypothese(Nature, Provenance, conditions(Langue, Perimetre))`).
 - **Le rejet** n'est compilé que comme trace (`sans_appui_k/6`). Une relation contestée est visible, de nature
   `connaissance_contestee`, et cite les jugements qui se contredisent.
+- **Les alias et les distinctions d'individus** non rejetés (Q-A1 (a), 19/12) sont compilés en `complet` (`alias_k/5`, `distincts_k/5`, `distinction_individus_k/5`), proposés ou contestés, avec leur
+  fondement `hypothese(connaissance_non_attestee | connaissance_contestee, ...)` ; en `attestees_seules`, seuls les attestés et non contestés le sont. Un alias non certain entre deux individus certainement
+  distincts est admis (INV-K5 ne porte que sur les alias certains). **Limite (G-3) :** `individu(Id, Source, Noms)` n'a pas de statut par nom : aucune désignation (`designe_k`) proposée ou contestée n'est
+  constructible, toutes restent attestées ; une désignation non attestée demandera une extension du format de configuration, à décider avant la campagne B si elle en a besoin.
 - **Un sens ouvert** (une entrée sans lexicalisation non rejetée, un sens hors de l'extrait) est le nœud `ouvert(Id)` : il
   est visible (`ouvert_k/6`), de fondement `connaissance_non_attestee`, sans aucun pas (`sous`, `inclus`), et compte dans l'inventaire.
 - **Le fondement d'un fait porté par plusieurs relations** suit NOYAU_0_4.md, § 1.2. Un postulat complet du K nommé fonde son

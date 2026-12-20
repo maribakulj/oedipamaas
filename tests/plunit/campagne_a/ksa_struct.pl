@@ -12,6 +12,11 @@
       ksa_bornes(+Marques, +LT, +LQ, +Graphe, +Requete, -Depassements)   les bornes du fragment d'O2 (§ 3.1)
       ksa_flags(+Famille, +Marques, +LT, +LQ, +Graphe, +Requete, -Flags)  les mécanismes présents dans le cas (atomes triés)
       ksa_mecanismes_vises(+Famille, -Flags)     les mécanismes que la famille doit déclencher dans ≥ 5 % de ses cas (§ 3.1)
+      ksa_chemin_refute_restant(+Marques)        K⁻ (K sans les arêtes réfutées) garde un chemin d'alias entre deux classes certainement distinctes :
+                                                 les formes X1 (aucune arête réfutée : K = K⁻) et X2 (à côté d'une arête réfutée) de la revue du 20/12,
+                                                 que la garde C_E ne couvre pas (L-INC6, limite déclarée)
+      ksa_verite_vide_structurelle(+Marques, +LT, +Graphe)   aucun monde admissible (Adm vide : K et graphe, jamais la requête), lu sur les seuls faits
+                                                 certains (la lecture d'O2 : un alias non certain n'est pas une contrainte)
 
     La COUVERTURE d'une famille est la part des cas tirés qui portent chaque mécanisme visé : elle ne dépend d'aucune sortie du noyau
     (§ 3.1 : « jamais d'après les sorties du noyau »). Ce sont donc des mécanismes STRUCTURELS : « un conflit F-2 existe » est exact ;
@@ -19,12 +24,14 @@
     liés par un alias quelconque ou par une même classe d'alias certains, avec un distincts demandé) ; « une combinaison nulle existe »
     est évalué par un calcul propre à ce module, restreint au motif de F9 (une entité, les appuis par clé, R1 sous clôture certaine). Le
     nombre de cas où le noyau CHANGE de statut ou rend une incomplétude est une mesure du lot A7, pas une couverture de générateur.  */
-:- module(ksa_struct, [ ksa_conflits/2, ksa_invalidite/3, ksa_bornes/6, ksa_flags/7, ksa_mecanismes_vises/2,
-                        ksa_classe_certaine/3, ksa_dom/4, ksa_etat_cloture/4, ksa_atomes_requete/2, ksa_cle_nom_graphe/2 ]).
+:- module(ksa_struct, [ ksa_conflits/2, ksa_invalidite/3, ksa_bornes/6, ksa_bornes_famille/7, ksa_flags/7, ksa_mecanismes_vises/2,
+                        ksa_classe_certaine/3, ksa_dom/4, ksa_etat_cloture/4, ksa_atomes_requete/2, ksa_cle_nom_graphe/2,
+                        ksa_chemin_refute_restant/1, ksa_verite_vide_structurelle/3 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(yall)).
 :- use_module(library(aggregate)).
+:- use_module(library(ordsets)).
 :- use_module(ksa_k).
 
 % =====================================================================================================================
@@ -106,6 +113,48 @@ sans_marque([X|Xs], M, Ys) :- ( X == M -> Ys = Ys1 ; Ys = [X|Ys1] ), sans_marque
 separees(Ds, CU, CV) :-
     member(A-B, Ds), ( memberchk(A, CU), memberchk(B, CV) ; memberchk(B, CU), memberchk(A, CV) ), !.
 
+% Un chemin réfuté qui reste dans K⁻ : K⁻ = K sans les arêtes d'alias non certaines réfutées (les conflits ci-dessus) ; il reste un chemin d'alias
+% (certains ou non) entre deux classes d'alias certains que séparent un distincts certain. Sans arête réfutée (conflits = []), K = K⁻ : c'est la forme X1
+% de la revue du 20/12 (p ~ m ~ q, distincts(p, q)) ; avec une arête réfutée à côté, la forme X2.
+ksa_chemin_refute_restant(Marques) :-
+    ksa_visibles(complet, Marques, Vis),
+    ksa_conflits(Marques, Cs),
+    paires_alias(Vis, _, Tous),
+    findall(U-V, member(conflit(U, V, _), Cs), Retires),
+    findall(A-B, ( member(A-B, Tous), \+ arete_retiree(Retires, A, B) ), Reste),
+    distincts_certains(Vis, Ds),
+    member(A1-B1, Ds), ksa_classe_certaine(Reste, A1, Comp), memberchk(B1, Comp), !.
+arete_retiree(Retires, A, B) :- ( memberchk(A-B, Retires) ; memberchk(B-A, Retires) ), !.
+
+% La vérité vide lue sur la structure : Adm_Π(V, G) est vide, ce qui ne dépend que de K et du graphe (jamais de la requête). Lecture d'O2 : un alias non certain est une
+% proposition sans contrainte ; seuls les faits certains contraignent les mondes (les classes d'alias certains sont des personnes, un distincts certain en sépare
+% deux). Le graphe est celui de F8i : deux entités e1 et e2 distinctes (distinct(e1, e2)), chacune nommée par une ou plusieurs clés closes certainement. Une entité
+% est portée par une personne qui porte chacune de ses clés, c'est-à-dire contient un individu (c) de chaque clé ; les personnes de e1 et de e2 sont distinctes. Adm est
+% vide si aucun choix de candidats ne convient : pour chaque entité, les classes choisies ne sont séparées deux à deux par aucun distincts certain (elles fusionnent
+% en une personne), et les classes de e1 et celles de e2 n'ont aucune classe commune (sinon la même personne porte les deux entités). Échoue pour tout autre graphe
+% (aucun mot n'est dit) et si une clé n'est pas close certainement (une personne hors du domaine peut alors la porter).
+ksa_verite_vide_structurelle(Marques, LT, Graphe) :-
+    ksa_visibles(complet, Marques, Vis),
+    memberchk(distinct(E1, E2), Graphe), E1 \== E2,
+    findall(E, member(entite(E, _, _), Graphe), Es), msort(Es, [_, _]),
+    cles_de_entite(Graphe, E1, Ks1), cles_de_entite(Graphe, E2, Ks2), Ks1 \== [], Ks2 \== [],
+    append(Ks1, Ks2, Ks),
+    forall(member(K, Ks), ( ksa_etat_cloture(Vis, LT, K, Et), cloture_certaine(Et) )),
+    paires_alias(Vis, Certains, _), distincts_certains(Vis, Ds),
+    \+ (   choix_de_classes(Ks1, Vis, LT, Certains, Cl1), compatibles(Ds, Cl1),
+           choix_de_classes(Ks2, Vis, LT, Certains, Cl2), compatibles(Ds, Cl2),
+           \+ ( member(C, Cl1), memberchk(C, Cl2) ) ).
+
+cles_de_entite(Graphe, E, Ks) :-
+    findall(K, ( member(nom(_, E, Nom, _), Graphe), ksa_k:ksa_cle_de_nom(Nom, K) ), Ks0), sort(Ks0, Ks).
+% un candidat par clé : sa classe d'alias certains
+choix_de_classes([], _, _, _, []).
+choix_de_classes([K|Ks], Vis, LT, Certains, [Cl|Cls]) :-
+    ksa_dom(Vis, LT, K, D), member(I, D), ksa_classe_certaine(Certains, I, Cl),
+    choix_de_classes(Ks, Vis, LT, Certains, Cls).
+% aucune distinction certaine entre deux des classes choisies (elles forment une seule personne)
+compatibles(Ds, Cls) :- \+ ( member(C1, Cls), member(C2, Cls), C1 @< C2, separees(Ds, C1, C2) ).
+
 % =====================================================================================================================
 % Les préconditions d'un K, d'après sa structure
 % =====================================================================================================================
@@ -145,6 +194,15 @@ ksa_bornes(Marques, LT, LQ, Graphe, Requete, Depassements) :-
     length(Ids, NI), length(Es, NE), length(Cles, NC), length(Langues, NL),
     findall(Dep, ( member(Nom-N-Max, [identifiants-NI-6, entites-NE-3, cles-NC-4, langues-NL-2, atomes_de_requete-NA-3]),
                    N > Max, Dep = depasse(Nom, N, Max) ), Depassements).
+% Les bornes d'une famille. Toutes les familles ont les bornes ci-dessus, sauf une dérogation DÉCLARÉE : les requêtes de F8i au motif Q6
+% (nom(x, A), nom(x, B), nom(y, C), distincts(x, y) : l'amendement du 20/12, § 2.5 et § 3.1) ont quatre feuilles, et la borne de § 3.1 en compte trois.
+% L'amendement dit « bornes du fragment d'O2 inchangées » et impose ce motif : la dérogation (4 atomes pour F8i seulement) est celle de l'étude B5 (O2 appelé
+% avec atomes_requete = 4) ; ksa_bornes/6 ne change pas. À confirmer par l'orchestrateur (rapport de tests_ce).
+ksa_bornes_famille(Fam, Marques, LT, LQ, Graphe, Requete, Depassements) :-
+    ksa_bornes(Marques, LT, LQ, Graphe, Requete, Dep0),
+    (   Fam == f8i -> exclude([D]>>( D = depasse(atomes_de_requete, 4, 3) ), Dep0, Depassements )
+    ;   Depassements = Dep0 ).
+
 ids_du_fait(designe(_, _, I), [I]).
 ids_du_fait(alias(A, B), [A, B]).
 ids_du_fait(distincts(A, B, _), [A, B]).
@@ -165,6 +223,8 @@ ksa_mecanismes_vises(f7, [cloture_attestee, cloture_postulee, cloture_mixte, des
                           requete_documentaire, postulat_faux_possible]).
 ksa_mecanismes_vises(f8, [conflit_direct, conflit_chemin, conflit_conteste, inc6_alias_refute, inc6_identite_certaine, requete_inc5,
                           requete_d26, requete_nom_seule_avec_conflit, distincts_non_certain_contre_alias_certain, sans_conflit]).
+ksa_mecanismes_vises(f8i, [conflit_direct, conflit_chemin, direct_par_pas_certain, individu_commun_non_vide, sans_conflit, requete_deux_variables,
+                           requete_une_variable, seconde_entite_a_deux_individus, chemin_refute_sans_arete, chemin_refute_avec_arete, verite_vide]).
 ksa_mecanismes_vises(f9, [combinaison_nulle_structurelle, echappatoire_par_la_cle, sans_cloture_certaine, cloture_postulee, motif_f26]).
 ksa_mecanismes_vises(f10, [inv_k5, inv_x1, fondement_absent, fondement_multiple, deux_preconditions]).
 
@@ -299,6 +359,25 @@ inc6_peut_mordre(Vis, LT, Graphe, Requete, Mode) :-
     ksa_classe_certaine(Tous, I, KI),
     (   CI == CJ -> Mode = inc6_identite_certaine
     ;   memberchk(J, KI) -> Mode = inc6_alias_refute ), !.
+
+% --- F8i (KSA-4) -----------------------------------------------------------------------------------------------------
+% les mécanismes sont lus sur la structure du cas (jamais sur le noyau) : les conflits F-2, un alias non certain vers un individu en plus dans les deux clôtures
+% (i_r : mondes non vides), un alias certain sur le côté d'un conflit direct, la forme de la requête, la seconde entité à deux individus
+flag(f8i, Vis, Marques, LT, _, Graphe, Requete, F) :-
+    ksa_conflits(Marques, Cs),
+    (   Cs == [], F = sans_conflit
+    ;   member(conflit(_, _, direct), Cs), F = conflit_direct
+    ;   member(conflit(_, _, chemin), Cs), F = conflit_chemin
+    ;   member(conflit(_, _, direct), Cs), member(att(alias(_, _), _), Vis), F = direct_par_pas_certain
+    ;   ksa_cle_nom_graphe(Graphe, nm(_, _, _, CA)), ksa_cle_nom_graphe(Graphe, nm(_, _, _, CB)), CA @< CB,
+        ksa_dom(Vis, LT, CA, DA), ksa_dom(Vis, LT, CB, DB), ord_intersection(DA, DB, Commun), Commun = [_, _|_], F = individu_commun_non_vide
+    ;   atomes_nom(Requete, As), findall(X, member(nom(X, _), As), Xs0), sort(Xs0, Xs), Xs = [_, _|_], F = requete_deux_variables
+    ;   atomes_nom(Requete, As2), findall(X, member(nom(X, _), As2), Xs1), sort(Xs1, [_]), F = requete_une_variable
+    ;   member(entite(E2, _, _), Graphe), E2 \== e1, ksa_cle_nom_graphe(Graphe, nm(_, E2, _, C2)),
+        ksa_dom(Vis, LT, C2, D2), D2 = [_, _|_], F = seconde_entite_a_deux_individus
+    ;   Cs == [], ksa_chemin_refute_restant(Marques), F = chemin_refute_sans_arete
+    ;   Cs \== [], ksa_chemin_refute_restant(Marques), F = chemin_refute_avec_arete
+    ;   ksa_verite_vide_structurelle(Marques, LT, Graphe), F = verite_vide ).
 
 % --- F9 --------------------------------------------------------------------------------------------------------------
 flag(f9, Vis, _, LT, LQ, Graphe, Requete, F) :-
