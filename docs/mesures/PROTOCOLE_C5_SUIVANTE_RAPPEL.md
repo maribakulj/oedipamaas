@@ -179,15 +179,23 @@ Une cellule de moins de 20 couples jugés est publiée avec son intervalle et sa
 Le rappel est la part des codes qu'un texte justifie et que le moteur produit. Il se mesure par deux instruments
 complémentaires, puis chaque omission est attribuée à une étape.
 
-### 10.1 R-A : banc de développement (déterministe)
+### 10.1 R-A : instruments déterministes (révisé le 20/12)
 
-- 216 cas, 1 494 textes, référence de développement v3.2 (SHA-256 `6c7e243d…`). Chaque paire de référence `etablie` ou
-  `etablie_sous_hypotheses` fournit un code attendu pour son texte.
-- Chaque texte est soumis au **codage libre** de chaque état (et non plus seulement à la requête fermée, comme en
-  `mesure_noyau04_6f09031`). Un code attendu est **retrouvé** si le codage libre le produit, quel que soit le statut ;
-  **retrouvé en amont** si le moteur produit un ancêtre strict ; **omis** sinon.
-- Ce banc est construit : son rappel ne s'étend pas à une population. Il sert à attribuer les omissions et à suivre les
-  états.
+Le projet 0.1 prévoyait un code attendu par paire du banc de développement. C'était une erreur : les définitions de ce
+banc sont inventées et n'ont pas de notation Iconclass (`docs/BANCS_PHASE1.md` ; `outils/bancs/adaptateur_scene.pl`).
+R-A se fait donc avec deux instruments, sans annotation :
+
+- **R-A1, fiches de P-comp.** Chaque texte positif de P-comp a été écrit pour une fiche qui porte une notation. Cette
+  notation est le code attendu, **sous l'hypothèse déclarée** que le texte positif la justifie (hypothèse non vérifiée ;
+  R-B la contrôle sur son échantillon). Un code attendu est **retrouvé** si le codage libre de l'état le produit, quel
+  que soit le statut ; **retrouvé en amont** si un ancêtre strict est produit ; **omis** sinon. Les sorties de E0 à E7
+  existent : aucun nouveau codage n'est nécessaire. L'anglais positif est perdu : R-A1 est français seulement.
+- **R-A2, banc de développement en requête fermée.** 216 cas, 1 494 textes, référence de développement v3.2 (SHA-256
+  `6c7e243d…`). Les omissions de la requête fermée (référence `etablie`, moteur non `etablie`) sont attribuées par les
+  règles 0 à 4 du § 10.3, sur l'état E7 puis sur la tête de `main`, en comparaison des 250 / 238 omissions du bilan 0.4.
+  Il ne mesure pas la sélection du codage libre.
+- Ces instruments sont construits : leur rappel ne s'étend pas à une population. Ils servent à attribuer les omissions
+  et à suivre les états.
 
 ### 10.2 R-B : référence ouverte sur un échantillon de textes
 
