@@ -18,6 +18,10 @@ Aucun fichier du moteur n'est modifié ; la variante « qlf absent » travaille 
         [--tarif T --devise EUR --date-tarif AAAA-MM-JJ] [--precision P] \
         [--construction-base 'CMD'] [--construction-k 'CMD'] [--essai] [--tolerer-charge]
 
+Relancer seulement l'agrégation sur un dossier de mesures existant (aucun moteur, aucune mesure) :
+
+    outils/comparaisons/mesurer_performances.sh --agreger-seulement DOSSIER      # ou : swipl outils/comparaisons/agreger_mesures.pl DOSSIER
+
 `TEXTES.jsonl` : un document par ligne, au format d'entrée de la commande (`id`, `texte`, `langue`, `genre` facultatif). Variables du moteur
 (`OEDIPAMAAS_UDPIPE`, `OEDIPAMAAS_MODELES`, `OEDIPAMAAS_INDEX_PERIME`, …) transmises telles quelles. Le script refuse de démarrer si la charge de
 la machine dépasse 0,5 (le protocole demande une machine sans autre charge) ; `--tolerer-charge` mesure quand même et marque
@@ -58,6 +62,15 @@ Le tarif est un **paramètre** (`--tarif`, avec `--devise` et `--date-tarif` : i
   indicateur de conteneur. Une mesure dans un conteneur partagé est à marquer comme telle dans le rapport.
 - **Médianes.** Pour chaque grandeur, la médiane des répétitions de la médiane (ou du centile) de chaque répétition, avec minimum et maximum.
 - **Document interrompu** (délai, erreur) : compté à part, jamais dans une médiane.
+
+## Lecture des fichiers volumineux (flux)
+
+`s.jsonl`, la sortie du moteur, pèse plusieurs centaines de Mo (847 Mo pour 400 documents : les preuves en font l'essentiel). L'agrégateur le lit
+**une ligne à la fois** et ne garde par document que ce qu'il emploie : identifiant, erreur, interruption, nombres de codes justifiés, établis et
+exploitables, classes d'usage des exploitables. La comparaison d'identité série/parallèle (I9) se fait ligne à ligne par empreinte (SHA-256 de la ligne
+sans `couts_ms`), sans garder les lignes. Les grandeurs et leurs définitions ne changent pas ; sur l'essai court, `rapport.json` est identique à celui de
+l'ancienne lecture (qui chargeait le fichier entier, et dépassait la pile de 1 Go sur 847 Mo). Les fichiers de mesure par étape, d'entrée et des
+variantes sont petits et restent lus en entier. Test : `tests/test_agreger_mesures.pl`.
 
 ## Fichiers produits sous `--sortie`
 

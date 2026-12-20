@@ -23,6 +23,8 @@ usage : mesurer_performances.sh --base BASE --k DOSSIER_K --textes TEXTES.jsonl 
   --construction-k 'CMD'      la commande qui construit K (idem)
   --tarif T --devise EUR --date-tarif AAAA-MM-JJ   le tarif d'une heure CPU de la machine de référence (paramètre ; sans lui, aucun coût)
   --precision P          la précision (§ 4.1) de la vue, pour le coût par millier de justes estimées
+  --agreger-seulement DOSSIER   ne relance que l'agrégation (agreger_mesures.pl) sur un dossier de mesures existant : ni moteur, ni mesure ;
+                         écrit DOSSIER/rapport.json et DOSSIER/tableau.md (les autres options sont ignorées)
   --essai                un essai court : les 3 premiers textes, une répétition
   --tolerer-charge       ne pas refuser de démarrer quand la machine est chargée (la mesure est alors marquée « machine chargée »)
   Variables transmises telles quelles à la commande (OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES, OEDIPAMAAS_INDEX_PERIME, ...).
@@ -30,6 +32,7 @@ U
 }
 
 REP=3; BLOCS="serie parallele"; PROC="1 2 4"; MAXV=3; DELAIV=600; ESSAI=0; TOLERER=0
+AGREGER=""
 BASE=""; K=""; TEXTES=""; SORTIE=""; CBASE=""; CK=""; TARIF=""; DEVISE=""; DATE_TARIF=""; PRECISION=""
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -39,10 +42,18 @@ while [ $# -gt 0 ]; do
     --construction-base) CBASE="$2"; shift 2;;  --construction-k) CK="$2"; shift 2;;
     --tarif) TARIF="$2"; shift 2;;  --devise) DEVISE="$2"; shift 2;;  --date-tarif) DATE_TARIF="$2"; shift 2;;
     --precision) PRECISION="$2"; shift 2;;  --essai) ESSAI=1; shift;;  --tolerer-charge) TOLERER=1; shift;;
+    --agreger-seulement) AGREGER="$2"; shift 2;;
     -h|--aide) usage; exit 0;;
     *) echo "option inconnue : $1" >&2; usage >&2; exit 2;;
   esac
 done
+if [ -n "$AGREGER" ]; then
+  # seulement l'agrégation : le dossier doit déjà porter une série ; aucune mesure, aucun chargement du moteur
+  command -v swipl >/dev/null || { echo "swipl absent" >&2; exit 2; }
+  [ -d "$AGREGER/serie_r1" ] || { echo "pas de serie_r1 sous $AGREGER : rien à agréger" >&2; exit 2; }
+  export LANG=C.UTF-8
+  exec swipl "$ICI/agreger_mesures.pl" "$AGREGER"
+fi
 for v in BASE K TEXTES SORTIE; do [ -n "${!v}" ] || { echo "--${v,,} est requis" >&2; usage >&2; exit 2; }; done
 [ -d "$BASE" ] || { echo "base introuvable : $BASE" >&2; exit 2; }
 [ -d "$K" ] || { echo "K introuvable : $K" >&2; exit 2; }

@@ -14,8 +14,16 @@
     Le temps CPU d'un document est celui de son enregistrement « document » (lecteur, noyau, sélection, hors étapes) PLUS sa part de
     l'analyseur (cpu_prolog_s + cpu_enfants_s du lot de sa langue, divisé par le nombre de ses textes) ; de même pour le temps de mur.
     Un document interrompu (interruption, erreur) est compté à part et n'entre dans aucune médiane. Les médianes sont celles des
-    répétitions de la médiane (ou du centile) de chaque répétition, avec leur étendue (minimum, maximum).  */
+    répétitions de la médiane (ou du centile) de chaque répétition, avec leur étendue (minimum, maximum).
+    Lecture en flux : s.jsonl (la sortie du moteur, plusieurs centaines de Mo pour 400 documents) est lu une ligne à la fois ; de chaque
+    ligne on ne garde que ce que l'agrégation emploie (document, erreur, interruption, comptes de codes justifiés, établis, exploitables,
+    classes d'usage), jamais les preuves. La comparaison série/parallèle compare, ligne à ligne, des empreintes (SHA-256 de la ligne
+    sans couts_ms) sans garder les lignes. Les grandeurs et leurs définitions sont inchangées.
+    On peut ne relancer que l'agrégation sur un dossier de mesures existant : swipl agreger_mesures.pl DOSSIER (ou, par le shell,
+    mesurer_performances.sh --agreger-seulement DOSSIER).  */
+:- if(\+ current_prolog_flag(agreger_mesures_sans_main, true)).    % le drapeau : charger le fichier sans lancer main (tests plunit)
 :- initialization(main, main).
+:- endif.
 :- use_module(library(json)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -24,6 +32,8 @@
 :- use_module(library(filesex)).
 :- use_module(library(pairs)).
 :- use_module(library(error)).
+:- use_module(library(assoc)).
+:- use_module(library(sha)).
 :- encoding(utf8).
 
 main([Dossier0]) :- !,
@@ -66,6 +76,19 @@ lignes(S, Ds) :-
     ;   split_string(L, "", " \t", [""]) -> lignes(S, Ds)
     ;   atom_json_dict(L, D, []), Ds = [D|R], lignes(S, R)
     ).
+% Lecture en flux, pour les fichiers volumineux : Pred(+Dict, +Acc0, -Acc) est appelé sur chaque ligne JSON non vide, l'une après
+% l'autre ; seul l'accumulateur survit. Un échec de Pred lève une erreur (aucun échec masqué).
+flux_json(F, Pred, A0, A) :-
+    ( exists_file(F) -> true ; existence_error(file, F) ),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), flux_lignes(S, F, Pred, A0, A), close(S)).
+flux_lignes(S, F, Pred, A0, A) :-
+    read_line_to_string(S, L),
+    (   L == end_of_file -> A = A0
+    ;   split_string(L, "", " \t", [""]) -> flux_lignes(S, F, Pred, A0, A)
+    ;   atom_json_dict(L, D, []),
+        (   call(Pred, D, A0, A1) -> true ; throw(error(echec_de_lecture(F), _)) ),
+        flux_lignes(S, F, Pred, A1, A)
+    ).
 
 repetitions(Dossier, Reps) :-
     findall(N, ( directory_member(Dossier, F, [file_type(directory), matches('serie_r*')]), file_base_name(F, B),
@@ -96,11 +119,11 @@ duree(S, Sec) :-
 serie(Dossier, Par, N, serie(N, Docs, Lot)) :-
     format(atom(Sd), "serie_r~d", [N]), directory_file_path(Dossier, Sd, D),
     directory_file_path(D, 's.jsonl', FS), directory_file_path(D, 's.mesures_etapes.jsonl', FM), directory_file_path(D, 'time.txt', FT),
-    lire_lignes_json(FS, Lignes), lire_lignes_json(FM, Mes), lire_time(FT, Time),
+    resumes_lignes(FS, Resumes, Nl), lire_lignes_json(FM, Mes), lire_time(FT, Time),
     entree_index(Par.entree, Index),
     findall(A, ( member(A, Mes), A.type == "analyseur", A.phase == "lot" ), Anas),
-    findall(Doc, ( member(M, Mes), M.type == "document", document(M, Lignes, Anas, Index, Doc) ), Docs),
-    length(Lignes, Nl), length(Docs, Nd),
+    findall(Doc, ( member(M, Mes), M.type == "document", document(M, Resumes, Anas, Index, Doc) ), Docs),
+    length(Docs, Nd),
     ( Nl =:= Nd, Nd > 0 -> true ; throw(error(incoherent(lignes(Nl), documents(Nd)), _)) ),
     ( member(Ck, Mes), Ck.type == "chargement_k" -> true ; Ck = null ),
     ( member(Ch, Mes), Ch.type == "chargement" -> true ; Ch = null ),
@@ -113,22 +136,33 @@ entree_index(F, Index) :-
     findall(Id-i(La, Ge), ( member(D, Ds), Id = D.id, ( get_dict(langue, D, La) -> true ; La = "inconnue" ),
                             ( get_dict(genre, D, Ge) -> true ; Ge = "inconnu" ) ), Index).
 
-document(M, Lignes, Anas, Index, Doc) :-
-    member(L, Lignes), L.document == M.id, !,
+% les lignes de s.jsonl, lues en flux : assoc Id -> r(Interrompu, Justifiees, Etablis, Exploitables, Classes) de la première ligne de
+% chaque document (seules les grandeurs employées sont gardées, jamais les preuves), et le nombre de lignes
+resumes_lignes(F, Resumes, Nl) :-
+    empty_assoc(A0),
+    flux_json(F, resume_ligne, A0-0, Resumes-Nl).
+resume_ligne(L, A0-N0, A-N) :-
+    N is N0 + 1, Id = L.document,
+    (   get_assoc(Id, A0, _) -> A = A0
+    ;   ( ( L.erreur \== null ; L.interruption \== null ) -> Int = true ; Int = false ),
+        (   is_list(L.codes)
+        ->  aggregate_all(count, ( member(C, L.codes), justifie(C) ), Just),
+            aggregate_all(count, ( member(C, L.codes), etabli(C) ), Etab),
+            aggregate_all(count, ( member(C, L.codes), exploitable(C) ), Expl),
+            findall(Cl-1, ( member(C, L.codes), exploitable(C), Cl = C.usage.classe ), Cls)
+        ;   Just = 0, Etab = 0, Expl = 0, Cls = []
+        ),
+        put_assoc(Id, A0, r(Int, Just, Etab, Expl, Cls), A)
+    ).
+
+document(M, Resumes, Anas, Index, Doc) :-
+    get_assoc(M.id, Resumes, r(Int, Just, Etab, Expl, Cls)),
     ( memberchk(M.id-i(La, Ge), Index) -> true ; La = "inconnue", Ge = "inconnu" ),
     (   member(A, Anas), A.langue == La, A.textes > 0
     ->  AnaP is A.cpu_prolog_s / A.textes, AnaE is A.cpu_enfants_s / A.textes, AnaM is A.mur_s / A.textes
     ;   AnaP = 0.0, AnaE = 0.0, AnaM = 0.0
     ),
     Cpu is M.cpu_s + AnaP + AnaE, Mur is M.mur_s + AnaM,
-    ( ( L.erreur \== null ; L.interruption \== null ) -> Int = true ; Int = false ),
-    (   is_list(L.codes)
-    ->  aggregate_all(count, ( member(C, L.codes), justifie(C) ), Just),
-        aggregate_all(count, ( member(C, L.codes), etabli(C) ), Etab),
-        aggregate_all(count, ( member(C, L.codes), exploitable(C) ), Expl),
-        findall(Cl-1, ( member(C, L.codes), exploitable(C), Cl = C.usage.classe ), Cls)
-    ;   Just = 0, Etab = 0, Expl = 0, Cls = []
-    ),
     Doc = d{id: M.id, langue: La, genre: Ge, cpu: Cpu, mur: Mur, inferences: M.inferences, interrompu: Int,
             etapes: M.etapes, sous: M.sous_etapes, hors: M.hors_etapes, ana_cpu_prolog: AnaP, ana_cpu_ext: AnaE,
             justifiees: Just, etablis: Etab, exploitables: Expl, classes: Cls}.
@@ -257,7 +291,7 @@ section_parallele(Dossier, Series, Sec) :-
     (   Ps == []
     ->  Sec = _{statut: non_mesure, raison: "bloc parallele non demande"}
     ;   Series = [serie(_, Ref, _)|_], length(Ref, NDocs),
-        directory_file_path(Dossier, 'serie_r1/s.jsonl', FRef), lire_lignes_json(FRef, RefLignes),
+        directory_file_path(Dossier, 'serie_r1/s.jsonl', FRef), empreintes_fichier(FRef, RefLignes),
         findall(P-S, ( member(P, Ps), parallele(Dossier, P, RefLignes, NDocs, S) ), Ss),
         % l'efficacité : débit / (débit à un processus × P)
         (   memberchk(1-S1, Ss), D1 = S1.debit_textes_par_heure.mediane, D1 \== null -> Deb1 = D1 ; Deb1 = null ),
@@ -287,17 +321,27 @@ mur_regime(Dr, Mur) :-
     findall(M, ( directory_member(Dr, Fp, [file_type(directory), matches('proc_*')]), directory_file_path(Fp, 's.mesures_etapes.jsonl', Fm),
                  lire_lignes_json(Fm, Ls), member(L, Ls), L.type == "lot_fin", M = L.mur_s ), Ms),
     ( Ms == [] -> existence_error(lot_fin, Dr) ; max_list(Ms, Mur) ).
-% la sortie parallèle (les lignes de tous les processus, sans couts_ms, triées) contre celle de la série
+% la sortie parallèle (les lignes de tous les processus, sans couts_ms, triées) contre celle de la série : comparées par empreinte,
+% ligne à ligne en flux (RefLignes : les empreintes triées des lignes de la série), sans garder les lignes
 identite(Dr, RefLignes, Res) :-
-    findall(L, ( directory_member(Dr, Fp, [file_type(directory), matches('proc_*')]), directory_file_path(Fp, 's.jsonl', Fs),
-                 lire_lignes_json(Fs, Ls), member(L, Ls) ), Ls0),
-    maplist(sans_couts, Ls0, Ls1), msort(Ls1, Par),
-    maplist(sans_couts, RefLignes, RefS), msort(RefS, RefT),
+    findall(Fs, ( directory_member(Dr, Fp, [file_type(directory), matches('proc_*')]), directory_file_path(Fp, 's.jsonl', Fs) ), Fichiers),
+    foldl(ajoute_empreintes, Fichiers, [], Ls1), msort(Ls1, Par),
+    RefT = RefLignes,
     (   Par == RefT -> Res = identiques
     ;   length(Par, Np), length(RefT, Nr), subtract(Par, RefT, Autres),
         length(Autres, Na),
         format(string(Msg), "lignes paralleles : ~d ; lignes de la serie : ~d ; lignes paralleles absentes de la serie : ~d", [Np, Nr, Na]), Res = differentes(Msg)
     ).
+ajoute_empreintes(F, A0, A) :- flux_json(F, empreinte_ligne, A0, A).
+empreinte_ligne(L, A0, [H|A0]) :- empreinte(L, H).
+% les empreintes triées de toutes les lignes d'un fichier (sans couts_ms)
+empreintes_fichier(F, Hs) :- flux_json(F, empreinte_ligne, [], Hs0), msort(Hs0, Hs).
+% l'empreinte d'une ligne : SHA-256 de son écriture canonique, sans couts_ms (les clés d'un dict sont ordonnées de façon
+% déterministe dans le processus, et les deux côtés de la comparaison sont lus par le même processus)
+empreinte(L, Hex) :-
+    sans_couts(L, D),
+    format(string(T), "~k", [D]),
+    sha_hash(T, H, [algorithm(sha256), encoding(utf8)]), hash_atom(H, Hex).
 sans_couts(L, D) :- ( del_dict(couts_ms, L, _, D) -> true ; D = L ).
 
 section_qlf(Dossier, Series, Sec) :-
