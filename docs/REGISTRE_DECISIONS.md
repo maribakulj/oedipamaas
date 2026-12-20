@@ -729,7 +729,8 @@ date (`ORI-20`, `INT-20`…). Pas de nouveaux numéros F-, comme aux § XII et X
   historique, et l'état des questions est tenu ici (« État des questions », en fin de registre).
 
 ### QB5-1. Exploitabilité d'une certification qui dépend d'un alias réfuté
-- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée ; à mettre en œuvre (garde-fou préalable à #65).
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** en cours d'exécution (PR #65) : appliquée aux conclusions
+  établies sans hypothèse ; conclusions sous hypothèses en diagnostic seulement (lot 2).
 - **Options :** (a) C_E ; (b) C_E et C_X (lecture exacte bornée, `indetermine` ⇒ inexploitable) ; (c) C_C (polynomial,
   sur-approximé) ; (d) non, la limite reste déclarée.
 - **Décision :** **(a), C_E.** Une conclusion dont la certification dépend d'un alias réfuté reste accessible, mais n'est
@@ -744,6 +745,14 @@ date (`ORI-20`, `INT-20`…). Pas de nouveaux numéros F-, comme aux § XII et X
   - ajouter les contre-modèles de déblocage direct d'INC-6 (`inc6_direct`, `inc6_direct_non_vide`) à la spécification,
     aux tests ciblés et au générateur F8 ; corriger les propositions réfutées (F2-P1) et les limites déclarées **sans
     modifier rétroactivement les résultats antérieurs**.
+- **Exécution (20/12, #65, commit b27a35e6) :** `oedipamaas/socle/alias_refutes.pl` construit K⁻ (K privé de ses alias
+  réfutés) ; chaque preuve sans hypothèse acceptée sous K est rejouée par le vérificateur sous K⁻. Un code établi dont
+  aucune preuve rendue ne tient sans les alias réfutés devient inexploitable (raison « alias réfuté », relations et
+  provenance visibles). Si des preuves n'ont pas été examinées sous K⁻, la qualification est prudente, et aucune preuve
+  d'absence n'est affirmée. Sans alias réfuté, la sortie est identique octet pour octet. Contre-modèles CF-07 à CF-13,
+  famille f8i, jeu KSA-4. **Limites déclarées non couvertes :** chemin réfuté sans arête réfutée (X1), chemin
+  parallèle (X2). Outil de mesure QB5-2 : `outils/diagnostic_b5`, hors production. Spécifications : archive
+  `donnees/banc-graphes`, `etudes_1912/specs_arbitrages_ca/`.
 
 ### QB5-2. Mesure avant toute modification de B5, d'INC-6 ou de F-26
 - **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
@@ -951,7 +960,8 @@ même quand une décision les traite.
 | L-B2 | (b2) fausse en tranche 2 : `attestees_seules` peut être plus fort que `complet` | CF3-03, noyau et oracle d'accord | Q-A2 (a) : (b2) restreinte |
 | L-INC6c | INC-6 « par couple » n'est pas sûre | CF3-02 | Q-A5 : INC-6 par arête, diagnostic seulement |
 | L-B5 | limite B5 (F2-L1) : un alias proposé que K réfute rend inconditionnelle une conclusion non certifiable sans lui | campagne A ; `docs/mesures/ETUDE_B5_F2L1_1912.md` | QB5-1 (a) ; mesure QB5-2 |
-| L-INC6d | déblocage direct d'INC-6 par un alias réfuté (conflit direct isolé, vérité vide) ; F2-P1 (i) et (ii) réfutées | `inc6_direct`, `inc6_direct_non_vide` (même étude, § 8) | QB5-1 : à ajouter aux limites déclarées, aux tests et au générateur F8 |
+| L-INC6d | déblocage direct d'INC-6 par un alias réfuté (conflit direct isolé, vérité vide) ; F2-P1 (i) et (ii) réfutées | `inc6_direct`, `inc6_direct_non_vide` (même étude, § 8) | QB5-1 : garde-fou C_E et contre-modèles CF-07 à CF-13, f8i (#65) |
+| L-X1X2 | C_E ne couvre ni un chemin réfuté sans arête réfutée (X1) ni un chemin parallèle (X2) | #65, spécification `etudes_1912/specs_arbitrages_ca/` | limites déclarées non couvertes |
 | L-DES | les désignations non attestées ne sont pas représentables : `individu/3` n'a pas de statut par nom | PR #65 | INT-20 : non prises en charge tant que le statut individuel n'est pas représentable |
 | L-O3 | aucune règle O1, O2-r, O3-A n'atteint le seuil strict (borne de Wilson de l'erreur ≤ 5 %) | PR #50 (moitié évaluation) | LEX-20 : « qualifier sans retirer » |
 | L-C5 | les améliorations du noyau, de K et de la compilation ne se traduisent pas encore en précision du codage libre | campagne c5 (#67) | ORI-20 |
