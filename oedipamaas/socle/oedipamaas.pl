@@ -34,6 +34,12 @@
     La politique de préférence entre preuves admissibles : --preference historique (par défaut : le rangement d'avant, inchangé) ou
     rang_traduction_cumule (docs/POLITIQUE_PREFERENCE.md ; elle demande BASE/rangs_sens.pl, contrôlé comme l'index des requêtes :
     index_perime, code 2). Un réglage du lot entier ; versions.preference la dit, avec l'index.
+    Le genre et le mode strict (protocole 1.5 ; docs/INTEGRATION_NOYAU.md, « Protocole 1.5 » ; docs/CHANTIER_R.md, § 4.1) : --strict (lot et
+    --texte) ou l'option de document `options.strict` (booléen, qui l'emporte) ; par défaut, non strict. Le genre `description` est ancré par
+    construction ; `cartel`, `notice`, `savant` demandent l'ancrage dans l'image (une assertion n'y garde la portée `represente` que si le
+    texte la rattache à l'image) ; `inconnu` est lu comme une description, et, en mode strict, comme un genre non descriptif. Chaque ligne du
+    noyau qui a un texte de figure écrit `lecture` {genre, ancrage, strict, marqueurs_sans_portee} (ce dernier : les occurrences d'un marqueur de la liste M qui n'ont ouvert
+    aucune portée). Le récit rapporté (marqueurs_recit.pl) est actif pour tous les genres.
     (ce module est aussi une bibliothèque : analyser_documents/3 est l'ancien chemin T1/T2, inchangé ; commande.pl n'est
     que le point d'entrée)
 */
@@ -42,6 +48,7 @@
                         texte_de_figure/2,     % +Document, -Texte de figure (le chemin du noyau ; échoue s'il n'y en a pas) : F-37
                         declaration_de_titre/2, % +Document, -Déclaration de titre rendue telle quelle (échoue s'il n'y en a pas) : F-37
                         declaration_titre_texte/2, % +Document, -Le texte de genre titre, s'il y a aussi un champ titre et qu'il en diffère : F-37, A1 V3
+                        assertions_de_figure/3, % +Base, +Document, -Assertions : les assertions que le chemin du noyau passe au codage (D0-b, D-r) ; voir sa description
                         main/1,                % +Argv : la commande (socle/commande.pl)
                         charger_requetes/2,    % +Base, -Statut : requetes_index par son .qlf (valide, ou régénéré)
                         controler_index_requetes/1,  % +Base : l'index a été produit par le code chargé, ou refus (index_perime)
@@ -54,6 +61,7 @@
 :- use_module(library(crypto)).
 :- use_module(udpipe).
 :- use_module(interpretation).
+:- use_module(marqueurs_recit).
 :- use_module(assertions).
 :- use_module(library(time)).
 :- use_module(library(prolog_wrap)).
@@ -135,7 +143,7 @@ preparer_t1t2 :-
 usage(Texte) :-
     Texte = "usage : swipl oedipamaas/socle/commande.pl --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)
          [--genre G] [--raisonneur noyau|historique-t1t2] [--k historique|DOSSIER [--k-convention d30] [--k-essai]]
-         [--budget N] [--delai-ms N] [--diagnostic] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
+         [--budget N] [--delai-ms N] [--diagnostic] [--strict] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
        swipl oedipamaas/socle/commande.pl --aide | --version
   --base BASE          le dossier de la base compilée (obligatoire)
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
@@ -164,12 +172,15 @@ usage(Texte) :-
                        un code peut passer entre complet et incomplet (§ 6.3 du document). Elle demande l'index BASE/rangs_sens.pl (refus index_perime, code 2, s'il manque
                        ou s'il n'est pas celui du code chargé). Le noyau seulement. versions.preference la dit
   --diagnostic         ajoute au document la liste des notations sans condition suffisante (sans_suffisante)
+  --strict             le mode strict, pour tout le lot (le noyau seulement) : un document de genre `inconnu` est lu comme un genre non descriptif
+                       (l'ancrage dans l'image est requis), sans refus ; l'option de document `options.strict` (booléen) l'emporte. La ligne dit
+                       le genre effectif, l'ancrage et le mode (`lecture`)
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
 options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference]).
-options_booleennes([diagnostic, aide, version, 'k-essai']).
+options_booleennes([diagnostic, strict, aide, version, 'k-essai']).
 
 % analyser_argv(+Argv, -Opts) : un dict ; une option inconnue, sans valeur ou invalide lève usage(format(Fmt, Args))
 analyser_argv(Argv, Opts) :-
@@ -220,7 +231,15 @@ valider_options(O) :-
     ( get_dict(genre, O, G), genres(Gs), \+ memberchk(G, Gs)
     -> throw(usage(format("--genre : ~w (reçu : ~w)", [Gs, G]))) ; true ),
     valider_options_preference(O),
+    valider_options_strict(O),
     valider_options_k(O).
+
+% --strict : le noyau seulement (la baseline lit sans genre ni ancrage : aucune option sans effet)
+valider_options_strict(O) :-
+    (   get_dict(strict, O, true), get_dict(raisonneur, O, 'historique-t1t2')
+    ->  throw(usage(format("--strict ne vaut que pour le noyau : la baseline n'a pas de lecture par genre", [])))
+    ;   true
+    ).
 
 % la politique de préférence : une politique enregistrée (preference.pl) ; le noyau seulement (la baseline n'a pas de préférence)
 valider_options_preference(O) :-
@@ -297,6 +316,7 @@ executer(Opts, Code) :-
     ( get_dict(budget, Opts, Bn) -> atom_number(Bn, Budget) ; satisfaction:budget(Budget) ),
     ( get_dict(delai_ms, Opts, Dn) -> atom_number(Dn, Delai) ; delai_par_defaut(Delai) ),
     ( get_dict(diagnostic, Opts, true) -> Diag = true ; Diag = false ),
+    ( get_dict(strict, Opts, true) -> Strict = true ; Strict = false ),
     ( get_dict(texte, Opts, Texte), Texte \== '' -> Mode = texte(Texte)
     ; get_dict(entree, Opts, E), get_dict(sortie, Opts, S) -> Mode = lot(E, S)
     ; echec_d_usage("--texte, ou --entree et --sortie, est requis", [])
@@ -307,7 +327,7 @@ executer(Opts, Code) :-
     ( Raisonneur == noyau -> choisir_k(Opts, KInfo) ; KInfo = aucun ),
     ( get_dict(preference, Opts, Pref) -> true ; Pref = historique ),
     catch(catch(( preparer_la_preference(Raisonneur, Pref, Base, PrefDesc),
-                  Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, k: KInfo,
+                  Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, strict: Strict, k: KInfo,
                             preference: Pref, preference_desc: PrefDesc},
                   lancer(Mode, L, Ctx, Code) ),
                 error(existence_error(reglage, Nom), _),
@@ -426,7 +446,7 @@ ecrire_et_compter(Out, Ligne-Mes, C0, C) :-
 % statut, couts (par phase, la liste des valeurs mesurées : les agrégats de phase en ont besoin, médiane comprise : un petit nombre par
 % document, jamais une ligne), langues des documents, code de sortie, sans_appui (les codes écrits d'usage appui_lexical_direct sans appui
 % lexical, protocole 1.2), omis (la liste des classe-somme des omis par classe, des documents qui ont l'option usages ; omis_de_ligne/3).
-compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, sans_description: 0, statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: []}) :-
+compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, sans_description: 0, ancrage: [], statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: []}) :-
     findall(P-[], ( phases_couts(Phs), member(P, Phs) ), Cs).
 
 compter_ligne(L, Mes, C0, C) :-
@@ -447,7 +467,8 @@ compter_ligne(L, Mes, C0, C) :-
     Sa is C0.sans_appui + Sa1,
     omis_de_ligne(L, C0.omis, Omis),
     (   get_dict(figure, L, "sans_description") -> Nsd is C0.sans_description + 1 ; Nsd = C0.sans_description ),
-    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, sans_description: Nsd, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis}).
+    (   get_dict(lecture, L, Lec), get_dict(ancrage, Lec, An0), atom_string(An, An0) -> ajouter_statut(An, C0.ancrage, Anc) ; Anc = C0.ancrage ),
+    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, sans_description: Nsd, ancrage: Anc, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis}).
 
 ajouter_statut(S, Ps0, Ps) :-
     (   select(S-N0, Ps0, Ps1) -> N is N0 + 1, Ps = [S-N|Ps1] ; Ps = [S-1|Ps0] ).
@@ -725,7 +746,7 @@ echauffer_historique(Langues) :-
 echauffer_langue(L, T, KInfo) :-
     ( KInfo == aucun -> domain_error(k_du_noyau, aucun) ; true ),
     udpipe:analyser_lot([T], L, [Phrases]),
-    interpretation:interpreter(T, L, inconnu, 0, Phrases, Fs0),
+    interpretation:interpreter(T, L, inconnu, 0, Phrases, Fs0, [ancrage(par_construction), recit_rapporte(true)]),
     assertions:valider(Fs0, []),
     codage:coder(L, Fs0, indexe, [budget(100), k(KInfo.module)], Codes),
     kctx_de(KInfo.module, KInfo.usage, KCtx),
@@ -853,7 +874,7 @@ remettre_couts :-
     forall(member(P, Ps), ( cout_cle(P, K), nb_setval(K, 0.0) )),
     retractall(verdict_preuve(_, _)),
     nb_setval(ids_en_retard, []), nb_setval(ids_en_retard_necessaires, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false),
-    nb_setval(verification_limite, aucune), nb_setval(verification_sautee, false).
+    nb_setval(verification_limite, aucune), nb_setval(verification_sautee, false), nb_setval(marqueurs_sans_portee, aucun).
 lire_cout(Phase, S) :- cout_cle(Phase, K), ( nb_current(K, S) -> true ; S = 0.0 ).
 en_ms(S, Ms) :- Ms is round(S * 1000000) / 1000.0.
 
@@ -866,18 +887,19 @@ versions_du_chemin(Ctx, Vs, V0) :-
     ->  satisfaction:version_noyau(Vn0), atom_string(Vn0, Vn),
         KI = Ctx.k,
         regles_noyau(Ctx.base, Rn),
+        marqueurs_recit:descripteur_m(Mr),       % protocole 1.5 : la liste M du récit rapporté (version, empreinte du contenu)
         format(string(Bn), "~s ; requetes ~s", [V0.base, Rn.requetes]),
         % protocole 1.1 : k (la version de K, empreinte comprise), k_mode (le mode, ses options, son usage), langues (par document :
         % ici null, la langue du texte et celle des requêtes sont dites par chaque document, traiter_un_noyau/6)
         % protocole 1.1 : preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique, sa version et son index
         Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
                k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, langues: null,
-               analyseur: V0.analyseur, reglages: Rg, preference: Ctx.preference_desc}
+               analyseur: V0.analyseur, reglages: Rg, preference: Ctx.preference_desc, marqueurs_recit: Mr}
     ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, langues: null,
                analyseur: V0.analyseur, reglages: Rg}
     ).
 
-% tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (v1 : l'ancien ancrage),
+% tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (noyau : v2, la comparaison ; baseline : v1),
 % OEDIPAMAAS_SANS_SENS (sans la couche de sens, T1/T2), OEDIPAMAAS_SENS_EN (premier : un seul sens de WordNet, mesure),
 % le genre par défaut, le budget, le délai et la garde dure
 reglages(Ctx, Reglages) :-
@@ -885,7 +907,11 @@ reglages(Ctx, Reglages) :-
            delai_doux: DelaiDoux, ancrage: Ancrage, sans_sens: SansSens, sens_en: SensEn},
     % le délai doux est transmis au noyau (l'option echeance(T) de satisfaire_lot/5) ; la baseline n'a pas de délai doux
     ( get_dict(raisonneur, Ctx, noyau) -> DelaiDoux = "noyau" ; DelaiDoux = "aucun" ),
-    ( getenv('OEDIPAMAAS_ANCRAGE', v1) -> Ancrage = "v1" ; Ancrage = "defaut" ),
+    % le noyau : la v1 est le défaut (amendement du 19/12), la v2 est déclarée si elle est demandée ; la baseline : OEDIPAMAAS_ANCRAGE=v1 comme avant
+    (   get_dict(raisonneur, Ctx, noyau)
+    ->  ( getenv('OEDIPAMAAS_ANCRAGE', v2) -> Ancrage = "v2" ; Ancrage = "defaut" )
+    ;   ( getenv('OEDIPAMAAS_ANCRAGE', v1) -> Ancrage = "v1" ; Ancrage = "defaut" )
+    ),
     ( getenv('OEDIPAMAAS_SANS_SENS', _) -> SansSens = true ; SansSens = false ),
     ( getenv('OEDIPAMAAS_SENS_EN', premier) -> SensEn = "premier" ; SensEn = "tous" ),
     ( getenv('OEDIPAMAAS_REFONTE', '1') -> Refonte = true ; Refonte = false ),
@@ -911,7 +937,7 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     module_property(oedipamaas, file(F)), file_directory_name(F, Dir),
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
-                              sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation,
+                              sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
                               connaissances_commun, connaissances_en, connaissances_fr]), Dx = Dir
                  ; member(X, [adaptateur_historique, connaissances_k]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
@@ -962,7 +988,16 @@ traiter_un_noyau(Ctx, Vs0, Doc, A, L, Mes) :-
     % la langue du texte et celle des requêtes du document (le noyau lit les requêtes compilées dans la langue du document)
     atom_string(Doc.langue, LS), Vs = Vs0.put(langues, _{texte: LS, requete: LS}),
     traiter_un_noyau_(Ctx, Vs, Doc, A, L0, Mes),
-    avec_declaration(Doc, L0, L).
+    avec_declaration(Doc, L0, L1),
+    avec_lecture(Ctx, Doc, A, L1, L).
+
+% protocole 1.5 : le champ `lecture` {genre, ancrage, strict, marqueurs_sans_portee} de toute ligne sans erreur qui a un texte de figure (pas celle d'un document
+% sans description, ni une ligne en erreur : rien n'y a été conclu)
+avec_lecture(Ctx, Doc, A, L0, L) :-
+    (   get_dict(erreur, L0, null), \+ get_dict(figure, L0, _)
+    ->  lecture_du_document(Ctx, Doc, A, Lec), L = L0.put(lecture, Lec)
+    ;   L = L0
+    ).
 
 % F-37 : la déclaration de titre du document, rendue telle quelle (sans analyse), dans le champ additif `declarations` ({titre, titre_texte?}) ;
 % absente (aucun champ) quand le document n'a pas de titre : la sortie d'un document sans titre ne change pas d'un octet
@@ -1099,12 +1134,12 @@ calcul_noyau(Ctx, Doc, Phrases, Budget, Delai, Diag, Res) :-
 calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
     % F-37 : le processus de figure ne reçoit que le texte de figure (texte_de_figure/2) ; le titre n'y est jamais : FinTitre vaut 0 et
     % dit_par_le_titre/3 n'est plus appelé (aucune assertion de modalité titre)
-    texte_de_figure(Doc, Texte), get_dict(langue, Doc, L), get_dict(genre, Doc, G0),
-    genre_de_lecture(Ctx, G0, G),
+    get_dict(langue, Doc, L),
     nb_setval(phase_courante, lecture),
     get_time(T0),
-    (   soft_appel(lecture, interpretation:interpreter(Texte, L, G, 0, Phrases, Fs))
-    ->  assertions:valider(Fs, Err)
+    (   soft_appel(lecture, oedipamaas:lire_la_figure(Ctx, Doc, Phrases, Fs, MarqSansPortee))
+    ->  nb_setval(marqueurs_sans_portee, document(Doc.id, MarqSansPortee)),
+        assertions:valider(Fs, Err)
     ;   Err = lecteur_en_echec, Fs = []
     ),
     get_time(T1), ajouter_cout(lecture_propre, T1 - T0),
@@ -1132,6 +1167,80 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),
         interruption_diagnostique(Codes, EnRetardN, CompletDiag, IntDiag),
         Res = ok(Js, Ecartes, SansSuff, Complet, Cause, Phase, Avant, CompletDiag, IntDiag)
+    ).
+
+% La lecture de la figure (D0-b, D-r) : le texte de figure du document, lu avec le genre effectif (genre_de_lecture/3), l'ancrage que ce genre et
+% le mode strict décident (interpretation:ancrage_du_genre/3), et le récit rapporté. C'est le seul endroit où le chemin du noyau appelle le
+% lecteur pour un document : calcul_noyau_/7 et assertions_de_figure/3 y passent tous deux. Échoue sans texte de figure.
+lire_la_figure(Ctx, Doc, Phrases, Fs) :- lire_la_figure(Ctx, Doc, Phrases, Fs, _).
+
+% MarqSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (lecture.marqueurs_sans_portee ; amendement 3 du 19/12)
+lire_la_figure(Ctx, Doc, Phrases, Fs, MarqSansPortee) :-
+    texte_de_figure(Doc, Texte), get_dict(langue, Doc, L),
+    options_de_lecture(Ctx, Doc, G, Os),
+    interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, Os, MarqSansPortee).
+
+% options_de_lecture(+Ctx, +Doc, -GenreEffectif, -Options) : le genre de lecture et les options du lecteur
+% L'ancrage requis est la v1 (amendement du 19/12) ; OEDIPAMAAS_ANCRAGE=v2 demande la v2 (mondes.pl), réglage de comparaison, déclaré dans
+% versions.reglages.ancrage ; l'environnement n'est lu qu'ici et ne décide ni du genre ni du mode strict.
+options_de_lecture(Ctx, Doc, G, Os) :-
+    get_dict(genre, Doc, G0), genre_de_lecture(Ctx, G0, G),
+    mode_strict(Ctx, Doc, Strict),
+    interpretation:ancrage_du_genre(G, Strict, A),
+    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os = [ancrage(A), recit_rapporte(true), variante_ancrage(v2)]
+    ;   Os = [ancrage(A), recit_rapporte(true)]
+    ).
+
+% le mode strict du document : son option `strict` l'emporte sur celle de la commande (--strict) ; non strict par défaut
+mode_strict(Ctx, Doc, Strict) :-
+    (   get_dict(options, Doc, O), is_dict(O), get_dict(strict, O, S), memberchk(S, [true, false]) -> Strict = S
+    ;   get_dict(strict, Ctx, S), memberchk(S, [true, false]) -> Strict = S
+    ;   Strict = false
+    ).
+
+% lecture (protocole 1.5) : {genre, ancrage, strict, marqueurs_sans_portee} de la ligne d'un document du noyau qui a un texte de figure
+% marqueurs_sans_portee : compté par la lecture du document (calcul_noyau_/7). Si cette lecture n'a pas abouti (interrompue par le délai pendant la phase de lecture :
+% la ligne n'a aucun code), le compte est refait ici, sur la même analyse, sans délai : une lecture est déterministe, et la ligne ne dit jamais 0 faute de savoir.
+lecture_du_document(Ctx, Doc, A, _{genre: GS, ancrage: AS, strict: Strict, marqueurs_sans_portee: N}) :-
+    options_de_lecture(Ctx, Doc, G, Os), memberchk(ancrage(An), Os),
+    mode_strict(Ctx, Doc, Strict),
+    atom_string(G, GS), atom_string(An, AS),
+    marqueurs_sans_portee_du_document(Ctx, Doc, A, N).
+
+marqueurs_sans_portee_du_document(Ctx, Doc, A, N) :-
+    (   nb_current(marqueurs_sans_portee, document(Id, N0)), Id == Doc.id -> N = N0
+    ;   A = analyse(Phrases, _), lire_la_figure(Ctx, Doc, Phrases, _, N) -> true
+    ;   throw(error(lecture_sans_compte_de_marqueurs(Doc.id), _))
+    ).
+
+%   assertions_de_figure(+Base, +Document, -Assertions) : les assertions (liste de termes validée par assertions:valider/2) que le chemin du noyau
+%     passe au codage pour ce document : l'analyse du texte de figure (UDPipe, OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES), puis le lecteur, avec
+%     l'ancrage du genre et du mode, et les portées du récit rapporté. Document : un dict comme une ligne du lot (id, texte ou description, langue,
+%     genre, options dont `strict`) ; il passe par lire_entree/3 (genre par défaut : inconnu ; non strict sans options.strict : --strict n'existe pas
+%     ici). Base : le dossier de la base ; le lecteur n'en lit rien, sauf avec OEDIPAMAAS_SURETE (options de sûreté, qui interrogent K) : les
+%     ressources sont alors chargées. ÉCHOUE pour un document sans texte de figure (titre seul, ou texte de genre titre : F-37, aucun code) ;
+%     LÈVE error(entree_invalide(Code, Champ, Message), _) pour une entrée que la commande refuserait, et error(assertions_invalides(Erreurs), _) si le
+%     lecteur rend des assertions invalides (la commande en fait l'erreur `assertions_invalides`).
+assertions_de_figure(Base, Doc0, Fs) :-
+    must_be(atomic, Base), must_be(dict, Doc0),
+    dict_pairs(Doc0, T, Ps0), maplist(valeur_d_entree, Ps0, Ps), dict_pairs(Doc1, T, Ps),
+    lire_entree(Doc1, R, inconnu),
+    (   R = ok(Doc) -> true
+    ;   R = erreur(Code, Champ, Msg) -> throw(error(entree_invalide(Code, Champ, Msg), _))
+    ),
+    texte_de_figure(Doc, _),
+    (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> atom_string(BaseA, Base), charger_ressources(BaseA) ; true ),
+    Ctx = ctx{genre: inconnu, strict: false},
+    texte_de_figure(Doc, Texte), get_dict(langue, Doc, Langue),
+    udpipe:analyser_lot([Texte], Langue, [Phrases]),
+    (   lire_la_figure(Ctx, Doc, Phrases, Fs) -> true ; throw(error(lecteur_en_echec, _)) ),
+    assertions:valider(Fs, Err),
+    (   Err == [] -> true ; throw(error(assertions_invalides(Err), _)) ).
+
+% les valeurs textuelles d'une entrée données en atomes (langue, genre, id, textes) sont des chaînes, comme dans le JSON d'un lot ; les autres valeurs ne changent pas
+valeur_d_entree(K-V0, K-V) :-
+    (   memberchk(K, [id, langue, genre, texte, titre, description]), atom(V0), V0 \== null, \+ memberchk(V0, [true, false]) -> atom_string(V0, V)
+    ;   V = V0
     ).
 
 % interruption_diagnostique(+Codes, +EnRetardN, -CompletDiag, -Int) : la complétude diagnostique du document (les codes du noyau,
@@ -1302,9 +1411,13 @@ manifeste_du_lot(Ctx, Vs, Entree, Sortie, Compte, Vides, ChargementMs, Duree, M)
     ->  Las = Compte.langues, Vm = Vs.put(langues, _{texte: Las, requete: Las})
     ;   Vm = Vs
     ),
+    % protocole 1.5 : les documents du lot par valeur d'ancrage (lecture.ancrage) ; les deux valeurs sont toujours écrites (0 pour la baseline, qui n'a pas de lecture)
+    findall(A-Nb, ( member(A, [requis, par_construction]), ( memberchk(A-Nb0, Compte.ancrage) -> Nb = Nb0 ; Nb = 0 ) ), ParA),
+    dict_pairs(ParAncrage, ancrages, ParA),
     M = _{protocole: P0, raisonneur: Rn, versions: Vm, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
           incomplets_diagnostiques: Nd, lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H,
-          codes_appui_lexical_direct_sans_appui_lexical: SansAppui, documents_sans_description: Compte.sans_description}.put(OmisLot).
+          codes_appui_lexical_direct_sans_appui_lexical: SansAppui, documents_sans_description: Compte.sans_description,
+          documents_par_ancrage: ParAncrage}.put(OmisLot).
 
 % omis_du_lot(+Lignes, -Dict) : _{codes_omis_par_usage: {classe: n}}, toujours écrit : la somme des `omis` des documents du lot, une clé par
 % classe non retenue dans au moins un document (sa valeur peut être 0), dans l'ordre de présentation ; {} si aucun document du lot n'a
