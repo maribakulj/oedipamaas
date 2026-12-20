@@ -9,10 +9,9 @@
       classes_oeuvre(Fichier) facultatif (§ 7 ter, D6) : le fichier figé des classes d'œuvre (JSON, objet à clé `classes` : liste d'objets
                              dont seule la clé `qid` est lue). Sans lui : la liste intégrée de 17 QID, P31 direct. Le manifeste écrit le
                              chemin, le sha256, le nombre de classes et les comptes d'exclusion par classe.
-      date_extrait(D), requete_extrait(Q)   facultatifs : la date et la requête de l'extrait (écrites dans le manifeste, `null` si
-                             elles manquent ; non vides si données)
-      fichier_requete(Fichier) facultatif (§ 7 ter, D11) : le fichier de la requête de l'extrait ; le manifeste en écrit le nom et le sha256
-                             (`null` s'il manque)
+      date_extrait(D)        facultatif : la date de l'extrait (écrite dans le manifeste, `null` si elle manque ; non vide si donnée)
+      requete_extrait(Fichier) facultatif (§ 7 ter, D11) : le FICHIER de la requête de l'extrait ; le manifeste en écrit le chemin absolu et le
+                             sha256 hexadécimal (`null` s'il manque) ; un fichier absent est une erreur (existence_error(file, _))
       defauts(Fichier)       facultatif : le registre des défauts de ressource tiré par outils/requetes/defauts_ressource.pl
                              (BASE/defauts_ressource.pl : faits defaut_ressource(Notation, Langue, Id, Categorie)) ; sans lui, le
                              manifeste dit « aucune liste d'exclusion » (fichier null, entrées 0) ; donné, il est non vide
@@ -69,8 +68,7 @@ construire_table(Opts) :-
     option(iconclass(DirIc), Opts), must_be(atom, DirIc),
     option(extrait_l2(FichL2), Opts), must_be(atom, FichL2),
     option_facultative(date_extrait, Opts, Date),
-    option_facultative(requete_extrait, Opts, Requete),
-    (   option(fichier_requete(FichReq), Opts) -> must_be(atom, FichReq) ; FichReq = null ),
+    (   option(requete_extrait(FichReq), Opts) -> must_be(atom, FichReq) ; FichReq = null ),
     (   option(classes_oeuvre(FichCl), Opts) -> must_be(atom, FichCl) ; FichCl = null ),
     (   option(defauts(FichDef), Opts) -> must_be(atom, FichDef) ; FichDef = null ),
     (   exists_directory(Sortie) -> true ; existence_error(directory, Sortie) ),
@@ -83,7 +81,11 @@ construire_table(Opts) :-
     refuser_sorties_sur_entrees(Entrees, Sorties),
     sha256_fichier(FichL2, ShaL2),
     (   FichDef == null -> ShaDef = null, BaseDef = null ; sha256_fichier(FichDef, ShaDef), file_base_name(FichDef, BaseDef) ),
-    (   FichReq == null -> InfoReq = null ; sha256_fichier(FichReq, ShaReq), file_base_name(FichReq, BaseReq), InfoReq = obj([fichier-BaseReq, sha256-ShaReq]) ),
+    (   FichReq == null -> InfoReq = null
+    ;   ( exists_file(FichReq) -> true ; existence_error(file, FichReq) ),
+        sha256_fichier(FichReq, ShaReq), absolute_file_name(FichReq, AbsReq0, [file_type(regular)]), atom_string(AbsReq0, AbsReq),
+        InfoReq = obj([chemin-AbsReq, sha256-ShaReq])
+    ),
     lire_classes_oeuvre(FichCl, ClassesOeuvre, InfoClasses),
     commit_iconclass(Opts, DirIc, Commit),
     lire_defauts(FichDef, Defauts, VersionRegistre),
@@ -113,7 +115,7 @@ construire_table(Opts) :-
                       sources-obj([ iconclass-obj([ licence-"CC0", commit-Commit, divisions-Ds,
                                                     fichiers-FichiersL1 ]),
                                     wikidata-obj([ licence-"CC0", extrait-obj([fichier-BaseL2, sha256-ShaL2]),
-                                                   date-Date, requete-Requete, requete_fichier-InfoReq,
+                                                   date-Date, requete-InfoReq,
                                                    classes_extrait-Comptes2.classes_extrait,
                                                    classes_oeuvre-InfoClasses,
                                                    classes_oeuvre_exclues-ClassesManifeste ]) ]),

@@ -161,7 +161,7 @@ table v2 est gardée telle quelle.
 - **D9 (R1). `ambigu` garde son fondement** : les règles appliquées (`regles`) et la référence lue, s'il y en a une,
   restent dans la sortie.
 - **D10 (R2). Hiérarchie** : une notation suivie d'une seconde clé (`25F23(LION)(+12)`) descend de `25F23(LION)`.
-- **D11 (R5 à R7).** Le manifeste de table porte l'empreinte du fichier de requête de l'extrait ; un test vérifie la
+- **D11 (R5 à R7).** `--requete-extrait` désigne le fichier de requête de l'extrait ; le manifeste de table en porte le chemin et le sha256 ; un test vérifie la
   liste intégrée contre le manifeste v2 de l'extrait ; les documents dont un texte est ignoré faute de genre sont
   comptés au manifeste de lot.
 - **Reste noté, non corrigé (R3).** `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre
@@ -194,7 +194,7 @@ Code : `oedipamaas/sujets/` (Prolog ; un processus distinct de la commande de fi
 | fichier | rôle |
 |---|---|
 | `commande_sujets.pl` | `swipl oedipamaas/sujets/commande_sujets.pl --entree E.jsonl --sortie S --table DOSSIER` : écrit `S` et `S.manifeste.json` (le chemin donné plus `.manifeste.json`) ; code 2 si l'entrée est fautive, la table absente ou incohérente, une ligne non conforme (rien n'est alors écrit à la place de `S`), ou si `S`, `S.manifeste.json` (ou leurs fichiers `.partiel`) est le fichier d'une entrée, la table comprise (D8) |
-| `construire_table.pl` | `--sortie DOSSIER --extrait-l2 F.jsonl [--iconclass DOSSIER] [--commit-iconclass SHA] [--date-extrait D] [--requete-extrait Q] [--fichier-requete F] [--classes-oeuvre F.json] [--defauts defauts_ressource.pl]` (`--wikidata` est un synonyme de `--extrait-l2`) : l'extrait porte `qid`, `notation`, `langue`, `libelle`, `type` et, facultativement, `classes` (QID P31) ; écrit `table_sujets.pl` et `table_sujets.manifeste.json` (DOSSIER sous `/home/user/donnees/`, refusé s'il est dans le dépôt ; code 2 si une sortie est un des fichiers d'entrée, D8) |
+| `construire_table.pl` | `--sortie DOSSIER --extrait-l2 F.jsonl [--iconclass DOSSIER] [--commit-iconclass SHA] [--date-extrait D] [--requete-extrait F] [--classes-oeuvre F.json] [--defauts defauts_ressource.pl]` (`--wikidata` est un synonyme de `--extrait-l2`) : l'extrait porte `qid`, `notation`, `langue`, `libelle`, `type` et, facultativement, `classes` (QID P31) ; écrit `table_sujets.pl` et `table_sujets.manifeste.json` (DOSSIER sous `/home/user/donnees/`, refusé s'il est dans le dépôt ; code 2 si une sortie est un des fichiers d'entrée, D8) |
 | `correspondances.pl` | `--figure F.jsonl --sujets S.jsonl --sortie C` : § 7 ; écrit `C` (une ligne par correspondance : `id_figure`, `id_sujet`, `relation`, `calcul`) et `C.manifeste.json` ; un document d'un seul côté ne donne rien et est listé au manifeste ; deux lots sans aucun document commun, ou une sortie qui est une entrée : code 2, rien n'est écrit (D7, D8) |
 | `normalisation_declaree.pl`, `references.pl`, `references_declarees.pl` | § 4 (chaque règle : exemple et contre-exemple en commentaire et en test) ; la lecture des références et la table déclarée des abréviations (livres bibliques fr/en, Ovide, Métamorphoses) ; le repli des accents et le préfixe de saint, pour la seule comparaison avec les noms de personnage (D2) |
 | `designation.pl`, `table_sujets_lecture.pl`, `entree_sujets.pl`, `schema_sujets.pl`, `canal_sujets.pl` | statuts du § 5, chargement de la table, lecture des déclarations, validateur du schéma fermé, lot |
@@ -221,8 +221,9 @@ Lectures retenues là où le texte des § 1 à 8 et du § 7 ter laisse un choix 
   ou le fichier), son chemin, son sha256 et son nombre de classes (`sources.wikidata.classes_oeuvre`). Un extrait sans `classes` est accepté,
   le manifeste le dit (`sources.wikidata.classes_extrait`). Un ensemble vide (aucun libellé L1, aucune ligne L2) n'est pas une erreur (la table
   vide sert à X0) mais est écrit au manifeste (`avertissements`). Sans `--commit-iconclass`, le commit est celui du dépôt git du dossier
-  Iconclass s'il en est la racine, sinon `null`. Le fichier de requête de l'extrait, s'il est donné (`--fichier-requete`), est écrit au
-  manifeste avec son sha256 (`requete_fichier`, `null` sinon : D11). La construction est en O(n log n) (arbres d'appartenance).
+  Iconclass s'il en est la racine, sinon `null`. `--requete-extrait` désigne le FICHIER de la requête de l'extrait (D11) : le manifeste écrit son chemin absolu et son
+  sha256 hexadécimal (`sources.wikidata.requete` : `{chemin, sha256}`, `null` sans l'option) ; un fichier absent est une erreur (code 2). L'ancienne
+  option `--fichier-requete` est supprimée (option inconnue, code 2). La construction est en O(n log n) (arbres d'appartenance).
 - **Table des références.** Les abréviations sont déclarées à la main (`references_declarees.pl`) ; l'association référence → notation est
   calculée à la construction : une notation n'est associée à « Gn 22 » que si son libellé Iconclass cite la même référence (même livre,
   même chapitre ; mêmes versets si la déclaration en cite). Une référence qui désigne une seule notation donne `declare(reference(R))`

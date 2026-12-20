@@ -113,10 +113,11 @@ ecrire_defauts(Fichier) :-
 nouveau_dossier(D) :- tmp_file(sujets_impl, D), make_directory_path(D).
 
 options_de_construction(Racine, Sortie, [ sortie(Sortie), iconclass(Ic), extrait_l2(Ex), date_extrait('2026-12-20'),
-                                         requete_extrait('SELECT synthetique'), defauts(Df), commit_iconclass('0123456789abcdef0123456789abcdef01234567') ]) :-
+                                         requete_extrait(Rq), defauts(Df), commit_iconclass('0123456789abcdef0123456789abcdef01234567') ]) :-
     atomic_list_concat([Racine, '/iconclass-data'], Ic),
     atomic_list_concat([Racine, '/extrait.jsonl'], Ex),
-    atomic_list_concat([Racine, '/defauts.pl'], Df).
+    atomic_list_concat([Racine, '/defauts.pl'], Df),
+    atomic_list_concat([Racine, '/requete_extrait.rq'], Rq).
 
 % le banc de travail : racine/{iconclass-data, extrait.jsonl, defauts.pl, table/}
 etablir_banc(Racine, Table) :-
@@ -124,6 +125,7 @@ etablir_banc(Racine, Table) :-
     atomic_list_concat([Racine, '/iconclass-data'], Ic), make_directory_path(Ic), ecrire_iconclass(Ic),
     atomic_list_concat([Racine, '/extrait.jsonl'], Ex), ecrire_extrait(Ex),
     atomic_list_concat([Racine, '/defauts.pl'], Df), ecrire_defauts(Df),
+    atomic_list_concat([Racine, '/requete_extrait.rq'], Rq), ecrire_lignes(Rq, ["SELECT synthetique"]),
     atomic_list_concat([Racine, '/table'], Table), make_directory_path(Table),
     options_de_construction(Racine, Table, Opts),
     construire_table(Opts).
@@ -275,9 +277,11 @@ test(references_associees_seulement_quand_le_libelle_les_cite) :-
     assertion(\+ faits(F, reference_notation(genesis, '22', _, '71C13', _, _))),         % « the story of Abraham » ne cite rien
     assertion(faits(F, reference_notation(ovide_metamorphoses, '10', '104', '97A2', _, _))).
 test(manifeste_provenance_empreintes) :-
-    current_banc(_, T), manifeste(T, M),
+    current_banc(Racine, T), manifeste(T, M),
+    atomic_list_concat([Racine, '/requete_extrait.rq'], Rq), sha256_fichier(Rq, ShaRq),
+    atom_string(Rq, RqS), assertion(M.sources.wikidata.requete.chemin == RqS),
     assertion(M.sources.iconclass.commit == "0123456789abcdef0123456789abcdef01234567"),
-    assertion(M.sources.wikidata.date == "2026-12-20"), assertion(M.sources.wikidata.requete == "SELECT synthetique"),
+    assertion(M.sources.wikidata.date == "2026-12-20"), assertion(M.sources.wikidata.requete.sha256 == ShaRq),
     assertion(M.sources.iconclass.licence == "CC0"),
     directory_file_path(T, 'table_sujets.pl', F), sha256_fichier(F, Sha),
     get_dict(table, M, TabM), get_dict(sha256, TabM, ShaM), assertion(ShaM == Sha),
@@ -325,6 +329,7 @@ test(refus_ligne_iconclass_inattendue, [error(syntax_error(ligne_inattendue(_)))
     setup_call_cleanup(open(Fr, append, O, [encoding(utf8)]), format(O, "ligne sans barre~n", []), close(O)),
     atomic_list_concat([Racine, '/extrait.jsonl'], Ex), ecrire_extrait(Ex),
     atomic_list_concat([Racine, '/defauts.pl'], Df), ecrire_defauts(Df),
+    atomic_list_concat([Racine, '/requete_extrait.rq'], Rq), ecrire_lignes(Rq, ["SELECT synthetique"]),
     nouveau_dossier(T2), options_de_construction(Racine, T2, Opts),
     setup_call_cleanup(true, construire_table(Opts), ( delete_directory_and_contents(T2), delete_directory_and_contents(Racine) )).
 test(refus_option_obligatoire_manquante, [error(existence_error(option, _))]) :-
@@ -852,7 +857,7 @@ banc_7ter :-
     atomic_list_concat([R, '/t_fic'], T2), make_directory_path(T2),
     construire_table([sortie(T1), iconclass(Ic), extrait_l2(Ex), commit_iconclass('0123456789abcdef0123456789abcdef01234567')]),
     construire_table([sortie(T2), iconclass(Ic), extrait_l2(Ex), commit_iconclass('0123456789abcdef0123456789abcdef01234567'),
-                      classes_oeuvre(Cl), fichier_requete(Rq), requete_extrait('synthetique')]),
+                      classes_oeuvre(Cl), requete_extrait(Rq)]),
     retractall(banc7(_, _, _, _)), assertz(banc7(R, T1, T2, Cl)),
     charger_table(T1).
 oublier_banc_7ter :- ( banc7(R, _, _, _) -> delete_directory_and_contents(R) ; true ), retractall(banc7(_, _, _, _)).
@@ -1162,12 +1167,21 @@ test(d8_l_empreinte_de_l_entree_du_manifeste_est_celle_de_l_entree_telle_que_lue
 % --- D11 ----------------------------------------------------------------------------------------------------------------------------------
 test(d11_le_manifeste_de_table_porte_l_empreinte_du_fichier_de_requete) :-
     banc7(R, T1, T2, _), manifeste(T2, M), atomic_list_concat([R, '/requete.json'], Rq), sha256_fichier(Rq, Sha),
-    assertion(M.sources.wikidata.requete_fichier.fichier == "requete.json"), assertion(M.sources.wikidata.requete_fichier.sha256 == Sha),
-    manifeste(T1, M1), assertion(M1.sources.wikidata.requete_fichier == null), assertion(M1.sources.wikidata.requete == null).
+    atom_string(Rq, RqS), assertion(M.sources.wikidata.requete.chemin == RqS), assertion(M.sources.wikidata.requete.sha256 == Sha),
+    manifeste(T1, M1), assertion(M1.sources.wikidata.requete == null).
 test(d11_le_fichier_de_requete_absent_est_refuse) :-
     b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait.jsonl'], Ex), nouveau_dossier(T),
-    assertion(catch(( construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex), fichier_requete('/inexistant/requete.json')]), fail ), error(existence_error(file, _), _), true)),
+    assertion(catch(( construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex), requete_extrait('/inexistant/requete.json')]), fail ), error(existence_error(file, _), _), true)),
     delete_directory_and_contents(T).
+test(d11_en_ligne_de_commande_la_requete_est_un_fichier_et_son_absence_donne_le_code_2) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait.jsonl'], Ex),
+    atomic_list_concat([R, '/requete.json'], Rq), sha256_fichier(Rq, Sha),
+    nouveau_dossier(T), lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--requete-extrait', Rq, '--sortie', T], Exit, Err),
+    assertion(Exit == 0), assertion(Err == ""), manifeste(T, M), assertion(M.sources.wikidata.requete.sha256 == Sha),
+    nouveau_dossier(T2), lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--requete-extrait', '/inexistant/requete.rq', '--sortie', T2], Exit2, Err2),
+    assertion(Exit2 == 2), assertion(Err2 \== ""), directory_file_path(T2, 'table_sujets.pl', FT), assertion(\+ exists_file(FT)),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--fichier-requete', Rq, '--sortie', T2], Exit3, _), assertion(Exit3 == 2),
+    delete_directory_and_contents(T), delete_directory_and_contents(T2).
 test(d11_la_liste_integree_egale_la_liste_fermee_du_manifeste_v2, [condition(exists_file('/home/user/donnees/ressources/wikidata_iconclass_2012/MANIFESTE_v2_2026-12-20.json'))]) :-
     F = '/home/user/donnees/ressources/wikidata_iconclass_2012/MANIFESTE_v2_2026-12-20.json',
     setup_call_cleanup(open(F, read, S, [encoding(utf8)]), json_read_dict(S, M), close(S)),
@@ -1193,9 +1207,10 @@ test(d11_les_documents_dont_un_texte_est_ignore_faute_de_genre_sont_comptes) :-
 test(table_construite_sur_le_vrai_iconclass_data) :-
     nouveau_dossier(Racine), atomic_list_concat([Racine, '/extrait.jsonl'], Ex), ecrire_extrait(Ex),
     atomic_list_concat([Racine, '/defauts.pl'], Df), ecrire_defauts(Df),
+    atomic_list_concat([Racine, '/requete_extrait.rq'], Rq), ecrire_lignes(Rq, ["SELECT synthetique"]),
     atomic_list_concat([Racine, '/table'], T), make_directory_path(T),
     construire_table([sortie(T), iconclass('/home/user/donnees/iconclass-data'), extrait_l2(Ex), date_extrait('2026-12-20'),
-                      requete_extrait('SELECT synthetique'), defauts(Df)]),
+                      requete_extrait(Rq), defauts(Df)]),
     manifeste(T, M), assertion(M.comptes.libelles_l1 > 40000), assertion(M.comptes.personnages > 200),
     assertion(M.sources.iconclass.commit \== ""),
     charger_table(T),
