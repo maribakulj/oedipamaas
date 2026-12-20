@@ -1,0 +1,3 @@
+#!/bin/bash
+# enveloppe de swipl : ajoute --stack-limit=3g (nécessaire avec le K Iconclass) ; n'a aucun autre effet (celle de mesure_noyau04_6f09031/scripts/bin)
+exec /usr/bin/swipl --stack-limit=3g "$@"

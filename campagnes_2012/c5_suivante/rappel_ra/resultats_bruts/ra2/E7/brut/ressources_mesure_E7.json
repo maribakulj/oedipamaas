@@ -1,0 +1,24 @@
+{
+ "commande": [
+  "python3",
+  "-B",
+  "outils/bancs/mesurer_moteur.py",
+  "--dev",
+  "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/entrees/cas",
+  "--reference",
+  "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/entrees/reference_dev_v3_2.json",
+  "--base",
+  "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base",
+  "--sortie",
+  "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/resultats_E7.json",
+  "--tableaux",
+  "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/tableaux_E7.md",
+  "--k",
+  "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k"
+ ],
+ "code": 0,
+ "duree_s": 336.6,
+ "cpu_utilisateur_s": 420.1,
+ "cpu_systeme_s": 9.2,
+ "pic_memoire_residente_Go": 2.93
+}

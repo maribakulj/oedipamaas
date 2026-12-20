@@ -1,0 +1,9 @@
+E0 {'retrouve': 12, 'en_amont': 33, 'omis': 55, 'omis_dont_texte_interrompu': 1} {'conditionnel': 12}
+E1 {'retrouve': 12, 'en_amont': 33, 'omis': 55, 'omis_dont_texte_interrompu': 1} {'conditionnel': 12}
+E2 {'retrouve': 12, 'en_amont': 33, 'omis': 55, 'omis_dont_texte_interrompu': 1} {'conditionnel': 12}
+E3 {'retrouve': 12, 'en_amont': 33, 'omis': 55, 'omis_dont_texte_interrompu': 1} {'conditionnel': 12}
+E4 {'retrouve': 12, 'en_amont': 33, 'omis': 55, 'omis_dont_texte_interrompu': 1} {'conditionnel': 12}
+E5 {'retrouve': 12, 'en_amont': 33, 'omis': 55, 'omis_dont_texte_interrompu': 1} {'conditionnel': 12}
+E6 {'retrouve': 12, 'en_amont': 34, 'omis': 54, 'omis_dont_texte_interrompu': 0} {'conditionnel': 12}
+E7 {'retrouve': 12, 'en_amont': 34, 'omis': 54, 'omis_dont_texte_interrompu': 0} {'conditionnel': 12}
+{"A-c": {"gardes": 7, "ecartes_false": 5, "null_compte_comme_non_retenu": 0, "pertes_total_null_compris": 5}, "A-pref (rang_traduction_cumule)": {"gardes": 7, "ecartes_false": 5, "null_compte_comme_non_retenu": 0, "pertes_total_null_compris": 5}, "A-pref (historique)": {"gardes": 5, "ecartes_false": 7, "null_compte_comme_non_retenu": 0, "pertes_total_null_compris": 7}, "A-lex": {"gardes": 1, "ecartes_false": 11, "null_compte_comme_non_retenu": 0, "pertes_total_null_compris": 11}, "A-lex (variante vacuité vraie)": {"gardes": 1, "ecartes_false": 11, "null_compte_comme_non_retenu": 0, "pertes_total_null_compris": 11}, "A-cert": {"gardes": 0, "ecartes_false": 12, "null_compte_comme_non_retenu": 0, "pertes_total_null_compris": 12}, "A-renf": {"gardes": 12, "ecartes_false": 0, "null_compte_comme_non_retenu": 0, "pertes_total_null_compris": 0}}

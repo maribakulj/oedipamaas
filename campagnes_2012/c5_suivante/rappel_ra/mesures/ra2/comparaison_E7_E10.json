@@ -1,0 +1,13 @@
+{
+ "a": "E7",
+ "b": "E10",
+ "omissions": {
+  "E10": 488,
+  "E7": 488
+ },
+ "paires": {},
+ "pourquoi_comptes": {},
+ "resume": {
+  "cause inchangée": 488
+ }
+}

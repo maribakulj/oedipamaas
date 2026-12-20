@@ -1,0 +1,314 @@
+{
+ "machine": {
+  "plateforme": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu": 4,
+  "python": "3.13.18",
+  "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux"
+ },
+ "reglages_lus_par_le_moteur_au_moment_du_manifeste": {
+  "OEDIPAMAAS_STANZA": "/home/user/donnees/stanza",
+  "OEDIPAMAAS_BASE": "/home/user/donnees/base",
+  "OEDIPAMAAS_UDPIPE": "/home/user/donnees/udpipe-src/src/udpipe",
+  "OEDIPAMAAS_MODELES": "/home/user/donnees/udpipe-modeles"
+ },
+ "reglages_des_executions": {
+  "OEDIPAMAAS_BASE": "la base de l'état (ra2_lancer.sh, ra2_complement.sh, ra1_lancer_requete_fermee.sh)",
+  "OEDIPAMAAS_STANZA": "/home/user/donnees/stanza (définitions du banc, ra2_lancer.sh)",
+  "OEDIPAMAAS_INFERENCES / OEDIPAMAAS_TEMPS": "non définis : 10^9 inférences et 120 s par paire (valeurs par défaut de mesurer_moteur.pl et complement.pl)",
+  "OEDIPAMAAS_ANALYSEUR": "non défini : UDPipe 1 pour les textes (comme la mesure NOYAU 0.4)",
+  "PATH": "scripts/bin (swipl --stack-limit=3g) puis le venv de Stanza"
+ },
+ "ulimit_v_ko": 9437184,
+ "stack_limit": "3g",
+ "analyseurs": {
+  "textes": "UDPipe 1 (OEDIPAMAAS_ANALYSEUR non défini)",
+  "definitions": "Stanza (venv de la campagne)",
+  "stanza_torch": "1.10.1 2.5.1+cpu",
+  "modeles_stanza_sha256": {
+   "en/backward_charlm/1billion.pt": "5d8cb2306650e4fc2b4f7517cc0fb33b38269e05bbf8d05e712e481471052225",
+   "en/depparse/combined_charlm.pt": "138d8d22bb0425e99dfbccb98bc0cfeb30dc53dca3d3d1cb54fa0b49e3ba1e43",
+   "en/forward_charlm/1billion.pt": "8a32ac2226dda8ea5d30f2a15fe3f835639977f299cfda315ce1b8a656596fd2",
+   "en/lemma/combined_nocharlm.pt": "e3cb21e3c97a514d102fcc95e78fbc2ab838bc7b306a48029022f35caba1aa2c",
+   "en/mwt/combined.pt": "5f7579111def1f6212c98fa8154ff964bf0eafb9218845ecfa3a1d5a931be237",
+   "en/pos/combined_charlm.pt": "e9952f2e2943a583cb7af7150140ec66197bbe046b671fe020324b0f877190eb",
+   "en/pretrain/conll17.pt": "edde4c195f91ba45aab3f3a6254202011f284559da8a5ead5e62ce522f819c5e",
+   "en/tokenize/combined.pt": "6280da0f82125c267e22f5fb912c4e090cb02804232d17a2df9a174df7c8fef1"
+  }
+ },
+ "etats": [
+  {
+   "nom": "E7",
+   "worktree": "/home/user/wt/E7",
+   "commit": "853b607a4821d882ad3d7e9085162223fb8c5e98",
+   "git_status_porcelain": "",
+   "git_status_vide": true,
+   "date_du_commit": "2026-12-19T13:35:45+01:00",
+   "sujet_du_commit": "Merge pull request #57 from maribakulj/claude/project-thread-6cez9h",
+   "K": {
+    "dossier": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k",
+    "empreinte_k": "3a6e52b31ebfe78dc59ca90cdeca6b1fe7d11b63d52bc67d2ba2f064d9088596",
+    "empreinte_code_de_construction_du_k": "04697e5152c841c70bed2c695c0d0d259a772aaf3db26fdf03d7f8a783583c7e",
+    "k.pl_sha256": "cfb8201055dbcace6b0ca5a354a7e96d40c26d42bebdfe5047cc76d82824c6bc",
+    "manifeste.pl_sha256": "db7eed10fabcb4cbd5f5287fefd7828728c431dfb2d104ff962745a3ee9dddb1"
+   },
+   "base": {
+    "dossier": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base",
+    "fichiers": {
+     "alternatives_index.pl": {
+      "sha256": "47e04fcb89bf27acfefbbe4acc192d070e540e057baca827b096a2fb6ae62be9",
+      "cible_du_lien": "/home/user/donnees/base/alternatives_index.pl"
+     },
+     "alternatives_index.qlf": {
+      "sha256": "298cc0d2bbd8243e67e2396e76d6d6dcfba787c877adc3163c8f4f3518bfb8d2",
+      "cible_du_lien": "/home/user/donnees/base/alternatives_index.qlf"
+     },
+     "cadres_index.pl": {
+      "sha256": "f867e7795735841e233a3faf0dd44ac2a62f8bd1e51efb81a6f0bdb58c7f210e",
+      "cible_du_lien": "/home/user/donnees/base/cadres_index.pl"
+     },
+     "cadres_index.qlf": {
+      "sha256": "7cf4b14c32eee4a23b372338f76125b1187472e496f135dadebc18d32ce6b569",
+      "cible_du_lien": "/home/user/donnees/base/cadres_index.qlf"
+     },
+     "cles_index.pl": {
+      "sha256": "b9df25aefc2fd9fb3e88113006bf5dbd4dde7b7294d7ae35e6e8684831c8c231",
+      "cible_du_lien": "/home/user/donnees/base/cles_index.pl"
+     },
+     "cles_index.qlf": {
+      "sha256": "0b91c22620e2b3b2c9a6ccf48646c428caeaa29102fdcf333530f0dac91b8095",
+      "cible_du_lien": "/home/user/donnees/base/cles_index.qlf"
+     },
+     "defauts_ressource.pl": {
+      "sha256": "dfe0fb6b76f9778322bab61b72a70b0de43c0ce3e84cf28521070a93a42784a5",
+      "cible_du_lien": "/home/user/donnees/base_1512/defauts_ressource.pl"
+     },
+     "definitions_index.code.empreinte": {
+      "sha256": "9ce8a1975f6329578773b1db45b59c83818a3a9a6f9d0d1651be139d70b5c22e",
+      "cible_du_lien": null
+     },
+     "definitions_index.pl": {
+      "sha256": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369",
+      "cible_du_lien": null
+     },
+     "gabarits_index.pl": {
+      "sha256": "1f6d0c38486f352ae6407fd3958c6363acbf0c2ce3d25334bcd5058ef6f39fbe",
+      "cible_du_lien": "/home/user/donnees/base/gabarits_index.pl"
+     },
+     "gabarits_index.qlf": {
+      "sha256": "f780baaa2fae69a9d11c07d18d6f3b97a92b559a0044ba6aca58bc77c6c7cf8b",
+      "cible_du_lien": "/home/user/donnees/base/gabarits_index.qlf"
+     },
+     "iconclass.pl": {
+      "sha256": "a644bc56ca15c0af3fed3a3bf8decc139c20ce8aba750947818fe69451debc1c",
+      "cible_du_lien": "/home/user/donnees/base/iconclass.pl"
+     },
+     "iconclass.qlf": {
+      "sha256": "071a02248ae08512746264bca4586890d96b2c8610ffe180f229917712d19254",
+      "cible_du_lien": "/home/user/donnees/base/iconclass.qlf"
+     },
+     "lexique_index.pl": {
+      "sha256": "56a94695285ef23271ffb7f561f7808a8e46d94fcd99c7f160593d066304c4b8",
+      "cible_du_lien": "/home/user/donnees/base/lexique_index.pl"
+     },
+     "lexique_index.qlf": {
+      "sha256": "cec5f566bdcc42589825264b354d0f2ac70eba4807445835180016b76e6ca372",
+      "cible_du_lien": "/home/user/donnees/base/lexique_index.qlf"
+     },
+     "libelles_lus.code.empreinte": {
+      "sha256": "676e9d3b77205c358f803c404d81822826e85b07b21a45bc66501326537d9fe0",
+      "cible_du_lien": null
+     },
+     "libelles_lus.pl": {
+      "sha256": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935",
+      "cible_du_lien": null
+     },
+     "manifeste-iconclass.json": {
+      "sha256": "869fb5efdf0f08a9c114465a4c8e1d35aafedd30718400972b10d56d402d0b04",
+      "cible_du_lien": "/home/user/donnees/base/manifeste-iconclass.json"
+     },
+     "manifeste-ressources.json": {
+      "sha256": "3761e0de580ea6454705ac34c04c1248774296053e2ca110fcdf754ebe0b9c23",
+      "cible_du_lien": "/home/user/donnees/base_1512/manifeste-ressources.json"
+     },
+     "manifeste-wordnet.json": {
+      "sha256": "baa6000c7f64044d8cae3ee515337dd50362077fd37aac0302f4a1ac39ac2b0a",
+      "cible_du_lien": "/home/user/donnees/base/manifeste-wordnet.json"
+     },
+     "propres_index.pl": {
+      "sha256": "0bd8ab9eccb9571c7d984c1c172011365207aa471ecf98fb0edfb19f55ccee4a",
+      "cible_du_lien": "/home/user/donnees/base/propres_index.pl"
+     },
+     "propres_index.qlf": {
+      "sha256": "b8ab29bd5d44ab50506ab7a9ac2ecd68053c9af724a5a9989cc4cf846f85b8f3",
+      "cible_du_lien": "/home/user/donnees/base/propres_index.qlf"
+     },
+     "requetes_index.code.empreinte": {
+      "sha256": "28fd274910a22467a37eb212eb4069adec251f553c80924fc9feb70a9b0e5bb6",
+      "cible_du_lien": null
+     },
+     "requetes_index.defauts.tsv": {
+      "sha256": "736dd6f76a640843633f562f471a227d57c121a2f4dc5e7a43a00ecffa5c2774",
+      "cible_du_lien": null
+     },
+     "requetes_index.pl": {
+      "sha256": "8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+      "cible_du_lien": null
+     },
+     "ressources.pl": {
+      "sha256": "ada0cc4806b69afcf50975153c7dfe0d80b6727069f071a139e4a53ec417f1a0",
+      "cible_du_lien": "/home/user/donnees/base_1512/ressources.pl"
+     },
+     "ressources.qlf": {
+      "sha256": "17190a0cbf6e8bee07c2f9e220eb743024ffcdd3ce37c36b65ca84c3639be101",
+      "cible_du_lien": "/home/user/donnees/base_1512/ressources.qlf"
+     },
+     "wordnet.pl": {
+      "sha256": "d9959039ac0cbe5239f6c98be08095a8c3fd28b7f39f179f0f60b905e39d86ec",
+      "cible_du_lien": "/home/user/donnees/base/wordnet.pl"
+     },
+     "wordnet.qlf": {
+      "sha256": "426e868b6958a4f8bcecad56bb26cc121615c271feef1488cf1d3f9411bf4a25",
+      "cible_du_lien": "/home/user/donnees/base/wordnet.qlf"
+     }
+    }
+   }
+  },
+  {
+   "nom": "E10",
+   "worktree": "/home/user/wt/E10",
+   "commit": "d6c41d5d0415c4651eca3cc3ae9e0e42e03a25c8",
+   "git_status_porcelain": "",
+   "git_status_vide": true,
+   "date_du_commit": "2026-12-20T17:49:48+01:00",
+   "sujet_du_commit": "Merge pull request #65 from maribakulj/claude/project-thread-cb651g-qa1",
+   "K": {
+    "dossier": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k",
+    "empreinte_k": "3a6e52b31ebfe78dc59ca90cdeca6b1fe7d11b63d52bc67d2ba2f064d9088596",
+    "empreinte_code_de_construction_du_k": "04697e5152c841c70bed2c695c0d0d259a772aaf3db26fdf03d7f8a783583c7e",
+    "k.pl_sha256": "cfb8201055dbcace6b0ca5a354a7e96d40c26d42bebdfe5047cc76d82824c6bc",
+    "manifeste.pl_sha256": "db7eed10fabcb4cbd5f5287fefd7828728c431dfb2d104ff962745a3ee9dddb1"
+   },
+   "base": {
+    "dossier": "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/etats/E10/base",
+    "fichiers": {
+     "alternatives_index.pl": {
+      "sha256": "47e04fcb89bf27acfefbbe4acc192d070e540e057baca827b096a2fb6ae62be9",
+      "cible_du_lien": "/home/user/donnees/base/alternatives_index.pl"
+     },
+     "alternatives_index.qlf": {
+      "sha256": "298cc0d2bbd8243e67e2396e76d6d6dcfba787c877adc3163c8f4f3518bfb8d2",
+      "cible_du_lien": "/home/user/donnees/base/alternatives_index.qlf"
+     },
+     "cadres_index.pl": {
+      "sha256": "f867e7795735841e233a3faf0dd44ac2a62f8bd1e51efb81a6f0bdb58c7f210e",
+      "cible_du_lien": "/home/user/donnees/base/cadres_index.pl"
+     },
+     "cadres_index.qlf": {
+      "sha256": "7cf4b14c32eee4a23b372338f76125b1187472e496f135dadebc18d32ce6b569",
+      "cible_du_lien": "/home/user/donnees/base/cadres_index.qlf"
+     },
+     "cles_index.pl": {
+      "sha256": "b9df25aefc2fd9fb3e88113006bf5dbd4dde7b7294d7ae35e6e8684831c8c231",
+      "cible_du_lien": "/home/user/donnees/base/cles_index.pl"
+     },
+     "cles_index.qlf": {
+      "sha256": "0b91c22620e2b3b2c9a6ccf48646c428caeaa29102fdcf333530f0dac91b8095",
+      "cible_du_lien": "/home/user/donnees/base/cles_index.qlf"
+     },
+     "defauts_ressource.pl": {
+      "sha256": "dfe0fb6b76f9778322bab61b72a70b0de43c0ce3e84cf28521070a93a42784a5",
+      "cible_du_lien": "/home/user/donnees/base_1512/defauts_ressource.pl"
+     },
+     "definitions_index.code.empreinte": {
+      "sha256": "ad4e61e1dbcfdf7eb1527bb01773c7cd22f030391563e06062806cf67214f608",
+      "cible_du_lien": null
+     },
+     "definitions_index.pl": {
+      "sha256": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369",
+      "cible_du_lien": null
+     },
+     "gabarits_index.pl": {
+      "sha256": "1f6d0c38486f352ae6407fd3958c6363acbf0c2ce3d25334bcd5058ef6f39fbe",
+      "cible_du_lien": "/home/user/donnees/base/gabarits_index.pl"
+     },
+     "gabarits_index.qlf": {
+      "sha256": "f780baaa2fae69a9d11c07d18d6f3b97a92b559a0044ba6aca58bc77c6c7cf8b",
+      "cible_du_lien": "/home/user/donnees/base/gabarits_index.qlf"
+     },
+     "iconclass.pl": {
+      "sha256": "a644bc56ca15c0af3fed3a3bf8decc139c20ce8aba750947818fe69451debc1c",
+      "cible_du_lien": "/home/user/donnees/base/iconclass.pl"
+     },
+     "iconclass.qlf": {
+      "sha256": "071a02248ae08512746264bca4586890d96b2c8610ffe180f229917712d19254",
+      "cible_du_lien": "/home/user/donnees/base/iconclass.qlf"
+     },
+     "lexique_index.pl": {
+      "sha256": "56a94695285ef23271ffb7f561f7808a8e46d94fcd99c7f160593d066304c4b8",
+      "cible_du_lien": "/home/user/donnees/base/lexique_index.pl"
+     },
+     "lexique_index.qlf": {
+      "sha256": "cec5f566bdcc42589825264b354d0f2ac70eba4807445835180016b76e6ca372",
+      "cible_du_lien": "/home/user/donnees/base/lexique_index.qlf"
+     },
+     "libelles_lus.code.empreinte": {
+      "sha256": "676e9d3b77205c358f803c404d81822826e85b07b21a45bc66501326537d9fe0",
+      "cible_du_lien": null
+     },
+     "libelles_lus.pl": {
+      "sha256": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935",
+      "cible_du_lien": null
+     },
+     "manifeste-iconclass.json": {
+      "sha256": "869fb5efdf0f08a9c114465a4c8e1d35aafedd30718400972b10d56d402d0b04",
+      "cible_du_lien": "/home/user/donnees/base/manifeste-iconclass.json"
+     },
+     "manifeste-ressources.json": {
+      "sha256": "3761e0de580ea6454705ac34c04c1248774296053e2ca110fcdf754ebe0b9c23",
+      "cible_du_lien": "/home/user/donnees/base_1512/manifeste-ressources.json"
+     },
+     "manifeste-wordnet.json": {
+      "sha256": "baa6000c7f64044d8cae3ee515337dd50362077fd37aac0302f4a1ac39ac2b0a",
+      "cible_du_lien": "/home/user/donnees/base/manifeste-wordnet.json"
+     },
+     "propres_index.pl": {
+      "sha256": "0bd8ab9eccb9571c7d984c1c172011365207aa471ecf98fb0edfb19f55ccee4a",
+      "cible_du_lien": "/home/user/donnees/base/propres_index.pl"
+     },
+     "propres_index.qlf": {
+      "sha256": "b8ab29bd5d44ab50506ab7a9ac2ecd68053c9af724a5a9989cc4cf846f85b8f3",
+      "cible_du_lien": "/home/user/donnees/base/propres_index.qlf"
+     },
+     "requetes_index.code.empreinte": {
+      "sha256": "dd18310ce8e322401e69134f3364f9dcde54626f2feec24c634b38c10fc72e4e",
+      "cible_du_lien": null
+     },
+     "requetes_index.defauts.tsv": {
+      "sha256": "736dd6f76a640843633f562f471a227d57c121a2f4dc5e7a43a00ecffa5c2774",
+      "cible_du_lien": null
+     },
+     "requetes_index.pl": {
+      "sha256": "8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+      "cible_du_lien": null
+     },
+     "ressources.pl": {
+      "sha256": "ada0cc4806b69afcf50975153c7dfe0d80b6727069f071a139e4a53ec417f1a0",
+      "cible_du_lien": "/home/user/donnees/base_1512/ressources.pl"
+     },
+     "ressources.qlf": {
+      "sha256": "17190a0cbf6e8bee07c2f9e220eb743024ffcdd3ce37c36b65ca84c3639be101",
+      "cible_du_lien": "/home/user/donnees/base_1512/ressources.qlf"
+     },
+     "wordnet.pl": {
+      "sha256": "d9959039ac0cbe5239f6c98be08095a8c3fd28b7f39f179f0f60b905e39d86ec",
+      "cible_du_lien": "/home/user/donnees/base/wordnet.pl"
+     },
+     "wordnet.qlf": {
+      "sha256": "426e868b6958a4f8bcecad56bb26cc121615c271feef1488cf1d3f9411bf4a25",
+      "cible_du_lien": "/home/user/donnees/base/wordnet.qlf"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,822 @@
+{
+ "atteint": true,
+ "charge_totale": {
+  "en": 2274,
+  "fr": 3583,
+  "total": 5857
+ },
+ "echantillon_total": {
+  "en": 2373,
+  "fr": 3818,
+  "total": 6191
+ },
+ "graine": 20261219,
+ "langues": {
+  "en": {
+   "N_total": 5413,
+   "charge_c_seule_par_hypothese_forme_litterale": {
+    "homogene|0.005": {
+     "atteint": true,
+     "charge": 359,
+     "echantillon_total": 458
+    },
+    "homogene|0.02": {
+     "atteint": true,
+     "charge": 463,
+     "echantillon_total": 562
+    },
+    "homogene|0.1": {
+     "atteint": true,
+     "charge": 1623,
+     "echantillon_total": 1722
+    },
+    "observe_19_12": {
+     "atteint": true,
+     "charge": 732,
+     "echantillon_total": 831
+    },
+    "realiste|0.005": {
+     "atteint": true,
+     "charge": 456,
+     "echantillon_total": 555
+    },
+    "realiste|0.02": {
+     "atteint": true,
+     "charge": 750,
+     "echantillon_total": 849
+    },
+    "realiste|0.1": {
+     "atteint": true,
+     "charge": 1879,
+     "echantillon_total": 1978
+    }
+   },
+   "charge_totale": 2274,
+   "controles": {
+    "a_atteint": true,
+    "atteint": true,
+    "b": "couverture simulée de l'intervalle de Korn-Graubard >= 93 % dans tous les scénarios (10000 répétitions)",
+    "b_atteint": true,
+    "c": "espérance simulée de la demi-largeur du garanti <= objectif dans les hypothèses (0,5 ; 2 ; 10 % homogène et réaliste ; observés)",
+    "c_atteint": true
+   },
+   "deja_juges_19_12_total": 99,
+   "echantillon_total": 2373,
+   "etape_1": {
+    "charge": 1879,
+    "demi_largeur_litterale_attendue": {
+     "homogene|0.005": 0.007295429608193164,
+     "homogene|0.02": 0.013419928986944047,
+     "homogene|0.1": 0.027756548117061488,
+     "observe_19_12": 0.017132730373963914,
+     "realiste|0.005": 0.012114661658137196,
+     "realiste|0.02": 0.017468732798517368,
+     "realiste|0.1": 0.02998285673341293
+    },
+    "echantillon_total": 1978,
+    "n": [
+     33,
+     355,
+     1072,
+     446,
+     72
+    ]
+   },
+   "historique_de_la_mise_a_l_echelle": [
+    {
+     "b": true,
+     "c": false,
+     "charge": 1879,
+     "couverture_kg_minimale": 0.97925,
+     "demi_largeur_garanti_maximale": 0.03288356369887593,
+     "echantillon_total": 1978,
+     "lambda": 1.0,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": false,
+     "charge": 2068,
+     "couverture_kg_minimale": 0.9845,
+     "demi_largeur_garanti_maximale": 0.03133260568170559,
+     "echantillon_total": 2167,
+     "lambda": 1.1,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": true,
+     "charge": 2274,
+     "couverture_kg_minimale": 0.98425,
+     "demi_largeur_garanti_maximale": 0.02985976368232633,
+     "echantillon_total": 2373,
+     "lambda": 1.21,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": false,
+     "charge": 2172,
+     "couverture_kg_minimale": 0.98275,
+     "demi_largeur_garanti_maximale": 0.030560102381672456,
+     "echantillon_total": 2271,
+     "lambda": 1.155,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": false,
+     "charge": 2222,
+     "couverture_kg_minimale": 0.98225,
+     "demi_largeur_garanti_maximale": 0.030203403179680396,
+     "echantillon_total": 2321,
+     "lambda": 1.1825,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": false,
+     "charge": 2248,
+     "couverture_kg_minimale": 0.98175,
+     "demi_largeur_garanti_maximale": 0.030022393784434147,
+     "echantillon_total": 2347,
+     "lambda": 1.1963,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": true,
+     "charge": 2274,
+     "couverture_kg_minimale": 0.9843,
+     "demi_largeur_garanti_maximale": 0.02985343538068587,
+     "echantillon_total": 2373,
+     "lambda": 1.21,
+     "repetitions": 10000
+    }
+   ],
+   "lambda": 1.21,
+   "nombre_de_strates": 5,
+   "objectif_demi_largeur": 0.03,
+   "sensibilite_a_l_objectif_etape_1": {
+    "0.02": {
+     "charge": 2702,
+     "echantillon_total": 2801
+    },
+    "0.03": {
+     "charge": 1879,
+     "echantillon_total": 1978
+    },
+    "0.05": {
+     "charge": 784,
+     "echantillon_total": 883
+    },
+    "0.1": {
+     "charge": 359,
+     "echantillon_total": 458
+    }
+   },
+   "simulation_finale": [
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 1.0,
+     "demi_largeur_moyenne_garanti": 0.003272620365888427,
+     "demi_largeur_moyenne_garanti_litteral": 0.0028926405498871173,
+     "precision_vraie": 0.0,
+     "repetitions": 10000,
+     "scenario": "homogene|0"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 1.0,
+     "demi_largeur_moyenne_garanti": 0.008752237156022824,
+     "demi_largeur_moyenne_garanti_litteral": 0.007646468303854269,
+     "precision_vraie": 0.046554590799926104,
+     "repetitions": 10000,
+     "scenario": "realiste|0"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.9893,
+     "demi_largeur_moyenne_garanti": 0.007125194785848682,
+     "demi_largeur_moyenne_garanti_litteral": 0.006525734399890966,
+     "precision_vraie": 0.004803251431738408,
+     "repetitions": 10000,
+     "scenario": "homogene|0.005"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 1.0,
+     "demi_largeur_moyenne_garanti": 0.012236553803212848,
+     "demi_largeur_moyenne_garanti_litteral": 0.010931447081086641,
+     "precision_vraie": 0.05098836135230002,
+     "repetitions": 10000,
+     "scenario": "realiste|0.005"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.9884,
+     "demi_largeur_moyenne_garanti": 0.013199708478543673,
+     "demi_largeur_moyenne_garanti_litteral": 0.012132303496697623,
+     "precision_vraie": 0.019951967485682617,
+     "repetitions": 10000,
+     "scenario": "homogene|0.02"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 1.0,
+     "demi_largeur_moyenne_garanti": 0.01751244801998244,
+     "demi_largeur_moyenne_garanti_litteral": 0.01580996822979306,
+     "precision_vraie": 0.06447441344910401,
+     "repetitions": 10000,
+     "scenario": "realiste|0.02"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.9843,
+     "demi_largeur_moyenne_garanti": 0.02739753071747863,
+     "demi_largeur_moyenne_garanti_litteral": 0.025175854659641946,
+     "precision_vraie": 0.09994457786809532,
+     "repetitions": 10000,
+     "scenario": "homogene|0.1"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.9945,
+     "demi_largeur_moyenne_garanti": 0.02985343538068587,
+     "demi_largeur_moyenne_garanti_litteral": 0.02720902725466208,
+     "precision_vraie": 0.13615370404581562,
+     "repetitions": 10000,
+     "scenario": "realiste|0.1"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 1.0,
+     "demi_largeur_moyenne_garanti": 0.017240261533697534,
+     "demi_largeur_moyenne_garanti_litteral": 0.015413688584627284,
+     "precision_vraie": 0.07888416774431924,
+     "repetitions": 10000,
+     "scenario": "observe_19_12"
+    }
+   ],
+   "strates": [
+    {
+     "N_h": 33,
+     "charge": 18,
+     "contrainte_determinante": "strate entière",
+     "deja_juges_19_12": 15,
+     "minimum_a": null,
+     "n_etape_1": 33,
+     "n_h": 33,
+     "p_zero_juste_taux_2_pour_cent": 0.0,
+     "part_du_volume": 0.006096434509514133,
+     "plancher": 15,
+     "strate": "en|commun|S1|11111111|pr0",
+     "tirage_complet": true
+    },
+    {
+     "N_h": 455,
+     "charge": 404,
+     "contrainte_determinante": "(c) glouton x échelle 1,21 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 26,
+     "minimum_a": 128,
+     "n_etape_1": 355,
+     "n_h": 430,
+     "p_zero_juste_taux_2_pour_cent": 9.605086159700468e-13,
+     "part_du_volume": 0.08405690005542213,
+     "plancher": 15,
+     "strate": "en|commun|S1|11111111|pr1",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 3803,
+     "charge": 1275,
+     "contrainte_determinante": "(c) glouton x échelle 1,21 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 23,
+     "minimum_a": 146,
+     "n_etape_1": 1072,
+     "n_h": 1298,
+     "p_zero_juste_taux_2_pour_cent": 1.117579261678801e-14,
+     "part_du_volume": 0.7025678921115832,
+     "plancher": 15,
+     "strate": "en|commun|S2|11111111|pr0",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 1050,
+     "charge": 525,
+     "contrainte_determinante": "(c) glouton x échelle 1,21 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 15,
+     "minimum_a": 139,
+     "n_etape_1": 446,
+     "n_h": 540,
+     "p_zero_juste_taux_2_pour_cent": 2.090045101153561e-07,
+     "part_du_volume": 0.19397746166635876,
+     "plancher": 15,
+     "strate": "en|commun|S2|11111111|pr1",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 72,
+     "charge": 52,
+     "contrainte_determinante": "strate entière",
+     "deja_juges_19_12": 20,
+     "minimum_a": null,
+     "n_etape_1": 72,
+     "n_h": 72,
+     "p_zero_juste_taux_2_pour_cent": 0.0,
+     "part_du_volume": 0.013301311657121744,
+     "plancher": 30,
+     "strate": "en|gagne|S1|01111111",
+     "tirage_complet": true
+    }
+   ]
+  },
+  "fr": {
+   "N_total": 70697,
+   "charge_c_seule_par_hypothese_forme_litterale": {
+    "homogene|0.005": {
+     "atteint": true,
+     "charge": 366,
+     "echantillon_total": 601
+    },
+    "homogene|0.02": {
+     "atteint": true,
+     "charge": 679,
+     "echantillon_total": 914
+    },
+    "homogene|0.1": {
+     "atteint": true,
+     "charge": 2714,
+     "echantillon_total": 2949
+    },
+    "observe_19_12": {
+     "atteint": true,
+     "charge": 369,
+     "echantillon_total": 604
+    },
+    "realiste|0.005": {
+     "atteint": true,
+     "charge": 456,
+     "echantillon_total": 691
+    },
+    "realiste|0.02": {
+     "atteint": true,
+     "charge": 871,
+     "echantillon_total": 1106
+    },
+    "realiste|0.1": {
+     "atteint": true,
+     "charge": 3048,
+     "echantillon_total": 3283
+    }
+   },
+   "charge_totale": 3583,
+   "controles": {
+    "a_atteint": true,
+    "atteint": true,
+    "b": "couverture simulée de l'intervalle de Korn-Graubard >= 93 % dans tous les scénarios (10000 répétitions)",
+    "b_atteint": true,
+    "c": "espérance simulée de la demi-largeur du garanti <= objectif dans les hypothèses (0,5 ; 2 ; 10 % homogène et réaliste ; observés)",
+    "c_atteint": true
+   },
+   "deja_juges_19_12_total": 235,
+   "echantillon_total": 3818,
+   "etape_1": {
+    "charge": 3048,
+    "demi_largeur_litterale_attendue": {
+     "homogene|0.005": 0.00806565388708923,
+     "homogene|0.02": 0.013957061024791743,
+     "homogene|0.1": 0.028327173039137375,
+     "observe_19_12": 0.007201182606178269,
+     "realiste|0.005": 0.01100530265155078,
+     "realiste|0.02": 0.016519799489807543,
+     "realiste|0.1": 0.029793887023290715
+    },
+    "echantillon_total": 3283,
+    "n": [
+     74,
+     15,
+     237,
+     34,
+     1713,
+     132,
+     706,
+     177,
+     17,
+     46,
+     64,
+     24,
+     12,
+     32
+    ]
+   },
+   "historique_de_la_mise_a_l_echelle": [
+    {
+     "b": true,
+     "c": false,
+     "charge": 3048,
+     "couverture_kg_minimale": 0.9475,
+     "demi_largeur_garanti_maximale": 0.032086950606985264,
+     "echantillon_total": 3283,
+     "lambda": 1.0,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": false,
+     "charge": 3377,
+     "couverture_kg_minimale": 0.954,
+     "demi_largeur_garanti_maximale": 0.030550679911304064,
+     "echantillon_total": 3612,
+     "lambda": 1.1,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": true,
+     "charge": 3732,
+     "couverture_kg_minimale": 0.94625,
+     "demi_largeur_garanti_maximale": 0.02912584704245544,
+     "echantillon_total": 3967,
+     "lambda": 1.21,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": true,
+     "charge": 3554,
+     "couverture_kg_minimale": 0.952,
+     "demi_largeur_garanti_maximale": 0.02981160755695351,
+     "echantillon_total": 3789,
+     "lambda": 1.155,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": false,
+     "charge": 3466,
+     "couverture_kg_minimale": 0.9455,
+     "demi_largeur_garanti_maximale": 0.03018024804231198,
+     "echantillon_total": 3701,
+     "lambda": 1.1275,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": true,
+     "charge": 3509,
+     "couverture_kg_minimale": 0.94825,
+     "demi_largeur_garanti_maximale": 0.029996128028548057,
+     "echantillon_total": 3744,
+     "lambda": 1.1412,
+     "repetitions": 4000
+    },
+    {
+     "b": true,
+     "c": false,
+     "charge": 3509,
+     "couverture_kg_minimale": 0.951,
+     "demi_largeur_garanti_maximale": 0.030003978800432464,
+     "echantillon_total": 3744,
+     "lambda": 1.1412,
+     "repetitions": 10000
+    },
+    {
+     "b": true,
+     "c": true,
+     "charge": 3583,
+     "couverture_kg_minimale": 0.9477,
+     "demi_largeur_garanti_maximale": 0.029710569640398917,
+     "echantillon_total": 3818,
+     "lambda": 1.164,
+     "repetitions": 10000
+    }
+   ],
+   "lambda": 1.164,
+   "nombre_de_strates": 14,
+   "objectif_demi_largeur": 0.03,
+   "sensibilite_a_l_objectif_etape_1": {
+    "0.02": {
+     "charge": 6873,
+     "echantillon_total": 7108
+    },
+    "0.03": {
+     "charge": 3048,
+     "echantillon_total": 3283
+    },
+    "0.05": {
+     "charge": 1021,
+     "echantillon_total": 1256
+    },
+    "0.1": {
+     "charge": 305,
+     "echantillon_total": 530
+    }
+   },
+   "simulation_finale": [
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 1.0,
+     "demi_largeur_moyenne_garanti": 0.004048817383098146,
+     "demi_largeur_moyenne_garanti_litteral": 0.0036516471710335645,
+     "precision_vraie": 0.0,
+     "repetitions": 10000,
+     "scenario": "homogene|0"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 1.0,
+     "demi_largeur_moyenne_garanti": 0.007393415460272885,
+     "demi_largeur_moyenne_garanti_litteral": 0.006579623731673148,
+     "precision_vraie": 0.014583362801816201,
+     "repetitions": 10000,
+     "scenario": "realiste|0"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.9621,
+     "demi_largeur_moyenne_garanti": 0.007898831558077388,
+     "demi_largeur_moyenne_garanti_litteral": 0.007317542146070289,
+     "precision_vraie": 0.00500728460896502,
+     "repetitions": 10000,
+     "scenario": "homogene|0.005"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.9992,
+     "demi_largeur_moyenne_garanti": 0.01108454685622982,
+     "demi_largeur_moyenne_garanti_litteral": 0.010094507957154338,
+     "precision_vraie": 0.01943505382123711,
+     "repetitions": 10000,
+     "scenario": "realiste|0.005"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.9584,
+     "demi_largeur_moyenne_garanti": 0.013783773304217681,
+     "demi_largeur_moyenne_garanti_litteral": 0.012844842737661523,
+     "precision_vraie": 0.020000848692306603,
+     "repetitions": 10000,
+     "scenario": "homogene|0.02"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.979,
+     "demi_largeur_moyenne_garanti": 0.01657259992675001,
+     "demi_largeur_moyenne_garanti_litteral": 0.015252959998066513,
+     "precision_vraie": 0.033947692264169625,
+     "repetitions": 10000,
+     "scenario": "realiste|0.02"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.9537,
+     "demi_largeur_moyenne_garanti": 0.02807104527566106,
+     "demi_largeur_moyenne_garanti_litteral": 0.0262076176778831,
+     "precision_vraie": 0.09997595371797954,
+     "repetitions": 10000,
+     "scenario": "homogene|0.1"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 0.9477,
+     "demi_largeur_moyenne_garanti": 0.029710569640398917,
+     "demi_largeur_moyenne_garanti_litteral": 0.027589094442473733,
+     "precision_vraie": 0.11133428575469963,
+     "repetitions": 10000,
+     "scenario": "realiste|0.1"
+    },
+    {
+     "couverture_garanti": 1.0,
+     "couverture_korn_graubard": 1.0,
+     "demi_largeur_moyenne_garanti": 0.007219318946910499,
+     "demi_largeur_moyenne_garanti_litteral": 0.00644068302277517,
+     "precision_vraie": 0.015050143570448534,
+     "repetitions": 10000,
+     "scenario": "observe_19_12"
+    }
+   ],
+   "strates": [
+    {
+     "N_h": 299,
+     "charge": 72,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 15,
+     "minimum_a": null,
+     "n_etape_1": 74,
+     "n_h": 87,
+     "p_zero_juste_taux_2_pour_cent": 0.12442642359599998,
+     "part_du_volume": 0.004229316661244466,
+     "plancher": 15,
+     "strate": "fr|commun|S1|11111111|pr0lx0",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 31,
+     "charge": 3,
+     "contrainte_determinante": "plancher x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 15,
+     "minimum_a": null,
+     "n_etape_1": 15,
+     "n_h": 18,
+     "p_zero_juste_taux_2_pour_cent": 0.41935483870968204,
+     "part_du_volume": 0.00043849102507885766,
+     "plancher": 15,
+     "strate": "fr|commun|S1|11111111|pr0lx1",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 1654,
+     "charge": 251,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 25,
+     "minimum_a": null,
+     "n_etape_1": 237,
+     "n_h": 276,
+     "p_zero_juste_taux_2_pour_cent": 0.0022666154372515636,
+     "part_du_volume": 0.023395617918723566,
+     "plancher": 15,
+     "strate": "fr|commun|S1|11111111|pr1lx0",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 104,
+     "charge": 25,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 15,
+     "minimum_a": null,
+     "n_etape_1": 34,
+     "n_h": 40,
+     "p_zero_juste_taux_2_pour_cent": 0.37640029873039565,
+     "part_du_volume": 0.0014710666647806837,
+     "plancher": 15,
+     "strate": "fr|commun|S1|11111111|pr1lx1",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 51195,
+     "charge": 1974,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 20,
+     "minimum_a": 149,
+     "n_etape_1": 1713,
+     "n_h": 1994,
+     "p_zero_juste_taux_2_pour_cent": 1.4116719834786967e-18,
+     "part_du_volume": 0.7241467106100683,
+     "plancher": 15,
+     "strate": "fr|commun|S2|11111111|pr0lx0",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 1145,
+     "charge": 139,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 15,
+     "minimum_a": null,
+     "n_etape_1": 132,
+     "n_h": 154,
+     "p_zero_juste_taux_2_pour_cent": 0.03483706467451422,
+     "part_du_volume": 0.01619587818436426,
+     "plancher": 15,
+     "strate": "fr|commun|S2|11111111|pr0lx1",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 13830,
+     "charge": 807,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 15,
+     "minimum_a": 148,
+     "n_etape_1": 706,
+     "n_h": 822,
+     "p_zero_juste_taux_2_pour_cent": 3.5617086400208246e-08,
+     "part_du_volume": 0.19562357667227748,
+     "plancher": 15,
+     "strate": "fr|commun|S2|11111111|pr1lx0",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 1734,
+     "charge": 192,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 15,
+     "minimum_a": null,
+     "n_etape_1": 177,
+     "n_h": 207,
+     "p_zero_juste_taux_2_pour_cent": 0.011146943054552142,
+     "part_du_volume": 0.024527207660862554,
+     "plancher": 15,
+     "strate": "fr|commun|S2|11111111|pr1lx1",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 17,
+     "charge": 15,
+     "contrainte_determinante": "strate entière",
+     "deja_juges_19_12": 2,
+     "minimum_a": null,
+     "n_etape_1": 17,
+     "n_h": 17,
+     "p_zero_juste_taux_2_pour_cent": 1.0,
+     "part_du_volume": 0.00024046282020453484,
+     "plancher": 17,
+     "strate": "fr|gagne|S1|00000011",
+     "tirage_complet": true
+    },
+    {
+     "N_h": 161,
+     "charge": 36,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 18,
+     "minimum_a": null,
+     "n_etape_1": 46,
+     "n_h": 54,
+     "p_zero_juste_taux_2_pour_cent": 0.290760869565173,
+     "part_du_volume": 0.0022773243560547125,
+     "plancher": 30,
+     "strate": "fr|gagne|S1|01111111",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 362,
+     "charge": 45,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 30,
+     "minimum_a": null,
+     "n_etape_1": 64,
+     "n_h": 75,
+     "p_zero_juste_taux_2_pour_cent": 0.19388268754440421,
+     "part_du_volume": 0.005120443583178919,
+     "plancher": 30,
+     "strate": "fr|gagne|S2|00000011",
+     "tirage_complet": false
+    },
+    {
+     "N_h": 24,
+     "charge": 4,
+     "contrainte_determinante": "strate entière",
+     "deja_juges_19_12": 20,
+     "minimum_a": null,
+     "n_etape_1": 24,
+     "n_h": 24,
+     "p_zero_juste_taux_2_pour_cent": 1.0,
+     "part_du_volume": 0.00033947692264169624,
+     "plancher": 24,
+     "strate": "fr|perdu|S1|11111100",
+     "tirage_complet": true
+    },
+    {
+     "N_h": 12,
+     "charge": 9,
+     "contrainte_determinante": "strate entière",
+     "deja_juges_19_12": 3,
+     "minimum_a": null,
+     "n_etape_1": 12,
+     "n_h": 12,
+     "p_zero_juste_taux_2_pour_cent": 1.0,
+     "part_du_volume": 0.00016973846132084812,
+     "plancher": 12,
+     "strate": "fr|perdu|S2|11000000",
+     "tirage_complet": true
+    },
+    {
+     "N_h": 129,
+     "charge": 11,
+     "contrainte_determinante": "(c) glouton x échelle 1,164 (simulation : (b) et (c) sur le garanti publié)",
+     "deja_juges_19_12": 27,
+     "minimum_a": null,
+     "n_etape_1": 32,
+     "n_h": 38,
+     "p_zero_juste_taux_2_pour_cent": 0.34759258835379925,
+     "part_du_volume": 0.0018246884591991174,
+     "plancher": 30,
+     "strate": "fr|perdu|S2|11111100",
+     "tirage_complet": false
+    }
+   ]
+  }
+ },
+ "ne_tire_rien": true,
+ "parametres": {
+  "a": "P(0 juste | taux 2 %) <= 5 % dans toute strate de plus de 5 % du volume",
+  "alpha": 0.05,
+  "critere_couverture_kg": 0.93,
+  "objectif_demi_largeur": {
+   "en": 0.03,
+   "fr": 0.03
+  },
+  "plancher": 15,
+  "plancher_transition": 30,
+  "repetitions_finales": 10000,
+  "repetitions_recherche": 4000,
+  "taux_des_hypotheses": [
+   0.005,
+   0.02,
+   0.1
+  ],
+  "taux_s1_realiste": 0.45
+ },
+ "source_des_effectifs": "/home/user/donnees/campagnes_1912/c5_ablations/echantillon/tirage.json",
+ "source_des_taux_observes": "/home/user/donnees/campagnes_2012/c5_suivante/mesure_v2/resultats_v2.json",
+ "version": "allocation_v1"
+}

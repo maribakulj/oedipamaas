@@ -1,0 +1,686 @@
+{
+  "cloisonnement": {
+    "controle": "chemin",
+    "lu": [],
+    "scelle": false
+  },
+  "date": "2026-12-20",
+  "exclus": [
+    {
+      "chemin": "entrees/cas/K.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/K.json ; contenu non publié",
+      "sha256": "bc3266ceec14f5872590ed114ae6986bc73eac0a237bf3ca62c7aca2aca0f89c"
+    },
+    {
+      "chemin": "entrees/cas/compositionnalite.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/compositionnalite.json ; contenu non publié",
+      "sha256": "e85f9a292325ee204c13b3526bf191e4080fbbf1fe52d891e20c50b5bb3665aa"
+    },
+    {
+      "chemin": "entrees/cas/definitions_classification.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/definitions_classification.json ; contenu non publié",
+      "sha256": "dbbf9d5903170a2f3927f0d35e089e516853cc5645f45ccdaa17e32c2ea40118"
+    },
+    {
+      "chemin": "entrees/cas/espace_partie_temps.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/espace_partie_temps.json ; contenu non publié",
+      "sha256": "99e23f9470cefb2e4f875f4d8d9d02da6b6ae59f51ce04721923be9f960a5dc8"
+    },
+    {
+      "chemin": "entrees/cas/evenements_etats.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/evenements_etats.json ; contenu non publié",
+      "sha256": "ee071d18d6f0c81a68ab128edae45ead44ef192c6fd72fe9a2d19b69e9e3d226"
+    },
+    {
+      "chemin": "entrees/cas/modalite_negation_contextes.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/modalite_negation_contextes.json ; contenu non publié",
+      "sha256": "6a895e6393f91e4f75a7768ab698416a257f589d7c8e09cbd419ba9c86685922"
+    },
+    {
+      "chemin": "entrees/cas/niveaux_representation.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/niveaux_representation.json ; contenu non publié",
+      "sha256": "69b0419cad5c8305409d74d914965ea55b9a86c47a3a2b56371917b680a69678"
+    },
+    {
+      "chemin": "entrees/cas/phenomenes_iconographiques.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/phenomenes_iconographiques.json ; contenu non publié",
+      "sha256": "2e923d5abc8728d8b1869918ce7902af9b4bb133fa6bea91bb03c377dfa0305b"
+    },
+    {
+      "chemin": "entrees/cas/reference_quantification.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/reference_quantification.json ; contenu non publié",
+      "sha256": "198a90918fb27d204d037ee6c4620c1d013c3f5f7b885d402eb2c89ae20aa928"
+    },
+    {
+      "chemin": "entrees/cas/structures_argumentales.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/cas/structures_argumentales.json ; contenu non publié",
+      "sha256": "39f6ed0d9e8f22a81aadb432425c01610ce6b971ad0cdaa02b75b71f1dfb3c88"
+    },
+    {
+      "chemin": "entrees/reference_dev_v3_2.json",
+      "motif": "entrée de requête (cas, références de développement) : textes et structures du banc ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/entrees/reference_dev_v3_2.json ; contenu non publié",
+      "sha256": "6c7e243d4eafa7cefef38da593e2f5eb7740fe458cd2c67b8debbfc39521cb99"
+    },
+    {
+      "chemin": "etats/E10/base/definitions_index.code.empreinte",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/base/definitions_index.code.empreinte ; contenu non publié",
+      "sha256": "ad4e61e1dbcfdf7eb1527bb01773c7cd22f030391563e06062806cf67214f608"
+    },
+    {
+      "chemin": "etats/E10/base/definitions_index.pl",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/base/definitions_index.pl ; contenu non publié",
+      "sha256": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369"
+    },
+    {
+      "chemin": "etats/E10/base/libelles_lus.code.empreinte",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/base/libelles_lus.code.empreinte ; contenu non publié",
+      "sha256": "676e9d3b77205c358f803c404d81822826e85b07b21a45bc66501326537d9fe0"
+    },
+    {
+      "chemin": "etats/E10/base/libelles_lus.pl",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/base/libelles_lus.pl ; contenu non publié",
+      "sha256": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935"
+    },
+    {
+      "chemin": "etats/E10/base/requetes_index.code.empreinte",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/base/requetes_index.code.empreinte ; contenu non publié",
+      "sha256": "dd18310ce8e322401e69134f3364f9dcde54626f2feec24c634b38c10fc72e4e"
+    },
+    {
+      "chemin": "etats/E10/base/requetes_index.defauts.tsv",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/base/requetes_index.defauts.tsv ; contenu non publié",
+      "sha256": "736dd6f76a640843633f562f471a227d57c121a2f4dc5e7a43a00ecffa5c2774"
+    },
+    {
+      "chemin": "etats/E10/base/requetes_index.pl",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/base/requetes_index.pl ; contenu non publié",
+      "sha256": "8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc"
+    },
+    {
+      "chemin": "etats/E10/logs/chaine.code",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/logs/chaine.code ; contenu non publié",
+      "sha256": "7d8724d522d1939b1aa87310ad88d0fe32bdabb8a9a3f4916b967d7895020ac1"
+    },
+    {
+      "chemin": "etats/E10/logs/chaine.err",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/logs/chaine.err ; contenu non publié",
+      "sha256": "a9cb92c181dfc63fa0341851aba4753546be43ab9a604dd113e40a0ff6055843"
+    },
+    {
+      "chemin": "etats/E10/logs/chaine.out",
+      "motif": "état compilé dérivé de K (bases, lexiques, libellés) : extraits de K et de ressources tierces ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/etats/E10/logs/chaine.out ; contenu non publié",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "chemin": "ra1/notations_fr.txt",
+      "motif": "fiches, notations et requêtes par élément (étiquettes par fiche, textes de P-comp, index de K) ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra1/notations_fr.txt ; contenu non publié",
+      "sha256": "ed81fba35cae60604702b9703d462b727132336c7fbbb950183eea3ddaf2bd5d"
+    },
+    {
+      "chemin": "ra1/parents_fr.tsv",
+      "motif": "fiches, notations et requêtes par élément (étiquettes par fiche, textes de P-comp, index de K) ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra1/parents_fr.tsv ; contenu non publié",
+      "sha256": "ace7645518d0fa1cb81bf983ecea99d0d9b362bad004deb2c559e463f1d9eddf"
+    },
+    {
+      "chemin": "ra1/ra1.json",
+      "motif": "fiches, notations et requêtes par élément (étiquettes par fiche, textes de P-comp, index de K) ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra1/ra1.json ; contenu non publié",
+      "sha256": "e910cc514c968c2b0e10449680aee476a56758486e298773ed4f06377af40f68"
+    },
+    {
+      "chemin": "ra1/ra1_causes_E7.json",
+      "motif": "fiches, notations et requêtes par élément (étiquettes par fiche, textes de P-comp, index de K) ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra1/ra1_causes_E7.json ; contenu non publié",
+      "sha256": "e6aa0d9f64a220caadd6fdfeaf9f33c25cac49c5d19a51ddfddd3cc0f0c51434"
+    },
+    {
+      "chemin": "ra1/requete_fermee/entree_E7.json",
+      "motif": "fiches, notations et requêtes par élément (étiquettes par fiche, textes de P-comp, index de K) ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra1/requete_fermee/entree_E7.json ; contenu non publié",
+      "sha256": "fe3db2d4cf892270705c6edb04107cef5d4f99d74694209ad7b7100748b6b851"
+    },
+    {
+      "chemin": "ra1/requete_fermee/index_E7.json",
+      "motif": "fiches, notations et requêtes par élément (étiquettes par fiche, textes de P-comp, index de K) ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra1/requete_fermee/index_E7.json ; contenu non publié",
+      "sha256": "93121e1834cf41df12013745f7d0633e92558c6d493eb271d1d553d9330ff3bc"
+    },
+    {
+      "chemin": "ra1/requete_fermee/requete_fermee_E7.json",
+      "motif": "fiches, notations et requêtes par élément (étiquettes par fiche, textes de P-comp, index de K) ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra1/requete_fermee/requete_fermee_E7.json ; contenu non publié",
+      "sha256": "b74e1066dec51c658ec34410bcfc00d1c302f28daff74f2c710de8b307f98b9a"
+    },
+    {
+      "chemin": "ra2/E10/causes_E10.json",
+      "motif": "sorties par couple ou par texte, avec mots et glosses de K (WordNet, WOLF, DBnary) et textes ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra2/E10/causes_E10.json ; contenu non publié",
+      "sha256": "93ce8adf904e51fb772e709d04f9461886cc10e204b9000dca07823cbf982e26"
+    },
+    {
+      "chemin": "ra2/E10/complement_E10.json",
+      "motif": "sorties par couple ou par texte, avec mots et glosses de K (WordNet, WOLF, DBnary) et textes ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra2/E10/complement_E10.json ; contenu non publié",
+      "sha256": "b7ff6d10a2be6fccdc23a9ab4938817679177a280a7285d45e7ca75b42b0bdfb"
+    },
+    {
+      "chemin": "ra2/E10/entree_complement_E10.json",
+      "motif": "sorties par couple ou par texte, avec mots et glosses de K (WordNet, WOLF, DBnary) et textes ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra2/E10/entree_complement_E10.json ; contenu non publié",
+      "sha256": "e5fdbfc9dcef44e207b1b343d6e7abe420471e805b4ae3e8f73a46d689a64c6c"
+    },
+    {
+      "chemin": "ra2/E10/resultats_E10.json",
+      "motif": "sorties par couple ou par texte, avec mots et glosses de K (WordNet, WOLF, DBnary) et textes ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra2/E10/resultats_E10.json ; contenu non publié",
+      "sha256": "ff48a76dc3d622a3c497de3bffee9b06be2a273a41e8847c620131746166ccbf"
+    },
+    {
+      "chemin": "ra2/E7/causes_E7.json",
+      "motif": "sorties par couple ou par texte, avec mots et glosses de K (WordNet, WOLF, DBnary) et textes ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra2/E7/causes_E7.json ; contenu non publié",
+      "sha256": "5a05eab6116140e1403ff89a34dc238535e4b1c01aeb8e47ad74846c5418b45d"
+    },
+    {
+      "chemin": "ra2/E7/complement_E7.json",
+      "motif": "sorties par couple ou par texte, avec mots et glosses de K (WordNet, WOLF, DBnary) et textes ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra2/E7/complement_E7.json ; contenu non publié",
+      "sha256": "b7ff6d10a2be6fccdc23a9ab4938817679177a280a7285d45e7ca75b42b0bdfb"
+    },
+    {
+      "chemin": "ra2/E7/entree_complement_E7.json",
+      "motif": "sorties par couple ou par texte, avec mots et glosses de K (WordNet, WOLF, DBnary) et textes ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra2/E7/entree_complement_E7.json ; contenu non publié",
+      "sha256": "e5fdbfc9dcef44e207b1b343d6e7abe420471e805b4ae3e8f73a46d689a64c6c"
+    },
+    {
+      "chemin": "ra2/E7/resultats_E7.json",
+      "motif": "sorties par couple ou par texte, avec mots et glosses de K (WordNet, WOLF, DBnary) et textes ; privé",
+      "recette": "archive privée rappel_ra_privee.tar.xz (SHA-256 babad74340744f6ed25388c6461965759d903013fd8c7bcf949e7334950e2477), membre rappel_ra/ra2/E7/resultats_E7.json ; contenu non publié",
+      "sha256": "ad5e27265bb19a3625f95dc0e52e42d1d992aff206cba5c4d977e88ce765d83c"
+    }
+  ],
+  "fichiers": [
+    {
+      "chemin": "consignes/LISEZMOI.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "000f292700e8a579fc82b23ad0ff7190dc446a32095c808afcc2d2f645413f3f",
+      "taille": 6861
+    },
+    {
+      "chemin": "consignes/RAPPEL_RA.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "15bc7668944e5788b9e03d63b3880cb535f2892c1bb1599028557493724e22e6",
+      "taille": 15304
+    },
+    {
+      "chemin": "consignes/REPRODUCTIBILITE.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "c876787187408442828a2304bdde106bc9dae79d0eb76fa1eb0f7b3c564ff614",
+      "taille": 3697
+    },
+    {
+      "chemin": "consignes/SHA256SUMS",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "d11d46ed8c758f8fc7d8c147ecaa0ff5e9147276669cce98e9f3a16b7c53025b",
+      "taille": 7576
+    },
+    {
+      "chemin": "mesures/MANIFESTE_ETATS.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "ff395f11a50c766272cd49ca1d8f957e8f80df468aa49df2ffe8ca6cee1e8f08",
+      "taille": 14327
+    },
+    {
+      "chemin": "mesures/ra1/ra1_causes.out",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "79009c23d1a84beb775a76347ab02b278b21123c93e43dbb0a41c47eeef696d2",
+      "taille": 886
+    },
+    {
+      "chemin": "mesures/ra1/ra1_depouillement.out",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "3be5f4cdfa198400dc40ba06aa456434e6fb3ed2c05ff6d3bd55c6dce55311eb",
+      "taille": 1667
+    },
+    {
+      "chemin": "mesures/ra2/E10/tableaux_E10.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "0b4d9c903ecb24b810ab4d7994bc8079025fcbd61e22cd84dfdd35ddc96eaa06",
+      "taille": 3905
+    },
+    {
+      "chemin": "mesures/ra2/E7/tableaux_E7.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "0b4d9c903ecb24b810ab4d7994bc8079025fcbd61e22cd84dfdd35ddc96eaa06",
+      "taille": 3905
+    },
+    {
+      "chemin": "mesures/ra2/comparaison_E7_E10.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "5c4dee3b8678880ecf07f85bff973962c78bd9c5ee54a5ee06b9b04830573e3f",
+      "taille": 156
+    },
+    {
+      "chemin": "mesures/rappel_ra.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "379ed6f5a379bdd6ae033c54808fad77247c3ecd16c237d18e2f18155e39653d",
+      "taille": 17231
+    },
+    {
+      "chemin": "resultats_bruts/EMPREINTES_PRIVEES_resultats_bruts.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "e803a9b7d89027e751b585aecfd7632499a5122562d54c929cf4a68410cd62fd",
+      "taille": 13071
+    },
+    {
+      "chemin": "resultats_bruts/entrees/SHA256SUMS_entrees.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "f19001ac1659a30cfbe8509e7bab7258bb035b33bb77e075dab868bf961a2420",
+      "taille": 1073
+    },
+    {
+      "chemin": "resultats_bruts/ra1/requete_fermee/journal.err",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "c550876dd9ffdf09303231b7f700ba3709f7c5395c0912cdfc2d81517ebc078e",
+      "taille": 51
+    },
+    {
+      "chemin": "resultats_bruts/ra1/requete_fermee/journal.out",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "861fdd7318a0a27b02954cbe76970e5489d62ab6556d768ad2c790e3149281da",
+      "taille": 7
+    },
+    {
+      "chemin": "resultats_bruts/ra1/requete_fermee/ressources_E7.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "9a79f805eb0efc86a09c56dcb9bdbc103e6cb741fa5a001c7c949a906f941540",
+      "taille": 602
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E10/brut/complement_E10.err",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "f1c5471d6485d917561032597906de80007cf0baf3309cc7d880caa72af74fc6",
+      "taille": 211
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E10/brut/complement_E10.out",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "861fdd7318a0a27b02954cbe76970e5489d62ab6556d768ad2c790e3149281da",
+      "taille": 7
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E10/brut/journal_E10.err",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "5a39cbff5fa84df88bc1ff6faa38f2fe92ad0ddc18c89190c8254393d3451ab9",
+      "taille": 135
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E10/brut/journal_E10.out",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "cd7bf9f8a7dd36b6daf3146b5470077ebf393851328575a63603bc19ee9b926e",
+      "taille": 152
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E10/brut/ressources_complement_E10.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "7666f5057dbcea9a37bb4d4b83f0dac72c689c770e35bc0dc27c00f17723f304",
+      "taille": 569
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E10/brut/ressources_mesure_E10.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "a5f07c597635ef3b5012090dfe3046e94104560159fa4994a0f3bdf3a029de3d",
+      "taille": 752
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E7/brut/complement_E7.err",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "f1c5471d6485d917561032597906de80007cf0baf3309cc7d880caa72af74fc6",
+      "taille": 211
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E7/brut/complement_E7.out",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "861fdd7318a0a27b02954cbe76970e5489d62ab6556d768ad2c790e3149281da",
+      "taille": 7
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E7/brut/journal_E7.err",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "5a39cbff5fa84df88bc1ff6faa38f2fe92ad0ddc18c89190c8254393d3451ab9",
+      "taille": 135
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E7/brut/journal_E7.out",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "cd7bf9f8a7dd36b6daf3146b5470077ebf393851328575a63603bc19ee9b926e",
+      "taille": 152
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E7/brut/ressources_complement_E7.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "7ff858e8cac6aad1106430b2b47346e424899c1060da029a136d25a1841d5f11",
+      "taille": 553
+    },
+    {
+      "chemin": "resultats_bruts/ra2/E7/brut/ressources_mesure_E7.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "c3fc773e45dde2ea5795465b53eff2237c8d901a344d769b51fc71bdae00c530",
+      "taille": 738
+    },
+    {
+      "chemin": "scripts/ra1/requete_fermee/complement_E7.pl",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "4bb280eca171d86682ea171e1f5aacd08fd0c0620de453cf6540f717a20fbe0b",
+      "taille": 12587
+    },
+    {
+      "chemin": "scripts/ra2/E10/complement_E10.pl",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "9201511c62c99623d9b7a70e836a4ce81a22acb9599cd6bcc3ab599835062aed",
+      "taille": 12589
+    },
+    {
+      "chemin": "scripts/ra2/E7/complement_E7.pl",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "4bb280eca171d86682ea171e1f5aacd08fd0c0620de453cf6540f717a20fbe0b",
+      "taille": 12587
+    },
+    {
+      "chemin": "scripts/scripts/assembler_rapport.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "67decd727282c85717975a188d3faa9d3811f69bfb8e4ef07c1c21c5e68c3ca8",
+      "taille": 20367
+    },
+    {
+      "chemin": "scripts/scripts/bin/swipl",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "0eecb23652687aa7596b47bd07bf021a0d7bfe51dfcd403086fb7e4a6670bc0c",
+      "taille": 205
+    },
+    {
+      "chemin": "scripts/scripts/causes.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "c2214e8f4467a119a59255281389952e4025420b5646f50dec7303c719c7a051",
+      "taille": 4832
+    },
+    {
+      "chemin": "scripts/scripts/complement_E7.pl",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "4bb280eca171d86682ea171e1f5aacd08fd0c0620de453cf6540f717a20fbe0b",
+      "taille": 12587
+    },
+    {
+      "chemin": "scripts/scripts/lire_index.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "ec1547e73bcd578a24dfed2438a8130eabce452b9d10c176f3137d9aa5dc9551",
+      "taille": 2517
+    },
+    {
+      "chemin": "scripts/scripts/manifeste_etats.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "5f7b3acb5d5e844191ada13d1fbb56745ae3d75cafbe493d8fde6d742cb4bc21",
+      "taille": 4045
+    },
+    {
+      "chemin": "scripts/scripts/origine/chrono.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "9ef0d0cb9ddfac05cc2bd160146dc1d3a71db9bec6667b733be805986a5150a7",
+      "taille": 739
+    },
+    {
+      "chemin": "scripts/scripts/origine/complement.pl",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "668036cd7a933437c1825f02d924f008505915e0e6733a5150118cae65498c9a",
+      "taille": 12611
+    },
+    {
+      "chemin": "scripts/scripts/origine/entree_complement.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "5ed14fea465a8531d24a76ff6747002940cf7f173523b5a51ce56fdd4807fc10",
+      "taille": 564
+    },
+    {
+      "chemin": "scripts/scripts/origine/lancer.sh",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "6029bd3d4c1d9b554cee76922caf11dd0316694df429dbe5fbe9900b794b9bac",
+      "taille": 698
+    },
+    {
+      "chemin": "scripts/scripts/origine/lancer_complement.sh",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "19379823892e4c1a47de44968591dd485f7b8f8195e5a630c1777b8fd9856e71",
+      "taille": 854
+    },
+    {
+      "chemin": "scripts/scripts/preparer_base.sh",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "41ef4dd3eb2452a85cb4969eae42d69a671934c77f783b906ee503b11ea0870d",
+      "taille": 1516
+    },
+    {
+      "chemin": "scripts/scripts/ra1_causes.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "4afe3ebd29d29a213a4c9354c97ad52df7d280f2975b3468b8e5a707b5444b78",
+      "taille": 3542
+    },
+    {
+      "chemin": "scripts/scripts/ra1_depouillement.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "0b71364f4b1ed3d267ef549f7533000f303761c1a65fde1042afeff0cb140e3e",
+      "taille": 9535
+    },
+    {
+      "chemin": "scripts/scripts/ra1_entree_requete_fermee.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "f9aca07cab7b14d26617f737ce25cb55ecdd0c504adad217a89d77f652322023",
+      "taille": 1950
+    },
+    {
+      "chemin": "scripts/scripts/ra1_lancer_requete_fermee.sh",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "0c2c7a25bc4b1a2bbb3e19dedd7015382210ef6f7b32dc04a7de521b2ea6db8f",
+      "taille": 973
+    },
+    {
+      "chemin": "scripts/scripts/ra1_parents.sh",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "253549a00f2d1a14238a0327a35a50830438ffd45d3120f418649c9088a00f4b",
+      "taille": 669
+    },
+    {
+      "chemin": "scripts/scripts/ra2_causes.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "b186d551ac2800ef5688f5b1c68e042301d6680793df611440a14cf2e1cd377b",
+      "taille": 6925
+    },
+    {
+      "chemin": "scripts/scripts/ra2_complement.sh",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "0e8be82be656df3d2597e3187094a64917acca996c7c3e7f6389cf1161975d07",
+      "taille": 1073
+    },
+    {
+      "chemin": "scripts/scripts/ra2_lancer.sh",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "27b0b28f125642ba12769e8a829f7f71fd3b8dc08ad0140facc973d39266965d",
+      "taille": 1123
+    },
+    {
+      "chemin": "scripts/scripts/tests/test_causes_lire_index.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "432e32dad42c48851fee6ba8790fac8a10ffaf5d062fa990af175a2da61cdd4f",
+      "taille": 4954
+    }
+  ],
+  "identifiant": "rappel_ra",
+  "moteur": {
+    "commit": "d6c41d5d0415c4651eca3cc3ae9e0e42e03a25c8",
+    "variables": {}
+  },
+  "objet": "Rappel de bout en bout R-A de la campagne c5 suivante (R-A1 fiches de P-comp, R-A2 banc de développement en requête fermée) pour E7 (853b607a) et E10 (d6c41d5d, tête de main au gel). Entrées, états compilés et requêtes privés.",
+  "protocole": {
+    "chemin": "docs/mesures/PROTOCOLE_C5_SUIVANTE_RAPPEL.md",
+    "commit": "2615f0197ed943c5ae46cea2dae92e415a19bf3a"
+  },
+  "ressources": [
+    {
+      "archivee": false,
+      "empreinte": "3a6e52b31ebfe78dc59ca90cdeca6b1fe7d11b63d52bc67d2ba2f064d9088596",
+      "licence": "composite : WordNet 3.0 (licence Princeton) ; DBnary CC BY-SA 4.0 ; WOLF CeCILL-C ; AAT ODC-By (le manifeste de K indique CC0 1.0 pour AAT : écart signalé)",
+      "nom": "K",
+      "recette": "reconstruction privée",
+      "version": "k_iconclass_0_4_aat202612"
+    }
+  ],
+  "sans_objet": [
+    {
+      "raison": "aucune adjudication dans R-A",
+      "role": "adjudications"
+    },
+    {
+      "raison": "aucune annotation : R-A n'en comporte pas ; R-B est hors de cette archive (protocole § 10.2)",
+      "role": "annotations"
+    },
+    {
+      "raison": "aucun tirage : R-A est déterministe (protocole § 10.1)",
+      "role": "echantillon"
+    },
+    {
+      "raison": "les entrées de requête (cas, références de développement) sont privées ; listées dans exclus",
+      "role": "population"
+    }
+  ],
+  "verification": {
+    "date": "2026-12-20",
+    "resultat": "ok"
+  }
+}

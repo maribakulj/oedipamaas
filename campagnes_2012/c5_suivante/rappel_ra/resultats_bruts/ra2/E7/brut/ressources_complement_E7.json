@@ -1,0 +1,16 @@
+{
+ "commande": [
+  "swipl",
+  "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/complement_E7.pl",
+  "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base",
+  "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/entree_complement_E7.json",
+  "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/complement_E7.json",
+  "--k",
+  "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k"
+ ],
+ "code": 0,
+ "duree_s": 135.5,
+ "cpu_utilisateur_s": 137.6,
+ "cpu_systeme_s": 4.4,
+ "pic_memoire_residente_Go": 2.93
+}

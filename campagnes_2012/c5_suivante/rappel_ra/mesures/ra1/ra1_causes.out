@@ -1,0 +1,4 @@
+{"omission_requete_fermee_ne_conclut_pas": 88, "retrouve_et_requete_fermee_conclut": 12}
+litterale {"n": 88, "premiere_cause": {"compilation": 39, "hors_portee": 39, "lecteur": 3, "connaissances": 2, "lexicalisation": 2, "mixte": 2, "noyau": 1}, "chaque_cause_comptee": {"compilation": 39, "hors_portee": 39, "lexicalisation": 26, "connaissances": 25, "lecteur": 15, "non_attribuee": 10, "noyau": 3}}
+stricte {"n": 88, "premiere_cause": {"compilation": 39, "hors_portee": 39, "connaissances": 5, "lecteur": 3, "mixte": 1, "noyau": 1}, "chaque_cause_comptee": {"compilation": 39, "hors_portee": 39, "connaissances": 36, "lecteur": 15, "lexicalisation": 10, "non_attribuee": 10, "noyau": 3}}
+{'[lettres_doublees]': 24, '[gabarit_a_remplir]': 1, '[type(concept)]': 6, '[type(attribut)]': 8} {'sans_requete': 39, 'inconnue': 49} {'non_prise_en_charge': 40, 'partielle': 38, 'compilee': 10}

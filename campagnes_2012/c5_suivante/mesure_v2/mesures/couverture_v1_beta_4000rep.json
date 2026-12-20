@@ -1,0 +1,464 @@
+{
+ "couverture_minimale": 0.42525,
+ "critere": 0.93,
+ "critere_atteint_partout": false,
+ "graine": 20261219,
+ "remarque_tirages": "10^4 tirages Beta par répétition (10^5 en production) : choix de calcul pour 16 scénarios x 4000 répétitions ; l'effet sur le quantile est du second ordre devant l'erreur de Monte-Carlo de la couverture (écart-type d'environ 0,35 point à 4000 répétitions)",
+ "repetitions": 4000,
+ "scenarios": [
+  {
+   "biais_moyen_estimation_ponctuelle": 0.0,
+   "biais_moyen_moyenne_a_posteriori": 0.02551249859652769,
+   "couverture_clopper_pearson_par_strate_min": 1.0,
+   "couverture_clopper_pearson_par_strate_moyenne": 1.0,
+   "couverture_principal": 1.0,
+   "critere_atteint": true,
+   "dispositif": "homogene",
+   "estimation_ponctuelle_hors_intervalle": 0.0,
+   "langue": "fr",
+   "largeur_moyenne": 0.09439277341852202,
+   "precision_vraie": 0.0,
+   "repetitions": 4000,
+   "strates": 14,
+   "taux_vrai_S2": 0.0,
+   "verite_au_dessus_de_la_borne_haute": 0.0,
+   "verite_sous_la_borne_basse": 0.0
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": -9.33639726972582e-05,
+   "biais_moyen_moyenne_a_posteriori": 0.025169463322691866,
+   "couverture_clopper_pearson_par_strate_min": 0.9935,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9983571428571428,
+   "couverture_principal": 0.83975,
+   "critere_atteint": false,
+   "dispositif": "homogene",
+   "estimation_ponctuelle_hors_intervalle": 0.54325,
+   "langue": "fr",
+   "largeur_moyenne": 0.09963762968123746,
+   "precision_vraie": 0.00500728460896502,
+   "repetitions": 4000,
+   "strates": 14,
+   "taux_vrai_S2": 0.005,
+   "verite_au_dessus_de_la_borne_haute": 0.0,
+   "verite_sous_la_borne_basse": 0.16025
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": 0.0004511114804494317,
+   "biais_moyen_moyenne_a_posteriori": 0.02492385798800996,
+   "couverture_clopper_pearson_par_strate_min": 0.98375,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9961249999999999,
+   "couverture_principal": 0.92725,
+   "critere_atteint": false,
+   "dispositif": "homogene",
+   "estimation_ponctuelle_hors_intervalle": 0.48675,
+   "langue": "fr",
+   "largeur_moyenne": 0.11880981016235673,
+   "precision_vraie": 0.020000848692306603,
+   "repetitions": 4000,
+   "strates": 14,
+   "taux_vrai_S2": 0.02,
+   "verite_au_dessus_de_la_borne_haute": -1.3877787807814457e-17,
+   "verite_sous_la_borne_basse": 0.07275
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": -0.0010454186331967559,
+   "biais_moyen_moyenne_a_posteriori": 0.019406999371402275,
+   "couverture_clopper_pearson_par_strate_min": 0.98575,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9929285714285715,
+   "couverture_principal": 0.96025,
+   "critere_atteint": true,
+   "dispositif": "homogene",
+   "estimation_ponctuelle_hors_intervalle": 0.01975,
+   "langue": "fr",
+   "largeur_moyenne": 0.19138370730702692,
+   "precision_vraie": 0.09997595371797954,
+   "repetitions": 4000,
+   "strates": 14,
+   "taux_vrai_S2": 0.1,
+   "verite_au_dessus_de_la_borne_haute": 0.00599999999999995,
+   "verite_sous_la_borne_basse": 0.03375
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": 7.269336432631885e-05,
+   "biais_moyen_moyenne_a_posteriori": 0.02490788796337716,
+   "couverture_clopper_pearson_par_strate_min": 0.9745,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9951607142857143,
+   "couverture_principal": 0.42525,
+   "critere_atteint": false,
+   "dispositif": "realiste",
+   "estimation_ponctuelle_hors_intervalle": 0.9955,
+   "langue": "fr",
+   "largeur_moyenne": 0.093406734185437,
+   "precision_vraie": 0.014583362801816201,
+   "repetitions": 4000,
+   "strates": 14,
+   "taux_vrai_S2": 0.0,
+   "verite_au_dessus_de_la_borne_haute": 0.0,
+   "verite_sous_la_borne_basse": 0.57475
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": -8.28677038000993e-05,
+   "biais_moyen_moyenne_a_posteriori": 0.024501004131516346,
+   "couverture_clopper_pearson_par_strate_min": 0.9775,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9940535714285714,
+   "couverture_principal": 0.85175,
+   "critere_atteint": false,
+   "dispositif": "realiste",
+   "estimation_ponctuelle_hors_intervalle": 0.7915,
+   "langue": "fr",
+   "largeur_moyenne": 0.099977752071961,
+   "precision_vraie": 0.01943505382123711,
+   "repetitions": 4000,
+   "strates": 14,
+   "taux_vrai_S2": 0.005,
+   "verite_au_dessus_de_la_borne_haute": 0.0,
+   "verite_sous_la_borne_basse": 0.14825
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": -0.00016258393409747076,
+   "biais_moyen_moyenne_a_posteriori": 0.023698476523255435,
+   "couverture_clopper_pearson_par_strate_min": 0.976,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9923035714285714,
+   "couverture_principal": 0.93625,
+   "critere_atteint": true,
+   "dispositif": "realiste",
+   "estimation_ponctuelle_hors_intervalle": 0.36675,
+   "langue": "fr",
+   "largeur_moyenne": 0.11863532223871082,
+   "precision_vraie": 0.033947692264169625,
+   "repetitions": 4000,
+   "strates": 14,
+   "taux_vrai_S2": 0.02,
+   "verite_au_dessus_de_la_borne_haute": -2.7755575615628914e-17,
+   "verite_sous_la_borne_basse": 0.06375
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": -3.720710292589996e-06,
+   "biais_moyen_moyenne_a_posteriori": 0.01989270267778661,
+   "couverture_clopper_pearson_par_strate_min": 0.97325,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9906428571428572,
+   "couverture_principal": 0.9545,
+   "critere_atteint": true,
+   "dispositif": "realiste",
+   "estimation_ponctuelle_hors_intervalle": 0.005,
+   "langue": "fr",
+   "largeur_moyenne": 0.19259655170577566,
+   "precision_vraie": 0.11133428575469963,
+   "repetitions": 4000,
+   "strates": 14,
+   "taux_vrai_S2": 0.1,
+   "verite_au_dessus_de_la_borne_haute": 0.009499999999999988,
+   "verite_sous_la_borne_basse": 0.036
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": 0.0,
+   "biais_moyen_moyenne_a_posteriori": 0.022763668737613266,
+   "couverture_clopper_pearson_par_strate_min": 1.0,
+   "couverture_clopper_pearson_par_strate_moyenne": 1.0,
+   "couverture_principal": 1.0,
+   "critere_atteint": true,
+   "dispositif": "homogene",
+   "estimation_ponctuelle_hors_intervalle": 0.0,
+   "langue": "en",
+   "largeur_moyenne": 0.0822538832754899,
+   "precision_vraie": 0.0,
+   "repetitions": 4000,
+   "strates": 5,
+   "taux_vrai_S2": 0.0,
+   "verite_au_dessus_de_la_borne_haute": 0.0,
+   "verite_sous_la_borne_basse": 0.0
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": -0.00020737515963984747,
+   "biais_moyen_moyenne_a_posteriori": 0.022347100368750348,
+   "couverture_clopper_pearson_par_strate_min": 0.994,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9978999999999999,
+   "couverture_principal": 0.8315,
+   "critere_atteint": false,
+   "dispositif": "homogene",
+   "estimation_ponctuelle_hors_intervalle": 0.0825,
+   "langue": "en",
+   "largeur_moyenne": 0.08825701339954678,
+   "precision_vraie": 0.004803251431738408,
+   "repetitions": 4000,
+   "strates": 5,
+   "taux_vrai_S2": 0.005,
+   "verite_au_dessus_de_la_borne_haute": -2.7755575615628914e-17,
+   "verite_sous_la_borne_basse": 0.1685
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": 8.502156643828301e-05,
+   "biais_moyen_moyenne_a_posteriori": 0.02192963578005585,
+   "couverture_clopper_pearson_par_strate_min": 0.9885,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.99535,
+   "couverture_principal": 0.93525,
+   "critere_atteint": true,
+   "dispositif": "homogene",
+   "estimation_ponctuelle_hors_intervalle": 0.28125,
+   "langue": "en",
+   "largeur_moyenne": 0.1066386582500514,
+   "precision_vraie": 0.019951967485682617,
+   "repetitions": 4000,
+   "strates": 5,
+   "taux_vrai_S2": 0.02,
+   "verite_au_dessus_de_la_borne_haute": -2.7755575615628914e-17,
+   "verite_sous_la_borne_basse": 0.06475
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": -0.00028294926063662324,
+   "biais_moyen_moyenne_a_posteriori": 0.017955725073485532,
+   "couverture_clopper_pearson_par_strate_min": 0.9805,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9917,
+   "couverture_principal": 0.949,
+   "critere_atteint": true,
+   "dispositif": "homogene",
+   "estimation_ponctuelle_hors_intervalle": 0.0015,
+   "langue": "en",
+   "largeur_moyenne": 0.1774570043721559,
+   "precision_vraie": 0.09994457786809532,
+   "repetitions": 4000,
+   "strates": 5,
+   "taux_vrai_S2": 0.1,
+   "verite_au_dessus_de_la_borne_haute": 0.016250000000000042,
+   "verite_sous_la_borne_basse": 0.03475
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": 0.00023597358211712515,
+   "biais_moyen_moyenne_a_posteriori": 0.021133001238525902,
+   "couverture_clopper_pearson_par_strate_min": 0.9735,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9907,
+   "couverture_principal": 0.857,
+   "critere_atteint": false,
+   "dispositif": "realiste",
+   "estimation_ponctuelle_hors_intervalle": 0.0,
+   "langue": "en",
+   "largeur_moyenne": 0.08974235894167848,
+   "precision_vraie": 0.046554590799926104,
+   "repetitions": 4000,
+   "strates": 5,
+   "taux_vrai_S2": 0.0,
+   "verite_au_dessus_de_la_borne_haute": 2.7755575615628914e-17,
+   "verite_sous_la_borne_basse": 0.143
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": -0.00013573382115518966,
+   "biais_moyen_moyenne_a_posteriori": 0.020570657147984353,
+   "couverture_clopper_pearson_par_strate_min": 0.97475,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9908999999999999,
+   "couverture_principal": 0.907,
+   "critere_atteint": false,
+   "dispositif": "realiste",
+   "estimation_ponctuelle_hors_intervalle": 0.0,
+   "langue": "en",
+   "largeur_moyenne": 0.09579199571001237,
+   "precision_vraie": 0.05098836135230002,
+   "repetitions": 4000,
+   "strates": 5,
+   "taux_vrai_S2": 0.005,
+   "verite_au_dessus_de_la_borne_haute": -2.7755575615628914e-17,
+   "verite_sous_la_borne_basse": 0.093
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": 6.735395465023548e-05,
+   "biais_moyen_moyenne_a_posteriori": 0.02013834385656298,
+   "couverture_clopper_pearson_par_strate_min": 0.981,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9899999999999999,
+   "couverture_principal": 0.9455,
+   "critere_atteint": true,
+   "dispositif": "realiste",
+   "estimation_ponctuelle_hors_intervalle": 0.0,
+   "langue": "en",
+   "largeur_moyenne": 0.1126923660663851,
+   "precision_vraie": 0.06447441344910401,
+   "repetitions": 4000,
+   "strates": 5,
+   "taux_vrai_S2": 0.02,
+   "verite_au_dessus_de_la_borne_haute": -6.938893903907228e-18,
+   "verite_sous_la_borne_basse": 0.0545
+  },
+  {
+   "biais_moyen_estimation_ponctuelle": -0.00047329215495705055,
+   "biais_moyen_moyenne_a_posteriori": 0.016304136168299337,
+   "couverture_clopper_pearson_par_strate_min": 0.97175,
+   "couverture_clopper_pearson_par_strate_moyenne": 0.9851000000000001,
+   "couverture_principal": 0.94625,
+   "critere_atteint": true,
+   "dispositif": "realiste",
+   "estimation_ponctuelle_hors_intervalle": 0.0,
+   "langue": "en",
+   "largeur_moyenne": 0.1789580303394026,
+   "precision_vraie": 0.13615370404581562,
+   "repetitions": 4000,
+   "strates": 5,
+   "taux_vrai_S2": 0.1,
+   "verite_au_dessus_de_la_borne_haute": 0.020749999999999963,
+   "verite_sous_la_borne_basse": 0.033
+  }
+ ],
+ "scenarios_en_echec": [
+  {
+   "couverture_principal": 0.83975,
+   "dispositif": "homogene",
+   "langue": "fr",
+   "taux_vrai_S2": 0.005
+  },
+  {
+   "couverture_principal": 0.92725,
+   "dispositif": "homogene",
+   "langue": "fr",
+   "taux_vrai_S2": 0.02
+  },
+  {
+   "couverture_principal": 0.42525,
+   "dispositif": "realiste",
+   "langue": "fr",
+   "taux_vrai_S2": 0.0
+  },
+  {
+   "couverture_principal": 0.85175,
+   "dispositif": "realiste",
+   "langue": "fr",
+   "taux_vrai_S2": 0.005
+  },
+  {
+   "couverture_principal": 0.8315,
+   "dispositif": "homogene",
+   "langue": "en",
+   "taux_vrai_S2": 0.005
+  },
+  {
+   "couverture_principal": 0.857,
+   "dispositif": "realiste",
+   "langue": "en",
+   "taux_vrai_S2": 0.0
+  },
+  {
+   "couverture_principal": 0.907,
+   "dispositif": "realiste",
+   "langue": "en",
+   "taux_vrai_S2": 0.005
+  }
+ ],
+ "specification": "PROTOCOLE_C5_SUIVANTE_RAPPEL.md § 5 : couverture >= 93 % pour un intervalle nominal de 95 %, taux vrais 0 ; 0,5 % ; 2 % ; 10 %",
+ "strates_de_c5": {
+  "en": [
+   {
+    "N": 33,
+    "S1": true,
+    "n": 15,
+    "nom": "en|commun|S1|11111111|pr0"
+   },
+   {
+    "N": 455,
+    "S1": true,
+    "n": 26,
+    "nom": "en|commun|S1|11111111|pr1"
+   },
+   {
+    "N": 3803,
+    "S1": false,
+    "n": 23,
+    "nom": "en|commun|S2|11111111|pr0"
+   },
+   {
+    "N": 1050,
+    "S1": false,
+    "n": 15,
+    "nom": "en|commun|S2|11111111|pr1"
+   },
+   {
+    "N": 72,
+    "S1": true,
+    "n": 20,
+    "nom": "en|gagne|S1|01111111"
+   }
+  ],
+  "fr": [
+   {
+    "N": 299,
+    "S1": true,
+    "n": 15,
+    "nom": "fr|commun|S1|11111111|pr0lx0"
+   },
+   {
+    "N": 31,
+    "S1": true,
+    "n": 15,
+    "nom": "fr|commun|S1|11111111|pr0lx1"
+   },
+   {
+    "N": 1654,
+    "S1": true,
+    "n": 25,
+    "nom": "fr|commun|S1|11111111|pr1lx0"
+   },
+   {
+    "N": 104,
+    "S1": true,
+    "n": 15,
+    "nom": "fr|commun|S1|11111111|pr1lx1"
+   },
+   {
+    "N": 51195,
+    "S1": false,
+    "n": 20,
+    "nom": "fr|commun|S2|11111111|pr0lx0"
+   },
+   {
+    "N": 1145,
+    "S1": false,
+    "n": 15,
+    "nom": "fr|commun|S2|11111111|pr0lx1"
+   },
+   {
+    "N": 13830,
+    "S1": false,
+    "n": 15,
+    "nom": "fr|commun|S2|11111111|pr1lx0"
+   },
+   {
+    "N": 1734,
+    "S1": false,
+    "n": 15,
+    "nom": "fr|commun|S2|11111111|pr1lx1"
+   },
+   {
+    "N": 17,
+    "S1": true,
+    "n": 2,
+    "nom": "fr|gagne|S1|00000011"
+   },
+   {
+    "N": 161,
+    "S1": true,
+    "n": 18,
+    "nom": "fr|gagne|S1|01111111"
+   },
+   {
+    "N": 362,
+    "S1": false,
+    "n": 30,
+    "nom": "fr|gagne|S2|00000011"
+   },
+   {
+    "N": 24,
+    "S1": true,
+    "n": 20,
+    "nom": "fr|perdu|S1|11111100"
+   },
+   {
+    "N": 12,
+    "S1": false,
+    "n": 3,
+    "nom": "fr|perdu|S2|11000000"
+   },
+   {
+    "N": 129,
+    "S1": false,
+    "n": 27,
+    "nom": "fr|perdu|S2|11111100"
+   }
+  ]
+ },
+ "tirages_beta_par_repetition": 10000
+}

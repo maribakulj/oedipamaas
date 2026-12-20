@@ -1,0 +1,717 @@
+{
+ "R-A1": {
+  "etats": {
+   "E0": {
+    "codes_produits_par_texte_moyenne": 255.2,
+    "en_amont": 33,
+    "en_amont_dont_ancetre_racine": 0,
+    "en_amont_par_distance_en_pas": {
+     "1": 5,
+     "2": 8,
+     "3_ou_plus": 20
+    },
+    "en_amont_par_statut_de_l_ancetre": {
+     "conditionnel": 26,
+     "etablissable": 7
+    },
+    "omis": 55,
+    "omis_dont_texte_interrompu": 1,
+    "retrouve": 12,
+    "retrouve_ou_en_amont": 45,
+    "retrouve_par_statut_produit": {
+     "conditionnel": 12
+    },
+    "textes_positifs_non_codes_interrompus": [
+     156
+    ]
+   },
+   "E1": {
+    "codes_produits_par_texte_moyenne": 255.2,
+    "en_amont": 33,
+    "en_amont_dont_ancetre_racine": 0,
+    "en_amont_par_distance_en_pas": {
+     "1": 5,
+     "2": 8,
+     "3_ou_plus": 20
+    },
+    "en_amont_par_statut_de_l_ancetre": {
+     "conditionnel": 33
+    },
+    "omis": 55,
+    "omis_dont_texte_interrompu": 1,
+    "retrouve": 12,
+    "retrouve_ou_en_amont": 45,
+    "retrouve_par_statut_produit": {
+     "conditionnel": 12
+    },
+    "textes_positifs_non_codes_interrompus": [
+     156
+    ]
+   },
+   "E2": {
+    "codes_produits_par_texte_moyenne": 255.2,
+    "en_amont": 33,
+    "en_amont_dont_ancetre_racine": 0,
+    "en_amont_par_distance_en_pas": {
+     "1": 5,
+     "2": 8,
+     "3_ou_plus": 20
+    },
+    "en_amont_par_statut_de_l_ancetre": {
+     "conditionnel": 33
+    },
+    "omis": 55,
+    "omis_dont_texte_interrompu": 1,
+    "retrouve": 12,
+    "retrouve_ou_en_amont": 45,
+    "retrouve_par_statut_produit": {
+     "conditionnel": 12
+    },
+    "textes_positifs_non_codes_interrompus": [
+     156
+    ]
+   },
+   "E3": {
+    "codes_produits_par_texte_moyenne": 255.2,
+    "en_amont": 33,
+    "en_amont_dont_ancetre_racine": 0,
+    "en_amont_par_distance_en_pas": {
+     "1": 5,
+     "2": 8,
+     "3_ou_plus": 20
+    },
+    "en_amont_par_statut_de_l_ancetre": {
+     "conditionnel": 33
+    },
+    "omis": 55,
+    "omis_dont_texte_interrompu": 1,
+    "retrouve": 12,
+    "retrouve_ou_en_amont": 45,
+    "retrouve_par_statut_produit": {
+     "conditionnel": 12
+    },
+    "textes_positifs_non_codes_interrompus": [
+     156
+    ]
+   },
+   "E4": {
+    "codes_produits_par_texte_moyenne": 255.2,
+    "en_amont": 33,
+    "en_amont_dont_ancetre_racine": 0,
+    "en_amont_par_distance_en_pas": {
+     "1": 5,
+     "2": 8,
+     "3_ou_plus": 20
+    },
+    "en_amont_par_statut_de_l_ancetre": {
+     "conditionnel": 33
+    },
+    "omis": 55,
+    "omis_dont_texte_interrompu": 1,
+    "retrouve": 12,
+    "retrouve_ou_en_amont": 45,
+    "retrouve_par_statut_produit": {
+     "conditionnel": 12
+    },
+    "textes_positifs_non_codes_interrompus": [
+     156
+    ]
+   },
+   "E5": {
+    "codes_produits_par_texte_moyenne": 255.2,
+    "en_amont": 33,
+    "en_amont_dont_ancetre_racine": 0,
+    "en_amont_par_distance_en_pas": {
+     "1": 5,
+     "2": 8,
+     "3_ou_plus": 20
+    },
+    "en_amont_par_statut_de_l_ancetre": {
+     "conditionnel": 33
+    },
+    "omis": 55,
+    "omis_dont_texte_interrompu": 1,
+    "retrouve": 12,
+    "retrouve_ou_en_amont": 45,
+    "retrouve_par_statut_produit": {
+     "conditionnel": 12
+    },
+    "textes_positifs_non_codes_interrompus": [
+     156
+    ]
+   },
+   "E6": {
+    "codes_produits_par_texte_moyenne": 258.9,
+    "en_amont": 34,
+    "en_amont_dont_ancetre_racine": 0,
+    "en_amont_par_distance_en_pas": {
+     "1": 5,
+     "2": 9,
+     "3_ou_plus": 20
+    },
+    "en_amont_par_statut_de_l_ancetre": {
+     "conditionnel": 34
+    },
+    "omis": 54,
+    "omis_dont_texte_interrompu": 0,
+    "retrouve": 12,
+    "retrouve_ou_en_amont": 46,
+    "retrouve_par_statut_produit": {
+     "conditionnel": 12
+    },
+    "textes_positifs_non_codes_interrompus": []
+   },
+   "E7": {
+    "codes_produits_par_texte_moyenne": 258.9,
+    "en_amont": 34,
+    "en_amont_dont_ancetre_racine": 0,
+    "en_amont_par_distance_en_pas": {
+     "1": 5,
+     "2": 9,
+     "3_ou_plus": 20
+    },
+    "en_amont_par_statut_de_l_ancetre": {
+     "conditionnel": 34
+    },
+    "omis": 54,
+    "omis_dont_texte_interrompu": 0,
+    "retrouve": 12,
+    "retrouve_ou_en_amont": 46,
+    "retrouve_par_statut_produit": {
+     "conditionnel": 12
+    },
+    "textes_positifs_non_codes_interrompus": []
+   }
+  },
+  "filtres_E7": {
+   "A-c": {
+    "ecartes_false": 5,
+    "gardes": 7,
+    "null_compte_comme_non_retenu": 0,
+    "pertes_total_null_compris": 5
+   },
+   "A-cert": {
+    "ecartes_false": 12,
+    "gardes": 0,
+    "null_compte_comme_non_retenu": 0,
+    "pertes_total_null_compris": 12
+   },
+   "A-lex": {
+    "ecartes_false": 11,
+    "gardes": 1,
+    "null_compte_comme_non_retenu": 0,
+    "pertes_total_null_compris": 11
+   },
+   "A-lex (variante vacuité vraie)": {
+    "ecartes_false": 11,
+    "gardes": 1,
+    "null_compte_comme_non_retenu": 0,
+    "pertes_total_null_compris": 11
+   },
+   "A-pref (historique)": {
+    "ecartes_false": 7,
+    "gardes": 5,
+    "null_compte_comme_non_retenu": 0,
+    "pertes_total_null_compris": 7
+   },
+   "A-pref (rang_traduction_cumule)": {
+    "ecartes_false": 5,
+    "gardes": 7,
+    "null_compte_comme_non_retenu": 0,
+    "pertes_total_null_compris": 5
+   },
+   "A-renf": {
+    "ecartes_false": 0,
+    "gardes": 12,
+    "null_compte_comme_non_retenu": 0,
+    "pertes_total_null_compris": 0
+   }
+  },
+  "hypothese_declaree": "le texte positif justifie la notation de sa fiche (non vérifiée ; R-B la contrôle)",
+  "omissions_E7": {
+   "comptes": {
+    "litterale": {
+     "en_amont": {
+      "chaque_cause_comptee": {
+       "compilation": 20,
+       "connaissances": 12,
+       "hors_portee": 12,
+       "lecteur": 4,
+       "lexicalisation": 13,
+       "non_attribuee": 5,
+       "noyau": 2
+      },
+      "n": 34,
+      "premiere_cause": {
+       "compilation": 20,
+       "hors_portee": 12,
+       "mixte": 1,
+       "noyau": 1
+      }
+     },
+     "omis": {
+      "chaque_cause_comptee": {
+       "compilation": 19,
+       "connaissances": 13,
+       "hors_portee": 27,
+       "lecteur": 11,
+       "lexicalisation": 13,
+       "non_attribuee": 5,
+       "noyau": 1
+      },
+      "n": 54,
+      "premiere_cause": {
+       "compilation": 19,
+       "connaissances": 2,
+       "hors_portee": 27,
+       "lecteur": 3,
+       "lexicalisation": 2,
+       "mixte": 1
+      }
+     },
+     "toutes": {
+      "chaque_cause_comptee": {
+       "compilation": 39,
+       "connaissances": 25,
+       "hors_portee": 39,
+       "lecteur": 15,
+       "lexicalisation": 26,
+       "non_attribuee": 10,
+       "noyau": 3
+      },
+      "n": 88,
+      "premiere_cause": {
+       "compilation": 39,
+       "connaissances": 2,
+       "hors_portee": 39,
+       "lecteur": 3,
+       "lexicalisation": 2,
+       "mixte": 2,
+       "noyau": 1
+      }
+     }
+    },
+    "stricte": {
+     "en_amont": {
+      "chaque_cause_comptee": {
+       "compilation": 20,
+       "connaissances": 16,
+       "hors_portee": 12,
+       "lecteur": 4,
+       "lexicalisation": 6,
+       "non_attribuee": 5,
+       "noyau": 2
+      },
+      "n": 34,
+      "premiere_cause": {
+       "compilation": 20,
+       "hors_portee": 12,
+       "mixte": 1,
+       "noyau": 1
+      }
+     },
+     "omis": {
+      "chaque_cause_comptee": {
+       "compilation": 19,
+       "connaissances": 20,
+       "hors_portee": 27,
+       "lecteur": 11,
+       "lexicalisation": 4,
+       "non_attribuee": 5,
+       "noyau": 1
+      },
+      "n": 54,
+      "premiere_cause": {
+       "compilation": 19,
+       "connaissances": 5,
+       "hors_portee": 27,
+       "lecteur": 3
+      }
+     },
+     "toutes": {
+      "chaque_cause_comptee": {
+       "compilation": 39,
+       "connaissances": 36,
+       "hors_portee": 39,
+       "lecteur": 15,
+       "lexicalisation": 10,
+       "non_attribuee": 10,
+       "noyau": 3
+      },
+      "n": 88,
+      "premiere_cause": {
+       "compilation": 39,
+       "connaissances": 5,
+       "hors_portee": 39,
+       "lecteur": 3,
+       "mixte": 1,
+       "noyau": 1
+      }
+     }
+    }
+   },
+   "controle_requete_fermee_contre_codage_libre": {
+    "omission_requete_fermee_ne_conclut_pas": 88,
+    "retrouve_et_requete_fermee_conclut": 12
+   },
+   "hors_portee_par_raison": {
+    "[gabarit_a_remplir]": 1,
+    "[lettres_doublees]": 24,
+    "[type(attribut)]": 8,
+    "[type(concept)]": 6
+   },
+   "statut_compilation": {
+    "compilee": 10,
+    "non_prise_en_charge": 40,
+    "partielle": 38
+   },
+   "statut_requete_fermee": {
+    "inconnue": 49,
+    "sans_requete": 39
+   }
+  },
+  "population": {
+   "fiches_fr_positives": 100
+  },
+  "rappel_exact_apres_filtre_sur_100_fiches": {
+   "A-c": 7,
+   "A-cert": 0,
+   "A-lex": 1,
+   "A-lex (variante vacuité vraie)": 1,
+   "A-pref (historique)": 5,
+   "A-pref (rang_traduction_cumule)": 7,
+   "A-renf": 12
+  }
+ },
+ "R-A2": {
+  "E10": {
+   "commit": "d6c41d5d0415c4651eca3cc3ae9e0e42e03a25c8",
+   "comptes": {
+    "litterale": {
+     "en": {
+      "chaque_cause_comptee": {
+       "compilation": 143,
+       "connaissances": 97,
+       "lecteur": 67,
+       "lexicalisation": 154,
+       "non_attribuee": 46,
+       "noyau": 15
+      },
+      "n": 238,
+      "premiere_cause": {
+       "compilation": 143,
+       "connaissances": 10,
+       "lecteur": 5,
+       "lexicalisation": 34,
+       "mixte": 32,
+       "non_attribuee": 4,
+       "noyau": 10
+      }
+     },
+     "fr": {
+      "chaque_cause_comptee": {
+       "compilation": 162,
+       "connaissances": 135,
+       "lecteur": 65,
+       "lexicalisation": 181,
+       "non_attribuee": 89,
+       "noyau": 4
+      },
+      "n": 250,
+      "premiere_cause": {
+       "compilation": 162,
+       "connaissances": 11,
+       "lecteur": 7,
+       "lexicalisation": 19,
+       "mixte": 42,
+       "non_attribuee": 8,
+       "noyau": 1
+      }
+     }
+    },
+    "stricte": {
+     "en": {
+      "chaque_cause_comptee": {
+       "compilation": 143,
+       "connaissances": 187,
+       "lecteur": 67,
+       "lexicalisation": 66,
+       "non_attribuee": 46,
+       "noyau": 15
+      },
+      "n": 238,
+      "premiere_cause": {
+       "compilation": 143,
+       "connaissances": 27,
+       "lecteur": 5,
+       "lexicalisation": 8,
+       "mixte": 41,
+       "non_attribuee": 4,
+       "noyau": 10
+      }
+     },
+     "fr": {
+      "chaque_cause_comptee": {
+       "compilation": 162,
+       "connaissances": 200,
+       "lecteur": 65,
+       "lexicalisation": 107,
+       "non_attribuee": 89,
+       "noyau": 4
+      },
+      "n": 250,
+      "premiere_cause": {
+       "compilation": 162,
+       "connaissances": 25,
+       "lecteur": 7,
+       "lexicalisation": 10,
+       "mixte": 37,
+       "non_attribuee": 8,
+       "noyau": 1
+      }
+     }
+    }
+   },
+   "devenues_conditionnelles": {
+    "en": 19,
+    "fr": 11
+   },
+   "omissions": {
+    "en": 238,
+    "fr": 250
+   }
+  },
+  "E7": {
+   "commit": "853b607a4821d882ad3d7e9085162223fb8c5e98",
+   "comptes": {
+    "litterale": {
+     "en": {
+      "chaque_cause_comptee": {
+       "compilation": 143,
+       "connaissances": 97,
+       "lecteur": 67,
+       "lexicalisation": 154,
+       "non_attribuee": 46,
+       "noyau": 15
+      },
+      "n": 238,
+      "premiere_cause": {
+       "compilation": 143,
+       "connaissances": 10,
+       "lecteur": 5,
+       "lexicalisation": 34,
+       "mixte": 32,
+       "non_attribuee": 4,
+       "noyau": 10
+      }
+     },
+     "fr": {
+      "chaque_cause_comptee": {
+       "compilation": 162,
+       "connaissances": 135,
+       "lecteur": 65,
+       "lexicalisation": 181,
+       "non_attribuee": 89,
+       "noyau": 4
+      },
+      "n": 250,
+      "premiere_cause": {
+       "compilation": 162,
+       "connaissances": 11,
+       "lecteur": 7,
+       "lexicalisation": 19,
+       "mixte": 42,
+       "non_attribuee": 8,
+       "noyau": 1
+      }
+     }
+    },
+    "stricte": {
+     "en": {
+      "chaque_cause_comptee": {
+       "compilation": 143,
+       "connaissances": 187,
+       "lecteur": 67,
+       "lexicalisation": 66,
+       "non_attribuee": 46,
+       "noyau": 15
+      },
+      "n": 238,
+      "premiere_cause": {
+       "compilation": 143,
+       "connaissances": 27,
+       "lecteur": 5,
+       "lexicalisation": 8,
+       "mixte": 41,
+       "non_attribuee": 4,
+       "noyau": 10
+      }
+     },
+     "fr": {
+      "chaque_cause_comptee": {
+       "compilation": 162,
+       "connaissances": 200,
+       "lecteur": 65,
+       "lexicalisation": 107,
+       "non_attribuee": 89,
+       "noyau": 4
+      },
+      "n": 250,
+      "premiere_cause": {
+       "compilation": 162,
+       "connaissances": 25,
+       "lecteur": 7,
+       "lexicalisation": 10,
+       "mixte": 37,
+       "non_attribuee": 8,
+       "noyau": 1
+      }
+     }
+    }
+   },
+   "devenues_conditionnelles": {
+    "en": 19,
+    "fr": 11
+   },
+   "omissions": {
+    "en": 238,
+    "fr": 250
+   }
+  },
+  "E7_identique_au_bilan_0_4_cellule_par_cellule": true,
+  "bilan_0_4_c5_premiere_cause_litterale": {
+   "en": {
+    "compilation": 143,
+    "connaissances": 10,
+    "lecteur": 5,
+    "lexicalisation": 34,
+    "mixte": 32,
+    "non_attribuee": 4,
+    "noyau": 10
+   },
+   "fr": {
+    "compilation": 162,
+    "connaissances": 11,
+    "lecteur": 7,
+    "lexicalisation": 19,
+    "mixte": 42,
+    "non_attribuee": 8,
+    "noyau": 1
+   }
+  },
+  "comparaison_E7_E10": {
+   "cause inchangée": 488
+  },
+  "ressources": {
+   "complement_E10": {
+    "code": 0,
+    "commande": [
+     "swipl",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E10/complement_E10.pl",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/etats/E10/base",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E10/entree_complement_E10.json",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E10/complement_E10.json",
+     "--k",
+     "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k"
+    ],
+    "cpu_systeme_s": 6.1,
+    "cpu_utilisateur_s": 141.4,
+    "duree_s": 129.5,
+    "pic_memoire_residente_Go": 2.93
+   },
+   "complement_E7": {
+    "code": 0,
+    "commande": [
+     "swipl",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/complement_E7.pl",
+     "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/entree_complement_E7.json",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/complement_E7.json",
+     "--k",
+     "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k"
+    ],
+    "cpu_systeme_s": 4.4,
+    "cpu_utilisateur_s": 137.6,
+    "duree_s": 135.5,
+    "pic_memoire_residente_Go": 2.93
+   },
+   "mesure_E10": {
+    "code": 0,
+    "commande": [
+     "python3",
+     "-B",
+     "outils/bancs/mesurer_moteur.py",
+     "--dev",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/entrees/cas",
+     "--reference",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/entrees/reference_dev_v3_2.json",
+     "--base",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/etats/E10/base",
+     "--sortie",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E10/resultats_E10.json",
+     "--tableaux",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E10/tableaux_E10.md",
+     "--k",
+     "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k"
+    ],
+    "cpu_systeme_s": 9.4,
+    "cpu_utilisateur_s": 234.8,
+    "duree_s": 191.3,
+    "pic_memoire_residente_Go": 2.93
+   },
+   "mesure_E7": {
+    "code": 0,
+    "commande": [
+     "python3",
+     "-B",
+     "outils/bancs/mesurer_moteur.py",
+     "--dev",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/entrees/cas",
+     "--reference",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/entrees/reference_dev_v3_2.json",
+     "--base",
+     "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base",
+     "--sortie",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/resultats_E7.json",
+     "--tableaux",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra2/E7/tableaux_E7.md",
+     "--k",
+     "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k"
+    ],
+    "cpu_systeme_s": 9.2,
+    "cpu_utilisateur_s": 420.1,
+    "duree_s": 336.6,
+    "pic_memoire_residente_Go": 2.93
+   },
+   "requete_fermee_R_A1": {
+    "code": 0,
+    "commande": [
+     "swipl",
+     "--stack-limit=3g",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra1/requete_fermee/complement_E7.pl",
+     "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra1/requete_fermee/entree_E7.json",
+     "/home/user/donnees/campagnes_2012/c5_suivante/rappel_ra/ra1/requete_fermee/requete_fermee_E7.json",
+     "--k",
+     "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k"
+    ],
+    "cpu_systeme_s": 4.6,
+    "cpu_utilisateur_s": 92.0,
+    "duree_s": 83.6,
+    "pic_memoire_residente_Go": 2.92
+   }
+  }
+ },
+ "identite_des_etats": {
+  "E10": {
+   "commit": "d6c41d5d0415c4651eca3cc3ae9e0e42e03a25c8",
+   "empreinte_k": "3a6e52b31ebfe78dc59ca90cdeca6b1fe7d11b63d52bc67d2ba2f064d9088596",
+   "git_status_vide": true
+  },
+  "E7": {
+   "commit": "853b607a4821d882ad3d7e9085162223fb8c5e98",
+   "empreinte_k": "3a6e52b31ebfe78dc59ca90cdeca6b1fe7d11b63d52bc67d2ba2f064d9088596",
+   "git_status_vide": true
+  }
+ }
+}
