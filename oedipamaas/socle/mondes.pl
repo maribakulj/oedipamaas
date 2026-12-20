@@ -109,48 +109,70 @@ sujet_d_oeuvre(Ts, P) :-
 
 % --- Le monde d'un jeton ---------------------------------------------------------------------------------------------
 
+% Terminaison. La remontée du monde suit les têtes du jeton vers la racine (un jeton, puis sa tête, puis la tête de sa tête…) : sur un arbre de
+% dépendances, un même appel (le prédicat et le jeton) ne revient jamais sur un chemin de remontée, et la récursion s'arrête. Sur un graphe de têtes
+% à cycle (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre : une analyse mal formée, que le lecteur ne vérifie pas),
+% elle ne s'arrêterait jamais (récursion terminale : ni mémoire ni point d'interruption). Le chemin est donc porté (Vus) ; un appel qui y revient lève
+% error(arbre_de_dependances_cyclique(S, I), _) : un échec explicite, sans valeur de repli (le document est en erreur ; la lecture v1 n'est pas touchée).
+% Les entrées qui terminaient donnent exactement les mêmes sorties (le contrôle ne se déclenche que sur un appel qui bouclait).
+visite(Genre, T, Vus0, [Genre-S-I|Vus0]) :-
+    T = t(S, I, _, _, _, _, _, _, _, _),
+    (   memberchk(Genre-S-I, Vus0) -> throw(error(arbre_de_dependances_cyclique(S, I), context(mondes:visite/4, _)))
+    ;   true
+    ).
+
+:- multifile prolog:message//1.
+prolog:message(error(arbre_de_dependances_cyclique(S, I), _)) -->
+    [ 'arbre de dépendances cyclique : la remontée des têtes revient sur le jeton ~w de la phrase ~w (analyse mal formée)'-[I, S] ].
+
 % monde_nominal(+Ts, +T, -M) : le monde d'un référent dont T est le jeton tête
-monde_nominal(Ts, T, M) :-
+monde_nominal(Ts, T, M) :- monde_nominal(Ts, T, [], M).
+
+monde_nominal(Ts, T, Vus0, M) :-
+    visite(nominal, T, Vus0, Vus),
     lemme(T, L),
     (   nom_d_oeuvre(L) -> M = oeuvre
     ;   producteur(L) -> M = histoire
     ;   montre_ou_situe(Ts, T) -> M = represente
-    ;   tete_de_proposition(Ts, T), T \= t(_, _, _, _, 'VERB', _, _, _, _, _) -> monde_proposition(Ts, T, M)
+    ;   tete_de_proposition(Ts, T), T \= t(_, _, _, _, 'VERB', _, _, _, _, _) -> monde_proposition(Ts, T, Vus, M)
     ;   T = t(S, _, _, _, _, _, H, R, _, _),
         (   H =:= 0 -> M = represente                                   % sans verbe : une notice décrit
         ;   jeton(Ts, S, H, P), lemme(P, LP),
             (   R == 'nmod:poss', nom_d_oeuvre(LP) -> M = histoire          % « Manet's painting »
             ;   rel_base(R, nmod), nom_de_representation(LP) -> M = represente   % « portrait de X »
-            ;   tete_de_proposition(Ts, P) -> monde_argument(Ts, P, T, M)
-            ;   monde_nominal(Ts, P, M)          % épithète, apposition, coordination : le monde de son nom
+            ;   tete_de_proposition(Ts, P) -> monde_argument(Ts, P, T, Vus, M)
+            ;   monde_nominal(Ts, P, Vus, M)          % épithète, apposition, coordination : le monde de son nom
             )
         )
     ).
 
-% monde_argument(+Ts, +P, +A, -M) : le monde de l'argument A de la proposition de tête P
-monde_argument(Ts, P, A, M) :-
+% monde_argument(+Ts, +P, +A, +Vus, -M) : le monde de l'argument A de la proposition de tête P
+monde_argument(Ts, P, A, Vus, M) :-
     lemme(P, L), lemme(A, LA),
     (   creation(L)
     ->  (   ( sujet_actif(Ts, P, A) ; agent(Ts, P, A) ) -> ( nom_d_oeuvre(LA) -> M = oeuvre ; M = histoire )
         ;   M = represente
         )
     ;   ( monstration(L) ; perception(L) )
-    ->  (   sujet_actif(Ts, P, A) -> ( nom_d_oeuvre(LA) -> M = oeuvre ; monde_proposition(Ts, P, M) )
+    ->  (   sujet_actif(Ts, P, A) -> ( nom_d_oeuvre(LA) -> M = oeuvre ; monde_proposition(Ts, P, Vus, M) )
         ;   M = represente
         )
     ;   production(L) -> M = oeuvre
     ;   histoire(L) -> M = histoire
     ;   sujet_d_oeuvre(Ts, P), \+ passee(Ts, P)                     % « cette estampe exalte la mémoire de ce
     ->  ( sujet_actif(Ts, P, A) -> M = oeuvre ; M = represente )   % militaire » : l'œuvre montre
-    ;   monde_proposition(Ts, P, M)
+    ;   monde_proposition(Ts, P, Vus, M)
     ).
 
 % monde_proposition(+Ts, +P, -M) : le monde d'une proposition, par son temps
-monde_proposition(Ts, P, M) :-
+monde_proposition(Ts, P, M) :- monde_proposition(Ts, P, [], M).
+
+monde_proposition(Ts, P, Vus0, M) :-
+    visite(proposition, P, Vus0, Vus),
     (   passee(Ts, P) -> M = histoire
     ;   finie(Ts, P) -> M = represente
     ;   P = t(S, _, _, _, _, _, H, _, _, _), H > 0, jeton(Ts, S, H, Q)
-    ->  (   tete_de_proposition(Ts, Q) -> monde_argument(Ts, Q, P, M) ; monde_nominal(Ts, Q, M) )
+    ->  (   tete_de_proposition(Ts, Q) -> monde_argument(Ts, Q, P, Vus, M) ; monde_nominal(Ts, Q, Vus, M) )
     ;   M = represente
     ).
 
@@ -234,10 +256,13 @@ tete_saillante(Ts, A) :-
         ( creation(LP) ; monstration(LP) ), P = t(_, _, _, _, _, _, HP, _, _, _), jeton(Ts, S, HP, A)
     ).
 
-sous_arbre(_, H, H).
-sous_arbre(Ts, H, T) :-
+sous_arbre(Ts, H, T) :- sous_arbre(Ts, H, T, []).
+
+sous_arbre(_, H, H, _).
+sous_arbre(Ts, H, T, Vus0) :-                         % la remontée de T vers H suit les têtes : même garde de terminaison que visite/4
+    visite(sous_arbre, T, Vus0, Vus),
     T = t(S, _, _, _, _, _, HT, _, _, _), HT > 0, H = t(S, IH, _, _, _, _, _, _, _, _),
-    HT \== IH, jeton(Ts, S, HT, P), P \== T, sous_arbre(Ts, H, P).
+    HT \== IH, jeton(Ts, S, HT, P), P \== T, sous_arbre(Ts, H, P, Vus).
 
 % la première phrase de la description dont la racine est du monde figuré (une phrase du titre ne compte pas : elle
 % n'a que la modalité « titre » et ne fonde rien)
