@@ -749,7 +749,9 @@ date (`ORI-20`, `INT-20`…). Pas de nouveaux numéros F-, comme aux § XII et X
   réfutés) ; chaque preuve sans hypothèse acceptée sous K est rejouée par le vérificateur sous K⁻. Un code établi dont
   aucune preuve rendue ne tient sans les alias réfutés devient inexploitable (raison « alias réfuté », relations et
   provenance visibles). Si des preuves n'ont pas été examinées sous K⁻, la qualification est prudente, et aucune preuve
-  d'absence n'est affirmée. Sans alias réfuté, la sortie est identique octet pour octet. Contre-modèles CF-07 à CF-13,
+  d'absence n'est affirmée. Seules les erreurs de construction de K⁻ ou du vérificateur sous K⁻ reçoivent cette
+  qualification prudente ; une K invalide (alias sans fondement) met toujours le document en erreur. Deux revues Opus
+  ciblées, sans constat bloquant (archive `etudes_1912/revue_ce/`). Sans alias réfuté, la sortie est identique octet pour octet. Contre-modèles CF-07 à CF-13,
   famille f8i, jeu KSA-4. **Limites déclarées non couvertes :** chemin réfuté sans arête réfutée (X1), chemin
   parallèle (X2). Outil de mesure QB5-2 : `outils/diagnostic_b5`, hors production. Spécifications : archive
   `donnees/banc-graphes`, `etudes_1912/specs_arbitrages_ca/`.
