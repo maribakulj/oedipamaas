@@ -934,12 +934,154 @@ test(n5_un_verbe_de_monstration_a_sujet_ancre_reste_figure) :-         % le pont
 % N6 : aucune propagation par une apposition ni par les compléments du nom d'une apposition
 test(n6_portrait_de_charles_quint_vainqueur) :-
     ws_vainqueur_fr(Ws), T = 'Portrait de Charles Quint, vainqueur à Tunis.', anc3(fr, T, Ws, Fs),
-    portee_du_nom3(Fs, 'Charles Quint', represente), portee_de_l_entite3(Fs, portrait, represente),
+    portee_du_nom3(Fs, 'Charles Quint', represente), portee_de_l_entite3(Fs, portrait, non_ancre),            % amendement 4 du 20/12 : le nom de pont n'est plus figuré
     portee_de_l_entite3(Fs, vainqueur, non_ancre), portee_du_nom3(Fs, 'Tunis', non_ancre),
     ws_victor_en(Ws2), T2 = 'Portrait of Charles V, victor over the Turks.', anc3(en, T2, Ws2, F2),
     portee_du_nom3(F2, 'Charles', represente), portee_de_l_entite3(F2, victor, non_ancre), portee_de_l_entite3(F2, turks, non_ancre).
 
 :- end_tests(d0b_ancrage_amendement3).
+
+% --- l'amendement 4 du 20/12 (réserve (c) de la revue finale) : le nom de pont lui-même est `non_ancre` sous ancrage requis ------------------------------------
+% « Portrait de Charles Quint. »
+ws_portrait_cq(Ws) :- Ws = [w('Portrait', portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 0, root),
+    w(de, de, 'ADP', [], 3, case),
+    w('Charles', 'Charles', 'PROPN', [], 1, nmod),
+    w('Quint', 'Quint', 'PROPN', [], 3, 'flat:name'),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+% « Portrait of a man. »
+ws_portrait_man(Ws) :- Ws = [w('Portrait', portrait, 'NOUN', ['Number'='Sing'], 0, root),
+    w(of, of, 'ADP', [], 4, case),
+    w(a, a, 'DET', ['Definite'='Ind','PronType'='Art'], 4, det),
+    w(man, man, 'NOUN', ['Number'='Sing'], 1, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+% « Depiction of a lion. » (un autre nom de la liste fermée nom_de_pont/1)
+ws_depiction_lion(Ws) :- Ws = [w('Depiction', depiction, 'NOUN', ['Number'='Sing'], 0, root),
+    w(of, of, 'ADP', [], 4, case),
+    w(a, a, 'DET', ['Definite'='Ind','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Number'='Sing'], 1, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+% « Un portrait. » : un nom de pont sans complément
+ws_un_portrait(Ws) :- Ws = [w('Un', un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 2, det),
+    w(portrait, portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 0, root),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+% « Roman silver denarius, portrait of Augustus. » : le nom d'œuvre (denarius) est coréférent (apposition) du nom de pont
+ws_denarius(Ws) :- Ws = [w('Roman', 'Roman', 'PROPN', ['Number'='Sing'], 3, compound),
+    w(silver, silver, 'NOUN', ['Number'='Sing'], 3, compound),
+    w(denarius, denarius, 'NOUN', ['Number'='Sing'], 0, root),
+    w(',', ',', 'PUNCT', [], 3, punct),
+    w(portrait, portrait, 'NOUN', ['Number'='Sing'], 3, appos),
+    w(of, of, 'ADP', [], 7, case),
+    w('Augustus', 'Augustus', 'PROPN', ['Number'='Sing'], 5, nmod),
+    w('.', '.', 'PUNCT', [], 3, punct)].
+% « Le tableau représente un portrait de Charles Quint. » : le nom de pont est le complément d'un pont verbal ; il n'est pas figuré pour autant
+ws_tableau_portrait(Ws) :- Ws = [w('Le', le, 'DET', ['Definite'='Def','Gender'='Masc','Number'='Sing','PronType'='Art'], 2, det),
+    w(tableau, tableau, 'NOUN', ['Gender'='Masc','Number'='Sing'], 3, nsubj),
+    w(représente, représenter, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 5, det),
+    w(portrait, portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 3, obj),
+    w(de, de, 'ADP', [], 8, case),
+    w('Charles', 'Charles', 'PROPN', [], 5, nmod),
+    w('Quint', 'Quint', 'PROPN', [], 7, 'flat:name'),
+    w('.', '.', 'PUNCT', [], 3, punct)].
+
+% « Study of a lion. » : « study » est un nom de pont (liste fermée, amendement 4 du 20/12 : study, étude, sketch, esquisse)
+ws_study_lion(Ws) :- Ws = [w('Study', study, 'NOUN', ['Number'='Sing'], 0, root),
+    w(of, of, 'ADP', [], 4, case),
+    w(a, a, 'DET', ['Definite'='Ind','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Number'='Sing'], 1, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+% « Étude d'un lion. »
+ws_etude_lion(Ws) :- Ws = [w('Étude', étude, 'NOUN', ['Gender'='Fem','Number'='Sing'], 0, root),
+    w('d\'', de, 'ADP', [], 4, case),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 1, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+% « On voit un portrait et un lion. » : le lion est le conjoint du nom de pont, lui aussi complément du pont « voir »
+ws_portrait_et_lion(Ws) :- Ws = [w('On', on, 'PRON', ['Gender'='Masc','Number'='Sing','Person'='3'], 2, nsubj),
+    w(voit, voir, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 4, det),
+    w(portrait, portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 2, obj),
+    w(et, et, 'CCONJ', [], 7, cc),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 7, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 4, conj),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+% « On voit un lion et un portrait. » : l'ordre inverse
+ws_lion_et_portrait(Ws) :- Ws = [w('On', on, 'PRON', ['Gender'='Masc','Number'='Sing','Person'='3'], 2, nsubj),
+    w(voit, voir, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 2, obj),
+    w(et, et, 'CCONJ', [], 7, cc),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 7, det),
+    w(portrait, portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 4, conj),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+
+% « Un portrait et un lion. » : la coordination sans pont
+ws_un_portrait_et_un_lion(Ws) :- Ws = [w('Un', un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 2, det),
+    w(portrait, portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 0, root),
+    w(et, et, 'CCONJ', [], 6, cc),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 6, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 2, conj),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+
+:- begin_tests(d0b_ancrage_amendement4).
+
+anc4(Langue, Texte, Ws, Fs) :- lire_l(Langue, [ancrage(requis)], Texte, Ws, Fs).
+portee_de_l_entite4(Fs, L, P) :- memberchk(entite(E, L, _), Fs), memberchk(portee(E, P), Fs).
+portee_de_l_evenement4(Fs, L, P) :- memberchk(evenement(E, L, _), Fs), memberchk(portee(E, P), Fs).
+portee_du_nom4(Fs, N, P) :- memberchk(nom(A, _, N, _), Fs), memberchk(portee(A, P), Fs).
+% les assertions `represente` : seulement celles du complément (jamais le nom de pont, ni la relation qui les relie)
+representes4(Fs, As) :- findall(A, member(portee(A, represente), Fs), As0), sort(As0, As).
+
+test(portrait_de_charles_quint) :-                                       % critère 1 : X `represente`, le nom de pont et la relation `non_ancre`
+    ws_portrait_cq(Ws), anc4(fr, 'Portrait de Charles Quint.', Ws, Fs),
+    portee_du_nom4(Fs, 'Charles Quint', represente), portee_de_l_entite4(Fs, nom_propre, represente),
+    portee_de_l_entite4(Fs, portrait, non_ancre),
+    memberchk(relation(R, _, de, _, _), Fs), memberchk(portee(R, non_ancre), Fs),
+    representes4(Fs, As), length(As, 2).                                 % l'entité Charles Quint et son nom : rien d'autre
+test(portrait_of_a_man) :-
+    ws_portrait_man(Ws), anc4(en, 'Portrait of a man.', Ws, Fs),
+    portee_de_l_entite4(Fs, man, represente), portee_de_l_entite4(Fs, portrait, non_ancre),
+    memberchk(relation(R, _, of, _, _), Fs), memberchk(portee(R, non_ancre), Fs), representes4(Fs, [_]).
+test(depiction_of_a_lion) :-                                             % un autre nom de la liste fermée
+    ws_depiction_lion(Ws), anc4(en, 'Depiction of a lion.', Ws, Fs),
+    portee_de_l_entite4(Fs, lion, represente), portee_de_l_entite4(Fs, depiction, non_ancre), representes4(Fs, [_]).
+test(un_portrait_sans_complement) :-                                     % critère 3 : il n'ancre rien et n'est pas figuré
+    ws_un_portrait(Ws), anc4(fr, 'Un portrait.', Ws, Fs), \+ memberchk(portee(_, represente), Fs),
+    portee_de_l_entite4(Fs, portrait, non_ancre).
+test(le_nom_d_oeuvre_coreferent_suit_le_nom_de_pont) :-                  % critère 4
+    ws_denarius(Ws), anc4(en, 'Roman silver denarius, portrait of Augustus.', Ws, Fs),
+    memberchk(coref(_, _), Fs),
+    portee_du_nom4(Fs, 'Augustus', represente),
+    portee_de_l_entite4(Fs, portrait, non_ancre), portee_de_l_entite4(Fs, denarius, non_ancre),
+    memberchk(relation(R, _, of, _, _), Fs), memberchk(portee(R, non_ancre), Fs).
+test(le_complement_d_un_pont_verbal_reste_figure_et_le_nom_de_pont_non) :-
+    ws_tableau_portrait(Ws), anc4(fr, 'Le tableau représente un portrait de Charles Quint.', Ws, Fs),
+    portee_du_nom4(Fs, 'Charles Quint', represente), portee_de_l_entite4(Fs, portrait, non_ancre), portee_de_l_entite4(Fs, tableau, non_ancre).
+test(la_locution_n_est_pas_un_nom_de_pont_ancrant) :-                    % inchangé : « à l'image de » n'ancre rien (N2), et la locution n'ajoute rien à Np
+    ws_image_de_dieu(Ws), anc3b(fr, 'Dieu créa l\'homme à l\'image de Dieu.', Ws, Fs), \+ memberchk(portee(_, represente), Fs).
+test(study_of_a_lion_etude_d_un_lion) :-                               % décision 1 de l'orchestrateur : study, étude (sketch, esquisse) sont des noms de pont
+    ws_study_lion(Ws), anc4(en, 'Study of a lion.', Ws, Fs),
+    portee_de_l_entite4(Fs, lion, represente), portee_de_l_entite4(Fs, study, non_ancre), representes4(Fs, [_]),
+    ws_etude_lion(Ws2), anc4(fr, 'Étude d\'un lion.', Ws2, F2),
+    portee_de_l_entite4(F2, lion, represente), portee_de_l_entite4(F2, étude, non_ancre), representes4(F2, [_]).
+test(le_conjoint_d_un_nom_de_pont_garde_l_ancrage_du_pont_portrait_d_abord) :-   % décision 2 : « On voit un portrait et un lion. »
+    ws_portrait_et_lion(Ws), anc4(fr, 'On voit un portrait et un lion.', Ws, Fs),
+    portee_de_l_entite4(Fs, lion, represente), portee_de_l_entite4(Fs, portrait, non_ancre),
+    portee_de_l_evenement4(Fs, voir, non_ancre), representes4(Fs, [_]).
+test(le_conjoint_d_un_nom_de_pont_garde_l_ancrage_du_pont_lion_d_abord) :-       % l'ordre inverse : « On voit un lion et un portrait. »
+    ws_lion_et_portrait(Ws), anc4(fr, 'On voit un lion et un portrait.', Ws, Fs),
+    portee_de_l_entite4(Fs, lion, represente), portee_de_l_entite4(Fs, portrait, non_ancre),
+    portee_de_l_evenement4(Fs, voir, non_ancre), representes4(Fs, [_]).
+test(le_conjoint_d_un_nom_de_pont_sans_pont_n_est_pas_ancre) :-                  % sans pont, la coordination n'ancre rien : « Un portrait et un lion. »
+    ws_un_portrait_et_un_lion(Ws), anc4(fr, 'Un portrait et un lion.', Ws, Fs), \+ memberchk(portee(_, represente), Fs).
+
+test(sous_ancrage_par_construction_le_nom_de_pont_est_inchange) :-       % A1 : sans l'option ancrage(requis), rien ne change
+    ws_portrait_cq(Ws), lire_l(fr, [], 'Portrait de Charles Quint.', Ws, Fs),
+    portee_de_l_entite4(Fs, portrait, represente), memberchk(relation(R, _, de, _, _), Fs), memberchk(portee(R, represente), Fs).
+
+anc3b(Langue, Texte, Ws, Fs) :- lire_l(Langue, [ancrage(requis)], Texte, Ws, Fs).
+
+:- end_tests(d0b_ancrage_amendement4).
 
 % --- l'amendement 3 du 19/12, D-r : l'incise entre parenthèses ou entre tirets ; le compteur de marqueurs sans portée -------------------------------------------
 :- begin_tests(dr_incise_et_compteur).
@@ -1154,7 +1296,13 @@ contre_exemple_e2e(Id, Langue, Genre, Strict, Texte) :-
           n4c-en-inconnu-true-'Saint Peter was seen in Rome.',
           n7a-fr-description-false-'Abraham (selon la Bible) lève son couteau sur Isaac.',
           n7b-fr-description-false-'Abraham – selon la Bible – lève son couteau sur Isaac.',
-          n7c-fr-inconnu-false-'Abraham (selon la Bible) lève son couteau sur Isaac.' ]).
+          n7c-fr-inconnu-false-'Abraham (selon la Bible) lève son couteau sur Isaac.',
+          % amendement 4 du 20/12 : le nom de pont n'est pas figuré (« Portrait de X » : plus aucun code issu de « portrait » ; « Un portrait. » : aucun)
+          q1a-fr-notice-false-'Portrait de Charles Quint.',
+          q1b-fr-cartel-false-'Portrait de Charles Quint.',
+          q1c-fr-inconnu-true-'Portrait de Charles Quint.',
+          q1d-fr-notice-false-'Un portrait.',
+          q1e-en-notice-false-'A portrait.' ]).
 % les contrôles positifs (le lion de saint Marc : le lion est représenté, des codes restent) : au moins un code >= conditionnel
 controle_positif_e2e(Id, Langue, Genre, Strict, Texte) :-
     member(Id-Langue-Genre-Strict-Texte,
@@ -1176,17 +1324,29 @@ controle_positif_e2e(Id, Langue, Genre, Strict, Texte) :-
           p08-en-cartel-false-'The painting shows a lion.',
           p09-fr-inconnu-true-'On voit un lion.' ]).
 % N6 : une apposition ne propage pas l'ancrage (« Portrait de Charles Quint, vainqueur des Turcs à Tunis. ») : les mêmes codes que le portrait seul
-paires_n6([n6a-n6b, n6c-n6d]).
+paires_n6([n6a-n6b, n6c-n6d, n6e-n6f]).
+paire_non_vide(n6e-n6f).                  % amendement 4 : « Charles Quint » n'a plus aucun code ; la paire d'Auguste garde un contrôle non trivial (CB \== [])
 paire_e2e(n6a, fr, notice, false, 'Portrait de Charles Quint, vainqueur des Turcs à Tunis.').
 paire_e2e(n6b, fr, notice, false, 'Portrait de Charles Quint.').
 paire_e2e(n6c, en, notice, false, 'Portrait of Charles V, victor over the Turks.').
 paire_e2e(n6d, en, notice, false, 'Portrait of Charles V.').
+paire_e2e(n6e, en, notice, false, 'Portrait of Augustus, victor over the Turks.').
+paire_e2e(n6f, en, notice, false, 'Portrait of Augustus.').
+% amendement 4 : le nom de pont ne tire aucun code (les codes de la revue : 45E portrait, 45E1, 46A54, 48C514, 49E3949, et pour « portrait de X » à la française 48A71, 82B) ;
+% le complément X garde les siens. Id-Langue-Texte : les codes issus de « portrait » / « depiction » sont absents, ceux de X (non vide, ou AUGUSTUS) restent
+codes_parasites_du_nom_de_pont(['45E', '45E1', '46A54', '48C514', '49E3949', '48A71']).
+portrait_e2e(r1, en, 'Portrait of a man.', non_vide).
+portrait_e2e(r2, en, 'Depiction of a lion.', non_vide).
+portrait_e2e(r3, en, 'Portrait of Augustus.', 'AUGUSTUS').
+portrait_e2e(r4, en, 'Roman silver denarius, portrait of Augustus.', 'AUGUSTUS').
+portrait_e2e(r5, fr, 'Portrait de Charles Quint.', vide).
 
 :- begin_tests(d0b_contre_exemples_e2e, [condition(groupe_voulu(d0b_contre_exemples_e2e))]).
 
 test(zero_code_pour_les_contre_exemples_et_des_codes_pour_les_controles, [setup(tmp_file(jsonl, F)), cleanup(( catch(delete_file(F), _, true) ))]) :-
     setup_call_cleanup(open(F, write, S, [encoding(utf8)]),
-        forall(( contre_exemple_e2e(Id, La, G, St, T) ; controle_positif_e2e(Id, La, G, St, T) ; paire_e2e(Id, La, G, St, T) ),
+        forall(( contre_exemple_e2e(Id, La, G, St, T) ; controle_positif_e2e(Id, La, G, St, T) ; paire_e2e(Id, La, G, St, T)
+                 ; ( portrait_e2e(Id, La, T, _), G = notice, St = false ) ),
                format(S, '{"id": "~w", "texte": "~w", "langue": "~w", "genre": "~w", "options": {"strict": ~w}}~n', [Id, T, La, G, St])),
         close(S)),
     tmp_file(jsonl, Sortie),
@@ -1201,7 +1361,16 @@ test(zero_code_pour_les_contre_exemples_et_des_codes_pour_les_controles, [setup(
     % N6 : les mêmes codes qu'avec le portrait seul
     forall(( paires_n6(Ps), member(A-B, Ps) ),
            ( ligne_du_document(Ls, A, LA), ligne_du_document(Ls, B, LB), codes_forts(LA, CA), codes_forts(LB, CB),
-             assertion(CB \== []), assertion(CA == CB) )),
+             ( paire_non_vide(A-B) -> assertion(CB \== []) ; true ), assertion(CA == CB) )),
+    % amendement 4 : aucun code issu du nom de pont ; les codes de X restent
+    codes_parasites_du_nom_de_pont(Parasites),
+    forall(portrait_e2e(Id, _, _, Attendu),
+           ( ligne_du_document(Ls, Id, L), get_dict(erreur, L, Er), assertion(Er == null), codes_forts(L, Cs),
+             forall(member(Pa, Parasites), ( atom_string(Pa, PS), assertion(\+ memberchk(PS, Cs)) )),
+             (   Attendu == non_vide -> assertion(Cs \== [])
+             ;   Attendu == vide -> assertion(Cs == [])
+             ;   atom_string(Attendu, AS), assertion(( member(N, Cs), sub_string(N, _, _, _, AS) ))
+             ) )),
     % « Roman silver denarius, portrait of Augustus. » garde Augustus
     ligne_du_document(Ls, p06, L06), codes_forts(L06, C06), assertion(( member(N, C06), sub_string(N, _, _, _, "AUGUSTUS") )),
     % chaque ligne : lecture.marqueurs_sans_portee entier >= 0, et la ligne est valide
