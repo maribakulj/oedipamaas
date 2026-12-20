@@ -1,0 +1,25 @@
+{
+ "source": "joconde (POP, base Joconde, collections des musées de France)",
+ "fichier": "joconde.csv",
+ "taille_octets": 1260833876,
+ "sha256": "03affbb3b4c926a3bf4f9a789f93fb767a861f4a8cd0b40931f1e9e0a8c8da3b",
+ "url": "https://ministere-culture.s3.sbg.io.cloud.ovh.net/POP/joconde.csv",
+ "etag": "\"87bd83cfec6b0699fda3b39a6fae74e1\"",
+ "last_modified": "Wed, 16 Dec 2026 03:01:56 GMT",
+ "content_length_annonce": "1260833876",
+ "debut_telechargement": "2026-12-19T21:34:06Z",
+ "note_transfert": "premier transfert interrompu à 938 520 032 octets (curl 18), repris par requête Range (HTTP 206, même ETag) ; fichier complet vérifié par sa taille et son empreinte",
+ "format": "CSV, séparateur | , 68 colonnes, UTF-8",
+ "user_agent": "bibliographie-corpus/1.0",
+ "cle_api": null,
+ "jeu_de_donnees": {
+  "hote": "data.gouv.fr",
+  "id": "5b448216a3a729752eb11d6f",
+  "titre": "Collections des musées de France : base Joconde",
+  "ressource": "base-joconde.csv",
+  "licence_lue": "champ license = lov2 (Licence Ouverte v2.0 Etalab) ; extras.dcat.license et extras.dcat.rights = https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+  "derniere_modification_lue": "2026-12-16T03:01:56+00:00 (égale au Last-Modified du fichier)",
+  "checksum_declare": "null ; extras.analysis:checksum = 3d7dbee81f8c58810f794ac5465f3c345fa3386a (sans lien établi avec le sha256 ci-dessus)"
+ },
+ "reserve_licence": "Page https://pop.culture.gouv.fr/donnees-ouvertes (lue le 19/12/2026) : les informations consultables sur POP sont « pour partie soumises, expressément ou supposément, au droit d'auteur » ; seules les informations publiques téléchargeables sur data.culture.gouv.fr (jeu de données) sont dites librement réutilisables. Licence retenue : Licence Ouverte v2.0 au niveau du jeu de données ; aucune licence par champ n'est publiée. Champ texte utilisé : Description. Le champ Artiste_sous_droits est conservé dans les métadonnées."
+}
