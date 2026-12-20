@@ -1,6 +1,6 @@
 :- encoding(utf8).
 /*  Le classement des alignements nominaux français de K (chantier B, prototypes O1, O2, O3-A, O3-A+) : lit les intermédiaires de K, WordNet
-    et WOLF, appelle oedipamaas/k/alignement_sens.pl, écrit des VUES de mesure. Rien n'entre dans K, dans la chaîne de la base ni dans le moteur.
+    et WOLF, appelle outils/k/alignement_sens.pl, écrit des VUES de mesure. Rien n'entre dans K, dans la chaîne de la base ni dans le moteur.
 
         swipl outils/k/classer_alignements.pl --sortie /home/user/donnees/etudes/chantier_B_prototypes_1612/sorties
 
@@ -31,7 +31,7 @@
 :- use_module(library(readutil)).
 :- use_module(library(filesex)).
 :- use_module(library(ordsets)).
-:- use_module('../../oedipamaas/k/alignement_sens').
+:- use_module(alignement_sens).
 :- use_module('../../oedipamaas/k/cles', [cle_recherche/2]).
 :- use_module('../../oedipamaas/k/flux', [empreinte_fichier/2]).
 :- use_module('../../oedipamaas/k/lire_k', [lire_termes_texte/4]).
