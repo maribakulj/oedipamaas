@@ -1,0 +1,122 @@
+[
+ {
+  "id": "bee2ff3f",
+  "avis_1": {
+   "id": "bee2ff3f",
+   "reponse": "juste",
+   "specificite": "adequate",
+   "justification": "La main posée sur l'épaule est décrite : une main est montrée."
+  },
+  "avis_2": {
+   "id": "bee2ff3f",
+   "reponse": "juste",
+   "specificite": "trop_generale",
+   "justification": "Une main est posée sur l'épaule ; un code de geste serait plus précis."
+  }
+ },
+ {
+  "id": "5f4c7fe4",
+  "avis_1": {
+   "id": "5f4c7fe4",
+   "reponse": "juste",
+   "specificite": "trop_generale",
+   "justification": "Poursuite amoureuse de Syrinx par Pan : code général, un code mythologique précis serait attendu."
+  },
+  "avis_2": {
+   "id": "5f4c7fe4",
+   "reponse": "juste",
+   "specificite": "adequate",
+   "justification": "Pan poursuit la nymphe qui s'enfuit : poursuite amoureuse non réciproque."
+  }
+ },
+ {
+  "id": "4ec11d2e",
+  "avis_1": {
+   "id": "4ec11d2e",
+   "reponse": "juste",
+   "specificite": "adequate",
+   "justification": "L'homme se tient le front à deux mains : des mains sont montrées."
+  },
+  "avis_2": {
+   "id": "4ec11d2e",
+   "reponse": "juste",
+   "specificite": "trop_generale",
+   "justification": "Les deux mains tiennent le front ; un code de geste serait plus précis."
+  }
+ },
+ {
+  "id": "44dfca39",
+  "avis_1": {
+   "id": "44dfca39",
+   "reponse": "juste",
+   "specificite": "adequate",
+   "justification": "Le lutteur et son adversaire sont explicitement montrés."
+  },
+  "avis_2": {
+   "id": "44dfca39",
+   "reponse": "juste",
+   "specificite": "trop_generale",
+   "justification": "Le lutteur se penche sur son adversaire ; un code de lutte serait plus précis."
+  }
+ },
+ {
+  "id": "e1388ddb",
+  "avis_1": {
+   "id": "e1388ddb",
+   "reponse": "juste",
+   "specificite": "adequate",
+   "justification": "Venus is named and shown."
+  },
+  "avis_2": {
+   "id": "e1388ddb",
+   "reponse": "juste",
+   "specificite": "trop_generale",
+   "justification": "Vénus est montrée ; un code plus précis serait attendu."
+  }
+ },
+ {
+  "id": "f572afc0",
+  "avis_1": {
+   "id": "f572afc0",
+   "reponse": "juste",
+   "specificite": "adequate",
+   "justification": "Their hands resting in their laps are stated."
+  },
+  "avis_2": {
+   "id": "f572afc0",
+   "reponse": "juste",
+   "specificite": "trop_generale",
+   "justification": "Les mains posées sur les genoux sont montrées ; un code plus précis serait attendu."
+  }
+ },
+ {
+  "id": "e36a653d",
+  "avis_1": {
+   "id": "e36a653d",
+   "reponse": "juste",
+   "specificite": "adequate",
+   "justification": "The position of the hands (resting in laps) is stated."
+  },
+  "avis_2": {
+   "id": "e36a653d",
+   "reponse": "juste",
+   "specificite": "trop_generale",
+   "justification": "Les mains reposent sur les genoux ; code plus précis attendu."
+  }
+ },
+ {
+  "id": "2d8b77a5",
+  "avis_1": {
+   "id": "2d8b77a5",
+   "reponse": "juste",
+   "specificite": "trop_generale",
+   "justification": "Ahab is shown receiving Syrian envoys; a code for that specific episode would be expected."
+  },
+  "avis_2": {
+   "id": "2d8b77a5",
+   "reponse": "juste",
+   "specificite": "adequate",
+   "justification": "Achab reçoit les envoyés syriens : histoire d'Achab."
+  }
+ }
+]

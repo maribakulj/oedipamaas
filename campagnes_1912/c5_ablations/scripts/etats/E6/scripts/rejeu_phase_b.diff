@@ -1,0 +1,86 @@
+2c2
+<     Outil de mesure hors du dépôt (aucune règle du noyau n'est refaite ; le code chargé est celui de /home/user/oedipamaas-mesure-wt, commit 6c9eadb).
+---
+>     Outil de mesure hors du dépôt (aucune règle du noyau n'est refaite ; le code chargé est celui de /home/user/wt/E6, commit d883734 ; copie adaptée pour la campagne c5 du 19/12 : voir ADAPTATIONS.md).
+16c16
+< :- asserta(user:file_search_path(socle, '/home/user/oedipamaas-mesure-wt/oedipamaas/socle')).
+---
+> :- asserta(user:file_search_path(socle, '/home/user/wt/E6/oedipamaas/socle')).
+23c23
+< :- use_module('/home/user/oedipamaas-mesure-wt/outils/noyau/choix_k').
+---
+> :- use_module('/home/user/wt/E6/outils/noyau/choix_k').
+237c237,238
+< textes(Fi, G, T) :- member(G, [positif, negatif, indetermine]), T = Fi.get(G).
+---
+> % ADAPTATION A1 (campagne c5 du 19/12) : un texte absent (null : les textes anglais positifs et négatifs sont perdus, CAMPAGNE_C5_1912.md § 1) n'est pas codé
+> textes(Fi, G, T) :- member(G, [positif, negatif, indetermine]), T = Fi.get(G), T \== null.
+257a259
+>     usages_du_texte(K, L, Res, Us, UsErr),
+259c261
+<     ->  findall(C, ( member(code(Nc, conditionnel, Ps, _), Res), code_compact(K, _, Nc, Ps, C) ), Cj)
+---
+>     ->  findall(C, ( member(code(Nc, conditionnel, Ps, _), Res), code_compact(K, _, Nc, Ps, C0), avec_note(L, Nc, C0, C1), avec_usage(Us, Nc, C1, C) ), Cj)
+263c265,271
+<     D0 = _{k: Kf, g: G, langue: L, notation: N, v: V, conditionnels: Cj, etablis: Es},
+---
+>     % ADAPTATION A2 : les autres codes dont la suffisante est établie (etabli, etablissable, candidat) gardent leurs preuves compactes, dans `autres`
+>     % (le champ `conditionnels` reste celui de l'original) ; les statuts sont ceux de codage:coder/5
+>     (   is_list(Res)
+>     ->  findall(C, ( member(code(Nc, S, Ps, _), Res), memberchk(S, [etabli, etablissable, candidat]), code_compact(K, _, Nc, Ps, C0), avec_note(L, Nc, C0, C1), avec_usage(Us, Nc, C1, C2), C = C2.put(st, S) ), Au)
+>     ;   Au = []
+>     ),
+>     D0 = _{k: Kf, g: G, langue: L, notation: N, v: V, conditionnels: Cj, etablis: Es, autres: Au, usage_erreur: UsErr},
+265a274,302
+> % ADAPTATION A4 (E4 et suivants, F-28) : la note renforcee(_) de la compilation du code, lue par le prédicat de l'état (renforcement:part_compilee/2) dans
+> % les raisons de requetes_index:requete_compilee/8 ; `renf` : la liste des règles (vide : aucune note), null si la requête n'est pas dans l'index
+> avec_note(L, N, C0, C) :-
+>     (   requetes_index:requete_compilee(N, L, _, _, _, _, Raisons, _)
+>     ->  renforcement:part_compilee(Raisons, Part),
+>         (   Part = renforcee(Rs) -> maplist(s, Rs, Rf) ; Rf = [] )
+>     ;   Rf = null
+>     ),
+>     C = C0.put(renf, Rf).
+> % ADAPTATION A5 : la classe d'usage et l'exploitabilité de chaque code, calculées par sortie_noyau:codes_vers_json/5 DE L'ÉTAT (la traduction que la commande
+> % fait des codes du noyau ; aucune règle refaite) sur les codes de ce texte. Le verdict de chaque preuve y est « accepte » : un code conditionnel, etabli, etablissable
+> % ou candidat n'a ce statut que si codage.pl a fait accepter chacune de ses preuves par verificateur:verifier/6 (codage:statut/10). Une traduction qui échoue est
+> % écrite (champ usage_erreur du texte), jamais remplacée. `classe` : le champ usage.classe du code JSON (absent avant E1 : null), `exploitable` : exploitabilite.exploitable.
+> usages_du_texte(K, L, Res, Us, Err) :-
+>     (   is_list(Res)
+>     ->  findall(H-"accepte", ( member(code(_, S, Ps, _), Res), memberchk(S, [conditionnel, etabli, etablissable, candidat]), member(P, Ps), variant_sha1(P, H) ), Vs0),
+>         sort(Vs0, Vs),
+>         catch(( sortie_noyau:kctx_de(K, "normal", KCtx),
+>                 sortie_noyau:codes_vers_json(L, reglage(0, 300000, [], Vs), Res, KCtx, sortie(Js, _, _, _)),
+>                 findall(N-U, ( member(J, Js), atom_string(N, J.notation), usage_json(J, U) ), Us),
+>                 Err = null ),
+>               E, ( sq(E, Err), Us = [] ))
+>     ;   Us = [], Err = null
+>     ).
+> usage_json(J, _{classe: Cl, exploitable: Ex}) :-
+>     ( get_dict(usage, J, U), get_dict(classe, U, Cl0) -> Cl = Cl0 ; Cl = null ),
+>     get_dict(exploitabilite, J, X), get_dict(exploitable, X, Ex).
+> avec_usage(Us, N, C0, C) :- ( memberchk(N-U, Us) -> C = C0.put(usage, U) ; C = C0 ).
+> 
+318a356,362
+> % necessaire_dite(+Annexe, -Statut, -Etat) : la nécessaire de l'annexe de codage:coder/5, sérialisable (jamais un terme composé : json_write_dict
+> % refuse interrompue(S)). Une annexe hors de la forme du noyau est un domain_error : aucun repli.
+> necessaire_dite(Ne, Ne, Etat) :- memberchk(Ne, [etablie, etablie_sous_hypotheses, ecartee, contradictoire, non_certifiee, inconnue]), !, Etat = "calculee".
+> necessaire_dite(aucune, aucune, "absente") :- !.
+> necessaire_dite(mal_formee, mal_formee, "mal_formee") :- !.
+> necessaire_dite(interrompue(S), S, "interrompue") :- memberchk(S, [incomplet, etablie, etablie_sous_hypotheses]), !.
+> necessaire_dite(Ne, _, _) :- domain_error(necessaire_de_l_annexe, Ne).
+328c372,373
+<                      conditionnels_par_sens: Nsens, derivations_par_regle: Dr, visee_derivations: Vd}) :-
+---
+>                      conditionnels_par_sens: Nsens, derivations_par_regle: Dr, visee_derivations: Vd,
+>                      necessaire_etat: NeEtat, complet_diagnostic: CoDiag}) :-
+331a377,378
+>     % lot 3 : les règles des hypothèses de dérivation, sur tous les codes conditionnels par dérivation ; celles de la
+>     % notation visée
+338c385,388
+<     ( memberchk(code(N, S0, _, annexe(C0, N0)), R) -> St = S0, Co = C0, Ne = N0 ; St = absent, Co = null, Ne = null ),
+---
+>     (   memberchk(code(N, S0, _, annexe(C0, N0)), R)
+>     ->  St = S0, Co = C0, necessaire_dite(N0, Ne, NeEtat), ( NeEtat == "interrompue" -> CoDiag = false ; CoDiag = true )
+>     ;   St = absent, Co = null, Ne = null, NeEtat = null, CoDiag = null
+>     ),

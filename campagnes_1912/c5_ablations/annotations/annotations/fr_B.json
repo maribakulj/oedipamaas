@@ -1,0 +1,1206 @@
+[
+ {
+  "id": "69e16155",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « esprits, revenants, fantômes »."
+ },
+ {
+  "id": "60d4a688",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Jupiter et ses 'enfants' ('Planetenkinder') »."
+ },
+ {
+  "id": "db4ce2a6",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « la Matière (représentation symbolique) »."
+ },
+ {
+  "id": "5c432e95",
+  "reponse": "indecidable",
+  "justification": "Le regard va vers les mains, mais leur position ou geste n'est pas décrit."
+ },
+ {
+  "id": "8f4ccfc2",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « lettre romaine B »."
+ },
+ {
+  "id": "cb435694",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « autres métamorphoses d'hommes en eau, air ou un autre élément »."
+ },
+ {
+  "id": "448a9c23",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Jupiter et ses 'enfants' ('Planetenkinder') »."
+ },
+ {
+  "id": "8d56291d",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « empreinte du pied, trace »."
+ },
+ {
+  "id": "b6b04b13",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « viande, nature morte de viande »."
+ },
+ {
+  "id": "1de5cb3d",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « mouvements ~ objets »."
+ },
+ {
+  "id": "387fb3c1",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "La figure mange avec une serviette sur les genoux : serviette de table montrée."
+ },
+ {
+  "id": "5ae0071d",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Hercule et Iolaüs, son cocher et porte-bouclier, devant Eurysthée »."
+ },
+ {
+  "id": "1a4221fd",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'artiste au travail, dans son atelier »."
+ },
+ {
+  "id": "393ddcff",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « documents (~ témoins) »."
+ },
+ {
+  "id": "7e8f7ca1",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « autre matériaux »."
+ },
+ {
+  "id": "44ac348e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « poste, télégraphe et téléphone; services de la communication »."
+ },
+ {
+  "id": "1586b850",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « récipient en papier, carton : sachet, (boîte en) carton »."
+ },
+ {
+  "id": "81f253b1",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « industrie du textile et de l'habillement »."
+ },
+ {
+  "id": "74c1da5e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « diables sous une autre forme que celle d'un homme ou d'un animal »."
+ },
+ {
+  "id": "df8d2961",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Les pains azymes sont mangés : du pain est montré."
+ },
+ {
+  "id": "550c1ef7",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « femme de ménage »."
+ },
+ {
+  "id": "7d3ba01a",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'art et le public; styles et décorations »."
+ },
+ {
+  "id": "648b46d0",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'homme et l'animal (sauvage) »."
+ },
+ {
+  "id": "fe38f9fa",
+  "reponse": "fausse",
+  "justification": "Pan a des pieds de bouc ; aucun bouc n'est montré."
+ },
+ {
+  "id": "523d5e10",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « usine, fabrique »."
+ },
+ {
+  "id": "4697b006",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « pigeons (course) »."
+ },
+ {
+  "id": "c3fbefa9",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « hôtel, auberge, café, bar, etc. »."
+ },
+ {
+  "id": "db2b241e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « chapiteau (~ colonne, pilier) »."
+ },
+ {
+  "id": "e8db33a8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Mars et ses 'enfants' ('Planetenkinder') »."
+ },
+ {
+  "id": "bee2ff3f",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Une main est posée sur l'épaule ; un code de geste serait plus précis."
+ },
+ {
+  "id": "dfd3d699",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « les Hécatonchires (Centimani), dotés de cent mains »."
+ },
+ {
+  "id": "141ca8bf",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Ulysse chez Calypso : histoire d'Ulysse, mais un code d'épisode plus précis serait attendu."
+ },
+ {
+  "id": "63cfc1e5",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « élève instruisant le maître, les parents ou autres adultes »."
+ },
+ {
+  "id": "1d8d9343",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "La liesse se déroule sur la place (feux de joie, danses)."
+ },
+ {
+  "id": "60aa155e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « collection, exposition »."
+ },
+ {
+  "id": "7e7507d5",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un peintre au chevalet dans son atelier est dit."
+ },
+ {
+  "id": "a43f35da",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "La main sur la poignée est une position de main ; un code plus précis serait attendu."
+ },
+ {
+  "id": "9cd6f519",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Tentation et Chute (scènes avec Adam et Eve tous deux présents) »."
+ },
+ {
+  "id": "1d17bd9b",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Place de marché explicitement décrite."
+ },
+ {
+  "id": "e74b6039",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'homme et l'animal (sauvage) »."
+ },
+ {
+  "id": "61dd0d24",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Vieille femme ridée explicitement décrite."
+ },
+ {
+  "id": "366f30a8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « enfant (à la maison) »."
+ },
+ {
+  "id": "8d5a1d28",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « machines, parties de machines; instruments et appareils »."
+ },
+ {
+  "id": "e2ce0fe7",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Marie (debout) avec à côté d'elle l'enfant Jésus (isolé ou s'appuyant  »."
+ },
+ {
+  "id": "da3ed568",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Vénus et ses 'enfants' ('Planetenkinder') »."
+ },
+ {
+  "id": "1615c06f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « debout sur un pied »."
+ },
+ {
+  "id": "5f4c7fe4",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Pan poursuit la nymphe qui s'enfuit : poursuite amoureuse non réciproque."
+ },
+ {
+  "id": "22bc2903",
+  "reponse": "fausse",
+  "justification": "Isaïe est dans une scène biblique ; la notation vise Isaïe hors du contexte biblique."
+ },
+ {
+  "id": "84f7480e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « les dix fléaux (1ière part.) »."
+ },
+ {
+  "id": "a8847edc",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « fosse, trou »."
+ },
+ {
+  "id": "50b9d89a",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Saturne et ses 'enfants' ('Planetenkinder') »."
+ },
+ {
+  "id": "5d3f6008",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « réunion, assemblée commémorative (~ anciens combattants) »."
+ },
+ {
+  "id": "3193a69c",
+  "reponse": "indecidable",
+  "justification": "L'éducation est le thème du manuel, mais la planche montre seulement deux enfants derrière une haie et la légende manque."
+ },
+ {
+  "id": "5d551b8a",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « parties (d'une maison ou d'un bâtiment) »."
+ },
+ {
+  "id": "8be52fc3",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « dispositions pour subvenir aux besoins de l'épouse et des enfants »."
+ },
+ {
+  "id": "fc795175",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « acteur, actrice, de cinéma (dans ses moments de loisir) »."
+ },
+ {
+  "id": "efa69e41",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'homme et l'animal (sauvage) »."
+ },
+ {
+  "id": "deca7815",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « représentations ~ dieux, demi-dieux, héros, etc. du Mithriacisme et au »."
+ },
+ {
+  "id": "2c7b1c5b",
+  "reponse": "fausse",
+  "justification": "Joseph d'Arimathie, personnage du Nouveau Testament ; la notation vise un autre Joseph hors contexte biblique."
+ },
+ {
+  "id": "fcf6a9cf",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « forme (instrument de bottier) »."
+ },
+ {
+  "id": "127b187c",
+  "reponse": "fausse",
+  "justification": "Les traits restants sont courbes, végétaux ou volutes, non des lettres."
+ },
+ {
+  "id": "874f3741",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « bras dessus, bras dessous (amis) »."
+ },
+ {
+  "id": "f7d9f9cd",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Moïse, enfant, parmi les philosophes »."
+ },
+ {
+  "id": "6dcc3ee4",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « grillage (réserve de faunes) »."
+ },
+ {
+  "id": "0f11e3b6",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Elle s'appuie sur une béquille."
+ },
+ {
+  "id": "2cb591e4",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « âne, baudet »."
+ },
+ {
+  "id": "61f57bb8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « les quatre facultés (personnifications) »."
+ },
+ {
+  "id": "fb863aa8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « addition »."
+ },
+ {
+  "id": "1bc0bc11",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « positions et gestes des mains et des doigts »."
+ },
+ {
+  "id": "187642c0",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « seins »."
+ },
+ {
+  "id": "c7587d36",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « enfants (parenté au premier degré) »."
+ },
+ {
+  "id": "c926dcb1",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « ligne (~ planimétrie, géométrie) »."
+ },
+ {
+  "id": "9c599756",
+  "reponse": "indecidable",
+  "justification": "Mains clouées au-dessus de la tête, mais l'on ne dit pas si elles sont jointes."
+ },
+ {
+  "id": "6ad2f642",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « prophétie d'Isaïe contre Babylone, Moab, Damas, etc. »."
+ },
+ {
+  "id": "ff0036e9",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « tissu, étoffe »."
+ },
+ {
+  "id": "ad965be3",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « outils, matériel agricole »."
+ },
+ {
+  "id": "c78299a3",
+  "reponse": "fausse",
+  "justification": "Salve d'honneur à l'arrivée du roi, mais pas de décoration ni d'illumination des rues."
+ },
+ {
+  "id": "72395d82",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « mode, habillement »."
+ },
+ {
+  "id": "0e292b2a",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « documents (~ témoins) »."
+ },
+ {
+  "id": "cc27074d",
+  "reponse": "indecidable",
+  "justification": "Drapeaux hissés en l'honneur du roi ; on ne peut dire s'ils relèvent des insignes d'état de la notation."
+ },
+ {
+  "id": "6011d17b",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « surnom »."
+ },
+ {
+  "id": "14d48397",
+  "reponse": "fausse",
+  "justification": "Le malade et le mercure n'ont rien d'une croix."
+ },
+ {
+  "id": "ea4fdd76",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'enfant et l'art »."
+ },
+ {
+  "id": "44d55293",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Portail en plein cintre orné d'un tympan : portail monumental."
+ },
+ {
+  "id": "355c75f4",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « pont de ville avec constructions : magasins, maisons, etc., p.ex. le P »."
+ },
+ {
+  "id": "1c2f85aa",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « mai et ses 'travaux' »."
+ },
+ {
+  "id": "19828f21",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « personnel pénitentiaire : geôliers, surveillants, gardiens »."
+ },
+ {
+  "id": "d507c05c",
+  "reponse": "fausse",
+  "justification": "Le dessin de la marge est un insecte, pas l'art du dessin comme thème."
+ },
+ {
+  "id": "01029e36",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'homme et son ombre »."
+ },
+ {
+  "id": "7a6093ac",
+  "reponse": "fausse",
+  "justification": "Un drap sur des formes indistinctes n'est pas un linceul de la Passion."
+ },
+ {
+  "id": "024b8287",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « tissu, étoffe »."
+ },
+ {
+  "id": "03a5285a",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Enfance (masculine) (alleg.) »."
+ },
+ {
+  "id": "7ff45e96",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « gardien, voiturier, contractuelle, 'pervenche' »."
+ },
+ {
+  "id": "97fe31cd",
+  "reponse": "fausse",
+  "justification": "Insecte dessiné en marge ; l'art de peindre n'est pas le sujet."
+ },
+ {
+  "id": "b1788ab1",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « frontières, limites »."
+ },
+ {
+  "id": "a12082fa",
+  "reponse": "indecidable",
+  "justification": "Seul le vase à la main est dit ; les mains des pèlerins ne sont pas décrites."
+ },
+ {
+  "id": "8822a58d",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « bois, parcs et jardins publics (en tant que lieux de récréation) »."
+ },
+ {
+  "id": "40a2e484",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « couleurs, pigments »."
+ },
+ {
+  "id": "59266930",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Nombre d'or, section dorée, 'sectio aurea' »."
+ },
+ {
+  "id": "4ecbbce4",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'artiste et sa famille, ses parents, etc. »."
+ },
+ {
+  "id": "cefb0f01",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « sectes juives, divisions, courants spirituels »."
+ },
+ {
+  "id": "aa3a28d7",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Marie, l'enfant Jésus et Jean Baptiste, avec Élisabeth »."
+ },
+ {
+  "id": "cd4ef3dd",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « sectes juives, divisions, courants spirituels »."
+ },
+ {
+  "id": "9e764cb4",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « avril et ses 'travaux' »."
+ },
+ {
+  "id": "d400ebad",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « affiche (~ proclamation de lois) »."
+ },
+ {
+  "id": "864958cf",
+  "reponse": "fausse",
+  "justification": "Un drap sur un lit ne donne pas un linceul de la Passion."
+ },
+ {
+  "id": "9934297d",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « communautés, groupes »."
+ },
+ {
+  "id": "408b9bb3",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « les origines de la peinture et du dessin »."
+ },
+ {
+  "id": "d7de61b5",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « (personnifications des) planètes et leurs 'enfants', les soi-disant 'P »."
+ },
+ {
+  "id": "88ea20f5",
+  "reponse": "fausse",
+  "justification": "Le triton est hybride homme-poisson ; aucune relation homme/animal sauvage n'est décrite."
+ },
+ {
+  "id": "7a476ad0",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « soldat, qui n'est pas de service »."
+ },
+ {
+  "id": "04abcb02",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « puits »."
+ },
+ {
+  "id": "fe6b4d29",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « signal (chemin de fer, tramway) »."
+ },
+ {
+  "id": "0a8320f3",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « détroits, bras, manche »."
+ },
+ {
+  "id": "362847df",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un médecin administre une potion : médecin montré."
+ },
+ {
+  "id": "88f096bf",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Ulysse sur le rivage de l'île de Calypso : histoire d'Ulysse, code d'épisode plus précis attendu."
+ },
+ {
+  "id": "8a3fb0af",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « lettre romaine H »."
+ },
+ {
+  "id": "cfeb724f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Pierre et la fille du jardinier »."
+ },
+ {
+  "id": "6b1e6a60",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « la dixième année de la guerre de Troie (2e part.) : Achille reprend pa »."
+ },
+ {
+  "id": "f89884bb",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « la couronne d'épines ~ instrument de la Passion »."
+ },
+ {
+  "id": "1180eb0f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Apocalypse 12-18 »."
+ },
+ {
+  "id": "691b5edf",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'homme et l'animal (sauvage) »."
+ },
+ {
+  "id": "6e4ec513",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « source (liquides extraient du sol) »."
+ },
+ {
+  "id": "1ca9a437",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « debout sur un pied »."
+ },
+ {
+  "id": "1429e827",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Joseph et Asnat »."
+ },
+ {
+  "id": "f8bb6fc9",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « glandes »."
+ },
+ {
+  "id": "e291da38",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Joseph d'Arimathie tient la couronne d'épines : instrument montré."
+ },
+ {
+  "id": "7026e39f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « obstructions, barricades (mesures défensives) »."
+ },
+ {
+  "id": "35b5bffe",
+  "reponse": "indecidable",
+  "justification": "Une caverne est montrée, mais rien ne dit qu'elle est présentée comme habitation."
+ },
+ {
+  "id": "4c62560e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Sol et ses 'enfants' ('Planetenkinder') »."
+ },
+ {
+  "id": "b0bbc97c",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « le père avec son (ses) enfant(s), homme et enfant(s) (groupe familial) »."
+ },
+ {
+  "id": "e5536333",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « décorations, honneurs (insignes d'état, etc.) »."
+ },
+ {
+  "id": "dfd4aed3",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « mère et enfant(s), femme et enfant(s) (groupe familial) »."
+ },
+ {
+  "id": "aa145ebb",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « arbustes : buis »."
+ },
+ {
+  "id": "a7ffadbc",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « outils, matériel agricole »."
+ },
+ {
+  "id": "862adae3",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Des rameaux portent des têtes humaines."
+ },
+ {
+  "id": "01644225",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « foule, cohue »."
+ },
+ {
+  "id": "2505bb04",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « la (vraie) Église vs. d'autres églises et concepts »."
+ },
+ {
+  "id": "85ec401b",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Scène sur un canal avec chemin de halage."
+ },
+ {
+  "id": "bf0080c6",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « décoration et illumination des rues, places, etc. (~ entrée solennelle »."
+ },
+ {
+  "id": "2256acf7",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « vue panoramique, d'ensemble ~ représentation d'un édifice »."
+ },
+ {
+  "id": "8b029cb0",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'enfant et l'école (~ jeux et divertissements) »."
+ },
+ {
+  "id": "38c584b0",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « pelouse »."
+ },
+ {
+  "id": "74716aa4",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « automobile, voiture »."
+ },
+ {
+  "id": "f3d44f02",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Joseph de Nazareth, époux de Marie et père adoptif de Jésus; attributs »."
+ },
+ {
+  "id": "0f797dd8",
+  "reponse": "fausse",
+  "justification": "Croix de pierre monumentale, pas un instrument de la Passion isolé."
+ },
+ {
+  "id": "5c105970",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'artiste au travail, dans son atelier »."
+ },
+ {
+  "id": "44367863",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « mère et enfant(s), femme et enfant(s) (groupe familial) »."
+ },
+ {
+  "id": "d92c4f85",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "La foule agite les drapeaux."
+ },
+ {
+  "id": "994f136b",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « les quatre grands prophètes (hors du contexte biblique) : Isaïe, Jérém »."
+ },
+ {
+  "id": "5b673442",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « instruments et accessoires des métiers et industries : coin (pour fend »."
+ },
+ {
+  "id": "7edeb051",
+  "reponse": "fausse",
+  "justification": "Croix de pierre dans un cimetière, pas une couronne d'épines."
+ },
+ {
+  "id": "a63e012a",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « états des corps, d'agrégation »."
+ },
+ {
+  "id": "2ee9ce06",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « mère avec son (ses) fils et sa (ses) fille(s) (amour maternel) »."
+ },
+ {
+  "id": "b9bd8f7d",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « récipients »."
+ },
+ {
+  "id": "90113b7a",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Thésée est montré aux Enfers ; un code d'épisode plus précis serait attendu."
+ },
+ {
+  "id": "06c14774",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « noms d'animaux, plantes, objets, etc. fictifs »."
+ },
+ {
+  "id": "6094acd8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « métamorphoses d'hommes en eau, air ou un autre élément »."
+ },
+ {
+  "id": "83ceccd8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « atelier »."
+ },
+ {
+  "id": "4ec11d2e",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Les deux mains tiennent le front ; un code de geste serait plus précis."
+ },
+ {
+  "id": "0edc13b3",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « insignes; division des forces armées; rangs »."
+ },
+ {
+  "id": "620acb9e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « génie »."
+ },
+ {
+  "id": "83846c2e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « alliance, ligue, union, pacte »."
+ },
+ {
+  "id": "36c449ba",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « enfant et la nature (jeux et divertissements) »."
+ },
+ {
+  "id": "b767e83a",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « nouveau-né »."
+ },
+ {
+  "id": "f75d6e52",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « faim ou soif insatiable »."
+ },
+ {
+  "id": "eab5133f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « peintre au travail, dans son atelier »."
+ },
+ {
+  "id": "6fcb319e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « rayons, casier, buffet, crédence »."
+ },
+ {
+  "id": "b5549822",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'artiste au travail, dans son atelier »."
+ },
+ {
+  "id": "c37618da",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « danses (jeux d'enfants) »."
+ },
+ {
+  "id": "54a09b8f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « organisations, assemblées, etc. des Eglises protestantes »."
+ },
+ {
+  "id": "fec3ace3",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'homme et l'animal (sauvage) »."
+ },
+ {
+  "id": "2b46aa7c",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « peintre au travail, dans son atelier »."
+ },
+ {
+  "id": "b502c7af",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « positions et gestes corrélés des bras et des mains »."
+ },
+ {
+  "id": "519a3069",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « héritage »."
+ },
+ {
+  "id": "ca72d8fe",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « métamorphoses d'hommes en eau, air ou un autre élément »."
+ },
+ {
+  "id": "e2b3e059",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « le Christ et le coeur humain »."
+ },
+ {
+  "id": "2bf2411e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un arc-en-ciel au-dessus des rivières est décrit."
+ },
+ {
+  "id": "d2a8bf31",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « à la barre, au gouvernail (manoeuvrer) »."
+ },
+ {
+  "id": "8e67cf80",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « organisations, assemblées, etc. des Eglises protestantes »."
+ },
+ {
+  "id": "f9989fb2",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « manteau, cape »."
+ },
+ {
+  "id": "f1be8beb",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "La scène se situe dans un cimetière de village."
+ },
+ {
+  "id": "44dfca39",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Le lutteur se penche sur son adversaire ; un code de lutte serait plus précis."
+ },
+ {
+  "id": "04130885",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un navire sur la cale est décrit."
+ },
+ {
+  "id": "86622410",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "L'homme est assis au salon."
+ },
+ {
+  "id": "ec3d0431",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Osée, Gomer et les trois enfants (Osée 1:3-11) »."
+ },
+ {
+  "id": "9e8e2b23",
+  "reponse": "indecidable",
+  "justification": "Deux enfants derrière une haie, mais le jeu n'est pas dit et la légende manque."
+ },
+ {
+  "id": "abcfc4b5",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « le Christ et le coeur humain »."
+ },
+ {
+  "id": "6291be1f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Mercure et ses 'enfants' ('Planetenkinder') »."
+ },
+ {
+  "id": "dbd6720b",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'enfant et la pluie »."
+ },
+ {
+  "id": "10767d13",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « positions et gestes des mains et des doigts »."
+ },
+ {
+  "id": "9dec8f65",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « fraude, escroquerie »."
+ },
+ {
+  "id": "0cec5fce",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « tissu, étoffe »."
+ },
+ {
+  "id": "9460aee8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « tableau (noir) »."
+ },
+ {
+  "id": "d6fb1dd9",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « métamorphoses d'hommes en eau, air ou un autre élément »."
+ },
+ {
+  "id": "5b6c8bce",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « phénomènes et événements mystérieux ~ lumière »."
+ },
+ {
+  "id": "055c5c07",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « monstres avec parties du corps, membres, organes, etc. de conformation »."
+ },
+ {
+  "id": "a2c40e61",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « ours (spectacle de cirque) »."
+ },
+ {
+  "id": "8b41ee3c",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « rendre rugueux (processus industriel) »."
+ },
+ {
+  "id": "f56486fc",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « les Hécatonchires (Centimani), dotés de cent mains »."
+ },
+ {
+  "id": "759d5055",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Apocalypse 1-3 »."
+ },
+ {
+  "id": "6b6df359",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « modèle, maquette (~ production) »."
+ },
+ {
+  "id": "39cf1032",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « la (vraie) Église vs. d'autres églises et concepts »."
+ },
+ {
+  "id": "8ec8e94e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'homme et l'animal (sauvage) »."
+ },
+ {
+  "id": "27acafd8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « autre matériaux »."
+ },
+ {
+  "id": "2bfdecbb",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « chaleur »."
+ },
+ {
+  "id": "a86f32f2",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « singes, singes anthropoïdes »."
+ },
+ {
+  "id": "004c65cb",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « peinture du corps ou du visage »."
+ },
+ {
+  "id": "1760e95f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « diables sous une autre forme que celle d'un homme ou d'un animal »."
+ },
+ {
+  "id": "c26f6cca",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Saint Pantaléon, médecin, avec ses instruments chirurgicaux, nommé."
+ },
+ {
+  "id": "f98c9c12",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « les origines de la peinture et du dessin »."
+ },
+ {
+  "id": "a2b3f223",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « équipement et approvisionnement (de l'armée) »."
+ },
+ {
+  "id": "1567235a",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "L'un des jeunes gens joue de la viole."
+ },
+ {
+  "id": "cbe9b70c",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Job et ses trois belles filles »."
+ },
+ {
+  "id": "c955cbc9",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « communication et transport (militaire) »."
+ },
+ {
+  "id": "0cc9a905",
+  "reponse": "indecidable",
+  "justification": "Elle tient un vase ; aucun geste des mains n'est décrit précisément."
+ },
+ {
+  "id": "c333834e",
+  "reponse": "fausse",
+  "justification": "Sainte Barbe seule ; le groupe des quatorze saints n'est pas montré."
+ },
+ {
+  "id": "01ee9e77",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « autres mammifères »."
+ },
+ {
+  "id": "6c19e93c",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Thomas d'Aquin est entouré de moines."
+ },
+ {
+  "id": "0f4f993f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « autre matériaux »."
+ },
+ {
+  "id": "a242bcf5",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « devant de foyer »."
+ },
+ {
+  "id": "106614a8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Joseph et l'enfant Jésus (ainsi que Marie) dans l'atelier de menuiseri »."
+ },
+ {
+  "id": "2392ee47",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « mère et enfant(s), femme et enfant(s) (groupe familial) »."
+ },
+ {
+  "id": "4292f615",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « août et ses 'travaux' »."
+ },
+ {
+  "id": "fee54df9",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « la matière »."
+ },
+ {
+  "id": "5c147a48",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « avril et ses 'travaux' »."
+ },
+ {
+  "id": "d91a9953",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « montre »."
+ },
+ {
+  "id": "4cb2459a",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Apocalypse 6-11 »."
+ },
+ {
+  "id": "599d9adf",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « siège »."
+ },
+ {
+  "id": "8182f8f5",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Joseph et l'enfant Jésus (ainsi que Marie) dans l'atelier de menuiseri »."
+ },
+ {
+  "id": "e4402e95",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "La flèche atteint l'épaule du soldat."
+ },
+ {
+  "id": "9119b09b",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'âme »."
+ },
+ {
+  "id": "b886ab71",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « l'homme et l'animal (sauvage) »."
+ },
+ {
+  "id": "52750cb5",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « groupe d'hommes (danse folklorique) »."
+ },
+ {
+  "id": "9dc1f733",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « autre matériaux »."
+ }
+]

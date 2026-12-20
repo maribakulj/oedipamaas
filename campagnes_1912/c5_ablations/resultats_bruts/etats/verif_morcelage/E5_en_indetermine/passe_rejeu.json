@@ -1,0 +1,13 @@
+{
+  "analyses": [ {"cpu_prolog":0.0502184839999984,"langue":"en","mur":2.0171828269958496,"textes":100} ],
+  "debut":1797715456.8078382,
+  "entree":"/home/user/donnees/campagnes_1912/c5_ablations/etats/verif_morcelage/E5_en_indetermine/textes.json",
+  "fin":1797715547.9470472,
+  "k_mode": {
+    "mode":"complet",
+    "module":"connaissances_k",
+    "options": [],
+    "usage":"normal",
+    "version":"k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(8a28c607ca567abfa90a5c16af5a25f2053693bfcadae10e319c91d8f36f51e9)"
+  }
+}

@@ -1,0 +1,311 @@
+{
+ "titre": "Feuille d'adjudication (lecture première, à l'aveugle)",
+ "langue_du_texte": "en",
+ "question": "« La description justifie-t-elle d'attribuer cette notation à l'œuvre décrite ? »",
+ "table_des_reponses": [
+  "| réponse | sens |",
+  "|---|---|",
+  "| `juste` | La description dit, ou implique nécessairement, que l'image montre le contenu de la notation. |",
+  "| `fausse` | La description ne permet pas d'attribuer ce contenu, ou elle l'exclut. Cela comprend un sens du mot étranger au texte (« ange » lu comme une chute d'eau) et un événement seulement évoqué (antérieur, rapporté, nié). |",
+  "| `indecidable` | La description est trop vague pour trancher, dans un sens comme dans l'autre. |"
+ ],
+ "accompagnement_des_reponses": [
+  "Chaque réponse est accompagnée :",
+  "- d'une justification d'une ligne ;",
+  "- pour une réponse `juste` seulement, d'une marque de spécificité : `adequate`, ou `trop_generale` si le code est juste mais qu'un code plus précis serait attendu."
+ ],
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier json, une liste d'objets, un par élément de la feuille, avec les clés ci-dessous.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "reponse": "juste | fausse | indecidable",
+   "specificite": "adequate | trop_generale ; pour une réponse juste seulement (la clé est absente pour fausse et indecidable)",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "reponse": "juste",
+    "specificite": "adequate",
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "reponse": "fausse",
+    "justification": "..."
+   },
+   {
+    "id": "00000002",
+    "reponse": "indecidable",
+    "justification": "..."
+   }
+  ]
+ },
+ "elements": [
+  {
+   "id": "bee2ff3f",
+   "texte": "Un vieil homme pose la main sur l'épaule de son jeune compagnon, qui se tourne vers lui.",
+   "notation": "31A2245",
+   "libelle_langue_du_texte": "main",
+   "libelle_en": "hand",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parties du corps humain (sauf le squelette)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A224",
+     "libelle_langue_du_texte": "bras",
+     "libelle_en": "arms"
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "id": "5f4c7fe4",
+   "texte": "Pan, assis sous un pin, cesse de jouer de la syrinx et se lance à la poursuite de la nymphe Syrinx qui s'enfuit vers le fleuve.",
+   "notation": "33C3",
+   "libelle_langue_du_texte": "amour non réciproque; poursuite; choix difficile",
+   "libelle_en": "one-sided courting; pursuit; difficult choice",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "33",
+     "libelle_langue_du_texte": "relations entre personnes individuelles",
+     "libelle_en": "relations between individual persons"
+    },
+    {
+     "notation": "33C",
+     "libelle_langue_du_texte": "relations entre les sexes",
+     "libelle_en": "relations between the sexes"
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "id": "4ec11d2e",
+   "texte": "Un homme assis à son bureau se tient le front à deux mains, grimaçant sous une violente migraine, une compresse posée sur la tempe.",
+   "notation": "31A2245",
+   "libelle_langue_du_texte": "main",
+   "libelle_en": "hand",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parties du corps humain (sauf le squelette)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A224",
+     "libelle_langue_du_texte": "bras",
+     "libelle_en": "arms"
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "id": "44dfca39",
+   "texte": "Un lutteur se penche sur son adversaire ; ses mains sont cachées par le corps de l'autre.",
+   "notation": "33B51",
+   "libelle_langue_du_texte": "adversaire",
+   "libelle_en": "adversary",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "33",
+     "libelle_langue_du_texte": "relations entre personnes individuelles",
+     "libelle_en": "relations between individual persons"
+    },
+    {
+     "notation": "33B",
+     "libelle_langue_du_texte": "relations agressives, hostilité, animosité",
+     "libelle_en": "aggressive relationships, enmity, animosity"
+    },
+    {
+     "notation": "33B5",
+     "libelle_langue_du_texte": "ennemi",
+     "libelle_en": "enemy"
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "id": "e1388ddb",
+   "texte": "Venus walks barefoot through a garden of roses.",
+   "notation": "92C4",
+   "libelle_langue_du_texte": "(story of) Venus (Aphrodite)",
+   "libelle_en": "(story of) Venus (Aphrodite)",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Classical Mythology and Ancient History",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "92",
+     "libelle_langue_du_texte": "gods ~ classical mythology",
+     "libelle_en": "gods ~ classical mythology"
+    },
+    {
+     "notation": "92C",
+     "libelle_langue_du_texte": "the great goddesses of Heaven, and their train",
+     "libelle_en": "the great goddesses of Heaven, and their train"
+    }
+   ],
+   "langue": "en"
+  },
+  {
+   "id": "f572afc0",
+   "texte": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps.",
+   "notation": "31A2245",
+   "libelle_langue_du_texte": "hand",
+   "libelle_en": "hand",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parts of the human body (skeleton excepted)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A224",
+     "libelle_langue_du_texte": "arms",
+     "libelle_en": "arms"
+    }
+   ],
+   "langue": "en"
+  },
+  {
+   "id": "e36a653d",
+   "texte": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps.",
+   "notation": "31A251",
+   "libelle_langue_du_texte": "postures and gestures of arms and hands in general",
+   "libelle_en": "postures and gestures of arms and hands in general",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A25",
+     "libelle_langue_du_texte": "postures and gestures of arms and hands",
+     "libelle_en": "postures and gestures of arms and hands"
+    }
+   ],
+   "langue": "en"
+  },
+  {
+   "id": "2d8b77a5",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K27",
+   "libelle_langue_du_texte": "story of Ahab, son of Omri, king of Israel",
+   "libelle_en": "story of Ahab, son of Omri, king of Israel",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    },
+    {
+     "notation": "71K2",
+     "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part I)",
+     "libelle_en": "story of the kingdom and kings of Israel (part I)"
+    }
+   ],
+   "langue": "en"
+  }
+ ]
+}

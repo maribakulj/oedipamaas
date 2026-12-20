@@ -1,0 +1,514 @@
+[
+ {
+  "id": "11992591",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"story of Joash (Jehoash), son of Jehoahaz, king of Israel (2\"."
+ },
+ {
+  "id": "f8d49874",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Moses and his people; the flight to Midian (Exodus 2:11-25)\"."
+ },
+ {
+  "id": "441bd5fb",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "A hall full of men in coats: adult men are shown."
+ },
+ {
+  "id": "f44b7f36",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Venus and Anchises\"."
+ },
+ {
+  "id": "d024c0f2",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"story of Menahem, king of Israel (2 Kings 15:16-22)\"."
+ },
+ {
+  "id": "988f70b8",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"'ex voto', votive image or object\"."
+ },
+ {
+  "id": "920efd8e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "The table is set with a jug."
+ },
+ {
+  "id": "51543eab",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Luna and her children ('Planetenkinder')\"."
+ },
+ {
+  "id": "7ccca998",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "A globe is explicitly mentioned."
+ },
+ {
+  "id": "71926189",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "The young man holds a mirror."
+ },
+ {
+  "id": "df8b6f28",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"the story of the prophet Daniel; his visions and prophecies\"."
+ },
+ {
+  "id": "09d246ab",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Mars (planet)\"."
+ },
+ {
+  "id": "7eb02b9e",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"tools, implements of painter\"."
+ },
+ {
+  "id": "24cc7dc9",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Saul and the witch of Endor (1 Samuel 28:3-25)\"."
+ },
+ {
+  "id": "ce974052",
+  "reponse": "fausse",
+  "justification": "A torn drawing sheet is not the subject: paper as writing material is not what is shown."
+ },
+ {
+  "id": "8971f259",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"the individual and his name\"."
+ },
+ {
+  "id": "da06e933",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"throwing something\"."
+ },
+ {
+  "id": "e5e69d68",
+  "reponse": "fausse",
+  "justification": "A river bank is not the element water in the allegorical sense."
+ },
+ {
+  "id": "dc22b2f7",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"family lineage, pedigree, genealogical tree or table\"."
+ },
+ {
+  "id": "c0c9050e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "The boys crouch behind a wall."
+ },
+ {
+  "id": "55c043b6",
+  "reponse": "fausse",
+  "justification": "Interior wall behind furniture, not a fence, wall or paling of outbuildings."
+ },
+ {
+  "id": "03584e40",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Samuel and Saul\"."
+ },
+ {
+  "id": "835e851b",
+  "reponse": "indecidable",
+  "justification": "Shepherd's crooks and pouches are given, but the figures are the Seven Sleepers, not stated to be shepherds."
+ },
+ {
+  "id": "cda43c7a",
+  "reponse": "fausse",
+  "justification": "Ahab belongs to part I of the kings of Israel, not part III."
+ },
+ {
+  "id": "ca64374f",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"ornament ~ grotesque\"."
+ },
+ {
+  "id": "7b5fc4bc",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"parts (of house or building)\"."
+ },
+ {
+  "id": "2638b34a",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "A gold ring is held in the hand."
+ },
+ {
+  "id": "e1388ddb",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Venus is named and shown."
+ },
+ {
+  "id": "bf245d56",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"elementary school; class, form\"."
+ },
+ {
+  "id": "3d244d8d",
+  "reponse": "fausse",
+  "justification": "The hall of a king's audience is not a house vestibule or entrance hall."
+ },
+ {
+  "id": "8dd6f0aa",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"church (exterior)\"."
+ },
+ {
+  "id": "feb184f2",
+  "reponse": "fausse",
+  "justification": "The wall mentioned is the patient's room wall, not a fence or wall of outbuildings."
+ },
+ {
+  "id": "bad31248",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"elementary school; class, form\"."
+ },
+ {
+  "id": "1ce8914d",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Mary, usually with the Christ-child, in orans-position in a \"."
+ },
+ {
+  "id": "1f7795a7",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "A garden of roses is described."
+ },
+ {
+  "id": "5c96b851",
+  "reponse": "fausse",
+  "justification": "Philip of Macedon is not the apostle Philip."
+ },
+ {
+  "id": "593b0580",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"story of Nadab, son of Jeroboam, king of Israel (1 Kings 15:\"."
+ },
+ {
+  "id": "9a37eb0b",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Christ as woman\"."
+ },
+ {
+  "id": "1c82ab4c",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Christ as woman\"."
+ },
+ {
+  "id": "ce1cd07f",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"organizations, assemblies, etc. in Protestant churches\"."
+ },
+ {
+  "id": "19f22cad",
+  "reponse": "fausse",
+  "justification": "Virgil is shown as a poet, not as a sorcerer."
+ },
+ {
+  "id": "f572afc0",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Their hands resting in their laps are stated."
+ },
+ {
+  "id": "e35d3f8f",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"story of Pekahiah, son of Menahem, king of Israel (2 Kings 1\"."
+ },
+ {
+  "id": "e638765f",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"'ex voto', votive image or object\"."
+ },
+ {
+  "id": "b377efaa",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"finger and string games (cat's cradle, etc.)\"."
+ },
+ {
+  "id": "0f29c481",
+  "reponse": "fausse",
+  "justification": "Saul and Michal in a palace scene are not Michal outside a biblical context."
+ },
+ {
+  "id": "10f6911e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "A courtier is shown beside the prince."
+ },
+ {
+  "id": "5df11592",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Mars is shown with Venus; a more specific code for their love-affair would be expected."
+ },
+ {
+  "id": "e36a653d",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "The position of the hands (resting in laps) is stated."
+ },
+ {
+  "id": "5172e217",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"life and acts of Matthias\"."
+ },
+ {
+  "id": "55c3cd45",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Tobias and the angel Raphael with Tobit (and Anna)\"."
+ },
+ {
+  "id": "14918793",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"persons of Spanish and indigenous South-American ancestry\"."
+ },
+ {
+  "id": "5206c92a",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "A skull is a bone symbol of Death; a more specific skull code would be expected."
+ },
+ {
+  "id": "5b4d0b65",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"drinks, stimulants, drugs\"."
+ },
+ {
+  "id": "b5c71b5e",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"father and child(ren), man and child(ren) (family group)\"."
+ },
+ {
+  "id": "84e617f0",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Traders sell from rows of stalls."
+ },
+ {
+  "id": "5ac57c42",
+  "reponse": "fausse",
+  "justification": "Ahab belongs to part I of the kings of Israel, not part II."
+ },
+ {
+  "id": "9bc69057",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"'ex voto', votive image or object\"."
+ },
+ {
+  "id": "b2669c9c",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Venus (planet)\"."
+ },
+ {
+  "id": "708bc075",
+  "reponse": "fausse",
+  "justification": "The Child is shown in a garden, not at home."
+ },
+ {
+  "id": "eb2130cb",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Saint Dionysius the Areopagite is named and shown."
+ },
+ {
+  "id": "e164ea3c",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Joseph (with Mary) is shown, but an episode code would be expected rather than the saint-figure code."
+ },
+ {
+  "id": "1cc4c57a",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"the old government and its supporters (after revolution)\"."
+ },
+ {
+  "id": "3dc2d442",
+  "reponse": "fausse",
+  "justification": "A man in a cell or stable is not a man with a wild animal."
+ },
+ {
+  "id": "772492ad",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"peoples; ethnic groups; nationalities\"."
+ },
+ {
+  "id": "60d3ec23",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Saint Fidelis of Sigmaringen is named and shown."
+ },
+ {
+  "id": "4022a438",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"art and the public; styles and ornaments\"."
+ },
+ {
+  "id": "d23f56a5",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"child teaching teacher, parents, or other adults\"."
+ },
+ {
+  "id": "9f236400",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"head (internal)\"."
+ },
+ {
+  "id": "63d78793",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "A human head is shown above the hedge."
+ },
+ {
+  "id": "0584bc9d",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"physiology and anatomy\"."
+ },
+ {
+  "id": "f28ad8ab",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"model (~ production)\"."
+ },
+ {
+  "id": "528ac8ac",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"animals\"."
+ },
+ {
+  "id": "842c951f",
+  "reponse": "fausse",
+  "justification": "Adam in a biblical scene with his sons, not Adam and Eve outside the biblical context."
+ },
+ {
+  "id": "09d69072",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"prefigurations of Christ, Christ and his prefigurations\"."
+ },
+ {
+  "id": "2d1fd90e",
+  "reponse": "indecidable",
+  "justification": "The text says what passes between the two cannot be read, so any reaching gesture is undecided."
+ },
+ {
+  "id": "322c8383",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Mary standing (or half-length), the Christ-child in front of\"."
+ },
+ {
+  "id": "2d8b77a5",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Ahab is shown receiving Syrian envoys; a code for that specific episode would be expected."
+ },
+ {
+  "id": "686bfa1c",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"lover (man) alone (e.g. longing for the beloved)\"."
+ },
+ {
+  "id": "b715c9c0",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"covering (of plants)\"."
+ },
+ {
+  "id": "59297acb",
+  "reponse": "fausse",
+  "justification": "Venus alone is shown, not the Olympian gods together."
+ },
+ {
+  "id": "2235b707",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "The Child is shown; a code for the Christ-child would be more precise."
+ },
+ {
+  "id": "4aaada64",
+  "reponse": "fausse",
+  "justification": "The physician is not said to be Christ."
+ },
+ {
+  "id": "751175c2",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"temple of 'Sapientia', with seven columns\"."
+ },
+ {
+  "id": "23464bb6",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"harbouring\"."
+ },
+ {
+  "id": "bf34ff07",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"story of Elah, son of Baasha, king of Israel (1 Kings 16:8-1\"."
+ },
+ {
+  "id": "e389535e",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"additional stages: projection\"."
+ },
+ {
+  "id": "a75b0eb2",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"grave, tomb and other grave-forms and grave-markers\"."
+ },
+ {
+  "id": "8970ce69",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Holy Family with others, e.g.: Anna\"."
+ },
+ {
+  "id": "c0384a11",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"ornament ~ grotesque\"."
+ },
+ {
+  "id": "8989f8d6",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"Eurasian, persons of European and Asiatic ancestry\"."
+ },
+ {
+  "id": "0fc76163",
+  "reponse": "indecidable",
+  "justification": "Anna, Dido's sister, is shown but which episode of Dido's story is unknown and Dido is not shown."
+ },
+ {
+  "id": "4084ec70",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"office (~ administration)\"."
+ },
+ {
+  "id": "22d1cacb",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "A serpent is shown with Shiva; a more specific snake code would be expected."
+ },
+ {
+  "id": "df49f683",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Ahab's story belongs to part I of the kings of Israel; a specific code for Ahab would be expected."
+ },
+ {
+  "id": "cd5d9efe",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"hand, arm of justice (symbol of sovereignty)\"."
+ },
+ {
+  "id": "8331b878",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"earth (soil type)\"."
+ },
+ {
+  "id": "5a70cfff",
+  "reponse": "fausse",
+  "justification": "The text shows nothing matching \"persons of Spanish and indigenous South-American ancestry\"."
+ }
+]

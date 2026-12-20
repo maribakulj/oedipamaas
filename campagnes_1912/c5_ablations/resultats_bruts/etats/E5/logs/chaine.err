@@ -1,0 +1,50 @@
+
+== libelles_lus ==
+en : 69509 parties
+en : 69509 analyses réemployées, 0 textes à analyser
+fr : 69587 parties
+fr : 69587 analyses réemployées, 0 textes à analyser
+écrit /home/user/donnees/campagnes_1912/c5_ablations/etats/E5/base/libelles_lus.pl
+empreinte du code de libelles_lus : 13 fichiers, 2 entrées de la base ; produit da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935
+libelles_lus : fait en 79 s
+
+== definitions_index ==
+concept echec 1
+genre ok 500
+classe echec 80
+recit echec 2
+attribut ok 213
+concept ok 2535
+rubrique ok 132
+classe ok 23608
+individu echec 1096
+individu ok 13834
+scene ok 30383
+recit ok 9010
+sens unique 21661
+statut partielle 16631
+sens hierarchie 41314
+sens aucun 65277
+statut compilee 63452
+sens bilingue 187542
+statut non_prise_en_charge 1311
+empreinte du code de definitions_index : 28 fichiers, 4 entrées de la base ; produit 84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369
+definitions_index : fait en 804 s
+
+== requetes_index ==
+Warning: /home/user/wt/E5/oedipamaas/socle/requetes_iconclass.pl:424:
+Warning:    Clauses of requetes_iconclass:raison/5 are not together in the source-file
+Warning:    Earlier definition at /home/user/wt/E5/oedipamaas/socle/requetes_iconclass.pl:418
+Warning:    Current predicate: requetes_iconclass:assertion_de_portee/3
+Warning:    Use :- discontiguous requetes_iconclass:raison/5. to suppress this message
+81394 compilations
+275.9 s
+empreinte du code de requetes_index : 31 fichiers, 6 entrées de la base ; produit b1898bad408270b3ce4977ad2801f456fe5c5cbc5bbd7ebdd48762e70e2aba4a
+[compilee-11168,invalide-359,non_prise_en_charge-16101,partielle-53766]
+compilee (en) : 5661 au total, 5661 equivalentes, 0 renforcees (part renforcee : 0.0 %)
+compilee (fr) : 5507 au total, 5507 equivalentes, 0 renforcees (part renforcee : 0.0 %)
+compilee renforcees, par regle : aucune
+C14 : 42 lignes portent defaut_de_ressource, 39 defaut_de_ressource_importe
+C14, relevé (motif-avant-après : nombre de lignes d'index) : [absent_de_l_index-absent_de_l_index-absent_de_l_index-1,designee-compilee-partielle-42,designee-invalide-invalide-2,designee-non_prise_en_charge-non_prise_en_charge-27,designee-partielle-partielle-46,importe-compilee-partielle-39] ; relevé : /home/user/donnees/campagnes_1912/c5_ablations/etats/E5/base/requetes_index.defauts.tsv
+requetes_index : fait en 310 s
+chaîne reconstruite et acceptée par le contrôle : /home/user/donnees/campagnes_1912/c5_ablations/etats/E5/base

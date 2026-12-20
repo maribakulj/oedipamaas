@@ -1,0 +1,1588 @@
+{
+ "etats": [
+  "E0",
+  "E1",
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "E6",
+  "E7"
+ ],
+ "groupes": [
+  {
+   "langue": "en",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "01111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 72
+  },
+  {
+   "langue": "en",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 3803
+  },
+  {
+   "langue": "en",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 106
+  },
+  {
+   "langue": "en",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 944
+  },
+  {
+   "langue": "en",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 33
+  },
+  {
+   "langue": "en",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 315
+  },
+  {
+   "langue": "en",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 140
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": false,
+   "signature": "01111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 1
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 350
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 1
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 14
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 55
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 7
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 1
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 9
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 3
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 3
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "01111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 35
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11000000",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": false,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 7
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111100",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": false,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 24
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111100",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": false,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 127
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 14850
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 338
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 928
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 89
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 2870
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 446
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 72
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 9
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 393
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 26
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 56
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "indetermine",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 13
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": false,
+   "signature": "01111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 5
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 116
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 1
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 14
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 35
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 7
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": false,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 3
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "01111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 59
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11000000",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": false,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 5
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 17435
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 364
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 1162
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 32
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 3536
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 560
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 115
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 11
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 454
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 6
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 130
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "negatif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 27
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": false,
+   "signature": "00000011",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 227
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": false,
+   "signature": "00000011",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 2
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": false,
+   "signature": "00000011",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 10
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 95
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 16
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 3
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 6
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 9
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 1
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 2
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 4
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "00000011",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 1
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "01111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 61
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111100",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": false,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 2
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 3
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 18444
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 441
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 1300
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 41
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 3916
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": false,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S2",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 552
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": false,
+   "n": 108
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": false,
+   "a_lex": true,
+   "n": 11
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 501
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": false,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 13
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": false,
+   "n": 105
+  },
+  {
+   "langue": "fr",
+   "type_de_texte": "positif",
+   "comparable": true,
+   "signature": "11111111",
+   "a_c": true,
+   "a_cert": false,
+   "a_renf": true,
+   "strate": "S1",
+   "a_pref_historique": true,
+   "a_pref_rang": true,
+   "a_lex": true,
+   "n": 19
+  }
+ ],
+ "textes_codes": {
+  "E0": {
+   "fr": {
+    "positif": {
+     "complet": 99,
+     "comparable": 99
+    },
+    "negatif": {
+     "complet": 99,
+     "comparable": 98
+    },
+    "indetermine": {
+     "complet": 97,
+     "comparable": 95
+    }
+   },
+   "en": {
+    "indetermine": {
+     "complet": 100,
+     "comparable": 100
+    }
+   }
+  },
+  "E1": {
+   "fr": {
+    "positif": {
+     "complet": 99,
+     "comparable": 99
+    },
+    "negatif": {
+     "complet": 99,
+     "comparable": 98
+    },
+    "indetermine": {
+     "complet": 97,
+     "comparable": 95
+    }
+   },
+   "en": {
+    "indetermine": {
+     "complet": 100,
+     "comparable": 100
+    }
+   }
+  },
+  "E2": {
+   "fr": {
+    "positif": {
+     "complet": 99,
+     "comparable": 99
+    },
+    "negatif": {
+     "complet": 99,
+     "comparable": 98
+    },
+    "indetermine": {
+     "complet": 97,
+     "comparable": 95
+    }
+   },
+   "en": {
+    "indetermine": {
+     "complet": 100,
+     "comparable": 100
+    }
+   }
+  },
+  "E3": {
+   "fr": {
+    "positif": {
+     "complet": 99,
+     "comparable": 99
+    },
+    "negatif": {
+     "complet": 99,
+     "comparable": 98
+    },
+    "indetermine": {
+     "complet": 97,
+     "comparable": 95
+    }
+   },
+   "en": {
+    "indetermine": {
+     "complet": 100,
+     "comparable": 100
+    }
+   }
+  },
+  "E4": {
+   "fr": {
+    "positif": {
+     "complet": 99,
+     "comparable": 99
+    },
+    "negatif": {
+     "complet": 99,
+     "comparable": 98
+    },
+    "indetermine": {
+     "complet": 97,
+     "comparable": 95
+    }
+   },
+   "en": {
+    "indetermine": {
+     "complet": 100,
+     "comparable": 100
+    }
+   }
+  },
+  "E5": {
+   "fr": {
+    "positif": {
+     "complet": 99,
+     "comparable": 99
+    },
+    "negatif": {
+     "complet": 99,
+     "comparable": 98
+    },
+    "indetermine": {
+     "complet": 97,
+     "comparable": 95
+    }
+   },
+   "en": {
+    "indetermine": {
+     "complet": 100,
+     "comparable": 100
+    }
+   }
+  },
+  "E6": {
+   "fr": {
+    "positif": {
+     "complet": 100,
+     "comparable": 99
+    },
+    "negatif": {
+     "complet": 99,
+     "comparable": 98
+    },
+    "indetermine": {
+     "complet": 97,
+     "comparable": 95
+    }
+   },
+   "en": {
+    "indetermine": {
+     "complet": 100,
+     "comparable": 100
+    }
+   }
+  },
+  "E7": {
+   "fr": {
+    "positif": {
+     "complet": 100,
+     "comparable": 99
+    },
+    "negatif": {
+     "complet": 99,
+     "comparable": 98
+    },
+    "indetermine": {
+     "complet": 97,
+     "comparable": 95
+    }
+   },
+   "en": {
+    "indetermine": {
+     "complet": 100,
+     "comparable": 100
+    }
+   }
+  }
+ },
+ "nulls": {
+  "description": "couples de E7 dont le filtre vaut null (comptés comme non retenus) ; clé langue|strate|champ ; strate = S1/S2 du premier état",
+  "comptes": {
+   "en|S1|a_pref_historique": 72,
+   "en|S1|a_pref_rang": 72,
+   "fr|S1|a_lex": 163,
+   "fr|S1|a_pref_historique": 170,
+   "fr|S1|a_pref_rang": 170,
+   "fr|S2|a_pref_historique": 229,
+   "fr|S2|a_pref_rang": 229
+  }
+ },
+ "textes_exclus_par_etat": {
+  "E0": [
+   [
+    "fr",
+    "indetermine",
+    42
+   ],
+   [
+    "fr",
+    "indetermine",
+    70
+   ],
+   [
+    "fr",
+    "indetermine",
+    200
+   ],
+   [
+    "fr",
+    "negatif",
+    126
+   ],
+   [
+    "fr",
+    "positif",
+    156
+   ]
+  ],
+  "E1": [
+   [
+    "fr",
+    "indetermine",
+    42
+   ],
+   [
+    "fr",
+    "indetermine",
+    70
+   ],
+   [
+    "fr",
+    "indetermine",
+    200
+   ],
+   [
+    "fr",
+    "negatif",
+    126
+   ],
+   [
+    "fr",
+    "positif",
+    156
+   ]
+  ],
+  "E2": [
+   [
+    "fr",
+    "indetermine",
+    42
+   ],
+   [
+    "fr",
+    "indetermine",
+    70
+   ],
+   [
+    "fr",
+    "indetermine",
+    200
+   ],
+   [
+    "fr",
+    "negatif",
+    126
+   ],
+   [
+    "fr",
+    "positif",
+    156
+   ]
+  ],
+  "E3": [
+   [
+    "fr",
+    "indetermine",
+    42
+   ],
+   [
+    "fr",
+    "indetermine",
+    70
+   ],
+   [
+    "fr",
+    "indetermine",
+    200
+   ],
+   [
+    "fr",
+    "negatif",
+    126
+   ],
+   [
+    "fr",
+    "positif",
+    156
+   ]
+  ],
+  "E4": [
+   [
+    "fr",
+    "indetermine",
+    42
+   ],
+   [
+    "fr",
+    "indetermine",
+    70
+   ],
+   [
+    "fr",
+    "indetermine",
+    200
+   ],
+   [
+    "fr",
+    "negatif",
+    126
+   ],
+   [
+    "fr",
+    "positif",
+    156
+   ]
+  ],
+  "E5": [
+   [
+    "fr",
+    "indetermine",
+    42
+   ],
+   [
+    "fr",
+    "indetermine",
+    70
+   ],
+   [
+    "fr",
+    "indetermine",
+    200
+   ],
+   [
+    "fr",
+    "negatif",
+    126
+   ],
+   [
+    "fr",
+    "positif",
+    156
+   ]
+  ],
+  "E6": [
+   [
+    "fr",
+    "indetermine",
+    42
+   ],
+   [
+    "fr",
+    "indetermine",
+    70
+   ],
+   [
+    "fr",
+    "indetermine",
+    200
+   ],
+   [
+    "fr",
+    "negatif",
+    126
+   ]
+  ],
+  "E7": [
+   [
+    "fr",
+    "indetermine",
+    42
+   ],
+   [
+    "fr",
+    "indetermine",
+    70
+   ],
+   [
+    "fr",
+    "indetermine",
+    200
+   ],
+   [
+    "fr",
+    "negatif",
+    126
+   ]
+  ]
+ },
+ "textes_exclus_1412": [
+  [
+   "fr",
+   "indetermine",
+   28
+  ],
+  [
+   "fr",
+   "indetermine",
+   42
+  ],
+  [
+   "fr",
+   "indetermine",
+   70
+  ],
+  [
+   "fr",
+   "indetermine",
+   84
+  ],
+  [
+   "fr",
+   "indetermine",
+   200
+  ],
+  [
+   "fr",
+   "negatif",
+   126
+  ],
+  [
+   "fr",
+   "negatif",
+   142
+  ],
+  [
+   "fr",
+   "positif",
+   156
+  ]
+ ]
+}

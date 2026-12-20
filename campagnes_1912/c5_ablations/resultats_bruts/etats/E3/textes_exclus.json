@@ -1,0 +1,47 @@
+[
+ {
+  "langue": "fr",
+  "fiche": 42,
+  "type_de_texte": "indetermine",
+  "statut": "interrompu",
+  "interruption": "mur",
+  "phase": "codage",
+  "temps": 300.0438561439514
+ },
+ {
+  "langue": "fr",
+  "fiche": 70,
+  "type_de_texte": "indetermine",
+  "statut": "interrompu",
+  "interruption": "mur",
+  "phase": "codage",
+  "temps": 300.0645213127136
+ },
+ {
+  "langue": "fr",
+  "fiche": 200,
+  "type_de_texte": "indetermine",
+  "statut": "interrompu",
+  "interruption": "mur",
+  "phase": "codage",
+  "temps": 300.1095883846283
+ },
+ {
+  "langue": "fr",
+  "fiche": 126,
+  "type_de_texte": "negatif",
+  "statut": "interrompu",
+  "interruption": "mur",
+  "phase": "codage",
+  "temps": 300.0700755119324
+ },
+ {
+  "langue": "fr",
+  "fiche": 156,
+  "type_de_texte": "positif",
+  "statut": "interrompu",
+  "interruption": "mur",
+  "phase": "codage",
+  "temps": 300.1004972457886
+ }
+]

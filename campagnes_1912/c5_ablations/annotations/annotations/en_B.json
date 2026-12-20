@@ -1,0 +1,514 @@
+[
+ {
+  "id": "11992591",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « story of Joash (Jehoash), son of Jehoahaz, king of Israel (2 Kings 13: »."
+ },
+ {
+  "id": "f8d49874",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Moses and his people; the flight to Midian (Exodus 2:11-25) »."
+ },
+ {
+  "id": "441bd5fb",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Une salle pleine d'hommes."
+ },
+ {
+  "id": "f44b7f36",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Venus and Anchises »."
+ },
+ {
+  "id": "d024c0f2",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « story of Menahem, king of Israel (2 Kings 15:16-22) »."
+ },
+ {
+  "id": "988f70b8",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « 'ex voto', votive image or object »."
+ },
+ {
+  "id": "920efd8e",
+  "reponse": "indecidable",
+  "justification": "Un pichet est montré, mais le matériau (céramique) n'est pas dit."
+ },
+ {
+  "id": "51543eab",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Luna and her children ('Planetenkinder') »."
+ },
+ {
+  "id": "7ccca998",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un globe est posé près de la femme avec une carte."
+ },
+ {
+  "id": "71926189",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Le jeune homme tient un miroir."
+ },
+ {
+  "id": "df8b6f28",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « the story of the prophet Daniel; his visions and prophecies »."
+ },
+ {
+  "id": "09d246ab",
+  "reponse": "fausse",
+  "justification": "Mars est le dieu, non la planète."
+ },
+ {
+  "id": "7eb02b9e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « tools, implements of painter »."
+ },
+ {
+  "id": "24cc7dc9",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Saul and the witch of Endor (1 Samuel 28:3-25) »."
+ },
+ {
+  "id": "ce974052",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « paper (writing material) »."
+ },
+ {
+  "id": "8971f259",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « the individual and his name »."
+ },
+ {
+  "id": "da06e933",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « throwing something »."
+ },
+ {
+  "id": "e5e69d68",
+  "reponse": "fausse",
+  "justification": "Le fleuve est un lieu, non la représentation de l'élément eau."
+ },
+ {
+  "id": "dc22b2f7",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « family lineage, pedigree, genealogical tree or table »."
+ },
+ {
+  "id": "c0c9050e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un mur près de la porte du maître d'école est décrit."
+ },
+ {
+  "id": "55c043b6",
+  "reponse": "fausse",
+  "justification": "Le mur est celui d'une pièce intérieure, pas une clôture ou dépendance."
+ },
+ {
+  "id": "03584e40",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Samuel and Saul »."
+ },
+ {
+  "id": "835e851b",
+  "reponse": "indecidable",
+  "justification": "La houlette n'implique pas nécessairement que les Sept Dormants soient bergers."
+ },
+ {
+  "id": "cda43c7a",
+  "reponse": "fausse",
+  "justification": "Achab relève de la partie I ; la partie III n'est pas concernée."
+ },
+ {
+  "id": "ca64374f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « ornament ~ grotesque »."
+ },
+ {
+  "id": "7b5fc4bc",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « parts (of house or building) »."
+ },
+ {
+  "id": "2638b34a",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Une main tient une bague en or."
+ },
+ {
+  "id": "e1388ddb",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Vénus est montrée ; un code plus précis serait attendu."
+ },
+ {
+  "id": "bf245d56",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « elementary school; class, form »."
+ },
+ {
+  "id": "3d244d8d",
+  "reponse": "fausse",
+  "justification": "« Hall » est une salle de réception ; la notation vise un vestibule."
+ },
+ {
+  "id": "8dd6f0aa",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « church (exterior) »."
+ },
+ {
+  "id": "feb184f2",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « fence, wall, paling »."
+ },
+ {
+  "id": "bad31248",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « elementary school; class, form »."
+ },
+ {
+  "id": "1ce8914d",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Mary, usually with the Christ-child, in orans-position in a fountain ( »."
+ },
+ {
+  "id": "1f7795a7",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un jardin de roses est décrit."
+ },
+ {
+  "id": "5c96b851",
+  "reponse": "fausse",
+  "justification": "Philippe de Macédoine n'est pas l'apôtre Philippe."
+ },
+ {
+  "id": "593b0580",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « story of Nadab, son of Jeroboam, king of Israel (1 Kings 15:25-27) »."
+ },
+ {
+  "id": "9a37eb0b",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Christ as woman »."
+ },
+ {
+  "id": "1c82ab4c",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Christ as woman »."
+ },
+ {
+  "id": "ce1cd07f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « organizations, assemblies, etc. in Protestant churches »."
+ },
+ {
+  "id": "19f22cad",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « sorcerer, magician, wizard, warlock: Virgil »."
+ },
+ {
+  "id": "f572afc0",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Les mains posées sur les genoux sont montrées ; un code plus précis serait attendu."
+ },
+ {
+  "id": "e35d3f8f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « story of Pekahiah, son of Menahem, king of Israel (2 Kings 15:23-26) »."
+ },
+ {
+  "id": "e638765f",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « 'ex voto', votive image or object »."
+ },
+ {
+  "id": "b377efaa",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « finger and string games (cat's cradle, etc.) »."
+ },
+ {
+  "id": "0f29c481",
+  "reponse": "fausse",
+  "justification": "Michal est dans la scène biblique ; la notation vise Michal hors du contexte."
+ },
+ {
+  "id": "10f6911e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un courtisan près du jeune prince."
+ },
+ {
+  "id": "5df11592",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Mars est montré avec Vénus ; un code plus précis serait attendu."
+ },
+ {
+  "id": "e36a653d",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Les mains reposent sur les genoux ; code plus précis attendu."
+ },
+ {
+  "id": "5172e217",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « life and acts of Matthias »."
+ },
+ {
+  "id": "55c3cd45",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Tobias and the angel Raphael with Tobit (and Anna) »."
+ },
+ {
+  "id": "14918793",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « persons of Spanish and indigenous South-American ancestry »."
+ },
+ {
+  "id": "5206c92a",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Un crâne couronné est montré ; code plus précis (crâne) attendu."
+ },
+ {
+  "id": "5b4d0b65",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « drinks, stimulants, drugs »."
+ },
+ {
+  "id": "b5c71b5e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « father and child(ren), man and child(ren) (family group) »."
+ },
+ {
+  "id": "84e617f0",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Des étals de marché sont décrits."
+ },
+ {
+  "id": "5ac57c42",
+  "reponse": "fausse",
+  "justification": "Achab relève de la partie I ; la partie II n'est pas concernée."
+ },
+ {
+  "id": "9bc69057",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « 'ex voto', votive image or object »."
+ },
+ {
+  "id": "b2669c9c",
+  "reponse": "fausse",
+  "justification": "Vénus est la déesse, non la planète."
+ },
+ {
+  "id": "708bc075",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « child (at home) »."
+ },
+ {
+  "id": "eb2130cb",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Saint Denys l'Aréopagite est nommé."
+ },
+ {
+  "id": "e164ea3c",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Joseph est montré avec Marie ; un code plus précis pour la scène serait attendu."
+ },
+ {
+  "id": "1cc4c57a",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « the old government and its supporters (after revolution) »."
+ },
+ {
+  "id": "3dc2d442",
+  "reponse": "fausse",
+  "justification": "Aucun animal n'est montré."
+ },
+ {
+  "id": "772492ad",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « peoples; ethnic groups; nationalities »."
+ },
+ {
+  "id": "60d3ec23",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Saint Fidèle de Sigmaringen est nommé."
+ },
+ {
+  "id": "4022a438",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « art and the public; styles and ornaments »."
+ },
+ {
+  "id": "d23f56a5",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « child teaching teacher, parents, or other adults »."
+ },
+ {
+  "id": "9f236400",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « head (internal) »."
+ },
+ {
+  "id": "63d78793",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "La tête et les épaules de la paysanne sont visibles."
+ },
+ {
+  "id": "0584bc9d",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « physiology and anatomy »."
+ },
+ {
+  "id": "f28ad8ab",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « model (~ production) »."
+ },
+ {
+  "id": "528ac8ac",
+  "reponse": "fausse",
+  "justification": "Aucun animal n'est montré."
+ },
+ {
+  "id": "842c951f",
+  "reponse": "fausse",
+  "justification": "Adam est dans la scène biblique ; la notation vise Adam hors du contexte biblique."
+ },
+ {
+  "id": "09d69072",
+  "reponse": "fausse",
+  "justification": "Le voile de Véronique n'est pas une préfiguration du Christ."
+ },
+ {
+  "id": "2d1fd90e",
+  "reponse": "indecidable",
+  "justification": "Le geste entre les personnages n'est pas lisible."
+ },
+ {
+  "id": "322c8383",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Mary standing (or half-length), the Christ-child in front of her, clos »."
+ },
+ {
+  "id": "2d8b77a5",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Achab reçoit les envoyés syriens : histoire d'Achab."
+ },
+ {
+  "id": "686bfa1c",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « lover (man) alone (e.g. longing for the beloved) »."
+ },
+ {
+  "id": "b715c9c0",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « covering (of plants) »."
+ },
+ {
+  "id": "59297acb",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « the Olympian gods together: Jupiter, Juno, Neptune, Ceres, Apollo, Dia »."
+ },
+ {
+  "id": "2235b707",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "L'enfant Jésus est montré ; un code plus précis serait attendu."
+ },
+ {
+  "id": "4aaada64",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Christ as physician »."
+ },
+ {
+  "id": "751175c2",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « temple of 'Sapientia', with seven columns »."
+ },
+ {
+  "id": "23464bb6",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « harbouring »."
+ },
+ {
+  "id": "bf34ff07",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « story of Elah, son of Baasha, king of Israel (1 Kings 16:8-10) »."
+ },
+ {
+  "id": "e389535e",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « additional stages: projection »."
+ },
+ {
+  "id": "a75b0eb2",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « grave, tomb and other grave-forms and grave-markers »."
+ },
+ {
+  "id": "8970ce69",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Holy Family with others, e.g.: Anna »."
+ },
+ {
+  "id": "c0384a11",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « ornament ~ grotesque »."
+ },
+ {
+  "id": "8989f8d6",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « Eurasian, persons of European and Asiatic ancestry »."
+ },
+ {
+  "id": "0fc76163",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Anna, soeur de Didon, relève de l'histoire de Didon ; un code plus précis serait attendu."
+ },
+ {
+  "id": "4084ec70",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « office (~ administration) »."
+ },
+ {
+  "id": "22d1cacb",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Un serpent est montré ; un code plus précis serait attendu."
+ },
+ {
+  "id": "df49f683",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Achab relève de l'histoire des rois d'Israël (partie I) ; un code plus précis (Achab) serait attendu."
+ },
+ {
+  "id": "cd5d9efe",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « hand, arm of justice (symbol of sovereignty) »."
+ },
+ {
+  "id": "8331b878",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « earth (soil type) »."
+ },
+ {
+  "id": "5a70cfff",
+  "reponse": "fausse",
+  "justification": "La description ne mentionne rien qui corresponde à « persons of Spanish and indigenous South-American ancestry »."
+ }
+]

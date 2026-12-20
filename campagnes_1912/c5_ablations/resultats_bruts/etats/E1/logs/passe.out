@@ -1,0 +1,34 @@
+{
+ "etat": "E1",
+ "commit": "467c586df8790fef0c82ff672589e4d13983c613",
+ "worktree_propre": true,
+ "worktree_statut": "",
+ "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux",
+ "reglage": {
+  "OEDIPAMAAS_DELAI": 300,
+  "pas": 1,
+  "fiches": 200,
+  "phases": "b",
+  "ulimit_v_ko": 7300000,
+  "stack_limit": "3g",
+  "preference": "defaut du code de l'etat (historique des E3)"
+ },
+ "K": {
+  "empreinte_k": null,
+  "k.pl_sha256": "113271de4c84ff7f2b4e6fc45279db83878ab1b7095716750b2b684cb6ace62d",
+  "manifeste.pl_sha256": "2ea6b869d4a60aaffc4652aa04a2f5a469bcd001b5015eef0d642a8e0fa1c15e",
+  "configuration_sha256": "78205e05a931536951327f3703ce12bbe61679aae04daa3382860f04c3a446f4",
+  "graines_sha256": "483720be185a424dd516995b9b02ae5dcf2b63d60f04eb50ea941a4cd2405f35",
+  "violations": [
+   "0,0,9951"
+  ],
+  "empreinte_code": "8cf7baced7e61fdb8d421f3c59ccd586a2830cf446ab8c5fea3d23c3079fb9be"
+ },
+ "base": {
+  "libelles_lus.pl": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935",
+  "definitions_index.pl": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369",
+  "requetes_index.pl": "01456cd0359be4efd4b57815838bc84d04149436082869b5891717936f8f7902",
+  "libelles_lus.code.empreinte": "481fe39823a62e3b2d55e369386a3f6671d5f0e5488fb6f11c6a09eafb90b830",
+  "definitions_index.code.empreinte": "001c55edf8c07cf476ec3916f6a85d7229a24c142c4159b6088ad1bd62dac811",
+  "requetes_index.code.empreinte": "5ccfd90b8c97f00f85cb3d62621ec53ede6597acb1e9941701a5e7b91cc8c593",
+  "re

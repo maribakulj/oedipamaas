@@ -1,0 +1,39 @@
+{
+ "ref": "../E7",
+ "autre": "rejeu_historique",
+ "couples_ref": 75945,
+ "couples_autre": 75706,
+ "communs": 75706,
+ "seulement_dans_ref": 239,
+ "seulement_dans_autre": 0,
+ "statuts_differents_sur_les_communs": 0,
+ "part_des_ecarts_d_ensemble_sur_ref_pct": 0.315,
+ "textes_exclus_ref_seulement": [],
+ "textes_exclus_autre_seulement": [
+  [
+   "fr",
+   156,
+   "positif"
+  ]
+ ],
+ "ecarts_d_ensemble_hors_textes_exclus_differents": 0,
+ "champs_differents_sur_les_communs": {
+  "nombre_preuves": 0,
+  "nombre_hypotheses": 0,
+  "s1_b2": 0,
+  "exploitable": 0,
+  "classe_d_usage": 0,
+  "certifie": 0,
+  "aucun_appui_lexical": 0,
+  "note_renforcee": 0
+ },
+ "ecarts_par_texte": [
+  {
+   "sens": "seulement_ref",
+   "langue": "fr",
+   "fiche": 156,
+   "type_de_texte": "positif",
+   "couples": 239
+  }
+ ]
+}

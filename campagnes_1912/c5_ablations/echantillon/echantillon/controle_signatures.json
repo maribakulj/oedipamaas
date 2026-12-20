@@ -1,0 +1,41 @@
+{
+ "autres_signatures_presentes": {},
+ "classes_transitoires": {
+  "attendu": 0,
+  "obtenu": 0
+ },
+ "en|01111111": {
+  "attendu": 72,
+  "obtenu": 72
+ },
+ "en|11111111": {
+  "attendu": 5341,
+  "obtenu": 5341
+ },
+ "fr|00000011": {
+  "attendu": 379,
+  "obtenu": 379
+ },
+ "fr|01111111": {
+  "attendu": 161,
+  "obtenu": 161
+ },
+ "fr|11000000": {
+  "attendu": 12,
+  "obtenu": 12
+ },
+ "fr|11111100": {
+  "attendu": 153,
+  "obtenu": 153
+ },
+ "fr|11111111": {
+  "attendu": 69992,
+  "obtenu": 69992
+ },
+ "incoherences": {},
+ "ok": true,
+ "union": {
+  "attendu": 76110,
+  "obtenu": 76110
+ }
+}

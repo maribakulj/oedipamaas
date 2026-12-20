@@ -1,0 +1,69 @@
+{
+ "etat": "E1",
+ "commit": "467c586df8790fef0c82ff672589e4d13983c613",
+ "worktree_propre": true,
+ "worktree_statut": "",
+ "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux",
+ "reglage": {
+  "OEDIPAMAAS_DELAI": 300,
+  "pas": 1,
+  "fiches": 200,
+  "phases": "b",
+  "ulimit_v_ko": 7300000,
+  "stack_limit": "3g",
+  "preference": "defaut du code de l'etat (historique des E3)"
+ },
+ "K": {
+  "empreinte_k": "c8853d3003fff113f2b32f8191813ba0d02d99184549bb89a9bb9a94c5300e41",
+  "k.pl_sha256": "113271de4c84ff7f2b4e6fc45279db83878ab1b7095716750b2b684cb6ace62d",
+  "manifeste.pl_sha256": "2ea6b869d4a60aaffc4652aa04a2f5a469bcd001b5015eef0d642a8e0fa1c15e",
+  "configuration_sha256": "78205e05a931536951327f3703ce12bbe61679aae04daa3382860f04c3a446f4",
+  "graines_sha256": "483720be185a424dd516995b9b02ae5dcf2b63d60f04eb50ea941a4cd2405f35",
+  "violations": [
+   "0,0,9951"
+  ],
+  "empreinte_code": "8cf7baced7e61fdb8d421f3c59ccd586a2830cf446ab8c5fea3d23c3079fb9be"
+ },
+ "base": {
+  "libelles_lus.pl": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935",
+  "definitions_index.pl": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369",
+  "requetes_index.pl": "01456cd0359be4efd4b57815838bc84d04149436082869b5891717936f8f7902",
+  "libelles_lus.code.empreinte": "481fe39823a62e3b2d55e369386a3f6671d5f0e5488fb6f11c6a09eafb90b830",
+  "definitions_index.code.empreinte": "001c55edf8c07cf476ec3916f6a85d7229a24c142c4159b6088ad1bd62dac811",
+  "requetes_index.code.empreinte": "5ccfd90b8c97f00f85cb3d62621ec53ede6597acb1e9941701a5e7b91cc8c593",
+  "ressources.pl": "ada0cc4806b69afcf50975153c7dfe0d80b6727069f071a139e4a53ec417f1a0"
+ },
+ "textes_sha256": "0c325fc58ab7a8f3bce791872969c3a840f09a27a395df6e6004675b34e4ee18",
+ "codage_preuves_sha256": "a2cfd82bea934964a338be2acedd31fb462c217343e617c6e5ca63316176434e",
+ "durees_et_codes": {
+  "chaine.code": "reconstruire_chaine code=0 duree=199s",
+  "k.code": "graines code=0 duree=8s sha256=483720be185a424d\nconstruire.pl code=0 duree=765s",
+  "coder.code": "rejeu_phase_b code=0 duree=4177s debut=1797685516"
+ },
+ "rejeu": {
+  "debut": 1797685613.6929991,
+  "fin": 1797689692.877843,
+  "duree_s": 4079.1848437786102,
+  "k_mode": {
+   "mode": "complet",
+   "module": "connaissances_k",
+   "options": [],
+   "usage": "normal",
+   "version": "k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(c8853d3003fff113f2b32f8191813ba0d02d99184549bb89a9bb9a94c5300e41)"
+  },
+  "analyses": [
+   {
+    "cpu_prolog": 0.07065060700000458,
+    "langue": "en",
+    "mur": 3.2231485843658447,
+    "textes": 100
+   },
+   {
+    "cpu_prolog": 0.15396837500003357,
+    "langue": "fr",
+    "mur": 7.735602378845215,
+    "textes": 300
+   }
+  ]
+ }
+}

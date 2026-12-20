@@ -1,0 +1,70 @@
+{
+ "etat": "E3",
+ "commit": "bdfba75d97140b3d153eeadfa6e0ad8cc698cbc7",
+ "worktree_propre": true,
+ "worktree_statut": "",
+ "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux",
+ "reglage": {
+  "OEDIPAMAAS_DELAI": 300,
+  "pas": 1,
+  "fiches": 200,
+  "phases": "b",
+  "ulimit_v_ko": 7300000,
+  "stack_limit": "3g",
+  "preference": "defaut du code de l'etat (historique des E3)"
+ },
+ "K": {
+  "empreinte_k": "b4802337cd3a5749459ee1c9598fd2532adc47f704da790ac392c4b4351ac4f5",
+  "k.pl_sha256": "762223975cfc3ef9d82d64256243cef9a4fb3479dcf77a6d197f60743dd77a37",
+  "manifeste.pl_sha256": "181684d1156c1432f5be38a4db3a3df8b467e2761f30145dc4b960ad11bdd824",
+  "configuration_sha256": "f8572ce50c39e8ed49d73da06786d2be2dc4fc4cda30257aabc361a31582b1b3",
+  "graines_sha256": "483720be185a424dd516995b9b02ae5dcf2b63d60f04eb50ea941a4cd2405f35",
+  "violations": [
+   "0,0,9951"
+  ],
+  "empreinte_code": null
+ },
+ "base": {
+  "libelles_lus.pl": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935",
+  "definitions_index.pl": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369",
+  "requetes_index.pl": "65c7b6497fae3dfd920dc5b3565d19849031b26a4e1f4c55b6a64b76e8f81a72",
+  "libelles_lus.code.empreinte": "10f1687612ae2571546fe1c5b4b59f2584507555d828854060eb22ae08f74314",
+  "definitions_index.code.empreinte": "eb1b8075be38dbd77d90b05e1cadf6048839de5750fec523a5b8f9e84150bfa4",
+  "requetes_index.code.empreinte": "dabc9d5612356d473ffef5bd4fd8a9d8079f70e99f1472dea9ce6c0ddb41313e",
+  "defauts_ressource.pl": "dfe0fb6b76f9778322bab61b72a70b0de43c0ce3e84cf28521070a93a42784a5",
+  "ressources.pl": "ada0cc4806b69afcf50975153c7dfe0d80b6727069f071a139e4a53ec417f1a0"
+ },
+ "textes_sha256": "0c325fc58ab7a8f3bce791872969c3a840f09a27a395df6e6004675b34e4ee18",
+ "codage_preuves_sha256": "386523616d2fc1ef213ab0c84bc53ddc3b7538fd2c7173a275e98576cd72160d",
+ "durees_et_codes": {
+  "chaine.code": "reconstruire_chaine code=0 duree=1152s",
+  "k.code": "graines code=0 duree=8s sha256=483720be185a424d\nconstruire.pl code=0 duree=834s",
+  "coder.code": "rejeu_phase_b code=0 duree=4400s debut=1797691692"
+ },
+ "rejeu": {
+  "debut": 1797691780.557907,
+  "fin": 1797696092.2834191,
+  "duree_s": 4311.7255120277405,
+  "k_mode": {
+   "mode": "complet",
+   "module": "connaissances_k",
+   "options": [],
+   "usage": "normal",
+   "version": "k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(b4802337cd3a5749459ee1c9598fd2532adc47f704da790ac392c4b4351ac4f5)"
+  },
+  "analyses": [
+   {
+    "cpu_prolog": 0.06461845200000482,
+    "langue": "en",
+    "mur": 2.2010915279388428,
+    "textes": 100
+   },
+   {
+    "cpu_prolog": 0.14874543900000958,
+    "langue": "fr",
+    "mur": 5.480535984039307,
+    "textes": 300
+   }
+  ]
+ }
+}

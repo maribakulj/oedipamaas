@@ -1,0 +1,17 @@
+{
+ "fiches": 200,
+ "par_langue": {
+  "en": 100,
+  "fr": 100
+ },
+ "ids_distincts": 400,
+ "ids_avec_doublon": 300,
+ "doublons_a_texte_different": [],
+ "textes_anglais_positifs_negatifs_absents_null": {
+  "en|positif": 100,
+  "en|negatif": 100
+ },
+ "textes_manquants_inattendus": [],
+ "ids_des_entrees_hors_fiches": [],
+ "textes_non_nuls": 400
+}

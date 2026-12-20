@@ -1,0 +1,142 @@
+{
+ "analyses": [
+  {
+   "cpu_prolog": 0.05820331200000339,
+   "langue": "en",
+   "mur": 2.070852756500244,
+   "textes": 100
+  },
+  {
+   "cpu_prolog": 0.08642981800001337,
+   "langue": "fr",
+   "mur": 2.878857135772705,
+   "textes": 100
+  },
+  {
+   "cpu_prolog": 0.06001471300000105,
+   "langue": "fr",
+   "mur": 2.7037160396575928,
+   "textes": 100
+  },
+  {
+   "cpu_prolog": 0.06271436400000141,
+   "langue": "fr",
+   "mur": 2.5762035846710205,
+   "textes": 100
+  }
+ ],
+ "debut": 1797716370.1853163,
+ "entree": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7_pref/morceaux/en_indetermine/textes.json",
+ "fin": 1797720781.8984585,
+ "k_mode": {
+  "mode": "complet",
+  "module": "connaissances_k",
+  "options": [],
+  "usage": "normal",
+  "version": "k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(3a6e52b31ebfe78dc59ca90cdeca6b1fe7d11b63d52bc67d2ba2f064d9088596)"
+ },
+ "preference": {
+  "index": {
+   "code": "07e9c727474c08a0c9e0b2e37bdbc9af3a654fe88c6f851a232bdda7ab935fac",
+   "convention_noeuds": "wn30_pos_offset",
+   "definition": 1,
+   "fichier": "rangs_sens.pl",
+   "parametres": {
+    "casse": "exacte",
+    "cle": "cle_recherche",
+    "correspondance_anglaise": "minuscules",
+    "minimum": "plus_petit_numero_puis_lemme",
+    "pos_dbnary": {
+     "a": [
+      "adjective"
+     ],
+     "n": [
+      "noun",
+      "properNoun"
+     ],
+     "r": [
+      "adverb"
+     ],
+     "v": [
+      "verb"
+     ]
+    },
+    "rang": "numero_de_sens_wordnet30"
+   },
+   "ressources": [
+    {
+     "fichiers": [
+      {
+       "nom": "data.adj",
+       "sha256": "f24b635368be441501c9b8001e9271fd3b30b203f00d91e332979e6f8fe35646"
+      },
+      {
+       "nom": "data.adv",
+       "sha256": "e66dbbda0e0359e41b7f225bff71dd0c263dc7c66c1b61abc9ba334973d92979"
+      },
+      {
+       "nom": "data.noun",
+       "sha256": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc"
+      },
+      {
+       "nom": "data.verb",
+       "sha256": "7fff397e93b4fb152fdaee116747cf1c40d7badedccb4b63f5503e8e962d9102"
+      },
+      {
+       "nom": "index.sense",
+       "sha256": "68b3a468cddfd8e92134b9b0624339a02a1b837159243c297c5f138a3d618392"
+      }
+     ],
+     "nom": "wordnet30",
+     "sha256": "136d40eb22573b94327c9e35202af3cb8cc026198ed8fee074d0e9d83294453e",
+     "version": "3.0"
+    },
+    {
+     "fichiers": [
+      {
+       "nom": "fr_dbnary_lime.ttl.bz2",
+       "sha256": "d8a7a058ca65c42f9d864e3274243f64a3e5ed5259c7a7163558993b0bb9af8b"
+      },
+      {
+       "nom": "fr_dbnary_ontolex.ttl.bz2",
+       "sha256": "405ede1470335cc53c623604e98a015c80b6e06b6a5fb5c7429d1368cbe31278"
+      }
+     ],
+     "nom": "dbnary_fr",
+     "sha256": "b8356ba29310ed91d7af26f1bbf85e68a2b9f6e01870102f31bd269a1c248c8a",
+     "version": "extraction du dump Wiktionnaire fr 20261101 (fichiers du 11/11/2026)"
+    }
+   ],
+   "sha256": "15944d9e159b3e820e82088209134afbd92520c6181d2f732d8f369c5b5470e0"
+  },
+  "politique": "rang_traduction_cumule",
+  "version": 1
+ },
+ "morceaux": [
+  {
+   "morceau": "en_indetermine",
+   "debut": 1797716370.1853163,
+   "fin": 1797716490.74208,
+   "duree_s": 120.55676364898682
+  },
+  {
+   "morceau": "fr_positif",
+   "debut": 1797716570.9327576,
+   "fin": 1797717611.9201741,
+   "duree_s": 1040.9874165058136
+  },
+  {
+   "morceau": "fr_negatif",
+   "debut": 1797717681.7889364,
+   "fin": 1797718956.8325207,
+   "duree_s": 1275.0435843467712
+  },
+  {
+   "morceau": "fr_indetermine",
+   "debut": 1797719028.5658364,
+   "fin": 1797720781.8984585,
+   "duree_s": 1753.332622051239
+  }
+ ],
+ "duree_cumulee_des_morceaux_s": 4189.920386552811
+}

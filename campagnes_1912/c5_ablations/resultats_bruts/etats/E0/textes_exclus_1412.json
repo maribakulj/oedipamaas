@@ -1,0 +1,58 @@
+[
+ {
+  "langue": "fr",
+  "type_de_texte": "indetermine",
+  "fiche": 28,
+  "statut_14_12": "interrompu",
+  "statut_rejeu_E0": "absent"
+ },
+ {
+  "langue": "fr",
+  "type_de_texte": "indetermine",
+  "fiche": 42,
+  "statut_14_12": "interrompu",
+  "statut_rejeu_E0": "interrompu"
+ },
+ {
+  "langue": "fr",
+  "type_de_texte": "indetermine",
+  "fiche": 70,
+  "statut_14_12": "interrompu",
+  "statut_rejeu_E0": "interrompu"
+ },
+ {
+  "langue": "fr",
+  "type_de_texte": "indetermine",
+  "fiche": 84,
+  "statut_14_12": "interrompu",
+  "statut_rejeu_E0": "absent"
+ },
+ {
+  "langue": "fr",
+  "type_de_texte": "indetermine",
+  "fiche": 200,
+  "statut_14_12": "interrompu",
+  "statut_rejeu_E0": "interrompu"
+ },
+ {
+  "langue": "fr",
+  "type_de_texte": "negatif",
+  "fiche": 126,
+  "statut_14_12": "interrompu",
+  "statut_rejeu_E0": "interrompu"
+ },
+ {
+  "langue": "fr",
+  "type_de_texte": "negatif",
+  "fiche": 142,
+  "statut_14_12": "interrompu",
+  "statut_rejeu_E0": "absent"
+ },
+ {
+  "langue": "fr",
+  "type_de_texte": "positif",
+  "fiche": 156,
+  "statut_14_12": "interrompu",
+  "statut_rejeu_E0": "interrompu"
+ }
+]

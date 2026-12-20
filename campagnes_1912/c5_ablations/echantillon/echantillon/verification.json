@@ -1,0 +1,460 @@
+{
+ "reemplois_coherents_avec_tirage": {
+  "ok": true,
+  "detail": null
+ },
+ "reemplois_sont_des_couples_du_1412": {
+  "ok": true,
+  "detail": null
+ },
+ "reemplois_ont_une_reference": {
+  "ok": true,
+  "detail": null
+ },
+ "couples_a_placer_distincts": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_nombre_d_elements_attendu": {
+  "ok": true,
+  "detail": {
+   "feuille": 235,
+   "attendu": 235
+  }
+ },
+ "fr_cles_de_tete_attendues": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_cles_identiques_tous_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_ids_hex8_uniques_et_distincts_du_1412": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_ids_dans_la_cle_et_langue": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_entete_identique_au_1412": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "fr_aucune_valeur_de_la_cle_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "fr_aucun_motif_de_signature_dans_les_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_couples_de_la_cle_presents_une_fois": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_position_independante_de_strate_S1": {
+  "ok": true,
+  "detail": {
+   "z": 0.362,
+   "n": [
+    110,
+    125
+   ]
+  }
+ },
+ "fr_id_independant_de_strate_S1": {
+  "ok": true,
+  "detail": {
+   "z": 2.077
+  }
+ },
+ "fr_position_independante_de_phase_2": {
+  "ok": true,
+  "detail": {
+   "z": -0.045,
+   "n": [
+    75,
+    160
+   ]
+  }
+ },
+ "fr_id_independant_de_phase_2": {
+  "ok": true,
+  "detail": {
+   "z": 1.964
+  }
+ },
+ "fr_position_independante_de_a_pref_rang": {
+  "ok": true,
+  "detail": {
+   "z": 1.35,
+   "n": [
+    71,
+    164
+   ]
+  }
+ },
+ "fr_id_independant_de_a_pref_rang": {
+  "ok": true,
+  "detail": {
+   "z": -0.286
+  }
+ },
+ "fr_position_independante_de_a_pref_historique": {
+  "ok": true,
+  "detail": {
+   "z": 1.075,
+   "n": [
+    37,
+    198
+   ]
+  }
+ },
+ "fr_id_independant_de_a_pref_historique": {
+  "ok": true,
+  "detail": {
+   "z": -0.464
+  }
+ },
+ "fr_position_independante_de_a_lex": {
+  "ok": true,
+  "detail": {
+   "z": -0.279,
+   "n": [
+    62,
+    173
+   ]
+  }
+ },
+ "fr_id_independant_de_a_lex": {
+  "ok": true,
+  "detail": {
+   "z": 1.951
+  }
+ },
+ "fr_position_independante_de_classe_commun": {
+  "ok": true,
+  "detail": {
+   "z": 1.019,
+   "n": [
+    135,
+    100
+   ]
+  }
+ },
+ "fr_id_independant_de_classe_commun": {
+  "ok": true,
+  "detail": {
+   "z": -0.838
+  }
+ },
+ "fr_position_independante_de_classe_perdu": {
+  "ok": true,
+  "detail": {
+   "z": 0.106,
+   "n": [
+    50,
+    185
+   ]
+  }
+ },
+ "fr_id_independant_de_classe_perdu": {
+  "ok": true,
+  "detail": {
+   "z": 0.917
+  }
+ },
+ "fr_position_independante_de_classe_gagne": {
+  "ok": true,
+  "detail": {
+   "z": -1.336,
+   "n": [
+    50,
+    185
+   ]
+  }
+ },
+ "fr_id_independant_de_classe_gagne": {
+  "ok": true,
+  "detail": {
+   "z": 0.096
+  }
+ },
+ "fr_caracteristiques_visibles_par_classe_descriptif": {
+  "commun": {
+   "n": 135,
+   "longueur_texte_moy": 122.6,
+   "nb_ancetres_moy": 4.4
+  },
+  "perdu": {
+   "n": 50,
+   "longueur_texte_moy": 112.4,
+   "nb_ancetres_moy": 4.4
+  },
+  "gagne": {
+   "n": 50,
+   "longueur_texte_moy": 156.5,
+   "nb_ancetres_moy": 4.36
+  }
+ },
+ "fr_md_contient_tous_les_ids_dans_le_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "en_nombre_d_elements_attendu": {
+  "ok": true,
+  "detail": {
+   "feuille": 98,
+   "attendu": 98
+  }
+ },
+ "en_cles_de_tete_attendues": {
+  "ok": true,
+  "detail": null
+ },
+ "en_cles_identiques_tous_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "en_ids_hex8_uniques_et_distincts_du_1412": {
+  "ok": true,
+  "detail": null
+ },
+ "en_ids_dans_la_cle_et_langue": {
+  "ok": true,
+  "detail": null
+ },
+ "en_entete_identique_au_1412": {
+  "ok": true,
+  "detail": null
+ },
+ "en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "en_aucune_valeur_de_la_cle_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "en_aucun_motif_de_signature_dans_les_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "en_couples_de_la_cle_presents_une_fois": {
+  "ok": true,
+  "detail": null
+ },
+ "en_position_independante_de_strate_S1": {
+  "ok": true,
+  "detail": {
+   "z": -1.713,
+   "n": [
+    60,
+    38
+   ]
+  }
+ },
+ "en_id_independant_de_strate_S1": {
+  "ok": true,
+  "detail": {
+   "z": -1.152
+  }
+ },
+ "en_position_independante_de_phase_2": {
+  "ok": true,
+  "detail": {
+   "z": 0.652,
+   "n": [
+    19,
+    79
+   ]
+  }
+ },
+ "en_id_independant_de_phase_2": {
+  "ok": true,
+  "detail": {
+   "z": 1.424
+  }
+ },
+ "en_position_independante_de_a_pref_rang": {
+  "ok": true,
+  "detail": {
+   "z": 0.325,
+   "n": [
+    40,
+    58
+   ]
+  }
+ },
+ "en_id_independant_de_a_pref_rang": {
+  "ok": true,
+  "detail": {
+   "z": 0.029
+  }
+ },
+ "en_position_independante_de_a_pref_historique": {
+  "ok": true,
+  "detail": {
+   "z": 0.415,
+   "n": [
+    23,
+    75
+   ]
+  }
+ },
+ "en_id_independant_de_a_pref_historique": {
+  "ok": true,
+  "detail": {
+   "z": -0.549
+  }
+ },
+ "en_position_independante_de_classe_commun": {
+  "ok": true,
+  "detail": {
+   "z": -0.044,
+   "n": [
+    78,
+    20
+   ]
+  }
+ },
+ "en_id_independant_de_classe_commun": {
+  "ok": true,
+  "detail": {
+   "z": 1.772
+  }
+ },
+ "en_independance_classe_perdu_non_testee": {
+  "raison": "groupe de moins de 5 éléments",
+  "n": [
+   0,
+   98
+  ]
+ },
+ "en_position_independante_de_classe_gagne": {
+  "ok": true,
+  "detail": {
+   "z": 0.044,
+   "n": [
+    20,
+    78
+   ]
+  }
+ },
+ "en_id_independant_de_classe_gagne": {
+  "ok": true,
+  "detail": {
+   "z": -1.772
+  }
+ },
+ "en_caracteristiques_visibles_par_classe_descriptif": {
+  "commun": {
+   "n": 78,
+   "longueur_texte_moy": 91.6,
+   "nb_ancetres_moy": 4.38
+  },
+  "gagne": {
+   "n": 20,
+   "longueur_texte_moy": 74.7,
+   "nb_ancetres_moy": 4.25
+  }
+ },
+ "en_md_contient_tous_les_ids_dans_le_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "ids_uniques_entre_langues": {
+  "ok": true,
+  "detail": null
+ },
+ "reemplois_absents_des_feuilles_par_texte_et_notation": {
+  "ok": true,
+  "detail": null
+ },
+ "reemplois_absents_des_feuilles_par_id": {
+  "ok": true,
+  "detail": null
+ },
+ "reemplois_absents_de_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "cle_marque_non_reemploi": {
+  "ok": true,
+  "detail": null
+ },
+ "effectifs_par_cellule_egaux_aux_quotas": {
+  "ok": true,
+  "detail": null
+ },
+ "chaque_cellule_non_vide_est_representee": {
+  "ok": true,
+  "detail": null
+ },
+ "somme_des_poids_egale_effectif_de_cellule": {
+  "ok": true,
+  "detail": null
+ },
+ "cle_poids_egal_poids_du_tirage": {
+  "ok": true,
+  "detail": null
+ },
+ "tires_dans_la_population_avec_memes_attributs": {
+  "ok": true,
+  "detail": null
+ },
+ "tires_distincts": {
+  "ok": true,
+  "detail": null
+ },
+ "classe_strate_conformes_aux_regles": {
+  "ok": true,
+  "detail": null
+ },
+ "phases_1_ou_2_seulement": {
+  "ok": true,
+  "detail": null
+ },
+ "tirage_commence_par_la_phase_1": {
+  "ok": true,
+  "detail": null
+ },
+ "complement_seulement_dans_les_cellules_commun": {
+  "ok": true,
+  "detail": null
+ },
+ "complement_dans_le_plafond_d_escalade": {
+  "ok": true,
+  "detail": null
+ },
+ "sous_cellules_commun_nombre_attendu": {
+  "ok": true,
+  "detail": null
+ },
+ "sous_cellules_effectif_15_ou_toute_la_sous_cellule_ou_phase_1": {
+  "ok": true,
+  "detail": null
+ },
+ "sous_cellules_effectifs_conformes_aux_tires": {
+  "ok": true,
+  "detail": null
+ },
+ "motif_conforme_aux_filtres_de_la_population": {
+  "ok": true,
+  "detail": null
+ },
+ "sous_cellules_couvrent_exactement_les_cellules_commun_de_la_population": {
+  "ok": true,
+  "detail": null
+ },
+ "cle_porte_la_phase_et_les_filtres": {
+  "ok": true,
+  "detail": null
+ }
+}
