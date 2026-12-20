@@ -144,7 +144,7 @@ preparer_t1t2 :-
 usage(Texte) :-
     Texte = "usage : swipl oedipamaas/socle/commande.pl --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)
          [--genre G] [--raisonneur noyau|historique-t1t2] [--k historique|DOSSIER [--k-convention d30] [--k-essai]]
-         [--budget N] [--delai-ms N] [--diagnostic] [--strict] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
+         [--budget N] [--delai-ms N] [--diagnostic] [--strict] [--experience passe_narratif] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
        swipl oedipamaas/socle/commande.pl --aide | --version
   --base BASE          le dossier de la base compilée (obligatoire)
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
@@ -176,11 +176,16 @@ usage(Texte) :-
   --strict             le mode strict, pour tout le lot (le noyau seulement) : un document de genre `inconnu` est lu comme un genre non descriptif
                        (l'ancrage dans l'image est requis), sans refus ; l'option de document `options.strict` (booléen) l'emporte. La ligne dit
                        le genre effectif, l'ancrage et le mode (`lecture`)
+  --experience E       une expérience du lecteur, DÉSACTIVÉE par défaut (le noyau seulement) ; la seule : passe_narratif (étude E2 : avec l'ancrage par
+                       construction, une proposition au passé fini non rattachée à l'image est `non_ancre` ; règle exacte en tête de la section « Le passé
+                       narratif » de interpretation.pl). Sans effet, avec mention (lecture.experience.appliquee: false), sur un document au genre qui
+                       requiert déjà l'ancrage (cartel, notice, savant, inconnu strict). Quand elle est demandée, chaque ligne dit `lecture.experience` et
+                       versions.reglages.experience. Sans l'option, la sortie ne change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
-options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference]).
+options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference, experience]).
 options_booleennes([diagnostic, strict, aide, version, 'k-essai']).
 
 % analyser_argv(+Argv, -Opts) : un dict ; une option inconnue, sans valeur ou invalide lève usage(format(Fmt, Args))
@@ -233,12 +238,26 @@ valider_options(O) :-
     -> throw(usage(format("--genre : ~w (reçu : ~w)", [Gs, G]))) ; true ),
     valider_options_preference(O),
     valider_options_strict(O),
+    valider_options_experience(O),
     valider_options_k(O).
 
 % --strict : le noyau seulement (la baseline lit sans genre ni ancrage : aucune option sans effet)
 valider_options_strict(O) :-
     (   get_dict(strict, O, true), get_dict(raisonneur, O, 'historique-t1t2')
     ->  throw(usage(format("--strict ne vaut que pour le noyau : la baseline n'a pas de lecture par genre", [])))
+    ;   true
+    ).
+
+% --experience : une expérience connue (passe_narratif), le noyau seulement (la baseline n'a pas de lecture par genre : aucune option sans effet)
+valider_options_experience(O) :-
+    (   get_dict(experience, O, E)
+    ->  (   E == passe_narratif -> true
+        ;   throw(usage(format("--experience : passe_narratif est la seule expérience (reçu : ~w)", [E])))
+        ),
+        (   get_dict(raisonneur, O, 'historique-t1t2')
+        ->  throw(usage(format("--experience ne vaut que pour le noyau : la baseline n'a pas de lecture par genre", [])))
+        ;   true
+        )
     ;   true
     ).
 
@@ -318,6 +337,7 @@ executer(Opts, Code) :-
     ( get_dict(delai_ms, Opts, Dn) -> atom_number(Dn, Delai) ; delai_par_defaut(Delai) ),
     ( get_dict(diagnostic, Opts, true) -> Diag = true ; Diag = false ),
     ( get_dict(strict, Opts, true) -> Strict = true ; Strict = false ),
+    ( get_dict(experience, Opts, Xp) -> true ; Xp = aucune ),
     ( get_dict(texte, Opts, Texte), Texte \== '' -> Mode = texte(Texte)
     ; get_dict(entree, Opts, E), get_dict(sortie, Opts, S) -> Mode = lot(E, S)
     ; echec_d_usage("--texte, ou --entree et --sortie, est requis", [])
@@ -328,7 +348,7 @@ executer(Opts, Code) :-
     ( Raisonneur == noyau -> choisir_k(Opts, KInfo) ; KInfo = aucun ),
     ( get_dict(preference, Opts, Pref) -> true ; Pref = historique ),
     catch(catch(( preparer_la_preference(Raisonneur, Pref, Base, PrefDesc),
-                  Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, strict: Strict, k: KInfo,
+                  Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, strict: Strict, experience: Xp, k: KInfo,
                             preference: Pref, preference_desc: PrefDesc},
                   lancer(Mode, L, Ctx, Code) ),
                 error(existence_error(reglage, Nom), _),
@@ -972,9 +992,11 @@ reglages(Ctx, Reglages) :-
     % l'index accepté par dérogation (OEDIPAMAAS_INDEX_PERIME=accepter) marque chaque résultat ; absent sinon (champ facultatif) :
     % la chaîne des requêtes et l'index des rangs (la politique de préférence), réunis
     findall(M, ( member(Cle, [index_perime, index_rangs_perime]), nb_current(Cle, M), M \== aucun ), Marques),
-    (   Marques == [] -> Reglages = R0
-    ;   atomic_list_concat(Marques, ' ; ', Marque0), atom_string(Marque0, Marque), Reglages = R0.put(index_perime, Marque)
-    ).
+    (   Marques == [] -> Reglages1 = R0
+    ;   atomic_list_concat(Marques, ' ; ', Marque0), atom_string(Marque0, Marque), Reglages1 = R0.put(index_perime, Marque)
+    ),
+    % l'expérience du lecteur (--experience), déclarée seulement quand elle est demandée (champ facultatif)
+    (   experience_demandee(Ctx, Xp) -> atom_string(Xp, XpS), Reglages = Reglages1.put(experience, XpS) ; Reglages = Reglages1 ).
 
 % les règles du chemin du noyau : l'empreinte des sources du lecteur, du noyau, du vérificateur et de la commande, et celle
 % de l'index des requêtes compilées de la base (qui n'a pas de manifeste)
@@ -1236,9 +1258,13 @@ options_de_lecture(Ctx, Doc, G, Os) :-
     get_dict(genre, Doc, G0), genre_de_lecture(Ctx, G0, G),
     mode_strict(Ctx, Doc, Strict),
     interpretation:ancrage_du_genre(G, Strict, A),
-    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os = [ancrage(A), recit_rapporte(true), variante_ancrage(v2)]
-    ;   Os = [ancrage(A), recit_rapporte(true)]
-    ).
+    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os0 = [ancrage(A), recit_rapporte(true), variante_ancrage(v2)]
+    ;   Os0 = [ancrage(A), recit_rapporte(true)]
+    ),
+    (   experience_demandee(Ctx, Xp) -> append(Os0, [experience(Xp)], Os) ; Os = Os0 ).
+
+% l'expérience du lecteur demandée par la commande (--experience) ; échoue sans elle (le contexte d'un appel sans commande n'en a pas)
+experience_demandee(Ctx, Xp) :- get_dict(experience, Ctx, Xp), Xp \== aucune.
 
 % le mode strict du document : son option `strict` l'emporte sur celle de la commande (--strict) ; non strict par défaut
 mode_strict(Ctx, Doc, Strict) :-
@@ -1250,11 +1276,18 @@ mode_strict(Ctx, Doc, Strict) :-
 % lecture (protocole 1.5) : {genre, ancrage, strict, marqueurs_sans_portee} de la ligne d'un document du noyau qui a un texte de figure
 % marqueurs_sans_portee : compté par la lecture du document (calcul_noyau_/7). Si cette lecture n'a pas abouti (interrompue par le délai pendant la phase de lecture :
 % la ligne n'a aucun code), le compte est refait ici, sur la même analyse, sans délai : une lecture est déterministe, et la ligne ne dit jamais 0 faute de savoir.
-lecture_du_document(Ctx, Doc, A, _{genre: GS, ancrage: AS, strict: Strict, marqueurs_sans_portee: N}) :-
+% experience (facultatif, seulement si --experience est demandée) : {nom, appliquee} ; appliquee est faux quand l'ancrage est déjà requis (l'expérience est ignorée)
+lecture_du_document(Ctx, Doc, A, Lec) :-
     options_de_lecture(Ctx, Doc, G, Os), memberchk(ancrage(An), Os),
     mode_strict(Ctx, Doc, Strict),
     atom_string(G, GS), atom_string(An, AS),
-    marqueurs_sans_portee_du_document(Ctx, Doc, A, N).
+    marqueurs_sans_portee_du_document(Ctx, Doc, A, N),
+    Lec0 = _{genre: GS, ancrage: AS, strict: Strict, marqueurs_sans_portee: N},
+    (   memberchk(experience(Xp), Os)
+    ->  atom_string(Xp, XpS), ( An == par_construction -> Appl = true ; Appl = false ),
+        Lec = Lec0.put(experience, _{nom: XpS, appliquee: Appl})
+    ;   Lec = Lec0
+    ).
 
 marqueurs_sans_portee_du_document(Ctx, Doc, A, N) :-
     (   nb_current(marqueurs_sans_portee, document(Id, N0)), Id == Doc.id -> N = N0

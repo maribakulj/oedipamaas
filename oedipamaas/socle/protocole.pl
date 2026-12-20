@@ -476,7 +476,7 @@ versions_noyau(D, Ch, X, E) :-
 % les réglages : le délai, le budget et la garde sont toujours donnés ; la garde vaut 2 * delai_ms + 5000 (4e précision) ;
 % les autres réglages qui changent la sortie (E10) sont facultatifs
 c_reglages(Ch, R, E) :-
-    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime], E).
+    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience], E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, delai_doux, c_delai_doux, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, refonte, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, genre_par_defaut, genre_ch, E).
@@ -494,6 +494,8 @@ c_reglages(Ch, R, E) :- enfant(Ch, R, sens_en, t_chaine, E).
 % index_perime : présent seulement si la commande a servi un index que le code chargé n'a pas compilé (OEDIPAMAAS_INDEX_PERIME=accepter) ;
 % la chaîne dit pourquoi (oedipamaas.pl, controler_index_requetes/1)
 c_reglages(Ch, R, E) :- enfant(Ch, R, index_perime, t_chaine, E).
+% experience : présent seulement si la commande a reçu --experience (expérience du lecteur, désactivée par défaut) ; le nom de l'expérience
+c_reglages(Ch, R, E) :- enfant(Ch, R, experience, t_vocabulaire_chaines(["passe_narratif"]), E).
 genre_ch(Ch, X, E) :- genres(Gs), t_vocabulaire(Gs, Ch, X, E).
 % le délai doux : transmis au noyau (échéance de satisfaire_lot/5), ou aucun (la baseline : interruption dure)
 c_delai_doux(Ch, X, E) :- t_vocabulaire_chaines(["noyau", "aucun"], Ch, X, E).
@@ -1108,13 +1110,20 @@ c_lecture(D, Ch, X, E) :-
     ;   noeud(D, raisonneur, "historique-t1t2") -> err(Ch, "la baseline n'a pas de lecture par genre", E)
     ;   \+ noeud(D, erreur, null) -> err(Ch, "une ligne en erreur n'a pas de lecture : rien n'y a été conclu", E)
     ;   noeud(D, figure, _) -> err(Ch, "un document sans description n'a pas de lecture : rien n'a été lu", E)
-    ;   objet(Ch, X, [genre, ancrage, strict, marqueurs_sans_portee], [], E)
+    ;   objet(Ch, X, [genre, ancrage, strict, marqueurs_sans_portee], [experience], E)
     ;   enfant(Ch, X, genre, t_vocabulaire_chaines(["cartel", "notice", "description", "savant", "inconnu"]), E)
     ;   enfant(Ch, X, ancrage, t_vocabulaire_chaines(["requis", "par_construction"]), E)
     ;   enfant(Ch, X, strict, t_bool, E)
     ;   enfant(Ch, X, marqueurs_sans_portee, entier_positif_ou_nul, E)
+    ;   enfant(Ch, X, experience, c_lecture_experience, E)
     ;   is_dict(X), noeud(X, genre, G), noeud(X, ancrage, A), noeud(X, strict, S),
         lecture_incoherente(G, A, S, Msg), err(Ch, Msg, E)
+    ).
+% experience (facultatif ; seulement si la commande a reçu --experience) : {nom, appliquee} ; appliquee est faux quand l'ancrage est déjà requis (expérience ignorée)
+c_lecture_experience(Ch, X, E) :-
+    (   objet(Ch, X, [nom, appliquee], [], E)
+    ;   enfant(Ch, X, nom, t_vocabulaire_chaines(["passe_narratif"]), E)
+    ;   enfant(Ch, X, appliquee, t_bool, E)
     ).
 lecture_incoherente("description", A, _, "le genre description est ancré par construction") :- A \== "par_construction".
 lecture_incoherente(G, A, _, "les genres cartel, notice et savant demandent l'ancrage") :- memberchk(G, ["cartel", "notice", "savant"]), A \== "requis".
