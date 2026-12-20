@@ -1,0 +1,15 @@
+{"qid":"Q9100010","notation":"11H(ANTHONY ABBOT)","langue":"fr","libelle":"Antoine","type":"alias"}
+{"qid":"Q9100010","notation":"11H(ANTHONY ABBOT)","langue":"en","libelle":"Anthony","type":"alias"}
+{"qid":"Q9100011","notation":"11H(ANTHONY OF PADUA)","langue":"fr","libelle":"Antoine","type":"alias"}
+{"qid":"Q9100011","notation":"11H(ANTHONY OF PADUA)","langue":"en","libelle":"Anthony","type":"alias"}
+{"qid":"Q9300010","notation":"11H(LUKE)","langue":"fr","libelle":"Luc","type":"alias","classes":["Q5"]}
+{"qid":"Q9300001","notation":"71C127","langue":"fr","libelle":"Venue au monde du fils d'Abraham","type":"label","classes":["Q9200101"]}
+{"qid":"Q9300001","notation":"71C127","langue":"en","libelle":"Coming into the world of Abraham's son","type":"alias","classes":["Q9200101"]}
+{"qid":"Q9300002","notation":"71C127","langue":"fr","libelle":"Épisode sans classe","type":"label"}
+{"qid":"Q9300003","notation":"71C127","langue":"fr","libelle":"Épisode à classes vides","type":"label","classes":[]}
+{"qid":"Q9300004","notation":"71B42","langue":"fr","libelle":"Épisode d'une classe étrangère","type":"label","classes":["Q9200200"]}
+{"qid":"Q9300005","notation":"71B42","langue":"fr","libelle":"Épisode sujet et peinture","type":"label","classes":["Q9200101","Q3305213"]}
+{"qid":"Q9300006","notation":"71Q61","langue":"fr","libelle":"Épisode à classes mêlées","type":"label","classes":["Q9200200","Q9200101"]}
+{"qid":"Q9300007","notation":"94C113","langue":"fr","libelle":"Épisode sujet et œuvre du fichier","type":"label","classes":["Q9200101","Q9200300"]}
+{"qid":"Q9300008","notation":"97D5","langue":"fr","libelle":"Épisode d'une sous-classe de sujet","type":"label","classes":["Q9200102"]}
+{"qid":"Q9300009","notation":"71C999","langue":"fr","libelle":"Épisode fantôme sans classe","type":"label"}

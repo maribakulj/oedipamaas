@@ -1,0 +1,111 @@
+/*  Le chargement de la table des sujets (table_sujets.pl + table_sujets.manifeste.json, docs/CANAL_SUJETS.md, § 3).
+
+    charger_table(+Dossier) : lit les deux fichiers, vérifie que l'empreinte du manifeste est celle du fichier lu (une table dont le
+    manifeste ne la décrit pas est refusée : erreur), puis indexe chaque libellé par sa forme normalisée (normalisation_declaree.pl,
+    appliquée aux libellés de la table comme à la déclaration). Une table vide (aucun libellé) est acceptée si elle est cohérente avec
+    son manifeste : toute déclaration y est alors non_resolu (X0 rejoue le canal sur une table vide). Un fichier absent, un terme
+    inattendu, un manifeste incomplet ou incohérent sont des erreurs.
+
+    Après le chargement :
+      entree_de_forme(?Forme, ?Entree)       Entree = e(Source, Id, Langue, Libelle, Notation) : Source : iconclass | wikidata ;
+                                             Id : la notation (L1) ou le QID (L2) ; Langue : fr | en ; Libelle : la chaîne d'origine
+      cle_de_personnage(?FormePliee, ?Notation, ?Cle)   la clé d'une notation 11H(CLE) / 11HH(CLE) : FormePliee = la clé normalisée (§ 4)
+                                             puis pliée (minuscules, accents ôtés : normalisation_declaree:plier_accents/2) ; Cle : la
+                                             clé telle qu'écrite par Iconclass. Une clé n'a pas de langue : la provenance d'une égalité
+                                             avec elle porte la langue de la déclaration (§ 7 ter, D2), jamais « mul »
+      reference_de_notation(?Cle, ?Chap, ?Vers, ?Notation, ?Langue, ?Libelle)
+      notation_personnage(?Notation)
+      info_table(-Info)                      Info = info(ShaTable, EmpreinteExclusions, NbL1, NbL2)
+    Le manifeste exigé : type « table_sujets », table.sha256, exclusions.empreinte (64 hexadécimaux) ; si comptes.libelles_l1 et
+    comptes.libelles_l2 y sont, ils doivent égaler les comptes du fichier. */
+:- module(canal_sujets_table,
+          [ charger_table/1, entree_de_forme/2, cle_de_personnage/3, reference_de_notation/6, notation_personnage/1, info_table/1,
+            notation_est_personnage/1 ]).
+:- encoding(utf8).
+:- use_module(library(json)).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(error)).
+:- use_module(library(pcre)).
+:- use_module(commun).
+:- use_module(normalisation_declaree).
+
+:- dynamic entree_/2, cle_perso_/3, ref_not_/6, perso_/1, info_/4.
+
+notation_est_personnage(N) :- atom(N), re_match("^11HH?\\([^()]+\\)$", N), \+ sub_atom(N, _, _, _, '(...)').
+
+entree_de_forme(F, E) :- entree_(F, E).
+cle_de_personnage(F, N, Cle) :- cle_perso_(F, N, Cle).
+reference_de_notation(C, Ch, V, N, L, Lib) :- ref_not_(C, Ch, V, N, L, Lib).
+notation_personnage(N) :- perso_(N).
+info_table(info(S, X, A, B)) :- info_(S, X, A, B), !.
+
+charger_table(Dossier) :-
+    must_be(atom, Dossier),
+    (   exists_directory(Dossier) -> true ; existence_error(directory, Dossier) ),
+    directory_file_path(Dossier, 'table_sujets.pl', FT),
+    directory_file_path(Dossier, 'table_sujets.manifeste.json', FM),
+    (   exists_file(FT) -> true ; existence_error(file, FT) ),
+    (   exists_file(FM) -> true ; existence_error(file, FM) ),
+    lire_manifeste(FM, M),
+    sha256_fichier(FT, Sha),
+    get_dict(table, M, TM), get_dict(sha256, TM, ShaM),
+    (   ShaM == Sha -> true
+    ;   throw(error(domain_error(table_conforme_au_manifeste, FT),
+                    context(charger_table/1, "l'empreinte du fichier ne vaut pas celle du manifeste")))
+    ),
+    retractall(entree_(_, _)), retractall(cle_perso_(_, _, _)), retractall(ref_not_(_, _, _, _, _, _)),
+    retractall(perso_(_)), retractall(info_(_, _, _, _)),
+    setup_call_cleanup(open(FT, read, S, [encoding(utf8)]), lire_faits(S, FT, 0, NL1, 0, NL2), close(S)),
+    verifier_comptes(M, NL1, NL2),
+    string_concat_exclusions(M, Emp),
+    assertz(info_(Sha, Emp, NL1, NL2)).
+
+lire_manifeste(FM, M) :-
+    setup_call_cleanup(open(FM, read, S, [encoding(utf8)]), catch(json_read_dict(S, M0, []), E, throw(error(syntax_error(manifeste_json), context(charger_table/1, E)))), close(S)),
+    (   is_dict(M0), get_dict(type, M0, "table_sujets"), get_dict(table, M0, T), is_dict(T), get_dict(sha256, T, Sh), hexa64(Sh),
+        get_dict(exclusions, M0, X), is_dict(X), get_dict(empreinte, X, Ex), hexa64(Ex)
+    ->  M = M0
+    ;   throw(error(domain_error(manifeste_de_table, FM), context(charger_table/1, 'type, table.sha256 et exclusions.empreinte sont exigés')))
+    ).
+
+hexa64(S) :- string(S), re_match("^[0-9a-f]{64}$", S).
+
+string_concat_exclusions(M, Emp) :- Emp = M.exclusions.empreinte.
+
+verifier_comptes(M, NL1, NL2) :-
+    (   get_dict(comptes, M, C), is_dict(C)
+    ->  (   get_dict(libelles_l1, C, N1), N1 \== NL1 -> throw(error(domain_error(comptes_conformes_au_manifeste, libelles_l1), context(charger_table/1, N1-NL1))) ; true ),
+        (   get_dict(libelles_l2, C, N2), N2 \== NL2 -> throw(error(domain_error(comptes_conformes_au_manifeste, libelles_l2), context(charger_table/1, N2-NL2))) ; true )
+    ;   true
+    ).
+
+lire_faits(S, F, A1, N1, A2, N2) :-
+    catch(read_term(S, T, [double_quotes(string)]), E, throw(error(syntax_error(table_sujets), context(charger_table/1, F-E)))),
+    (   T == end_of_file -> N1 = A1, N2 = A2
+    ;   fait(T, F, A1, B1, A2, B2), lire_faits(S, F, B1, N1, B2, N2)
+    ).
+
+fait(table_sujets_format('1'), _, A1, A1, A2, A2) :- !.
+fait(libelle(La, Lib, N), _, A1, B1, A2, A2) :-
+    atom(La), string(Lib), atom(N), !,
+    B1 is A1 + 1,
+    indexer(iconclass, N, La, Lib, N).
+fait(libelle_wikidata(Q, La, T, Lib, N), _, A1, A1, A2, B2) :-
+    atom(Q), atom(La), memberchk(T, [label, alias]), string(Lib), atom(N), !,
+    B2 is A2 + 1,
+    indexer(wikidata, Q, La, Lib, N).
+fait(personnage(N, Cle), _, A1, A1, A2, A2) :-
+    atom(N), string(Cle), notation_est_personnage(N), !,
+    assertz(perso_(N)),
+    normaliser(Cle, norm(Forme, _, _, _)),
+    (   Forme == "" -> true ; plier_accents(Forme, Plie), assertz(cle_perso_(Plie, N, Cle)) ).
+fait(reference_notation(C, Ch, V, N, La, Lib), _, A1, A1, A2, A2) :-
+    atom(C), atom(Ch), atom(V), atom(N), atom(La), string(Lib), !,
+    assertz(ref_not_(C, Ch, V, N, La, Lib)).
+fait(T, F, _, _, _, _) :-
+    throw(error(domain_error(fait_de_table, T), context(charger_table/1, F))).
+
+indexer(Source, Id, La, Lib, N) :-
+    normaliser(Lib, norm(Forme, _, _, _)),
+    (   Forme == "" -> true ; assertz(entree_(Forme, e(Source, Id, La, Lib, N))) ).
