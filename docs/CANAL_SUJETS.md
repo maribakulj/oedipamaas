@@ -164,6 +164,24 @@ table v2 est gardée telle quelle.
 - **D11 (R5 à R7).** `--requete-extrait` désigne le fichier de requête de l'extrait ; le manifeste de table en porte le chemin et le sha256 ; un test vérifie la
   liste intégrée contre le manifeste v2 de l'extrait ; les documents dont un texte est ignoré faute de genre sont
   comptés au manifeste de lot.
+- **D12 (contre-revue, N1). Personnage et référence en conflit.** L'`ambigu` de D4 dont le fondement contient
+  `nom_seul` et une référence est valide : la contrainte « notations de personnage seulement » du validateur ne vaut
+  que pour un fondement réduit à `nom_seul`.
+- **D13 (contre-revue, N2).** Un segment que l'étape « personnage » (D1, D2) reconnaît n'est jamais candidat à
+  `prefixe_de_titre` : « Helena by Rossetti », « Saint Luc par Rubens » ne désignent que le personnage, par `nom_seul`
+  avec la règle `prefixe_de_titre` notée, ou rien.
+- **D14 (contre-revue, P1). L2 par règle positive.** La fermeture par classes d'œuvre (D6) laisse surtout des œuvres
+  (éléments sans P31, séries, cycles, autels). L2 ne garde désormais qu'un élément dont une classe P31 est égale ou
+  sous-classe (P279*) d'une racine de sujet : être humain (Q5), personnage mythologique (Q4271324), personnage de
+  fiction (Q95074), divinité (Q178885), événement (Q1190554), thème artistique (Q1406161). Un élément sans P31 est
+  exclu. L'exclusion par classes d'œuvre (D6) s'applique en plus. La liste des classes de sujet rencontrées est
+  calculée d'après l'extrait seul, figée avec son empreinte et passée par `--classes-sujet FICHIER` (même format que
+  `--classes-oeuvre`) ; le manifeste écrit le fichier, l'empreinte et les comptes. Sans l'option, aucune règle positive
+  ne s'applique et le manifeste le dit.
+- **D15 (contre-revue, P2).** L'abréviation `act` est retirée de la table déclarée des références (« Othello (Act 2) ») ;
+  `acts`, `ac` et les formes françaises restent.
+- **D16 (contre-revue, R-c, R-e).** Le manifeste de table compte les éléments gardés sans P31 ; un échec ne laisse
+  aucun fichier `.partiel`.
 - **Reste noté, non corrigé (R3).** `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre
   (« … by Night »). La désignation reste sous hypothèse ; le point sera mesuré avant d'être changé.
 
