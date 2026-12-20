@@ -676,12 +676,21 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
       une personne), un infinitif ou un conjoint le sujet de son verbe gouverneur. Un sujet personne en fait une action du récit (« Moïse montre les tables de la Loi au peuple. ») : « Rubens a représenté un lion » perd son
       ancre (perte de rappel acceptée) ;
     - **un nom de pont dans une locution n'ancre rien** : « à l'image de », « en vue de », « à la figure de », « in view of », « in the image of », « in the likeness of » (liste fermée `locution_de_pont/2`) ;
-      « portrait de X » reste un pont ;
+      « portrait de X » reste un pont (son complément est ancré ; le nom de pont lui-même ne l'est pas : amendement 4 plus bas) ;
     - **« voir » / « see » au passif n'ancre que sous forme de participe sans auxiliaire ou au présent** (« vu de dos », « seen at left », « A lion is seen ») ; jamais au passé fini (« Saint Pierre fut vu à Rome »,
       « Saint Peter was seen in Rome » ; passé composé compris). Les participes « vu », « vue », « vus », « vues » que l'analyseur donne pour lemme sont lus comme « voir » (ancrage requis seulement) ;
     - **l'événement pont et son sujet œuvre sont `non_ancre`**, et rien ne se propage par les rôles de cet événement (« The painting shows a lion. » : le lion est représenté ; « painting » et « show » ne le sont pas) ;
     - **aucune propagation par une apposition**, ni par une coréférence née d'une apposition, ni par les compléments du nom d'une apposition (« Portrait de Charles Quint, vainqueur des Turcs à Tunis. » : Charles Quint est
       représenté, « vainqueur », « Turcs » et « Tunis » non).
+  - **Amendement 4 du 20/12 (réserve (c) de la revue finale ; même option `ancrage(requis)` seulement ; description, `inconnu` non strict et chemin historique inchangés) : le nom de pont lui-même
+    n'est pas figuré.** Le nom de la liste fermée `nom_de_pont/1` (« portrait », « image », « représentation », « depiction »…), hors locution, est `non_ancre` avec son complément
+    (« Portrait de Charles Quint. », « Portrait of a man. ») ou sans (« Un portrait. »), y compris quand il est lui-même le complément d'un pont verbal (« Le tableau représente un portrait de
+    X »). Il n'est ni une ancre ni une voie de propagation : ses propriétés, ses autres compléments et les rôles qui le relient à d'autres participants ne propagent rien, et la relation qui le relie
+    à son complément est `non_ancre`. Le complément (X) reste `represente`, avec ce qui s'y rattache par les voies autorisées. Une entité coréférente du nom de pont (apposition ou copule : « Roman
+    silver denarius, portrait of Augustus » : le denarius) le suit : `non_ancre`. Le nom de pont ne tire donc plus de code (« Portrait de X » : 45E, 45E1, 48A71, 82B en moins). Conséquence : un
+    conjoint du nom de pont perd l'ancre que celui-ci lui donnait (« On voit un portrait et un lion. » : le lion n'est plus représenté ; « On voit un lion et un portrait. » le reste), et un participe
+    que l'analyseur rattache au nom de pont plutôt qu'à son complément (« Portrait de saint Georges tuant le dragon. ») ne propage plus : perte de rappel, par le sens sûr. La liste fermée ne contient
+    pas « study », « étude », « figure » : ces noms ne sont pas des noms de pont (décision de l'orchestrateur attendue).
   - **ordre D-r** : les portées de M sont calculées **avant** l'ancrage ; un jeton en portée n'est jamais une ancre, et rien ne se propage par les rôles ni les relations d'une
     assertion en portée. Pour tous les genres (chemin du noyau) : un marqueur **en incise** (entre deux virgules) que l'analyseur rattache à un argument (`nsubj`, `obj`, `obl`) d'un
     prédicat ouvre la portée du prédicat, sauf si l'argument est un nom d'œuvre (« Gravure, d'après Rubens, montre un lion » : aucune portée de récit) ; un marqueur **en tête de phrase**
