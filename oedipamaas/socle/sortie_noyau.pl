@@ -8,7 +8,10 @@
                d'essai ne rend aucun code exploitable). Un atome ou une chaîne (la version seule) est admis pour les tests de
                la traduction : sans module de K, un code qui a des preuves est refusé (domain_error), puisque ses postulats et
                ses connaissances ne sont pas calculables.
-        Reglage : reglage(Budget, DelaiMs, EnRetard[, Verdicts]) : Verdicts, les verdicts du vérificateur par preuve
+        Reglage : reglage(Budget, DelaiMs, EnRetard[, Verdicts[, VerdictsMoins]]) : VerdictsMoins, les verdicts du vérificateur par preuve
+                  sous K⁻ (K privé de ses alias réfutés : alias_refutes.pl), [Empreinte-accepte|rejete(Raisons)|non_verifie], notés par la
+                  commande ; [] (formes /3 et /4) : aucun verdict K⁻ ; sans effet si K n'a aucun alias réfuté (garde C_E, docs/USAGES_SORTIE.md).
+                  Verdicts, les verdicts du vérificateur par preuve
                   (variant_sha1 de la preuve - "accepte" | "rejete"), notés par la commande autour de verificateur:verifier/5 ;
                   une preuve sans verdict noté est « non_verifie » ; une preuve notée « non_verifie » est une preuve dont la vérification
                   n'a pas été commencée parce que l'échéance du document était passée (oedipamaas.pl : on ne COMMENCE plus de
@@ -46,8 +49,9 @@
         postulats des distinctions documentaires. Avec un module de K, une réfutation à fondement documentaire sans justification relevée est
         une erreur (domain_error), jamais une liste vide ; avec un contexte de K sans module (version seule : tests de la traduction), rien
         n'est calculé et le comportement antérieur est gardé.
-      - Raisons d'inexploitabilité nouvelles (Q-A4 (a), Q-A2 (a), R2-3), dans l'ordre de exploitabilite/11, d'un code `etabli` : « K d'essai
-        (usage tests) », « hypothèse non attestée », puis « clôture postulée » (une preuve emploie un fait exhaustif(_), de désignation ou
+      - Raisons d'inexploitabilité nouvelles (Q-A4 (a), Q-A2 (a), R2-3, C_E), dans l'ordre de exploitabilite/12, d'un code `etabli` : « K d'essai
+        (usage tests) », « hypothèse non attestée », puis « alias réfuté » (garde C_E, SPEC_CE, § 3 : docs/USAGES_SORTIE.md), puis
+        « clôture postulée » (une preuve emploie un fait exhaustif(_), de désignation ou
         lexical, fondé par un postulat ; les postulats d'inclusion, de `distincts` ou d'`alias` n'y comptent pas), puis « K en mode
         attestees_seules : information incertaine masquée (vérification en mode complet requise) », puis « compilation partielle », « code
         incomplet », « document incomplet ». Le code reste rendu en entier (statut, preuves, qualification.postulats inchangés) ; il n'est plus
@@ -103,6 +107,7 @@
 :- use_module(library(yall)).
 :- use_module(protocole).
 :- use_module(renforcement, []).
+:- use_module(alias_refutes, []).
 
 % la qualification du document (E9) : dite à chaque sortie, avec le nombre de familles justifiées que lit codage.pl
 qualification_du_noyau(Q) :-
@@ -127,7 +132,7 @@ codes_vers_json(Langue, Reglage, Codes, KCtx0, sortie(Js, Ecartes, SansSuff, Com
     kctx(KCtx0, K, Version, Usage),
     must_be(list, Codes),
     ( forall(member(C, Codes), C = code(_, _, _, annexe(_, _))) -> true ; domain_error(codes_du_noyau, Codes) ),
-    Reg = r(_, _, _, Verdicts),
+    Reg = r(_, _, _, Verdicts, _),
     % un code dont la vérification n'a pas été commencée (échéance passée) est un code incomplet, non un code rejeté
     maplist(reclasser(Verdicts), Codes, Codes1),
     findall(N, member(code(N, sans_suffisante, _, _), Codes1), SansSuff0), sort(SansSuff0, SansSuffN),
@@ -152,8 +157,10 @@ diagnostic_des_codes(Codes, CompletDiag, N) :-
 
 % reglage(Budget, DelaiMs, EnRetard) ou reglage(Budget, DelaiMs, EnRetard, Verdicts) : Verdicts, les verdicts du vérificateur
 % par preuve, [Empreinte-accepte|rejete|non_verifie] (l'empreinte est variant_sha1 de la preuve) ; sans eux, aucune preuve n'est vérifiée
-reglage_complet(reglage(B, D, E), r(B, D, E, [])) :- !.
-reglage_complet(reglage(B, D, E, Vs), r(B, D, E, Vs)) :- !.
+% reglage(B, D, E, Vs, VsMoins) : VsMoins, les verdicts sous K⁻ (garde C_E) ; les formes /3 et /4 valent VsMoins = []
+reglage_complet(reglage(B, D, E), r(B, D, E, [], [])) :- !.
+reglage_complet(reglage(B, D, E, Vs), r(B, D, E, Vs, [])) :- !.
+reglage_complet(reglage(B, D, E, Vs, VsM), r(B, D, E, Vs, VsM)) :- !.
 reglage_complet(R, _) :- domain_error(reglage, R).
 
 % --- La vérification non commencée -----------------------------------------------------------------------------------------
@@ -193,7 +200,7 @@ un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
 avec_appui_lexical(P, PJ0, PJ) :-
     classe_d_une_preuve(P, Classe), atom_string(Classe, Lex), PJ = PJ0.put(appui_lexical, Lex).
 
-un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
+un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
     ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_1, St) ),
     format(string(Notation), "~w", [N]),
     compilation(N, Langue, CompSt, CompRs, Famille, CompRaw),
@@ -207,7 +214,8 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversio
     ( Ne = interrompue(_) -> CodeCompletDiag = false ; CodeCompletDiag = true ),
     cloture_postulee_du_code(K, Ps, Cloture),                                      % Q-A4 (a)
     k_masque_l_incertain(K, Kversion, Masque),                                       % Q-A2 (a), R2-3
-    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Cloture, Masque, Expl),
+    qualification_alias_refutes_du_code(K, St, Hs, Ps, VerdictsMoins, QCE),             % C_E (SPEC_CE, § 3) : lot 1, établi sans hypothèse
+    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Cloture, Masque, QCE, Expl),
     % l'interruption du code : le délai du document (le noyau l'a relevée, ou la vérification n'a pas été commencée) ou le budget
     (   ( memberchk(N, EnRetard) ; St == incomplet, Ps \== [] )
     ->  ( Ps \== [] -> Interrompu = _{delai_ms: Delai, phase: "verification"} ; Interrompu = _{delai_ms: Delai} )
@@ -226,6 +234,14 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversio
           complet: CodeComplet,
           complet_diagnostic: CodeCompletDiag,
           raisons_non_etablissement: Raisons}.
+
+% qualification_alias_refutes_du_code(+K, +St, +Hs, +Ps, +VerdictsMoins, -Q) : la garde C_E ne vaut que pour un code `etabli` sans hypothèse (lot 1) ;
+% sans module de K (version seule), aucun alias réfuté. Sur un K sans alias réfuté : aucun, sans coût.
+qualification_alias_refutes_du_code(K, St, Hs, Ps, VerdictsMoins, Q) :-
+    (   St == etabli, Hs == [], K \== none
+    ->  alias_refutes:qualification_alias_refutes(K, Ps, VerdictsMoins, Q)
+    ;   Q = aucun
+    ).
 
 % --- La qualification d'un code (NOYAU 0.4, § 7) -------------------------------------------------------------------------------
 % connaissances_non_attestees, connaissances_contestees : les faits que les hypothèses de ses preuves emploient (une hypothèse
@@ -609,14 +625,33 @@ exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Expl)
     exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, false, false, Expl).
 
 % exploitabilite/11 : Cloture (true | false) : une preuve du code emploie une clôture postulée (Q-A4 (a)) ; Masque (true | false) : K est en
-% mode attestees_seules (Q-A2 (a), R2-3). Ordre des raisons : K d'essai, hypothèse non attestée, clôture postulée, masquage, puis les autres.
-exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, _{exploitable: Exp, raison: Raison}) :-
+% mode attestees_seules (Q-A2 (a), R2-3). Ordre des raisons : K d'essai, hypothèse non attestée, alias réfuté (C_E : exploitabilite/12, `aucun` ici),
+% clôture postulée, masquage, puis les autres.
+% (avec C_E : exploitabilite/12.) Sans qualification C_E : `aucun`.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, Expl) :-
+    exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, aucun, Expl).
+
+% exploitabilite/12 : QCE, la qualification C_E du code (alias_refutes:qualification_alias_refutes/4) : aucun | independante_observee |
+% depend(N, R) | autre_motif(Raison) | incomplet(K, N, R) ; hors `aucun` et `independante_observee`, le code n'est pas exploitable, de raison
+% « alias réfuté : ... » (SPEC_CE, § 3 ; docs/USAGES_SORTIE.md). Ordre des raisons : K d'essai, hypothèse non attestée, ALIAS RÉFUTÉ (C_E),
+% clôture postulée, masquage, compilation partielle, code incomplet, document incomplet.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, QCE, _{exploitable: Exp, raison: Raison}) :-
+    must_be(callable, QCE),
+    (   memberchk(QCE, [aucun, independante_observee]) -> true
+    ;   QCE = depend(_, _) -> true
+    ;   QCE = autre_motif(_) -> true
+    ;   QCE = incomplet(_, _, _) -> true
+    ;   domain_error(qualification_alias_refutes, QCE)
+    ),
     must_be(boolean, Cloture), must_be(boolean, Masque),
     (   memberchk(St, [conditionnel, conditionnel_par_derivation]) -> Exp = false, Raison = "conditionnel"
     ;   St == etablissable -> Exp = false, raison_du_plafond(FJ, CompRs, Raison)
     ;   St \== etabli -> Exp = false, atom_string(St, Raison)
     ;   Usage == "tests" -> Exp = false, Raison = "K d'essai (usage tests) : jugements d'essai, non validés"
     ;   Hs \== [] -> Exp = false, Raison = "hypothèse non attestée"
+    ;   QCE = depend(N, R) -> Exp = false, raison_alias_refute_depend(N, R, Raison)
+    ;   QCE = autre_motif(Raison0) -> Exp = false, Raison = Raison0
+    ;   QCE = incomplet(Ex, N, R) -> Exp = false, raison_alias_refute_incomplet(Ex, N, R, Raison)
     ;   Cloture == true -> Exp = false, Raison = "clôture postulée"
     ;   Masque == true -> Exp = false, Raison = "K en mode attestees_seules : information incertaine masquée (vérification en mode complet requise)"
     ;   CompSt \== compilee -> Exp = false, Raison = "compilation partielle"
@@ -624,6 +659,12 @@ exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Clotu
     ;   DocComplet == false -> Exp = false, Raison = "document incomplet"
     ;   Exp = true, Raison = "etabli, complet, sans hypothèse, compilation complète"
     ).
+
+% les raisons C_E (SPEC_CE, § 3) : « aucune des N preuves rendues » dit les preuves RENDUES, jamais toutes les preuves possibles
+raison_alias_refute_depend(N, R, Raison) :-
+    format(string(Raison), "alias réfuté : aucune des ~d preuves rendues ne tient sans les alias réfutés (preuve indépendante non observée ; énumération des preuves non exhaustive : son absence n'est pas établie) ; alias réfutés : ~s", [N, R]).
+raison_alias_refute_incomplet(Ex, N, R, Raison) :-
+    format(string(Raison), "alias réfuté : vérification sans les alias réfutés incomplète (~d sur ~d preuves examinées) ; alias réfutés : ~s", [Ex, N, R]).
 
 % cloture_postulee_du_code(+K, +Preuves, -Bool) : Q-A4 (a) : l'une des preuves du code emploie une clôture postulée (preuve_a_cloture_postulee/2)
 cloture_postulee_du_code(K, Ps, Bool) :-

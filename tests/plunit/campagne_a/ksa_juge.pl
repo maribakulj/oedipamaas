@@ -23,7 +23,7 @@
 
     Hypothèses : `hyp(Nature, connaissance(Fait, Ref))` de l'attendu se lit `hyp(Nature, connaissance(Fait, Prov, Conditions))` avec Ref le dernier
     élément de la provenance (LISEZMOI.md d'A1) ; seules Nature et Fait sont comparées (la provenance est celle de la marque, jugée par A2).  */
-:- module(ksa_juge, [ main/0, ksa_juger/2, ksa_juger_tout/1, ksa_attendu_de/3 ]).
+:- module(ksa_juge, [ main/0, ksa_juger/2, ksa_juger_tout/1, ksa_attendu_de/3, ksa_ecart_k_k_moins/2, ksa_marques_sans_aretes/2 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(yall)).
@@ -32,6 +32,7 @@
 :- use_module(ksa_k).
 :- use_module(ksa_instances).
 :- use_module(ksa_harnais).
+:- use_module(ksa_struct).
 :- use_module('../../../oedipamaas/socle/satisfaction', []).
 
 % =====================================================================================================================
@@ -151,6 +152,73 @@ refutations(LT, LQ, G0, Q, Rs, K) :-
 
 differentiel(Res, Diff) :-
     findall(A, ( get_dict(anomalies, Res, As), member(A, As) ), Diff).
+
+% =====================================================================================================================
+% F2-P2 (comparaison de K et de K⁻) et la limite L-INC6 (AMENDEMENT_CAMPAGNE_A_V2.md, § 2.2 F2-P2, § 3.1 F8i)
+% =====================================================================================================================
+% ksa_ecart_k_k_moins(+Inst, -Ecart) : le statut du noyau sous K et sous K⁻ (les marques de K sans les arêtes d'alias non certaines réfutées, calculées sur la
+% STRUCTURE par ksa_struct:ksa_conflits/2, jamais sur une sortie), et la classe de l'écart :
+%   Ecart = egal(S)                    mêmes statuts (K sans arête réfutée : K = K⁻)
+%         | k_moins_fort(S, Sm)        K est moins fort que K⁻ : une prudence due à un alias réfuté (INC-6, D26, distinction supposée…), comptée par site
+%         | k_plus_fort(Classe, S, Sm) K est plus fort que K⁻ : un statut plus élevé dans l'ordre etablie > etablie_sous_hypotheses > autre
+%         | limite_non_couverte(l_inc6, Forme, S)   la limite déclarée que la garde ne couvre pas (voir limite_non_couverte/4), comptée à part
+%   Classe : l_inc6 pour une instance de la famille F8i (limite déclarée L-INC6, amendement du 20/12 : « le juge classe un écart de F8i comme L-INC6 ») ;
+%            limite_b5 pour une instance de F8 (la limite déclarée de B5, F-0) ; hors_limite_declaree pour toute autre famille : un écart que la spécification
+%            ne déclare pas, ESCALADE (jamais rangé dans une limite par défaut).
+% La classe suit la FAMILLE de l'instance, comme le dit l'amendement ; le mécanisme (INC-6 ou INC-5) se lit à part (ksa_struct:ksa_flags/7 de la requête).
+ksa_ecart_k_k_moins(Inst, Ecart) :-
+    get_dict(marques, Inst, Ms), ksa_struct:ksa_conflits(Ms, Cs),
+    statut_du_noyau(Inst, S),
+    (   Cs == [] -> Base = egal(S)
+    ;   ksa_marques_sans_aretes(Ms, Ms2), put_dict(marques, Inst, Ms2, Inst2), statut_du_noyau(Inst2, Sm),
+        get_dict(famille, Inst, Fam),
+        (   S == Sm -> Base = egal(S)
+        ;   rang_statut(S, R), rang_statut(Sm, Rm),
+            (   R > Rm -> classe_limite(Fam, C), Base = k_plus_fort(C, S, Sm)
+            ;   R < Rm -> Base = k_moins_fort(S, Sm)
+            ;   Base = egal_au_rang(S, Sm) ) ) ),
+    limite_non_couverte(Inst, Cs, Base, Ecart).
+
+% L-INC6 non couverte (amendement du 20/12 : la limite déclarée, 19/12 ; revue sémantique du 20/12 : X1 et X2). K et K⁻ ont le même statut `etablie`, et pourtant la
+% conclusion est à vérité vide (aucun monde admissible, lecture d'O2 : S-vraie par vacuité). Ce n'est pas un écart « K plus fort que K⁻ » : K⁻ garde le chemin réfuté
+% qui lève INC-6, et la garde C_E ne le voit pas (aucune arête réfutée, ou une preuve « indépendante » observée sous K⁻). Le juge le range à part, jamais dans
+% k_plus_fort, jamais dans egal :
+%   limite_non_couverte(l_inc6, x1, etablie)   aucune arête réfutée (K = K⁻) ; un chemin d'alias relie deux classes certainement distinctes
+%   limite_non_couverte(l_inc6, x2, etablie)   une arête réfutée, et le chemin réfuté reste dans K⁻ (V⁻ = accepte : la garde voit une preuve indépendante)
+% Conditions (structurelles, jamais lues sur une sortie) : famille f8i, mode complet, statut `etablie` sous K et sous K⁻, chemin réfuté restant, vérité vide.
+limite_non_couverte(Inst, Cs, egal(etablie), Ecart) :-
+    get_dict(famille, Inst, f8i), get_dict(mode, Inst, complet),
+    get_dict(marques, Inst, Ms), get_dict(lt, Inst, LT), get_dict(graphe, Inst, G),
+    ksa_struct:ksa_chemin_refute_restant(Ms),
+    ksa_struct:ksa_verite_vide_structurelle(Ms, LT, G), !,
+    (   Cs == [] -> Forme = x1 ; Forme = x2 ),
+    Ecart = limite_non_couverte(l_inc6, Forme, etablie).
+limite_non_couverte(_, _, Base, Base).
+
+classe_limite(f8i, l_inc6) :- !.
+classe_limite(f8, limite_b5) :- !.
+classe_limite(_, hors_limite_declaree).
+
+rang_statut(etablie, 3) :- !.
+rang_statut(etablie_sous_hypotheses, 2) :- !.
+rang_statut(_, 1).
+
+% les marques de K sans les arêtes d'alias non certaines réfutées (les alias certains ne sont jamais réfutés)
+ksa_marques_sans_aretes(Ms, Ms2) :-
+    ksa_struct:ksa_conflits(Ms, Cs),
+    findall(M, ( member(M, Ms), \+ ( member(conflit(U, V, _), Cs), arete(M, U, V) ) ), Ms2).
+arete(prop(alias(A, B), _), U, V) :- ( A-B == U-V ; A-B == V-U ), !.
+arete(cont(alias(A, B), _), U, V) :- ( A-B == U-V ; A-B == V-U ), !.
+
+% le statut du noyau (satisfaction:satisfaire/5) sur une instance, K construit en mémoire
+statut_du_noyau(Inst, Statut) :-
+    get_dict(id, Inst, Id), get_dict(mode, Inst, Mode), get_dict(marques, Inst, Marques),
+    get_dict(lt, Inst, LT), get_dict(lq, Inst, LQ), get_dict(graphe, Inst, G0), get_dict(requete, Inst, Q),
+    ksa_k:ksa_k_temporaire(Id, Mode, Marques, [], ksa_juge:statut_(LT, LQ, G0, Q, Statut)),
+    satisfaction:oublier_tables.
+statut_(LT, LQ, G0, Q, Statut, K) :-
+    ksa_harnais:ksa_graphe_de(LT, G0, G),
+    satisfaction:satisfaire(K, G, Q, [langue_requete(LQ)], resultat(Statut, _, _)).
 
 % =====================================================================================================================
 % L'exécution en série et l'export

@@ -61,6 +61,7 @@
 :- use_module(library(crypto)).
 :- use_module(udpipe).
 :- use_module(interpretation).
+:- use_module(alias_refutes, []).
 :- use_module(marqueurs_recit).
 :- use_module(assertions).
 :- use_module(library(time)).
@@ -793,11 +794,58 @@ installer_mesures :-
 % codes (sortie_noyau.pl : reclasser/3). Un appel du vérificateur déjà commencé n'est JAMAIS interrompu (NOYAU 0.4, § 3.4 (d)).
 % installer_verdicts : l'enveloppe qui note le verdict de chaque appel de verificateur:verifier/6 (et saute la vérification passée l'échéance)
 installer_verdicts :-
-    wrap_predicate(verificateur:verifier(_, _, _, _, P, V), verdict_preuve, W, oedipamaas:noter_verdict(P, V, W)).
+    wrap_predicate(verificateur:verifier(K, G, Q, LQ, P, V), verdict_preuve, W, oedipamaas:noter_verdict(K, G, Q, LQ, P, V, W)).
 % retirer_verdicts : l'inverse (les tests de la vérification bornée)
 retirer_verdicts :- unwrap_predicate(verificateur:verifier/6, verdict_preuve).
 
 :- dynamic verdict_preuve/2.
+:- dynamic verdict_preuve_moins/2.     % verdict_preuve_moins(Empreinte, accepte | rejete(Raisons) | non_verifie) : le verdict sous K⁻ (garde C_E)
+
+% noter_verdict/7 : l'enveloppe du vérificateur. Le verdict sous K est noté comme avant (noter_verdict/3). Quand le vérificateur accepte
+% une preuve sans hypothèse sous K et que K a des alias réfutés (alias_refutes.pl), elle appelle aussi verificateur:verifier/6 sous
+% K⁻ et note son verdict (SPEC_CE, § 5). Cet appel ne repasse pas par l'enveloppe (le drapeau verdict_moins_en_cours) : il n'écrase
+% pas le verdict sous K. L'échéance : passée, on ne le commence pas (non_verifie) ; un appel commencé n'est jamais interrompu.
+noter_verdict(K, G, Q, LQ, P, V, Goal) :-
+    (   nb_current(verdict_moins_en_cours, true)
+    ->  call(Goal)
+    ;   noter_verdict(P, V, Goal),
+        (   V == accepte -> noter_verdict_moins(K, G, Q, LQ, P) ; true )
+    ).
+
+% noter_verdict_moins(+K, +G, +Q, +LQ, +P) : seulement pour une preuve sans hypothèse (lot 1 : SPEC_CE, § 3 ; le lot 2 n'entre pas dans la
+% sortie) et un K qui a des alias réfutés ; sinon sans effet. Un verdict déjà noté (accepte, rejete) n'est pas recalculé.
+noter_verdict_moins(K, G, Q, LQ, P) :-
+    P = preuve(_, _, _, _, _, []),
+    alias_refutes:alias_refutes(K, [_|_]),
+    !,
+    variant_sha1(P, H),
+    (   verdict_preuve_moins(H, V0), V0 \== non_verifie -> true
+    ;   verification_non_commencee -> noter_verdict_moins_(H, non_verifie)
+    ;   catch(verdict_sous_k_moins(K, G, Q, LQ, P, Vm), error(Formel, Ctx),
+              (   message_k_moins_impossible(Formel, Ctx), Vm = non_verifie )),
+        noter_verdict_moins_(H, Vm)
+    ).
+noter_verdict_moins(_, _, _, _, _).
+
+% verdict_sous_k_moins(+K, +G, +Q, +LQ, +P, -V) : K⁻ construit (ou retrouvé), puis le vérificateur sous K⁻, hors de l'enveloppe. Toute exception
+% error(_, _) sort d'ici et est rattrapée par noter_verdict_moins/5 (K⁻ non constructible, erreur de ressource, vérificateur en échec) : le verdict
+% K⁻ est alors non_verifie, la qualification « vérification sans les alias réfutés incomplète » (SPEC_CE, § 3, cas 5), et un avertissement est
+% émis. Ni soft(_), ni time_limit_exceeded, ni aucun autre terme n'est rattrapé : le délai doux et la garde dure traversent.
+verdict_sous_k_moins(K, G, Q, LQ, P, Vm) :-
+    (   alias_refutes:k_sans_alias_refutes(K, Kmoins) -> true
+    ;   throw(error(k_sans_alias_refutes_non_construit(K), _))
+    ),
+    setup_call_cleanup(nb_setval(verdict_moins_en_cours, true),
+                       (   verificateur:verifier(Kmoins, G, Q, LQ, P, Vm) -> true
+                       ;   throw(error(verificateur_en_echec(sous_k_sans_alias_refutes), _))
+                       ),
+                       nb_setval(verdict_moins_en_cours, false)).
+
+message_k_moins_impossible(Formel, Ctx) :-
+    print_message(warning, format("garde des alias réfutés : vérification sous K sans les alias réfutés impossible (~q ; ~q) : verdict non_verifie", [Formel, Ctx])).
+noter_verdict_moins_(H, V) :-
+    retractall(verdict_preuve_moins(H, _)), assertz(verdict_preuve_moins(H, V)).
+
 noter_verdict(P, V, Goal) :-
     (   verification_non_commencee
     ->  variant_sha1(P, H),
@@ -872,7 +920,7 @@ ajouter_cout(Phase, E) :- cout_cle(Phase, K), ( nb_current(K, V) -> true ; V = 0
 remettre_couts :-
     phases_couts(Ps0), append(Ps0, [lecture_propre, coder_total], Ps),
     forall(member(P, Ps), ( cout_cle(P, K), nb_setval(K, 0.0) )),
-    retractall(verdict_preuve(_, _)),
+    retractall(verdict_preuve(_, _)), retractall(verdict_preuve_moins(_, _)), nb_setval(verdict_moins_en_cours, false),
     nb_setval(ids_en_retard, []), nb_setval(ids_en_retard_necessaires, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false),
     nb_setval(verification_limite, aucune), nb_setval(verification_sautee, false), nb_setval(marqueurs_sans_portee, aucun).
 lire_cout(Phase, S) :- cout_cle(Phase, K), ( nb_current(K, S) -> true ; S = 0.0 ).
@@ -1161,7 +1209,8 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         % NOYAU 0.4, Q3 : les preuves que le calcul interrompu a trouvées, vérifiées (hors de codes, de tout statut)
         preuves_avant_interruption(K.module, L, Codes, Echeance, Avant0),
         findall(H-V, verdict_preuve(H, V), Verdicts),
-        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts), Codes, KCtx, sortie(Js, Ecartes, SansSuff, Complet)),
+        findall(H-V, verdict_preuve_moins(H, V), VerdictsMoins),                       % garde C_E : [] si K n'a aucun alias réfuté
+        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, sortie(Js, Ecartes, SansSuff, Complet)),
         preuves_avant_interruption_json(Verdicts, Avant0, Avant),
         (   ( EnRetard \== [] ; Sautee == true ) -> Cause = "delai" ; Cause = "budget" ),
         ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),

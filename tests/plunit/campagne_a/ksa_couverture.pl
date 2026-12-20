@@ -27,7 +27,7 @@ ksa_couverture(Fam, Graine, N, couv(Fam, Graine, N, Valides, Invalides, Flags, S
               ksa_struct:ksa_flags(Fam, M, LT, LQ, G, R, Fl),
               ksa_struct:ksa_invalidite(complet, M, V1), ksa_struct:ksa_invalidite(attestees_seules, M, V2),
               ( V1 == [], V2 == [] -> Val = valide ; Val = invalide ),
-              ksa_struct:ksa_bornes(M, LT, LQ, G, R, Dep), ( Dep == [] -> B = dans_les_bornes ; B = depasse ) ),
+              ksa_struct:ksa_bornes_famille(Fam, M, LT, LQ, G, R, Dep), ( Dep == [] -> B = dans_les_bornes ; B = depasse ) ),
             Rs),
     aggregate_all(count, member(_-valide-_, Rs), Valides),
     aggregate_all(count, member(_-invalide-_, Rs), Invalides),
