@@ -41,7 +41,7 @@ dans le bloc `parallele`.
 | parallélisation 1, 2, 4… : débit, efficacité = débit / (débit à 1 × P), identité des sorties (I9) | `parallele` | le lot est coupé en P tranches (une ligne sur P) ; les lignes réunies, sans `couts_ms`, sont comparées à celles de la série |
 | index des requêtes, caches du noyau, une option à la fois | `variantes` | `mesurer_variantes_codage.pl` : défaut (`indexe`), `exhaustif`, `memo_non`, mêmes textes ; rapport des CPU et comparaison des empreintes des codes |
 | `.qlf` contre sources | `qlf` | un lot sur une copie de la base sans `requetes_index.qlf` : la commande le régénère puis le charge |
-| rendement : annotations justifiées et exploitables par heure CPU, par classe d'usage | `serie` | codes de statut `etabli` (justifiée) ; `exploitabilite.exploitable` (exploitable) |
+| rendement : annotations justifiées et exploitables par heure CPU, par classe d'usage | `serie` | codes conclus, de statut `etabli` ou `conditionnel` (justifiée ; les `etabli` comptés à part) ; `exploitabilite.exploitable` (exploitable) |
 | coût par millier d'annotations exploitables, et de justes estimées | `serie` | tarif × heures CPU par annotation × 1 000 ; justes estimées = exploitables × précision (`--precision`, la précision de la vue, § 4.1) |
 
 Le tarif est un **paramètre** (`--tarif`, avec `--devise` et `--date-tarif` : il est cité avec sa date). Sans lui, la section dit `non_mesure`.
