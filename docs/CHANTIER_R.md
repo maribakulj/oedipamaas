@@ -254,12 +254,56 @@ existaient avant l'amendement 3 avec autant ou plus de codes.
   mise en œuvre de Q-R14.
 - (b) « vu comme », « seen as » au sens de « considéré comme » (17 à 30 codes).
 - (c) Le nom de pont lui-même reste `represente` : « Portrait de X » donne 4 codes parasites (45E, 45E1, 48A71, 82B).
+  **Corrigée le 20/12** (amendement 4, § 4.5).
   C'est la forme la plus fréquente des notices : à corriger en premier (symétrie avec le sujet œuvre de N5).
 - (d) « on » + voir au passé fini (« On voyait autrefois un ange… »).
 - (e) Un nom d'œuvre qui désigne une œuvre littéraire (« L'œuvre d'Ovide montre Narcisse… »).
 - (f) « Selon lui, … » : une source pronominale n'est pas dans M ; le compteur `marqueurs_sans_portee` vaut 0. Un compte
   nul ne prouve pas que le récit est borné (suite du récit dans la phrase suivante, formes hors M).
 - Hypothèses non exécutées : « Le peintre fut présenté à Charles Quint. », « Le Christ, apparu à Marie-Madeleine, … ».
+
+### 4.5 Suite du 20/12 (arbitrages du 20/12, § 9 ; registre, § XIV)
+
+**Amendement 4 (orchestrateur) : le nom de pont n'est plus figuré.** Sous ancrage requis seulement :
+- un nom de pont (`nom_de_pont/1` : portrait, représentation, image, vue, effigie, figuration, autoportrait, depiction,
+  representation, view, picture, likeness, portrayal, illustration, self-portrait, et depuis le 20/12 study, étude,
+  sketch, esquisse ; pas « figure », ambigu) est `non_ancre`, avec ou sans complément, ainsi que ses coréférents
+  (apposition, copule : « Roman silver denarius, portrait of Augustus » : denarius) ; il n'est ni une ancre ni une voie
+  de propagation ; une relation dont il est une extrémité est `non_ancre` ;
+- son complément ancré (« portrait **de X** ») reste `represente`, et un conjoint de ce complément aussi (« On voit un
+  portrait et un lion » : le lion reste ancré) ;
+- effet : « Portrait de Charles Quint. » 4 → 0 codes parasites ; « Portrait of a man. » 35 → 30 ; « Roman silver
+  denarius, portrait of Augustus. » 9 → 3 (les trois codes d'Auguste) ; « Study of a lion. » 0 → 18 (le lion est
+  désormais ancré). Le banc R ne contient aucune de ces formes en C1 : sa mesure ne change pas. Les tests d'acceptation
+  sont inchangés et verts.
+
+**Mesure sur de vraies notices** (`/home/user/donnees/etudes/chantier_r_2012/`, privé ; empreintes et protocole
+archivés). 240 textes tirés avec une graine fixée : Cleveland Museum of Art (CC0, anglais) et Joconde (Licence
+Ouverte 2.0, français), 40 par langue et par strate : cartel (substitut : courte description), notice, description
+mixte. Chaque texte est passé avec son genre (R : ancrage requis) et comme description (D). 120 codes tirés dans ce que
+R garde et 120 dans ce que R retire, jugés à l'aveugle (sans condition ni moteur) par deux annotateurs indépendants
+(accord brut 236/240 ; les 4 écarts opposent `juste` et `indéterminé`).
+
+| | R garde | R retire |
+|---|---|---|
+| codes ≥ conditionnel | 7 716 (145 textes sur 240) | 32 338 |
+| justes (deux annotateurs) | 3/120 = 2,5 % [0,9 ; 7,1] | 4/120 = 3,3 % [1,3 ; 8,3] |
+| motif des faux : « absent » (rien dans le texte) | 104 | 101 à 104 |
+| motif des faux : « hors image » | 3 à 4 | 6 |
+| motif des faux : « sens » | 5 à 6 | 2 à 6 |
+
+Lecture :
+- **Sur de vraies notices, la précision est d'environ 3 %, avec ou sans ancrage requis.** Presque tous les faux sont
+  « absents » : le code n'a rien de commun avec le texte. C'est la surgénération du codage libre déjà vue en c5, non une
+  erreur d'ancrage ; les faux « hors image », que l'ancrage vise, sont rares dans les deux populations.
+- L'ancrage requis retire environ 80 % des codes sans changer la précision ; il retire aussi des codes justes
+  (estimation pondérée : environ 1 070 sur 32 338, intervalle large).
+- **Conséquence : aucun genre documentaire (cartel, notice, mixte) n'est qualifiable pour l'entraînement en l'état.**
+  La priorité est la fidélité de la compilation, des alignements et de la sélection des sens (arbitrages du 20/12,
+  § 1), non l'ancrage. Les réserves (a), (b), (d), (e), (f) sont rares dans ce corpus (11 textes sur 240 par motifs
+  mécaniques ; (b), (d), (f) : 0).
+- Limites : annotateurs de la même famille de modèles, sans contre-annotation humaine ; strate « cartel » substituée ;
+  unité de tirage le code (un document riche pèse plus) ; base de travail dont l'index est accepté périmé.
 
 ## 5. Études séparées (bornées)
 
