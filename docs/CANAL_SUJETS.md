@@ -99,6 +99,29 @@ sortie de figure), et `Relation` ∈ `meme_code`, `code_plus_general` (le code d
 désignée), `code_plus_specifique`, `sans_rapport_etabli`. Le calcul est la seule hiérarchie d'Iconclass (préfixes de
 notation, clés comprises). Une correspondance ne change aucun statut.
 
+## 7 bis. Précisions du 20/12 (orchestrateur), avant la réconciliation des tests
+
+- **L2 sans titres d'œuvres.** L'extrait Wikidata des éléments munis de P1257 est dominé par des œuvres (environ
+  24 000 peintures), dont le libellé est un titre, non un nom de sujet. La table ne garde de L2 que les éléments qui ne
+  sont pas des œuvres : un élément instance (P31) d'une classe d'œuvre (liste fermée écrite dans le manifeste :
+  peinture, dessin, estampe, sculpture, fresque, vitrail, tapisserie, manuscrit enluminé, miniature, relief, icône,
+  retable, gravure, photographie) est exclu et compté.
+- **Hiérarchie des correspondances.** X est ancêtre de Y si Y commence par X, sauf si X finit par une lettre et que Y
+  continue par la même lettre (lettre doublée : `11H` et `11HH` sont frères) ; une clé entre parenthèses (« 11H(JEROME) »)
+  ne préfixe pas une autre clé (« 11H(JEROME OF PRAGUE) »).
+- **Options de `construire_table.pl`.** `--defauts`, `--date-extrait`, `--requete-extrait` sont facultatives ; leur
+  absence est écrite explicitement dans le manifeste (`null`, « aucune liste d'exclusion »), jamais remplacée par une
+  valeur. `--table` reste obligatoire pour la commande du canal.
+- **Statut sérialisé** : une chaîne, le terme Prolog écrit en forme canonique (`designe_sous_hypothese(usage_conventionnel,
+  designation_partielle(prefixe_de_titre))`).
+- **Correspondances** : JSONL `{id_figure, id_sujet, relation, calcul}` ; rang de figure compté à partir de 1 ; une
+  désignation `ambigu` donne une ligne par notation ; `non_resolu` donne une ligne `sans_rapport_etabli`.
+- **X0** : identité de `sortie_fig` hors `couts_ms` (durées).
+- **X-norm** : le réservoir P921 de la spécification ne compte que 67 titres. Il est élargi, avant toute mesure, aux
+  œuvres d'art visuel de toute classe dont P921 **ou** P180 (« dépeint ») pointe vers un élément des divisions du § 3 ;
+  la référence reste l'ensemble de ces sujets (P921 et P180 séparés dans la clé) ; n cible 200, sinon le maximum, dit.
+  Les titres égaux à un libellé de L2 sont comptés à part (circularité).
+
 ## 8. Critères d'acceptation (fixés avant l'implémentation)
 
 - S1. **Processus séparé** : la commande de figure ne charge aucun module du canal (`prolog_xref` sur ses imports) ;
