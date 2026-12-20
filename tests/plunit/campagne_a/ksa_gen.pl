@@ -28,20 +28,33 @@
           INC-6, B4, D26 ; le cas SAUL (un seul individu clos, deux entités)
       f9  le motif F-26 : deux atomes nom sur une variable, un candidat qui échappe (« par la clé »), clôtures attestées ou postulées,
           occurrences permutées
-      f10 K invalides : INV-K5, INV-X1, fondement absent, fondement multiple, les deux préconditions  */
-:- module(ksa_gen, [ ksa_gen_cas/4, ksa_familles/1, ksa_graines/1, ksa_effectif/2, ksa_empreinte_cas/2, ksa_id_de_cas/4,
-                     ksa_famille_code/2 ]).
+      f10 K invalides : INV-K5, INV-X1, fondement absent, fondement multiple, les deux préconditions
+      f8i (KSA-4, amendement du 20/12, § 3.1) : le déblocage d'INC-6 par un alias réfuté : deux clés closes qui partagent i_a, des individus propres à chacune,
+          un conflit (U, V) entre individus propres (direct isolé, direct par un pas certain, sur chemin) ou aucun (témoin), un chemin réfuté sans arête réfutée (X1) ou
+          à côté d'une arête réfutée (X2) (revue du 20/12), une seconde entité distinguée nommée
+          par une clé close sur {i_a} ou {i_a, i_r} ; requête à deux variables (motif Q6) ou à une variable (motif CF-01) ; ne touche pas f1 à f10  */
+:- module(ksa_gen, [ ksa_gen_cas/4, ksa_familles/1, ksa_familles_ksa4/1, ksa_jeu_de_familles/2, ksa_graines/1, ksa_effectif/2,
+                     ksa_empreinte_cas/2, ksa_id_de_cas/4, ksa_famille_code/2 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(yall)).
 :- use_module(library(sha)).
 :- use_module(ksa_k).
 
+% KSA-3 : les dix familles de la spécification de la campagne A (version 1) ; leurs cas, à graine et indice égaux, ne changent pas.
 ksa_familles([f1, f2, f3, f4, f5, f6, f7, f8, f9, f10]).
+% KSA-4 (amendement du 20/12, § 3.1, § 3.3) : KSA-3 + la famille F8i (déblocage d'INC-6), mêmes graines. KSA-3 n'est ni régénéré ni réécrit :
+% `ksa_familles/1` reste la liste de KSA-3 (le défaut de l'export) ; F8i s'ajoute par ksa_familles_ksa4/1.
+ksa_familles_ksa4([f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f8i]).
+% le jeu qu'une liste de familles décrit : KSA-4 si elle contient f8i, KSA-3 sinon
+ksa_jeu_de_familles(Fs, Jeu) :- ( memberchk(f8i, Fs) -> Jeu = 'KSA-4' ; Jeu = 'KSA-3' ).
 ksa_graines([17120001, 17120002, 17120003]).
+ksa_effectif(f8i, 1000) :- !.
 ksa_effectif(F, 300) :- F == f10, !.
 ksa_effectif(F, 1000) :- ksa_familles(Fs), memberchk(F, Fs), F \== f10.
 
+% le code d'une famille (qui entre dans la graine) : le rang dans KSA-3 (f1 à f10 : inchangé), 11 pour f8i
+ksa_famille_code(f8i, 11) :- !.
 ksa_famille_code(F, N) :- ksa_familles(Fs), nth1(N, Fs, F), !.
 
 ksa_id_de_cas(F, Graine, I, Id) :-
@@ -467,6 +480,72 @@ gen_f8_q_(b4, N1, _, _, C2, G, R) :-
     graphe_de([[N1]], [], [], G), req(nom(v(x), [C2]), R).
 gen_f8_q_(neutre, N1, _, C1, _, G, R) :-
     graphe_de([[N1]], [], [], G), req(nom(v(x), [C1]), R).
+
+% =====================================================================================================================
+% F8i (KSA-4) : le déblocage d'INC-6 par un alias réfuté (AMENDEMENT_CAMPAGNE_A_V2.md, § 2.5 et § 3.1)
+% =====================================================================================================================
+% Le modèle de CF-07 à CF-09 : ABEL (clos sur {i_a, i_p}) et CAIN (clos sur {i_a, i_q}) partagent i_a et ont chacune un individu propre ; une seconde
+% entité distinguée est nommée par SETH, close sur {i_a} seul ou sur {i_a, i_r}. Les variantes (chacune au moins 5 % des cas) :
+%   direct                   alias non certain (p, q) et distincts certain (p, q) : conflit direct isolé (CF-07)
+%   direct_par_pas_certain   alias non certain (p, t), alias certain (t, q), distincts certain (p, q) : conflit direct par un pas certain
+%   chemin                   alias non certains (p, m), (m, n), (n, q) et distincts certain (m, n) : l'arête réfutée est au milieu (CF-09)
+%   non_vide                 CF-07 avec i_r dans les clôtures d'ABEL et de CAIN et alias non certain (i_a, i_r) : mondes non vides (CF-08)
+%   sans_conflit             alias non certain (p, q), aucune distinction : le témoin (aucun conflit)
+%   chemin_sans_arete        X1 (revue du 20/12) : alias non certains (p, m), (m, q) et distincts certain (p, q) : le chemin est réfuté sans arête réfutée, K = K⁻
+%   chemin_parallele         X2 (revue du 20/12, F2-L1 plus chemin parallèle) : la variante chemin, plus alias non certains (p, u), (u, q) et distincts certain (p, q) :
+%                            le chemin parallèle reste dans K⁻ à côté de l'arête réfutée (m, n) ; la seconde entité est close sur {i_a} seul (six individus au plus)
+% La requête : à deux variables (motif Q6 : nom(x, ABEL), nom(x, CAIN), nom(y, SETH), distincts(x, y), texte distinct(e1, e2)) ou à une variable
+% (motif CF-01 : nom(x, ABEL), nom(x, CAIN)). La métadonnée conflit_declare(U, V, direct | chemin) est écrite, comme pour les cas ciblés de F8.
+% Le générateur ne lit jamais le noyau ; il ne produit aucun attendu.
+
+gen(f8i, Marques, en, en, Graphe, Requete, V) :-
+    pondere([15-direct, 12-direct_par_pas_certain, 13-chemin, 12-non_vide, 12-sans_conflit, 18-chemin_sans_arete, 18-chemin_parallele], Forme),
+    pondere([70-deux_variables, 30-une_variable], Motif),
+    des_paires(3, [P1, P2, P3]),
+    nom_de_langue(en, P1, N1), nom_de_langue(en, P2, N2), nom_de_langue(en, P3, N3),
+    cle(N1, C1), cle(N2, C2), cle(N3, C3),
+    pondere([85-att, 15-post], TC),                          % le type des clôtures et de la distinction
+    pondere([60-prop, 40-cont], TA),                         % le type des alias non certains
+    ( Forme == non_vide -> R1 = [i_r] ; R1 = [] ),
+    (   Forme == non_vide -> Seth = [i_a, i_r]
+    ;   Forme == chemin_parallele -> Seth = [i_a]                % six individus au plus (borne d'O2) : ni i_r
+    ;   pct(30) -> Seth = [i_a, i_r]
+    ;   Seth = [i_a] ),
+    Dom1 = [i_a, i_p|R1], Dom2 = [i_a, i_q|R1],
+    cloture_f8i(TC, C1, Dom1, X1), cloture_f8i(TC, C2, Dom2, X2), cloture_f8i(TC, C3, Seth, X3),
+    gen_f8i_aretes(Forme, TC, TA, Aretes, Declares),
+    append([X1, X2, X3, Aretes, Declares], Marques),
+    graphe_de([[N1, N2], [N3]], [e1-e2], [], Graphe),
+    (   Motif == deux_variables
+    ->  req(et([nom(v(x), [C1]), nom(v(x), [C2]), nom(v(y), [C3]), distincts(v(x), v(y))]), Requete)
+    ;   req(et([nom(v(x), [C1]), nom(v(x), [C2])]), Requete) ),
+    V = v(Forme, Motif).
+
+% la clôture d'une clé : les designe de ses individus, puis l'exhaustif, du type TC
+cloture_f8i(TC, C, Dom, Ms) :-
+    findall(M, ( member(I, Dom), mk(TC, designe(en, C, I), M) ), Ds),
+    cloture_tc(TC, en, C, X),
+    append(Ds, X, Ms).
+
+gen_f8i_aretes(direct, TC, TA, [Dis, Al], [conflit_declare(i_p, i_q, direct)]) :-
+    mk(TC, distincts(i_p, i_q, src), Dis), mk(TA, alias(i_p, i_q), Al).
+gen_f8i_aretes(non_vide, TC, TA, [Dis, Al, Ar], [conflit_declare(i_p, i_q, direct)]) :-
+    mk(TC, distincts(i_p, i_q, src), Dis), mk(TA, alias(i_p, i_q), Al), mk(TA, alias(i_a, i_r), Ar).
+gen_f8i_aretes(direct_par_pas_certain, TC, TA, [Dis, Al, Ac], [conflit_declare(i_p, i_t, direct)]) :-
+    mk(TC, distincts(i_p, i_q, src), Dis), mk(TA, alias(i_p, i_t), Al), mk(att, alias(i_t, i_q), Ac).
+gen_f8i_aretes(chemin, TC, TA, [A1, A2, A3, Dis], [conflit_declare(i_m, i_n, chemin)]) :-
+    mk(TA, alias(i_p, i_m), A1), mk(TA, alias(i_m, i_n), A2), mk(TA, alias(i_n, i_q), A3), mk(TC, distincts(i_m, i_n, src), Dis).
+gen_f8i_aretes(sans_conflit, _, TA, [Al], []) :-
+    mk(TA, alias(i_p, i_q), Al).
+% X1 (revue du 20/12) : p ~ m ~ q et distincts(p, q) : aucune arête d'alias n'est réfutée (aucun alias n'a ses deux extrémités séparées), K = K⁻ ; le chemin,
+% lui, relie deux individus certainement distincts. Aucun conflit déclaré (conflit_declare/3 ne parle que des arêtes réfutées).
+gen_f8i_aretes(chemin_sans_arete, TC, TA, [A1, A2, Dis], []) :-
+    mk(TA, alias(i_p, i_m), A1), mk(TA, alias(i_m, i_q), A2), mk(TC, distincts(i_p, i_q, src), Dis).
+% X2 (revue du 20/12, F2-L1 plus chemin parallèle) : le chemin de CF-09 (arête réfutée (m, n) au milieu) et, à côté, un chemin réfuté sans arête réfutée
+% p ~ u ~ q avec distincts(p, q) : K⁻ perd (m, n) et garde le second chemin.
+gen_f8i_aretes(chemin_parallele, TC, TA, [A1, A2, A3, Dis, B1, B2, Dis2], [conflit_declare(i_m, i_n, chemin)]) :-
+    mk(TA, alias(i_p, i_m), A1), mk(TA, alias(i_m, i_n), A2), mk(TA, alias(i_n, i_q), A3), mk(TC, distincts(i_m, i_n, src), Dis),
+    mk(TA, alias(i_p, i_u), B1), mk(TA, alias(i_u, i_q), B2), mk(TC, distincts(i_p, i_q, src2), Dis2).
 
 % =====================================================================================================================
 % F9 : le motif F-26

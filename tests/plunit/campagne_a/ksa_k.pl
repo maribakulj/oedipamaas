@@ -10,7 +10,7 @@
     Les marques à arité 1 du harnais de NOYAU 0.4 (att(F), prop(F), cont(F), post(Id,F)) restent admises : leur Ref est `sans_ref`.
 
     Ce que le module de K rend au noyau (interface K 0.4) : sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1,
-    version/1, designe/3, alias/2, distincts/3, retenu/3, lexique_partiel/1, et cle_de_nom/2 : la clé du K RÉEL (oedipamaas/k/cle_noyau.pl),
+    version/1, mode/1, designe/3, alias/2, distincts/3, retenu/3, lexique_partiel/1, et cle_de_nom/2 : la clé du K RÉEL (oedipamaas/k/cle_noyau.pl),
     non upcase_atom/2 du harnais (c'est elle qui crée les homonymes à diacritiques, « Pâris » et « Paris »).
 
     Les fondements (SPEC § 1.1) :
@@ -133,23 +133,24 @@ vue_de(Opts, M, v(F, Fo)) :- ksa_marque_fait(M, F), ksa_fondement_de_marque(Opts
 % La construction du module de K
 % =====================================================================================================================
 
-ksa_predicats_k([sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
+ksa_predicats_k([sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1, mode/1,
                  cle_de_nom/2, alias/2, distincts_documentes/3, designe/3, distincts/3, retenu/3, lexique_partiel/1]).
 
 % la version de K d'une instance : propre à l'instance (le noyau invalide ses tables quand la version change)
 ksa_version_k(VersionJeu, Id, Mode, ksa(VersionJeu, Id, Mode)).
 
 % ksa_construire_k(+M, +IdInstance, +Mode, +Marques, +Options)
-%   Options : prov(Closure), prov_conteste(Closure), version_jeu(V) (défaut 'KSA-2'), lexique_partiel(L) (une clause par option)
+%   Options : prov(Closure), prov_conteste(Closure), version_jeu(V) (défaut 'KSA-3'), lexique_partiel(L) (une clause par option)
 ksa_construire_k(M, Id, Mode, Marques0, Opts) :-
     must_be(oneof([complet, attestees_seules]), Mode),
-    ( memberchk(version_jeu(VJ), Opts) -> true ; VJ = 'KSA-2' ),
+    ( memberchk(version_jeu(VJ), Opts) -> true ; VJ = 'KSA-3' ),
     ksa_version_k(VJ, Id, Mode, Version),
     ksa_visibles(Mode, Marques0, Vis),
     ksa_predicats_k(Ps),
     forall(member(N/A, Ps), dynamic(M:N/A)),
     assertz(M:perimetre(essai)),
     assertz(M:version(Version)),
+    assertz(M:mode(Mode)),                       % R2-3 (Q-A2 (a), 19/12) : la sortie lit le mode par K:mode/1 ; la version ksa(Jeu, Id, Mode) ne porte pas `mode(attestees_seules)`
     assertz(M:(cle_de_nom(X, C) :- ksa_k:ksa_cle_de_nom(X, C))),
     forall(member(Mq, Vis), enregistrer(M, Opts, Mq)),
     findall(N, ( member(Mq, Vis), ksa_marque_fait(Mq, F), ksa_noeud_de(F, N) ), Ns0), sort(Ns0, Ns),

@@ -213,11 +213,11 @@ en_1_1(D0, D) :-
 :- begin_tests(protocole_1_2).
 
 test(le_document_conforme_est_accepte) :- doc_12(D), valide(D, Es), assertion(Es == []).
-% D0 (A1, V1) : la commande écrit la 1.4 ; la 1.2 reste une version connue du validateur (le document 1.2 ci-dessous reste conforme)
-test(la_version_ecrite_est_la_1_4_et_la_1_2_reste_connue) :- version_protocole(V), assertion(V == "1.4"),
-    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4"]).
+% D0-b (1.5) : la commande écrit la 1.5 ; la 1.2 reste une version connue du validateur (le document 1.2 ci-dessous reste conforme)
+test(la_version_ecrite_est_la_1_5_et_la_1_2_reste_connue) :- version_protocole(V), assertion(V == "1.5"),
+    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5"]).
 test(une_version_inconnue_est_refusee) :-
-    doc_12(D0), maj([protocole], "1.5", D0, D), valide(D, Es), assertion(nomme(Es, protocole)).
+    doc_12(D0), maj([protocole], "1.6", D0, D), valide(D, Es), assertion(nomme(Es, protocole)).
 
 % le schéma est fermé : usage et appui_lexical sont obligatoires en 1.2 et interdits en 1.0 et 1.1
 test(usage_est_obligatoire_en_1_2) :-
@@ -384,9 +384,9 @@ test(l_option_est_connue_des_autres_options) :-
     entree(_{usages: ["certifie"], diagnostic: true, budget: 5}, ok(D)), assertion(D.options.diagnostic == true).
 test(une_option_inconnue_reste_refusee) :-
     entree(_{zzz: 1}, R), assertion(R = erreur(champ_invalide, 'options.zzz', _)).
-test(les_versions_1_0_a_1_4_sont_admises_en_entree) :-      % D0 (A1, V1) : la 1.4 s'ajoute
-    forall(member(V, ["1.0", "1.1", "1.2", "1.3", "1.4"]), ( lire_entree(_{id: "a", texte: "Un lion.", protocole: V}, R, inconnu), assertion(R = ok(_)) )),
-    lire_entree(_{id: "a", texte: "Un lion.", protocole: "1.5"}, R3, inconnu), assertion(R3 = erreur(protocole_inconnu, _, _)).
+test(les_versions_1_0_a_1_5_sont_admises_en_entree) :-      % D0-b (1.5) : la 1.5 s'ajoute
+    forall(member(V, ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5"]), ( lire_entree(_{id: "a", texte: "Un lion.", protocole: V}, R, inconnu), assertion(R = ok(_)) )),
+    lire_entree(_{id: "a", texte: "Un lion.", protocole: "1.6"}, R3, inconnu), assertion(R3 = erreur(protocole_inconnu, _, _)).
 
 % le filtre de la commande : un code par classe, l'ordre conservé, le compte des omis
 codes_de_classes(Cls, Codes) :- findall(_{notation: N, usage: _{classe: Cl}}, ( nth1(I, Cls, Cl), format(string(N), "n~d", [I]) ), Codes).
@@ -596,9 +596,9 @@ ligne(Id, D) :- lot(R), member(D, R.lignes), D.document == Id, !.
 
 :- begin_tests(commande_usages, [condition(configure), setup(preparer_lot)]).
 
-test(la_commande_ecrit_la_1_4_et_chaque_ligne_est_conforme) :-          % D0 (A1, V1) : la commande écrit la 1.4 (la 1.2 ajoutait les usages, la 1.3 et la 1.4 y gardent les mêmes)
+test(la_commande_ecrit_la_1_5_et_chaque_ligne_est_conforme) :-          % D0-b (1.5) : la commande écrit la 1.5 (la 1.2 ajoutait les usages, la 1.3 à la 1.5 y gardent les mêmes)
     lot(R), assertion(R.exit == 0), length(R.lignes, N), assertion(N == 7),
-    forall(member(D, R.lignes), ( assertion(D.protocole == "1.4"), protocole:valider_sortie(D, Es), assertion(Es == []) )).
+    forall(member(D, R.lignes), ( assertion(D.protocole == "1.5"), protocole:valider_sortie(D, Es), assertion(Es == []) )).
 test(par_defaut_tous_les_codes_sont_ecrits_avec_leur_usage) :-
     ligne("tous", D), assertion(D.erreur == null), assertion(\+ get_dict(usages_filtres, D, _)),
     assertion(D.codes \== []),
@@ -629,7 +629,7 @@ test(une_ligne_en_erreur_n_a_pas_de_codes_et_ne_porte_pas_usages_filtres) :-    
     forall(member(Id, ["inconnue", "vide", "repete"]),
            ( ligne(Id, D), assertion(D.codes == null), assertion(\+ get_dict(usages_filtres, D, _)) )).
 test(le_manifeste_est_conforme_et_garde_les_comptes_des_codes_ecrits) :-
-    lot(R), M = R.manifeste, protocole:valider_manifeste(M, Es), assertion(Es == []), assertion(M.protocole == "1.4"),
+    lot(R), M = R.manifeste, protocole:valider_manifeste(M, Es), assertion(Es == []), assertion(M.protocole == "1.5"),
     findall(S, ( member(D, R.lignes), is_list(D.codes), member(C, D.codes), S = C.satisfaction.statut ), Ss0),
     msort(Ss0, Ss), clumped(Ss, Ps0), findall(A-N, ( member(S-N, Ps0), atom_string(A, S) ), Ps),
     dict_pairs(M.codes, _, Qs), msort(Qs, QsS), msort(Ps, PsS), assertion(QsS == PsS).

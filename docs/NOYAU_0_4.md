@@ -110,10 +110,27 @@ gardé plus haut, pour l'histoire.
     - **La propriété testée** devient :
       - (b1) en `attestees_seules`, aucune négation n'est certaine à travers un mot retenu, et toute preuve qui emploie un mot
         retenu en appui positif porte `sens_inventorie` ;
-      - (b2) sur un texte sans négation, le statut en `attestees_seules` n'est jamais plus fort que celui en `complet`.
+      - (b2) sur un texte sans négation **et un K sans alias non certain visible en `complet`**, le statut en `attestees_seules`
+        n'est jamais plus fort que celui en `complet` (domaine restreint par les arbitrages de la propriétaire du 19/12, Q-A2 (a) :
+        « restreindre formellement la propriété b2 au domaine où elle est valide »).
 
       La propriété d'origine (b), « jamais plus fort, même avec une négation », n'est pas une conséquence du contrat. Les
       deux contre-exemples restent comme cas unitaires : 114 avec son attendu corrigé, 119 avec la différence déclarée.
+    - **Contre-modèle de (b2) hors de son domaine : CF3-03 / F3-X, une différence légitime (Q-A2 (a), 19/12).** Le K déclare deux
+      individus, AMNON (i_a) et ABSALOM (i_b), chacun avec son `exhaustif(designe)`, et un alias seulement proposé `alias(i_a, i_b)` ;
+      aucun `distincts`. Le texte est sans négation. En `complet`, INC-6 lit l'alias proposé : un alias possible rapproche les deux
+      individus, et le statut est `non_certifiee`. En `attestees_seules`, l'alias proposé est masqué, plus rien ne rapproche les deux
+      individus, et le statut est `etablie`. **Cause :** INC-6 lit les alias quelconques ; une connaissance incertaine ajoutée
+      peut donc retirer une preuve, et `attestees_seules`, qui la masque, peut être plus fort que `complet` même sur un texte sans
+      négation. Comme pour le cas 119, ce n'est pas un défaut : le mode masque une information incertaine pertinente, et (b2)
+      n'est affirmée que là où cela ne peut pas arriver, dans un K sans alias non certain visible en `complet`. Le cas reste en test
+      (`cf3_03`, `tests/plunit/donnees_campagne_a/ksa_cas.pl`), attendu inchangé.
+    - **Fiabilité sous masquage (R2-3).** La sortie ne peut pas dire, pour un code donné, si le masquage a été pertinent sans recalculer
+      en `complet`. Règle conservatrice (arbitrages de la propriétaire du 19/12, Q-A2 (a) : une conclusion devenue plus forte uniquement par
+      masquage d'une information incertaine pertinente n'est pas fiable pour l'entraînement sans vérification complémentaire) : un code
+      tiré d'un K en mode `attestees_seules` est `exploitable: false`, raison « K en mode attestees_seules : information incertaine
+      masquée (vérification en mode complet requise) » ; la vérification complémentaire est le calcul sur la vue `complet`. Le code reste
+      rendu en entier. Le K de production est en `complet` (aucun effet) ; un K d'usage `tests` garde la raison « K d'essai ».
 
 11. **L'ordre des preuves (§ 3.4, § 9).** L'audit du différentiel (06/12) a montré que les 27 désaccords entre la
     référence et l'oracle venaient seulement de l'ordre des preuves dans `resultat/3`. Les trois composants donnent les
@@ -309,6 +326,36 @@ doute. Ces décisions sont de rédaction ou de sûreté. Le seul point qui relè
     lecture exacte, plus stricte que la lettre antérieure.
   - INC-6 garde les alias quelconques : son excès de prudence (une preuve écartée à cause d'un alias que K réfute) est
     une limite déclarée. L'appliquer aussi à INC-6 (option (b)) rendrait des preuves : à décider plus tard, sur mesure.
+  - **Limite déclarée le 19/12 (réserve de F-0 ; étude `docs/mesures/ETUDE_B5_F2L1_1912.md`) : INC-6 n'est pas monotone par
+    rapport aux arêtes d'alias de K.** Un alias non certain que K réfute (extrémités certainement distinctes) peut **lever**
+    INC-6 en agrandissant une composante, même par un conflit direct isolé : la conclusion passe de `non_certifiee` (K sans
+    l'alias) à `etablie` sans hypothèse (K avec l'alias). Témoin `inc6_direct` : ABEL clos sur {i_a, i_p}, CAIN clos sur
+    {i_a, i_q}, SETH clos sur {i_a}, `distincts(i_p, i_q)` attesté, `alias(i_p, i_q)` proposé ; texte : e1 « abel » et « cain »,
+    e2 « seth », `distinct(e1, e2)`. Noyau, interpréteur de référence, vérificateur et O1 rendent `etablie` ; l'ensemble des
+    mondes admissibles est **vide** (texte et K incompatibles) : la conclusion n'est vraie que par vacuité, ce qu'INC-6
+    étendue devait empêcher. S-1 n'est pas violé (toute combinaison sans hypothèse est S-vraie sous Π_tous dans le fragment
+    d'O2 : INC-5 et INC-6 sont des gardes de prudence, non des conditions de S-1). La proposition F2-P1 (i)-(ii) de la
+    spécification de la campagne A est donc **fausse** ; F2-P1 (iv) (INC-5 sous un conflit direct isolé) tient. La limite B5
+    (nœud intermédiaire) et ce déblocage d'INC-6 sont détectés par preuve par le critère C_E de l'étude (polynomial, lu dans
+    la preuve et K). Leur traitement (exploitabilité) est une question pour la propriétaire (QB5-1, QB5-2).
+  - **Garde C_E en sortie (décision de la propriétaire du 20/12, registre de décisions, section XIV ; `oedipamaas/socle/alias_refutes.pl`).** La
+    garde couvre le déblocage d'INC-6 **par une arête réfutée** (un fait `alias(A, B)` non certain dont les extrémités sont certainement
+    distinctes), et la limite B5 passant par une telle arête, **pour les conclusions établies sans hypothèse** : un code `etabli` dont toutes
+    les preuves rendues sont acceptées sous K et rejetées, pour la seule raison `incompatibilites`, sous K⁻ (K privé de ses alias réfutés)
+    est `exploitable: false`, raison « alias réfuté : ... » (`docs/USAGES_SORTIE.md`). C'est une qualification de sortie : **aucun
+    changement du noyau** (satisfaction, certification, INC-5, INC-6, B5, F-26) ; le vérificateur indépendant rejoue la preuve sous K⁻,
+    sans quatrième écriture d'INC-5 ni d'INC-6. **Formes non couvertes, déclarées** (revue sémantique du 20/12, cas exécutés ; mesurées par la
+    famille F8i du générateur, amendement de la campagne A, version 2) :
+    - **X1, le chemin réfuté sans arête réfutée** (p ~ m ~ q, `distincts(p, q)`, aucune arête réfutée : K = K⁻) : il touche INC-5 (la limite
+      B5) **et** INC-6 ; il lève INC-6 et donne `etablie`, exploitable, jusqu'à une conclusion à vérité vide (O2 : aucun monde admissible),
+      sans que la garde, ni C_E, C_X, C_C ni INC-6 « par arête » (outil `outils/diagnostic_b5`) le voient : seule la colonne
+      `inc6_composante_contaminee` de l'outil (diagnostic, sur-approximante) le signale ;
+    - **X2, un chemin réfuté resté dans K⁻ à côté d'une arête réfutée** (K ≠ K⁻) : une preuve acceptée sous K⁻ peut encore dépendre du chemin
+      réfuté ; la garde y lit une preuve « indépendante » et le code reste exploitable ;
+    - les conclusions sous hypothèses (lot 2 : diagnostic seulement, les garanties de l'étude B5 ne s'y étendent pas) ;
+    - l'absence d'une preuve indépendante non rendue (le critère dit « non observée », non « absente »).
+    Étendre la garde en production à X1 et X2 (par un critère sur-approximé, de composante) relève d'une **décision de la propriétaire**
+    (soumise ; registre, section XIV) : aucun agent ne la prend.
   - Traiter le conflit dans K (refuser ou reclasser un alias non certain qui contredit un `distincts` certain, option
     (c)) touche la politique de K : question pour la propriétaire, au bilan numéroté.
 - **B2, critères des comparaisons (tests/test_oracle.py).**
@@ -691,6 +738,21 @@ pas `alias` (dans les deux sens). Comme au § 3.2 :
 `connaissances_contestees` deviennent des listes (les faits des hypothèses de ses preuves ; `null` reste réservé à
 `noyau-0.3`) ; `qualification.postulats` (nouveau) liste les postulats employés par ses preuves (une conclusion par
 convention reste identifiable). Exploitabilité inchangée : un `conditionnel` n'est jamais exploitable automatiquement.
+
+Arbitrages de la propriétaire du 19/12 (Q-A2, Q-A3, Q-A4) ; aucun statut, aucune preuve, aucun terme `refutation/3` ne change :
+- **Postulats des réfutations (Q-A3 (a)).** Pour un code `suffisante_ecartee`, chaque réfutation à fondement documentaire porte, après ses
+  fondements du noyau, une chaîne `postulat(P)` par postulat des faits dont dépend chacune de ses contraintes `meme` réfutées
+  documentairement : l'ensemble de faits est celui de B1 (`faits_de_contrainte/4`, § 6) appliqué à la justification
+  `documentaire(I1, I2, Src, Cles1, Cles2)` que le noyau relève (`satisfaction:justifications_des_refutations/1`, par requête et par
+  substitution, hors du terme `refutation/3` et du budget ; pour une réfutation de `meme` sur une même classe, les clés des deux noms
+  admissibles et le couple de candidats certainement distincts). Les chaînes sont triées, sans doublon, dans `ecartes[].fondements` et dans
+  le détail de la raison `refutation_locale` (listes égales). Une réfutation sans postulat est écrite à l'identique. **Limite :** seuls les
+  postulats des distinctions documentaires ; les autres fondements (`auteur`, `cite(S)`, `texte`, négation d'un atome) n'en ont aucun. Le
+  protocole 1.3 est inchangé (liste de chaînes). Une réfutation documentaire sans justification relevée est une erreur, pas une liste vide.
+- **Clôture postulée (Q-A4 (a)).** Un code `etabli` dont une preuve emploie un fait `exhaustif(_)` (clôture de désignation ou clôture lexicale)
+  fondé par un postulat est `exploitable: false`, raison « clôture postulée » : il reste accessible, entier, mais n'est pas utilisable pour
+  produire des données d'entraînement fiables. Les postulats d'inclusion, de `distincts` et d'`alias` ne changent rien. Cette raison vient
+  après « K d'essai » et « hypothèse non attestée », avant « K en mode attestees_seules… » (point 10, R2-3).
 
 Champ facultatif : `versions.reglages.index_perime` (chaîne non vide), présent seulement quand la commande a servi, par la dérogation
 `OEDIPAMAAS_INDEX_PERIME=accepter`, une chaîne de la base (libelles_lus, definitions_index, requetes_index) que le code chargé n'a pas produite (la chaîne dit quels maillons et pourquoi) ; absent

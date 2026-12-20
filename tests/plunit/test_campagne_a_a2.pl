@@ -106,7 +106,7 @@ ksa_k_fondements_ok(K) :-
     assertion(K:fondement(exhaustif(designe(en,'DAVID')), postulat(p_clot, P3))),
     assertion(K:fondement(alias(i_d,i_x), hypothese(connaissance_contestee, PC, conditions(toutes, essai)))),
     assertion(K:fondement(alias(i_d,i_y), hypothese(connaissance_non_attestee, P5, conditions(toutes, essai)))),
-    assertion(K:version(ksa('KSA-2', t_fond, complet))).
+    assertion(K:version(ksa('KSA-3', t_fond, complet))).
 
 % =====================================================================================================================
 :- begin_tests(ksa_cas).
@@ -119,7 +119,8 @@ test(les_77_cas_par_famille) :-
 % KSA-2 : l'étiquette du jeu, la trace de la version précédente (SPEC_CAMPAGNE_A.md, § 3.3), et le cas f4_09 (séparateur de MN12) dans sa famille
 test(version_du_jeu_et_trace_de_ksa1) :-
     ksa_charger_cas,
-    assertion(ksa_cas:version_jeu('KSA-2', _)),
+    assertion(ksa_cas:version_jeu('KSA-3', _)),
+    assertion(ksa_cas:version_jeu_anterieure('KSA-2', _, 'ec035818d097de8055a957a963c4e6df725f5066fbaccaae30dd197cd6a6084e')),
     assertion(ksa_cas:version_jeu_anterieure('KSA-1', _, '654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9')),
     assertion(ksa_cas:ksa_cas(f4_09, f4, _, _, _, _, _, _, _)).
 

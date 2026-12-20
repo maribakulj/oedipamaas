@@ -5,6 +5,10 @@
     la spécification de la campagne), à la main, AVANT toute exécution du noyau, de la référence ou de l'oracle.
     Un attendu ne change jamais d'après une sortie du noyau : tout désaccord est escaladé ; une correction justifiée par
     le texte du contrat crée une version nouvelle (KSA-3…), l'ancienne reste. Le format est décrit dans LISEZMOI.md.
+    KSA-3 (19/12) remplace KSA-2 (SPEC_CAMPAGNE_A.md, § 3.3) : Q-A1 (a), décision de la propriétaire du 19/12 (SPEC_QA1.md) : le constructeur émet en mode `complet` les alias et
+    distinctions d'individus proposés ou contestés (fondement `hypothese(…)`), invisibles en `attestees_seules`. Les attendus de la couche C écrits sous G-1 sont réécrits d'après
+    SPEC_QA1.md (règles Q1-1 à Q1-5), jamais d'après une sortie ; chaque ancien attendu est gardé en trace (ksa_c_attendu_ancien/4, motif « REQUALIFIÉ (Q-A1 (a), 19/12) »). La
+    couche I (les 77 cas) est inchangée. La version précédente est identifiable (version_jeu_anterieure/3 : KSA-2, puis KSA-1).
     KSA-2 (17/12) remplace KSA-1 (SPEC_CAMPAGNE_A.md, § 3.3 : un attendu modifié ou ajouté donne une version nouvelle) : attendus de la couche C modifiés par
     l'adjudication INV-X2 du 17/12 (version_jeu_anterieure/3 ; traces ksa_c_attendu_ancien/4 et ksa_c_cloture_inv_x2/5), et un cas ajouté, f4_09 (le séparateur du
     mutant MN12, proposé par le lot A5 dans tests/mutations/cas_proposes.pl). Les mesures de KSA-1 restent sous /home/user/donnees/campagne_a/KSA-1/.
@@ -19,8 +23,10 @@
       ksa_monde(Id, Pi, Valeur) ; ksa_attend(Question, Id, Attendu) ; ksa_question_ouverte(Question, Id, Texte)
       ksa_non_deductible(Id, Question) ; ksa_a_relire(Id, Raison) ; ksa_regle(Code, Document, Paragraphe)
 */
-version_jeu('KSA-2', '2026-12-17').
-% La version précédente et l'empreinte de son fichier de cas (SHA-256 de ksa_cas.pl au commit du lot A1, celui que le manifeste de KSA-1 couvre) :
+version_jeu('KSA-3', '2026-12-19').
+% Les versions précédentes et l'empreinte de leur fichier de cas (SHA-256 de ksa_cas.pl). KSA-2 : le fichier du dépôt avant Q-A1 (a) (HEAD 853b607) ; KSA-1 : le commit du lot A1,
+% celui que le manifeste de KSA-1 couvre. La plus récente en premier.
+version_jeu_anterieure('KSA-2', '2026-12-17', 'ec035818d097de8055a957a963c4e6df725f5066fbaccaae30dd197cd6a6084e').
 version_jeu_anterieure('KSA-1', '2026-12-17', '654005bd12a51b2fc9e9549f44db41d14e7fee38d7cba66909eb14cfed8fdca9').
 
 :- discontiguous ksa_k/2, ksa_k_variante/4, ksa_graphe/2, ksa_requete/2, ksa_cas/9, ksa_monde/3,
@@ -603,8 +609,11 @@ ksa_k(k_cf3_03, [att(designe(en,'AMNON',i_a), r_da), att(exhaustif(designe(en,'A
 ksa_cas(cf3_03, f3, k_cf3_03, en, en, g_amnon_absalom, q_amnon_absalom,
         [attendu([mode(complet)], non_certifiee, sans_objet, sans_objet, [], [spec_f3_x, n6_inc6]),
          attendu([mode(attestees_seules)], etablie, [], [], [], [spec_f3_x, n14_vis])],
-        'contre-modele de (b2) en tranche 2 : INC-6 lit l alias propose en complet ; attestees_seules est plus fort que complet sur un texte sans neg ; comportement actuel garde comme attendu, (b2) non affirmee').
-ksa_question_ouverte(q_a2, cf3_03, 'comportement actuel du contrat (F3-X), avant arbitrage de Q-A2 ; aucun attendu ne s appuie sur (b2) pour un K avec alias non certain').
+        'contre-modele de (b2) en tranche 2 : INC-6 lit l alias propose en complet ; attestees_seules est plus fort que complet sur un texte sans neg ; difference legitime (Q-A2 (a), 19/12), attendu inchange : (b2) ne vaut pas pour un K avec alias non certain').
+% Q-A2 (a), 19/12 : cf3_03 n'est plus une question ouverte mais une différence légitime (comme le cas 119, docs/NOYAU_0_4.md, point 10) : (b2) est restreinte
+% aux K sans alias non certain visible en `complet` ; l'attendu est inchangé. Le fait garde le prédicat ksa_question_ouverte/3 (exporté, sans autre lecteur) :
+% sa réponse est l'arbitrage cité.
+ksa_question_ouverte(q_a2, cf3_03, 'difference legitime (Q-A2 (a), 19/12) : (b2) est restreinte aux K sans alias non certain visible en complet ; aucun attendu ne s appuie sur (b2) pour un K avec alias non certain').
 ksa_monde(cf3_03, pi_tous, vrai).
 
 ksa_k(k_f8_01, [att(designe(en,'ABEL',i_abel), r_dab), att(exhaustif(designe(en,'ABEL')), r_xab),
@@ -890,7 +899,7 @@ ksa_c_cloture_inv_x2(en, 'SOLENN',     [i18, i19],  relation, non_conforme).    
 ksa_c_cle(Id, Cle) :- ksa_c_individu(Id, _, Cles), member(C, Cles), ( C = lemme(N) -> ksa_c_lemme_choisi(N, _, Cle) ; Cle = C ).
 
 % --- La vue attendue de la couche C : le sous-ensemble constructible (relations attestées seulement : G-1) -----------------------
-% ksa_c_vue(Mode, Fait, Classe) ; Classe : attestee | postulat(P) | hypothese(connaissance_non_attestee)
+% ksa_c_vue(Mode, Fait, Classe) ; Classe : attestee | postulat(P) | hypothese(connaissance_non_attestee) | hypothese(connaissance_contestee)
 ksa_c_vue(Mode, Fait, Classe) :- member(Mode, [complet, attestees_seules]), ksa_c_vue_(Mode, Fait, Classe).
 % adjudication du 17/12 : la vue de la configuration négative (mode complet) égale celle de `complet` : les deux clôtures non conformes (ksa_c_cloture_inv_x2/5) n'y sont jamais compilées (INV-X2),
 % elles ne figuraient pas non plus dans la vue d'avant l'adjudication (conforme seulement) ; le contrôle croisé I/C de la configuration principale n'est donc pas modifié.
@@ -898,6 +907,11 @@ ksa_c_vue(inv_x2, Fait, Classe) :- ksa_c_vue_(complet, Fait, Classe).
 ksa_c_vue_(_, designe(L, Cle, Id), attestee) :- ksa_c_langue(L), ksa_c_cle(Id, Cle).
 ksa_c_vue_(_, alias(U, V), attestee) :- ksa_c_alias(U, V, attestee, _).
 ksa_c_vue_(_, distincts(U, V), attestee) :- ksa_c_distincts(U, V, attestee, _).
+% Q-A1 (a), 19/12 (SPEC_QA1.md, Q1-1) : en `complet`, les relations d'individus proposées ou contestées (non rejetées) sont compilées avec un fondement d'hypothèse ;
+% en `attestees_seules` (Q1-2) elles sont invisibles. (ANCIEN ATTENDU, KSA-2, G-1 : aucune de ces quatre lignes ; aucun alias ni distinction non attesté n'était compilé.)
+ksa_c_vue_(complet, alias(U, V), hypothese(connaissance_non_attestee)) :- ksa_c_alias(U, V, proposee, _).
+ksa_c_vue_(complet, alias(U, V), hypothese(connaissance_contestee)) :- ksa_c_alias(U, V, contestee, _).
+ksa_c_vue_(complet, distincts(U, V), hypothese(connaissance_non_attestee)) :- ksa_c_distincts(U, V, proposee, _).
 ksa_c_vue_(_, exhaustif(designe(L, Cle)), attestee) :- ksa_c_cloture(L, Cle, _, relation, conforme).
 ksa_c_vue_(_, exhaustif(designe(L, Cle)), attestee) :- ksa_c_cloture(L, Cle, _, relation_et_postulat(_), conforme).
 ksa_c_vue_(_, exhaustif(designe(L, Cle)), postulat(P)) :- ksa_c_cloture(L, Cle, _, postulat(P), conforme).
@@ -907,12 +921,20 @@ ksa_c_vue_(complet, exhaustif(designe(L, Cle)), hypothese(connaissance_non_attes
 % les comptes de compilation (noms de compteurs de la spécification § 3.2)
 ksa_c_attendu(compiler_designe, complet, 60, [c_1_2_individu]).                  % 30 noms x 2 langues (fr, en)
 ksa_c_attendu(compiler_designe, attestees_seules, 60, [c_1_2_individu, c_3_designe_toujours_attestee]).
-ksa_c_attendu(compiler_alias, complet, 8, [c_1_2_alias]).
-ksa_c_attendu(compiler_alias, attestees_seules, 8, [c_1_2_alias]).
-ksa_c_attendu(compiler_distincts, complet, 6, [c_1_2_distinction]).
-ksa_c_attendu(compiler_distincts, attestees_seules, 6, [c_1_2_distinction]).
-ksa_c_attendu(compiler_relations_d_individus_non_attestees, complet, 6, [g1]).   % 2 alias proposés + 2 contestés + 2 distinctions proposées
-ksa_c_attendu(compiler_relations_d_individus_non_attestees, attestees_seules, 6, [g1]).
+% Q-A1 (a), 19/12 (SPEC_QA1.md, Q1-1, Q1-2, Q1-5) : `compiler_alias` et `compiler_distincts` comptent TOUS les faits émis. Complet : 8 attestés + 2 proposés + 2 contestés = 12 alias ;
+% 6 attestées + 2 proposées = 8 distinctions (aucune relation rejetée dans la configuration principale). Attestees_seules : seuls les attestés non contestés (8 et 6).
+ksa_c_attendu(compiler_alias, complet, 12, [q1_1, q1_5]).
+ksa_c_attendu(compiler_alias, attestees_seules, 8, [q1_2, q1_5]).
+ksa_c_attendu(compiler_distincts, complet, 8, [q1_1, q1_5]).
+ksa_c_attendu(compiler_distincts, attestees_seules, 6, [q1_2, q1_5]).
+% nouveaux compteurs (Q1-5) : les faits compilés de fondement `hypothese` ; 2 proposés + 2 contestés = 4 alias, 2 distinctions proposées ; 0 en attestees_seules.
+ksa_c_attendu(compiler_alias_non_certains, complet, 4, [q1_5]).
+ksa_c_attendu(compiler_alias_non_certains, attestees_seules, 0, [q1_5]).
+ksa_c_attendu(compiler_distincts_non_certains, complet, 2, [q1_5]).
+ksa_c_attendu(compiler_distincts_non_certains, attestees_seules, 0, [q1_5]).
+% sens inchangé (Q1-5) : les relations non attestées rencontrées (2 alias proposés + 2 contestés + 2 distinctions proposées), compilées ou non
+ksa_c_attendu(compiler_relations_d_individus_non_attestees, complet, 6, [q1_5]).
+ksa_c_attendu(compiler_relations_d_individus_non_attestees, attestees_seules, 6, [q1_5]).
 % compiler_exhaustifs_designation : DÉDUIT après G-8 (lot A6 bis), non plus « non déductible ». Règle : SPEC_CAMPAGNE_A.md § 1.2 (lignes `rd` et `rp` du tableau) : chaque déclaration conforme compile
 %   un fait exhaustif_designe_k(L, Cle, Source) PAR SOURCE (relation(Rel) pour un rd, postulat(P, Rel) pour un rp) ; et AFF-4 : « le manifeste compte les deux sources » d'une clôture par relation ET postulat.
 %   Le compteur compte donc les faits compilés, un par source, et non les couples (L, Cle). Complet : 11 rd conformes (6 attestées + 2 par les deux + 3 proposées) + 8 rp (6 postulées + 2 par les deux) = 19.
@@ -923,8 +945,11 @@ ksa_c_attendu(compiler_exhaustivites_designation_non_conformes, complet, 0, [inv
 ksa_c_attendu(compiler_exhaustivites_designation_non_conformes, attestees_seules, 0, [inv_x2, adjudication_17_12]).
 ksa_c_attendu(cle_ambigue_k, complet, 6, [c_1_2_cle_ambigue]).                    % 4 clés d'homonymes + 2 clés lemmes (rapport seulement)
 ksa_c_attendu(cle_ambigue_k, attestees_seules, 6, [c_1_2_cle_ambigue]).
-ksa_c_attendu(conflits_f2_compiles, complet, 0, [g1, g7]).                        % ZÉRO STRUCTUREL (G-1 / G-7), pas une mesure : écrit comme tel
-ksa_c_attendu(conflits_f2_compiles, attestees_seules, 0, [g1, g7]).
+% Q-A1 (a), 19/12 : les conflits F-2 (alias non certain compilé entre deux individus reliés par une distinction attestée compilée) sont ceux que la configuration DÉCLARE
+% (conflit_declare, ksa_c_alias/4 conflit(_)) : 3 en `complet` (2 directs, 1 sur chemin), puisque leurs deux côtés sont compilés (Q1-1, admis : Q1-4) ; 0 en `attestees_seules`,
+% où l'alias non certain est invisible (Q1-2). Ce n'est plus un zéro structurel.
+ksa_c_attendu(conflits_f2_compiles, complet, 3, [q1_1, q1_4, spec_3_2]).
+ksa_c_attendu(conflits_f2_compiles, attestees_seules, 0, [q1_2, spec_3_2]).
 ksa_c_attendu(conflits_f2_declares, par_construction, 3, [spec_3_2]).             % 2 directs + 1 sur chemin, déclarés dans ce fichier
 
 % TRACE (KSA-1, version antérieure à l'adjudication du 17/12, conservée) : ksa_c_attendu_ancien(Compteur, Mode, Valeur, Motif)
@@ -933,6 +958,17 @@ ksa_c_attendu_ancien(compiler_exhaustivites_designation_non_conformes, complet, 
 ksa_c_attendu_ancien(compiler_exhaustivites_designation_non_conformes, attestees_seules, 2, 'idem').
 ksa_c_attendu_ancien(compiler_exhaustifs_designation, complet, 17, 'lecture « couples (L, Cle) » de A1 ; non deductible par A1 ; remplace par 19 (un fait par source, AFF-4)').
 ksa_c_attendu_ancien(compiler_exhaustifs_designation, attestees_seules, 14, 'idem ; remplace par 16').
+
+% TRACE (KSA-2, version antérieure à Q-A1 (a) du 19/12, conservée) : les attendus écrits sous G-1 (le constructeur ne compilait aucun alias ni aucune distinction non attesté).
+ksa_c_attendu_ancien(compiler_alias, complet, 8, 'REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : 8 (G-1 : seuls les alias attestés) ; devient 12 en complet (+2 proposés, +2 contestés)').
+ksa_c_attendu_ancien(compiler_alias, attestees_seules, 8, 'inchangé en KSA-3 (Q1-2) ; gardé pour la trace complète du compteur').
+ksa_c_attendu_ancien(compiler_distincts, complet, 6, 'REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : 6 (G-1 : seules les distinctions attestées) ; devient 8 en complet (+2 proposées)').
+ksa_c_attendu_ancien(compiler_distincts, attestees_seules, 6, 'inchangé en KSA-3 (Q1-2) ; gardé pour la trace complète du compteur').
+ksa_c_attendu_ancien(conflits_f2_compiles, complet, 0, 'REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : 0, zéro structurel (G-1, G-7 : aucun alias non certain compilé) ; devient 3, les conflits déclarés (Q1-1, Q1-4)').
+ksa_c_attendu_ancien(conflits_f2_compiles, attestees_seules, 0, 'inchangé en KSA-3 (Q1-2), mais ce n est plus un zéro structurel : l alias non certain est invisible dans ce mode').
+ksa_c_vue_ancien(complet, 'REQUALIFIÉ (Q-A1 (a), 19/12). ANCIEN ATTENDU : la vue ne contenait que les alias et distinctions attestés (aucun fait d individu en hypothèse) ; elle contient aussi alias proposés (hypothese(connaissance_non_attestee)), alias contestés (hypothese(connaissance_contestee)) et distinctions proposées (hypothese(connaissance_non_attestee))').
+ksa_c_vue_ancien(attestees_seules, 'inchangée en KSA-3 (Q1-2)').
+ksa_c_vue_ancien(inv_x2, 'REQUALIFIÉ (Q-A1 (a), 19/12) : la vue de la configuration négative égale celle de complet ; même requalification').
 
 % LA CONFIGURATION NÉGATIVE `synthetique_a_inv_x2` (adjudication du 17/12) : ksa_c_attendu_inv_x2(Objet, Valeur, Regles)
 %   Elle se construit avec le code 1 ; son K n'est pas chargeable ; les deux clôtures non conformes y sont rapportées comme violations PRIMAIRES et n'y sont pas compilées.
@@ -959,16 +995,20 @@ ksa_c_attendu(exploitable_de_tout_code, par_construction, exploitable(false, 'K 
 
 % le contrôle croisé I/C : la vue de la couche C égale la vue de la couche I restreinte au sous-ensemble constructible (§ 3.2)
 %   attendu : pour chaque mode, l'ensemble {Fait-Classe} lu dans le k.pl compilé égale {Fait-Classe : ksa_c_vue(Mode, Fait, Classe)} ;
-%   la couche I équivalente se déduit de ksa_c_vue/3 ; les alias, distinctions et désignations non attestés n'y figurent pas (G-1, G-3, G-4)
+%   la couche I équivalente se déduit de ksa_c_vue/3 ; en `complet` y figurent aussi les alias et distinctions proposés ou contestés, en hypothèse (Q-A1 (a), 19/12 : Q1-1) ; les désignations non attestées n'y figurent toujours pas (G-3, Q1-6)
 ksa_c_attendu(vue_croisee_i_c, par_construction, egalite_sur(ksa_c_vue), [spec_3_2]).
 
 % les règles citées par la couche C
 ksa_regle(c_1_2_individu,  'SPEC_CAMPAGNE_A.md', '§ 1.2 : un designe_k par nom et par langue de protocole:langues/1, toujours attestee(prov_k([individu(Id)], []))').
 ksa_regle(c_3_designe_toujours_attestee, 'SPEC_CAMPAGNE_A.md', '§ 1.4, G-3 : designe_k est toujours attestee, donc identique dans les deux modes').
-ksa_regle(c_1_2_alias,     'SPEC_CAMPAGNE_A.md', '§ 1.2 : alias_k si et seulement si la relation est attestee, non contestee, sur jugements recevables').
-ksa_regle(c_1_2_distinction,'SPEC_CAMPAGNE_A.md', '§ 1.2 : distincts_k et distinction_individus_k, memes conditions').
-ksa_regle(g1,              'SPEC_CAMPAGNE_A.md', '§ 1.4, G-1 : le constructeur ne compile aucun alias ni aucune distinction non attestes ; ils sont comptes (Q-A1 (c) : constructeur inchange)').
-ksa_regle(g7,              'SPEC_CAMPAGNE_A.md', '§ 1.4, G-7 : zero structurel de la mesure F-2 sur la couche C').
+ksa_regle(c_1_2_alias,     'SPEC_CAMPAGNE_A.md', '§ 1.2 : alias_k si et seulement si la relation est attestee, non contestee, sur jugements recevables. REQUALIFIÉ (Q-A1 (a), 19/12) : en attestees_seules seulement ; en complet voir q1_1').
+ksa_regle(c_1_2_distinction,'SPEC_CAMPAGNE_A.md', '§ 1.2 : distincts_k et distinction_individus_k, memes conditions. REQUALIFIÉ (Q-A1 (a), 19/12) : en attestees_seules seulement ; en complet voir q1_1').
+ksa_regle(g1,              'SPEC_CAMPAGNE_A.md', '§ 1.4, G-1 : le constructeur ne compile aucun alias ni aucune distinction non attestes ; ils sont comptes (Q-A1 (c) : constructeur inchange). REQUALIFIÉ (Q-A1 (a), 19/12) : regle de KSA-2, remplacee par q1_1 a q1_5 ; gardee en trace').
+ksa_regle(g7,              'SPEC_CAMPAGNE_A.md', '§ 1.4, G-7 : zero structurel de la mesure F-2 sur la couche C. REQUALIFIÉ (Q-A1 (a), 19/12) : remplace par q1_1 et q1_4 (les conflits declares sont compiles en complet) ; gardee en trace').
+ksa_regle(q1_1,            'SPEC_QA1.md', 'Q1-1 : en complet, les relations d individus proposees ou contestees (non rejetees) sont compilees (alias_k, distincts_k, distinction_individus_k) avec le fondement hypothese(connaissance_non_attestee | connaissance_contestee, prov_k, conditions(toutes, Perimetre))').
+ksa_regle(q1_2,            'SPEC_QA1.md', 'Q1-2 : en attestees_seules, rien ne change : seules les relations attestees et non contestees sont emises').
+ksa_regle(q1_4,            'SPEC_QA1.md', 'Q1-4 : un alias non certain entre deux individus certainement distincts est admis (conflit F-2 dans K, neutralise par le noyau) ; INV-K5 ne porte que sur les alias certains').
+ksa_regle(q1_5,            'SPEC_QA1.md', 'Q1-5 : compiler_alias et compiler_distincts comptent tous les faits emis ; compiler_alias_non_certains et compiler_distincts_non_certains comptent ceux de fondement hypothese (0 en attestees_seules) ; compiler_relations_d_individus_non_attestees garde son sens').
 ksa_regle(c_1_2_exhaustif, 'SPEC_CAMPAGNE_A.md', '§ 1.2 : exhaustif_designe_k si la liste egale Dom(L, Cle) compile, non vide (INV-X2) ; relation(Rel) ou postulat(P, Rel)').
 ksa_regle(aff4,            'SPEC_CAMPAGNE_A.md', '§ 2.1, AFF-4 : une cloture postulee seule a postulat/2 jamais attestee/1 ; relation et postulat : attestee/1').
 ksa_regle(aff4_deux_sources, 'SPEC_CAMPAGNE_A.md', '§ 1.2 (lignes rd et rp) et § 2.1, AFF-4 : un fait exhaustif_designe_k par source ; le manifeste compte les deux sources d une cloture par relation et postulat').

@@ -409,10 +409,13 @@ appui_refuse(F, F0, Rel, Det) :-
     ;   incoherent(F, F0, Rel, Det)
     ).
 
-% le statut effectif d'une relation qui porte un appui : `attestee` et non contestée ; en mode `complet`, une lexicalisation ou une inclusion
+% le statut effectif d'une relation qui porte un appui : `attestee` et non contestée ; en mode `complet`, une lexicalisation, une inclusion ou,
+% depuis Q-A1 (a) (19/12 : le constructeur émet en `complet` les relations d'individus non attestées), un alias ou une distinction d'individus
 % peut aussi porter une hypothèse (proposée ou contestée), jamais un rejet
 statut_admis(_, S, Et) :- S == attestee, Et == normal.
-statut_admis(F, S, Et) :- memberchk(F, [lexicalisation_k, inclusion_k]), t(mode_k(complet)), \+ ( S == rejetee, Et \== contestee ).
+statut_admis(F, S, Et) :-
+    memberchk(F, [lexicalisation_k, inclusion_k, alias_k, distincts_k, distinction_individus_k]), t(mode_k(complet)),
+    \+ ( S == rejetee, Et \== contestee ).
 
 jugement_effectif_refuse(Id, Det) :-
     (   \+ t(jugement(Id, _, _, _, _, _, _, _, _, _)) -> Det = jugement_effectif_inconnu(Id)

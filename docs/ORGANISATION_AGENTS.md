@@ -379,3 +379,7 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 17/12 | G-8 : correctif du qualifier et test | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | PR #60 ; revue ciblée de l'orchestrateur sur le diff |
 | 17/12 | Campagne A : adjudication INV-X2 appliquée, KSA-2 | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | couche C scindée ; cas `f4_09` |
 | 17/12 | Campagne A, lot A7 : mesures | test-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | `docs/mesures/CAMPAGNE_A_1712.md` |
+| 19/12 | Chantier R, D0-b et D-r : implémentation, puis amendements 1 à 3 (4 délégations) | prolog-engineer | Sonnet (frontmatter) | frontmatter | A3 non tenu par l'ancrage v2, puis écarts tests/spécification : tranchés par l'orchestrateur (amendements de `docs/CHANTIER_R.md`) | commits 0fb526d à 876a19a ; brouillons `r-impl/` |
+| 19/12 | Chantier R, D0-b et D-r : tests d'acceptation d'après la spécification, jeu X-desc figé | test-engineer | Sonnet (frontmatter) | frontmatter | A3 incompatible avec l'ancrage v2 ; 9 ambiguïtés de spécification | commit 7d70da0 |
+| 19/12 | Chantier R, D0-b et D-r : revues de sûreté ciblées (2) | semantic-auditor | Opus (frontmatter) | frontmatter | revue 1 : 3 fuites graves ; revue 2 : N1 à N7 | brouillons `r-revue/`, `r-revue2/` |
+| 19/12 | Chantier R, D0-b et D-r : mesures sur le banc R de développement (2) | python-engineer | Sonnet (frontmatter) | frontmatter | A6 non atteint (99 puis 9 codes en C4) | `/home/user/donnees/etudes/chantier_r_1912/` |

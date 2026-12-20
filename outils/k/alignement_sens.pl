@@ -3,6 +3,9 @@
     O2-e, qui n'en sont que des vues). Source : /home/user/donnees/etudes/chantier_B_prototypes_1612/SPEC_PROTOTYPES.md (fait foi) et
     ETUDE_O3_copie.md, § 3.2 à 3.8 et § 5.A. Version de la règle : « o3a_0_1 ».
 
+    OUTIL EXPÉRIMENTAL, HORS DU MOTEUR (arbitrage du 20/12) : placé sous outils/k/, il n'est chargé par aucun module de oedipamaas/ ni
+    par la chaîne de la base ; il ne fait pas partie du moteur distribuable.
+
     CE MODULE NE CHANGE RIEN À K. Il ne construit aucun terme de K, ne lit aucun fichier et ne dépend d'aucun état global : il reçoit des
     faits (les lemmes de WordNet, les entrées et les traductions de DBnary, les liens de WOLF) et rend des classes. Les lectures
     (intermédiaires de K, WordNet, WOLF) et les écritures sont dans outils/k/classer_alignements.pl.
@@ -60,7 +63,7 @@
 :- use_module(library(pairs)).
 :- use_module(library(error)).
 :- use_module(library(unicode)).
-:- use_module(cles).
+:- use_module('../../oedipamaas/k/cles').      % module du moteur, lu seulement (outil expérimental hors moteur)
 
 version_regle(o3a_0_1).
 

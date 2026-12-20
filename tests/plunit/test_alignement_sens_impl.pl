@@ -1,5 +1,5 @@
 :- encoding(utf8).
-/*  Tests d'implémentation de oedipamaas/k/alignement_sens.pl (chantier B : O1, O2-r, O2-e, O3-A, O3-A+), sur de petits faits synthétiques.
+/*  Tests d'implémentation de outils/k/alignement_sens.pl (chantier B : O1, O2-r, O2-e, O3-A, O3-A+), sur de petits faits synthétiques.
 
     SPÉCIFICATION. SPEC_PROTOTYPES.md (SHA-256 8915130a372f9df4e80cb51dcc1f89d7acb73ce4149eae5d519901341110d9c8) et ETUDE_O3_copie.md,
     § 3.2 à 3.8 et § 5.A (dossier /home/user/donnees/etudes/chantier_B_prototypes_1612/). Les attendus sont écrits d'après ces définitions, non
@@ -7,7 +7,7 @@
     « Stone » (majuscule) ; l'unité de poids, {stone}, n'est pas écartée par la casse.
 
     Les tests sont indépendants des données : aucun fichier n'est lu.  */
-:- use_module('../../oedipamaas/k/alignement_sens').
+:- use_module('../../outils/k/alignement_sens').
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).

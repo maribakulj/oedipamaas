@@ -61,6 +61,8 @@ json_de(L, K, R, Sortie) :- sortie_de(L, K, "tests", R, Sortie, _).
 json_necessaire(Js, N, Nec) :- member(J, Js), J.notation == N, Nec = J.satisfaction.necessaire.
 json_statut(Js, N, S) :- member(J, Js), J.notation == N, S = J.satisfaction.statut.
 json_exploitable(Js, N, Ex) :- member(J, Js), J.notation == N, Ex = J.exploitabilite.exploitable.
+json_inexploitable_raison(Js, N, Mot) :-
+    member(J, Js), J.notation == N, E = J.exploitabilite, E.exploitable == false, Rs = E.raison, sub_string(Rs, _, _, _, Mot), !.
 % une entrée de ecartes pour la notation N, de portée substitution
 ecarte_de(Ec, N) :- member(E, Ec), E.notation == N, E.portee == "substitution", !.
 necessaire_faux(J) :- J.satisfaction.necessaire == false.
@@ -104,9 +106,11 @@ controle(a1, Vs) :-
 
 % A-1 avec une famille justifiée et un K d'usage « normal » : le code est `etabli`, exploitable ; Q_n écartée n'y change rien (exploitabilite,
 % usage, raisons_non_etablissement ne lisent pas la valeur de Q_n : INTEGRATION_NOYAU.md, § 8) ; R-JSON sur les huit valeurs de l'annexe
-controle(a1_etabli, Vs) :- avec_familles_justifiees(controle_a1_etabli(Vs)).
-controle_a1_etabli(Vs) :-
-    g_a1(G), k_de_test_fixe(K), qn_a1(Qn), ls_a1(Qn, Ls),
+% Q-A4 (a), 19/12 : « exploitable: true » exige des clôtures non postulées. Le K d30 (k_de_test_fixe) les postule : son code établi est inexploitable
+% (voir controle(a1_etabli_d30)) ; ce contrôle, avec ses attendus INCHANGÉS, tourne donc sur le K « clôtures attestées d'essai » (même K, clôtures attestées).
+controle(a1_etabli, Vs) :- avec_familles_justifiees(( k_de_test_cloture_attestee(K), controle_a1_etabli(K, Vs) )).
+controle_a1_etabli(K, Vs) :-
+    g_a1(G), qn_a1(Qn), ls_a1(Qn, Ls),
     executer_complet(Ls, essai, G, K, exhaustif, [], R),
     valeurs_de_annexe(Valeurs),
     findall(V, ( member(Val, Valeurs), avec_annexe(R, Val, R1), violations_json(essai, K, "normal", R, R1, Vj), member(V, Vj) ), V1),
@@ -116,6 +120,18 @@ controle_a1_etabli(Vs) :-
              attend(( Js = [_], json_exploitable(Js, "P", true) ), a1_etabli_exploitable),
              attend(json_necessaire(Js, "P", false), a1_etabli_necessaire),
              viols(V1)
+           ), Vs).
+
+% REQUALIFIÉ (Q-A4 (a), 19/12 ; ancien attendu : json_exploitable(Js, "P", true)) : sur le K d30 (clôtures postulées par convention:d30_inventaire_clos), le code
+% reste établi et Q_n écartée n'y change rien, mais il est INEXPLOITABLE, raison « clôture postulée » (accessible, inexploitable pour des données d'entraînement).
+controle(a1_etabli_d30, Vs) :- avec_familles_justifiees(controle_a1_etabli_d30(Vs)).
+controle_a1_etabli_d30(Vs) :-
+    g_a1(G), k_de_test_fixe(K), qn_a1(Qn), ls_a1(Qn, Ls),
+    executer_complet(Ls, essai, G, K, exhaustif, [], R),
+    sortie_de(essai, K, "normal", R, sortie(Js, _, _, _), _),
+    phrase(( attend(statut_de(R, 'P', etabli), a1_etabli_d30_statut),
+             attend(( Js = [_], json_inexploitable_raison(Js, "P", "clôture postulée") ), a1_etabli_d30_inexploitable),
+             attend(json_necessaire(Js, "P", false), a1_etabli_d30_necessaire)
            ), Vs).
 
 % A-2 (Qn seule non satisfaite, Qs inconnue). Q : « un tigre » ; Qn « une lionne » ; un homme, une lionne niée.
@@ -271,6 +287,7 @@ avec_familles_justifiees(Goal) :-
 
 test(a1_codes_necessaire_plus_forte_que_suffisante) :- controle(a1, Vs), sans_violation(a1, Vs).
 test(a1_etabli_exploitable_sans_effet_de_qn_ecartee) :- controle(a1_etabli, Vs), sans_violation(a1_etabli, Vs).
+test(a1_etabli_sur_le_k_d30_est_inexploitable_cloture_postulee) :- controle(a1_etabli_d30, Vs), sans_violation(a1_etabli_d30, Vs).
 test(a2_qn_seule_non_satisfaite_est_un_diagnostic) :- controle(a2, Vs), sans_violation(a2, Vs).
 test(a3_qs_refutee_qn_variee) :- controle(a3, Vs), sans_violation(a3, Vs).
 test(a4_qn_contradictoire) :- controle(a4, Vs), sans_violation(a4, Vs).

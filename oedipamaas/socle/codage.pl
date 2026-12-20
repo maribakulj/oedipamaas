@@ -93,7 +93,8 @@
     parmi celles du graphe. Toute requête qui peut être établie est donc essayée ; le mode exhaustif (toutes les
     requêtes) le vérifie (tests/plunit/test_codage.pl : mêmes résultats positifs dans les deux modes).
 */
-:- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1, lot_en_cours/1 ]).
+:- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1, lot_en_cours/1,
+                    justifications_des_refutations/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -201,7 +202,7 @@ index_inverse(K, L) :-
 
 coder(L, Fs, Mode, Resultats) :- coder(L, Fs, Mode, [], Resultats).
 coder(L, Fs, Mode, Opts, Resultats) :-
-    retractall(avant_interruption_(_)),
+    retractall(avant_interruption_(_)), retractall(refutee_justifiee_(_, _, _)),
     indexer, k_de(L, Opts, K),
     ( memberchk(normaliser(non), Opts) -> G = Fs ; normalisation:enrichir(L, Fs, G) ),
     candidates(K, L, G, Mode, Ns),
@@ -232,6 +233,7 @@ codes(K, L, G, Ns, Ob, Resultats) :-
     findall(Q, ( member(_-(_-Q), NQs), Q \== aucune ), Nec),
     satisfaction:satisfaire_lot(K, G, Suff, [langue_requete(L)|Ob], Rs),
     noter_avant_interruption(G, NQs),                  % tout de suite : le lot suivant efface ce que le noyau garde
+    noter_justifications_des_refutations,              % Q-A3 (a) : idem
     findall(N-s(Statut, Detail, Cs), ( member(N-_, NQs), suffisante_du_code(K, G, L, N, Rs, Statut, Detail, Cs) ), Ss),
     lot_necessaires(K, G, Nec, [langue_requete(L)|Ob], Rn),
     findall(Code, ( member(N-_, NQs), memberchk(N-S, Ss), code(L, N, S, Rn, Code) ), Resultats0),
@@ -276,6 +278,20 @@ noter_avant_interruption(G, NQs) :-
            ->  assertz(avant_interruption_(interrompue(N, G, Qs, Ps)))
            ;   throw(error(erreur_interne(preuves_interrompues_sans_requete(N)), _))
            )).
+
+% --- Les justifications documentaires des réfutations (Q-A3 (a), 19/12 ; docs/NOYAU_0_4.md, § 7) ------------------------------------
+% justifications_des_refutations(+Notation, -Liste) : Liste = [S-[justif(LT, J)]] : pour chaque substitution S réfutée de la suffisante de la
+% notation (statut suffisante_ecartee) dont un fondement est documentaire(_), les justifications des contraintes `meme` réfutées
+% documentairement (satisfaction:justifications_des_refutations/1), du dernier coder/5. Liste vide si aucune : sortie_noyau.pl en tire les
+% postulats ; une réfutation à fondement documentaire sans justification relevée y est une erreur (jamais une liste vide en silence).
+:- dynamic refutee_justifiee_/3.             % refutee_justifiee_(Notation, Substitution, Justifications)
+
+noter_justifications_des_refutations :-
+    satisfaction:justifications_des_refutations(Liste),
+    forall(( member(N-Ss, Liste), member(S-Js, Ss) ), assertz(refutee_justifiee_(N, S, Js))).
+
+justifications_des_refutations(N, Liste) :-
+    findall(S-Js, refutee_justifiee_(N, S, Js), Liste0), sort(Liste0, Liste).
 
 % --- Les assertions dérivées (lot 3) ----------------------------------------------------------------------------------
 %
