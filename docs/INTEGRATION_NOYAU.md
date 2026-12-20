@@ -191,6 +191,11 @@ défaut 9.**
   n'est pas du JSON, un texte absent, une langue, un genre ou un protocole inconnus. `erreur` vaut
   `{"code": "…", "champ": "…", "message": "…"}`. Les autres champs du document sont alors absents ou nuls, et le
   validateur l'accepte ainsi : seuls `protocole`, `document` et `erreur` y sont exigés.
+- **une analyse cyclique** (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre : une analyse mal formée) est refusée à
+  l'entrée du lecteur (`interpretation:jetons/2`), sous toute option, par `error(arbre_de_dependances_cyclique(S, I), context(interpretation:jetons/2,
+  'cycle de têtes'))` : le document est en erreur (la commande y met le code `erreur_interne` et le terme d'erreur, qui est clos, comme message), le
+  lot continue, et le lecteur ne boucle plus sur un cycle (ancrage v1 ou v2). Une analyse à plusieurs racines ou une tête qui désigne un jeton absent
+  n'est pas un cycle : elle n'est pas refusée, et sa lecture ne change pas. Aucune analyse réelle observée n'est cyclique.
 - **les règles ajoutées après la revue de code** (quatrième précision, 29/11). Elles remplacent la troisième là où
   elles la contredisent.
   - **Le délai a deux niveaux.**

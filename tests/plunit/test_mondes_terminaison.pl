@@ -1,12 +1,15 @@
-/*  Régression : la v2 de l'ancrage (oedipamaas/socle/mondes.pl) termine sur un graphe de têtes à cycle.
+/*  Régression : une analyse dont les têtes forment un cycle est refusée à l'entrée du lecteur (interpretation:jetons/2) ; la v2 de l'ancrage
+    (oedipamaas/socle/mondes.pl) garde, en défense en profondeur, sa propre garde de terminaison.
 
     Contre-exemple de la contre-revue de l'amendement 4 bis (R2-en) : « We see a portrait and, according to Ovid, a lion. », dont l'analyse écrite à la
     main a deux cycles de têtes (le déterminant « a » est sa propre tête ; « according » et « to » se désignent l'un l'autre). Sous ancrage(requis) avec
     variante_ancrage(v2), la remontée du monde (monde_nominal/4, monde_proposition/4, sous_arbre/4) ne s'arrêtait pas (récursion terminale : ni mémoire
-    ni point d'interruption, et le processus ignorait SIGTERM).
+    ni point d'interruption, et le processus ignorait SIGTERM). Contre-exemple de la revue : « The engraving after Rubens shows a lion », où la tête
+    d'« engraving » est « engraving » : sous [ancrage(requis)] seul (v1), portee_jeton/3 bouclait de même.
 
-    Attendu : un échec explicite, error(arbre_de_dependances_cyclique(S, I), _), en moins de 5 s ; les lectures qui ne passent pas par mondes.pl (v1,
-    ancrage par construction, sans option) sont inchangées et terminent ; une analyse bien formée donne un résultat, une seule fois.
+    Attendu : sous toute option (v1, v2, par construction, sans option), un échec explicite, error(arbre_de_dependances_cyclique(S, I), context(_, Raison)),
+    en moins de 5 s, au contexte clos (sans variable) ; une tête qui désigne un jeton absent n'est pas un cycle (la sortie ne change pas) ; une analyse bien formée, y compris à
+    plusieurs racines (tête 0, une forêt), donne un résultat, une seule fois ; les gardes de mondes.pl, appelées directement, lèvent leur propre erreur.
 
     Lancer :  cd tests/plunit && LANG=C.UTF-8 LC_ALL=C.UTF-8 swipl -g "run_tests,halt(0)" -t "halt(1)" test_mondes_terminaison.pl  */
 :- use_module('../../oedipamaas/socle/interpretation').
@@ -61,12 +64,60 @@ test(deux_jetons_qui_se_designent, throws(error(arbre_de_dependances_cyclique(_,
 test(analyse_bien_formee_v2) :-
     v2_requis(Os), mots_de_ovid(12, 12, 7, Ws), lire(Os, description, Ws, Fs), memberchk(portee(_, _), Fs).
 
-% les lectures qui ne passent pas par mondes.pl ne changent pas : elles terminent, sur la même entrée à cycles
-test(cycles_sous_v1_requis) :-
-    mots_de_ovid(11, 8, 7, Ws), lire([ancrage(requis), recit_rapporte(true)], notice, Ws, Fs), memberchk(portee(_, _), Fs).
-test(cycles_par_construction) :-
-    mots_de_ovid(11, 8, 7, Ws), lire([ancrage(par_construction), recit_rapporte(true)], notice, Ws, Fs), memberchk(portee(_, _), Fs).
-test(cycles_sans_option) :-
-    mots_de_ovid(11, 8, 7, Ws), lire([], description, Ws, Fs), memberchk(portee(_, _), Fs).
+% le même contrôle d'entrée sous les lectures qui ne passent pas par mondes.pl (v1, par construction, sans option) : la même erreur, plus de lecture
+test(cycles_sous_v1_requis, throws(error(arbre_de_dependances_cyclique(_, _), _))) :-
+    mots_de_ovid(11, 8, 7, Ws), lire([ancrage(requis), recit_rapporte(true)], notice, Ws, _).
+test(cycles_par_construction, throws(error(arbre_de_dependances_cyclique(_, _), _))) :-
+    mots_de_ovid(11, 8, 7, Ws), lire([ancrage(par_construction), recit_rapporte(true)], notice, Ws, _).
+test(cycles_sans_option, throws(error(arbre_de_dependances_cyclique(_, _), _))) :-
+    mots_de_ovid(11, 8, 7, Ws), lire([], description, Ws, _).
+
+% le contre-exemple de la revue : la tête d'« engraving » est « engraving » ; sous [ancrage(requis)] seul, portee_jeton/3 bouclait
+texte_graveur('The engraving after Rubens shows a lion').
+mots_du_graveur(TEng, Ws) :-
+    Ws = [w('The', the, 'DET', ['Definite'='Def'], 7, det), w(engraving, engraving, 'NOUN', [], TEng, nsubj), w(after, after, 'ADP', [], 4, case),
+          w('Rubens', 'Rubens', 'PROPN', [], 2, nmod), w(shows, show, 'VERB', [], 0, root), w(a, a, 'DET', ['Definite'='Ind'], 7, det),
+          w(lion, lion, 'NOUN', [], 5, obj)].
+lire_graveur(Options, Genre, TEng, Fs) :-
+    texte_graveur(Texte), mots_du_graveur(TEng, Ws), phrase_de(Texte, Ws, P),
+    unsetenv('OEDIPAMAAS_SURETE'), unsetenv('OEDIPAMAAS_REFONTE'), unsetenv('OEDIPAMAAS_ANCRAGE'),
+    call_with_time_limit(5, once(interpretation:interpreter(Texte, en, Genre, 0, [P], Fs, Options))).
+
+test(graveur_v1_requis_seul, throws(error(arbre_de_dependances_cyclique(1, 2), context(interpretation:jetons/2, 'cycle de têtes')))) :-
+    lire_graveur([ancrage(requis)], description, 2, _).
+test(graveur_v2, throws(error(arbre_de_dependances_cyclique(_, _), _))) :-
+    lire_graveur([ancrage(requis), variante_ancrage(v2)], description, 2, _).
+test(graveur_corrige_v1_requis_seul) :-          % la tête d'« engraving » sur « shows » : un résultat
+    lire_graveur([ancrage(requis)], description, 5, Fs), memberchk(portee(_, _), Fs).
+
+% une tête qui désigne un jeton absent (« engraving » sous la tête 42) n'est pas un cycle : la remontée s'arrête, un résultat, aucune erreur (une analyse
+% acyclique garde sa sortie ; test_analyse_corrigee.pl en écrit une à la main : « , » sous la tête 9 d'une phrase de 8 jetons)
+test(tete_absente_pas_un_cycle) :-
+    lire_graveur([ancrage(requis)], description, 42, Fs), memberchk(portee(_, _), Fs).
+test(tete_absente_v2_pas_un_cycle) :-
+    lire_graveur([ancrage(requis), variante_ancrage(v2)], description, 42, Fs), memberchk(portee(_, _), Fs).
+
+% le contexte d'erreur est clos, et la même erreur sort à chaque exécution
+test(contexte_clos_et_stable) :-
+    mots_de_ovid(11, 8, 7, Ws), v2_requis(Os),
+    findall(E, catch(lire(Os, description, Ws, _), E, true), [E1]),
+    findall(E, catch(lire(Os, description, Ws, _), E, true), [E2]),
+    E1 = error(arbre_de_dependances_cyclique(_, _), context(interpretation:jetons/2, _)),
+    ground(E1), E1 == E2.
+
+% plusieurs racines (tête 0) : une forêt, pas un cycle ; aucune erreur, un résultat
+test(plusieurs_racines) :-
+    Texte = 'The engraving shows a lion',
+    Ws = [w('The', the, 'DET', ['Definite'='Def'], 2, det), w(engraving, engraving, 'NOUN', [], 0, root), w(shows, show, 'VERB', [], 0, root),
+          w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(lion, lion, 'NOUN', [], 3, obj)],
+    phrase_de(Texte, Ws, P),
+    unsetenv('OEDIPAMAAS_SURETE'), unsetenv('OEDIPAMAAS_REFONTE'), unsetenv('OEDIPAMAAS_ANCRAGE'),
+    call_with_time_limit(5, once(interpretation:interpreter(Texte, en, description, 0, [P], Fs, [ancrage(requis)]))),
+    memberchk(portee(_, _), Fs).
+
+% défense en profondeur : les gardes de mondes.pl, appelées directement sur un graphe de têtes à cycle, lèvent leur propre erreur, au contexte clos
+test(garde_de_mondes_directe, throws(error(arbre_de_dependances_cyclique(1, 1), context(mondes:visite/4, 'arbre de dépendances cyclique')))) :-
+    T = t(1, 1, lion, lion, 'NOUN', [], 1, nmod, 0, 4),
+    call_with_time_limit(5, once(mondes:monde_nominal([T], T, _))).
 
 :- end_tests(mondes_terminaison).

@@ -111,16 +111,21 @@ sujet_d_oeuvre(Ts, P) :-
 
 % Terminaison. La remontée du monde suit les têtes du jeton vers la racine (un jeton, puis sa tête, puis la tête de sa tête…) : sur un arbre de
 % dépendances, un même appel (le prédicat et le jeton) ne revient jamais sur un chemin de remontée, et la récursion s'arrête. Sur un graphe de têtes
-% à cycle (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre : une analyse mal formée, que le lecteur ne vérifie pas),
-% elle ne s'arrêterait jamais (récursion terminale : ni mémoire ni point d'interruption). Le chemin est donc porté (Vus) ; un appel qui y revient lève
-% error(arbre_de_dependances_cyclique(S, I), _) : un échec explicite, sans valeur de repli (le document est en erreur ; la lecture v1 n'est pas touchée).
+% à cycle (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre : une analyse mal formée), la récursion terminale
+% boucle sans fin, sans consommer de mémoire, donc sans point d'interruption propre (seule une alarme, call_with_time_limit/2, l'interrompt). Le lecteur
+% (interpretation:jetons/2) refuse déjà une telle analyse à l'entrée ; la garde ci-dessous est une défense en profondeur, pour un appel direct de ce module.
+% Le chemin est porté (Vus) ; un appel qui y revient lève error(arbre_de_dependances_cyclique(S, I), context(mondes:visite/4, 'arbre de dépendances
+% cyclique')) : un échec explicite, sans valeur de repli, au contexte clos (la ligne d'erreur est la même d'une exécution à l'autre).
 % Les entrées qui terminaient donnent exactement les mêmes sorties (le contrôle ne se déclenche que sur un appel qui bouclait).
 visite(Genre, T, Vus0, [Genre-S-I|Vus0]) :-
     T = t(S, I, _, _, _, _, _, _, _, _),
-    (   memberchk(Genre-S-I, Vus0) -> throw(error(arbre_de_dependances_cyclique(S, I), context(mondes:visite/4, _)))
+    (   memberchk(Genre-S-I, Vus0)
+    ->  throw(error(arbre_de_dependances_cyclique(S, I), context(mondes:visite/4, 'arbre de dépendances cyclique')))
     ;   true
     ).
 
+% Le message français ne sert qu'au toplevel et à plunit (print_message/2) ; ni la commande ni aucun test ne le lit : la commande écrit le terme
+% d'erreur (~q, message_texte/2), et les tests comparent le terme.
 :- multifile prolog:message//1.
 prolog:message(error(arbre_de_dependances_cyclique(S, I), _)) -->
     [ 'arbre de dépendances cyclique : la remontée des têtes revient sur le jeton ~w de la phrase ~w (analyse mal formée)'-[I, S] ].

@@ -160,11 +160,31 @@ nom_du_texte(_, F, F).
 sans_point_final(N0, N) :- ( sub_atom(N0, B, 1, 0, '.'), B > 1 -> sub_atom(N0, 0, B, _, N) ; N = N0 ).
 
 % jetons : t(S, I, Forme, Lemme, Cat, Traits, Tete, Rel, D, F), S le numéro de phrase
+%
+% Contrôle d'entrée : une analyse dont les têtes forment un cycle est refusée ici, au seul point par où passent toutes les analyses (interpreter/8) :
+% la remontée des têtes revient sur un jeton déjà visité (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre…). Elle lève
+% error(arbre_de_dependances_cyclique(S, I), context(interpretation:jetons/2, 'cycle de têtes')) : contexte clos, la ligne d'erreur ne dépend pas de
+% l'exécution. Sans ce contrôle, la remontée de l'ancrage v1 (portee_jeton/3) ou v2 (mondes.pl) boucle sans fin sur un cycle ; aucune analyse réelle
+% observée n'en contient. Ne sont PAS refusées : une analyse à plusieurs racines (plusieurs têtes 0 : une forêt) et une tête qui désigne un jeton absent
+% de la phrase (la remontée s'arrête là ; ce n'est pas un cycle, et refuser changerait la sortie d'une analyse acyclique). Une analyse acyclique passe
+% sans effet : les jetons et les faits sont ceux d'avant.
 jetons(Phrases, Ts) :-
+    forall(nth1(S, Phrases, phrase(Ms)), controler_tetes(S, Ms)),
     findall(t(S, I, Fo1, L, C, Tr, H, R, D, F),
             ( nth1(S, Phrases, phrase(Ms)), member(mot(I, Fo, L0, C, Tr, H, R, D, F), Ms),
               sans_point(Fo, C, Fo1), lemme(I, L0, Fo1, C, L) ),
             Ts).
+
+controler_tetes(S, Ms) :-
+    foldl([mot(I, _, _, _, _, H, _, _, _), A0, A]>>put_assoc(I, A0, H, A), Ms, t, Tetes),
+    forall(member(mot(I, _, _, _, _, _, _, _, _), Ms), remonter_tetes(S, I, Tetes, [I])).
+
+remonter_tetes(S, I, Tetes, Vus) :-
+    get_assoc(I, Tetes, H),
+    (   ( H == 0 ; \+ get_assoc(H, Tetes, _) ) -> true               % racine, ou tête hors de la phrase : la remontée s'arrête
+    ;   memberchk(H, Vus) -> throw(error(arbre_de_dependances_cyclique(S, H), context(interpretation:jetons/2, 'cycle de têtes')))
+    ;   remonter_tetes(S, H, Tetes, [H|Vus])
+    ).
 
 % le lemme en minuscules, sauf pour un nom propre (la forme écrite) ; un nom commun en tête de phrase et en capitale
 % (« Portrait », « Allégorie » : la forme ordinaire d'un titre) prend sa forme en minuscules, l'analyseur le
