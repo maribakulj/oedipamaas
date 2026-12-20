@@ -984,10 +984,50 @@ ws_tableau_portrait(Ws) :- Ws = [w('Le', le, 'DET', ['Definite'='Def','Gender'='
     w('Quint', 'Quint', 'PROPN', [], 7, 'flat:name'),
     w('.', '.', 'PUNCT', [], 3, punct)].
 
+% « Study of a lion. » : « study » est un nom de pont (liste fermée, amendement 4 du 20/12 : study, étude, sketch, esquisse)
+ws_study_lion(Ws) :- Ws = [w('Study', study, 'NOUN', ['Number'='Sing'], 0, root),
+    w(of, of, 'ADP', [], 4, case),
+    w(a, a, 'DET', ['Definite'='Ind','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Number'='Sing'], 1, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+% « Étude d'un lion. »
+ws_etude_lion(Ws) :- Ws = [w('Étude', étude, 'NOUN', ['Gender'='Fem','Number'='Sing'], 0, root),
+    w('d\'', de, 'ADP', [], 4, case),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 1, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)].
+% « On voit un portrait et un lion. » : le lion est le conjoint du nom de pont, lui aussi complément du pont « voir »
+ws_portrait_et_lion(Ws) :- Ws = [w('On', on, 'PRON', ['Gender'='Masc','Number'='Sing','Person'='3'], 2, nsubj),
+    w(voit, voir, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 4, det),
+    w(portrait, portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 2, obj),
+    w(et, et, 'CCONJ', [], 7, cc),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 7, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 4, conj),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+% « On voit un lion et un portrait. » : l'ordre inverse
+ws_lion_et_portrait(Ws) :- Ws = [w('On', on, 'PRON', ['Gender'='Masc','Number'='Sing','Person'='3'], 2, nsubj),
+    w(voit, voir, 'VERB', ['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 4, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 2, obj),
+    w(et, et, 'CCONJ', [], 7, cc),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 7, det),
+    w(portrait, portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 4, conj),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+
+% « Un portrait et un lion. » : la coordination sans pont
+ws_un_portrait_et_un_lion(Ws) :- Ws = [w('Un', un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 2, det),
+    w(portrait, portrait, 'NOUN', ['Gender'='Masc','Number'='Sing'], 0, root),
+    w(et, et, 'CCONJ', [], 6, cc),
+    w(un, un, 'DET', ['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'], 6, det),
+    w(lion, lion, 'NOUN', ['Gender'='Masc','Number'='Sing'], 2, conj),
+    w('.', '.', 'PUNCT', [], 2, punct)].
+
 :- begin_tests(d0b_ancrage_amendement4).
 
 anc4(Langue, Texte, Ws, Fs) :- lire_l(Langue, [ancrage(requis)], Texte, Ws, Fs).
 portee_de_l_entite4(Fs, L, P) :- memberchk(entite(E, L, _), Fs), memberchk(portee(E, P), Fs).
+portee_de_l_evenement4(Fs, L, P) :- memberchk(evenement(E, L, _), Fs), memberchk(portee(E, P), Fs).
 portee_du_nom4(Fs, N, P) :- memberchk(nom(A, _, N, _), Fs), memberchk(portee(A, P), Fs).
 % les assertions `represente` : seulement celles du complément (jamais le nom de pont, ni la relation qui les relie)
 representes4(Fs, As) :- findall(A, member(portee(A, represente), Fs), As0), sort(As0, As).
@@ -1019,6 +1059,22 @@ test(le_complement_d_un_pont_verbal_reste_figure_et_le_nom_de_pont_non) :-
     portee_du_nom4(Fs, 'Charles Quint', represente), portee_de_l_entite4(Fs, portrait, non_ancre), portee_de_l_entite4(Fs, tableau, non_ancre).
 test(la_locution_n_est_pas_un_nom_de_pont_ancrant) :-                    % inchangé : « à l'image de » n'ancre rien (N2), et la locution n'ajoute rien à Np
     ws_image_de_dieu(Ws), anc3b(fr, 'Dieu créa l\'homme à l\'image de Dieu.', Ws, Fs), \+ memberchk(portee(_, represente), Fs).
+test(study_of_a_lion_etude_d_un_lion) :-                               % décision 1 de l'orchestrateur : study, étude (sketch, esquisse) sont des noms de pont
+    ws_study_lion(Ws), anc4(en, 'Study of a lion.', Ws, Fs),
+    portee_de_l_entite4(Fs, lion, represente), portee_de_l_entite4(Fs, study, non_ancre), representes4(Fs, [_]),
+    ws_etude_lion(Ws2), anc4(fr, 'Étude d\'un lion.', Ws2, F2),
+    portee_de_l_entite4(F2, lion, represente), portee_de_l_entite4(F2, étude, non_ancre), representes4(F2, [_]).
+test(le_conjoint_d_un_nom_de_pont_garde_l_ancrage_du_pont_portrait_d_abord) :-   % décision 2 : « On voit un portrait et un lion. »
+    ws_portrait_et_lion(Ws), anc4(fr, 'On voit un portrait et un lion.', Ws, Fs),
+    portee_de_l_entite4(Fs, lion, represente), portee_de_l_entite4(Fs, portrait, non_ancre),
+    portee_de_l_evenement4(Fs, voir, non_ancre), representes4(Fs, [_]).
+test(le_conjoint_d_un_nom_de_pont_garde_l_ancrage_du_pont_lion_d_abord) :-       % l'ordre inverse : « On voit un lion et un portrait. »
+    ws_lion_et_portrait(Ws), anc4(fr, 'On voit un lion et un portrait.', Ws, Fs),
+    portee_de_l_entite4(Fs, lion, represente), portee_de_l_entite4(Fs, portrait, non_ancre),
+    portee_de_l_evenement4(Fs, voir, non_ancre), representes4(Fs, [_]).
+test(le_conjoint_d_un_nom_de_pont_sans_pont_n_est_pas_ancre) :-                  % sans pont, la coordination n'ancre rien : « Un portrait et un lion. »
+    ws_un_portrait_et_un_lion(Ws), anc4(fr, 'Un portrait et un lion.', Ws, Fs), \+ memberchk(portee(_, represente), Fs).
+
 test(sous_ancrage_par_construction_le_nom_de_pont_est_inchange) :-       % A1 : sans l'option ancrage(requis), rien ne change
     ws_portrait_cq(Ws), lire_l(fr, [], 'Portrait de Charles Quint.', Ws, Fs),
     portee_de_l_entite4(Fs, portrait, represente), memberchk(relation(R, _, de, _, _), Fs), memberchk(portee(R, represente), Fs).

@@ -1069,6 +1069,9 @@ voisin_par_coordination(Ts, Ents, E1, E2) :-                % coordination et co
 %   - AMENDEMENT 4 du 20/12 (réserve (c) de la revue finale) : le nom de pont lui-même (« portrait », « image »…), avec ou sans complément, et ce qui lui est coréférent
 %     (« Roman silver denarius, portrait of Augustus ») sont `non_ancre` : ni ancres, ni voies de propagation ; la relation qui le relie à son complément l'est aussi ;
 %     le complément (X de « portrait de X ») reste `represente` (ar_noms_de_pont/4).
+%     Noms de pont ajoutés : study, étude, sketch, esquisse (pas « figure », ambigu). Un conjoint d'une entité de Np qui est lui-même complément du même pont
+%     (« On voit un portrait et un lion. ») garde l'ancrage que lui donne le pont (ar_conjoint_de_nom_de_pont/4) : Np bloque la propagation qui partirait de lui,
+%     pas l'ancrage direct d'un conjoint.
 %   - CADRE de l'image : plan, premier plan, arrière-plan, gauche, droite (foreground, background, left, right) sont des noms de l'image ; coin, angle,
 %     fond, centre, milieu, distance, côté, haut, bas (corner, center, middle, distance, side, top, bottom) sont ambigus (« au milieu du désert », « au
 %     fond de la mer ») : ils placent dans l'image seulement SANS complément du nom (« au centre, un homme lit ») ou avec un complément qui est l'image
@@ -1085,7 +1088,8 @@ ancrer_restreint(Ts, Ents, Rs, Fs0, Fs) :-
     ar_sujets_oeuvre(Ts, Ents, Ex0),
     ar_noms_de_pont(Ts, Ents, Fs0, Np),                  % amendement 4 du 20/12 : le nom de pont lui-même, et ce qui lui est coréférent
     append(Ex0, Np, Ex1), sort(Ex1, Ex),
-    findall(E, ( member(ent(E, _, _, T, _), Ents), \+ jeton_en_portee(Rs, T), \+ memberchk(E, Ex), ar_ancre_base(Ts, T) ), B0), sort(B0, B),
+    findall(E, ( member(ent(E, _, _, T, _), Ents), \+ jeton_en_portee(Rs, T), \+ memberchk(E, Ex),
+                 ( ar_ancre_base(Ts, T) ; ar_conjoint_de_nom_de_pont(Ts, Ents, Np, T) ) ), B0), sort(B0, B),
     ar_propager(Ts, Ents, Rs, Fs0, Ex, B, Anc),
     maplist(ar_requalifier_portee(Ts, Ents, Fs0, Ex, Np, Anc), Fs0, Fs).
 
@@ -1107,6 +1111,13 @@ ar_noms_de_pont(Ts, Ents, Fs, Np) :-
     findall(E, ( member(ent(E, _, _, t(S, I, _, L, 'NOUN', _, _, _, _, _), _), Ents), nom_de_pont(L), \+ ar_locution_de_pont(Ts, S, I, L) ), N0),
     sort(N0, N1),
     ar_fermeture_coref(Fs, N1, Np).
+
+% un conjoint d'une entité de Np qui est lui-même complément du même pont (« On voit un portrait et un lion. ») garde l'ancrage que lui donne le pont : Np ne bloque que la
+% propagation qui partirait de lui, pas l'ancrage direct d'un conjoint (le conjoint est un complément du pont, rattaché par la coordination à la tête de Np)
+ar_conjoint_de_nom_de_pont(Ts, Ents, Np, t(S, _, _, _, _, _, H, R, _, _)) :-
+    H > 0, rel_de_base(R, conj), jeton(Ts, S, H, Hd),
+    member(ent(Eh, _, _, Hd, _), Ents), memberchk(Eh, Np),
+    (   ar_ancre_base(Ts, Hd) -> true ; ar_conjoint_de_nom_de_pont(Ts, Ents, Np, Hd) ), !.
 
 ar_fermeture_coref(Fs, N0, N) :-
     findall(E2, ( member(E1, N0), ( member(coref(E1, E2), Fs) ; member(coref(E2, E1), Fs) ), \+ memberchk(E2, N0) ), M0), sort(M0, M),
@@ -1201,7 +1212,7 @@ ar_ancre_base(Ts, T) :-
     ), !.
 
 nom_de_pont(L) :- memberchk(L, [portrait, représentation, image, vue, effigie, figuration, autoportrait, depiction, representation, view,
-    picture, likeness, portrayal, illustration, 'self-portrait']).
+    picture, likeness, portrayal, illustration, 'self-portrait', study, étude, sketch, esquisse]).
 
 % une locution où le nom de pont ne représente rien (amendement 3 du 19/12) : « à l'image de », « en vue de », « à la figure de », « in view of »,
 % « in the image of », « in the likeness of » : le nom est introduit par la préposition de la locution
