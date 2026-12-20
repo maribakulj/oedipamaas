@@ -1,0 +1,27 @@
+
+== CE-1 : erreur dans alias_refutes/2 (alias étranger sans fondement)
+noyau seul : etablie
+document avec la garde : EXCEPTION error(fondement_absent(alias(e_1,e_2)),_6816)
+
+== CE-2 : K à interface importée
+alias/2 de K importé de m_ce2_base
+K:alias/2 visible : [i_p-i_q]
+alias réfutés du module de base : 1
+alias réfutés de K importé : []
+verdicts K : ['0f0f2c230ee9a54279721ddde32a91d06ea92148'-"accepte"] ; verdicts K- : []
+K importé : statut etabli, exploitable true, raison etabli, complet, sans hypothèse, compilation complète
+même K local : statut etabli, exploitable false, raison alias réfuté : aucune des 1 preuves rendues ne tient sans les alias réfutés (preuve indépendante non observée ; énumération des preuves non exhaustive : son absence n'est pas établie) ; alias réfutés : alias(i_p,i_q) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(i_p,i_q,src) [fondement attestee(prov(essai))]
+
+== CE-3 : repli (liste non restreinte) en forme 3, code étranger aux alias réfutés
+statut : etablie ; preuves : [preuve(q,[noyau(noyau 0.4),connaissances(essai_0_4(ce3,complet)),graphe(6f504b1d24be7f43e917de982c70c95c6bd87045),langues(en,en)],figuration,[v(x)-e1,v(y)-e2],[j([1],nom(v(x),[ABEL]),appui(n1,e1,p_2,designation(ABEL,i_p,[[i_p]]))),j([2],nom(v(x),[CAIN]),appui(n1,e1,p_2,designation(ABEL,i_p,[[i_p]]))),j([3],nom(v(y),[SETH]),appui(n3,e2,p_5,designation(SETH,i_s,[[i_s]]))),j([4],distincts(v(x),v(y)),contrainte(etablie(distinct(e1,e2))))],[])]
+statut etablie, 1 preuves sans hypothèse
+pertinents : 12, restreint : non
+qualification sans verdict K- : incomplet(0,1), 12 relations listées, 2112 caractères, finit par « (liste non restreinte) » : oui
+chemin complet (aucune panne) : VsM ['3105c4f08228aa111b284d2b57cc890f3d6ba178'-accepte] ; exploitable true ; raison etabli, complet, sans hypothèse, compilation complète
+
+== CE-4 : deux K de même nom
+K1 : alias K [i_p-i_q], alias K- []
+K2 : réfutés [alias(i_r,i_q)] ; alias K [i_r-i_q,i_p-i_z] ; alias K- [i_p-i_z] ; designe égal oui ; version égale oui
+prédicats d'interface définis différemment K / K- : []
+K3 : aucun K- (attendu)
+K3 : l'ancien module K- répond encore alias [i_a-i_b] (il délègue à K courant)

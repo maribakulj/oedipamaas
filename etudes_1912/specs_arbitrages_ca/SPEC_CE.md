@@ -57,7 +57,7 @@ R, la liste des alias réfutés **pertinents** : ceux dont le retrait fait tombe
 réfutés de K dont une extrémité est dans une composante d'alias quelconques d'un candidat d'une preuve du code ; à défaut de pouvoir
 le restreindre, tous les alias réfutés de K, triés). Chaque élément est rendu comme
 `alias(A,B) [fondement F] réfuté par distincts(A',B',Src) [fondement F']`, F et F' étant les fondements de K (provenance comprise).
-La liste est triée et bornée à 10 éléments, suivie de « (+n autres) » au besoin. Format textuel uniquement : **aucun champ
+La liste est triée, sans troncature (décision de l’orchestrateur du 20/12 après revue : la relation en cause doit toujours être visible). Format textuel uniquement : **aucun champ
 nouveau dans le protocole 1.3** (la raison est déjà une chaîne libre ; même choix que `postulat(P)`).
 
 Ordre des raisons dans `exploitabilite` : K d'essai ; hypothèse non attestée ; **alias réfuté (C_E)** ; clôture postulée ;
