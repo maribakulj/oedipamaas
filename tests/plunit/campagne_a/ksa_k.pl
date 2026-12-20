@@ -140,10 +140,10 @@ ksa_predicats_k([sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, 
 ksa_version_k(VersionJeu, Id, Mode, ksa(VersionJeu, Id, Mode)).
 
 % ksa_construire_k(+M, +IdInstance, +Mode, +Marques, +Options)
-%   Options : prov(Closure), prov_conteste(Closure), version_jeu(V) (défaut 'KSA-2'), lexique_partiel(L) (une clause par option)
+%   Options : prov(Closure), prov_conteste(Closure), version_jeu(V) (défaut 'KSA-3'), lexique_partiel(L) (une clause par option)
 ksa_construire_k(M, Id, Mode, Marques0, Opts) :-
     must_be(oneof([complet, attestees_seules]), Mode),
-    ( memberchk(version_jeu(VJ), Opts) -> true ; VJ = 'KSA-2' ),
+    ( memberchk(version_jeu(VJ), Opts) -> true ; VJ = 'KSA-3' ),
     ksa_version_k(VJ, Id, Mode, Version),
     ksa_visibles(Mode, Marques0, Vis),
     ksa_predicats_k(Ps),
