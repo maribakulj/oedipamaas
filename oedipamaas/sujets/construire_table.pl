@@ -1,8 +1,14 @@
 /*  Construit la table des sujets (docs/CANAL_SUJETS.md, § 3 et § 7 bis ; mise en œuvre : § 9 du même document).
         swipl oedipamaas/sujets/construire_table.pl --sortie DOSSIER --extrait-l2 FICHIER.jsonl [--iconclass DOSSIER]
-              [--commit-iconclass SHA] [--date-extrait AAAA-MM-JJ] [--requete-extrait TEXTE] [--defauts defauts_ressource.pl]
+              [--commit-iconclass SHA] [--date-extrait AAAA-MM-JJ] [--requete-extrait TEXTE] [--fichier-requete FICHIER]
+              [--classes-oeuvre FICHIER.json] [--defauts defauts_ressource.pl]
     `--wikidata FICHIER.jsonl` est un synonyme de `--extrait-l2` (les deux ensemble sont refusés).
     Écrit DOSSIER/table_sujets.pl et DOSSIER/table_sujets.manifeste.json (DOSSIER sous /home/user/donnees/, jamais dans le dépôt).
+    --classes-oeuvre (§ 7 ter, D6) : le fichier figé des classes d'œuvre (objet JSON à clé `classes`, liste d'objets dont seule la clé `qid`
+    est lue) ; le manifeste écrit son chemin, son sha256, le nombre de classes et les comptes d'exclusion par classe ; sans l'option, la liste
+    intégrée de 17 QID (P31 direct) s'applique et le manifeste l'écrit. --fichier-requete (D11) : le fichier de la requête de l'extrait ; le
+    manifeste écrit son nom et son sha256.
+    Une sortie qui serait un des fichiers d'entrée est refusée (D8, code 2) avant toute écriture.
     --iconclass : par défaut /home/user/donnees/iconclass-data. --date-extrait, --requete-extrait, --defauts sont facultatives : leur
     absence est écrite explicitement au manifeste (`null`, « aucune liste d'exclusion »), jamais remplacée par une valeur.
     Code de sortie 0 ; 2 si une option manque ou si la construction échoue. */
@@ -17,7 +23,7 @@ main :-
     halt(0).
 
 run(Argv) :-
-    lire_options(Argv, [sortie, extrait_l2, wikidata, date_extrait, requete_extrait, defauts, iconclass, commit_iconclass], Opts0),
+    lire_options(Argv, [sortie, extrait_l2, wikidata, date_extrait, requete_extrait, fichier_requete, classes_oeuvre, defauts, iconclass, commit_iconclass], Opts0),
     synonyme_extrait(Opts0, Opts1),
     forall(member(K, [sortie, extrait_l2]), exiger(Opts1, K)),
     (   memberchk(iconclass(Ic), Opts1) -> true ; Ic = '/home/user/donnees/iconclass-data' ),

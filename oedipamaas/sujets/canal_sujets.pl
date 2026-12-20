@@ -10,6 +10,8 @@
     Déterminisme (X8) : mêmes entrée, table et code, même sortie à l'octet : ordre des clés fixé, listes triées, aucune date, aucun
     compteur de temps, aucun identifiant tiré au hasard. Les identifiants sont « <document>/sujet/<n> », n = rang (à partir de 1)
     de la désignation dans la ligne (titre, titre_texte, sujet : seules les déclarations présentes comptent).
+    § 7 ter : aucune sortie (ni son manifeste, ni leurs fichiers .partiel) n'est une entrée, table comprise (D8) ; l'empreinte de l'entrée est
+    calculée avant toute écriture ; le manifeste compte les documents dont le texte est ignoré faute de genre (D11).
 
     Ce module ne charge ni le noyau, ni le lecteur, ni l'analyseur, ni aucun module de oedipamaas/socle/ (S1). */
 :- module(canal_sujets, [traiter_lot/3, ligne_du_document/6, statuts_comptes/2]).
@@ -18,6 +20,7 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(error)).
+:- use_module(library(filesex)).
 :- use_module(commun).
 :- use_module(entree_sujets).
 :- use_module(table_sujets_lecture).
@@ -26,18 +29,25 @@
 
 traiter_lot(Entree, Sortie, Table) :-
     must_be(atom, Entree), must_be(atom, Sortie), must_be(atom, Table),
-    lire_entree_sujets(Entree, Docs),
+    % D8 : aucune sortie (ni son manifeste, ni leurs fichiers temporaires) n'est une entrée, la table comprise ; l'empreinte de l'entrée
+    % est calculée AVANT toute écriture
+    directory_file_path(Table, 'table_sujets.pl', FichTable), directory_file_path(Table, 'table_sujets.manifeste.json', FichManTable),
+    sorties_de_commande(Sortie, Sorties),
+    refuser_sorties_sur_entrees([Entree, FichTable, FichManTable], Sorties),
+    lire_entree_sujets(Entree, Docs, TexteIgnore),
+    sha256_fichier(Entree, ShaE),
     charger_table(Table),
     info_table(info(ShaTable, EmpExcl, NL1, NL2)),
     empreinte_du_code(Code),
     Versions = obj(["table"-ShaTable, exclusions-EmpExcl, regles-Code]),
     ecrire_sortie(Sortie, Docs, Versions, Comptes),
-    sha256_fichier(Entree, ShaE), sha256_fichier(Sortie, ShaS),
+    sha256_fichier(Sortie, ShaS),
     file_base_name(Entree, BE), file_base_name(Sortie, BS),
     Comptes = c(ND, NSD, NDecl, Statuts),
     Manifeste = obj([ canal-"sujets", protocole_sujets-"1.0",
                       entree-obj([fichier-BE, sha256-ShaE]), sortie-obj([fichier-BS, sha256-ShaS]),
                       documents-ND, documents_sans_declaration-NSD, declarations-NDecl,
+                      documents_texte_ignore_sans_genre-TexteIgnore,
                       statuts-obj(Statuts), versions-Versions,
                       "table"-obj([libelles_l1-NL1, libelles_l2-NL2]) ]),
     json_en_chaine(Manifeste, MS), atom_json_dict(MS, MD, []),
@@ -76,7 +86,7 @@ ligne_du_document(Id, Langue, Decls, Versions, Ligne, Cles) :-
     Ligne = obj([ canal-"sujets", protocole_sujets-"1.0", document-Id, designations-Os, versions-Versions ]).
 
 designation_json(Doc, Rang, Langue, Sorte, Chaine, Obj, Cle) :-
-    designer(Langue, Chaine, designation(Statut, Notations, Provenance, Forme, Regles)),
+    designer(Langue, Sorte, Chaine, designation(Statut, Notations, Provenance, Forme, Regles)),
     format(string(IdD), "~w/sujet/~d", [Doc, Rang]),
     statut_en_chaine(Statut, StatutS),
     maplist([N, S]>>atom_string(N, S), Notations, NotS),
@@ -93,7 +103,7 @@ provenance_json(e(Source, Id, Langue, Libelle, _), obj([source-S, id-I, langue-L
 cle_de_statut(declare(_), declare).
 cle_de_statut(designe_sous_hypothese(_), usage_conventionnel).
 cle_de_statut(designe_sous_hypothese(_, designation_partielle(R)), C) :- atom_concat(partielle_, R, C).
-cle_de_statut(ambigu(_), ambigu).
+cle_de_statut(ambigu(_, _), ambigu).
 cle_de_statut(non_resolu, non_resolu).
 
 statuts_comptes(Cles, Pairs) :-

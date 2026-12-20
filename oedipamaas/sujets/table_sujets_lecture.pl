@@ -9,15 +9,17 @@
     Après le chargement :
       entree_de_forme(?Forme, ?Entree)       Entree = e(Source, Id, Langue, Libelle, Notation) : Source : iconclass | wikidata ;
                                              Id : la notation (L1) ou le QID (L2) ; Langue : fr | en ; Libelle : la chaîne d'origine
-      nom_de_personnage(?Forme, ?Entree)     les noms d'un personnage : la clé d'une notation 11H(CLE) / 11HH(CLE) (Langue : mul ;
-                                             Libelle : la clé telle qu'écrite par Iconclass)
+      cle_de_personnage(?FormePliee, ?Notation, ?Cle)   la clé d'une notation 11H(CLE) / 11HH(CLE) : FormePliee = la clé normalisée (§ 4)
+                                             puis pliée (minuscules, accents ôtés : normalisation_declaree:plier_accents/2) ; Cle : la
+                                             clé telle qu'écrite par Iconclass. Une clé n'a pas de langue : la provenance d'une égalité
+                                             avec elle porte la langue de la déclaration (§ 7 ter, D2), jamais « mul »
       reference_de_notation(?Cle, ?Chap, ?Vers, ?Notation, ?Langue, ?Libelle)
       notation_personnage(?Notation)
       info_table(-Info)                      Info = info(ShaTable, EmpreinteExclusions, NbL1, NbL2)
     Le manifeste exigé : type « table_sujets », table.sha256, exclusions.empreinte (64 hexadécimaux) ; si comptes.libelles_l1 et
     comptes.libelles_l2 y sont, ils doivent égaler les comptes du fichier. */
 :- module(canal_sujets_table,
-          [ charger_table/1, entree_de_forme/2, nom_de_personnage/2, reference_de_notation/6, notation_personnage/1, info_table/1,
+          [ charger_table/1, entree_de_forme/2, cle_de_personnage/3, reference_de_notation/6, notation_personnage/1, info_table/1,
             notation_est_personnage/1 ]).
 :- encoding(utf8).
 :- use_module(library(json)).
@@ -28,12 +30,12 @@
 :- use_module(commun).
 :- use_module(normalisation_declaree).
 
-:- dynamic entree_/2, nom_perso_/2, ref_not_/6, perso_/1, info_/4.
+:- dynamic entree_/2, cle_perso_/3, ref_not_/6, perso_/1, info_/4.
 
 notation_est_personnage(N) :- atom(N), re_match("^11HH?\\([^()]+\\)$", N), \+ sub_atom(N, _, _, _, '(...)').
 
 entree_de_forme(F, E) :- entree_(F, E).
-nom_de_personnage(F, E) :- nom_perso_(F, E).
+cle_de_personnage(F, N, Cle) :- cle_perso_(F, N, Cle).
 reference_de_notation(C, Ch, V, N, L, Lib) :- ref_not_(C, Ch, V, N, L, Lib).
 notation_personnage(N) :- perso_(N).
 info_table(info(S, X, A, B)) :- info_(S, X, A, B), !.
@@ -52,7 +54,7 @@ charger_table(Dossier) :-
     ;   throw(error(domain_error(table_conforme_au_manifeste, FT),
                     context(charger_table/1, "l'empreinte du fichier ne vaut pas celle du manifeste")))
     ),
-    retractall(entree_(_, _)), retractall(nom_perso_(_, _)), retractall(ref_not_(_, _, _, _, _, _)),
+    retractall(entree_(_, _)), retractall(cle_perso_(_, _, _)), retractall(ref_not_(_, _, _, _, _, _)),
     retractall(perso_(_)), retractall(info_(_, _, _, _)),
     setup_call_cleanup(open(FT, read, S, [encoding(utf8)]), lire_faits(S, FT, 0, NL1, 0, NL2), close(S)),
     verifier_comptes(M, NL1, NL2),
@@ -97,7 +99,7 @@ fait(personnage(N, Cle), _, A1, A1, A2, A2) :-
     atom(N), string(Cle), notation_est_personnage(N), !,
     assertz(perso_(N)),
     normaliser(Cle, norm(Forme, _, _, _)),
-    (   Forme == "" -> true ; assertz(nom_perso_(Forme, e(iconclass, N, mul, Cle, N))) ).
+    (   Forme == "" -> true ; plier_accents(Forme, Plie), assertz(cle_perso_(Plie, N, Cle)) ).
 fait(reference_notation(C, Ch, V, N, La, Lib), _, A1, A1, A2, A2) :-
     atom(C), atom(Ch), atom(V), atom(N), atom(La), string(Lib), !,
     assertz(ref_not_(C, Ch, V, N, La, Lib)).

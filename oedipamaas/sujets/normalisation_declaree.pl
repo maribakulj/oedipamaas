@@ -33,10 +33,11 @@
     Ne sont PAS normalisés : le complément d'agent (« par Abraham »), le génitif saxon, les sous-chaînes, les accents, les pluriels.
     Aucune règle ne cherche une sous-chaîne libre. */
 :- module(canal_sujets_normalisation,
-          [ normaliser/2, regles_de_normalisation/1, est_article_initial/1 ]).
+          [ normaliser/2, regles_de_normalisation/1, est_article_initial/1, plier_accents/2, sans_prefixe_de_saint/2 ]).
 :- encoding(utf8).
 :- use_module(library(pcre)).
 :- use_module(library(lists)).
+:- use_module(library(unicode)).
 :- use_module(references).
 
 regles_de_normalisation([casse_espaces_apostrophes, article_initial, date_ponctuation_finale, reference_finale]).
@@ -100,3 +101,21 @@ regle4(S0, S, Refs, Applique) :-
     ->  S = S0, Refs = [R], Applique = false
     ;   S = S0, Refs = [], Applique = false
     ).
+
+% --- le repli des accents et le préfixe de saint (docs/CANAL_SUJETS.md, § 7 ter, D2) ------------------------------------------------
+% Ce ne sont PAS des règles de la normalisation du § 4 : ils ne servent qu'à la comparaison d'une déclaration avec les clés des
+% personnages de la table (designation.pl, étape « personnage »), jamais à l'index des libellés ni à la forme normalisée écrite.
+
+%   plier_accents(+Texte, -Plie) : minuscules, accents ôtés (décomposition canonique, marques combinantes retirées).
+%     « Jérôme » -> « jerome » ; « JEROME » -> « jerome » ; contre-exemple : « œ » et « ß » restent (ce ne sont pas des accents).
+plier_accents(T, Plie) :-
+    text_to_string(T, S0), string_lower(S0, S1),
+    unicode_nfd(S1, D0), text_to_string(D0, D),
+    re_replace("\\p{M}+"/g, "", D, Plie0), text_to_string(Plie0, Plie).
+
+%   sans_prefixe_de_saint(+Plie, -Reste) : retire un préfixe initial saint, sainte, st, st., ste (suivi d'une espace et d'un autre mot) ;
+%     échoue s'il n'y en a pas. « saint jerome » -> « jerome » ; « st. jerome » -> « jerome » ; échec : « saintongeais », « st » seul,
+%     « sainte-beuve » (pas d'espace après le préfixe).
+sans_prefixe_de_saint(Plie, Reste) :-
+    re_matchsub("^(?:saint|sainte|st|ste)\\.?\\s+(?=\\S)"/i, Plie, D, []),
+    string_length(D.0, N), sub_string(Plie, N, _, 0, Reste).

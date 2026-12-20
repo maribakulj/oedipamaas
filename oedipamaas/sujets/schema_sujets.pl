@@ -12,12 +12,14 @@
         par sorte de déclaration (titre, titre_texte, sujet ; l'ordre n'est pas imposé) (titre_texte peut figurer sans titre : un document de genre titre
         dont le texte est la déclaration) ;
       - le statut (S2), relu comme un terme du § 5 : declare(reference(R)) (R non vide) ; designe_sous_hypothese(usage_conventionnel) ;
-        designe_sous_hypothese(usage_conventionnel, designation_partielle(R)), R ∈ prefixe_de_titre, nom_seul ; ambigu(Liste) ;
+        designe_sous_hypothese(usage_conventionnel, designation_partielle(R)), R ∈ prefixe_de_titre, nom_seul ; ambigu(Liste, Fondement)
+        (§ 7 ter, D9 : Fondement, liste triée sans doublon non vide de usage_conventionnel, designation_partielle(R), reference(R) ;
+        la forme ambigu(Liste), sans fondement, d'un fichier de sujets plus ancien, est lue mais plus jamais écrite) ;
         non_resolu. Tout autre terme est refusé : en particulier il n'existe pas de statut `designe` sans hypothèse, ni de `declare`
         sans référence, ni de statut `etabli` ;
       - la cohérence statut/notations : declare et designe_* ont exactement une notation ; ambigu en a au moins deux, égales à sa
-        liste, triées, sans doublon ; non_resolu n'en a aucune ; designation_partielle(nom_seul) ne désigne qu'un personnage
-        (11H(NOM) ou 11HH(NOM)), jamais un épisode ; une notation n'a ni espace de bord ni parenthèses déséquilibrées ;
+        liste, triées, sans doublon ; non_resolu n'en a aucune ; designation_partielle(nom_seul) (seule ou dans le fondement d'un ambigu)
+        ne désigne que des personnages (11H(NOM) ou 11HH(NOM)), jamais un épisode ; une notation n'a ni espace de bord ni parenthèses déséquilibrées ;
       - la provenance (S4) : non vide pour toute désignation autre que non_resolu (qui n'a ni notation ni provenance) ; chaque entrée
         iconclass a pour id une notation de la désignation, chaque entrée wikidata un QID ;
       - versions : trois empreintes (chaînes non vides ; § 6 n'en fixe pas la forme : la commande écrit des sha256 hexadécimaux). */
@@ -136,7 +138,7 @@ erreur_entree_provenance(Ch, P, E) :-
     ;   cles_exactes(Ch, P, [source, id, langue, libelle], E)
     ;   get_dict(source, P, S), \+ memberchk(S, ["iconclass", "wikidata"]), sous(Ch, source, C), err(C, "iconclass ou wikidata attendu", E)
     ;   get_dict(id, P, I), \+ ( string(I), I \== "" ), sous(Ch, id, C), err(C, "chaîne non vide attendue", E)
-    ;   get_dict(langue, P, L), \+ memberchk(L, ["fr", "en", "mul"]), sous(Ch, langue, C), err(C, "fr, en ou mul attendu", E)
+    ;   get_dict(langue, P, L), \+ memberchk(L, ["fr", "en"]), sous(Ch, langue, C), err(C, "fr ou en attendu (§ 6 ; une clé de personnage porte la langue de la déclaration : § 7 ter, D2)", E)
     ;   get_dict(libelle, P, L), \+ ( string(L), L \== "" ), sous(Ch, libelle, C), err(C, "chaîne non vide attendue", E)
     ;   get_dict(source, P, "wikidata"), get_dict(id, P, I), string(I), \+ re_match("^Q[0-9]+$", I), sous(Ch, id, C), err(C, "QID attendu", E)
     ).
@@ -146,8 +148,13 @@ erreur_statut(Ch, X, S, E) :-
     sous(Ch, statut, C),
     (   \+ string(S) -> err(C, "chaîne attendue (terme du § 5)", E)
     ;   catch(term_string(T, S, [syntax_errors(error)]), _, fail)
-    ->  (   statut_valide(T, Regle, NotationsStatut) -> coherence_statut(C, X, Regle, NotationsStatut, E)
-        ;   err(C, "statut hors du § 5 (declare(reference(R)), designe_sous_hypothese(usage_conventionnel[, designation_partielle(R)]), ambigu(L), non_resolu)", E)
+    ->  (   statut_valide(T, Regle, NotationsStatut)
+        ->  (   coherence_statut(C, X, Regle, NotationsStatut, E)
+            ;   T = ambigu(_, F), memberchk(designation_partielle(nom_seul), F), get_dict(notations, X, Ns), is_list(Ns),
+                member(N, Ns), \+ personnage(N),
+                err(C, "un fondement nom_seul ne désigne que des personnages (11H(NOM), 11HH(NOM)), jamais un épisode", E)
+            )
+        ;   err(C, "statut hors du § 5 (declare(reference(R)), designe_sous_hypothese(usage_conventionnel[, designation_partielle(R)]), ambigu(L, Fondement), non_resolu)", E)
         )
     ;   err(C, "terme illisible", E)
     ).
@@ -155,8 +162,15 @@ erreur_statut(Ch, X, S, E) :-
 statut_valide(declare(reference(R)), declare, []) :- atomic(R), R \== '', R \== "".
 statut_valide(designe_sous_hypothese(usage_conventionnel), usage, []).
 statut_valide(designe_sous_hypothese(usage_conventionnel, designation_partielle(R)), partielle(R), []) :- memberchk(R, [prefixe_de_titre, nom_seul]).
-statut_valide(ambigu(L), ambigu, L) :- is_list(L), maplist(atomic, L).
+statut_valide(ambigu(L), ambigu, L) :- is_list(L), maplist(atomic, L).             % forme sans fondement : lue, plus écrite
+statut_valide(ambigu(L, F), ambigu, L) :- is_list(L), maplist(atomic, L), fondement_valide(F).
 statut_valide(non_resolu, non_resolu, []).
+
+fondement_valide(F) :-
+    is_list(F), F \== [], sort(F, F), maplist(element_de_fondement, F).
+element_de_fondement(usage_conventionnel).
+element_de_fondement(designation_partielle(R)) :- memberchk(R, [prefixe_de_titre, nom_seul]).
+element_de_fondement(reference(R)) :- atomic(R), R \== '', R \== "".
 
 coherence_statut(C, X, Regle, NotStatut, E) :-
     get_dict(notations, X, Ns), get_dict(provenance, X, Prov), is_list(Ns), is_list(Prov),
@@ -165,7 +179,7 @@ coherence_statut(C, X, Regle, NotStatut, E) :-
     ->  ( NN =\= 0 ; NP =\= 0 ), err(C, "non_resolu n'a ni notation ni provenance", E)
     ;   NP =:= 0, err(C, "provenance non vide exigée (S4) : une désignation sans source n'existe pas", E)
     ;   Regle == ambigu, \+ ( NN >= 2, liste_egale(NotStatut, Ns) ),
-        err(C, "ambigu(Liste) : au moins deux notations, toutes gardées, égales à `notations`", E)
+        err(C, "ambigu(Liste[, Fondement]) : au moins deux notations, toutes gardées, égales à `notations`", E)
     ;   Regle \== ambigu, NN =\= 1, err(C, "une seule notation exigée hors ambigu", E)
     ;   Regle = partielle(nom_seul), member(N, Ns), \+ personnage(N),
         err(C, "nom_seul ne désigne qu'un personnage (11H(NOM), 11HH(NOM)), jamais un épisode", E)
@@ -181,11 +195,11 @@ personnage(N) :- string(N), re_match("^11HH?\\([^()]+\\)$", N), \+ sub_string(N,
 valider_manifeste(D, Es) :-
     (   is_dict(D) -> findall(E, erreur_manifeste(D, E), Es) ; Es = [erreur('', "objet JSON attendu")] ).
 
-erreur_manifeste(D, E) :- cles_exactes('', D, [canal, protocole_sujets, entree, sortie, documents, documents_sans_declaration, declarations, statuts, versions, table], E).
+erreur_manifeste(D, E) :- cles_exactes('', D, [canal, protocole_sujets, entree, sortie, documents, documents_sans_declaration, declarations, documents_texte_ignore_sans_genre, statuts, versions, table], E).
 erreur_manifeste(D, E) :- get_dict(canal, D, V), V \== "sujets", err(canal, "« sujets » attendu", E).
 erreur_manifeste(D, E) :- get_dict(protocole_sujets, D, V), V \== "1.0", err(protocole_sujets, "« 1.0 » attendu", E).
 erreur_manifeste(D, E) :-
-    member(K, [documents, documents_sans_declaration, declarations]), get_dict(K, D, V), \+ ( integer(V), V >= 0 ), err(K, "entier >= 0 attendu", E).
+    member(K, [documents, documents_sans_declaration, declarations, documents_texte_ignore_sans_genre]), get_dict(K, D, V), \+ ( integer(V), V >= 0 ), err(K, "entier >= 0 attendu", E).
 erreur_manifeste(D, E) :-
     get_dict(statuts, D, S),
     (   \+ is_dict(S) -> err(statuts, "objet attendu", E)

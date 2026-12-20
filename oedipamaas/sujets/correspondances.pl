@@ -1,7 +1,8 @@
 /*  L'outil des correspondances entre la sortie de figure et la sortie de sujets (docs/CANAL_SUJETS.md, § 7).
         swipl oedipamaas/sujets/correspondances.pl --figure FIGURE.jsonl --sujets SUJETS.jsonl --sortie CORRESPONDANCES.jsonl
     Lit les deux fichiers sans les modifier ; écrit CORRESPONDANCES et CORRESPONDANCES.manifeste.json (le chemin donné plus « .manifeste.json »). Voir
-    calcul_correspondances.pl. Code de sortie 0 ; 2 pour une option manquante, un lot qui n'est pas le même, une ligne non conforme. */
+    calcul_correspondances.pl. Code de sortie 0 ; 2 pour une option manquante, un lot qui n'est pas le même (aucun document en commun : § 7 ter, D7), une ligne non conforme,
+    une sortie (ou son manifeste) qui est un des fichiers d'entrée (D8) : rien n'est alors écrit. */
 :- initialization(main, main).
 :- use_module(calcul_correspondances).
 :- use_module(commun).

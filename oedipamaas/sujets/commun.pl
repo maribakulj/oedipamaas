@@ -7,7 +7,8 @@
     - l'écriture JSON à ordre de clés fixé (déterminisme à l'octet, X8) : un objet est obj([Cle-Valeur, ...]), une liste est une
       liste, une chaîne est une chaîne, null, true, false sont des atomes ;
     - la lecture JSONL (une valeur JSON par ligne, lignes vides ignorées) ;
-    - le dossier du code et l'empreinte du code du canal (« regles » de versions).
+    - le dossier du code et l'empreinte du code du canal (« regles » de versions) ;
+    - la protection des entrées (§ 7 ter, D8) : refuser_sorties_sur_entrees/2.
     Pas de repli silencieux : une ligne JSON illisible, un fichier absent, un résultat vide attendu sont des erreurs. */
 :- module(canal_sujets_commun,
           [ sha256_fichier/2, sha256_texte/2,
@@ -15,6 +16,7 @@
             lire_jsonl/2,
             dossier_du_canal/1, empreinte_du_code/1,
             ecrire_fichier_atomique/2,
+            refuser_sorties_sur_entrees/2, sorties_de_commande/2,
             protocole_sujets/1, lire_options/3 ]).
 :- encoding(utf8).
 :- use_module(library(crypto)).
@@ -124,6 +126,29 @@ ecrire_fichier_atomique(F, Corps) :-
     atom_concat(F, '.partiel', Tmp),
     setup_call_cleanup(open(Tmp, write, O, [encoding(utf8)]), call(Corps, O), close(O)),
     rename_file(Tmp, F).
+
+% --- Entrées protégées (§ 7 ter, D8) ---------------------------------------------------------------------------------------------
+
+% sorties_de_commande(+Sortie, -Fichiers) : le fichier de sortie d'une commande à manifeste de même nom, leurs fichiers temporaires
+% (« .partiel », voir ecrire_fichier_atomique/2 et les commandes) : tout ce que la commande peut écrire ou renommer.
+sorties_de_commande(Sortie, [Sortie, P1, M, P2]) :-
+    atom_concat(Sortie, '.partiel', P1),
+    atom_concat(Sortie, '.manifeste.json', M),
+    atom_concat(M, '.partiel', P2).
+
+% refuser_sorties_sur_entrees(+Entrees, +Sorties) : une sortie dont le chemin réel (same_file/2 : chemins absolus, liens symboliques,
+% liens physiques) est celui d'une entrée est refusée : error(permission_error(ecrire, entree, Sortie), _), avant toute écriture
+% (code de sortie 2 des commandes). Une entrée absente n'est pas ce contrôle : sa lecture échoue plus loin avec son propre message.
+refuser_sorties_sur_entrees(Entrees, Sorties) :-
+    forall(( member(Sortie, Sorties), member(Entree, Entrees) ),
+           (   sortie_est_entree(Sortie, Entree)
+           ->  throw(error(permission_error(ecrire, entree, Sortie),
+                           context(refuser_sorties_sur_entrees/2, 'une sortie ne peut pas être une entrée (même fichier)')))
+           ;   true
+           )).
+
+sortie_est_entree(Sortie, Entree) :-
+    (   exists_file(Entree) -> same_file(Sortie, Entree) ; fail ).
 
 % --- Options de la ligne de commande ------------------------------------------------------------------------------------------
 

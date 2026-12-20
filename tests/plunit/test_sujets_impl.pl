@@ -262,8 +262,8 @@ test(l2_les_rejets_sont_comptes) :-
     current_banc(_, T), manifeste(T, M), C = M.comptes,
     assertion(C.l2_lignes_lues =:= 13), assertion(C.l2_rejetees.langue_hors_fr_en =:= 1),
     assertion(C.l2_rejetees.notation_hors_divisions =:= 1), assertion(C.l2_rejetees.element_oeuvre =:= 0),
-    % § 7 bis : une notation absente de L1 n'est plus rejetée (le § 3 ne l'exige pas) ; elle est gardée et comptée à part
-    assertion(C.l2_notation_absente_de_l1 =:= 1), assertion(C.libelles_l2 =:= 11).
+    % § 7 ter, D5 : L2 ne garde que des notations de L1 ; une notation absente de L1 est exclue et comptée par motif
+    assertion(C.l2_rejetees.notation_absente_de_l1 =:= 1), assertion(C.libelles_l2 =:= 10).
 test(personnages) :-
     current_banc(_, T), directory_file_path(T, 'table_sujets.pl', F),
     findall(N, faits(F, personnage(N, _)), Ns0), sort(Ns0, Ns),
@@ -445,6 +445,8 @@ oublier_banc :- ( banc_courant(R, _) -> delete_directory_and_contents(R) ; true 
 noter_banc_charge :- noter_banc, banc_courant(_, T), charger_table(T).
 
 d(Langue, Chaine, Statut, Ns) :- designer(Langue, Chaine, designation(Statut, Ns, _, _, _)).
+% la déclaration `sujet` : la seule où une référence nue (« Genèse 22 ») vaut declare (§ 7 ter, D3)
+ds(Langue, Chaine, Statut, Ns) :- designer(Langue, sujet, Chaine, designation(Statut, Ns, _, _, _)).
 
 test(usage_conventionnel_egalite_l1) :- d(fr, "Le Sacrifice d'Isaac", S, Ns), assertion(S == designe_sous_hypothese(usage_conventionnel)), assertion(Ns == ['71C131']).
 test(usage_conventionnel_egalite_l2_alias) :- d(fr, "Le sacrifice d'Abraham", S, Ns), assertion(S == designe_sous_hypothese(usage_conventionnel)), assertion(Ns == ['71C131']).
@@ -455,24 +457,24 @@ test(provenance_non_vide_et_source_dite) :-
 test(declare_par_reference) :-
     d(fr, "Paysage (Gn 22)", S, Ns), assertion(S = declare(reference(_))), assertion(Ns == ['71C131']).
 test(declare_reference_en_entier_francais_anglais) :-
-    d(fr, "Genèse 22", S1, N1), d(en, "Genesis 22", S2, N2), assertion(S1 == S2), assertion(N1 == N2), assertion(S1 = declare(_)).
-test(declare_versets) :- d(fr, "Matthieu 5,3-12", S, Ns), assertion(S = declare(_)), assertion(Ns == ['73C7711']).
+    ds(fr, "Genèse 22", S1, N1), ds(en, "Genesis 22", S2, N2), assertion(S1 == S2), assertion(N1 == N2), assertion(S1 = declare(_)).
+test(declare_versets) :- ds(fr, "Matthieu 5,3-12", S, Ns), assertion(S = declare(_)), assertion(Ns == ['73C7711']).
 test(reference_de_chapitre_plusieurs_notations_est_ambigue) :-
-    d(fr, "Mt 5", S, Ns), assertion(S == ambigu(['73C7431', '73C7711'])), assertion(Ns == ['73C7431', '73C7711']).
+    ds(fr, "Mt 5", S, Ns), assertion(S = ambigu(['73C7431', '73C7711'], [reference(_)])), assertion(Ns == ['73C7431', '73C7711']).
 test(reference_non_associee_ne_donne_pas_declare) :-
     d(fr, "Isaac (Gn 30)", S, Ns), assertion(S == non_resolu), assertion(Ns == []),
     d(fr, "Paysage (Ps. 3:1)", S2, _), assertion(S2 == non_resolu).
 test(reference_inconnue_de_la_table_n_est_pas_une_reference) :- d(fr, "Isaac (Jo. 22)", S, _), assertion(S == non_resolu).
 test(declare_toujours_avec_reference_dans_la_provenance) :-
     forall(member(T, ["Paysage (Gn 22)", "Ov., Mét. X, 104", "Ovide, Métamorphoses X 104"]),
-           ( designer(fr, T, designation(S, _, P, _, _)), ( S = declare(_) -> assertion(P \== []) ; true ) )).
-test(ovide_livre_et_vers) :- d(fr, "Ovide, Métamorphoses X 104", S, Ns), assertion(S = declare(_)), assertion(Ns == ['97A2']).
-test(ovide_livre_seul_ambigu) :- d(fr, "Ov., Mét. X", S, Ns), assertion(S = ambigu(_)), assertion(Ns == ['97A2', '97A3']).
+           ( designer(fr, sujet, T, designation(S, _, P, _, _)), ( S = declare(_) -> assertion(P \== []) ; true ) )).
+test(ovide_livre_et_vers) :- ds(fr, "Ovide, Métamorphoses X 104", S, Ns), assertion(S = declare(_)), assertion(Ns == ['97A2']).
+test(ovide_livre_seul_ambigu) :- ds(fr, "Ov., Mét. X", S, Ns), assertion(S = ambigu(_, [reference(_)])), assertion(Ns == ['97A2', '97A3']).
 test(ambigu_garde_toutes_les_notations) :-
     d(fr, "Orphée et Eurydice", S, Ns),
     assertion(Ns == ['83(OVID, Metamorphoses X:1-85)', '94O213', '94O21'] ; Ns == ['83(OVID, Metamorphoses X:1-85)', '94O21', '94O213']),
-    assertion(S = ambigu(Ns)).
-test(ambigu_langue_en_garde_les_libelles_de_la_langue) :- d(en, "Orpheus and Eurydice", S, Ns), assertion(S = ambigu(Ns)), assertion(length(Ns, 2)).
+    assertion(S = ambigu(Ns, [usage_conventionnel])).
+test(ambigu_langue_en_garde_les_libelles_de_la_langue) :- d(en, "Orpheus and Eurydice", S, Ns), assertion(S = ambigu(Ns, [usage_conventionnel])), assertion(length(Ns, 2)).
 test(prefixe_de_titre_agent) :-
     d(fr, "Le Sacrifice d'Isaac par Abraham", S, Ns),
     assertion(S == designe_sous_hypothese(usage_conventionnel, designation_partielle(prefixe_de_titre))), assertion(Ns == ['71C131']).
@@ -488,9 +490,12 @@ test(sous_chaine_seule_ne_designe_rien) :-
 test(libelle_entier_designe_mais_pas_sa_sous_chaine_92I7118) :-
     d(en, "Attributes of Medusa", S, Ns), assertion(S == designe_sous_hypothese(usage_conventionnel)), assertion(Ns == ['92I7118']),
     d(en, "Medusa and her attributes", S2, _), assertion(S2 == non_resolu).
-test(libelle_l2_de_personnage_egalite_et_non_nom_seul) :-          % § 5 : l'égalité à un libellé L2 désigne sous hypothèse, personnage compris
-    d(fr, "Saint Jérôme", S, Ns),
+test(libelle_l2_de_personnage_seul_egalite_sur_les_personnages) :-   % § 7 ter, D1 : un libellé (non une clé) de personnage désigne le personnage seul
+    d(fr, "Jérôme de Stridon", S, Ns),
     assertion(S == designe_sous_hypothese(usage_conventionnel)), assertion(Ns == ['11H(JEROME)']).
+test(saint_jerome_egale_la_cle_apres_pliage_d2) :-                  % § 7 ter, D2 : « Saint Jérôme » -> jerome ; la clé l'emporte sur l'égalité de libellé (D1)
+    d(fr, "Saint Jérôme", S, Ns),
+    assertion(S == designe_sous_hypothese(usage_conventionnel, designation_partielle(nom_seul))), assertion(Ns == ['11H(JEROME)']).
 test(nom_seul_par_la_cle_iconclass_sans_langue) :-
     d(fr, "Jerome", S, Ns), assertion(S = designe_sous_hypothese(_, designation_partielle(nom_seul))), assertion(Ns == ['11H(JEROME)']),
     d(en, "John", S2, Ns2), assertion(Ns2 == ['11H(JOHN)']), assertion(S2 = designe_sous_hypothese(_, designation_partielle(nom_seul))).
@@ -609,7 +614,7 @@ test(manifeste_comptes_par_statut) :-
     current_banc(R, _), atomic_list_concat([R, '/s.jsonl.manifeste.json'], M),
     setup_call_cleanup(open(M, read, St, [encoding(utf8)]), json_read_dict(St, D), close(St)),
     valider_manifeste(D, Es), assertion(Es == []),
-    assertion(D.documents == 6), assertion(D.documents_sans_declaration == 2), assertion(D.declarations == 7),
+    assertion(D.documents == 6), assertion(D.documents_sans_declaration == 2), assertion(D.declarations == 7), assertion(D.documents_texte_ignore_sans_genre == 1),
     get_dict(versions, D, Vs), get_dict(regles, Vs, Rg), assertion(Rg \== ""), get_dict(table, D, Tb), get_dict(libelles_l1, Tb, NL1), assertion(NL1 > 0).
 test(entree_et_table_non_modifiees) :-
     current_banc(R, T), atomic_list_concat([R, '/e.jsonl'], E), directory_file_path(T, 'table_sujets.pl', F),
@@ -781,6 +786,408 @@ test(lettre_doublee_et_cles_7_bis) :-            % § 7 bis : 11H et 11HH sont f
 :- end_tests(correspondances).
 
 % ===============================================================================================================================
+% Les décisions D1 à D11 du § 7 ter (docs/CANAL_SUJETS.md) : tests du développeur, sur un banc synthétique à part (celui des groupes
+% précédents n'est pas modifié). Les valeurs attendues viennent du texte des décisions.
+:- begin_tests(decisions_7ter, [setup(banc_7ter), cleanup(oublier_banc_7ter)]).
+
+:- dynamic banc7/4.            % banc7(Racine, TableIntegree, TableFichier, FichierClasses)
+
+lib7(f_01, '11H(LAZARUS)', "Lazarus of Bethany", "Lazare de Béthanie").
+lib7(f_01, '11H(LAZARUS)9', "the raising of Lazarus", "la résurrection de Lazare").
+lib7(f_01, '11HH(HELENA)', "the empress Helena", "l'impératrice Hélène").
+lib7(f_01, '11HH(MARY MAGDALENE)', "the penitent Mary Magdalene", "Marie-Madeleine pénitente").
+lib7(f_01, '11HH(MARY MAGDALENE)36', "Mary Magdalene washing the feet of Christ", "Marie-Madeleine lavant les pieds du Christ").
+lib7(f_01, '11H(JEROME)', "the monk Jerome (Hieronymus)", "le moine Jérôme (Hieronymus)").
+lib7(f_01, '11H(JEROME)12', "Saint Jerome in his study", "saint Jérôme dans son étude").
+lib7(f_01, '11H(ÉLOI)', "the goldsmith Eligius", "l'orfèvre Éloi").
+lib7(f_01, '11H(AGNES)', "the abbess Agnes", "l'abbesse Agnès").
+lib7(f_01, '11HH(AGNES)', "the martyr Agnes", "la martyre Agnès").
+lib7(f_5678, '71B42', "the Tower of Babel (Genesis 11:1-9)", "la tour de Babel (Genèse 11:1-9)").
+lib7(f_5678, '71B44', "the dispersion of the nations (Genesis 11:8-9)", "la dispersion des peuples (Genèse 11:8-9)").
+lib7(f_5678, '71C13', "the story of Abraham", "l'histoire d'Abraham").
+lib7(f_5678, '71C131', "the sacrifice of Isaac (Genesis 22)", "le sacrifice d'Isaac (Genèse 22)").
+lib7(f_5678, '71O331', "the prophecy of Immanuel (Isaiah 7:14)", "la prophétie d'Emmanuel (Isaiah 7:14)").
+lib7(f_5678, '83(SHAKESPEARE, All\'s Well That Ends Well, Act 4, scene 4)', "Helena", "Helena").
+lib7(f_9, '94O21', "Orpheus and Eurydice", "Orphée et Eurydice").
+lib7(f_9, '94O22', "Orpheus and Eurydice", "Orphée et Eurydice").
+
+ecrire_iconclass_7ter(Dir) :-
+    forall(member(L, [fr, en]),
+           ( atomic_list_concat([Dir, '/txt/', L], D), make_directory_path(D),
+             forall(member(F, [f_5678, f_9, f_01]),
+                    ( fichier_de(F, Suffixe), atomic_list_concat([D, '/txt_', L, '_', Suffixe, '.txt'], Fich),
+                      setup_call_cleanup(open(Fich, write, O, [encoding(utf8)]),
+                          forall(( lib7(F, N, En, Fr), ( L == en -> T = En ; T = Fr ) ), format(O, "~w|~w~n", [N, T])),
+                          close(O)) )) )).
+
+% l'extrait : (qid, notation, langue, libellé, classes)
+extrait_7ter([
+  l7("Q1", "11H(LAZARUS)9", "en", "Lazarus", []),                          % un épisode qui porte le nom du personnage (B1)
+  l7("Q2", "11H(JEROME)", "fr", "Jérôme de Stridon", []),                  % un alias complet du personnage
+  l7("Q3", "11H(JEROME)12", "fr", "Jérôme de Stridon", []),                % le même libellé sur un épisode
+  l7("Q4", "11HH(MARY MAGDALENE)36", "en", "Mary Magdalene", []),
+  l7("Q5", "71ZZ9", "en", "Hieronymus", []),                               % D5 : notation absente de L1
+  l7("Q6", "11HH(...)7(+2)", "en", "The Glorification of the Virgin", []), % D5 : un modèle
+  l7("Q7", "71C131", "en", "Tied Isaac", ["Q79218"]),                      % D6 : une sous-classe d'œuvre (triptyque), absente de la liste intégrée
+  l7("Q8", "11H(LAZARUS)9", "en", "Lazarus painted", ["Q3305213"]),        % une peinture : exclue des deux façons
+  l7("Q9", "71C131", "fr", "Isaac lié", ["Q1190554"])]).                   % un événement : gardée
+
+ecrire_extrait_7ter(F) :-
+    extrait_7ter(Ls),
+    setup_call_cleanup(open(F, write, O, [encoding(utf8)]),
+        forall(member(l7(Q, N, La, Lib, Cs), Ls),
+               ( findall(S, ( member(C, Cs), format(string(S), "\"~w\"", [C]) ), Ss), atomic_list_concat(Ss, ',', Liste),
+                 json_en_chaine(obj([qid-Q, notation-N, langue-La, libelle-Lib, type-"label"]), J0),
+                 sub_string(J0, 0, _, 1, J1), format(O, "~s,\"classes\":[~w]}~n", [J1, Liste]) )),
+        close(O)).
+
+banc_7ter :-
+    nouveau_dossier(R),
+    atomic_list_concat([R, '/iconclass-data'], Ic), make_directory_path(Ic), ecrire_iconclass_7ter(Ic),
+    atomic_list_concat([R, '/extrait.jsonl'], Ex), ecrire_extrait_7ter(Ex),
+    atomic_list_concat([R, '/classes.json'], Cl),
+    ecrire_lignes(Cl, ["{\"racines\":[\"Q4502142\"],\"date\":\"2026-12-20\",\"classes\":[{\"qid\":\"Q3305213\",\"libelle_fr\":\"peinture\",\"elements_dans_extrait\":9},{\"qid\":\"Q79218\",\"libelle_en\":\"triptych\"}]}"]),
+    atomic_list_concat([R, '/requete.json'], Rq), ecrire_lignes(Rq, ["{\"requete\":\"synthetique\"}"]),
+    atomic_list_concat([R, '/t_int'], T1), make_directory_path(T1),
+    atomic_list_concat([R, '/t_fic'], T2), make_directory_path(T2),
+    construire_table([sortie(T1), iconclass(Ic), extrait_l2(Ex), commit_iconclass('0123456789abcdef0123456789abcdef01234567')]),
+    construire_table([sortie(T2), iconclass(Ic), extrait_l2(Ex), commit_iconclass('0123456789abcdef0123456789abcdef01234567'),
+                      classes_oeuvre(Cl), fichier_requete(Rq), requete_extrait('synthetique')]),
+    retractall(banc7(_, _, _, _)), assertz(banc7(R, T1, T2, Cl)),
+    charger_table(T1).
+oublier_banc_7ter :- ( banc7(R, _, _, _) -> delete_directory_and_contents(R) ; true ), retractall(banc7(_, _, _, _)).
+
+b7(R) :- banc7(R, _, _, _), !.
+
+% les assistants des autres groupes (locaux à leur unité) : copies pour ce groupe
+lot(Entree, Sortie, Table, Exit, Err) :- lancer('commande_sujets.pl', ['--entree', Entree, '--sortie', Sortie, '--table', Table], Exit, Err).
+hexa("0123456789012345678901234567890123456789012345678901234567890123").
+ligne(Statut, Notations, Provenance, D) :-
+    hexa(H),
+    Des = _{id: "d/sujet/1", declaration: "titre", chaine: "x", forme_normalisee: "x", statut: Statut, notations: Notations, provenance: Provenance, regles: []},
+    D = _{canal: "sujets", protocole_sujets: "1.0", document: "d", designations: [Des], versions: _{table: H, exclusions: H, regles: H}}.
+prov(N, _{source: "iconclass", id: N, langue: "fr", libelle: "l"}).
+sujets_ligne(Doc, Designations, L) :-
+    hexa(H), L = obj([canal-"sujets", protocole_sujets-"1.0", document-Doc, designations-Designations, versions-obj(["table"-H, exclusions-H, regles-H])]).
+desig(Doc, N, Statut, Notations, Provs, obj([id-Id, declaration-Decl, chaine-"x", forme_normalisee-"x", statut-Statut, notations-Notations, provenance-Provs, regles-[]])) :-
+    format(string(Id), "~w/sujet/~d", [Doc, N]), ( N =:= 1 -> Decl = "titre" ; Decl = "sujet" ).
+prv(N, obj([source-"iconclass", id-N, langue-"fr", libelle-"l"])).
+ecrire_json_lignes(F, Ls) :- setup_call_cleanup(open(F, write, O, [encoding(utf8)]), forall(member(L, Ls), ( ecrire_json(O, L), nl(O) )), close(O)).
+lot_a_la_main(Dir, Fig, Suj) :-
+    atomic_list_concat([Dir, '/fig.jsonl'], Fig), atomic_list_concat([Dir, '/suj.jsonl'], Suj),
+    ecrire_json_lignes(Fig, [ obj([document-"a", codes-[obj([notation-"71C131"]), obj([notation-"71C13"])]]),
+                              obj([document-"b", codes-[obj([notation-"94O21"])]]),
+                              obj([document-"c", codes-[], erreur-obj([code-"texte_absent"])]) ]),
+    prv("71C131", P1), prv("94O21", P2), prv("94O22", P3),
+    desig("a", 1, "designe_sous_hypothese(usage_conventionnel)", ["71C131"], [P1], Da1),
+    desig("b", 1, "ambigu(['94O21', '94O22'], [usage_conventionnel])", ["94O21", "94O22"], [P2, P3], Db1),
+    sujets_ligne("a", [Da1], La), sujets_ligne("b", [Db1], Lb), sujets_ligne("c", [], Lc),
+    ecrire_json_lignes(Suj, [La, Lb, Lc]).
+t7(Sorte, Langue, Chaine, Statut, Ns, Prov) :- designer(Langue, Sorte, Chaine, designation(Statut, Ns, Prov, _, _)).
+nom_seul(designe_sous_hypothese(usage_conventionnel, designation_partielle(nom_seul))).
+
+% --- D1 : un nom de personnage ne désigne jamais un épisode --------------------------------------------------------------------------
+test(d1_precondition_les_homonymes_d_episode_existent) :-
+    assertion(entree_de_forme("helena", e(iconclass, _, en, _, '83(SHAKESPEARE, All\'s Well That Ends Well, Act 4, scene 4)'))),
+    assertion(entree_de_forme("lazarus", e(wikidata, 'Q1', en, _, '11H(LAZARUS)9'))),
+    assertion(entree_de_forme("mary magdalene", e(wikidata, 'Q4', en, _, '11HH(MARY MAGDALENE)36'))).
+test(d1_helena_designe_le_personnage_jamais_la_scene) :-
+    nom_seul(S),
+    forall(member(La, [en, fr, aucune]),
+           ( t7(titre, La, "Helena", St, Ns, _), assertion(St == S), assertion(Ns == ['11HH(HELENA)']) )).
+test(d1_lazarus_et_mary_magdalene) :-
+    nom_seul(S),
+    t7(titre, en, "Lazarus", S1, N1, _), assertion(S1 == S), assertion(N1 == ['11H(LAZARUS)']),
+    t7(titre, en, "Mary Magdalene", S2, N2, _), assertion(S2 == S), assertion(N2 == ['11HH(MARY MAGDALENE)']).
+test(d1_ambigu_entre_personnages_seulement) :-
+    t7(titre, fr, "Agnes", S, Ns, _),
+    assertion(S = ambigu(['11H(AGNES)', '11HH(AGNES)'], [designation_partielle(nom_seul)])), assertion(Ns == ['11H(AGNES)', '11HH(AGNES)']).
+test(d1_un_libelle_de_personnage_designe_les_personnages_seuls) :-
+    t7(titre, fr, "Jérôme de Stridon", S, Ns, Prov),
+    assertion(S == designe_sous_hypothese(usage_conventionnel)), assertion(Ns == ['11H(JEROME)']),     % jamais 11H(JEROME)12, de même libellé
+    assertion(memberchk(e(wikidata, 'Q2', fr, _, '11H(JEROME)'), Prov)), assertion(\+ memberchk(e(_, _, _, _, '11H(JEROME)12'), Prov)).
+test(d1_contre_exemple_un_libelle_d_episode_se_designe_comme_avant) :-
+    t7(titre, en, "The raising of Lazarus", S, Ns, _), assertion(S == designe_sous_hypothese(usage_conventionnel)), assertion(Ns == ['11H(LAZARUS)9']).
+test(d1_regle_avant_l_egalite_de_libelle_et_apres_la_reference) :-
+    t7(titre, en, "Helena (Gn 22)", S, Ns, _),            % la référence passe d'abord ; le nom de personnage n'y est pas compatible (D4)
+    assertion(S = ambigu(_, _)), assertion(memberchk('71C131', Ns)), assertion(memberchk('11HH(HELENA)', Ns)).
+
+% --- D2 : « seul nom propre » : préfixe de saint, accents, langue de la provenance ------------------------------------------------------
+test(d2_saint_jerome_egale_la_cle) :-
+    nom_seul(S),
+    forall(member(La-Ch, [fr-"Saint Jérôme", en-"Saint Jerome", en-"St. Jerome", en-"St Jerome", fr-"Sainte Jérôme", fr-"Ste Jérôme", fr-"JÉRÔME"]),
+           ( t7(titre, La, Ch, St, Ns, _), assertion(St == S), assertion(Ns == ['11H(JEROME)']) )).
+test(d2_les_accents_sont_otes_des_deux_cotes) :-
+    nom_seul(S),
+    t7(titre, fr, "Eloi", S1, N1, _), assertion(S1 == S), assertion(N1 == ['11H(ÉLOI)']),
+    t7(titre, fr, "Saint Éloi", S2, N2, _), assertion(S2 == S), assertion(N2 == ['11H(ÉLOI)']).
+test(d2_contre_exemples_pas_de_prefixe_collant_ni_de_prefixe_seul) :-
+    t7(titre, fr, "Saintjerome", S1, _, _), assertion(S1 == non_resolu),
+    t7(titre, fr, "Saint", S2, _, _), assertion(S2 == non_resolu),
+    t7(titre, fr, "Saint Jérôme par Rubens", S3, _, _), assertion(S3 == non_resolu).
+test(d2_la_provenance_d_une_cle_porte_la_langue_de_la_declaration) :-
+    t7(titre, fr, "Saint Jérôme", _, _, P1), assertion(P1 == [e(iconclass, '11H(JEROME)', fr, "JEROME", '11H(JEROME)')]),
+    t7(titre, en, "Saint Jerome", _, _, P2), assertion(P2 == [e(iconclass, '11H(JEROME)', en, "JEROME", '11H(JEROME)')]),
+    t7(titre, aucune, "Jerome", _, _, P3),          % sans langue de document : une entrée par langue admise
+    assertion(P3 == [e(iconclass, '11H(JEROME)', en, "JEROME", '11H(JEROME)'), e(iconclass, '11H(JEROME)', fr, "JEROME", '11H(JEROME)')]).
+test(d2_jamais_mul_dans_la_sortie_de_la_commande) :-
+    b7(R), atomic_list_concat([R, '/e_d2.jsonl'], E), atomic_list_concat([R, '/s_d2.jsonl'], S),
+    atomic_list_concat([R, '/t_int'], T),
+    ecrire_lignes(E, ["{\"id\":\"a\",\"titre\":\"Saint Jérôme\",\"langue\":\"fr\"}", "{\"id\":\"b\",\"titre\":\"Jerome\"}"]),
+    lot(E, S, T, Exit, _), assertion(Exit == 0),
+    lire_fichier(S, Txt), assertion(\+ sub_string(Txt, _, _, _, "mul")),
+    lignes_json(S, Ds), forall(( member(D, Ds), member(X, D.designations), member(P, X.provenance) ), assertion(memberchk(P.langue, ["fr", "en"]))),
+    forall(member(D, Ds), ( valider_ligne(D, Es), assertion(Es == []) )).
+test(d2_le_schema_n_admet_plus_mul) :-
+    hexa(H), P = _{source: "iconclass", id: "11H(JEROME)", langue: "mul", libelle: "JEROME"},
+    Des = _{id: "d/sujet/1", declaration: "titre", chaine: "x", forme_normalisee: "x", statut: "designe_sous_hypothese(usage_conventionnel, designation_partielle(nom_seul))",
+            notations: ["11H(JEROME)"], provenance: [P], regles: []},
+    L = _{canal: "sujets", protocole_sujets: "1.0", document: "d", designations: [Des], versions: _{table: H, exclusions: H, regles: H}},
+    valider_ligne(L, Es), assertion(Es \== []).
+
+% --- D3 : la référence nue ne vaut que pour `sujet` --------------------------------------------------------------------------------
+test(d3_reference_nue_dans_un_titre_n_est_pas_un_declare) :-
+    forall(member(Sorte, [titre, titre_texte]),
+           forall(member(La-Ch, [en-"Is 7", en-"Isaiah 7", fr-"Genèse 22", en-"Genesis 22", fr-"Gn 22"]),
+                  ( t7(Sorte, La, Ch, St, Ns, _), assertion(St == non_resolu), assertion(Ns == []) ))).
+test(d3_reference_nue_dans_sujet_est_un_declare) :-
+    t7(sujet, en, "Is 7", S1, N1, _), assertion(S1 = declare(reference('isaiah 7'))), assertion(N1 == ['71O331']),
+    t7(sujet, fr, "Genèse 22", S2, N2, _), assertion(S2 = declare(reference('genesis 22'))), assertion(N2 == ['71C131']).
+test(d3_la_parenthese_finale_compte_dans_un_titre) :-
+    t7(titre, en, "Portrait (Is 7)", S, N, _), assertion(S = declare(reference('isaiah 7'))), assertion(N == ['71O331']),
+    t7(titre_texte, fr, "Paysage (Gn 22)", S2, N2, _), assertion(S2 = declare(_)), assertion(N2 == ['71C131']).
+test(d3_designer_3_est_la_lecture_prudente_titre) :-
+    designer(en, "Is 7", designation(S, _, _, _, _)), assertion(S == non_resolu).
+
+% --- D4 : conflit entre référence et libellé ---------------------------------------------------------------------------------------
+test(d4_la_tour_de_babel_gn_22_n_est_pas_un_declare) :-
+    t7(titre, fr, "La Tour de Babel (Gn 22)", S, Ns, Prov),
+    assertion(S = ambigu(['71B42', '71C131'], _)), assertion(Ns == ['71B42', '71C131']),
+    S = ambigu(_, Fond), assertion(memberchk(reference('genesis 22'), Fond)), assertion(memberchk(usage_conventionnel, Fond)),
+    assertion(memberchk(e(iconclass, '71B42', fr, _, '71B42'), Prov)), assertion(memberchk(e(iconclass, '71C131', fr, _, '71C131'), Prov)).
+test(d4_forme_compatible_ou_vide_ou_non_designante_garde_le_declare) :-
+    forall(member(Ch, ["Le Sacrifice d'Isaac (Gn 22)",          % même notation
+                       "L'histoire d'Abraham (Gn 22)",          % 71C13 est un ancêtre de 71C131
+                       "Paysage (Gn 22)",                       % la forme ne désigne rien
+                       "(Gn 22)"]),                             % forme vide
+           ( t7(titre, fr, Ch, S, Ns, _), assertion(S = declare(reference('genesis 22'))), assertion(Ns == ['71C131'] ) )).
+test(d4_une_reference_a_versets_que_la_table_n_associe_pas_laisse_la_forme_decider) :-
+    t7(titre, fr, "Le Sacrifice d'Isaac (Gn 22:1-19)", S, Ns, _), assertion(S == designe_sous_hypothese(usage_conventionnel)), assertion(Ns == ['71C131']).
+test(d4_reference_non_associee_laisse_la_forme_decider) :-
+    t7(titre, fr, "La Tour de Babel (Gn 30)", S, Ns, _), assertion(S == designe_sous_hypothese(usage_conventionnel)), assertion(Ns == ['71B42']).
+
+% --- D9 : `ambigu` garde son fondement -----------------------------------------------------------------------------------------------
+test(d9_ambigu_par_reference_dit_la_reference) :-
+    t7(sujet, fr, "Gn 11", S, Ns, _), assertion(S = ambigu(['71B42', '71B44'], [reference('genesis 11')])), assertion(Ns == ['71B42', '71B44']).
+test(d9_ambigu_par_egalite_et_par_prefixe) :-
+    t7(titre, en, "Orpheus and Eurydice", S1, N1, _), assertion(S1 == ambigu(['94O21', '94O22'], [usage_conventionnel])), assertion(N1 == ['94O21', '94O22']),
+    t7(titre, en, "Orpheus and Eurydice by Rubens", S2, _, _), assertion(S2 == ambigu(['94O21', '94O22'], [designation_partielle(prefixe_de_titre)])).
+test(d9_les_regles_de_normalisation_restent_dans_la_sortie) :-
+    designer(en, titre, "The Orpheus and Eurydice (Gn 30)", designation(_, _, _, _, Rg)),
+    assertion(Rg == [casse_espaces_apostrophes, article_initial, reference_finale]).
+test(d9_le_validateur_lit_le_fondement) :-
+    prov("94O21", P1), prov("94O22", P2),
+    forall(member(Fond, ["[usage_conventionnel]", "[designation_partielle(prefixe_de_titre)]", "[usage_conventionnel, reference('genesis 22')]"]),
+           ( format(string(St), "ambigu(['94O21', '94O22'], ~s)", [Fond]), ligne(St, ["94O21", "94O22"], [P1, P2], D), valider_ligne(D, Es), assertion(Es == []) )),
+    forall(member(Fond, ["[]", "[inconnu]", "[usage_conventionnel, usage_conventionnel]", "[reference('genesis 22'), usage_conventionnel]", "[designation_partielle(sous_chaine)]", "usage_conventionnel"]),
+           ( format(string(St), "ambigu(['94O21', '94O22'], ~s)", [Fond]), ligne(St, ["94O21", "94O22"], [P1, P2], D), valider_ligne(D, Es), assertion(Es \== []) )).
+test(d9_un_fondement_nom_seul_ne_porte_que_des_personnages) :-
+    prov("11H(AGNES)", P1), prov("11HH(AGNES)", P2), prov("11H(AGNES)9", P3),
+    ligne("ambigu(['11H(AGNES)', '11HH(AGNES)'], [designation_partielle(nom_seul)])", ["11H(AGNES)", "11HH(AGNES)"], [P1, P2], D), valider_ligne(D, Es), assertion(Es == []),
+    ligne("ambigu(['11H(AGNES)', '11H(AGNES)9'], [designation_partielle(nom_seul)])", ["11H(AGNES)", "11H(AGNES)9"], [P1, P3], D2), valider_ligne(D2, Es2), assertion(Es2 \== []).
+
+% --- D10 : une clé suivie d'une clé -----------------------------------------------------------------------------------------------------
+test(d10_une_cle_suivie_d_une_seconde_cle_descend_de_la_premiere) :-
+    assertion(notation_ancetre('25F23(LION)', '25F23(LION)(+12)')),
+    assertion(notation_ancetre('25F23', '25F23(LION)(+12)')),
+    assertion(\+ notation_ancetre('25F23(LION)(+12)', '25F23(LION)')),
+    assertion(\+ notation_ancetre('25F23(LION)', '25F23(LION)')),
+    relation_de_notations('25F23(LION)', '25F23(LION)(+12)', R1), assertion(R1 == code_plus_general),
+    relation_de_notations('25F23(LION)(+12)', '25F23(LION)', R2), assertion(R2 == code_plus_specifique),
+    assertion(\+ notation_ancetre('25F23(LION)', '25F23(LIONNE)')).
+
+% --- D5 : L2 ne garde que des notations de L1 -----------------------------------------------------------------------------------------
+test(d5_notations_absentes_de_l1_modeles_compris_sont_exclues_et_comptees) :-
+    banc7(_, T1, _, _), manifeste(T1, M), directory_file_path(T1, 'table_sujets.pl', F),
+    assertion(M.comptes.l2_rejetees.notation_absente_de_l1 =:= 2),
+    assertion(\+ faits(F, libelle_wikidata('Q5', _, _, _, _))), assertion(\+ faits(F, libelle_wikidata('Q6', _, _, _, _))),
+    assertion(\+ get_dict(l2_notation_absente_de_l1, M.comptes, _)),
+    t7(titre, en, "The Glorification of the Virgin", S1, _, _), assertion(S1 == non_resolu),
+    t7(titre, en, "Hieronymus", S2, _, _), assertion(S2 == non_resolu).
+test(d5_le_motif_de_l_oeuvre_precede_celui_de_la_notation_absente) :-          % une œuvre à notation absente de L1 est comptée comme œuvre
+    b7(R), nouveau_dossier(T), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait_d5.jsonl'], Ex),
+    ecrire_lignes(Ex, ["{\"qid\":\"Q1\",\"notation\":\"71ZZ9\",\"langue\":\"fr\",\"libelle\":\"x\",\"type\":\"label\",\"classes\":[\"Q3305213\"]}",
+                       "{\"qid\":\"Q2\",\"notation\":\"71ZZ8\",\"langue\":\"fr\",\"libelle\":\"y\",\"type\":\"label\",\"classes\":[]}"]),
+    construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex)]),
+    manifeste(T, M), assertion(M.comptes.l2_rejetees.element_oeuvre =:= 1), assertion(M.comptes.l2_rejetees.notation_absente_de_l1 =:= 1),
+    assertion(M.avertissements \== []),                                          % aucune ligne L2 retenue : dit au manifeste
+    delete_directory_and_contents(T).
+
+% --- D6 : classes d'œuvre fermées par sous-classes ------------------------------------------------------------------------------------
+test(d6_sans_l_option_la_liste_integree_est_ecrite_au_manifeste) :-
+    banc7(_, T1, _, _), manifeste(T1, M), C = M.sources.wikidata.classes_oeuvre,
+    assertion(C.origine == "liste intégrée, P31 direct"), assertion(C.fichier == null), assertion(C.sha256 == null), assertion(C.nombre =:= 17),
+    assertion(length(M.sources.wikidata.classes_oeuvre_exclues, 17)),
+    directory_file_path(T1, 'table_sujets.pl', F), assertion(faits(F, libelle_wikidata('Q7', en, label, _, '71C131'))),     % Q79218 : non listée, gardée
+    assertion(\+ faits(F, libelle_wikidata('Q8', _, _, _, _))),
+    assertion(M.comptes.l2_elements_oeuvres_exclus =:= 1), assertion(M.comptes.l2_elements_oeuvres_par_classe.'Q3305213' =:= 1).
+test(d6_avec_l_option_le_manifeste_dit_le_fichier_son_empreinte_le_nombre_et_les_comptes_par_classe) :-
+    banc7(_, _, T2, Cl), manifeste(T2, M), C = M.sources.wikidata.classes_oeuvre, sha256_fichier(Cl, Sha),
+    atom_string(Cl, ClS), assertion(C.fichier == ClS), assertion(C.sha256 == Sha), assertion(C.nombre =:= 2),
+    assertion(sub_string(C.origine, 0, _, _, "fichier")),
+    findall(Q, member(_{qid: Q}, M.sources.wikidata.classes_oeuvre_exclues), Qs0), msort(Qs0, Qs), assertion(Qs == ["Q3305213", "Q79218"]),
+    directory_file_path(T2, 'table_sujets.pl', F),
+    assertion(\+ faits(F, libelle_wikidata('Q7', _, _, _, _))), assertion(\+ faits(F, libelle_wikidata('Q8', _, _, _, _))),
+    assertion(faits(F, libelle_wikidata('Q9', fr, label, _, '71C131'))),
+    assertion(M.comptes.l2_elements_oeuvres_exclus =:= 2),
+    assertion(M.comptes.l2_elements_oeuvres_par_classe.'Q79218' =:= 1), assertion(M.comptes.l2_elements_oeuvres_par_classe.'Q3305213' =:= 1),
+    assertion(M.comptes.l2_rejetees.element_oeuvre =:= 2).
+test(d6_la_table_ne_depend_pas_de_la_liste_integree_quand_un_fichier_est_donne) :-          % le fichier remplace la liste : Q3305213 y est, Q93184 non
+    b7(R), nouveau_dossier(T), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait_d6.jsonl'], Ex), atomic_list_concat([R, '/classes_d6.json'], Cl),
+    ecrire_lignes(Ex, ["{\"qid\":\"Q1\",\"notation\":\"71C131\",\"langue\":\"fr\",\"libelle\":\"dessin\",\"type\":\"label\",\"classes\":[\"Q93184\"]}"]),
+    ecrire_lignes(Cl, ["{\"classes\":[{\"qid\":\"Q3305213\"}]}"]),
+    construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex), classes_oeuvre(Cl)]),
+    manifeste(T, M), assertion(M.comptes.l2_elements_oeuvres_exclus =:= 0), assertion(M.comptes.libelles_l2 =:= 1),
+    delete_directory_and_contents(T).
+test(d6_fichier_de_classes_mal_forme_refuse) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait.jsonl'], Ex),
+    forall(member(Contenu, ["{\"racines\":[\"Q1\"]}", "{\"classes\":[]}", "{\"classes\":[{\"qid\":\"peinture\"}]}", "{\"classes\":[{\"libelle\":\"x\"}]}", "{\"classes\":\"Q1\"}", "[]", "pas du json"]),
+           ( atomic_list_concat([R, '/classes_mal.json'], Cl), ecrire_lignes(Cl, [Contenu]), nouveau_dossier(T),
+             assertion(catch(( construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex), classes_oeuvre(Cl)]), fail ), error(_, _), true)),
+             directory_file_path(T, 'table_sujets.pl', FT), assertion(\+ exists_file(FT)),
+             delete_directory_and_contents(T) )),
+    nouveau_dossier(T2),
+    assertion(catch(( construire_table([sortie(T2), iconclass(Ic), extrait_l2(Ex), classes_oeuvre('/inexistant/classes.json')]), fail ), error(existence_error(file, _), _), true)),
+    delete_directory_and_contents(T2).
+test(d6_option_de_la_ligne_de_commande) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait.jsonl'], Ex), atomic_list_concat([R, '/classes.json'], Cl),
+    nouveau_dossier(T),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--classes-oeuvre', Cl, '--sortie', T], Exit, Err), assertion(Exit == 0), assertion(Err == ""),
+    manifeste(T, M), assertion(M.sources.wikidata.classes_oeuvre.nombre =:= 2),
+    delete_directory_and_contents(T).
+test(d6_la_construction_est_lineaire_en_la_taille_de_l_extrait, [condition(true)]) :-
+    % la version d'origine (listes, memberchk) était quadratique : 11 minutes pour l'extrait v2 ; ici 80 000 lignes, 40 000 éléments, 20 000 œuvres
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait_gros.jsonl'], Ex), atomic_list_concat([R, '/classes_gros.json'], Cl),
+    setup_call_cleanup(open(Ex, write, O, [encoding(utf8)]),
+        forall(between(1, 40000, I),
+               ( ( I mod 2 =:= 0 -> Classe = "Q79218" ; Classe = "Q1190554" ),
+                 forall(member(La, [fr, en]),
+                        format(O, "{\"qid\":\"Q~d\",\"notation\":\"71C131\",\"langue\":\"~w\",\"libelle\":\"libelle ~d\",\"type\":\"label\",\"classes\":[\"~s\"]}~n", [I, La, I, Classe]) ))),
+        close(O)),
+    ecrire_lignes(Cl, ["{\"classes\":[{\"qid\":\"Q79218\"}]}"]),
+    nouveau_dossier(T), get_time(T0),
+    construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex), classes_oeuvre(Cl)]),
+    get_time(T1), Duree is T1 - T0,
+    manifeste(T, M), assertion(M.comptes.l2_elements_oeuvres_exclus =:= 20000), assertion(M.comptes.l2_elements_gardes =:= 20000),
+    assertion(M.comptes.l2_elements_oeuvres_par_classe.'Q79218' =:= 20000), assertion(M.comptes.l2_lignes_lues =:= 80000),
+    assertion(Duree < 60),
+    delete_directory_and_contents(T).
+
+% --- D7 : correspondances, lots sans document commun ; figures en erreur ou sans code comptées ---------------------------------------------
+test(d7_deux_lots_sans_document_commun_sont_refuses_et_rien_n_est_ecrit) :-
+    nouveau_dossier(Dir), lot_a_la_main(Dir, Fig, _), atomic_list_concat([Dir, '/c.jsonl'], C),
+    atomic_list_concat([Dir, '/suj_autre.jsonl'], Autre),
+    prv("71C131", P1), desig("x", 1, "designe_sous_hypothese(usage_conventionnel)", ["71C131"], [P1], Dx), sujets_ligne("x", [Dx], Lx),
+    ecrire_json_lignes(Autre, [Lx]),
+    lancer('correspondances.pl', ['--figure', Fig, '--sujets', Autre, '--sortie', C], Exit, Err),
+    assertion(Exit == 2), assertion(sub_string(Err, _, _, _, "lot")),
+    assertion(\+ exists_file(C)), atom_concat(C, '.manifeste.json', M), assertion(\+ exists_file(M)),
+    atom_concat(C, '.partiel', Pa), assertion(\+ exists_file(Pa)),
+    assertion(catch(( calculer_correspondances(Fig, Autre, C), fail ), error(domain_error(lot_commun, _), _), true)),
+    % un fichier de sujets vide : aucun document commun non plus
+    atomic_list_concat([Dir, '/suj_vide.jsonl'], Vide), ecrire_lignes(Vide, []),
+    lancer('correspondances.pl', ['--figure', Fig, '--sujets', Vide, '--sortie', C], Exit2, _), assertion(Exit2 == 2), assertion(\+ exists_file(C)),
+    delete_directory_and_contents(Dir).
+test(d7_un_seul_document_commun_suffit) :-
+    nouveau_dossier(Dir), lot_a_la_main(Dir, Fig, Suj), atomic_list_concat([Dir, '/c.jsonl'], C),
+    ecrire_json_lignes(Fig, [obj([document-"a", codes-[obj([notation-"71C131"])]]), obj([document-"zzz", codes-[]])]),
+    lancer('correspondances.pl', ['--figure', Fig, '--sujets', Suj, '--sortie', C], Exit, _), assertion(Exit == 0),
+    delete_directory_and_contents(Dir).
+test(d7_les_figures_en_erreur_et_sans_code_sont_comptees) :-
+    nouveau_dossier(Dir), lot_a_la_main(Dir, Fig, Suj), atomic_list_concat([Dir, '/c.jsonl'], C),
+    ecrire_json_lignes(Fig, [ obj([document-"a", codes-[obj([notation-"71C131"])]]),
+                              obj([document-"b", codes-[]]),                                            % sans code, sans erreur
+                              obj([document-"c", codes-[], erreur-obj([code-"texte_absent"])]),         % en erreur
+                              obj([document-"d", erreur-obj([code-"autre"])]),                          % en erreur, sans champ codes
+                              obj([document-"e", codes-[], erreur-null]) ]),                            % sans code (erreur nulle)
+    lancer('correspondances.pl', ['--figure', Fig, '--sujets', Suj, '--sortie', C], Exit, _), assertion(Exit == 0),
+    atom_concat(C, '.manifeste.json', M), setup_call_cleanup(open(M, read, St, [encoding(utf8)]), json_read_dict(St, D), close(St)),
+    assertion(D.figures_en_erreur =:= 2), assertion(D.figures_sans_code =:= 2),
+    delete_directory_and_contents(Dir).
+
+% --- D8 : entrées protégées --------------------------------------------------------------------------------------------------------------
+test(d8_commande_sujets_refuse_une_sortie_egale_a_l_entree) :-
+    b7(R), atomic_list_concat([R, '/t_int'], T), nouveau_dossier(Dir), atomic_list_concat([Dir, '/e.jsonl'], E),
+    ecrire_lignes(E, ["{\"id\":\"a\",\"titre\":\"Judith\"}"]), sha256_fichier(E, H0),
+    lot(E, E, T, Exit, Err), assertion(Exit == 2), assertion(Err \== ""),
+    sha256_fichier(E, H1), assertion(H0 == H1),
+    atom_concat(E, '.manifeste.json', M), assertion(\+ exists_file(M)), atom_concat(E, '.partiel', Pa), assertion(\+ exists_file(Pa)),
+    % le manifeste de sortie qui serait une entrée
+    atomic_list_concat([Dir, '/x.jsonl'], X), atom_concat(X, '.manifeste.json', XM), ecrire_lignes(XM, ["{\"id\":\"a\",\"titre\":\"Judith\"}"]), sha256_fichier(XM, H2),
+    lot(XM, X, T, Exit2, _), assertion(Exit2 == 2), sha256_fichier(XM, H3), assertion(H2 == H3), assertion(\+ exists_file(X)),
+    % la sortie par un lien symbolique vers l'entrée
+    atomic_list_concat([Dir, '/lien.jsonl'], Lien), link_file(E, Lien, symbolic),
+    lot(E, Lien, T, Exit3, _), assertion(Exit3 == 2), sha256_fichier(E, H4), assertion(H0 == H4),
+    % un des fichiers de la table
+    directory_file_path(T, 'table_sujets.pl', FT), sha256_fichier(FT, HT0),
+    lot(E, FT, T, Exit4, _), assertion(Exit4 == 2), sha256_fichier(FT, HT1), assertion(HT0 == HT1),
+    delete_directory_and_contents(Dir).
+test(d8_correspondances_refuse_une_sortie_egale_a_une_entree) :-
+    nouveau_dossier(Dir), lot_a_la_main(Dir, Fig, Suj), sha256_fichier(Fig, HF), sha256_fichier(Suj, HS),
+    lancer('correspondances.pl', ['--figure', Fig, '--sujets', Suj, '--sortie', Fig], E1, _), assertion(E1 == 2),
+    lancer('correspondances.pl', ['--figure', Fig, '--sujets', Suj, '--sortie', Suj], E2, _), assertion(E2 == 2),
+    sha256_fichier(Fig, HF2), sha256_fichier(Suj, HS2), assertion(HF == HF2), assertion(HS == HS2),
+    atom_concat(Fig, '.manifeste.json', FM), assertion(\+ exists_file(FM)),
+    % la sortie dont le manifeste serait l'entrée de sujets
+    atomic_list_concat([Dir, '/c.jsonl'], C), atom_concat(C, '.manifeste.json', CM), copy_file(Suj, CM), sha256_fichier(CM, HC),
+    lancer('correspondances.pl', ['--figure', Fig, '--sujets', CM, '--sortie', C], E3, _), assertion(E3 == 2),
+    sha256_fichier(CM, HC2), assertion(HC == HC2), assertion(\+ exists_file(C)),
+    delete_directory_and_contents(Dir).
+test(d8_construire_table_refuse_une_sortie_egale_a_une_entree) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait.jsonl'], Ex),
+    nouveau_dossier(T), directory_file_path(T, 'table_sujets.manifeste.json', Choc), copy_file(Ex, Choc), sha256_fichier(Choc, H0),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Choc, '--sortie', T], Exit, Err), assertion(Exit == 2), assertion(Err \== ""),
+    sha256_fichier(Choc, H1), assertion(H0 == H1), directory_file_path(T, 'table_sujets.pl', FT), assertion(\+ exists_file(FT)),
+    % le fichier de classes ou de requête qui serait la sortie
+    directory_file_path(T, 'table_sujets.pl', Choc2), atomic_list_concat([R, '/classes.json'], Cl), copy_file(Cl, Choc2), sha256_fichier(Choc2, H2),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--classes-oeuvre', Choc2, '--sortie', T], Exit2, _), assertion(Exit2 == 2),
+    sha256_fichier(Choc2, H3), assertion(H2 == H3),
+    delete_directory_and_contents(T).
+test(d8_l_empreinte_de_l_entree_du_manifeste_est_celle_de_l_entree_telle_que_lue) :-
+    b7(R), atomic_list_concat([R, '/t_int'], T), nouveau_dossier(Dir), atomic_list_concat([Dir, '/e.jsonl'], E), atomic_list_concat([Dir, '/s.jsonl'], S),
+    ecrire_lignes(E, ["{\"id\":\"a\",\"titre\":\"Judith\"}"]), sha256_fichier(E, H0),
+    lot(E, S, T, 0, _), atom_concat(S, '.manifeste.json', M), setup_call_cleanup(open(M, read, St, [encoding(utf8)]), json_read_dict(St, D), close(St)),
+    assertion(D.entree.sha256 == H0), delete_directory_and_contents(Dir).
+
+% --- D11 ----------------------------------------------------------------------------------------------------------------------------------
+test(d11_le_manifeste_de_table_porte_l_empreinte_du_fichier_de_requete) :-
+    banc7(R, T1, T2, _), manifeste(T2, M), atomic_list_concat([R, '/requete.json'], Rq), sha256_fichier(Rq, Sha),
+    assertion(M.sources.wikidata.requete_fichier.fichier == "requete.json"), assertion(M.sources.wikidata.requete_fichier.sha256 == Sha),
+    manifeste(T1, M1), assertion(M1.sources.wikidata.requete_fichier == null), assertion(M1.sources.wikidata.requete == null).
+test(d11_le_fichier_de_requete_absent_est_refuse) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait.jsonl'], Ex), nouveau_dossier(T),
+    assertion(catch(( construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex), fichier_requete('/inexistant/requete.json')]), fail ), error(existence_error(file, _), _), true)),
+    delete_directory_and_contents(T).
+test(d11_la_liste_integree_egale_la_liste_fermee_du_manifeste_v2, [condition(exists_file('/home/user/donnees/ressources/wikidata_iconclass_2012/MANIFESTE_v2_2026-12-20.json'))]) :-
+    F = '/home/user/donnees/ressources/wikidata_iconclass_2012/MANIFESTE_v2_2026-12-20.json',
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), json_read_dict(S, M), close(S)),
+    findall(Q, ( member(D, M.classes_d_oeuvre_liste_fermee.qid), atom_string(Q, D.qid) ), L0), L0 \== [], sort(L0, Attendu),
+    classes_oeuvre_integrees(Integre), assertion(Integre == Attendu), assertion(length(Integre, 17)).
+test(d11_les_documents_dont_un_texte_est_ignore_faute_de_genre_sont_comptes) :-
+    b7(R), atomic_list_concat([R, '/t_int'], T), nouveau_dossier(Dir), atomic_list_concat([Dir, '/e.jsonl'], E), atomic_list_concat([Dir, '/s.jsonl'], S),
+    ecrire_lignes(E, ["{\"id\":\"a\",\"texte\":\"Judith\"}",                                      % ignoré : pas de genre
+                      "{\"id\":\"b\",\"texte\":\"Judith\",\"genre\":\"cartel\"}",                 % genre connu, autre que titre : pas une déclaration, mais pas faute de genre
+                      "{\"id\":\"c\",\"texte\":\"Judith\",\"genre\":\"titre\"}",                  % déclaration
+                      "{\"id\":\"d\",\"texte\":\"  \"}",                                          % vide : rien à ignorer
+                      "{\"id\":\"e\",\"titre\":\"Judith\",\"texte\":\"Orphée\"}"]),               % ignoré : pas de genre
+    lot(E, S, T, Exit, _), assertion(Exit == 0),
+    atom_concat(S, '.manifeste.json', M), setup_call_cleanup(open(M, read, St, [encoding(utf8)]), json_read_dict(St, D), close(St)),
+    assertion(D.documents_texte_ignore_sans_genre =:= 2), valider_manifeste(D, Es), assertion(Es == []),
+    delete_directory_and_contents(Dir).
+
+:- end_tests(decisions_7ter).
+
+% ===============================================================================================================================
 :- begin_tests(construction_reelle, [condition(exists_directory('/home/user/donnees/iconclass-data'))]).
 
 test(table_construite_sur_le_vrai_iconclass_data) :-
@@ -792,7 +1199,7 @@ test(table_construite_sur_le_vrai_iconclass_data) :-
     manifeste(T, M), assertion(M.comptes.libelles_l1 > 40000), assertion(M.comptes.personnages > 200),
     assertion(M.sources.iconclass.commit \== ""),
     charger_table(T),
-    designer(fr, "Genèse 22", designation(S, Ns, _, _, _)), assertion(S = declare(_)), assertion(Ns == ['71C131']),
+    designer(fr, sujet, "Genèse 22", designation(S, Ns, _, _, _)), assertion(S = declare(_)), assertion(Ns == ['71C131']),
     designer(en, "The Sacrifice of Isaac", designation(S2, Ns2, _, _, _)), assertion(S2 == designe_sous_hypothese(usage_conventionnel)), assertion(Ns2 == ['71C131']),
     designer(en, "Medusa", designation(S3, _, _, _, _)), assertion(S3 == non_resolu),
     delete_directory_and_contents(Racine).

@@ -188,36 +188,65 @@ table v2 est gardée telle quelle.
 ## 9. Mise en œuvre
 
 Code : `oedipamaas/sujets/` (Prolog ; un processus distinct de la commande de figure, qui ne charge aucun de ces fichiers : S1). Tests :
-`tests/plunit/test_sujets_impl.pl` (tests du développeur, sur données synthétiques ; ils ne remplacent pas les tests de spécification).
+`tests/plunit/test_sujets_impl.pl` (tests du développeur, sur données synthétiques ; ils ne remplacent pas les tests de spécification). Le
+§ 7 ter l'emporte sur ce paragraphe là où ils diffèrent : ce paragraphe en suit la lettre.
 
 | fichier | rôle |
 |---|---|
-| `commande_sujets.pl` | `swipl oedipamaas/sujets/commande_sujets.pl --entree E.jsonl --sortie S --table DOSSIER` : écrit `S` et `S.manifeste.json` (le chemin donné plus `.manifeste.json`) ; code 2 si l'entrée est fautive, la table absente ou incohérente, une ligne non conforme (rien n'est alors écrit à la place de `S`) |
-| `construire_table.pl` | `--sortie DOSSIER --extrait-l2 F.jsonl [--iconclass DOSSIER] [--commit-iconclass SHA] [--date-extrait D] [--requete-extrait Q] [--defauts defauts_ressource.pl]` (`--wikidata` est un synonyme de `--extrait-l2`) : l'extrait porte `qid`, `notation`, `langue`, `libelle`, `type` et, facultativement, `classes` (QID P31) ; écrit `table_sujets.pl` et `table_sujets.manifeste.json` (DOSSIER sous `/home/user/donnees/`, refusé s'il est dans le dépôt) |
-| `correspondances.pl` | `--figure F.jsonl --sujets S.jsonl --sortie C` : § 7 ; écrit `C` (une ligne par correspondance : `id_figure`, `id_sujet`, `relation`, `calcul`) et `C.manifeste.json` ; un document d'un seul côté ne donne rien et est listé au manifeste |
-| `normalisation_declaree.pl`, `references.pl`, `references_declarees.pl` | § 4 (chaque règle : exemple et contre-exemple en commentaire et en test) ; la lecture des références et la table déclarée des abréviations (livres bibliques fr/en, Ovide, Métamorphoses) |
+| `commande_sujets.pl` | `swipl oedipamaas/sujets/commande_sujets.pl --entree E.jsonl --sortie S --table DOSSIER` : écrit `S` et `S.manifeste.json` (le chemin donné plus `.manifeste.json`) ; code 2 si l'entrée est fautive, la table absente ou incohérente, une ligne non conforme (rien n'est alors écrit à la place de `S`), ou si `S`, `S.manifeste.json` (ou leurs fichiers `.partiel`) est le fichier d'une entrée, la table comprise (D8) |
+| `construire_table.pl` | `--sortie DOSSIER --extrait-l2 F.jsonl [--iconclass DOSSIER] [--commit-iconclass SHA] [--date-extrait D] [--requete-extrait Q] [--fichier-requete F] [--classes-oeuvre F.json] [--defauts defauts_ressource.pl]` (`--wikidata` est un synonyme de `--extrait-l2`) : l'extrait porte `qid`, `notation`, `langue`, `libelle`, `type` et, facultativement, `classes` (QID P31) ; écrit `table_sujets.pl` et `table_sujets.manifeste.json` (DOSSIER sous `/home/user/donnees/`, refusé s'il est dans le dépôt ; code 2 si une sortie est un des fichiers d'entrée, D8) |
+| `correspondances.pl` | `--figure F.jsonl --sujets S.jsonl --sortie C` : § 7 ; écrit `C` (une ligne par correspondance : `id_figure`, `id_sujet`, `relation`, `calcul`) et `C.manifeste.json` ; un document d'un seul côté ne donne rien et est listé au manifeste ; deux lots sans aucun document commun, ou une sortie qui est une entrée : code 2, rien n'est écrit (D7, D8) |
+| `normalisation_declaree.pl`, `references.pl`, `references_declarees.pl` | § 4 (chaque règle : exemple et contre-exemple en commentaire et en test) ; la lecture des références et la table déclarée des abréviations (livres bibliques fr/en, Ovide, Métamorphoses) ; le repli des accents et le préfixe de saint, pour la seule comparaison avec les noms de personnage (D2) |
 | `designation.pl`, `table_sujets_lecture.pl`, `entree_sujets.pl`, `schema_sujets.pl`, `canal_sujets.pl` | statuts du § 5, chargement de la table, lecture des déclarations, validateur du schéma fermé, lot |
-| `calcul_correspondances.pl`, `construction_table.pl`, `commun.pl` | calcul des relations, construction de la table, JSON à clés ordonnées, empreintes |
+| `calcul_correspondances.pl`, `construction_table.pl`, `commun.pl` | calcul des relations, construction de la table, JSON à clés ordonnées, empreintes, protection des entrées |
 
-Lectures retenues là où le texte des § 1 à 8 laisse un choix (toutes les plus prudentes) :
+Lectures retenues là où le texte des § 1 à 8 et du § 7 ter laisse un choix (toutes les plus prudentes) :
 
-- **Ordre de décision** (premier qui désigne) : référence ; égalité de forme normalisée avec un libellé L1 ou L2 (toute notation, personnage compris : § 5) ;
-  `nom_seul` ; `prefixe_de_titre` ; `non_resolu`.
-- **L2 (§ 7 bis).** Les lignes de L2 sont gardées si la langue est fr ou en, la notation est dans les divisions et l'élément n'est pas une œuvre
-  (un élément dont une ligne porte `classes` rencontrant la liste fermée, écrite au manifeste, est exclu avec toutes ses lignes ; comptes par motif
-  et par classe) ; une notation absente de L1 est gardée et comptée. Un extrait sans `classes` est accepté, le manifeste le dit
-  (`sources.wikidata.classes_extrait`). Un ensemble vide (aucun libellé L1, aucune ligne L2) n'est pas une erreur (la table vide sert à X0) mais est écrit
-  au manifeste (`avertissements`). Sans `--commit-iconclass`, le commit est celui du dépôt git du dossier Iconclass s'il en est la racine, sinon `null`.
+- **Ordre de décision** (premier qui désigne) : référence ; nom de personnage (D1, D2) ; égalité de forme normalisée avec un libellé L1 ou L2
+  (§ 5) ; `prefixe_de_titre` ; `non_resolu`. La référence est confrontée à la forme restante (D4) : voir « Table des références ».
+- **Personnage** (D1, D2) : une notation `11H(NOM)` ou `11HH(NOM)`. Un nom de personnage est la clé Iconclass (comparée pliée : minuscules,
+  accents ôtés des deux côtés, et, du côté de la déclaration, un préfixe initial `saint`, `sainte`, `st`, `st.`, `ste` retiré) ou un libellé
+  L1 ou L2 de cette notation elle-même (jamais d'une notation qui la prolonge). Quand la forme est un nom de personnage, seules des notations
+  de personnage sont retenues : une égalité avec une clé donne `designation_partielle(nom_seul)` (`ambigu` entre personnages s'il y en a
+  plusieurs) ; une égalité avec un libellé seulement (un alias complet : « Jérôme de Stridon ») donne `usage_conventionnel` sur les personnages
+  seuls (le test d'acceptation `le_nom_complet_de_l_alias_wikidata_designe_le_personnage` l'exige). La provenance d'une égalité avec une
+  clé porte la langue de la déclaration, la source `iconclass`, la clé comme libellé ; sans langue de document, une entrée par langue (fr, en).
+  Aucune provenance ne porte plus « mul » (le validateur le refuse). Les personnages bibliques (71H…) n'en sont pas.
+- **L2** (§ 7 bis, D5, D6). Les lignes de L2 sont gardées si la langue est fr ou en, la notation est dans les divisions, l'élément n'est pas une
+  œuvre et la notation est une notation de L1 (avant exclusion par défaut ; un modèle `(+…)`, une casse non canonique, une notation inconnue
+  sont donc exclus). Un élément est une œuvre si une de ses lignes porte `classes` rencontrant la liste des classes d'œuvre : la liste intégrée
+  de 17 QID (P31 direct) sans l'option `--classes-oeuvre` ; la liste du fichier avec elle (le fichier clôt déjà les sous-classes : le
+  constructeur ne calcule pas P279*). Les lignes d'un élément-œuvre sont toutes exclues. Les comptes sont écrits au manifeste, par motif
+  (`l2_rejetees` : langue, divisions, œuvre, notation absente de L1) et par classe, avec l'origine de la liste (« liste intégrée, P31 direct »
+  ou le fichier), son chemin, son sha256 et son nombre de classes (`sources.wikidata.classes_oeuvre`). Un extrait sans `classes` est accepté,
+  le manifeste le dit (`sources.wikidata.classes_extrait`). Un ensemble vide (aucun libellé L1, aucune ligne L2) n'est pas une erreur (la table
+  vide sert à X0) mais est écrit au manifeste (`avertissements`). Sans `--commit-iconclass`, le commit est celui du dépôt git du dossier
+  Iconclass s'il en est la racine, sinon `null`. Le fichier de requête de l'extrait, s'il est donné (`--fichier-requete`), est écrit au
+  manifeste avec son sha256 (`requete_fichier`, `null` sinon : D11). La construction est en O(n log n) (arbres d'appartenance).
 - **Table des références.** Les abréviations sont déclarées à la main (`references_declarees.pl`) ; l'association référence → notation est
   calculée à la construction : une notation n'est associée à « Gn 22 » que si son libellé Iconclass cite la même référence (même livre,
   même chapitre ; mêmes versets si la déclaration en cite). Une référence qui désigne une seule notation donne `declare(reference(R))`
-  (R : forme canonique, « genesis 22 ») ; plusieurs notations donnent `ambigu(Liste)` ; aucune : la déclaration retombe sur les autres statuts.
-- **Personnage** : une notation `11H(NOM)` ou `11HH(NOM)` ; ses noms sont la clé Iconclass (langue `mul`) et ses libellés. Une forme égale à un libellé (L1 ou L2) d'un
-  personnage se désigne comme tout libellé (§ 5) ; une forme égale à la seule clé porte `designation_partielle(nom_seul)` et ne désigne que des personnages. Les personnages bibliques (71H…) n'en sont pas.
+  (R : forme canonique, « genesis 22 ») ; plusieurs notations donnent `ambigu(Liste, [reference(R)])` ; aucune : la déclaration retombe sur
+  les autres statuts. Une déclaration entière lue comme référence (« Genèse 22 ») ne vaut que pour la déclaration `sujet` (D3) ; dans `titre`
+  et `titre_texte`, seule la parenthèse finale compte. Quand une forme reste après le retrait de la parenthèse et qu'elle désigne quelque chose
+  (personnage, égalité, `prefixe_de_titre`), la référence l'emporte si une des notations désignées est égale, ancêtre ou descendante d'une
+  notation de la référence ; sinon le statut est `ambigu` sur l'union des notations (D4). Une forme vide ou non désignante laisse le `declare`.
+- **Statut `ambigu`** (D9) : `ambigu(Liste, Fondement)` ; `Fondement` est la liste triée, sans doublon, de ce qui fonde la désignation :
+  `usage_conventionnel` (égalité de libellé), `designation_partielle(Regle)` (`prefixe_de_titre`, `nom_seul`), `reference(R)` (la référence
+  lue). Plusieurs éléments quand une référence et un libellé se contredisent (D4). Les règles de normalisation appliquées restent dans le champ
+  `regles`. Le validateur lit encore la forme sans fondement, `ambigu(Liste)`, d'un fichier de sujets plus ancien, mais la commande ne l'écrit plus.
 - **`prefixe_de_titre`** : libellé entier (jamais un personnage) suivi d'un connecteur (par, by, à, au, aux, at, in, dans) et d'un nom propre (mots à majuscule).
-- **Langue** : avec un champ `langue`, seuls les libellés de cette langue (et les clés de personnages) sont comparés ; sans lui, les deux.
+- **Langue** : avec un champ `langue`, seuls les libellés de cette langue sont comparés ; sans lui, les deux. Les clés de personnages n'ont pas de langue.
 - **Déclarations** : `titre` (champ `titre`), `titre_texte` (champ `texte` de genre `titre`, omis s'il est identique au titre) et `sujet` ;
   comme la commande de figure les rend (chaînes sans espaces de bord) ; le genre effectif est le champ `genre` (le réglage
-  `--genre` de la commande de figure n'existe pas ici). Une ligne d'entrée fautive arrête le lot sans rien écrire (le schéma fermé de sortie n'a pas de ligne d'erreur).
-- **Correspondances** : hiérarchie du § 7 bis (lettre doublée, clés) ; une ligne par couple (code de figure, désignation) et par notation reliée ; `sans_rapport_etabli` si aucune ne l'est (y compris `non_resolu`).
+  `--genre` de la commande de figure n'existe pas ici). Un document dont le champ `texte` (non vide) n'est pas lu faute de champ `genre`
+  est compté au manifeste de lot (`documents_texte_ignore_sans_genre` : D11). Une ligne d'entrée fautive arrête le lot sans rien écrire (le
+  schéma fermé de sortie n'a pas de ligne d'erreur).
+- **Correspondances** : hiérarchie du § 7 bis (lettre doublée, clés ; une notation suivie d'une seconde clé descend de la première :
+  `25F23(LION)(+12)` descend de `25F23(LION)`, D10) ; une ligne par couple (code de figure, désignation) et par notation reliée ;
+  `sans_rapport_etabli` si aucune ne l'est (y compris `non_resolu`). Les figures en erreur (champ `erreur` non nul) et les figures sans code
+  sont comptées au manifeste (`figures_en_erreur`, `figures_sans_code`) ; deux lots sans document commun sont une erreur (D7).
+- **Entrées protégées** (D8) : le chemin réel (`same_file/2` : chemins absolus, liens symboliques et physiques) de chaque sortie, de son
+  manifeste et de leurs fichiers `.partiel` est comparé à ceux des entrées avant toute écriture ; l'empreinte d'entrée du manifeste est
+  calculée avant l'écriture.
 - **Divisions de la table** : préfixes `7`, `8`, `9` (qui contient 94 à 98), `11H` (qui contient `11HH`) ; les modèles `(...)`, les fichiers de clés et les libellés vides sont ignorés et comptés au manifeste.

@@ -5,7 +5,8 @@
     (construire_table.pl) ; pas de table par défaut (pas de repli : sans table, la commande refuse).
     C'est un processus distinct de la commande de figure : il ne charge aucun module de oedipamaas/socle/ (S1).
     Code de sortie : 0 ; 2 pour une option manquante ou inconnue, une entrée fautive, une table absente ou incohérente, une ligne de
-    sortie non conforme (rien n'est alors laissé à la place de SORTIE.jsonl). */
+    sortie non conforme (rien n'est alors laissé à la place de SORTIE.jsonl), une sortie (ou son manifeste) qui est un des fichiers d'entrée,
+    la table comprise (§ 7 ter, D8). */
 :- initialization(main, main).
 :- use_module(canal_sujets).
 :- use_module(commun).
