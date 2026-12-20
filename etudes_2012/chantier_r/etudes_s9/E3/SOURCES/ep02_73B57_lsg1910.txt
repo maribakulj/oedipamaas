@@ -1,0 +1,22 @@
+# E3, passage source
+# episode : rang 2, notation Iconclass 73B57
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Matthieu 2:1-12
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 2:1	Jésus étant né à Bethléhem en Judée, au temps du roi Hérode, voici des mages d’Orient arrivèrent à Jérusalem,
+MAT 2:2	et dirent: Où est le roi des Juifs qui vient de naître? Car nous avons vu son étoile en Orient, et nous sommes venus pour l’adorer.
+MAT 2:3	Le roi Hérode, ayant appris cela, fut troublé, et tout Jérusalem avec lui.
+MAT 2:4	Il assembla tous les principaux sacrificateurs et les scribes du peuple, et il s’informa auprès d’eux où devait naître le Christ.
+MAT 2:5	Ils lui dirent: A Bethléhem en Judée; car voici ce qui a été écrit par le prophète:
+MAT 2:6	Et toi, Bethléhem, terre de Juda, Tu n’es certes pas la moindre entre les principales villes de Juda, Car de toi sortira un chef Qui paîtra Israël, mon peuple.
+MAT 2:7	Alors Hérode fit appeler en secret les mages, et s’enquit soigneusement auprès d’eux depuis combien de temps l’étoile brillait.
+MAT 2:8	Puis il les envoya à Bethléhem, en disant: Allez, et prenez des informations exactes sur le petit enfant; quand vous l’aurez trouvé, faites-le-moi savoir, afin que j’aille aussi moi-même l’adorer.
+MAT 2:9	Après avoir entendu le roi, ils partirent. Et voici, l’étoile qu’ils avaient vue en Orient marchait devant eux jusqu’à ce qu’étant arrivée au-dessus du lieu où était le petit enfant, elle s’arrêta.
+MAT 2:10	Quand ils aperçurent l’étoile, ils furent saisis d’une très grande joie.
+MAT 2:11	Ils entrèrent dans la maison, virent le petit enfant avec Marie, sa mère, se prosternèrent et l’adorèrent; ils ouvrirent ensuite leurs trésors, et lui offrirent en présent de l’or, de l’encens et de la myrrhe.
+MAT 2:12	Puis, divinement avertis en songe de ne pas retourner vers Hérode, ils regagnèrent leur pays par un autre chemin.

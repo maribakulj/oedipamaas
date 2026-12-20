@@ -1,0 +1,63 @@
+id_fait	notation_source	assertion	mots_absents_du_libelle
+F001	73D6	Christ is crucified.	crucified
+F002	73D6	Christ dies on the cross.	dies
+F003	73D6	The scene takes place at Golgotha.	scene
+F004	73D61	Events take place on Golgotha during Christ's hanging on the cross.	take
+F006	73D62	Christ dies on the cross.	dies
+F008	73D62	The scene is up to Christ's death.	scene
+F009	73D63	Christ dies on the cross.	dies
+F011	73D63	The scene is just after Christ's death.	scene
+F017	73D66	The scene is on Golgotha.	scene
+F020	73D68	Events take place in and around Jerusalem.	take
+F027	73A5	Christ's birth is announced.	announced
+F035	73A53	Mary is a participant in the scene.	participant scene
+F036	73A53	The angel is a participant in the scene.	participant scene
+F037	73A53	Mary and the angel are shown as half-length figures.	shown
+F039	73A55	Virtues of Mary are shown.	shown
+F040	73A55	The scene is at the Annunciation.	scene
+F044	73B25	The shepherds adore the Christ-child.	adore
+F047	73B251	The shepherds adore the Christ-child.	adore
+F048	73B251	Joseph is not present.	present
+F049	73B251	Mary is not present.	present
+F054	73D41	The others who help may include Simon the Cyrenian.	include
+F057	73D43	The stations of the cross take place.	take
+F058	73D44	Christ arrives on Calvary.	arrives
+F068	73D714	The cross or crosses are empty.	crosses
+F069	73D31	The scene takes place at Gethsemane.	scene
+F070	73D31	The scene takes place on the Mount of Olives.	scene
+F072	73D311	Alternatively, Christ is in the Garden of Gethsemane.	Alternatively
+F085	73D21	The Passover is prepared.	prepared
+F086	73D22	The apostles strive among themselves.	strive themselves
+F087	73D22	The strife concerns which of them should be accounted the greatest.	concerns
+F091	73D25	The apostles are replaced by other people, as an example of an unusual representation.	example
+F096	73D27	The address is after the Last Supper.	address
+F100	71A4	The Temptation occurs.	occurs
+F101	71A4	The Fall occurs.	occurs
+F102	71A41	The Temptation occurs.	occurs
+F103	71A41	The Fall occurs.	occurs
+F105	71A42	The Temptation occurs.	occurs
+F106	71A42	The Fall occurs.	occurs
+F107	71A42	Adam is present.	present
+F108	71A42	Eve is present.	present
+F109	73C13	John the Baptist is martyred.	martyred
+F110	73C13	John the Baptist dies.	dies
+F116	73C134	John the Baptist is lamented.	lamented
+F117	73C134	John the Baptist is buried.	buried
+F118	73C135	Events take place after the burial of John the Baptist.	take
+F119	73E1	Christ is resurrected.	resurrected
+F120	73E11	Events take place just before the Resurrection.	take
+F123	73E12	The scene is often combined with sleeping and/or frightened soldiers.	scene
+F124	73E13	Events take place immediately after the Resurrection.	take
+F125	73E14	The Resurrection is represented symbolically.	represented symbolically
+F132	73EE1	Christ is resurrected.	resurrected
+F142	92C4211	Venus tries to prevent Adonis from going hunting.	tries
+F145	97CC6	The change is made to avoid detection by Juno.	made
+F152	97CC64	The lulling is done by making music.	done
+F167	96A1821	Vertumnus is a participant in the scene.	participant scene
+F168	96A1821	Pomona is a participant in the scene.	participant scene
+F171	96A18212	Vertumnus tries to seduce Pomona.	tries
+F175	94P21	Perseus is a participant in the scene.	participant scene
+F176	94P21	Andromeda is a participant in the scene.	participant scene
+F178	94P211	Alternatively, Perseus turns the sea monster into stone by showing it the Gorgon's head.	Alternatively
+F179	94P211	Perseus acts to release Andromeda.	acts
+F191	94P215	Cepheus performs the marriage of Perseus and Andromeda.	performs marriage

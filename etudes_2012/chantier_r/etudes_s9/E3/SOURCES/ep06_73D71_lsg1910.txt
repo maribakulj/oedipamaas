@@ -1,0 +1,33 @@
+# E3, passage source
+# episode : rang 6, notation Iconclass 73D71
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Matthieu 27:57-61 ; Marc 15:42-47 ; Luc 23:50-56 ; Jean 19:38-42
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 27:57	Le soir étant venu, arriva un homme riche d’Arimathée, nommé Joseph, lequel était aussi disciple de Jésus.
+MAT 27:58	Il se rendit vers Pilate, et demanda le corps de Jésus. Et Pilate ordonna de le remettre.
+MAT 27:59	Joseph prit le corps, l’enveloppa d’un linceul blanc,
+MAT 27:60	et le déposa dans un sépulcre neuf, qu’il s’était fait tailler dans le roc. Puis il roula une grande pierre à l’entrée du sépulcre, et il s’en alla.
+MAT 27:61	Marie de Magdala et l’autre Marie étaient là, assises vis-à-vis du sépulcre.
+MRK 15:42	Le soir étant venu, comme c’était la préparation, c’est-à-dire, la veille du sabbat,
+MRK 15:43	arriva Joseph d’Arimathée, conseiller de distinction, qui lui-même attendait aussi le royaume de Dieu. Il osa se rendre vers Pilate, pour demander le corps de Jésus.
+MRK 15:44	Pilate s’étonna qu’il fût mort si tôt; fit venir le centenier et lui demanda s’il était mort depuis longtemps.
+MRK 15:45	S’en étant assuré par le centenier, il donna le corps à Joseph.
+MRK 15:46	Et Joseph, ayant acheté un linceul, descendit Jésus de la croix, l’enveloppa du linceul, et le déposa dans un sépulcre taillé dans le roc. Puis il roula une pierre à l’entrée du sépulcre.
+MRK 15:47	Marie de Magdala, et Marie, mère de Joses, regardaient où on le mettait.
+LUK 23:50	Il y avait un conseiller, nommé Joseph, homme bon et juste,
+LUK 23:51	qui n’avait point participé à la décision et aux actes des autres; il était d’Arimathée, ville des Juifs, et il attendait le royaume de Dieu.
+LUK 23:52	Cet homme se rendit vers Pilate, et demanda le corps de Jésus.
+LUK 23:53	Il le descendit de la croix, l’enveloppa d’un linceul, et le déposa dans un sépulcre taillé dans le roc, où personne n’avait encore été mis.
+LUK 23:54	C’était le jour de la préparation, et le sabbat allait commencer.
+LUK 23:55	Les femmes qui étaient venues de la Galilée avec Jésus accompagnèrent Joseph, virent le sépulcre et la manière dont le corps de Jésus y fut déposé,
+LUK 23:56	et, s’en étant retournées, elles préparèrent des aromates et des parfums. Puis elles se reposèrent le jour du sabbat, selon la loi.
+JHN 19:38	Après cela, Joseph d’Arimathée, qui était disciple de Jésus, mais en secret par crainte des Juifs, demanda à Pilate la permission de prendre le corps de Jésus. Et Pilate le permit. Il vint donc, et prit le corps de Jésus.
+JHN 19:39	Nicodème, qui auparavant était allé de nuit vers Jésus, vint aussi, apportant un mélange d’environ cent livres de myrrhe et d’aloès.
+JHN 19:40	Ils prirent donc le corps de Jésus, et l’enveloppèrent de bandes, avec les aromates, comme c’est la coutume d’ensevelir chez les Juifs.
+JHN 19:41	Or, il y avait un jardin dans le lieu où Jésus avait été crucifié, et dans le jardin un sépulcre neuf, où personne encore n’avait été mis.
+JHN 19:42	Ce fut là qu’ils déposèrent Jésus, à cause de la préparation des Juifs, parce que le sépulcre était proche.

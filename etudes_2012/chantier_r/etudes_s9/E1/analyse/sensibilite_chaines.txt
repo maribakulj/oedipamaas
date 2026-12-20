@@ -1,0 +1,4 @@
+Sensibilité à la chaîne retenue (descriptif ; aucune classe de LISTES.md n'est modifiée).
+('evt_direct_variante_toutes_chaines', 'autre_chaine') : 2 codes (document, code) : [('B048', '31E1'), ('sonde_S08', '71C1313')]
+('ii_variante_toutes_chaines', 'evenement', 'chaine_de_S0') : 2 codes (document, code) : [('B030', '31E1'), ('B058', '31E1')]
+('ii_variante_toutes_chaines', 'type', 'chaine_de_S0') : 1 codes (document, code) : [('sonde_S03', '43C1131')]

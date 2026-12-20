@@ -1,0 +1,56 @@
+# E3, passage source
+# episode : rang 19, notation Iconclass 92C35211
+# version : Ovide, Les Métamorphoses, traduction de MM. Louis Puget, Th. Guiard, Chevriau et Fouquier, dans Ovide, Œuvres complètes, texte établi par Désiré Nisard (Paris, Firmin-Didot, 1850), transcription Wikisource
+# passage : Ovide, Métamorphoses (trad. Nisard 1850), livre 2, phrases 9.1 à 11.11
+# source : https://fr.wikisource.org/wiki/Les_M%C3%A9tamorphoses_(Ovide,_Nisard)
+# licence : Traduction de 1850 (domaine public ; dates de décès des traducteurs non vérifiées) ; transcription Wikisource : CC BY-SA 4.0 (rightsinfo de fr.wikisource.org)
+# page de licence : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+# date de recuperation : 2026-12-20
+# modifications : texte pris dans le rendu HTML de Wikisource ; appels de note et notes de fin retirés ; découpage en phrases par règle automatique (indices [paragraphe.phrase]) ; prose sans numérotation des vers : le passage est cadré d'après le contenu du passage latin (peut le déborder d'une phrase)
+# attribution : transcription Wikisource (contributeurs de fr.wikisource.org), CC BY-SA 4.0 ; redistribution sous la même licence
+# ---
+[9.1] Cependant le souverain maître du monde parcourt la vaste enceinte des cieux ; il examine si quelque partie ébranlée par la violence du feu ne menace pas ruine.
+[9.2] Quand il les voit solides et dans leur stabilité primitive, il contemple la terre et les désastres que les hommes ont soufferts.
+[9.3] Mais sa chère Arcadie est le premier objet de ses soins ; il rend un libre cours aux fontaines et aux fleuves qui n’osaient encore couler, revêt la terre de gazon, les arbres de feuillage, et ordonne aux forêts dépouillées de reprendre leur parure.
+[9.4] Mais tandis qu’il va et qu’il revient sans cesse, une nymphe de Nonacris a fixé ses regards, et, reçu dans son cœur, l’amour le consume de ses feux.
+[9.5] Calisto n’occupait ses loisirs ni à filer la laine docile sous ses doigts, ni à varier la forme et les nœuds de sa chevelure : dès qu’une agrafe avait fixé les plis de sa robe et une bandelette blanche ses cheveux négligemment noués, armée tantôt du javelot, tantôt de l’arc, elle suivait la belliqueuse Diane.
+[9.6] Jamais le Ménale ne vit de nymphe plus chère à cette déesse ; mais quelle faveur est durable ?
+[9.7] Le Soleil, sur son char élevé, avait franchi plus de la moitié de sa carrière, quand la nymphe entra dans une forêt que les siècles avaient respectée.
+[9.8] Elle dépose le carquois suspendu à son épaule, détend son arc flexible, et s’étend sur la terre tapissée de verdure ; sa tête languissante repose sur le carquois étincelant.
+[9.9] Jupiter la voyant fatiguée, seule et sans garde :
+[9.10] « Du moins, dit-il, Junon ignorera ce larcin ; dût-elle le connaître, que m’importent, à ce prix, ses jalouses fureurs ? »
+[9.11] Soudain revêtant les traits et les habits de Diane :
+[9.12] « Nymphe, dit-il, l’une de mes compagnes, sur quelles montagnes as-tu chassé ? »
+[9.13] Calisto se lève, et répond :
+[9.14] « Je vous salue, déesse, à mes yeux plus puissante que Jupiter, oui plus puissante, je le dirais même en sa présence. »
+[9.15] Le dieu sourit en l’écoutant, et s’applaudit de se voir préférer à lui-même.
+[9.16] Il l’embrasse, et ses baisers trop ardents ne sont pas ceux d’une chaste déesse.
+[9.17] Elle allait raconter dans quelle forêt la chasse avait conduit ses pas ; de nouveaux baisers arrêtent sa réponse, et le dieu se révèle par un crime.
+[9.18] Calisto résiste, autant du moins que le peut une femme : ô Junon ! que ne vis-tu ses efforts ! tu serais moins inexorable.
+[9.19] Elle résiste ; mais quelle vierge, quel homme peut triompher de Jupiter ?
+[9.20] Après sa victoire, il remonte aux célestes demeures ;
+[9.21] Calisto déteste la forêt témoin de sa honte.
+[9.22] Prompte à s’éloigner, peu s’en faut qu’elle n’oublie et son carquois et ses traits et l’arc qu’elle avait suspendu.
+[10.0] Cependant, escortée du chœur de ses nymphes, Diane paraît sur les hauteurs du Ménale, triomphante des nombreuses victimes immolées sous ses coups.
+[10.1] Elle aperçoit la nymphe et l’appelle, et Calisto s’enfuit à sa voix ; elle craint d’abord de trouver encore Jupiter sous les traits de Diane ; mais quand elle voit les nymphes s’avancer à ses côtés, elle ne craint plus de pièges et se mêle à leur troupe.
+[10.2] Hélas ! qu’il est difficile de ne point laisser paraître sur le visage la trace d’une faute !
+[10.3] À peine lève-t-elle ses yeux attachés à la terre ; elle n’ose plus, comme autrefois, prendre place à côté de la déesse, ni marcher à la tête du cortège : elle garde le silence, et la rougeur de son front révèle l’outrage fait à sa pudeur ; si Diane n’eût été vierge, elle aurait pu voir cent témoignages de sa honte ; ses nymphes les virent, dit-on.
+[10.4] La lune renouvelait dans les cieux son neuvième croissant, lorsque la déesse des forêts, épuisée par les feux que lance son frère, entra dans un bois sombre d’où s’échappait un ruisseau coulant avec un doux murmure sur un lit de gravier.
+[10.5] Elle admire la beauté de ces lieux ; puis, effleurant de ses pieds la surface des eaux, elle admire aussi leur limpidité :
+[10.6] « Puisque nous sommes loin de tout regard profane, dit-elle, dépouillons nos vêtements et plongeons-nous dans l’onde. »
+[10.7] Calisto rougit ; déjà tous les voiles sont tombés ; seule, elle diffère encore ; tandis qu’elle hésite, ses compagnes détachent ses vêtements et découvrent son déshonneur en découvrant son sein.
+[10.8] Interdite, elle cherche à se faire un voile de ses mains :
+[10.9] « Fuis loin d’ici, s’écrie la déesse, crains de profaner ces ondes sacrées ! »
+[10.10] Elle dit, et l’exile de sa cour.
+[11.0] Depuis longtemps l’épouse du puissant maître du tonnerre connaissait cet affront ; mais elle avait ajourné sa terrible vengeance à des temps plus favorables ; maintenant le délai n’est plus permis :
+[11.1] Arcas, et c’est ce qui anime le courroux de Junon, a déjà reçu le jour.
+[11.2] Vers cet enfant se tournent à la fois ses regards et son âme irritée :
+[11.3] « Il ne te manquait donc plus que d’être féconde, infâme adultère, s’écrie-t-elle, il ne te manquait plus que de mettre au monde un fils, gage éclatant de mon injure et du crime de Jupiter, qui m’appartient tout entier.
+[11.4] Ce ne sera pas impunément : je te ravirai cette beauté dont tu es éprise, et qui allume une flamme odieuse au cœur de mon époux. »
+[11.5] À ces mots, se plaçant devant elle, Junon la saisit par les cheveux qui couronnent son front, la courbe jusqu’à terre et la renverse.
+[11.6] Calisto suppliante lui tendait les bras, et ses bras se couvrent d’un poil noir et hérissé ; ses mains se recourbent, s’arment d’ongles aigus et lui servent de pied ; sa bouche, admirée naguère de Jupiter, s’ouvre large et hideuse.
+[11.7] De peur que la prière, aux accents irrésistibles, ne fléchisse son âme, le don de la parole lui est ravi : une voix pleine de colère, de menace et de terreur s’échappe, en grondant, de son gosier.
+[11.8] Calisto devient ourse, mais sa raison survit à sa métamorphose ; de continuels gémissements attestent sa douleur ; sous leur forme nouvelle, ses mains s’élèvent vers les astres qui brillent au ciel, et si sa voix ne peut accuser l’ingratitude de Jupiter, son cœur la sent et l’accuse.
+[11.9] Que de fois hélas ! n’osant reposer seule dans la forêt, elle vint errer devant la demeure et dans les champs qui lui appartenaient naguère !
+[11.10] Que de fois, poussée par les cris d’une meute à travers les rochers, chasseresse, elle fuit épouvantée à l’aspect des chasseurs !
+[11.11] Souvent elle se cache tremblante, à la vue des bêtes féroces, oubliant ce qu’elle est elle-même : ourse, elle redoute, dans les montagnes, la rencontre des ours ; elle a peur des loups, quoique son père se trouve parmi eux.

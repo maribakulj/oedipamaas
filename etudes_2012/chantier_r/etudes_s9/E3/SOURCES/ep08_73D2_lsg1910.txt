@@ -1,0 +1,128 @@
+# E3, passage source
+# episode : rang 8, notation Iconclass 73D2
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Matthieu 26:14-35 ; Marc 14:10-31 ; Luc 22:3-38 ; Jean 13:1-38
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 26:14	Alors l’un des douze, appelé Judas Iscariot, alla vers les principaux sacrificateurs,
+MAT 26:15	et dit: Que voulez-vous me donner, et je vous le livrerai? Et ils lui payèrent trente pièces d’argent.
+MAT 26:16	Depuis ce moment, il cherchait une occasion favorable pour livrer Jésus.
+MAT 26:17	Le premier jour des pains sans levain, les disciples s’adressèrent à Jésus, pour lui dire: Où veux-tu que nous te préparions le repas de la Pâque?
+MAT 26:18	Il répondit: Allez à la ville chez un tel, et vous lui direz: Le maître dit: Mon temps est proche; je ferai chez toi la Pâque avec mes disciples.
+MAT 26:19	Les disciples firent ce que Jésus leur avait ordonné, et ils préparèrent la Pâque.
+MAT 26:20	Le soir étant venu, il se mit à table avec les douze.
+MAT 26:21	Pendant qu’ils mangeaient, il dit: Je vous le dis en vérité, l’un de vous me livrera.
+MAT 26:22	Ils furent profondément attristés, et chacun se mit à lui dire: Est-ce moi, Seigneur?
+MAT 26:23	Il répondit: Celui qui a mis avec moi la main dans le plat, c’est celui qui me livrera.
+MAT 26:24	Le Fils de l’homme s’en va, selon ce qui est écrit de lui. Mais malheur à l’homme par qui le Fils de l’homme est livré! Mieux vaudrait pour cet homme qu’il ne fût pas né.
+MAT 26:25	Judas, qui le livrait, prit la parole et dit: Est-ce moi, Rabbi? Jésus lui répondit: Tu l’as dit.
+MAT 26:26	Pendant qu’ils mangeaient, Jésus prit du pain; et, après avoir rendu grâces, il le rompit, et le donna aux disciples, en disant: Prenez, mangez, ceci est mon corps.
+MAT 26:27	Il prit ensuite une coupe; et, après avoir rendu grâces, il la leur donna, en disant: Buvez-en tous;
+MAT 26:28	car ceci est mon sang, le sang de l’alliance, qui est répandu pour plusieurs, pour la rémission des péchés.
+MAT 26:29	Je vous le dis, je ne boirai plus désormais de ce fruit de la vigne, jusqu’au jour où j’en boirai du nouveau avec vous dans le royaume de mon Père.
+MAT 26:30	Après avoir chanté les cantiques, ils se rendirent à la montagne des oliviers.
+MAT 26:31	Alors Jésus leur dit: Je serai pour vous tous, cette nuit, une occasion de chute; car il est écrit: Je frapperai le berger, et les brebis du troupeau seront dispersées.
+MAT 26:32	Mais, après que je serai ressuscité, je vous précèderai en Galilée.
+MAT 26:33	Pierre, prenant la parole, lui dit: Quand tu serais pour tous une occasion de chute, tu ne le seras jamais pour moi.
+MAT 26:34	Jésus lui dit: Je te le dis en vérité, cette nuit même, avant que le coq chante, tu me renieras trois fois.
+MAT 26:35	Pierre lui répondit: Quand il me faudrait mourir avec toi, je ne te renierai pas. Et tous les disciples dirent la même chose.
+MRK 14:10	Judas Iscariot, l’un des douze, alla vers les principaux sacrificateurs, afin de leur livrer Jésus.
+MRK 14:11	Après l’avoir entendu, ils furent dans la joie, et promirent de lui donner de l’argent. Et Judas cherchait une occasion favorable pour le livrer.
+MRK 14:12	Le premier jour des pains sans levain, où l’on immolait la Pâque, les disciples de Jésus lui dirent: Où veux-tu que nous allions te préparer la Pâque?
+MRK 14:13	Et il envoya deux de ses disciples, et leur dit: Allez à la ville; vous rencontrerez un homme portant une cruche d’eau, suivez-le.
+MRK 14:14	Quelque part qu’il entre, dites au maître de la maison: Le maître dit: Où est le lieu où je mangerai la Pâque avec mes disciples?
+MRK 14:15	Et il vous montrera une grande chambre haute, meublée et toute prête: c’est là que vous nous préparerez la Pâque.
+MRK 14:16	Les disciples partirent, arrivèrent à la ville, et trouvèrent les choses comme il le leur avait dit; et ils préparèrent la Pâque.
+MRK 14:17	Le soir étant venu, il arriva avec les douze.
+MRK 14:18	Pendant qu’ils étaient à table et qu’ils mangeaient, Jésus dit: Je vous le dis en vérité, l’un de vous, qui mange avec moi, me livrera.
+MRK 14:19	Ils commencèrent à s’attrister, et à lui dire, l’un après l’autre: Est-ce moi?
+MRK 14:20	Il leur répondit: C’est l’un des douze, qui met avec moi la main dans le plat.
+MRK 14:21	Le Fils de l’homme s’en va selon ce qui est écrit de lui. Mais malheur à l’homme par qui le Fils de l’homme est livré! Mieux vaudrait pour cet homme qu’il ne fût pas né.
+MRK 14:22	Pendant qu’ils mangeaient, Jésus prit du pain; et, après avoir rendu grâces, il le rompit, et le leur donna, en disant: Prenez, ceci est mon corps.
+MRK 14:23	Il prit ensuite une coupe; et, après avoir rendu grâces, il la leur donna, et ils en burent tous.
+MRK 14:24	Et il leur dit: Ceci est mon sang, le sang de l’alliance, qui est répandu pour plusieurs.
+MRK 14:25	Je vous le dis en vérité, je ne boirai plus jamais du fruit de la vigne, jusqu’au jour où je le boirai nouveau dans le royaume de Dieu.
+MRK 14:26	Après avoir chanté les cantiques, ils se rendirent à la montagne des oliviers.
+MRK 14:27	Jésus leur dit: Vous serez tous scandalisés; car il est écrit: Je frapperai le berger, et les brebis seront dispersées.
+MRK 14:28	Mais, après que je serai ressuscité, je vous précéderai en Galilée.
+MRK 14:29	Pierre lui dit: Quand tous seraient scandalisés, je ne serai pas scandalisé.
+MRK 14:30	Et Jésus lui dit: Je te le dis en vérité, toi, aujourd’hui, cette nuit même, avant que le coq chante deux fois, tu me renieras trois fois.
+MRK 14:31	Mais Pierre reprit plus fortement: Quand il me faudrait mourir avec toi, je ne te renierai pas. Et tous dirent la même chose.
+LUK 22:3	Or, Satan entra dans Judas, surnommé Iscariot, qui était du nombre des douze.
+LUK 22:4	Et Judas alla s’entendre avec les principaux sacrificateurs et les chefs des gardes, sur la manière de le leur livrer.
+LUK 22:5	Ils furent dans la joie, et ils convinrent de lui donner de l’argent.
+LUK 22:6	Après s’être engagé, il cherchait une occasion favorable pour leur livrer Jésus à l’insu de la foule.
+LUK 22:7	Le jour des pains sans levain, où l’on devait immoler la Pâque, arriva,
+LUK 22:8	et Jésus envoya Pierre et Jean, en disant: Allez nous préparer la Pâque, afin que nous la mangions.
+LUK 22:9	Ils lui dirent: Où veux-tu que nous la préparions?
+LUK 22:10	Il leur répondit: Voici, quand vous serez entrés dans la ville, vous rencontrerez un homme portant une cruche d’eau; suivez-le dans la maison où il entrera,
+LUK 22:11	et vous direz au maître de la maison: Le maître te dit: Où est le lieu où je mangerai la Pâque avec mes disciples?
+LUK 22:12	Et il vous montrera une grande chambre haute, meublée: c’est là que vous préparerez la Pâque.
+LUK 22:13	Ils partirent, et trouvèrent les choses comme il le leur avait dit; et ils préparèrent la Pâque.
+LUK 22:14	L’heure étant venue, il se mit à table, et les apôtres avec lui.
+LUK 22:15	Il leur dit: J’ai désiré vivement manger cette Pâque avec vous, avant de souffrir;
+LUK 22:16	car, je vous le dis, je ne la mangerai plus, jusqu’à ce qu’elle soit accomplie dans le royaume de Dieu.
+LUK 22:17	Et, ayant pris une coupe et rendu grâces, il dit: Prenez cette coupe, et distribuez-la entre vous;
+LUK 22:18	car, je vous le dis, je ne boirai plus désormais du fruit de la vigne, jusqu’à ce que le royaume de Dieu soit venu.
+LUK 22:19	Ensuite il prit du pain; et, après avoir rendu grâces, il le rompit, et le leur donna, en disant: Ceci est mon corps, qui est donné pour vous; faites ceci en mémoire de moi.
+LUK 22:20	Il prit de même la coupe, après le souper, et la leur donna, en disant: Cette coupe est la nouvelle alliance en mon sang, qui est répandu pour vous.
+LUK 22:21	Cependant voici, la main de celui qui me livre est avec moi à cette table.
+LUK 22:22	Le Fils de l’homme s’en va selon ce qui est déterminé. Mais malheur à l’homme par qui il est livré!
+LUK 22:23	Et ils commencèrent à se demander les uns aux autres qui était celui d’entre eux qui ferait cela.
+LUK 22:24	Il s’éleva aussi parmi les apôtres une contestation: lequel d’entre eux devait être estimé le plus grand?
+LUK 22:25	Jésus leur dit: Les rois des nations les maîtrisent, et ceux qui les dominent sont appelés bienfaiteurs.
+LUK 22:26	Qu’il n’en soit pas de même pour vous. Mais que le plus grand parmi vous soit comme le plus petit, et celui qui gouverne comme celui qui sert.
+LUK 22:27	Car quel est le plus grand, celui qui est à table, ou celui qui sert? N’est-ce pas celui qui est à table? Et moi, cependant, je suis au milieu de vous comme celui qui sert.
+LUK 22:28	Vous, vous êtes ceux qui avez persévéré avec moi dans mes épreuves;
+LUK 22:29	c’est pourquoi je dispose du royaume en votre faveur, comme mon Père en a disposé en ma faveur,
+LUK 22:30	afin que vous mangiez et buviez à ma table dans mon royaume, et que vous soyez assis sur des trônes, pour juger les douze tribus d’Israël.
+LUK 22:31	Le Seigneur dit: Simon, Simon, Satan vous a réclamés, pour vous cribler comme le froment.
+LUK 22:32	Mais j’ai prié pour toi, afin que ta foi ne défaille point; et toi, quand tu seras converti, affermis tes frères.
+LUK 22:33	Seigneur, lui dit Pierre, je suis prêt à aller avec toi et en prison et à la mort.
+LUK 22:34	Et Jésus dit: Pierre, je te le dis, le coq ne chantera pas aujourd’hui que tu n’aies nié trois fois de me connaître.
+LUK 22:35	Il leur dit encore: Quand je vous ai envoyés sans bourse, sans sac, et sans souliers, avez-vous manqué de quelque chose? Ils répondirent: De rien.
+LUK 22:36	Et il leur dit: Maintenant, au contraire, que celui qui a une bourse la prenne et que celui qui a un sac le prenne également, que celui qui n’a point d’épée vende son vêtement et achète une épée.
+LUK 22:37	Car, je vous le dis, il faut que cette parole qui est écrite s’accomplisse en moi: Il a été mis au nombre des malfaiteurs. Et ce qui me concerne est sur le point d’arriver.
+LUK 22:38	Ils dirent: Seigneur, voici deux épées. Et il leur dit: Cela suffit.
+JHN 13:1	Avant la fête de Pâque, Jésus, sachant que son heure était venue de passer de ce monde au Père, et ayant aimé les siens qui étaient dans le monde, mit le comble à son amour pour eux.
+JHN 13:2	Pendant le souper, lorsque le diable avait déjà inspiré au cœur de Judas Iscariot, fils de Simon, le dessein de le livrer,
+JHN 13:3	Jésus, qui savait que le Père avait remis toutes choses entre ses mains, qu’il était venu de Dieu, et qu’il s’en allait à Dieu,
+JHN 13:4	se leva de table, ôta ses vêtements, et prit un linge, dont il se ceignit.
+JHN 13:5	Ensuite il versa de l’eau dans un bassin, et il se mit à laver les pieds des disciples, et à les essuyer avec le linge dont il était ceint.
+JHN 13:6	Il vint donc à Simon Pierre; et Pierre lui dit: Toi, Seigneur, tu me laves les pieds!
+JHN 13:7	Jésus lui répondit: Ce que je fais, tu ne le comprends pas maintenant, mais tu le comprendras bientôt.
+JHN 13:8	Pierre lui dit: Non, jamais tu ne me laveras les pieds. Jésus lui répondit: Si je ne te lave, tu n’auras point de part avec moi.
+JHN 13:9	Simon Pierre lui dit: Seigneur, non seulement les pieds, mais encore les mains et la tête.
+JHN 13:10	Jésus lui dit: Celui qui est lavé n’a besoin que de se laver les pieds pour être entièrement pur; et vous êtes purs, mais non pas tous.
+JHN 13:11	Car il connaissait celui qui le livrait; c’est pourquoi il dit: Vous n’êtes pas tous purs.
+JHN 13:12	Après qu’il leur eut lavé les pieds, et qu’il eut pris ses vêtements, il se remit à table, et leur dit: Comprenez-vous ce que je vous ai fait?
+JHN 13:13	Vous m’appelez Maître et Seigneur; et vous dites bien, car je le suis.
+JHN 13:14	Si donc je vous ai lavé les pieds, moi, le Seigneur et le Maître, vous devez aussi vous laver les pieds les uns aux autres;
+JHN 13:15	car je vous ai donné un exemple, afin que vous fassiez comme je vous ai fait.
+JHN 13:16	En vérité, en vérité, je vous le dis, le serviteur n’est pas plus grand que son seigneur, ni l’apôtre plus grand que celui qui l’a envoyé.
+JHN 13:17	Si vous savez ces choses, vous êtes heureux, pourvu que vous les pratiquiez.
+JHN 13:18	Ce n’est pas de vous tous que je parle; je connais ceux que j’ai choisis. Mais il faut que l’Écriture s’accomplisse: Celui qui mange avec moi le pain A levé son talon contre moi.
+JHN 13:19	Dès à présent je vous le dis, avant que la chose arrive, afin que, lorsqu’elle arrivera, vous croyiez à ce que je suis.
+JHN 13:20	En vérité, en vérité, je vous le dis, celui qui reçoit celui que j’aurai envoyé me reçoit, et celui qui me reçoit, reçoit celui qui m’a envoyé.
+JHN 13:21	Ayant ainsi parlé, Jésus fut troublé en son esprit, et il dit expressément: En vérité, en vérité, je vous le dis, l’un de vous me livrera.
+JHN 13:22	Les disciples se regardaient les uns les autres, ne sachant de qui il parlait.
+JHN 13:23	Un des disciples, celui que Jésus aimait, était couché sur le sein de Jésus.
+JHN 13:24	Simon Pierre lui fit signe de demander qui était celui dont parlait Jésus.
+JHN 13:25	Et ce disciple, s’étant penché sur la poitrine de Jésus, lui dit: Seigneur, qui est-ce?
+JHN 13:26	Jésus répondit: C’est celui à qui je donnerai le morceau trempé. Et, ayant trempé le morceau, il le donna à Judas, fils de Simon, l’Iscariot.
+JHN 13:27	Dès que le morceau fut donné, Satan entra dans Judas. Jésus lui dit: Ce que tu fais, fais-le promptement.
+JHN 13:28	Mais aucun de ceux qui étaient à table ne comprit pourquoi il lui disait cela;
+JHN 13:29	car quelques-uns pensaient que, comme Judas avait la bourse, Jésus voulait lui dire: Achète ce dont nous avons besoin pour la fête, ou qu’il lui commandait de donner quelque chose aux pauvres.
+JHN 13:30	Judas, ayant pris le morceau, se hâta de sortir. Il était nuit.
+JHN 13:31	Lorsque Judas fut sorti, Jésus dit: Maintenant, le Fils de l’homme a été glorifié, et Dieu a été glorifié en lui.
+JHN 13:32	Si Dieu a été glorifié en lui, Dieu aussi le glorifiera en lui-même, et il le glorifiera bientôt.
+JHN 13:33	Mes petits enfants, je suis pour peu de temps encore avec vous. Vous me chercherez; et, comme j’ai dit aux Juifs: Vous ne pouvez venir où je vais, je vous le dis aussi maintenant.
+JHN 13:34	Je vous donne un commandement nouveau: Aimez-vous les uns les autres; comme je vous ai aimés, vous aussi, aimez-vous les uns les autres.
+JHN 13:35	A ceci tous connaîtront que vous êtes mes disciples, si vous avez de l’amour les uns pour les autres.
+JHN 13:36	Simon Pierre lui dit: Seigneur, où vas-tu? Jésus répondit: Tu ne peux pas maintenant me suivre où je vais, mais tu me suivras plus tard.
+JHN 13:37	Seigneur, lui dit Pierre, pourquoi ne puis-je pas te suivre maintenant? Je donnerai ma vie pour toi.
+JHN 13:38	Jésus répondit: Tu donneras ta vie pour moi! En vérité, en vérité, je te le dis, le coq ne chantera pas que tu ne m’aies renié trois fois.

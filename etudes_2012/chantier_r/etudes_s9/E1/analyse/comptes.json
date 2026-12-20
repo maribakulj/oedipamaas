@@ -1,0 +1,22 @@
+{
+ "documents_attendus": 81,
+ "documents_lus": 81,
+ "codes_cond": 13383,
+ "par_classe_code": {
+  "iv": 13370,
+  "i": 10,
+  "ii": 3
+ },
+ "par_classe_preuve": {
+  "iv": 26871,
+  "i": 10,
+  "ii": 3
+ },
+ "erreurs": {
+  "documents_absents": 0,
+  "documents_en_erreur": 0,
+  "documents_incomplets": 0,
+  "preuves_illisibles": 0,
+  "codes_sans_preuve": 0
+ }
+}

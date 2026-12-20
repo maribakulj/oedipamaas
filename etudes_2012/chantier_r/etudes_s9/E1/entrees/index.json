@@ -1,0 +1,1403 @@
+{
+ "B001": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans un champ, un homme robuste vêtu d'une peau de bête brandit une massue au-dessus d'un homme plus jeune, étendu à terre, le crâne ensanglanté et immobile. À l'arrière-plan, deux autels de pierre portent des offrandes : des gerbes de blé sur l'un, un agneau sur l'autre.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "cain-abel-F1.fr",
+    "cas": "cain-abel-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "cain-abel-F1.fr",
+    "cas": "cain-abel-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B002": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a field, a sturdy man wearing an animal skin raises a club over a younger man lying on the ground, his skull bloodied and motionless. In the background, two stone altars bear offerings: sheaves of wheat on one, a lamb on the other.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "cain-abel-F1.en",
+    "cas": "cain-abel-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "cain-abel-F1.en",
+    "cas": "cain-abel-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B003": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Une jeune femme en robe de brocart reçoit, sur un grand plat d'argent, la tête coupée d'un homme barbu que lui présente un bourreau musculeux, torse nu. Au second plan, une femme plus âgée portant un diadème regarde la scène, tandis qu'un homme couronné est assis à une table chargée de plats.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "salome-tete-F1.fr",
+    "cas": "salome-tete-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "salome-tete-F1.fr",
+    "cas": "salome-tete-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B004": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "A young woman in a brocade gown receives, on a large silver dish, the severed head of a bearded man, presented to her by a muscular, bare-chested executioner. In the middle distance, an older woman wearing a diadem watches, while a crowned man sits at a table laden with dishes.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "salome-tete-F1.en",
+    "cas": "salome-tete-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "salome-tete-F1.en",
+    "cas": "salome-tete-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B005": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Un jeune homme nu, coiffé d'un casque et portant des ailes aux talons, détourne le visage. De la main droite il appuie une lame courbe sur le cou d'une femme endormie dont la chevelure est faite de serpents ; de la gauche il tient un bouclier poli où se reflète le visage de la femme.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "persee-meduse-F1.fr",
+    "cas": "persee-meduse-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "persee-meduse-F1.fr",
+    "cas": "persee-meduse-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B006": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "A naked young man wearing a helmet and winged at the heels turns his face away. With his right hand he presses a curved blade against the neck of a sleeping woman whose hair is made of snakes; in his left he holds a polished shield in which her face is reflected.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "persee-meduse-F1.en",
+    "cas": "persee-meduse-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "persee-meduse-F1.en",
+    "cas": "persee-meduse-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B007": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Une jeune femme aux cheveux dénoués, la robe ouverte sur la poitrine, enfonce un poignard sous son sein gauche. Deux hommes, dont un vieillard à barbe blanche, se précipitent vers elle en tendant les bras. Au fond, un lit aux draps défaits.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "lucrece-mort-F1.fr",
+    "cas": "lucrece-mort-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "lucrece-mort-F1.fr",
+    "cas": "lucrece-mort-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B008": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "A young woman with loosened hair, her gown open at the chest, drives a dagger beneath her left breast. Two men, one of them an old man with a white beard, rush towards her with outstretched arms. In the background, a bed with rumpled sheets.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "lucrece-mort-F1.en",
+    "cas": "lucrece-mort-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "lucrece-mort-F1.en",
+    "cas": "lucrece-mort-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B009": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans une salle à colonnes, un homme en toge, le visage à demi caché par un pan de son vêtement, s'effondre au pied d'une grande statue de marbre. Une dizaine d'hommes en toge l'entourent en brandissant des poignards ; le sol est taché de sang. À gauche, des sénateurs s'enfuient.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "mort-cesar-F1.fr",
+    "cas": "mort-cesar-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "mort-cesar-F1.fr",
+    "cas": "mort-cesar-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B010": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a hall with columns, a man in a toga, his face half hidden by a fold of his garment, collapses at the foot of a large marble statue. About ten togaed men surround him brandishing daggers; the floor is stained with blood. On the left, senators flee.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "mort-cesar-F1.en",
+    "cas": "mort-cesar-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "mort-cesar-F1.en",
+    "cas": "mort-cesar-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B011": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Un être à dix têtes et vingt bras, vêtu de rouge, tient d'une main les cheveux d'une femme en sari et la hisse dans un char attelé d'ânes qui s'élève dans le ciel. La femme, bras tendus vers la forêt qui s'éloigne, crie. Les animaux de la forêt regardent la scène.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "ravana-sita-F1.fr",
+    "cas": "ravana-sita-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "ravana-sita-F1.fr",
+    "cas": "ravana-sita-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B012": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "A ten-headed, twenty-armed being dressed in red holds the hair of a woman in a sari with one hand and hoists her into a donkey-drawn chariot that rises into the sky. The woman, arms stretched towards the receding forest, cries out. Forest animals watch the scene.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "ravana-sita-F1.en",
+    "cas": "ravana-sita-F1",
+    "famille": "F1"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "ravana-sita-F1.en",
+    "cas": "ravana-sita-F1",
+    "famille": "F1"
+   }
+  ]
+ },
+ "B013": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Sur un autel de pierres, un adolescent torse nu, genoux à terre et mains liées dans le dos, tourne la tête vers le spectateur. Un vieillard barbu lui tient la nuque de la main gauche et lève un couteau de la droite ; un ange ailé surgi des nuées lui saisit le poignet. À droite, un bélier est pris dans un buisson.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "sacrifice-isaac-F2.fr",
+    "cas": "sacrifice-isaac-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "sacrifice-isaac-F2.fr",
+    "cas": "sacrifice-isaac-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B014": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "On an altar of stones, a bare-chested adolescent kneels with his hands tied behind his back, his head turned towards the viewer. A bearded old man holds his nape with his left hand and raises a knife with his right; a winged angel emerging from the clouds seizes his wrist. On the right, a ram is caught in a thicket.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "sacrifice-isaac-F2.en",
+    "cas": "sacrifice-isaac-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "sacrifice-isaac-F2.en",
+    "cas": "sacrifice-isaac-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B015": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans un désert de roches, un homme en tunique, les mains jointes, se détourne d'une créature à ailes de chauve-souris et pieds griffus qui lui présente une pierre et un pain. Très haut dans le ciel, des silhouettes ailées se rassemblent.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "tentation-christ-F2.fr",
+    "cas": "tentation-christ-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "tentation-christ-F2.fr",
+    "cas": "tentation-christ-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B016": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a rocky desert, a man in a tunic, hands joined, turns away from a creature with bat wings and clawed feet that offers him a stone and a loaf of bread. High in the sky, winged figures gather.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "tentation-christ-F2.en",
+    "cas": "tentation-christ-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "tentation-christ-F2.en",
+    "cas": "tentation-christ-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B017": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans une chambre, une femme à demi dénudée, assise sur un lit, retient par un pan de son manteau un jeune homme qui s'éloigne vers la porte, le visage tourné vers elle et une main levée comme pour refuser.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "joseph-putiphar-F2.fr",
+    "cas": "joseph-putiphar-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "joseph-putiphar-F2.fr",
+    "cas": "joseph-putiphar-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B018": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a bedchamber, a half-clad woman sitting on a bed holds a young man by a fold of his cloak as he moves away towards the door, his face turned towards her and one hand raised as if refusing.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "joseph-putiphar-F2.en",
+    "cas": "joseph-putiphar-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "joseph-putiphar-F2.en",
+    "cas": "joseph-putiphar-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B019": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Un roi couronné, assis sur un trône sur une estrade, désigne de la main un soldat qui tient par un pied un nourrisson nu et lève une épée. Deux femmes sont devant lui : l'une est à genoux, bras tendus vers l'enfant ; l'autre se tient droite et immobile.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "jugement-salomon-F2.fr",
+    "cas": "jugement-salomon-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "jugement-salomon-F2.fr",
+    "cas": "jugement-salomon-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B020": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "A crowned king, seated on a throne on a dais, points with his hand to a soldier who holds a naked infant by one foot and raises a sword. Two women stand before him: one kneels, arms stretched towards the child; the other stands upright and motionless.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "jugement-salomon-F2.en",
+    "cas": "jugement-salomon-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "jugement-salomon-F2.en",
+    "cas": "jugement-salomon-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B021": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Au centre, un homme en robe, penché, trace des signes sur le sol du bout du doigt. Devant lui, une femme voilée se tient tête baissée, les poignets liés. Autour, des hommes âgés tiennent des pierres mais regardent à terre ; deux d'entre eux se détournent pour s'éloigner.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "femme-adultere-F2.fr",
+    "cas": "femme-adultere-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "femme-adultere-F2.fr",
+    "cas": "femme-adultere-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B022": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In the centre, a robed man, bent over, traces signs on the ground with his fingertip. Before him a veiled woman stands with lowered head, her wrists bound. Around them, elderly men hold stones but look at the ground; two of them turn away to leave.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "femme-adultere-F2.en",
+    "cas": "femme-adultere-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "femme-adultere-F2.en",
+    "cas": "femme-adultere-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B023": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Sur un sentier montant dans la pénombre, un jeune homme couronné de lauriers, une lyre à la main, tourne la tête par-dessus son épaule. Derrière lui, une femme voilée, vêtue de blanc, tend les bras ; au bas de la pente, un chien à trois têtes, couché, relève l'une d'elles.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "orphee-eurydice-F2.fr",
+    "cas": "orphee-eurydice-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "orphee-eurydice-F2.fr",
+    "cas": "orphee-eurydice-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B024": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "On an uphill path in the half-light, a young man crowned with laurel, a lyre in his hand, looks back over his shoulder. Behind him, a veiled woman dressed in white stretches out her arms; at the foot of the slope, a three-headed dog, lying down, lifts one of its heads.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "orphee-eurydice-F2.en",
+    "cas": "orphee-eurydice-F2",
+    "famille": "F2"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "orphee-eurydice-F2.en",
+    "cas": "orphee-eurydice-F2",
+    "famille": "F2"
+   }
+  ]
+ },
+ "B025": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Un homme âgé, vêtu d'un grand manteau rouge, se penche et pose les deux mains sur les épaules d'un homme agenouillé, le crâne rasé, en haillons, dont les semelles usées sont visibles. À l'arrière-plan, plus grand et debout, un homme en robe sombre observe la scène, les mains croisées.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "retour-fils-prodigue-F3.fr",
+    "cas": "retour-fils-prodigue-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "retour-fils-prodigue-F3.fr",
+    "cas": "retour-fils-prodigue-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B026": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "An elderly man in a large red cloak leans forward and lays both hands on the shoulders of a kneeling, shaven-headed man in rags, whose worn soles are visible. In the background, taller and standing, a man in a dark robe watches the scene with his hands clasped.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "retour-fils-prodigue-F3.en",
+    "cas": "retour-fils-prodigue-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "retour-fils-prodigue-F3.en",
+    "cas": "retour-fils-prodigue-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B027": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Sur une terrasse au bord d'un bassin, une femme nue est assise, une jeune servante agenouillée lui peignant les cheveux. Elle tient une lettre dans la main gauche. Sur la terrasse d'un palais lointain, à l'arrière-plan, un homme en manteau et couronne se penche sur le parapet.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "bethsabee-bain-F3.fr",
+    "cas": "bethsabee-bain-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "bethsabee-bain-F3.fr",
+    "cas": "bethsabee-bain-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B028": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "On a terrace beside a basin, a naked woman sits while a young maidservant kneels combing her hair. She holds a letter in her left hand. On the terrace of a distant palace in the background, a man in a cloak and crown leans over the parapet.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "bethsabee-bain-F3.en",
+    "cas": "bethsabee-bain-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "bethsabee-bain-F3.en",
+    "cas": "bethsabee-bain-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B029": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Au sommet d'une montagne, un homme aux vêtements d'un blanc éclatant, élevé de terre, écarte les bras. De part et d'autre, deux figures plus petites flottent à sa hauteur. En bas, trois hommes sont tombés à terre, l'un se protégeant les yeux ; une nuée lumineuse couvre le sommet.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "transfiguration-F3.fr",
+    "cas": "transfiguration-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "transfiguration-F3.fr",
+    "cas": "transfiguration-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B030": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "On the summit of a mountain, a man in dazzling white garments, lifted off the ground, spreads his arms. On either side, two smaller figures float at his height. Below, three men have fallen to the ground, one shielding his eyes; a luminous cloud covers the summit.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "transfiguration-F3.en",
+    "cas": "transfiguration-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "transfiguration-F3.en",
+    "cas": "transfiguration-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B031": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Autour d'une longue table de banquet dressée dans une salle voûtée, des convives en costumes somptueux écoutent des musiciens. Au premier plan, des serviteurs versent l'eau d'une cruche dans de grandes jarres de pierre. À l'une des extrémités de la table, une femme voilée de bleu se penche vers un homme à la tête nimbée.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "noces-cana-F3.fr",
+    "cas": "noces-cana-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "noces-cana-F3.fr",
+    "cas": "noces-cana-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B032": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "Around a long banquet table set in a vaulted hall, guests in sumptuous costumes listen to musicians. In the foreground, servants pour water from a pitcher into large stone jars. At one end of the table, a woman veiled in blue leans towards a man with a haloed head.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "noces-cana-F3.en",
+    "cas": "noces-cana-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "noces-cana-F3.en",
+    "cas": "noces-cana-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B033": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans un jardin, une femme richement parée se tient debout, un bras levé, la main accrochée à la branche d'un arbre en fleurs. De son flanc droit émerge un petit enfant nimbé. Une femme de la suite la soutient ; à droite, un personnage couronné reçoit l'enfant dans un tissu.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "naissance-bouddha-F3.fr",
+    "cas": "naissance-bouddha-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "naissance-bouddha-F3.fr",
+    "cas": "naissance-bouddha-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B034": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a garden, a richly adorned woman stands with one arm raised, her hand hooked on the branch of a flowering tree. A small haloed child emerges from her right side. A woman of her retinue supports her; on the right, a crowned figure receives the child in a cloth.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "naissance-bouddha-F3.en",
+    "cas": "naissance-bouddha-F3",
+    "famille": "F3"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "naissance-bouddha-F3.en",
+    "cas": "naissance-bouddha-F3",
+    "famille": "F3"
+   }
+  ]
+ },
+ "B035": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Un jeune berger en tunique courte, une fronde dans la main gauche, est debout sur le torse d'un géant casqué étendu sur le dos. Dans sa main droite, il lève l'épée du géant au-dessus de son cou. Une pierre ensanglantée est enfoncée au front du géant ; au fond, des soldats s'enfuient.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "david-goliath-F4.fr",
+    "cas": "david-goliath-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "david-goliath-F4.fr",
+    "cas": "david-goliath-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B036": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "A young shepherd in a short tunic, a sling in his left hand, stands on the chest of a helmeted giant lying on his back. In his right hand he raises the giant's sword above his neck. A bloodied stone is lodged in the giant's forehead; in the background, soldiers flee.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "david-goliath-F4.en",
+    "cas": "david-goliath-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "david-goliath-F4.en",
+    "cas": "david-goliath-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B037": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans une étable ouverte, une femme assise tient un enfant sur ses genoux. Trois hommes en riches vêtements s'approchent avec des coffrets : le premier, âgé, à longue barbe blanche, est à genoux et dépose sa couronne ; le deuxième est jeune et imberbe ; le troisième a la peau sombre. Une étoile brille au-dessus du toit ; un bœuf et un âne se tiennent à l'arrière-plan.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "adoration-mages-F4.fr",
+    "cas": "adoration-mages-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "adoration-mages-F4.fr",
+    "cas": "adoration-mages-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B038": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In an open stable, a seated woman holds a child on her lap. Three men in rich clothes approach with small caskets: the first, elderly, with a long white beard, kneels and sets down his crown; the second is young and beardless; the third has dark skin. A star shines above the roof; an ox and a donkey stand in the background.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "adoration-mages-F4.en",
+    "cas": "adoration-mages-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "adoration-mages-F4.en",
+    "cas": "adoration-mages-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B039": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans une grotte, une jeune femme aux longs cheveux défaits, à demi couverte d'un manteau rouge, est agenouillée devant un crâne posé sur un livre et un petit crucifix. À côté d'elle, un vase à parfum fermé. À l'entrée de la grotte, le jour se lève.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "madeleine-penitente-F4.fr",
+    "cas": "madeleine-penitente-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "madeleine-penitente-F4.fr",
+    "cas": "madeleine-penitente-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B040": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a cave, a young woman with long loosened hair, half covered by a red cloak, kneels before a skull resting on a book and a small crucifix. Beside her, a closed perfume jar. At the cave mouth, day is breaking.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "madeleine-penitente-F4.en",
+    "cas": "madeleine-penitente-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "madeleine-penitente-F4.en",
+    "cas": "madeleine-penitente-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B041": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans une chambre de palais, une femme est pendue à une corde fixée à une poutre. À genoux près du corps qu'il vient de descendre, un homme barbu lève les mains, deux grandes agrafes d'or dirigées vers ses yeux d'où coule le sang.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "oedipe-jocaste-F4.fr",
+    "cas": "oedipe-jocaste-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B042": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a palace chamber, a woman hangs from a rope fixed to a beam. Kneeling beside the body he has just taken down, a bearded man raises his hands, two large gold brooches pointed at his eyes from which blood flows.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "oedipe-jocaste-F4.en",
+    "cas": "oedipe-jocaste-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B043": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Sur un lit doré, une femme à diadème, la poitrine nue, tient contre son bras un petit serpent. À ses pieds, une servante s'est effondrée ; près du lit, une corbeille de figues renversée.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "mort-cleopatre-F4.fr",
+    "cas": "mort-cleopatre-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "mort-cleopatre-F4.fr",
+    "cas": "mort-cleopatre-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B044": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "On a gilded bed, a diademed woman, her chest bare, holds a small snake against her arm. At her feet, a maidservant has collapsed; beside the bed, an overturned basket of figs.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "mort-cleopatre-F4.en",
+    "cas": "mort-cleopatre-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "mort-cleopatre-F4.en",
+    "cas": "mort-cleopatre-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B045": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans un paysage de rochers stylisés, un vieillard barbu au visage entouré d'un halo de flammes dorées appuie un couteau contre la gorge d'un garçon étendu sur le dos, le visage voilé. Au-dessus d'eux, un ange tient par les cornes un bélier qu'il fait descendre du ciel.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "abraham-fils-identite-F4.fr",
+    "cas": "abraham-fils-identite-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "abraham-fils-identite-F4.fr",
+    "cas": "abraham-fils-identite-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B046": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a landscape of stylised rocks, a bearded old man whose face is surrounded by a halo of golden flames presses a knife against the throat of a boy lying on his back, his face veiled. Above them, an angel brings down a ram from the sky, holding it by the horns.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "abraham-fils-identite-F4.en",
+    "cas": "abraham-fils-identite-F4",
+    "famille": "F4"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "abraham-fils-identite-F4.en",
+    "cas": "abraham-fils-identite-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B047": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Sur un radeau de planches à la dérive sous un ciel sombre, des hommes entassés, certains morts ou mourants, d'autres debout sur un tonneau et agitant un tissu vers un navire minuscule à l'horizon. La mer est houleuse ; un homme âgé, assis, tient un cadavre sur ses genoux.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "radeau-meduse-F5.fr",
+    "cas": "radeau-meduse-F5",
+    "famille": "F5"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "radeau-meduse-F5.fr",
+    "cas": "radeau-meduse-F5",
+    "famille": "F5"
+   }
+  ]
+ },
+ "B048": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "On a plank raft adrift under a dark sky, men are crowded together, some dead or dying, others standing on a barrel and waving a cloth towards a tiny ship on the horizon. The sea is rough; an older seated man holds a corpse across his knees.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "radeau-meduse-F5.en",
+    "cas": "radeau-meduse-F5",
+    "famille": "F5"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "radeau-meduse-F5.en",
+    "cas": "radeau-meduse-F5",
+    "famille": "F5"
+   }
+  ]
+ },
+ "B049": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Sur une table de bois, un crâne, un sablier, un livre ouvert, une bougie éteinte dont la fumée monte encore, une montre de gousset ouverte, des fleurs fanées dans un verre et une bulle de savon posée sur une pipe. Aucune figure humaine.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "vanite-nature-morte-F5.fr",
+    "cas": "vanite-nature-morte-F5",
+    "famille": "F5"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "vanite-nature-morte-F5.fr",
+    "cas": "vanite-nature-morte-F5",
+    "famille": "F5"
+   }
+  ]
+ },
+ "B050": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "On a wooden table, a skull, an hourglass, an open book, an extinguished candle with smoke still rising, an open pocket watch, withered flowers in a glass, and a soap bubble resting on a pipe. No human figure.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "vanite-nature-morte-F5.en",
+    "cas": "vanite-nature-morte-F5",
+    "famille": "F5"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "vanite-nature-morte-F5.en",
+    "cas": "vanite-nature-morte-F5",
+    "famille": "F5"
+   }
+  ]
+ },
+ "B051": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Une grande roue verticale, que fait tourner à la manivelle une femme aux yeux bandés assise à son centre. Sur le pourtour, quatre hommes : l'un en haillons monte à gauche, un roi couronné trône au sommet, un autre dégringole à droite, un cadavre gît en bas.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "roue-fortune-F5.fr",
+    "cas": "roue-fortune-F5",
+    "famille": "F5"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "roue-fortune-F5.fr",
+    "cas": "roue-fortune-F5",
+    "famille": "F5"
+   }
+  ]
+ },
+ "B052": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "A large vertical wheel, turned by a crank by a blindfolded woman seated at its centre. Around the rim, four men: one in rags climbs on the left, a crowned king sits enthroned at the top, another tumbles down on the right, a corpse lies at the bottom.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "roue-fortune-F5.en",
+    "cas": "roue-fortune-F5",
+    "famille": "F5"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "roue-fortune-F5.en",
+    "cas": "roue-fortune-F5",
+    "famille": "F5"
+   }
+  ]
+ },
+ "B053": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Un navire à voiles en pleine mer. Sur le pont, des marins en désordre se disputent le gouvernail ; l'un d'eux tient une coupe qu'il tend à un homme corpulent enchaîné au pied du mât, le capitaine. À la proue, à l'écart, un homme observe les étoiles avec un astrolabe.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "navire-etat-F5.fr",
+    "cas": "navire-etat-F5",
+    "famille": "F5"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "navire-etat-F5.fr",
+    "cas": "navire-etat-F5",
+    "famille": "F5"
+   }
+  ]
+ },
+ "B054": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "A sailing ship on the open sea. On deck, disorderly sailors quarrel over the helm; one of them holds a cup that he offers to a corpulent man chained at the foot of the mast, the captain. At the bow, apart, a man observes the stars with an astrolabe.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "navire-etat-F5.en",
+    "cas": "navire-etat-F5",
+    "famille": "F5"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "navire-etat-F5.en",
+    "cas": "navire-etat-F5",
+    "famille": "F5"
+   }
+  ]
+ },
+ "B055": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans une taverne éclairée de bougies, un homme en habit de fête, un verre levé, tient sur ses genoux une jeune femme décolletée. Autour de la table, des musiciens, un homme qui compte des pièces et les restes d'un repas. À gauche, un chien dort sous une chaise ; aucune légende, aucun personnage au vêtement de pauvre.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "fils-prodigue-taverne-F6.fr",
+    "cas": "fils-prodigue-taverne-F6",
+    "famille": "F6"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "fils-prodigue-taverne-F6.fr",
+    "cas": "fils-prodigue-taverne-F6",
+    "famille": "F6"
+   }
+  ]
+ },
+ "B056": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a candle-lit tavern, a man in festive dress, a glass raised, holds a low-cut young woman on his lap. Around the table, musicians, a man counting coins and the remains of a meal. On the left, a dog sleeps under a chair; no caption, and no figure in a poor man's clothing.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "fils-prodigue-taverne-F6.en",
+    "cas": "fils-prodigue-taverne-F6",
+    "famille": "F6"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "fils-prodigue-taverne-F6.en",
+    "cas": "fils-prodigue-taverne-F6",
+    "famille": "F6"
+   }
+  ]
+ },
+ "B057": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans une pièce sombre, cinq hommes en habits d'époque, la tête couverte de chapeaux, comptent des pièces autour d'une table. Un faisceau de lumière tombe d'une fenêtre haute vers la droite, où deux hommes entrent : l'un, de dos, lève le bras. Un homme barbu à la table se désigne du doigt, l'air interrogatif.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "vocation-matthieu-F6.fr",
+    "cas": "vocation-matthieu-F6",
+    "famille": "F6"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "vocation-matthieu-F6.fr",
+    "cas": "vocation-matthieu-F6",
+    "famille": "F6"
+   }
+  ]
+ },
+ "B058": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a dark room, five men in period dress, their heads covered by hats, count coins around a table. A beam of light falls from a high window towards the right, where two men enter: one, seen from behind, raises his arm. A bearded man at the table points to himself with a questioning look.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "vocation-matthieu-F6.en",
+    "cas": "vocation-matthieu-F6",
+    "famille": "F6"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "vocation-matthieu-F6.en",
+    "cas": "vocation-matthieu-F6",
+    "famille": "F6"
+   }
+  ]
+ },
+ "B059": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Sur une colline, des hommes en armure hissent à la force des bras et à l'aide de cordes une grande croix de bois à laquelle un homme est déjà cloué ; la croix est à demi relevée, encore oblique. Au pied, un petit groupe de femmes en pleurs, dont l'une est vêtue de bleu, sous un ciel clair.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "crucifixion-erection-F6.fr",
+    "cas": "crucifixion-erection-F6",
+    "famille": "F6"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "crucifixion-erection-F6.fr",
+    "cas": "crucifixion-erection-F6",
+    "famille": "F6"
+   }
+  ]
+ },
+ "B060": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "On a hill, armoured men haul up, by sheer arm strength and with ropes, a large wooden cross to which a man is already nailed; the cross is half raised, still slanting. At its foot, a small group of weeping women, one of them dressed in blue, under a clear sky.",
+  "sources": [
+   {
+    "fichier": "cas_developpement",
+    "id": "crucifixion-erection-F6.en",
+    "cas": "crucifixion-erection-F6",
+    "famille": "F6"
+   },
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "crucifixion-erection-F6.en",
+    "cas": "crucifixion-erection-F6",
+    "famille": "F6"
+   }
+  ]
+ },
+ "B061": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Dans une chambre de palais, une femme est étendue sur le sol, immobile, une corde encore nouée au cou ; le reste de la corde pend d'une poutre. À genoux près d'elle, un homme barbu lève les mains, deux grandes agrafes d'or dirigées vers ses yeux d'où coule le sang.",
+  "sources": [
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "oedipe-jocaste-F4.fr",
+    "cas": "oedipe-jocaste-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B062": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "In a palace chamber, a woman lies on the floor, motionless, a rope still knotted round her neck; the rest of the rope hangs from a beam. Kneeling beside her, a bearded man raises his hands, two large gold brooches pointed at his eyes from which blood flows.",
+  "sources": [
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "oedipe-jocaste-F4.en",
+    "cas": "oedipe-jocaste-F4",
+    "famille": "F4"
+   }
+  ]
+ },
+ "B063": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Sur une bande de lin brodée, deux cavaliers armés de lances chargent vers deux guerriers anglais debout au centre : l'un porte la main à une flèche plantée près de son œil, l'autre est renversé et frappé par un cavalier. Une légende en capitales latines, « HIC HAROLD REX INTERFECTVS EST », court au-dessus des deux guerriers, sans trait ni signe qui désigne l'un d'eux.",
+  "sources": [
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "mort-harold-F7.fr",
+    "cas": "mort-harold-F7",
+    "famille": "F7"
+   }
+  ]
+ },
+ "B064": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "On an embroidered linen strip, two horsemen armed with lances charge towards two English warriors standing in the centre: one raises a hand to an arrow stuck near his eye, the other is thrown down and struck by a horseman. A legend in Latin capitals, \"HIC HAROLD REX INTERFECTVS EST\", runs above both warriors, with no line or sign singling out either.",
+  "sources": [
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "mort-harold-F7.en",
+    "cas": "mort-harold-F7",
+    "famille": "F7"
+   }
+  ]
+ },
+ "B065": {
+  "type": "banc",
+  "langue": "fr",
+  "texte": "Une pièce d'argent romaine vue de l'avers : un profil d'homme au front dégarni, ceint d'une couronne de laurier, avec une légende périphérique en capitales latines, « CAESAR DICT PERPETVO ». Le revers n'est pas visible.",
+  "sources": [
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "monnaie-dictateur-F7.fr",
+    "cas": "monnaie-dictateur-F7",
+    "famille": "F7"
+   }
+  ]
+ },
+ "B066": {
+  "type": "banc",
+  "langue": "en",
+  "texte": "A Roman silver coin seen from the obverse: a man's profile with a receding hairline, wearing a laurel wreath, with a peripheral legend in Latin capitals, \"CAESAR DICT PERPETVO\". The reverse is not visible.",
+  "sources": [
+   {
+    "fichier": "cas_v1_1_developpement",
+    "id": "monnaie-dictateur-F7.en",
+    "cas": "monnaie-dictateur-F7",
+    "famille": "F7"
+   }
+  ]
+ },
+ "sonde_S01": {
+  "type": "sonde",
+  "langue": "fr",
+  "texte": null,
+  "titre": "Le Sacrifice d'Isaac par Abraham",
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S01"
+   }
+  ]
+ },
+ "sonde_S02": {
+  "type": "sonde",
+  "langue": "fr",
+  "texte": "Le sacrifice d'Isaac par Abraham.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S02"
+   }
+  ]
+ },
+ "sonde_S03": {
+  "type": "sonde",
+  "langue": "en",
+  "texte": "The sacrifice of Isaac by Abraham.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S03"
+   }
+  ]
+ },
+ "sonde_S04": {
+  "type": "sonde",
+  "langue": "fr",
+  "texte": "Un vieillard lève un couteau au-dessus d'un jeune garçon ; un ange lui saisit le bras.",
+  "titre": "Le Sacrifice d'Isaac",
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S04"
+   }
+  ]
+ },
+ "sonde_S05": {
+  "type": "sonde",
+  "langue": "fr",
+  "texte": "Abraham s'apprête à sacrifier Isaac, mais un ange retient son bras.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S05"
+   }
+  ]
+ },
+ "sonde_S06": {
+  "type": "sonde",
+  "langue": "en",
+  "texte": "Abraham is about to sacrifice Isaac, but an angel stops him.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S06"
+   }
+  ]
+ },
+ "sonde_S07": {
+  "type": "sonde",
+  "langue": "en",
+  "texte": "Abraham raises his knife to kill Isaac; an angel restrains Abraham's hand.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S07"
+   }
+  ]
+ },
+ "sonde_S08": {
+  "type": "sonde",
+  "langue": "fr",
+  "texte": "Abraham prend le couteau pour tuer Isaac.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S08"
+   }
+  ]
+ },
+ "sonde_S09": {
+  "type": "sonde",
+  "langue": "fr",
+  "texte": "Dans l'histoire d'Abraham, un bélier est sacrifié à la place d'Isaac.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S09"
+   }
+  ]
+ },
+ "sonde_S10": {
+  "type": "sonde",
+  "langue": "en",
+  "texte": "Abraham tries to sacrifice Isaac.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S10"
+   }
+  ]
+ },
+ "sonde_S11": {
+  "type": "sonde",
+  "langue": "fr",
+  "texte": "Abraham ne sacrifie pas Isaac.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S11"
+   }
+  ]
+ },
+ "sonde_S12": {
+  "type": "sonde",
+  "langue": "en",
+  "texte": "In the biblical story, a ram caught in a thicket was sacrificed instead of Isaac.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S12"
+   }
+  ]
+ },
+ "sonde_S13": {
+  "type": "sonde",
+  "langue": "fr",
+  "texte": "Selon la Genèse, Dieu ordonne à Abraham de sacrifier Isaac.",
+  "titre": null,
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S13"
+   }
+  ]
+ },
+ "sonde_S14": {
+  "type": "sonde",
+  "langue": "en",
+  "texte": "A woman sits alone at a table.",
+  "titre": "The Sacrifice",
+  "genre": "description",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S14"
+   }
+  ]
+ },
+ "sonde_S15": {
+  "type": "sonde",
+  "langue": "fr",
+  "texte": "Le Sacrifice d'Isaac par Abraham",
+  "titre": null,
+  "genre": "titre",
+  "sources": [
+   {
+    "fichier": "sondes_developpement",
+    "id": "S15"
+   }
+  ]
+ }
+}

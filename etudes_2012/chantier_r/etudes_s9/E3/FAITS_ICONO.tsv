@@ -1,0 +1,192 @@
+id_fait	episode	notation_source	libelle_origine	assertion	categorie
+F001	73D6	73D6	the crucifixion of Christ: Christ's death on the cross; Golgotha (Matthew 27:45-58; Mark 15:33-45; Luke 23:44-52; John 19:25-38)	Christ is crucified.	action
+F002	73D6	73D6	the crucifixion of Christ: Christ's death on the cross; Golgotha (Matthew 27:45-58; Mark 15:33-45; Luke 23:44-52; John 19:25-38)	Christ dies on the cross.	action
+F003	73D6	73D6	the crucifixion of Christ: Christ's death on the cross; Golgotha (Matthew 27:45-58; Mark 15:33-45; Luke 23:44-52; John 19:25-38)	The scene takes place at Golgotha.	circonstance
+F004	73D6	73D61	comprehensive representations of the events on Golgotha during Christ's hanging on the cross, no particular event emphasized	Events take place on Golgotha during Christ's hanging on the cross.	action
+F005	73D6	73D61	comprehensive representations of the events on Golgotha during Christ's hanging on the cross, no particular event emphasized	No particular event is emphasized.	representation
+F006	73D6	73D62	representations of Christ's death on the cross, with a particular event or saying of Christ emphasized (up to Christ's death)	Christ dies on the cross.	action
+F007	73D6	73D62	representations of Christ's death on the cross, with a particular event or saying of Christ emphasized (up to Christ's death)	A particular event or saying of Christ is emphasized.	representation
+F008	73D6	73D62	representations of Christ's death on the cross, with a particular event or saying of Christ emphasized (up to Christ's death)	The scene is up to Christ's death.	circonstance
+F009	73D6	73D63	Christ's death on the cross with a particular event emphasized (just after Christ's death)	Christ dies on the cross.	action
+F010	73D6	73D63	Christ's death on the cross with a particular event emphasized (just after Christ's death)	A particular event is emphasized.	representation
+F011	73D6	73D63	Christ's death on the cross with a particular event emphasized (just after Christ's death)	The scene is just after Christ's death.	circonstance
+F012	73D6	73D64	crucified Christ, with particular persons under the cross	Christ is crucified.	action
+F013	73D6	73D64	crucified Christ, with particular persons under the cross	Particular persons are under the cross.	participant
+F014	73D6	73D65	Christ on the cross combined with other scenes from the Passion	Christ is on the cross.	action
+F015	73D6	73D65	Christ on the cross combined with other scenes from the Passion	The scene is combined with other scenes from the Passion.	representation
+F016	73D6	73D66	Christ on the cross on Golgotha (alone, without bystanders)	Christ is on the cross.	action
+F017	73D6	73D66	Christ on the cross on Golgotha (alone, without bystanders)	The scene is on Golgotha.	circonstance
+F018	73D6	73D66	Christ on the cross on Golgotha (alone, without bystanders)	Christ is alone, without bystanders.	circonstance
+F019	73D6	73D67	iconographic particularities of crucifixion scenes (to be used as additional notation only)		non_assertif
+F020	73D6	73D68	events in and around Jerusalem at the moment of Christ's death	Events take place in and around Jerusalem.	action
+F021	73D6	73D68	events in and around Jerusalem at the moment of Christ's death	The events are at the moment of Christ's death.	circonstance
+F022	73D6	73D69	Joseph of Arimathaea asks Pilate for the body of Christ	Joseph of Arimathaea asks Pilate for the body of Christ.	action
+F023	73B57	73B57	adoration of the kings: the Wise Men present their gifts to the Christ-child (gold, frankincense and myrrh)	The adoration of the kings takes place.	episode
+F024	73B57	73B57	adoration of the kings: the Wise Men present their gifts to the Christ-child (gold, frankincense and myrrh)	The Wise Men present their gifts to the Christ-child.	action
+F025	73B57	73B57	adoration of the kings: the Wise Men present their gifts to the Christ-child (gold, frankincense and myrrh)	The gifts are gold, frankincense and myrrh.	objet
+F026	73B57	73B571	Mary distributing the gifts among the poor	Mary distributes the gifts among the poor.	action
+F027	73A5	73A5	the announcement of Christ's birth (Luke 1:26-38)	Christ's birth is announced.	action
+F028	73A5	73A51	Mary (alone) reading, praying, etc. ~ Annunciation	Mary reads.	action
+F029	73A5	73A51	Mary (alone) reading, praying, etc. ~ Annunciation	Mary prays.	action
+F030	73A5	73A51	Mary (alone) reading, praying, etc. ~ Annunciation	Mary is alone.	circonstance
+F031	73A5	73A52	the Annunciation: Mary, usually reading, is visited by the angel (sometimes a woman overhears the conversation)	The Annunciation takes place.	episode
+F032	73A5	73A52	the Annunciation: Mary, usually reading, is visited by the angel (sometimes a woman overhears the conversation)	Mary is visited by the angel.	action
+F033	73A5	73A52	the Annunciation: Mary, usually reading, is visited by the angel (sometimes a woman overhears the conversation)	Mary is usually reading.	action
+F034	73A5	73A52	the Annunciation: Mary, usually reading, is visited by the angel (sometimes a woman overhears the conversation)	Sometimes a woman overhears the conversation.	action
+F035	73A5	73A53	half-length figures of Mary and the angel ~ Annunciation	Mary is a participant in the scene.	participant
+F036	73A5	73A53	half-length figures of Mary and the angel ~ Annunciation	The angel is a participant in the scene.	participant
+F037	73A5	73A53	half-length figures of Mary and the angel ~ Annunciation	Mary and the angel are shown as half-length figures.	representation
+F038	73A5	73A54	Gabriel leaving Mary ~ Annunciation	Gabriel leaves Mary.	action
+F039	73A5	73A55	virtues of Mary at the Annunciation	Virtues of Mary are shown.	representation
+F040	73A5	73A55	virtues of Mary at the Annunciation	The scene is at the Annunciation.	circonstance
+F041	73A5	73A56	Mary conceiving Christ (the angel not present)	Mary conceives Christ.	action
+F042	73A5	73A56	Mary conceiving Christ (the angel not present)	The angel is not present.	circonstance
+F043	73A5	73A57	Mary suspected of adultery	Mary is suspected of adultery.	action
+F044	73B25	73B25	adoration of the Christ-child by the shepherds; Mary and Joseph present	The shepherds adore the Christ-child.	action
+F045	73B25	73B25	adoration of the Christ-child by the shepherds; Mary and Joseph present	Mary is present.	circonstance
+F046	73B25	73B25	adoration of the Christ-child by the shepherds; Mary and Joseph present	Joseph is present.	circonstance
+F047	73B25	73B251	adoration of the Christ-child by the shepherds, without Joseph and Mary	The shepherds adore the Christ-child.	action
+F048	73B25	73B251	adoration of the Christ-child by the shepherds, without Joseph and Mary	Joseph is not present.	circonstance
+F049	73B25	73B251	adoration of the Christ-child by the shepherds, without Joseph and Mary	Mary is not present.	circonstance
+F050	73D4	73D4	from Pilate's palace to Golgotha: the procession to Calvary (Matthew 27:31-33; Mark 15:20-22; Luke 23:26-33; John 19:17)	There is a procession to Calvary.	action
+F051	73D4	73D4	from Pilate's palace to Golgotha: the procession to Calvary (Matthew 27:31-33; Mark 15:20-22; Luke 23:26-33; John 19:17)	The procession is from Pilate's palace to Golgotha.	circonstance
+F052	73D4	73D41	carrying of the cross: Christ bearing the cross, alone or with the help of others (e.g. Simon the Cyrenian)	Christ bears the cross.	action
+F053	73D4	73D41	carrying of the cross: Christ bearing the cross, alone or with the help of others (e.g. Simon the Cyrenian)	Christ bears the cross alone or with the help of others.	circonstance
+F054	73D4	73D41	carrying of the cross: Christ bearing the cross, alone or with the help of others (e.g. Simon the Cyrenian)	The others who help may include Simon the Cyrenian.	participant
+F055	73D4	73D42	Christ is led to Golgotha, the cross is carried by others	Christ is led to Golgotha.	action
+F056	73D4	73D42	Christ is led to Golgotha, the cross is carried by others	The cross is carried by others.	action
+F057	73D4	73D43	stations of the cross	The stations of the cross take place.	episode
+F058	73D4	73D44	Christ's arrival on Calvary	Christ arrives on Calvary.	action
+F059	73D71	73D71	descent from the cross: Christ is taken down from the cross, usually by Nicodemus and Joseph of Arimathaea who are standing on the ladders (both arms of Christ detached)	Christ is taken down from the cross.	action
+F060	73D71	73D71	descent from the cross: Christ is taken down from the cross, usually by Nicodemus and Joseph of Arimathaea who are standing on the ladders (both arms of Christ detached)	Christ is usually taken down by Nicodemus and Joseph of Arimathaea.	action
+F061	73D71	73D71	descent from the cross: Christ is taken down from the cross, usually by Nicodemus and Joseph of Arimathaea who are standing on the ladders (both arms of Christ detached)	Nicodemus is standing on the ladders.	circonstance
+F062	73D71	73D71	descent from the cross: Christ is taken down from the cross, usually by Nicodemus and Joseph of Arimathaea who are standing on the ladders (both arms of Christ detached)	Joseph of Arimathaea is standing on the ladders.	circonstance
+F063	73D71	73D71	descent from the cross: Christ is taken down from the cross, usually by Nicodemus and Joseph of Arimathaea who are standing on the ladders (both arms of Christ detached)	Both arms of Christ are detached.	objet
+F064	73D71	73D711	Christ is taken down from the cross (one arm of Christ still nailed to the cross)	Christ is taken down from the cross.	action
+F065	73D71	73D711	Christ is taken down from the cross (one arm of Christ still nailed to the cross)	One arm of Christ is still nailed to the cross.	objet
+F066	73D71	73D712	Christ is laid down ~ descent from the cross	Christ is laid down.	action
+F067	73D71	73D713	the thieves are taken down from their crosses	The thieves are taken down from their crosses.	action
+F068	73D71	73D714	the empty cross(es)	The cross or crosses are empty.	objet
+F069	73D31	73D31	Gethsemane, Mount of Olives, 'Oelberg' (Matthew 26:36-56; Mark 14:32-52; Luke 22:39-53; John 18:1-12)	The scene takes place at Gethsemane.	circonstance
+F070	73D31	73D31	Gethsemane, Mount of Olives, 'Oelberg' (Matthew 26:36-56; Mark 14:32-52; Luke 22:39-53; John 18:1-12)	The scene takes place on the Mount of Olives.	circonstance
+F071	73D31	73D311	Christ on his way to (or in) the Garden of Gethsemane (not yet praying)	Christ is on his way to the Garden of Gethsemane.	action
+F072	73D31	73D311	Christ on his way to (or in) the Garden of Gethsemane (not yet praying)	Alternatively, Christ is in the Garden of Gethsemane.	action
+F073	73D31	73D311	Christ on his way to (or in) the Garden of Gethsemane (not yet praying)	Christ is not yet praying.	circonstance
+F074	73D31	73D312	Christ's prayer in the Garden of Gethsemane during the night	Christ prays.	action
+F075	73D31	73D312	Christ's prayer in the Garden of Gethsemane during the night	The prayer is in the Garden of Gethsemane.	circonstance
+F076	73D31	73D312	Christ's prayer in the Garden of Gethsemane during the night	The prayer is during the night.	circonstance
+F077	73D31	73D313	the kiss of Judas: accompanied by soldiers with torches and lanterns, he kisses Christ	Judas kisses Christ.	action
+F078	73D31	73D313	the kiss of Judas: accompanied by soldiers with torches and lanterns, he kisses Christ	Judas is accompanied by soldiers.	action
+F079	73D31	73D313	the kiss of Judas: accompanied by soldiers with torches and lanterns, he kisses Christ	The soldiers have torches and lanterns.	objet
+F080	73D31	73D314	the arrest of Christ ~ Garden of Gethsemane	Christ is arrested.	action
+F081	73D31	73D315	Christ is led away ~ Garden of Gethsemane	Christ is led away.	action
+F082	73D31	73D316	the disciples forsake Christ and flee	The disciples forsake Christ.	action
+F083	73D31	73D316	the disciples forsake Christ and flee	The disciples flee.	action
+F084	73D2	73D2	the episode of the Last Supper	The Last Supper takes place.	episode
+F085	73D2	73D21	preparation of the Passover ~ Last Supper (Matthew 26:17-20; Mark 14:12-17; Luke 22:7-14)	The Passover is prepared.	action
+F086	73D2	73D22	strife among the apostles which of them should be accounted the greatest	The apostles strive among themselves.	action
+F087	73D2	73D22	strife among the apostles which of them should be accounted the greatest	The strife concerns which of them should be accounted the greatest.	circonstance
+F088	73D2	73D23	Christ washes the feet of the apostles (John 13:1-20)	Christ washes the feet of the apostles.	action
+F089	73D2	73D24	Last Supper (in general) (Matthew 26:21-35; Mark 14:18-31; Luke 22:3, 22:15-23; John 13:21-38)	The Last Supper takes place.	episode
+F090	73D2	73D25	unusual representations of the Last Supper, e.g.: the apostles replaced by other people	The Last Supper takes place.	episode
+F091	73D2	73D25	unusual representations of the Last Supper, e.g.: the apostles replaced by other people	The apostles are replaced by other people, as an example of an unusual representation.	representation
+F092	73D2	73D26	Judas goes out to the chief priests, betrays Christ and receives the reward (Matthew 26:14-16; Mark 14:10-11; Luke 22:4-6)	Judas goes out to the chief priests.	action
+F093	73D2	73D26	Judas goes out to the chief priests, betrays Christ and receives the reward (Matthew 26:14-16; Mark 14:10-11; Luke 22:4-6)	Judas betrays Christ.	action
+F094	73D2	73D26	Judas goes out to the chief priests, betrays Christ and receives the reward (Matthew 26:14-16; Mark 14:10-11; Luke 22:4-6)	Judas receives the reward.	action
+F095	73D2	73D27	Christ addressing his disciples after the Last Supper (John 14-16)	Christ addresses his disciples.	action
+F096	73D2	73D27	Christ addressing his disciples after the Last Supper (John 14-16)	The address is after the Last Supper.	circonstance
+F097	73D2	73D28	Christ's prayer for his apostles (John 17:1-26)	Christ prays for his apostles.	action
+F098	73D36	73D36	Pilate showing Christ to the people, 'Ostentatio Christi', 'Ecce Homo' (John 19:4-6)	Pilate shows Christ to the people.	action
+F099	73D36	73D361	Christ alone (also called 'Ecce Homo')	Christ is alone.	circonstance
+F100	71A4	71A4	Temptation and Fall (Genesis 3:1-7)	The Temptation occurs.	action
+F101	71A4	71A4	Temptation and Fall (Genesis 3:1-7)	The Fall occurs.	action
+F102	71A4	71A41	Temptation and Fall (scenes with Eve alone)	The Temptation occurs.	action
+F103	71A4	71A41	Temptation and Fall (scenes with Eve alone)	The Fall occurs.	action
+F104	71A4	71A41	Temptation and Fall (scenes with Eve alone)	Eve is alone.	circonstance
+F105	71A4	71A42	Temptation and Fall (scenes with both Adam and Eve)	The Temptation occurs.	action
+F106	71A4	71A42	Temptation and Fall (scenes with both Adam and Eve)	The Fall occurs.	action
+F107	71A4	71A42	Temptation and Fall (scenes with both Adam and Eve)	Adam is present.	circonstance
+F108	71A4	71A42	Temptation and Fall (scenes with both Adam and Eve)	Eve is present.	circonstance
+F109	73C13	73C13	martyrdom and death of John the Baptist (Matthew 14:3-12; Mark 6:17-29)	John the Baptist is martyred.	action
+F110	73C13	73C13	martyrdom and death of John the Baptist (Matthew 14:3-12; Mark 6:17-29)	John the Baptist dies.	action
+F111	73C13	73C131	John the Baptist reproaches Herod (Herod Antipas) and Herodias	John the Baptist reproaches Herod (Herod Antipas) and Herodias.	action
+F112	73C13	73C132	John the Baptist arrested and imprisoned	John the Baptist is arrested.	action
+F113	73C13	73C132	John the Baptist arrested and imprisoned	John the Baptist is imprisoned.	action
+F114	73C13	73C133	Salome dancing during the banquet of Herod	Salome dances.	action
+F115	73C13	73C133	Salome dancing during the banquet of Herod	The dance is during the banquet of Herod.	circonstance
+F116	73C13	73C134	lamentation and burial of John the Baptist	John the Baptist is lamented.	action
+F117	73C13	73C134	lamentation and burial of John the Baptist	John the Baptist is buried.	action
+F118	73C13	73C135	events after the burial of John the Baptist	Events take place after the burial of John the Baptist.	action
+F119	73E1	73E1	Resurrection of Christ	Christ is resurrected.	action
+F120	73E1	73E11	events just before the Resurrection	Events take place just before the Resurrection.	action
+F121	73E1	73E12	Christ, usually holding a banner, arises from the grave; often combined with sleeping and/or frightened soldiers	Christ arises from the grave.	action
+F122	73E1	73E12	Christ, usually holding a banner, arises from the grave; often combined with sleeping and/or frightened soldiers	Christ is usually holding a banner.	action
+F123	73E1	73E12	Christ, usually holding a banner, arises from the grave; often combined with sleeping and/or frightened soldiers	The scene is often combined with sleeping and/or frightened soldiers.	circonstance
+F124	73E1	73E13	events immediately after the Resurrection	Events take place immediately after the Resurrection.	action
+F125	73E1	73E14	symbolic representations of the Resurrection	The Resurrection is represented symbolically.	representation
+F126	73E1	73E15	the risen Christ (with wounds, but without crown of thorns), sometimes holding the cross	Christ is risen.	participant
+F127	73E1	73E15	the risen Christ (with wounds, but without crown of thorns), sometimes holding the cross	Christ has wounds.	objet
+F128	73E1	73E15	the risen Christ (with wounds, but without crown of thorns), sometimes holding the cross	Christ has no crown of thorns.	objet
+F129	73E1	73E15	the risen Christ (with wounds, but without crown of thorns), sometimes holding the cross	Christ is sometimes holding the cross.	action
+F130	73E1	73E16	frightened and/or sleeping soldiers at the tomb of Christ	Soldiers are at the tomb of Christ.	participant
+F131	73E1	73E16	frightened and/or sleeping soldiers at the tomb of Christ	The soldiers are frightened and/or sleeping.	circonstance
+F132	73E1	73EE1	Resurrection of Christ - EE - the tomb closed (with unbroken seals)	Christ is resurrected.	action
+F133	73E1	73EE1	Resurrection of Christ - EE - the tomb closed (with unbroken seals)	The tomb is closed.	objet
+F134	73E1	73EE1	Resurrection of Christ - EE - the tomb closed (with unbroken seals)	The tomb has unbroken seals.	objet
+F135	94N32	94N32	the Calydonian hunt	The Calydonian hunt takes place.	episode
+F136	94N32	94N321	Atalanta and Meleager hunting	Atalanta is hunting.	action
+F137	94N32	94N321	Atalanta and Meleager hunting	Meleager is hunting.	action
+F138	94N32	94N322	the wild boar is killed, usually by Meleager	The wild boar is killed.	action
+F139	94N32	94N322	the wild boar is killed, usually by Meleager	The killer of the wild boar is usually Meleager.	participant
+F140	94N32	94N323	Meleager gives the head of the boar to Atalanta	Meleager gives the head of the boar to Atalanta.	action
+F141	92C421	92C421	Venus and Adonis as lovers	Venus and Adonis are lovers.	action
+F142	92C421	92C4211	Venus trying to prevent Adonis from going hunting	Venus tries to prevent Adonis from going hunting.	action
+F143	92C421	92C4212	Mars surprising Venus and Adonis	Mars surprises Venus and Adonis.	action
+F144	97CC6	97CC6	Io changed into a cow: to avoid detection by Juno, Jupiter changes Io into a cow (Ovid, Metamorphoses I 611)	Jupiter changes Io into a cow.	action
+F145	97CC6	97CC6	Io changed into a cow: to avoid detection by Juno, Jupiter changes Io into a cow (Ovid, Metamorphoses I 611)	The change is made to avoid detection by Juno.	circonstance
+F146	97CC6	97CC61	Juno appoints Argus to watch the cow (Io metamorphosed)	Juno appoints Argus to watch the cow.	action
+F147	97CC6	97CC61	Juno appoints Argus to watch the cow (Io metamorphosed)	The cow is Io metamorphosed.	participant
+F148	97CC6	97CC62	Io as a cow watched by Argus	Io is a cow.	action
+F149	97CC6	97CC62	Io as a cow watched by Argus	Io is watched by Argus.	action
+F150	97CC6	97CC63	Jupiter orders Mercury to kill Argus	Jupiter orders Mercury to kill Argus.	action
+F151	97CC6	97CC64	Mercury lulls Argus into sleep by making music	Mercury lulls Argus into sleep.	action
+F152	97CC6	97CC64	Mercury lulls Argus into sleep by making music	The lulling is done by making music.	circonstance
+F153	97CC6	97CC65	Io, still as a cow, is pursued by a gad-fly	Io is pursued by a gad-fly.	action
+F154	97CC6	97CC65	Io, still as a cow, is pursued by a gad-fly	Io is still a cow.	circonstance
+F155	97C1	97C1	Actaeon changed into a stag: as punishment for seeing her bathe, Diana changes Actaeon, the hunter, into a stag (Ovid, Metamorphoses III 193)	Diana changes Actaeon into a stag.	action
+F156	97C1	97C1	Actaeon changed into a stag: as punishment for seeing her bathe, Diana changes Actaeon, the hunter, into a stag (Ovid, Metamorphoses III 193)	The change is a punishment for seeing Diana bathe.	circonstance
+F157	97C1	97C1	Actaeon changed into a stag: as punishment for seeing her bathe, Diana changes Actaeon, the hunter, into a stag (Ovid, Metamorphoses III 193)	Actaeon is the hunter.	participant
+F158	97C1	97C11	Actaeon as a stag is devoured by his own dogs	Actaeon is devoured by his own dogs.	action
+F159	97C1	97C11	Actaeon as a stag is devoured by his own dogs	Actaeon is a stag.	circonstance
+F160	92B423	92B423	Mars and Venus as lovers	Mars and Venus are lovers.	action
+F161	92B423	92B4231	Mars and Venus disrobed by cupids and the Graces	Cupids disrobe Mars and Venus.	action
+F162	92B423	92B4231	Mars and Venus disrobed by cupids and the Graces	The Graces disrobe Mars and Venus.	action
+F163	92B423	92B4232	Mars and Venus making love, Apollo (Sol) appearing	Mars and Venus make love.	action
+F164	92B423	92B4232	Mars and Venus making love, Apollo (Sol) appearing	Apollo (Sol) appears.	action
+F165	92B423	92B4233	Mars and Venus surprised by Vulcan; he catches them in a net	Vulcan surprises Mars and Venus.	action
+F166	92B423	92B4233	Mars and Venus surprised by Vulcan; he catches them in a net	Vulcan catches Mars and Venus in a net.	action
+F167	96A1821	96A1821	Vertumnus and Pomona	Vertumnus is a participant in the scene.	participant
+F168	96A1821	96A1821	Vertumnus and Pomona	Pomona is a participant in the scene.	participant
+F169	96A1821	96A18211	Vertumnus, in the guise of an old woman, wooing Pomona	Vertumnus woos Pomona.	action
+F170	96A1821	96A18211	Vertumnus, in the guise of an old woman, wooing Pomona	Vertumnus is in the guise of an old woman.	circonstance
+F171	96A1821	96A18212	Vertumnus trying to seduce Pomona in the guise of a fisherman, soldier or peasant	Vertumnus tries to seduce Pomona.	action
+F172	96A1821	96A18212	Vertumnus trying to seduce Pomona in the guise of a fisherman, soldier or peasant	Vertumnus is in the guise of a fisherman, soldier or peasant.	circonstance
+F173	92C35211	92C35211	Diana with her nymphs discovers the pregnancy of Callisto	Diana discovers the pregnancy of Callisto.	action
+F174	92C35211	92C35211	Diana with her nymphs discovers the pregnancy of Callisto	Diana is with her nymphs.	participant
+F175	94P21	94P21	Perseus and Andromeda	Perseus is a participant in the scene.	participant
+F176	94P21	94P21	Perseus and Andromeda	Andromeda is a participant in the scene.	participant
+F177	94P21	94P211	Perseus kills the sea monster (or turns it into stone by showing it the Gorgon's head) to release Andromeda; sometimes her parents Cepheus and Cassiopea watch the scene	Perseus kills the sea monster.	action
+F178	94P21	94P211	Perseus kills the sea monster (or turns it into stone by showing it the Gorgon's head) to release Andromeda; sometimes her parents Cepheus and Cassiopea watch the scene	Alternatively, Perseus turns the sea monster into stone by showing it the Gorgon's head.	action
+F179	94P21	94P211	Perseus kills the sea monster (or turns it into stone by showing it the Gorgon's head) to release Andromeda; sometimes her parents Cepheus and Cassiopea watch the scene	Perseus acts to release Andromeda.	circonstance
+F180	94P21	94P211	Perseus kills the sea monster (or turns it into stone by showing it the Gorgon's head) to release Andromeda; sometimes her parents Cepheus and Cassiopea watch the scene	Andromeda's parents are Cepheus and Cassiopea.	participant
+F181	94P21	94P211	Perseus kills the sea monster (or turns it into stone by showing it the Gorgon's head) to release Andromeda; sometimes her parents Cepheus and Cassiopea watch the scene	Sometimes Cepheus watches the scene.	action
+F182	94P21	94P211	Perseus kills the sea monster (or turns it into stone by showing it the Gorgon's head) to release Andromeda; sometimes her parents Cepheus and Cassiopea watch the scene	Sometimes Cassiopea watches the scene.	action
+F183	94P21	94P212	Perseus frees Andromeda of her chains	Perseus frees Andromeda of her chains.	action
+F184	94P21	94P213	Perseus cleanses his hands of blood at the well Hippocrene; Andromeda attended by Cupid and Naiads	Perseus cleanses his hands of blood.	action
+F185	94P21	94P213	Perseus cleanses his hands of blood at the well Hippocrene; Andromeda attended by Cupid and Naiads	The cleansing takes place at the well Hippocrene.	circonstance
+F186	94P21	94P213	Perseus cleanses his hands of blood at the well Hippocrene; Andromeda attended by Cupid and Naiads	Andromeda is attended by Cupid.	action
+F187	94P21	94P213	Perseus cleanses his hands of blood at the well Hippocrene; Andromeda attended by Cupid and Naiads	Andromeda is attended by Naiads.	action
+F188	94P21	94P214	Perseus shows Andromeda the head of Medusa mirrored in the water	Perseus shows Andromeda the head of Medusa.	action
+F189	94P21	94P214	Perseus shows Andromeda the head of Medusa mirrored in the water	The head of Medusa is mirrored in the water.	circonstance
+F190	94P21	94P215	Perseus and Andromeda married by Cepheus	Perseus and Andromeda are married.	action
+F191	94P21	94P215	Perseus and Andromeda married by Cepheus	Cepheus performs the marriage of Perseus and Andromeda.	action

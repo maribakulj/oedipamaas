@@ -1,0 +1,20 @@
+N73C13-kjv1769-028|fidele||
+N73C13-kjv1769-052|fidele||
+N73E1-kjv1769-034|fidele||
+N73E1-lsg1910-056|fidele||
+N73E1-kjv1769-045|fidele||événement nié, couvert par non_accompli séparé
+N73E1-kjv1769-007|fidele||
+N73E1-kjv1769-056|fidele||
+N73E1-kjv1769-047|fidele||
+N73E1-lsg1910-063|fidele||le type bribe suppose un but que v.13 donne ; ici l'acte est « donner une forte somme » : acceptable
+N73E1-kjv1769-028|fidele||
+N73E1-lsg1910-025|fidele||
+N73E1-kjv1769-011|fidele||
+N73E1-kjv1769-036|fidele||keepers = guards
+N73E1-lsg1910-050|fidele||plus-que-parfait : roulée avant l'arrivée, accompli
+N94N32-ovide_fr_nisard1850-087|fidele||contrefactuel, non_accompli posé séparément
+N94N32-ovide_en_more1922-020|fidele||
+N94N32-ovide_en_more1922-019|fidele||
+N94N32-ovide_en_more1922-085|fidele||
+N94N32-ovide_fr_nisard1850-076|fidele||
+N94N32-ovide_lat_magnus1892-076|fidele||

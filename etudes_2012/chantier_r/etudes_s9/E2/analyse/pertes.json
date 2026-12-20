@@ -1,0 +1,273 @@
+[
+ {
+  "doc": "B010",
+  "cas": "mort-cesar-F1",
+  "code": "45C1",
+  "statut_sans": "conditionnel",
+  "statut_avec": "absent",
+  "classe": "generalisation",
+  "certitude": "haute",
+  "jugement": "juge",
+  "referents_demotes": [
+   "e_2_8"
+  ],
+  "propositions": [
+   {
+    "id": "e_2_8",
+    "genre": "entite",
+    "lemme": "dagger",
+    "passage": "daggers",
+    "phrase": "About ten togaed men surround him brandishing daggers; the floor is stained with blood.",
+    "predicat": "brandishing",
+    "predicat_lemme": "brandish",
+    "predicat_rel": "xcomp",
+    "predicat_traits": "['VerbForm'='Ger']",
+    "forme_finie": [],
+    "au_passe_recalcule": true,
+    "gouverneurs_sans_forme_finie": [
+     [
+      "surround",
+      "root",
+      [
+       [
+        "surround",
+        "root",
+        "Past"
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "n_preuves_acceptees": 1,
+  "libelle": null
+ },
+ {
+  "doc": "B010",
+  "cas": "mort-cesar-F1",
+  "code": "45C13(DAGGER)",
+  "statut_sans": "conditionnel",
+  "statut_avec": "absent",
+  "classe": "exact",
+  "certitude": "haute",
+  "jugement": "juge",
+  "referents_demotes": [
+   "e_2_8"
+  ],
+  "propositions": [
+   {
+    "id": "e_2_8",
+    "genre": "entite",
+    "lemme": "dagger",
+    "passage": "daggers",
+    "phrase": "About ten togaed men surround him brandishing daggers; the floor is stained with blood.",
+    "predicat": "brandishing",
+    "predicat_lemme": "brandish",
+    "predicat_rel": "xcomp",
+    "predicat_traits": "['VerbForm'='Ger']",
+    "forme_finie": [],
+    "au_passe_recalcule": true,
+    "gouverneurs_sans_forme_finie": [
+     [
+      "surround",
+      "root",
+      [
+       [
+        "surround",
+        "root",
+        "Past"
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "n_preuves_acceptees": 1,
+  "libelle": "hacking and thrusting weapons: dagger"
+ },
+ {
+  "doc": "B016",
+  "cas": "tentation-christ-F2",
+  "code": "25K16",
+  "statut_sans": "conditionnel",
+  "statut_avec": "absent",
+  "classe": "exact",
+  "certitude": "haute",
+  "jugement": "juge",
+  "referents_demotes": [
+   "e_1_4"
+  ],
+  "propositions": [
+   {
+    "id": "e_1_4",
+    "genre": "entite",
+    "lemme": "desert",
+    "passage": "desert",
+    "phrase": "In a rocky desert, a man in a tunic, hands joined, turns away from a creature with bat wings and clawed feet that offers him a stone and a loaf of bread.",
+    "predicat": "joined",
+    "predicat_lemme": "join",
+    "predicat_rel": "root",
+    "predicat_traits": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+    "forme_finie": [
+     [
+      "joined",
+      "root",
+      "Past"
+     ]
+    ],
+    "au_passe_recalcule": true,
+    "gouverneurs_sans_forme_finie": []
+   }
+  ],
+  "n_preuves_acceptees": 1,
+  "libelle": "desert"
+ },
+ {
+  "doc": "B020",
+  "cas": "jugement-salomon-F2",
+  "code": "44B1",
+  "statut_sans": "conditionnel",
+  "statut_avec": "absent",
+  "classe": "generalisation",
+  "certitude": "haute",
+  "jugement": "juge",
+  "referents_demotes": [
+   "e_1_3"
+  ],
+  "propositions": [
+   {
+    "id": "e_1_3",
+    "genre": "entite",
+    "lemme": "king",
+    "passage": "king",
+    "phrase": "A crowned king, seated on a throne on a dais, points with his hand to a soldier who holds a naked infant by one foot and raises a sword.",
+    "predicat": "seated",
+    "predicat_lemme": "seat",
+    "predicat_rel": "root",
+    "predicat_traits": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+    "forme_finie": [
+     [
+      "seated",
+      "root",
+      "Past"
+     ]
+    ],
+    "au_passe_recalcule": true,
+    "gouverneurs_sans_forme_finie": []
+   }
+  ],
+  "n_preuves_acceptees": 1,
+  "libelle": null
+ },
+ {
+  "doc": "B020",
+  "cas": "jugement-salomon-F2",
+  "code": "44B113",
+  "statut_sans": "conditionnel",
+  "statut_avec": "absent",
+  "classe": "exact",
+  "certitude": "haute",
+  "jugement": "juge",
+  "referents_demotes": [
+   "e_1_3"
+  ],
+  "propositions": [
+   {
+    "id": "e_1_3",
+    "genre": "entite",
+    "lemme": "king",
+    "passage": "king",
+    "phrase": "A crowned king, seated on a throne on a dais, points with his hand to a soldier who holds a naked infant by one foot and raises a sword.",
+    "predicat": "seated",
+    "predicat_lemme": "seat",
+    "predicat_rel": "root",
+    "predicat_traits": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+    "forme_finie": [
+     [
+      "seated",
+      "root",
+      "Past"
+     ]
+    ],
+    "au_passe_recalcule": true,
+    "gouverneurs_sans_forme_finie": []
+   }
+  ],
+  "n_preuves_acceptees": 1,
+  "libelle": "king"
+ },
+ {
+  "doc": "B020",
+  "cas": "jugement-salomon-F2",
+  "code": "45B",
+  "statut_sans": "conditionnel",
+  "statut_avec": "absent",
+  "classe": "exact",
+  "certitude": "haute",
+  "jugement": "juge",
+  "referents_demotes": [
+   "e_1_19"
+  ],
+  "propositions": [
+   {
+    "id": "e_1_19",
+    "genre": "entite",
+    "lemme": "soldier",
+    "passage": "soldier",
+    "phrase": "A crowned king, seated on a throne on a dais, points with his hand to a soldier who holds a naked infant by one foot and raises a sword.",
+    "predicat": "seated",
+    "predicat_lemme": "seat",
+    "predicat_rel": "root",
+    "predicat_traits": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+    "forme_finie": [
+     [
+      "seated",
+      "root",
+      "Past"
+     ]
+    ],
+    "au_passe_recalcule": true,
+    "gouverneurs_sans_forme_finie": []
+   }
+  ],
+  "n_preuves_acceptees": 1,
+  "libelle": "the soldier; the soldier's life"
+ },
+ {
+  "doc": "B043",
+  "cas": "mort-cleopatre-F4",
+  "code": "31A56",
+  "statut_sans": "conditionnel",
+  "statut_avec": "absent",
+  "classe": "exact",
+  "certitude": "haute",
+  "jugement": "juge",
+  "referents_demotes": [
+   "e_2_6"
+  ],
+  "propositions": [
+   {
+    "id": "e_2_6",
+    "genre": "entite",
+    "lemme": "servante",
+    "passage": "servante",
+    "phrase": "À ses pieds, une servante s'est effondrée ; près du lit, une corbeille de figues renversée.",
+    "predicat": "effondrée",
+    "predicat_lemme": "effondrer",
+    "predicat_rel": "root",
+    "predicat_traits": "['Gender'='Fem','Number'='Sing','Tense'='Past','VerbForm'='Part']",
+    "forme_finie": [
+     [
+      "est",
+      "aux:tense",
+      "Pres"
+     ]
+    ],
+    "au_passe_recalcule": true,
+    "gouverneurs_sans_forme_finie": []
+   }
+  ],
+  "n_preuves_acceptees": 1,
+  "libelle": "servant"
+ }
+]

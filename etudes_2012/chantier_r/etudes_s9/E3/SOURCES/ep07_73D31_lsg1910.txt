@@ -1,0 +1,79 @@
+# E3, passage source
+# episode : rang 7, notation Iconclass 73D31
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Matthieu 26:36-56 ; Marc 14:32-52 ; Luc 22:39-53 ; Jean 18:1-12
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 26:36	Là-dessus, Jésus alla avec eux dans un lieu appelé Gethsémané, et il dit aux disciples: Asseyez-vous ici, pendant que je m’éloignerai pour prier.
+MAT 26:37	Il prit avec lui Pierre et les deux fils de Zébédée, et il commença à éprouver de la tristesse et des angoisses.
+MAT 26:38	Il leur dit alors: Mon âme est triste jusqu’à la mort; restez ici, et veillez avec moi.
+MAT 26:39	Puis, ayant fait quelques pas en avant, il se jeta sur sa face, et pria ainsi: Mon Père, s’il est possible, que cette coupe s’éloigne de moi! Toutefois, non pas ce que je veux, mais ce que tu veux.
+MAT 26:40	Et il vint vers les disciples, qu’il trouva endormis, et il dit à Pierre: Vous n’avez donc pu veiller une heure avec moi!
+MAT 26:41	Veillez et priez, afin que vous ne tombiez pas dans la tentation; l’esprit est bien disposé, mais la chair est faible.
+MAT 26:42	Il s’éloigna une seconde fois, et pria ainsi: Mon Père, s’il n’est pas possible que cette coupe s’éloigne sans que je la boive, que ta volonté soit faite!
+MAT 26:43	Il revint, et les trouva encore endormis; car leurs yeux étaient appesantis.
+MAT 26:44	Il les quitta, et, s’éloignant, il pria pour la troisième fois, répétant les mêmes paroles.
+MAT 26:45	Puis il alla vers ses disciples, et leur dit: Vous dormez maintenant, et vous vous reposez! Voici, l’heure est proche, et le Fils de l’homme est livré aux mains des pécheurs.
+MAT 26:46	Levez-vous, allons; voici, celui qui me livre s’approche.
+MAT 26:47	Comme il parlait encore, voici, Judas, l’un des douze, arriva, et avec lui une foule nombreuse armée d’épées et de bâtons, envoyée par les principaux sacrificateurs et par les anciens du peuple.
+MAT 26:48	Celui qui le livrait leur avait donné ce signe: Celui que je baiserai, c’est lui; saisissez-le.
+MAT 26:49	Aussitôt, s’approchant de Jésus, il dit: Salut, Rabbi! Et il le baisa.
+MAT 26:50	Jésus lui dit: Mon ami, ce que tu es venu faire, fais-le. Alors ces gens s’avancèrent, mirent la main sur Jésus, et le saisirent.
+MAT 26:51	Et voici, un de ceux qui étaient avec Jésus étendit la main, et tira son épée; il frappa le serviteur du souverain sacrificateur, et lui emporta l’oreille.
+MAT 26:52	Alors Jésus lui dit: Remets ton épée à sa place; car tous ceux qui prendront l’épée périront par l’épée.
+MAT 26:53	Penses-tu que je ne puisse pas invoquer mon Père, qui me donnerait à l’instant plus de douze légions d’anges?
+MAT 26:54	Comment donc s’accompliraient les Écritures, d’après lesquelles il doit en être ainsi?
+MAT 26:55	En ce moment, Jésus dit à la foule: Vous êtes venus, comme après un brigand, avec des épées et des bâtons, pour vous emparer de moi. J’étais tous les jours assis parmi vous, enseignant dans le temple, et vous ne m’avez pas saisi.
+MAT 26:56	Mais tout cela est arrivé afin que les écrits des prophètes fussent accomplis. Alors tous les disciples l’abandonnèrent, et prirent la fuite.
+MRK 14:32	Ils allèrent ensuite dans un lieu appelé Gethsémané, et Jésus dit à ses disciples: Asseyez-vous ici, pendant que je prierai.
+MRK 14:33	Il prit avec lui Pierre, Jacques et Jean, et il commença à éprouver de la frayeur et des angoisses.
+MRK 14:34	Il leur dit: Mon âme est triste jusqu’à la mort; restez ici, et veillez.
+MRK 14:35	Puis, ayant fait quelques pas en avant, il se jeta contre terre, et pria que, s’il était possible, cette heure s’éloignât de lui.
+MRK 14:36	Il disait: Abba, Père, toutes choses te sont possibles, éloigne de moi cette coupe! Toutefois, non pas ce que je veux, mais ce que tu veux.
+MRK 14:37	Et il vint vers les disciples, qu’il trouva endormis, et il dit à Pierre: Simon, tu dors! Tu n’as pu veiller une heure!
+MRK 14:38	Veillez et priez, afin que vous ne tombiez pas en tentation; l’esprit est bien disposé, mais la chair est faible.
+MRK 14:39	Il s’éloigna de nouveau, et fit la même prière.
+MRK 14:40	Il revint, et les trouva encore endormis; car leurs yeux étaient appesantis. Ils ne surent que lui répondre.
+MRK 14:41	Il revint pour la troisième fois, et leur dit: Dormez maintenant, et reposez-vous! C’est assez! L’heure est venue; voici, le Fils de l’homme est livré aux mains des pécheurs.
+MRK 14:42	Levez-vous, allons; voici, celui qui me livre s’approche.
+MRK 14:43	Et aussitôt, comme il parlait encore, arriva Judas l’un des douze, et avec lui une foule armée d’épées et de bâtons, envoyée par les principaux sacrificateurs, par les scribes et par les anciens.
+MRK 14:44	Celui qui le livrait leur avait donné ce signe: Celui que je baiserai, c’est lui; saisissez-le, et emmenez-le sûrement.
+MRK 14:45	Dès qu’il fut arrivé, il s’approcha de Jésus, disant: Rabbi! Et il le baisa.
+MRK 14:46	Alors ces gens mirent la main sur Jésus, et le saisirent.
+MRK 14:47	Un de ceux qui étaient là, tirant l’épée, frappa le serviteur du souverain sacrificateur, et lui emporta l’oreille.
+MRK 14:48	Jésus, prenant la parole, leur dit: Vous êtes venus, comme après un brigand, avec des épées et des bâtons, pour vous emparer de moi.
+MRK 14:49	J’étais tous les jours parmi vous, enseignant dans le temple, et vous ne m’avez pas saisi. Mais c’est afin que les Écritures soient accomplies.
+MRK 14:50	Alors tous l’abandonnèrent, et prirent la fuite.
+MRK 14:51	Un jeune homme le suivait, n’ayant sur le corps qu’un drap. On se saisit de lui;
+MRK 14:52	mais il lâcha son vêtement, et se sauva tout nu.
+LUK 22:39	Après être sorti, il alla, selon sa coutume, à la montagne des oliviers. Ses disciples le suivirent.
+LUK 22:40	Lorsqu’il fut arrivé dans ce lieu, il leur dit: Priez, afin que vous ne tombiez pas en tentation.
+LUK 22:41	Puis il s’éloigna d’eux à la distance d’environ un jet de pierre, et, s’étant mis à genoux, il pria,
+LUK 22:42	disant: Père, si tu voulais éloigner de moi cette coupe! Toutefois, que ma volonté ne se fasse pas, mais la tienne.
+LUK 22:43	Alors un ange lui apparut du ciel, pour le fortifier.
+LUK 22:44	Étant en agonie, il priait plus instamment, et sa sueur devint comme des grumeaux de sang, qui tombaient à terre.
+LUK 22:45	Après avoir prié, il se leva, et vint vers les disciples, qu’il trouva endormis de tristesse,
+LUK 22:46	et il leur dit: Pourquoi dormez-vous? Levez-vous et priez, afin que vous ne tombiez pas en tentation.
+LUK 22:47	Comme il parlait encore, voici, une foule arriva; et celui qui s’appelait Judas, l’un des douze, marchait devant elle. Il s’approcha de Jésus, pour le baiser.
+LUK 22:48	Et Jésus lui dit: Judas, c’est par un baiser que tu livres le Fils de l’homme!
+LUK 22:49	Ceux qui étaient avec Jésus, voyant ce qui allait arriver, dirent: Seigneur, frapperons-nous de l’épée?
+LUK 22:50	Et l’un d’eux frappa le serviteur du souverain sacrificateur, et lui emporta l’oreille droite.
+LUK 22:51	Mais Jésus, prenant la parole, dit: Laissez, arrêtez! Et, ayant touché l’oreille de cet homme, il le guérit.
+LUK 22:52	Jésus dit ensuite aux principaux sacrificateurs, aux chefs des gardes du temple, et aux anciens, qui étaient venus contre lui: Vous êtes venus, comme après un brigand, avec des épées et des bâtons.
+LUK 22:53	J’étais tous les jours avec vous dans le temple, et vous n’avez pas mis la main sur moi. Mais c’est ici votre heure, et la puissance des ténèbres.
+JHN 18:1	Lorsqu’il eut dit ces choses, Jésus alla avec ses disciples de l’autre côté du torrent du Cédron, où se trouvait un jardin, dans lequel il entra, lui et ses disciples.
+JHN 18:2	Judas, qui le livrait, connaissait ce lieu, parce que Jésus et ses disciples s’y étaient souvent réunis.
+JHN 18:3	Judas donc, ayant pris la cohorte, et des huissiers qu’envoyèrent les principaux sacrificateurs et les pharisiens, vint là avec des lanternes, des flambeaux et des armes.
+JHN 18:4	Jésus, sachant tout ce qui devait lui arriver, s’avança, et leur dit: Qui cherchez-vous?
+JHN 18:5	Ils lui répondirent: Jésus de Nazareth. Jésus leur dit: C’est moi. Et Judas, qui le livrait, était avec eux.
+JHN 18:6	Lorsque Jésus leur eut dit: C’est moi, ils reculèrent et tombèrent par terre.
+JHN 18:7	Il leur demanda de nouveau: Qui cherchez-vous? Et ils dirent: Jésus de Nazareth.
+JHN 18:8	Jésus répondit: Je vous ai dit que c’est moi. Si donc c’est moi que vous cherchez, laissez aller ceux-ci.
+JHN 18:9	Il dit cela, afin que s’accomplît la parole qu’il avait dite: Je n’ai perdu aucun de ceux que tu m’as donnés.
+JHN 18:10	Simon Pierre, qui avait une épée, la tira, frappa le serviteur du souverain sacrificateur, et lui coupa l’oreille droite. Ce serviteur s’appelait Malchus.
+JHN 18:11	Jésus dit à Pierre: Remets ton épée dans le fourreau. Ne boirai-je pas la coupe que le Père m’a donnée à boire?
+JHN 18:12	La cohorte, le tribun, et les huissiers des Juifs, se saisirent alors de Jésus, et le lièrent.

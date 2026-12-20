@@ -1,0 +1,33 @@
+# E3, passage source
+# episode : rang 11, notation Iconclass 73C13
+# version : King James Version, texte standard de 1769 (en), eBible.org mis à jour le 2026-11-15 (eng-kjv, avec Apocryphes)
+# passage : Matthew 14:3-12 ; Mark 6:17-29
+# source : https://ebible.org/Scriptures/eng-kjv_usfm.zip
+# licence : Domaine public (déclaré par eBible.org) ; lettres patentes de la Couronne au Royaume-Uni : droit d'imprimer réservé à Cambridge UP, Oxford UP et Collins, sans effet hors du Royaume-Uni
+# page de licence : https://ebible.org/eng-kjv/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 14:3	For Herod had laid hold on John, and bound him, and put him in prison for Herodias’ sake, his brother Philip’s wife.
+MAT 14:4	For John said unto him, It is not lawful for thee to have her.
+MAT 14:5	And when he would have put him to death, he feared the multitude, because they counted him as a prophet.
+MAT 14:6	But when Herod’s birthday was kept, the daughter of Herodias danced before them, and pleased Herod.
+MAT 14:7	Whereupon he promised with an oath to give her whatsoever she would ask.
+MAT 14:8	And she, being before instructed of her mother, said, Give me here John Baptist’s head in a charger.
+MAT 14:9	And the king was sorry: nevertheless for the oath’s sake, and them which sat with him at meat, he commanded it to be given her.
+MAT 14:10	And he sent, and beheaded John in the prison.
+MAT 14:11	And his head was brought in a charger, and given to the damsel: and she brought it to her mother.
+MAT 14:12	And his disciples came, and took up the body, and buried it, and went and told Jesus.
+MRK 6:17	For Herod himself had sent forth and laid hold upon John, and bound him in prison for Herodias’ sake, his brother Philip’s wife: for he had married her.
+MRK 6:18	For John had said unto Herod, It is not lawful for thee to have thy brother’s wife.
+MRK 6:19	Therefore Herodias had a quarrel against him, and would have killed him; but she could not:
+MRK 6:20	For Herod feared John, knowing that he was a just man and an holy, and observed him; and when he heard him, he did many things, and heard him gladly.
+MRK 6:21	And when a convenient day was come, that Herod on his birthday made a supper to his lords, high captains, and chief estates of Galilee;
+MRK 6:22	And when the daughter of the said Herodias came in, and danced, and pleased Herod and them that sat with him, the king said unto the damsel, Ask of me whatsoever thou wilt, and I will give it thee.
+MRK 6:23	And he sware unto her, Whatsoever thou shalt ask of me, I will give it thee, unto the half of my kingdom.
+MRK 6:24	And she went forth, and said unto her mother, What shall I ask? And she said, The head of John the Baptist.
+MRK 6:25	And she came in straightway with haste unto the king, and asked, saying, I will that thou give me by and by in a charger the head of John the Baptist.
+MRK 6:26	And the king was exceeding sorry; yet for his oath’s sake, and for their sakes which sat with him, he would not reject her.
+MRK 6:27	And immediately the king sent an executioner, and commanded his head to be brought: and he went and beheaded him in the prison,
+MRK 6:28	And brought his head in a charger, and gave it to the damsel: and the damsel gave it to her mother.
+MRK 6:29	And when his disciples heard of it, they came and took up his corpse, and laid it in a tomb.

@@ -1,0 +1,48 @@
+# E3, passage source
+# episode : rang 15, notation Iconclass 97CC6
+# version : Ovide, Les Métamorphoses, traduction de MM. Louis Puget, Th. Guiard, Chevriau et Fouquier, dans Ovide, Œuvres complètes, texte établi par Désiré Nisard (Paris, Firmin-Didot, 1850), transcription Wikisource
+# passage : Ovide, Métamorphoses (trad. Nisard 1850), livre 1, phrases 20.6 à 21.26
+# source : https://fr.wikisource.org/wiki/Les_M%C3%A9tamorphoses_(Ovide,_Nisard)
+# licence : Traduction de 1850 (domaine public ; dates de décès des traducteurs non vérifiées) ; transcription Wikisource : CC BY-SA 4.0 (rightsinfo de fr.wikisource.org)
+# page de licence : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+# date de recuperation : 2026-12-20
+# modifications : texte pris dans le rendu HTML de Wikisource ; appels de note et notes de fin retirés ; découpage en phrases par règle automatique (indices [paragraphe.phrase]) ; prose sans numérotation des vers : le passage est cadré d'après le contenu du passage latin (peut le déborder d'une phrase)
+# attribution : transcription Wikisource (contributeurs de fr.wikisource.org), CC BY-SA 4.0 ; redistribution sous la même licence
+# ---
+[20.6] Inachus seul est absent ; retiré dans sa grotte profonde, il grossit ses eaux de ses larmes ; malheureux père ! il pleure Io, sa fille, qu’il a perdue.
+[20.7] Voit-elle encore le jour ? est-elle descendue chez les morts ?
+[20.8] Il l’ignore, et comme il ne la trouve nulle part, il croit qu’elle n’est plus sur la terre ; il craint même pour elle de plus grands malheurs.
+[20.9] Jupiter l’avait vue s’éloigner des bords du fleuve paternel :
+[20.10] « Ô Nymphe, avait-il dit, Nymphe digne de Jupiter, quel est l’heureux mortel appelé à partager ta couche ?
+[20.11] Viens sous l’épais ombrage de ces bois (et il les lui montrait), viens chercher un abri contre les feux que le soleil, au milieu de sa course, darde du haut du ciel.
+[20.12] Ne crains pas de pénétrer seule dans ces forêts, retraite des bêtes farouches ; un dieu t’y servira de guide et de protecteur, et ce ne sera pas un dieu vulgaire ; mais celui-là même qui, de sa main puissante, tient le sceptre des cieux, et qui lance la foudre vagabonde.
+[20.13] Arrête, et ne fuis pas. »
+[20.14] Elle fuyait en effet.
+[20.15] Elle a déjà franchi les prairies de Lerne, les campagnes et les bois du Lyrcée, lorsque le dieu, enveloppant au loin la terre de ténèbres, arrête la Nymphe dans sa fuite, et triomphe de sa pudeur.
+[21.0] Cependant Junon abaisse ses regards sur la campagne, et, surprise de voir que des nuées passagères aient changé le jour en une nuit profonde, elle reconnaît bientôt que ces vapeurs ne s’élèvent point du fleuve ni du sein humide de la terre ; elle cherche de tous côtés cet époux dont elle a si souvent surpris les larcins infidèles, et, ne le trouvant point dans le ciel :
+[21.1] « Je m’abuse, dit-elle, ou je suis outragée, » et, s’élançant du haut de l’Olympe sur la terre, elle commande aux nuages de s’éloigner.
+[21.2] Mais Jupiter avait prévu l’arrivée de son épouse, et déjà la fille d’Inachus était changée en une blanche génisse.
+[21.3] Elle est belle encore sous cette forme nouvelle ; la fille de Saturne, en dépit d’elle-même, admire sa beauté.
+[21.4] Quel est son maître, son pays, son troupeau ?
+[21.5] Elle veut tout savoir, comme si la vérité ne lui était pas connue.
+[21.6] Jupiter, pour mettre fin à ces questions, dissimule et répond que la terre l’a enfantée.
+[21.7] Junon la demande en présent ; que fera son époux ?
+[21.8] Il est cruel de livrer l’objet de son amour ; mais un refus serait suspect : ce que la honte lui conseille, l’amour le lui défend, et sans doute l’amour eût triomphé ; mais Jupiter peut-il refuser un don si léger à sa sœur, à la compagne de sa couche, sans qu’elle soupçonne que c’est tout autre chose qu’une génisse ?
+[21.9] Maîtresse de sa rivale, Junon ne bannit point toute inquiétude ; elle ne cesse de craindre Jupiter et de nouveaux larcins, qu’après avoir livré Io à la garde d’Argus, fils d’Arestor.
+[21.10] Cent yeux couronnaient la tête de ce monstre ; le sommeil qu’ils goûtaient tour à tour, n’en fermait que deux à la fois ; les autres restaient ouverts et comme en sentinelle.
+[21.11] Quelle que fût la place d’Argus, ses regards tombaient sur Io, et, quoique placé derrière elle, elle était devant ses yeux.
+[21.12] Le jour, il la laisse paître ; mais quand le soleil est descendu sous la terre, il l’enferme, et attache d’indignes liens à son cou.
+[21.13] Infortunée ! elle n’a pour aliments que les feuilles des arbres et l’herbe amère ; pour boisson, que l’eau bourbeuse ; pour lit, que la terre souvent dépouillée de gazon.
+[21.14] Plus d’une fois, pour implorer Argus, elle veut lui tendre ses bras, et ne les trouve plus ; elle veut se plaindre, il ne sort de sa bouche que des mugissements ; elle en redoute le bruit, et sa propre voix l’épouvante.
+[21.15] Elle s’approche un jour de ces rives, témoins des jeux de son enfance, des rives de l’Inachus : à peine a-t-elle vu dans l’onde du fleuve ses cornes nouvelles, saisie d’horreur, elle recule devant son image.
+[21.16] Les Naïades la méconnaissent, Inachus lui-même la méconnaît.
+[21.17] Cependant elle suit son père, elle suit ses sœurs, se laisse caresser et s’offre d’elle-même à leurs regards qu’étonne sa beauté.
+[21.18] Le vieil Inachus cueille des herbes et les lui présente ; elle lèche les mains de son père, elle les couvre de baisers, et ne peut retenir ses larmes.
+[21.19] Que n’a-t-elle encore l’usage de sa voix ! elle implorerait son secours, elle dirait son nom et ses malheurs ; mais, à défaut de parole, des caractères qu’elle trace sur le sable, à l’aide de son pied, révèlent sa triste métamorphose.
+[21.20] « Malheureux que je suis ! » s’écrie-t-il, et il reste suspendu aux cornes de la génisse gémissante, et à son cou blanc comme la neige :
+[21.21] « Malheureux que je suis ! s’écrie-t-il encore ; est-ce bien toi, ma fille, que j’ai cherchée par toute la terre ?
+[21.22] La douleur de ta perte me pesait moins que celle de te retrouver.
+[21.23] Tu gardes le silence, ta voix ne répond pas à la mienne ; seulement, de profonds soupirs s’échappent de ton sein, et tout ce que tu peux, c’est de répondre à mes paroles par des mugissements.
+[21.24] Hélas ! ignorant ta destinée, je préparais pour toi la couche nuptiale et les flambeaux d’hyménée ; le premier de mes vœux était un gendre, le second une postérité ; maintenant, c’est dans un troupeau que tu dois chercher un époux, c’est là que tu dois chercher des enfants, et la mort ne peut mettre un terme à mon chagrin immense !
+[21.25] Malheureux d’être un dieu, la porte du trépas m’est fermée, et le destin me condamne à des douleurs éternelles comme ma vie ! »
+[21.26] Le monstre au front étoilé d’yeux, interrompant sa plainte, arrache Io des bras de son père, l’emmène dans d’autres pâturages, et va s’asseoir lui-même sur la cime d’une montagne lointaine, d’où il peut promener de tous côtés ses regards vigilants.

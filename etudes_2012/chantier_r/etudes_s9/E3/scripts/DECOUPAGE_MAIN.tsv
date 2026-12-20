@@ -1,0 +1,192 @@
+# notation	categorie	assertion   (découpage fait à la main d'après REGLE_DECOUPAGE.md)
+94N32	episode	The Calydonian hunt takes place.
+94N321	action	Atalanta is hunting.
+94N321	action	Meleager is hunting.
+94N322	action	The wild boar is killed.
+94N322	participant	The killer of the wild boar is usually Meleager.
+94N323	action	Meleager gives the head of the boar to Atalanta.
+92C421	action	Venus and Adonis are lovers.
+92C4211	action	Venus tries to prevent Adonis from going hunting.
+92C4212	action	Mars surprises Venus and Adonis.
+97CC6	action	Jupiter changes Io into a cow.
+97CC6	circonstance	The change is made to avoid detection by Juno.
+97CC61	action	Juno appoints Argus to watch the cow.
+97CC61	participant	The cow is Io metamorphosed.
+97CC62	action	Io is a cow.
+97CC62	action	Io is watched by Argus.
+97CC63	action	Jupiter orders Mercury to kill Argus.
+97CC64	action	Mercury lulls Argus into sleep.
+97CC64	circonstance	The lulling is done by making music.
+97CC65	action	Io is pursued by a gad-fly.
+97CC65	circonstance	Io is still a cow.
+97C1	action	Diana changes Actaeon into a stag.
+97C1	circonstance	The change is a punishment for seeing Diana bathe.
+97C1	participant	Actaeon is the hunter.
+97C11	action	Actaeon is devoured by his own dogs.
+97C11	circonstance	Actaeon is a stag.
+92B423	action	Mars and Venus are lovers.
+92B4231	action	Cupids disrobe Mars and Venus.
+92B4231	action	The Graces disrobe Mars and Venus.
+92B4232	action	Mars and Venus make love.
+92B4232	action	Apollo (Sol) appears.
+92B4233	action	Vulcan surprises Mars and Venus.
+92B4233	action	Vulcan catches Mars and Venus in a net.
+96A1821	participant	Vertumnus is a participant in the scene.
+96A1821	participant	Pomona is a participant in the scene.
+96A18211	action	Vertumnus woos Pomona.
+96A18211	circonstance	Vertumnus is in the guise of an old woman.
+96A18212	action	Vertumnus tries to seduce Pomona.
+96A18212	circonstance	Vertumnus is in the guise of a fisherman, soldier or peasant.
+92C35211	action	Diana discovers the pregnancy of Callisto.
+92C35211	participant	Diana is with her nymphs.
+94P21	participant	Perseus is a participant in the scene.
+94P21	participant	Andromeda is a participant in the scene.
+94P211	action	Perseus kills the sea monster.
+94P211	action	Alternatively, Perseus turns the sea monster into stone by showing it the Gorgon's head.
+94P211	circonstance	Perseus acts to release Andromeda.
+94P211	participant	Andromeda's parents are Cepheus and Cassiopea.
+94P211	action	Sometimes Cepheus watches the scene.
+94P211	action	Sometimes Cassiopea watches the scene.
+94P212	action	Perseus frees Andromeda of her chains.
+94P213	action	Perseus cleanses his hands of blood.
+94P213	circonstance	The cleansing takes place at the well Hippocrene.
+94P213	action	Andromeda is attended by Cupid.
+94P213	action	Andromeda is attended by Naiads.
+94P214	action	Perseus shows Andromeda the head of Medusa.
+94P214	circonstance	The head of Medusa is mirrored in the water.
+94P215	action	Perseus and Andromeda are married.
+94P215	action	Cepheus performs the marriage of Perseus and Andromeda.
+73D6	action	Christ is crucified.
+73D6	action	Christ dies on the cross.
+73D6	circonstance	The scene takes place at Golgotha.
+73D61	action	Events take place on Golgotha during Christ's hanging on the cross.
+73D61	representation	No particular event is emphasized.
+73D62	action	Christ dies on the cross.
+73D62	representation	A particular event or saying of Christ is emphasized.
+73D62	circonstance	The scene is up to Christ's death.
+73D63	action	Christ dies on the cross.
+73D63	representation	A particular event is emphasized.
+73D63	circonstance	The scene is just after Christ's death.
+73D64	action	Christ is crucified.
+73D64	participant	Particular persons are under the cross.
+73D65	action	Christ is on the cross.
+73D65	representation	The scene is combined with other scenes from the Passion.
+73D66	action	Christ is on the cross.
+73D66	circonstance	The scene is on Golgotha.
+73D66	circonstance	Christ is alone, without bystanders.
+73D67	non_assertif	
+73D68	action	Events take place in and around Jerusalem.
+73D68	circonstance	The events are at the moment of Christ's death.
+73D69	action	Joseph of Arimathaea asks Pilate for the body of Christ.
+73B57	episode	The adoration of the kings takes place.
+73B57	action	The Wise Men present their gifts to the Christ-child.
+73B57	objet	The gifts are gold, frankincense and myrrh.
+73B571	action	Mary distributes the gifts among the poor.
+73A5	action	Christ's birth is announced.
+73A51	action	Mary reads.
+73A51	action	Mary prays.
+73A51	circonstance	Mary is alone.
+73A52	episode	The Annunciation takes place.
+73A52	action	Mary is visited by the angel.
+73A52	action	Mary is usually reading.
+73A52	action	Sometimes a woman overhears the conversation.
+73A53	participant	Mary is a participant in the scene.
+73A53	participant	The angel is a participant in the scene.
+73A53	representation	Mary and the angel are shown as half-length figures.
+73A54	action	Gabriel leaves Mary.
+73A55	representation	Virtues of Mary are shown.
+73A55	circonstance	The scene is at the Annunciation.
+73A56	action	Mary conceives Christ.
+73A56	circonstance	The angel is not present.
+73A57	action	Mary is suspected of adultery.
+73B25	action	The shepherds adore the Christ-child.
+73B25	circonstance	Mary is present.
+73B25	circonstance	Joseph is present.
+73B251	action	The shepherds adore the Christ-child.
+73B251	circonstance	Joseph is not present.
+73B251	circonstance	Mary is not present.
+73D4	action	There is a procession to Calvary.
+73D4	circonstance	The procession is from Pilate's palace to Golgotha.
+73D41	action	Christ bears the cross.
+73D41	circonstance	Christ bears the cross alone or with the help of others.
+73D41	participant	The others who help may include Simon the Cyrenian.
+73D42	action	Christ is led to Golgotha.
+73D42	action	The cross is carried by others.
+73D43	episode	The stations of the cross take place.
+73D44	action	Christ arrives on Calvary.
+73D71	action	Christ is taken down from the cross.
+73D71	action	Christ is usually taken down by Nicodemus and Joseph of Arimathaea.
+73D71	circonstance	Nicodemus is standing on the ladders.
+73D71	circonstance	Joseph of Arimathaea is standing on the ladders.
+73D71	objet	Both arms of Christ are detached.
+73D711	action	Christ is taken down from the cross.
+73D711	objet	One arm of Christ is still nailed to the cross.
+73D712	action	Christ is laid down.
+73D713	action	The thieves are taken down from their crosses.
+73D714	objet	The cross or crosses are empty.
+73D31	circonstance	The scene takes place at Gethsemane.
+73D31	circonstance	The scene takes place on the Mount of Olives.
+73D311	action	Christ is on his way to the Garden of Gethsemane.
+73D311	action	Alternatively, Christ is in the Garden of Gethsemane.
+73D311	circonstance	Christ is not yet praying.
+73D312	action	Christ prays.
+73D312	circonstance	The prayer is in the Garden of Gethsemane.
+73D312	circonstance	The prayer is during the night.
+73D313	action	Judas kisses Christ.
+73D313	action	Judas is accompanied by soldiers.
+73D313	objet	The soldiers have torches and lanterns.
+73D314	action	Christ is arrested.
+73D315	action	Christ is led away.
+73D316	action	The disciples forsake Christ.
+73D316	action	The disciples flee.
+73D2	episode	The Last Supper takes place.
+73D21	action	The Passover is prepared.
+73D22	action	The apostles strive among themselves.
+73D22	circonstance	The strife concerns which of them should be accounted the greatest.
+73D23	action	Christ washes the feet of the apostles.
+73D24	episode	The Last Supper takes place.
+73D25	episode	The Last Supper takes place.
+73D25	representation	The apostles are replaced by other people, as an example of an unusual representation.
+73D26	action	Judas goes out to the chief priests.
+73D26	action	Judas betrays Christ.
+73D26	action	Judas receives the reward.
+73D27	action	Christ addresses his disciples.
+73D27	circonstance	The address is after the Last Supper.
+73D28	action	Christ prays for his apostles.
+73D36	action	Pilate shows Christ to the people.
+73D361	circonstance	Christ is alone.
+71A4	action	The Temptation occurs.
+71A4	action	The Fall occurs.
+71A41	action	The Temptation occurs.
+71A41	action	The Fall occurs.
+71A41	circonstance	Eve is alone.
+71A42	action	The Temptation occurs.
+71A42	action	The Fall occurs.
+71A42	circonstance	Adam is present.
+71A42	circonstance	Eve is present.
+73C13	action	John the Baptist is martyred.
+73C13	action	John the Baptist dies.
+73C131	action	John the Baptist reproaches Herod (Herod Antipas) and Herodias.
+73C132	action	John the Baptist is arrested.
+73C132	action	John the Baptist is imprisoned.
+73C133	action	Salome dances.
+73C133	circonstance	The dance is during the banquet of Herod.
+73C134	action	John the Baptist is lamented.
+73C134	action	John the Baptist is buried.
+73C135	action	Events take place after the burial of John the Baptist.
+73E1	action	Christ is resurrected.
+73E11	action	Events take place just before the Resurrection.
+73E12	action	Christ arises from the grave.
+73E12	action	Christ is usually holding a banner.
+73E12	circonstance	The scene is often combined with sleeping and/or frightened soldiers.
+73E13	action	Events take place immediately after the Resurrection.
+73E14	representation	The Resurrection is represented symbolically.
+73E15	participant	Christ is risen.
+73E15	objet	Christ has wounds.
+73E15	objet	Christ has no crown of thorns.
+73E15	action	Christ is sometimes holding the cross.
+73E16	participant	Soldiers are at the tomb of Christ.
+73E16	circonstance	The soldiers are frightened and/or sleeping.
+73EE1	action	Christ is resurrected.
+73EE1	objet	The tomb is closed.
+73EE1	objet	The tomb has unbroken seals.

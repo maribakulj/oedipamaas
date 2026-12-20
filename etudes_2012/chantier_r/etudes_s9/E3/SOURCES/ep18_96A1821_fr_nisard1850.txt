@@ -1,0 +1,74 @@
+# E3, passage source
+# episode : rang 18, notation Iconclass 96A1821
+# version : Ovide, Les Métamorphoses, traduction de MM. Louis Puget, Th. Guiard, Chevriau et Fouquier, dans Ovide, Œuvres complètes, texte établi par Désiré Nisard (Paris, Firmin-Didot, 1850), transcription Wikisource
+# passage : Ovide, Métamorphoses (trad. Nisard 1850), livre 14, phrases 18.1 à 20.3
+# source : https://fr.wikisource.org/wiki/Les_M%C3%A9tamorphoses_(Ovide,_Nisard)
+# licence : Traduction de 1850 (domaine public ; dates de décès des traducteurs non vérifiées) ; transcription Wikisource : CC BY-SA 4.0 (rightsinfo de fr.wikisource.org)
+# page de licence : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+# date de recuperation : 2026-12-20
+# modifications : texte pris dans le rendu HTML de Wikisource ; appels de note et notes de fin retirés ; découpage en phrases par règle automatique (indices [paragraphe.phrase]) ; prose sans numérotation des vers : le passage est cadré d'après le contenu du passage latin (peut le déborder d'une phrase)
+# attribution : transcription Wikisource (contributeurs de fr.wikisource.org), CC BY-SA 4.0 ; redistribution sous la même licence
+# ---
+[18.1] Sous son règne vivait Pomone.
+[18.2] Parmi les Hamadryades du Latium, aucune ne fut plus habile dans la culture des jardins ; aucune ne connut mieux celle des arbres fruitiers ; de là son nom de Pomone.
+[18.3] Elle n’aime ni les forêts ni les fleuves, mais les champs et les arbres qui plient sous une heureuse abondance.
+[18.4] Sa main n’est pas armée d’un javelot, mais d’une serpe légère, soit pour émonder les jets d’une pousse déréglée et réprimer un luxe inutile, soit pour fendre l’écorce où elle greffe le bourgeon étranger que le tronc nourrira de sa sève.
+[18.5] Jamais ses arbres n’ont souffert de la soif ; elle amène à leurs pieds des ruisseaux qui abreuvent les fibres altérées de leurs racines : ce sont là ses goûts, ses plaisirs ; elle ne songe pas à l’amour.
+[18.6] Pour éviter la poursuite des dieux champêtres, elle ferme avec soins ses vergers ; elle prévient et fuit leur approche.
+[18.7] Que n’ont pas essayé, pour la vaincre, et les satyres bondissants et les faunes aux cornes couronnées de pin, et Sylvain, toujours jeune dans ses vieilles années, et le dieu lascif dont la faux épouvante les voleurs !
+[18.8] Vertumne, avec plus d’amour encore, n’était pas plus heureux.
+[18.9] Oh ! que de fois, pour la voir, sous l’habit d’un rude moissonneur, (et il trompait alors tous les yeux), il avait porté dans une corbeille des épis de blé !
+[18.10] Souvent, la tête couronnée de foin nouveau, on le prenait pour un faneur qui venait de faucher l’herbe et de la retourner au soleil ; souvent, l’aiguillon à la main, on eût dit que son bras robuste venait d’ôter le joug aux bœufs fatigués ; courbé sous une échelle, il paraissait aller cueillir des fruits.
+[18.11] Il se montrait tour à tour avec la serpe du vigneron, l’épée du soldat, ou la ligne du pêcheur.
+[18.12] Enfin, sous mille formes diverses, il goûtait le bonheur furtif de voir celle qu’il aimait.
+[18.13] Un jour, la tête couverte d’une coiffe bigarrée, appuyé sur un bâton, les tempes entourées de cheveux gris, sous les traits d’une vieille femme, il pénètre dans les vergers de Pomone.
+[18.14] Il en admire les fruits.
+[18.15] « Que de richesses ! » s’écrie-t-il ; et en louant la nymphe, il lui donne quelques baisers, comme jamais vieille femme n’en donna.
+[18.16] Il s’assied, tout courbé, sur un banc de gazon, et regarde les arbres que le poids des fruits mûrs inclinait vers la terre.
+[18.17] Près de lui, un orme spacieux soutenait une vigne d’où pendaient de longues grappes ; il loue cette heureuse union :
+[18.18] « Si cet arbre, dit-il, était resté sans compagne, il n’aurait qu’un stérile feuillage à nous offrir ; si la vigne ne se mariait pas à l’orme qu’elle embrasse, on la verrait languir et ramper sur la terre.
+[18.19] Et cependant, peu touchée de cet exemple, ô Pomone, tu fuis l’amour, tu ne veux pas t’unir à un époux.
+[18.20] Ah ! si tu le voulais, jamais plus de prétendants n’auraient usé de prière auprès d’Hélène, et de celle qui émut la guerre des Lapithes, et de l’épouse d’Ulysse, si audacieux contre les lâches.
+[18.21] Et même, en ce moment, où tu repousses avec dédain tous les vœux, que d’amants autour de toi, des dieux, et des demi-dieux, et toutes les divinités des monts Albains !
+[18.22] Mais, si tu es sage, si tu veux faire un heureux choix, écoute les conseils d’une vieille femme qui t’aime mieux que personne, et plus que tu ne le penses : rejette des hymens vulgaires, et prends Vertumne pour époux.
+[18.23] Je me fais garant de lui : il m’est aussi connu qu’il se connaît lui-même.
+[18.24] Ce n’est point un de ces dieux inquiets, qui courent le monde ; ces lieux seuls ont su lui plaire.
+[18.25] On ne le voit pas, comme la foule des amants, ne trouver belle que la dernière femme qu’il a vue ; tu seras son premier et son dernier amour ; seule, tu rempliras son âme ; à toi seule, il a voué sa vie toute entière.
+[18.26] Et puis, il est jeune, il est beau ; il peut prendre à son gré toutes les formes.
+[18.27] Commande, et tu peux tout commander, il le fera.
+[18.28] Pourquoi le fuir ?
+[18.29] N’avez-vous pas tous les deux les mêmes goûts ?
+[18.30] Les fruits que tu cultives, il en a les prémices, et ils lui sont plus doux, offerts de ta main.
+[18.31] Mais ce ne sont plus ni les fruits cueillis à tes arbres, ni les plantes mûries dans tes jardins qu’il désire : il ne veut rien que toi ; aie pitié de son amour ; pense que c’est lui-même qui te supplie par ma bouche.
+[18.32] Crains les dieux vengeurs, crains Vénus, qui punit les cœurs insensibles, et l’implacable colère de Némésis.
+[18.33] Ne ris pas de ces menaces ; je suis vieille, et mon âge m’a beaucoup appris.
+[18.34] Je veux te conter une histoire connue dans toute la Chypre ; elle peut toucher ton âme, et adoucir ta fierté.
+[19.0] « Iphis, d’une famille obscure, avait vu Anaxarète, sortie du sang illustre de Teucer ; il l’avait vue, et tous les feux de l’amour le dévoraient.
+[19.1] Après de longs combats, la raison impuissante dut céder à la violence de ses désirs ; il vient, en suppliant, au palais d’Anaxarète ; il avoue à la nourrice sa malheureuse passion ; il la conjure, au nom de celle dont elle est fière, de ne pas le rebuter ; il flatte les esclaves ; il implore d’une voix tremblante leur appui ; il confie à des tablettes ses doux aveux ; il suspend à la porte des couronnes de fleurs mouillées de ses larmes ; il se couche sur le marbre glacé du seuil ; il maudit l’obstacle qui le sépare de celle qu’il aime.
+[19.2] Mais elle, plus sourde que les flots d’une mer orageuse, plus dure que le fer sorti des forges du Norique, et que la roche vive encore au sein de la carrière, elle le méprise, elle rit de son amour, et elle joint aux refus de fières et dédaigneuses paroles ; elle lui défend même d’espérer.
+[19.3] Iphis ne peut supporter longtemps cette affreuse torture, et, devant la porte d’Anaxarète, il lui adresse ces dernières plaintes :
+[19.4] « Tu l’emportes, Anaxarète !
+[19.5] Enfin tu ne seras plus importunée de moi : triomphe, pousse des cris d’allégresse, ceins ton front de laurier ; je vais mourir : allons, réjouis-toi, barbare !
+[19.6] Tu seras du moins obligée de faire une fois mon éloge ; une fois j’aurai su te plaire, et trouver un mérite à tes yeux.
+[19.7] Mais souviens-toi que mon amour n’aura fini qu’avec ma vie, et que je vais perdre en même temps cette double existence.
+[19.8] Ce n’est pas la renommée qui viendra t’annoncer ma mort : moi-même, je serai là, pour t’en convaincre : tu verras mon corps inanimé, et cette vue réjouira tes yeux.
+[19.9] Et vous, dieux puissants ! si vous jetez les yeux sur nous, pauvres mortels, souvenez-vous de moi.
+[19.10] Ma voix n’a plus la force de prier : que le souvenir d’Iphis vive dans un long avenir ; accordez à sa mémoire ce que vous retranchez à sa vie. »
+[19.11] Il dit ; et levant ses yeux mouillés de larmes, ses bras amaigris par la douleur vers la porte, si souvent ornée par lui de guirlandes, il y attache un fatal cordon :
+[19.12] « Voilà donc, s’écrie-t-il, voilà les liens qui te plaisent, cruelle, impie ! »
+[19.13] Et la tête passée dans le nœud, le visage encore tourné vers elle, il s’élance ; le lien l’étrangle, et le corps de l’infortuné reste suspendu.
+[19.14] Heurtée par le mouvement convulsif de ses pieds, la porte semble gémir et rend des sons plaintifs ; elle s’ouvre et laisse voir le cadavre.
+[19.15] Les esclaves poussent un cri d’horreur, et le détachent ; mais il était trop tard.
+[19.16] On le rapporte à la maison de sa mère, car son père était mort.
+[19.17] Elle le reçoit dans son sein, elle entoure de ses bras ses membres glacés ; et après avoir fait, après avoir dit tout ce que la douleur inspire à une mère désolée, elle conduit par la ville, en pleurant, les funérailles de son fils ; elle porte son corps livide au bûcher.
+[19.18] La fatale maison se trouvait par hasard sur la route du convoi ; le bruit des gémissements et des sanglots parvint aux oreilles d’Anaxarète.
+[19.19] Déjà un dieu vengeur l’agite :
+[19.20] « Voyons, dit-elle, malgré son trouble, voyons cette triste pompe ! »
+[19.21] Elle monte au lieu le plus élevé de son palais, et s’approche d’une fenêtre ouverte.
+[19.22] Mais à peine a-t-elle aperçu le corps d’Iphis étendu sur le lit funèbre, ses yeux se fixent, le sang abandonne ses veines, sa peau blanchit ; elle veut fuir, et ses pieds s’attachent au sol ; elle veut détourner la tête, et son cou s’y refuse ; la dureté de son cœur envahit peu à peu tous ses membres ; elle n’est plus qu’une statue de marbre.
+[19.23] Ce n’est pas une fable que ce récit, ô Pomone !
+[19.24] Salamine conserve encore cette statue, qui cache Anaxarète ; et l’on voit, dans cette ville, un temple consacré à Vénus qui regarde au loin.
+[20.0] « N’oublie pas cette histoire, ô ma fille ; dépose ta fierté, je t’en prie, et comble les vœux de ton amant.
+[20.1] Alors, puissent les gelées du printemps ne pas brûler les fleurs de tes arbres, ni les vents rapides secouer leurs fruits mûrs ! »
+[20.2] Il dit ; et las de tous ces déguisements inutiles, il dépouille son attirail de vieille femme, et redevient lui-même jeune et beau ; il apparaît à Pomone comme l’image étincelante du soleil, quand il déchire de ses rayons victorieux un voile de sombres nuages qui le couvraient.
+[20.3] Il veut lui faire violence ; mais la violence est inutile : la nymphe s’est éprise de la beauté du dieu, et son cœur est blessé du même amour.

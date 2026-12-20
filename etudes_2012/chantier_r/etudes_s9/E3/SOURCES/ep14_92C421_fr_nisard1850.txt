@@ -1,0 +1,47 @@
+# E3, passage source
+# episode : rang 14, notation Iconclass 92C421
+# version : Ovide, Les Métamorphoses, traduction de MM. Louis Puget, Th. Guiard, Chevriau et Fouquier, dans Ovide, Œuvres complètes, texte établi par Désiré Nisard (Paris, Firmin-Didot, 1850), transcription Wikisource
+# passage : Ovide, Métamorphoses (trad. Nisard 1850), livre 10, phrases 41.0 à 42.9 ; livre 10, phrases 63.0 à 65.END
+# source : https://fr.wikisource.org/wiki/Les_M%C3%A9tamorphoses_(Ovide,_Nisard)
+# licence : Traduction de 1850 (domaine public ; dates de décès des traducteurs non vérifiées) ; transcription Wikisource : CC BY-SA 4.0 (rightsinfo de fr.wikisource.org)
+# page de licence : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+# date de recuperation : 2026-12-20
+# modifications : texte pris dans le rendu HTML de Wikisource ; appels de note et notes de fin retirés ; découpage en phrases par règle automatique (indices [paragraphe.phrase]) ; prose sans numérotation des vers : le passage est cadré d'après le contenu du passage latin (peut le déborder d'une phrase)
+# attribution : transcription Wikisource (contributeurs de fr.wikisource.org), CC BY-SA 4.0 ; redistribution sous la même licence
+# ---
+[41.0] Le temps coule insensiblement ; il s’envole d’une aile rapide, et rien n’est si prompt que la fuite des années.
+[41.1] Cet enfant qu’un arbre enfermait naguère et qui voit à peine le jour, cet enfant, hier le plus beau des enfants, le voilà dans l’adolescence, le voilà jeune homme, le voilà plus beau qu’il n’a jamais été, le voilà qui plaît même à Vénus et qui venge les infortunes de sa mère.
+[41.2] Car tandis que l’Amour donne un baiser à Cypris, par malheur, une flèche, sortant à demi du carquois, effleure le sein de la déesse.
+[41.3] Vénus, blessée, repousse son fils de la main.
+[41.4] L’atteinte était profonde : la déesse se trompa d’abord à l’apparence, mais bientôt, éprise des charmes d’un mortel, Vénus oublie Cythère et ses rivages ; elle ne fréquente plus Paphos dont la mer forme la ceinture, Cnide aimée des pêcheurs, Amathonte aux mines opulentes.
+[41.5] Elle abandonne le ciel même ; le ciel ne vaut pas Adonis.
+[41.6] Elle s’attache à ses pas ; elle est sa compagne assidue.
+[41.7] Jadis, sous de frais ombrages, tout entière à l’indolence, elle se livrait sans réserve aux soins de sa beauté.
+[41.8] Maintenant les monts, les bois, les roches buissonneuses la voient errer, la jambe nue, la robe relevée à la manière de Diane ; elle anime les chiens, mais contre de douces et d’innocentes proies.
+[41.9] Les animaux qu’elle poursuit, c’est le lièvre rapide, le daim, le cerf à la superbe ramure.
+[41.10] Prudente, elle évite le sanglier féroce, le loup ravisseur, l’ours armé de griffes cruelles, le lion qui se gorge du sang des troupeaux.
+[42.0] Toi-même (et puisses-tu profiter de ses conseils !) elle t’engage à les craindre, ô Adonis !
+[42.1] « Sois brave, dit-elle, mais contre de timides adversaires : l’audacieux s’expose en se mesurant à l’audace.
+[42.2] De grâce, ô mon jeune amant ! ne sois pas téméraire, au péril de mon bonheur !
+[42.3] Ces monstres qui tiennent de la nature des armes redoutables, oh ! ne va pas les affronter, ta gloire pourrait me coûter trop cher.
+[42.4] Non, crois-moi, ni ton âge, ni ta beauté, rien de ce qui sut toucher Vénus ne pourrait attendrir les lions, les sangliers hideux : comme leurs yeux, leur âme est farouche.
+[42.5] Les sangliers ! ils sont terribles ; leurs défenses recourbées, c’est la foudre !
+[42.6] Et les lions au poil fauve ! leur colère est impétueuse et sans borne ; c’est une race qui m’est en horreur.
+[42.7] Tu me demandes pourquoi ?
+[42.8] Écoute le merveilleux récit de l’antique châtiment qu’ils subirent : mais encore mal aguerrie, je suis déjà épuisée de fatigue ; voici l’ombre de ce peuplier qui nous invite et nous sourit ; le gazon nous offre une couche verte, je veux m’y reposer avec toi. »
+[42.9] Et ils se reposèrent tous deux, et, pressant à la fois l’herbe et son amant, appuyant sur le sein du jeune homme sa tête gracieuse, elle parle, et des baisers se mêlent à ses paroles souvent interrompues.
+
+[63.0] Tels sont les conseils de Vénus.
+[63.1] La déesse, attelant les cygnes de son char, s’élève dans les airs.
+[63.2] Mais les conseils timides ne font que révolter la valeur ; forcé dans sa retraite, un sanglier, dont les chiens ont suivi la trace fidèle, s’apprêtait à sortir du bois, lorsqu’un dard oblique part de la main du fils de Myrrha, et le perce.
+[63.3] Soudain, le monstre à la hure effrayante secoue le javelot teint de son sang ; furieux, il poursuit le jeune homme, lui plonge dans l’aine ses défenses tout entières, et le jette mourant sur la terre rougie.
+[64.0] Le char léger de Cythérée voguait dans la plaine des airs, et ses coursiers à l’aile d’albâtre n’avaient pas encore atteint les rivages de Cypre ; de loin, elle a reconnu les plaintes de son Adonis expirant ; elle dirige vers lui le vol de ses blancs oiseaux, elle descend des hauteurs du ciel, elle voit… Quel spectacle !
+[64.1] Adonis, glacé, qui nage dans les flots de son sang.
+[64.2] Elle s’élance, elle arrache, elle déchire ses voiles, ses cheveux, tout, et d’une main désespérée, elle meurtrit ses appas.
+[65.0] « Ah ! cruels destins ! non, tout ne sera pas soumis à vos lois, dit-elle ; non, mon Adonis devra l’immortalité aux monuments de ma douleur !
+[65.1] Chaque année ramènera des solennités funèbres, emblèmes animés de mort et de regrets : son sang produira une fleur délicate.
+[65.2] Quoi ! naguère Menthe, la belle Nymphe, ne s’est-elle pas vue transformée en herbe odorante par la jalouse Perséphone ; et toi, fils de Cinyre, ta métamorphose trouverait des envieux ? »
+[65.3] Elle dit, et sa main verse un nectar embaumé sur le sang qui d’abord frémit et bouillonne.
+[65.4] Telles, quand le ciel se fond en pluie, des bulles transparentes s’élèvent à la surface des eaux.
+[65.5] Une heure ne s’est pas écoulée, et voici qu’une fleur naît du sang qui la colore ; on dirait la fleur de l’arbuste qui recèle une graine féconde sous l’écorce de son fruit, l’éblouissante grenade.
+[65.6] Mais son éclat ne dure qu’un instant ; trop frêle, trop légère, elle tombe, et le vent qui lui donne son nom la détruit et la brise.

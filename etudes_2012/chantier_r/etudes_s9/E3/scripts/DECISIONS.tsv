@@ -1,0 +1,166 @@
+# notation	code	remarque  (codes : INCLUS ; E1 cycle/vie/livre/personne/période ; E2 division large ou groupe de plusieurs épisodes ; E3 catégorie de personnages, d'attributs ou de figures ; E4 type de représentation non narratif ; E6 source hors Bible / Métamorphoses ; E7 source absente des versions fixées (deutérocanonique) ; E8 scène générique sans épisode narratif unique ; E5 est attribué par le script)
+73	E2	Nouveau Testament
+71	E2	Ancien Testament
+73D	E2	Passion
+73B	E2	naissance et jeunesse
+73C	E2	vie publique
+73D7	E2	de la déposition à la mise au tombeau : deux événements (déposition, mise au tombeau)
+73A	E1	scènes de la vie de Jean-Baptiste et de Marie
+73E	E2	de la Résurrection à la Pentecôte
+71C	E1	Genèse : les patriarches
+73D6	INCLUS	Crucifixion
+73D3	E2	arrestation, procès et tortures : trois événements
+73B8	E4	Sainte Famille : type de représentation non narratif
+73D72	E6	deuil sur le Christ mort : la déploration n'est pas racontée par les Évangiles
+73B5	E1	histoire des trois Mages : récit à plusieurs scènes (voyage, Hérode, adoration)
+73B2	E6	adoration de l'Enfant : type de représentation, adoration par Marie non racontée ; l'adoration par les bergers a sa notation propre
+71C1	E1	histoire d'Abraham
+73B57	INCLUS	Adoration des Mages
+73A5	INCLUS	Annonciation
+73D721	E6	déploration : non racontée par les Évangiles
+73C7	E2	Christ enseignant : catégorie
+73C1	E1	histoire de Jean-Baptiste
+71E	E2	Exode-Josué : livres
+73D64	E4	Christ en croix avec personnages : type de représentation (prolonge aussi 73D6)
+71H	E1	histoire de David
+71A	E2	Genèse : de la Création à l'expulsion
+73B6	E2	massacre des Innocents et fuite en Égypte : deux événements
+73F	E1	vies des apôtres
+73B25	INCLUS	Adoration des bergers
+71E1	E1	livre de l'Exode
+73C8	E2	paraboles : catégorie
+73F2	E1	vies des apôtres
+71C12	E1	histoire d'Abraham (partie II)
+73C72	E8	Christ enseignant : scène générique
+73E7	E6	mort, Assomption et couronnement de Marie : tradition non biblique
+73D4	INCLUS	Chemin du Calvaire
+73D7212	E6	corps du Christ soutenu : type de la Pietà, non racontée
+73E3	E2	apparitions après la Résurrection : plusieurs épisodes
+73D41	E5	prolonge 73D4
+73B1	E1	histoire de la naissance du Christ : récit à plusieurs scènes
+71P	E1	histoire de Daniel
+73D35	E2	tortures du Christ : flagellation, couronnement d'épines, moqueries
+73C722	E8	Christ enseignant les femmes et les enfants : scène générique
+73D71	INCLUS	Descente de croix
+71F	E1	temps des Juges
+73D31	INCLUS	Gethsémani
+71B	E2	Genèse : de Caïn et Seth à Abraham
+73D2	INCLUS	Dernière Cène
+73C86	E2	paraboles : catégorie
+73B82	E6	Sainte Famille avec d'autres : non racontée
+73D36	INCLUS	Ecce Homo
+71A4	INCLUS	Tentation et Chute
+73C13	INCLUS	Martyre de Jean-Baptiste
+71P4	E7	additions à Daniel (Suzanne) : absentes de la version Louis Segond 1910
+73C133	E5	prolonge 73C13
+73E1	INCLUS	Résurrection
+9	E2	division 9
+92	E3	dieux
+92D	E3	divinités mineures
+92D1	E1	histoire de Cupidon
+92D19	E3	suite de Cupidon
+92D191	E3	compagnons de Cupidon
+92D1916	E3	putti
+98	E6	histoire classique : pas des Métamorphoses
+92C	E3	grandes déesses
+94	E6	légendes héroïques grecques (I) : catégorie, sources multiples
+92B	E3	grands dieux
+98B	E6	personnages historiques
+92L	E3	dieux de la terre
+96	E6	dieux et légendes romains : sources multiples
+92C4	E1	histoire de Vénus
+97	E2	métamorphoses : catégorie
+92C3	E1	histoire de Diane
+98C	E6	personnages historiques
+95	E6	légendes héroïques grecques (II) : catégorie
+92B1	E1	histoire de Jupiter
+92C35	E2	activités de Diane : catégorie
+92L1	E1	histoire de Bacchus
+95A	E6	héros : catégorie
+94C	E6	guerre de Troie : sources multiples hors Métamorphoses
+92L4	E3	satyres
+92C45	E2	activités de Vénus : catégorie
+96A	E3	divinités romaines
+97C	E2	métamorphoses d'hommes en mammifères : catégorie
+92B5	E1	histoire de Mercure
+94L	E1	histoire d'Hercule
+92L3	E3	nymphes
+92B12	E2	amours de Jupiter : catégorie
+94C1	E6	amours de Pâris et Hélène : hors Métamorphoses
+92L41	E3	satyres
+92B3	E1	histoire d'Apollon
+94C11	E6	Pâris et la pomme d'or : hors Métamorphoses
+96B	E6	Énée (Virgile)
+94C113	E6	Jugement de Pâris : hors Métamorphoses
+92B121	E2	amours de Jupiter : catégorie
+92C351	E8	Diane chassant : scène générique
+92B4	E1	histoire de Mars
+94N	E1	histoire de Méléagre
+94N3	E2	principaux exploits de Méléagre : catégorie
+94N32	INCLUS	Chasse de Calydon (Métamorphoses VIII)
+98C(LUCRETIA)	E6	histoire romaine
+91	E2	mythes de la création
+92C454	E8	Vénus et Cupidon : scène générique
+93	E2	rencontres et demeures des dieux
+92C352	E8	Diane au bain : scène générique
+98C(TOMYRIS)	E6	histoire ancienne
+92B58	E3	attributs de Mercure
+98C(TOMYRIS)4	E6	histoire ancienne
+98C(TOMYRIS)41	E6	histoire ancienne
+92C42	E2	amours de Vénus : catégorie
+92C421	INCLUS	Vénus et Adonis amants (Métamorphoses X)
+98C(LUCRETIA)6	E6	histoire romaine
+96D	E6	légendes romaines
+92C3521	E8	Diane au bain avec ses nymphes : scène générique
+92H	E3	dieux des eaux
+92C2	E1	histoire de Minerve
+92B58(PETASUS)	E3	attribut de Mercure
+98C(LUCRETIA)68	E6	histoire romaine (Fastes, Tite-Live)
+96A2	E3	divinités romaines féminines
+97CC	E2	métamorphoses de femmes en mammifères : catégorie
+97CC6	INCLUS	Io changée en vache (Métamorphoses I)
+92I	E3	dieux des eaux
+96D(SABINE WOMEN)	E6	histoire romaine
+97C1	INCLUS	Actéon changé en cerf (Métamorphoses III)
+98B(SCIPIO AFRICANUS MAJOR)	E6	histoire romaine
+92H1	E1	histoire de Neptune
+95B	E6	héroïnes : catégorie
+98B(ALEXANDER THE GREAT)	E6	histoire ancienne
+98B(SCIPIO AFRICANUS MAJOR)5	E6	histoire romaine
+93A	E2	rencontres des dieux
+96A1	E3	divinités romaines masculines
+98B(SCIPIO AFRICANUS MAJOR)51	E6	histoire romaine
+92B42	E2	amours de Mars : catégorie
+92B423	INCLUS	Mars et Vénus amants (Métamorphoses IV)
+96D(SABINE WOMEN)6	E6	histoire romaine
+96D(SABINE WOMEN)61	E6	histoire romaine
+96A23	E6	Flore (Fastes)
+92L17	E3	aspects de Bacchus
+96A18	E1	histoire de Vertumne
+96A182	E2	amours de Vertumne : catégorie
+96A1821	INCLUS	Vertumne et Pomone (Métamorphoses XIV)
+94O	E1	histoire d'Orphée
+92B11	E2	jeunesse de Jupiter : catégorie
+92B112	E2	enfance de Jupiter : catégorie
+94C2	E6	guerre de Troie : sources multiples hors Métamorphoses
+94C22	E6	Achille à Scyros : seulement allusion dans les Métamorphoses (XIII), source principale ailleurs
+92C49	E3	suite de Vénus
+92M	E3	dieux de la terre
+94P	E1	histoire de Persée
+98B(DIOGENES)	E6	histoire ancienne
+92C35211	INCLUS	Callisto (Métamorphoses II)
+92C491	E1	histoire d'Adonis
+97CC64	E5	prolonge 97CC6
+92C4211	E5	prolonge 92C421
+94G	E6	Iliade
+96A18211	E5	prolonge 96A1821
+98B(DIOGENES)5	E6	histoire ancienne
+98B(HERACLITUS)	E6	histoire ancienne
+92B34	E2	activités d'Apollon : catégorie
+92C3511	E8	Diane chassant avec ses nymphes : scène générique
+92I2	E3	Néréides
+92M1	E1	histoire de Cérès
+94I	E6	Odyssée
+94F	E6	Iliade
+94P2	E2	amours de Persée : catégorie
+94P21	INCLUS	Persée et Andromède (Métamorphoses IV)

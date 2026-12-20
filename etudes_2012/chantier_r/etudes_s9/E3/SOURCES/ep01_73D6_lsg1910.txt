@@ -1,0 +1,97 @@
+# E3, passage source
+# episode : rang 1, notation Iconclass 73D6
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Matthieu 27:35-58 ; Marc 15:24-45 ; Luc 23:33-52 ; Jean 19:18-38
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 27:35	Après l’avoir crucifié, ils se partagèrent ses vêtements, en tirant au sort, afin que s’accomplît ce qui avait été annoncé par le prophète: Ils se sont partagé mes vêtements, et ils ont tiré au sort ma tunique.
+MAT 27:36	Puis ils s’assirent, et le gardèrent.
+MAT 27:37	Pour indiquer le sujet de sa condamnation, on écrivit au-dessus de sa tête: Celui-ci est Jésus, le roi des Juifs.
+MAT 27:38	Avec lui furent crucifiés deux brigands, l’un à sa droite, et l’autre à sa gauche.
+MAT 27:39	Les passants l’injuriaient, et secouaient la tête,
+MAT 27:40	en disant: Toi qui détruis le temple, et qui le rebâtis en trois jours, sauve-toi toi-même! Si tu es le Fils de Dieu, descends de la croix!
+MAT 27:41	Les principaux sacrificateurs, avec les scribes et les anciens, se moquaient aussi de lui, et disaient:
+MAT 27:42	Il a sauvé les autres, et il ne peut se sauver lui-même! S’il est roi d’Israël, qu’il descende de la croix, et nous croirons en lui.
+MAT 27:43	Il s’est confié en Dieu; que Dieu le délivre maintenant, s’il l’aime. Car il a dit: Je suis Fils de Dieu.
+MAT 27:44	Les brigands, crucifiés avec lui, l’insultaient de la même manière.
+MAT 27:45	Depuis la sixième heure jusqu’à la neuvième, il y eut des ténèbres sur toute la terre.
+MAT 27:46	Et vers la neuvième heure, Jésus s’écria d’une voix forte: Éli, Éli, lama sabachthani? c’est-à-dire: Mon Dieu, mon Dieu, pourquoi m’as-tu abandonné?
+MAT 27:47	Quelques-uns de ceux qui étaient là, l’ayant entendu, dirent: Il appelle Élie.
+MAT 27:48	Et aussitôt l’un d’eux courut prendre une éponge, qu’il remplit de vinaigre, et, l’ayant fixée à un roseau, il lui donna à boire.
+MAT 27:49	Mais les autres disaient: Laisse, voyons si Élie viendra le sauver.
+MAT 27:50	Jésus poussa de nouveau un grand cri, et rendit l’esprit.
+MAT 27:51	Et voici, le voile du temple se déchira en deux, depuis le haut jusqu’en bas, la terre trembla, les rochers se fendirent,
+MAT 27:52	les sépulcres s’ouvrirent, et plusieurs corps des saints qui étaient morts ressuscitèrent.
+MAT 27:53	Étant sortis des sépulcres, après la résurrection de Jésus, ils entrèrent dans la ville sainte, et apparurent à un grand nombre de personnes.
+MAT 27:54	Le centenier et ceux qui étaient avec lui pour garder Jésus, ayant vu le tremblement de terre et ce qui venait d’arriver, furent saisis d’une grande frayeur, et dirent: Assurément, cet homme était Fils de Dieu.
+MAT 27:55	Il y avait là plusieurs femmes qui regardaient de loin; qui avaient accompagné Jésus depuis la Galilée, pour le servir.
+MAT 27:56	Parmi elles étaient Marie de Magdala, Marie, mère de Jacques et de Joseph, et la mère des fils de Zébédée.
+MAT 27:57	Le soir étant venu, arriva un homme riche d’Arimathée, nommé Joseph, lequel était aussi disciple de Jésus.
+MAT 27:58	Il se rendit vers Pilate, et demanda le corps de Jésus. Et Pilate ordonna de le remettre.
+MRK 15:24	Ils le crucifièrent, et se partagèrent ses vêtements, en tirant au sort pour savoir ce que chacun aurait.
+MRK 15:25	C’était la troisième heure, quand ils le crucifièrent.
+MRK 15:26	L’inscription indiquant le sujet de sa condamnation portait ces mots: Le roi des Juifs.
+MRK 15:27	Ils crucifièrent avec lui deux brigands, l’un à sa droite, et l’autre à sa gauche.
+MRK 15:28	Ainsi fut accompli ce que dit l’Écriture: Il a été mis au nombre des malfaiteurs.
+MRK 15:29	Les passants l’injuriaient, et secouaient la tête, en disant: Hé! toi qui détruis le temple, et qui le rebâtis en trois jours,
+MRK 15:30	sauve-toi toi-même, en descendant de la croix!
+MRK 15:31	Les principaux sacrificateurs aussi, avec les scribes, se moquaient entre eux, et disaient: Il a sauvé les autres, et il ne peut se sauver lui-même!
+MRK 15:32	Que le Christ, le roi d’Israël, descende maintenant de la croix, afin que nous voyions et que nous croyions! Ceux qui étaient crucifiés avec lui l’insultaient aussi.
+MRK 15:33	La sixième heure étant venue, il y eut des ténèbres sur toute la terre, jusqu’à la neuvième heure.
+MRK 15:34	Et à la neuvième heure, Jésus s’écria d’une voix forte: Éloï, Éloï, lama sabachthani? ce qui signifie: Mon Dieu, mon Dieu, pourquoi m’as-tu abandonné?
+MRK 15:35	Quelques-uns de ceux qui étaient là, l’ayant entendu, dirent: Voici, il appelle Élie.
+MRK 15:36	Et l’un d’eux courut remplir une éponge de vinaigre, et, l’ayant fixée à un roseau, il lui donna à boire, en disant: Laissez, voyons si Élie viendra le descendre.
+MRK 15:37	Mais Jésus, ayant poussé un grand cri, expira.
+MRK 15:38	Le voile du temple se déchira en deux, depuis le haut jusqu’en bas.
+MRK 15:39	Le centenier, qui était en face de Jésus, voyant qu’il avait expiré de la sorte, dit: Assurément, cet homme était Fils de Dieu.
+MRK 15:40	Il y avait aussi des femmes qui regardaient de loin. Parmi elles étaient Marie de Magdala, Marie, mère de Jacques le mineur et de Joses, et Salomé,
+MRK 15:41	qui le suivaient et le servaient lorsqu’il était en Galilée, et plusieurs autres qui étaient montées avec lui à Jérusalem.
+MRK 15:42	Le soir étant venu, comme c’était la préparation, c’est-à-dire, la veille du sabbat,
+MRK 15:43	arriva Joseph d’Arimathée, conseiller de distinction, qui lui-même attendait aussi le royaume de Dieu. Il osa se rendre vers Pilate, pour demander le corps de Jésus.
+MRK 15:44	Pilate s’étonna qu’il fût mort si tôt; fit venir le centenier et lui demanda s’il était mort depuis longtemps.
+MRK 15:45	S’en étant assuré par le centenier, il donna le corps à Joseph.
+LUK 23:33	Lorsqu’ils furent arrivés au lieu appelé Crâne, ils le crucifièrent là, ainsi que les deux malfaiteurs, l’un à droite, l’autre à gauche.
+LUK 23:34	Jésus dit: Père, pardonne-leur, car ils ne savent ce qu’ils font. Ils se partagèrent ses vêtements, en tirant au sort.
+LUK 23:35	Le peuple se tenait là, et regardait. Les magistrats se moquaient de Jésus, disant: Il a sauvé les autres; qu’il se sauve lui-même, s’il est le Christ, l’élu de Dieu!
+LUK 23:36	Les soldats aussi se moquaient de lui; s’approchant et lui présentant du vinaigre,
+LUK 23:37	ils disaient: Si tu es le roi des Juifs, sauve-toi toi-même!
+LUK 23:38	Il y avait au-dessus de lui cette inscription: Celui-ci est le roi des Juifs.
+LUK 23:39	L’un des malfaiteurs crucifiés l’injuriait, disant: N’es-tu pas le Christ? Sauve-toi toi-même, et sauve-nous!
+LUK 23:40	Mais l’autre le reprenait, et disait: Ne crains-tu pas Dieu, toi qui subis la même condamnation?
+LUK 23:41	Pour nous, c’est justice, car nous recevons ce qu’ont mérité nos crimes; mais celui-ci n’a rien fait de mal.
+LUK 23:42	Et il dit à Jésus: Souviens-toi de moi, quand tu viendras dans ton règne.
+LUK 23:43	Jésus lui répondit: Je te le dis en vérité, aujourd’hui tu seras avec moi dans le paradis.
+LUK 23:44	Il était déjà environ la sixième heure, et il y eut des ténèbres sur toute la terre, jusqu’à la neuvième heure.
+LUK 23:45	Le soleil s’obscurcit, et le voile du temple se déchira par le milieu.
+LUK 23:46	Jésus s’écria d’une voix forte: Père, je remets mon esprit entre tes mains. Et, en disant ces paroles, il expira.
+LUK 23:47	Le centenier, voyant ce qui était arrivé, glorifia Dieu, et dit: Certainement, cet homme était juste.
+LUK 23:48	Et tous ceux qui assistaient en foule à ce spectacle, après avoir vu ce qui était arrivé, s’en retournèrent, se frappant la poitrine.
+LUK 23:49	Tous ceux de la connaissance de Jésus, et les femmes qui l’avaient accompagné depuis la Galilée, se tenaient dans l’éloignement et regardaient ce qui se passait.
+LUK 23:50	Il y avait un conseiller, nommé Joseph, homme bon et juste,
+LUK 23:51	qui n’avait point participé à la décision et aux actes des autres; il était d’Arimathée, ville des Juifs, et il attendait le royaume de Dieu.
+LUK 23:52	Cet homme se rendit vers Pilate, et demanda le corps de Jésus.
+JHN 19:18	C’est là qu’il fut crucifié, et deux autres avec lui, un de chaque côté, et Jésus au milieu.
+JHN 19:19	Pilate fit une inscription, qu’il plaça sur la croix, et qui était ainsi conçue: Jésus de Nazareth, roi des Juifs.
+JHN 19:20	Beaucoup de Juifs lurent cette inscription, parce que le lieu où Jésus fut crucifié était près de la ville: elle était en hébreu, en grec et en latin.
+JHN 19:21	Les principaux sacrificateurs des Juifs dirent à Pilate: N’écris pas: Roi des Juifs. Mais écris qu’il a dit: Je suis roi des Juifs.
+JHN 19:22	Pilate répondit: Ce que j’ai écrit, je l’ai écrit.
+JHN 19:23	Les soldats, après avoir crucifié Jésus, prirent ses vêtements, et ils en firent quatre parts, une part pour chaque soldat. Ils prirent aussi sa tunique, qui était sans couture, d’un seul tissu depuis le haut jusqu’en bas. Et ils dirent entre eux:
+JHN 19:24	Ne la déchirons pas, mais tirons au sort à qui elle sera. Cela arriva afin que s’accomplît cette parole de l’Écriture: Ils se sont partagé mes vêtements, Et ils ont tiré au sort ma tunique. Voilà ce que firent les soldats.
+JHN 19:25	Près de la croix de Jésus se tenaient sa mère et la sœur de sa mère, Marie, femme de Clopas, et Marie de Magdala.
+JHN 19:26	Jésus, voyant sa mère, et auprès d’elle le disciple qu’il aimait, dit à sa mère: Femme, voilà ton fils.
+JHN 19:27	Puis il dit au disciple: Voilà ta mère. Et, dès ce moment, le disciple la prit chez lui.
+JHN 19:28	Après cela, Jésus, qui savait que tout était déjà consommé, dit, afin que l’Écriture fût accomplie: J’ai soif.
+JHN 19:29	Il y avait là un vase plein de vinaigre. Les soldats en remplirent une éponge, et, l’ayant fixée à une branche d’hysope, ils l’approchèrent de sa bouche.
+JHN 19:30	Quand Jésus eut pris le vinaigre, il dit: Tout est accompli. Et, baissant la tête, il rendit l’esprit.
+JHN 19:31	Dans la crainte que les corps ne restassent sur la croix pendant le sabbat, car c’était la préparation, et ce jour de sabbat était un grand jour, les Juifs demandèrent à Pilate qu’on rompît les jambes aux crucifiés, et qu’on les enlevât.
+JHN 19:32	Les soldats vinrent donc, et ils rompirent les jambes au premier, puis à l’autre qui avait été crucifié avec lui.
+JHN 19:33	S’étant approchés de Jésus, et le voyant déjà mort, ils ne lui rompirent pas les jambes;
+JHN 19:34	mais un des soldats lui perça le côté avec une lance, et aussitôt il sortit du sang et de l’eau.
+JHN 19:35	Celui qui l’a vu en a rendu témoignage, et son témoignage est vrai; et il sait qu’il dit vrai, afin que vous croyiez aussi.
+JHN 19:36	Ces choses sont arrivées, afin que l’Écriture fût accomplie: Aucun de ses os ne sera brisé.
+JHN 19:37	Et ailleurs l’Écriture dit encore: Ils verront celui qu’ils ont percé.
+JHN 19:38	Après cela, Joseph d’Arimathée, qui était disciple de Jésus, mais en secret par crainte des Juifs, demanda à Pilate la permission de prendre le corps de Jésus. Et Pilate le permit. Il vint donc, et prit le corps de Jésus.

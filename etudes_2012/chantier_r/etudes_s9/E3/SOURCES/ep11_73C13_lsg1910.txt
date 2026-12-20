@@ -1,0 +1,33 @@
+# E3, passage source
+# episode : rang 11, notation Iconclass 73C13
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Matthieu 14:3-12 ; Marc 6:17-29
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 14:3	Car Hérode, qui avait fait arrêter Jean, l’avait lié et mis en prison, à cause d’Hérodias, femme de Philippe, son frère,
+MAT 14:4	parce que Jean lui disait: Il ne t’est pas permis de l’avoir pour femme.
+MAT 14:5	Il voulait le faire mourir, mais il craignait la foule, parce qu’elle regardait Jean comme un prophète.
+MAT 14:6	Or, lorsqu’on célébra l’anniversaire de la naissance d’Hérode, la fille d’Hérodias dansa au milieu des convives, et plut à Hérode,
+MAT 14:7	de sorte qu’il promit avec serment de lui donner ce qu’elle demanderait.
+MAT 14:8	A l’instigation de sa mère, elle dit: Donne-moi ici, sur un plat, la tête de Jean-Baptiste.
+MAT 14:9	Le roi fut attristé; mais, à cause de ses serments et des convives, il commanda qu’on la lui donne,
+MAT 14:10	et il envoya décapiter Jean dans la prison.
+MAT 14:11	Sa tête fut apportée sur un plat, et donnée à la jeune fille, qui la porta à sa mère.
+MAT 14:12	Les disciples de Jean vinrent prendre son corps, et l’ensevelirent. Et ils allèrent l’annoncer à Jésus.
+MRK 6:17	Car Hérode lui-même avait fait arrêter Jean, et l’avait fait lier en prison, à cause d’Hérodias, femme de Philippe, son frère, parce qu’il l’avait épousée,
+MRK 6:18	et que Jean lui disait: Il ne t’est pas permis d’avoir la femme de ton frère.
+MRK 6:19	Hérodias était irritée contre Jean, et voulait le faire mourir.
+MRK 6:20	Mais elle ne le pouvait; car Hérode craignait Jean, le connaissant pour un homme juste et saint; il le protégeait, et, après l’avoir entendu, il était souvent perplexe, et l’écoutait avec plaisir.
+MRK 6:21	Cependant, un jour propice arriva, lorsque Hérode, à l’anniversaire de sa naissance, donna un festin à ses grands, aux chefs militaires et aux principaux de la Galilée.
+MRK 6:22	La fille d’Hérodias entra dans la salle; elle dansa, et plut à Hérode et à ses convives. Le roi dit à la jeune fille: Demande-moi ce que tu voudras, et je te le donnerai.
+MRK 6:23	Il ajouta avec serment: Ce que tu me demanderas, je te le donnerai, fût-ce la moitié de mon royaume.
+MRK 6:24	Étant sortie, elle dit à sa mère: Que demanderai-je? Et sa mère répondit: La tête de Jean-Baptiste.
+MRK 6:25	Elle s’empressa de rentrer aussitôt vers le roi, et lui fit cette demande: Je veux que tu me donnes à l’instant, sur un plat, la tête de Jean-Baptiste.
+MRK 6:26	Le roi fut attristé; mais, à cause de ses serments et des convives, il ne voulut pas lui faire un refus.
+MRK 6:27	Il envoya sur-le-champ un garde, avec ordre d’apporter la tête de Jean-Baptiste.
+MRK 6:28	Le garde alla décapiter Jean dans la prison, et apporta la tête sur un plat. Il la donna à la jeune fille, et la jeune fille la donna à sa mère.
+MRK 6:29	Les disciples de Jean, ayant appris cela, vinrent prendre son corps, et le mirent dans un sépulcre.

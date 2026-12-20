@@ -1,0 +1,79 @@
+# E3, passage source
+# episode : rang 7, notation Iconclass 73D31
+# version : King James Version, texte standard de 1769 (en), eBible.org mis à jour le 2026-11-15 (eng-kjv, avec Apocryphes)
+# passage : Matthew 26:36-56 ; Mark 14:32-52 ; Luke 22:39-53 ; John 18:1-12
+# source : https://ebible.org/Scriptures/eng-kjv_usfm.zip
+# licence : Domaine public (déclaré par eBible.org) ; lettres patentes de la Couronne au Royaume-Uni : droit d'imprimer réservé à Cambridge UP, Oxford UP et Collins, sans effet hors du Royaume-Uni
+# page de licence : https://ebible.org/eng-kjv/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 26:36	Then cometh Jesus with them unto a place called Gethsemane, and saith unto the disciples, Sit ye here, while I go and pray yonder.
+MAT 26:37	And he took with him Peter and the two sons of Zebedee, and began to be sorrowful and very heavy.
+MAT 26:38	Then saith he unto them, My soul is exceeding sorrowful, even unto death: tarry ye here, and watch with me.
+MAT 26:39	And he went a little further, and fell on his face, and prayed, saying, O my Father, if it be possible, let this cup pass from me: nevertheless not as I will, but as thou wilt.
+MAT 26:40	And he cometh unto the disciples, and findeth them asleep, and saith unto Peter, What, could ye not watch with me one hour?
+MAT 26:41	Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak.
+MAT 26:42	He went away again the second time, and prayed, saying, O my Father, if this cup may not pass away from me, except I drink it, thy will be done.
+MAT 26:43	And he came and found them asleep again: for their eyes were heavy.
+MAT 26:44	And he left them, and went away again, and prayed the third time, saying the same words.
+MAT 26:45	Then cometh he to his disciples, and saith unto them, Sleep on now, and take your rest: behold, the hour is at hand, and the Son of man is betrayed into the hands of sinners.
+MAT 26:46	Rise, let us be going: behold, he is at hand that doth betray me.
+MAT 26:47	And while he yet spake, lo, Judas, one of the twelve, came, and with him a great multitude with swords and staves, from the chief priests and elders of the people.
+MAT 26:48	Now he that betrayed him gave them a sign, saying, Whomsoever I shall kiss, that same is he: hold him fast.
+MAT 26:49	And forthwith he came to Jesus, and said, Hail, master; and kissed him.
+MAT 26:50	And Jesus said unto him, Friend, wherefore art thou come? Then came they, and laid hands on Jesus, and took him.
+MAT 26:51	And, behold, one of them which were with Jesus stretched out his hand, and drew his sword, and struck a servant of the high priest’s, and smote off his ear.
+MAT 26:52	Then said Jesus unto him, Put up again thy sword into his place: for all they that take the sword shall perish with the sword.
+MAT 26:53	Thinkest thou that I cannot now pray to my Father, and he shall presently give me more than twelve legions of angels?
+MAT 26:54	But how then shall the scriptures be fulfilled, that thus it must be?
+MAT 26:55	In that same hour said Jesus to the multitudes, Are ye come out as against a thief with swords and staves for to take me? I sat daily with you teaching in the temple, and ye laid no hold on me.
+MAT 26:56	But all this was done, that the scriptures of the prophets might be fulfilled. Then all the disciples forsook him, and fled.
+MRK 14:32	And they came to a place which was named Gethsemane: and he saith to his disciples, Sit ye here, while I shall pray.
+MRK 14:33	And he taketh with him Peter and James and John, and began to be sore amazed, and to be very heavy;
+MRK 14:34	And saith unto them, My soul is exceeding sorrowful unto death: tarry ye here, and watch.
+MRK 14:35	And he went forward a little, and fell on the ground, and prayed that, if it were possible, the hour might pass from him.
+MRK 14:36	And he said, Abba, Father, all things are possible unto thee; take away this cup from me: nevertheless not what I will, but what thou wilt.
+MRK 14:37	And he cometh, and findeth them sleeping, and saith unto Peter, Simon, sleepest thou? couldest not thou watch one hour?
+MRK 14:38	Watch ye and pray, lest ye enter into temptation. The spirit truly is ready, but the flesh is weak.
+MRK 14:39	And again he went away, and prayed, and spake the same words.
+MRK 14:40	And when he returned, he found them asleep again, (for their eyes were heavy,) neither wist they what to answer him.
+MRK 14:41	And he cometh the third time, and saith unto them, Sleep on now, and take your rest: it is enough, the hour is come; behold, the Son of man is betrayed into the hands of sinners.
+MRK 14:42	Rise up, let us go; lo, he that betrayeth me is at hand.
+MRK 14:43	And immediately, while he yet spake, cometh Judas, one of the twelve, and with him a great multitude with swords and staves, from the chief priests and the scribes and the elders.
+MRK 14:44	And he that betrayed him had given them a token, saying, Whomsoever I shall kiss, that same is he; take him, and lead him away safely.
+MRK 14:45	And as soon as he was come, he goeth straightway to him, and saith, Master, master; and kissed him.
+MRK 14:46	And they laid their hands on him, and took him.
+MRK 14:47	And one of them that stood by drew a sword, and smote a servant of the high priest, and cut off his ear.
+MRK 14:48	And Jesus answered and said unto them, Are ye come out, as against a thief, with swords and with staves to take me?
+MRK 14:49	I was daily with you in the temple teaching, and ye took me not: but the scriptures must be fulfilled.
+MRK 14:50	And they all forsook him, and fled.
+MRK 14:51	And there followed him a certain young man, having a linen cloth cast about his naked body; and the young men laid hold on him:
+MRK 14:52	And he left the linen cloth, and fled from them naked.
+LUK 22:39	And he came out, and went, as he was wont, to the mount of Olives; and his disciples also followed him.
+LUK 22:40	And when he was at the place, he said unto them, Pray that ye enter not into temptation.
+LUK 22:41	And he was withdrawn from them about a stone’s cast, and kneeled down, and prayed,
+LUK 22:42	Saying, Father, if thou be willing, remove this cup from me: nevertheless not my will, but thine, be done.
+LUK 22:43	And there appeared an angel unto him from heaven, strengthening him.
+LUK 22:44	And being in an agony he prayed more earnestly: and his sweat was as it were great drops of blood falling down to the ground.
+LUK 22:45	And when he rose up from prayer, and was come to his disciples, he found them sleeping for sorrow,
+LUK 22:46	And said unto them, Why sleep ye? rise and pray, lest ye enter into temptation.
+LUK 22:47	And while he yet spake, behold a multitude, and he that was called Judas, one of the twelve, went before them, and drew near unto Jesus to kiss him.
+LUK 22:48	But Jesus said unto him, Judas, betrayest thou the Son of man with a kiss?
+LUK 22:49	When they which were about him saw what would follow, they said unto him, Lord, shall we smite with the sword?
+LUK 22:50	And one of them smote the servant of the high priest, and cut off his right ear.
+LUK 22:51	And Jesus answered and said, Suffer ye thus far. And he touched his ear, and healed him.
+LUK 22:52	Then Jesus said unto the chief priests, and captains of the temple, and the elders, which were come to him, Be ye come out, as against a thief, with swords and staves?
+LUK 22:53	When I was daily with you in the temple, ye stretched forth no hands against me: but this is your hour, and the power of darkness.
+JHN 18:1	When Jesus had spoken these words, he went forth with his disciples over the brook Cedron, where was a garden, into the which he entered, and his disciples.
+JHN 18:2	And Judas also, which betrayed him, knew the place: for Jesus ofttimes resorted thither with his disciples.
+JHN 18:3	Judas then, having received a band of men and officers from the chief priests and Pharisees, cometh thither with lanterns and torches and weapons.
+JHN 18:4	Jesus therefore, knowing all things that should come upon him, went forth, and said unto them, Whom seek ye?
+JHN 18:5	They answered him, Jesus of Nazareth. Jesus saith unto them, I am he. And Judas also, which betrayed him, stood with them.
+JHN 18:6	As soon then as he had said unto them, I am he, they went backward, and fell to the ground.
+JHN 18:7	Then asked he them again, Whom seek ye? And they said, Jesus of Nazareth.
+JHN 18:8	Jesus answered, I have told you that I am he: if therefore ye seek me, let these go their way:
+JHN 18:9	That the saying might be fulfilled, which he spake, Of them which thou gavest me have I lost none.
+JHN 18:10	Then Simon Peter having a sword drew it, and smote the high priest’s servant, and cut off his right ear. The servant’s name was Malchus.
+JHN 18:11	Then said Jesus unto Peter, Put up thy sword into the sheath: the cup which my Father hath given me, shall I not drink it?
+JHN 18:12	Then the band and the captain and officers of the Jews took Jesus, and bound him,

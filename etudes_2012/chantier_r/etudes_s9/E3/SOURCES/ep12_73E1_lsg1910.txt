@@ -1,0 +1,60 @@
+# E3, passage source
+# episode : rang 12, notation Iconclass 73E1
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Matthieu 27:62-28:15 ; Marc 16:1-8 ; Luc 24:1-12 ; Jean 20:1-10
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 27:62	Le lendemain, qui était le jour après la préparation, les principaux sacrificateurs et les pharisiens allèrent ensemble auprès de Pilate,
+MAT 27:63	et dirent: Seigneur, nous nous souvenons que cet imposteur a dit, quand il vivait encore: Après trois jours je ressusciterai.
+MAT 27:64	Ordonne donc que le sépulcre soit gardé jusqu’au troisième jour, afin que ses disciples ne viennent pas dérober le corps, et dire au peuple: Il est ressuscité des morts. Cette dernière imposture serait pire que la première.
+MAT 27:65	Pilate leur dit: Vous avez une garde; allez, gardez-le comme vous l’entendrez.
+MAT 27:66	Ils s’en allèrent, et s’assurèrent du sépulcre au moyen de la garde, après avoir scellé la pierre.
+MAT 28:1	Après le sabbat, à l’aube du premier jour de la semaine, Marie de Magdala et l’autre Marie allèrent voir le sépulcre.
+MAT 28:2	Et voici, il y eut un grand tremblement de terre; car un ange du Seigneur descendit du ciel, vint rouler la pierre, et s’assit dessus.
+MAT 28:3	Son aspect était comme l’éclair, et son vêtement blanc comme la neige.
+MAT 28:4	Les gardes tremblèrent de peur, et devinrent comme morts.
+MAT 28:5	Mais l’ange prit la parole, et dit aux femmes: Pour vous, ne craignez pas; car je sais que vous cherchez Jésus qui a été crucifié.
+MAT 28:6	Il n’est point ici; il est ressuscité, comme il l’avait dit. Venez, voyez le lieu où il était couché,
+MAT 28:7	et allez promptement dire à ses disciples qu’il est ressuscité des morts. Et voici, il vous précède en Galilée: c’est là que vous le verrez. Voici, je vous l’ai dit.
+MAT 28:8	Elles s’éloignèrent promptement du sépulcre, avec crainte et avec une grande joie, et elles coururent porter la nouvelle aux disciples.
+MAT 28:9	Et voici, Jésus vint à leur rencontre, et dit: Je vous salue. Elles s’approchèrent pour saisir ses pieds, et elles se prosternèrent devant lui.
+MAT 28:10	Alors Jésus leur dit: Ne craignez pas; allez dire à mes frères de se rendre en Galilée: c’est là qu’ils me verront.
+MAT 28:11	Pendant qu’elles étaient en chemin, quelques hommes de la garde entrèrent dans la ville, et annoncèrent aux principaux sacrificateurs tout ce qui était arrivé.
+MAT 28:12	Ceux-ci, après s’être assemblés avec les anciens et avoir tenu conseil, donnèrent aux soldats une forte somme d’argent,
+MAT 28:13	en disant: Dites: Ses disciples sont venus de nuit le dérober, pendant que nous dormions.
+MAT 28:14	Et si le gouverneur l’apprend, nous l’apaiserons, et nous vous tirerons de peine.
+MAT 28:15	Les soldats prirent l’argent, et suivirent les instructions qui leur furent données. Et ce bruit s’est répandu parmi les Juifs, jusqu’à ce jour.
+MRK 16:1	Lorsque le sabbat fut passé, Marie de Magdala, Marie, mère de Jacques, et Salomé, achetèrent des aromates, afin d’aller embaumer Jésus.
+MRK 16:2	Le premier jour de la semaine, elles se rendirent au sépulcre, de grand matin, comme le soleil venait de se lever.
+MRK 16:3	Elles disaient entre elles: Qui nous roulera la pierre loin de l’entrée du sépulcre?
+MRK 16:4	Et, levant les yeux, elles aperçurent que la pierre, qui était très grande, avait été roulée.
+MRK 16:5	Elles entrèrent dans le sépulcre, virent un jeune homme assis à droite vêtu d’une robe blanche, et elles furent épouvantées.
+MRK 16:6	Il leur dit: Ne vous épouvantez pas; vous cherchez Jésus de Nazareth, qui a été crucifié; il est ressuscité, il n’est point ici; voici le lieu où on l’avait mis.
+MRK 16:7	Mais allez dire à ses disciples et à Pierre qu’il vous précède en Galilée: c’est là que vous le verrez, comme il vous l’a dit.
+MRK 16:8	Elles sortirent du sépulcre et s’enfuirent. La peur et le trouble les avaient saisies; et elles ne dirent rien à personne, à cause de leur effroi.
+LUK 24:1	Le premier jour de la semaine, elles se rendirent au sépulcre de grand matin, portant les aromates qu’elles avaient préparés.
+LUK 24:2	Elles trouvèrent que la pierre avait été roulée de devant le sépulcre;
+LUK 24:3	et, étant entrées, elles ne trouvèrent pas le corps du Seigneur Jésus.
+LUK 24:4	Comme elles ne savaient que penser de cela, voici, deux hommes leur apparurent, en habits resplendissants.
+LUK 24:5	Saisies de frayeur, elles baissèrent le visage contre terre; mais ils leur dirent: Pourquoi cherchez-vous parmi les morts celui qui est vivant?
+LUK 24:6	Il n’est point ici, mais il est ressuscité. Souvenez-vous de quelle manière il vous a parlé, lorsqu’il était encore en Galilée,
+LUK 24:7	et qu’il disait: Il faut que le Fils de l’homme soit livré entre les mains des pécheurs, qu’il soit crucifié, et qu’il ressuscite le troisième jour.
+LUK 24:8	Et elles se ressouvinrent des paroles de Jésus.
+LUK 24:9	A leur retour du sépulcre, elles annoncèrent toutes ces choses aux onze, et à tous les autres.
+LUK 24:10	Celles qui dirent ces choses aux apôtres étaient Marie de Magdala, Jeanne, Marie, mère de Jacques, et les autres qui étaient avec elles.
+LUK 24:11	Ils tinrent ces discours pour des rêveries, et ils ne crurent pas ces femmes.
+LUK 24:12	Mais Pierre se leva, et courut au sépulcre. S’étant baissé, il ne vit que les linges qui étaient à terre; puis il s’en alla chez lui, dans l’étonnement de ce qui était arrivé.
+JHN 20:1	Le premier jour de la semaine, Marie de Magdala se rendit au sépulcre dès le matin, comme il faisait encore obscur; et elle vit que la pierre était ôtée du sépulcre.
+JHN 20:2	Elle courut vers Simon Pierre et vers l’autre disciple que Jésus aimait, et leur dit: Ils ont enlevé du sépulcre le Seigneur, et nous ne savons où ils l’ont mis.
+JHN 20:3	Pierre et l’autre disciple sortirent, et allèrent au sépulcre.
+JHN 20:4	Ils couraient tous deux ensemble. Mais l’autre disciple courut plus vite que Pierre, et arriva le premier au sépulcre;
+JHN 20:5	s’étant baissé, il vit les bandes qui étaient à terre, cependant il n’entra pas.
+JHN 20:6	Simon Pierre, qui le suivait, arriva et entra dans le sépulcre; il vit les bandes qui étaient à terre,
+JHN 20:7	et le linge qu’on avait mis sur la tête de Jésus, non pas avec les bandes, mais plié dans un lieu à part.
+JHN 20:8	Alors l’autre disciple, qui était arrivé le premier au sépulcre, entra aussi; et il vit, et il crut.
+JHN 20:9	Car ils ne comprenaient pas encore que, selon l’Écriture, Jésus devait ressusciter des morts.
+JHN 20:10	Et les disciples s’en retournèrent chez eux.

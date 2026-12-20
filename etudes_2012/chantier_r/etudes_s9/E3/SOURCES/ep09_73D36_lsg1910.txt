@@ -1,0 +1,26 @@
+# E3, passage source
+# episode : rang 9, notation Iconclass 73D36
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Jean 19:1-16
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+JHN 19:1	Alors Pilate prit Jésus, et le fit battre de verges.
+JHN 19:2	Les soldats tressèrent une couronne d’épines qu’ils posèrent sur sa tête, et ils le revêtirent d’un manteau de pourpre; puis, s’approchant de lui,
+JHN 19:3	ils disaient: Salut, roi des Juifs! Et ils lui donnaient des soufflets.
+JHN 19:4	Pilate sortit de nouveau, et dit aux Juifs: Voici, je vous l’amène dehors, afin que vous sachiez que je ne trouve en lui aucun crime.
+JHN 19:5	Jésus sortit donc, portant la couronne d’épines et le manteau de pourpre. Et Pilate leur dit: Voici l’homme.
+JHN 19:6	Lorsque les principaux sacrificateurs et les huissiers le virent, ils s’écrièrent: Crucifie! Crucifie! Pilate leur dit: Prenez-le vous-mêmes, et crucifiez-le; car moi, je ne trouve point de crime en lui.
+JHN 19:7	Les Juifs lui répondirent: Nous avons une loi; et, selon notre loi, il doit mourir, parce qu’il s’est fait Fils de Dieu.
+JHN 19:8	Quand Pilate entendit cette parole, sa frayeur augmenta.
+JHN 19:9	Il rentra dans le prétoire, et il dit à Jésus: D’où es-tu? Mais Jésus ne lui donna point de réponse.
+JHN 19:10	Pilate lui dit: Est-ce à moi que tu ne parles pas? Ne sais-tu pas que j’ai le pouvoir de te crucifier, et que j’ai le pouvoir de te relâcher?
+JHN 19:11	Jésus répondit: Tu n’aurais sur moi aucun pouvoir, s’il ne t’avait été donné d’en haut. C’est pourquoi celui qui me livre à toi commet un plus grand péché.
+JHN 19:12	Dès ce moment, Pilate cherchait à le relâcher. Mais les Juifs criaient: Si tu le relâches, tu n’es pas ami de César. Quiconque se fait roi se déclare contre César.
+JHN 19:13	Pilate, ayant entendu ces paroles, amena Jésus dehors; et il s’assit sur le tribunal, au lieu appelé le Pavé, et en hébreu Gabbatha.
+JHN 19:14	C’était la préparation de la Pâque, et environ la sixième heure. Pilate dit aux Juifs: Voici votre roi.
+JHN 19:15	Mais ils s’écrièrent: Ote, ôte, crucifie-le! Pilate leur dit: Crucifierai-je votre roi? Les principaux sacrificateurs répondirent: Nous n’avons de roi que César.
+JHN 19:16	Alors il le leur livra pour être crucifié. Ils prirent donc Jésus, et l’emmenèrent.

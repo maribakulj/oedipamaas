@@ -1,0 +1,19 @@
+# E3, passage source
+# episode : rang 17, notation Iconclass 92B423
+# version : Ovide, Les Métamorphoses, traduction de MM. Louis Puget, Th. Guiard, Chevriau et Fouquier, dans Ovide, Œuvres complètes, texte établi par Désiré Nisard (Paris, Firmin-Didot, 1850), transcription Wikisource
+# passage : Ovide, Métamorphoses (trad. Nisard 1850), livre 4, phrases 5.2 à 5.9
+# source : https://fr.wikisource.org/wiki/Les_M%C3%A9tamorphoses_(Ovide,_Nisard)
+# licence : Traduction de 1850 (domaine public ; dates de décès des traducteurs non vérifiées) ; transcription Wikisource : CC BY-SA 4.0 (rightsinfo de fr.wikisource.org)
+# page de licence : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+# date de recuperation : 2026-12-20
+# modifications : texte pris dans le rendu HTML de Wikisource ; appels de note et notes de fin retirés ; découpage en phrases par règle automatique (indices [paragraphe.phrase]) ; prose sans numérotation des vers : le passage est cadré d'après le contenu du passage latin (peut le déborder d'une phrase)
+# attribution : transcription Wikisource (contributeurs de fr.wikisource.org), CC BY-SA 4.0 ; redistribution sous la même licence
+# ---
+[5.2] Ce dieu, dit-on, fut le premier témoin du commerce adultère de Vénus et de Mars ; c’est lui qui le premier voit tout dans le monde.
+[5.3] Indigné de ce crime, il découvre au fils de Junon la honte de son lit, et le lieu qui en est le théâtre.
+[5.4] À cette nouvelle, le dieu consterné laisse tomber le fer que travaille sa main.
+[5.5] Il façonne aussitôt de légères chaînes d’airain, et sa lime les réduit en filets imperceptibles à l’œil ; ils ne le cèdent en finesse ni au tissu le plus délié, ni à la toile qu’Arachné suspend à de vieux toits.
+[5.6] Il en combine avec art les ressorts qui doivent obéir aux moindres mouvements, et, d’une main adroite, il les tend autour du lit des deux amants.
+[5.7] À peine Vénus et son complice sont-ils réunis dans la même couche, que Vulcain les surprend, les enveloppe de ces liens fabriqués avec un art nouveau, et les enchaîne au milieu de leurs embrassements.
+[5.8] Le dieu de Lemnos ouvre aussitôt les portes d’ivoire de son palais, et fait entrer les dieux : les amants paraissent dans les bras l’un de l’autre, enchaînés et confus : un de ces dieux, dans sa joyeuse humeur, osa souhaiter la même honte au même prix.
+[5.9] Les immortels rirent de cette aventure, et longtemps elle servit d’entretien à la céleste cour.

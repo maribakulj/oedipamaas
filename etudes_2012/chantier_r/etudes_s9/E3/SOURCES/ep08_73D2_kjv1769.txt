@@ -1,0 +1,128 @@
+# E3, passage source
+# episode : rang 8, notation Iconclass 73D2
+# version : King James Version, texte standard de 1769 (en), eBible.org mis à jour le 2026-11-15 (eng-kjv, avec Apocryphes)
+# passage : Matthew 26:14-35 ; Mark 14:10-31 ; Luke 22:3-38 ; John 13:1-38
+# source : https://ebible.org/Scriptures/eng-kjv_usfm.zip
+# licence : Domaine public (déclaré par eBible.org) ; lettres patentes de la Couronne au Royaume-Uni : droit d'imprimer réservé à Cambridge UP, Oxford UP et Collins, sans effet hors du Royaume-Uni
+# page de licence : https://ebible.org/eng-kjv/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 26:14	Then one of the twelve, called Judas Iscariot, went unto the chief priests,
+MAT 26:15	And said unto them, What will ye give me, and I will deliver him unto you? And they covenanted with him for thirty pieces of silver.
+MAT 26:16	And from that time he sought opportunity to betray him.
+MAT 26:17	Now the first day of the feast of unleavened bread the disciples came to Jesus, saying unto him, Where wilt thou that we prepare for thee to eat the passover?
+MAT 26:18	And he said, Go into the city to such a man, and say unto him, The Master saith, My time is at hand; I will keep the passover at thy house with my disciples.
+MAT 26:19	And the disciples did as Jesus had appointed them; and they made ready the passover.
+MAT 26:20	Now when the even was come, he sat down with the twelve.
+MAT 26:21	And as they did eat, he said, Verily I say unto you, that one of you shall betray me.
+MAT 26:22	And they were exceeding sorrowful, and began every one of them to say unto him, Lord, is it I?
+MAT 26:23	And he answered and said, He that dippeth his hand with me in the dish, the same shall betray me.
+MAT 26:24	The Son of man goeth as it is written of him: but woe unto that man by whom the Son of man is betrayed! it had been good for that man if he had not been born.
+MAT 26:25	Then Judas, which betrayed him, answered and said, Master, is it I? He said unto him, Thou hast said.
+MAT 26:26	And as they were eating, Jesus took bread, and blessed it, and brake it, and gave it to the disciples, and said, Take, eat; this is my body.
+MAT 26:27	And he took the cup, and gave thanks, and gave it to them, saying, Drink ye all of it;
+MAT 26:28	For this is my blood of the new testament, which is shed for many for the remission of sins.
+MAT 26:29	But I say unto you, I will not drink henceforth of this fruit of the vine, until that day when I drink it new with you in my Father’s kingdom.
+MAT 26:30	And when they had sung an hymn, they went out into the mount of Olives.
+MAT 26:31	Then saith Jesus unto them, All ye shall be offended because of me this night: for it is written, I will smite the shepherd, and the sheep of the flock shall be scattered abroad.
+MAT 26:32	But after I am risen again, I will go before you into Galilee.
+MAT 26:33	Peter answered and said unto him, Though all men shall be offended because of thee, yet will I never be offended.
+MAT 26:34	Jesus said unto him, Verily I say unto thee, That this night, before the cock crow, thou shalt deny me thrice.
+MAT 26:35	Peter said unto him, Though I should die with thee, yet will I not deny thee. Likewise also said all the disciples.
+MRK 14:10	And Judas Iscariot, one of the twelve, went unto the chief priests, to betray him unto them.
+MRK 14:11	And when they heard it, they were glad, and promised to give him money. And he sought how he might conveniently betray him.
+MRK 14:12	And the first day of unleavened bread, when they killed the passover, his disciples said unto him, Where wilt thou that we go and prepare that thou mayest eat the passover?
+MRK 14:13	And he sendeth forth two of his disciples, and saith unto them, Go ye into the city, and there shall meet you a man bearing a pitcher of water: follow him.
+MRK 14:14	And wheresoever he shall go in, say ye to the goodman of the house, The Master saith, Where is the guestchamber, where I shall eat the passover with my disciples?
+MRK 14:15	And he will shew you a large upper room furnished and prepared: there make ready for us.
+MRK 14:16	And his disciples went forth, and came into the city, and found as he had said unto them: and they made ready the passover.
+MRK 14:17	And in the evening he cometh with the twelve.
+MRK 14:18	And as they sat and did eat, Jesus said, Verily I say unto you, One of you which eateth with me shall betray me.
+MRK 14:19	And they began to be sorrowful, and to say unto him one by one, Is it I? and another said, Is it I?
+MRK 14:20	And he answered and said unto them, It is one of the twelve, that dippeth with me in the dish.
+MRK 14:21	The Son of man indeed goeth, as it is written of him: but woe to that man by whom the Son of man is betrayed! good were it for that man if he had never been born.
+MRK 14:22	And as they did eat, Jesus took bread, and blessed, and brake it, and gave to them, and said, Take, eat: this is my body.
+MRK 14:23	And he took the cup, and when he had given thanks, he gave it to them: and they all drank of it.
+MRK 14:24	And he said unto them, This is my blood of the new testament, which is shed for many.
+MRK 14:25	Verily I say unto you, I will drink no more of the fruit of the vine, until that day that I drink it new in the kingdom of God.
+MRK 14:26	And when they had sung an hymn, they went out into the mount of Olives.
+MRK 14:27	And Jesus saith unto them, All ye shall be offended because of me this night: for it is written, I will smite the shepherd, and the sheep shall be scattered.
+MRK 14:28	But after that I am risen, I will go before you into Galilee.
+MRK 14:29	But Peter said unto him, Although all shall be offended, yet will not I.
+MRK 14:30	And Jesus saith unto him, Verily I say unto thee, That this day, even in this night, before the cock crow twice, thou shalt deny me thrice.
+MRK 14:31	But he spake the more vehemently, If I should die with thee, I will not deny thee in any wise. Likewise also said they all.
+LUK 22:3	Then entered Satan into Judas surnamed Iscariot, being of the number of the twelve.
+LUK 22:4	And he went his way, and communed with the chief priests and captains, how he might betray him unto them.
+LUK 22:5	And they were glad, and covenanted to give him money.
+LUK 22:6	And he promised, and sought opportunity to betray him unto them in the absence of the multitude.
+LUK 22:7	Then came the day of unleavened bread, when the passover must be killed.
+LUK 22:8	And he sent Peter and John, saying, Go and prepare us the passover, that we may eat.
+LUK 22:9	And they said unto him, Where wilt thou that we prepare?
+LUK 22:10	And he said unto them, Behold, when ye are entered into the city, there shall a man meet you, bearing a pitcher of water; follow him into the house where he entereth in.
+LUK 22:11	And ye shall say unto the goodman of the house, The Master saith unto thee, Where is the guestchamber, where I shall eat the passover with my disciples?
+LUK 22:12	And he shall shew you a large upper room furnished: there make ready.
+LUK 22:13	And they went, and found as he had said unto them: and they made ready the passover.
+LUK 22:14	And when the hour was come, he sat down, and the twelve apostles with him.
+LUK 22:15	And he said unto them, With desire I have desired to eat this passover with you before I suffer:
+LUK 22:16	For I say unto you, I will not any more eat thereof, until it be fulfilled in the kingdom of God.
+LUK 22:17	And he took the cup, and gave thanks, and said, Take this, and divide it among yourselves:
+LUK 22:18	For I say unto you, I will not drink of the fruit of the vine, until the kingdom of God shall come.
+LUK 22:19	And he took bread, and gave thanks, and brake it, and gave unto them, saying, This is my body which is given for you: this do in remembrance of me.
+LUK 22:20	Likewise also the cup after supper, saying, This cup is the new testament in my blood, which is shed for you.
+LUK 22:21	But, behold, the hand of him that betrayeth me is with me on the table.
+LUK 22:22	And truly the Son of man goeth, as it was determined: but woe unto that man by whom he is betrayed!
+LUK 22:23	And they began to enquire among themselves, which of them it was that should do this thing.
+LUK 22:24	And there was also a strife among them, which of them should be accounted the greatest.
+LUK 22:25	And he said unto them, The kings of the Gentiles exercise lordship over them; and they that exercise authority upon them are called benefactors.
+LUK 22:26	But ye shall not be so: but he that is greatest among you, let him be as the younger; and he that is chief, as he that doth serve.
+LUK 22:27	For whether is greater, he that sitteth at meat, or he that serveth? is not he that sitteth at meat? but I am among you as he that serveth.
+LUK 22:28	Ye are they which have continued with me in my temptations.
+LUK 22:29	And I appoint unto you a kingdom, as my Father hath appointed unto me;
+LUK 22:30	That ye may eat and drink at my table in my kingdom, and sit on thrones judging the twelve tribes of Israel.
+LUK 22:31	And the Lord said, Simon, Simon, behold, Satan hath desired to have you, that he may sift you as wheat:
+LUK 22:32	But I have prayed for thee, that thy faith fail not: and when thou art converted, strengthen thy brethren.
+LUK 22:33	And he said unto him, Lord, I am ready to go with thee, both into prison, and to death.
+LUK 22:34	And he said, I tell thee, Peter, the cock shall not crow this day, before that thou shalt thrice deny that thou knowest me.
+LUK 22:35	And he said unto them, When I sent you without purse, and scrip, and shoes, lacked ye any thing? And they said, Nothing.
+LUK 22:36	Then said he unto them, But now, he that hath a purse, let him take it, and likewise his scrip: and he that hath no sword, let him sell his garment, and buy one.
+LUK 22:37	For I say unto you, that this that is written must yet be accomplished in me, And he was reckoned among the transgressors: for the things concerning me have an end.
+LUK 22:38	And they said, Lord, behold, here are two swords. And he said unto them, It is enough.
+JHN 13:1	Now before the feast of the passover, when Jesus knew that his hour was come that he should depart out of this world unto the Father, having loved his own which were in the world, he loved them unto the end.
+JHN 13:2	And supper being ended, the devil having now put into the heart of Judas Iscariot, Simon’s son, to betray him;
+JHN 13:3	Jesus knowing that the Father had given all things into his hands, and that he was come from God, and went to God;
+JHN 13:4	He riseth from supper, and laid aside his garments; and took a towel, and girded himself.
+JHN 13:5	After that he poureth water into a bason, and began to wash the disciples’ feet, and to wipe them with the towel wherewith he was girded.
+JHN 13:6	Then cometh he to Simon Peter: and Peter saith unto him, Lord, dost thou wash my feet?
+JHN 13:7	Jesus answered and said unto him, What I do thou knowest not now; but thou shalt know hereafter.
+JHN 13:8	Peter saith unto him, Thou shalt never wash my feet. Jesus answered him, If I wash thee not, thou hast no part with me.
+JHN 13:9	Simon Peter saith unto him, Lord, not my feet only, but also my hands and my head.
+JHN 13:10	Jesus saith to him, He that is washed needeth not save to wash his feet, but is clean every whit: and ye are clean, but not all.
+JHN 13:11	For he knew who should betray him; therefore said he, Ye are not all clean.
+JHN 13:12	So after he had washed their feet, and had taken his garments, and was set down again, he said unto them, Know ye what I have done to you?
+JHN 13:13	Ye call me Master and Lord: and ye say well; for so I am.
+JHN 13:14	If I then, your Lord and Master, have washed your feet; ye also ought to wash one another’s feet.
+JHN 13:15	For I have given you an example, that ye should do as I have done to you.
+JHN 13:16	Verily, verily, I say unto you, The servant is not greater than his lord; neither he that is sent greater than he that sent him.
+JHN 13:17	If ye know these things, happy are ye if ye do them.
+JHN 13:18	I speak not of you all: I know whom I have chosen: but that the scripture may be fulfilled, He that eateth bread with me hath lifted up his heel against me.
+JHN 13:19	Now I tell you before it come, that, when it is come to pass, ye may believe that I am he.
+JHN 13:20	Verily, verily, I say unto you, He that receiveth whomsoever I send receiveth me; and he that receiveth me receiveth him that sent me.
+JHN 13:21	When Jesus had thus said, he was troubled in spirit, and testified, and said, Verily, verily, I say unto you, that one of you shall betray me.
+JHN 13:22	Then the disciples looked one on another, doubting of whom he spake.
+JHN 13:23	Now there was leaning on Jesus’ bosom one of his disciples, whom Jesus loved.
+JHN 13:24	Simon Peter therefore beckoned to him, that he should ask who it should be of whom he spake.
+JHN 13:25	He then lying on Jesus’ breast saith unto him, Lord, who is it?
+JHN 13:26	Jesus answered, He it is, to whom I shall give a sop, when I have dipped it. And when he had dipped the sop, he gave it to Judas Iscariot, the son of Simon.
+JHN 13:27	And after the sop Satan entered into him. Then said Jesus unto him, That thou doest, do quickly.
+JHN 13:28	Now no man at the table knew for what intent he spake this unto him.
+JHN 13:29	For some of them thought, because Judas had the bag, that Jesus had said unto him, Buy those things that we have need of against the feast; or, that he should give something to the poor.
+JHN 13:30	He then having received the sop went immediately out: and it was night.
+JHN 13:31	Therefore, when he was gone out, Jesus said, Now is the Son of man glorified, and God is glorified in him.
+JHN 13:32	If God be glorified in him, God shall also glorify him in himself, and shall straightway glorify him.
+JHN 13:33	Little children, yet a little while I am with you. Ye shall seek me: and as I said unto the Jews, Whither I go, ye cannot come; so now I say to you.
+JHN 13:34	A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.
+JHN 13:35	By this shall all men know that ye are my disciples, if ye have love one to another.
+JHN 13:36	Simon Peter said unto him, Lord, whither goest thou? Jesus answered him, Whither I go, thou canst not follow me now; but thou shalt follow me afterwards.
+JHN 13:37	Peter said unto him, Lord, why cannot I follow thee now? I will lay down my life for thy sake.
+JHN 13:38	Jesus answered him, Wilt thou lay down thy life for my sake? Verily, verily, I say unto thee, The cock shall not crow, till thou hast denied me thrice.

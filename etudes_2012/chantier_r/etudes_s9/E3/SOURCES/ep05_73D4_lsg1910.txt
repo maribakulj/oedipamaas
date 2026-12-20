@@ -1,0 +1,26 @@
+# E3, passage source
+# episode : rang 5, notation Iconclass 73D4
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Matthieu 27:31-33 ; Marc 15:20-22 ; Luc 23:26-33 ; Jean 19:16-17
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 27:31	Après s’être ainsi moqués de lui, ils lui ôtèrent le manteau, lui remirent ses vêtements, et l’emmenèrent pour le crucifier.
+MAT 27:32	Lorsqu’ils sortirent, ils rencontrèrent un homme de Cyrène, appelé Simon, et ils le forcèrent à porter la croix de Jésus.
+MAT 27:33	Arrivés au lieu nommé Golgotha, ce qui signifie lieu du crâne,
+MRK 15:20	Après s’être ainsi moqués de lui, ils lui ôtèrent la pourpre, lui remirent ses vêtements, et l’emmenèrent pour le crucifier.
+MRK 15:21	Ils forcèrent à porter la croix de Jésus un passant qui revenait des champs, Simon de Cyrène, père d’Alexandre et de Rufus;
+MRK 15:22	et ils conduisirent Jésus au lieu nommé Golgotha, ce qui signifie lieu du crâne.
+LUK 23:26	Comme ils l’emmenaient, ils prirent un certain Simon de Cyrène, qui revenait des champs, et ils le chargèrent de la croix, pour qu’il la porte derrière Jésus.
+LUK 23:27	Il était suivi d’une grande multitude des gens du peuple, et de femmes qui se frappaient la poitrine et se lamentaient sur lui.
+LUK 23:28	Jésus se tourna vers elles, et dit: Filles de Jérusalem, ne pleurez pas sur moi; mais pleurez sur vous et sur vos enfants.
+LUK 23:29	Car voici, des jours viendront où l’on dira: Heureuses les stériles, heureuses les entrailles qui n’ont point enfanté, et les mamelles qui n’ont point allaité!
+LUK 23:30	Alors ils se mettront à dire aux montagnes: Tombez sur nous! Et aux collines: Couvrez-nous!
+LUK 23:31	Car, si l’on fait ces choses au bois vert, qu’arrivera-t-il au bois sec?
+LUK 23:32	On conduisait en même temps deux malfaiteurs, qui devaient être mis à mort avec Jésus.
+LUK 23:33	Lorsqu’ils furent arrivés au lieu appelé Crâne, ils le crucifièrent là, ainsi que les deux malfaiteurs, l’un à droite, l’autre à gauche.
+JHN 19:16	Alors il le leur livra pour être crucifié. Ils prirent donc Jésus, et l’emmenèrent.
+JHN 19:17	Jésus, portant sa croix, arriva au lieu du crâne, qui se nomme en hébreu Golgotha.

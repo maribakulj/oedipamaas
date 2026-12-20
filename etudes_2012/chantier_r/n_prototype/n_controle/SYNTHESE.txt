@@ -1,0 +1,24 @@
+Contrôle indépendant de N (échantillon de 240 faits sur 4 541) — annotateur sémantique
+
+Tirage : random.Random("n_controle_2012"), 12 faits par épisode, épisodes pris dans l'ordre ep01..ep20 des noms de fichiers de SOURCES (même instance de générateur, enchaînée d'un épisode à l'autre), ids de l'épisode triés puis mélangés (rng.shuffle), 12 premiers. Script : tirage.py ; ids : TIRAGE.txt (écrit avant tout jugement).
+Jugement : d'après le seul passage de la version du fait ; les faits voisins (même épisode et version) n'ont servi qu'à résoudre les identifiants d'événements (e1, e2...).
+
+Comptes : fidele 236, infidele 4, indetermine 0.
+Taux de fidélité : 236/240 = 98,3 % ; intervalle de Wilson à 95 % : [95,8 % ; 99,4 %].
+Motifs des 4 infidèles : autre 2, identite 1, accomplissement 1.
+  - N73D71-lsg1910-011 (autre, mineur) : role(e1, theme, jesus) alors que le passage demande « le corps de Jésus ».
+  - N71A4-kjv1769-038 (autre) : ordre(e1, e2) place la question du serpent avant l'interdiction divine, que le passage donne comme antérieure (« God hath said »).
+  - N73D2-lsg1910-081 (identite) : ordre(e14, e15) ; e15 est ancré en Lc 22:3, l'ordre cité vient de Jn 13:27 ; l'identité des deux « entrées de Satan » (harmonisation) n'est pas dite.
+  - N96A1821-ovide_en_more1922-040 (accomplissement, doute) : accompli tiré de « I will relate » (futur, donc annonce selon le schéma) ; le récit est exécuté dans la suite du passage, d'où le doute. Les trois versions de e11 portent le même accompli (je n'ai jugé que celle-ci).
+Épisodes les plus touchés : aucun ne ressort (un infidèle chacun pour 73D71, 73D2, 71A4 et 96A1821 ; 16 épisodes à 0). Les effectifs sont trop faibles pour classer les épisodes. Par version : 3 en kjv/lsg (sur 144), 1 en ovide (sur 96).
+
+Point demandé : accomplissement(_, accompli) présumé d'un nom d'épisode ?
+  Sur 52 faits `accomplissement` de l'échantillon : 46 accompli, 3 annonce, 2 indetermine, 1 non_accompli. Aucun accompli n'est tiré du nom de l'épisode : chacun repose sur un verbe narré au passé ou au présent narratif dans le passage. Les événements non advenus ou seulement voulus (Jn 19:9 « ne lui donna point de réponse », « would have said », contrefactuel de Nisard 5.16, Lc 24:3 « found not », Gn 3:5, Mt 2:8, requête « Père, pardonne-leur ») sont bien rendus par non_accompli, tente, annonce ou indetermine. Seule exception : le cas More-040 ci-dessus (futur lu comme accompli).
+
+Remarques de méthode (non comptées comme infidélités) :
+  - Étiquettes descriptives de groupe (« captors », « crowd », « band ») : sujet « ils » sans antécédent dans le passage ; l'identité entre les « ils » de plusieurs évangiles n'est pas dite mais n'est pas non plus affirmée par le terme.
+  - Rôles « agent » donnés à des expérienceurs ou à des actions involontaires (Iphis qui s'enflamme, Vulcain dont l'ouvrage échappe) : le vocabulaire n'a pas d'autre rôle, jugé admissible.
+  - Citations parfois plus faibles que le fait (Lat. Mét. X, 721 pour la mort d'Adonis ; Mt 26:46 pour betray) : le passage entier soutient le fait, la citation seule non.
+  - Les harmonisations d'évangiles (un seul e_n pour plusieurs évangiles) sont la source typique d'erreurs d'identité ; une seule trouvée dans l'échantillon.
+Limites : jugement par un seul annotateur, sans second avis ; l'échantillon couvre ~5 % des faits ; le taux est un taux de fidélité au passage, pas de justesse de l'événement ou de l'Iconclass.
+Fichiers : TIRAGE.txt, CONTROLE.jsonl (240 lignes), SYNTHESE.txt dans /home/user/brouillons/n_controle/ (scripts tirage.py, extrait.py, fin.py ; brouillons j01..j12.txt).

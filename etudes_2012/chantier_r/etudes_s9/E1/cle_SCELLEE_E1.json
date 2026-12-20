@@ -1,0 +1,421 @@
+{
+ "avertissement": "CLÉ SCELLÉE : ne pas communiquer aux annotateurs ; classe et preuve de chaque item",
+ "graine": "E1-2026-12-20-jugement",
+ "items": {
+  "E1-0001": {
+   "document": "B041",
+   "notation": "44G5111",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_1,assassinat)",
+     "genre_requete": "scene",
+     "mot": "sang",
+     "chaine": [
+      100221178,
+      100220522
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": null,
+   "sources": [
+    {
+     "fichier": "cas_developpement",
+     "id": "oedipe-jocaste-F4.fr",
+     "cas": "oedipe-jocaste-F4",
+     "famille": "F4"
+    }
+   ]
+  },
+  "E1-0002": {
+   "document": "sonde_S03",
+   "notation": "71C131",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_2,sacrifice)",
+     "genre_requete": "scene",
+     "mot": "sacrifice",
+     "chaine": [
+      100130846
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": null,
+   "sources": [
+    {
+     "fichier": "sondes_developpement",
+     "id": "S03"
+    }
+   ]
+  },
+  "E1-0003": {
+   "document": "B061",
+   "notation": "44G5111",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_1,assassinat)",
+     "genre_requete": "scene",
+     "mot": "sang",
+     "chaine": [
+      100221178,
+      100220522
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": "hors_etalon",
+   "sources": [
+    {
+     "fichier": "cas_v1_1_developpement",
+     "id": "oedipe-jocaste-F4.fr",
+     "cas": "oedipe-jocaste-F4",
+     "famille": "F4"
+    }
+   ]
+  },
+  "E1-0004": {
+   "document": "sonde_S03",
+   "notation": "43C1131",
+   "classe": "ii",
+   "classes_preuves": [
+    "ii"
+   ],
+   "statut": "conditionnel",
+   "i": [],
+   "ii": [
+    {
+     "atome": "type(kill)",
+     "mot": "sacrifice",
+     "chaine": [
+      100227595,
+      100219012
+     ],
+     "liste": "nom"
+    }
+   ],
+   "jugement_developpement": null,
+   "sources": [
+    {
+     "fichier": "sondes_developpement",
+     "id": "S03"
+    }
+   ]
+  },
+  "E1-0005": {
+   "document": "B032",
+   "notation": "11L541411",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_1,death)",
+     "genre_requete": "scene",
+     "mot": "end",
+     "chaine": [
+      114562960
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": "hors_etalon",
+   "sources": [
+    {
+     "fichier": "cas_developpement",
+     "id": "noces-cana-F3.en",
+     "cas": "noces-cana-F3",
+     "famille": "F3"
+    },
+    {
+     "fichier": "cas_v1_1_developpement",
+     "id": "noces-cana-F3.en",
+     "cas": "noces-cana-F3",
+     "famille": "F3"
+    }
+   ]
+  },
+  "E1-0006": {
+   "document": "B032",
+   "notation": "31F27",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_1,death)",
+     "genre_requete": "scene",
+     "mot": "end",
+     "chaine": [
+      114562960
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": "hors_etalon",
+   "sources": [
+    {
+     "fichier": "cas_developpement",
+     "id": "noces-cana-F3.en",
+     "cas": "noces-cana-F3",
+     "famille": "F3"
+    },
+    {
+     "fichier": "cas_v1_1_developpement",
+     "id": "noces-cana-F3.en",
+     "cas": "noces-cana-F3",
+     "famille": "F3"
+    }
+   ]
+  },
+  "E1-0007": {
+   "document": "B058",
+   "notation": "31E1",
+   "classe": "ii",
+   "classes_preuves": [
+    "ii"
+   ],
+   "statut": "conditionnel",
+   "i": [],
+   "ii": [
+    {
+     "atome": "evenement(die)",
+     "mot": "fall",
+     "chaine": [
+      202620213,
+      200358431
+     ],
+     "liste": "verbe"
+    }
+   ],
+   "jugement_developpement": "hors_etalon",
+   "sources": [
+    {
+     "fichier": "cas_developpement",
+     "id": "vocation-matthieu-F6.en",
+     "cas": "vocation-matthieu-F6",
+     "famille": "F6"
+    },
+    {
+     "fichier": "cas_v1_1_developpement",
+     "id": "vocation-matthieu-F6.en",
+     "cas": "vocation-matthieu-F6",
+     "famille": "F6"
+    }
+   ]
+  },
+  "E1-0008": {
+   "document": "B051",
+   "notation": "42D4",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_3,mort)",
+     "genre_requete": "scene",
+     "mot": "cadavre",
+     "chaine": [
+      115123362
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": "hors_etalon",
+   "sources": [
+    {
+     "fichier": "cas_developpement",
+     "id": "roue-fortune-F5.fr",
+     "cas": "roue-fortune-F5",
+     "famille": "F5"
+    },
+    {
+     "fichier": "cas_v1_1_developpement",
+     "id": "roue-fortune-F5.fr",
+     "cas": "roue-fortune-F5",
+     "famille": "F5"
+    }
+   ]
+  },
+  "E1-0009": {
+   "document": "B062",
+   "notation": "11L541411",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_1,death)",
+     "genre_requete": "scene",
+     "mot": "rest",
+     "chaine": [
+      113962765,
+      113962498
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": "hors_etalon",
+   "sources": [
+    {
+     "fichier": "cas_v1_1_developpement",
+     "id": "oedipe-jocaste-F4.en",
+     "cas": "oedipe-jocaste-F4",
+     "famille": "F4"
+    }
+   ]
+  },
+  "E1-0010": {
+   "document": "B030",
+   "notation": "31E1",
+   "classe": "ii",
+   "classes_preuves": [
+    "ii"
+   ],
+   "statut": "conditionnel",
+   "i": [],
+   "ii": [
+    {
+     "atome": "evenement(die)",
+     "mot": "fall",
+     "chaine": [
+      202620213,
+      200358431
+     ],
+     "liste": "verbe"
+    }
+   ],
+   "jugement_developpement": "hors_etalon",
+   "sources": [
+    {
+     "fichier": "cas_developpement",
+     "id": "transfiguration-F3.en",
+     "cas": "transfiguration-F3",
+     "famille": "F3"
+    },
+    {
+     "fichier": "cas_v1_1_developpement",
+     "id": "transfiguration-F3.en",
+     "cas": "transfiguration-F3",
+     "famille": "F3"
+    }
+   ]
+  },
+  "E1-0011": {
+   "document": "B062",
+   "notation": "31F27",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_1,death)",
+     "genre_requete": "scene",
+     "mot": "rest",
+     "chaine": [
+      113962765,
+      113962498
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": "hors_etalon",
+   "sources": [
+    {
+     "fichier": "cas_v1_1_developpement",
+     "id": "oedipe-jocaste-F4.en",
+     "cas": "oedipe-jocaste-F4",
+     "famille": "F4"
+    }
+   ]
+  },
+  "E1-0012": {
+   "document": "sonde_S02",
+   "notation": "71C131",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_2,sacrifice)",
+     "genre_requete": "scene",
+     "mot": "sacrifice",
+     "chaine": [
+      100130846
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": null,
+   "sources": [
+    {
+     "fichier": "sondes_developpement",
+     "id": "S02"
+    }
+   ]
+  },
+  "E1-0013": {
+   "document": "B009",
+   "notation": "44G5111",
+   "classe": "i",
+   "classes_preuves": [
+    "i"
+   ],
+   "statut": "conditionnel",
+   "i": [
+    {
+     "atome": "type(e_1_1,assassinat)",
+     "genre_requete": "scene",
+     "mot": "sang",
+     "chaine": [
+      100221178,
+      100220522
+     ]
+    }
+   ],
+   "ii": [],
+   "jugement_developpement": "hors_etalon",
+   "sources": [
+    {
+     "fichier": "cas_developpement",
+     "id": "mort-cesar-F1.fr",
+     "cas": "mort-cesar-F1",
+     "famille": "F1"
+    },
+    {
+     "fichier": "cas_v1_1_developpement",
+     "id": "mort-cesar-F1.fr",
+     "cas": "mort-cesar-F1",
+     "famille": "F1"
+    }
+   ]
+  }
+ }
+}

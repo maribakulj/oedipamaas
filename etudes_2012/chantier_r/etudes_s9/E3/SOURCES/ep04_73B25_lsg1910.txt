@@ -1,0 +1,23 @@
+# E3, passage source
+# episode : rang 4, notation Iconclass 73B25
+# version : Louis Segond 1910 (fr), texte eBible.org mis à jour le 2026-12-07
+# passage : Luc 2:8-20
+# source : https://ebible.org/Scriptures/fraLSG_usfm.zip
+# licence : Domaine public (déclaré par eBible.org)
+# page de licence : https://ebible.org/fraLSG/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+LUK 2:8	Il y avait, dans cette même contrée, des bergers qui passaient dans les champs les veilles de la nuit pour garder leurs troupeaux.
+LUK 2:9	Et voici, un ange du Seigneur leur apparut, et la gloire du Seigneur resplendit autour d’eux. Ils furent saisis d’une grande frayeur.
+LUK 2:10	Mais l’ange leur dit: Ne craignez point; car je vous annonce une bonne nouvelle, qui sera pour tout le peuple le sujet d’une grande joie:
+LUK 2:11	c’est qu’aujourd’hui, dans la ville de David, il vous est né un Sauveur, qui est le Christ, le Seigneur.
+LUK 2:12	Et voici à quel signe vous le reconnaîtrez: vous trouverez un enfant emmailloté et couché dans une crèche.
+LUK 2:13	Et soudain il se joignit à l’ange une multitude de l’armée céleste, louant Dieu et disant:
+LUK 2:14	Gloire à Dieu dans les lieux très hauts, Et paix sur la terre parmi les hommes qu’il agrée!
+LUK 2:15	Lorsque les anges les eurent quittés pour retourner au ciel, les bergers se dirent les uns aux autres: Allons jusqu’à Bethléhem, et voyons ce qui est arrivé, ce que le Seigneur nous a fait connaître.
+LUK 2:16	Ils y allèrent en hâte, et ils trouvèrent Marie et Joseph, et le petit enfant couché dans la crèche.
+LUK 2:17	Après l’avoir vu, ils racontèrent ce qui leur avait été dit au sujet de ce petit enfant.
+LUK 2:18	Tous ceux qui les entendirent furent dans l’étonnement de ce que leur disaient les bergers.
+LUK 2:19	Marie gardait toutes ces choses, et les repassait dans son cœur.
+LUK 2:20	Et les bergers s’en retournèrent, glorifiant et louant Dieu pour tout ce qu’ils avaient entendu et vu, et qui était conforme à ce qui leur avait été annoncé.

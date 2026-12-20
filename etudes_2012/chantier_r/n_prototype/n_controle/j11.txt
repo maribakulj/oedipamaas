@@ -1,0 +1,25 @@
+N97C1-ovide_fr_nisard1850-001|fidele||
+N97C1-ovide_en_more1922-048|fidele||événement non advenu (would have said), non_accompli posé séparément
+N92B423-ovide_en_more1922-002|fidele||
+N92B423-ovide_fr_nisard1850-033|fidele||« son complice » = Mars, nommé en 5.2
+N92B423-ovide_lat_magnus1892-047|fidele||
+N92B423-ovide_en_more1922-023|fidele||
+N92B423-ovide_en_more1922-027|fidele||
+N92B423-ovide_lat_magnus1892-016|fidele||« excidit » est involontaire (le travail lui échappe) ; rôle agent un peu fort mais admissible ; l'étiquette son-of-juno repose sur le passage (Junonigena)
+N92B423-ovide_en_more1922-036|fidele||
+N92B423-ovide_lat_magnus1892-039|fidele||
+N92B423-ovide_en_more1922-060|fidele||
+N92B423-ovide_lat_magnus1892-032|fidele||l'agent est le mari (arte viri), identifié à Vulcain/fils de Junon dans le passage
+N92B423-ovide_fr_nisard1850-056|fidele||
+N92B423-ovide_lat_magnus1892-063|fidele||
+N96A1821-ovide_en_more1922-073|fidele||
+N96A1821-ovide_fr_nisard1850-028|fidele||
+N96A1821-ovide_en_more1922-042|fidele||agent pour l'éprouvant d'un amour : rôle expérienceur absent du vocabulaire, admissible
+N96A1821-ovide_fr_nisard1850-031|fidele||
+N96A1821-ovide_en_more1922-040|infidele|accomplissement|la citation est « I will relate » (futur/intention, annonce selon la règle du schéma). Le récit est exécuté dans la suite du passage (discours direct), ce qui rend « accompli » défendable : doute écrit, retenu infidèle car l'accompli est déduit du texte qui suit, pas des mots cités
+N96A1821-ovide_fr_nisard1850-043|fidele||
+N96A1821-ovide_fr_nisard1850-076|fidele||« Il dit ; ... il dépouille » ordre posé par le texte
+N96A1821-ovide_fr_nisard1850-061|fidele||agent = « il », Vertumnus ; la citation ne porte pas l'acte de persuader lui-même (le type persuade est posé ailleurs)
+N96A1821-ovide_lat_magnus1892-004|fidele||
+N96A1821-ovide_en_more1922-037|fidele||exhortation, indetermine correct
+N96A1821-ovide_lat_magnus1892-002|fidele||

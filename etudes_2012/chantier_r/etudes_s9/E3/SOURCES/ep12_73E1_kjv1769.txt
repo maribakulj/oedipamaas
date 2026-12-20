@@ -1,0 +1,60 @@
+# E3, passage source
+# episode : rang 12, notation Iconclass 73E1
+# version : King James Version, texte standard de 1769 (en), eBible.org mis à jour le 2026-11-15 (eng-kjv, avec Apocryphes)
+# passage : Matthew 27:62-28:15 ; Mark 16:1-8 ; Luke 24:1-12 ; John 20:1-10
+# source : https://ebible.org/Scriptures/eng-kjv_usfm.zip
+# licence : Domaine public (déclaré par eBible.org) ; lettres patentes de la Couronne au Royaume-Uni : droit d'imprimer réservé à Cambridge UP, Oxford UP et Collins, sans effet hors du Royaume-Uni
+# page de licence : https://ebible.org/eng-kjv/copyright.htm
+# date de recuperation : 2026-12-20
+# modifications : balises USFM, notes, numéros de Strong et signes de paragraphe retirés ; texte inchangé
+# ---
+MAT 27:62	Now the next day, that followed the day of the preparation, the chief priests and Pharisees came together unto Pilate,
+MAT 27:63	Saying, Sir, we remember that that deceiver said, while he was yet alive, After three days I will rise again.
+MAT 27:64	Command therefore that the sepulchre be made sure until the third day, lest his disciples come by night, and steal him away, and say unto the people, He is risen from the dead: so the last error shall be worse than the first.
+MAT 27:65	Pilate said unto them, Ye have a watch: go your way, make it as sure as ye can.
+MAT 27:66	So they went, and made the sepulchre sure, sealing the stone, and setting a watch.
+MAT 28:1	In the end of the sabbath, as it began to dawn toward the first day of the week, came Mary Magdalene and the other Mary to see the sepulchre.
+MAT 28:2	And, behold, there was a great earthquake: for the angel of the Lord descended from heaven, and came and rolled back the stone from the door, and sat upon it.
+MAT 28:3	His countenance was like lightning, and his raiment white as snow:
+MAT 28:4	And for fear of him the keepers did shake, and became as dead men.
+MAT 28:5	And the angel answered and said unto the women, Fear not ye: for I know that ye seek Jesus, which was crucified.
+MAT 28:6	He is not here: for he is risen, as he said. Come, see the place where the Lord lay.
+MAT 28:7	And go quickly, and tell his disciples that he is risen from the dead; and, behold, he goeth before you into Galilee; there shall ye see him: lo, I have told you.
+MAT 28:8	And they departed quickly from the sepulchre with fear and great joy; and did run to bring his disciples word.
+MAT 28:9	And as they went to tell his disciples, behold, Jesus met them, saying, All hail. And they came and held him by the feet, and worshipped him.
+MAT 28:10	Then said Jesus unto them, Be not afraid: go tell my brethren that they go into Galilee, and there shall they see me.
+MAT 28:11	Now when they were going, behold, some of the watch came into the city, and shewed unto the chief priests all the things that were done.
+MAT 28:12	And when they were assembled with the elders, and had taken counsel, they gave large money unto the soldiers,
+MAT 28:13	Saying, Say ye, His disciples came by night, and stole him away while we slept.
+MAT 28:14	And if this come to the governor’s ears, we will persuade him, and secure you.
+MAT 28:15	So they took the money, and did as they were taught: and this saying is commonly reported among the Jews until this day.
+MRK 16:1	And when the sabbath was past, Mary Magdalene, and Mary the mother of James, and Salome, had bought sweet spices, that they might come and anoint him.
+MRK 16:2	And very early in the morning the first day of the week, they came unto the sepulchre at the rising of the sun.
+MRK 16:3	And they said among themselves, Who shall roll us away the stone from the door of the sepulchre?
+MRK 16:4	And when they looked, they saw that the stone was rolled away: for it was very great.
+MRK 16:5	And entering into the sepulchre, they saw a young man sitting on the right side, clothed in a long white garment; and they were affrighted.
+MRK 16:6	And he saith unto them, Be not affrighted: Ye seek Jesus of Nazareth, which was crucified: he is risen; he is not here: behold the place where they laid him.
+MRK 16:7	But go your way, tell his disciples and Peter that he goeth before you into Galilee: there shall ye see him, as he said unto you.
+MRK 16:8	And they went out quickly, and fled from the sepulchre; for they trembled and were amazed: neither said they any thing to any man; for they were afraid.
+LUK 24:1	Now upon the first day of the week, very early in the morning, they came unto the sepulchre, bringing the spices which they had prepared, and certain others with them.
+LUK 24:2	And they found the stone rolled away from the sepulchre.
+LUK 24:3	And they entered in, and found not the body of the Lord Jesus.
+LUK 24:4	And it came to pass, as they were much perplexed thereabout, behold, two men stood by them in shining garments:
+LUK 24:5	And as they were afraid, and bowed down their faces to the earth, they said unto them, Why seek ye the living among the dead?
+LUK 24:6	He is not here, but is risen: remember how he spake unto you when he was yet in Galilee,
+LUK 24:7	Saying, The Son of man must be delivered into the hands of sinful men, and be crucified, and the third day rise again.
+LUK 24:8	And they remembered his words,
+LUK 24:9	And returned from the sepulchre, and told all these things unto the eleven, and to all the rest.
+LUK 24:10	It was Mary Magdalene, and Joanna, and Mary the mother of James, and other women that were with them, which told these things unto the apostles.
+LUK 24:11	And their words seemed to them as idle tales, and they believed them not.
+LUK 24:12	Then arose Peter, and ran unto the sepulchre; and stooping down, he beheld the linen clothes laid by themselves, and departed, wondering in himself at that which was come to pass.
+JHN 20:1	The first day of the week cometh Mary Magdalene early, when it was yet dark, unto the sepulchre, and seeth the stone taken away from the sepulchre.
+JHN 20:2	Then she runneth, and cometh to Simon Peter, and to the other disciple, whom Jesus loved, and saith unto them, They have taken away the Lord out of the sepulchre, and we know not where they have laid him.
+JHN 20:3	Peter therefore went forth, and that other disciple, and came to the sepulchre.
+JHN 20:4	So they ran both together: and the other disciple did outrun Peter, and came first to the sepulchre.
+JHN 20:5	And he stooping down, and looking in, saw the linen clothes lying; yet went he not in.
+JHN 20:6	Then cometh Simon Peter following him, and went into the sepulchre, and seeth the linen clothes lie,
+JHN 20:7	And the napkin, that was about his head, not lying with the linen clothes, but wrapped together in a place by itself.
+JHN 20:8	Then went in also that other disciple, which came first to the sepulchre, and he saw, and believed.
+JHN 20:9	For as yet they knew not the scripture, that he must rise again from the dead.
+JHN 20:10	Then the disciples went away again unto their own home.

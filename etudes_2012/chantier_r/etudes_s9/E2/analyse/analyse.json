@@ -1,0 +1,1507 @@
+{
+ "empreintes": {},
+ "controle_E1": {
+  "documents": 81,
+  "documents_E1": 81,
+  "memes_documents": true,
+  "exclusions": [
+   "couts_ms",
+   "versions.regles"
+  ],
+  "identiques_a_l_octet_pres_serialisation": 0,
+  "identiques_hors_exclusions": 81,
+  "chemins_qui_different_apres_exclusion": [],
+  "chemins_qui_different_avant_exclusion": [
+   {
+    "chemin": "/couts_ms/compilation",
+    "nature": "change",
+    "documents": 79
+   },
+   {
+    "chemin": "/couts_ms/indexation",
+    "nature": "change",
+    "documents": 79
+   },
+   {
+    "chemin": "/couts_ms/lecture",
+    "nature": "change",
+    "documents": 79
+   },
+   {
+    "chemin": "/couts_ms/raisonnement",
+    "nature": "change",
+    "documents": 79
+   },
+   {
+    "chemin": "/couts_ms/verification",
+    "nature": "change",
+    "documents": 76
+   },
+   {
+    "chemin": "/versions/regles",
+    "nature": "change",
+    "documents": 81
+   }
+  ]
+ },
+ "lot_descriptions": {
+  "sans": {
+   "documents": 81,
+   "erreurs": 0,
+   "incomplets": 0,
+   "codes_total": 13430,
+   "codes_ge_conditionnel": 13383,
+   "documents_avec_code": 76,
+   "lecture_experience": {
+    "null": 81
+   }
+  },
+  "avec": {
+   "documents": 81,
+   "erreurs": 0,
+   "incomplets": 0,
+   "codes_total": 12908,
+   "codes_ge_conditionnel": 12861,
+   "documents_avec_code": 76,
+   "lecture_experience": {
+    "{\"appliquee\": true, \"nom\": \"passe_narratif\"}": 79,
+    "null": 2
+   }
+  }
+ },
+ "retraits_n": 522,
+ "ajouts_n": 0,
+ "ajouts": [],
+ "par_document": {
+  "B001": {
+   "sans": 201,
+   "avec": 151,
+   "retires": 50,
+   "ajoutes": 0
+  },
+  "B002": {
+   "sans": 148,
+   "avec": 148,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B003": {
+   "sans": 252,
+   "avec": 239,
+   "retires": 13,
+   "ajoutes": 0
+  },
+  "B004": {
+   "sans": 154,
+   "avec": 154,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B005": {
+   "sans": 266,
+   "avec": 266,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B006": {
+   "sans": 181,
+   "avec": 181,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B007": {
+   "sans": 240,
+   "avec": 240,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B008": {
+   "sans": 146,
+   "avec": 146,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B009": {
+   "sans": 198,
+   "avec": 198,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B010": {
+   "sans": 149,
+   "avec": 138,
+   "retires": 11,
+   "ajoutes": 0
+  },
+  "B011": {
+   "sans": 232,
+   "avec": 232,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B012": {
+   "sans": 170,
+   "avec": 170,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B013": {
+   "sans": 290,
+   "avec": 290,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B014": {
+   "sans": 203,
+   "avec": 148,
+   "retires": 55,
+   "ajoutes": 0
+  },
+  "B015": {
+   "sans": 231,
+   "avec": 231,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B016": {
+   "sans": 164,
+   "avec": 71,
+   "retires": 93,
+   "ajoutes": 0
+  },
+  "B017": {
+   "sans": 196,
+   "avec": 196,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B018": {
+   "sans": 133,
+   "avec": 96,
+   "retires": 37,
+   "ajoutes": 0
+  },
+  "B019": {
+   "sans": 244,
+   "avec": 244,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B020": {
+   "sans": 174,
+   "avec": 102,
+   "retires": 72,
+   "ajoutes": 0
+  },
+  "B021": {
+   "sans": 271,
+   "avec": 271,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B022": {
+   "sans": 172,
+   "avec": 172,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B023": {
+   "sans": 297,
+   "avec": 297,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B024": {
+   "sans": 218,
+   "avec": 218,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B025": {
+   "sans": 207,
+   "avec": 207,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B026": {
+   "sans": 99,
+   "avec": 98,
+   "retires": 1,
+   "ajoutes": 0
+  },
+  "B027": {
+   "sans": 240,
+   "avec": 240,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B028": {
+   "sans": 136,
+   "avec": 136,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B029": {
+   "sans": 261,
+   "avec": 238,
+   "retires": 23,
+   "ajoutes": 0
+  },
+  "B030": {
+   "sans": 175,
+   "avec": 175,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B031": {
+   "sans": 281,
+   "avec": 281,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B032": {
+   "sans": 185,
+   "avec": 185,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B033": {
+   "sans": 278,
+   "avec": 278,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B034": {
+   "sans": 164,
+   "avec": 164,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B035": {
+   "sans": 190,
+   "avec": 190,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B036": {
+   "sans": 123,
+   "avec": 123,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B037": {
+   "sans": 267,
+   "avec": 267,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B038": {
+   "sans": 248,
+   "avec": 248,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B039": {
+   "sans": 211,
+   "avec": 211,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B040": {
+   "sans": 105,
+   "avec": 105,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B041": {
+   "sans": 217,
+   "avec": 217,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B042": {
+   "sans": 137,
+   "avec": 78,
+   "retires": 59,
+   "ajoutes": 0
+  },
+  "B043": {
+   "sans": 157,
+   "avec": 141,
+   "retires": 16,
+   "ajoutes": 0
+  },
+  "B044": {
+   "sans": 111,
+   "avec": 111,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B045": {
+   "sans": 199,
+   "avec": 199,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B046": {
+   "sans": 201,
+   "avec": 200,
+   "retires": 1,
+   "ajoutes": 0
+  },
+  "B047": {
+   "sans": 153,
+   "avec": 153,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B048": {
+   "sans": 122,
+   "avec": 122,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B049": {
+   "sans": 199,
+   "avec": 199,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B050": {
+   "sans": 98,
+   "avec": 84,
+   "retires": 14,
+   "ajoutes": 0
+  },
+  "B051": {
+   "sans": 238,
+   "avec": 238,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B052": {
+   "sans": 177,
+   "avec": 177,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B053": {
+   "sans": 263,
+   "avec": 263,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B054": {
+   "sans": 168,
+   "avec": 168,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B055": {
+   "sans": 263,
+   "avec": 263,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B056": {
+   "sans": 150,
+   "avec": 150,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B057": {
+   "sans": 285,
+   "avec": 285,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B058": {
+   "sans": 202,
+   "avec": 202,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B059": {
+   "sans": 260,
+   "avec": 260,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B060": {
+   "sans": 113,
+   "avec": 113,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B061": {
+   "sans": 207,
+   "avec": 148,
+   "retires": 59,
+   "ajoutes": 0
+  },
+  "B062": {
+   "sans": 161,
+   "avec": 143,
+   "retires": 18,
+   "ajoutes": 0
+  },
+  "B063": {
+   "sans": 275,
+   "avec": 275,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B064": {
+   "sans": 165,
+   "avec": 165,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B065": {
+   "sans": 218,
+   "avec": 218,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "B066": {
+   "sans": 116,
+   "avec": 116,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S01": {
+   "sans": 0,
+   "avec": 0,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S02": {
+   "sans": 11,
+   "avec": 11,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S03": {
+   "sans": 20,
+   "avec": 20,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S04": {
+   "sans": 108,
+   "avec": 108,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S05": {
+   "sans": 78,
+   "avec": 78,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S06": {
+   "sans": 21,
+   "avec": 21,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S07": {
+   "sans": 87,
+   "avec": 87,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S08": {
+   "sans": 56,
+   "avec": 56,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S09": {
+   "sans": 0,
+   "avec": 0,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S10": {
+   "sans": 15,
+   "avec": 15,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S11": {
+   "sans": 4,
+   "avec": 4,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S12": {
+   "sans": 0,
+   "avec": 0,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S13": {
+   "sans": 0,
+   "avec": 0,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S14": {
+   "sans": 28,
+   "avec": 28,
+   "retires": 0,
+   "ajoutes": 0
+  },
+  "sonde_S15": {
+   "sans": 0,
+   "avec": 0,
+   "retires": 0,
+   "ajoutes": 0
+  }
+ },
+ "retraits_par_classe": {
+  "hors_etalon": 514,
+  "generalisation": 2,
+  "exact": 5,
+  "surspecification": 1
+ },
+ "pertes_n": 7,
+ "pertes_par_certitude": {
+  "('generalisation', 'haute')": 2,
+  "('exact', 'haute')": 5
+ },
+ "codes_ge_cond_par_classe": {
+  "sans": {
+   "hors_etalon": 12625,
+   "juges_total": 12955,
+   "exact": 150,
+   "generalisation": 108,
+   "surspecification": 50,
+   "certitude_basse": 10,
+   "interdit": 22,
+   "sans_jugement": 428
+  },
+  "avec": {
+   "hors_etalon": 12111,
+   "juges_total": 12433,
+   "exact": 145,
+   "generalisation": 106,
+   "surspecification": 49,
+   "certitude_basse": 10,
+   "interdit": 22,
+   "sans_jugement": 428
+  }
+ },
+ "ic": {
+  "perte_exact_generalisation_sur_codes_exact_generalisation": [
+   7,
+   258,
+   [
+    0.01320352118007442,
+    0.05493488194952431
+   ]
+  ],
+  "perte_exact_seul": [
+   5,
+   150,
+   [
+    0.014320431807431248,
+    0.07565179662792221
+   ]
+  ],
+  "perte_generalisation_seule": [
+   2,
+   108,
+   [
+    0.005093224298949841,
+    0.06501904855345103
+   ]
+  ],
+  "retraits_sur_codes_ge_cond": [
+   522,
+   13383,
+   [
+    0.035854671724051726,
+    0.042419315616413975
+   ]
+  ]
+ },
+ "precision_rappel": {
+  "sans": {
+   "docs": 66,
+   "n": 12955,
+   "juges": 12945,
+   "hors": 12625,
+   "correct": 249,
+   "exact": 147,
+   "bases": 314,
+   "trouv": 157,
+   "exact_trouv": 147,
+   "non_juges": 10
+  },
+  "avec": {
+   "docs": 66,
+   "n": 12433,
+   "juges": 12423,
+   "hors": 12111,
+   "correct": 242,
+   "exact": 142,
+   "bases": 314,
+   "trouv": 151,
+   "exact_trouv": 142,
+   "non_juges": 10
+  }
+ },
+ "bases_non_retrouvees_avec_option": [
+  {
+   "doc": "B010",
+   "cas": "mort-cesar-F1",
+   "base": "45C13(DAGGER)",
+   "certitude": "haute",
+   "rang": "motif"
+  },
+  {
+   "doc": "B014",
+   "cas": "sacrifice-isaac-F2",
+   "base": "11G19",
+   "certitude": "haute",
+   "rang": "motif"
+  },
+  {
+   "doc": "B016",
+   "cas": "tentation-christ-F2",
+   "base": "25K16",
+   "certitude": "haute",
+   "rang": "motif"
+  },
+  {
+   "doc": "B020",
+   "cas": "jugement-salomon-F2",
+   "base": "44B113",
+   "certitude": "haute",
+   "rang": "motif"
+  },
+  {
+   "doc": "B020",
+   "cas": "jugement-salomon-F2",
+   "base": "45B",
+   "certitude": "haute",
+   "rang": "motif"
+  },
+  {
+   "doc": "B043",
+   "cas": "mort-cleopatre-F4",
+   "base": "31A56",
+   "certitude": "haute",
+   "rang": "motif"
+  }
+ ],
+ "xdesc": {
+  "phrases": {
+   "marquee": 35,
+   "contre_exemple": 11,
+   "non_marquee": 10
+  },
+  "etats": {
+   "ok": 56
+  },
+  "portee_des_marqueurs": {
+   "phrases": 35,
+   "assertions_dans_la_portee_sans": 174,
+   "assertions_dans_la_portee_avec": 174,
+   "represente_sans": 0,
+   "represente_avec": 0,
+   "represente_et_affirme_sans": 0,
+   "represente_et_affirme_avec": 0,
+   "phrases_avec_represente_sans": [],
+   "phrases_avec_represente_avec": []
+  },
+  "contre_exemples": {
+   "gardes_total": 24,
+   "gardes_ok_sans": 24,
+   "gardes_ok_avec": 24,
+   "sources_total": 1,
+   "sources_ok_sans": 1,
+   "sources_ok_avec": 1
+  },
+  "par_classe": {
+   "marquee": {
+    "phrases": 35,
+    "assertions": 267,
+    "represente_sans": 0,
+    "represente_avec": 0,
+    "phrases_touchees": 0,
+    "assertions_changees": 0,
+    "appliquee": {
+     "true": 35
+    }
+   },
+   "contre_exemple": {
+    "phrases": 11,
+    "assertions": 70,
+    "represente_sans": 54,
+    "represente_avec": 54,
+    "phrases_touchees": 0,
+    "assertions_changees": 0,
+    "appliquee": {
+     "true": 11
+    }
+   },
+   "non_marquee": {
+    "phrases": 10,
+    "assertions": 52,
+    "represente_sans": 52,
+    "represente_avec": 35,
+    "phrases_touchees": 4,
+    "assertions_changees": 17,
+    "appliquee": {
+     "true": 10
+    }
+   }
+  },
+  "non_marquees_touchees": [
+   {
+    "id": "nm7",
+    "texte": "A ram was sacrificed instead of Isaac.",
+    "represente_sans": 4,
+    "represente_avec": 0,
+    "changees": [
+     [
+      "entite",
+      "ram",
+      "ram"
+     ],
+     [
+      "entite",
+      "nom_propre",
+      "Isaac"
+     ],
+     [
+      "nom",
+      "'Isaac'",
+      "Isaac"
+     ],
+     [
+      "evenement",
+      "sacrifice",
+      "sacrificed"
+     ]
+    ]
+   },
+   {
+    "id": "nm8",
+    "texte": "Cain killed Abel.",
+    "represente_sans": 5,
+    "represente_avec": 0,
+    "changees": [
+     [
+      "entite",
+      "nom_propre",
+      "Cain"
+     ],
+     [
+      "entite",
+      "nom_propre",
+      "Abel"
+     ],
+     [
+      "nom",
+      "'Cain'",
+      "Cain"
+     ],
+     [
+      "nom",
+      "'Abel'",
+      "Abel"
+     ],
+     [
+      "evenement",
+      "kill",
+      "killed"
+     ]
+    ]
+   },
+   {
+    "id": "nm9",
+    "texte": "Jonah was swallowed by a whale.",
+    "represente_sans": 4,
+    "represente_avec": 0,
+    "changees": [
+     [
+      "entite",
+      "nom_propre",
+      "Jonah"
+     ],
+     [
+      "entite",
+      "whale",
+      "whale"
+     ],
+     [
+      "nom",
+      "'Jonah'",
+      "Jonah"
+     ],
+     [
+      "evenement",
+      "swallow",
+      "swallowed"
+     ]
+    ]
+   },
+   {
+    "id": "nm10",
+    "texte": "Noah built an ark.",
+    "represente_sans": 4,
+    "represente_avec": 0,
+    "changees": [
+     [
+      "entite",
+      "nom_propre",
+      "Noah"
+     ],
+     [
+      "entite",
+      "ark",
+      "ark"
+     ],
+     [
+      "nom",
+      "'Noah'",
+      "Noah"
+     ],
+     [
+      "evenement",
+      "build",
+      "built"
+     ]
+    ]
+   }
+  ]
+ },
+ "x1_textes_non_descriptifs": {
+  "C4": {
+   "documents": 64,
+   "erreurs_sans": 0,
+   "erreurs_avec": 0,
+   "codes_ge_cond_sans": 3,
+   "codes_ge_cond_avec": 3,
+   "documents_avec_code_sans": 1,
+   "documents_avec_code_avec": 1,
+   "documents_memes_codes_et_statuts": 64,
+   "retires": 0,
+   "ajoutes": 0,
+   "lecture_experience_avec": {
+    "{\"appliquee\": false, \"nom\": \"passe_narratif\"}": 64
+   },
+   "lecture_sans": {
+    "null": 64
+   }
+  },
+  "C8inconnu": {
+   "documents": 64,
+   "erreurs_sans": 0,
+   "erreurs_avec": 0,
+   "codes_ge_cond_sans": 2033,
+   "codes_ge_cond_avec": 1992,
+   "documents_avec_code_sans": 62,
+   "documents_avec_code_avec": 61,
+   "documents_memes_codes_et_statuts": 63,
+   "retires": 41,
+   "ajoutes": 0,
+   "lecture_experience_avec": {
+    "{\"appliquee\": true, \"nom\": \"passe_narratif\"}": 64
+   },
+   "lecture_sans": {
+    "null": 64
+   }
+  },
+  "C8strict": {
+   "documents": 64,
+   "erreurs_sans": 0,
+   "erreurs_avec": 0,
+   "codes_ge_cond_sans": 3,
+   "codes_ge_cond_avec": 3,
+   "documents_avec_code_sans": 1,
+   "documents_avec_code_avec": 1,
+   "documents_memes_codes_et_statuts": 64,
+   "retires": 0,
+   "ajoutes": 0,
+   "lecture_experience_avec": {
+    "{\"appliquee\": false, \"nom\": \"passe_narratif\"}": 64
+   },
+   "lecture_sans": {
+    "null": 64
+   }
+  }
+ },
+ "x1_C8inconnu_retires": [
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "11D3",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "11D3281",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "11H(JOSEPH)",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "11I62(JOSEPH)",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "11Q611",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "31A221",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "31A2215",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "31A513",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "31D15",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "31D82",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "31E4",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "31G",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "32B381",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "32B382",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "32B383",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "33A71",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "41A3281",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "41A32811",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "41A82",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "42B742",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "44A11",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "44B1",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "44B127",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "45B54",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "45D312",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "45D322",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "45D323",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "45I6",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "46C2711",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "48B",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "48B101",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "48B22",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "48C",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "49B241",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "49B44",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "49C3",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "49D511(RULER)",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "49M431",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "71D163",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "71E113",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  },
+  {
+   "doc": "joseph-putiphar-F2.en::C8inconnu",
+   "code": "73A4",
+   "statut_sans": "conditionnel",
+   "statut_avec": "absent"
+  }
+ ],
+ "nature_changements_lecture": {
+  "par_nature": {
+   "forme_finie_au_passe:Past": 65,
+   "passe_compose_fr (forme finie au Pres + participe passé)": 17,
+   "herite_du_gouverneur (xcomp/conj)": 2
+  },
+  "par_genre_d_assertion": {
+   "entite": 51,
+   "propriete": 10,
+   "evenement": 16,
+   "relation": 7
+  },
+  "documents": {
+   "documents_touches": 15,
+   "documents": 79
+  },
+  "assertions_totales_represente_sans": 1909,
+  "represente_avec": 1825,
+  "assertions_ajoutees_represente": 0,
+  "reste_identique_hors_portee": {
+   "identique": 79,
+   "null": 2
+  },
+  "au_passe_recalcule_faux": 0
+ },
+ "predicats_causes": [
+  {
+   "doc": "B001",
+   "phrase_n": 1,
+   "predicat": "brandit",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "brandit",
+     "root",
+     "['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 8,
+   "phrase": "Dans un champ, un homme robuste vêtu d'une peau de bête brandit une massue au-dessus d'un homme plus jeune, étendu à terre, le crâne ensanglanté et immobile."
+  },
+  {
+   "doc": "B003",
+   "phrase_n": 2,
+   "predicat": "assis",
+   "rel": "advcl",
+   "cat": "VERB",
+   "traits_predicat": "['Gender'='Masc','Number'='Plur','Tense'='Past','VerbForm'='Part']",
+   "formes_finies": [
+    [
+     "est",
+     "aux:tense",
+     "['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 3,
+   "phrase": "Au second plan, une femme plus âgée portant un diadème regarde la scène, tandis qu'un homme couronné est assis à une table chargée de plats."
+  },
+  {
+   "doc": "B010",
+   "phrase_n": 2,
+   "predicat": "surround",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "surround",
+     "root",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 3,
+   "phrase": "About ten togaed men surround him brandishing daggers; the floor is stained with blood."
+  },
+  {
+   "doc": "B010",
+   "phrase_n": 2,
+   "predicat": "brandishing",
+   "rel": "xcomp",
+   "cat": "VERB",
+   "traits_predicat": "['VerbForm'='Ger']",
+   "formes_finies": [],
+   "gouverneurs": [
+    [
+     "surround",
+     "root",
+     [
+      [
+       "surround",
+       "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+      ]
+     ]
+    ]
+   ],
+   "assertions_changees": 2,
+   "phrase": "About ten togaed men surround him brandishing daggers; the floor is stained with blood."
+  },
+  {
+   "doc": "B014",
+   "phrase_n": 1,
+   "predicat": "turned",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "turned",
+     "root",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 10,
+   "phrase": "On an altar of stones, a bare-chested adolescent kneels with his hands tied behind his back, his head turned towards the viewer."
+  },
+  {
+   "doc": "B016",
+   "phrase_n": 1,
+   "predicat": "joined",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "joined",
+     "root",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 13,
+   "phrase": "In a rocky desert, a man in a tunic, hands joined, turns away from a creature with bat wings and clawed feet that offers him a stone and a loaf of bread."
+  },
+  {
+   "doc": "B018",
+   "phrase_n": 1,
+   "predicat": "turned",
+   "rel": "conj",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "turned",
+     "conj",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 3,
+   "phrase": "In a bedchamber, a half-clad woman sitting on a bed holds a young man by a fold of his cloak as he moves away towards the door, his face turned towards her and one hand raised as if refusing."
+  },
+  {
+   "doc": "B020",
+   "phrase_n": 1,
+   "predicat": "seated",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "seated",
+     "root",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 9,
+   "phrase": "A crowned king, seated on a throne on a dais, points with his hand to a soldier who holds a naked infant by one foot and raises a sword."
+  },
+  {
+   "doc": "B026",
+   "phrase_n": 2,
+   "predicat": "clasped",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "clasped",
+     "root",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 1,
+   "phrase": "In the background, taller and standing, a man in a dark robe watches the scene with his hands clasped."
+  },
+  {
+   "doc": "B029",
+   "phrase_n": 3,
+   "predicat": "tombés",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Gender'='Masc','Number'='Plur','Tense'='Past','VerbForm'='Part']",
+   "formes_finies": [
+    [
+     "sont",
+     "aux:tense",
+     "['Mood'='Ind','Number'='Plur','Person'='3','Tense'='Pres','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 4,
+   "phrase": "En bas, trois hommes sont tombés à terre, l'un se protégeant les yeux ; une nuée lumineuse couvre le sommet."
+  },
+  {
+   "doc": "B042",
+   "phrase_n": 2,
+   "predicat": "pointed",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "pointed",
+     "root",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 8,
+   "phrase": "Kneeling beside the body he has just taken down, a bearded man raises his hands, two large gold brooches pointed at his eyes from which blood flows."
+  },
+  {
+   "doc": "B043",
+   "phrase_n": 2,
+   "predicat": "effondrée",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Gender'='Fem','Number'='Sing','Tense'='Past','VerbForm'='Part']",
+   "formes_finies": [
+    [
+     "est",
+     "aux:tense",
+     "['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 3,
+   "phrase": "À ses pieds, une servante s'est effondrée ; près du lit, une corbeille de figues renversée."
+  },
+  {
+   "doc": "B046",
+   "phrase_n": 1,
+   "predicat": "veiled",
+   "rel": "parataxis",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "veiled",
+     "parataxis",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 2,
+   "phrase": "In a landscape of stylised rocks, a bearded old man whose face is surrounded by a halo of golden flames presses a knife against the throat of a boy lying on his back, his face veiled."
+  },
+  {
+   "doc": "B050",
+   "phrase_n": 1,
+   "predicat": "withered",
+   "rel": "conj",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "withered",
+     "conj",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 3,
+   "phrase": "On a wooden table, a skull, an hourglass, an open book, an extinguished candle with smoke still rising, an open pocket watch, withered flowers in a glass, and a soap bubble resting on a pipe."
+  },
+  {
+   "doc": "B061",
+   "phrase_n": 1,
+   "predicat": "étendue",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Gender'='Fem','Number'='Sing','Tense'='Past','VerbForm'='Part']",
+   "formes_finies": [
+    [
+     "est",
+     "aux:tense",
+     "['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 7,
+   "phrase": "Dans une chambre de palais, une femme est étendue sur le sol, immobile, une corde encore nouée au cou ; le reste de la corde pend d'une poutre."
+  },
+  {
+   "doc": "B062",
+   "phrase_n": 2,
+   "predicat": "pointed",
+   "rel": "root",
+   "cat": "VERB",
+   "traits_predicat": "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']",
+   "formes_finies": [
+    [
+     "pointed",
+     "root",
+     "['Mood'='Ind','Tense'='Past','VerbForm'='Fin']"
+    ]
+   ],
+   "gouverneurs": [],
+   "assertions_changees": 5,
+   "phrase": "Kneeling beside her, a bearded man raises his hands, two large gold brooches pointed at his eyes from which blood flows."
+  }
+ ]
+}

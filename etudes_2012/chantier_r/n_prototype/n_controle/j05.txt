@@ -1,0 +1,20 @@
+N73D71-lsg1910-011|infidele|autre|le passage dit « le corps de Jésus » demandé ; le terme met Jésus (la personne) comme thème, sans objet corps : glissement mineur
+N73D71-kjv1769-014|fidele||
+N73D31-kjv1769-033|fidele||
+N73D31-lsg1910-008|fidele||Simon Pierre = peter, normalisation de nom
+N73D31-lsg1910-062|fidele||
+N73D31-lsg1910-043|fidele||Jn 18:2 nomme Judas « qui le livrait » ; l'événement betray est cité en Mt 26:46 (rapprochement de deux évangiles, sujet dit en Jn 18:2)
+N73D31-lsg1910-037|fidele||
+N73D31-lsg1910-030|fidele||
+N73D31-lsg1910-056|fidele||
+N73D31-kjv1769-001|fidele||
+N73D31-kjv1769-051|fidele||
+N73D31-lsg1910-063|fidele||
+N73D31-lsg1910-047|fidele||« ces gens » reprend la foule de 26:47 (hors citation mais dans la même source)
+N73D31-kjv1769-011|fidele||band = une partie du syntagme ; ne dit rien de plus
+N73D2-kjv1769-032|fidele||
+N73D2-lsg1910-079|fidele||
+N73D2-lsg1910-060|fidele||
+N73D2-kjv1769-012|fidele||il = Judas par le contexte (v.14)
+N73D2-kjv1769-026|fidele||
+N73D2-kjv1769-013|fidele||l'offre est faite ; la livraison promise n'est pas l'événement e2

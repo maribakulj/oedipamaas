@@ -1,0 +1,9 @@
+# notation	livre	segments (marqueur_debut > marqueur_fin ; card:N ou tale:NOM More ; fin_livre)
+94N32	8	tale:ATALANTA AND MELEAGER > tale:ALTHAEA AND THE DEATH OF MELEAGER
+92C421	10	card:519 > tale:ATALANTA ; tale:ADONIS TRANSFORMED > fin_livre
+97CC6	1	card:567 > card:712
+97C1	3	card:138 > card:251
+92B423	4	card:167 > tale:LEUCOTHEA AND CLYTIE
+96A1821	14	tale:VERTUMNUS AND POMONA > card:772
+92C35211	2	card:401 > card:531
+94P21	4	tale:PERSEUS AND ANDROMEDA > fin_livre

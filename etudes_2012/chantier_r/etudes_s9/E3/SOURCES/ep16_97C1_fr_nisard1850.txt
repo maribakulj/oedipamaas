@@ -1,0 +1,65 @@
+# E3, passage source
+# episode : rang 16, notation Iconclass 97C1
+# version : Ovide, Les Métamorphoses, traduction de MM. Louis Puget, Th. Guiard, Chevriau et Fouquier, dans Ovide, Œuvres complètes, texte établi par Désiré Nisard (Paris, Firmin-Didot, 1850), transcription Wikisource
+# passage : Ovide, Métamorphoses (trad. Nisard 1850), livre 3, phrases 5.2 à 9.1
+# source : https://fr.wikisource.org/wiki/Les_M%C3%A9tamorphoses_(Ovide,_Nisard)
+# licence : Traduction de 1850 (domaine public ; dates de décès des traducteurs non vérifiées) ; transcription Wikisource : CC BY-SA 4.0 (rightsinfo de fr.wikisource.org)
+# page de licence : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+# date de recuperation : 2026-12-20
+# modifications : texte pris dans le rendu HTML de Wikisource ; appels de note et notes de fin retirés ; découpage en phrases par règle automatique (indices [paragraphe.phrase]) ; prose sans numérotation des vers : le passage est cadré d'après le contenu du passage latin (peut le déborder d'une phrase)
+# attribution : transcription Wikisource (contributeurs de fr.wikisource.org), CC BY-SA 4.0 ; redistribution sous la même licence
+# ---
+[5.2] Au milieu de tant de prospérités, ô Cadmus ! la première cause de tes douleurs, ce fut ton petit-fils : son front fut chargé d’un bois qu’il n’avait pas reçu de la nature, et ses chiens s’abreuvèrent du sang de leur maître.
+[5.3] Cependant, examine en juge équitable, le hasard te paraîtra plus coupable que lui : quel crime, en effet, pouvait-on imputer à l’erreur ?
+[6.0] Il était une montagne qu’Actéon avait souillée du sang des bêtes sauvages, déjà le soleil, au milieu de sa course, avait rétréci les contours des ombres, et s’élevait à une égale distance des deux limites qui bornent sa carrière, quand le jeune Actéon rappelle d’une voix douce les compagnons de ses fatigues, dispersés dans des sentiers escarpés.
+[6.1] « Nos toiles, amis, et nos armes sont rougies du sang des animaux ; aujourd’hui la fortune a fait assez pour nous.
+[6.2] Demain, lorsque l’Aurore, portée sur son char de pourpre, ramènera le jour, nous reprendrons nos travaux : en ce moment, Phébus s’éloigne également des deux extrémités de la terre, et ses brûlants rayons entr’ouvrent le sein des campagnes ; suspendez vos fatigues présentes, et pliez vos filets noueux. »
+[6.3] Ses compagnons obéissent et abandonnent leurs travaux.
+[7.0] Là s’étendait une vallée ombragée de pins et de cyprès à la cime aiguë :
+[7.1] Gargaphie est le nom de ce lieu, cher à Diane chasseresse ; au fond de ce vallon, et dans la sombre épaisseur du bois, s’ouvrait un antre où la main de l’art ne pénétra jamais ; mais le génie de la nature avait imité l’art, car c’est elle seule qui avait arrondi en voûte la pierre-ponce et le tuf léger.
+[7.2] À droite murmure une source dont les eaux limpides coulent dans un lit peu profond, entre deux rives verdoyantes ; c’est là que la déesse des forêts, épuisée par les fatigues de la chasse, aimait à répandre une onde pure sur ses chastes attraits.
+[7.3] Elle vient sous la grotte, et remet à la Nymphe, chargée de veiller sur ses armes, son javelot, son carquois et son arc détendu ; une seconde reçoit dans ses bras la robe dont la déesse s’est dépouillée ; deux autres détachent la chaussure de ses pieds ; plus adroite que ses compagnes, la fille du fleuve Ismène, Crocale rassemble et noue les cheveux épars sur le cou de Diane, tandis que les siens flottent en désordre.
+[7.4] Néphèle, Hyalé, Rhanis, Psécas et Phiale puisent de l’eau, et l’épanchent de leurs urnes profondes.
+[7.5] Pendant qu’elles arrosent, selon la coutume, le corps de la déesse, tout à coup le petit-fils de Cadmus, qui, après avoir interrompu sa chasse, promenait au hasard ses pas incertains dans ce bois inconnu, arrive jusqu’à l’antre où le guide sa destinée.
+[7.6] À peine est-il entré dans la grotte où cette fontaine répand une fraîche rosée, que les Nymphes, honteuses de leur nudité à la vue d’un homme, se frappent le sein, remplissent la forêt de hurlements soudains, et, pressées autour de Diane, lui font un voile de leur corps ; mais la déesse, plus grande qu’elles, les dominait encore de toute la tête.
+[7.7] Comme on voit un nuage placé vis-à-vis du soleil, et frappé de ses rayons, se nuancer de mille couleurs, comme brille la pourpre de l’aurore ; ainsi rougit Diane lorsqu’elle se vit exposée toute nue aux regards d’un homme.
+[7.8] Bien que la foule de ses compagnes l’environne, elle ne laisse pas de s’incliner et de détourner le visage.
+[7.9] Que n’a-t-elle ses flèches toutes prêtes !
+[7.10] Du moins elle s’arme de l’eau qui coule sous ses yeux, la jette au visage d’Actéon, et, répandant sur ses cheveux ces ondes vengeresses, elle ajoute ces mots, présage d’un malheur prochain :
+[7.11] « Maintenant, va oublier que Diane a paru sans voile à tes yeux ; si tu le peux, j’y consens. »
+[7.12] Là finit sa menace, et, sur la tête ruisselante d’Actéon, elle fait naître le bois d’un cerf vivace, allonge son cou, termine ses oreilles en pointe, change ses mains en pieds, ses bras en jambes effilées, couvre son corps d’une peau tachetée, et jette dans son âme une vive frayeur.
+[7.13] Le héros prend la fuite et s’étonne lui-même de la rapidité de sa course.
+[7.14] À peine a-t-il vu l’image de ses cornes dans les eaux où il avait coutume de se mirer :
+[7.15] « Malheureux ! » veut-il s’écrier ; mais il n’a plus de voix, et ses gémissements lui tiennent lieu de paroles ; des pleurs coulent sur son visage, hélas ! jadis humain ; dans son malheur, il ne lui reste que la raison.
+[7.16] Quel parti prendre ? doit-il rentrer dans le royal palais, son ancienne demeure, ou se cacher au fond des forêts ?
+[7.17] La crainte l’arrête d’un côté, et la honte de l’autre ; tandis qu’il délibère, ses chiens l’ont aperçu :
+[7.18] Mélampe et le subtil Ichnobate, l’un venu de la Crète et l’autre de Sparte, donnent le premier signal par leurs abois ; à leur suite s’élancent, plus prompts que le vent rapide, Pamphagus, Dorcée et Oribase, tous trois de l’Arcadie ; le vigoureux Nébrophon et le féroce Théron avec Lélaps ;
+[7.19] Ptérélas et Agré, également précieux, l’un par son agilité, l’autre par la finesse de son odorat ;
+[7.20] Hylé, blessé naguère par un sanglier farouche ;
+[7.21] Napé, qu’un loup fit naître ;
+[7.22] Pémenis, qui marchait autrefois à la suite des troupeaux ;
+[7.23] Harpye, accompagnée de ses deux petits ;
+[7.24] Ladon de Sicyone aux flancs évidés, et Dromas, et Canace, et Sticté, et Tigris, et Alcé ;
+[7.25] Leucon, aussi blanc que la neige, et le noir Asbole, et le robuste Lacon ;
+[7.26] Aello, infatigable à la course, et Thoüs, et l’Aigle ;
+[7.27] Lycisque avec son frère Cyprius ;
+[7.28] Harpale, dont le front noir est marqué d’une tache blanche, et Mélanée, et Lachné au poil hérissé ;
+[7.29] Labres et Agriode, nés d’un père de Crète et d’une mère de Laconie ;
+[7.30] Hylactor à la voix perçante, et vingt autres qu’il serait trop long de nommer.
+[7.31] Cette meute, avide de curée, se précipite à travers des rochers inaccessibles, à travers des sentiers escarpés ou sans voie ;
+[7.32] Actéon fuit dans ces mêmes lieux où tant de fois il a poursuivi les hôtes des forêts.
+[7.33] Hélas ! il fuit les siens ! il voulait leur crier :
+[7.34] « Je suis Actéon, reconnaissez votre maître. »
+[7.35] La parole trahit sa volonté.
+[7.36] Cependant les chiens font retentir l’air de leurs aboiements.
+[7.37] Mélanchète lui fait au flanc la première blessure, Théridamas la seconde, la dent d’Orésitrophe s’attache à son épaule.
+[7.38] Ils étaient partis les derniers ; mais un sentier qui coupe la montagne leur permet de devancer la meute.
+[7.39] Tandis qu’ils retiennent leur maître, elle arrive toute entière, et se jette à coups de dents sur Actéon.
+[7.40] Bientôt il ne reste plus sur tout son corps de place à de nouvelles blessures ; il gémit, et si ses accents ne sont pas ceux d’une voix humaine, un cerf du moins ne saurait les faire entendre ; il remplit de ses cris lamentables les monts témoins de ses fatigues.
+[7.41] Agenouillé, et dans une attitude suppliante, ne pouvant leur tendre les bras, il promène sur ses compagnons de muets regards.
+[7.42] Cependant ils excitent la troupe alerte par leurs cris accoutumés ; ils ignorent le sort d’Actéon, le cherchent des yeux, et, comme s’il était absent, l’appellent à l’envi.
+[7.43] À ce nom d’Actéon, il retourne la tête et les entend se plaindre de son absence et de sa lenteur à venir contempler la proie qui lui est offerte.
+[7.44] Hélas ! il n’est que trop présent ; il voudrait ne pas l’être, il voudrait être le témoin, et non pas la victime des cruels exploits de sa meute !
+[7.45] Les chiens, l’entourant de tous côtés, plongent leurs dents dans les membres de leur maître, caché sous la forme trompeuse d’un cerf, et les mettent en lambeaux.
+[8.0] Ce ne fut qu’en exhalant sa vie par ses nombreuses blessures qu’il assouvit, dit-on, le courroux de la déesse qui porte le carquois.
+[9.1] La nouvelle du châtiment d’Actéon est diversement accueillie : les uns accusent la déesse de cruauté, d’autres approuvent sa rigueur, et la proclament digne de son austère chasteté ; chacun trouve des motifs plausibles à l’appui de son opinion.
