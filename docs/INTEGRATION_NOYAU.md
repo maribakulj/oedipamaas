@@ -131,7 +131,16 @@ défaut 9.**
     justifiée ». Sinon, l'erreur nomme `codes/N/satisfaction/statut`. Le noyau 0.3 n'affirme aucune famille justifiée :
     il met `famille_justifiee` à faux partout, et aucun de ses codes ne peut donc être `etabli` ;
   - **un code n'est `exploitable`** que s'il réunit trois conditions : il est `etabli`, il est complet, et sa compilation
-    est `compilee`. Avec le noyau 0.3, qui ne rend aucun `etabli`, aucun code n'est donc exploitable : c'est attendu ;
+    est `compilee`. Avec le noyau 0.3, qui ne rend aucun `etabli`, aucun code n'est donc exploitable : c'est attendu.
+    Avec le noyau 0.4, deux raisons s'y ajoutent (arbitrages de la propriétaire du 19/12, Q-A2 (a) et Q-A4 (a) ; ordre : « K d'essai »,
+    « hypothèse non attestée », puis ces deux-ci, puis « compilation partielle », « code incomplet », « document incomplet »). Le code reste
+    rendu en entier (statut, preuves, `qualification.postulats`) ; il n'est pas `certifie` (`certifie` ⇔ `exploitable`, `docs/USAGES_SORTIE.md`) :
+    - **« clôture postulée »** : une preuve du code emploie un `exhaustif(_)` (de désignation ou lexical) fondé par un postulat. Les postulats
+      d'inclusion, de `distincts` et d'`alias` n'y comptent pas. **Conséquence :** avec `--k-convention d30` (K historique), dont les clôtures
+      sont déclarées par le postulat `convention:d30_inventaire_clos`, aucun code n'est exploitable (F-1 : pas de clôture générale
+      conventionnelle) ;
+    - **« K en mode attestees_seules : information incertaine masquée (vérification en mode complet requise) »** : le mode se lit par
+      `K:mode/1` ou, à défaut, dans la version de K ; un K sans mode déclaré n'est pas concerné ; le K de production est en `complet` ;
   - **tout code non établi** porte les quatre raisons de T1/T2 (`modalite`, `alternative`, `portee`, `ambigu`), avec
     `disponible: false`. Les raisons que fournit le noyau (`sans_suffisante`, `appui_manquant`, `hypothese_requise`,
     `contradiction`, `non_certifiable`, `refutation_locale`, `budget_interrompu`, `compilation_partielle`) ont toujours
@@ -139,7 +148,12 @@ défaut 9.**
   - **un code `complet: false`** porte la raison `budget_interrompu` ;
   - **un code `conditionnel`** porte la raison `hypothese_requise` ;
   - **`ecartes`** liste toutes les réfutations certifiées que rend le noyau, chacune avec sa portée et ses fondements,
-    quel que soit le statut de la notation dans `codes` ;
+    quel que soit le statut de la notation dans `codes`. **Postulats des réfutations** (arbitrages du 19/12, Q-A3 (a)) : quand une réfutation
+    repose sur une distinction documentaire, ses `fondements` portent, après ceux du noyau, une chaîne `postulat(P)` par postulat des faits dont
+    dépend la contrainte `meme` réfutée (les faits de B1, `docs/NOYAU_0_4.md`, § 6 et § 7), triée, sans doublon ; la même liste figure dans le
+    détail de la raison `refutation_locale`. Une réfutation sans postulat reste écrite à l'identique. **Limite :** seuls les postulats des
+    distinctions documentaires sont affichés ; les autres fondements (`auteur`, `cite(S)`, `texte`, négation d'un atome) n'en ont aucun. Le
+    schéma est inchangé (liste de chaînes) ;
   - **les natures d'hypothèses** sont celles du noyau 0.3 : `sens_suppose`, `distinction_supposee` et
     `negation_autre_sens` ;
   - **les codes d'erreur d'entrée** sont `id_manquant`, `id_invalide`, `texte_absent`, `champ_invalide`,
@@ -432,7 +446,7 @@ fondement est INV-NEC (§ 8, `docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8) : Q_n ne 
 une conclusion ; son calcul est diagnostique. Avant la 1.3, l'interruption du calcul de Q_n rendait le code incomplet, puis le document
 (couplage), et `necessaire: null` disait à la fois « aucune », « calcul incomplet » et « mal formée ».
 
-La commande écrivait `"protocole": "1.3"` (elle écrit la 1.4 depuis F-37, voir « Protocole 1.4 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
+La commande écrivait `"protocole": "1.3"` (elle écrit la 1.5 depuis le chantier R, voir « Protocole 1.4 » et « Protocole 1.5 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
 fermé : un champ de la 1.3 dans un document 1.2 est refusé), et les quatre versions sont acceptées en entrée. C'est une version mineure :
 des champs ajoutés ; mais le **sens** de `complet` est précisé, ce qui est la raison d'une nouvelle version et non d'un simple ajout.
 
@@ -593,6 +607,102 @@ le champ `protocole`**, hors `couts_ms` (temps mesurés) et hors `versions.regle
   et l'outil `outils/sujets/scenes.pl` y appartiennent.
 - **Un défaut antérieur, consigné, non changé** : `champ/3` retire `" \t\n"` mais pas `\r`, alors que le contrôle d'entrée (`texte_present`) retire aussi
   `\r`. Une déclaration ou un texte de figure peut donc garder un `\r` de bord. Le corriger changerait la sortie de documents sans titre.
+
+**Protocole 1.5 : le genre de lecture, le mode strict et le récit rapporté (chantier R : lots D0-b et D-r ; décisions de la propriétaire du 19/12, Q-R2 (b)
+et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La commande écrit `"protocole": "1.5"` sur toutes les lignes et dans le manifeste ; la 1.0
+à la 1.4 restent valides pour le validateur, chacune avec sa forme (le schéma est fermé : `lecture`, `versions.marqueurs_recit` et
+`documents_par_ancrage` sont refusés hors 1.5), et les six versions sont acceptées en entrée.
+
+- **Ce qui change de sens.** Sur le chemin du noyau, l'ancrage dans l'image est **requis** pour les genres `cartel`, `notice` et `savant` : une assertion n'y
+  garde la portée `represente` que si le texte la rattache à l'image (ancrage **v1** : `ancre_base/2`, propagation par les relations, les rôles, la coordination, les
+  compléments du nom et la coréférence, `requalifier_portee/4` : `non_ancre` sauf rattachement ; amendement du 19/12, restreint par l'amendement 2 : voir plus bas) ; sinon elle prend la portée `non_ancre` et n'appuie rien (`qualifie/5` exige `represente`). Le genre `description` n'y est jamais soumis. `inconnu` est lu comme une
+  description hors mode strict (compatibilité), comme un genre non descriptif en mode strict. Aucun refus de la commande. `OEDIPAMAAS_REFONTE` ne gouverne
+  plus le chemin du noyau (ni l'ancrage, ni les noms de cadre) : le lecteur reçoit l'ancrage par l'option `ancrage(requis | par_construction)` que seule la commande
+  passe (`interpretation:interpreter/7`) ; sans option (`interpreter/5`, `/6` : chemin historique, compilateurs, outils), le lecteur est celui d'avant.
+  La v2 (`mondes.pl`, deux mondes) lit toute proposition au présent ou sans verbe comme figurée : elle ne produit pas `non_ancre` pour les textes sans rattachement
+  de A3 et ne réalise donc pas « `non_ancre` par défaut ». Elle n'est plus qu'un réglage de comparaison explicite sur ce chemin : `OEDIPAMAAS_ANCRAGE=v2` (la commande pose
+  l'option `variante_ancrage(v2)`), dit par `versions.reglages.ancrage` (`"v2"` ; `"defaut"` sinon). Sur la baseline, `OEDIPAMAAS_ANCRAGE=v1` garde son sens d'avant.
+- **Le mode strict.** `--strict` (lot et `--texte`, le noyau seulement : avec `--raisonneur historique-t1t2`, erreur d'usage, code 2) ou l'option de document
+  `options.strict` (booléen, qui l'emporte sur `--strict`, y compris pour la mettre à `false`). Par défaut non strict. Sur la baseline, `options.strict` est sans effet.
+  **`options.strict: null` est refusé** (`champ_invalide`, `options.strict`) : un nul n'est ni vrai ni faux, et le lire comme « non fourni » serait un repli silencieux ; pour ne pas
+  fixer le mode dans le document, on omet la clé.
+- **`lecture`** (champ du document, obligatoire en 1.5 sur toute ligne du noyau sans erreur qui a un texte de figure ; absent d'une ligne en erreur, d'une ligne
+  `figure: "sans_description"`, et de la baseline) : `{"genre": <genre effectif de la lecture>, "ancrage": "requis" | "par_construction", "strict": <booléen>, "marqueurs_sans_portee": <entier >= 0>}`.
+  Le genre effectif est celui de `genre_de_lecture/3` (jamais `titre`). Table, contrôlée par le validateur : `description` : `par_construction` ;
+  `cartel`, `notice`, `savant` : `requis` ; `inconnu` : `par_construction` si `strict` est faux, `requis` s'il est vrai. Un usage d'entraînement peut ainsi exiger
+  `ancrage = requis` ou `genre = description`, et refuser `inconnu` hors mode strict. **`lecture.ancrage` ne dit pas la variante d'ancrage** : il dit seulement si
+  l'ancrage est requis par le genre (`requis`) ou acquis par construction (`par_construction`). La variante employée, quand c'est la v2 de comparaison
+  (`OEDIPAMAAS_ANCRAGE=v2`), est dite par `versions.reglages.ancrage` (`"v2"` ; `"defaut"` sinon, c'est-à-dire la v1 restreinte) : un usage d'entraînement qui
+  exige `ancrage = requis` doit aussi lire `versions.reglages.ancrage` et refuser `"v2"`, qui lit comme figurée toute proposition au présent ou sans verbe.
+  **`lecture.marqueurs_sans_portee`** (amendement 3 du 19/12, D-r ; obligatoire dans `lecture`, entier >= 0, schéma fermé ; pour tous les genres) : le nombre d'**occurrences d'un marqueur
+  de la liste M qui n'ont ouvert aucune portée** (marqueur rattaché à un nom : « gravure d'après Rubens » ; parataxe ; incise non fermée ; marqueur sans tête gouvernante reconnue). Il ne dit rien de ce
+  qui n'est pas un marqueur (« selon un axe diagonal », « according to the inscription » : X n'est pas une source) ni du récit non marqué. **Un usage d'entraînement exclut les documents où ce nombre
+  n'est pas nul** : le récit rapporté qui n'a pas pu être borné par l'analyse reste lisible comme une figure. Un document dont la lecture a été interrompue par le délai (aucun code) a le même compte :
+  il est refait sur la même analyse, jamais écrit 0 faute de savoir.
+- **Le manifeste** compte les documents par valeur d'ancrage : `documents_par_ancrage` `{requis, par_construction}` (obligatoire en 1.5, entiers >= 0 ; 0 et 0 avec la baseline).
+- **Le récit rapporté (D-r).** Une liste M de marqueurs (`oedipamaas/socle/marqueurs_recit.pl` : données, avec un exemple et un contre-exemple par marqueur ;
+  « selon X », « d'après X », « according to X », « dans le récit (de X) », « in the story (of X) », « X raconte que », « la légende veut que », « as told in X »)
+  ouvre une portée : les assertions de la proposition gouvernée prennent `portee(A, source)` et `enonciateur(A, cite(X))` (`cite(recit_non_nomme)` sans source
+  nommée) ; elles n'appuient rien. Actif par défaut pour tous les genres, sans changement de forme de la sortie ; **une description sans marqueur de M a la même
+  sortie qu'avant**. Un marqueur rattaché à un nom (« gravure d'après Rubens ») n'ouvre aucune portée ; « selon un axe diagonal » et « according to the inscription »
+  n'en ouvrent pas (X n'est pas une source). Un oblique (`obl`) de la racine de l'analyse est lu comme un oblique d'un prédicat, même si la racine est un nom (« Dans l'histoire de Jonas, une baleine avale le prophète » : l'analyseur fait de « baleine » la racine) ; un complément du nom (`nmod`) d'une racine reste sans portée. « the legend tells (that) » : « that » est facultatif quand le sujet est un nom de récit placé juste avant le verbe. Repli déclaré : un marqueur sans tête gouvernante, ou un verbe de récit sans complément dans l'analyse, couvre le reste de
+  la phrase (une analyse défaillante ne laisse pas passer le récit : le repli ne peut que retirer des appuis). Hors garantie : tout récit sans marqueur de M, tout
+  marqueur rattaché à un nom par l'analyseur, sauf l'incise ci-dessous (l'analyseur attache souvent un « d'après X » ou un « according to X » placé après un nom au nom qui le précède :
+  « A saint reads a book, according to the legend » n'est pas couvert, faute de virgule après le marqueur ; mesuré sur des phrases d'essai,
+  non sur le banc), une proposition liée à la principale par une parataxe ou un point-virgule (« According to Genesis, Abraham sacrifices Isaac; an angel stops him »), toute source hors de la liste (« Dans la Bible, … » : « dans » ne vaut que devant un nom de récit ; « livre » et « book » ne sont une source qu'avec un nom propre pour complément : « d'après le livre de Tobie »),
+  un récit dont la source n'est introduite par aucun des quatre motifs (« the story goes that » l'est ; « the story has it that » ne l'est pas). La liste a une version et une empreinte (celle du contenu, indépendante des commentaires) :
+  `versions.marqueurs_recit` `{version, empreinte}` (obligatoire pour le noyau en 1.5, absent de la baseline).
+- **L'ancrage restreint (amendement 2 du 19/12, après la revue de sûreté et la mesure du banc R ; `docs/CHANTIER_R.md`, § 4.1, point 1).** La v1 d'avant prenait
+  pour ancres le sujet ou l'objet de tout verbe d'action, le porteur d'une posture, le sujet d'un verbe à cadre spatial ; elle laissait `represente` à un événement sans
+  participant, propageait l'ancrage d'une entité à tout événement dont elle est un participant et ancrait « voir » quelle que soit la personne qui voit (« Judith tue
+  Holopherne. » en notice : 14 codes `conditionnel`). Sous l'option `ancrage(requis)` **seulement** (le chemin d'avant, les outils et la lecture `description` / `inconnu`
+  non strict restent à l'octet) :
+  - **ancres** : le complément d'un pont (verbe de représentation ou de monstration, nom de représentation « portrait de X », « image of X », « visible »,
+    `interpretation.pl`, `ar_ancre_base/2`) ; une entité placée dans un cadre de l'image ; « voir » / « see » seulement si celui qui voit est le spectateur
+    (on, nous, we, one, the viewer, le spectateur, un nom d'œuvre) ou au passif sans complément d'agent (« vue par David » ne rattache rien). Un verbe d'action, une
+    posture, un cadre non pictural n'ancrent rien. Le complément d'agent d'un pont (« représenté par Rubens ») n'est pas une ancre ; le sujet d'un passif en est une. **Amendement 3 du 19/12** :
+    le sujet actif d'un pont n'est plus une ancre, pour aucun verbe (le sujet d'un verbe d'apparition, « Le Christ apparaît à Marie-Madeleine » ; l'ancre d'« un lion figure au centre » est le cadre).
+  - **cadre de l'image** : plan, premier plan, arrière-plan, gauche, droite (foreground, background, left, right) sont toujours de l'image ; coin, angle, fond, centre,
+    milieu, distance, côté, haut, bas (corner, center, middle, distance, side, top, bottom) sont ambigus (« au milieu du désert », « au fond de la mer ») : de l'image sans
+    complément du nom (« au centre, un homme lit ») ou avec un complément qui est l'image (une œuvre ou un autre nom de cadre : « au centre du tableau »), sinon **prudence : pas d'ancre**.
+  - **propagation** entité → événement : seulement si l'événement n'est pas un verbe fini au passé (`Tense=Past`, passé composé compris ; l'imparfait et le plus-que-parfait
+    du français, `Imp` et `Pqp`, sont lus comme du passé). Un événement fini au passé est `non_ancre` même si un de ses participants est ancré, et ne relie plus ses participants
+    (« Le tableau représente le lion de saint Marc, qui mourut à Alexandrie » : le lion est représenté, mourir et Alexandrie ne le sont pas). Les relations, la coordination,
+    les compléments du nom et la coréférence propagent comme avant.
+  - **événement ou assertion sans participant** : `non_ancre` (« Il mourut en 1520. »).
+  - **Amendement 3 du 19/12, après la seconde revue de sûreté** (même option `ancrage(requis)` seulement) :
+    - **un pont verbal** (représenter, montrer, peindre, depict, show…, `voir` compris) **n'ancre son complément que si celui qui représente est le spectateur, l'œuvre (un nom d'œuvre) ou absent** : au passif sans
+      complément d'agent, ou avec un agent qui est le spectateur ou l'œuvre ; un participe actif ou une relative prend pour sujet sa tête (« un tableau montrant saint Jérôme » : l'œuvre ; « un homme montrant un livre » :
+      une personne), un infinitif ou un conjoint le sujet de son verbe gouverneur. Un sujet personne en fait une action du récit (« Moïse montre les tables de la Loi au peuple. ») : « Rubens a représenté un lion » perd son
+      ancre (perte de rappel acceptée) ;
+    - **un nom de pont dans une locution n'ancre rien** : « à l'image de », « en vue de », « à la figure de », « in view of », « in the image of », « in the likeness of » (liste fermée `locution_de_pont/2`) ;
+      « portrait de X » reste un pont ;
+    - **« voir » / « see » au passif n'ancre que sous forme de participe sans auxiliaire ou au présent** (« vu de dos », « seen at left », « A lion is seen ») ; jamais au passé fini (« Saint Pierre fut vu à Rome »,
+      « Saint Peter was seen in Rome » ; passé composé compris). Les participes « vu », « vue », « vus », « vues » que l'analyseur donne pour lemme sont lus comme « voir » (ancrage requis seulement) ;
+    - **l'événement pont et son sujet œuvre sont `non_ancre`**, et rien ne se propage par les rôles de cet événement (« The painting shows a lion. » : le lion est représenté ; « painting » et « show » ne le sont pas) ;
+    - **aucune propagation par une apposition**, ni par une coréférence née d'une apposition, ni par les compléments du nom d'une apposition (« Portrait de Charles Quint, vainqueur des Turcs à Tunis. » : Charles Quint est
+      représenté, « vainqueur », « Turcs » et « Tunis » non).
+  - **ordre D-r** : les portées de M sont calculées **avant** l'ancrage ; un jeton en portée n'est jamais une ancre, et rien ne se propage par les rôles ni les relations d'une
+    assertion en portée. Pour tous les genres (chemin du noyau) : un marqueur **en incise** (entre deux virgules) que l'analyseur rattache à un argument (`nsubj`, `obj`, `obl`) d'un
+    prédicat ouvre la portée du prédicat, sauf si l'argument est un nom d'œuvre (« Gravure, d'après Rubens, montre un lion » : aucune portée de récit) ; un marqueur **en tête de phrase**
+    qui gouverne la racine couvre aussi les propositions coordonnées (`conj`) à la principale, même avec leur propre sujet. **Amendement 3 du 19/12 (D-r, tous les genres)** : une incise
+    **entre parenthèses ou entre tirets** vaut une incise entre virgules (« Abraham (selon la Bible) lève son couteau », « Abraham – selon la Bible – lève son couteau ») ; le compte de ce qui n'a ouvert aucune portée est
+    dit par `lecture.marqueurs_sans_portee`.
+  - **Hors garantie** de l'ancrage restreint : l'étiquetage de l'analyseur (un verbe au présent étiqueté au passé, « lit » étiqueté `Tense=Past`, perd l'appui de l'événement ; un
+    verbe passé étiqueté au présent le garde ; une analyse qui ne donne pas un participe pour un participe, ou qui rattache mal une incise : « Judith, d'après la Bible, tua Holopherne » est comptée dans
+    `marqueurs_sans_portee`, elle n'ouvre rien) ; un « voir » dont le sujet n'est pas dans la liste des spectateurs (« you », « vous », « the visitor ») ; les propriétés
+    (`propriete`) issues d'un verbe passé (« He was old », « il fut roi ») : la restriction au passé ne porte que sur les événements ; les noms de pont et d'œuvre absents des listes
+    fermées de `interpretation.pl` (`nom_de_pont/1`, `nom_d_oeuvre_ferme/1` : aucune lecture de K par l'ancrage) ; les cadres ambigus avec un complément autre que l'image (« au milieu
+    du tableau » est de l'image ; « au milieu de la place » ne l'est pas, même si la place est peinte).
+- **Ce qui ne change pas.** Le chemin historique, à l'octet près, hors `protocole` et `versions.regles` (l'empreinte du code, qui change avec toute modification
+  du moteur : `interpretation.pl` et `oedipamaas.pl` en font partie). Un document `description`, ou `inconnu` hors mode strict, sans marqueur de M : la même ligne
+  qu'en 1.4, hors `protocole`, `versions.regles`, `versions.marqueurs_recit`, `couts_ms` et `lecture`. Le noyau 0.4, son vérificateur et son oracle ne sont pas modifiés.
+- **Conséquence d'exploitation.** `interpretation.pl` fait partie du code qui produit l'index des requêtes compilées (`empreinte_code.pl`) : toute modification de ce
+  fichier rend l'index de la base périmé (`index_perime`, code 2) jusqu'à sa reconstruction (`outils/base/reconstruire_chaine.pl`, `docs/INSTALLATION.md`). Le contenu
+  de l'index ne change pas (les compilateurs appellent `interpreter/5` et `/6`, dont le comportement est inchangé).
+- **Coût de l'ancrage v1 (A6 le publie).** Sur les genres à ancrage requis, la v1 perd du rappel sur les notices (de l'ordre de la moitié des éléments d'après l'étude F3) : un
+  élément que le texte ne rattache pas à l'image (« Le Sacrifice d'Isaac. », « Abraham sacrifie son fils Isaac. », « Saint Jérôme, vers 1603. ») n'appuie aucun code ;
+  « On y voit un ange qui retient le bras d'Abraham. » et « The painting shows a lion. » gardent `represente` pour les référents rattachés.
 
 ## 4. Les dépendances par catégorie
 

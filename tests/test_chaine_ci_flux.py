@@ -18,7 +18,7 @@ les lanceurs de production (--base BASE --entree E.jsonl --sortie S.jsonl). Prop
       `ms_par_document`) et `versions.regles` (l'empreinte des sources du noyau, dont oedipamaas.pl : elle change avec tout changement de ce
       fichier, par construction). Tout le reste est comparé octet pour octet : codes, preuves, statuts, versions, ordre, erreurs.
 
-      PROJECTION 1.3 -> 1.2 (F-27). La commande écrit désormais le protocole 1.3 (spécification F-27, § 4 et avenant § 7), puis la 1.4 (D0, A1 : la 1.3 plus declarations, figure et documents_sans_description, que la projection retire). Les références de
+      PROJECTION 1.3 -> 1.2 (F-27). La commande écrit désormais le protocole 1.3 (spécification F-27, § 4 et avenant § 7), puis la 1.4 (D0, A1 : la 1.3 plus declarations, figure et documents_sans_description, que la projection retire), puis la 1.5 (D0-b, D-r : la 1.4 plus lecture, versions.marqueurs_recit et documents_par_ancrage, que la projection retire aussi). Les références de
       tests/donnees_flux/ sont des sorties 1.2 de la version de référence SANS flux ; elles ne se régénèrent jamais d'après le code testé (LISEZMOI),
       et il n'existe pas de version de référence sans flux qui écrive la 1.3 : elles restent donc INTACTES. Les tests test_b_* comparent la référence
       à la PROJECTION 1.3 -> 1.2 de la sortie (tests/projection_1_3_vers_1_2.py : ce qu'elle retire ou réécrit, ses deux modes, sa sérialisation à
@@ -242,8 +242,10 @@ def chemins_des_differences(a, b, chemin=""):
 
 # Pour un calcul complet (aucune interruption), tout ce que la 1.3 change : (liste fermée, § 4 de la spécification F-27)
 DIFFERENCES_PERMISES_DOCUMENT = {"protocole", "qualification", "complet_diagnostic", "interruption_diagnostique",
-                                 "codes[].complet_diagnostic", "codes[].satisfaction.necessaire_etat"}
-DIFFERENCES_PERMISES_MANIFESTE = {"protocole", "incomplets_diagnostiques", "documents_sans_description"}      # D0 (A1, C3) : la 1.4 ajoute le compteur
+                                 "codes[].complet_diagnostic", "codes[].satisfaction.necessaire_etat",
+                                 "lecture", "versions.marqueurs_recit"}      # D0-b, D-r : la 1.5 ajoute `lecture` et versions.marqueurs_recit
+DIFFERENCES_PERMISES_MANIFESTE = {"protocole", "incomplets_diagnostiques", "documents_sans_description",      # D0 (A1, C3) : la 1.4 ajoute le compteur
+                                  "documents_par_ancrage", "versions.marqueurs_recit"}                          # D0-b, D-r : la 1.5 ajoute le compteur par ancrage et la liste M
 
 
 @pytest.mark.parametrize("nom", sorted(LOTS))
@@ -264,7 +266,7 @@ def test_b_la_sortie_ne_differe_de_sa_projection_que_par_la_liste_fermee(lots, n
         vues |= diff
         # D0 (A2, A1-3) : ces lots n'ont aucun titre ; declarations et figure n'y paraissent pas (leur apparition sur un document sans titre est un échec)
         assert "declarations" not in o and "figure" not in o, o["document"]
-        assert (o["protocole"], q["protocole"]) == ("1.4", "1.2")      # D0 (A1, V1) : la commande écrit la 1.4
+        assert (o["protocole"], q["protocole"]) == ("1.5", "1.2")      # D0-b : la commande écrit la 1.5
         assert o["qualification"] == q["qualification"] + " " + proj.PHRASE_QUALIFICATION_1_3
         assert "complet_diagnostic" not in q and "interruption_diagnostique" not in q
         assert q["complet"] == o["complet"]                              # couplé = décisionnel quand rien n'est interrompu
@@ -370,7 +372,7 @@ def test_b_projection_negatif_toute_cle_ou_valeur_inattendue_leve_une_erreur():
     casse(lambda m: m.pop("complet_diagnostic"))
     casse(lambda m: m.pop("interruption_diagnostique"))
     casse(lambda m: m.update(protocole="1.2"))
-    casse(lambda m: m.update(protocole="1.5"))      # D0 (A1) : la 1.4 est projetable ; la 1.5 est inconnue
+    casse(lambda m: m.update(protocole="1.6"))      # D0-b : la 1.5 est projetable ; la 1.6 est inconnue
     casse(lambda m: m.update(qualification=m["qualification"].replace(proj.PHRASE_QUALIFICATION_1_3, "")))                 # phrase absente
     casse(lambda m: m.update(qualification=m["qualification"] + " " + proj.PHRASE_QUALIFICATION_1_3))                      # phrase deux fois
     casse(lambda m: m.update(qualification=m["qualification"] + " fin"))                                                     # pas en fin de chaîne
@@ -841,7 +843,7 @@ def test_e_lot_vide_un_fichier_vide_des_comptes_a_zero_et_le_code_0(base, tmp_pa
     assert (m["documents"], m["erreurs"], m["incomplets"], m["lignes_vides"], m["codes"]) == (0, 0, 0, 0, {})
     assert all(m["couts_ms"][ph] is None for ph in PHASES)               # aucune valeur mesurée : pas d'agrégat (null, que le validateur accepte)
     assert (recap["documents"], recap["erreurs"], recap["incomplets"]) == (0, 0, 0)
-    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.4"
+    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.5"
 
 
 def test_e_lot_de_lignes_blanches_aucune_ligne_de_sortie_et_les_lignes_vides_comptees(base, tmp_path):
