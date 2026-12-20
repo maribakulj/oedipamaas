@@ -124,7 +124,15 @@ Périmètre comparable ; précision [IC] ; couples par texte ; justes estimés p
 
 ## 8. Fichiers
 
-Sous `campagnes_1912/c5_ablations/` de la branche de données : `etats/` (synthèse, contrôle de rejeu, couples par état,
-journaux, scripts adaptés), `etats/E7_pref/` et `etats/E7_lex/` (filtres), `echantillon/`, `feuilles/`, `annotations/`,
-`adjudication/` (lectures premières scellées), `reference.json`, `mesures/mesures.json`, `scripts/`, `revue/`. Les K, les
-bases et les preuves détaillées (appuis DBnary et WOLF) restent hors de la branche, décrits par leurs empreintes.
+Branche `donnees/banc-graphes`, dossier `campagnes_1912/c5_ablations/`, commit 99d0ed58, `CAMPAGNE.json` de sha256
+`6929657473e3d8d45d9bf954396866fe7603ea5958c4b1a5c032d89bf325543d` (vérifié, code 0) : `etats/` (synthèse, contrôle de
+rejeu, couples par état, journaux, scripts adaptés), `echantillon/`, `feuilles/`, `annotations/`, `adjudication/`
+(lectures premières scellées), `reference.json`, `mesures/mesures.json`, `scripts/`, revue. Exclus de la branche publique,
+avec empreinte et recette (`etats/lancer_tout.sh`) : les K, les bases, les preuves détaillées (`codage_preuves`,
+`alternatives`), les graines, et les fichiers de filtres A-pref et A-lex (appuis dérivés de DBnary et WOLF, licence à
+déclarer). Une copie privée complète est dans les fichiers du projet (`c5_1912/campagnes_1912_prive.tar.xz`, sha256
+`5dab7a1fd08ffddb6c627b6202065879aaae49d5a00b2a37ee26d100c7e607e9`).
+
+Préparations (`PREPARATIONS_1912.md`) : `campagnes_1912/cah_p1_c5/` (commit 02cefd4b, sans les clés de désaveuglement ni
+les étiquettes des agents, qui ne doivent pas être publiques avant la contre-annotation) et `campagnes_1912/sel_jeu/`
+(commit ad6e68df, sans les textes tiers).
