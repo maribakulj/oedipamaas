@@ -1,0 +1,2 @@
+# requête synthétique d'extrait (sert à l'empreinte du fichier de requête, D11)
+SELECT ?item ?notation WHERE { ?item wdt:P1257 ?notation }

@@ -1,0 +1,14 @@
+{"qid":"Q9100010","notation":"11H(ANTHONY ABBOT)","langue":"fr","libelle":"Antoine","type":"alias"}
+{"qid":"Q9100010","notation":"11H(ANTHONY ABBOT)","langue":"en","libelle":"Anthony","type":"alias"}
+{"qid":"Q9100011","notation":"11H(ANTHONY OF PADUA)","langue":"fr","libelle":"Antoine","type":"alias"}
+{"qid":"Q9100011","notation":"11H(ANTHONY OF PADUA)","langue":"en","libelle":"Anthony","type":"alias"}
+{"qid":"Q9100020","notation":"71C999","langue":"fr","libelle":"Épisode fantôme","type":"label"}
+{"qid":"Q9100020","notation":"71C999","langue":"en","libelle":"Phantom episode","type":"label"}
+{"qid":"Q9100021","notation":"71c131","langue":"fr","libelle":"Isaac minuscule","type":"label"}
+{"qid":"Q9100022","notation":"73A52(+11)","langue":"fr","libelle":"Annonciation modèle","type":"label"}
+{"qid":"Q9100023","notation":"71C131","langue":"fr","libelle":"Ligature d'Isaac","type":"label"}
+{"qid":"Q9100030","notation":"71B42","langue":"fr","libelle":"Babel en peinture","type":"label","classes":["Q9100001"]}
+{"qid":"Q9100030","notation":"71B42","langue":"en","libelle":"Babel in paint","type":"alias","classes":["Q9100001"]}
+{"qid":"Q9100031","notation":"71B42","langue":"fr","libelle":"Babel peinte","type":"label","classes":["Q3305213"]}
+{"qid":"Q9100032","notation":"71B42","langue":"fr","libelle":"Babel nue","type":"label"}
+{"qid":"Q9100033","notation":"71B42","langue":"fr","libelle":"Babel mixte","type":"label","classes":["Q9100001","Q5"]}
