@@ -18,6 +18,17 @@ emploi un code se prête, d'après sa forme. **Il n'est jamais un statut de vér
   garde les conclusions qui reposent sur une inférence sémantique au-delà des mots du texte (inclusion, sens d'un autre
   mot), et aucun réglage par défaut ne les retire.
 - Aucun usage ne promeut un code vers `exploitable: true`. Aucun ne masque une hypothèse.
+- Deux raisons d'inexploitabilité s'ajoutent à celles de l'exploitabilité (arbitrages de la propriétaire du 19/12, Q-A2, Q-A4) ; elles viennent après
+  « K d'essai » et « hypothèse non attestée », dans cet ordre, et le code reste rendu en entier :
+  - **« clôture postulée »** (Q-A4 (a)) : une preuve du code emploie un `exhaustif(_)` (de désignation ou lexical) fondé par un postulat. Le code
+    reste accessible mais n'est pas `certifie` : il est inexploitable pour produire des données d'entraînement fiables. Les postulats
+    d'inclusion, de `distincts` et d'`alias` n'y comptent pas. Conséquence : avec l'adaptateur historique et `--k-convention d30`, dont les
+    clôtures sont déclarées par le postulat `convention:d30_inventaire_clos`, **aucun code n'est exploitable** ;
+  - **« K en mode attestees_seules : information incertaine masquée (vérification en mode complet requise) »** (Q-A2 (a), R2-3) : un code tiré
+    d'un K en `attestees_seules` peut devoir sa force au masquage d'une information incertaine pertinente ; la vérification
+    complémentaire est le calcul sur la vue `complet`. Un K sans mode déclaré (adaptateur historique) n'est pas concerné.
+  Comme `certifie` ⇔ `exploitable`, un code `etabli` dans l'un de ces deux cas n'est jamais `certifie` ; il est classé selon
+  les règles suivantes du § 3 (`appui_lexical_direct` si sa preuve est de classe `mot_egal_type`, sinon `exploratoire`).
 - La précision des usages n'est pas mesurée par cette spécification. La mesure de précision du codage libre
   (`precision_codage_libre/`, strates S1 = appui lexical direct et S2 = les autres) la donnera.
 

@@ -609,6 +609,7 @@ c2(arb_cloture_postulee_complet, k_jean_post, complet, fr, en,
    [entite(e1, homme, p_1), nom(n1, e1, jean, p_2)], requete(q, nom(v(x), ['JOHN'])),
    a(etablie_sous_hypotheses, exact([hyp(designation, designation_supposee(n1, 'JEAN', ['JOHN']))])), [lien(designation_chaine('JEAN', _))]).
 % E2 : attestees_seules, i_b est retiré, JEAN perd son exhaustif(designe) : R1 sous designation_supposee ; jamais plus fort qu'en complet
+% (Q-A2 (a), 19/12 : dans le domaine de (b2), le K k_jean_post n'a aucun alias non certain (l'alias i_a/i_x est attesté) ; pas de garde nécessaire)
 c2(arb_cloture_postulee_attestees_seules, k_jean_post, attestees_seules, fr, en,
    [entite(e1, homme, p_1), nom(n1, e1, jean, p_2)], requete(q, nom(v(x), ['JOHN'])),
    a(etablie_sous_hypotheses, exact([hyp(designation, designation_supposee(n1, 'JEAN', ['JOHN']))])), [lien(designation('JEAN', i_a, _))]).
@@ -1247,6 +1248,8 @@ test(e1_premisse_niee_par_k_ne_certifie_rien) :-
 test(e1_premisse_possiblement_niee_reste_conditionnelle) :-  % négatif
     t2_ok([arb_premisse_possiblement_niee_alias_propose, premisse_forme_differente_meme_cle_ouvert]).
 % E2 : INV-K4 étendu aux désignations ; l'attestees_seules n'est jamais plus fort que complet
+% (Q-A2 (a), 19/12 : (b2) vaut pour un texte sans négation et un K sans alias non certain visible en complet ; k_jean_post n'a qu'un alias attesté,
+%  donc dans le domaine ; le contre-modèle hors domaine est cf3_03 de donnees_campagne_a/ksa_cas.pl ; aucun attendu ne change)
 test(e2_cloture_postulee_attestees_seules_jamais_plus_forte) :-
     t2_ok([arb_cloture_postulee_complet, arb_cloture_postulee_attestees_seules]),
     t2_k(k_jean_post, complet, Kc), t2_k(k_jean_post, attestees_seules, Ka),
