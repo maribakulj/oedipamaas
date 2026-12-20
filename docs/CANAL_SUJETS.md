@@ -296,3 +296,47 @@ Lectures retenues là où le texte des § 1 à 8 et du § 7 ter laisse un choix 
   manifeste et de leurs fichiers `.partiel` est comparé à ceux des entrées avant toute écriture ; l'empreinte d'entrée du manifeste est
   calculée avant l'écriture.
 - **Divisions de la table** : préfixes `7`, `8`, `9` (qui contient 94 à 98), `11H` (qui contient `11HH`) ; les modèles `(...)`, les fichiers de clés et les libellés vides sont ignorés et comptés au manifeste.
+
+## 10. État au 20/12 : mesures et limites
+
+**Revues.** Trois revues ciblées (auditeur sémantique) : la première (3 bloquants : B1 à B3) et la contre-revue
+(N1, N2) ont conduit aux décisions D1 à D16 (§ 7 ter) ; la troisième conclut « intégrable », sans point bloquant.
+Tests : acceptation 257 (+9 sous-tests, écrits d'après la spécification, sans lecture du code), développeur 239.
+
+**Tables** (`/home/user/donnees/sujets/`, hors dépôt) : v1 (L2 entier, 20 341 éléments), v2 (17 classes d'œuvre en
+P31 direct, 952), v3 (classes d'œuvre fermées par P279*, 144), v4 (règle positive D14, 10 éléments L2 ; table de
+référence). Listes de classes figées : `classes_oeuvre_2026-12-20.json` (70 classes), `classes_sujet_2026-12-20.json`
+(17 classes), produites par `outils/sujets/acquisition_wikidata.py` (Python : acquisition réseau de données externes,
+hors moteur ; rejeu hors ligne identique à l'octet).
+
+**X-norm** (180 titres d'œuvres Wikidata, référence P921 ou P180 dans les divisions du § 3, graine `xnorm_2012_v2` ;
+cible 200 non atteinte ; protocole figé avant la mesure ; détail et sorties archivés). Ligne principale : 164 titres
+non circulaires ; IC de Wilson à 95 %.
+
+| table, canal | désignés | précision stricte | rappel strict |
+|---|---|---|---|
+| v1, e702ecb7 | 12 | 7/12 = 58,3 % [31,9 ; 80,7] | 4,3 % [2,1 ; 8,6] |
+| v2, e702ecb7 | 6 | 4/6 = 66,7 % [30,0 ; 90,3] | 2,4 % [0,9 ; 6,1] |
+| v3, 7d59f3bf | 5 | 3/5 = 60,0 % [23,1 ; 88,2] | 1,8 % [0,6 ; 5,2] |
+| v4, 7d59f3bf | 3 | 2/3 = 66,7 % [20,8 ; 93,8] | 1,2 % [0,3 ; 4,3] |
+
+Témoins métaphoriques (28) : S2 tenu dans toutes les configurations (aucun `declare`, aucune désignation sans
+hypothèse) ; 13 sont désignés sous hypothèse avec v4, ce que le § 5 admet (un titre peut être métaphorique).
+
+Lecture : le canal est très prudent (161 titres sur 164 `non_resolu` avec v4) ; un titre d'œuvre égale rarement un
+libellé d'Iconclass. L'apport de L2 après exclusion des œuvres est presque nul. Aucun seuil de rétention n'est fixé
+(Q-R4 (c)) ; ces chiffres ne qualifient pas le canal pour l'entraînement.
+
+**Limites connues (non bloquantes, revue 3).**
+- Résidu de la règle positive : 5 des 10 éléments L2 gardés sont des œuvres atteintes par des classes que Wikidata
+  range sous « occurrence » (fresque, peinture religieuse) ; « Last Supper » désigne ainsi 73D244 (Institution de
+  l'Eucharistie) plutôt que 73D24 ; « Flood and Waters Subsiding » donne un `ambigu` dont deux candidats sont faux.
+- Monotonie du statut avec un complément d'agent : « Helena by Rossetti (Gn 22) » donne `declare(reference)` alors que
+  « Helena (Gn 22) » donne `ambigu` (D13 rend « rien » pour le segment, D4 ne voit donc pas de conflit). Option la plus
+  prudente, non appliquée : traiter un segment-personnage comme conflit dans la conciliation.
+- Le validateur relâché par D12 accepte un fondement mixte avec `nom_seul` sans personnage (la commande ne produit pas
+  de telles lignes) ; l'ordre des rejets de D14 masque le compte de D5 (la somme reste exacte) ; une erreur d'écriture
+  du manifeste après le renommage laisse la sortie sans manifeste (code 2) ; D15 coûte du rappel (« Macbeth (Act 1) »).
+- R3 : `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre.
+- X0 : vérifié localement avec une base de travail ; la CI ne lance pas les tests du canal explicitement.
+
