@@ -191,6 +191,11 @@ défaut 9.**
   n'est pas du JSON, un texte absent, une langue, un genre ou un protocole inconnus. `erreur` vaut
   `{"code": "…", "champ": "…", "message": "…"}`. Les autres champs du document sont alors absents ou nuls, et le
   validateur l'accepte ainsi : seuls `protocole`, `document` et `erreur` y sont exigés.
+- **une analyse cyclique** (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre : une analyse mal formée) est refusée à
+  l'entrée du lecteur (`interpretation:jetons/2`), sous toute option, par `error(arbre_de_dependances_cyclique(S, I), context(interpretation:jetons/2,
+  'cycle de têtes'))` : le document est en erreur (la commande y met le code `erreur_interne` et le terme d'erreur, qui est clos, comme message), le
+  lot continue, et le lecteur ne boucle plus sur un cycle (ancrage v1 ou v2). Une analyse à plusieurs racines ou une tête qui désigne un jeton absent
+  n'est pas un cycle : elle n'est pas refusée, et sa lecture ne change pas. Aucune analyse réelle observée n'est cyclique.
 - **les règles ajoutées après la revue de code** (quatrième précision, 29/11). Elles remplacent la troisième là où
   elles la contredisent.
   - **Le délai a deux niveaux.**
@@ -635,7 +640,9 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
   **`options.strict: null` est refusé** (`champ_invalide`, `options.strict`) : un nul n'est ni vrai ni faux, et le lire comme « non fourni » serait un repli silencieux ; pour ne pas
   fixer le mode dans le document, on omet la clé.
 - **`lecture`** (champ du document, obligatoire en 1.5 sur toute ligne du noyau sans erreur qui a un texte de figure ; absent d'une ligne en erreur, d'une ligne
-  `figure: "sans_description"`, et de la baseline) : `{"genre": <genre effectif de la lecture>, "ancrage": "requis" | "par_construction", "strict": <booléen>, "marqueurs_sans_portee": <entier >= 0>}`.
+  `figure: "sans_description"`, et de la baseline) : `{"genre": <genre effectif de la lecture>, "ancrage": "requis" | "par_construction", "strict": <booléen>, "marqueurs_sans_portee": <entier >= 0>}`, et, **seulement si
+  la commande a reçu `--experience`**, le champ facultatif `experience` `{"nom": "passe_narratif", "appliquee": <booléen>}` (voir « L'expérience du lecteur » plus bas ; schéma fermé, contrôlé par le
+  validateur). Sans `--experience`, aucun champ nouveau : `lecture` est celle ci-dessus.
   Le genre effectif est celui de `genre_de_lecture/3` (jamais `titre`). Table, contrôlée par le validateur : `description` : `par_construction` ;
   `cartel`, `notice`, `savant` : `requis` ; `inconnu` : `par_construction` si `strict` est faux, `requis` s'il est vrai. Un usage d'entraînement peut ainsi exiger
   `ancrage = requis` ou `genre = description`, et refuser `inconnu` hors mode strict. **`lecture.ancrage` ne dit pas la variante d'ancrage** : il dit seulement si
@@ -647,6 +654,25 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
   qui n'est pas un marqueur (« selon un axe diagonal », « according to the inscription » : X n'est pas une source) ni du récit non marqué. **Un usage d'entraînement exclut les documents où ce nombre
   n'est pas nul** : le récit rapporté qui n'a pas pu être borné par l'analyse reste lisible comme une figure. Un document dont la lecture a été interrompue par le délai (aucun code) a le même compte :
   il est refait sur la même analyse, jamais écrit 0 faute de savoir.
+- **L'expérience du lecteur : `--experience passe_narratif`** (étude E2, Q-R13 (b) ; EXPÉRIMENTALE, **désactivée par défaut**). Option de la commande (lot et `--texte`, le noyau seulement ;
+  la seule valeur est `passe_narratif`), passée au lecteur par l'option `experience(passe_narratif)` de `interpretation:interpreter/7,8` ; il n'y a ni variable d'environnement ni option de
+  document. Règle exacte : section « Le passé narratif » de `oedipamaas/socle/interpretation.pl` ; étude et mesures : docs/ (étude E2). En deux mots : quand l'ancrage est par construction
+  (genre `description`, ou `inconnu` hors mode strict), une assertion dans une proposition **au passé fini** (passé simple, imparfait, plus-que-parfait, passé composé en français ;
+  simple past, past perfect en anglais ; le passif au passé en est) que l'**ancrage restreint** rendrait `non_ancre` devient `non_ancre` au lieu de `represente` ; les autres assertions sont
+  inchangées. Le conditionnel et le subjonctif (`Mood=Cnd`, `Mood=Sub` : « aurait tué », « eût tué », « aurait été peint par… ») ne sont pas du passé narratif et gardent le traitement
+  actuel. L'option ne retire donc que des `represente`, jamais n'en ajoute.
+  - **Erreurs d'usage** (code 2, message d'usage) : `--experience` avec une valeur autre que `passe_narratif` ; `--experience` avec `--raisonneur historique-t1t2` (la baseline n'a pas de lecture
+    par genre : aucune option sans effet). Au niveau du lecteur : `domain_error(experience, V)` pour toute valeur autre (toutes les occurrences de `experience(_)` sont validées),
+    `existence_error(option, ancrage)` sans l'option `ancrage(_)` ; les erreurs ont un contexte clos.
+  - **Sortie.** Quand `--experience` est demandée, chaque ligne du noyau qui a une `lecture` porte `lecture.experience` = `{"nom": "passe_narratif", "appliquee": <booléen>}` et
+    `versions.reglages.experience` = `"passe_narratif"` (un réglage qui change la sortie est déclaré : E10). Sans `--experience`, **aucun** de ces champs (facultatifs, additifs : protocole 1.5 inchangé de forme ;
+    la sortie sans l'option est identique à l'octet à celle d'avant, hors `couts_ms`, `versions.regles` et `versions.reglages.index_perime`).
+  - **Sémantique d'`appliquee`.** `true` : le document est lu avec l'ancrage par construction (`lecture.ancrage = "par_construction"`), la règle a été évaluée sur son texte. `false` : le genre du
+    document requiert déjà l'ancrage (`cartel`, `notice`, `savant`, `inconnu` en mode strict) ; l'expérience est **ignorée avec mention** (jamais refusée : un lot mêle les genres) et la lecture
+    est celle du lecteur sans l'option. `appliquee: true` ne dit pas qu'un code a changé : un texte au présent, ou déjà non ancré, y est identique.
+  - **Mise en garde (usages d'entraînement).** Une sortie produite avec `--experience` **n'est pas la lecture par défaut** : elle ne doit pas servir à l'entraînement de figure, ni à aucun
+    usage qui suppose la lecture par défaut, sans une décision de la propriétaire. Un usage qui lit `lecture` doit refuser (ou traiter à part) les lignes où `lecture.experience` ou
+    `versions.reglages.experience` est présent.
 - **Le manifeste** compte les documents par valeur d'ancrage : `documents_par_ancrage` `{requis, par_construction}` (obligatoire en 1.5, entiers >= 0 ; 0 et 0 avec la baseline).
 - **Le récit rapporté (D-r).** Une liste M de marqueurs (`oedipamaas/socle/marqueurs_recit.pl` : données, avec un exemple et un contre-exemple par marqueur ;
   « selon X », « d'après X », « according to X », « dans le récit (de X) », « in the story (of X) », « X raconte que », « la légende veut que », « as told in X »)
@@ -717,7 +743,7 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
     du tableau » est de l'image ; « au milieu de la place » ne l'est pas, même si la place est peinte).
 - **Ce qui ne change pas.** Le chemin historique, à l'octet près, hors `protocole` et `versions.regles` (l'empreinte du code, qui change avec toute modification
   du moteur : `interpretation.pl` et `oedipamaas.pl` en font partie). Un document `description`, ou `inconnu` hors mode strict, sans marqueur de M : la même ligne
-  qu'en 1.4, hors `protocole`, `versions.regles`, `versions.marqueurs_recit`, `couts_ms` et `lecture`. Le noyau 0.4, son vérificateur et son oracle ne sont pas modifiés.
+  qu'en 1.4, hors `protocole`, `versions.regles`, `versions.marqueurs_recit`, `couts_ms` et `lecture`. Sans `--experience`, la sortie du noyau est identique à l'octet à celle d'avant l'option (hors `couts_ms`, `versions.regles` et `versions.reglages.index_perime`). Le noyau 0.4, son vérificateur et son oracle ne sont pas modifiés.
 - **Conséquence d'exploitation.** `interpretation.pl` fait partie du code qui produit l'index des requêtes compilées (`empreinte_code.pl`) : toute modification de ce
   fichier rend l'index de la base périmé (`index_perime`, code 2) jusqu'à sa reconstruction (`outils/base/reconstruire_chaine.pl`, `docs/INSTALLATION.md`). Le contenu
   de l'index ne change pas (les compilateurs appellent `interpreter/5` et `/6`, dont le comportement est inchangé).

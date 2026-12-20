@@ -112,12 +112,16 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %   variante_ancrage(v2) : avec ancrage(requis), la v2 (mondes.pl) à la place de la v1 (comparaison seulement ; la commande la déclare dans versions).
 %   recit_rapporte(true) : les assertions dans la portée d'un marqueur de la liste M (marqueurs_recit.pl) prennent la portée `source`. Les portées sont calculées
 %       AVANT l'ancrage (amendement 2 du 19/12) : un jeton en portée n'est jamais une ancre.
+%   experience(passe_narratif) : EXPÉRIMENTALE, désactivée par défaut (étude E2, Q-R13 (b) ; section « Le passé narratif » plus bas, qui écrit la règle exacte). Avec
+%       ancrage(par_construction), une proposition au passé fini non rattachée à l'image (ancrage RESTREINT) est `non_ancre`. Sans effet avec ancrage(requis) (déjà
+%       requis). Exige l'option ancrage(_) (le chemin du noyau) ; toute autre valeur que passe_narratif est une erreur. Sans cette option, rien ne change.
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, _).
 
 % MarqueursSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (marqueur rattaché à un nom, parataxe, incise non
 % fermée ; amendement 3 du 19/12) ; 0 sans l'option recit_rapporte(true) (la liste M n'est pas lue)
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSansPortee) :-
     must_be(list, Options),
+    experience_valide(Options),
     b_setval(interpretation_langue, Langue),
     b_setval(interpretation_options, Options),
     jetons(Phrases, Ts),
@@ -160,11 +164,31 @@ nom_du_texte(_, F, F).
 sans_point_final(N0, N) :- ( sub_atom(N0, B, 1, 0, '.'), B > 1 -> sub_atom(N0, 0, B, _, N) ; N = N0 ).
 
 % jetons : t(S, I, Forme, Lemme, Cat, Traits, Tete, Rel, D, F), S le numéro de phrase
+%
+% Contrôle d'entrée : une analyse dont les têtes forment un cycle est refusée ici, au seul point par où passent toutes les analyses (interpreter/8) :
+% la remontée des têtes revient sur un jeton déjà visité (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre…). Elle lève
+% error(arbre_de_dependances_cyclique(S, I), context(interpretation:jetons/2, 'cycle de têtes')) : contexte clos, la ligne d'erreur ne dépend pas de
+% l'exécution. Sans ce contrôle, la remontée de l'ancrage v1 (portee_jeton/3) ou v2 (mondes.pl) boucle sans fin sur un cycle ; aucune analyse réelle
+% observée n'en contient. Ne sont PAS refusées : une analyse à plusieurs racines (plusieurs têtes 0 : une forêt) et une tête qui désigne un jeton absent
+% de la phrase (la remontée s'arrête là ; ce n'est pas un cycle, et refuser changerait la sortie d'une analyse acyclique). Une analyse acyclique passe
+% sans effet : les jetons et les faits sont ceux d'avant.
 jetons(Phrases, Ts) :-
+    forall(nth1(S, Phrases, phrase(Ms)), controler_tetes(S, Ms)),
     findall(t(S, I, Fo1, L, C, Tr, H, R, D, F),
             ( nth1(S, Phrases, phrase(Ms)), member(mot(I, Fo, L0, C, Tr, H, R, D, F), Ms),
               sans_point(Fo, C, Fo1), lemme(I, L0, Fo1, C, L) ),
             Ts).
+
+controler_tetes(S, Ms) :-
+    foldl([mot(I, _, _, _, _, H, _, _, _), A0, A]>>put_assoc(I, A0, H, A), Ms, t, Tetes),
+    forall(member(mot(I, _, _, _, _, _, _, _, _), Ms), remonter_tetes(S, I, Tetes, [I])).
+
+remonter_tetes(S, I, Tetes, Vus) :-
+    get_assoc(I, Tetes, H),
+    (   ( H == 0 ; \+ get_assoc(H, Tetes, _) ) -> true               % racine, ou tête hors de la phrase : la remontée s'arrête
+    ;   memberchk(H, Vus) -> throw(error(arbre_de_dependances_cyclique(S, H), context(interpretation:jetons/2, 'cycle de têtes')))
+    ;   remonter_tetes(S, H, Tetes, [H|Vus])
+    ).
 
 % le lemme en minuscules, sauf pour un nom propre (la forme écrite) ; un nom commun en tête de phrase et en capitale
 % (« Portrait », « Allégorie » : la forme ordinaire d'un titre) prend sa forme en minuscules, l'analyseur le
@@ -958,6 +982,9 @@ ancrage_v2 :-
     ;   \+ getenv('OEDIPAMAAS_ANCRAGE', v1)
     ).
 
+ancrer(Genre, _, Ts, Ents, Rs, Fs0, Fs) :-               % l'expérience du passé narratif (étude E2) : seulement si l'ancrage est par construction
+    option_de_lecture(experience(passe_narratif)), \+ ancrage_requis(Genre), !,
+    pn_ancrer(Ts, Ents, Rs, Fs0, Fs).
 ancrer(Genre, _, _, _, _, Fs, Fs) :- \+ ancrage_requis(Genre), !.
 ancrer(_, FinTitre, Ts, Ents, _, Fs0, Fs) :-            % version 2, les deux mondes (mondes.pl)
     ancrage_v2, !,
@@ -1154,6 +1181,8 @@ ar_evenement_non_figure(Ts, Ents, Fs, A) :-
 
 % un verbe fini au passé : « tua », « killed », « priait » ; un participe passé avec un auxiliaire fini au passé (« fut couronné », « was killed »)
 % ou au présent actif (« a tué », « has painted » : passé composé) ; le conjoint d'un verbe fini au passé (« fut couronné et sacré »)
+% NB : le mode n'est pas lu. « aurait tué » (auxiliaire au conditionnel présent) est rangé avec le passé composé ; l'ancrage restreint exige l'ancrage, et ce rangement ne retire
+% qu'un appui de plus : le côté sûr. (L'option experience(passe_narratif), elle, exclut le conditionnel et le subjonctif : pn_clause_passee/2.)
 ar_passe_fini(Ts, V) :-
     V = t(S, I, _, _, _, _, H, R, _, _),
     (   ar_temps_passe_fini(V)
@@ -1333,6 +1362,97 @@ ar_cadre_pictural(Ts, S, IX, LX) :-
     ), !.
 cadre_de_l_image(L) :- memberchk(L, [plan, 'premier-plan', 'arrière-plan', gauche, droite, foreground, background, left, right]).
 
+
+% --- Le passé narratif (étude E2, Q-R13 (b) ; EXPÉRIMENTAL, désactivé par défaut : option experience(passe_narratif)) ------------------------------------------
+%
+% RÈGLE EXACTE. Applicable seulement quand l'ancrage est par construction (genre description, ou inconnu hors mode strict) : avec ancrage(requis), l'option
+% est sans effet (le texte est déjà soumis à l'ancrage restreint). Pour chaque assertion portee(A, represente), A est rendue `non_ancre` si et seulement si
+%   (1) A est dans une PROPOSITION AU PASSÉ FINI (pn_assertion_au_passe/4), et
+%   (2) A est `non_ancre` sous l'ancrage RESTREINT (ancrer_restreint/5, § 4.1 et § 4.5 de docs/CHANTIER_R.md) appliqué au même texte, aux mêmes portées de récit.
+% Toute autre assertion garde la portée que lui donne l'ancrage par construction (`represente`) : les propositions qui ne sont pas au passé fini sont traitées
+% comme avant. L'ancrage restreint n'est donc pas modifié : il est seulement consulté, assertion par assertion.
+%
+% PROPOSITION d'une assertion : on prend le jeton de l'assertion (jeton_de_assertion/5), puis le PRÉDICAT le plus proche en remontant les têtes, le jeton compris
+% (pn_predicat/2 : un verbe ou un auxiliaire, ou un mot qui porte une copule `cop`). Une entité tête d'une relative (« saint Pierre » dans « On voit saint Pierre
+% qui fut crucifié ») n'est pas un prédicat : sa proposition est celle de son gouverneur (« voit »), pas la relative ; l'événement « crucifier » est, lui, du passé.
+% Un jeton sans prédicat parmi ses ancêtres (« Un lion. ») n'est dans aucune proposition.
+%
+% PASSÉ FINI d'un prédicat P (pn_clause_passee/2), d'après les traits UD (Tense, VerbForm) de la FORME FINIE de la proposition : P lui-même s'il est VerbForm=Fin,
+% sinon ses auxiliaires ou copules (aux, aux:pass, cop) qui le sont :
+%   - la forme finie a Tense=Past, Imp ou Pqp : passé simple, imparfait, plus-que-parfait (l'auxiliaire est à l'imparfait ou au passé simple), « fut crucifié »,
+%     « dormait », « avait été » ; simple past (« killed »), past perfect (« had killed »), et par conséquent aussi le passif (« was killed ») et le progressif
+%     passé (« was standing »), dont l'auxiliaire fini est au passé ;
+%   - en FRANÇAIS seulement : le passé composé, un participe passé (Tense=Past, VerbForm=Part) avec un auxiliaire `aux` (aux, aux:tense) fini au présent (« a tué », « est tombé ») ;
+%     le passif au présent (« est couronné » : aux:pass) n'en est pas un ; en anglais, le present perfect (« has painted ») n'est pas un temps visé : il garde le
+%     traitement actuel (alors que ar_passe_fini/2, de l'ancrage restreint, le range avec le passé) ;
+%   - EXCLUSION (revue de E2) : si une forme finie du prédicat (verbe, auxiliaire, copule) est au CONDITIONNEL ou au SUBJONCTIF (Mood=Cnd, Mood=Sub), la proposition n'est
+%     pas au passé fini, quel que soit le temps : « Saint Pierre aurait tué un lion. » (aurait : Cnd, Pres), « eût tué » (Sub, Imp), « aurait été peint par Rubens » ; un
+%     conditionnel ou un subjonctif ne raconte pas un fait passé. Un prédicat sans forme finie propre en hérite par son gouverneur, comme ci-dessous. Cette exclusion est propre à
+%     l'option ; ar_passe_fini/2 (ancrage restreint, qui exige l'ancrage) ne la fait pas, et range « aurait tué » avec le passé composé : côté sûr (il retire un appui de plus) ;
+%   - un prédicat sans forme finie propre (participe, infinitif) qui est xcomp ou conjoint (conj) d'un prédicat hérite du passé fini de son gouverneur
+%     (« fut couronné et sacré », « voulait voir ») ; un participe en acl, advcl, appos, un adjectif, un infinitif seul : pas un passé fini ;
+%   - un prédicat à forme finie propre en décide seul (un conjoint au présent dans une coordination au passé n'est pas au passé).
+% Les traits sont ceux de l'analyse ; aucune forme n'est lue, aucun lexique.
+
+% experience_valide(+Options) : TOUTES les occurrences de experience(_) sont validées (pas seulement la première) ; une valeur autre que passe_narratif est une
+% domain_error(experience, V), une valeur non instanciée une instantiation_error, avec un contexte clos (aucune variable dans l'erreur levée) ; l'option exige ancrage(_).
+experience_valide(Options) :-
+    findall(E, ( member(O, Options), nonvar(O), O = experience(E) ), Es),
+    maplist(experience_connue, Es),
+    (   ( Es == [] ; memberchk(ancrage(_), Options) ) -> true
+    ;   throw(error(existence_error(option, ancrage), context(interpreter/8, 'experience(passe_narratif) exige l\'option ancrage(_)')))
+    ).
+
+experience_connue(E) :-
+    (   var(E) -> throw(error(instantiation_error, context(interpreter/8, 'experience(_) : la valeur doit être instanciée')))
+    ;   E == passe_narratif -> true
+    ;   throw(error(domain_error(experience, E), context(interpreter/8, 'experience(_) : passe_narratif est la seule expérience')))
+    ).
+
+pn_ancrer(Ts, Ents, Rs, Fs0, Fs) :-
+    ancrer_restreint(Ts, Ents, Rs, Fs0, Fr),
+    maplist(pn_portee(Ts, Ents, Fs0, Fr), Fs0, Fs).
+
+pn_portee(Ts, Ents, Fs0, Fr, portee(A, represente), portee(A, P)) :- !,
+    (   memberchk(portee(A, non_ancre), Fr), pn_assertion_au_passe(Ts, Ents, Fs0, A) -> P = non_ancre ; P = represente ).
+pn_portee(_, _, _, _, F, F).
+
+pn_assertion_au_passe(Ts, Ents, Fs, A) :-
+    once(jeton_de_assertion(Ts, Ents, Fs, A, T)),
+    pn_predicat_de(Ts, T, [], P),
+    pn_clause_passee(Ts, P), !.
+
+% le prédicat le plus proche en remontant, le jeton compris (le chemin des têtes est coupé s'il boucle)
+pn_predicat_de(Ts, T, Vus, P) :-
+    T = t(S, I, _, _, _, _, H, _, _, _),
+    \+ memberchk(S-I, Vus),
+    (   pn_predicat(Ts, T) -> P = T
+    ;   H > 0, jeton(Ts, S, H, Hd), pn_predicat_de(Ts, Hd, [S-I|Vus], P)
+    ).
+
+pn_predicat(Ts, t(S, I, _, _, C, _, _, _, _, _)) :-
+    (   memberchk(C, ['VERB', 'AUX']) -> true ; enfant(Ts, S, I, cop, _) ), !.
+
+pn_clause_passee(Ts, P) :-
+    P = t(S, I, _, _, _, _, H, R, _, _),
+    pn_formes_finies(Ts, P, Fins),
+    (   Fins \== []
+    ->  \+ ( member(F, Fins), trait(F, 'Mood', M), memberchk(M, ['Cnd', 'Sub']) ),   % le conditionnel et le subjonctif ne racontent pas (« aurait tué », « eût tué »)
+        (   member(F, Fins), trait(F, 'Tense', Tn), memberchk(Tn, ['Past', 'Imp', 'Pqp']) -> true
+        ;   b_getval(interpretation_langue, fr),                              % le passé composé, en français seulement
+            trait(P, 'VerbForm', 'Part'), trait(P, 'Tense', 'Past'),
+            enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux), RA \== 'aux:pass', memberchk(A, Fins), trait(A, 'Tense', 'Pres')
+        )
+    ;   H > 0, rel_de_base(R, RB), memberchk(RB, [xcomp, conj]),
+        jeton(Ts, S, H, Hd), pn_clause_passee(Ts, Hd)
+    ), !.
+
+% les formes finies d'un prédicat : lui-même, s'il est VerbForm=Fin, et ses auxiliaires et copules qui le sont
+pn_formes_finies(Ts, P, Fins) :-
+    P = t(S, I, _, _, _, _, _, _, _, _),
+    findall(F, ( ( F = P ; enfant(Ts, S, I, F), F = t(_, _, _, _, _, _, _, RF, _, _), rel_de_base(RF, RB), memberchk(RB, [aux, cop]) ),
+                 trait(F, 'VerbForm', 'Fin') ), Fins0),
+    sort(Fins0, Fins).
 
 % --- Le récit rapporté (D-r, Q-R13 (a) ; docs/CHANTIER_R.md, § 4.2 ; la liste M : marqueurs_recit.pl) ----------------------------------
 %

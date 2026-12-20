@@ -399,3 +399,10 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 19/12 | campagne B : portée explicite des clôtures, choix des familles, plan de résolution | orchestrateur | Opus 5.5 | — | — | `CAMPAGNE_B_PILOTE.md` § 4 à § 7 |
 | 20/12 | Banc comparatif du codage libre : profil des familles de c5 (E7) | data-operator | Haiku (rapport ; transcription non consultable) | frontmatter | — | `BANC_COMPARATIF_CODAGE_LIBRE.md` § 6.2 ; `etudes_2012/banc_comparatif/` |
 | 20/12 | Banc comparatif du codage libre : licences des lignes de base et travaux antérieurs | researcher | Sonnet (frontmatter ; transcription non consultable) | frontmatter | — | `docs/mesures/ETUDE_LIGNES_DE_BASE_2012.md` |
+| 20/12 | Chantier R, terminaison du lecteur sur analyse cyclique : diagnostic, correction, contrôle à l'entrée | prolog-engineer | Sonnet (frontmatter) | frontmatter | tête absente tolérée (écart à la consigne, retenu) | commits b22ff605, d47b3a51 |
+| 20/12 | Chantier R, études du § 9 : E1 relevé, E2 mesure | python-engineer | Sonnet (frontmatter) | frontmatter | — | `/home/user/donnees/etudes/chantier_r_2012/etudes_s9/` |
+| 20/12 | Chantier R, E2 : option expérimentale passé narratif et suites de revue | prolog-engineer | Sonnet (frontmatter) | frontmatter | — | commits 9c36ed73, a9557b80 |
+| 20/12 | Chantier R, E3 : épisodes, sources, faits Iconclass | researcher | Sonnet (frontmatter) | frontmatter | critère d'épisode absent du protocole ; licence Perseus ambiguë | `etudes_s9/E3/` |
+| 20/12 | Chantier R, jugements E1 et X-ic (2), faits N, contrôle de N | semantic-annotator | Sonnet (frontmatter) | frontmatter | volume de N au-delà de la consigne | `etudes_s9/`, `n_prototype/` |
+| 20/12 | Chantier R, relectures (terminaison ; option E2) | code-reviewer | Sonnet (frontmatter) | frontmatter | aucun bloquant | brouillons `revue-bug/`, `revue-e2/` |
+
