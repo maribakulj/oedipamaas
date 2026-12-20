@@ -266,12 +266,18 @@ existaient avant l'amendement 3 avec autant ou plus de codes.
 
 **Amendement 4 (orchestrateur) : le nom de pont n'est plus figuré.** Sous ancrage requis seulement :
 - un nom de pont (`nom_de_pont/1` : portrait, représentation, image, vue, effigie, figuration, autoportrait, depiction,
-  representation, view, picture, likeness, portrayal, illustration, self-portrait, et depuis le 20/12 study, étude,
-  sketch, esquisse ; pas « figure », ambigu) est `non_ancre`, avec ou sans complément, ainsi que ses coréférents
-  (apposition, copule : « Roman silver denarius, portrait of Augustus » : denarius) ; il n'est ni une ancre ni une voie
-  de propagation ; une relation dont il est une extrémité est `non_ancre` ;
-- son complément ancré (« portrait **de X** ») reste `represente`, et un conjoint de ce complément aussi (« On voit un
-  portrait et un lion » : le lion reste ancré) ;
+  representation, view, picture, likeness, portrayal, illustration, self-portrait ; pas « figure », ambigu) est
+  `non_ancre`, avec ou sans complément ; study, étude, sketch, esquisse sont aussi `non_ancre` mais n'ancrent pas leur
+  complément (amendement 4 bis) ; une entité coréférente d'un nom de pont (apposition, copule : « Roman silver denarius,
+  portrait of Augustus » : denarius) le suit, **sauf si elle est elle-même une ancre de base** (4 bis) ; il n'est ni une
+  ancre ni une voie de propagation ; une relation dont il est une extrémité est `non_ancre` ;
+- son complément ancré (« portrait **de X** ») reste `represente` ; un conjoint du nom de pont garde l'ancrage de la
+  tête seulement si celle-ci était une graine avant l'amendement, à chaque maillon (4 bis) (« On voit un portrait et
+  un lion » : le lion reste ancré) ;
+- pertes de rappel connues, du côté sûr (contre-revue de 4 bis) : un référent ancré par propagation, et non comme ancre
+  de base, perd l'ancrage par coréférence (« On voit un roi et sa femme, image de la Vierge » : la femme devient
+  `non_ancre`) ; dans une chaîne de conjoints, chaque maillon intermédiaire doit être un nom de pont (« un lion, un
+  portrait et un chien » : le chien devient `non_ancre`) ; un portrait figuré comme objet devient `non_ancre` ;
 - effet : « Portrait de Charles Quint. » 4 → 0 codes parasites ; « Portrait of a man. » 35 → 30 ; « Roman silver
   denarius, portrait of Augustus. » 9 → 3 (les trois codes d'Auguste) ; « Study of a lion. » 0 → 0 (le lion n'est
   pas ancré). Le banc R ne contient aucune de ces formes en C1 : sa mesure ne change pas. Les tests d'acceptation
