@@ -389,3 +389,5 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 19/12 | campagne B : fiches pré-remplies et kit du pilote | python-engineer | Sonnet 5.5 (rapport) | frontmatter | P-2 (Mages) jugée faible : remplacée par l'orchestrateur | `CAMPAGNE_B_PILOTE.md` § 6 ; `campagne_b_1912/pilote/RAPPORT.md` |
 | 19/12 | campagne B : archivage sur `donnees/banc-graphes` sans texte de notice | data-operator | Haiku 5.5 (rapport) | frontmatter | textes CC0 et CC BY non archivés (`NOTICES.md`) : Q-B4 | commit `1d7f96c2` |
 | 19/12 | campagne B : portée explicite des clôtures, choix des familles, plan de résolution | orchestrateur | Opus 5.5 | — | — | `CAMPAGNE_B_PILOTE.md` § 4 à § 7 |
+| 20/12 | Banc comparatif du codage libre : profil des familles de c5 (E7) | data-operator | Haiku (rapport ; transcription non consultable) | frontmatter | — | `BANC_COMPARATIF_CODAGE_LIBRE.md` § 6.2 ; `etudes_2012/banc_comparatif/` |
+| 20/12 | Banc comparatif du codage libre : licences des lignes de base et travaux antérieurs | researcher | Sonnet (frontmatter ; transcription non consultable) | frontmatter | — | `docs/mesures/ETUDE_LIGNES_DE_BASE_2012.md` |
