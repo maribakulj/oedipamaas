@@ -613,3 +613,429 @@ def test_absence_de_sorties_arrete_l_evaluation(tmp_path, monkeypatch):
     monkeypatch.setattr(ev, "verifier_spec", lambda: True)
     with pytest.raises(SystemExit):
         ev.main(["evaluer", "--sorties", str(tmp_path), "--sortie", str(tmp_path / "o")])
+
+
+# =============================================================================================================================
+# Variantes structurelles O3-S (SPEC_VARIANTES_STRUCTURELLES.md, § 1 à § 4, noté [V § x]) : jeux écrits à la main
+# =============================================================================================================================
+def _lemmes_de_la_moitie(moitie, n, prefixe="lem"):
+    out, i = [], 0
+    while len(out) < n:
+        if ev.moitie("%s%d" % (prefixe, i)) == moitie:
+            out.append("%s%d" % (prefixe, i))
+        i += 1
+    return out
+
+
+def ecrire_couples_o3s(chemin, specs, variantes):
+    """specs : liste de dict(lemme, synset, rang, type, v={id_colonne: (classe, retenu, ordre)}) ; variantes : liste d'identifiants de colonnes (casse, pivot,
+    faux, rang, tout, sens_source, sens_source_sans_f17). Les colonnes O3-A et O2 sont celles du format de la PR #50."""
+    entete = entete_couples() + ["type d'erreur présumé"]
+    for v in variantes:
+        entete += ["classe o3s_%s" % v, "retenu o3s_%s" % v] + (["rang o3s_%s" % v] if v.split("_sans")[0] in ("rang", "tout") else [])
+    lignes = ["\t".join(entete)]
+    for s in specs:
+        base = ligne_couples(s["lemme"], s["synset"], s["rang"], 1, 1, "couple_corrobore", "couple_corrobore")
+        extra = [s["type"]]
+        for v in variantes:
+            cl, ret, od = s["v"].get(v, ("corrobore", 1, s["rang"]))
+            extra += [cl, str(ret)] + ([str(od)] if v.split("_sans")[0] in ("rang", "tout") else [])
+        lignes.append(base + "\t" + "\t".join(extra))
+    ecrire(chemin, lignes)
+
+
+def monter_o3s(tmp_path, specs, labels, variantes, strate=("S", 12, 6)):
+    """Charge couples.tsv O3-S et monte des items P1 synthétiques (un item par couple étiqueté de `labels` : {(lemme, synset): étiquette})."""
+    f = tmp_path / "couples.tsv"
+    ecrire_couples_o3s(f, specs, variantes)
+    couples, info = ev.lire_couples(f)
+    vues = ev.construire_vues(couples)
+    vues.update(ev.construire_vues_o3s(couples, info["o3s_variantes"]))
+    items = []
+    for k, ((lem, syn), lab) in enumerate(labels.items()):
+        items.append({"id": "i%d" % k, "fkey": ev.cle_recherche(lem), "synset": syn, "strate": strate[0], "N_h": strate[1], "n_h": strate[2], "poids": strate[1] / strate[2],
+                      "source": "D", "label": lab, "motif": None, "moitie": ev.moitie(lem), "nominal": True})
+    ev.preparer_p1(items, couples, vues)
+    ev.rattacher_types(items, couples)
+    return couples, info, vues, items
+
+
+def jeu_principal(tmp_path):
+    """Deux lemmes de la même moitié ; six couples ; P1 : a oui, b non, c non, d non, e oui, f non (voir les attentes dans les tests)."""
+    m = ev.moitie("pierre")
+    L1, L2 = "pierre", _lemmes_de_la_moitie(m, 1, "deux")[0]
+    V = {"pivot": {}, "casse": {}, "faux": {}, "rang": {}, "tout": {}, "sens_source": {}}
+    def spec(lem, syn, r, typ, **v):
+        return {"lemme": lem, "synset": syn, "rang": r, "type": typ, "v": v}
+    specs = [
+        spec(L1, "00000001-n", 1, "aucun", rang=("corrobore", 1, 3), tout=("refute(casse)", 0, 3), faux=("corrobore", 1, 1)),
+        spec(L1, "00000002-n", 2, "pivot_polyseme(2)", pivot=("incertain(pivot_polyseme(2))", 1, 2), rang=("incertain(pivot_polyseme(2))", 1, 1), tout=("incertain(pivot_polyseme(2))", 1, 1)),
+        spec(L1, "00000003-n", 3, "pivot_polyseme(6)", pivot=("incertain(pivot_polyseme(6))", 1, 3), rang=("incertain(pivot_polyseme(6))", 1, 2), tout=("incertain(pivot_polyseme(6))", 1, 2)),
+        spec(L1, "00000004-n", 4, "refute_certifie(casse)", casse=("refute(casse)", 1, 4), faux=("refute(casse)", 0, 4), rang=("refute(casse)", 1, 4), tout=("refute(casse)", 0, 4)),
+        spec(L2, "00000005-n", 1, "aucun", rang=("corrobore", 1, 1), tout=("corrobore", 1, 1)),
+        spec(L2, "00000006-n", 2, "pivot_polyseme(5)", pivot=("incertain(pivot_polyseme(5))", 1, 2), rang=("incertain(pivot_polyseme(5))", 1, 2), tout=("incertain(pivot_polyseme(5))", 1, 2)),
+    ]
+    labels = {(L1, "00000001-n"): "oui", (L1, "00000002-n"): "non", (L1, "00000003-n"): "non", (L1, "00000004-n"): "non",
+              (L2, "00000005-n"): "oui", (L2, "00000006-n"): "non"}
+    return m, L1, L2, monter_o3s(tmp_path, specs, labels, list(V))
+
+
+# --- Wilson aux bornes, critère de refute(R) ----------------------------------------------------------------------------------
+@pytest.mark.parametrize("n", [1, 10, 73, 500])
+def test_wilson_aux_bornes_0_et_n(n):
+    z2 = ev.Z ** 2
+    lo, hi = ev.wilson(0.0, n)  # 0 faux sur n : borne basse 0, borne haute z² / (n + z²)
+    assert abs(lo) < 1e-12 and abs(hi - z2 / (n + z2)) < 1e-12
+    lo, hi = ev.wilson(1.0, n)  # n faux sur n : borne basse n / (n + z²), borne haute 1
+    assert abs(lo - n / (n + z2)) < 1e-12 and abs(hi - 1.0) < 1e-12
+    w0, wn = ev.wilson_comptes(0, n), ev.wilson_comptes(n, n)
+    assert (w0["k"], w0["n"], w0["p"]) == (0, n, 0.0) and abs(w0["bas"]) < 1e-12 and wn["p"] == 1.0 and abs(wn["haut"] - 1.0) < 1e-12
+
+
+def test_wilson_effectif_nul_est_vide_pas_zero():
+    w = ev.wilson_comptes(0, 0)
+    assert w["p"] is None and w["bas"] is None and w["n"] == 0
+    assert ev.icwv(w) == "vide (0)"
+    assert ev.icv({"estimation": None}) == "vide" and ev.icv(None) == "vide"
+
+
+def test_critere_refute_borne_basse_95():
+    # n faux sur n : la borne basse n / (n + z²) atteint 95 % à partir de n = 73 (72 / 75,84 = 94,9 % ; 73 / 76,84 = 95,0 %)
+    assert ev.SEUIL_REFUTE == 0.95
+    assert ev.verdict_refute(ev.wilson_comptes(72, 72)).startswith("non qualifiée")
+    assert ev.verdict_refute(ev.wilson_comptes(73, 73)).startswith("utile")
+    assert ev.verdict_refute(ev.wilson_comptes(72, 73)).startswith("non qualifiée")  # une erreur sur 73 : trop bas
+    assert ev.verdict_refute(ev.wilson_comptes(0, 50)).startswith("non qualifiée")  # 0 % de faux : jamais utile
+    assert ev.verdict_refute(ev.wilson_comptes(0, 0)).startswith("non évaluable")  # aucun couple refuté jugé : ni utile ni 0 %
+    assert ev.verdict_refute(None).startswith("non évaluable")
+
+
+# --- grammaires du format O3-S ---------------------------------------------------------------------------------------------------
+def test_parse_type_erreur_et_strates():
+    assert ev.parse_type_erreur("pivot_polyseme(3)") == ("pivot_polyseme", 3)
+    assert ev.parse_type_erreur("sens_source_disperse(2)") == ("sens_source_disperse", 2)
+    assert ev.parse_type_erreur("refute_certifie(casse)") == ("refute_certifie", "casse")
+    assert ev.parse_type_erreur("casse_repliee") == ("casse_repliee", None) and ev.parse_type_erreur("aucun") == ("aucun", None)
+    for mauvais in ("pivot_polyseme(1)", "pivot_polyseme(x)", "pivot_polyseme", "refute_certifie()", "inconnu", ""):
+        with pytest.raises(ev.ErreurFormat):
+            ev.parse_type_erreur(mauvais)
+    assert [ev.strate_pivot(n) for n in (2, 3, 4, 5, 9)] == ["2", "3-4", "3-4", ">=5", ">=5"]
+    with pytest.raises(ev.ErreurFormat):
+        ev.strate_pivot(1)
+
+
+def test_parse_classe_o3s():
+    assert ev.parse_classe_o3s("corrobore") == ("corrobore", "")
+    assert ev.parse_classe_o3s("refute(casse)") == ("refute", "casse")
+    assert ev.parse_classe_o3s("incertain(pivot_polyseme(3))") == ("incertain", "pivot_polyseme(3)")  # parenthèses imbriquées
+    assert ev.parse_classe_o3s("couple_incertain", "sans_signal") == ("incertain", "sans_signal")
+    assert ev.parse_classe_o3s("incertain", "x") == ("incertain", "x")
+    with pytest.raises(ev.ErreurFormat):  # refute sans certificat typé [V § 1, S2]
+        ev.parse_classe_o3s("refute")
+    with pytest.raises(ev.ErreurFormat):  # couple_non_soutenu ne dit pas quel certificat
+        ev.parse_classe_o3s("couple_non_soutenu")
+    with pytest.raises(ev.ErreurFormat):
+        ev.parse_classe_o3s("demontre")
+
+
+def test_colonnes_o3s_reconnues_et_doublons():
+    v = ev.colonnes_o3s(["classe_o3s_pivot", "retenu_o3s_faux", "rang_o3s_rang", "classe_o3s_sens_source_sans_f17", "lemme_fr"])
+    assert set(v) == {"O3S-pivot", "O3S-faux", "O3S-rang", "O3S-sens_source/sans-F17"}
+    assert v["O3S-sens_source/sans-F17"]["ablation"] and v["O3S-rang"]["cols"] == {"ordre": "rang_o3s_rang"}
+    with pytest.raises(ev.ErreurFormat):
+        ev.colonnes_o3s(["classe_o3s_pivot", "classe_o3s_pivot_avec_f17", "classe_o3s_pivot"])  # doublon
+    with pytest.raises(ev.ErreurFormat):
+        ev.colonnes_o3s(["o3s_pivot"])  # nature inconnue
+
+
+def test_format_o3s_erreurs_explicites(tmp_path):
+    f = tmp_path / "c.tsv"
+    ligne = {"lemme": "pierre", "synset": "00000001-n", "rang": 1, "type": "aucun", "v": {}}
+    ecrire_couples_o3s(f, [ligne], ["pivot"])
+    assert ev.lire_couples(f)[1]["o3s_variantes"]  # base valide
+    # type d'erreur absent
+    t = f.read_text(encoding="utf-8").replace("type d'erreur présumé", "autre colonne")
+    f.write_text(t, encoding="utf-8")
+    with pytest.raises(ev.ErreurFormat):
+        ev.lire_couples(f)
+    # vue avec retrait (faux) sans colonne retenu
+    ecrire_couples_o3s(f, [ligne], ["faux"])
+    t = f.read_text(encoding="utf-8").replace("retenu o3s_faux", "autre o3s_x")
+    f.write_text(t, encoding="utf-8")
+    with pytest.raises(ev.ErreurFormat):
+        ev.lire_couples(f)
+    # ordre qui n'est pas une permutation de 1..m
+    ecrire_couples_o3s(f, [dict(ligne, v={"rang": ("corrobore", 1, 2)})], ["rang"])
+    with pytest.raises(ev.ErreurFormat):
+        ev.lire_couples(f)
+    # sorties sans colonne O3-S : aucune variante, le format de la PR #50 est inchangé
+    g = tmp_path / "g.tsv"
+    ecrire(g, ["\t".join(entete_couples()), ligne_couples("a", "00000001-n", 1, 1, 1, "couple_corrobore", "couple_corrobore")])
+    assert ev.lire_couples(g)[1]["o3s_variantes"] == {}
+
+
+# --- vues O3-S -------------------------------------------------------------------------------------------------------------------
+def test_vues_o3s_retenu_rang_type(tmp_path):
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    c = lambda l, s: (ev.cle_recherche(l), s)
+    # qualifier, pas retirer : sans colonne retenue décisive, o3s_pivot garde tout [V § 1, S1] ; faux et tout retirent d'après leur colonne
+    assert all(x["retenu"] for x in vues["O3S-pivot"].values()) and all(x["retenu"] for x in vues["O3S-rang"].values())
+    assert [vues["O3S-faux"][c(L1, s)]["retenu"] for s in ("00000001-n", "00000004-n")] == [True, False]
+    assert [vues["O3S-tout"][c(L1, s)]["retenu"] for s in ("00000001-n", "00000004-n")] == [False, False]
+    # o3s_rang : ordre propre b, c, a, d (colonne d'ordre) ; o3s_pivot n'en a pas : rang O1
+    assert [vues["O3S-rang"][c(L1, s)]["rang"] for s in ("00000002-n", "00000003-n", "00000001-n", "00000004-n")] == [1, 2, 3, 4]
+    # o3s_tout : rangs recalculés parmi les retenus (b, c)
+    assert [vues["O3S-tout"][c(L1, s)]["rang"] for s in ("00000002-n", "00000003-n", "00000001-n", "00000004-n")] == [1, 2, None, None]
+    assert vues["O3S-pivot"][c(L1, "00000002-n")]["classe"] == "incertain" and vues["O3S-pivot"][c(L1, "00000002-n")]["raison"] == "pivot_polyseme(2)"
+    assert vues["O3S-casse"][c(L1, "00000004-n")]["type"] == ("refute_certifie", "casse")
+    assert ev.a_retrait(vues, "O3S-faux") and not ev.a_retrait(vues, "O3S-pivot")
+
+
+def test_incoherences_internes_listees_jamais_corrigees(tmp_path):
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    d = ev.divergences_o3s(couples, info["o3s_variantes"])
+    # o3s_tout refute(casse) sur un couple de type « aucun » : refute sans type correspondant
+    assert d["refute_sans_type"] == {"O3S-tout": 1}
+    assert d["retenu_contre_refute"] == {}
+    assert d["pivot_classe_contre_type"] == {}
+
+
+def test_ablation_f17_manquante_signalee(tmp_path):
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    # sens_source et tout utilisent F-17 et n'ont pas d'ablation dans le jeu : listées, jamais passées sous silence [V § 1, S4]
+    assert ev.ablations_manquantes(info["o3s_variantes"]) == ["O3S-sens_source", "O3S-tout"]
+    specs = [{"lemme": "pierre", "synset": "00000001-n", "rang": 1, "type": "aucun", "v": {}}]
+    f = tmp_path / "abl.tsv"
+    ecrire_couples_o3s(f, specs, ["sens_source", "sens_source_sans_f17"])
+    var = ev.lire_couples(f)[1]["o3s_variantes"]
+    assert ev.ablations_manquantes(var) == []
+
+
+# --- mesures par type d'erreur, strates vides --------------------------------------------------------------------------------------
+def test_m1_m2_m3_par_type_et_strates(tmp_path):
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    g = lambda grp, v: ev.m_par_groupe(items, couples, vues, m, v, grp)
+    # groupe « pivot N=2 » : un couple (b, non) ; K0 le retient : M1 = 100 % de faux ; M3 : aucun oui dans le groupe -> vide
+    x = g("pivot_polyseme N=2", "K0")
+    assert x["m1"]["estimation"] == 1.0 and x["m3"]["estimation"] is None and x["n_couples"] == 1 and x["n_p1_jugeables"] == 1 and x["n_p1_oui"] == 0
+    # strate N = 3-4 : AUCUN couple : rapportée vide, pas 0 %
+    x = g("pivot_polyseme N=3-4", "K0")
+    assert x["n_couples"] == 0 and x["m1"]["estimation"] is None and x["m2"]["p"] is None and x["m3"]["estimation"] is None
+    # N >= 5 : c (non) et f (non)
+    x = g("pivot_polyseme N>=5", "K0")
+    assert x["n_couples"] == 2 and x["m1"]["estimation"] == 1.0
+    assert g("pivot_polyseme (tous N)", "K0")["n_couples"] == 3
+    # type « aucun » : a (oui), e (oui) ; la vue o3s_tout retire a : M3 = 50 %, M1 sans faux
+    x = g("aucun", "O3S-tout")
+    assert x["m3"]["estimation"] == 0.5 and x["m1"]["estimation"] == 0.0 and x["n_p1_oui"] == 2
+    # refute_certifie(casse) : d (non) ; la vue o3s_faux le retire : M1 vide (aucun retenu), et M2 : le lemme garde d'autres sens
+    x = g("refute_certifie(casse)", "O3S-faux")
+    assert x["m1"]["estimation"] is None and x["m2"]["k"] == 0 and x["m2"]["n"] == 1 and x["n_couples"] == 1
+    assert ev.liste_groupes(couples).count("refute_certifie(casse)") == 1
+
+
+def test_classes_p1_et_precision_de_refute(tmp_path):
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    t = ev.classes_p1(items, "O3S-casse", m)
+    # o3s_casse : refute(casse) sur d seul (P1 = non) ; une unité : Wilson sur 1 : borne basse 0,21 : non qualifiée, jamais « utile »
+    assert t["refute(casse)"]["non"] == 1 and t["refute(casse)"]["oui"] == 0
+    assert t["refute(casse)"]["faux"]["p"] == 1.0 and t["refute(casse)"]["verdict"] == "non qualifiée"
+    assert t["refute (toutes R)"]["faux"]["n"] == 1
+    # o3s_tout : refute(casse) sur a (oui) et d (non) : précision 1/2
+    t = ev.classes_p1(items, "O3S-tout", m)
+    assert t["refute(casse)"]["oui"] == 1 and t["refute(casse)"]["non"] == 1 and t["refute(casse)"]["faux"]["p"] == 0.5
+    # variante sans refute : pas de ligne refute, donc rien à qualifier
+    assert not [c for c in ev.classes_p1(items, "O3S-pivot", m) if c.startswith("refute")]
+
+
+def _jeu_pivot_large(tmp_path, faux_pivot):
+    """100 lemmes de la moitié evaluation, un couple chacun ; 40 couples incertain(pivot_polyseme(3)) et 60 autres. Étiquettes : faux_pivot = part de `non`
+    dans le groupe pivot ; les autres sont tous `oui` (ou tous `non` si faux_pivot = 0)."""
+    lem = _lemmes_de_la_moitie("evaluation", 100)
+    specs, labels = [], {}
+    for i, l in enumerate(lem):
+        piv = i < 40
+        specs.append({"lemme": l, "synset": "%08d-n" % (i + 1), "rang": 1, "type": "pivot_polyseme(3)" if piv else "aucun",
+                      "v": {"pivot": ("incertain(pivot_polyseme(3))" if piv else "corrobore", 1, 1)}})
+        labels[(l, "%08d-n" % (i + 1))] = ("non" if faux_pivot else "oui") if piv else ("oui" if faux_pivot else "non")
+    return monter_o3s(tmp_path, specs, labels, ["pivot"], strate=("S", 200, 100))
+
+
+def test_pivot_diagnostic_utile_si_intervalles_disjoints(tmp_path):
+    couples, info, vues, items = _jeu_pivot_large(tmp_path, faux_pivot=True)
+    t = ev.taux_faux_pivot(items, vues, "O3S-pivot", "evaluation")
+    assert t["tous N"]["groupe"]["estimation"] == 1.0 and t["tous N"]["autres"]["estimation"] == 0.0
+    assert t["tous N"]["verdict"] == "utile comme diagnostic"
+    assert t["3-4"]["verdict"] == "utile comme diagnostic"  # N = 3 : strate 3-4
+    assert t["2"]["groupe"]["estimation"] is None and t["2"]["verdict"].startswith("vide")  # strate vide : vide, pas 0 %
+    assert t[">=5"]["verdict"].startswith("vide")
+
+
+def test_pivot_diagnostic_non_etabli_quand_le_taux_n_est_pas_superieur(tmp_path):
+    couples, info, vues, items = _jeu_pivot_large(tmp_path, faux_pivot=False)  # pivot tous oui, autres tous non
+    t = ev.taux_faux_pivot(items, vues, "O3S-pivot", "evaluation")
+    assert t["tous N"]["groupe"]["estimation"] == 0.0 and t["tous N"]["autres"]["estimation"] == 1.0
+    assert t["tous N"]["verdict"].startswith("non établi")
+
+
+# --- classement : différence appariée par lemme, bootstrap à graine fixe ----------------------------------------------------------------
+def test_precision_rang_et_difference_appariee(tmp_path):
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    # O1 : rang 1 = a (oui) et e (oui) ; rang <= 2 : a, b, e, f -> 2 oui sur 4
+    assert ev.precision_rang(items, "O1", m, 1)["estimation"] == 1.0 and ev.precision_rang(items, "O1", m, 2)["estimation"] == 0.5
+    # O3S-rang : rang 1 = b (non) et e (oui) ; rang <= 2 : b, c, e, f -> 1 oui sur 4
+    assert ev.precision_rang(items, "O3S-rang", m, 1)["estimation"] == 0.5 and ev.precision_rang(items, "O3S-rang", m, 2)["estimation"] == 0.25
+    b = ev.diff_rang_bootstrap(items, "O3S-rang", "O1", 1, m, 7)
+    assert abs(b["diff"] - (-0.5)) < 1e-12 and b["A"] == 0.5 and b["B"] == 1.0 and b["n_lemmes"] == 2
+    b2 = ev.diff_rang_bootstrap(items, "O3S-rang", "O1", 2, m, 7)
+    assert abs(b2["diff"] - (-0.25)) < 1e-12
+    # déterminisme : même graine, même intervalle ; l'intervalle contient la différence ponctuelle ou à défaut reste borné par [-1 ; 1]
+    again = ev.diff_rang_bootstrap(items, "O3S-rang", "O1", 1, m, 7)
+    assert (again["bas"], again["haut"], again["replicas_valides"]) == (b["bas"], b["haut"], b["replicas_valides"])
+    assert -1 <= b["bas"] <= b["haut"] <= 1
+    # différence d'un ordre avec lui-même : nulle, intervalle réduit à 0, jamais un gain
+    z = ev.diff_rang_bootstrap(items, "O1", "O1", 1, m, 7)
+    assert z["diff"] == 0 and z["bas"] == 0 and z["haut"] == 0 and z["conclusion"].startswith("non établi")
+
+
+def test_bootstrap_gain_utile_quand_l_intervalle_exclut_zero(tmp_path):
+    # 60 lemmes de deux couples : l'ordre A met l'oui en tête partout, l'ordre B (O1) met le non en tête partout
+    lem = _lemmes_de_la_moitie("evaluation", 60, "gain")
+    specs, labels = [], {}
+    for l in lem:
+        specs.append({"lemme": l, "synset": "00000001-n", "rang": 1, "type": "aucun", "v": {"rang": ("corrobore", 1, 2)}})
+        specs.append({"lemme": l, "synset": "00000002-n", "rang": 2, "type": "aucun", "v": {"rang": ("corrobore", 1, 1)}})
+        labels[(l, "00000001-n")] = "non"
+        labels[(l, "00000002-n")] = "oui"
+    couples, info, vues, items = monter_o3s(tmp_path, specs, labels, ["rang"], strate=("S", 240, 120))
+    b = ev.diff_rang_bootstrap(items, "O3S-rang", "O1", 1, "evaluation", 20261220)
+    assert b["diff"] == 1.0 and b["conclusion"].startswith("gain utile") and b["bas"] > 0
+    inv = ev.diff_rang_bootstrap(items, "O1", "O3S-rang", 1, "evaluation", 20261220)
+    assert inv["diff"] == -1.0 and inv["conclusion"].startswith("perte")
+
+
+# --- rappel lexical -------------------------------------------------------------------------------------------------------------------
+def test_vrais_perdus_et_lemmes_dont_le_bon_sens_n_est_plus_en_tete(tmp_path):
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    # o3s_tout retire a (oui) et d : un vrai perdu sur deux (M3 = 50 %)
+    assert ev.m3_p1(items, "O3S-tout", m)["estimation"] == 0.5
+    assert ev.mcnemar_variante(items, "O3S-tout", m)["b_vrais_perdus"] == 1
+    t = ev.tete_perdue(items, "O3S-tout", "O1", m)
+    # deux lemmes ont un bon sens connu et en tête sous O1 ; L1 le perd (retiré), L2 le garde
+    assert t["lemmes_bon_sens_connu"] == 2 and t["lemmes_bon_sens_en_tete_reference"] == 2
+    assert (t["perdus"]["k"], t["perdus"]["n"]) == (1, 2) and t["dont_bon_sens_retire"] == 1
+    # o3s_faux ne retire que d (non) : le bon sens reste en tête (ordre O1)
+    f = ev.tete_perdue(items, "O3S-faux", "O1", m)
+    assert (f["perdus"]["k"], f["perdus"]["n"], f["dont_bon_sens_retire"]) == (0, 2, 0)
+    # o3s_rang : aucun retrait, mais l'ordre met b (non) devant a (oui) : le bon sens est « plus en tête » sans avoir été retiré
+    r = ev.tete_perdue(items, "O3S-rang", "O1", m)
+    assert (r["perdus"]["k"], r["perdus"]["n"], r["dont_bon_sens_retire"]) == (1, 2, 0)
+    # lemme sans aucun oui : hors dénominateur ; moitié sans item : vide, pas 0 %
+    autre = "calibrage" if m == "evaluation" else "evaluation"
+    v = ev.tete_perdue(items, "O3S-tout", "O1", autre)
+    assert v["lemmes_bon_sens_connu"] == 0 and v["perdus"]["p"] is None
+
+
+# --- chaîne complète d'une moitié et rapport ----------------------------------------------------------------------------------------------
+def test_mesurer_o3s_et_rendu_sans_zero_trompeur(tmp_path):
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    r = ev.mesurer_o3s(m, items, couples, vues, None, None, set(), info["o3s_variantes"], ev._ordre_fichier_egal_o1(couples), 5)
+    assert r["variantes"]["O3S-faux"]["retrait"] and not r["variantes"]["O3S-pivot"]["retrait"]
+    assert set(r["rappel"]) == {"O3S-faux", "O3S-rang", "O3S-tout"}  # vues avec retrait ou ordre propre
+    assert {x["variante"] for x in r["classement"]} == {"O3S-rang", "O3S-tout"}
+    assert "O3S-pivot" in r["pivot"] and "O3S-casse" in r["refute"] and "O3S-rang" not in r["refute"]  # rang n'a pas de classe
+    assert r["f17"] == []
+    texte = "\n".join(ev.rendre_o3s(r, info["o3s_variantes"], {}))
+    for mot in ("M1b", "refute(casse)", "non qualifiée", "Rappel lexical", "Ablation F-17", "bootstrap par lemme", "pivot_polyseme N=3-4"):
+        assert mot in texte
+    # la strate N = 3-4 est vide : la ligne le dit
+    ligne = next(l for l in texte.split("\n") if l.startswith("| pivot_polyseme N=3-4"))
+    assert "vide" in ligne and "0,0 %" not in ligne
+    assert "démontré" not in texte  # [SPEC § 4, T2]
+    # moitié sans item : aucune valeur inventée
+    autre = "calibrage" if m == "evaluation" else "evaluation"
+    r2 = ev.mesurer_o3s(autre, items, couples, vues, None, None, set(), info["o3s_variantes"], True, 5)
+    assert r2["par_type"]["aucun"]["K0"]["m1"]["estimation"] is None
+
+
+def test_o3s_deux_moities_separees(tmp_path):
+    """Les mêmes fonctions que `evaluer`, appelées pour les deux moitiés : `evaluation` et `calibrage` ressortent séparément."""
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    res = {}
+    for moitie_ in ("evaluation", "calibrage"):
+        res[moitie_] = {"o3s": ev.mesurer_o3s(moitie_, items, couples, vues, None, None, set(), info["o3s_variantes"], True, 3)}
+    # tous les items sont dans la moitié m ; l'autre moitié est vide, rapportée vide
+    autre = "calibrage" if m == "evaluation" else "evaluation"
+    assert res[m]["o3s"]["variantes"]["K0"]["m1"]["faux"]["estimation"] is not None
+    assert res[autre]["o3s"]["variantes"]["K0"]["m1"]["faux"]["estimation"] is None
+
+
+def test_evaluer_de_bout_en_bout_avec_sorties_o3s(tmp_path, monkeypatch):
+    """`evaluer` complet sur des sorties O3-S écrites à la main et de faux bancs (jamais les références réelles) : evaluation d'abord, calibrage à part,
+    section O3-S rendue, P2b lue pour refute(casse), ablation F-17 manquante signalée dans le rapport."""
+    (tmp_path / "mont").mkdir()
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path / "mont")
+    sorties = tmp_path / "sorties"
+    sorties.mkdir()
+    (sorties / "couples.tsv").write_text((tmp_path / "mont" / "couples.tsv").read_text(encoding="utf-8"), encoding="utf-8")
+    ecrire(sorties / "appuis.tsv", [ENTETE_APPUIS + "\tclasse o3s_casse",
+                                    "pierre\tpierre\tpierre__nom__1\tStone\t00000004-n\tdbnary\trefute\tcasse\trefute\tcasse\tc\trefute(casse)",
+                                    "pierre\tpierre\tpierre__nom__1\tstone\t00000001-n\tdbnary\tcorrobore\t\tcorrobore\t\tc\tcorrobore"])
+    (sorties / "MANIFESTE.json").write_text(json.dumps({"synthetique": True}), encoding="utf-8")
+    faux_p1 = [dict(id="i%d" % k, fkey=it["fkey"], synset=it["synset"], strate="S", N_h=12, n_h=6, poids=2.0, source="D", categorie="n", nsyn_min=1,
+                    casse_repliee=False, label=it["label"], motif=None, moitie=it["moitie"], nominal=True) for k, it in enumerate(items)]
+    cle_ids = {"P1": {it["id"]: {"source": "D"} for it in faux_p1}}
+    reel_json = ev._json
+    monkeypatch.setattr(ev, "_json", lambda p: cle_ids if pathlib.Path(p).name == "cle_ids.json" else reel_json(p))
+    monkeypatch.setattr(ev, "verifier_spec", lambda: True)
+    monkeypatch.setattr(ev, "charger_p1", lambda: faux_p1)
+    monkeypatch.setattr(ev, "reproduire_bilan", lambda it: ([{"ensemble": "synthétique", "calcule": 0.0}], True))
+    monkeypatch.setattr(ev, "charger_elements", lambda: ([], []))
+    monkeypatch.setattr(ev, "charger_p2b", lambda: [dict(id="u1", id_p1="i3", fkey="pierre", synset="00000004-n", w="Stone", nsyn=1, casse=True, label="non",
+                                                           motif="autre_casse", moitie=ev.moitie("pierre"))])
+    rc = ev.main(["evaluer", "--sorties", str(sorties), "--sortie", str(tmp_path / "ev"), "--graine", "11"])
+    assert rc == 0
+    md = (tmp_path / "ev" / "RESULTATS.md").read_text(encoding="utf-8")
+    assert md.count("### O3-S : variantes structurelles") == 2
+    assert md.index("moitié `evaluation`") < md.index("moitié `calibrage`")
+    assert "**ABLATION ABSENTE** pour O3S-sens_source, O3S-tout" in md
+    assert "Selon P2b" in md and "refute(casse)" in md
+    res = json.loads((tmp_path / "ev" / "resultats.json").read_text(encoding="utf-8"))
+    o = res["res"][m]["o3s"]
+    assert o["variantes"]["O3S-tout"]["m3"]["estimation"] == 0.5
+    assert o["refute"]["O3S-casse"]["p2b"]["refute"]["refute(casse)"]["non"]["k"] == 1
+    autre = "calibrage" if m == "evaluation" else "evaluation"
+    assert res["res"][autre]["o3s"]["variantes"]["K0"]["m1"]["faux"]["estimation"] is None  # moitié sans couple P1 : vide
+    # sans aucune colonne O3-S : pas de section O3-S, comportement de la PR #50 inchangé
+    nu = tmp_path / "sorties_nu"
+    nu.mkdir()
+    ecrire(nu / "couples.tsv", ["\t".join(entete_couples()), ligne_couples("pierre", "00000001-n", 1, 1, 1, "couple_corrobore", "couple_corrobore")])
+    (nu / "appuis.tsv").write_text((sorties / "appuis.tsv").read_text(encoding="utf-8").split("\n")[0] + "\n", encoding="utf-8")
+    (nu / "MANIFESTE.json").write_text("{}", encoding="utf-8")
+    assert ev.main(["evaluer", "--sorties", str(nu), "--sortie", str(tmp_path / "ev2"), "--graine", "11"]) == 0
+    assert "O3-S" not in (tmp_path / "ev2" / "RESULTATS.md").read_text(encoding="utf-8").split("## 3.")[0]
+
+
+def test_ablation_f17_rapportee_avec_et_sans(tmp_path):
+    lem = _lemmes_de_la_moitie("evaluation", 2, "abl")
+    specs = [{"lemme": lem[0], "synset": "00000001-n", "rang": 1, "type": "sens_source_disperse(2)",
+              "v": {"sens_source": ("incertain(sens_source_disperse(2))", 1, 1), "sens_source_sans_f17": ("corrobore", 1, 1)}},
+             {"lemme": lem[1], "synset": "00000002-n", "rang": 1, "type": "aucun", "v": {}}]
+    labels = {(lem[0], "00000001-n"): "non", (lem[1], "00000002-n"): "oui"}
+    couples, info, vues, items = monter_o3s(tmp_path, specs, labels, ["sens_source", "sens_source_sans_f17"], strate=("S", 4, 2))
+    assert ev.ablations_manquantes(info["o3s_variantes"]) == []
+    r = ev.mesurer_o3s("evaluation", items, couples, vues, None, None, set(), info["o3s_variantes"], True, 1)
+    assert [(x["avec"], x["sans"], x["couples_differents"]) for x in r["f17"]] == [("O3S-sens_source", "O3S-sens_source/sans-F17", 1)]
+    texte = "\n".join(ev.rendre_o3s(r, info["o3s_variantes"], {}))
+    assert "O3S-sens_source/sans-F17" in texte and "incertain(sens_source_disperse(2))" in texte
+
+
+def test_m3_elements_pour_les_variantes_o3s(tmp_path):
+    m, L1, L2, (couples, info, vues, items) = jeu_principal(tmp_path)
+    els = elements_synth([(L1, "00000001-n", "oui", ["ok"]), (L1, "00000004-n", "non", ["E1"]), (L2, "00000005-n", "oui", ["ok"])])
+    out = ev.m3_m4_elements(els, couples, vues, m, ["K0", "O3S-faux", "O3S-tout"])
+    assert set(out["variantes"]) == {"K0", "O3S-faux", "O3S-tout"}
+    c = out["variantes"]["O3S-tout"]  # a (E1 = oui) et d (E1 = non) sont retirés ; e (E1 = oui) reste, et il est en tête (rang 1)
+    assert c["E1=oui|elements|total"] == 2 and c["E1=oui|elements|ecartes"] == 1 and c["E1=oui|elements|en_tete"] == 1
+    assert c["E1!=oui|elements|ecartes"] == 1
+    assert out["variantes"]["O3S-faux"]["E1=oui|elements|ecartes"] == 0
