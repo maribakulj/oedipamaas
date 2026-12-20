@@ -9,7 +9,7 @@ avec sa preuve. Hors ligne, sans LLM, la précision d'abord.
 Installation du moteur actuel : [docs/INSTALLATION.md](docs/INSTALLATION.md) ; commande publique (un moteur Prolog,
 le protocole JSON/JSONL 1.0 de [docs/INTEGRATION_NOYAU.md](docs/INTEGRATION_NOYAU.md), § 3) :
 `swipl oedipamaas/socle/commande.pl --base BASE --texte "…" --langue fr` (options : `--budget`, `--delai-ms`, `--diagnostic`,
-`--raisonneur historique-t1t2` pour la baseline T1/T2, `--aide`, `--version`). Le noyau y est la voie par défaut, non qualifiée
+`--raisonneur historique-t1t2` pour la baseline T1/T2, `--experience passe_narratif` (expérimentale, désactivée par défaut : [docs/INTEGRATION_NOYAU.md](docs/INTEGRATION_NOYAU.md), « L'expérience du lecteur »), `--aide`, `--version`). Le noyau y est la voie par défaut, non qualifiée
 pour la production. Ce qui est historique (versions 0.2 et 1.0, dont [CONCEPTION.md](CONCEPTION.md)) est listé dans
 [docs/HISTORIQUE.md](docs/HISTORIQUE.md) ; les commandes ci-dessous sont celles de la version 0.2, une baseline historique
 figée : son extra s'appelle `historique-0-2` et sa commande `oedipamaas-historique-0-2` (au lieu de `oedipamaas`).

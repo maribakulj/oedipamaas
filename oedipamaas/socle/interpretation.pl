@@ -1181,6 +1181,8 @@ ar_evenement_non_figure(Ts, Ents, Fs, A) :-
 
 % un verbe fini au passé : « tua », « killed », « priait » ; un participe passé avec un auxiliaire fini au passé (« fut couronné », « was killed »)
 % ou au présent actif (« a tué », « has painted » : passé composé) ; le conjoint d'un verbe fini au passé (« fut couronné et sacré »)
+% NB : le mode n'est pas lu. « aurait tué » (auxiliaire au conditionnel présent) est rangé avec le passé composé ; l'ancrage restreint exige l'ancrage, et ce rangement ne retire
+% qu'un appui de plus : le côté sûr. (L'option experience(passe_narratif), elle, exclut le conditionnel et le subjonctif : pn_clause_passee/2.)
 ar_passe_fini(Ts, V) :-
     V = t(S, I, _, _, _, _, H, R, _, _),
     (   ar_temps_passe_fini(V)
@@ -1383,18 +1385,28 @@ cadre_de_l_image(L) :- memberchk(L, [plan, 'premier-plan', 'arrière-plan', gauc
 %   - en FRANÇAIS seulement : le passé composé, un participe passé (Tense=Past, VerbForm=Part) avec un auxiliaire `aux` (aux, aux:tense) fini au présent (« a tué », « est tombé ») ;
 %     le passif au présent (« est couronné » : aux:pass) n'en est pas un ; en anglais, le present perfect (« has painted ») n'est pas un temps visé : il garde le
 %     traitement actuel (alors que ar_passe_fini/2, de l'ancrage restreint, le range avec le passé) ;
+%   - EXCLUSION (revue de E2) : si une forme finie du prédicat (verbe, auxiliaire, copule) est au CONDITIONNEL ou au SUBJONCTIF (Mood=Cnd, Mood=Sub), la proposition n'est
+%     pas au passé fini, quel que soit le temps : « Saint Pierre aurait tué un lion. » (aurait : Cnd, Pres), « eût tué » (Sub, Imp), « aurait été peint par Rubens » ; un
+%     conditionnel ou un subjonctif ne raconte pas un fait passé. Un prédicat sans forme finie propre en hérite par son gouverneur, comme ci-dessous. Cette exclusion est propre à
+%     l'option ; ar_passe_fini/2 (ancrage restreint, qui exige l'ancrage) ne la fait pas, et range « aurait tué » avec le passé composé : côté sûr (il retire un appui de plus) ;
 %   - un prédicat sans forme finie propre (participe, infinitif) qui est xcomp ou conjoint (conj) d'un prédicat hérite du passé fini de son gouverneur
 %     (« fut couronné et sacré », « voulait voir ») ; un participe en acl, advcl, appos, un adjectif, un infinitif seul : pas un passé fini ;
 %   - un prédicat à forme finie propre en décide seul (un conjoint au présent dans une coordination au passé n'est pas au passé).
 % Les traits sont ceux de l'analyse ; aucune forme n'est lue, aucun lexique.
 
+% experience_valide(+Options) : TOUTES les occurrences de experience(_) sont validées (pas seulement la première) ; une valeur autre que passe_narratif est une
+% domain_error(experience, V), une valeur non instanciée une instantiation_error, avec un contexte clos (aucune variable dans l'erreur levée) ; l'option exige ancrage(_).
 experience_valide(Options) :-
-    (   memberchk(experience(E), Options)
-    ->  (   E == passe_narratif -> true ; domain_error(experience, E) ),
-        (   memberchk(ancrage(_), Options) -> true
-        ;   throw(error(existence_error(option, ancrage), context(interpreter/8, 'experience(passe_narratif) exige l\'option ancrage(_)')))
-        )
-    ;   true
+    findall(E, ( member(O, Options), nonvar(O), O = experience(E) ), Es),
+    maplist(experience_connue, Es),
+    (   ( Es == [] ; memberchk(ancrage(_), Options) ) -> true
+    ;   throw(error(existence_error(option, ancrage), context(interpreter/8, 'experience(passe_narratif) exige l\'option ancrage(_)')))
+    ).
+
+experience_connue(E) :-
+    (   var(E) -> throw(error(instantiation_error, context(interpreter/8, 'experience(_) : la valeur doit être instanciée')))
+    ;   E == passe_narratif -> true
+    ;   throw(error(domain_error(experience, E), context(interpreter/8, 'experience(_) : passe_narratif est la seule expérience')))
     ).
 
 pn_ancrer(Ts, Ents, Rs, Fs0, Fs) :-
@@ -1425,7 +1437,8 @@ pn_clause_passee(Ts, P) :-
     P = t(S, I, _, _, _, _, H, R, _, _),
     pn_formes_finies(Ts, P, Fins),
     (   Fins \== []
-    ->  (   member(F, Fins), trait(F, 'Tense', Tn), memberchk(Tn, ['Past', 'Imp', 'Pqp']) -> true
+    ->  \+ ( member(F, Fins), trait(F, 'Mood', M), memberchk(M, ['Cnd', 'Sub']) ),   % le conditionnel et le subjonctif ne racontent pas (« aurait tué », « eût tué »)
+        (   member(F, Fins), trait(F, 'Tense', Tn), memberchk(Tn, ['Past', 'Imp', 'Pqp']) -> true
         ;   b_getval(interpretation_langue, fr),                              % le passé composé, en français seulement
             trait(P, 'VerbForm', 'Part'), trait(P, 'Tense', 'Past'),
             enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux), RA \== 'aux:pass', memberchk(A, Fins), trait(A, 'Tense', 'Pres')

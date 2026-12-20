@@ -166,6 +166,57 @@ ws_george_relative(Ws) :- Ws = [w('Saint','Saint','PROPN',['Number'='Sing'],9,ns
     w('.','.','PUNCT',[],9,punct)].
 
 
+% --- le conditionnel et le subjonctif (revue de E2, décision C1) : relevés d'UDPipe 2.5 -------------------------------------------------------
+% « Saint Pierre aurait tué un lion. » (aurait : Mood=Cnd, Tense=Pres)
+ws_pierre_aurait_tue(Ws) :- Ws = [w('Saint',saint,'NOUN',['Gender'='Masc','Number'='Sing'],2,nmod),
+    w('Pierre','Pierre','PROPN',[],4,nsubj),
+    w(aurait,avoir,'AUX',['Mood'='Cnd','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'],4,'aux:tense'),
+    w(tué,tuer,'VERB',['Gender'='Masc','Number'='Sing','Tense'='Past','VerbForm'='Part'],0,root),
+    w(un,un,'DET',['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'],6,det),
+    w(lion,lion,'NOUN',['Gender'='Masc','Number'='Sing'],4,obj),
+    w('.','.','PUNCT',[],4,punct)].
+
+% « Saint Pierre eût tué un lion. » (eût : Mood=Sub, Tense=Imp)
+ws_pierre_eut_tue(Ws) :- Ws = [w('Saint',saint,'NOUN',['Gender'='Masc','Number'='Sing'],2,nmod),
+    w('Pierre','Pierre','PROPN',[],4,nsubj),
+    w(eût,avoir,'AUX',['Mood'='Sub','Number'='Sing','Person'='3','Tense'='Imp','VerbForm'='Fin'],4,'aux:tense'),
+    w(tué,tuer,'VERB',['Gender'='Masc','Number'='Sing','Tense'='Past','VerbForm'='Part'],0,root),
+    w(un,un,'DET',['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'],6,det),
+    w(lion,lion,'NOUN',['Gender'='Masc','Number'='Sing'],4,obj),
+    w('.','.','PUNCT',[],4,punct)].
+
+% « Un lion aurait été peint par Rubens. » (le passif au conditionnel passé)
+ws_lion_aurait_ete_peint(Ws) :- Ws = [w('Un',un,'DET',['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'],2,det),
+    w(lion,lion,'NOUN',['Gender'='Fem','Number'='Sing'],5,'nsubj:pass'),
+    w(aurait,avoir,'AUX',['Mood'='Cnd','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'],5,'aux:tense'),
+    w(été,être,'AUX',['Gender'='Masc','Number'='Sing','Tense'='Past','VerbForm'='Part'],5,'aux:pass'),
+    w(peint,peindre,'VERB',['Gender'='Masc','Number'='Sing','Tense'='Past','VerbForm'='Part'],0,root),
+    w(par,par,'ADP',[],7,case),
+    w('Rubens','Rubens','PROPN',[],5,'obl:agent'),
+    w('.','.','PUNCT',[],5,punct)].
+
+% « Saint Pierre serait tombé près d'un arbre. » (conditionnel passé d'un verbe d'état)
+ws_pierre_serait_tombe(Ws) :- Ws = [w('Saint',saint,'NOUN',['Gender'='Masc','Number'='Sing'],2,nmod),
+    w('Pierre','Pierre','PROPN',[],4,nsubj),
+    w(serait,être,'AUX',['Mood'='Cnd','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'],4,'aux:tense'),
+    w(tombé,tomber,'VERB',['Gender'='Masc','Number'='Sing','Tense'='Past','VerbForm'='Part'],0,root),
+    w(près,près,'ADV',[],4,obj),
+    w('d\'',de,'ADP',[],8,case),
+    w(un,un,'DET',['Definite'='Ind','Gender'='Masc','Number'='Sing','PronType'='Art'],8,det),
+    w(arbre,arbre,'NOUN',['Gender'='Masc','Number'='Sing'],5,'obl:arg'),
+    w('.','.','PUNCT',[],4,punct)].
+
+% « Saint Peter would have killed a lion. » (would : VerbForm=Fin, sans Tense ni Mood)
+ws_peter_would_have_killed(Ws) :- Ws = [w('Saint','Saint','PROPN',['Number'='Sing'],5,nsubj),
+    w('Peter','Peter','PROPN',['Number'='Sing'],1,flat),
+    w(would,would,'AUX',['VerbForm'='Fin'],5,aux),
+    w(have,have,'AUX',['VerbForm'='Inf'],5,aux),
+    w(killed,kill,'VERB',['Tense'='Past','VerbForm'='Part'],0,root),
+    w(a,a,'DET',['Definite'='Ind','PronType'='Art'],7,det),
+    w(lion,lion,'NOUN',['Number'='Sing'],5,obj),
+    w('.','.','PUNCT',[],5,punct)].
+
+
 % --- les cas du contrat ---------------------------------------------------------------------------------------------------------
 :- begin_tests(e2_contrat).
 
@@ -233,6 +284,29 @@ test(ce_que_le_texte_rattache_a_l_image_reste_figure) :-     % l'ancrage restrei
     T = 'À le premier plan, un lion dormait.', ws_premier_plan_dormait(Ws),
     avec(fr, T, Ws, F), portee_de_l_entite(F, lion, represente).
 
+% le conditionnel et le subjonctif ne sont pas du passé narratif (décision C1 de la revue) : le traitement actuel est conservé, à l'identique
+test(conditionnel_passe_francais_n_est_pas_un_passe) :-       % « Saint Pierre aurait tué un lion. » : aurait = Cnd, Pres ; tué = participe passé
+    T = 'Saint Pierre aurait tué un lion.', ws_pierre_aurait_tue(Ws),
+    sans(fr, T, Ws, F0), avec(fr, T, Ws, F1), F0 == F1,
+    portee_de_l_entite(F1, lion, represente), portee_de_l_evenement(F1, tuer, represente).
+test(subjonctif_imparfait_n_est_pas_un_passe) :-               % « Saint Pierre eût tué un lion. » : eût = Sub, Imp (un temps du passé, mais un mode irréel)
+    T = 'Saint Pierre eût tué un lion.', ws_pierre_eut_tue(Ws),
+    sans(fr, T, Ws, F0), avec(fr, T, Ws, F1), F0 == F1,
+    portee_de_l_evenement(F1, tuer, represente).
+test(passif_au_conditionnel_n_est_pas_un_passe) :-             % « Un lion aurait été peint par Rubens. » : l'auxiliaire aux:pass est un participe ; la forme finie est au Cnd
+    T = 'Un lion aurait été peint par Rubens.', ws_lion_aurait_ete_peint(Ws),
+    sans(fr, T, Ws, F0), avec(fr, T, Ws, F1), F0 == F1,
+    portee_de_l_entite(F1, lion, represente).
+test(conditionnel_d_un_verbe_d_etat_n_est_pas_un_passe) :-
+    T = 'Saint Pierre serait tombé près d\'un arbre.', ws_pierre_serait_tombe(Ws),
+    sans(fr, T, Ws, F0), avec(fr, T, Ws, F1), F0 == F1.
+test(would_have_killed_n_est_pas_un_passe) :-                  % anglais : « would » est fini sans temps ; aucun temps du passé fini
+    T = 'Saint Peter would have killed a lion.', ws_peter_would_have_killed(Ws),
+    sans(en, T, Ws, F0), avec(en, T, Ws, F1), F0 == F1.
+test(le_passe_compose_a_l_indicatif_reste_un_passe) :-         % la garde du mode ne touche pas l'indicatif : « a tué » reste non_ancre
+    T = 'Un homme a tué un lion.', ws_passe_compose(Ws),
+    avec(fr, T, Ws, F1), aucun_represente(F1).
+
 :- end_tests(e2_temps).
 
 % --- les invariants -------------------------------------------------------------------------------------------------------------------
@@ -241,7 +315,8 @@ test(ce_que_le_texte_rattache_a_l_image_reste_figure) :-     % l'ancrage restrei
 % toutes les analyses : l'option ne change que des portées, et seulement represente -> non_ancre ; le reste des faits est identique
 analyses(Ls) :- findall(L-T-Ws, ( member(K, [pierre_crucifie, on_voit_pierre_relative, lion_dort, peter_crucified, david_pqp, lion_present_perfect,
                                               passe_compose, passif_present, premier_plan_dormait, pierre_apotre, george_relative, lion_dormait,
-                                              charlemagne_conj]),
+                                              charlemagne_conj, pierre_aurait_tue, pierre_eut_tue, lion_aurait_ete_peint, pierre_serait_tombe,
+                                              peter_would_have_killed]),
                                    atom_concat(ws_, K, N), G =.. [N, Ws], call(G), analyse_texte(K, L, T) ), Ls).
 analyse_texte(pierre_crucifie, fr, 'Saint Pierre fut crucifié à Rome.').
 analyse_texte(on_voit_pierre_relative, fr, 'On voit saint Pierre qui fut crucifié.').
@@ -256,9 +331,14 @@ analyse_texte(pierre_apotre, fr, 'Saint Pierre était un apôtre.').
 analyse_texte(george_relative, en, 'Saint George, who killed the dragon, stands on the right.').
 analyse_texte(lion_dormait, fr, 'Un lion dormait près d\'un arbre.').
 analyse_texte(charlemagne_conj, fr, 'Charlemagne fut couronné et sacré empereur à Rome.').
+analyse_texte(pierre_aurait_tue, fr, 'Saint Pierre aurait tué un lion.').
+analyse_texte(pierre_eut_tue, fr, 'Saint Pierre eût tué un lion.').
+analyse_texte(lion_aurait_ete_peint, fr, 'Un lion aurait été peint par Rubens.').
+analyse_texte(pierre_serait_tombe, fr, 'Saint Pierre serait tombé près d\'un arbre.').
+analyse_texte(peter_would_have_killed, en, 'Saint Peter would have killed a lion.').
 
 test(l_option_ne_change_que_des_portees_et_les_retire_seulement, [true(N > 0)]) :-
-    analyses(Ls), length(Ls, N0), N0 == 13,
+    analyses(Ls), length(Ls, N0), N0 == 18,
     findall(x, ( member(L-T-Ws, Ls), sans(L, T, Ws, F0), avec(L, T, Ws, F1),
                  exclude([F]>>(F = portee(_, _)), F0, S0), exclude([F]>>(F = portee(_, _)), F1, S1), S0 == S1,
                  findall(A-P, member(portee(A, P), F0), Ps0), findall(A-P, member(portee(A, P), F1), Ps1),
@@ -274,6 +354,22 @@ test(avec_ancrage_requis_l_option_est_sans_effet) :-          % déjà requis : 
              lire(L, [ancrage(requis), recit_rapporte(true), experience(passe_narratif)], T, Ws, F1), F0 == F1 )).
 test(une_experience_inconnue_est_refusee, [throws(error(domain_error(experience, passe_futur), _))]) :-
     ws_lion_dort(Ws), lire(fr, [ancrage(par_construction), experience(passe_futur)], 'Un lion dort.', Ws, _).
+test(le_contexte_de_l_erreur_d_experience_est_clos) :-         % R4 : aucune variable dans l'erreur levée
+    ws_lion_dort(Ws),
+    catch(lire(fr, [ancrage(par_construction), experience(passe_futur)], 'Un lion dort.', Ws, _), Err, true),
+    Err = error(domain_error(experience, passe_futur), Ctx), ground(Ctx), ground(Err).
+test(toutes_les_occurrences_d_experience_sont_validees, [throws(error(domain_error(experience, passe_futur), _))]) :-
+    ws_lion_dort(Ws), lire(fr, [ancrage(par_construction), experience(passe_narratif), experience(passe_futur)], 'Un lion dort.', Ws, _).
+test(une_occurrence_invalide_en_tete_est_refusee, [throws(error(domain_error(experience, passe_futur), _))]) :-
+    ws_lion_dort(Ws), lire(fr, [ancrage(par_construction), experience(passe_futur), experience(passe_narratif)], 'Un lion dort.', Ws, _).
+test(une_experience_non_instanciee_est_refusee_sans_variable_dans_l_erreur) :-
+    ws_lion_dort(Ws),
+    catch(lire(fr, [ancrage(par_construction), experience(_)], 'Un lion dort.', Ws, _), Err, true),
+    Err = error(instantiation_error, Ctx), ground(Ctx).
+test(deux_occurrences_valides_sont_acceptees) :-
+    T = 'Saint Pierre fut crucifié à Rome.', ws_pierre_crucifie(Ws),
+    lire(fr, [ancrage(par_construction), recit_rapporte(true), experience(passe_narratif), experience(passe_narratif)], T, Ws, F1),
+    avec(fr, T, Ws, F2), F1 == F2.
 test(sans_option_ancrage_l_experience_est_refusee, [throws(error(existence_error(option, ancrage), _))]) :-
     ws_lion_dort(Ws), lire(fr, [experience(passe_narratif)], 'Un lion dort.', Ws, _).
 
@@ -332,6 +428,32 @@ test(l_anglais_au_simple_past) :-
     Args = ['--texte', 'Saint Peter was crucified in Rome.', '--genre', description, '--langue', en],
     commande(Args, [L0]), append(Args, ['--experience', passe_narratif], Args1), commande(Args1, [L1]),
     length(L0.codes, N0), length(L1.codes, N1), N1 < N0, L1.lecture.experience.appliquee == true.
+test(inconnu_strict_ignore_l_experience_avec_mention) :-       % R2 : inconnu hors mode strict est lu comme une description (appliquee) ; strict, l'ancrage est requis (ignoree)
+    Args = ['--texte', 'Saint Pierre fut crucifié à Rome.', '--genre', inconnu, '--langue', fr, '--strict'],
+    commande(Args, [L0]), append(Args, ['--experience', passe_narratif], Args1), commande(Args1, [L1]),
+    L1.lecture.ancrage == "requis", L1.lecture.strict == true,
+    L1.lecture.experience.nom == "passe_narratif", L1.lecture.experience.appliquee == false,
+    L1.codes == L0.codes, protocole:valider_sortie(L1, []).
+test(inconnu_non_strict_applique_l_experience) :-
+    Args = ['--texte', 'Saint Pierre fut crucifié à Rome.', '--genre', inconnu, '--langue', fr],
+    commande(Args, [L0]), append(Args, ['--experience', passe_narratif], Args1), commande(Args1, [L1]),
+    L1.lecture.ancrage == "par_construction", L1.lecture.experience.appliquee == true,
+    length(L0.codes, N0), length(L1.codes, N1), N1 < N0, protocole:valider_sortie(L1, []).
+test(le_validateur_rejette_un_lecture_experience_mal_forme) :-   % R2 : le contrôle est celui du validateur (protocole 1.5), sur une ligne réelle
+    Args = ['--texte', 'Saint Pierre fut crucifié à Rome.', '--genre', description, '--langue', fr, '--experience', passe_narratif],
+    commande(Args, [L]), protocole:valider_sortie(L, []),
+    Lec = L.lecture,
+    forall(member(Mal, [ _{nom: "autre", appliquee: true},                    % un nom inconnu
+                         _{nom: "passe_narratif", appliquee: "oui"},          % appliquee non booléen
+                         _{nom: "passe_narratif"},                            % appliquee manquant
+                         _{appliquee: true},                                  % nom manquant
+                         _{nom: "passe_narratif", appliquee: true, en_trop: 1},
+                         null, "passe_narratif", 1 ]),
+           (   L1 = L.put(lecture, Lec.put(experience, Mal)),
+               protocole:valider_sortie(L1, Es), Es \== []
+           )),
+    L2 = L.put(versions, L.versions.put(reglages, L.versions.reglages.put(experience, "autre"))),   % le réglage déclaré, mal formé
+    protocole:valider_sortie(L2, Es2), Es2 \== [].
 test(usage_une_experience_inconnue_et_la_baseline_sont_refusees) :-
     commande(['--texte', 'x', '--experience', passe_futur], _, S1), S1 == exit(2),
     commande(['--texte', 'x', '--experience', passe_narratif, '--raisonneur', 'historique-t1t2'], _, S2), S2 == exit(2).

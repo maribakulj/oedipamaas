@@ -24,7 +24,10 @@
     « requis » ou « par_construction », le mode strict, le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (entier >= 0 : amendement 3
     du 19/12) ; la table genre/ancrage/strict est contrôlée) ; `versions.marqueurs_recit` {version, empreinte}
     (la liste M du récit rapporté ; obligatoire pour le noyau en 1.5, absente de la baseline ; facultative, et contrôlée si elle est là, dans les lignes du noyau 1.1 à 1.4 : un champ additif) ; au manifeste, `documents_par_ancrage` {requis, par_construction}
-    (obligatoire) ; l'option d'entrée `options.strict` (booléen).
+    (obligatoire) ; l'option d'entrée `options.strict` (booléen). Additifs facultatifs de la 1.5 (étude E2, option expérimentale `--experience passe_narratif`, désactivée par défaut ;
+    docs/INTEGRATION_NOYAU.md, « L'expérience du lecteur ») : `lecture.experience` {nom, appliquee} (nom : « passe_narratif » ; appliquee : faux quand le genre requiert déjà l'ancrage,
+    l'expérience étant alors ignorée avec mention) et `versions.reglages.experience` (« passe_narratif »), présents seulement quand la commande a reçu `--experience`. Une sortie produite
+    avec cette option n'est pas la lecture par défaut et ne doit pas servir à l'entraînement de figure sans décision.
 
     Ce que la 1.4 ajoute (F-37, A1 : le titre est une déclaration, hors du processus de figure ; version mineure, schéma toujours fermé) :
     par document, `declarations` {titre, titre_texte?} (la déclaration de titre, rendue telle quelle ; `titre_texte` : le texte de genre titre
