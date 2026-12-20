@@ -1,6 +1,15 @@
-"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), pour comparer la sortie à des références ÉCRITES EN 1.2.
+"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), étendue à la 1.4 (F-37, amendement A1), pour comparer la sortie à des références ÉCRITES EN 1.2.
 
-POURQUOI. La commande écrit le protocole 1.3 (F-27 ; spécification : SPEC_F27.md, § 4 et avenant § 7, A-1 à A-4). Les références de
+LA 1.4 (F-37, A1). La commande écrit désormais le protocole 1.4 : la 1.3 plus, par document, `declarations` {titre, titre_texte?} et `figure`
+(« sans_description »), tous deux facultatifs, et au manifeste `documents_sans_description`. La projection accepte les sorties 1.3 et 1.4 (toute
+autre version est ProjectionImpossible) : une sortie 1.4 est projetée comme une 1.3, après retrait de `declarations` et `figure` des documents et de
+`documents_sans_description` du manifeste (champs vérifiés avant retrait : forme, cohérence). Un document qui porte `figure` (« sans_description » : aucun
+texte de figure, rien n'a été lu) n'a PAS de projection : ProjectionImpossible (A2, A1-2), car la 1.2 ne sait pas dire « rien n'a été lu » et le
+projeter en document complet sans code serait l'inférence interdite (C9). Un manifeste 1.4 dont `documents_sans_description` > 0 n'a pas de projection non plus (par cohérence avec ses lignes) ; à 0, il se projette. Un document qui porte `declarations` et une description se projette. `declarations` et `figure` dans un document 1.3,
+ou `documents_sans_description` dans un manifeste 1.3, sont refusés (schéma fermé). Le nom du fichier est resté ; « 1.3 » y désigne la version
+d'où l'on projette, et la 1.4 s'y ajoute.
+
+POURQUOI. La commande écrivait le protocole 1.3 (F-27 ; spécification : SPEC_F27.md, § 4 et avenant § 7, A-1 à A-4). Les références de
 tests/donnees_flux/ (propriété (b) de tests/test_chaine_ci_flux.py) sont des sorties 1.2 de la version de référence SANS flux. Elles ne se
 régénèrent jamais d'après le code testé (tests/donnees_flux/LISEZMOI.md), et il n'existe pas de version de référence sans flux qui écrive la
 1.3. Décision de l'orchestrateur : les références restent intactes ; les tests (b) comparent la référence à la PROJECTION 1.3 -> 1.2 de la sortie,
@@ -55,6 +64,9 @@ PHRASE_QUALIFICATION_1_3 = ("; complet est décisionnel (suffisantes et vérific
 
 # La liste fermée de ce que la 1.3 ajoute à une ligne (§ 4), par niveau ; les autres changements sont des réécritures (protocole, qualification,
 # valeurs dérivées par la vue couplée), dites dans le docstring.
+VERSIONS_PROJETABLES = ("1.3", "1.4")
+CLES_AJOUTEES_PAR_LA_1_4 = {"document": ("declarations", "figure"), "manifeste": ("documents_sans_description",)}
+CLES_DECLARATIONS = {"titre", "titre_texte"}
 CLES_AJOUTEES_PAR_LA_1_3 = {
     "document": ("complet_diagnostic", "interruption_diagnostique"),
     "code": ("complet_diagnostic",),
@@ -145,10 +157,32 @@ def _projeter_code(code, i, complet_document, complet_diag_document, vue_couplee
     return p
 
 
+def _retirer_ajouts_1_4(ligne):
+    """Vérifie `declarations` et `figure` d'une ligne 1.4 (forme et cohérence), puis rend la ligne sans eux (copie ; l'argument n'est pas modifié)."""
+    ligne = dict(ligne)
+    a_decl = "declarations" in ligne
+    decl = ligne.pop("declarations", None)
+    if a_decl:
+        _exiger(isinstance(decl, dict) and "titre" in decl and set(decl) <= CLES_DECLARATIONS,
+                f"declarations : {{titre, titre_texte?}} attendu, obtenu {decl!r}")
+        for k, v in decl.items():
+            _exiger(isinstance(v, str) and v != "", f"declarations.{k} : une chaîne non vide est attendue")
+        _exiger("titre_texte" not in decl or decl["titre_texte"] != decl["titre"], "declarations.titre_texte : doit différer de titre")
+    if "figure" in ligne:                       # A2, A1-2 : la 1.2 ne sait pas dire « rien n'a été lu » ; la projeter serait l'inférence interdite (C9)
+        raise ProjectionImpossible(
+            f"figure {ligne['figure']!r} : un document sans texte de figure (rien n'a été lu ni calculé) n'a pas de projection 1.2 : "
+            "la 1.2 le dirait complet, sans code, comme un document analysé qui n'a rien donné (inférence interdite, C9)")
+    return ligne
+
+
 def projeter_ligne(ligne, *, vue_couplee=False):
-    """La ligne de sortie 1.3 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
+    """La ligne de sortie 1.3 ou 1.4 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
+    _exiger(isinstance(ligne, dict) and ligne.get("protocole") in VERSIONS_PROJETABLES,
+            f"protocole : {VERSIONS_PROJETABLES} attendu, obtenu {ligne.get('protocole') if isinstance(ligne, dict) else ligne!r}")
+    if ligne["protocole"] == "1.4":
+        ligne = _retirer_ajouts_1_4(ligne)         # la 1.4 = la 1.3 + declarations + figure : retirés, la ligne est une 1.3
+        ligne["protocole"] = "1.3"
     _cles(ligne, CLES_DOCUMENT_1_3, "document")
-    _exiger(ligne["protocole"] == "1.3", f"protocole : '1.3' attendu, obtenu {ligne['protocole']!r}")
     complet, complet_diag = _bool(ligne, "complet", "document"), _bool(ligne, "complet_diagnostic", "document")
     erreur, interruption, int_diag = ligne["erreur"], ligne["interruption"], ligne["interruption_diagnostique"]
     if interruption is not None:
@@ -186,8 +220,19 @@ def projeter_ligne(ligne, *, vue_couplee=False):
 
 
 def projeter_manifeste(m, *, vue_couplee=False):
-    """Le manifeste 1.3 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques`, `incomplets` couplé (somme)."""
-    _exiger(isinstance(m, dict) and m.get("protocole") == "1.3", f"manifeste : protocole '1.3' attendu, obtenu {m.get('protocole') if isinstance(m, dict) else m!r}")
+    """Le manifeste 1.3 ou 1.4 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques` (ni, en 1.4, `documents_sans_description`),
+    `incomplets` couplé (somme)."""
+    _exiger(isinstance(m, dict) and m.get("protocole") in VERSIONS_PROJETABLES,
+            f"manifeste : protocole {VERSIONS_PROJETABLES} attendu, obtenu {m.get('protocole') if isinstance(m, dict) else m!r}")
+    if m["protocole"] == "1.4":
+        n = m.get("documents_sans_description")
+        _exiger(isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= m.get("documents", -1),
+                f"manifeste : documents_sans_description : un entier entre 0 et documents attendu, obtenu {n!r}")
+        _exiger(n == 0, f"manifeste : documents_sans_description = {n} : le lot contient des documents sans texte de figure, que la 1.2 ne sait pas dire "
+                        "(leurs lignes n'ont pas de projection) ; le manifeste n'en a pas non plus (A2, A1-2)")
+        m = {k: v for k, v in m.items() if k != "documents_sans_description"}     # la 1.4 = la 1.3 + ce champ : retiré, le manifeste est une 1.3
+    else:
+        _exiger("documents_sans_description" not in m, "manifeste 1.3 : documents_sans_description est un champ de la 1.4")
     _exiger(isinstance(m.get("incomplets_diagnostiques"), int) and not isinstance(m["incomplets_diagnostiques"], bool)
             and isinstance(m.get("incomplets"), int), "manifeste : incomplets et incomplets_diagnostiques sont des entiers")
     if m["incomplets_diagnostiques"] and not vue_couplee:
