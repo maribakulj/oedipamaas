@@ -36,6 +36,12 @@ d'une relation. Tous sont uniques dans le document.
 | `incompris(P, Raison)` | passage non interprété ; `Raison` : un atome (`analyse_incertaine`, `hors_couverture`…) |
 | `saillance(E, principal)` | le référent `E` est donné par le texte pour le sujet de l'image : complément d'un pont (« depicts X », « Portrait de X »), ou dans la première phrase figurée de la description (ancrage version 2, `mondes.pl`) ; les autres référents figurés sont des composants |
 
+Sur le chemin du noyau (chantier R, `docs/CHANTIER_R.md`, §§ 4.1 et 4.2 ; protocole 1.5), deux mécanismes posent ces portées sans changer la forme des assertions :
+l'**ancrage requis** (D0-b : pour les genres `cartel`, `notice`, `savant`, et `inconnu` en mode strict, une assertion garde `represente` seulement si le texte la
+rattache à l'image, ancrage v2 de `mondes.pl`) et le **récit rapporté** (D-r : les assertions de la portée syntaxique d'un marqueur de la liste M,
+`oedipamaas/socle/marqueurs_recit.pl`, prennent `portee(A, source)` et `enonciateur(A, cite(X))`, `cite(recit_non_nomme)` sans source nommée). Une assertion de portée
+`source` n'appuie rien : `satisfaction:qualifie/5` n'accepte que `represente` (et `oeuvre` pour une œuvre).
+
 Chaque identifiant d'assertion porte **exactement un** terme de chaque qualificatif : la lecture les écrit toujours,
 il n'y a pas de valeur par défaut (une valeur implicite serait une décision cachée).
 

@@ -449,7 +449,7 @@ titre une prémisse `affirme`/`represente`. Mesuré sur le banc R (développemen
 figure.
 
 ### F-37. Le sens de `genre: "titre"` (Q-R1, E1)
-- **Date :** 18/12. **Auteur :** propriétaire. **État :** décidée ; mise en œuvre dans le lot D0.
+- **Date :** 18/12, confirmée le 19/12 (Q-R1). **Auteur :** propriétaire. **État :** décidée ; mise en œuvre dans le lot D0 (PR #62).
 - **Options :**
   - (a) une déclaration de titre, routée hors du processus de figure (S0) ;
   - (b) un genre sans effet, documenté ;
@@ -466,6 +466,8 @@ figure.
 - **Non tranché ici :**
   - Q-R2 : les autres genres non descriptifs, dont `notice` (C4), et la sous-question `inconnu` ;
   - Q-R0, Q-R13 et les suivantes.
+- **Suite (19/12) :** F-37 est maintenue (Q-R1, ci-dessous). Q-R0, Q-R2 à Q-R8, Q-R10, Q-R11 et Q-R13 à Q-R15 sont
+  tranchées au § XIII.
 
 ## XII. Arbitrages du 19/12 : intégration, campagne A, campagne B, priorités
 
@@ -550,6 +552,144 @@ message, Q-R0 à Q-R15) sont inscrites à part, dans la section XIII (PR #63). L
   admissibles.
 - Les arbitrages différés et les choix techniques conformes aux décisions existantes ne bloquent pas les autres travaux.
 - **Pas de nouveau chantier théorique sans limitation démontrée ni objectif empirique mesurable.**
+
+## XIII. Chantier R : arbitrages du 19/12 (Q-R0 à Q-R15)
+
+Décisions de la propriétaire du 19/12 (message « Arbitrages du 19/12 — suite du développement », partie 4), sur les
+questions du § 7 de `R4_architectures/PROPOSITIONS_V2.md` (archive : `etudes_1812/chantier_recits/` sur la branche
+`donnees/banc-graphes`). Les options sont résumées ici ; leurs conséquences détaillées restent dans l'étude.
+
+**Identifiants.** Ces entrées gardent les identifiants de l'étude (`Q-R0` à `Q-R15`), qui sont uniques dans le projet.
+Elles ne prennent pas de numéro F-, comme les autres arbitrages du même jour (§ XII).
+
+**Cadre commun (propriétaire, 19/12).**
+- Le chantier R ne bloque pas les chantiers A, B et C, qui continuent indépendamment (partie 5).
+- Aucun nouveau chantier théorique sans limitation démontrée ni objectif empirique mesurable (partie 5). Les études
+  demandées ci-dessous (Q-R5, Q-R13 (b)) sont donc des études séparées, bornées, avec une mesure fixée d'avance.
+- **Les canaux séparés restent reliés** : « la séparation des canaux ne doit pas entraîner la perte des relations entre
+  eux. Prévoir des identifiants, des provenances et des correspondances explicites. » Voir CR-LIENS ci-dessous.
+
+### Q-R0. La non-interférence (NI) stricte est-elle l'invariant du chantier ?
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) NI stricte : aucun titre, sujet, récit ni identification n'influe sur `sortie_fig` ; (b)
+  NI-statuts : `sortie_fig` stricte toujours rendue, et un sous-canal marqué, statut ≤ `candidat`, sans certification
+  positive ; (c) la lettre de D15 et de FONDEMENTS § 5 (transfert conditionnel).
+- **Décision :** **(b).** « Non-interférence stricte pour la sortie figurative principale ; canal exploratoire séparé,
+  sans certification positive transférée depuis le récit ou le titre. »
+- **Conséquences :**
+  - la sortie figurative principale vérifie NI stricte (X0, X0-titre : 0 différence) ; c'est elle seule que mesure la
+    figure, et elle seule qui peut fournir des données d'entraînement de figure ;
+  - le canal exploratoire est un enregistrement distinct, jamais fusionné dans la sortie principale ; ses statuts sont
+    au plus `candidat` et il ne porte aucune certification positive venue du titre, du sujet, du récit ou d'une
+    identification ;
+  - Q-R5 (b)/(c), Q-R8 (b) et Q-R10 ne s'exercent que dans ce canal ou dans la présentation (voir ces entrées).
+
+### Q-R1. Le sens de `genre: "titre"`
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée (confirmation de F-37).
+- **Décision :** F-37 est maintenue. Mise en œuvre : PR #62 (lot D0), fusionnée le 19/12.
+
+### Q-R2. Les genres non descriptifs sur le chemin de figure
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée ; à mettre en œuvre (lot D0-b).
+- **Options :** (a) champ `sujet` seul ; (b) portée `non_ancre` par défaut ; (c) hypothèse explicite de figuration ;
+  (d) statu quo documenté ; (e) refus. Sous-question `inconnu` : (i) lu comme description, (ii) refusé.
+- **Décision :** **(b)**, « avec traitement progressif des assertions selon leur portée. En mode strict, le genre
+  inconnu ne suffit pas à autoriser des conclusions figuratives. Prévoir la compatibilité avec les usages existants. »
+- **Lecture de l'orchestrateur** *(glose de l'orchestrateur)* :
+  - « progressif selon la portée » : dans un cartel, une notice ou un texte savant, une assertion n'a la portée
+    `represente` que si le texte la rattache à l'image (verbe de création ou de monstration, cadre de l'image, etc.) ;
+    le reste est `non_ancre` et n'appuie rien. C'est le mécanisme d'ancrage déjà écrit (`mondes.pl`, REFONTE F1,
+    `ASSERTIONS.md:31` : « `non_ancre` … défaut hors des descriptions visuelles »), aujourd'hui actif seulement sous
+    `OEDIPAMAAS_REFONTE=1` ; il devient le défaut du noyau pour ces genres. **Variante retenue : l'ancrage v1**
+    (propagation depuis les ancres, `non_ancre` par défaut). L'ancrage v2 lit tout texte au présent ou sans verbe comme
+    figuré : il ne réalise pas « `non_ancre` par défaut » (constat du 19/12 sur les exemples de la spécification, avant
+    toute mesure ; `docs/CHANTIER_R.md`, § 4.1) ;
+  - `inconnu` : hors mode strict, il reste lu comme une description (sous-option (i), compatibilité) ; en mode strict,
+    il est traité comme un genre non descriptif (ancrage requis), sans refus de la commande ;
+  - la commande publique ne change pas de forme : le mode strict est une option déclarée, et la sortie dit le genre
+    effectif et le mode, pour qu'un usage d'entraînement puisse exiger le mode strict.
+- **Mesure fixée d'avance :** X1 (§ 6 de l'étude) en C4 (`texte` + `notice`) et C8 (`cartel`, `savant`, `inconnu` en
+  mode strict) : 0 code ≥ conditionnel issu d'un texte sans ancrage ; X1 et X2 du lot rapportés à part ; la perte de
+  rappel sur les notices (F3 : ancrage v2, rappel 0,897, précision 38 %) publiée, sans seuil.
+
+### Q-R3. Les canaux de sortie
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée (ordre de réalisation).
+- **Options :** (a) figure seule ; (b) + `sujets` (A⁻) ; (c) + `comparaisons` ; (d) + `identifications` (B).
+- **Décision :** « commencer par figure et sujets déclarés, puis comparaisons et identifications ». La figure existe ;
+  le canal suivant est A⁻ (sujets déclarés). `comparaisons` attend `ancrage/2` ; `identifications` vient en dernier.
+  Elle réalise la D24 de PLAN_V1 dans cet ordre.
+
+### Q-R4. L'usage des codes de sujet
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Options :** (a) diagnostic seulement ; (b) données documentaires, jamais données de figure ; (c) seuil de
+  rétention sur X-norm.
+- **Décision :** « données documentaires séparées, qualifiables pour leurs propres usages ; jamais confondues avec les
+  annotations de figure ». C'est (b), avec une qualification propre au canal documentaire. Le seuil (c) n'est pas fixé :
+  il viendra avec la qualification de ce canal.
+
+### Q-R5. Le nom d'épisode dans une description
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée ; une étude séparée demandée.
+- **Options :** (a) lecture compositionnelle ; (b) désignation par l'auteur ; (c) deux lectures en supervaluation.
+- **Décision :** « lecture compositionnelle provisoire, sans accomplissement présumé. Étudier séparément la
+  désignation conventionnelle d'un épisode. »
+- **Conséquences :** (a), mais sans l'accomplissement présumé que le statu quo gardait (F-31 : génitif ≠ rôle) : le nom
+  d'épisode ne vaut pas, à lui seul, l'accomplissement de l'événement. L'étude de la désignation conventionnelle est
+  séparée ; ses lectures (b)/(c) ne pourraient s'exercer que dans le canal exploratoire (Q-R0 (b)).
+
+### Q-R6. Construire N (faits narratifs, C-txt) ?
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** « prototype narratif limité à une vingtaine d'épisodes, versions et sources explicites. Aucun
+  enrichissement massif avant mesure d'utilité. » La liste d'épisodes est figée sans le banc ; les faits sont
+  `connaissance_non_attestee` (F-1 du 17/12 : pas de relecteur humain) ; les licences des sources sont tenues par
+  épisode (Perseus : BY-SA et offre des modifications). Ordre : après Q-R14 (X-ic) et A⁻.
+
+### Q-R7. L'abduction d'identification
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a)** : une couche hors du noyau. Le noyau 0.4, son oracle et son vérificateur ne changent pas.
+
+### Q-R8. Codes de figure sous identification, sur un document décrit (B+)
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(b)** : « conclusions sous identification dans un canal exploratoire » (le canal de Q-R0 (b)),
+  jamais dans la sortie figurative principale.
+
+### Q-R10. La désignation peut-elle ordonner la présentation des codes de figure ?
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** « classement de présentation optionnel et réversible, sans modification de la sortie figurative
+  stricte ». Le classement est une vue calculée après coup sur la sortie sérialisée ; il ne change ni les codes, ni les
+  statuts, ni les preuves, ni l'empreinte de la sortie principale, et la sortie sans classement reste disponible.
+
+### Q-R11. La clôture des mentions dans `lettre` : mot ou référent
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée en principe ; mise en œuvre différée.
+- **Décision :** « distinguer occurrence lexicale et désignation d'un référent. Différer l'implémentation. »
+
+### Q-R13. Le récit rapporté dans une description ou une notice
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée ; (a) à mettre en œuvre (lot D-r) ; (b) en étude.
+- **Options :** (a) portée `source` par une liste déclarée de marqueurs, le reste hors garantie déclarée ; (b) (a) +
+  `non_ancre` pour le passé narratif sans ancrage visuel ; (c) statu quo.
+- **Décision :** « option a immédiatement ; étude séparée de b ».
+- **Mesure fixée d'avance :** X-desc (§ 6 de l'étude) : 0 assertion `affirme`/`represente` dans la portée d'un marqueur
+  de la liste M ; les phrases sans marqueur comptées et publiées comme hors garantie. La liste M et le jeu de phrases
+  sont figés avant toute exécution, sans lire le banc.
+
+### Q-R14. La nature des faits tirés d'Iconclass
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a)** : monde `iconographie(E)`, convention de figuration, jamais `recit`. « Distinguer récit,
+  convention iconographique et faits figurés. »
+
+### Q-R15. Le statut le plus fort d'une désignation par le titre
+- **Date :** 19/12. **Auteur :** propriétaire. **État :** décidée.
+- **Décision :** **(a)** : `designe_sous_hypothese(usage_conventionnel)` ; `declare` seulement quand le sujet cite la
+  référence de l'épisode.
+
+### CR-LIENS. Les relations entre canaux
+- **Date :** 19/12. **Auteur :** propriétaire (principe) ; orchestrateur (forme). **État :** décidée en principe ; la
+  forme est dans `docs/CHANTIER_R.md`, § 3.
+- **Décision :** les canaux (figure, sujets déclarés, exploratoire, documentaire) portent des identifiants, des
+  provenances et des correspondances explicites, de sorte qu'aucune relation entre eux ne se perde. Une correspondance
+  relie des enregistrements ; elle ne transporte aucun statut d'un canal à l'autre.
+
+### Questions retirées de la liste de la propriétaire (orchestrateur)
+- **Q-R9** (postulats d'unicité) : relève de D5 du 29/11. **Q-R12** (R-PROJ, `ancrage/2`) : relève de D3 du 29/11,
+  avec revue Opus. **Q-R16** (isolement par processus, S0 à S6) : orchestrateur. Aucune n'est ouverte ici.
 
 ---
 
