@@ -333,6 +333,59 @@ Lecture :
 | **Q-R5** désignation conventionnelle | un nom d'épisode dans une description (« le Sacrifice d'Isaac ») : quand désigne-t-il l'épisode plutôt que l'événement figuré ? Et où le moteur présume-t-il l'accomplissement (audit R1A, § 5 : nom compilé `type(e,sacrifice)`, hyperonymie WordNet sacrifice ⊑ kill) ? | relevé, sur le banc R de développement, des codes dont l'appui passe par un nom d'épisode ou par une hyperonymie d'accomplissement ; aucune lecture (b)/(c) hors du canal exploratoire. Décision ensuite, avec ses options |
 | **Q-R13 (b)** passé narratif | `non_ancre` pour le passé narratif sans ancrage visuel : quel coût de rappel ? | X1/X2 sur le banc R de développement, avec et sans ; comparaison avec les sondes ; rapport sans changement du défaut |
 
+### 5.1 Résultats du 20/12 (arbitrages du 20/12, § 9)
+
+Protocoles fixés avant toute exécution : `/home/user/donnees/etudes/chantier_r_2012/etudes_s9/PROTOCOLES.md`
+(sha256 3a7c383a…, archivé). Aucune étude ne change le défaut du moteur. Jugements à l'aveugle par deux annotateurs
+indépendants (même famille de modèles, sans contre-annotation humaine) ; désaccords adjugés par l'orchestrateur.
+
+**E1, désignation conventionnelle et accomplissement présumé (Q-R5).** Banc R de développement (66 documents) et
+15 sondes ; 13 383 codes ≥ conditionnel. 13 codes seulement (0,1 %) s'appuient sur un nom d'épisode compilé en type
+d'événement ou sur une hyperonymie d'accomplissement : 71C131 par « le sacrifice d'Isaac » (2 sondes), 43C1131 par
+sacrifice ⊑ kill, 31E1 par fall ⊑ die (2), et 8 par polysémie (« sang » → assassinat, « end », « rest » → death,
+« cadavre » → mort). **Aucun des 13 n'est un accomplissement affirmé par le texte** (12 et 11 « non », 1 et 2
+« indéterminé » ; accord 12/13). La présomption est rare mais toujours fausse là où elle agit : elle a désormais une
+cible mesurée (§ 4.3 attendait cette cible). Classement mécanique et jugements : `etudes_s9/E1/`.
+
+**E2, aspect : passé narratif sans ancrage visuel (Q-R13 (b)).** Option expérimentale `--experience passe_narratif`,
+désactivée par défaut (sortie identique à l'octet sans elle ; relue ; conditionnel et subjonctif exclus après relecture ;
+`docs/INTEGRATION_NOYAU.md`). Mesurée avant l'exclusion du conditionnel, sur le banc R de développement : 522 codes
+retirés sur 13 383 (3,9 %), aucun ajouté ; 514 retraits hors étalon, 1 surspécification, **7 pertes sur 258 codes
+`exact` ou `generalisation` (2,7 % [1,3 ; 5,5])**, dont 6 viennent de l'étiquetage de l'analyseur (participe ou présent
+étiqueté passé fini : « seated », « joined », « surround » ; « lit » de « lire » est un autre cas connu) et 1 d'un vrai
+passé composé. X-desc inchangé (0 `represente` en portée d'un marqueur). Précision stricte sur le banc :
+0,0192 → 0,0195. Lecture : le gain n'est pas mesurable sur l'étalon (presque tous les retraits sont hors étalon) et
+les pertes dépendent surtout des traits morphologiques de l'analyseur. L'option reste expérimentale ; en faire un
+défaut demanderait un jugement des retraits et une décision.
+
+**E3, iconographie contre texte (Q-R14, X-ic).** 20 épisodes figés sans le banc (12 bibliques, 8 des *Métamorphoses* ;
+rang par nombre d'œuvres Wikidata ; critère d'« épisode » écrit et appliqué notation par notation). Sources : Louis
+Segond 1910 et KJV (domaine public, eBible.org) ; Ovide latin (Magnus 1892) et anglais (More 1922) de Perseus (CC BY-SA
+3.0 sur la page, mention non commerciale dans l'en-tête TEI : à arbitrer avant toute redistribution) ; français de
+Nisard 1850 (Wikisource, CC BY-SA 4.0). 190 faits atomiques tirés des libellés Iconclass (notation et sous-notations
+directes). Accord des annotateurs 173/190 (κ = 0,81). Après adjudication : 131 appuyés, 42 non appuyés, 6 contredits,
+11 indéterminés. **59 faits sur 190 (31,1 % [24,9 ; 38,0]) n'ont pas d'appui dans le texte source**, dont 48 non
+appuyés ou contredits (25,3 % [19,6 ; 31,9]). Les faits de « représentation » (8/8) et la plupart des objets sont des
+conventions de figuration ; les contradictions portent sur des circonstances (« Marie est seule », « l'ange n'est pas
+là », « le Christ seul »). Un fait dépend de la version (Judas : « payèrent » LSG, « covenanted » KJV). Cela confirme
+Q-R14 (a) : les faits d'Iconclass relèvent d'`iconographie(E)`, jamais de `recit(E, V)`.
+
+**N, prototype narratif (Q-R6).** `/home/user/donnees/ressources/n_prototype/` : schéma, 4 541 faits `recit(E, V)` sur
+les 20 épisodes et toutes les versions, 43 divergences entre versions, statut `connaissance_non_attestee`. Contrôle
+indépendant d'un échantillon stratifié : 236/240 fidèles au passage (98,3 % [95,8 ; 99,4]) ; écarts : un ordre du
+discours pris pour l'ordre des événements, une fusion de deux passages d'évangiles harmonisés, un accompli tiré d'un
+futur. Aucun accomplissement présumé d'un nom d'épisode dans l'échantillon. Limites : granularité inégale (de 43 à 412
+faits par version), passages d'Ovide mal bornés pour 5 épisodes, références anglaises par rang de ligne. Aucun lien avec
+le moteur ; aucune extension avant une mesure d'utilité, dont le protocole reste à écrire.
+
+**Lecteur : analyses cycliques.** Une analyse en dépendances dont les têtes forment un cycle faisait boucler l'ancrage
+v2 (`mondes.pl`) et, ailleurs, le lecteur. Elle est désormais refusée à l'entrée (`jetons/2`) par une erreur de document
+au contexte clos ; le lot continue. Aucune analyse réelle observée n'est cyclique ; une tête absente reste tolérée.
+
+**Suite proposée.** Corriger les présomptions d'accomplissement mesurées par E1 (Q-R5 : un nom d'épisode ou une
+hyperonymie d'accomplissement ne fonde pas l'accomplissement d'un événement), avec mesure avant/après sur le même lot ;
+`ancrage/2` et le lot D-p après ; la mesure d'utilité de N avant tout enrichissement.
+
 ## 6. Fichiers
 
 - Registre : `docs/REGISTRE_DECISIONS.md`, § XIII.
