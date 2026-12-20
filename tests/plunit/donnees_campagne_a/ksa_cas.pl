@@ -609,8 +609,11 @@ ksa_k(k_cf3_03, [att(designe(en,'AMNON',i_a), r_da), att(exhaustif(designe(en,'A
 ksa_cas(cf3_03, f3, k_cf3_03, en, en, g_amnon_absalom, q_amnon_absalom,
         [attendu([mode(complet)], non_certifiee, sans_objet, sans_objet, [], [spec_f3_x, n6_inc6]),
          attendu([mode(attestees_seules)], etablie, [], [], [], [spec_f3_x, n14_vis])],
-        'contre-modele de (b2) en tranche 2 : INC-6 lit l alias propose en complet ; attestees_seules est plus fort que complet sur un texte sans neg ; comportement actuel garde comme attendu, (b2) non affirmee').
-ksa_question_ouverte(q_a2, cf3_03, 'comportement actuel du contrat (F3-X), avant arbitrage de Q-A2 ; aucun attendu ne s appuie sur (b2) pour un K avec alias non certain').
+        'contre-modele de (b2) en tranche 2 : INC-6 lit l alias propose en complet ; attestees_seules est plus fort que complet sur un texte sans neg ; difference legitime (Q-A2 (a), 19/12), attendu inchange : (b2) ne vaut pas pour un K avec alias non certain').
+% Q-A2 (a), 19/12 : cf3_03 n'est plus une question ouverte mais une différence légitime (comme le cas 119, docs/NOYAU_0_4.md, point 10) : (b2) est restreinte
+% aux K sans alias non certain visible en `complet` ; l'attendu est inchangé. Le fait garde le prédicat ksa_question_ouverte/3 (exporté, sans autre lecteur) :
+% sa réponse est l'arbitrage cité.
+ksa_question_ouverte(q_a2, cf3_03, 'difference legitime (Q-A2 (a), 19/12) : (b2) est restreinte aux K sans alias non certain visible en complet ; aucun attendu ne s appuie sur (b2) pour un K avec alias non certain').
 ksa_monde(cf3_03, pi_tous, vrai).
 
 ksa_k(k_f8_01, [att(designe(en,'ABEL',i_abel), r_dab), att(exhaustif(designe(en,'ABEL')), r_xab),

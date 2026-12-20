@@ -34,6 +34,29 @@
     hypothèse » : vrai si la liste des hypothèses de la preuve est vide, faux pour une conclusion sous hypothèses (statut
     conditionnel).
 
+    Arbitrages de la propriétaire du 19/12 (Q-A2, Q-A3, Q-A4) : aucun statut, aucune preuve, aucun terme refutation/3 ne change ; seuls
+    les fondements écrits d'une réfutation et l'exploitabilité sont touchés.
+      - Postulats des réfutations (Q-A3 (a)) : pour un code `suffisante_ecartee`, chaque refutation dont un fondement est documentaire(_)
+        reçoit, après les fondements du noyau, une chaîne « postulat(P) » (P écrit comme ~w ; triées, sans doublon) par postulat des faits dont
+        dépend chacune de ses contraintes `meme` réfutées documentairement : les faits de faits_de_contrainte/4 (B1) appliqué aux justifications
+        que le noyau a relevées (satisfaction:justifications_des_refutations/1, relevées par codage:coder/5 et lues par
+        codage:justifications_des_refutations/2). La même liste sert `ecartes[].fondements` et
+        `raisons_non_etablissement[refutation_locale].detail.refutations[].fondements` (elles restent égales). Une réfutation sans postulat est
+        écrite à l'identique ; les autres fondements (auteur, cite(S), texte, négation d'un atome) n'ont aucun postulat. Limite : seuls les
+        postulats des distinctions documentaires. Avec un module de K, une réfutation à fondement documentaire sans justification relevée est
+        une erreur (domain_error), jamais une liste vide ; avec un contexte de K sans module (version seule : tests de la traduction), rien
+        n'est calculé et le comportement antérieur est gardé.
+      - Raisons d'inexploitabilité nouvelles (Q-A4 (a), Q-A2 (a), R2-3), dans l'ordre de exploitabilite/11, d'un code `etabli` : « K d'essai
+        (usage tests) », « hypothèse non attestée », puis « clôture postulée » (une preuve emploie un fait exhaustif(_), de désignation ou
+        lexical, fondé par un postulat ; les postulats d'inclusion, de `distincts` ou d'`alias` n'y comptent pas), puis « K en mode
+        attestees_seules : information incertaine masquée (vérification en mode complet requise) », puis « compilation partielle », « code
+        incomplet », « document incomplet ». Le code reste rendu en entier (statut, preuves, qualification.postulats inchangés) ; il n'est plus
+        `certifie` en usage (`certifie` ⇔ `exploitable`).
+      - Lecture du mode (R2-3) : K:mode/1 si le module de K le définit (K compilés : connaissances_k:mode/1), sinon « mode(attestees_seules) »
+        dans la version de K ; un K qui ne déclare aucun mode (adaptateur historique, format 0.3, dont `--k-convention d30`) ne masque rien de
+        déclaré : pas de restriction par R2-3. Mais l'adaptateur historique déclare ses clôtures par le postulat `convention:d30_inventaire_clos` :
+        ce sont des clôtures postulées, donc aucun code n'est exploitable avec `--k-convention d30`.
+
     Limites du noyau 0.3, qui ne sont pas celles de la commande (rien n'est reconstruit pour les combler) :
       - appui_manquant : donnée seulement pour le statut incomplet, dont le détail est partiel(Satisfaits, Manquants) ;
         codage:statut/9 jette ce détail pour sans_suffisante ; quand il n'est pas rendu, la raison est omise ;
@@ -113,7 +136,8 @@ codes_vers_json(Langue, Reglage, Codes, KCtx0, sortie(Js, Ecartes, SansSuff, Com
     (   forall(member(code(_, _, _, annexe(Co, _)), Codes1), Co == complet) -> Complet = true ; Complet = false ),
     include(garder, Codes1, Gardes),
     maplist(un_code(Langue, Reg, Complet, K, Version, Usage), Gardes, Js),
-    findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes1), member(R, Det), un_ecarte(N, R, E) ), Ecartes).
+    findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes1), fondements_des_refutations(K, N, suffisante_ecartee, Det, Det1),
+                 member(R, Det1), un_ecarte(N, R, E) ), Ecartes).
 
 garder(code(_, St, _, _)) :- St \== sans_suffisante.
 
@@ -181,13 +205,16 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts), DocComplet, K, Kversio
     ( Co == complet -> CodeComplet = true ; Co == incomplet -> CodeComplet = false ; domain_error(complet_du_code, Co) ),
     necessaire(Ne, Nec, NecEtat),                         % la nécessaire, d'après son propre calcul
     ( Ne = interrompue(_) -> CodeCompletDiag = false ; CodeCompletDiag = true ),
-    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Expl),
+    cloture_postulee_du_code(K, Ps, Cloture),                                      % Q-A4 (a)
+    k_masque_l_incertain(K, Kversion, Masque),                                       % Q-A2 (a), R2-3
+    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Cloture, Masque, Expl),
     % l'interruption du code : le délai du document (le noyau l'a relevée, ou la vérification n'a pas été commencée) ou le budget
     (   ( memberchk(N, EnRetard) ; St == incomplet, Ps \== [] )
     ->  ( Ps \== [] -> Interrompu = _{delai_ms: Delai, phase: "verification"} ; Interrompu = _{delai_ms: Delai} )
     ;   Interrompu = _{budget: Budget}
     ),
-    raisons(St, Det, Co, CompSt, CompRs, Interrompu, HJs, Raisons),
+    fondements_des_refutations(K, N, St, Det, Det1),                                 % Q-A3 (a) : les postulats des réfutations documentaires
+    raisons(St, Det1, Co, CompSt, CompRs, Interrompu, HJs, Raisons),
     atom_string(St, StS), atom_string(CompSt, CompStS),
     qualification_du_code(K, Ps, Hs, Kversion, FJ, Q),
     J = _{notation: Notation,
@@ -226,7 +253,10 @@ fait_non_certain(K, _, negation_non_etablie(_, _, Fs), N, F) :-
 
 % les postulats d'une preuve : le fondement postulat(Id, _) d'un fait de ses chemins cités (sens du mot et du type, pas, exhaustivité
 % d'une couverture) ; la liste des faits est celle du vérificateur (§ 5 : V4), relue ici pour dire ce que la preuve emploie
-postulats_de_preuve(K, preuve(_, Vs, _, _, Js, _), Id) :-
+postulats_de_preuve(K, P, Id) :- postulat_de_preuve(K, P, _, Id).
+
+% postulat_de_preuve(+K, +Preuve, -Fait, -Id) : le fait F de la preuve (ceux de postulats_de_preuve/3) dont le fondement est postulat(Id, _)
+postulat_de_preuve(K, preuve(_, Vs, _, _, Js, _), F, Id) :-
     (   K == none -> domain_error(k_pour_les_postulats, preuve)
     ;   Vs = [_, _, _, langues(LT, LQ)] -> true
     ;   domain_error(versions_de_la_preuve, Vs)
@@ -236,6 +266,12 @@ postulats_de_preuve(K, preuve(_, Vs, _, _, Js, _), Id) :-
     ;   fait_de_contrainte_de_preuve(K, preuve(_, Vs, _, _, Js, _), F)                    % B1 : ceux dont dépendent les contraintes
     ),
     findall(F0, K:fondement(F, F0), [postulat(Id, _)]).
+
+% Q-A4 (a), 19/12 : la preuve emploie-t-elle une clôture postulée ? un fait exhaustif(_) (clôture de désignation exhaustif(designe(L, C)) ou
+% clôture lexicale exhaustif(sens(L, Cat, W))) dont le fondement est un postulat, parmi les faits que postulats_de_preuve/3 parcourt
+% (chemins cités, exhaustivités, faits des contraintes : B1). Les postulats d'une autre forme (inclusion, distincts, alias) n'y comptent pas.
+preuve_a_cloture_postulee(K, P) :-
+    postulat_de_preuve(K, P, F, _), nonvar(F), F = exhaustif(_), !.
 
 % B1 (NOYAU 0.4, « Tranche 2 après la revue sémantique » ; § 7) : les faits de K dont dépend chaque contrainte d'une preuve. La justification
 % documentaire(I1, I2, Src, Cles1, Cles2) porte les clés des noms admissibles de chaque classe (la preuve ne porte pas le graphe : un nom de classe qui ne
@@ -551,7 +587,8 @@ usage_sans_appui_lexical(Usage) :-
 % --- L'exploitabilité (§ 3 : les quatre dimensions) ----------------------------------------------------------------------
 % jamais exploitable : un statut autre qu'établi (un conditionnel, un établissable : la famille n'est pas justifiée), une
 % hypothèse (une connaissance non attestée ou contestée, ou un sens supposé), une compilation partielle, un code ou un document
-% incomplet, un K d'essai (usage tests : ses jugements sont d'essai, non validés). « Incomplet » s'entend au sens DÉCISIONNEL (F-27) : la
+% incomplet, un K d'essai (usage tests : ses jugements sont d'essai, non validés), une clôture postulée (Q-A4 (a), 19/12), un K en mode
+% attestees_seules (Q-A2 (a), R2-3, 19/12). « Incomplet » s'entend au sens DÉCISIONNEL (F-27) : la
 % complétude diagnostique (la nécessaire) n'y entre pas
 
 % exploitabilite/7 : l'ancienne interface (protocole 1.1), sans la famille ni les raisons de compilation. Elle ne peut pas dire la cause du plafond
@@ -568,16 +605,39 @@ exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, Expl) :-
 % est-elle justifiée (famille_justifiee/2, d'après codage:famille_justifiee/1, comme le statut) ; CompRs, les raisons de compilation de la requête,
 % de l'index (termes, ou chaînes ; renforcement:part_compilee/2 lit les deux). Ils ne servent qu'à la raison d'un code etablissable
 % (L1, docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) ; `exploitable` ne dépend d'aucun des deux.
-exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, _{exploitable: Exp, raison: Raison}) :-
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Expl) :-
+    exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, false, false, Expl).
+
+% exploitabilite/11 : Cloture (true | false) : une preuve du code emploie une clôture postulée (Q-A4 (a)) ; Masque (true | false) : K est en
+% mode attestees_seules (Q-A2 (a), R2-3). Ordre des raisons : K d'essai, hypothèse non attestée, clôture postulée, masquage, puis les autres.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, _{exploitable: Exp, raison: Raison}) :-
+    must_be(boolean, Cloture), must_be(boolean, Masque),
     (   memberchk(St, [conditionnel, conditionnel_par_derivation]) -> Exp = false, Raison = "conditionnel"
     ;   St == etablissable -> Exp = false, raison_du_plafond(FJ, CompRs, Raison)
     ;   St \== etabli -> Exp = false, atom_string(St, Raison)
     ;   Usage == "tests" -> Exp = false, Raison = "K d'essai (usage tests) : jugements d'essai, non validés"
     ;   Hs \== [] -> Exp = false, Raison = "hypothèse non attestée"
+    ;   Cloture == true -> Exp = false, Raison = "clôture postulée"
+    ;   Masque == true -> Exp = false, Raison = "K en mode attestees_seules : information incertaine masquée (vérification en mode complet requise)"
     ;   CompSt \== compilee -> Exp = false, Raison = "compilation partielle"
     ;   CodeComplet == false -> Exp = false, Raison = "code incomplet"
     ;   DocComplet == false -> Exp = false, Raison = "document incomplet"
     ;   Exp = true, Raison = "etabli, complet, sans hypothèse, compilation complète"
+    ).
+
+% cloture_postulee_du_code(+K, +Preuves, -Bool) : Q-A4 (a) : l'une des preuves du code emploie une clôture postulée (preuve_a_cloture_postulee/2)
+cloture_postulee_du_code(K, Ps, Bool) :-
+    (   Ps \== [], member(P, Ps), preuve_a_cloture_postulee(K, P) -> Bool = true ; Bool = false ).
+
+% k_masque_l_incertain(+K, +Version, -Bool) : Q-A2 (a), R2-3 : K est en mode attestees_seules (il masque les connaissances incertaines : une conclusion
+% peut y être plus forte qu'en `complet`). Le mode se lit par K:mode/1 si le module le définit (K compilés : connaissances_k:mode/1), sinon dans la
+% version de K (mode(attestees_seules)) ; un K qui ne déclare aucun mode (adaptateur historique, format 0.3) ne masque rien de déclaré.
+k_masque_l_incertain(K, Version, Bool) :-
+    (   K \== none, predicate_property(K:mode(_), defined), \+ predicate_property(K:mode(_), built_in)    % mode/1 du système : pas celui d'un K
+    ->  ( K:mode(M) -> true ; domain_error(mode_de_k, K) ),
+        ( M == attestees_seules -> Bool = true ; Bool = false )
+    ;   sub_string(Version, _, _, _, "mode(attestees_seules)") -> Bool = true
+    ;   Bool = false
     ).
 
 % raison_du_plafond(+FJ, +CompRs, -Raison) : L1. Les deux causes d'un statut etablissable, lues dans les données du statut (la famille ; la note
@@ -646,7 +706,7 @@ raison_fournie(non_certifie, Det, _, _, _, _, _, R) :-
                     appui_negatif: _{disponible: false,
                                      detail: "le noyau ne rend que les substitutions non certifiables, pas l'appui négatif connu"}}}.
 raison_fournie(suffisante_ecartee, Det, _, _, _, _, _, R) :-
-    findall(_{referents: Rf, fondements: Fs}, ( member(refutation(S, _, Fd), Det), referents_json(S, Rf), maplist(terme_texte, Fd, Fs) ),
+    findall(_{referents: Rf, fondements: Fs}, ( member(refutation(S, _, Fd), Det), referents_json(S, Rf), fondements_textes(Fd, Fs) ),
             Refs),
     Refs \== [],
     R = _{code: "refutation_locale", disponible: true, detail: _{refutations: Refs}}.
@@ -666,7 +726,46 @@ atome_manquant(A, S) :- terme_texte(A, S).
 
 un_ecarte(N, refutation(S, Portee, Fondements), _{notation: Notation, portee: P, referents: Rf, fondements: Fs}) :-
     format(string(Notation), "~w", [N]), format(string(P), "~w", [Portee]),
-    referents_json(S, Rf), maplist(terme_texte, Fondements, Fs).
+    referents_json(S, Rf), fondements_textes(Fondements, Fs).
+
+% --- Les postulats des réfutations documentaires (Q-A3 (a), 19/12 ; docs/NOYAU_0_4.md, § 7) ----------------------------------------------
+% fondements_des_refutations(+K, +Notation, +Statut, +Det, -Det1) : pour un code `suffisante_ecartee`, chaque refutation(S, P, Fd) dont un fondement
+% est documentaire(_) reçoit, après ses fondements, un terme postulat_de_refutation(Id) par postulat des faits dont dépend chacune de ses contraintes `meme`
+% réfutées documentairement (faits_de_contrainte/4 appliqué aux justifications que le noyau a relevées : codage:justifications_des_refutations/2),
+% triés, sans doublon. Le terme refutation/3 du noyau est inchangé ; une réfutation sans postulat est écrite à l'identique. Les autres fondements
+% (auteur, cite(S), texte, négation d'un atome) n'ont aucun postulat. Avec un contexte de K sans module (version seule : tests de la traduction),
+% rien n'est calculé (comme pour les preuves : sans K, ni postulats ni connaissances ne sont calculables). Avec un module de K, une réfutation à
+% fondement documentaire sans justification relevée est une erreur (domain_error), jamais une liste de postulats vide.
+fondements_des_refutations(K, N, St, Det, Det1) :-
+    (   St == suffisante_ecartee, K \== none
+    ->  maplist(refutation_avec_postulats(K, N), Det, Det1)
+    ;   Det1 = Det
+    ).
+
+refutation_avec_postulats(K, N, refutation(S, P, Fd), refutation(S, P, Fd1)) :- !,
+    (   memberchk(documentaire(_), Fd)
+    ->  (   current_predicate(codage:justifications_des_refutations/2), codage:justifications_des_refutations(N, Tous),
+            member(S1-Js, Tous), S1 == S
+        ->  true
+        ;   domain_error(refutation_documentaire_sans_justification, N-S)
+        ),
+        findall(Id, ( member(justif(LT, J), Js), faits_de_contrainte(K, LT, J, Fs), member(F, Fs),
+                      findall(F0, K:fondement(F, F0), [postulat(Id, _)]) ),
+                Ids0),
+        sort(Ids0, Ids),
+        findall(postulat_de_refutation(Id), member(Id, Ids), Ps),
+        append(Fd, Ps, Fd1)
+    ;   Fd1 = Fd
+    ).
+% un élément qui n'est pas une réfutation du noyau passe tel quel (comportement antérieur : un_ecarte/3 ne retient que refutation/3)
+refutation_avec_postulats(_, _, R, R).
+
+% les fondements en chaînes : ceux du noyau (~q), puis les postulats (« postulat(P) » : P écrit comme ~w), triés
+fondements_textes(Fd, Fs) :-
+    partition([T]>>( nonvar(T), T = postulat_de_refutation(_) ), Fd, Ps, Autres),
+    maplist(terme_texte, Autres, Fs1),
+    findall(S, ( member(postulat_de_refutation(Id), Ps), format(string(S), "postulat(~w)", [Id]) ), Ss0), sort(Ss0, Ss),
+    append(Fs1, Ss, Fs).
 
 % --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) ------------------------------------------------------------------
 % preuves_avant_interruption_json(+Verdicts, +Entrees, -Json) : Entrees : [pi(Notation, Preuves)], les preuves du noyau trouvées

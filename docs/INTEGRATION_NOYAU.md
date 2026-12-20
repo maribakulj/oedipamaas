@@ -131,7 +131,16 @@ défaut 9.**
     justifiée ». Sinon, l'erreur nomme `codes/N/satisfaction/statut`. Le noyau 0.3 n'affirme aucune famille justifiée :
     il met `famille_justifiee` à faux partout, et aucun de ses codes ne peut donc être `etabli` ;
   - **un code n'est `exploitable`** que s'il réunit trois conditions : il est `etabli`, il est complet, et sa compilation
-    est `compilee`. Avec le noyau 0.3, qui ne rend aucun `etabli`, aucun code n'est donc exploitable : c'est attendu ;
+    est `compilee`. Avec le noyau 0.3, qui ne rend aucun `etabli`, aucun code n'est donc exploitable : c'est attendu.
+    Avec le noyau 0.4, deux raisons s'y ajoutent (arbitrages de la propriétaire du 19/12, Q-A2 (a) et Q-A4 (a) ; ordre : « K d'essai »,
+    « hypothèse non attestée », puis ces deux-ci, puis « compilation partielle », « code incomplet », « document incomplet »). Le code reste
+    rendu en entier (statut, preuves, `qualification.postulats`) ; il n'est pas `certifie` (`certifie` ⇔ `exploitable`, `docs/USAGES_SORTIE.md`) :
+    - **« clôture postulée »** : une preuve du code emploie un `exhaustif(_)` (de désignation ou lexical) fondé par un postulat. Les postulats
+      d'inclusion, de `distincts` et d'`alias` n'y comptent pas. **Conséquence :** avec `--k-convention d30` (K historique), dont les clôtures
+      sont déclarées par le postulat `convention:d30_inventaire_clos`, aucun code n'est exploitable (F-1 : pas de clôture générale
+      conventionnelle) ;
+    - **« K en mode attestees_seules : information incertaine masquée (vérification en mode complet requise) »** : le mode se lit par
+      `K:mode/1` ou, à défaut, dans la version de K ; un K sans mode déclaré n'est pas concerné ; le K de production est en `complet` ;
   - **tout code non établi** porte les quatre raisons de T1/T2 (`modalite`, `alternative`, `portee`, `ambigu`), avec
     `disponible: false`. Les raisons que fournit le noyau (`sans_suffisante`, `appui_manquant`, `hypothese_requise`,
     `contradiction`, `non_certifiable`, `refutation_locale`, `budget_interrompu`, `compilation_partielle`) ont toujours
@@ -139,7 +148,12 @@ défaut 9.**
   - **un code `complet: false`** porte la raison `budget_interrompu` ;
   - **un code `conditionnel`** porte la raison `hypothese_requise` ;
   - **`ecartes`** liste toutes les réfutations certifiées que rend le noyau, chacune avec sa portée et ses fondements,
-    quel que soit le statut de la notation dans `codes` ;
+    quel que soit le statut de la notation dans `codes`. **Postulats des réfutations** (arbitrages du 19/12, Q-A3 (a)) : quand une réfutation
+    repose sur une distinction documentaire, ses `fondements` portent, après ceux du noyau, une chaîne `postulat(P)` par postulat des faits dont
+    dépend la contrainte `meme` réfutée (les faits de B1, `docs/NOYAU_0_4.md`, § 6 et § 7), triée, sans doublon ; la même liste figure dans le
+    détail de la raison `refutation_locale`. Une réfutation sans postulat reste écrite à l'identique. **Limite :** seuls les postulats des
+    distinctions documentaires sont affichés ; les autres fondements (`auteur`, `cite(S)`, `texte`, négation d'un atome) n'en ont aucun. Le
+    schéma est inchangé (liste de chaînes) ;
   - **les natures d'hypothèses** sont celles du noyau 0.3 : `sens_suppose`, `distinction_supposee` et
     `negation_autre_sens` ;
   - **les codes d'erreur d'entrée** sont `id_manquant`, `id_invalide`, `texte_absent`, `champ_invalide`,

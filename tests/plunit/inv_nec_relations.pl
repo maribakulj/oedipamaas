@@ -34,7 +34,7 @@
                      graphe_cas/2, graphe_items/3, graphe_valide/3,
                      dnf/2, clauses_de/3, realisations/5, niee/3, absente/3,
                      graine/1, nb_cas/1, ecrire_graine/1,
-                     k_de_test_generatif/1, k_de_test_fixe/1,
+                     k_de_test_generatif/1, k_de_test_fixe/1, k_de_test_cloture_attestee/1,
                      formule_de/2,
                      relations_exhaustives/8, relations_indexees/7, etiqueter/3, relations_json/5, graphes_generiques/4, battery_graphe/7,
                      verifier_ligne/4, reinitialiser_annexes/0, annexes_vues/1, resume_vide/1, ajouter_resume/3, ecrire_resume/2 ]).
@@ -66,6 +66,34 @@
 
 % les cas fixes : le K de test_codage.pl (chaque mot est son propre type ; une petite hiérarchie), langues du texte « fr » et de la requête « essai »
 k_de_test_fixe(K) :- k04(connaissances_essai, [fr, essai], K).
+% LE K « CLÔTURES ATTESTÉES D'ESSAI » (Q-A4 (a), 19/12 ; SPEC_QA2_QA3_QA4.md, R4-1). k_de_test_fixe est l'adaptateur historique avec la convention d30 :
+% ses clôtures exhaustif(_) sont fondées par le POSTULAT `convention:d30_inventaire_clos` (et `convention:cle_individu`), donc tout code établi qui en
+% dépend est, depuis Q-A4 (a), « accessible mais inexploitable » (exploitable: false, raison « clôture postulée »). Pour garder un TÉMOIN de code
+% établi RÉELLEMENT exploitable (les contrôles a1_etabli, les mutants mu1..mu10 et les cas F-27 qui exigent « exploitable: true »), ce K reprend EXACTEMENT
+% k_de_test_fixe (mêmes sens, mêmes inventaires, mêmes faits exhaustifs, mêmes autres fondements) mais fonde chaque exhaustif(_) par une attestation
+% d'essai nommée, prov(essai, relecteur(fixture_qa4), cloture_d_essai), au lieu du postulat de la convention. Le K d30 reste testé pour son
+% propre attendu (inexploitable) ; ce K n'est qu'une fixture : aucune clôture générale n'est présumée en production (F-1).
+cloture_d_essai(attestee(prov(essai, relecteur(fixture_qa4), cloture_d_essai))).
+
+k_de_test_cloture_attestee(K) :-
+    k_de_test_fixe(K0),
+    format(atom(K), '~w__clotures_attestees', [K0]),
+    (   current_module(K), catch(K:cloture_attestee_de(K0), _, fail) -> true
+    ;   definir_cloture_attestee(K0, K)
+    ).
+
+definir_cloture_attestee(K0, K) :-
+    forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1,
+                        cle_de_nom/2, designe/3, alias/2, distincts/3, cloture_attestee_de/1]),
+           ( functor(H, N, A), K:dynamic(N/A), K:retractall(H) )),
+    assertz(K:cloture_attestee_de(K0)),
+    cloture_d_essai(Att),
+    assertz((K:version(V) :- K0:version(V0), format(atom(V), '~w ; clotures_attestees_d_essai', [V0]))),
+    forall(member(N/A, [sens/4, concept/1, sous/2, inclus/2, exhaustif/1, perimetre/1, cle_de_nom/2, designe/3, alias/2, distincts/3]),
+           ( functor(H, N, A), assertz((K:H :- K0:H)) )),
+    assertz((K:fondement(exhaustif(X), Att) :- !, K0:exhaustif(X))),
+    assertz((K:fondement(F, V) :- F \= exhaustif(_), K0:fondement(F, V))).
+
 % les cas tirés : connaissances_gen (generateur_noyau.pl)
 k_de_test_generatif(K) :- k04(connaissances_gen, [fr, gen], K).
 

@@ -79,3 +79,22 @@ et Q-A5 pour la conduite de la campagne seulement ; rien n'est changé dans le n
 - **Q-P1.** Les décisions sur INC-6 (F-3) et sur le critère A (F-26) attendent des fréquences réelles (campagne B).
 - **Écart restant :** le générateur n'émet pas `conflit_declare`, que le § 2.2 de la spécification demande ; la mesure F-2 a utilisé
   l'étiquette de variante, qui s'accorde à 100 % avec la classification de O1.
+
+## 6. Arbitrages de la propriétaire du 19/12 et leur exécution
+
+- **Q-A1 (a)**, à préparer avant le K de la campagne B : le constructeur émet en `complet` les alias et distinctions non
+  attestés (PR #65 ; revue des effets : `docs/mesures/EFFETS_QA1_1912.md`). La couche C porte alors 3 conflits F-2 : le zéro
+  « par structure » de la § 3 est dépassé (jeu KSA-3).
+- **Q-A2 (a)** : (b2) restreinte aux K sans alias non certain visible en `complet` ; un code tiré d'un K en mode
+  `attestees_seules` n'est pas exploitable (information incertaine masquée) (PR #64).
+- **Q-A3 (a)** : les réfutations documentaires affichent leurs postulats (`postulat(P)` dans les fondements) (PR #64).
+- **Q-A4 (a)** : un code dont une preuve emploie une clôture postulée reste rendu, mais est inexploitable (PR #64).
+- **Q-A5** : INC-6 « par arête » reste un instrument de diagnostic ; INC-6 « par couple » n'est pas sûre (CF3-02). Rien
+  n'est proposé pour le noyau.
+- **Q-P1 (a)** : les taux synthétiques décrivent des mécanismes ; aucune modification d'INC-6 ni du critère A avant les
+  fréquences réelles (campagne B).
+- **Examen séparé de F2-L1 et de B5** : `docs/mesures/ETUDE_B5_F2L1_1912.md`. Résultat principal : un alias réfuté peut aussi
+  lever INC-6, même en conflit direct isolé, jusqu'à une conclusion `etablie` vide de mondes admissibles ; F2-P1 (i)-(ii) est
+  fausse, la limite est déclarée (`docs/NOYAU_0_4.md`, § 6). Les 162 instances « K plus fort que K⁻ » de la § 3 sont exactement
+  celles que marque le critère C_E (162/162, 0/478 ailleurs). La mutation MK6 a conclu « 0 violation » faute de couverture : le
+  générateur F8 ne produit pas la forme `inc6_direct`.

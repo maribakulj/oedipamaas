@@ -60,6 +60,16 @@
         NOYAU.md, gardé tel quel : Q3 ne parle que des conditionnelles). Chaque appel de satisfaire/5 ou de satisfaire_lot/5
         repart d'une liste vide : à lire avant l'appel suivant (état global, un fil à la fois).
 
+    justifications_des_refutations(-Liste) : Q-A3 (a), 19/12 (docs/NOYAU_0_4.md, § 7). Pour le dernier appel de satisfaire/5 ou de
+        satisfaire_lot/5, Liste = [Id-[S-Js]] : pour chaque requête Id de statut `ecartee` et chaque substitution réfutée S dont un
+        fondement est documentaire(_), Js = [justif(LT, J)] triés : les justifications des contraintes `meme` réfutées documentairement,
+        J = documentaire(I1, I2, Src, Cles1, Cles2) (celle de la distinction de deux classes, ou, pour une réfutation de `meme` sur
+        UNE classe dont deux noms admissibles sont certainement distincts, la même forme avec les clés [C1] et [C2] de ces deux noms et
+        le couple de candidats qui fonde la réfutation), LT la langue du texte. C'est un relevé : il ne change ni le résultat ni les
+        fondements (le terme refutation/3 est inchangé) ; il sert à la qualification, qui en tire les postulats des faits dont dépend
+        chaque réfutation documentaire (sortie_noyau.pl). Aucune justification pour les autres fondements (auteur, cite(S), texte,
+        négation d'un atome). Même statut d'état global que preuves_interrompues/1.
+
     solutions_classees(+K, +Graphe, +Requete, +Options, -Vue) : la vue que le moteur de référence doit reproduire exactement
         vue(Certifiables, Contradictoires, NonCertifiees, Fausses)
           Certifiables   [cert(Classe, Sigma, Selection)] ; Classe : vraie | sous_hypotheses([hyp(Nature, Contenu), …])
@@ -84,7 +94,8 @@
 */
 :- module(satisfaction, [ satisfaire/5, satisfaire_lot/5, solutions_classees/5, version_noyau/1,
                           budget/1, empreinte/2, oublier_tables/0, noeuds_de_type/5,
-                          ouvrir_session/1, signature_de_k/2, preuves_interrompues/1 ]).
+                          ouvrir_session/1, signature_de_k/2, preuves_interrompues/1,
+                          justifications_des_refutations/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -104,8 +115,14 @@ budget(300000).                  % appuis examinés par requête
 :- dynamic interrompue_/2.       % interrompue_(IdRequete, Preuves)
 preuves_interrompues(Liste) :- findall(Id-Ps, interrompue_(Id, Ps), Liste).
 
+% Q-A3 (a) : les justifications documentaires des réfutations, par requête et par substitution (voir justifications_des_refutations/1)
+:- dynamic refutee_/3.           % refutee_(IdRequete, Substitution, [justif(LT, Justification)])
+justifications_des_refutations(Liste) :-
+    findall(Id, refutee_(Id, _, _), Ids0), sort(Ids0, Ids),
+    findall(Id-Ss, ( member(Id, Ids), findall(S-Js, refutee_(Id, S, Js), Ss) ), Liste).
+
 satisfaire(K, G, Q, Opts, R) :-
-    retractall(interrompue_(_, _)),
+    retractall(interrompue_(_, _)), retractall(refutee_(_, _, _)),
     ( nonvar(Q), Q = requete(Id, F) -> true ; throw(error(requete_mal_formee(inconnu, [pas_une_requete(Q)]), _)) ),
     options_valides(Opts),
     avec_session(K, Opts, satisfaire_(K, G, Id, F, Opts, R)).
@@ -140,7 +157,7 @@ option_valide(preference(Nom)) :- atom(Nom), politique(Nom, _, _), !.
 % commune à toutes les requêtes du lot. temps(S), accepté comme avant, n'est pas honoré ici : une limite relative serait
 % recalculée à chaque requête.
 satisfaire_lot(K, G, Qs, Opts, Rs) :-
-    retractall(interrompue_(_, _)),
+    retractall(interrompue_(_, _)), retractall(refutee_(_, _, _)),
     ( is_list(Qs) -> true ; throw(error(requetes_pas_une_liste(Qs), _)) ),
     options_valides(Opts),
     avec_session(K, Opts, satisfaire_lot_(K, G, Qs, Opts, Rs)).
@@ -1026,10 +1043,11 @@ possiblement_distincts(K, I, J) :-
     member(X, Xs), member(Y, Ys), ( distincts_k(K, X, Y, _) ; distincts_k(K, Y, X, _) ), !.
 % une classe dont deux noms admissibles sont, selon K, deux individus certainement distincts : `meme` y est contredit (D12, cycle 7)
 documentee_dans(K, M, R) :- documentee_dans(K, M, R, _).
-documentee_dans(K, M, R, Src) :-
+documentee_dans(K, M, R, Src) :- documentee_dans_(K, M, R, Src, _).
+% documentee_dans_/5 : le même calcul, avec la justification documentaire de la réfutation (Q-A3 (a) : les clés des deux noms et le couple de candidats)
+documentee_dans_(K, M, R, Src, documentaire(I0, J0, Src, [C1], [C2])) :-
     M:langues(LT, _), noms_admissibles(K, M, R, Ns), member(C1, Ns), member(C2, Ns), C1 @< C2,
-    candidats_certains(K, LT, [C1], D1), candidats_certains(K, LT, [C2], D2), tous_distincts(K, D1, D2, _-_-Src), !.
-source_documentee_dans(K, M, R, Src) :- documentee_dans(K, M, R, Src).
+    candidats_certains(K, LT, [C1], D1), candidats_certains(K, LT, [C2], D2), tous_distincts(K, D1, D2, I0-J0-Src), !.
 % la même classe, deux noms admissibles dont un couple de candidats est seulement possiblement distinct : `meme` y est vrai, sous
 % negation_autre_designation(meme(X, Y)) (§ 6)
 documentee_possible_dans(K, M, R) :-
@@ -1493,7 +1511,7 @@ resoudre_(K, M, Id, F, Opts, resultat(Statut, Elements, Complet)) :-
         (   statut_certifie(K, M, Id, F, Cert, Statut, Elements) -> true
         ;   Cmin \== [] -> Statut = contradictoire, maplist(contradiction(K, M, F), Cmin, Elements)
         ;   NCmin \== [] -> Statut = non_certifiee, Elements = NCmin
-        ;   Fmin \== [] -> Statut = ecartee, maplist(refutation(K, M, F), Fmin, Elements)
+        ;   Fmin \== [] -> Statut = ecartee, maplist(refutation(K, M, F, Id), Fmin, Elements)
         ;   Statut = inconnue, partiel(K, M, F, P), Elements = [P]
         )
     ).
@@ -1515,19 +1533,27 @@ contradiction(K, M, F, S, contradictoire(S, Nature, Atomes)) :-
 % une réfutation (D31) : sa portée (la substitution partielle qu'elle réfute, jamais la notation ni le document) et ses
 % fondements (l'énonciateur de chaque appui négatif d'un atome : auteur ou source citée ; une distinction documentaire
 % de K, avec sa source, pour une contrainte)
-refutation(K, M, F, S, refutation(S, substitution, Fondements)) :-
+refutation(K, M, F, Id, S, R) :-
+    refutation_(K, M, F, S, R, Js),
+    (   Js == [] -> true
+    ;   sort(Js, Js1), assertz(refutee_(Id, S, Js1))          % Q-A3 (a) : le relevé, sans effet sur le résultat
+    ).
+
+refutation_(K, M, F, S, refutation(S, substitution, Fondements), Js) :-
     requetes:atomes(F, As),
     findall(Q, ( member(_-A, As), requetes:atome(A), lie(A, S, Ai), appui(K, M, Ai, neg, Q, _) ), Qs),
-    findall(documentaire(Src),
+    findall(documentaire(Src)-J,
             ( member(_-Co, As), requetes:contrainte(Co), requetes:variables(Co, Vs), forall(member(V, Vs), memberchk(V-_, S)),
               contrainte_valeur(K, M, Co, S, X), memberchk(X, [f, b]), Co = meme(X1, Y1), memberchk(X1-A1, S),
               memberchk(Y1-B1, S),
-              ( A1 == B1 -> source_documentee_dans(K, M, A1, Src) ; distinction(K, M, A1, B1, documentaire(_, _, Src, _, _)) ) ),
-            Ds),
+              (   A1 == B1 -> documentee_dans_(K, M, A1, Src, J)
+              ;   J = documentaire(_, _, Src, _, _), distinction(K, M, A1, B1, J) ) ),
+            DJs),
     findall(texte, ( member(_-Co, As), requetes:contrainte(Co), requetes:variables(Co, Vs), forall(member(V, Vs), memberchk(V-_, S)),
                      contrainte_valeur(K, M, Co, S, X), memberchk(X, [f, b]),
                      ( Co = meme(X1, Y1) -> memberchk(X1-A1, S), memberchk(Y1-B1, S), distinction(K, M, A1, B1, etablie(_))
                      ; true ) ), Ts),
+    pairs_keys_values(DJs, Ds, Js0), M:langues(LT, _), findall(justif(LT, J), member(J, Js0), Js),
     append([Qs, Ds, Ts], Fs0), sort(Fs0, Fondements).
 
 regime(F, classement) :- requetes:atomes(F, As), forall(( member(_-A, As), requetes:atome(A) ), A = genre(_)), !.
