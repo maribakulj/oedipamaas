@@ -1,7 +1,7 @@
 :- encoding(utf8).
 /*  Le classement O3-S des alignements nominaux français de K contre les erreurs structurelles (chantier B, variantes expérimentales
     o3s_casse, o3s_pivot, o3s_sens_source (avec et sans F-17), o3s_faux, o3s_rang, o3s_tout (avec et sans F-17)) : lit les intermédiaires de K,
-    WordNet et WOLF, appelle oedipamaas/k/alignement_sens.pl (O1, O2, O3-A, O3-A+ de la PR #50) puis oedipamaas/k/alignement_sens_s.pl, et écrit des
+    WordNet et WOLF, appelle outils/k/alignement_sens.pl (O1, O2, O3-A, O3-A+ de la PR #50) puis outils/k/alignement_sens_s.pl, et écrit des
     VUES de mesure. Rien n'entre dans K, dans la chaîne de la base ni dans le moteur. Aucune sortie n'emploie le mot réservé à la propriétaire.
 
         swipl outils/k/classer_alignements_s.pl --sortie /home/user/donnees/etudes/o3s_2012/sorties
@@ -43,7 +43,7 @@
 % les lectures, l'écriture TSV et JSON et les comptes de classer_alignements.pl : chargé comme bibliothèque, il ne démarre pas
 :- create_prolog_flag(classer_alignements_bibliotheque, true, [type(boolean), keep(false)]).
 :- consult(classer_alignements).
-:- use_module('../../oedipamaas/k/alignement_sens_s').
+:- use_module(alignement_sens_s).
 
 :- initialization(main_s, main).
 

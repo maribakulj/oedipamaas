@@ -1,5 +1,5 @@
 :- encoding(utf8).
-/*  Tests d'implémentation de oedipamaas/k/alignement_sens_s.pl (variantes O3-S : casse, pivot, sens_source avec et sans F-17, faux, rang, tout),
+/*  Tests d'implémentation de outils/k/alignement_sens_s.pl (variantes O3-S : casse, pivot, sens_source avec et sans F-17, faux, rang, tout),
     sur de petits faits synthétiques écrits à la main.
 
     SPÉCIFICATION. SPEC_VARIANTES_STRUCTURELLES.md (SHA-256 1c366da31cf6a039ebb57716b5769a114e1dec6cb24d770796c9d82f8c55d058), § 1 à § 3, qui
@@ -9,8 +9,8 @@
     (plant : 3 synsets ; bank : 2 ; bat : 5).
 
     Les seuils sont ceux des fichiers versionnés de outils/k (seuils_o3s_*_0_1.pl) ; aucune autre donnée n'est lue.  */
-:- use_module('../../oedipamaas/k/alignement_sens').
-:- use_module('../../oedipamaas/k/alignement_sens_s').
+:- use_module('../../outils/k/alignement_sens').
+:- use_module('../../outils/k/alignement_sens_s').
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).

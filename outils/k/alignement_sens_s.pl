@@ -53,7 +53,7 @@
 :- use_module(library(ordsets)).
 :- use_module(library(pairs)).
 :- use_module(library(error)).
-:- use_module(cles).
+:- use_module('../../oedipamaas/k/cles').      % module du moteur, lu seulement (outil expérimental hors moteur)
 :- use_module(alignement_sens).
 
 % --- les identifiants -----------------------------------------------------------------------------------------------------------
