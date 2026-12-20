@@ -1,0 +1,316 @@
+{
+  "comptes": {
+    "candidats_toute_classe_distincts": 356,
+    "oeuvres_d_art_visuel_eligibles_distinctes": 251,
+    "classes_p31_distinctes_des_candidats": 83,
+    "classes_p31_sous_classes_de_Q4502142": 32,
+    "oeuvres_avec_titre_fr": 111,
+    "oeuvres_avec_titre_en": 218,
+    "oeuvres_avec_titre_fr_ou_en": 232,
+    "tires_fr": 70,
+    "tires_en": 110,
+    "tires_total": 180,
+    "cible": 200,
+    "cible_atteinte": false,
+    "par_langue_et_propriete": {
+      "fr": {
+        "avec_p921": 19,
+        "avec_p180": 60,
+        "p921_seul": 10,
+        "p180_seul": 51,
+        "p921_et_p180": 9
+      },
+      "en": {
+        "avec_p921": 50,
+        "avec_p180": 82,
+        "p921_seul": 28,
+        "p180_seul": 60,
+        "p921_et_p180": 22
+      }
+    },
+    "par_propriete_total": {
+      "avec_p921": 69,
+      "avec_p180": 142,
+      "p921_seul": 38,
+      "p180_seul": 111,
+      "p921_et_p180": 31
+    },
+    "circulaires_titre_egal_libelle_ou_alias_L2_du_sujet": {
+      "total": 16,
+      "par_langue": {
+        "fr": 4,
+        "en": 12
+      },
+      "par_propriete_de_l_egalite": {
+        "p921": 9,
+        "p180": 10
+      },
+      "dont_avec_un_sujet_non_exclu_par_la_liste_fermee_des_classes_d_oeuvre": {
+        "total": 3,
+        "par_langue": {
+          "fr": 1,
+          "en": 2
+        }
+      }
+    },
+    "sujets_distincts_dans_corpus": 169,
+    "oeuvres_avec_sujet_hors_divisions_ou_sans_p1257": 134,
+    "par_source_titre": {
+      "P1476": 70,
+      "label": 110
+    },
+    "par_classe_p31_art_visuel": {
+      "Q11424": {
+        "nb_oeuvres_tirees": 2,
+        "libelle": {
+          "fr": "film",
+          "en": "film"
+        }
+      },
+      "Q24862": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "short film",
+          "fr": "court métrage"
+        }
+      },
+      "Q46686": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "fr": "retable",
+          "en": "reredos"
+        }
+      },
+      "Q79218": {
+        "nb_oeuvres_tirees": 3,
+        "libelle": {
+          "en": "triptych",
+          "fr": "triptyque"
+        }
+      },
+      "Q93184": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "drawing",
+          "fr": "dessin"
+        }
+      },
+      "Q125191": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "photograph",
+          "fr": "photographie"
+        }
+      },
+      "Q132137": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "icon",
+          "fr": "icône"
+        }
+      },
+      "Q133067": {
+        "nb_oeuvres_tirees": 2,
+        "libelle": {
+          "en": "mosaic",
+          "fr": "mosaïque"
+        }
+      },
+      "Q193977": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "music video",
+          "fr": "clip"
+        }
+      },
+      "Q219423": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "mural",
+          "fr": "peinture murale"
+        }
+      },
+      "Q245117": {
+        "nb_oeuvres_tirees": 2,
+        "libelle": {
+          "en": "relief sculpture",
+          "fr": "relief"
+        }
+      },
+      "Q860861": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "sculpture",
+          "fr": "sculpture"
+        }
+      },
+      "Q1066288": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "figurine",
+          "fr": "figurine"
+        }
+      },
+      "Q1278452": {
+        "nb_oeuvres_tirees": 2,
+        "libelle": {
+          "en": "polyptych",
+          "fr": "polyptyque"
+        }
+      },
+      "Q3305213": {
+        "nb_oeuvres_tirees": 145,
+        "libelle": {
+          "en": "painting",
+          "fr": "peinture"
+        }
+      },
+      "Q5299612": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "double-sided painting"
+        }
+      },
+      "Q5398426": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "television series",
+          "fr": "série télévisée"
+        }
+      },
+      "Q11060274": {
+        "nb_oeuvres_tirees": 4,
+        "libelle": {
+          "en": "print",
+          "fr": "estampe"
+        }
+      },
+      "Q11801536": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "winged altarpiece",
+          "fr": "retable à volets"
+        }
+      },
+      "Q11835431": {
+        "nb_oeuvres_tirees": 3,
+        "libelle": {
+          "en": "engraving",
+          "fr": "gravure"
+        }
+      },
+      "Q15711026": {
+        "nb_oeuvres_tirees": 2,
+        "libelle": {
+          "fr": "retable",
+          "en": "altarpiece"
+        }
+      },
+      "Q18218093": {
+        "nb_oeuvres_tirees": 2,
+        "libelle": {
+          "en": "etching print",
+          "fr": "eau-forte"
+        }
+      },
+      "Q18219090": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "fr": "xylogravure",
+          "en": "woodcut print"
+        }
+      },
+      "Q18761202": {
+        "nb_oeuvres_tirees": 3,
+        "libelle": {
+          "en": "watercolor painting",
+          "fr": "aquarelle"
+        }
+      },
+      "Q21191270": {
+        "nb_oeuvres_tirees": 3,
+        "libelle": {
+          "en": "television series episode",
+          "fr": "épisode de série télévisée"
+        }
+      },
+      "Q22669139": {
+        "nb_oeuvres_tirees": 2,
+        "libelle": {
+          "en": "fresco",
+          "fr": "fresque"
+        }
+      },
+      "Q28803342": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "Gothic boxwood miniature",
+          "fr": "Microsculpture gothique en buis"
+        }
+      },
+      "Q57608327": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "radio series episode",
+          "fr": "épisode de série radiophonique"
+        }
+      },
+      "Q104438958": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "lost painting",
+          "fr": "peinture perdue"
+        }
+      },
+      "Q110168589": {
+        "nb_oeuvres_tirees": 1,
+        "libelle": {
+          "en": "portable altarpiece"
+        }
+      }
+    },
+    "par_division_du_sujet_oeuvre_sujet": {
+      "11H": 31,
+      "11HH": 25,
+      "7": 270,
+      "8": 6,
+      "9(hors 94-98)": 75,
+      "94-98": 20
+    }
+  },
+  "dates_requetes_utc": [
+    "2026-12-20T17:51:22Z",
+    "2026-12-20T17:56:22Z"
+  ],
+  "requetes": [
+    "SELECT DISTINCT ?w ?p ?s ?c WHERE { VALUES ?p { wdt:P921 wdt:P180 } ?w ?p ?s . ?s wdt:P1257 ?c . FILTER(REGEX(?c, \"^(7|8|9|11H)\")) }",
+    "SELECT ?w ?k WHERE { VALUES ?w { wd:Q249449 wd:Q323032 wd:Q377810 wd:Q400104 wd:Q591762 wd:Q667202 wd:Q984058 wd:Q1408753 wd:Q1445107 wd:Q1634112 wd:Q1863885 wd:Q2294441 wd:Q3013303 wd:Q3701418 wd:Q3701421 wd:Q3701422 wd:Q3709305 wd:Q4892475 wd:Q5237905 wd:Q5968050 wd:Q6809943 wd:Q6943602 wd:Q7840471 wd:Q11685128 wd:Q14425553 wd:Q14425558 wd:Q15627841 wd:Q17176983 wd:Q17337965 wd:Q17339393 wd:Q17484654 wd:Q17524354 wd:Q17901354 wd:Q18191633 wd:Q18339470 wd:Q18542551 wd:Q18573291 wd:Q18573910 wd:Q18574271 wd:Q18575300 wd:Q18601033 wd:Q18686596 wd:Q18809806 wd:Q18818955 wd:Q19177855 wd:Q19218642 wd:Q19235474 wd:Q19388120 wd:Q19911869 wd:Q19912549 wd:Q19912748 wd:Q19939091 wd:Q19939106 wd:Q19944303 wd:Q19944376 wd:Q19944417 wd:Q19960821 wd:Q19960862 wd:Q19960946 wd:Q19960947 wd:Q19960949 wd:Q19960950 wd:Q19960951 wd:Q19968959 wd:Q20176702 wd:Q20181991 wd:Q20202618 wd:Q20261407 wd:Q20272340 wd:Q20527648 wd:Q20528990 wd:Q20550528 wd:Q20809871 wd:Q20881741 wd:Q20980655 wd:Q20980656 wd:Q21079085 wd:Q21617177 wd:Q21672266 wd:Q21715942 wd:Q21722649 wd:Q21725308 wd:Q21739285 wd:Q23638502 wd:Q23700500 wd:Q23851023 wd:Q23902780 wd:Q24327766 wd:Q24731486 wd:Q24926500 wd:Q25298659 wd:Q25298660 wd:Q25927693 wd:Q25935899 wd:Q25991389 wd:Q26025373 wd:Q26037148 wd:Q26510744 wd:Q26708416 wd:Q26724172 } ?w wdt:P31 ?k }",
+    "SELECT ?w ?k WHERE { VALUES ?w { wd:Q27076737 wd:Q27701095 wd:Q27892947 wd:Q27916542 wd:Q27980825 wd:Q27981699 wd:Q28018431 wd:Q28030236 wd:Q28030984 wd:Q28075441 wd:Q28088173 wd:Q28113357 wd:Q28168522 wd:Q28197154 wd:Q28737061 wd:Q28778382 wd:Q28796906 wd:Q29021998 wd:Q29129884 wd:Q29161274 wd:Q29214095 wd:Q29282680 wd:Q29366261 wd:Q29566279 wd:Q29656449 wd:Q29887436 wd:Q29898913 wd:Q29909942 wd:Q29916872 wd:Q29919142 wd:Q29982223 wd:Q30025312 wd:Q30580149 wd:Q34335608 wd:Q43442409 wd:Q46262008 wd:Q46595211 wd:Q47702757 wd:Q49289829 wd:Q50322130 wd:Q50324312 wd:Q50325181 wd:Q50325862 wd:Q50820664 wd:Q52142435 wd:Q52145913 wd:Q52202329 wd:Q52231299 wd:Q52260928 wd:Q55075439 wd:Q55388576 wd:Q56163588 wd:Q58048463 wd:Q59826840 wd:Q60617071 wd:Q61744062 wd:Q61955080 wd:Q61955150 wd:Q61955452 wd:Q61955698 wd:Q61958464 wd:Q61958563 wd:Q62838841 wd:Q63349331 wd:Q63726290 wd:Q64521946 wd:Q65128991 wd:Q65509159 wd:Q65509160 wd:Q66018434 wd:Q66744313 wd:Q75417475 wd:Q75419273 wd:Q76342020 wd:Q77015187 wd:Q77825848 wd:Q77825998 wd:Q77881918 wd:Q79364762 wd:Q79405155 wd:Q84637865 wd:Q86926439 wd:Q87282969 wd:Q87742791 wd:Q88226876 wd:Q89500846 wd:Q93429803 wd:Q93868538 wd:Q94577898 wd:Q96357642 wd:Q96781912 wd:Q97578557 wd:Q98098775 wd:Q98207161 wd:Q98594418 wd:Q98642559 wd:Q104009967 wd:Q104446222 wd:Q104621099 wd:Q105093634 } ?w wdt:P31 ?k }",
+    "SELECT ?w ?k WHERE { VALUES ?w { wd:Q106338123 wd:Q106359875 wd:Q106371455 wd:Q106472982 wd:Q106538936 wd:Q106594991 wd:Q106773607 wd:Q106785878 wd:Q107212172 wd:Q107619738 wd:Q108070070 wd:Q108331208 wd:Q108331310 wd:Q111076673 wd:Q111471826 wd:Q111842119 wd:Q111868765 wd:Q111869408 wd:Q111893670 wd:Q111893691 wd:Q111907968 wd:Q111949100 wd:Q112756806 wd:Q112778410 wd:Q112778411 wd:Q112802840 wd:Q113237124 wd:Q113460485 wd:Q113460516 wd:Q113466966 wd:Q113467002 wd:Q113467068 wd:Q113467121 wd:Q113467147 wd:Q113468004 wd:Q113468025 wd:Q113468067 wd:Q113468187 wd:Q113468232 wd:Q113613264 wd:Q113667108 wd:Q115043577 wd:Q115221697 wd:Q115233814 wd:Q115323273 wd:Q115459840 wd:Q115569853 wd:Q115569897 wd:Q115676374 wd:Q116739559 wd:Q116794399 wd:Q116795631 wd:Q116795632 wd:Q116795647 wd:Q116795652 wd:Q116795656 wd:Q116795657 wd:Q116795660 wd:Q116795674 wd:Q116795677 wd:Q116795685 wd:Q116795686 wd:Q116795706 wd:Q116795717 wd:Q116795718 wd:Q116795720 wd:Q116795724 wd:Q116795733 wd:Q116795735 wd:Q116795739 wd:Q116795741 wd:Q116795749 wd:Q116795750 wd:Q116795755 wd:Q116795758 wd:Q116795761 wd:Q116795762 wd:Q116795768 wd:Q116795779 wd:Q116795780 wd:Q117232231 wd:Q117232235 wd:Q117312549 wd:Q117350099 wd:Q118313017 wd:Q118996852 wd:Q119496624 wd:Q119766283 wd:Q119942180 wd:Q120400737 wd:Q120598716 wd:Q120636997 wd:Q121258055 wd:Q121502571 wd:Q121503415 wd:Q121504426 wd:Q121506210 wd:Q121506801 wd:Q121512168 wd:Q121546878 } ?w wdt:P31 ?k }",
+    "SELECT ?w ?k WHERE { VALUES ?w { wd:Q121605118 wd:Q121697447 wd:Q121704593 wd:Q122208945 wd:Q123092398 wd:Q123340127 wd:Q123345811 wd:Q124017570 wd:Q124020438 wd:Q124077808 wd:Q124253748 wd:Q124539860 wd:Q124656588 wd:Q124789855 wd:Q124940185 wd:Q125100940 wd:Q130491676 wd:Q130491680 wd:Q130617596 wd:Q131613932 wd:Q131632044 wd:Q131674326 wd:Q131761432 wd:Q131822347 wd:Q132147998 wd:Q132166272 wd:Q132166281 wd:Q132172839 wd:Q132397610 wd:Q133276903 wd:Q133281074 wd:Q133549005 wd:Q133964480 wd:Q134223178 wd:Q134297260 wd:Q134348714 wd:Q134475265 wd:Q134822601 wd:Q135509464 wd:Q135970612 wd:Q136328024 wd:Q138952574 wd:Q139498198 wd:Q139986934 wd:Q140073923 wd:Q140229947 wd:Q140562646 wd:Q140676224 wd:Q140775256 wd:Q141554458 wd:Q141554922 wd:Q141893630 wd:Q141894020 wd:Q141894108 wd:Q142175314 wd:Q142175318 } ?w wdt:P31 ?k }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q11424 wd:Q24862 wd:Q33506 wd:Q46686 wd:Q48634 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q79218 wd:Q83478 wd:Q93184 wd:Q125191 wd:Q132137 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q133067 wd:Q151885 wd:Q170584 wd:Q184296 wd:Q191067 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q193495 wd:Q193977 wd:Q207694 wd:Q219423 wd:Q220659 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q245117 wd:Q386724 wd:Q567620 wd:Q600134 wd:Q667276 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q697327 wd:Q721747 wd:Q838948 wd:Q860861 wd:Q937106 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q1002697 wd:Q1066288 wd:Q1261026 wd:Q1278452 wd:Q1334300 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q1406161 wd:Q1621649 wd:Q1756454 wd:Q1784021 wd:Q2352616 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q2601788 wd:Q3062261 wd:Q3305213 wd:Q3331189 wd:Q3867560 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q4228029 wd:Q4610556 wd:Q5299612 wd:Q5398426 wd:Q5662058 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q5707594 wd:Q7094076 wd:Q7725634 wd:Q8205328 wd:Q11060274 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q11086567 wd:Q11801536 wd:Q11835431 wd:Q12139612 wd:Q12310958 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q13433827 wd:Q15711026 wd:Q15727816 wd:Q16905550 wd:Q16905563 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q18218093 wd:Q18219090 wd:Q18761202 wd:Q19479037 wd:Q19603939 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q21191270 wd:Q22669139 wd:Q28803342 wd:Q29023906 wd:Q44740228 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q47461344 wd:Q57608327 wd:Q92755865 wd:Q104438958 wd:Q110168589 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k WHERE { VALUES ?k { wd:Q116847800 wd:Q124216082 wd:Q124830411 } ?k wdt:P279* ?t . FILTER(?t = wd:Q4502142) }",
+    "SELECT ?k ?langue ?txt WHERE { VALUES ?k { wd:Q11424 wd:Q24862 wd:Q46686 wd:Q79218 wd:Q93184 wd:Q125191 wd:Q132137 wd:Q133067 wd:Q184296 wd:Q193977 wd:Q219423 wd:Q245117 wd:Q721747 wd:Q860861 wd:Q1066288 wd:Q1278452 wd:Q3305213 wd:Q5299612 wd:Q5398426 wd:Q11060274 wd:Q11801536 wd:Q11835431 wd:Q15711026 wd:Q18218093 wd:Q18219090 wd:Q18761202 wd:Q21191270 wd:Q22669139 wd:Q28803342 wd:Q57608327 wd:Q104438958 wd:Q110168589 } ?k rdfs:label ?txt . BIND(LANG(?txt) AS ?langue) FILTER(?langue IN (\"fr\", \"en\")) }",
+    "SELECT ?w ?langue ?type ?txt WHERE { VALUES ?w { wd:Q323032 wd:Q377810 wd:Q591762 wd:Q667202 wd:Q984058 wd:Q1408753 wd:Q1445107 wd:Q1863885 wd:Q2294441 wd:Q3013303 wd:Q3701418 wd:Q3701421 wd:Q3701422 wd:Q3709305 wd:Q4892475 wd:Q5237905 wd:Q5968050 wd:Q6809943 wd:Q7840471 wd:Q11685128 wd:Q14425553 wd:Q14425558 wd:Q15627841 wd:Q17176983 wd:Q17337965 wd:Q17339393 wd:Q17484654 wd:Q17524354 wd:Q18191633 wd:Q18339470 wd:Q18542551 wd:Q18573291 wd:Q18573910 wd:Q18574271 wd:Q18575300 wd:Q18601033 wd:Q18686596 wd:Q18809806 wd:Q18818955 wd:Q19388120 wd:Q19911869 wd:Q19912549 wd:Q19912748 wd:Q19939091 wd:Q19939106 wd:Q19944303 wd:Q19944376 wd:Q19944417 wd:Q19960821 wd:Q19960862 wd:Q19960946 wd:Q19960947 wd:Q19960949 wd:Q19960950 wd:Q19960951 wd:Q19968959 wd:Q20176702 wd:Q20181991 wd:Q20202618 wd:Q20261407 wd:Q20272340 wd:Q20527648 wd:Q20528990 wd:Q20550528 wd:Q20809871 wd:Q20881741 wd:Q21617177 wd:Q21672266 wd:Q21715942 wd:Q21722649 wd:Q21725308 wd:Q21739285 wd:Q23638502 wd:Q23700500 wd:Q23902780 wd:Q25927693 wd:Q25935899 wd:Q25991389 wd:Q26025373 wd:Q26037148 wd:Q26510744 wd:Q26708416 wd:Q26724172 wd:Q27076737 wd:Q27701095 wd:Q27892947 wd:Q27916542 wd:Q27980825 wd:Q27981699 wd:Q28018431 wd:Q28030236 wd:Q28030984 wd:Q28075441 wd:Q28088173 wd:Q28113357 wd:Q28168522 wd:Q28197154 wd:Q28778382 wd:Q28796906 wd:Q29129884 } { ?w wdt:P1476 ?txt . BIND(\"P1476\" AS ?type) } UNION { ?w rdfs:label ?txt . BIND(\"label\" AS ?type) } BIND(LANG(?txt) AS ?langue) FILTER(?langue IN (\"fr\", \"en\")) }",
+    "SELECT ?w ?langue ?type ?txt WHERE { VALUES ?w { wd:Q29161274 wd:Q29214095 wd:Q29282680 wd:Q29566279 wd:Q29656449 wd:Q29887436 wd:Q29898913 wd:Q29909942 wd:Q29916872 wd:Q29919142 wd:Q29982223 wd:Q30580149 wd:Q34335608 wd:Q46262008 wd:Q46595211 wd:Q47702757 wd:Q49289829 wd:Q50322130 wd:Q50324312 wd:Q50325181 wd:Q50325862 wd:Q50820664 wd:Q52142435 wd:Q52145913 wd:Q52202329 wd:Q52231299 wd:Q52260928 wd:Q55075439 wd:Q56163588 wd:Q58048463 wd:Q59826840 wd:Q60617071 wd:Q61744062 wd:Q61955080 wd:Q61955150 wd:Q61955452 wd:Q61955698 wd:Q61958464 wd:Q61958563 wd:Q64521946 wd:Q65128991 wd:Q65509159 wd:Q65509160 wd:Q66018434 wd:Q66744313 wd:Q75417475 wd:Q75419273 wd:Q76342020 wd:Q77015187 wd:Q77881918 wd:Q79364762 wd:Q79405155 wd:Q87282969 wd:Q87742791 wd:Q88226876 wd:Q89500846 wd:Q93429803 wd:Q93868538 wd:Q94577898 wd:Q96357642 wd:Q97578557 wd:Q98098775 wd:Q98207161 wd:Q98642559 wd:Q104446222 wd:Q104621099 wd:Q105093634 wd:Q106338123 wd:Q106359875 wd:Q106371455 wd:Q106472982 wd:Q106538936 wd:Q106594991 wd:Q106773607 wd:Q108331208 wd:Q108331310 wd:Q111076673 wd:Q111842119 wd:Q111868765 wd:Q111869408 wd:Q111893670 wd:Q111893691 wd:Q111949100 wd:Q113237124 wd:Q113460485 wd:Q113460516 wd:Q113466966 wd:Q113467002 wd:Q113467068 wd:Q113467121 wd:Q113467147 wd:Q113468004 wd:Q113468025 wd:Q113468067 wd:Q113468187 wd:Q113468232 wd:Q113613264 wd:Q115221697 wd:Q115233814 wd:Q115323273 } { ?w wdt:P1476 ?txt . BIND(\"P1476\" AS ?type) } UNION { ?w rdfs:label ?txt . BIND(\"label\" AS ?type) } BIND(LANG(?txt) AS ?langue) FILTER(?langue IN (\"fr\", \"en\")) }",
+    "SELECT ?w ?langue ?type ?txt WHERE { VALUES ?w { wd:Q115459840 wd:Q115569853 wd:Q115569897 wd:Q115676374 wd:Q116739559 wd:Q117312549 wd:Q118996852 wd:Q119496624 wd:Q119766283 wd:Q119942180 wd:Q120400737 wd:Q120598716 wd:Q121502571 wd:Q121503415 wd:Q121504426 wd:Q121506210 wd:Q121506801 wd:Q121512168 wd:Q121546878 wd:Q121697447 wd:Q121704593 wd:Q122208945 wd:Q123092398 wd:Q124253748 wd:Q124789855 wd:Q124940185 wd:Q130617596 wd:Q131613932 wd:Q131632044 wd:Q131674326 wd:Q132147998 wd:Q132166272 wd:Q132166281 wd:Q132172839 wd:Q132397610 wd:Q133281074 wd:Q133964480 wd:Q134223178 wd:Q134297260 wd:Q135509464 wd:Q135970612 wd:Q139498198 wd:Q139986934 wd:Q140073923 wd:Q140229947 wd:Q140562646 wd:Q141893630 wd:Q141894020 wd:Q141894108 wd:Q142175314 wd:Q142175318 } { ?w wdt:P1476 ?txt . BIND(\"P1476\" AS ?type) } UNION { ?w rdfs:label ?txt . BIND(\"label\" AS ?type) } BIND(LANG(?txt) AS ?langue) FILTER(?langue IN (\"fr\", \"en\")) }",
+    "SELECT ?w ?p (COUNT(DISTINCT ?t) AS ?n) WHERE { VALUES ?w { wd:Q323032 wd:Q377810 wd:Q591762 wd:Q667202 wd:Q984058 wd:Q1408753 wd:Q1445107 wd:Q1863885 wd:Q2294441 wd:Q3013303 wd:Q3701418 wd:Q3701421 wd:Q3701422 wd:Q3709305 wd:Q4892475 wd:Q5237905 wd:Q5968050 wd:Q6809943 wd:Q7840471 wd:Q11685128 wd:Q14425553 wd:Q14425558 wd:Q15627841 wd:Q17176983 wd:Q17337965 wd:Q17339393 wd:Q17484654 wd:Q17524354 wd:Q18191633 wd:Q18339470 wd:Q18542551 wd:Q18573291 wd:Q18573910 wd:Q18574271 wd:Q18575300 wd:Q18601033 wd:Q18686596 wd:Q18809806 wd:Q18818955 wd:Q19388120 wd:Q19911869 wd:Q19912549 wd:Q19912748 wd:Q19939091 wd:Q19939106 wd:Q19944303 wd:Q19944376 wd:Q19944417 wd:Q19960821 wd:Q19960862 wd:Q19960946 wd:Q19960947 wd:Q19960949 wd:Q19960950 wd:Q19960951 wd:Q19968959 wd:Q20176702 wd:Q20181991 wd:Q20202618 wd:Q20261407 wd:Q20272340 wd:Q20527648 wd:Q20528990 wd:Q20550528 wd:Q20809871 wd:Q20881741 wd:Q21617177 wd:Q21672266 wd:Q21715942 wd:Q21722649 wd:Q21725308 wd:Q21739285 wd:Q23638502 wd:Q23700500 wd:Q23902780 wd:Q25927693 wd:Q25935899 wd:Q25991389 wd:Q26025373 wd:Q26037148 wd:Q26510744 wd:Q26708416 wd:Q26724172 wd:Q27076737 wd:Q27701095 wd:Q27892947 wd:Q27916542 wd:Q27980825 wd:Q27981699 wd:Q28018431 wd:Q28030236 wd:Q28030984 wd:Q28075441 wd:Q28088173 wd:Q28113357 wd:Q28168522 wd:Q28197154 wd:Q28778382 wd:Q28796906 wd:Q29129884 } VALUES ?p { wdt:P921 wdt:P180 } ?w ?p ?t } GROUP BY ?w ?p",
+    "SELECT ?w ?p (COUNT(DISTINCT ?t) AS ?n) WHERE { VALUES ?w { wd:Q29161274 wd:Q29214095 wd:Q29282680 wd:Q29566279 wd:Q29656449 wd:Q29887436 wd:Q29898913 wd:Q29909942 wd:Q29916872 wd:Q29919142 wd:Q29982223 wd:Q30580149 wd:Q34335608 wd:Q46262008 wd:Q46595211 wd:Q47702757 wd:Q49289829 wd:Q50322130 wd:Q50324312 wd:Q50325181 wd:Q50325862 wd:Q50820664 wd:Q52142435 wd:Q52145913 wd:Q52202329 wd:Q52231299 wd:Q52260928 wd:Q55075439 wd:Q56163588 wd:Q58048463 wd:Q59826840 wd:Q60617071 wd:Q61744062 wd:Q61955080 wd:Q61955150 wd:Q61955452 wd:Q61955698 wd:Q61958464 wd:Q61958563 wd:Q64521946 wd:Q65128991 wd:Q65509159 wd:Q65509160 wd:Q66018434 wd:Q66744313 wd:Q75417475 wd:Q75419273 wd:Q76342020 wd:Q77015187 wd:Q77881918 wd:Q79364762 wd:Q79405155 wd:Q87282969 wd:Q87742791 wd:Q88226876 wd:Q89500846 wd:Q93429803 wd:Q93868538 wd:Q94577898 wd:Q96357642 wd:Q97578557 wd:Q98098775 wd:Q98207161 wd:Q98642559 wd:Q104446222 wd:Q104621099 wd:Q105093634 wd:Q106338123 wd:Q106359875 wd:Q106371455 wd:Q106472982 wd:Q106538936 wd:Q106594991 wd:Q106773607 wd:Q108331208 wd:Q108331310 wd:Q111076673 wd:Q111842119 wd:Q111868765 wd:Q111869408 wd:Q111893670 wd:Q111893691 wd:Q111949100 wd:Q113237124 wd:Q113460485 wd:Q113460516 wd:Q113466966 wd:Q113467002 wd:Q113467068 wd:Q113467121 wd:Q113467147 wd:Q113468004 wd:Q113468025 wd:Q113468067 wd:Q113468187 wd:Q113468232 wd:Q113613264 wd:Q115221697 wd:Q115233814 wd:Q115323273 } VALUES ?p { wdt:P921 wdt:P180 } ?w ?p ?t } GROUP BY ?w ?p",
+    "SELECT ?w ?p (COUNT(DISTINCT ?t) AS ?n) WHERE { VALUES ?w { wd:Q115459840 wd:Q115569853 wd:Q115569897 wd:Q115676374 wd:Q116739559 wd:Q117312549 wd:Q118996852 wd:Q119496624 wd:Q119766283 wd:Q119942180 wd:Q120400737 wd:Q120598716 wd:Q121502571 wd:Q121503415 wd:Q121504426 wd:Q121506210 wd:Q121506801 wd:Q121512168 wd:Q121546878 wd:Q121697447 wd:Q121704593 wd:Q122208945 wd:Q123092398 wd:Q124253748 wd:Q124789855 wd:Q124940185 wd:Q130617596 wd:Q131613932 wd:Q131632044 wd:Q131674326 wd:Q132147998 wd:Q132166272 wd:Q132166281 wd:Q132172839 wd:Q132397610 wd:Q133281074 wd:Q133964480 wd:Q134223178 wd:Q134297260 wd:Q135509464 wd:Q135970612 wd:Q139498198 wd:Q139986934 wd:Q140073923 wd:Q140229947 wd:Q140562646 wd:Q141893630 wd:Q141894020 wd:Q141894108 wd:Q142175314 wd:Q142175318 } VALUES ?p { wdt:P921 wdt:P180 } ?w ?p ?t } GROUP BY ?w ?p"
+  ]
+}

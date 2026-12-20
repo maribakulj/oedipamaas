@@ -1,0 +1,21 @@
+items 240 A 240 B 240
+accord brut 236 / 240
+KEPT juste A et B: 3/120 = 0.025 IC95 Wilson [0.009;0.071] ; pondéré 0.025 ; estimé total 192 sur 7716
+KEPT juste A ou B: 4/120 = 0.033 IC95 Wilson [0.013;0.083] ; pondéré 0.033 ; estimé total 256 sur 7716
+ motifs A {'absent': 104, 'hors_image': 4, 'sens': 6}
+ motifs B {'absent': 104, 'hors_image': 3, 'sens': 5}
+   KEPT fr-notice-003 25I143 'quai' juste juste
+   KEPT en-mixte-033 31A2245 'hand' juste juste
+   KEPT fr-cartel-006 31A2226 'torse' juste indetermine
+   KEPT fr-mixte-023 31A255 'positions et gestes des mains et des doigts' faux indetermine
+   KEPT fr-mixte-032 11P3 'structure, dignitaires, religieux et autres prépos' juste juste
+   KEPT fr-cartel-029 49D371 'ellipse' faux indetermine
+LOST juste A et B: 4/120 = 0.033 IC95 Wilson [0.013;0.083] ; pondéré 0.033 ; estimé total 1070 sur 32338
+LOST juste A ou B: 4/120 = 0.033 IC95 Wilson [0.013;0.083] ; pondéré 0.033 ; estimé total 1070 sur 32338
+ motifs A {'hors_image': 6, 'absent': 101, 'sens': 6, 'trop_specifique': 1}
+ motifs B {'hors_image': 6, 'absent': 104, 'trop_specifique': 1, 'sens': 2}
+   LOST fr-notice-027 22C4 'couleurs, pigments' faux indetermine
+   LOST en-mixte-002 44B113 'king' juste juste
+   LOST fr-mixte-037 46A12 'noblesse et patriciat; chevalerie' juste juste
+   LOST fr-mixte-008 41A421 'rideaux' juste juste
+   LOST en-mixte-022 31D14 'adult man' juste juste

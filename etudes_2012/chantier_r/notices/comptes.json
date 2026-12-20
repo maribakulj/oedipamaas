@@ -1,0 +1,86 @@
+{
+ "graine": "chantier_r_2012_notices_v1",
+ "date_extraction": "2026-12-20",
+ "comptes": {
+  "en/cartel": 40,
+  "en/mixte": 40,
+  "en/notice": 40,
+  "fr/cartel": 40,
+  "fr/mixte": 40,
+  "fr/notice": 40
+ },
+ "par_type": {
+  "en/cartel/Drawing": 7,
+  "en/cartel/Painting": 13,
+  "en/cartel/Print": 10,
+  "en/cartel/Sculpture": 10,
+  "en/mixte/Drawing": 10,
+  "en/mixte/Painting": 10,
+  "en/mixte/Print": 10,
+  "en/mixte/Sculpture": 10,
+  "en/notice/Drawing": 10,
+  "en/notice/Painting": 10,
+  "en/notice/Print": 10,
+  "en/notice/Sculpture": 10,
+  "fr/cartel/dessin": 8,
+  "fr/cartel/estampe": 10,
+  "fr/cartel/peinture": 10,
+  "fr/cartel/sculpture": 12,
+  "fr/mixte/dessin": 5,
+  "fr/mixte/estampe": 11,
+  "fr/mixte/peinture": 13,
+  "fr/mixte/sculpture": 11,
+  "fr/notice/dessin": 10,
+  "fr/notice/estampe": 10,
+  "fr/notice/peinture": 10,
+  "fr/notice/sculpture": 10
+ },
+ "en": {
+  "pool_oeuvres": 19112,
+  "wall_non_vide": 0,
+  "desc_non_vide": 6088,
+  "exclus_longueur": 164,
+  "exclus_biblio": 2,
+  "candidats_par_strate": {
+   "cartel": 0,
+   "notice": 3789,
+   "mixte": 2133
+  },
+  "candidats_cartel_proxy_description": 220
+ },
+ "fr": {
+  "requetes_de_tirage": 3196,
+  "requetes_pop_distinctes": 3265,
+  "rejets": {
+   "desc_vide": 1432,
+   "longueur": 337,
+   "non_figuratif": 957,
+   "type_plein": 50,
+   "strate_pleine": 288,
+   "biblio": 11,
+   "doublon": 1
+  },
+  "couverture_cellules": {
+   "peinture": {
+    "total_domaine": 92846,
+    "somme_cellules_region": 92801,
+    "atteignable": 85535
+   },
+   "dessin": {
+    "total_domaine": 321351,
+    "somme_cellules_region": 321318,
+    "atteignable": 101166
+   },
+   "estampe": {
+    "total_domaine": 147958,
+    "somme_cellules_region": 147793,
+    "atteignable": 73378
+   },
+   "sculpture": {
+    "total_domaine": 51506,
+    "somme_cellules_region": 51473,
+    "atteignable": 48317
+   }
+  }
+ }
+}
