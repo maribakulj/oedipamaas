@@ -4,6 +4,30 @@ Protocole : `CAMPAGNE_C5_1912.md` (fixé avant tirage, commit 3ad6bf3). Données
 dossier `campagnes_1912/c5_ablations/` (archivage au § 8). Bancs de développement seulement ; ni référence scellée ni jeu
 indépendant ouverts. Les annotateurs sont des agents ; la contre-annotation humaine est préparée, non réalisée.
 
+## 0. Rectificatif du 20/12 : intervalles
+
+Les intervalles publiés ci-dessous (bootstrap par texte) **sont trop étroits et ne doivent plus être cités comme
+intervalles à 95 %.** La mesure v2 (`campagnes_2012/c5_suivante/mesure_v2/`, `RESULTATS_V2.md`, protocole
+`PROTOCOLE_C5_SUIVANTE_RAPPEL.md`) a validé les méthodes par simulation : bootstrap, Beta de Jeffreys (couverture
+minimale 42,6 %), Korn-Graubard (62,5 %) et Wilson à taille effective (60,5 %) échouent. Cause : en français, la strate
+« commun S2 » porte 72 % des couples (51 195) pour 20 couples tirés, tous faux ; aucune estimation de variance ne voit ce
+qui n'est pas tiré. C'est un défaut du plan d'échantillonnage du 19/12, pas des estimateurs ponctuels.
+
+- **Seul intervalle validé** : Clopper-Pearson simultané par strate (Bonferroni), garanti par construction (couverture
+  simulée ≥ 99,9 %), étendu aux indécidables. Il est large :
+  - E0 : fr 1,3 % **[0,3 ; 33,0]**, en 7,9 % **[1,6 ; 37,2]** ;
+  - E7 : fr 1,4 % **[0,4 ; 33,2]**, en 8,1 % **[1,6 ; 38,4]** ;
+  - A-c (fr) : 46,8 % **[17,2 ; 78,9]** ;
+  - A-pref (en) : 26,7 % **[7,0 ; 59,9]**.
+- **Ce qui reste établi** : les estimations ponctuelles (Horvitz-Thompson, inchangées) ; l'identité des ensembles de
+  couples entre états (§ 4), qui est un dénombrement exact et non une estimation : les transitions sans couple changé
+  n'ont aucun effet, sans incertitude.
+- **Ce qui ne l'est plus** :
+  - « les filtres gardent tous les justes » : la proportion de justes gardés par A-c en français vaut 1,00, avec un
+    intervalle validé de [0,16 ; 1,00] ; aucune absence de perte n'est démontrée ;
+  - tout écart de niveau entre la précision du 14/12 et celle du 19/12.
+- **Pour la campagne suivante** : un plan qui donne un intervalle utile, calculé par `allouer_echantillon.py`.
+
 ## 1. Résumé
 
 - **Le travail fusionné depuis le 14/12 n'a pas changé la précision du codage libre.** Sur le périmètre comparable, la

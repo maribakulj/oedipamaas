@@ -1,4 +1,4 @@
-# Campagne c5 suivante et mesure du rappel de bout en bout : protocole (projet 0.1)
+# Campagne c5 suivante et mesure du rappel de bout en bout : protocole (projet 0.2)
 
 > Statut : **projet, non figé.** Il se fige (version 1.0, empreinte publiée) avant le premier tirage, et rien ne s'y
 > modifie ensuite d'après les sorties du moteur. Il répond aux arbitrages de la propriétaire du 20/12, § 5 (campagne
@@ -81,21 +81,32 @@ d'empreinte (§ 11). S'y ajoutent :
 
 ## 5. Estimateurs et intervalles
 
-- **Plan** : celui du 19/12 (population union des couples, strates appartenance × S1/S2, poids N_h/n_h, graine publiée),
-  avec des tailles fixées pour que chaque strate de transition (perdu, gagné) compte au moins 30 couples tirés, ou toute
-  la strate si elle est plus petite.
+> Révisé le 20/12 (projet 0.2) après validation par simulation sur les données du 19/12
+> (`campagnes_2012/c5_suivante/mesure_v2/`, `RESULTATS_V2.md` § 0). La méthode Beta de Jeffreys du projet 0.1 échoue
+> (couverture minimale 42,6 %), comme Korn-Graubard (62,5 %), Wilson à taille effective (60,5 %) et le bootstrap. Ces
+> échecs viennent du plan du 19/12 : en français, 20 couples tirés pour une strate de 72 % du volume.
+
+- **Plan** : population union des couples, strates appartenance × S1/S2 × cellules de pondération, graine publiée ;
+  **taille par strate calculée avant tirage** par `allouer_echantillon.py`, avec trois critères :
+  - (a) dans toute strate de plus de 5 % du volume, P(aucun juste observé | taux 2 %) ≤ 5 % ;
+  - (b) couverture simulée de l'intervalle approché (Korn-Graubard) ≥ 93 % dans tous les scénarios ;
+  - (c) demi-largeur de l'intervalle garanti au plus égale à l'objectif retenu par la propriétaire (§ 12).
+  Les couples déjà jugés le 19/12 comptent dans l'échantillon de leur strate.
 - **Estimation principale** : proportion de Horvitz-Thompson par langue, rapport des justes estimés aux couples jugés.
-- **Intervalle principal** (corrige I-1) : pour chaque strate, loi a posteriori de Jeffreys Beta(J_h + ½, F_h + ½) ;
-  l'intervalle de la proportion d'ensemble est le quantile 2,5 / 97,5 % de la combinaison pondérée de tirages de ces lois
-  (10⁵ tirages, graine publiée). Une strate sans juste observé n'a donc plus un intervalle de largeur nulle.
-- **Par strate** : intervalle de Clopper-Pearson ; avec 0 juste sur n, borne haute 1 − 0,025^(1/n), publiée.
-- **Intervalle secondaire** : bootstrap stratifié par texte (celui du 19/12), donné pour la comparabilité et marqué
-  dégénéré là où il l'est.
-- **Validation de l'estimateur** avant usage : couverture simulée sur des populations synthétiques aux strates de c5,
-  avec des taux vrais de 0 ; 0,5 % ; 2 % ; 10 %. Critère : couverture ≥ 93 % pour un intervalle nominal de 95 %. Un
-  échec bloque la campagne et remonte.
-- **Effet de grappe** : les couples d'un même texte ne sont pas indépendants. Les intervalles par texte (bootstrap) et
-  par strate (Beta) sont tous deux publiés ; l'écart entre eux est commenté.
+- **Intervalle principal** : Clopper-Pearson **simultané** par strate (niveau 1 − α/H, Bonferroni), combiné par les poids
+  de volume, étendu aux indécidables par un second Clopper-Pearson simultané sur la part de couples jugés. Sa couverture
+  est garantie par construction (simulée : ≥ 99,9 %). La forme sans indécidables est publiée à côté.
+- **Intervalles approchés** (Korn-Graubard, bootstrap par texte) : publiés à titre indicatif, avec leur couverture
+  simulée ; jamais cités comme intervalles à 95 % sans cette validation.
+- **Par strate** : Clopper-Pearson ; avec 0 juste sur n, borne haute 1 − 0,025^(1/n), publiée.
+- **Validation** avant usage, par simulation sur des populations synthétiques aux strates de la campagne (taux vrais de 0 ;
+  0,5 % ; 2 % ; 10 %, homogènes ou réalistes). Critère : couverture ≥ 95 % pour l'intervalle garanti, estimation
+  ponctuelle toujours dans l'intervalle. Un échec bloque la publication et remonte.
+- **Comparaisons entre états** : là où deux états ont les mêmes couples sur l'ensemble commun, la différence est nulle
+  exactement (dénombrement), sans intervalle. Là où ils diffèrent, la différence porte sur les seuls couples changés,
+  tirés en entier quand ils sont peu nombreux.
+- **Effet de grappe** : la garantie est de plan de sondage (tirage simple dans chaque cellule). La dépendance entre
+  couples d'un même texte est décrite par le bootstrap par texte, publié en secondaire.
 
 ## 6. Proportion de codes justes conservés par un filtre
 
@@ -106,11 +117,12 @@ est retirée : ne rien observer ne borne la perte qu'au niveau de la taille de l
 - **Échantillon des écartés** : un tirage propre dans les couples que f écarte, stratifié par nature d'appui (§ 9), avec
   sur-représentation des strates où un juste est le plus plausible (appui lexical direct, famille déjà présente parmi
   les couples gardés du texte) ; les poids de Horvitz-Thompson corrigent ce choix.
-- **Intervalle** : combinaison de tirages Beta pour J_garde et J_ecarte (comme au § 5) ; la borne basse de R_f est le
-  résultat publié, avec J_ecarte maximal plausible en nombre de codes.
-- **Taille** : calculée avant tirage, à partir des effectifs du 19/12, pour que la borne basse de R_f soit informative
-  (objectif : R_f ≥ 0,75 démontrable si aucun juste écarté n'est observé). Si la taille dépasse la charge raisonnable, on
-  le dit, on publie la borne obtenue, et le § 10 (rappel R-B) donne une seconde estimation, indépendante, de la perte.
+- **Intervalle** : Korn-Graubard sur J_garde et J_ecarte séparément, puis encadrement monotone
+  (R_bas = J_garde,bas / (J_garde,bas + J_ecarte,haut)) ; couverture simulée ≥ 96,9 % sur 35 scénarios. La borne basse de
+  R_f est le résultat publié, avec J_ecarte maximal plausible en nombre de codes.
+- **Taille** : pour démontrer R_f ≥ 0,75 sans juste écarté observé, il faut, d'après les effectifs du 19/12, environ
+  1 100 écartés tirés pour A-c et 900 pour A-pref en français ; pour A-lex, plus de 65 000, hors de portée. La perte de
+  A-lex ne se mesure donc que par le rappel R-B (§ 10), qui en donne une estimation indépendante.
 
 ## 7. Abstention et correction effective
 
@@ -255,6 +267,18 @@ licences, manifeste contrôlé, et test de restauration dans un répertoire dist
 6. Résultats, archives, test de restauration.
 
 Les étapes 1 à 3 ne demandent aucun jugement et commencent avant le gel ; le gel précède tout tirage.
+
+**Charge du tirage de précision** (`allocation.md`, couples à juger, P-comp seule, y compris ceux déjà jugés le 19/12) :
+
+| objectif de demi-largeur (intervalle garanti) | fr | en | total | dont contre-annotation humaine à 15 % |
+|---|---|---|---|---|
+| 2 points | 7 108 | 2 801 | 9 909 | environ 1 490 |
+| 3 points | 3 818 | 2 373 | 6 191 | environ 930 |
+| 5 points | 1 256 | 883 | 2 139 | environ 320 |
+| 19/12 (pour mémoire) | 235 | 99 | 334 | — |
+
+Ces charges s'ajoutent à R-B (§ 10.2) et à l'échantillon des écartés (§ 6). Le choix de l'objectif engage une dépense de
+contre-annotation humaine : il est soumis à la propriétaire, et le gel attend sa réponse.
 
 ## 13. Limites connues dès maintenant
 
