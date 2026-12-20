@@ -120,12 +120,22 @@ lire_reste(S) :-
     read_string(S, _, R),
     (   split_string(R, "", " \t\r\n", [""]) -> true ; throw(octets_apres_la_valeur_json) ).
 
-% ecrire_fichier_atomique(+Fichier, :Corps) : Corps(Flux) écrit dans Fichier.partiel, puis renommé
+% ecrire_fichier_atomique(+Fichier, :Corps) : Corps(Flux) écrit dans Fichier.partiel, puis renommé. Aucun fichier .partiel n'est laissé après
+% un échec (§ 7 ter, D16) : si Corps échoue, lève une erreur ou si le renommage échoue, le fichier temporaire est supprimé, puis l'échec ou
+% l'erreur est rendu tel quel (jamais masqué). Fichier lui-même n'est touché qu'au renommage.
 :- meta_predicate ecrire_fichier_atomique(+, 1).
 ecrire_fichier_atomique(F, Corps) :-
     atom_concat(F, '.partiel', Tmp),
-    setup_call_cleanup(open(Tmp, write, O, [encoding(utf8)]), call(Corps, O), close(O)),
+    (   catch(ecrire_puis_renommer(F, Tmp, Corps), E, ( supprimer_partiel(Tmp), throw(E) ))
+    ->  true
+    ;   supprimer_partiel(Tmp), fail
+    ).
+
+ecrire_puis_renommer(F, Tmp, Corps) :-
+    setup_call_cleanup(open(Tmp, write, O, [encoding(utf8)]), once(call(Corps, O)), close(O)),
     rename_file(Tmp, F).
+
+supprimer_partiel(Tmp) :- ( exists_file(Tmp) -> delete_file(Tmp) ; true ).
 
 % --- Entrées protégées (§ 7 ter, D8) ---------------------------------------------------------------------------------------------
 

@@ -69,7 +69,8 @@ livre_biblique(matthew, 'Matthew', [mt, mat, matt, matthieu, matthew]).
 livre_biblique(mark, 'Mark', [mc, mr, marc, mark, mk]).
 livre_biblique(luke, 'Luke', [lc, luc, luke, lk]).
 livre_biblique(john, 'John', [jn, jean, john, joh]).
-livre_biblique(acts, 'Acts', [ac, act, actes, acts]).
+% § 7 ter, D15 : `act` (singulier) est retiré : « (Act 2) » est un numéro d'acte de théâtre (« Othello (Act 2) »), jamais lu comme les Actes des Apôtres
+livre_biblique(acts, 'Acts', [ac, actes, acts]).
 livre_biblique(romans, 'Romans', [rm, rom, romains, romans]).
 livre_biblique('1_corinthians', '1 Corinthians', ['1 co', '1 cor', '1 corinthiens', '1 corinthians']).
 livre_biblique('2_corinthians', '2 Corinthians', ['2 co', '2 cor', '2 corinthiens', '2 corinthians']).

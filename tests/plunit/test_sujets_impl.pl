@@ -1199,6 +1199,234 @@ test(d11_les_documents_dont_un_texte_est_ignore_faute_de_genre_sont_comptes) :-
     assertion(D.documents_texte_ignore_sans_genre =:= 2), valider_manifeste(D, Es), assertion(Es == []),
     delete_directory_and_contents(Dir).
 
+
+% --- D12 : personnage et référence en conflit ---------------------------------------------------------------------------------------------
+test(d12_un_nom_de_personnage_suivi_d_une_reference_en_conflit_donne_un_ambigu_valide) :-
+    t7(titre, en, "Helena (Gn 22)", S, Ns, _),
+    assertion(S = ambigu(['11HH(HELENA)', '71C131'], [designation_partielle(nom_seul), reference('genesis 22')])), assertion(Ns == ['11HH(HELENA)', '71C131']),
+    t7(titre, fr, "Saint Jérôme (Is 7)", S2, Ns2, _),
+    assertion(S2 = ambigu(['11H(JEROME)', '71O331'], [designation_partielle(nom_seul), reference('isaiah 7')])), assertion(Ns2 == ['11H(JEROME)', '71O331']).
+test(d12_le_validateur_accepte_le_fondement_mixte_et_refuse_toujours_nom_seul_seul_sur_un_episode) :-
+    prov("11H(AGNES)", P1), prov("71C131", P2), prov("11H(AGNES)9", P3),
+    ligne("ambigu(['11H(AGNES)', '71C131'], [designation_partielle(nom_seul), reference('genesis 22')])", ["11H(AGNES)", "71C131"], [P1, P2], D1),
+    valider_ligne(D1, Es1), assertion(Es1 == []),
+    ligne("ambigu(['11H(AGNES)', '71C131'], [usage_conventionnel, designation_partielle(nom_seul)])", ["11H(AGNES)", "71C131"], [P1, P2], D2),
+    valider_ligne(D2, Es2), assertion(Es2 == []),
+    % un fondement réduit à nom_seul : toujours des personnages seulement
+    ligne("ambigu(['11H(AGNES)', '71C131'], [designation_partielle(nom_seul)])", ["11H(AGNES)", "71C131"], [P1, P2], D3),
+    valider_ligne(D3, Es3), assertion(Es3 \== []),
+    ligne("ambigu(['11H(AGNES)', '11H(AGNES)9'], [designation_partielle(nom_seul)])", ["11H(AGNES)", "11H(AGNES)9"], [P1, P3], D4),
+    valider_ligne(D4, Es4), assertion(Es4 \== []),
+    % la désignation simple nom_seul sur un épisode reste refusée
+    ligne("designe_sous_hypothese(usage_conventionnel, designation_partielle(nom_seul))", ["71C131"], [P2], D5), valider_ligne(D5, Es5), assertion(Es5 \== []).
+test(d12_la_commande_ecrit_la_ligne_et_ne_fait_pas_tomber_le_lot) :-
+    b7(R), atomic_list_concat([R, '/t_int'], T), nouveau_dossier(Dir), atomic_list_concat([Dir, '/e.jsonl'], E), atomic_list_concat([Dir, '/s.jsonl'], S),
+    ecrire_lignes(E, ["{\"id\":\"a\",\"titre\":\"Judith\"}", "{\"id\":\"b\",\"titre\":\"Helena (Gn 22)\"}", "{\"id\":\"c\",\"titre\":\"Saint Jérôme (Is 7)\"}",
+                      "{\"id\":\"d\",\"titre\":\"Le Sacrifice d'Isaac\"}"]),
+    lot(E, S, T, Exit, Err), assertion(Exit == 0), assertion(Err == ""),
+    atom_concat(S, '.partiel', Pa), assertion(\+ exists_file(Pa)),
+    lignes_json(S, Ds), assertion(length(Ds, 4)), forall(member(D, Ds), ( valider_ligne(D, Es), assertion(Es == []) )),
+    nth1(2, Ds, D2), D2.designations = [X], assertion(sub_string(X.statut, 0, _, _, "ambigu(")), assertion(sub_string(X.statut, _, _, _, "designation_partielle(nom_seul)")),
+    assertion(sub_string(X.statut, _, _, _, "reference('genesis 22')")), assertion(X.notations == ["11HH(HELENA)", "71C131"]),
+    delete_directory_and_contents(Dir).
+
+% --- D13 : un segment reconnu comme personnage n'est jamais candidat à prefixe_de_titre -------------------------------------------------
+% Forme retenue : RIEN (non_resolu), non « nom_seul avec la règle prefixe_de_titre notée » : voir § 9.
+test(d13_precondition_avant_la_decision_le_segment_helena_avait_la_scene_pour_candidat) :-
+    assertion(entree_de_forme("helena", e(iconclass, _, en, "Helena", '83(SHAKESPEARE, All\'s Well That Ends Well, Act 4, scene 4)'))).
+test(d13_helena_by_rossetti_ne_designe_ni_la_scene_ni_le_personnage) :-
+    forall(member(La-Ch, [en-"Helena by Rossetti", aucune-"Helena by Rossetti", fr-"Helena par Rossetti", en-"Helena, by Rossetti"]),
+           ( t7(titre, La, Ch, S, Ns, Prov), assertion(S == non_resolu), assertion(Ns == []), assertion(Prov == []) )).
+test(d13_saint_lazarus_by_rubens_ne_designe_pas_le_prolongement_du_personnage) :-
+    forall(member(La-Ch, [en-"Lazarus by Rubens", en-"Saint Lazarus by Rubens", aucune-"St. Lazarus by Rubens"]),
+           ( t7(titre, La, Ch, S, Ns, _), assertion(S == non_resolu), assertion(Ns == []) )),
+    t7(titre, fr, "Saint Jérôme par Rubens", S2, _, _), assertion(S2 == non_resolu),
+    t7(titre, fr, "Jérôme de Stridon par Rubens", S3, _, _), assertion(S3 == non_resolu).           % un libellé de personnage : même exclusion
+test(d13_contre_exemple_un_segment_qui_n_est_pas_un_personnage_reste_candidat) :-
+    t7(titre, en, "Orpheus and Eurydice by Rubens", S, Ns, _), assertion(S == ambigu(['94O21', '94O22'], [designation_partielle(prefixe_de_titre)])), assertion(Ns == ['94O21', '94O22']),
+    t7(titre, fr, "La Tour de Babel par Rubens", S2, Ns2, _), assertion(S2 == designe_sous_hypothese(usage_conventionnel, designation_partielle(prefixe_de_titre))), assertion(Ns2 == ['71B42']).
+test(d13_le_nom_seul_garde_son_statut) :-
+    t7(titre, en, "Helena", S, Ns, _), assertion(S == designe_sous_hypothese(usage_conventionnel, designation_partielle(nom_seul))), assertion(Ns == ['11HH(HELENA)']).
+
+% --- D14 : --classes-sujet ------------------------------------------------------------------------------------------------------------------
+% extrait : (qid, notation, langue, libellé, classes ou `absent`)
+extrait_d14([
+  l14("Q10", "71C131", "fr", "Isaac lié", ["Q5"]),                                  % une classe de sujet : gardé
+  l14("Q10", "71C131", "en", "Tied Isaac", ["Q5"]),
+  l14("Q11", "71B42", "fr", "Babel", ["Q1190554", "Q5"]),                           % deux classes de sujet : gardé, compté dans chacune
+  l14("Q12", "71C13", "fr", "Histoire d'Abraham", ["Q9999"]),                       % une classe, pas de sujet : exclu faute de classe de sujet
+  l14("Q13", "71O331", "fr", "Emmanuel", []),                                       % aucune P31 (liste vide) : exclu
+  l14("Q14", "71B44", "fr", "Dispersion", absent),                                  % aucune P31 (champ absent) : exclu
+  l14("Q15", "11H(JEROME)", "fr", "Jérôme de Stridon", ["Q5", "Q3305213"]),         % une classe de sujet ET une classe d'œuvre : exclu (D6 en plus)
+  l14("Q16", "94O21", "fr", "Orphée", ["Q9999"]),                                   % exclu
+  l14("Q16", "94O21", "en", "Orpheus", [])]).                                       % (l'union des lignes de l'élément compte)
+
+ecrire_extrait_d14(F) :-
+    extrait_d14(Ls),
+    setup_call_cleanup(open(F, write, O, [encoding(utf8)]),
+        forall(member(l14(Q, N, La, Lib, Cs), Ls),
+               ( json_en_chaine(obj([qid-Q, notation-N, langue-La, libelle-Lib, type-"label"]), J0),
+                 (   Cs == absent -> format(O, "~s~n", [J0])
+                 ;   findall(S, ( member(C, Cs), format(string(S), "\"~w\"", [C]) ), Ss), atomic_list_concat(Ss, ',', Liste),
+                     sub_string(J0, 0, _, 1, J1), format(O, "~s,\"classes\":[~w]}~n", [J1, Liste]) ) )),
+        close(O)).
+
+construire_d14(Options, T, M) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), nouveau_dossier(Dir), atomic_list_concat([Dir, '/ex14.jsonl'], Ex), ecrire_extrait_d14(Ex),
+    atomic_list_concat([Dir, '/sujets.json'], Cs),
+    ecrire_lignes(Cs, ["{\"racines\":[\"Q5\"],\"classes\":[{\"qid\":\"Q5\",\"libelle_en\":\"human\"},{\"qid\":\"Q1190554\"},{\"qid\":\"Q777\"}]}"]),
+    atomic_list_concat([Dir, '/oeuvres.json'], Co), ecrire_lignes(Co, ["{\"classes\":[{\"qid\":\"Q3305213\"}]}"]),
+    atomic_list_concat([Dir, '/t'], T), make_directory_path(T),
+    foldl([K, A0, A]>>( K = sujets -> A = [classes_sujet(Cs)|A0] ; K = oeuvres -> A = [classes_oeuvre(Co)|A0] ; A = A0 ), Options, [], Opts),
+    construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex), commit_iconclass('0123456789abcdef0123456789abcdef01234567')|Opts]),
+    manifeste(T, M).
+
+qids_de_la_table(T, Qs) :-
+    directory_file_path(T, 'table_sujets.pl', F), findall(Q, faits(F, libelle_wikidata(Q, _, _, _, _)), Qs0), sort(Qs0, Qs).
+
+test(d14_avec_l_option_un_element_n_est_garde_que_s_il_a_une_classe_de_sujet) :-
+    construire_d14([sujets, oeuvres], T, M), qids_de_la_table(T, Qs),
+    assertion(Qs == ['Q10', 'Q11']),
+    C = M.comptes, assertion(C.l2_elements_gardes =:= 2), assertion(C.libelles_l2 =:= 3),
+    assertion(C.l2_elements_gardes_par_classe_de_sujet.'Q5' =:= 2), assertion(C.l2_elements_gardes_par_classe_de_sujet.'Q1190554' =:= 1),
+    assertion(\+ get_dict('Q777', C.l2_elements_gardes_par_classe_de_sujet, _)).
+test(d14_les_exclus_sont_comptes_faute_de_classe_de_sujet_et_sans_p31) :-
+    construire_d14([sujets, oeuvres], _, M), C = M.comptes,
+    assertion(C.l2_elements_exclus_faute_de_classe_de_sujet =:= 2),       % Q12 ; Q16 (Q9999 sur une ligne, liste vide sur l'autre : l'union est {Q9999})
+    assertion(C.l2_elements_exclus_sans_p31 =:= 2),                       % Q13 (liste vide), Q14 (champ absent)
+    assertion(C.l2_rejetees.element_sans_classe_de_sujet =:= 5),          % lignes : Q12, Q13, Q14, Q16 x2
+    assertion(C.l2_elements_gardes_sans_p31 =:= 0).
+test(d14_le_compte_des_exclus_sans_p31_ne_compte_pas_un_element_qui_a_une_classe) :-
+    construire_d14([sujets, oeuvres], _, M), C = M.comptes,
+    assertion(C.l2_elements_exclus_sans_p31 + C.l2_elements_exclus_faute_de_classe_de_sujet =:= 4).     % Q12, Q13, Q14, Q16 (Q15 est une œuvre)
+test(d14_d6_s_applique_en_plus_une_classe_de_sujet_et_une_classe_d_oeuvre_excluent) :-
+    construire_d14([sujets, oeuvres], T, M), qids_de_la_table(T, Qs), assertion(\+ memberchk('Q15', Qs)),
+    assertion(M.comptes.l2_elements_sujet_et_oeuvre_exclus =:= 1), assertion(M.comptes.l2_elements_oeuvres_exclus =:= 1),
+    % sans la liste d'œuvres du fichier : la liste intégrée (Q3305213 y est) exclut aussi l'élément
+    construire_d14([sujets], T2, M2), qids_de_la_table(T2, Qs2), assertion(\+ memberchk('Q15', Qs2)), assertion(M2.comptes.l2_elements_sujet_et_oeuvre_exclus =:= 1).
+test(d14_le_manifeste_ecrit_le_fichier_son_empreinte_et_le_nombre) :-
+    construire_d14([sujets, oeuvres], T, M), W = M.sources.wikidata.classes_sujet,
+    T = _, atom_concat(Dir0, '/t', T), atomic_list_concat([Dir0, '/sujets.json'], Fich), sha256_fichier(Fich, Sha), atom_string(Fich, FichS),
+    assertion(W.fichier == FichS), assertion(W.sha256 == Sha), assertion(W.nombre =:= 3), assertion(sub_string(W.origine, 0, _, _, "fichier figé")).
+test(d14_sans_l_option_aucune_regle_positive_et_le_manifeste_le_dit) :-
+    construire_d14([oeuvres], T, M), qids_de_la_table(T, Qs),
+    assertion(Qs == ['Q10', 'Q11', 'Q12', 'Q13', 'Q14', 'Q16']),            % ni sans P31, ni faute de classe : rien n'est exclu par cette règle (Q15 : œuvre)
+    W = M.sources.wikidata.classes_sujet, assertion(W.fichier == null), assertion(W.sha256 == null), assertion(W.nombre == null),
+    assertion(sub_string(W.origine, 0, _, _, "aucune règle positive")),
+    C = M.comptes, assertion(C.l2_elements_exclus_sans_p31 == null), assertion(C.l2_elements_exclus_faute_de_classe_de_sujet == null),
+    assertion(C.l2_elements_gardes_par_classe_de_sujet == null), assertion(C.l2_rejetees.element_sans_classe_de_sujet =:= 0).
+test(d14_options_facultatives_sans_effet_sur_les_tables_sans_option) :-
+    % deux constructions sans --classes-sujet : mêmes octets (la règle n'ajoute rien à la table)
+    construire_d14([oeuvres], T1, _), construire_d14([oeuvres], T2, _),
+    directory_file_path(T1, 'table_sujets.pl', F1), directory_file_path(T2, 'table_sujets.pl', F2), lire_fichier(F1, S1), lire_fichier(F2, S2), assertion(S1 == S2).
+test(d14_deterministe_a_l_octet_avec_l_option) :-
+    construire_d14([sujets, oeuvres], T1, _), construire_d14([sujets, oeuvres], T2, _),
+    directory_file_path(T1, 'table_sujets.pl', F1), directory_file_path(T2, 'table_sujets.pl', F2), lire_fichier(F1, S1), lire_fichier(F2, S2), assertion(S1 == S2).
+test(d14_en_ligne_de_commande_fichier_absent_ou_fautif_refuse_et_rien_n_est_ecrit) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), nouveau_dossier(Dir), atomic_list_concat([Dir, '/ex14.jsonl'], Ex), ecrire_extrait_d14(Ex),
+    atomic_list_concat([Dir, '/t'], T), make_directory_path(T), directory_file_path(T, 'table_sujets.pl', FT),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--sortie', T, '--classes-sujet', '/inexistant/sujets.json'], E1, Err1), assertion(E1 == 2), assertion(Err1 \== ""),
+    assertion(\+ exists_file(FT)),
+    atomic_list_concat([Dir, '/mauvais.json'], Mauvais), ecrire_lignes(Mauvais, ["pas du json"]),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--sortie', T, '--classes-sujet', Mauvais], E2, _), assertion(E2 == 2), assertion(\+ exists_file(FT)),
+    atomic_list_concat([Dir, '/sans_cle.json'], SansCle), ecrire_lignes(SansCle, ["{\"autre\":[{\"qid\":\"Q5\"}]}"]),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--sortie', T, '--classes-sujet', SansCle], E3, _), assertion(E3 == 2), assertion(\+ exists_file(FT)),
+    atomic_list_concat([Dir, '/sans_qid.json'], SansQid), ecrire_lignes(SansQid, ["{\"classes\":[{\"nom\":\"humain\"}]}"]),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--sortie', T, '--classes-sujet', SansQid], E4, _), assertion(E4 == 2), assertion(\+ exists_file(FT)),
+    atomic_list_concat([Dir, '/vide.json'], Vide), ecrire_lignes(Vide, ["{\"classes\":[]}"]),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--sortie', T, '--classes-sujet', Vide], E5, _), assertion(E5 == 2), assertion(\+ exists_file(FT)),
+    atomic_list_concat([Dir, '/bon.json'], Bon), ecrire_lignes(Bon, ["{\"classes\":[{\"qid\":\"Q5\"}]}"]),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--sortie', T, '--classes-sujet', Bon], E6, Err6), assertion(E6 == 0), assertion(Err6 == ""),
+    assertion(exists_file(FT)), delete_directory_and_contents(Dir).
+test(d14_le_fichier_de_classes_de_sujet_ne_peut_pas_etre_une_sortie_d8) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), nouveau_dossier(Dir), atomic_list_concat([Dir, '/ex14.jsonl'], Ex), ecrire_extrait_d14(Ex),
+    directory_file_path(Dir, 'table_sujets.pl', Choc), ecrire_lignes(Choc, ["{\"classes\":[{\"qid\":\"Q5\"}]}"]), sha256_fichier(Choc, H0),
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--sortie', Dir, '--classes-sujet', Choc], Exit, Err), assertion(Exit == 2), assertion(Err \== ""),
+    sha256_fichier(Choc, H1), assertion(H0 == H1), delete_directory_and_contents(Dir).
+test(d14_un_extrait_sans_classes_avec_l_option_exclut_tout_et_le_dit) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait.jsonl'], _),
+    nouveau_dossier(Dir), atomic_list_concat([Dir, '/sujets.json'], Cs), ecrire_lignes(Cs, ["{\"classes\":[{\"qid\":\"Q5\"}]}"]),
+    atomic_list_concat([Dir, '/ex.jsonl'], Ex), ecrire_lignes(Ex, ["{\"qid\":\"Q1\",\"notation\":\"71C131\",\"langue\":\"fr\",\"libelle\":\"Isaac lié\",\"type\":\"label\"}"]),
+    atomic_list_concat([Dir, '/t'], T), make_directory_path(T),
+    construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex), classes_sujet(Cs), commit_iconclass('0123456789abcdef0123456789abcdef01234567')]),
+    manifeste(T, M), assertion(M.comptes.libelles_l2 =:= 0), assertion(M.comptes.l2_elements_exclus_sans_p31 =:= 1),
+    assertion(M.avertissements \== []), delete_directory_and_contents(Dir).
+
+% --- D15 : `act` n'est plus une abréviation des Actes ------------------------------------------------------------------------------------------
+test(d15_act_au_singulier_n_est_plus_une_reference) :-
+    assertion(\+ analyser_reference("Act 2", _)), assertion(\+ analyser_reference("Act 12", _)),
+    forall(member(Ch, ["Othello (Act 2)", "Othello (Act 12)", "Hamlet (Act 5)", "Romeo and Juliet (Act 2)"]),
+           ( normaliser(Ch, norm(_, _, Regles, Refs)), assertion(Refs == []), assertion(\+ memberchk(reference_finale, Regles)) )).
+test(d15_ac_actes_acts_restent_les_formes_des_actes) :-
+    forall(member(Ch, ["Ac 2", "Actes 2", "Acts 2", "Actes 9:3-5", "acts 12"]),
+           ( analyser_reference(Ch, ref(K, _, _, _)), assertion(K == acts) )),
+    livre_biblique(acts, 'Acts', Noms), assertion(Noms == [ac, actes, acts]).
+test(d15_aucun_autre_livre_ne_prend_act) :-
+    assertion(\+ ( livre_biblique(_, _, Ns), memberchk(act, Ns) )).
+
+% --- D16 : aucun .partiel après un échec ; comptes des gardés sans P31 -----------------------------------------------------------------------
+test(d16_ecrire_fichier_atomique_ne_laisse_aucun_partiel_sur_echec_ni_sur_erreur) :-
+    nouveau_dossier(Dir), atomic_list_concat([Dir, '/f.txt'], F), atom_concat(F, '.partiel', Pa),
+    assertion(\+ ecrire_fichier_atomique(F, [O]>>( write(O, partiel), fail ))),
+    assertion(\+ exists_file(Pa)), assertion(\+ exists_file(F)),
+    assertion(catch(ecrire_fichier_atomique(F, [O]>>( write(O, partiel), throw(boum) )), boum, true)),
+    assertion(\+ exists_file(Pa)), assertion(\+ exists_file(F)),
+    ecrire_fichier_atomique(F, [O]>>write(O, bon)), assertion(\+ exists_file(Pa)), lire_fichier(F, S), assertion(S == "bon"),
+    % un échec ultérieur ne touche pas le fichier déjà écrit
+    assertion(catch(ecrire_fichier_atomique(F, [O]>>( write(O, mauvais), throw(boum) )), boum, true)),
+    assertion(\+ exists_file(Pa)), lire_fichier(F, S2), assertion(S2 == "bon"),
+    delete_directory_and_contents(Dir).
+test(d16_commande_sujets_apres_un_echec_d_ecriture_aucun_partiel) :-
+    b7(R), atomic_list_concat([R, '/t_int'], T), nouveau_dossier(Dir), atomic_list_concat([Dir, '/e.jsonl'], E), atomic_list_concat([Dir, '/s.jsonl'], S),
+    ecrire_lignes(E, ["{\"id\":\"a\",\"titre\":\"Judith\"}"]),
+    make_directory_path(S),                                    % la sortie est un dossier : le renommage échoue
+    lot(E, S, T, Exit, Err), assertion(Exit == 2), assertion(Err \== ""),
+    atom_concat(S, '.partiel', Pa), assertion(\+ exists_file(Pa)),
+    atom_concat(S, '.manifeste.json', M), atom_concat(M, '.partiel', Pm), assertion(\+ exists_file(Pm)),
+    delete_directory_and_contents(Dir).
+test(d16_commande_sujets_ligne_non_conforme_aucun_partiel_ni_sortie) :-
+    % une table altérée (empreinte recalculée, mêmes comptes) dont une notation a des parenthèses déséquilibrées : la ligne produite est
+    % refusée par le validateur du canal, après l'ouverture de SORTIE.partiel
+    b7(R), atomic_list_concat([R, '/t_int'], T), nouveau_dossier(Dir), atomic_list_concat([Dir, '/t'], T2), copy_directory(T, T2),
+    directory_file_path(T2, 'table_sujets.pl', F), lire_fichier(F, Txt0),
+    once(sub_string(Txt0, B0, L0, A0, "libelle(fr, \"Orphée et Eurydice\", '94O22')")), sub_string(Txt0, 0, B0, _, Av0), sub_string(Txt0, _, A0, 0, Ap0),
+    atomics_to_string([Av0, "libelle(fr, \"Orphée et Eurydice\", '94O(22')", Ap0], Txt1), L0 > 0,
+    ecrire_lignes(F, [Txt1]),
+    sha256_fichier(F, Sha), directory_file_path(T, 'table_sujets.pl', F0), sha256_fichier(F0, Old),
+    directory_file_path(T, 'table_sujets.manifeste.json', FM0), directory_file_path(T2, 'table_sujets.manifeste.json', FM2),
+    lire_fichier(FM0, M0), atomics_to_string([Old], OldS), atomics_to_string([Sha], NewS),
+    once(sub_string(M0, B, _, A, OldS)), sub_string(M0, 0, B, _, Av), sub_string(M0, _, A, 0, Ap), atomics_to_string([Av, NewS, Ap], M2),
+    ecrire_lignes(FM2, [M2]),
+    atomic_list_concat([Dir, '/e.jsonl'], E), atomic_list_concat([Dir, '/s.jsonl'], S),
+    ecrire_lignes(E, ["{\"id\":\"a\",\"titre\":\"Judith\"}", "{\"id\":\"b\",\"titre\":\"Orphée et Eurydice\"}"]),
+    lot(E, S, T2, Exit, Err),
+    assertion(Exit == 2), assertion(sub_string(Err, _, _, _, "sortie_non_conforme")),
+    assertion(\+ exists_file(S)), atom_concat(S, '.partiel', Pa), assertion(\+ exists_file(Pa)),
+    atom_concat(S, '.manifeste.json', Sm), assertion(\+ exists_file(Sm)),
+    delete_directory_and_contents(Dir).
+test(d16_correspondances_apres_un_echec_aucun_partiel) :-
+    nouveau_dossier(Dir), lot_a_la_main(Dir, Fig, Suj), atomic_list_concat([Dir, '/c.jsonl'], C),
+    make_directory_path(C),                                    % la sortie est un dossier : le renommage échoue
+    lancer('correspondances.pl', ['--figure', Fig, '--sujets', Suj, '--sortie', C], Exit, Err), assertion(Exit == 2), assertion(Err \== ""),
+    atom_concat(C, '.partiel', Pa), assertion(\+ exists_file(Pa)),
+    delete_directory_and_contents(Dir).
+test(d16_construire_table_apres_un_echec_aucun_partiel) :-
+    b7(R), atomic_list_concat([R, '/iconclass-data'], Ic), atomic_list_concat([R, '/extrait.jsonl'], Ex),
+    nouveau_dossier(T), directory_file_path(T, 'table_sujets.pl', FT), make_directory_path(FT),          % la table à écrire est un dossier
+    lancer('construire_table.pl', ['--iconclass', Ic, '--extrait-l2', Ex, '--sortie', T], Exit, Err), assertion(Exit == 2), assertion(Err \== ""),
+    atom_concat(FT, '.partiel', Pa), assertion(\+ exists_file(Pa)),
+    directory_file_path(T, 'table_sujets.manifeste.json', FM), atom_concat(FM, '.partiel', Pm), assertion(\+ exists_file(Pm)), assertion(\+ exists_file(FM)),
+    delete_directory_and_contents(T).
+test(d16_le_manifeste_de_table_compte_les_gardes_sans_p31) :-
+    % sans la règle positive : les éléments gardés sans P31 sont comptés (ici : Q13, Q14 ; Q16 a une classe sur l'une de ses lignes)
+    construire_d14([oeuvres], _, M), assertion(M.comptes.l2_elements_gardes_sans_p31 =:= 2), assertion(M.comptes.l2_elements_gardes =:= 6),
+    % avec elle : zéro, par construction, mais écrit
+    construire_d14([sujets, oeuvres], _, M2), assertion(M2.comptes.l2_elements_gardes_sans_p31 =:= 0).
+test(d16_la_table_v2_du_banc_de_construction_compte_ses_gardes_sans_p31) :-
+    banc7(_, T1, T2, _), manifeste(T1, M1), manifeste(T2, M2),
+    assertion(integer(M1.comptes.l2_elements_gardes_sans_p31)), assertion(integer(M2.comptes.l2_elements_gardes_sans_p31)),
+    assertion(M1.comptes.l2_elements_gardes_sans_p31 =:= 4), assertion(M2.comptes.l2_elements_gardes_sans_p31 =:= 4).     % Q1 à Q4 : `classes` vide
+
 :- end_tests(decisions_7ter).
 
 % ===============================================================================================================================

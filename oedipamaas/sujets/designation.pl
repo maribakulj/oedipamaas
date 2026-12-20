@@ -37,7 +37,8 @@
          personnages seuls. La règle précède l'égalité de libellé.
       3. l'ÉGALITÉ : la forme normalisée égale la forme normalisée d'un libellé de L1 ou de L2 : designe_sous_hypothese(usage_conventionnel) ;
          plusieurs notations : ambigu(Liste, [usage_conventionnel]).
-      4. prefixe_de_titre : la déclaration est un libellé (étape 3, jamais un personnage) suivi d'un complément d'agent ou de lieu :
+      4. prefixe_de_titre : la déclaration est un libellé (étape 3, jamais un personnage : D13, un segment que l'étape 2 reconnaît comme
+         nom de personnage n'est pas candidat, « Helena by Rossetti » ne désigne rien, ni le personnage ni une scène) suivi d'un complément d'agent ou de lieu :
          connecteur (par, by, à, au, aux, at, in, dans) puis un nom propre (mots à majuscule, particules admises : de, du, van...).
          « Le Sacrifice d'Isaac par Abraham » désigne le libellé « sacrifice d'isaac » ; « Le Sacrifice d'Isaac par ses fils » non
          (« ses fils » n'est pas un nom propre) ; « Judith à sa toilette » non.
@@ -176,6 +177,7 @@ par_prefixe(Langue, Forme, FormeCasse, d([designation_partielle(prefixe_de_titre
               sub_string(Forme, 0, P, _, Libelle),
               sub_string(FormeCasse, P, _, 0, Reste),
               complement(Reste),
+              \+ par_personnage(Langue, Libelle, _),            % D13 : un segment reconnu comme nom de personnage n'est jamais candidat
               entrees_non_personnages(Langue, Libelle, Es), member(E, Es) ),
             Es0),
     Es0 \== [],

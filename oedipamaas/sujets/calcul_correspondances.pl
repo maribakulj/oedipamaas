@@ -81,11 +81,7 @@ calculer_correspondances(FichFigure, FichSujets, FichSortie) :-
     forall(( member(D, SansSujets), Cote = "sans sortie de sujets" ; member(D, SansFigure), Cote = "sans sortie de figure" ),
            format(user_error, "correspondances : le document ~w est ~s : aucune correspondance~n", [D, Cote])),
     findall(Doc-Codes, member(fig(Doc, Codes, _), Figs), FigPs),
-    atom_concat(FichSortie, '.partiel', Tmp),
-    setup_call_cleanup(open(Tmp, write, O, [encoding(utf8)]),
-                       foldl(ecrire_document(O, FigPs), Suj, [], Rels0),
-                       close(O)),
-    rename_file(Tmp, FichSortie),
+    ecrire_fichier_atomique(FichSortie, ecrire_documents_de_correspondances(FigPs, Suj, Rels0)),     % D16 : aucun .partiel après un échec
     msort(Rels0, Rels1), clumped(Rels1, Rels),
     sha256_fichier(FichSortie, ShO),
     file_base_name(FichFigure, BF), file_base_name(FichSujets, BS), file_base_name(FichSortie, BO),
@@ -98,6 +94,8 @@ calculer_correspondances(FichFigure, FichSujets, FichSortie) :-
                       figures_en_erreur-NErreur, figures_sans_code-NSansCode ]),
     atom_concat(FichSortie, '.manifeste.json', FM),
     ecrire_fichier_atomique(FM, [Out]>>( ecrire_json(Out, Manifeste), nl(Out) )).
+
+ecrire_documents_de_correspondances(FigPs, Suj, Rels, O) :- foldl(ecrire_document(O, FigPs), Suj, [], Rels).
 
 % --- lecture ---------------------------------------------------------------------------------------------------------------------------
 % fig(Document, Codes, Etat) : Etat = erreur (le champ `erreur` n'est pas nul), sans_code (aucune erreur, aucun code) ou avec_codes

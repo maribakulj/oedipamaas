@@ -18,8 +18,9 @@
         non_resolu. Tout autre terme est refusé : en particulier il n'existe pas de statut `designe` sans hypothèse, ni de `declare`
         sans référence, ni de statut `etabli` ;
       - la cohérence statut/notations : declare et designe_* ont exactement une notation ; ambigu en a au moins deux, égales à sa
-        liste, triées, sans doublon ; non_resolu n'en a aucune ; designation_partielle(nom_seul) (seule ou dans le fondement d'un ambigu)
-        ne désigne que des personnages (11H(NOM) ou 11HH(NOM)), jamais un épisode ; une notation n'a ni espace de bord ni parenthèses déséquilibrées ;
+        liste, triées, sans doublon ; non_resolu n'en a aucune ; designation_partielle(nom_seul) (seule, ou comme fondement unique d'un ambigu)
+        ne désigne que des personnages (11H(NOM) ou 11HH(NOM)), jamais un épisode (D12 : un ambigu dont le fondement contient nom_seul ET
+        autre chose, une référence en conflit avec un nom de personnage (D4), est valide : l'épisode vient de la référence) ; une notation n'a ni espace de bord ni parenthèses déséquilibrées ;
       - la provenance (S4) : non vide pour toute désignation autre que non_resolu (qui n'a ni notation ni provenance) ; chaque entrée
         iconclass a pour id une notation de la désignation, chaque entrée wikidata un QID ;
       - versions : trois empreintes (chaînes non vides ; § 6 n'en fixe pas la forme : la commande écrit des sha256 hexadécimaux). */
@@ -150,7 +151,7 @@ erreur_statut(Ch, X, S, E) :-
     ;   catch(term_string(T, S, [syntax_errors(error)]), _, fail)
     ->  (   statut_valide(T, Regle, NotationsStatut)
         ->  (   coherence_statut(C, X, Regle, NotationsStatut, E)
-            ;   T = ambigu(_, F), memberchk(designation_partielle(nom_seul), F), get_dict(notations, X, Ns), is_list(Ns),
+            ;   T = ambigu(_, [designation_partielle(nom_seul)]), get_dict(notations, X, Ns), is_list(Ns),       % D12 : seulement un fondement réduit à nom_seul
                 member(N, Ns), \+ personnage(N),
                 err(C, "un fondement nom_seul ne désigne que des personnages (11H(NOM), 11HH(NOM)), jamais un épisode", E)
             )

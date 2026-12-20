@@ -212,10 +212,10 @@ Code : `oedipamaas/sujets/` (Prolog ; un processus distinct de la commande de fi
 | fichier | rôle |
 |---|---|
 | `commande_sujets.pl` | `swipl oedipamaas/sujets/commande_sujets.pl --entree E.jsonl --sortie S --table DOSSIER` : écrit `S` et `S.manifeste.json` (le chemin donné plus `.manifeste.json`) ; code 2 si l'entrée est fautive, la table absente ou incohérente, une ligne non conforme (rien n'est alors écrit à la place de `S`), ou si `S`, `S.manifeste.json` (ou leurs fichiers `.partiel`) est le fichier d'une entrée, la table comprise (D8) |
-| `construire_table.pl` | `--sortie DOSSIER --extrait-l2 F.jsonl [--iconclass DOSSIER] [--commit-iconclass SHA] [--date-extrait D] [--requete-extrait F] [--classes-oeuvre F.json] [--defauts defauts_ressource.pl]` (`--wikidata` est un synonyme de `--extrait-l2`) : l'extrait porte `qid`, `notation`, `langue`, `libelle`, `type` et, facultativement, `classes` (QID P31) ; écrit `table_sujets.pl` et `table_sujets.manifeste.json` (DOSSIER sous `/home/user/donnees/`, refusé s'il est dans le dépôt ; code 2 si une sortie est un des fichiers d'entrée, D8) |
+| `construire_table.pl` | `--sortie DOSSIER --extrait-l2 F.jsonl [--iconclass DOSSIER] [--commit-iconclass SHA] [--date-extrait D] [--requete-extrait F] [--classes-oeuvre F.json] [--classes-sujet F.json] [--defauts defauts_ressource.pl]` (`--wikidata` est un synonyme de `--extrait-l2`) : l'extrait porte `qid`, `notation`, `langue`, `libelle`, `type` et, facultativement, `classes` (QID P31) ; écrit `table_sujets.pl` et `table_sujets.manifeste.json` (DOSSIER sous `/home/user/donnees/`, refusé s'il est dans le dépôt ; code 2 si une sortie est un des fichiers d'entrée, D8 ; `--classes-sujet` : D14, voir « L2 ») |
 | `correspondances.pl` | `--figure F.jsonl --sujets S.jsonl --sortie C` : § 7 ; écrit `C` (une ligne par correspondance : `id_figure`, `id_sujet`, `relation`, `calcul`) et `C.manifeste.json` ; un document d'un seul côté ne donne rien et est listé au manifeste ; deux lots sans aucun document commun, ou une sortie qui est une entrée : code 2, rien n'est écrit (D7, D8) |
 | `normalisation_declaree.pl`, `references.pl`, `references_declarees.pl` | § 4 (chaque règle : exemple et contre-exemple en commentaire et en test) ; la lecture des références et la table déclarée des abréviations (livres bibliques fr/en, Ovide, Métamorphoses) ; le repli des accents et le préfixe de saint, pour la seule comparaison avec les noms de personnage (D2) |
-| `designation.pl`, `table_sujets_lecture.pl`, `entree_sujets.pl`, `schema_sujets.pl`, `canal_sujets.pl` | statuts du § 5, chargement de la table, lecture des déclarations, validateur du schéma fermé, lot |
+| `designation.pl`, `table_sujets_lecture.pl`, `entree_sujets.pl`, `schema_sujets.pl`, `canal_sujets.pl` | statuts du § 5, chargement de la table, lecture des déclarations, validateur du schéma fermé (D12 : la contrainte « notations de personnage seulement » ne vaut que pour un fondement réduit à `nom_seul`), lot |
 | `calcul_correspondances.pl`, `construction_table.pl`, `commun.pl` | calcul des relations, construction de la table, JSON à clés ordonnées, empreintes, protection des entrées |
 
 Lectures retenues là où le texte des § 1 à 8 et du § 7 ter laisse un choix (toutes les plus prudentes) :
@@ -232,17 +232,30 @@ Lectures retenues là où le texte des § 1 à 8 et du § 7 ter laisse un choix 
   Aucune provenance ne porte plus « mul » (le validateur le refuse). Les personnages bibliques (71H…) n'en sont pas.
 - **L2** (§ 7 bis, D5, D6). Les lignes de L2 sont gardées si la langue est fr ou en, la notation est dans les divisions, l'élément n'est pas une
   œuvre et la notation est une notation de L1 (avant exclusion par défaut ; un modèle `(+…)`, une casse non canonique, une notation inconnue
-  sont donc exclus). Un élément est une œuvre si une de ses lignes porte `classes` rencontrant la liste des classes d'œuvre : la liste intégrée
+  sont donc exclus). **D14, `--classes-sujet FICHIER`** (même format que `--classes-oeuvre` : JSON, clé `classes`, liste d'objets dont la clé
+  `qid` est lue ; le fichier clôt déjà les sous-classes, le constructeur ne calcule pas P279*) : un élément n'est gardé que si une de ses classes
+  P31 (l'union des `classes` de ses lignes) est dans le fichier ; un élément sans P31 (`classes` absent ou liste vide sur toutes ses lignes) est
+  exclu ; l'exclusion des œuvres (D6) s'applique en plus (un élément qui a une classe de sujet et une classe d'œuvre est exclu). Ordre des
+  rejets d'une ligne : langue, divisions, œuvre, classe de sujet, notation absente de L1 (D5) : une ligne rejetée par la règle de sujet n'est donc
+  pas comptée dans `notation_absente_de_l1`. Sans l'option : aucune règle positive, écrit au manifeste. Un fichier absent, illisible, sans clé
+  `classes`, vide, ou dont un objet n'a pas de `qid` : erreur, code 2, rien n'est écrit ; le fichier ne peut pas être une sortie (D8). Un élément est une œuvre si une de ses lignes porte `classes` rencontrant la liste des classes d'œuvre : la liste intégrée
   de 17 QID (P31 direct) sans l'option `--classes-oeuvre` ; la liste du fichier avec elle (le fichier clôt déjà les sous-classes : le
   constructeur ne calcule pas P279*). Les lignes d'un élément-œuvre sont toutes exclues. Les comptes sont écrits au manifeste, par motif
   (`l2_rejetees` : langue, divisions, œuvre, notation absente de L1) et par classe, avec l'origine de la liste (« liste intégrée, P31 direct »
-  ou le fichier), son chemin, son sha256 et son nombre de classes (`sources.wikidata.classes_oeuvre`). Un extrait sans `classes` est accepté,
+  ou le fichier), son chemin, son sha256 et son nombre de classes (`sources.wikidata.classes_oeuvre`). Règle de sujet (D14) : `sources.wikidata.classes_sujet`
+  (`origine`, `fichier`, `sha256`, `nombre` ; sans l'option, `origine` vaut « aucune règle positive… » et les trois autres `null`) et, dans `comptes`,
+  `l2_rejetees.element_sans_classe_de_sujet` (lignes), `l2_elements_exclus_faute_de_classe_de_sujet` (éléments qui ont une P31, aucune de sujet),
+  `l2_elements_exclus_sans_p31` (disjoint du précédent), `l2_elements_sujet_et_oeuvre_exclus` (informatif : une classe de chaque sorte, exclus par D6)
+  et `l2_elements_gardes_par_classe_de_sujet` (un élément à plusieurs classes de sujet compte dans chacune) ; ces quatre comptes valent `null` sans
+  l'option (sans objet). Les éléments considérés sont ceux qui ont au moins une ligne autrement retenue (fr ou en, dans les divisions). D16 :
+  `comptes.l2_elements_gardes_sans_p31` compte, avec ou sans l'option, les éléments gardés sans aucune P31 (toujours 0 avec l'option). Un extrait sans `classes` est accepté,
   le manifeste le dit (`sources.wikidata.classes_extrait`). Un ensemble vide (aucun libellé L1, aucune ligne L2) n'est pas une erreur (la table
   vide sert à X0) mais est écrit au manifeste (`avertissements`). Sans `--commit-iconclass`, le commit est celui du dépôt git du dossier
   Iconclass s'il en est la racine, sinon `null`. `--requete-extrait` désigne le FICHIER de la requête de l'extrait (D11) : le manifeste écrit son chemin absolu et son
   sha256 hexadécimal (`sources.wikidata.requete` : `{chemin, sha256}`, `null` sans l'option) ; un fichier absent est une erreur (code 2). L'ancienne
   option `--fichier-requete` est supprimée (option inconnue, code 2). La construction est en O(n log n) (arbres d'appartenance).
-- **Table des références.** Les abréviations sont déclarées à la main (`references_declarees.pl`) ; l'association référence → notation est
+- **Table des références.** Les abréviations sont déclarées à la main (`references_declarees.pl`) ; D15 : `act` (singulier) n'est plus une abréviation des Actes des Apôtres
+  (« Othello (Act 2) » est un numéro d'acte de théâtre) ; il reste `ac`, `actes` et `acts` (« Ac 2 », « Actes 9:3-5 », « Acts 12 ») ; l'association référence → notation est
   calculée à la construction : une notation n'est associée à « Gn 22 » que si son libellé Iconclass cite la même référence (même livre,
   même chapitre ; mêmes versets si la déclaration en cite). Une référence qui désigne une seule notation donne `declare(reference(R))`
   (R : forme canonique, « genesis 22 ») ; plusieurs notations donnent `ambigu(Liste, [reference(R)])` ; aucune : la déclaration retombe sur
@@ -254,7 +267,17 @@ Lectures retenues là où le texte des § 1 à 8 et du § 7 ter laisse un choix 
   `usage_conventionnel` (égalité de libellé), `designation_partielle(Regle)` (`prefixe_de_titre`, `nom_seul`), `reference(R)` (la référence
   lue). Plusieurs éléments quand une référence et un libellé se contredisent (D4). Les règles de normalisation appliquées restent dans le champ
   `regles`. Le validateur lit encore la forme sans fondement, `ambigu(Liste)`, d'un fichier de sujets plus ancien, mais la commande ne l'écrit plus.
+  D12 : un `ambigu` dont le fondement contient `nom_seul` ET autre chose (la référence en conflit de D4 : « Saint Paul (Acts 9) » donne le
+  personnage plus les épisodes de la référence) est valide, les notations n'étant pas toutes des personnages ; la contrainte « personnages seulement »
+  ne vaut que pour un fondement réduit à `[designation_partielle(nom_seul)]`.
 - **`prefixe_de_titre`** : libellé entier (jamais un personnage) suivi d'un connecteur (par, by, à, au, aux, at, in, dans) et d'un nom propre (mots à majuscule).
+  D13 : un segment que l'étape « personnage » reconnaît (clé, préfixe de saint et accents compris, ou libellé d'une notation de personnage) n'est
+  jamais candidat : « Helena by Rossetti », « Saint Lazarus by Rubens » ne désignent rien (`non_resolu`) : ni le personnage, ni une scène, ni une
+  notation qui prolonge le personnage. **Forme retenue : rien, non `nom_seul` avec la règle `prefixe_de_titre` notée.** Raisons : (1) c'est le
+  comportement déjà testé de « Saint Jérôme par Rubens » (`non_resolu`) ; (2) `nom_seul` suppose que la déclaration EST le nom ; un
+  complément d'agent est un reste que la forme n'explique pas, et le § 5 n'a pas de statut pour « nom plus complément » ; (3) cela évite un
+  statut à deux règles, que le schéma fermé ne prévoit pas ; (4) une abstention coûte du rappel, jamais un faux positif. Le point reste
+  ouvert à l'orchestrateur : il se changerait en ajoutant une branche dans `par_prefixe` qui rendrait le personnage.
 - **Langue** : avec un champ `langue`, seuls les libellés de cette langue sont comparés ; sans lui, les deux. Les clés de personnages n'ont pas de langue.
 - **Déclarations** : `titre` (champ `titre`), `titre_texte` (champ `texte` de genre `titre`, omis s'il est identique au titre) et `sujet` ;
   comme la commande de figure les rend (chaînes sans espaces de bord) ; le genre effectif est le champ `genre` (le réglage
@@ -265,6 +288,10 @@ Lectures retenues là où le texte des § 1 à 8 et du § 7 ter laisse un choix 
   `25F23(LION)(+12)` descend de `25F23(LION)`, D10) ; une ligne par couple (code de figure, désignation) et par notation reliée ;
   `sans_rapport_etabli` si aucune ne l'est (y compris `non_resolu`). Les figures en erreur (champ `erreur` non nul) et les figures sans code
   sont comptées au manifeste (`figures_en_erreur`, `figures_sans_code`) ; deux lots sans document commun sont une erreur (D7).
+- **Fichiers `.partiel`** (D16) : chaque fichier est écrit sous `<fichier>.partiel`, renommé à la fin normale (`ecrire_fichier_atomique/2`, `commun.pl`) ;
+  sur échec ou erreur, quelle qu'en soit la cause (ligne non conforme, renommage impossible, erreur d'écriture), le `.partiel` est supprimé avant que
+  l'échec ou l'erreur ne soit rendu : aucune des trois commandes (`commande_sujets.pl`, `correspondances.pl`, `construire_table.pl`) n'en laisse. Un fichier
+  déjà écrit auparavant n'est pas touché.
 - **Entrées protégées** (D8) : le chemin réel (`same_file/2` : chemins absolus, liens symboliques et physiques) de chaque sortie, de son
   manifeste et de leurs fichiers `.partiel` est comparé à ceux des entrées avant toute écriture ; l'empreinte d'entrée du manifeste est
   calculée avant l'écriture.

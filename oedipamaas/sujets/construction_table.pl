@@ -9,6 +9,10 @@
       classes_oeuvre(Fichier) facultatif (§ 7 ter, D6) : le fichier figé des classes d'œuvre (JSON, objet à clé `classes` : liste d'objets
                              dont seule la clé `qid` est lue). Sans lui : la liste intégrée de 17 QID, P31 direct. Le manifeste écrit le
                              chemin, le sha256, le nombre de classes et les comptes d'exclusion par classe.
+      classes_sujet(Fichier) facultatif (§ 7 ter, D14) : le fichier figé des classes de sujet (même format que classes_oeuvre). Avec lui,
+                             L2 ne garde qu'un élément dont une classe P31 est dans le fichier (un élément sans P31 est exclu) ; D6 s'applique
+                             en plus. Le manifeste écrit le chemin, le sha256, le nombre et les comptes. Sans lui : aucune règle positive
+                             (le manifeste le dit : `sources.wikidata.classes_sujet.origine`).
       date_extrait(D)        facultatif : la date de l'extrait (écrite dans le manifeste, `null` si elle manque ; non vide si donnée)
       requete_extrait(Fichier) facultatif (§ 7 ter, D11) : le FICHIER de la requête de l'extrait ; le manifeste en écrit le chemin absolu et le
                              sha256 hexadécimal (`null` s'il manque) ; un fichier absent est une erreur (existence_error(file, _))
@@ -19,7 +23,7 @@
     L1 : les libellés Iconclass des notations des divisions 7, 8, 9 (dont 94 à 98), 11H et 11HH, en français et en anglais ;
     les modèles « (...) » (gabarits de noms) ne sont pas des libellés de sujet et sont comptés à part ; un libellé (notation, langue) du
     registre des défauts est exclu (compté). L2 : l'extrait Wikidata, dont ne sont gardées que les lignes de langue fr ou en, dans les
-    divisions, d'un élément qui n'est pas une œuvre, et dont la notation EXISTE dans L1 (les notations de L1 avant exclusion : § 7 ter, D5 ;
+    divisions, d'un élément qui n'est pas une œuvre (et, avec --classes-sujet, qui a une classe de sujet : D14), et dont la notation EXISTE dans L1 (les notations de L1 avant exclusion : § 7 ter, D5 ;
     un modèle « (+…) », une casse non canonique, une notation inconnue sont donc exclus) ; les autres sont comptées dans le manifeste
     par motif (rien n'est écarté sans trace). Les personnages sont les notations 11H(NOM) et 11HH(NOM) (un saint, une sainte).
     Les associations référence -> notation viennent des libellés de L1 qui citent la référence (references.pl).
@@ -70,13 +74,14 @@ construire_table(Opts) :-
     option_facultative(date_extrait, Opts, Date),
     (   option(requete_extrait(FichReq), Opts) -> must_be(atom, FichReq) ; FichReq = null ),
     (   option(classes_oeuvre(FichCl), Opts) -> must_be(atom, FichCl) ; FichCl = null ),
+    (   option(classes_sujet(FichSuj), Opts) -> must_be(atom, FichSuj) ; FichSuj = null ),
     (   option(defauts(FichDef), Opts) -> must_be(atom, FichDef) ; FichDef = null ),
     (   exists_directory(Sortie) -> true ; existence_error(directory, Sortie) ),
     refuser_le_depot(Sortie),
     (   exists_directory(DirIc) -> true ; existence_error(directory, DirIc) ),
     % D8 : aucune sortie n'est une entrée ; les empreintes des entrées sont calculées avant toute écriture
     directory_file_path(Sortie, 'table_sujets.pl', FichTable), directory_file_path(Sortie, 'table_sujets.manifeste.json', FichManifeste),
-    entrees_de_construction([FichL2, FichDef, FichReq, FichCl], Entrees),
+    entrees_de_construction([FichL2, FichDef, FichReq, FichCl, FichSuj], Entrees),
     findall(S, ( member(F, [FichTable, FichManifeste]), sorties_de_commande(F, Ss), member(S, Ss) ), Sorties),
     refuser_sorties_sur_entrees(Entrees, Sorties),
     sha256_fichier(FichL2, ShaL2),
@@ -87,12 +92,13 @@ construire_table(Opts) :-
         InfoReq = obj([chemin-AbsReq, sha256-ShaReq])
     ),
     lire_classes_oeuvre(FichCl, ClassesOeuvre, InfoClasses),
+    lire_classes_sujet(FichSuj, ClassesSujet, InfoClassesSujet),
     commit_iconclass(Opts, DirIc, Commit),
     lire_defauts(FichDef, Defauts, VersionRegistre),
     lire_l1(DirIc, L1Brut, FichiersL1, Comptes1),
     findall(N, member(l1(_, _, N), L1Brut), Ns0), sort(Ns0, NotationsL1),
     exclure(L1Brut, Defauts, L1, NExclus),
-    lire_l2(FichL2, NotationsL1, ClassesOeuvre, L2, Comptes2),
+    lire_l2(FichL2, NotationsL1, ClassesOeuvre, ClassesSujet, L2, Comptes2),
     avertissements(L1, L2, Avertissements),
     forall(member(Av, Avertissements), format(user_error, "construire_table : avertissement : ~s~n", [Av])),
     findall(N-C, ( member(N, NotationsL1), est_personnage(N, C0), atom_string(C0x, C0), atom_string(C0x, C) ), Persos0), sort(Persos0, Persos),
@@ -118,6 +124,7 @@ construire_table(Opts) :-
                                                    date-Date, requete-InfoReq,
                                                    classes_extrait-Comptes2.classes_extrait,
                                                    classes_oeuvre-InfoClasses,
+                                                   classes_sujet-InfoClassesSujet,
                                                    classes_oeuvre_exclues-ClassesManifeste ]) ]),
                       exclusions-obj([ fichier-BaseDef, sha256_fichier-ShaDef, empreinte-EmpDef,
                                        version_registre-VersionRegistre, entrees-ND, note-NoteExclusions ]),
@@ -130,10 +137,16 @@ construire_table(Opts) :-
                                     l2_rejetees-obj([ langue_hors_fr_en-Comptes2.langue,
                                                       notation_hors_divisions-Comptes2.hors_divisions,
                                                       element_oeuvre-Comptes2.lignes_oeuvres,
+                                                      element_sans_classe_de_sujet-Comptes2.sans_classe_sujet,
                                                       notation_absente_de_l1-Comptes2.absente_de_l1 ]),
                                     l2_elements_oeuvres_exclus-Comptes2.elements_oeuvres,
                                     l2_elements_oeuvres_par_classe-obj(Comptes2.par_classe),
+                                    l2_elements_exclus_faute_de_classe_de_sujet-Comptes2.exclus_faute_de_classe,
+                                    l2_elements_exclus_sans_p31-Comptes2.exclus_sans_p31,
+                                    l2_elements_sujet_et_oeuvre_exclus-Comptes2.sujet_et_oeuvre,
                                     l2_elements_gardes-Comptes2.elements_gardes,
+                                    l2_elements_gardes_par_classe_de_sujet-Comptes2.gardes_par_classe_sujet,
+                                    l2_elements_gardes_sans_p31-Comptes2.gardes_sans_p31,
                                     personnages-NP, references_associees-NR ]),
                       avertissements-Avertissements,
                       code-obj([empreinte-Code]) ]),
@@ -180,20 +193,34 @@ classes_oeuvre_integrees(Qids) :- findall(Q, classe_oeuvre(Q, _), Qs), sort(Qs, 
 % clés sont ignorées. Qids : atomes, triés, sans doublon. Info : l'objet écrit au manifeste (origine, chemin, sha256, nombre).
 lire_classes_oeuvre(null, Qids, obj([origine-"liste intégrée, P31 direct", fichier-null, sha256-null, nombre-N])) :-
     !, classes_oeuvre_integrees(Qids), length(Qids, N).
-lire_classes_oeuvre(F, Qids, obj([origine-"fichier figé (P31 direct, la liste du fichier clôt les sous-classes)", fichier-Abs, sha256-Sha, nombre-N])) :-
+lire_classes_oeuvre(F, Qids, Info) :- lire_fichier_de_classes(classes_oeuvre, F, Qids, Info).
+
+% lire_classes_sujet(+Fichier, -Qids, -Info) : D14. Fichier = null : aucune règle positive (Qids = null : ni liste, ni filtre) ; sinon le même
+% format que le fichier des classes d'œuvre.
+lire_classes_sujet(null, null, obj([origine-"aucune règle positive : option --classes-sujet absente, L2 ne garde pas selon une classe de sujet", fichier-null, sha256-null, nombre-null])) :- !.
+lire_classes_sujet(F, Qids, Info) :- lire_fichier_de_classes(classes_sujet, F, Qids, Info).
+
+nom_de_classe_au_singulier(classes_oeuvre, classe_oeuvre).
+nom_de_classe_au_singulier(classes_sujet, classe_sujet).
+
+% lire_fichier_de_classes(+Nom, +Fichier, -Qids, -Info) : Nom = classes_oeuvre | classes_sujet (il entre dans les noms d'erreur)
+lire_fichier_de_classes(Nom, F, Qids, obj([origine-"fichier figé (P31 direct, la liste du fichier clôt les sous-classes)", fichier-Abs, sha256-Sha, nombre-N])) :-
     (   exists_file(F) -> true ; existence_error(file, F) ),
     absolute_file_name(F, Abs0, [file_type(regular)]), atom_string(Abs0, Abs),
     sha256_fichier(F, Sha),
+    atom_concat(Nom, '_json', NomJson),
     catch(setup_call_cleanup(open(F, read, S, [encoding(utf8)]), json_read_dict(S, D, []), close(S)), E,
-          throw(error(syntax_error(classes_oeuvre_json), context(construire_table/1, F-E)))),
+          throw(error(syntax_error(NomJson), context(construire_table/1, F-E)))),
     (   is_dict(D), get_dict(classes, D, Cs), is_list(Cs), Cs \== [] -> true
-    ;   throw(error(domain_error(classes_oeuvre_objet_a_cle_classes_non_vide, F), context(construire_table/1, 'clé `classes` : liste non vide attendue')))
+    ;   atomic_list_concat([Nom, '_objet_a_cle_classes_non_vide'], Dom),
+        throw(error(domain_error(Dom, F), context(construire_table/1, 'clé `classes` : liste non vide attendue')))
     ),
-    maplist(qid_de_classe(F), Cs, Qs0), sort(Qs0, Qids), length(Qids, N).
+    maplist(qid_de_classe(Nom, F), Cs, Qs0), sort(Qs0, Qids), length(Qids, N).
 
-qid_de_classe(F, C, Q) :-
+qid_de_classe(Nom, F, C, Q) :-
     (   is_dict(C), get_dict(qid, C, S), string(S), re_match("^Q[0-9]+$", S) -> atom_string(Q, S)
-    ;   throw(error(domain_error(classe_oeuvre_avec_qid, C), context(construire_table/1, F)))
+    ;   nom_de_classe_au_singulier(Nom, Sing), atom_concat(Sing, '_avec_qid', Dom),
+        throw(error(domain_error(Dom, C), context(construire_table/1, F)))
     ).
 
 % la liste des classes écrite au manifeste : avec l'étiquette de la liste intégrée, sans étiquette pour celles du fichier
@@ -335,21 +362,27 @@ ajoute_contenu(M, A0, [C|A0]) :- get_dict(c, M, C).
 
 % --- L2 ---------------------------------------------------------------------------------------------------------------------------
 
-% lire_l2(+Fichier, +NotationsL1, +ClassesOeuvre, -Entrees, -Comptes) : Entrees = [l2(Qid, Langue, Type, Libelle, Notation)] triées sans doublon.
-% Un élément est une ŒUVRE si une de ses lignes porte `classes` (liste de QID P31) et que cette liste rencontre ClassesOeuvre (§ 7 bis,
-% § 7 ter D6) : toutes ses lignes sont alors exclues. Une ligne est écartée, dans cet ordre, si sa langue n'est ni fr ni en, si sa notation
-% n'est pas dans les divisions, si son élément est une œuvre, si sa notation n'est pas dans L1 (D5) ; chaque motif est compté. Comptes :
-% lignes lues, rejets par motif, éléments-œuvres exclus (dont par classe), états de `classes`.
+% lire_l2(+Fichier, +NotationsL1, +ClassesOeuvre, +ClassesSujet, -Entrees, -Comptes) : Entrees = [l2(Qid, Langue, Type, Libelle, Notation)] triées sans
+% doublon. Un élément est une ŒUVRE si une de ses lignes porte `classes` (liste de QID P31) et que cette liste rencontre ClassesOeuvre
+% (§ 7 bis, § 7 ter D6) : toutes ses lignes sont alors exclues. D14 : ClassesSujet \== null : un élément n'est gardé que si l'union des
+% `classes` de ses lignes rencontre ClassesSujet (une classe P31 dans le fichier) ; un élément sans P31 (aucune ligne ne porte de classe, ou
+% seulement des listes vides) est donc exclu ; ClassesSujet == null : aucune règle positive. Une ligne est écartée, dans cet ordre, si sa
+% langue n'est ni fr ni en, si sa notation n'est pas dans les divisions, si son élément est une œuvre, si son élément n'a pas de classe de
+% sujet (D14), si sa notation n'est pas dans L1 (D5) ; chaque motif est compté. Comptes : lignes lues, rejets par motif, éléments-œuvres exclus
+% (dont par classe), éléments exclus faute de classe de sujet (avec P31) ou sans P31, éléments gardés par classe de sujet et gardés sans
+% P31 (D16), états de `classes`. Les comptes propres à la règle positive valent `null` sans l'option (sans objet : aucune règle).
 % O(n log n) : les appartenances (classes, éléments-œuvres, notations de L1) passent par des arbres.
-lire_l2(F, NotationsL1, ClassesOeuvre, Entrees, Comptes) :-
+lire_l2(F, NotationsL1, ClassesOeuvre, ClassesSujet, Entrees, Comptes) :-
     lire_jsonl(F, Lignes),
     maplist(valider_ligne_l2(F), Lignes, Rows),
     ensemble_en_arbre(ClassesOeuvre, AClasses),
     ensemble_en_arbre(NotationsL1, ANotations),
     findall(Q, ( member(r(Q, _, _, _, _, Cl), Rows), Cl \== absent, member(C, Cl), get_assoc(C, AClasses, _) ), Qs0), sort(Qs0, Oeuvres),
     ensemble_en_arbre(Oeuvres, AOeuvres),
-    foldl(trier_ligne_l2(ANotations, AOeuvres), Rows,
-          acc([], c{lues: 0, langue: 0, hors_divisions: 0, lignes_oeuvres: 0, absente_de_l1: 0}), acc(Es0, C0)),
+    classes_des_elements(Rows, AClElem),
+    elements_de_sujet(ClassesSujet, AClElem, ASujets),
+    foldl(trier_ligne_l2(ANotations, AOeuvres, ASujets), Rows,
+          acc([], c{lues: 0, langue: 0, hors_divisions: 0, lignes_oeuvres: 0, sans_classe_sujet: 0, absente_de_l1: 0}), acc(Es0, C0)),
     msort(Es0, Es1), sort(Es1, Entrees),
     length(Es1, N1), length(Entrees, N2), Dbl is N1 - N2,
     findall(Q, member(l2(Q, _, _, _, _), Entrees), Qg0), sort(Qg0, Qg), length(Qg, NGardes),
@@ -359,7 +392,39 @@ lire_l2(F, NotationsL1, ClassesOeuvre, Entrees, Comptes) :-
     findall(C-Q, ( member(r(Q, _, _, _, _, Cl), Rows), Cl \== absent, get_assoc(Q, AEO, _), member(C, Cl), get_assoc(C, AClasses, _) ), CQ0),
     sort(CQ0, CQ), pairs_keys(CQ, Cs), clumped(Cs, PC),
     etat_classes(Rows, Etat),
-    Comptes = C0.put(_{doublons: Dbl, elements_gardes: NGardes, elements_oeuvres: NEO, par_classe: PC, classes_extrait: Etat}).
+    aggregate_all(count, ( member(Q, Qg), \+ get_assoc(Q, AClElem, _) ), GardesSansP31),
+    comptes_de_la_regle_de_sujet(ClassesSujet, Rows, AOeuvres, ASujets, AClElem, EO, Qg, Rc),
+    Comptes = C0.put(_{doublons: Dbl, elements_gardes: NGardes, elements_oeuvres: NEO, par_classe: PC, classes_extrait: Etat,
+                       gardes_sans_p31: GardesSansP31}).put(Rc).
+
+% classes_des_elements(+Rows, -Arbre) : Qid -> la liste triée des classes P31 de l'élément (union de ses lignes) ; un élément sans aucune
+% classe (`classes` absent ou vide sur toutes ses lignes) n'y figure pas : c'est un élément sans P31 (D14, D16)
+classes_des_elements(Rows, A) :-
+    findall(Q-C, ( member(r(Q, _, _, _, _, Cl), Rows), Cl \== absent, member(C, Cl) ), Ps0), sort(Ps0, Ps),
+    group_pairs_by_key(Ps, Gs), list_to_assoc(Gs, A).
+
+% elements_de_sujet(+ClassesSujet, +ClassesDesElements, -Arbre) : null sans règle ; sinon les éléments dont une classe est une classe de sujet
+elements_de_sujet(null, _, null) :- !.
+elements_de_sujet(ClassesSujet, AClElem, A) :-
+    ensemble_en_arbre(ClassesSujet, ACS),
+    assoc_to_list(AClElem, Gs),
+    findall(Q, ( member(Q-Cs, Gs), member(C, Cs), get_assoc(C, ACS, _) ), Qs0), sort(Qs0, Qs),
+    ensemble_en_arbre(Qs, A).
+
+% les comptes de la règle positive (D14) : un dict de clés fixes ; `null` partout sans règle (sans objet)
+comptes_de_la_regle_de_sujet(null, _, _, null, _, _, _, c{exclus_faute_de_classe: null, exclus_sans_p31: null, sujet_et_oeuvre: null,
+                                                         gardes_par_classe_sujet: null}) :- !.
+comptes_de_la_regle_de_sujet(ClassesSujet, Rows, AOeuvres, ASujets, AClElem, EO, Qg, Rc) :-
+    ensemble_en_arbre(ClassesSujet, ACS),
+    % les éléments qui avaient au moins une ligne autrement retenue (fr/en, dans les divisions) et qui ne sont pas des œuvres
+    findall(Q, ( member(r(Q, Not, La, _, _, _), Rows), \+ get_assoc(Q, AOeuvres, _), memberchk(La, [fr, en]), notation_dans_divisions(Not) ), Qr0),
+    sort(Qr0, Qr),
+    aggregate_all(count, ( member(Q, Qr), get_assoc(Q, AClElem, _), \+ get_assoc(Q, ASujets, _) ), FauteDeClasse),
+    aggregate_all(count, ( member(Q, Qr), \+ get_assoc(Q, AClElem, _) ), SansP31),
+    aggregate_all(count, ( member(Q, EO), get_assoc(Q, ASujets, _) ), SujetEtOeuvre),
+    findall(C-Q, ( member(Q, Qg), get_assoc(Q, AClElem, Cs), member(C, Cs), get_assoc(C, ACS, _) ), CQ0),
+    sort(CQ0, CQ), pairs_keys(CQ, CsK), clumped(CsK, PC),
+    Rc = c{exclus_faute_de_classe: FauteDeClasse, exclus_sans_p31: SansP31, sujet_et_oeuvre: SujetEtOeuvre, gardes_par_classe_sujet: obj(PC)}.
 
 % les éléments-œuvres qui avaient au moins une ligne autrement retenue (fr/en, dans les divisions) : ceux que le filtre a réellement écartés
 elements_oeuvres_retenus(Rows, AOeuvres, EO) :-
@@ -394,11 +459,12 @@ valider_ligne_l2(F, ligne(N, V), r(Qid, Not, La, Type, Lib, Classes)) :-
     atom_string(Qid, V.qid), atom_string(Type, V.type), atom_string(La, V.langue),
     (   Lib == "" -> throw(error(domain_error(libelle_non_vide, V), context(lire_l2/4, F:N))) ; true ).
 
-trier_ligne_l2(ANotations, AOeuvres, r(Qid, Not, La, Type, Lib, _), acc(Es0, C0), acc(Es, C)) :-
+trier_ligne_l2(ANotations, AOeuvres, ASujets, r(Qid, Not, La, Type, Lib, _), acc(Es0, C0), acc(Es, C)) :-
     inc(C0, lues, C1),
     (   \+ memberchk(La, [fr, en]) -> inc(C1, langue, C), Es = Es0
     ;   \+ notation_dans_divisions(Not) -> inc(C1, hors_divisions, C), Es = Es0
     ;   get_assoc(Qid, AOeuvres, _) -> inc(C1, lignes_oeuvres, C), Es = Es0
+    ;   ASujets \== null, \+ get_assoc(Qid, ASujets, _) -> inc(C1, sans_classe_sujet, C), Es = Es0      % D14 : règle positive
     ;   \+ get_assoc(Not, ANotations, _) -> inc(C1, absente_de_l1, C), Es = Es0          % D5 : L2 ne garde que des notations de L1
     ;   C = C1, Es = [l2(Qid, La, Type, Lib, Not)|Es0]
     ).

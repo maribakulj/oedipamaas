@@ -4,7 +4,7 @@
     toute écriture), charge la table (table_sujets_lecture.pl), désigne chaque déclaration (designation.pl), écrit une ligne JSONL par
     document, dans l'ordre de l'entrée, puis le manifeste de lot. Chaque ligne est sérialisée, relue et validée (schema_sujets.pl)
     avant d'être écrite : une ligne non conforme lève une erreur et rien n'est laissé (la sortie est écrite sous SORTIE.partiel, puis
-    renommée à la fin normale ; le manifeste de même).
+    renommée à la fin normale ; le manifeste de même ; sur échec ou erreur, le .partiel est supprimé : D16).
 
     Fichiers : SORTIE et SORTIE.manifeste.json (le chemin de SORTIE, tel que donné, plus « .manifeste.json »).
     Déterminisme (X8) : mêmes entrée, table et code, même sortie à l'octet : ordre des clés fixé, listes triées, aucune date, aucun
@@ -56,14 +56,13 @@ traiter_lot(Entree, Sortie, Table) :-
     atom_concat(Sortie, '.manifeste.json', FM),
     ecrire_fichier_atomique(FM, [O]>>( ecrire_json(O, Manifeste), nl(O) )).
 
+% la sortie est écrite sous SORTIE.partiel, renommée à la fin normale, supprimée sur échec ou erreur (D16 : ecrire_fichier_atomique/2)
 ecrire_sortie(Sortie, Docs, Versions, c(ND, NSD, NDecl, Statuts)) :-
-    atom_concat(Sortie, '.partiel', Tmp),
-    setup_call_cleanup(
-        open(Tmp, write, O, [encoding(utf8)]),
-        foldl(ecrire_document(O, Versions), Docs, c(0, 0, 0, []), c(ND, NSD, NDecl, Cs0)),
-        close(O)),
-    rename_file(Tmp, Sortie),
+    ecrire_fichier_atomique(Sortie, ecrire_documents(Docs, Versions, c(ND, NSD, NDecl, Cs0))),
     statuts_comptes(Cs0, Statuts).
+
+ecrire_documents(Docs, Versions, Comptes, O) :-
+    foldl(ecrire_document(O, Versions), Docs, c(0, 0, 0, []), Comptes).
 
 ecrire_document(O, Versions, doc(Id, Langue, Decls), c(ND0, NSD0, NDecl0, Cs0), c(ND, NSD, NDecl, Cs)) :-
     ligne_du_document(Id, Langue, Decls, Versions, Ligne, Statuts),
