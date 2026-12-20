@@ -379,3 +379,5 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 17/12 | G-8 : correctif du qualifier et test | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | — | PR #60 ; revue ciblée de l'orchestrateur sur le diff |
 | 17/12 | Campagne A : adjudication INV-X2 appliquée, KSA-2 | test-engineer | Sonnet 5.5 (rapport) | frontmatter | — | couche C scindée ; cas `f4_09` |
 | 17/12 | Campagne A, lot A7 : mesures | test-engineer | Sonnet 5.5 (frontmatter) | frontmatter | — | `docs/mesures/CAMPAGNE_A_1712.md` |
+| 20/12 | Banc comparatif du codage libre : profil des familles de c5 (E7) | data-operator | Haiku (rapport ; transcription non consultable) | frontmatter | — | `BANC_COMPARATIF_CODAGE_LIBRE.md` § 6.2 ; `etudes_2012/banc_comparatif/` |
+| 20/12 | Banc comparatif du codage libre : licences des lignes de base et travaux antérieurs | researcher | Sonnet (frontmatter ; transcription non consultable) | frontmatter | — | `docs/mesures/ETUDE_LIGNES_DE_BASE_2012.md` |
