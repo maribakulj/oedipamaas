@@ -40,12 +40,17 @@ emploi un code se prête, d'après sa forme. **Il n'est jamais un statut de vér
        verdict sous K⁻ (échéance passée : on ne commence plus de vérification, un appel commencé n'est jamais interrompu), ou aucun verdict sous K⁻.
     Si une preuve rendue est acceptée sous K⁻ (**preuve indépendante observée**), le code garde l'exploitabilité que donnent les autres règles. **L'unité
     est le code, non la preuve** : si une preuve rendue tient sous K⁻, le code reste exploitable même si une autre preuve rendue du même code ne tient que
-    par un alias réfuté ; la sortie ne marque pas cette autre preuve (aucun champ par preuve : le protocole reste 1.3). Sur un K sans alias réfuté, la garde
-    est sans effet ni coût et la sortie est identique octet pour octet.
+    par un alias réfuté ; la sortie ne marque pas cette autre preuve (aucun champ par preuve : le protocole reste 1.3). Sur un K valide (INV-K1) sans alias réfuté, la garde
+    est sans effet ni coût et la sortie est identique octet pour octet. Un K invalide (par exemple un `alias/2` sans fondement) lève son erreur
+    en calculant les alias réfutés, comme pour toute K invalide : le document est en erreur, aucun code n'est rendu exploitable, aucun repli. Un
+    `alias/2` (et l'interface) importé par K d'un autre module est traité comme défini dans K, comme le voient le noyau et le vérificateur ; seul
+    l'héritage de `user` ou de `system` (K simulé des tests de la traduction) est exclu.
     R, la liste des alias réfutés **pertinents** : ceux dont une extrémité est dans la composante d'alias quelconques (K complet) d'un identifiant
     candidat d'une preuve rendue du code (sur-approximation des candidats d'INC-5 et d'INC-6) ; triés, **sans troncature** : la relation en cause est
-    toujours visible. Si cet ensemble était vide alors que la garde s'applique (cela ne devrait pas arriver), R est la liste de tous les alias réfutés de K
-    et le texte se termine par « (liste non restreinte) ». Chaque élément : `alias(A,B) [fondement F] réfuté par distincts(A',B',Src) [fondement F']`,
+    toujours visible. Si cet ensemble est vide alors que K a des alias réfutés, R est la liste de tous les alias réfutés de K
+    et le texte se termine par « (liste non restreinte) ». Cela n'arrive pas pour la forme 1 (la relation en cause est toujours dans l'ensemble
+    pertinent). Cela arrive pour un code sans rapport avec les alias réfutés dont les verdicts sous K⁻ manquent (échéance passée, erreur sous K⁻,
+    appelant en `reglage/3` ou `/4`) : R est alors sans borne et le code est inexploitable (prudence). Chaque élément : `alias(A,B) [fondement F] réfuté par distincts(A',B',Src) [fondement F']`,
     F et F' étant les fondements de K, provenance comprise.
     **Ce que la raison n'affirme pas :** elle ne dit pas que toutes les preuves possibles sont contaminées, mais que **parmi les preuves rendues**
     aucune indépendante n'a été observée ; l'énumération des preuves n'est pas exhaustive, l'absence d'une preuve indépendante n'est pas établie (aucune

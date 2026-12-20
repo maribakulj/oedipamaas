@@ -140,9 +140,9 @@ défaut 9.**
       K (le vérificateur la rejette sous K⁻ pour la seule raison `incompatibilites`). Elle vient **avant** « clôture postulée » (elle reste visible
       avec les K à clôtures postulées). Le raccord : `oedipamaas.pl` note, pour chaque preuve sans hypothèse acceptée sous K quand K a des alias
       réfutés, un second verdict du vérificateur sous K⁻ (`verdict_preuve_moins/2`, hors de l'enveloppe des verdicts, sans écraser le verdict sous K,
-      soumis à l'échéance comme les autres : passée, `non_verifie` ; une erreur `error(_, _)` en construisant K⁻ ou sous K⁻ donne aussi `non_verifie`, avec un avertissement, jamais un document en erreur : ni `soft(_)` ni l'échéance dure ne sont rattrapés) ; `sortie_noyau:codes_vers_json/5` accepte `reglage(B, D, E, Vs, VsMoins)` en plus
+      soumis à l'échéance comme les autres : passée, `non_verifie` ; une erreur `error(_, _)` en construisant K⁻ ou sous K⁻ donne aussi `non_verifie`, avec un avertissement : jamais un document en erreur pour ces erreurs de construction de K⁻ et du vérificateur sous K⁻ ; ni `soft(_)` ni l'échéance dure ne sont rattrapés ; en revanche une K invalide (INV-K1, par exemple un `alias/2` sans fondement) lève son erreur dans le calcul des alias réfutés, comme pour toute K invalide : le document est en erreur, aucun code n'est rendu exploitable ; un `alias/2` importé par K d'un autre module est traité comme défini dans K) ; `sortie_noyau:codes_vers_json/5` accepte `reglage(B, D, E, Vs, VsMoins)` en plus
       de `reglage/3` et `/4` (VsMoins = []), et `exploitabilite/12` ajoute l'argument de qualification C_E (`/11` délègue avec `aucun`). Aucun champ
-      nouveau dans le protocole 1.3. Sur un K sans alias réfuté : aucun effet, sortie identique octet pour octet ;
+      nouveau dans le protocole 1.3. Sur un K valide (INV-K1) sans alias réfuté : aucun effet, sortie identique octet pour octet ;
     - **« clôture postulée »** : une preuve du code emploie un `exhaustif(_)` (de désignation ou lexical) fondé par un postulat. Les postulats
       d'inclusion, de `distincts` et d'`alias` n'y comptent pas. **Conséquence :** avec `--k-convention d30` (K historique), dont les clôtures
       sont déclarées par le postulat `convention:d30_inventaire_clos`, aucun code n'est exploitable (F-1 : pas de clôture générale

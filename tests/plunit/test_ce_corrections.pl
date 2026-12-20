@@ -6,7 +6,10 @@
         l'alias pertinent se trie après dix alias étrangers) ; si l'ensemble pertinent est vide, repli sur tous, dit dans le texte ;
       - K⁻ se construit aussi sur un module TEMPORAIRE de K (lu à l'exécution, aucune clause compilée ne le référence) ;
       - la commande est prudente quand K⁻ ne peut pas être construit ou quand le vérificateur sous K⁻ lève error(_, _) : verdict `non_verifie`, un avertissement,
-        qualification « vérification sans les alias réfutés incomplète », jamais un document en erreur ; ni soft(_) ni time_limit_exceeded ne sont rattrapés.
+        qualification « vérification sans les alias réfutés incomplète », jamais un document en erreur pour ces erreurs de construction de K⁻ ou du vérificateur
+        sous K⁻ ; ni soft(_) ni time_limit_exceeded ne sont rattrapés. Une K INVALIDE (INV-K1) lève son erreur dans alias_refutes/2 : le document est en erreur,
+        aucun code n'est exploitable (CE-1 de la contre-revue) ;
+      - un alias/2 (et l'interface de K) importé d'un autre module est traité comme défini dans K : même garde (CE-2 de la contre-revue).
 
     Les attendus sont écrits à la main d'après la spécification et la revue (jamais d'après une sortie du moteur).
     Aucune base, aucune donnée : des K de test en mémoire (tests/plunit/donnees_noyau04/t_harnais.pl), un index de requêtes écrit ici.  */
@@ -247,7 +250,7 @@ test(k_moins_non_constructible_est_non_verifie_avec_avertissement,
      [forall(member(Ex, [error(resource_error(memory), _), error(permission_error(reference, module, tmp), _), error(existence_error(procedure, x/0), _)]))]) :-
     document_en_panne(alias_refutes:k_sans_alias_refutes(_, _), Ex, VsM, J),
     assertion(VsM = [_-non_verifie]),
-    assertion(J.satisfaction.statut == "etabli"),                           % le document garde son code : jamais un document en erreur
+    assertion(J.satisfaction.statut == "etabli"),                           % le document garde son code : pas de document en erreur pour une panne de K⁻
     assertion(J.exploitabilite.exploitable == false),
     assertion(sub_string(J.exploitabilite.raison, 0, _, _, "alias réfuté : vérification sans les alias réfutés incomplète (0 sur 1 preuves examinées)")),
     assertion(sub_string(J.exploitabilite.raison, _, _, _, "alias(i_p,i_q)")),
@@ -281,3 +284,91 @@ test(un_terme_quelconque_n_est_pas_rattrape) :-
 un_k(Nom, M) :- atom_concat(m_c_, Nom, M), faits(Nom, Fs), reconstruire_k(M, Nom, complet, Fs).
 
 :- end_tests(commande_prudente).
+
+% ================================================================================================================================
+:- begin_tests(interface_importee_et_k_invalide, [setup(sauver_index), cleanup(retablir_index)]).
+% ================================================================================================================================
+% CE-2 de la contre-revue : un alias/2 (et l'interface de K) importé d'un autre module est traité comme défini dans K (c'est ce que voient le noyau
+% et le vérificateur) ; CE-1 : une K invalide (INV-K1) lève son erreur dans le calcul des alias réfutés, le document est en erreur, aucun code
+% n'est rendu exploitable. Attendus d'après SPEC_CE (§ 2 : « visible dans K ») et les décisions de l'orchestrateur du 20/12.
+
+interface_de_k([sens/4, concept/1, sous/2, inclus/2, exhaustif/1, fondement/2, perimetre/1, version/1, cle_de_nom/2, alias/2,
+                distincts_documentes/3, designe/3, distincts/3, retenu/3, lexique_partiel/1]).
+
+% K dont toute l'interface est importée de Base (les avertissements « not exported » de import/1 sont tus)
+importer_interface(Base, Imp) :-
+    interface_de_k(Is),
+    setup_call_cleanup(
+        asserta((user:message_hook(import_private(_, _), warning, _) :- true)),
+        forall(member(N/A, Is), Imp:import(Base:N/A)),
+        retractall(user:message_hook(import_private(_, _), warning, _))).
+
+% coder le témoin, puis la sortie JSON du code (les verdicts sous K et sous K⁻ sont ceux que l'enveloppe a notés)
+document_json(M, J, VsM) :-
+    donnees(inc6_direct, G, Q0), Q0 = requete(_, F),
+    ligne('N1', en, F, aucune, compilee, L), installer_index([L]),
+    oedipamaas:remettre_couts, oedipamaas:installer_verdicts,
+    setup_call_cleanup(
+        ( retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])) ),
+        (   coder(en, G, exhaustif, [k(M), normaliser(non), budget(100000)], R),
+            findall(H-V, oedipamaas:verdict_preuve(H, V), Vs),
+            findall(H-V, oedipamaas:verdict_preuve_moins(H, V), VsM) ),
+        ( oedipamaas:retirer_verdicts, retractall(codage:familles_justifiees(_)) )),
+    sortie_noyau:kctx_de(M, "normal", KC),
+    sortie_noyau:codes_vers_json(en, reglage(100000, 30000, [], Vs, VsM), R, KC, sortie(Js, _, _, _)),
+    Js = [J].
+
+test(ce2_alias_importe_est_vu_comme_local) :-
+    faits(inc6_direct, Fs), reconstruire_k(m_ce2_base, ce2b, complet, Fs),
+    importer_interface(m_ce2_base, m_ce2_imp),
+    assertion(predicate_property(m_ce2_imp:alias(_, _), imported_from(m_ce2_base))),
+    alias_refutes(m_ce2_base, Rb), alias_refutes(m_ce2_imp, Ri),
+    assertion(Rb = [refute(alias(i_p, i_q), _, distincts(i_p, i_q, src), _)]),
+    assertion(Ri == Rb),
+    assertion(k_sans_alias_refutes(m_ce2_imp, _)),
+    k_sans_alias_refutes(m_ce2_imp, Km),
+    findall(A-B, Km:alias(A, B), AsKm), assertion(AsKm == []),               % alias/2 filtré
+    findall(A-B, m_ce2_imp:alias(A, B), AsK), assertion(AsK == [i_p-i_q]),
+    forall(member(N/Ar, [designe/3, distincts/3, fondement/2, version/1, exhaustif/1, concept/1]),   % l'interface importée est déléguée
+           (   functor(H, N, Ar), findall(H, m_ce2_imp:H, Hs), findall(H, Km:H, HsM), assertion(Hs == HsM) )),
+    oublier_k_moins(m_ce2_imp), oublier_k_moins(m_ce2_base).
+
+test(ce2_document_marque_comme_le_meme_k_defini_localement) :-
+    faits(inc6_direct, Fs), reconstruire_k(m_ce2_base2, ce2c, complet, Fs),
+    importer_interface(m_ce2_base2, m_ce2_imp2),
+    document_json(m_ce2_imp2, J, VsM),
+    assertion(VsM = [_-rejete([incompatibilites])]),                         % le verdict sous K⁻ est noté : la garde est active
+    assertion(J.satisfaction.statut == "etabli"),
+    assertion(J.exploitabilite.exploitable == false),                        % inexploitable, raison C_E
+    assertion(sub_string(J.exploitabilite.raison, 0, _, _, "alias réfuté : aucune des 1 preuves rendues ne tient sans les alias réfutés")),
+    assertion(sub_string(J.exploitabilite.raison, _, _, _, "alias(i_p,i_q)")),
+    document_json(m_ce2_base2, JL, _),
+    assertion(J.exploitabilite.raison == JL.exploitabilite.raison),
+    oublier_k_moins(m_ce2_imp2), oublier_k_moins(m_ce2_base2).
+
+% un K qui n'a aucun alias/2 propre (hérité de user ou de system) n'a toujours aucun alias réfuté
+test(k_sans_alias_propre_reste_sans_alias_refute) :-
+    atom_concat(m_c_, sans_alias, M),
+    clos(en, 'DAVID', [i_x], Fs), reconstruire_k(M, sans_alias, complet, Fs),
+    alias_refutes(M, Rs), assertion(Rs == []),
+    assertion(\+ k_sans_alias_refutes(M, _)),
+    alias_refutes(un_module_inexistant, Rs2), assertion(Rs2 == []),
+    alias_refutes(none, Rs3), assertion(Rs3 == []).
+
+% CE-1 : un alias étranger SANS fondement (INV-K1 violé) : le noyau ne le lit pas ; le calcul des alias réfutés lève l'erreur, comme pour toute K
+% invalide : le document est en erreur, aucun code n'est rendu exploitable, aucun repli
+test(ce1_k_invalide_alias_sans_fondement_le_document_est_en_erreur) :-
+    faits(inc6_direct, Fs), reconstruire_k(m_ce1, ce1, complet, Fs),
+    assertz(m_ce1:alias(e_1, e_2)),                                          % aucun fondement/2 pour ce fait
+    satisfaction:oublier_tables,
+    donnees(inc6_direct, G, Q),
+    satisfaction:satisfaire(m_ce1, G, Q, [langue_requete(en)], resultat(St, _, _)),
+    assertion(St == etablie),                                                % le noyau seul ne lit pas cet alias
+    catch(alias_refutes(m_ce1, _), E0, true),
+    assertion(E0 = error(fondement_absent(alias(e_1, e_2)), _)),
+    catch(( document_json(m_ce1, J, _), Resultat = json(J) ), E, Resultat = erreur(E)),
+    assertion(Resultat = erreur(error(fondement_absent(alias(e_1, e_2)), _))),
+    assertion(\+ nb_current(verdict_moins_en_cours, true)),                  % rien ne reste actif après l'erreur
+    oublier_k_moins(m_ce1).
+
+:- end_tests(interface_importee_et_k_invalide).

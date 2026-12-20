@@ -18,7 +18,9 @@
     alias_refutes(+K, -Rs)
         Rs : liste triée de refute(alias(A, B), FondA, distincts(X, Y, Src), FondD) ; FondA, FondD : les fondements de K (provenance
         comprise) ; distincts(X, Y, Src) : le plus petit fait distincts/3 certain, tel que K le porte, entre les classes d'alias
-        certains de A et de B, de source Src. [] si K n'a aucun alias réfuté (ou aucun alias/2 défini, ou K == none). Le résultat est
+        certains de A et de B, de source Src. [] si K n'a aucun alias réfuté (ou aucun alias/2 visible dans K, défini ou importé, ou K == none).
+        Un K INVALIDE lève son erreur, comme partout (alias sans fondement : fondement_absent, INV-K1 ; fondement_multiple) : aucun repli, le
+        document est en erreur et aucun code n'est rendu exploitable ; « sortie identique sans alias réfuté » vaut pour un K valide. Le résultat est
         mémoïsé par K et par la signature de K (satisfaction:signature_de_k/2) : une modification de K le recalcule.
     k_sans_alias_refutes(+K, -Kmoins)
         Construit (ou retrouve, mémoïsé par K, par l'empreinte de Rs et par la signature de K) le module K⁻ de K. ÉCHOUE si K n'a
@@ -33,7 +35,10 @@
         candidat d'une preuve de Preuves (SPEC_CE, § 3 ; décision de l'orchestrateur du 20/12). Les candidats d'une preuve : ses sous-termes
         atomiques (clés des noms, individus des chaînes citées) et les individus que K:designe(_, C, I) donne pour ces clés C : une
         sur-approximation des candidats d'INC-5/INC-6 (jamais moins). Restreint = oui. Si cet ensemble est vide alors que K a des alias
-        réfutés (la garde s'applique : cela ne devrait pas arriver), Rs = tous les alias réfutés de K et Restreint = non : le texte le dit.
+        réfutés, Rs = tous les alias réfutés de K et Restreint = non : le texte le dit (« (liste non restreinte) »). Cela n'arrive pas pour
+        un code qui dépend d'un alias réfuté (forme 1 : la relation en cause est toujours dans l'ensemble pertinent). Cela arrive pour un
+        code sans rapport avec les alias réfutés dont les verdicts sous K⁻ manquent (échéance passée, erreur sous K⁻, appelant en reglage/3
+        ou /4 : CE-3 de la contre-revue) : R est alors la liste de tous les alias réfutés de K, sans borne.
     texte_alias_refutes(+Rs, -Texte)
         Le rendu de R : chaque élément « alias(A,B) [fondement F] réfuté par distincts(A',B',Src) [fondement F'] », séparés par « ; »,
         triés, SANS troncature (la relation en cause reste toujours visible, E1). Rs vide : domain_error.
@@ -65,12 +70,26 @@
 :- dynamic rs_memo/3.            % rs_memo(K, Signature, Rs)
 :- dynamic kmoins_memo/4.        % kmoins_memo(K, Kmoins, Signature, EmpreinteRs)
 
-% un K qui définit alias/2 DANS son module : K == none (la version seule, sans module), un module sans alias/2 et un nom de module qui
-% n'hérite d'alias/2 que de `user` (un K simulé : kctx(k_essai, ...) des tests de la traduction) n'ont aucun alias réfuté
+% un K qui voit alias/2 comme prédicat de K : K == none (la version seule, sans module), un module sans alias/2 et un nom de module qui
+% n'hérite d'alias/2 que de `user` ou de `system` (un K simulé : kctx(k_essai, ...) des tests de la traduction) n'ont aucun alias réfuté.
+% Un alias/2 (et toute l'interface) IMPORTÉ par K d'un autre module compte comme défini dans K : c'est ce que voient le noyau et le
+% vérificateur (K:H, predicate_property(K:H, defined)) ; seul l'héritage de `user` ou de `system` est exclu (CE-2 de la contre-revue).
 k_a_des_alias(K) :-
     K \== none, atom(K), current_module(K),
     predicate_property(K:alias(_, _), defined), \+ predicate_property(K:alias(_, _), built_in),
-    \+ predicate_property(K:alias(_, _), imported_from(_)).
+    \+ herite_de_user_ou_system(K, alias(_, _)).
+
+% H est HÉRITÉ par K de `user` ou de `system` (le module par défaut de K) : K le résout par ce chemin sans le définir ni l'importer lui-même.
+% SWI-Prolog ne le distingue pas d'un import explicite par une propriété (imported_from/1 rend le module d'origine, non `user`) : on
+% compare donc la définition vue par K à celle que voient `user` et `system` (même module d'implémentation). Limite : un K qui importerait
+% EXPLICITEMENT un prédicat que `user` importe aussi, du même module, est tenu pour héritier (aucun K de production ne le fait).
+herite_de_user_ou_system(K, H) :-
+    predicate_property(K:H, implementation_module(M)),
+    M \== K,
+    (   memberchk(M, [user, system])
+    ->  true
+    ;   K \== user, predicate_property(user:H, implementation_module(M))
+    ).
 
 alias_refutes(K, Rs) :-
     must_be(atom, K),
@@ -118,15 +137,15 @@ k_sans_alias_refutes(K, Kmoins) :-
         retractall(kmoins_memo(K, _, _, _)), assertz(kmoins_memo(K, Kmoins, Sig, Emp))
     ).
 
-% le module K⁻ : chaque prédicat défini dans K (hors importés) est un prédicat dynamique de K⁻ dont l'unique clause délègue à K ; alias/2
+% le module K⁻ : chaque prédicat défini dans K (importé d'un autre module compris, hors héritage de `user`/`system`) est un prédicat dynamique de K⁻ dont l'unique clause délègue à K ; alias/2
 % délègue en retirant les alias réfutés. K est lu à l'exécution ('$origine'(K0), K0:H) : un module temporaire ne peut pas être référencé
 % par une clause compilée (permission_error(reference, module, _)). Un K⁻ déjà là (K modifié) est vidé puis refait : ses clauses neuves
 % changent sa signature (satisfaction:signature_de_k/2), donc invalident ses tables.
 construire_k_moins(K, Km, Rs) :-
     k_a_des_alias(K),
     vider_module(Km),
-    findall(N/A, ( current_predicate(_, K:H), \+ predicate_property(K:H, imported_from(_)),
-                   predicate_property(K:H, defined), functor(H, N, A), N/A \== alias/2 ),
+    findall(N/A, ( current_predicate(_, K:H), predicate_property(K:H, defined), \+ herite_de_user_ou_system(K, H),
+                   functor(H, N, A), N/A \== alias/2 ),
             Ps0),
     sort(Ps0, Ps),
     dynamic(Km:'$origine'/1), dynamic(Km:alias/2), dynamic(Km:'$alias_refute'/2),
