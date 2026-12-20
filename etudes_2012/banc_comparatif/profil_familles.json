@@ -1,0 +1,5818 @@
+{
+  "controles": {
+    "concordance_comptes": true,
+    "dans_E7_pas_population": 0,
+    "dans_population_pas_E7": 0,
+    "doublons_E7": 0,
+    "doublons_population_E7": 0,
+    "ensembles_identiques": true,
+    "etats_E7_couples": 75945,
+    "population_signature_dernier_1": 75945,
+    "population_total": 76110
+  },
+  "controles_jugés": {
+    "elements_cle": 333,
+    "erreurs": [],
+    "hors_E7_en": 0,
+    "hors_E7_fr": 50,
+    "hors_E7_total": 50,
+    "incoherences_a_c_cle_vs_population": 0,
+    "jugés_en_E7_en": 98,
+    "jugés_en_E7_fr": 185,
+    "jugés_en_E7_total": 283,
+    "references": 333
+  },
+  "langues": {
+    "en": {
+      "controle_total_familles": true,
+      "couples_E7": 5413,
+      "familles": {
+        "N1": {
+          "1": {
+            "a_pref_rang_null": 24,
+            "avec_marqueur": 18,
+            "couples": 565,
+            "libelle": "Religion and Magic",
+            "part_a_pref_rang_vrai": 0.3646,
+            "part_vue_c": 0.1363,
+            "textes_distincts": 100
+          },
+          "2": {
+            "a_pref_rang_null": 6,
+            "avec_marqueur": 17,
+            "couples": 529,
+            "libelle": "Nature",
+            "part_a_pref_rang_vrai": 0.3233,
+            "part_vue_c": 0.087,
+            "textes_distincts": 85
+          },
+          "3": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1170,
+            "libelle": "Human Being, Man in General",
+            "part_a_pref_rang_vrai": 0.2923,
+            "part_vue_c": 0.0855,
+            "textes_distincts": 96
+          },
+          "4": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 58,
+            "couples": 2728,
+            "libelle": "Society, Civilization, Culture",
+            "part_a_pref_rang_vrai": 0.2507,
+            "part_vue_c": 0.0891,
+            "textes_distincts": 100
+          },
+          "6": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "History",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 10
+          },
+          "7": {
+            "a_pref_rang_null": 21,
+            "avec_marqueur": 13,
+            "couples": 301,
+            "libelle": "Bible",
+            "part_a_pref_rang_vrai": 0.2924,
+            "part_vue_c": 0.2392,
+            "textes_distincts": 97
+          },
+          "8": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 1,
+            "couples": 2,
+            "libelle": "Literature",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.5,
+            "textes_distincts": 1
+          },
+          "9": {
+            "a_pref_rang_null": 20,
+            "avec_marqueur": 4,
+            "couples": 108,
+            "libelle": "Classical Mythology and Ancient History",
+            "part_a_pref_rang_vrai": 0.1296,
+            "part_vue_c": 0.1944,
+            "textes_distincts": 69
+          }
+        },
+        "N2": {
+          "11": {
+            "a_pref_rang_null": 23,
+            "avec_marqueur": 17,
+            "couples": 467,
+            "libelle": "Christian religion",
+            "part_a_pref_rang_vrai": 0.4133,
+            "part_vue_c": 0.1585,
+            "textes_distincts": 100
+          },
+          "12": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 34,
+            "libelle": "non-Christian religions (including institutions, customs and antiquities)",
+            "part_a_pref_rang_vrai": 0.1471,
+            "part_vue_c": 0.0,
+            "textes_distincts": 16
+          },
+          "13": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 1,
+            "couples": 51,
+            "libelle": "magic, supernaturalism, occultism",
+            "part_a_pref_rang_vrai": 0.1569,
+            "part_vue_c": 0.0588,
+            "textes_distincts": 30
+          },
+          "14": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 13,
+            "libelle": "astrology",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 13
+          },
+          "21": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 20,
+            "libelle": "the four elements, and ether, the fifth element",
+            "part_a_pref_rang_vrai": 0.45,
+            "part_vue_c": 0.0,
+            "textes_distincts": 17
+          },
+          "22": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 4,
+            "couples": 123,
+            "libelle": "natural phenomena",
+            "part_a_pref_rang_vrai": 0.1057,
+            "part_vue_c": 0.0081,
+            "textes_distincts": 50
+          },
+          "23": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 23,
+            "libelle": "time",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 11
+          },
+          "24": {
+            "a_pref_rang_null": 6,
+            "avec_marqueur": 0,
+            "couples": 65,
+            "libelle": "the heavens (celestial bodies)",
+            "part_a_pref_rang_vrai": 0.4308,
+            "part_vue_c": 0.3077,
+            "textes_distincts": 13
+          },
+          "25": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 13,
+            "couples": 289,
+            "libelle": "earth, world as celestial body",
+            "part_a_pref_rang_vrai": 0.4048,
+            "part_vue_c": 0.083,
+            "textes_distincts": 67
+          },
+          "26": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 9,
+            "libelle": "meteorological phenomena",
+            "part_a_pref_rang_vrai": 0.4444,
+            "part_vue_c": 0.1111,
+            "textes_distincts": 7
+          },
+          "31": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 754,
+            "libelle": "man in a general biological sense",
+            "part_a_pref_rang_vrai": 0.2878,
+            "part_vue_c": 0.1101,
+            "textes_distincts": 94
+          },
+          "32": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 281,
+            "libelle": "human types; peoples and nationalities",
+            "part_a_pref_rang_vrai": 0.3096,
+            "part_vue_c": 0.0107,
+            "textes_distincts": 80
+          },
+          "33": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 71,
+            "libelle": "relations between individual persons",
+            "part_a_pref_rang_vrai": 0.1549,
+            "part_vue_c": 0.0141,
+            "textes_distincts": 22
+          },
+          "34": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 64,
+            "libelle": "man and animal",
+            "part_a_pref_rang_vrai": 0.4219,
+            "part_vue_c": 0.2031,
+            "textes_distincts": 41
+          },
+          "41": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 11,
+            "couples": 469,
+            "libelle": "material aspects of daily life",
+            "part_a_pref_rang_vrai": 0.3561,
+            "part_vue_c": 0.1684,
+            "textes_distincts": 92
+          },
+          "42": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 213,
+            "libelle": "family, descendance",
+            "part_a_pref_rang_vrai": 0.2958,
+            "part_vue_c": 0.2066,
+            "textes_distincts": 78
+          },
+          "43": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 1,
+            "couples": 164,
+            "libelle": "recreation, amusement",
+            "part_a_pref_rang_vrai": 0.2866,
+            "part_vue_c": 0.122,
+            "textes_distincts": 66
+          },
+          "44": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 3,
+            "couples": 219,
+            "libelle": "state; law; political life",
+            "part_a_pref_rang_vrai": 0.2603,
+            "part_vue_c": 0.0731,
+            "textes_distincts": 82
+          },
+          "45": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 9,
+            "couples": 287,
+            "libelle": "warfare; military affairs",
+            "part_a_pref_rang_vrai": 0.1847,
+            "part_vue_c": 0.0557,
+            "textes_distincts": 83
+          },
+          "46": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 449,
+            "libelle": "social and economic life, transport and communication",
+            "part_a_pref_rang_vrai": 0.2272,
+            "part_vue_c": 0.0468,
+            "textes_distincts": 96
+          },
+          "47": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 12,
+            "couples": 169,
+            "libelle": "crafts and industries",
+            "part_a_pref_rang_vrai": 0.1953,
+            "part_vue_c": 0.0769,
+            "textes_distincts": 69
+          },
+          "48": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 285,
+            "libelle": "art",
+            "part_a_pref_rang_vrai": 0.2632,
+            "part_vue_c": 0.0596,
+            "textes_distincts": 72
+          },
+          "49": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 22,
+            "couples": 473,
+            "libelle": "education, science and learning",
+            "part_a_pref_rang_vrai": 0.1839,
+            "part_vue_c": 0.0359,
+            "textes_distincts": 97
+          },
+          "61": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "historical events and situations; historical persons",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 10
+          },
+          "71": {
+            "a_pref_rang_null": 10,
+            "avec_marqueur": 0,
+            "couples": 134,
+            "libelle": "Old Testament",
+            "part_a_pref_rang_vrai": 0.2985,
+            "part_vue_c": 0.2761,
+            "textes_distincts": 81
+          },
+          "73": {
+            "a_pref_rang_null": 11,
+            "avec_marqueur": 13,
+            "couples": 167,
+            "libelle": "New Testament",
+            "part_a_pref_rang_vrai": 0.2874,
+            "part_vue_c": 0.2096,
+            "textes_distincts": 75
+          },
+          "82": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 1,
+            "couples": 2,
+            "libelle": "literary characters and objects",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.5,
+            "textes_distincts": 1
+          },
+          "92": {
+            "a_pref_rang_null": 16,
+            "avec_marqueur": 0,
+            "couples": 35,
+            "libelle": "gods ~ classical mythology",
+            "part_a_pref_rang_vrai": 0.1429,
+            "part_vue_c": 0.4571,
+            "textes_distincts": 20
+          },
+          "94": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "the Greek heroic legends (I)",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.2,
+            "textes_distincts": 3
+          },
+          "96": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 2,
+            "couples": 3,
+            "libelle": "Roman gods and legends",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.6667,
+            "textes_distincts": 2
+          },
+          "97": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "metamorphoses ~ classical mythology",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "98": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 2,
+            "couples": 63,
+            "libelle": "classical history",
+            "part_a_pref_rang_vrai": 0.127,
+            "part_vue_c": 0.0317,
+            "textes_distincts": 62
+          }
+        },
+        "N3": {
+          "11C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "God the Father",
+            "part_a_pref_rang_vrai": 0.25,
+            "part_vue_c": 0.25,
+            "textes_distincts": 4
+          },
+          "11D": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 75,
+            "libelle": "Christ",
+            "part_a_pref_rang_vrai": 0.5333,
+            "part_vue_c": 0.16,
+            "textes_distincts": 43
+          },
+          "11F": {
+            "a_pref_rang_null": 5,
+            "avec_marqueur": 0,
+            "couples": 20,
+            "libelle": "the Virgin Mary",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.25,
+            "textes_distincts": 15
+          },
+          "11G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 7,
+            "libelle": "angels",
+            "part_a_pref_rang_vrai": 0.1429,
+            "part_vue_c": 0.1429,
+            "textes_distincts": 7
+          },
+          "11H": {
+            "a_pref_rang_null": 12,
+            "avec_marqueur": 12,
+            "couples": 16,
+            "libelle": "saints",
+            "part_a_pref_rang_vrai": 0.25,
+            "part_vue_c": 1.0,
+            "textes_distincts": 12
+          },
+          "11I": {
+            "a_pref_rang_null": 5,
+            "avec_marqueur": 5,
+            "couples": 15,
+            "libelle": "prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)",
+            "part_a_pref_rang_vrai": 0.5333,
+            "part_vue_c": 0.8667,
+            "textes_distincts": 9
+          },
+          "11K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "devil(s) and demons",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "11L": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "Christian doctrine",
+            "part_a_pref_rang_vrai": 0.3333,
+            "part_vue_c": 0.0,
+            "textes_distincts": 3
+          },
+          "11M": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "'Sapientia' and the Seven Virtues, i.e. the Three Theological and the Four Cardinal Virtues",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 2
+          },
+          "11N": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "Vice, and the Seven Deadly Sins",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "11P": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 147,
+            "libelle": "the Church (as institution)",
+            "part_a_pref_rang_vrai": 0.4422,
+            "part_vue_c": 0.0272,
+            "textes_distincts": 35
+          },
+          "11Q": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 173,
+            "libelle": "the worship of God",
+            "part_a_pref_rang_vrai": 0.3988,
+            "part_vue_c": 0.1098,
+            "textes_distincts": 100
+          },
+          "11S": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "heaven, celestial paradise, New Earth",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 0.5,
+            "textes_distincts": 2
+          },
+          "12A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 16,
+            "libelle": "Jewish religion and culture",
+            "part_a_pref_rang_vrai": 0.25,
+            "part_vue_c": 0.0,
+            "textes_distincts": 8
+          },
+          "12B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "non-Christian religions and cults (in general)",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "12E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 7,
+            "libelle": "Greek religion (including Minoan and Mycenaean culture)",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 7
+          },
+          "12F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 7,
+            "libelle": "Roman religion (including Etruscan religion)",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 7
+          },
+          "12I": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "Islam, Mohammedanism",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 3
+          },
+          "13A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 46,
+            "libelle": "general phenomena ~ magic and supernaturalism (spirits, ghosts, etc.)",
+            "part_a_pref_rang_vrai": 0.1087,
+            "part_vue_c": 0.0217,
+            "textes_distincts": 27
+          },
+          "13B": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 1,
+            "couples": 2,
+            "libelle": "witchcraft, sorcery",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.5,
+            "textes_distincts": 2
+          },
+          "13D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "enchantment (evil eye, transformation, healings, etc.)",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 0.3333,
+            "textes_distincts": 3
+          },
+          "14C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 13,
+            "libelle": "astrological signs and symbols",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 13
+          },
+          "21A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "air (one of the four elements)",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "21B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 8,
+            "libelle": "earth (one of the four elements)",
+            "part_a_pref_rang_vrai": 0.625,
+            "part_vue_c": 0.0,
+            "textes_distincts": 8
+          },
+          "21D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 7,
+            "libelle": "water (one of the four elements)",
+            "part_a_pref_rang_vrai": 0.5714,
+            "part_vue_c": 0.0,
+            "textes_distincts": 7
+          },
+          "22A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 102,
+            "libelle": "matter",
+            "part_a_pref_rang_vrai": 0.098,
+            "part_vue_c": 0.0,
+            "textes_distincts": 48
+          },
+          "22C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 4,
+            "couples": 18,
+            "libelle": "light",
+            "part_a_pref_rang_vrai": 0.0556,
+            "part_vue_c": 0.0556,
+            "textes_distincts": 12
+          },
+          "22D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "sound",
+            "part_a_pref_rang_vrai": 0.6667,
+            "part_vue_c": 0.0,
+            "textes_distincts": 3
+          },
+          "23B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 9,
+            "libelle": "period of more than one year",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "23E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "seasons of the year represented by scenes showing human activities, usually in a landscape",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "23H": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "seasons of the year represented by concepts other than personifications, human activities, landscapes, or still lifes of flowers and/or fruits (e.g. biblical scenes)",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "23K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 11,
+            "libelle": "the twelve months represented by scenes showing human activities, usually in a landscape; so-called 'labours of the months'",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "23U": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "chronology",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "24": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "the heavens (celestial bodies)",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 3
+          },
+          "24C": {
+            "a_pref_rang_null": 6,
+            "avec_marqueur": 0,
+            "couples": 62,
+            "libelle": "planets (except the earth)",
+            "part_a_pref_rang_vrai": 0.4516,
+            "part_vue_c": 0.3226,
+            "textes_distincts": 10
+          },
+          "25A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 9,
+            "libelle": "maps, atlases",
+            "part_a_pref_rang_vrai": 0.2222,
+            "part_vue_c": 0.2222,
+            "textes_distincts": 8
+          },
+          "25C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "geological phenomena",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 4
+          },
+          "25D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 1,
+            "couples": 34,
+            "libelle": "rock types; minerals and metals; soil types",
+            "part_a_pref_rang_vrai": 0.2647,
+            "part_vue_c": 0.0294,
+            "textes_distincts": 26
+          },
+          "25F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 4,
+            "couples": 87,
+            "libelle": "animals",
+            "part_a_pref_rang_vrai": 0.2989,
+            "part_vue_c": 0.0345,
+            "textes_distincts": 25
+          },
+          "25G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 8,
+            "couples": 63,
+            "libelle": "plants; vegetation",
+            "part_a_pref_rang_vrai": 0.6825,
+            "part_vue_c": 0.1111,
+            "textes_distincts": 15
+          },
+          "25H": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 48,
+            "libelle": "landscapes",
+            "part_a_pref_rang_vrai": 0.375,
+            "part_vue_c": 0.1667,
+            "textes_distincts": 26
+          },
+          "25I": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 40,
+            "libelle": "city-view, and landscape with man-made constructions",
+            "part_a_pref_rang_vrai": 0.425,
+            "part_vue_c": 0.025,
+            "textes_distincts": 27
+          },
+          "25K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "landscapes in the non-temperate zone, exotic landscapes",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.5,
+            "textes_distincts": 3
+          },
+          "26A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "clouds",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 2
+          },
+          "26B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "rain",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "26C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "winds",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "26D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "frost, freezing weather",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "31A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 478,
+            "libelle": "the (nude) human figure; 'Corpo humano' (Ripa)",
+            "part_a_pref_rang_vrai": 0.249,
+            "part_vue_c": 0.1569,
+            "textes_distincts": 87
+          },
+          "31B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 32,
+            "libelle": "mind, spirit",
+            "part_a_pref_rang_vrai": 0.2812,
+            "part_vue_c": 0.0312,
+            "textes_distincts": 21
+          },
+          "31D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 130,
+            "libelle": "human life and its ages (young, adult, old, etc.)",
+            "part_a_pref_rang_vrai": 0.4385,
+            "part_vue_c": 0.0308,
+            "textes_distincts": 76
+          },
+          "31E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "death of human being",
+            "part_a_pref_rang_vrai": 0.6667,
+            "part_vue_c": 0.6667,
+            "textes_distincts": 3
+          },
+          "31F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 29,
+            "libelle": "symbols and personifications of Death",
+            "part_a_pref_rang_vrai": 0.069,
+            "part_vue_c": 0.0345,
+            "textes_distincts": 25
+          },
+          "31G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 82,
+            "libelle": "the soul",
+            "part_a_pref_rang_vrai": 0.3415,
+            "part_vue_c": 0.0,
+            "textes_distincts": 76
+          },
+          "32A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 13,
+            "libelle": "human types",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 13
+          },
+          "32B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 268,
+            "libelle": "peoples; ethnic groups; nationalities",
+            "part_a_pref_rang_vrai": 0.3246,
+            "part_vue_c": 0.0112,
+            "textes_distincts": 78
+          },
+          "33A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "non-aggressive relationships",
+            "part_a_pref_rang_vrai": 0.6,
+            "part_vue_c": 0.2,
+            "textes_distincts": 5
+          },
+          "33B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "aggressive relationships, enmity, animosity",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 4
+          },
+          "33C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 62,
+            "libelle": "relations between the sexes",
+            "part_a_pref_rang_vrai": 0.129,
+            "part_vue_c": 0.0,
+            "textes_distincts": 16
+          },
+          "34B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "domestic animals, kept in and outside the house",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.3,
+            "textes_distincts": 8
+          },
+          "34C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "protection of animals",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "34D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 16,
+            "libelle": "control and eradication of injurious animals",
+            "part_a_pref_rang_vrai": 0.25,
+            "part_vue_c": 0.0,
+            "textes_distincts": 8
+          },
+          "34F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 33,
+            "libelle": "man and (wild) animal",
+            "part_a_pref_rang_vrai": 0.5152,
+            "part_vue_c": 0.303,
+            "textes_distincts": 33
+          },
+          "41A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 300,
+            "libelle": "housing",
+            "part_a_pref_rang_vrai": 0.3933,
+            "part_vue_c": 0.1733,
+            "textes_distincts": 89
+          },
+          "41B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 2,
+            "couples": 5,
+            "libelle": "heating, lighting, ventilating",
+            "part_a_pref_rang_vrai": 0.8,
+            "part_vue_c": 0.6,
+            "textes_distincts": 5
+          },
+          "41C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 3,
+            "couples": 73,
+            "libelle": "nutrition, nourishment",
+            "part_a_pref_rang_vrai": 0.1644,
+            "part_vue_c": 0.1233,
+            "textes_distincts": 31
+          },
+          "41D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 6,
+            "couples": 91,
+            "libelle": "fashion, clothing",
+            "part_a_pref_rang_vrai": 0.3626,
+            "part_vue_c": 0.1648,
+            "textes_distincts": 42
+          },
+          "42A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 41,
+            "libelle": "procreation, birth and (early) youth",
+            "part_a_pref_rang_vrai": 0.0976,
+            "part_vue_c": 0.0488,
+            "textes_distincts": 33
+          },
+          "42B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 70,
+            "libelle": "parents with their children",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.3857,
+            "textes_distincts": 45
+          },
+          "42D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "betrothal and marriage",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.5,
+            "textes_distincts": 2
+          },
+          "42E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 35,
+            "libelle": "burial rites",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.1143,
+            "textes_distincts": 28
+          },
+          "42F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 31,
+            "libelle": "household management; housewife at work",
+            "part_a_pref_rang_vrai": 0.129,
+            "part_vue_c": 0.0,
+            "textes_distincts": 30
+          },
+          "42G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 29,
+            "libelle": "family, relationship, descent",
+            "part_a_pref_rang_vrai": 0.3793,
+            "part_vue_c": 0.3103,
+            "textes_distincts": 18
+          },
+          "42Z": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "exotic and non-monogamous family forms",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.2,
+            "textes_distincts": 5
+          },
+          "43A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 20,
+            "libelle": "festivities",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.1,
+            "textes_distincts": 19
+          },
+          "43B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 40,
+            "libelle": "recreation",
+            "part_a_pref_rang_vrai": 0.175,
+            "part_vue_c": 0.0,
+            "textes_distincts": 35
+          },
+          "43C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 1,
+            "couples": 104,
+            "libelle": "sports, games and physical performances",
+            "part_a_pref_rang_vrai": 0.3462,
+            "part_vue_c": 0.1731,
+            "textes_distincts": 52
+          },
+          "44A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 77,
+            "libelle": "symbols of the state (in general)",
+            "part_a_pref_rang_vrai": 0.1429,
+            "part_vue_c": 0.0,
+            "textes_distincts": 62
+          },
+          "44B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 52,
+            "libelle": "government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)",
+            "part_a_pref_rang_vrai": 0.4808,
+            "part_vue_c": 0.2692,
+            "textes_distincts": 35
+          },
+          "44C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "the citizen and his rights",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 3
+          },
+          "44D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 21,
+            "libelle": "administrative bodies",
+            "part_a_pref_rang_vrai": 0.2857,
+            "part_vue_c": 0.0,
+            "textes_distincts": 20
+          },
+          "44E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "government services, public services",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "44F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 19,
+            "libelle": "revolution, revolt",
+            "part_a_pref_rang_vrai": 0.2632,
+            "part_vue_c": 0.0,
+            "textes_distincts": 18
+          },
+          "44G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 3,
+            "couples": 46,
+            "libelle": "law and jurisprudence",
+            "part_a_pref_rang_vrai": 0.2174,
+            "part_vue_c": 0.0435,
+            "textes_distincts": 35
+          },
+          "45B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 17,
+            "libelle": "the soldier; the soldier's life",
+            "part_a_pref_rang_vrai": 0.2941,
+            "part_vue_c": 0.1176,
+            "textes_distincts": 15
+          },
+          "45C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 9,
+            "couples": 103,
+            "libelle": "(military) equipment and supply",
+            "part_a_pref_rang_vrai": 0.165,
+            "part_vue_c": 0.0583,
+            "textes_distincts": 52
+          },
+          "45D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 26,
+            "libelle": "insignia; division of armed forces; ranks",
+            "part_a_pref_rang_vrai": 0.5385,
+            "part_vue_c": 0.2692,
+            "textes_distincts": 16
+          },
+          "45E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 120,
+            "libelle": "communication and transport",
+            "part_a_pref_rang_vrai": 0.1,
+            "part_vue_c": 0.0,
+            "textes_distincts": 59
+          },
+          "45G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 12,
+            "libelle": "defensive measures (military)",
+            "part_a_pref_rang_vrai": 0.3333,
+            "part_vue_c": 0.0,
+            "textes_distincts": 11
+          },
+          "45H": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "battle, fighting in general",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "45K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "siege, position war",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 4
+          },
+          "45M": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "non-combatants ~ war",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.5,
+            "textes_distincts": 2
+          },
+          "46A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 197,
+            "libelle": "communal life",
+            "part_a_pref_rang_vrai": 0.2081,
+            "part_vue_c": 0.0203,
+            "textes_distincts": 84
+          },
+          "46B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 37,
+            "libelle": "trade, commerce and finance",
+            "part_a_pref_rang_vrai": 0.1892,
+            "part_vue_c": 0.1351,
+            "textes_distincts": 24
+          },
+          "46C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 175,
+            "libelle": "traffic and transport",
+            "part_a_pref_rang_vrai": 0.2457,
+            "part_vue_c": 0.0629,
+            "textes_distincts": 76
+          },
+          "46D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 9,
+            "libelle": "press, journalism",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "46E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 31,
+            "libelle": "post, telegraph and telephone; means of communication",
+            "part_a_pref_rang_vrai": 0.3548,
+            "part_vue_c": 0.0323,
+            "textes_distincts": 21
+          },
+          "47A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "industrial structures",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.5,
+            "textes_distincts": 2
+          },
+          "47B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 8,
+            "libelle": "handicrafts and industries",
+            "part_a_pref_rang_vrai": 0.25,
+            "part_vue_c": 0.25,
+            "textes_distincts": 4
+          },
+          "47C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 25,
+            "libelle": "industrial processes, handling of materials",
+            "part_a_pref_rang_vrai": 0.08,
+            "part_vue_c": 0.04,
+            "textes_distincts": 20
+          },
+          "47D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 10,
+            "couples": 28,
+            "libelle": "machines; parts of machines; tools and appliances",
+            "part_a_pref_rang_vrai": 0.25,
+            "part_vue_c": 0.1071,
+            "textes_distincts": 17
+          },
+          "47E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "organization of craft and industry",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 4
+          },
+          "47F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 20,
+            "libelle": "before and after production",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 17
+          },
+          "47G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 29,
+            "libelle": "building activities",
+            "part_a_pref_rang_vrai": 0.2069,
+            "part_vue_c": 0.0,
+            "textes_distincts": 28
+          },
+          "47H": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 1,
+            "couples": 15,
+            "libelle": "textile industry and clothing industry",
+            "part_a_pref_rang_vrai": 0.4,
+            "part_vue_c": 0.0667,
+            "textes_distincts": 13
+          },
+          "47I": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 1,
+            "couples": 38,
+            "libelle": "agriculture, cattle-breeding, horticulture, flowerculture, etc.",
+            "part_a_pref_rang_vrai": 0.2368,
+            "part_vue_c": 0.1316,
+            "textes_distincts": 30
+          },
+          "48A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 66,
+            "libelle": "art and the public; styles and ornaments",
+            "part_a_pref_rang_vrai": 0.1515,
+            "part_vue_c": 0.0,
+            "textes_distincts": 32
+          },
+          "48B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 14,
+            "libelle": "artist (in general)",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.2143,
+            "textes_distincts": 9
+          },
+          "48C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 205,
+            "libelle": "the arts; artists",
+            "part_a_pref_rang_vrai": 0.2829,
+            "part_vue_c": 0.0683,
+            "textes_distincts": 66
+          },
+          "49A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "education",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 4
+          },
+          "49B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 91,
+            "libelle": "scholastic education, tuition",
+            "part_a_pref_rang_vrai": 0.3187,
+            "part_vue_c": 0.0,
+            "textes_distincts": 61
+          },
+          "49C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 15,
+            "libelle": "aspects of science in general",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.2,
+            "textes_distincts": 14
+          },
+          "49D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 2,
+            "couples": 73,
+            "libelle": "mathematics",
+            "part_a_pref_rang_vrai": 0.1918,
+            "part_vue_c": 0.0274,
+            "textes_distincts": 49
+          },
+          "49E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 12,
+            "couples": 74,
+            "libelle": "science and technology",
+            "part_a_pref_rang_vrai": 0.0811,
+            "part_vue_c": 0.0,
+            "textes_distincts": 57
+          },
+          "49F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "biology",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 4
+          },
+          "49G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 77,
+            "libelle": "medicine, medical science",
+            "part_a_pref_rang_vrai": 0.1948,
+            "part_vue_c": 0.0909,
+            "textes_distincts": 49
+          },
+          "49K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "historical disciplines; philology",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 8
+          },
+          "49L": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 8,
+            "couples": 48,
+            "libelle": "writing and letters",
+            "part_a_pref_rang_vrai": 0.0833,
+            "part_vue_c": 0.0417,
+            "textes_distincts": 28
+          },
+          "49M": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 63,
+            "libelle": "production of printed matter, book-production",
+            "part_a_pref_rang_vrai": 0.254,
+            "part_vue_c": 0.0476,
+            "textes_distincts": 55
+          },
+          "49N": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 14,
+            "libelle": "reading",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 14
+          },
+          "61A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "historical events and situations",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 10
+          },
+          "71A": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 8,
+            "libelle": "Genesis from the creation to the expulsion from paradise, and later years of Adam and Eve",
+            "part_a_pref_rang_vrai": 0.375,
+            "part_vue_c": 0.5,
+            "textes_distincts": 7
+          },
+          "71D": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "Genesis: the story of Joseph",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 76,
+            "libelle": "Exodus, Leviticus, Numbers, Deuteronomy, Joshua: from the bondage of the Israelites in Egypt to their settlement in Canaan",
+            "part_a_pref_rang_vrai": 0.3684,
+            "part_vue_c": 0.0,
+            "textes_distincts": 76
+          },
+          "71G": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "story of Saul",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71H": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "story of David",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 19,
+            "libelle": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71O": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 8,
+            "libelle": "prophets (before and during the Babylonian Captivity)",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.25,
+            "textes_distincts": 8
+          },
+          "71P": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "the story of the prophet Daniel; his visions and prophecies",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.0,
+            "textes_distincts": 2
+          },
+          "71S": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "prophets (after the Babylonian Captivity)",
+            "part_a_pref_rang_vrai": 0.6667,
+            "part_vue_c": 0.6667,
+            "textes_distincts": 3
+          },
+          "71T": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "the book of Tobit",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71W": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "the book of Job",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.2,
+            "textes_distincts": 10
+          },
+          "73A": {
+            "a_pref_rang_null": 6,
+            "avec_marqueur": 0,
+            "couples": 25,
+            "libelle": "(scenes from the life of) John the Baptist and Mary",
+            "part_a_pref_rang_vrai": 0.52,
+            "part_vue_c": 0.4,
+            "textes_distincts": 20
+          },
+          "73B": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "birth and youth of Christ",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 2
+          },
+          "73C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "public life of Christ: from his baptism until the Passion",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "73D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 13,
+            "couples": 74,
+            "libelle": "Passion of Christ",
+            "part_a_pref_rang_vrai": 0.1892,
+            "part_vue_c": 0.0405,
+            "textes_distincts": 66
+          },
+          "73E": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 6,
+            "libelle": "events from Resurrection to Pentecost (Matthew 28; Mark 16; Luke 24; John 20-21; Acts 1:3-11); Mary's and Joseph's death",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.1667,
+            "textes_distincts": 6
+          },
+          "73F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 56,
+            "libelle": "lives and acts of the apostles of Christ; epistles",
+            "part_a_pref_rang_vrai": 0.3571,
+            "part_vue_c": 0.2857,
+            "textes_distincts": 5
+          },
+          "73G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "the Revelation of John, the Apocalypse",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "82A": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 1,
+            "couples": 1,
+            "libelle": "names of literary characters",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "82B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "names of fictional animals, plants, objects, etc.",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "92A": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "the Olympian gods together: Jupiter, Juno, Neptune, Ceres, Apollo, Diana, Mars, Venus, Mercury, Minerva, Vulcan, Vesta (or Bacchus)",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 2
+          },
+          "92B": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "the great gods of Heaven, and their train",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "92C": {
+            "a_pref_rang_null": 12,
+            "avec_marqueur": 0,
+            "couples": 12,
+            "libelle": "the great goddesses of Heaven, and their train",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 2
+          },
+          "92D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 6,
+            "libelle": "lesser divinities of Heaven ~ serving and attendant environment",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.0,
+            "textes_distincts": 6
+          },
+          "92H": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "gods of the waters: Neptune and his environment",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "92I": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 8,
+            "libelle": "gods of the waters: the older dynasty (first series): offspring of Pontus and the monsters of the sea",
+            "part_a_pref_rang_vrai": 0.25,
+            "part_vue_c": 0.0,
+            "textes_distincts": 8
+          },
+          "94F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "the tenth year of the Trojan war (part I); the wrath of Achilles: from the quarrel about Briseis to the death of Patroclus",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 2
+          },
+          "94G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "the tenth year of the Trojan war (part II): Achilles back to war; his last deeds and his death",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 2
+          },
+          "94I": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "adventures of the Greeks after the fall of Troy: the wanderings of Ulysses (Homer, Odyssey)",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "96A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "Roman deities, and foreign deities included in the classical Pantheon",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "96D": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 2,
+            "couples": 2,
+            "libelle": "heroines, female characters from the legendary origins of Rome",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "97H": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "metamorphoses of male persons into water, air, or other elements",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "98A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 61,
+            "libelle": "events and situations from classical history",
+            "part_a_pref_rang_vrai": 0.1311,
+            "part_vue_c": 0.0,
+            "textes_distincts": 61
+          },
+          "98B": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 2,
+            "couples": 2,
+            "libelle": "male persons from classical history",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 2
+          }
+        }
+      },
+      "marqueurs_couples": {
+        "lettre_doublee": 24,
+        "texte_parentheses": 111
+      },
+      "precision_par_famille": {
+        "N1": {
+          "1": {
+            "c_jugés": 14,
+            "fausse": 16,
+            "indecidable": 0,
+            "jugés": 19,
+            "juste": 3,
+            "precision_globale": {
+              "juste_plus_fausse": 19,
+              "precision_HT": 0.0163,
+              "wilson_brut": [
+                0.0552,
+                0.3757
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 14,
+              "precision_HT": 0.0901,
+              "wilson_brut": [
+                0.0757,
+                0.4759
+              ]
+            },
+            "trop_generale": 1
+          },
+          "2": {
+            "c_jugés": 4,
+            "fausse": 6,
+            "indecidable": 0,
+            "jugés": 8,
+            "juste": 2,
+            "precision_globale": {
+              "juste_plus_fausse": 8,
+              "precision_HT": 0.2096,
+              "wilson_brut": [
+                0.0715,
+                0.5907
+              ]
+            },
+            "precision_vue_c": {
+              "statut": "insuffisant"
+            },
+            "trop_generale": 1
+          },
+          "3": {
+            "c_jugés": 7,
+            "fausse": 9,
+            "indecidable": 1,
+            "jugés": 17,
+            "juste": 7,
+            "precision_globale": {
+              "juste_plus_fausse": 16,
+              "precision_HT": 0.2006,
+              "wilson_brut": [
+                0.231,
+                0.6682
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 7,
+              "precision_HT": 0.7143,
+              "wilson_brut": [
+                0.3589,
+                0.9178
+              ]
+            },
+            "trop_generale": 3
+          },
+          "4": {
+            "c_jugés": 16,
+            "fausse": 27,
+            "indecidable": 1,
+            "jugés": 33,
+            "juste": 5,
+            "precision_globale": {
+              "juste_plus_fausse": 32,
+              "precision_HT": 0.0276,
+              "wilson_brut": [
+                0.0686,
+                0.3175
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 15,
+              "precision_HT": 0.3882,
+              "wilson_brut": [
+                0.1518,
+                0.5829
+              ]
+            },
+            "trop_generale": 0
+          },
+          "7": {
+            "c_jugés": 14,
+            "fausse": 14,
+            "indecidable": 0,
+            "jugés": 16,
+            "juste": 2,
+            "precision_globale": {
+              "juste_plus_fausse": 16,
+              "precision_HT": 0.0115,
+              "wilson_brut": [
+                0.035,
+                0.3602
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 14,
+              "precision_HT": 0.0851,
+              "wilson_brut": [
+                0.0401,
+                0.3994
+              ]
+            },
+            "trop_generale": 1
+          },
+          "9": {
+            "c_jugés": 5,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 5,
+            "juste": 2,
+            "precision_globale": {
+              "juste_plus_fausse": 5,
+              "precision_HT": 0.4,
+              "wilson_brut": [
+                0.1176,
+                0.7693
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 5,
+              "precision_HT": 0.4,
+              "wilson_brut": [
+                0.1176,
+                0.7693
+              ]
+            },
+            "trop_generale": 1
+          }
+        },
+        "N3": {
+          "11D": {
+            "c_jugés": 4,
+            "fausse": 4,
+            "indecidable": 0,
+            "jugés": 4,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11F": {
+            "c_jugés": 1,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11H": {
+            "c_jugés": 4,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 4,
+            "juste": 3,
+            "statut": "insuffisant",
+            "trop_generale": 1
+          },
+          "11I": {
+            "c_jugés": 2,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11M": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11P": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11Q": {
+            "c_jugés": 1,
+            "fausse": 4,
+            "indecidable": 0,
+            "jugés": 4,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "13B": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "21D": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "24C": {
+            "c_jugés": 3,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "25A": {
+            "c_jugés": 1,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "25D": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "25F": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 1
+          },
+          "31A": {
+            "c_jugés": 5,
+            "fausse": 2,
+            "indecidable": 1,
+            "jugés": 7,
+            "juste": 4,
+            "precision_globale": {
+              "juste_plus_fausse": 6,
+              "precision_HT": 0.2768,
+              "wilson_brut": [
+                0.3,
+                0.9032
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 5,
+              "precision_HT": 0.8,
+              "wilson_brut": [
+                0.3755,
+                0.9638
+              ]
+            },
+            "trop_generale": 1
+          },
+          "31D": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 2,
+            "statut": "insuffisant",
+            "trop_generale": 1
+          },
+          "31F": {
+            "c_jugés": 0,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 1
+          },
+          "32B": {
+            "c_jugés": 0,
+            "fausse": 4,
+            "indecidable": 0,
+            "jugés": 4,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "33C": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "34F": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "41A": {
+            "c_jugés": 6,
+            "fausse": 5,
+            "indecidable": 0,
+            "jugés": 7,
+            "juste": 2,
+            "precision_globale": {
+              "juste_plus_fausse": 7,
+              "precision_HT": 0.0942,
+              "wilson_brut": [
+                0.0822,
+                0.6411
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 6,
+              "precision_HT": 0.4498,
+              "wilson_brut": [
+                0.0968,
+                0.7
+              ]
+            },
+            "trop_generale": 0
+          },
+          "41C": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "41D": {
+            "c_jugés": 1,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "42A": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "42B": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "42E": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "42G": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "43C": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "44B": {
+            "c_jugés": 2,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "44F": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "46B": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "46C": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "47F": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "47I": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 1,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "48A": {
+            "c_jugés": 0,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "48C": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "49B": {
+            "c_jugés": 0,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "49E": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "49G": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "49L": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "71E": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "71G": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "71H": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "71K": {
+            "c_jugés": 9,
+            "fausse": 7,
+            "indecidable": 0,
+            "jugés": 9,
+            "juste": 2,
+            "precision_globale": {
+              "juste_plus_fausse": 9,
+              "precision_HT": 0.2222,
+              "wilson_brut": [
+                0.0632,
+                0.5474
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 9,
+              "precision_HT": 0.2222,
+              "wilson_brut": [
+                0.0632,
+                0.5474
+              ]
+            },
+            "trop_generale": 1
+          },
+          "71P": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "71T": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "73B": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "73F": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "92A": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "92B": {
+            "c_jugés": 1,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 1
+          },
+          "92C": {
+            "c_jugés": 2,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "96D": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          }
+        }
+      },
+      "sommes_par_niveau": {
+        "N1": 5413,
+        "N2": 5413,
+        "N3": 5413
+      }
+    },
+    "fr": {
+      "controle_total_familles": true,
+      "couples_E7": 70532,
+      "familles": {
+        "N1": {
+          "1": {
+            "a_pref_rang_null": 109,
+            "avec_marqueur": 100,
+            "couples": 5276,
+            "libelle": "Religion et Magie",
+            "part_a_pref_rang_vrai": 0.2926,
+            "part_vue_c": 0.0694,
+            "textes_distincts": 100
+          },
+          "2": {
+            "a_pref_rang_null": 22,
+            "avec_marqueur": 303,
+            "couples": 8646,
+            "libelle": "Nature",
+            "part_a_pref_rang_vrai": 0.2865,
+            "part_vue_c": 0.031,
+            "textes_distincts": 100
+          },
+          "3": {
+            "a_pref_rang_null": 56,
+            "avec_marqueur": 10,
+            "couples": 10991,
+            "libelle": "L'Etre Humain, l'Homme en général",
+            "part_a_pref_rang_vrai": 0.2393,
+            "part_vue_c": 0.0485,
+            "textes_distincts": 100
+          },
+          "4": {
+            "a_pref_rang_null": 130,
+            "avec_marqueur": 1267,
+            "couples": 40224,
+            "libelle": "Société, Civilisation, Culture",
+            "part_a_pref_rang_vrai": 0.2291,
+            "part_vue_c": 0.0216,
+            "textes_distincts": 100
+          },
+          "6": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 0,
+            "couples": 1027,
+            "libelle": "Histoire",
+            "part_a_pref_rang_vrai": 0.2386,
+            "part_vue_c": 0.0136,
+            "textes_distincts": 100
+          },
+          "7": {
+            "a_pref_rang_null": 37,
+            "avec_marqueur": 858,
+            "couples": 2448,
+            "libelle": "Bible",
+            "part_a_pref_rang_vrai": 0.2659,
+            "part_vue_c": 0.0474,
+            "textes_distincts": 100
+          },
+          "8": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 3,
+            "couples": 286,
+            "libelle": "Littérature",
+            "part_a_pref_rang_vrai": 0.4196,
+            "part_vue_c": 0.014,
+            "textes_distincts": 98
+          },
+          "9": {
+            "a_pref_rang_null": 37,
+            "avec_marqueur": 34,
+            "couples": 1634,
+            "libelle": "Mythologie et Histoire de l'Antiquité Classique",
+            "part_a_pref_rang_vrai": 0.2834,
+            "part_vue_c": 0.0563,
+            "textes_distincts": 97
+          }
+        },
+        "N2": {
+          "11": {
+            "a_pref_rang_null": 103,
+            "avec_marqueur": 73,
+            "couples": 3436,
+            "libelle": "Religion chrétienne",
+            "part_a_pref_rang_vrai": 0.3353,
+            "part_vue_c": 0.1001,
+            "textes_distincts": 100
+          },
+          "12": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 27,
+            "couples": 864,
+            "libelle": "religions non-chrétiennes (avec leurs institutions, coutumes et leurs antiquités)",
+            "part_a_pref_rang_vrai": 0.213,
+            "part_vue_c": 0.0162,
+            "textes_distincts": 88
+          },
+          "13": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 0,
+            "couples": 835,
+            "libelle": "magie, croyances supra-naturelles, occultisme",
+            "part_a_pref_rang_vrai": 0.2311,
+            "part_vue_c": 0.0096,
+            "textes_distincts": 97
+          },
+          "14": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 141,
+            "libelle": "astrologie",
+            "part_a_pref_rang_vrai": 0.1064,
+            "part_vue_c": 0.0,
+            "textes_distincts": 76
+          },
+          "21": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 0,
+            "couples": 418,
+            "libelle": "les quatre éléments, et éther, le cinquième élément",
+            "part_a_pref_rang_vrai": 0.2871,
+            "part_vue_c": 0.0407,
+            "textes_distincts": 88
+          },
+          "22": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 30,
+            "couples": 921,
+            "libelle": "phénomène naturel",
+            "part_a_pref_rang_vrai": 0.2226,
+            "part_vue_c": 0.0119,
+            "textes_distincts": 97
+          },
+          "23": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1743,
+            "libelle": "le temps",
+            "part_a_pref_rang_vrai": 0.2456,
+            "part_vue_c": 0.0178,
+            "textes_distincts": 92
+          },
+          "24": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 262,
+            "libelle": "le ciel, le firmament (les corps célestes)",
+            "part_a_pref_rang_vrai": 0.5229,
+            "part_vue_c": 0.1336,
+            "textes_distincts": 55
+          },
+          "25": {
+            "a_pref_rang_null": 14,
+            "avec_marqueur": 273,
+            "couples": 5100,
+            "libelle": "la terre, le monde en tant que corps céleste",
+            "part_a_pref_rang_vrai": 0.2941,
+            "part_vue_c": 0.0329,
+            "textes_distincts": 100
+          },
+          "26": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 198,
+            "libelle": "phénomènes météorologiques",
+            "part_a_pref_rang_vrai": 0.4394,
+            "part_vue_c": 0.0303,
+            "textes_distincts": 72
+          },
+          "29": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "surréalités, représentations surréalistes, fantastiques",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 2
+          },
+          "31": {
+            "a_pref_rang_null": 44,
+            "avec_marqueur": 0,
+            "couples": 8844,
+            "libelle": "l'homme, dans le sens biologique du terme",
+            "part_a_pref_rang_vrai": 0.2448,
+            "part_vue_c": 0.0519,
+            "textes_distincts": 100
+          },
+          "32": {
+            "a_pref_rang_null": 5,
+            "avec_marqueur": 10,
+            "couples": 408,
+            "libelle": "types humains; peuples et nationalités",
+            "part_a_pref_rang_vrai": 0.1495,
+            "part_vue_c": 0.0123,
+            "textes_distincts": 87
+          },
+          "33": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 0,
+            "couples": 1085,
+            "libelle": "relations entre personnes individuelles",
+            "part_a_pref_rang_vrai": 0.2396,
+            "part_vue_c": 0.024,
+            "textes_distincts": 98
+          },
+          "34": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 653,
+            "libelle": "l'homme et l'animal",
+            "part_a_pref_rang_vrai": 0.2205,
+            "part_vue_c": 0.0658,
+            "textes_distincts": 97
+          },
+          "36": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "l'homme et l'environnement",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "41": {
+            "a_pref_rang_null": 20,
+            "avec_marqueur": 166,
+            "couples": 7446,
+            "libelle": "aspects matériels de la vie journalière",
+            "part_a_pref_rang_vrai": 0.302,
+            "part_vue_c": 0.0321,
+            "textes_distincts": 100
+          },
+          "42": {
+            "a_pref_rang_null": 14,
+            "avec_marqueur": 0,
+            "couples": 2576,
+            "libelle": "famille, descendance",
+            "part_a_pref_rang_vrai": 0.2333,
+            "part_vue_c": 0.0524,
+            "textes_distincts": 97
+          },
+          "43": {
+            "a_pref_rang_null": 12,
+            "avec_marqueur": 18,
+            "couples": 3190,
+            "libelle": "récréation, réjouissance",
+            "part_a_pref_rang_vrai": 0.2204,
+            "part_vue_c": 0.0163,
+            "textes_distincts": 98
+          },
+          "44": {
+            "a_pref_rang_null": 10,
+            "avec_marqueur": 33,
+            "couples": 3311,
+            "libelle": "l'état, la nation; la loi; la vie politique",
+            "part_a_pref_rang_vrai": 0.2027,
+            "part_vue_c": 0.0223,
+            "textes_distincts": 100
+          },
+          "45": {
+            "a_pref_rang_null": 12,
+            "avec_marqueur": 273,
+            "couples": 3029,
+            "libelle": "guerre, affaires militaires",
+            "part_a_pref_rang_vrai": 0.1793,
+            "part_vue_c": 0.0195,
+            "textes_distincts": 98
+          },
+          "46": {
+            "a_pref_rang_null": 28,
+            "avec_marqueur": 23,
+            "couples": 6598,
+            "libelle": "la vie sociale et économique, le transport et les communications",
+            "part_a_pref_rang_vrai": 0.2013,
+            "part_vue_c": 0.0156,
+            "textes_distincts": 100
+          },
+          "47": {
+            "a_pref_rang_null": 10,
+            "avec_marqueur": 437,
+            "couples": 4275,
+            "libelle": "métiers et industrie",
+            "part_a_pref_rang_vrai": 0.2379,
+            "part_vue_c": 0.018,
+            "textes_distincts": 98
+          },
+          "48": {
+            "a_pref_rang_null": 8,
+            "avec_marqueur": 18,
+            "couples": 5273,
+            "libelle": "art",
+            "part_a_pref_rang_vrai": 0.2113,
+            "part_vue_c": 0.0138,
+            "textes_distincts": 100
+          },
+          "49": {
+            "a_pref_rang_null": 16,
+            "avec_marqueur": 299,
+            "couples": 4526,
+            "libelle": "éducation, science et le savoir",
+            "part_a_pref_rang_vrai": 0.2187,
+            "part_vue_c": 0.0128,
+            "textes_distincts": 100
+          },
+          "61": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 0,
+            "couples": 1027,
+            "libelle": "événements et situations historiques; personnages historiques",
+            "part_a_pref_rang_vrai": 0.2386,
+            "part_vue_c": 0.0136,
+            "textes_distincts": 100
+          },
+          "71": {
+            "a_pref_rang_null": 16,
+            "avec_marqueur": 0,
+            "couples": 718,
+            "libelle": "Ancien Testament",
+            "part_a_pref_rang_vrai": 0.2786,
+            "part_vue_c": 0.0432,
+            "textes_distincts": 96
+          },
+          "73": {
+            "a_pref_rang_null": 21,
+            "avec_marqueur": 858,
+            "couples": 1730,
+            "libelle": "Nouveau Testament",
+            "part_a_pref_rang_vrai": 0.2607,
+            "part_vue_c": 0.0491,
+            "textes_distincts": 100
+          },
+          "82": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 3,
+            "couples": 286,
+            "libelle": "personnages et objets littéraires",
+            "part_a_pref_rang_vrai": 0.4196,
+            "part_vue_c": 0.014,
+            "textes_distincts": 98
+          },
+          "91": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 163,
+            "libelle": "mythes de la création : cosmogonie, théogonie et origine de l'homme",
+            "part_a_pref_rang_vrai": 0.5215,
+            "part_vue_c": 0.2331,
+            "textes_distincts": 69
+          },
+          "92": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 535,
+            "libelle": "dieux ~ mythologie de l'antiquité classique",
+            "part_a_pref_rang_vrai": 0.2355,
+            "part_vue_c": 0.0168,
+            "textes_distincts": 89
+          },
+          "93": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "réunions et résidences des dieux",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "94": {
+            "a_pref_rang_null": 24,
+            "avec_marqueur": 0,
+            "couples": 57,
+            "libelle": "les légendes héroïques de la Grèce (I)",
+            "part_a_pref_rang_vrai": 0.1579,
+            "part_vue_c": 0.5088,
+            "textes_distincts": 22
+          },
+          "95": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 32,
+            "couples": 49,
+            "libelle": "les légendes héroïques de la Grèce (II)",
+            "part_a_pref_rang_vrai": 0.2245,
+            "part_vue_c": 0.0816,
+            "textes_distincts": 15
+          },
+          "96": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 2,
+            "couples": 97,
+            "libelle": "Divinités et légendes romaines",
+            "part_a_pref_rang_vrai": 0.2165,
+            "part_vue_c": 0.0206,
+            "textes_distincts": 58
+          },
+          "97": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 732,
+            "libelle": "métamorphoses ~ mythologie de l'antiquité classique",
+            "part_a_pref_rang_vrai": 0.2883,
+            "part_vue_c": 0.0137,
+            "textes_distincts": 96
+          }
+        },
+        "N3": {
+          "11A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "Dieu (en général) ~ religion chrétienne",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "11B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 231,
+            "libelle": "la Sainte Trinité, 'Trinitas coelestis'; le Père, le Fils et le Saint-Esprit ~ religion chrétienne",
+            "part_a_pref_rang_vrai": 0.1385,
+            "part_vue_c": 0.013,
+            "textes_distincts": 16
+          },
+          "11C": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 239,
+            "libelle": "Dieu le Père",
+            "part_a_pref_rang_vrai": 0.4351,
+            "part_vue_c": 0.0084,
+            "textes_distincts": 83
+          },
+          "11D": {
+            "a_pref_rang_null": 33,
+            "avec_marqueur": 9,
+            "couples": 206,
+            "libelle": "le Christ",
+            "part_a_pref_rang_vrai": 0.5728,
+            "part_vue_c": 0.3107,
+            "textes_distincts": 60
+          },
+          "11E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 45,
+            "libelle": "le Saint-Esprit",
+            "part_a_pref_rang_vrai": 0.3111,
+            "part_vue_c": 0.0,
+            "textes_distincts": 10
+          },
+          "11F": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 23,
+            "libelle": "la Vierge Marie",
+            "part_a_pref_rang_vrai": 0.4348,
+            "part_vue_c": 0.2174,
+            "textes_distincts": 17
+          },
+          "11G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 123,
+            "libelle": "anges",
+            "part_a_pref_rang_vrai": 0.3171,
+            "part_vue_c": 0.0894,
+            "textes_distincts": 49
+          },
+          "11H": {
+            "a_pref_rang_null": 38,
+            "avec_marqueur": 42,
+            "couples": 66,
+            "libelle": "saints",
+            "part_a_pref_rang_vrai": 0.303,
+            "part_vue_c": 0.8788,
+            "textes_distincts": 17
+          },
+          "11I": {
+            "a_pref_rang_null": 22,
+            "avec_marqueur": 15,
+            "couples": 382,
+            "libelle": "prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)",
+            "part_a_pref_rang_vrai": 0.3377,
+            "part_vue_c": 0.2199,
+            "textes_distincts": 100
+          },
+          "11K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 147,
+            "libelle": "diable(s) et démons",
+            "part_a_pref_rang_vrai": 0.381,
+            "part_vue_c": 0.0204,
+            "textes_distincts": 68
+          },
+          "11L": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 87,
+            "libelle": "doctrine chrétienne",
+            "part_a_pref_rang_vrai": 0.1609,
+            "part_vue_c": 0.0,
+            "textes_distincts": 46
+          },
+          "11M": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 6,
+            "libelle": "Sapience et les sept Vertus, c.à d. les trois Vertus théologales et les quatre Vertus cardinales",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "11O": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 23,
+            "libelle": "combat des Vertus et des Vices, Psychomachie",
+            "part_a_pref_rang_vrai": 0.1304,
+            "part_vue_c": 0.0,
+            "textes_distincts": 16
+          },
+          "11P": {
+            "a_pref_rang_null": 5,
+            "avec_marqueur": 0,
+            "couples": 1142,
+            "libelle": "l'Église (en tant qu'institution)",
+            "part_a_pref_rang_vrai": 0.3441,
+            "part_vue_c": 0.0552,
+            "textes_distincts": 100
+          },
+          "11Q": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 7,
+            "couples": 503,
+            "libelle": "le culte de Dieu",
+            "part_a_pref_rang_vrai": 0.3579,
+            "part_vue_c": 0.0835,
+            "textes_distincts": 91
+          },
+          "11S": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 129,
+            "libelle": "le ciel, le Paradis, l'Autre monde",
+            "part_a_pref_rang_vrai": 0.1705,
+            "part_vue_c": 0.0465,
+            "textes_distincts": 61
+          },
+          "11T": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 42,
+            "libelle": "Enfer et Purgatoire",
+            "part_a_pref_rang_vrai": 0.2381,
+            "part_vue_c": 0.0714,
+            "textes_distincts": 23
+          },
+          "11U": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 40,
+            "libelle": "le Jugement Dernier",
+            "part_a_pref_rang_vrai": 0.1,
+            "part_vue_c": 0.0,
+            "textes_distincts": 10
+          },
+          "12A": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 302,
+            "libelle": "religion et culture juive",
+            "part_a_pref_rang_vrai": 0.2086,
+            "part_vue_c": 0.0298,
+            "textes_distincts": 80
+          },
+          "12B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 120,
+            "libelle": "religions non-chrétiennes et leurs cultes (en général)",
+            "part_a_pref_rang_vrai": 0.2583,
+            "part_vue_c": 0.0417,
+            "textes_distincts": 40
+          },
+          "12C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 22,
+            "libelle": "religion égyptienne",
+            "part_a_pref_rang_vrai": 0.0909,
+            "part_vue_c": 0.0,
+            "textes_distincts": 12
+          },
+          "12D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 19,
+            "libelle": "religions babylonienne et assyrienne et autres religions du Proche-Orient et de l'Afrique du Nord",
+            "part_a_pref_rang_vrai": 0.1053,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "12E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 77,
+            "libelle": "religion grecque (cultures minoenne et mycénienne incluses)",
+            "part_a_pref_rang_vrai": 0.1429,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "12F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 77,
+            "libelle": "religion de la Rome antique (religion étrusque incluse)",
+            "part_a_pref_rang_vrai": 0.1429,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "12G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 21,
+            "libelle": "Mithriacisme et autres religions hellénistiques ou de la fin de l'empire romain (religions perses incluses)",
+            "part_a_pref_rang_vrai": 0.1429,
+            "part_vue_c": 0.0,
+            "textes_distincts": 11
+          },
+          "12H": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 28,
+            "libelle": "Hindouisme, Bouddhisme, Jaïnisme",
+            "part_a_pref_rang_vrai": 0.1071,
+            "part_vue_c": 0.0,
+            "textes_distincts": 16
+          },
+          "12I": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "Islam, Islamisme, Mahométisme",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "12L": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 22,
+            "libelle": "religion germanique et scandinave",
+            "part_a_pref_rang_vrai": 0.0909,
+            "part_vue_c": 0.0,
+            "textes_distincts": 12
+          },
+          "12N": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 42,
+            "libelle": "religions traditionnelles chinoises",
+            "part_a_pref_rang_vrai": 0.0714,
+            "part_vue_c": 0.0,
+            "textes_distincts": 12
+          },
+          "12O": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 19,
+            "libelle": "Shintoïsme",
+            "part_a_pref_rang_vrai": 0.1053,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "12R": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 41,
+            "libelle": "religions des Indiens précolombiens d'Amérique",
+            "part_a_pref_rang_vrai": 0.1707,
+            "part_vue_c": 0.0,
+            "textes_distincts": 12
+          },
+          "12S": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "religions australiennes et malayo-polynésiennes",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 3
+          },
+          "12U": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 27,
+            "couples": 61,
+            "libelle": "autres religions, cultes et doctrine",
+            "part_a_pref_rang_vrai": 0.6885,
+            "part_vue_c": 0.0,
+            "textes_distincts": 28
+          },
+          "13A": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 602,
+            "libelle": "phénomènes généraux ~ magie et croyances supra-naturelles (esprits, revenants, etc.)",
+            "part_a_pref_rang_vrai": 0.2757,
+            "part_vue_c": 0.0,
+            "textes_distincts": 97
+          },
+          "13B": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 69,
+            "libelle": "sorcellerie",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 36
+          },
+          "13C": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 141,
+            "libelle": "signes et objets magiques (nombres, mots, etc.)",
+            "part_a_pref_rang_vrai": 0.1064,
+            "part_vue_c": 0.0,
+            "textes_distincts": 76
+          },
+          "13D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 20,
+            "libelle": "enchantement (le mauvais oeil, transformation, guérisons, etc.)",
+            "part_a_pref_rang_vrai": 0.45,
+            "part_vue_c": 0.4,
+            "textes_distincts": 12
+          },
+          "13E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "divination, prédiction ~ magie",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "14C": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 141,
+            "libelle": "signes et symboles astrologiques",
+            "part_a_pref_rang_vrai": 0.1064,
+            "part_vue_c": 0.0,
+            "textes_distincts": 76
+          },
+          "21A": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 183,
+            "libelle": "l'air (un des quatre éléments)",
+            "part_a_pref_rang_vrai": 0.2186,
+            "part_vue_c": 0.0109,
+            "textes_distincts": 76
+          },
+          "21B": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 135,
+            "libelle": "la terre (un des quatre éléments)",
+            "part_a_pref_rang_vrai": 0.3185,
+            "part_vue_c": 0.0148,
+            "textes_distincts": 61
+          },
+          "21C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 48,
+            "libelle": "le feu (un des quatre éléments)",
+            "part_a_pref_rang_vrai": 0.4375,
+            "part_vue_c": 0.125,
+            "textes_distincts": 31
+          },
+          "21D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 52,
+            "libelle": "l'eau (un des quatre éléments)",
+            "part_a_pref_rang_vrai": 0.3077,
+            "part_vue_c": 0.1346,
+            "textes_distincts": 30
+          },
+          "22A": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 663,
+            "libelle": "la matière",
+            "part_a_pref_rang_vrai": 0.2232,
+            "part_vue_c": 0.0015,
+            "textes_distincts": 97
+          },
+          "22B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 16,
+            "libelle": "électricité et magnétisme",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 10
+          },
+          "22C": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 30,
+            "couples": 185,
+            "libelle": "lumière",
+            "part_a_pref_rang_vrai": 0.2486,
+            "part_vue_c": 0.0486,
+            "textes_distincts": 54
+          },
+          "22D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 33,
+            "libelle": "son",
+            "part_a_pref_rang_vrai": 0.0909,
+            "part_vue_c": 0.0,
+            "textes_distincts": 21
+          },
+          "22E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 24,
+            "libelle": "température",
+            "part_a_pref_rang_vrai": 0.3333,
+            "part_vue_c": 0.0417,
+            "textes_distincts": 10
+          },
+          "23A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 45,
+            "libelle": "allégorie du Temps et de l'Éternité",
+            "part_a_pref_rang_vrai": 0.2667,
+            "part_vue_c": 0.0,
+            "textes_distincts": 21
+          },
+          "23B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 114,
+            "libelle": "période de plus d'une année",
+            "part_a_pref_rang_vrai": 0.2368,
+            "part_vue_c": 0.0,
+            "textes_distincts": 54
+          },
+          "23C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "année, année solaire",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "23D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 14,
+            "libelle": "saisons de l'année (en particulier comme personnifications); 'Stagione', 'Le quattro stagioni dell'anno' (Ripa)",
+            "part_a_pref_rang_vrai": 0.1429,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "23F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "saisons de l'année exprimées par des paysages",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "23H": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "saisons de l'année exprimées par des concepts autres que des personnifications, des activités humaines, des paysages ou des natures mortes de fleurs et/ou de fruits",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 3
+          },
+          "23K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1286,
+            "libelle": "les douze mois exprimés par des activités humaines, généralement situées dans un paysage; les soi-disant 'Travaux des Mois'",
+            "part_a_pref_rang_vrai": 0.2061,
+            "part_vue_c": 0.0,
+            "textes_distincts": 56
+          },
+          "23M": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 104,
+            "libelle": "les douze mois exprimés par des natures mortes de fleurs et/ou de fruits",
+            "part_a_pref_rang_vrai": 0.6154,
+            "part_vue_c": 0.0,
+            "textes_distincts": 6
+          },
+          "23N": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "les douze mois de l'année exprimés par des concepts autres que des personnifications, des activités humaines ou des natures mortes de fleurs et/ou de fruits",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "23O": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 39,
+            "libelle": "le zodiaque; les douze signes zodiacaux réunis",
+            "part_a_pref_rang_vrai": 0.1538,
+            "part_vue_c": 0.0769,
+            "textes_distincts": 20
+          },
+          "23P": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "semaines",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 3
+          },
+          "23R": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 74,
+            "libelle": "jour et nuit",
+            "part_a_pref_rang_vrai": 0.3919,
+            "part_vue_c": 0.2027,
+            "textes_distincts": 17
+          },
+          "23S": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 8,
+            "libelle": "les empires, les puissances du monde",
+            "part_a_pref_rang_vrai": 0.125,
+            "part_vue_c": 0.0,
+            "textes_distincts": 7
+          },
+          "23U": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 46,
+            "libelle": "chronologie",
+            "part_a_pref_rang_vrai": 0.4565,
+            "part_vue_c": 0.2609,
+            "textes_distincts": 25
+          },
+          "24": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 19,
+            "libelle": "le ciel, le firmament (les corps célestes)",
+            "part_a_pref_rang_vrai": 0.1579,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "24A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 25,
+            "libelle": "le soleil en tant que corps céleste",
+            "part_a_pref_rang_vrai": 0.48,
+            "part_vue_c": 0.0,
+            "textes_distincts": 13
+          },
+          "24B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 44,
+            "libelle": "la lune en tant que corps céleste",
+            "part_a_pref_rang_vrai": 0.3182,
+            "part_vue_c": 0.0,
+            "textes_distincts": 11
+          },
+          "24C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 156,
+            "libelle": "les planètes (sauf la terre)",
+            "part_a_pref_rang_vrai": 0.609,
+            "part_vue_c": 0.1538,
+            "textes_distincts": 41
+          },
+          "24D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "les étoiles",
+            "part_a_pref_rang_vrai": 0.8,
+            "part_vue_c": 0.6,
+            "textes_distincts": 4
+          },
+          "24F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 7,
+            "libelle": "firmament, ciel, la voûte céleste",
+            "part_a_pref_rang_vrai": 0.7143,
+            "part_vue_c": 0.7143,
+            "textes_distincts": 6
+          },
+          "24G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "sphères ~ firmament",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "25A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 105,
+            "libelle": "cartes, atlas",
+            "part_a_pref_rang_vrai": 0.2667,
+            "part_vue_c": 0.019,
+            "textes_distincts": 50
+          },
+          "25B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 38,
+            "libelle": "continents représentés allégoriquement",
+            "part_a_pref_rang_vrai": 0.1053,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "25C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 21,
+            "libelle": "phénomènes géologiques",
+            "part_a_pref_rang_vrai": 0.2857,
+            "part_vue_c": 0.0,
+            "textes_distincts": 17
+          },
+          "25D": {
+            "a_pref_rang_null": 5,
+            "avec_marqueur": 34,
+            "couples": 444,
+            "libelle": "types de roches; minerais et métaux; types de terre",
+            "part_a_pref_rang_vrai": 0.3041,
+            "part_vue_c": 0.018,
+            "textes_distincts": 86
+          },
+          "25E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 102,
+            "libelle": "ères géologiques, géologie historique, période",
+            "part_a_pref_rang_vrai": 0.1471,
+            "part_vue_c": 0.0,
+            "textes_distincts": 54
+          },
+          "25F": {
+            "a_pref_rang_null": 5,
+            "avec_marqueur": 149,
+            "couples": 1754,
+            "libelle": "animaux",
+            "part_a_pref_rang_vrai": 0.3113,
+            "part_vue_c": 0.016,
+            "textes_distincts": 99
+          },
+          "25G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 90,
+            "couples": 619,
+            "libelle": "plantes; végétation",
+            "part_a_pref_rang_vrai": 0.3683,
+            "part_vue_c": 0.0339,
+            "textes_distincts": 82
+          },
+          "25H": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 1111,
+            "libelle": "paysage",
+            "part_a_pref_rang_vrai": 0.2709,
+            "part_vue_c": 0.0477,
+            "textes_distincts": 100
+          },
+          "25I": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 736,
+            "libelle": "vue de ville et paysage avec constructions façonnées par l'homme",
+            "part_a_pref_rang_vrai": 0.2785,
+            "part_vue_c": 0.0489,
+            "textes_distincts": 100
+          },
+          "25K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 170,
+            "libelle": "paysages en zone non tempérée, paysages exotiques",
+            "part_a_pref_rang_vrai": 0.1882,
+            "part_vue_c": 0.1176,
+            "textes_distincts": 44
+          },
+          "26A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 12,
+            "libelle": "nuages",
+            "part_a_pref_rang_vrai": 0.75,
+            "part_vue_c": 0.0833,
+            "textes_distincts": 10
+          },
+          "26B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 18,
+            "libelle": "pluie",
+            "part_a_pref_rang_vrai": 0.7222,
+            "part_vue_c": 0.1111,
+            "textes_distincts": 9
+          },
+          "26C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 39,
+            "libelle": "vents",
+            "part_a_pref_rang_vrai": 0.6923,
+            "part_vue_c": 0.0,
+            "textes_distincts": 22
+          },
+          "26D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 9,
+            "libelle": "gel, temps glacial",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "26E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "orage",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.3,
+            "textes_distincts": 5
+          },
+          "26F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 110,
+            "libelle": "beau et mauvais temps",
+            "part_a_pref_rang_vrai": 0.3,
+            "part_vue_c": 0.0,
+            "textes_distincts": 60
+          },
+          "29A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 4,
+            "libelle": "animaux agissant comme des êtres humains",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 2
+          },
+          "31A": {
+            "a_pref_rang_null": 34,
+            "avec_marqueur": 0,
+            "couples": 7032,
+            "libelle": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+            "part_a_pref_rang_vrai": 0.2506,
+            "part_vue_c": 0.0597,
+            "textes_distincts": 100
+          },
+          "31B": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 0,
+            "couples": 597,
+            "libelle": "esprit",
+            "part_a_pref_rang_vrai": 0.1725,
+            "part_vue_c": 0.0117,
+            "textes_distincts": 100
+          },
+          "31D": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 492,
+            "libelle": "la vie humaine et ses différents âges (jeune, adulte, vieux, etc.)",
+            "part_a_pref_rang_vrai": 0.248,
+            "part_vue_c": 0.0386,
+            "textes_distincts": 96
+          },
+          "31E": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 142,
+            "libelle": "mort de l'être humain",
+            "part_a_pref_rang_vrai": 0.1408,
+            "part_vue_c": 0.0704,
+            "textes_distincts": 66
+          },
+          "31F": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 294,
+            "libelle": "symboles et personnifications de la Mort",
+            "part_a_pref_rang_vrai": 0.2789,
+            "part_vue_c": 0.0068,
+            "textes_distincts": 96
+          },
+          "31G": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 287,
+            "libelle": "l'âme",
+            "part_a_pref_rang_vrai": 0.2648,
+            "part_vue_c": 0.0035,
+            "textes_distincts": 96
+          },
+          "32A": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 217,
+            "libelle": "types humains",
+            "part_a_pref_rang_vrai": 0.1014,
+            "part_vue_c": 0.0046,
+            "textes_distincts": 78
+          },
+          "32B": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 10,
+            "couples": 191,
+            "libelle": "les peuples; groupes ethniques; nationalités",
+            "part_a_pref_rang_vrai": 0.2042,
+            "part_vue_c": 0.0209,
+            "textes_distincts": 51
+          },
+          "33A": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 494,
+            "libelle": "relations non-agressives",
+            "part_a_pref_rang_vrai": 0.2895,
+            "part_vue_c": 0.0243,
+            "textes_distincts": 94
+          },
+          "33B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 40,
+            "libelle": "relations agressives, hostilité, animosité",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.1,
+            "textes_distincts": 22
+          },
+          "33C": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 551,
+            "libelle": "relations entre les sexes",
+            "part_a_pref_rang_vrai": 0.1978,
+            "part_vue_c": 0.0181,
+            "textes_distincts": 95
+          },
+          "34B": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 240,
+            "libelle": "animaux domestiques gardés à l'intérieur et à l'extérieur de la maison",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.0208,
+            "textes_distincts": 64
+          },
+          "34C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 34,
+            "libelle": "protection des animaux",
+            "part_a_pref_rang_vrai": 0.0882,
+            "part_vue_c": 0.0,
+            "textes_distincts": 13
+          },
+          "34D": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 101,
+            "libelle": "maîtrise et éradication d'animaux nuisibles",
+            "part_a_pref_rang_vrai": 0.1386,
+            "part_vue_c": 0.0297,
+            "textes_distincts": 58
+          },
+          "34E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 7,
+            "libelle": "animaux confinés",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "34F": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 271,
+            "libelle": "l'homme et l'animal (sauvage)",
+            "part_a_pref_rang_vrai": 0.2915,
+            "part_vue_c": 0.1292,
+            "textes_distincts": 96
+          },
+          "36B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "destruction, détérioration environnemental",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "41A": {
+            "a_pref_rang_null": 9,
+            "avec_marqueur": 0,
+            "couples": 3458,
+            "libelle": "logement",
+            "part_a_pref_rang_vrai": 0.3175,
+            "part_vue_c": 0.0402,
+            "textes_distincts": 100
+          },
+          "41B": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 26,
+            "couples": 589,
+            "libelle": "chauffage, éclairage, ventilation",
+            "part_a_pref_rang_vrai": 0.3056,
+            "part_vue_c": 0.034,
+            "textes_distincts": 92
+          },
+          "41C": {
+            "a_pref_rang_null": 8,
+            "avec_marqueur": 47,
+            "couples": 1567,
+            "libelle": "nutrition, alimentation, aliments",
+            "part_a_pref_rang_vrai": 0.2119,
+            "part_vue_c": 0.0262,
+            "textes_distincts": 97
+          },
+          "41D": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 93,
+            "couples": 1832,
+            "libelle": "mode, habillement",
+            "part_a_pref_rang_vrai": 0.3488,
+            "part_vue_c": 0.0213,
+            "textes_distincts": 98
+          },
+          "42A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 397,
+            "libelle": "procréation, naissance et petite enfance",
+            "part_a_pref_rang_vrai": 0.1914,
+            "part_vue_c": 0.0151,
+            "textes_distincts": 96
+          },
+          "42B": {
+            "a_pref_rang_null": 6,
+            "avec_marqueur": 0,
+            "couples": 675,
+            "libelle": "parents avec leurs enfants",
+            "part_a_pref_rang_vrai": 0.237,
+            "part_vue_c": 0.1348,
+            "textes_distincts": 96
+          },
+          "42D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 228,
+            "libelle": "fiançailles et mariage",
+            "part_a_pref_rang_vrai": 0.1272,
+            "part_vue_c": 0.0044,
+            "textes_distincts": 76
+          },
+          "42E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 276,
+            "libelle": "rites d'enterrement",
+            "part_a_pref_rang_vrai": 0.3333,
+            "part_vue_c": 0.0688,
+            "textes_distincts": 81
+          },
+          "42F": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 375,
+            "libelle": "gestion du ménage; ménagère au travail, femme au foyer",
+            "part_a_pref_rang_vrai": 0.2053,
+            "part_vue_c": 0.0053,
+            "textes_distincts": 93
+          },
+          "42G": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 0,
+            "couples": 558,
+            "libelle": "famille, liens de parenté, descendance",
+            "part_a_pref_rang_vrai": 0.2993,
+            "part_vue_c": 0.0287,
+            "textes_distincts": 96
+          },
+          "42Z": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 67,
+            "libelle": "familles exotiques et non monogames",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 38
+          },
+          "43A": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 548,
+            "libelle": "festivités, fêtes",
+            "part_a_pref_rang_vrai": 0.2573,
+            "part_vue_c": 0.0219,
+            "textes_distincts": 97
+          },
+          "43B": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 614,
+            "libelle": "récréation",
+            "part_a_pref_rang_vrai": 0.1303,
+            "part_vue_c": 0.0065,
+            "textes_distincts": 96
+          },
+          "43C": {
+            "a_pref_rang_null": 8,
+            "avec_marqueur": 18,
+            "couples": 2016,
+            "libelle": "sports, jeux et performances physiques",
+            "part_a_pref_rang_vrai": 0.2391,
+            "part_vue_c": 0.0179,
+            "textes_distincts": 98
+          },
+          "43D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 12,
+            "libelle": "autres activités de loisir",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "44A": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 693,
+            "libelle": "symboles d'un état (en général)",
+            "part_a_pref_rang_vrai": 0.2655,
+            "part_vue_c": 0.0202,
+            "textes_distincts": 94
+          },
+          "44B": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 1016,
+            "libelle": "le gouvernement, l'État; 'Politica', 'Auttorità o Potestà' (Ripa)",
+            "part_a_pref_rang_vrai": 0.2185,
+            "part_vue_c": 0.0394,
+            "textes_distincts": 98
+          },
+          "44C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 87,
+            "libelle": "le citoyen et ses droits",
+            "part_a_pref_rang_vrai": 0.1149,
+            "part_vue_c": 0.0115,
+            "textes_distincts": 39
+          },
+          "44D": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 299,
+            "libelle": "corps administratifs",
+            "part_a_pref_rang_vrai": 0.2241,
+            "part_vue_c": 0.0,
+            "textes_distincts": 94
+          },
+          "44E": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 66,
+            "libelle": "services publics",
+            "part_a_pref_rang_vrai": 0.0909,
+            "part_vue_c": 0.0303,
+            "textes_distincts": 40
+          },
+          "44F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 46,
+            "libelle": "révolution, révolte, rébellion",
+            "part_a_pref_rang_vrai": 0.0652,
+            "part_vue_c": 0.0,
+            "textes_distincts": 33
+          },
+          "44G": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 33,
+            "couples": 1104,
+            "libelle": "loi et jurisprudence",
+            "part_a_pref_rang_vrai": 0.1621,
+            "part_vue_c": 0.0154,
+            "textes_distincts": 97
+          },
+          "45A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 30,
+            "libelle": "guerre et paix",
+            "part_a_pref_rang_vrai": 0.1333,
+            "part_vue_c": 0.0,
+            "textes_distincts": 17
+          },
+          "45B": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 628,
+            "libelle": "le soldat; la vie soldatesque",
+            "part_a_pref_rang_vrai": 0.2102,
+            "part_vue_c": 0.0287,
+            "textes_distincts": 96
+          },
+          "45C": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 273,
+            "couples": 1125,
+            "libelle": "équipement et approvisionnement (de l'armée)",
+            "part_a_pref_rang_vrai": 0.1547,
+            "part_vue_c": 0.0044,
+            "textes_distincts": 96
+          },
+          "45D": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 368,
+            "libelle": "insignes; division des forces armées; rangs",
+            "part_a_pref_rang_vrai": 0.163,
+            "part_vue_c": 0.0435,
+            "textes_distincts": 79
+          },
+          "45E": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 586,
+            "libelle": "communication et transport (militaire)",
+            "part_a_pref_rang_vrai": 0.1689,
+            "part_vue_c": 0.0051,
+            "textes_distincts": 95
+          },
+          "45F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 9,
+            "libelle": "préparatifs pour le combat",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 7
+          },
+          "45G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 46,
+            "libelle": "mesures défensives (militaires)",
+            "part_a_pref_rang_vrai": 0.5,
+            "part_vue_c": 0.0,
+            "textes_distincts": 23
+          },
+          "45H": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 57,
+            "libelle": "bataille, combat en général",
+            "part_a_pref_rang_vrai": 0.0877,
+            "part_vue_c": 0.0,
+            "textes_distincts": 29
+          },
+          "45I": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 24,
+            "libelle": "après la bataille",
+            "part_a_pref_rang_vrai": 0.2083,
+            "part_vue_c": 0.0417,
+            "textes_distincts": 14
+          },
+          "45K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 97,
+            "libelle": "siège, guerre de siège",
+            "part_a_pref_rang_vrai": 0.2062,
+            "part_vue_c": 0.0825,
+            "textes_distincts": 29
+          },
+          "45L": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 38,
+            "libelle": "occupation ~ guerre",
+            "part_a_pref_rang_vrai": 0.2105,
+            "part_vue_c": 0.0,
+            "textes_distincts": 25
+          },
+          "45M": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 21,
+            "libelle": "non-combattants ~ guerre",
+            "part_a_pref_rang_vrai": 0.619,
+            "part_vue_c": 0.381,
+            "textes_distincts": 12
+          },
+          "46A": {
+            "a_pref_rang_null": 6,
+            "avec_marqueur": 0,
+            "couples": 1338,
+            "libelle": "la vie communautaire",
+            "part_a_pref_rang_vrai": 0.2078,
+            "part_vue_c": 0.0105,
+            "textes_distincts": 97
+          },
+          "46B": {
+            "a_pref_rang_null": 8,
+            "avec_marqueur": 0,
+            "couples": 1848,
+            "libelle": "commerce, affaires et finance",
+            "part_a_pref_rang_vrai": 0.1564,
+            "part_vue_c": 0.0162,
+            "textes_distincts": 99
+          },
+          "46C": {
+            "a_pref_rang_null": 10,
+            "avec_marqueur": 0,
+            "couples": 2592,
+            "libelle": "trafic et transport",
+            "part_a_pref_rang_vrai": 0.2407,
+            "part_vue_c": 0.0208,
+            "textes_distincts": 99
+          },
+          "46D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 167,
+            "libelle": "la presse, le journalisme",
+            "part_a_pref_rang_vrai": 0.1317,
+            "part_vue_c": 0.006,
+            "textes_distincts": 47
+          },
+          "46E": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 23,
+            "couples": 653,
+            "libelle": "poste, télégraphe et téléphone; services de la communication",
+            "part_a_pref_rang_vrai": 0.1761,
+            "part_vue_c": 0.0061,
+            "textes_distincts": 93
+          },
+          "47A": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 298,
+            "libelle": "établissements industriels",
+            "part_a_pref_rang_vrai": 0.3893,
+            "part_vue_c": 0.0302,
+            "textes_distincts": 85
+          },
+          "47B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 464,
+            "libelle": "métiers et industries",
+            "part_a_pref_rang_vrai": 0.1681,
+            "part_vue_c": 0.0,
+            "textes_distincts": 49
+          },
+          "47C": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 281,
+            "libelle": "procédés de fabrication, traitement des matières",
+            "part_a_pref_rang_vrai": 0.1708,
+            "part_vue_c": 0.0925,
+            "textes_distincts": 82
+          },
+          "47D": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 396,
+            "couples": 672,
+            "libelle": "machines, parties de machines; instruments et appareils",
+            "part_a_pref_rang_vrai": 0.25,
+            "part_vue_c": 0.0327,
+            "textes_distincts": 98
+          },
+          "47E": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 295,
+            "libelle": "organisation des métiers et industries",
+            "part_a_pref_rang_vrai": 0.2203,
+            "part_vue_c": 0.0,
+            "textes_distincts": 87
+          },
+          "47F": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 340,
+            "libelle": "avant et après la production",
+            "part_a_pref_rang_vrai": 0.1441,
+            "part_vue_c": 0.0088,
+            "textes_distincts": 81
+          },
+          "47G": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 2,
+            "couples": 856,
+            "libelle": "la construction",
+            "part_a_pref_rang_vrai": 0.2325,
+            "part_vue_c": 0.0,
+            "textes_distincts": 97
+          },
+          "47H": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 516,
+            "libelle": "industrie du textile et de l'habillement",
+            "part_a_pref_rang_vrai": 0.2791,
+            "part_vue_c": 0.0039,
+            "textes_distincts": 95
+          },
+          "47I": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 39,
+            "couples": 537,
+            "libelle": "agriculture, élevage (de bétail), horticulture, jardinier fleuriste, etc.",
+            "part_a_pref_rang_vrai": 0.2775,
+            "part_vue_c": 0.0279,
+            "textes_distincts": 93
+          },
+          "47K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "commerce de la pêche",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "47L": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 11,
+            "libelle": "industrie de la construction navale",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "48": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 20,
+            "libelle": "art",
+            "part_a_pref_rang_vrai": 0.15,
+            "part_vue_c": 0.0,
+            "textes_distincts": 10
+          },
+          "48A": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 1000,
+            "libelle": "l'art et le public; styles et décorations",
+            "part_a_pref_rang_vrai": 0.179,
+            "part_vue_c": 0.006,
+            "textes_distincts": 93
+          },
+          "48B": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 628,
+            "libelle": "l'artiste (en général)",
+            "part_a_pref_rang_vrai": 0.2755,
+            "part_vue_c": 0.0175,
+            "textes_distincts": 95
+          },
+          "48C": {
+            "a_pref_rang_null": 5,
+            "avec_marqueur": 18,
+            "couples": 3625,
+            "libelle": "les arts; les artistes",
+            "part_a_pref_rang_vrai": 0.2094,
+            "part_vue_c": 0.0154,
+            "textes_distincts": 100
+          },
+          "49A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 44,
+            "libelle": "éducation",
+            "part_a_pref_rang_vrai": 0.2045,
+            "part_vue_c": 0.0,
+            "textes_distincts": 21
+          },
+          "49B": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 551,
+            "libelle": "enseignement scolaire, éducation",
+            "part_a_pref_rang_vrai": 0.3212,
+            "part_vue_c": 0.0018,
+            "textes_distincts": 96
+          },
+          "49C": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 290,
+            "libelle": "aspects (en général) de la science",
+            "part_a_pref_rang_vrai": 0.1,
+            "part_vue_c": 0.0034,
+            "textes_distincts": 87
+          },
+          "49D": {
+            "a_pref_rang_null": 5,
+            "avec_marqueur": 28,
+            "couples": 1375,
+            "libelle": "mathématiques",
+            "part_a_pref_rang_vrai": 0.2553,
+            "part_vue_c": 0.0116,
+            "textes_distincts": 98
+          },
+          "49E": {
+            "a_pref_rang_null": 5,
+            "avec_marqueur": 110,
+            "couples": 922,
+            "libelle": "science et technologie",
+            "part_a_pref_rang_vrai": 0.1584,
+            "part_vue_c": 0.0033,
+            "textes_distincts": 97
+          },
+          "49G": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 499,
+            "libelle": "médecine, science médicale",
+            "part_a_pref_rang_vrai": 0.1643,
+            "part_vue_c": 0.022,
+            "textes_distincts": 95
+          },
+          "49K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 88,
+            "libelle": "disciplines de l'histoire; la philologie",
+            "part_a_pref_rang_vrai": 0.2273,
+            "part_vue_c": 0.0114,
+            "textes_distincts": 45
+          },
+          "49L": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 161,
+            "couples": 637,
+            "libelle": "écriture et lettres",
+            "part_a_pref_rang_vrai": 0.237,
+            "part_vue_c": 0.0251,
+            "textes_distincts": 95
+          },
+          "49M": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 109,
+            "libelle": "fabrication d'imprimés, fabrication de livre",
+            "part_a_pref_rang_vrai": 0.2294,
+            "part_vue_c": 0.0826,
+            "textes_distincts": 44
+          },
+          "49N": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 11,
+            "libelle": "lecture",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 8
+          },
+          "61A": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 263,
+            "libelle": "événements et situations historiques",
+            "part_a_pref_rang_vrai": 0.1445,
+            "part_vue_c": 0.0,
+            "textes_distincts": 97
+          },
+          "61B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 19,
+            "libelle": "personnages historiques (portraits et scènes de leur vie)",
+            "part_a_pref_rang_vrai": 0.1053,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "61C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 141,
+            "libelle": "noms propres de plantes et d'animaux",
+            "part_a_pref_rang_vrai": 0.3759,
+            "part_vue_c": 0.0,
+            "textes_distincts": 68
+          },
+          "61D": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 240,
+            "libelle": "noms géographiques de pays, régions, montagnes, rivières, etc.",
+            "part_a_pref_rang_vrai": 0.2833,
+            "part_vue_c": 0.0125,
+            "textes_distincts": 95
+          },
+          "61E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 5,
+            "libelle": "noms de villes et de villages",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 3
+          },
+          "61F": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 254,
+            "libelle": "noms de bâtiments historiques, d'endroits, de rues, etc.",
+            "part_a_pref_rang_vrai": 0.2598,
+            "part_vue_c": 0.0236,
+            "textes_distincts": 95
+          },
+          "61G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 9,
+            "libelle": "noms d'objets et d'objets fabriqués par l'homme",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 7
+          },
+          "61H": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 94,
+            "libelle": "noms d'organisations, de compagnies, de syndicats, etc.",
+            "part_a_pref_rang_vrai": 0.1383,
+            "part_vue_c": 0.0,
+            "textes_distincts": 55
+          },
+          "61I": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "noms d'événements et de situations historiques",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 2
+          },
+          "71A": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 258,
+            "libelle": "Genèse : de la création à l'expulsion du paradis, et les dernières années de la vie d'Adam et d'Eve",
+            "part_a_pref_rang_vrai": 0.3837,
+            "part_vue_c": 0.0039,
+            "textes_distincts": 64
+          },
+          "71B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "Genèse : de la descendance de Caïn et de Seth à Abraham",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71D": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "Genèse : histoire de Joseph",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71E": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 53,
+            "libelle": "Exode, Lévitique, Nombres, Deutéronome, Josué : de l'oppression du peuple d'Israël en Égypte à son établissement au pays de Canaan",
+            "part_a_pref_rang_vrai": 0.2075,
+            "part_vue_c": 0.1321,
+            "textes_distincts": 23
+          },
+          "71F": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "la période des Juges",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71G": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "histoire de Saül",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71H": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "histoire de David",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "71L": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 6,
+            "libelle": "le royaume divisé : histoire du royaume du sud (Juda)",
+            "part_a_pref_rang_vrai": 0.1667,
+            "part_vue_c": 0.0,
+            "textes_distincts": 4
+          },
+          "71O": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 105,
+            "libelle": "les prophètes (avant et après la captivité à Babylone)",
+            "part_a_pref_rang_vrai": 0.1524,
+            "part_vue_c": 0.0762,
+            "textes_distincts": 62
+          },
+          "71P": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 82,
+            "libelle": "histoire du prophète Daniel; ses visions et ses prophéties",
+            "part_a_pref_rang_vrai": 0.3049,
+            "part_vue_c": 0.0366,
+            "textes_distincts": 40
+          },
+          "71S": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 38,
+            "libelle": "les prophètes après la captivité à Babylone",
+            "part_a_pref_rang_vrai": 0.3421,
+            "part_vue_c": 0.0,
+            "textes_distincts": 20
+          },
+          "71W": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 151,
+            "libelle": "le livre de Job",
+            "part_a_pref_rang_vrai": 0.1854,
+            "part_vue_c": 0.0199,
+            "textes_distincts": 66
+          },
+          "71X": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 16,
+            "libelle": "les livres lyriques : les Psaumes et le Cantique des Cantiques",
+            "part_a_pref_rang_vrai": 0.375,
+            "part_vue_c": 0.0,
+            "textes_distincts": 10
+          },
+          "73A": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 49,
+            "libelle": "(épisodes de la vie de) Jean le Baptiste (Jean Baptiste), et la Vierge (Marie)",
+            "part_a_pref_rang_vrai": 0.5918,
+            "part_vue_c": 0.102,
+            "textes_distincts": 25
+          },
+          "73B": {
+            "a_pref_rang_null": 9,
+            "avec_marqueur": 0,
+            "couples": 48,
+            "libelle": "naissance et jeunesse de Jésus-Christ",
+            "part_a_pref_rang_vrai": 0.2083,
+            "part_vue_c": 0.3125,
+            "textes_distincts": 19
+          },
+          "73C": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 142,
+            "libelle": "la vie publique de Jésus-Christ : de son baptême à sa Passion",
+            "part_a_pref_rang_vrai": 0.2042,
+            "part_vue_c": 0.0493,
+            "textes_distincts": 37
+          },
+          "73D": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 858,
+            "couples": 1268,
+            "libelle": "la Passion de Jésus-Christ",
+            "part_a_pref_rang_vrai": 0.2366,
+            "part_vue_c": 0.0252,
+            "textes_distincts": 100
+          },
+          "73E": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 48,
+            "libelle": "événements allant de la Résurrection à la Pentecôte (Matthieu 28; Marc 16; Luc 4; Jean 20-21; Actes 1:3-11); et la mort de Marie et de Joseph",
+            "part_a_pref_rang_vrai": 0.125,
+            "part_vue_c": 0.0833,
+            "textes_distincts": 15
+          },
+          "73F": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 150,
+            "libelle": "vies et actes des apôtres de Jésus-Christ; les épîtres",
+            "part_a_pref_rang_vrai": 0.4333,
+            "part_vue_c": 0.1467,
+            "textes_distincts": 32
+          },
+          "73G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 25,
+            "libelle": "Apocalypse de Jean, Révélation de Jean",
+            "part_a_pref_rang_vrai": 0.48,
+            "part_vue_c": 0.0,
+            "textes_distincts": 18
+          },
+          "82A": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 3,
+            "couples": 3,
+            "libelle": "noms de personnages figurant dans une oeuvre littéraire",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "82B": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 283,
+            "libelle": "noms d'animaux, plantes, objets, etc. fictifs",
+            "part_a_pref_rang_vrai": 0.424,
+            "part_vue_c": 0.0035,
+            "textes_distincts": 98
+          },
+          "91A": {
+            "a_pref_rang_null": 1,
+            "avec_marqueur": 0,
+            "couples": 77,
+            "libelle": "genèse de l'univers ~ mythologie de l'antiquité classique",
+            "part_a_pref_rang_vrai": 0.4805,
+            "part_vue_c": 0.026,
+            "textes_distincts": 49
+          },
+          "91B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 73,
+            "libelle": "progéniture d'Uranus et de Gaia (les Titans, Cyclopes, Hécatonchires)",
+            "part_a_pref_rang_vrai": 0.6575,
+            "part_vue_c": 0.4932,
+            "textes_distincts": 46
+          },
+          "91E": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 13,
+            "libelle": "origine de l'homme",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 8
+          },
+          "92B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 101,
+            "libelle": "les principaux dieux du Ciel, et leur suite",
+            "part_a_pref_rang_vrai": 0.1188,
+            "part_vue_c": 0.0,
+            "textes_distincts": 55
+          },
+          "92C": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 101,
+            "libelle": "les principales déesses du Ciel, et leur suite",
+            "part_a_pref_rang_vrai": 0.1188,
+            "part_vue_c": 0.0,
+            "textes_distincts": 55
+          },
+          "92D": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 129,
+            "libelle": "divinités secondaires du Ciel ~ au service ou de l'entourage des grands dieux du Ciel",
+            "part_a_pref_rang_vrai": 0.186,
+            "part_vue_c": 0.0078,
+            "textes_distincts": 52
+          },
+          "92G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "divinités secondaires du Ciel ~ destin, sort, adversité",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.2,
+            "textes_distincts": 9
+          },
+          "92H": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 14,
+            "libelle": "les dieux des eaux : Neptune et son entourage",
+            "part_a_pref_rang_vrai": 0.3571,
+            "part_vue_c": 0.0,
+            "textes_distincts": 8
+          },
+          "92I": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 3,
+            "libelle": "les dieux des eaux : l'ancienne dynastie (première série) : les descendants de Pontus et les monstres marins",
+            "part_a_pref_rang_vrai": 1.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 2
+          },
+          "92K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 14,
+            "libelle": "les dieux des eaux : l'ancienne dynastie (seconde série) : les enfants d'Océan, les divinités des rivières, des nappes et bassins d'eau",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 8
+          },
+          "92L": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 0,
+            "couples": 146,
+            "libelle": "dieux de la terre et de la fertilité ~ des montagnes et des forêts",
+            "part_a_pref_rang_vrai": 0.363,
+            "part_vue_c": 0.0205,
+            "textes_distincts": 68
+          },
+          "92N": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 17,
+            "libelle": "dieux des Enfers",
+            "part_a_pref_rang_vrai": 0.8824,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "93A": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 1,
+            "libelle": "réunions des dieux",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 1
+          },
+          "94F": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 2,
+            "libelle": "la dixième année de la guerre de Troie (1re part.); la colère d'Achille : de la querelle à propos de Briséis à la mort de Patrocle",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "94G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 25,
+            "libelle": "la dixième année de la guerre de Troie (2e part.) : Achille reprend part au combat; ses derniers faits d'armes et sa mort",
+            "part_a_pref_rang_vrai": 0.28,
+            "part_vue_c": 0.12,
+            "textes_distincts": 17
+          },
+          "94I": {
+            "a_pref_rang_null": 6,
+            "avec_marqueur": 0,
+            "couples": 13,
+            "libelle": "aventures des Grecs après la chute de Troie; le retour d'Ulysse (Homère, Odyssée)",
+            "part_a_pref_rang_vrai": 0.1538,
+            "part_vue_c": 0.5385,
+            "textes_distincts": 6
+          },
+          "94L": {
+            "a_pref_rang_null": 7,
+            "avec_marqueur": 0,
+            "couples": 8,
+            "libelle": "(histoire d') Hercule (Héraclès)",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "94M": {
+            "a_pref_rang_null": 9,
+            "avec_marqueur": 0,
+            "couples": 9,
+            "libelle": "(histoire de) Thésée",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 1.0,
+            "textes_distincts": 1
+          },
+          "95A": {
+            "a_pref_rang_null": 4,
+            "avec_marqueur": 17,
+            "couples": 25,
+            "libelle": "les légendes héroïques de la Grèce (II) : les héros",
+            "part_a_pref_rang_vrai": 0.2,
+            "part_vue_c": 0.16,
+            "textes_distincts": 9
+          },
+          "95B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 15,
+            "couples": 24,
+            "libelle": "les légendes héroïques grecques (II) : les héroïnes",
+            "part_a_pref_rang_vrai": 0.25,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "96A": {
+            "a_pref_rang_null": 3,
+            "avec_marqueur": 2,
+            "couples": 97,
+            "libelle": "Divinités romaines, et divinités étrangères insérées dans le panthéon classique",
+            "part_a_pref_rang_vrai": 0.2165,
+            "part_vue_c": 0.0206,
+            "textes_distincts": 58
+          },
+          "97B": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 28,
+            "libelle": "métamorphoses d'hommes en plantes ou fleurs",
+            "part_a_pref_rang_vrai": 0.2857,
+            "part_vue_c": 0.0714,
+            "textes_distincts": 11
+          },
+          "97G": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 10,
+            "libelle": "métamorphoses d'hommes en astres et constellations",
+            "part_a_pref_rang_vrai": 0.4,
+            "part_vue_c": 0.0,
+            "textes_distincts": 3
+          },
+          "97H": {
+            "a_pref_rang_null": 2,
+            "avec_marqueur": 0,
+            "couples": 468,
+            "libelle": "métamorphoses d'hommes en eau, air ou un autre élément",
+            "part_a_pref_rang_vrai": 0.2607,
+            "part_vue_c": 0.0085,
+            "textes_distincts": 94
+          },
+          "97K": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 18,
+            "libelle": "métamorphoses ~ sexe",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 9
+          },
+          "97N": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 16,
+            "libelle": "métamorphoses d'animaux (fabuleux)",
+            "part_a_pref_rang_vrai": 0.0,
+            "part_vue_c": 0.0,
+            "textes_distincts": 5
+          },
+          "97O": {
+            "a_pref_rang_null": 0,
+            "avec_marqueur": 0,
+            "couples": 192,
+            "libelle": "métamorphoses d'objets, de plantes et de fleurs",
+            "part_a_pref_rang_vrai": 0.401,
+            "part_vue_c": 0.0208,
+            "textes_distincts": 51
+          }
+        }
+      },
+      "marqueurs_couples": {
+        "lettre_doublee": 504,
+        "texte_parentheses": 2575
+      },
+      "precision_par_famille": {
+        "N1": {
+          "1": {
+            "c_jugés": 11,
+            "fausse": 16,
+            "indecidable": 0,
+            "jugés": 18,
+            "juste": 2,
+            "precision_globale": {
+              "juste_plus_fausse": 18,
+              "precision_HT": 0.015,
+              "wilson_brut": [
+                0.031,
+                0.328
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 11,
+              "precision_HT": 0.3529,
+              "wilson_brut": [
+                0.0514,
+                0.477
+              ]
+            },
+            "trop_generale": 0
+          },
+          "2": {
+            "c_jugés": 7,
+            "fausse": 16,
+            "indecidable": 0,
+            "jugés": 20,
+            "juste": 4,
+            "precision_globale": {
+              "juste_plus_fausse": 20,
+              "precision_HT": 0.007,
+              "wilson_brut": [
+                0.0807,
+                0.416
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 7,
+              "precision_HT": 0.3721,
+              "wilson_brut": [
+                0.2505,
+                0.8418
+              ]
+            },
+            "trop_generale": 0
+          },
+          "3": {
+            "c_jugés": 24,
+            "fausse": 24,
+            "indecidable": 3,
+            "jugés": 35,
+            "juste": 8,
+            "precision_globale": {
+              "juste_plus_fausse": 32,
+              "precision_HT": 0.0318,
+              "wilson_brut": [
+                0.1325,
+                0.4211
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 21,
+              "precision_HT": 0.6294,
+              "wilson_brut": [
+                0.2075,
+                0.5912
+              ]
+            },
+            "trop_generale": 1
+          },
+          "4": {
+            "c_jugés": 28,
+            "fausse": 76,
+            "indecidable": 1,
+            "jugés": 87,
+            "juste": 10,
+            "precision_globale": {
+              "juste_plus_fausse": 86,
+              "precision_HT": 0.0109,
+              "wilson_brut": [
+                0.0644,
+                0.201
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 27,
+              "precision_HT": 0.5046,
+              "wilson_brut": [
+                0.2153,
+                0.5577
+              ]
+            },
+            "trop_generale": 0
+          },
+          "7": {
+            "c_jugés": 11,
+            "fausse": 13,
+            "indecidable": 0,
+            "jugés": 14,
+            "juste": 1,
+            "precision_globale": {
+              "juste_plus_fausse": 14,
+              "precision_HT": 0.0166,
+              "wilson_brut": [
+                0.0127,
+                0.3147
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 11,
+              "precision_HT": 0.2353,
+              "wilson_brut": [
+                0.0162,
+                0.3774
+              ]
+            },
+            "trop_generale": 0
+          },
+          "8": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "9": {
+            "c_jugés": 9,
+            "fausse": 7,
+            "indecidable": 0,
+            "jugés": 10,
+            "juste": 3,
+            "precision_globale": {
+              "juste_plus_fausse": 10,
+              "precision_HT": 0.0906,
+              "wilson_brut": [
+                0.1078,
+                0.6032
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 9,
+              "precision_HT": 0.1485,
+              "wilson_brut": [
+                0.1206,
+                0.6458
+              ]
+            },
+            "trop_generale": 3
+          }
+        },
+        "N3": {
+          "11D": {
+            "c_jugés": 2,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11F": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11H": {
+            "c_jugés": 3,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11I": {
+            "c_jugés": 3,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11K": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "11P": {
+            "c_jugés": 2,
+            "fausse": 4,
+            "indecidable": 0,
+            "jugés": 5,
+            "juste": 1,
+            "precision_globale": {
+              "juste_plus_fausse": 5,
+              "precision_HT": 0.0531,
+              "wilson_brut": [
+                0.0362,
+                0.6245
+              ]
+            },
+            "precision_vue_c": {
+              "statut": "insuffisant"
+            },
+            "trop_generale": 0
+          },
+          "12A": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "12G": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "13A": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "22A": {
+            "c_jugés": 0,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "22C": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "22E": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "23K": {
+            "c_jugés": 0,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "24C": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "25D": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "25F": {
+            "c_jugés": 0,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "25G": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "25H": {
+            "c_jugés": 2,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "25I": {
+            "c_jugés": 2,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 2,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "26B": {
+            "c_jugés": 1,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "31A": {
+            "c_jugés": 14,
+            "fausse": 12,
+            "indecidable": 3,
+            "jugés": 21,
+            "juste": 6,
+            "precision_globale": {
+              "juste_plus_fausse": 18,
+              "precision_HT": 0.0372,
+              "wilson_brut": [
+                0.1628,
+                0.5625
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 11,
+              "precision_HT": 0.6134,
+              "wilson_brut": [
+                0.2801,
+                0.7873
+              ]
+            },
+            "trop_generale": 1
+          },
+          "31B": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "31D": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "31G": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "33A": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "33B": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "33C": {
+            "c_jugés": 1,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "34F": {
+            "c_jugés": 7,
+            "fausse": 7,
+            "indecidable": 0,
+            "jugés": 7,
+            "juste": 0,
+            "precision_globale": {
+              "juste_plus_fausse": 7,
+              "precision_HT": 0.0,
+              "wilson_brut": [
+                0.0,
+                0.3543
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 7,
+              "precision_HT": 0.0,
+              "wilson_brut": [
+                0.0,
+                0.3543
+              ]
+            },
+            "trop_generale": 0
+          },
+          "41A": {
+            "c_jugés": 3,
+            "fausse": 4,
+            "indecidable": 1,
+            "jugés": 7,
+            "juste": 2,
+            "precision_globale": {
+              "juste_plus_fausse": 6,
+              "precision_HT": 0.0273,
+              "wilson_brut": [
+                0.0968,
+                0.7
+              ]
+            },
+            "precision_vue_c": {
+              "statut": "insuffisant"
+            },
+            "trop_generale": 0
+          },
+          "41B": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "41C": {
+            "c_jugés": 2,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 4,
+            "juste": 2,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "41D": {
+            "c_jugés": 0,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "42B": {
+            "c_jugés": 2,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "42E": {
+            "c_jugés": 1,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "42F": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "43A": {
+            "c_jugés": 1,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "43B": {
+            "c_jugés": 1,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "43C": {
+            "c_jugés": 1,
+            "fausse": 4,
+            "indecidable": 0,
+            "jugés": 4,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "44A": {
+            "c_jugés": 2,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "44B": {
+            "c_jugés": 0,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "44D": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "44G": {
+            "c_jugés": 0,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "45B": {
+            "c_jugés": 0,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "45D": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "45E": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "45K": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "46A": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "46C": {
+            "c_jugés": 2,
+            "fausse": 4,
+            "indecidable": 0,
+            "jugés": 5,
+            "juste": 1,
+            "precision_globale": {
+              "juste_plus_fausse": 5,
+              "precision_HT": 0.3109,
+              "wilson_brut": [
+                0.0362,
+                0.6245
+              ]
+            },
+            "precision_vue_c": {
+              "statut": "insuffisant"
+            },
+            "trop_generale": 0
+          },
+          "46E": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "47A": {
+            "c_jugés": 0,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "47D": {
+            "c_jugés": 1,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "47F": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "47G": {
+            "c_jugés": 0,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "47H": {
+            "c_jugés": 0,
+            "fausse": 4,
+            "indecidable": 0,
+            "jugés": 4,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "47I": {
+            "c_jugés": 1,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "48A": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "48B": {
+            "c_jugés": 1,
+            "fausse": 4,
+            "indecidable": 0,
+            "jugés": 4,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "48C": {
+            "c_jugés": 7,
+            "fausse": 9,
+            "indecidable": 0,
+            "jugés": 11,
+            "juste": 2,
+            "precision_globale": {
+              "juste_plus_fausse": 11,
+              "precision_HT": 0.0111,
+              "wilson_brut": [
+                0.0514,
+                0.477
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 7,
+              "precision_HT": 0.4823,
+              "wilson_brut": [
+                0.0822,
+                0.6411
+              ]
+            },
+            "trop_generale": 0
+          },
+          "49B": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "49D": {
+            "c_jugés": 0,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "49G": {
+            "c_jugés": 1,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "49L": {
+            "c_jugés": 1,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "71A": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "71D": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "71E": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "71O": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "73B": {
+            "c_jugés": 3,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "73D": {
+            "c_jugés": 5,
+            "fausse": 5,
+            "indecidable": 0,
+            "jugés": 6,
+            "juste": 1,
+            "precision_globale": {
+              "juste_plus_fausse": 6,
+              "precision_HT": 0.1341,
+              "wilson_brut": [
+                0.0301,
+                0.5635
+              ]
+            },
+            "precision_vue_c": {
+              "juste_plus_fausse": 5,
+              "precision_HT": 0.6028,
+              "wilson_brut": [
+                0.0362,
+                0.6245
+              ]
+            },
+            "trop_generale": 0
+          },
+          "73F": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "82B": {
+            "c_jugés": 0,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "91B": {
+            "c_jugés": 2,
+            "fausse": 2,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "94G": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "94L": {
+            "c_jugés": 1,
+            "fausse": 1,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          },
+          "94M": {
+            "c_jugés": 1,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 1,
+            "juste": 1,
+            "statut": "insuffisant",
+            "trop_generale": 1
+          },
+          "95A": {
+            "c_jugés": 2,
+            "fausse": 0,
+            "indecidable": 0,
+            "jugés": 2,
+            "juste": 2,
+            "statut": "insuffisant",
+            "trop_generale": 2
+          },
+          "97H": {
+            "c_jugés": 2,
+            "fausse": 3,
+            "indecidable": 0,
+            "jugés": 3,
+            "juste": 0,
+            "statut": "insuffisant",
+            "trop_generale": 0
+          }
+        }
+      },
+      "sommes_par_niveau": {
+        "N1": 70532,
+        "N2": 70532,
+        "N3": 70532
+      }
+    }
+  }
+}

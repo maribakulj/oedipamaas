@@ -1,0 +1,61 @@
+
+== libelles_lus ==
+en : 69509 parties
+en : 69509 analyses réemployées, 0 textes à analyser
+fr : 69587 parties
+fr : 69587 analyses réemployées, 0 textes à analyser
+écrit /home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base/libelles_lus.pl
+empreinte du code de libelles_lus : 13 fichiers, 2 entrées de la base ; produit da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935
+libelles_lus : fait en 88 s
+
+== definitions_index ==
+concept echec 1
+genre ok 500
+classe echec 80
+recit echec 2
+attribut ok 213
+concept ok 2535
+rubrique ok 132
+classe ok 23608
+individu echec 1096
+individu ok 13834
+scene ok 30383
+recit ok 9010
+sens unique 21661
+statut partielle 16631
+sens hierarchie 41314
+sens aucun 65277
+statut compilee 63452
+sens bilingue 187542
+statut non_prise_en_charge 1311
+empreinte du code de definitions_index : 28 fichiers, 4 entrées de la base ; produit 84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369
+definitions_index : fait en 660 s
+
+== requetes_index ==
+Warning: /home/user/wt/E7/oedipamaas/socle/requetes_iconclass.pl:517:
+Warning:    Clauses of requetes_iconclass:raison/5 are not together in the source-file
+Warning:    Earlier definition at /home/user/wt/E7/oedipamaas/socle/requetes_iconclass.pl:511
+Warning:    Current predicate: requetes_iconclass:assertion_de_portee/3
+Warning:    Use :- discontiguous requetes_iconclass:raison/5. to suppress this message
+81394 compilations
+332.6 s
+empreinte du code de requetes_index : 31 fichiers, 6 entrées de la base ; produit 8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc
+[compilee-10725,invalide-359,non_prise_en_charge-16101,partielle-54209]
+compilee (en) : 5485 au total, 5485 equivalentes, 0 renforcees (part renforcee : 0.0 %)
+compilee (fr) : 5240 au total, 5240 equivalentes, 0 renforcees (part renforcee : 0.0 %)
+compilee renforcees, par regle : aucune
+C14 : 42 lignes portent defaut_de_ressource, 39 defaut_de_ressource_importe
+lot 2 : 158 lignes portent negation_de_modificateur/1
+lot 2 : 575 lignes portent genitif_lu_comme_identite/2
+lot 2 : 8 lignes portent absolue_lue_comme_apposition/2
+lot 2 : 759 lignes portent repere_temporel_perdu/1
+lot 2 : 13 lignes portent adversaire_mal_rattache/2
+lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : [contre-a1-22,meme-a1-2703,meme-a2-274,meme-a3-53]
+lot 3 : interrupteurs des detecteurs (nom-etat) : [c20-actif,c21-actif]
+lot 3 : 2899 lignes portent relation_generalisee(_, lieu) (tous statuts)
+lot 3 : 998 lignes portent relation_generalisee(_, instrument) (tous statuts)
+lot 3 : 323 lignes compilee passent a partielle (roles-langue : nombre) : [[instrument]-en-37,[instrument]-fr-28,[lieu]-en-148,[lieu]-fr-104,[lieu,instrument]-en-4,[lieu,instrument]-fr-2] ; dont 0 renforcees avant (part renforcee : 0.0 %)
+lot 3 : atomes sans preposition source, sans raison (statut-role-cause-nombre) : [non_prise_en_charge-instrument-introuvable-1,non_prise_en_charge-lieu-introuvable-4,partielle-instrument-introuvable-181,partielle-lieu-introuvable-558]
+C14, relevé (motif-avant-après : nombre de lignes d'index) : [absent_de_l_index-absent_de_l_index-absent_de_l_index-1,designee-compilee-partielle-42,designee-invalide-invalide-2,designee-non_prise_en_charge-non_prise_en_charge-27,designee-partielle-partielle-46,importe-compilee-partielle-39] ; relevé : /home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base/requetes_index.defauts.tsv
+requetes_index : fait en 358 s
+chaîne reconstruite et acceptée par le contrôle : /home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base

@@ -1,0 +1,83 @@
+{
+ "objet": "réservoir de textes du jeu indépendant de sélection contextuelle des sens (SEL) : textes tiers, hors de toute branche",
+ "date_telechargement": "2026-12-19",
+ "graine": 20261219,
+ "sources": [
+  {
+   "nom": "Art Institute of Chicago",
+   "langue": "en",
+   "url": "https://api.artic.edu/api/v1/artworks/search (balayage par identifiants croissants, notices à description)",
+   "licence_lue": {
+    "description": "CC BY 4.0",
+    "autres_champs": "CC0 1.0",
+    "texte_verbatim": [
+     "The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data in this response is licensed under a Creative Commons Zero (CC0) 1.0 designation and the Terms and Conditions of artic.edu."
+    ]
+   },
+   "champ_texte": "description",
+   "notices_lues": 13875,
+   "empreinte_pages": "943a68184ee402f878fcafee3598267c4135f98add5b9367060c17db4365aeeb",
+   "dossier": "brut/aic_20261219",
+   "eligibles": 13843
+  },
+  {
+   "nom": "Cleveland Museum of Art",
+   "langue": "en",
+   "url": "https://openaccess-api.clevelandart.org/api/artworks/?cc0=1",
+   "licence_lue": {
+    "share_license_status_par_valeur": {
+     "CC0": 42634
+    },
+    "copyright_par_valeur": {
+     "None": 42634
+    },
+    "texte": "CC0 1.0 : champ share_license_status de chaque notice (valeur CC0 pour toutes les notices rendues avec cc0=1) ; la licence du champ description n'est pas distinguée de celle de la notice"
+   },
+   "champ_texte": "description",
+   "notices_lues": 42634,
+   "empreinte_pages": "606acf117e957b344c5d00a9ba560ccabe81ac870e1c01e5c31de2b59eeb085e",
+   "dossier": "brut/cleveland_20261219",
+   "eligibles": 15681
+  },
+  {
+   "nom": "Joconde (POP, musées de France)",
+   "langue": "fr",
+   "url": "https://ministere-culture.s3.sbg.io.cloud.ovh.net/POP/joconde.csv",
+   "licence_lue": "champ license = lov2 (Licence Ouverte v2.0 Etalab) ; extras.dcat.license et extras.dcat.rights = https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+   "reserve_licence": "Page https://pop.culture.gouv.fr/donnees-ouvertes (lue le 19/12/2026) : les informations consultables sur POP sont « pour partie soumises, expressément ou supposément, au droit d'auteur » ; seules les informations publiques téléchargeables sur data.culture.gouv.fr (jeu de données) sont dites librement réutilisables. Licence retenue : Licence Ouverte v2.0 au niveau du jeu de données ; aucune licence par champ n'est publiée. Champ texte utilisé : Description. Le champ Artiste_sous_droits est conservé dans les métadonnées.",
+   "champ_texte": "Description",
+   "sha256_fichier": "03affbb3b4c926a3bf4f9a789f93fb767a861f4a8cd0b40931f1e9e0a8c8da3b",
+   "taille": 1260833876,
+   "last_modified": "Wed, 16 Dec 2026 03:01:56 GMT",
+   "notices_lues": 1074350,
+   "dossier": "brut/joconde_20261219",
+   "eligibles": 208214
+  }
+ ],
+ "critere_eligibilite": "texte descriptif d'au moins 15 mots ; langue vérifiée par mots-outils ; doublons exacts retirés",
+ "reservoir": {
+  "notices": 8000,
+  "sha256_reservoir_jsonl": "990ba93ca69edb7aca44ddeed01ac820c73f10afd3635e7406b07ad170e28802",
+  "par_langue_et_source": {
+   "en|aic": 2000,
+   "en|cleveland": 2000,
+   "fr|joconde": 4000
+  },
+  "par_langue": {
+   "fr": 4000,
+   "en": 4000
+  }
+ },
+ "exclusion": {
+  "collecte": "exclusion/collecte_20261219",
+  "empreintes_bancs_sha256": {
+   "collecte_20261219": "35ba351027d25550ccde8a655d38a34ec814d27e54222855da7daf0ea81d14ad"
+  },
+  "exclus_du_pool": 500,
+  "par_raison": {
+   "tranche_de_tirage_de_developpement_joconde": 498,
+   "recouvrement_5grammes": 2
+  },
+  "limite": "bancs de qualification et jeu indépendant de qualification non ouverts : disjonction non vérifiable (PROTOCOLE_SEL.md § 3.4, SEL.Q4)"
+ }
+}

@@ -1,0 +1,1667 @@
+{
+ "004c65cb": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "01029e36": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "01644225": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "adjudication"
+ },
+ "01ee9e77": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "024b8287": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "03584e40": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "03a5285a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "04130885": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "04abcb02": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "055c5c07": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0584bc9d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "06c14774": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "09d246ab": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "09d69072": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0a8320f3": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0cc9a905": {
+  "reponse": "indecidable",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0cec5fce": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0e292b2a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0edc13b3": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0f11e3b6": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "0f29c481": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0f4f993f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0f797dd8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "0fc76163": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "adjudication"
+ },
+ "106614a8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "10767d13": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "10f6911e": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "1180eb0f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "11992591": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "127b187c": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "141ca8bf": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "1429e827": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "14918793": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "14d48397": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1567235a": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "1586b850": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1615c06f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1760e95f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "187642c0": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "19828f21": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "19f22cad": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1a4221fd": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1bc0bc11": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1c2f85aa": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1c82ab4c": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1ca9a437": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1cc4c57a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1ce8914d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1d17bd9b": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "1d8d9343": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "1de5cb3d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "1f7795a7": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "2235b707": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "2256acf7": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "22bc2903": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "22d1cacb": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "23464bb6": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "2392ee47": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "24cc7dc9": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "2505bb04": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "2638b34a": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "27acafd8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "2b46aa7c": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "2bf2411e": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "2bfdecbb": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "2c7b1c5b": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "2cb591e4": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "2d1fd90e": {
+  "reponse": "indecidable",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "2d8b77a5": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "adjudication"
+ },
+ "2ee9ce06": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "3193a69c": {
+  "reponse": "indecidable",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "322c8383": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "355c75f4": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "35b5bffe": {
+  "reponse": "indecidable",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "362847df": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "366f30a8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "36c449ba": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "387fb3c1": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "38c584b0": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "393ddcff": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "39cf1032": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "3d244d8d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "3dc2d442": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "4022a438": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "4084ec70": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "408b9bb3": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "40a2e484": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "4292f615": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "441bd5fb": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "44367863": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "448a9c23": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "44ac348e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "44d55293": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "44dfca39": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "adjudication"
+ },
+ "4697b006": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "4aaada64": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "4c62560e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "4cb2459a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "4ec11d2e": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "adjudication"
+ },
+ "4ecbbce4": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "50b9d89a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "51543eab": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5172e217": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "519a3069": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5206c92a": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "523d5e10": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "52750cb5": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "528ac8ac": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "54a09b8f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "550c1ef7": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "55c043b6": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "55c3cd45": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "59266930": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "59297acb": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "593b0580": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "599d9adf": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5a70cfff": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5ac57c42": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5ae0071d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5b4d0b65": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5b673442": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5b6c8bce": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5c105970": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5c147a48": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5c432e95": {
+  "reponse": "indecidable",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5c96b851": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5d3f6008": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5d551b8a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "5df11592": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "5f4c7fe4": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "adjudication"
+ },
+ "6011d17b": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "6094acd8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "60aa155e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "60d3ec23": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "60d4a688": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "61dd0d24": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "61f57bb8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "620acb9e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "6291be1f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "63cfc1e5": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "63d78793": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "648b46d0": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "686bfa1c": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "691b5edf": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "69e16155": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "6ad2f642": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "6b1e6a60": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "6b6df359": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "6c19e93c": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "6dcc3ee4": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "6e4ec513": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "6fcb319e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "7026e39f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "708bc075": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "71926189": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "72395d82": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "74716aa4": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "74c1da5e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "751175c2": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "759d5055": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "772492ad": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "7a476ad0": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "7a6093ac": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "7b5fc4bc": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "7ccca998": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "7d3ba01a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "7e7507d5": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "7e8f7ca1": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "7eb02b9e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "7edeb051": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "7ff45e96": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8182f8f5": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "81f253b1": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8331b878": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "835e851b": {
+  "reponse": "indecidable",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "83846c2e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "83ceccd8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "842c951f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "84e617f0": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "84f7480e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "85ec401b": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "862adae3": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "864958cf": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "86622410": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "874f3741": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8822a58d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "88ea20f5": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "88f096bf": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "8970ce69": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8971f259": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8989f8d6": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8a3fb0af": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8b029cb0": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8b41ee3c": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8be52fc3": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8d56291d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8d5a1d28": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8dd6f0aa": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8e67cf80": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8ec8e94e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "8f4ccfc2": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "90113b7a": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "9119b09b": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "920efd8e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "adjudication"
+ },
+ "9460aee8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "97fe31cd": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "988f70b8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "9934297d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "994f136b": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "9a37eb0b": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "9bc69057": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "9c599756": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "adjudication"
+ },
+ "9cd6f519": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "9dc1f733": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "9dec8f65": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "9e764cb4": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "9e8e2b23": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "adjudication"
+ },
+ "9f236400": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "a12082fa": {
+  "reponse": "indecidable",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "a242bcf5": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "a2b3f223": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "a2c40e61": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "a43f35da": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "a63e012a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "a75b0eb2": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "a7ffadbc": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "a86f32f2": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "a8847edc": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "aa145ebb": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "aa3a28d7": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "abcfc4b5": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "ad965be3": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b0bbc97c": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b1788ab1": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b2669c9c": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b377efaa": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b502c7af": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "adjudication"
+ },
+ "b5549822": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b5c71b5e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b6b04b13": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b715c9c0": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b767e83a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b886ab71": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "b9bd8f7d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "bad31248": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "bee2ff3f": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "adjudication"
+ },
+ "bf0080c6": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "bf245d56": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "bf34ff07": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "c0384a11": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "c0c9050e": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "c26f6cca": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "c333834e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "c37618da": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "c3fbefa9": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "c7587d36": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "c78299a3": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "c926dcb1": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "c955cbc9": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "ca64374f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "ca72d8fe": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "cb435694": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "cbe9b70c": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "cc27074d": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "adjudication"
+ },
+ "cd4ef3dd": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "cd5d9efe": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "cda43c7a": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "ce1cd07f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "ce974052": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "cefb0f01": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "cfeb724f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "d024c0f2": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "d23f56a5": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "d2a8bf31": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "d400ebad": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "d507c05c": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "d6fb1dd9": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "d7de61b5": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "d91a9953": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "d92c4f85": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "da06e933": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "da3ed568": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "db2b241e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "db4ce2a6": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "dbd6720b": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "dc22b2f7": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "deca7815": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "df49f683": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "df8b6f28": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "df8d2961": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "dfd3d699": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "dfd4aed3": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "e1388ddb": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "adjudication"
+ },
+ "e164ea3c": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "accord"
+ },
+ "e291da38": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "e2b3e059": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "e2ce0fe7": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "e35d3f8f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "e36a653d": {
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "origine": "adjudication"
+ },
+ "e389535e": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "e4402e95": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "e5536333": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "e5e69d68": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "e638765f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "e74b6039": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "e8db33a8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "ea4fdd76": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "eab5133f": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "eb2130cb": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "ec3d0431": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "efa69e41": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f1be8beb": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "accord"
+ },
+ "f28ad8ab": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f3d44f02": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f44b7f36": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f56486fc": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f572afc0": {
+  "reponse": "juste",
+  "specificite": "adequate",
+  "origine": "adjudication"
+ },
+ "f75d6e52": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f7d9f9cd": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f89884bb": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f8bb6fc9": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f8d49874": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f98c9c12": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "f9989fb2": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "fb863aa8": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "fc795175": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "fcf6a9cf": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "fe38f9fa": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "fe6b4d29": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "feb184f2": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "fec3ace3": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "fee54df9": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ },
+ "ff0036e9": {
+  "reponse": "fausse",
+  "specificite": null,
+  "origine": "accord"
+ }
+}

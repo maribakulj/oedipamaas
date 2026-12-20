@@ -1,0 +1,4 @@
+Warning: /home/user/brouillon/revue_ce/diag_x1.pl:13:
+Warning:    Local definition of user:main/0 overrides weak import from diag_b5
+x1_inc6_chemin_sans_arete : statut_K=etablie statut_Kmoins=etablie lot=1 C_E=independant C_X=independant C_C=sain INC6_arete=ne_viole_pas qualification=aucun
+cf11_chemin_sans_arete : statut_K=etablie statut_Kmoins=etablie lot=1 C_E=independant C_X=depend C_C=contamine INC6_arete=ne_viole_pas qualification=aucun

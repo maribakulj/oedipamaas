@@ -1,0 +1,8 @@
+statut	etiquette_finale	N	n_10	n_15	taux_10	taux_15
+accord	fausse	269	24	26	0.089219	0.096654
+accord	indecidable	7	0	0	0.000000	0.000000
+accord	juste	43	12	12	0.279070	0.279070
+accord	toutes	319	36	38	0.112853	0.119122
+adjudique	fausse	8	8	8	1.000000	1.000000
+adjudique	juste	7	4	5	0.571429	0.714286
+adjudique	toutes	15	12	13	0.800000	0.866667

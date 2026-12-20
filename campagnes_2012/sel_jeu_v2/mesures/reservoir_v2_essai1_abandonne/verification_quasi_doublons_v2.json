@@ -1,0 +1,16 @@
+{
+ "textes_v2": 10003,
+ "paires_inclusion_ge_0.5": 0,
+ "exemples_ge_0.5": [],
+ "paires_inclusion_ge_0.3": 1500,
+ "jaccard_maximal": 0.314,
+ "textes_v1": 8000,
+ "textes_v1_retires_de_v2": 416,
+ "textes_v1_retires_par_source": {
+  "aic": 84,
+  "cleveland": 96,
+  "joconde": 236
+ },
+ "textes_v1_conserves": 7584,
+ "objets_en_double": 0
+}

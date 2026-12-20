@@ -1,0 +1,10 @@
+[
+ {"id": "bee2ff3f", "reponse": "juste", "specificite": "adequate", "justification": "La main du vieil homme est montrée posée sur l'épaule du compagnon ; aucune subdivision plus fine de « main » (doigt, paume) n'est décrite, le geste relève d'une autre branche (31A25)."},
+ {"id": "5f4c7fe4", "reponse": "juste", "specificite": "adequate", "justification": "Pan se lance à la poursuite d'une nymphe qui le fuit : poursuite et amour non réciproque montrés au présent ; le code narratif de Pan et Syrinx est un code complémentaire d'une autre branche, pas une précision de 33C3."},
+ {"id": "4ec11d2e", "reponse": "juste", "specificite": "adequate", "justification": "L'homme se tient le front à deux mains : les mains sont montrées ; la migraine et le geste relèvent d'autres branches."},
+ {"id": "44dfca39", "reponse": "fausse", "justification": "« Adversaire » désigne ici l'opposant sportif d'une lutte, sens étranger à 33B (hostilité, inimitié, ennemi)."},
+ {"id": "e1388ddb", "reponse": "juste", "specificite": "adequate", "justification": "Vénus (la déesse, elle marche pieds nus) est figurée ; aucun épisode précis n'est dit (l'épine de rose n'est pas mentionnée), donc pas de code plus fin attendu."},
+ {"id": "f572afc0", "reponse": "juste", "specificite": "adequate", "justification": "Les mains des membres de la famille sont explicitement décrites, posées sur leurs genoux."},
+ {"id": "e36a653d", "reponse": "juste", "specificite": "trop_generale", "justification": "Les mains reposant sur les genoux sont une posture des mains, mais un code de posture déterminée (mains au giron) serait attendu plutôt que le nœud « in general »."},
+ {"id": "2d8b77a5", "reponse": "juste", "specificite": "adequate", "justification": "Achab est figuré recevant des envoyés syriens ; la réponse non montrée laisse indéterminé l'épisode (première ou seconde ambassade de Ben-Hadad), donc aucun code d'épisode plus fin n'est attribuable."}
+]

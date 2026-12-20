@@ -1,0 +1,1180 @@
+{
+ "source": "smithsonian",
+ "debut": "2026-12-20T14:03:45+00:00",
+ "fin": "2026-12-20T14:04:47+00:00",
+ "user_agent": "bibliographie-corpus/1.0",
+ "cle_api": null,
+ "compte": null,
+ "fichiers": [
+  {
+   "http": 200,
+   "octets": 949179,
+   "sha256": "173938d5bd37ea819fae40f0ddff5a58de8e69dc6907a0492ba39b67a5ba9048",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:49 GMT",
+    "ETag": "\"de701b4fb474e5f66958575fc0f35f47\"",
+    "Content-Length": "949179",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/00.txt",
+   "fichier": "chndm_00.txt",
+   "secondes": 0.5
+  },
+  {
+   "http": 200,
+   "octets": 1029636,
+   "sha256": "ae817191c118a9e3e99d53c9bc0fa399628052d9debe5961ac9b88faa140456b",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"42aecdb7d2bdbf47fa076e4e5b7b7824\"",
+    "Content-Length": "1029636",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/01.txt",
+   "fichier": "chndm_01.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 857309,
+   "sha256": "124bd5e2c2f1014fa3552c92ac8e8f4dff6267ec2a6ab088a6f51f44b8d81435",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"4a0a52bf7437ae049decefbd4bc2fcdb\"",
+    "Content-Length": "857309",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/02.txt",
+   "fichier": "chndm_02.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 820988,
+   "sha256": "43b486d4186b21d097754ab694af96cd91880231fc61224f9b90dcd823202f7a",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"996390b784c34d9e401e5a931200a69e\"",
+    "Content-Length": "820988",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/03.txt",
+   "fichier": "chndm_03.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 1095748,
+   "sha256": "46ef6021a412071bb68cd3db17b8b601edc38d15ee77c905ed9859eb43b8f53b",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"f3b458b50c302ad9b7a0678cc44b9b90\"",
+    "Content-Length": "1095748",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/04.txt",
+   "fichier": "chndm_04.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 825508,
+   "sha256": "c4a84c16075b04363cf040f9f712808670c07b009b09c8f893b958301f655ad8",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"7275d15b26a82a5e35824c8aa905aa5e\"",
+    "Content-Length": "825508",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/05.txt",
+   "fichier": "chndm_05.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 907771,
+   "sha256": "5a6445c4e5fa6798227ae0fa3a2bf10d8213f5d90f517a105d49181b7fb522c1",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"67474645a1de2ef65c2333da60309b68\"",
+    "Content-Length": "907771",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/06.txt",
+   "fichier": "chndm_06.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 979870,
+   "sha256": "8289eee866f5bc7933f02f305eb5bd839a38a9947ca931b0818ca4ca24943200",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"eda3d402309dd5368d2c8ad18643bae7\"",
+    "Content-Length": "979870",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/07.txt",
+   "fichier": "chndm_07.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 836963,
+   "sha256": "1f5f85204ad7aba6c88065018dff62d9747cc1780deab2105666e5159cf0a707",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"0070e02c0a11107af9a152d70f0fe97e\"",
+    "Content-Length": "836963",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/08.txt",
+   "fichier": "chndm_08.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 860235,
+   "sha256": "af37c95cb4ffedfd1c3002e0c7df99f591fa6d1576e2e3075c2dad16931954f2",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"9b7a749f9d42de6b32335be3a5a8426b\"",
+    "Content-Length": "860235",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/09.txt",
+   "fichier": "chndm_09.txt",
+   "secondes": 0.5
+  },
+  {
+   "http": 200,
+   "octets": 809687,
+   "sha256": "057f24f286402e64f0ac28da9352db097a824adb7914e3fd140981c635df376c",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"ddc2006ff7dfaa177485bde5885476b1\"",
+    "Content-Length": "809687",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/0a.txt",
+   "fichier": "chndm_0a.txt",
+   "secondes": 0.3
+  },
+  {
+   "http": 200,
+   "octets": 821613,
+   "sha256": "8a2cbe1940760d74634c9f4efe8210f2cfb6ad07bb050986431b547527a50e27",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"a8c89dedd127453cc8903a8ceeafcfeb\"",
+    "Content-Length": "821613",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/0b.txt",
+   "fichier": "chndm_0b.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 1036806,
+   "sha256": "914967f8a874ccaceddffb475a6b44b1cc19c9746acaf5f0fcf05c1692955d9f",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"79fec475171e8f093d7b3fa193fa4f6f\"",
+    "Content-Length": "1036806",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/0c.txt",
+   "fichier": "chndm_0c.txt",
+   "secondes": 0.7
+  },
+  {
+   "http": 200,
+   "octets": 892343,
+   "sha256": "d99df5526da8728e745423cff038b655aee212483f398308d20af30e2cc1d6d5",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"244ff5c50e732b851d2eebb498b58267\"",
+    "Content-Length": "892343",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/0d.txt",
+   "fichier": "chndm_0d.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 962944,
+   "sha256": "6c8dbd484357a4e950192212c2190235a829c4316b7a10647a783d02578455b3",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"01788177009e18be7dce99cb651e3b64\"",
+    "Content-Length": "962944",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/0e.txt",
+   "fichier": "chndm_0e.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 871491,
+   "sha256": "9d9c455d0b5ee83af9eb11b442f24fd9c74df8d6fee7ee989614d3fc33d2895a",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:50 GMT",
+    "ETag": "\"6b121ed708a2f181ad97800d9f443e0c\"",
+    "Content-Length": "871491",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/chndm/0f.txt",
+   "fichier": "chndm_0f.txt",
+   "secondes": 0.5
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:30 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/00.txt",
+   "fichier": "nmafa_00.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 5815,
+   "sha256": "c64bca3532c6e048084cf1973ca1c3de6fd2093b8944fa83a12520fe6a70039d",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:29 GMT",
+    "ETag": "\"e7889ef5d0a543a4033e2be4a08ec985\"",
+    "Content-Length": "5815",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/01.txt",
+   "fichier": "nmafa_01.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:30 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/02.txt",
+   "fichier": "nmafa_02.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 14525,
+   "sha256": "76cc16072a6a236c6c5f12e5b80838ce68d5db769f46ec5baac71b467218c616",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:29 GMT",
+    "ETag": "\"164f8b6c3a65ed93856817970c2fe978\"",
+    "Content-Length": "14525",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/03.txt",
+   "fichier": "nmafa_03.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:29 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/04.txt",
+   "fichier": "nmafa_04.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:30 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/05.txt",
+   "fichier": "nmafa_05.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:30 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/06.txt",
+   "fichier": "nmafa_06.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 6386,
+   "sha256": "29caf248408c9d15b9cd6e7368de5bf25446b09a2dc595eae9f0c9a89ea317ff",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:29 GMT",
+    "ETag": "\"e168a9973af1e005c398715d21cec5f1\"",
+    "Content-Length": "6386",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/07.txt",
+   "fichier": "nmafa_07.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 10748,
+   "sha256": "e4d11fded83ad0c7f39c73559a67076a29576c64c60f5f1f589a86445556526a",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:29 GMT",
+    "ETag": "\"0f23e5090e0bf707f896fd2f1bc8ec91\"",
+    "Content-Length": "10748",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/08.txt",
+   "fichier": "nmafa_08.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:30 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/09.txt",
+   "fichier": "nmafa_09.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:30 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/0a.txt",
+   "fichier": "nmafa_0a.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:30 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/0b.txt",
+   "fichier": "nmafa_0b.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 8178,
+   "sha256": "b8529c4acf23f66a8e038d7158c3acead07ca3ccdf62280d41345e68270e7400",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:29 GMT",
+    "ETag": "\"5e8a17b52ed22ab2eb7ec4af8916934d\"",
+    "Content-Length": "8178",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/0c.txt",
+   "fichier": "nmafa_0c.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:30 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/0d.txt",
+   "fichier": "nmafa_0d.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:30 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/0e.txt",
+   "fichier": "nmafa_0e.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 11966,
+   "sha256": "5d85e6c8733f916e78de949d482eba18742eac56a5d607654189ca6c493106cc",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:29 GMT",
+    "ETag": "\"252297af21fe22b3a003e43aa9f18fd9\"",
+    "Content-Length": "11966",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmafa/0f.txt",
+   "fichier": "nmafa_0f.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 8763,
+   "sha256": "8fc7f489d34d265273cb356cde6324bca8b44de9161d66cae0ad883a6f5d3bd6",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"adfa7ffa679fd6fe51df007064ea3b7b\"",
+    "Content-Length": "8763",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/00.txt",
+   "fichier": "hac_00.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 5192,
+   "sha256": "87088bb8d4e612b6a089ee941b7465ed9b05f921981af391f2356e60f4a1e174",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"c1ea2c04febe2ddc71714d75b9636a7b\"",
+    "Content-Length": "5192",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/01.txt",
+   "fichier": "hac_01.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 16453,
+   "sha256": "37c2051359276461f63978b9a9dbe77efcc95609a6e3d31774f788c5f19a3d3b",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"34b34f956c6b391f9f9c50f906e007b3\"",
+    "Content-Length": "16453",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/02.txt",
+   "fichier": "hac_02.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:58 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/03.txt",
+   "fichier": "hac_03.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:58 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/04.txt",
+   "fichier": "hac_04.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 10209,
+   "sha256": "7708e49d269b02ec336a952d450052fc2a3296e1da4417af535a898474a31e36",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"42361896e5a00705caf1201946278069\"",
+    "Content-Length": "10209",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/05.txt",
+   "fichier": "hac_05.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 5530,
+   "sha256": "034723d079262e6af54d42cb6a4e06171e5fae9ba56a5869f3544a508aa1dd29",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"69fa5b8e4240beadec5047b7f1f15328\"",
+    "Content-Length": "5530",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/06.txt",
+   "fichier": "hac_06.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 11285,
+   "sha256": "f92d8b8a3f44a0316886833feeaf26cb06b782117786b666301db4456e540b55",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"7d032f754dc59110543974948fc040d3\"",
+    "Content-Length": "11285",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/07.txt",
+   "fichier": "hac_07.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 10696,
+   "sha256": "d49db6155514f9b2721911344f018dda663d062a2f382ab637f5c94a4433e2ec",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"72dc30538ac6c96ca5687d41fed1f452\"",
+    "Content-Length": "10696",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/08.txt",
+   "fichier": "hac_08.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 5542,
+   "sha256": "d37aeaa09b6049807cef86027a8ee142aee3ae49fa893b92d61254b23387509c",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"1555b0c6ba26aa24c940936b4e2512a3\"",
+    "Content-Length": "5542",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/09.txt",
+   "fichier": "hac_09.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 4457,
+   "sha256": "aa6b3800af6cde2bad64ac0c00b37a5ee0a53ac8fe65661d15b8d6dc09fa36df",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:58 GMT",
+    "ETag": "\"212f2d6eda62fa5c9d4f519a47e73691\"",
+    "Content-Length": "4457",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/0a.txt",
+   "fichier": "hac_0a.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 13891,
+   "sha256": "3ce0be1a578dddee1ee333176579285e05e62f708136c2de54c2fc063a8e53f4",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"75f10bf3e5a068f6251e61bdfd4f721b\"",
+    "Content-Length": "13891",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/0b.txt",
+   "fichier": "hac_0b.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 9900,
+   "sha256": "1071e6e2259ee9a6ef2c653256874f5600678268005813d92d2de1f56f4b8e70",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"92a8100daa67e5168f6c51fbaeb2831b\"",
+    "Content-Length": "9900",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/0c.txt",
+   "fichier": "hac_0c.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:58 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/0d.txt",
+   "fichier": "hac_0d.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 22592,
+   "sha256": "2d47ff4a5622013c07ad8271b0e8c8d867b73a537f87a184fcde80ded12abe55",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"df0fda3421476bd031ea5d959f4e7497\"",
+    "Content-Length": "22592",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/0e.txt",
+   "fichier": "hac_0e.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 10546,
+   "sha256": "a4698f7dbd2a72a912d0581d37eb1427b9c445e6513bb509bdc46e911080ba3b",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:57 GMT",
+    "ETag": "\"a2b0c8c1ef8a1867ec1df65b2b8e54bf\"",
+    "Content-Length": "10546",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/hac/0f.txt",
+   "fichier": "hac_0f.txt",
+   "secondes": 0.3
+  },
+  {
+   "http": 200,
+   "octets": 6814,
+   "sha256": "b4fb472ad7c7deb430ec0ade26f8093635d6ff175cb55cc3c757f471f9569f03",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"f0b2f9fde272613b335c3eea0277279a\"",
+    "Content-Length": "6814",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/00.txt",
+   "fichier": "acm_00.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 7316,
+   "sha256": "ca2d609b8cbbac3aafeb6906f5404aeb55f4aaea24b89f145027df69bb9b757b",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"08f5878f04d8d62d134ca3b063360862\"",
+    "Content-Length": "7316",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/01.txt",
+   "fichier": "acm_01.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 3462,
+   "sha256": "2cd9a6aba2dc2005efcee8145753911bec0327b8aeaac0f2ec8d1c378d426d67",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"5ce56a1c563c5b3dcd62d60b7d5aed89\"",
+    "Content-Length": "3462",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/02.txt",
+   "fichier": "acm_02.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:57 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/03.txt",
+   "fichier": "acm_03.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 4062,
+   "sha256": "ac6a8a212bf0cecfae7be8b6802a6ea1f268503d27dd3bc8c84de8dc7663cfce",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"6e82ff41c82ab114f652d051fb7bce76\"",
+    "Content-Length": "4062",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/04.txt",
+   "fichier": "acm_04.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 7903,
+   "sha256": "e0ad41509a8113006e599d48df1ede116b068def4a6bcca527d04da329f62bd6",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"c9748ed27e2b9e6da00c5be9f0fe149a\"",
+    "Content-Length": "7903",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/05.txt",
+   "fichier": "acm_05.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 13295,
+   "sha256": "bbe098a3bcbdaf03d7fc5865114fa0c140ac7eddf07c0900424c789021b2e192",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"21a293fe58f1e258dce8458d53dc4772\"",
+    "Content-Length": "13295",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/06.txt",
+   "fichier": "acm_06.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 6775,
+   "sha256": "d8b618e93bd6fa58c64efac19a59e385aa5d1038ac7ebe5092dceb52f4a7a2d9",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"9c0af8e61853f7baff9bd0d49ac2f59b\"",
+    "Content-Length": "6775",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/07.txt",
+   "fichier": "acm_07.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 14766,
+   "sha256": "d961a7cec0131f3b1417e5d85c7f0ba59a17db7155e17bff9bcbcc2016ad7aa6",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"59f044132d1c8e4a182ad3e4a56c4edf\"",
+    "Content-Length": "14766",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/08.txt",
+   "fichier": "acm_08.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 11880,
+   "sha256": "540a5563ddb0f41f35f460e82bdeb55b65a9eb8fb2ae8d223202b69c60e92167",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"ce118fef9b5efeb5ce876e8b8d39d183\"",
+    "Content-Length": "11880",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/09.txt",
+   "fichier": "acm_09.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 4186,
+   "sha256": "1b8d4e06b5bf9b125aad5b5be7c6c69c180be9f644f7d11d6886c8e1bf04afae",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"fff158a789fb6416c836c7db37b696d1\"",
+    "Content-Length": "4186",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/0a.txt",
+   "fichier": "acm_0a.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:57 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/0b.txt",
+   "fichier": "acm_0b.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:57 GMT",
+    "ETag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+    "Content-Length": "0",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/0c.txt",
+   "fichier": "acm_0c.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 6381,
+   "sha256": "74dd0c23c22fe781c45b940a31297b2c54cd035b70dfb58d7d248d9c6d24dbb8",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"b0b57daefd5b68fe82959b45fb967e4b\"",
+    "Content-Length": "6381",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/0d.txt",
+   "fichier": "acm_0d.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 10352,
+   "sha256": "26fab3c6ff0ab91695b026a854fd889f00ce211362e6b7e72a6bda8ed9717ef3",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"a5eb304699b7b47ab30ab482602c2ef6\"",
+    "Content-Length": "10352",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/0e.txt",
+   "fichier": "acm_0e.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 3428,
+   "sha256": "b139dbee5c50852a0f1a318315127e66770693dfe1b90c5a51a2a9de63fbc62d",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:22:56 GMT",
+    "ETag": "\"ecc26a798efd196095890a466447f06c\"",
+    "Content-Length": "3428",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/acm/0f.txt",
+   "fichier": "acm_0f.txt",
+   "secondes": 0.2
+  },
+  {
+   "http": 200,
+   "octets": 682901,
+   "sha256": "db2e77f73f73455b4139d902245ef50c5d5bfc8e5b4c1a1a7047d5f2107ab2e9",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"25396a399453107fccc8e5b2b5e1c432\"",
+    "Content-Length": "682901",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/00.txt",
+   "fichier": "nmaahc_00.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 683748,
+   "sha256": "264111e56198ce7eeb9b5096a6997225cddb5f94f4a5d95157223a44f541dd2f",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"4aa8994d9a8381b8149ad192971b6b33\"",
+    "Content-Length": "683748",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/01.txt",
+   "fichier": "nmaahc_01.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 692012,
+   "sha256": "60f42b5ca543cc8085a58d6ea568d9d1f5a1bbb6f59b38f8ff4aec33712ca5d2",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"9bed5639776eaebdb0e7f7f4fa1ce247\"",
+    "Content-Length": "692012",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/02.txt",
+   "fichier": "nmaahc_02.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 704170,
+   "sha256": "a4aae5d6deec94721a7bb15e44c150da13ba77a25fbecdee9c67ad8196d6c44d",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"b84ccd84bb3056aada90528b68cc2410\"",
+    "Content-Length": "704170",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/03.txt",
+   "fichier": "nmaahc_03.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 651908,
+   "sha256": "78ddeb273dfa9a1b57dea587aba1dc9ad3b1499c5db20c26ab4c6cc07877d8ba",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"6463443c5d968ba518bb52a94d5f9ab5\"",
+    "Content-Length": "651908",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/04.txt",
+   "fichier": "nmaahc_04.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 668888,
+   "sha256": "4cd96292e4be3e25ef79411b01280acf4e984e917299f89e039e1ac83b0ca199",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"72738440577cd98e41083d621b68ff01\"",
+    "Content-Length": "668888",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/05.txt",
+   "fichier": "nmaahc_05.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 794149,
+   "sha256": "5302843da5779d2bcfaba1752a03c7c4c848a1cf395b74bc866b3b00cdcc9c23",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"afd5a2ed6c4ecc0e2e2d1db2a0cc4f7d\"",
+    "Content-Length": "794149",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/06.txt",
+   "fichier": "nmaahc_06.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 663314,
+   "sha256": "a514f0805866bc0ea377a0b909add783aa2812893bda8ef30510f48b6da1bf1c",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"5064daddda8b5c6a6b85f48f782ab237\"",
+    "Content-Length": "663314",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/07.txt",
+   "fichier": "nmaahc_07.txt",
+   "secondes": 0.5
+  },
+  {
+   "http": 200,
+   "octets": 740502,
+   "sha256": "7377ba4f8f0aa6ab3f1237da702defd0825063e054878ce6ebafff4f0af524e1",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"fd067184414f160ad6cda90f46c7b09f\"",
+    "Content-Length": "740502",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/08.txt",
+   "fichier": "nmaahc_08.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 675724,
+   "sha256": "47a4151f9a2e848abab0940ba0d50bc4d69d73690faab976e5f18afd51edf196",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"c06be43a8582b9e409b9e5a1bd234b13\"",
+    "Content-Length": "675724",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/09.txt",
+   "fichier": "nmaahc_09.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 736550,
+   "sha256": "a448f9b8d4e2d456d3a505b92577b348584c0fa5b9681f3a2a8730aedc6ade21",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"9d35a532b9b7a2857b3d2ffdd4981c96\"",
+    "Content-Length": "736550",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/0a.txt",
+   "fichier": "nmaahc_0a.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 816653,
+   "sha256": "33adb7f83e3f5a9d7629879d507d78c1735085c8830cd65c5db11671eff6d1ff",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"fce5a3ed0594ab81810c4805f2c760b7\"",
+    "Content-Length": "816653",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/0b.txt",
+   "fichier": "nmaahc_0b.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 710075,
+   "sha256": "dfd62d518cbdd3c658e9fe1f4f2eec8ceaa1dc3260598c10b84b752124c14a26",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"5913dc9e21e7c4115b3ef4be482d3d13\"",
+    "Content-Length": "710075",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/0c.txt",
+   "fichier": "nmaahc_0c.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 752928,
+   "sha256": "60a650a3c9f119abda181f2b695d2290c33ba82ca5cb370136151fd852f0d9be",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"9085e1bf05dc763d1e3addaa78b505c8\"",
+    "Content-Length": "752928",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/0d.txt",
+   "fichier": "nmaahc_0d.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 662060,
+   "sha256": "947f54f0c007c4b9008450b603dc978bf85ae66788aa1419f269446da5fa7e79",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"9c245e127d8d388708d9012da4c44159\"",
+    "Content-Length": "662060",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/0e.txt",
+   "fichier": "nmaahc_0e.txt",
+   "secondes": 0.4
+  },
+  {
+   "http": 200,
+   "octets": 668210,
+   "sha256": "6fc7cf039123e953f467e555de380fb1e5e424e4411fc014ad3943727ed2453b",
+   "entetes": {
+    "Last-Modified": "Mon, 14 Dec 2026 08:24:53 GMT",
+    "ETag": "\"43eb0b2275675058c7cf56c377487fac\"",
+    "Content-Length": "668210",
+    "Content-Type": "text/plain"
+   },
+   "url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmaahc/0f.txt",
+   "fichier": "nmaahc_0f.txt",
+   "secondes": 0.4
+  }
+ ],
+ "licence_lue": {
+  "champ_texte": "content.freetext.notes[label=Description] des enregistrements EDAN des unités CHNDM (Cooper Hewitt), NMAAHC, NMAfA, HAC ; fragments 00 à 0f de chaque unité (partition par préfixe du hachage du contenu)",
+  "licence_champ_texte": "CC0 : valeur de descriptiveNonRepeating.metadata_usage.access de CHAQUE enregistrement (comptée dans rapport_extraction.json) ; les enregistrements dont la valeur est autre que « CC0 » (1 010 pour NMAAHC : None) sont écartés",
+  "sources_lues": [
+   {
+    "url": "https://github.com/Smithsonian/OpenAccess (README)",
+    "date": "2026-12-20",
+    "dit": "dépôt de métadonnées ouvert, 11 millions d'enregistrements ; pas de licence dans le README"
+   },
+   {
+    "url": "https://www.si.edu/termsofuse",
+    "date": "2026-12-20",
+    "dit": "extrait obtenu par recherche, page non relue : « Content marked with the Creative Commons Zero icon CC0 [...] may be used for commercial and noncommercial purposes without fee or copyright restriction; the Smithsonian does not guarantee freedom from rights held by third parties »"
+   },
+   {
+    "url": "https://www.si.edu/openaccess/faq",
+    "date": "2026-12-20",
+    "dit": "non lu (HTTP 403) ; extrait de recherche : pas d'attribution obligatoire pour la CC0"
+   }
+  ],
+  "reserve": "la CC0 ne vaut que pour le droit d'auteur ; droits de tiers non garantis ; Anacostia (ACM, champ Caption) écarté : légendes de type cartel",
+  "comptes_extraction": {
+   "smithsonian_chndm": {
+    "lues": 3492,
+    "metadata_usage_CC0": 3492,
+    "sans_description": 492,
+    "trop_court": 599,
+    "eligibles": 2374,
+    "langue_non_en": 27
+   },
+   "smithsonian_nmaahc": {
+    "lues": 2453,
+    "metadata_usage_None": 1010,
+    "metadata_usage_CC0": 1443,
+    "eligibles": 1187,
+    "trop_court": 256
+   },
+   "smithsonian_nmafa": {
+    "lues": 8,
+    "metadata_usage_CC0": 8,
+    "eligibles": 7,
+    "langue_non_en": 1
+   },
+   "smithsonian_hac": {
+    "lues": 27,
+    "metadata_usage_CC0": 27,
+    "eligibles": 27
+   }
+  }
+ }
+}

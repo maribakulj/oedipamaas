@@ -1,0 +1,50 @@
+{
+ "en|S1": {
+  "a_pref_historique=false": 348,
+  "a_pref_historique=null": 72,
+  "a_pref_historique=true": 140,
+  "a_pref_rang=false": 33,
+  "a_pref_rang=null": 72,
+  "a_pref_rang=true": 455,
+  "couples": 560,
+  "retenus_par_les_deux": 140,
+  "retenus_seulement_sous_historique": 0,
+  "retenus_seulement_sous_rang_traduction_cumule": 315
+ },
+ "en|S2": {
+  "a_pref_historique=false": 3909,
+  "a_pref_historique=null": 0,
+  "a_pref_historique=true": 944,
+  "a_pref_rang=false": 3803,
+  "a_pref_rang=null": 0,
+  "a_pref_rang=true": 1050,
+  "couples": 4853,
+  "retenus_par_les_deux": 944,
+  "retenus_seulement_sous_historique": 0,
+  "retenus_seulement_sous_rang_traduction_cumule": 106
+ },
+ "fr|S1": {
+  "a_pref_historique=false": 1740,
+  "a_pref_historique=null": 170,
+  "a_pref_historique=true": 353,
+  "a_pref_rang=false": 330,
+  "a_pref_rang=null": 170,
+  "a_pref_rang=true": 1763,
+  "couples": 2263,
+  "retenus_par_les_deux": 353,
+  "retenus_seulement_sous_historique": 0,
+  "retenus_seulement_sous_rang_traduction_cumule": 1410
+ },
+ "fr|S2": {
+  "a_pref_historique=false": 56046,
+  "a_pref_historique=null": 229,
+  "a_pref_historique=true": 11994,
+  "a_pref_rang=false": 52457,
+  "a_pref_rang=null": 229,
+  "a_pref_rang=true": 15583,
+  "couples": 68269,
+  "retenus_par_les_deux": 11994,
+  "retenus_seulement_sous_historique": 0,
+  "retenus_seulement_sous_rang_traduction_cumule": 3589
+ }
+}

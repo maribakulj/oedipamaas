@@ -1,0 +1,7 @@
+WordNet : 206978 lemmes, 206941 numéros de sens (3.1 s)
+DBnary : 186910 traductions distinctes (158.5 s)
+rangs : 392001 faits (6.5 s)
+  [wordnet_lemmes-206978,wordnet_numeros_de_sens-206941,traductions-186910,traductions_dans_les_categories-182967,traductions_sans_lemme_wordnet_exact-103528,rangs_fr-185060,rangs_en-206941]
+empreinte du code de rangs_sens : 12 fichiers, 0 entrées de la base ; produit 15944d9e159b3e820e82088209134afbd92520c6181d2f732d8f369c5b5470e0
+index écrit : /home/user/donnees/campagnes_1912/c5_ablations/etats/E7_pref/base/rangs_sens.pl (169.8 s)
+comptes : [rangs-392001,traductions-186910,lemmes-206978,couverture-[couverture(en,a,30002),couverture(en,n,146312),couverture(en,r,5580),couverture(en,v,25047),couverture(fr,a,24185),couverture(fr,n,107109),couverture(fr,r,4521),couverture(fr,v,49245)],duree_s-169.79797649383545,wordnet_lemmes-206978,wordnet_numeros_de_sens-206941,traductions-186910,traductions_dans_les_categories-182967,traductions_sans_lemme_wordnet_exact-103528,rangs_fr-185060,rangs_en-206941]

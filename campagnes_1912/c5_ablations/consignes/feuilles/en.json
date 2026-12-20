@@ -1,0 +1,3063 @@
+{
+ "titre": "Feuille d'annotation : précision de l'indexation libre (langue des textes : en)",
+ "langue_du_texte": "en",
+ "question": "« La description justifie-t-elle d'attribuer cette notation à l'œuvre décrite ? »",
+ "table_des_reponses": [
+  "| réponse | sens |",
+  "|---|---|",
+  "| `juste` | La description dit, ou implique nécessairement, que l'image montre le contenu de la notation. |",
+  "| `fausse` | La description ne permet pas d'attribuer ce contenu, ou elle l'exclut. Cela comprend un sens du mot étranger au texte (« ange » lu comme une chute d'eau) et un événement seulement évoqué (antérieur, rapporté, nié). |",
+  "| `indecidable` | La description est trop vague pour trancher, dans un sens comme dans l'autre. |"
+ ],
+ "accompagnement_des_reponses": [
+  "Chaque réponse est accompagnée :",
+  "- d'une justification d'une ligne ;",
+  "- pour une réponse `juste` seulement, d'une marque de spécificité : `adequate`, ou `trop_generale` si le code est juste mais qu'un code plus précis serait attendu."
+ ],
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier json, une liste d'objets, un par élément de la feuille, avec les clés ci-dessous.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "reponse": "juste | fausse | indecidable",
+   "specificite": "adequate | trop_generale ; pour une réponse juste seulement (la clé est absente pour fausse et indecidable)",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "reponse": "juste",
+    "specificite": "adequate",
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "reponse": "fausse",
+    "justification": "..."
+   },
+   {
+    "id": "00000002",
+    "reponse": "indecidable",
+    "justification": "..."
+   }
+  ]
+ },
+ "elements": [
+  {
+   "id": "11992591",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K33",
+   "libelle_langue_du_texte": "story of Joash (Jehoash), son of Jehoahaz, king of Israel (2 Kings 13:10-13, 14:8-16)",
+   "libelle_en": "story of Joash (Jehoash), son of Jehoahaz, king of Israel (2 Kings 13:10-13, 14:8-16)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    },
+    {
+     "notation": "71K3",
+     "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part II)",
+     "libelle_en": "story of the kingdom and kings of Israel (part II)"
+    }
+   ]
+  },
+  {
+   "id": "f8d49874",
+   "texte": "A huntsman stands in a yard with a young hound at his feet.",
+   "notation": "71E113",
+   "libelle_langue_du_texte": "Moses and his people; the flight to Midian (Exodus 2:11-25)",
+   "libelle_en": "Moses and his people; the flight to Midian (Exodus 2:11-25)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71E",
+     "libelle_langue_du_texte": "Exodus, Leviticus, Numbers, Deuteronomy, Joshua: from the bondage of the Israelites in Egypt to their settlement in Canaan",
+     "libelle_en": "Exodus, Leviticus, Numbers, Deuteronomy, Joshua: from the bondage of the Israelites in Egypt to their settlement in Canaan"
+    },
+    {
+     "notation": "71E1",
+     "libelle_langue_du_texte": "the book Exodus: story of Moses and Aaron",
+     "libelle_en": "the book Exodus: story of Moses and Aaron"
+    },
+    {
+     "notation": "71E11",
+     "libelle_langue_du_texte": "Exodus (part I): events preceding and preparing the exit of Israel from Egypt",
+     "libelle_en": "Exodus (part I): events preceding and preparing the exit of Israel from Egypt"
+    }
+   ]
+  },
+  {
+   "id": "441bd5fb",
+   "texte": "A crowded hall full of men in dark coats; the occasion is not described.",
+   "notation": "31D14",
+   "libelle_langue_du_texte": "adult man",
+   "libelle_en": "adult man",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31D",
+     "libelle_langue_du_texte": "human life and its ages (young, adult, old, etc.)",
+     "libelle_en": "human life and its ages (young, adult, old, etc.)"
+    },
+    {
+     "notation": "31D1",
+     "libelle_langue_du_texte": "the ages of man",
+     "libelle_en": "the ages of man"
+    }
+   ]
+  },
+  {
+   "id": "f44b7f36",
+   "texte": "Mars and Venus lie embracing on a bed; a cock struts at its foot.",
+   "notation": "92C422",
+   "libelle_langue_du_texte": "Venus and Anchises",
+   "libelle_en": "Venus and Anchises",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Classical Mythology and Ancient History",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "92",
+     "libelle_langue_du_texte": "gods ~ classical mythology",
+     "libelle_en": "gods ~ classical mythology"
+    },
+    {
+     "notation": "92C",
+     "libelle_langue_du_texte": "the great goddesses of Heaven, and their train",
+     "libelle_en": "the great goddesses of Heaven, and their train"
+    },
+    {
+     "notation": "92C4",
+     "libelle_langue_du_texte": "(story of) Venus (Aphrodite)",
+     "libelle_en": "(story of) Venus (Aphrodite)"
+    },
+    {
+     "notation": "92C42",
+     "libelle_langue_du_texte": "love-affairs of Venus",
+     "libelle_en": "love-affairs of Venus"
+    }
+   ]
+  },
+  {
+   "id": "d024c0f2",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K37",
+   "libelle_langue_du_texte": "story of Menahem, king of Israel (2 Kings 15:16-22)",
+   "libelle_en": "story of Menahem, king of Israel (2 Kings 15:16-22)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    },
+    {
+     "notation": "71K3",
+     "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part II)",
+     "libelle_en": "story of the kingdom and kings of Israel (part II)"
+    }
+   ]
+  },
+  {
+   "id": "988f70b8",
+   "texte": "Gravestones and leaning wooden crosses appear in the foreground; the frame cuts off whatever building may stand beyond them.",
+   "notation": "11Q611",
+   "libelle_langue_du_texte": "'ex voto', votive image or object",
+   "libelle_en": "'ex voto', votive image or object",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11Q",
+     "libelle_langue_du_texte": "the worship of God",
+     "libelle_en": "the worship of God"
+    },
+    {
+     "notation": "11Q6",
+     "libelle_langue_du_texte": "pious customs",
+     "libelle_en": "pious customs"
+    },
+    {
+     "notation": "11Q61",
+     "libelle_langue_du_texte": "giving an 'ex voto'",
+     "libelle_en": "giving an 'ex voto'"
+    }
+   ]
+  },
+  {
+   "id": "920efd8e",
+   "texte": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps.",
+   "notation": "41A773",
+   "libelle_langue_du_texte": "container of ceramics: jar, jug, pot, vase",
+   "libelle_en": "container of ceramics: jar, jug, pot, vase",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "housing",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A7",
+     "libelle_langue_du_texte": "furniture and household effects",
+     "libelle_en": "furniture and household effects"
+    },
+    {
+     "notation": "41A77",
+     "libelle_langue_du_texte": "containers",
+     "libelle_en": "containers"
+    }
+   ]
+  },
+  {
+   "id": "51543eab",
+   "texte": "In a meadow a group of children run off in different directions.",
+   "notation": "24C217",
+   "libelle_langue_du_texte": "Luna and her children ('Planetenkinder')",
+   "libelle_en": "Luna and her children ('Planetenkinder')",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "24",
+     "libelle_langue_du_texte": "the heavens (celestial bodies)",
+     "libelle_en": "the heavens (celestial bodies)"
+    },
+    {
+     "notation": "24C",
+     "libelle_langue_du_texte": "planets (except the earth)",
+     "libelle_en": "planets (except the earth)"
+    },
+    {
+     "notation": "24C2",
+     "libelle_langue_du_texte": "mankind influenced by the planets, including sun and moon; 'Planetenkinder'",
+     "libelle_en": "mankind influenced by the planets, including sun and moon; 'Planetenkinder'"
+    },
+    {
+     "notation": "24C21",
+     "libelle_langue_du_texte": "(personifications of the) planets with their 'children', so-called 'Planetenkinder'",
+     "libelle_en": "(personifications of the) planets with their 'children', so-called 'Planetenkinder'"
+    }
+   ]
+  },
+  {
+   "id": "7ccca998",
+   "texte": "A woman sits beside a globe and an unrolled map.",
+   "notation": "25A13",
+   "libelle_langue_du_texte": "globe",
+   "libelle_en": "globe",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "earth, world as celestial body",
+     "libelle_en": "earth, world as celestial body"
+    },
+    {
+     "notation": "25A",
+     "libelle_langue_du_texte": "maps, atlases",
+     "libelle_en": "maps, atlases"
+    },
+    {
+     "notation": "25A1",
+     "libelle_langue_du_texte": "map of the world",
+     "libelle_en": "map of the world"
+    }
+   ]
+  },
+  {
+   "id": "71926189",
+   "texte": "A young man holds a mirror and a flower.",
+   "notation": "31A511",
+   "libelle_langue_du_texte": "mirror",
+   "libelle_en": "mirror",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A5",
+     "libelle_langue_du_texte": "care of the body, hygiene",
+     "libelle_en": "care of the body, hygiene"
+    },
+    {
+     "notation": "31A51",
+     "libelle_langue_du_texte": "making toilet",
+     "libelle_en": "making toilet"
+    }
+   ]
+  },
+  {
+   "id": "df8b6f28",
+   "texte": "Adam, dressed in skins outside Paradise, sits among his sons; the objects they hold are too worn to identify.",
+   "notation": "71P",
+   "libelle_langue_du_texte": "the story of the prophet Daniel; his visions and prophecies",
+   "libelle_en": "the story of the prophet Daniel; his visions and prophecies",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    }
+   ]
+  },
+  {
+   "id": "09d246ab",
+   "texte": "Mars and Venus lie embracing on a bed; a cock struts at its foot.",
+   "notation": "24C13",
+   "libelle_langue_du_texte": "Mars (planet)",
+   "libelle_en": "Mars (planet)",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "24",
+     "libelle_langue_du_texte": "the heavens (celestial bodies)",
+     "libelle_en": "the heavens (celestial bodies)"
+    },
+    {
+     "notation": "24C",
+     "libelle_langue_du_texte": "planets (except the earth)",
+     "libelle_en": "planets (except the earth)"
+    },
+    {
+     "notation": "24C1",
+     "libelle_langue_du_texte": "planets; planetary system, solar system",
+     "libelle_en": "planets; planetary system, solar system"
+    }
+   ]
+  },
+  {
+   "id": "7eb02b9e",
+   "texte": "On the building site a carpenter stands beside a log; the tool in his hand is hidden behind his back.",
+   "notation": "48C515",
+   "libelle_langue_du_texte": "tools, implements of painter",
+   "libelle_en": "tools, implements of painter",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "48",
+     "libelle_langue_du_texte": "art",
+     "libelle_en": "art"
+    },
+    {
+     "notation": "48C",
+     "libelle_langue_du_texte": "the arts; artists",
+     "libelle_en": "the arts; artists"
+    },
+    {
+     "notation": "48C5",
+     "libelle_langue_du_texte": "painting, drawing and the graphic arts",
+     "libelle_en": "painting, drawing and the graphic arts"
+    },
+    {
+     "notation": "48C51",
+     "libelle_langue_du_texte": "painting (including book-illumination, miniature-painting)",
+     "libelle_en": "painting (including book-illumination, miniature-painting)"
+    }
+   ]
+  },
+  {
+   "id": "24cc7dc9",
+   "texte": "King Saul and his daughter Michal stand facing each other in the palace.",
+   "notation": "71H31",
+   "libelle_langue_du_texte": "Saul and the witch of Endor (1 Samuel 28:3-25)",
+   "libelle_en": "Saul and the witch of Endor (1 Samuel 28:3-25)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71H",
+     "libelle_langue_du_texte": "story of David",
+     "libelle_en": "story of David"
+    },
+    {
+     "notation": "71H3",
+     "libelle_langue_du_texte": "story of Saul's death",
+     "libelle_en": "story of Saul's death"
+    }
+   ]
+  },
+  {
+   "id": "ce974052",
+   "texte": "The drawing shows a geometric figure labelled with letters; the caption speaks of spirals, but the figure itself is lost where the sheet is torn.",
+   "notation": "49L641",
+   "libelle_langue_du_texte": "paper (writing material)",
+   "libelle_en": "paper (writing material)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "49",
+     "libelle_langue_du_texte": "education, science and learning",
+     "libelle_en": "education, science and learning"
+    },
+    {
+     "notation": "49L",
+     "libelle_langue_du_texte": "writing and letters",
+     "libelle_en": "writing and letters"
+    },
+    {
+     "notation": "49L6",
+     "libelle_langue_du_texte": "writing accessories",
+     "libelle_en": "writing accessories"
+    },
+    {
+     "notation": "49L64",
+     "libelle_langue_du_texte": "materials to write on, writing surfaces",
+     "libelle_en": "materials to write on, writing surfaces"
+    }
+   ]
+  },
+  {
+   "id": "8971f259",
+   "texte": "Greek soldiers stand at the entrance of Palamedes' tent.",
+   "notation": "31D82",
+   "libelle_langue_du_texte": "the individual and his name",
+   "libelle_en": "the individual and his name",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31D",
+     "libelle_langue_du_texte": "human life and its ages (young, adult, old, etc.)",
+     "libelle_en": "human life and its ages (young, adult, old, etc.)"
+    },
+    {
+     "notation": "31D8",
+     "libelle_langue_du_texte": "personal name",
+     "libelle_en": "personal name"
+    }
+   ]
+  },
+  {
+   "id": "da06e933",
+   "texte": "Saint Dionysius the Areopagite in bishop's vestments, shown full-length in a niche, holding a book.",
+   "notation": "31A2741",
+   "libelle_langue_du_texte": "throwing something",
+   "libelle_en": "throwing something",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A27",
+     "libelle_langue_du_texte": "movements of the human body",
+     "libelle_en": "movements of the human body"
+    },
+    {
+     "notation": "31A274",
+     "libelle_langue_du_texte": "movement ~ objects",
+     "libelle_en": "movement ~ objects"
+    }
+   ]
+  },
+  {
+   "id": "e5e69d68",
+   "texte": "Anna, Dido's sister, stands on the bank of a river.",
+   "notation": "21D",
+   "libelle_langue_du_texte": "water (one of the four elements)",
+   "libelle_en": "water (one of the four elements)",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "21",
+     "libelle_langue_du_texte": "the four elements, and ether, the fifth element",
+     "libelle_en": "the four elements, and ether, the fifth element"
+    }
+   ]
+  },
+  {
+   "id": "dc22b2f7",
+   "texte": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps.",
+   "notation": "42G1",
+   "libelle_langue_du_texte": "family lineage, pedigree, genealogical tree or table",
+   "libelle_en": "family lineage, pedigree, genealogical tree or table",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "42",
+     "libelle_langue_du_texte": "family, descendance",
+     "libelle_en": "family, descendance"
+    },
+    {
+     "notation": "42G",
+     "libelle_langue_du_texte": "family, relationship, descent",
+     "libelle_en": "family, relationship, descent"
+    }
+   ]
+  },
+  {
+   "id": "c0c9050e",
+   "texte": "Two grinning boys crouch behind a wall near the schoolmaster's door; what they are up to is hidden from view.",
+   "notation": "41A54",
+   "libelle_langue_du_texte": "fence, wall, paling",
+   "libelle_en": "fence, wall, paling",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "housing",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A5",
+     "libelle_langue_du_texte": "annexes and outbuildings; fencing; gate",
+     "libelle_en": "annexes and outbuildings; fencing; gate"
+    }
+   ]
+  },
+  {
+   "id": "55c043b6",
+   "texte": "Several pieces of furniture stand against the wall under dust sheets.",
+   "notation": "41A54",
+   "libelle_langue_du_texte": "fence, wall, paling",
+   "libelle_en": "fence, wall, paling",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "housing",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A5",
+     "libelle_langue_du_texte": "annexes and outbuildings; fencing; gate",
+     "libelle_en": "annexes and outbuildings; fencing; gate"
+    }
+   ]
+  },
+  {
+   "id": "03584e40",
+   "texte": "King Saul and his daughter Michal stand facing each other in the palace.",
+   "notation": "71G11",
+   "libelle_langue_du_texte": "Samuel and Saul",
+   "libelle_en": "Samuel and Saul",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71G",
+     "libelle_langue_du_texte": "story of Saul",
+     "libelle_en": "story of Saul"
+    },
+    {
+     "notation": "71G1",
+     "libelle_langue_du_texte": "Saul chosen as king (1 Samuel 9-12)",
+     "libelle_en": "Saul chosen as king (1 Samuel 9-12)"
+    }
+   ]
+  },
+  {
+   "id": "835e851b",
+   "texte": "The Seven Sleepers of Ephesus, with shepherd's crook and pouch, are shown standing in a row.",
+   "notation": "47I221",
+   "libelle_langue_du_texte": "herding, herdsman, herdswoman, shepherd, shepherdess, cowherd, etc.",
+   "libelle_en": "herding, herdsman, herdswoman, shepherd, shepherdess, cowherd, etc.",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "crafts and industries",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47I",
+     "libelle_langue_du_texte": "agriculture, cattle-breeding, horticulture, flowerculture, etc.",
+     "libelle_en": "agriculture, cattle-breeding, horticulture, flowerculture, etc."
+    },
+    {
+     "notation": "47I2",
+     "libelle_langue_du_texte": "cattle-breeding, livestock industry",
+     "libelle_en": "cattle-breeding, livestock industry"
+    },
+    {
+     "notation": "47I22",
+     "libelle_langue_du_texte": "occupations ~ cattle",
+     "libelle_en": "occupations ~ cattle"
+    }
+   ]
+  },
+  {
+   "id": "cda43c7a",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K4",
+   "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part III)",
+   "libelle_en": "story of the kingdom and kings of Israel (part III)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "ca64374f",
+   "texte": "The poet Virgil, crowned with laurel, sits holding a scroll; the upper part of the canvas, where other figures once appeared, is lost.",
+   "notation": "48A9872",
+   "libelle_langue_du_texte": "ornament ~ grotesque",
+   "libelle_en": "ornament ~ grotesque",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "48",
+     "libelle_langue_du_texte": "art",
+     "libelle_en": "art"
+    },
+    {
+     "notation": "48A",
+     "libelle_langue_du_texte": "art and the public; styles and ornaments",
+     "libelle_en": "art and the public; styles and ornaments"
+    },
+    {
+     "notation": "48A9",
+     "libelle_langue_du_texte": "stylistic and formal differentiation of art",
+     "libelle_en": "stylistic and formal differentiation of art"
+    },
+    {
+     "notation": "48A98",
+     "libelle_langue_du_texte": "ornaments ~ art",
+     "libelle_en": "ornaments ~ art"
+    },
+    {
+     "notation": "48A987",
+     "libelle_langue_du_texte": "frequently used ornamental compositions",
+     "libelle_en": "frequently used ornamental compositions"
+    }
+   ]
+  },
+  {
+   "id": "7b5fc4bc",
+   "texte": "A woodcut monster has the head and long naked tail of a rat; the rest of its body is lost where the sheet is cropped.",
+   "notation": "41A3",
+   "libelle_langue_du_texte": "parts (of house or building)",
+   "libelle_en": "parts (of house or building)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "housing",
+     "libelle_en": "housing"
+    }
+   ]
+  },
+  {
+   "id": "2638b34a",
+   "texte": "A close-up of a hand holding a gold ring; the fingers are folded so that one cannot tell which one will wear it.",
+   "notation": "41D2664",
+   "libelle_langue_du_texte": "ring",
+   "libelle_en": "ring",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41D",
+     "libelle_langue_du_texte": "fashion, clothing",
+     "libelle_en": "fashion, clothing"
+    },
+    {
+     "notation": "41D2",
+     "libelle_langue_du_texte": "clothes, costume",
+     "libelle_en": "clothes, costume"
+    },
+    {
+     "notation": "41D26",
+     "libelle_langue_du_texte": "accessories (~ clothing)",
+     "libelle_en": "accessories (~ clothing)"
+    },
+    {
+     "notation": "41D266",
+     "libelle_langue_du_texte": "ornaments, jewels",
+     "libelle_en": "ornaments, jewels"
+    }
+   ]
+  },
+  {
+   "id": "e1388ddb",
+   "texte": "Venus walks barefoot through a garden of roses.",
+   "notation": "92C4",
+   "libelle_langue_du_texte": "(story of) Venus (Aphrodite)",
+   "libelle_en": "(story of) Venus (Aphrodite)",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Classical Mythology and Ancient History",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "92",
+     "libelle_langue_du_texte": "gods ~ classical mythology",
+     "libelle_en": "gods ~ classical mythology"
+    },
+    {
+     "notation": "92C",
+     "libelle_langue_du_texte": "the great goddesses of Heaven, and their train",
+     "libelle_en": "the great goddesses of Heaven, and their train"
+    }
+   ]
+  },
+  {
+   "id": "bf245d56",
+   "texte": "Two crowned women embrace and kiss; their attributes are lost in the damaged lower part of the panel.",
+   "notation": "49B2",
+   "libelle_langue_du_texte": "elementary school; class, form",
+   "libelle_en": "elementary school; class, form",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "49",
+     "libelle_langue_du_texte": "education, science and learning",
+     "libelle_en": "education, science and learning"
+    },
+    {
+     "notation": "49B",
+     "libelle_langue_du_texte": "scholastic education, tuition",
+     "libelle_en": "scholastic education, tuition"
+    }
+   ]
+  },
+  {
+   "id": "3d244d8d",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "41A21",
+   "libelle_langue_du_texte": "vestibule, hall",
+   "libelle_en": "vestibule, hall",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "housing",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A2",
+     "libelle_langue_du_texte": "interior of the house",
+     "libelle_en": "interior of the house"
+    }
+   ]
+  },
+  {
+   "id": "8dd6f0aa",
+   "texte": "Inside the cathedral, a view of arcades and vaults gives no clue to which part of the church is shown.",
+   "notation": "11Q712",
+   "libelle_langue_du_texte": "church (exterior)",
+   "libelle_en": "church (exterior)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11Q",
+     "libelle_langue_du_texte": "the worship of God",
+     "libelle_en": "the worship of God"
+    },
+    {
+     "notation": "11Q7",
+     "libelle_langue_du_texte": "public worship and liturgy of the Christian churches",
+     "libelle_en": "public worship and liturgy of the Christian churches"
+    },
+    {
+     "notation": "11Q71",
+     "libelle_langue_du_texte": "the place of worship and its equipment ~ Christian churches",
+     "libelle_en": "the place of worship and its equipment ~ Christian churches"
+    }
+   ]
+  },
+  {
+   "id": "feb184f2",
+   "texte": "A physician stands by a man's bed; the patient's face is turned to the wall.",
+   "notation": "41A54",
+   "libelle_langue_du_texte": "fence, wall, paling",
+   "libelle_en": "fence, wall, paling",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "housing",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A5",
+     "libelle_langue_du_texte": "annexes and outbuildings; fencing; gate",
+     "libelle_en": "annexes and outbuildings; fencing; gate"
+    }
+   ]
+  },
+  {
+   "id": "bad31248",
+   "texte": "The poet Virgil, crowned with laurel, sits holding a scroll; the upper part of the canvas, where other figures once appeared, is lost.",
+   "notation": "49B2",
+   "libelle_langue_du_texte": "elementary school; class, form",
+   "libelle_en": "elementary school; class, form",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "49",
+     "libelle_langue_du_texte": "education, science and learning",
+     "libelle_en": "education, science and learning"
+    },
+    {
+     "notation": "49B",
+     "libelle_langue_du_texte": "scholastic education, tuition",
+     "libelle_en": "scholastic education, tuition"
+    }
+   ]
+  },
+  {
+   "id": "1ce8914d",
+   "texte": "Joseph and Mary walk side by side along a street.",
+   "notation": "11F41311",
+   "libelle_langue_du_texte": "Mary, usually with the Christ-child, in orans-position in a fountain (of life)",
+   "libelle_en": "Mary, usually with the Christ-child, in orans-position in a fountain (of life)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11F",
+     "libelle_langue_du_texte": "the Virgin Mary",
+     "libelle_en": "the Virgin Mary"
+    },
+    {
+     "notation": "11F4",
+     "libelle_langue_du_texte": "Madonna: i.e. Mary with the Christ-child",
+     "libelle_en": "Madonna: i.e. Mary with the Christ-child"
+    },
+    {
+     "notation": "11F41",
+     "libelle_langue_du_texte": "Madonna: Mary standing (or half-length), Christ-child close to her bosom",
+     "libelle_en": "Madonna: Mary standing (or half-length), Christ-child close to her bosom"
+    },
+    {
+     "notation": "11F413",
+     "libelle_langue_du_texte": "specific types of standing (or half-length) Madonna's, without others",
+     "libelle_en": "specific types of standing (or half-length) Madonna's, without others"
+    },
+    {
+     "notation": "11F4131",
+     "libelle_langue_du_texte": "'Platytera', i.e. Mary in orans-position with the Christ-child in a clipeus in front of her",
+     "libelle_en": "'Platytera', i.e. Mary in orans-position with the Christ-child in a clipeus in front of her"
+    }
+   ]
+  },
+  {
+   "id": "1f7795a7",
+   "texte": "Venus walks barefoot through a garden of roses.",
+   "notation": "41A6",
+   "libelle_langue_du_texte": "garden",
+   "libelle_en": "garden",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "housing",
+     "libelle_en": "housing"
+    }
+   ]
+  },
+  {
+   "id": "5c96b851",
+   "texte": "Philip of Macedon stands frowning in the doorway of a bedchamber.",
+   "notation": "11H(PHILIP)",
+   "libelle_langue_du_texte": "the apostle Philip; possible attributes: book, cross, dish with snake, lance, scroll, stone, sword",
+   "libelle_en": "the apostle Philip; possible attributes: book, cross, dish with snake, lance, scroll, stone, sword",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11H",
+     "libelle_langue_du_texte": "saints",
+     "libelle_en": "saints"
+    },
+    {
+     "notation": "11H(...)",
+     "libelle_langue_du_texte": "male saints (with NAME)",
+     "libelle_en": "male saints (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "593b0580",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K22",
+   "libelle_langue_du_texte": "story of Nadab, son of Jeroboam, king of Israel (1 Kings 15:25-27)",
+   "libelle_en": "story of Nadab, son of Jeroboam, king of Israel (1 Kings 15:25-27)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    },
+    {
+     "notation": "71K2",
+     "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part I)",
+     "libelle_en": "story of the kingdom and kings of Israel (part I)"
+    }
+   ]
+  },
+  {
+   "id": "9a37eb0b",
+   "texte": "A young woman runs barefoot along the shore; the print has no title.",
+   "notation": "11D3281",
+   "libelle_langue_du_texte": "Christ as woman",
+   "libelle_en": "Christ as woman",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11D",
+     "libelle_langue_du_texte": "Christ",
+     "libelle_en": "Christ"
+    },
+    {
+     "notation": "11D3",
+     "libelle_langue_du_texte": "Christ as adult",
+     "libelle_en": "Christ as adult"
+    },
+    {
+     "notation": "11D32",
+     "libelle_langue_du_texte": "particular types of adult Christ (without others)",
+     "libelle_en": "particular types of adult Christ (without others)"
+    },
+    {
+     "notation": "11D328",
+     "libelle_langue_du_texte": "types of adult Christ (alone)",
+     "libelle_en": "types of adult Christ (alone)"
+    }
+   ]
+  },
+  {
+   "id": "1c82ab4c",
+   "texte": "A peasant woman walks to market; only her head and shoulders show above a hedge.",
+   "notation": "11D3281",
+   "libelle_langue_du_texte": "Christ as woman",
+   "libelle_en": "Christ as woman",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11D",
+     "libelle_langue_du_texte": "Christ",
+     "libelle_en": "Christ"
+    },
+    {
+     "notation": "11D3",
+     "libelle_langue_du_texte": "Christ as adult",
+     "libelle_en": "Christ as adult"
+    },
+    {
+     "notation": "11D32",
+     "libelle_langue_du_texte": "particular types of adult Christ (without others)",
+     "libelle_en": "particular types of adult Christ (without others)"
+    },
+    {
+     "notation": "11D328",
+     "libelle_langue_du_texte": "types of adult Christ (alone)",
+     "libelle_en": "types of adult Christ (alone)"
+    }
+   ]
+  },
+  {
+   "id": "ce1cd07f",
+   "texte": "A satirical cartoon shows industrialists in top hats round a table; the caption is torn away and their business is unclear.",
+   "notation": "11P342",
+   "libelle_langue_du_texte": "organizations, assemblies, etc. in Protestant churches",
+   "libelle_en": "organizations, assemblies, etc. in Protestant churches",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11P",
+     "libelle_langue_du_texte": "the Church (as institution)",
+     "libelle_en": "the Church (as institution)"
+    },
+    {
+     "notation": "11P3",
+     "libelle_langue_du_texte": "organization, functionaries and dignitaries in churches and in related institutions",
+     "libelle_en": "organization, functionaries and dignitaries in churches and in related institutions"
+    },
+    {
+     "notation": "11P34",
+     "libelle_langue_du_texte": "organizational aspects ~ Protestant churches",
+     "libelle_en": "organizational aspects ~ Protestant churches"
+    }
+   ]
+  },
+  {
+   "id": "19f22cad",
+   "texte": "The poet Virgil, crowned with laurel, sits holding a scroll; the upper part of the canvas, where other figures once appeared, is lost.",
+   "notation": "13B2(VIRGIL)",
+   "libelle_langue_du_texte": "sorcerer, magician, wizard, warlock: Virgil",
+   "libelle_en": "sorcerer, magician, wizard, warlock: Virgil",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "13",
+     "libelle_langue_du_texte": "magic, supernaturalism, occultism",
+     "libelle_en": "magic, supernaturalism, occultism"
+    },
+    {
+     "notation": "13B",
+     "libelle_langue_du_texte": "witchcraft, sorcery",
+     "libelle_en": "witchcraft, sorcery"
+    },
+    {
+     "notation": "13B2",
+     "libelle_langue_du_texte": "sorcerer, magician, wizard, warlock",
+     "libelle_en": "sorcerer, magician, wizard, warlock"
+    },
+    {
+     "notation": "13B2(...)",
+     "libelle_langue_du_texte": "sorcerer, magician, wizard, warlock (with NAME)",
+     "libelle_en": "sorcerer, magician, wizard, warlock (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "f572afc0",
+   "texte": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps.",
+   "notation": "31A2245",
+   "libelle_langue_du_texte": "hand",
+   "libelle_en": "hand",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parts of the human body (skeleton excepted)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A224",
+     "libelle_langue_du_texte": "arms",
+     "libelle_en": "arms"
+    }
+   ]
+  },
+  {
+   "id": "e35d3f8f",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K38",
+   "libelle_langue_du_texte": "story of Pekahiah, son of Menahem, king of Israel (2 Kings 15:23-26)",
+   "libelle_en": "story of Pekahiah, son of Menahem, king of Israel (2 Kings 15:23-26)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    },
+    {
+     "notation": "71K3",
+     "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part II)",
+     "libelle_en": "story of the kingdom and kings of Israel (part II)"
+    }
+   ]
+  },
+  {
+   "id": "e638765f",
+   "texte": "A tree in early spring is covered with pale pink blossom; nothing identifies its species.",
+   "notation": "11Q611",
+   "libelle_langue_du_texte": "'ex voto', votive image or object",
+   "libelle_en": "'ex voto', votive image or object",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11Q",
+     "libelle_langue_du_texte": "the worship of God",
+     "libelle_en": "the worship of God"
+    },
+    {
+     "notation": "11Q6",
+     "libelle_langue_du_texte": "pious customs",
+     "libelle_en": "pious customs"
+    },
+    {
+     "notation": "11Q61",
+     "libelle_langue_du_texte": "giving an 'ex voto'",
+     "libelle_en": "giving an 'ex voto'"
+    }
+   ]
+  },
+  {
+   "id": "b377efaa",
+   "texte": "A close-up of a hand holding a gold ring; the fingers are folded so that one cannot tell which one will wear it.",
+   "notation": "43C71512",
+   "libelle_langue_du_texte": "finger and string games (cat's cradle, etc.)",
+   "libelle_en": "finger and string games (cat's cradle, etc.)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "43",
+     "libelle_langue_du_texte": "recreation, amusement",
+     "libelle_en": "recreation, amusement"
+    },
+    {
+     "notation": "43C",
+     "libelle_langue_du_texte": "sports, games and physical performances",
+     "libelle_en": "sports, games and physical performances"
+    },
+    {
+     "notation": "43C7",
+     "libelle_langue_du_texte": "children's games and plays",
+     "libelle_en": "children's games and plays"
+    },
+    {
+     "notation": "43C71",
+     "libelle_langue_du_texte": "games without play material",
+     "libelle_en": "games without play material"
+    },
+    {
+     "notation": "43C715",
+     "libelle_langue_du_texte": "finger and fist games",
+     "libelle_en": "finger and fist games"
+    },
+    {
+     "notation": "43C7151",
+     "libelle_langue_du_texte": "simple hand games",
+     "libelle_en": "simple hand games"
+    }
+   ]
+  },
+  {
+   "id": "0f29c481",
+   "texte": "King Saul and his daughter Michal stand facing each other in the palace.",
+   "notation": "11I63(MICHAL)",
+   "libelle_langue_du_texte": "Michal (not in biblical context)",
+   "libelle_en": "Michal (not in biblical context)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11I",
+     "libelle_langue_du_texte": "prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)",
+     "libelle_en": "prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)"
+    },
+    {
+     "notation": "11I6",
+     "libelle_langue_du_texte": "persons from the Old Testament (not in biblical context, nor occurring in legendary/historical extensions included in Division 71)",
+     "libelle_en": "persons from the Old Testament (not in biblical context, nor occurring in legendary/historical extensions included in Division 71)"
+    },
+    {
+     "notation": "11I63",
+     "libelle_langue_du_texte": "female persons from the Old Testament (not in biblical context)",
+     "libelle_en": "female persons from the Old Testament (not in biblical context)"
+    },
+    {
+     "notation": "11I63(...)",
+     "libelle_langue_du_texte": "female persons from the Old Testament (with NAME) (not in biblical context)",
+     "libelle_en": "female persons from the Old Testament (with NAME) (not in biblical context)"
+    }
+   ]
+  },
+  {
+   "id": "10f6911e",
+   "texte": "A courtier in a velvet doublet stands next to the young prince; the canvas is cut so that his height cannot be compared with anyone's.",
+   "notation": "44B152",
+   "libelle_langue_du_texte": "royal household; courtiers, retinue, train",
+   "libelle_en": "royal household; courtiers, retinue, train",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "44",
+     "libelle_langue_du_texte": "state; law; political life",
+     "libelle_en": "state; law; political life"
+    },
+    {
+     "notation": "44B",
+     "libelle_langue_du_texte": "government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)",
+     "libelle_en": "government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)"
+    },
+    {
+     "notation": "44B1",
+     "libelle_langue_du_texte": "ruler, sovereign",
+     "libelle_en": "ruler, sovereign"
+    },
+    {
+     "notation": "44B15",
+     "libelle_langue_du_texte": "family of a ruler, and court",
+     "libelle_en": "family of a ruler, and court"
+    }
+   ]
+  },
+  {
+   "id": "5df11592",
+   "texte": "Mars and Venus lie embracing on a bed; a cock struts at its foot.",
+   "notation": "92B4",
+   "libelle_langue_du_texte": "(story of) Mars (Ares)",
+   "libelle_en": "(story of) Mars (Ares)",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Classical Mythology and Ancient History",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "92",
+     "libelle_langue_du_texte": "gods ~ classical mythology",
+     "libelle_en": "gods ~ classical mythology"
+    },
+    {
+     "notation": "92B",
+     "libelle_langue_du_texte": "the great gods of Heaven, and their train",
+     "libelle_en": "the great gods of Heaven, and their train"
+    }
+   ]
+  },
+  {
+   "id": "e36a653d",
+   "texte": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps.",
+   "notation": "31A251",
+   "libelle_langue_du_texte": "postures and gestures of arms and hands in general",
+   "libelle_en": "postures and gestures of arms and hands in general",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A25",
+     "libelle_langue_du_texte": "postures and gestures of arms and hands",
+     "libelle_en": "postures and gestures of arms and hands"
+    }
+   ]
+  },
+  {
+   "id": "5172e217",
+   "texte": "An owl perches on a shield in a still life of weapons.",
+   "notation": "73F34",
+   "libelle_langue_du_texte": "life and acts of Matthias",
+   "libelle_en": "life and acts of Matthias",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "73",
+     "libelle_langue_du_texte": "New Testament",
+     "libelle_en": "New Testament"
+    },
+    {
+     "notation": "73F",
+     "libelle_langue_du_texte": "lives and acts of the apostles of Christ; epistles",
+     "libelle_en": "lives and acts of the apostles of Christ; epistles"
+    },
+    {
+     "notation": "73F3",
+     "libelle_langue_du_texte": "lives and acts of the apostles (part II)",
+     "libelle_en": "lives and acts of the apostles (part II)"
+    }
+   ]
+  },
+  {
+   "id": "55c3cd45",
+   "texte": "Tobias and Sarah stand hand in hand; a figure behind them is too damaged to identify.",
+   "notation": "71T52",
+   "libelle_langue_du_texte": "Tobias and the angel Raphael with Tobit (and Anna)",
+   "libelle_en": "Tobias and the angel Raphael with Tobit (and Anna)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71T",
+     "libelle_langue_du_texte": "the book of Tobit",
+     "libelle_en": "the book of Tobit"
+    },
+    {
+     "notation": "71T5",
+     "libelle_langue_du_texte": "the journey to Ecbatana (Tobit 4-6)",
+     "libelle_en": "the journey to Ecbatana (Tobit 4-6)"
+    }
+   ]
+  },
+  {
+   "id": "14918793",
+   "texte": "A woodcut monster has the head and long naked tail of a rat; the rest of its body is lost where the sheet is cropped.",
+   "notation": "32B383",
+   "libelle_langue_du_texte": "persons of Spanish and indigenous South-American ancestry",
+   "libelle_en": "persons of Spanish and indigenous South-American ancestry",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "32",
+     "libelle_langue_du_texte": "human types; peoples and nationalities",
+     "libelle_en": "human types; peoples and nationalities"
+    },
+    {
+     "notation": "32B",
+     "libelle_langue_du_texte": "peoples; ethnic groups; nationalities",
+     "libelle_en": "peoples; ethnic groups; nationalities"
+    },
+    {
+     "notation": "32B3",
+     "libelle_langue_du_texte": "peoples and nationalities (other than prehistoric or 'historical')",
+     "libelle_en": "peoples and nationalities (other than prehistoric or 'historical')"
+    },
+    {
+     "notation": "32B38",
+     "libelle_langue_du_texte": "persons of mixed roots",
+     "libelle_en": "persons of mixed roots"
+    }
+   ]
+  },
+  {
+   "id": "5206c92a",
+   "texte": "Francis Borgia stands holding a book beside a crowned skull, gazing out at the viewer.",
+   "notation": "31F12",
+   "libelle_langue_du_texte": "bones (symbol of Death)",
+   "libelle_en": "bones (symbol of Death)",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31F",
+     "libelle_langue_du_texte": "symbols and personifications of Death",
+     "libelle_en": "symbols and personifications of Death"
+    },
+    {
+     "notation": "31F1",
+     "libelle_langue_du_texte": "symbols of Death",
+     "libelle_en": "symbols of Death"
+    }
+   ]
+  },
+  {
+   "id": "5b4d0b65",
+   "texte": "A cat crosses a threshold; whether it is going in or out cannot be told.",
+   "notation": "41C7",
+   "libelle_langue_du_texte": "drinks, stimulants, drugs",
+   "libelle_en": "drinks, stimulants, drugs",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41C",
+     "libelle_langue_du_texte": "nutrition, nourishment",
+     "libelle_en": "nutrition, nourishment"
+    }
+   ]
+  },
+  {
+   "id": "b5c71b5e",
+   "texte": "A young man holds a mirror and a flower.",
+   "notation": "42B741",
+   "libelle_langue_du_texte": "father and child(ren), man and child(ren) (family group)",
+   "libelle_en": "father and child(ren), man and child(ren) (family group)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "42",
+     "libelle_langue_du_texte": "family, descendance",
+     "libelle_en": "family, descendance"
+    },
+    {
+     "notation": "42B",
+     "libelle_langue_du_texte": "parents with their children",
+     "libelle_en": "parents with their children"
+    },
+    {
+     "notation": "42B7",
+     "libelle_langue_du_texte": "family life",
+     "libelle_en": "family life"
+    },
+    {
+     "notation": "42B74",
+     "libelle_langue_du_texte": "family group, especially parents with their child(ren)",
+     "libelle_en": "family group, especially parents with their child(ren)"
+    }
+   ]
+  },
+  {
+   "id": "84e617f0",
+   "texte": "Traders sell vegetables and poultry from rows of stalls; the view is cropped so tightly that neither roof nor sky can be seen.",
+   "notation": "46B111",
+   "libelle_langue_du_texte": "stall, booth (~ market)",
+   "libelle_en": "stall, booth (~ market)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "social and economic life, transport and communication",
+     "libelle_en": "social and economic life, transport and communication"
+    },
+    {
+     "notation": "46B",
+     "libelle_langue_du_texte": "trade, commerce and finance",
+     "libelle_en": "trade, commerce and finance"
+    },
+    {
+     "notation": "46B1",
+     "libelle_langue_du_texte": "locations for trading",
+     "libelle_en": "locations for trading"
+    },
+    {
+     "notation": "46B11",
+     "libelle_langue_du_texte": "market",
+     "libelle_en": "market"
+    }
+   ]
+  },
+  {
+   "id": "5ac57c42",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K3",
+   "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part II)",
+   "libelle_en": "story of the kingdom and kings of Israel (part II)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "9bc69057",
+   "texte": "Francis Borgia stands holding a book beside a crowned skull, gazing out at the viewer.",
+   "notation": "11Q611",
+   "libelle_langue_du_texte": "'ex voto', votive image or object",
+   "libelle_en": "'ex voto', votive image or object",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11Q",
+     "libelle_langue_du_texte": "the worship of God",
+     "libelle_en": "the worship of God"
+    },
+    {
+     "notation": "11Q6",
+     "libelle_langue_du_texte": "pious customs",
+     "libelle_en": "pious customs"
+    },
+    {
+     "notation": "11Q61",
+     "libelle_langue_du_texte": "giving an 'ex voto'",
+     "libelle_en": "giving an 'ex voto'"
+    }
+   ]
+  },
+  {
+   "id": "b2669c9c",
+   "texte": "Mars and Venus lie embracing on a bed; a cock struts at its foot.",
+   "notation": "24C19",
+   "libelle_langue_du_texte": "Venus (planet)",
+   "libelle_en": "Venus (planet)",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "24",
+     "libelle_langue_du_texte": "the heavens (celestial bodies)",
+     "libelle_en": "the heavens (celestial bodies)"
+    },
+    {
+     "notation": "24C",
+     "libelle_langue_du_texte": "planets (except the earth)",
+     "libelle_en": "planets (except the earth)"
+    },
+    {
+     "notation": "24C1",
+     "libelle_langue_du_texte": "planets; planetary system, solar system",
+     "libelle_en": "planets; planetary system, solar system"
+    }
+   ]
+  },
+  {
+   "id": "708bc075",
+   "texte": "The Virgin and Child sit in a garden among roses.",
+   "notation": "42A5",
+   "libelle_langue_du_texte": "child (at home)",
+   "libelle_en": "child (at home)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "42",
+     "libelle_langue_du_texte": "family, descendance",
+     "libelle_en": "family, descendance"
+    },
+    {
+     "notation": "42A",
+     "libelle_langue_du_texte": "procreation, birth and (early) youth",
+     "libelle_en": "procreation, birth and (early) youth"
+    }
+   ]
+  },
+  {
+   "id": "eb2130cb",
+   "texte": "Saint Dionysius the Areopagite in bishop's vestments, shown full-length in a niche, holding a book.",
+   "notation": "11H(DIONYSIUS THE AREOPAGITE)",
+   "libelle_langue_du_texte": "Dionysius the Areopagite",
+   "libelle_en": "Dionysius the Areopagite",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11H",
+     "libelle_langue_du_texte": "saints",
+     "libelle_en": "saints"
+    },
+    {
+     "notation": "11H(...)",
+     "libelle_langue_du_texte": "male saints (with NAME)",
+     "libelle_en": "male saints (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "e164ea3c",
+   "texte": "Joseph and Mary walk side by side along a street.",
+   "notation": "11H(JOSEPH)",
+   "libelle_langue_du_texte": "the foster-father of Christ, Joseph of Nazareth, husband of Mary; possible attributes: flowering rod or wand, lily, carpenter's tools",
+   "libelle_en": "the foster-father of Christ, Joseph of Nazareth, husband of Mary; possible attributes: flowering rod or wand, lily, carpenter's tools",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11H",
+     "libelle_langue_du_texte": "saints",
+     "libelle_en": "saints"
+    },
+    {
+     "notation": "11H(...)",
+     "libelle_langue_du_texte": "male saints (with NAME)",
+     "libelle_en": "male saints (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "1cc4c57a",
+   "texte": "A physician stands by a man's bed; the patient's face is turned to the wall.",
+   "notation": "44F6",
+   "libelle_langue_du_texte": "the old government and its supporters (after revolution)",
+   "libelle_en": "the old government and its supporters (after revolution)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "44",
+     "libelle_langue_du_texte": "state; law; political life",
+     "libelle_en": "state; law; political life"
+    },
+    {
+     "notation": "44F",
+     "libelle_langue_du_texte": "revolution, revolt",
+     "libelle_en": "revolution, revolt"
+    }
+   ]
+  },
+  {
+   "id": "3dc2d442",
+   "texte": "A man sits on straw beside a barred window; the room could be a cell or a stable.",
+   "notation": "34F",
+   "libelle_langue_du_texte": "man and (wild) animal",
+   "libelle_en": "man and (wild) animal",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "34",
+     "libelle_langue_du_texte": "man and animal",
+     "libelle_en": "man and animal"
+    }
+   ]
+  },
+  {
+   "id": "772492ad",
+   "texte": "Two crowned women embrace and kiss; their attributes are lost in the damaged lower part of the panel.",
+   "notation": "32B",
+   "libelle_langue_du_texte": "peoples; ethnic groups; nationalities",
+   "libelle_en": "peoples; ethnic groups; nationalities",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "32",
+     "libelle_langue_du_texte": "human types; peoples and nationalities",
+     "libelle_en": "human types; peoples and nationalities"
+    }
+   ]
+  },
+  {
+   "id": "60d3ec23",
+   "texte": "Saint Fidelis of Sigmaringen, in his Capuchin habit and holding a palm-branch, stands on rocky ground; the lower part of the panel is lost.",
+   "notation": "11H(FIDELIS)",
+   "libelle_langue_du_texte": "the Franciscan and Capuchin friar and martyr, Fidelis of Sigmaringen; possible attributes: sword, palm-branch, club",
+   "libelle_en": "the Franciscan and Capuchin friar and martyr, Fidelis of Sigmaringen; possible attributes: sword, palm-branch, club",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11H",
+     "libelle_langue_du_texte": "saints",
+     "libelle_en": "saints"
+    },
+    {
+     "notation": "11H(...)",
+     "libelle_langue_du_texte": "male saints (with NAME)",
+     "libelle_en": "male saints (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "4022a438",
+   "texte": "Tobias and Sarah stand hand in hand; a figure behind them is too damaged to identify.",
+   "notation": "48A",
+   "libelle_langue_du_texte": "art and the public; styles and ornaments",
+   "libelle_en": "art and the public; styles and ornaments",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "48",
+     "libelle_langue_du_texte": "art",
+     "libelle_en": "art"
+    }
+   ]
+  },
+  {
+   "id": "d23f56a5",
+   "texte": "Saint Lidwyna of Schiedam, roses in her hair, lies on her sickbed with a crucifix; a man sits beside her.",
+   "notation": "49B241",
+   "libelle_langue_du_texte": "child teaching teacher, parents, or other adults",
+   "libelle_en": "child teaching teacher, parents, or other adults",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "49",
+     "libelle_langue_du_texte": "education, science and learning",
+     "libelle_en": "education, science and learning"
+    },
+    {
+     "notation": "49B",
+     "libelle_langue_du_texte": "scholastic education, tuition",
+     "libelle_en": "scholastic education, tuition"
+    },
+    {
+     "notation": "49B2",
+     "libelle_langue_du_texte": "elementary school; class, form",
+     "libelle_en": "elementary school; class, form"
+    },
+    {
+     "notation": "49B24",
+     "libelle_langue_du_texte": "teacher and pupil",
+     "libelle_en": "teacher and pupil"
+    }
+   ]
+  },
+  {
+   "id": "9f236400",
+   "texte": "A woodcut monster has the head and long naked tail of a rat; the rest of its body is lost where the sheet is cropped.",
+   "notation": "31A2215",
+   "libelle_langue_du_texte": "head (internal)",
+   "libelle_en": "head (internal)",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parts of the human body (skeleton excepted)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A221",
+     "libelle_langue_du_texte": "head (human)",
+     "libelle_en": "head (human)"
+    }
+   ]
+  },
+  {
+   "id": "63d78793",
+   "texte": "A peasant woman walks to market; only her head and shoulders show above a hedge.",
+   "notation": "31A221",
+   "libelle_langue_du_texte": "head (human)",
+   "libelle_en": "head (human)",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parts of the human body (skeleton excepted)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    }
+   ]
+  },
+  {
+   "id": "0584bc9d",
+   "texte": "Gravestones and leaning wooden crosses appear in the foreground; the frame cuts off whatever building may stand beyond them.",
+   "notation": "49G61",
+   "libelle_langue_du_texte": "physiology and anatomy",
+   "libelle_en": "physiology and anatomy",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "49",
+     "libelle_langue_du_texte": "education, science and learning",
+     "libelle_en": "education, science and learning"
+    },
+    {
+     "notation": "49G",
+     "libelle_langue_du_texte": "medicine, medical science",
+     "libelle_en": "medicine, medical science"
+    },
+    {
+     "notation": "49G6",
+     "libelle_langue_du_texte": "medical research, branches of medicine",
+     "libelle_en": "medical research, branches of medicine"
+    }
+   ]
+  },
+  {
+   "id": "f28ad8ab",
+   "texte": "Saint Lidwyna of Schiedam, roses in her hair, lies on her sickbed with a crucifix; a man sits beside her.",
+   "notation": "47F13",
+   "libelle_langue_du_texte": "model (~ production)",
+   "libelle_en": "model (~ production)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "crafts and industries",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47F",
+     "libelle_langue_du_texte": "before and after production",
+     "libelle_en": "before and after production"
+    },
+    {
+     "notation": "47F1",
+     "libelle_langue_du_texte": "planning, designing ~ production",
+     "libelle_en": "planning, designing ~ production"
+    }
+   ]
+  },
+  {
+   "id": "528ac8ac",
+   "texte": "Saint Fidelis of Sigmaringen, in his Capuchin habit and holding a palm-branch, stands on rocky ground; the lower part of the panel is lost.",
+   "notation": "25F",
+   "libelle_langue_du_texte": "animals",
+   "libelle_en": "animals",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "earth, world as celestial body",
+     "libelle_en": "earth, world as celestial body"
+    }
+   ]
+  },
+  {
+   "id": "842c951f",
+   "texte": "Adam, dressed in skins outside Paradise, sits among his sons; the objects they hold are too worn to identify.",
+   "notation": "11I62(ADAM & EVE)",
+   "libelle_langue_du_texte": "Adam and Eve (not in biblical context)",
+   "libelle_en": "Adam and Eve (not in biblical context)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11I",
+     "libelle_langue_du_texte": "prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)",
+     "libelle_en": "prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)"
+    },
+    {
+     "notation": "11I6",
+     "libelle_langue_du_texte": "persons from the Old Testament (not in biblical context, nor occurring in legendary/historical extensions included in Division 71)",
+     "libelle_en": "persons from the Old Testament (not in biblical context, nor occurring in legendary/historical extensions included in Division 71)"
+    },
+    {
+     "notation": "11I62",
+     "libelle_langue_du_texte": "male persons from the Old Testament (not in biblical context)",
+     "libelle_en": "male persons from the Old Testament (not in biblical context)"
+    },
+    {
+     "notation": "11I62(...)",
+     "libelle_langue_du_texte": "male persons from the Old Testament (with NAME) (not in biblical context)",
+     "libelle_en": "male persons from the Old Testament (with NAME) (not in biblical context)"
+    }
+   ]
+  },
+  {
+   "id": "09d69072",
+   "texte": "Veronica holds up her veil showing the face of Christ, standing alone against a plain ground.",
+   "notation": "11D14",
+   "libelle_langue_du_texte": "prefigurations of Christ, Christ and his prefigurations",
+   "libelle_en": "prefigurations of Christ, Christ and his prefigurations",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11D",
+     "libelle_langue_du_texte": "Christ",
+     "libelle_en": "Christ"
+    },
+    {
+     "notation": "11D1",
+     "libelle_langue_du_texte": "symbols and prefigurations of Christ",
+     "libelle_en": "symbols and prefigurations of Christ"
+    }
+   ]
+  },
+  {
+   "id": "2d1fd90e",
+   "texte": "Saint Cassian of Imola, stylus in hand, stands beside a bishop in a church; the panel is damaged and what passes between them cannot be read.",
+   "notation": "31A2742",
+   "libelle_langue_du_texte": "reaching for something",
+   "libelle_en": "reaching for something",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A27",
+     "libelle_langue_du_texte": "movements of the human body",
+     "libelle_en": "movements of the human body"
+    },
+    {
+     "notation": "31A274",
+     "libelle_langue_du_texte": "movement ~ objects",
+     "libelle_en": "movement ~ objects"
+    }
+   ]
+  },
+  {
+   "id": "322c8383",
+   "texte": "Two crowned women embrace and kiss; their attributes are lost in the damaged lower part of the panel.",
+   "notation": "11F411",
+   "libelle_langue_du_texte": "Mary standing (or half-length), the Christ-child in front of her, close to her bosom",
+   "libelle_en": "Mary standing (or half-length), the Christ-child in front of her, close to her bosom",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11F",
+     "libelle_langue_du_texte": "the Virgin Mary",
+     "libelle_en": "the Virgin Mary"
+    },
+    {
+     "notation": "11F4",
+     "libelle_langue_du_texte": "Madonna: i.e. Mary with the Christ-child",
+     "libelle_en": "Madonna: i.e. Mary with the Christ-child"
+    },
+    {
+     "notation": "11F41",
+     "libelle_langue_du_texte": "Madonna: Mary standing (or half-length), Christ-child close to her bosom",
+     "libelle_en": "Madonna: Mary standing (or half-length), Christ-child close to her bosom"
+    }
+   ]
+  },
+  {
+   "id": "2d8b77a5",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K27",
+   "libelle_langue_du_texte": "story of Ahab, son of Omri, king of Israel",
+   "libelle_en": "story of Ahab, son of Omri, king of Israel",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    },
+    {
+     "notation": "71K2",
+     "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part I)",
+     "libelle_en": "story of the kingdom and kings of Israel (part I)"
+    }
+   ]
+  },
+  {
+   "id": "686bfa1c",
+   "texte": "A young woman and a suitor stand facing each other in a garden; her answer to his question cannot be read from the scene.",
+   "notation": "33C2161",
+   "libelle_langue_du_texte": "lover (man) alone (e.g. longing for the beloved)",
+   "libelle_en": "lover (man) alone (e.g. longing for the beloved)",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "33",
+     "libelle_langue_du_texte": "relations between individual persons",
+     "libelle_en": "relations between individual persons"
+    },
+    {
+     "notation": "33C",
+     "libelle_langue_du_texte": "relations between the sexes",
+     "libelle_en": "relations between the sexes"
+    },
+    {
+     "notation": "33C2",
+     "libelle_langue_du_texte": "lovers; courting, flirting",
+     "libelle_en": "lovers; courting, flirting"
+    },
+    {
+     "notation": "33C21",
+     "libelle_langue_du_texte": "courting",
+     "libelle_en": "courting"
+    },
+    {
+     "notation": "33C216",
+     "libelle_langue_du_texte": "one of the lovers alone (e.g. longing for the beloved)",
+     "libelle_en": "one of the lovers alone (e.g. longing for the beloved)"
+    }
+   ]
+  },
+  {
+   "id": "b715c9c0",
+   "texte": "A portrait of a young woman holding a fan before her mouth, which hides her upper lip.",
+   "notation": "47I136",
+   "libelle_langue_du_texte": "covering (of plants)",
+   "libelle_en": "covering (of plants)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "crafts and industries",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47I",
+     "libelle_langue_du_texte": "agriculture, cattle-breeding, horticulture, flowerculture, etc.",
+     "libelle_en": "agriculture, cattle-breeding, horticulture, flowerculture, etc."
+    },
+    {
+     "notation": "47I1",
+     "libelle_langue_du_texte": "agriculture",
+     "libelle_en": "agriculture"
+    },
+    {
+     "notation": "47I13",
+     "libelle_langue_du_texte": "cultivation ~ agriculture",
+     "libelle_en": "cultivation ~ agriculture"
+    }
+   ]
+  },
+  {
+   "id": "59297acb",
+   "texte": "Venus walks barefoot through a garden of roses.",
+   "notation": "92A",
+   "libelle_langue_du_texte": "the Olympian gods together: Jupiter, Juno, Neptune, Ceres, Apollo, Diana, Mars, Venus, Mercury, Minerva, Vulcan, Vesta (or Bacchus)",
+   "libelle_en": "the Olympian gods together: Jupiter, Juno, Neptune, Ceres, Apollo, Diana, Mars, Venus, Mercury, Minerva, Vulcan, Vesta (or Bacchus)",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Classical Mythology and Ancient History",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "92",
+     "libelle_langue_du_texte": "gods ~ classical mythology",
+     "libelle_en": "gods ~ classical mythology"
+    }
+   ]
+  },
+  {
+   "id": "2235b707",
+   "texte": "The Virgin and Child sit in a garden among roses.",
+   "notation": "31D112",
+   "libelle_langue_du_texte": "child",
+   "libelle_en": "child",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31D",
+     "libelle_langue_du_texte": "human life and its ages (young, adult, old, etc.)",
+     "libelle_en": "human life and its ages (young, adult, old, etc.)"
+    },
+    {
+     "notation": "31D1",
+     "libelle_langue_du_texte": "the ages of man",
+     "libelle_en": "the ages of man"
+    },
+    {
+     "notation": "31D11",
+     "libelle_langue_du_texte": "the first years ~ the ages of man",
+     "libelle_en": "the first years ~ the ages of man"
+    }
+   ]
+  },
+  {
+   "id": "4aaada64",
+   "texte": "A physician stands by a man's bed; the patient's face is turned to the wall.",
+   "notation": "11D3272",
+   "libelle_langue_du_texte": "Christ as physician",
+   "libelle_en": "Christ as physician",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11D",
+     "libelle_langue_du_texte": "Christ",
+     "libelle_en": "Christ"
+    },
+    {
+     "notation": "11D3",
+     "libelle_langue_du_texte": "Christ as adult",
+     "libelle_en": "Christ as adult"
+    },
+    {
+     "notation": "11D32",
+     "libelle_langue_du_texte": "particular types of adult Christ (without others)",
+     "libelle_en": "particular types of adult Christ (without others)"
+    },
+    {
+     "notation": "11D327",
+     "libelle_langue_du_texte": "Christ ~ human occupations",
+     "libelle_en": "Christ ~ human occupations"
+    }
+   ]
+  },
+  {
+   "id": "751175c2",
+   "texte": "An army moves along a road in a long column; whether it is advancing or retreating cannot be told.",
+   "notation": "11M11",
+   "libelle_langue_du_texte": "temple of 'Sapientia', with seven columns",
+   "libelle_en": "temple of 'Sapientia', with seven columns",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion and Magic",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Christian religion",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11M",
+     "libelle_langue_du_texte": "'Sapientia' and the Seven Virtues, i.e. the Three Theological and the Four Cardinal Virtues",
+     "libelle_en": "'Sapientia' and the Seven Virtues, i.e. the Three Theological and the Four Cardinal Virtues"
+    },
+    {
+     "notation": "11M1",
+     "libelle_langue_du_texte": "'Sapientia', mother of the Seven Virtues",
+     "libelle_en": "'Sapientia', mother of the Seven Virtues"
+    }
+   ]
+  },
+  {
+   "id": "23464bb6",
+   "texte": "Adam, dressed in skins outside Paradise, sits among his sons; the objects they hold are too worn to identify.",
+   "notation": "46C22",
+   "libelle_langue_du_texte": "harbouring",
+   "libelle_en": "harbouring",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "social and economic life, transport and communication",
+     "libelle_en": "social and economic life, transport and communication"
+    },
+    {
+     "notation": "46C",
+     "libelle_langue_du_texte": "traffic and transport",
+     "libelle_en": "traffic and transport"
+    },
+    {
+     "notation": "46C2",
+     "libelle_langue_du_texte": "traffic on the water",
+     "libelle_en": "traffic on the water"
+    }
+   ]
+  },
+  {
+   "id": "bf34ff07",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K24",
+   "libelle_langue_du_texte": "story of Elah, son of Baasha, king of Israel (1 Kings 16:8-10)",
+   "libelle_en": "story of Elah, son of Baasha, king of Israel (1 Kings 16:8-10)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    },
+    {
+     "notation": "71K2",
+     "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part I)",
+     "libelle_en": "story of the kingdom and kings of Israel (part I)"
+    }
+   ]
+  },
+  {
+   "id": "e389535e",
+   "texte": "Saint Fidelis of Sigmaringen, in his Capuchin habit and holding a palm-branch, stands on rocky ground; the lower part of the panel is lost.",
+   "notation": "49E3952(PROJECTION)",
+   "libelle_langue_du_texte": "additional stages: projection",
+   "libelle_en": "additional stages: projection",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "49",
+     "libelle_langue_du_texte": "education, science and learning",
+     "libelle_en": "education, science and learning"
+    },
+    {
+     "notation": "49E",
+     "libelle_langue_du_texte": "science and technology",
+     "libelle_en": "science and technology"
+    },
+    {
+     "notation": "49E3",
+     "libelle_langue_du_texte": "chemistry",
+     "libelle_en": "chemistry"
+    },
+    {
+     "notation": "49E39",
+     "libelle_langue_du_texte": "alchemy",
+     "libelle_en": "alchemy"
+    },
+    {
+     "notation": "49E395",
+     "libelle_langue_du_texte": "alchemistic processes",
+     "libelle_en": "alchemistic processes"
+    },
+    {
+     "notation": "49E3952",
+     "libelle_langue_du_texte": "Magnum opus: additional stages of transmutation",
+     "libelle_en": "Magnum opus: additional stages of transmutation"
+    },
+    {
+     "notation": "49E3952(...)",
+     "libelle_langue_du_texte": "Magnum opus: additional stages of transmutation (with NAME)",
+     "libelle_en": "Magnum opus: additional stages of transmutation (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "a75b0eb2",
+   "texte": "Inside the cathedral, a view of arcades and vaults gives no clue to which part of the church is shown.",
+   "notation": "42E3",
+   "libelle_langue_du_texte": "grave, tomb and other grave-forms and grave-markers",
+   "libelle_en": "grave, tomb and other grave-forms and grave-markers",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "42",
+     "libelle_langue_du_texte": "family, descendance",
+     "libelle_en": "family, descendance"
+    },
+    {
+     "notation": "42E",
+     "libelle_langue_du_texte": "burial rites",
+     "libelle_en": "burial rites"
+    }
+   ]
+  },
+  {
+   "id": "8970ce69",
+   "texte": "Anna, Dido's sister, stands on the bank of a river.",
+   "notation": "73B82",
+   "libelle_langue_du_texte": "Holy Family with others, e.g.: Anna",
+   "libelle_en": "Holy Family with others, e.g.: Anna",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "73",
+     "libelle_langue_du_texte": "New Testament",
+     "libelle_en": "New Testament"
+    },
+    {
+     "notation": "73B",
+     "libelle_langue_du_texte": "birth and youth of Christ",
+     "libelle_en": "birth and youth of Christ"
+    },
+    {
+     "notation": "73B8",
+     "libelle_langue_du_texte": "Holy Family, and derived representations",
+     "libelle_en": "Holy Family, and derived representations"
+    }
+   ]
+  },
+  {
+   "id": "c0384a11",
+   "texte": "Gravestones and leaning wooden crosses appear in the foreground; the frame cuts off whatever building may stand beyond them.",
+   "notation": "48A9872",
+   "libelle_langue_du_texte": "ornament ~ grotesque",
+   "libelle_en": "ornament ~ grotesque",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "48",
+     "libelle_langue_du_texte": "art",
+     "libelle_en": "art"
+    },
+    {
+     "notation": "48A",
+     "libelle_langue_du_texte": "art and the public; styles and ornaments",
+     "libelle_en": "art and the public; styles and ornaments"
+    },
+    {
+     "notation": "48A9",
+     "libelle_langue_du_texte": "stylistic and formal differentiation of art",
+     "libelle_en": "stylistic and formal differentiation of art"
+    },
+    {
+     "notation": "48A98",
+     "libelle_langue_du_texte": "ornaments ~ art",
+     "libelle_en": "ornaments ~ art"
+    },
+    {
+     "notation": "48A987",
+     "libelle_langue_du_texte": "frequently used ornamental compositions",
+     "libelle_en": "frequently used ornamental compositions"
+    }
+   ]
+  },
+  {
+   "id": "8989f8d6",
+   "texte": "A woodcut monster has the head and long naked tail of a rat; the rest of its body is lost where the sheet is cropped.",
+   "notation": "32B382",
+   "libelle_langue_du_texte": "Eurasian, persons of European and Asiatic ancestry",
+   "libelle_en": "Eurasian, persons of European and Asiatic ancestry",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "32",
+     "libelle_langue_du_texte": "human types; peoples and nationalities",
+     "libelle_en": "human types; peoples and nationalities"
+    },
+    {
+     "notation": "32B",
+     "libelle_langue_du_texte": "peoples; ethnic groups; nationalities",
+     "libelle_en": "peoples; ethnic groups; nationalities"
+    },
+    {
+     "notation": "32B3",
+     "libelle_langue_du_texte": "peoples and nationalities (other than prehistoric or 'historical')",
+     "libelle_en": "peoples and nationalities (other than prehistoric or 'historical')"
+    },
+    {
+     "notation": "32B38",
+     "libelle_langue_du_texte": "persons of mixed roots",
+     "libelle_en": "persons of mixed roots"
+    }
+   ]
+  },
+  {
+   "id": "0fc76163",
+   "texte": "Anna, Dido's sister, stands on the bank of a river.",
+   "notation": "96D(DIDO)",
+   "libelle_langue_du_texte": "(story of) Dido",
+   "libelle_en": "(story of) Dido",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Classical Mythology and Ancient History",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "96",
+     "libelle_langue_du_texte": "Roman gods and legends",
+     "libelle_en": "Roman gods and legends"
+    },
+    {
+     "notation": "96D",
+     "libelle_langue_du_texte": "heroines, female characters from the legendary origins of Rome",
+     "libelle_en": "heroines, female characters from the legendary origins of Rome"
+    },
+    {
+     "notation": "96D(...)",
+     "libelle_langue_du_texte": "heroines, female characters from the legendary origins of Rome (with NAME)",
+     "libelle_en": "heroines, female characters from the legendary origins of Rome (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "4084ec70",
+   "texte": "Inside the cathedral, a view of arcades and vaults gives no clue to which part of the church is shown.",
+   "notation": "46B322",
+   "libelle_langue_du_texte": "office (~ administration)",
+   "libelle_en": "office (~ administration)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "social and economic life, transport and communication",
+     "libelle_en": "social and economic life, transport and communication"
+    },
+    {
+     "notation": "46B",
+     "libelle_langue_du_texte": "trade, commerce and finance",
+     "libelle_en": "trade, commerce and finance"
+    },
+    {
+     "notation": "46B3",
+     "libelle_langue_du_texte": "auxiliary means and methods in trade and finance",
+     "libelle_en": "auxiliary means and methods in trade and finance"
+    },
+    {
+     "notation": "46B32",
+     "libelle_langue_du_texte": "administration ~ trade and finance",
+     "libelle_en": "administration ~ trade and finance"
+    }
+   ]
+  },
+  {
+   "id": "22d1cacb",
+   "texte": "Shiva, with trident and serpent, sits beside Parvati on Mount Kailasa.",
+   "notation": "25F",
+   "libelle_langue_du_texte": "animals",
+   "libelle_en": "animals",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "earth, world as celestial body",
+     "libelle_en": "earth, world as celestial body"
+    }
+   ]
+  },
+  {
+   "id": "df49f683",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "notation": "71K2",
+   "libelle_langue_du_texte": "story of the kingdom and kings of Israel (part I)",
+   "libelle_en": "story of the kingdom and kings of Israel (part I)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Old Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71K",
+     "libelle_langue_du_texte": "division of the Kingdom, and story of Israel, the Northern Kingdom",
+     "libelle_en": "division of the Kingdom, and story of Israel, the Northern Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "cd5d9efe",
+   "texte": "A man raises his hand; his fingers are blurred by the speed of the gesture.",
+   "notation": "44B1921",
+   "libelle_langue_du_texte": "hand, arm of justice (symbol of sovereignty)",
+   "libelle_en": "hand, arm of justice (symbol of sovereignty)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "44",
+     "libelle_langue_du_texte": "state; law; political life",
+     "libelle_en": "state; law; political life"
+    },
+    {
+     "notation": "44B",
+     "libelle_langue_du_texte": "government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)",
+     "libelle_en": "government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)"
+    },
+    {
+     "notation": "44B1",
+     "libelle_langue_du_texte": "ruler, sovereign",
+     "libelle_en": "ruler, sovereign"
+    },
+    {
+     "notation": "44B19",
+     "libelle_langue_du_texte": "insignia and symbols of sovereignty (crown, diadem, sceptre, orb, seal, standard, cloak, pectoral)",
+     "libelle_en": "insignia and symbols of sovereignty (crown, diadem, sceptre, orb, seal, standard, cloak, pectoral)"
+    },
+    {
+     "notation": "44B192",
+     "libelle_langue_du_texte": "sceptre, staff (symbol of sovereignty)",
+     "libelle_en": "sceptre, staff (symbol of sovereignty)"
+    }
+   ]
+  },
+  {
+   "id": "8331b878",
+   "texte": "A woman sits beside a globe and an unrolled map.",
+   "notation": "25D21",
+   "libelle_langue_du_texte": "earth (soil type)",
+   "libelle_en": "earth (soil type)",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "earth, world as celestial body",
+     "libelle_en": "earth, world as celestial body"
+    },
+    {
+     "notation": "25D",
+     "libelle_langue_du_texte": "rock types; minerals and metals; soil types",
+     "libelle_en": "rock types; minerals and metals; soil types"
+    },
+    {
+     "notation": "25D2",
+     "libelle_langue_du_texte": "soil types",
+     "libelle_en": "soil types"
+    }
+   ]
+  },
+  {
+   "id": "5a70cfff",
+   "texte": "Francis Borgia stands holding a book beside a crowned skull, gazing out at the viewer.",
+   "notation": "32B383",
+   "libelle_langue_du_texte": "persons of Spanish and indigenous South-American ancestry",
+   "libelle_en": "persons of Spanish and indigenous South-American ancestry",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "32",
+     "libelle_langue_du_texte": "human types; peoples and nationalities",
+     "libelle_en": "human types; peoples and nationalities"
+    },
+    {
+     "notation": "32B",
+     "libelle_langue_du_texte": "peoples; ethnic groups; nationalities",
+     "libelle_en": "peoples; ethnic groups; nationalities"
+    },
+    {
+     "notation": "32B3",
+     "libelle_langue_du_texte": "peoples and nationalities (other than prehistoric or 'historical')",
+     "libelle_en": "peoples and nationalities (other than prehistoric or 'historical')"
+    },
+    {
+     "notation": "32B38",
+     "libelle_langue_du_texte": "persons of mixed roots",
+     "libelle_en": "persons of mixed roots"
+    }
+   ]
+  }
+ ]
+}

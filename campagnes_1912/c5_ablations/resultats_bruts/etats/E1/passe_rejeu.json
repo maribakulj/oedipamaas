@@ -1,0 +1,16 @@
+{
+  "analyses": [
+    {"cpu_prolog":0.07065060700000458,"langue":"en","mur":3.2231485843658447,"textes":100},
+    {"cpu_prolog":0.15396837500003357,"langue":"fr","mur":7.735602378845215,"textes":300}
+  ],
+  "debut":1797685613.6929991,
+  "entree":"/home/user/donnees/campagnes_1912/c5_ablations/etats/textes/textes.json",
+  "fin":1797689692.877843,
+  "k_mode": {
+    "mode":"complet",
+    "module":"connaissances_k",
+    "options": [],
+    "usage":"normal",
+    "version":"k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(c8853d3003fff113f2b32f8191813ba0d02d99184549bb89a9bb9a94c5300e41)"
+  }
+}

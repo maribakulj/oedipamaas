@@ -1,0 +1,65 @@
+{
+ "analyses": [
+  {
+   "cpu_prolog": 0.049668135000004554,
+   "langue": "en",
+   "mur": 2.21675181388855,
+   "textes": 100
+  },
+  {
+   "cpu_prolog": 0.0698240610000056,
+   "langue": "fr",
+   "mur": 3.3712074756622314,
+   "textes": 100
+  },
+  {
+   "cpu_prolog": 0.0624373720000051,
+   "langue": "fr",
+   "mur": 2.870945692062378,
+   "textes": 100
+  },
+  {
+   "cpu_prolog": 0.06335070499999063,
+   "langue": "fr",
+   "mur": 2.496831178665161,
+   "textes": 100
+  }
+ ],
+ "debut": 1797711345.5953968,
+ "entree": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E6/morceaux/en_indetermine/textes.json",
+ "fin": 1797715328.3641574,
+ "k_mode": {
+  "mode": "complet",
+  "module": "connaissances_k",
+  "options": [],
+  "usage": "normal",
+  "version": "k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(5e8194ecc691054dbbe8c758344d91be3a4379a5535fef45ed2b9cec9e315daf)"
+ },
+ "morceaux": [
+  {
+   "morceau": "en_indetermine",
+   "debut": 1797711345.5953968,
+   "fin": 1797711417.3814993,
+   "duree_s": 71.78610253334045
+  },
+  {
+   "morceau": "fr_positif",
+   "debut": 1797711487.6024961,
+   "fin": 1797712350.5462706,
+   "duree_s": 862.9437744617462
+  },
+  {
+   "morceau": "fr_negatif",
+   "debut": 1797712421.3557155,
+   "fin": 1797713477.3328836,
+   "duree_s": 1055.977168083191
+  },
+  {
+   "morceau": "fr_indetermine",
+   "debut": 1797713550.72157,
+   "fin": 1797715328.3641574,
+   "duree_s": 1777.6425874233246
+  }
+ ],
+ "duree_cumulee_des_morceaux_s": 3768.349632501602
+}

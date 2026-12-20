@@ -1,0 +1,95 @@
+[
+ {
+  "id": "9c599756",
+  "avis_1": {
+   "id": "9c599756",
+   "reponse": "fausse",
+   "justification": "Les mains sont clouées au-dessus de la tête, non l'une contre l'autre."
+  },
+  "avis_2": {
+   "id": "9c599756",
+   "reponse": "indecidable",
+   "justification": "Mains clouées au-dessus de la tête, mais l'on ne dit pas si elles sont jointes."
+  }
+ },
+ {
+  "id": "cc27074d",
+  "avis_1": {
+   "id": "cc27074d",
+   "reponse": "fausse",
+   "justification": "Le texte ne montre rien qui corresponde à « décorations, honneurs (insignes d'état, etc.) »."
+  },
+  "avis_2": {
+   "id": "cc27074d",
+   "reponse": "indecidable",
+   "justification": "Drapeaux hissés en l'honneur du roi ; on ne peut dire s'ils relèvent des insignes d'état de la notation."
+  }
+ },
+ {
+  "id": "01644225",
+  "avis_1": {
+   "id": "01644225",
+   "reponse": "indecidable",
+   "justification": "« Le peuple » ne dit pas nécessairement une foule."
+  },
+  "avis_2": {
+   "id": "01644225",
+   "reponse": "fausse",
+   "justification": "La description ne mentionne rien qui corresponde à « foule, cohue »."
+  }
+ },
+ {
+  "id": "b502c7af",
+  "avis_1": {
+   "id": "b502c7af",
+   "reponse": "indecidable",
+   "justification": "Une main sur le ventre ; il n'est pas clair que cela relève de gestes corrélés."
+  },
+  "avis_2": {
+   "id": "b502c7af",
+   "reponse": "fausse",
+   "justification": "La description ne mentionne rien qui corresponde à « positions et gestes corrélés des bras et des mains »."
+  }
+ },
+ {
+  "id": "9e8e2b23",
+  "avis_1": {
+   "id": "9e8e2b23",
+   "reponse": "fausse",
+   "justification": "Le texte ne montre rien qui corresponde à « enfant et la nature (jeux et divertissements) »."
+  },
+  "avis_2": {
+   "id": "9e8e2b23",
+   "reponse": "indecidable",
+   "justification": "Deux enfants derrière une haie, mais le jeu n'est pas dit et la légende manque."
+  }
+ },
+ {
+  "id": "920efd8e",
+  "avis_1": {
+   "id": "920efd8e",
+   "reponse": "juste",
+   "specificite": "adequate",
+   "justification": "The table is set with a jug."
+  },
+  "avis_2": {
+   "id": "920efd8e",
+   "reponse": "indecidable",
+   "justification": "Un pichet est montré, mais le matériau (céramique) n'est pas dit."
+  }
+ },
+ {
+  "id": "0fc76163",
+  "avis_1": {
+   "id": "0fc76163",
+   "reponse": "indecidable",
+   "justification": "Anna, Dido's sister, is shown but which episode of Dido's story is unknown and Dido is not shown."
+  },
+  "avis_2": {
+   "id": "0fc76163",
+   "reponse": "juste",
+   "specificite": "trop_generale",
+   "justification": "Anna, soeur de Didon, relève de l'histoire de Didon ; un code plus précis serait attendu."
+  }
+ }
+]

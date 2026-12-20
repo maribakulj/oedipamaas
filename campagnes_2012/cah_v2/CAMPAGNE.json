@@ -1,0 +1,616 @@
+{
+  "cloisonnement": {
+    "controle": "chemin",
+    "lu": [],
+    "scelle": false
+  },
+  "date": "2026-12-20",
+  "exclus": [
+    {
+      "chemin": "JOURNAL.md",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/JOURNAL.md ; contenu non publié",
+      "sha256": "fcb3da2f30f89c5fab4392b4ed1bc8063b6dd8971e97a7f4b33f1577cacfa6cd"
+    },
+    {
+      "chemin": "cle/c5_attente_texte.tsv",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/cle/c5_attente_texte.tsv ; contenu non publié",
+      "sha256": "1ec47bf1992c5773ead03f5d91c641a45e3fbb1d462d96c5e9969d3fc2436210"
+    },
+    {
+      "chemin": "cle/c5_cle_pilote.tsv",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/cle/c5_cle_pilote.tsv ; contenu non publié",
+      "sha256": "8f12f39f1c2a3243bcf6fb06913781d086fa05953505307f66ffe7c1356a914b"
+    },
+    {
+      "chemin": "cle/c5_cle_tirage.tsv",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/cle/c5_cle_tirage.tsv ; contenu non publié",
+      "sha256": "e9d557f56748d79f0dc6a5012faf655a974b868711acd64e25250091890543be"
+    },
+    {
+      "chemin": "cle/p1_attente_texte.tsv",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/cle/p1_attente_texte.tsv ; contenu non publié",
+      "sha256": "6403bd6c29e63387e92dc5873077f162babef2058c854421f2d5baa6fbe32a28"
+    },
+    {
+      "chemin": "cle/p1_cle_pilote.tsv",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/cle/p1_cle_pilote.tsv ; contenu non publié",
+      "sha256": "f072bf32324e385b8d5a1977773f2c73f28492051ccbf1587e46a5ab24da74d4"
+    },
+    {
+      "chemin": "cle/p1_cle_tirage.tsv",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/cle/p1_cle_tirage.tsv ; contenu non publié",
+      "sha256": "15a59baa51afa152a98ff4b34c95d32e9d1fcec10ef9d25b227a7a229ba96860"
+    },
+    {
+      "chemin": "feuilles/c5/C5_coeur-lot01.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/feuilles/c5/C5_coeur-lot01.tsv ; contenu non publié",
+      "sha256": "921a3e914ee0a115a28c21b6a792d2fac43bbc1bae9f0c72b2c484a59924f6a0"
+    },
+    {
+      "chemin": "feuilles/c5/C5_coeur-lot02.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/feuilles/c5/C5_coeur-lot02.tsv ; contenu non publié",
+      "sha256": "d8feaf127e8dbdd87ca3633e48de4c9a96d31f790c12fc0d9262eb2a116385d8"
+    },
+    {
+      "chemin": "feuilles/c5/C5_coeur-lot03.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/feuilles/c5/C5_coeur-lot03.tsv ; contenu non publié",
+      "sha256": "f2551812eb8358954e6b42c03f5ef0e228459549912fadae80bc9c9ab423cfc6"
+    },
+    {
+      "chemin": "feuilles/c5/C5_extension-lot01.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/feuilles/c5/C5_extension-lot01.tsv ; contenu non publié",
+      "sha256": "4a3314cc437fd9446009ac60baa805d47b2f0fc7c57f282436717e9dbad4e40d"
+    },
+    {
+      "chemin": "feuilles/c5/C5_extension-lot02.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/feuilles/c5/C5_extension-lot02.tsv ; contenu non publié",
+      "sha256": "bd23b577dca640dd57eb42e847fa955ff4f9d25bb883a997d43203e9ed7d8cac"
+    },
+    {
+      "chemin": "feuilles/p1/P1_coeur-lot01.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/feuilles/p1/P1_coeur-lot01.tsv ; contenu non publié",
+      "sha256": "aa9a1de7ef00f9f27ce0223bb3d47724d7fd1a55a155a8bf59e465de488bea47"
+    },
+    {
+      "chemin": "feuilles/p1/P1_coeur-lot02.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/feuilles/p1/P1_coeur-lot02.tsv ; contenu non publié",
+      "sha256": "016b9dcbbaf78630d83c288d598665aa9f0968ac2521d701439293986e492fb9"
+    },
+    {
+      "chemin": "feuilles/p1/P1_extension-lot01.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/feuilles/p1/P1_extension-lot01.tsv ; contenu non publié",
+      "sha256": "b87902b1bc555a348d27b51f66b39598e4e4d65b7db629ece7d69c8dffa0a3bb"
+    },
+    {
+      "chemin": "feuilles/p1/P1_extension-lot02.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/feuilles/p1/P1_extension-lot02.tsv ; contenu non publié",
+      "sha256": "bd94be8fbea0c31261a6729655170f87cc0f4b69c47e34eb0de400d7d9fa0dd5"
+    },
+    {
+      "chemin": "pilote/C5_pilote.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/pilote/C5_pilote.tsv ; contenu non publié",
+      "sha256": "6419ba064bdee033adf608933d3fe798ca33ce224fc90e71c006c4d38d4eac0a"
+    },
+    {
+      "chemin": "pilote/P1_pilote.tsv",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/pilote/P1_pilote.tsv ; contenu non publié",
+      "sha256": "a23a0884175680e1e9dff1625448807c76019537c46b9068be2e6f45a70d9164"
+    },
+    {
+      "chemin": "population/c5_contenu.jsonl",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/population/c5_contenu.jsonl ; contenu non publié",
+      "sha256": "32feb2889437a4736d559a1f1f44cff221ee6fba2463fbf2bd9c6f9bc1f0444a"
+    },
+    {
+      "chemin": "population/c5_poids_origine.tsv",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/population/c5_poids_origine.tsv ; contenu non publié",
+      "sha256": "9dc977513117f309ecb7395bb286658b93640f2cee111d64be513bedbfbd3f27"
+    },
+    {
+      "chemin": "population/c5_population.tsv",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/population/c5_population.tsv ; contenu non publié",
+      "sha256": "4a488bdc4b008efc58d57e5ec80f34715628afcebac627c72ddcbeaa1c2d6e78"
+    },
+    {
+      "chemin": "population/empreintes.json",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/population/empreintes.json ; contenu non publié",
+      "sha256": "900ffc404b7092b21275164fb731ff8fb48a950335afc30fb2bd9eb247201671"
+    },
+    {
+      "chemin": "population/p1_contenu.jsonl",
+      "motif": "licence",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/population/p1_contenu.jsonl ; contenu non publié",
+      "sha256": "8b234253862849cc92b39e33efe9038c8b72f9f9c15f996fb5c7efd838095826"
+    },
+    {
+      "chemin": "population/p1_population.tsv",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/population/p1_population.tsv ; contenu non publié",
+      "sha256": "795debc30ac8091ce6465bad3e4cd5112f18f47aba8026ef5bc081433054b980"
+    },
+    {
+      "chemin": "scripts/test_cah_v2.py",
+      "motif": "étiquettes et jugements",
+      "recette": "archive privée cah_v2_privee.tar.xz (SHA-256 7536df1557bf41cd0546ff39d5b4180c69946e7de42b3647ce595453ab389f6f), membre cah_v2/scripts/test_cah_v2.py ; contenu non publié",
+      "sha256": "d0489bb095a086ad40ba869e11df31a58fd08b829635c5b9eae042c2684fda9d"
+    }
+  ],
+  "fichiers": [
+    {
+      "chemin": "adjudications/EMPREINTES_PRIVEES_adjudications.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "adjudications",
+      "sha256": "0cf3883fa04b759e394a16cb577f14ac96bd3db6ac33b4cb2dadd8c9862303de",
+      "taille": 1673
+    },
+    {
+      "chemin": "consignes/CONDITIONS_ANNOTATEUR.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "6e92acfd1afbe4d5b64a7ecb42eb02424992e469240a91333c134bbb7ac15a55",
+      "taille": 15208
+    },
+    {
+      "chemin": "consignes/EMPREINTES_PRIVEES_consignes.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "5b2a092f49230490c44c270489c91a0f89b88802dc5d80952632a0d1a59be038",
+      "taille": 3236
+    },
+    {
+      "chemin": "consignes/LISEZMOI.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "e50a2bf98fded6f5efb83e4b5981a10665122396f3b2bc69e9727dc420d59051",
+      "taille": 12001
+    },
+    {
+      "chemin": "consignes/PROTOCOLE_ANALYSE.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "8f3fbfee0d60b17a96a6d68dd5130513755635c01d552e88b0e212e93dcdc4f2",
+      "taille": 19222
+    },
+    {
+      "chemin": "consignes/REPRODUCTIBILITE.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "9c7ad73047206497048851357d1125b2ea2fcf17a3e72066e75b7a99889a0322",
+      "taille": 2931
+    },
+    {
+      "chemin": "consignes/SHA256SUMS",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "5e2f6a7c8bc6c7455462587d853922326ebaccb1df84eb08ba5edcf42f88753d",
+      "taille": 6203
+    },
+    {
+      "chemin": "consignes/consignes/CONSIGNE_C5.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "c77fc23c41432b984ddfd47250c187072343f7d064675880ea37ac57b4d10281",
+      "taille": 5823
+    },
+    {
+      "chemin": "consignes/consignes/CONSIGNE_P1.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "c44ced2120f59b5877f88550f9fdf622ba8d7b70f774aa42ac9f14d849e4bd94",
+      "taille": 16579
+    },
+    {
+      "chemin": "echantillon/tirage/c5_couverture.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "8810b44e75edd91c6f3ec30e986106dc623e3fd3662a977248ab63a61c805d60",
+      "taille": 344
+    },
+    {
+      "chemin": "echantillon/tirage/c5_effectifs.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "3b60456659ac0785d96c6ac57efa4e164f97cc69eaa6c23c91852b98300fd51b",
+      "taille": 1306
+    },
+    {
+      "chemin": "echantillon/tirage/c5_equilibrage.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "34f4a4e1c3734cda7a5a3d03770e51e5f76c60a005c8059f00c98d8f893e55b5",
+      "taille": 475
+    },
+    {
+      "chemin": "echantillon/tirage/c5_poids_par_statut.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "51bf753a9652e5c516e1c52ae0e5be722d63b07334930327a143352e9f3bac83",
+      "taille": 109
+    },
+    {
+      "chemin": "echantillon/tirage/charge_v2.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "7905e0cdd0326962fc82b269fae138ae8c54f0537301e846f737596c66109eeb",
+      "taille": 4413
+    },
+    {
+      "chemin": "echantillon/tirage/charge_v2.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "a113705d4fc59df801428b7121bec5682ce54c9b4f87118055713328b5912b5e",
+      "taille": 556
+    },
+    {
+      "chemin": "echantillon/tirage/controle.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "1366d14409bf1e424f0dd101a49e00c572ba72e0e3d1687721fe95fe5f46b507",
+      "taille": 5419
+    },
+    {
+      "chemin": "echantillon/tirage/dependances.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "3c515dbf46fabc49770ce1f56addddd7225a9b3ff205648f202787bbe7735e50",
+      "taille": 584
+    },
+    {
+      "chemin": "echantillon/tirage/empreintes_consignes_gelees.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "34107a1353e5a5b42fee152f5a9bbf71624aa60b6a7d04afdac66181aed7bb3f",
+      "taille": 820
+    },
+    {
+      "chemin": "echantillon/tirage/journal_remise.jsonl",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "443645f3344df1f3a2bd7d4c3905e0c425b128500e6db8bf1805be8aea8b2e43",
+      "taille": 2228
+    },
+    {
+      "chemin": "echantillon/tirage/journal_tirage.jsonl",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "f295508ce42b0befa113fefe018341f71eb4a0e64fffabf47f51010c99b5f375",
+      "taille": 12640
+    },
+    {
+      "chemin": "echantillon/tirage/p1_couverture.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "53ed12a45bcc2655b45a2c775d12e3c136eede3d75488c4661963aa79b2f2d96",
+      "taille": 340
+    },
+    {
+      "chemin": "echantillon/tirage/p1_effectifs.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "f1179a9e15b007e1d88048a92e7a0382625112c5a363bf4927d7b7476a36db53",
+      "taille": 686
+    },
+    {
+      "chemin": "echantillon/tirage/p1_equilibrage.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "b60cea25dcaed8f3f085f0e3e6791aae124cdac409d52ebc48bb70fc9c1a31cd",
+      "taille": 250
+    },
+    {
+      "chemin": "echantillon/tirage/p1_poids_par_statut.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "58c68b0068f5db853b3b5a7ea2423dfe185ece0a22d97bea0d4d2eb3f7f1d459",
+      "taille": 111
+    },
+    {
+      "chemin": "echantillon/tirage/pouvoir_q10.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "2c2b52cdc463cd8c7f7f3d3b8233d61f9d29534362ea46f5ae500f21a9df7cf8",
+      "taille": 673
+    },
+    {
+      "chemin": "echantillon/tirage/pouvoir_q10_plan.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "4b3d86ad140ca56684e06775399e290c5ee3ebd23141b91dd82e0298df57b86f",
+      "taille": 359
+    },
+    {
+      "chemin": "echantillon/tirage/resume.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "3378ba2efe40ce5bf31d0d4eee139d9549855150cb6a377ee0274328c27a6d97",
+      "taille": 1090
+    },
+    {
+      "chemin": "population/EMPREINTES_PRIVEES_population.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "a81644e396e12d610fa43c0d80808820b80da7327161453c9ec5f7834fc6ec3f",
+      "taille": 1716
+    },
+    {
+      "chemin": "scripts/EMPREINTES_PRIVEES_scripts.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "b753a81d82e5284254af531274f2c342ba73faf6da519b0773ad72e8697b2e49",
+      "taille": 340
+    },
+    {
+      "chemin": "scripts/scripts/01_population.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "a1bcd317a6cf104798050340f8e2bbddd48e5b93c9e35eb694e0d9970351464c",
+      "taille": 3766
+    },
+    {
+      "chemin": "scripts/scripts/02_tirage.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "df417ef6c89f9a8a67cd38bddc8159d3180fae6166b48f6531d9e3731be6bfbf",
+      "taille": 15486
+    },
+    {
+      "chemin": "scripts/scripts/03_feuilles.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "09fd3868846c503157ccf1538eccaa094ec5a3e71d019533761b53940716d488",
+      "taille": 2754
+    },
+    {
+      "chemin": "scripts/scripts/04_consignes.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "b24a00a15e0bfa4b22e2e87291d5899bc1eb9ea2720b478a2c201a951d6a6636",
+      "taille": 11526
+    },
+    {
+      "chemin": "scripts/scripts/05_charge.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "4f7c02fabd691ff0024542eea866fa5819e48ea0aa73b6f55adeda2ed489b5e7",
+      "taille": 11484
+    },
+    {
+      "chemin": "scripts/scripts/06_controle.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "fc67ee20ad6e13e852eb24a99fafa72cbe2e5e86d21752bc0cfa727f1efc98e3",
+      "taille": 18669
+    },
+    {
+      "chemin": "scripts/scripts/07_sommes.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "e32232f28ae65b91d6e15dcbfcf9abb6220ccaba28f47ac589766223dcfb1dd1",
+      "taille": 1043
+    },
+    {
+      "chemin": "scripts/scripts/08_feuilles_h2.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "9ac950eb9a1ce18fc76ade842017819bbd06ee4ad17f251116ce3668b935566f",
+      "taille": 804
+    },
+    {
+      "chemin": "scripts/scripts/09_feuilles_h3.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "f748289578ee5b216773fa372c6d463adab666875a156d3c898a692bf9a18d2b",
+      "taille": 1018
+    },
+    {
+      "chemin": "scripts/scripts/10_analyse.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "3ac2d7dcc5efe773f31f4b978136227cf7ca9430a79c342b869575fc5b52186e",
+      "taille": 1915
+    },
+    {
+      "chemin": "scripts/scripts/cah_analyse.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "83e02e794896c387d51b536ae34ab2875db05ba00acb516aa10a7d81de0bce5e",
+      "taille": 22357
+    },
+    {
+      "chemin": "scripts/scripts/cah_commun.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "38e862291d217fa7e0911f39e14520122f2e5e9e825de2086e33f00fac2df827",
+      "taille": 8323
+    },
+    {
+      "chemin": "scripts/scripts/cah_lecteurs.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "dc0b978e42332b39dffc877f103e4cd1b9231df08e7797fc4b5bfb241916d9e9",
+      "taille": 6230
+    },
+    {
+      "chemin": "scripts/scripts/cah_plan.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "43de93463b75c21380f3ebf668922c6000d4cf92ecd5063665bef92d2e3d5f55",
+      "taille": 16415
+    },
+    {
+      "chemin": "scripts/scripts/cah_reception.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "c9f83d6a3f94dbb336a93ffe6ada2407e85113af5571b2a4289dfff41fd8f471",
+      "taille": 2305
+    },
+    {
+      "chemin": "scripts/scripts/cah_remise.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "733031718f3c9a533f947e2252c9453c42e975d8a8ff7c25adb5d9f2f732d0ef",
+      "taille": 4190
+    },
+    {
+      "chemin": "scripts/scripts/cah_resultats.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "1db456376f5b42d70e929353000134167a6cc043c33fa6c06a29c06fa67a31fd",
+      "taille": 36613
+    },
+    {
+      "chemin": "scripts/scripts/cah_sources.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "065b94b9a5378e08a2832adaa1979ff76e4de43bfd84a35f3fbc97fe57e6c307",
+      "taille": 16156
+    },
+    {
+      "chemin": "scripts/scripts/lancer.sh",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "51f68fd54900ec8666deaf8f030bbf012c8bfb98d191bce1f214e2a57aee85b4",
+      "taille": 1392
+    },
+    {
+      "chemin": "scripts/scripts/test_cah_resultats.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "78b42878854b94dfee063025f95be3807800792dcdf7be66101a1c541b79b781",
+      "taille": 34582
+    }
+  ],
+  "identifiant": "cah_v2",
+  "moteur": {
+    "commit": "853b607a4821d882ad3d7e9085162223fb8c5e98",
+    "variables": {}
+  },
+  "objet": "Contre-annotation humaine P1 et c5, version 2 : dispositif de remise, aucune annotation humaine réalisée, aucune mesure.",
+  "protocole": {
+    "chemin": "campagnes_2012/protocoles/PROTOCOLE_ANALYSE_CAH_V2.md",
+    "commit": "b0ec0b372952ae9efe9173688f5ac240666299ad"
+  },
+  "ressources": [
+    {
+      "archivee": false,
+      "empreinte": "a6752f83abe322242bb4a3c4a51b2b7c5c626ae6db1262a4781d774fc3bd351d",
+      "licence": "CC BY-SA 4.0",
+      "nom": "DBnary",
+      "recette": "extraction du dump Wiktionnaire fr 20261101 ; manifeste k/iconclass_04_aat202612/manifeste.pl",
+      "version": "fr 20261101"
+    },
+    {
+      "archivee": false,
+      "empreinte": "869fb5efdf0f08a9c114465a4c8e1d35aafedd30718400972b10d56d402d0b04",
+      "licence": "CC0 1.0 (Iconclass, https://iconclass.org)",
+      "nom": "Iconclass",
+      "recette": "reconstruire depuis iconclass/data au commit 0595358b ; manifeste base/manifeste-iconclass.json",
+      "version": "0595358b0e6e1635f254124ca37db49091102614"
+    },
+    {
+      "archivee": false,
+      "empreinte": "3761e0de580ea6454705ac34c04c1248774296053e2ca110fcdf754ebe0b9c23",
+      "licence": "CeCILL-C",
+      "nom": "WOLF",
+      "recette": "omw-1.4/fra ; manifeste base_1512/manifeste-ressources.json",
+      "version": "OMW 1.4 (fra)"
+    },
+    {
+      "archivee": false,
+      "empreinte": "baa6000c7f64044d8cae3ee515337dd50362077fd37aac0302f4a1ac39ac2b0a",
+      "licence": "WordNet 3.0 license (Princeton University)",
+      "nom": "WordNet",
+      "recette": "WordNet 3.0 (Princeton), édition WNprolog 3.0 ; manifeste base/manifeste-wordnet.json",
+      "version": "3.0"
+    }
+  ],
+  "sans_objet": [
+    {
+      "raison": "aucune réponse d'annotateur : la contre-annotation humaine n'est pas réalisée (LISEZMOI.md)",
+      "role": "annotations"
+    },
+    {
+      "raison": "aucune mesure n'existe (LISEZMOI.md, D-6) ; les effectifs sont des tailles de plan (tirage/)",
+      "role": "mesures"
+    },
+    {
+      "raison": "aucune sortie d'outil ou de moteur dans ce dossier ; aucune annotation réalisée (LISEZMOI.md)",
+      "role": "resultats_bruts"
+    }
+  ],
+  "verification": {
+    "date": "2026-12-20",
+    "resultat": "ok"
+  }
+}

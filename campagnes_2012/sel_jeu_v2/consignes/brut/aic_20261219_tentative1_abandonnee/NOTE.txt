@@ -1,0 +1,1 @@
+Abandonnée : l'API de recherche répond 403 au-delà de 1000 résultats (page 11 x 100). Remplacée par un balayage par intervalles d'identifiant. Pages 0 à 9 conservées telles quelles, hors du réservoir.

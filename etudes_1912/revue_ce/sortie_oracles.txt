@@ -1,0 +1,3 @@
+x1_inc6_chemin_sans_arete | O1 K: etablie | O1 K-: etablie | aretes refutees: [] | O2 (mondes, verdict, vide): (0, 'vide', True)
+x2_f2l1_plus_chemin | O1 K: etablie | O1 K-: etablie | aretes refutees: [['i_i', 'i_j']] | O2 (mondes, verdict, vide): (27, 'vraie', False)
+x4_non_monotone | O1 K: etablie | O1 K-: etablie | aretes refutees: [['i_a', 'i_b'], ['i_p', 'i_q']] | O2 (mondes, verdict, vide): (7, 'vraie', False)

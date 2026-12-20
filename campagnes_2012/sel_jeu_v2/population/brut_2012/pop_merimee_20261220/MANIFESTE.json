@@ -1,0 +1,29 @@
+{
+ "source": "merimee",
+ "debut": "2026-12-20T14:03:55+00:00",
+ "fin": "2026-12-20T14:04:02+00:00",
+ "user_agent": "bibliographie-corpus/1.0",
+ "cle_api": null,
+ "compte": null,
+ "fichiers": [
+  {
+   "http": 200,
+   "octets": 100312837,
+   "sha256": "eb3935c47e0d3ed85a78146ab984ef54fefe544d93abf9d66d74d45f3640c2bd",
+   "entetes": {
+    "Last-Modified": "Thu, 17 Dec 2026 02:26:53 GMT",
+    "ETag": "\"347d02f72dccf8959500426642504808\"",
+    "Content-Length": "100312837",
+    "Content-Type": "text/csv"
+   },
+   "url": "https://ministere-culture.s3.sbg.io.cloud.ovh.net/POP/merimee.csv",
+   "fichier": "merimee.csv",
+   "secondes": 6.4
+  }
+ ],
+ "licence_lue": {
+  "licence_champ_texte": "non lue pour ce jeu (même plateforme POP et même réserve que Palissy)",
+  "usage": "NON UTILISÉ : seulement 720 notices sur 46 816 ont un champ Description_* de 15 mots ou plus ; descriptions d'édifices (liste des immeubles protégés), hors du sujet des textes d'œuvres",
+  "sources_lues": []
+ }
+}

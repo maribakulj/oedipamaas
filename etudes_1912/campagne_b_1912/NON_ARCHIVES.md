@@ -14,8 +14,13 @@ Produit par l'agent data-operator (archivage mécanique), 19/12/2026. Les chemin
 
 | chemin | SHA-256 d'origine | taille (octets) | motif | régénération |
 |---|---|---|---|---|
-| corpus/textes_fr.jsonl | ded5d88b025bbec8d33688c9de8d845b93f27a9a5397d487c1a8ca9d58e51d02 | 2107621 | texte intégral de notices Joconde (licence de diffusion non retenue pour ce dépôt, consigne du 19/12) | `sh outils_corpus/commandes.sh` (étapes construire_corpus.py puis verifier_corpus.py) |
-| corpus/textes_en.jsonl | c3089d8686cda97bb84fee831acd4eb33a8bb6f7019594b103d68f634fe1b2e2 | 3264637 | texte intégral de notices AIC et Cleveland : contredit la règle de `NOTICES.md` (aucune suite de 12 mots commune avec les notices de musées) ; décision de la propriétaire en attente, voir `LICENCES.md` | `sh outils_corpus/commandes.sh` (étapes construire_corpus.py puis verifier_corpus.py) |
+| corpus/textes_fr.jsonl | ded5d88b025bbec8d33688c9de8d845b93f27a9a5397d487c1a8ca9d58e51d02 | 2107621 | Q-B4 : réutilisation incertaine (POP : textes pour partie soumis au droit d'auteur) ; conservation privée | `sh outils_corpus/commandes.sh` (étapes construire_corpus.py puis verifier_corpus.py) |
+
+Mise à jour du 20/12/2026 (décision Q-B4 de la propriétaire) : `corpus/textes_en.jsonl` n'est plus dans cette liste.
+Il est archivé en deux fichiers séparés par licence, sans aucune ligne Joconde :
+`corpus/textes_en_cleveland_cc0.jsonl` (lignes Cleveland, CC0 1.0) et `corpus/textes_en_aic_cc_by_4_0.jsonl`
+(lignes AIC, CC BY 4.0 pour `description`). Voir `LICENCES.md`. Le fichier d'origine `textes_en.jsonl` reste
+privé et n'est pas publié.
 
 ## 3. Caches et fichiers d'octets compilés (non archivés)
 

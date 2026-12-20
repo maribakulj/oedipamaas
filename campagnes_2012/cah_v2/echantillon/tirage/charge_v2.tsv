@@ -1,0 +1,13 @@
+fraction_pct	campagne_ou_total	n_ou_role	doublons	heures_central	heures_h2_ou_bas	heures_h3_ou_haut	heures_h3_variante_25pct
+15	P1	138	15	2.295	0.662	0.199	0.497
+15	C5	51	6	3.420	0.979	0.294	0.734
+15	total	H1		9.715	7.810	14.290	
+15	total	H2		5.642	5.094	6.957	
+15	total	H3		4.492	4.328	4.887	
+15	total	H1+H2+H3		19.849	17.233	26.134	20.588
+10	P1	92	10	1.530	0.442	0.132	0.331
+10	C5	48	5	3.180	0.922	0.276	0.691
+10	total	H1		8.710	7.140	12.360	
+10	total	H2		5.363	4.909	6.419	
+10	total	H3		4.409	4.273	4.726	
+10	total	H1+H2+H3		18.482	16.321	23.505	19.096

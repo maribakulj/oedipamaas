@@ -1,0 +1,22 @@
+{
+ "aic": {
+  "lues": 13875,
+  "eligibles": 13843,
+  "langue_non_en": 12,
+  "trop_court": 20
+ },
+ "cleveland": {
+  "lues": 42634,
+  "eligibles": 15681,
+  "trop_court": 26949,
+  "langue_non_en": 3,
+  "doublons_id": 1
+ },
+ "joconde": {
+  "lues": 1074350,
+  "trop_court": 864381,
+  "eligibles": 208214,
+  "langue_non_fr": 1755
+ },
+ "min_mots": 15
+}

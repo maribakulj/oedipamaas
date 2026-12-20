@@ -1,0 +1,1602 @@
+[
+ {
+  "k": 1,
+  "notation": "48CC75511",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A man sings alone, one hand on his chest; the background is left blank, so nothing shows whether he is indoors or outside."
+ },
+ {
+  "k": 2,
+  "notation": "46AA179",
+  "langue": "fr",
+  "positif": "Un groupe d'ouvrières désœuvrées attend devant les grilles fermées d'une filature ; une pancarte annonce qu'on n'embauche plus, et l'une d'elles serre son châle, les mains vides.",
+  "negatif": "Un groupe d'ouvriers désœuvrés attend devant les grilles fermées d'une filature ; une pancarte annonce qu'on n'embauche plus, et l'un d'eux serre sa casquette, les mains vides.",
+  "indetermine": "Devant les grilles d'une filature, des silhouettes attendent dans le brouillard ; on ne distingue ni s'il s'agit d'hommes ou de femmes, ni pourquoi elles sont là."
+ },
+ {
+  "k": 3,
+  "notation": "41A163",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Beside a country lane, a roof can be glimpsed far off through the trees; nothing more of the building is visible."
+ },
+ {
+  "k": 4,
+  "notation": "25F37(WOODCOCK)",
+  "langue": "fr",
+  "positif": "Au pied d'un sous-bois, une bécasse au long bec droit et au plumage brun marbré se tient immobile parmi les feuilles mortes.",
+  "negatif": "Au pied d'un sous-bois, une perdrix grise au bec court et au plumage tacheté se tient immobile parmi les feuilles mortes.",
+  "indetermine": "Au pied d'un sous-bois, parmi les feuilles mortes, un oiseau brun est à demi caché ; seul son dos est visible."
+ },
+ {
+  "k": 5,
+  "notation": "49D461",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "The drawing shows a geometric figure labelled with letters; the caption speaks of spirals, but the figure itself is lost where the sheet is torn."
+ },
+ {
+  "k": 6,
+  "notation": "44G1231",
+  "langue": "fr",
+  "positif": "Au centre d'une place de marché animée, entre les étals de légumes et les paniers de volailles, s'élève une haute croix de pierre sur un socle à degrés.",
+  "negatif": "Au centre d'un cimetière de village, entre les tombes et les ifs, s'élève une haute croix de pierre sur un socle à degrés.",
+  "indetermine": "Une haute croix de pierre sur un socle à degrés est dessinée isolément sur la feuille, sans aucune indication du lieu où elle se dresse."
+ },
+ {
+  "k": 7,
+  "notation": "46B54",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A clerk sits behind a grilled counter; papers lie before him, but their content is illegible."
+ },
+ {
+  "k": 8,
+  "notation": "48CC753",
+  "langue": "fr",
+  "positif": "Dans un paysage boisé, près d'une source, trois jeunes gens assis dans l'herbe jouent ensemble du luth, de la flûte et de la viole.",
+  "negatif": "Dans un salon lambrissé, près d'une cheminée, trois jeunes gens assis autour d'une table jouent ensemble du luth, de la flûte et de la viole.",
+  "indetermine": "Trois jeunes gens jouent ensemble du luth, de la flûte et de la viole ; le fond, entièrement repeint en noir, ne laisse rien voir du lieu."
+ },
+ {
+  "k": 9,
+  "notation": "42D12",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A young woman and a suitor stand facing each other in a garden; her answer to his question cannot be read from the scene."
+ },
+ {
+  "k": 10,
+  "notation": "48B111",
+  "langue": "fr",
+  "positif": "Dans un coin d'atelier de peintre sont rassemblés un chevalet, une palette chargée de couleurs, des pinceaux dans un pot, un mannequin articulé et un appuie-main.",
+  "negatif": "Dans un coin d'atelier de menuisier sont rassemblés un établi, des rabots, des scies et des ciseaux à bois dans un pot.",
+  "indetermine": "Un coin d'atelier plongé dans la pénombre, où l'on devine des formes indistinctes recouvertes d'un drap."
+ },
+ {
+  "k": 11,
+  "notation": "42E432",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Gravestones and leaning wooden crosses appear in the foreground; the frame cuts off whatever building may stand beyond them."
+ },
+ {
+  "k": 12,
+  "notation": "48C241",
+  "langue": "fr",
+  "positif": "Une longue galerie éclairée par de hautes fenêtres aligne sur des socles des statues et des bustes antiques en marbre, que contemplent quelques visiteurs.",
+  "negatif": "Une longue galerie éclairée par de hautes fenêtres aligne sur ses murs des tableaux dans des cadres dorés, que contemplent quelques visiteurs.",
+  "indetermine": "Une longue galerie éclairée par de hautes fenêtres, où se promènent quelques visiteurs ; ce qu'ils regardent reste hors du cadre."
+ },
+ {
+  "k": 13,
+  "notation": "48A252",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A painter stands beside his canvases before a crowd whose faces are turned away from us; their reaction cannot be seen."
+ },
+ {
+  "k": 14,
+  "notation": "49E39311(PELICAN)",
+  "langue": "fr",
+  "positif": "Sur la table de l'alchimiste repose un « pélican », flacon de verre dont les deux bras recourbés ramènent dans la panse le liquide distillé.",
+  "negatif": "Sur la table de l'alchimiste est posé un pélican naturalisé, l'oiseau au grand bec à poche, parmi les livres et les cornues.",
+  "indetermine": "Sur la table de l'alchimiste s'alignent plusieurs récipients de verre, trop flous pour qu'on en reconnaisse les formes."
+ },
+ {
+  "k": 15,
+  "notation": "46AA126",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A tapestry shows nine crowned figures standing side by side, each holding a sword or a sceptre; their faces and inscriptions have worn away."
+ },
+ {
+  "k": 16,
+  "notation": "42A111",
+  "langue": "fr",
+  "positif": "Une affiche de planning familial montre une jeune femme tenant une plaquette de pilules contraceptives, à côté d'un préservatif et d'un calendrier du cycle.",
+  "negatif": "Une affiche de maternité montre une jeune femme enceinte, souriante, tenant un test de grossesse positif, à côté d'un calendrier de naissance.",
+  "indetermine": "Une affiche à demi arrachée montre une jeune femme tenant une petite boîte dont l'étiquette est illisible."
+ },
+ {
+  "k": 17,
+  "notation": "43C75",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Two grinning boys crouch behind a wall near the schoolmaster's door; what they are up to is hidden from view."
+ },
+ {
+  "k": 18,
+  "notation": "42E211",
+  "langue": "fr",
+  "positif": "Un crieur des morts en habit noir, clochette à la main, va de porte en porte annoncer à voix haute le décès d'un habitant du village.",
+  "negatif": "Un employé en habit noir glisse sous chaque porte du village un faire-part de décès bordé de noir, sans dire un mot.",
+  "indetermine": "Un homme en habit noir, clochette à la main, traverse la rue du village ; rien n'indique la nouvelle qu'il porte."
+ },
+ {
+  "k": 19,
+  "notation": "43C7815",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "On the nursery floor two children kneel over a heap of wooden blocks and card, not yet assembled into anything."
+ },
+ {
+  "k": 20,
+  "notation": "46C231",
+  "langue": "fr",
+  "positif": "Sur le canal, un cheval de trait avançant sur le chemin de halage tire à la corde une lourde péniche chargée de charbon.",
+  "negatif": "Sur le canal, deux hommes font avancer à la rame une barque chargée de charbon.",
+  "indetermine": "Sur le canal glisse une péniche chargée de charbon ; on ne voit ni ce qui la tire ni ce qui la fait avancer."
+ },
+ {
+  "k": 21,
+  "notation": "46C14963",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A carriage lies overturned in the ditch and its horses are gone; how the accident happened is not shown."
+ },
+ {
+  "k": 22,
+  "notation": "43C11127",
+  "langue": "fr",
+  "positif": "Depuis une chaloupe, des baleiniers lancent leurs harpons sur une baleine qui souffle près de la banquise, tandis qu'un phoque plonge.",
+  "negatif": "Depuis une chaloupe, des pêcheurs lancent leurs filets sur un banc de harengs près de la banquise.",
+  "indetermine": "Une chaloupe chargée d'hommes armés de harpons s'éloigne vers la banquise ; aucune proie n'est encore en vue."
+ },
+ {
+  "k": 23,
+  "notation": "25H142",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A bird's-eye view shows a coastline, but the sheet is torn exactly where the land narrows."
+ },
+ {
+  "k": 24,
+  "notation": "25FF711(ICHNEUMON-FLY)",
+  "langue": "fr",
+  "positif": "Dans la marge du manuscrit vole un ichneumon fabuleux : la guêpe à la longue tarière porte une tête humaine et quatre ailes de flammes.",
+  "negatif": "Dans la marge du manuscrit vole un ichneumon dessiné d'après nature : la guêpe à la longue tarière est fidèlement observée, sans rien de fantastique.",
+  "indetermine": "Dans la marge du manuscrit vole un insecte à la longue tarière ; le dessin est trop effacé pour dire s'il est naturel ou monstrueux."
+ },
+ {
+  "k": 25,
+  "notation": "23U22",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "On the scholar's desk stands an instrument for measuring time, hidden beneath a cloth."
+ },
+ {
+  "k": 26,
+  "notation": "48A9834",
+  "langue": "fr",
+  "positif": "La frise se compose de rinceaux végétaux stylisés, feuilles et vrilles si librement inventées qu'on n'y reconnaît aucune plante.",
+  "negatif": "La frise se compose de rinceaux de feuilles d'acanthe et de grappes de raisin, dessinées avec une précision de botaniste.",
+  "indetermine": "La frise est presque entièrement effacée ; seuls subsistent quelques traits courbes, végétaux ou simples volutes."
+ },
+ {
+  "k": 27,
+  "notation": "25F36",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "On the pond, among the reeds, a few dark shapes float in the mist; they might be birds or drifting branches."
+ },
+ {
+  "k": 28,
+  "notation": "43C7124",
+  "langue": "fr",
+  "positif": "Sur le pavé de la cour, une fillette sautille à cloche-pied dans les cases d'une marelle tracée à la craie, poussant son palet du pied.",
+  "negatif": "Sur le pavé de la cour, une fillette saute à pieds joints par-dessus une corde que font tourner deux camarades.",
+  "indetermine": "Sur le pavé de la cour, des traits de craie à demi effacés ; aucun enfant n'est là."
+ },
+ {
+  "k": 29,
+  "notation": "46B112",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Traders sell vegetables and poultry from rows of stalls; the view is cropped so tightly that neither roof nor sky can be seen."
+ },
+ {
+  "k": 30,
+  "notation": "49E2515",
+  "langue": "fr",
+  "positif": "Un homme assis au salon tient devant ses yeux un stéréoscope et y regarde une carte photographique à double vue.",
+  "negatif": "Un homme assis au salon tient devant ses yeux une jumelle de théâtre et regarde vers la fenêtre.",
+  "indetermine": "Un homme assis au salon tient sur ses genoux une boîte en bois fermée et une pile de cartes photographiques."
+ },
+ {
+  "k": 31,
+  "notation": "47K13",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Fishermen haul wicker traps onto their boat; the traps are still closed and their contents cannot be seen."
+ },
+ {
+  "k": 32,
+  "notation": "49M124",
+  "langue": "fr",
+  "positif": "Dans l'atelier d'imprimerie, un correcteur penché sur une épreuve fraîchement tirée marque les fautes à la plume dans la marge.",
+  "negatif": "Dans l'atelier d'imprimerie, un pressier abaisse le barreau de la presse pour tirer une feuille fraîchement encrée.",
+  "indetermine": "Dans l'atelier d'imprimerie, un homme assis à l'écart tient une feuille ; on ne voit pas ce qu'il en fait."
+ },
+ {
+  "k": 33,
+  "notation": "25G3(ALMOND-TREE)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A tree in early spring is covered with pale pink blossom; nothing identifies its species."
+ },
+ {
+  "k": 34,
+  "notation": "25F62(SARDINE)",
+  "langue": "fr",
+  "positif": "Sur l'étal du poissonnier, des sardines aux flancs argentés et bleutés sont rangées tête-bêche dans une caisse.",
+  "negatif": "Sur l'étal du poissonnier, des maquereaux aux flancs rayés de bleu sont rangés tête-bêche dans une caisse.",
+  "indetermine": "Sur l'étal du poissonnier, une caisse de petits poissons est couverte de glace pilée qui les rend méconnaissables."
+ },
+ {
+  "k": 35,
+  "notation": "41C621",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "On the kitchen table something round lies under a linen cloth, beside a knife."
+ },
+ {
+  "k": 36,
+  "notation": "25HH216",
+  "langue": "fr",
+  "positif": "Dans un paysage idéal à la manière de Poussin, une cascade tombe entre des rochers harmonieusement ordonnés, parmi des temples antiques et des bergers drapés.",
+  "negatif": "Dans une vue topographique fidèle d'une vallée des Alpes, une cascade tombe entre des rochers, notée sur le motif avec ses chalets et ses sapins.",
+  "indetermine": "Une cascade tombe entre des rochers ; le fragment conservé est trop petit pour juger du caractère du paysage."
+ },
+ {
+  "k": 37,
+  "notation": "47D8(AXE)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "On the building site a carpenter stands beside a log; the tool in his hand is hidden behind his back."
+ },
+ {
+  "k": 38,
+  "notation": "25GG4(FIELD ERYNGO)",
+  "langue": "fr",
+  "positif": "Dans un jardin enchanté pousse un panicaut champêtre monstrueux : ses capitules épineux s'ouvrent en gueules et ses feuilles se tordent en serres.",
+  "negatif": "Sur une planche d'herbier figure un panicaut champêtre dessiné fidèlement : capitules épineux, feuilles découpées, rien d'imaginaire.",
+  "indetermine": "Un panicaut champêtre est nommé dans la légende de la gravure, mais la plante dessinée a été découpée de la page."
+ },
+ {
+  "k": 39,
+  "notation": "46B57",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A satirical cartoon shows industrialists in top hats round a table; the caption is torn away and their business is unclear."
+ },
+ {
+  "k": 40,
+  "notation": "49C2131",
+  "langue": "fr",
+  "positif": "Des hommes enchaînés au fond d'une caverne regardent les ombres projetées sur la paroi par un feu allumé derrière eux, tandis que l'un d'eux s'échappe vers la lumière du jour.",
+  "negatif": "Des bergers abrités au fond d'une caverne se chauffent autour d'un feu, leurs ombres dansant sur la paroi.",
+  "indetermine": "Le fond d'une caverne où des ombres se projettent sur la paroi ; on ne voit ni qui les projette ni qui les regarde."
+ },
+ {
+  "k": 41,
+  "notation": "31AA4631",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "An anatomical plate shows a broken thigh-bone with its fragments displaced; only the isolated bone is drawn, not the body it belongs to."
+ },
+ {
+  "k": 42,
+  "notation": "31AA2141",
+  "langue": "fr",
+  "positif": "Une planche d'anatomie montre une femme écorchée, le bras levé, dont l'humérus est dégagé et désigné par une lettre.",
+  "negatif": "Une planche d'anatomie montre un homme écorché, le bras levé, dont l'humérus est dégagé et désigné par une lettre.",
+  "indetermine": "Une planche d'anatomie montre un humérus isolé, désigné par une lettre, sans le corps auquel il appartient."
+ },
+ {
+  "k": 43,
+  "notation": "31AA4526",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A woodcut monster has the head and long naked tail of a rat; the rest of its body is lost where the sheet is cropped."
+ },
+ {
+  "k": 44,
+  "notation": "31AA22152",
+  "langue": "fr",
+  "positif": "Une coupe anatomique de la tête d'une jeune femme montre la cavité nasale, ses cornets et sa cloison.",
+  "negatif": "Une coupe anatomique de la tête d'un homme barbu montre la cavité nasale, ses cornets et sa cloison.",
+  "indetermine": "Une coupe anatomique montre une cavité nasale, ses cornets et sa cloison, sans rien du visage qui permette de dire de qui il s'agit."
+ },
+ {
+  "k": 45,
+  "notation": "31A4624",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A physician examines the arm of a patient; a bandage hides whatever ails it."
+ },
+ {
+  "k": 46,
+  "notation": "31A46331",
+  "langue": "fr",
+  "positif": "Un homme assis à son bureau se tient le front à deux mains, grimaçant sous une violente migraine, une compresse posée sur la tempe.",
+  "negatif": "Un homme assis à son bureau se tient la joue à deux mains, grimaçant sous une rage de dents, un mouchoir noué autour de la mâchoire.",
+  "indetermine": "Un homme assis à son bureau se tient le front à deux mains ; on ne sait s'il souffre ou s'il réfléchit."
+ },
+ {
+  "k": 47,
+  "notation": "31AA5151",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A tattooist bends over an outstretched forearm; the rest of the client is outside the picture."
+ },
+ {
+  "k": 48,
+  "notation": "31AA4624(SYPHILIS)",
+  "langue": "fr",
+  "positif": "Dans une ville ravagée par une épidémie de « grosse vérole », des dizaines de malades couverts de chancres et de pustules s'entassent dans un hospice, où un médecin leur administre du mercure.",
+  "negatif": "Dans sa chambre, un seul malade couvert de chancres et de pustules de la vérole reçoit discrètement du mercure de son médecin.",
+  "indetermine": "Des malades s'entassent dans un hospice et un médecin leur administre une potion ; rien n'indique de quel mal ils souffrent."
+ },
+ {
+  "k": 49,
+  "notation": "31A22464",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A close-up of a hand holding a gold ring; the fingers are folded so that one cannot tell which one will wear it."
+ },
+ {
+  "k": 50,
+  "notation": "31A532",
+  "langue": "fr",
+  "positif": "Un barbier, ciseaux à la main, coupe les cheveux d'un jeune homme assis, dont les mèches tombent sur le linge noué à son cou.",
+  "negatif": "Un barbier, rasoir à la main, rase la barbe d'un jeune homme assis, dont les joues sont couvertes de mousse.",
+  "indetermine": "Un barbier se tient derrière un jeune homme assis, le linge noué à son cou ; il n'a encore rien commencé."
+ },
+ {
+  "k": 51,
+  "notation": "41D2122(MANTELET)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "The engraving shows only the lady's face; a fashion note printed below mentions a mantelet."
+ },
+ {
+  "k": 52,
+  "notation": "31A2122",
+  "langue": "fr",
+  "positif": "Une planche d'anatomie montre, de profil, la colonne vertébrale avec ses vertèbres empilées et ses courbures, du crâne au sacrum.",
+  "negatif": "Une planche d'anatomie montre, de dos, l'omoplate et la clavicule, détourées à la plume.",
+  "indetermine": "Une planche d'anatomie dont il ne reste que la légende numérotée ; le dessin du squelette a disparu."
+ },
+ {
+  "k": 53,
+  "notation": "31A22626",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A portrait of a red-haired girl seen from so far away that the details of her skin cannot be made out."
+ },
+ {
+  "k": 54,
+  "notation": "31A417",
+  "langue": "fr",
+  "positif": "Un mendiant bossu, le dos déformé par une grosse bosse, s'appuie sur un bâton au coin de la rue.",
+  "negatif": "Un mendiant boiteux, une jambe de bois sous le genou, s'appuie sur un bâton au coin de la rue.",
+  "indetermine": "Un mendiant enveloppé dans un grand manteau informe s'appuie sur un bâton au coin de la rue."
+ },
+ {
+  "k": 55,
+  "notation": "31A66",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A harvester pauses in the field and raises his hand to his brow."
+ },
+ {
+  "k": 56,
+  "notation": "31A22361",
+  "langue": "fr",
+  "positif": "Une planche anatomique représente l'appareil génital masculin, pénis et testicules, avec ses canaux désignés par des lettres.",
+  "negatif": "Une planche anatomique représente l'appareil génital féminin, utérus et ovaires, avec ses canaux désignés par des lettres.",
+  "indetermine": "Une planche anatomique dont la figure a été découpée ; seules subsistent les lettres de renvoi d'un appareil génital non précisé."
+ },
+ {
+  "k": 57,
+  "notation": "31A422",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A courtier in a velvet doublet stands next to the young prince; the canvas is cut so that his height cannot be compared with anyone's."
+ },
+ {
+  "k": 58,
+  "notation": "31AA343",
+  "langue": "fr",
+  "positif": "Une jeune femme goûte du bout de la langue une pincée de sel prise dans une salière et grimace devant ce goût salé.",
+  "negatif": "Un jeune homme goûte du bout de la langue une pincée de sel prise dans une salière et grimace devant ce goût salé.",
+  "indetermine": "Une jeune femme porte à sa bouche une pincée de poudre blanche ; on ne sait si c'est du sel ou du sucre."
+ },
+ {
+  "k": 59,
+  "notation": "31AA4131",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A portrait of a young woman holding a fan before her mouth, which hides her upper lip."
+ },
+ {
+  "k": 60,
+  "notation": "31A729",
+  "langue": "fr",
+  "positif": "Une femme musclée aux traits masculins, cheveux courts et pourpoint d'homme, se campe les poings sur les hanches, une pipe à la bouche.",
+  "negatif": "Un homme aux traits efféminés, cheveux longs et robe de femme, se campe les poings sur les hanches, un éventail à la main.",
+  "indetermine": "Une silhouette en pourpoint, cheveux courts, une pipe à la bouche ; rien ne permet de dire s'il s'agit d'un homme ou d'une femme."
+ },
+ {
+  "k": 61,
+  "notation": "31A3333",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A garden pavilion with bowls and censers stands empty; nothing shows whether anything is burning or in bloom."
+ },
+ {
+  "k": 62,
+  "notation": "31A4561",
+  "langue": "fr",
+  "positif": "Un triton, homme barbu jusqu'à la taille et poisson écailleux au-dessous, souffle dans une conque au milieu des vagues.",
+  "negatif": "Une sirène, femme aux longs cheveux jusqu'à la taille et poisson écailleux au-dessous, peigne sa chevelure au milieu des vagues.",
+  "indetermine": "Au milieu des vagues émerge le buste d'un homme barbu qui souffle dans une conque ; le reste de son corps disparaît sous l'écume."
+ },
+ {
+  "k": 63,
+  "notation": "31AA251",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A woman greets the viewer; the picture is cropped at her shoulders and her arms are not shown."
+ },
+ {
+  "k": 64,
+  "notation": "31A2124",
+  "langue": "fr",
+  "positif": "Une planche d'anatomie montre, vu de dos, le torse d'un homme dont l'omoplate saillante est détourée, avec son épine et son acromion.",
+  "negatif": "Une planche d'anatomie montre, vu de face, le torse d'un homme dont la clavicule est détourée, de l'épaule au sternum.",
+  "indetermine": "Une planche d'anatomie montre le torse d'un homme vu de dos ; aucun os n'est indiqué, seule la musculature est rendue."
+ },
+ {
+  "k": 65,
+  "notation": "31A59",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A beggar sits in a dark hovel; the shadows are too deep to see the state of his clothes or of the room."
+ },
+ {
+  "k": 66,
+  "notation": "31AA5339",
+  "langue": "fr",
+  "positif": "Une vieille femme, son bonnet ôté, laisse voir son crâne chauve et luisant, que sa servante s'apprête à couvrir d'une perruque.",
+  "negatif": "Un vieil homme, son bonnet ôté, laisse voir son crâne chauve et luisant, que son valet s'apprête à couvrir d'une perruque.",
+  "indetermine": "Une vieille femme garde son bonnet bien serré sur la tête, tandis que sa servante tient une perruque."
+ },
+ {
+  "k": 67,
+  "notation": "31AA19",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A plucked cockerel lies on a table in a philosophers' school; no one is shown holding or explaining it."
+ },
+ {
+  "k": 68,
+  "notation": "31A22624(...)",
+  "langue": "fr",
+  "positif": "Une planche dermatologique aligne des échantillons de carnation numérotés selon l'échelle de Fitzpatrick ; la main représentée, à la peau mate, porte l'indication « phototype IV ».",
+  "negatif": "Une planche dermatologique montre une main dont la peau porte un grain de beauté et une tache de naissance, sans indication de carnation.",
+  "indetermine": "Une main gravée en noir et blanc, dont rien ne permet de juger la couleur de peau."
+ },
+ {
+  "k": 69,
+  "notation": "31A2554",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A man raises his hand; his fingers are blurred by the speed of the gesture."
+ },
+ {
+  "k": 70,
+  "notation": "31AA22621",
+  "langue": "fr",
+  "positif": "Une jeune femme nue dénoue sa longue chevelure blonde, qui lui descend jusqu'aux reins.",
+  "negatif": "Un jeune homme nu dénoue sa longue chevelure blonde, qui lui descend jusqu'aux reins.",
+  "indetermine": "Une longue chevelure blonde dénouée retombe jusqu'aux reins d'une figure vue de dos, dont on ne distingue ni le visage ni le corps."
+ },
+ {
+  "k": 71,
+  "notation": "11H(CASSIAN)32",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Saint Cassian of Imola, stylus in hand, stands beside a bishop in a church; the panel is damaged and what passes between them cannot be read."
+ },
+ {
+  "k": 72,
+  "notation": "11HH(BARBARA)32",
+  "langue": "fr",
+  "positif": "Sainte Barbe, agenouillée dans sa tour percée de trois fenêtres, reçoit le baptême : un prêtre verse l'eau sur sa tête.",
+  "negatif": "Sainte Barbe, agenouillée devant sa tour percée de trois fenêtres, est décapitée à l'épée par son père Dioscure.",
+  "indetermine": "Sainte Barbe se tient debout près de sa tour, un livre à la main."
+ },
+ {
+  "k": 73,
+  "notation": "11HH(SCHOLASTICA)3",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A Benedictine nun in a black habit kneels in her cell; nothing names her."
+ },
+ {
+  "k": 74,
+  "notation": "11HH(GUDULA)2",
+  "langue": "fr",
+  "positif": "Sainte Gudule enfant est confiée à sa marraine Gertrude de Nivelles, qui lui apprend à lire dans un livre ; une petite lanterne est posée à leurs pieds.",
+  "negatif": "Sainte Gudule adulte se rend de nuit à l'église, sa lanterne à la main, tandis qu'un diable en souffle la flamme et qu'un ange la rallume.",
+  "indetermine": "Sainte Gudule se tient debout dans une niche, sa lanterne à la main."
+ },
+ {
+  "k": 75,
+  "notation": "11H(DIONYSIUS THE AREOPAGITE)83",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Saint Dionysius the Areopagite in bishop's vestments, shown full-length in a niche, holding a book."
+ },
+ {
+  "k": 76,
+  "notation": "11H(PANTALEON)3",
+  "langue": "fr",
+  "positif": "Saint Pantaléon, médecin, ses instruments chirurgicaux posés près de lui, s'agenouille seul en prière devant un crucifix.",
+  "negatif": "Saint Pantaléon, médecin, les mains clouées au-dessus de la tête contre un olivier, subit le martyre devant ses bourreaux.",
+  "indetermine": "Saint Pantaléon, médecin, ses instruments chirurgicaux posés près de lui, se tient debout dans un paysage."
+ },
+ {
+  "k": 77,
+  "notation": "11H(WENCESLAS)31",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Wenceslas, duke of Bohemia, in armour with lance and shield, stands beside his grandmother Ludmila."
+ },
+ {
+  "k": 78,
+  "notation": "11H(JOHN THE BAPTIST)81",
+  "langue": "fr",
+  "positif": "Des moines portent en procession vers une nouvelle église le reliquaire contenant le chef de saint Jean Baptiste, retrouvé sous des ruines.",
+  "negatif": "Salomé présente sur un plateau la tête de saint Jean Baptiste, qui vient d'être décapité dans sa prison.",
+  "indetermine": "Un reliquaire est porté en procession vers une église ; aucune inscription n'indique de quel saint il contient les restes."
+ },
+ {
+  "k": 79,
+  "notation": "11H(FRANCIS BORGIA)33",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Francis Borgia stands holding a book beside a crowned skull, gazing out at the viewer."
+ },
+ {
+  "k": 80,
+  "notation": "11H(EWALD)82",
+  "langue": "fr",
+  "positif": "Tandis que des clercs déposent les reliques de saint Ewald dans une châsse, des malades qui les touchent se relèvent guéris.",
+  "negatif": "Des clercs déposent les reliques de saint Ewald dans une châsse ; la foule assiste à la cérémonie en prière, sans qu'aucun prodige ne se produise.",
+  "indetermine": "Des clercs déposent les reliques de saint Ewald dans une châsse ; la partie de la scène où se pressent des malades est effacée."
+ },
+ {
+  "k": 81,
+  "notation": "12H13(SHIVA)6",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Shiva, with trident and serpent, sits beside Parvati on Mount Kailasa."
+ },
+ {
+  "k": 82,
+  "notation": "11H(THOMAS AQUINAS)6",
+  "langue": "fr",
+  "positif": "Saint Thomas d'Aquin, en habit dominicain, l'étoile sur la poitrine, gît sur son lit de mort à l'abbaye de Fossanova, entouré de moines en larmes.",
+  "negatif": "Saint Thomas d'Aquin, en habit dominicain, l'étoile sur la poitrine, écrit à sa table tandis qu'une colombe lui souffle à l'oreille.",
+  "indetermine": "Saint Thomas d'Aquin, en habit dominicain, l'étoile sur la poitrine, se tient parmi des moines dans une cellule."
+ },
+ {
+  "k": 83,
+  "notation": "11HH(FAITH)5",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Saint Faith of Agen, crowned, stands alone holding a palm-branch and a small gridiron."
+ },
+ {
+  "k": 84,
+  "notation": "11H(FIDELIS)13",
+  "langue": "fr",
+  "positif": "Saint Fidèle de Sigmaringen, en habit de capucin, remet la règle d'un ordre nouveau à des frères agenouillés qui la reçoivent comme de leur fondateur.",
+  "negatif": "Saint Fidèle de Sigmaringen, en habit de capucin, est assommé à coups de massue par des paysans dans un village des Grisons.",
+  "indetermine": "Saint Fidèle de Sigmaringen, en habit de capucin, se tient parmi des frères agenouillés ; le livre qu'il tient est fermé et sans titre."
+ },
+ {
+  "k": 85,
+  "notation": "98B(VIRGIL)69",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "The poet Virgil, crowned with laurel, sits holding a scroll; the upper part of the canvas, where other figures once appeared, is lost."
+ },
+ {
+  "k": 86,
+  "notation": "11H(ATHANASIUS)33",
+  "langue": "fr",
+  "positif": "Saint Athanase, évêque d'Alexandrie, a dépouillé ses ornements et vit caché au désert dans une grotte, vêtu d'une simple tunique, jeûnant et priant devant un rouleau.",
+  "negatif": "Saint Athanase, évêque d'Alexandrie, en riches ornements pontificaux, foule aux pieds l'hérétique Arius.",
+  "indetermine": "Saint Athanase, évêque d'Alexandrie, représenté en buste, tient un rouleau."
+ },
+ {
+  "k": 87,
+  "notation": "11H(SEVEN SLEEPERS)11",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "The Seven Sleepers of Ephesus, with shepherd's crook and pouch, are shown standing in a row."
+ },
+ {
+  "k": 88,
+  "notation": "11H(JOSEPH OF ARIMATHAEA)81",
+  "langue": "fr",
+  "positif": "Des moines de Glastonbury exhument le corps de Joseph d'Arimathie, reconnaissable au Saint-Graal déposé près de lui, et le portent en procession vers l'abbaye.",
+  "negatif": "Joseph d'Arimathie, tenant les clous et la couronne d'épines, descend le corps du Christ de la croix avec Nicodème.",
+  "indetermine": "Joseph d'Arimathie se tient debout dans une niche, le Saint-Graal entre les mains."
+ },
+ {
+  "k": 89,
+  "notation": "11I62(DOEG)7",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A man in armour counts cattle at a well; no inscription identifies him."
+ },
+ {
+  "k": 90,
+  "notation": "11HH(MARY MAGDALENE)11",
+  "langue": "fr",
+  "positif": "Marie Madeleine, son vase d'onguent à la main, intercède auprès du Christ pour un groupe de pèlerins agenouillés qui l'invoquent.",
+  "negatif": "Marie Madeleine, son vase d'onguent à la main, parfume les pieds du Christ à la table de Simon le pharisien.",
+  "indetermine": "Marie Madeleine se tient seule, debout, son vase d'onguent à la main, devant un fond d'or."
+ },
+ {
+  "k": 91,
+  "notation": "11HH(LIDWYNA)12",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Saint Lidwyna of Schiedam, roses in her hair, lies on her sickbed with a crucifix; a man sits beside her."
+ },
+ {
+  "k": 92,
+  "notation": "11HH(GERTRUDE)84",
+  "langue": "fr",
+  "positif": "Devant le pape et une assemblée de cardinaux, une bannière à l'image de sainte Gertrude de Helfta au cœur enflammé est dévoilée lors de la cérémonie de sa canonisation.",
+  "negatif": "Sainte Gertrude de Helfta, en habit cistercien, contemple en vision l'Enfant Jésus qui repose dans son cœur enflammé.",
+  "indetermine": "Une bannière à l'image de sainte Gertrude de Helfta est portée dans une église ; on ne sait à quelle occasion."
+ },
+ {
+  "k": 93,
+  "notation": "11H(MATTHIAS)69",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "The apostle Matthias lies on the ground beside an axe; it is unclear whether he is dying or already dead and what is being done to him."
+ },
+ {
+  "k": 94,
+  "notation": "11HH(THERESA)1",
+  "langue": "fr",
+  "positif": "Sainte Thérèse d'Avila, en habit de carmélite, est figurée de façon emblématique, entourée de sa devise « Aut pati aut mori » et d'un cœur percé, dans une image de dévotion qui résume son rôle.",
+  "negatif": "Sainte Thérèse d'Avila, en habit de carmélite, meurt dans son lit au couvent d'Alba de Tormes, entourée de ses sœurs en prière.",
+  "indetermine": "Sainte Thérèse d'Avila, en habit de carmélite, en buste."
+ },
+ {
+  "k": 95,
+  "notation": "11I62(ADAM)11",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Adam, dressed in skins outside Paradise, sits among his sons; the objects they hold are too worn to identify."
+ },
+ {
+  "k": 96,
+  "notation": "11HH(AFRA)83",
+  "langue": "fr",
+  "positif": "Longtemps après son supplice, sainte Afre d'Augsbourg apparaît en songe à un évêque endormi pour lui indiquer l'emplacement de son tombeau.",
+  "negatif": "Sainte Afre d'Augsbourg, liée à un arbre mort au milieu d'un tas de bois, est brûlée vive sur le bûcher.",
+  "indetermine": "Sainte Afre d'Augsbourg se tient près d'un arbre mort, un vase d'onguent à la main."
+ },
+ {
+  "k": 97,
+  "notation": "11HH(VERONICA)8",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Veronica holds up her veil showing the face of Christ, standing alone against a plain ground."
+ },
+ {
+  "k": 98,
+  "notation": "11HH(ELISABETH OF PORTUGAL)34",
+  "langue": "fr",
+  "positif": "Sainte Élisabeth de Portugal, couronnée et voilée, agenouillée dans son oratoire, voit le Christ lui apparaître au milieu d'une gloire d'anges.",
+  "negatif": "Sainte Élisabeth de Portugal, couronnée et voilée, ouvre son manteau devant le roi, et les pains qu'elle portait aux pauvres se changent en roses.",
+  "indetermine": "Sainte Élisabeth de Portugal, couronnée et voilée, est agenouillée dans son oratoire, les yeux baissés."
+ },
+ {
+  "k": 99,
+  "notation": "11H(FIDELIS)11",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Saint Fidelis of Sigmaringen, in his Capuchin habit and holding a palm-branch, stands on rocky ground; the lower part of the panel is lost."
+ },
+ {
+  "k": 100,
+  "notation": "11HH(FAITH)12",
+  "langue": "fr",
+  "positif": "Sainte Foy d'Agen, couronnée, sa palme posée près d'elle, est assise à un pupitre, un livre ouvert, et enseigne la foi à de jeunes filles qui l'écoutent.",
+  "negatif": "Sainte Foy d'Agen, couronnée, sa palme posée près d'elle, est étendue sur un gril ardent devant le proconsul Dacien.",
+  "indetermine": "Sainte Foy d'Agen, couronnée, se tient debout, un livre fermé et une palme à la main."
+ },
+ {
+  "k": 101,
+  "notation": "43C71253",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "In the schoolyard a boy is down on the ground; whether he has fallen or is playing cannot be told."
+ },
+ {
+  "k": 102,
+  "notation": "45H54",
+  "langue": "fr",
+  "positif": "Des cavaliers interceptent un convoi de chariots de vivres en route vers l'armée ennemie, incendient les voitures et coupent le pont par lequel arrivaient les renforts.",
+  "negatif": "Des cavaliers escortent un convoi de chariots de vivres jusqu'au camp de leur propre armée, sous les acclamations des soldats.",
+  "indetermine": "Des cavaliers se tiennent près d'un convoi de chariots arrêté sur la route ; on ne sait s'ils l'escortent ou l'attaquent."
+ },
+ {
+  "k": 103,
+  "notation": "45K27",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Soldiers stand with ladders before a besieged city wall; the gate is still shut."
+ },
+ {
+  "k": 104,
+  "notation": "33C452",
+  "langue": "fr",
+  "positif": "Une planche d'un manuel d'éducation du XIXe siècle, sans aucun détail figuré, illustre sous le titre « Dangers de l'enfance » le thème des jeux sexuels entre enfants, par deux silhouettes d'enfants qu'une mère sépare.",
+  "negatif": "Une planche d'un manuel d'éducation du XIXe siècle montre deux enfants, frère et sœur, qui s'embrassent sur la joue sous le regard attendri de leur mère.",
+  "indetermine": "Une planche d'un manuel d'éducation du XIXe siècle montre deux enfants derrière une haie ; la légende est arrachée."
+ },
+ {
+  "k": 105,
+  "notation": "45L13",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "An army moves along a road in a long column; whether it is advancing or retreating cannot be told."
+ },
+ {
+  "k": 106,
+  "notation": "46E43(ROCKET)",
+  "langue": "fr",
+  "positif": "Depuis le pont d'un navire en détresse, un marin tire une fusée de signalisation qui monte dans la nuit en une traînée rouge.",
+  "negatif": "Depuis le pont d'un navire en détresse, un marin agite des pavillons de signalisation pour appeler à l'aide.",
+  "indetermine": "Depuis le pont d'un navire, une lueur rouge monte dans la nuit ; on ne sait si c'est une fusée ou un incendie."
+ },
+ {
+  "k": 107,
+  "notation": "45H11",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "On a hill a general and a trumpeter stand beside their horses, overlooking the ranks below."
+ },
+ {
+  "k": 108,
+  "notation": "31EE23461",
+  "langue": "fr",
+  "positif": "Un soldat atteint d'une flèche à l'épaule est soutenu par ses compagnons ; il grimace mais reste conscient, et un chirurgien s'apprête à extraire le trait.",
+  "negatif": "Un soldat atteint d'une flèche à l'épaule gît mort entre ses compagnons ; ses yeux sont clos et le chirurgien, arrivé trop tard, se détourne.",
+  "indetermine": "Un soldat est tombé au sol, une flèche plantée dans la terre près de lui ; on ne sait s'il est touché."
+ },
+ {
+  "k": 109,
+  "notation": "41C1",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps."
+ },
+ {
+  "k": 110,
+  "notation": "49M3",
+  "langue": "fr",
+  "positif": "Sur l'étal d'un colporteur s'entassent des livres imprimés, des almanachs, des gazettes et des feuilles volantes illustrées de gravures.",
+  "negatif": "Sur l'étal d'un colporteur s'entassent des livres manuscrits, des registres calligraphiés et des feuilles copiées à la main, sans aucune page imprimée.",
+  "indetermine": "Sur l'étal d'un colporteur s'entassent des papiers pliés et ficelés ; on ne voit pas s'ils sont écrits ou imprimés."
+ },
+ {
+  "k": 111,
+  "notation": "44G31",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A man sits on straw beside a barred window; the room could be a cell or a stable."
+ },
+ {
+  "k": 112,
+  "notation": "41B123",
+  "langue": "fr",
+  "positif": "Au-dessus d'un fourneau de charbon allumé s'échappent des fumées âcres et des vapeurs qui se tordent dans l'air ; un homme s'écarte en se couvrant la bouche.",
+  "negatif": "Au-dessus d'un fourneau de charbon allumé jaillissent des gerbes d'étincelles qui crépitent dans l'air ; un homme s'écarte en protégeant ses yeux.",
+  "indetermine": "Un brasero est posé dans la pièce ; on ne voit pas s'il est allumé."
+ },
+ {
+  "k": 113,
+  "notation": "49G23",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A physician stands by a man's bed; the patient's face is turned to the wall."
+ },
+ {
+  "k": 114,
+  "notation": "31E23111",
+  "langue": "fr",
+  "positif": "Des pirates obligent un prisonnier aux yeux bandés à avancer sur une planche au-dessus de la mer ; il bascule dans les flots et s'y noie.",
+  "negatif": "Un matelot glisse sur le pont mouillé et tombe par-dessus bord ; il se noie dans les flots sans que personne l'y ait poussé.",
+  "indetermine": "Un prisonnier aux yeux bandés se tient au bord du pont d'un navire pirate ; la suite n'est pas montrée."
+ },
+ {
+  "k": 115,
+  "notation": "34A3",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A huntsman stands in a yard with a young hound at his feet."
+ },
+ {
+  "k": 116,
+  "notation": "31A2515",
+  "langue": "fr",
+  "positif": "Une femme debout laisse pendre son bras droit, tendu vers le sol, la main ouverte le long du corps.",
+  "negatif": "Une femme debout lève son bras droit, tendu vers le ciel, la main ouverte au-dessus de la tête.",
+  "indetermine": "Une femme debout, enveloppée dans un grand manteau qui cache ses bras."
+ },
+ {
+  "k": 117,
+  "notation": "47H34",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Skeins of yarn hang on poles in a workshop yard; nothing shows what has been done to them."
+ },
+ {
+  "k": 118,
+  "notation": "31A281",
+  "langue": "fr",
+  "positif": "Un jeune homme reçoit une bourse d'or de l'homme en gris, le diable, qui détache son ombre du sol, la roule comme un tapis et l'emporte.",
+  "negatif": "Un jeune homme signe de son sang le pacte que lui tend le diable, en échange d'une bourse d'or, et lui vend ainsi son âme.",
+  "indetermine": "Un jeune homme s'entretient avec un inconnu vêtu de gris ; une bourse d'or passe de main en main."
+ },
+ {
+  "k": 119,
+  "notation": "43C71123",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "In a meadow a group of children run off in different directions."
+ },
+ {
+  "k": 120,
+  "notation": "44B134",
+  "langue": "fr",
+  "positif": "Tandis que le roi débarque sur le quai, les canons de la citadelle tirent une salve d'honneur ; la fumée blanche roule au-dessus du port.",
+  "negatif": "Tandis que le roi débarque sur le quai, des drapeaux sont hissés sur la citadelle et la foule les agite en son honneur.",
+  "indetermine": "Le roi débarque sur le quai ; sur la citadelle, des canons sont alignés."
+ },
+ {
+  "k": 121,
+  "notation": "31E2222",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A traveller lies motionless in the snow beside the road; he may simply be resting."
+ },
+ {
+  "k": 122,
+  "notation": "43A4123",
+  "langue": "fr",
+  "positif": "Pour fêter le couronnement du jeune roi, la ville est en liesse : feux de joie sur la place, fontaines de vin et danses populaires sous les bannières royales.",
+  "negatif": "Pour fêter les noces du jeune roi et de la princesse, la ville est en liesse : feux de joie sur la place, fontaines de vin et danses populaires sous les bannières royales.",
+  "indetermine": "La ville est en liesse : feux de joie sur la place et danses populaires ; l'occasion n'est pas précisée."
+ },
+ {
+  "k": 123,
+  "notation": "46C1211",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A peasant woman walks to market; only her head and shoulders show above a hedge."
+ },
+ {
+  "k": 124,
+  "notation": "43C4133",
+  "langue": "fr",
+  "positif": "Des cavaliers lancés au galop se disputent une balle à coups de longs maillets sur un vaste terrain gazonné.",
+  "negatif": "Des joueurs à pied se disputent une balle à coups de crosses recourbées sur un vaste terrain gazonné.",
+  "indetermine": "Des cavaliers au galop traversent un vaste terrain gazonné."
+ },
+ {
+  "k": 125,
+  "notation": "41A71",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Several pieces of furniture stand against the wall under dust sheets."
+ },
+ {
+  "k": 126,
+  "notation": "31EE223",
+  "langue": "fr",
+  "positif": "Un portefaix qui soulevait un lourd tonneau s'effondre, plié de douleur par une hernie soudaine ; ses compagnons le soutiennent et il se relève, blessé mais vivant.",
+  "negatif": "Un portefaix qui soulevait un lourd tonneau s'effondre, foudroyé par une rupture du cœur ; ses compagnons se découvrent devant son corps sans vie.",
+  "indetermine": "Un portefaix est assis près d'un lourd tonneau, la main sur le ventre."
+ },
+ {
+  "k": 127,
+  "notation": "45F2",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "In a tent, an officer talks with a man dressed as a peasant."
+ },
+ {
+  "k": 128,
+  "notation": "48B1241",
+  "langue": "fr",
+  "positif": "Dans l'atelier, un peintre au chevalet fait le portrait d'une jeune femme qui pose en robe de soie et chapeau à plumes sur une estrade.",
+  "negatif": "Dans l'atelier, un peintre au chevalet fait l'étude d'une jeune femme qui pose nue sur une estrade drapée.",
+  "indetermine": "Dans l'atelier, un peintre au chevalet ; le modèle sur l'estrade est caché par la toile."
+ },
+ {
+  "k": 129,
+  "notation": "34B1",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A cat crosses a threshold; whether it is going in or out cannot be told."
+ },
+ {
+  "k": 130,
+  "notation": "41A322",
+  "langue": "fr",
+  "positif": "Une servante pousse la lourde porte de la maison et tourne la clé pour la fermer derrière le dernier visiteur.",
+  "negatif": "Une servante tire la lourde porte de la maison et l'ouvre en grand pour accueillir le premier visiteur.",
+  "indetermine": "Une servante se tient la main sur la poignée de la lourde porte de la maison."
+ },
+ {
+  "k": 131,
+  "notation": "42AA562",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A little girl keeps her lips pressed together and holds something tiny in her closed fist."
+ },
+ {
+  "k": 132,
+  "notation": "33A15",
+  "langue": "fr",
+  "positif": "Un vieil homme pose la main sur l'épaule de son jeune compagnon, qui se tourne vers lui.",
+  "negatif": "Un vieil homme serre dans ses bras son jeune compagnon et l'embrasse sur la joue.",
+  "indetermine": "Un vieil homme et son jeune compagnon se tiennent côte à côte, les bras cachés sous leurs manteaux."
+ },
+ {
+  "k": 133,
+  "notation": "47B18111",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A baker in his white apron stands at the door of his shop, a horn hanging at his belt."
+ },
+ {
+  "k": 134,
+  "notation": "31AA2544",
+  "langue": "fr",
+  "positif": "Un lutteur saisit à deux mains la tête de son adversaire et la serre entre ses paumes.",
+  "negatif": "Un lutteur saisit d'une seule main son adversaire par les cheveux, l'autre poing levé pour frapper.",
+  "indetermine": "Un lutteur se penche sur son adversaire ; ses mains sont cachées par le corps de l'autre."
+ },
+ {
+  "k": 135,
+  "notation": "44G13(...)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Men in black robes sit at a long table in the town hall; their function is not stated."
+ },
+ {
+  "k": 136,
+  "notation": "31AA2363",
+  "langue": "fr",
+  "positif": "Une femme nue est étendue de tout son long sur le flanc gauche, la tête appuyée sur son bras replié.",
+  "negatif": "Un homme nu est étendu de tout son long sur le flanc gauche, la tête appuyée sur son bras replié.",
+  "indetermine": "Une femme est étendue sur un lit, sous un drap qui ne permet pas de voir si elle repose sur le dos ou sur le flanc."
+ },
+ {
+  "k": 137,
+  "notation": "41A251",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A scholar sits at a desk; the room around him is left as blank paper."
+ },
+ {
+  "k": 138,
+  "notation": "33A132",
+  "langue": "fr",
+  "positif": "Sur le quai, une femme s'arrête net, la main sur la bouche : dans le soldat qui débarque, elle reconnaît son fils disparu depuis des années.",
+  "negatif": "Sur le quai, une femme présente son fils à un officier qui le salue : les deux hommes se rencontrent pour la première fois.",
+  "indetermine": "Sur le quai, une femme et un soldat se font face."
+ },
+ {
+  "k": 139,
+  "notation": "45A233",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Two crowned women embrace and kiss; their attributes are lost in the damaged lower part of the panel."
+ },
+ {
+  "k": 140,
+  "notation": "31B6211",
+  "langue": "fr",
+  "positif": "Une jeune femme lève les yeux vers le ciel, le menton relevé, le regard tourné vers les nuages.",
+  "negatif": "Une jeune femme baisse les yeux vers le sol, le menton rentré, le regard tourné vers ses mains.",
+  "indetermine": "Une jeune femme est vue de dos, la tête couverte d'un voile."
+ },
+ {
+  "k": 141,
+  "notation": "92D192172",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Psyche stands alone by a river among the reeds, lost in thought."
+ },
+ {
+  "k": 142,
+  "notation": "73F221",
+  "langue": "fr",
+  "positif": "Sur la route de Damas, Saul, aveuglé par une lumière venue du ciel, est jeté à bas de son cheval tandis que le Christ lui apparaît dans les nuées.",
+  "negatif": "Sur la route de Damas, Paul, déjà converti, est descendu dans une corbeille le long des remparts pour échapper aux Juifs, sans lumière ni apparition céleste.",
+  "indetermine": "Un cavalier est tombé de son cheval sur une route poussiéreuse ; ses compagnons se penchent sur lui."
+ },
+ {
+  "k": 143,
+  "notation": "71K27213",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown."
+ },
+ {
+  "k": 144,
+  "notation": "71O322",
+  "langue": "fr",
+  "positif": "Un séraphin, tenant des pinces, pose sur les lèvres du prophète Isaïe une braise ardente prise sur l'autel.",
+  "negatif": "Le prophète Isaïe contemple le Seigneur assis sur un trône au-dessus de l'autel, entouré de séraphins à six ailes, sans qu'aucun ne touche ses lèvres.",
+  "indetermine": "Le prophète Isaïe est agenouillé près d'un autel où brûle un feu ; un ange se tient derrière lui."
+ },
+ {
+  "k": 145,
+  "notation": "92B42321",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Mars and Venus lie embracing on a bed; a cock struts at its foot."
+ },
+ {
+  "k": 146,
+  "notation": "71B3311",
+  "langue": "fr",
+  "positif": "L'arche de Noé flotte paisiblement sur une immense étendue d'eau calme ; aucun noyé, aucune maison engloutie n'est visible.",
+  "negatif": "L'arche de Noé flotte au loin, minuscule, sur une immense étendue d'eau ; au premier plan, des noyés et des maisons englouties occupent toute la vue.",
+  "indetermine": "L'arche de Noé flotte sur les eaux ; le bas du tableau, où apparaissait peut-être la terre submergée, est perdu."
+ },
+ {
+  "k": 147,
+  "notation": "73A423",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Joseph and Mary walk side by side along a street."
+ },
+ {
+  "k": 148,
+  "notation": "73EE132",
+  "langue": "fr",
+  "positif": "Le Christ ressuscité, tenant l'étendard, est assis sur son tombeau dont le couvercle est encore fermé, les sceaux intacts.",
+  "negatif": "Le Christ ressuscité, tenant l'étendard, est assis sur son tombeau dont le couvercle a été repoussé, le sépulcre ouvert et vide.",
+  "indetermine": "Le Christ ressuscité, tenant l'étendard, est assis au bord d'un tombeau dont le couvercle est hors du cadre."
+ },
+ {
+  "k": 149,
+  "notation": "71F5324",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A band of warriors makes its way across a desert towards a steep rock."
+ },
+ {
+  "k": 150,
+  "notation": "94M6121",
+  "langue": "fr",
+  "positif": "Aux Enfers, Hercule arrache Thésée au rocher où il était assis captif et le ramène vers la lumière, sous le regard de Cerbère.",
+  "negatif": "Aux Enfers, Thésée et Pirithoüs restent assis, captifs, sur leur rocher, sans espoir de délivrance.",
+  "indetermine": "Aux Enfers, Hercule et Thésée se tiennent l'un près de l'autre."
+ },
+ {
+  "k": 151,
+  "notation": "96D(ANNA)68",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Anna, Dido's sister, stands on the bank of a river."
+ },
+ {
+  "k": 152,
+  "notation": "96B813",
+  "langue": "fr",
+  "positif": "Devant les murs de la ville latine, Troyens et Latins, armes baissées, échangent les gages d'une trêve tandis que derrière eux s'élèvent les bûchers des morts des deux camps.",
+  "negatif": "Devant les murs de la ville latine, Troyens et Latins se ruent les uns sur les autres, lances levées, dans une mêlée furieuse.",
+  "indetermine": "Devant les murs de la ville latine, des guerriers troyens et latins se font face, immobiles."
+ },
+ {
+  "k": 153,
+  "notation": "71T6311",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Tobias and Sarah stand hand in hand; a figure behind them is too damaged to identify."
+ },
+ {
+  "k": 154,
+  "notation": "94I2111",
+  "langue": "fr",
+  "positif": "Sur le rivage de l'île de Calypso, Ulysse est assis seul sur un rocher, le visage dans la main, les yeux fixés sur la mer, en direction d'Ithaque.",
+  "negatif": "Sur le rivage de l'île de Calypso, Ulysse abat des arbres et assemble avec ardeur le radeau qui doit le ramener à Ithaque.",
+  "indetermine": "Sur le rivage de l'île de Calypso, Ulysse est assis sur un rocher."
+ },
+ {
+  "k": 155,
+  "notation": "71E3",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A long column of people and herds crosses a desert."
+ },
+ {
+  "k": 156,
+  "notation": "71O925",
+  "langue": "fr",
+  "positif": "Ézéchiel, devant le corps de sa femme morte, se tient le visage sec, sans voile ni cendre, tandis que le peuple l'interroge sur cette absence de deuil voulue par le Seigneur.",
+  "negatif": "Ézéchiel, devant le peuple qui l'interroge, coupe ses cheveux et sa barbe avec un couteau et les pèse dans une balance, comme l'a ordonné le Seigneur.",
+  "indetermine": "Ézéchiel se tient près d'un lit où repose une femme."
+ },
+ {
+  "k": 157,
+  "notation": "71L233",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Envoys bearing gold and silver are received by an enthroned king."
+ },
+ {
+  "k": 158,
+  "notation": "92L55",
+  "langue": "fr",
+  "positif": "Pan, assis sous un pin, joue de la syrinx pour un groupe de bergers et de nymphes qui dansent paisiblement autour de lui.",
+  "negatif": "Pan, assis sous un pin, cesse de jouer de la syrinx et se lance à la poursuite de la nymphe Syrinx qui s'enfuit vers le fleuve.",
+  "indetermine": "Pan, aux pieds de bouc, est assis sous un pin."
+ },
+ {
+  "k": 159,
+  "notation": "94E231",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Greek soldiers stand at the entrance of Palamedes' tent."
+ },
+ {
+  "k": 160,
+  "notation": "71F522",
+  "langue": "fr",
+  "positif": "Dans une rue de Guibéa, à la tombée du soir, un vieillard revenant des champs s'approche du Lévite et de sa concubine assis sur la place et les invite à loger chez lui.",
+  "negatif": "Dans la maison du vieillard de Guibéa, le Lévite et sa concubine sont reçus à table et l'on lave les pieds des voyageurs.",
+  "indetermine": "Dans une rue, un homme, une femme et leur âne se reposent à la tombée du soir."
+ },
+ {
+  "k": 161,
+  "notation": "97C41",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Lycaon holds a dagger in a dark palace corridor."
+ },
+ {
+  "k": 162,
+  "notation": "71E117313",
+  "langue": "fr",
+  "positif": "Les Israélites, debout, les reins ceints et le bâton à la main, mangent en hâte l'agneau rôti avec les pains azymes ; le sang de l'agneau marque les montants de la porte.",
+  "negatif": "Les Israélites, debout, écoutent Moïse qui leur annonce l'institution de la Pâque et leur explique comment marquer de sang de l'agneau les montants de la porte.",
+  "indetermine": "Une famille est réunie autour d'une table où est servi un agneau rôti."
+ },
+ {
+  "k": 163,
+  "notation": "71H1636",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "King Saul and his daughter Michal stand facing each other in the palace."
+ },
+ {
+  "k": 164,
+  "notation": "71E12",
+  "langue": "fr",
+  "positif": "Après le passage de la mer Rouge, les Israélites cheminent dans le désert, recueillent la manne et boivent l'eau jaillie du rocher, en route vers le mont Sinaï.",
+  "negatif": "Les Israélites quittent le mont Sinaï et poursuivent leur marche dans le désert vers le pays de Canaan, l'arche portée en tête.",
+  "indetermine": "Une longue colonne de gens et de troupeaux traverse un désert."
+ },
+ {
+  "k": 165,
+  "notation": "98C(OLYMPIAS)211",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Philip of Macedon stands frowning in the doorway of a bedchamber."
+ },
+ {
+  "k": 166,
+  "notation": "73D581",
+  "langue": "fr",
+  "positif": "Pilate, assis à sa table, trace de sa main sur une tablette l'inscription « Jésus de Nazareth, roi des Juifs » destinée à la croix.",
+  "negatif": "Un soldat, monté sur une échelle, cloue au sommet de la croix la tablette portant l'inscription « Jésus de Nazareth, roi des Juifs ».",
+  "indetermine": "Pilate, assis à sa table, tient une tablette."
+ },
+ {
+  "k": 167,
+  "notation": "92C461",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Venus walks barefoot through a garden of roses."
+ },
+ {
+  "k": 168,
+  "notation": "71F66",
+  "langue": "fr",
+  "positif": "À la porte de Bethléem, devant les anciens, Booz reçoit la sandale que lui tend le plus proche parent, scellant le rachat de la terre d'Élimélek.",
+  "negatif": "Près de Bethléem, Ruth glane des épis dans le champ de Booz, qui la regarde depuis la lisière, devant ses moissonneurs.",
+  "indetermine": "À la porte de Bethléem, Booz s'entretient avec des anciens assis."
+ },
+ {
+  "k": 169,
+  "notation": "98B(AUGUSTUS)57",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Three Roman generals stand together in a landscape."
+ },
+ {
+  "k": 170,
+  "notation": "73F2641",
+  "langue": "fr",
+  "positif": "L'apôtre Philippe, cloué la tête en bas sur une croix, est dressé par ses bourreaux devant le temple de Hiérapolis.",
+  "negatif": "L'apôtre Philippe, déjà pendu à sa croix, est lapidé par la foule qui lui jette des pierres.",
+  "indetermine": "L'apôtre Philippe, les mains liées, est conduit par des soldats vers le temple de Hiérapolis."
+ },
+ {
+  "k": 171,
+  "notation": "46B910",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A woman clutches a purse of coins beside a weeping poor man."
+ },
+ {
+  "k": 172,
+  "notation": "48C910",
+  "langue": "fr",
+  "positif": "Une figure allégorique de la Fureur poétique : un jeune homme ailé, couronné de laurier, le regard levé, saisi par l'inspiration, écrit sous la dictée du ciel.",
+  "negatif": "Un poète couronné de laurier, assis à sa table, le regard baissé, rature et recopie patiemment ses vers, sans aile ni dictée du ciel.",
+  "indetermine": "Un jeune homme couronné de laurier tient une plume."
+ },
+ {
+  "k": 173,
+  "notation": "51M11",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A young woman runs barefoot along the shore; the print has no title."
+ },
+ {
+  "k": 174,
+  "notation": "51FF51",
+  "langue": "fr",
+  "positif": "Une figure allégorique de la Vieillesse, vieille femme ridée et voûtée, s'appuie sur une béquille près d'un édifice en ruine envahi de lierre.",
+  "negatif": "Une figure allégorique de la Nouveauté, jeune femme fraîche et droite, tient des pousses printanières près d'un édifice neuf tout juste achevé.",
+  "indetermine": "Une vieille femme ridée et voûtée s'appuie sur une béquille près d'un mur couvert de lierre."
+ },
+ {
+  "k": 175,
+  "notation": "57AA71",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A thin woman clutching a purse walks past some beggars."
+ },
+ {
+  "k": 176,
+  "notation": "42D330",
+  "langue": "fr",
+  "positif": "Une figure allégorique de la Concorde conjugale : un homme et une femme couronnés de myrte tiennent ensemble une même chaîne d'or, un couple de tourterelles à leurs pieds.",
+  "negatif": "Une figure allégorique de la Discorde conjugale : un homme et une femme se disputent une chaîne d'or rompue, un chien et un chat se battant à leurs pieds.",
+  "indetermine": "Un homme et une femme couronnés de myrte se tiennent côte à côte."
+ },
+ {
+  "k": 177,
+  "notation": "44B51",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A crowded hall full of men in dark coats; the occasion is not described."
+ },
+ {
+  "k": 178,
+  "notation": "48C85450",
+  "langue": "fr",
+  "positif": "Une figure allégorique de la Tragédie, femme majestueuse chaussée de cothurnes, tient un poignard ensanglanté et un sceptre, des couronnes renversées à ses pieds.",
+  "negatif": "Une figure allégorique de la Comédie, femme rieuse chaussée de socques, tient un masque grimaçant et une trompette, des fleurs à ses pieds.",
+  "indetermine": "Une femme chaussée de hauts cothurnes se tient sur une scène de théâtre."
+ },
+ {
+  "k": 179,
+  "notation": "51L51",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A figure rises from an open tomb; the print is too faded to identify it."
+ },
+ {
+  "k": 180,
+  "notation": "59AA3",
+  "langue": "fr",
+  "positif": "Une figure allégorique de la Vulgarité, femme débraillée qui rit à gorge déployée, mange avec les doigts et s'essuie la bouche sur sa manche.",
+  "negatif": "Une figure allégorique du Décorum, femme vêtue avec dignité qui mange posément, une serviette sur les genoux.",
+  "indetermine": "Une femme rit à table, la bouche ouverte."
+ },
+ {
+  "k": 181,
+  "notation": "56F251",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A series of winged cupids, each holding a different object; no inscription explains them."
+ },
+ {
+  "k": 182,
+  "notation": "52BB6",
+  "langue": "fr",
+  "positif": "Une figure allégorique de la Frénésie, femme échevelée aux yeux exorbités, déchire ses vêtements et court en brandissant une torche.",
+  "negatif": "Une figure allégorique de la Raison, femme calme et posée, tient une règle et un compas et regarde droit devant elle.",
+  "indetermine": "Une femme échevelée court dans la nuit en brandissant une torche."
+ },
+ {
+  "k": 183,
+  "notation": "31A30",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A young man holds a mirror and a flower."
+ },
+ {
+  "k": 184,
+  "notation": "12B14",
+  "langue": "fr",
+  "positif": "Un rouleau chinois représente, selon les croyances taoïstes, le tonnerre comme un cercle de tambours battus dans les nuées et l'arc-en-ciel comme un dragon qui boit l'eau des rivières.",
+  "negatif": "Un rouleau chinois représente, en simple étude d'après nature, un orage sur la montagne et un arc-en-ciel au-dessus des rivières, sans aucune figure religieuse.",
+  "indetermine": "Un rouleau chinois montre un orage sur la montagne ; une partie du rouleau, peut-être chargée de figures, est manquante."
+ },
+ {
+  "k": 185,
+  "notation": "25A90",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A woman sits beside a globe and an unrolled map."
+ },
+ {
+  "k": 186,
+  "notation": "11QQ7121(STEEPLE)",
+  "langue": "fr",
+  "positif": "Une petite chapelle de campagne est surmontée d'un clocher élancé où pend une cloche unique.",
+  "negatif": "Une grande cathédrale est surmontée d'un clocher élancé où pendent de nombreuses cloches.",
+  "indetermine": "Un clocher élancé émerge au-dessus des arbres ; l'édifice auquel il appartient est caché."
+ },
+ {
+  "k": 187,
+  "notation": "11Q7131(AMBULATORY)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Inside the cathedral, a view of arcades and vaults gives no clue to which part of the church is shown."
+ },
+ {
+  "k": 188,
+  "notation": "11QQ7121(PORTAL)",
+  "langue": "fr",
+  "positif": "Une petite chapelle de pèlerinage s'ouvre par un modeste portail en plein cintre, orné d'un tympan sculpté.",
+  "negatif": "Une grande cathédrale s'ouvre par un immense portail en plein cintre, orné d'un tympan sculpté.",
+  "indetermine": "Un portail en plein cintre orné d'un tympan sculpté est dessiné isolément, sans l'édifice qu'il ouvre."
+ },
+ {
+  "k": 189,
+  "notation": "11Q7121(TRANSEPT)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "Seen from above, the church is half hidden by the trees of the town."
+ },
+ {
+  "k": 190,
+  "notation": "46C215(FIGURE-HEAD)",
+  "langue": "fr",
+  "positif": "À l'avant du vaisseau, sous le beaupré, une figure de proue sculptée et dorée représente une sirène aux bras croisés.",
+  "negatif": "À l'arrière du vaisseau, sous la poupe, un tableau sculpté et doré représente les armes du roi entre deux sirènes.",
+  "indetermine": "Un vaisseau vu de loin, voiles gonflées, dont les détails sont indistincts."
+ },
+ {
+  "k": 191,
+  "notation": "46C215(WINDLASS)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "On the foredeck, sailors haul on a cable; the machine it runs to is hidden by a sail."
+ },
+ {
+  "k": 192,
+  "notation": "45C131(POMMEL)",
+  "langue": "fr",
+  "positif": "Le pommeau d'une épée, sphère d'argent ciselée qui termine la poignée, est montré en gros plan.",
+  "negatif": "La garde d'une épée, quillons d'argent ciselés qui séparent la lame de la poignée, est montrée en gros plan.",
+  "indetermine": "Une épée est rangée dans son fourreau, la poignée enveloppée d'un linge."
+ },
+ {
+  "k": 193,
+  "notation": "92C28(OWL)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "An owl perches on a shield in a still life of weapons."
+ },
+ {
+  "k": 194,
+  "notation": "46CC215(RUDDER)",
+  "langue": "fr",
+  "positif": "Dans le port, plusieurs navires sont à sec sur la cale, et l'on voit nettement leurs gouvernails à l'arrière des coques.",
+  "negatif": "Dans le port, un seul navire est à sec sur la cale, et l'on voit nettement son gouvernail à l'arrière de la coque.",
+  "indetermine": "Dans le port, des navires sont amarrés à quai ; leurs poupes, tournées vers le large, sont hors de vue."
+ },
+ {
+  "k": 195,
+  "notation": "11Q7121(WEST FACADE)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A façade of the cathedral with a rose window; its orientation is not indicated."
+ },
+ {
+  "k": 196,
+  "notation": "25GG211(NUTSHELL)",
+  "langue": "fr",
+  "positif": "Dans une gravure fantastique, une immense coquille de noix s'ouvre comme une barque, d'où sortent des rameaux qui portent des têtes humaines.",
+  "negatif": "Dans une nature morte, une coquille de noix ordinaire, brisée, repose sur une assiette près d'un casse-noix.",
+  "indetermine": "Une coquille de noix est nommée dans le titre de la gravure, mais la feuille a été découpée et l'image manque."
+ },
+ {
+  "k": 197,
+  "notation": "41D2513(CORSET)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "A lady's maid helps her mistress dress behind a screen."
+ },
+ {
+  "k": 198,
+  "notation": "11Q7121(PORTAL)",
+  "langue": "fr",
+  "positif": "Le grand portail de la cathédrale, avec ses voussures peuplées de statues et son tympan du Jugement dernier, s'ouvre au pied de la façade.",
+  "negatif": "Le petit portail d'une chapelle de campagne, avec son tympan sculpté, s'ouvre au pied de la façade.",
+  "indetermine": "Des voussures peuplées de statues entourent une ouverture ; on ne sait de quel édifice il s'agit."
+ },
+ {
+  "k": 199,
+  "notation": "11F111(ROSA MYSTICA)",
+  "langue": "en",
+  "positif": null,
+  "negatif": null,
+  "indetermine": "The Virgin and Child sit in a garden among roses."
+ },
+ {
+  "k": 200,
+  "notation": "11Q7131(DOME)",
+  "langue": "fr",
+  "positif": "Vue de l'intérieur de l'église, la coupole s'élève au-dessus de la croisée, percée d'une lanterne et peinte de nuées et d'anges.",
+  "negatif": "Vue de l'intérieur de l'église, une voûte en berceau couvre la nef, sans aucune coupole.",
+  "indetermine": "Vue de l'intérieur de l'église, le regard s'arrête à la hauteur des chapiteaux ; le haut n'est pas visible."
+ }
+]

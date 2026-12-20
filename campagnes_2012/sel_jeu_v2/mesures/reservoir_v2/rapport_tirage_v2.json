@@ -1,0 +1,189 @@
+{
+ "graine": 20261219,
+ "config": {
+  "aic": [
+   2000,
+   400,
+   "sous_source",
+   "v1"
+  ],
+  "cleveland": [
+   2000,
+   400,
+   "sous_source",
+   "v1"
+  ],
+  "joconde": [
+   4000,
+   60,
+   "sous_source",
+   "v1"
+  ],
+  "aic_alt": [
+   400,
+   60,
+   "sous_source",
+   "2012"
+  ],
+  "cooperhewitt": [
+   370,
+   80,
+   "categorie",
+   "2012"
+  ],
+  "nmaahc": [
+   200,
+   60,
+   "categorie",
+   "2012"
+  ],
+  "nmafa": [
+   50,
+   50,
+   "categorie",
+   "2012"
+  ],
+  "hac": [
+   50,
+   50,
+   "categorie",
+   "2012"
+  ],
+  "palissy": [
+   1000,
+   50,
+   "sous_source",
+   "2012"
+  ]
+ },
+ "pool_facteur": 4.0,
+ "seuil_quasi_doublon_inclusion": 0.5,
+ "ordre": [
+  "aic",
+  "cleveland",
+  "joconde",
+  "aic_alt",
+  "cooperhewitt",
+  "nmaahc",
+  "nmafa",
+  "hac",
+  "palissy"
+ ],
+ "sources": {
+  "aic": {
+   "eligibles": 13843,
+   "doublons_exacts_retires": 4446,
+   "doublons_exacts_avec_une_autre_source": 0,
+   "apres_dedoublonnage": 9397,
+   "pool": 8000
+  },
+  "cleveland": {
+   "eligibles": 15681,
+   "doublons_exacts_retires": 6657,
+   "doublons_exacts_avec_une_autre_source": 0,
+   "apres_dedoublonnage": 9024,
+   "pool": 8000
+  },
+  "joconde": {
+   "eligibles": 208214,
+   "doublons_exacts_retires": 26704,
+   "doublons_exacts_avec_une_autre_source": 0,
+   "apres_dedoublonnage": 181510,
+   "pool": 16000
+  },
+  "aic_alt": {
+   "eligibles": 1336,
+   "doublons_exacts_retires": 111,
+   "doublons_exacts_avec_une_autre_source": 0,
+   "apres_dedoublonnage": 1225,
+   "pool": 1225
+  },
+  "cooperhewitt": {
+   "eligibles": 2374,
+   "doublons_exacts_retires": 98,
+   "doublons_exacts_avec_une_autre_source": 0,
+   "apres_dedoublonnage": 2276,
+   "pool": 2276
+  },
+  "nmaahc": {
+   "eligibles": 1187,
+   "doublons_exacts_retires": 5,
+   "doublons_exacts_avec_une_autre_source": 0,
+   "apres_dedoublonnage": 1182,
+   "pool": 1182
+  },
+  "nmafa": {
+   "eligibles": 7,
+   "doublons_exacts_retires": 0,
+   "doublons_exacts_avec_une_autre_source": 0,
+   "apres_dedoublonnage": 7,
+   "pool": 7
+  },
+  "hac": {
+   "eligibles": 27,
+   "doublons_exacts_retires": 1,
+   "doublons_exacts_avec_une_autre_source": 0,
+   "apres_dedoublonnage": 26,
+   "pool": 26
+  },
+  "palissy": {
+   "eligibles": 52081,
+   "doublons_exacts_retires": 1338,
+   "doublons_exacts_avec_une_autre_source": 0,
+   "apres_dedoublonnage": 50743,
+   "pool": 50743
+  }
+ },
+ "chaines_de_developpement_comparees": 160898,
+ "pool_total": 87459,
+ "exclus_du_pool": 809,
+ "exclus_par_raison": {
+  "tranche_de_tirage_de_developpement_joconde": 805,
+  "recouvrement_5grammes": 4
+ },
+ "exclus_par_source": {
+  "joconde": 806,
+  "aic": 1,
+  "palissy": 2
+ },
+ "recouvrement_partiel_non_exclus_>=0.2": 3588,
+ "refus_par_source_et_motif": {
+  "aic|plafond_de_strate": 301,
+  "aic|quasi_doublon": 88,
+  "aic_alt|objet_deja_represente": 48,
+  "aic_alt|plafond_de_strate": 17,
+  "aic_alt|quasi_doublon": 8,
+  "cleveland|quasi_doublon": 101,
+  "joconde|exclu_du_pool": 387,
+  "joconde|plafond_de_strate": 2986,
+  "joconde|quasi_doublon": 264,
+  "palissy|etablissement_non_retenu": 107,
+  "palissy|plafond_de_strate": 18639,
+  "palissy|plafond_etablissement": 13071,
+  "palissy|quasi_doublon": 17
+ },
+ "retenus_par_source": {
+  "aic": 2000,
+  "cleveland": 2000,
+  "joconde": 4000,
+  "aic_alt": 400,
+  "cooperhewitt": 370,
+  "nmaahc": 200,
+  "nmafa": 7,
+  "hac": 26,
+  "palissy": 1000
+ },
+ "manque_a_la_cible": {
+  "aic": 0,
+  "cleveland": 0,
+  "joconde": 0,
+  "aic_alt": 0,
+  "cooperhewitt": 0,
+  "nmaahc": 0,
+  "nmafa": 43,
+  "hac": 24,
+  "palissy": 0
+ },
+ "pilote_retenus": 60,
+ "total": 10003
+}

@@ -1,0 +1,45 @@
+
+== libelles_lus ==
+en : 69509 parties
+en : 69509 analyses réemployées, 0 textes à analyser
+fr : 69587 parties
+fr : 69587 analyses réemployées, 0 textes à analyser
+écrit /home/user/donnees/campagnes_1912/c5_ablations/etats/E1/base/libelles_lus.pl
+empreinte du code de libelles_lus : 13 fichiers, 2 entrées de la base ; produit da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935
+libelles_lus : fait en 19 s
+
+== definitions_index ==
+concept echec 1
+genre ok 500
+classe echec 80
+recit echec 2
+attribut ok 213
+concept ok 2535
+rubrique ok 132
+classe ok 23608
+individu echec 1096
+individu ok 13834
+scene ok 30383
+recit ok 9010
+sens unique 21661
+statut partielle 16631
+sens hierarchie 41314
+sens aucun 65277
+statut compilee 63452
+sens bilingue 187542
+statut non_prise_en_charge 1311
+empreinte du code de definitions_index : 24 fichiers, 4 entrées de la base ; produit 84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369
+definitions_index : fait en 91 s
+
+== requetes_index ==
+Warning: /home/user/wt/E1/oedipamaas/socle/requetes_iconclass.pl:285:
+Warning:    Clauses of requetes_iconclass:raison/5 are not together in the source-file
+Warning:    Earlier definition at /home/user/wt/E1/oedipamaas/socle/requetes_iconclass.pl:279
+Warning:    Current predicate: requetes_iconclass:assertion_de_portee/3
+Warning:    Use :- discontiguous requetes_iconclass:raison/5. to suppress this message
+81394 compilations
+55.9 s
+empreinte du code de requetes_index : 25 fichiers, 5 entrées de la base ; produit 01456cd0359be4efd4b57815838bc84d04149436082869b5891717936f8f7902
+[compilee-18253,invalide-359,non_prise_en_charge-16087,partielle-46695]
+requetes_index : fait en 80 s
+chaîne reconstruite et acceptée par le contrôle : /home/user/donnees/campagnes_1912/c5_ablations/etats/E1/base

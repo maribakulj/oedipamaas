@@ -1,0 +1,22 @@
+{
+ "min_jetons": 8,
+ "chaines_distinctes": 160898,
+ "par_niveau": {
+  "T2": 92821,
+  "T1": 68077
+ },
+ "par_racine": {
+  "branche_donnees": 160115,
+  "cah_p1_c5": 783
+ },
+ "identifiants_notices": 0,
+ "compteurs": {
+  "fichiers:branche_donnees:T2": 1509,
+  "fichiers:branche_donnees:T1": 11149,
+  "fichiers:sources_1412:T1": 43,
+  "fichiers:sources_1412:T2": 185,
+  "fichiers:c5_textes:T2": 1,
+  "fichiers:c5_textes:T1": 2,
+  "fichiers:cah_p1_c5:T2": 30
+ }
+}

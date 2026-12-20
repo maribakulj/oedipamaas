@@ -1,0 +1,266 @@
+{
+ "titre": "Feuille d'adjudication (lecture première, à l'aveugle)",
+ "langue_du_texte": "en",
+ "question": "« La description justifie-t-elle d'attribuer cette notation à l'œuvre décrite ? »",
+ "table_des_reponses": [
+  "| réponse | sens |",
+  "|---|---|",
+  "| `juste` | La description dit, ou implique nécessairement, que l'image montre le contenu de la notation. |",
+  "| `fausse` | La description ne permet pas d'attribuer ce contenu, ou elle l'exclut. Cela comprend un sens du mot étranger au texte (« ange » lu comme une chute d'eau) et un événement seulement évoqué (antérieur, rapporté, nié). |",
+  "| `indecidable` | La description est trop vague pour trancher, dans un sens comme dans l'autre. |"
+ ],
+ "accompagnement_des_reponses": [
+  "Chaque réponse est accompagnée :",
+  "- d'une justification d'une ligne ;",
+  "- pour une réponse `juste` seulement, d'une marque de spécificité : `adequate`, ou `trop_generale` si le code est juste mais qu'un code plus précis serait attendu."
+ ],
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier json, une liste d'objets, un par élément de la feuille, avec les clés ci-dessous.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "reponse": "juste | fausse | indecidable",
+   "specificite": "adequate | trop_generale ; pour une réponse juste seulement (la clé est absente pour fausse et indecidable)",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "reponse": "juste",
+    "specificite": "adequate",
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "reponse": "fausse",
+    "justification": "..."
+   },
+   {
+    "id": "00000002",
+    "reponse": "indecidable",
+    "justification": "..."
+   }
+  ]
+ },
+ "elements": [
+  {
+   "id": "9c599756",
+   "texte": "Saint Pantaléon, médecin, les mains clouées au-dessus de la tête contre un olivier, subit le martyre devant ses bourreaux.",
+   "notation": "31A2523",
+   "libelle_langue_du_texte": "mains l'une contre l'autre",
+   "libelle_en": "hands against each other",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A25",
+     "libelle_langue_du_texte": "positions et gestes des bras et des mains",
+     "libelle_en": "postures and gestures of arms and hands"
+    },
+    {
+     "notation": "31A252",
+     "libelle_langue_du_texte": "positions et gestes corrélés des bras et des mains",
+     "libelle_en": "postures and gestures of arms and hands in relation to each other"
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "id": "cc27074d",
+   "texte": "Tandis que le roi débarque sur le quai, des drapeaux sont hissés sur la citadelle et la foule les agite en son honneur.",
+   "notation": "44A4",
+   "libelle_langue_du_texte": "décorations, honneurs (insignes d'état, etc.)",
+   "libelle_en": "decorations, honours (as symbols of the state, etc.)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "44",
+     "libelle_langue_du_texte": "l'état, la nation; la loi; la vie politique",
+     "libelle_en": "state; law; political life"
+    },
+    {
+     "notation": "44A",
+     "libelle_langue_du_texte": "symboles d'un état (en général)",
+     "libelle_en": "symbols of the state (in general)"
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "id": "01644225",
+   "texte": "Ézéchiel, devant le corps de sa femme morte, se tient le visage sec, sans voile ni cendre, tandis que le peuple l'interroge sur cette absence de deuil voulue par le Seigneur.",
+   "notation": "46A7",
+   "libelle_langue_du_texte": "foule, cohue",
+   "libelle_en": "crowd, mob",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "la vie sociale et économique, le transport et les communications",
+     "libelle_en": "social and economic life, transport and communication"
+    },
+    {
+     "notation": "46A",
+     "libelle_langue_du_texte": "la vie communautaire",
+     "libelle_en": "communal life"
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "id": "b502c7af",
+   "texte": "Un portefaix est assis près d'un lourd tonneau, la main sur le ventre.",
+   "notation": "31A252",
+   "libelle_langue_du_texte": "positions et gestes corrélés des bras et des mains",
+   "libelle_en": "postures and gestures of arms and hands in relation to each other",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A25",
+     "libelle_langue_du_texte": "positions et gestes des bras et des mains",
+     "libelle_en": "postures and gestures of arms and hands"
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "id": "9e8e2b23",
+   "texte": "Une planche d'un manuel d'éducation du XIXe siècle montre deux enfants derrière une haie ; la légende est arrachée.",
+   "notation": "43C73",
+   "libelle_langue_du_texte": "enfant et la nature (jeux et divertissements)",
+   "libelle_en": "child and nature (games and plays)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "43",
+     "libelle_langue_du_texte": "récréation, réjouissance",
+     "libelle_en": "recreation, amusement"
+    },
+    {
+     "notation": "43C",
+     "libelle_langue_du_texte": "sports, jeux et performances physiques",
+     "libelle_en": "sports, games and physical performances"
+    },
+    {
+     "notation": "43C7",
+     "libelle_langue_du_texte": "jeux, amusements d'enfants",
+     "libelle_en": "children's games and plays"
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "id": "920efd8e",
+   "texte": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps.",
+   "notation": "41A773",
+   "libelle_langue_du_texte": "container of ceramics: jar, jug, pot, vase",
+   "libelle_en": "container of ceramics: jar, jug, pot, vase",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "material aspects of daily life",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "housing",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A7",
+     "libelle_langue_du_texte": "furniture and household effects",
+     "libelle_en": "furniture and household effects"
+    },
+    {
+     "notation": "41A77",
+     "libelle_langue_du_texte": "containers",
+     "libelle_en": "containers"
+    }
+   ],
+   "langue": "en"
+  },
+  {
+   "id": "0fc76163",
+   "texte": "Anna, Dido's sister, stands on the bank of a river.",
+   "notation": "96D(DIDO)",
+   "libelle_langue_du_texte": "(story of) Dido",
+   "libelle_en": "(story of) Dido",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Classical Mythology and Ancient History",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "96",
+     "libelle_langue_du_texte": "Roman gods and legends",
+     "libelle_en": "Roman gods and legends"
+    },
+    {
+     "notation": "96D",
+     "libelle_langue_du_texte": "heroines, female characters from the legendary origins of Rome",
+     "libelle_en": "heroines, female characters from the legendary origins of Rome"
+    },
+    {
+     "notation": "96D(...)",
+     "libelle_langue_du_texte": "heroines, female characters from the legendary origins of Rome (with NAME)",
+     "libelle_en": "heroines, female characters from the legendary origins of Rome (with NAME)"
+    }
+   ],
+   "langue": "en"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+[0.06 s CPU, 0.0 s ecoules, 12 Mo, pic 12 Mo] debut
+[1.24 s CPU, 1.2 s ecoules, 22 Mo, pic 22 Mo] manifeste_lu
+[3.07 s CPU, 2.5 s ecoules, 70 Mo, pic 76 Mo] wordnet_lu
+[8.18 s CPU, 7.7 s ecoules, 205 Mo, pic 215 Mo] wordnet_indexe
+[10.26 s CPU, 9.5 s ecoules, 437 Mo, pic 470 Mo] wolf_lu
+[15.01 s CPU, 14.3 s ecoules, 538 Mo, pic 541 Mo] dbnary_lu
+lu : 32370 entrees DBnary, 51193 traductions, 146347 lemmes WordNet nominaux, 26521 synsets de K, 38121 liens WOLF
+[16.50 s CPU, 15.8 s ecoules, 540 Mo, pic 544 Mo] contexte_prepare
+[17.34 s CPU, 16.7 s ecoules, 540 Mo, pic 545 Mo] appuis_calcules
+[34.17 s CPU, 33.6 s ecoules, 823 Mo, pic 923 Mo] classement_fait
+ecrit : 82000 appuis, 74013 couples, 4240 traductions sans candidat, 50.67 s CPU

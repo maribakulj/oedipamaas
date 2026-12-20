@@ -1,0 +1,242 @@
+{
+ "description": "couples conclus par langue|classe|strate|signature ; U = union E0..E7 ; strate = s1_b2 du premier état",
+ "union": 76110,
+ "effectifs": {
+  "en|commun|S1|11111111": 488,
+  "en|commun|S2|11111111": 4853,
+  "en|gagne|S1|01111111": 72,
+  "fr|commun|S1|11111111": 2088,
+  "fr|commun|S2|11111111": 67904,
+  "fr|gagne|S1|00000011": 17,
+  "fr|gagne|S1|01111111": 161,
+  "fr|gagne|S2|00000011": 362,
+  "fr|perdu|S1|11111100": 24,
+  "fr|perdu|S2|11000000": 12,
+  "fr|perdu|S2|11111100": 129
+ },
+ "effectifs_par_langue_signature": {
+  "en|01111111": 72,
+  "en|11111111": 5341,
+  "fr|00000011": 379,
+  "fr|01111111": 161,
+  "fr|11000000": 12,
+  "fr|11111100": 153,
+  "fr|11111111": 69992
+ },
+ "concentration_par_texte": {
+  "en|commun|S1|11111111": {
+   "textes": 98,
+   "plus_gros": [
+    [
+     "indetermine/143",
+     21
+    ],
+    [
+     "indetermine/119",
+     20
+    ],
+    [
+     "indetermine/199",
+     20
+    ]
+   ]
+  },
+  "en|commun|S2|11111111": {
+   "textes": 100,
+   "plus_gros": [
+    [
+     "indetermine/99",
+     117
+    ],
+    [
+     "indetermine/43",
+     113
+    ],
+    [
+     "indetermine/15",
+     88
+    ]
+   ]
+  },
+  "en|gagne|S1|01111111": {
+   "textes": 17,
+   "plus_gros": [
+    [
+     "indetermine/147",
+     16
+    ],
+    [
+     "indetermine/145",
+     13
+    ],
+    [
+     "indetermine/167",
+     9
+    ]
+   ]
+  },
+  "fr|commun|S1|11111111": {
+   "textes": 284,
+   "plus_gros": [
+    [
+     "negatif/92",
+     32
+    ],
+    [
+     "positif/74",
+     28
+    ],
+    [
+     "indetermine/132",
+     20
+    ]
+   ]
+  },
+  "fr|commun|S2|11111111": {
+   "textes": 295,
+   "plus_gros": [
+    [
+     "positif/6",
+     506
+    ],
+    [
+     "indetermine/8",
+     503
+    ],
+    [
+     "negatif/124",
+     490
+    ]
+   ]
+  },
+  "fr|gagne|S1|00000011": {
+   "textes": 2,
+   "plus_gros": [
+    [
+     "positif/156",
+     10
+    ],
+    [
+     "positif/68",
+     7
+    ]
+   ]
+  },
+  "fr|gagne|S1|01111111": {
+   "textes": 57,
+   "plus_gros": [
+    [
+     "negatif/88",
+     10
+    ],
+    [
+     "positif/142",
+     10
+    ],
+    [
+     "indetermine/150",
+     7
+    ]
+   ]
+  },
+  "fr|gagne|S2|00000011": {
+   "textes": 3,
+   "plus_gros": [
+    [
+     "positif/156",
+     229
+    ],
+    [
+     "positif/68",
+     130
+    ],
+    [
+     "indetermine/104",
+     3
+    ]
+   ]
+  },
+  "fr|perdu|S1|11111100": {
+   "textes": 1,
+   "plus_gros": [
+    [
+     "indetermine/104",
+     24
+    ]
+   ]
+  },
+  "fr|perdu|S2|11000000": {
+   "textes": 3,
+   "plus_gros": [
+    [
+     "indetermine/178",
+     5
+    ],
+    [
+     "negatif/30",
+     5
+    ],
+    [
+     "indetermine/112",
+     2
+    ]
+   ]
+  },
+  "fr|perdu|S2|11111100": {
+   "textes": 2,
+   "plus_gros": [
+    [
+     "indetermine/104",
+     127
+    ],
+    [
+     "positif/68",
+     2
+    ]
+   ]
+  }
+ },
+ "textes_exclus_1412": [
+  [
+   "fr",
+   "indetermine",
+   28
+  ],
+  [
+   "fr",
+   "indetermine",
+   42
+  ],
+  [
+   "fr",
+   "indetermine",
+   70
+  ],
+  [
+   "fr",
+   "indetermine",
+   84
+  ],
+  [
+   "fr",
+   "indetermine",
+   200
+  ],
+  [
+   "fr",
+   "negatif",
+   126
+  ],
+  [
+   "fr",
+   "negatif",
+   142
+  ],
+  [
+   "fr",
+   "positif",
+   156
+  ]
+ ],
+ "couples_de_textes_exclus_1412_dans_U": 861
+}

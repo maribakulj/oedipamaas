@@ -1,0 +1,26 @@
+{
+ "fr|S1": {
+  "a_lex=false": 1964,
+  "a_lex=null": 163,
+  "a_lex=true": 136,
+  "a_lex_avec_vacuite=false": 1964,
+  "a_lex_avec_vacuite=null": 0,
+  "a_lex_avec_vacuite=true": 299,
+  "a_lex_nominaux_seuls=false": 2126,
+  "a_lex_nominaux_seuls=null": 0,
+  "a_lex_nominaux_seuls=true": 137,
+  "couples": 2263
+ },
+ "fr|S2": {
+  "a_lex=false": 65365,
+  "a_lex=null": 0,
+  "a_lex=true": 2904,
+  "a_lex_avec_vacuite=false": 65365,
+  "a_lex_avec_vacuite=null": 0,
+  "a_lex_avec_vacuite=true": 2904,
+  "a_lex_nominaux_seuls=false": 65309,
+  "a_lex_nominaux_seuls=null": 0,
+  "a_lex_nominaux_seuls=true": 2960,
+  "couples": 68269
+ }
+}

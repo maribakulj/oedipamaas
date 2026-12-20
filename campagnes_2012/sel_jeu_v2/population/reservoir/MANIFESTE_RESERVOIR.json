@@ -1,0 +1,21 @@
+{
+ "objet": "réservoir de textes du jeu SEL (textes tiers)",
+ "date": "2026-12-19T21:48:46+00:00",
+ "graine": 20261219,
+ "reservoir_jsonl_sha256": "990ba93ca69edb7aca44ddeed01ac820c73f10afd3635e7406b07ad170e28802",
+ "notices": 8000,
+ "entrees": {
+  "corpus_extrait": "corpus_extrait",
+  "collectes_bancs": [
+   "collecte_20261219"
+  ],
+  "empreinte_collectes": {
+   "collecte_20261219": "35ba351027d25550ccde8a655d38a34ec814d27e54222855da7daf0ea81d14ad"
+  }
+ },
+ "par_langue_source": {
+  "en|aic": 2000,
+  "en|cleveland": 2000,
+  "fr|joconde": 4000
+ }
+}

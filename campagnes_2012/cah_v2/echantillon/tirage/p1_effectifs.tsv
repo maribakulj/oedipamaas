@@ -1,0 +1,5 @@
+cellule	N_h	n_h_10	pi_exacte_10	pi_10	poids_10	pi_simulee_moyenne_10	ecart_max_simulation_10	n_h_15	pi_exacte_15	pi_15	poids_15	pi_simulee_moyenne_15	ecart_max_simulation_15	cellule_fusionnee
+statut=accord|etiq=non+indecidable	371	31	31/371	0.083558	11.967742	0.083558	0.017942	46	46/371	0.123989	8.065217	0.123989	0.023989	1
+statut=accord|etiq=oui	452	38	19/226	0.084071	11.894737	0.084071	0.022071	57	57/452	0.126106	7.929825	0.126106	0.030106	0
+statut=adjudique|etiq=non	71	18	18/71	0.253521	3.944444	0.253521	0.024479	27	27/71	0.380282	2.629630	0.380282	0.023782	0
+statut=adjudique|etiq=oui	21	5	5/21	0.238095	4.200000	0.238095	0.015595	8	8/21	0.380952	2.625000	0.380952	0.014952	0

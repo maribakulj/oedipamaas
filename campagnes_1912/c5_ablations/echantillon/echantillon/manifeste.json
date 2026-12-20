@@ -1,0 +1,641 @@
+{
+ "objet": "Échantillon de la campagne c5 du 19/12 (précision de l'indexation libre, comparable à la baseline du 14/12, avec ablations ; bancs de développement)",
+ "protocole": "docs/mesures/CAMPAGNE_C5_1912.md, §§ 1, 3, 4, 5",
+ "graine": 20261219,
+ "python": "3.13.18",
+ "population_union": 76110,
+ "population_par_langue_classe_strate_signature": {
+  "en|commun|S1|11111111": 488,
+  "en|commun|S2|11111111": 4853,
+  "en|gagne|S1|01111111": 72,
+  "fr|commun|S1|11111111": 2088,
+  "fr|commun|S2|11111111": 67904,
+  "fr|gagne|S1|00000011": 17,
+  "fr|gagne|S1|01111111": 161,
+  "fr|gagne|S2|00000011": 362,
+  "fr|perdu|S1|11111100": 24,
+  "fr|perdu|S2|11000000": 12,
+  "fr|perdu|S2|11111100": 129
+ },
+ "population_par_langue_signature": {
+  "en|01111111": 72,
+  "en|11111111": 5341,
+  "fr|00000011": 379,
+  "fr|01111111": 161,
+  "fr|11000000": 12,
+  "fr|11111100": 153,
+  "fr|11111111": 69992
+ },
+ "controle_signatures": {
+  "autres_signatures_presentes": {},
+  "classes_transitoires": {
+   "attendu": 0,
+   "obtenu": 0
+  },
+  "en|01111111": {
+   "attendu": 72,
+   "obtenu": 72
+  },
+  "en|11111111": {
+   "attendu": 5341,
+   "obtenu": 5341
+  },
+  "fr|00000011": {
+   "attendu": 379,
+   "obtenu": 379
+  },
+  "fr|01111111": {
+   "attendu": 161,
+   "obtenu": 161
+  },
+  "fr|11000000": {
+   "attendu": 12,
+   "obtenu": 12
+  },
+  "fr|11111100": {
+   "attendu": 153,
+   "obtenu": 153
+  },
+  "fr|11111111": {
+   "attendu": 69992,
+   "obtenu": 69992
+  },
+  "incoherences": {},
+  "ok": true,
+  "union": {
+   "attendu": 76110,
+   "obtenu": 76110
+  }
+ },
+ "budget": {
+  "plafond": 520,
+  "reduction_appliquee": false,
+  "total_prevu": 240,
+  "total_prevu_avant_reduction": 240
+ },
+ "ecart_de_mise_en_oeuvre": "ÉCART DE MISE EN ŒUVRE au protocole (CAMPAGNE_C5_1912.md § 4.3), règle de l'orchestrateur du 20/12, avant toute annotation : le § 4.3 ne donne pas de strate aux filtres A-pref et A-lex du § 3 ; leur précision serait sinon estimée sur une poignée d'éléments. Deuxième phase de stratification dans les seules cellules commun : sous-cellules par motif de filtres (fr : a_pref_rang x a_lex ; en : a_pref_rang ; null compté comme faux), complément jusqu'à 15 éléments par sous-cellule (toute la sous-cellule si plus petite), random.Random('20261219:complement'), poids N_sous-cellule / n_sous-cellule ; les couples de la première phase restent tirés.",
+ "cellules": {
+  "en|commun|S1|11111111|pr0": {
+   "population": 33,
+   "effectif_strate_vise": 15,
+   "echantillon": 15,
+   "sur_feuille": 15,
+   "reemploi_1412": 0,
+   "poids_inclusion": "11/5",
+   "cellule_phase1": "en|commun|S1|11111111",
+   "phase1": 4,
+   "phase2": 11
+  },
+  "en|commun|S1|11111111|pr1": {
+   "population": 455,
+   "effectif_strate_vise": 15,
+   "echantillon": 26,
+   "sur_feuille": 25,
+   "reemploi_1412": 1,
+   "poids_inclusion": "35/2",
+   "cellule_phase1": "en|commun|S1|11111111",
+   "phase1": 26,
+   "phase2": 0
+  },
+  "en|commun|S2|11111111|pr0": {
+   "population": 3803,
+   "effectif_strate_vise": 15,
+   "echantillon": 23,
+   "sur_feuille": 23,
+   "reemploi_1412": 0,
+   "poids_inclusion": "3803/23",
+   "cellule_phase1": "en|commun|S2|11111111",
+   "phase1": 23,
+   "phase2": 0
+  },
+  "en|commun|S2|11111111|pr1": {
+   "population": 1050,
+   "effectif_strate_vise": 15,
+   "echantillon": 15,
+   "sur_feuille": 15,
+   "reemploi_1412": 0,
+   "poids_inclusion": "70",
+   "cellule_phase1": "en|commun|S2|11111111",
+   "phase1": 7,
+   "phase2": 8
+  },
+  "en|gagne|S1|01111111": {
+   "population": 72,
+   "effectif_strate_vise": 20,
+   "echantillon": 20,
+   "sur_feuille": 20,
+   "reemploi_1412": 0,
+   "poids_inclusion": "18/5"
+  },
+  "fr|commun|S1|11111111|pr0lx0": {
+   "population": 299,
+   "effectif_strate_vise": 15,
+   "echantillon": 15,
+   "sur_feuille": 15,
+   "reemploi_1412": 0,
+   "poids_inclusion": "299/15",
+   "cellule_phase1": "fr|commun|S1|11111111",
+   "phase1": 5,
+   "phase2": 10
+  },
+  "fr|commun|S1|11111111|pr0lx1": {
+   "population": 31,
+   "effectif_strate_vise": 15,
+   "echantillon": 15,
+   "sur_feuille": 15,
+   "reemploi_1412": 0,
+   "poids_inclusion": "31/15",
+   "cellule_phase1": "fr|commun|S1|11111111",
+   "phase1": 0,
+   "phase2": 15
+  },
+  "fr|commun|S1|11111111|pr1lx0": {
+   "population": 1654,
+   "effectif_strate_vise": 15,
+   "echantillon": 25,
+   "sur_feuille": 25,
+   "reemploi_1412": 0,
+   "poids_inclusion": "1654/25",
+   "cellule_phase1": "fr|commun|S1|11111111",
+   "phase1": 25,
+   "phase2": 0
+  },
+  "fr|commun|S1|11111111|pr1lx1": {
+   "population": 104,
+   "effectif_strate_vise": 15,
+   "echantillon": 15,
+   "sur_feuille": 15,
+   "reemploi_1412": 0,
+   "poids_inclusion": "104/15",
+   "cellule_phase1": "fr|commun|S1|11111111",
+   "phase1": 0,
+   "phase2": 15
+  },
+  "fr|commun|S2|11111111|pr0lx0": {
+   "population": 51195,
+   "effectif_strate_vise": 15,
+   "echantillon": 20,
+   "sur_feuille": 20,
+   "reemploi_1412": 0,
+   "poids_inclusion": "10239/4",
+   "cellule_phase1": "fr|commun|S2|11111111",
+   "phase1": 20,
+   "phase2": 0
+  },
+  "fr|commun|S2|11111111|pr0lx1": {
+   "population": 1145,
+   "effectif_strate_vise": 15,
+   "echantillon": 15,
+   "sur_feuille": 15,
+   "reemploi_1412": 0,
+   "poids_inclusion": "229/3",
+   "cellule_phase1": "fr|commun|S2|11111111",
+   "phase1": 0,
+   "phase2": 15
+  },
+  "fr|commun|S2|11111111|pr1lx0": {
+   "population": 13830,
+   "effectif_strate_vise": 15,
+   "echantillon": 15,
+   "sur_feuille": 15,
+   "reemploi_1412": 0,
+   "poids_inclusion": "922",
+   "cellule_phase1": "fr|commun|S2|11111111",
+   "phase1": 10,
+   "phase2": 5
+  },
+  "fr|commun|S2|11111111|pr1lx1": {
+   "population": 1734,
+   "effectif_strate_vise": 15,
+   "echantillon": 15,
+   "sur_feuille": 15,
+   "reemploi_1412": 0,
+   "poids_inclusion": "578/5",
+   "cellule_phase1": "fr|commun|S2|11111111",
+   "phase1": 0,
+   "phase2": 15
+  },
+  "fr|gagne|S1|00000011": {
+   "population": 17,
+   "effectif_strate_vise": 20,
+   "echantillon": 2,
+   "sur_feuille": 2,
+   "reemploi_1412": 0,
+   "poids_inclusion": "17/2"
+  },
+  "fr|gagne|S1|01111111": {
+   "population": 161,
+   "effectif_strate_vise": 20,
+   "echantillon": 18,
+   "sur_feuille": 18,
+   "reemploi_1412": 0,
+   "poids_inclusion": "161/18"
+  },
+  "fr|gagne|S2|00000011": {
+   "population": 362,
+   "effectif_strate_vise": 30,
+   "echantillon": 30,
+   "sur_feuille": 30,
+   "reemploi_1412": 0,
+   "poids_inclusion": "181/15"
+  },
+  "fr|perdu|S1|11111100": {
+   "population": 24,
+   "effectif_strate_vise": 20,
+   "echantillon": 20,
+   "sur_feuille": 20,
+   "reemploi_1412": 0,
+   "poids_inclusion": "6/5"
+  },
+  "fr|perdu|S2|11000000": {
+   "population": 12,
+   "effectif_strate_vise": 30,
+   "echantillon": 3,
+   "sur_feuille": 3,
+   "reemploi_1412": 0,
+   "poids_inclusion": "4"
+  },
+  "fr|perdu|S2|11111100": {
+   "population": 129,
+   "effectif_strate_vise": 30,
+   "echantillon": 27,
+   "sur_feuille": 27,
+   "reemploi_1412": 0,
+   "poids_inclusion": "43/9"
+  }
+ },
+ "cellules_phase1": {
+  "en|commun|S1|11111111": {
+   "echantillon": 30,
+   "effectif_strate_vise": 30,
+   "poids_inclusion": "244/15",
+   "population": 488,
+   "population_strate": 488
+  },
+  "en|commun|S2|11111111": {
+   "echantillon": 30,
+   "effectif_strate_vise": 30,
+   "poids_inclusion": "4853/30",
+   "population": 4853,
+   "population_strate": 4853
+  },
+  "en|gagne|S1|01111111": {
+   "echantillon": 20,
+   "effectif_strate_vise": 20,
+   "poids_inclusion": "18/5",
+   "population": 72,
+   "population_strate": 72
+  },
+  "fr|commun|S1|11111111": {
+   "echantillon": 30,
+   "effectif_strate_vise": 30,
+   "poids_inclusion": "348/5",
+   "population": 2088,
+   "population_strate": 2088
+  },
+  "fr|commun|S2|11111111": {
+   "echantillon": 30,
+   "effectif_strate_vise": 30,
+   "poids_inclusion": "33952/15",
+   "population": 67904,
+   "population_strate": 67904
+  },
+  "fr|gagne|S1|00000011": {
+   "echantillon": 2,
+   "effectif_strate_vise": 20,
+   "poids_inclusion": "17/2",
+   "population": 17,
+   "population_strate": 178
+  },
+  "fr|gagne|S1|01111111": {
+   "echantillon": 18,
+   "effectif_strate_vise": 20,
+   "poids_inclusion": "161/18",
+   "population": 161,
+   "population_strate": 178
+  },
+  "fr|gagne|S2|00000011": {
+   "echantillon": 30,
+   "effectif_strate_vise": 30,
+   "poids_inclusion": "181/15",
+   "population": 362,
+   "population_strate": 362
+  },
+  "fr|perdu|S1|11111100": {
+   "echantillon": 20,
+   "effectif_strate_vise": 20,
+   "poids_inclusion": "6/5",
+   "population": 24,
+   "population_strate": 24
+  },
+  "fr|perdu|S2|11000000": {
+   "echantillon": 3,
+   "effectif_strate_vise": 30,
+   "poids_inclusion": "4",
+   "population": 12,
+   "population_strate": 141
+  },
+  "fr|perdu|S2|11111100": {
+   "echantillon": 27,
+   "effectif_strate_vise": 30,
+   "poids_inclusion": "43/9",
+   "population": 129,
+   "population_strate": 141
+  }
+ },
+ "complement": {
+  "nombre": 94,
+  "plafond_escalade": 250,
+  "graine": "20261219:complement",
+  "effectif_vise_par_sous_cellule": 15,
+  "par_sous_cellule": {
+   "en|commun|S1|11111111|pr0": 11,
+   "en|commun|S1|11111111|pr1": 0,
+   "en|commun|S2|11111111|pr0": 0,
+   "en|commun|S2|11111111|pr1": 8,
+   "fr|commun|S1|11111111|pr0lx0": 10,
+   "fr|commun|S1|11111111|pr0lx1": 15,
+   "fr|commun|S1|11111111|pr1lx0": 0,
+   "fr|commun|S1|11111111|pr1lx1": 15,
+   "fr|commun|S2|11111111|pr0lx0": 0,
+   "fr|commun|S2|11111111|pr0lx1": 15,
+   "fr|commun|S2|11111111|pr1lx0": 5,
+   "fr|commun|S2|11111111|pr1lx1": 15
+  },
+  "nulls_dans_cellules_commun": {},
+  "nulls_dans_E7_toute_la_population": {
+   "en|S1|a_pref_historique": 72,
+   "en|S1|a_pref_rang": 72,
+   "fr|S1|a_lex": 163,
+   "fr|S1|a_pref_historique": 170,
+   "fr|S1|a_pref_rang": 170,
+   "fr|S2|a_pref_historique": 229,
+   "fr|S2|a_pref_rang": 229
+  },
+  "note_nulls": "un null de filtre compte comme non retenu (faux) ; aucun null dans les cellules commun ; les null de E7 sont dans les cellules gagne, non subdivisées"
+ },
+ "nombre_tire": 334,
+ "nombre_phase1": 240,
+ "nombre_complement": 94,
+ "nombre_reemplois": 1,
+ "nombre_sur_feuilles": 333,
+ "elements_par_feuille": {
+  "fr": 235,
+  "en": 98
+ },
+ "reemplois": [
+  {
+   "langue": "en",
+   "fiche": 39,
+   "type_de_texte": "indetermine",
+   "notation": "41A711",
+   "id_1412": "1ac3fb31",
+   "cellule": "en|commun|S1|11111111|pr1",
+   "reponse": "juste",
+   "specificite": "adequate"
+  }
+ ],
+ "info_1412_dans_les_etats": {
+  "couples_1412": 200,
+  "dans_U": 127,
+  "hors_U": 73,
+  "hors_U_par_langue_type": {
+   "en|negatif": 35,
+   "en|positif": 38
+  },
+  "par_etat": {
+   "E0": {
+    "en": 27,
+    "fr": 100
+   },
+   "E1": {
+    "en": 27,
+    "fr": 100
+   },
+   "E2": {
+    "en": 27,
+    "fr": 100
+   },
+   "E3": {
+    "en": 27,
+    "fr": 100
+   },
+   "E4": {
+    "en": 27,
+    "fr": 100
+   },
+   "E5": {
+    "en": 27,
+    "fr": 100
+   },
+   "E6": {
+    "en": 27,
+    "fr": 100
+   },
+   "E7": {
+    "en": 27,
+    "fr": 100
+   }
+  }
+ },
+ "concentration_par_texte": {
+  "en|gagne|S1|01111111": {
+   "textes": 17,
+   "plus_gros": [
+    [
+     "indetermine/147",
+     16
+    ],
+    [
+     "indetermine/145",
+     13
+    ],
+    [
+     "indetermine/167",
+     9
+    ]
+   ]
+  },
+  "fr|gagne|S1|00000011": {
+   "textes": 2,
+   "plus_gros": [
+    [
+     "positif/156",
+     10
+    ],
+    [
+     "positif/68",
+     7
+    ]
+   ]
+  },
+  "fr|gagne|S1|01111111": {
+   "textes": 57,
+   "plus_gros": [
+    [
+     "negatif/88",
+     10
+    ],
+    [
+     "positif/142",
+     10
+    ],
+    [
+     "indetermine/150",
+     7
+    ]
+   ]
+  },
+  "fr|gagne|S2|00000011": {
+   "textes": 3,
+   "plus_gros": [
+    [
+     "positif/156",
+     229
+    ],
+    [
+     "positif/68",
+     130
+    ],
+    [
+     "indetermine/104",
+     3
+    ]
+   ]
+  },
+  "fr|perdu|S1|11111100": {
+   "textes": 1,
+   "plus_gros": [
+    [
+     "indetermine/104",
+     24
+    ]
+   ]
+  },
+  "fr|perdu|S2|11000000": {
+   "textes": 3,
+   "plus_gros": [
+    [
+     "indetermine/178",
+     5
+    ],
+    [
+     "negatif/30",
+     5
+    ],
+    [
+     "indetermine/112",
+     2
+    ]
+   ]
+  },
+  "fr|perdu|S2|11111100": {
+   "textes": 2,
+   "plus_gros": [
+    [
+     "indetermine/104",
+     127
+    ],
+    [
+     "positif/68",
+     2
+    ]
+   ]
+  }
+ },
+ "sources": {
+  "textes.json": {
+   "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/textes/textes.json",
+   "sha256": "0c325fc58ab7a8f3bce791872969c3a840f09a27a395df6e6004675b34e4ee18"
+  },
+  "iconclass.pl (E7/base)": {
+   "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base/iconclass.pl",
+   "sha256": "a644bc56ca15c0af3fed3a3bf8decc139c20ce8aba750947818fe69451debc1c"
+  },
+  "couples.jsonl E0..E7": {
+   "E0": {
+    "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E0/couples.jsonl",
+    "sha256": "be41942d8cc4470c59b76d8f147af7dcd2e46c38af4e2a1f6d4d43ca4cd3ea90"
+   },
+   "E1": {
+    "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E1/couples.jsonl",
+    "sha256": "fac02ad8ab095fdaafd26ac8e53cef5866dbf21d7c6bd3d849595aa87bde1864"
+   },
+   "E2": {
+    "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E2/couples.jsonl",
+    "sha256": "ecab9a620af34c87f5185758c7cede723a46ff2472736334f79e4f4adf6f2613"
+   },
+   "E3": {
+    "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E3/couples.jsonl",
+    "sha256": "ecab9a620af34c87f5185758c7cede723a46ff2472736334f79e4f4adf6f2613"
+   },
+   "E4": {
+    "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E4/couples.jsonl",
+    "sha256": "1857deecb765a62097dc094b0da30e53c8c1c81d69b61d23459f5c9ae613eb53"
+   },
+   "E5": {
+    "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E5/couples.jsonl",
+    "sha256": "1857deecb765a62097dc094b0da30e53c8c1c81d69b61d23459f5c9ae613eb53"
+   },
+   "E6": {
+    "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E6/couples.jsonl",
+    "sha256": "d3e844a50d2a6f60bd391a61781defc1fb7aac2eeb73d063fe0998e14baa40cf"
+   },
+   "E7": {
+    "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/couples.jsonl",
+    "sha256": "d3e844a50d2a6f60bd391a61781defc1fb7aac2eeb73d063fe0998e14baa40cf"
+   }
+  },
+  "arbre.pl (socle)": {
+   "chemin": "/home/user/wt/E0/oedipamaas/socle/arbre.pl",
+   "sha256": "81eddfdc3d4bde4c3cdf1af3f8cbf390c99f5e0b114ddd09ac5e40baf608e92b"
+  },
+  "PROTOCOLE.md du 14/12": {
+   "chemin": "/home/user/donnees/campagnes_1912/sources_1412/bancs_phase1/v3/precision_codage_libre/PROTOCOLE.md",
+   "sha256": "78b9a5f9164a2e4405101f60827eaeb7ee2f8f7500dd1fb5f0ec5fbd21c83557"
+  },
+  "feuilles/fr.json du 14/12": {
+   "chemin": "/home/user/donnees/campagnes_1912/sources_1412/bancs_phase1/v3/precision_codage_libre/feuilles/fr.json",
+   "sha256": "2ee13690ae7874d54e968bf393cadeb928e4270d9f3a571857a5c1b09c70fd10"
+  },
+  "cle.json du 14/12": {
+   "chemin": "/home/user/donnees/campagnes_1912/sources_1412/bancs_phase1/v3/precision_codage_libre/echantillon/cle.json",
+   "sha256": "5f042f6c4659d9d20d964443d45dc52810ac9b3482652e4640b7530d8e2e54ca"
+  },
+  "decisions.json du 14/12": {
+   "chemin": "/home/user/donnees/campagnes_1912/sources_1412/bancs_phase1/v3/precision_codage_libre/adjudication/decisions.json",
+   "sha256": "0a919fe49ef1bcd4c83c42be34c310febcd180f46d703b546abbfdd1acb778b3"
+  },
+  "population.jsonl": {
+   "chemin": "echantillon/population.jsonl",
+   "sha256": "f2ec798c5895d6827ca82c551b9aa80fc01e62f3abbd4308da4d7c9509e91b34"
+  }
+ },
+ "procedure": {
+  "population": "00_population.py : U = union des couples conclus de E0..E7 ; signature, classe, S1/S2 (s1_b2 du premier état) ; filtres A-pref et A-lex de E7 (etats/E7_pref, etats/E7_lex)",
+  "tirage": "02_tirage.py : phase 1 : random.Random(20261219), une instance ; cellules fr puis en, classes commun/perdu/gagne, S1 puis S2, signatures triées ; sample par cellule, couples triés par (fiche, type, notation) ; phase 2 (complément, écart de mise en œuvre du 20/12) : random.Random('20261219:complement'), sous-cellules des cellules commun par motif de filtres, jusqu'à 15 éléments par sous-cellule",
+  "ancetres": "03_arbre_parents.pl : arbre canonique (socle/arbre.pl de l'état E0, identique à E7)",
+  "feuilles": "04_feuilles.py : identifiants hexadécimaux aléatoires, ordre mélangé (graines '20261219:ids' et '20261219:ordre:<langue>')"
+ },
+ "choix_d_execution": [
+  "ÉCART DE MISE EN ŒUVRE au protocole (§ 4.3), règle de l'orchestrateur du 20/12, avant toute annotation et toute remise de feuille : ÉCART DE MISE EN ŒUVRE au protocole (CAMPAGNE_C5_1912.md § 4.3), règle de l'orchestrateur du 20/12, avant toute annotation : le § 4.3 ne donne pas de strate aux filtres A-pref et A-lex du § 3 ; leur précision serait sinon estimée sur une poignée d'éléments. Deuxième phase de stratification dans les seules cellules commun : sous-cellules par motif de filtres (fr : a_pref_rang x a_lex ; en : a_pref_rang ; null compté comme faux), complément jusqu'à 15 éléments par sous-cellule (toute la sous-cellule si plus petite), random.Random('20261219:complement'), poids N_sous-cellule / n_sous-cellule ; les couples de la première phase restent tirés. Les feuilles fr et en sont régénérées avec tous les éléments (nouveaux identifiants opaques, nouvel ordre, mêmes graines nommées) ; rien sur la feuille ne trahit le complément.",
+  "Répartition de l'effectif d'une strate entre signatures proportionnellement à leur effectif, plus fort reste (fr gagne S1 : 00000011 et 01111111 ; fr perdu S2 : 11000000 et 11111100) : détail de mise en œuvre, non prévu littéralement par le protocole (consigné comme tel).",
+  "Cellule de pondération = langue|classe|S|signature ; poids d'inclusion N/n, n comptant les couples réemployés.",
+  "Les couples des textes exclus au 14/12 et rendus à bout par le rejeu (fiches fr 28, 84, 142) sont dans U (couples conclus de E0 rejoué) ; le périmètre comparable de mesurer.py les écarte, comme le texte 156 (exclu en E0 à E5, codé en E6 et E7).",
+  "Le budget de 520 nouveaux couples est évalué sur l'effectif prévu avant tirage (réemplois non connus à ce stade)."
+ ],
+ "limites_declarees": [
+  "Un couple de classe gagne fr 00000011 vient presque tout entier de deux textes (voir concentration_par_texte) : l'attribution E5 -> E6 repose sur peu de textes.",
+  "S1 est perceptible dans les feuilles (règle b2 : un mot du texte est le type de la requête), comme le 14/12.",
+  "Annotateurs agents d'un même type ; bancs de développement seulement (CAMPAGNE_C5_1912.md § 6)."
+ ],
+ "fichiers": {
+  "cle.json": "id -> langue, fiche, type de texte, notation, classe, strate, signature, cellule (sous-cellule pour commun), cellule_phase1, phase, motif_filtres, poids, filtres E7 dont a_pref_historique, a_pref_rang, a_lex (NE PAS donner aux annotateurs)",
+  "tirage.json": "tous les couples tirés (feuilles et réemplois), avec cellules et poids",
+  "reemplois.json": "couples réemployés du 14/12 avec leur référence adjugée",
+  "population.jsonl": "population U complète",
+  "population_effectifs.json": "effectifs par cellule et concentration par texte",
+  "volumes.json": "effectifs de couples par groupe de signature et textes codés par état (mesurer.py)",
+  "parents.tsv": "ancêtres des notations tirées"
+ }
+}

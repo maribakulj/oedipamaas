@@ -1,0 +1,40 @@
+
+=== inc6_direct : alias réfutés = 1 ; verdicts K = [65dc628fa95d873dc8d7aafe64f68c8b7fd0a8c0-accepte] ; verdicts K- = [65dc628fa95d873dc8d7aafe64f68c8b7fd0a8c0-rejete([incompatibilites])]
+   statut = etabli ; exploitable = false ; usage = appui_lexical_direct
+   raison = alias réfuté : aucune des 1 preuves rendues ne tient sans les alias réfutés (preuve indépendante non observée ; énumération des preuves non exhaustive : son absence n'est pas établie) ; alias réfutés : alias(i_p,i_q) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(i_p,i_q,src) [fondement attestee(prov(essai))]
+
+=== x1_inc6_chemin_sans_arete : alias réfutés = 0 ; verdicts K = [2d5989debae6e5964e3f97de60ccf78ccb5edbb5-accepte] ; verdicts K- = []
+   statut = etabli ; exploitable = true ; usage = certifie
+   raison = etabli, complet, sans hypothèse, compilation complète
+
+=== x1_sans_chemin : alias réfutés = 0 ; verdicts K = [] ; verdicts K- = []
+   statut = non_certifie ; exploitable = false ; usage = hors_usage
+   raison = non_certifie
+
+=== x2_f2l1_seul : alias réfutés = 1 ; verdicts K = [62f34fc888c767b28f8fc2cb2cf647e366d6957f-accepte] ; verdicts K- = [62f34fc888c767b28f8fc2cb2cf647e366d6957f-rejete([incompatibilites])]
+   statut = etabli ; exploitable = false ; usage = appui_lexical_direct
+   raison = alias réfuté : aucune des 1 preuves rendues ne tient sans les alias réfutés (preuve indépendante non observée ; énumération des preuves non exhaustive : son absence n'est pas établie) ; alias réfutés : alias(i_i,i_j) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(i_i,i_j,src) [fondement attestee(prov(essai))]
+
+=== x2_f2l1_plus_chemin : alias réfutés = 1 ; verdicts K = [66676429cd3b38d6cee1d8e5b8301d376ab99707-accepte] ; verdicts K- = [66676429cd3b38d6cee1d8e5b8301d376ab99707-accepte]
+   statut = etabli ; exploitable = true ; usage = certifie
+   raison = etabli, complet, sans hypothèse, compilation complète
+
+=== x3_refute_par_classe_certaine : alias réfutés = 1 ; verdicts K = [cfdea646d17cf7457f78e92f37e43ee2815c910a-accepte] ; verdicts K- = [cfdea646d17cf7457f78e92f37e43ee2815c910a-rejete([incompatibilites])]
+   statut = etabli ; exploitable = false ; usage = appui_lexical_direct
+   raison = alias réfuté : aucune des 1 preuves rendues ne tient sans les alias réfutés (preuve indépendante non observée ; énumération des preuves non exhaustive : son absence n'est pas établie) ; alias réfutés : alias(i_p,i_q2) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(i_p,i_q,src) [fondement attestee(prov(essai))]
+
+=== x4_non_monotone : alias réfutés = 2 ; verdicts K = [65a5389839d978f2063b943ee24cc1d472d59d29-accepte] ; verdicts K- = [65a5389839d978f2063b943ee24cc1d472d59d29-accepte]
+   statut = etabli ; exploitable = true ; usage = certifie
+   raison = etabli, complet, sans hypothèse, compilation complète
+
+=== x4_moins_a1 : alias réfutés = 1 ; verdicts K = [] ; verdicts K- = []
+   statut = non_certifie ; exploitable = false ; usage = hors_usage
+   raison = non_certifie
+
+=== x5_sens_inverse : alias réfutés = 1 ; verdicts K = [a7c2ae502846304a1949a8c2e089ddb92e76da95-accepte] ; verdicts K- = [a7c2ae502846304a1949a8c2e089ddb92e76da95-rejete([incompatibilites])]
+   statut = etabli ; exploitable = false ; usage = appui_lexical_direct
+   raison = alias réfuté : aucune des 1 preuves rendues ne tient sans les alias réfutés (preuve indépendante non observée ; énumération des preuves non exhaustive : son absence n'est pas établie) ; alias réfutés : alias(i_q,i_p) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(i_p,i_q,src) [fondement attestee(prov(essai))]
+
+=== x6_r_borne : alias réfutés = 11 ; verdicts K = [451b58377585174daeb23f411a58debac2680080-accepte] ; verdicts K- = [451b58377585174daeb23f411a58debac2680080-rejete([incompatibilites])]
+   statut = etabli ; exploitable = false ; usage = appui_lexical_direct
+   raison = alias réfuté : aucune des 1 preuves rendues ne tient sans les alias réfutés (preuve indépendante non observée ; énumération des preuves non exhaustive : son absence n'est pas établie) ; alias réfutés : alias(b_10,c_10) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_10,c_10,s10) [fondement attestee(prov(essai))]; alias(b_11,c_11) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_11,c_11,s11) [fondement attestee(prov(essai))]; alias(b_12,c_12) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_12,c_12,s12) [fondement attestee(prov(essai))]; alias(b_13,c_13) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_13,c_13,s13) [fondement attestee(prov(essai))]; alias(b_14,c_14) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_14,c_14,s14) [fondement attestee(prov(essai))]; alias(b_15,c_15) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_15,c_15,s15) [fondement attestee(prov(essai))]; alias(b_16,c_16) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_16,c_16,s16) [fondement attestee(prov(essai))]; alias(b_17,c_17) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_17,c_17,s17) [fondement attestee(prov(essai))]; alias(b_18,c_18) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_18,c_18,s18) [fondement attestee(prov(essai))]; alias(b_19,c_19) [fondement hypothese(connaissance_non_attestee,prov(essai),conditions(toutes,essai))] réfuté par distincts(b_19,c_19,s19) [fondement attestee(prov(essai))] (+1 autres)

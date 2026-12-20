@@ -1,0 +1,9 @@
+[
+ {"id": "9c599756", "reponse": "fausse", "justification": "Le texte précise la posture (mains clouées au-dessus de la tête contre l'arbre) mais ne dit pas que les mains se touchent ; le trait définitoire « l'une contre l'autre » n'est ni dit ni nécessairement impliqué (deux clous distincts restent possibles)."},
+ {"id": "cc27074d", "reponse": "fausse", "justification": "« En son honneur » désigne un hommage rendu au roi, pas des décorations ou insignes honorifiques de l'État ; les drapeaux relèvent d'un autre code (drapeau comme symbole de l'État), sens du mot étranger à la notation."},
+ {"id": "01644225", "reponse": "indecidable", "justification": "« Le peuple l'interroge » pose un collectif sans en fixer l'étendue : l'image peut montrer une foule ou quelques figures représentant le peuple ; le terme est trop vague pour trancher la présence d'une foule."},
+ {"id": "b502c7af", "reponse": "fausse", "justification": "Une seule main posée sur le ventre est un geste de la main par rapport au corps, non une position corrélée des bras ou des mains entre eux ; le ventre n'est qu'un repère."},
+ {"id": "9e8e2b23", "reponse": "indecidable", "justification": "Deux enfants derrière une haie, sans activité dite et avec une légende déclarée manquante : le texte laisse explicitement ouvert ce que font les enfants, rien ne permet d'affirmer ni d'exclure un jeu."},
+ {"id": "920efd8e", "reponse": "juste", "specificite": "adequate", "justification": "La table est dressée avec une cruche (« jug »), que le libellé de la notation énumère expressément comme récipient de céramique ; les mains posées sur les genoux sont sans rapport."},
+ {"id": "0fc76163", "reponse": "fausse", "justification": "Didon n'est nommée que pour identifier Anna (apposition de parenté) ; l'image montre Anna seule au bord d'un fleuve, épisode qui relève d'Anna (Anna Perenna) et non d'un épisode de l'histoire de Didon."}
+]

@@ -1,0 +1,1142 @@
+{
+ "source": "aic",
+ "base": "https://api.artic.edu/api/v1/artworks/search",
+ "parametres": [
+  [
+   "query[bool][must][0][exists][field]",
+   "description"
+  ],
+  [
+   "sort[id]",
+   "asc"
+  ],
+  [
+   "fields",
+   "id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at"
+  ]
+ ],
+ "taille_page": 100,
+ "debut": "2026-12-19T21:37:28+00:00",
+ "fin": "2026-12-19T21:40:49+00:00",
+ "total_annonce": 13875,
+ "notices_lues": 13875,
+ "pages": [
+  {
+   "fichier": "page_00000.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=0&limit=100&page=1",
+   "http": 200,
+   "octets": 132776,
+   "sha256": "901c3d0bf1d21980869faee48a0c3f93743f1c63a7902f306c438042e855a48e",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00001.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=2279&limit=100&page=1",
+   "http": 200,
+   "octets": 125103,
+   "sha256": "61485a79529e049d98618b316d1e1b10d3ea2fd9086cd9b622c26bfa2a26ceba",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00002.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=4220&limit=100&page=1",
+   "http": 200,
+   "octets": 135472,
+   "sha256": "863e7b6ba12f8226d80de023ed05aba329a080447ad7b92ee04ff7e7986056e7",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00003.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=5585&limit=100&page=1",
+   "http": 200,
+   "octets": 131908,
+   "sha256": "aea15553bf0fc40e87d3e1722b5d50547fd99dc9ccb7dd9fb863a19199a62cfe",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00004.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=6792&limit=100&page=1",
+   "http": 200,
+   "octets": 135548,
+   "sha256": "a275596b2907c840f7bd9d9d043fa828907eb1b59019cb3f81650b688391528c",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00005.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=9372&limit=100&page=1",
+   "http": 200,
+   "octets": 98230,
+   "sha256": "4991ec7017389768d9b17be61ee2ece0b85fcbfd42633469a887063bd287523d",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00006.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=9803&limit=100&page=1",
+   "http": 200,
+   "octets": 86728,
+   "sha256": "49c38474e2a2030f7f79f9e497ac249f07242706dcd14e21acd530f69a075487",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00007.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=10089&limit=100&page=1",
+   "http": 200,
+   "octets": 80708,
+   "sha256": "663715b6d50164a30eabd209cffe0f372051d668d697088e9955f643b3c4d7dc",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00008.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=10417&limit=100&page=1",
+   "http": 200,
+   "octets": 134526,
+   "sha256": "dcdc5802af781ec990f977aaf750bff9b0d281ec14d2c0343f7af45fa3700c1e",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00009.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=12030&limit=100&page=1",
+   "http": 200,
+   "octets": 142361,
+   "sha256": "f02e81d2f5a4aa1fe7b77326f5228cd8efc3f7829509493dd8f360fd24417b18",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00010.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=14317&limit=100&page=1",
+   "http": 200,
+   "octets": 156440,
+   "sha256": "2fa9edafdbd9090e01efbe716d26e365bf9d3ad27ff60c408b1a75bc45246cad",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00011.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=16228&limit=100&page=1",
+   "http": 200,
+   "octets": 186107,
+   "sha256": "8a8a7743de74dc3d01943a136edd4388ed2f5984cf69c19f35200896d2ba9432",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00012.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=17207&limit=100&page=1",
+   "http": 200,
+   "octets": 146173,
+   "sha256": "54035cfecef374839159966a658e371e10e946f63a1a9f4fc181efac30dc98a7",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00013.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=20239&limit=100&page=1",
+   "http": 200,
+   "octets": 127916,
+   "sha256": "895caaaafedcdd1ab4dd10f3ffb9045fa4862c48b974d3aa0c4b6e1044c1d3b6",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00014.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=22118&limit=100&page=1",
+   "http": 200,
+   "octets": 120687,
+   "sha256": "c303ad2f1453a35acfb51b7fbc8f0bc033612137f01dfa5a7fee023f55be43a4",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00015.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=23393&limit=100&page=1",
+   "http": 200,
+   "octets": 135768,
+   "sha256": "59a741b39a03886532d50d0b75608c1c1ef2baa606864ab772f01ed3de67d0b3",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00016.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=25650&limit=100&page=1",
+   "http": 200,
+   "octets": 138205,
+   "sha256": "c1c072a359d6f372d41a28be91fc1414176b3c246b7150ad82fd244e3798559d",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00017.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=27943&limit=100&page=1",
+   "http": 200,
+   "octets": 131169,
+   "sha256": "c6e748d4efbb39e9745a48ccab093a301c93749bf5ec79922fc15b4feeca1db7",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00018.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=30184&limit=100&page=1",
+   "http": 200,
+   "octets": 126445,
+   "sha256": "f438bf3cc8d8b608441763207fcd705b893e91d82f42e7d386d536c5eee674fa",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00019.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=33276&limit=100&page=1",
+   "http": 200,
+   "octets": 132351,
+   "sha256": "7f71cd37190904a9ca4f060fe43dfa800bf77ac1a57a500d2bcec2fd02205526",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00020.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=36129&limit=100&page=1",
+   "http": 200,
+   "octets": 133057,
+   "sha256": "4686737ef0a10f5b47827f995b96ebed5d62de5a1ce8d36c43f4a5e267576ff9",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00021.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=39290&limit=100&page=1",
+   "http": 200,
+   "octets": 127641,
+   "sha256": "508626b94c2a5fd48ec1b349f748126b25c3533be5e074ab6ce738407081769b",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00022.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=42508&limit=100&page=1",
+   "http": 200,
+   "octets": 207339,
+   "sha256": "04680692148594442edd99905e1fe782118a13e2da9cf991d2c8eb898c8922e1",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00023.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=43995&limit=100&page=1",
+   "http": 200,
+   "octets": 197822,
+   "sha256": "5b5735cdc5a0bb75ac6a5b1b41efcfbca662388c30213f4722ae05764d9e6ae4",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00024.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=45382&limit=100&page=1",
+   "http": 200,
+   "octets": 177115,
+   "sha256": "096c988ded6f1f71ca5c9034f676740fe516be95d0b964e631e160e7e68dbb41",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00025.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=48322&limit=100&page=1",
+   "http": 200,
+   "octets": 166781,
+   "sha256": "13434973eb428eb8da39e37febb0727793de8e235d40550f54ba44e7ef887afd",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00026.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=50273&limit=100&page=1",
+   "http": 200,
+   "octets": 154357,
+   "sha256": "573d4eb3f03100c68fa1b129407a1dace2b03b43de92e29eff2667a8191ce657",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00027.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=53055&limit=100&page=1",
+   "http": 200,
+   "octets": 142552,
+   "sha256": "e9f3c9835414a8fc2b7d624a414ef474827cfe3b2be7a28f673d37b898d334e9",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00028.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=55115&limit=100&page=1",
+   "http": 200,
+   "octets": 140389,
+   "sha256": "0b788819becd8f538faa881998319cb16bbe08df30abf9fafdc53730f7e1ecb7",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00029.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=57996&limit=100&page=1",
+   "http": 200,
+   "octets": 148185,
+   "sha256": "69ffec745dc8e1e229b7ef3200b2e6fe2a24df2d23d55aa4c6945d82dac8eeda",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00030.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=58910&limit=100&page=1",
+   "http": 200,
+   "octets": 142587,
+   "sha256": "36c0723e0d2b40c5709a9b6b208d82bf92fa251c10d6980f9e446518624d36fc",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00031.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=60736&limit=100&page=1",
+   "http": 200,
+   "octets": 135841,
+   "sha256": "3edfbe14d5405b25ec4cd1d5259e03eb4abd3c52b63bd1c5259e1ab7d07b226c",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00032.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=62583&limit=100&page=1",
+   "http": 200,
+   "octets": 143428,
+   "sha256": "91b88093cdd02fb7c9be2a49b1501e43b40b8eafe5010b9f9f3b7efce1e658d4",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00033.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=65584&limit=100&page=1",
+   "http": 200,
+   "octets": 118405,
+   "sha256": "b5aeae5844de7ee47ac1bbf915616a7df2b500b297829c899d9955d8bf885e63",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00034.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=66296&limit=100&page=1",
+   "http": 200,
+   "octets": 91816,
+   "sha256": "1d147cd1c961906b541257c8c80f731cb713c67f4cb01b08dc46a67bc176accc",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00035.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=66622&limit=100&page=1",
+   "http": 200,
+   "octets": 99859,
+   "sha256": "ff6092ae610549ecd679d5da184a35a983e585a2b5f0bb411cbf37c442d40264",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00036.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=67166&limit=100&page=1",
+   "http": 200,
+   "octets": 128648,
+   "sha256": "bbf7c7ad5ae352dc3a3a888353b683c6a64c4b1bdfc999986abe595224b6f318",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00037.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=67825&limit=100&page=1",
+   "http": 200,
+   "octets": 141384,
+   "sha256": "66e9c906d7758da04bcd7ead83667ece512b9703bdc0b57beb763554318f8c09",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00038.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=69725&limit=100&page=1",
+   "http": 200,
+   "octets": 151025,
+   "sha256": "4eb574b3a521060817af27e6c64816a1f1be69c1a24a818390b210b9728e970b",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00039.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=72230&limit=100&page=1",
+   "http": 200,
+   "octets": 133753,
+   "sha256": "ded5ad82aaa6ab4d10ddca4b156ce23414a86520d664f1c62c5a9c3d404b672e",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00040.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=74514&limit=100&page=1",
+   "http": 200,
+   "octets": 143200,
+   "sha256": "75c1371d83428aa828d8ffd987eb7d61b96ac416f85844fcb94c2747f95f86e4",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00041.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=77199&limit=100&page=1",
+   "http": 200,
+   "octets": 130062,
+   "sha256": "7e2b505af3f7cec740714cd1a7c57f5bed1c83264093d484d473f3dd74399a68",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00042.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=79763&limit=100&page=1",
+   "http": 200,
+   "octets": 131952,
+   "sha256": "9b1e144b4877d0fbe62738ffd39482d6959a0282e03a7ac1c0528211f156466c",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00043.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=81540&limit=100&page=1",
+   "http": 200,
+   "octets": 139659,
+   "sha256": "1d5d09a42e3e572e2b956a17144dcef7ddaacd41513de17f6742132b01d547e5",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00044.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=85467&limit=100&page=1",
+   "http": 200,
+   "octets": 134042,
+   "sha256": "d7daadb87fb0cc7b487b8d8b0aa1c798e93cc5378f6df272b866f2d71055322b",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00045.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=87666&limit=100&page=1",
+   "http": 200,
+   "octets": 134283,
+   "sha256": "607d8730417f8eb983a593660e9a5024bcca3e523de02131733877583fbadee6",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00046.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=90750&limit=100&page=1",
+   "http": 200,
+   "octets": 139564,
+   "sha256": "7bd2b4bbf969ff430968c3fa084e27fd5819bef133d673bb57f5d604edab59bd",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00047.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=94268&limit=100&page=1",
+   "http": 200,
+   "octets": 284183,
+   "sha256": "6fadba9d80f2fe3d6fd8d64935891ac0fa6c90058921deea266339df44d93b14",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00048.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=94415&limit=100&page=1",
+   "http": 200,
+   "octets": 133594,
+   "sha256": "c328d59391ce9393539fe42917c2b9a42d423c8bb51654428bd37e57de04b35f",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00049.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=96882&limit=100&page=1",
+   "http": 200,
+   "octets": 172128,
+   "sha256": "b3018bafd0c3634b4a981deb53435a6b8cde7ee98cfba87e66b6aba9e6d6e50a",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00050.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=96984&limit=100&page=1",
+   "http": 200,
+   "octets": 116045,
+   "sha256": "cb903bce58f0d0fdcfd88b227124e75208878b6397212da4d4e30aa5760bc9b6",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00051.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=97630&limit=100&page=1",
+   "http": 200,
+   "octets": 145922,
+   "sha256": "ab970e4faf9a51aaa1d2c454864806460b9ab21c0d72264407ebbd6c07739049",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00052.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=98065&limit=100&page=1",
+   "http": 200,
+   "octets": 161641,
+   "sha256": "c378dfdd2609ebf3dc81bff5312035b7d3eed0335bd10bbcf438c392b24fb3c6",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00053.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=99282&limit=100&page=1",
+   "http": 200,
+   "octets": 237614,
+   "sha256": "2c1b090eddc0024a98a7e15094e7758592f9d677a7faf2cd6e6a6b583341915f",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00054.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=100548&limit=100&page=1",
+   "http": 200,
+   "octets": 134949,
+   "sha256": "35aed16462daca49221f7c77a4eb106613a03da9b75e4b35ba45f704ba8c16fb",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00055.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=103099&limit=100&page=1",
+   "http": 200,
+   "octets": 131069,
+   "sha256": "9c18e38ec5c957ddf4c6613d9d99d43bb0a24aaf83f3064cf31ad029f5a83351",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00056.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=105078&limit=100&page=1",
+   "http": 200,
+   "octets": 131218,
+   "sha256": "f7cc66793d3a99d2fdb456496683bac189cd195feae1ffea0cf28879608888e4",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00057.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=106546&limit=100&page=1",
+   "http": 200,
+   "octets": 152097,
+   "sha256": "8e502dc6d5fb1e55b73c749d3f1898cd5b523bb37af29fdfd17d9b483fc1eb84",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00058.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=107207&limit=100&page=1",
+   "http": 200,
+   "octets": 168118,
+   "sha256": "2d00e0727fc63a0bc98ac3cf502031fc23596da5bced3594bbd25ffb5c2d1521",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00059.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=108896&limit=100&page=1",
+   "http": 200,
+   "octets": 127077,
+   "sha256": "e7861d3b90f4afcd1e9e54f1c5dc2f785d7fc7c19be3854a3ef36b4302f54fb3",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00060.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=110316&limit=100&page=1",
+   "http": 200,
+   "octets": 147517,
+   "sha256": "552a8f1047a33c7ed552c6a2b80b4e1b1b9e0795df4f6df046bef4be944e9a29",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00061.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=111622&limit=100&page=1",
+   "http": 200,
+   "octets": 144724,
+   "sha256": "db15025d9c96536caae04feb3e132a34f969e89a5b0d4dc0610dd208d799a246",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00062.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=116166&limit=100&page=1",
+   "http": 200,
+   "octets": 135312,
+   "sha256": "cc0d6302ff7a6b952b1b23be9d5e73582880672192cc93c8b5e8d125edb26f1f",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00063.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=118143&limit=100&page=1",
+   "http": 200,
+   "octets": 191362,
+   "sha256": "0cae0ead27c9de09636c125c996c12f900f37e5b59f02b687d0f75a7a06b6107",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00064.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=119999&limit=100&page=1",
+   "http": 200,
+   "octets": 144345,
+   "sha256": "0c7445e701894ebf176fc3740ad3fcba9e4cb96468834d35ad2c80cc7a9d2dc6",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00065.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=121184&limit=100&page=1",
+   "http": 200,
+   "octets": 148393,
+   "sha256": "007a5a6ca4af89dfc367ea2609c912764972fea44ccd23f1f3f5324993f47a5a",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00066.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=122208&limit=100&page=1",
+   "http": 200,
+   "octets": 141803,
+   "sha256": "45ab3af0fb8203e638807791a6d484c51a3c56e69c31717e6ce4fd6d35d724d3",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00067.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=124157&limit=100&page=1",
+   "http": 200,
+   "octets": 126208,
+   "sha256": "e95ad09834eb8546e2c6e2ace15e7cb894b7580c155f34b3ad316ffdd401d5a5",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00068.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=127644&limit=100&page=1",
+   "http": 200,
+   "octets": 123301,
+   "sha256": "0b1caa969e76bfc04b6fcdd14f2824d6904a56a31fa3c4b548e51c662f5c9ac1",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00069.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=130076&limit=100&page=1",
+   "http": 200,
+   "octets": 169768,
+   "sha256": "4990b0ed640702d14889804ec6d3225488535c06eb1beba2abe6a8762aae5a82",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00070.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=131525&limit=100&page=1",
+   "http": 200,
+   "octets": 146015,
+   "sha256": "7096480ebdbbd092c443a576eab52a5d3e9abbafa7cf319d2bdc6cb08679af74",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00071.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=135430&limit=100&page=1",
+   "http": 200,
+   "octets": 141160,
+   "sha256": "35bde29d949557e95ae2b832cf419ff32b38fe1490d030fe8643af7afca21b2f",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00072.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=136982&limit=100&page=1",
+   "http": 200,
+   "octets": 134075,
+   "sha256": "10eff47a86cb68d02a74dc96f57886176ec3c79495a0a059f275bc809c782591",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00073.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=140683&limit=100&page=1",
+   "http": 200,
+   "octets": 109696,
+   "sha256": "104ec6c11136a5f96dd684922637ce032b8987da0299cf26d04eac664c1105e3",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00074.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=141594&limit=100&page=1",
+   "http": 200,
+   "octets": 84138,
+   "sha256": "96792db88d3c637be8f40d6f106e097b141e4cd59aecdc985b40475d383e0eb4",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00075.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=141725&limit=100&page=1",
+   "http": 200,
+   "octets": 90160,
+   "sha256": "aca252658fa4987fe2983017683eabc338d9d1bfcb5bf5d932bb690234505ee2",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00076.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=141963&limit=100&page=1",
+   "http": 200,
+   "octets": 160246,
+   "sha256": "35dc9ef8f9b813e045d1395a38e094685d1ae20d02b19e367ff2d45e15a2fcb6",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00077.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=142637&limit=100&page=1",
+   "http": 200,
+   "octets": 96489,
+   "sha256": "ca81e061d6914a24aa22fc6997d7f902fe17b6d1d352e23fe349e3604b76a781",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00078.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=142886&limit=100&page=1",
+   "http": 200,
+   "octets": 103653,
+   "sha256": "c46dd361ea4a8d5d20a6d4993794088fc48df73bca06822dd3cd1cb4947ba59e",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00079.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=144467&limit=100&page=1",
+   "http": 200,
+   "octets": 148657,
+   "sha256": "cfb793bf23427ea790080fc20340794eea0ffe561d62dfbf5e20b674fd48962b",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00080.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=146689&limit=100&page=1",
+   "http": 200,
+   "octets": 145535,
+   "sha256": "74060a914f46cb42002aaab9c641f901224a725b8c60de769e1f46988833015a",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00081.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=147615&limit=100&page=1",
+   "http": 200,
+   "octets": 128747,
+   "sha256": "3dfb790648b84340ab86a8dfbd12db8d1870f2da3684be6959c9648f8eb7778a",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00082.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=149717&limit=100&page=1",
+   "http": 200,
+   "octets": 147533,
+   "sha256": "ee55fc467c9d8682eac415b100bfb5f8be6ae190f53cbb5c33adae80749d7124",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00083.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=151734&limit=100&page=1",
+   "http": 200,
+   "octets": 134784,
+   "sha256": "aaaf0675e090e6be8be3439edee249374b78daf0054d787b732ba11db790b688",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00084.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=153686&limit=100&page=1",
+   "http": 200,
+   "octets": 151116,
+   "sha256": "203250e32161fa3f45f72661fee86c48d3dc349a128bd5cb4e800679dc05f0ec",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00085.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=155506&limit=100&page=1",
+   "http": 200,
+   "octets": 147585,
+   "sha256": "00228b49a81917c6f26bf34d5f027a583ca6d0a5188d8f64267575fe34b51d2f",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00086.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=157160&limit=100&page=1",
+   "http": 200,
+   "octets": 138740,
+   "sha256": "9efdc6d851a2330ce1969abad63b75352b8c82e2ee58e7c711def1b63a1fffbf",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00087.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=159147&limit=100&page=1",
+   "http": 200,
+   "octets": 146122,
+   "sha256": "1bd4905af6ce33a9ef1639e3451a53603ed9a5e433cf4252599dd6ea7cf931f0",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00088.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=160164&limit=100&page=1",
+   "http": 200,
+   "octets": 136963,
+   "sha256": "ac451deb15948011d13b6c1532fe2a073665c86ab563e80fe9a875c3a12cd00b",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00089.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=180799&limit=100&page=1",
+   "http": 200,
+   "octets": 152668,
+   "sha256": "dfafcde2ec21650a29e39a0ae3f081eee9b2280ed526911f90c8bb53f51081a6",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00090.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=182661&limit=100&page=1",
+   "http": 200,
+   "octets": 163000,
+   "sha256": "5239654df7b1a071403c7d2213053c6de85fe140c5cb89b410912d37e1f7e168",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00091.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=184371&limit=100&page=1",
+   "http": 200,
+   "octets": 164826,
+   "sha256": "c2a9ca6e429ac13f896f5d5ba61a60fa35d0ec3cc85e0364890123d700c869e0",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00092.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=185673&limit=100&page=1",
+   "http": 200,
+   "octets": 146009,
+   "sha256": "fcaf78fdcf6a2912656c8edea773bdb98a289e745bfab0a7bfda9dc385105b42",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00093.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=186316&limit=100&page=1",
+   "http": 200,
+   "octets": 144215,
+   "sha256": "92fbce826bee39bfb709fbd936d7894329664ef482feaa1c6a6df3b586b1b366",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00094.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=187867&limit=100&page=1",
+   "http": 200,
+   "octets": 147138,
+   "sha256": "adad64a865102fae975da21182d50868ce8a86b4f57c93a769ef268cc78eeff8",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00095.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=188075&limit=100&page=1",
+   "http": 200,
+   "octets": 147198,
+   "sha256": "bf2e2dce5f993b8b3a3c548b9c2a4f461822d960ee2fa202416920b9756c99eb",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00096.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=188952&limit=100&page=1",
+   "http": 200,
+   "octets": 155414,
+   "sha256": "c56d05d56e0672f1dc42fe6e085a14b927dcacd68b1999c7d0c7af926bcd27a1",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00097.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=190441&limit=100&page=1",
+   "http": 200,
+   "octets": 143939,
+   "sha256": "31a909117f9e0a0c690db587862dc61aeb643e3a3a7a8683a575913edc1ca1a9",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00098.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=193067&limit=100&page=1",
+   "http": 200,
+   "octets": 146824,
+   "sha256": "2856357c0acea6450e95758c105269df3af092143237f80c819d55131c755667",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00099.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=195840&limit=100&page=1",
+   "http": 200,
+   "octets": 126360,
+   "sha256": "3896e86eb71100bbe2fc6ae1b828c4225eb32d4406675dfbef4fc32be876202f",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00100.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=196763&limit=100&page=1",
+   "http": 200,
+   "octets": 142533,
+   "sha256": "7cf07b8931846a884a874ff603e2a6ad38dfc2fe1eb6b449345098632fa6ea29",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00101.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=198906&limit=100&page=1",
+   "http": 200,
+   "octets": 157329,
+   "sha256": "b9e81764f5d14614a3aa2aa23b5812ce9fc520969dbc2e1241545ecfad78f1e5",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00102.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=200886&limit=100&page=1",
+   "http": 200,
+   "octets": 133466,
+   "sha256": "535173b82a315aef90f0cdda31e8a26129215fe72eea843654325f5f7432b5af",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00103.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=202889&limit=100&page=1",
+   "http": 200,
+   "octets": 135587,
+   "sha256": "0b138130d1a38ecc5e0413b7f0b55e99e9263693e0622e6d27f72a9620a7aaf8",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00104.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=206990&limit=100&page=1",
+   "http": 200,
+   "octets": 136345,
+   "sha256": "f02808ae4ae3ea4c8a8d7dc26f328c6ab28f20384f67cf3e3813b39d9dfe8cf3",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00105.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=208559&limit=100&page=1",
+   "http": 200,
+   "octets": 134908,
+   "sha256": "f78eefa6a3f94bebc24f40dff65e1f3a10d4aa7390095289d1beaccc80f7fe72",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00106.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=208659&limit=100&page=1",
+   "http": 200,
+   "octets": 134964,
+   "sha256": "ae4e5c4c88395135ae8148d27f31de3ae8e809a84326181e960c05eaf3247220",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00107.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=208759&limit=100&page=1",
+   "http": 200,
+   "octets": 134964,
+   "sha256": "5c564d0f6f996bcda6fa4c7930cff5f9177c6490f3d4d1c7a8e3c750812dce6b",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00108.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=208859&limit=100&page=1",
+   "http": 200,
+   "octets": 134964,
+   "sha256": "1a6126c0851ea5e3416bd4eaf00b6070949ed34af01aa219164fdf528298fb63",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00109.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=208959&limit=100&page=1",
+   "http": 200,
+   "octets": 139274,
+   "sha256": "1e58bf7d4cbf241d414b034ec9f54abcfc95c187410af7a4e770c8f7390ba7a7",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00110.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=210471&limit=100&page=1",
+   "http": 200,
+   "octets": 140050,
+   "sha256": "c4d3ce6dd469fcd04dd05f7d5f10281bf707dc634f0ac513cb0582c93f13ca01",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00111.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=212760&limit=100&page=1",
+   "http": 200,
+   "octets": 130277,
+   "sha256": "3993053de53ead451794f1a0e326612e747182cd47ba2aa5c2e6dca024610aa7",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00112.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=214308&limit=100&page=1",
+   "http": 200,
+   "octets": 147374,
+   "sha256": "ab91dc5c552f6e710e5f5fb40bc91bfca5ed56818e524204055d43cf94c7638e",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00113.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=216706&limit=100&page=1",
+   "http": 200,
+   "octets": 145394,
+   "sha256": "ff6feca901b5d4356c0c02e4377803d990e98ffcc21cd8547ac031298f1986c0",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00114.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=218612&limit=100&page=1",
+   "http": 200,
+   "octets": 130277,
+   "sha256": "ef7e6472ebf24288028abfce00b60eb90a5db28f4708b362480457b01e101ac9",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00115.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=219743&limit=100&page=1",
+   "http": 200,
+   "octets": 126881,
+   "sha256": "d5a799dd28338aa29189fcf784f3d38c04f7003eb566242db2798dfb4797d97e",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00116.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=219864&limit=100&page=1",
+   "http": 200,
+   "octets": 127586,
+   "sha256": "43ee982abf2c236d8d66e05dd99dbe5f07552983eda3234edc1f8e092798ba07",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00117.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=220729&limit=100&page=1",
+   "http": 200,
+   "octets": 163763,
+   "sha256": "ea0ab55a81b8ff3dc9ba66be84d52a55709866737694f78f1e05c01d96596743",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00118.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=223146&limit=100&page=1",
+   "http": 200,
+   "octets": 171534,
+   "sha256": "048c985e6ef8309852caa788b150dfd887313e10b9482c8a5dec4ede3bc6e996",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00119.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=227108&limit=100&page=1",
+   "http": 200,
+   "octets": 143241,
+   "sha256": "b8a97139b0f4cbc5c68df6e7dffdc1ae356000da105676a197e4227c706125f6",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00120.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=229369&limit=100&page=1",
+   "http": 200,
+   "octets": 140037,
+   "sha256": "6d2634fbd74db5a35f72ee466455fdbb734120605ee998344c70b9fcd0cfe2c0",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00121.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=233524&limit=100&page=1",
+   "http": 200,
+   "octets": 145977,
+   "sha256": "65f047c07c1278a6ae3a72bd3c53ec24c1804466ddb4ec4f028420a07a398862",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00122.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=233624&limit=100&page=1",
+   "http": 200,
+   "octets": 146064,
+   "sha256": "cb6150ada9835628134f417f693f0ff20d9c7f1e4176218ce04bda51819dfc54",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00123.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=233725&limit=100&page=1",
+   "http": 200,
+   "octets": 146064,
+   "sha256": "9802addf9cd59bd92ab78ac77507de324fee6025d313b5b6c3571af90e3945e7",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00124.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=233825&limit=100&page=1",
+   "http": 200,
+   "octets": 148356,
+   "sha256": "3a29b4b0781377998816f0449d088fa1972483acc303e9e001c8f6cf2d64d5e3",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00125.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=234450&limit=100&page=1",
+   "http": 200,
+   "octets": 147425,
+   "sha256": "c9c12e3af8a9f05538c2df75593cdcc834718c56771921328aed594ea464a802",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00126.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=238002&limit=100&page=1",
+   "http": 200,
+   "octets": 146521,
+   "sha256": "fe8169242bb4afb1932d69e35a9fb8d61f592fea13744bd0b58323bb10b5d57f",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00127.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=238922&limit=100&page=1",
+   "http": 200,
+   "octets": 151543,
+   "sha256": "fb05bfaa1143835609d439cd82d6da027ec8a21f5ad9a7f7c40e2c0048c2bf92",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00128.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=241536&limit=100&page=1",
+   "http": 200,
+   "octets": 158102,
+   "sha256": "9f488d71db3f0580871da234ec5721545d01441b2b643a0a01b5f6aaf8b7fe11",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00129.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=243250&limit=100&page=1",
+   "http": 200,
+   "octets": 141446,
+   "sha256": "e9fc23d55b25c64f4a8b08f74e4ceb7e95569554a14af1af1d8be3348b510180",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00130.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=244535&limit=100&page=1",
+   "http": 200,
+   "octets": 168045,
+   "sha256": "4da349709abe90eb1cc8998b84c036f40a2a553e0e95789df9577748d2bce50e",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00131.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=247634&limit=100&page=1",
+   "http": 200,
+   "octets": 145190,
+   "sha256": "5582ee3987f821993a9ad1207a23b0913cbcf8b10d6446247af46dcfb2c6567e",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00132.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=250449&limit=100&page=1",
+   "http": 200,
+   "octets": 186644,
+   "sha256": "294856a55bc9f6720cfbb688218f63f89ea9512a1f1f1539aeb518c1a55823eb",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00133.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=254380&limit=100&page=1",
+   "http": 200,
+   "octets": 153132,
+   "sha256": "b9537f893980671afc9811e498fb8fba68d271808bc9a6a29dc48f4560c8dcaa",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00134.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=261774&limit=100&page=1",
+   "http": 200,
+   "octets": 251122,
+   "sha256": "84dec4bf2eba47479e1c351e5872d0e35cdcf170eacc2a27b6763d6ed981ea5f",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00135.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=262260&limit=100&page=1",
+   "http": 200,
+   "octets": 264233,
+   "sha256": "c88db64561c906ccf7da6bc4858f57d643c0c7405ba263cc7b74fb7db79675c5",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00136.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=262402&limit=100&page=1",
+   "http": 200,
+   "octets": 144959,
+   "sha256": "077bc4dea66a4a2e6375efcc05abc19374c000774090a0f8c518728c29941304",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00137.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=269813&limit=100&page=1",
+   "http": 200,
+   "octets": 140546,
+   "sha256": "8a87cfef14cc3461f06d6b5f8d431df2989dcbf6e5f5af7fb8c905e760f96c3f",
+   "notices": 100
+  },
+  {
+   "fichier": "page_00138.json",
+   "url": "https://api.artic.edu/api/v1/artworks/search?query[bool][must][0][exists][field]=description&sort[id]=asc&fields=id,title,description,short_description,date_display,place_of_origin,artwork_type_title,department_title,classification_titles,subject_titles,style_title,medium_display,is_public_domain,main_reference_number,api_link,updated_at&query[bool][must][1][range][id][gt]=273921&limit=100&page=1",
+   "http": 200,
+   "octets": 121072,
+   "sha256": "ce2680fc55f9583f7a59f138a8b71c44183b254aa547a1a50239f1d8a2295178",
+   "notices": 75
+  }
+ ],
+ "licence_lue_dans_les_reponses": [
+  "The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data in this response is licensed under a Creative Commons Zero (CC0) 1.0 designation and the Terms and Conditions of artic.edu."
+ ],
+ "user_agent": "bibliographie-corpus/1.0",
+ "cle_api": null
+}
