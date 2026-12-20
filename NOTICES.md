@@ -23,6 +23,15 @@ sous CC0 1.0 (décision de la propriétaire du 16/12 ; voir plus bas).
 - **aucune donnée** de DBnary, de l'AAT, des listes Joconde ni du Garnier : leurs noms seuls y figurent ;
 - **aucune suite de douze mots ou plus** commune avec les notices de musées échantillonnées.
 
+**Exception datée du 20/12/2026 (décision Q-B4 de la propriétaire).** Par dérogation à la ligne ci-dessus, deux
+fichiers contiennent des textes intégraux de notices de musées, chacun sous sa licence propre :
+- `etudes_1912/campagne_b_1912/corpus/textes_en_cleveland_cc0.jsonl` : Cleveland Museum of Art, CC0 1.0 ;
+- `etudes_1912/campagne_b_1912/corpus/textes_en_aic_cc_by_4_0.jsonl` : Art Institute of Chicago, CC BY 4.0 pour le
+  champ `description` (attribution : « Art Institute of Chicago, CC BY 4.0 », https://www.artic.edu/terms).
+
+Aucun texte Joconde n'est publié. La licence du dépôt ne s'applique pas à ces contenus tiers. Le détail est dans
+`etudes_1912/campagne_b_1912/LICENCES.md`. Le reste de cette notice est inchangé.
+
 **Le dossier `campagnes/` (ajouté le 16/12)** suit la même règle, vérifiée par un contrôle mécanique dédié
 (`campagnes/CONTROLE_LICENCE_1612.md`) :
 - les fichiers où figurent des marqueurs de DBnary, de WOLF, de WoNeF, de l'OMW, de l'AAT ou du Garnier, et les
