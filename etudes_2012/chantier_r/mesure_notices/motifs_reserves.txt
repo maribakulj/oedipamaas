@@ -1,0 +1,29 @@
+# Motifs de détection mécanique des réserves de docs/CHANTIER_R.md, § 4.4 (formes a, b, d, e, f).
+# Écrit le 20/12/2026 AVANT toute lecture des sorties du moteur ; figé (sha256 dans RESULTATS.md). La forme (c) n'est pas demandée.
+# Format : FORME <TAB> LANGUE (fr|en|*) <TAB> EXPRESSION RÉGULIÈRE Python (module re, texte normalisé NFC, apostrophes typographiques ramenées à ').
+# Un motif est insensible à la casse sauf mention contraire ; les noms propres de (e) sont sensibles à la casse (portée (?i:...) limitée à l'amorce).
+# Un texte « porte » la forme s'il contient au moins un motif de cette forme dans sa langue. Détection de surface : sur-approximation assumée
+# (ex. « on vit » peut être un présent) ; elle compte des formes, elle ne juge pas.
+#
+# (a) convention iconographique au passif : « a été représenté », « is depicted as », « usually/often/souvent/généralement » + pont au passif
+a	fr	(?i)\ba\s+(?:(?:souvent|généralement|toujours|habituellement)\s+)?été\s+représenté(?:e|s|es)?\b
+a	fr	(?i)\b(?:ont|avait|avaient|est|sont|était|étaient)\s+(?:(?:souvent|généralement|toujours|habituellement|traditionnellement)\s+)?(?:été\s+)?représenté(?:e|s|es)?\b
+a	fr	(?i)\b(?:souvent|généralement|habituellement|traditionnellement|d'ordinaire|ordinairement)\b[^.;:!?]{0,40}?\b(?:représenté|figuré|montré|dépeint|peint)(?:e|s|es)?\b
+a	en	(?i)\b(?:is|are|was|were|has\s+been|have\s+been|had\s+been)\s+(?:\w+ly\s+)?depicted\s+as\b
+a	en	(?i)\b(?:is|are|was|were|has\s+been|have\s+been|had\s+been)\s+(?:\w+ly\s+)?(?:represented|depicted|portrayed)\b
+a	en	(?i)\b(?:usually|often|typically|generally|commonly|traditionally|frequently)\b[^.;:!?]{0,40}?\b(?:depicted|represented|portrayed|shown)\b
+# (b) « vu comme », « seen as » au sens de « considéré comme »
+b	fr	(?i)\bvu(?:e|s|es)?\s+comme\b
+b	en	(?i)\bseen\s+as\b
+# (d) « on » + voir au passé fini
+d	fr	(?i)\bon\s+(?:y\s+)?(?:voyait|vit)\b
+# (e) « œuvre de / work of » + nom propre d'auteur littéraire (liste fermée d'auteurs, sensible à la casse pour les noms)
+e	fr	(?i:\b(?:œuvres?|oeuvres?|poèmes?|romans?|récits?|textes?|écrits?)\s+(?:de\s+|d'|du\s+))(?:Ovide|Virgile|Homère|Dante|Boccace|Le\s+Tasse|Tasse|L'Arioste|Arioste|Cervantès|Cervantes|Shakespeare|Milton|Goethe|Racine|Corneille|Molière|La\s+Fontaine|Plutarque|Pline|Tite-Live|Ésope|Hésiode|Ronsard|Voltaire|Rabelais|Balzac|Hugo|Zola|Flaubert|Sophocle|Euripide|Eschyle|Apulée|Lucien|Properce|Horace|Stace|Térence|Plaute|Pétrarque|Apollonios|Nonnos|Ripa|Voragine|Jacques\s+de\s+Voragine|Sénèque|Lucrèce|Tacite|Suétone|Hérodote|Thucydide|Platon|Aristote|Cicéron|Xénophon|Pausanias|Diodore|Josèphe|Flavius\s+Josèphe|Perrault|La\s+Bruyère|Lafontaine|Gautier|Stendhal|Byron|Schiller|Dickens|Cooper|Scott|Dumas|Musset|Lamartine|Chateaubriand|Bunyan|Spenser|Chaucer|Marlowe)\b
+e	en	(?i:\b(?:works?|poems?|novels?|writings?|texts?|stories|story|plays?|epic|verses?)\s+of\s+)(?:Ovid|Virgil|Homer|Dante|Boccaccio|Tasso|Ariosto|Cervantes|Shakespeare|Milton|Goethe|Racine|Corneille|Molière|La\s+Fontaine|Plutarch|Pliny|Livy|Aesop|Hesiod|Ronsard|Voltaire|Rabelais|Balzac|Hugo|Zola|Flaubert|Sophocles|Euripides|Aeschylus|Apuleius|Lucian|Propertius|Horace|Statius|Terence|Plautus|Petrarch|Apollonius|Nonnus|Ripa|Voragine|Seneca|Lucretius|Tacitus|Suetonius|Herodotus|Thucydides|Plato|Aristotle|Cicero|Xenophon|Pausanias|Diodorus|Josephus|Perrault|Byron|Schiller|Dickens|Cooper|Scott|Dumas|Musset|Lamartine|Chateaubriand|Bunyan|Spenser|Chaucer|Marlowe|Stendhal)\b
+e	en	\b(?:Ovid|Virgil|Homer|Dante|Boccaccio|Tasso|Ariosto|Cervantes|Shakespeare|Milton|Goethe|Plutarch|Pliny|Livy|Aesop|Hesiod|Voltaire|Apuleius|Horace|Statius|Petrarch|Voragine|Seneca|Lucretius|Tacitus|Herodotus|Plato|Ripa|Josephus|Perrault|Byron|Schiller|Chaucer|Spenser)['’]s\s+(?i:works?|poems?|novels?|writings?|epic|stor(?:y|ies)|play|plays)\b
+# (e, forme large, AUXILIAIRE : « œuvre de / work of » + tout nom propre à majuscule ; inclut les artistes ; non comptée comme réserve)
+e_large	fr	(?i:\b(?:œuvres?|oeuvres?)\s+(?:de\s+|d'|du\s+))(?:[A-ZÀ-Ý][\w'’.-]+)
+e_large	en	(?i:\b(?:works?)\s+of\s+)(?:[A-Z][\w'’.-]+)
+# (f) source pronominale : « selon lui/elle », « according to him/her »
+f	fr	(?i)\bselon\s+(?:lui|elle|eux|elles)\b
+f	en	(?i)\baccording\s+to\s+(?:him|her|them)\b

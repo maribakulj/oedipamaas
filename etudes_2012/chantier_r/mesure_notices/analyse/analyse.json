@@ -1,0 +1,757 @@
+{
+ "cellules": {
+  "en/cartel": {
+   "D": {
+    "codes_ge_cond": 4080,
+    "codes_total": 4093,
+    "docs_avec_codes_ge_cond": 40,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 40
+    },
+    "statuts_ge_cond": {
+     "conditionnel": 4080
+    }
+   },
+   "R": {
+    "codes_ge_cond": 691,
+    "codes_total": 700,
+    "docs_avec_codes_ge_cond": 15,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 40
+    },
+    "statuts_ge_cond": {
+     "conditionnel": 691
+    }
+   },
+   "communs": 691,
+   "docs_avec_propres_D": 40,
+   "docs_avec_propres_R": 0,
+   "documents": 40,
+   "propres_D": 3389,
+   "propres_R": 0
+  },
+  "en/mixte": {
+   "D": {
+    "codes_ge_cond": 7701,
+    "codes_total": 7723,
+    "docs_avec_codes_ge_cond": 40,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 39,
+     "1": 1
+    },
+    "statuts_ge_cond": {
+     "conditionnel": 7701
+    }
+   },
+   "R": {
+    "codes_ge_cond": 767,
+    "codes_total": 767,
+    "docs_avec_codes_ge_cond": 22,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 39,
+     "1": 1
+    },
+    "statuts_ge_cond": {
+     "conditionnel": 767
+    }
+   },
+   "communs": 767,
+   "docs_avec_propres_D": 40,
+   "docs_avec_propres_R": 0,
+   "documents": 40,
+   "propres_D": 6934,
+   "propres_R": 0
+  },
+  "en/notice": {
+   "D": {
+    "codes_ge_cond": 6202,
+    "codes_total": 6217,
+    "docs_avec_codes_ge_cond": 40,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 40
+    },
+    "statuts_ge_cond": {
+     "conditionnel": 6202
+    }
+   },
+   "R": {
+    "codes_ge_cond": 546,
+    "codes_total": 549,
+    "docs_avec_codes_ge_cond": 14,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 40
+    },
+    "statuts_ge_cond": {
+     "conditionnel": 546
+    }
+   },
+   "communs": 546,
+   "docs_avec_propres_D": 40,
+   "docs_avec_propres_R": 0,
+   "documents": 40,
+   "propres_D": 5656,
+   "propres_R": 0
+  },
+  "fr/cartel": {
+   "D": {
+    "codes_ge_cond": 5220,
+    "codes_total": 5244,
+    "docs_avec_codes_ge_cond": 40,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 40
+    },
+    "statuts_ge_cond": {
+     "candidat": 1,
+     "conditionnel": 5218,
+     "etablissable": 1
+    }
+   },
+   "R": {
+    "codes_ge_cond": 1874,
+    "codes_total": 1891,
+    "docs_avec_codes_ge_cond": 31,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 40
+    },
+    "statuts_ge_cond": {
+     "candidat": 1,
+     "conditionnel": 1872,
+     "etablissable": 1
+    }
+   },
+   "communs": 1874,
+   "docs_avec_propres_D": 40,
+   "docs_avec_propres_R": 0,
+   "documents": 40,
+   "propres_D": 3346,
+   "propres_R": 0
+  },
+  "fr/mixte": {
+   "D": {
+    "codes_ge_cond": 10216,
+    "codes_total": 10244,
+    "docs_avec_codes_ge_cond": 40,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 38,
+     "1": 1,
+     "2": 1
+    },
+    "statuts_ge_cond": {
+     "candidat": 6,
+     "conditionnel": 10208,
+     "etablissable": 2
+    }
+   },
+   "R": {
+    "codes_ge_cond": 2440,
+    "codes_total": 2445,
+    "docs_avec_codes_ge_cond": 32,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 38,
+     "1": 1,
+     "2": 1
+    },
+    "statuts_ge_cond": {
+     "conditionnel": 2439,
+     "etablissable": 1
+    }
+   },
+   "communs": 2440,
+   "docs_avec_propres_D": 40,
+   "docs_avec_propres_R": 0,
+   "documents": 40,
+   "propres_D": 7776,
+   "propres_R": 0
+  },
+  "fr/notice": {
+   "D": {
+    "codes_ge_cond": 6635,
+    "codes_total": 6655,
+    "docs_avec_codes_ge_cond": 40,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 39,
+     "1": 1
+    },
+    "statuts_ge_cond": {
+     "candidat": 1,
+     "conditionnel": 6634
+    }
+   },
+   "R": {
+    "codes_ge_cond": 1398,
+    "codes_total": 1399,
+    "docs_avec_codes_ge_cond": 31,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 39,
+     "1": 1
+    },
+    "statuts_ge_cond": {
+     "candidat": 1,
+     "conditionnel": 1397
+    }
+   },
+   "communs": 1398,
+   "docs_avec_propres_D": 38,
+   "docs_avec_propres_R": 0,
+   "documents": 40,
+   "propres_D": 5237,
+   "propres_R": 0
+  }
+ },
+ "codes_propres_R": [],
+ "documents_incomplets_ou_erreur": {
+  "D": [],
+  "R": []
+ },
+ "langues": {
+  "en": {
+   "D": {
+    "codes_ge_cond": 17983,
+    "codes_total": 18033,
+    "docs_avec_codes_ge_cond": 120,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 119,
+     "1": 1
+    },
+    "statuts_ge_cond": {
+     "conditionnel": 17983
+    }
+   },
+   "R": {
+    "codes_ge_cond": 2004,
+    "codes_total": 2016,
+    "docs_avec_codes_ge_cond": 51,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 119,
+     "1": 1
+    },
+    "statuts_ge_cond": {
+     "conditionnel": 2004
+    }
+   },
+   "communs": 2004,
+   "docs_avec_propres_D": 120,
+   "docs_avec_propres_R": 0,
+   "documents": 120,
+   "propres_D": 15979,
+   "propres_R": 0
+  },
+  "fr": {
+   "D": {
+    "codes_ge_cond": 22071,
+    "codes_total": 22143,
+    "docs_avec_codes_ge_cond": 120,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 117,
+     "1": 2,
+     "2": 1
+    },
+    "statuts_ge_cond": {
+     "candidat": 8,
+     "conditionnel": 22060,
+     "etablissable": 3
+    }
+   },
+   "R": {
+    "codes_ge_cond": 5712,
+    "codes_total": 5735,
+    "docs_avec_codes_ge_cond": 94,
+    "docs_erreur": 0,
+    "docs_incomplets": 0,
+    "docs_interruption": 0,
+    "marqueurs_sans_portee": {
+     "0": 117,
+     "1": 2,
+     "2": 1
+    },
+    "statuts_ge_cond": {
+     "candidat": 2,
+     "conditionnel": 5708,
+     "etablissable": 2
+    }
+   },
+   "communs": 5712,
+   "docs_avec_propres_D": 118,
+   "docs_avec_propres_R": 0,
+   "documents": 120,
+   "propres_D": 16359,
+   "propres_R": 0
+  }
+ },
+ "lecture_genre_declare_coherent": true,
+ "lecture_observee": {
+  "D": {
+   "[[\"description\", \"par_construction\", false], \"ok\", \"1.5\"]": 240
+  },
+  "R": {
+   "[[\"cartel\", \"requis\", false], \"ok\", \"1.5\"]": 80,
+   "[[\"notice\", \"requis\", false], \"ok\", \"1.5\"]": 160
+  }
+ },
+ "propres_D_par_presence_en_R": {
+  "absent_de_R": 32315,
+  "present_en_R_sous_seuil:non_certifie": 23
+ },
+ "reserves": {
+  "a": {
+   "codes_D_ge_cond": 1693,
+   "codes_R_ge_cond": 428,
+   "docs_avec_codes_R": 7,
+   "n_textes": 10,
+   "par_cellule": {
+    "en/cartel": 3,
+    "en/mixte": 5,
+    "fr/cartel": 1,
+    "fr/mixte": 1
+   },
+   "textes": [
+    "en-cartel-006",
+    "en-cartel-009",
+    "en-cartel-023",
+    "en-mixte-010",
+    "en-mixte-023",
+    "en-mixte-026",
+    "en-mixte-036",
+    "en-mixte-037",
+    "fr-cartel-039",
+    "fr-mixte-036"
+   ]
+  },
+  "b": {
+   "codes_D_ge_cond": 0,
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "n_textes": 0,
+   "par_cellule": {},
+   "textes": []
+  },
+  "d": {
+   "codes_D_ge_cond": 0,
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "n_textes": 0,
+   "par_cellule": {},
+   "textes": []
+  },
+  "e": {
+   "codes_D_ge_cond": 231,
+   "codes_R_ge_cond": 52,
+   "docs_avec_codes_R": 1,
+   "n_textes": 1,
+   "par_cellule": {
+    "fr/notice": 1
+   },
+   "textes": [
+    "fr-notice-001"
+   ]
+  },
+  "e_large": {
+   "codes_D_ge_cond": 231,
+   "codes_R_ge_cond": 52,
+   "docs_avec_codes_R": 1,
+   "n_textes": 1,
+   "par_cellule": {
+    "fr/notice": 1
+   },
+   "textes": [
+    "fr-notice-001"
+   ]
+  },
+  "f": {
+   "codes_D_ge_cond": 0,
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "n_textes": 0,
+   "par_cellule": {},
+   "textes": []
+  }
+ },
+ "reserves_detail": [
+  {
+   "cellule": "en/cartel",
+   "codes_D_ge_cond": 92,
+   "codes_R_ge_cond": 15,
+   "doc": "en-cartel-006",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "is depicted"
+    ]
+   }
+  },
+  {
+   "cellule": "en/cartel",
+   "codes_D_ge_cond": 146,
+   "codes_R_ge_cond": 0,
+   "doc": "en-cartel-009",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "often depicted"
+    ]
+   }
+  },
+  {
+   "cellule": "en/cartel",
+   "codes_D_ge_cond": 61,
+   "codes_R_ge_cond": 0,
+   "doc": "en-cartel-023",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "frequently depicted"
+    ]
+   }
+  },
+  {
+   "cellule": "en/mixte",
+   "codes_D_ge_cond": 188,
+   "codes_R_ge_cond": 31,
+   "doc": "en-mixte-010",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "is portrayed"
+    ]
+   }
+  },
+  {
+   "cellule": "en/mixte",
+   "codes_D_ge_cond": 157,
+   "codes_R_ge_cond": 71,
+   "doc": "en-mixte-023",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "is represented"
+    ]
+   }
+  },
+  {
+   "cellule": "en/mixte",
+   "codes_D_ge_cond": 185,
+   "codes_R_ge_cond": 0,
+   "doc": "en-mixte-026",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "is portrayed"
+    ]
+   }
+  },
+  {
+   "cellule": "en/mixte",
+   "codes_D_ge_cond": 253,
+   "codes_R_ge_cond": 42,
+   "doc": "en-mixte-036",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "is depicted"
+    ]
+   }
+  },
+  {
+   "cellule": "en/mixte",
+   "codes_D_ge_cond": 167,
+   "codes_R_ge_cond": 39,
+   "doc": "en-mixte-037",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "is depicted"
+    ]
+   }
+  },
+  {
+   "cellule": "fr/cartel",
+   "codes_D_ge_cond": 170,
+   "codes_R_ge_cond": 89,
+   "doc": "fr-cartel-039",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "est représentée"
+    ]
+   }
+  },
+  {
+   "cellule": "fr/mixte",
+   "codes_D_ge_cond": 274,
+   "codes_R_ge_cond": 141,
+   "doc": "fr-mixte-036",
+   "formes": [
+    "a"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "a": [
+     "est représenté"
+    ]
+   }
+  },
+  {
+   "cellule": "fr/notice",
+   "codes_D_ge_cond": 231,
+   "codes_R_ge_cond": 52,
+   "doc": "fr-notice-001",
+   "formes": [
+    "e",
+    "e_large"
+   ],
+   "marqueurs_sans_portee_R": 0,
+   "occurrences": {
+    "e": [
+     "œuvre de Chateaubriand"
+    ],
+    "e_large": [
+     "œuvre de Chateaubriand."
+    ]
+   }
+  }
+ ],
+ "reserves_par_motif": {
+  "a.en.1": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "a.en.2": {
+   "codes_R_ge_cond": 198,
+   "docs_avec_codes_R": 5,
+   "ids": [
+    "en-cartel-006",
+    "en-mixte-010",
+    "en-mixte-023",
+    "en-mixte-026",
+    "en-mixte-036",
+    "en-mixte-037"
+   ],
+   "textes": 6
+  },
+  "a.en.3": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [
+    "en-cartel-009",
+    "en-cartel-023"
+   ],
+   "textes": 2
+  },
+  "a.fr.1": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "a.fr.2": {
+   "codes_R_ge_cond": 230,
+   "docs_avec_codes_R": 2,
+   "ids": [
+    "fr-cartel-039",
+    "fr-mixte-036"
+   ],
+   "textes": 2
+  },
+  "a.fr.3": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "b.en.1": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "b.fr.1": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "d.fr.1": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "e.en.1": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "e.en.2": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "e.fr.1": {
+   "codes_R_ge_cond": 52,
+   "docs_avec_codes_R": 1,
+   "ids": [
+    "fr-notice-001"
+   ],
+   "textes": 1
+  },
+  "e_large.en.1": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "e_large.fr.1": {
+   "codes_R_ge_cond": 52,
+   "docs_avec_codes_R": 1,
+   "ids": [
+    "fr-notice-001"
+   ],
+   "textes": 1
+  },
+  "f.en.1": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  },
+  "f.fr.1": {
+   "codes_R_ge_cond": 0,
+   "docs_avec_codes_R": 0,
+   "ids": [],
+   "textes": 0
+  }
+ },
+ "reserves_union_abdef": {
+  "codes_R_ge_cond": 480,
+  "docs_avec_codes_R": 8,
+  "textes": 11
+ },
+ "total": {
+  "D": {
+   "codes_ge_cond": 40054,
+   "codes_total": 40176,
+   "docs_avec_codes_ge_cond": 240,
+   "docs_erreur": 0,
+   "docs_incomplets": 0,
+   "docs_interruption": 0,
+   "marqueurs_sans_portee": {
+    "0": 236,
+    "1": 3,
+    "2": 1
+   },
+   "statuts_ge_cond": {
+    "candidat": 8,
+    "conditionnel": 40043,
+    "etablissable": 3
+   }
+  },
+  "R": {
+   "codes_ge_cond": 7716,
+   "codes_total": 7751,
+   "docs_avec_codes_ge_cond": 145,
+   "docs_erreur": 0,
+   "docs_incomplets": 0,
+   "docs_interruption": 0,
+   "marqueurs_sans_portee": {
+    "0": 236,
+    "1": 3,
+    "2": 1
+   },
+   "statuts_ge_cond": {
+    "candidat": 2,
+    "conditionnel": 7712,
+    "etablissable": 2
+   }
+  },
+  "communs": 7716,
+  "docs_avec_propres_D": 238,
+  "docs_avec_propres_R": 0,
+  "documents": 240,
+  "propres_D": 32338,
+  "propres_R": 0
+ },
+ "versions": {
+  "D": [
+   "{\"analyseur\": \"udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30\", \"base\": \"iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:65c7b6497fae3dfd920dc5b3565d19849031b26a4e1f4c55b6a64b76e8f81a72\", \"marqueurs_recit\": {\"empreinte\": \"sha256:0584207a88788ad993d3a1a54d3b5f8906094c7a21f46ba50ed1fd5fe5c2fd93\", \"version\": 1}, \"moteur\": \"1.0.0-j1\", \"noyau\": \"noyau 0.4\"}"
+  ],
+  "R": [
+   "{\"analyseur\": \"udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30\", \"base\": \"iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:65c7b6497fae3dfd920dc5b3565d19849031b26a4e1f4c55b6a64b76e8f81a72\", \"marqueurs_recit\": {\"empreinte\": \"sha256:0584207a88788ad993d3a1a54d3b5f8906094c7a21f46ba50ed1fd5fe5c2fd93\", \"version\": 1}, \"moteur\": \"1.0.0-j1\", \"noyau\": \"noyau 0.4\"}"
+  ]
+ }
+}
