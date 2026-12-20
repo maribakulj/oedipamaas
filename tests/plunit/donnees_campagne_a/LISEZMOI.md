@@ -48,7 +48,7 @@ identifiants (`ca_01` à `ca_08`, `ch_01` à `ch_03`, `ci_01`, `ci_02`, `cf_01` 
 - `Regles` : codes résolus par `ksa_regle(Code, Document, Paragraphe)` (en bas du fichier). Chaque attendu en cite au moins un.
 - `ksa_monde(Id, pi_tous | pi_vide, vrai | faux | contingent | vide)` : valeur sémantique attendue pour O2 (§ 2.0), quand elle se déduit à la main ;
   un cas `vide` est une vérité vide (S-3).
-- `ksa_question_ouverte(q_a2, cf3_03, …)` ; `ksa_attend(q_a3, Id, …)` et `ksa_attend(q_a4, Id, [option(a|b|c|d, …)])` : attendus écrits à
+- `ksa_question_ouverte(q_a2, cf3_03, …)` (depuis le 19/12 : différence légitime, Q-A2 (a)) ; `ksa_attend(q_a3, Id, …)` et `ksa_attend(q_a4, Id, [option(a|b|c|d, …)])` : attendus écrits à
   part, **à activer après décision, jamais désactivés** (affichage des postulats dans les réfutations ; exploitabilité sous usage `normal` forcé).
 
 ## Couche C (§ 3.2)
@@ -99,7 +99,8 @@ Règles citées : `spec_k_6_3`, `inv_x2`, `adjudication_17_12`, `aff4_deux_sourc
 
 ## Points d'attention
 
-- Q-A2 : `cf3_03` garde le comportement actuel (INC-6 lit l'alias proposé en `complet`, `etablie` en `attestees_seules`), marqué question ouverte ;
+- Q-A2 : `cf3_03` est une **différence légitime (Q-A2 (a), 19/12)**, plus une question ouverte : (b2) est restreinte aux K sans alias non certain visible en
+  `complet` ; INC-6 lit l'alias proposé en `complet`, d'où `etablie` en `attestees_seules`, attendu inchangé ;
   aucun attendu ne s'appuie sur (b2) ; `f3_06`, `f3_07` (texte avec négation) notent que (b2) ne s'y applique pas.
 - Q-A3 : `cp_02` écrit le comportement constaté (réfutation identique au cas attesté) ; l'identification du postulat est dans `ksa_attend(q_a3, …)`.
 - Q-A4 : les cas à postulat de clôture (`ca_03`, `f2_04`, `f7_01`, `cp_01`) et `f4_03` (postulat de `distincts` seul) ont des attendus d'exploitabilité par option.
