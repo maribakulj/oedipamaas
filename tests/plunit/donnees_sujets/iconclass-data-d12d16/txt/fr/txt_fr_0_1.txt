@@ -1,0 +1,13 @@
+11H(ANTHONY ABBOT)|l'abbé Antoine
+11H(ANTHONY OF PADUA)|Antoine de Padoue
+11H(JEROME)|le moine et ermite Jérôme (Hieronymus)
+11H(JEROME)121|saint Jérôme dans le désert
+11H(JEROME OF PRAGUE)|le réformateur Jérôme de Prague
+11HH(BARBARA)|la martyre Barbe
+11HH(MAGDALENE)|Marie Madeleine
+11HH(MAGDALENE)5|Marie Madeleine
+11H(PAUL)|l'apôtre Paul
+11H(BARNABAS)|l'apôtre Barnabé
+11H(BARNABAS)3|Barnabé et Paul sont envoyés en mission (Actes 13)
+11HH(HELENA)|l'impératrice Hélène
+11H(LUKE)|l'évangéliste Luc

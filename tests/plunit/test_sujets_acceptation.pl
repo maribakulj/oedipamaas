@@ -159,10 +159,20 @@ sources(ter_classes, Icon, Extrait) :- sources(ter, Icon, Extrait).
 sources(ter_classes_autre, Icon, Extrait) :- sources(ter, Icon, Extrait).
 sources(ter_requete, Icon, Extrait) :- sources(ter, Icon, Extrait).
 sources(ter_requete_bis, Icon, Extrait) :- sources(ter, Icon, Extrait).
+% tables des décisions D12 à D16 : données synthétiques nouvelles (iconclass-data-d12d16, extrait_wikidata_d12d16.jsonl, classes_*_d12d16.json)
+sources(dq, Icon, Extrait) :- donnees('iconclass-data-d12d16', Icon), donnees('extrait_wikidata_d12d16.jsonl', Extrait).
+sources(dq_sujet, Icon, Extrait) :- sources(dq, Icon, Extrait).
+sources(dq_sujet_oeuvre, Icon, Extrait) :- sources(dq, Icon, Extrait).
+sources(dq_sans_deux_sans_p31, Icon, Extrait) :- donnees('iconclass-data-d12d16', Icon), extrait_dq_filtre(['Q9300002', 'Q9300003'], Extrait).
+sources(dq_sans_deux_avec_p31, Icon, Extrait) :- donnees('iconclass-data-d12d16', Icon), extrait_dq_filtre(['Q9300004', 'Q9300006'], Extrait).
+sources(dq_sans_un_absent_de_l1, Icon, Extrait) :- donnees('iconclass-data-d12d16', Icon), extrait_dq_filtre(['Q9300009'], Extrait).
+
 args_table(ter_classes, ['--classes-oeuvre', F]) :- donnees('classes_oeuvre_7ter.json', F).
 args_table(ter_classes_autre, ['--classes-oeuvre', F]) :- donnees('classes_oeuvre_autre_7ter.json', F).
 args_table(ter_requete, ['--requete-extrait', F, '--date-extrait', '2026-12-19']) :- donnees('requete_extrait_7ter.rq', F).
 args_table(ter_requete_bis, ['--requete-extrait', F, '--date-extrait', '2026-12-19']) :- donnees('requete_extrait_7ter_bis.rq', F).
+args_table(dq_sujet, ['--classes-sujet', F]) :- donnees('classes_sujet_d12d16.json', F).
+args_table(dq_sujet_oeuvre, ['--classes-sujet', F, '--classes-oeuvre', G]) :- donnees('classes_sujet_d12d16.json', F), donnees('classes_oeuvre_d12d16.json', G).
 
 muter_ligne(A, B) :-
     (   sub_string(A, _, _, _, "\"Q9000001\"")
@@ -1932,3 +1942,432 @@ casse_prefixe(bas, P, P1) :- string_lower(P, P1).
 casse_prefixe(haut, P, P1) :- string_upper(P, P1).
 casse_prefixe(cap, P, P1) :-
     sub_string(P, 0, 1, _, F), sub_string(P, 1, _, 0, R), string_upper(F, FU), string_concat(FU, R, P1).
+
+% ==================================================================================================================
+% § 7 TER, SUITE : les décisions D12 à D16 (docs/CANAL_SUJETS.md, § 7 ter). Données synthétiques nouvelles :
+% donnees_sujets/iconclass-data-d12d16, extrait_wikidata_d12d16.jsonl, classes_sujet_d12d16.json, classes_oeuvre_d12d16.json.
+% Les valeurs attendues viennent des énoncés D12 à D16 (et de D1, D2, D4, D5, D6, D9 qu'ils complètent), jamais de la sortie du canal.
+%
+% LECTURES (la spécification est muette ; chacune est signalée au rapport) :
+%   - D12 : le « fondement » de l'ambigu (D9) n'a pas de forme fixée : le test lit le texte du statut et des règles (« nom_seul » ; la référence
+%     par « acts » ou « actes » et son numéro) ;
+%   - D13 : « par nom_seul avec la règle prefixe_de_titre notée » : le test lit « nom_seul » dans le statut et « prefixe_de_titre » dans le statut
+%     ou les règles ; « ou rien » : non_resolu, notations vides ;
+%   - D14 : les comptes du manifeste n'ont pas de noms de clé fixés : par différence de deux manifestes et mots-clés (comme pour D5, D7, D11) ; « le
+%     manifeste le dit » (aucune règle positive) : une des formules « aucune règle positive », « sans règle positive », « pas de règle positive »,
+%     ou une clé « classes_sujet » valant null ;
+%   - D16 : le compte des éléments gardés sans P31 se lit par différence (mots-clés « sans_p31 », « sans_classe », ...) ; « .partiel » : tout fichier
+%     du dossier de travail dont le nom contient « partiel » (dans la sortie ou à côté).
+
+extrait_dq_filtre(Qids, Fichier) :- memo(extrait_dq_filtre(Qids), extrait_dq_filtre_calcul(Qids), Fichier).
+extrait_dq_filtre_calcul(Qids, Fichier) :-
+    donnees('extrait_wikidata_d12d16.jsonl', Source), lignes_de(Source, Ls),
+    exclude(ligne_de_l_un_des(Qids), Ls, Gardees),
+    sous_espace(dq_filtre_src, Dir), directory_file_path(Dir, 'extrait.jsonl', Fichier), ecrire_lignes(Fichier, Gardees).
+
+dq_decl(d12_paul_ac_fr, fr, titre, "Saint Paul (Ac 9)").
+dq_decl(d12_paul_acts_en, en, titre, "Saint Paul (Acts 9)").
+dq_decl(d12_paul_actes_fr, fr, titre, "St Paul (Actes 9)").
+dq_decl(d12_paul_sujet, fr, sujet, "Saint Paul (Ac 9)").
+dq_decl(d12_paul_nu, fr, titre, "Paul (Ac 9)").
+dq_decl(d12c_paul_sans_ref, fr, titre, "Saint Paul").
+dq_decl(d12c_barnabas, en, titre, "Saint Barnabas (Ac 13)").
+dq_decl(d12c_antoine, fr, titre, "Antoine").
+dq_decl(d12c_babel_controle, fr, titre, "La Tour de Babel").
+dq_decl(d13_helena_en, en, titre, "Helena by Rossetti").
+dq_decl(d13_helena_fr, fr, titre, "Helena par Rossetti").
+dq_decl(d13_luc_fr, fr, titre, "Saint Luc par Rubens").
+dq_decl(d13_luke_en, en, titre, "Saint Luke by Rubens").
+dq_decl(d13_magdalene_en, en, titre, "Mary Magdalene by Rossetti").
+dq_decl(d13_madeleine_fr, fr, titre, "Marie Madeleine par Rossetti").
+dq_decl(d13_helena_seule, en, titre, "Helena").
+dq_decl(d13_babel_par, fr, titre, "La tour de Babel par Doré").
+dq_decl(d13_babel_by, en, titre, "The Tower of Babel by Doré").
+dq_decl(d13_isaac_par, fr, titre, "Le Sacrifice d'Isaac par Abraham").
+dq_decl(d14_k1_fr, fr, titre, "Venue au monde du fils d'Abraham").
+dq_decl(d14_k1_en, en, titre, "Coming into the world of Abraham's son").
+dq_decl(d14_k2_sans_p31, fr, titre, "Épisode sans classe").
+dq_decl(d14_k3_p31_vide, fr, titre, "Épisode à classes vides").
+dq_decl(d14_k4_classe_etrangere, fr, titre, "Épisode d'une classe étrangère").
+dq_decl(d14_k5_sujet_et_peinture, fr, titre, "Épisode sujet et peinture").
+dq_decl(d14_k6_classes_melees, fr, titre, "Épisode à classes mêlées").
+dq_decl(d14_k7_sujet_et_oeuvre_du_fichier, fr, titre, "Épisode sujet et œuvre du fichier").
+dq_decl(d14_k8_sous_classe, fr, titre, "Épisode d'une sous-classe de sujet").
+dq_decl(d15_act_fr, fr, titre, "Othello (Act 2)").
+dq_decl(d15_act_en, en, titre, "Othello (Act 2)").
+dq_decl(d15_act_maj, en, titre, "Othello (ACT 2)").
+dq_decl(d15_act_sujet, fr, sujet, "Othello (Act 2)").
+dq_decl(d15_act_nu_sujet, fr, sujet, "Act 2").
+dq_decl(d15_acts_en, en, titre, "Othello (Acts 2)").
+dq_decl(d15_ac_fr, fr, titre, "Othello (Ac 2)").
+dq_decl(d15_actes_fr, fr, titre, "Othello (Actes 2)").
+dq_decl(d15_acts_nu_sujet, en, sujet, "Acts 2").
+dq_decl(d15_gn, fr, titre, "Othello (Gn 22)").
+
+dq_doc(Nom, Doc) :- dq_decl(Nom, L, Champ, Ch), atom_string(Nom, Id), put_dict(Champ, _{id: Id, langue: L}, Ch, Doc).
+
+% deux lots par table : les documents « d12_ » (la ligne en conflit de D12, dont le rejet entraînerait tout le lot) sont analysés à part des autres
+lot_dq(Table, R) :- memo(lot_dq(Table), lot_dq_calcul(Table, autres), R).
+lot_d12(Table, R) :- memo(lot_d12(Table), lot_dq_calcul(Table, d12), R).
+doc_du_lot(d12, Doc) :- dq_doc(Nom, Doc), atom_concat('d12_', _, Nom).
+doc_du_lot(autres, Doc) :- dq_doc(Nom, Doc), \+ atom_concat('d12_', _, Nom).
+lot_dq_calcul(Table, Quel, R) :- findall(Doc, doc_du_lot(Quel, Doc), Docs), analyser(Docs, Table, R).
+dq(Table, Nom, D) :-
+    ( atom_concat('d12_', _, Nom) -> lot_d12(Table, R) ; lot_dq(Table, R) ),
+    atom_string(Nom, Id), designations_du(R, Id, Ds),
+    assertion(is_list(Ds)), assertion(length(Ds, 1)), Ds = [D|_].
+
+dq_designe(Table, Nom, Ns) :-
+    dq(Table, Nom, D), classe(D, C), assertion(C == designe), assertion(hypothese_usage(D)), notations_de(D, N), assertion(N == Ns).
+dq_non_resolu(Table, Nom) :-
+    dq(Table, Nom, D), classe(D, C), assertion(C == non_resolu), notations_de(D, N), assertion(N == []).
+dq_declare(Table, Nom, Ns) :-
+    dq(Table, Nom, D), classe(D, C), assertion(C == declare), notations_de(D, N), assertion(N == Ns).
+dq_ambigu(Table, Nom, Ns) :-
+    dq(Table, Nom, D), classe(D, C), assertion(C == ambigu), notations_de(D, N), assertion(N == Ns).
+
+% texte du statut et des règles, en minuscules
+fondement_texte(D, T) :-
+    statut_texte(D, St), ( champ(D, regles, Rs), is_list(Rs) -> with_output_to(string(RsT), print(Rs)) ; RsT = "" ),
+    string_concat(St, RsT, T0), string_lower(T0, T).
+
+% ------------------------------------------------------------------------------------------------------------------
+:- begin_tests(ter_d12).
+
+% D12 : « Saint Paul (Ac 9) » : la forme restante désigne le personnage 11H(PAUL), la référence l'épisode 73C41 (sans rapport de hiérarchie) :
+% l'ambigu (D4) est écrit, avec nom_seul et la référence dans son fondement ; le lot n'est pas rejeté
+test(le_lot_n_est_pas_rejete_et_toutes_les_lignes_sont_ecrites) :-
+    lot_d12(dq, R), assertion(R.exit == 0), assertion(is_list(R.lignes)),
+    findall(Doc, ( dq_doc(Nom, Doc), atom_concat('d12_', _, Nom) ), Docs), length(Docs, N), length(R.lignes, N1), assertion(N1 == N),
+    forall(member(L, R.lignes), ( valide_ligne(L, Es), assertion(Es == []) )).
+test(saint_paul_ac_9_est_ambigu_sur_le_personnage_et_l_episode) :-
+    forall(member(Nom, [d12_paul_ac_fr, d12_paul_acts_en, d12_paul_actes_fr, d12_paul_sujet, d12_paul_nu]),
+           ( dq_ambigu(dq, Nom, ['11H(PAUL)', '73C41']),
+             dq(dq, Nom, D), provenances(D, Ps), assertion(Ps \== []) )).
+test(le_fondement_de_l_ambigu_garde_nom_seul_et_la_reference) :-
+    forall(member(Nom, [d12_paul_ac_fr, d12_paul_acts_en, d12_paul_actes_fr, d12_paul_sujet, d12_paul_nu]),
+           ( dq(dq, Nom, D), fondement_texte(D, T),
+             assertion(sub_string(T, _, _, _, "nom_seul")),
+             assertion(( sub_string(T, _, _, _, "acts") ; sub_string(T, _, _, _, "actes") )),
+             assertion(sub_string(T, _, _, _, "9")) )).
+test(l_ambigu_n_est_pas_un_declare_ni_un_statut_etabli) :-
+    dq(dq, d12_paul_ac_fr, D), statut_texte(D, T), assertion(\+ sub_string(T, _, _, _, "declare")), assertion(\+ sub_string(T, _, _, _, "etabli")).
+% contre-exemples
+test(contre_exemple_une_reference_compatible_avec_le_personnage_reste_declare) :-
+    dq(dq, d12c_barnabas, D), classe(D, C), assertion(C == declare),
+    notations_de(D, Ns), assertion(memberchk('11H(BARNABAS)3', Ns)), assertion(subset(Ns, ['11H(BARNABAS)3', '11H(BARNABAS)'])).
+test(contre_exemple_un_nom_seul_sans_reference_reste_un_nom_seul_de_personnage) :-
+    dq(dq, d12c_paul_sans_ref, D), statut_compact(D, C), canon_nom_seul(Canon), assertion(C == Canon),
+    notations_de(D, Ns), assertion(Ns == ['11H(PAUL)']).
+test(contre_exemple_un_ambigu_reduit_a_nom_seul_ne_porte_que_des_personnages) :-
+    dq(dq, d12c_antoine, D), classe(D, C), assertion(C == ambigu), notations_de(D, Ns),
+    assertion(Ns == ['11H(ANTHONY ABBOT)', '11H(ANTHONY OF PADUA)']),
+    forall(member(N, Ns), assertion(personnage_pur(N))).
+% cas limite : le contrôle du lot (une désignation sans personnage) n'est pas touché
+test(cas_limite_une_scene_du_meme_lot_reste_designee) :- dq_designe(dq, d12c_babel_controle, ['71B42']).
+% propriété (graine fixe 20261220 + 4, ou OEDIPAMAAS_GRAINE + 4) : toute écriture de « saint Paul » (préfixe, casse) et de la référence
+% Ac 9 donne le même ambigu, jamais un declare, et le lot est écrit
+test(p_d12_variantes_au_hasard_donnent_le_meme_ambigu) :-
+    graine(S0), S is S0 + 4, set_random(seed(S)),
+    format(user_error, "ter_d12 propriété : graine ~d (OEDIPAMAAS_GRAINE + 4)~n", [S]),
+    findall(c(I, Lg, Champ, Titre),
+            ( between(1, 30, I), random_member(Lg, [fr, en]), random_member(Pre, ['saint ', 'Saint ', 'SAINT ', 'st ', 'St. ', '']),
+              random_member(Ref, ['Ac 9', 'ac 9', 'Acts 9', 'ACTS 9', 'Actes 9', 'actes 9']), random_member(Champ, [titre, sujet]),
+              random_member(Nom, ['Paul', 'paul', 'PAUL']), format(string(Titre), "~w~w (~w)", [Pre, Nom, Ref]) ), Cas),
+    findall(D, ( member(c(I, Lg, Champ, T), Cas), format(string(Id), "pd12_~d", [I]), put_dict(Champ, _{id: Id, langue: Lg}, T, D) ), Docs),
+    analyser(Docs, dq, R), assertion(R.exit == 0), assertion(is_list(R.lignes)), length(Cas, N), length(R.lignes, N1), assertion(N1 == N),
+    forall(member(c(I, _, _, T), Cas),
+           ( format(string(Id), "pd12_~d", [I]), designations_du(R, Id, Ds), assertion(Ds = [_]), Ds = [D|_],
+             classe(D, C), assertion(T-C == T-ambigu), notations_de(D, Ns), assertion(T-Ns == T-['11H(PAUL)', '73C41']) )).
+
+:- end_tests(ter_d12).
+
+% ------------------------------------------------------------------------------------------------------------------
+:- begin_tests(ter_d13).
+
+% D13 : un segment que l'étape « personnage » reconnaît n'est jamais candidat à prefixe_de_titre : le personnage ou rien, jamais la scène
+d13_attend(Nom, Perso, Scenes) :-
+    dq(dq, Nom, D), notations_de(D, Ns),
+    forall(member(S, Scenes), assertion(\+ memberchk(S, Ns))),
+    assertion(( Ns == [] ; Ns == [Perso] )),
+    (   Ns == []
+    ->  classe(D, C), assertion(C == non_resolu)
+    ;   assertion(statut_contient(D, "nom_seul")), assertion(hypothese_usage(D)),
+        fondement_texte(D, T), assertion(sub_string(T, _, _, _, "prefixe_de_titre"))
+    ).
+
+test(helena_by_rossetti_ne_designe_jamais_la_scene) :-
+    d13_attend(d13_helena_en, '11HH(HELENA)', ['73D91']),
+    d13_attend(d13_helena_fr, '11HH(HELENA)', ['73D91']).
+test(saint_luc_par_rubens_ne_designe_jamais_la_scene) :-
+    d13_attend(d13_luc_fr, '11H(LUKE)', ['73D95']),
+    d13_attend(d13_luke_en, '11H(LUKE)', ['73D95']).
+test(un_libelle_commun_au_personnage_a_une_scene_et_a_un_prolongement_ne_garde_que_le_personnage) :-
+    d13_attend(d13_magdalene_en, '11HH(MAGDALENE)', ['73D82', '11HH(MAGDALENE)5']),
+    d13_attend(d13_madeleine_fr, '11HH(MAGDALENE)', ['73D82', '11HH(MAGDALENE)5']).
+% contre-exemples : sans personnage reconnu, prefixe_de_titre vaut toujours ; le nom seul reste le personnage (D1) ; la scène seule reste désignée
+test(contre_exemple_un_titre_d_episode_suivi_d_un_agent_reste_prefixe_de_titre) :-
+    forall(member(Nom-N, [d13_babel_par-'71B42', d13_babel_by-'71B42', d13_isaac_par-'71C131']),
+           ( dq(dq, Nom, D), classe(D, C), assertion(C == partielle), assertion(hypothese_usage(D)),
+             assertion(statut_contient(D, "prefixe_de_titre")), notations_de(D, Ns), assertion(Ns == [N]) )).
+test(contre_exemple_le_nom_seul_du_personnage_n_a_pas_change) :-
+    dq(dq, d13_helena_seule, D), statut_compact(D, C), canon_nom_seul(Canon), assertion(C == Canon),
+    notations_de(D, Ns), assertion(Ns == ['11HH(HELENA)']).
+% propriété (graine fixe 20261220 + 5, ou OEDIPAMAAS_GRAINE + 5) : un nom de personnage suivi d'un connecteur et d'un nom d'agent ne donne
+% jamais une notation de scène ni de prolongement ; un titre d'épisode suivi d'un agent désigne l'épisode
+test(p_d13_personnage_et_agent_au_hasard) :-
+    graine(S0), S is S0 + 5, set_random(seed(S)),
+    format(user_error, "ter_d13 propriété : graine ~d (OEDIPAMAAS_GRAINE + 5)~n", [S]),
+    Persos = [ en-'Helena'-'11HH(HELENA)'-['73D91'], fr-'Helena'-'11HH(HELENA)'-['73D91'],
+               en-'Mary Magdalene'-'11HH(MAGDALENE)'-['73D82', '11HH(MAGDALENE)5'], fr-'Marie Madeleine'-'11HH(MAGDALENE)'-['73D82', '11HH(MAGDALENE)5'],
+               en-'Saint Luke'-'11H(LUKE)'-['73D95'], fr-'Saint Luc'-'11H(LUKE)'-['73D95'], en-'St Luke'-'11H(LUKE)'-['73D95'] ],
+    findall(c(I, Lg, Titre, P, Sc),
+            ( between(1, 30, I), random_member(Lg-Nom-P-Sc, Persos), ( Lg == fr -> Con = par ; Con = by ),
+              random_member(Ag, ['Rossetti', 'Rubens', 'Doré', 'Titian', 'Van Eyck']), format(string(Titre), "~w ~w ~w", [Nom, Con, Ag]) ), Cas),
+    findall(_{id: Id, langue: Lg, titre: T}, ( member(c(I, Lg, T, _, _), Cas), format(string(Id), "pd13_~d", [I]) ), Docs1),
+    findall(c(I, Titre, N),
+            ( between(1, 10, I), random_member(Nom-N, ['La tour de Babel'-'71B42', 'Le Sacrifice d\'Isaac'-'71C131']),
+              random_member(Ag, ['Rossetti', 'Rubens', 'Doré']), format(string(Titre), "~w par ~w", [Nom, Ag]) ), Ep),
+    findall(_{id: Id, langue: "fr", titre: T}, ( member(c(I, T, _), Ep), format(string(Id), "pd13e_~d", [I]) ), Docs2),
+    append(Docs1, Docs2, Docs), analyser(Docs, dq, R), assertion(R.exit == 0), assertion(is_list(R.lignes)),
+    forall(member(c(I, _, T, P, Sc), Cas),
+           ( format(string(Id), "pd13_~d", [I]), designations_du(R, Id, Ds), assertion(Ds = [_]), Ds = [D|_], notations_de(D, Ns),
+             forall(member(S1, Sc), ( memberchk(S1, Ns) -> assertion(T-scene_designee(S1) == T-aucune_scene) ; true )),
+             (   ( Ns == [] ; Ns == [P] ) -> true ; assertion(T-Ns == T-[P]) ) )),
+    forall(member(c(I, T, N), Ep),
+           ( format(string(Id), "pd13e_~d", [I]), designations_du(R, Id, Ds), assertion(Ds = [_]), Ds = [D|_],
+             notations_de(D, Ns), assertion(T-Ns == T-[N]), assertion(statut_contient(D, "prefixe_de_titre")) )).
+
+:- end_tests(ter_d13).
+
+% ------------------------------------------------------------------------------------------------------------------
+:- begin_tests(ter_d14).
+
+% D14 : avec `--classes-sujet FICHIER`, L2 ne garde qu'un élément dont une classe P31 est dans la liste de sujets ; l'exclusion d'œuvre (D6) s'applique en plus
+test(un_element_de_classe_de_sujet_est_garde) :-
+    dq_designe(dq_sujet, d14_k1_fr, ['71C127']),
+    dq_designe(dq_sujet, d14_k1_en, ['71C127']),
+    dq_designe(dq_sujet, d14_k8_sous_classe, ['97D5']).             % classe Q9200102 : une sous-classe, listée par le fichier
+test(un_element_a_une_classe_de_sujet_parmi_d_autres_est_garde) :-
+    dq_designe(dq_sujet, d14_k6_classes_melees, ['71Q61']).
+test(un_element_sans_p31_est_exclu) :-
+    dq_non_resolu(dq_sujet, d14_k2_sans_p31),                         % aucune clé classes
+    dq_non_resolu(dq_sujet, d14_k3_p31_vide).                         % classes : []
+test(un_element_de_classe_ni_sujet_ni_oeuvre_est_exclu) :-
+    dq_non_resolu(dq_sujet, d14_k4_classe_etrangere).
+test(un_element_a_la_fois_sujet_et_oeuvre_est_exclu) :-
+    dq_non_resolu(dq_sujet, d14_k5_sujet_et_peinture).               % Q9200101 (sujet) et Q3305213 (peinture, liste intégrée)
+test(l_exclusion_par_les_classes_d_oeuvre_du_fichier_s_applique_en_plus) :-
+    dq_designe(dq_sujet, d14_k7_sujet_et_oeuvre_du_fichier, ['94C113']),        % sans --classes-oeuvre : Q9200300 n'est pas une œuvre
+    dq_non_resolu(dq_sujet_oeuvre, d14_k7_sujet_et_oeuvre_du_fichier),          % avec : exclu
+    dq_designe(dq_sujet_oeuvre, d14_k1_fr, ['71C127']).                          % ce qui reste ne bouge pas
+% contre-exemples : sans l'option aucune règle positive, donc rien n'est exclu faute de P31 ; l'exclusion d'œuvre garde son effet
+test(sans_l_option_aucune_regle_positive_ne_s_applique) :-
+    dq_designe(dq, d14_k2_sans_p31, ['71C127']),
+    dq_designe(dq, d14_k3_p31_vide, ['71C127']),
+    dq_designe(dq, d14_k4_classe_etrangere, ['71B42']),
+    dq_designe(dq, d14_k6_classes_melees, ['71Q61']),
+    dq_designe(dq, d14_k7_sujet_et_oeuvre_du_fichier, ['94C113']),
+    dq_designe(dq, d14_k8_sous_classe, ['97D5']).
+test(sans_l_option_l_exclusion_d_oeuvre_de_la_liste_integree_s_applique_encore) :-
+    dq_non_resolu(dq, d14_k5_sujet_et_peinture).
+% propriété : ce que la règle positive laisse est inclus dans ce que la table sans règle laisse (les libellés gardés avec l'option le sont aussi sans)
+test(la_table_avec_regle_positive_est_incluse_dans_la_table_sans_regle) :-
+    forall(( member(Nom, [d14_k1_fr, d14_k1_en, d14_k2_sans_p31, d14_k3_p31_vide, d14_k4_classe_etrangere, d14_k5_sujet_et_peinture,
+                          d14_k6_classes_melees, d14_k7_sujet_et_oeuvre_du_fichier, d14_k8_sous_classe]),
+             dq(dq_sujet, Nom, D1), classe(D1, designe) ),
+           ( dq(dq, Nom, D0), classe(D0, C0), assertion(Nom-C0 == Nom-designe), notations_de(D1, N1), notations_de(D0, N0), assertion(Nom-N1 == Nom-N0) )).
+% le manifeste : le fichier, son empreinte, les comptes ; sans l'option il dit qu'aucune règle positive ne s'applique
+test(le_manifeste_ecrit_le_fichier_son_empreinte_et_les_comptes_par_classe) :-
+    man_table(dq_sujet, M), assertion(is_dict(M)), man_texte(M, T),
+    donnees('classes_sujet_d12d16.json', F), sha_fichier(F, H), atom_string(H, HS),
+    assertion(sub_string(T, _, _, _, "classes_sujet_d12d16.json")), assertion(sub_string(T, _, _, _, HS)),
+    assertion(compte_classe(M, "Q9200101")), assertion(compte_classe(M, "Q9200102")),
+    compte_classe_valeur(M, "Q9200101", N), assertion(N >= 1).
+test(le_manifeste_compte_les_elements_exclus_par_la_regle_positive) :-
+    man_table(dq_sujet, M1), man_table(dq, M0), assertion(is_dict(M1)), assertion(is_dict(M0)),
+    man_feuilles(M1, F1), man_feuilles(M0, F0),
+    Mots = ["exclu", "ignor", "rejet", "ecart", "écart", "refus", "absent", "motif", "sans_p31", "sans p31"],
+    somme_filtre(F1, Mots, S1), somme_filtre(F0, Mots, S0),
+    D is S1 - S0, assertion(D >= 3).                                % k2, k3 (sans P31) et k4 (classe étrangère), une ligne chacun
+test(le_manifeste_sans_l_option_dit_qu_aucune_regle_positive_ne_s_applique) :-
+    man_table(dq, M), assertion(is_dict(M)), man_texte(M, T0), string_lower(T0, T),
+    assertion(regle_positive_absente_dite(M, T)),
+    assertion(\+ sub_string(T, _, _, _, "classes_sujet_d12d16.json")).
+test(contre_exemple_le_manifeste_avec_l_option_ne_dit_pas_qu_aucune_regle_ne_s_applique) :-
+    man_table(dq_sujet, M), man_texte(M, T0), string_lower(T0, T), assertion(\+ regle_positive_absente_dite(M, T)).
+test(un_fichier_de_classes_de_sujet_absent_ou_illisible_est_refuse_sans_repli_silencieux) :-
+    sources(dq, Icon, Extrait),
+    sous_espace(d14_absent, D1), directory_file_path(D1, 'absent.json', Abs),
+    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Extrait, '--sortie', D1, '--classes-sujet', Abs], [], E1, _, _),
+    assertion(integer(E1)), assertion(E1 \== 0),
+    directory_file_path(D1, 'table_sujets.pl', T1), assertion(\+ exists_file(T1)),
+    sous_espace(d14_illisible, D2), directory_file_path(D2, 'mauvais.json', Mauvais), ecrire_lignes(Mauvais, ["ceci n'est pas du JSON"]),
+    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Extrait, '--sortie', D2, '--classes-sujet', Mauvais], [], E2, _, _),
+    assertion(integer(E2)), assertion(E2 \== 0),
+    directory_file_path(D2, 'table_sujets.pl', T2), assertion(\+ exists_file(T2)).
+
+:- end_tests(ter_d14).
+
+regle_positive_absente_dite(M, T) :-
+    (   member(Ph, ["aucune règle positive", "aucune regle positive", "sans règle positive", "sans regle positive",
+                    "pas de règle positive", "pas de regle positive"]),
+        sub_string(T, _, _, _, Ph)
+    ->  true
+    ;   sous_terme(M, X), is_dict(X), get_dict(K, X, null), sub_atom(K, _, _, _, classes_sujet)
+    ).
+
+% ------------------------------------------------------------------------------------------------------------------
+:- begin_tests(ter_d15).
+
+% D15 : `act` n'est plus une abréviation de référence ; `acts`, `ac` et les formes françaises restent (Pentecôte : Ac 2 -> 73C21)
+test(othello_act_2_ne_donne_ni_declare_ni_ambigu_par_reference) :-
+    forall(member(Nom, [d15_act_fr, d15_act_en, d15_act_maj, d15_act_sujet]),
+           ( dq(dq, Nom, D), classe(D, C), assertion(Nom-C == Nom-non_resolu), notations_de(D, Ns), assertion(Nom-Ns == Nom-[]),
+             statut_texte(D, T), assertion(\+ sub_string(T, _, _, _, "reference")) )).
+test(act_2_nu_en_sujet_n_est_pas_une_reference) :-
+    dq_non_resolu(dq, d15_act_nu_sujet).
+test(othello_acts_2_et_les_autres_formes_restent_lues) :-
+    forall(member(Nom, [d15_acts_en, d15_ac_fr, d15_actes_fr]), dq_declare(dq, Nom, ['73C21'])),
+    forall(member(Nom, [d15_acts_en, d15_ac_fr, d15_actes_fr]),
+           ( dq(dq, Nom, D), provenances(D, Ps), assertion(Ps \== []) )).
+test(acts_2_nu_en_sujet_reste_une_reference) :-
+    dq_declare(dq, d15_acts_nu_sujet, ['73C21']).
+% contre-exemple : les autres abréviations ne bougent pas
+test(contre_exemple_gn_reste_une_reference) :-
+    dq_declare(dq, d15_gn, ['71C131']).
+% cas limite : le lot qui contient « Act » est écrit en entier
+test(cas_limite_le_lot_est_ecrit) :-
+    lot_dq(dq, R), assertion(R.exit == 0).
+% propriété (graine fixe 20261220 + 6, ou OEDIPAMAAS_GRAINE + 6) : « act » (toute casse) ne donne jamais un statut de référence ; acts, ac, actes oui,
+% pour tout chapitre dont la table a un épisode, dans `titre` (entre parenthèses) et dans `sujet`
+test(p_d15_act_au_hasard) :-
+    graine(S0), S is S0 + 6, set_random(seed(S)),
+    format(user_error, "ter_d15 propriété : graine ~d (OEDIPAMAAS_GRAINE + 6)~n", [S]),
+    findall(c(I, Lg, Champ, Titre, Sens, Attendu),
+            ( between(1, 40, I), random_member(Lg, [fr, en]), random_member(Nom, ['Othello', 'Hamlet', 'Macbeth', 'King Lear']),
+              random_member(Chap-Attendu, [2-'73C21', 9-'73C41', 13-'11H(BARNABAS)3']),
+              random_member(Ab-Sens, [act-non, 'Act'-non, 'ACT'-non, acts-oui, 'Acts'-oui, ac-oui, 'Ac'-oui, actes-oui, 'Actes'-oui]),
+              random_member(Champ, [titre, sujet]), format(string(Titre), "~w (~w ~d)", [Nom, Ab, Chap]) ), Cas),
+    findall(D, ( member(c(I, Lg, Champ, T, _, _), Cas), format(string(Id), "pd15_~d", [I]), put_dict(Champ, _{id: Id, langue: Lg}, T, D) ), Docs),
+    analyser(Docs, dq, R), assertion(R.exit == 0), assertion(is_list(R.lignes)),
+    forall(member(c(I, _, _, T, Sens, Att), Cas),
+           ( format(string(Id), "pd15_~d", [I]), designations_du(R, Id, Ds), assertion(Ds = [_]), Ds = [D|_],
+             classe(D, C), notations_de(D, Ns),
+             (   Sens == non
+             ->  assertion(T-C == T-non_resolu), assertion(T-Ns == T-[])
+             ;   assertion(T-C == T-declare), assertion(T-Ns == T-[Att]) ) )).
+
+:- end_tests(ter_d15).
+
+% ------------------------------------------------------------------------------------------------------------------
+:- begin_tests(ter_d16).
+
+% une feuille compte les éléments GARDÉS sans P31 si son chemin contient « gard » et une des marques de l'absence de P31 (à ne pas confondre avec le compte
+% des lignes de l'extrait sans classes, qui décrit l'extrait et non la table)
+mots_sans_p31(["sans_p31", "sans p31", "sans_classe", "sans classe", "sans_instance", "sans_type", "sans type", "sansp31"]).
+chemin_gardes_sans_p31(Ch) :- sub_string(Ch, _, _, _, "gard"), mots_sans_p31(Mots), member(Mo, Mots), sub_string(Ch, _, _, _, Mo), !.
+compte_sans_p31(Table, S) :-
+    man_table(Table, M), assertion(is_dict(M)), man_feuilles(M, Fs),
+    findall(V, ( member(Ch-V, Fs), chemin_gardes_sans_p31(Ch) ), Vs), sum_list(Vs, S).
+
+% D16 (R-e) : le manifeste de table compte les éléments gardés sans P31 (sans --classes-sujet). Le dq contient quatre éléments gardés sans P31 : les deux
+% alias d'Antoine (Q9100010, Q9100011 : pas de clé classes), Q9300002 (pas de clé classes) et Q9300003 (classes vide) ; et un sans P31 exclu parce que sa
+% notation est absente de L1 (Q9300009)
+test(le_manifeste_compte_les_elements_gardes_sans_p31) :-
+    compte_sans_p31(dq, S1), compte_sans_p31(dq_sans_deux_sans_p31, S0), D is S1 - S0, assertion(D == 2).
+test(le_manifeste_porte_le_compte_absolu_des_elements_gardes_sans_p31) :-
+    man_table(dq, M), man_feuilles(M, Fs), assertion(( member(Ch-V, Fs), chemin_gardes_sans_p31(Ch), V == 4 )).
+% contre-exemples : un élément avec P31 ne compte pas ; un élément sans P31 exclu (notation absente de L1) ne compte pas
+test(contre_exemple_les_elements_avec_p31_ne_changent_pas_le_compte) :-
+    compte_sans_p31(dq, S1), compte_sans_p31(dq_sans_deux_avec_p31, S0), assertion(S1 == S0).
+test(contre_exemple_un_element_sans_p31_exclu_ne_compte_pas_comme_garde) :-
+    compte_sans_p31(dq, S1), compte_sans_p31(dq_sans_un_absent_de_l1, S0), assertion(S1 == S0).
+
+% D16 (R-c) : un échec ne laisse aucun fichier `.partiel`
+partiels_sous(Dir, Ps) :-
+    findall(F, ( directory_member(Dir, F, [recursive(true)]), file_base_name(F, B), sub_atom(B, _, _, _, partiel) ), Ps).
+% la détection elle-même (contre-exemple du contrôle) : un fichier .partiel déposé est vu
+test(le_controle_voit_un_fichier_partiel) :-
+    sous_espace(d16_controle, D), directory_file_path(D, 'x.partiel', P), ecrire_lignes(P, ["x"]),
+    partiels_sous(D, Ps), assertion(Ps == [P]).
+
+d16_extrait_fautif(Fichier, Variante) :-
+    donnees('extrait_wikidata_d12d16.jsonl', Src), lignes_de(Src, Ls0),
+    (   Variante == json_invalide -> append(Ls0, ["{ceci n'est pas du json"], Ls)
+    ;   Variante == sans_qid -> append(Ls0, ["{\"notation\":\"71B42\",\"langue\":\"fr\",\"libelle\":\"X\",\"type\":\"label\"}"], Ls)
+    ),
+    ecrire_lignes(Fichier, Ls).
+
+test(construire_table_apres_un_echec_ne_laisse_aucun_fichier_partiel) :-
+    forall(member(V, [json_invalide, sans_qid]),
+           ( sous_espace(d16_table, Dir), directory_file_path(Dir, 'in', In), make_directory_path(In),
+             directory_file_path(In, 'extrait.jsonl', E), d16_extrait_fautif(E, V),
+             directory_file_path(Dir, 'sortie', Out), make_directory_path(Out), sources(dq, Icon, _),
+             lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', E, '--sortie', Out], [], Exit, _, _),
+             assertion(V-Exit \== V-0), assertion(integer(Exit)),
+             partiels_sous(Dir, Ps), assertion(V-Ps == V-[]),
+             directory_file_path(Out, 'table_sujets.pl', Tab), assertion(\+ exists_file(Tab)) )).
+test(construire_table_apres_une_option_en_echec_ne_laisse_aucun_fichier_partiel) :-
+    sources(dq, Icon, Extrait), sous_espace(d16_table_opt, Dir), directory_file_path(Dir, 'absent.json', Abs),
+    directory_file_path(Dir, 'sortie', Out), make_directory_path(Out),
+    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Extrait, '--sortie', Out, '--classes-sujet', Abs], [], Exit, _, _),
+    assertion(Exit \== 0), partiels_sous(Dir, Ps), assertion(Ps == []).
+test(construire_table_apres_un_succes_ne_laisse_aucun_fichier_partiel) :-
+    sources(dq, Icon, Extrait), sous_espace(d16_table_ok, Dir), directory_file_path(Dir, 'sortie', Out), make_directory_path(Out),
+    lancer('oedipamaas/sujets/construire_table.pl', ['--iconclass', Icon, '--wikidata', Extrait, '--sortie', Out], [], Exit, _, _),
+    assertion(Exit == 0), directory_file_path(Out, 'table_sujets.pl', Tab), assertion(exists_file(Tab)),
+    partiels_sous(Dir, Ps), assertion(Ps == []).
+
+d16_lot_canal(Variante, Dir, E, S) :-
+    sous_espace(d16_canal, Dir), directory_file_path(Dir, 'entree.jsonl', E), directory_file_path(Dir, 'sortie.jsonl', S),
+    Ls0 = ["{\"id\":\"a\",\"langue\":\"fr\",\"titre\":\"La Tour de Babel\"}", "{\"id\":\"b\",\"langue\":\"fr\",\"titre\":\"Le Sacrifice d'Isaac\"}",
+           "{\"id\":\"c\",\"langue\":\"fr\",\"titre\":\"Saint Paul (Ac 9)\"}"],
+    (   Variante == json_invalide -> append(Ls0, ["{ceci n'est pas du json"], Ls)
+    ;   Variante == sans_id -> append(Ls0, ["{\"langue\":\"fr\",\"titre\":\"Paysage\"}"], Ls)
+    ;   Variante == ok -> Ls = Ls0
+    ),
+    ecrire_lignes(E, Ls).
+
+test(commande_sujets_apres_un_echec_ne_laisse_aucun_fichier_partiel) :-
+    table_dir(dq, TD),
+    forall(member(V, [json_invalide, sans_id]),
+           ( d16_lot_canal(V, Dir, E, S), canal(E, S, TD, Exit, _, _),
+             assertion(V-Exit == V-2), partiels_sous(Dir, Ps), assertion(V-Ps == V-[]),
+             atom_concat(S, '.manifeste.json', M), assertion(\+ exists_file(S)), assertion(\+ exists_file(M)) )).
+test(commande_sujets_apres_une_sortie_egale_a_l_entree_ne_laisse_aucun_fichier_partiel) :-
+    table_dir(dq, TD), d16_lot_canal(ok, Dir, E, _), canal(E, E, TD, Exit, _, _), assertion(Exit == 2),
+    partiels_sous(Dir, Ps), assertion(Ps == []).
+test(commande_sujets_apres_un_succes_ne_laisse_aucun_fichier_partiel) :-
+    table_dir(dq, TD), d16_lot_canal(ok, Dir, E, S), canal(E, S, TD, Exit, _, _), assertion(Exit == 0), assertion(exists_file(S)),
+    partiels_sous(Dir, Ps), assertion(Ps == []).
+
+d16_correspondances(Variante, Dir, Exit) :-
+    donnees('figure_s5.jsonl', F0), donnees('sujets_s5.jsonl', S0),
+    sous_espace(d16_corr, Dir), directory_file_path(Dir, 'f.jsonl', F), directory_file_path(Dir, 's.jsonl', S), directory_file_path(Dir, 'c.out', C),
+    lignes_de(F0, FLs), lignes_de(S0, SLs),
+    (   Variante == figure_fautive -> append(FLs, ["{ceci n'est pas du json"], FLs1), SLs1 = SLs
+    ;   Variante == sujets_fautifs -> FLs1 = FLs, append(SLs, ["{ceci n'est pas du json"], SLs1)
+    ;   Variante == sans_document_commun -> FLs1 = FLs, ligne_sujets("docZ", ['71C131'], L), ecrire_jsonl(S, [L]), SLs1 = a_ne_pas_reecrire
+    ;   Variante == ok -> FLs1 = FLs, SLs1 = SLs
+    ;   Variante == sortie_egale_a_une_entree -> FLs1 = FLs, SLs1 = SLs
+    ),
+    ecrire_lignes(F, FLs1), ( SLs1 == a_ne_pas_reecrire -> true ; ecrire_lignes(S, SLs1) ),
+    (   Variante == sortie_egale_a_une_entree -> Sortie = S ; Sortie = C ),
+    lancer('oedipamaas/sujets/correspondances.pl', ['--figure', F, '--sujets', S, '--sortie', Sortie], [], Exit, _, _).
+
+test(correspondances_apres_un_echec_ne_laisse_aucun_fichier_partiel) :-
+    forall(member(V, [figure_fautive, sujets_fautifs, sans_document_commun, sortie_egale_a_une_entree]),
+           ( d16_correspondances(V, Dir, Exit), assertion(V-Exit \== V-0), assertion(integer(Exit)),
+             partiels_sous(Dir, Ps), assertion(V-Ps == V-[]) )).
+test(correspondances_apres_un_echec_n_ecrit_pas_la_sortie) :-
+    forall(member(V, [figure_fautive, sujets_fautifs, sans_document_commun]),
+           ( d16_correspondances(V, Dir, _), directory_file_path(Dir, 'c.out', C), atom_concat(C, '.manifeste.json', CM),
+             ( exists_file(C) -> assertion(V-sortie_ecrite == V-aucune_sortie) ; true ),
+             ( exists_file(CM) -> assertion(V-manifeste_ecrit == V-aucun_manifeste) ; true ) )).
+test(correspondances_apres_un_succes_ne_laisse_aucun_fichier_partiel) :-
+    d16_correspondances(ok, Dir, Exit), assertion(Exit == 0),
+    directory_file_path(Dir, 'c.out', C), assertion(exists_file(C)),
+    partiels_sous(Dir, Ps), assertion(Ps == []).
+
+:- end_tests(ter_d16).
