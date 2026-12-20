@@ -1,9 +1,17 @@
-# Banc comparatif du codage libre : Oedipamaas et des approches simples (protocole, version 0.1)
+# Banc comparatif du codage libre : Oedipamaas et des approches simples (protocole, version 0.2)
 
 Document de l'orchestrateur, du 20/12. **Aucune mesure n'est faite ici.** Le protocole, les courbes à produire et les
 critères de qualification sont écrits **avant** toute exécution des lignes de base, tout tirage et toute annotation. Ils
 ne se modifieront pas d'après les résultats. Un écart de mise en œuvre sera consigné au journal de la campagne, avec sa
 raison, sans effacer cette version.
+
+**Version 0.2 (20/12, soir), avant toute mesure.** Recentrage de la propriétaire du 20/12 (message « Recentrage
+scientifique et nouvelle politique d'intégration », § 1 à 3) : Oedipamaas ne concurrence pas les modèles neuronaux sur
+la classification de textes ; les comparaisons servent à **isoler l'apport du raisonnement**, et les comparaisons
+lexicales simples sont les comparaisons principales ; le codage direct par LLM est facultatif et secondaire, sans chantier
+coûteux (il sort du programme, § 2.6) ; R7 n'est plus une condition de qualification (§ 7.2) ; les performances
+computationnelles du moteur se mesurent pour elles-mêmes (§ 4.8). La version 0.1 reste lisible dans l'historique de la
+branche ; aucune mesure n'avait été faite.
 
 Demande de la propriétaire : message du 20/12, § 10 (inscrit au registre, section XIV, par le fil d'intégration ; ce
 document n'y ajoute rien). Cadre repris : § 1 (les cinq fidélités à distinguer), § 5 (intervalles non dégénérés, gains
@@ -19,10 +27,16 @@ primaires le 20/12) ; profil des familles de la campagne c5 (§ 6.2, fichiers ho
 
 ## 0. Ce que le banc doit établir, et ce qu'il ne doit pas faire
 
+**L'objet.** Le projet est la formalisation des définitions d'Iconclass, leur interprétation logique et la détermination
+des conditions sous lesquelles un texte les satisfait. La valeur attendue du moteur est le caractère explicite,
+inspectable, reproductible et modifiable de ses connaissances et de ses raisonnements, son abstention, et des annotations
+justifiées à faible coût de calcul, sans GPU. Le banc **n'est pas une compétition de performances brutes** : il mesure ce
+que le raisonnement ajoute à un appui lexical sans raisonnement, et ce que coûte, en calcul, une annotation justifiée.
+
 **Les questions**, dans l'ordre de leur importance pour la production de données d'entraînement :
 
-- **Q1 (apport à couverture égale).** À nombre égal de codes émis par texte, Oedipamaas est-il plus précis qu'une approche
-  simple ? À précision égale, produit-il plus de codes justes ?
+- **Q1 (apport du raisonnement à couverture égale).** À nombre égal de codes émis par texte, Oedipamaas est-il plus précis
+  qu'un appui lexical sans raisonnement (L0, L1) ? À précision égale, produit-il plus de codes justes ?
 - **Q2 (valeur de la qualification).** Les statuts, les usages et les filtres du moteur séparent-ils les codes justes des
   faux mieux qu'un score de similarité ? Autrement dit : le moteur sait-il quand il a raison ?
 - **Q3 (sûreté).** Sur les négations, les absences, les variantes et les textes négatifs, combien de codes faux chaque
@@ -32,6 +46,8 @@ primaires le 20/12) ; profil des familles de la campagne c5 (§ 6.2, fichiers ho
   et un coût compatibles avec la production de données d'entraînement ?
 - **Q6 (omissions).** Quels codes justes le moteur manque-t-il, et à quelle étape (compilation, K, lecteur, noyau,
   sélection) ?
+- **Q7 (coût de calcul).** Combien coûte, en temps CPU, en mémoire et en débit, une annotation justifiée, puis une
+  annotation exploitable, et quelle part de ce coût revient à la compilation, au lecteur, au noyau et à la sélection ?
 
 **Les interdits :**
 
@@ -43,11 +59,12 @@ primaires le 20/12) ; profil des familles de la campagne c5 (§ 6.2, fichiers ho
   banc de **développement**. La qualification renforcée (§ 7) se mesure plus tard, sur un jeu indépendant, une seule fois.
 - Le résultat d'une ligne de base sur une famille est **un signal sur la représentation de cette famille**, non une raison
   d'adopter la ligne de base (`QUALIFICATION_SEMANTIQUE.md`, § 5). Le banc mesure ce que le raisonnement formel apporte ;
-  il ne cherche pas un remplaçant.
+  il ne cherche pas un remplaçant. **Une famille fiable ne devient pas invalide parce qu'un autre système fait mieux**
+  (§ 7.2).
 
 **Les cinq fidélités du § 1.** Le banc mesure directement la **pertinence empirique** des codes (juste ou faux, pour
 tous les systèmes) et leur **exploitabilité** pour l'entraînement (§ 7). Les trois autres fidélités ne valent que pour le
-moteur ; elles servent à **attribuer** ses erreurs et ses omissions (§ 5.6) : fidélité de la compilation au libellé et à
+moteur ; elles servent à **attribuer** ses erreurs et ses omissions (§ 4.7) : fidélité de la compilation au libellé et à
 la notation contextualisée (étape compilation), fidélité de la représentation du texte (étape lecteur), validité formelle
 de la conclusion (étape noyau, qui n'est pas mise en cause par un code faux si les prémisses sont fausses). Un code juste
 pour une mauvaise raison est compté juste en pertinence et signalé en traçabilité (Q4).
@@ -84,6 +101,11 @@ strate « délai », rapportée séparément.
 Tous les systèmes rendent le même format : une ligne JSONL par (texte, notation) avec `systeme`, `version`, `score`
 (réel, plus grand = plus sûr), `rang` dans le texte, et pour le moteur ses champs de statut et d'usage. Un même univers de
 notations est imposé (§ 2.7).
+
+**Comparaisons principales et secondaires.** Les comparaisons principales opposent le moteur aux approches lexicales sans
+raisonnement, L0 et L1, et aux hybrides construits sur L1 : elles isolent l'apport du raisonnement à appui lexical
+comparable. L2 et L3 (recherche dense, reclasseur) sont **secondaires et facultatives** : exécutées si le lot 2 est fait,
+rapportées en analyse descriptive, hors des comparaisons préinscrites. L4 sort du programme.
 
 ### 2.1 O : Oedipamaas
 
@@ -126,41 +148,38 @@ Similarité cosinus entre le texte et la notation (libellé avec le chemin de se
 Modèle principal : **multilingual-e5-large** (MIT) ; analyse de sensibilité : **BGE-M3** (MIT). Préfixes d'usage du
 modèle (`query:` / `passage:` pour E5). Révision exacte des poids (empreinte du dépôt du modèle) consignée. Exécution CPU.
 Pourquoi ces deux : licence permissive vérifiée, français et anglais, usage documenté en recherche
-(`ETUDE_LIGNES_DE_BASE_2012.md`, § 1).
+(`ETUDE_LIGNES_DE_BASE_2012.md`, § 1). **Secondaire et facultative.**
 
 ### 2.5 L3 : classement contextuel
 
 Les 100 premières notations de L1b et de L2 fusionnées par rang réciproque (RRF, k = 60), puis reclassées par un
-reclasseur croisé multilingue : **bge-reranker-v2-m3** (Apache 2.0). Le texte entier est le contexte. L3 est la meilleure
-approche simple sans structure du banc.
+reclasseur croisé multilingue : **bge-reranker-v2-m3** (Apache 2.0). Le texte entier est le contexte. **Secondaire et facultative** : L3 situe le
+moteur par rapport à un classement neuronal, sans entrer dans les comparaisons préinscrites ni dans les critères.
 
-### 2.6 L4 : codage direct par LLM hors ligne (facultatif, soumis à la question QC-2)
+### 2.6 L4 : codage direct par LLM (hors programme)
 
-Un LLM à poids ouverts sous Apache 2.0, exécuté **localement** (Mistral Small 3.2 ou Qwen3.5 de taille comparable, choisi
-avant mesure), reçoit le texte et les 50 premières notations de L3 avec leurs libellés, et rend les notations qu'il juge
-justifiées, avec un score déclaré. Sortie contrôlée contre l'univers ; une notation inventée est comptée comme erreur de
-format, pas comme code. Température 0, consigne figée et publiée. Variante sans liste (génération libre de notations) :
-seulement en analyse secondaire, à cause des notations inventées.
-
-**Deux risques déclarés.** (a) Les annotateurs du banc sont des agents fondés sur un LLM : ils pourraient être plus
-indulgents envers des codes produits par un LLM. Le contrôle est au § 4.4. (b) Un service distant (par exemple une API)
-ferait sortir les textes de l'environnement : **exclu** sans décision de la propriétaire, à cause des licences des textes
-(Joconde) et du coût.
+La comparaison avec un LLM est facultative et secondaire ; aucun chantier spécifique n'est engagé (recentrage du 20/12,
+§ 2). Si elle se fait un jour, ce sera un LLM local à poids ouverts sous licence permissive, en évaluation seulement,
+jamais par un service distant qui ferait sortir des textes sous droits. Deux risques restent déclarés pour ce cas : la
+possible indulgence des annotateurs agents envers des codes produits par un LLM (§ 3.5), et la tentation d'en faire une
+compétition, que l'objet du banc exclut (§ 0). Licences des modèles candidats : `ETUDE_LIGNES_DE_BASE_2012.md`, § 3.
 
 ### 2.7 Les hybrides, qui isolent l'apport du raisonnement
 
 | hybride | définition | ce qu'il isole |
 |---|---|---|
-| H1 | les codes de L3, restreints à ceux que le moteur conclut (O-tout) | le moteur comme filtre d'admissibilité : à classement égal, que retire le raisonnement ? |
-| H2 | les codes de O-tout, ordonnés par le score de L3 | le classement : la surgénération du moteur se corrige-t-elle par un simple classement ? |
-| H3 | les codes de L3, restreints aux notations que K sait compiler | la couverture de la compilation, sans le raisonnement par texte |
+| H1 | les codes de L1b, restreints à ceux que le moteur conclut (O-tout) | le moteur comme filtre d'admissibilité : à classement lexical égal, que retire le raisonnement ? |
+| H2 | les codes de O-tout, ordonnés par le score de L1b | le classement : la surgénération du moteur se corrige-t-elle par un simple classement lexical ? |
+| H3 | les codes de L1b, restreints aux notations que K sait compiler | la couverture de la compilation, sans le raisonnement par texte |
+
+Si le lot 2 est fait, les mêmes hybrides sont recalculés sur L3, en analyse secondaire.
 
 **L'univers des notations.** Deux univers, rapportés tous les deux :
 - **U-K** : les notations pour lesquelles K a une requête compilée. Toutes les comparaisons de Q1 à Q4 se font dans U-K,
   pour que l'écart ne tienne pas à la couverture de la compilation.
 - **U-tout** : toutes les notations Iconclass de la version des données employée, sauf les clés (`+`) et les notations à
   texte libre entre parenthèses, que seules les lignes de base pourraient proposer sans contrôle. Les codes de U-tout hors
-  U-K sont des **omissions de compilation** du moteur (§ 5.6).
+  U-K sont des **omissions de compilation** du moteur (§ 4.7).
 
 ## 3. La référence
 
@@ -217,8 +236,8 @@ règle CAH.Q10.
 
 La strate « système d'origine » est une variable du tirage humain : chaque système (et chaque hybride) a au moins
 10 éléments contre-annotés par langue. On rapporte le taux de désaccord agent–humain **par système d'origine**. Un écart
-dont l'intervalle exclut zéro entre L4 et les autres systèmes est un biais déclaré ; il est rapporté avec les résultats
-de L4, qui deviennent alors descriptifs.
+dont l'intervalle exclut zéro entre deux systèmes est un biais déclaré ; les comparaisons qui touchent ces systèmes
+deviennent descriptives.
 
 ## 4. Les mesures
 
@@ -254,15 +273,16 @@ direct, appui par relation lexicale, sans appui lexical ; pour le moteur seuleme
 
 Au plus huit comparaisons principales, correction de Holm :
 
-1. ΔP entre O-c et L3 **au même N** (le seuil de L3 qui donne le N de O-c dans chaque texte, en moyenne) ; par langue ;
-2. ΔP entre O-rang et L3 au même N ; par langue ;
-3. ΔJ entre O (meilleure vue déclarée avant mesure : O-c en français, O-rang en anglais, d'après c5) et L3 **à la même
+1. ΔP entre O-c et L0 **au même N** (le seuil de L0 qui donne le N de O-c, en moyenne par texte) : à appui lexical
+   direct comparable, ce que la vérification de la définition ajoute ; par langue ;
+2. ΔP entre O-rang et L1b au même N ; par langue ;
+3. ΔJ entre O (meilleure vue déclarée avant mesure : O-c en français, O-rang en anglais, d'après c5) et L1b **à la même
    précision** ;
-4. ΔP entre H1 et L3 au même N (apport du moteur comme filtre) ;
-5. ΔP entre H2 et O-tout au même N (apport d'un classement au moteur) ;
-6. **Q2, séparation** : aire sous la courbe ROC du score ordinal du moteur contre celle du score de L3, sur les mêmes
+4. ΔP entre H1 et L1b au même N (apport du moteur comme filtre) ;
+5. ΔP entre H2 et O-tout au même N (apport d'un classement lexical au moteur) ;
+6. **Q2, séparation** : aire sous la courbe ROC du score ordinal du moteur contre celle du score de L1b, sur les mêmes
    couples jugés ;
-7. **Q3, sûreté** : taux de codes faux sur les entités niées, absentes ou modalisées (§ 4.5), O-c contre L3 ;
+7. **Q3, sûreté** : taux de codes faux sur les entités niées, absentes ou modalisées (§ 4.5), O-c contre L0 ;
 8. **Q4, traçabilité** : part des justes du moteur dont la preuve donne la bonne raison (§ 4.6).
 
 Intervalles : bootstrap stratifié par texte (10 000 tirages, graine 20261220). **Dans une strate sans juste observé**, le
@@ -273,8 +293,8 @@ demande).
 
 ### 4.4 Le coût de production
 
-- **Calcul** : temps CPU par texte (médiane, 95e centile), mémoire, sur un matériel décrit ; coût unique de construction
-  (K, index BM25, plongements des notations).
+- **Calcul** : pour le moteur, les grandeurs du § 4.8 ; pour les lignes de base, temps CPU par texte et coût unique de
+  construction (index BM25, et plongements si le lot 2 est fait), sur le même matériel.
 - **Vérification humaine** : si un lot de production exige une vérification humaine pour atteindre la précision visée, son
   coût est le nombre de codes à lire par code juste gardé (1/P) fois la durée moyenne d'un jugement mesurée dans le pilote
   humain (CAH). On rapporte **le coût par 1 000 codes justes**, avec et sans vérification.
@@ -312,6 +332,38 @@ range l'omission dans la **première** étape qui la cause, dans cet ordre :
 Les cas que l'outil ne sait pas ranger sont comptés « non attribués », jamais répartis. Les codes justes des lignes de base
 absents du moteur sont rangés de la même manière : ils disent ce que les approches simples trouvent et que le moteur
 manque.
+
+### 4.8 Les performances computationnelles du moteur (Q7)
+
+Mesurées **pour elles-mêmes**, indépendamment de toute comparaison : la capacité à traiter des corpus patrimoniaux
+massifs sans GPU est un objectif du projet (recentrage du 20/12, § 3). Elles ne demandent aucune annotation et peuvent
+commencer dès le lot 3.
+
+**Matériel et conditions.** CPU seulement ; machine décrite (modèle de processeur, nombre de cœurs, mémoire, système,
+version de SWI-Prolog) ; pas d'autre charge ; trois répétitions, la médiane rapportée avec l'étendue. Les mesures dans un
+conteneur partagé sont marquées comme telles.
+
+**Grandeurs.**
+
+| grandeur | définition |
+|---|---|
+| temps par document | temps CPU et temps de mur par texte : médiane, 95e centile, maximum ; par langue et par genre ; textes interrompus par le délai comptés à part |
+| débit en lot | textes par heure et par cœur, puis par machine, en traitement JSONL par lots |
+| mémoire | pic de mémoire résidente par processus ; mémoire au repos après chargement de K et de la base |
+| coût de compilation initiale | temps et mémoire de construction de K, de `definitions_index`, de `requetes_index` et des `.qlf`, une fois par version ; taille des fichiers produits |
+| coût par étape | temps CPU du **lecteur** (analyse et représentation du texte, analyseur externe compté à part), du **noyau** (recherche des preuves et statuts) et de la **sélection** (vues, préférence, sortie), séparément |
+| parallélisation | débit avec 1, 2, 4, 8 processus (ou le maximum de la machine) ; efficacité = débit / (débit à 1 × processus) ; identité des sorties entre série et parallèle (I9) |
+| indexation et cache | effet, sur le temps par document, de l'index des requêtes (`requetes_index` chargé ou non), des `.qlf` contre les sources, et de la tabulation ou des caches existants : chaque option activée puis désactivée, une à la fois, sur les mêmes textes |
+| rendement | **annotations justifiées produites par heure CPU** (codes conclus avec preuve) et **annotations exploitables par heure CPU** ; puis justes estimées par heure CPU, avec la précision du § 4.1 |
+| coût par millier | heures CPU et coût estimé (au tarif d'une machine CPU de référence, cité avec sa date) **par 1 000 annotations exploitables**, et par 1 000 annotations justes estimées dans chaque vue |
+
+**Instrumentation.** Le découpage par étape demande des points de mesure dans le moteur (temps CPU et inférences au début
+et à la fin de chaque étape, écrits dans un champ de trace optionnel). Ils ne doivent changer ni l'ensemble des codes, ni
+les statuts, ni les preuves : un test de non-interférence compare les sorties avec et sans instrumentation. Tant que
+l'instrumentation n'existe pas, seul le temps total par document est rapporté, et le découpage est dit manquant.
+
+**Ce qui n'est pas mesuré ici.** Aucune comparaison de vitesse avec un LLM. Les temps des lignes de base sont donnés
+seulement pour situer le coût de l'appui lexical seul.
 
 ## 5. Ce qui est rapporté dans tous les cas
 
@@ -393,9 +445,13 @@ Une famille est qualifiée pour la production dans une langue et un genre si **t
 | R4 | **traçabilité** | au moins **90 %** des justes échantillonnés ont une preuve « bonne raison » (borne inférieure ≥ 0,80) |
 | R5 | **contrôle humain** | règle CAH.Q10 non déclenchée sur la famille (borne basse à 95 % du taux d'erreur des accords d'agents ≤ 5 %) ; intervalles publiés dans tous les cas |
 | R6 | **volume utile** | au moins **20 codes justes par 1 000 descriptions** du genre visé ; sinon la famille est qualifiable mais non prioritaire |
-| R7 | **non-domination** | aucune ligne de base n'a, au même nombre de codes, une précision supérieure dont l'intervalle de différence exclut zéro ; si c'est le cas, la qualification est suspendue et un diagnostic de la famille ouvert |
 | R8 | **exploitabilité** | les codes versés sont exploitables au sens du moteur, ou la vue retenue est explicitement déclarée comme exception par la propriétaire ; aucun code dont la certification dépend d'un alias réfuté (C_E, QB5-1) |
 | R9 | **reproductibilité** | état du moteur, K, ressources et modèles archivés avec empreintes ; restauration vérifiée dans un environnement distinct (§ 8) |
+
+**R7, retiré** (recentrage du 20/12, § 2). La version 0.1 suspendait la qualification d'une famille dominée par une ligne
+de base. Ce n'est plus une condition : une famille d'annotations fiable ne devient pas invalide parce qu'un autre système
+obtient de meilleures performances. La comparaison reste **rapportée** par famille, comme diagnostic de la représentation
+de la famille. La numérotation des autres critères est conservée.
 
 Calcul indicatif pour R1 : avec 150 codes jugés, la borne unilatérale de Clopper-Pearson atteint 0,95 avec au plus
 **2** erreurs (0,959 ; 3 erreurs donnent 0,949) ; avec 300 codes, avec au plus **8** (0,952). Le seuil de 0,95 suit le critère de réception du cahier
@@ -427,12 +483,13 @@ fait l'objet d'un compte rendu, pas d'un seuil). Le rang d'une notation ne sert 
 
 ### 9.1 Le langage (justification écrite avant l'implémentation, `ARCHITECTURE_LANGAGES.md` § 5)
 
-- **L0 à L4, hybrides, mise en commun, mesures** : Python, dans un dossier d'outils expérimentaux séparé
+- **L0 à L3, hybrides, mise en commun, mesures** : Python, dans un dossier d'outils expérimentaux séparé
   (`outils/comparaisons/`). Justification : expérimentation et mesure (catégorie admise), **indépendance** des lignes de
   base envers le moteur (elles ne doivent partager aucun code de raisonnement avec lui), et dépendance à des bibliothèques
-  d'inférence neuronale (plongements, reclasseurs, LLM locaux) qui n'existent pas en Prolog. Le moteur ne dépend d'aucun de
+  d'inférence neuronale (plongements, reclasseurs) qui n'existent pas en Prolog, pour le lot 2 facultatif. Le moteur ne dépend d'aucun de
   ces outils.
-- **Score ordinal du moteur, attribution des omissions (§ 4.7), univers U-K** : Prolog. Ces outils lisent les traces, les
+- **Score ordinal du moteur, attribution des omissions (§ 4.7), univers U-K, instrumentation par étape (§ 4.8)** :
+  Prolog. Ces outils lisent les traces, les
   requêtes compilées et K ; ils relèvent des interfaces natives du moteur.
 
 ### 9.2 Les lots
@@ -441,16 +498,17 @@ fait l'objet d'un compte rendu, pas d'un seuil). Le rang d'une notation ne sert 
 |---|---|---|---|
 | 0 | ce protocole | — | orchestrateur |
 | 1 | format commun de sortie ; L0 et L1 ; univers U-tout ; tests d'après le § 2 | — | python-engineer, test-engineer |
-| 2 | L2 et L3 (poids téléchargés, empreintes) | lot 1 ; accès réseau aux dépôts de modèles | python-engineer |
+| 2 | **facultatif** : L2 et L3 (poids téléchargés, empreintes) | lot 1 ; accès réseau aux dépôts de modèles | python-engineer |
 | 3 | exécution de O sur T-c5 (300 s et 3 600 s) ; score ordinal ; U-K | — | prolog-engineer |
+| 3b | instrumentation par étape et test de non-interférence ; mesures computationnelles du § 4.8 | lot 3 pour les textes | prolog-engineer, test-engineer, revue ciblée (noyau) |
 | 4 | outil d'attribution des omissions | lot 3 | prolog-engineer, revue ciblée |
 | 5 | pool, tirage, feuilles, pilote d'annotation (T-c5) | lots 1 à 3 | python-engineer, semantic-annotator ×2, semantic-auditor |
 | 6 | T-réel : tirage après la liste d'empreintes de la qualification | SEL.Q4 | data-operator |
 | 7 | campagne principale, référence ouverte, sûreté, traçabilité, contre-annotation humaine | lot 5 | annotateurs, CAH |
 | 8 | mesures, courbes, rapport | lot 7 | python-engineer, code-reviewer |
-| L4 | codage direct par LLM local | QC-2 | python-engineer |
 
-Les lots 1, 3 et 4 n'attendent aucun arbitrage et peuvent commencer.
+Les lots 1, 3, 3b et 4 n'attendent aucun arbitrage et peuvent commencer. Le lot 2 se fait seulement s'il reste
+peu coûteux ; il n'est pas une condition du rapport.
 
 ## 10. Fichiers de ce document
 
@@ -466,12 +524,11 @@ Les lots 1, 3 et 4 n'attendent aucun arbitrage et peuvent commencer.
 
 Seules celles qui changent une garantie, engagent une dépense ou demandent une décision :
 
-- **QC-1 (seuils de la qualification renforcée, § 7.2).** Les seuils proposés (R1 : borne ≥ 0,95 sur au moins 150 codes, soit au plus 2 erreurs sur 150 ; R3 :
+- **QC-1 (seuils de la qualification renforcée, § 7.2, R7 retiré).** Les seuils proposés (R1 : borne ≥ 0,95 sur au moins 150 codes, soit au plus 2 erreurs sur 150 ; R3 :
   2 faux pour 100 textes ; R4 : 90 % ; R6 : 20 justes pour 1 000 descriptions) conviennent-ils, ou faut-il les durcir ou les
   assouplir ? Ils doivent être fixés avant la mesure sur le jeu indépendant ; ils ne bloquent pas le banc de développement.
-- **QC-2 (codage direct par LLM, § 2.6).** (a) LLM local à poids ouverts sous Apache 2.0, sur CPU ou sur une machine à GPU
-  louée (dépense à chiffrer) ; (b) pas de LLM, le banc s'arrête à L3 ; (c) un service distant, exclu par défaut à cause des
-  licences des textes. Proposition : (a) si une machine adaptée est disponible, sinon (b).
+- **QC-2 (codage direct par LLM)** : **tranchée** le 20/12 par le recentrage : facultatif et secondaire, aucun chantier
+  coûteux ; L4 sort du programme (§ 2.6).
 - **QC-3 (ICARUS, volume potentiel).** Le jeu ICARUS (Zenodo, CC BY 4.0 au niveau de l'enregistrement, titres et notations
   Iconclass de 19 collections) pourrait estimer la fréquence réelle des familles (critère V) hors de nos textes. La licence
   des métadonnées de chaque collection n'est pas vérifiée. Proposition : l'employer seulement pour des fréquences agrégées
