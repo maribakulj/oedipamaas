@@ -1,0 +1,14 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/1.1 206 Partial Content
+Content-Type: text/csv
+ETag: "87bd83cfec6b0699fda3b39a6fae74e1"
+x-amz-version-id: 1797390040.665003
+Last-Modified: Wed, 16 Dec 2026 03:01:56 GMT
+Content-Length: 322313844
+Accept-Ranges: bytes
+Content-Range: bytes 938520032-1260833875/1260833876
+x-amz-id-2: txd4ef9e4d745040389d226-006b26f8ea
+x-amz-request-id: txd4ef9e4d745040389d226-006b26f8ea
+Date: Sat, 19 Dec 2026 21:36:43 GMT
+

@@ -1,0 +1,5 @@
+Essai 1 du 20/12/2026, abandonné : l'extraction des textes alternatifs d'AIC avait gardé 22 281 textes sur 23 617 (94 %) qui sont un gabarit généré à partir du champ « medium »
+(« A work made of … »), non une description de ce que l'image montre. Constaté en lisant un échantillon du réservoir tiré (7 textes par source, ordre de hachage), puis mesuré sur tout le corpus.
+Règle ajoutée dans extraire_corpus_2012.py : ces textes sont exclus (comptés dans le rapport). Cet essai est gardé pour mémoire ; il n'alimente aucun réservoir. Un essai 1 du tirage (reservoir_v2_essai1_abandonne) a été fait sur ce corpus.
+Le tirage a aussi été corrigé en cours de route : (1) pool = tout l'éligible pour les sources rares du 20/12 (le préfixe du rang excluait presque tous les détenteurs tiers de Palissy) ;
+(2) plafond de strate par (établissement × région) ; (3) bornes par détenteur pour Palissy. Aucun de ces réglages ne dépend du contenu des textes.

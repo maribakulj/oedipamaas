@@ -1,0 +1,70 @@
+chemin	taille	sha256	statut	role	motif	licence
+CONDITIONS_ANNOTATEUR.md	15208	6e92acfd1afbe4d5b64a7ecb42eb02424992e469240a91333c134bbb7ac15a55	PUB	consignes	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+JOURNAL.md	24878	fcb3da2f30f89c5fab4392b4ed1bc8063b6dd8971e97a7f4b33f1577cacfa6cd	PRIV	consignes	étiquettes et jugements	-
+LISEZMOI.md	12001	e50a2bf98fded6f5efb83e4b5981a10665122396f3b2bc69e9727dc420d59051	PUB	consignes	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+PROTOCOLE_ANALYSE.md	19222	8f3fbfee0d60b17a96a6d68dd5130513755635c01d552e88b0e212e93dcdc4f2	PUB	consignes	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+SHA256SUMS	6203	5e2f6a7c8bc6c7455462587d853922326ebaccb1df84eb08ba5edcf42f88753d	PUB	consignes	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+cle/c5_attente_texte.tsv	53	1ec47bf1992c5773ead03f5d91c641a45e3fbb1d462d96c5e9969d3fc2436210	PRIV	adjudications	étiquettes et jugements	-
+cle/c5_cle_pilote.tsv	1949	8f12f39f1c2a3243bcf6fb06913781d086fa05953505307f66ffe7c1356a914b	PRIV	adjudications	étiquettes et jugements	-
+cle/c5_cle_tirage.tsv	15594	e9d557f56748d79f0dc6a5012faf655a974b868711acd64e25250091890543be	PRIV	adjudications	étiquettes et jugements	-
+cle/p1_attente_texte.tsv	126	6403bd6c29e63387e92dc5873077f162babef2058c854421f2d5baa6fbe32a28	PRIV	adjudications	étiquettes et jugements	-
+cle/p1_cle_pilote.tsv	1364	f072bf32324e385b8d5a1977773f2c73f28492051ccbf1587e46a5ab24da74d4	PRIV	adjudications	étiquettes et jugements	-
+cle/p1_cle_tirage.tsv	29941	15a59baa51afa152a98ff4b34c95d32e9d1fcec10ef9d25b227a7a229ba96860	PRIV	adjudications	étiquettes et jugements	-
+consignes/CONSIGNE_C5.md	5823	c77fc23c41432b984ddfd47250c187072343f7d064675880ea37ac57b4d10281	PUB	consignes	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+consignes/CONSIGNE_P1.md	16579	c44ced2120f59b5877f88550f9fdf622ba8d7b70f774aa42ac9f14d849e4bd94	PUB	consignes	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+feuilles/c5/C5_coeur-lot01.tsv	7778	921a3e914ee0a115a28c21b6a792d2fac43bbc1bae9f0c72b2c484a59924f6a0	PRIV	consignes	licence	-
+feuilles/c5/C5_coeur-lot02.tsv	8969	d8feaf127e8dbdd87ca3633e48de4c9a96d31f790c12fc0d9262eb2a116385d8	PRIV	consignes	licence	-
+feuilles/c5/C5_coeur-lot03.tsv	8377	f2551812eb8358954e6b42c03f5ef0e228459549912fadae80bc9c9ab423cfc6	PRIV	consignes	licence	-
+feuilles/c5/C5_extension-lot01.tsv	1470	4a3314cc437fd9446009ac60baa805d47b2f0fc7c57f282436717e9dbad4e40d	PRIV	consignes	licence	-
+feuilles/c5/C5_extension-lot02.tsv	1374	bd23b577dca640dd57eb42e847fa955ff4f9d25bb883a997d43203e9ed7d8cac	PRIV	consignes	licence	-
+feuilles/p1/P1_coeur-lot01.tsv	13153	aa9a1de7ef00f9f27ce0223bb3d47724d7fd1a55a155a8bf59e465de488bea47	PRIV	consignes	licence	-
+feuilles/p1/P1_coeur-lot02.tsv	13188	016b9dcbbaf78630d83c288d598665aa9f0968ac2521d701439293986e492fb9	PRIV	consignes	licence	-
+feuilles/p1/P1_extension-lot01.tsv	7128	b87902b1bc555a348d27b51f66b39598e4e4d65b7db629ece7d69c8dffa0a3bb	PRIV	consignes	licence	-
+feuilles/p1/P1_extension-lot02.tsv	6918	bd94be8fbea0c31261a6729655170f87cc0f4b69c47e34eb0de400d7d9fa0dd5	PRIV	consignes	licence	-
+pilote/C5_pilote.tsv	4192	6419ba064bdee033adf608933d3fe798ca33ce224fc90e71c006c4d38d4eac0a	PRIV	consignes	licence	-
+pilote/P1_pilote.tsv	3510	a23a0884175680e1e9dff1625448807c76019537c46b9068be2e6f45a70d9164	PRIV	consignes	licence	-
+population/c5_contenu.jsonl	200862	32feb2889437a4736d559a1f1f44cff221ee6fba2463fbf2bd9c6f9bc1f0444a	PRIV	population	licence	-
+population/c5_poids_origine.tsv	9012	9dc977513117f309ecb7395bb286658b93640f2cee111d64be513bedbfbd3f27	PRIV	population	étiquettes et jugements	-
+population/c5_population.tsv	36508	4a488bdc4b008efc58d57e5ec80f34715628afcebac627c72ddcbeaa1c2d6e78	PRIV	population	étiquettes et jugements	-
+population/empreintes.json	1490	900ffc404b7092b21275164fb731ff8fb48a950335afc30fb2bd9eb247201671	PRIV	population	étiquettes et jugements	-
+population/p1_contenu.jsonl	333357	8b234253862849cc92b39e33efe9038c8b72f9f9c15f996fb5c7efd838095826	PRIV	population	licence	-
+population/p1_population.tsv	65447	795debc30ac8091ce6465bad3e4cd5112f18f47aba8026ef5bc081433054b980	PRIV	population	étiquettes et jugements	-
+scripts/01_population.py	3766	a1bcd317a6cf104798050340f8e2bbddd48e5b93c9e35eb694e0d9970351464c	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/02_tirage.py	15486	df417ef6c89f9a8a67cd38bddc8159d3180fae6166b48f6531d9e3731be6bfbf	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/03_feuilles.py	2754	09fd3868846c503157ccf1538eccaa094ec5a3e71d019533761b53940716d488	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/04_consignes.py	11526	b24a00a15e0bfa4b22e2e87291d5899bc1eb9ea2720b478a2c201a951d6a6636	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/05_charge.py	11484	4f7c02fabd691ff0024542eea866fa5819e48ea0aa73b6f55adeda2ed489b5e7	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/06_controle.py	18669	fc67ee20ad6e13e852eb24a99fafa72cbe2e5e86d21752bc0cfa727f1efc98e3	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/07_sommes.py	1043	e32232f28ae65b91d6e15dcbfcf9abb6220ccaba28f47ac589766223dcfb1dd1	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/08_feuilles_h2.py	804	9ac950eb9a1ce18fc76ade842017819bbd06ee4ad17f251116ce3668b935566f	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/09_feuilles_h3.py	1018	f748289578ee5b216773fa372c6d463adab666875a156d3c898a692bf9a18d2b	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/10_analyse.py	1915	3ac2d7dcc5efe773f31f4b978136227cf7ca9430a79c342b869575fc5b52186e	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/cah_analyse.py	22357	83e02e794896c387d51b536ae34ab2875db05ba00acb516aa10a7d81de0bce5e	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/cah_commun.py	8323	38e862291d217fa7e0911f39e14520122f2e5e9e825de2086e33f00fac2df827	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/cah_lecteurs.py	6230	dc0b978e42332b39dffc877f103e4cd1b9231df08e7797fc4b5bfb241916d9e9	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/cah_plan.py	16415	43de93463b75c21380f3ebf668922c6000d4cf92ecd5063665bef92d2e3d5f55	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/cah_reception.py	2305	c9f83d6a3f94dbb336a93ffe6ada2407e85113af5571b2a4289dfff41fd8f471	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/cah_remise.py	4190	733031718f3c9a533f947e2252c9453c42e975d8a8ff7c25adb5d9f2f732d0ef	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/cah_resultats.py	36613	1db456376f5b42d70e929353000134167a6cc043c33fa6c06a29c06fa67a31fd	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/cah_sources.py	16156	065b94b9a5378e08a2832adaa1979ff76e4de43bfd84a35f3fbc97fe57e6c307	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/lancer.sh	1392	51f68fd54900ec8666deaf8f030bbf012c8bfb98d191bce1f214e2a57aee85b4	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/test_cah_resultats.py	34582	78b42878854b94dfee063025f95be3807800792dcdf7be66101a1c541b79b781	PUB	scripts	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+scripts/test_cah_v2.py	40337	d0489bb095a086ad40ba869e11df31a58fd08b829635c5b9eae042c2684fda9d	PRIV	scripts	étiquettes et jugements	-
+tirage/c5_couverture.tsv	344	8810b44e75edd91c6f3ec30e986106dc623e3fd3662a977248ab63a61c805d60	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/c5_effectifs.tsv	1306	3b60456659ac0785d96c6ac57efa4e164f97cc69eaa6c23c91852b98300fd51b	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/c5_equilibrage.tsv	475	34f4a4e1c3734cda7a5a3d03770e51e5f76c60a005c8059f00c98d8f893e55b5	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/c5_poids_par_statut.tsv	109	51bf753a9652e5c516e1c52ae0e5be722d63b07334930327a143352e9f3bac83	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/charge_v2.md	4413	7905e0cdd0326962fc82b269fae138ae8c54f0537301e846f737596c66109eeb	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/charge_v2.tsv	556	a113705d4fc59df801428b7121bec5682ce54c9b4f87118055713328b5912b5e	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/controle.md	5419	1366d14409bf1e424f0dd101a49e00c572ba72e0e3d1687721fe95fe5f46b507	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/dependances.tsv	584	3c515dbf46fabc49770ce1f56addddd7225a9b3ff205648f202787bbe7735e50	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/empreintes_consignes_gelees.json	820	34107a1353e5a5b42fee152f5a9bbf71624aa60b6a7d04afdac66181aed7bb3f	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/journal_remise.jsonl	2228	443645f3344df1f3a2bd7d4c3905e0c425b128500e6db8bf1805be8aea8b2e43	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/journal_tirage.jsonl	12640	f295508ce42b0befa113fefe018341f71eb4a0e64fffabf47f51010c99b5f375	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/p1_couverture.tsv	340	53ed12a45bcc2655b45a2c775d12e3c136eede3d75488c4661963aa79b2f2d96	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/p1_effectifs.tsv	686	f1179a9e15b007e1d88048a92e7a0382625112c5a363bf4927d7b7476a36db53	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/p1_equilibrage.tsv	250	b60cea25dcaed8f3f085f0e3e6791aae124cdac409d52ebc48bb70fc9c1a31cd	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/p1_poids_par_statut.tsv	111	58c68b0068f5db853b3b5a7ea2423dfe185ece0a22d97bea0d4d2eb3f7f1d459	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/pouvoir_q10.tsv	673	2c2b52cdc463cd8c7f7f3d3b8233d61f9d29534362ea46f5ae500f21a9df7cf8	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/pouvoir_q10_plan.tsv	359	4b3d86ad140ca56684e06775399e290c5ee3ebd23141b91dd82e0298df57b86f	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)
+tirage/resume.json	1090	3378ba2efe40ce5bf31d0d4eee139d9549855150cb6a377ee0274328c27a6d97	PUB	echantillon	-	non_decidee (contenu original du projet ; décision de la propriétaire à prendre)

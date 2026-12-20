@@ -1,0 +1,11 @@
+variable	modalite	N_population	n_10	n_15	modalite_de_plus_de_30	proba_exacte_aucun_representant_a_10
+division_code	1	40	6	6	oui	1.440e-03
+division_code	2	38	6	6	oui	9.427e-03
+division_code	3	55	11	12	oui	0.000e+00
+division_code	4	147	17	18	oui	0.000e+00
+division_code	7	37	5	6	oui	1.218e-03
+division_code	8	1	0	0	non	
+division_code	9	16	3	3	non	
+type_texte	indetermine	189	31	32	oui	0.000e+00
+type_texte	negatif	50	6	6	oui	0.000e+00
+type_texte	positif	95	11	13	oui	0.000e+00

@@ -1,0 +1,29 @@
+{
+ "objet": "réservoir v2 du jeu SEL (textes tiers)",
+ "date": "2026-12-20T14:12:41+00:00",
+ "graine": 20261219,
+ "reservoir_v2_jsonl_sha256": "96f036cdbf6b1d3fd7863c7af3fcf9cfb8c2820ed4a55e9595d9aab3bacd84ca",
+ "notices": 10003,
+ "entrees": {
+  "corpus_v1": "corpus_extrait",
+  "corpus_2012": "corpus_extrait_2012",
+  "collectes_bancs": [
+   "collecte_20261219"
+  ],
+  "empreinte_collectes": {
+   "collecte_20261219": "35ba351027d25550ccde8a655d38a34ec814d27e54222855da7daf0ea81d14ad"
+  },
+  "pilote_ids_sha256": "72b1c6886e6a61576ddbc08601254bb75e9c58a2a57ea052a59ce185da38b428"
+ },
+ "par_source": {
+  "aic": 2000,
+  "cleveland": 2000,
+  "joconde": 4000,
+  "aic_alt": 400,
+  "cooperhewitt": 370,
+  "nmaahc": 200,
+  "nmafa": 7,
+  "hac": 26,
+  "palissy": 1000
+ }
+}

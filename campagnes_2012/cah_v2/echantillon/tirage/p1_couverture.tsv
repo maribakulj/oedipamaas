@@ -1,0 +1,8 @@
+statut	etiquette_finale	N	n_10	n_15	taux_10	taux_15
+accord	indecidable	1	1	1	1.000000	1.000000
+accord	non	370	30	45	0.081081	0.121622
+accord	oui	452	38	57	0.084071	0.126106
+accord	toutes	823	69	103	0.083840	0.125152
+adjudique	non	71	18	27	0.253521	0.380282
+adjudique	oui	21	5	8	0.238095	0.380952
+adjudique	toutes	92	23	35	0.250000	0.380435

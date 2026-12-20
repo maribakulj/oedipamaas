@@ -1,0 +1,49 @@
+{
+ "source": "palissy",
+ "debut": "2026-12-20T14:03:55+00:00",
+ "fin": "2026-12-20T14:04:19+00:00",
+ "user_agent": "bibliographie-corpus/1.0",
+ "cle_api": null,
+ "compte": null,
+ "fichiers": [
+  {
+   "http": 200,
+   "octets": 365250939,
+   "sha256": "0f2ef2ca93a3b8da9a081040179426ab4198258ae5ca419f480d320fd52a2342",
+   "entetes": {
+    "Last-Modified": "Fri, 18 Dec 2026 02:27:50 GMT",
+    "ETag": "\"3a525bd665f1dafcc97ac71135dc7f73\"",
+    "Content-Length": "365250939",
+    "Content-Type": "text/csv"
+   },
+   "url": "https://ministere-culture.s3.sbg.io.cloud.ovh.net/POP/palissy.csv",
+   "fichier": "palissy.csv",
+   "secondes": 22.9
+  }
+ ],
+ "licence_lue": {
+  "champ_texte": "Description (colonne du CSV, séparateur « | »)",
+  "licence_champ_texte": "jeu data.gouv.fr 615bcdd729be9185b3b0681a « Liste des objets protégés au titre des Monuments historiques » : license = fr-lo (« Licence Ouverte / Open Licence » ; dcat.license et dcat.rights = https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf, soit la version 1.0) ; resource = ce fichier (365 250 939 octets, last_modified 2026-12-18T02:27:50+00:00)",
+  "sources_lues": [
+   {
+    "url": "https://www.data.gouv.fr/api/1/datasets/liste-des-objets-mobiliers-propriete-publique-classes-au-titre-des-monuments-historiques-1/",
+    "date": "2026-12-20",
+    "dit": "lu par l'outil de lecture de pages (data.gouv.fr est injoignable depuis curl dans la session)"
+   },
+   {
+    "url": "https://pop.culture.gouv.fr/donnees-ouvertes",
+    "date": "2026-12-19",
+    "dit": "réserve de POP : informations « pour partie soumises, expressément ou supposément, au droit d'auteur » (lue le 19/12 par la session précédente)"
+   }
+  ],
+  "reserve": "le champ Copyright de chaque notice peut citer un détenteur tiers (département, région, association) « pour les éléments descriptifs » : ces notices sont étiquetées détenteur tiers ; toutes les notices Palissy sont classées « prive_seulement » (réserve de POP)",
+  "comptes_extraction": {
+   "lues": 296338,
+   "trop_court": 243998,
+   "detenteur_ministere_seul": 50303,
+   "eligibles": 52081,
+   "langue_non_fr": 259,
+   "detenteur_tiers_ou_absent": 1778
+  }
+ }
+}

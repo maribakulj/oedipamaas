@@ -1,0 +1,3185 @@
+{
+  "cloisonnement": {
+    "controle": "chemin",
+    "lu": [],
+    "scelle": false
+  },
+  "date": "2026-12-20",
+  "exclus": [
+    {
+      "chemin": "brut/joconde_20261219/joconde.csv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/brut/joconde_20261219/joconde.csv ; contenu non publié",
+      "sha256": "03affbb3b4c926a3bf4f9a789f93fb767a861f4a8cd0b40931f1e9e0a8c8da3b"
+    },
+    {
+      "chemin": "brut_2012/aic_dump_20261220/artic-api-data.tar.bz2",
+      "motif": "taille : fichier unique de 125 Mo, au-delà de la limite de 90 Mo d'une archive (archiver_campagne.pl)",
+      "recette": "non publié ; téléchargeable à https://artic-api-data.s3.amazonaws.com/artic-api-data.tar.bz2 (Art Institute of Chicago) ; empreinte SHA-256 dans classement_.tsv",
+      "sha256": "c876ff3284fe8921740f54744a4643a0c4425d3402e276b03928090c84d949e9"
+    },
+    {
+      "chemin": "brut_2012/pop_merimee_20261220/merimee.csv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/brut_2012/pop_merimee_20261220/merimee.csv ; contenu non publié",
+      "sha256": "eb3935c47e0d3ed85a78146ab984ef54fefe544d93abf9d66d74d45f3640c2bd"
+    },
+    {
+      "chemin": "brut_2012/pop_palissy_20261220/palissy.csv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/brut_2012/pop_palissy_20261220/palissy.csv ; contenu non publié",
+      "sha256": "0f2ef2ca93a3b8da9a081040179426ab4198258ae5ca419f480d320fd52a2342"
+    },
+    {
+      "chemin": "corpus_extrait/joconde.jsonl",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/corpus_extrait/joconde.jsonl ; contenu non publié",
+      "sha256": "e3a90d493e1b53d4d09ffa3c3e9369ffaa04de5f233b79483dd418462809cc11"
+    },
+    {
+      "chemin": "corpus_extrait_2012/cooperhewitt.jsonl",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/corpus_extrait_2012/cooperhewitt.jsonl ; contenu non publié",
+      "sha256": "9fc970f3cb284961c6e3a2e4ec19ddf13d85e199fee16249bc7ca234ccccc614"
+    },
+    {
+      "chemin": "corpus_extrait_2012/palissy.jsonl",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/corpus_extrait_2012/palissy.jsonl ; contenu non publié",
+      "sha256": "33040bfc2dc6c04426cabf6d40586db54507070864eca813def2498226047e2b"
+    },
+    {
+      "chemin": "corpus_extrait_2012_essai1_abandonne/cooperhewitt.jsonl",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/corpus_extrait_2012_essai1_abandonne/cooperhewitt.jsonl ; contenu non publié",
+      "sha256": "9fc970f3cb284961c6e3a2e4ec19ddf13d85e199fee16249bc7ca234ccccc614"
+    },
+    {
+      "chemin": "corpus_extrait_2012_essai1_abandonne/palissy.jsonl",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/corpus_extrait_2012_essai1_abandonne/palissy.jsonl ; contenu non publié",
+      "sha256": "ad1ccb1a8d07fcace34b376c7f27a2c42e8db384cceebf36b6682a4e7ea971aa"
+    },
+    {
+      "chemin": "exclusion/collecte_20261219/chaines_normalisees.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/exclusion/collecte_20261219/chaines_normalisees.tsv ; contenu non publié",
+      "sha256": "0d33e529991e1ea09a4004fc0e47e998476f3323ea8ed4ee1a10f7de6321d6ed"
+    },
+    {
+      "chemin": "exclusion/collecte_20261219/empreintes_bancs.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/exclusion/collecte_20261219/empreintes_bancs.tsv ; contenu non publié",
+      "sha256": "35ba351027d25550ccde8a655d38a34ec814d27e54222855da7daf0ea81d14ad"
+    },
+    {
+      "chemin": "exclusion/collecte_20261219/identifiants_notices.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/exclusion/collecte_20261219/identifiants_notices.tsv ; contenu non publié",
+      "sha256": "0853d2d8953250f6c7bda8971213cfb03ca7fcf4f5377dce679f0cd05c3e50e3"
+    },
+    {
+      "chemin": "paquet_qualification/CONSIGNE_AGENT_ISOLE.md",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/paquet_qualification/CONSIGNE_AGENT_ISOLE.md ; contenu non publié",
+      "sha256": "224d43ccf260d31b9812ede6055788b4d7636655e14b6426fbad1036dc8ac802"
+    },
+    {
+      "chemin": "paquet_qualification/LISEZMOI_PAQUET.md",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/paquet_qualification/LISEZMOI_PAQUET.md ; contenu non publié",
+      "sha256": "0deebb04ac6e47013f92acd1138bd509626f58822f5538ef7168c370d027f815"
+    },
+    {
+      "chemin": "paquet_qualification/commun_texte.py",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/paquet_qualification/commun_texte.py ; contenu non publié",
+      "sha256": "af1fe3d983bc9c85d0362775c965fc5169c99f351963ee7352ffad084925e2a8"
+    },
+    {
+      "chemin": "paquet_qualification/cote_developpement/controle_arrivee.py",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/paquet_qualification/cote_developpement/controle_arrivee.py ; contenu non publié",
+      "sha256": "bbaac7d709fe97fdc8c6e96a75c0b73b19a9ca2f035c3662802692a3430f4cdc"
+    },
+    {
+      "chemin": "paquet_qualification/empreintes_entree.py",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/paquet_qualification/empreintes_entree.py ; contenu non publié",
+      "sha256": "1b7c17b03a6af0fe54feb9bafe6fed7dc3d01ff9986bfd5d909fc77843e738c7"
+    },
+    {
+      "chemin": "paquet_qualification/jeu_essai_synthetique/attendu.json",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/paquet_qualification/jeu_essai_synthetique/attendu.json ; contenu non publié",
+      "sha256": "592cc018a86078aefa284acd8dec67d4c6267fafcca15c938dd4b7a4239c6bcc"
+    },
+    {
+      "chemin": "paquet_qualification/jeu_essai_synthetique/entree.jsonl",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/paquet_qualification/jeu_essai_synthetique/entree.jsonl ; contenu non publié",
+      "sha256": "4e1415b0da92806dbf792f53357680d69b1182bc62b9648c77c71d8988fa8d05"
+    },
+    {
+      "chemin": "paquet_qualification/regle_quasi_doublons.py",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/paquet_qualification/regle_quasi_doublons.py ; contenu non publié",
+      "sha256": "d2c158256db9b7dff985a786e1ee00264ad87e33773e2355c6b75315cc0a2869"
+    },
+    {
+      "chemin": "paquet_qualification/verifier_environnement.py",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/paquet_qualification/verifier_environnement.py ; contenu non publié",
+      "sha256": "7c282702959c2797e228bcd1d69659adcde9ea4314dccafe8e58964d94b8664a"
+    },
+    {
+      "chemin": "pilote/etape1_textes/mots_a_interroger.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/pilote/etape1_textes/mots_a_interroger.tsv ; contenu non publié",
+      "sha256": "2003152b387b2521ec9b481cabf6c3d666b861b538c7594121b35b87591d2d66"
+    },
+    {
+      "chemin": "pilote/etape1_textes/occurrences_candidates.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/pilote/etape1_textes/occurrences_candidates.tsv ; contenu non publié",
+      "sha256": "16230efcbfd0720c6212d9db98e4db531865aff4d09d8d2f37427f86d81489b3"
+    },
+    {
+      "chemin": "pilote/etape1_textes/pilote_textes_ids.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/pilote/etape1_textes/pilote_textes_ids.tsv ; contenu non publié",
+      "sha256": "72b1c6886e6a61576ddbc08601254bb75e9c58a2a57ea052a59ce185da38b428"
+    },
+    {
+      "chemin": "pilote/etape1_textes/textes_pilote.jsonl",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/pilote/etape1_textes/textes_pilote.jsonl ; contenu non publié",
+      "sha256": "9c7d69eab83ad46b89deeb0f8015711fedd6b16f5171bd0273b9e4b2497e63b7"
+    },
+    {
+      "chemin": "pilote/etape2_candidats/candidats_k.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/pilote/etape2_candidats/candidats_k.tsv ; contenu non publié",
+      "sha256": "93f94b60eb706667ce9864900e38ef8bfb3b9f48de3a5561bb95c5b031f13eec"
+    },
+    {
+      "chemin": "pilote/etape2_candidats/comptes_candidats.json",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/pilote/etape2_candidats/comptes_candidats.json ; contenu non publié",
+      "sha256": "564b8a5e4fac000a49671d911825142030f8f4806f21867dbbee3edaf6ef849d"
+    },
+    {
+      "chemin": "pilote/etape2_candidats/mots_k.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/pilote/etape2_candidats/mots_k.tsv ; contenu non publié",
+      "sha256": "6173ae7a161506ed4a8d7aba5a5f90e5232f18ab0921d07efe96802423e583d0"
+    },
+    {
+      "chemin": "reservoir/exclus_du_pool.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir/exclus_du_pool.tsv ; contenu non publié",
+      "sha256": "5dba5384324089c4203727174ae29403f7d3ef2289135ebafa8c3d1d52b71c33"
+    },
+    {
+      "chemin": "reservoir/reservoir.jsonl",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir/reservoir.jsonl ; contenu non publié",
+      "sha256": "990ba93ca69edb7aca44ddeed01ac820c73f10afd3635e7406b07ad170e28802"
+    },
+    {
+      "chemin": "reservoir/reservoir_ids.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir/reservoir_ids.tsv ; contenu non publié",
+      "sha256": "462737ed7654563cefc00f940fd7bb8b456a4fc9df4f0ab21c52371462a1906f"
+    },
+    {
+      "chemin": "reservoir_v2/exclus_du_pool_v2.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2/exclus_du_pool_v2.tsv ; contenu non publié",
+      "sha256": "d41abd3c3f369af6cc0da10358e99cd1ffae5312b20daba1c2c7c943f8cce503"
+    },
+    {
+      "chemin": "reservoir_v2/refus_v2.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2/refus_v2.tsv ; contenu non publié",
+      "sha256": "b6fc7507c1f362f4e556f115b7d2c13c4c96c161c315545c09462256b4313876"
+    },
+    {
+      "chemin": "reservoir_v2/reservoir_v2.jsonl",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2/reservoir_v2.jsonl ; contenu non publié",
+      "sha256": "984c5ff18c33170b3f7ab66a898f39477bce43c02ad88d7b705231303350b443"
+    },
+    {
+      "chemin": "reservoir_v2/reservoir_v2_ids.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2/reservoir_v2_ids.tsv ; contenu non publié",
+      "sha256": "1dc4849e8d0de5bc2c64a2964d05cd0c326a5f0a4534268238f20e4356f20d87"
+    },
+    {
+      "chemin": "reservoir_v2/verification_quasi_doublons_v2_retires_v1.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2/verification_quasi_doublons_v2_retires_v1.tsv ; contenu non publié",
+      "sha256": "85db645f7352ada7acc82848dabf3572934813f7bf29bff469686f43a70cafba"
+    },
+    {
+      "chemin": "reservoir_v2_essai1_abandonne/exclus_du_pool_v2.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2_essai1_abandonne/exclus_du_pool_v2.tsv ; contenu non publié",
+      "sha256": "d41abd3c3f369af6cc0da10358e99cd1ffae5312b20daba1c2c7c943f8cce503"
+    },
+    {
+      "chemin": "reservoir_v2_essai1_abandonne/refus_v2.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2_essai1_abandonne/refus_v2.tsv ; contenu non publié",
+      "sha256": "c149df1792e1c6ab1f3f371dc5188a4083bdbadc99530ffe62fdd87b62d6579a"
+    },
+    {
+      "chemin": "reservoir_v2_essai1_abandonne/reservoir_v2.jsonl",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2_essai1_abandonne/reservoir_v2.jsonl ; contenu non publié",
+      "sha256": "96f036cdbf6b1d3fd7863c7af3fcf9cfb8c2820ed4a55e9595d9aab3bacd84ca"
+    },
+    {
+      "chemin": "reservoir_v2_essai1_abandonne/reservoir_v2_ids.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2_essai1_abandonne/reservoir_v2_ids.tsv ; contenu non publié",
+      "sha256": "80e293fbe0430dddb0c2dcb53b18239f6b68809b38ae989c821cd5aadbe8c084"
+    },
+    {
+      "chemin": "reservoir_v2_essai1_abandonne/verification_quasi_doublons_v2_retires_v1.tsv",
+      "motif": "licence",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/reservoir_v2_essai1_abandonne/verification_quasi_doublons_v2_retires_v1.tsv ; contenu non publié",
+      "sha256": "85db645f7352ada7acc82848dabf3572934813f7bf29bff469686f43a70cafba"
+    },
+    {
+      "chemin": "scripts/commun_texte.py",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/scripts/commun_texte.py ; contenu non publié",
+      "sha256": "af1fe3d983bc9c85d0362775c965fc5169c99f351963ee7352ffad084925e2a8"
+    },
+    {
+      "chemin": "scripts/regle_quasi_doublons.py",
+      "motif": "cloisonnement qualification",
+      "recette": "archive privée sel_jeu_privee.tar.xz (SHA-256 5413940f2ce7b28ccf1de06efeda357e58cdc20d008a4e38bd50abfb066b1e9f), membre sel_jeu/scripts/regle_quasi_doublons.py ; contenu non publié",
+      "sha256": "d2c158256db9b7dff985a786e1ee00264ad87e33773e2355c6b75315cc0a2869"
+    }
+  ],
+  "fichiers": [
+    {
+      "chemin": "consignes/EMPREINTES_PRIVEES_consignes.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "b69ee218b41c8ffcabb6fd95916c2a1dc88ef27eb8ff1145e2dac9afeb675435",
+      "taille": 694
+    },
+    {
+      "chemin": "consignes/LISEZMOI.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "f7aa3116605b01b60d4d6026deb3df8cb824f121d48fdbe6f6938ba56c68c902",
+      "taille": 8564
+    },
+    {
+      "chemin": "consignes/LISEZMOI_2012.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "a1a77a12999e9670ecf12c0e36bbe4cd62953eece014e624ae7b0d5af19cec12",
+      "taille": 3814
+    },
+    {
+      "chemin": "consignes/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "ccfb8cdfe4ad4fa33378f212d7c4735abc988fc62064f3386ad5edc048a04432",
+      "taille": 3830
+    },
+    {
+      "chemin": "consignes/MANIFESTE_2012.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "3571bade171e232b51ba64a9f344aa0eb47fdcdf4b94740178d99e70a2352901",
+      "taille": 5388
+    },
+    {
+      "chemin": "consignes/PROTOCOLE_SEL.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "2e19355c0e3ef6d9dbdb3800b7a358a71d70dca21ef40ea46fd0d00219c07591",
+      "taille": 55425
+    },
+    {
+      "chemin": "consignes/PROTOCOLE_SEL_v0.1.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "233b4faf03ea9d1abd1e215ed4049b4209f702c5f337d906005931a30b79917f",
+      "taille": 35742
+    },
+    {
+      "chemin": "consignes/REPRODUCTIBILITE.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "007fa25b77bf8d697be3f2a897b329d0253f4e657e6763cc760614c9e985bcf6",
+      "taille": 3013
+    },
+    {
+      "chemin": "consignes/SHA256SUMS",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "15d11e97de201d75b418a0f82f856a2ca0952cc38b4c0070a6e94876de027824",
+      "taille": 25796
+    },
+    {
+      "chemin": "consignes/SHA256SUMS_2012",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "29725a6af83717394ce0b064ef6a6acfd8c83158d9c879544528faa1003fcffc",
+      "taille": 4355
+    },
+    {
+      "chemin": "consignes/SPEC_OUTIL_CANDIDATS_K.md",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "7082d5af5aace1ecbf1c6529d4a338b468aa69637ecf06666f28ea611e5899a2",
+      "taille": 8018
+    },
+    {
+      "chemin": "consignes/brut/aic_20261219_tentative1_abandonnee/NOTE.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "f86d4b9d1d40e2ed83ef4ef7460898b82014aaac04c93e90107263a7e74923d6",
+      "taille": 209
+    },
+    {
+      "chemin": "consignes/brut/aic_20261219_tentative1_abandonnee/journal.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "ed1c069926e07555975254dc2febddeb26b79d68d7f21707a3ab05e96fcf3a97",
+      "taille": 1887
+    },
+    {
+      "chemin": "consignes/brut/cleveland_20261219_tentative1_abandonnee/NOTE.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "f0842922d8e8e8ad96da533794251bbbe40735497a996fc23ad109ca7a3135a6",
+      "taille": 203
+    },
+    {
+      "chemin": "consignes/corpus_extrait_2012_essai1_abandonne/NOTE.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "8fdfd3718c1ebe0d9fa12e39d519e1d0a410ed36071b45eab4ddf340766d4267",
+      "taille": 982
+    },
+    {
+      "chemin": "consignes/reservoir_v2_essai1_abandonne/NOTE.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "consignes",
+      "sha256": "8e9c6472db4743fea241757fb3634f0f3a3e59236e89d34210c732d6bc94a47b",
+      "taille": 180
+    },
+    {
+      "chemin": "echantillon/EMPREINTES_PRIVEES_echantillon.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "05078ba9257f37214147ed97c56caea34ee6d2ced154ea214a629274a8a5623a",
+      "taille": 1925
+    },
+    {
+      "chemin": "echantillon/paquet_qualification/SHA256SUMS",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "501741338aa085813d73ead6ad95cda4d29ce505b1a96c5aca1420bb4fe59f20",
+      "taille": 643
+    },
+    {
+      "chemin": "echantillon/pilote/etape1_textes/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "echantillon",
+      "sha256": "2cd469a07b1242d053e68bcef09b314c12f71d57554dce0b0dbfaf16471ac497",
+      "taille": 654
+    },
+    {
+      "chemin": "mesures/corpus_extrait/rapport_extraction.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "3c7bfa53918244035e0412d8f974f761e2f13530fff588fd2260025e89ea45bf",
+      "taille": 345
+    },
+    {
+      "chemin": "mesures/corpus_extrait_2012/rapport_extraction.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "a062f09a5e0db0c347bcf88a61e3a59e41a3b4eb3dc4e239e1df3cd3414cc515",
+      "taille": 1218
+    },
+    {
+      "chemin": "mesures/corpus_extrait_2012_essai1_abandonne/rapport_extraction.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "540fe6e7c4e7a7996cfbdb5ded0933d66f65c62494276cb1698bb9400f05592f",
+      "taille": 1185
+    },
+    {
+      "chemin": "mesures/reservoir/rapport_quasi_doublons.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "c9e79a0ee9d74deba7fbf9ed87013422a23c7f3580899a8f1c67976ec76d585f",
+      "taille": 939
+    },
+    {
+      "chemin": "mesures/reservoir/rapport_recouvrement.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "b501953ed1affcb7fe4e3d6bff6d1bca507780d02392b21df26390afa2465d25",
+      "taille": 3444
+    },
+    {
+      "chemin": "mesures/reservoir_v2/comptes_strates_v2.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "16ae651ca0be6cccab68d26552cb21b2bbab6793b86e3765c43ba32549ab40de",
+      "taille": 23516
+    },
+    {
+      "chemin": "mesures/reservoir_v2/rapport_tirage_v2.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "bc6ccc7ed41e708cca6737ee744abfc31d775d4167c542d128cd9fa703658821",
+      "taille": 3542
+    },
+    {
+      "chemin": "mesures/reservoir_v2/reproduction_mesure_v1_19_12.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "c9e79a0ee9d74deba7fbf9ed87013422a23c7f3580899a8f1c67976ec76d585f",
+      "taille": 939
+    },
+    {
+      "chemin": "mesures/reservoir_v2/verification_quasi_doublons_v2.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "aa3d51d18b921dcd7d69a4c04cc7323f86555d263c2ab60e456892a6484b92a9",
+      "taille": 334
+    },
+    {
+      "chemin": "mesures/reservoir_v2_essai1_abandonne/comptes_strates_v2.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "f1a952a3634e3af600d61dd4b54dbfe64a185d92c2aa82ab79ad73033218fa28",
+      "taille": 23516
+    },
+    {
+      "chemin": "mesures/reservoir_v2_essai1_abandonne/rapport_tirage_v2.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "a0e16b6ea88085c6761d3e9eebae50aacb6aee28934f999ad2c85c6b70a7ab74",
+      "taille": 3550
+    },
+    {
+      "chemin": "mesures/reservoir_v2_essai1_abandonne/reproduction_mesure_v1_19_12.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "c9e79a0ee9d74deba7fbf9ed87013422a23c7f3580899a8f1c67976ec76d585f",
+      "taille": 939
+    },
+    {
+      "chemin": "mesures/reservoir_v2_essai1_abandonne/verification_quasi_doublons_v2.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "mesures",
+      "sha256": "437a804bdbf7a333cf027733e4e5e22fbddec0ae3a4832d093fd87a97642bba2",
+      "taille": 334
+    },
+    {
+      "chemin": "population/EMPREINTES_PRIVEES_population.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "19d65e5cea7d04ba22a0ef667a2bb28255332450ae9e53fc4af826fa8f1c6736",
+      "taille": 4109
+    },
+    {
+      "chemin": "population/brut/aic_20261219/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c4438b0d8610231be04ceef01fdf6d133632831e9fa8e6f1ee13b3ebbc35f63e",
+      "taille": 83094
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00000.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "901c3d0bf1d21980869faee48a0c3f93743f1c63a7902f306c438042e855a48e",
+      "taille": 132776
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00001.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "61485a79529e049d98618b316d1e1b10d3ea2fd9086cd9b622c26bfa2a26ceba",
+      "taille": 125103
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00002.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "863e7b6ba12f8226d80de023ed05aba329a080447ad7b92ee04ff7e7986056e7",
+      "taille": 135472
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00003.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "aea15553bf0fc40e87d3e1722b5d50547fd99dc9ccb7dd9fb863a19199a62cfe",
+      "taille": 131908
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00004.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "a275596b2907c840f7bd9d9d043fa828907eb1b59019cb3f81650b688391528c",
+      "taille": 135548
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00005.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "4991ec7017389768d9b17be61ee2ece0b85fcbfd42633469a887063bd287523d",
+      "taille": 98230
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00006.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "49c38474e2a2030f7f79f9e497ac249f07242706dcd14e21acd530f69a075487",
+      "taille": 86728
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00007.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "663715b6d50164a30eabd209cffe0f372051d668d697088e9955f643b3c4d7dc",
+      "taille": 80708
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00008.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "dcdc5802af781ec990f977aaf750bff9b0d281ec14d2c0343f7af45fa3700c1e",
+      "taille": 134526
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00009.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "f02e81d2f5a4aa1fe7b77326f5228cd8efc3f7829509493dd8f360fd24417b18",
+      "taille": 142361
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00010.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "2fa9edafdbd9090e01efbe716d26e365bf9d3ad27ff60c408b1a75bc45246cad",
+      "taille": 156440
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00011.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "8a8a7743de74dc3d01943a136edd4388ed2f5984cf69c19f35200896d2ba9432",
+      "taille": 186107
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00012.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "54035cfecef374839159966a658e371e10e946f63a1a9f4fc181efac30dc98a7",
+      "taille": 146173
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00013.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "895caaaafedcdd1ab4dd10f3ffb9045fa4862c48b974d3aa0c4b6e1044c1d3b6",
+      "taille": 127916
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00014.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c303ad2f1453a35acfb51b7fbc8f0bc033612137f01dfa5a7fee023f55be43a4",
+      "taille": 120687
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00015.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "59a741b39a03886532d50d0b75608c1c1ef2baa606864ab772f01ed3de67d0b3",
+      "taille": 135768
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00016.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c1c072a359d6f372d41a28be91fc1414176b3c246b7150ad82fd244e3798559d",
+      "taille": 138205
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00017.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c6e748d4efbb39e9745a48ccab093a301c93749bf5ec79922fc15b4feeca1db7",
+      "taille": 131169
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00018.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "f438bf3cc8d8b608441763207fcd705b893e91d82f42e7d386d536c5eee674fa",
+      "taille": 126445
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00019.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "7f71cd37190904a9ca4f060fe43dfa800bf77ac1a57a500d2bcec2fd02205526",
+      "taille": 132351
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00020.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "4686737ef0a10f5b47827f995b96ebed5d62de5a1ce8d36c43f4a5e267576ff9",
+      "taille": 133057
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00021.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "508626b94c2a5fd48ec1b349f748126b25c3533be5e074ab6ce738407081769b",
+      "taille": 127641
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00022.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "04680692148594442edd99905e1fe782118a13e2da9cf991d2c8eb898c8922e1",
+      "taille": 207339
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00023.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "5b5735cdc5a0bb75ac6a5b1b41efcfbca662388c30213f4722ae05764d9e6ae4",
+      "taille": 197822
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00024.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "096c988ded6f1f71ca5c9034f676740fe516be95d0b964e631e160e7e68dbb41",
+      "taille": 177115
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00025.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "13434973eb428eb8da39e37febb0727793de8e235d40550f54ba44e7ef887afd",
+      "taille": 166781
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00026.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "573d4eb3f03100c68fa1b129407a1dace2b03b43de92e29eff2667a8191ce657",
+      "taille": 154357
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00027.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "e9f3c9835414a8fc2b7d624a414ef474827cfe3b2be7a28f673d37b898d334e9",
+      "taille": 142552
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00028.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "0b788819becd8f538faa881998319cb16bbe08df30abf9fafdc53730f7e1ecb7",
+      "taille": 140389
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00029.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "69ffec745dc8e1e229b7ef3200b2e6fe2a24df2d23d55aa4c6945d82dac8eeda",
+      "taille": 148185
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00030.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "36c0723e0d2b40c5709a9b6b208d82bf92fa251c10d6980f9e446518624d36fc",
+      "taille": 142587
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00031.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "3edfbe14d5405b25ec4cd1d5259e03eb4abd3c52b63bd1c5259e1ab7d07b226c",
+      "taille": 135841
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00032.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "91b88093cdd02fb7c9be2a49b1501e43b40b8eafe5010b9f9f3b7efce1e658d4",
+      "taille": 143428
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00033.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "b5aeae5844de7ee47ac1bbf915616a7df2b500b297829c899d9955d8bf885e63",
+      "taille": 118405
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00034.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "1d147cd1c961906b541257c8c80f731cb713c67f4cb01b08dc46a67bc176accc",
+      "taille": 91816
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00035.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ff6092ae610549ecd679d5da184a35a983e585a2b5f0bb411cbf37c442d40264",
+      "taille": 99859
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00036.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "bbf7c7ad5ae352dc3a3a888353b683c6a64c4b1bdfc999986abe595224b6f318",
+      "taille": 128648
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00037.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "66e9c906d7758da04bcd7ead83667ece512b9703bdc0b57beb763554318f8c09",
+      "taille": 141384
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00038.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "4eb574b3a521060817af27e6c64816a1f1be69c1a24a818390b210b9728e970b",
+      "taille": 151025
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00039.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ded5ad82aaa6ab4d10ddca4b156ce23414a86520d664f1c62c5a9c3d404b672e",
+      "taille": 133753
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00040.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "75c1371d83428aa828d8ffd987eb7d61b96ac416f85844fcb94c2747f95f86e4",
+      "taille": 143200
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00041.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "7e2b505af3f7cec740714cd1a7c57f5bed1c83264093d484d473f3dd74399a68",
+      "taille": 130062
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00042.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "9b1e144b4877d0fbe62738ffd39482d6959a0282e03a7ac1c0528211f156466c",
+      "taille": 131952
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00043.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "1d5d09a42e3e572e2b956a17144dcef7ddaacd41513de17f6742132b01d547e5",
+      "taille": 139659
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00044.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "d7daadb87fb0cc7b487b8d8b0aa1c798e93cc5378f6df272b866f2d71055322b",
+      "taille": 134042
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00045.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "607d8730417f8eb983a593660e9a5024bcca3e523de02131733877583fbadee6",
+      "taille": 134283
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00046.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "7bd2b4bbf969ff430968c3fa084e27fd5819bef133d673bb57f5d604edab59bd",
+      "taille": 139564
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00047.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "6fadba9d80f2fe3d6fd8d64935891ac0fa6c90058921deea266339df44d93b14",
+      "taille": 284183
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00048.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c328d59391ce9393539fe42917c2b9a42d423c8bb51654428bd37e57de04b35f",
+      "taille": 133594
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00049.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "b3018bafd0c3634b4a981deb53435a6b8cde7ee98cfba87e66b6aba9e6d6e50a",
+      "taille": 172128
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00050.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "cb903bce58f0d0fdcfd88b227124e75208878b6397212da4d4e30aa5760bc9b6",
+      "taille": 116045
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00051.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ab970e4faf9a51aaa1d2c454864806460b9ab21c0d72264407ebbd6c07739049",
+      "taille": 145922
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00052.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c378dfdd2609ebf3dc81bff5312035b7d3eed0335bd10bbcf438c392b24fb3c6",
+      "taille": 161641
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00053.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "2c1b090eddc0024a98a7e15094e7758592f9d677a7faf2cd6e6a6b583341915f",
+      "taille": 237614
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00054.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "35aed16462daca49221f7c77a4eb106613a03da9b75e4b35ba45f704ba8c16fb",
+      "taille": 134949
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00055.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "9c18e38ec5c957ddf4c6613d9d99d43bb0a24aaf83f3064cf31ad029f5a83351",
+      "taille": 131069
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00056.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "f7cc66793d3a99d2fdb456496683bac189cd195feae1ffea0cf28879608888e4",
+      "taille": 131218
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00057.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "8e502dc6d5fb1e55b73c749d3f1898cd5b523bb37af29fdfd17d9b483fc1eb84",
+      "taille": 152097
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00058.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "2d00e0727fc63a0bc98ac3cf502031fc23596da5bced3594bbd25ffb5c2d1521",
+      "taille": 168118
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00059.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "e7861d3b90f4afcd1e9e54f1c5dc2f785d7fc7c19be3854a3ef36b4302f54fb3",
+      "taille": 127077
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00060.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "552a8f1047a33c7ed552c6a2b80b4e1b1b9e0795df4f6df046bef4be944e9a29",
+      "taille": 147517
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00061.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "db15025d9c96536caae04feb3e132a34f969e89a5b0d4dc0610dd208d799a246",
+      "taille": 144724
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00062.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "cc0d6302ff7a6b952b1b23be9d5e73582880672192cc93c8b5e8d125edb26f1f",
+      "taille": 135312
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00063.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "0cae0ead27c9de09636c125c996c12f900f37e5b59f02b687d0f75a7a06b6107",
+      "taille": 191362
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00064.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "0c7445e701894ebf176fc3740ad3fcba9e4cb96468834d35ad2c80cc7a9d2dc6",
+      "taille": 144345
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00065.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "007a5a6ca4af89dfc367ea2609c912764972fea44ccd23f1f3f5324993f47a5a",
+      "taille": 148393
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00066.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "45ab3af0fb8203e638807791a6d484c51a3c56e69c31717e6ce4fd6d35d724d3",
+      "taille": 141803
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00067.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "e95ad09834eb8546e2c6e2ace15e7cb894b7580c155f34b3ad316ffdd401d5a5",
+      "taille": 126208
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00068.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "0b1caa969e76bfc04b6fcdd14f2824d6904a56a31fa3c4b548e51c662f5c9ac1",
+      "taille": 123301
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00069.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "4990b0ed640702d14889804ec6d3225488535c06eb1beba2abe6a8762aae5a82",
+      "taille": 169768
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00070.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "7096480ebdbbd092c443a576eab52a5d3e9abbafa7cf319d2bdc6cb08679af74",
+      "taille": 146015
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00071.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "35bde29d949557e95ae2b832cf419ff32b38fe1490d030fe8643af7afca21b2f",
+      "taille": 141160
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00072.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "10eff47a86cb68d02a74dc96f57886176ec3c79495a0a059f275bc809c782591",
+      "taille": 134075
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00073.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "104ec6c11136a5f96dd684922637ce032b8987da0299cf26d04eac664c1105e3",
+      "taille": 109696
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00074.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "96792db88d3c637be8f40d6f106e097b141e4cd59aecdc985b40475d383e0eb4",
+      "taille": 84138
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00075.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "aca252658fa4987fe2983017683eabc338d9d1bfcb5bf5d932bb690234505ee2",
+      "taille": 90160
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00076.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "35dc9ef8f9b813e045d1395a38e094685d1ae20d02b19e367ff2d45e15a2fcb6",
+      "taille": 160246
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00077.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ca81e061d6914a24aa22fc6997d7f902fe17b6d1d352e23fe349e3604b76a781",
+      "taille": 96489
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00078.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c46dd361ea4a8d5d20a6d4993794088fc48df73bca06822dd3cd1cb4947ba59e",
+      "taille": 103653
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00079.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "cfb793bf23427ea790080fc20340794eea0ffe561d62dfbf5e20b674fd48962b",
+      "taille": 148657
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00080.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "74060a914f46cb42002aaab9c641f901224a725b8c60de769e1f46988833015a",
+      "taille": 145535
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00081.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "3dfb790648b84340ab86a8dfbd12db8d1870f2da3684be6959c9648f8eb7778a",
+      "taille": 128747
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00082.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ee55fc467c9d8682eac415b100bfb5f8be6ae190f53cbb5c33adae80749d7124",
+      "taille": 147533
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00083.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "aaaf0675e090e6be8be3439edee249374b78daf0054d787b732ba11db790b688",
+      "taille": 134784
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00084.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "203250e32161fa3f45f72661fee86c48d3dc349a128bd5cb4e800679dc05f0ec",
+      "taille": 151116
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00085.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "00228b49a81917c6f26bf34d5f027a583ca6d0a5188d8f64267575fe34b51d2f",
+      "taille": 147585
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00086.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "9efdc6d851a2330ce1969abad63b75352b8c82e2ee58e7c711def1b63a1fffbf",
+      "taille": 138740
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00087.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "1bd4905af6ce33a9ef1639e3451a53603ed9a5e433cf4252599dd6ea7cf931f0",
+      "taille": 146122
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00088.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ac451deb15948011d13b6c1532fe2a073665c86ab563e80fe9a875c3a12cd00b",
+      "taille": 136963
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00089.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "dfafcde2ec21650a29e39a0ae3f081eee9b2280ed526911f90c8bb53f51081a6",
+      "taille": 152668
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00090.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "5239654df7b1a071403c7d2213053c6de85fe140c5cb89b410912d37e1f7e168",
+      "taille": 163000
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00091.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c2a9ca6e429ac13f896f5d5ba61a60fa35d0ec3cc85e0364890123d700c869e0",
+      "taille": 164826
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00092.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "fcaf78fdcf6a2912656c8edea773bdb98a289e745bfab0a7bfda9dc385105b42",
+      "taille": 146009
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00093.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "92fbce826bee39bfb709fbd936d7894329664ef482feaa1c6a6df3b586b1b366",
+      "taille": 144215
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00094.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "adad64a865102fae975da21182d50868ce8a86b4f57c93a769ef268cc78eeff8",
+      "taille": 147138
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00095.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "bf2e2dce5f993b8b3a3c548b9c2a4f461822d960ee2fa202416920b9756c99eb",
+      "taille": 147198
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00096.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c56d05d56e0672f1dc42fe6e085a14b927dcacd68b1999c7d0c7af926bcd27a1",
+      "taille": 155414
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00097.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "31a909117f9e0a0c690db587862dc61aeb643e3a3a7a8683a575913edc1ca1a9",
+      "taille": 143939
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00098.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "2856357c0acea6450e95758c105269df3af092143237f80c819d55131c755667",
+      "taille": 146824
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00099.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "3896e86eb71100bbe2fc6ae1b828c4225eb32d4406675dfbef4fc32be876202f",
+      "taille": 126360
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00100.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "7cf07b8931846a884a874ff603e2a6ad38dfc2fe1eb6b449345098632fa6ea29",
+      "taille": 142533
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00101.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "b9e81764f5d14614a3aa2aa23b5812ce9fc520969dbc2e1241545ecfad78f1e5",
+      "taille": 157329
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00102.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "535173b82a315aef90f0cdda31e8a26129215fe72eea843654325f5f7432b5af",
+      "taille": 133466
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00103.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "0b138130d1a38ecc5e0413b7f0b55e99e9263693e0622e6d27f72a9620a7aaf8",
+      "taille": 135587
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00104.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "f02808ae4ae3ea4c8a8d7dc26f328c6ab28f20384f67cf3e3813b39d9dfe8cf3",
+      "taille": 136345
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00105.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "f78eefa6a3f94bebc24f40dff65e1f3a10d4aa7390095289d1beaccc80f7fe72",
+      "taille": 134908
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00106.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ae4e5c4c88395135ae8148d27f31de3ae8e809a84326181e960c05eaf3247220",
+      "taille": 134964
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00107.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "5c564d0f6f996bcda6fa4c7930cff5f9177c6490f3d4d1c7a8e3c750812dce6b",
+      "taille": 134964
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00108.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "1a6126c0851ea5e3416bd4eaf00b6070949ed34af01aa219164fdf528298fb63",
+      "taille": 134964
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00109.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "1e58bf7d4cbf241d414b034ec9f54abcfc95c187410af7a4e770c8f7390ba7a7",
+      "taille": 139274
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00110.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c4d3ce6dd469fcd04dd05f7d5f10281bf707dc634f0ac513cb0582c93f13ca01",
+      "taille": 140050
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00111.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "3993053de53ead451794f1a0e326612e747182cd47ba2aa5c2e6dca024610aa7",
+      "taille": 130277
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00112.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ab91dc5c552f6e710e5f5fb40bc91bfca5ed56818e524204055d43cf94c7638e",
+      "taille": 147374
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00113.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ff6feca901b5d4356c0c02e4377803d990e98ffcc21cd8547ac031298f1986c0",
+      "taille": 145394
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00114.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ef7e6472ebf24288028abfce00b60eb90a5db28f4708b362480457b01e101ac9",
+      "taille": 130277
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00115.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "d5a799dd28338aa29189fcf784f3d38c04f7003eb566242db2798dfb4797d97e",
+      "taille": 126881
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00116.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "43ee982abf2c236d8d66e05dd99dbe5f07552983eda3234edc1f8e092798ba07",
+      "taille": 127586
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00117.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ea0ab55a81b8ff3dc9ba66be84d52a55709866737694f78f1e05c01d96596743",
+      "taille": 163763
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00118.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "048c985e6ef8309852caa788b150dfd887313e10b9482c8a5dec4ede3bc6e996",
+      "taille": 171534
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00119.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "b8a97139b0f4cbc5c68df6e7dffdc1ae356000da105676a197e4227c706125f6",
+      "taille": 143241
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00120.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "6d2634fbd74db5a35f72ee466455fdbb734120605ee998344c70b9fcd0cfe2c0",
+      "taille": 140037
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00121.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "65f047c07c1278a6ae3a72bd3c53ec24c1804466ddb4ec4f028420a07a398862",
+      "taille": 145977
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00122.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "cb6150ada9835628134f417f693f0ff20d9c7f1e4176218ce04bda51819dfc54",
+      "taille": 146064
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00123.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "9802addf9cd59bd92ab78ac77507de324fee6025d313b5b6c3571af90e3945e7",
+      "taille": 146064
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00124.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "3a29b4b0781377998816f0449d088fa1972483acc303e9e001c8f6cf2d64d5e3",
+      "taille": 148356
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00125.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c9c12e3af8a9f05538c2df75593cdcc834718c56771921328aed594ea464a802",
+      "taille": 147425
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00126.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "fe8169242bb4afb1932d69e35a9fb8d61f592fea13744bd0b58323bb10b5d57f",
+      "taille": 146521
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00127.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "fb05bfaa1143835609d439cd82d6da027ec8a21f5ad9a7f7c40e2c0048c2bf92",
+      "taille": 151543
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00128.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "9f488d71db3f0580871da234ec5721545d01441b2b643a0a01b5f6aaf8b7fe11",
+      "taille": 158102
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00129.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "e9fc23d55b25c64f4a8b08f74e4ceb7e95569554a14af1af1d8be3348b510180",
+      "taille": 141446
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00130.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "4da349709abe90eb1cc8998b84c036f40a2a553e0e95789df9577748d2bce50e",
+      "taille": 168045
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00131.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "5582ee3987f821993a9ad1207a23b0913cbcf8b10d6446247af46dcfb2c6567e",
+      "taille": 145190
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00132.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "294856a55bc9f6720cfbb688218f63f89ea9512a1f1f1539aeb518c1a55823eb",
+      "taille": 186644
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00133.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "b9537f893980671afc9811e498fb8fba68d271808bc9a6a29dc48f4560c8dcaa",
+      "taille": 153132
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00134.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "84dec4bf2eba47479e1c351e5872d0e35cdcf170eacc2a27b6763d6ed981ea5f",
+      "taille": 251122
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00135.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "c88db64561c906ccf7da6bc4858f57d643c0c7405ba263cc7b74fb7db79675c5",
+      "taille": 264233
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00136.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "077bc4dea66a4a2e6375efcc05abc19374c000774090a0f8c518728c29941304",
+      "taille": 144959
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00137.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "8a87cfef14cc3461f06d6b5f8d431df2989dcbf6e5f5af7fb8c905e760f96c3f",
+      "taille": 140546
+    },
+    {
+      "chemin": "population/brut/aic_20261219/page_00138.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ce2680fc55f9583f7a59f138a8b71c44183b254aa547a1a50239f1d8a2295178",
+      "taille": 121072
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00000.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "901c3d0bf1d21980869faee48a0c3f93743f1c63a7902f306c438042e855a48e",
+      "taille": 132776
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00001.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "93c3153772ea39305f869b7d2a0eefe49a0a25a7842210fd422e46072f13a651",
+      "taille": 125105
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00002.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "3e89bdf52afd78ebf40b194a6a64f5e7b874f780e4e0be92a2947a0a858771a9",
+      "taille": 135474
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00003.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "63caaac65d3344cf2316e115b3d5fcd6c30a34d2f50aae804cec0a7c44158346",
+      "taille": 131910
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00004.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "699484325e910af89e87c4497d209a7452467ac54ecfe67e8db3aa2a1af7b5f4",
+      "taille": 135550
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00005.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "7e76bb313543956ac951b4561d89ea17088a03ee52f5499a39e05d8471828496",
+      "taille": 98232
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00006.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "bf8bf4ba6862fbda998551e4506d8fc1c42a11ba2ea30b0fc81b319d7b800a7f",
+      "taille": 86730
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00007.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "138768012794f42c22827c6e5d15e67d626a3ed81e7f96b6febba95ccca4d1e7",
+      "taille": 80710
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00008.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "6efcddef09427461821a968940acb9d72bb60a983422f0897ace8360122867f9",
+      "taille": 134528
+    },
+    {
+      "chemin": "population/brut/aic_20261219_tentative1_abandonnee/page_00009.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "f90510838d9ce010190dc93ae00c71715de988eef713a5aaa79e26931849d6eb",
+      "taille": 142364
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "1ea572a6073c0517d2c3111191aeabbbbbd33329a2c34de950a1d2b1a2ecd005",
+      "taille": 20403
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00000.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "337a365d3eeca085db582e1113b29ceed79af4c8db22c6b6bae1add66727bc7b",
+      "taille": 1302630
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00001.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "b1505e2ce5f144a4a6a47f11b9ad41a4a51b5968a29bf18c243274068cf54c71",
+      "taille": 1185042
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00002.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "d0f77ad9a7f5e98aff819ed0b46998d5ec9c02b53dfe83b91ea14b86d75dba04",
+      "taille": 1243261
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00003.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "4af2f05c6945effd9f36cd9afb6151887101f8f306a14e84da8f7379c1998ffd",
+      "taille": 1253074
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00004.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "832c2efbc6afbb2925eddda2aba995e3a5bfc33612f3aa7a3be032ede0063c8d",
+      "taille": 1238199
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00005.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "1b02150af20b0414b0efeca29bb2184ea903f34902960be414ba223206e55487",
+      "taille": 1220527
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00006.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "aa688b5a2c4e142ad1a78274d0980c25c8e4f21eef792aaa2644d9cf614896f8",
+      "taille": 1233837
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00007.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "4f6b2da6a0c13a26763b5356a941bb4fe2b336875bff418891fbcec6c163c577",
+      "taille": 1223748
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00008.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "7f4aef1fc68bb92d63ea874414765bd1cc0c817d55fa97cb89856de07c32e4f5",
+      "taille": 1238047
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00009.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "f59893dd657226cae4c0a876d7973f0efa1bd48947acf1d2a4beae70ad851688",
+      "taille": 1392276
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00010.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "44b55d5a3f28dc95684814d1b4cb68b7c01b5b8c0e6b9b6755f1a63a8b1a513d",
+      "taille": 1379922
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00011.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "81d63f268f68977af0261d11a69b0f733d9e966f35919ad6088e18e8b4d2f9a2",
+      "taille": 1058134
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00012.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "a1218eb3780aadcccedf224cf11a18a3d0d6cf01a2bc31b861047756245d9847",
+      "taille": 1020230
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00013.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "f833651e3ed13ea76502990f72a8d668003100eebfa4522100be71ab416220ce",
+      "taille": 996562
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00014.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "6cfb43f364cc58724bdca7bd6c2b1073f5935d742d9973d133f91ac8b51cf75d",
+      "taille": 963066
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00015.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "331cb697cbb4df61b56465e3716c9f7870b9e20ba1237b12d827ba6ec0040d72",
+      "taille": 988693
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00016.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "d50574af8939f94da90549e7e7135b41b4f8a7e2934450ec6789cf80bb534664",
+      "taille": 1051823
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00017.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "4458c61653cb0fc4413323ebbac033b44c82549887b8c3ff18549172016a5aac",
+      "taille": 692454
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00018.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "19fe1a834b6612354ef4108cf3ed50a327c87a2f0e7bee8d3de62a5ac41524c8",
+      "taille": 561028
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00019.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "0200e4c8143f9589b15722ec54ca6123a139649d08b3b6ff4581c8154d51fef5",
+      "taille": 565000
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00020.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "2a84dd419434cae332bbf5abb9a96fe28c86d2de272f8d52c4b9da0b812af9bf",
+      "taille": 587088
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00021.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "e54681b896e2432085cdcfb8e2ab7db8d6ec6439cb945ef6e2628297399957d1",
+      "taille": 564535
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00022.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "d98bb0b65e83de2e87d98ec49785ad5be95884ad8bba15548b89bb93aecc3a97",
+      "taille": 559102
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00023.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "af823c518113784db508fb51738a4911a280e169425ffdf4956f3213ed7bdd0d",
+      "taille": 539399
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00024.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "249232093fb8c321eb57bf1edcece00caa1b8d35bd59ec15fc02f7bd72244b1b",
+      "taille": 543146
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00025.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "83660c8e95b8f4474dfc96fbae9fa52cd0d7f85418cfe9e63bf660e3e13f85be",
+      "taille": 551831
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00026.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "697818dc0c67912fe6caffbf787a356b2f5c43a74ae0e92f98c4f089f743c9e1",
+      "taille": 558926
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00027.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "ff325eee8186f5c1f00ecdbaa902b6b21e93e2ec39981ff139d6fee6b3345df3",
+      "taille": 551895
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00028.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "1b7987e4e3233a6731eb3551cce75b804f83d8e9abc5d208263c128cf6346374",
+      "taille": 550804
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00029.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "6b7408e097c8fb134d4cfdc3cbd96664b82746e63276de360e18ac8e199d97bd",
+      "taille": 556505
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00030.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "530d8286a300962a7004240a3f556cb6996d5ce86506b1bd56824944dc2518e3",
+      "taille": 560250
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00031.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "26d80c2c25f31e591fb81445fc541c99bea83dd6b442c8dfb9cf0bfae4992061",
+      "taille": 563309
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00032.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "e2e5500acbc50d954ec34e758d4413bf6bbb70b533d757fdad3f81cf5d86156e",
+      "taille": 560179
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00033.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "6fa6cdee5c94dbd5692005a114353d0c105b0bcfd80dc50318590f699e92421e",
+      "taille": 548646
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00034.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "4898f24352e3237597885fce9fd58fb31e0e5ebdf998f8d5bff15771545277da",
+      "taille": 558393
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00035.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "5950a0b318dbcdfcd3d351b5494d98b489c1ff30012aea0cdfbb2d86511348b2",
+      "taille": 555756
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00036.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "76148061530ac5ef02b18211d230914e6261b3ba3a6b76d83691706bc1b9ee90",
+      "taille": 563786
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00037.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "fab3ac4be45c781a1f0def2bcbec87e7df7448cca289e3f0efe528a4bb5accae",
+      "taille": 564949
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00038.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "121a02911d5b75737496749ed87a0ad1c414d084568ce9d7c9276e05bd76c176",
+      "taille": 563505
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00039.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "936062c671f19e0d7e5b9032ce01deae464090ee2993dfbf2790b46b3c9c7998",
+      "taille": 558160
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00040.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "b3ef6779ada4a3461dfaa9c82697b2dad04f92726e3750fd5fc1b312e655e34b",
+      "taille": 562044
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00041.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "bf47b6428b3e5cbbdcc32206cd62892bc3fa651f06178effc811316b15a324d7",
+      "taille": 565635
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219/page_00042.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "c06267a22a4bf64130718ac65d70e41a32274228618fa19f97cb130e4c22b302",
+      "taille": 349660
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219_tentative1_abandonnee/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "8c7ea597e689a3fa90fcbbb159a84aaca8b2afa4ca7f1976eeb1ca80d2ed072d",
+      "taille": 2914
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219_tentative1_abandonnee/page_00000.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "337a365d3eeca085db582e1113b29ceed79af4c8db22c6b6bae1add66727bc7b",
+      "taille": 1302630
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219_tentative1_abandonnee/page_00001.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "b1505e2ce5f144a4a6a47f11b9ad41a4a51b5968a29bf18c243274068cf54c71",
+      "taille": 1185042
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219_tentative1_abandonnee/page_00002.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "d0f77ad9a7f5e98aff819ed0b46998d5ec9c02b53dfe83b91ea14b86d75dba04",
+      "taille": 1243261
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219_tentative1_abandonnee/page_00003.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "4af2f05c6945effd9f36cd9afb6151887101f8f306a14e84da8f7379c1998ffd",
+      "taille": 1253074
+    },
+    {
+      "chemin": "population/brut/cleveland_20261219_tentative1_abandonnee/page_00004.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "832c2efbc6afbb2925eddda2aba995e3a5bfc33612f3aa7a3be032ede0063c8d",
+      "taille": 1238199
+    },
+    {
+      "chemin": "population/brut/joconde_20261219/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "232c3526b8254deb667d2c8581c10c73482431acea1e2f3b945010f6f0895580",
+      "taille": 1981
+    },
+    {
+      "chemin": "population/brut/joconde_20261219/curl.log",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "449d01ab66133e8f7da3f08d7d646b08afdbf3a29e67a5019f953c3c2f37eb08",
+      "taille": 66
+    },
+    {
+      "chemin": "population/brut/joconde_20261219/debut_telechargement.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "e70b39fe2dfc0312cf92c97368b87c68b51fac03417c1e5621106a80f9b27848",
+      "taille": 21
+    },
+    {
+      "chemin": "population/brut/joconde_20261219/entetes_http.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "660da4813b7855fa923ebf1c320a90aad4c9ba8555185089ef4190776a7e6c14",
+      "taille": 396
+    },
+    {
+      "chemin": "population/brut/joconde_20261219/entetes_reprise.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "a3b2843def5dec0f1c5880ddbcaf389559132f89b6c7a6801ae846101a967261",
+      "taille": 462
+    },
+    {
+      "chemin": "population/brut/joconde_20261219/fin_telechargement.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "8701a4415923b0d1861f94b050fe419f60839356eea83a76f5a6907b00baf6c7",
+      "taille": 21
+    },
+    {
+      "chemin": "population/brut/joconde_20261219/joconde.csv.sha256",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "317078c5fe9fb8ae803c1dca3bc1d9e9d6b46dbf5a5b2a4133f9d7a4af33552e",
+      "taille": 78
+    },
+    {
+      "chemin": "population/brut/joconde_20261219/journal_telechargement.txt",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "7b841627418d2bc2fee8b663a5beff71f1e0630b44f84d3289524c4d037872e4",
+      "taille": 49
+    },
+    {
+      "chemin": "population/brut_2012/aic_dump_20261220/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "419ac00bdda9ed51d65c9b1411b88259d688faf2e8391fb18d5ccba7ff7c635f",
+      "taille": 3077
+    },
+    {
+      "chemin": "population/brut_2012/pop_merimee_20261220/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "905cfe06f7b30cf8d64dec27f7e5530552d124a0b96f10521c20907e172e9216",
+      "taille": 995
+    },
+    {
+      "chemin": "population/brut_2012/pop_palissy_20261220/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "68a1285a7eeffcffa4877ce1b585fcc30dd38af607754d08bf517db65da47413",
+      "taille": 2211
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/MANIFESTE.json",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e1b59ef44445b5fc9ac783254a57c3e9ab2de97a7329c4c1f3c641ecf61728aa",
+      "taille": 39334
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_00.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "b4fb472ad7c7deb430ec0ade26f8093635d6ff175cb55cc3c757f471f9569f03",
+      "taille": 6814
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_01.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "ca2d609b8cbbac3aafeb6906f5404aeb55f4aaea24b89f145027df69bb9b757b",
+      "taille": 7316
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_02.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "2cd9a6aba2dc2005efcee8145753911bec0327b8aeaac0f2ec8d1c378d426d67",
+      "taille": 3462
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_03.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_04.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "ac6a8a212bf0cecfae7be8b6802a6ea1f268503d27dd3bc8c84de8dc7663cfce",
+      "taille": 4062
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_05.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e0ad41509a8113006e599d48df1ede116b068def4a6bcca527d04da329f62bd6",
+      "taille": 7903
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_06.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "bbe098a3bcbdaf03d7fc5865114fa0c140ac7eddf07c0900424c789021b2e192",
+      "taille": 13295
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_07.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "d8b618e93bd6fa58c64efac19a59e385aa5d1038ac7ebe5092dceb52f4a7a2d9",
+      "taille": 6775
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_08.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "d961a7cec0131f3b1417e5d85c7f0ba59a17db7155e17bff9bcbcc2016ad7aa6",
+      "taille": 14766
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_09.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "540a5563ddb0f41f35f460e82bdeb55b65a9eb8fb2ae8d223202b69c60e92167",
+      "taille": 11880
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_0a.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "1b8d4e06b5bf9b125aad5b5be7c6c69c180be9f644f7d11d6886c8e1bf04afae",
+      "taille": 4186
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_0b.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_0c.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_0d.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "74dd0c23c22fe781c45b940a31297b2c54cd035b70dfb58d7d248d9c6d24dbb8",
+      "taille": 6381
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_0e.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "26fab3c6ff0ab91695b026a854fd889f00ce211362e6b7e72a6bda8ed9717ef3",
+      "taille": 10352
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/acm_0f.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "b139dbee5c50852a0f1a318315127e66770693dfe1b90c5a51a2a9de63fbc62d",
+      "taille": 3428
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_00.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "173938d5bd37ea819fae40f0ddff5a58de8e69dc6907a0492ba39b67a5ba9048",
+      "taille": 949179
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_01.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "ae817191c118a9e3e99d53c9bc0fa399628052d9debe5961ac9b88faa140456b",
+      "taille": 1029636
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_02.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "124bd5e2c2f1014fa3552c92ac8e8f4dff6267ec2a6ab088a6f51f44b8d81435",
+      "taille": 857309
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_03.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "43b486d4186b21d097754ab694af96cd91880231fc61224f9b90dcd823202f7a",
+      "taille": 820988
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_04.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "46ef6021a412071bb68cd3db17b8b601edc38d15ee77c905ed9859eb43b8f53b",
+      "taille": 1095748
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_05.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "c4a84c16075b04363cf040f9f712808670c07b009b09c8f893b958301f655ad8",
+      "taille": 825508
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_06.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "5a6445c4e5fa6798227ae0fa3a2bf10d8213f5d90f517a105d49181b7fb522c1",
+      "taille": 907771
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_07.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "8289eee866f5bc7933f02f305eb5bd839a38a9947ca931b0818ca4ca24943200",
+      "taille": 979870
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_08.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "1f5f85204ad7aba6c88065018dff62d9747cc1780deab2105666e5159cf0a707",
+      "taille": 836963
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_09.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "af37c95cb4ffedfd1c3002e0c7df99f591fa6d1576e2e3075c2dad16931954f2",
+      "taille": 860235
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_0a.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "057f24f286402e64f0ac28da9352db097a824adb7914e3fd140981c635df376c",
+      "taille": 809687
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_0b.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "8a2cbe1940760d74634c9f4efe8210f2cfb6ad07bb050986431b547527a50e27",
+      "taille": 821613
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_0c.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "914967f8a874ccaceddffb475a6b44b1cc19c9746acaf5f0fcf05c1692955d9f",
+      "taille": 1036806
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_0d.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "d99df5526da8728e745423cff038b655aee212483f398308d20af30e2cc1d6d5",
+      "taille": 892343
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_0e.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "6c8dbd484357a4e950192212c2190235a829c4316b7a10647a783d02578455b3",
+      "taille": 962944
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/chndm_0f.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "9d9c455d0b5ee83af9eb11b442f24fd9c74df8d6fee7ee989614d3fc33d2895a",
+      "taille": 871491
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_00.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "8fc7f489d34d265273cb356cde6324bca8b44de9161d66cae0ad883a6f5d3bd6",
+      "taille": 8763
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_01.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "87088bb8d4e612b6a089ee941b7465ed9b05f921981af391f2356e60f4a1e174",
+      "taille": 5192
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_02.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "37c2051359276461f63978b9a9dbe77efcc95609a6e3d31774f788c5f19a3d3b",
+      "taille": 16453
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_03.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_04.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_05.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "7708e49d269b02ec336a952d450052fc2a3296e1da4417af535a898474a31e36",
+      "taille": 10209
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_06.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "034723d079262e6af54d42cb6a4e06171e5fae9ba56a5869f3544a508aa1dd29",
+      "taille": 5530
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_07.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "f92d8b8a3f44a0316886833feeaf26cb06b782117786b666301db4456e540b55",
+      "taille": 11285
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_08.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "d49db6155514f9b2721911344f018dda663d062a2f382ab637f5c94a4433e2ec",
+      "taille": 10696
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_09.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "d37aeaa09b6049807cef86027a8ee142aee3ae49fa893b92d61254b23387509c",
+      "taille": 5542
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_0a.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "aa6b3800af6cde2bad64ac0c00b37a5ee0a53ac8fe65661d15b8d6dc09fa36df",
+      "taille": 4457
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_0b.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "3ce0be1a578dddee1ee333176579285e05e62f708136c2de54c2fc063a8e53f4",
+      "taille": 13891
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_0c.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "1071e6e2259ee9a6ef2c653256874f5600678268005813d92d2de1f56f4b8e70",
+      "taille": 9900
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_0d.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_0e.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "2d47ff4a5622013c07ad8271b0e8c8d867b73a537f87a184fcde80ded12abe55",
+      "taille": 22592
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/hac_0f.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "a4698f7dbd2a72a912d0581d37eb1427b9c445e6513bb509bdc46e911080ba3b",
+      "taille": 10546
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_00.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "db2e77f73f73455b4139d902245ef50c5d5bfc8e5b4c1a1a7047d5f2107ab2e9",
+      "taille": 682901
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_01.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "264111e56198ce7eeb9b5096a6997225cddb5f94f4a5d95157223a44f541dd2f",
+      "taille": 683748
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_02.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "60f42b5ca543cc8085a58d6ea568d9d1f5a1bbb6f59b38f8ff4aec33712ca5d2",
+      "taille": 692012
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_03.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "a4aae5d6deec94721a7bb15e44c150da13ba77a25fbecdee9c67ad8196d6c44d",
+      "taille": 704170
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_04.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "78ddeb273dfa9a1b57dea587aba1dc9ad3b1499c5db20c26ab4c6cc07877d8ba",
+      "taille": 651908
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_05.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "4cd96292e4be3e25ef79411b01280acf4e984e917299f89e039e1ac83b0ca199",
+      "taille": 668888
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_06.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "5302843da5779d2bcfaba1752a03c7c4c848a1cf395b74bc866b3b00cdcc9c23",
+      "taille": 794149
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_07.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "a514f0805866bc0ea377a0b909add783aa2812893bda8ef30510f48b6da1bf1c",
+      "taille": 663314
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_08.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "7377ba4f8f0aa6ab3f1237da702defd0825063e054878ce6ebafff4f0af524e1",
+      "taille": 740502
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_09.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "47a4151f9a2e848abab0940ba0d50bc4d69d73690faab976e5f18afd51edf196",
+      "taille": 675724
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_0a.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "a448f9b8d4e2d456d3a505b92577b348584c0fa5b9681f3a2a8730aedc6ade21",
+      "taille": 736550
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_0b.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "33adb7f83e3f5a9d7629879d507d78c1735085c8830cd65c5db11671eff6d1ff",
+      "taille": 816653
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_0c.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "dfd62d518cbdd3c658e9fe1f4f2eec8ceaa1dc3260598c10b84b752124c14a26",
+      "taille": 710075
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_0d.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "60a650a3c9f119abda181f2b695d2290c33ba82ca5cb370136151fd852f0d9be",
+      "taille": 752928
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_0e.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "947f54f0c007c4b9008450b603dc978bf85ae66788aa1419f269446da5fa7e79",
+      "taille": 662060
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmaahc_0f.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "6fc7cf039123e953f467e555de380fb1e5e424e4411fc014ad3943727ed2453b",
+      "taille": 668210
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_00.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_01.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "c64bca3532c6e048084cf1973ca1c3de6fd2093b8944fa83a12520fe6a70039d",
+      "taille": 5815
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_02.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_03.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "76cc16072a6a236c6c5f12e5b80838ce68d5db769f46ec5baac71b467218c616",
+      "taille": 14525
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_04.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_05.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_06.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_07.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "29caf248408c9d15b9cd6e7368de5bf25446b09a2dc595eae9f0c9a89ea317ff",
+      "taille": 6386
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_08.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e4d11fded83ad0c7f39c73559a67076a29576c64c60f5f1f589a86445556526a",
+      "taille": 10748
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_09.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_0a.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_0b.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_0c.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "b8529c4acf23f66a8e038d7158c3acead07ca3ccdf62280d41345e68270e7400",
+      "taille": 8178
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_0d.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_0e.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "population/brut_2012/smithsonian_20261220/nmafa_0f.txt",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "5d85e6c8733f916e78de949d482eba18742eac56a5d607654189ca6c493106cc",
+      "taille": 11966
+    },
+    {
+      "chemin": "population/corpus_extrait/aic.jsonl",
+      "forme": "archive:population.tar.xz",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "ebc05f8de3741684e18800bc9f67e716ea5c52fa06ac19edbcf76b57fd006b28",
+      "taille": 19600175
+    },
+    {
+      "chemin": "population/corpus_extrait/cleveland.jsonl",
+      "forme": "archive:population.tar.xz",
+      "licence": "par_enregistrement (Cleveland Museum of Art, filtre cc0=1 de l API ; https://openaccess-api.clevelandart.org)",
+      "role": "population",
+      "sha256": "e373cede3b622d8ea5d0125c5f90e8aec186948a18b0412519ac07f4638304d9",
+      "taille": 19104710
+    },
+    {
+      "chemin": "population/corpus_extrait_2012/aic_alt.jsonl",
+      "forme": "clair",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "94836e7197129edbebc578db8485e7b86589790e95105841f0e2cc9292501b37",
+      "taille": 1287192
+    },
+    {
+      "chemin": "population/corpus_extrait_2012/hac.jsonl",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "d396c6df437656e26721c2e1931f70921fed3943c91e6fcf305959d648151803",
+      "taille": 45290
+    },
+    {
+      "chemin": "population/corpus_extrait_2012/nmaahc.jsonl",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "d904aea8e04780806397f241ebdca13a20b4be95386805e6fcd736bf67f7eb04",
+      "taille": 1688991
+    },
+    {
+      "chemin": "population/corpus_extrait_2012/nmafa.jsonl",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "1021074c70ce6318bd03c693adf3cc73dca01e9ed8018b7b39a4fc88aac87e36",
+      "taille": 7728
+    },
+    {
+      "chemin": "population/corpus_extrait_2012_essai1_abandonne/aic_alt.jsonl",
+      "forme": "archive:population.tar.xz",
+      "licence": "CC0 1.0 (champs hors description) ; CC BY 4.0 (champ description) ; attribution https://www.artic.edu/terms (Art Institute of Chicago)",
+      "role": "population",
+      "sha256": "e6796eacd1c5386f038d709ed2fe73200841cb4e4e63fc0fe6efdd457c3df215",
+      "taille": 21581350
+    },
+    {
+      "chemin": "population/corpus_extrait_2012_essai1_abandonne/hac.jsonl",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "d396c6df437656e26721c2e1931f70921fed3943c91e6fcf305959d648151803",
+      "taille": 45290
+    },
+    {
+      "chemin": "population/corpus_extrait_2012_essai1_abandonne/nmaahc.jsonl",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "d904aea8e04780806397f241ebdca13a20b4be95386805e6fcd736bf67f7eb04",
+      "taille": 1688991
+    },
+    {
+      "chemin": "population/corpus_extrait_2012_essai1_abandonne/nmafa.jsonl",
+      "forme": "clair",
+      "licence": "par_enregistrement (Smithsonian Open Access, CC0 par enregistrement ; https://github.com/Smithsonian/OpenAccess)",
+      "role": "population",
+      "sha256": "1021074c70ce6318bd03c693adf3cc73dca01e9ed8018b7b39a4fc88aac87e36",
+      "taille": 7728
+    },
+    {
+      "chemin": "population/reservoir/MANIFESTE_RESERVOIR.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "2da945b3f96d06f93183f97daa991e7ea2fddceaa4d96cebb3eee65ca3e2233e",
+      "taille": 554
+    },
+    {
+      "chemin": "population/reservoir_v2/MANIFESTE_RESERVOIR_V2.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "f5043bb0830a0143189deac36e21b9d7bdd63c36e83b73fa3a1bf66283fe270b",
+      "taille": 765
+    },
+    {
+      "chemin": "population/reservoir_v2_essai1_abandonne/MANIFESTE_RESERVOIR_V2.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "population",
+      "sha256": "17301b4d4e2fffc9b9b4388514041274f2872ea685bc0823269c9d9b3ab1e232",
+      "taille": 765
+    },
+    {
+      "chemin": "resultats_bruts/EMPREINTES_PRIVEES_resultats_bruts.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "ce0c42dceaaeb4ea80e26f0722cb181a8a677fc271013fbb125f593e5346f3b5",
+      "taille": 3962
+    },
+    {
+      "chemin": "resultats_bruts/exclusion/collecte_20261219/rapport_collecte.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "17dd8177a5a193bc33f467869f6be6b9dda6ea8a91e7e790014f4c1f1d18370f",
+      "taille": 456
+    },
+    {
+      "chemin": "resultats_bruts/pilote/etape2_candidats/MANIFESTE_candidats.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "b4653c8d9b3772cfbe8574bf6c594fb25521f0d7e8da684ee6473e909f96a221",
+      "taille": 2038
+    },
+    {
+      "chemin": "resultats_bruts/pilote/etape2_candidats/controle_alternatives.json",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "resultats_bruts",
+      "sha256": "d84afaa4ea3df3c0e85a31fe4da3c4b55ea30bb409278d5869514d301be8b888",
+      "taille": 272
+    },
+    {
+      "chemin": "scripts/EMPREINTES_PRIVEES_scripts.tsv",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "c2a7b14cd9049e45bdeb8daa1244441b2ef670b5ef98f0e91a201f5e60e403fc",
+      "taille": 2228
+    },
+    {
+      "chemin": "scripts/scripts/collecter_bancs.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "bb417177f998683b0469b528a7fee4c119725daaef10ba4f21951986b4acc01c",
+      "taille": 7495
+    },
+    {
+      "chemin": "scripts/scripts/comptes_strates_v2.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "67ec174ad6b5fbb5587aea55bc7603ed3213c27f5485dcb0f91195e2f070c5d4",
+      "taille": 2018
+    },
+    {
+      "chemin": "scripts/scripts/ecrire_manifeste_global.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "4e68980b8eee7eac449f1053d9ec677d86c5933520b81fc209974f0865903830",
+      "taille": 3342
+    },
+    {
+      "chemin": "scripts/scripts/ecrire_manifestes_2012.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "6c9e1ee769b56d595e5e19bbcb9d2501a118eca23f2fe49d9bf14b4ab71ed487",
+      "taille": 12204
+    },
+    {
+      "chemin": "scripts/scripts/ecrire_manifestes_brut.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "0efeaeef03b1b55b4022ddd55c822eaa03c6b4886c620be582bb078ee056a81c",
+      "taille": 4394
+    },
+    {
+      "chemin": "scripts/scripts/essai_exclusion.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "3f329ecc2d932bb01963f3badf83af8ffcde883cf8ce6edfc3224b0ba5e17730",
+      "taille": 2154
+    },
+    {
+      "chemin": "scripts/scripts/extraire_corpus.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "3d7c01048425c41f3c3bead4e5284ef362b9035514407a652145d6709919baa4",
+      "taille": 6570
+    },
+    {
+      "chemin": "scripts/scripts/extraire_corpus_2012.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "45421627c0c20808474c1ecf916f66f181b13248a69a8032f069f72d1983ef6a",
+      "taille": 11185
+    },
+    {
+      "chemin": "scripts/scripts/gloses.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "c38b29d2037f200fe80d52a99d112db50942c25c4020cbd446968f7262ff1ddb",
+      "taille": 4878
+    },
+    {
+      "chemin": "scripts/scripts/pilote_textes.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "45aa0a0554dc041b00da0d7f9dfe30a04908c36b1b88b7b66ecc45b70f0c848f",
+      "taille": 5638
+    },
+    {
+      "chemin": "scripts/scripts/pilote_tirer.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "ad15b016651541c7843bae36d5cc4c46cfa7c20c9b8bed02d818fd0312057b39",
+      "taille": 12865
+    },
+    {
+      "chemin": "scripts/scripts/quasi_doublons_reservoir.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "23a7899a85d61b175c28479a04c81ac3a4be7a7632761e5cc7141cae5cb0ac6a",
+      "taille": 1766
+    },
+    {
+      "chemin": "scripts/scripts/telecharger_2012.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "c58b7101a15ce7614705f1748cde953ff961ba0ca8ee9d7d553ffea0877f8e5c",
+      "taille": 3868
+    },
+    {
+      "chemin": "scripts/scripts/telecharger_api.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "483479658d75a7b27db6d66bf505167e3247f78875ed544fb25203b3e38bc7d3",
+      "taille": 5313
+    },
+    {
+      "chemin": "scripts/scripts/tirer_reservoir.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "cf16729a71212f47827ec9c3bde7d5b0308f07363e03252703f182f612bfcb44",
+      "taille": 10658
+    },
+    {
+      "chemin": "scripts/scripts/tirer_reservoir_v2.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "3171aae68ecc1527c8c8332806ab0eabfcf30cb0fe46c76ab6708d288cbcce4a",
+      "taille": 13937
+    },
+    {
+      "chemin": "scripts/scripts/verifier_quasi_doublons_v2.py",
+      "forme": "clair",
+      "licence": "non_decidee (contenu original du projet ; décision de la propriétaire à prendre)",
+      "role": "scripts",
+      "sha256": "34a0d7060f0eabecdbfb32bca0a97e59fe404c59355a6a669684f581859b5769",
+      "taille": 2665
+    }
+  ],
+  "identifiant": "sel_jeu_v2",
+  "moteur": {
+    "branche": "claude/sel-candidats-k",
+    "commit": "e98a5be517f6cde395a1a96ed0b6637dea0a1e52",
+    "variables": {}
+  },
+  "objet": "Sélection du jeu SEL : réservoirs, pilote, candidats de K, exclusions, paquet de qualification (privé). Moteur e98a5be5 (outil des candidats) ; K et noyau au commit 853b607a.",
+  "protocole": {
+    "chemin": "campagnes_2012/protocoles/PROTOCOLE_SEL.md",
+    "commit": "b0ec0b372952ae9efe9173688f5ac240666299ad"
+  },
+  "ressources": [
+    {
+      "archivee": false,
+      "empreinte": "3a6e52b31ebfe78dc59ca90cdeca6b1fe7d11b63d52bc67d2ba2f064d9088596",
+      "licence": "composite : WordNet 3.0 (licence Princeton) ; DBnary CC BY-SA 4.0 ; WOLF CeCILL-C ; AAT ODC-By (le manifeste de K indique CC0 1.0 pour AAT : écart signalé)",
+      "nom": "K",
+      "recette": "reconstruction privée",
+      "version": "k_iconclass_0_4_aat202612"
+    }
+  ],
+  "sans_objet": [
+    {
+      "raison": "aucune adjudication dans cette campagne",
+      "role": "adjudications"
+    },
+    {
+      "raison": "aucune annotation dans cette campagne : sélection de textes et outils seulement",
+      "role": "annotations"
+    }
+  ],
+  "verification": {
+    "date": "2026-12-20",
+    "resultat": "ok"
+  }
+}

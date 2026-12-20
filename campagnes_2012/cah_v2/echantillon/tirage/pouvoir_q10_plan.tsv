@@ -1,0 +1,5 @@
+campagne	palier	n_accords	deff_kish_poids	deff_moyen_simule_a_10pct	p_declenche_si_5pct	si_10pct	si_15pct	si_20pct	si_30pct	n_simulations
+P1	15	102	1.000	1.010	0.028	0.597	0.943	0.997	1.000	600
+P1	10	68	1.000	1.015	0.047	0.532	0.900	0.990	1.000	600
+C5	15	38	1.329	1.484	0.005	0.097	0.338	0.652	0.938	600
+C5	10	36	1.486	1.551	0.012	0.087	0.265	0.603	0.915	600

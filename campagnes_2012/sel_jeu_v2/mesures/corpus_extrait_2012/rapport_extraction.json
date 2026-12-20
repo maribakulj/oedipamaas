@@ -1,0 +1,47 @@
+{
+ "aic_alt": {
+  "lues": 140380,
+  "avec_alt_text": 124210,
+  "trop_court": 100555,
+  "eligibles": 1336,
+  "sans_alt_text": 16170,
+  "gabarit_a_work_made_of": 22314,
+  "langue_non_en": 5,
+  "licence_text_lue": "The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data in this response is licensed under a Creative Commons Zero (CC0) 1.0 designation and the Terms and Conditions of artic.edu."
+ },
+ "smithsonian_chndm": {
+  "lues": 3492,
+  "metadata_usage_CC0": 3492,
+  "sans_description": 492,
+  "trop_court": 599,
+  "eligibles": 2374,
+  "langue_non_en": 27
+ },
+ "smithsonian_nmaahc": {
+  "lues": 2453,
+  "metadata_usage_None": 1010,
+  "metadata_usage_CC0": 1443,
+  "eligibles": 1187,
+  "trop_court": 256
+ },
+ "smithsonian_nmafa": {
+  "lues": 8,
+  "metadata_usage_CC0": 8,
+  "eligibles": 7,
+  "langue_non_en": 1
+ },
+ "smithsonian_hac": {
+  "lues": 27,
+  "metadata_usage_CC0": 27,
+  "eligibles": 27
+ },
+ "palissy": {
+  "lues": 296338,
+  "trop_court": 243998,
+  "detenteur_ministere_seul": 50303,
+  "eligibles": 52081,
+  "langue_non_fr": 259,
+  "detenteur_tiers_ou_absent": 1778
+ },
+ "min_mots": 15
+}

@@ -1,0 +1,15 @@
+{
+ "C5": {
+  "bloc_reproduit": "## Question et réponses",
+  "fichier": "bancs_phase1/v3/precision_codage_libre/PROTOCOLE.md",
+  "sha256_bloc": "e9967a6c17fcb04754a786fc6ebb5b104777fdadcad98d03f7d044b2cdbbbd79",
+  "sha256_fichier": "78b9a5f9164a2e4405101f60827eaeb7ee2f8f7500dd1fb5f0ec5fbd21c83557",
+  "sha256_lignes_entete_19_12": "506cfd6f234c04d489e6a985dd0d484f6f444242676676ade55e319caee1dd1c",
+  "verifie_egal_a": "c5_ablations/feuilles/{fr,en}.json (question, table_des_reponses, accompagnement_des_reponses)"
+ },
+ "P1": {
+  "fichier": "etudes/lexicalisation_fr_1412/qualification_couples/campagne/annot/A/CONSIGNES_P1.md",
+  "identique_a": "etudes/lexicalisation_fr_1412/qualification_couples/campagne/annot/B/CONSIGNES_P1.md",
+  "sha256": "21477fcdcf4543d3052d0f1ecf0d1983f4000b6ec0b964d036f0bd2b97e901e1"
+ }
+}

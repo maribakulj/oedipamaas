@@ -1,0 +1,11 @@
+{"campagne": "P1", "evenement": "feuille", "lot": "coeur-lot01", "n_elements": 50, "n_ids_reserves_sans_texte": 1, "somme_controle": "sha256:aa9a1de7ef00f9f27ce0223bb3d47724d7fd1a55a155a8bf59e465de488bea47"}
+{"campagne": "P1", "evenement": "feuille", "lot": "coeur-lot02", "n_elements": 51, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:016b9dcbbaf78630d83c288d598665aa9f0968ac2521d701439293986e492fb9"}
+{"campagne": "P1", "evenement": "feuille", "lot": "extension-lot01", "n_elements": 26, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:b87902b1bc555a348d27b51f66b39598e4e4d65b7db629ece7d69c8dffa0a3bb"}
+{"campagne": "P1", "evenement": "feuille", "lot": "extension-lot02", "n_elements": 25, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:bd94be8fbea0c31261a6729655170f87cc0f4b69c47e34eb0de400d7d9fa0dd5"}
+{"campagne": "P1", "evenement": "feuille", "lot": "pilote", "n_elements": 10, "somme_controle": "sha256:a23a0884175680e1e9dff1625448807c76019537c46b9068be2e6f45a70d9164"}
+{"campagne": "C5", "evenement": "feuille", "lot": "coeur-lot01", "n_elements": 18, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:921a3e914ee0a115a28c21b6a792d2fac43bbc1bae9f0c72b2c484a59924f6a0"}
+{"campagne": "C5", "evenement": "feuille", "lot": "coeur-lot02", "n_elements": 18, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:d8feaf127e8dbdd87ca3633e48de4c9a96d31f790c12fc0d9262eb2a116385d8"}
+{"campagne": "C5", "evenement": "feuille", "lot": "coeur-lot03", "n_elements": 17, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:f2551812eb8358954e6b42c03f5ef0e228459549912fadae80bc9c9ab423cfc6"}
+{"campagne": "C5", "evenement": "feuille", "lot": "extension-lot01", "n_elements": 2, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:4a3314cc437fd9446009ac60baa805d47b2f0fc7c57f282436717e9dbad4e40d"}
+{"campagne": "C5", "evenement": "feuille", "lot": "extension-lot02", "n_elements": 2, "n_ids_reserves_sans_texte": 0, "somme_controle": "sha256:bd23b577dca640dd57eb42e847fa955ff4f9d25bb883a997d43203e9ed7d8cac"}
+{"campagne": "C5", "evenement": "feuille", "lot": "pilote", "n_elements": 10, "somme_controle": "sha256:6419ba064bdee033adf608933d3fe798ca33ce224fc90e71c006c4d38d4eac0a"}

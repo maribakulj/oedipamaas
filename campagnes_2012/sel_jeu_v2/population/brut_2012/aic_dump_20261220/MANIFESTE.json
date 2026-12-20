@@ -1,0 +1,62 @@
+{
+ "source": "aic_dump",
+ "debut": "2026-12-20T14:03:45+00:00",
+ "fin": "2026-12-20T14:03:49+00:00",
+ "user_agent": "bibliographie-corpus/1.0",
+ "cle_api": null,
+ "compte": null,
+ "fichiers": [
+  {
+   "http": 200,
+   "octets": 125697094,
+   "sha256": "c876ff3284fe8921740f54744a4643a0c4425d3402e276b03928090c84d949e9",
+   "entetes": {
+    "Last-Modified": "Sun, 20 Dec 2026 06:43:42 GMT",
+    "ETag": "\"6edafe41cc9dbc40d4f74be04adddbca-24\"",
+    "Content-Length": "125697094",
+    "Content-Type": "application/x-bzip2"
+   },
+   "url": "https://artic-api-data.s3.amazonaws.com/artic-api-data.tar.bz2",
+   "fichier": "artic-api-data.tar.bz2",
+   "secondes": 3.4
+  }
+ ],
+ "licence_lue": {
+  "champ_texte": "thumbnail.alt_text (texte alternatif de l'image) de chaque fichier json/artworks/{id}.json du dump complet",
+  "licence_champ_texte": "CC0 1.0 : « All other data in this response is licensed under a Creative Commons Zero (CC0) 1.0 designation and the Terms and Conditions of artic.edu » (le champ `description` est en CC BY 4.0, pas alt_text)",
+  "info_license_text_verbatim": "The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data in this response is licensed under a Creative Commons Zero (CC0) 1.0 designation and the Terms and Conditions of artic.edu.",
+  "info_license_links": [
+   "https://creativecommons.org/publicdomain/zero/1.0/",
+   "https://www.artic.edu/terms"
+  ],
+  "sources_lues": [
+   {
+    "url": "https://raw.githubusercontent.com/art-institute-of-chicago/api-data/main/README.md",
+    "date": "2026-12-20",
+    "dit": "dump complet, mis à jour mensuellement ; « all content may have different licensing terms. Please be mindful of the info.license_text and info.license_links fields »"
+   },
+   {
+    "url": "https://www.artic.edu/terms",
+    "date": "2026-12-20",
+    "dit": "« certain data about the museum's collections [...] has been made available through AIC's Public API under the CC0 license »"
+   },
+   {
+    "url": "https://api.artic.edu/docs/",
+    "date": "2026-12-20",
+    "dit": "non lu (HTTP 403 pour l'outil de lecture de pages)"
+   }
+  ],
+  "version_du_dump": "d75fdc297bb60cf29e21065ee7a0498c3f382c20",
+  "reserve": "le champ alt_text n'a pas de licence propre : il relève de « all other data » ; 94 % des textes de 15 mots ou plus sont un gabarit « A work made of … » généré à partir du medium (exclus : corpus_extrait_2012_essai1_abandonne/NOTE.txt)",
+  "comptes_extraction": {
+   "lues": 140380,
+   "avec_alt_text": 124210,
+   "trop_court": 100555,
+   "eligibles": 1336,
+   "sans_alt_text": 16170,
+   "gabarit_a_work_made_of": 22314,
+   "langue_non_en": 5,
+   "licence_text_lue": "The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data in this response is licensed under a Creative Commons Zero (CC0) 1.0 designation and the Terms and Conditions of artic.edu."
+  }
+ }
+}

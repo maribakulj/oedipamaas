@@ -1,0 +1,64 @@
+{
+ "source": "cleveland",
+ "base": "https://openaccess-api.clevelandart.org/api/artworks/",
+ "parametres": [
+  [
+   "cc0",
+   "1"
+  ],
+  [
+   "fields",
+   "id,accession_number,share_license_status,title,creation_date,culture,technique,department,collection,type,description,did_you_know,url,copyright,creditline,updated_at"
+  ]
+ ],
+ "taille_page": 1000,
+ "debut": "2026-12-19T21:35:25+00:00",
+ "fin": "2026-12-19T21:36:58+00:00",
+ "total_annonce": 42635,
+ "notices_lues": 4999,
+ "pages": [
+  {
+   "fichier": "page_00000.json",
+   "url": "https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&fields=id,accession_number,share_license_status,title,creation_date,culture,technique,department,collection,type,description,did_you_know,url,copyright,creditline,updated_at&limit=1000&skip=0",
+   "http": 200,
+   "octets": 1302630,
+   "sha256": "337a365d3eeca085db582e1113b29ceed79af4c8db22c6b6bae1add66727bc7b",
+   "notices": 1000
+  },
+  {
+   "fichier": "page_00001.json",
+   "url": "https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&fields=id,accession_number,share_license_status,title,creation_date,culture,technique,department,collection,type,description,did_you_know,url,copyright,creditline,updated_at&limit=1000&skip=1000",
+   "http": 200,
+   "octets": 1185042,
+   "sha256": "b1505e2ce5f144a4a6a47f11b9ad41a4a51b5968a29bf18c243274068cf54c71",
+   "notices": 1000
+  },
+  {
+   "fichier": "page_00002.json",
+   "url": "https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&fields=id,accession_number,share_license_status,title,creation_date,culture,technique,department,collection,type,description,did_you_know,url,copyright,creditline,updated_at&limit=1000&skip=2000",
+   "http": 200,
+   "octets": 1243261,
+   "sha256": "d0f77ad9a7f5e98aff819ed0b46998d5ec9c02b53dfe83b91ea14b86d75dba04",
+   "notices": 1000
+  },
+  {
+   "fichier": "page_00003.json",
+   "url": "https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&fields=id,accession_number,share_license_status,title,creation_date,culture,technique,department,collection,type,description,did_you_know,url,copyright,creditline,updated_at&limit=1000&skip=3000",
+   "http": 200,
+   "octets": 1253074,
+   "sha256": "4af2f05c6945effd9f36cd9afb6151887101f8f306a14e84da8f7379c1998ffd",
+   "notices": 1000
+  },
+  {
+   "fichier": "page_00004.json",
+   "url": "https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&fields=id,accession_number,share_license_status,title,creation_date,culture,technique,department,collection,type,description,did_you_know,url,copyright,creditline,updated_at&limit=1000&skip=4000",
+   "http": 200,
+   "octets": 1238199,
+   "sha256": "832c2efbc6afbb2925eddda2aba995e3a5bfc33612f3aa7a3be032ede0063c8d",
+   "notices": 999
+  }
+ ],
+ "licence_lue_dans_les_reponses": "champ share_license_status de chaque notice (filtre cc0=1) ; voir MANIFESTE_LICENCE.md",
+ "user_agent": "bibliographie-corpus/1.0",
+ "cle_api": null
+}

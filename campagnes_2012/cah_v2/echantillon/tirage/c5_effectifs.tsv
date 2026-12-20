@@ -1,0 +1,9 @@
+cellule	N_h	n_h_10	pi_exacte_10	pi_10	poids_10	pi_simulee_moyenne_10	ecart_max_simulation_10	n_h_15	pi_exacte_15	pi_15	poids_15	pi_simulee_moyenne_15	ecart_max_simulation_15	cellule_fusionnee
+statut=accord|langue=en|S=S1|etiq=fausse+indecidable	40	6	3/20	0.150000	6.666667	0.150000	0.017500	6	3/20	0.150000	6.666667	0.150000	0.017500	1
+statut=accord|langue=en|S=S1|etiq=juste	15	6	2/5	0.400000	2.500000	0.400000	0.020500	6	2/5	0.400000	2.500000	0.400000	0.020500	0
+statut=accord|langue=en|S=S2|etiq=juste+fausse+indecidable	38	6	3/19	0.157895	6.333333	0.157895	0.016895	6	3/19	0.157895	6.333333	0.157895	0.016895	1
+statut=accord|langue=fr|S=S1|etiq=fausse+indecidable	77	6	6/77	0.077922	12.833333	0.077922	0.014078	6	6/77	0.077922	12.833333	0.077922	0.014078	1
+statut=accord|langue=fr|S=S1|etiq=juste	25	6	6/25	0.240000	4.166667	0.240000	0.016500	6	6/25	0.240000	4.166667	0.240000	0.016500	0
+statut=accord|langue=fr|S=S2|etiq=fausse	124	6	3/62	0.048387	20.666667	0.048387	0.015613	8	2/31	0.064516	15.500000	0.064516	0.013984	0
+statut=adjudique|langue=en|S=S1|etiq=juste+fausse	6	5	5/6	0.833333	1.200000	0.833333	0.010333	5	5/6	0.833333	1.200000	0.833333	0.010333	1
+statut=adjudique|langue=fr|S=S1+S2|etiq=juste+fausse	9	7	7/9	0.777778	1.285714	0.777778	0.019222	8	8/9	0.888889	1.125000	0.888889	0.010611	1

@@ -1,0 +1,56 @@
+{
+ "C5": {
+  "N": 334,
+  "accords_10": 36,
+  "accords_15": 38,
+  "adjudiques_10": 12,
+  "adjudiques_15": 13,
+  "cellules": 8,
+  "doublons_retest": 6,
+  "elements_en_attente_de_texte": 0,
+  "emboite": true,
+  "lignes_de_remise": 57,
+  "n_10": 48,
+  "n_15": 51,
+  "n_simulations": 2000,
+  "pilote": 10,
+  "proba_max_absence_de_representant": 0.009426776385339734,
+  "tailles": {
+   "10": 48,
+   "15": 51
+  },
+  "tailles_avant_minima": {
+   "10": 40,
+   "15": 51
+  },
+  "z2_moyen_simulation": 0.878,
+  "z_max_simulation_vs_pi_exacte": 3.254
+ },
+ "P1": {
+  "N": 915,
+  "accords_10": 69,
+  "accords_15": 103,
+  "adjudiques_10": 23,
+  "adjudiques_15": 35,
+  "cellules": 4,
+  "doublons_retest": 15,
+  "elements_en_attente_de_texte": 1,
+  "emboite": true,
+  "lignes_de_remise": 153,
+  "n_10": 92,
+  "n_15": 138,
+  "n_simulations": 2000,
+  "pilote": 10,
+  "proba_max_absence_de_representant": 5.475846801819548e-05,
+  "tailles": {
+   "10": 92,
+   "15": 138
+  },
+  "tailles_avant_minima": {
+   "10": 92,
+   "15": 138
+  },
+  "z2_moyen_simulation": 1.021,
+  "z_max_simulation_vs_pi_exacte": 4.056
+ }
+}

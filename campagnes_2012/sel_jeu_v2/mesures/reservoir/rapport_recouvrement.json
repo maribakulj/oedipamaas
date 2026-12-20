@@ -1,0 +1,224 @@
+{
+ "graine": 20261219,
+ "config": {
+  "aic": [
+   2000,
+   400
+  ],
+  "cleveland": [
+   2000,
+   400
+  ],
+  "joconde": [
+   4000,
+   60
+  ]
+ },
+ "pool_facteur": 2.5,
+ "seuils": {
+  "r_dans_b": 0.5,
+  "b_dans_r": 0.8,
+  "partiel": 0.2,
+  "min_shingles_b": 4
+ },
+ "sources": {
+  "aic": {
+   "eligibles": 13843,
+   "doublons_exacts_retires": 4446,
+   "apres_dedoublonnage": 9397,
+   "pool": 5000
+  },
+  "cleveland": {
+   "eligibles": 15681,
+   "doublons_exacts_retires": 6657,
+   "apres_dedoublonnage": 9024,
+   "pool": 5000
+  },
+  "joconde": {
+   "eligibles": 208214,
+   "doublons_exacts_retires": 26704,
+   "apres_dedoublonnage": 181510,
+   "pool": 10000
+  }
+ },
+ "chaines_de_developpement_comparees": 160898,
+ "identifiants_bancs": 0,
+ "empreintes_bancs": 160898,
+ "pool_total": 20000,
+ "exclus_du_pool": 500,
+ "exclus_par_raison": {
+  "tranche_de_tirage_de_developpement_joconde": 498,
+  "recouvrement_5grammes": 2
+ },
+ "exclus_par_source": {
+  "joconde": 499,
+  "aic": 1
+ },
+ "recouvrement_partiel_non_exclus_>=0.2": {
+  "nombre": 338,
+  "exemples": [
+   [
+    "aic:24214",
+    0.01,
+    0.25
+   ],
+   [
+    "joconde:M0332003822",
+    0.1,
+    0.2
+   ],
+   [
+    "joconde:M0333004437",
+    0.02,
+    0.25
+   ],
+   [
+    "joconde:50350200875",
+    0.21,
+    0.11
+   ],
+   [
+    "cma:112318",
+    0.01,
+    0.25
+   ],
+   [
+    "joconde:50190005520",
+    0.01,
+    0.25
+   ],
+   [
+    "cma:97141",
+    0.01,
+    0.2
+   ],
+   [
+    "joconde:M0023001136",
+    0.01,
+    0.25
+   ],
+   [
+    "joconde:04170021329",
+    0.03,
+    0.33
+   ],
+   [
+    "joconde:50350000153",
+    0.11,
+    0.2
+   ],
+   [
+    "joconde:03120042849",
+    0.0,
+    0.25
+   ],
+   [
+    "joconde:M0650001952",
+    0.06,
+    0.33
+   ],
+   [
+    "joconde:01380001497",
+    0.02,
+    0.25
+   ],
+   [
+    "joconde:M0289004555",
+    0.09,
+    0.5
+   ],
+   [
+    "aic:11434",
+    0.05,
+    0.57
+   ],
+   [
+    "aic:242449",
+    0.01,
+    0.4
+   ],
+   [
+    "joconde:07330062054",
+    0.05,
+    0.5
+   ],
+   [
+    "joconde:50350001122",
+    0.22,
+    0.11
+   ],
+   [
+    "joconde:03120042695",
+    0.03,
+    0.25
+   ],
+   [
+    "cma:143147",
+    0.0,
+    0.25
+   ]
+  ]
+ },
+ "manque_a_la_cible": {
+  "aic": 0,
+  "cleveland": 0,
+  "joconde": 0
+ },
+ "reservoir": {
+  "total": 8000,
+  "par_langue_source": {
+   "en|aic": 2000,
+   "en|cleveland": 2000,
+   "fr|joconde": 4000
+  },
+  "par_source_et_categorie": {
+   "aic": {
+    "Print": 380,
+    "Painting": 270,
+    "Photograph": 207,
+    "Coin": 177,
+    "Sculpture": 120,
+    "Drawing and Watercolor": 110,
+    "Textile": 99,
+    "Costume and Accessories": 91,
+    "Vessel": 79,
+    "Ceramics": 56,
+    "Archives (groupings)": 47,
+    "Metalwork": 45
+   },
+   "cleveland": {
+    "Painting": 398,
+    "Print": 281,
+    "Sculpture": 234,
+    "Ceramic": 199,
+    "Drawing": 124,
+    "Metalwork": 97,
+    "Photograph": 86,
+    "Textile": 82,
+    "Manuscript": 75,
+    "Arms and Armor": 44,
+    "Bound Volume": 35,
+    "Jewelry": 31
+   },
+   "joconde": {
+    "dessin": 253,
+    "céramique": 150,
+    "estampe": 112,
+    "peinture": 87,
+    "costume - accessoires du costume;ethnologie": 75,
+    "céramique;arts décoratifs": 74,
+    "costume - accessoires du costume": 70,
+    "peinture;beaux-arts": 61,
+    "photographie": 60,
+    "photographie;ethnologie": 59,
+    "beaux-arts;dessin": 52,
+    "musique - chant - danse;ethnologie": 51
+   }
+  },
+  "sous_sources_par_source": {
+   "aic": 15,
+   "cleveland": 19,
+   "joconde": 317
+  }
+ }
+}
