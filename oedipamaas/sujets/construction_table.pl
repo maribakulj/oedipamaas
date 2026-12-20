@@ -1,0 +1,270 @@
+/*  La construction de la table des sujets (docs/CANAL_SUJETS.md, § 3) : table_sujets.pl + table_sujets.manifeste.json.
+
+    construire_table(+Options) : Options (liste de Cle(Valeur)) :
+      sortie(Dossier)        le dossier où écrire (existant, HORS du dépôt de code : les données vont sous /home/user/donnees/)
+      iconclass(Dossier)     le dépôt iconclass-data (CC0) : txt/fr/, txt/en/ (les fichiers *_keys.txt sont des clés, pas des libellés)
+      commit_iconclass(C)    facultatif : le commit déclaré (sinon `git rev-parse HEAD` dans le dépôt ; erreur s'il manque)
+      extrait_l2(Fichier)    l'extrait Wikidata figé, JSONL {qid, notation, langue, libelle, type: label|alias}
+      date_extrait(D), requete_extrait(Q)   la date et la requête de l'extrait (écrites dans le manifeste ; non vides)
+      defauts(Fichier)       le registre des défauts de ressource tiré par outils/requetes/defauts_ressource.pl
+                             (BASE/defauts_ressource.pl : faits defaut_ressource(Notation, Langue, Id, Categorie)) ; non vide
+
+    L1 : les libellés Iconclass des notations des divisions 7, 8, 9 (dont 94 à 98), 11H et 11HH, en français et en anglais ;
+    les modèles « (...) » (gabarits de noms) ne sont pas des libellés de sujet et sont comptés à part ; un libellé (notation, langue) du
+    registre des défauts est exclu (compté). L2 : l'extrait Wikidata, dont ne sont gardées que les lignes de langue fr ou en, dont la
+    notation existe dans L1 (les notations de L1 avant exclusion) et est dans les divisions ; les autres sont comptées dans le manifeste
+    par motif (rien n'est écarté sans trace). Les personnages sont les notations 11H(NOM) et 11HH(NOM) (un saint, une sainte).
+    Les associations référence -> notation viennent des libellés de L1 qui citent la référence (references.pl).
+
+    Pas de repli silencieux : fichier manquant, ligne illisible, format inattendu, ensemble attendu vide (aucun libellé L1, aucune ligne L2
+    retenue, aucun défaut) lèvent une erreur. Sortie déterministe (triée, sans date de construction). La table ne se construit jamais en
+    lisant un banc ni un texte de mesure : ses seules entrées sont les trois ci-dessus. */
+:- module(canal_sujets_construction, [construire_table/1, divisions_de_la_table/1, est_personnage/2, notation_dans_divisions/1]).
+:- encoding(utf8).
+:- use_module(library(pcre)).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(pairs)).
+:- use_module(library(readutil)).
+:- use_module(library(error)).
+:- use_module(library(option)).
+:- use_module(library(filesex)).
+:- use_module(library(process)).
+:- use_module(library(aggregate)).
+:- use_module(commun).
+:- use_module(references).
+
+% les divisions : 9 comprend 94 à 98 (la notation 9 est la mythologie et l'histoire classiques, 91 à 98)
+divisions_de_la_table(['7', '8', '9', '11H', '11HH']).
+langues_de_la_table([fr, en]).
+
+notation_dans_divisions(N) :-
+    divisions_de_la_table(Ds), member(D, Ds), sub_atom(N, 0, _, _, D), !.
+
+% est_personnage(+Notation, -Cle) : 11H(JEROME) et 11HH(MARY MAGDALENE), pas le modèle 11H(...) ni une sous-notation 11H(JEROME)12
+est_personnage(N, Cle) :-
+    atom(N),
+    re_matchsub("^11HH?\\((?<c>[^()]+)\\)$", N, D, []),
+    D.c \== "...", Cle = D.c.
+
+% --- l'entrée ---------------------------------------------------------------------------------------------------------------------
+
+construire_table(Opts) :-
+    option(sortie(Sortie), Opts), must_be(atom, Sortie),
+    option(iconclass(DirIc), Opts), must_be(atom, DirIc),
+    option(extrait_l2(FichL2), Opts), must_be(atom, FichL2),
+    option(date_extrait(Date), Opts), texte_non_vide(date_extrait, Date),
+    option(requete_extrait(Requete), Opts), texte_non_vide(requete_extrait, Requete),
+    option(defauts(FichDef), Opts), must_be(atom, FichDef),
+    (   exists_directory(Sortie) -> true ; existence_error(directory, Sortie) ),
+    refuser_le_depot(Sortie),
+    (   exists_directory(DirIc) -> true ; existence_error(directory, DirIc) ),
+    commit_iconclass(Opts, DirIc, Commit),
+    lire_defauts(FichDef, Defauts, VersionRegistre),
+    lire_l1(DirIc, L1Brut, FichiersL1, Comptes1),
+    findall(N, member(l1(_, _, N), L1Brut), Ns0), sort(Ns0, NotationsL1),
+    (   L1Brut == [] -> throw(error(existence_error(libelles_l1, DirIc), context(construire_table/1, 'aucun libellé L1 dans les divisions'))) ; true ),
+    exclure(L1Brut, Defauts, L1, NExclus),
+    lire_l2(FichL2, NotationsL1, L2, Comptes2),
+    findall(N-C, ( member(N, NotationsL1), est_personnage(N, C0), atom_string(C0x, C0), atom_string(C0x, C) ), Persos0), sort(Persos0, Persos),
+    findall(r(Cle, Chap, Vers, N, La, Lib),
+            ( member(l1(La, Lib, N), L1), references_citees(Lib, Refs), member(ref(Cle, Chap, Vers, _), Refs) ),
+            Rs0), sort(Rs0, Refs),
+    ecrire_table(Sortie, L1, L2, Persos, Refs),
+    sha256_fichier(FichL2, ShaL2), sha256_fichier(FichDef, ShaDef),
+    empreinte_des_defauts(Defauts, EmpDef),
+    directory_file_path(Sortie, 'table_sujets.pl', Table), sha256_fichier(Table, ShaTable),
+    empreinte_du_code(Code),
+    divisions_de_la_table(Ds), atomic_list_concat(Ds, ',', _),
+    file_base_name(FichL2, BaseL2), file_base_name(FichDef, BaseDef),
+    length(L1, NL1), length(L2, NL2), length(Persos, NP), length(Refs, NR), length(Defauts, ND),
+    compter_langues(L1, CL1),
+    Manifeste = obj([ 'protocole_sujets'-"1.0",
+                      type-"table_sujets",
+                      "table"-obj([fichier-"table_sujets.pl", sha256-ShaTable]),
+                      sources-obj([ iconclass-obj([ licence-"CC0", commit-Commit, divisions-Ds,
+                                                    fichiers-FichiersL1 ]),
+                                    wikidata-obj([ licence-"CC0", extrait-obj([fichier-BaseL2, sha256-ShaL2]),
+                                                   date-Date, requete-Requete ]) ]),
+                      exclusions-obj([ fichier-BaseDef, sha256_fichier-ShaDef, empreinte-EmpDef,
+                                       version_registre-VersionRegistre, entrees-ND ]),
+                      comptes-obj([ libelles_l1-NL1, libelles_l1_par_langue-obj(CL1),
+                                    l1_exclus_par_defaut-NExclus,
+                                    l1_modeles_ignores-Comptes1.modeles, l1_commentaires-Comptes1.commentaires,
+                                    l1_hors_divisions-Comptes1.hors_divisions, l1_libelles_vides-Comptes1.vides, l1_doublons_ignores-Comptes1.doublons,
+                                    libelles_l2-NL2,
+                                    l2_lignes_lues-Comptes2.lues, l2_doublons_ignores-Comptes2.doublons,
+                                    l2_rejetees-obj([ langue_hors_fr_en-Comptes2.langue,
+                                                      notation_hors_divisions-Comptes2.hors_divisions,
+                                                      notation_inconnue_de_l1-Comptes2.inconnue ]),
+                                    personnages-NP, references_associees-NR ]),
+                      code-obj([empreinte-Code]) ]),
+    directory_file_path(Sortie, 'table_sujets.manifeste.json', FM),
+    ecrire_fichier_atomique(FM, [O]>>( ecrire_json(O, Manifeste), nl(O) )).
+
+texte_non_vide(Nom, T) :-
+    (   ( atom(T) ; string(T) ), text_to_string(T, S), split_string(S, "", " \t\n", [S1]), S1 \== "" -> true
+    ;   throw(error(domain_error(texte_non_vide, T), context(construire_table/1, Nom)))
+    ).
+
+refuser_le_depot(Sortie) :-
+    absolute_file_name(Sortie, Abs, [file_type(directory)]),
+    dossier_du_canal(D), file_directory_name(D, Pkg), file_directory_name(Pkg, Racine),
+    atom_concat(Racine, '/', P),
+    (   ( Abs == Racine ; atom_concat(P, _, Abs) )
+    ->  throw(error(permission_error(ecrire, dossier, Abs),
+                    context(construire_table/1, 'les données vont sous /home/user/donnees/, jamais dans le dépôt de code')))
+    ;   true
+    ).
+
+commit_iconclass(Opts, DirIc, Commit) :-
+    (   option(commit_iconclass(C0), Opts) -> texte_non_vide(commit_iconclass, C0), atom_string(C0, Commit)
+    ;   catch(git_head(DirIc, Commit), E,
+              throw(error(existence_error(commit_iconclass, DirIc), context(construire_table/1, E))))
+    ).
+
+git_head(Dir, Commit) :-
+    setup_call_cleanup(
+        process_create(path(git), ['-C', Dir, 'rev-parse', 'HEAD'], [stdout(pipe(O)), stderr(null), process(Pid)]),
+        ( read_string(O, _, S0), process_wait(Pid, Status) ),
+        close(O)),
+    Status == exit(0),
+    split_string(S0, "", " \n", [Commit]),
+    re_match("^[0-9a-f]{40}$", Commit).
+
+% --- les défauts de ressource ------------------------------------------------------------------------------------------------------
+
+% lire_defauts(+Fichier, -Defauts, -Version) : Defauts = [Notation-Langue, ...] triés sans doublon ; non vide
+lire_defauts(F, Defauts, Version) :-
+    (   exists_file(F) -> true ; existence_error(file, F) ),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_termes(S, Ts), close(S)),
+    findall(N-L, member(defaut_ressource(N, L, _, _), Ts), Ds0), sort(Ds0, Defauts),
+    (   Defauts == [] -> throw(error(existence_error(defauts_retenus, F), context(lire_defauts/3, 'aucun défaut de ressource : liste d''exclusion vide'))) ; true ),
+    (   member(version_registre(V, _), Ts) -> atom_string(V, Version)
+    ;   throw(error(existence_error(version_registre, F), context(lire_defauts/3, 'version_registre/2 absent')))
+    ).
+
+lire_termes(S, Ts) :-
+    read_term(S, T, [double_quotes(string)]),
+    (   T == end_of_file -> Ts = [] ; Ts = [T|Ts1], lire_termes(S, Ts1) ).
+
+empreinte_des_defauts(Defauts, Emp) :-
+    foldl([N-L, A0, A]>>format(string(A), "~s~w\t~w~n", [A0, N, L]), Defauts, "", Texte),
+    sha256_texte(Texte, Emp).
+
+exclure(L1, Defauts, Gardes, NExclus) :-
+    partition([l1(La, _, N)]>>memberchk(N-La, Defauts), L1, Exclus, Gardes),
+    length(Exclus, NExclus).
+
+% --- L1 ---------------------------------------------------------------------------------------------------------------------------
+
+% lire_l1(+Dir, -Entrees, -Fichiers, -Comptes) : Entrees = [l1(Langue, Libelle(chaîne), Notation(atome))] triées sans doublon
+lire_l1(Dir, Entrees, Fichiers, Comptes) :-
+    langues_de_la_table(Ls),
+    findall(F-L,
+            ( member(L, Ls), atomic_list_concat([Dir, '/txt/', L], D),
+              ( exists_directory(D) -> true ; existence_error(directory, D) ),
+              directory_files(D, Fs0), msort(Fs0, Fs),
+              member(Fn, Fs), file_name_extension(_, txt, Fn), \+ sub_atom(Fn, _, _, 0, '_keys.txt'),
+              atomic_list_concat([D, '/', Fn], F) ),
+            FLs),
+    (   FLs == [] -> throw(error(existence_error(fichiers_l1, Dir), context(lire_l1/4, 'aucun fichier txt/<langue>/*.txt'))) ; true ),
+    foldl(lire_fichier_l1(Dir), FLs, acc([], [], c{modeles: 0, commentaires: 0, hors_divisions: 0, vides: 0, doublons: 0}), acc(Es0, Fs0, Comptes0)),
+    msort(Es0, Es1), sort(Es1, Entrees),
+    length(Es1, N1), length(Entrees, N2), Dbl is N1 - N2,
+    Comptes = Comptes0.put(doublons, Dbl),
+    sort(Fs0, Fichiers).
+
+lire_fichier_l1(Dir, F-La, acc(Es0, Fs0, C0), acc(Es, [obj([chemin-Rel, sha256-Sha])|Fs0], C)) :-
+    sha256_fichier(F, Sha),
+    atom_concat(Dir, '/', P), atom_concat(P, Rel0, F), atom_string(Rel0, Rel),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_lignes_l1(S, F, 1, La, [], Es1, C0, C), close(S)),
+    append(Es1, Es0, Es).
+
+lire_lignes_l1(S, F, N, La, Es0, Es, C0, C) :-
+    read_line_to_string(S, L0),
+    (   L0 == end_of_file -> Es = Es0, C = C0
+    ;   split_string(L0, "", "\r \t", [L]),
+        N1 is N + 1,
+        (   L == "" -> lire_lignes_l1(S, F, N1, La, Es0, Es, C0, C)
+        ;   sub_string(L, 0, 1, _, "#") -> inc(C0, commentaires, C1), lire_lignes_l1(S, F, N1, La, Es0, Es, C1, C)
+        ;   sub_string(L, Av, 1, _, "|"), Av > 0 ->
+            sub_string(L, 0, Av, _, Not0), B is Av + 1, sub_string(L, B, _, 0, Lib0),
+            split_string(Lib0, "", " \t", [Lib]),
+            atom_string(Not, Not0),
+            (   \+ re_match("^[0-9][^\\s|]*(?: [^|]*)?$", Not0) ->
+                throw(error(syntax_error(notation_inattendue(Not0)), context(lire_l1/4, F:N)))
+            ;   \+ notation_dans_divisions(Not) -> inc(C0, hors_divisions, C1), lire_lignes_l1(S, F, N1, La, Es0, Es, C1, C)
+            ;   sub_atom(Not, _, _, _, '(...)') -> inc(C0, modeles, C1), lire_lignes_l1(S, F, N1, La, Es0, Es, C1, C)
+            ;   Lib == "" -> inc(C0, vides, C1), lire_lignes_l1(S, F, N1, La, Es0, Es, C1, C)
+            ;   lire_lignes_l1(S, F, N1, La, [l1(La, Lib, Not)|Es0], Es, C0, C)
+            )
+        ;   throw(error(syntax_error(ligne_inattendue(L)), context(lire_l1/4, F:N)))
+        )
+    ).
+
+inc(C0, K, C) :- V0 = C0.K, V is V0 + 1, C = C0.put(K, V).
+
+compter_langues(L1, Ps) :-
+    langues_de_la_table(Ls),
+    findall(La-N, ( member(La, Ls), aggregate_all(count, member(l1(La, _, _), L1), N) ), Ps).
+
+% références citées par un libellé : les parties lisibles de chaque parenthèse
+references_citees(Lib, Refs) :-
+    findall(R, ( re_foldl(ajoute_contenu, "\\((?<c>[^()]*)\\)", Lib, [], Cs0, []), member(C, Cs0),
+                 references_lisibles(C, Rs), member(R, Rs) ),
+            Refs).
+
+ajoute_contenu(M, A0, [C|A0]) :- get_dict(c, M, C).
+
+% --- L2 ---------------------------------------------------------------------------------------------------------------------------
+
+% lire_l2(+Fichier, +NotationsL1, -Entrees, -Comptes) : Entrees = [l2(Qid, Langue, Type, Libelle, Notation)] triées sans doublon
+lire_l2(F, NotationsL1, Entrees, Comptes) :-
+    lire_jsonl(F, Lignes),
+    foldl(lire_ligne_l2(F, NotationsL1), Lignes, acc([], c{lues: 0, langue: 0, hors_divisions: 0, inconnue: 0}), acc(Es0, C0)),
+    msort(Es0, Es1), sort(Es1, Entrees),
+    length(Es1, N1), length(Entrees, N2), Dbl is N1 - N2,
+    Comptes = C0.put(doublons, Dbl),
+    (   Entrees == [] -> throw(error(existence_error(entrees_l2, F), context(lire_l2/4, 'aucune ligne retenue dans l''extrait L2'))) ; true ).
+
+lire_ligne_l2(F, NotationsL1, ligne(N, V), acc(Es0, C0), acc(Es, C)) :-
+    inc(C0, lues, C1),
+    (   is_dict(V), forall(member(K, [qid, notation, langue, libelle, type]), ( get_dict(K, V, X), string(X), X \== "" ))
+    ->  true
+    ;   throw(error(domain_error(ligne_l2, V), context(lire_l2/4, F:N)))
+    ),
+    (   re_match("^Q[0-9]+$", V.qid) -> true ; throw(error(domain_error(qid, V.qid), context(lire_l2/4, F:N))) ),
+    (   memberchk(V.type, ["label", "alias"]) -> true ; throw(error(domain_error(type_label_ou_alias, V.type), context(lire_l2/4, F:N))) ),
+    split_string(V.notation, "", " \t", [Not0]), atom_string(Not, Not0),
+    split_string(V.libelle, "", " \t", [Lib]),
+    atom_string(Qid, V.qid), atom_string(Type, V.type), atom_string(La, V.langue),
+    (   Lib == "" -> throw(error(domain_error(libelle_non_vide, V), context(lire_l2/4, F:N))) ; true ),
+    (   \+ memberchk(La, [fr, en]) -> inc(C1, langue, C), Es = Es0
+    ;   \+ notation_dans_divisions(Not) -> inc(C1, hors_divisions, C), Es = Es0
+    ;   \+ memberchk(Not, NotationsL1) -> inc(C1, inconnue, C), Es = Es0
+    ;   C = C1, Es = [l2(Qid, La, Type, Lib, Not)|Es0]
+    ).
+
+% --- l'écriture -------------------------------------------------------------------------------------------------------------------
+
+ecrire_table(Sortie, L1, L2, Persos, Refs) :-
+    directory_file_path(Sortie, 'table_sujets.pl', F),
+    ecrire_fichier_atomique(F, ecrire_faits(L1, L2, Persos, Refs)).
+
+ecrire_faits(L1, L2, Persos, Refs, O) :-
+    format(O, "% Table des sujets déclarés (docs/CANAL_SUJETS.md, § 3) : fichier GÉNÉRÉ par oedipamaas/sujets/construire_table.pl ; ne pas le modifier.~n", []),
+    format(O, "% libelle(Langue, Chaine, Notation)                          : L1, un libellé Iconclass (CC0)~n", []),
+    format(O, "% libelle_wikidata(Qid, Langue, Type, Chaine, Notation)      : L2, un libellé ou alias Wikidata (CC0), Type : label | alias~n", []),
+    format(O, "% personnage(Notation, Cle)                                  : un saint ou une sainte (11H(NOM), 11HH(NOM)) et son nom Iconclass~n", []),
+    format(O, "% reference_notation(Livre, Chapitre, Versets, Notation, Langue, Libelle) : le libellé de la notation cite la référence~n~n", []),
+    format(O, "table_sujets_format('1').~n~n", []),
+    forall(member(l1(La, Lib, N), L1), ecrire_fait(O, libelle(La, Lib, N))),
+    nl(O),
+    forall(member(l2(Q, La, T, Lib, N), L2), ecrire_fait(O, libelle_wikidata(Q, La, T, Lib, N))),
+    nl(O),
+    forall(member(N-C, Persos), ecrire_fait(O, personnage(N, C))),
+    nl(O),
+    forall(member(r(Cle, Chap, Vers, N, La, Lib), Refs), ecrire_fait(O, reference_notation(Cle, Chap, Vers, N, La, Lib))).
+
+ecrire_fait(O, F) :- write_term(O, F, [quoted(true), max_depth(0), spacing(next_argument)]), write(O, '.'), nl(O).

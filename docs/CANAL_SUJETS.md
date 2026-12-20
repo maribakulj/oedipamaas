@@ -116,3 +116,33 @@ notation, clés comprises). Une correspondance ne change aucun statut.
   par exemple « Le Sacrifice d'Isaac » pour une photographie de rue). Critères : 0 `declare` et 0 désignation sans
   hypothèse sur un témoin (S2) ; précision contre P921 (référence bruitée, déclarée ; source commune Wikidata déclarée),
   avec l'intervalle de Wilson ; rappel ; publiés sans seuil (le seuil de rétention de Q-R4 (c) n'est pas fixé).
+
+## 9. Mise en œuvre
+
+Code : `oedipamaas/sujets/` (Prolog ; un processus distinct de la commande de figure, qui ne charge aucun de ces fichiers : S1). Tests :
+`tests/plunit/test_sujets_impl.pl` (tests du développeur, sur données synthétiques ; ils ne remplacent pas les tests de spécification).
+
+| fichier | rôle |
+|---|---|
+| `commande_sujets.pl` | `swipl oedipamaas/sujets/commande_sujets.pl --entree E.jsonl --sortie S.jsonl --table DOSSIER` : écrit `S.jsonl` et `S.manifeste.json` ; code 2 si l'entrée est fautive, la table absente ou incohérente, une ligne non conforme (rien n'est alors écrit à la place de `S.jsonl`) |
+| `construire_table.pl` | `--sortie DOSSIER --extrait-l2 F.jsonl --date-extrait D --requete-extrait Q --defauts defauts_ressource.pl [--iconclass DOSSIER] [--commit-iconclass SHA]` : écrit `table_sujets.pl` et `table_sujets.manifeste.json` (DOSSIER sous `/home/user/donnees/`, refusé s'il est dans le dépôt) |
+| `correspondances.pl` | `--figure F.jsonl --sujets S.jsonl --sortie C.jsonl` : § 7 ; écrit `C.jsonl` (une ligne par correspondance : `id_figure`, `id_sujet`, `relation`, `calcul`) et `C.manifeste.json` |
+| `normalisation_declaree.pl`, `references.pl`, `references_declarees.pl` | § 4 (chaque règle : exemple et contre-exemple en commentaire et en test) ; la lecture des références et la table déclarée des abréviations (livres bibliques fr/en, Ovide, Métamorphoses) |
+| `designation.pl`, `table_sujets_lecture.pl`, `entree_sujets.pl`, `schema_sujets.pl`, `canal_sujets.pl` | statuts du § 5, chargement de la table, lecture des déclarations, validateur du schéma fermé, lot |
+| `calcul_correspondances.pl`, `construction_table.pl`, `commun.pl` | calcul des relations, construction de la table, JSON à clés ordonnées, empreintes |
+
+Lectures retenues là où le texte des § 1 à 8 laisse un choix (toutes les plus prudentes) :
+
+- **Ordre de décision** (premier qui désigne) : référence ; égalité de forme normalisée ; `nom_seul` ; `prefixe_de_titre` ; `non_resolu`.
+- **Table des références.** Les abréviations sont déclarées à la main (`references_declarees.pl`) ; l'association référence → notation est
+  calculée à la construction : une notation n'est associée à « Gn 22 » que si son libellé Iconclass cite la même référence (même livre,
+  même chapitre ; mêmes versets si la déclaration en cite). Une référence qui désigne une seule notation donne `declare(reference(R))`
+  (R : forme canonique, « genesis 22 ») ; plusieurs notations donnent `ambigu(Liste)` ; aucune : la déclaration retombe sur les autres statuts.
+- **Personnage** : une notation `11H(NOM)` ou `11HH(NOM)` ; ses noms sont la clé Iconclass (langue `mul`) et ses libellés L2. Toute
+  désignation d'un personnage porte `designation_partielle(nom_seul)` et ne désigne que des personnages. Les personnages bibliques (71H…) n'en sont pas.
+- **`prefixe_de_titre`** : libellé entier (jamais un personnage) suivi d'un connecteur (par, by, à, au, aux, at, in, dans) et d'un nom propre (mots à majuscule).
+- **Langue** : avec un champ `langue`, seuls les libellés de cette langue (et les clés de personnages) sont comparés ; sans lui, les deux.
+- **Déclarations** : comme la commande de figure les rend (chaînes sans espaces de bord) ; le genre effectif est le champ `genre` (le réglage
+  `--genre` de la commande de figure n'existe pas ici). Une ligne d'entrée fautive arrête le lot sans rien écrire (le schéma fermé de sortie n'a pas de ligne d'erreur).
+- **Correspondances** : une ligne par couple (code de figure, désignation) et par notation reliée ; `sans_rapport_etabli` si aucune ne l'est (y compris `non_resolu`).
+- **Divisions de la table** : préfixes `7`, `8`, `9` (qui contient 94 à 98), `11H` (qui contient `11HH`) ; les modèles `(...)`, les fichiers de clés et les libellés vides sont ignorés et comptés au manifeste.
