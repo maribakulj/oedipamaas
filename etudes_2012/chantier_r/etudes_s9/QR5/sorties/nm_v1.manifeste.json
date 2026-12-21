@@ -1,0 +1,83 @@
+{
+  "codes": {"conditionnel":57,"non_certifie":3},
+  "codes_appui_lexical_direct_sans_appui_lexical":18,
+  "codes_omis_par_usage": {},
+  "couts_ms": {
+    "chargement":17154.145,
+    "compilation": {
+      "documents":3,
+      "max":3.189,
+      "mediane":1.846,
+      "moyenne":1.959,
+      "somme":5.878
+    },
+    "indexation": {
+      "documents":3,
+      "max":290.471,
+      "mediane":130.168,
+      "moyenne":181.428,
+      "somme":544.284
+    },
+    "lecture": {
+      "documents":3,
+      "max":1875.245,
+      "mediane":649.3,
+      "moyenne":1057.94,
+      "somme":3173.821
+    },
+    "raisonnement": {
+      "documents":3,
+      "max":387.575,
+      "mediane":163.523,
+      "moyenne":210.959,
+      "somme":632.878
+    },
+    "verification": {
+      "documents":3,
+      "max":18.45,
+      "mediane":10.262,
+      "moyenne":12.028,
+      "somme":36.085
+    }
+  },
+  "documents":3,
+  "documents_par_ancrage": {"par_construction":3,"requis":0},
+  "documents_sans_description":0,
+  "duree_s":23.37333846092224,
+  "entree":"/home/user/brouillons/qr5/nm.jsonl",
+  "erreurs":0,
+  "incomplets":0,
+  "incomplets_diagnostiques":0,
+  "lignes_vides":0,
+  "protocole":"1.5",
+  "raisonneur":"noyau-0.4",
+  "sha256_sortie":"9b9f383ede6dab4a8ece92be1d8ce7b6d62cdb1a7ec0ad680cd5994fed23b5aa",
+  "versions": {
+    "analyseur":"udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+    "base":"iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:65c7b6497fae3dfd920dc5b3565d19849031b26a4e1f4c55b6a64b76e8f81a72",
+    "k":"adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
+    "k_mode": {"mode":"historique","options": [],"usage":"normal"},
+    "langues": {"requete": ["en", "fr" ],"texte": ["en", "fr" ]},
+    "marqueurs_recit": {
+      "empreinte":"sha256:0584207a88788ad993d3a1a54d3b5f8906094c7a21f46ba50ed1fd5fe5c2fd93",
+      "version":1
+    },
+    "moteur":"1.0.0-j1",
+    "noyau":"noyau 0.4",
+    "preference": {"index":null,"politique":"historique","version":1},
+    "reglages": {
+      "ancrage":"defaut",
+      "budget":300000,
+      "delai_doux":"noyau",
+      "delai_ms":3600000,
+      "garde_ms":7205000,
+      "genre_par_defaut":"inconnu",
+      "index_perime":"accepté malgré : libelles_lus : oedipamaas/socle/empreinte_code.pl (modifie) ; definitions_index : oedipamaas/socle/definitions.pl (modifie), oedipamaas/socle/empreinte_code.pl (modifie), oedipamaas/socle/interpretation.pl (modifie), oedipamaas/socle/mondes.pl (modifie), oedipamaas/socle/oedipamaas.pl (modifie), oedipamaas/socle/preference.pl (modifie), oedipamaas/socle/protocole.pl (modifie), oedipamaas/socle/satisfaction.pl (modifie), oedipamaas/socle/sortie_noyau.pl (modifie) ; requetes_index : oedipamaas/socle/analyse_corrigee.pl (modifie), oedipamaas/socle/definitions.pl (modifie), oedipamaas/socle/empreinte_code.pl (modifie), oedipamaas/socle/fidelite.pl (modifie), oedipamaas/socle/interpretation.pl (modifie), oedipamaas/socle/mondes.pl (modifie), oedipamaas/socle/oedipamaas.pl (modifie), oedipamaas/socle/preference.pl (modifie), oedipamaas/socle/protocole.pl (modifie), oedipamaas/socle/requetes_iconclass.pl (modifie), oedipamaas/socle/satisfaction.pl (modifie), oedipamaas/socle/sortie_noyau.pl (modifie), outils/requetes/compiler_tout.pl (modifie)",
+      "refonte":false,
+      "sans_sens":false,
+      "sens_en":"tous",
+      "surete": []
+    },
+    "regles":"sha256:e6bf6e98dcc9c2d8b896ddb709302b64a27317642da981b4f558c25b10e870d3"
+  }
+}

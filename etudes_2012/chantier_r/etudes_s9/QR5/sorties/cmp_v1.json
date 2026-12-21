@@ -1,0 +1,58 @@
+{
+ "codes_base_cond": 13383,
+ "codes_variante_cond": 13380,
+ "retires": 3,
+ "ajoutes": 0,
+ "retires_parmi_les_13": 3,
+ "les_13_non_retires": [
+  [
+   "B009",
+   "44G5111"
+  ],
+  [
+   "B032",
+   "11L541411"
+  ],
+  [
+   "B032",
+   "31F27"
+  ],
+  [
+   "B041",
+   "44G5111"
+  ],
+  [
+   "B051",
+   "42D4"
+  ],
+  [
+   "B061",
+   "44G5111"
+  ],
+  [
+   "B062",
+   "11L541411"
+  ],
+  [
+   "B062",
+   "31F27"
+  ],
+  [
+   "sonde_S02",
+   "71C131"
+  ],
+  [
+   "sonde_S03",
+   "71C131"
+  ]
+ ],
+ "retires_hors_13": [],
+ "retires_par_jugement_dev": {
+  "hors_etalon": 2,
+  "sans_jugement": 1
+ },
+ "autres_changements_de_statut": [],
+ "n_autres": 0,
+ "codes_disparus_de_la_sortie": [],
+ "documents_en_erreur": []
+}

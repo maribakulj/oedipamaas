@@ -1,0 +1,193 @@
+diff --git a/oedipamaas/socle/codage.pl b/oedipamaas/socle/codage.pl
+index 32122088..eaf8e72c 100644
+--- a/oedipamaas/socle/codage.pl
++++ b/oedipamaas/socle/codage.pl
+@@ -105,6 +105,7 @@
+ :- use_module('../k/adaptateur_historique', []).
+ :- use_module(normalisation, []).
+ :- use_module(renforcement, []).
++:- use_module(presomption, []).
+ :- use_module(connaissances_en, []).
+ :- use_module(connaissances_fr, []).
+ 
+@@ -254,13 +255,16 @@ lot_necessaires(K, G, Qs, Opts, Rs) :-
+ 
+ % la suffisante d'une notation : son statut (avec la vérification de ses preuves) et la complétude de son calcul
+ suffisante_du_code(K, G, L, N, Rs, Statut, Detail, Cs) :-
+-    requetes_index:requete_compilee(N, L, _, Qs, _, St, Rc, Fa),
++    requetes_index:requete_compilee(N, L, Gq, Qs, _, St, Rc, Fa),
+     ( Qs \== aucune, memberchk(N-Res0, Rs) -> true ; Res0 = resultat(inconnue, [], complet) ),
+     % une requête mal formée est une erreur du compilateur : elle est dite, jamais perdue en silence (audit final)
+     ( Res0 = mal_formee(Es) -> Res = resultat(mal_formee, Es, complet) ; Res = Res0 ),
+     Res = resultat(Ss, Els, Cs),
+     must_be(oneof([complet, incomplet]), Cs),
+-    statut_plafonne(K, G, L, Qs, St, Fa, Ss, Els, Rc, Statut, Detail).          % R4 bis (F-28) : la règle de statut, plafond compris
++    statut_plafonne(K, G, L, Qs, St, Fa, Ss, Els, Rc, Statut1, Detail1),          % R4 bis (F-28) : la règle de statut, plafond compris
++    % EXPÉRIENCE Q-R5 (copie de travail) : le plafond de présomption d'accomplissement (presomption.pl)
++    presomption:plafond_presomption(L, Gq, Detail1, Statut1, Statut, Raison),
++    (   Raison == presomptive -> Detail = [] ; Detail = Detail1 ).
+ 
+ % --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) ------------------------------------------------------------
+ 
+diff --git a/oedipamaas/socle/presomption.pl b/oedipamaas/socle/presomption.pl
+new file mode 100644
+index 00000000..e04a0387
+--- /dev/null
++++ b/oedipamaas/socle/presomption.pl
+@@ -0,0 +1,156 @@
++/*  EXPÉRIENCE Q-R5 (copie de travail seulement, jamais commitée) : « un nom d'épisode ou une hyperonymie d'accomplissement ne fonde
++    pas, à lui seul, l'accomplissement d'un événement ».
++
++    Variante choisie par l'environnement QR5_VARIANTE (v0 : aucune ; v1, v2, v3 : emboîtées) :
++      v1  hyperonymie d'accomplissement : un jugement `evenement(_, T)` ou `type(_, T)` dont le lien lexical a une chaîne de deux
++          nœuds ou plus, qui finit sur un synset d'accomplissement (liste E1) et qui part d'un sens qui n'en est pas un.
++      v2  v1, plus : un jugement sur un atome d'accomplissement (T dans les listes de lemmes E1) dont le lien est une lecture
++          supposée (chemin/2 : un sens choisi parmi d'autres, hypothèse lecture_sens) et non une couverture (tous les sens du mot).
++      v3  v2, plus : un jugement `type(_, N)`, N un nom d'épisode d'accomplissement (liste E1), d'une requête de genre scene ou recit,
++          quel que soit le lien (le nom d'épisode lui-même ne vaut pas l'accomplissement).
++    Une preuve est « présomptive » si l'un de ses jugements l'est. Un code dont TOUTES les preuves sont présomptives est ramené par
++    codage:suffisante_du_code/8 à non_certifie (marque de mesure ; un vrai statut ou une vraie raison demande une décision de protocole).
++*/
++:- module(presomption, [ variante/1, preuve_presomptive/4, plafond_presomption/6 ]).
++:- encoding(utf8).
++:- use_module(library(lists)).
++
++% Listes fermées de l'étude E1 (etudes_s9/E1/LISTES.md, gelées avant mesure, sha256 95f28595…) : recopiées telles quelles.
++acc_synset(201323958, verbe).   % kill (cause to die)
++acc_synset(200358431, verbe).   % die, decease, perish, expire, pass away
++acc_synset(202482425, verbe).   % murder, slay, dispatch, bump off
++acc_synset(202483267, verbe).   % execute, put to death
++acc_synset(202483000, verbe).   % assassinate
++acc_synset(202484049, verbe).   % crucify
++acc_synset(201571354, verbe).   % behead, decapitate
++acc_synset(201326528, verbe).   % destroy, put down (kill an animal)
++acc_synset(201619929, verbe).   % destroy, destruct
++acc_synset(201564144, verbe).   % destroy, ruin
++acc_synset(201083373, verbe).   % demolish, destroy
++acc_synset(201108148, verbe).   % defeat, overcome, get the better of
++acc_synset(201101913, verbe).   % beat, vanquish, trounce, crush
++acc_synset(201104018, verbe).   % overcome, have the best
++acc_synset(100219012, nom).   % killing, putting to death
++acc_synset(107361576, nom).   % killing, violent death
++acc_synset(107355491, nom).   % death, decease, expiry
++acc_synset(115143477, nom).   % death, dying, demise
++acc_synset(100217014, nom).   % destruction, devastation
++acc_synset(107334490, nom).   % destruction, demolition, wipeout
++acc_synset(107475364, nom).   % defeat, licking
++nom_episode(en, 'sacrifice').
++nom_episode(en, 'self-sacrifice').
++nom_episode(en, 'death').
++nom_episode(en, 'violent death').
++nom_episode(en, 'decease').
++nom_episode(en, 'martyrdom').
++nom_episode(en, 'execution').
++nom_episode(en, 'murder').
++nom_episode(en, 'beheading').
++nom_episode(en, 'decapitation').
++nom_episode(en, 'killing').
++nom_episode(en, 'slaying').
++nom_episode(en, 'slaughter').
++nom_episode(en, 'massacre').
++nom_episode(en, 'assassination').
++nom_episode(en, 'homicide').
++nom_episode(en, 'parricide').
++nom_episode(en, 'suicide').
++nom_episode(en, 'lynching').
++nom_episode(en, 'strangling').
++nom_episode(en, 'asphyxiation').
++nom_episode(en, 'gassing').
++nom_episode(en, 'electrocution').
++nom_episode(en, 'euthanasia').
++nom_episode(en, 'genocide').
++nom_episode(en, 'extermination').
++nom_episode(en, 'eradication').
++nom_episode(en, 'destruction').
++nom_episode(en, 'demolition').
++nom_episode(en, 'defeat').
++nom_episode(en, 'crucifixion').
++nom_episode(fr, 'sacrifice').
++nom_episode(fr, 'mort').
++nom_episode(fr, 'martyre').
++nom_episode(fr, 'exécution').
++nom_episode(fr, 'meurtre').
++nom_episode(fr, 'décapitation').
++nom_episode(fr, 'assassinat').
++nom_episode(fr, 'homicide').
++nom_episode(fr, 'massacre').
++nom_episode(fr, 'tuerie').
++nom_episode(fr, 'carnage').
++nom_episode(fr, 'suicide').
++nom_episode(fr, 'destruction').
++nom_episode(fr, 'extermination').
++nom_episode(fr, 'extinction').
++nom_episode(fr, 'défaite').
++nom_episode(fr, 'victoire').
++nom_episode(fr, 'lapidation').
++nom_episode(fr, 'pendaison').
++nom_episode(fr, 'noyade').
++nom_episode(fr, 'strangulation').
++nom_episode(fr, 'suffocation').
++nom_episode(fr, 'parricide').
++nom_episode(fr, 'crucifixion').
++nom_episode(fr, 'décès').
++nom_episode(fr, 'supplice').
++verbe_acc(en, 'kill').
++verbe_acc(en, 'murder').
++verbe_acc(en, 'slay').
++verbe_acc(en, 'execute').
++verbe_acc(en, 'behead').
++verbe_acc(en, 'die').
++verbe_acc(en, 'perish').
++verbe_acc(en, 'destroy').
++verbe_acc(en, 'demolish').
++verbe_acc(en, 'defeat').
++verbe_acc(en, 'vanquish').
++verbe_acc(fr, 'tuer').
++verbe_acc(fr, 'assassiner').
++verbe_acc(fr, 'massacrer').
++verbe_acc(fr, 'égorger').
++verbe_acc(fr, 'décapiter').
++verbe_acc(fr, 'exécuter').
++verbe_acc(fr, 'mourir').
++verbe_acc(fr, 'périr').
++verbe_acc(fr, 'décéder').
++verbe_acc(fr, 'détruire').
++verbe_acc(fr, 'démolir').
++verbe_acc(fr, 'anéantir').
++verbe_acc(fr, 'vaincre').
++verbe_acc(fr, 'terrasser').
++
++variante(V) :- ( getenv('QR5_VARIANTE', V0), V0 \== '' -> atom_string(V, V0) ; V = v0 ).
++
++% plafond_presomption(+LQ, +Genre, +Preuves, +Statut0, -Statut, -Raison)
++plafond_presomption(LQ, Genre, Ps, Statut0, Statut, Raison) :-
++    variante(V), V \== v0,
++    memberchk(Statut0, [etabli, etablissable, candidat, conditionnel]),
++    Ps \== [],
++    forall(member(P, Ps), preuve_presomptive(V-LQ, Genre, P, _)),
++    !, Statut = non_certifie, Raison = presomptive.
++plafond_presomption(_, _, _, S, S, aucune).
++
++% preuve_presomptive(+V-LQ, +Genre, +Preuve, -Raison) : le premier jugement présomptif
++preuve_presomptive(V-LQ, Genre, preuve(_, _, _, _, Js, _), Raison) :-
++    member(j(_, A, appui(_, _, _, Lien)), Js),
++    jugement_presomptif(V, LQ, Genre, A, Lien, Raison), !.
++
++jugement_presomptif(V, LQ, Genre, A, Lien, Raison) :-
++    atome_de_type(A, T),
++    (   memberchk(V, [v1, v2, v3]), hyperonymie_d_accomplissement(Lien) -> Raison = hyperonymie
++    ;   memberchk(V, [v2, v3]), accomplissement(LQ, T), Lien = chemin(_, _) -> Raison = lecture_supposee
++    ;   V == v3, A = type(_, T), nom_episode(LQ, T), memberchk(Genre, [scene, recit]) -> Raison = nom_d_episode
++    ).
++
++atome_de_type(type(_, T), T).
++atome_de_type(evenement(_, T), T).
++
++accomplissement(LQ, T) :- ( nom_episode(LQ, T) ; verbe_acc(LQ, T) ), !.
++
++hyperonymie_d_accomplissement(Lien) :-
++    chaine_lexicale(Lien, Ch), Ch = [S0, _|_], last(Ch, Sn),
++    acc_synset(Sn, _), \+ acc_synset(S0, _), !.
++
++chaine_lexicale(chemin(_, Ch), Ch).
++chaine_lexicale(couverture(_, S0, Chs), Ch) :- findall(C, ( member(C, Chs), C = [S0|_] ), [Ch]).

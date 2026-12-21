@@ -142,3 +142,24 @@ Les 41 codes retirés de C8inconnu (`analyse/x1_C8inconnu_retires.tsv`) ne sont 
 
 `RESULTATS.md` ; `EMPREINTES.tsv` ; `scripts/` (`rejouer.sh`, `lancer.sh`, `lancer_x1.sh`, `construire_x1.py`, `lecture.pl`, `analyser.py`) ; `entrees/` ; `sorties/` (`sans.jsonl`, `avec.jsonl`, manifestes,
 stderr, `lancement_*.txt`, `moteur_HEAD.txt`, `lecture_docs.jsonl`, `xdesc.jsonl`, `x1_*`) ; `analyse/` (`tables.md`, `analyse.json`, `retraits.tsv`, `pertes.json`, `predicats_causes.tsv`, `x1_C8inconnu_retires.tsv`).
+
+## 7. Montées de statut (ajout du 2026-12-21)
+
+Motif : une revue (PR 74, `ce_negation_entite.pl`) a montré que l'option, en retirant des `represente`, peut faire monter un statut par la non-monotonie de la négation. Cette section compte, sur les sorties existantes (`sorties/sans.jsonl`, `sorties/avec.jsonl`, moteur non relancé), les changements de statut des codes présents des deux côtés.
+Outil : `scripts/montees.py` (lecture seule) ; détail : `analyse/analyse.json`, clé `montees_de_statut` ; montées : `analyse/montees.tsv` (en-tête seul : aucune).
+
+**Ordre retenu** (le protocole n'a pas d'échelle explicite ; on prend l'ordre de déclaration de `statuts_noyau/1`, `oedipamaas/socle/protocole.pl` l.107-108, du plus fort au plus faible) : `etabli` > `etablissable` > `candidat` > `conditionnel` > `conditionnel_par_derivation` > `contradictoire` > `non_certifie` > `suffisante_ecartee` > `incomplet` > `rejete_par_le_verificateur` > `sans_suffisante` > `suffisante_mal_formee`. Les statuts au-delà de `conditionnel_par_derivation` ne forment pas une échelle de force démontrée ; la matrice des transitions est dans `analyse.json` pour reclasser (seule transition observée : `conditionnel` -> `non_certifie`).
+
+| 81 documents | nombre |
+|---|---|
+| codes présents des deux côtés | 12 908 |
+| inchangés | 12 906 |
+| **montées** | **0** |
+| **descentes** | **2** |
+| codes apparus avec l'option | 0 |
+| codes disparus (présents sans, absents avec) | 522 (520 `conditionnel`, 2 `non_certifie`) |
+
+- Montées : aucune (liste vide).
+- Descentes (toutes `conditionnel` -> `non_certifie`, jugement de développement `hors_etalon`) : B018 / `31A35` (cas `joseph-putiphar-F2`) ; B046 / `44A5` (cas `abraham-fils-identite-F4`).
+- `ecartes` est vide dans les 162 sorties : aucun code n'est passé en réfutation hors de `codes`.
+- Limite : la non-monotonie est donc possible en droit (contre-exemple de la revue) mais n'apparaît pas sur ce banc de développement (81 documents, un seul état de la base) ; ce zéro n'est pas une garantie. Le banc ne porte presque aucun code `etabli` ni `contradictoire` (statuts présents : `conditionnel`, `non_certifie`, `candidat`, `etablissable`), donc le scénario du contre-exemple (contradictoire -> établi) n'y est guère exposé.

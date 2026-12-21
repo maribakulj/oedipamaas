@@ -1503,5 +1503,61 @@
    "assertions_changees": 5,
    "phrase": "Kneeling beside her, a bearded man raises his hands, two large gold brooches pointed at his eyes from which blood flows."
   }
- ]
+ ],
+ "montees_de_statut": {
+  "ordre_retenu": [
+   "etabli",
+   "etablissable",
+   "candidat",
+   "conditionnel",
+   "conditionnel_par_derivation",
+   "contradictoire",
+   "non_certifie",
+   "suffisante_ecartee",
+   "incomplet",
+   "rejete_par_le_verificateur",
+   "sans_suffisante",
+   "suffisante_mal_formee"
+  ],
+  "source_ordre": "protocole.pl statuts_noyau/1 (ordre de déclaration, du plus fort au plus faible)",
+  "documents_comparés": 81,
+  "documents_ignorés": [],
+  "codes_communs": 12908,
+  "inchanges": 12906,
+  "montees": 0,
+  "descentes": 2,
+  "codes_apparus": 0,
+  "codes_apparus_liste": [],
+  "codes_disparus": 522,
+  "matrice_transitions": {
+   "conditionnel -> non_certifie": 2
+  },
+  "liste_montees": [],
+  "liste_descentes_par_transition": {
+   "conditionnel -> non_certifie": 2
+  },
+  "liste_descentes": [
+   {
+    "doc": "B018",
+    "cas": "joseph-putiphar-F2",
+    "code": "31A35",
+    "statut_sans": "conditionnel",
+    "statut_avec": "non_certifie",
+    "jugement": "hors_etalon",
+    "certitude": null
+   },
+   {
+    "doc": "B046",
+    "cas": "abraham-fils-identite-F4",
+    "code": "44A5",
+    "statut_sans": "conditionnel",
+    "statut_avec": "non_certifie",
+    "jugement": "hors_etalon",
+    "certitude": null
+   }
+  ],
+  "descentes_par_jugement": {
+   "hors_etalon": 2
+  }
+ }
 }

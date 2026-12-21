@@ -1,0 +1,112 @@
+{
+ "codes_base_cond": 13383,
+ "codes_variante_cond": 13355,
+ "retires": 28,
+ "ajoutes": 0,
+ "retires_parmi_les_13": 11,
+ "les_13_non_retires": [
+  [
+   "sonde_S02",
+   "71C131"
+  ],
+  [
+   "sonde_S03",
+   "71C131"
+  ]
+ ],
+ "retires_hors_13": [
+  [
+   "B005",
+   "31E1",
+   "hors_etalon"
+  ],
+  [
+   "B009",
+   "44G321",
+   "hors_etalon"
+  ],
+  [
+   "B032",
+   "31G3",
+   "hors_etalon"
+  ],
+  [
+   "B032",
+   "94F8",
+   "hors_etalon"
+  ],
+  [
+   "B032",
+   "94G",
+   "hors_etalon"
+  ],
+  [
+   "B041",
+   "44G321",
+   null
+  ],
+  [
+   "B047",
+   "31E51",
+   "hors_etalon"
+  ],
+  [
+   "B047",
+   "94G",
+   "hors_etalon"
+  ],
+  [
+   "B051",
+   "31E51",
+   "hors_etalon"
+  ],
+  [
+   "B051",
+   "31F",
+   "hors_etalon"
+  ],
+  [
+   "B051",
+   "94G",
+   "hors_etalon"
+  ],
+  [
+   "B061",
+   "44G321",
+   "hors_etalon"
+  ],
+  [
+   "B062",
+   "31G3",
+   "hors_etalon"
+  ],
+  [
+   "B062",
+   "94F8",
+   "hors_etalon"
+  ],
+  [
+   "B062",
+   "94G",
+   "hors_etalon"
+  ],
+  [
+   "sonde_S07",
+   "45I7",
+   null
+  ],
+  [
+   "sonde_S08",
+   "31E1",
+   null
+  ]
+ ],
+ "retires_par_jugement_dev": {
+  "hors_etalon": 23,
+  "sans_jugement": 5
+ },
+ "autres_changements_de_statut": [],
+ "n_autres": 0,
+ "codes_disparus_de_la_sortie": [],
+ "documents_en_erreur": []
+}

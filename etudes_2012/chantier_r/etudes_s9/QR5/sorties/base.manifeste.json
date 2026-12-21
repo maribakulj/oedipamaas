@@ -1,0 +1,83 @@
+{
+  "codes": {"candidat":9,"conditionnel":13372,"etablissable":2,"non_certifie":47},
+  "codes_appui_lexical_direct_sans_appui_lexical":52,
+  "codes_omis_par_usage": {},
+  "couts_ms": {
+    "chargement":15550.903,
+    "compilation": {
+      "documents":79,
+      "max":78.15,
+      "mediane":8.204,
+      "moyenne":12.537,
+      "somme":990.432
+    },
+    "indexation": {
+      "documents":79,
+      "max":1643.418,
+      "mediane":843.451,
+      "moyenne":784.077,
+      "somme":61942.101
+    },
+    "lecture": {
+      "documents":79,
+      "max":81.858,
+      "mediane":72.487,
+      "moyenne":69.579,
+      "somme":5496.767
+    },
+    "raisonnement": {
+      "documents":79,
+      "max":90615.674,
+      "mediane":1565.153,
+      "moyenne":3917.664,
+      "somme":309495.453
+    },
+    "verification": {
+      "documents":79,
+      "max":37330.585,
+      "mediane":622.869,
+      "moyenne":1463.009,
+      "somme":115577.727
+    }
+  },
+  "documents":81,
+  "documents_par_ancrage": {"par_construction":79,"requis":0},
+  "documents_sans_description":2,
+  "duree_s":543.1023056507111,
+  "entree":"/home/user/donnees/etudes/chantier_r_2012/etudes_s9/E1/entrees/docs.jsonl",
+  "erreurs":0,
+  "incomplets":0,
+  "incomplets_diagnostiques":0,
+  "lignes_vides":0,
+  "protocole":"1.5",
+  "raisonneur":"noyau-0.4",
+  "sha256_sortie":"139346ee2d98b4cb78aef1b9ce28a8e62b869d9e7e5139d24b58877ce45f50cd",
+  "versions": {
+    "analyseur":"udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+    "base":"iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:65c7b6497fae3dfd920dc5b3565d19849031b26a4e1f4c55b6a64b76e8f81a72",
+    "k":"adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
+    "k_mode": {"mode":"historique","options": [],"usage":"normal"},
+    "langues": {"requete": ["en", "fr" ],"texte": ["en", "fr" ]},
+    "marqueurs_recit": {
+      "empreinte":"sha256:0584207a88788ad993d3a1a54d3b5f8906094c7a21f46ba50ed1fd5fe5c2fd93",
+      "version":1
+    },
+    "moteur":"1.0.0-j1",
+    "noyau":"noyau 0.4",
+    "preference": {"index":null,"politique":"historique","version":1},
+    "reglages": {
+      "ancrage":"defaut",
+      "budget":300000,
+      "delai_doux":"noyau",
+      "delai_ms":3600000,
+      "garde_ms":7205000,
+      "genre_par_defaut":"inconnu",
+      "index_perime":"accepté malgré : libelles_lus : oedipamaas/socle/empreinte_code.pl (modifie) ; definitions_index : oedipamaas/socle/definitions.pl (modifie), oedipamaas/socle/empreinte_code.pl (modifie), oedipamaas/socle/interpretation.pl (modifie), oedipamaas/socle/mondes.pl (modifie), oedipamaas/socle/oedipamaas.pl (modifie), oedipamaas/socle/preference.pl (modifie), oedipamaas/socle/protocole.pl (modifie), oedipamaas/socle/satisfaction.pl (modifie), oedipamaas/socle/sortie_noyau.pl (modifie) ; requetes_index : oedipamaas/socle/analyse_corrigee.pl (modifie), oedipamaas/socle/definitions.pl (modifie), oedipamaas/socle/empreinte_code.pl (modifie), oedipamaas/socle/fidelite.pl (modifie), oedipamaas/socle/interpretation.pl (modifie), oedipamaas/socle/mondes.pl (modifie), oedipamaas/socle/oedipamaas.pl (modifie), oedipamaas/socle/preference.pl (modifie), oedipamaas/socle/protocole.pl (modifie), oedipamaas/socle/requetes_iconclass.pl (modifie), oedipamaas/socle/satisfaction.pl (modifie), oedipamaas/socle/sortie_noyau.pl (modifie), outils/requetes/compiler_tout.pl (modifie)",
+      "refonte":false,
+      "sans_sens":false,
+      "sens_en":"tous",
+      "surete": []
+    },
+    "regles":"sha256:bc9b0afa41f417ede1ff1ad9ae5e63b4adae3d016c8a45ae896931ccae96e70f"
+  }
+}
