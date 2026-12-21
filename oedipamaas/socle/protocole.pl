@@ -26,7 +26,7 @@
     (la liste M du récit rapporté ; obligatoire pour le noyau en 1.5, absente de la baseline ; facultative, et contrôlée si elle est là, dans les lignes du noyau 1.1 à 1.4 : un champ additif) ; au manifeste, `documents_par_ancrage` {requis, par_construction}
     (obligatoire) ; l'option d'entrée `options.strict` (booléen). Additifs facultatifs de la 1.5 (étude E2, option expérimentale `--experience passe_narratif`, désactivée par défaut ;
     docs/INTEGRATION_NOYAU.md, « L'expérience du lecteur ») : `lecture.experience` {nom, appliquee} (nom : « passe_narratif » ; appliquee : faux quand le genre requiert déjà l'ancrage,
-    l'expérience étant alors ignorée avec mention) et `versions.reglages.experience` (« passe_narratif »), présents seulement quand la commande a reçu `--experience`. Une sortie produite
+    l'expérience étant alors ignorée avec mention) et `versions.reglages.experience` (« passe_narratif »), présents seulement quand la commande a reçu `--experience`, et ensemble (sur une ligne qui a une lecture : l'un sans l'autre est refusé ; `appliquee` vrai avec `ancrage` « requis » aussi). Une sortie produite
     avec cette option n'est pas la lecture par défaut et ne doit pas servir à l'entraînement de figure sans décision.
 
     Ce que la 1.4 ajoute (F-37, A1 : le titre est une déclaration, hors du processus de figure ; version mineure, schéma toujours fermé) :
@@ -1121,7 +1121,17 @@ c_lecture(D, Ch, X, E) :-
     ;   enfant(Ch, X, experience, c_lecture_experience, E)
     ;   is_dict(X), noeud(X, genre, G), noeud(X, ancrage, A), noeud(X, strict, S),
         lecture_incoherente(G, A, S, Msg), err(Ch, Msg, E)
+    % l'expérience du lecteur : appliquée seulement là où l'ancrage n'est pas déjà requis (l'ancrage requis l'ignore, avec mention : appliquee faux) ;
+    % lecture.experience et versions.reglages.experience sont présents ensemble ou absents ensemble (la commande écrit l'un et l'autre ou ni l'un ni l'autre)
+    ;   is_dict(X), noeud(X, ancrage, "requis"), noeud(X, experience, Ex), is_dict(Ex), noeud(Ex, appliquee, true),
+        sous(Ch, experience, C), err(C, "l'expérience n'est pas appliquée quand l'ancrage est requis (appliquee faux attendu)", E)
+    ;   is_dict(X), noeud(X, experience, _), \+ reglage_experience(D),
+        sous(Ch, experience, C), err(C, "lecture.experience sans versions.reglages.experience : les deux sont présents ensemble ou absents ensemble", E)
+    ;   is_dict(X), \+ noeud(X, experience, _), reglage_experience(D),
+        sous(Ch, experience, C), err(C, "champ obligatoire absent : versions.reglages.experience est présent, lecture.experience l'est avec lui", E)
     ).
+% versions.reglages.experience est présent (la commande a reçu --experience)
+reglage_experience(D) :- noeud(D, versions, V), noeud(V, reglages, R), noeud(R, experience, _).
 % experience (facultatif ; seulement si la commande a reçu --experience) : {nom, appliquee} ; appliquee est faux quand l'ancrage est déjà requis (expérience ignorée)
 c_lecture_experience(Ch, X, E) :-
     (   objet(Ch, X, [nom, appliquee], [], E)

@@ -356,7 +356,10 @@ retirés sur 13 383 (3,9 %), aucun ajouté ; 514 retraits hors étalon, 1 sursp�
 passé composé. X-desc inchangé (0 `represente` en portée d'un marqueur). Précision stricte sur le banc :
 0,0192 → 0,0195. Lecture : le gain n'est pas mesurable sur l'étalon (presque tous les retraits sont hors étalon) et
 les pertes dépendent surtout des traits morphologiques de l'analyseur. L'option reste expérimentale ; en faire un
-défaut demanderait un jugement des retraits et une décision.
+défaut demanderait un jugement des retraits et une décision. Limite (revue de la PR 74, B3) : « aucun ajouté »
+vaut pour les portées ; au niveau des statuts du noyau, l'option peut faire monter un statut par la non-monotonie de la
+négation (une assertion niée qui cesse d'être `represente` ne réfute plus : « Un agnelet dort. Le berger partit sans
+agneau. », `type(v(x), agnelet)` : contradictoire sans l'option, établi avec). Compte : voir mesure E2.
 
 **E3, iconographie contre texte (Q-R14, X-ic).** 20 épisodes figés sans le banc (12 bibliques, 8 des *Métamorphoses* ;
 rang par nombre d'œuvres Wikidata ; critère d'« épisode » écrit et appliqué notation par notation). Sources : Louis

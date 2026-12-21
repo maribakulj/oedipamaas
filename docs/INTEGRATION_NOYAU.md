@@ -665,6 +665,14 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
   simple past, past perfect en anglais ; le passif au passé en est) que l'**ancrage restreint** rendrait `non_ancre` devient `non_ancre` au lieu de `represente` ; les autres assertions sont
   inchangées. Le conditionnel et le subjonctif (`Mood=Cnd`, `Mood=Sub` : « aurait tué », « eût tué », « aurait été peint par… ») ne sont pas du passé narratif et gardent le traitement
   actuel. L'option ne retire donc que des `represente`, jamais n'en ajoute.
+  - **Limite : un statut peut monter (revue de la PR 74, B3).** « Ne retire que des `represente` » vaut **au niveau des portées**, pas au niveau des statuts du noyau : le noyau n'est pas
+    monotone (une assertion niée au statut `represente` réfute), et retirer une assertion niée des `represente` peut donc faire **monter** un statut. Contre-exemple exécutable (revue de la PR 74,
+    `ce_negation_entite.pl`) : « Un agnelet dort. Le berger partit sans agneau. » (genre `description`) avec le K `k1_agneau_clos` des cas du noyau 0.4, puis `type(v(x), agnelet)` :
+    **`contradictoire` sans l'option, `etablie` avec** (l'`agneau` nié, « sans agneau », dans une proposition au passé fini, passe à `non_ancre` et ne réfute plus ; « Un agnelet dort » est au présent). L'appui positif vient du texte de figure au présent, pas du récit : aucune
+    certification n'est transférée depuis le récit (Q-R0), mais l'option peut lever une contradiction ou une réfutation. La même propriété existe déjà pour l'ancrage requis et pour D-r. L'option reste
+    **expérimentale et désactivée par défaut** ; compte : voir mesure E2.
+  - **Cohérence du validateur (B2).** `lecture.experience` et `versions.reglages.experience` sont présents **ensemble ou absents ensemble** sur une ligne qui a une `lecture` (une ligne sans lecture
+    : erreur, document sans description, ne porte que le réglage) ; `appliquee: true` avec `lecture.ancrage = "requis"` est refusé (l'ancrage requis ignore l'expérience : `appliquee` vaut `false`).
   - **Erreurs d'usage** (code 2, message d'usage) : `--experience` avec une valeur autre que `passe_narratif` ; `--experience` avec `--raisonneur historique-t1t2` (la baseline n'a pas de lecture
     par genre : aucune option sans effet). Au niveau du lecteur : `domain_error(experience, V)` pour toute valeur autre (toutes les occurrences de `experience(_)` sont validées),
     `existence_error(option, ancrage)` sans l'option `ancrage(_)` ; les erreurs ont un contexte clos.
