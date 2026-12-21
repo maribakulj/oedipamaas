@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2)** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -204,6 +204,47 @@ l'empreinte de l'index dans `versions.base` (19 feuilles : 17 lignes de sortie e
 | `outils/requetes/compiler_tout.pl` | `provenance_lot3/compiler_tout.pl.resolu` | `ae9525307543338b8cc542d7578165c3de825216a64ab949776304fc3d80f517` |
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot3.json`).
+
+**Provenance, sixième étape : campagne B, lot 1 (D2)** (le retrait des clés parasites des listes de noms des requêtes de type `individu` : R-C, le complément d'un nom de relation du premier segment ; R-K, les noms des autres personnes citées par les mots clés d'un groupe ; `docs/CAMPAGNE_B_LOT1.md` ; PR #78, branche `claude/project-thread-hiyi2g`, tête `2fb3cfbedfca31999412cf95093733e3e96a76cb`).
+La sortie de la commande change légitimement avec ce lot (des éléments disparaissent des listes `nom(v(_), Liste)` de l'index, une ligne passe de `partielle` à `compilee` ; l'empreinte de l'index dans `versions.base`). La version de référence a été refaite, une sixième fois, avec la MÊME procédure
+(classes gelées et relues AVANT toute production, arbre décrit, base, production, contrôle de l'arbre de départ, comparaison aux classes, installation ; un outil de réfection, hors du dépôt, rejoue ces étapes) : l'arbre « après » du lot 3, **augmenté du seul diff du lot D2**, qui est
+`git diff 777ed064c7d8b24c7533049b130b816997f796f1 2fb3cfbedfca31999412cf95093733e3e96a76cb` (main, tête poussée de la branche) restreint à deux fichiers moteur, `oedipamaas/socle/definitions.pl` et `oedipamaas/socle/fidelite.pl` (ni docs, ni
+tests, ni outils), appliqué en trois voies. Le diff est établi contre main, qui contient en plus C14, F-28, F-27 et la suite, absents de cette version de référence. Chaque écart entre la résolution et le diff du lot est LISTÉ ligne par ligne par la procédure
+(contrôle hunk par hunk : `provenance_lot_d2/controle_hunks.txt`) :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/definitions.pl` | diff du lot, fusion automatique sans conflit (`provenance_lot_d2/definitions.pl.resolu` est le résultat de cette fusion) ; 139 lignes ajoutées et 10 retirées, exactement celles du lot, aucune ligne hors lot. Le `definitions.pl` de l'arbre de départ ne diffère de celui de main que par 9 lignes de commentaires d'en-tête (la définition de `classe` et de `tete/2`, F-12 (a), de main, absentes ici), sans effet sur le contexte du lot |
+| `oedipamaas/socle/fidelite.pl` | diff du lot ; **un conflit de contexte, résolu en ne gardant AUCUNE ligne** : l'unique hunk du lot dans ce fichier modifie `cles_propres/3` (11 lignes : 5 ajoutées, 6 retirées), qui n'existe que dans la section « C14 : défaut de la ressource » (`cle_importee/4`, `corriger_defauts/2`), absente de cette version de référence (le fichier de départ a 1008 lignes, celui de main 1185 : les sections de C14 et des autres chantiers de main, absents ici) ; le prédicat n'existe pas ici, le hunk n'a donc rien à modifier, et l'ajouter en entier serait ajouter du code qui n'est pas du lot. `fidelite.pl` est donc celui de l'arbre de départ (`provenance_lot3/fidelite.pl.resolu`, octet pour octet). Les 11 lignes non reprises sont listées dans `provenance_lot_d2/controle_hunks.txt` ; la modification de `cles_propres/3` ne sert qu'à C14 (la provenance des clés importées), dont le registre est déclaré absent dans la base de la CI (`--sans-registre`) |
+| tous les autres fichiers, dont `oedipamaas/socle/oedipamaas.pl` et `outils/preference/rangs_construction.pl` (le code du flux) | inchangés |
+
+Contrôles de la procédure (tous passés) : (1) **périmètre** : seul `definitions.pl` change entre l'arbre de départ et l'arbre « après » ; chaque ligne de résolution hors du lot et chaque ligne du lot non reprise
+est déclarée exactement (aucune ligne hors lot ; 11 lignes non reprises, toutes dans `fidelite.pl`) ; (2) **prédicats indéfinis** : l'arbre « après » n'a aucun prédicat indéfini de plus que l'arbre de départ (57 -> 57 par parcours du code chargé, listes identiques ; 235 -> 235 appels qualifiés `Module:But` vers un module absent de l'arbre par la passe statique, listes identiques : l'outil de cette étape est refait, ses comptes ne se comparent pas à ceux de l'étape précédente) ;
+(3) **construction de la base** de la CI (`outils/ci/construire_base_ci.sh`) dans une copie de chacun des deux arbres ; (4) l'arbre AVANT le lot, avec la même base, reproduit les références du lot 3 octet pour octet (les sept fichiers) ; (5) les classes (`CLASSES_LOT_D2`, gelées avant toute production) : l'écart est tout entier dans les classes du lot ; (6) **recoupement** : la base construite depuis l'arbre complet de la branche (tête `2fb3cfbe`, code du flux compris) a un `requetes_index.pl` identique, octet pour octet, à celui de l'arbre « après » (même empreinte `edc28049…`).
+
+Écarts autorisés (classes du lot D2) : l'index passe de `04289bde…` à `edc28049…`, avec **2 lignes** de l'index modifiées (lignes 49 et 50 de `requetes_index.pl`), de type `individu` : `11H(FOURTEEN HOLY HELPERS)` en et fr. Chacune : la liste de `nom(v(p), Liste)` de la requête et de la nécessaire passe de
+26 noms à `['FOURTEEN HOLY HELPERS']` (retrait pur de 25 clés : les noms des membres du groupe, R-K, sans ajout ni réordonnancement), le statut passe de `partielle` à `compilee` et la raison `groupe_lu_comme_union` (C11) est retirée ; type, famille et notation identiques.
+Dans les sorties, **2 codes** disparaissent, tous deux `11H(FOURTEEN HOLY HELPERS)`, statut `conditionnel`, dans `descriptions_ci` : document `en-04` (4e ligne du JSONL, en anglais), dont le nom déclencheur est `GEORGE` (clé retirée `GEORGE`), et document `fr-03` (8e ligne, en français), dont le nom déclencheur est `GEORGES` (clé retirée `GEORGES`) ;
+chacun n'avait pour appui que la désignation par cette clé d'un membre du groupe (`designation_par_cle`), et ses autres codes (`11H(GEORGE)`, `11H` en `en-04`) restent. Aucun code ajouté ni déplacé, aucun statut, aucune preuve, aucune hypothèse ne change pour un code gardé (aucun code gardé n'a une ligne d'index modifiée). Les manifestes ne changent que par l'empreinte de l'index dans `versions.base` et, pour
+`descriptions_ci`, par les comptes qui découlent exactement des retraits (`conditionnel` 493 -> 491 ; `codes_appui_lexical_direct_sans_appui_lexical` 7 -> 5, recalculés depuis les lignes de la sortie) ; le manifeste `avec_fautes` et les deux récapitulatifs sont identiques à l'empreinte près (les récapitulatifs, tout à fait identiques).
+Le fichier `sortie_reference_texte.jsonl.gz` ne change que par l'empreinte de l'index dans `versions.base` (mêmes 15 codes). Au total, les feuilles qui changent sont : `versions.base` dans 17 lignes de sortie et 2 manifestes, les 2 codes retirés de `descriptions_ci` et 2 comptes de son manifeste.
+
+**Arbre de référence du lot D2, pour le refaire** : la description est `arbre_apres_lot_d2.json` (rejouable : objet arbre git, fichiers remplacés avec leur sha256, résolutions dans
+`provenance_f5a/`, `provenance_lot1/`, `provenance_lot2/`, `provenance_lot3/` et `provenance_lot_d2/`). Le dossier `provenance_lot_d2/` contient le fichier résolu de ce lot (`definitions.pl.resolu`), le diff du lot (`lot_d2.diff`) et le contrôle hunk par hunk (`controle_hunks.txt`). Le `fidelite.pl` est celui du lot 3.
+- Arbre avant le lot : celui du lot 3 « après », `3adbe6d9e5a004db2c20e4c5f1d4568efec5be41`.
+- Arbre après le lot : `0a61e781df89bb103780836c27af7d74e05a6e88`, avec sept fichiers remplacés :
+
+| fichier | source | sha256 |
+|---|---|---|
+| `oedipamaas/socle/necessaire_separee.pl` | `370529a` (F-5 (a)) | `6a68ff4a0981ac5ce6dbcdebdd5673565ae4d45cd4e3bf7920889fb29b58b797` |
+| `oedipamaas/socle/empreinte_code.pl` | `provenance_f5a/empreinte_code.pl.resolu` (F-5 (a)) | `fe0457878527b56ea7bfb9707039256809ecb2bfa938a003ff4f8e50e072f6ed` |
+| `oedipamaas/socle/analyse_corrigee.pl` | `890a7a1` (la branche du lot 1) | `a5923e99273bb1c0ad8e6b278e9fbf1a78771542fef56ccfc5d509b21686b69c` |
+| `oedipamaas/socle/fidelite.pl` | `provenance_lot3/fidelite.pl.resolu` | `ee9e30879386e91003a73314543d9807d21a2ca05fe22ef665dd428dea088b13` |
+| `oedipamaas/socle/requetes_iconclass.pl` | `provenance_lot3/requetes_iconclass.pl.resolu` | `1f5ffc51eed2c121c380dde0391dbdeb81637651cad07e52864477e309cc1c3a` |
+| `outils/requetes/compiler_tout.pl` | `provenance_lot3/compiler_tout.pl.resolu` | `ae9525307543338b8cc542d7578165c3de825216a64ab949776304fc3d80f517` |
+| `oedipamaas/socle/definitions.pl` | `provenance_lot_d2/definitions.pl.resolu` | `2f3daf04af167c02f30029c89e187565c75d89c2191a00af3a7bb1bb5ea9b35f` |
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_d2.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`

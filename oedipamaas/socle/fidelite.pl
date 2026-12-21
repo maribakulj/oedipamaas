@@ -800,18 +800,17 @@ cle_importee(N, L, F, KsD) :-
     cles_nom(F, K), memberchk(K, KsD), \+ memberchk(K, Propres), !.
 
 % cles_propres(+N, +L, -Ks) : les noms que definitions:conditions/7 (individu, récit) tire de la langue L seule : nom de la notation, noms du
-% premier segment du libellé, variantes, mots clés de la langue L. (Même lecture : le code de conditions/7 sans autre_langue/3.)
+% premier segment du libellé (sans les compléments de nom de relation, R-C), variantes, mots clés de la langue L (sauf ceux d'un groupe, R-K).
+% (Même lecture : le code de conditions/7 sans autre_langue/3, par les mêmes prédicats de definitions.pl.)
 cles_propres(N, L, Ks) :-
     b_setval(definitions_langue, L),
     libelles_lus:partie(N, L, 1, _, _, Ms, Ph),
     definitions:mots(Ph, Ws), definitions:avant_deux_points(Ws, Ws0), definitions:premier_segment(Ws0, Ws1),
     definitions:nom_de_la_notation(N, Kn),
-    definitions:noms(Ws1, Ks00), definitions:noms_de_la_personne(Kn, Ks00, Ks0),
+    definitions:noms(Ws1, Ks00), definitions:noms_de_la_personne(Kn, Ks00, Ks01),
+    definitions:sans_complements_de_relation(N, L, Kn, Ws1, [], Ks01, Ks0),                % D2, R-C (et D-c) : comme conditions/7
     findall(K, ( member(variante(V), Ms), definitions:variante_propre(L, V), raisonnement:normaliser_nom(V, K) ), Vs),
-    findall(K, ( iconclass:mot_cle(N, L, Mc), sub_atom(Mc, _, _, _, ' ('),
-                 sub_atom(Mc, 0, 1, _, Ini), char_type(Ini, upper(_)),
-                 raisonnement:tete_mot_cle(Mc, Nom), raisonnement:normaliser_nom(Nom, K),
-                 definitions:nom_de_la_personne(Mc, K, Kn) ), Kc),
+    definitions:mots_cles_de_la_langue(N, L, Kn, Kc),                                        % D2, R-K : comme conditions/7
     append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks).
 
 % --- Lot 2 : C15 à C19, les pertes démontrées que C1 à C14 laissent passer --------------------------------------------------------

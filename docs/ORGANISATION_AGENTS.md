@@ -415,3 +415,10 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 20/12 | Banc comparatif : revue des outils des lots 3 et 4 | code-reviewer | Sonnet (frontmatter) | frontmatter | — | acceptés avec réserves |
 | 20/12 | Banc comparatif : corrections des réserves ; agrégateur en flux | prolog-engineer (2) | Sonnet (frontmatter) | frontmatter | — | sorties inchangées octet pour octet |
 | 20-21/12 | Banc comparatif, lot 3b : exécution des mesures (2) ; archivage privé et public | data-operator (3) | Haiku (rapports) | frontmatter | arrêt sur dépassement de pile de l'agrégateur, corrigé puis relancé | `BANC_COMPARATIF_OUTILS_2112.md` § 3 |
+| 20/12 | campagne B : archives privée et publique (Q-B4), restauration vérifiée | data-operator | Haiku 5.5 (rapport) | frontmatter | — | commit `417cd073` (donnees/banc-graphes) |
+| 20/12 | campagne B, lot 1 (D2, D1b) : implémentation, v1 à v4, intégration de D2 sur main | prolog-engineer | Sonnet 5.5 (rapport) | frontmatter | 6 points (particules, tests figés, formes du nom, R-K par langue) tranchés par l'orchestrateur | `CAMPAGNE_B_LOT1.md` |
+| 20/12 | campagne B, lot 1 : tests d'après la spécification (v1 à v4), mutations | test-engineer | Sonnet 5.5 (rapport) | frontmatter | 5 ambiguïtés de spécification remontées puis tranchées | 192 tests D2 ; 115 mutations sur 117 tuées (v4) |
+| 20/12 | campagne B, lot 1 : première revue de code | code-reviewer | Sonnet 5.5 (rapport) | frontmatter | perte de rappel (formes du nom dans l'autre langue) : amendement v3 | aucun point bloquant |
+| 20/12 | campagne B, lot 1 : revue ciblée | semantic-auditor | Opus 5.5 (rapport) | frontmatter | D1b : affaiblissement de requêtes et performance : D1b différé | D2 accepté avec corrections |
+| 20/12 | campagne B, lot 1 : mesure avant/après sur descriptions réelles | python-engineer | Sonnet 5.5 (rapport) | frontmatter | banc v3 introuvable ; bruit d'exécution de 2 % constaté | `CAMPAGNE_B_LOT1.md` § 8 |
+| 21/12 | campagne B, lot 1 : spécification v1 à v4, arbitrages, découpage D2 / D1b | orchestrateur | Opus 5.5 | — | — | `CAMPAGNE_B_LOT1.md` |

@@ -1,0 +1,13 @@
+== oedipamaas/socle/definitions.pl : lot +139 -10 ; résolution +139 -10
+== oedipamaas/socle/fidelite.pl : lot +5 -6 ; résolution +0 -0
+  NON REPRIS (ajoutée par le lot) x1 : % premier segment du libellé (sans les compléments de nom de relation, R-C), variantes, mots clés de la langue L (sauf ceux d'un groupe, R-K).
+  NON REPRIS (ajoutée par le lot) x1 : % (Même lecture : le code de conditions/7 sans autre_langue/3, par les mêmes prédicats de definitions.pl.)
+  NON REPRIS (ajoutée par le lot) x1 :     definitions:noms(Ws1, Ks00), definitions:noms_de_la_personne(Kn, Ks00, Ks01),
+  NON REPRIS (ajoutée par le lot) x1 :     definitions:sans_complements_de_relation(N, L, Kn, Ws1, [], Ks01, Ks0),                % D2, R-C (et D-c) : comme conditions/7
+  NON REPRIS (ajoutée par le lot) x1 :     definitions:mots_cles_de_la_langue(N, L, Kn, Kc),                                        % D2, R-K : comme conditions/7
+  NON REPRIS (retirée par le lot) x1 : % premier segment du libellé, variantes, mots clés de la langue L. (Même lecture : le code de conditions/7 sans autre_langue/3.)
+  NON REPRIS (retirée par le lot) x1 :     definitions:noms(Ws1, Ks00), definitions:noms_de_la_personne(Kn, Ks00, Ks0),
+  NON REPRIS (retirée par le lot) x1 :     findall(K, ( iconclass:mot_cle(N, L, Mc), sub_atom(Mc, _, _, _, ' ('),
+  NON REPRIS (retirée par le lot) x1 :                  sub_atom(Mc, 0, 1, _, Ini), char_type(Ini, upper(_)),
+  NON REPRIS (retirée par le lot) x1 :                  raisonnement:tete_mot_cle(Mc, Nom), raisonnement:normaliser_nom(Nom, K),
+  NON REPRIS (retirée par le lot) x1 :                  definitions:nom_de_la_personne(Mc, K, Kn) ), Kc),
