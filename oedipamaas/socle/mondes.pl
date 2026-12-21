@@ -112,8 +112,9 @@ sujet_d_oeuvre(Ts, P) :-
 % Terminaison. La remontée du monde suit les têtes du jeton vers la racine (un jeton, puis sa tête, puis la tête de sa tête…) : sur un arbre de
 % dépendances, un même appel (le prédicat et le jeton) ne revient jamais sur un chemin de remontée, et la récursion s'arrête. Sur un graphe de têtes
 % à cycle (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre : une analyse mal formée), la récursion terminale
-% boucle sans fin, sans consommer de mémoire, donc sans point d'interruption propre (seule une alarme, call_with_time_limit/2, l'interrompt). Le lecteur
-% (interpretation:jetons/2) refuse déjà une telle analyse à l'entrée ; la garde ci-dessous est une défense en profondeur, pour un appel direct de ce module.
+% peut boucler sans fin, sans consommer de mémoire, donc sans point d'interruption propre (seule une alarme, call_with_time_limit/2, l'interrompt). Le lecteur
+% (interpretation:jetons/2) refuse déjà toute analyse cyclique à l'entrée (y compris celles qui terminaient : beaucoup d'analyses cycliques donnaient une sortie), ainsi que les identifiants
+% en double ; la garde ci-dessous est une défense en profondeur, pour un appel direct de ce module.
 % Le chemin est porté (Vus) ; un appel qui y revient lève error(arbre_de_dependances_cyclique(S, I), context(mondes:visite/4, 'arbre de dépendances
 % cyclique')) : un échec explicite, sans valeur de repli, au contexte clos (la ligne d'erreur est la même d'une exécution à l'autre).
 % Les entrées qui terminaient donnent exactement les mêmes sorties (le contrôle ne se déclenche que sur un appel qui bouclait).

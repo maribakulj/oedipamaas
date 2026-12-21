@@ -378,9 +378,13 @@ futur. Aucun accomplissement présumé d'un nom d'épisode dans l'échantillon. 
 faits par version), passages d'Ovide mal bornés pour 5 épisodes, références anglaises par rang de ligne. Aucun lien avec
 le moteur ; aucune extension avant une mesure d'utilité, dont le protocole reste à écrire.
 
-**Lecteur : analyses cycliques.** Une analyse en dépendances dont les têtes forment un cycle faisait boucler l'ancrage
-v2 (`mondes.pl`) et, ailleurs, le lecteur. Elle est désormais refusée à l'entrée (`jetons/2`) par une erreur de document
-au contexte clos ; le lot continue. Aucune analyse réelle observée n'est cyclique ; une tête absente reste tolérée.
+**Lecteur : analyses cycliques et identifiants en double.** Une analyse en dépendances dont les têtes forment un cycle
+pouvait faire boucler l'ancrage v2 (`mondes.pl`) et, ailleurs, le lecteur (ou déborder la pile) ; beaucoup d'analyses
+cycliques terminaient pourtant (91 sur 150 dans la revue de la PR 74). Elles sont désormais **toutes** refusées à
+l'entrée (`jetons/2`) par une erreur de document au contexte clos ; le lot continue. Une phrase dont deux jetons ont le
+même identifiant est refusée de même (`analyse_jetons_en_double(S, I)`), parce que la tête d'un identifiant n'y est
+plus définie. Le contrôle est linéaire en nombre de jetons. Aucune analyse réelle observée n'est mal formée ; une tête
+absente reste tolérée (sûre en v1 ; la v2, qui ne sert qu'à la comparaison, y échoue ouverte).
 
 **Suite proposée.** Corriger les présomptions d'accomplissement mesurées par E1 (Q-R5 : un nom d'épisode ou une
 hyperonymie d'accomplissement ne fonde pas l'accomplissement d'un événement), avec mesure avant/après sur le même lot ;

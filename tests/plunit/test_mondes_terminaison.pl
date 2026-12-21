@@ -120,4 +120,59 @@ test(garde_de_mondes_directe, throws(error(arbre_de_dependances_cyclique(1, 1), 
     T = t(1, 1, lion, lion, 'NOUN', [], 1, nmod, 0, 4),
     call_with_time_limit(5, once(mondes:monde_nominal([T], T, _))).
 
+% identifiants en double (revue de la PR 74, A4) : refusés à l'entrée du lecteur, comme un cycle (erreur de document au contexte clos), sous toute option.
+% Contre-exemple « graveur » : « engraving » apparaît deux fois sous l'identifiant 2 (têtes 2 et 6) ; le contrôle des têtes en gardait la dernière, jeton/4
+% la première, et la lecture bouclait.
+mots_du_graveur_double(Ms) :-
+    Ms = [mot(1, 'The', the, 'DET', ['Definite'='Def'], 2, det, 0, 3), mot(2, engraving, engraving, 'NOUN', [], 2, nsubj, 4, 13),
+          mot(2, engraving, engraving, 'NOUN', [], 6, nsubj, 14, 23), mot(4, after, after, 'ADP', [], 5, case, 24, 29),
+          mot(5, 'Rubens', 'Rubens', 'PROPN', [], 2, nmod, 30, 36), mot(6, shows, show, 'VERB', [], 0, root, 37, 42),
+          mot(7, a, a, 'DET', ['Definite'='Ind'], 8, det, 43, 44), mot(8, lion, lion, 'NOUN', [], 6, obj, 45, 49)].
+lire_graveur_double(Options) :-
+    mots_du_graveur_double(Ms), Texte = 'The engraving engraving after Rubens shows a lion',
+    unsetenv('OEDIPAMAAS_SURETE'), unsetenv('OEDIPAMAAS_REFONTE'), unsetenv('OEDIPAMAAS_ANCRAGE'),
+    call_with_time_limit(5, once(interpretation:interpreter(Texte, en, description, 0, [phrase(Ms)], _, Options))).
+
+test(graveur_doublon_v1_requis, throws(error(analyse_jetons_en_double(1, 2), context(interpretation:jetons/2, 'identifiants en double')))) :-
+    lire_graveur_double([ancrage(requis)]).
+test(graveur_doublon_v2, throws(error(analyse_jetons_en_double(1, 2), _))) :-
+    lire_graveur_double([ancrage(requis), variante_ancrage(v2)]).
+test(graveur_doublon_sans_option, throws(error(analyse_jetons_en_double(1, 2), _))) :-
+    lire_graveur_double([]).
+test(graveur_doublon_experience_e2, throws(error(analyse_jetons_en_double(1, 2), _))) :-
+    lire_graveur_double([ancrage(par_construction), recit_rapporte(true), experience(passe_narratif)]).
+
+% un doublon sans cycle est refusé aussi (la tête d'un identifiant n'est plus définie) ; le même texte sans doublon passe
+test(doublon_sans_cycle, throws(error(analyse_jetons_en_double(1, 3), _))) :-
+    Ms = [mot(1, 'The', the, 'DET', ['Definite'='Def'], 2, det, 0, 3), mot(2, engraving, engraving, 'NOUN', [], 3, nsubj, 4, 13),
+          mot(3, shows, show, 'VERB', [], 0, root, 14, 19), mot(3, shows, show, 'VERB', [], 0, root, 20, 25),
+          mot(5, a, a, 'DET', ['Definite'='Ind'], 6, det, 26, 27), mot(6, lion, lion, 'NOUN', [], 3, obj, 28, 32)],
+    unsetenv('OEDIPAMAAS_SURETE'), unsetenv('OEDIPAMAAS_REFONTE'), unsetenv('OEDIPAMAAS_ANCRAGE'),
+    call_with_time_limit(5, once(interpretation:interpreter('The engraving shows shows a lion', en, notice, 0, [phrase(Ms)], _, []))).
+test(les_doublons_sont_par_phrase) :-             % le même identifiant dans deux phrases distinctes n'est pas un doublon
+    M1 = [mot(1, lion, lion, 'NOUN', [], 2, nsubj, 0, 4), mot(2, dort, dormir, 'VERB', [], 0, root, 5, 9)],
+    M2 = [mot(1, ours, ours, 'NOUN', [], 2, nsubj, 0, 4), mot(2, dort, dormir, 'VERB', [], 0, root, 5, 9)],
+    interpretation:jetons([phrase(M1), phrase(M2)], Ts), length(Ts, 4).
+
+% coût du contrôle : linéaire (revue de la PR 74, A7). Une chaîne de 2 000 jetons (chacun la tête du précédent, la racine en dernier ; le pire cas
+% de l'ancien contrôle, quadratique en profondeur : 21,7 s) s'accepte en moins de 2 s, un cycle au bout de la chaîne se refuse de même, la même erreur
+% sort (S, I du premier cycle rencontré).
+chaine(N, Ms) :-                                  % le jeton I a pour tête I+1 ; le dernier est la racine
+    numlist(1, N, Is),
+    findall(mot(I, w, w, 'NOUN', [], H, dep, 0, 1), ( member(I, Is), ( I < N -> H is I + 1 ; H = 0 ) ), Ms).
+chaine_cyclique(N, Ms) :-                         % la tête du dernier est le premier : un cycle de N jetons
+    numlist(1, N, Is),
+    findall(mot(I, w, w, 'NOUN', [], H, dep, 0, 1), ( member(I, Is), ( I < N -> H is I + 1 ; H = 1 ) ), Ms).
+
+test(chaine_de_2000_jetons_acyclique_en_moins_de_2_s) :-
+    chaine(2000, Ms), call_with_time_limit(2, interpretation:controler_tetes(1, Ms)).
+test(chaine_de_2000_jetons_a_rebours_en_moins_de_2_s) :-
+    chaine(2000, Ms0), reverse(Ms0, Ms), call_with_time_limit(2, interpretation:controler_tetes(1, Ms)).
+test(chaine_de_2000_jetons_cyclique_refusee, throws(error(arbre_de_dependances_cyclique(1, 1), context(interpretation:jetons/2, 'cycle de têtes')))) :-
+    chaine_cyclique(2000, Ms), call_with_time_limit(2, interpretation:controler_tetes(1, Ms)).
+test(etoile_de_2000_jetons_en_moins_de_2_s) :-
+    numlist(2, 2000, Is),
+    findall(mot(I, w, w, 'NOUN', [], 1, dep, 0, 1), member(I, Is), Fils),
+    call_with_time_limit(2, interpretation:controler_tetes(1, [mot(1, w, w, 'NOUN', [], 0, root, 0, 1)|Fils])).
+
 :- end_tests(mondes_terminaison).
