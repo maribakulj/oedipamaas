@@ -38,7 +38,10 @@
 :- use_module('../../oedipamaas/k/commun_k', [forme_blanche/1]).
 :- use_module('../../oedipamaas/k/importer_wordnet', [lemmes_de_synsets/3, numeros_de_sens/2]).
 
+% Chargé comme bibliothèque par outils/k/classer_alignements_s.pl (qui fixe le drapeau avant le chargement), le programme ne démarre pas.
+:- if(\+ current_prolog_flag(classer_alignements_bibliotheque, true)).
 :- initialization(main, main).
+:- endif.
 
 :- dynamic e_ent/6, e_trad/3, e_lien_sens/2, e_wolf/2.
 

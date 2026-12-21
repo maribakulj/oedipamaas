@@ -313,7 +313,7 @@ requête par défaut), `--delai-ms N` (30 000 ms par défaut ; un document inter
 pourquoi, `interruption` ; la garde dure, 2 × délai + 5 000 ms, donne l'erreur `delai_depasse`),
 `--k historique|DOSSIER` (le K du noyau : l'adaptateur du K historique par défaut, sans convention, ou le dossier d'un K
 compilé), `--k-convention d30` (conventions de la comparaison avec 0.3, K historique seulement), `--k-essai` (accepte un K dont
-le manifeste porte `usage(tests)`, refusé sinon : `k_d_essai_refuse`, code 2), `--diagnostic`, `--genre G`, `--stanza DOSSIER` (modèles de Stanza, avec `OEDIPAMAAS_ANALYSEUR=stanza` ; aucun chemin par
+le manifeste porte `usage(tests)`, refusé sinon : `k_d_essai_refuse`, code 2), `--diagnostic`, `--genre G`, `--experience passe_narratif` (le noyau seulement ; expérimentale, désactivée par défaut : une sortie produite avec elle n'est pas la lecture par défaut et ne sert pas à l'entraînement de figure sans décision ; `docs/INTEGRATION_NOYAU.md`, « L'expérience du lecteur »), `--stanza DOSSIER` (modèles de Stanza, avec `OEDIPAMAAS_ANALYSEUR=stanza` ; aucun chemin par
 défaut), `--aide`, `--version` ; une option inconnue donne le message d'usage et le code 2. Les tests de bout en bout
 demandent en plus `OEDIPAMAAS_BASE=/home/user/donnees/base`.
 

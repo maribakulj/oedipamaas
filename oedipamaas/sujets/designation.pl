@@ -1,0 +1,192 @@
+/*  Les désignations (docs/CANAL_SUJETS.md, § 4, § 5 et § 7 ter) : ce qu'une déclaration (le titre, le champ sujet) désigne dans la table.
+
+    designer(+Langue, +Sorte, +Chaine, -Designation), designer/3 = designer/4 avec Sorte = titre (la plus prudente : voir D3).
+      Langue ∈ fr | en | aucune (la langue du document : sans elle, les libellés des deux langues sont admis ; avec elle, seulement ceux de la
+      langue). Sorte ∈ titre | titre_texte | sujet (la déclaration lue : D3).
+    Designation = designation(Statut, Notations, Provenance, Forme, Regles) :
+      Statut      l'un des termes du § 5 :
+                    declare(reference(R))
+                    designe_sous_hypothese(usage_conventionnel)
+                    designe_sous_hypothese(usage_conventionnel, designation_partielle(Regle)),  Regle ∈ prefixe_de_titre, nom_seul
+                    ambigu(Liste, Fondement)   Fondement : liste triée, sans doublon, non vide, de usage_conventionnel,
+                                               designation_partielle(Regle), reference(R) : ce sur quoi repose la désignation (D9) ; plusieurs
+                                               éléments quand une référence et un libellé se contredisent (D4)
+                    non_resolu
+                  Il n'existe pas de statut `designe` sans hypothèse ; aucun statut n'est sur l'échelle de la figure.
+      Notations   atomes, triés, sans doublon ([] si non_resolu)
+      Provenance  [e(Source, Id, Langue, Libelle, Notation), ...] triée, sans doublon : les entrées de la table qui fondent la désignation
+                  (Langue ∈ fr | en ; pour une égalité avec la clé d'un personnage : la langue de la déclaration, la source iconclass, la clé
+                  comme libellé ; sans langue de document, une entrée par langue : D2)
+      Forme       la forme normalisée de la déclaration (§ 4)
+      Regles      les règles de normalisation qui ont changé quelque chose
+
+    L'ordre de décision (le premier qui désigne l'emporte ; chaque étape est une règle nommée) :
+      1. la RÉFÉRENCE : la déclaration cite une référence (« (Gn 22) » en parenthèse finale ; « Genèse 22 » en entier pour la seule
+         déclaration `sujet`, D3) que la table associe à une ou plusieurs notations (reference_notation : la notation est dans la table et
+         son libellé Iconclass cite le même livre-chapitre et, si la déclaration cite des versets, les mêmes). Une seule notation :
+         declare(reference(R)) (R : la référence canonique) ; plusieurs : ambigu(Liste, [reference(R)]). Une référence que la table
+         n'associe à rien n'est pas un échec : la déclaration retombe sur les étapes suivantes.
+         D4 : si une forme reste après le retrait de la parenthèse et qu'elle désigne (étapes 2 à 4) des notations dont AUCUNE n'est égale,
+         ancêtre ou descendante d'une notation de la référence, il n'y a pas de declare : ambigu sur l'union des notations, fondement
+         [reference(R), ...]. Forme restante vide, non désignante ou compatible : la référence l'emporte.
+      2. le PERSONNAGE (D1, D2) : la forme normalisée est un nom de personnage de la table : la clé d'une notation 11H(CLE) / 11HH(CLE)
+         (comparée pliée : accents ôtés, préfixe saint / sainte / st / st. / ste retiré de la déclaration), ou un libellé L1 / L2 d'une telle
+         notation (la notation de personnage elle-même). Seules des notations de personnage sont retenues, jamais un épisode ni une scène qui
+         porterait le même libellé. Égalité avec une clé : designation_partielle(nom_seul) (ambigu entre personnages s'il y en a
+         plusieurs) ; égalité avec un libellé seulement (« Jérôme de Stridon », alias Wikidata) : usage_conventionnel, sur les
+         personnages seuls. La règle précède l'égalité de libellé.
+      3. l'ÉGALITÉ : la forme normalisée égale la forme normalisée d'un libellé de L1 ou de L2 : designe_sous_hypothese(usage_conventionnel) ;
+         plusieurs notations : ambigu(Liste, [usage_conventionnel]).
+      4. prefixe_de_titre : la déclaration est un libellé (étape 3, jamais un personnage : D13, un segment que l'étape 2 reconnaît comme
+         nom de personnage n'est pas candidat, « Helena by Rossetti » ne désigne rien, ni le personnage ni une scène) suivi d'un complément d'agent ou de lieu :
+         connecteur (par, by, à, au, aux, at, in, dans) puis un nom propre (mots à majuscule, particules admises : de, du, van...).
+         « Le Sacrifice d'Isaac par Abraham » désigne le libellé « sacrifice d'isaac » ; « Le Sacrifice d'Isaac par ses fils » non
+         (« ses fils » n'est pas un nom propre) ; « Judith à sa toilette » non.
+      5. non_resolu.
+    Aucune recherche de sous-chaîne libre : les candidats de l'étape 4 sont les segments qui finissent à une espace ou une virgule,
+    cherchés comme libellé entier dans l'index (jamais « libellé contenant... »).  */
+:- module(canal_sujets_designation,
+          [ designer/3, designer/4, statut_en_chaine/2, regles_partielles/1, statuts_possibles/1 ]).
+:- encoding(utf8).
+:- use_module(library(pcre)).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(error)).
+:- use_module(normalisation_declaree).
+:- use_module(table_sujets_lecture).
+:- use_module(calcul_correspondances, [notation_ancetre/2]).
+
+regles_partielles([prefixe_de_titre, nom_seul]).
+statuts_possibles([declare, designe_sous_hypothese, ambigu, non_resolu]).
+
+designer(Langue, Chaine, D) :- designer(Langue, titre, Chaine, D).
+
+designer(Langue, Sorte, Chaine, designation(Statut, Notations, Provenance, Forme, Regles)) :-
+    must_be(oneof([fr, en, aucune]), Langue),
+    must_be(oneof([titre, titre_texte, sujet]), Sorte),
+    normaliser(Chaine, norm(Forme, FormeCasse, Regles, Refs0)),
+    references_admises(Sorte, Regles, Refs0, Refs, Nue),
+    (   Forme == "", Refs == [] -> D = rien
+    ;   Refs \== [], par_reference(Refs, DR) -> concilier(Langue, Forme, FormeCasse, Nue, DR, D)
+    ;   Forme == "" -> D = rien
+    ;   par_forme(Langue, Forme, FormeCasse, D0) -> D = D0
+    ;   D = rien
+    ),
+    statut_de(D, Statut, Notations, Provenance).
+
+% D3 : une déclaration entière lue comme référence (la parenthèse finale n'a pas été retirée : la règle `reference_finale` n'a rien
+% changé) ne vaut que pour la déclaration `sujet` ; ailleurs elle est une chaîne ordinaire (aucune référence).
+references_admises(_, _, [], [], false) :- !.
+references_admises(_, Regles, Refs, Refs, false) :- memberchk(reference_finale, Regles), !.
+references_admises(sujet, _, Refs, Refs, true) :- !.
+references_admises(_, _, _, [], false).
+
+% d(Fondement, Notations, Provenance) : Fondement = liste triée de usage_conventionnel, designation_partielle(R), reference(R)
+statut_de(rien, non_resolu, [], []).
+statut_de(d(Fond, Ns, Prov), Statut, Ns, Prov) :-
+    (   Ns = [_|[_|_]] -> Statut = ambigu(Ns, Fond)
+    ;   Fond == [usage_conventionnel] -> Statut = designe_sous_hypothese(usage_conventionnel)
+    ;   Fond = [designation_partielle(P)] -> Statut = designe_sous_hypothese(usage_conventionnel, designation_partielle(P))
+    ;   Fond = [reference(R)] -> Statut = declare(reference(R))
+    ).
+
+% la désignation par la forme (étapes 2 à 4)
+par_forme(Langue, Forme, FormeCasse, D) :-
+    (   par_personnage(Langue, Forme, D0) -> D = D0
+    ;   par_egalite(Langue, Forme, D0) -> D = D0
+    ;   par_prefixe(Langue, Forme, FormeCasse, D)
+    ).
+
+% --- 1. la référence ---------------------------------------------------------------------------------------------------------------
+par_reference(Refs, d([reference(R)], Ns, Prov)) :-
+    Refs \== [],
+    findall(N-e(iconclass, N, La, Lib, N),
+            ( member(ref(Cle, Chap, Vers, _), Refs), reference_de_notation(Cle, Chap, V0, N, La, Lib), ( Vers == '' ; Vers == V0 ) ),
+            Ps0),
+    Ps0 \== [],
+    pairs_keys_values(Ps0, Ns0, Es0), sort(Ns0, Ns), sort(Es0, Prov),
+    findall(C, member(ref(_, _, _, C), Refs), Cs), atomic_list_concat(Cs, '; ', R).
+
+% D4 : la forme restante, quand elle désigne quelque chose, est-elle compatible avec la référence ?
+%   compatible : une notation de la forme est égale, ancêtre ou descendante d'une notation de la référence : la référence l'emporte ;
+%   sinon (aucune ne l'est) : ambigu sur l'union, aucun declare. Une référence nue (D3, `sujet`) n'a pas de forme restante.
+concilier(_, _, _, true, DR, DR) :- !.
+concilier(_, "", _, _, DR, DR) :- !.
+concilier(Langue, Forme, FormeCasse, false, DR, D) :-
+    (   par_forme(Langue, Forme, FormeCasse, DF)
+    ->  DR = d(FondR, NsR, ProvR), DF = d(FondF, NsF, ProvF),
+        (   member(A, NsR), member(B, NsF), notations_liees(A, B) -> D = DR
+        ;   append(FondR, FondF, Fond0), sort(Fond0, Fond),
+            append(NsR, NsF, Ns0), sort(Ns0, Ns),
+            append(ProvR, ProvF, Prov0), sort(Prov0, Prov),
+            D = d(Fond, Ns, Prov)
+        )
+    ;   D = DR
+    ).
+
+notations_liees(A, B) :- ( A == B ; notation_ancetre(A, B) ; notation_ancetre(B, A) ), !.
+
+% --- 2. le personnage (D1, D2) -----------------------------------------------------------------------------------------------------
+par_personnage(Langue, Forme, d(Fond, Ns, Prov)) :-
+    plier_accents(Forme, Plie),
+    findall(N-Cle,
+            ( candidat_de_cle(Plie, P), cle_de_personnage(P, N, Cle) ),
+            Ks0), sort(Ks0, Ks),
+    findall(E, ( entrees_de_libelle(Langue, Forme, Es0), member(E, Es0), E = e(_, _, _, _, N), notation_est_personnage(N) ), Ls0),
+    sort(Ls0, Ls),
+    (   Ks \== []
+    ->  findall(E, ( member(N-Cle, Ks), langues_de(Langue, La), E = e(iconclass, N, La, Cle, N) ), Es1),
+        append(Es1, Ls, Es2), sort(Es2, Prov),
+        Fond = [designation_partielle(nom_seul)]
+    ;   Ls \== [],
+        Prov = Ls, Fond = [usage_conventionnel]
+    ),
+    notations_de(Prov, Ns).
+
+% la forme pliée, et la forme pliée sans préfixe de saint (D2)
+candidat_de_cle(Plie, Plie).
+candidat_de_cle(Plie, Reste) :- sans_prefixe_de_saint(Plie, Reste).
+
+% une clé n'a pas de langue : la provenance porte celle de la déclaration ; sans elle, les deux langues admises (fr, en)
+langues_de(aucune, La) :- !, member(La, [fr, en]).
+langues_de(La, La).
+
+% --- 3. l'égalité ----------------------------------------------------------------------------------------------------------------------
+par_egalite(Langue, Forme, d([usage_conventionnel], Ns, Prov)) :-
+    entrees_de_libelle(Langue, Forme, Prov0), Prov0 \== [],
+    notations_de(Prov0, Ns), sort(Prov0, Prov).
+
+% les entrées dont le libellé (L1 ou L2) a cette forme, toute notation comprise
+entrees_de_libelle(Langue, Forme, Es) :-
+    findall(E, ( entree_de_forme(Forme, E), E = e(_, _, La, _, _), langue_admise(Langue, La) ), Es0),
+    sort(Es0, Es).
+% idem sans les notations de personnage : une désignation partielle (prefixe_de_titre) ne désigne jamais un personnage
+entrees_non_personnages(Langue, Forme, Es) :-
+    entrees_de_libelle(Langue, Forme, Es0),
+    exclude([e(_, _, _, _, N)]>>notation_est_personnage(N), Es0, Es).
+
+notations_de(Es, Ns) :- findall(N, member(e(_, _, _, _, N), Es), Ns0), sort(Ns0, Ns).
+
+langue_admise(aucune, _) :- !.
+langue_admise(L, L).
+
+% --- 4. prefixe_de_titre ---------------------------------------------------------------------------------------------------------------
+par_prefixe(Langue, Forme, FormeCasse, d([designation_partielle(prefixe_de_titre)], Ns, Prov)) :-
+    findall(E,
+            ( sub_string(Forme, P, 1, _, C), memberchk(C, [" ", ","]), P > 0,
+              sub_string(Forme, 0, P, _, Libelle),
+              sub_string(FormeCasse, P, _, 0, Reste),
+              complement(Reste),
+              \+ par_personnage(Langue, Libelle, _),            % D13 : un segment reconnu comme nom de personnage n'est jamais candidat
+              entrees_non_personnages(Langue, Libelle, Es), member(E, Es) ),
+            Es0),
+    Es0 \== [],
+    sort(Es0, Prov), notations_de(Prov, Ns).
+
+% complement(+Reste) : « , par Abraham », « à Rome », « by Rembrandt van Rijn » : un connecteur, puis un nom propre (majuscules)
+complement(Reste) :-
+    re_match("^,?\\s+(?i:par|by|à|au|aux|at|in|dans)\\s+\\p{Lu}[\\p{L}\\p{M}'.-]*(?:\\s+(?:(?:de|du|des|van|von|der|den|da|di|del|della|le|la|el|y|ten|ter)\\s+)?\\p{Lu}[\\p{L}\\p{M}'.-]*)*$", Reste).
+
+% --- sérialisation ----------------------------------------------------------------------------------------------------------------------
+statut_en_chaine(Statut, Chaine) :-
+    with_output_to(string(Chaine), write_term(Statut, [quoted(true), spacing(next_argument), max_depth(0)])).
