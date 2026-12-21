@@ -157,8 +157,8 @@ def test_b_la_commande_rend_le_code_0_et_la_sortie_existe(lots, nom):
 @pytest.mark.parametrize("nom", sorted(LOTS))
 def test_b_la_sortie_est_identique_a_la_reference_octet_pour_octet(lots, nom):
     """Positif : la PROJECTION 1.3 -> 1.2 de la sortie JSONL, normalisée (seules les mesures et l'empreinte des sources neutralisées), est égale,
-    octet pour octet, à la référence 1.2 produite par c5f8ca7 fusionné avec c6745e4 (main) puis augmenté de F-5 (a), du lot 1 (L11s) et du lot 2 (C15 à C19), sans le flux (provenance :
-    tests/donnees_flux/LISEZMOI.md). La projection est celle du mode strict : elle ne fait que retirer ce que la 1.3 ajoute (F-27 ; voir le
+    octet pour octet, à la référence 1.2 produite par c5f8ca7 fusionné avec c6745e4 (main) puis augmenté de F-5 (a), du lot 1 (L11s), du lot 2 (C15 à C19), du lot 3 (C20, C21) et du lot D2 de la campagne B (clés parasites des listes de noms), sans le flux
+    (provenance : tests/donnees_flux/LISEZMOI.md). La projection est celle du mode strict : elle ne fait que retirer ce que la 1.3 ajoute (F-27 ; voir le
     docstring du module et celui de tests/projection_1_3_vers_1_2.py)."""
     _, sortie = lots[nom]
     obtenu = normaliser_texte(proj.projeter_texte(sortie.read_bytes().decode("utf-8"))).encode("utf-8")

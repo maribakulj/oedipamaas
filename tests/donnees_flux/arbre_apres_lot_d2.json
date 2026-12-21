@@ -1,0 +1,66 @@
+{
+ "nom": "lot_d2",
+ "arbre": "0b6067c641d56264296ff91c3f14cd3c70693030",
+ "remplacements": [
+  {
+   "fichier": "oedipamaas/socle/analyse_corrigee.pl",
+   "sha256": "a5923e99273bb1c0ad8e6b278e9fbf1a78771542fef56ccfc5d509b21686b69c",
+   "depuis": "890a7a1c9ff758fe1684c00467dc5e921526a120:oedipamaas/socle/analyse_corrigee.pl"
+  },
+  {
+   "fichier": "oedipamaas/socle/definitions.pl",
+   "sha256": "2f3daf04af167c02f30029c89e187565c75d89c2191a00af3a7bb1bb5ea9b35f",
+   "contenu": "provenance_lot_d2/definitions.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/empreinte_code.pl",
+   "sha256": "fe0457878527b56ea7bfb9707039256809ecb2bfa938a003ff4f8e50e072f6ed",
+   "contenu": "provenance_f5a/empreinte_code.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/fidelite.pl",
+   "sha256": "ee9e30879386e91003a73314543d9807d21a2ca05fe22ef665dd428dea088b13",
+   "contenu": "provenance_lot3/fidelite.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/necessaire_separee.pl",
+   "sha256": "6a68ff4a0981ac5ce6dbcdebdd5673565ae4d45cd4e3bf7920889fb29b58b797",
+   "depuis": "370529af5a6e13dd6b246da9a261e0040d0bc33b:oedipamaas/socle/necessaire_separee.pl"
+  },
+  {
+   "fichier": "oedipamaas/socle/requetes_iconclass.pl",
+   "sha256": "1f5ffc51eed2c121c380dde0391dbdeb81637651cad07e52864477e309cc1c3a",
+   "contenu": "provenance_lot3/requetes_iconclass.pl.resolu"
+  },
+  {
+   "fichier": "outils/requetes/compiler_tout.pl",
+   "sha256": "ae9525307543338b8cc542d7578165c3de825216a64ab949776304fc3d80f517",
+   "contenu": "provenance_lot3/compiler_tout.pl.resolu"
+  }
+ ],
+ "arbre_resultant": "0a61e781df89bb103780836c27af7d74e05a6e88",
+ "lot": {
+  "base_de_diff": "777ed064c7d8b24c7533049b130b816997f796f1",
+  "branche": "2fb3cfbedfca31999412cf95093733e3e96a76cb"
+ },
+ "avant": {
+  "arbre_resultant": "3adbe6d9e5a004db2c20e4c5f1d4568efec5be41"
+ },
+ "harnais": [
+  {
+   "fichier": "tests/test_chaine_ci_flux.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "5db43a235309dd9f3ed2c5ba00774a5dc341ddfdeee9ac25959d4e4c62d59b84"
+  },
+  {
+   "fichier": "tests/donnees_flux/produire_attendu.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "ea8bb89141c33119af8246f87b3f48bd1beda2b2d29bc6969a60ac9659247e66"
+  },
+  {
+   "fichier": "tests/donnees_flux/entree_avec_fautes.jsonl",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "c7380599e3713073b5b264c22c38508e344248a5a1d6a90b8b02bef4e68259f3"
+  }
+ ]
+}
