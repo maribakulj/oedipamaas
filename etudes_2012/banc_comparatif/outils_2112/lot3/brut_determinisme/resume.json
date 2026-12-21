@@ -1,0 +1,46 @@
+{
+ "en|indetermine": {
+  "textes_lus": 1,
+  "textes_codes": 1,
+  "textes_exclus": 0,
+  "couples_conclus": 69,
+  "couples_s1": 11,
+  "candidats": 0,
+  "couples_par_statut": {
+   "conditionnel": 69
+  }
+ },
+ "fr|indetermine": {
+  "textes_lus": 2,
+  "textes_codes": 2,
+  "textes_exclus": 0,
+  "couples_conclus": 441,
+  "couples_s1": 14,
+  "candidats": 0,
+  "couples_par_statut": {
+   "conditionnel": 441
+  }
+ },
+ "fr|negatif": {
+  "textes_lus": 1,
+  "textes_codes": 1,
+  "textes_exclus": 0,
+  "couples_conclus": 181,
+  "couples_s1": 8,
+  "candidats": 0,
+  "couples_par_statut": {
+   "conditionnel": 181
+  }
+ },
+ "fr|positif": {
+  "textes_lus": 1,
+  "textes_codes": 1,
+  "textes_exclus": 0,
+  "couples_conclus": 239,
+  "couples_s1": 10,
+  "candidats": 0,
+  "couples_par_statut": {
+   "conditionnel": 239
+  }
+ }
+}

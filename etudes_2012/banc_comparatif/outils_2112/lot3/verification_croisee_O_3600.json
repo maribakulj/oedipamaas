@@ -1,0 +1,11 @@
+{
+ "prefixe": "O_3600",
+ "lignes_O": 752,
+ "textes": 4,
+ "couples_dans_uk_langue": 752,
+ "couples_hors_uk_langue": 0,
+ "hors_univers_tout": 19,
+ "hors_univers_tout_dans_uk_langue": 19,
+ "hors_univers_tout_hors_uk_langue": 0,
+ "version": "6aabd9f430137b9a40467e79acc63a7e6149c501+206652cdd48f"
+}

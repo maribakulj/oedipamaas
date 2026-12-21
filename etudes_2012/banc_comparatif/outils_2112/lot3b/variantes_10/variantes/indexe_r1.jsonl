@@ -1,0 +1,3 @@
+{"cpu_s":0.2782506890000036,"empreinte":"f39f5961d9e704fc7535aeccfd83a21df1d0acc6","id":"en-3-indetermine","inferences":2481152,"langue":"en","mur_s":0.2784593105316162,"nb_codes":89,"statut":"ok"}
+{"cpu_s":4.881670057999997,"empreinte":"d069d4d93c0fd781e9bfcbb2c347c3d3ba057290","id":"fr-4-negatif","inferences":53498879,"langue":"fr","mur_s":4.886784791946411,"nb_codes":1008,"statut":"ok"}
+{"cpu_s":0.34882413999999073,"empreinte":"1093c44c56120a8da8dd43ce4513c1bcf96918c8","id":"en-7-indetermine","inferences":3082647,"langue":"en","mur_s":0.34892749786376953,"nb_codes":131,"statut":"ok"}

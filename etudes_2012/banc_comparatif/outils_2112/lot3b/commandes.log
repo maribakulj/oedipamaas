@@ -1,0 +1,3 @@
+[2026-12-20T22:03:55Z] DEBUT serie_400 charge=0.16 0.68 0.78 : outils/comparaisons/mesurer_performances.sh --base /home/user/donnees/banc_comparatif/lot3/travail/base --k /home/user/donnees/banc_comparatif/lot3/travail/k --textes /home/user/donnees/banc_comparatif/lot3b/entree_400.jsonl --sortie /home/user/donnees/banc_comparatif/lot3b/serie_400 --blocs serie --repetitions 1
+[2026-12-20T22:40:11Z] FIN serie_400 code=2
+ARRET a: code 2

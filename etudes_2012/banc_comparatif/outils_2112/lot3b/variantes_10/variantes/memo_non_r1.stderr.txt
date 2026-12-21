@@ -1,0 +1,2 @@
+Warning: /home/user/oedipamaas/outils/comparaisons/mesurer_variantes_codage.pl:32:
+Warning:    Local definition of user:main/1 overrides weak import from oedipamaas

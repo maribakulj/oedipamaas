@@ -1,0 +1,65 @@
+{
+ "analyses": [
+  {
+   "cpu_prolog": 0.03363687500001333,
+   "langue": "fr",
+   "mur": 1.4843556880950928,
+   "textes": 1
+  },
+  {
+   "cpu_prolog": 0.028663155000003826,
+   "langue": "fr",
+   "mur": 1.5539603233337402,
+   "textes": 1
+  },
+  {
+   "cpu_prolog": 0.033641388999996025,
+   "langue": "fr",
+   "mur": 1.5509083271026611,
+   "textes": 1
+  },
+  {
+   "cpu_prolog": 0.03538971800000468,
+   "langue": "fr",
+   "mur": 1.4639739990234375,
+   "textes": 1
+  }
+ ],
+ "debut": 1797798734.6678019,
+ "entree": "/home/user/donnees/banc_comparatif/lot3/travail/run_3600/morceaux/fr_42_indetermine/textes.json",
+ "fin": 1797801683.9019957,
+ "k_mode": {
+  "mode": "complet",
+  "module": "connaissances_k",
+  "options": [],
+  "usage": "normal",
+  "version": "k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(1383a5ba9b43a44efb306dfa7cb8f8da58f7e19a5d4c6f8ddde5211a6ed42e62)"
+ },
+ "morceaux": [
+  {
+   "morceau": "fr_42_indetermine",
+   "debut": 1797798736.0126665,
+   "fin": 1797799127.1096475,
+   "duree_s": 391.096981048584
+  },
+  {
+   "morceau": "fr_70_indetermine",
+   "debut": 1797798734.6678019,
+   "fin": 1797799080.9429193,
+   "duree_s": 346.27511739730835
+  },
+  {
+   "morceau": "fr_126_negatif",
+   "debut": 1797799160.469494,
+   "fin": 1797799470.4454389,
+   "duree_s": 309.97594475746155
+  },
+  {
+   "morceau": "fr_200_indetermine",
+   "debut": 1797799206.3721879,
+   "fin": 1797801683.9019957,
+   "duree_s": 2477.529807806015
+  }
+ ],
+ "duree_cumulee_des_morceaux_s": 3524.877851009369
+}

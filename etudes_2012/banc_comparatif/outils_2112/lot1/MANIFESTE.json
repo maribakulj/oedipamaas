@@ -1,0 +1,108 @@
+{
+  "arbre_modifie": [
+    "?? outils/comparaisons/"
+  ],
+  "cache_lemmes": {
+    "iconclass/en": {
+      "cache": "recalcule",
+      "chaines": 32569,
+      "empreinte_entree": "8152807c9bba6dcf425cca087a7cca23b1b6e505348227f8541fe7258c533c76"
+    },
+    "iconclass/fr": {
+      "cache": "recalcule",
+      "chaines": 32538,
+      "empreinte_entree": "07a4b302e8c776ca732ff4bfeb1201525d09b92481629ac8b3ba2672f708443c"
+    },
+    "iconclass_repli/en": {
+      "cache": "recalcule",
+      "chaines": 4,
+      "empreinte_entree": "144024728a2015d516b073b0237c21c009693e0c9e01015f87237455c85f6932"
+    }
+  },
+  "chemins_entrees": {
+    "iconclass": "/home/user/donnees/iconclass-data",
+    "modeles": "/home/user/donnees/udpipe-modeles",
+    "textes": "/home/user/donnees/banc_comparatif/textes/textes_c5.json",
+    "udpipe": "/home/user/donnees/udpipe-src/src/udpipe"
+  },
+  "commit": "6aabd9f430137b9a40467e79acc63a7e6149c501",
+  "configuration": {
+    "empreintes_code": {
+      "iconclass.py": "a79a39d3b43e381f98bfd0d8caaa54fe65cbe1ca0935c0ff121807080fe67f7c",
+      "l0_appui_lexical.py": "8ddb6c1e42c57b88b6e0d6d67c1afa9b942c6184394feda4440c573d19fa2335",
+      "l1_bm25.py": "057789794121f845235e06b2daa8cab35600dbd1167215618302fc4a17413504",
+      "lancer_lexicales.py": "84038bca10c517736fabc987b7ef49888f61989e8e508f81f2773ab2bc86bfc9",
+      "lemmes.py": "8191aed645e2f697a7cdb52700f9ef2ec4092abbca1fc68eb14348306a8bbeb0",
+      "preparation.py": "67a5a7ac4738cb5b3827142578f1b54575cc54ace075f8aa9d8b086efdf77042"
+    },
+    "parametres": {
+      "L0": {},
+      "L1a": {
+        "b": 0.75,
+        "k1": 1.2,
+        "top": 200
+      },
+      "L1b": {
+        "b": 0.75,
+        "k1": 1.2,
+        "top": 200
+      }
+    }
+  },
+  "duree_s": 108.449,
+  "entrees": {
+    "iconclass_kw": "7845724ce8d13ac939c7c61137f2d9c47b7d115d3f6566f6342e4a1d1dc00716",
+    "iconclass_txt": "7e7632200bbfac6b66d0a1616aa80b789b523084c1f07e7058b8d0c649bd3e3b",
+    "mots_vides": "ce5b3be11d471dd4e4f892e372b51e1feccac8f33d5b5e844ee8916d6dacdb3c",
+    "notations.txt": "465e5e0ed1ebac0aa2137ee74a86d2be61da6429e57eb5c621ae14d79d1fd0e3",
+    "textes": "0c325fc58ab7a8f3bce791872969c3a840f09a27a395df6e6004675b34e4ee18",
+    "udpipe": {
+      "en": {
+        "binaire_sha256": "6df1373a23deddc2015775af38e1675ade9b34152f37622ee834aaf963f79293",
+        "modele": "english-ewt-ud-2.5-191206.udpipe",
+        "modele_sha256": "784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957",
+        "options": [
+          "--tokenize",
+          "--tokenizer=ranges",
+          "--tag"
+        ],
+        "version": "UDPipe version 1.4.0 (using UniLib 3.3.1,"
+      },
+      "fr": {
+        "binaire_sha256": "6df1373a23deddc2015775af38e1675ade9b34152f37622ee834aaf963f79293",
+        "modele": "french-gsd-ud-2.5-191206.udpipe",
+        "modele_sha256": "3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+        "options": [
+          "--tokenize",
+          "--tokenizer=ranges",
+          "--tag"
+        ],
+        "version": "UDPipe version 1.4.0 (using UniLib 3.3.1,"
+      }
+    }
+  },
+  "logiciels": {
+    "plateforme": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "udpipe": {
+      "en": "UDPipe version 1.4.0 (using UniLib 3.3.1,"
+    }
+  },
+  "options": {
+    "temps_fige": false
+  },
+  "sorties": {
+    "L0.jsonl": "3ea415150b5d8ae99ffc2d93a6757d92fd2e172278d9ce270260506d57ea6151",
+    "L0.textes.jsonl": "93a136155c9409afbc156cec65779954c017d57607447d2fe7f2fc5657220df7",
+    "L1a.jsonl": "29718d42f9fe2b971792fa11a537ab737983cb9ff94f67a49d81b30bd5489293",
+    "L1a.textes.jsonl": "68fb2b60fc62a0478f67dcd91a6d9b44432fd9dda4946f7de4dd3175e8f91404",
+    "L1b.jsonl": "cbc136468217885120874b7631c908044fbf85ef6d887d3a7c1f426f5d340130",
+    "L1b.textes.jsonl": "e554e1968bfc2c502f30d50936a21d62109f8b177ad18a4ea89d218eb36fa310",
+    "univers_tout.txt": "b82f146f509fd4bb136bfe5cf2687d371ec3d7c84e9609b32bd730a496460e15"
+  },
+  "versions": {
+    "L0": "6aabd9f430137b9a40467e79acc63a7e6149c501+75eef6b21c4f",
+    "L1a": "6aabd9f430137b9a40467e79acc63a7e6149c501+50e16695a74f",
+    "L1b": "6aabd9f430137b9a40467e79acc63a7e6149c501+ecae3b2566bd"
+  }
+}

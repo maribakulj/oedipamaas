@@ -1,0 +1,110 @@
+{
+ "commit": "6aabd9f430137b9a40467e79acc63a7e6149c501",
+ "worktree_statut_git": "",
+ "worktree_statut_complet": "?? outils/comparaisons/",
+ "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux",
+ "reglage": {
+  "OEDIPAMAAS_DELAI": 3600,
+  "pas": 1,
+  "fiches": 200,
+  "phases": "b",
+  "ulimit_v_ko": 7300000,
+  "stack_limit": "3g",
+  "preference": "defaut du code (aucune politique de rang : a_pref_rang non calcule)"
+ },
+ "K": {
+  "empreinte_k": "1383a5ba9b43a44efb306dfa7cb8f8da58f7e19a5d4c6f8ddde5211a6ed42e62",
+  "k.pl_sha256": "e138f6044aa1c7d4acfacc90d494efafba51a35d58fee15c1dc317ea37506963",
+  "manifeste.pl_sha256": "0f59d6ace523513e9b38c61192415c4b53fac64efb4f7f7f9e0932e60fde73ee",
+  "configuration_sha256": "0333ffb6bc2172d62889aa0337518705ebab7d86bacdb5a1eb5119fda35c8b70",
+  "graines_sha256": "483720be185a424dd516995b9b02ae5dcf2b63d60f04eb50ea941a4cd2405f35",
+  "violations": [
+   "0,0,9951"
+  ],
+  "empreinte_code": "7bf8e20337c098c591ff2f2dd6eae01db6576a6ebf8007a6a29f85d2b0e50912"
+ },
+ "base": {
+  "libelles_lus.pl": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935",
+  "definitions_index.pl": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369",
+  "requetes_index.pl": "8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+  "libelles_lus.code.empreinte": "676e9d3b77205c358f803c404d81822826e85b07b21a45bc66501326537d9fe0",
+  "definitions_index.code.empreinte": "ad4e61e1dbcfdf7eb1527bb01773c7cd22f030391563e06062806cf67214f608",
+  "requetes_index.code.empreinte": "dd18310ce8e322401e69134f3364f9dcde54626f2feec24c634b38c10fc72e4e",
+  "defauts_ressource.pl": "dfe0fb6b76f9778322bab61b72a70b0de43c0ce3e84cf28521070a93a42784a5",
+  "ressources.pl": "ada0cc4806b69afcf50975153c7dfe0d80b6727069f071a139e4a53ec417f1a0"
+ },
+ "textes_sha256": "0c325fc58ab7a8f3bce791872969c3a840f09a27a395df6e6004675b34e4ee18",
+ "codage_preuves_sha256": "774b61aa25f9fb665d40d4fbc234cb62933e0302493fd91447b3a7222a08d3de",
+ "alternatives_sha256": "8695af87e184a40e995e21239cf80fc778f421784d7ac3ea10e8a1d7bf73cdb4",
+ "couples_sha256": "2eeb725f198a18a3d713f3a0e7d989d259bf12984ca409ad4a9337fd0385f639",
+ "durees_et_codes": {
+  "chaine.code": "reconstruire_chaine code=0 duree=919s",
+  "k.code": "graines code=0 duree=7s sha256=483720be185a424d\nconstruire.pl code=0 duree=652s"
+ },
+ "coder_morceaux": "morceau fr_70_indetermine delai=3600 code=0 duree=421s debut=1797798660\nmorceau fr_42_indetermine delai=3600 code=0 duree=467s debut=1797798660\nmorceau fr_126_negatif delai=3600 code=0 duree=389s debut=1797799081\nmorceau fr_200_indetermine delai=3600 code=0 duree=2557s debut=1797799127",
+ "rejeu": {
+  "debut": 1797798734.6678019,
+  "fin": 1797801683.9019957,
+  "duree_s": 2949.23419380188,
+  "duree_cumulee_des_morceaux_s": 3524.877851009369,
+  "morceaux": [
+   {
+    "morceau": "fr_42_indetermine",
+    "debut": 1797798736.0126665,
+    "fin": 1797799127.1096475,
+    "duree_s": 391.096981048584
+   },
+   {
+    "morceau": "fr_70_indetermine",
+    "debut": 1797798734.6678019,
+    "fin": 1797799080.9429193,
+    "duree_s": 346.27511739730835
+   },
+   {
+    "morceau": "fr_126_negatif",
+    "debut": 1797799160.469494,
+    "fin": 1797799470.4454389,
+    "duree_s": 309.97594475746155
+   },
+   {
+    "morceau": "fr_200_indetermine",
+    "debut": 1797799206.3721879,
+    "fin": 1797801683.9019957,
+    "duree_s": 2477.529807806015
+   }
+  ],
+  "k_mode": {
+   "mode": "complet",
+   "module": "connaissances_k",
+   "options": [],
+   "usage": "normal",
+   "version": "k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(1383a5ba9b43a44efb306dfa7cb8f8da58f7e19a5d4c6f8ddde5211a6ed42e62)"
+  },
+  "analyses": [
+   {
+    "cpu_prolog": 0.03363687500001333,
+    "langue": "fr",
+    "mur": 1.4843556880950928,
+    "textes": 1
+   },
+   {
+    "cpu_prolog": 0.028663155000003826,
+    "langue": "fr",
+    "mur": 1.5539603233337402,
+    "textes": 1
+   },
+   {
+    "cpu_prolog": 0.033641388999996025,
+    "langue": "fr",
+    "mur": 1.5509083271026611,
+    "textes": 1
+   },
+   {
+    "cpu_prolog": 0.03538971800000468,
+    "langue": "fr",
+    "mur": 1.4639739990234375,
+    "textes": 1
+   }
+  ]
+ }
+}
