@@ -1,0 +1,97 @@
+# Campagne B, lot 1 : spécification des corrections D2 et D1b (orchestrateur, 20/12/2026)
+
+Décision de la propriétaire du 20/12 (registre, section XIV) : « poursuivre les corrections D2 et D1b ». Diagnostic :
+`/home/user/donnees/campagne_b_1912/diagnostic_noms/DIAGNOSTIC.md` (§ 2.2 et § 2.4 pour D1b ; § 3.2 à § 3.5 pour D2).
+Axes : D2 = fidélité de la **compilation** ; D1b = fidélité de la **représentation du texte**. Aucun des deux ne touche
+le noyau (`designe/3`, `exhaustif/1`, INV-K5), ni K, ni `normaliser_nom/2` (la clé v2 est un autre lot).
+
+## 1. D2 : clés parasites dans les listes de noms des notations d'individu
+
+Lieu : `oedipamaas/socle/definitions.pl`, `conditions(individu, …)` et `autre_langue/3` (la liste de noms `nom(r, Ks)`
+d'une notation d'individu). Principe : **une clé n'est un nom de la personne que si elle l'identifie** ; elle ne doit pas
+être le complément d'un nom de relation, ni le nom d'une autre personne citée par les mots clés.
+
+### R-C (complément d'un nom de relation)
+
+1. Dans le premier segment du libellé (celui qu'utilise déjà `conditions(individu, …)`), et de même dans le premier
+   segment du libellé de l'autre langue lu par `autre_langue/3`, un nom propre M (avec sa suite de noms propres, comme
+   `suite/2` la construit) est un **complément de relation** si le mot qui le précède immédiatement est un lien de
+   l'ensemble {of, de, du, des, d', d’, von, van, da, di} (comparé en minuscules) et si le mot qui précède ce lien
+   n'est pas un nom propre au sens de `propre/1` (« the father **of Mary** », « the bishop **of Paris** »).
+2. La clé K d'un complément de relation est **retirée** de la liste, **sauf** si K est le nom de la notation (Kn) ou
+   partage avec lui un mot d'au moins 4 lettres (`meme_personne/2` existant).
+3. R-C s'applique **après** le filtre existant `noms_de_la_personne/3` : c'est une **suppression pure**. Elle ne doit
+   jamais faire entrer dans la liste une clé qui n'y était pas (l'ordre inverse ajoute 182 clés parasites, mesuré).
+4. R-C ne s'applique qu'aux notations qui ont un nom entre parenthèses (Kn non vide).
+
+### R-K (mots clés qui nomment plusieurs personnes)
+
+5. Si les mots clés « Nom (St) » d'une notation, dans une langue, désignent **au moins deux personnes distinctes**
+   (deux têtes de mot clé dont les clés ne partagent aucun mot d'au moins 4 lettres), aucun de ces mots clés n'est ajouté
+   à la liste de noms de cette notation dans cette langue : ce sont les noms de membres d'un groupe ou de co-participants,
+   pas du référent.
+6. Exception : une notation dont le nom est une paire « A & B » (par exemple `11H(COSMAS & DAMIAN)`) n'est pas
+   concernée par R-K (son traitement est une question ouverte, différée).
+
+### Invariants (D2)
+
+- I-D2-1 : pour toute notation et toute langue, la liste après correction est **incluse** dans la liste avant correction.
+- I-D2-2 : la clé du nom de la notation (Kn), quand elle figurait dans la liste avant, y figure après.
+- I-D2-3 : aucune liste non vide ne devient vide.
+- I-D2-4 : seules les notations de type `individu` (et ce qui hérite de leur liste) sont touchées.
+
+### Exemples attendus (tirés du diagnostic, sur la base `main` du 19/12)
+
+| notation | langue | liste attendue après correction |
+|---|---|---|
+| `11H(JOSEPH)` | en, fr | `JOSEPH`, `JOSEPH DE NAZARETH` (CHRIST retiré) |
+| `11H(JOACHIM)` | en, fr | `JOACHIM` (MARY retiré) |
+| `11H(DENIS)` | en | `DENIS`, `DIONYSIUS` (PARIS retiré) |
+| `11H(DENIS)` | fr | `DENIS` |
+| `11H(FOURTEEN HOLY HELPERS)` | en, fr | `FOURTEEN HOLY HELPERS` seul (noms des membres retirés) |
+| `11H(COSMAS & DAMIAN)` | en, fr | inchangée |
+
+Ordre de grandeur mesuré par le diagnostic (variante V6) : 1 038 clés retirées, 0 ajoutée, 514 notations ; à la
+recompilation, 13 lignes de requêtes sur 81 394 changent de statut. Ces chiffres sont des **observations** du diagnostic,
+pas des critères d'acceptation : un écart est rapporté et expliqué, jamais ajusté.
+
+## 2. D1b : un mot en minuscule n'entre pas dans un nom propre du texte
+
+Lieu : `oedipamaas/socle/interpretation.pl`, `mot_du_nom/2` (vers la ligne 173).
+
+7. Un jeton étiqueté PROPN par l'analyseur n'est un **mot du nom** que si sa forme commence par une lettre capitale.
+   C'est la règle que le lecteur des libellés applique déjà (`definitions.pl`, `propre/1` : initiale capitale) : la
+   correction rend la lecture du texte symétrique de celle des libellés.
+8. Les mots de liaison d'une grappe (« of », « de », « the »… déjà admis par la grappe) gardent leur rôle : la règle 7
+   porte sur les mots du nom, non sur les liaisons.
+9. La règle `capitale_liee_a_un_titre/2` est inchangée.
+10. Un jeton PROPN en minuscule ainsi exclu du nom n'est pas perdu : il est traité comme le lecteur traite un nom commun
+    à cette place s'il le fait déjà sans autre modification ; sinon, il est seulement exclu du nom, et l'écart est
+    rapporté (escalade, § 4). Aucune nouvelle règle d'interprétation n'est ajoutée dans ce lot.
+
+### Exemples attendus
+
+| texte | langue | nom(s) lus avant | nom(s) lus après |
+|---|---|---|---|
+| « The angel Raphael and Tobias. » | en | `angel Raphael` (clé ANGEL RAPHAEL), `Tobias` | `Raphael` (clé RAPHAEL), `Tobias` |
+| « Saint Jean-Baptiste dans le désert. » | fr | `Jean-Baptiste` | inchangé (D1a relève de la clé v2) |
+| « Joseph of Arimathea takes down the body of Christ. » | en | `Joseph`, `Arimathea`, `Christ` | inchangé (D1c relève d'un lot ultérieur) |
+
+### Invariant (D1b)
+
+- I-D1b-1 : l'ensemble des jetons d'un nom après correction est inclus dans celui d'avant (aucun nom n'absorbe un jeton
+  de plus) ; un nom dont tous les mots sont en minuscule disparaît.
+
+## 3. Mesure avant et après (tâche distincte de l'implémentation)
+
+Sur la base reconstruite (definitions puis requêtes) et sur un **ensemble commun de textes dont l'exécution est
+complète dans les deux états** : l'échantillon réel (4 000 textes) et le banc de développement v3 (1 494 textes). Rendre :
+faits `nom` changés, codes déclenchés gagnés et perdus, statuts changés, par langue, par genre de texte et par famille de
+notations ; les effets du délai isolés (textes interrompus dans l'un des deux états exclus de la comparaison et comptés).
+Les mesures défavorables sont gardées.
+
+## 4. Escalade
+
+Remonter (sans contourner) si : une règle de ce document contredit un test existant ; un invariant du § 1 ou du § 2
+ne peut pas tenir ; la règle 10 demande une modification de l'interprétation ; la recompilation change le statut de plus
+de 100 lignes de requêtes ; un cas des tableaux d'exemples ne donne pas le résultat attendu.

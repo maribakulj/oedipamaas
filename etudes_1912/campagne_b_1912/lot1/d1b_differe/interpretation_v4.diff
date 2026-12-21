@@ -1,0 +1,103 @@
+diff --git a/oedipamaas/socle/interpretation.pl b/oedipamaas/socle/interpretation.pl
+index b531835c..8122942a 100644
+--- a/oedipamaas/socle/interpretation.pl
++++ b/oedipamaas/socle/interpretation.pl
+@@ -167,10 +167,95 @@ nominal(t(_, _, _, _, C, _, _, _, _, _)) :- memberchk(C, ['NOUN', 'PROPN']).
+ propre(t(_, _, _, _, 'PROPN', _, _, _, _, _)).
+ est_titre(t(_, _, Fo, L, _, _, _, _, _, _)) :- ( downcase_atom(Fo, F), titre(F) -> true ; titre(L) ).
+ 
+-% un mot du nom : un nom propre, ou un mot en capitale (hors début de phrase) rattaché à un titre (« Saint Jérôme »,
+-% où l'analyseur fait parfois de « Jérôme » un adjectif)
++% un mot du nom : un nom propre à initiale capitale, ou un mot en capitale (hors début de phrase) rattaché à un titre
++% (« Saint Jérôme », où l'analyseur fait parfois de « Jérôme » un adjectif)
+ % (pas une élision : « L’ », « S’ », « D’ », que l'analyseur range parfois en nom propre, ne sont pas des noms)
+-mot_du_nom(Ts, T) :- \+ est_titre(T), \+ elision(T), ( propre(T) -> true ; capitale_liee_a_un_titre(Ts, T) ).
++% D1b : un jeton que l'analyseur étiquette PROPN mais qui est en minuscule (« angel » dans « The angel Raphael »,
++% « friar », « river ») n'est pas un mot du nom : le lecteur des libellés (definitions.pl, propre/1) exige la même
++% initiale capitale. Il sort de la grappe du nom et est lu comme un nom commun à sa place.
++% Exception (D-b) : une particule de nom (« da » de « Leonardo da Vinci », « de » de « Gérard de Nerval », « van », « von »,
++% « der »…) que l'analyseur range, en minuscule, parmi les noms propres reste dans le nom quand, DANS LA GRAPPE du nom
++% (liens flat et compound, par des mots du nom, des titres, d'autres particules ou des mots de liaison), elle a un mot du
++% nom avant elle et un mot du nom après elle, D'UN SEUL TENANT : entre elle et chacun de ces deux mots, il n'y a que des
++% membres de la même grappe ou des mots de liaison, aucun écart occupé par un autre mot (v4 : « Paris des Rome des Nice »
++% mal analysé ne donne jamais un nom « des » ; « Peter der de Catherine » ne donne pas « de Catherine »). Un voisin linéaire
++% d'une autre grappe ne compte pas. Un nom ne commence ni ne finit par une particule, et un nom réduit à une particule
++% n'existe pas. Les élisions (« d' ») restent exclues comme avant : elles n'étaient pas dans le nom (« Jeanne d'Arc » en un
++% seul nom serait une règle nouvelle). Une tête en minuscule (« president Manuel Ávila Camacho ») n'est pas traitée.
++mot_du_nom(Ts, T) :-
++    \+ est_titre(T), \+ elision(T),
++    (   propre(T) -> T = t(_, _, Fo, _, _, _, _, _, _, _), ( capitale(Fo) -> true ; particule_interne(Ts, T) )
++    ;   capitale_liee_a_un_titre(Ts, T)
++    ).
++
++particule_de_nom(Fo) :- memberchk(Fo, [of, de, du, des, von, van, da, di, del, della, der]).
++
++% une particule de nom en minuscule, étiquetée nom propre, hors titre et hors élision
++particule_nue(T) :-
++    propre(T), T = t(_, _, Fo, _, _, _, _, _, _, _), particule_de_nom(Fo), \+ est_titre(T), \+ elision(T).
++
++% un mot à initiale capitale du nom (sans appeler mot_du_nom/2 : la particule d'à côté ne s'appuie pas sur elle-même)
++mot_de_nom_capital(Ts, T) :-
++    \+ est_titre(T), \+ elision(T),
++    (   propre(T) -> T = t(_, _, Fo, _, _, _, _, _, _, _), capitale(Fo)
++    ;   capitale_liee_a_un_titre(Ts, T)
++    ).
++
++% un membre possible de la grappe d'un nom : un mot du nom (à capitale), un titre, une particule gardée (de l'ensemble K)
++membre_possible(Ts, K, X) :-
++    (   mot_de_nom_capital(Ts, X) ; est_titre(X) ; particule_nue(X), X = t(_, I, _, _, _, _, _, _, _, _), memberchk(I, K) ), !.
++
++% la particule T est un mot du nom : elle est dans l'ensemble des particules gardées de sa phrase
++particule_interne(Ts, T) :-
++    T = t(S, I, _, _, _, _, _, _, _, _), particule_nue(T),
++    particules_gardees(Ts, S, K), memberchk(I, K).
++
++% l'ensemble des particules gardées d'une phrase : le plus grand ensemble K de particules en minuscule dont chaque membre est
++% interne (garde/4) quand les particules de K sont des membres possibles de la grappe ; on part de toutes les particules et on
++% retire celles qui ne sont pas internes jusqu'à ce que l'ensemble soit stable (retirer une particule ne peut que défaire
++% des liens, jamais en créer)
++particules_gardees(Ts, S, K) :-
++    findall(I, ( member(T, Ts), T = t(S, I, _, _, _, _, _, _, _, _), particule_nue(T) ), K0),
++    stabiliser(Ts, S, K0, K).
++
++stabiliser(Ts, S, K0, K) :-
++    include(garde(Ts, S, K0), K0, K1),
++    (   K1 == K0 -> K = K0 ; stabiliser(Ts, S, K1, K) ).
++
++% la particule I est interne : sa composante (liens flat et compound entre membres possibles, d'un seul tenant) contient un mot
++% du nom à capitale avant elle et un après, atteints sans écart : en marchant de part et d'autre, on ne rencontre que des
++% membres de la composante ou des mots de liaison
++garde(Ts, S, K, I) :-
++    composante(Ts, S, K, [I], Is),
++    marche(Ts, S, K, Is, I, -1), marche(Ts, S, K, Is, I, 1).
++
++marche(Ts, S, K, Is, I, Pas) :-
++    J is I + Pas, jeton(Ts, S, J, X),
++    (   memberchk(J, Is), mot_de_nom_capital(Ts, X) -> true
++    ;   memberchk(J, Is), membre_possible(Ts, K, X) -> marche(Ts, S, K, Is, J, Pas)
++    ;   mot_de_liaison(X) -> marche(Ts, S, K, Is, J, Pas)
++    ).
++
++mot_de_liaison(t(_, _, _, _, C, _, _, R, _, _)) :-
++    memberchk(C, ['DET', 'ADP']), rel_de_base(R, RB), memberchk(RB, [det, case]).
++
++composante(Ts, S, K, Dep, Is) :-
++    findall(J, ( member(I, Dep), lien_de_membres(Ts, S, K, I, J) ), Vs0),
++    append(Dep, Vs0, Tous0), sort(Tous0, Tous),
++    (   length(Tous, N), length(Dep, N) -> Is = Dep
++    ;   composante(Ts, S, K, Tous, Is)
++    ).
++
++% deux membres possibles liés par flat ou compound (dans un sens ou dans l'autre), d'un seul tenant
++lien_de_membres(Ts, S, K, I, J) :-
++    (   jeton(Ts, S, I, t(S, I, _, _, _, _, J, R, _, _)), rel_de_base(R, RB), lien_de_grappe(RB)
++    ;   member(t(S, J, _, _, _, _, I, R, _, _), Ts), rel_de_base(R, RB), lien_de_grappe(RB)
++    ),
++    J > 0,
++    jeton(Ts, S, I, XI), membre_possible(Ts, K, XI), jeton(Ts, S, J, XJ), membre_possible(Ts, K, XJ),
++    Min is min(I, J) + 1, Max is max(I, J) - 1,
++    forall(between(Min, Max, P),
++           ( jeton(Ts, S, P, X), ( membre_possible(Ts, K, X) ; mot_de_liaison(X) ) )).
+ 
+ elision(t(_, _, Fo, _, _, _, _, _, _, _)) :-
+     atom_codes(Fo, Cs), include([C]>>code_type(C, alpha), Cs, Ls), length(Ls, N), N < 2.
