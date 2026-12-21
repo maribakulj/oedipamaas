@@ -12,7 +12,8 @@ index_de_test(Dir) :-
     tmp_file(univers_k_test, Dir), make_directory_path(Dir),
     directory_file_path(Dir, 'requetes_index.pl', F),
     setup_call_cleanup(open(F, write, S, [encoding(utf8)]),
-        format(S, ":- module(requetes_index, [requete_compilee/8]).~n:- encoding(utf8).~n~w~n", [
+        format(S, "~w~n:- encoding(utf8).~n~w~n", [
+':- module(requetes_index, [requete_compilee/8]).',
 "requete_compilee('0', en, rubrique, aucune, aucune, non_prise_en_charge, [], r).
 requete_compilee('0', fr, rubrique, aucune, aucune, non_prise_en_charge, [], r).
 requete_compilee('11A', en, classe, q, q, partielle, [], r).
