@@ -274,7 +274,12 @@ designations_du(R, Id, Ds) :-
 
 lot_regles(R) :- memo(lot_regles, [R0]>>( findall(Doc, cas_doc(_, Doc), Docs), analyser(Docs, normale, R0) ), R).
 
-desigs(Nom, Ds) :- lot_regles(R), atom_string(Nom, Id), designations_du(R, Id, Ds).
+% l'identifiant cherché est celui que le document porte (une chaîne, ou l'entier de f_id_entier : la sortie le reprend tel quel) ;
+% un document absent de la sortie, ou sans liste de désignations, fait échouer l'assertion (pas de repli silencieux)
+id_du_cas(Nom, Id) :- ( once(cas_doc(Nom, Doc)), get_dict(id, Doc, Id0) -> Id = Id0 ; atom_string(Nom, Id) ).
+desigs(Nom, Ds) :-
+    lot_regles(R), id_du_cas(Nom, Id), designations_du(R, Id, Ds),
+    assertion(is_list(Ds)).
 designation_unique(Nom, D) :-
     desigs(Nom, Ds),
     assertion(is_list(Ds)),
