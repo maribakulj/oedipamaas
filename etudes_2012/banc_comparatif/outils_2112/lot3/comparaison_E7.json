@@ -1,0 +1,80 @@
+{
+ "couples_E7": 75945,
+ "couples_nouveau": 75945,
+ "cles_communes": 75945,
+ "egaux_cle_et_champs": 75945,
+ "cle_commune_champs_differents": 0,
+ "ajoutes": 0,
+ "retires": 0,
+ "champs_differents_par_champ": {},
+ "part_ecart_sur_E7": 0.0,
+ "part_cles_differentes_union": 0.0,
+ "textes_exclus_E7": [
+  [
+   "fr",
+   42,
+   "indetermine"
+  ],
+  [
+   "fr",
+   70,
+   "indetermine"
+  ],
+  [
+   "fr",
+   126,
+   "negatif"
+  ],
+  [
+   "fr",
+   200,
+   "indetermine"
+  ]
+ ],
+ "textes_exclus_nouveau": [
+  [
+   "fr",
+   42,
+   "indetermine"
+  ],
+  [
+   "fr",
+   70,
+   "indetermine"
+  ],
+  [
+   "fr",
+   126,
+   "negatif"
+  ],
+  [
+   "fr",
+   200,
+   "indetermine"
+  ]
+ ],
+ "ajoutes_nature": {},
+ "retires_nature": {},
+ "textes_avec_ecart": 0,
+ "textes_identiques": 396,
+ "textes_total": 396,
+ "par_langue_type": {
+  "en|indetermine": {
+   "E7": 5413,
+   "nouveau": 5413
+  },
+  "fr|indetermine": {
+   "E7": 20569,
+   "nouveau": 20569
+  },
+  "fr|negatif": {
+   "E7": 24072,
+   "nouveau": 24072
+  },
+  "fr|positif": {
+   "E7": 25891,
+   "nouveau": 25891
+  }
+ },
+ "textes_avec_ecart_detail": {}
+}

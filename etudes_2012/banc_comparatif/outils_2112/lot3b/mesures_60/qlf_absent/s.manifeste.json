@@ -1,0 +1,82 @@
+{
+  "codes": {"conditionnel":8453,"incomplet":314,"non_certifie":46},
+  "codes_appui_lexical_direct_sans_appui_lexical":24,
+  "codes_omis_par_usage": {},
+  "couts_ms": {
+    "chargement":19478.759,
+    "compilation": {
+      "documents":60,
+      "max":79.915,
+      "mediane":5.247,
+      "moyenne":7.999,
+      "somme":479.941
+    },
+    "indexation": {
+      "documents":60,
+      "max":2126.946,
+      "mediane":534.991,
+      "moyenne":686.377,
+      "somme":41182.593
+    },
+    "lecture": {
+      "documents":60,
+      "max":63.088,
+      "mediane":52.365,
+      "moyenne":52.417,
+      "somme":3145.042
+    },
+    "raisonnement": {
+      "documents":60,
+      "max":11480.645,
+      "mediane":702.253,
+      "moyenne":2145.138,
+      "somme":128708.285
+    },
+    "verification": {
+      "documents":60,
+      "max":23820.853,
+      "mediane":99.296,
+      "moyenne":976.686,
+      "somme":58601.158
+    }
+  },
+  "documents":60,
+  "documents_par_ancrage": {"par_construction":60,"requis":0},
+  "documents_sans_description":0,
+  "duree_s":277.11925983428955,
+  "entree":"/home/user/donnees/banc_comparatif/lot3b/mesures_60/entree.jsonl",
+  "erreurs":0,
+  "incomplets":2,
+  "incomplets_diagnostiques":0,
+  "lignes_vides":0,
+  "protocole":"1.5",
+  "raisonneur":"noyau-0.4",
+  "sha256_sortie":"e922fb20f468ad25371bbeee446bcf86a127f7e7b30a548b9dac7107d487a2d3",
+  "versions": {
+    "analyseur":"udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+    "base":"iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+    "k":"k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(1383a5ba9b43a44efb306dfa7cb8f8da58f7e19a5d4c6f8ddde5211a6ed42e62)",
+    "k_mode": {"mode":"complet","options": [],"usage":"normal"},
+    "langues": {"requete": ["en", "fr" ],"texte": ["en", "fr" ]},
+    "marqueurs_recit": {
+      "empreinte":"sha256:0584207a88788ad993d3a1a54d3b5f8906094c7a21f46ba50ed1fd5fe5c2fd93",
+      "version":1
+    },
+    "moteur":"1.0.0-j1",
+    "noyau":"noyau 0.4",
+    "preference": {"index":null,"politique":"historique","version":1},
+    "reglages": {
+      "ancrage":"defaut",
+      "budget":300000,
+      "delai_doux":"noyau",
+      "delai_ms":30000,
+      "garde_ms":65000,
+      "genre_par_defaut":"inconnu",
+      "refonte":false,
+      "sans_sens":false,
+      "sens_en":"tous",
+      "surete": []
+    },
+    "regles":"sha256:d33619a45e23832e7674959672f5064ae6adf9d22c83fbde3e8fe76ff09f45c5"
+  }
+}

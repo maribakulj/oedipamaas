@@ -1,0 +1,1 @@
+{"chargement_ms":17297.407,"documents":15,"erreurs":0,"incomplets":0,"ms_par_document":5033}

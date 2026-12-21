@@ -1,0 +1,173 @@
+{
+ "K": {
+  "configuration_sha256": "0333ffb6bc2172d62889aa0337518705ebab7d86bacdb5a1eb5119fda35c8b70",
+  "empreinte_code": "7bf8e20337c098c591ff2f2dd6eae01db6576a6ebf8007a6a29f85d2b0e50912",
+  "empreinte_k": "1383a5ba9b43a44efb306dfa7cb8f8da58f7e19a5d4c6f8ddde5211a6ed42e62",
+  "graines_sha256": "483720be185a424dd516995b9b02ae5dcf2b63d60f04eb50ea941a4cd2405f35",
+  "k.pl_sha256": "e138f6044aa1c7d4acfacc90d494efafba51a35d58fee15c1dc317ea37506963",
+  "manifeste.pl_sha256": "0f59d6ace523513e9b38c61192415c4b53fac64efb4f7f7f9e0932e60fde73ee",
+  "violations": [
+   "0,0,9951"
+  ]
+ },
+ "a_pref_rang_calcule": false,
+ "base": {
+  "defauts_ressource.pl": "dfe0fb6b76f9778322bab61b72a70b0de43c0ce3e84cf28521070a93a42784a5",
+  "definitions_index.code.empreinte": "ad4e61e1dbcfdf7eb1527bb01773c7cd22f030391563e06062806cf67214f608",
+  "definitions_index.pl": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369",
+  "libelles_lus.code.empreinte": "676e9d3b77205c358f803c404d81822826e85b07b21a45bc66501326537d9fe0",
+  "libelles_lus.pl": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935",
+  "requetes_index.code.empreinte": "dd18310ce8e322401e69134f3364f9dcde54626f2feec24c634b38c10fc72e4e",
+  "requetes_index.pl": "8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+  "ressources.pl": "ada0cc4806b69afcf50975153c7dfe0d80b6727069f071a139e4a53ec417f1a0"
+ },
+ "commit_moteur": "6aabd9f430137b9a40467e79acc63a7e6149c501",
+ "configuration_O_sha256": {
+  "300": "c8a3813fc45e4d0edaae15d4cc7f58178c170cc063afc52f5dedb738051cbf04",
+  "3600": "206652cdd48f45ec36ef3bdc501027f11529acde8a56aa761e856e562788e6a9"
+ },
+ "definition_U_K": "statut compilee ou partielle dans requetes_index, au moins une langue",
+ "delais": {
+  "long_s": 3600,
+  "principal_s": 300,
+  "textes_au_delai_long": [
+   [
+    "fr",
+    42,
+    "indetermine"
+   ],
+   [
+    "fr",
+    70,
+    "indetermine"
+   ],
+   [
+    "fr",
+    126,
+    "negatif"
+   ],
+   [
+    "fr",
+    200,
+    "indetermine"
+   ]
+  ]
+ },
+ "entrees": {
+  "donnees_1912 (SHA256SUMS copie)": "8c4db7e159679d7b85c31c6b6f9ebbd25541c7c1c851d6db7aeae0b45bedf4fe",
+  "textes_c5.json": "0c325fc58ab7a8f3bce791872969c3a840f09a27a395df6e6004675b34e4ee18",
+  "univers_tout.txt": "b82f146f509fd4bb136bfe5cf2687d371ec3d7c84e9609b32bd730a496460e15",
+  "verification_donnees_1912": "sha256sum -c sur 36 fichiers copies (base, aat, dbnary, omw) : OK, voir JOURNAL.md"
+ },
+ "lot": 3,
+ "outils_dans_le_depot_non_commites": {
+  "outils/comparaisons/lancer_univers_k.pl": "09c8bd8018e6419201edcc5ab952fdb098d8a6e0df1b510b71c8b5ad5cf2ccaf",
+  "outils/comparaisons/produire_o.pl": "358eee2ea7bc21c8b0d19242a67b99fa614035986f006117525a2e87a234df05",
+  "outils/comparaisons/score_ordinal.pl": "39a7a106aa333d9aae85347d82e07f1c25645684f5e2a19995978b6a177ee6f1",
+  "outils/comparaisons/tests/test_produire_o.pl": "460a0d0af5fcce1b8b834f8898fed6438dfd358bff4e0f6a1c80d8797a9ff071",
+  "outils/comparaisons/tests/test_score_ordinal.pl": "c6347b68cb24dcc8b3aafdecf4f1198d4462e2ea3fabe6ed75400a518ac536db",
+  "outils/comparaisons/tests/test_univers_k.pl": "500506e4f4a5aec251db6a68b2b105791b7b079ad1f64bd182c9ab9c10f21599",
+  "outils/comparaisons/univers_k.pl": "7da891d11156be6332e74594d3a57d407313e426db470a7e9f4487c22d61060e"
+ },
+ "reglage_300": {
+  "OEDIPAMAAS_DELAI": 300,
+  "fiches": 200,
+  "pas": 1,
+  "phases": "b",
+  "preference": "defaut du code (aucune politique de rang : a_pref_rang non calcule)",
+  "stack_limit": "3g",
+  "ulimit_v_ko": 7300000
+ },
+ "scripts_brouillon": {
+  "ADAPTATIONS.md": "5bc9821a35c8054e0f17a8c6ffa169ad86e7f16c2ca91371b21d25b3eb48162b",
+  "choisir_textes.py": "a583f2b95af961363f807ad40304bd17f7c99069dcd605e7cc1ad2d16814fe4b",
+  "coder_300.sh": "d0d35c479ba6e79b4be5a1ca87974e91f4451625e8cb8c4cebb5a2ec058f6638",
+  "coder_long.sh": "41d25992fe57b17620ffb9051e13cfc6532718f29f2890ed26b7f8da462784e2",
+  "coder_morceau.sh": "65b8cae564ed26a6c694ceef9d245acf28eae2ed1da65d2fc20abe4ab4521fd4",
+  "comparer_determinisme.py": "d80a4870899ea26cf62d77b4cea8fe399dd89f90771f3f7e3a2bc47290735840",
+  "comparer_e7.py": "4eaba9f93ef489a041b51159b8edebec1fe6c68cd2e1ceefe960f41809eadccf",
+  "config.sh": "7be1e8bc4064221e52a8764f4a784db42bbb51900da3c0e42d8e82ed1aba1282",
+  "configuration_json.py": "5bf7908d1536b80e2f1be80028bd1f4a2bd915ff8a4ee4c843a29dd85d085db7",
+  "construire_k.sh": "330fdc5c0bdc885fd23e5b10918f621afca00e1303fbd26330bfdd6bf698a6c8",
+  "copier_brut.sh": "6d47159fd8e9a0b5a2bfb4777186d42f113c7ca41e660d9be81513ce7078b9e8",
+  "decouper_liste.py": "4de6c9c847971b07a34320d70d176087ef21ac6a04b7fced37ded7cbb86ff9b6",
+  "decouper_textes.py": "7381d6dbd46800c0f9d79909dd559c42fcfb34a367df9a65779800114dcad5be",
+  "erreur.sh": "eb50180d318b9d52b28c018e498c52f98eb999fcfe9f03c493db0cea2fe55a84",
+  "faire_config_k.py": "20c6d8deee158e866b30abe48c4ebca7e3c211008b243940d9fe20bd593a8482",
+  "faire_passe.py": "d601403a5dac5e2aa5bde75d911855ba83f8ab828dd7aab6f0677165b6a60f9f",
+  "faire_rapport.py": "41bf7cf6e6865d22a20e6cba44c4af371851b2206dde4d56a9a22cb9b94e011b",
+  "fusionner_morceaux.py": "bb2044ccc4968a64fa5e200649e2518d8cd511d3ae8aed4d92d9f610c8f73aa6",
+  "k_seul.sh": "27c89effbd3ac054acc8ced65053b3c5f15b6ab174c2391e3c68840d278f3529",
+  "normaliser_couples.py": "f1ca0257f9c0cba4052380b17d861f3da9cd4563bce88185bb0b608785dff112",
+  "pipeline_base_k.sh": "a385070218a270e763c1316b3e7f30aca84d9680cc62f7f8846f0fe37dc9d5ab",
+  "preparer_base.sh": "57b92a0c1045cdb49d3a89b799df20fc95cd74f2d03ff4d2b8076b0d3b06f668",
+  "produire_o.sh": "58f6be604cdce5fdc612ac70715e4f0473274a88c6ffa37958b313bb06b9d241",
+  "rejeu_phase_b.pl": "32a57d2ea859b7dfa430312fe7da49abddb947675df26a7267c26951cb18bae8",
+  "suite_apres_k.sh": "9f7a0a85f448fb84fc5a39dddf88112e39429e94cd04ee2c1683a0f81f744400",
+  "valider_format.py": "176feea4c6d5f0a3cf332b5302478438b30636330d851406f4bcd73f226e0403",
+  "verifier_bloc.py": "b769531233b2d60a30e252627dd53d3e418825a021f22318f5c6cf793b261708"
+ },
+ "sorties": {
+  "JOURNAL.md": "236bdf81f9aa63160e52211057135187fd7f130b77b346d97747d5be2821dc26",
+  "O.hors_univers.jsonl": "ace8c4b3a4d3d95b89802cb82e1d1f561bb0a8a70431e113021d685c5b4792d1",
+  "O.jsonl": "41aca6e675d13d3882d93a60c6d19695e3489637b6099641840624c11fa424e5",
+  "O.resume.json": "50d94935a8baf3dbf87fcc9a7ad895097e1041387dd7b224f287514d9cd8d070",
+  "O.textes.jsonl": "f926f3bca325bd6d2fbd7b797b450dfbf0daec156d406adc639644f1cc096fd4",
+  "O_3600.hors_univers.jsonl": "36b0b585aec99ddde2d38d91c6ecc4ad004e077cd94e82cfa724ae8a50c39a1f",
+  "O_3600.jsonl": "1bbbe2d413827740d0496049aaf8eb47ac21263d80137f824c6bfd2625b6649b",
+  "O_3600.resume.json": "208a2479c839857bceed99b45c6049c61dd7516d619a36eef16facd741541798",
+  "O_3600.textes.jsonl": "7484351e6459d9004638f6b73a427a588af5a492de7a3d30a03acf093e34a893",
+  "comparaison_E7.json": "ec013f735985bc4318a0f55003c253df67066a48bd20c7c4fa5ab4467558926e",
+  "comparaison_E7.md": "9b6184070baecafc1f9a90a39ba43a4d0ac01ee8b5998bddd9860f0d1efa6735",
+  "comparaison_determinisme.json": "3d3ef99f268e76e07f28bb0b92207f97c23004f038d456e41f91486cf17cc0e6",
+  "rapport.md": "515476809832e0a206bddb1e521f61bf34bcdb47629318d8fcffd3d02df25165",
+  "univers_k.comptes.json": "b9abeb8c31a3f12c64ea41ebf0c83fbbe711078ef67677a2b5f0028c640ee5ac",
+  "univers_k.txt": "68319ace0ce9124ab5f28c12f5292e1b7a5d0cb60285bf299d7e0f970e847934",
+  "univers_k_en.txt": "81f4fc2cc8bfa768b624b4def7784637383604c65e2a7c926e135c299845db75",
+  "univers_k_fr.txt": "a4f5b1039305d766ed6caf39e7eaddbeb7dc6afdaa3d751a8fcd76216dc6166e",
+  "verification_croisee_O.json": "ed4f297bfc0d6764bb74aca9763ff75e06010cc9e7ada2ec4efba4467acbd5d8",
+  "verification_croisee_O_3600.json": "16117e3f7dd2b6df6538a51a8e47bd1fd043f946c3e4c17ebee72343efdfc42e"
+ },
+ "sorties_brutes": {
+  "brut_300": {
+   "alternatives.jsonl": "ceb649b3d2f217249d71a45ca97f78b00925c7461b9061f2c1bc47125898e961",
+   "candidats.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "codage_preuves.jsonl": "6e4a76d430a567e7d51e891c3e7ad911d724013282307adc0a2484fd278dd2a8",
+   "coder_morceaux.code": "cc05b640c11a08d28c3bede714c1a3cbee64589f3cb2507316266c45e5ff0723",
+   "configuration_O.json": "c8a3813fc45e4d0edaae15d4cc7f58178c170cc063afc52f5dedb738051cbf04",
+   "couples.jsonl": "d3e844a50d2a6f60bd391a61781defc1fb7aac2eeb73d063fe0998e14baa40cf",
+   "passe.json": "7451e9ef10edf02b4f0ff332cb26a185fb8f4c50b04b7de0c65a5683dd7704ef",
+   "passe_rejeu.json": "3b917cfde2d33b8b3159a17df8310f1de4b7d26a88d83586cd9508e6b9ae535b",
+   "resume.json": "6c0d83766e2c6b0d93460218346fc37fe0fe9523d5d49fb364526f99e475b3f7",
+   "textes_exclus.json": "9f510bdf26a83928cdbce346081e2258de947c2c78aa4a25676e2a5f5fa97ede"
+  },
+  "brut_3600": {
+   "alternatives.jsonl": "8695af87e184a40e995e21239cf80fc778f421784d7ac3ea10e8a1d7bf73cdb4",
+   "candidats.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "codage_preuves.jsonl": "774b61aa25f9fb665d40d4fbc234cb62933e0302493fd91447b3a7222a08d3de",
+   "coder_morceaux.code": "49f01f45787790a6f9eafbe9c6b62cf0f3677047dc42d10e191606df22170518",
+   "configuration_O.json": "206652cdd48f45ec36ef3bdc501027f11529acde8a56aa761e856e562788e6a9",
+   "couples.jsonl": "2eeb725f198a18a3d713f3a0e7d989d259bf12984ca409ad4a9337fd0385f639",
+   "passe.json": "f20ef54e226c78ae57d27129e265b169e7e9e6d63b1a3cecbd1e33113507c9d1",
+   "passe_rejeu.json": "a36d5b095f05beec3be209bcabf36c5f5718bd06338a2e5420ff77b2c3a94de7",
+   "resume.json": "0130aae1cecd7c872475ecc5f0e2a0ad5bc3dc7d3aaeb8991f2d256d5a84335d",
+   "textes_exclus.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "brut_determinisme": {
+   "alternatives.jsonl": "f6e2552db6d931d265b1469647b52e8455b7e321c8defa43082a8fa5e592ffd6",
+   "candidats.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "codage_preuves.jsonl": "21380f1cd66298c5addb57980ee2fd6079d984d0904d96ad13c50a7071d1a456",
+   "coder_morceaux.code": "1dac759754ac0216ce399f9e36876e7af94578c83915b91b84e54606a4f5fe72",
+   "couples.jsonl": "a6d13394c258f78894e44926f57f97e611534c3139962f98feb10fd9343fa993",
+   "passe.json": "63f5aa1a8340856cc7318de3864510a76a5291af6607af45bb51e922893cc1c9",
+   "passe_rejeu.json": "a4b228f99155a352c821c3a0ddee8d801a7076fd521da0a6f2fa0fbcfc8c4aa6",
+   "resume.json": "2433040d774e13eddb3cf38e7760e04558ee8d62048c75d78de2efcc10f71f5c",
+   "textes_exclus.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+ },
+ "statut_git_du_worktree_hors_outils_comparaisons": [],
+ "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux",
+ "systeme": "O",
+ "version_des_lignes": "6aabd9f430137b9a40467e79acc63a7e6149c501+c8a3813fc45e",
+ "worktree": "/home/user/wt-banc-lot3"
+}

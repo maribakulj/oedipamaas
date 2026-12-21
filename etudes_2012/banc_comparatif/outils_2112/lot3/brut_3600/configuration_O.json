@@ -1,0 +1,26 @@
+{
+ "base": {
+  "defauts_ressource.pl": "dfe0fb6b76f9778322bab61b72a70b0de43c0ce3e84cf28521070a93a42784a5",
+  "definitions_index.code.empreinte": "ad4e61e1dbcfdf7eb1527bb01773c7cd22f030391563e06062806cf67214f608",
+  "definitions_index.pl": "84e335dfd3ab1387046d89339250a56d54767d1fcc3acabbf55ba0101561b369",
+  "libelles_lus.code.empreinte": "676e9d3b77205c358f803c404d81822826e85b07b21a45bc66501326537d9fe0",
+  "libelles_lus.pl": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935",
+  "requetes_index.code.empreinte": "dd18310ce8e322401e69134f3364f9dcde54626f2feec24c634b38c10fc72e4e",
+  "requetes_index.pl": "8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+  "ressources.pl": "ada0cc4806b69afcf50975153c7dfe0d80b6727069f071a139e4a53ec417f1a0"
+ },
+ "commit": "6aabd9f430137b9a40467e79acc63a7e6149c501",
+ "delai_mur_s": 3600,
+ "empreinte_k": "1383a5ba9b43a44efb306dfa7cb8f8da58f7e19a5d4c6f8ddde5211a6ed42e62",
+ "k_pl_sha256": "e138f6044aa1c7d4acfacc90d494efafba51a35d58fee15c1dc317ea37506963",
+ "outils": {
+  "produire_o.pl": "358eee2ea7bc21c8b0d19242a67b99fa614035986f006117525a2e87a234df05",
+  "rejeu_phase_b.pl": "32a57d2ea859b7dfa430312fe7da49abddb947675df26a7267c26951cb18bae8",
+  "score_ordinal.pl": "39a7a106aa333d9aae85347d82e07f1c25645684f5e2a19995978b6a177ee6f1"
+ },
+ "pas": 1,
+ "politique": "defaut du code (aucune politique de rang : a_pref_rang non calcule)",
+ "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux",
+ "systeme": "O",
+ "textes_sha256": "0c325fc58ab7a8f3bce791872969c3a840f09a27a395df6e6004675b34e4ee18"
+}

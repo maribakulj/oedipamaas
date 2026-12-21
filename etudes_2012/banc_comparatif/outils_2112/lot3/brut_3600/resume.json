@@ -1,0 +1,24 @@
+{
+ "fr|indetermine": {
+  "textes_lus": 3,
+  "textes_codes": 3,
+  "textes_exclus": 0,
+  "couples_conclus": 501,
+  "couples_s1": 10,
+  "candidats": 0,
+  "couples_par_statut": {
+   "conditionnel": 501
+  }
+ },
+ "fr|negatif": {
+  "textes_lus": 1,
+  "textes_codes": 1,
+  "textes_exclus": 0,
+  "couples_conclus": 270,
+  "couples_s1": 2,
+  "candidats": 0,
+  "couples_par_statut": {
+   "conditionnel": 270
+  }
+ }
+}

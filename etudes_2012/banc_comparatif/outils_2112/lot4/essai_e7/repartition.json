@@ -1,0 +1,18 @@
+{
+ "essai": "omissions de visée de E7 : textes positifs fr (T-c5) dont la notation visée n'est pas parmi les couples conclus de E7 (la visée n'est pas un jugement de justesse)",
+ "nombre": 88,
+ "par_etape": {
+  "compilation": 77,
+  "lecteur": 6,
+  "K": 5
+ },
+ "compilation_par_statut": {
+  "non_prise_en_charge": 40,
+  "partielle": 37
+ },
+ "moteur": "code de E7 (commit 853b607, git archive), base et K du montage donnees_1912 (requetes_index et K differents de ceux de E7)",
+ "sorties": [
+  "attribution_visee_E7_run1.jsonl",
+  "attribution_visee_E7_run2.jsonl (identique, sha256 2a50e3cb...)"
+ ]
+}

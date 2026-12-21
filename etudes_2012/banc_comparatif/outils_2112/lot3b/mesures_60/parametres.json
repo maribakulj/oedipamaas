@@ -1,0 +1,2 @@
+{"entree": "/home/user/donnees/banc_comparatif/lot3b/mesures_60/entree.jsonl", "repetitions": 3, "documents": 60, "blocs": "serie parallele qlf", "processus": "1 2 4",
+ "machine": {"processeur": "Intel(R) Xeon(R) Processor @ 2.30GHz", "coeurs": 4, "memoire_kb": 16473128, "noyau": "Linux 6.18.44-fc-v3140", "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux", "conteneur_partage_possible": false, "charge_au_depart": 0.28, "machine_chargee": false, "date": "2026-12-20T22:54:57Z"}}

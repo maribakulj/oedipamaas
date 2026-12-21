@@ -1,0 +1,77 @@
+{
+ "analyses": [
+  {
+   "cpu_prolog": 0.03273372400001051,
+   "langue": "fr",
+   "mur": 1.459641456604004,
+   "textes": 1
+  },
+  {
+   "cpu_prolog": 0.02769190700000479,
+   "langue": "fr",
+   "mur": 1.4685533046722412,
+   "textes": 1
+  },
+  {
+   "cpu_prolog": 0.035395747999999116,
+   "langue": "fr",
+   "mur": 1.5485284328460693,
+   "textes": 1
+  },
+  {
+   "cpu_prolog": 0.02784825099999466,
+   "langue": "en",
+   "mur": 1.0841717720031738,
+   "textes": 1
+  },
+  {
+   "cpu_prolog": 0.03101054300000783,
+   "langue": "fr",
+   "mur": 1.469916582107544,
+   "textes": 1
+  }
+ ],
+ "debut": 1797798067.5925975,
+ "entree": "/home/user/donnees/banc_comparatif/lot3/travail/run_determinisme/morceaux/fr_156_positif/textes.json",
+ "fin": 1797798656.6063712,
+ "k_mode": {
+  "mode": "complet",
+  "module": "connaissances_k",
+  "options": [],
+  "usage": "normal",
+  "version": "k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(1383a5ba9b43a44efb306dfa7cb8f8da58f7e19a5d4c6f8ddde5211a6ed42e62)"
+ },
+ "morceaux": [
+  {
+   "morceau": "fr_156_positif",
+   "debut": 1797798076.3382416,
+   "fin": 1797798368.555933,
+   "duree_s": 292.2176914215088
+  },
+  {
+   "morceau": "fr_84_indetermine",
+   "debut": 1797798067.5925975,
+   "fin": 1797798275.832902,
+   "duree_s": 208.24030447006226
+  },
+  {
+   "morceau": "fr_142_negatif",
+   "debut": 1797798348.7935956,
+   "fin": 1797798485.208932,
+   "duree_s": 136.41533637046814
+  },
+  {
+   "morceau": "en_1_indetermine",
+   "debut": 1797798433.3306549,
+   "fin": 1797798435.8042035,
+   "duree_s": 2.473548650741577
+  },
+  {
+   "morceau": "fr_28_indetermine",
+   "debut": 1797798504.573397,
+   "fin": 1797798656.6063712,
+   "duree_s": 152.03297424316406
+  }
+ ],
+ "duree_cumulee_des_morceaux_s": 791.3798551559448
+}

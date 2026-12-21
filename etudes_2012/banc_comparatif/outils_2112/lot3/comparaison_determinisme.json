@@ -1,0 +1,63 @@
+{
+ "textes": [
+  "en|1|indetermine",
+  "fr|28|indetermine",
+  "fr|84|indetermine",
+  "fr|142|negatif",
+  "fr|156|positif"
+ ],
+ "couples_300": 930,
+ "couples_3600": 930,
+ "cles_communes": 930,
+ "ajoutes_au_long": 0,
+ "retires_au_long": 0,
+ "cle_commune_champs_differents": 0,
+ "identiques": true,
+ "par_texte": {
+  "en|1|indetermine": {
+   "statut_300": "absent",
+   "statut_3600": "absent",
+   "comptes_egaux": true,
+   "temps_300": 1.5512197017669678,
+   "temps_3600": 1.3650588989257812,
+   "couples_300": 69,
+   "couples_3600": 69
+  },
+  "fr|28|indetermine": {
+   "statut_300": "absent",
+   "statut_3600": "absent",
+   "comptes_egaux": true,
+   "temps_300": 181.9251229763031,
+   "temps_3600": 150.43864035606384,
+   "couples_300": 267,
+   "couples_3600": 267
+  },
+  "fr|84|indetermine": {
+   "statut_300": "absent",
+   "statut_3600": "absent",
+   "comptes_egaux": true,
+   "temps_300": 201.13548851013184,
+   "temps_3600": 206.64863896369934,
+   "couples_300": 174,
+   "couples_3600": 174
+  },
+  "fr|142|negatif": {
+   "statut_300": "absent",
+   "statut_3600": "absent",
+   "comptes_egaux": true,
+   "temps_300": 134.58943605422974,
+   "temps_3600": 134.77637600898743,
+   "couples_300": 181,
+   "couples_3600": 181
+  },
+  "fr|156|positif": {
+   "statut_300": "absent",
+   "statut_3600": "absent",
+   "comptes_egaux": true,
+   "temps_300": 286.71432161331177,
+   "temps_3600": 290.6254370212555,
+   "couples_300": 239,
+   "couples_3600": 239
+  }
+ }
+}

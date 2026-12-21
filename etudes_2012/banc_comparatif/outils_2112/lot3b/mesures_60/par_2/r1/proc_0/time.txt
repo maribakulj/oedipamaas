@@ -1,0 +1,4 @@
+	User time (seconds): 222.108
+	System time (seconds): 17.008
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03:38.928
+	Source: builtin times de bash ; GNU time absent (pas de pic de memoire ici)

@@ -1,0 +1,82 @@
+{
+  "codes": {"conditionnel":1579,"incomplet":202,"non_certifie":14},
+  "codes_appui_lexical_direct_sans_appui_lexical":6,
+  "codes_omis_par_usage": {},
+  "couts_ms": {
+    "chargement":17439.58,
+    "compilation": {
+      "documents":15,
+      "max":16.701,
+      "mediane":3.547,
+      "moyenne":6.89,
+      "somme":103.348
+    },
+    "indexation": {
+      "documents":15,
+      "max":3482.557,
+      "mediane":752.605,
+      "moyenne":1016.564,
+      "somme":15248.457
+    },
+    "lecture": {
+      "documents":15,
+      "max":289.403,
+      "mediane":135.77,
+      "moyenne":196.317,
+      "somme":2944.749
+    },
+    "raisonnement": {
+      "documents":15,
+      "max":12225.818,
+      "mediane":399.81,
+      "moyenne":2269.081,
+      "somme":34036.211
+    },
+    "verification": {
+      "documents":15,
+      "max":15576.745,
+      "mediane":37.923,
+      "moyenne":1183.461,
+      "somme":17751.922
+    }
+  },
+  "documents":15,
+  "documents_par_ancrage": {"par_construction":15,"requis":0},
+  "documents_sans_description":0,
+  "duree_s":94.2384889125824,
+  "entree":"/home/user/donnees/banc_comparatif/lot3b/mesures_60/par_4/r1/entree_2.jsonl",
+  "erreurs":0,
+  "incomplets":1,
+  "incomplets_diagnostiques":0,
+  "lignes_vides":0,
+  "protocole":"1.5",
+  "raisonneur":"noyau-0.4",
+  "sha256_sortie":"b1fcb13ad65455f620f9b0eb1fce0518cb7a6e4e1d4bb1b3aee6ef52313e7cc4",
+  "versions": {
+    "analyseur":"udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+    "base":"iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc",
+    "k":"k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(1383a5ba9b43a44efb306dfa7cb8f8da58f7e19a5d4c6f8ddde5211a6ed42e62)",
+    "k_mode": {"mode":"complet","options": [],"usage":"normal"},
+    "langues": {"requete": ["en", "fr" ],"texte": ["en", "fr" ]},
+    "marqueurs_recit": {
+      "empreinte":"sha256:0584207a88788ad993d3a1a54d3b5f8906094c7a21f46ba50ed1fd5fe5c2fd93",
+      "version":1
+    },
+    "moteur":"1.0.0-j1",
+    "noyau":"noyau 0.4",
+    "preference": {"index":null,"politique":"historique","version":1},
+    "reglages": {
+      "ancrage":"defaut",
+      "budget":300000,
+      "delai_doux":"noyau",
+      "delai_ms":30000,
+      "garde_ms":65000,
+      "genre_par_defaut":"inconnu",
+      "refonte":false,
+      "sans_sens":false,
+      "sens_en":"tous",
+      "surete": []
+    },
+    "regles":"sha256:d33619a45e23832e7674959672f5064ae6adf9d22c83fbde3e8fe76ff09f45c5"
+  }
+}
