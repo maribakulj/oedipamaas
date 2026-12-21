@@ -414,7 +414,7 @@ diag_compilation(L, N, DC, Cause) :-
     ->  DC = _{requete_trouvee: false, langues_de_la_notation: [], statut_compilation: null},
         Cause = cause("hors U-K : aucune requete compilee pour la notation")
     ;   DC = _{requete_trouvee: false, langues_de_la_notation: Ls, statut_compilation: null},
-        format(string(M), "pas de requete compilee dans la langue ~w (langues : ~w)", [L, Ls]),
+        format(string(M), "aucune requete dans la langue ~w (langues des requetes : ~w)", [L, Ls]),
         Cause = cause(M)
     ).
 
