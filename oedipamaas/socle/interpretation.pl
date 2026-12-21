@@ -165,13 +165,19 @@ sans_point_final(N0, N) :- ( sub_atom(N0, B, 1, 0, '.'), B > 1 -> sub_atom(N0, 0
 
 % jetons : t(S, I, Forme, Lemme, Cat, Traits, Tete, Rel, D, F), S le numéro de phrase
 %
-% Contrôle d'entrée : une analyse dont les têtes forment un cycle est refusée ici, au seul point par où passent toutes les analyses (interpreter/8) :
-% la remontée des têtes revient sur un jeton déjà visité (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre…). Elle lève
-% error(arbre_de_dependances_cyclique(S, I), context(interpretation:jetons/2, 'cycle de têtes')) : contexte clos, la ligne d'erreur ne dépend pas de
-% l'exécution. Sans ce contrôle, la remontée de l'ancrage v1 (portee_jeton/3) ou v2 (mondes.pl) boucle sans fin sur un cycle ; aucune analyse réelle
-% observée n'en contient. Ne sont PAS refusées : une analyse à plusieurs racines (plusieurs têtes 0 : une forêt) et une tête qui désigne un jeton absent
-% de la phrase (la remontée s'arrête là ; ce n'est pas un cycle, et refuser changerait la sortie d'une analyse acyclique). Une analyse acyclique passe
-% sans effet : les jetons et les faits sont ceux d'avant.
+% Contrôle d'entrée : une analyse mal formée est refusée ici, au seul point par où passent toutes les analyses (interpreter/8), avant tout calcul.
+% Deux défauts sont refusés, sous toute option, par une erreur au contexte clos (la ligne d'erreur ne dépend pas de l'exécution) :
+%   - une analyse dont les têtes forment un cycle : la remontée des têtes revient sur un jeton déjà visité (une tête qui est le jeton lui-même, deux
+%     jetons qui se désignent l'un l'autre…) : error(arbre_de_dependances_cyclique(S, I), context(interpretation:jetons/2, 'cycle de têtes')).
+%     Sans ce contrôle, la remontée de l'ancrage v1 (portee_jeton/3) ou v2 (mondes.pl) pouvait boucler sans fin ou déborder la pile sur un cycle ;
+%     beaucoup d'analyses cycliques terminaient pourtant (91 sur 150 aléatoires dans la revue de la PR 74), mais toutes sont désormais refusées ;
+%     aucune analyse réelle observée n'en contient ;
+%   - une phrase dont deux jetons ont le même identifiant : error(analyse_jetons_en_double(S, I), context(interpretation:jetons/2, 'identifiants en
+%     double')). La tête d'un identifiant n'est plus définie (le contrôle des têtes et jeton/4 n'en retiendraient pas le même jeton) : un cycle pouvait
+%     alors échapper au contrôle et la lecture boucler (contre-exemple « graveur » de la revue de la PR 74). Un CoNLL-U valide a des identifiants uniques.
+% Ne sont PAS refusées : une analyse à plusieurs racines (plusieurs têtes 0 : une forêt) et une tête qui désigne un jeton absent de la phrase (la
+% remontée s'arrête là ; ce n'est pas un cycle, et refuser changerait la sortie d'une analyse acyclique). Une analyse bien formée passe sans effet : les
+% jetons et les faits sont ceux d'avant. Le coût du contrôle est linéaire (en n log n avec les assoc) en nombre de jetons de la phrase.
 jetons(Phrases, Ts) :-
     forall(nth1(S, Phrases, phrase(Ms)), controler_tetes(S, Ms)),
     findall(t(S, I, Fo1, L, C, Tr, H, R, D, F),
@@ -179,16 +185,39 @@ jetons(Phrases, Ts) :-
               sans_point(Fo, C, Fo1), lemme(I, L0, Fo1, C, L) ),
             Ts).
 
+% controler_tetes(+S, +Ms) : d'abord l'unicité des identifiants, puis l'acyclicité des têtes. Chaque jeton est marqué (Verifies) dès que sa remontée
+% a abouti à une racine ou à une tête absente : une remontée s'arrête sur un jeton déjà marqué, donc chaque jeton est parcouru une seule fois
+% (une chaîne de 2 000 jetons coûte le même ordre de travail qu'une étoile). Le premier cycle trouvé est celui que l'ancien contrôle trouvait (mêmes
+% jetons de départ, dans l'ordre de la phrase) : S et I de l'erreur sont inchangés.
 controler_tetes(S, Ms) :-
-    foldl([mot(I, _, _, _, _, H, _, _, _), A0, A]>>put_assoc(I, A0, H, A), Ms, t, Tetes),
-    forall(member(mot(I, _, _, _, _, _, _, _, _), Ms), remonter_tetes(S, I, Tetes, [I])).
+    foldl(tete_du_jeton(S), Ms, t, Tetes),
+    foldl(verifier_jeton(S, Tetes), Ms, t, _).
 
-remonter_tetes(S, I, Tetes, Vus) :-
-    get_assoc(I, Tetes, H),
-    (   ( H == 0 ; \+ get_assoc(H, Tetes, _) ) -> true               % racine, ou tête hors de la phrase : la remontée s'arrête
-    ;   memberchk(H, Vus) -> throw(error(arbre_de_dependances_cyclique(S, H), context(interpretation:jetons/2, 'cycle de têtes')))
-    ;   remonter_tetes(S, H, Tetes, [H|Vus])
+tete_du_jeton(S, mot(I, _, _, _, _, H, _, _, _), A0, A) :-
+    (   get_assoc(I, A0, _)
+    ->  throw(error(analyse_jetons_en_double(S, I), context(interpretation:jetons/2, 'identifiants en double')))
+    ;   put_assoc(I, A0, H, A)
     ).
+
+verifier_jeton(S, Tetes, mot(I, _, _, _, _, _, _, _, _), V0, V) :-
+    remonter_tetes(S, I, Tetes, V0, t, [], V).
+
+% remonter_tetes(+S, +I, +Tetes, +Verifies0, +Chemin, +Parcourus, -Verifies) : le chemin en cours (assoc, pour tester l'appartenance) et la liste des
+% jetons parcourus ; au bout (racine, tête absente, jeton déjà marqué), tous les jetons parcourus sont marqués
+remonter_tetes(S, I, Tetes, V0, Chemin, Parcourus, V) :-
+    (   get_assoc(I, V0, _)
+    ->  marquer(Parcourus, V0, V)
+    ;   get_assoc(I, Chemin, _)
+    ->  throw(error(arbre_de_dependances_cyclique(S, I), context(interpretation:jetons/2, 'cycle de têtes')))
+    ;   get_assoc(I, Tetes, H),
+        put_assoc(I, Chemin, x, Chemin1),
+        (   ( H == 0 ; \+ get_assoc(H, Tetes, _) )                % racine, ou tête hors de la phrase : la remontée s'arrête
+        ->  marquer([I|Parcourus], V0, V)
+        ;   remonter_tetes(S, H, Tetes, V0, Chemin1, [I|Parcourus], V)
+        )
+    ).
+
+marquer(Is, V0, V) :- foldl([I, A0, A]>>put_assoc(I, A0, x, A), Is, V0, V).
 
 % le lemme en minuscules, sauf pour un nom propre (la forme écrite) ; un nom commun en tête de phrase et en capitale
 % (« Portrait », « Allégorie » : la forme ordinaire d'un titre) prend sa forme en minuscules, l'analyseur le

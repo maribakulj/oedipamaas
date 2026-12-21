@@ -191,11 +191,15 @@ défaut 9.**
   n'est pas du JSON, un texte absent, une langue, un genre ou un protocole inconnus. `erreur` vaut
   `{"code": "…", "champ": "…", "message": "…"}`. Les autres champs du document sont alors absents ou nuls, et le
   validateur l'accepte ainsi : seuls `protocole`, `document` et `erreur` y sont exigés.
-- **une analyse cyclique** (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre : une analyse mal formée) est refusée à
-  l'entrée du lecteur (`interpretation:jetons/2`), sous toute option, par `error(arbre_de_dependances_cyclique(S, I), context(interpretation:jetons/2,
-  'cycle de têtes'))` : le document est en erreur (la commande y met le code `erreur_interne` et le terme d'erreur, qui est clos, comme message), le
-  lot continue, et le lecteur ne boucle plus sur un cycle (ancrage v1 ou v2). Une analyse à plusieurs racines ou une tête qui désigne un jeton absent
-  n'est pas un cycle : elle n'est pas refusée, et sa lecture ne change pas. Aucune analyse réelle observée n'est cyclique.
+- **une analyse mal formée** est refusée à l'entrée du lecteur (`interpretation:jetons/2`), sous toute option, par une erreur au contexte clos : le document est en erreur (la commande y met le code
+  `erreur_interne` et le terme d'erreur, qui est clos, comme message), le lot continue.
+  - **une analyse cyclique** (une tête qui est le jeton lui-même, deux jetons qui se désignent l'un l'autre) : `error(arbre_de_dependances_cyclique(S, I), context(interpretation:jetons/2, 'cycle de
+    têtes'))`. Sans ce refus, la remontée des têtes (ancrage v1 ou v2) **pouvait** boucler ou déborder la pile, mais beaucoup d'analyses cycliques terminaient (91 sur 150 analyses aléatoires dans la
+    revue de la PR 74) : elles sont **toutes** refusées désormais, y compris celles qui auraient donné une sortie.
+  - **deux jetons d'une même phrase de même identifiant** : `error(analyse_jetons_en_double(S, I), context(interpretation:jetons/2, 'identifiants en double'))` (la tête d'un identifiant n'est alors plus
+    définie, et un cycle pouvait échapper au contrôle). Un CoNLL-U valide a des identifiants uniques.
+  - Le contrôle est **linéaire** en nombre de jetons (marquage des jetons dont la remontée a abouti ; une chaîne de 2 000 jetons coûte quelques millisecondes). Une analyse à plusieurs racines ou une
+    tête qui désigne un jeton absent n'est pas un cycle : elle n'est pas refusée, et sa lecture ne change pas. Aucune analyse réelle observée n'est mal formée.
 - **les règles ajoutées après la revue de code** (quatrième précision, 29/11). Elles remplacent la troisième là où
   elles la contredisent.
   - **Le délai a deux niveaux.**
@@ -661,6 +665,14 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
   simple past, past perfect en anglais ; le passif au passé en est) que l'**ancrage restreint** rendrait `non_ancre` devient `non_ancre` au lieu de `represente` ; les autres assertions sont
   inchangées. Le conditionnel et le subjonctif (`Mood=Cnd`, `Mood=Sub` : « aurait tué », « eût tué », « aurait été peint par… ») ne sont pas du passé narratif et gardent le traitement
   actuel. L'option ne retire donc que des `represente`, jamais n'en ajoute.
+  - **Limite : un statut peut monter (revue de la PR 74, B3).** « Ne retire que des `represente` » vaut **au niveau des portées**, pas au niveau des statuts du noyau : le noyau n'est pas
+    monotone (une assertion niée au statut `represente` réfute), et retirer une assertion niée des `represente` peut donc faire **monter** un statut. Contre-exemple exécutable (revue de la PR 74,
+    `ce_negation_entite.pl`) : « Un agnelet dort. Le berger partit sans agneau. » (genre `description`) avec le K `k1_agneau_clos` des cas du noyau 0.4, puis `type(v(x), agnelet)` :
+    **`contradictoire` sans l'option, `etablie` avec** (l'`agneau` nié, « sans agneau », dans une proposition au passé fini, passe à `non_ancre` et ne réfute plus ; « Un agnelet dort » est au présent). L'appui positif vient du texte de figure au présent, pas du récit : aucune
+    certification n'est transférée depuis le récit (Q-R0), mais l'option peut lever une contradiction ou une réfutation. La même propriété existe déjà pour l'ancrage requis et pour D-r. L'option reste
+    **expérimentale et désactivée par défaut**. Compte (mesure E2, 21/12, sur les sorties existantes du banc R de développement, 81 documents) : **0 montée** et 2 descentes (`conditionnel` vers `non_certifie`, hors étalon) sur 12 908 codes communs, 12 906 inchangés. Ce zéro ne garantit rien en général : le banc ne contient presque aucun code `etabli` ni `contradictoire`, et le scénario du contre-exemple n'y est guère exposé.
+  - **Cohérence du validateur (B2).** `lecture.experience` et `versions.reglages.experience` sont présents **ensemble ou absents ensemble** sur une ligne qui a une `lecture` (une ligne sans lecture
+    : erreur, document sans description, ne porte que le réglage) ; `appliquee: true` avec `lecture.ancrage = "requis"` est refusé (l'ancrage requis ignore l'expérience : `appliquee` vaut `false`).
   - **Erreurs d'usage** (code 2, message d'usage) : `--experience` avec une valeur autre que `passe_narratif` ; `--experience` avec `--raisonneur historique-t1t2` (la baseline n'a pas de lecture
     par genre : aucune option sans effet). Au niveau du lecteur : `domain_error(experience, V)` pour toute valeur autre (toutes les occurrences de `experience(_)` sont validées),
     `existence_error(option, ancrage)` sans l'option `ancrage(_)` ; les erreurs ont un contexte clos.

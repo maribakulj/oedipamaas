@@ -458,4 +458,30 @@ test(usage_une_experience_inconnue_et_la_baseline_sont_refusees) :-
     commande(['--texte', 'x', '--experience', passe_futur], _, S1), S1 == exit(2),
     commande(['--texte', 'x', '--experience', passe_narratif, '--raisonneur', 'historique-t1t2'], _, S2), S2 == exit(2).
 
+% B2 (revue de la PR 74) : le validateur refuse appliquee vrai avec l'ancrage requis, et lecture.experience sans versions.reglages.experience (ou l'inverse)
+test(le_validateur_refuse_l_experience_appliquee_sous_ancrage_requis) :-
+    Args = ['--texte', 'Saint Pierre fut crucifié à Rome.', '--genre', cartel, '--langue', fr, '--experience', passe_narratif],
+    commande(Args, [L]), protocole:valider_sortie(L, []),
+    L.lecture.ancrage == "requis", L.lecture.experience.appliquee == false,
+    L1 = L.put(lecture, L.lecture.put(experience, L.lecture.experience.put(appliquee, true))),
+    protocole:valider_sortie(L1, Es), Es \== [].
+test(le_validateur_exige_lecture_experience_et_reglage_ensemble) :-
+    Args = ['--texte', 'Saint Pierre fut crucifié à Rome.', '--genre', description, '--langue', fr, '--experience', passe_narratif],
+    commande(Args, [L]), protocole:valider_sortie(L, []),
+    del_dict(experience, L.lecture, _, Lec0), L1 = L.put(lecture, Lec0),                         % lecture.experience absent, le réglage présent
+    protocole:valider_sortie(L1, Es1), Es1 \== [],
+    del_dict(experience, L.versions.reglages, _, Rg0), L2 = L.put(versions, L.versions.put(reglages, Rg0)),   % le réglage absent, lecture.experience présent
+    protocole:valider_sortie(L2, Es2), Es2 \== [],
+    L3 = L1.put(versions, L.versions.put(reglages, Rg0)),                                       % ni l'un ni l'autre : la sortie par défaut
+    protocole:valider_sortie(L3, []).
+test(le_validateur_accepte_une_ligne_sans_lecture_avec_le_reglage) :-    % un document sans description (un titre seul) n'a pas de lecture : le réglage seul est admis
+    tmp_file(e2, Base), atom_concat(Base, '_entree.jsonl', E), atom_concat(Base, '_sortie.jsonl', S),
+    setup_call_cleanup(( open(E, write, O, [encoding(utf8)]),
+                         format(O, "{\"id\":\"t1\",\"langue\":\"fr\",\"titre\":\"La Tour de Babel\"}~n", []), close(O) ),
+                       ( commande(['--entree', E, '--sortie', S, '--experience', passe_narratif], _),
+                         setup_call_cleanup(open(S, read, In, [encoding(utf8)]), json_read_dict(In, L), close(In)),
+                         assertion(\+ get_dict(lecture, L, _)), assertion(L.versions.reglages.experience == "passe_narratif"),
+                         protocole:valider_sortie(L, Es), assertion(Es == []) ),
+                       ( catch(delete_file(E), _, true), catch(delete_file(S), _, true), atom_concat(S, '.manifeste.json', M), catch(delete_file(M), _, true) )).
+
 :- end_tests(e2_commande).

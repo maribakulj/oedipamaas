@@ -347,6 +347,30 @@ sacrifice ⊑ kill, 31E1 par fall ⊑ die (2), et 8 par polysémie (« sang » �
 « indéterminé » ; accord 12/13). La présomption est rare mais toujours fausse là où elle agit : elle a désormais une
 cible mesurée (§ 4.3 attendait cette cible). Classement mécanique et jugements : `etudes_s9/E1/`.
 
+**Q-R5, variantes de correction mesurées (21/12).** Diagnostic des 13 codes : 2 (71C131) sont la lecture
+compositionnelle du nom d'épisode lui-même, sans aucun accomplissement inféré (le code *est* l'épisode) : ce ne sont
+pas des présomptions ; 3 viennent d'une hyperonymie d'accomplissement (fall ⊑ die, sacrifice ⊑ kill) ; 8 d'une
+polysémie lexicale (un sens supposé du mot, hypothèse `lecture_sens` déjà dite dans la preuve). Trois plafonds de
+statut, posés dans `codage.pl` après le vérificateur (noyau, vérificateur et oracle inchangés), ont été mesurés sur le
+même lot de 81 documents :
+
+| variante | codes retirés | dont des 13 | pertes `exact` / `generalisation` (258) |
+|---|---|---|---|
+| V1, hyperonymie d'accomplissement | 3 | 3 | 0 |
+| V2, V1 + lecture supposée sur un atome d'accomplissement | 28 | 11 | 0 |
+| V3, V2 + nom d'épisode | 30 | 13 | 0 |
+
+Sur le banc, aucune perte (borne supérieure ≈ 1,4 % à 95 %), mais le banc ne contient aucun nom d'épisode légitime en
+position de type. Sur des témoins construits, V2 et V3 retirent des appariements justes (« The assassination of
+Caesar » → 44G5111, « Caïn tue Abel » → 31E1, « La décapitation de saint Jean Baptiste » → 44G34) ; V1 les garde. Toute
+variante active par défaut change la référence figée de `test_d_r_recit` (`r3_sortie_identique`), qu'aucun agent ne
+re-fige d'après une sortie du moteur. Conclusion : pas de correction par défaut maintenant. V3 est écartée (elle
+retire la lecture compositionnelle, contre Q-R5 (a)). V1, seule variante sans perte sur les témoins, sera mise en
+œuvre avec `ancrage/2` (§ 4.3), comme option désactivée par défaut, sortie identique à l'octet sans elle, sous une
+raison nommée ajoutée au protocole et avec revue ciblée ; V2 reste une mesure de polysémie, pas une règle. Retirer un
+code ne corrige pas la lecture : seul l'aspect dira qu'une chute n'est pas une mort. Proposition, patch non fusionné,
+listes et comparaisons : `etudes_s9/QR5/` (branche `donnees/banc-graphes`).
+
 **E2, aspect : passé narratif sans ancrage visuel (Q-R13 (b)).** Option expérimentale `--experience passe_narratif`,
 désactivée par défaut (sortie identique à l'octet sans elle ; relue ; conditionnel et subjonctif exclus après relecture ;
 `docs/INTEGRATION_NOYAU.md`). Mesurée avant l'exclusion du conditionnel, sur le banc R de développement : 522 codes
@@ -356,7 +380,13 @@ retirés sur 13 383 (3,9 %), aucun ajouté ; 514 retraits hors étalon, 1 sursp�
 passé composé. X-desc inchangé (0 `represente` en portée d'un marqueur). Précision stricte sur le banc :
 0,0192 → 0,0195. Lecture : le gain n'est pas mesurable sur l'étalon (presque tous les retraits sont hors étalon) et
 les pertes dépendent surtout des traits morphologiques de l'analyseur. L'option reste expérimentale ; en faire un
-défaut demanderait un jugement des retraits et une décision.
+défaut demanderait un jugement des retraits et une décision. Limite (revue de la PR 74, B3) : « aucun ajouté »
+vaut pour les portées ; au niveau des statuts du noyau, l'option peut faire monter un statut par la non-monotonie de la
+négation (une assertion niée qui cesse d'être `represente` ne réfute plus : « Un agnelet dort. Le berger partit sans
+agneau. », `type(v(x), agnelet)` : contradictoire sans l'option, établi avec). Compte sur le banc (sorties existantes, 81 documents) : 0 montée,
+2 descentes (`conditionnel` vers `non_certifie`, B018 31A35 et B046 44A5, hors étalon) sur 12 908 codes communs. Ce
+zéro est sans garantie générale : le banc n'a presque aucun code `etabli` ni `contradictoire`. Détail :
+`etudes_s9/E2/RESULTATS.md` § 7.
 
 **E3, iconographie contre texte (Q-R14, X-ic).** 20 épisodes figés sans le banc (12 bibliques, 8 des *Métamorphoses* ;
 rang par nombre d'œuvres Wikidata ; critère d'« épisode » écrit et appliqué notation par notation). Sources : Louis
@@ -378,13 +408,16 @@ futur. Aucun accomplissement présumé d'un nom d'épisode dans l'échantillon. 
 faits par version), passages d'Ovide mal bornés pour 5 épisodes, références anglaises par rang de ligne. Aucun lien avec
 le moteur ; aucune extension avant une mesure d'utilité, dont le protocole reste à écrire.
 
-**Lecteur : analyses cycliques.** Une analyse en dépendances dont les têtes forment un cycle faisait boucler l'ancrage
-v2 (`mondes.pl`) et, ailleurs, le lecteur. Elle est désormais refusée à l'entrée (`jetons/2`) par une erreur de document
-au contexte clos ; le lot continue. Aucune analyse réelle observée n'est cyclique ; une tête absente reste tolérée.
+**Lecteur : analyses cycliques et identifiants en double.** Une analyse en dépendances dont les têtes forment un cycle
+pouvait faire boucler l'ancrage v2 (`mondes.pl`) et, ailleurs, le lecteur (ou déborder la pile) ; beaucoup d'analyses
+cycliques terminaient pourtant (91 sur 150 dans la revue de la PR 74). Elles sont désormais **toutes** refusées à
+l'entrée (`jetons/2`) par une erreur de document au contexte clos ; le lot continue. Une phrase dont deux jetons ont le
+même identifiant est refusée de même (`analyse_jetons_en_double(S, I)`), parce que la tête d'un identifiant n'y est
+plus définie. Le contrôle est linéaire en nombre de jetons. Aucune analyse réelle observée n'est mal formée ; une tête
+absente reste tolérée (sûre en v1 ; la v2, qui ne sert qu'à la comparaison, y échoue ouverte).
 
-**Suite proposée.** Corriger les présomptions d'accomplissement mesurées par E1 (Q-R5 : un nom d'épisode ou une
-hyperonymie d'accomplissement ne fonde pas l'accomplissement d'un événement), avec mesure avant/après sur le même lot ;
-`ancrage/2` et le lot D-p après ; la mesure d'utilité de N avant tout enrichissement.
+**Suite proposée.** `ancrage/2` et le lot D-p, avec la règle V1 de Q-R5 en option désactivée par défaut (mesure
+avant/après sur le même lot) ; la mesure d'utilité de N avant tout enrichissement.
 
 ## 6. Fichiers
 
