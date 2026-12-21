@@ -406,3 +406,12 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 20/12 | Chantier R, jugements E1 et X-ic (2), faits N, contrôle de N | semantic-annotator | Sonnet (frontmatter) | frontmatter | volume de N au-delà de la consigne | `etudes_s9/`, `n_prototype/` |
 | 20/12 | Chantier R, relectures (terminaison ; option E2) | code-reviewer | Sonnet (frontmatter) | frontmatter | aucun bloquant | brouillons `revue-bug/`, `revue-e2/` |
 
+| 20/12 | Banc comparatif, lot 1 : L0, L1a, L1b, univers U-tout | python-engineer | Sonnet (frontmatter ; transcription non consultable) | frontmatter | — | `BANC_COMPARATIF_OUTILS_2112.md` § 1 |
+| 20/12 | Banc comparatif, lot 1 : tests de conformité d'après la spécification | test-engineer | Sonnet (frontmatter) | frontmatter | — | 237 tests, aucun écart |
+| 20/12 | Banc comparatif, lot 3 : moteur sur T-c5, score ordinal, U-K | prolog-engineer | Sonnet (frontmatter) | frontmatter | — | identique à E7 de c5 ; écarts au § 4 |
+| 20/12 | Banc comparatif, lot 3b : instrumentation par étape, script de mesure | prolog-engineer | Sonnet (frontmatter) | frontmatter | — | `docs/MESURE_ETAPES.md` |
+| 20/12 | Banc comparatif, lot 4 : attribution des omissions | prolog-engineer | Sonnet (frontmatter) | frontmatter | — | essai sur 88 omissions de visée |
+| 20/12 | Banc comparatif : revue ciblée de l'instrumentation (moteur) | semantic-auditor | Opus (frontmatter) | frontmatter | — | accepté avec réserves, aucune bloquante |
+| 20/12 | Banc comparatif : revue des outils des lots 3 et 4 | code-reviewer | Sonnet (frontmatter) | frontmatter | — | acceptés avec réserves |
+| 20/12 | Banc comparatif : corrections des réserves ; agrégateur en flux | prolog-engineer (2) | Sonnet (frontmatter) | frontmatter | — | sorties inchangées octet pour octet |
+| 20-21/12 | Banc comparatif, lot 3b : exécution des mesures (2) ; archivage privé et public | data-operator (3) | Haiku (rapports) | frontmatter | arrêt sur dépassement de pile de l'agrégateur, corrigé puis relancé | `BANC_COMPARATIF_OUTILS_2112.md` § 3 |
