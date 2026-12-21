@@ -453,6 +453,8 @@ ligne désignée (95B(HELEN) fr : « Hypsipylé ») entre ainsi dans la suffisan
   `conditions/7` tire de la langue de L' seule (`fidelite:cles_propres/3` reproduit cette lecture sans `autre_langue/3` ni les mots clés
   de l'autre langue : nom de la notation, noms du premier segment du libellé, variantes, mots clés de la langue). Une clé que les deux
   libellés partagent (le nom propre de la notation) n'est donc pas importée : en cas de doute, la règle est prudente (la ligne reste `compilee`).
+  *Lot 1, D2.* `conditions/7` retire de ses listes les compléments de nom de relation (R-C) et les mots clés d'un groupe (R-K) ;
+  `cles_propres/3` appelle les mêmes prédicats de `definitions.pl` (`sans_complements_de_relation/7`, `mots_cles_de_la_langue/4`) : ses clés propres restent celles que `conditions/7` tire de la langue seule.
 - **Mesure.** 39 lignes en passent de `compilee` à `partielle` : les 39 `95B(NOM)` en de type `recit` dont la jumelle fr est désignée et
   `compilee` avant C14 : AEDON (deux), ALCESTIS, AMAZONS, ANDROMACHE, ANTIOPE, ARIADNE, ATALANTE, BYBLIS, CANACE, CASSANDRA, CECROPS'
   DAUGHTERS, CHIONE, COMAETHO, DANAE, DANAIDS, ERIGONE, HECUBA, HELEN, HYPSIPYLE, INO, IPHIGENIA, IPHIS, LAODAMIA, LEUCOTHEA, MARPESSA,

@@ -594,17 +594,29 @@ golden(ce32, '42B541', fr, scene, compilee, [],
        requete('42B541',et([type(v(e_1_3),père),evenement(v(v_1_1),tuer),role(v(v_1_1),patient,v(e_1_3))])),
        requete('42B541',type(v(e_1_3),père))).
 golden(ce33, '11H(FOURTEEN HOLY HELPERS)', en, individu, compilee, [],
-       requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['ACACE','ACHATIUS','BARBARA','BARBE','BLAISE','CATHERINE D\'ALEXANDRIE','CATHERINE OF ALEXANDRIA','CHRISTOPHE','CHRISTOPHER','CYRIACUS OF ROME','CYRIAQUE DE ROME','DENIS','ERASME','ERASMUS','EUSTACE','EUSTACHE','FOURTEEN HOLY HELPERS','GEORGE','GEORGES','GILES','GILLES','GUI','MARGARET','MARGUERITE','PANTALEON','VITUS'])),
-       requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['ACACE','ACHATIUS','BARBARA','BARBE','BLAISE','CATHERINE D\'ALEXANDRIE','CATHERINE OF ALEXANDRIA','CHRISTOPHE','CHRISTOPHER','CYRIACUS OF ROME','CYRIAQUE DE ROME','DENIS','ERASME','ERASMUS','EUSTACE','EUSTACHE','FOURTEEN HOLY HELPERS','GEORGE','GEORGES','GILES','GILLES','GUI','MARGARET','MARGUERITE','PANTALEON','VITUS']))).
+       % LOT 1 (docs/CAMPAGNE_B_LOT1.md v2, § 1, tableau d'exemples + R-K règle 5 : la liste de 11H(FOURTEEN HOLY HELPERS) est « FOURTEEN HOLY HELPERS » seul, en et fr ; § 5, « Tests existants touchés ») : liste d'avant le lot 1, gardée ici pour mémoire :
+       %   requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['ACACE','ACHATIUS','BARBARA','BARBE','BLAISE','CATHERINE D\'ALEXANDRIE','CATHERINE OF ALEXANDRIA','CHRISTOPHE','CHRISTOPHER','CYRIACUS OF ROME','CYRIAQUE DE ROME','DENIS','ERASME','ERASMUS','EUSTACE','EUSTACHE','FOURTEEN HOLY HELPERS','GEORGE','GEORGES','GILES','GILLES','GUI','MARGARET','MARGUERITE','PANTALEON','VITUS'])),
+       %   requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['ACACE','ACHATIUS','BARBARA','BARBE','BLAISE','CATHERINE D\'ALEXANDRIE','CATHERINE OF ALEXANDRIA','CHRISTOPHE','CHRISTOPHER','CYRIACUS OF ROME','CYRIAQUE DE ROME','DENIS','ERASME','ERASMUS','EUSTACE','EUSTACHE','FOURTEEN HOLY HELPERS','GEORGE','GEORGES','GILES','GILLES','GUI','MARGARET','MARGUERITE','PANTALEON','VITUS']))).
+       requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['FOURTEEN HOLY HELPERS'])),
+       requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['FOURTEEN HOLY HELPERS']))).
 golden(ce34, '11H(FOURTEEN HOLY HELPERS)', fr, individu, compilee, [],
-       requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['ACACE','ACHATIUS','BARBARA','BARBE','BLAISE','CATHERINE D\'ALEXANDRIE','CATHERINE OF ALEXANDRIA','CHRISTOPHE','CHRISTOPHER','CYRIACUS OF ROME','CYRIAQUE DE ROME','DENIS','ERASME','ERASMUS','EUSTACE','EUSTACHE','FOURTEEN HOLY HELPERS','GEORGE','GEORGES','GILES','GILLES','GUI','MARGARET','MARGUERITE','PANTALEON','VITUS'])),
-       requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['ACACE','ACHATIUS','BARBARA','BARBE','BLAISE','CATHERINE D\'ALEXANDRIE','CATHERINE OF ALEXANDRIA','CHRISTOPHE','CHRISTOPHER','CYRIACUS OF ROME','CYRIAQUE DE ROME','DENIS','ERASME','ERASMUS','EUSTACE','EUSTACHE','FOURTEEN HOLY HELPERS','GEORGE','GEORGES','GILES','GILLES','GUI','MARGARET','MARGUERITE','PANTALEON','VITUS']))).
+       % LOT 1 (docs/CAMPAGNE_B_LOT1.md v2, § 1, tableau d'exemples + R-K règle 5 : la liste de 11H(FOURTEEN HOLY HELPERS) est « FOURTEEN HOLY HELPERS » seul, en et fr ; § 5, « Tests existants touchés ») : liste d'avant le lot 1, gardée ici pour mémoire :
+       %   requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['ACACE','ACHATIUS','BARBARA','BARBE','BLAISE','CATHERINE D\'ALEXANDRIE','CATHERINE OF ALEXANDRIA','CHRISTOPHE','CHRISTOPHER','CYRIACUS OF ROME','CYRIAQUE DE ROME','DENIS','ERASME','ERASMUS','EUSTACE','EUSTACHE','FOURTEEN HOLY HELPERS','GEORGE','GEORGES','GILES','GILLES','GUI','MARGARET','MARGUERITE','PANTALEON','VITUS'])),
+       %   requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['ACACE','ACHATIUS','BARBARA','BARBE','BLAISE','CATHERINE D\'ALEXANDRIE','CATHERINE OF ALEXANDRIA','CHRISTOPHE','CHRISTOPHER','CYRIACUS OF ROME','CYRIAQUE DE ROME','DENIS','ERASME','ERASMUS','EUSTACE','EUSTACHE','FOURTEEN HOLY HELPERS','GEORGE','GEORGES','GILES','GILLES','GUI','MARGARET','MARGUERITE','PANTALEON','VITUS']))).
+       requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['FOURTEEN HOLY HELPERS'])),
+       requete('11H(FOURTEEN HOLY HELPERS)',nom(v(p),['FOURTEEN HOLY HELPERS']))).
 golden(ce35, '98B(SEVEN SAGES)', en, individu, compilee, [],
-       requete('98B(SEVEN SAGES)',nom(v(p),['GREECE','SEPT SAGES DE GRECE','SEVEN SAGES'])),
-       requete('98B(SEVEN SAGES)',nom(v(p),['GREECE','SEPT SAGES DE GRECE','SEVEN SAGES']))).
+       % LOT 1 (docs/CAMPAGNE_B_LOT1.md v2, § 1 R-C règles 1 et 2 + § 5 « Tests existants touchés » : « seven sages of Greece » : GREECE est le complément du nom de relation « sages » et n'est pas un nom de SEVEN SAGES) : liste d'avant le lot 1, gardée ici pour mémoire :
+       %   requete('98B(SEVEN SAGES)',nom(v(p),['GREECE','SEPT SAGES DE GRECE','SEVEN SAGES'])),
+       %   requete('98B(SEVEN SAGES)',nom(v(p),['GREECE','SEPT SAGES DE GRECE','SEVEN SAGES']))).
+       requete('98B(SEVEN SAGES)',nom(v(p),['SEPT SAGES DE GRECE','SEVEN SAGES'])),
+       requete('98B(SEVEN SAGES)',nom(v(p),['SEPT SAGES DE GRECE','SEVEN SAGES']))).
 golden(ce36, '98B(SEVEN SAGES)', fr, individu, compilee, [],
-       requete('98B(SEVEN SAGES)',nom(v(p),['GREECE','SEPT SAGES DE GRECE','SEVEN SAGES'])),
-       requete('98B(SEVEN SAGES)',nom(v(p),['GREECE','SEPT SAGES DE GRECE','SEVEN SAGES']))).
+       % LOT 1 (docs/CAMPAGNE_B_LOT1.md v2, § 1 R-C règles 1 et 2 + § 5 « Tests existants touchés » : « seven sages of Greece » : GREECE est le complément du nom de relation « sages » et n'est pas un nom de SEVEN SAGES) : liste d'avant le lot 1, gardée ici pour mémoire :
+       %   requete('98B(SEVEN SAGES)',nom(v(p),['GREECE','SEPT SAGES DE GRECE','SEVEN SAGES'])),
+       %   requete('98B(SEVEN SAGES)',nom(v(p),['GREECE','SEPT SAGES DE GRECE','SEVEN SAGES']))).
+       requete('98B(SEVEN SAGES)',nom(v(p),['SEPT SAGES DE GRECE','SEVEN SAGES'])),
+       requete('98B(SEVEN SAGES)',nom(v(p),['SEPT SAGES DE GRECE','SEVEN SAGES']))).
 golden(ce37, '31A4191', en, classe, compilee, [],
        requete('31A4191',et([type(v(e_1_1),person),type(v(e_1_5),arm),relation(v(e_1_1),with,v(e_1_5))])),
        requete('31A4191',et([type(v(e_1_1),person),type(v(e_1_5),arm)]))).
@@ -815,8 +827,12 @@ apres(ce30, partielle, coordination).                                           
 apres(ce31, partielle, coordination).                                                % R4 : l'autre langue (cup and saucer)
 apres(ce32, partielle, possessif([son])).                                            % C10 : « tuer son père » : le role(patient) rattache le père à l'événement, pas au possesseur (§ 6.1)
 apres(ce32b, partielle, possessif([ses])).                                           % C10 : individu 11H(BERNARD)41 fr « ses moines » : le possesseur n'a pas de variable (§ 6.1)
-apres(ce33, partielle, groupe).                                                      % C11
-apres(ce34, partielle, groupe).
+% LOT 1 (docs/CAMPAGNE_B_LOT1.md v2, § 5 « Tests existants touchés » : « FOURTEEN HOLY HELPERS : partielle -> compilee, effet voulu de R-K ») ; ancien attendu :
+%   apres(ce33, partielle, groupe).                                                      % C11
+apres(ce33, compilee, aucun).                                                          % R-K : la liste n'a plus que le nom du groupe : une seule personne, pas d'union (C11 ne s'applique plus)
+% LOT 1 (docs/CAMPAGNE_B_LOT1.md v2, § 5 « Tests existants touchés » : « FOURTEEN HOLY HELPERS : partielle -> compilee, effet voulu de R-K ») ; ancien attendu :
+%   apres(ce34, partielle, groupe).
+apres(ce34, compilee, aucun).                                                          % R-K : la liste n'a plus que le nom du groupe : une seule personne, pas d'union (C11 ne s'applique plus)
 apres(ce35, partielle, groupe).
 apres(ce36, partielle, groupe).
 apres(ce37, partielle, mot_non_couvert([only, one])).                                % C12 : only, one
