@@ -485,3 +485,73 @@ test(le_validateur_accepte_une_ligne_sans_lecture_avec_le_reglage) :-    % un do
                        ( catch(delete_file(E), _, true), catch(delete_file(S), _, true), atom_concat(S, '.manifeste.json', M), catch(delete_file(M), _, true) )).
 
 :- end_tests(e2_commande).
+
+% --- B2 du validateur : appliquee vaut vrai si et seulement si l'ancrage est par construction ---------------------------------------------
+% Spécification : docs/INTEGRATION_NOYAU.md, « Sémantique d'appliquee » (true : lecture.ancrage = "par_construction" ; false : le genre requiert déjà l'ancrage, soit
+% cartel, notice, savant, inconnu en mode strict). Constat 4 de la revue de la PR 75 : appliquee faux avec par_construction (genres description et inconnu non strict)
+% était accepté. Chaque cas part d'une ligne réelle de la commande, valide, et la modifie d'un seul champ.
+:- begin_tests(e2_validateur_b2, [condition(groupe_voulu(e2_validateur_b2))]).
+
+ligne_reelle(Genre, Strict, L) :-
+    Args0 = ['--texte', 'Saint Pierre fut crucifié à Rome.', '--genre', Genre, '--langue', fr, '--experience', passe_narratif],
+    (   Strict == true -> append(Args0, ['--strict'], Args) ; Args = Args0 ),
+    commande(Args, [L]), L.erreur == null, protocole:valider_sortie(L, []).
+avec_appliquee(L, V, L1) :- L1 = L.put(lecture, L.lecture.put(experience, L.lecture.experience.put(appliquee, V))).
+
+% la ligne réelle est acceptée telle quelle ; la même ligne avec appliquee inversé est refusée (un seul champ change)
+accepte_et_refuse_l_inverse(Genre, Strict, Ancrage, Appliquee) :-
+    ligne_reelle(Genre, Strict, L),
+    L.lecture.ancrage == Ancrage, L.lecture.experience.appliquee == Appliquee,
+    protocole:valider_sortie(L, []),
+    ( Appliquee == true -> Inverse = false ; Inverse = true ),
+    avec_appliquee(L, Inverse, L1),
+    protocole:valider_sortie(L1, Es), Es \== [].
+
+test(description_par_construction_appliquee_vrai_accepte_faux_refuse) :-
+    accepte_et_refuse_l_inverse(description, false, "par_construction", true).
+test(inconnu_non_strict_par_construction_appliquee_vrai_accepte_faux_refuse) :-
+    accepte_et_refuse_l_inverse(inconnu, false, "par_construction", true).
+test(cartel_requis_appliquee_faux_accepte_vrai_refuse) :-
+    accepte_et_refuse_l_inverse(cartel, false, "requis", false).
+test(notice_requis_appliquee_faux_accepte_vrai_refuse) :-
+    accepte_et_refuse_l_inverse(notice, false, "requis", false).
+test(savant_requis_appliquee_faux_accepte_vrai_refuse) :-
+    accepte_et_refuse_l_inverse(savant, false, "requis", false).
+test(inconnu_strict_requis_appliquee_faux_accepte_vrai_refuse) :-
+    accepte_et_refuse_l_inverse(inconnu, true, "requis", false).
+test(le_refus_de_appliquee_faux_n_ecarte_pas_le_reste_de_la_ligne) :-   % cas limite : seul le champ appliquee est en cause (appliquee vrai remis, la ligne redevient valide)
+    ligne_reelle(description, false, L),
+    avec_appliquee(L, false, L1), protocole:valider_sortie(L1, Es1), Es1 \== [],
+    avec_appliquee(L1, true, L2), protocole:valider_sortie(L2, []).
+
+:- end_tests(e2_validateur_b2).
+
+% La même matrice sans analyseur ni base (ligne construite à la main, contrôle de lecture c_lecture/4 du validateur) : elle tourne partout, y compris hors CI.
+:- begin_tests(e2_validateur_b2_sans_analyseur).
+
+ligne_main(Reglage, Lec, D) :-
+    Rg0 = _{refonte: false},
+    (   Reglage == oui -> Rg = Rg0.put(experience, "passe_narratif") ; Rg = Rg0 ),
+    D = _{erreur: null, raisonneur: "noyau", versions: _{reglages: Rg}, lecture: Lec}.
+lecture_main(Genre, Ancrage, Strict, Appliquee, L) :-
+    L0 = _{genre: Genre, ancrage: Ancrage, strict: Strict, marqueurs_sans_portee: 0},
+    L = L0.put(experience, _{nom: "passe_narratif", appliquee: Appliquee}).
+verdict(Genre, Ancrage, Strict, Appliquee, Es) :-
+    lecture_main(Genre, Ancrage, Strict, Appliquee, L), ligne_main(oui, L, D),
+    findall(M, protocole:c_lecture(D, lecture, L, erreur(_, M)), Es).
+
+test(appliquee_vrai_par_construction_est_accepte) :-
+    forall(member(G-S, ["description"-false, "inconnu"-false]), verdict(G, "par_construction", S, true, [])).
+test(appliquee_faux_requis_est_accepte) :-
+    forall(member(G-S, ["cartel"-false, "notice"-false, "savant"-false, "inconnu"-true]), verdict(G, "requis", S, false, [])).
+test(appliquee_faux_par_construction_est_refuse) :-
+    forall(member(G-S, ["description"-false, "inconnu"-false]),
+           ( verdict(G, "par_construction", S, false, Es), Es \== [] )).
+test(appliquee_vrai_requis_est_refuse) :-
+    forall(member(G-S, ["cartel"-false, "notice"-false, "savant"-false, "inconnu"-true]),
+           ( verdict(G, "requis", S, true, Es), Es \== [] )).
+test(l_ecart_n_est_pas_un_effet_du_reglage) :-          % cas limite : sans le réglage, l'accepté devient refusé, mais pour une autre raison (les deux ensemble)
+    lecture_main("description", "par_construction", false, true, L), ligne_main(non, L, D),
+    findall(M, protocole:c_lecture(D, lecture, L, erreur(_, M)), Es), Es \== [].
+
+:- end_tests(e2_validateur_b2_sans_analyseur).
