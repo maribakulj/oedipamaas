@@ -391,3 +391,12 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 19/12 | campagne B : portée explicite des clôtures, choix des familles, plan de résolution | orchestrateur | Opus 5.5 | — | — | `CAMPAGNE_B_PILOTE.md` § 4 à § 7 |
 | 20/12 | Banc comparatif du codage libre : profil des familles de c5 (E7) | data-operator | Haiku (rapport ; transcription non consultable) | frontmatter | — | `BANC_COMPARATIF_CODAGE_LIBRE.md` § 6.2 ; `etudes_2012/banc_comparatif/` |
 | 20/12 | Banc comparatif du codage libre : licences des lignes de base et travaux antérieurs | researcher | Sonnet (frontmatter ; transcription non consultable) | frontmatter | — | `docs/mesures/ETUDE_LIGNES_DE_BASE_2012.md` |
+| 20/12 | Banc comparatif, lot 1 : L0, L1a, L1b, univers U-tout | python-engineer | Sonnet (frontmatter ; transcription non consultable) | frontmatter | — | `BANC_COMPARATIF_OUTILS_2112.md` § 1 |
+| 20/12 | Banc comparatif, lot 1 : tests de conformité d'après la spécification | test-engineer | Sonnet (frontmatter) | frontmatter | — | 237 tests, aucun écart |
+| 20/12 | Banc comparatif, lot 3 : moteur sur T-c5, score ordinal, U-K | prolog-engineer | Sonnet (frontmatter) | frontmatter | — | identique à E7 de c5 ; écarts au § 4 |
+| 20/12 | Banc comparatif, lot 3b : instrumentation par étape, script de mesure | prolog-engineer | Sonnet (frontmatter) | frontmatter | — | `docs/MESURE_ETAPES.md` |
+| 20/12 | Banc comparatif, lot 4 : attribution des omissions | prolog-engineer | Sonnet (frontmatter) | frontmatter | — | essai sur 88 omissions de visée |
+| 20/12 | Banc comparatif : revue ciblée de l'instrumentation (moteur) | semantic-auditor | Opus (frontmatter) | frontmatter | — | accepté avec réserves, aucune bloquante |
+| 20/12 | Banc comparatif : revue des outils des lots 3 et 4 | code-reviewer | Sonnet (frontmatter) | frontmatter | — | acceptés avec réserves |
+| 20/12 | Banc comparatif : corrections des réserves ; agrégateur en flux | prolog-engineer (2) | Sonnet (frontmatter) | frontmatter | — | sorties inchangées octet pour octet |
+| 20-21/12 | Banc comparatif, lot 3b : exécution des mesures (2) ; archivage privé et public | data-operator (3) | Haiku (rapports) | frontmatter | arrêt sur dépassement de pile de l'agrégateur, corrigé puis relancé | `BANC_COMPARATIF_OUTILS_2112.md` § 3 |
