@@ -359,7 +359,10 @@ les pertes dépendent surtout des traits morphologiques de l'analyseur. L'option
 défaut demanderait un jugement des retraits et une décision. Limite (revue de la PR 74, B3) : « aucun ajouté »
 vaut pour les portées ; au niveau des statuts du noyau, l'option peut faire monter un statut par la non-monotonie de la
 négation (une assertion niée qui cesse d'être `represente` ne réfute plus : « Un agnelet dort. Le berger partit sans
-agneau. », `type(v(x), agnelet)` : contradictoire sans l'option, établi avec). Compte : voir mesure E2.
+agneau. », `type(v(x), agnelet)` : contradictoire sans l'option, établi avec). Compte sur le banc (sorties existantes, 81 documents) : 0 montée,
+2 descentes (`conditionnel` vers `non_certifie`, B018 31A35 et B046 44A5, hors étalon) sur 12 908 codes communs. Ce
+zéro est sans garantie générale : le banc n'a presque aucun code `etabli` ni `contradictoire`. Détail :
+`etudes_s9/E2/RESULTATS.md` § 7.
 
 **E3, iconographie contre texte (Q-R14, X-ic).** 20 épisodes figés sans le banc (12 bibliques, 8 des *Métamorphoses* ;
 rang par nombre d'œuvres Wikidata ; critère d'« épisode » écrit et appliqué notation par notation). Sources : Louis
