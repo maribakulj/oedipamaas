@@ -29,6 +29,10 @@
          D4 : si une forme reste après le retrait de la parenthèse et qu'elle désigne (étapes 2 à 4) des notations dont AUCUNE n'est égale,
          ancêtre ou descendante d'une notation de la référence, il n'y a pas de declare : ambigu sur l'union des notations, fondement
          [reference(R), ...]. Forme restante vide, non désignante ou compatible : la référence l'emporte.
+         D17 : quand la forme entière ne désigne rien par les étapes 2 et 3, chaque SEGMENT-PERSONNAGE (un segment de l'étape 4, suivi d'un
+         complément, que l'étape 2 reconnaît comme nom de personnage) est confronté à la référence comme une forme désignante, avec la
+         désignation que l'étape 2 donne à ce segment, bien que l'étape 4 n'en tire rien (D13) : « Helena by Rossetti (Gn 22) » a le statut
+         de « Helena (Gn 22) ». Un segment-personnage ne désigne toujours rien hors de cette confrontation.
       2. le PERSONNAGE (D1, D2) : la forme normalisée est un nom de personnage de la table : la clé d'une notation 11H(CLE) / 11HH(CLE)
          (comparée pliée : accents ôtés, préfixe saint / sainte / st / st. / ste retiré de la déclaration), ou un libellé L1 / L2 d'une telle
          notation (la notation de personnage elle-même). Seules des notations de personnage sont retenues, jamais un épisode ni une scène qui
@@ -92,9 +96,14 @@ statut_de(d(Fond, Ns, Prov), Statut, Ns, Prov) :-
 
 % la désignation par la forme (étapes 2 à 4)
 par_forme(Langue, Forme, FormeCasse, D) :-
-    (   par_personnage(Langue, Forme, D0) -> D = D0
-    ;   par_egalite(Langue, Forme, D0) -> D = D0
+    (   par_forme_entiere(Langue, Forme, D0) -> D = D0
     ;   par_prefixe(Langue, Forme, FormeCasse, D)
+    ).
+
+% étapes 2 et 3 : la forme entière
+par_forme_entiere(Langue, Forme, D) :-
+    (   par_personnage(Langue, Forme, D0) -> D = D0
+    ;   par_egalite(Langue, Forme, D)
     ).
 
 % --- 1. la référence ---------------------------------------------------------------------------------------------------------------
@@ -110,19 +119,38 @@ par_reference(Refs, d([reference(R)], Ns, Prov)) :-
 % D4 : la forme restante, quand elle désigne quelque chose, est-elle compatible avec la référence ?
 %   compatible : une notation de la forme est égale, ancêtre ou descendante d'une notation de la référence : la référence l'emporte ;
 %   sinon (aucune ne l'est) : ambigu sur l'union, aucun declare. Une référence nue (D3, `sujet`) n'a pas de forme restante.
+%   D17 : les désignations confrontées sont celle de la forme et celles de ses segments-personnages ; il suffit qu'UNE soit incompatible
+%   pour qu'il n'y ait pas de declare ; l'union est alors celle de la référence et de TOUTES ces désignations (D4 : toutes gardées).
 concilier(_, _, _, true, DR, DR) :- !.
 concilier(_, "", _, _, DR, DR) :- !.
 concilier(Langue, Forme, FormeCasse, false, DR, D) :-
-    (   par_forme(Langue, Forme, FormeCasse, DF)
-    ->  DR = d(FondR, NsR, ProvR), DF = d(FondF, NsF, ProvF),
-        (   member(A, NsR), member(B, NsF), notations_liees(A, B) -> D = DR
-        ;   append(FondR, FondF, Fond0), sort(Fond0, Fond),
-            append(NsR, NsF, Ns0), sort(Ns0, Ns),
-            append(ProvR, ProvF, Prov0), sort(Prov0, Prov),
-            D = d(Fond, Ns, Prov)
-        )
+    designations_a_confronter(Langue, Forme, FormeCasse, DFs),
+    DR = d(_, NsR, _),
+    (   member(d(_, NsF, _), DFs), \+ compatibles(NsR, NsF)
+    ->  unir([DR|DFs], D)
     ;   D = DR
     ).
+
+% designations_a_confronter(+Langue, +Forme, +FormeCasse, -Ds) : les désignations de la forme restante (étapes 2 à 4, la première qui désigne)
+% et, quand les étapes 2 et 3 ne désignent pas la forme entière, celles de ses segments-personnages (D17). [] : la forme ne désigne rien.
+designations_a_confronter(Langue, Forme, FormeCasse, Ds) :-
+    (   par_forme_entiere(Langue, Forme, D0)
+    ->  Ds = [D0]
+    ;   findall(DS, par_segment_personnage(Langue, Forme, FormeCasse, DS), Segments),
+        (   par_prefixe(Langue, Forme, FormeCasse, DP) -> Ds = [DP|Segments] ; Ds = Segments )
+    ).
+
+% D17 : un segment suivi d'un complément, reconnu comme nom de personnage : sa désignation est celle de l'étape 2 pour ce segment
+par_segment_personnage(Langue, Forme, FormeCasse, D) :-
+    segment_avant_complement(Forme, FormeCasse, Segment),
+    par_personnage(Langue, Segment, D).
+
+compatibles(NsA, NsB) :- member(A, NsA), member(B, NsB), notations_liees(A, B), !.
+
+unir(Ds, d(Fond, Ns, Prov)) :-
+    findall(F, ( member(d(Fs, _, _), Ds), member(F, Fs) ), Fond0), sort(Fond0, Fond),
+    findall(N, ( member(d(_, Ns0, _), Ds), member(N, Ns0) ), Ns1), sort(Ns1, Ns),
+    findall(P, ( member(d(_, _, Ps), Ds), member(P, Ps) ), Prov0), sort(Prov0, Prov).
 
 notations_liees(A, B) :- ( A == B ; notation_ancetre(A, B) ; notation_ancetre(B, A) ), !.
 
@@ -173,15 +201,20 @@ langue_admise(L, L).
 % --- 4. prefixe_de_titre ---------------------------------------------------------------------------------------------------------------
 par_prefixe(Langue, Forme, FormeCasse, d([designation_partielle(prefixe_de_titre)], Ns, Prov)) :-
     findall(E,
-            ( sub_string(Forme, P, 1, _, C), memberchk(C, [" ", ","]), P > 0,
-              sub_string(Forme, 0, P, _, Libelle),
-              sub_string(FormeCasse, P, _, 0, Reste),
-              complement(Reste),
+            ( segment_avant_complement(Forme, FormeCasse, Libelle),
               \+ par_personnage(Langue, Libelle, _),            % D13 : un segment reconnu comme nom de personnage n'est jamais candidat
               entrees_non_personnages(Langue, Libelle, Es), member(E, Es) ),
             Es0),
     Es0 \== [],
     sort(Es0, Prov), notations_de(Prov, Ns).
+
+% segment_avant_complement(+Forme, +FormeCasse, -Segment) : les segments qui finissent à une espace ou une virgule et dont le reste est un
+% complément (étape 4 et D17 : la même découpe ; aucune sous-chaîne libre)
+segment_avant_complement(Forme, FormeCasse, Segment) :-
+    sub_string(Forme, P, 1, _, C), memberchk(C, [" ", ","]), P > 0,
+    sub_string(Forme, 0, P, _, Segment),
+    sub_string(FormeCasse, P, _, 0, Reste),
+    complement(Reste).
 
 % complement(+Reste) : « , par Abraham », « à Rome », « by Rembrandt van Rijn » : un connecteur, puis un nom propre (majuscules)
 complement(Reste) :-
