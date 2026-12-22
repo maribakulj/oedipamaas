@@ -38,6 +38,8 @@ la base (jamais dans le dépôt de code : les données vont sous `/home/user/don
     11H/11HH (saints) ; forme `libelle(Langue, Chaine, Notation)` ;
   - (L2) un extrait **figé** de Wikidata (CC0) : les éléments munis d'une notation Iconclass (P1257) dans ces
     divisions, avec leurs libellés et alias fr et en ; date et requête écrites dans le manifeste.
+  - (L1v, facultative ; § 7 ter, D18) la ressource déclarée des variantes de nom attestées par Iconclass ; sans elle, la
+    table ne change pas ;
 - **Liste d'exclusion** des libellés défectueux, tirée du registre des défauts de ressource (`defauts_ressource`) :
   un libellé exclu n'entre pas dans la table ; la liste a une empreinte.
 - La table **ne se construit jamais en lisant un banc** ni un texte de mesure.
@@ -83,7 +85,8 @@ Une ligne JSONL par document, schéma fermé, validée avant écriture (comme la
  "designations": [{"id": "<document>/sujet/<n>", "declaration": "titre"|"titre_texte"|"sujet",
                    "chaine": <la déclaration telle quelle>, "forme_normalisee": <chaîne>,
                    "statut": <terme du § 5 sérialisé>, "notations": [<notation>...],
-                   "provenance": [{"source": "iconclass"|"wikidata", "id": <notation ou QID>, "langue": ..,
+                   "provenance": [{"source": "iconclass"|"wikidata"|"iconclass_variante",
+                                  "id": <notation, QID ou ligne de L1v>, "langue": ..,
                                    "libelle": <chaîne de la table>}...],
                    "regles": [<règles de normalisation appliquées>]}],
  "versions": {"table": <empreinte>, "exclusions": <empreinte>, "regles": <empreinte du code>}}
@@ -188,6 +191,58 @@ table v2 est gardée telle quelle.
   (D1, D2) reconnaît, même si D13 n'en tire aucune désignation d'épisode ; sa désignation est celle que cette étape donne
   au segment. « Helena by Rossetti (Gn 22) » a ainsi le statut, les notations et la provenance de « Helena (Gn 22) ».
   Hors de la confrontation, D13 est inchangé. La règle ne peut que faire descendre un statut.
+- **D18 (orchestrateur, 22/12 ; spécification SPEC_CORRECTION_L1V v0.5, amendements de la revue, précisions du
+  § 3 ter et adjudications du § 3 quater). Variantes de nom attestées par Iconclass (L1v).**
+  - **Défaut corrigé.** Les variantes qu'un libellé Iconclass donne entre parenthèses (« Vaast ou Vedastus (Vedast, Waast,
+    Gast) ») ne désignaient rien seules.
+  - **Source.** Une ressource versionnée, figée et revue (`variantes_iconclass_v0_1.tsv`, hors dépôt), jamais une règle
+    d'extraction des parenthèses. Colonnes : `notation`, `langue`, `forme`, `libelle_source`, `classe` (V seulement),
+    `fondement`, `version_iconclass` (`iconclass/data@<commit>`). Elle entre dans la construction par
+    `--variantes-l1v FICHIER` ; le manifeste de table publie son chemin, son sha256, sa version et les comptes. Fichier
+    absent, mal formé (en-tête, champ vide, langue hors fr/en, classe autre que V, forme vide après normalisation, deux lignes
+    de même notation, langue et forme normalisée quel que soit le libellé source, aucune ligne) ou d'une autre version que L1 (commit inconnu compris) : erreur, rien n'est écrit. Une notation
+    absente de L1, ou un couple notation × langue du registre des défauts : la ligne est comptée, listée au manifeste et
+    ignorée. Sans l'option, la table, son manifeste et les désignations sont ceux d'avant.
+  - **Règle.** À l'étape de l'égalité (§ 9, « Ordre de décision »), la forme normalisée de la déclaration (§ 4) égale la
+    forme normalisée d'une variante de la langue du document : la notation est candidate, au même titre qu'un libellé de L1
+    ou de L2.
+  - **Plafond.** Une désignation qui repose sur L1v vaut au plus `designe_sous_hypothese(usage_conventionnel)` : jamais
+    `declare`, jamais un statut plus fort qu'un alias L2.
+  - **Union.** Les notations candidates d'une forme sont l'union de celles de L1, L2 et L1v, provenances distinctes ;
+    plusieurs : `ambigu`. Une variante égale au libellé L1 entier d'une autre notation donne `ambigu` sur les deux.
+  - **Pas de montée par L1v (§ 3 ter).** La désignation des étapes 2 à 4 (`prefixe_de_titre` compris) est établie sans
+    L1v ; L1v s'y ajoute ensuite. Si elle apporte une notation nouvelle : `ambigu` sur l'union, fondements réunis (par
+    exemple `nom_seul` et `usage_conventionnel`, valide par D12 ; ou `prefixe_de_titre` et `usage_conventionnel`). Si
+    elle ne vise que des notations déjà désignées, elle n'ajoute que sa provenance : statut et notations sont inchangés,
+    et une désignation partielle ne devient jamais `usage_conventionnel`. L1v ne désigne seule qu'une forme que les
+    étapes 2 à 4 ne désignent pas.
+  - **Personnages.** L1v n'est jamais une clé de personnage : elle ne déclenche ni D1, ni D2, ni `nom_seul`. Quand
+    l'étape « personnage » désigne la notation de la variante parce que la forme égale sa clé, la désignation est
+    inchangée, provenance comprise. Quand elle la désigne par un libellé ou un alias (`usage_conventionnel`), la
+    provenance L1v s'ajoute, comme à l'étape de l'égalité. Quand la variante apporte une autre notation : union.
+  - **Étape 4.** L1v n'est pas un libellé de `prefixe_de_titre` : une variante suivie d'un complément ne désigne rien hors
+    de la confrontation avec une référence.
+  - **Provenance.** `e(iconclass_variante, Ligne, Langue, Forme, Notation)` ; `Ligne` est le numéro de ligne du fichier
+    L1v (l'en-tête est la ligne 1), `Forme` la variante telle qu'écrite. Dans la sortie : `source` `iconclass_variante`,
+    `id` le numéro de ligne, `libelle` la forme.
+  - **Confrontation D4 et D17.** La désignation par L1v est confrontée à la référence, à part des autres désignations, et
+    seulement pour conduire à `ambigu`. Une notation incompatible ne compte que si L1v l'APPORTE, c'est-à-dire si elle est
+    absente des désignations confrontées sans L1v (§ 3 quater) : une seule suffit, même si d'autres notations de l'union
+    sont compatibles. Le résultat est alors `ambigu` sur l'union de la référence, des désignations confrontées et des
+    désignations L1v ; le fondement réunit les leurs : `usage_conventionnel` et `reference(R)`, et aussi, selon les
+    désignations confrontées, `designation_partielle(prefixe_de_titre)` ou `designation_partielle(nom_seul)`. Une variante
+    qui ne vise que des notations déjà présentes sans L1v ne change pas le statut : le statut ne dépend que des notations,
+    jamais de la seule présence d'une provenance L1v. Quand la référence l'emporte et que L1v n'apporte aucune notation
+    incompatible, la sortie est inchangée, provenance comprise ; quand il y a déjà conflit, la règle « pas de montée »
+    s'applique (notation nouvelle : union ; sinon provenance seule). L1v ne rachète jamais une désignation incompatible. Un
+    segment égal à une variante, suivi d'un complément, compte comme un segment-personnage : « Waast by Rubens (Gn 22) » a
+    le statut de « Waast (Gn 22) ».
+  - **Chargement refusé.** Après l'échec du chargement d'une table, aucune variante de cette table, ni d'une table
+    antérieure, ne reste active. La règle ne porte que sur les variantes : après une erreur détectée avant la lecture de la
+    table (fichier, manifeste, empreinte), les autres faits d'une table antérieure restent chargés, sans ses variantes.
+  - **Limite de la sortie.** Une entrée de provenance `iconclass_variante` ne porte pas la notation visée (`id` est le
+    numéro de ligne ; le schéma n'est pas changé). Dans un `ambigu`, on ne rattache la variante à sa notation qu'avec la
+    ressource L1v, dont le manifeste de table publie le sha256. Les entrées `wikidata` ont la même limite.
 - **Reste noté, non corrigé (R3).** `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre
   (« … by Night »). La désignation reste sous hypothèse ; le point sera mesuré avant d'être changé.
 
@@ -218,7 +273,7 @@ Code : `oedipamaas/sujets/` (Prolog ; un processus distinct de la commande de fi
 | fichier | rôle |
 |---|---|
 | `commande_sujets.pl` | `swipl oedipamaas/sujets/commande_sujets.pl --entree E.jsonl --sortie S --table DOSSIER` : écrit `S` et `S.manifeste.json` (le chemin donné plus `.manifeste.json`) ; code 2 si l'entrée est fautive, la table absente ou incohérente, une ligne non conforme (rien n'est alors écrit à la place de `S`), ou si `S`, `S.manifeste.json` (ou leurs fichiers `.partiel`) est le fichier d'une entrée, la table comprise (D8) |
-| `construire_table.pl` | `--sortie DOSSIER --extrait-l2 F.jsonl [--iconclass DOSSIER] [--commit-iconclass SHA] [--date-extrait D] [--requete-extrait F] [--classes-oeuvre F.json] [--classes-sujet F.json] [--defauts defauts_ressource.pl]` (`--wikidata` est un synonyme de `--extrait-l2`) : l'extrait porte `qid`, `notation`, `langue`, `libelle`, `type` et, facultativement, `classes` (QID P31) ; écrit `table_sujets.pl` et `table_sujets.manifeste.json` (DOSSIER sous `/home/user/donnees/`, refusé s'il est dans le dépôt ; code 2 si une sortie est un des fichiers d'entrée, D8 ; `--classes-sujet` : D14, voir « L2 ») |
+| `construire_table.pl` | `--sortie DOSSIER --extrait-l2 F.jsonl [--iconclass DOSSIER] [--commit-iconclass SHA] [--date-extrait D] [--requete-extrait F] [--classes-oeuvre F.json] [--classes-sujet F.json] [--defauts defauts_ressource.pl] [--variantes-l1v F.tsv]` (`--wikidata` est un synonyme de `--extrait-l2`) : l'extrait porte `qid`, `notation`, `langue`, `libelle`, `type` et, facultativement, `classes` (QID P31) ; écrit `table_sujets.pl` et `table_sujets.manifeste.json` (DOSSIER sous `/home/user/donnees/`, refusé s'il est dans le dépôt ; code 2 si une sortie est un des fichiers d'entrée, D8 ; `--classes-sujet` : D14, voir « L2 » ; `--variantes-l1v` : D18) |
 | `correspondances.pl` | `--figure F.jsonl --sujets S.jsonl --sortie C` : § 7 ; écrit `C` (une ligne par correspondance : `id_figure`, `id_sujet`, `relation`, `calcul`) et `C.manifeste.json` ; un document d'un seul côté ne donne rien et est listé au manifeste ; deux lots sans aucun document commun, ou une sortie qui est une entrée : code 2, rien n'est écrit (D7, D8) |
 | `normalisation_declaree.pl`, `references.pl`, `references_declarees.pl` | § 4 (chaque règle : exemple et contre-exemple en commentaire et en test) ; la lecture des références et la table déclarée des abréviations (livres bibliques fr/en, Ovide, Métamorphoses) ; le repli des accents et le préfixe de saint, pour la seule comparaison avec les noms de personnage (D2) |
 | `designation.pl`, `table_sujets_lecture.pl`, `entree_sujets.pl`, `schema_sujets.pl`, `canal_sujets.pl` | statuts du § 5, chargement de la table, lecture des déclarations, validateur du schéma fermé (D12 : la contrainte « notations de personnage seulement » ne vaut que pour un fondement réduit à `nom_seul`), lot |
@@ -227,7 +282,7 @@ Code : `oedipamaas/sujets/` (Prolog ; un processus distinct de la commande de fi
 Lectures retenues là où le texte des § 1 à 8 et du § 7 ter laisse un choix (toutes les plus prudentes) :
 
 - **Ordre de décision** (premier qui désigne) : référence ; nom de personnage (D1, D2) ; égalité de forme normalisée avec un libellé L1 ou L2
-  (§ 5) ; `prefixe_de_titre` ; `non_resolu`. La référence est confrontée à la forme restante (D4) : voir « Table des références ».
+  (§ 5) ou une variante L1v (D18) ; `prefixe_de_titre` ; `non_resolu`. La référence est confrontée à la forme restante (D4) : voir « Table des références ».
 - **Personnage** (D1, D2) : une notation `11H(NOM)` ou `11HH(NOM)`. Un nom de personnage est la clé Iconclass (comparée pliée : minuscules,
   accents ôtés des deux côtés, et, du côté de la déclaration, un préfixe initial `saint`, `sainte`, `st`, `st.`, `ste` retiré) ou un libellé
   L1 ou L2 de cette notation elle-même (jamais d'une notation qui la prolonge). Quand la forme est un nom de personnage, seules des notations
@@ -381,3 +436,11 @@ libellé d'Iconclass. L'apport de L2 après exclusion des œuvres est presque nu
   ordre) : corrigé. Le groupe `s1` de l'acceptation garde un angle mort (un `ensure_loaded` d'un fichier sans module
   n'y est pas vu) ; il n'est pas modifié, la nouvelle garde le couvre.
 
+
+### 10 bis. L1v (D18), mesures et limites au 22/12
+
+- **Différentiel.** Sur X-norm v2 (180 titres) et les 28 témoins, la table construite sans l'option est identique à l'octet à la table v4. Avec la ressource réelle (50 variantes), les 208 déclarations sont inchangées : aucune n'est touchée par la ressource. Sur 250 déclarations construites à partir des 50 formes, on compte 98 `non_resolu` → désigné ou `ambigu`, 98 `declare` → `ambigu` (conflit avec la référence) et 54 inchangées, sans aucun changement non admis. Ces déclarations construites ne disent rien de la précision sur des titres réels. Avant toute conclusion sur le gain, il faut un lot ciblé tiré de Wikidata, avec un étalon et un seuil figés avant la mesure.
+- **Asymétrie voulue avec D4.** Sans L1v, D4 teste la compatibilité de la désignation L1/L2 entière : `ambigu` seulement si aucune de ses notations n'est compatible avec la référence. Avec L1v, une seule notation incompatible apportée par une variante suffit pour donner `ambigu`. Cette règle est plus prudente et elle est voulue. Ne pas l'« harmoniser » avec D4 dans le sens qui rendrait `declare` plus facile à obtenir.
+- **Pas d'étape 4 pour L1v.** Une variante suivie d'un complément (« Waast by Rubens ») reste `non_resolu` sans référence, comme un nom de personnage seul (D13). Elle ne compte comme segment que dans la confrontation D17. C'est une perte de rappel acceptée.
+- **Provenance JSON.** Une provenance `iconclass_variante` ne porte pas la notation visée ; il faut la ressource L1v pour la rattacher (comme les entrées Wikidata).
+- Revues : fil R (non bloquante) et revue Opus ciblée de la règle de statut (non bloquante ; un point tranché, option b ; deux points mineurs corrigés).

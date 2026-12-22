@@ -63,6 +63,12 @@ analyser(Texte, Langue, Options, Phrases) :-
           ) ),
         ( delete_file(Entree), ( exists_file(Sortie) -> delete_file(Sortie) ; true ) )),
     conllu_phrases(Txt, Phrases).
+% --immediate : UDPipe lit son entrée paragraphe par paragraphe (un paragraphe finit à une ligne vide) et segmente chacun
+% à part. Sans elle, le segmenteur (un réseau récurrent sur les caractères) lit toute l'entrée d'un bloc : la lecture d'un
+% texte d'un lot dépendait alors des textes voisins (« bras. » lu comme un seul mot, « Redouté » lu comme le verbe
+% redouter), donc de la composition du lot. C'était la cause des 12 textes sur 600 lus autrement entre deux exécutions
+% du même état (docs/REPRODUCTIBILITE_LECTURE.md). Les positions (TokenRange) restent comptées depuis le début de
+% l'entrée ; un texte seul, qui n'a jamais de ligne vide (analyser_lot/4 les retire), est lu comme avant.
 analyser(Texte, Langue, Options, Phrases) :-
     ( memberchk(syntaxe(false), Options) -> Parse = [] ; Parse = ['--parse'] ),
     binaire(B),
@@ -70,7 +76,7 @@ analyser(Texte, Langue, Options, Phrases) :-
     setup_call_cleanup(
         tmp_file_stream(text, Fichier, S0),
         ( set_stream(S0, encoding(utf8)), write(S0, Texte), close(S0),
-          append([['--tokenize', '--tokenizer=ranges', '--tag'], Parse, [M, Fichier]], Args),
+          append([['--immediate', '--tokenize', '--tokenizer=ranges', '--tag'], Parse, [M, Fichier]], Args),
           process_create(B, Args,
                          [stdout(pipe(Out)), stderr(null), process(Pid)]),
           set_stream(Out, encoding(utf8)),
@@ -81,7 +87,8 @@ analyser(Texte, Langue, Options, Phrases) :-
     conllu_phrases(Sortie, Phrases).
 
 % analyser_lot(+Textes, +Langue, -Ls) : un seul appel d'UDPipe (le modèle est chargé une fois) ; les textes sont
-% joints par une ligne vide (fin de paragraphe, donc de phrase) ; une ligne vide à l'intérieur d'un texte devient
+% joints par une ligne vide (fin de paragraphe, donc de phrase ; avec --immediate, chaque texte est segmenté à part :
+% la lecture d'un texte ne dépend pas du lot, tests/plunit/test_lecture_independante.pl) ; une ligne vide à l'intérieur d'un texte devient
 % « espace + saut de ligne » (même longueur : les positions ne bougent pas) ; chaque phrase revient à son texte, ses
 % positions ramenées au début du texte
 analyser_lot(Textes, Langue, Ls) :- analyser_lot(Textes, Langue, [], Ls).

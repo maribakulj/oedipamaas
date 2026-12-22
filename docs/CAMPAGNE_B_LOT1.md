@@ -203,7 +203,8 @@ perd 287 codes, dont 218 expliqués par une clé retirée (pour la plupart des p
 Denis, England pour Edward ; 16 `11H(FOURTEEN HOLY HELPERS)` déclenchés par un membre isolé), et en gagne 74 sans lien
 avec les listes. Aucune référence n'est disponible : ce n'est pas une mesure de justesse. **Bruit d'exécution
 constaté**, indépendant du lot : deux exécutions du même état diffèrent sur 12 textes de 600 (2,0 %) par le choix des
-sens supposés ; cause non étudiée, signalée.
+sens supposés ; cause établie le 22/12 : la lecture d'UDPipe dépendait du lot, corrigée (`docs/REPRODUCTIBILITE_LECTURE.md`) ;
+les 33 textes aux écarts « non attribués » de D2 en relèvent aussi (blocs de composition différente d'un état à l'autre).
 
 **D1b différé.** La revue ciblée a montré que D1b, tel que spécifié aux § 2, § 5 (D-b) et § 7, peut **affaiblir** des
 requêtes de libellés (400 requêtes modifiées, dont 11 restent `compilee` avec `nom` devenu `type`) et créer des

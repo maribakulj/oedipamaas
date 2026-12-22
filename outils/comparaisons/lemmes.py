@@ -4,7 +4,7 @@ Protocole : docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md, § 2.2 (L0 : « même 
 modèles ») et § 2.3 (L1 : requête lemmatisée comme en L0, sans mots vides).
 
 Ce module est indépendant du moteur : il n'importe rien de oedipamaas/. Il appelle le binaire UDPipe 1 (programme
-externe) avec les mêmes options de tokenisation et d'étiquetage que le moteur (« --tokenize --tokenizer=ranges --tag »,
+externe) avec les mêmes options de tokenisation et d'étiquetage que le moteur (« --immediate --tokenize --tokenizer=ranges --tag »,
 sans « --parse » : les lemmes seuls suffisent), et lit la sortie CoNLL-U.
 """
 import bisect
@@ -18,7 +18,7 @@ MODELES = {
     "fr": "french-gsd-ud-2.5-191206.udpipe",
     "en": "english-ewt-ud-2.5-191206.udpipe",
 }
-OPTIONS_UDPIPE = ["--tokenize", "--tokenizer=ranges", "--tag"]
+OPTIONS_UDPIPE = ["--immediate", "--tokenize", "--tokenizer=ranges", "--tag"]   # --immediate : un fragment, un bloc (oedipamaas/socle/udpipe.pl)
 
 # Définition des lemmes de contenu (consigne du lot 1, d'après § 2.2 et § 2.3 du protocole) : UPOS dans cet ensemble.
 UPOS_CONTENU = frozenset({"NOUN", "PROPN", "ADJ", "VERB"})
