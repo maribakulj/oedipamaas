@@ -436,3 +436,11 @@ libellé d'Iconclass. L'apport de L2 après exclusion des œuvres est presque nu
   ordre) : corrigé. Le groupe `s1` de l'acceptation garde un angle mort (un `ensure_loaded` d'un fichier sans module
   n'y est pas vu) ; il n'est pas modifié, la nouvelle garde le couvre.
 
+
+### 10 bis. L1v (D18), mesures et limites au 22/12
+
+- **Différentiel.** Sur X-norm v2 (180 titres) et les 28 témoins, la table construite sans l'option est identique à l'octet à la table v4. Avec la ressource réelle (50 variantes), les 208 déclarations sont inchangées : aucune n'est touchée par la ressource. Sur 250 déclarations construites à partir des 50 formes, on compte 98 `non_resolu` → désigné ou `ambigu`, 98 `declare` → `ambigu` (conflit avec la référence) et 54 inchangées, sans aucun changement non admis. Ces déclarations construites ne disent rien de la précision sur des titres réels. Avant toute conclusion sur le gain, il faut un lot ciblé tiré de Wikidata, avec un étalon et un seuil figés avant la mesure.
+- **Asymétrie voulue avec D4.** Sans L1v, D4 teste la compatibilité de la désignation L1/L2 entière : `ambigu` seulement si aucune de ses notations n'est compatible avec la référence. Avec L1v, une seule notation incompatible apportée par une variante suffit pour donner `ambigu`. Cette règle est plus prudente et elle est voulue. Ne pas l'« harmoniser » avec D4 dans le sens qui rendrait `declare` plus facile à obtenir.
+- **Pas d'étape 4 pour L1v.** Une variante suivie d'un complément (« Waast by Rubens ») reste `non_resolu` sans référence, comme un nom de personnage seul (D13). Elle ne compte comme segment que dans la confrontation D17. C'est une perte de rappel acceptée.
+- **Provenance JSON.** Une provenance `iconclass_variante` ne porte pas la notation visée ; il faut la ressource L1v pour la rattacher (comme les entrées Wikidata).
+- Revues : fil R (non bloquante) et revue Opus ciblée de la règle de statut (non bloquante ; un point tranché, option b ; deux points mineurs corrigés).
