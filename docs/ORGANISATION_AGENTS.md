@@ -430,3 +430,6 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 22/12 | X-ic bis : second classement à l'aveugle | semantic-annotator | Sonnet (rapport) | frontmatter | — | accord 48/59, κ 0,78 |
 | 22/12 | X-ic bis : adjudication des 11 désaccords | semantic-auditor | Opus 5.5 (rapport) | frontmatter | F066 (découpe du renvoi `~`) remonté ; jugement X-ic conservé | `TYPOLOGIE_FINALE.tsv` |
 | 22/12 | point 4 : protocole d'utilité de N, synthèses | orchestrateur | Opus 5.5 | — | — | `utilite_n/PROTOCOLE.md`, CHANTIER_R § 5.1 |
+| 22/12 | point 3 : profilage du noyau, du chargement et du parallélisme, prototypes A/B hors dépôt | prolog-engineer | Sonnet (rapport) | frontmatter | E1 (cache du K), E2 (budget), E3 (délai) remontés | `brouillons/prolog-engineer_profil/ETUDE_PROFIL.md` |
+| 22/12 | point 3 : base et K reconstruits sur a1eb39f0, série de 400 rejouée deux fois | data-operator | Haiku (rapport) | frontmatter | arrêt sur le contrôle de charge avant le bloc parallèle | `banc_comparatif/lot3c/JOURNAL.md` |
+| 22/12 | point 3 : classement des pistes, contrôle machine (inférences par seconde), synthèse | orchestrateur | Opus 5.5 | — | — | `docs/mesures/OPTIMISATION_PISTES_2212.md` |
