@@ -182,6 +182,12 @@ table v2 est gardée telle quelle.
   `acts`, `ac` et les formes françaises restent.
 - **D16 (contre-revue, R-c, R-e).** Le manifeste de table compte les éléments gardés sans P31 ; un échec ne laisse
   aucun fichier `.partiel`.
+- **D17 (orchestrateur, 22/12, application de l'option la plus prudente de la revue 3). Segment-personnage et référence.**
+  Dans la confrontation de D4, un **segment-personnage** compte comme un segment désignant autre chose. C'est un segment
+  suivi d'un complément d'agent ou de lieu au sens du § 4 (la découpe de `prefixe_de_titre`) que l'étape « personnage »
+  (D1, D2) reconnaît, même si D13 n'en tire aucune désignation d'épisode ; sa désignation est celle que cette étape donne
+  au segment. « Helena by Rossetti (Gn 22) » a ainsi le statut, les notations et la provenance de « Helena (Gn 22) ».
+  Hors de la confrontation, D13 est inchangé. La règle ne peut que faire descendre un statut.
 - **Reste noté, non corrigé (R3).** `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre
   (« … by Night »). La désignation reste sous hypothèse ; le point sera mesuré avant d'être changé.
 
@@ -263,6 +269,10 @@ Lectures retenues là où le texte des § 1 à 8 et du § 7 ter laisse un choix 
   et `titre_texte`, seule la parenthèse finale compte. Quand une forme reste après le retrait de la parenthèse et qu'elle désigne quelque chose
   (personnage, égalité, `prefixe_de_titre`), la référence l'emporte si une des notations désignées est égale, ancêtre ou descendante d'une
   notation de la référence ; sinon le statut est `ambigu` sur l'union des notations (D4). Une forme vide ou non désignante laisse le `declare`.
+  D17 : quand ni le nom de personnage ni l'égalité de libellé ne désignent la forme entière, les segments-personnages sont confrontés avec la
+  désignation de `prefixe_de_titre`, s'il y en a une ; une seule désignation incompatible suffit, et l'union garde alors les notations de la
+  référence et de toutes les désignations confrontées. Une forme entière désignée (« Paul à Rome », libellé) n'est pas découpée (ordre de
+  décision ci-dessus).
 - **Statut `ambigu`** (D9) : `ambigu(Liste, Fondement)` ; `Fondement` est la liste triée, sans doublon, de ce qui fonde la désignation :
   `usage_conventionnel` (égalité de libellé), `designation_partielle(Regle)` (`prefixe_de_titre`, `nom_seul`), `reference(R)` (la référence
   lue). Plusieurs éléments quand une référence et un libellé se contredisent (D4). Les règles de normalisation appliquées restent dans le champ
@@ -331,12 +341,43 @@ libellé d'Iconclass. L'apport de L2 après exclusion des œuvres est presque nu
 - Résidu de la règle positive : 5 des 10 éléments L2 gardés sont des œuvres atteintes par des classes que Wikidata
   range sous « occurrence » (fresque, peinture religieuse) ; « Last Supper » désigne ainsi 73D244 (Institution de
   l'Eucharistie) plutôt que 73D24 ; « Flood and Waters Subsiding » donne un `ambigu` dont deux candidats sont faux.
-- Monotonie du statut avec un complément d'agent : « Helena by Rossetti (Gn 22) » donne `declare(reference)` alors que
-  « Helena (Gn 22) » donne `ambigu` (D13 rend « rien » pour le segment, D4 ne voit donc pas de conflit). Option la plus
-  prudente, non appliquée : traiter un segment-personnage comme conflit dans la conciliation.
+- Monotonie du statut avec un complément d'agent (**corrigée le 22/12 par D17 pour un complément unique reconnu**).
+  Avant : « Helena by Rossetti (Gn 22) » donnait `declare(reference)` alors que « Helena (Gn 22) » donne `ambigu`.
+  Mesure (avant / après D17, mêmes tables) :
+  - entrées réelles (X-norm v1 et v2, lot de mesure, 28 témoins, entrées des études E1, E2 et C2 ; tables v1 à v4) :
+    **0 ligne changée**. Aucune ne réunit une référence et un complément après un personnage : ces données ne mesurent
+    pas la règle ;
+  - 7 776 titres construits à partir de la table v4 (243 personnages, références tirées de la table, graine 20261222) :
+    3 400 lignes changées (1 071 de `declare` à `ambigu`, 2 329 `ambigu` à l'union élargie), **0 montée**, aucune notation
+    retirée ; 0 montée sur les paires avec et sans « par Rubens », « by Dante Gabriel Rossetti », « à Rome »,
+    « at Emmaus ».
+- **Monotonie, ce qui reste (non corrigé, à décider).** La propriété « un ajout non désignant ne fait pas monter le
+  statut » n'est pas tenue hors du complément unique du § 4 ; ces cas donnent `declare`, avant comme après D17, là où le
+  titre sans l'ajout donne `ambigu` (table v4, 153 montées sur 485 paires pour chacune des trois formes mesurées) :
+  - compléments empilés (« Helena at Rome by Rossetti (Gn 22) » ; de même sans personnage : « The Tower of Babel at Rome
+    by Doré (Gn 22) ») ;
+  - complément non reconnu (nom propre en minuscules : « by rubens ») ;
+  - ajout qui n'est pas un complément (« Helena, study (Gn 22) », « Helena, 1860 (Gn 22) »). D4 le dit pour toute forme :
+    `declare` admet une forme restante « non désignante ».
+  Revue ciblée de D17 (22/12, non bloquante) : règle strictement soustractive (charge de 23 848 déclarations : 1 124
+  `declare` → `ambigu`, 0 montée, rien de retiré). Elle crée de faux conflits, dans le sens prudent (la bonne notation
+  reste dans l'union) : un lieu qui fait partie de l'épisode (« Saint Paul à Rome (Ac 27-28) », « Saint Paul in Prison
+  (Ac 21) ») ; une casse de titre ou la particule « de » qui font lire le reste comme un complément (« Paul In Rome By
+  Rubens (Ac 27-28) », « Paul In Rome de Rubens »). Options écartées pour l'instant : O1 (suite de compléments après un
+  personnage) seulement après mesure sur des titres réels ; O2, O3 (récursion sur toutes les désignations, tout préfixe
+  reconnu) touchent D4 et seraient une décision ; O4, à formuler, sans urgence : le plus long segment désignant
+  compatible l'emporte sur le segment-personnage.
 - Le validateur relâché par D12 accepte un fondement mixte avec `nom_seul` sans personnage (la commande ne produit pas
   de telles lignes) ; l'ordre des rejets de D14 masque le compte de D5 (la somme reste exacte) ; une erreur d'écriture
   du manifeste après le renommage laisse la sortie sans manifeste (code 2) ; D15 coûte du rappel (« Macbeth (Act 1) »).
 - R3 : `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre.
-- X0 : vérifié localement avec une base de travail ; la CI ne lance pas les tests du canal explicitement.
+- X0 : vérifié localement avec une base de travail. Les fichiers `test_sujets_impl`, `test_sujets_acceptation` et
+  `test_separation_couches` sont lancés par le job bloquant `tests` (`tests/test_plunit.py` prend tous les
+  `tests/plunit/test_*.pl`) ; les tests X0, qui demandent la base et UDPipe, y sont sautés.
+- Séparation des couches (22/12) : `tests/plunit/test_separation_couches.pl` garde la figure, le canal et le prototype
+  narratif N (aucun code ne lit N ; aucun chargement croisé, y compris `ensure_loaded`, `consult` ou `initialization` ;
+  le canal refuse les statuts de la figure et ignore ses champs). Les gardes de `test_sujets_impl` (groupe
+  `separation`) ne voyaient que les prédicats importés (`xref_uses_file/3` appelé avec les arguments dans le mauvais
+  ordre) : corrigé. Le groupe `s1` de l'acceptation garde un angle mort (un `ensure_loaded` d'un fichier sans module
+  n'y est pas vu) ; il n'est pas modifié, la nouvelle garde le couvre.
 
