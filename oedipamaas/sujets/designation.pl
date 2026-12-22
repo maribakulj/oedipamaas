@@ -16,7 +16,8 @@
       Notations   atomes, triés, sans doublon ([] si non_resolu)
       Provenance  [e(Source, Id, Langue, Libelle, Notation), ...] triée, sans doublon : les entrées de la table qui fondent la désignation
                   (Langue ∈ fr | en ; pour une égalité avec la clé d'un personnage : la langue de la déclaration, la source iconclass, la clé
-                  comme libellé ; sans langue de document, une entrée par langue : D2)
+                  comme libellé ; sans langue de document, une entrée par langue : D2 ; pour une variante L1v (D18) :
+                  e(iconclass_variante, Ligne, Langue, Forme, Notation), Ligne = numéro de ligne de la ressource L1v)
       Forme       la forme normalisée de la déclaration (§ 4)
       Regles      les règles de normalisation qui ont changé quelque chose
 
@@ -41,6 +42,13 @@
          personnages seuls. La règle précède l'égalité de libellé.
       3. l'ÉGALITÉ : la forme normalisée égale la forme normalisée d'un libellé de L1 ou de L2 : designe_sous_hypothese(usage_conventionnel) ;
          plusieurs notations : ambigu(Liste, [usage_conventionnel]).
+         D18 (L1v, ressource déclarée des variantes de nom d'Iconclass ; sans elle dans la table, rien ne change) : une variante dont la
+         forme normalisée égale la forme est candidate au même titre qu'un libellé ; les candidats de la forme sont l'union de L1, L2 et L1v,
+         provenances distinctes. L1v n'est jamais une clé de personnage : elle ne déclenche ni D1 ni nom_seul ; quand l'étape 2 désigne,
+         L1v ne s'y ajoute que si elle apporte une notation que l'étape 2 ne désigne pas (union). L1v ne sert pas à l'étape 4. Dans la
+         confrontation de D4 et D17, la désignation par L1v est une désignation À PART (elle ne rachète jamais une autre désignation
+         incompatible : elle ne conduit qu'à ambigu) ; un segment égal à une variante, suivi d'un complément, y compte comme un
+         segment-personnage.
       4. prefixe_de_titre : la déclaration est un libellé (étape 3, jamais un personnage : D13, un segment que l'étape 2 reconnaît comme
          nom de personnage n'est pas candidat, « Helena by Rossetti » ne désigne rien, ni le personnage ni une scène) suivi d'un complément d'agent ou de lieu :
          connecteur (par, by, à, au, aux, at, in, dans) puis un nom propre (mots à majuscule, particules admises : de, du, van...).
@@ -100,11 +108,31 @@ par_forme(Langue, Forme, FormeCasse, D) :-
     ;   par_prefixe(Langue, Forme, FormeCasse, D)
     ).
 
-% étapes 2 et 3 : la forme entière
+% étapes 2 et 3 : la forme entière, L1v comprise (D18). L'étape 2 l'emporte sur l'égalité (D1) ; L1v ne s'y ajoute que par union, et
+% seulement si elle apporte une notation nouvelle (l'étape 2 reste inchangée sinon : L1v n'est pas une clé de personnage)
 par_forme_entiere(Langue, Forme, D) :-
+    (   par_personnage(Langue, Forme, D0)
+    ->  (   par_variante(Langue, Forme, DV), apporte_une_notation(DV, [D0]) -> unir([D0, DV], D) ; D = D0 )
+    ;   findall(DE, ( par_egalite(Langue, Forme, DE) ; par_variante(Langue, Forme, DE) ), DEs),
+        DEs \== [],
+        unir(DEs, D)
+    ).
+
+% étapes 2 et 3 SANS L1v (la désignation d'avant D18, que la confrontation garde telle quelle)
+par_forme_entiere_sans_variante(Langue, Forme, D) :-
     (   par_personnage(Langue, Forme, D0) -> D = D0
     ;   par_egalite(Langue, Forme, D)
     ).
+
+% la forme est-elle une variante L1v (D18) ? fondement : usage_conventionnel, jamais plus fort
+par_variante(Langue, Forme, d([usage_conventionnel], Ns, Prov)) :-
+    findall(E, ( variante_de_forme(Forme, E), E = e(_, _, La, _, _), langue_admise(Langue, La) ), Es0),
+    Es0 \== [],
+    sort(Es0, Prov), notations_de(Prov, Ns).
+
+% la désignation D apporte-t-elle une notation qu'aucune de Ds ne porte ?
+apporte_une_notation(d(_, Ns, _), Ds) :-
+    member(N, Ns), \+ ( member(d(_, Ns0, _), Ds), memberchk(N, Ns0) ), !.
 
 % --- 1. la référence ---------------------------------------------------------------------------------------------------------------
 par_reference(Refs, d([reference(R)], Ns, Prov)) :-
@@ -127,14 +155,40 @@ concilier(Langue, Forme, FormeCasse, false, DR, D) :-
     designations_a_confronter(Langue, Forme, FormeCasse, DFs),
     DR = d(_, NsR, _),
     (   member(d(_, NsF, _), DFs), \+ compatibles(NsR, NsF)
-    ->  unir([DR|DFs], D)
-    ;   D = DR
+    ->  unir([DR|DFs], D0)
+    ;   D0 = DR
+    ),
+    designations_par_variante(Langue, Forme, FormeCasse, DVs),
+    confronter_variantes(DVs, DR, DFs, D0, D).
+
+% D18 : la désignation L1v ne sert qu'à conduire à ambigu. D0 (la conclusion sans L1v) reste telle quelle, sauf si elle est le declare
+% et qu'une désignation L1v est incompatible avec la référence, ou si elle est déjà ambigu et que L1v apporte une notation nouvelle.
+% L1v ne peut donc ni faire monter un statut, ni racheter une désignation incompatible.
+confronter_variantes([], _, _, D, D) :- !.
+confronter_variantes(DVs, DR, DFs, D0, D) :-
+    DR = d(_, NsR, _),
+    (   D0 == DR, member(d(_, NsV, _), DVs), \+ compatibles(NsR, NsV)
+    ->  append([DR|DFs], DVs, Ds), unir(Ds, D)
+    ;   D0 \== DR, member(DV, DVs), apporte_une_notation(DV, [D0])
+    ->  unir([D0|DVs], D)
+    ;   D = D0
     ).
 
-% designations_a_confronter(+Langue, +Forme, +FormeCasse, -Ds) : les désignations de la forme restante (étapes 2 à 4, la première qui désigne)
+% les désignations L1v à confronter : celle de la forme entière ; quand aucune étape 2 ou 3 (L1v comprise) ne la désigne, celles de ses
+% segments suivis d'un complément (D17 : un segment égal à une variante compte comme un segment-personnage)
+designations_par_variante(Langue, Forme, FormeCasse, DVs) :-
+    (   par_variante(Langue, Forme, DV)
+    ->  DVs = [DV]
+    ;   par_forme_entiere_sans_variante(Langue, Forme, _)
+    ->  DVs = []
+    ;   findall(DS, ( segment_avant_complement(Forme, FormeCasse, Segment), par_variante(Langue, Segment, DS) ), DVs)
+    ).
+
+% designations_a_confronter(+Langue, +Forme, +FormeCasse, -Ds) : les désignations de la forme restante SANS L1v (D18 les ajoute à part :
+% designations_par_variante/4) (étapes 2 à 4, la première qui désigne)
 % et, quand les étapes 2 et 3 ne désignent pas la forme entière, celles de ses segments-personnages (D17). [] : la forme ne désigne rien.
 designations_a_confronter(Langue, Forme, FormeCasse, Ds) :-
-    (   par_forme_entiere(Langue, Forme, D0)
+    (   par_forme_entiere_sans_variante(Langue, Forme, D0)
     ->  Ds = [D0]
     ;   findall(DS, par_segment_personnage(Langue, Forme, FormeCasse, DS), Segments),
         (   par_prefixe(Langue, Forme, FormeCasse, DP) -> Ds = [DP|Segments] ; Ds = Segments )

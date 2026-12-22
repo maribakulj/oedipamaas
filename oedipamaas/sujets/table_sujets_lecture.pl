@@ -13,13 +13,17 @@
                                              puis pliée (minuscules, accents ôtés : normalisation_declaree:plier_accents/2) ; Cle : la
                                              clé telle qu'écrite par Iconclass. Une clé n'a pas de langue : la provenance d'une égalité
                                              avec elle porte la langue de la déclaration (§ 7 ter, D2), jamais « mul »
+      variante_de_forme(?Forme, ?Entree)     Entree = e(iconclass_variante, Ligne, Langue, Forme0, Notation) : les variantes de nom de la
+                                             ressource déclarée L1v (§ 7 ter, D18), indexées à part : elles ne sont ni des libellés (entree_de_forme/2)
+                                             ni des clés de personnage
       reference_de_notation(?Cle, ?Chap, ?Vers, ?Notation, ?Langue, ?Libelle)
       notation_personnage(?Notation)
       info_table(-Info)                      Info = info(ShaTable, EmpreinteExclusions, NbL1, NbL2)
     Le manifeste exigé : type « table_sujets », table.sha256, exclusions.empreinte (64 hexadécimaux) ; si comptes.libelles_l1 et
-    comptes.libelles_l2 y sont, ils doivent égaler les comptes du fichier. */
+    comptes.libelles_l2 y sont, ils doivent égaler les comptes du fichier. Une table qui porte des variantes L1v (D18) doit les déclarer au
+    manifeste (comptes.variantes_l1v, égal au compte du fichier, et sources.variantes_l1v.sha256) ; l'inverse vaut aussi. */
 :- module(canal_sujets_table,
-          [ charger_table/1, entree_de_forme/2, cle_de_personnage/3, reference_de_notation/6, notation_personnage/1, info_table/1,
+          [ charger_table/1, entree_de_forme/2, variante_de_forme/2, cle_de_personnage/3, reference_de_notation/6, notation_personnage/1, info_table/1,
             notation_est_personnage/1 ]).
 :- encoding(utf8).
 :- use_module(library(json)).
@@ -30,11 +34,12 @@
 :- use_module(commun).
 :- use_module(normalisation_declaree).
 
-:- dynamic entree_/2, cle_perso_/3, ref_not_/6, perso_/1, info_/4.
+:- dynamic variante_/2, entree_/2, cle_perso_/3, ref_not_/6, perso_/1, info_/4.
 
 notation_est_personnage(N) :- atom(N), re_match("^11HH?\\([^()]+\\)$", N), \+ sub_atom(N, _, _, _, '(...)').
 
 entree_de_forme(F, E) :- entree_(F, E).
+variante_de_forme(F, E) :- variante_(F, E).
 cle_de_personnage(F, N, Cle) :- cle_perso_(F, N, Cle).
 reference_de_notation(C, Ch, V, N, L, Lib) :- ref_not_(C, Ch, V, N, L, Lib).
 notation_personnage(N) :- perso_(N).
@@ -55,9 +60,10 @@ charger_table(Dossier) :-
                     context(charger_table/1, "l'empreinte du fichier ne vaut pas celle du manifeste")))
     ),
     retractall(entree_(_, _)), retractall(cle_perso_(_, _, _)), retractall(ref_not_(_, _, _, _, _, _)),
-    retractall(perso_(_)), retractall(info_(_, _, _, _)),
+    retractall(perso_(_)), retractall(info_(_, _, _, _)), retractall(variante_(_, _)),
     setup_call_cleanup(open(FT, read, S, [encoding(utf8)]), lire_faits(S, FT, 0, NL1, 0, NL2), close(S)),
     verifier_comptes(M, NL1, NL2),
+    verifier_variantes(M),
     string_concat_exclusions(M, Emp),
     assertz(info_(Sha, Emp, NL1, NL2)).
 
@@ -80,6 +86,20 @@ verifier_comptes(M, NL1, NL2) :-
     ;   true
     ).
 
+% D18 : des variantes dans le fichier si et seulement si le manifeste les déclare (avec l'empreinte de la ressource), au même compte
+verifier_variantes(M) :-
+    findall(x, variante_(_, _), Xs), length(Xs, NIndexees),
+    (   get_dict(sources, M, S), is_dict(S), get_dict(variantes_l1v, S, V)
+    ->  (   is_dict(V), get_dict(sha256, V, H), hexa64(H), get_dict(comptes, M, C), is_dict(C), get_dict(variantes_l1v, C, N), N == NIndexees
+        ->  true
+        ;   throw(error(domain_error(variantes_conformes_au_manifeste, NIndexees),
+                        context(charger_table/1, 'sources.variantes_l1v.sha256 et comptes.variantes_l1v sont exigés')))
+        )
+    ;   NIndexees == 0 -> true
+    ;   throw(error(domain_error(variantes_declarees_au_manifeste, NIndexees),
+                    context(charger_table/1, 'la table porte des variantes L1v que son manifeste ne déclare pas')))
+    ).
+
 lire_faits(S, F, A1, N1, A2, N2) :-
     catch(read_term(S, T, [double_quotes(string)]), E, throw(error(syntax_error(table_sujets), context(charger_table/1, F-E)))),
     (   T == end_of_file -> N1 = A1, N2 = A2
@@ -95,6 +115,10 @@ fait(libelle_wikidata(Q, La, T, Lib, N), _, A1, A1, A2, B2) :-
     atom(Q), atom(La), memberchk(T, [label, alias]), string(Lib), atom(N), !,
     B2 is A2 + 1,
     indexer(wikidata, Q, La, Lib, N).
+fait(variante_iconclass(Ligne, La, Forme0, N), _, A1, A1, A2, A2) :-
+    integer(Ligne), Ligne > 0, memberchk(La, [fr, en]), string(Forme0), atom(N),
+    normaliser(Forme0, norm(Forme, _, _, _)), Forme \== "", !,
+    assertz(variante_(Forme, e(iconclass_variante, Ligne, La, Forme0, N))).
 fait(personnage(N, Cle), _, A1, A1, A2, A2) :-
     atom(N), string(Cle), notation_est_personnage(N), !,
     assertz(perso_(N)),
