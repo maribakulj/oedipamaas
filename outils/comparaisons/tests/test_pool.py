@@ -1,0 +1,231 @@
+"""Tests de l'outil de mise en commun et de tirage (lot 5), d'après BANC_COMPARATIF_CODAGE_LIBRE.md, § 1.2, § 2.7,
+§ 3.2, § 3.4 et § 4.1. Textes et notations factices ; aucune donnée du banc."""
+import json
+from fractions import Fraction
+
+import pytest
+
+import estimation_pool
+import pool
+
+K1 = ("fr", 1, "positif")
+K2 = ("fr", 2, "negatif")
+K3 = ("en", 3, "indetermine")
+
+
+def ligne(systeme, texte, notation, rang, score=None, details=None):
+    return {"systeme": systeme, "version": "v", "langue": texte[0], "fiche": texte[1], "type_de_texte": texte[2],
+            "notation": notation, "score": 1000 - rang if score is None else score, "rang": rang,
+            "details": details or {}}
+
+
+def liste(systeme, texte, notations, details=None):
+    return [ligne(systeme, texte, n, r, details=details) for r, n in enumerate(notations, 1)]
+
+
+def notations(prefixe, n):
+    return ["%s%03d" % (prefixe, i) for i in range(1, n + 1)]
+
+
+O_DETAILS = {"statut": "conditionnel", "niveau": 6, "s1_b2": False, "classe_d_usage": "autre"}
+
+
+def test_probabilites_par_rang():
+    assert [pool.probabilite_rang(r) for r in (1, 10, 11, 50, 51, 200, 201, 5000)] == [
+        1, 1, Fraction(1, 5), Fraction(1, 5), Fraction(1, 20), Fraction(1, 20), Fraction(1, 100), Fraction(1, 100)]
+
+
+def test_probabilite_union_trois_systemes():
+    # rangs 12, 60 et 300 : 1 - (4/5)(19/20)(99/100) = 1 - 7524/10000 = 619/2500
+    p = pool.probabilite_union([pool.probabilite_rang(r) for r in (12, 60, 300)])
+    assert p == Fraction(619, 2500)
+    assert pool.probabilite_union([Fraction(1, 5), Fraction(1)]) == 1
+
+
+def test_candidats_union_et_vue_c():
+    lx = liste("L0", K1, notations("A", 11) )
+    o = liste("O", K1, notations("B", 11) + ["A011"], details=O_DETAILS)
+    o[10]["details"] = dict(O_DETAILS, niveau=3, s1_b2=True)      # B011, rang 11, vue (c)
+    c = pool.candidats_du_texte({"L0": lx, "O": o}, univers_k={"A011", "B011"})
+    assert c["B011"]["o_c"] and pool.probabilite_union(c["B011"]["probas"].values()) == 1
+    # A011 : rang 11 dans L0, rang 12 dans O : 1 - (4/5)^2
+    assert pool.probabilite_union(c["A011"]["probas"].values()) == Fraction(9, 25)
+    assert c["B011"]["rangs_u_k"] == {"O": 1} and c["A011"]["rangs_u_k"] == {"L0": 1, "O": 2}
+
+
+def test_tirage_stable_quand_on_ajoute_un_texte():
+    listes = {k: {"L0": liste("L0", k, notations("A", 300))} for k in (K1, K2, K3)}
+    avant = {k: pool.pool_du_texte(k, listes[k], set()) for k in (K1, K2)}
+    apres = {k: pool.pool_du_texte(k, listes[k], set()) for k in (K3, K1, K2)}
+    assert all(avant[k] == apres[k] for k in (K1, K2))
+    assert avant[K1] != avant[K2]                                  # tirages distincts d'un texte à l'autre
+    rangs = {c["rangs"]["L0"] for c in avant[K1]}
+    assert set(range(1, 11)) <= rangs < set(range(1, 301))         # tête entière, profondeur tirée
+
+
+def test_ordre_des_textes_stable():
+    textes = [("fr", i, "positif") for i in range(20)]
+    o = pool.ordre_textes(textes)
+    assert [k for k in pool.ordre_textes(textes + [("fr", 99, "positif")]) if k[1] != 99] == o
+
+
+def test_plafond_retire_des_textes_pas_des_profondeurs():
+    textes = [(lg, i, "positif") for lg in ("en", "fr") for i in range(5)]
+    sans, rien = pool.selectionner_textes(textes, lambda k: 30, par_langue=3, plafond=1000)
+    assert len(sans) == 6 and rien == [] and [k[0] for k in sans] == ["en", "fr"] * 3
+    avec, retires = pool.selectionner_textes(textes, lambda k: 30, par_langue=3, plafond=100)
+    assert avec == sans[:3] and retires == sans[3:]                # préfixe de l'ordre tiré d'avance
+
+
+def test_hybrides():
+    l1b = liste("L1b", K1, ["n1", "n2", "n3", "n4"])
+    o = [ligne("O", K1, "n9", 1, score=50, details=O_DETAILS), ligne("O", K1, "n3", 2, score=40, details=O_DETAILS),
+         ligne("O", K1, "n1", 3, score=30, details=O_DETAILS), ligne("O", K1, "n8", 4, score=30, details=O_DETAILS)]
+    h = pool.hybrides_du_texte(K1, l1b, o, {"n2", "n4"}, dict.fromkeys(pool.HYBRIDES, "v"))
+    assert [(x["notation"], x["rang"]) for x in h["H1"]] == [("n1", 1), ("n3", 2)]
+    assert [(x["notation"], x["rang"]) for x in h["H2"]] == [("n1", 1), ("n3", 2), ("n9", 3), ("n8", 4)]
+    assert [x["score"] for x in h["H2"]] == sorted((x["score"] for x in h["H2"]), reverse=True)
+    assert [(x["notation"], x["rang"]) for x in h["H3"]] == [("n2", 1), ("n4", 2)]
+    with pytest.raises(pool.Erreur):
+        pool.hybrides_du_texte(K1, l1b, liste("O", K1, ["n1"], details={"statut": "candidat"}), set(),
+                               dict.fromkeys(pool.HYBRIDES, "v"))
+
+
+def test_estimateur_calcule_a_la_main():
+    def couple(n, rang, pi, reponse, specificite=None, langue="fr"):
+        return {"notation": n, "langue": langue, "rangs": {"L0": rang}, "rangs_u_k": {}, "o_c": False,
+                "pi": Fraction(pi), "reponse": reponse, "specificite": specificite}
+
+    couples = [couple("a", 1, 1, "juste", "adequate"), couple("b", 2, 1, "fausse"),
+               couple("c", 11, "1/5", "juste", "trop_generale"), couple("d", 12, "1/5", "indecidable"),
+               couple("e", 60, "1/20", "fausse")]
+    textes = [{"langue": "fr"}, {"langue": "fr"}]
+    r = {(x["systeme"], x["langue"], x["seuil"]): x for x in estimation_pool.estimer(couples, textes, seuils=[10, 200])}
+    x = r["L0", "fr", 10]
+    assert x["precision_large"] == x["precision_stricte"] == 0.5 and x["justes_estimes_larges"] == 1
+    x = r["L0", "globale", 200]
+    # poids : a 1, b 1, c 5, d 5 (indécidable), e 20 ; large 6/27, stricte 1/27
+    assert x["justes_estimes_larges"] == 6 and x["justes_estimes_stricts"] == 1
+    assert x["precision_large"] == pytest.approx(6 / 27) and x["precision_stricte"] == pytest.approx(1 / 27)
+    assert x["indecidables"] == 1 and x["indecidables_estimes"] == 5 and x["codes_estimes"] == 32
+    assert x["justes_larges_pour_100_textes"] == 300
+    assert r["O", "fr", 10]["precision_large"] is None
+
+
+# ------------------------------------------------------------------ bout en bout sur des données factices
+def jsonl(chemin, lignes):
+    chemin.write_text("".join(json.dumps(o) + "\n" for o in lignes), encoding="utf-8")
+
+
+def monter(tmp):
+    univers = notations("1A", 30)
+    ic = tmp / "iconclass"
+    (ic / "txt" / "fr").mkdir(parents=True)
+    (ic / "txt" / "en").mkdir(parents=True)
+    (ic / "notations.txt").write_text("N 1A\nC " + univers[0] + "\n; " + "\n; ".join(univers[1:]) + "\n$\n"
+                                      + "".join("N %s\n$\n" % n for n in univers), encoding="utf-8")
+    for lg in ("fr", "en"):
+        (ic / "txt" / lg / ("txt_%s_1.txt" % lg)).write_text(
+            "".join("%s|libellé %s %s\n" % (n, lg, n) for n in ["1A"] + univers), encoding="utf-8")
+    fiches = [{"k": 1, "langue": "fr", "positif": "texte factice un", "negatif": None, "indetermine": None},
+              {"k": 2, "langue": "fr", "positif": None, "negatif": "texte factice deux", "indetermine": None},
+              {"k": 3, "langue": "en", "positif": None, "negatif": None, "indetermine": "invented text three"},
+              {"k": 4, "langue": "en", "positif": None, "negatif": None, "indetermine": "invented text four"},
+              {"k": 5, "langue": "fr", "positif": "texte factice cinq", "negatif": None, "indetermine": None}]
+    (tmp / "textes.json").write_text(json.dumps(fiches), encoding="utf-8")
+    textes = [K1, K2, K3, ("en", 4, "indetermine"), ("fr", 5, "positif")]
+    systemes = {}
+    for i, s in enumerate(pool.SOURCES):
+        lignes, etats = [], []
+        for k in textes:
+            complet = not (s == "O" and k[1] == 4)
+            lx = liste(s, k, univers[i:i + 20], details=O_DETAILS if s == "O" else None) if complet else []
+            lignes += lx
+            etats.append({"systeme": s, "langue": k[0], "fiche": k[1], "type_de_texte": k[2],
+                          "etat": "complet" if complet else "interrompu", "nombre_couples": len(lx)})
+        jsonl(tmp / (s + ".jsonl"), lignes)
+        jsonl(tmp / (s + ".textes.jsonl"), etats)
+        systemes[s] = str(tmp / (s + ".jsonl"))
+    (tmp / "u_tout.txt").write_text("\n".join(univers) + "\n", encoding="utf-8")
+    (tmp / "u_k.txt").write_text("\n".join(univers[::2]) + "\n", encoding="utf-8")
+    c5 = tmp / "c5"
+    for d in ("echantillon", "feuilles", "etats/E0"):
+        (c5 / d).mkdir(parents=True)
+    couple = {"langue": "fr", "fiche": 1, "type_de_texte": "positif", "notation": univers[1]}   # tiré (rang <= 10)
+    (c5 / "echantillon" / "cle.json").write_text(json.dumps({"abcd": couple}))
+    (c5 / "reference.json").write_text(json.dumps({"abcd": {"reponse": "juste", "specificite": "adequate"}}))
+    (c5 / "echantillon" / "reemplois.json").write_text("[]")
+    (c5 / "feuilles" / "fr.json").write_text(json.dumps(
+        {"elements": [{"id": "abcd", "notation": univers[1], "texte": "texte factice un"}]}))
+    (c5 / "feuilles" / "en.json").write_text(json.dumps({"elements": []}))
+    (c5 / "etats" / "E0" / "textes_exclus_1412.json").write_text(
+        json.dumps([{"langue": "fr", "fiche": 5, "type_de_texte": "positif"}]))
+    return dict(systemes=systemes, textes=str(tmp / "textes.json"), univers_tout=str(tmp / "u_tout.txt"),
+                univers_k=str(tmp / "u_k.txt"), c5=str(c5), dossier_iconclass=str(ic))
+
+
+def lire(chemin):
+    return [json.loads(l) for l in chemin.read_text(encoding="utf-8").splitlines()]
+
+
+def test_bout_en_bout(tmp_path):
+    args = monter(tmp_path)
+    r = pool.construire(sortie=str(tmp_path / "s1"), **args)
+    s1 = tmp_path / "s1"
+    assert {(x["langue"], x["fiche"]) for x in r["textes_exclus"]} == {("en", 4), ("fr", 5)}
+    assert r["total"]["textes"] == 3 and r["total"]["reemplois"] == 1 and not r["plafond_applique"]
+
+    # feuilles : aucune clé ne dit le système, le rang, le score, le type ni le nombre de systèmes
+    elements = []
+    for f in sorted((s1 / "feuilles").glob("*.jsonl")):
+        for t in lire(f):
+            assert set(t) == {"texte_id", "langue", "texte", "couples"}
+            for c in t["couples"]:
+                assert set(c) == {"id", "notation", "libelle_langue_du_texte", "libelle_en", "ancetres"}
+                for a in c["ancetres"]:
+                    assert set(a) == {"notation", "libelle_langue_du_texte", "libelle_en"}
+                elements.append((t["texte"], c["notation"], c["id"]))
+    assert not list((s1 / "feuilles").glob("*cle*"))
+
+    # réemploi c5 : marqué, sans identifiant, hors des feuilles
+    lignes = lire(s1 / "pool.jsonl")
+    reemplois = [c for c in lignes if c["reemploi"]]
+    assert [(c["fiche"], c["notation"], c["id"]) for c in reemplois] == [(1, "1A002", None)]
+    assert reemplois[0]["jugement"]["origine"] == "c5"
+    assert ("texte factice un", "1A002") not in {(t, n) for t, n, _ in elements}
+    assert sorted(i for _, _, i in elements) == sorted(c["id"] for c in lignes if not c["reemploi"])
+    assert sorted(i for _, _, i in elements) == [c["id"] for c in lire(s1 / "cle" / "cle.jsonl")]
+    for s in pool.HYBRIDES:
+        assert (s1 / "hybrides" / (s + ".jsonl")).is_file()
+
+    # deux exécutions identiques à l'octet
+    pool.construire(sortie=str(tmp_path / "s2"), **args)
+    for f in sorted(p for p in s1.rglob("*") if p.is_file()):
+        assert f.read_bytes() == (tmp_path / "s2" / f.relative_to(s1)).read_bytes(), f
+
+    # un dossier non vide n'est pas écrasé
+    with pytest.raises(pool.Erreur):
+        pool.construire(sortie=str(s1), **args)
+
+    # plafond : moins de textes, mêmes couples pour les textes gardés
+    n = r["textes_retenus"][0]["couples_nouveaux"] + 30
+    r3 = pool.construire(sortie=str(tmp_path / "s3"), plafond=n, **args)
+    assert r3["plafond_applique"] and r3["total"]["textes"] < 3 and r3["total"]["couples_nouveaux"] <= n
+    gardes = {(t["langue"], t["fiche"]) for t in r3["textes_retenus"]}
+    assert lire(tmp_path / "s3" / "pool.jsonl") == [c for c in lignes if (c["langue"], c["fiche"]) in gardes]
+
+    # estimateur en ligne de commande : jugement manquant refusé, puis accepté
+    sortie = str(tmp_path / "est.json")
+    assert estimation_pool.main(["--dossier", str(s1), "--sortie", sortie]) == 1
+    jsonl(tmp_path / "j.jsonl", [{"id": i, "reponse": "fausse"} for _, _, i in elements])
+    for u in ("u_tout", "u_k"):
+        assert estimation_pool.main(["--dossier", str(s1), "--jugements", str(tmp_path / "j.jsonl"),
+                                     "--univers", u, "--sortie", sortie]) == 0
+
+
+def test_c5_identite_differente_arrete(tmp_path):
+    args = monter(tmp_path)
+    (tmp_path / "c5" / "feuilles" / "fr.json").write_text(json.dumps(
+        {"elements": [{"id": "abcd", "notation": "1A002", "texte": "un autre texte"}]}))
+    with pytest.raises(pool.Erreur, match="identité"):
+        pool.construire(sortie=str(tmp_path / "s"), **args)
