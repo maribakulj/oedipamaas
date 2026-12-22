@@ -1,14 +1,15 @@
 /*  Tests de spécification de L1v, les variantes de nom attestées par Iconclass dans le canal des sujets.
 
-    SPÉCIFICATION : SPEC_CORRECTION_L1V.md, version 0.2 (22/12), SHA-256
-    bd57dcc9bf6ba1b756d5050f170b69ef26f9b566d574d1b2973c3e501835062e (données, hors dépôt :
+    SPÉCIFICATION : SPEC_CORRECTION_L1V.md, version 0.3 (22/12), SHA-256
+    391d1638056b9518eb62d119ad12e2f534e3a91ae35b2b9d8e846e75b28a0454 (données, hors dépôt :
     /home/user/donnees/etudes/desig_parentheses_2212/), avec docs/CANAL_SUJETS.md (§ 4, § 5, § 7 ter, D1 à D17). Les « § »
     ci-dessous renvoient à SPEC_CORRECTION_L1V sauf mention « canal ». Les valeurs attendues viennent de ces textes et des
     fixtures écrites à la main, jamais de la sortie du canal. Écrits sans lire l'implémentation de L1v.
 
     HYPOTHÈSES D'INTERFACE. L'intégrateur les ajuste au besoin dans la section « interface supposée », sans changer les
     attendus.
-      H1  construire_table/1 reçoit l'option variantes(Fichier) ; la commande construire_table.pl, l'option --variantes FICHIER.
+      H1  construire_table/1 reçoit l'option variantes_l1v(Fichier) ; la commande construire_table.pl, l'option
+          --variantes-l1v FICHIER (noms fixés par l'orchestrateur).
       H2  Fichier TSV, UTF-8, sans échappement, première ligne d'en-tête : notation, langue, forme, libelle_source, classe,
           fondement, version_iconclass. version_iconclass s'écrit « iconclass/data@<commit> » (format de la ressource
           v0.1) ; <commit> doit être celui de L1 (commit_iconclass de la construction).
@@ -43,8 +44,8 @@
 % ------------------------------------------------------------------------------------------------------------------
 % interface supposée (seule section à ajuster)
 
-option_variantes(F, variantes(F)).                                   % H1
-option_cli_variantes('--variantes').                                 % H1
+option_variantes(F, variantes_l1v(F)).                               % H1
+option_cli_variantes('--variantes-l1v').                             % H1
 source_variante(iconclass_variante).                                 % H3
 commit_l1('0123456789abcdef0123456789abcdef01234567').               % celui qu'écrit la colonne version_iconclass de la fixture
 commit_autre('fedcba9876543210fedcba9876543210fedcba98').
@@ -88,6 +89,7 @@ table(Nom, Dir) :-
     construire(Plus, Dir),
     assertz(table_cache(Nom, Dir)).
 
+:- discontiguous options_de_table/2.
 options_de_table(sans, []).
 options_de_table(avec, [O]) :- fixture('variantes.tsv', F), option_variantes(F, O).
 
@@ -118,6 +120,10 @@ nom_seul(designe_sous_hypothese(usage_conventionnel, designation_partielle(nom_s
 v(Ligne, Forme, Notation, Langue, e(S, Ligne, Langue, Forme, Notation)) :- source_variante(S).
 
 sans_variante(d(_, _, P, _, _)) :- source_variante(S), \+ memberchk(e(S, _, _, _, _), P).
+
+% lignes de la fixture dont la forme est la clé du personnage de la notation même (écrit à la main d'après les fixtures :
+% ligne 15, « Vedastus », clé de 11H(VEDASTUS))
+ligne_d_etape_2(15).
 
 % attend_non_resolu(+D)
 attend_non_resolu(d(S, Ns, P, _, _)) :-
@@ -367,11 +373,12 @@ test(aucune_variante_seule_ne_donne_plus_que_usage_conventionnel) :-
                    S = declare(_) ), Declares),
     assertion(Declares == []).
 
-% chaque ligne de la ressource est désignable et identifiée (sinon le test précédent serait vide)
+% chaque ligne de la ressource est désignable et identifiée (sinon le test précédent serait vide), hors les lignes du
+% § 3 ter « même notation par l'étape 2 » (ligne_d_etape_2/1), qui ont leur propre test dans l1v_trois_ter
 test(chaque_ligne_du_tsv_designe_sa_notation) :-
     variantes_fixture(Rows), table(avec, T), source_variante(Src),
     findall(I-Forme,
-            ( member(row(I, N, La, Forme), Rows),
+            ( member(row(I, N, La, Forme), Rows), \+ ligne_d_etape_2(I),
               designer_sur(T, La, titre, Forme, d(_, Ns, P, _, _)),
               \+ ( memberchk(N, Ns), memberchk(e(Src, I, La, Forme, N), P) ) ),
             Manquantes),
@@ -411,8 +418,8 @@ test(la_variante_d_un_personnage_egale_au_libelle_entier_d_une_autre_notation) :
 test(pas_d_union_dans_une_autre_langue) :-
     avec(en, "Caton l'Ancien", D), attend_non_resolu(D).
 
-% § 3 bis (union) appliqué à une forme qui est aussi la clé d'un personnage. Point à confirmer : canal D1 écarte
-% « toute autre notation qui porterait le même libellé » ; § 3 bis dit « toutes les notations ».
+% § 3 bis (union) et § 3 ter (« L1v ne peut qu'ajouter des notations, et alors ambigu sur l'union ») appliqués à une forme
+% qui est aussi la clé d'un personnage (l'union l'emporte ici sur l'éviction du canal D1).
 test(une_variante_egale_a_la_cle_d_un_personnage_donne_les_deux_notations) :-
     avec(fr, "Jérôme", d(S, Ns, P, _, _)),
     assertion(Ns == ['11H(JEROME)', '98B(HIERONYMUS)1']),
@@ -473,7 +480,135 @@ test(reference_sans_notation_associee) :-
 test(la_reference_nue_du_champ_sujet_est_inchangee) :-
     sans(fr, sujet, "Genèse 22", D0), avec(fr, sujet, "Genèse 22", D), attend_declare_gn22(D), assertion(D == D0).
 
+% Union du § 3 bis puis D4, adjudication de l'orchestrateur (non écrite dans la spécification v0.3) : libellé L1 compatible
+% avec la référence et variante incompatible sur la même forme : ambigu.
+test(la_forme_libelle_compatible_et_variante_incompatible_sans_reference_est_ambigue) :-
+    avec_lignes(incompatible, fr, titre, "Le sacrifice d'Isaac", D),
+    attend_ambigu(D, ['71C131', '94O21'], [usage_conventionnel]).
+
+test(libelle_compatible_et_variante_incompatible_sur_la_meme_forme_donne_ambigu,
+     forall(member(L-Sorte, [fr-titre, fr-titre_texte, fr-sujet, aucune-titre]))) :-
+    sans(L, Sorte, "Le sacrifice d'Isaac (Gn 22)", D0), attend_declare_gn22(D0),
+    avec_lignes(incompatible, L, Sorte, "Le sacrifice d'Isaac (Gn 22)", D),
+    attend_ambigu(D, ['71C131', '94O21'], [reference("genesis 22"), usage_conventionnel]),
+    D = d(_, _, P, _, _),
+    v(18, "Le sacrifice d'Isaac", '94O21', fr, PV), assertion(memberchk(PV, P)).
+
+% limite (§ 3 bis, D17) : le même couple derrière un complément d'agent
+test(libelle_compatible_et_variante_incompatible_avec_complement_d_agent) :-
+    sans(fr, "Le sacrifice d'Isaac by Rubens (Gn 22)", D0), attend_declare_gn22(D0),
+    avec_lignes(incompatible, fr, titre, "Le sacrifice d'Isaac by Rubens (Gn 22)", d(S, Ns, P, _, _)),
+    assertion(Ns == ['71C131', '94O21']),
+    assertion(S = ambigu(['71C131', '94O21'], _)),
+    ( S = ambigu(_, Fond) -> assertion(memberchk(usage_conventionnel, Fond)), assertion(memberchk(reference(_), Fond)) ; true ),
+    v(18, "Le sacrifice d'Isaac", '94O21', fr, PV), assertion(memberchk(PV, P)).
+
+% négatif : la variante de la même forme est compatible (71C13, ancêtre) : le declare reste
+test(libelle_et_variante_tous_deux_compatibles_restent_declare) :-
+    avec_lignes(compatible, fr, titre, "Le sacrifice d'Isaac (Gn 22)", D),
+    attend_declare_gn22(D).
+
+% négatif : la variante fr ne confronte pas un document en
+test(la_variante_incompatible_fr_ne_touche_pas_un_document_en) :-
+    sans(en, "Le sacrifice d'Isaac (Gn 22)", D0),
+    avec_lignes(incompatible, en, titre, "Le sacrifice d'Isaac (Gn 22)", D),
+    assertion(D == D0).
+
 :- end_tests(l1v_reference).
+
+% ==================================================================================================================
+% § 3 TER : PAS DE MONTÉE ; MÊME NOTATION PAR L'ÉTAPE 2, PAR L1 OU PAR L2
+
+% lignes ajoutées à la fixture (numéros 18 et suivants) pour des tables dédiées
+lignes_en_plus(ter, ["71C131"-"fr"-"Le Sacrifice d'Isaac par Abraham",                % 18 prefixe_de_titre, même notation
+                     "94O21"-"fr"-"Abraham et Isaac en route vers Moriah par Rubens", % 19 prefixe_de_titre, autre notation
+                     "11H(VEDASTUS)"-"fr"-"Saint Vedastus",                           % 20 étape 2 (préfixe de saint, D2)
+                     "94O21"-"fr"-"Orphée et Eurydice",                               % 21 libellé L1 de la même notation
+                     "71C131"-"en"-"Binding of Isaac"]).                              % 22 alias L2 de la même notation
+lignes_en_plus(incompatible, ["94O21"-"fr"-"Le sacrifice d'Isaac"]).                  % 18
+lignes_en_plus(compatible, ["71C13"-"fr"-"Le sacrifice d'Isaac"]).                    % 18
+
+ligne_en(Notation, Langue, Forme, L) :-
+    commit_l1(C), version_tsv(C, V),
+    ligne_tsv([Notation, Langue, Forme, "libellé source synthétique", "V", "accord_A_B", V], L).
+
+options_de_table(Nom, [O]) :-
+    lignes_en_plus(Nom, Specs),
+    maplist([N-La-F, L]>>ligne_en(N, La, F, L), Specs, Plus),
+    fixture('variantes.tsv', F0), lignes_tsv(F0, L0), append(L0, Plus, Ls), tsv_temporaire(Ls, Fichier),
+    option_variantes(Fichier, O).
+
+avec_lignes(Nom, Langue, Sorte, Chaine, D) :- table(Nom, T), designer_sur(T, Langue, Sorte, Chaine, D).
+
+prefixe(designe_sous_hypothese(usage_conventionnel, designation_partielle(prefixe_de_titre))).
+
+% la sortie garde statut et notations ; la provenance ne perd rien et ne gagne au plus que l'entrée de variante nommée
+garde_statut(d(S0, Ns0, P0, F, R), d(S, Ns, P, F1, R1), PV) :-
+    assertion(S == S0), assertion(Ns == Ns0), assertion(F1-R1 == F-R),
+    assertion(subset(P0, P)),
+    assertion(forall(( member(E, P), \+ memberchk(E, P0) ), E == PV)).
+
+:- begin_tests(l1v_trois_ter).
+
+% --- même notation par l'étape 2 : sortie identique, provenance comprise ---
+test(etape_2_meme_notation_la_sortie_est_identique_avec_et_sans_l1v,
+     forall(( member(Ch, ["Vedastus", "VEDASTUS", "Vedastus, vers 1603"]), member(L, [fr, aucune]),
+              member(Sorte, [titre, titre_texte, sujet]) ))) :-
+    sans(L, Sorte, Ch, D0), D0 = d(S0, Ns0, _, _, _),
+    nom_seul(NS), assertion(S0 == NS), assertion(Ns0 == ['11H(VEDASTUS)']),     % prémisse : l'étape 2 désigne
+    avec(L, Sorte, Ch, D),
+    assertion(D == D0).
+
+% limite : forme égale à la clé seulement après retrait du préfixe de saint (D2), variante écrite avec le préfixe
+test(etape_2_avec_prefixe_de_saint_la_sortie_est_identique) :-
+    sans(fr, "Saint Vedastus", D0), D0 = d(S0, _, _, _, _), nom_seul(NS), assertion(S0 == NS),
+    avec_lignes(ter, fr, titre, "Saint Vedastus", D),
+    assertion(D == D0).
+
+% --- pas de montée ---
+test(prefixe_de_titre_garde_son_statut_quand_une_variante_de_la_meme_notation_l_egale,
+     forall(member(Sorte, [titre, titre_texte, sujet]))) :-
+    Ch = "Le Sacrifice d'Isaac par Abraham",
+    sans(fr, Sorte, Ch, D0), D0 = d(S0, Ns0, _, _, _),
+    prefixe(PT), assertion(S0 == PT), assertion(Ns0 == ['71C131']),             % prémisse
+    avec_lignes(ter, fr, Sorte, Ch, D),
+    v(18, Ch, '71C131', fr, PV),
+    garde_statut(D0, D, PV).
+
+test(prefixe_de_titre_avec_une_variante_d_une_autre_notation_donne_l_union_ambigue) :-
+    Ch = "Abraham et Isaac en route vers Moriah par Rubens",
+    sans(fr, Ch, D0), D0 = d(S0, Ns0, P0, _, _), prefixe(PT), assertion(S0 == PT), assertion(Ns0 == ['71C1311']),
+    avec_lignes(ter, fr, titre, Ch, d(S, Ns, P, _, _)),
+    assertion(S = ambigu(['71C1311', '94O21'], _)), assertion(Ns == ['71C1311', '94O21']),
+    v(19, Ch, '94O21', fr, PV), sort([PV|P0], Attendue), assertion(P == Attendue).
+
+% limite : la référence reste au-dessus : le declare d'un titre à complément d'agent n'est pas touché
+test(le_declare_avec_complement_reste_declare) :-
+    avec_lignes(ter, fr, titre, "Le Sacrifice d'Isaac par Abraham (Gn 22)", D),
+    attend_declare_gn22(D).
+
+% négatif : la variante fr ne s'applique pas à un document en
+test(la_variante_fr_de_la_meme_forme_ne_touche_pas_un_document_en,
+     forall(member(Ch, ["Le Sacrifice d'Isaac par Abraham", "Saint Vedastus", "Orphée et Eurydice"]))) :-
+    sans(en, Ch, D0), avec_lignes(ter, en, titre, Ch, D), assertion(D == D0).
+
+% --- même notation par L1 ou L2 : provenance ajoutée, statut inchangé ---
+test(meme_notation_par_l1_la_provenance_s_ajoute_sans_changer_le_statut) :-
+    Ch = "Orphée et Eurydice",
+    sans(fr, Ch, D0), D0 = d(S0, Ns0, P0, F, R), usage(U), assertion(S0 == U), assertion(Ns0 == ['94O21']),
+    avec_lignes(ter, fr, titre, Ch, D),
+    v(21, Ch, '94O21', fr, PV), sort([PV|P0], P1),
+    assertion(D == d(S0, Ns0, P1, F, R)).
+
+test(meme_notation_par_l2_la_provenance_s_ajoute_sans_changer_le_statut) :-
+    Ch = "Binding of Isaac",
+    sans(en, Ch, D0), D0 = d(S0, Ns0, P0, F, R), usage(U), assertion(S0 == U), assertion(Ns0 == ['71C131']),
+    assertion(memberchk(e(wikidata, 'Q9500001', en, _, _), P0)),
+    avec_lignes(ter, en, titre, Ch, D),
+    v(22, Ch, '71C131', en, PV), sort([PV|P0], P1),
+    assertion(D == d(S0, Ns0, P1, F, R)).
+
+:- end_tests(l1v_trois_ter).
 
 % ==================================================================================================================
 % § 4 : UNE FORME RÉSOLUE SANS L1v NE CHANGE PAS
@@ -489,15 +624,6 @@ test(une_forme_resolue_qui_n_est_pas_une_variante_garde_exactement_sa_designatio
     sans(L, Sorte, Ch, D0), D0 = d(S0, _, _, _, _), assertion(S0 \== non_resolu),
     avec(L, Sorte, Ch, D),
     assertion(D == D0).
-
-% canal § 5 et L1v § 3 (« étape 2 inchangée ») : une variante de la même notation ne fait pas monter nom_seul
-test(un_nom_seul_reste_nom_seul_quand_une_variante_de_la_meme_notation_l_egale) :-
-    sans(fr, "Vedastus", d(S0, Ns0, P0, _, _)),
-    avec(fr, "Vedastus", d(S, Ns, P, _, _)),
-    nom_seul(NS), assertion(S0 == NS), assertion(S == S0), assertion(Ns == Ns0),
-    assertion(subset(P0, P)),
-    source_variante(Src),
-    forall(( member(E, P), \+ memberchk(E, P0) ), assertion(E = e(Src, 15, fr, "Vedastus", '11H(VEDASTUS)'))).
 
 :- end_tests(l1v_non_regression).
 
@@ -561,6 +687,12 @@ derniere_en_autre_version(L0, L) :-
     once(append(A, [D0], L0)), commit_autre(C), version_tsv(C, V), remplacer_champ(7, V, D0, D), once(append(A, [D], L)).
 toute_en_autre_version([H|R0], [H|R]) :-
     commit_autre(C), version_tsv(C, V), maplist(remplacer_champ(7, V), R0, R).
+derniere_de_classe_e(L0, L) :- once(append(A, [D0], L0)), remplacer_champ(5, "E", D0, D), once(append(A, [D], L)).
+doublon_adjacent([H, D|R], [H, D, D|R]).
+doublon_eloigne([H, D|R], L) :- append([H, D|R], [D], L).
+ligne_vide_au_milieu([H, D|R], [H, D, ""|R]).
+ligne_vide_a_la_fin(L0, L) :- append(L0, [""], L).
+en_tete_seul([H|_], [H]).
 
 :- begin_tests(l1v_erreurs).
 
@@ -599,15 +731,55 @@ test(l1_d_un_autre_commit_que_l1v) :-
     assertion(subsumes_term(erreur(_), Res)),
     directory_file_path(Dir, 'table_sujets.pl', T), assertion(\+ exists_file(T)).
 
-% § 2 : « classe (V seulement) ». Le texte ne dit pas si une autre classe est une erreur ou une ligne écartée : les deux
-% sont admis, mais la forme ne doit jamais désigner.
-test(une_classe_autre_que_v_ne_designe_jamais) :-
-    ligne_nouvelle("11H(VEDASTUS)", "Arrasien", L0), remplacer_champ(5, "E", L0, L1),
+% § 3 ter : classe autre que V, doublon, ligne vide, fichier sans ligne de données : « mal formée »
+test(une_classe_autre_que_v_est_une_erreur, forall(member(Classe, ["E", "N", ""]))) :-
+    refus_mutation(sur_premiere_donnee(5, Classe)).
+
+test(une_classe_autre_que_v_sur_la_derniere_ligne_est_une_erreur) :-
+    refus_mutation(derniere_de_classe_e).
+
+test(un_doublon_adjacent_est_une_erreur) :- refus_mutation(doublon_adjacent).
+test(un_doublon_eloigne_est_une_erreur) :- refus_mutation(doublon_eloigne).
+
+% négatif du doublon : même notation et même forme dans une autre langue : deux variantes distinctes, acceptées
+test(la_meme_forme_dans_une_autre_langue_n_est_pas_un_doublon) :-
+    ligne_en("71C131", "en", "Akéda", L1),
     fixture('variantes.tsv', F0), lignes_tsv(F0, Ls0), append(Ls0, [L1], Ls), tsv_temporaire(Ls, F),
-    option_variantes(F, O), essai([O], Res, Dir),
-    (   Res = erreur(_) -> true
-    ;   assertion(Res == succes), designer_sur(Dir, fr, titre, "Arrasien", D), attend_non_resolu(D)
-    ).
+    option_variantes(F, O), essai([O], Res, Dir), assertion(Res == succes),
+    designer_sur(Dir, en, titre, "Akéda", D), v(18, "Akéda", '71C131', en, P), attend_usage(D, '71C131', [P]).
+
+test(une_ligne_vide_au_milieu_est_une_erreur) :- refus_mutation(ligne_vide_au_milieu).
+test(une_ligne_vide_a_la_fin_est_une_erreur) :- refus_mutation(ligne_vide_a_la_fin).
+
+test(un_fichier_reduit_a_l_en_tete_est_une_erreur) :- refus_mutation(en_tete_seul).
+
+test(un_en_tete_seul_sans_fin_de_ligne_est_une_erreur) :-
+    fixture('variantes.tsv', F0), lignes_tsv(F0, [H|_]),
+    sous_espace(tete, D), directory_file_path(D, 'variantes.tsv', F), ecrire_texte(F, H), refus(F).
+
+% § 3 ter : commit L1 inconnu. Le dossier des fixtures n'est pas la racine d'un dépôt git : sans commit_iconclass, le
+% commit de L1 est inconnu (canal § 9). Contrôle : sans L1v, la même construction réussit.
+test(commit_l1_inconnu_avec_l1v_est_une_erreur) :-
+    fixture('iconclass-data', Ic), fixture('extrait_wikidata.jsonl', Ex),
+    sous_espace(sans_commit_ok, T0),
+    construire_table([sortie(T0), iconclass(Ic), extrait_l2(Ex)]),
+    directory_file_path(T0, 'table_sujets.pl', Table0), assertion(exists_file(Table0)),
+    fixture('variantes.tsv', F), option_variantes(F, O), sous_espace(sans_commit_ko, T1),
+    catch(( construire_table([sortie(T1), iconclass(Ic), extrait_l2(Ex), O]) -> Res = succes ; Res = echec ),
+          Err, Res = erreur(Err)),
+    assertion(subsumes_term(erreur(_), Res)),
+    directory_file_path(T1, 'table_sujets.pl', Table1), assertion(\+ exists_file(Table1)).
+
+test(la_commande_refuse_un_commit_l1_inconnu_avec_le_code_2) :-
+    option_cli_variantes(Opt), fixture('variantes.tsv', F),
+    fixture('iconclass-data', Ic), fixture('extrait_wikidata.jsonl', Ex),
+    sous_espace(cli_sc_ok, T0),
+    lancer('construire_table.pl', ['--sortie', T0, '--iconclass', Ic, '--extrait-l2', Ex], E0, Err0),
+    assertion(E0-Err0 = 0-_),
+    sous_espace(cli_sc_ko, T1),
+    lancer('construire_table.pl', ['--sortie', T1, '--iconclass', Ic, '--extrait-l2', Ex, Opt, F], E1, _),
+    assertion(E1 == 2),
+    directory_file_path(T1, 'table_sujets.pl', Table), assertion(\+ exists_file(Table)).
 
 % H1 : la commande refuse (code 2, aucune table) une L1v d'une autre version ; précédé du cas accepté (code 0)
 test(la_commande_refuse_une_autre_version_avec_le_code_2) :-
@@ -673,17 +845,29 @@ ajouts_de_variantes_seulement(P0, P, Ns) :-
     subset(P0, P), source_variante(S),
     forall(( member(E, P), \+ memberchk(E, P0) ), ( E = e(S, _, _, _, N), memberchk(N, Ns) )).
 
-% transition(+Collision, +Avant, +Apres) : les seuls changements admis (§ 4 ; § 3 bis pour les collisions)
+% transition(+Collision, +Avant, +Apres) : les seuls changements admis (§ 4 v0.3, avec le § 3 ter). La forme et les règles de
+% normalisation ne changent jamais. Collision : voir base/2 (garde de plus, propre au générateur).
 transition(_, D, D) :- !.
-transition(_, d(S, Ns, P0, F, R), d(S, Ns, P, F, R)) :- ajouts_de_variantes_seulement(P0, P, Ns), !.
-transition(_, d(ambigu(Ns, F0), Ns, P0, F, R), d(ambigu(Ns, F1), Ns, P, F, R)) :-
-    subset(F0, F1), ajouts_de_variantes_seulement(P0, P, Ns), !.
+% ajout d'une provenance iconclass_variante sans autre changement ; jamais sur une désignation de l'étape 2 (§ 3 ter)
+transition(_, d(S, Ns, P0, F, R), d(S, Ns, P, F, R)) :- \+ de_l_etape_2(S), ajouts_de_variantes_seulement(P0, P, Ns), !.
+% non_resolu -> désigné ou ambigu
 transition(_, d(non_resolu, [], [], F, R), d(S, _, P, F, R)) :- !,
     ( usage(S) -> true ; S = ambigu(_, [usage_conventionnel]) ),
     source_variante(Src), forall(member(E, P), E = e(Src, _, _, _, _)).
-transition(_, d(declare(_), Ns0, _, F, R), d(ambigu(Ns, Fond), Ns, _, F, R)) :-
-    fondement_contient(Fond, reference(_)), fondement_contient(Fond, usage_conventionnel), subset(Ns0, Ns), !.
-transition(true, d(S0, Ns0, _, F, R), d(ambigu(Ns, _), Ns, _, F, R)) :- S0 \= declare(_), subset(Ns0, Ns).
+% declare -> ambigu par conflit D4/D17 dû à L1v
+transition(_, d(declare(_), Ns0, P0, F, R), d(ambigu(Ns, Fond), Ns, P, F, R)) :- !,
+    fondement_contient(Fond, reference(_)), fondement_contient(Fond, usage_conventionnel),
+    subset(Ns0, Ns), subset(P0, P),
+    subtract(Ns, Ns0, Nouvelles), source_variante(Src),
+    once(( member(N, Nouvelles), memberchk(e(Src, _, _, _, N), P) )).
+% désigné -> ambigu, ou ambigu élargi, par l'union avec une variante d'une autre notation
+transition(true, d(S0, Ns0, P0, F, R), d(ambigu(Ns, _), Ns, P, F, R)) :-
+    S0 \== non_resolu, subset(Ns0, Ns), subset(P0, P),
+    subtract(Ns, Ns0, Nouvelles), Nouvelles \== [], source_variante(Src),
+    forall(member(N, Nouvelles), memberchk(e(Src, _, _, _, N), P)).
+
+de_l_etape_2(S) :- nom_seul(S).
+de_l_etape_2(ambigu(_, [designation_partielle(nom_seul)])).
 
 % provenance_coherente(+Langue, +D, +Rows) : chaque entrée de variante est la ligne du TSV qu'elle nomme, de la langue admise
 provenance_coherente(L, d(_, Ns, P, _, _), Rows) :-
@@ -722,9 +906,12 @@ test(le_bruit_de_normalisation_ne_change_pas_la_designation_d_une_variante) :-
               random_member(row(I, N, La, Forme), Rows),
               bruit(Forme, Ch), random_member(L, [La, aucune]), random_member(So, [titre, titre_texte, sujet]),
               % la référence est la forme nue lue dans la MÊME langue de document (D2 : sans langue, une entrée par langue)
-              once(designer(L, titre, Forme, D0)), d_de(D0, d(S0, Ns0, P0, _, _)), Attendu = S0-Ns0-P0,
-              once(designer(L, So, Ch, D1)), d_de(D1, d(S1, Ns1, P1, _, _)), Obtenu = S1-Ns1-P1,
-              (   Obtenu \== Attendu -> true ; \+ memberchk(e(Src, I, La, Forme, N), P1) ) ),
+              (   once(designer(L, titre, Forme, D0)) -> d_de(D0, d(S0, Ns0, P0, _, _)), Attendu = S0-Ns0-P0
+              ;   Attendu = echec_de_designer(Forme), P0 = [] ),
+              (   once(designer(L, So, Ch, D1)) -> d_de(D1, d(S1, Ns1, P1, _, _)), Obtenu = S1-Ns1-P1
+              ;   Obtenu = echec_de_designer(Ch), P1 = [] ),
+              % § 3 ter : une ligne d'étape 2 ne porte pas sa provenance (la désignation est celle de la clé)
+              (   Obtenu \== Attendu -> true ; \+ ligne_d_etape_2(I), \+ memberchk(e(Src, I, La, Forme, N), P1) ) ),
             Ecarts0),
     exemples(Ecarts0, Ecarts), assertion(Ecarts == []).
 
@@ -735,10 +922,66 @@ test(une_presque_variante_n_a_jamais_de_provenance_de_variante) :-
             ( between(1, 600, _),
               random_member(row(_, _, La, Forme), Rows),
               presque(La, Forme, L, Ch),
-              once(designer(L, titre, Ch, D0)), d_de(D0, d(S, _, P, _, _)),
-              memberchk(e(Src, _, _, _, _), P) ),
+              (   once(designer(L, titre, Ch, D0))
+              ->  d_de(D0, d(S, _, P, _, _)), memberchk(e(Src, _, _, _, _), P)
+              ;   S = echec_de_designer ) ),
             Trop0),
     exemples(Trop0, Trop), assertion(Trop == []).
+
+% § 3 ter, propriété générale : une variante égale à une forme déjà désignée, sur une notation tirée au hasard.
+% pool(Chaine, Etape, Notation) : ce que la forme désigne SANS L1v, écrit à la main d'après les fixtures et le canal § 4,
+% § 7 ter (vérifié en prémisse sur la table sans L1v).
+pool("Vedastus", etape_2, '11H(VEDASTUS)').
+pool("Saint Vedastus", etape_2, '11H(VEDASTUS)').
+pool("Saint Jérôme", etape_2, '11H(JEROME)').
+pool("Maurice", etape_2, '11H(MAURICE)').
+pool("Orphée et Eurydice", libelle, '94O21').
+pool("La vie d'Isaac", libelle, '71C2').
+pool("Abraham et Isaac en route vers Moriah", libelle, '71C1311').
+pool("Le Sacrifice d'Isaac par Abraham", prefixe_de_titre, '71C131').
+pool("La vie de Jacob par Rubens", prefixe_de_titre, '71C3').
+pool("Orphée et Eurydice à Rome", prefixe_de_titre, '94O21').
+
+notations_fixture(['11H(VEDASTUS)', '11H(MAURICE)', '11H(JEROME)', '11H(ROCH)', '71C13', '71C131', '71C1311', '71C2',
+                   '71C3', '94O21', '98B(CATO)4', '98B(CATO)12', '98B(CATO)13', '98B(CATO)14', '98B(HIERONYMUS)1']).
+
+statut_de_l_etape(etape_2, S) :- nom_seul(S).
+statut_de_l_etape(libelle, S) :- usage(S).
+statut_de_l_etape(prefixe_de_titre, S) :- prefixe(S).
+
+% une moitié des tirages sur la notation déjà désignée, l'autre sur une notation quelconque
+tirage(Ch-N) :- pool(Ch, _, Nd), notations_fixture(Ns), ( maybe(0.5) -> N = Nd ; random_member(N, Ns) ).
+
+% conforme(+Etape, +NotationDesignee, +NotationVariante, +Avant, +Apres, +EntreeVariante)
+conforme(Etape, N, N, D0, D, PV) :- !,
+    D0 = d(S0, Ns0, P0, F, R),
+    (   Etape == etape_2 -> D == D0
+    ;   Etape == libelle -> sort([PV|P0], P1), D == d(S0, Ns0, P1, F, R)
+    ;   D = d(S0, Ns0, P, F, R), subset(P0, P), forall(( member(E, P), \+ memberchk(E, P0) ), E == PV)
+    ).
+conforme(Etape, Nd, N, d(_, _, P0, F, R), d(S, Ns, P, F, R), PV) :-
+    sort([Nd, N], Ns), S = ambigu(Ns, Fond), sort([PV|P0], P),
+    ( Etape == libelle -> Fond == [usage_conventionnel] ; true ).
+
+ecarts_d_un_tirage(Ecarts) :-
+    findall(X, tirage(X), Tirages),
+    findall(L, ( member(Ch-N, Tirages), ligne_en(N, "fr", Ch, L) ), Lignes),
+    fixture('variantes.tsv', F0), lignes_tsv(F0, [H|_]), tsv_temporaire([H|Lignes], F),
+    option_variantes(F, O), sous_espace(montee, Dir), construire([O], Dir),
+    findall(Ch-N-L-So-D0-D,
+            ( nth1(K, Tirages, Ch-N), I is K + 1, pool(Ch, Etape, Nd),
+              random_member(L, [fr, aucune]), random_member(So, [titre, titre_texte, sujet]),
+              sans(L, So, Ch, D0), D0 = d(S0, Ns0, _, _, _),
+              statut_de_l_etape(Etape, Premisse), assertion(S0 == Premisse), assertion(Ns0 == [Nd]),
+              v(I, Ch, N, fr, PV),
+              ( designer_sur(Dir, L, So, Ch, D0b) -> D = D0b ; D = echec_de_designer ),
+              \+ conforme(Etape, Nd, N, D0, D, PV) ),
+            Ecarts).
+
+test(une_variante_egale_a_une_forme_designee_ne_fait_jamais_monter_le_statut) :-
+    initialiser_graine(montee),
+    findall(E, ( between(1, 15, _), ecarts_d_un_tirage(Es), member(E, Es) ), Ecarts0),
+    exemples(Ecarts0, Ecarts), assertion(Ecarts == []).
 
 :- end_tests(l1v_generatif).
 
