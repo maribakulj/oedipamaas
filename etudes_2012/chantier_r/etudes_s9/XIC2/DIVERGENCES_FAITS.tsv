@@ -1,0 +1,44 @@
+rang	episode	divergence	effet	faits_iconclass
+1	73D2	evenement(e5, pay) / evenement(e5, covenant) (Mt 26:15)	support	F094
+2	73D2	temps(e13, during_supper) / temps(e13, after_supper) (Jn 13:2)	aucun	
+3	73D2	evenement(e10, give_thanks) / evenement(e11, bless) (Mt 26:26, Lc 22:19)	aucun	
+4	73D6	lieu(e1, crane) / lieu(e1, calvary) (Lc 23:33)	designation	F003 F004
+5	73D6	participant(brigands) / participant(thieves) (Mt 27:38, Mc 15:27)	designation	F067
+6	73D4	lieu(e10, crane) / lieu(e10, calvary) (Lc 23:33)	designation	F050 F055 F058
+7	73D36	role(e5, destinataire, jews) (Jn 19:4)	designation	F098
+8	73C13	participant(guard) / participant(executioner) (Mc 6:27-28)	aucun	
+9	73E1	temps(e3, after sabbath) / temps(e3, end of sabbath) (Mt 28:1)	aucun	
+10	73D71	role(e10, patient, joseph) (Lc 23:55)	aucun	
+11	94N32	participant(atalanta) / participant(tegean huntress)	designation	F136 F140
+12	94N32	participant(mopsus) / participant(son of ampyx) (e15)	aucun	
+13	94N32	role(e19, patient, eupalamon) / role(e19, patient, hippalmon)	aucun	
+14	94N32	role(e22, patient, …)	aucun	
+15	94N32	role(e31, instrument, spear) / role(e31, instrument, sword)	aucun	
+16	94N32	accomplissement(e27, accompli) / accomplissement(e27, indetermine)	aucun	
+17	94N32	evenement(e2, offer_firstfruits) / evenement(e2, decree_offering)	aucun	
+18	94N32	evenement(e9, assemble) / evenement(e9, choose)	aucun	
+19	94N32	lieu(e5, fields of oeneus) / lieu(e5, calydon)	designation	F135
+20	92C421	accomplissement(e10, annonce) / accomplissement(e10, accompli)	aucun	
+21	97CC6	evenement(e6, violate) / evenement(e6, overcome_modesty)	aucun	
+22	97CC6	participant(mercury), evenement(e24, order_slay), evenement(e25, slay)	support	F150 F151
+23	97CC6	role(e20, theme, letters of her name) / role(e20, theme, sign of the changed body)	aucun	
+24	97CC6	role(e9, agent, jupiter)	support	F144
+25	97CC6	role(e13, agent, jupiter) ; evenement(e15, restore_form)	aucun	
+26	97C1	lieu(e18, back) / lieu(e18, flank)	aucun	
+27	97C1	accomplissement(e20, indetermine) / accomplissement(e20, accompli)	aucun	
+28	92B423	participant(vulcan) / participant(son of juno), participant(lemnian)	designation	F165 F166
+29	92B423	participant(lord of day)	designation	F164
+30	92B423	role(e11, agent, one of the gods) / role(e11, agent, many of the lighter gods)	aucun	
+31	92C35211	participant(calisto) / participant(nonacrian maiden)	designation	F173
+32	92C35211	evenement(e15, strip) / evenement(e15, hide)	aucun	
+33	92C35211	evenement(e12, perceive)	support	F174
+34	92C35211	role(e17, theme, womb)	designation	F173
+35	92C35211	accomplissement(e6, accompli) / accomplissement(e6, indetermine)	aucun	
+36	92C35211	evenement(e26, pierce), evenement(e27, raise_to_stars)	aucun	
+37	94P21	accomplissement(e42, accompli) / accomplissement(e42, tente)	aucun	
+38	94P21	participant(hippotades) / participant(aeous) (e1)	aucun	
+39	94P21	participant(medusa) / participant(daughter_of_phorcus)	designation	F178 F188 F189
+40	94P21	role(e36/e37/e38, agent, cepheus/cassiope)	aucun	
+41	94P21	role(e38, theme, andromeda)	aucun	
+42	94P21	lieu(e60, shore), lieu(e14, ground)	aucun	
+43	94P21	evenement(e90…e100) (banquet, récit de Persée, Pégase, Méduse)	aucun	

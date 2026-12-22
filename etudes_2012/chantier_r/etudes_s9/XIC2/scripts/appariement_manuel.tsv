@@ -1,0 +1,191 @@
+F001	exact	e1	
+F002	partiel	e11	« sur la croix » n'est pas porté par l'événement die
+F003	partiel	e1	lieu : « crane » (lsg) ou « calvary » (kjv), jamais « golgotha »
+F004	composite	e1,e11	pas de fait unique « événements pendant la suspension »
+F005	aucun		méta-représentation
+F006	partiel	e11	
+F007	aucun		méta-représentation
+F008	aucun		borne temporelle d'une scène
+F009	partiel	e11	
+F010	aucun		méta-représentation
+F011	aucun		instant figuré « juste après » non représenté dans N
+F012	exact	e1	
+F013	partiel	e16,e17	personnes près de la croix : relation de lieu absente
+F014	partiel	e1	état « sur la croix » déduit de l'événement
+F015	aucun		méta-représentation
+F016	partiel	e1	
+F017	partiel	e1	
+F018	aucun		absence de personnages : non représentable ; N contient des assistants (e16, e17)
+F019	-		non assertif (hors des 190)
+F020	composite	e12,e13,e14	lieu « autour de Jérusalem » absent
+F021	composite	e11,e12,e13	simultanéité non représentée (ordre seulement)
+F022	exact	e23	
+F023	exact	e5	
+F024	exact	e6	
+F025	exact	e6	
+F026	aucun		
+F027	composite	e2,e4,e5	pas d'événement « annoncer » ; conception et nom au statut annonce
+F028	aucun		
+F029	aucun		
+F030	aucun		N a la présence de Gabriel (e1, e2)
+F031	composite	e1,e2,e4	l'épisode nommé n'a pas d'événement propre
+F032	partiel	e1,e2	
+F033	aucun		
+F034	aucun		
+F035	exact	p:mary	
+F036	partiel	p:gabriel	N dit gabriel, le libellé dit « the angel »
+F037	aucun		
+F038	exact	e11	
+F039	aucun		
+F040	aucun		méta : moment de la représentation
+F041	statut_different	e4	annonce, non accompli
+F042	aucun		
+F043	aucun		
+F044	voisin	e8,e11	les bergers trouvent et retournent ; aucun événement « adorer »
+F045	partiel	p:mary	participant présent dans N, sans rattachement à la scène
+F046	partiel	p:joseph	idem
+F047	voisin	e8,e11	
+F048	aucun		
+F049	aucun		
+F050	composite	e3,e9	pas d'événement « procession »
+F051	voisin	e3	« emmener » sans point de départ
+F052	exact	e6	
+F053	composite	e5,e6	portage par Simon au statut indetermine
+F054	exact	e4,e5	
+F055	composite	e3,e9	
+F056	statut_different	e5	Simon : contraint de porter, accomplissement indetermine
+F057	aucun		
+F058	exact	e9	
+F059	exact	e3	
+F060	partiel	e3,e7,e8	N : Joseph seul descend le corps ; Nicodème apporte les aromates
+F061	aucun		
+F062	aucun		
+F063	aucun		
+F064	exact	e3	
+F065	aucun		
+F066	voisin	e5	déposer dans le sépulcre, autre moment
+F067	aucun		
+F068	aucun		
+F069	partiel	e1	lieu seulement
+F070	partiel	e1	lieu seulement
+F071	exact	e1	
+F072	partiel	e1	
+F073	aucun		négation d'un moment
+F074	exact	e2	
+F075	composite	e1,e2	lieu non porté par e2
+F076	aucun		nuit absente de N pour l'épisode (hors passage)
+F077	exact	e7	
+F078	partiel	e6	N : « crowd », non « soldiers »
+F079	aucun		flambeaux et lanternes (Jn 18:3) non encodés
+F080	exact	e9	
+F081	aucun		hors passage
+F082	partiel	e12	« abandonner » rendu par « flee »
+F083	exact	e12	
+F084	composite	e7,e9,e12	pas d'événement « Cène »
+F085	exact	e6	
+F086	aucun		dispute (Lc 22:24) présente dans le passage, absente de N
+F087	aucun		idem
+F088	exact	e13	
+F089	composite	e7,e9,e12	
+F090	composite	e7,e9,e12	
+F091	aucun		méta-représentation
+F092	exact	e1	
+F093	statut_different	e3	trahison au statut annonce
+F094	partiel	e4,e5	récompense : « pay » en lsg, « covenant » en kjv
+F095	aucun		discours après la Cène non encodé
+F096	aucun		
+F097	aucun		hors passage
+F098	exact	e5	
+F099	aucun		
+F100	composite	e3,e5	« tentation » : nom d'épisode, pas d'événement
+F101	composite	e6,e8	« chute » : idem
+F102	composite	e3,e5	
+F103	composite	e6,e8	
+F104	aucun		N contient le mari
+F105	composite	e3,e5	
+F106	composite	e6,e8	
+F107	partiel	p:husband	N dit « husband », pas « Adam » (nom absent du passage)
+F108	partiel	p:woman	N dit « woman », pas « Eve »
+F109	partiel	e8	« martyre » : qualification ; N a behead
+F110	partiel	e8	mort impliquée par la décapitation, pas d'événement die
+F111	partiel	e2	reproche sans destinataire
+F112	exact	e1	
+F113	exact	e1	
+F114	partiel	e4	N : « daughter of herodias », pas « Salome »
+F115	partiel	e4	temps : anniversaire d'Hérode
+F116	aucun		
+F117	exact	e10	
+F118	partiel	e11	
+F119	exact	e7	
+F120	composite	e3,e4	
+F121	partiel	e7	« sort du tombeau » non encodé
+F122	aucun		
+F123	partiel	e5	gardes qui tremblent ; « souvent combinée » est méta
+F124	composite	e8,e9,e10,e11	
+F125	aucun		
+F126	exact	e7	
+F127	aucun		hors passage
+F128	aucun		
+F129	aucun		
+F130	partiel	e2,e5	
+F131	partiel	e5	
+F132	exact	e7	
+F133	voisin	e2	sépulcre sécurisé et scellé, état « fermé » au moment de la résurrection non dit
+F134	voisin	e2	scellés posés, intégrité non dite
+F135	composite	e11	chasse préparée ; pas d'événement « chasse »
+F136	partiel	e24	Atalante frappe le sanglier ; « chasser » absent
+F137	partiel	e30	idem pour Méléagre
+F138	statut_different	e32	kill_boar au statut indetermine dans les trois versions
+F139	statut_different	e31,e32	
+F140	partiel	e33	dépouille donnée ; la tête n'est pas un argument
+F141	partiel	e3	amour à sens unique (Vénus vers Adonis)
+F142	voisin	e8	« warn », non « empêcher »
+F143	aucun		
+F144	exact	e9	agent Jupiter en anglais et latin, absent en français
+F145	aucun		but : le schéma de N n'a pas de relation de cause
+F146	exact	e14	
+F147	partiel	e9	identité génisse = Io portée par la seule transformation
+F148	partiel	e9	
+F149	exact	e16	
+F150	exact	e24@ovide_en_more1922	anglais seul
+F151	aucun		hors passage (latin, français)
+F152	aucun		
+F153	aucun		
+F154	partiel	e9	état persistant non représenté
+F155	exact	e10	
+F156	partiel	e7,e10	lien de cause non représenté
+F157	aucun		rôle « chasseur » non encodé
+F158	exact	e19	
+F159	partiel	e10	
+F160	partiel	e6	« lovers » rendu par « lie_together »
+F161	aucun		
+F162	aucun		
+F163	exact	e6	
+F164	voisin	e1	le Soleil témoin ; aucune apparition
+F165	partiel	e7	« surprendre » rendu par « entrap »
+F166	exact	e7	
+F167	exact	p:vertumnus	
+F168	exact	p:pomona	
+F169	composite	e4,e9	
+F170	exact	e6	
+F171	composite	e4,e5	cour au statut tente
+F172	partiel	e5	déguisements précis non encodés
+F173	partiel	e16	découverte sans agent ; e13 (Diane) non_accompli
+F174	partiel	e12	nymphes présentes
+F175	exact	p:perseus	
+F176	exact	p:andromeda	
+F177	statut_different	e55	kill_monster au statut indetermine dans les trois versions
+F178	aucun		
+F179	exact	e61	
+F180	partiel	p:cepheus,p:cassiope	lien de parenté non encodé
+F181	partiel	e25	présence des parents, sans « regarder »
+F182	partiel	e25	
+F183	voisin	e59	délivrée sans agent
+F184	exact	e62	
+F185	aucun		
+F186	voisin	e76	Amour aux noces
+F187	voisin	e66	nymphes marines et corail
+F188	voisin	e64	tête posée, non montrée
+F189	aucun		
+F190	exact	e74	« take_bride » ; « marry » au statut annonce (e35)
+F191	voisin	e76	
