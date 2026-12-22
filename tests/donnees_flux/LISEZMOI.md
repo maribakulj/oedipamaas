@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`)** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -245,6 +245,32 @@ Le fichier `sortie_reference_texte.jsonl.gz` ne change que par l'empreinte de l'
 | `oedipamaas/socle/definitions.pl` | `provenance_lot_d2/definitions.pl.resolu` | `2f3daf04af167c02f30029c89e187565c75d89c2191a00af3a7bb1bb5ea9b35f` |
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_d2.json`).
+
+**Provenance, septième étape : la lecture d'un texte ne dépend plus de son lot** (UDPipe `--immediate` ; `docs/REPRODUCTIBILITE_LECTURE.md` ; PR #84,
+branche `claude/project-thread-9gjbpo`, commit `bd0b80f86be74bf576ec536d9b52a5e7a572e547`). La sortie change légitimement : `udpipe.pl` est dans l'empreinte des
+trois maillons de la base (`versions.base`), et la base de la CI lit ses libellés avec UDPipe par lots de 2 000 : les libellés qui y étaient lus autrement que
+seuls le sont maintenant comme seuls. Même procédure : classes gelées AVANT toute production (`provenance_lot_lecture/CLASSES_LOT_LECTURE.md`, sha256
+`032fd00d…`) ; l'arbre « après » du lot D2, **augmenté du seul diff du lot** (`provenance_lot_lecture/lot_lecture.diff` : `git diff 34131652 bd0b80f8 --
+oedipamaas/socle/udpipe.pl`, appliqué sans conflit : le `udpipe.pl` de l'arbre de départ est identique à celui de main) ; base de la CI construite dans chacun
+des deux arbres ; production par `produire_attendu.py` (celui de `ede42b4`).
+
+Contrôles : (1) l'arbre AVANT le lot (`0a61e781…`), avec sa base, reproduit les sept références du lot D2 **octet pour octet** ; (2) écarts dans les classes :
+37 analyses de libellés de `libelles_lus.pl` changent (35 notations ; chacune lue autrement dans son lot que seule) ; 34 notations de `definitions_index.pl` et
+25 de `requetes_index.pl` changent, toutes parmi ces 35 notations ou dépendant d'elles par l'arbre (`92I7`, parent de `92I749` : le motif de son sens de
+« monster » passe de `unique` à `hierarchie`) ; l'index passe de `edc28049…` à `a205d9ce…`. Dans `descriptions_ci`, les codes qui changent ont tous une ligne
+d'index modifiée : 4 gagnés (`92I749` en-05 et fr-04, `31A72` et `33C22` fr-02), 5 perdus (`25F9` en-04, `11Q61` et `31A5111` fr-02 et fr-05), 6 modifiés
+(raisons de compilation, statut inchangé : `31A72` en-03, `47I221` en-05, `25F9` fr-03, `49D3214` fr-01, fr-04, fr-05) ; tous `conditionnel`, aucun code d'une
+notation à l'index inchangé ne bouge. Le manifeste de `descriptions_ci` change par l'empreinte et `conditionnel` 491 -> 490 ; celui d'`avec_fautes` par
+l'empreinte seule ; les récapitulatifs sont identiques ; `avec_fautes` et `sortie_reference_texte.jsonl.gz` ne changent que par l'empreinte. (3) **Recoupement** :
+la base construite depuis l'arbre complet de la branche a un `requetes_index.pl` et un `libelles_lus.pl` identiques, octet pour octet, à ceux de l'arbre
+« après ». Une lecture seule n'est pas toujours meilleure qu'une lecture en lot (`mis-shapen` est maintenant coupé en `mis` + `-shapen`) : le lot rend la
+lecture reproductible, il ne prétend pas l'améliorer.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_lecture.json` (l'arbre du lot D2 plus `oedipamaas/socle/udpipe.pl`, sha256
+`102de055a32a52326699c2d51c6fd1f6854df6ef8356b0385509fa1a36941fe1`, du commit `bd0b80f8`) ; arbre résultant `0a628bf6e4e28621eac52cf853c5ca65f39f35f2`.
+L'objet arbre de départ `0b6067c6…` se refait par `git merge --no-commit c6745e4` sur `c5f8ca7`, puis les trois fichiers de `ede42b4` (contrôlé : même objet).
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_lecture.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
