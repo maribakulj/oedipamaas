@@ -1,0 +1,162 @@
+/*  Tests de l'implémentation de R-J (lot 1 bis, D1c : noms joints par une particule ; interpretation.pl, noms_joints.pl).
+    Analyses en dépendances écrites à la main (sans analyseur ni base), lexique fourni par le test (module noms_joints_index).
+    Ils vérifient la mécanique : la clé consultée, la forme exacte, les chaînes, la racine, l'absence du lexique, le filtre
+    des particules et le contrôle de fraîcheur du lexique ; les exemples de la spécification sont testés à part.  */
+:- use_module('../../oedipamaas/socle/interpretation').
+:- use_module('../../oedipamaas/socle/noms_joints').
+:- use_module('../../oedipamaas/socle/empreinte_code').
+:- use_module(library(plunit)).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- encoding(utf8).
+
+% le lexique fourni par le test
+lexique(Cles) :-
+    absence_du_lexique,
+    dynamic(noms_joints_index:nom_joint/1),
+    forall(member(K, Cles), assertz(noms_joints_index:nom_joint(K))).
+absence_du_lexique :-
+    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> abolish(noms_joints_index:nom_joint/1) ; true ).
+
+% mots(+Texte, +Specs, -Mots) : Specs = m(Forme, Lemme, Categorie, Tete, Relation) ; les positions sont lues dans le texte
+mots(Texte, Specs, Mots) :- mots(Specs, Texte, 0, 1, Mots).
+mots([], _, _, _, []).
+mots([m(F, L, C, H, R)|Ms], Texte, P, I, [mot(I, F, L, C, [], H, R, D, Fin)|Ws]) :-
+    sub_atom(Texte, D, Lg, _, F), D >= P, !,
+    Fin is D + Lg, J is I + 1, mots(Ms, Texte, Fin, J, Ws).
+
+noms(Texte, Specs, Noms) :-
+    mots(Texte, Specs, Ms),
+    once(interpretation:interpreter(Texte, en, description, [phrase(Ms)], Fs)),
+    findall(N, member(nom(_, _, N, _), Fs), Ns0), msort(Ns0, Noms).
+
+% « Joseph of Arimathaea holds the Grail » (les catégories comme un analyseur les donne)
+joseph(T, Ms) :-
+    T = 'Joseph of Arimathaea holds the Grail',
+    Ms = [m('Joseph', 'Joseph', 'PROPN', 4, nsubj), m(of, of, 'ADP', 3, case), m('Arimathaea', 'Arimathaea', 'PROPN', 1, nmod),
+          m(holds, hold, 'VERB', 0, root), m(the, the, 'DET', 6, det), m('Grail', 'Grail', 'PROPN', 4, obj)].
+
+:- begin_tests(noms_joints_lecture, [cleanup(absence_du_lexique)]).
+
+test(forme_dans_le_lexique_un_seul_nom) :-
+    lexique(['JOSEPH OF ARIMATHAEA']), joseph(T, S), noms(T, S, Ns),
+    assertion(Ns == ['Grail', 'Joseph of Arimathaea']).
+
+test(forme_absente_rien_ne_change) :-
+    lexique(['MARY OF EGYPT']), joseph(T, S), noms(T, S, Ns),
+    assertion(Ns == ['Arimathaea', 'Grail', 'Joseph']).
+
+test(seule_difference_un_nom_et_la_relation_de_retirees) :-
+    joseph(T, S), mots(T, S, Ms),
+    lexique(['AUCUN NOM']), once(interpretation:interpreter(T, en, description, [phrase(Ms)], F0)),
+    lexique(['JOSEPH OF ARIMATHAEA']), once(interpretation:interpreter(T, en, description, [phrase(Ms)], F1)),
+    include([F]>>(functor(F, relation, _)), F0, R0), include([F]>>(functor(F, relation, _)), F1, R1),
+    assertion(R0 = [relation(_, _, of, _, _)]), assertion(R1 == []),
+    include([F]>>(functor(F, entite, _)), F0, E0), include([F]>>(functor(F, entite, _)), F1, E1),
+    length(E0, N0), length(E1, N1), assertion(N1 =:= N0 - 1),
+    include([F]>>(F = evenement(_, _, _) ; F = role(_, _, _)), F0, V0), include([F]>>(F = evenement(_, _, _) ; F = role(_, _, _)), F1, V1),
+    assertion(V0 == V1).
+
+test(deux_lectures_identiques) :-
+    lexique(['JOSEPH OF ARIMATHAEA']), joseph(T, S), mots(T, S, Ms),
+    once(interpretation:interpreter(T, en, description, [phrase(Ms)], F0)),
+    once(interpretation:interpreter(T, en, description, [phrase(Ms)], F1)),
+    assertion(F0 == F1).
+
+% l'élision collée, avec un article : la clé est la graphie de surface
+test(elision_et_article) :-
+    lexique(['JEAN DE L\'ESSAI']),
+    T = 'Jean de l\'Essai prie',
+    noms(T, [m('Jean', 'Jean', 'PROPN', 5, nsubj), m(de, de, 'ADP', 4, case), m('l\'', le, 'DET', 4, det),
+             m('Essai', 'Essai', 'PROPN', 1, nmod), m(prie, prier, 'VERB', 0, root)], Ns),
+    assertion(Ns == ['Jean de l\'Essai']).
+
+% deux compléments du même nom : le nom grandit, dans l'ordre du texte
+test(deux_complements_du_meme_nom) :-
+    lexique(['ANNE OF GREEN', 'ANNE OF GREEN OF HILL']),
+    T = 'Anne of Green of Hill',
+    noms(T, [m('Anne', 'Anne', 'PROPN', 0, root), m(of, of, 'ADP', 3, case), m('Green', 'Green', 'PROPN', 1, nmod),
+             m(of, of, 'ADP', 5, case), m('Hill', 'Hill', 'PROPN', 1, nmod)], Ns),
+    assertion(Ns == ['Anne of Green of Hill']).
+
+% la tête doit être la racine de sa grappe : « B of C » joint à « A » d'abord, C ne se joint plus à B
+test(tete_deja_jointe_par_le_lexique) :-
+    lexique(['ANNE OF GREEN', 'GREEN OF HILL']),
+    T = 'Anne of Green of Hill',
+    noms(T, [m('Anne', 'Anne', 'PROPN', 0, root), m(of, of, 'ADP', 3, case), m('Green', 'Green', 'PROPN', 1, nmod),
+             m(of, of, 'ADP', 5, case), m('Hill', 'Hill', 'PROPN', 3, nmod)], Ns),
+    assertion(Ns == ['Anne of Green', 'Hill']).
+
+% la tête, elle-même complément d'un nom propre sans jonction, reste une racine
+test(tete_complement_non_joint) :-
+    lexique(['GREEN OF HILL']),
+    T = 'Anne of Green of Hill',
+    noms(T, [m('Anne', 'Anne', 'PROPN', 0, root), m(of, of, 'ADP', 3, case), m('Green', 'Green', 'PROPN', 1, nmod),
+             m(of, of, 'ADP', 5, case), m('Hill', 'Hill', 'PROPN', 3, nmod)], Ns),
+    assertion(Ns == ['Anne', 'Green of Hill']).
+
+% un titre entre la particule et le nom n'est pas la forme de la règle
+test(titre_entre_les_deux_pas_de_jonction) :-
+    lexique(['ANNE OF GREEN', 'ANNE OF SAINT GREEN']),
+    T = 'Anne of Saint Green',
+    noms(T, [m('Anne', 'Anne', 'PROPN', 0, root), m(of, of, 'ADP', 4, case), m('Saint', saint, 'NOUN', 4, compound),
+             m('Green', 'Green', 'PROPN', 1, nmod)], Ns),
+    assertion(Ns == ['Anne', 'Green']).
+
+% une autre préposition n'est pas une particule
+test(autre_preposition_pas_de_jonction) :-
+    lexique(['ANNE IN GREEN']),
+    T = 'Anne in Green',
+    noms(T, [m('Anne', 'Anne', 'PROPN', 0, root), m(in, in, 'ADP', 3, case), m('Green', 'Green', 'PROPN', 1, nmod)], Ns),
+    assertion(Ns == ['Anne', 'Green']).
+
+test(sans_lexique_la_lecture_s_arrete, [throws(error(existence_error(lexique_des_noms_joints, _), _))]) :-
+    absence_du_lexique, joseph(T, S), noms(T, S, _).
+
+test(sans_forme_candidate_le_lexique_n_est_pas_consulte) :-
+    absence_du_lexique,
+    T = 'Anne holds a book',
+    noms(T, [m('Anne', 'Anne', 'PROPN', 2, nsubj), m(holds, hold, 'VERB', 0, root), m(a, a, 'DET', 4, det),
+             m(book, book, 'NOUN', 2, obj)], Ns),
+    assertion(Ns == ['Anne']).
+
+test(sans_positions_erreur, [throws(error(existence_error(positions_des_jetons, _), _))]) :-
+    lexique(['ANNE OF GREEN']),
+    Ms = [mot(1, 'Anne', 'Anne', 'PROPN', [], 0, root, -1, -1), mot(2, of, of, 'ADP', [], 3, case, -1, -1),
+          mot(3, 'Green', 'Green', 'PROPN', [], 1, nmod, -1, -1)],
+    once(interpretation:interpreter('Anne of Green', en, description, [phrase(Ms)], _)).
+
+:- end_tests(noms_joints_lecture).
+
+:- begin_tests(noms_joints_lexique).
+
+test(particules_entre_deux_mots,
+     [forall(member(K, ['JOSEPH OF ARIMATHAEA', 'JOSEPH D\'ARIMATHIE', 'JOSEPH D’ARIMATHIE', 'ANE D\'OR', 'A VON B', 'A DA B']))]) :-
+    assertion(cle_a_particule(K)).
+
+test(pas_de_particule_entre_deux_mots,
+     [forall(member(K, ['MARY', 'OF MICE', 'D\'ALEMBERT', 'KING OF', 'A D\'', 'OFFICE CLERK', 'A OFF B', 'A THE B', '']))]) :-
+    assertion(\+ cle_a_particule(K)).
+
+test(ecrire_un_lexique_vide_est_refuse, [throws(error(domain_error(liste_non_vide, []), _))]) :-
+    tmp_file(lexique_vide, F), ecrire_noms_joints(F, []).
+
+test(le_lexique_ecrit_est_un_module_lisible) :-
+    tmp_file(lexique, D), make_directory(D), directory_file_path(D, 'noms_joints_index.pl', F),
+    ecrire_noms_joints(F, ['ANE D\'OR', 'MARY OF EGYPT']),
+    absence_du_lexique, load_files(F, [redefine_module(true)]),
+    findall(K, noms_joints_index:nom_joint(K), Ks), assertion(Ks == ['ANE D\'OR', 'MARY OF EGYPT']),
+    absence_du_lexique.
+
+% le lexique présent dans la base est contrôlé comme les maillons : sans empreinte, ou remplacé, il est refusé
+test(fraicheur_du_lexique) :-
+    tmp_file(base_lexique, B), make_directory(B), racine_du_depot(R),
+    directory_file_path(B, 'noms_joints_index.pl', F),
+    ecrire_noms_joints(F, ['MARY OF EGYPT']),
+    controler_chaine(B, R, M0), assertion(M0 == [noms_joints_index-sans_empreinte_de_code]),
+    fichiers_du_code(R, [], Fs), ecrire_empreinte_produit(B, noms_joints_index, R, Fs, [], []),
+    controler_chaine(B, R, M1), assertion(M1 == []),
+    ecrire_noms_joints(F, ['ANE D\'OR']),
+    controler_chaine(B, R, M2), assertion(M2 == [noms_joints_index-produit_remplace]).
+
+:- end_tests(noms_joints_lexique).

@@ -4,16 +4,23 @@
     normaliser_nom(+Nom, -K)  un nom normalisé : capitales sans accents, espaces simples (« Jérôme » → JEROME)
     tete_mot_cle(+Mot, -Nom)  le nom d'un mot clé de la forme « Nom (rôle) » : « Pierre (St) » → « Pierre »
     sens_de_lieu(+Synset)     le sens WordNet est une instance ou une sorte de « location » (synset 100027167)
+    particule_de_nom_joint(?Mot)  les mots de cas qui peuvent joindre deux noms en un seul (règle R-J, lot 1 bis D1c), en minuscules ;
+                              partagés par le lecteur (interpretation.pl) et par le constructeur du lexique (noms_joints.pl)
 
-    Ces trois prédicats viennent de raisonnement.pl, déplacés sans changement (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
+    Les trois premiers prédicats viennent de raisonnement.pl, déplacés sans changement (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
     Ils ne lisent aucun fait dynamique ; seul sens_de_lieu/1 lit WordNet (wordnet:ins/2, wordnet:hyp/2), chargé par la
     base compilée.
 */
 :- module(noms_propres, [ normaliser_nom/2,   % +Nom, -NomNormalisé
                           tete_mot_cle/2,     % +MotCle, -Nom
-                          sens_de_lieu/1      % +Synset (tabulé)
+                          sens_de_lieu/1,     % +Synset (tabulé)
+                          particule_de_nom_joint/1  % ?Mot
                         ]).
 :- encoding(utf8).
+
+particule_de_nom_joint(of). particule_de_nom_joint(de). particule_de_nom_joint('d\''). particule_de_nom_joint('d’').
+particule_de_nom_joint(du). particule_de_nom_joint(des). particule_de_nom_joint(von). particule_de_nom_joint(van).
+particule_de_nom_joint(da). particule_de_nom_joint(di).
 
 tete_mot_cle(Mot, Nom) :- ( sub_atom(Mot, B, _, _, ' (') -> sub_atom(Mot, 0, B, _, Nom) ; Nom = Mot ).
 

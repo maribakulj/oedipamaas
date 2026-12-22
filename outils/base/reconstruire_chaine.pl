@@ -3,6 +3,9 @@
           (outils/definitions/lire_libelles.pl, outils/definitions/compiler_definitions.pl, outils/requetes/compiler_tout.pl)
     puis vérifie que la chaîne obtenue est acceptée par le contrôle de la commande (socle/empreinte_code.pl).
 
+    Avant eux, le lexique des noms joints, noms_joints_index.pl (outils/noms_joints/construire_noms_joints.pl), que definitions_index et
+    requetes_index lisent : il est (re)construit s'il est périmé, s'il manque alors qu'un maillon est à refaire, ou avec --tout.
+
         swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]
 
     BASE        le dossier de la base : il doit contenir iconclass.qlf, wordnet.qlf et ressources.qlf (compilés avant : docs/INSTALLATION.md,
@@ -43,6 +46,7 @@
 programme(libelles_lus, 'outils/definitions/lire_libelles.pl').
 programme(definitions_index, 'outils/definitions/compiler_definitions.pl').
 programme(requetes_index, 'outils/requetes/compiler_tout.pl').
+programme(noms_joints_index, 'outils/noms_joints/construire_noms_joints.pl').
 programme(rangs_sens, 'outils/preference/construire_rangs.pl').
 
 main(Argv) :-
@@ -63,7 +67,13 @@ main(Argv) :-
     (   Analyses == aucune -> true ; must_be(atom, Analyses), ( exists_file(Analyses) -> true ; existence_error(file, Analyses) ) ),
     must_be(boolean, Tout), must_be(boolean, Controle), must_be(boolean, Udpipe),
     (   Depuis \== auto -> must_be(oneof(Chaine), Depuis) ; true ),
-    controler_chaine(Base, Racine, Maillons0),
+    controler_chaine(Base, Racine, MaillonsAvant),
+    (   Controle \== true, lexique_a_construire(Base, Chaine, Tout, Depuis, MaillonsAvant)
+    ->  (   chaine_a_refaire(Base, Chaine, Tout, Depuis, MaillonsAvant) -> verifier_registre(Base, SansRegistre) ; true ),   % avant toute reconstruction
+        reconstruire(noms_joints_index, Base, Racine, Udpipe, Analyses, SansRegistre),
+        controler_chaine(Base, Racine, Maillons0)                                         % un lexique changé périme ses avals
+    ;   Maillons0 = MaillonsAvant
+    ),
     rangs_perimes(Rangs, Base, Racine, RangsPerime),
     append(Maillons0, RangsPerime, Maillons),
     (   Tout == true -> Debut = libelles_lus
@@ -74,7 +84,8 @@ main(Argv) :-
     (   Controle == true
     ->  (   Maillons == [] , Debut == aucun -> format(user_error, "chaîne à jour : ~w~n", [Base])
         ;   texte_ou_absent(Base, Chaine, Maillons0, T), rangs_en_texte(RangsPerime, TR),
-            format(user_error, "chaîne à refaire à partir de ~w : ~s~s~n", [Debut, T, TR]), halt(1)
+            ( Debut == aucun, memberchk(noms_joints_index-_, Maillons0) -> Depart = noms_joints_index ; Depart = Debut ),
+            format(user_error, "chaîne à refaire à partir de ~w : ~s~s~n", [Depart, T, TR]), halt(1)
         )
     ;   Debut == aucun, ( Rangs == false ; RangsPerime == [], Tout \== true )
     ->  format(user_error, "chaîne à jour : rien à reconstruire (~w)~n", [Base])
@@ -92,6 +103,18 @@ main(Argv) :-
         ;   texte_du_refus(Base, Apres0, T2),
             throw(error(chaine_non_acceptee(Apres), context(main/1, T2)))
         )
+    ).
+
+% le lexique des noms joints est à construire : --tout ; périmé ; ou absent alors qu'un maillon est à refaire
+lexique_a_construire(Base, Chaine, Tout, Depuis, Maillons) :-
+    (   Tout == true -> true
+    ;   memberchk(noms_joints_index-_, Maillons) -> true
+    ;   \+ present(Base, noms_joints_index), chaine_a_refaire(Base, Chaine, Tout, Depuis, Maillons)
+    ).
+chaine_a_refaire(Base, Chaine, Tout, Depuis, Maillons) :-
+    (   Tout == true -> true
+    ;   Depuis \== auto -> true
+    ;   premier_a_refaire(Base, Chaine, Maillons, _)
     ).
 
 % verifier_registre(+Base, +SansRegistre) : requetes_index.pl (compiler_tout.pl) exige BASE/defauts_ressource.pl, ou --sans-registre, et refuse
