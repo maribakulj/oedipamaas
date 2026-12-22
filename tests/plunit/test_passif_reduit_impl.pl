@@ -210,10 +210,14 @@ test(voix_indecidable_evenement, Ps == [consecrate]) :-
 
 test(sujet_herite) :-
     libelle(O),
+    % voix indécidable : le sujet hérité ne reçoit pas de rôle non plus
     roles(herite, en, O, Rs), assertion(Rs == [mock-patient-'Samuel']),
-    roles(herite_chaine, en, O, Rc), assertion(Rc == [feed-patient-'Samuel']),
-    % avec « by » : agent ; le sujet hérité n'est pas écrit (le lecteur ne distribue pas un sujet sur une coordination)
-    roles(herite_by, en, O, Rb), assertion(Rb == [crown-agent-elder, mock-patient-'Samuel']).
+    roles(herite_chaine, en, O, Rc), assertion(Rc == [feed-patient-'Samuel', mock-patient-'Samuel']),
+    % avec « by » : le sujet hérité est patient, « by » agent
+    roles(herite_by, en, O, Rb), assertion(Rb == [crown-agent-elder, crown-patient-'Samuel', mock-patient-'Samuel']),
+    % un passif réduit sans objet hérite aussi ; sans l'option, rien n'est distribué
+    roles(coordonnes, en, O, Rp), assertion(memberchk(suckle-patient-'Samuel', Rp)),
+    roles(coordonnes, en, [], Rt), assertion(\+ memberchk(suckle-_-'Samuel', Rt)).
 
 test(sujet_herite_refuse) :-
     libelle(O),

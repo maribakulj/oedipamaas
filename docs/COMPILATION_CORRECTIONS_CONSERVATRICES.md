@@ -898,9 +898,10 @@ Lecture : le `nsubj` est patient ; un `obl` introduit par « by » est agent (la
   l'objet ne reçoivent de rôle de V (ni le nom de tête d'un `acl`) : ni la lecture active ni la passive ne sont affirmées. L'événement reste, les autres
   compléments gardent leur lecture. Raison `passif_reduit_voix_indeterminee(Lemme)`, jamais `compilee`.
 - **Verbe coordonné** : un `conj` sans `nsubj` propre prend pour sujet celui du verbe qui le gouverne, quand ce verbe satisfait la règle (à travers une
-  chaîne de `conj`) : « Samuel mocked and crowned king » est indécidable pour « crowned ». Ce sujet hérité décide du cas **seulement** : le lecteur ne
-  distribue pas un sujet sur une coordination et ne lui écrit donc aucun rôle, ni ici ni pour un passif sans objet (§ 4 de la spécification : la
-  correction ne fait que remplacer un rôle, ajouter un agent « by » ou ajouter une raison). Point remonté à l'orchestrateur.
+  chaîne de `conj`) : « Samuel mocked and crowned king » est indécidable pour « crowned ». Ce sujet hérité décide du cas et reçoit le rôle qu'un sujet
+  propre recevrait : patient d'un passif réduit (avec ou sans attribut, « Samuel fed and suckled by Hannah »), aucun rôle quand la voix est
+  indécidable. C'est un rôle **ajouté**, que l'énumération du § 4 de la spécification (remplacer un rôle, ajouter un agent « by » ou une raison) ne
+  mentionne pas : point remonté à l'orchestrateur. Le nom de tête d'un `acl` gouverneur n'est pas un `nsubj` : il n'est pas hérité.
 - **Objet direct sans sujet** (« crucified Christ », « branded person ») : participe antéposé ou épithète, l'objet est bien le patient (spécification,
   § 3 bis). La règle ne touche pas le verbe : lecture d'avant, « by » compris, et aucune raison, que les conditions soient établies ou non. « Sujet »
   s'entend d'un enfant `nsubj` du verbe (sous-relations comprises) ou, pour un `conj`, du sujet hérité.

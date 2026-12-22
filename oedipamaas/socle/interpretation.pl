@@ -488,6 +488,10 @@ role_de(Ts, Ents, T, Role, E) :-
     ;   rel_de_base(R, acl), \+ relative(Ts, T), \+ passif_reduit_sans_voix(Ts, T),
         jeton(Ts, S, H, N), entite_du_jeton(Ts, Ents, N, E),
         (   ( trait(T, 'Tense', 'Past') ; trait(T, 'Voice', 'Pass') ) -> Role = patient ; Role = agent )
+    ;   passif_reduit_lu(Ts, T), \+ enfant(Ts, S, I, nsubj, _),              % PR-1 : le sujet hérité d'un conj
+        sujet_du_verbe(Ts, T, X), X = t(_, IX, _, _, _, _, _, RX, _, _),
+        role_syntaxique(Ts, T, RX, S, IX, Role),
+        referent(Ts, Ents, X, E)
     ).
 
 role_syntaxique(Ts, V, nsubj, _, _, Role) :-
@@ -534,7 +538,7 @@ passif(Ts, V) :-
 %   - sans « by » (« consecrated bishop » comme « sowed good seeds ») : voix indécidable ; ni le sujet ni l'objet ne reçoivent de rôle de V, ni la lecture
 %     active ni la passive ne sont affirmées (raison passif_reduit_voix_indeterminee).
 % Le sujet est un enfant nsubj de V (sous-relations comprises) ; un conj sans nsubj propre prend pour sujet celui du verbe qui le gouverne, quand ce verbe
-% satisfait la règle. Ce sujet hérité décide du cas seulement : le lecteur ne lui écrit aucun rôle (il ne distribue pas un sujet sur une coordination).
+% satisfait la règle : ce sujet hérité décide du cas et reçoit le rôle que le sujet propre recevrait (patient ; aucun rôle quand la voix est indécidable).
 % Avec un objet et sans sujet (« crucified Christ », « branded person »), le participe est antéposé ou épithète et l'objet est bien le patient : la règle ne
 % touche pas V, sans raison (§ 3 bis). Quand une condition ne peut pas être établie (VerbForm absent sous Tense=Past ; relation dep, orphan ou
 % reparandum ; tête absente de la phrase), la lecture est celle d'avant et la raison passif_reduit_indetermine le dit. Une condition établie fausse
@@ -555,7 +559,7 @@ passif_reduit_jeton(Ts, V, Cas) :-
     Valeur \== faux,
     V = t(S, I, _, _, _, _, _, _, _, _),
     (   enfant(Ts, S, I, obj, _)
-    ->  a_un_sujet(Ts, V), cas_avec_objet(Valeur, Ts, V, Cas)
+    ->  once(sujet_du_verbe(Ts, V, _)), cas_avec_objet(Valeur, Ts, V, Cas)
     ;   Valeur == inconnu -> Cas = indetermine
     ;   Cas = passif
     ).
@@ -563,10 +567,11 @@ passif_reduit_jeton(Ts, V, Cas) :-
 cas_avec_objet(inconnu, _, _, indetermine).
 cas_avec_objet(vrai, Ts, V, Cas) :- ( complement_en_by(Ts, V) -> Cas = avec_attribut ; Cas = voix_indeterminee ).
 
-% un sujet propre, ou, pour un conj, celui du verbe qui le gouverne quand ce verbe satisfait la règle (§ 3 ter) ; semi-déterministe
-a_un_sujet(Ts, t(S, I, _, _, _, _, H, R, _, _)) :-
-    (   enfant(Ts, S, I, nsubj, _) -> true
-    ;   rel_de_base(R, conj), jeton(Ts, S, H, Tete), conditions_passif_reduit(Ts, Tete, vrai), a_un_sujet(Ts, Tete)
+% sujet_du_verbe(+Ts, +V, -Sujet) : un sujet propre de V, ou, à défaut et pour un conj, celui du verbe qui le gouverne quand ce verbe satisfait la règle
+% (§ 3 ter), à travers une chaîne de conj
+sujet_du_verbe(Ts, t(S, I, _, _, _, _, H, R, _, _), Sujet) :-
+    (   enfant(Ts, S, I, nsubj, _) -> enfant(Ts, S, I, nsubj, Sujet)
+    ;   rel_de_base(R, conj), jeton(Ts, S, H, Tete), conditions_passif_reduit(Ts, Tete, vrai), sujet_du_verbe(Ts, Tete, Sujet)
     ).
 
 % un obl de V introduit par « by »
