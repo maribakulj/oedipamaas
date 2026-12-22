@@ -948,9 +948,32 @@ Message de la propriétaire du 20/12 au soir (« Recentrage scientifique et nouv
 - L'intégration est centralisée dans un seul fil, pour éviter les conflits entre agents ; `main` est vérifiée après
   chaque fusion. La propriétaire n'autorise plus individuellement chaque opération d'intégration ordinaire.
 
+## XVI. Priorités du 22/12
+
+Message de la propriétaire du 22/12. Elle juge satisfaisants les résultats des PR #71 à #78 et l'application de la
+politique d'intégration (INT-20b), qui est maintenue.
+
+### PRI-22. Priorités
+- **Date :** 22/12. **Auteur :** propriétaire. **État :** décidée.
+1. **Reproductibilité.** Identifier et résoudre la cause des divergences observées sur 12 textes parmi 600 lors de deux
+   exécutions du même état du moteur. « La reproductibilité des conclusions est une condition essentielle du projet. »
+   Distinguer les effets du délai des éventuels défauts de déterminisme (voir L-DET, « État des questions »).
+2. **Alignements lexicaux et désignations.** Poursuivre leur correction. Récupérer en priorité les références
+   nécessaires à l'évaluation O3-S (#73) **avant** de développer de nouvelles variantes.
+3. **Performances.** Exploiter les premières mesures computationnelles (#76, PERF-20) pour identifier les principales
+   possibilités d'optimisation du noyau, de l'indexation et du parallélisme, **sans modifier les garanties logiques**.
+   Rejouer les mesures sur un état intégré et reproductible.
+4. **Canaux distincts.** Le canal des sujets déclarés (A⁻) et le prototype narratif restent des composants distincts.
+   Les résultats sur les différences entre récits sources et conventions iconographiques sont jugés particulièrement
+   intéressants. **Aucun transfert automatique de faits entre ces couches** (CR-LIENS, Q-R14).
+5. **Qualification des premières familles de notations.** Privilégier la production d'un ensemble d'annotations
+   réellement fiables. Les prochains résultats doivent montrer des gains effectifs de validité sémantique et
+   d'exploitabilité, au-delà du nombre de tests, de protocoles ou de conclusions formellement démontrées.
+- Les travaux validés continuent d'être intégrés sans attendre de nouveaux arbitrages non bloquants.
+
 ---
 
-## État des questions (tenu à jour ; dernière mise à jour : 20/12)
+## État des questions (tenu à jour ; dernière mise à jour : 22/12)
 
 Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
 CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
@@ -1014,6 +1037,7 @@ même quand une décision les traite.
 | L-C5 | les améliorations du noyau, de K et de la compilation ne se traduisent pas encore en précision du codage libre | campagne c5 (#67) | ORI-20 |
 | L-ECH | aucun code juste observé dans un échantillon de résultats écartés ne prouve l'absence de perte de rappel | C5-20 | mesure des omissions de bout en bout |
 | L-REP | l'égalité des comptes de codes ne garantit pas l'identité de deux états du moteur | c5 (#67) | REP-20 |
+| L-DET | deux exécutions du même état du moteur divergent sur 12 textes parmi 600 ; cause (délai ou défaut de déterminisme) non établie | `docs/CAMPAGNE_B_LOT1.md` § 8 (mesure du lot 1, #78) | PRI-22 (1) : à identifier et résoudre |
 
 ### 4. Questions réellement ouvertes
 
