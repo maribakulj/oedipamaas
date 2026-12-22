@@ -1,0 +1,118 @@
+# Reproductibilité des conclusions : la lecture d'un texte dépendait de son lot (22/12/2026)
+
+Objet : la priorité 1 du 22/12 (« identifier et résoudre la cause des divergences observées sur 12 textes parmi 600 lors de
+deux exécutions du même état du moteur ; distinguer les effets du délai des éventuels défauts de déterminisme »).
+
+## 1. Le constat d'origine
+
+Mesure du lot 1 de la campagne B (`docs/CAMPAGNE_B_LOT1.md` ; détail : branche de données, `etudes_1912/campagne_b_1912/lot1/mesure/MESURE.md`,
+§ 4). Deux exécutions de l'état « avant » (code `ec1dec2b`, base `base_main_1912`, commande, délai 30 s), sur 600 textes
+réels complets dans les deux, avec des blocs de 50 documents de composition différente : 12 textes rendent des codes
+différents (78 codes perdus, 32 gagnés) et 23 textes des hypothèses différentes (sens supposés : « island → earth »,
+« porter → redouter »). Les textes durent bien moins que le délai. La cause n'avait pas été étudiée.
+
+## 2. La cause : un défaut de déterminisme de la lecture, pas le délai
+
+La commande lit tous les documents d'une langue d'un fichier d'entrée en **un seul appel d'UDPipe**
+(`udpipe:analyser_lot/3` : les textes sont joints par une ligne vide). Sans l'option `--immediate`, UDPipe 1 lit toute son
+entrée comme **un seul bloc** (`src/model/pipeline.cpp` : `getwhole` ; avec `--immediate`, `read_block`, c'est-à-dire un
+paragraphe, jusqu'à une ligne vide). Son segmenteur est un réseau récurrent sur les caractères : sur un bloc unique, la
+coupe des mots et des phrases d'un texte dépend des textes qui l'entourent et de sa position. Le même texte, dans deux
+lots différents, n'est donc pas toujours lu de la même façon ; l'étiquetage et l'arbre suivent la coupe.
+
+Preuves (scripts et sorties : archive privée du fil, § 7) :
+
+1. **Un texte, deux lots.** `joconde:08940005280` : 179 codes seul et dans son bloc de l'exécution « avant », 156 dans son
+   bloc du contrôle. Dans le bloc du contrôle, UDPipe lit « bras. » comme un seul mot (au lieu de « bras » et « . ») :
+   « bras. » n'a aucun sens, et les codes du corps humain (`31A2541`…) tombent. Rejoué avec la commande sur les 7 premiers
+   documents du bloc seulement : 179 (la lecture dépend aussi des textes qui suivent).
+2. **Les 12 textes sur 12.** Chacun des 12 textes dont les codes changent est lu autrement par UDPipe dans son bloc de
+   l'une et de l'autre exécution : coupe différente pour 7 (« bras. », « mains; », « neuf. », mots composés), catégories
+   ou arbre différents pour 5 (« Redouté » nom propre ou verbe *redouter*, « Island » nom propre ou nom commun, « Pope »
+   nom ou adjectif). Aucun autre mécanisme n'est nécessaire pour les expliquer.
+3. **Les écarts « non attribués » du lot 1.** La mesure avant/après de D2 gardait 33 textes aux différences sans lien
+   avec une liste de noms (`MESURE.md`, § 3 et § 4). Les trois états y avaient des blocs de même nom mais **pas de même
+   composition** (les documents déjà rendus par une première passe n'étaient pas relancés, et ce n'étaient pas les mêmes
+   d'un état à l'autre). Pour les 33 textes sur 33, la lecture d'UDPipe diffère entre le bloc de l'état « avant » et
+   celui de l'état « d2seul » (qui ont le même `interpretation.pl`). Ces écarts sont donc du bruit de lecture, non des
+   effets de D2.
+4. **Un cas synthétique.** Un texte écrit pour l'essai (« La Vierge assise tient l'Enfant dans ses bras. ») répété
+   400 fois entre des remplissages tirés au hasard (graine fixe) : 32 copies sur 400 (8 %) sont lues autrement que le
+   texte seul ; 0 sur 400 avec `--immediate`.
+
+Ce n'est pas un effet du délai : un même lot donne toujours la même lecture (UDPipe est déterministe à entrée égale), et
+la lecture ne dépend pas de l'horloge. C'est un défaut de déterminisme **par rapport au document** : la sortie d'un
+document dépendait des autres documents envoyés avec lui. Le contrat de la commande (une ligne par document) suppose le
+contraire.
+
+## 3. La correction
+
+`oedipamaas/socle/udpipe.pl` passe `--immediate` à UDPipe : chaque paragraphe, donc chaque texte du lot, est segmenté à
+part. Les positions (`TokenRange`) restent comptées depuis le début de l'entrée (contrôlé). Un texte n'a jamais de ligne
+vide (`analyser_lot/4` les remplace par « espace + saut de ligne », même longueur) : un texte seul est lu exactement comme
+avant. Le modèle reste chargé une fois par appel : le coût d'un lot ne change pas.
+
+`outils/comparaisons/lemmes.py` (les lignes de base lexicales du banc comparatif), qui doit appeler UDPipe « avec les
+mêmes options que le moteur » et lit aussi ses fragments par lots, reçoit la même option.
+
+Test de non-régression : `tests/plunit/test_lecture_independante.pl` (lot **synthétique**, aucune notice de musée ; joué
+par le job « chaîne complète sur extraits » de la CI, où UDPipe est installé). Sans la correction, 3 tests sur 4
+échouent (une copie de la cible lue « bras. », un texte du contexte lu « tableau; », l'ordre du lot change la lecture) ;
+avec elle, les 4 passent : chaque texte est lu comme seul, quel que soit l'ordre du lot.
+
+## 4. Vérification sur les textes réels (code `ec1dec2b` + la correction, base `base_main_1912`)
+
+- **Le bloc du contrôle** (50 textes) rejoué dans son ordre et dans l'ordre inverse (chaque texte y a un autre
+  voisinage et un autre passé du processus) : `joconde:08940005280` rend 179 codes ; 49 documents sont identiques champ
+  pour champ (hors temps) ; le 50e (`joconde:50060000286`) a les mêmes codes et le même statut décisionnel
+  (`complet: true`) et ne diffère que par son diagnostic des conditions nécessaires, interrompu par le délai dans les
+  deux exécutions (515 et 590 nécessaires interrompues, `complet_diagnostic` et `necessaire_etat` d'un code) : c'est un
+  effet du délai, signalé dans la sortie (§ 5).
+- **Les 600 textes du contrôle**, deux exécutions de blocs et d'ordres différents (blocs de 50, graine 20261221 ; blocs
+  de 40, graine 7 ; deux processus par exécution, les deux exécutions en même temps) : **en cours** à l'ouverture de la
+  PR ; le résultat sera écrit ici.
+
+## 5. Le délai : ce qui dépend encore de l'horloge, et comment le lire
+
+Le délai par document (30 s par défaut) reste, par construction, une source de variation entre exécutions. Elle est
+**signalée** dans la sortie et ne touche que :
+
+1. **Les documents interrompus** (`complet: false`, `interruption: {cause: "delai", phase}`) : ce qu'ils rendent dépend du
+   moment de l'interruption, donc de la machine et de sa charge (`qualification` le dit). Le fil du banc l'a observé
+   (fr-142, fr-156 : codes différents à chaque exécution ; la phase interrompue peut changer). Ils ne se comparent pas.
+2. **Le diagnostic des nécessaires d'un document complet** (`complet: true`, `complet_diagnostic: false`,
+   `interruption_diagnostique: {cause: "delai", necessaires_interrompues: N}`) : les champs décisionnels (codes,
+   suffisantes, vérification) sont stables ; les champs de diagnostic (`necessaire`, `necessaire_etat`, `N`) varient.
+
+Règle de comparaison entre deux exécutions : ne comparer que les documents `complet: true` des deux côtés ; ne comparer
+les champs de diagnostic des nécessaires que si `complet_diagnostic` est vrai des deux côtés. Une variation hors de ces
+deux cas est un défaut de déterminisme, à signaler.
+
+## 6. Limites et risques restants, déclarés
+
+- **Mesures antérieures.** Toute mesure faite par lots avec UDPipe (commande, harnais de c5 et `outils/vertical/coder.pl`,
+  banc comparatif) contient ce bruit de lecture, de l'ordre de 2 % des textes. Deux exécutions **aux mêmes lots** restent
+  identiques (c'est ce que le banc a vu : 75 945 couples identiques entre E7 et `main`) ; une comparaison entre lots
+  différents ne l'est pas. Les résultats publiés ne sont pas recalculés ici ; une mesure qui en compare deux devrait être
+  rejouée avec la correction. Après la correction, la lecture d'un texte change par rapport aux anciennes mesures pour les
+  textes qui y étaient lus autrement que seuls.
+- **Chaîne de la base.** `udpipe.pl` fait partie de l'empreinte du code des trois maillons de la base : une base
+  construite avant la correction est désormais `index_perime`. La reconstruire (`swipl outils/base/reconstruire_chaine.pl
+  BASE --tout --analyses=<libelles_lus.pl>`, recette du banc : environ 15 minutes) ; avec `--analyses`, les libellés ne
+  sont pas relus et leur contenu ne change pas. La base intégrale lit les libellés avec Stanza (D18), non touchée par
+  cette correction. La base de la CI lit ses libellés avec UDPipe par lots de 2 000 : sa lecture des libellés change pour
+  ceux qui dépendaient de leur lot.
+- **Stanza** (`OEDIPAMAAS_ANALYSEUR=stanza`) n'a pas été vérifié : il n'est pas installé dans cet environnement ; il lit
+  aussi un lot en un appel.
+- **Interruption avalée** (risque identifié, **non observé**) : sous le délai, une interruption asynchrone
+  (`call_with_time_limit` de la lecture et de l'indexation, garde dure) qui tomberait dans un `catch(_, _, fail)` situé à
+  l'intérieur d'un calcul tabulé ou mis en mémoire pour tout le processus (par exemple `specialisation:alternatives/2`,
+  tabulé, qui appelle `catch(notation:analyser(...), _, fail)`) y laisserait une table complète mais fausse pour les
+  documents suivants. Aucune des exécutions de ce fil ne le montre (§ 4). Un garde-fou possible : vider les tables et les
+  mémoires après tout document interrompu ; non fait (coût et champ à mesurer d'abord).
+
+## 7. Données
+
+Les sorties brutes, les scripts de diagnostic et les journaux de ce fil sont dans l'archive privée
+`/mnt/project-files/reproductibilite_2212/` (textes de musées : conservation privée). Aucun texte de notice n'est dans le
+dépôt.
