@@ -82,7 +82,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
 
 Arrêts sans écriture (pas de valeur par défaut) : ligne O sans `niveau`, `s1_b2` ou `classe_d_usage` ; aucun libellé
 dans `txt/<langue>/` (langues des textes et anglais) ; plafond qui ne laisse aucun texte, ou pool vide ; notation de U-K
-hors U-tout ; U-K vide alors que O conclut des codes ; `--sel` mal formé ; `--reemploi` incomplet ou incohérent.
+hors U-tout sans clé ni parenthèse (celles-là sont hors U-tout par définition, § 2.7) ; U-K vide alors que O conclut des codes ; `--sel` mal formé ; `--reemploi` incomplet ou incohérent.
 
 ## Sorties du dossier
 

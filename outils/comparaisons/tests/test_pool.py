@@ -499,6 +499,16 @@ def test_univers_k_controle(tmp_path, contenu, message):
     assert not (tmp_path / "s").exists()
 
 
+def test_univers_k_notations_a_parentheses(tmp_path):
+    """§ 2.7 : les notations à texte entre parenthèses (avec espaces) et les clés sont hors U-tout par définition ; K
+    peut les compiler. Une ligne est une notation."""
+    args = monter(tmp_path)
+    contenu = "1A001\n1A001(DEUX MOTS)\n1A001(+1)\n1A001(+ TROIS PETITS MOTS)\n"
+    (tmp_path / "u_k.txt").write_text(contenu, encoding="utf-8")
+    assert pool.lire_univers(str(tmp_path / "u_k.txt")) == set(contenu.splitlines())
+    pool.construire(sortie=str(tmp_path / "s"), **args)
+
+
 def test_consigne_autonome(tmp_path):
     """R5 (BANC § 3.1, § 3.4) : la question et les réponses de c5 sont dans feuilles/, sans renvoi au dépôt."""
     args = monter(tmp_path)

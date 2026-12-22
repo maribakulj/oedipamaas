@@ -144,6 +144,12 @@ def ecrire_json(chemin, objet):
         f.write("\n")
 
 
+def lire_univers(chemin):
+    """Une notation par ligne. Une notation à texte entre parenthèses contient des espaces : on ne coupe pas dessus."""
+    with open(chemin, encoding="utf-8") as f:
+        return {ligne for ligne in f.read().splitlines() if ligne}
+
+
 # ------------------------------------------------------------------ probabilités et tirage (BANC § 3.2)
 def probabilite_rang(rang):
     """Probabilité d'inclusion d'un couple par la liste d'un système, selon son rang (BANC § 3.2)."""
@@ -638,11 +644,13 @@ def construire(systemes, textes, univers_tout, univers_k, c5, dossier_iconclass,
     sel = sel_effectif(sel)
     code = os.path.dirname(os.path.abspath(__file__))
     corpus = charger_corpus(textes)
-    u_tout = set(open(univers_tout, encoding="utf-8").read().split())
-    u_k = set(open(univers_k, encoding="utf-8").read().split())
-    hors_univers = u_k - u_tout                      # BANC § 2.7 : U-K est une partie de U-tout
+    u_tout, u_k = lire_univers(univers_tout), lire_univers(univers_k)
+    # BANC § 2.7 : U-tout exclut les clés (« + ») et les textes libres entre parenthèses, que K peut compiler ; toute
+    # autre notation de U-K doit être dans U-tout
+    hors_univers = {n for n in u_k - u_tout if "+" not in n and "(" not in n}
     if hors_univers:
-        raise Erreur("U-K : %d notation(s) hors U-tout, dont %r" % (len(hors_univers), min(hors_univers)))
+        raise Erreur("U-K : %d notation(s) hors U-tout sans clé ni parenthèse, dont %r"
+                     % (len(hors_univers), min(hors_univers)))
     jugements, exclus_perimetre, chemins_c5 = charger_c5(c5, corpus)
     precedentes, chemins_precedentes = ajouter_executions(jugements, reemplois, corpus)
 
