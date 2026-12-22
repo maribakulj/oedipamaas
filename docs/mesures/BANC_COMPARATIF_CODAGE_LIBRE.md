@@ -527,6 +527,8 @@ Seules celles qui changent une garantie, engagent une dépense ou demandent une 
 - **QC-1 (seuils de la qualification renforcée, § 7.2, R7 retiré).** Les seuils proposés (R1 : borne ≥ 0,95 sur au moins 150 codes, soit au plus 2 erreurs sur 150 ; R3 :
   2 faux pour 100 textes ; R4 : 90 % ; R6 : 20 justes pour 1 000 descriptions) conviennent-ils, ou faut-il les durcir ou les
   assouplir ? Ils doivent être fixés avant la mesure sur le jeu indépendant ; ils ne bloquent pas le banc de développement.
+  Proposition détaillée en trois jeux de seuils, avec probabilités de qualification et charge d'annotation :
+  `QC1_PROPOSITION_SEUILS_2212.md` (recommandé : B, au plus 9 erreurs sur 200 codes jugés).
 - **QC-2 (codage direct par LLM)** : **tranchée** le 20/12 par le recentrage : facultatif et secondaire, aucun chantier
   coûteux ; L4 sort du programme (§ 2.6).
 - **QC-3 (ICARUS, volume potentiel).** Le jeu ICARUS (Zenodo, CC BY 4.0 au niveau de l'enregistrement, titres et notations
