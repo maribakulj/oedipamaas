@@ -416,6 +416,23 @@ même identifiant est refusée de même (`analyse_jetons_en_double(S, I)`), parc
 plus définie. Le contrôle est linéaire en nombre de jetons. Aucune analyse réelle observée n'est mal formée ; une tête
 absente reste tolérée (sûre en v1 ; la v2, qui ne sert qu'à la comparaison, y échoue ouverte).
 
+**X-ic bis, nature des écarts entre récits sources et conventions (22/12).** Les 59 faits sans appui ne forment pas
+une seule catégorie. Typologie à deux classements indépendants (accord 48/59, κ = 0,78, 11 désaccords adjugés) : 15
+attributs, gestes ou figures conventionnels ; 8 absences de composition (« Marie seule ») ; 7 traditions ou autres
+sources ; 7 énoncés sur la représentation ; 7 appuis hors du passage retenu (artefact du protocole : en les tenant pour
+appuyés, 27,4 % [21,5 ; 34,1] au lieu de 31,1 %, chiffre publié inchangé) ; 6 instants non narrés ; 4 interprétations
+théologiques ; 2 rôles inférés ; 2 imprécisions du libellé ; 1 lieu ajouté. Les 6 contradictions de X-ic sont toutes
+des absences de composition : les transférer dans N y écrirait des faits faux. L'écart se concentre dans les
+sous-notations (36 % de leurs faits sans appui, contre 12,5 % pour la notation de l'épisode) : ce qui distingue une
+variante iconographique est souvent ce que le texte ne dit pas. Relation avec N, représentée sans transfert : 113 des
+131 faits appuyés ont un fait N correspondant (44 exacts). Limite relevée : la découpe des libellés retire le renvoi
+`~`, qui peut fixer le sens de l'assertion (F066) ; jugement conservé. Détail : `etudes_s9/XIC2/` (`RAPPORT.md`).
+
+**Utilité de N : protocole figé avant mesure (22/12).** Usages consultatifs seulement, dans le canal exploratoire :
+reconnaissance d'épisode (U1), signalement d'un écart au récit, sans retrait ni baisse de statut (U2), choix d'une
+sous-notation (U3, hypothèse nulle attendue d'après X-ic bis). Critères fixés d'avance ; aucune extension de N au-delà
+d'une vingtaine d'épisodes sans nouvelle décision. `etudes/chantier_r_2012/utilite_n/PROTOCOLE.md` (sha256 f0410c4e…).
+
 **Suite proposée.** `ancrage/2` et le lot D-p, avec la règle V1 de Q-R5 en option désactivée par défaut (mesure
 avant/après sur le même lot) ; la mesure d'utilité de N avant tout enrichissement.
 

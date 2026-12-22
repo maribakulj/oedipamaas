@@ -359,9 +359,25 @@ libellé d'Iconclass. L'apport de L2 après exclusion des œuvres est presque nu
   - complément non reconnu (nom propre en minuscules : « by rubens ») ;
   - ajout qui n'est pas un complément (« Helena, study (Gn 22) », « Helena, 1860 (Gn 22) »). D4 le dit pour toute forme :
     `declare` admet une forme restante « non désignante ».
+  Revue ciblée de D17 (22/12, non bloquante) : règle strictement soustractive (charge de 23 848 déclarations : 1 124
+  `declare` → `ambigu`, 0 montée, rien de retiré). Elle crée de faux conflits, dans le sens prudent (la bonne notation
+  reste dans l'union) : un lieu qui fait partie de l'épisode (« Saint Paul à Rome (Ac 27-28) », « Saint Paul in Prison
+  (Ac 21) ») ; une casse de titre ou la particule « de » qui font lire le reste comme un complément (« Paul In Rome By
+  Rubens (Ac 27-28) », « Paul In Rome de Rubens »). Options écartées pour l'instant : O1 (suite de compléments après un
+  personnage) seulement après mesure sur des titres réels ; O2, O3 (récursion sur toutes les désignations, tout préfixe
+  reconnu) touchent D4 et seraient une décision ; O4, à formuler, sans urgence : le plus long segment désignant
+  compatible l'emporte sur le segment-personnage.
 - Le validateur relâché par D12 accepte un fondement mixte avec `nom_seul` sans personnage (la commande ne produit pas
   de telles lignes) ; l'ordre des rejets de D14 masque le compte de D5 (la somme reste exacte) ; une erreur d'écriture
   du manifeste après le renommage laisse la sortie sans manifeste (code 2) ; D15 coûte du rappel (« Macbeth (Act 1) »).
 - R3 : `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre.
-- X0 : vérifié localement avec une base de travail ; la CI ne lance pas les tests du canal explicitement.
+- X0 : vérifié localement avec une base de travail. Les fichiers `test_sujets_impl`, `test_sujets_acceptation` et
+  `test_separation_couches` sont lancés par le job bloquant `tests` (`tests/test_plunit.py` prend tous les
+  `tests/plunit/test_*.pl`) ; les tests X0, qui demandent la base et UDPipe, y sont sautés.
+- Séparation des couches (22/12) : `tests/plunit/test_separation_couches.pl` garde la figure, le canal et le prototype
+  narratif N (aucun code ne lit N ; aucun chargement croisé, y compris `ensure_loaded`, `consult` ou `initialization` ;
+  le canal refuse les statuts de la figure et ignore ses champs). Les gardes de `test_sujets_impl` (groupe
+  `separation`) ne voyaient que les prédicats importés (`xref_uses_file/3` appelé avec les arguments dans le mauvais
+  ordre) : corrigé. Le groupe `s1` de l'acceptation garde un angle mort (un `ensure_loaded` d'un fichier sans module
+  n'y est pas vu) ; il n'est pas modifié, la nouvelle garde le couvre.
 
