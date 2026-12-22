@@ -1427,7 +1427,68 @@ test(d16_la_table_v2_du_banc_de_construction_compte_ses_gardes_sans_p31) :-
     assertion(integer(M1.comptes.l2_elements_gardes_sans_p31)), assertion(integer(M2.comptes.l2_elements_gardes_sans_p31)),
     assertion(M1.comptes.l2_elements_gardes_sans_p31 =:= 4), assertion(M2.comptes.l2_elements_gardes_sans_p31 =:= 4).     % Q1 à Q4 : `classes` vide
 
+% --- D17 : un segment-personnage compte comme un conflit avec la référence ----------------------------------------------------------
+% La monotonie : un complément d'agent ou de lieu ajouté à un titre ne fait pas monter le statut.
+d17_egale(Sorte, La, Avec, Sans) :-
+    designer(La, Sorte, Avec, designation(S1, N1, P1, _, _)), designer(La, Sorte, Sans, designation(S2, N2, P2, _, _)),
+    assertion(Avec-S1-N1-P1 == Avec-S2-N2-P2).
+test(d17_helena_by_rossetti_gn_22_a_le_statut_de_helena_gn_22) :-
+    forall(member(La-Avec-Sans, [en-"Helena by Rossetti (Gn 22)"-"Helena (Gn 22)", fr-"Helena par Rossetti (Gn 22)"-"Helena (Gn 22)",
+                                 en-"Helena, by Rossetti (Gn 22)"-"Helena (Gn 22)", aucune-"Helena by Rossetti (Gn 22)"-"Helena (Gn 22)",
+                                 en-"The Helena at Rome (Genesis 22)"-"Helena (Genesis 22)"]),
+           forall(member(Sorte, [titre, titre_texte, sujet]), d17_egale(Sorte, La, Avec, Sans))),
+    t7(titre, en, "Helena by Rossetti (Gn 22)", S, Ns, _),
+    assertion(S == ambigu(['11HH(HELENA)', '71C131'], [designation_partielle(nom_seul), reference('genesis 22')])),
+    assertion(Ns == ['11HH(HELENA)', '71C131']).
+test(d17_prefixe_de_saint_et_libelle_de_personnage) :-
+    d17_egale(titre, fr, "Saint Jérôme par Rubens (Is 7)", "Saint Jérôme (Is 7)"),
+    d17_egale(titre, fr, "Jérôme de Stridon par Rubens (Is 7)", "Jérôme de Stridon (Is 7)"),
+    d17_egale(titre, en, "Saint Lazarus by Rubens (Gn 22)", "Saint Lazarus (Gn 22)"),
+    t7(titre, fr, "Jérôme de Stridon par Rubens (Is 7)", S, _, _),
+    assertion(S == ambigu(['11H(JEROME)', '71O331'], [usage_conventionnel, reference('isaiah 7')])).
+test(d17_la_commande_ecrit_la_ligne_valide) :-
+    b7(R), atomic_list_concat([R, '/t_int'], T), nouveau_dossier(Dir), atomic_list_concat([Dir, '/e.jsonl'], E), atomic_list_concat([Dir, '/s.jsonl'], S),
+    ecrire_lignes(E, ["{\"id\":\"a\",\"titre\":\"Helena by Rossetti (Gn 22)\"}"]),
+    lot(E, S, T, Exit, Err), assertion(Exit == 0), assertion(Err == ""),
+    lignes_json(S, [D]), valider_ligne(D, Es), assertion(Es == []),
+    D.designations = [X], assertion(sub_string(X.statut, 0, _, _, "ambigu(")), assertion(X.notations == ["11HH(HELENA)", "71C131"]),
+    delete_directory_and_contents(Dir).
+test(d17_sans_reference_rien_ne_change) :-              % hors de la confrontation, D13 reste : le segment-personnage ne désigne rien
+    forall(member(Ch, ["Helena by Rossetti", "Saint Lazarus by Rubens", "Helena by Rossetti (Gn 30)"]),
+           ( t7(titre, en, Ch, S, Ns, Prov), assertion(S-Ns-Prov == non_resolu-[]-[]) )).
+test(d17_contre_exemple_un_segment_qui_n_est_pas_un_personnage_ne_cree_pas_de_conflit) :-
+    t7(titre, fr, "Paysage par Rubens (Gn 22)", S, Ns, _), assertion(S = declare(reference('genesis 22'))), assertion(Ns == ['71C131']),
+    t7(titre, fr, "Le Sacrifice d'Isaac par Abraham (Gn 22)", S2, _, _), assertion(S2 = declare(reference('genesis 22'))).
+
 :- end_tests(decisions_7ter).
+
+% ===============================================================================================================================
+:- begin_tests(d17_compatible, [setup(banc_d17), cleanup(oublier_banc_d17)]).
+
+:- dynamic banc17/1.
+lib17('11H(BARNABAS)', "Barnabas", "Barnabé").
+lib17('11H(BARNABAS)3', "Barnabas sent out as missionary (Acts 13:1-3)", "Barnabé envoyé en mission (Actes 13:1-3)").
+banc_d17 :-
+    nouveau_dossier(R),
+    atomic_list_concat([R, '/iconclass-data'], Ic),
+    forall(member(L, [fr, en]),
+           ( atomic_list_concat([Ic, '/txt/', L], D), make_directory_path(D),
+             atomic_list_concat([D, '/txt_', L, '_01.txt'], F),
+             setup_call_cleanup(open(F, write, O, [encoding(utf8)]),
+                 forall(lib17(N, En, Fr), ( ( L == en -> T = En ; T = Fr ), format(O, "~w|~w~n", [N, T]) )), close(O)) )),
+    atomic_list_concat([R, '/extrait.jsonl'], Ex), ecrire_lignes(Ex, []),
+    atomic_list_concat([R, '/table'], Tb), make_directory_path(Tb),
+    construire_table([sortie(Tb), iconclass(Ic), extrait_l2(Ex), commit_iconclass('0123456789abcdef0123456789abcdef01234567')]),
+    retractall(banc17(_)), assertz(banc17(R)),
+    charger_table(Tb).
+oublier_banc_d17 :- ( banc17(R) -> delete_directory_and_contents(R) ; true ), retractall(banc17(_)).
+
+test(d17_un_segment_personnage_compatible_garde_le_declare) :-
+    forall(member(Ch, ["Barnabas (Acts 13)", "Barnabas by Rubens (Acts 13)", "Saint Barnabas at Antioch (Acts 13)"]),
+           ( designer(en, titre, Ch, designation(S, Ns, _, _, _)),
+             assertion(Ch-S == Ch-declare(reference('acts 13'))), assertion(Ns == ['11H(BARNABAS)3']) )).
+
+:- end_tests(d17_compatible).
 
 % ===============================================================================================================================
 :- begin_tests(construction_reelle, [condition(exists_directory('/home/user/donnees/iconclass-data'))]).
