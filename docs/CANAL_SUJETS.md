@@ -191,7 +191,7 @@ table v2 est gardée telle quelle.
   (D1, D2) reconnaît, même si D13 n'en tire aucune désignation d'épisode ; sa désignation est celle que cette étape donne
   au segment. « Helena by Rossetti (Gn 22) » a ainsi le statut, les notations et la provenance de « Helena (Gn 22) ».
   Hors de la confrontation, D13 est inchangé. La règle ne peut que faire descendre un statut.
-- **D18 (orchestrateur, 22/12 ; spécification SPEC_CORRECTION_L1V v0.4, amendements de la revue, précisions du
+- **D18 (orchestrateur, 22/12 ; spécification SPEC_CORRECTION_L1V v0.5, amendements de la revue, précisions du
   § 3 ter et adjudications du § 3 quater). Variantes de nom attestées par Iconclass (L1v).**
   - **Défaut corrigé.** Les variantes qu'un libellé Iconclass donne entre parenthèses (« Vaast ou Vedastus (Vedast, Waast,
     Gast) ») ne désignaient rien seules.
@@ -226,13 +226,23 @@ table v2 est gardée telle quelle.
     L1v (l'en-tête est la ligne 1), `Forme` la variante telle qu'écrite. Dans la sortie : `source` `iconclass_variante`,
     `id` le numéro de ligne, `libelle` la forme.
   - **Confrontation D4 et D17.** La désignation par L1v est confrontée à la référence, à part des autres désignations, et
-    seulement pour conduire à `ambigu` : dès qu'une de ses notations est incompatible, même si d'autres notations de l'union
-    sont compatibles (§ 3 quater), elle donne `ambigu` sur l'union, fondement `[usage_conventionnel, reference(R)]` ; quand
-    toutes ses notations sont compatibles, elle ne change rien et ne rachète jamais une autre désignation
-    incompatible. Un segment égal à une variante, suivi d'un complément, compte comme un segment-personnage : « Waast by
-    Rubens (Gn 22) » a le statut de « Waast (Gn 22) ». Quand la référence l'emporte et que les notations L1v sont
-    toutes compatibles, la sortie est inchangée, provenance comprise ; quand il y a déjà conflit, la règle « pas de montée »
-    s'applique (notation nouvelle : union ; sinon provenance seule).
+    seulement pour conduire à `ambigu`. Une notation incompatible ne compte que si L1v l'APPORTE, c'est-à-dire si elle est
+    absente des désignations confrontées sans L1v (§ 3 quater) : une seule suffit, même si d'autres notations de l'union
+    sont compatibles. Le résultat est alors `ambigu` sur l'union de la référence, des désignations confrontées et des
+    désignations L1v ; le fondement réunit les leurs : `usage_conventionnel` et `reference(R)`, et aussi, selon les
+    désignations confrontées, `designation_partielle(prefixe_de_titre)` ou `designation_partielle(nom_seul)`. Une variante
+    qui ne vise que des notations déjà présentes sans L1v ne change pas le statut : le statut ne dépend que des notations,
+    jamais de la seule présence d'une provenance L1v. Quand la référence l'emporte et que L1v n'apporte aucune notation
+    incompatible, la sortie est inchangée, provenance comprise ; quand il y a déjà conflit, la règle « pas de montée »
+    s'applique (notation nouvelle : union ; sinon provenance seule). L1v ne rachète jamais une désignation incompatible. Un
+    segment égal à une variante, suivi d'un complément, compte comme un segment-personnage : « Waast by Rubens (Gn 22) » a
+    le statut de « Waast (Gn 22) ».
+  - **Chargement refusé.** Après l'échec du chargement d'une table, aucune variante de cette table, ni d'une table
+    antérieure, ne reste active. La règle ne porte que sur les variantes : après une erreur détectée avant la lecture de la
+    table (fichier, manifeste, empreinte), les autres faits d'une table antérieure restent chargés, sans ses variantes.
+  - **Limite de la sortie.** Une entrée de provenance `iconclass_variante` ne porte pas la notation visée (`id` est le
+    numéro de ligne ; le schéma n'est pas changé). Dans un `ambigu`, on ne rattache la variante à sa notation qu'avec la
+    ressource L1v, dont le manifeste de table publie le sha256. Les entrées `wikidata` ont la même limite.
 - **Reste noté, non corrigé (R3).** `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre
   (« … by Night »). La désignation reste sous hypothèse ; le point sera mesuré avant d'être changé.
 

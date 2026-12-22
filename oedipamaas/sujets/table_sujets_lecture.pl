@@ -21,7 +21,11 @@
       info_table(-Info)                      Info = info(ShaTable, EmpreinteExclusions, NbL1, NbL2)
     Le manifeste exigé : type « table_sujets », table.sha256, exclusions.empreinte (64 hexadécimaux) ; si comptes.libelles_l1 et
     comptes.libelles_l2 y sont, ils doivent égaler les comptes du fichier. Une table qui porte des variantes L1v (D18) doit les déclarer au
-    manifeste (comptes.variantes_l1v, égal au compte du fichier, et sources.variantes_l1v.sha256) ; l'inverse vaut aussi. */
+    manifeste (comptes.variantes_l1v, égal au compte du fichier, et sources.variantes_l1v.sha256) ; l'inverse vaut aussi.
+    Chargement refusé (SPEC_CORRECTION_L1V v0.5, § 3 quater) : dès l'appel, les variantes d'une table antérieure sont retirées, et
+    après un échec ou une erreur aucune variante de la table refusée ne reste. Les autres faits ne sont pas concernés par cette règle :
+    une erreur détectée avant la lecture de la table (fichier, manifeste, empreinte) laisse ceux de la table antérieure ; une erreur
+    détectée ensuite laisse ceux de la table refusée, sans info_table/1. */
 :- module(canal_sujets_table,
           [ charger_table/1, entree_de_forme/2, variante_de_forme/2, cle_de_personnage/3, reference_de_notation/6, notation_personnage/1, info_table/1,
             notation_est_personnage/1 ]).
@@ -45,7 +49,16 @@ reference_de_notation(C, Ch, V, N, L, Lib) :- ref_not_(C, Ch, V, N, L, Lib).
 notation_personnage(N) :- perso_(N).
 info_table(info(S, X, A, B)) :- info_(S, X, A, B), !.
 
+% aucune variante antérieure ni refusée ne reste active (§ 3 quater) ; l'erreur du chargement est relancée telle quelle
 charger_table(Dossier) :-
+    retirer_variantes,
+    (   catch(lire_table(Dossier), E, ( retirer_variantes, throw(E) )) -> true
+    ;   retirer_variantes, fail
+    ).
+
+retirer_variantes :- retractall(variante_(_, _)).
+
+lire_table(Dossier) :-
     must_be(atom, Dossier),
     (   exists_directory(Dossier) -> true ; existence_error(directory, Dossier) ),
     directory_file_path(Dossier, 'table_sujets.pl', FT),
@@ -60,7 +73,7 @@ charger_table(Dossier) :-
                     context(charger_table/1, "l'empreinte du fichier ne vaut pas celle du manifeste")))
     ),
     retractall(entree_(_, _)), retractall(cle_perso_(_, _, _)), retractall(ref_not_(_, _, _, _, _, _)),
-    retractall(perso_(_)), retractall(info_(_, _, _, _)), retractall(variante_(_, _)),
+    retractall(perso_(_)), retractall(info_(_, _, _, _)),
     setup_call_cleanup(open(FT, read, S, [encoding(utf8)]), lire_faits(S, FT, 0, NL1, 0, NL2), close(S)),
     verifier_comptes(M, NL1, NL2),
     verifier_variantes(M),

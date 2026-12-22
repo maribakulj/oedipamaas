@@ -48,12 +48,14 @@
          Pas de montée par L1v : la désignation des étapes 2 à 4 est calculée SANS L1v, puis L1v s'y ajoute (ajouter_variantes/3). Elle
          ne peut qu'apporter des notations (ambigu sur l'union) ou, quand elle ne vise que des notations déjà désignées, sa provenance :
          le statut est alors celui d'avant (une désignation partielle ne devient jamais usage_conventionnel). Une variante égale à la clé
-         d'un personnage déjà désigné (étape 2) n'ajoute rien, pas même sa provenance. L1v ne sert pas à l'étape 4 ; elle ne désigne
-         seule (usage_conventionnel) qu'une forme que les étapes 2 à 4 ne désignent pas.
+         d'un personnage déjà désigné (étape 2), quand L1v n'apporte aucune notation nouvelle, n'ajoute rien, pas même sa provenance ;
+         sinon sa provenance est gardée dans l'union. L1v ne sert pas à l'étape 4 ; elle ne désigne seule (usage_conventionnel) qu'une
+         forme que les étapes 2 à 4 ne désignent pas.
          Dans la confrontation de D4 et D17, la désignation par L1v est une désignation À PART (elle ne rachète jamais une autre
-         désignation incompatible : elle ne conduit qu'à ambigu) ; une seule notation de variante incompatible avec la référence suffit,
-         même si d'autres notations de l'union sont compatibles (§ 3 quater) ; un segment égal à une variante, suivi d'un complément, y
-         compte comme un segment-personnage.
+         désignation incompatible : elle ne conduit qu'à ambigu) ; il suffit d'UNE notation incompatible avec la référence qu'elle
+         APPORTE (absente des désignations confrontées sans L1v), même si d'autres notations de l'union sont compatibles ; une variante
+         qui ne vise que des notations déjà présentes ne change pas le statut (§ 3 quater) ; un segment égal à une variante, suivi d'un
+         complément, y compte comme un segment-personnage.
       4. prefixe_de_titre : la déclaration est un libellé (étape 3, jamais un personnage : D13, un segment que l'étape 2 reconnaît comme
          nom de personnage n'est pas candidat, « Helena by Rossetti » ne désigne rien, ni le personnage ni une scène) suivi d'un complément d'agent ou de lieu :
          connecteur (par, by, à, au, aux, at, in, dans) puis un nom propre (mots à majuscule, particules admises : de, du, van...).
@@ -183,15 +185,18 @@ concilier(Langue, Forme, FormeCasse, false, DR, D) :-
     confronter_variantes(DVs, DR, DFs, D0, D).
 
 % D18 : la désignation L1v ne sert qu'à conduire à ambigu. D0 est la conclusion sans L1v. Quand la référence l'emporte (D0 == DR),
-% D0 reste telle quelle sauf si UNE notation d'une désignation L1v est incompatible avec la référence, même si d'autres notations de
-% l'union sont compatibles (SPEC_CORRECTION_L1V v0.4, § 3 quater). Quand D0 est déjà un conflit, L1v s'y ajoute
-% comme hors référence (ajouter_variantes/3). L1v ne peut donc ni faire monter un statut, ni racheter une désignation incompatible.
+% D0 reste telle quelle sauf si L1v APPORTE (notation absente des désignations DFs confrontées sans L1v) UNE notation incompatible avec
+% la référence, même si d'autres notations de l'union sont compatibles (SPEC_CORRECTION_L1V v0.5, § 3 quater) : une notation
+% incompatible déjà présente dans DFs ne compte pas, le statut ne dépend pas de la seule présence d'une provenance L1v. Quand D0 est
+% déjà un conflit, L1v s'y ajoute comme hors référence (ajouter_variantes/3). L1v ne peut donc ni faire monter un statut, ni racheter
+% une désignation incompatible.
 confronter_variantes([], _, _, D, D) :- !.
 confronter_variantes(DVs, DR, DFs, D0, D) :-
     DR = d(_, NsR, _),
     (   D0 \== DR
     ->  ajouter_variantes(D0, DVs, D)
-    ;   member(d(_, NsV, _), DVs), member(N, NsV), \+ compatibles(NsR, [N])
+    ;   member(d(_, NsV, _), DVs), member(N, NsV), \+ compatibles(NsR, [N]),
+        apporte_une_notation(d(_, [N], _), DFs)
     ->  append([DR|DFs], DVs, Ds), unir(Ds, D)
     ;   D = D0
     ).

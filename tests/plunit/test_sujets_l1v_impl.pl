@@ -6,7 +6,8 @@
 
     Groupes : table (la construction, le manifeste, les refus) ; designation (étape 3, union, plafond, langue) ; reference (D4, D17) ;
     sans_l1v (rien ne change sans l'option) ; sans_montee (§ 3 ter : L1v n'ajoute que des notations ou une provenance) ;
-    schema_et_commande.  */
+    notations_apportees (§ 3 quater v0.5 : seule une notation APPORTÉE par L1v conduit à ambigu) ; chargement_refuse (v0.5 : après un
+    échec de charger_table/1, aucune variante ne reste active) ; schema_et_commande.  */
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -448,6 +449,114 @@ test(toute_forme_designee_sans_l1v_garde_son_statut_ou_devient_ambigue) :-
              ) )).
 
 :- end_tests(l1v_sans_montee).
+
+% --- § 3 quater v0.5 : seule une notation APPORTÉE par L1v conduit à ambigu ----------------------------------------------------------
+% Deux alias L2 SYNTHÉTIQUES, chacun sur 71Z1 (compatible avec Gn 22) et 92Z2 (incompatible) : « Binôme » reçoit une variante sur
+% 92Z2 seule (notation déjà présente), « Paire » une variante sur 92Z2 et une sur 92Z1 (notation apportée, parmi plusieurs).
+lignes_apportees(Ls0, Ls) :-
+    maplist([N-F, L]>>ligne_en_plus(N, F, L), ["92Z2"-"Binôme", "92Z2"-"Paire", "92Z1"-"Paire"], Plus),
+    append(Ls0, Plus, Ls).
+
+charger_apportees(Variantes) :-
+    nouveau_dossier(D), directory_file_path(D, 'l2.jsonl', L2),
+    setup_call_cleanup(open(L2, write, O, [encoding(utf8)]),
+        forall(member(Q-N-Lib, ["Q11"-"71Z1"-"Binôme", "Q12"-"92Z2"-"Binôme", "Q13"-"71Z1"-"Paire", "Q14"-"92Z2"-"Paire"]),
+               format(O, "{\"qid\":\"~s\",\"notation\":\"~s\",\"langue\":\"fr\",\"libelle\":\"~s\",\"type\":\"alias\"}~n", [Q, N, Lib])),
+        close(O)),
+    options(D, Variantes, sans, Opts0),
+    selectchk(extrait_l2(_), Opts0, Opts),
+    avertissements_muets(construire_table([extrait_l2(L2)|Opts])),
+    charger_table(D).
+
+charger_apportees_avec :- variante_de_fixture(lignes_apportees, F), charger_apportees(avec(F)).
+charger_apportees_sans :- charger_apportees(sans).
+
+% suffixe_de_reference(Suffixe, FondementDeLUnion) : avec un complément, la désignation confrontée est la partielle (D17, union)
+suffixe_de_reference(" (Gn 22)", [usage_conventionnel, reference('genesis 22')]).
+suffixe_de_reference(" par Rubens (Gn 22)", [usage_conventionnel, designation_partielle(prefixe_de_titre), reference('genesis 22')]).
+
+:- begin_tests(l1v_notations_apportees).
+
+test(notation_deja_presente_sortie_identique,
+     [forall(suffixe_de_reference(Suffixe, _)), true(Avec == Sans)]) :-
+    string_concat("Binôme", Suffixe, Ch),
+    charger_apportees_sans, designer(fr, titre, Ch, Sans),
+    Sans = designation(S, _, _, _, _), assertion(S == declare(reference('genesis 22'))),
+    charger_apportees_avec, designer(fr, titre, Ch, Avec).
+
+test(notation_deja_presente_sans_reference_provenance_seule) :-
+    charger_apportees_avec,
+    designe(fr, "Binôme", S, Ns, P),
+    assertion(S == ambigu(['71Z1', '92Z2'], [usage_conventionnel])),
+    assertion(Ns == ['71Z1', '92Z2']),
+    sources(P, Src), assertion(Src == [iconclass_variante-14, wikidata-'Q11', wikidata-'Q12']).
+
+test(une_seule_notation_apportee_suffit, [forall(suffixe_de_reference(Suffixe, Fond))]) :-
+    charger_apportees_avec,
+    string_concat("Paire", Suffixe, Ch),
+    designe(fr, Ch, S, Ns, P),
+    assertion(S == ambigu(['71Z1', '92Z1', '92Z2'], Fond)),
+    assertion(Ns == ['71Z1', '92Z1', '92Z2']),
+    assertion(aggregate_all(count, member(e(iconclass_variante, _, _, "Paire", _), P), 2)).
+
+test(deterministe, forall(member(Ch, ["Binôme (Gn 22)", "Binôme par Rubens (Gn 22)", "Paire (Gn 22)"]))) :-
+    charger_apportees_avec,
+    aggregate_all(count, designer(fr, titre, Ch, _), N), assertion(N == 1).
+
+:- end_tests(l1v_notations_apportees).
+
+% --- v0.5 : chargement refusé ---------------------------------------------------------------------------------------------------------
+reecrire_manifeste(Dossier, M) :-
+    directory_file_path(Dossier, 'table_sujets.manifeste.json', F),
+    setup_call_cleanup(open(F, write, O, [encoding(utf8)]), json_write_dict(O, M), close(O)).
+
+% table_refusee(+Defaut, -Dossier) : une table avec variantes, rendue fautive
+table_refusee(variantes_non_declarees, D) :-
+    table_avec(D), lire_manifeste(D, M0),
+    del_dict(variantes_l1v, M0.sources, _, S), reecrire_manifeste(D, M0.put(sources, S)).
+table_refusee(compte_de_variantes, D) :-
+    table_avec(D), lire_manifeste(D, M), reecrire_manifeste(D, M.put(comptes/variantes_l1v, 9)).
+table_refusee(compte_de_libelles, D) :-
+    table_avec(D), lire_manifeste(D, M), reecrire_manifeste(D, M.put(comptes/libelles_l1, 0)).
+table_refusee(empreinte, D) :-
+    table_avec(D), lire_manifeste(D, M), length(Cs, 64), maplist(=(0'0), Cs), string_codes(Sha, Cs),
+    reecrire_manifeste(D, M.put((table)/sha256, Sha)).
+table_refusee(manifeste_illisible, D) :-
+    table_avec(D), directory_file_path(D, 'table_sujets.manifeste.json', F),
+    setup_call_cleanup(open(F, write, O), format(O, "{", []), close(O)).
+% un fait fautif APRÈS les variantes, l'empreinte du manifeste étant à jour : la lecture s'arrête, variantes déjà indexées
+table_refusee(fait_fautif, D) :-
+    table_avec(D), directory_file_path(D, 'table_sujets.pl', F),
+    setup_call_cleanup(open(F, append, O, [encoding(utf8)]), format(O, "fait_inconnu(a).~n", []), close(O)),
+    canal_sujets_commun:sha256_fichier(F, Sha0), atom_string(Sha0, Sha),
+    lire_manifeste(D, M), reecrire_manifeste(D, M.put((table)/sha256, Sha)).
+table_refusee(dossier_absent, '/tmp/l1v_dossier_qui_n_existe_pas').
+
+defaut_de_table(D) :-
+    member(D, [variantes_non_declarees, compte_de_variantes, compte_de_libelles, empreinte, manifeste_illisible, fait_fautif,
+               dossier_absent]).
+
+aucune_variante_active :-
+    assertion(\+ variante_de_forme(_, _)),
+    designe(fr, "Waast", S, Ns, _), assertion(S-Ns == non_resolu-[]).
+
+:- begin_tests(l1v_chargement_refuse).
+
+% ni la table refusée ni une table antérieure
+test(aucune_variante_apres_un_echec, [forall(defaut_de_table(Defaut))]) :-
+    charger_avec,
+    assertion(once(variante_de_forme("waast", _))),
+    table_refusee(Defaut, D),
+    catch(( charger_table(D), E = aucune ), error(E, _), true),
+    assertion(E \== aucune),
+    aucune_variante_active.
+
+test(la_table_suivante_se_charge_avec_ses_variantes, [true(Ns == ['11H(VEDASTUS)'])]) :-
+    table_refusee(variantes_non_declarees, D),
+    catch(charger_table(D), error(_, _), true),
+    charger_avec, designe(fr, "Waast", _, Ns, _).
+
+:- end_tests(l1v_chargement_refuse).
 
 % --- le schéma et les commandes -----------------------------------------------------------------------------------------------------------
 :- begin_tests(l1v_schema_et_commande).
