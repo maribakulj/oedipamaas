@@ -1,0 +1,4 @@
+11H(VEDASTUS)|l'évêque Vedastus (Waast)
+11H(MAURICE)|le soldat Maurice de Saint-Maurice
+11H(BRUNO)|l'ermite de l'essai
+11H(IVAR)|le diacre de l'essai

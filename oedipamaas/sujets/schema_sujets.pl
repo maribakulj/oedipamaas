@@ -7,7 +7,7 @@
 
     Ce qu'il contrôle, au-delà de la présence et du type de chaque champ :
       - les vocabulaires : canal « sujets », protocole_sujets « 1.0 », declaration (titre, titre_texte, sujet), regles (les quatre
-        règles de normalisation, dans l'ordre, sans doublon), source (iconclass, wikidata) ;
+        règles de normalisation, dans l'ordre, sans doublon), source (iconclass, wikidata, iconclass_variante) ;
       - les identifiants : « <document>/sujet/<n> », n = rang de la désignation dans la ligne, à partir de 1 ; une désignation au plus
         par sorte de déclaration (titre, titre_texte, sujet ; l'ordre n'est pas imposé) (titre_texte peut figurer sans titre : un document de genre titre
         dont le texte est la déclaration) ;
@@ -22,7 +22,8 @@
         ne désigne que des personnages (11H(NOM) ou 11HH(NOM)), jamais un épisode (D12 : un ambigu dont le fondement contient nom_seul ET
         autre chose, une référence en conflit avec un nom de personnage (D4), est valide : l'épisode vient de la référence) ; une notation n'a ni espace de bord ni parenthèses déséquilibrées ;
       - la provenance (S4) : non vide pour toute désignation autre que non_resolu (qui n'a ni notation ni provenance) ; chaque entrée
-        iconclass a pour id une notation de la désignation, chaque entrée wikidata un QID ;
+        iconclass a pour id une notation de la désignation, chaque entrée wikidata un QID, chaque entrée iconclass_variante le numéro de
+        ligne (chiffres, sans zéro initial) de la ressource L1v (D18) ;
       - versions : trois empreintes (chaînes non vides ; § 6 n'en fixe pas la forme : la commande écrit des sha256 hexadécimaux). */
 :- module(canal_sujets_schema, [valider_ligne/2, valider_manifeste/2]).
 :- encoding(utf8).
@@ -137,11 +138,14 @@ erreur_provenance(Ch, V, E) :-
 erreur_entree_provenance(Ch, P, E) :-
     (   \+ is_dict(P) -> err(Ch, "objet attendu", E)
     ;   cles_exactes(Ch, P, [source, id, langue, libelle], E)
-    ;   get_dict(source, P, S), \+ memberchk(S, ["iconclass", "wikidata"]), sous(Ch, source, C), err(C, "iconclass ou wikidata attendu", E)
+    ;   get_dict(source, P, S), \+ memberchk(S, ["iconclass", "wikidata", "iconclass_variante"]), sous(Ch, source, C),
+        err(C, "iconclass, wikidata ou iconclass_variante attendu", E)
     ;   get_dict(id, P, I), \+ ( string(I), I \== "" ), sous(Ch, id, C), err(C, "chaîne non vide attendue", E)
     ;   get_dict(langue, P, L), \+ memberchk(L, ["fr", "en"]), sous(Ch, langue, C), err(C, "fr ou en attendu (§ 6 ; une clé de personnage porte la langue de la déclaration : § 7 ter, D2)", E)
     ;   get_dict(libelle, P, L), \+ ( string(L), L \== "" ), sous(Ch, libelle, C), err(C, "chaîne non vide attendue", E)
     ;   get_dict(source, P, "wikidata"), get_dict(id, P, I), string(I), \+ re_match("^Q[0-9]+$", I), sous(Ch, id, C), err(C, "QID attendu", E)
+    ;   get_dict(source, P, "iconclass_variante"), get_dict(id, P, I), string(I), \+ re_match("^[1-9][0-9]*$", I), sous(Ch, id, C),
+        err(C, "numéro de ligne de L1v attendu", E)
     ).
 
 % --- le statut (S2) ------------------------------------------------------------------------------------------------------------------------

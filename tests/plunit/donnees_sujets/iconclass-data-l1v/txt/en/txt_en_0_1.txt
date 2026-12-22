@@ -1,0 +1,4 @@
+11H(VEDASTUS)|the bishop Vedastus (Vaast)
+11H(MAURICE)|the soldier Maurice of Saint-Maurice
+11H(BRUNO)|the hermit of the test
+11H(IVAR)|the deacon of the test

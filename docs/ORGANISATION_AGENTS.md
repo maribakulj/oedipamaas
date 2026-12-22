@@ -430,6 +430,12 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 22/12 | X-ic bis : second classement à l'aveugle | semantic-annotator | Sonnet (rapport) | frontmatter | — | accord 48/59, κ 0,78 |
 | 22/12 | X-ic bis : adjudication des 11 désaccords | semantic-auditor | Opus 5.5 (rapport) | frontmatter | F066 (découpe du renvoi `~`) remonté ; jugement X-ic conservé | `TYPOLOGIE_FINALE.tsv` |
 | 22/12 | point 4 : protocole d'utilité de N, synthèses | orchestrateur | Opus 5.5 | — | — | `utilite_n/PROTOCOLE.md`, CHANTIER_R § 5.1 |
+| 22/12 | utilité de N : population, règle figée, appariement | python-engineer | Sonnet (rapport) | frontmatter | 240 notices sans étalon ; défaut des prépositions | `utilite_n/`, exploratoire, défavorable |
+| 22/12 | Ovide : éditions du domaine public (latin, anglais), puis Nisard depuis le scan | researcher | Sonnet (rapport) | frontmatter | licence de la transcription Nisard remontée, tranchée par la propriétaire | `ressources/ovide_domaine_public/` |
+| 22/12 | Ovide : relectures indépendantes (latin et anglais ; français) | semantic-annotator | Sonnet (rapport) | frontmatter | — | 2 + 2 corrections, 1 borne |
+| 22/12 | N v2 : faits latins et anglais, puis faits français sur le scan | semantic-annotator | Sonnet (rapport) | frontmatter | mots suppléés de Riley ; identités tirées du contexte | `n_prototype/v2_domaine_public/` |
+| 22/12 | N v2 : contrôle d'échantillon indépendant | semantic-auditor | Opus 5.5 (rapport) | frontmatter | statut des mots suppléés : signalés sans retrait (orchestrateur) | 237/240 fidèles ; 1 fait infidèle retiré |
+| 22/12 | N v2 : table des mots suppléés, retrait d'un fait | data-operator | Haiku (rapport) | frontmatter | — | `MOTS_SUPPLEES.tsv` |
 | 22/12 | point 3 : profilage du noyau, du chargement et du parallélisme, prototypes A/B hors dépôt | prolog-engineer | Sonnet (rapport) | frontmatter | E1 (cache du K), E2 (budget), E3 (délai) remontés | `brouillons/prolog-engineer_profil/ETUDE_PROFIL.md` |
 | 22/12 | point 3 : base et K reconstruits sur a1eb39f0, série de 400 rejouée deux fois | data-operator | Haiku (rapport) | frontmatter | arrêt sur le contrôle de charge avant le bloc parallèle | `banc_comparatif/lot3c/JOURNAL.md` |
 | 22/12 | point 3 : classement des pistes, contrôle machine (inférences par seconde), synthèse | orchestrateur | Opus 5.5 | — | — | `docs/mesures/OPTIMISATION_PISTES_2212.md` |
