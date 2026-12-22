@@ -1,6 +1,11 @@
 """Tests de l'outil de mise en commun et de tirage (lot 5), d'après BANC_COMPARATIF_CODAGE_LIBRE.md, § 1.2, § 2.7,
-§ 3.2, § 3.4 et § 4.1. Textes et notations factices ; aucune donnée du banc."""
+§ 3.1, § 3.2, § 3.4 et § 4.1. Textes et notations factices ; aucune donnée du banc."""
+import hashlib
+import hmac
 import json
+import shutil
+import subprocess
+import sys
 from fractions import Fraction
 
 import pytest
@@ -292,3 +297,230 @@ def test_c5_identite_differente_arrete(tmp_path):
         {"elements": [{"id": "abcd", "notation": "1A002", "texte": "un autre texte"}]}))
     with pytest.raises(pool.Erreur, match="identité"):
         pool.construire(sortie=str(tmp_path / "s"), **args)
+
+
+# ------------------------------------------------------------------ suites de la revue du lot 5 (R1, R2, R4, R5)
+SEL_A, SEL_B = bytes(range(32)), bytes(range(1, 33))
+
+
+def elements_des_feuilles(dossier):
+    return [(t["texte"], c["notation"], c["id"], t["texte_id"])
+            for f in sorted((dossier / "feuilles").glob("*.jsonl")) for t in lire(f) for c in t["couples"]]
+
+
+def couples_sans_id(dossier):
+    return [{k: v for k, v in c.items() if k != "id"} for c in lire(dossier / "pool.jsonl")]
+
+
+def test_identifiants_non_deductibles_sans_le_sel(tmp_path):
+    """R1 (BANC § 3.4) : sans le sel, les feuilles et le code ne retrouvent pas le couple d'un identifiant ; le tirage,
+    lui, ne dépend que de la graine publique."""
+    args = monter(tmp_path)
+    pool.construire(sortie=str(tmp_path / "a"), sel=SEL_A, **args)
+    pool.construire(sortie=str(tmp_path / "b"), sel=SEL_B, **args)
+    a, b = elements_des_feuilles(tmp_path / "a"), elements_des_feuilles(tmp_path / "b")
+    assert couples_sans_id(tmp_path / "a") == couples_sans_id(tmp_path / "b")
+    assert sorted((t, n) for t, n, _, _ in a) == sorted((t, n) for t, n, _, _ in b)
+    ids = {i for x in a for i in x[2:]}
+    assert not ids & {i for x in b for i in x[2:]}
+
+    # recherche exhaustive d'un annotateur qui a le code : dérivations publiques sur toutes les identités possibles
+    identites = [(lg, f, t) for lg in ("fr", "en") for f in range(1, 40) for t in pool.TYPES]
+    g = pool.GRAINE
+    notations_vues = {n for _, n, _, _ in a}
+    publiques = set()
+    for k in identites:
+        for n in notations_vues:
+            for parties in ([g, "id"] + list(k) + [n], [g, "texte"] + list(k)):
+                publiques.add(pool.empreinte(parties)[:12])
+                for cle_devinee in (b"", str(g).encode(), g.to_bytes(32, "big"), bytes(32)):
+                    publiques.add(hmac.new(cle_devinee, pool.chaine(parties).encode(), hashlib.sha256).hexdigest()[:12])
+    assert not ids & publiques
+
+    # avec le sel écrit sous cle/, et lui seul, la dérivation se retrouve
+    sel = pool.lire_sel(str(tmp_path / "a" / "cle" / "sel.hex"))
+    assert sel == SEL_A
+    for c in lire(tmp_path / "a" / "cle" / "cle.jsonl"):
+        k = (c["langue"], c["fiche"], c["type_de_texte"])
+        assert c["id"] == pool.identifiant_couple(g, k, c["notation"], sel)
+        assert c["texte_id"] == pool.identifiant_texte(g, k, sel)
+    assert not list((tmp_path / "a" / "feuilles").glob("*sel*"))
+    for f in (tmp_path / "a" / "feuilles").iterdir():
+        assert SEL_A.hex() not in f.read_text(encoding="utf-8")
+
+
+def commande(args, sortie, *suite):
+    cmd = [sys.executable, pool.__file__, "--c5", args["c5"], "--sortie", str(sortie), "--textes", args["textes"],
+           "--univers-tout", args["univers_tout"], "--univers-k", args["univers_k"], "--iconclass",
+           args["dossier_iconclass"]]
+    for s, chemin in args["systemes"].items():
+        cmd += ["--" + s, chemin]
+    return subprocess.run(cmd + list(suite), capture_output=True, text=True)
+
+
+def test_sel_tire_a_chaque_execution_et_rejouable(tmp_path):
+    """R1 : sel neuf (32 octets) à chaque processus, écrit dans cle/ ; --sel rejoue à l'identique, à l'octet."""
+    args = monter(tmp_path)
+    assert commande(args, tmp_path / "a").returncode == 0
+    assert commande(args, tmp_path / "b").returncode == 0
+    sel_a, sel_b = (tmp_path / d / "cle" / "sel.hex" for d in ("a", "b"))
+    assert len(pool.lire_sel(str(sel_a))) == 32 and sel_a.read_text() != sel_b.read_text()
+    assert couples_sans_id(tmp_path / "a") == couples_sans_id(tmp_path / "b")
+    assert {x[2] for x in elements_des_feuilles(tmp_path / "a")}.isdisjoint(
+        x[2] for x in elements_des_feuilles(tmp_path / "b"))
+    assert commande(args, tmp_path / "c", "--sel", str(sel_a)).returncode == 0
+    for f in sorted(p for p in (tmp_path / "a").rglob("*") if p.is_file()):
+        assert f.read_bytes() == (tmp_path / "c" / f.relative_to(tmp_path / "a")).read_bytes(), f
+    (tmp_path / "faux").write_text("abc\n")
+    r = commande(args, tmp_path / "d", "--sel", str(tmp_path / "faux"))
+    assert r.returncode == 1 and "sel mal formé" in r.stderr and not (tmp_path / "d").exists()
+
+
+def juger(dossier, chemin, reponse="fausse"):
+    jsonl(chemin, [{"id": i, "reponse": reponse} for _, _, i, _ in elements_des_feuilles(dossier)])
+    return str(chemin)
+
+
+def test_reemploi_d_une_execution_precedente(tmp_path):
+    """R2 (BANC § 3.1) : les couples jugés au pilote reprennent leur jugement, marqué de son origine, et ne retournent
+    pas en feuille ; ils ne consomment pas le plafond."""
+    args = monter(tmp_path)
+    pilote, suite = tmp_path / "pilote", tmp_path / "suite"
+    rp = pool.construire(sortie=str(pilote), par_langue=1, **args)
+    j = juger(pilote, tmp_path / "j1.jsonl")
+    r = pool.construire(sortie=str(suite), reemplois=[(str(pilote), [j])], **args)
+    deja = {(t, n) for t, n, _, _ in elements_des_feuilles(pilote)}
+    nouveaux = {(t, n) for t, n, _, _ in elements_des_feuilles(suite)}
+    assert deja and nouveaux and not deja & nouveaux
+    (ex,) = r["executions_precedentes"]
+    assert ex["jugements_charges"] == ex["reemplois_dans_le_pool"] == len(deja) == rp["total"]["couples_nouveaux"]
+    assert ex["juges_des_textes_retenus_non_tires"] == 0
+    assert r["total"]["couples_nouveaux"] == len(nouveaux)
+    origines = [c["jugement"]["origine"] for c in lire(suite / "pool.jsonl") if c["reemploi"]]
+    assert sorted(set(origines)) == ["c5", ex["origine"]] and origines.count(ex["origine"]) == len(deja)
+    assert r["c5"]["jugements_charges"] == 1 and r["c5"]["reemplois_dans_le_pool"] == 1
+
+    # plafond : comme pour c5, les couples jugés sortent de la taille attendue (somme de leurs probabilités). Les
+    # candidats non tirés au pilote y restent (limite, README)
+    plein = pool.construire(sortie=str(tmp_path / "plein"), **args)
+    attendus = {(t["langue"], t["fiche"]): t["couples_nouveaux_attendus"] for t in plein["textes_retenus"]}
+    apres = {(t["langue"], t["fiche"]): t["couples_nouveaux_attendus"] for t in r["textes_retenus"]}
+    for t in rp["textes_retenus"]:
+        k = (t["langue"], t["fiche"])
+        juges = sum((Fraction(c["probabilite_fraction"]) for c in lire(pilote / "pool.jsonl")
+                     if not c["reemploi"] and (c["langue"], c["fiche"]) == k), Fraction(0))
+        assert apres[k] == pytest.approx(attendus[k] - float(juges))
+
+    # l'estimateur prend le jugement repris et les jugements des seules nouvelles feuilles
+    j2 = juger(suite, tmp_path / "j2.jsonl")
+    sortie = str(tmp_path / "est.json")
+    assert estimation_pool.main(["--dossier", str(suite), "--jugements", j2, "--sortie", sortie]) == 0
+    res = json.loads((tmp_path / "est.json").read_text(encoding="utf-8"))
+    assert res["empreintes"]["pool.jsonl"] == pool.sha256_fichier(str(suite / "pool.jsonl"))
+    assert res["empreintes"]["rapport_pool.json"] == pool.sha256_fichier(str(suite / "rapport_pool.json"))
+    assert res["empreintes"]["jugements"] == [{"fichier": j2, "sha256": pool.sha256_fichier(j2)}]
+
+    # troisième exécution : il faut aussi le pilote, dont la deuxième a repris les jugements
+    with pytest.raises(pool.Erreur, match="sans jugement d'origine"):
+        pool.construire(sortie=str(tmp_path / "t"), reemplois=[(str(suite), [j2])], **args)
+    cmd = commande(args, tmp_path / "t3", "--reemploi", str(pilote), j, "--reemploi", str(suite), j2)
+    assert cmd.returncode == 0, cmd.stderr
+    assert not elements_des_feuilles(tmp_path / "t3")
+
+
+def test_reemploi_refuse_les_entrees_incoherentes(tmp_path):
+    """R2 : jugement manquant ou sans couple, texte changé, couple jugé deux fois : arrêt, rien n'est écrit."""
+    args = monter(tmp_path)
+    pilote = tmp_path / "pilote"
+    pool.construire(sortie=str(pilote), par_langue=1, **args)
+    ids = [i for _, _, i, _ in elements_des_feuilles(pilote)]
+    bon = [{"id": i, "reponse": "fausse"} for i in ids]
+
+    def refuse(lignes, message, executions=1):
+        jsonl(tmp_path / "j.jsonl", lignes)
+        with pytest.raises(pool.Erreur, match=message):
+            pool.construire(sortie=str(tmp_path / "s"), reemplois=[(str(pilote), [str(tmp_path / "j.jsonl")])]
+                            * executions, **args)
+        assert not (tmp_path / "s").exists()
+
+    refuse(bon[1:], "sans jugement")
+    refuse(bon + [{"id": "inconnu", "reponse": "fausse"}], "sans couple")
+    refuse(bon, "jugé deux fois", executions=2)
+    feuille = next((pilote / "feuilles").glob("*.jsonl"))
+    lignes = lire(feuille)
+    lignes[0]["texte"] += " modifié"
+    jsonl(feuille, lignes)
+    refuse(bon, "identité")
+
+
+def test_vue_o_c_sans_ses_champs_arrete(tmp_path):
+    """R4 (BANC § 2.1)."""
+    args = monter(tmp_path)
+    for champ, valeur in (("niveau", None), ("s1_b2", "True"), ("classe_d_usage", None)):
+        d = dict(O_DETAILS)
+        d[champ] = valeur
+        with pytest.raises(pool.Erreur, match="vue"):
+            pool.vue_c(ligne("O", K1, "n", 1, details=d))
+    lignes = lire(tmp_path / "O.jsonl")
+    for x in lignes:
+        x["details"] = {"statut": "etabli"}
+    jsonl(tmp_path / "O.jsonl", lignes)
+    with pytest.raises(pool.Erreur, match="vue"):
+        pool.construire(sortie=str(tmp_path / "s"), **args)
+    assert not (tmp_path / "s").exists()
+
+
+@pytest.mark.parametrize("langue", ["fr", "en"])
+def test_libelles_absents_arretent(tmp_path, langue):
+    """R4."""
+    args = monter(tmp_path)
+    shutil.rmtree(tmp_path / "iconclass" / "txt" / langue)
+    with pytest.raises(pool.Erreur, match="libellés absents"):
+        pool.construire(sortie=str(tmp_path / "s"), **args)
+    assert not (tmp_path / "s").exists()
+
+
+@pytest.mark.parametrize("options", [{"plafond": 0}, {"plafond": 3}, {"par_langue": 0}])
+def test_plafond_sans_aucun_texte_arrete(tmp_path, options):
+    """R4 (BANC § 3.2)."""
+    args = monter(tmp_path)
+    with pytest.raises(pool.Erreur, match="aucun texte"):
+        pool.construire(sortie=str(tmp_path / "s"), **dict(args, **options))
+    assert not (tmp_path / "s").exists()
+
+
+@pytest.mark.parametrize("contenu,message", [("1A001\nZZ999\n", "hors U-tout"), ("", "U-K vide")])
+def test_univers_k_controle(tmp_path, contenu, message):
+    """R4 (BANC § 2.7)."""
+    args = monter(tmp_path)
+    (tmp_path / "u_k.txt").write_text(contenu, encoding="utf-8")
+    with pytest.raises(pool.Erreur, match=message):
+        pool.construire(sortie=str(tmp_path / "s"), **args)
+    assert not (tmp_path / "s").exists()
+
+
+def test_consigne_autonome(tmp_path):
+    """R5 (BANC § 3.1, § 3.4) : la question et les réponses de c5 sont dans feuilles/, sans renvoi au dépôt."""
+    args = monter(tmp_path)
+    pool.construire(sortie=str(tmp_path / "s"), **args)
+    consigne = (tmp_path / "s" / "feuilles" / "CONSIGNE.txt").read_text(encoding="utf-8")
+    for attendu in ("« La description justifie-t-elle d'attribuer cette notation à l'œuvre décrite ? »", "| `juste` |",
+                    "| `fausse` |", "| `indecidable` |", "`trop_generale`", "`justification`"):
+        assert attendu in consigne
+    for interdit in ("docs/", "PROTOCOLE", "donnees/", "texte factice"):
+        assert interdit not in consigne
+
+
+def test_reemploi_1412_sans_texte_controlable_declare(tmp_path):
+    """BANC § 3.1 « même texte » : un réemploi du 14/12 dont aucune feuille de c5 ne porte le texte est déclaré."""
+    args = monter(tmp_path)
+    r = pool.construire(sortie=str(tmp_path / "a"), **args)
+    assert r["c5"]["reemplois_1412_texte_non_controle"] == []
+    meme = {"langue": "fr", "fiche": 1, "type_de_texte": "positif", "notation": "1A003", "reponse": "fausse",
+            "specificite": None}
+    autre = {"langue": "en", "fiche": 3, "type_de_texte": "indetermine", "notation": "1A003", "reponse": "fausse",
+             "specificite": None}
+    (tmp_path / "c5" / "echantillon" / "reemplois.json").write_text(json.dumps([meme, autre]))
+    r = pool.construire(sortie=str(tmp_path / "b"), **args)
+    assert r["c5"]["reemplois_1412_texte_non_controle"] == [
+        {"langue": "en", "fiche": 3, "type_de_texte": "indetermine", "notation": "1A003"}]

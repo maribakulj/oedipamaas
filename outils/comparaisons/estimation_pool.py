@@ -24,27 +24,10 @@ from fractions import Fraction
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from pool import Erreur, SYSTEMES, ecrire_json, lire_json, lire_jsonl, verifier_jugement  # noqa: E402
+from pool import (Erreur, SYSTEMES, ecrire_json, lire_json, lire_jsonl, lire_jugements,  # noqa: E402
+                  sha256_fichier)
 
 UNIVERS = {"u_tout": "rangs", "u_k": "rangs_u_k"}    # BANC § 2.7
-
-
-def lire_jugements(chemins):
-    """{id: (reponse, specificite)}. Chaque fichier : un objet JSON {id: {reponse, specificite}} (forme du
-    reference.json de c5), ou une liste JSON, ou du JSONL d'objets {id, reponse, specificite}."""
-    res = {}
-    for chemin in chemins:
-        if chemin.endswith(".jsonl"):
-            objets = [(o["id"], o) for o in lire_jsonl(chemin)]
-        else:
-            d = lire_json(chemin)
-            objets = list(d.items()) if isinstance(d, dict) else [(o["id"], o) for o in d]
-        for i, o in objets:
-            if i in res:
-                raise Erreur("jugement en double : %s" % i)
-            verifier_jugement(o["reponse"], o.get("specificite"), "jugement %s" % i)
-            res[i] = (o["reponse"], o.get("specificite"))
-    return res
 
 
 def joindre(pool, jugements):
@@ -193,16 +176,23 @@ def main(argv=None):
     p.add_argument("--seuils", help="rangs séparés par des virgules (défaut : tous)")
     p.add_argument("--sortie", required=True, help="fichier JSON de résultats")
     a = p.parse_args(argv)
+    chemin_pool, chemin_rapport = (os.path.join(a.dossier, n) for n in ("pool.jsonl", "rapport_pool.json"))
     try:
-        couples = joindre(list(lire_jsonl(os.path.join(a.dossier, "pool.jsonl"))), lire_jugements(a.jugements))
-        rapport = lire_json(os.path.join(a.dossier, "rapport_pool.json"))
+        couples = joindre(list(lire_jsonl(chemin_pool)), lire_jugements(a.jugements))
+        rapport = lire_json(chemin_rapport)
         seuils = [int(x) for x in a.seuils.split(",")] if a.seuils else None
         lignes = estimer(couples, rapport["textes_retenus"], a.univers, seuils, rapport["ensemble_commun"])
     except Erreur as e:
         print("erreur : %s" % e, file=sys.stderr)
         return 1
     ecrire_json(os.path.abspath(a.sortie), {"univers": a.univers, "rapport_principal": "par langue",
-                                           "ensemble_commun": rapport["ensemble_commun"], "lignes": lignes})
+                                           "ensemble_commun": rapport["ensemble_commun"], "lignes": lignes,
+                                           # BANC § 8 (reproductibilité) : les entrées de ces chiffres
+                                           "empreintes": {
+                                               "pool.jsonl": sha256_fichier(chemin_pool),
+                                               "rapport_pool.json": sha256_fichier(chemin_rapport),
+                                               "jugements": [{"fichier": f, "sha256": sha256_fichier(f)}
+                                                             for f in a.jugements]}})
     print(json.dumps({"couples": len(couples), "lignes": len(lignes)}))
     return 0
 
