@@ -1,0 +1,3 @@
+chemin	taille	sha256	role	motif
+entrees/entrees_ra1.jsonl	21918	e28026352e34d0bc0e0e065c038209a194cc30ba45257fb7f647e5f241b525fa	echantillon	entrées de requête : textes
+entrees/paires_ra1.tsv	1941	6bb8753ba10bc2c718986cf16db504138ee01eb7c08ece07955646f56b2d0e88	echantillon	entrées de requête : textes

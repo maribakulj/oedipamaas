@@ -1,0 +1,26 @@
+{
+ "complement sur la tête de main": {
+  "paires": 100,
+  "ecarts": [],
+  "comptes_outil": {
+   "sans_requete": 39,
+   "etablie_sous_hypotheses": 12,
+   "atomes comparés": 282,
+   "inconnue": 49
+  },
+  "conclues": 12,
+  "non_conclues": 88
+ },
+ "complement sur E7 (archive rappel-ra)": {
+  "paires": 100,
+  "ecarts": [],
+  "comptes_outil": {
+   "sans_requete": 39,
+   "etablie_sous_hypotheses": 12,
+   "atomes comparés": 282,
+   "inconnue": 49
+  },
+  "conclues": 12,
+  "non_conclues": 88
+ }
+}

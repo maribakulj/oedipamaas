@@ -1,0 +1,8 @@
+avertissement : OEDIPAMAAS_INDEX_PERIME=accepter : la chaîne de la base (/home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base) n'a pas été produite par le code chargé : definitions_index.pl : le code ou les entrées ont changé depuis sa production : oedipamaas/socle/definitions.pl (modifie), oedipamaas/socle/interpretation.pl (modifie), oedipamaas/socle/mondes.pl (modifie), oedipamaas/socle/oedipamaas.pl (modifie), oedipamaas/socle/protocole.pl (modifie), oedipamaas/socle/satisfaction.pl (modifie), oedipamaas/socle/sortie_noyau.pl (modifie) ; requetes_index.pl : le code ou les entrées ont changé depuis sa production : oedipamaas/socle/definitions.pl (modifie), oedipamaas/socle/fidelite.pl (modifie), oedipamaas/socle/interpretation.pl (modifie), oedipamaas/socle/mondes.pl (modifie), oedipamaas/socle/oedipamaas.pl (modifie), oedipamaas/socle/protocole.pl (modifie), oedipamaas/socle/satisfaction.pl (modifie), oedipamaas/socle/sortie_noyau.pl (modifie). La reconstruire : swipl outils/base/reconstruire_chaine.pl /home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base (docs/INSTALLATION.md ; quelques minutes, davantage si les libellés sont à relire ; ajouter --sans-registre pour une base sans registre des défauts, C14). Pour une expérience seulement, OEDIPAMAAS_INDEX_PERIME=accepter la laisse servir ; la sortie porte alors versions.reglages.index_perime.
+fr : 100 textes à analyser
+textes 20/100
+textes 40/100
+textes 60/100
+textes 80/100
+textes 100/100
+100 paires : /home/user/donnees/campagnes_2012/c5_suivante/requete_fermee/ra1_E7_rejeu

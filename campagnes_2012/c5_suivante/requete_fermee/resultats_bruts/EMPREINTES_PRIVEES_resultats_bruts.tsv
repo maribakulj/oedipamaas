@@ -1,0 +1,5 @@
+chemin	taille	sha256	role	motif
+complement_main_ra1.json	142782	b74e1066dec51c658ec34410bcfc00d1c302f28daff74f2c710de8b307f98b9a	resultats_bruts	sortie par texte : identifiants
+ra1_E7/requete_fermee.jsonl	114971	2522f13e4ef1c34c16d5c736600fb8d8b832dd7b7956e95c58dabbf8b929649a	resultats_bruts	sortie par texte : identifiants
+ra1_E7_rejeu/requete_fermee.jsonl	114971	2522f13e4ef1c34c16d5c736600fb8d8b832dd7b7956e95c58dabbf8b929649a	resultats_bruts	sortie par texte : identifiants
+ra1_E7_corrections/requete_fermee.jsonl	192900	1eb39d2db537b27b10b393d9603b1f297af4bb9c27125237ed4c6aa2f47a29e9	resultats_bruts	sortie par texte : identifiants

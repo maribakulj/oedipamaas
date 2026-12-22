@@ -1,0 +1,5 @@
+chemin	taille	sha256	role	motif
+reference_phase1.jsonl	37218	655d014e7e3d4fddf1efa8709b66073c00ecfa2cbf0b16bee278614d1f697f8b	adjudications	référence adjugée de phase 1 : extraits du texte
+adjudication/communes.jsonl	15077	c069e252d36d1469d48e03aae689d4c015f8fea0b19fd1f753be1f2e6525daab	adjudications	décisions et items d'adjudication : extraits du texte
+adjudication/decisions.jsonl	43987	b8a9608ca347a0fc817575779200dac048277c83c0c2fdaffe014e86ade9aab0	adjudications	décisions et items d'adjudication : extraits du texte
+adjudication/items.jsonl	48577	5935bc92e9b696f310f61ff65a518a9eafd5fb12c6e18eaef1aa555e93984144	adjudications	décisions et items d'adjudication : extraits du texte

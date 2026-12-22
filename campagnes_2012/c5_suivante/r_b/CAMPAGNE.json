@@ -1,0 +1,609 @@
+{
+  "cloisonnement": {
+    "controle": "chemin",
+    "lu": [],
+    "scelle": false
+  },
+  "date": "2026-12-22",
+  "exclus": [
+    {
+      "chemin": "LISEZMOI.md",
+      "motif": "LISEZMOI : « conservation privée » déclarée par le fichier",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/consignes/LISEZMOI.md (dans consignes.tar.xz si plus de 2 Mo)",
+      "sha256": "2af3971b7b429428957de93380492f5dc5e06de08e4cd9f5c45e301af478b08c"
+    },
+    {
+      "chemin": "adjudication/communes.jsonl",
+      "motif": "décisions et items d'adjudication : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/adjudications/adjudication/communes.jsonl (dans adjudications.tar.xz si plus de 2 Mo)",
+      "sha256": "c069e252d36d1469d48e03aae689d4c015f8fea0b19fd1f753be1f2e6525daab"
+    },
+    {
+      "chemin": "adjudication/decisions.jsonl",
+      "motif": "décisions et items d'adjudication : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/adjudications/adjudication/decisions.jsonl (dans adjudications.tar.xz si plus de 2 Mo)",
+      "sha256": "b8a9608ca347a0fc817575779200dac048277c83c0c2fdaffe014e86ade9aab0"
+    },
+    {
+      "chemin": "adjudication/items.jsonl",
+      "motif": "décisions et items d'adjudication : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/adjudications/adjudication/items.jsonl (dans adjudications.tar.xz si plus de 2 Mo)",
+      "sha256": "5935bc92e9b696f310f61ff65a518a9eafd5fb12c6e18eaef1aa555e93984144"
+    },
+    {
+      "chemin": "annotations/complet/A/lot1.py",
+      "motif": "journal ou script d'annotation (contrôlé par chevauchement)",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot1.py (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "d8b8ad71d8cc6c421e07c6eaf206be431daeafd71d7b3cf747d84f58435d69ab"
+    },
+    {
+      "chemin": "annotations/complet/A/lot2.py",
+      "motif": "journal ou script d'annotation (contrôlé par chevauchement)",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot2.py (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "bd760c009b058776667fd9c3bd734864d4613b29ecf79483d9d469accf677c45"
+    },
+    {
+      "chemin": "annotations/complet/A/lot3.py",
+      "motif": "journal ou script d'annotation (contrôlé par chevauchement)",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot3.py (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "04884c5d4d145c8e51152beff638a52c116fb0c95ef7010e5a04a7b7ef17fdf7"
+    },
+    {
+      "chemin": "annotations/complet/A/lot4.py",
+      "motif": "journal ou script d'annotation (contrôlé par chevauchement)",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot4.py (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "9fca90b23598fe6969b3da60fb18e2b3234910b3fb973822bbe424caddfc32a8"
+    },
+    {
+      "chemin": "annotations/complet/A/lot5.py",
+      "motif": "journal ou script d'annotation (contrôlé par chevauchement)",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot5.py (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "44f684df17a40994d1d1cde390c12ebb59cbe4a5836c9b4fb8300c0132d1ac32"
+    },
+    {
+      "chemin": "annotations/complet/A/lot6.py",
+      "motif": "journal ou script d'annotation (contrôlé par chevauchement)",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot6.py (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "bdbffb952455ed00d1a5092a4a70f4674e685bc3464e2cf15627acca9aed4d00"
+    },
+    {
+      "chemin": "annotations/complet/A/lot_1.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot_1.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "ff3372d39c40742f4cd56baa0e7f8a6002546e50fffe578d7b954819e3e4fb2f"
+    },
+    {
+      "chemin": "annotations/complet/A/lot_2.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot_2.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "77c3356e4e49b610317bc6ff584b6ab08e841169890cc2868b7ec9fd581f630c"
+    },
+    {
+      "chemin": "annotations/complet/A/lot_3.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot_3.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "176e1bdebcf5bc89e259bc54759e6e4c2e3ba22c28dac3853a4e88f6513161e5"
+    },
+    {
+      "chemin": "annotations/complet/A/lot_4.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot_4.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "6521618ab62d2dbde9ee3b3df64bcb44141126155e43a4ef428735dce61f5b7f"
+    },
+    {
+      "chemin": "annotations/complet/A/lot_5.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot_5.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "8bbd5bedea7e8a6d1dcde23ba08dec9a6cfc3a2d4696bb298cd4c0692f586f1a"
+    },
+    {
+      "chemin": "annotations/complet/A/lot_6.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/lot_6.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "d5335b76b528b02b954003bed96cd0dc68dfb4d2146a7b6af1b32d3b07a62c12"
+    },
+    {
+      "chemin": "annotations/complet/A/phase1_A.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/A/phase1_A.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "f08cd4cf354b42d6b6999d4b04f3213c1db07f30ea609367cd84feae064ea024"
+    },
+    {
+      "chemin": "annotations/complet/B/phase1_B.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/complet/B/phase1_B.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "afaac29ab63517f4b15423cff4c7ef8e081a7cb823d929c29bf788b9a9ffed9d"
+    },
+    {
+      "chemin": "annotations/pilote/A/phase1_A.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/pilote/A/phase1_A.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "893b2261e593c103988e49b5ff4e2a351404b74be652bb746e3c76a73e5e4fdb"
+    },
+    {
+      "chemin": "annotations/pilote/B/phase1_B.jsonl",
+      "motif": "réponses d'annotation : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/annotations/annotations/pilote/B/phase1_B.jsonl (dans annotations.tar.xz si plus de 2 Mo)",
+      "sha256": "91ff6f510801dc27a74919c33b584903626ca97746ab563140858909fe0a44af"
+    },
+    {
+      "chemin": "feuilles/complet/A/textes.jsonl",
+      "motif": "feuilles : textes du corpus",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/population/feuilles/complet/A/textes.jsonl (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "0ecb82936425526efe62a357fb3c9a5cf3b9d6c4d965c33f06c9b951e866dea0"
+    },
+    {
+      "chemin": "feuilles/complet/B/textes.jsonl",
+      "motif": "feuilles : textes du corpus",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/population/feuilles/complet/B/textes.jsonl (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "0ecb82936425526efe62a357fb3c9a5cf3b9d6c4d965c33f06c9b951e866dea0"
+    },
+    {
+      "chemin": "feuilles/pilote/A/textes.jsonl",
+      "motif": "feuilles : textes du corpus",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/population/feuilles/pilote/A/textes.jsonl (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "0d842c5757db96dc901f3813b553abc943e6ec7ab76595656bb76f5394a3d375"
+    },
+    {
+      "chemin": "feuilles/pilote/B/textes.jsonl",
+      "motif": "feuilles : textes du corpus",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/population/feuilles/pilote/B/textes.jsonl (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "0d842c5757db96dc901f3813b553abc943e6ec7ab76595656bb76f5394a3d375"
+    },
+    {
+      "chemin": "mesure_e7/LISEZMOI.md",
+      "motif": "LISEZMOI : « conservation privée » déclarée par le fichier",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/consignes/mesure_e7/LISEZMOI.md (dans consignes.tar.xz si plus de 2 Mo)",
+      "sha256": "dcf6df3fd0a12b164e47e438c8449402167a013f19b0d4caead824cf2c7afc24"
+    },
+    {
+      "chemin": "mesure_e7/complement_E7/complement_E7_sortie.json",
+      "motif": "sortie du moteur par texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/resultats_bruts/mesure_e7/complement_E7/complement_E7_sortie.json (dans resultats_bruts.tar.xz si plus de 2 Mo)",
+      "sha256": "55a71e83ab0da59a627e15259423c95efc792dc51394281315124f90cbd43aae"
+    },
+    {
+      "chemin": "mesure_e7/entrees/absentes_index.tsv",
+      "motif": "entrées de requête : textes et structures",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/echantillon/mesure_e7/entrees/absentes_index.tsv (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "9a28bbeb23e67797a900e4634fddf20bb5dcb146e560caf18cd7759a6768b0b4"
+    },
+    {
+      "chemin": "mesure_e7/entrees/complement_E7.json",
+      "motif": "entrées de requête : textes et structures",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/echantillon/mesure_e7/entrees/complement_E7.json (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "74ac7e2943c1b3c7eb480d8801708c0482b14b2d4bb3ef2669e094f12b625245"
+    },
+    {
+      "chemin": "mesure_e7/entrees/entrees.jsonl",
+      "motif": "entrées de requête : textes et structures",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/echantillon/mesure_e7/entrees/entrees.jsonl (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "c156521fed7213b56b35d2db515c756305b8f422d843125377cc58d95e0990ed"
+    },
+    {
+      "chemin": "mesure_e7/entrees/index_E7.json",
+      "motif": "entrées de requête : textes et structures",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/echantillon/mesure_e7/entrees/index_E7.json (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "5a50e7b0dcd94fdbcbd70dbdd37be3484b29fa978daf98f69dce3ee13e547266"
+    },
+    {
+      "chemin": "mesure_e7/entrees/notations.txt",
+      "motif": "entrées de requête : textes et structures",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/echantillon/mesure_e7/entrees/notations.txt (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "d0d1f7696f6aa649478ad108c1c80285f7c68eb046ac99cc1bce8e154b7ca26f"
+    },
+    {
+      "chemin": "mesure_e7/entrees/paires.tsv",
+      "motif": "entrées de requête : textes et structures",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/echantillon/mesure_e7/entrees/paires.tsv (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "776f6ddb2555b1df7b4c46a8504505d1966e54f4478ffa5ec7d733f10ac033ee"
+    },
+    {
+      "chemin": "mesure_e7/parents.tsv",
+      "motif": "sortie de l'arbre des parents : par paire",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/resultats_bruts/mesure_e7/parents.tsv (dans resultats_bruts.tar.xz si plus de 2 Mo)",
+      "sha256": "d3d93e8588d53707e28bcd1abc8695921976d40676ea3caa6a38c1fd6678931d"
+    },
+    {
+      "chemin": "mesure_e7/rappel_rb_e7.json",
+      "motif": "résultats avec identifiants de texte (controle_R_A1, codes)",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/mesures/mesure_e7/rappel_rb_e7.json (dans mesures.tar.xz si plus de 2 Mo)",
+      "sha256": "d07b0165c36d0e34461bfbad52257656b971a9493af37a34bedcb55d848c7299"
+    },
+    {
+      "chemin": "mesure_e7/requete_fermee/requete_fermee.jsonl",
+      "motif": "sortie par paire : identifiants de texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/resultats_bruts/mesure_e7/requete_fermee/requete_fermee.jsonl (dans resultats_bruts.tar.xz si plus de 2 Mo)",
+      "sha256": "d2ee7060848b4f252d711504120dd0e45fa798fa80490c653140bc8320d9efdf"
+    },
+    {
+      "chemin": "outils/index/iconclass.sqlite",
+      "motif": "index dérivé d'Iconclass (licence à confirmer : construit depuis iconclass-data)",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/ressources/outils/index/iconclass.sqlite (dans ressources.tar.xz si plus de 2 Mo)",
+      "sha256": "1d28272c67cc8f238e4b71dafd328508d842aae5c3f248a4d3828b7cf2850388"
+    },
+    {
+      "chemin": "reference_phase1.jsonl",
+      "motif": "référence adjugée de phase 1 : extraits du texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/adjudications/reference_phase1.jsonl (dans adjudications.tar.xz si plus de 2 Mo)",
+      "sha256": "655d014e7e3d4fddf1efa8709b66073c00ecfa2cbf0b16bee278614d1f697f8b"
+    },
+    {
+      "chemin": "tirage/MANIFESTE.json",
+      "motif": "tirage : identifiants et entrées par texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/echantillon/tirage/MANIFESTE.json (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "7d5f13c3fef18a502ae9bb86d718e359da458cea9879a41cec0602b2db5e0f7a"
+    },
+    {
+      "chemin": "tirage/cle_ids.json",
+      "motif": "tirage : identifiants et entrées par texte",
+      "recette": "archive privée r_b_privee.tar.xz (SHA-256 7edd0fe416e8f8c1d0e624ebdee7a00a664331546baa171a6dea208d1bc5fbaa), membre r_b/echantillon/tirage/cle_ids.json (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "d3c2f85b76af9bc2df37377c7aaf1d32a81a69ed1f8a8b703a35479d3f682389"
+    }
+  ],
+  "fichiers": [
+    {
+      "chemin": "adjudications/EMPREINTES_PRIVEES_adjudications.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "adjudications",
+      "sha256": "f58ebd4563c13bfeebafd3173ae8770678c433e73a3be02062d87ed054f58655",
+      "taille": 694
+    },
+    {
+      "chemin": "adjudications/adjudication/journal_adjudication.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "adjudications",
+      "sha256": "0f23e73fa4987d345cf8574d093579800d018f281d8982b492162bc101a2018a",
+      "taille": 6089
+    },
+    {
+      "chemin": "adjudications/annotations/complet/SCELLE_PREMIERE.sha256",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "adjudications",
+      "sha256": "1b390e5378c49d480988a01a938fc34277cc3edfd9f44c231f8642adc9a6c30b",
+      "taille": 166
+    },
+    {
+      "chemin": "annotations/EMPREINTES_PRIVEES_annotations.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "annotations",
+      "sha256": "39c7d14f699b2622d2085c4b40af0817386b3ede913dc98c6b94eb9d6bd82ea2",
+      "taille": 2687
+    },
+    {
+      "chemin": "annotations/annotations/complet/A/ecrire_lot.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "annotations",
+      "sha256": "8b5643a1a23db372a7a361ee09b3564ab7e0de80aea795d70469f7e69fb27fcb",
+      "taille": 2089
+    },
+    {
+      "chemin": "annotations/annotations/complet/A/journal_A.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "annotations",
+      "sha256": "cbb01f93922c6f26c2427102ceaa620012d4e88033315a8f75e2442999ac1012",
+      "taille": 4033
+    },
+    {
+      "chemin": "annotations/annotations/complet/B/journal_B.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "annotations",
+      "sha256": "d84f7d6e2c410e668f1f9e8461ddded77263f05a79b763d96a04403cf72b7be7",
+      "taille": 4441
+    },
+    {
+      "chemin": "annotations/annotations/pilote/A/journal_A.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "annotations",
+      "sha256": "9741e772011b08005fb8993d4205e9801402123903fc36bfc60c95a0b7d14840",
+      "taille": 2796
+    },
+    {
+      "chemin": "annotations/annotations/pilote/B/journal_B.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "annotations",
+      "sha256": "308c52408d435abaa8448b275d3f830b56af8ab30dfc1070f568b9272e823bb3",
+      "taille": 2170
+    },
+    {
+      "chemin": "consignes/EMPREINTES_PRIVEES_consignes.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "consignes",
+      "sha256": "28ab3e5cedf3d26dc931f0f2665c5f808e53dad1b33d897a4710b180f7dfdfef",
+      "taille": 354
+    },
+    {
+      "chemin": "consignes/REPRODUCTIBILITE.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "consignes",
+      "sha256": "aee1c1d7bde5ce013e1a21a219148b21ef7612a20962f151ce5f0788b2639143",
+      "taille": 2448
+    },
+    {
+      "chemin": "consignes/SHA256SUMS",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "consignes",
+      "sha256": "f534f98914285ff6d09e7b23391774300211936d55f0bddb446973820fd118bb",
+      "taille": 1339
+    },
+    {
+      "chemin": "consignes/consignes/CONSIGNE_RB_PHASE1.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "consignes",
+      "sha256": "6cdb49fa651faf4adc7cd6292fb34c1229d691c3d3ea99d4703cc1d0cbcc8415",
+      "taille": 4953
+    },
+    {
+      "chemin": "consignes/consignes/CONSIGNE_RB_PHASE1_v0.1.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "consignes",
+      "sha256": "3fe05512c9106bfa6fab3889408fa4b6691422d52f944dd392a902121caa44dd",
+      "taille": 3304
+    },
+    {
+      "chemin": "consignes/mesure_e7/SHA256SUMS",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "consignes",
+      "sha256": "3f246a4898d7d3f4459c9b0650aa7b3cc988b9098642e9cf0112863737d91125",
+      "taille": 2455
+    },
+    {
+      "chemin": "echantillon/EMPREINTES_PRIVEES_echantillon.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "echantillon",
+      "sha256": "340a591cf508c0744597bbda405321f3e7ceac81257c289d6159a33a75f26b3c",
+      "taille": 1284
+    },
+    {
+      "chemin": "mesures/EMPREINTES_PRIVEES_mesures.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "mesures",
+      "sha256": "8436754d7e83a75bb00fde39c60566c83bdd271e870a59c5b1ef6c4cf947c277",
+      "taille": 201
+    },
+    {
+      "chemin": "mesures/mesure_e7/RAPPEL_RB_E7.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "mesures",
+      "sha256": "6d9d282bf54e3fb79ca43bf8afaaba9b789e23a32478237f991610434c549f54",
+      "taille": 17785
+    },
+    {
+      "chemin": "mesures/mesure_e7/complement_E7/comparaison.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "mesures",
+      "sha256": "035e685e572946dbfed0760b2547947ac3842ad345a3d01fe4554930f5c4fd5e",
+      "taille": 33
+    },
+    {
+      "chemin": "population/EMPREINTES_PRIVEES_population.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "population",
+      "sha256": "cac7bebf5587f7531bf98d0eb0e62f711a9b94bbf06433a0ec570b742d96075a",
+      "taille": 596
+    },
+    {
+      "chemin": "ressources/EMPREINTES_PRIVEES_ressources.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "ressources",
+      "sha256": "37988e6a832a2a200d74a5cedca72d935887efcb3d56544c12e877e19563ad5a",
+      "taille": 231
+    },
+    {
+      "chemin": "resultats_bruts/EMPREINTES_PRIVEES_resultats_bruts.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "3941110fc65a7976acafc134d313dd3afc43b82d0f10cc382e12a43caddc0cc1",
+      "taille": 522
+    },
+    {
+      "chemin": "resultats_bruts/mesure_e7/complement_E7/journal",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "a69a4c2a3fd2293169f70996239736845c44ace4baae601db2a6218e3a7532f7",
+      "taille": 66
+    },
+    {
+      "chemin": "resultats_bruts/mesure_e7/parents.journal",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "taille": 0
+    },
+    {
+      "chemin": "resultats_bruts/mesure_e7/requete_fermee.journal",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "4870406fadfe4468b92e3989fa24a2c5fa4ebe38783b07fb977e5a7e87d15c71",
+      "taille": 1576
+    },
+    {
+      "chemin": "resultats_bruts/mesure_e7/requete_fermee/MANIFESTE_requete_fermee.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "4861fa2d8745d986eea33b0e7a496b524a4095ee9d23c2b4fa0fc1d37e717795",
+      "taille": 3069
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/causes.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "ba6f0701f2342b260b601ac83731b205b4044019a1bd48885e2ee2b173a31543",
+      "taille": 5455
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/commun.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "5d71b70ae76e7b026a311b7e6050eeed9cffb876d70d91709359fde70c00aed9",
+      "taille": 3384
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/controle_croise.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "3fe9769dd61554955d829e94fc0807b2d8e7561b878b8fb36442f4beec5cdb2a",
+      "taille": 1486
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/estimer.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "49be23348ae35f1e454cec6430134156bc9aba0bab5b0c171a3808cbd5948bd0",
+      "taille": 4344
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/lancer.sh",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "e303e02ae63d0d6c6a3b5af1a945c15a2abbeb00cb87a38e711b00937b328eb8",
+      "taille": 1576
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/lire_index.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "ec1547e73bcd578a24dfed2438a8130eabce452b9d10c176f3137d9aa5dc9551",
+      "taille": 2517
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/mesurer.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "a23379bbb38b00d5a00ad1d3e2e4666b50588d3fcb052a8bb5d8aa3d0d8dd499",
+      "taille": 16864
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/preparer.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "48368e3fa1cfd1251a8eeeee2cb4c58fccbd04641dea4044be7ef5c2b2ad16c6",
+      "taille": 2832
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/rapport.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "ab1f0d79042379e1a79ec6d458d4d3b126788b1499cdc8ac70c936856bdd21e7",
+      "taille": 15340
+    },
+    {
+      "chemin": "scripts/mesure_e7/scripts/tests/test_mesure.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "97c33d570756e27c555703e1e295a8389eb1d38756034d711c5b50d1104d29ab",
+      "taille": 3369
+    },
+    {
+      "chemin": "scripts/outils/chercher_iconclass.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "7c85194c9c12149aabf932697af82696677505deebde2cd390b255c1e45ed655",
+      "taille": 26665
+    },
+    {
+      "chemin": "scripts/outils/construire_tirage.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "48c06658d63451457efd50751984000c162211af8257f781f090f913610ae046",
+      "taille": 10963
+    },
+    {
+      "chemin": "scripts/outils/tests/test_rb.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "2ab89346f183909462fe8d8b374b8bff50a672b363428ece05853e6b17f6de0a",
+      "taille": 9639
+    },
+    {
+      "chemin": "scripts/outils/verifier_notations.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "8d516ebdb6093e8eaa9a4b11e30fe891dc438715e752286edc2740f1de1fafd3",
+      "taille": 10090
+    }
+  ],
+  "identifiant": "r_b",
+  "moteur": {
+    "commit": "853b607a4821d882ad3d7e9085162223fb8c5e98",
+    "variables": {
+      "OEDIPAMAAS_INDEX_PERIME": "accepter"
+    }
+  },
+  "objet": "R-B phase 1 et mesure E7 du rappel R-B (partie P-comp) : tirage, outils d'annotation, annotations, adjudication, mesure et sortie de la requête fermée",
+  "protocole": {
+    "chemin": "docs/mesures/PROTOCOLE_C5_SUIVANTE_RAPPEL.md",
+    "commit": "caaba8882ce77e6b19750fe493178ca1346e0d8d"
+  },
+  "ressources": [
+    {
+      "archivee": false,
+      "empreinte": "6d4fcb3e5d20fd3512167c8bb2acc3024f2d1da6e498c1408b24abf6d004f0e2",
+      "licence": "mixte, non vérifiée pour cette archive (voir NOTICES.md)",
+      "nom": "Base E7",
+      "recette": "swipl outils/base/reconstruire_chaine.pl /home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base (docs/INSTALLATION.md)",
+      "version": "E7 (853b607a)"
+    },
+    {
+      "archivee": false,
+      "empreinte": "1d28272c67cc8f238e4b71dafd328508d842aae5c3f248a4d3828b7cf2850388",
+      "licence": "CC0 (données) ; index : licence à confirmer",
+      "nom": "Iconclass (index de recherche de r_b)",
+      "recette": "python3 -I outils/chercher_iconclass.py construire (données : /home/user/donnees/iconclass-data)",
+      "version": "index construit depuis iconclass-data (version non déclarée)"
+    },
+    {
+      "archivee": false,
+      "empreinte": "3a6e52b31ebfe78dc59ca90cdeca6b1fe7d11b63d52bc67d2ba2f064d9088596",
+      "licence": "mixte, non vérifiée pour cette archive (voir NOTICES.md)",
+      "nom": "K (E7)",
+      "recette": "état E7 : /home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k ; voir la recette de la base E7",
+      "version": "k_iconclass_0_4_aat202612"
+    }
+  ],
+  "sans_objet": [],
+  "verification": {
+    "date": "2026-12-22",
+    "resultat": "ok"
+  }
+}

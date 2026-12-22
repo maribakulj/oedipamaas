@@ -1,0 +1,17 @@
+chemin	taille	sha256	role	motif
+annotations/pilote/B/phase1_B.jsonl	9838	91ff6f510801dc27a74919c33b584903626ca97746ab563140858909fe0a44af	annotations	réponses d'annotation : extraits du texte
+annotations/pilote/A/phase1_A.jsonl	10740	893b2261e593c103988e49b5ff4e2a351404b74be652bb746e3c76a73e5e4fdb	annotations	réponses d'annotation : extraits du texte
+annotations/complet/B/phase1_B.jsonl	114323	afaac29ab63517f4b15423cff4c7ef8e081a7cb823d929c29bf788b9a9ffed9d	annotations	réponses d'annotation : extraits du texte
+annotations/complet/A/lot1.py	4725	d8b8ad71d8cc6c421e07c6eaf206be431daeafd71d7b3cf747d84f58435d69ab	annotations	journal ou script d'annotation (contrôlé par chevauchement)
+annotations/complet/A/lot2.py	4926	bd760c009b058776667fd9c3bd734864d4613b29ecf79483d9d469accf677c45	annotations	journal ou script d'annotation (contrôlé par chevauchement)
+annotations/complet/A/lot3.py	4239	04884c5d4d145c8e51152beff638a52c116fb0c95ef7010e5a04a7b7ef17fdf7	annotations	journal ou script d'annotation (contrôlé par chevauchement)
+annotations/complet/A/lot4.py	5937	9fca90b23598fe6969b3da60fb18e2b3234910b3fb973822bbe424caddfc32a8	annotations	journal ou script d'annotation (contrôlé par chevauchement)
+annotations/complet/A/lot5.py	3958	44f684df17a40994d1d1cde390c12ebb59cbe4a5836c9b4fb8300c0132d1ac32	annotations	journal ou script d'annotation (contrôlé par chevauchement)
+annotations/complet/A/lot6.py	5074	bdbffb952455ed00d1a5092a4a70f4674e685bc3464e2cf15627acca9aed4d00	annotations	journal ou script d'annotation (contrôlé par chevauchement)
+annotations/complet/A/lot_1.jsonl	18642	ff3372d39c40742f4cd56baa0e7f8a6002546e50fffe578d7b954819e3e4fb2f	annotations	réponses d'annotation : extraits du texte
+annotations/complet/A/lot_2.jsonl	19195	77c3356e4e49b610317bc6ff584b6ab08e841169890cc2868b7ec9fd581f630c	annotations	réponses d'annotation : extraits du texte
+annotations/complet/A/lot_3.jsonl	15977	176e1bdebcf5bc89e259bc54759e6e4c2e3ba22c28dac3853a4e88f6513161e5	annotations	réponses d'annotation : extraits du texte
+annotations/complet/A/lot_4.jsonl	23809	6521618ab62d2dbde9ee3b3df64bcb44141126155e43a4ef428735dce61f5b7f	annotations	réponses d'annotation : extraits du texte
+annotations/complet/A/lot_5.jsonl	16202	8bbd5bedea7e8a6d1dcde23ba08dec9a6cfc3a2d4696bb298cd4c0692f586f1a	annotations	réponses d'annotation : extraits du texte
+annotations/complet/A/lot_6.jsonl	18015	d5335b76b528b02b954003bed96cd0dc68dfb4d2146a7b6af1b32d3b07a62c12	annotations	réponses d'annotation : extraits du texte
+annotations/complet/A/phase1_A.jsonl	111840	f08cd4cf354b42d6b6999d4b04f3213c1db07f30ea609367cd84feae064ea024	annotations	réponses d'annotation : extraits du texte

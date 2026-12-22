@@ -1,0 +1,236 @@
+{
+  "cloisonnement": {
+    "controle": "chemin",
+    "lu": [],
+    "scelle": false
+  },
+  "date": "2026-12-22",
+  "exclus": [
+    {
+      "chemin": "complement_main_ra1.json",
+      "motif": "sortie par texte : identifiants",
+      "recette": "archive privée requete_fermee_privee.tar.xz (SHA-256 90588f8a1541643a22b11b98ccb42b9592cd942f2fe294532d803559e4941e5d), membre requete_fermee/resultats_bruts/complement_main_ra1.json (dans resultats_bruts.tar.xz si plus de 2 Mo)",
+      "sha256": "b74e1066dec51c658ec34410bcfc00d1c302f28daff74f2c710de8b307f98b9a"
+    },
+    {
+      "chemin": "entrees/entrees_ra1.jsonl",
+      "motif": "entrées de requête : textes",
+      "recette": "archive privée requete_fermee_privee.tar.xz (SHA-256 90588f8a1541643a22b11b98ccb42b9592cd942f2fe294532d803559e4941e5d), membre requete_fermee/echantillon/entrees/entrees_ra1.jsonl (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "e28026352e34d0bc0e0e065c038209a194cc30ba45257fb7f647e5f241b525fa"
+    },
+    {
+      "chemin": "entrees/paires_ra1.tsv",
+      "motif": "entrées de requête : textes",
+      "recette": "archive privée requete_fermee_privee.tar.xz (SHA-256 90588f8a1541643a22b11b98ccb42b9592cd942f2fe294532d803559e4941e5d), membre requete_fermee/echantillon/entrees/paires_ra1.tsv (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "6bb8753ba10bc2c718986cf16db504138ee01eb7c08ece07955646f56b2d0e88"
+    },
+    {
+      "chemin": "ra1_E7/requete_fermee.jsonl",
+      "motif": "sortie par texte : identifiants",
+      "recette": "archive privée requete_fermee_privee.tar.xz (SHA-256 90588f8a1541643a22b11b98ccb42b9592cd942f2fe294532d803559e4941e5d), membre requete_fermee/resultats_bruts/ra1_E7/requete_fermee.jsonl (dans resultats_bruts.tar.xz si plus de 2 Mo)",
+      "sha256": "2522f13e4ef1c34c16d5c736600fb8d8b832dd7b7956e95c58dabbf8b929649a"
+    },
+    {
+      "chemin": "ra1_E7_corrections/requete_fermee.jsonl",
+      "motif": "sortie par texte : identifiants",
+      "recette": "archive privée requete_fermee_privee.tar.xz (SHA-256 90588f8a1541643a22b11b98ccb42b9592cd942f2fe294532d803559e4941e5d), membre requete_fermee/resultats_bruts/ra1_E7_corrections/requete_fermee.jsonl (dans resultats_bruts.tar.xz si plus de 2 Mo)",
+      "sha256": "1eb39d2db537b27b10b393d9603b1f297af4bb9c27125237ed4c6aa2f47a29e9"
+    },
+    {
+      "chemin": "ra1_E7_rejeu/requete_fermee.jsonl",
+      "motif": "sortie par texte : identifiants",
+      "recette": "archive privée requete_fermee_privee.tar.xz (SHA-256 90588f8a1541643a22b11b98ccb42b9592cd942f2fe294532d803559e4941e5d), membre requete_fermee/resultats_bruts/ra1_E7_rejeu/requete_fermee.jsonl (dans resultats_bruts.tar.xz si plus de 2 Mo)",
+      "sha256": "2522f13e4ef1c34c16d5c736600fb8d8b832dd7b7956e95c58dabbf8b929649a"
+    }
+  ],
+  "fichiers": [
+    {
+      "chemin": "consignes/REPRODUCTIBILITE.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "consignes",
+      "sha256": "91d4119265f4cfe6c60a5fa5837fd1a7e6b331b4b408ff4bb921550e3298e89b",
+      "taille": 2363
+    },
+    {
+      "chemin": "echantillon/EMPREINTES_PRIVEES_echantillon.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "echantillon",
+      "sha256": "abb30d160cba87ee7755824635ba79432d247874eec89e0765625da5e61d6145",
+      "taille": 306
+    },
+    {
+      "chemin": "resultats_bruts/EMPREINTES_PRIVEES_resultats_bruts.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "143510215c322d2c25f7c9ffce92d8cebb9e42e81b91ed19ac95275a39b3ad72",
+      "taille": 639
+    },
+    {
+      "chemin": "resultats_bruts/comparaison_ra1.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "5119d93bcf64903c60e76e61fdc93897046038708aaeed326cb8b73f8a978f9b",
+      "taille": 494
+    },
+    {
+      "chemin": "resultats_bruts/complement_main.journal",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "c0b4794eb7c9cfd7150000405da81428ac2edf14458fe2fb03f93cdef84b0e9d",
+      "taille": 95
+    },
+    {
+      "chemin": "resultats_bruts/graphes_deux_lectures.txt",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "ebd09b39aabe49c5d4af61fd545dec8ffa1fe08c2ca023d2f1f73b91779954b7",
+      "taille": 34
+    },
+    {
+      "chemin": "resultats_bruts/ra1_E7.journal",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "65bf684cb12352bde6f5e95e14b55dec8f419d86e222cd1a56fdac722e039ff3",
+      "taille": 1619
+    },
+    {
+      "chemin": "resultats_bruts/ra1_E7/MANIFESTE_requete_fermee.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "3f4d062031ed7441372c08dcaca8ac23f8f3ed2aa4ea34c5e1c93073638b137a",
+      "taille": 3066
+    },
+    {
+      "chemin": "resultats_bruts/ra1_E7_corrections.comparaison.txt",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "62330e67ca7fa5cfe68dbbd3f59af21fa918818c9545adcf5de2f2a4c2d2e7e7",
+      "taille": 523
+    },
+    {
+      "chemin": "resultats_bruts/ra1_E7_corrections.journal",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "4e159c45a8db5a180ccb5a3539707a79dc71bd06bab64be57278df16a3682ec0",
+      "taille": 1631
+    },
+    {
+      "chemin": "resultats_bruts/ra1_E7_corrections/MANIFESTE_requete_fermee.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "b144333e8522bb559af1462c4da7c48b3d9b7d9a57e58a32e966f3784abf005c",
+      "taille": 3066
+    },
+    {
+      "chemin": "resultats_bruts/ra1_E7_rejeu.journal",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "0c425d3eb131a1a9d0843a4e4588a1a34c60941a3b0d7dbdc6293a7521f188ec",
+      "taille": 1581
+    },
+    {
+      "chemin": "resultats_bruts/ra1_E7_rejeu/MANIFESTE_requete_fermee.json",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "resultats_bruts",
+      "sha256": "16f05de39b46ba6af15a640609de895099a9c2aae5af95b688c8bfe12bbb1fb3",
+      "taille": 3063
+    },
+    {
+      "chemin": "scripts/comparer.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "5fa82ba3a93a3089d2429bd894675ba150fca6ac1de37642f5f78e489a715e40",
+      "taille": 2689
+    },
+    {
+      "chemin": "scripts/complement_main.pl",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "22ef747c5be031d49aa6cf5e4459c33cab9c2512f8770d44c6751973f598d1e9",
+      "taille": 12611
+    },
+    {
+      "chemin": "scripts/graphes.pl",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "d74586f4c0776083aeda46a35e96eb3ec045cd0d5a9ab2c7fa0fef2a66b11557",
+      "taille": 1245
+    },
+    {
+      "chemin": "scripts/prep.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "da5a721445d62d3bb41a3d2f267ec8672273838ef7c0ebd625d5305eae64d57e",
+      "taille": 955
+    }
+  ],
+  "identifiant": "requete_fermee",
+  "moteur": {
+    "commit": "34131652ec4423b4325e0ded55d712a1683bad8c",
+    "variables": {
+      "OEDIPAMAAS_INDEX_PERIME": "accepter"
+    }
+  },
+  "objet": "Requête fermée RA1 sur l'état E7 (100 paires) : entrées, sorties, comparaisons et journaux de l'outil requete_fermee",
+  "protocole": {
+    "chemin": "docs/mesures/PROTOCOLE_C5_SUIVANTE_RAPPEL.md",
+    "commit": "caaba8882ce77e6b19750fe493178ca1346e0d8d"
+  },
+  "ressources": [
+    {
+      "archivee": false,
+      "empreinte": "6d4fcb3e5d20fd3512167c8bb2acc3024f2d1da6e498c1408b24abf6d004f0e2",
+      "licence": "mixte, non vérifiée pour cette archive (voir NOTICES.md)",
+      "nom": "Base E7",
+      "recette": "swipl outils/base/reconstruire_chaine.pl /home/user/donnees/campagnes_1912/c5_ablations/etats/E7/base (docs/INSTALLATION.md)",
+      "version": "E7 (853b607a)"
+    },
+    {
+      "archivee": false,
+      "empreinte": "3a6e52b31ebfe78dc59ca90cdeca6b1fe7d11b63d52bc67d2ba2f064d9088596",
+      "licence": "mixte, non vérifiée pour cette archive (voir NOTICES.md)",
+      "nom": "K (E7)",
+      "recette": "état E7 : /home/user/donnees/campagnes_1912/c5_ablations/etats/E7/k ; voir la recette de la base E7",
+      "version": "k_iconclass_0_4_aat202612"
+    }
+  ],
+  "sans_objet": [
+    {
+      "raison": "aucune adjudication dans ce dossier",
+      "role": "adjudications"
+    },
+    {
+      "raison": "aucune annotation dans ce dossier",
+      "role": "annotations"
+    },
+    {
+      "raison": "aucune mesure chiffrée dans ce dossier : les comparaisons sont classées en résultats bruts",
+      "role": "mesures"
+    },
+    {
+      "raison": "aucune population propre : les entrées sont celles de la campagne R-B (archive r_b)",
+      "role": "population"
+    }
+  ],
+  "verification": {
+    "date": "2026-12-22",
+    "resultat": "ok"
+  }
+}

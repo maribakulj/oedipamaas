@@ -1,0 +1,9 @@
+chemin	taille	sha256	role	motif
+tirage/MANIFESTE.json	8201	7d5f13c3fef18a502ae9bb86d718e359da458cea9879a41cec0602b2db5e0f7a	echantillon	tirage : identifiants et entrées par texte
+tirage/cle_ids.json	24158	d3c2f85b76af9bc2df37377c7aaf1d32a81a69ed1f8a8b703a35479d3f682389	echantillon	tirage : identifiants et entrées par texte
+mesure_e7/entrees/absentes_index.tsv	232	9a28bbeb23e67797a900e4634fddf20bb5dcb146e560caf18cd7759a6768b0b4	echantillon	entrées de requête : textes et structures
+mesure_e7/entrees/complement_E7.json	65682	74ac7e2943c1b3c7eb480d8801708c0482b14b2d4bb3ef2669e094f12b625245	echantillon	entrées de requête : textes et structures
+mesure_e7/entrees/entrees.jsonl	11258	c156521fed7213b56b35d2db515c756305b8f422d843125377cc58d95e0990ed	echantillon	entrées de requête : textes et structures
+mesure_e7/entrees/index_E7.json	58658	5a50e7b0dcd94fdbcbd70dbdd37be3484b29fa978daf98f69dce3ee13e547266	echantillon	entrées de requête : textes et structures
+mesure_e7/entrees/notations.txt	1768	d0d1f7696f6aa649478ad108c1c80285f7c68eb046ac99cc1bce8e154b7ca26f	echantillon	entrées de requête : textes et structures
+mesure_e7/entrees/paires.tsv	5149	776f6ddb2555b1df7b4c46a8504505d1966e54f4478ffa5ec7d733f10ac033ee	echantillon	entrées de requête : textes et structures

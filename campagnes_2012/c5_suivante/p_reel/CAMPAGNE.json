@@ -1,0 +1,202 @@
+{
+  "cloisonnement": {
+    "controle": "chemin",
+    "lu": [],
+    "scelle": false
+  },
+  "date": "2026-12-22",
+  "exclus": [
+    {
+      "chemin": "LISEZMOI.md",
+      "motif": "LISEZMOI : « conservation privée » déclarée par le fichier",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/consignes/LISEZMOI.md (dans consignes.tar.xz si plus de 2 Mo)",
+      "sha256": "1b365207696a44883e534879e61e2ab45ffb06345bed6b399f09859d5fe0b755"
+    },
+    {
+      "chemin": "MANIFESTE.json",
+      "motif": "manifeste de la population P-réel (entrées par identifiant)",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/population/MANIFESTE.json (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "0bdd5ecbf39257343023f70325ea5c7618b0047792057bea18cc709850433545"
+    },
+    {
+      "chemin": "ancien_v1_120/LISEZMOI.md",
+      "motif": "LISEZMOI : « conservation privée » déclarée par le fichier",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/consignes/ancien_v1_120/LISEZMOI.md (dans consignes.tar.xz si plus de 2 Mo)",
+      "sha256": "1c83e93d67e62fd0195fef5fd29c6cb5616e7b3953ba1063bc7fe88a7df62558"
+    },
+    {
+      "chemin": "ancien_v1_120/MANIFESTE.json",
+      "motif": "manifeste de la population P-réel (entrées par identifiant)",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/population/ancien_v1_120/MANIFESTE.json (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "0620a865dce3b15510c079543a6f11002daa4755239f09685bb97ec0c0ef84ab"
+    },
+    {
+      "chemin": "ancien_v1_120/entrees_C.jsonl",
+      "motif": "entrées : textes du corpus",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/echantillon/ancien_v1_120/entrees_C.jsonl (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "c52c233a1ee6fad948e8d5beb705441396928e4ff914728525b97c3e0f6ccc68"
+    },
+    {
+      "chemin": "ancien_v1_120/entrees_S.jsonl",
+      "motif": "entrées : textes du corpus",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/echantillon/ancien_v1_120/entrees_S.jsonl (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "a3b778a77aa56e4415d77cd96e4b20bf0b9687dce4df70dd359aa5deff4cc3b4"
+    },
+    {
+      "chemin": "ancien_v1_120/exclus.tsv",
+      "motif": "population P-réel : privée",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/population/ancien_v1_120/exclus.tsv (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "1453d12e76d64bb948e483c727214d189fe1ea0961a3cdb4eff5e5bb7fb80439"
+    },
+    {
+      "chemin": "ancien_v1_120/population.jsonl",
+      "motif": "population P-réel : privée",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/population/ancien_v1_120/population.jsonl (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "0c4c03825321e26332c07818bddb2f395c6d0a36fe2cb8862592462fc109001b"
+    },
+    {
+      "chemin": "entrees_C.jsonl",
+      "motif": "entrées : textes du corpus",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/echantillon/entrees_C.jsonl (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "02b7027527b2b9a9ca6e1afb78517c57aefe42c6800c9492af42e21c48811f6e"
+    },
+    {
+      "chemin": "entrees_S.jsonl",
+      "motif": "entrées : textes du corpus",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/echantillon/entrees_S.jsonl (dans echantillon.tar.xz si plus de 2 Mo)",
+      "sha256": "449da5ce79df267874a7449f478b775a94135bdffb4edc01f445b62c25c9474b"
+    },
+    {
+      "chemin": "exclus.tsv",
+      "motif": "population P-réel : privée",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/population/exclus.tsv (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "373545c2005578dbfef43fe54c86c793050cdba5d3f2bba4ed5675805d5f29c4"
+    },
+    {
+      "chemin": "population.jsonl",
+      "motif": "population P-réel : privée",
+      "recette": "archive privée p_reel_privee.tar.xz (SHA-256 ef3c49b0d5d25bb27cacbde38406cecd40fd5d3d1ea2513d1829c42a2447123b), membre p_reel/population/population.jsonl (dans population.tar.xz si plus de 2 Mo)",
+      "sha256": "65cebecd78415a5319ea2c1ae7147909b3ade32c007209b75f1f230fc16ab797"
+    }
+  ],
+  "fichiers": [
+    {
+      "chemin": "consignes/EMPREINTES_PRIVEES_consignes.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "consignes",
+      "sha256": "e2d70ea704b3786fc443ba9ff56e59551aed3ab449b2584c49b94fc3824fdbad",
+      "taille": 358
+    },
+    {
+      "chemin": "consignes/REPRODUCTIBILITE.md",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "consignes",
+      "sha256": "039b67e758094b3f1a1b37c7b4e32b95a8f82a87c296660d4e8b9dfe4944fb0a",
+      "taille": 2252
+    },
+    {
+      "chemin": "echantillon/EMPREINTES_PRIVEES_echantillon.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "echantillon",
+      "sha256": "3b68f27b9994c7ea68aac8ea0e1e8200d9835904a4f26d3456875456b8f27bbf",
+      "taille": 570
+    },
+    {
+      "chemin": "population/EMPREINTES_PRIVEES_population.tsv",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "population",
+      "sha256": "ce8fd28a8d58e044546bbe257b401955df4384013453c1de070e6ac1280b404e",
+      "taille": 894
+    },
+    {
+      "chemin": "population/SHA256SUMS",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "population",
+      "sha256": "3943b04889fc241f135d8db18583abd57c449041216c757ffc2f2c1d4099df26",
+      "taille": 681
+    },
+    {
+      "chemin": "population/ancien_v1_120/SHA256SUMS",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "population",
+      "sha256": "af34c9cb9c1ca3c99abb33b64bbf4d4d46e7fbb2672f2cfb4161fdef215acb8c",
+      "taille": 681
+    },
+    {
+      "chemin": "scripts/ancien_v1_120/scripts/construire_p_reel.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "17750d09f35e471b81b8b59534897b07736c5603659dc920670e192c3f8a6bee",
+      "taille": 16561
+    },
+    {
+      "chemin": "scripts/ancien_v1_120/tests/test_p_reel.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "c5907ac8e3cbe29fdc94688871e056e33a63923fd28e0dc8b219ed1ba2337756",
+      "taille": 8625
+    },
+    {
+      "chemin": "scripts/scripts/construire_p_reel.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "d1d787570b2dd4d953709190d033558bc68c035724278b989b10c5509cd2c32c",
+      "taille": 28821
+    },
+    {
+      "chemin": "scripts/tests/test_p_reel.py",
+      "forme": "clair",
+      "licence": "CC0 1.0 (contenu original ; décision du 16/12, NOTICES.md)",
+      "role": "scripts",
+      "sha256": "7429c24c336af736e3066fe47be1f19be35b948413b7cba075c1d9941ae4c3af",
+      "taille": 17825
+    }
+  ],
+  "identifiant": "p_reel",
+  "moteur": null,
+  "objet": "P-réel : population et entrées doubles de la campagne c5 suivante (200 textes, 40 par strate) ; aucune exécution du moteur",
+  "protocole": {
+    "chemin": "docs/mesures/PROTOCOLE_C5_SUIVANTE_RAPPEL.md",
+    "commit": "caaba8882ce77e6b19750fe493178ca1346e0d8d"
+  },
+  "ressources": [],
+  "sans_objet": [
+    {
+      "raison": "aucune adjudication dans ce dossier",
+      "role": "adjudications"
+    },
+    {
+      "raison": "aucune annotation dans ce dossier",
+      "role": "annotations"
+    },
+    {
+      "raison": "aucune mesure dans ce dossier",
+      "role": "mesures"
+    },
+    {
+      "raison": "population construite par un script hors moteur ; aucune exécution du moteur (LISEZMOI)",
+      "role": "moteur"
+    },
+    {
+      "raison": "aucune ressource tierce utilisée par la construction de la population (sources publiques, LISEZMOI)",
+      "role": "ressources"
+    },
+    {
+      "raison": "aucune sortie de moteur dans ce dossier",
+      "role": "resultats_bruts"
+    }
+  ],
+  "verification": {
+    "date": "2026-12-22",
+    "resultat": "ok"
+  }
+}

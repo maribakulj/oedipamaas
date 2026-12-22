@@ -1,0 +1,13 @@
+écarts hors champs nouveaux []
+champs nouveaux lignes {'index_perime': 100, 'definition_candidats': 100}
+champs nouveaux atomes {'candidats_plus_stricts_que_le_noyau': 63, 'raison': 3, 'candidats_calcules': 3}
+ dont manquants 24
+ evenement 28
+ role 35
+atomes 312
+genre 3
+genre inconnue satisfait=False 3
+manquants 131
+plus_stricts 63
+ra1_E7 {'etablie_sous_hypotheses': 12, 'inconnue': 49, 'sans_requete': 39} 2522f13e4ef1
+ra1_E7_corrections {'etablie_sous_hypotheses': 12, 'inconnue': 49, 'sans_requete': 39} 1eb39d2db537

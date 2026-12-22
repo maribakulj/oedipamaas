@@ -1,0 +1,5 @@
+chemin	taille	sha256	role	motif
+entrees_C.jsonl	106239	02b7027527b2b9a9ca6e1afb78517c57aefe42c6800c9492af42e21c48811f6e	echantillon	entrées : textes du corpus
+entrees_S.jsonl	109839	449da5ce79df267874a7449f478b775a94135bdffb4edc01f445b62c25c9474b	echantillon	entrées : textes du corpus
+ancien_v1_120/entrees_C.jsonl	75999	c52c233a1ee6fad948e8d5beb705441396928e4ff914728525b97c3e0f6ccc68	echantillon	entrées : textes du corpus
+ancien_v1_120/entrees_S.jsonl	77919	a3b778a77aa56e4415d77cd96e4b20bf0b9687dce4df70dd359aa5deff4cc3b4	echantillon	entrées : textes du corpus

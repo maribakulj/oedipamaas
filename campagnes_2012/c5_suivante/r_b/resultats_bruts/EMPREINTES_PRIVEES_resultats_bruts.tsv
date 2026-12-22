@@ -1,0 +1,4 @@
+chemin	taille	sha256	role	motif
+mesure_e7/parents.tsv	6919	d3d93e8588d53707e28bcd1abc8695921976d40676ea3caa6a38c1fd6678931d	resultats_bruts	sortie de l'arbre des parents : par paire
+mesure_e7/complement_E7/complement_E7_sortie.json	423798	55a71e83ab0da59a627e15259423c95efc792dc51394281315124f90cbd43aae	resultats_bruts	sortie du moteur par texte
+mesure_e7/requete_fermee/requete_fermee.jsonl	358450	d2ee7060848b4f252d711504120dd0e45fa798fa80490c653140bc8320d9efdf	resultats_bruts	sortie par paire : identifiants de texte

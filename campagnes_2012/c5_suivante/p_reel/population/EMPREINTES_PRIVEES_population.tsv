@@ -1,0 +1,7 @@
+chemin	taille	sha256	role	motif
+MANIFESTE.json	38064	0bdd5ecbf39257343023f70325ea5c7618b0047792057bea18cc709850433545	population	manifeste de la population P-réel (entrées par identifiant)
+exclus.tsv	65880	373545c2005578dbfef43fe54c86c793050cdba5d3f2bba4ed5675805d5f29c4	population	population P-réel : privée
+population.jsonl	344219	65cebecd78415a5319ea2c1ae7147909b3ade32c007209b75f1f230fc16ab797	population	population P-réel : privée
+ancien_v1_120/MANIFESTE.json	7829	0620a865dce3b15510c079543a6f11002daa4755239f09685bb97ec0c0ef84ab	population	manifeste de la population P-réel (entrées par identifiant)
+ancien_v1_120/exclus.tsv	126152	1453d12e76d64bb948e483c727214d189fe1ea0961a3cdb4eff5e5bb7fb80439	population	population P-réel : privée
+ancien_v1_120/population.jsonl	199154	0c4c03825321e26332c07818bddb2f395c6d0a36fe2cb8862592462fc109001b	population	population P-réel : privée

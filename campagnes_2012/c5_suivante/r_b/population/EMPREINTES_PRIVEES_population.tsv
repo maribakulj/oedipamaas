@@ -1,0 +1,5 @@
+chemin	taille	sha256	role	motif
+feuilles/pilote/B/textes.jsonl	2365	0d842c5757db96dc901f3813b553abc943e6ec7ab76595656bb76f5394a3d375	population	feuilles : textes du corpus
+feuilles/pilote/A/textes.jsonl	2365	0d842c5757db96dc901f3813b553abc943e6ec7ab76595656bb76f5394a3d375	population	feuilles : textes du corpus
+feuilles/complet/B/textes.jsonl	45789	0ecb82936425526efe62a357fb3c9a5cf3b9d6c4d965c33f06c9b951e866dea0	population	feuilles : textes du corpus
+feuilles/complet/A/textes.jsonl	45789	0ecb82936425526efe62a357fb3c9a5cf3b9d6c4d965c33f06c9b951e866dea0	population	feuilles : textes du corpus
