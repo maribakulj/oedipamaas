@@ -237,6 +237,11 @@ def charger_systeme(nom, chemin, corpus, univers):
             raise Erreur("%s : couple d'un texte absent du fichier compagnon : %r" % (nom, k))
         if o["notation"] not in univers:
             raise Erreur("%s : notation hors univers U-tout : %r" % (nom, o["notation"]))
+        sc, rg = o.get("score"), o.get("rang")
+        if isinstance(sc, bool) or not isinstance(sc, (int, float)):
+            raise Erreur("%s : score qui n'est pas un nombre : %r" % (nom, sc))
+        if isinstance(rg, bool) or not isinstance(rg, int):
+            raise Erreur("%s : rang qui n'est pas un entier : %r" % (nom, rg))
         if nom == "O":
             vue_c(o)                                  # BANC § 2.1 : champs exigés sur toute ligne O, retenue ou non
         listes.setdefault(k, []).append(o)
