@@ -84,11 +84,18 @@ monde(Es, Ts, Wolf, CtxS, Appuis) :-
     seuils_s(SL),
     preparer_contexte_s(Ctx, Es, Appuis, SL, CtxS).
 
+% les certificats sont clos : chaque p(Source, Version, Ident, Role) a une version atomique et aucune variable libre. Le contrôle est posé sur
+% les deux seuls chemins par lesquels les tests obtiennent des certificats (cs/6 et tout_classer/6) : il porte sur tous ceux qu'ils produisent.
+p4_du_certificat(Cert, P) :- sub_term(P, Cert), nonvar(P), P = p(_, _, _, _).
+certificats_clos(Classes) :-
+    forall(( member(Nom-cs(_, _, _, _, Cert), Classes), p4_du_certificat(Cert, P) ),
+           (   P = p(_, V, _, _), atom(V), ground(P) -> true ; throw(error(domain_error(certificat_clos, Nom-P), _)) )).
+
 % la classe d'un appui sous une variante : cs(Classe, Raison, Type, Strate, Certificat)
 cs(CtxS, E, T, Cle, Nom, Cs) :-
     s(Cle, Id), CtxS = ctxs(Ctx, _, _, _),
     classe_appui(a, Ctx, appui(E, T, Id), ClA),
-    classes_appui_s(CtxS, appui(E, T, Id), ClA, Classes), memberchk(Nom-Cs, Classes).
+    classes_appui_s(CtxS, appui(E, T, Id), ClA, Classes), certificats_clos(Classes), memberchk(Nom-Cs, Classes).
 
 % toutes les classes d'un monde : [ap(Cle, Synset, E, T, Classes)] et les couples de classer_k0/5
 tout_classer(Es, Ts, Wolf, CtxS, AppuisS, CouplesS) :-
@@ -99,6 +106,7 @@ tout_classer(Es, Ts, Wolf, CtxS, AppuisS, CouplesS) :-
     findall(ap(Cle, S, E, T, Classes),
             ( member(appui_cl(E, Cle, _, T, _, S, ClA, _), AppuisCl), classes_appui_s(CtxS, appui(E, T, S), ClA, Classes) ),
             AppuisS),
+    forall(member(ap(_, _, _, _, Classes1), AppuisS), certificats_clos(Classes1)),
     classer_couples_s(CtxS, AppuisS, Couples, CouplesS).
 
 % le couple (clé, synset) d'un monde : la valeur de la variante
@@ -216,6 +224,19 @@ test(sens_source_deux_traductions_d_un_meme_sens_corroborent) :-
     cs(CtxS, pierre, t1, roche1, sens_source, cs(corrobore, sens_source_convergent, aucun, convergent, Cert)),
     memberchk(p(dbnary_fr, _, 'iri:pierre/s1', sens_lie), Cert),
     memberchk(p(dbnary_fr, _, t1, traduction), Cert), memberchk(p(dbnary_fr, _, t2, traduction), Cert).
+test(sens_source_convergent_le_certificat_porte_la_version_dbnary) :-
+    monde_pierre_sens('iri:pierre/s1', Es, Ts), monde(Es, Ts, [], CtxS, _), vers(v(VD, VW, _)),
+    s(roche1, Id), CtxS = ctxs(Ctx, _, _, _),
+    classe_appui(a, Ctx, appui(pierre, t1, Id), ClA),
+    classes_appui_s(CtxS, appui(pierre, t1, Id), ClA, Classes),
+    memberchk(sens_source-cs(corrobore, sens_source_convergent, _, _, Cert), Classes),
+    % les traductions citées restent en identifiants décroissants (t2 puis t1) : l'ordre des certificats déjà produits, inchangé
+    Cert == [p(dbnary_fr, VD, 'iri:pierre/s1', sens_lie), p(dbnary_fr, VD, t2, traduction), p(dbnary_fr, VD, t1, traduction),
+             o3s(r_sens_source_convergent)],
+    memberchk(tout-cs(corrobore, _, _, _, CertTout), Classes),
+    findall(S-V, p4_du_certificat(CertTout, p(S, V, _, _)), SVs),
+    length(SVs, 5),                                   % pivot : traduction et lemme ; sens_source : sens et deux traductions
+    forall(member(S-V, SVs), ( S == dbnary_fr -> V == VD ; S == wordnet30, V == VW )).
 test(sens_source_deux_sens_differents_sont_disperses) :-
     monde_pierre_sens('iri:pierre/s2', Es, Ts), monde(Es, Ts, [], CtxS, _),
     cs(CtxS, pierre, t1, roche1, sens_source,

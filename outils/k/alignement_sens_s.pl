@@ -248,8 +248,9 @@ sens_source_s(CtxS, A, Cs) :-
     (   NSens < SensMin
     ->  Cs = cs(incertain, entree_a_un_sens, aucun, entree_monosens, [Trad, o3s(entree_a_un_sens)])
     ;   member(S, Ss), formes_du_sens(Reach, S, FS), length(FS, NFS), NFS >= Conv
-    ->  findall(p(dbnary_fr, VD, T2, traduction), ( member(r(T2, F2, LT2), Reach), memberchk(S, LT2), memberchk(F2, FS) ), Cites0), sort(Cites0, Cites),
-        Ctx = ctx(_, _, _, _, v(VD, _, _), _),
+    ->  Ctx = ctx(_, _, _, _, v(VD, _, _), _),        % avant le findall : sinon VD y serait libre, et le certificat non clos
+        findall(p(dbnary_fr, VD, T2, traduction), ( member(r(T2, F2, LT2), Reach), memberchk(S, LT2), memberchk(F2, FS) ), Cites0),
+        sort(0, @>=, Cites0, Cites),        % identifiants de traduction décroissants : l'ordre des certificats déjà produits
         append([[p(dbnary_fr, VD, S, sens_lie)], Cites, [o3s(r_sens_source_convergent)]], Cert),
         Cs = cs(corrobore, sens_source_convergent, aucun, convergent, Cert)
     ;   member(r(_, _, []), Reach)
