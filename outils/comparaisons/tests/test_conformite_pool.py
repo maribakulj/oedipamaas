@@ -1122,3 +1122,291 @@ def test_ligne_de_commande_globale_ponderee(tmp_path):
     assert (b["justes_estimes_larges"], b["codes_estimes"]) == (3, 6) and b["precision_large"] == 0.5
     assert _ligne(res, "L0", "fr", 10)["precision_large"] == 0.25
     assert _ligne(res, "L0", "en", 10)["precision_large"] == 1.0
+
+
+# ====================================================================== § 3.2 et § 3.5 : les hybrides dans l'union
+# H1, H2, H3 sont des systèmes du pool, chacun avec sa strate (§ 3.5) : leurs tirages profonds entrent dans l'union.
+HYBRIDES = ("H1", "H2", "H3")
+
+
+def _rang_de(commun, rang, base):
+    """Liste de `rang` codes propres (à partir de `base`) dont le dernier est `commun`."""
+    return liste([nt(base + i) for i in range(rang - 1)] + [commun])
+
+
+@pytest.mark.parametrize("hybride", HYBRIDES)
+def test_couple_propose_par_un_seul_hybride_au_rang_30(hybride):
+    """§ 3.2, positif : rang 30, probabilité 0,2, tiré par la liste de l'hybride seul, à la fréquence 0,2. Négatif : il
+    n'est ni certain ni absent."""
+    commun = nt(1)
+    listes = {hybride: _rang_de(commun, 30, 100)}
+    n, inclus = 1000, 0
+    for t in range(n):
+        r = tirages(listes, set(), ("fr", "h%d" % t, "positif"), GRAINE)
+        if commun in r:
+            inclus += 1
+            assert r[commun]["probabilite"] == Fraction(1, 5)
+            assert r[commun]["rangs"] == {hybride: 30} and r[commun]["tire_par"] == [hybride]
+    assert 0 < inclus < n, "CONFORMITE_GRAINE=%d" % GRAINE
+    proche(inclus / n, 0.2, n)
+
+
+@pytest.mark.parametrize("hybride", HYBRIDES)
+@pytest.mark.parametrize("rang_hybride,attendu", [
+    (12, Fraction(9, 25)),        # 1 - 0,8 x 0,8
+    (11, Fraction(9, 25)),        # limite : premier rang du tirage profond
+    (10, Fraction(1)),            # limite : rang <= 10 dans l'hybride, couple certain
+    (51, Fraction(6, 25)),        # 1 - 0,8 x 0,95
+])
+def test_union_de_l1b_et_d_un_hybride(hybride, rang_hybride, attendu):
+    """§ 3.2 : L1b au rang 30 et l'hybride au rang donné."""
+    commun = nt(1)
+    listes = {"L1b": _rang_de(commun, 30, 100), hybride: _rang_de(commun, rang_hybride, 1000)}
+    c = couple_quand_tire(listes, set(), commun)
+    assert c["probabilite"] == attendu and c["rangs"] == {"L1b": 30, hybride: rang_hybride}
+
+
+@pytest.mark.parametrize("hybride", HYBRIDES)
+def test_tirage_de_l_hybride_independant_de_celui_de_l1b(hybride):
+    """§ 3.2 : inclusion 0,36 (et non 0,2), tiré par les deux à la fois 0,04."""
+    commun = nt(1)
+    listes = {"L1b": _rang_de(commun, 30, 100), hybride: _rang_de(commun, 12, 1000)}
+    n, inclus, deux = 4000, 0, 0
+    for t in range(n):
+        r = tirages(listes, set(), ("fr", "j%d" % t, "positif"), GRAINE)
+        if commun in r:
+            inclus += 1
+            deux += sorted(r[commun]["tire_par"]) == sorted(["L1b", hybride])
+    proche(inclus / n, 0.36, n)
+    proche(deux / n, 0.04, n)
+
+
+def _construire_jusqu_au_tirage(m, identite):
+    """Première graine (à partir de CONFORMITE_GRAINE) dont le tirage retient le couple."""
+    for i in range(60):
+        s = m.construire("s%d" % i, graine=GRAINE + i)
+        if identite in s.pool():
+            return s
+    raise AssertionError("couple jamais tiré en 60 graines (CONFORMITE_GRAINE=%d)" % GRAINE)
+
+
+def _verifier_couple(s, identite, rangs, fraction):
+    c = s.pool()[identite]
+    assert c["rangs"] == rangs and c["probabilite_fraction"] == fraction
+    assert c["probabilite"] == pytest.approx(float(Fraction(fraction)))
+    cles = [x for x in s.jsonl("cle/cle.jsonl")
+            if (x["langue"], x["fiche"], x["type_de_texte"], x["notation"]) == identite]
+    assert len(cles) == 1 and cles[0]["rangs"] == rangs and cles[0]["probabilite_fraction"] == fraction
+
+
+def test_bout_en_bout_l1b_rang_30_et_h3_rang_12(tmp_path):
+    """§ 2.7 et § 3.2 : L1b a 30 codes, la cible au rang 30 ; U-K = les codes L1b des rangs 1 à 11 et la cible, donc H3
+    a 12 codes, la cible au rang 12 ; O ne conclut rien, H1 et H2 sont vides. Cible : 1 - 0,8 x 0,8 = 9/25.
+    Taille attendue : 10 (rangs 1 à 10) + 9/25 (rang 11, L1b et H3) + 18 x 1/5 (rangs 12 à 29) + 9/25 = 358/25."""
+    k = cle("fr", "a")
+    codes = [nt(i) for i in range(1, 31)]
+    s = _construire_jusqu_au_tirage(Monde(tmp_path, [k], {"L1b": {k: codes}}, univers_k=codes[:11] + [codes[29]]),
+                                    k + (codes[29],))
+    _verifier_couple(s, k + (codes[29],), {"L1b": 30, "H3": 12}, "9/25")
+    assert s.rapport["taille_attendue"]["total"] == pytest.approx(358 / 25)
+
+
+def test_bout_en_bout_cible_dans_cinq_listes(tmp_path):
+    """§ 2.7 et § 3.2 : L1b rang 30 ; O-tout conclut les codes L1b des rangs 1 à 11, 18 codes absents de L1b, puis la
+    cible (rang O 30) ; U-K = les codes de O. La cible est au rang 12 de H1, H2 et H3. Cinq listes à 0,2 :
+    1 - 0,8^5 = 2101/3125 (sans les hybrides : 9/25)."""
+    k = cle("fr", "a")
+    codes = [nt(i) for i in range(1, 31)]
+    o = codes[:11] + [nt(500 + i) for i in range(18)] + [codes[29]]
+    s = _construire_jusqu_au_tirage(Monde(tmp_path, [k], {"L1b": {k: codes}, "O": {k: o}}, univers_k=o),
+                                    k + (codes[29],))
+    _verifier_couple(s, k + (codes[29],), {"L1b": 30, "O": 30, "H1": 12, "H2": 12, "H3": 12}, "2101/3125")
+
+
+# ====================================================================== FORMAT_SORTIE : rangs, scores et comptes
+# « rang : entier >= 1, rang dans le texte, par score décroissant ; égalités départagées par la notation » ; « score :
+# nombre » ; une ligne par couple ; le compagnon donne le nombre de couples émis (0 compris).
+def _monde_a_corrompre(racine, systeme="L0"):
+    """Deux textes, trois codes chacun dans `systeme`, scores 30, 20, 10 (L0 a les mêmes codes quand `systeme` est
+    autre : la corruption ne porte que sur `systeme`)."""
+    textes = [cle("fr", "a"), cle("fr", "b")]
+    codes = [nt(1), nt(2), nt(3)]
+    sc = {(systeme, k, n): float(30 - 10 * i) for k in textes for i, n in enumerate(codes)}
+    listes = {s: {k: codes for k in textes} for s in {systeme, "L0"}}
+    return Monde(racine, textes, listes, univers_k=codes, scores=sc), textes
+
+
+def _lire(chemin):
+    with open(chemin, encoding="utf-8") as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+
+def _reecrire(chemin, lignes):
+    with open(chemin, "w", encoding="utf-8", newline="\n") as f:
+        f.write("".join(json.dumps(o, ensure_ascii=False) + "\n" for o in lignes))
+
+
+def _compagnon(m, systeme):
+    return m.systemes[systeme][:-len(".jsonl")] + ".textes.jsonl"
+
+
+def _modifier_couples(m, systeme, texte, champs):
+    """Remplace les champs des couples du texte : `champs` = [dict du 1er couple, du 2e, du 3e]."""
+    lignes = _lire(m.systemes[systeme])
+    siennes = [o for o in lignes if (o["langue"], o["fiche"], o["type_de_texte"]) == texte]
+    assert len(siennes) == len(champs)
+    for o, c in zip(siennes, champs):
+        o.update(c)
+    _reecrire(m.systemes[systeme], lignes)
+
+
+def _refuse(m, nom="refus"):
+    """L'entrée est refusée par une erreur de l'outil, sans rien écrire."""
+    with pytest.raises(pool.Erreur):
+        m.construire(nom)
+    sortie = os.path.join(m.racine, nom)
+    assert not os.path.exists(sortie) or not os.listdir(sortie)
+
+
+RANGS_ET_SCORES_INCOHERENTS = {
+    "rang_zero": [{"rang": 0}, {"rang": 1}, {"rang": 2}],
+    "rangs_a_partir_de_deux": [{"rang": 2}, {"rang": 3}, {"rang": 4}],
+    "rang_saute": [{}, {}, {"rang": 4}],
+    "rang_en_double": [{}, {"rang": 1}, {"rang": 2}],
+    "rang_non_entier": [{}, {"rang": 2.5}, {}],
+    "scores_croissants": [{"score": 1}, {"score": 2}, {"score": 3}],
+    "une_seule_inversion": [{"score": 5}, {"score": 3}, {"score": 4}],
+    "egalite_contre_les_notations": [{"score": 7, "notation": nt(2)}, {"score": 7, "notation": nt(1)}, {"score": 1}],
+    "notation_en_double": [{}, {"notation": nt(1)}, {}],
+}
+
+
+@pytest.mark.parametrize("cas", sorted(RANGS_ET_SCORES_INCOHERENTS))
+def test_rangs_ou_scores_incoherents_refuses(tmp_path, cas):
+    m, textes = _monde_a_corrompre(tmp_path)
+    m.construire("temoin")                                   # le même monde, sain, est accepté
+    _modifier_couples(m, "L0", textes[1], RANGS_ET_SCORES_INCOHERENTS[cas])
+    _refuse(m)
+
+
+@pytest.mark.parametrize("systeme", SOURCES)
+def test_controle_des_rangs_pour_chaque_systeme(tmp_path, systeme):
+    m, textes = _monde_a_corrompre(tmp_path, systeme)
+    m.construire("temoin")
+    _modifier_couples(m, systeme, textes[0], [{"rang": 2}, {"rang": 1}, {}])     # rangs contraires aux scores
+    _refuse(m)
+
+
+@pytest.mark.parametrize("champs", [
+    [{"score": 7}, {"score": 7}, {"score": 7}],              # égalités dans l'ordre des notations
+    [{"score": -1}, {"score": -2}, {"score": -3}],           # scores négatifs
+    [{"score": 0.5}, {"score": 0}, {"score": -0.5}],         # entiers et réels, zéro compris
+], ids=["egalites", "negatifs", "mixtes"])
+def test_rangs_et_scores_coherents_acceptes(tmp_path, champs):
+    m, textes = _monde_a_corrompre(tmp_path)
+    _modifier_couples(m, "L0", textes[1], champs)
+    s = m.construire()
+    assert {k[3]: c["rangs"]["L0"] for k, c in s.pool().items() if k[:3] == textes[1]} == {nt(1): 1, nt(2): 2,
+                                                                                          nt(3): 3}
+
+
+@pytest.mark.parametrize("scores", [("9", "8", "10"), ("c", "b", "a")], ids=["nombres_en_chaines", "texte"])
+def test_score_qui_n_est_pas_un_nombre_refuse(tmp_path, scores):
+    """FORMAT_SORTIE : « score : nombre ». En chaînes, "9" > "8" > "10" : un ordre faux en nombres passerait."""
+    m, textes = _monde_a_corrompre(tmp_path)
+    _modifier_couples(m, "L0", textes[1], [{"score": x} for x in scores])
+    _refuse(m)
+
+
+def test_rangs_scores_et_comptes_propriete_generale(tmp_path):
+    """Générateur : 150 listes aléatoires cohérentes (égalités de score comprises), acceptées ou corrompues d'une
+    faute tirée au hasard parmi les rangs, l'ordre des scores, les égalités et les comptes : toute faute est refusée."""
+    alea = random.Random(GRAINE)
+    k = cle("fr", "a")
+    univers = [nt(i) for i in range(1, 31)]
+    m = Monde(tmp_path, [k], {"L0": {k: univers}})
+    base = _lire(m.systemes["L0"])[0]
+    comp = _lire(_compagnon(m, "L0"))[0]
+    for essai in range(150):
+        ctx = "essai %d, CONFORMITE_GRAINE=%d" % (essai, GRAINE)
+        choisis = sorted(((alea.randint(-3, 3), n) for n in alea.sample(univers, alea.randint(2, 20))),
+                         key=lambda x: (-x[0], x[1]))
+        lignes = [dict(base, notation=n, score=sc, rang=i) for i, (sc, n) in enumerate(choisis, 1)]
+        compte = len(lignes)
+        _reecrire(m.systemes["L0"], lignes)
+        _reecrire(_compagnon(m, "L0"), [dict(comp, nombre_couples=compte)])
+        m.construire("sain%d" % essai)
+        faute = alea.choice(("decalage", "trou", "echange", "compte_plus", "compte_moins", "tronque"))
+        i = alea.randrange(len(lignes) - 1)
+        if faute == "decalage":
+            d = alea.choice((-1, 1, 5))
+            lignes = [dict(o, rang=o["rang"] + d) for o in lignes]
+        elif faute == "trou":
+            lignes = lignes[:i] + [dict(o, rang=o["rang"] + 1) for o in lignes[i:]]
+        elif faute == "echange":                             # deux voisins échangent leurs rangs
+            lignes[i], lignes[i + 1] = dict(lignes[i], rang=i + 2), dict(lignes[i + 1], rang=i + 1)
+        elif faute == "compte_plus":
+            compte += alea.randint(1, 5)
+        elif faute == "compte_moins":
+            compte -= alea.randint(1, compte)
+        else:
+            lignes = lignes[:alea.randrange(len(lignes))]
+        _reecrire(m.systemes["L0"], lignes)
+        _reecrire(_compagnon(m, "L0"), [dict(comp, nombre_couples=compte)])
+        try:
+            _refuse(m, "faute%d" % essai)
+        except (Exception, pytest.fail.Exception) as e:
+            raise AssertionError("faute « %s » acceptée ou mal signalée (%s) : %r" % (faute, ctx, e))
+
+
+def _annoncer(m, systeme, texte, nombre):
+    lignes = _lire(_compagnon(m, systeme))
+    for o in lignes:
+        if (o["langue"], o["fiche"], o["type_de_texte"]) == texte:
+            o["nombre_couples"] = nombre
+    _reecrire(_compagnon(m, systeme), lignes)
+
+
+@pytest.mark.parametrize("systeme", SOURCES)
+def test_fichier_tronque_refuse(tmp_path, systeme):
+    """Trois couples annoncés, le dernier manque au fichier."""
+    m, textes = _monde_a_corrompre(tmp_path, systeme)
+    m.construire("temoin")
+    lignes = _lire(m.systemes[systeme])
+    assert (lignes[-1]["rang"], lignes[-1]["fiche"]) == (3, "b")
+    _reecrire(m.systemes[systeme], lignes[:-1])
+    _refuse(m)
+
+
+@pytest.mark.parametrize("annonce", [0, 2, 4, 1000])
+def test_nombre_de_couples_annonce_faux_refuse(tmp_path, annonce):
+    """Trois couples au fichier ; 2 et 4 sont les limites, 0 annonce un texte vide qui ne l'est pas."""
+    m, textes = _monde_a_corrompre(tmp_path)
+    m.construire("temoin")
+    _annoncer(m, "L0", textes[0], annonce)
+    _refuse(m)
+
+
+def test_texte_annonce_sans_aucune_ligne_refuse(tmp_path):
+    m, textes = _monde_a_corrompre(tmp_path)
+    m.construire("temoin")
+    _reecrire(m.systemes["L0"], [o for o in _lire(m.systemes["L0"]) if o["fiche"] != "b"])
+    _refuse(m)
+
+
+def test_zero_couple_annonce_et_aucune_ligne_accepte(tmp_path):
+    """Positif et limite : « un texte sans aucun couple émis y figure avec 0 »."""
+    m, textes = _monde_a_corrompre(tmp_path)
+    _reecrire(m.systemes["L0"], [o for o in _lire(m.systemes["L0"]) if o["fiche"] != "b"])
+    _annoncer(m, "L0", textes[1], 0)
+    s = m.construire()
+    assert {k[:3] for k in s.pool()} == {textes[0]} and s.rapport["textes_exclus"] == []
+
+
+@pytest.mark.parametrize("faute", ["couple_hors_compagnon", "texte_en_double_au_compagnon"])
+def test_compagnon_et_couples_incoherents_refuses(tmp_path, faute):
+    m, textes = _monde_a_corrompre(tmp_path)
+    m.construire("temoin")
+    lignes = _lire(_compagnon(m, "L0"))
+    _reecrire(_compagnon(m, "L0"), lignes[:1] if faute == "couple_hors_compagnon" else lignes + lignes[1:])
+    _refuse(m)
