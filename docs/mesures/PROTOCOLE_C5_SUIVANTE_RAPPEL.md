@@ -62,8 +62,13 @@ d'empreinte (§ 11). S'y ajoutent :
   - partition déterministe par SHA-256(« c5-reel-v1 » ‖ identifiant), publiée avant tirage ;
   - exclusion des quasi-doublons (inclusion de 5-grammes ≥ 0,5) avec tout texte du jeu SEL et, dès que la liste existe,
     avec les empreintes normalisées côté qualification (§ 8, Q4 du 20/12) ;
-  - strates : langue × genre de source (fr : notice Joconde, description Palissy ; en : étiquette AIC ou Cleveland,
-    description visuelle) ; 40 textes par strate, soit 200 textes ;
+  - cinq strates : langue × genre de source (fr : notice Joconde, description Palissy ; en : étiquette AIC, étiquette
+    Cleveland, description visuelle) ; 40 textes par strate, soit 200 textes ;
+  - un titre non vide est exigé (ablation D0) ; il est repris **tel quel** dans le fichier brut de la source quand le
+    réservoir ne l'a pas (Palissy, descriptions visuelles), avec sa provenance ; un titre qui n'est qu'un nom d'objet est
+    gardé et marqué (`titre_nom_objet`, règle mécanique, borne basse) ;
+  - construite le 22/12 : `campagnes_2012/c5_suivante/p_reel/` (manifeste, empreintes) ; le futur jeu SEL principal
+    exclut P-réel et ses quasi-doublons ;
   - les textes français restent en conservation privée (réserve POP) ; seuls leurs identifiants et empreintes sont
     archivés publiquement.
 - Le **genre** est celui de la source, jamais celui que le moteur infère.
@@ -259,6 +264,10 @@ chaîne qui échoue :
 | — | mixte | plusieurs atomes manquent pour des causes différentes |
 | — | non attribuée | aucune règle ne s'applique |
 
+- **Outil** : `outils/mesure/requete_fermee.pl` (remplace le script de mesure 0.4, 0 écart sur R-A1). La cause 3
+  (lecteur) n'est jamais donnée à un atome dont les candidats ne sont pas calculés (`candidats: null`) ou sont comptés
+  plus strictement que par le noyau (`candidats_plus_stricts_que_le_noyau`) : ces atomes vont en « non attribuée », avec
+  leur nombre. Une cause K n'est donnée qu'à un atome non satisfait.
 - Trois lectures sont publiées : **première cause** (tableau), **ensemble des causes** (une omission mixte compte dans
   chacune), et lecture **stricte** pour K (tous les candidats sans sens) à côté de la lecture **littérale** (un seul
   suffit). L'écart entre elles est la sensibilité de l'attribution, qui était non chiffrée au bilan 0.4.
