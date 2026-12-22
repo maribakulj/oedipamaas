@@ -10,6 +10,11 @@ du § 4.3 relève du lot 8.
     J(s, t) = somme des y_i / pi_i sur les couples du pool que le système s classe au rang <= t (§ 3.2).
     P(s, t) = J(s, t) / somme des 1 / pi_i des mêmes couples jugés juste ou fausse (§ 4.1 : « indecidable » exclu).
     Large (mesure principale) : « trop_generale » compté juste ; stricte : compté faux (§ 4.1).
+
+Le rapport principal est par langue (§ 4.2). Les textes annotés n'étant pas tirés en proportion des langues (§ 3.2 :
+même nombre par langue), la valeur « globale » pondère en plus chaque texte annoté par l'inverse de sa fraction de
+tirage dans sa langue : textes de l'ensemble commun de la langue / textes annotés de la langue (décision du lot 5,
+README). La somme sans cette pondération est rapportée sous le nom « globale_somme_brute ».
 """
 import argparse
 import json
@@ -70,8 +75,8 @@ class Cumul:
         self.couples = self.indecidables = 0
         self.poids = self.poids_indecidables = self.adequats = self.generaux = self.faux = Fraction(0)
 
-    def ajouter(self, c):
-        w = 1 / c["pi"]
+    def ajouter(self, c, poids_du_texte=1):
+        w = poids_du_texte / c["pi"]                  # inclusion du couple (§ 3.2), fois le poids de son texte
         self.couples += 1
         self.poids += w
         if c["reponse"] == "indecidable":
@@ -84,50 +89,99 @@ class Cumul:
         else:
             self.generaux += w
 
-    def grandeurs(self, textes):
+    def grandeurs(self, textes, representes):
+        """`textes` : textes annotés ; `representes` : somme de leurs poids, dénominateur des grandeurs « pour 100
+        textes » (égale à `textes` sans pondération des textes)."""
         larges = self.adequats + self.generaux
         d = larges + self.faux                        # dénominateur : juste ou fausse (« indecidable » exclu)
         return {
             "textes": textes,
+            "textes_representes": float(representes),
             "couples_juges": self.couples,
             "indecidables": self.indecidables,
             "indecidables_estimes": float(self.poids_indecidables),
             "codes_estimes": float(self.poids),
             "justes_estimes_stricts": float(self.adequats),
             "justes_estimes_larges": float(larges),
-            "justes_stricts_pour_100_textes": float(100 * self.adequats / textes) if textes else None,
-            "justes_larges_pour_100_textes": float(100 * larges / textes) if textes else None,
+            "justes_stricts_pour_100_textes": float(100 * self.adequats / representes) if representes else None,
+            "justes_larges_pour_100_textes": float(100 * larges / representes) if representes else None,
             "precision_stricte": float(self.adequats / d) if d else None,
             "precision_large": float(larges / d) if d else None,
         }
 
 
-def estimer(pool, textes, univers="u_tout", seuils=None):
-    """`pool` : couples joints (joindre) ; `textes` : textes retenus (objets avec `langue`), y compris sans couple.
-    Renvoie les lignes {systeme, langue, seuil, grandeurs...}, langue = "globale" puis chaque langue. `seuil` = rang
-    maximal (défaut : 1 à la profondeur observée) ; la vue O-c est un point sans seuil (seuil null). La mesure
-    « globale » additionne les textes annotés sans repondération entre langues (README)."""
+# grandeurs qui n'ont pas de sens quand une langue de l'ensemble commun n'a aucun texte annoté
+ESTIMATIONS = ("textes_representes", "indecidables_estimes", "codes_estimes", "justes_estimes_stricts",
+               "justes_estimes_larges", "justes_stricts_pour_100_textes", "justes_larges_pour_100_textes",
+               "precision_stricte", "precision_large")
+
+
+def vues_par_langue(textes, ensemble_commun):
+    """Les vues rapportées, dans l'ordre : chaque langue (rapport principal), puis « globale », puis
+    « globale_somme_brute ». Chaque vue : (nom, poids du texte par langue, textes annotés, textes représentés,
+    langues de l'ensemble commun sans texte annoté). Poids de « globale » : ensemble commun de la langue / textes
+    annotés de la langue, inverse de la fraction de tirage (§ 3.2 ; décision du lot 5)."""
+    annotes = {}
+    for t in textes:
+        annotes[t["langue"]] = annotes.get(t["langue"], 0) + 1
+    for lg, n in sorted(annotes.items()):
+        if ensemble_commun.get(lg, 0) < n:
+            raise Erreur("%s : %d textes annotés pour %d dans l'ensemble commun" % (lg, n, ensemble_commun.get(lg, 0)))
+    absentes = sorted(lg for lg, n in ensemble_commun.items() if n and lg not in annotes)
+    total = sum(annotes.values())
+    vues = [(lg, {lg: Fraction(1)}, annotes[lg], annotes[lg], []) for lg in sorted(annotes)]
+    vues.append(("globale", {lg: Fraction(ensemble_commun[lg], n) for lg, n in annotes.items()}, total,
+                 sum(ensemble_commun[lg] for lg in annotes), absentes))
+    vues.append(("globale_somme_brute", {lg: Fraction(1) for lg in annotes}, total, total, []))
+    return vues
+
+
+def _ligne(systeme, seuil, vue, cumul):
+    nom, poids, textes, representes, absentes = vue
+    res = dict({"systeme": systeme, "langue": nom, "seuil": seuil}, **cumul.grandeurs(textes, representes))
+    if nom == "globale":
+        res["poids_des_textes"] = {lg: float(w) for lg, w in sorted(poids.items())}
+        res["langues_non_representees"] = absentes
+        if absentes:                                  # pas de valeur globale partielle présentée comme globale
+            res.update(dict.fromkeys(ESTIMATIONS))
+    return res
+
+
+def estimer(pool, textes, univers="u_tout", seuils=None, ensemble_commun=None):
+    """`pool` : couples joints (joindre) ; `textes` : textes retenus (objets avec `langue`), y compris sans couple ;
+    `ensemble_commun` : {langue: nombre de textes de l'ensemble commun} (rapport_pool.json). Absent, les textes passés
+    sont l'ensemble entier (fraction de tirage 1) ; la ligne de commande le passe toujours. Renvoie les lignes
+    {systeme, langue, seuil, grandeurs...}, langue = chaque langue, « globale » (pondérée par texte) puis
+    « globale_somme_brute ». `seuil` = rang maximal (défaut : 1 à la profondeur observée) ; la vue O-c est un point
+    sans seuil (seuil null)."""
     champ = UNIVERS[univers]
-    langues = ["globale"] + sorted({t["langue"] for t in textes})
-    nb = {lg: sum(1 for t in textes if lg in ("globale", t["langue"])) for lg in langues}
+    if ensemble_commun is None:
+        ensemble_commun = {}
+        for t in textes:
+            ensemble_commun[t["langue"]] = ensemble_commun.get(t["langue"], 0) + 1
+    vues = vues_par_langue(textes, ensemble_commun)
+    annotees = {t["langue"] for t in textes}
+    if any(c["langue"] not in annotees for c in pool):
+        raise Erreur("couple d'une langue sans texte annoté")
     res = []
     for s in SYSTEMES:
         dans = sorted((c for c in pool if s in c[champ]), key=lambda c: c[champ][s])
         profondeur = max((c[champ][s] for c in dans), default=0)
-        for lg in langues:
-            liste = [c for c in dans if lg in ("globale", c["langue"])]
+        for vue in vues:
+            poids = vue[1]
+            liste = [c for c in dans if c["langue"] in poids]
             cumul, i = Cumul(), 0
             for t in sorted(seuils) if seuils else range(1, profondeur + 1):
                 while i < len(liste) and liste[i][champ][s] <= t:
-                    cumul.ajouter(liste[i])
+                    cumul.ajouter(liste[i], poids[liste[i]["langue"]])
                     i += 1
-                res.append(dict({"systeme": s, "langue": lg, "seuil": t}, **cumul.grandeurs(nb[lg])))
-    for lg in langues:                                # vue O-c (BANC § 2.1, § 4.1)
+                res.append(_ligne(s, t, vue, cumul))
+    for vue in vues:                                  # vue O-c (BANC § 2.1, § 4.1)
         cumul = Cumul()
         for c in pool:
-            if c["o_c"] and "O" in c[champ] and lg in ("globale", c["langue"]):
-                cumul.ajouter(c)
-        res.append(dict({"systeme": "O-c", "langue": lg, "seuil": None}, **cumul.grandeurs(nb[lg])))
+            if c["o_c"] and "O" in c[champ] and c["langue"] in vue[1]:
+                cumul.ajouter(c, vue[1][c["langue"]])
+        res.append(_ligne("O-c", None, vue, cumul))
     return res
 
 
@@ -141,13 +195,14 @@ def main(argv=None):
     a = p.parse_args(argv)
     try:
         couples = joindre(list(lire_jsonl(os.path.join(a.dossier, "pool.jsonl"))), lire_jugements(a.jugements))
-        textes = lire_json(os.path.join(a.dossier, "rapport_pool.json"))["textes_retenus"]
+        rapport = lire_json(os.path.join(a.dossier, "rapport_pool.json"))
         seuils = [int(x) for x in a.seuils.split(",")] if a.seuils else None
-        lignes = estimer(couples, textes, a.univers, seuils)
+        lignes = estimer(couples, rapport["textes_retenus"], a.univers, seuils, rapport["ensemble_commun"])
     except Erreur as e:
         print("erreur : %s" % e, file=sys.stderr)
         return 1
-    ecrire_json(os.path.abspath(a.sortie), {"univers": a.univers, "lignes": lignes})
+    ecrire_json(os.path.abspath(a.sortie), {"univers": a.univers, "rapport_principal": "par langue",
+                                           "ensemble_commun": rapport["ensemble_commun"], "lignes": lignes})
     print(json.dumps({"couples": len(couples), "lignes": len(lignes)}))
     return 0
 

@@ -112,6 +112,47 @@ def test_estimateur_calcule_a_la_main():
     assert r["O", "fr", 10]["precision_large"] is None
 
 
+def test_estimateur_globale_ponderee_par_la_fraction_de_tirage():
+    """Décision du lot 5 (§ 3.2) : fr, 2 textes annotés sur 10 (poids 5) ; en, 1 sur 2 (poids 2).
+    fr : juste π = 1 (1/π = 1), faux π = 1/5 (5) ; en : juste π = 1/5 (5), faux π = 1 (1).
+    globale : justes 5×1 + 2×5 = 15, faux 5×5 + 2×1 = 27, précision 15/42 ; somme brute : 6 et 6."""
+    def couple(n, langue, pi, reponse, specificite=None):
+        return {"notation": n, "langue": langue, "rangs": {"L0": 1}, "rangs_u_k": {}, "o_c": False,
+                "pi": Fraction(pi), "reponse": reponse, "specificite": specificite}
+
+    couples = [couple("a", "fr", 1, "juste", "adequate"), couple("b", "fr", "1/5", "fausse"),
+               couple("c", "en", "1/5", "juste", "adequate"), couple("d", "en", 1, "fausse")]
+    textes = [{"langue": "fr"}, {"langue": "fr"}, {"langue": "en"}]
+    lignes = estimation_pool.estimer(couples, textes, seuils=[10], ensemble_commun={"fr": 10, "en": 2})
+    assert [x["langue"] for x in lignes if x["systeme"] == "L0"] == ["en", "fr", "globale", "globale_somme_brute"]
+    r = {x["langue"]: x for x in lignes if x["systeme"] == "L0"}
+    assert r["fr"]["precision_large"] == pytest.approx(1 / 6) and r["en"]["precision_large"] == pytest.approx(5 / 6)
+    g = r["globale"]
+    assert g["poids_des_textes"] == {"en": 2.0, "fr": 5.0} and g["textes"] == 3 and g["textes_representes"] == 12
+    assert g["justes_estimes_larges"] == 15 and g["codes_estimes"] == 42
+    assert g["precision_large"] == pytest.approx(15 / 42) and g["justes_larges_pour_100_textes"] == 125
+    b = r["globale_somme_brute"]
+    assert b["justes_estimes_larges"] == 6 and b["codes_estimes"] == 12 and b["precision_large"] == 0.5
+    assert b["textes_representes"] == 3 and b["justes_larges_pour_100_textes"] == 200
+
+    # une langue de l'ensemble commun sans texte annoté : pas de valeur globale ; la somme brute reste
+    lignes = estimation_pool.estimer(couples[:2], textes[:2], seuils=[10], ensemble_commun={"fr": 10, "en": 2})
+    r = {x["langue"]: x for x in lignes if x["systeme"] == "L0"}
+    assert r["globale"]["langues_non_representees"] == ["en"] and r["globale"]["precision_large"] is None
+    assert r["globale"]["codes_estimes"] is None and r["globale_somme_brute"]["precision_large"] == pytest.approx(1 / 6)
+
+    with pytest.raises(pool.Erreur):                   # plus de textes annotés que dans l'ensemble commun
+        estimation_pool.estimer(couples, textes, ensemble_commun={"fr": 1, "en": 2})
+
+
+def test_taille_attendue_calculee_a_la_main():
+    """§ 3.2 : L0 seul, 200 rangs : 10 + 40/5 + 150/20 = 51/2 ; un couple déjà jugé dans c5 ne compte pas."""
+    listes = {"L0": liste("L0", K1, notations("A", 200))}
+    assert pool.taille_attendue(K1, listes, set(), {}) == Fraction(51, 2)
+    juges = {K1 + ("A001",): {}, K1 + ("A011",): {}, K2 + ("A002",): {}}     # le dernier est d'un autre texte
+    assert pool.taille_attendue(K1, listes, set(), juges) == Fraction(51, 2) - 1 - Fraction(1, 5)
+
+
 # ------------------------------------------------------------------ bout en bout sur des données factices
 def jsonl(chemin, lignes):
     chemin.write_text("".join(json.dumps(o) + "\n" for o in lignes), encoding="utf-8")
@@ -221,6 +262,28 @@ def test_bout_en_bout(tmp_path):
     for u in ("u_tout", "u_k"):
         assert estimation_pool.main(["--dossier", str(s1), "--jugements", str(tmp_path / "j.jsonl"),
                                      "--univers", u, "--sortie", sortie]) == 0
+
+
+def test_plafond_sur_la_taille_attendue(tmp_path):
+    """§ 3.2 : quatre textes communs, L0 seul avec 30 codes (attendu 10 + 20/5 = 14 par texte), dont un couple jugé
+    dans c5 au rang 2 (13 pour ce texte) : 55 attendus. Plafond 55 : quatre textes ; 54 : trois, quel que soit le
+    tirage."""
+    args = monter(tmp_path)
+    textes = [K1, K2, K3, ("en", 4, "indetermine"), ("fr", 5, "positif")]
+    for s in pool.SOURCES:
+        lx = [x for k in textes for x in liste(s, k, notations("1A", 30))] if s == "L0" else []
+        jsonl(tmp_path / (s + ".jsonl"), lx)
+        jsonl(tmp_path / (s + ".textes.jsonl"),
+              [{"systeme": s, "langue": k[0], "fiche": k[1], "type_de_texte": k[2], "etat": "complet",
+                "nombre_couples": 30 if s == "L0" else 0} for k in textes])
+    r = pool.construire(sortie=str(tmp_path / "s55"), plafond=55, **args)
+    assert r["total"]["textes"] == 4 and not r["plafond_applique"]
+    assert r["taille_attendue"] == {"total": 55.0, "par_langue": {"en": 28.0, "fr": 27.0}}
+    assert r["taille_realisee"]["total"] == r["total"]["couples_nouveaux"]
+    r = pool.construire(sortie=str(tmp_path / "s54"), plafond=54, **args)
+    assert r["total"]["textes"] == 3 and r["plafond_applique"]
+    (retire,) = r["textes_retires_par_le_plafond"]
+    assert r["taille_attendue"]["total"] == 55.0 - retire["couples_nouveaux_attendus"]
 
 
 def test_c5_identite_differente_arrete(tmp_path):

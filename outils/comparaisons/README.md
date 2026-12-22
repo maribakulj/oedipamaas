@@ -86,7 +86,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
 | `feuilles/CONSIGNE.txt` | référence à la consigne et au format de réponse de c5 |
 | `cle/cle.jsonl` | un couple des feuilles par ligne : `id`, `texte_id`, texte, `notation`, `systemes`, `rangs`, `rangs_u_k`, `o_c`, `tire_par`, `probabilite`, `probabilite_fraction` |
 | `hybrides/H1.jsonl`, `H2`, `H3` et `.textes.jsonl` | format commun, sur tout l'ensemble commun ; `temps_cpu` et `temps_mur` sont null (non mesurés) |
-| `rapport_pool.json` | tailles par texte, langue et système ; nouveaux, réemplois ; textes exclus et raisons ; textes retirés par le plafond ; vue O-c ; c5 |
+| `rapport_pool.json` | tailles par texte, langue et système ; nouveaux, réemplois ; taille attendue et réalisée ; textes exclus et raisons ; textes retirés par le plafond ; vue O-c ; c5 |
 | `MANIFESTE.json` | sha256 des entrées, du code et des sorties ; commit ; configuration |
 
 Seul le dossier `feuilles/` se remet aux annotateurs : `pool.jsonl`, `cle/` et les autres fichiers disent les systèmes.
@@ -95,26 +95,48 @@ Seul le dossier `feuilles/` se remet aux annotateurs : `pool.jsonl`, `cle/` et l
 
 - Probabilité par système et par rang : 1 (rangs 1 à 10), 1/5 (11 à 50), 1/20 (51 à 200), 1/100 au-delà ; 1 pour toute
   la vue O-c. Couple : 1 − produit des (1 − p), sur les sept listes O, L0, L1a, L1b, H1, H2, H3 (fraction exacte).
+  Les hybrides comptent comme des systèmes dans l'union (§ 3.2 et § 3.5 : chaque hybride a sa strate).
 - Tirage, indépendant par système : u = 64 premiers bits de SHA-256 de la liste JSON compacte
   `[graine,"tirage",systeme,langue,fiche,type_de_texte,notation]` ; retenu si u / 2^64 < p. Un texte ajouté ne change pas
   le tirage des autres.
 - Ordre des textes : tri par SHA-256 de `[graine,"ordre-textes",langue,fiche,type_de_texte]`. On prend les N premiers de
-  chaque langue dans l'ensemble commun, entrelacés (en, fr, …) ; au-delà du plafond de couples nouveaux, on garde le plus
-  long préfixe de cet entrelacement. Les profondeurs ne changent jamais.
+  chaque langue dans l'ensemble commun, entrelacés (en, fr, …).
+- Plafond (§ 3.2, « le nombre de textes est réduit avant le tirage »), lecture stricte : il s'applique à chaque exécution
+  (`--plafond`, défaut 4 000) et porte sur la taille **attendue** (somme des probabilités d'inclusion des couples
+  nouveaux, réemplois c5 déduits). Le nombre de textes gardés se fixe avant tout tirage : on parcourt l'entrelacement et
+  on s'arrête avant de dépasser le plafond attendu. Le tirage ne porte ensuite que sur les textes gardés et ne retire
+  rien après coup. Les profondeurs ne changent jamais. La taille réalisée peut dépasser le plafond par le hasard ; le
+  rapport donne l'attendue (`taille_attendue`, `couples_nouveaux_attendus`) et la réalisée (`taille_realisee`).
 - Identifiants opaques et ordres des feuilles : SHA-256 à graine (`id`, `texte`, `ordre`, `ordre-feuille`).
 - Réemploi c5 : seulement pour les couples tirés (identité : langue, fiche, type_de_texte, notation). Un couple jugé
   dans c5 mais non tiré n'est pas compté (il biaiserait l'estimateur).
 - Estimateur : J(s, t) = somme des 1/π des justes du pool que s classe au rang ≤ t ; P = J / somme des 1/π des justes et
   faux. Large (mesure principale) : `trop_generale` juste ; stricte : faux. `indecidable` exclu et compté. La vue O-c est
-  un point (`seuil` null). Sortie : {`univers`, `lignes` [{`systeme`, `langue` (`globale`, `en`, `fr`), `seuil`, `textes`,
-  `couples_juges`, `indecidables`, `indecidables_estimes`, `codes_estimes`, `justes_estimes_stricts`,
-  `justes_estimes_larges`, `justes_stricts_pour_100_textes`, `justes_larges_pour_100_textes`, `precision_stricte`,
-  `precision_large`}]}. Tout couple du pool sans jugement, ou tout jugement sans couple, est une erreur.
+  un point (`seuil` null). Tout couple du pool sans jugement, ou tout jugement sans couple, est une erreur.
+- Langues : le rapport principal est **par langue**. La ligne `globale` pondère en plus chaque texte annoté par
+  l'inverse de sa fraction de tirage dans sa langue (textes de l'ensemble commun de la langue / textes annotés de la
+  langue) ; ses totaux estimés portent donc sur l'ensemble commun (`textes_representes`), et elle donne les poids
+  (`poids_des_textes`). Si une langue de l'ensemble commun n'a aucun texte annoté, ses estimations sont null
+  (`langues_non_representees`). La somme sans pondération des textes est la ligne `globale_somme_brute`. La fonction
+  `estimer` appelée sans `ensemble_commun` prend les textes passés pour l'ensemble entier (poids 1) ; la ligne de
+  commande le lit toujours dans `rapport_pool.json`.
+- Sortie : {`univers`, `rapport_principal`, `ensemble_commun`, `lignes` [{`systeme`, `langue` (`en`, `fr`, `globale`,
+  `globale_somme_brute`), `seuil`, `textes`, `textes_representes`, `couples_juges`, `indecidables`,
+  `indecidables_estimes`, `codes_estimes`, `justes_estimes_stricts`, `justes_estimes_larges`,
+  `justes_stricts_pour_100_textes`, `justes_larges_pour_100_textes`, `precision_stricte`, `precision_large`}]}.
 - Jugements d'entrée : JSON {id: {reponse, specificite}}, liste JSON ou JSONL d'objets {id, reponse, specificite}.
 
 Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, `candidats_du_texte`, `pool_du_texte`,
-`hybrides_du_texte`, `ensemble_commun`, `ordre_textes`, `selectionner_textes`, `charger_c5`, `feuilles_et_cle`,
+`hybrides_du_texte`, `ensemble_commun`, `ordre_textes`, `taille_attendue`, `selectionner_textes`, `charger_c5`, `feuilles_et_cle`,
 `construire` (`pool.py`) ; `lire_jugements`, `joindre`, `estimer` (`estimation_pool.py`).
+
+## Limite déclarée
+
+- **H2** : « absent de L1b » = hors des 200 rangs de L1b. Un code de O-tout dans ce cas est placé après ceux qui y sont,
+  par score ordinal puis notation (scores écrits −1, −2, …, sous tout score BM25) : son score BM25 n'est pas connu
+  au-delà du rang 200, cet ordre n'est pas celui que BM25 lui donnerait.
+- **Plafond et fraction de tirage** : l'arrêt dépend de la taille attendue du texte suivant ; près du plafond, la
+  fraction de tirage d'une langue (poids de la ligne `globale`) n'est pas celle d'un tirage de taille fixée d'avance.
 
 ## Choix provisoires, à confirmer
 
@@ -125,11 +147,8 @@ Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, 
 3. **U-K** : `univers_k.txt` (union des langues, `compilee` ou `partielle`), non U-K par langue.
 4. **Rangs dans U-K** (`--univers u_k`) : renumérotés dans la liste restreinte à U-K ; le tirage et π restent ceux des
    listes complètes.
-5. **H2** : « absent de L1b » = hors des 200 rangs de L1b ; score des absents = −1, −2, … (sous tout score BM25).
-6. **Mesure « globale »** : sur les textes annotés, sans repondération par la taille des langues (10 textes chacune, pour
-   292 fr et 100 en).
-7. **Textes du pilote** : tirés dans l'ensemble commun, sans stratification par type de texte.
-8. **Feuilles** : libellés et ancêtres comme c5 ; ancêtres = tous les parents de `notations.txt` (c5 prenait l'arbre
+5. **Textes du pilote** : tirés dans l'ensemble commun, sans stratification par type de texte.
+6. **Feuilles** : libellés et ancêtres comme c5 ; ancêtres = tous les parents de `notations.txt` (c5 prenait l'arbre
    canonique) ; libellé absent dans la langue : null.
 
 Non couvert : intervalles (bootstrap, lot 8), appariement « au même N », référence ouverte (§ 3.3), strates du tirage

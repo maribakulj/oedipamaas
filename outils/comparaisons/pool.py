@@ -7,7 +7,7 @@ et FORMAT_SORTIE.md du dossier de données du banc. L'estimateur est dans estima
 § 9.1 du protocole (mise en commun et mesures ; indépendance envers le moteur : aucun import de oedipamaas/ ni de
 tests/oracle/). Bibliothèque standard seulement. Aucun appel réseau.
 
-Interface, formats et choix provisoires : README.md du dossier, section « Lot 5 ».
+Interface, formats, décisions et choix provisoires : README.md du dossier, section « Lot 5 ».
 """
 import argparse
 import hashlib
@@ -23,12 +23,12 @@ import iconclass                                     # noqa: E402
 
 DONNEES = "/home/user/donnees"
 GRAINE = 20261220                                    # BANC § 1.1 : graine publique
-PLAFOND = 4000                                       # BANC § 3.2 : au plus 4 000 nouveaux couples
+PLAFOND = 4000                                       # BANC § 3.2 : au plus 4 000 nouveaux couples, par exécution
 TEXTES_PAR_LANGUE = 10                               # BANC § 3.2 : pilote de 10 textes par langue (T-c5)
 TYPES = ("positif", "negatif", "indetermine")
 SOURCES = ("O", "L0", "L1a", "L1b")                  # systèmes exécutés (lots 1 et 3)
 HYBRIDES = ("H1", "H2", "H3")                        # BANC § 2.7
-SYSTEMES = SOURCES + HYBRIDES
+SYSTEMES = SOURCES + HYBRIDES                        # tous dans l'union du pool (BANC § 3.2, § 3.5)
 ETATS = ("complet", "interrompu", "erreur")          # FORMAT_SORTIE.md, fichier compagnon
 STATUTS_CONCLUS = ("etabli", "conditionnel")         # conclus : établie, établie sous hypothèses (CAMPAGNE_C5 § 4.2)
 # BANC § 3.2, tableau : (rang maximal, probabilité d'inclusion) ; au-delà du dernier rang : PROBA_AU_DELA
@@ -227,7 +227,8 @@ def _ligne_hybride(nom, version, texte, notation, score, rang, details):
 def hybrides_du_texte(texte, l1b, o, univers_k, versions):
     """H1 : L1b restreint aux notations conclues par O-tout pour ce texte. H2 : codes de O-tout ordonnés par le score
     de L1b ; les absents de L1b après, dans l'ordre du score ordinal puis de la notation. H3 : L1b restreint à U-K
-    (BANC § 2.7). `l1b` et `o` sont les lignes du texte, triées par rang."""
+    (BANC § 2.7). `l1b` et `o` sont les lignes du texte, triées par rang. Limite déclarée (README) : L1b s'arrête au
+    rang 200, le score BM25 d'un code absent de L1b n'est pas connu."""
     for x in o:
         if x["details"].get("statut") not in STATUTS_CONCLUS:
             raise Erreur("O : statut non prévu parmi les codes conclus : %r" % x["details"].get("statut"))
@@ -293,17 +294,27 @@ def ordre_textes(textes, graine=GRAINE):
     return sorted(textes, key=lambda k: empreinte([graine, "ordre-textes"] + list(k)))
 
 
-def selectionner_textes(textes, nouveaux_par_texte, par_langue=TEXTES_PAR_LANGUE, plafond=PLAFOND, graine=GRAINE):
-    """Les `par_langue` premiers textes de chaque langue dans l'ordre tiré, entrelacés (en, fr, en, fr, ...). Si les
-    nouveaux couples dépassent le plafond, on retient le plus long préfixe de cet entrelacement qui tient : le nombre
-    de textes baisse, jamais les profondeurs (BANC § 3.2). `nouveaux_par_texte` : fonction texte -> entier.
-    Renvoie (retenus, retirés_par_le_plafond)."""
+def taille_attendue(texte, listes, univers_k, jugements):
+    """Nombre ATTENDU de couples nouveaux du pool d'un texte, avant tout tirage : somme exacte des probabilités
+    d'inclusion (union des systèmes) des couples candidats non jugés dans c5 (BANC § 3.2 : le plafond porte sur les
+    nouveaux couples et le nombre de textes est réduit avant le tirage)."""
+    return sum((probabilite_union(c["probas"].values())
+                for n, c in candidats_du_texte(listes, univers_k).items() if texte + (n,) not in jugements),
+               Fraction(0))
+
+
+def selectionner_textes(textes, attendus_par_texte, par_langue=TEXTES_PAR_LANGUE, plafond=PLAFOND, graine=GRAINE):
+    """Les `par_langue` premiers textes de chaque langue dans l'ordre tiré d'avance, entrelacés (en, fr, en, fr, ...).
+    Le nombre de textes gardés se fixe AVANT tout tirage (BANC § 3.2) : on parcourt cet entrelacement et on s'arrête
+    avant que la somme des tailles attendues dépasse le plafond. Les profondeurs ne changent jamais, rien n'est retiré
+    après le tirage ; la taille réalisée peut dépasser le plafond par le hasard. `attendus_par_texte` : fonction
+    texte -> nombre attendu de couples nouveaux (taille_attendue). Renvoie (retenus, retirés_par_le_plafond)."""
     ordres = [ordre_textes([k for k in textes if k[0] == lg], graine)[:par_langue]
               for lg in sorted({k[0] for k in textes})]
     entrelaces = [o[i] for i in range(par_langue) for o in ordres if i < len(o)]
     total, n = 0, 0
     for k in entrelaces:
-        total += nouveaux_par_texte(k)
+        total += attendus_par_texte(k)
         if total > plafond:
             break
         n += 1
@@ -490,23 +501,27 @@ def construire(systemes, textes, univers_tout, univers_k, c5, dossier_iconclass,
         par_texte[k] = {s: listes[s][k] for s in SOURCES}
         par_texte[k].update(h)
 
+    # BANC § 3.2 : textes gardés d'après la taille attendue, AVANT tout tirage ; puis tirage sur ces seuls textes
+    attendus = {}
+
+    def attendu(k):
+        if k not in attendus:
+            attendus[k] = taille_attendue(k, par_texte[k], u_k, jugements)
+        return attendus[k]
+
+    retenus, retires = selectionner_textes(communs, attendu, par_langue, plafond, graine)
+    for k in retires:
+        attendu(k)                                           # pour le rapport (textes au-delà de l'arrêt)
     pools = {}
-
-    def pool(k):
-        if k not in pools:
-            res = pool_du_texte(k, par_texte[k], u_k, graine)
-            for c in res:
-                j = jugements.get(k + (c["notation"],))      # réemploi seulement si le couple est tiré (README)
-                c["reemploi"] = j is not None
-                c["jugement"] = j
-                c["id"] = None if j else identifiant_couple(graine, k, c["notation"])
-            pools[k] = res
-        return pools[k]
-
-    retenus, retires = selectionner_textes(communs, lambda k: sum(not c["reemploi"] for c in pool(k)),
-                                           par_langue, plafond, graine)
+    for k in retenus:
+        pools[k] = pool_du_texte(k, par_texte[k], u_k, graine)
+        for c in pools[k]:
+            j = jugements.get(k + (c["notation"],))          # BANC § 3.1 : réemploi des seuls couples tirés (README)
+            c["reemploi"] = j is not None
+            c["jugement"] = j
+            c["id"] = None if j else identifiant_couple(graine, k, c["notation"])
     libelles = Libelles(dossier_iconclass, {k[0] for k in retenus})
-    feuilles, cle = feuilles_et_cle(retenus, {k: pool(k) for k in retenus}, corpus, libelles, graine)
+    feuilles, cle = feuilles_et_cle(retenus, pools, corpus, libelles, graine)
 
     # --- écriture
     sorties = []
@@ -517,7 +532,7 @@ def construire(systemes, textes, univers_tout, univers_k, c5, dossier_iconclass,
 
     lignes_pool = []
     for k in sorted(retenus):
-        for c in pool(k):
+        for c in pools[k]:
             o = {"langue": k[0], "fiche": k[1], "type_de_texte": k[2]}
             o.update(c)
             o["probabilite"] = float(c["probabilite"])
@@ -536,7 +551,7 @@ def construire(systemes, textes, univers_tout, univers_k, c5, dossier_iconclass,
         jsonl("hybrides/%s.textes.jsonl" % s, hybrides_textes[s])
 
     rapport = faire_rapport(corpus, communs, exclus, retenus, retires, par_texte, pools, jugements, feuilles,
-                            par_langue, plafond, graine)
+                            attendus, par_langue, plafond, graine)
     ecrire_json(os.path.join(sortie, "rapport_pool.json"), rapport)
     sorties.append("rapport_pool.json")
     manifeste = {
@@ -553,8 +568,9 @@ def construire(systemes, textes, univers_tout, univers_k, c5, dossier_iconclass,
 
 
 def faire_rapport(corpus, communs, exclus, retenus, retires, par_texte, pools, jugements, feuilles,
-                  par_langue, plafond, graine):
-    """rapport_pool.json : tailles par texte, par langue, par système ; nouveaux, réemplois ; exclus (BANC § 5)."""
+                  attendus, par_langue, plafond, graine):
+    """rapport_pool.json : tailles par texte, par langue, par système ; nouveaux, réemplois ; taille attendue (celle
+    que le plafond borne) et réalisée (BANC § 3.2) ; exclus (BANC § 5)."""
     langues = sorted({k[0] for k in corpus})
 
     def ident(k):
@@ -574,6 +590,7 @@ def faire_rapport(corpus, communs, exclus, retenus, retires, par_texte, pools, j
                                                                              for x in par_texte[k][s]}),
                   "couples_du_pool": len(p), "couples_nouveaux": sum(not c["reemploi"] for c in p),
                   "reemplois": sum(c["reemploi"] for c in p),
+                  "couples_nouveaux_attendus": float(attendus[k]),
                   "par_systeme": {s: sum(s in c["rangs"] for c in p) for s in SYSTEMES}})
         textes.append(t)
         tot = totaux[k[0]]
@@ -601,7 +618,14 @@ def faire_rapport(corpus, communs, exclus, retenus, retires, par_texte, pools, j
         "ensemble_commun": {lg: sum(k[0] == lg for k in communs) for lg in langues},
         "textes_exclus": exclus,
         "textes_retenus": textes,
-        "textes_retires_par_le_plafond": [ident(k) for k in retires],
+        "textes_retires_par_le_plafond": [dict(ident(k), couples_nouveaux_attendus=float(attendus[k]))
+                                          for k in retires],
+        "taille_attendue": {                                  # BANC § 3.2 : couples nouveaux des textes gardés
+            "total": float(sum((attendus[k] for k in retenus), Fraction(0))),
+            "par_langue": {lg: float(sum((attendus[k] for k in retenus if k[0] == lg), Fraction(0)))
+                           for lg in langues}},
+        "taille_realisee": {"total": sum(t["couples_nouveaux"] for t in totaux.values()),
+                            "par_langue": {lg: totaux[lg]["couples_nouveaux"] for lg in langues}},
         "plafond_applique": bool(retires),
         "par_langue": totaux,
         "par_systeme": systemes,
@@ -645,7 +669,9 @@ def main(argv=None):
         print("erreur : %s" % e, file=sys.stderr)
         return 1
     print(json.dumps({"total": r["total"], "par_langue": r["par_langue"], "textes_exclus": len(r["textes_exclus"]),
-                      "plafond_applique": r["plafond_applique"]}, ensure_ascii=False))
+                      "plafond": r["plafond"], "plafond_applique": r["plafond_applique"],
+                      "taille_attendue": r["taille_attendue"], "taille_realisee": r["taille_realisee"]},
+                     ensure_ascii=False))
     return 0
 
 
