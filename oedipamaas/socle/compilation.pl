@@ -23,7 +23,7 @@
         aucun       sinon : [] ; le mot n'est reconnu que tel quel (sûr d'abord)
       Par partie du discours : un nom et un verbe homographes sont choisis chacun de leur côté.
 */
-:- module(compilation, [ statut/5, sens_de_mot/5, mots_de_definition/2, sous_sens/2, nombre_de/2 ]).
+:- module(compilation, [ statut/5, statut_avec_lecture/4, sens_de_mot/5, mots_de_definition/2, sous_sens/2, nombre_de/2 ]).
 :- encoding(utf8).
 :- use_module(arbre).
 :- use_module(library(yall)).
@@ -42,6 +42,14 @@ statut(_, _, def(scene, Ex, _, Cs, _), partielle, Rs) :-
     ( memberchk(assertions(Fd), Cs) -> true ; Fd = [] ),
     findall(R, raison_partielle(Ex, Fd, R), Rs0), sort(Rs0, Rs), Rs \== [], !.
 statut(_, _, _, compilee, []).
+
+% statut_avec_lecture(+RaisonsDeLecture, +Statut0-Raisons0, -Statut, -Raisons) : PR-1, les raisons de ce que le lecteur n'écrit pas d'une scène
+% (interpretation:raisons_passif_reduit/3) : une compilee devient partielle, une partielle les reçoit ; les autres statuts sont inchangés
+statut_avec_lecture(Lect, S0-Rs0, S, Rs) :-
+    (   Lect \== [], memberchk(S0, [compilee, partielle])
+    ->  S = partielle, append(Rs0, Lect, Rs1), sort(Rs1, Rs)
+    ;   S = S0, Rs = Rs0
+    ).
 
 raison_partielle(_, Fd, evenement_sans_participant(P)) :-
     member(evenement(V, P, _), Fd), \+ ( member(role(V, _, E), Fd), member(entite(E, _, _), Fd) ).

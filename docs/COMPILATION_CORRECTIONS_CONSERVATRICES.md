@@ -867,3 +867,52 @@ n'est plus comptée comme un passage dû à C14 (40 passages au lieu de 41 ; 39 
 le registre, elle garde la raison de C24 et reçoit en plus celle de C14. `tests/plunit/test_defauts_ressource.pl` le
 vérifie ligne à ligne, avec l'ancien et le nouveau compte. La règle « une compilation déjà partielle est inchangée,
 raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un détecteur postérieur s'ajoutent.
+
+## 13. PR-1 : le passif réduit des libellés anglais (22/12)
+
+Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.1 (copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). Contrairement aux corrections
+précédentes, celle-ci **change la lecture** (elle remplace un rôle par un autre) : c'est une correction de validité d'une lecture inversée.
+
+### 13.1 Le constat
+
+Les libellés Iconclass anglais suivent la convention des titres : l'actif est au présent (« Jesse brings his sons »), le passif est un participe passé sans auxiliaire (« Samuel suckled by
+Hannah »). L'analyseur étiquette souvent ce participe comme un passé fini : le lecteur le lisait à l'actif (Samuel allaite) et le complément « by » n'avait pas de rôle.
+
+### 13.2 Le signal : une définition, non un texte
+
+Le genre passé au lecteur est `description` pour les textes comme pour les libellés : aucun signal propre n'existait. Ajout : l'option `libelle_iconclass` de `interpretation:interpreter/7`,
+passée par les seuls lecteurs de définitions (`requetes_iconclass:graphe/5`, `definitions:conditions/7` des scènes, et `outils/bancs/adaptateur_scene.pl`, qui compile les définitions des
+bancs comme un libellé de scène). Aucun chemin de lecture des textes ne la passe ; sans elle le lecteur est celui d'avant. La règle exige en outre la langue `en`.
+
+### 13.3 La règle
+
+Un verbe V (étiquette VERB) d'une définition anglaise est un passif réduit si : (1) `Tense=Past` avec `VerbForm=Fin` ou `Part` ; (2) aucun enfant `aux`, `aux:pass` ni `cop` ; (3) relation
+`root`, `conj` d'un verbe qui satisfait la règle, `parataxis` ou `acl` (hors `acl:relcl`) ; (4) aucun sujet pronom relatif (who, which, that ; ou `PronType=Rel`) et ni V ni un ancêtre dans
+une relative (`acl:relcl`, `advcl:relcl`).
+
+Lecture : le `nsubj` est patient ; un `obl` introduit par « by » est agent (la règle entre dans `passif/2`) ; les autres compléments gardent leur lecture.
+
+- **Objet direct présent** (« consecrated bishop ») : l'objet est un attribut résultatif que le lecteur ne sait pas écrire. Il ne reçoit **aucun rôle** (ni patient) ; la compilation reçoit
+  `passif_reduit_avec_attribut(Lemme)` et n'est pas `compilee`. Le sujet reste patient, « by » reste agent : l'abstention porte sur l'objet. Conséquence à connaître : un ditransitif
+  (« given the keys ») tombe dans ce cas, et son sujet, lu patient, est en réalité le destinataire (la compilation est `partielle`).
+- **Condition non établie** : `Tense=Past` sans `VerbForm`, relation `dep`, `orphan` ou `reparandum`, tête absente de la phrase : la lecture est celle d'avant et la raison
+  `passif_reduit_indetermine(Lemme)` est émise. Une condition établie fausse l'emporte sur une condition non établie.
+
+`Lemme` est le lemme du verbe tel que le lecteur le lit (après la correction S2 de l'analyse).
+
+### 13.4 Les raisons et le statut
+
+`interpretation:raisons_passif_reduit/3` donne les raisons de chaque partie lue (scène et classe : la partie propre entière, segments écartés compris ; parties de gabarit des aspects). Elles ne passent pas par la décision de statut de `compiler/3`
+(sinon les détecteurs C6, C7, C10, C11 et les raisons de C1, C2 et C5 seraient écartés) : elles s'ajoutent après, à toute compilation qui a une requête ; une `compilee` devient `partielle`,
+les autres statuts restent (`requetes_iconclass:avec_lecture/6`). Même règle pour `definitions_index.pl` (`compilation:statut_avec_lecture/4`, appelée par `compiler_definitions.pl` pour les
+scènes).
+
+### 13.5 Ce que la règle ne fait pas
+
+L'attribut résultatif n'est pas représenté (décision à formuler). La règle ne sait pas distinguer un participe passif d'un passé actif d'un verbe intransitif écrit sans auxiliaire
+(« Christ ascended into heaven » : le sujet serait lu patient) ni d'une erreur d'étiquetage ; la qualification sur échantillon (spécification, § 5) la juge. Elle ne touche pas aux relations
+`advcl`, `xcomp`, `amod`, `ccomp`, ni à un participe dont l'attribut est analysé en `xcomp` et non en `obj`. Les tests d'implémentation sont `tests/plunit/test_passif_reduit_impl.pl`.
+
+**Cas à arbitrer (mesuré, non tranché ici).** La justification de l'abstention (« l'objet est un attribut, non un patient ») ne vaut pas pour un participe antéposé à un nom que l'analyseur lit comme
+un verbe avec objet et sans sujet (« crucified Christ », « laid table as still life », « branded person ») : l'objet est alors le patient, et la règle, appliquée à la lettre, lui retire ce rôle
+(la ligne est `partielle`). La lecture d'avant était juste dans ces cas.

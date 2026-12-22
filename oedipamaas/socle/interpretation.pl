@@ -29,7 +29,9 @@
                             interpreter/6,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits
                             interpreter/7,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits, +Options : le chemin du noyau (D0-b, D-r)
                             interpreter/8,  % idem, et -MarqueursSansPortee : le nombre d'occurrences d'un marqueur de M qui n'ont ouvert aucune portée (amendement 3 du 19/12)
-                            ancrage_du_genre/3  % +Genre, +Strict, -Ancrage : requis | par_construction (D0-b, Q-R2 (b))
+                            ancrage_du_genre/3,  % +Genre, +Strict, -Ancrage : requis | par_construction (D0-b, Q-R2 (b))
+                            passifs_reduits/3,   % +Langue, +Phrases, -Liste : les passifs réduits d'une définition Iconclass (PR-1)
+                            raisons_passif_reduit/3  % +Langue, +Phrases, -Raisons : ce que la lecture n'écrit pas (PR-1)
                           ]).
 :- encoding(utf8).
 :- use_module(mondes, []).                 % l'ancrage, version 2
@@ -115,6 +117,9 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %   experience(passe_narratif) : EXPÉRIMENTALE, désactivée par défaut (étude E2, Q-R13 (b) ; section « Le passé narratif » plus bas, qui écrit la règle exacte). Avec
 %       ancrage(par_construction), une proposition au passé fini non rattachée à l'image (ancrage RESTREINT) est `non_ancre`. Sans effet avec ancrage(requis) (déjà
 %       requis). Exige l'option ancrage(_) (le chemin du noyau) ; toute autre valeur que passe_narratif est une erreur. Sans cette option, rien ne change.
+%   libelle_iconclass : le texte lu est un libellé d'Iconclass (une définition), non une description d'œuvre. Seuls les compilateurs des définitions le
+%       passent (requetes_iconclass:graphe/5, definitions:conditions/7, l'adaptateur des définitions des bancs) ; aucun chemin de lecture des textes. Il
+%       active, en anglais seulement, la lecture des passifs réduits (section « Le passif réduit » plus bas). Sans cette option, rien ne change.
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, _).
 
 % MarqueursSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (marqueur rattaché à un nom, parataxe, incise non
@@ -484,9 +489,11 @@ role_de(Ts, Ents, T, Role, E) :-
         (   ( trait(T, 'Tense', 'Past') ; trait(T, 'Voice', 'Pass') ) -> Role = patient ; Role = agent )
     ).
 
-role_syntaxique(Ts, V, nsubj, _, _, Role) :- ( complement_d_agent(Ts, V, _) -> Role = patient ; Role = agent ).
+role_syntaxique(Ts, V, nsubj, _, _, Role) :-
+    ( ( passif_reduit_lu(Ts, V) ; complement_d_agent(Ts, V, _) ) -> Role = patient ; Role = agent ).
 role_syntaxique(_, _, 'nsubj:pass', _, _, patient).
-role_syntaxique(_, _, obj, _, _, patient).
+% l'objet d'un passif réduit est un attribut du sujet (« consecrated bishop ») : ni patient ni autre rôle (abstention, PR-1)
+role_syntaxique(Ts, V, obj, _, _, patient) :- \+ passif_reduit_attribut(Ts, V).
 role_syntaxique(_, _, iobj, _, _, destinataire).
 role_syntaxique(_, _, 'obl:agent', _, _, agent).
 role_syntaxique(Ts, V, RX, S, IX, Role) :-
@@ -508,7 +515,95 @@ complement_d_agent(Ts, V, X) :-
 
 passif(Ts, V) :-
     V = t(S, I, _, _, _, _, _, _, _, _),
-    ( trait(V, 'Voice', 'Pass') ; enfant(Ts, S, I, 'aux:pass', _) ; enfant(Ts, S, I, aux, A), A = t(_, _, _, _, _, _, _, 'aux:pass', _, _) ), !.
+    ( trait(V, 'Voice', 'Pass') ; enfant(Ts, S, I, 'aux:pass', _) ; enfant(Ts, S, I, aux, A), A = t(_, _, _, _, _, _, _, 'aux:pass', _, _)
+    ; passif_reduit_lu(Ts, V) ), !.
+
+% --- Le passif réduit des libellés Iconclass anglais (PR-1 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) ----
+
+% Les libellés anglais suivent la convention des titres : l'actif est au présent, le passif est un participe passé sans auxiliaire (« Samuel suckled by
+% Hannah »), que l'analyseur étiquette souvent comme un passé fini. Règle (spécification PR-1, § 3) : un verbe V est un passif réduit si
+%   1. V porte Tense=Past, avec VerbForm=Fin ou VerbForm=Part ;
+%   2. V n'a aucun enfant aux, aux:pass ni cop ;
+%   3. la relation de V est root, conj d'un verbe qui satisfait la règle, parataxis ou acl (hors acl:relcl) ;
+%   4. V n'a pas de sujet pronom relatif (who, which, that) et ne se trouve pas dans une relative.
+% Lecture : le sujet est patient, un obl introduit par « by » est agent (passif/2), les autres compléments gardent leur lecture ; un objet direct est un
+% attribut résultatif que le lecteur ne sait pas écrire : il ne reçoit aucun rôle (abstention, raison passif_reduit_avec_attribut). Quand une condition ne
+% peut pas être établie (VerbForm absent sous Tense=Past ; relation dep, orphan ou reparandum ; tête absente de la phrase), la lecture est celle d'avant et la
+% raison passif_reduit_indetermine le dit. Une condition établie fausse l'emporte : ni lecture changée ni raison.
+
+% la règle n'agit que sous l'option libelle_iconclass, en anglais : jamais sur un texte
+passif_reduit_lu(Ts, V) :- cas_lu(Ts, V, Cas), Cas \== indetermine.
+passif_reduit_attribut(Ts, V) :- cas_lu(Ts, V, avec_attribut).
+cas_lu(Ts, V, Cas) :-
+    option_de_lecture(libelle_iconclass), b_getval(interpretation_langue, en),
+    passif_reduit_jeton(Ts, V, Cas0), !, Cas = Cas0.
+
+% passif_reduit_jeton(+Ts, +V, -Cas) : Cas = passif | avec_attribut | indetermine ; échoue si V n'est pas un passif réduit (pur : aucune option lue)
+passif_reduit_jeton(Ts, V, Cas) :-
+    conditions_passif_reduit(Ts, V, Valeur),
+    Valeur \== faux,
+    (   Valeur == inconnu -> Cas = indetermine
+    ;   V = t(S, I, _, _, _, _, _, _, _, _), enfant(Ts, S, I, obj, _) -> Cas = avec_attribut
+    ;   Cas = passif
+    ).
+
+% conditions_passif_reduit(+Ts, +V, -Valeur) : vrai | faux | inconnu ; échoue si V n'est pas un verbe au passé (aucune question ne se pose)
+conditions_passif_reduit(Ts, V, Valeur) :-
+    V = t(_, _, _, _, 'VERB', _, _, _, _, _), trait(V, 'Tense', 'Past'),
+    pr_forme(V, C1), pr_sans_auxiliaire(Ts, V, C2), pr_relation(Ts, V, C3), pr_hors_relative(Ts, V, C4),
+    Cs = [C1, C2, C3, C4],
+    (   memberchk(faux, Cs) -> Valeur = faux ; memberchk(inconnu, Cs) -> Valeur = inconnu ; Valeur = vrai ).
+
+pr_forme(V, C) :-
+    (   trait(V, 'VerbForm', F) -> ( memberchk(F, ['Fin', 'Part']) -> C = vrai ; C = faux ) ; C = inconnu ).
+
+pr_sans_auxiliaire(Ts, t(S, I, _, _, _, _, _, _, _, _), C) :-
+    (   ( enfant(Ts, S, I, aux, _) ; enfant(Ts, S, I, cop, _) ) -> C = faux ; C = vrai ).
+
+pr_relation(Ts, t(S, _, _, _, _, _, H, R, _, _), C) :-
+    rel_de_base(R, RB),
+    (   R == root -> C = vrai
+    ;   RB == parataxis -> C = vrai
+    ;   RB == acl -> ( R == 'acl:relcl' -> C = faux ; C = vrai )
+    ;   RB == conj
+    ->  (   jeton(Ts, S, H, Tete) -> ( conditions_passif_reduit(Ts, Tete, C0) -> C = C0 ; C = faux ) ; C = inconnu )
+    ;   memberchk(RB, [dep, orphan, reparandum]) -> C = inconnu
+    ;   C = faux
+    ).
+
+% ni sujet pronom relatif, ni dans une relative (V ou un de ses ancêtres) ; l'analyse est sans cycle (jetons/2)
+pr_hors_relative(Ts, V, C) :-
+    V = t(S, I, _, _, _, _, _, _, _, _),
+    (   enfant(Ts, S, I, nsubj, P), pronom_relatif(P) -> C = faux ; pr_ancetres(Ts, V, C) ).
+pronom_relatif(P) :-
+    P = t(_, _, _, L, 'PRON', _, _, _, _, _), ( trait(P, 'PronType', 'Rel') -> true ; memberchk(L, [who, which, that]) ).
+pr_ancetres(Ts, t(S, _, _, _, _, _, H, R, _, _), C) :-
+    (   memberchk(R, ['acl:relcl', 'advcl:relcl']) -> C = faux
+    ;   H == 0 -> C = vrai
+    ;   jeton(Ts, S, H, P) -> pr_ancetres(Ts, P, C)
+    ;   C = inconnu
+    ).
+
+% passifs_reduits(+Langue, +Phrases, -Liste) : passif_reduit(Phrase, Rang, Forme, Lemme, Debut, Cas) pour chaque verbe d'une définition anglaise que la
+% règle reconnaît (Cas = passif | avec_attribut) ou ne peut pas trancher (indetermine) ; la liste est vide pour une autre langue
+passifs_reduits(Langue, Phrases, Liste) :-
+    must_be(oneof([en, fr]), Langue),
+    must_be(list, Phrases),
+    (   Langue == en
+    ->  jetons(Phrases, Ts),
+        findall(passif_reduit(S, I, Fo, L, D, Cas),
+                ( member(V, Ts), V = t(S, I, Fo, L, _, _, _, _, D, _), passif_reduit_jeton(Ts, V, Cas) ), Liste)
+    ;   Liste = []
+    ).
+
+% raisons_passif_reduit(+Langue, +Phrases, -Raisons) : les raisons de compilation d'une définition (d'une partie lue). Un passif réduit sans objet est
+% lu : il ne donne aucune raison
+raisons_passif_reduit(Langue, Phrases, Raisons) :-
+    passifs_reduits(Langue, Phrases, Liste),
+    findall(R, ( member(passif_reduit(_, _, _, L, _, Cas), Liste), raison_du_cas(Cas, L, R) ), Rs),
+    sort(Rs, Raisons).
+raison_du_cas(avec_attribut, L, passif_reduit_avec_attribut(L)).
+raison_du_cas(indetermine, L, passif_reduit_indetermine(L)).
 
 % --- Qualificatifs --------------------------------------------------------------------------------------------------
 

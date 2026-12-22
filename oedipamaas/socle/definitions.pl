@@ -454,7 +454,7 @@ conditions(concept, _, L, Net, Ph, _, [concept(Tetes)|Ns]) :-
     findall(Te, ( member(S, Ss), \+ cite(S), tete_segment(L, S, T, _, _), lemme(T, Te) ), Tetes0), sort(Tetes0, Tetes),
     findall(nom(r, [K]), titre_cite(Net, K), Ns).
 conditions(scene, _, L, Net, Ph, _, [assertions(Fs)]) :-
-    interpretation:interpreter(Net, L, description, Ph, Fs0),
+    interpretation:interpreter(Net, L, description, 0, Ph, Fs0, [libelle_iconclass]),   % une définition, non un texte (PR-1)
     include(utile, Fs0, Fs).
 
 % une variante entre parenthèses est un nom propre (en anglais, au sens de WordNet : « (Black) » n'en est pas un)

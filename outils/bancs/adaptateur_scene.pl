@@ -20,12 +20,12 @@
                          sans_aspects            pas de parties de gabarit (« ~ », « - ») : aspects/4 non appelé
                          parties_non_lues(Ps)    des parties après la partie propre (sujets:parties/3), non compilées
                          chemin_reel(T)          le type de la forme n'est pas scene (voir Chemin)
-          Faits        le graphe du lecteur sur la définition (interpretation:interpreter/5)
+          Faits        le graphe du lecteur sur la définition (interpretation:interpreter/7)
 
     Ce que fait l'adaptateur, pas à pas, comme compiler_(N, L, scene, scene, …) :
       0. l'analyse corrigée (requetes_iconclass:analyse_corrigee/4, comme partie/4 du compilateur : gérondif étiqueté nom,
          lemme verbal ; abstention si la réécriture perd une condition ; analyse_corrigee.pl), tracée dans les raisons ;
-      1. interpretation:interpreter(Net, en, description, Phrases, Faits) (graphe/5 du compilateur) ;
+      1. interpretation:interpreter(Net, en, description, 0, Phrases, Faits, [libelle_iconclass]) (graphe/5 du compilateur) ;
       2. requetes_iconclass:graphe_requete(Faits, Phrases, all, Cs, Ra) ;
       3. pas d'héritage (Cs1 = Cs) ni d'aspects (Gs = []) : l'adaptateur n'a pas de notation ;
       4. la suffisante et_ou_un(Cs1), la nécessaire necessaire/2, les mots non couverts mots_non_couverts/4, les
@@ -91,9 +91,10 @@ compiler_scene(Id, Net, Ms, Ph, compilation(Id, en, scene, Suff, Nec, Statut, Ra
 % compiler_(N, L, scene, scene, …) sans libelles_lus, sans héritage, sans aspects
 scene_(Net, Ms, Ph0, F, Fn, Rs, Fs) :-
     requetes_iconclass:analyse_corrigee(en, Net, Ph0, Ph),           % comme partie/4 du compilateur : l'analyse corrigée
-    interpretation:interpreter(Net, en, description, Ph, Fs),
+    interpretation:interpreter(Net, en, description, 0, Ph, Fs, [libelle_iconclass]),     % comme graphe/5 : une définition
     requetes_iconclass:graphe_requete(Fs, Ph, all, Cs1, Ra),
     Cs1 \== [], requetes_iconclass:et_ou_un(Cs1, F), requetes_iconclass:necessaire(Cs1, Fn),
     requetes_iconclass:mots_non_couverts(en, Ph, Cs1, Rm),
     findall(parenthese_non_lue(C), ( member(facultatif(C), Ms), definitions:mots_de_parenthese(en, C, [_|_]) ), Rp),
-    append([Ra, Rm, Rp], Rs).
+    interpretation:raisons_passif_reduit(en, Ph, Rl),
+    append([Ra, Rm, Rp, Rl], Rs).

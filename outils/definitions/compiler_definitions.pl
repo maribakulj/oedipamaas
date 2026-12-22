@@ -36,7 +36,7 @@ main :-
           format(S, ":- discontiguous definition/3, statut/4, sens/5.~n", []),
           forall(definitions_index:definition(N, L, Def),
                  ( format(S, "definition(~q, ~q, ~q).~n", [N, L, Def]),
-                   compilation:statut(N, L, Def, St, Rs), format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, Rs]),
+                   statut_de_la_definition(N, L, Def, St, Rs), format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, Rs]),
                    compter(statut, St),
                    compilation:mots_de_definition(Def, Ws),
                    forall(member(W, Ws),
@@ -49,6 +49,16 @@ main :-
     forall(compte(T, K, V), format(user_error, "~w ~w ~d~n", [T, K, V])),
     % l'empreinte du code qui a compilé et de ses entrées (libelles_lus, ressources, Iconclass, WordNet) : socle/empreinte_code.pl
     ecrire_empreinte_du_programme(Base, definitions_index, [], []).
+
+% le statut d'une définition : compilation:statut/5, puis, pour une scène (la seule lecture par le lecteur), les raisons de ce que la lecture n'écrit pas (PR-1)
+statut_de_la_definition(N, L, Def, St, Rs) :-
+    compilation:statut(N, L, Def, St0, Rs0),
+    (   Def = def(scene, _, _, _, _)
+    ->  (   libelles_lus:partie(N, L, 1, _, _, _, Ph) -> true ; throw(error(existence_error(libelle_lu, N-L), context(statut_de_la_definition/5, 'scène sans libellé lu'))) ),
+        interpretation:raisons_passif_reduit(L, Ph, Lect)
+    ;   Lect = []
+    ),
+    compilation:statut_avec_lecture(Lect, St0-Rs0, St, Rs).
 
 :- dynamic compte/3, sans_definition/3.
 compter(T, K) :- ( retract(compte(T, K, V0)) -> V is V0 + 1 ; V = 1 ), assertz(compte(T, K, V)).
