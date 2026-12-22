@@ -391,8 +391,9 @@ zéro est sans garantie générale : le banc n'a presque aucun code `etabli` ni 
 **E3, iconographie contre texte (Q-R14, X-ic).** 20 épisodes figés sans le banc (12 bibliques, 8 des *Métamorphoses* ;
 rang par nombre d'œuvres Wikidata ; critère d'« épisode » écrit et appliqué notation par notation). Sources : Louis
 Segond 1910 et KJV (domaine public, eBible.org) ; Ovide latin (Magnus 1892) et anglais (More 1922) de Perseus (CC BY-SA
-3.0 sur la page, mention non commerciale dans l'en-tête TEI : à arbitrer avant toute redistribution) ; français de
-Nisard 1850 (Wikisource, CC BY-SA 4.0). 190 faits atomiques tirés des libellés Iconclass (notation et sous-notations
+3.0 sur la page, mention non commerciale dans l'en-tête TEI) ; français de Nisard 1850 (Wikisource, CC BY-SA 4.0).
+Ces trois sources sont remplacées depuis le 22/12 par des éditions du domaine public (voir plus bas) ; les jugements
+X-ic ne sont pas refaits. 190 faits atomiques tirés des libellés Iconclass (notation et sous-notations
 directes). Accord des annotateurs 173/190 (κ = 0,81). Après adjudication : 131 appuyés, 42 non appuyés, 6 contredits,
 11 indéterminés. **59 faits sur 190 (31,1 % [24,9 ; 38,0]) n'ont pas d'appui dans le texte source**, dont 48 non
 appuyés ou contredits (25,3 % [19,6 ; 31,9]). Les faits de « représentation » (8/8) et la plupart des objets sont des
@@ -432,6 +433,26 @@ variante iconographique est souvent ce que le texte ne dit pas. Relation avec N,
 reconnaissance d'épisode (U1), signalement d'un écart au récit, sans retrait ni baisse de statut (U2), choix d'une
 sous-notation (U3, hypothèse nulle attendue d'après X-ic bis). Critères fixés d'avance ; aucune extension de N au-delà
 d'une vingtaine d'épisodes sans nouvelle décision. `etudes/chantier_r_2012/utilite_n/PROTOCOLE.md` (sha256 f0410c4e…).
+
+**Utilité de N : résultat (22/12), exploratoire et défavorable.** Population de 26 documents du banc R, dont 6
+positifs seulement (les 240 notices n'ont pas d'étalon de développement) : aucun seuil applicable. Sur 26 épisodes
+ajoutés par l'appariement, aucun n'est dans l'étalon du document ; le bon épisode n'est candidat que pour 1 positif sur
+6, déjà rendu par le moteur. La règle figée compte des prépositions comme événements (12 ajouts n'ont pas d'autre
+appui) ; jugement à l'aveugle non lancé, faute de cas qui puissent satisfaire le critère. Conclusion du protocole :
+pas d'extension de N. Une mesure concluante demanderait des épisodes étalonnés en nombre et une règle v2 évaluée sur
+une population non vue. `utilite_n/RESULTATS.md`, `DEFAUTS.md`.
+
+**Sources d'Ovide du domaine public (décisions de la propriétaire du 22/12).** Les versions Perseus (latin, anglais)
+et la transcription Wikisource de Nisard (CC BY-SA) sont remplacées : latin Magnus 1914 (scan Internet Archive, OCR
+corrigé, relu vers par vers : 2 ponctuations corrigées), anglais Riley 1851 (Project Gutenberg, domaine public aux
+États-Unis), français Nisard 1850 retranscrit du scan (relu : 1 graphie corrigée, un paragraphe hors bornes retiré).
+Défauts des anciens passages révélés : latin Perseus décalé d'un vers (97CC6) et privé de III 251-252 (97C1). N v2 :
+4 472 faits (Bible inchangée ; latin et anglais refaits ; français vérifié sur la nouvelle transcription, 30 citations
+corrigées et 6 références réparées). Contrôle indépendant d'un échantillon stratifié de 240 faits : 237 fidèles
+(98,8 % [96,4 ; 99,6]), 3 partiels, tous des rôles ; un fait infidèle hors échantillon retiré (Vénus agent d'une
+métamorphose sur le seul « dit-elle »). Limite : Riley ajoute des mots entre accolades, perdues dans le texte source ;
+169 citations en contiennent, 8 faits ne reposent que sur un mot ajouté (`MOTS_SUPPLEES.tsv`, signalé sans retrait).
+Ressources : `ressources/ovide_domaine_public/`, `ressources/n_prototype/v2_domaine_public/`.
 
 **Suite proposée.** `ancrage/2` et le lot D-p, avec la règle V1 de Q-R5 en option désactivée par défaut (mesure
 avant/après sur le même lot) ; la mesure d'utilité de N avant tout enrichissement.
