@@ -1324,7 +1324,8 @@ assertions_de_figure(Base, Doc0, Fs) :-
     ;   R = erreur(Code, Champ, Msg) -> throw(error(entree_invalide(Code, Champ, Msg), _))
     ),
     texte_de_figure(Doc, _),
-    (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> atom_string(BaseA, Base), charger_ressources(BaseA) ; true ),
+    atom_string(BaseA, Base),
+    (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> charger_ressources(BaseA) ; charger_noms_joints(BaseA) ),   % le lecteur lit le lexique (R-J)
     Ctx = ctx{genre: inconnu, strict: false},
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, Langue),
     udpipe:analyser_lot([Texte], Langue, [Phrases]),

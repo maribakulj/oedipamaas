@@ -300,19 +300,39 @@ dans_grappe_de_base(Ts, T) :-
 % La règle ne fait que joindre : aucun mot n'est ajouté au nom qui n'était déjà un mot du nom (P et T sont des noms
 % propres ; la particule et l'article restent des mots de liaison).
 
-% jonctions_du_lexique(+Ts, -Js) : les S-I des jetons T joints à leur tête par R-J
+% jonctions_du_lexique(+Ts, -Js) : les S-I des jetons T joints à leur tête par R-J. Les jetons candidats sont cherchés une
+% fois, puis traités tête par tête, les têtes les moins profondes d'abord (la tête de la tête est alors déjà jugée) ;
+% sans candidat, le lexique n'est pas consulté
 jonctions_du_lexique(Ts, Js) :-
-    findall(S-I, ( member(T, Ts), joint_par_le_lexique(Ts, T), T = t(S, I, _, _, _, _, _, _, _, _) ), Js0),
-    sort(Js0, Js).
+    findall((Prof-S-IP)-(P-T),
+            ( member(T, Ts), candidat_a_joindre(Ts, P, T), P = t(S, IP, _, _, _, _, _, _, _, _), profondeur(Ts, P, Prof) ),
+            Cands0),
+    keysort(Cands0, Cands),                    % stable : les compléments d'une tête restent dans l'ordre du texte
+    group_pairs_by_key(Cands, ParTete),
+    foldl(joindre_a_la_tete(Ts), ParTete, [], Js).
 
-% P doit être la racine de sa grappe : ni membre par la grammaire, ni lui-même joint par R-J à sa tête (l'appel
-% récursif remonte vers la racine de l'arbre, que jetons/2 garantit sans cycle : il termine)
-joint_par_le_lexique(Ts, T) :-
-    candidat_a_joindre(Ts, P, T),
-    \+ dans_grappe_de_base(Ts, P),
-    \+ joint_par_le_lexique(Ts, P),
-    complements_joints(Ts, P, Joints),
-    memberchk(T, Joints).
+% le nombre de têtes jusqu'à la racine (jetons/2 a refusé les cycles)
+profondeur(Ts, t(S, _, _, _, _, _, H, _, _, _), N) :-
+    (   jeton(Ts, S, H, P) -> profondeur(Ts, P, N0), N is N0 + 1 ; N = 0 ).
+
+% P doit être la racine de sa grappe : ni membre par la grammaire, ni lui-même joint par R-J à sa tête. Les compléments
+% sont pris dans l'ordre du texte : le nom de P grandit à chaque jonction (« A de B de C », B et C compléments de A : la
+% forme de C est « A de B de C »)
+joindre_a_la_tete(Ts, (_-S-IP)-PTs, Js0, Js) :-
+    PTs = [P-_|_], pairs_values(PTs, Xs),
+    (   ( dans_grappe_de_base(Ts, P) ; memberchk(S-IP, Js0) )
+    ->  Js = Js0
+    ;   noms_de_base(Ts, P, Ns),
+        foldl(essayer_de_joindre(Ts), Xs, Ns-Js0, _-Js)
+    ).
+
+essayer_de_joindre(Ts, X, Ns0-J0, Ns-J) :-
+    X = t(S, I, _, _, _, _, _, _, _, _),
+    noms_de_base(Ts, X, NsX),
+    (   forme_attestee(Ts, Ns0, NsX)
+    ->  append(Ns0, NsX, Ns1), nom_ordonne(Ns1, Ns), J = [S-I|J0]
+    ;   Ns = Ns0, J = J0
+    ).
 
 % un nom propre T complément (nmod) d'un nom propre P, après lui, avec une particule, et que la grammaire ne joint pas
 candidat_a_joindre(Ts, P, T) :-
@@ -322,31 +342,16 @@ candidat_a_joindre(Ts, P, T) :-
     once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), particule_de_nom_joint(LC) )),
     \+ dans_grappe_de_base(Ts, T).
 
-% les compléments de P joints, pris dans l'ordre du texte : le nom de P grandit à chaque jonction (« A de B de C », B et C
-% compléments de A : la forme de C est « A de B de C »)
-complements_joints(Ts, P, Joints) :-
-    P = t(S, IP, _, _, _, _, _, _, _, _),
-    noms_de_base(Ts, P, Ns),
-    findall(I-X, ( member(X, Ts), X = t(S, I, _, _, _, _, IP, _, _, _), candidat_a_joindre(Ts, P, X) ), Xs0),
-    keysort(Xs0, Xs1), pairs_values(Xs1, Xs),
-    foldl(essayer_de_joindre(Ts), Xs, Ns-[], _-Joints).
-
-essayer_de_joindre(Ts, X, Ns0-J0, Ns-J) :-
-    noms_de_base(Ts, X, NsX),
-    (   forme_attestee(Ts, Ns0, NsX)
-    ->  append(Ns0, NsX, Ns1), nom_ordonne(Ns1, Ns), J = [X|J0]
-    ;   Ns = Ns0, J = J0
-    ).
-
 % les mots du nom de la grappe de R, sans le lexique
 noms_de_base(Ts, R, Ns) :-
-    findall(X, ( member(X, Ts), sous_de_base(Ts, X, R) ), Ms0),
+    findall(X, sous_de_base(Ts, R, X), Ms0),
     nom_ordonne([R|Ms0], Ms),
     include(mot_du_nom(Ts), Ms, Ns).
 
-sous_de_base(Ts, X, R) :-
-    dans_grappe_de_base(Ts, X), X = t(S, _, _, _, _, _, H, _, _, _), R = t(S, I, _, _, _, _, _, _, _, _),
-    (   H == I -> true ; jeton(Ts, S, H, P), sous_de_base(Ts, P, R) ).
+% les membres de la grappe de R par la grammaire, de R vers ses dépendants
+sous_de_base(Ts, t(S, I, _, _, _, _, _, _, _, _), X) :-
+    enfant(Ts, S, I, C), dans_grappe_de_base(Ts, C),
+    (   X = C ; sous_de_base(Ts, C, X) ).
 
 % la forme jointe est exactement « mots du nom de P, particule, [article,] mots du nom de T » : entre le dernier mot du
 % nom de P et le premier du nom de T, la particule (complément de T) et au plus un article, rien d'autre (un titre
