@@ -191,8 +191,8 @@ table v2 est gardée telle quelle.
   (D1, D2) reconnaît, même si D13 n'en tire aucune désignation d'épisode ; sa désignation est celle que cette étape donne
   au segment. « Helena by Rossetti (Gn 22) » a ainsi le statut, les notations et la provenance de « Helena (Gn 22) ».
   Hors de la confrontation, D13 est inchangé. La règle ne peut que faire descendre un statut.
-- **D18 (orchestrateur, 22/12 ; spécification SPEC_CORRECTION_L1V v0.2, amendements de la revue). Variantes de nom
-  attestées par Iconclass (L1v).**
+- **D18 (orchestrateur, 22/12 ; spécification SPEC_CORRECTION_L1V v0.3, amendements de la revue et précisions du
+  § 3 ter). Variantes de nom attestées par Iconclass (L1v).**
   - **Défaut corrigé.** Les variantes qu'un libellé Iconclass donne entre parenthèses (« Vaast ou Vedastus (Vedast, Waast,
     Gast) ») ne désignaient rien seules.
   - **Source.** Une ressource versionnée, figée et revue (`variantes_iconclass_v0_1.tsv`, hors dépôt), jamais une règle
@@ -210,9 +210,16 @@ table v2 est gardée telle quelle.
     `declare`, jamais un statut plus fort qu'un alias L2.
   - **Union.** Les notations candidates d'une forme sont l'union de celles de L1, L2 et L1v, provenances distinctes ;
     plusieurs : `ambigu`. Une variante égale au libellé L1 entier d'une autre notation donne `ambigu` sur les deux.
+  - **Pas de montée par L1v (§ 3 ter).** La désignation des étapes 2 à 4 (`prefixe_de_titre` compris) est établie sans
+    L1v ; L1v s'y ajoute ensuite. Si elle apporte une notation nouvelle : `ambigu` sur l'union, fondements réunis (par
+    exemple `nom_seul` et `usage_conventionnel`, valide par D12 ; ou `prefixe_de_titre` et `usage_conventionnel`). Si
+    elle ne vise que des notations déjà désignées, elle n'ajoute que sa provenance : statut et notations sont inchangés,
+    et une désignation partielle ne devient jamais `usage_conventionnel`. L1v ne désigne seule qu'une forme que les
+    étapes 2 à 4 ne désignent pas.
   - **Personnages.** L1v n'est jamais une clé de personnage : elle ne déclenche ni D1, ni D2, ni `nom_seul`. Quand
-    l'étape « personnage » désigne la forme, L1v ne s'y ajoute que si elle apporte une notation que cette étape ne désigne
-    pas (union, fondement `nom_seul` et `usage_conventionnel`, valide par D12) ; sinon la désignation est inchangée.
+    l'étape « personnage » désigne la notation de la variante parce que la forme égale sa clé, la désignation est
+    inchangée, provenance comprise. Quand elle la désigne par un libellé ou un alias (`usage_conventionnel`), la
+    provenance L1v s'ajoute, comme à l'étape de l'égalité. Quand la variante apporte une autre notation : union.
   - **Étape 4.** L1v n'est pas un libellé de `prefixe_de_titre` : une variante suivie d'un complément ne désigne rien hors
     de la confrontation avec une référence.
   - **Provenance.** `e(iconclass_variante, Ligne, Langue, Forme, Notation)` ; `Ligne` est le numéro de ligne du fichier
@@ -222,8 +229,9 @@ table v2 est gardée telle quelle.
     seulement pour conduire à `ambigu` : incompatible, elle donne `ambigu` sur l'union, fondement
     `[usage_conventionnel, reference(R)]` ; compatible, elle ne change rien et ne rachète jamais une autre désignation
     incompatible. Un segment égal à une variante, suivi d'un complément, compte comme un segment-personnage : « Waast by
-    Rubens (Gn 22) » a le statut de « Waast (Gn 22) ». Quand L1v n'apporte ni notation ni changement de statut, la
-    désignation est inchangée.
+    Rubens (Gn 22) » a le statut de « Waast (Gn 22) ». Quand la référence l'emporte et que la désignation L1v est
+    compatible, la sortie est inchangée, provenance comprise ; quand il y a déjà conflit, la règle « pas de montée »
+    s'applique (notation nouvelle : union ; sinon provenance seule).
 - **Reste noté, non corrigé (R3).** `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre
   (« … by Night »). La désignation reste sous hypothèse ; le point sera mesuré avant d'être changé.
 

@@ -44,11 +44,15 @@
          plusieurs notations : ambigu(Liste, [usage_conventionnel]).
          D18 (L1v, ressource déclarée des variantes de nom d'Iconclass ; sans elle dans la table, rien ne change) : une variante dont la
          forme normalisée égale la forme est candidate au même titre qu'un libellé ; les candidats de la forme sont l'union de L1, L2 et L1v,
-         provenances distinctes. L1v n'est jamais une clé de personnage : elle ne déclenche ni D1 ni nom_seul ; quand l'étape 2 désigne,
-         L1v ne s'y ajoute que si elle apporte une notation que l'étape 2 ne désigne pas (union). L1v ne sert pas à l'étape 4. Dans la
-         confrontation de D4 et D17, la désignation par L1v est une désignation À PART (elle ne rachète jamais une autre désignation
-         incompatible : elle ne conduit qu'à ambigu) ; un segment égal à une variante, suivi d'un complément, y compte comme un
-         segment-personnage.
+         provenances distinctes. L1v n'est jamais une clé de personnage : elle ne déclenche ni D1 ni nom_seul.
+         Pas de montée par L1v : la désignation des étapes 2 à 4 est calculée SANS L1v, puis L1v s'y ajoute (ajouter_variantes/3). Elle
+         ne peut qu'apporter des notations (ambigu sur l'union) ou, quand elle ne vise que des notations déjà désignées, sa provenance :
+         le statut est alors celui d'avant (une désignation partielle ne devient jamais usage_conventionnel). Une variante égale à la clé
+         d'un personnage déjà désigné (étape 2) n'ajoute rien, pas même sa provenance. L1v ne sert pas à l'étape 4 ; elle ne désigne
+         seule (usage_conventionnel) qu'une forme que les étapes 2 à 4 ne désignent pas.
+         Dans la confrontation de D4 et D17, la désignation par L1v est une désignation À PART (elle ne rachète jamais une autre
+         désignation incompatible : elle ne conduit qu'à ambigu) ; un segment égal à une variante, suivi d'un complément, y compte comme
+         un segment-personnage.
       4. prefixe_de_titre : la déclaration est un libellé (étape 3, jamais un personnage : D13, un segment que l'étape 2 reconnaît comme
          nom de personnage n'est pas candidat, « Helena by Rossetti » ne désigne rien, ni le personnage ni une scène) suivi d'un complément d'agent ou de lieu :
          connecteur (par, by, à, au, aux, at, in, dans) puis un nom propre (mots à majuscule, particules admises : de, du, van...).
@@ -102,27 +106,43 @@ statut_de(d(Fond, Ns, Prov), Statut, Ns, Prov) :-
     ;   Fond = [reference(R)] -> Statut = declare(reference(R))
     ).
 
-% la désignation par la forme (étapes 2 à 4)
+% la désignation par la forme : les étapes 2 à 4 SANS L1v, puis L1v par-dessus (D18). L1v ne désigne seule que ce que rien d'autre
+% ne désigne : par construction, elle ne change pas le statut d'une désignation dont elle n'élargit pas les notations.
 par_forme(Langue, Forme, FormeCasse, D) :-
-    (   par_forme_entiere(Langue, Forme, D0) -> D = D0
+    (   par_forme_sans_variante(Langue, Forme, FormeCasse, D0)
+    ->  (   par_variante(Langue, Forme, DV) -> ajouter_variantes(D0, [DV], D) ; D = D0 )
+    ;   par_variante(Langue, Forme, D)
+    ).
+
+% étapes 2 à 4, la première qui désigne : la désignation d'avant D18
+par_forme_sans_variante(Langue, Forme, FormeCasse, D) :-
+    (   par_forme_entiere_sans_variante(Langue, Forme, D0) -> D = D0
     ;   par_prefixe(Langue, Forme, FormeCasse, D)
     ).
 
-% étapes 2 et 3 : la forme entière, L1v comprise (D18). L'étape 2 l'emporte sur l'égalité (D1) ; L1v ne s'y ajoute que par union, et
-% seulement si elle apporte une notation nouvelle (l'étape 2 reste inchangée sinon : L1v n'est pas une clé de personnage)
-par_forme_entiere(Langue, Forme, D) :-
-    (   par_personnage(Langue, Forme, D0)
-    ->  (   par_variante(Langue, Forme, DV), apporte_une_notation(DV, [D0]) -> unir([D0, DV], D) ; D = D0 )
-    ;   findall(DE, ( par_egalite(Langue, Forme, DE) ; par_variante(Langue, Forme, DE) ), DEs),
-        DEs \== [],
-        unir(DEs, D)
-    ).
-
-% étapes 2 et 3 SANS L1v (la désignation d'avant D18, que la confrontation garde telle quelle)
+% étapes 2 et 3 SANS L1v (la confrontation les distingue de l'étape 4 : D17)
 par_forme_entiere_sans_variante(Langue, Forme, D) :-
     (   par_personnage(Langue, Forme, D0) -> D = D0
     ;   par_egalite(Langue, Forme, D)
     ).
+
+% ajouter_variantes(+D0, +DVs, -D) : D18. Les désignations L1v DVs ajoutées à la désignation D0 (établie sans L1v) : une notation
+% nouvelle : ambigu sur l'union ; sinon D0 garde son fondement et ses notations (donc son statut) et ne reçoit que la provenance L1v,
+% sauf celle d'une variante égale à la clé du personnage qu'elle vise (l'étape 2 l'emporte : sortie inchangée).
+ajouter_variantes(D0, DVs, D) :-
+    (   member(DV, DVs), apporte_une_notation(DV, [D0])
+    ->  unir([D0|DVs], D)
+    ;   D0 = d(Fond, Ns, Prov0),
+        findall(E, ( member(d(_, _, Es), DVs), member(E, Es), \+ variante_egale_a_la_cle(E) ), Ajouts),
+        append(Prov0, Ajouts, Prov1), sort(Prov1, Prov),
+        D = d(Fond, Ns, Prov)
+    ).
+
+% la forme de la variante est-elle la clé de la notation qu'elle vise (au sens de l'étape 2) ?
+variante_egale_a_la_cle(E) :-
+    E = e(_, _, _, _, N),
+    variante_de_forme(Forme, E),
+    cle_de_forme(Forme, N, _), !.
 
 % la forme est-elle une variante L1v (D18) ? fondement : usage_conventionnel, jamais plus fort
 par_variante(Langue, Forme, d([usage_conventionnel], Ns, Prov)) :-
@@ -161,16 +181,16 @@ concilier(Langue, Forme, FormeCasse, false, DR, D) :-
     designations_par_variante(Langue, Forme, FormeCasse, DVs),
     confronter_variantes(DVs, DR, DFs, D0, D).
 
-% D18 : la désignation L1v ne sert qu'à conduire à ambigu. D0 (la conclusion sans L1v) reste telle quelle, sauf si elle est le declare
-% et qu'une désignation L1v est incompatible avec la référence, ou si elle est déjà ambigu et que L1v apporte une notation nouvelle.
-% L1v ne peut donc ni faire monter un statut, ni racheter une désignation incompatible.
+% D18 : la désignation L1v ne sert qu'à conduire à ambigu. D0 est la conclusion sans L1v. Quand la référence l'emporte (D0 == DR),
+% D0 reste telle quelle sauf si une désignation L1v est incompatible avec la référence. Quand D0 est déjà un conflit, L1v s'y ajoute
+% comme hors référence (ajouter_variantes/3). L1v ne peut donc ni faire monter un statut, ni racheter une désignation incompatible.
 confronter_variantes([], _, _, D, D) :- !.
 confronter_variantes(DVs, DR, DFs, D0, D) :-
     DR = d(_, NsR, _),
-    (   D0 == DR, member(d(_, NsV, _), DVs), \+ compatibles(NsR, NsV)
+    (   D0 \== DR
+    ->  ajouter_variantes(D0, DVs, D)
+    ;   member(d(_, NsV, _), DVs), \+ compatibles(NsR, NsV)
     ->  append([DR|DFs], DVs, Ds), unir(Ds, D)
-    ;   D0 \== DR, member(DV, DVs), apporte_une_notation(DV, [D0])
-    ->  unir([D0|DVs], D)
     ;   D = D0
     ).
 
@@ -210,10 +230,7 @@ notations_liees(A, B) :- ( A == B ; notation_ancetre(A, B) ; notation_ancetre(B,
 
 % --- 2. le personnage (D1, D2) -----------------------------------------------------------------------------------------------------
 par_personnage(Langue, Forme, d(Fond, Ns, Prov)) :-
-    plier_accents(Forme, Plie),
-    findall(N-Cle,
-            ( candidat_de_cle(Plie, P), cle_de_personnage(P, N, Cle) ),
-            Ks0), sort(Ks0, Ks),
+    findall(N-Cle, cle_de_forme(Forme, N, Cle), Ks0), sort(Ks0, Ks),
     findall(E, ( entrees_de_libelle(Langue, Forme, Es0), member(E, Es0), E = e(_, _, _, _, N), notation_est_personnage(N) ), Ls0),
     sort(Ls0, Ls),
     (   Ks \== []
@@ -224,6 +241,10 @@ par_personnage(Langue, Forme, d(Fond, Ns, Prov)) :-
         Prov = Ls, Fond = [usage_conventionnel]
     ),
     notations_de(Prov, Ns).
+
+% la forme égale-t-elle la clé du personnage N ? (D2 : pliée, avec ou sans préfixe de saint)
+cle_de_forme(Forme, N, Cle) :-
+    plier_accents(Forme, Plie), candidat_de_cle(Plie, P), cle_de_personnage(P, N, Cle).
 
 % la forme pliée, et la forme pliée sans préfixe de saint (D2)
 candidat_de_cle(Plie, Plie).

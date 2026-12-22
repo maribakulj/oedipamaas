@@ -5,7 +5,8 @@
     d'exemple de la spécification (Waast, Saint-Maurice) ; aucune copie de la ressource réelle. L2 est vide (extrait_wikidata_vide.jsonl).
 
     Groupes : table (la construction, le manifeste, les refus) ; designation (étape 3, union, plafond, langue) ; reference (D4, D17) ;
-    sans_l1v (rien ne change sans l'option) ; schema_et_commande.  */
+    sans_l1v (rien ne change sans l'option) ; sans_montee (§ 3 ter : L1v n'ajoute que des notations ou une provenance) ;
+    schema_et_commande.  */
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -318,6 +319,101 @@ rang(designe_sous_hypothese(_), 3) :- !.
 rang(declare(_), 4).
 
 :- end_tests(l1v_absente).
+
+% --- § 3 ter : pas de montée par L1v ----------------------------------------------------------------------------------------------------
+% Cas construits (synthétiques) : des variantes ajoutées à la fixture, qui égalent une forme DÉJÀ désignée sans L1v par l'étape 4
+% (« Keranou à Rome » : libellé 92Z3 + complément ; « Morvan à Rome » : libellé 92Z2 + complément, variante de 92Z1) ou par un alias L2
+% d'un personnage (« Frère Bruno »).
+ligne_en_plus(Notation, Forme, L) :-
+    commit(C), format(string(Version), "iconclass/data@~w", [C]),
+    atomics_to_string([Notation, "fr", Forme, "libellé fictif", "V", "essai", Version], "\t", L).
+
+lignes_en_plus(Ls0, Ls) :-
+    maplist([N-F, L]>>ligne_en_plus(N, F, L),
+            ["92Z3"-"Keranou à Rome", "92Z1"-"Morvan à Rome", "11H(BRUNO)"-"Frère Bruno"], Plus),
+    append(Ls0, Plus, Ls).
+
+% table_montee(+Variantes) : construite et chargée ; L2 : un alias du personnage 11H(BRUNO)
+charger_montee(Variantes) :-
+    nouveau_dossier(D), directory_file_path(D, 'l2.jsonl', L2),
+    setup_call_cleanup(open(L2, write, O, [encoding(utf8)]),
+        format(O, "{\"qid\":\"Q1\",\"notation\":\"11H(BRUNO)\",\"langue\":\"fr\",\"libelle\":\"Frère Bruno\",\"type\":\"alias\"}~n", []),
+        close(O)),
+    options(D, Variantes, sans, Opts0),
+    selectchk(extrait_l2(_), Opts0, Opts),
+    avertissements_muets(construire_table([extrait_l2(L2)|Opts])),
+    charger_table(D).
+
+charger_montee_avec :- variante_de_fixture(lignes_en_plus, F), charger_montee(avec(F)).
+charger_montee_sans :- charger_montee(sans).
+
+usage_l1v(P) :- memberchk(e(iconclass_variante, _, _, _, _), P).
+
+:- begin_tests(l1v_sans_montee, [setup(charger_montee_avec)]).
+
+test(la_partielle_reste_partielle_et_recoit_la_provenance) :-
+    designe(fr, "Keranou à Rome", S, Ns, P),
+    assertion(S == designe_sous_hypothese(usage_conventionnel, designation_partielle(prefixe_de_titre))),
+    assertion(Ns == ['92Z3']),
+    sources(P, Src), assertion(Src == [iconclass-'92Z3', iconclass_variante-14]).
+
+test(la_partielle_avec_une_autre_notation_est_ambigue_sur_l_union) :-
+    designe(fr, "Morvan à Rome", S, Ns, P),
+    assertion(S == ambigu(['92Z1', '92Z2'], [usage_conventionnel, designation_partielle(prefixe_de_titre)])),
+    assertion(Ns == ['92Z1', '92Z2']),
+    sources(P, Src), assertion(Src == [iconclass-'92Z2', iconclass_variante-15]).
+
+test(alias_l2_d_un_personnage_les_deux_provenances) :-
+    designe(fr, "Frère Bruno", S, Ns, P),
+    assertion(S == designe_sous_hypothese(usage_conventionnel)), assertion(Ns == ['11H(BRUNO)']),
+    sources(P, Src), assertion(Src == [iconclass_variante-16, wikidata-'Q1']).
+
+test(alias_l2_avec_reference_les_deux_provenances) :-
+    designe(fr, "Frère Bruno (Gn 22)", S, Ns, P),
+    assertion(S == ambigu(['11H(BRUNO)', '71Z1'], [usage_conventionnel, reference('genesis 22')])),
+    assertion(Ns == ['11H(BRUNO)', '71Z1']),
+    sources(P, Src), assertion(Src == [iconclass-'71Z1', iconclass-'71Z1', iconclass_variante-16, wikidata-'Q1']),   % 71Z1 : fr et en
+    designe(fr, "Frère Bruno par Rubens (Gn 22)", S2, Ns2, P2),
+    assertion(S-Ns-P == S2-Ns2-P2).
+
+% le statut d'une union partielle + usage est admis par le schéma fermé
+test(union_avec_une_partielle_conforme_au_schema) :-
+    designer(fr, titre, "Morvan à Rome", designation(S, _, _, _, _)), statut_en_chaine(S, Statut),
+    P = _{source: "iconclass_variante", id: "15", langue: "fr", libelle: "Morvan à Rome"},
+    valider_ligne(_{canal: "sujets", protocole_sujets: "1.0", document: "d", versions: _{table: "a", exclusions: "b", regles: "c"},
+                    designations: [_{id: "d/sujet/1", declaration: "titre", chaine: "Morvan à Rome", forme_normalisee: "morvan à rome",
+                                     statut: Statut, notations: ["92Z1", "92Z2"], regles: [], provenance: [P]}]}, Es),
+    assertion(Es == []).
+
+test(partielle_en_conflit_avec_la_reference_statut_inchange) :-
+    designe(fr, "Keranou à Rome (Gn 22)", S, Ns, P),
+    assertion(S == ambigu(['71Z1', '92Z3'], [designation_partielle(prefixe_de_titre), reference('genesis 22')])),
+    assertion(Ns == ['71Z1', '92Z3']),
+    assertion(usage_l1v(P)).
+
+test(deterministe, forall(member(Ch, ["Keranou à Rome", "Morvan à Rome", "Frère Bruno", "Frère Bruno (Gn 22)"]))) :-
+    aggregate_all(count, designer(fr, titre, Ch, _), N), assertion(N == 1).
+
+% pour toute forme désignée sans L1v : même statut et mêmes notations, ou bien ambigu sur une liste strictement plus large ; la
+% provenance d'avant est toujours gardée
+test(toute_forme_designee_sans_l1v_garde_son_statut_ou_devient_ambigue) :-
+    Bases = ["Vaast", "Waast", "Doublon", "Morvan", "Morvan à Rome", "Bruno", "Frère Bruno", "Ivar", "Keranou", "Keranou à Rome",
+             "Akéda", "Kept", "Maurice"],
+    findall(C, ( member(F, Bases), member(Suffixe, ["", " (Gn 22)", " par Rubens", " à Rome", " par Rubens (Gn 22)"]),
+                 string_concat(F, Suffixe, C) ), Chaines),
+    charger_montee_sans,
+    findall(C-d(S, Ns, P), ( member(C, Chaines), designe(aucune, C, S, Ns, P), S \== non_resolu ), Avant),
+    charger_montee_avec,
+    length(Avant, NAvant), assertion(NAvant > 20),
+    forall(member(C-d(S0, Ns0, P0), Avant),
+           ( designe(aucune, C, S1, Ns1, P1),
+             assertion(subset(P0, P1)),
+             (   Ns1 == Ns0
+             ->  assertion(C-S1 == C-S0)
+             ;   assertion(S1 = ambigu(_, _)), assertion(subset(Ns0, Ns1))
+             ) )).
+
+:- end_tests(l1v_sans_montee).
 
 % --- le schéma et les commandes -----------------------------------------------------------------------------------------------------------
 :- begin_tests(l1v_schema_et_commande).
