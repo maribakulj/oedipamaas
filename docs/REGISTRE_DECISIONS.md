@@ -990,6 +990,21 @@ INT-20b est maintenue.
 5. **Objectif principal.** La qualification effective des premières familles de notations (PRI-22, 5). Les chantiers
    autonomes se poursuivent sans attendre les arbitrages non bloquants.
 
+### QC-1. Seuils de la qualification renforcée des familles
+- **Date :** 22/12 (carte de décision du fil du banc comparatif). **Auteur :** propriétaire. **État :** décidée.
+- **Question :** seuils des critères R1 à R9 (R7 retiré, EXT-20b) du § 7.2 de
+  `docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md`, fixés **avant toute mesure sur le jeu indépendant**. Options et calculs :
+  `docs/mesures/QC1_PROPOSITION_SEUILS_2212.md` (PR #89).
+- **Décision : jeu B.**
+  - R1, précision stricte par famille × langue × vue : au plus 9 erreurs sur 200 codes jugés (borne unilatérale de
+    Clopper-Pearson à 95 % ≥ 0,92 ; estimation ≥ 0,955).
+  - R2, précision par genre (genre avec au moins 50 codes jugés, sinon non qualifié) : au plus 2 erreurs sur 50.
+  - R3 à R9 comme proposés (R3 : 0 faux sur 200 textes de sûreté ou au plus 1 sur 300, par langue ; R4 : ≥ 90 % ;
+    R5 : CAH.Q10 ; R6 : critère de priorité, non de qualification ; R8 et R9 inchangés).
+- Le jeu A (au plus 2 erreurs sur 150) n'est pas la condition d'entrée ; la proposition suggère de l'afficher comme
+  niveau supérieur, ce qui n'est pas décidé ici. Lecture à confirmer : plancher de 40 de la contre-annotation appliqué à
+  chaque famille × langue (proposition, § 3).
+
 ---
 
 ## État des questions (tenu à jour ; dernière mise à jour : 22/12)
