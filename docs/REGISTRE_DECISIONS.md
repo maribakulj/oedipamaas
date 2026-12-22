@@ -971,6 +971,25 @@ politique d'intégration (INT-20b), qui est maintenue.
    d'exploitabilité, au-delà du nombre de tests, de protocoles ou de conclusions formellement démontrées.
 - Les travaux validés continuent d'être intégrés sans attendre de nouveaux arbitrages non bloquants.
 
+## XVII. Priorités du 22/12 (après-midi)
+
+Message de la propriétaire du 22/12, après les fusions #80 à #87. Elle juge les résultats du 22/12 encourageants,
+notamment la résolution du défaut de reproductibilité (#84, voir L-DET) et la mesure ouverte du rappel (R-B, #83).
+INT-20b est maintenue.
+
+### PRI-22b. Priorités
+- **Date :** 22/12. **Auteur :** propriétaire. **État :** décidée. Complète PRI-22 sans la retirer.
+1. **Définitions compilées et sélection contextuelle.** Prioriser la correction effective des définitions compilées,
+   compte tenu des causes d'omission identifiées (#82, #83), ainsi que la sélection contextuelle des sens (SEL-20).
+2. **Mesures rejouées.** Rejouer les mesures pertinentes sur l'état intégré, avec le lecteur corrigé (#84). Les
+   mesures faites avant #84 gardent leur valeur historique (voir L-DET).
+3. **Statut des mesures.** Distinguer les résultats exploratoires R-B (`docs/mesures/RAPPEL_RB_E7_2212.md`) des futures
+   mesures indépendantes.
+4. **Prototype narratif.** Ne pas étendre N en l'absence de gain démontré (mesure d'utilité défavorable,
+   `docs/CHANTIER_R.md` § 5.1, #86).
+5. **Objectif principal.** La qualification effective des premières familles de notations (PRI-22, 5). Les chantiers
+   autonomes se poursuivent sans attendre les arbitrages non bloquants.
+
 ---
 
 ## État des questions (tenu à jour ; dernière mise à jour : 22/12)
@@ -1037,7 +1056,7 @@ même quand une décision les traite.
 | L-C5 | les améliorations du noyau, de K et de la compilation ne se traduisent pas encore en précision du codage libre | campagne c5 (#67) | ORI-20 |
 | L-ECH | aucun code juste observé dans un échantillon de résultats écartés ne prouve l'absence de perte de rappel | C5-20 | mesure des omissions de bout en bout |
 | L-REP | l'égalité des comptes de codes ne garantit pas l'identité de deux états du moteur | c5 (#67) | REP-20 |
-| L-DET | deux exécutions du même état du moteur divergent sur 12 textes parmi 600 ; cause (délai ou défaut de déterminisme) non établie | `docs/CAMPAGNE_B_LOT1.md` § 8 (mesure du lot 1, #78) | PRI-22 (1) : à identifier et résoudre |
+| L-DET | deux exécutions du même état du moteur divergent sur 12 textes parmi 600 ; cause : défaut de déterminisme (segmenteur UDPipe lisant tous les textes d'une langue en un seul bloc), pas le délai | `docs/CAMPAGNE_B_LOT1.md` § 8 (mesure du lot 1, #78) ; `docs/REPRODUCTIBILITE_LECTURE.md` (#84) | PRI-22 (1) : corrigé par #84 (`--immediate`), 0 écart décisionnel sur 570 textes complets ; restent dépendants de l'horloge, et signalés, les documents incomplets et le diagnostic des nécessaires interrompu ; les mesures par lots antérieures contiennent ce bruit (PRI-22b, 2) |
 
 ### 4. Questions réellement ouvertes
 
