@@ -69,8 +69,16 @@ avec elle, les 4 passent : chaque texte est lu comme seul, quel que soit l'ordre
   deux exécutions (515 et 590 nécessaires interrompues, `complet_diagnostic` et `necessaire_etat` d'un code) : c'est un
   effet du délai, signalé dans la sortie (§ 5).
 - **Les 600 textes du contrôle**, deux exécutions de blocs et d'ordres différents (blocs de 50, graine 20261221 ; blocs
-  de 40, graine 7 ; deux processus par exécution, les deux exécutions en même temps) : **en cours** à l'ouverture de la
-  PR ; le résultat sera écrit ici.
+  de 40, graine 7 ; deux processus par exécution, les deux exécutions en même temps, soit 4 processus sur 4 cœurs) :
+  - **570 textes complets des deux côtés : 0 écart décisionnel** (codes, statuts, preuves, hypothèses, vérification), contre
+    12 textes aux codes différents avant la correction ;
+  - 557 de ces 570 ont aussi leur diagnostic des nécessaires complet des deux côtés : tous identiques champ pour champ (hors
+    temps) ;
+  - les 13 autres ont leur diagnostic des nécessaires interrompu par le délai dans au moins une exécution
+    (`complet_diagnostic: false`) ; 12 en diffèrent, uniquement par ce diagnostic ;
+  - 30 textes sont interrompus dans au moins une exécution (16 dans les deux, 14 dans une seule) : sous une charge de
+    4 processus pour 4 cœurs, le délai de 30 s est atteint plus souvent (23 par exécution, contre 0 dans le contrôle
+    d'origine, qui avait 3 processus). Ce sont des effets du délai, signalés, exclus de la comparaison (§ 5).
 
 ## 5. Le délai : ce qui dépend encore de l'horloge, et comment le lire
 
