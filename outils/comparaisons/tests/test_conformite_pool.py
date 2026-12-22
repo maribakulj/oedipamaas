@@ -1,0 +1,987 @@
+"""Tests de conformité indépendants de la mise en commun, du tirage et de l'estimateur (banc comparatif, lot 5).
+
+Les valeurs attendues viennent du protocole `docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md` (§ 1.2, § 2.1, § 2.7,
+§ 3.1 à § 3.4, § 4.1) et de `FORMAT_SORTIE.md`, jamais des sorties de l'outil. Le code n'est appelé que par son
+interface (README, « Lot 5 »). Toutes les données sont factices et construites ici ; aucun texte réel.
+
+Propriétés générales : graine fixe 20241220 ; la variable d'environnement `CONFORMITE_GRAINE` donne une graine
+variable reproductible (rapportée dans le message d'échec). Les tolérances des fréquences sont de cinq écarts types.
+"""
+import json
+import math
+import os
+import random
+import re
+import statistics
+import subprocess
+import sys
+from fractions import Fraction
+
+import pytest
+
+import estimation_pool
+import pool
+
+GRAINE = int(os.environ.get("CONFORMITE_GRAINE", "20241220"))
+ICI = os.path.dirname(os.path.abspath(__file__))
+CODE = os.path.dirname(ICI)
+SOURCES = ("O", "L0", "L1a", "L1b")
+NOMS_DE_SYSTEMES = re.compile(r"(?<![\w-])(O|O-c|L0|L1a|L1b|H1|H2|H3)(?![\w-])")
+
+
+# ====================================================================== probabilité attendue (protocole § 3.2)
+def p_protocole(rang):
+    """Tableau du § 3.2, recopié : 1 à 10 : 1 ; 11 à 50 : 0,2 ; 51 à 200 : 0,05 ; au-delà : 0,01."""
+    if rang <= 10:
+        return Fraction(1)
+    if rang <= 50:
+        return Fraction(1, 5)
+    if rang <= 200:
+        return Fraction(1, 20)
+    return Fraction(1, 100)
+
+
+def union_protocole(probas):
+    reste = Fraction(1)
+    for p in probas:
+        reste *= 1 - p
+    return 1 - reste
+
+
+def nt(i):
+    """Notation factice (aucun rapport avec une notation réelle)."""
+    return "9Z%05d" % i
+
+
+def ecart_type(p, n):
+    return math.sqrt(p * (1 - p) / n)
+
+
+def proche(observe, p, n):
+    assert abs(observe - p) <= 5 * ecart_type(p, n), (
+        "fréquence %.5f, attendue %.5f (n=%d, CONFORMITE_GRAINE=%d)" % (observe, p, n, GRAINE))
+
+
+# ====================================================================== listes en mémoire
+def liste(notations, details=None):
+    """Lignes d'un système pour un texte, dans l'ordre des rangs."""
+    res = []
+    for i, n in enumerate(notations, 1):
+        d = (details or {}).get(n, detail_o(False))
+        res.append({"notation": n, "score": float(100000 - i), "rang": i, "details": d})
+    return res
+
+
+def detail_o(vue_c, niveau=None, statut="etabli"):
+    if niveau is None:
+        niveau = 3 if vue_c else 6
+    return {"statut": statut, "niveau": niveau, "s1_b2": vue_c,
+            "classe_d_usage": "appui_lexical_direct" if vue_c else "autre_classe"}
+
+
+def tirages(listes, univers_k, texte, graine):
+    return {c["notation"]: c for c in pool.pool_du_texte(texte, listes, univers_k, graine)}
+
+
+def couple_quand_tire(listes, univers_k, notation):
+    """Le premier tirage (en changeant de texte) qui retient la notation."""
+    for i in range(20000):
+        r = tirages(listes, univers_k, ("fr", "u%d" % i, "positif"), GRAINE)
+        if notation in r:
+            return r[notation]
+    raise AssertionError("couple jamais tiré en 20 000 essais")
+
+
+# ====================================================================== monde factice sur disque
+def cle(langue, fiche, type_de_texte="positif"):
+    return (langue, fiche, type_de_texte)
+
+
+def texte_factice(k):
+    return "Texte factice %s numéro %s variante %s." % k
+
+
+class Monde:
+    """Entrées complètes d'une exécution de `pool.construire`, écrites sous `racine`.
+
+    `listes` : {système: {texte: [notation, ...]}} (ordre = rang). `details_o` : {(texte, notation): details}.
+    `c5` : {(langue, fiche, type, notation): (reponse, specificite)} ; `c5_1412` : même forme (reemplois.json)."""
+
+    def __init__(self, racine, textes, listes, *, univers_k=(), details_o=None, etats=None, c5=None, c5_1412=None,
+                 exclus_1412=(), textes_c5_modifies=None, univers=None, scores=None):
+        self.racine = str(racine)
+        self.textes = list(textes)
+        notations = sorted({n for s in listes.values() for l in s.values() for n in l}
+                           | set(univers or ()) | {k[3] for k in (c5 or {})} | {k[3] for k in (c5_1412 or {})}
+                           | {nt(0)})
+        os.makedirs(self.racine, exist_ok=True)
+        corpus = {}
+        for k in self.textes:
+            d = corpus.setdefault((k[0], k[1]), {"k": k[1], "langue": k[0], "notation": nt(0),
+                                                  "positif": None, "negatif": None, "indetermine": None})
+            d[k[2]] = texte_factice(k)
+        self.corpus = self._json("textes.json", list(corpus.values()))
+        self.univers = self._texte("univers_tout.txt", "\n".join(univers if univers is not None else notations) + "\n")
+        self.univers_k = self._texte("univers_k.txt", "".join(n + "\n" for n in univers_k))
+        ic = os.path.join(self.racine, "iconclass")
+        blocs = ["N 9Z\nC %s\n%s" % (notations[0], "".join("; %s\n" % n for n in notations[1:]))]
+        blocs += ["N %s\n" % n for n in notations]
+        self._texte("iconclass/notations.txt", "$\n".join(blocs) + "$\n")
+        for lg, mot in (("fr", "libellé factice"), ("en", "dummy label")):
+            self._texte("iconclass/txt/%s/txt_%s_1.txt" % (lg, lg),
+                        "".join("%s|%s %s\n" % (n, mot, n) for n in ["9Z"] + notations))
+        self.iconclass = ic
+        self.systemes = {}
+        for s in SOURCES:
+            lignes, compagnon = [], []
+            for k in sorted(self.textes):
+                etat = (etats or {}).get(s, {}).get(k, "complet")
+                if etat == "absent":
+                    continue
+                codes = listes.get(s, {}).get(k, []) if etat == "complet" else []
+                base = {"systeme": s, "version": "factice", "langue": k[0], "fiche": k[1], "type_de_texte": k[2]}
+                compagnon.append(dict(base, etat=etat, temps_cpu=0, temps_mur=0, nombre_couples=len(codes)))
+                sc = [(scores or {}).get((s, k, n), float(100000 - i)) for i, n in enumerate(codes, 1)]
+                for i, n in enumerate(codes, 1):
+                    d = (details_o or {}).get((k, n), detail_o(False)) if s == "O" else {}
+                    lignes.append(dict(base, notation=n, score=sc[i - 1], rang=i, details=d))
+            self.systemes[s] = self._jsonl("%s.jsonl" % s, lignes)
+            self._jsonl("%s.textes.jsonl" % s, compagnon)
+        self.c5 = os.path.join(self.racine, "c5")
+        reference, cles, feuilles = {}, {}, {"fr": [], "en": []}
+        for i, (k, j) in enumerate(sorted((c5 or {}).items())):
+            ident = "j%04d" % i
+            reference[ident] = {"reponse": j[0], "specificite": j[1]}
+            cles[ident] = {"langue": k[0], "fiche": k[1], "type_de_texte": k[2], "notation": k[3]}
+            texte = (textes_c5_modifies or {}).get(k[:3], texte_factice(k[:3]))
+            feuilles[k[0]].append({"id": ident, "notation": k[3], "texte": texte})
+        self._json("c5/reference.json", reference)
+        self._json("c5/echantillon/cle.json", cles)
+        self._json("c5/echantillon/reemplois.json",
+                   [{"langue": k[0], "fiche": k[1], "type_de_texte": k[2], "notation": k[3], "reponse": j[0],
+                     "specificite": j[1]} for k, j in sorted((c5_1412 or {}).items())])
+        for lg in ("fr", "en"):
+            self._json("c5/feuilles/%s.json" % lg, {"elements": feuilles[lg]})
+        self._json("c5/etats/E0/textes_exclus_1412.json",
+                   [{"langue": k[0], "fiche": k[1], "type_de_texte": k[2]} for k in exclus_1412])
+
+    def _texte(self, rel, contenu):
+        chemin = os.path.join(self.racine, rel)
+        os.makedirs(os.path.dirname(chemin), exist_ok=True)
+        with open(chemin, "w", encoding="utf-8", newline="\n") as f:
+            f.write(contenu)
+        return chemin
+
+    def _json(self, rel, objet):
+        return self._texte(rel, json.dumps(objet, ensure_ascii=False))
+
+    def _jsonl(self, rel, lignes):
+        return self._texte(rel, "".join(json.dumps(o, ensure_ascii=False) + "\n" for o in lignes))
+
+    def construire(self, nom="sortie", **options):
+        sortie = os.path.join(self.racine, nom)
+        rapport = pool.construire(self.systemes, self.corpus, self.univers, self.univers_k, self.c5, self.iconclass,
+                                  sortie, **options)
+        return Sortie(sortie, rapport)
+
+
+class Sortie:
+    def __init__(self, dossier, rapport):
+        self.dossier, self.rapport = dossier, rapport
+
+    def chemin(self, rel):
+        return os.path.join(self.dossier, rel)
+
+    def jsonl(self, rel):
+        with open(self.chemin(rel), encoding="utf-8") as f:
+            return [json.loads(l) for l in f if l.strip()]
+
+    def pool(self):
+        return {(c["langue"], c["fiche"], c["type_de_texte"], c["notation"]): c for c in self.jsonl("pool.jsonl")}
+
+    def feuilles(self):
+        d = self.chemin("feuilles")
+        return [t for f in sorted(os.listdir(d)) if f.endswith(".jsonl") for t in self.jsonl("feuilles/" + f)]
+
+    def fichiers_des_feuilles(self):
+        res = {}
+        d = self.chemin("feuilles")
+        for f in sorted(os.listdir(d)):
+            with open(os.path.join(d, f), "rb") as h:
+                res[f] = h.read()
+        return res
+
+    def retenus(self):
+        return [(t["langue"], t["fiche"], t["type_de_texte"]) for t in self.rapport["textes_retenus"]]
+
+
+def monde_l0(racine, fiches=("a", "b", "c"), langues=("fr", "en"), n=60, prefixe=0, **options):
+    """Plusieurs textes, un seul système non vide (L0), n codes par texte : ni hybride ni vue O-c, les probabilités
+    attendues se lisent directement dans le tableau du § 3.2."""
+    textes = [cle(lg, f) for lg in langues for f in fiches]
+    codes = [nt(prefixe * 1000 + i) for i in range(1, n + 1)]
+    return Monde(racine, textes, {"L0": {k: codes for k in textes}}, **options)
+
+
+# ====================================================================== § 3.2 probabilités d'inclusion
+@pytest.mark.parametrize("rang,attendu", [
+    (1, Fraction(1)), (10, Fraction(1)),
+    (11, Fraction(1, 5)), (50, Fraction(1, 5)),
+    (51, Fraction(1, 20)), (200, Fraction(1, 20)),
+    (201, Fraction(1, 100)), (10 ** 6, Fraction(1, 100)),
+])
+def test_probabilite_par_bande_de_rangs(rang, attendu):
+    assert pool.probabilite_rang(rang) == attendu
+
+
+@pytest.mark.parametrize("rang", [0, -1])
+def test_rang_inferieur_a_un_refuse(rang):
+    with pytest.raises(pool.Erreur):
+        pool.probabilite_rang(rang)
+
+
+@pytest.mark.parametrize("rangs,attendu", [
+    # 1 - 0,8 x 0,95 = 0,24
+    ({"L0": 11, "L1a": 51}, Fraction(6, 25)),
+    # 1 - 0,8 x 0,95 x 0,99 = 0,2476
+    ({"L0": 11, "L1a": 51, "L1b": 201}, Fraction(619, 2500)),
+    # 1 - 0,8^3 = 0,488
+    ({"L0": 30, "L1a": 30, "L1b": 30}, Fraction(61, 125)),
+    # limite : un rang <= 10 quelque part donne 1
+    ({"L0": 10, "L1a": 500}, Fraction(1)),
+])
+def test_probabilite_d_union_calculee_a_la_main(rangs, attendu):
+    """§ 3.2 : un couple proposé par plusieurs systèmes est jugé une fois, probabilité = 1 - prod(1 - p_s). L0, L1a
+    et L1b seuls, U-K vide et O vide : aucun hybride, l'union n'est pas ambiguë."""
+    commun = nt(1)
+    listes = {}
+    for s, r in rangs.items():
+        codes = [nt(1000 * (ord(s[-1]) + 1) + i) for i in range(r - 1)] + [commun]
+        listes[s] = liste(codes)
+    couple = couple_quand_tire(listes, set(), commun)
+    assert couple["probabilite"] == attendu
+    assert couple["rangs"] == rangs
+    tous = pool.pool_du_texte(("fr", "x", "positif"), listes, set(), GRAINE)
+    assert len([c for c in tous if c["notation"] == commun]) <= 1
+
+
+def test_rangs_un_a_dix_toujours_inclus_et_onze_non():
+    """§ 3.2 positif (rangs 1 à 10) et négatif (rang 11 : ni certain, ni exclu)."""
+    listes = {"L0": liste([nt(i) for i in range(1, 12)])}
+    presents_11 = 0
+    for i in range(400):
+        r = tirages(listes, set(), ("en", str(i), "positif"), GRAINE + i)
+        assert {nt(j) for j in range(1, 11)} <= set(r)
+        presents_11 += nt(11) in r
+    assert 0 < presents_11 < 400
+    proche(presents_11 / 400, 0.2, 400)
+
+
+def test_frequence_empirique_par_bande():
+    """§ 3.2 : la fréquence d'inclusion observée suit le tableau, sur 600 textes à graine variable."""
+    listes = {"L0": liste([nt(i) for i in range(1, 261)])}
+    bandes = {"11-50": (11, 50, 0.2), "51-200": (51, 200, 0.05), "201+": (201, 260, 0.01)}
+    comptes = dict.fromkeys(bandes, 0)
+    n_textes = 600
+    for t in range(n_textes):
+        r = tirages(listes, set(), ("fr", "f%d" % t, "positif"), GRAINE)
+        assert sum(nt(i) in r for i in range(1, 11)) == 10
+        for nom, (a, b, _) in bandes.items():
+            comptes[nom] += sum(nt(i) in r for i in range(a, b + 1))
+    for nom, (a, b, p) in bandes.items():
+        proche(comptes[nom] / (n_textes * (b - a + 1)), p, n_textes * (b - a + 1))
+
+
+def test_tirages_independants_par_systeme():
+    """§ 3.2 « les tirages par système étant indépendants » : rang 11 dans L0 et dans L1a, inclusion 0,36 (et non
+    0,2 d'un tirage partagé), les deux à la fois 0,04."""
+    codes = [nt(i) for i in range(1, 12)]
+    listes = {"L0": liste(codes), "L1a": liste(codes)}
+    n, inclus, deux = 8000, 0, 0
+    for t in range(n):
+        r = tirages(listes, set(), ("fr", "i%d" % t, "positif"), GRAINE)
+        if nt(11) in r:
+            inclus += 1
+            assert r[nt(11)]["probabilite"] == Fraction(9, 25)
+            deux += sorted(r[nt(11)]["tire_par"]) == ["L0", "L1a"]
+    proche(inclus / n, 0.36, n)
+    proche(deux / n, 0.04, n)
+
+
+@pytest.mark.parametrize("a,b", [
+    ((("fr", "f%d", "positif"), 11), (("fr", "f%d", "positif"), 12)),     # deux couples d'un même texte
+    ((("fr", "f%d", "positif"), 11), (("fr", "f%d", "negatif"), 11)),     # limite : même fiche, autre type
+    ((("fr", "f%d", "positif"), 11), (("en", "f%d", "positif"), 11)),     # même fiche, autre langue
+])
+def test_tirages_independants_entre_couples_et_entre_textes(a, b):
+    """§ 3.2 et § 10 : la probabilité d'un couple est la sienne ; l'identité d'un texte est (langue, fiche, type)."""
+    listes = {"L0": liste([nt(i) for i in range(1, 13)])}
+    n, joint = 8000, 0
+    for t in range(n):
+        ra = tirages(listes, set(), (a[0][0], a[0][1] % t, a[0][2]), GRAINE)
+        rb = tirages(listes, set(), (b[0][0], b[0][1] % t, b[0][2]), GRAINE)
+        joint += (nt(a[1]) in ra) and (nt(b[1]) in rb)
+    proche(joint / n, 0.04, n)
+
+
+def test_probabilite_enregistree_egale_a_la_frequence_avec_hybrides():
+    """§ 3.2 : la probabilité enregistrée est celle qui pondère l'estimateur ; elle doit être la probabilité réelle
+    d'inclusion, quelle que soit la liste des systèmes mis en commun (hybrides compris ou non)."""
+    codes = [nt(i) for i in range(1, 121)]
+    listes = {"L1b": liste(codes), "O": liste(list(reversed(codes)))}
+    listes.update({s: v for s, v in pool.hybrides_du_texte(("fr", "h", "positif"), listes["L1b"], listes["O"],
+                                                           set(codes[::2]), {h: "v" for h in ("H1", "H2", "H3")}
+                                                           ).items()})
+    n = 2000
+    compte, proba = dict.fromkeys(codes, 0), {}
+    for g in range(n):
+        for nom, c in tirages(listes, set(codes[::2]), ("fr", "h", "positif"), GRAINE + g).items():
+            compte[nom] += 1
+            assert proba.setdefault(nom, c["probabilite"]) == c["probabilite"], "la probabilité dépend de la graine"
+    ecarts = [(compte[c] / n - float(proba[c])) for c in proba]
+    for c, p in proba.items():
+        assert abs(compte[c] / n - float(p)) <= 5 * ecart_type(float(p), n) + 1e-12, (c, compte[c] / n, p, GRAINE)
+    assert abs(statistics.mean(ecarts)) < 0.01
+
+
+def test_graine_publique_par_defaut():
+    """§ 1.1 et § 3.2 : graine 20261220 ; une autre graine donne un autre tirage (cas négatif)."""
+    listes = {"L0": liste([nt(i) for i in range(1, 301)])}
+    k = ("fr", "g", "positif")
+    defaut = pool.pool_du_texte(k, listes, set())
+    assert defaut == pool.pool_du_texte(k, listes, set(), 20261220)
+    assert defaut != pool.pool_du_texte(k, listes, set(), 20261221)
+    args = pool.lire_args(["--c5", "c", "--sortie", "s"])
+    assert (args.graine, args.plafond, args.textes_par_langue) == (20261220, 4000, 10)
+
+
+def test_tirage_reproductible_entre_processus():
+    """§ 8 : mêmes entrées, même graine, même tirage, dans un autre processus (hachage de Python différent)."""
+    script = ("import sys; sys.path.insert(0, sys.argv[1]); import pool\n"
+              "l = {'L0': [{'notation': '9Z%05d' % i, 'score': -i, 'rang': i, 'details': {}} for i in range(1, 301)]}\n"
+              "print([c['notation'] for c in pool.pool_du_texte(('fr', 'r', 'positif'), l, set(), 20261220)])\n")
+    sorties = {subprocess.run([sys.executable, "-c", script, CODE], capture_output=True, text=True, check=True,
+                              env=dict(os.environ, PYTHONHASHSEED=h)).stdout for h in ("1", "2")}
+    assert len(sorties) == 1
+
+
+# ====================================================================== § 2.1 et § 3.2 vue O-c
+def _listes_o(vue, niveau=None):
+    codes = [nt(i) for i in range(1, 301)]
+    return {"O": liste(codes, {nt(300): detail_o(vue, niveau)})}
+
+
+def test_vue_o_c_toujours_incluse():
+    """Positif : « toute la vue O-c » avec probabilité 1, même au rang 300."""
+    listes = _listes_o(True)
+    for t in range(200):
+        r = tirages(listes, set(), ("fr", "v%d" % t, "positif"), GRAINE)
+        assert nt(300) in r and r[nt(300)]["probabilite"] == 1 and r[nt(300)]["o_c"] is True
+
+
+def test_hors_vue_o_c_au_rang_300_reste_tire():
+    """Négatif : sans appui lexical direct, le rang 300 n'est pas certain."""
+    listes = _listes_o(False)
+    presents = sum(nt(300) in tirages(listes, set(), ("fr", "v%d" % t, "positif"), GRAINE) for t in range(500))
+    assert presents < 100
+    c = couple_quand_tire(listes, set(), nt(300))
+    assert c["probabilite"] == Fraction(1, 100) and c["o_c"] is False
+
+
+def test_vue_o_c_code_exploitable_de_niveau_un():
+    """Limite (§ 2.1) : un code exploitable (niveau 1) qui a l'appui lexical direct appartient à la vue (c)."""
+    listes = _listes_o(True, niveau=1)
+    r = tirages(listes, set(), ("fr", "w", "positif"), GRAINE)
+    assert r[nt(300)]["probabilite"] == 1
+
+
+# ====================================================================== § 2.7 hybrides
+def _hybrides(l1b, o, univers_k):
+    return pool.hybrides_du_texte(("fr", "h", "positif"), l1b, o, univers_k,
+                                  {h: "v+000000000000" for h in ("H1", "H2", "H3")})
+
+
+def _codes(lignes):
+    return [x["notation"] for x in lignes]
+
+
+def test_hybrides_valeurs_a_la_main():
+    """§ 2.7 : L1b = a b c d e ; O-tout conclut e c a f ; U-K = {a, b, d, e, f}.
+    H1 = L1b ∩ O-tout = a c e ; H3 = L1b ∩ U-K = a b d e ; H2 = les codes de O-tout ordonnés par le score de L1b,
+    soit a c e (ordre de L1b), et f qui n'a pas de score L1b."""
+    a, b, c, d, e, f = (nt(i) for i in range(1, 7))
+    r = _hybrides(liste([a, b, c, d, e]), liste([e, c, a, f]), {a, b, d, e, f})
+    assert _codes(r["H1"]) == [a, c, e]
+    assert [x["rang"] for x in r["H1"]] == [1, 2, 3]
+    assert _codes(r["H3"]) == [a, b, d, e]
+    assert set(_codes(r["H2"])) == {a, c, e, f} and len(r["H2"]) == 4
+    assert [n for n in _codes(r["H2"]) if n != f] == [a, c, e]
+
+
+def test_hybrides_negatif_le_noyau_filtre_h1_mais_pas_h3():
+    """Négatif : un code non conclu n'entre ni dans H1 ni dans H2 ; hors U-K, pas dans H3 même s'il est conclu."""
+    a, b = nt(1), nt(2)
+    r = _hybrides(liste([a, b]), liste([b]), {a})
+    assert _codes(r["H1"]) == [b] and _codes(r["H2"]) == [b] and _codes(r["H3"]) == [a]
+
+
+@pytest.mark.parametrize("l1b,o,uk,attendu", [
+    ([1, 2], [], [1], {"H1": [], "H2": [], "H3": [1]}),
+    ([], [1, 2], [1], {"H1": [], "H2": [1, 2], "H3": []}),
+    ([1, 2], [2], [], {"H1": [2], "H2": [2], "H3": []}),
+])
+def test_hybrides_cas_limites(l1b, o, uk, attendu):
+    r = _hybrides(liste([nt(i) for i in l1b]), liste([nt(i) for i in o]), {nt(i) for i in uk})
+    for h, codes in attendu.items():
+        assert set(_codes(r[h])) == {nt(i) for i in codes} and len(r[h]) == len(codes), h
+
+
+def test_hybrides_propriete_generale():
+    """§ 2.7 et FORMAT_SORTIE (rang par score décroissant, égalités par la notation), sur 300 listes aléatoires avec
+    égalités de score."""
+    alea = random.Random(GRAINE)
+    for essai in range(300):
+        univers = [nt(i) for i in range(1, 41)]
+        l1b = sorted(((float(alea.randint(1, 6)), n) for n in alea.sample(univers, alea.randint(0, 25))),
+                     key=lambda x: (-x[0], x[1]))
+        l1b = [{"notation": n, "score": s, "rang": i, "details": {}} for i, (s, n) in enumerate(l1b, 1)]
+        o = liste(alea.sample(univers, alea.randint(0, 25)))
+        uk = set(alea.sample(univers, alea.randint(0, 40)))
+        r = _hybrides(l1b, o, uk)
+        ctx = "essai %d, CONFORMITE_GRAINE=%d" % (essai, GRAINE)
+        conclus, ordre_l1b = set(_codes(o)), _codes(l1b)
+        assert _codes(r["H1"]) == [n for n in ordre_l1b if n in conclus], ctx
+        assert _codes(r["H3"]) == [n for n in ordre_l1b if n in uk], ctx
+        assert sorted(_codes(r["H2"])) == sorted(conclus), ctx
+        assert [n for n in _codes(r["H2"]) if n in set(ordre_l1b)] == [n for n in ordre_l1b if n in conclus], ctx
+        score_l1b = {x["notation"]: x["score"] for x in l1b}
+        for h in ("H1", "H2", "H3"):
+            lignes = r[h]
+            assert [x["rang"] for x in lignes] == list(range(1, len(lignes) + 1)), ctx
+            for x, y in zip(lignes, lignes[1:]):
+                assert x["score"] > y["score"] or (x["score"] == y["score"] and x["notation"] < y["notation"]), ctx
+            assert all(x["score"] == score_l1b[x["notation"]] for x in lignes if x["notation"] in score_l1b), ctx
+
+
+def test_hybrides_ecrits_sur_tout_l_ensemble_commun(tmp_path):
+    """§ 1.2 et § 2.7 : les hybrides portent sur l'ensemble commun, au-delà des seuls textes annotés, et sur aucun
+    texte exclu. FORMAT_SORTIE : fichier trié par texte puis rang, compagnon avec les comptes."""
+    textes = [cle("fr", f) for f in ("a", "b", "c", "d")]
+    codes = [nt(1), nt(2), nt(3)]
+    listes = {"L1b": {k: codes for k in textes}, "O": {k: [nt(3), nt(1)] for k in textes}}
+    s = Monde(tmp_path, textes, listes, univers_k=[nt(1), nt(2)],
+              etats={"L0": {textes[3]: "erreur"}}).construire(par_langue=1)
+    for h, attendu in (("H1", [nt(1), nt(3)]), ("H2", [nt(1), nt(3)]), ("H3", [nt(1), nt(2)])):
+        lignes = s.jsonl("hybrides/%s.jsonl" % h)
+        assert [(l["fiche"], l["notation"], l["rang"]) for l in lignes] == [
+            (f, n, i) for f in ("a", "b", "c") for i, n in enumerate(attendu, 1)], h
+        assert all(l["systeme"] == h for l in lignes)
+        comp = s.jsonl("hybrides/%s.textes.jsonl" % h)
+        assert [(c["fiche"], c["etat"], c["nombre_couples"]) for c in comp] == [(f, "complet", 2) for f in "abc"]
+
+
+# ====================================================================== § 1.2 ensemble commun ; univers
+@pytest.mark.parametrize("systeme", SOURCES)
+@pytest.mark.parametrize("etat", ["interrompu", "erreur", "absent"])
+def test_texte_incomplet_dans_un_systeme_exclu_et_compte(tmp_path, systeme, etat):
+    textes = [cle("fr", "a"), cle("fr", "b")]
+    s = Monde(tmp_path, textes, {"L0": {k: [nt(1)] for k in textes}},
+              etats={systeme: {textes[1]: etat}}).construire()
+    assert s.retenus() == [textes[0]]
+    assert [(e["langue"], e["fiche"], e["type_de_texte"]) for e in s.rapport["textes_exclus"]] == [textes[1]]
+    assert {k[:3] for k in s.pool()} == {textes[0]}
+    assert [t["texte"] for t in s.feuilles()] == [texte_factice(textes[0])]
+
+
+def test_tous_complets_aucune_exclusion_et_texte_null_non_compte(tmp_path):
+    """Positif et limite : un type de texte null n'est pas un texte (FORMAT_SORTIE), il n'est pas « exclu »."""
+    textes = [cle("fr", "a", "positif"), cle("fr", "a", "negatif"), cle("en", "a", "indetermine")]
+    s = Monde(tmp_path, textes, {"L0": {k: [nt(1)] for k in textes}}).construire()
+    assert sorted(s.retenus()) == sorted(textes) and s.rapport["textes_exclus"] == []
+
+
+def test_aucun_texte_commun_est_une_erreur_et_non_un_pool_vide_silencieux(tmp_path):
+    textes = [cle("fr", "a")]
+    m = Monde(tmp_path, textes, {"L0": {textes[0]: [nt(1)]}}, etats={"O": {textes[0]: "erreur"}})
+    with pytest.raises(pool.Erreur):
+        m.construire()
+
+
+def test_notation_hors_univers_tout_signalee(tmp_path):
+    """§ 2.7 et FORMAT_SORTIE : une notation hors univers émise par un système est une erreur signalée."""
+    k = cle("fr", "a")
+    m = Monde(tmp_path, [k], {"L0": {k: [nt(1), nt(2)]}}, univers=[nt(1)])
+    with pytest.raises(pool.Erreur):
+        m.construire()
+
+
+# ====================================================================== § 3.2 textes annotés et plafond
+def test_pilote_dix_textes_par_langue(tmp_path):
+    """§ 3.2 : pilote de 10 textes par langue ; moins disponibles (limite) : tous, sans erreur."""
+    textes = [cle("fr", "f%02d" % i) for i in range(14)] + [cle("en", "e%02d" % i) for i in range(4)]
+    s = Monde(tmp_path, textes, {"L0": {k: [nt(1)] for k in textes}}).construire()
+    r = s.retenus()
+    assert sum(k[0] == "fr" for k in r) == 10 and sum(k[0] == "en" for k in r) == 4
+    assert len(set(r)) == 14
+
+
+def _nouveaux(sortie):
+    return sum(not c["reemploi"] for c in sortie.pool().values())
+
+
+def test_plafond_retire_des_textes_jamais_des_profondeurs(tmp_path):
+    """§ 3.2 : sous un plafond, chaque texte gardé a exactement le même pool que sans plafond."""
+    m = monde_l0(tmp_path, fiches=("a", "b", "c", "d"), n=120)
+    libre = m.construire("libre")
+    total = _nouveaux(libre)
+    assert len(libre.retenus()) == 8 and libre.rapport["textes_retires_par_le_plafond"] == []
+    for plafond in (total // 2, total // 4):
+        s = m.construire("p%d" % plafond, plafond=plafond)
+        gardes = set(s.retenus())
+        assert 0 < len(gardes) < 8 and gardes < set(libre.retenus())
+        assert _nouveaux(s) <= plafond
+        assert s.pool() == {k: v for k, v in libre.pool().items() if k[:3] in gardes}
+        assert len(s.rapport["textes_retires_par_le_plafond"]) == 8 - len(gardes)
+
+
+def test_plafond_exactement_atteint_et_un_de_moins(tmp_path):
+    """Limite : au plafond exact rien n'est retiré ; un de moins retire un texte."""
+    m = monde_l0(tmp_path, n=30)
+    total = _nouveaux(m.construire("libre"))
+    assert len(m.construire("exact", plafond=total).retenus()) == 6
+    s = m.construire("moins", plafond=total - 1)
+    assert len(s.retenus()) == 5 and _nouveaux(s) <= total - 1
+
+
+def test_plafond_ne_compte_que_les_nouveaux_couples(tmp_path):
+    """§ 3.2 « 4 000 nouveaux couples » : les réemplois de c5 ne consomment pas le plafond."""
+    textes = [cle("fr", "a"), cle("fr", "b")]
+    codes = [nt(i) for i in range(1, 6)]
+    juges = {k + (n,): ("fausse", None) for k in textes for n in codes[:4]}
+    s = Monde(tmp_path, textes, {"L0": {k: codes for k in textes}}, c5=juges).construire(plafond=2)
+    assert sorted(s.retenus()) == textes
+    assert len(s.pool()) == 10 and _nouveaux(s) == 2
+
+
+def test_nombre_de_textes_fixe_avant_le_tirage(tmp_path):
+    """§ 3.2 : « au-delà, le nombre de textes est réduit AVANT le tirage ». Deux mondes de même structure (mêmes
+    textes, mêmes graine, plafond, nombre de codes et rangs), qui ne diffèrent que par les noms des notations, donc
+    par l'issue des tirages aux rangs > 10, doivent garder les mêmes textes."""
+    retenus = []
+    for prefixe in range(8):
+        m = monde_l0(tmp_path / str(prefixe), fiches=("a", "b", "c", "d"), langues=("fr",), n=200, prefixe=prefixe)
+        # taille attendue d'un pool : 10 + 40 x 0,2 + 150 x 0,05 = 25,5 ; plafond à trois textes attendus
+        retenus.append(tuple(m.construire(plafond=int(3 * 25.5)).retenus()))
+    assert len(set(retenus)) == 1, "textes gardés selon l'issue du tirage : %s" % sorted({len(r) for r in retenus})
+
+
+# ====================================================================== stabilité à l'ajout d'un texte
+def test_ajout_de_textes_ne_change_pas_le_tirage_des_autres(tmp_path):
+    codes = [nt(i) for i in range(1, 201)]
+    avant_textes = [cle("fr", "b"), cle("fr", "d"), cle("en", "b")]
+    apres_textes = [cle("fr", "a"), cle("fr", "c"), cle("en", "a")] + avant_textes
+    avant = Monde(tmp_path / "avant", avant_textes, {"L0": {k: codes for k in avant_textes}}).construire()
+    apres = Monde(tmp_path / "apres", apres_textes, {"L0": {k: codes for k in apres_textes}}).construire()
+    attendu = avant.pool()
+    obtenu = {k: v for k, v in apres.pool().items() if k[:3] in set(avant_textes)}
+    assert set(obtenu) == set(attendu)
+    assert obtenu == attendu          # probabilités, rangs et identifiants compris
+    par_texte = {t["texte"]: t for t in apres.feuilles()}
+    for t in avant.feuilles():
+        assert par_texte[t["texte"]] == t       # ordre des couples et identifiants inchangés
+
+
+# ====================================================================== § 3.1 et § 3.2 réemploi de c5
+def test_couple_juge_en_c5_reemploye_et_absent_des_feuilles(tmp_path):
+    textes = [cle("fr", "a"), cle("en", "a")]
+    codes = [nt(1), nt(2), nt(3)]
+    s = Monde(tmp_path, textes, {"L0": {k: codes for k in textes}},
+              c5={cle("fr", "a") + (nt(1),): ("juste", "trop_generale")},
+              c5_1412={cle("en", "a") + (nt(2),): ("indecidable", None)}).construire()
+    p = s.pool()
+    attendus = {cle("fr", "a") + (nt(1),): ("juste", "trop_generale"),
+                cle("en", "a") + (nt(2),): ("indecidable", None)}
+    for k, c in p.items():
+        assert c["reemploi"] == (k in attendus), k
+        if k in attendus:
+            assert (c["jugement"]["reponse"], c["jugement"]["specificite"]) == attendus[k]
+        else:
+            assert c["jugement"] is None
+    vus = {(t["texte"], c["notation"]) for t in s.feuilles() for c in t["couples"]}
+    assert vus == {(texte_factice(k[:3]), k[3]) for k in p if k not in attendus}
+    cles = {(c["langue"], c["fiche"], c["type_de_texte"], c["notation"]) for c in s.jsonl("cle/cle.jsonl")}
+    assert cles == set(p) - set(attendus)
+
+
+def test_reemploi_exige_la_meme_identite(tmp_path):
+    """Négatif (§ 3.1, § 10) : autre type de texte, autre langue ou autre fiche : pas de réemploi."""
+    textes = [cle("fr", "a", "positif"), cle("fr", "a", "negatif"), cle("en", "a", "positif"), cle("fr", "b")]
+    s = Monde(tmp_path, textes, {"L0": {k: [nt(1)] for k in textes}},
+              c5={cle("fr", "a", "positif") + (nt(1),): ("juste", "adequate")}).construire()
+    assert {k for k, c in s.pool().items() if c["reemploi"]} == {cle("fr", "a", "positif") + (nt(1),)}
+
+
+def test_jugement_c5_d_un_autre_texte_jamais_reemploye(tmp_path):
+    """§ 3.1 « même texte » : si le texte jugé en c5 n'est pas celui du corpus, pas de réemploi silencieux."""
+    k = cle("fr", "a")
+    m = Monde(tmp_path, [k], {"L0": {k: [nt(1)]}}, c5={k + (nt(1),): ("juste", "adequate")},
+              textes_c5_modifies={k: "Un autre texte factice."})
+    try:
+        s = m.construire()
+    except pool.Erreur:
+        return
+    assert not s.pool()[k + (nt(1),)]["reemploi"]
+
+
+def test_reemploi_ne_change_ni_le_tirage_ni_les_probabilites(tmp_path):
+    """§ 3.2 : un jugement c5 ne force ni n'ajoute aucun couple (la probabilité d'inclusion resterait fausse)."""
+    textes = [cle("fr", "a")]
+    codes = [nt(i) for i in range(1, 301)]
+    juges = {textes[0] + (nt(i),): ("fausse", None) for i in range(1, 301, 3)}
+    juges[textes[0] + (nt(900),)] = ("juste", "adequate")          # limite : proposé par aucun système
+    sans = Monde(tmp_path / "s", textes, {"L0": {textes[0]: codes}}).construire()
+    avec = Monde(tmp_path / "a", textes, {"L0": {textes[0]: codes}}, c5=juges).construire()
+    assert {k: c["probabilite_fraction"] for k, c in avec.pool().items()} == \
+           {k: c["probabilite_fraction"] for k, c in sans.pool().items()}
+
+
+def test_texte_entierement_reemploye_absent_des_feuilles(tmp_path):
+    """Limite."""
+    textes = [cle("fr", "a"), cle("fr", "b")]
+    codes = [nt(1), nt(2)]
+    s = Monde(tmp_path, textes, {"L0": {k: codes for k in textes}},
+              c5={textes[0] + (n,): ("fausse", None) for n in codes}).construire()
+    assert [t["texte"] for t in s.feuilles() if t["couples"]] == [texte_factice(textes[1])]
+    assert len(s.pool()) == 4
+
+
+# ====================================================================== § 3.4 feuilles aveugles et clé
+CLES_INTERDITES = {"systeme", "systemes", "rang", "rangs", "rangs_u_k", "score", "scores", "probabilite",
+                   "probabilite_fraction", "tire_par", "o_c", "niveau", "statut", "version", "details", "reemploi",
+                   "jugement", "nombre_systemes"}
+
+
+def _parcourir(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield ("cle", k)
+            yield from _parcourir(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _parcourir(v)
+    else:
+        yield ("valeur", o)
+
+
+def _monde_melange(racine):
+    """Des couples proposés par un, deux, trois ou quatre systèmes, avec vue O-c, hybrides et rangs profonds."""
+    textes = [cle("fr", "a"), cle("fr", "a", "negatif"), cle("en", "b")]
+    codes = [nt(i) for i in range(1, 81)]
+    listes = {"O": {k: codes[5:70] for k in textes}, "L0": {k: codes[:30] for k in textes},
+              "L1a": {k: codes[20:] for k in textes}, "L1b": {k: list(reversed(codes[:60])) for k in textes}}
+    details = {(k, nt(40)): detail_o(True) for k in textes}
+    return Monde(racine, textes, listes, univers_k=codes[::2], details_o=details)
+
+
+def test_feuilles_sans_systeme_rang_score_ni_nombre_de_systemes(tmp_path):
+    s = _monde_melange(tmp_path).construire()
+    feuilles = s.feuilles()
+    assert sum(len(t["couples"]) for t in feuilles) > 30
+    for genre, v in _parcourir(feuilles):
+        if genre == "cle":
+            assert v not in CLES_INTERDITES, v
+        else:
+            assert v is None or isinstance(v, str), "valeur non textuelle dans une feuille : %r" % (v,)
+            assert v is None or not NOMS_DE_SYSTEMES.search(v), v
+    for nom, octets in s.fichiers_des_feuilles().items():
+        assert re.fullmatch(r"feuille_(fr|en)\.jsonl|CONSIGNE\.txt", nom), nom
+        if nom.endswith(".jsonl"):
+            assert not NOMS_DE_SYSTEMES.search(octets.decode("utf-8"))
+
+
+def test_feuilles_identiques_quels_que_soient_systemes_rangs_et_scores(tmp_path):
+    """§ 3.4, non-interférence : mêmes couples (tous de probabilité 1), proposés par des systèmes, en des rangs, avec
+    des scores et en nombre différents : les feuilles sont identiques à l'octet."""
+    textes = [cle("fr", "a"), cle("en", "b")]
+    codes = [nt(i) for i in range(1, 9)]
+    a = Monde(tmp_path / "a", textes, {s: {k: codes for k in textes} for s in SOURCES}, univers_k=codes,
+              details_o={(k, n): detail_o(True) for k in textes for n in codes})
+    b = Monde(tmp_path / "b", textes,
+              {"L0": {k: list(reversed(codes[:5])) for k in textes}, "L1a": {k: codes[5:] for k in textes}},
+              scores={("L0", k, n): float(8 - i) * 7 for k in textes for i, n in enumerate(reversed(codes[:5]))})
+    fa, fb = a.construire().fichiers_des_feuilles(), b.construire().fichiers_des_feuilles()
+    assert fa == fb
+
+
+def test_feuilles_differentes_quand_les_couples_different(tmp_path):
+    """Contrôle négatif du test précédent : il n'est pas vrai par construction."""
+    k = cle("fr", "a")
+    a = Monde(tmp_path / "a", [k], {"L0": {k: [nt(1), nt(2)]}}).construire()
+    b = Monde(tmp_path / "b", [k], {"L0": {k: [nt(1), nt(3)]}}).construire()
+    assert a.fichiers_des_feuilles() != b.fichiers_des_feuilles()
+
+
+def test_identifiants_opaques_et_cle_dans_un_dossier_separe(tmp_path):
+    s = _monde_melange(tmp_path).construire()
+    feuilles = s.feuilles()
+    ids = [c["id"] for t in feuilles for c in t["couples"]]
+    assert len(ids) == len(set(ids))
+    assert len({t["texte_id"] for t in feuilles}) == len(feuilles) == 3
+    for t in feuilles:
+        assert re.fullmatch(r"[0-9a-f]{8,}", t["texte_id"])
+    for i in ids:
+        assert re.fullmatch(r"[0-9a-f]{8,}", i)
+    assert len({len(i) for i in ids}) == 1
+    cles = s.jsonl("cle/cle.jsonl")
+    assert sorted(c["id"] for c in cles) == sorted(ids)
+    assert not os.path.exists(s.chemin("feuilles/cle.jsonl"))
+    # la clé permet le désaveuglement exact
+    par_id = {c["id"]: c for c in cles}
+    for t in feuilles:
+        for c in t["couples"]:
+            k = par_id[c["id"]]
+            assert k["notation"] == c["notation"] and k["texte_id"] == t["texte_id"]
+            assert texte_factice((k["langue"], k["fiche"], k["type_de_texte"])) == t["texte"]
+            assert k["systemes"]
+
+
+def _ordre_dans_la_feuille(libelles, graine, n):
+    k = ("fr", "o", "positif")
+    pools = {k: [{"notation": nt(i), "rangs": {"L0": i}, "rangs_u_k": {}, "o_c": False, "tire_par": ["L0"],
+                  "probabilite": Fraction(1), "reemploi": False,
+                  "id": pool.identifiant_couple(graine, k, nt(i))} for i in range(1, n + 1)]}
+    feuilles, _ = pool.feuilles_et_cle([k], pools, {k: texte_factice(k)}, libelles, graine)
+    return [c["notation"] for c in feuilles["fr"][0]["couples"]]
+
+
+def test_ordre_des_couples_aleatoire(tmp_path):
+    """§ 3.4 « l'ordre des couples d'un texte est aléatoire » : sur 1 000 graines, le couple de rang 1 occupe chacune
+    des cinq places avec la fréquence 1/5 ; l'ordre ne suit ni le rang ni la notation."""
+    m = monde_l0(tmp_path, fiches=("o",), langues=("fr",), n=20)
+    libelles = pool.Libelles(m.iconclass, {"fr"})
+    n = 1000
+    places = [0] * 5
+    for g in range(n):
+        places[_ordre_dans_la_feuille(libelles, GRAINE + g, 5).index(nt(1))] += 1
+    for p in places:
+        proche(p / n, 0.2, n)
+    ordre = _ordre_dans_la_feuille(libelles, GRAINE, 20)
+    assert ordre != sorted(ordre) and ordre != sorted(ordre, reverse=True)
+    assert ordre == _ordre_dans_la_feuille(libelles, GRAINE, 20)                 # à graine : reproductible
+    assert ordre != _ordre_dans_la_feuille(libelles, GRAINE + 1, 20)
+
+
+def test_identifiants_sans_correlation_avec_le_rang():
+    """§ 3.4 : un identifiant ne dit pas le rang (sur 4 000 textes, id(rang 1) < id(rang 11) une fois sur deux)."""
+    n = 4000
+    inf = sum(pool.identifiant_couple(GRAINE, ("fr", str(t), "positif"), nt(1))
+              < pool.identifiant_couple(GRAINE, ("fr", str(t), "positif"), nt(11)) for t in range(n))
+    proche(inf / n, 0.5, n)
+
+
+# ====================================================================== § 3.2 et § 4.1 estimateur
+def _couple(i, langue, rangs, pi, reponse, specificite=None, o_c=False, rangs_u_k=None):
+    return {"langue": langue, "fiche": "f", "type_de_texte": "positif", "notation": nt(i), "rangs": rangs,
+            "rangs_u_k": rangs if rangs_u_k is None else rangs_u_k, "o_c": o_c, "probabilite_fraction": str(pi),
+            "reemploi": False, "jugement": None, "id": "i%d" % i}, (reponse, specificite)
+
+
+def _exemple():
+    """Dix couples ; cinq textes annotés (3 fr, 2 en), dont un sans couple dans chaque langue."""
+    lignes = [
+        _couple(1, "fr", {"L0": 1, "O": 1}, Fraction(1), "juste", "adequate", o_c=True),
+        _couple(2, "fr", {"L0": 2}, Fraction(1), "fausse"),
+        _couple(3, "fr", {"L0": 11}, Fraction(1, 5), "juste", "trop_generale"),
+        _couple(4, "fr", {"L0": 12}, Fraction(1, 5), "fausse"),
+        _couple(5, "fr", {"L0": 51}, Fraction(1, 20), "juste", "adequate"),
+        _couple(6, "fr", {"L0": 13}, Fraction(1, 5), "indecidable"),
+        _couple(7, "en", {"L0": 3}, Fraction(1), "juste", "adequate"),
+        _couple(8, "en", {"L0": 201}, Fraction(1, 100), "fausse"),
+        # proposés au rang 11 par deux systèmes : probabilité d'union 9/25 dans les deux estimations
+        _couple(9, "fr", {"L1a": 11, "L1b": 11}, Fraction(9, 25), "juste", "adequate"),
+        _couple(10, "fr", {"L1a": 1}, Fraction(1), "fausse"),
+    ]
+    couples = [c for c, _ in lignes]
+    jugements = {c["id"]: j for c, j in lignes}
+    textes = [{"langue": "fr"}] * 3 + [{"langue": "en"}] * 2
+    return estimation_pool.joindre(couples, jugements), textes
+
+
+def _ligne(res, systeme, langue, seuil):
+    r = [l for l in res if (l["systeme"], l["langue"], l["seuil"]) == (systeme, langue, seuil)]
+    assert len(r) == 1, (systeme, langue, seuil, len(r))
+    return r[0]
+
+
+# (systeme, langue, seuil, couples jugés, indécidables, textes, codes estimés, justes stricts, justes larges, faux)
+CAS = [
+    ("L0", "globale", 10, 3, 0, 5, 3, 2, 2, 1),
+    ("L0", "globale", 50, 6, 1, 5, 18, 2, 7, 6),
+    ("L0", "globale", 200, 7, 1, 5, 38, 22, 27, 6),
+    ("L0", "globale", 201, 8, 1, 5, 138, 22, 27, 106),
+    ("L0", "fr", 200, 6, 1, 3, 37, 21, 26, 6),
+    ("L0", "en", 201, 2, 0, 2, 101, 1, 1, 100),
+    ("L1a", "globale", 11, 2, 0, 5, Fraction(34, 9), Fraction(25, 9), Fraction(25, 9), 1),
+    ("L1b", "globale", 11, 1, 0, 5, Fraction(25, 9), Fraction(25, 9), Fraction(25, 9), 0),
+    ("O", "globale", 1, 1, 0, 5, 1, 1, 1, 0),
+]
+
+
+@pytest.mark.parametrize("systeme,langue,seuil,couples,indec,textes,codes,stricts,larges,faux", CAS)
+def test_estimateur_horvitz_thompson_a_la_main(systeme, langue, seuil, couples, indec, textes, codes, stricts,
+                                               larges, faux):
+    """§ 3.2 (pondération d'inclusion, ratio) et § 4.1 (`trop_generale` juste en large, faux en strict ;
+    `indecidable` hors du rapport et compté ; grandeurs par 100 textes)."""
+    joints, textes_annotes = _exemple()
+    res = estimation_pool.estimer(joints, textes_annotes, seuils=[1, 10, 11, 50, 200, 201])
+    l = _ligne(res, systeme, langue, seuil)
+    assert (l["couples_juges"], l["indecidables"], l["textes"]) == (couples, indec, textes)
+    assert l["codes_estimes"] == pytest.approx(float(codes))
+    assert l["justes_estimes_stricts"] == pytest.approx(float(stricts))
+    assert l["justes_estimes_larges"] == pytest.approx(float(larges))
+    assert l["justes_stricts_pour_100_textes"] == pytest.approx(float(100 * stricts) / textes)
+    assert l["justes_larges_pour_100_textes"] == pytest.approx(float(100 * larges) / textes)
+    denominateur = larges + faux
+    assert l["precision_large"] == pytest.approx(float(larges / Fraction(denominateur)))
+    assert l["precision_stricte"] == pytest.approx(float(stricts / Fraction(denominateur)))
+
+
+def test_estimateur_vue_o_c_est_un_point():
+    joints, textes = _exemple()
+    res = estimation_pool.estimer(joints, textes)
+    l = _ligne(res, "O-c", "globale", None)
+    assert (l["couples_juges"], l["precision_large"], l["justes_estimes_larges"]) == (1, 1.0, 1.0)
+    vide = _ligne(res, "O-c", "en", None)
+    assert vide["couples_juges"] == 0 and vide["precision_large"] is None and vide["precision_stricte"] is None
+
+
+def test_estimateur_sans_couple_juste_ni_faux():
+    """Limite : rien que des indécidables, ou aucun couple sous le seuil : précision indéfinie, et non 0 ou 1."""
+    c, j = _couple(1, "fr", {"L0": 3}, Fraction(1), "indecidable")
+    joints = estimation_pool.joindre([c], {c["id"]: j})
+    res = estimation_pool.estimer(joints, [{"langue": "fr"}], seuils=[1, 10])
+    for seuil, n in ((1, 0), (10, 1)):
+        l = _ligne(res, "L0", "globale", seuil)
+        assert l["indecidables"] == n and l["precision_large"] is None and l["precision_stricte"] is None
+        assert l["justes_estimes_larges"] == 0
+
+
+def test_estimateur_univers_u_k():
+    """§ 2.7 : dans U-K, les couples hors U-K ne comptent pas ; dans U-tout, ils comptent."""
+    a, ja = _couple(1, "fr", {"L0": 1}, Fraction(1), "juste", "adequate", rangs_u_k={})
+    b, jb = _couple(2, "fr", {"L0": 2}, Fraction(1), "fausse", rangs_u_k={"L0": 1})
+    joints = estimation_pool.joindre([a, b], {a["id"]: ja, b["id"]: jb})
+    textes = [{"langue": "fr"}]
+    tout = _ligne(estimation_pool.estimer(joints, textes, "u_tout", [10]), "L0", "globale", 10)
+    uk = _ligne(estimation_pool.estimer(joints, textes, "u_k", [10]), "L0", "globale", 10)
+    assert (tout["couples_juges"], tout["precision_large"]) == (2, 0.5)
+    assert (uk["couples_juges"], uk["precision_large"]) == (1, 0.0)
+
+
+def test_estimateur_sans_biais_sur_de_nombreux_tirages():
+    """§ 3.2 : sur 250 graines, la moyenne des justes et des faux estimés au rang <= 200 (et au-delà) de chaque
+    système vaut le compte exact de la liste complète (deux listes chevauchantes, probabilités d'union)."""
+    textes = [("fr", "s%d" % i, "positif") for i in range(6)]
+    l0 = [nt(i) for i in range(1, 261)]
+    l1a = [nt(i) for i in range(400, 100, -1)]
+    listes = {"L0": liste(l0), "L1a": liste(l1a)}
+
+    def verite(n):
+        return [("juste", "adequate"), ("juste", "trop_generale"), ("fausse", None), ("indecidable", None)][
+            int(n[2:]) % 4]
+
+    exact = {}
+    for s, codes in (("L0", l0), ("L1a", l1a)):
+        for t in (50, 200, 300):
+            v = [verite(n) for n in codes[:t]]
+            exact[s, t] = (6 * sum(r == "juste" for r, _ in v), 6 * sum(sp == "adequate" for _, sp in v),
+                           6 * sum(r == "fausse" for r, _ in v))
+    mesures = {c: [] for c in exact}
+    for g in range(250):
+        joints = []
+        for k in textes:
+            for c in pool.pool_du_texte(k, listes, set(), GRAINE + g):
+                r, sp = verite(c["notation"])
+                joints.append({"langue": k[0], "rangs": c["rangs"], "rangs_u_k": c["rangs_u_k"], "o_c": False,
+                               "reponse": r, "specificite": sp, "pi": c["probabilite"]})
+        res = estimation_pool.estimer(joints, [{"langue": "fr"}] * 6, seuils=[50, 200, 300])
+        for s, t in exact:
+            l = _ligne(res, s, "globale", t)
+            larges, p = l["justes_estimes_larges"], l["precision_large"]
+            mesures[s, t].append((larges, l["justes_estimes_stricts"], larges * (1 - p) / p))
+    for c, valeurs in mesures.items():
+        for i, attendu in enumerate(exact[c]):
+            serie = [v[i] for v in valeurs]
+            marge = 5 * statistics.stdev(serie) / math.sqrt(len(serie))
+            assert abs(statistics.mean(serie) - attendu) <= marge + 1e-9, (c, i, statistics.mean(serie), attendu,
+                                                                           GRAINE)
+
+
+@pytest.mark.parametrize("jugements", [
+    {},                                                                        # couple sans jugement
+    {"i1": ("juste", "adequate"), "i2": ("fausse", None)},                     # jugement sans couple
+])
+def test_estimateur_refuse_les_jointures_incompletes(jugements):
+    c, _ = _couple(1, "fr", {"L0": 1}, Fraction(1), "juste", "adequate")
+    with pytest.raises(pool.Erreur):
+        estimation_pool.joindre([c], jugements)
+
+
+@pytest.mark.parametrize("objet", [
+    [{"id": "a", "reponse": "peut-etre", "specificite": None}],
+    [{"id": "a", "reponse": "juste", "specificite": None}],
+    [{"id": "a", "reponse": "fausse", "specificite": "adequate"}],
+    [{"id": "a", "reponse": "fausse", "specificite": None}] * 2,
+])
+def test_jugements_mal_formes_refuses(tmp_path, objet):
+    """§ 3.1 : `juste`, `fausse`, `indecidable`, avec la spécificité ; aucun repli."""
+    f = tmp_path / "j.json"
+    f.write_text(json.dumps(objet), encoding="utf-8")
+    with pytest.raises(pool.Erreur):
+        estimation_pool.lire_jugements([str(f)])
+
+
+def test_chaine_complete_en_ligne_de_commande(tmp_path):
+    """pool.py puis estimation_pool.py : la précision rendue est le ratio de Horvitz-Thompson recalculé ici à partir
+    du tableau du § 3.2 (un seul système : L0), réemploi c5 compris ; un texte sans aucun code compte dans les
+    grandeurs « pour 100 textes »."""
+    textes = [cle("fr", "a"), cle("fr", "vide"), cle("en", "a")]
+    codes = [nt(i) for i in range(1, 121)]
+    listes = {"L0": {textes[0]: codes, textes[2]: codes}}
+    juges = {textes[0] + (nt(1),): ("juste", "trop_generale")}
+    m = Monde(tmp_path, textes, listes, c5=juges)
+    sortie = str(tmp_path / "cli")
+    cmd = [sys.executable, os.path.join(CODE, "pool.py"), "--c5", m.c5, "--sortie", sortie, "--textes", m.corpus,
+           "--univers-tout", m.univers, "--univers-k", m.univers_k, "--iconclass", m.iconclass]
+    for s in SOURCES:
+        cmd += ["--" + s, m.systemes[s]]
+    subprocess.run(cmd, check=True, capture_output=True)
+    s = Sortie(sortie, None)
+
+    def juger(notation):
+        return [("juste", "adequate"), ("juste", "trop_generale"), ("fausse", None)][int(notation[2:]) % 3]
+
+    reponses = [dict(zip(("id", "reponse", "specificite"), (c["id"],) + juger(c["notation"])))
+                for t in s.feuilles() for c in t["couples"]]
+    fj = tmp_path / "jugements.jsonl"
+    fj.write_text("".join(json.dumps(r) + "\n" for r in reponses), encoding="utf-8")
+    fr = tmp_path / "res.json"
+    subprocess.run([sys.executable, os.path.join(CODE, "estimation_pool.py"), "--dossier", sortie, "--jugements",
+                    str(fj), "--sortie", str(fr), "--seuils", "10,50,200"], check=True, capture_output=True)
+    res = json.loads(fr.read_text(encoding="utf-8"))["lignes"]
+    for t in (10, 50, 200):
+        stricts = larges = faux = Fraction(0)
+        for k, c in s.pool().items():
+            rang = codes.index(k[3]) + 1
+            if rang > t:
+                continue
+            r, sp = (juges[k] if k in juges else juger(k[3]))
+            w = 1 / p_protocole(rang)
+            larges += w * (r == "juste")
+            stricts += w * (sp == "adequate")
+            faux += w * (r == "fausse")
+        l = _ligne(res, "L0", "globale", t)
+        assert l["textes"] == 3
+        assert l["precision_large"] == pytest.approx(float(larges / (larges + faux)))
+        assert l["precision_stricte"] == pytest.approx(float(stricts / (larges + faux)))
+        assert l["justes_larges_pour_100_textes"] == pytest.approx(float(100 * larges / 3))
