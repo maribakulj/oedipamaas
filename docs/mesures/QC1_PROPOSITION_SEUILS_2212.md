@@ -1,5 +1,8 @@
 # QC-1 : proposition de seuils pour la qualification renforcée des familles (22/12)
 
+**Décision de la propriétaire, 22/12 : jeu B retenu.** Les seuils de la colonne B du § 2 s'appliquent à la qualification
+renforcée, avant toute mesure sur le jeu indépendant.
+
 Objet : fixer, **avant toute mesure sur le jeu indépendant**, les seuils des critères R1 à R9 (R7 retiré) du § 7.2 de
 `BANC_COMPARATIF_CODAGE_LIBRE.md`, en une seule décision. Ce document ne mesure rien : il donne, pour chaque option, ce
 qu'elle garantit, la probabilité qu'une famille la passe selon sa précision vraie, et la charge d'annotation. Les calculs
