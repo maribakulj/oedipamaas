@@ -1,0 +1,157 @@
+# E3, passage source
+# episode : rang 18, notation Iconclass 96A1821
+# version : P. Ovidi Nasonis Metamorphoseon libri XV, rec. et apparatu critico instr. Hugo Magnus (Berlin, Weidmann, 1914)
+# passage : Ovide, Métamorphoses XIV, vers 623-771
+# provenance et licence : ../SOURCES.tsv et ../LICENCES.md
+# date de recuperation : 2026-12-22
+# modifications : vers seuls, sans apparat ni manchettes ; numérotation de la marge de l'édition ; ponctuation, guillemets, crochets [ ] et obèles † de l'édition conservés
+# ---
+14.623	rege sub hoc Pomona fuit, qua nulla Latinas
+14.624	inter hamadryadas coluit sollertius hortos,
+14.625	nec fuit arborei studiosior altera fetus;
+14.626	unde tenet nomen: non silvas illa nec amnes,
+14.627	rus amat et ramos felicia poma ferentes.
+14.628	nec iaculo gravis est, sed adunca dextera falce,
+14.629	qua modo luxuriem premit et spatiantia contra
+14.630	bracchia conpescit, fisso modo cortice lignum
+14.631	inserit et sucos alieno praestat alumno;
+14.632	nec sentire sitim patitur bibulaeque recurvas
+14.633	radicis fibras labentibus inrigat undis:
+14.634	hic amor, hoc studium; Veneris quoque nulla cupido est.
+14.635	vim tamen agrestum metuens pomaria claudit
+14.636	intus et accessus prohibet refugitque viriles.
+14.637	quid non et satyri, saltatibus apta iuventus,
+14.638	fecere et pinu praecincti cornua Panes
+14.639	Silenusque, suis semper iuvenalior annis,
+14.640	quique deus fures vel falce vel inguine terret,
+14.641	ut poterentur ea? sed enim superabat amando
+14.642	hos quoque Vertumnus neque erat felicior illis.
+14.643	o quotiens habitu duri messoris aristas
+14.644	corbe tulit verique fuit messoris imago!
+14.645	tempora saepe gerens faeno religata recenti
+14.646	desectum poterat gramen versasse videri;
+14.647	saepe manu stimulos rigida portabat, ut illum
+14.648	iurasses fessos modo disiunxisse iuvencos.
+14.649	falce data frondator erat vitisque putator;
+14.650	induerat scalas: lecturum poma putares;
+14.651	miles erat gladio, piscator harundine sumpta.
+14.652	denique per multas aditum sibi saepe figuras
+14.653	repperit, ut caperet spectatae gaudia formae.
+14.654	ille etiam picta redimitus tempora mitra,
+14.655	innitens baculo positis per tempora canis
+14.656	adsimulavit anum cultosque intravit in hortos
+14.657	pomaque mirata est ‘tanto’ que ‘potentior!’ inquit
+14.658	paucaque laudatae dedit oscula, qualia numquam
+14.659	vera dedisset anus, glaebaque incurva resedit
+14.660	suspiciens pandos autumni, pondere ramos.
+14.661	Ulmus erat contra speciosa nitentibus uvis:
+14.662	quam socia postquam pariter cum vite probavit,
+14.663	‘at si staret’ ait ‘caelebs sine palmite truncus,
+14.664	nil praeter frondes, quare peteretur, haberet;
+14.665	haec quoque, quae iuncta est, vitis requiescit in illo:
+14.666	si non nupta foret, terrae adclinata iaceret.
+14.667	tu tamen exemplo non tangeris arboris huius
+14.668	concubitusque fugis nec te coniungere curas!
+14.669	atque utinam velles! Helene non pluribus esset
+14.670	sollicitata procis, nec quae Lapitheia movit
+14.671	proelia, nec coniunx † timidi aut audacis Ulixei.
+14.672	nunc quoque, cum fugias averserisque petentes,
+14.673	mille viri cupiunt et semideique deique
+14.674	et quaecumque tenent Albanos numina montes.
+14.675	sed tu, si sapies, si te bene iungere anumque
+14.676	hanc audire voles, quae te plus omnibus illis,
+14.677	plus quam credis, amo, vulgares reice taedas
+14.678	Vertumnumque tori socium tibi selige! pro quo
+14.679	me quoque pignus habes (neque enim sibi notior ille est,
+14.680	quam mihi); nec passim toto vagus errat in orbe:
+14.681	haec loca magna colit; nec, uti pars magna procorum,
+14.682	quam modo vidit, amat: tu primus et ultimus illi
+14.683	ardor eris, solique suos tibi devovet annos.
+14.684	adde, quod est iuvenis, quod naturale decoris
+14.685	munus habet formasque apte fingetur in omnis,
+14.686	et quod erit iussus, iubeas licet omnia, fiet.
+14.687	quid quod amatis idem? quod, quae tibi poma coluntur,
+14.688	primus habet laetaque tenet tua munera dextra?
+14.689	sed neque iam fetus desiderat arbore demptos
+14.690	nec, quas hortus alit, cum sucis mitibus herbas
+14.691	nec quicquam nisi te: miserere ardentis et ipsum,
+14.692	quod petit, ore meo praesentem crede precari
+14.693	ultoresque deos et pectora dura perosam
+14.694	Idalien memoremque time Rhamnusidis iram!
+14.695	quoque magis timeas, (etenim mihi multa vetustas
+14.696	scire dedit) referam tota notissima Cypro
+14.697	facta, quibus flecti facile et mitescere possis.
+14.698	Viderat a veteris generosam sanguine Teucri
+14.699	Iphis Anaxareten humili de stirpe creatus,
+14.700	viderat et totis perceperat ossibus aestum
+14.701	luctatusque diu, postquam ratione furorem
+14.702	vincere non potuit, supplex ad limina venit
+14.703	et modo nutrici miserum confessus amorem,
+14.704	ne sibi dura foret, per spes oravit alumnae,
+14.705	et modo de multis † alicui blandita ministris
+14.706	sollicita petiit propensum voce favorem;
+14.707	saepe ferenda dedit blandis sua verba tabellis,
+14.708	interdum madidas lacrimarum rore coronas
+14.709	postibus intendit posuitque in limine duro
+14.710	molle latus tristisque serae convicia fecit.
+14.711	saevior illa freto surgente cadentibus Haedis,
+14.712	durior et ferro, quod Noricus excoquit ignis,
+14.713	et saxo, quod adhuc vivum radice tenetur,
+14.714	spernit et inridet factisque inmitibus addit
+14.715	verba superba ferox et spe quoque fraudat amantem.
+14.716	non tulit inpatiens longi tormenta doloris
+14.717	Iphis et ante fores haec verba novissima dixit:
+14.718	„Vincis, Anaxarete, neque erunt tibi taedia tandem
+14.719	ulla ferenda mei: laetos molire triumphos
+14.720	et Paeana voca nitidaque incingere lauru!
+14.721	vincis enim, moriorque libens: age, ferrea, gaude!
+14.722	certe aliquid laudare mei cogeris amoris,
+14.723	quo tibi sim gratus, meritumque fatebere nostrum.
+14.724	non tamen ante tui curam fugisse memento
+14.725	quam vitam, geminaque simul mihi luce carendum est.
+14.726	nec tibi fama mei ventura est nuntia leti:
+14.727	ipse ego, ne dubites, adero praesensque videbor,
+14.728	corpore ut exanimi crudelia lumina pascas.
+14.729	si tamen, o superi, mortalia facta videtis,
+14.730	este mei memores (nihil ultra lingua precari
+14.731	sustinet) et longo facite ut narremur in aevo,
+14.732	et, quae dempsistis vitae, date tempora famae!“
+14.733	Dixit et ad postis ornatos saepe coronis
+14.734	umentis oculos et pallida bracchia tollens,
+14.735	cum foribus laquei religaret vincula summis,
+14.736	„haec tibi serta placent, crudelis et inpia?“ dixit
+14.737	inseruitque caput, sed tum quoque versus ad illam,
+14.738	atque onus infelix elisa fauce pependit.
+14.739	icta pedum motu † trepidantem et multa timentem
+14.740	visa dedisse sonum est adapertaque ianua factum
+14.741	prodidit. exclamant famuli frustraque levatum
+14.742	(nam pater occiderat) referunt ad limina matris;
+14.743	accipit illa sinu conplexaque frigida nati
+14.744	membra sui postquam miserarum verba parentum
+14.745	edidit et matrum miserarum facta peregit,
+14.746	funera ducebat mediam lacrimosa per urbem
+14.747	luridaque arsuro portabat membra feretro.
+14.748	Forte viae vicina domus, qua flebilis ibat
+14.749	pompa, fuit, duraeque sonus plangoris ad aures
+14.750	venit Anaxaretae, quam iam deus ultor agebat:
+14.751	mota „tamen videamus“ ait „miserabile funus!“
+14.752	et patulis iniit tectum sublime fenestris;
+14.753	vixque bene inpositum lecto prospexerat Iphin,
+14.754	deriguere oculi, calidusque e corpore sanguis
+14.755	inducto pallore fugit, conataque retro
+14.756	ferre pedes, haesit, conata avertere vultus
+14.757	hoc quoque non potuit, paulatimque occupat artus,
+14.758	quod fuit in duro iam pridem corpore, saxum.
+14.759	neve ea ficta putes, dominae sub imagine signum
+14.760	servat adhuc Salamis: Veneris quoque nomine templum
+14.761	Prospicientis habet. — quorum memor, o mea, lentos
+14.762	pone, precor, fastus et amanti iungere, nymphe.
+14.763	sic tibi nil vernum nascentia frigus adurat
+14.764	poma nec excutiant rapidi florentia venti!’
+14.765	Haec ubi nequiquam formae deus aptus anili
+14.766	edidit, in iuvenem rediit et anilia demit
+14.767	instrumenta sibi talisque apparuit illi,
+14.768	qualis ubi oppositas nitidissima solis imago
+14.769	evicit nubes nullaque obstante reluxit,
+14.770	vimque parat: sed vi non est opus, inque figura
+14.771	capta dei nymphe est et mutua vulnera sensit.

@@ -1,0 +1,81 @@
+# E3, passage source
+# episode : rang 14, notation Iconclass 92C421
+# version : P. Ovidi Nasonis Metamorphoseon libri XV, rec. et apparatu critico instr. Hugo Magnus (Berlin, Weidmann, 1914)
+# passage : Ovide, Métamorphoses X, vers 519-559 et 708-739
+# provenance et licence : ../SOURCES.tsv et ../LICENCES.md
+# date de recuperation : 2026-12-22
+# modifications : vers seuls, sans apparat ni manchettes ; numérotation de la marge de l'édition ; ponctuation, guillemets, crochets [ ] et obèles † de l'édition conservés
+# ---
+10.519	Labitur occulte fallitque volatilis aetas
+10.520	et nihil est annis velocius: ille sorore
+10.521	natus avoque suo, qui conditus arbore nuper,
+10.522	nuper erat genitus, modo formosissimus infans,
+10.523	iam iuvenis, iam vir, iam se formosior ipso est,
+10.524	iam placet et Veneri matrisque ulciscitur ignes.
+10.525	namque pharetratus dum dat puer oscula matri,
+10.526	inscius exstanti destrinxit harundine pectus;
+10.527	laesa manu natum dea reppulit: altius actum
+10.528	vulnus erat specie primoque fefellerat ipsam.
+10.529	capta viri forma non iam Cythereia curat
+10.530	litora, non alto repetit Paphon aequore cinctam
+10.531	piscosamque Gnidon gravidamque Amathunta metallis;
+10.532	abstinet et caelo: caelo praefertur Adonis.
+10.533	hunc tenet, huic comes est adsuetaque semper in umbra
+10.534	indulgere sibi formamque augere colendo
+10.535	per iuga, per silvas dumosaque saxa vagatur
+10.536	fine genu vestem ritu succincta Dianae
+10.537	hortaturque canes tutaeque animalia praedae,
+10.538	aut pronos lepores aut celsum in cornua cervum,
+10.539	aut agitat dammas; a fortibus abstinet apris,
+10.540	raptoresque lupos armatasque unguibus ursos
+10.541	vitat et armenti saturatos caede leones.
+10.542	te quoque, ut hos timeas, siquid prodesse monendo
+10.543	posset, Adoni, monet, „fortis“ que „fugacibus esto“
+10.544	inquit, „in audaces non est audacia tuta.
+10.545	parce meo, iuvenis, temerarius esse periclo,
+10.546	neve feras, quibus arma dedit natura, lacesse,
+10.547	stet mihi ne magno tua gloria! non movet aetas
+10.548	nec facies nec quae Venerem movere, leones
+10.549	saetigerosque sues oculosque animosque ferarum.
+10.550	fulmen habent acres in aduncis dentibus apri,
+10.551	impetus est fulvis et vasta leonibus ira,
+10.552	invisumque mihi genus est.“ quae causa, roganti
+10.553	„dicam“, ait „et veteris monstrum mirabile culpae.
+10.554	sed labor insolitus iam me lassavit, et ecce,
+10.555	opportuna sua blanditur populus umbra,
+10.556	datque torum caespes; libet hac requiescere tecum“
+10.557	(et requievit) „humo“ pressitque et gramen et ipsum
+10.558	inque sinu iuvenis posita cervice reclinis
+10.559	sic ait ac mediis interserit oscula verbis:
+10.708	Illa quidem monuit iunctisque per aera cygnis
+10.709	carpit iter, sed stat monitis contraria virtus.
+10.710	Forte suem latebris vestigia certa secuti
+10.711	excivere canes, silvisque exire parantem
+10.712	fixerat obliquo iuvenis Cinyreius ictu.
+10.713	protinus excussit pando venabula rostro
+10.714	sanguine tincta suo trepidumque et tuta petentem
+10.715	trux aper insequitur totosque sub inguine dentes
+10.716	abdidit et fulva moribundum stravit harena.
+10.717	Vecta levi curru medias Cytherea per auras
+10.718	Cypron olorinis nondum pervenerat alis:
+10.719	agnovit longe gemitum morientis et albas
+10.720	flexit aves illuc, utque aethere vidit ab alto
+10.721	exanimem inque suo iactantem sanguine corpus,
+10.722	desiluit pariterque sinum pariterque capillos
+10.723	rupit et indignis percussit pectora palmis
+10.724	questaque cum fatis „et non tamen omnia vestri
+10.725	iuris erunt“ dixit, „luctus monimenta manebunt
+10.726	semper, Adoni, mei, repetitaque mortis imago
+10.727	annua plangoris peraget simulamina nostri;
+10.728	at cruor in florem mutabitur. an tibi quondam
+10.729	femineos artus in olentes vertere mentas,
+10.730	Persephone, licuit: nobis Cinyreius heros
+10.731	invidiae mutatus erit?“ — sic fata cruorem
+10.732	nectare odorato sparsit; qui tactus ab illo
+10.733	intumuit sic, ut fulvo perlucida caeno
+10.734	surgere bulla solet, nec plena longior hora
+10.735	facta mora est, cum flos de sanguine concolor ortus,
+10.736	qualem, quae lento celant sub cortice granum,
+10.737	punica ferre solent; brevis est tamen usus in illo;
+10.738	namque male haerentem et nimia levitate caducum
+10.739	excutiunt idem, qui praestant nomina, venti.’

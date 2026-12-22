@@ -1,0 +1,93 @@
+# E3, passage source
+# episode : rang 15, notation Iconclass 97CC6
+# version : P. Ovidi Nasonis Metamorphoseon libri XV, rec. et apparatu critico instr. Hugo Magnus (Berlin, Weidmann, 1914)
+# passage : Ovide, Métamorphoses I, vers 583-667
+# provenance et licence : ../SOURCES.tsv et ../LICENCES.md
+# date de recuperation : 2026-12-22
+# modifications : vers seuls, sans apparat ni manchettes ; numérotation de la marge de l'édition ; ponctuation, guillemets, crochets [ ] et obèles † de l'édition conservés
+# ---
+1.583	Inachus unus abest, imoque reconditus antro
+1.584	fletibus auget aquas natamque miserrimus Io
+1.585	luget ut amissam: nescit, vitane fruatur,
+1.586	an sit apud manes; sed quam non invenit usquam,
+1.587	esse putat nusquam atque animo peiora veretur.
+1.588	viderat a patrio redeuntem Iuppiter illam
+1.589	flumine et ‘o virgo Iove digna tuoque beatum
+1.590	nescio quem factura toro, pete’ dixerat ‘umbras
+1.591	altorum nemorum’ (et nemorum monstraverat umbras),
+1.592	‘dum calet et medio sol est altissimus orbe.
+1.593	quodsi sola times latebras intrare ferarum,
+1.594	praeside tuta deo nemorum secreta subibis,
+1.595	nec de plebe deo, sed qui caelestia magna
+1.596	sceptra manu teneo, sed qui vaga fulmina mitto.
+1.597	ne fuge me!’ — fugiebat enim. iam pascua Lernae
+1.598	consitaque arboribus Lyrcea reliquerat arva,
+1.599	cum deus inducta latas caligine terras
+1.600	occuluit tenuitque fugam rapuitque pudorem.
+1.601	Interea medios Iuno despexit in agros,
+1.602	et noctis faciem nebulas fecisse volucres
+1.603	sub nitido mirata die, non fluminis illas
+1.604	esse nec umenti sensit tellure remitti;
+1.605	atque suus coniunx ubi sit circumspicit, ut quae
+1.606	deprensi totiens iam nosset furta mariti.
+1.607	quem postquam caelo non repperit, ‘aut ego fallor,
+1.608	aut ego laedor’ ait, delapsaque ab aethere summo
+1.609	constitit in terris nebulasque recedere iussit.
+1.610	coniugis adventum praesenserat inque nitentem
+1.611	Inachidos vultus mutaverat ille iuvencam
+1.612	(bos quoque formosa est): speciem Saturnia vaccae,
+1.613	quamquam invita, probat, nec non et cuius et unde
+1.614	quove sit armento, veri quasi nescia quaerit.
+1.615	Iuppiter e terra genitam mentitur, ut auctor
+1.616	desinat inquiri. petit hanc Saturnia munus.
+1.617	quid faciat? crudele suos addicere amores,
+1.618	non dare suspectum est. pudor est qui suadeat illinc,
+1.619	hinc dissuadet amor. victus pudor esset amore;
+1.620	sed leve si munus sociae generisque torique
+1.621	vacca negaretur, poterat non vacca videri.
+1.622	paelice donata non protinus exuit omnem
+1.623	diva metum timuitque Iovem et fuit anxia furti,
+1.624	donec Arestoridae servandam tradidit Argo.
+1.625	Centum luminibus cinctum caput Argus habebat:
+1.626	inde suis vicibus capiebant bina quietem,
+1.627	cetera servabant atque in statione manebant.
+1.628	constiterat quocumque modo, spectabat ad Io:
+1.629	ante oculos Io, quamvis aversus, habebat.
+1.630	luce sinit pasci; cum sol tellure sub alta est,
+1.631	claudit et indigno circumdat vincula collo.
+1.632	frondibus arboreis et amara pascitur herba,
+1.633	proque toro terrae non semper gramen habenti
+1.634	incubat infelix limosaque flumina potat.
+1.635	illa etiam supplex Argo cum bracchia vellet
+1.636	tendere, non habuit, quae bracchia tenderet Argo,
+1.637	et conata queri mugitus edidit ore
+1.638	pertimuitque sonos propriaque exterrita voce est.
+1.639	Venit et ad ripas, ubi ludere saepe solebat,
+1.640	Inachidas ripas, novaque ut conspexit in unda
+1.641	cornua, pertimuit seque exsternata refugit.
+1.642	Naïdes ignorant, ignorat et Inachus ipse,
+1.643	quae sit; at illa patrem sequitur sequiturque sorores
+1.644	et patitur tangi seque admirantibus offert.
+1.645	decerptas senior porrexerat Inachus herbas:
+1.646	illa manus lambit patriisque dat oscula palmis
+1.647	nec retinet lacrimas et, si modo verba sequantur,
+1.648	oret opem nomenque suum casusque loquatur.
+1.649	littera pro verbis, quam pes in pulvere duxit,
+1.650	corporis indicium mutati triste peregit.
+1.651	‘me miserum!’ exclamat pater Inachus, inque gementis
+1.652	cornibus et niveae pendens cervice iuvencae
+1.653	‘me miserum!’ ingeminat, ‘tune es quaesita per omnes,
+1.654	nata, mihi terras? tu non inventa reperta
+1.655	luctus eras levior. retices nec mutua nostris
+1.656	dicta refers, alto tantum suspiria ducis
+1.657	pectore, quodque unum potes, ad mea verba remugis.
+1.658	at tibi ego ignarus thalamos taedasque parabam,
+1.659	spesque fuit generi mihi prima, secunda nepotum.
+1.660	de grege nunc tibi vir et de grege natus habendus.
+1.661	nec finire licet tantos mihi morte dolores,
+1.662	sed nocet esse deum, praeclusaque ianua leti
+1.663	aeternum nostros luctus extendit in aevum.’
+1.664	talia maerentem stellatus submovet Argus
+1.665	ereptamque patri diversa in pascua natam
+1.666	abstrahit. ipse procul montis sublime cacumen
+1.667	occupat, unde sedens partes speculatur in omnes.

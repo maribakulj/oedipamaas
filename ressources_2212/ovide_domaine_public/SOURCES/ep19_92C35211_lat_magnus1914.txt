@@ -1,0 +1,103 @@
+# E3, passage source
+# episode : rang 19, notation Iconclass 92C35211
+# version : P. Ovidi Nasonis Metamorphoseon libri XV, rec. et apparatu critico instr. Hugo Magnus (Berlin, Weidmann, 1914)
+# passage : Ovide, Métamorphoses II, vers 401-495
+# provenance et licence : ../SOURCES.tsv et ../LICENCES.md
+# date de recuperation : 2026-12-22
+# modifications : vers seuls, sans apparat ni manchettes ; numérotation de la marge de l'édition ; ponctuation, guillemets, crochets [ ] et obèles † de l'édition conservés
+# ---
+2.401	At pater omnipotens ingentia moenia caeli
+2.402	circuit et, ne quid labefactum viribus ignis
+2.403	corruat, explorat. quae postquam firma suique
+2.404	roboris esse videt, terras hominumque labores
+2.405	perspicit. Arcadiae tamen est inpensior illi
+2.406	cura suae: fontesque et nondum audentia labi
+2.407	flumina restituit, dat terrae gramina, frondes
+2.408	arboribus laesasque iubet revirescere silvas.
+2.409	dum redit itque frequens, in virgine Nonacrina
+2.410	haesit, et accepti caluere sub ossibus ignes.
+2.411	non erat huius opus lanam mollire trahendo
+2.412	nec positu variare comas; ubi fibula vestem,
+2.413	vitta coercuerat neglectos alba capillos
+2.414	et modo leve manu iaculum, modo sumpserat arcum,
+2.415	miles erat Phoebes; nec Maenalon attigit ulla
+2.416	gratior hac Triviae; sed nulla potentia longa est.
+2.417	Ulterius medio spatium sol altus habebat,
+2.418	cum subit illa nemus, quod nulla ceciderat aetas.
+2.419	exuit hic umero pharetram lentosque retendit
+2.420	arcus, inque solo, quod texerat herba, iacebat
+2.421	et pictam posita pharetram cervice premebat.
+2.422	Iuppiter ut vidit fessam et custode vacantem,
+2.423	‘hoc certe furtum coniunx mea nesciet’ inquit,
+2.424	‘aut si rescierit, sunt, o sunt iurgia tanti!’
+2.425	protinus induitur faciem cultumque Dianae
+2.426	atque ait: ‘o comitum, virgo, pars una mearum,
+2.427	in quibus es venata iugis?’ de caespite virgo
+2.428	se levat et ‘salve numen, me iudice’, dixit
+2.429	‘audiat ipse licet, maius Iove!’ ridet et audit
+2.430	et sibi praeferri se gaudet et oscula iungit
+2.431	nec moderata satis nec sic a virgine danda.
+2.432	qua venata foret silva narrare parantem
+2.433	inpedit amplexu nec se sine crimine prodit.
+2.434	illa quidem contra, quantum modo femina posset,
+2.435	(adspiceres utinam, Saturnia: mitior esses!)
+2.436	illa quidem pugnat: sed quem superare puella,
+2.437	quisve Iovem poterat? — superum petit aethera victor
+2.438	Iuppiter, huic odio nemus est et conscia silva.
+2.439	unde pedem referens paene est oblita pharetram
+2.440	tollere cum telis et quem suspenderat arcum.
+2.441	Ecce, suo comitata choro Dictyna per altum
+2.442	Maenalon ingrediens et caede superba ferarum
+2.443	adspicit hanc visamque vocat: clamata refugit,
+2.444	et timuit primo, ne Iuppiter esset in illa.
+2.445	sed postquam pariter nymphas incedere vidit,
+2.446	sensit abesse dolos numerumque accessit ad harum.
+2.447	heu quam difficile est crimen non prodere vultu!
+2.448	vix oculos attollit humo nec, ut ante solebat,
+2.449	iuncta deae lateri, nec toto est agmine prima,
+2.450	sed silet et laesi dat signa rubore pudoris;
+2.451	et, nisi quod virgo est, poterat sentire Diana
+2.452	mille notis culpam; nymphae sensisse feruntur.
+2.453	orbe resurgebant lunaria cornua nono,
+2.454	cum dea, venatu fraternis languida flammis,
+2.455	nacta nemus gelidum, de quo cum murmure labens
+2.456	ibat et attritas versabat rivus harenas.
+2.457	ut loca laudavit, summas pede contigit undas;
+2.458	his quoque laudatis ‘procul est’ ait ‘arbiter omnis;
+2.459	nuda superfusis tingamus corpora lymphis.’
+2.460	Parrhasis erubuit. cunctae velamina ponunt:
+2.461	una moras quaerit: dubitanti vestis adempta est,
+2.462	qua posita nudo patuit cum corpore crimen.
+2.463	attonitae manibusque uterum celare volenti
+2.464	‘i procul hinc’ dixit ‘nec sacros pollue fontis’
+2.465	Cynthia deque suo iussit secedere coetu.
+2.466	Senserat hoc olim magni matrona Tonantis
+2.467	distuleratque graves in idonea tempora poenas.
+2.468	causa morae nulla est, et iam puer Arcas (id ipsum
+2.469	indoluit Iuno) fuerat de paelice natus.
+2.470	quo simul obvertit saevam cum lumine mentem,
+2.471	‘scilicet hoc etiam restabat, adultera’ dixit,
+2.472	‘ut fecunda fores, fieretque iniuria partu
+2.473	nota, Iovisque mei testatum dedecus esset.
+2.474	haud inpune feres: adimam tibi namque figuram,
+2.475	qua tibi, quaque places nostro, inportuna, marito.’
+2.476	Dixit et adversam prensis a fronte capillis
+2.477	stravit humi pronam. tendebat bracchia supplex:
+2.478	bracchia coeperunt nigris horrescere villis
+2.479	curvarique manus et aduncos crescere in unguis
+2.480	officioque pedum fungi laudataque quondam
+2.481	ora Iovi lato fieri deformia rictu.
+2.482	neve preces animos et verba precantia flectant,
+2.483	posse loqui eripitur; vox iracunda minaxque
+2.484	plenaque terroris rauco de gutture fertur.
+2.485	mens antiqua manet (facta quoque mansit in ursa),
+2.486	adsiduoque suos gemitu testata dolores
+2.487	qualescumque manus ad caelum et sidera tollit
+2.488	ingratumque Iovem, nequeat cum dicere, sentit.
+2.489	a! quotiens sola non ausa quiescere silva
+2.490	ante domum quondamque suis erravit in agris!
+2.491	a! quotiens per saxa canum latratibus acta est
+2.492	venatrixque metu venantum territa fugit!
+2.493	saepe feris latuit visis oblita, quid esset,
+2.494	ursaque conspectos in montibus horruit ursos
+2.495	pertimuitque lupos, quamvis pater esset in illis.

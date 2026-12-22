@@ -1,0 +1,183 @@
+# E3, passage source
+# episode : rang 13, notation Iconclass 94N32
+# version : P. Ovidi Nasonis Metamorphoseon libri XV, rec. et apparatu critico instr. Hugo Magnus (Berlin, Weidmann, 1914)
+# passage : Ovide, Métamorphoses VIII, vers 270-444
+# provenance et licence : ../SOURCES.tsv et ../LICENCES.md
+# date de recuperation : 2026-12-22
+# modifications : vers seuls, sans apparat ni manchettes ; numérotation de la marge de l'édition ; ponctuation, guillemets, crochets [ ] et obèles † de l'édition conservés
+# ---
+8.270	huius opem Calydon, quamvis Meleagron haberet,
+8.271	sollicita supplex petiit prece: causa petendi
+8.272	sus erat, infestae famulus vindexque Dianae.
+8.273	Oenea namque ferunt pleni successibus anni
+8.274	primitias frugum Cereri, sua vina Lyaeo,
+8.275	Palladios flavae latices libasse Minervae.
+8.276	coeptus ab agricolis superos pervenit ad omnes
+8.277	ambitiosus honor; solas sine ture relictas
+8.278	praeteritas cessasse ferunt Latoidos aras.
+8.279	tangit et ira deos. ‘at non inpune feremus,
+8.280	quaeque inhonoratae, non et dicemur inultae’
+8.281	inquit, et Oenios ultorem spreta per agros
+8.282	misit aprum, quanto maiores herbida tauros
+8.283	non habet Epiros, sed habent Sicula arva minores.
+8.284	sanguine et igne micant oculi, riget horrida cervix,
+8.285	et saetae similes rigidis hastilibus horrent.
+8.286	[stantque velut vallum, velut alta hastilia saetae]
+8.287	fervida cum rauco latos stridore per armos
+8.288	spuma fluit, dentes aequantur dentibus Indis,
+8.289	fulmen ab ore venit, frondes adflatibus ardent.
+8.290	is modo crescentes segetes proculcat in herba,
+8.291	nunc matura metit fleturi vota coloni
+8.292	et Cererem in spicis intercipit. area frustra
+8.293	et frustra exspectant promissas horrea messes.
+8.294	sternuntur gravidi longo cum palmite fetus
+8.295	bacaque cum ramis semper frondentis olivae.
+8.296	saevit et in pecudes: non has pastorve canisve,
+8.297	non armenta truces possunt defendere tauri.
+8.298	Diffugiunt populi nec se nisi moenibus urbis
+8.299	esse putant tutos, donec Meleagros et una
+8.300	lecta manus iuvenum coiere cupidine laudis:
+8.301	Tyndaridae gemini, spectandus caestibus alter,
+8.302	alter equo, primaeque ratis molitor Iason
+8.303	et cum Pirithoo, felix concordia, Theseus
+8.304	et duo Thestiadae prolesque Aphareia, Lynceus
+8.305	et velox Idas, et iam non femina Caeneus
+8.306	Leucippusque ferox iaculoque insignis Acastus
+8.307	Hippothousque Dryasque et cretus Amyntore Phoenix
+8.308	Actoridaeque pares et missus ab Elide Phyleus.
+8.309	nec Telamon aberat magnique creator Achillis
+8.310	cumque Pheretiade et Hyanteo Iolao
+8.311	inpiger Eurytion et cursu invictus Echion
+8.312	Naryciusque Lelex Panopeusque Hyleusque feroxque
+8.313	Hippasus et primis etiamnum Nestor in annis,
+8.314	et quos Hippocoon antiquis misit Amyclis,
+8.315	Penelopaeque socer cum Parrhasio Ancaeo
+8.316	Ampycidesque sagax et adhuc a coniuge tutus
+8.317	Oeclides nemorisque decus Tegeaea Lycaei:
+8.318	rasilis huic summam mordebat fibula vestem,
+8.319	crinis erat simplex, nodum conlectus in unum;
+8.320	ex umero pendens resonabat eburnea laevo
+8.321	telorum custos, arcum quoque laeva tenebat;
+8.322	talis erat cultu, facies, quam dicere vere
+8.323	virgineam in puero, puerilem in virgine possis.
+8.324	hanc pariter vidit, pariter Calydonius heros
+8.325	optavit renuente deo flammasque latentes
+8.326	hausit et ‘o felix, siquem dignabitur’ inquit
+8.327	‘ista virum!’ nec plura sinit tempusque pudorque
+8.328	dicere: maius opus magni certaminis urget.
+8.329	Silva frequens trabibus, quam nulla ceciderat aetas,
+8.330	incipit a plano devexaque prospicit arva:
+8.331	quo postquam venere viri, pars retia tendunt,
+8.332	vincula pars adimunt canibus, pars pressa sequuntur
+8.333	signa pedum cupiuntque suum reperire periclum.
+8.334	concava vallis erat, quo se demittere rivi
+8.335	adsuerant pluvialis aquae: tenet ima lacunae
+8.336	lenta salix ulvaeque leves iuncique palustres
+8.337	viminaque et longa parvae sub harundine cannae.
+8.338	hinc aper excitus medios violentus in hostes
+8.339	fertur ut excussis elisi nubibus ignes.
+8.340	sternitur incursu nemus et propulsa fragorem
+8.341	silva dat. exclamant iuvenes praetentaque forti
+8.342	tela tenent dextra lato vibrantia ferro.
+8.343	ille ruit spargitque canes, ut quisque furenti
+8.344	obstat, et obliquo latrantes dissipat ictu.
+8.345	Cuspis Echionio primum contorta lacerto
+8.346	vana fuit truncoque dedit leve vulnus acerno;
+8.347	proxima, si nimiis mittentis viribus usa
+8.348	non foret, in tergo visa est haesura petito:
+8.349	longius it; auctor teli Pagasaeus Iason.
+8.350	‘Phoebe’, ait Ampycides, ‘si te coluique coloque,
+8.351	da mihi quod petitur certo contingere telo!’
+8.352	qua potuit, precibus deus adnuit: ictus ab illo est,
+8.353	sed sine vulnere, aper; ferrum Diana volanti
+8.354	abstulerat iaculo: lignum sine acumine venit.
+8.355	Ira feri mota est, nec fulmine lenius arsit:
+8.356	emicat ex oculis, spirat quoque pectore flamma,
+8.357	utque volat moles adducto concita nervo,
+8.358	cum petit aut muros aut plenas milite turres,
+8.359	in iuvenes certo sic impete vulnificus sus
+8.360	fertur et Hippalmon Pelagonaque, dextra tuentes
+8.361	cornua, prosternit; socii rapuere iacentes.
+8.362	at non letiferos effugit Enaesimus ictus,
+8.363	Hippocoonte satus: trepidantem et terga parantem
+8.364	vertere succiso liquerunt poplite nervi.
+8.365	Forsitan et Pylius citra Troiana perisset
+8.366	tempora, sed sumpto posita conamine ab hasta
+8.367	arboris insiluit, quae stabat proxima, ramis
+8.368	despexitque loco tutus, quem fugerat hostem.
+8.369	Dentibus ille ferox in querno stipite tritis
+8.370	inminet exitio fidensque recentibus armis
+8.371	Eurytidae magni rostro femur hausit adunco.
+8.372	At gemini, nondum caelestia sidera, fratres,
+8.373	ambo conspicui, nive candidioribus ambo
+8.374	vectabantur equis, ambo vibrata per auras
+8.375	hastarum tremulo quatiebant spicula motu.
+8.376	vulnera fecissent, nisi saetiger inter opacas
+8.377	nec iaculis isset nec equo loca pervia silvas.
+8.378	persequitur Telamon studioque incautus eundi
+8.379	pronus ab arborea cecidit radice retentus.
+8.380	Dum levat hunc Peleus, celerem Tegeaea sagittam
+8.381	inposuit nervo sinuatoque expulit arcu:
+8.382	fixa sub aure feri summum destrinxit harundo
+8.383	corpus et exiguo rubefecit sanguine saetas;
+8.384	nec tamen illa sui successu laetior ictus
+8.385	quam Meleagros erat: primus vidisse putatur
+8.386	et primus sociis visum ostendisse cruorem
+8.387	et ‘meritum’ dixisse ‘feres virtutis honorem’.
+8.388	erubuere viri seque exhortantur et addunt
+8.389	cum clamore animos iaciuntque sine ordine tela:
+8.390	turba nocet iactis et, quos petit, inpedit ictus.
+8.391	Ecce furens contra sua fata bipennifer Arcas
+8.392	‘discite, femineis quid tela virilia praestent,
+8.393	o iuvenes, operique meo concedite!’ dixit:
+8.394	‘ipsa suis licet hunc Latonia protegat armis,
+8.395	invita tamen hunc perimet mea dextra Diana.’
+8.396	talia magniloquo tumidus memoraverat ore
+8.397	ancipitemque manu tollens utraque securim
+8.398	institerat digitis primos suspensus in artus.
+8.399	occupat audentem quaque est via proxima leto,
+8.400	summa ferus geminos direxit ad inguina dentes.
+8.401	concidit Ancaeus, glomerataque sanguine multo
+8.402	viscera lapsa fluunt; madefacta est terra cruore.
+8.403	Ibat in adversum proles Ixionis hostem
+8.404	Pirithous valida quatiens venabula dextra;
+8.405	cui ‘procul’ Aegides ‘o me mihi carior’ inquit
+8.406	‘pars animae consiste meae! licet eminus esse
+8.407	fortibus: Ancaeo nocuit temeraria virtus.’
+8.408	dixit et aerata torsit grave cuspide cornum;
+8.409	cui bene librato, votoque potente futuro,
+8.410	obstitit abscisa frondosus ab arbore ramus.
+8.411	Misit et Aesonides iaculum: quod casus ab illo
+8.412	vertit in inmeriti fatum latrantis et inter
+8.413	ilia coniectum tellure per ilia fixum est.
+8.414	At manus Oenidae variat, missisque duabus
+8.415	hasta prior terra, medio stetit altera tergo.
+8.416	nec mora, dum saevit, dum corpora versat in orbem
+8.417	stridentemque novo spumam cum sanguine fundit,
+8.418	vulneris auctor adest hostemque inritat ad iram
+8.419	splendidaque adversos venabula condit in armos.
+8.420	Gaudia testantur socii clamore secundo
+8.421	victricemque petunt dextrae coniungere dextram
+8.422	inmanemque ferum multa tellure iacentem
+8.423	mirantes spectant neque adhuc contingere tutum
+8.424	esse putant, sed tela tamen sua quisque cruentat.
+8.425	ipse pede inposito caput exitiabile pressit
+8.426	atque ita ‘sume mei spolium, Nonacria, iuris’,
+8.427	dixit ‘et in partem veniat mea gloria tecum!’
+8.428	protinus exuvias rigidis horrentia saetis
+8.429	terga dat et magnis insignia dentibus ora.
+8.430	illi laetitiae est cum munere muneris auctor;
+8.431	invidere alii, totoque erat agmine murmur.
+8.432	e quibus ingenti tendentes bracchia voce
+8.433	‘pone age nec titulos intercipe, femina, nostros’,
+8.434	Thestiadae clamant, ‘nec te fiducia formae
+8.435	decipiat, ne sit longe tibi captus amore
+8.436	auctor!’ et huic adimunt munus, ius muneris illi.
+8.437	Non tulit et tumida frendens Mavortius ira
+8.438	‘discite, raptores alieni’ dixit ‘honoris,
+8.439	facta minis quantum distent!’ hausitque nefando
+8.440	pectora Plexippi nil tale timentia ferro.
+8.441	Toxea, quid faciat dubium pariterque volentem
+8.442	ulcisci fratrem fraternaque fata timentem,
+8.443	haud patitur dubitare diu calidumque priori
+8.444	caede recalfecit consorti sanguine telum.

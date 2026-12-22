@@ -1,0 +1,110 @@
+# E3, passage source
+# episode : rang 20, notation Iconclass 94P21
+# version : P. Ovidi Nasonis Metamorphoseon libri XV, rec. et apparatu critico instr. Hugo Magnus (Berlin, Weidmann, 1914)
+# passage : Ovide, Métamorphoses IV, vers 663-764
+# provenance et licence : ../SOURCES.tsv et ../LICENCES.md
+# date de recuperation : 2026-12-22
+# modifications : vers seuls, sans apparat ni manchettes ; numérotation de la marge de l'édition ; ponctuation, guillemets, crochets [ ] et obèles † de l'édition conservés
+# ---
+4.663	Clauserat Hippotades aeterno carcere ventos,
+4.664	admonitorque operum caelo clarissimus alto
+4.665	Lucifer ortus erat: pennis ligat ille resumptis
+4.666	parte ab utraque pedes teloque accingitur unco
+4.667	et liquidum motis talaribus aera findit.
+4.668	gentibus innumeris circumque infraque relictis
+4.669	Aethiopum populos Cepheaque conspicit arva.
+4.670	illic inmeritam maternae pendere linguae
+4.671	Andromedan poenas iniustus iusserat Ammon.
+4.672	quam simul ad duras religatam bracchia cautes
+4.673	vidit Abantiades (nisi quod levis aura capillos
+4.674	moverat et tepido manabant lumina fletu,
+4.675	marmoreum ratus esset opus), trahit inscius ignes
+4.676	et stupet et visae correptus imagine formae
+4.677	paene suas quatere est oblitus in aere pennas.
+4.678	ut stetit, ‘o’ dixit ‘non istis digna catenis,
+4.679	sed quibus inter se cupidi iunguntur amantes,
+4.680	pande requirenti nomen terraeque tuumque,
+4.681	et cur vincla geras!’ primo silet illa nec audet
+4.682	appellare virum virgo manibusque modestos
+4.683	celasset vultus, si non religata fuisset;
+4.684	lumina, quod potuit, lacrimis inplevit obortis.
+4.685	saepius instanti, sua ne delicta fateri
+4.686	nolle videretur, nomen terraeque suumque,
+4.687	quantaque maternae fuerit fiducia formae,
+4.688	indicat; et nondum memoratis omnibus unda
+4.689	insonuit, veniensque inmenso belua ponto
+4.690	inminet et latum sub pectore possidet aequor.
+4.691	Conclamat virgo; genitor lugubris et una
+4.692	mater adest, ambo miseri, sed iustius illa,
+4.693	nec secum auxilium, sed dignos tempore fletus
+4.694	plangoremque ferunt vinctoque in corpore adhaerent,
+4.695	cum sic hospes ait: ‘lacrimarum longa manere
+4.696	tempora vos poterunt: ad opem brevis hora ferendam est.
+4.697	hanc ego si peterem Perseus Iove natus et illa,
+4.698	quam clausam inplevit fecundo Iuppiter auro,
+4.699	Gorgonis anguicomae Perseus superator et alis
+4.700	aetherias ausus iactatis ire per auras,
+4.701	praeferrer cunctis certe gener; addere tantis
+4.702	dotibus et meritum, faveant modo numina, tempto:
+4.703	ut mea sit servata mea virtute, paciscor’.
+4.704	accipiunt legem (quis enim dubitaret?) et orant
+4.705	promittuntque super regnum dotale parentes.
+4.706	Ecce velut navis praefixo concita rostro
+4.707	sulcat aquas iuvenum sudantibus acta lacertis,
+4.708	sic fera dimotis inpulsu pectoris undis
+4.709	tantum aberat scopulis, quantum Balearica torto
+4.710	funda potest plumbo medii transmittere caeli,
+4.711	cum subito iuvenis pedibus tellure repulsa
+4.712	arduus in nubes abiit. ut in aequore summo
+4.713	umbra viri visa est, visa fera saevit in umbra;
+4.714	utque Iovis praepes, vacuo cum vidit in arvo
+4.715	praebentem Phoebo liventia terga draconem,
+4.716	occupat aversum, neu saeva retorqueat ora,
+4.717	squamigeris avidos figit cervicibus ungues,
+4.718	sic celeri missus praeceps per inane volatu
+4.719	terga ferae pressit dextroque frementis in armo
+4.720	Inachides ferrum curvo tenus abdidit hamo.
+4.721	vulnere laesa gravi modo se sublimis in auras
+4.722	attollit, modo subdit aquis, modo more ferocis
+4.723	versat apri, quem turba canum circumsona terret.
+4.724	ille avidos morsus velocibus effugit alis
+4.725	quaque patet, nunc terga cavis super obsita conchis,
+4.726	nunc laterum costas, nunc qua tenuissima cauda
+4.727	desinit in piscem, falcato vulnerat ense.
+4.728	belua puniceo mixtos cum sanguine fluctus
+4.729	ore vomit: maduere graves adspergine pennae.
+4.730	nec bibulis ultra Perseus talaribus ausus
+4.731	credere conspexit scopulum, qui vertice summo
+4.732	stantibus exstat aquis, operitur ab aequore moto.
+4.733	nixus eo rupisque tenens iuga prima sinistra
+4.734	ter quater exegit repetita per ilia ferrum.
+4.735	litora cum plausu clamor superasque deorum
+4.736	inplevere domos: gaudent generumque salutant
+4.737	auxiliumque domus servatoremque fatentur
+4.738	Cassiope Cepheusque pater; resoluta catenis
+4.739	incedit virgo, pretiumque et causa laboris.
+4.740	ipse manus hausta victrices abluit unda,
+4.741	anguiferumque caput dura ne laedat harena,
+4.742	mollit humum foliis natasque sub aequore virgas
+4.743	sternit et inponit Phorcynidos ora Medusae.
+4.744	virga recens bibulaque etiamnunc viva medulla
+4.745	vim rapuit monstri tactuque induruit huius
+4.746	percepitque novum ramis et fronde rigorem.
+4.747	at pelagi nymphae factum mirabile temptant
+4.748	pluribus in virgis et idem contingere gaudent;
+4.749	seminaque ex illis ut erant iactata per undas,
+4.750	nunc quoque curaliis eadem natura remansit,
+4.751	duritiam tactu capiant ut ab aere quodque
+4.752	vimen in aequore erat, fiat super aequora saxum.
+4.753	Dis tribus ille focos totidem de caespite ponit,
+4.754	laevum Mercurio, dextrum tibi, bellica virgo,
+4.755	ara Iovis media est: mactatur vacca Minervae,
+4.756	alipedi vitulus, taurus tibi, summe deorum.
+4.757	protinus Andromedan et tanti praemia facti
+4.758	indotata rapit; taedas Hymenaeus Amorque
+4.759	praecutiunt, largis satiantur odoribus ignes
+4.760	sertaque dependent tectis et ubique lyraeque
+4.761	tibiaque et cantus, animi felicia laeti
+4.762	argumenta, sonant; reseratis aurea valvis
+4.763	atria tota patent, pulchroque instructa paratu
+4.764	Cepheni proceres ineunt convivia regis.

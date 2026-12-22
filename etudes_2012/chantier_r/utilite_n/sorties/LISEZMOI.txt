@@ -1,0 +1,4 @@
+Mesure EXPLORATOIRE (PROTOCOLE § 2 : 6 documents positifs, moins de 30 ; aucun seuil applicable).
+N : versions lsg1910, kjv1769 et ovide_fr_nisard1850 seulement ; les versions Perseus d'Ovide (latin, anglais) sont exclues (licence non tranchée).
+Population : banc R de développement seulement (26 documents). Les 240 notices réelles n'ont aucun étalon de développement : voir ../DEFAUTS.md.
+Règle figée : ../REGLE_APPARIEMENT.md (empreinte dans ../EMPREINTE_REGLE.txt). Défauts constatés après la mesure, non corrigés : ../DEFAUTS.md.

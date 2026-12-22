@@ -1,0 +1,30 @@
+episode	fait	versions	note
+94N32	participant(atalanta) / participant(tegean huntress)	ovide_fr_nisard1850 en_riley1851 | lat_magnus1914	Le latin désigne la chasseresse sans la nommer (« Tegeaea ») ; le français et l’anglais la nomment (e10, e24, e33). L’identité repose sur le contexte du passage.
+94N32	participant(mopsus) / participant(son of ampyx) (e15)	ovide_fr_nisard1850 | lat_magnus1914 en_riley1851	Le français nomme Mopsus ; le latin et l’anglais disent « fils d’Ampyx ».
+94N32	role(e19, patient, …)	ovide_fr_nisard1850 | lat_magnus1914 | en_riley1851	Nom du blessé : Eupalamon (français), Hippalmon (latin), Eupalamus (anglais).
+94N32	role(e22, patient, …)	ovide_fr_nisard1850 | lat_magnus1914 | en_riley1851	Nom du blessé : Othrias (français), « fils d’Eurytus » (latin), Othriades (anglais).
+94N32	role(e31, instrument, spear) / role(e31, instrument, sword)	lat_magnus1914 en_riley1851 | ovide_fr_nisard1850	Arme du coup : épieu (latin, anglais) contre épée (français).
+94N32	accomplissement(e27, accompli) / accomplissement(e27, indetermine)	ovide_fr_nisard1850 en_riley1851 | lat_magnus1914	La mort d’Ancée est dite en français (« a péri ») et, en anglais, par « was the destruction of Ancæus » (lecture à vérifier : « destruction » codé comme mort dite) ; le latin dit seulement « nocuit » : indéterminé.
+94N32	role(e33, agent, meleager) / role(e33, agent, jason)	ovide_fr_nisard1850 lat_magnus1914 | en_riley1851	DIVERGENCE MAJEURE : Riley imprime « {Jason} himself » (mot suppléé par le traducteur) et attribue à Jason le pied sur la tête, le discours et le don de la dépouille ; français et latin les donnent à Méléagre.
+94N32	role(e36, agent, meleager) / role(e36, agent, warlike prince)	ovide_fr_nisard1850 lat_magnus1914 | en_riley1851	Riley ne nomme pas celui qui tue Plexippe (« The warlike prince ») ; après la glose « Jason », le contexte ne permet pas de dire Méléagre.
+94N32	role(e1, destinataire, theseus)	ovide_fr_nisard1850	Seul le français permet d’écrire Thésée comme destinataire de l’appel ; latin sans destinataire dit, anglais « addressed him » sans nom.
+94N32	role(e9, patient, band of heroes) / role(e9, agent, band of heroes)	ovide_fr_nisard1850 lat_magnus1914 | en_riley1851	Méléagre assemble la troupe (français ; latin codé de même) contre Méléagre et la troupe « unite » (anglais).
+94N32	lieu(e5, …)	ovide_fr_nisard1850 | lat_magnus1914 | en_riley1851	Calydon (français), champs d’Œnée (latin), terres d’Œnée (anglais).
+92C421	role(e17, agent, venus)	ovide_fr_nisard1850	Seul le français (« dit-elle ») rattache Vénus à la transformation annoncée ; latin et anglais sont au passif.
+92C421	accomplissement(e14, accompli) (mort d’Adonis)	ovide_fr_nisard1850 lat_magnus1914 | en_riley1851	Sans divergence de fait codé, mais de contenu : latin « exanimem » et français « glacé » ; anglais « half dead » (à demi mort). La mort n’est écrite pour l’anglais que sur « the representation of thy death ».
+92C421	evenement(e4, neglect_heaven)	ovide_fr_nisard1850 lat_magnus1914 | en_riley1851	Sans divergence de fait codé, mais de contenu : l’anglais dit « She abandons even the skies » et n’a pas la préférence du ciel à Adonis (« caelo praefertur Adonis »).
+97CC6	evenement(e6, violate) / evenement(e6, overcome_modesty)	lat_magnus1914 en_riley1851 | ovide_fr_nisard1850	Latin « rapuit pudorem » et anglais « forced her modesty » disent la violence ; le français « triomphe de sa pudeur ».
+97CC6	role(e9, agent, jupiter)	lat_magnus1914 en_riley1851 | ovide_fr_nisard1850	La transformation d’Io nomme son agent en latin et en anglais ; le français la dit au passif.
+97C1	lieu(e18, back) / lieu(e18, flank)	lat_magnus1914 en_riley1851 | ovide_fr_nisard1850	Siège de la première blessure : le dos (latin, anglais) ou le flanc (français).
+92B423	participant(vulcan) / participant(son of juno), participant(lemnian)	ovide_fr_nisard1850 | lat_magnus1914 en_riley1851	Latin et anglais désignent le forgeron par périphrases sans le nommer ; le français nomme Vulcain (rôles e2-e8).
+92B423	accomplissement(e11, accompli) / accomplissement(e11, indetermine)	ovide_fr_nisard1850 lat_magnus1914 | en_riley1851	Le souhait du dieu est dit (« optat », « osa souhaiter ») ; l’anglais emploie un modal (« could fain wish »).
+92C35211	participant(calisto) / participant(nonacrian maiden)	ovide_fr_nisard1850 | lat_magnus1914 en_riley1851	Seul le français nomme Calisto.
+92C35211	role(e17, theme, womb) / role(e17, theme, stomach)	lat_magnus1914 | en_riley1851	Latin « uterum », anglais « stomach » ; le français ne dit pas la partie du corps.
+94P21	participant(medusa) / participant(daughter_of_phorcus)	lat_magnus1914 en_riley1851 | ovide_fr_nisard1850	Le français dit « la fille de Phorcus » sans nom ; latin et anglais nomment Méduse.
+94P21	role(e36/e37/e38, agent, cepheus/cassiope)	lat_magnus1914 en_riley1851 | ovide_fr_nisard1850	Qui accepte, supplie, promet : les parents (latin e36 et e38, anglais e36 à e38) ; « on » en français. Le latin n’a pas de rôle écrit sur e37 (« orant »), comme le français.
+94P21	role(e38, theme, andromeda)	ovide_fr_nisard1850	Le français promet Andromède pour épouse et un royaume pour dot ; latin et anglais ne promettent explicitement que le royaume en dot.
+94P21	role(e67, agent, nymphs)	ovide_fr_nisard1850 en_riley1851 | lat_magnus1914	Magnus 1914 « ut erant iactata » est au passif : le latin ne dit plus qui jette les semences.
+94P21	role(e71, theme, heifer) / role(e71, theme, cow) ; role(e71, agent, perseus)	ovide_fr_nisard1850 lat_magnus1914 | en_riley1851	Anglais « A cow is sacrificed » (vache, passif) ; français génisse, avec agent ; latin « vacca », codé heifer selon l’usage de l’ancienne annotation.
+94P21	role(e21, destinataire, perseus)	ovide_fr_nisard1850	Seul le français dit qu’Andromède répond à Persée (« elle lui apprit »).
+94P21	lieu(e14, ground)	en_riley1851	Précision propre à l’anglais (« lighted on the ground »).
+94P21	role(e49, patient, wings)	ovide_fr_nisard1850 lat_magnus1914 | en_riley1851	Sans divergence de fait codé : l’anglais écrit « its wings » (grammaticalement celles du monstre), alors que la suite parle des ailes trempées de Persée.

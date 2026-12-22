@@ -1,0 +1,613 @@
+{
+ "objet": "Ovide, Métamorphoses : latin (Magnus 1914), anglais (Riley 1851) et français (Nisard 1850) du domaine public, 8 épisodes",
+ "date_recuperation": "2026-12-22",
+ "sources": {
+  "brut/metamorphoseonli00oviduoft_djvu.xml": "https://archive.org/download/metamorphoseonli00oviduoft/metamorphoseonli00oviduoft_djvu.xml",
+  "brut/pages_magnus/mag_N.jpg": "https://archive.org/download/metamorphoseonli00oviduoft/page/nN_w1200.jpg",
+  "brut/pg21765.txt": "https://www.gutenberg.org/cache/epub/21765/pg21765.txt",
+  "brut/pg26073.txt": "https://www.gutenberg.org/cache/epub/26073/pg26073.txt",
+  "brut/pg28621.txt": "https://www.gutenberg.org/cache/epub/28621/pg28621.txt (candidat écarté)",
+  "brut/nisard_djvu.xml": "https://archive.org/download/oeuvrescomplte00ovid/oeuvrescomplte00ovid_djvu.xml",
+  "brut/pages_nisard/nis_N.jpg": "https://archive.org/download/oeuvrescomplte00ovid/page/nN_w1800.jpg (titre et table : n10, n12 en w1200)",
+  "brut/pages_nisard/goog1876_354.jpg": "https://archive.org/download/ovideoeuvrescom00nasogoog/page/n354_w1400.jpg (témoin)",
+  "brut/meta_oeuvrescomplte00ovid.json": "https://archive.org/metadata/oeuvrescomplte00ovid",
+  "brut/meta_collection_universityofottawa.json": "https://archive.org/metadata/universityofottawa/metadata",
+  "brut/meta_ovideoeuvrescom00nasogoog.json": "https://archive.org/metadata/ovideoeuvrescom00nasogoog",
+  "brut/hathitrust_oclc23397329.json": "https://catalog.hathitrust.org/api/volumes/brief/oclc/23397329.json",
+  "brut/idref_Guiard.json": "https://www.idref.fr/Sru/Solr (recherche nom_t:Guiard)",
+  "brut/idref_Chevriau.json": "https://www.idref.fr/Sru/Solr (recherche nom_t:Chevriau)"
+ },
+ "licence": "voir LICENCES.md",
+ "traitement": "brut/ : données non fiables, lues par python3 -I depuis des scripts hors de brut/, rien n'y est exécuté",
+ "reproduction": "extract_lat.py, (téléchargement des pages), crops.py, draft.py, diff_lat.py, corrections_lat.tsv (lecture manuelle), build_lat.py, build_out.py ; français : build_fr.py avec corrections_fr.tsv ; puis manifeste.py",
+ "fichiers": {
+  "CONTROLES.tsv": {
+   "sha256": "34107dea156dd8ce264566e9355cd484ba3d9f36dc3fe2bf0f5223ca2b6cf980",
+   "octets": 5723
+  },
+  "CORRECTIONS_IMPRESSION_FR.tsv": {
+   "sha256": "61862777c97d398cc2c2d181a1259bfd121d337f54d8eb574e277dc70e706c1c",
+   "octets": 3967
+  },
+  "LICENCES.md": {
+   "sha256": "bbd7112b5b9d90fa2209e1cc3042ab7d1ae5db7151c232eeebedcdf45ae0c96f",
+   "octets": 13599
+  },
+  "SOURCES.tsv": {
+   "sha256": "3f5fc9b12e9b144be92388bb7ee32440cd1209e538cb2bf2c5db5d3b46491cb6",
+   "octets": 18783
+  },
+  "VARIANTES_FR.tsv": {
+   "sha256": "a8df5ec72a8fccc18ba747d1938cd396e27ba619f6191d93e4adfe940ab872d5",
+   "octets": 5021
+  },
+  "VARIANTES_LAT.tsv": {
+   "sha256": "ecc179d9d65bf149208d9647bf0fa7917329c03a0346e9ab952b3ecb549230d9",
+   "octets": 4941
+  },
+  "VOLUMES.tsv": {
+   "sha256": "df19d1db232f355206030ab47155a945a498ef81fa367a613a50364ae6bd12f5",
+   "octets": 845
+  },
+  "RELECTURE/RELEVES_EN.tsv": {
+   "sha256": "cd79a369558ec572a61fb5faf0fd5b455822b86b8411182b70d561aa36c8a87e",
+   "octets": 44
+  },
+  "RELECTURE/RELEVES_FR.tsv": {
+   "sha256": "47709261cd24eec616edcce8dfeac65739cd89fcf84320e9e428ee182c35fdfd",
+   "octets": 954
+  },
+  "RELECTURE/RELEVES_LAT.tsv": {
+   "sha256": "0ba6ef1aafec4bf0bd9da356c1115f624f86a70210e577f815c389673e4e7f6a",
+   "octets": 322
+  },
+  "RELECTURE/RESTITUTIONS_P323.tsv": {
+   "sha256": "13fd3b13091a1fd41b41529262ab41d72a657b3f4e2076180abe8ad68abaccfd",
+   "octets": 2375
+  },
+  "RELECTURE/SYNTHESE.md": {
+   "sha256": "8ab403eec02597ed025e9a2f7aff098177ac80ad60fc777dc3509ce3b4db7874",
+   "octets": 6039
+  },
+  "SOURCES/ep13_94N32_en_riley1851.txt": {
+   "sha256": "af99971f72ed08c98debe16510cfb036363a5ab816cf89853af6726429e7b4f2",
+   "octets": 11988
+  },
+  "SOURCES/ep13_94N32_fr_nisard1850scan.txt": {
+   "sha256": "94badcccca6d41c6ab1bd86cd9a2b6ec1a8ed8e826043bf4b3c5b85d73168bf7",
+   "octets": 13088
+  },
+  "SOURCES/ep13_94N32_lat_magnus1914.txt": {
+   "sha256": "92ae8b0602a80894b58e365e0c3c953f4c7d960166eedec0071f25e8ce36e6bd",
+   "octets": 9480
+  },
+  "SOURCES/ep14_92C421_en_riley1851.txt": {
+   "sha256": "6aae536aa77a4af511debefef9664b9afacfa4d07db415f2427cf1a3d9950747",
+   "octets": 5437
+  },
+  "SOURCES/ep14_92C421_fr_nisard1850scan.txt": {
+   "sha256": "200bdfa80405d1330f5c2908d0be2d9fb8b5535f3ca0494b7c16e9eeb5d249fb",
+   "octets": 5866
+  },
+  "SOURCES/ep14_92C421_lat_magnus1914.txt": {
+   "sha256": "7e0dda6269063152352c3bc5726da2c6f1cf1774db68b30094a672298e13b0ed",
+   "octets": 4387
+  },
+  "SOURCES/ep15_97CC6_en_riley1851.txt": {
+   "sha256": "ceb673d193927542c066052d4177331f395164a65de3928d1150fa16c12ca96d",
+   "octets": 6467
+  },
+  "SOURCES/ep15_97CC6_fr_nisard1850scan.txt": {
+   "sha256": "4e479251311b10dcad09988a30c6eb24f3a07ae2cdd10b65039388e26a1d98dd",
+   "octets": 6649
+  },
+  "SOURCES/ep15_97CC6_lat_magnus1914.txt": {
+   "sha256": "4d59b6cdfc1fe037e40efa28ea32213dfc47b891a961a110d4dceb62f053d31f",
+   "octets": 4914
+  },
+  "SOURCES/ep16_97C1_en_riley1851.txt": {
+   "sha256": "5f5643d3b1672ce1ec5af9cb553fc7ad1b55675ca3bc1df36063794d00226b8b",
+   "octets": 7709
+  },
+  "SOURCES/ep16_97C1_fr_nisard1850scan.txt": {
+   "sha256": "0a9b999a0392f6ce2d19b8532883d0735f5e37f97e55af401633cd46126692b9",
+   "octets": 8656
+  },
+  "SOURCES/ep16_97C1_lat_magnus1914.txt": {
+   "sha256": "bd537d32427b0758dbf6ca1406d0489318456747d4d4ab4dba32fcfacb937c20",
+   "octets": 6380
+  },
+  "SOURCES/ep17_92B423_en_riley1851.txt": {
+   "sha256": "733b627edc3a73137140468088107df434270f306393d0f69e143640375e2cf9",
+   "octets": 1807
+  },
+  "SOURCES/ep17_92B423_fr_nisard1850scan.txt": {
+   "sha256": "bac1a1c2263dad3e6b294276156cf3a890680e5a1596dd25f94f8897a9a78d70",
+   "octets": 2119
+  },
+  "SOURCES/ep17_92B423_lat_magnus1914.txt": {
+   "sha256": "9c6d923923bb5ab116b39cb5ec56f5c0509a85d18762e4a1eb768a09506974a0",
+   "octets": 1468
+  },
+  "SOURCES/ep18_96A1821_en_riley1851.txt": {
+   "sha256": "5ce8713dcc5713a88c2873129fb2741be72ff5655f297bbb9f2ac8ecf956cd35",
+   "octets": 10661
+  },
+  "SOURCES/ep18_96A1821_fr_nisard1850scan.txt": {
+   "sha256": "bf633f5a1906090a98fffaebeef5e1e60fb69ce96d1b979b08f51e6657ec8476",
+   "octets": 10145
+  },
+  "SOURCES/ep18_96A1821_lat_magnus1914.txt": {
+   "sha256": "2764bd513ca1f076bab1034dc380c64bb22a53ebcffb9632d8cd3584e4f1a7d8",
+   "octets": 8382
+  },
+  "SOURCES/ep19_92C35211_en_riley1851.txt": {
+   "sha256": "4cf755083c09c1f0c9ff39db9376fbed3b330a389072cec84c32b9cbbf463781",
+   "octets": 7094
+  },
+  "SOURCES/ep19_92C35211_fr_nisard1850scan.txt": {
+   "sha256": "8f0dd97304389bc7e49938289d0f090d857413fa397f748fdd5447ea15fe98bc",
+   "octets": 7473
+  },
+  "SOURCES/ep19_92C35211_lat_magnus1914.txt": {
+   "sha256": "745f288e7b83ea18eb2fe3412598b579f9983fa9ec65cd7ff35af3b205dd8135",
+   "octets": 5457
+  },
+  "SOURCES/ep20_94P21_en_riley1851.txt": {
+   "sha256": "8a685af729ba7ff6cff728ac09f7ab7c1241d8f5cec23194bef2c6d14bcf316e",
+   "octets": 7196
+  },
+  "SOURCES/ep20_94P21_fr_nisard1850scan.txt": {
+   "sha256": "06cf7c4a7847693c3dcf7cbb75e6fa17595d0122e49161c3fbffaeb8bc1873fe",
+   "octets": 8025
+  },
+  "SOURCES/ep20_94P21_lat_magnus1914.txt": {
+   "sha256": "6a53f64a4c7d233a1e16e4b0e67cbeb7d4069087579206e509f5d820822c47de",
+   "octets": 5713
+  },
+  "scripts/build_fr.py": {
+   "sha256": "21eeb009cf087fb861cf417631de475c958382173f9dedc42da59fc74f9b005f",
+   "octets": 13487
+  },
+  "scripts/build_lat.py": {
+   "sha256": "13a8e66055654b2270854a84881559751dad2dc6ab1502c0864981471f489da8",
+   "octets": 1064
+  },
+  "scripts/build_out.py": {
+   "sha256": "a8985653d258fce25bdd368c53b4de5483f957fbc0e8f66e79f42061f12fab2f",
+   "octets": 8453
+  },
+  "scripts/corrections_fr.tsv": {
+   "sha256": "563308e78a8b5d06bd6cf947461b1ca89c12ed082bf0a5be005ed223e43468eb",
+   "octets": 41093
+  },
+  "scripts/corrections_lat.tsv": {
+   "sha256": "2cae367d840b5db4074724b218ed0465c860ec844987a0396f0749a61456667c",
+   "octets": 7007
+  },
+  "scripts/crops.py": {
+   "sha256": "37cc9cf4f1091b7f55ab4d5eeddd561b0c3ad5ad27034b5de559f2cc2ef2c731",
+   "octets": 715
+  },
+  "scripts/diff_lat.py": {
+   "sha256": "670044a0a8b052631ce16dc71bd5819c9f63f3c4b546f0e406e21349ec4d303a",
+   "octets": 667
+  },
+  "scripts/draft.py": {
+   "sha256": "18372d362eaee9575e416dcfdbb4cfc050b0f164aca3c5172e3b0bba49396f18",
+   "octets": 478
+  },
+  "scripts/extract_lat.py": {
+   "sha256": "f2984d45fb61bb0b6225521802d0fdd5914520faceb7e6accef62a9e38be5edd",
+   "octets": 2580
+  },
+  "scripts/manifeste.py": {
+   "sha256": "408ad1791d7af63c98b15df4f69847a721f0a3c0d5e3a2d658af7ac60e803bc9",
+   "octets": 3160
+  },
+  "scripts/marges.py": {
+   "sha256": "ed98d55cc5f6047b7747f35a1004532074d616c552aa33c196390d1e2c3c1c2d",
+   "octets": 258
+  },
+  "scripts/pages.py": {
+   "sha256": "e5492423bec6d3e41de5a9f95a3a78e6468b32b042409cee835a4ac1701d9af2",
+   "octets": 448
+  },
+  "scripts/riley.py": {
+   "sha256": "8867bca76baddc51e50d3b83c980b99f2d1328d01469461562182ce5e80f8b2a",
+   "octets": 1563
+  },
+  "brut/hathitrust_oclc23397329.json": {
+   "sha256": "3a507dd53d69f747f179e61d5352e18c0e82e9e3a3c58a927dca9e03ec8d1483",
+   "octets": 752
+  },
+  "brut/idref_Chevriau.json": {
+   "sha256": "a4e38c6fdfc03564840f8f6c84aaa1ed6db7d2a0be80fd8533b5bf0db9899036",
+   "octets": 387
+  },
+  "brut/idref_Guiard.json": {
+   "sha256": "dac6519d8ff969747d2f63ce86f3ef2ce179ce23bd679311ca4734f26fc16837",
+   "octets": 4004
+  },
+  "brut/lawikisource_rights.json": {
+   "sha256": "5131b8f6c7bcc6717ff869623ec0ed1824ad0e79fe24697a6ed75f33787c560a",
+   "octets": 162
+  },
+  "brut/meta_collection_universityofottawa.json": {
+   "sha256": "fba26447dbc8f4bfe32d99c99efd131f399000aeb581b8cff1267053d5c6ac14",
+   "octets": 3330
+  },
+  "brut/meta_metamorphoseonli00oviduoft.json": {
+   "sha256": "50efc39c346d7528630a45f474590cd815ee2e533b0b13f2d7a84ac90ed2cac1",
+   "octets": 148338
+  },
+  "brut/meta_metamorphoses01ovid.json": {
+   "sha256": "6ba3aa211eadc833164e3bbcf3f8fa1f8b67bc8cad3850eb43d07cacf337d5a3",
+   "octets": 94185
+  },
+  "brut/meta_oeuvrescomplte00ovid.json": {
+   "sha256": "f2cf3d7f2c3cb6588f14d52735e300c0eff01352007b5fc4c47b542371a7c557",
+   "octets": 165313
+  },
+  "brut/meta_ovideoeuvrescom00nasogoog.json": {
+   "sha256": "ef05d8c62d8f984827a87406c1e5d4f3a0a8e86fb6f3a80573fe884a0885bde8",
+   "octets": 162744
+  },
+  "brut/metamorphoseonli00oviduoft_djvu.xml": {
+   "sha256": "75445b558b7dc824bd561a6ff18dc571dfd0765e106880c61b1ebbbfb9fdbbc3",
+   "octets": 28411590
+  },
+  "brut/metamorphoses01ovid_djvu.txt": {
+   "sha256": "a7c39135b0e51a2cc5acfe25fecd29fe49346d3e1e27772566609b8ead348e77",
+   "octets": 849142
+  },
+  "brut/mit.html": {
+   "sha256": "9764b48be68ef34dfdfbf6567063bc01bd1b55459e1f21ed914915caf8ff700a",
+   "octets": 81028
+  },
+  "brut/nisard_djvu.xml": {
+   "sha256": "d836fe5c5559fc8c4674c702e4405dbdcf0e2fca943113fc9e7a363cff294cf3",
+   "octets": 54218611
+  },
+  "brut/pg21765.txt": {
+   "sha256": "aa2ddc510fb57f7b5fffcb166144928422d28605e8273ca2ddd4c906df2e172c",
+   "octets": 779972
+  },
+  "brut/pg21765_page.html": {
+   "sha256": "972f51392be30fbae16bd02cf369d25b77a9b372b4c92bcbe19d6c2b0437b583",
+   "octets": 25427
+  },
+  "brut/pg26073.txt": {
+   "sha256": "6eb477505c6e19bbefbe0d78ba5a9642f661d5cbbbc5f754bfb3e45bc611ba35",
+   "octets": 853821
+  },
+  "brut/pg26073_page.html": {
+   "sha256": "f9a0002da0a3ce921d21ec7e4344f78d853a2ed633c29cdcae682cc183a6e73b",
+   "octets": 25385
+  },
+  "brut/pg28621.txt": {
+   "sha256": "65e82676574ec1ac35a790d1ad65ddc25b503b2f56a34c29d2e9496e21442d5b",
+   "octets": 765161
+  },
+  "brut/tll_about.html": {
+   "sha256": "33dc194899239301ecb63f0b36dd251edd4455a7b0214b61e83fa6ccbf533b39",
+   "octets": 3420
+  },
+  "brut/tll_cred.html": {
+   "sha256": "e5ec0760d865c64507601da29257b31eeff5b88f431220d3056804aa75178f96",
+   "octets": 68477
+  },
+  "brut/pages_magnus/mag_103.jpg": {
+   "sha256": "15026d8d8b503a20a04c542580b0d1bc4e4b66c681b524ba7a6fa3313c9c695b",
+   "octets": 376543
+  },
+  "brut/pages_magnus/mag_104.jpg": {
+   "sha256": "99230d0aff119e1ad1fca769fae78637d98866133155070eeea4b618cf369e4d",
+   "octets": 350588
+  },
+  "brut/pages_magnus/mag_105.jpg": {
+   "sha256": "93f945a401416fb5e344b65f2e72e8c815d7e245911ef54f487a444bb8a3d531",
+   "octets": 361211
+  },
+  "brut/pages_magnus/mag_106.jpg": {
+   "sha256": "bc159dcfc4055bf5621887b8339f8a25fc899b70139805fc1737b23d7483f2a2",
+   "octets": 338273
+  },
+  "brut/pages_magnus/mag_107.jpg": {
+   "sha256": "4419ff344c44beedf3e43a9ae267ff9459c0a22035e504cf7d1059991246b22f",
+   "octets": 371429
+  },
+  "brut/pages_magnus/mag_108.jpg": {
+   "sha256": "0f08e68cc0b35546663848beb45f51c2775ec322444fcf6227b0d43d9d4402e7",
+   "octets": 350257
+  },
+  "brut/pages_magnus/mag_134.jpg": {
+   "sha256": "e3c729beb4b62f446f4931531eb5bdebf0f1ea6b4565706552a0cb1155d7bd3d",
+   "octets": 372351
+  },
+  "brut/pages_magnus/mag_135.jpg": {
+   "sha256": "0384534e743253e39fc99757782865e40283f6e44f6340bcccdb93d83e3b1891",
+   "octets": 373433
+  },
+  "brut/pages_magnus/mag_136.jpg": {
+   "sha256": "560ada841808fe462661dbe50e82bfc7dc3c74df51cc06fbbbd755f3a58ecbc2",
+   "octets": 341083
+  },
+  "brut/pages_magnus/mag_137.jpg": {
+   "sha256": "a1041f0e4f2a6aad9e04c8638b44ea04baff4da1407a271f151ffc406c825cc1",
+   "octets": 399560
+  },
+  "brut/pages_magnus/mag_138.jpg": {
+   "sha256": "4b4c70d36436b78685425a5100f187a930a389290c8979df972c807a86047566",
+   "octets": 383403
+  },
+  "brut/pages_magnus/mag_139.jpg": {
+   "sha256": "060b58692996759a7f57d9e06cee831b28bbdf1cf2930be383f84db3d84e86fd",
+   "octets": 404292
+  },
+  "brut/pages_magnus/mag_140.jpg": {
+   "sha256": "94a2b78b74237280e35645c487a26b4bc6524212305d950966bcdff5c639a691",
+   "octets": 363864
+  },
+  "brut/pages_magnus/mag_172.jpg": {
+   "sha256": "c17ffe6411ecb56173ea0a276644539370bc590b3fc9ddda7dc68af5caa38fe5",
+   "octets": 340080
+  },
+  "brut/pages_magnus/mag_173.jpg": {
+   "sha256": "6ba6fcbf1b1c68f1aec3590cf6d042368b23d572e07076f8682dce9c24ec321a",
+   "octets": 365984
+  },
+  "brut/pages_magnus/mag_194.jpg": {
+   "sha256": "88e9dac4401dd5889c4811176ab742911d6658e0573371968bd5a56082ea38f6",
+   "octets": 347214
+  },
+  "brut/pages_magnus/mag_195.jpg": {
+   "sha256": "e0d1a1d3a2d8adc3c11bf80fd3b8fbb709e9866a9f8c6da75d9593a23ff8ceb7",
+   "octets": 380070
+  },
+  "brut/pages_magnus/mag_196.jpg": {
+   "sha256": "4a6c2c38a8caeb9afcc0cf58122f7cbe8bafab8979740af80872d76bec72389b",
+   "octets": 350056
+  },
+  "brut/pages_magnus/mag_197.jpg": {
+   "sha256": "afe075700823171b0fad8da3e5aeaed81594455bed868fcaca699b9aaf4b6773",
+   "octets": 385331
+  },
+  "brut/pages_magnus/mag_198.jpg": {
+   "sha256": "d57ff483521eaf35e83a87d746123f5853328af7f77e8627c5fdbbef7f981e22",
+   "octets": 370029
+  },
+  "brut/pages_magnus/mag_199.jpg": {
+   "sha256": "d7a070ad270cab7e7bcafe58e3d34f0ec736bf15585a36121673142b2d57c1e4",
+   "octets": 409104
+  },
+  "brut/pages_magnus/mag_335.jpg": {
+   "sha256": "06edf92784762aa3f422358914de0a579b780e9797ca4a4aaccc24c73acf598b",
+   "octets": 368814
+  },
+  "brut/pages_magnus/mag_336.jpg": {
+   "sha256": "d89ca2b20ea4dd245d4267df7cd274a025fe84ba81e9dcd1a1efaee8c1ed9cf2",
+   "octets": 382202
+  },
+  "brut/pages_magnus/mag_337.jpg": {
+   "sha256": "a96e8e2d6f3a5f6a0a7d8fcc278902d713b1c07f2b6998cbe386b8027b705e1a",
+   "octets": 379275
+  },
+  "brut/pages_magnus/mag_338.jpg": {
+   "sha256": "67dd8508aa6db1ca6f06075442833f86f8c903d5d436b9c41e0250d20dadc564",
+   "octets": 366198
+  },
+  "brut/pages_magnus/mag_339.jpg": {
+   "sha256": "83d84484d871ad20ea8e273d646c0203b220f6737dd199c04191b72b1dbdb6d8",
+   "octets": 369215
+  },
+  "brut/pages_magnus/mag_340.jpg": {
+   "sha256": "1cdcab104a20715791fb7ca97c49de9015b1b950b736e52f1fc93f38ae64a79b",
+   "octets": 364097
+  },
+  "brut/pages_magnus/mag_341.jpg": {
+   "sha256": "f895767cc168e676541efccdf5bb4ddb9a7f650b4c495aac5703ae1d9f65c3ee",
+   "octets": 365906
+  },
+  "brut/pages_magnus/mag_342.jpg": {
+   "sha256": "1dc74f0169a919553529325cb7f7959e938129855f69673d512277c55c83b3b5",
+   "octets": 358048
+  },
+  "brut/pages_magnus/mag_343.jpg": {
+   "sha256": "cbfb06660a7062383e7f9caae9c48a839ea0af8e5b30bc577b58c40cae52c87a",
+   "octets": 415325
+  },
+  "brut/pages_magnus/mag_344.jpg": {
+   "sha256": "6a264a435f38aecb97913456c20e53482f21db1d533d4059fcb16a94942e264f",
+   "octets": 354690
+  },
+  "brut/pages_magnus/mag_4.jpg": {
+   "sha256": "412aed721deedb52e80b21b61fdf8636cb0d8bcd28fc47cd5a29b46df60655e3",
+   "octets": 235639
+  },
+  "brut/pages_magnus/mag_431.jpg": {
+   "sha256": "796f86afd81b9efe2ce04119426fbed7b00cacd358c20505d66cf67cf1827d3e",
+   "octets": 399556
+  },
+  "brut/pages_magnus/mag_432.jpg": {
+   "sha256": "c18c9ccbcfa5467a167e29fdf46f72a052c97948f39c302a6409f75d1aaee430",
+   "octets": 372390
+  },
+  "brut/pages_magnus/mag_433.jpg": {
+   "sha256": "4fa246fc5811f882ca1fea9fd8750edbe809ffc17fde4daab2bab8289e4e3b23",
+   "octets": 413382
+  },
+  "brut/pages_magnus/mag_441.jpg": {
+   "sha256": "55ea19efb2708b1e861b218038d6c78ace6258127e61cbc39952536995bc1a3a",
+   "octets": 393571
+  },
+  "brut/pages_magnus/mag_442.jpg": {
+   "sha256": "36923c7a3be276d31600556dfe80c6361355fb10ae5e29bf4441ac0dee14fb4d",
+   "octets": 305995
+  },
+  "brut/pages_magnus/mag_598.jpg": {
+   "sha256": "86543c361694b82202fb60b623b3caee13a767f29ef47897b149c46dd730ed5d",
+   "octets": 363938
+  },
+  "brut/pages_magnus/mag_599.jpg": {
+   "sha256": "768a152f29d5de672dac3bf0f0c5beedb1bea3c9cdc907f8eff54a3dffec26d9",
+   "octets": 370686
+  },
+  "brut/pages_magnus/mag_600.jpg": {
+   "sha256": "c9ae680b88731050930b7d7b920010de933d78d0cb52edbd31246421a7aa2ebf",
+   "octets": 394971
+  },
+  "brut/pages_magnus/mag_601.jpg": {
+   "sha256": "f22aec4ffc7e6278b1a247548fcb78ba2aa7ecbeca3f1ef057523c27d461b96c",
+   "octets": 383991
+  },
+  "brut/pages_magnus/mag_602.jpg": {
+   "sha256": "780bf77fa6ee9110e561a40a107d637e706b424365ef88e4881f18ef0cfcf550",
+   "octets": 369427
+  },
+  "brut/pages_magnus/mag_603.jpg": {
+   "sha256": "eec99f7c9d712e7017c893f2271ba2c064e83f36768dae48a91e5fcc1e805c0a",
+   "octets": 383593
+  },
+  "brut/pages_magnus/mag_604.jpg": {
+   "sha256": "d1c81aec7a1a2e8ce9c8d9a04af54b365723a06b78364601df2125252ab61d10",
+   "octets": 383763
+  },
+  "brut/pages_magnus/mag_605.jpg": {
+   "sha256": "1b8e88cb5ab06b08e7d654e5a50eabe173899f8891b142c547582279eaad8434",
+   "octets": 397592
+  },
+  "brut/pages_magnus/mag_74.jpg": {
+   "sha256": "1897fba7a19c3aba1103212bf3be323ee456d246967277f054eaf1ec9b0ff51c",
+   "octets": 375024
+  },
+  "brut/pages_magnus/mag_75.jpg": {
+   "sha256": "2013c8d485e8b2177a592036facd4a0637855d19f6f6f0b3961606bd060febbb",
+   "octets": 386375
+  },
+  "brut/pages_magnus/mag_76.jpg": {
+   "sha256": "782635b178f1a7ead1b773e02027ac484ba47e6cc1d0054d45e7b4877c9ca055",
+   "octets": 351200
+  },
+  "brut/pages_magnus/mag_77.jpg": {
+   "sha256": "7401c2f25fe0b5863d0c2a80a181be5f140d1e22a1d9ed1951dfe179d1b2de52",
+   "octets": 397125
+  },
+  "brut/pages_magnus/mag_78.jpg": {
+   "sha256": "3e822650494f589b55122d71e444ea524ba65f5230abbd1d775032d8169eab45",
+   "octets": 355718
+  },
+  "brut/pages_nisard/goog1876_354.jpg": {
+   "sha256": "4bd0f23938dc84e1659af9183e2c2638c0339dc73874aa1d987693c581c75372",
+   "octets": 348596
+  },
+  "brut/pages_nisard/nis_010_titre.jpg": {
+   "sha256": "45f3cd6a68c5d47ae64d2fd226fe692a995373c28e42b09bb005fddc5b5e2292",
+   "octets": 249499
+  },
+  "brut/pages_nisard/nis_012_table.jpg": {
+   "sha256": "fa71e03d6370048f8e2093cb854c3623c5daf0937862fe4b56fe2bc54a8d837c",
+   "octets": 419772
+  },
+  "brut/pages_nisard/nis_291.jpg": {
+   "sha256": "e0ccdad40311aed3548c5845d7b2e439ab80c5bc7293614c30cf5e738e381b0a",
+   "octets": 662471
+  },
+  "brut/pages_nisard/nis_292.jpg": {
+   "sha256": "688e2e4eb3e62f558a8a5cee14c7a657562b9d7ff9b83398c141e05de1aa32dd",
+   "octets": 619208
+  },
+  "brut/pages_nisard/nis_293.jpg": {
+   "sha256": "de8f32cc7de2cd9378bdcb5d3e1bc3577ea30ffb2e943b3a8612d3369f23bbde",
+   "octets": 605381
+  },
+  "brut/pages_nisard/nis_305.jpg": {
+   "sha256": "aac8a403f3f2abd2f8582f52f0bd60a5450b5f9a77ae25ee8a0c5490aa2395c0",
+   "octets": 659011
+  },
+  "brut/pages_nisard/nis_306.jpg": {
+   "sha256": "b86656f6e506e15037688f37ee217347b6b98379e07decd9a498c90ee60137a8",
+   "octets": 583184
+  },
+  "brut/pages_nisard/nis_307.jpg": {
+   "sha256": "c2188b99989bcd7ea8ac09332d69526618469f23c2d59248e82324486286f900",
+   "octets": 589198
+  },
+  "brut/pages_nisard/nis_319.jpg": {
+   "sha256": "cec7e912129af8d9841a37e46aa5c91f3cac21fdb192dafc3b716b3c0cd2d70e",
+   "octets": 663280
+  },
+  "brut/pages_nisard/nis_320.jpg": {
+   "sha256": "a23011f898ffd9410f9378a5f0563a3f79f3351a2b9588fe6ca5f6a9a80f2eeb",
+   "octets": 590409
+  },
+  "brut/pages_nisard/nis_321.jpg": {
+   "sha256": "19c2deb8e26ed8bfbfc218d6115f5471f939979dd4f42cd3a3159751a4ddc799",
+   "octets": 657651
+  },
+  "brut/pages_nisard/nis_337.jpg": {
+   "sha256": "b1712da0c0f8ac5186c8274b8719cd4aaabbcb9938aa964f12ab75c075503991",
+   "octets": 635952
+  },
+  "brut/pages_nisard/nis_348.jpg": {
+   "sha256": "59601efd100b00752a4be664b843db1bd53747728214adc8791547567a90450a",
+   "octets": 638602
+  },
+  "brut/pages_nisard/nis_349.jpg": {
+   "sha256": "cd61a6ead312e2bdd38b83c028e8be82b6589d9c455fc7e217ec0c9a3c6df738",
+   "octets": 618756
+  },
+  "brut/pages_nisard/nis_350.jpg": {
+   "sha256": "f1b2466fea5998c12f22672f1dc2693e4ac5455d68d6e4bd09bd25d925afb951",
+   "octets": 568855
+  },
+  "brut/pages_nisard/nis_411.jpg": {
+   "sha256": "58a6c2990e608ae20f8e079adc27e6e9e87952c3f5031660b8e08f23c961948d",
+   "octets": 671485
+  },
+  "brut/pages_nisard/nis_412.jpg": {
+   "sha256": "aee1197442a30514138cfff909e734d1791de59896062616446dfef5e9474c96",
+   "octets": 573271
+  },
+  "brut/pages_nisard/nis_413.jpg": {
+   "sha256": "b158f006d58c4b9c3a19878964e02e9f99fad111949dcb3fe0b384fcfc3cfc8c",
+   "octets": 636446
+  },
+  "brut/pages_nisard/nis_414.jpg": {
+   "sha256": "0a0b3bc60bbc23769d509061072b17574b89d078d17055abbcd421093266c7e1",
+   "octets": 591614
+  },
+  "brut/pages_nisard/nis_415.jpg": {
+   "sha256": "19103c676875c8446bf9549935b336d0a41149fd42edfede6bcd35f49794dbf1",
+   "octets": 629481
+  },
+  "brut/pages_nisard/nis_456.jpg": {
+   "sha256": "a1c24270ce4b4a1301b58e22962fab00800a2dbd797f18bd09a1d854d2278ad6",
+   "octets": 590974
+  },
+  "brut/pages_nisard/nis_457.jpg": {
+   "sha256": "92c960a7b3cd615eb13ef03bab0fe6b8e22c1ee2c35a3bc34c66bce2d586eace",
+   "octets": 612849
+  },
+  "brut/pages_nisard/nis_461.jpg": {
+   "sha256": "afec206cc8a4317c91a42a5dc403d0ef4ddc34287b42c122ca27f2758e97feb5",
+   "octets": 615689
+  },
+  "brut/pages_nisard/nis_527.jpg": {
+   "sha256": "64ab4b3a130af99c7a81c2ebe9a25d5fe08ff46dd61bed57d93b89e77880b40f",
+   "octets": 616154
+  },
+  "brut/pages_nisard/nis_528.jpg": {
+   "sha256": "4058ac4bc4d985d009ed07d9d5888a02cbcacc9fcc86330322c3b421fd170be6",
+   "octets": 581055
+  },
+  "brut/pages_nisard/nis_529.jpg": {
+   "sha256": "1df76a7d5c52487f66b06837a76562e417e78dee60d7ca7683bdbf86bf257a91",
+   "octets": 602165
+  },
+  "brut/pages_nisard/nis_530.jpg": {
+   "sha256": "eb26f257980846f42220c221b6528567ad09bdfc81d2fd00dd34e3296dde7bb8",
+   "octets": 548779
+  }
+ }
+}

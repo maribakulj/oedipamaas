@@ -1,0 +1,27 @@
+# E3, passage source
+# episode : rang 17, notation Iconclass 92B423
+# version : P. Ovidi Nasonis Metamorphoseon libri XV, rec. et apparatu critico instr. Hugo Magnus (Berlin, Weidmann, 1914)
+# passage : Ovide, Métamorphoses IV, vers 171-189
+# provenance et licence : ../SOURCES.tsv et ../LICENCES.md
+# date de recuperation : 2026-12-22
+# modifications : vers seuls, sans apparat ni manchettes ; numérotation de la marge de l'édition ; ponctuation, guillemets, crochets [ ] et obèles † de l'édition conservés
+# ---
+4.171	primus adulterium Veneris cum Marte putatur
+4.172	hic vidisse deus: videt hic deus omnia primus.
+4.173	indoluit facto Iunonigenaeque marito
+4.174	furta tori furtique locum monstravit. at illi
+4.175	et mens et quod opus fabrilis dextra tenebat
+4.176	excidit: extemplo graciles ex aere catenas
+4.177	retiaque et laqueos, quae lumina fallere possent,
+4.178	elimat (non illud opus tenuissima vincant
+4.179	stamina, non summo quae pendet aranea tigno),
+4.180	utque levis tactus momentaque parva sequantur
+4.181	efficit, et lecto circumdata collocat arte.
+4.182	ut venere torum coniunx et adulter in unum,
+4.183	arte viri vinclisque nova ratione paratis
+4.184	in mediis ambo deprensi amplexibus haerent.
+4.185	Lemnius extemplo valvas patefecit eburnas
+4.186	inmisitque deos: illi iacuere ligati
+4.187	turpiter, atque aliquis de dis non tristibus optat
+4.188	sic fieri turpis: superi risere, diuque
+4.189	haec fuit in toto notissima fabula caelo.

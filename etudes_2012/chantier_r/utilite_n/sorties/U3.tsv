@@ -1,0 +1,32 @@
+document	langue	role	episode	favorisee	motif	scores_non_nuls	n_sous_notations	codes_etalon_sous_E	comparaison
+B003	fr	positif	73D6	73D64	favorisee	73D64=1	9	-	etalon_muet
+B003	fr	positif	73D36	-	aucune (zero)	-	1	-	etalon_muet
+B003	fr	positif	73E1	-	aucune (zero)	-	7	-	etalon_muet
+B004	en	positif	73D36	-	aucune (zero)	-	1	-	etalon_muet
+B005	fr	temoin	73D6	-	aucune (zero)	-	9	-	etalon_muet
+B005	fr	temoin	97C1	-	aucune (zero)	-	1	-	etalon_muet
+B005	fr	temoin	94P21	-	aucune (zero)	-	5	-	etalon_muet
+B006	en	temoin	73D4	-	aucune (zero)	-	4	-	etalon_muet
+B006	en	temoin	73D36	-	aucune (zero)	-	1	-	etalon_muet
+B018	en	temoin	73D4	-	aucune (zero)	-	4	-	etalon_muet
+B018	en	temoin	73D71	-	aucune (zero)	-	4	-	etalon_muet
+B018	en	temoin	73D36	-	aucune (zero)	-	1	-	etalon_muet
+B020	en	temoin	73D6	73D64	favorisee	73D64=1	9	-	etalon_muet
+B021	fr	temoin	73D6	-	aucune (zero)	-	9	-	etalon_muet
+B021	fr	temoin	73E1	-	aucune (zero)	-	7	-	etalon_muet
+B021	fr	temoin	97CC6	-	aucune (zero)	-	5	-	etalon_muet
+B021	fr	temoin	92C35211	-	aucune (zero)	-	0	-	etalon_muet
+B026	en	temoin	73D31	73D314	favorisee	73D314=1	6	-	etalon_muet
+B033	fr	temoin	94P21	-	aucune (zero)	-	5	-	etalon_muet
+B039	fr	temoin	92C35211	-	aucune (zero)	-	0	-	etalon_muet
+B041	fr	temoin	97C1	-	aucune (zero)	-	1	-	etalon_muet
+B043	fr	temoin	94P21	-	aucune (zero)	-	5	-	etalon_muet
+B054	en	temoin	73D2	-	aucune (zero)	-	8	-	etalon_muet
+B055	fr	temoin	92C35211	-	aucune (zero)	-	0	-	etalon_muet
+B059	fr	positif	73D6	-	aucune (zero)	-	9	73D6	sans_choix
+B059	fr	positif	73D4	73D41	favorisee	73D41=3 73D42=1	4	-	etalon_muet
+B059	fr	positif	73D71	73D711	favorisee	73D711=1	4	-	etalon_muet
+B059	fr	positif	97CC6	-	aucune (zero)	-	5	-	etalon_muet
+B061	fr	temoin	94N32	-	aucune (zero)	-	3	-	etalon_muet
+B061	fr	temoin	97C1	-	aucune (zero)	-	1	-	etalon_muet
+B061	fr	temoin	94P21	-	aucune (zero)	-	5	-	etalon_muet
