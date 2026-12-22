@@ -51,6 +51,9 @@ contraire.
 part. Les positions (`TokenRange`) restent comptées depuis le début de l'entrée (contrôlé). Un texte n'a jamais de ligne
 vide (`analyser_lot/4` les remplace par « espace + saut de ligne », même longueur) : un texte seul est lu exactement comme
 avant. Le modèle reste chargé une fois par appel : le coût d'un lot ne change pas.
+Un appel **direct** d'`udpipe:analyser/3` ou `/4` sur un texte qui contient une ligne vide le segmente désormais
+paragraphe par paragraphe (`analyser_lot/4`, lui, retire ces lignes vides de chaque texte). Cette précision n'est pas écrite
+dans `udpipe.pl` : le fichier entre dans l'empreinte de la base, et un commentaire de plus la rendrait périmée.
 
 `outils/comparaisons/lemmes.py` (les lignes de base lexicales du banc comparatif), qui doit appeler UDPipe « avec les
 mêmes options que le moteur » et lit aussi ses fragments par lots, reçoit la même option.

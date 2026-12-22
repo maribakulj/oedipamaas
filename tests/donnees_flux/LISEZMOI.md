@@ -255,7 +255,7 @@ oedipamaas/socle/udpipe.pl`, appliqué sans conflit : le `udpipe.pl` de l'arbre 
 des deux arbres ; production par `produire_attendu.py` (celui de `ede42b4`).
 
 Contrôles : (1) l'arbre AVANT le lot (`0a61e781…`), avec sa base, reproduit les sept références du lot D2 **octet pour octet** ; (2) écarts dans les classes :
-37 analyses de libellés de `libelles_lus.pl` changent (35 notations ; chacune lue autrement dans son lot que seule) ; 34 notations de `definitions_index.pl` et
+37 lignes de `libelles_lus.pl` changent : 35 `partie/7` (35 notations ; chacune lue autrement dans son lot que seule) et 2 `type/2` (`25I`, `92I749`), qui en découlent ; 34 notations de `definitions_index.pl` et
 25 de `requetes_index.pl` changent, toutes parmi ces 35 notations ou dépendant d'elles par l'arbre (`92I7`, parent de `92I749` : le motif de son sens de
 « monster » passe de `unique` à `hierarchie`) ; l'index passe de `edc28049…` à `a205d9ce…`. Dans `descriptions_ci`, les codes qui changent ont tous une ligne
 d'index modifiée : 4 gagnés (`92I749` en-05 et fr-04, `31A72` et `33C22` fr-02), 5 perdus (`25F9` en-04, `11Q61` et `31A5111` fr-02 et fr-05), 6 modifiés
