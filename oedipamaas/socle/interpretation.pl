@@ -302,7 +302,8 @@ dans_grappe_de_base(Ts, T) :-
 
 % jonctions_du_lexique(+Ts, -Js) : les S-I des jetons T joints à leur tête par R-J. Les jetons candidats sont cherchés une
 % fois, puis traités tête par tête, les têtes les moins profondes d'abord (la tête de la tête est alors déjà jugée) ;
-% sans candidat, le lexique n'est pas consulté
+% sans candidat, le lexique n'est pas consulté. Un seul niveau (docs/CAMPAGNE_B_D1C.md, § 7) : seuls les compléments
+% directs de la tête sont examinés, et la plus longue clé qui commence à la tête l'emporte
 jonctions_du_lexique(Ts, Js) :-
     findall((Prof-S-IP)-(P-T),
             ( member(T, Ts), candidat_a_joindre(Ts, P, T), P = t(S, IP, _, _, _, _, _, _, _, _), profondeur(Ts, P, Prof) ),
@@ -315,23 +316,30 @@ jonctions_du_lexique(Ts, Js) :-
 profondeur(Ts, t(S, _, _, _, _, _, H, _, _, _), N) :-
     (   jeton(Ts, S, H, P) -> profondeur(Ts, P, N0), N is N0 + 1 ; N = 0 ).
 
-% P doit être la racine de sa grappe : ni membre par la grammaire, ni lui-même joint par R-J à sa tête. Les compléments
-% sont pris dans l'ordre du texte : le nom de P grandit à chaque jonction (« A de B de C », B et C compléments de A : la
-% forme de C est « A de B de C »)
+% P doit être la racine de sa grappe : ni membre par la grammaire, ni lui-même joint par R-J à sa tête. Parmi les formes
+% « nom de P » suivi d'un, deux… compléments directs consécutifs (pris dans l'ordre du texte, d'un seul tenant), la plus
+% longue qui est au lexique donne les compléments joints ; aucune : rien
 joindre_a_la_tete(Ts, (_-S-IP)-PTs, Js0, Js) :-
     PTs = [P-_|_], pairs_values(PTs, Xs),
     (   ( dans_grappe_de_base(Ts, P) ; memberchk(S-IP, Js0) )
     ->  Js = Js0
-    ;   noms_de_base(Ts, P, Ns),
-        foldl(essayer_de_joindre(Ts), Xs, Ns-Js0, _-Js)
+    ;   noms_de_base(Ts, P, NsP),
+        formes_attestees(Ts, Xs, NsP, [], Formes),
+        (   last(Formes, Joints) -> append(Joints, Js0, Js) ; Js = Js0 )
     ).
 
-essayer_de_joindre(Ts, X, Ns0-J0, Ns-J) :-
+% formes_attestees(+Ts, +Compléments, +NsP, +Joints, -Formes) : pour chaque complément d'un seul tenant avec ce qui
+% précède, si la forme qui va jusqu'à lui est au lexique, les S-I des compléments qu'elle couvre (du plus court au plus
+% long) ; la suite s'arrête au premier complément qui n'est pas d'un seul tenant
+formes_attestees(_, [], _, _, []).
+formes_attestees(Ts, [X|Xs], Ns0, Joints0, Formes) :-
     X = t(S, I, _, _, _, _, _, _, _, _),
     noms_de_base(Ts, X, NsX),
-    (   forme_attestee(Ts, Ns0, NsX)
-    ->  append(Ns0, NsX, Ns1), nom_ordonne(Ns1, Ns), J = [S-I|J0]
-    ;   Ns = Ns0, J = J0
+    (   d_un_seul_tenant_nomme(Ts, Ns0, NsX)
+    ->  append(Ns0, NsX, Ns1), nom_ordonne(Ns1, Ns), Joints = [S-I|Joints0],
+        (   forme_attestee(Ns) -> Formes = [Joints|Formes1] ; Formes = Formes1 ),
+        formes_attestees(Ts, Xs, Ns, Joints, Formes1)
+    ;   Formes = []
     ).
 
 % un nom propre T complément (nmod) d'un nom propre P, après lui, avec une particule, et que la grammaire ne joint pas
@@ -353,18 +361,19 @@ sous_de_base(Ts, t(S, I, _, _, _, _, _, _, _, _), X) :-
     enfant(Ts, S, I, C), dans_grappe_de_base(Ts, C),
     (   X = C ; sous_de_base(Ts, C, X) ).
 
-% la forme jointe est exactement « mots du nom de P, particule, [article,] mots du nom de T » : entre le dernier mot du
-% nom de P et le premier du nom de T, la particule (complément de T) et au plus un article, rien d'autre (un titre
-% compris) ; sa clé est celle du nom qui serait écrit (nom_du_texte/3 : la même graphie de surface)
-forme_attestee(Ts, NsP, NsT) :-
-    last(NsP, t(S, IDernier, _, _, _, _, _, _, _, _)),
+% la suite est d'un seul tenant : entre le dernier mot de ce qui précède et le premier du nom du complément, la
+% particule (complément de T) et au plus un article, rien d'autre (un titre compris)
+d_un_seul_tenant_nomme(Ts, NsAvant, NsT) :-
+    last(NsAvant, t(S, IDernier, _, _, _, _, _, _, _, _)),
     NsT = [t(S, IPremier, _, _, _, _, _, _, _, _)|_],
     IDernier < IPremier,
     Min is IDernier + 1, Max is IPremier - 1,
     findall(K, between(Min, Max, K), Ks),
     maplist(jeton(Ts, S), Ks, Entre),
-    liaison_de_la_forme(Entre, NsT),
-    append(NsP, NsT, Ns),
+    liaison_de_la_forme(Entre, NsT).
+
+% la clé de la forme est celle du nom qui serait écrit (nom_du_texte/3 : la même graphie de surface)
+forme_attestee(Ns) :-
     graphie_de_surface(Ns, Nom),
     normaliser_nom(Nom, Cle),
     nom_joint_atteste(Cle).
@@ -375,7 +384,8 @@ liaison_de_la_forme([C|Article], NsT) :-
     (   Article == [] -> true ; Article = [D], article(D) ).
 
 article(t(_, _, Fo, _, 'DET', _, _, R, _, _)) :-
-    rel_de_base(R, det), downcase_atom(Fo, F), memberchk(F, [the, le, la, les, 'l\'', 'l’', a, an, un, une]).
+    rel_de_base(R, det), downcase_atom(Fo, F),
+    memberchk(F, [the, le, la, les, 'l\'', 'l’', a, an, un, une, der, den, die, het, del, della]).
 
 % la graphie du texte, du premier au dernier mot du nom (sans point final, comme le nom écrit) ; sans positions
 % (un analyseur sans TokenRange), il n'y a pas de graphie de surface : erreur, jamais une forme reconstituée
@@ -386,13 +396,23 @@ graphie_de_surface(Ns, Nom) :-
     ;   throw(error(existence_error(positions_des_jetons, Ns), context(interpretation:graphie_de_surface/2, 'jeton sans position : la graphie de surface est inconnue')))
     ).
 
-% le lexique est un module de la base (charger_ressources, ou fourni par un test) : pas de repli, son absence arrête la lecture
+% le lexique est un module de la base (charger_ressources, ou fourni par un test) : pas de repli, son absence arrête la lecture.
+% Pour cette seule consultation, ’ vaut ' dans la forme du texte comme dans les clés du lexique (docs/CAMPAGNE_B_D1C.md,
+% § 7) : la clé v1 n'est pas changée
 nom_joint_atteste(Cle) :-
     (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
     ;   throw(error(existence_error(lexique_des_noms_joints, noms_joints_index),
                     context(interpretation:nom_joint_atteste/1, 'lexique des noms joints absent : charger la base (noms_joints_index.pl ; outils/base/reconstruire_chaine.pl)')))
     ),
-    noms_joints_index:nom_joint(Cle), !.
+    variante_d_apostrophe(Cle, Variante),
+    noms_joints_index:nom_joint(Variante), !.
+
+% les écritures de la clé, chaque apostrophe étant ' ou ’ (la clé sans apostrophe est la seule)
+variante_d_apostrophe(Cle, Variante) :-
+    atomic_list_concat(Parts0, '’', Cle), atomic_list_concat(Parts0, '\'', Droite),
+    atomic_list_concat([P|Ps], '\'', Droite),
+    foldl(avec_apostrophe, Ps, P, Variante).
+avec_apostrophe(P, A0, A) :- ( Q = '\'' ; Q = '’' ), atomic_list_concat([A0, Q, P], A).
 
 d_un_seul_tenant(Ts, S, I, H) :-
     Min is min(I, H) + 1, Max is max(I, H) - 1,

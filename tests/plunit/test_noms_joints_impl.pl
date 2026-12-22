@@ -4,6 +4,7 @@
     des particules et le contrôle de fraîcheur du lexique ; les exemples de la spécification sont testés à part.  */
 :- use_module('../../oedipamaas/socle/interpretation').
 :- use_module('../../oedipamaas/socle/noms_joints').
+:- use_module('../../oedipamaas/socle/noms_propres', []).
 :- use_module('../../oedipamaas/socle/empreinte_code').
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -110,6 +111,36 @@ test(autre_preposition_pas_de_jonction) :-
     noms(T, [m('Anne', 'Anne', 'PROPN', 0, root), m(in, in, 'ADP', 3, case), m('Green', 'Green', 'PROPN', 1, nmod)], Ns),
     assertion(Ns == ['Anne', 'Green']).
 
+% les articles du § 7 (der, den, die, het, del, della)
+test(articles_etendus, [forall(member(A, [der, den, die, het, del, della]))]) :-
+    format(atom(T), 'Alix van ~w Berg', [A]), format(atom(K), 'ALIX VAN ~w BERG', [A]), upcase_atom(K, Cle),
+    lexique([Cle]),
+    noms(T, [m('Alix', 'Alix', 'PROPN', 0, root), m(van, van, 'ADP', 4, case), m(A, A, 'DET', 4, det),
+             m('Berg', 'Berg', 'PROPN', 1, nmod)], Ns),
+    assertion(Ns == [T]).
+
+% ’ vaut ' pour la seule consultation, dans un sens comme dans l'autre ; le nom écrit garde la graphie du texte
+test(apostrophes_equivalentes, [forall(member(C-K, ['d’'-'ALIX D\'ORSO', 'd\''-'ALIX D’ORSO', 'd’'-'ALIX D’ORSO']))]) :-
+    lexique([K]), atomic_list_concat(['Alix ', C, 'Orso'], T),
+    noms(T, [m('Alix', 'Alix', 'PROPN', 0, root), m(C, de, 'ADP', 3, case), m('Orso', 'Orso', 'PROPN', 1, nmod)], Ns),
+    assertion(Ns == [T]).
+
+% la plus longue clé qui commence à la tête, sans que la plus courte soit au lexique
+test(plus_longue_cle_des_complements_directs) :-
+    lexique(['ANNE OF GREEN OF HILL']),
+    T = 'Anne of Green of Hill',
+    noms(T, [m('Anne', 'Anne', 'PROPN', 0, root), m(of, of, 'ADP', 3, case), m('Green', 'Green', 'PROPN', 1, nmod),
+             m(of, of, 'ADP', 5, case), m('Hill', 'Hill', 'PROPN', 1, nmod)], Ns),
+    assertion(Ns == ['Anne of Green of Hill']).
+
+% un seul niveau : « A de B de C » avec C complément de B ; seul B, complément direct de A, est examiné
+test(un_seul_niveau) :-
+    lexique(['ANNE OF GREEN', 'ANNE OF GREEN OF HILL']),
+    T = 'Anne of Green of Hill',
+    noms(T, [m('Anne', 'Anne', 'PROPN', 0, root), m(of, of, 'ADP', 3, case), m('Green', 'Green', 'PROPN', 1, nmod),
+             m(of, of, 'ADP', 5, case), m('Hill', 'Hill', 'PROPN', 3, nmod)], Ns),
+    assertion(Ns == ['Anne of Green', 'Hill']).
+
 test(sans_lexique_la_lecture_s_arrete, [throws(error(existence_error(lexique_des_noms_joints, _), _))]) :-
     absence_du_lexique, joseph(T, S), noms(T, S, _).
 
@@ -138,8 +169,22 @@ test(pas_de_particule_entre_deux_mots,
      [forall(member(K, ['MARY', 'OF MICE', 'D\'ALEMBERT', 'KING OF', 'A D\'', 'OFFICE CLERK', 'A OFF B', 'A THE B', '']))]) :-
     assertion(\+ cle_a_particule(K)).
 
-test(ecrire_un_lexique_vide_est_refuse, [throws(error(domain_error(liste_non_vide, []), _))]) :-
-    tmp_file(lexique_vide, F), ecrire_noms_joints(F, []).
+% vide : une donnée valide, chargée comme un prédicat défini (et non un lexique absent)
+test(le_lexique_vide_est_defini) :-
+    tmp_file(lexique_vide, D), make_directory(D), directory_file_path(D, 'noms_joints_index.pl', F),
+    ecrire_noms_joints(F, []),
+    absence_du_lexique, load_files(F, [redefine_module(true)]),
+    assertion(predicate_property(noms_joints_index:nom_joint(_), defined)),
+    findall(K, noms_joints_index:nom_joint(K), Ks), assertion(Ks == []),
+    joseph(T, S), noms(T, S, Ns), assertion(Ns == ['Arimathaea', 'Grail', 'Joseph']),
+    absence_du_lexique.
+
+test(role_titre_de_saint, [forall(member(M, ['Joseph (St)', 'Joseph (St.)', 'Anne (Ste)', 'Dormants (Sts)', 'X (Saint)',
+                                             'X (Sainte)']))]) :-
+    assertion(noms_propres:role_titre_de_saint(M)).
+test(role_qui_n_est_pas_un_titre, [forall(member(M, ['fils de Noé (les)', 'Icare de Carie (roi)', 'Icarus of Caria (King)',
+                                                     'Nef des fous (la)', 'Ivo Luke (order)', 'Joseph of Nazareth']))]) :-
+    assertion(\+ noms_propres:role_titre_de_saint(M)).
 
 test(le_lexique_ecrit_est_un_module_lisible) :-
     tmp_file(lexique, D), make_directory(D), directory_file_path(D, 'noms_joints_index.pl', F),
@@ -160,3 +205,41 @@ test(fraicheur_du_lexique) :-
     controler_chaine(B, R, M2), assertion(M2 == [noms_joints_index-produit_remplace]).
 
 :- end_tests(noms_joints_lexique).
+
+% --- la construction : les notations d'individu seules (docs/CAMPAGNE_B_D1C.md, § 7) ; demande OEDIPAMAAS_BASE (WordNet)
+base_la :- getenv('OEDIPAMAAS_BASE', B), directory_file_path(B, 'wordnet.qlf', F), exists_file(F).
+:- (   base_la -> true ; format(user_error, "noms_joints_construction saute : OEDIPAMAAS_BASE absente~n", []) ).
+
+faits_individus(
+    [ n('11H(...)'), libelle('11H(...)', en, 'male saints (with NAME)'), enfant('11H', '11H(...)', 0),
+      n('11H(ANNE)'), enfant('11H(...)', '11H(ANNE)', 1),
+      n('95A(...)'), libelle('95A(...)', en, 'the Greek heroic legends (II): heroes (with NAME)'), enfant('95A', '95A(...)', 0),
+      n('95A(GLAUCUS OF CRETE)'), enfant('95A(...)', '95A(GLAUCUS OF CRETE)', 1),
+      n('25F35(...)'), libelle('25F35(...)', en, 'tropical birds (with NAME)'), enfant('25F35', '25F35(...)', 0),
+      n('25F35(BIRD OF PARADISE)'), enfant('25F35(...)', '25F35(BIRD OF PARADISE)', 1),
+      n('11L61'), libelle('11L61', en, 'church'),
+      mot_cle('11H(ANNE)', fr, 'Anne de Bretagne (Ste)'),
+      mot_cle('11H(ANNE)', en, 'Anne of Brittany (St.)'),
+      mot_cle('11H(ANNE)', en, 'Icarus of Caria (King)'),
+      mot_cle('11H(ANNE)', fr, 'fils de Noé (les)'),
+      mot_cle('11L61', fr, 'Cité de Dieu (St)'),                      % pas une notation d'individu
+      mot_cle('25F35(BIRD OF PARADISE)', en, 'Oiseau de Paradis (St)') ]).    % nom entre parenthèses, pas une personne
+
+construire_individus(Ks) :-
+    getenv('OEDIPAMAAS_BASE', B), directory_file_path(B, 'wordnet.qlf', W), load_files(W, [redefine_module(true)]),
+    use_module('../../oedipamaas/socle/morphologie', []), morphologie:indexer,
+    faits_individus(Faits),
+    forall(member(N/A, [n/1, enfant/3, libelle/3, mot_cle/3, renvoi/2, equivalent/2, famille_cle/2, suffixe_cle/3,
+                        libelle_cle/4, mot_cle_cle/4, renvoi_mot/4, libelle_hors_arbre/3]),
+           dynamic(iconclass:N/A)),
+    forall(member(F, Faits), assertz(iconclass:F)),
+    abolish_all_tables,
+    noms_joints:cles_des_noms_joints(Ks).
+
+:- begin_tests(noms_joints_construction, [condition(base_la)]).
+
+test(seuls_les_individus_et_les_titres_de_saint) :-
+    construire_individus(Ks),
+    assertion(Ks == ['ANNE DE BRETAGNE', 'ANNE OF BRITTANY', 'GLAUCUS OF CRETE']).
+
+:- end_tests(noms_joints_construction).
