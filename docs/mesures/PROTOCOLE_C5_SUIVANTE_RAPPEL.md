@@ -1,4 +1,4 @@
-# Campagne c5 suivante et mesure du rappel de bout en bout : protocole (projet 0.2)
+# Campagne c5 suivante et mesure du rappel de bout en bout : protocole (projet 0.3)
 
 > Statut : **projet, non figé.** Il se fige (version 1.0, empreinte publiée) avant le premier tirage, et rien ne s'y
 > modifie ensuite d'après les sorties du moteur. Il répond aux arbitrages de la propriétaire du 20/12, § 5 (campagne
@@ -174,6 +174,26 @@ Chaque grandeur des § 5 à 7 est publiée par :
 
 Une cellule de moins de 20 couples jugés est publiée avec son intervalle et sans commentaire comparatif.
 
+## 9 bis. Validité sémantique et exploitabilité par famille (22/12)
+
+La propriétaire demande que les résultats montrent des gains effectifs de validité sémantique et d'exploitabilité, et non
+un nombre de tests ou de conclusions démontrées. La campagne mesure donc, en plus des grandeurs d'ensemble :
+
+- **Familles candidates** : au plus quatre familles N3 par langue, prises dans le classement du banc comparatif
+  (`BANC_COMPARATIF_CODAGE_LIBRE.md`, § 6), sans en choisir d'après les sorties des nouveaux états.
+- **Sur-tirage** : dans chaque famille candidate, et dans la meilleure vue de lecture de E7 pour cette famille, une strate
+  propre tirée jusqu'à 150 couples jugés (ou la strate entière) ; les poids corrigent ce sur-tirage pour les grandeurs
+  d'ensemble.
+- **Validité sémantique** : la précision de la famille dans cette vue, avec son intervalle de Clopper-Pearson, et la part
+  de codes justes à la bonne spécificité (ni trop générale, ni trop précise). Ce sont les grandeurs du critère R1 du banc
+  comparatif, que celui-ci reprend.
+- **Exploitabilité** : codes justes et bien spécifiques par texte et pour 1 000 descriptions (critère R6), et leur coût en
+  temps processeur (`docs/MESURE_ETAPES.md`) : secondes par annotation exploitable et coût pour 1 000 annotations
+  exploitables.
+- **Gain** : la différence de ces grandeurs entre E7 et l'état le plus récent, sur les mêmes textes et les mêmes jugements
+  (un couple présent dans les deux états a le même jugement). Un gain n'est annoncé que si l'intervalle de la différence
+  exclut 0.
+
 ## 10. Rappel de bout en bout et omissions
 
 Le rappel est la part des codes qu'un texte justifie et que le moteur produit. Il se mesure par deux instruments
@@ -263,6 +283,14 @@ avec la campagne, dit pour chaque artefact s'il est reproductible (et par quelle
 privée), ou perdu. Les archives suivent `outils/archives/` : archive privée complète, archive publique compatible avec les
 licences, manifeste contrôlé, et test de restauration dans un répertoire distinct, avec rejeu d'une mesure.
 
+**Condition d'exécution (22/12).** Deux exécutions du même état ont divergé sur 12 textes de 600 (`docs/CAMPAGNE_B_LOT1.md`,
+choix des sens supposés). Aucun état n'est exécuté pour cette campagne avant que cette divergence soit expliquée. Chaque
+état est exécuté **deux fois** sur P-comp et P-réel, sur la même machine, et les empreintes par texte des couples et des
+preuves sont comparées :
+- un texte complet dans les deux exécutions mais avec des empreintes différentes est un **défaut de déterminisme** : il est
+  compté, la campagne s'arrête et l'écart remonte ;
+- un texte complet dans une exécution et interrompu dans l'autre est un **effet du délai** : il est compté et sort de C.
+
 ## 12. Exécution
 
 1. Programme de mesure corrigé (§ 5 à 9), avec les contrôles du § 8 et la validation de couverture du § 5, écrit et testé
@@ -285,8 +313,10 @@ Les étapes 1 à 3 ne demandent aucun jugement et commencent avant le gel ; le g
 | 5 points | 1 256 | 883 | 2 139 | environ 320 |
 | 19/12 (pour mémoire) | 235 | 99 | 334 | — |
 
-Ces charges s'ajoutent à R-B (§ 10.2) et à l'échantillon des écartés (§ 6). Le choix de l'objectif engage une dépense de
-contre-annotation humaine : il est soumis à la propriétaire, et le gel attend sa réponse.
+Ces charges s'ajoutent à R-B (§ 10.2) et à l'échantillon des écartés (§ 6). **Objectif retenu le 22/12 : ± 5 points**
+(choix de la coordination, en l'absence de réponse de la propriétaire qui a demandé de ne pas attendre les arbitrages non
+bloquants ; elle peut le changer). La contre-annotation humaine (CAH v2, 15 %) est préparée sur cet échantillon, mais
+aucun annotateur externe n'est engagé sans son accord (arbitrage du 20/12, § 7, Q4).
 
 ## 13. Limites connues dès maintenant
 
