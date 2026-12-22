@@ -16,6 +16,12 @@
       date_extrait(D)        facultatif : la date de l'extrait (écrite dans le manifeste, `null` si elle manque ; non vide si donnée)
       requete_extrait(Fichier) facultatif (§ 7 ter, D11) : le FICHIER de la requête de l'extrait ; le manifeste en écrit le chemin absolu et le
                              sha256 hexadécimal (`null` s'il manque) ; un fichier absent est une erreur (existence_error(file, _))
+      variantes_l1v(Fichier) facultatif (§ 7 ter, D18) : la ressource déclarée L1v, les variantes de nom attestées par Iconclass (TSV à
+                             en-tête notation, langue, forme, libelle_source, classe, fondement, version_iconclass). Sa version_iconclass doit
+                             être « iconclass/data@<commit de L1> » (commit inconnu : erreur). Fichier absent, mal formé, vide ou d'une autre
+                             version : erreur. Une notation absente de L1, ou un couple (notation, langue) du registre des défauts : la
+                             ligne est comptée, écrite au manifeste et ignorée. Le manifeste publie le chemin et le sha256. Sans l'option,
+                             la table et son manifeste sont ceux d'avant (aucune clé, aucun fait ajouté).
       defauts(Fichier)       facultatif : le registre des défauts de ressource tiré par outils/requetes/defauts_ressource.pl
                              (BASE/defauts_ressource.pl : faits defaut_ressource(Notation, Langue, Id, Categorie)) ; sans lui, le
                              manifeste dit « aucune liste d'exclusion » (fichier null, entrées 0) ; donné, il est non vide
@@ -51,6 +57,7 @@
 :- use_module(library(json)).
 :- use_module(commun).
 :- use_module(references).
+:- use_module(normalisation_declaree, [normaliser/2]).
 
 % les divisions : 9 comprend 94 à 98 (la notation 9 est la mythologie et l'histoire classiques, 91 à 98)
 divisions_de_la_table(['7', '8', '9', '11H', '11HH']).
@@ -76,12 +83,13 @@ construire_table(Opts) :-
     (   option(classes_oeuvre(FichCl), Opts) -> must_be(atom, FichCl) ; FichCl = null ),
     (   option(classes_sujet(FichSuj), Opts) -> must_be(atom, FichSuj) ; FichSuj = null ),
     (   option(defauts(FichDef), Opts) -> must_be(atom, FichDef) ; FichDef = null ),
+    (   option(variantes_l1v(FichVar), Opts) -> must_be(atom, FichVar) ; FichVar = null ),
     (   exists_directory(Sortie) -> true ; existence_error(directory, Sortie) ),
     refuser_le_depot(Sortie),
     (   exists_directory(DirIc) -> true ; existence_error(directory, DirIc) ),
     % D8 : aucune sortie n'est une entrée ; les empreintes des entrées sont calculées avant toute écriture
     directory_file_path(Sortie, 'table_sujets.pl', FichTable), directory_file_path(Sortie, 'table_sujets.manifeste.json', FichManifeste),
-    entrees_de_construction([FichL2, FichDef, FichReq, FichCl, FichSuj], Entrees),
+    entrees_de_construction([FichL2, FichDef, FichReq, FichCl, FichSuj, FichVar], Entrees),
     findall(S, ( member(F, [FichTable, FichManifeste]), sorties_de_commande(F, Ss), member(S, Ss) ), Sorties),
     refuser_sorties_sur_entrees(Entrees, Sorties),
     sha256_fichier(FichL2, ShaL2),
@@ -98,6 +106,7 @@ construire_table(Opts) :-
     lire_l1(DirIc, L1Brut, FichiersL1, Comptes1),
     findall(N, member(l1(_, _, N), L1Brut), Ns0), sort(Ns0, NotationsL1),
     exclure(L1Brut, Defauts, L1, NExclus),
+    lire_variantes(FichVar, Commit, NotationsL1, Defauts, Variantes),
     lire_l2(FichL2, NotationsL1, ClassesOeuvre, ClassesSujet, L2, Comptes2),
     avertissements(L1, L2, Avertissements),
     forall(member(Av, Avertissements), format(user_error, "construire_table : avertissement : ~s~n", [Av])),
@@ -105,7 +114,7 @@ construire_table(Opts) :-
     findall(r(Cle, Chap, Vers, N, La, Lib),
             ( member(l1(La, Lib, N), L1), references_citees(Lib, Refs), member(ref(Cle, Chap, Vers, _), Refs) ),
             Rs0), sort(Rs0, Refs),
-    ecrire_table(Sortie, L1, L2, Persos, Refs),
+    ecrire_table(Sortie, L1, L2, Persos, Refs, Variantes),
     empreinte_des_defauts(Defauts, EmpDef),
     directory_file_path(Sortie, 'table_sujets.pl', Table), sha256_fichier(Table, ShaTable),
     empreinte_du_code(Code),
@@ -115,6 +124,7 @@ construire_table(Opts) :-
     compter_langues(L1, CL1),
     (   FichDef == null -> NoteExclusions = "aucune liste d'exclusion" ; NoteExclusions = null ),
     classes_du_manifeste(FichCl, ClassesOeuvre, ClassesManifeste),
+    manifeste_des_variantes(Variantes, SourcesVar, ComptesVar),
     Manifeste = obj([ 'protocole_sujets'-"1.0",
                       type-"table_sujets",
                       "table"-obj([fichier-"table_sujets.pl", sha256-ShaTable]),
@@ -125,7 +135,7 @@ construire_table(Opts) :-
                                                    classes_extrait-Comptes2.classes_extrait,
                                                    classes_oeuvre-InfoClasses,
                                                    classes_sujet-InfoClassesSujet,
-                                                   classes_oeuvre_exclues-ClassesManifeste ]) ]),
+                                                   classes_oeuvre_exclues-ClassesManifeste ]) | SourcesVar ]),
                       exclusions-obj([ fichier-BaseDef, sha256_fichier-ShaDef, empreinte-EmpDef,
                                        version_registre-VersionRegistre, entrees-ND, note-NoteExclusions ]),
                       comptes-obj([ libelles_l1-NL1, libelles_l1_par_langue-obj(CL1),
@@ -147,7 +157,7 @@ construire_table(Opts) :-
                                     l2_elements_gardes-Comptes2.elements_gardes,
                                     l2_elements_gardes_par_classe_de_sujet-Comptes2.gardes_par_classe_sujet,
                                     l2_elements_gardes_sans_p31-Comptes2.gardes_sans_p31,
-                                    personnages-NP, references_associees-NR ]),
+                                    personnages-NP, references_associees-NR | ComptesVar ]),
                       avertissements-Avertissements,
                       code-obj([empreinte-Code]) ]),
     directory_file_path(Sortie, 'table_sujets.manifeste.json', FM),
@@ -469,13 +479,92 @@ trier_ligne_l2(ANotations, AOeuvres, ASujets, r(Qid, Not, La, Type, Lib, _), acc
     ;   C = C1, Es = [l2(Qid, La, Type, Lib, Not)|Es0]
     ).
 
+% --- L1v (§ 7 ter, D18) ----------------------------------------------------------------------------------------------------------
+
+entete_l1v(["notation", "langue", "forme", "libelle_source", "classe", "fondement", "version_iconclass"]).
+
+% lire_variantes(+Fichier, +Commit, +NotationsL1, +Defauts, -Variantes) : Fichier = null : aucune (Variantes = aucune). Sinon
+% Variantes = variantes(Info, Gardees, Ignorees, NLues) : Gardees = [v(Ligne, Langue, Forme, Notation)] dans l'ordre du fichier,
+% Ignorees = [i(Ligne, Notation, Langue, Motif)], Motif ∈ notation_absente_de_l1 | libelle_exclu_par_defaut (dans cet ordre : une notation
+% est absente de L1 si aucune langue ne la porte, avant exclusion, comme pour L2 ; l'exclusion porte sur le couple notation × langue).
+% Le numéro de ligne est celui du fichier (l'en-tête est la ligne 1). Aucun repli : toute anomalie lève une erreur.
+lire_variantes(null, _, _, _, aucune) :- !.
+lire_variantes(F, Commit, NotationsL1, Defauts, variantes(Info, Gardees, Ignorees, NLues)) :-
+    (   exists_file(F) -> true ; existence_error(file, F) ),
+    (   Commit == null
+    ->  throw(error(existence_error(commit_iconclass, F),
+                    context(construire_table/1, 'sans commit de L1, la version de L1v ne peut pas être vérifiée : donner --commit-iconclass')))
+    ;   true
+    ),
+    string_concat("iconclass/data@", Commit, Version),
+    sha256_fichier(F, Sha),
+    absolute_file_name(F, Abs0, [file_type(regular)]), atom_string(Abs0, Abs),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_lignes_tsv(S, Lignes), close(S)),
+    entete_l1v(Entete),
+    (   Lignes = [Tete|Corps], split_string(Tete, "\t", "", Entete) -> true
+    ;   throw(error(syntax_error(entete_l1v), context(construire_table/1, F)))
+    ),
+    (   Corps == [] -> throw(error(existence_error(variantes_l1v, F), context(construire_table/1, 'ressource L1v sans aucune ligne'))) ; true ),
+    foldl(valider_ligne_l1v(F, Version), Corps, Rows, 2, _),
+    refuser_les_doublons(F, Rows),
+    ensemble_en_arbre(NotationsL1, ANotations),
+    ensemble_en_arbre(Defauts, ADefauts),
+    maplist(classer_variante(ANotations, ADefauts), Rows, Classees),
+    findall(v(L, La, Forme, N), member(gardee(L, La, Forme, N), Classees), Gardees),
+    findall(i(L, N, La, Motif), member(ignoree(L, N, La, Motif), Classees), Ignorees),
+    length(Rows, NLues),
+    forall(member(i(L, N, La, Motif), Ignorees),
+           format(user_error, "construire_table : avertissement : L1v ligne ~d ignorée (~w) : ~w ~w~n", [L, Motif, N, La])),
+    Info = obj([fichier-Abs, sha256-Sha, version_iconclass-Version]).
+
+lire_lignes_tsv(S, Ls) :-
+    read_line_to_string(S, L),
+    (   L == end_of_file -> Ls = [] ; Ls = [L|Ls1], lire_lignes_tsv(S, Ls1) ).
+
+valider_ligne_l1v(F, Version, Ligne, r(N, La, Forme, Not), N, N1) :-
+    N1 is N + 1,
+    (   split_string(Ligne, "\t", "", Champs), Champs = [Not0, La0, Forme, _Libelle, Classe, _Fondement, Ver],
+        forall(member(C, Champs), ( C \== "", split_string(C, "", " \r", [C]) ))
+    ->  true
+    ;   erreur_l1v(sept_champs_non_vides, Ligne, F, N)
+    ),
+    (   re_match("^[0-9][^\\s|]*(?: [^|]*)?$", Not0) -> atom_string(Not, Not0) ; erreur_l1v(notation_l1v, Not0, F, N) ),
+    (   memberchk(La0, ["fr", "en"]) -> atom_string(La, La0) ; erreur_l1v(langue_l1v, La0, F, N) ),
+    (   Classe == "V" -> true ; erreur_l1v(classe_v, Classe, F, N) ),
+    (   normaliser(Forme, norm(Norm, _, _, _)), Norm \== "" -> true ; erreur_l1v(forme_non_vide_apres_normalisation, Forme, F, N) ),
+    (   Ver == Version -> true ; erreur_l1v(version_iconclass_l1, Ver, F, N) ).
+
+erreur_l1v(Domaine, Valeur, F, N) :- throw(error(domain_error(Domaine, Valeur), context(construire_table/1, F:N))).
+
+% doublon (§ 3 quater) : même (notation, langue, forme NORMALISÉE), quels que soient la casse, l'article initial ou le libellé source
+refuser_les_doublons(F, Rows) :-
+    findall((Not-La-Norm)-N, ( member(r(N, La, Forme, Not), Rows), normaliser(Forme, norm(Norm, _, _, _)) ), Ps0), msort(Ps0, Ps),
+    (   append(_, [K-_, K-N2|_], Ps) -> erreur_l1v(ligne_l1v_unique, K, F, N2) ; true ).
+
+classer_variante(ANotations, ADefauts, r(L, La, Forme, N), C) :-
+    (   \+ get_assoc(N, ANotations, _) -> C = ignoree(L, N, La, notation_absente_de_l1)
+    ;   get_assoc(N-La, ADefauts, _) -> C = ignoree(L, N, La, libelle_exclu_par_defaut)
+    ;   C = gardee(L, La, Forme, N)
+    ).
+
+% manifeste_des_variantes(+Variantes, -PairesDesSources, -PairesDesComptes) : sans L1v, aucune clé (le manifeste est inchangé)
+manifeste_des_variantes(aucune, [], []).
+manifeste_des_variantes(variantes(Info, Gardees, Ignorees, NLues), [variantes_l1v-Info],
+                        [ variantes_l1v-NG, variantes_l1v_lignes_lues-NLues,
+                          variantes_l1v_ignorees-obj([ notation_absente_de_l1-NA, libelle_exclu_par_defaut-ND ]),
+                          variantes_l1v_lignes_ignorees-Liste ]) :-
+    length(Gardees, NG),
+    aggregate_all(count, member(i(_, _, _, notation_absente_de_l1), Ignorees), NA),
+    aggregate_all(count, member(i(_, _, _, libelle_exclu_par_defaut), Ignorees), ND),
+    findall(obj([ligne-L, notation-N, langue-La, motif-M]), member(i(L, N, La, M), Ignorees), Liste).
+
 % --- l'écriture -------------------------------------------------------------------------------------------------------------------
 
-ecrire_table(Sortie, L1, L2, Persos, Refs) :-
+ecrire_table(Sortie, L1, L2, Persos, Refs, Variantes) :-
     directory_file_path(Sortie, 'table_sujets.pl', F),
-    ecrire_fichier_atomique(F, ecrire_faits(L1, L2, Persos, Refs)).
+    ecrire_fichier_atomique(F, ecrire_faits(L1, L2, Persos, Refs, Variantes)).
 
-ecrire_faits(L1, L2, Persos, Refs, O) :-
+ecrire_faits(L1, L2, Persos, Refs, Variantes, O) :-
     format(O, "% Table des sujets déclarés (docs/CANAL_SUJETS.md, § 3) : fichier GÉNÉRÉ par oedipamaas/sujets/construire_table.pl ; ne pas le modifier.~n", []),
     format(O, "% libelle(Langue, Chaine, Notation)                          : L1, un libellé Iconclass (CC0)~n", []),
     format(O, "% libelle_wikidata(Qid, Langue, Type, Chaine, Notation)      : L2, un libellé ou alias Wikidata (CC0), Type : label | alias~n", []),
@@ -488,6 +577,13 @@ ecrire_faits(L1, L2, Persos, Refs, O) :-
     nl(O),
     forall(member(N-C, Persos), ecrire_fait(O, personnage(N, C))),
     nl(O),
-    forall(member(r(Cle, Chap, Vers, N, La, Lib), Refs), ecrire_fait(O, reference_notation(Cle, Chap, Vers, N, La, Lib))).
+    forall(member(r(Cle, Chap, Vers, N, La, Lib), Refs), ecrire_fait(O, reference_notation(Cle, Chap, Vers, N, La, Lib))),
+    ecrire_variantes(Variantes, O).
+
+% sans L1v, rien n'est ajouté au fichier (même octets qu'avant D18)
+ecrire_variantes(aucune, _).
+ecrire_variantes(variantes(_, Gardees, _, _), O) :-
+    format(O, "~n% variante_iconclass(Ligne, Langue, Forme, Notation)            : L1v (D18), une variante de nom attestée par Iconclass ; Ligne : ligne de la ressource~n", []),
+    forall(member(v(L, La, Forme, N), Gardees), ecrire_fait(O, variante_iconclass(L, La, Forme, N))).
 
 ecrire_fait(O, F) :- write_term(O, F, [quoted(true), max_depth(0), spacing(next_argument)]), write(O, '.'), nl(O).
