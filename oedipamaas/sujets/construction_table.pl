@@ -536,8 +536,9 @@ valider_ligne_l1v(F, Version, Ligne, r(N, La, Forme, Not), N, N1) :-
 
 erreur_l1v(Domaine, Valeur, F, N) :- throw(error(domain_error(Domaine, Valeur), context(construire_table/1, F:N))).
 
+% doublon (§ 3 quater) : même (notation, langue, forme NORMALISÉE), quels que soient la casse, l'article initial ou le libellé source
 refuser_les_doublons(F, Rows) :-
-    findall((Not-La-Forme)-N, member(r(N, La, Forme, Not), Rows), Ps0), msort(Ps0, Ps),
+    findall((Not-La-Norm)-N, ( member(r(N, La, Forme, Not), Rows), normaliser(Forme, norm(Norm, _, _, _)) ), Ps0), msort(Ps0, Ps),
     (   append(_, [K-_, K-N2|_], Ps) -> erreur_l1v(ligne_l1v_unique, K, F, N2) ; true ).
 
 classer_variante(ANotations, ADefauts, r(L, La, Forme, N), C) :-

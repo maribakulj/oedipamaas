@@ -82,6 +82,15 @@ remplacer_dans_la_ligne(N, Avant, Apres, Ls0, Ls) :-
 seulement_l_entete([E|_], [E]).
 ligne_repetee(Ls0, Ls) :- nth1(2, Ls0, L), append(Ls0, [L], Ls).
 ligne_vide(Ls0, Ls) :- append(Ls0, [""], Ls).
+% des lignes synthétiques en plus (autre libellé source que celles de la fixture)
+ajouter_lignes(Specs, Ls0, Ls) :-
+    commit(C),
+    maplist({C}/[ligne(N, La, Forme), L]>>format(string(L), "~s\t~w\t~s\tautre libellé fictif\tV\tessai\ticonclass/data@~w", [N, La, Forme, C]), Specs, Plus),
+    append(Ls0, Plus, Ls).
+
+% une table dédiée : la fixture et ces lignes en plus
+charger_avec_lignes(Specs) :-
+    variante_de_fixture(ajouter_lignes(Specs), V), donnee('l1v_defauts.pl', Def), construire(avec(V), avec(Def), D), charger_table(D).
 
 erreur_de_construction(Variantes, Erreur) :-
     nouveau_dossier(D), options(D, avec(Variantes), sans, Opts),
@@ -164,6 +173,13 @@ test(compte_de_variantes_incoherent, [throws(error(domain_error(variantes_confor
     directory_file_path(D, 'table_sujets.manifeste.json', F),
     setup_call_cleanup(open(F, write, O, [encoding(utf8)]), json_write_dict(O, M), close(O)),
     charger_table(D).
+
+% § 3 quater : le doublon se juge sur (notation, langue, forme NORMALISÉE), quel que soit le libellé source
+test(doublon_de_forme_normalisee, [forall(member(Forme, ["WAAST", "waast", "L'Waast"])), true(E = domain_error(ligne_l1v_unique, _))]) :-
+    variante_de_fixture(ajouter_lignes([ligne("11H(VEDASTUS)", fr, Forme)]), F), erreur_de_construction(F, E).
+
+test(meme_forme_normalisee_autre_notation_admise, [true(E == aucune)]) :-
+    variante_de_fixture(ajouter_lignes([ligne("92Z1", fr, "WAAST")]), F), erreur_de_construction(F, E).
 
 :- end_tests(l1v_table).
 
@@ -274,6 +290,24 @@ test(reference_nue_sujet_non_confrontee, [true(S == declare(reference('genesis 2
     designer(fr, sujet, "Genèse 22", designation(S, _, _, _, _)).
 
 :- end_tests(l1v_reference).
+
+% § 3 quater : une notation de variante incompatible donne ambigu, même si une autre notation de l'union est compatible
+:- begin_tests(l1v_reference_union, [setup(charger_avec_lignes([ ligne("92Z1", fr, "Akéda"),
+                                                                 ligne("71Z1", fr, "le sacrifice d'Isaac"),
+                                                                 ligne("92Z1", fr, "le sacrifice d'Isaac") ]))]).
+
+test(variante_partagee_dont_une_notation_incompatible, forall(member(Ch, ["Akéda (Gn 22)", "Akéda par Rubens (Gn 22)"]))) :-
+    designe(fr, Ch, S, Ns, P),
+    assertion(S == ambigu(['71Z1', '92Z1'], [usage_conventionnel, reference('genesis 22')])),
+    assertion(Ns == ['71Z1', '92Z1']),
+    assertion(aggregate_all(count, member(e(iconclass_variante, _, _, "Akéda", _), P), 2)).
+
+test(libelle_compatible_et_variante_incompatible_parmi_plusieurs) :-
+    designe(fr, "Le sacrifice d'Isaac (Gn 22)", S, Ns, _),
+    assertion(S == ambigu(['71Z1', '92Z1'], [usage_conventionnel, reference('genesis 22')])),
+    assertion(Ns == ['71Z1', '92Z1']).
+
+:- end_tests(l1v_reference_union).
 
 % --- sans L1v : rien ne change -------------------------------------------------------------------------------------------------------------
 :- begin_tests(l1v_absente).

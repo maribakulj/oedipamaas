@@ -51,8 +51,9 @@
          d'un personnage déjà désigné (étape 2) n'ajoute rien, pas même sa provenance. L1v ne sert pas à l'étape 4 ; elle ne désigne
          seule (usage_conventionnel) qu'une forme que les étapes 2 à 4 ne désignent pas.
          Dans la confrontation de D4 et D17, la désignation par L1v est une désignation À PART (elle ne rachète jamais une autre
-         désignation incompatible : elle ne conduit qu'à ambigu) ; un segment égal à une variante, suivi d'un complément, y compte comme
-         un segment-personnage.
+         désignation incompatible : elle ne conduit qu'à ambigu) ; une seule notation de variante incompatible avec la référence suffit,
+         même si d'autres notations de l'union sont compatibles (§ 3 quater) ; un segment égal à une variante, suivi d'un complément, y
+         compte comme un segment-personnage.
       4. prefixe_de_titre : la déclaration est un libellé (étape 3, jamais un personnage : D13, un segment que l'étape 2 reconnaît comme
          nom de personnage n'est pas candidat, « Helena by Rossetti » ne désigne rien, ni le personnage ni une scène) suivi d'un complément d'agent ou de lieu :
          connecteur (par, by, à, au, aux, at, in, dans) puis un nom propre (mots à majuscule, particules admises : de, du, van...).
@@ -182,14 +183,15 @@ concilier(Langue, Forme, FormeCasse, false, DR, D) :-
     confronter_variantes(DVs, DR, DFs, D0, D).
 
 % D18 : la désignation L1v ne sert qu'à conduire à ambigu. D0 est la conclusion sans L1v. Quand la référence l'emporte (D0 == DR),
-% D0 reste telle quelle sauf si une désignation L1v est incompatible avec la référence. Quand D0 est déjà un conflit, L1v s'y ajoute
+% D0 reste telle quelle sauf si UNE notation d'une désignation L1v est incompatible avec la référence, même si d'autres notations de
+% l'union sont compatibles (SPEC_CORRECTION_L1V v0.4, § 3 quater). Quand D0 est déjà un conflit, L1v s'y ajoute
 % comme hors référence (ajouter_variantes/3). L1v ne peut donc ni faire monter un statut, ni racheter une désignation incompatible.
 confronter_variantes([], _, _, D, D) :- !.
 confronter_variantes(DVs, DR, DFs, D0, D) :-
     DR = d(_, NsR, _),
     (   D0 \== DR
     ->  ajouter_variantes(D0, DVs, D)
-    ;   member(d(_, NsV, _), DVs), \+ compatibles(NsR, NsV)
+    ;   member(d(_, NsV, _), DVs), member(N, NsV), \+ compatibles(NsR, [N])
     ->  append([DR|DFs], DVs, Ds), unir(Ds, D)
     ;   D = D0
     ).

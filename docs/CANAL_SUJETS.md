@@ -191,16 +191,16 @@ table v2 est gardée telle quelle.
   (D1, D2) reconnaît, même si D13 n'en tire aucune désignation d'épisode ; sa désignation est celle que cette étape donne
   au segment. « Helena by Rossetti (Gn 22) » a ainsi le statut, les notations et la provenance de « Helena (Gn 22) ».
   Hors de la confrontation, D13 est inchangé. La règle ne peut que faire descendre un statut.
-- **D18 (orchestrateur, 22/12 ; spécification SPEC_CORRECTION_L1V v0.3, amendements de la revue et précisions du
-  § 3 ter). Variantes de nom attestées par Iconclass (L1v).**
+- **D18 (orchestrateur, 22/12 ; spécification SPEC_CORRECTION_L1V v0.4, amendements de la revue, précisions du
+  § 3 ter et adjudications du § 3 quater). Variantes de nom attestées par Iconclass (L1v).**
   - **Défaut corrigé.** Les variantes qu'un libellé Iconclass donne entre parenthèses (« Vaast ou Vedastus (Vedast, Waast,
     Gast) ») ne désignaient rien seules.
   - **Source.** Une ressource versionnée, figée et revue (`variantes_iconclass_v0_1.tsv`, hors dépôt), jamais une règle
     d'extraction des parenthèses. Colonnes : `notation`, `langue`, `forme`, `libelle_source`, `classe` (V seulement),
     `fondement`, `version_iconclass` (`iconclass/data@<commit>`). Elle entre dans la construction par
     `--variantes-l1v FICHIER` ; le manifeste de table publie son chemin, son sha256, sa version et les comptes. Fichier
-    absent, mal formé (en-tête, champ vide, langue hors fr/en, classe autre que V, forme vide après normalisation, ligne en
-    double, aucune ligne) ou d'une autre version que L1 (commit inconnu compris) : erreur, rien n'est écrit. Une notation
+    absent, mal formé (en-tête, champ vide, langue hors fr/en, classe autre que V, forme vide après normalisation, deux lignes
+    de même notation, langue et forme normalisée quel que soit le libellé source, aucune ligne) ou d'une autre version que L1 (commit inconnu compris) : erreur, rien n'est écrit. Une notation
     absente de L1, ou un couple notation × langue du registre des défauts : la ligne est comptée, listée au manifeste et
     ignorée. Sans l'option, la table, son manifeste et les désignations sont ceux d'avant.
   - **Règle.** À l'étape de l'égalité (§ 9, « Ordre de décision »), la forme normalisée de la déclaration (§ 4) égale la
@@ -226,11 +226,12 @@ table v2 est gardée telle quelle.
     L1v (l'en-tête est la ligne 1), `Forme` la variante telle qu'écrite. Dans la sortie : `source` `iconclass_variante`,
     `id` le numéro de ligne, `libelle` la forme.
   - **Confrontation D4 et D17.** La désignation par L1v est confrontée à la référence, à part des autres désignations, et
-    seulement pour conduire à `ambigu` : incompatible, elle donne `ambigu` sur l'union, fondement
-    `[usage_conventionnel, reference(R)]` ; compatible, elle ne change rien et ne rachète jamais une autre désignation
+    seulement pour conduire à `ambigu` : dès qu'une de ses notations est incompatible, même si d'autres notations de l'union
+    sont compatibles (§ 3 quater), elle donne `ambigu` sur l'union, fondement `[usage_conventionnel, reference(R)]` ; quand
+    toutes ses notations sont compatibles, elle ne change rien et ne rachète jamais une autre désignation
     incompatible. Un segment égal à une variante, suivi d'un complément, compte comme un segment-personnage : « Waast by
-    Rubens (Gn 22) » a le statut de « Waast (Gn 22) ». Quand la référence l'emporte et que la désignation L1v est
-    compatible, la sortie est inchangée, provenance comprise ; quand il y a déjà conflit, la règle « pas de montée »
+    Rubens (Gn 22) » a le statut de « Waast (Gn 22) ». Quand la référence l'emporte et que les notations L1v sont
+    toutes compatibles, la sortie est inchangée, provenance comprise ; quand il y a déjà conflit, la règle « pas de montée »
     s'applique (notation nouvelle : union ; sinon provenance seule).
 - **Reste noté, non corrigé (R3).** `prefixe_de_titre` lit toute majuscule d'un titre anglais comme un nom propre
   (« … by Night »). La désignation reste sous hypothèse ; le point sera mesuré avant d'être changé.
