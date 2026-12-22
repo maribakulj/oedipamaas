@@ -10,6 +10,9 @@
 :- use_module(library(json)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(yall)).
+:- use_module('../../preference/rangs_construction').
+:- use_module('../../../oedipamaas/socle/empreinte_code').
 
 :- dynamic ici/1.
 :- prolog_load_context(directory, D), assertz(ici(D)).
@@ -86,7 +89,7 @@ ligne_texte(D, [La, F, G, E, N]) :- get_dict(langue, D, L0), atom_string(La, L0)
 
 produit(Dir) :- fabriquer(Dir), lancer(Dir, [], 0).
 
-:- begin_tests(produire_o, [cleanup(true)]).
+:- begin_tests(produire_o, [cleanup(supprimer_la_base_des_rangs)]).
 
 test(production, [setup(fabriquer(Dir)), cleanup(nettoyer(Dir)), true(Code == 0)]) :- lancer(Dir, [], Code).
 
@@ -186,6 +189,120 @@ test(pref_vrai_six_niveaux, [setup(( cs_pref(Cs), fabriquer_libre(Dir, Cs, [text
 % --pref=true : un couple sans a_pref_rang est une erreur (jamais un repli)
 test(pref_vrai_sans_a_pref_rang_est_une_erreur, [setup(fabriquer(Dir)), cleanup(nettoyer(Dir)), true((Code \== 0, sub_string(Err, _, _, _, "a_pref_rang")))]) :-
     lancer(Dir, ['--pref=true'], Code, Err).
+
+% --- --run-pref / --base-pref : a_pref_rang calculé à partir du rejeu des mêmes textes sous rang_traduction_cumule (rang_premiere_preuve.pl) -------------
+% Un index des rangs minuscule, sur des ressources inventées : « flibber », sens 00000200 de rang 1, sens 00000100 de rang 2 (index.sense) ; la base et
+% l'index sont construits par le code du dépôt (empreinte du code contrôlée), une fois pour le fichier.
+
+ecrire_texte(Chemin, Texte) :-
+    file_directory_name(Chemin, Dir), make_directory_path(Dir),
+    setup_call_cleanup(open(Chemin, write, S, [encoding(utf8)]), format(S, "~w", [Texte]), close(S)).
+ecrire_bz2(Chemin, Texte) :-
+    file_name_extension(Brut, bz2, Chemin), ecrire_texte(Brut, Texte),
+    process_create(path(bzip2), ['-f', '-q', Brut], [process(P)]), process_wait(P, exit(0)).
+
+ressource(wn, 'data.noun', "  1 Echantillon invente.\n00000100 03 n 01 flibber 0 000 | premier synset\n00000200 03 n 01 flibber 0 000 | second synset\n").
+ressource(wn, 'data.verb', "  1 Echantillon invente.\n00000300 29 v 01 glorp 0 000 | verbe\n").
+ressource(wn, 'data.adj', "  1 Echantillon invente.\n00000400 00 a 01 zorgon 0 000 | adjectif\n").
+ressource(wn, 'data.adv', "  1 Echantillon invente.\n00000500 02 r 01 vite 0 000 | adverbe\n").
+ressource(wn, 'index.sense', "flibber%1:03:00:: 00000200 1 5\nflibber%1:03:00:: 00000100 2 3\nglorp%2:29:00:: 00000300 1 2\nzorgon%3:00:00:: 00000400 1 0\nvite%4:02:00:: 00000500 1 0\n").
+ressource(dbnary, 'fr_dbnary_ontolex.ttl.bz2', "@prefix dbnary: <http://kaiko.getalp.org/dbnary#> .\n@prefix dbn-fra: <http://kaiko.getalp.org/dbnary/fra/> .\n@prefix lexinfo: <http://www.lexinfo.net/ontology/2.0/lexinfo#> .\n@prefix lexvo: <http://lexvo.org/id/iso639-3/> .\n@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\ndbn-fra:machin__nom__1 a ontolex:LexicalEntry, ontolex:Word ;\n    rdfs:label \"machin\"@fr ;\n    lexinfo:partOfSpeech lexinfo:noun ;\n    ontolex:sense dbn-fra:__ws_1_machin__nom__1 .\n\ndbn-fra:__tr_eng_1_machin__nom__1 a dbnary:Translation ;\n    dbnary:isTranslationOf dbn-fra:machin__nom__1 ;\n    dbnary:targetLanguage lexvo:eng ;\n    dbnary:writtenForm \"flibber\"@en .\n").
+ressource(dbnary, 'fr_dbnary_lime.ttl.bz2', "@prefix dbnary: <http://kaiko.getalp.org/dbnary#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix lime: <http://www.w3.org/ns/lemon/lime#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<http://kaiko.getalp.org/dbnary/fra/> a lime:Lexicon ;\n    dbnary:wiktionaryDumpVersion \"20261101\" ;\n    dcterms:created \"2026-11-11\"^^xsd:date ;\n    dcterms:modified \"2026-11-11\"^^xsd:date .\n").
+
+:- dynamic base_des_rangs/1.
+supprimer_la_base_des_rangs :- forall(retract(base_des_rangs(B)), ( file_directory_name(B, D), delete_directory_and_contents(D) )).
+base_indexee(Base) :- base_des_rangs(Base), !.
+base_indexee(Base) :-
+    tmp_file(produire_o_rangs, Dir), make_directory_path(Dir),
+    directory_file_path(Dir, wn, Wn), directory_file_path(Dir, dbnary, Db), directory_file_path(Dir, base, Base), make_directory_path(Base),
+    findall(F-H, ( ressource(G, Nom, T), ( G == wn -> D = Wn ; D = Db ), directory_file_path(D, Nom, F),
+                   ( file_name_extension(_, bz2, Nom) -> ecrire_bz2(F, T) ; ecrire_texte(F, T) ), sha256_fichier(F, H) ), FHs),
+    findall(config(empreinte_declaree, d(F, H)), member(F-H, FHs), Emp),
+    Cfg = [ config(wordnet_version, '3.0'), config(wordnet_dossier, Wn),
+            config(wordnet_fichiers, [f(n, 'data.noun'), f(v, 'data.verb'), f(a, 'data.adj'), f(r, 'data.adv')]),
+            config(wordnet_index_sense, 'index.sense'), config(dbnary_dossier, Db), config(dbnary_version, 'extraction essai du dump 20261101'),
+            config(dbnary_telechargement, '2026-11-28'), config(dbnary_ontolex, 'fr_dbnary_ontolex.ttl.bz2'),
+            config(dbnary_lime, 'fr_dbnary_lime.ttl.bz2') | Emp ],
+    rangs_construction:construire_index(Cfg, Base, [comptes(_)]),
+    assertz(base_des_rangs(Base)).
+
+% le rejeu sous la politique : les codes du corpus standard, leur première preuve ; rang 1 : sens 100000200 ; rang 2 : 100000100 ; aucun appui : []
+appui_json(S0, J) :- format(string(J), '{"lt":"en","cat":"n","w":"flibber","t":"t","k":"p","s0":"~w","o":"o1"}', [S0]).
+code_json(N, NP, Appuis, J) :-
+    maplist(appui_json, Appuis, As), atomic_list_concat(As, ',', Ja),
+    numlist(1, NP, Is), findall(x, member(_, Is), Xs), atomic_list_concat(Xs, '","', Jx),
+    format(string(J), '{"n":"~w","ps":["~w"],"ordre":[{"i":1,"sigma":"s","j":[~w],"x":0}]}', [N, Jx, Ja]).
+
+texte_pref(L, K, G, Statut, Codes, J) :-
+    maplist([c(N, NP, A), C]>>code_json(N, NP, A, C), Codes, Cs), atomic_list_concat(Cs, ',', Jc),
+    format(string(J), '{"langue":"~w","k":~d,"g":"~w","v":{"statut":"~w"},"conditionnels":[~w],"autres":[]}', [L, K, G, Statut, Jc]).
+
+% Fr : statut du texte fr 1 positif sous la politique
+textes_pref(Fr, [T1, T2, T3]) :-
+    ( Fr == "interrompu" -> Codes = [] ; Codes = [c('D4', 1, ['100000200']), c('A1', 2, ['100000200', '100000100']), c('B2', 5, ['100000200']),
+                                                  c('C3', 1, ['100000200']), c('E5', 1, ['100000999'])] ),
+    texte_pref(fr, 1, positif, Fr, Codes, T1), texte_pref(fr, 1, indetermine, "interrompu", [], T2),
+    texte_pref(en, 2, indetermine, "conditionnel", [c('B2', 1, []), c('A1', 1, ['100000999'])], T3).
+
+% Dir : le corpus standard ; Dir/pref : le rejeu sous la politique ; Base : la base indexée. Politique, Sha : ce que dit passe_rejeu.json
+fabriquer_pref(Dir, Base, Fr, Politique, Sha0) :-
+    base_indexee(Base), fabriquer(Dir),
+    directory_file_path(Dir, pref, P), make_directory_path(P),
+    textes_pref(Fr, Ts), directory_file_path(P, 'codage_preuves.jsonl', FP), ecrire(FP, Ts),
+    ( Sha0 == index -> directory_file_path(Base, 'rangs_sens.pl', I), sha256_fichier(I, Sha) ; Sha = Sha0 ),
+    format(string(Passe), '{"preference":{"politique":"~w","version":1,"index":{"sha256":"~w"}}}', [Politique, Sha]),
+    directory_file_path(P, 'passe_rejeu.json', FR), ecrire(FR, [Passe]).
+
+options_pref(Dir, Base, [A, B]) :-
+    directory_file_path(Dir, pref, P), format(atom(A), '--run-pref=~w', [P]), format(atom(B), '--base-pref=~w', [Base]).
+
+ligne_pref(D, [La, N, Nv, Rg]) :- get_dict(langue, D, L0), atom_string(La, L0), get_dict(notation, D, N), get_dict(details, D, Dt), get_dict(niveau, Dt, Nv), get_dict(a_pref_rang, Dt, Rg).
+
+% attendus du § 2.1 : C3 exploitable (1) ; B2 vue (c) et rang 1 (2) ; A1 vue (c), un appui de rang 2 (3) ; D4 rang 1 sans vue (c) (4) ;
+% en : B2 (aucun appui lexical : null) et A1 (sens sans rang : false) au niveau 6 ; même nombre d'hypothèses et de preuves : la notation départage
+test(rejeu_sous_la_politique_niveaux_2_et_4,
+     [setup(fabriquer_pref(Dir, Base, "conditionnel", rang_traduction_cumule, index)), cleanup(nettoyer(Dir)),
+      true((Ls == [[en, "A1", 6, false], [en, "B2", 6, null], [fr, "C3", 1, true], [fr, "B2", 2, true], [fr, "A1", 3, false], [fr, "D4", 4, true]],
+            Pd == true, NT == []))]) :-
+    options_pref(Dir, Base, Os), lancer(Dir, Os, 0),
+    lire(Dir, 'O.jsonl', Ds), maplist(ligne_pref, Ds, Ls),
+    lire(Dir, 'O.resume.json', [R]), Pd = R.pref_disponible, NT = R.textes_non_termines_sous_la_politique.
+
+test(bilan_des_valeurs_et_raisons,
+     [setup(fabriquer_pref(Dir, Base, "conditionnel", rang_traduction_cumule, index)), cleanup(nettoyer(Dir)),
+      true((P1 == [false-2, null-1, true-3],
+            P2 == [appui_sans_rang-1, sans_appui_lexical-1, tous_de_rang_1-3, un_appui_de_rang_superieur_a_1-1], ND == 0))]) :-
+    options_pref(Dir, Base, Os), lancer(Dir, Os, 0),
+    lire(Dir, 'O.resume.json', [R]), dict_pairs(R.a_pref_rang, _, P1), dict_pairs(R.raisons_a_pref_rang, _, P2),
+    ND = R.nombre_preuves_differents_sous_la_politique.
+
+test(texte_non_termine_sous_la_politique_signale,
+     [setup(fabriquer_pref(Dir, Base, "interrompu", rang_traduction_cumule, index)), cleanup(nettoyer(Dir)),
+      true((Rgs == [null, null, null, null], NT == ["fr|1|positif"], sub_string(Err, _, _, _, "SIGNALE : 1 textes termines")))]) :-
+    options_pref(Dir, Base, Os), lancer(Dir, Os, 0, Err),
+    lire(Dir, 'O.jsonl', Ds), include(est_fr, Ds, Fr), findall(Rg, ( member(D, Fr), ligne_pref(D, [_, _, _, Rg]) ), Rgs),
+    lire(Dir, 'O.resume.json', [R]), NT = R.textes_non_termines_sous_la_politique.
+
+test(rejeu_sous_une_autre_politique_refuse,
+     [setup(fabriquer_pref(Dir, Base, "conditionnel", historique, index)), cleanup(nettoyer(Dir)),
+      true((Code \== 0, sub_string(Err, _, _, _, "rejeu_sous_rang_traduction_cumule"), Existe == false))]) :-
+    options_pref(Dir, Base, Os), lancer(Dir, Os, Code, Err),
+    directory_file_path(Dir, 'O.jsonl', FO), ( exists_file(FO) -> Existe = true ; Existe = false ).
+
+test(autre_index_que_celui_du_rejeu_refuse,
+     [setup(fabriquer_pref(Dir, Base, "conditionnel", rang_traduction_cumule, "0000")), cleanup(nettoyer(Dir)),
+      true((Code \== 0, sub_string(Err, _, _, _, "meme_index_des_rangs")))]) :-
+    options_pref(Dir, Base, Os), lancer(Dir, Os, Code, Err).
+
+test(run_pref_sans_base_pref_refuse,
+     [setup(fabriquer_pref(Dir, Base, "conditionnel", rang_traduction_cumule, index)), cleanup(nettoyer(Dir)),
+      true((Code \== 0, sub_string(Err, _, _, _, "options_run_pref_base_pref_pref")))]) :-
+    options_pref(Dir, Base, [A, _]), lancer(Dir, [A], Code, Err).
+
+test(run_pref_avec_pref_false_refuse,
+     [setup(fabriquer_pref(Dir, Base, "conditionnel", rang_traduction_cumule, index)), cleanup(nettoyer(Dir)),
+      true((Code \== 0, sub_string(Err, _, _, _, "options_run_pref_base_pref_pref")))]) :-
+    options_pref(Dir, Base, Os), lancer(Dir, ['--pref=false'|Os], Code, Err).
 
 append_ligne(F, L) :- setup_call_cleanup(open(F, append, S, [encoding(utf8)]), format(S, "~s~n", [L]), close(S)).
 
