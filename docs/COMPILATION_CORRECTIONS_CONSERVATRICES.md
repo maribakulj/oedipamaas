@@ -870,7 +870,7 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. PR-1 : le passif réduit des libellés anglais (22/12)
 
-Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.1 (copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). Contrairement aux corrections
+Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.2 (v0.1 puis les adjudications du § 3 bis ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). Contrairement aux corrections
 précédentes, celle-ci **change la lecture** (elle remplace un rôle par un autre) : c'est une correction de validité d'une lecture inversée.
 
 ### 13.1 Le constat
@@ -892,9 +892,12 @@ une relative (`acl:relcl`, `advcl:relcl`).
 
 Lecture : le `nsubj` est patient ; un `obl` introduit par « by » est agent (la règle entre dans `passif/2`) ; les autres compléments gardent leur lecture.
 
-- **Objet direct présent** (« consecrated bishop ») : l'objet est un attribut résultatif que le lecteur ne sait pas écrire. Il ne reçoit **aucun rôle** (ni patient) ; la compilation reçoit
+- **Objet direct et sujet présents** (« St. Nicholas consecrated bishop ») : l'objet est un attribut résultatif que le lecteur ne sait pas écrire. Il ne reçoit **aucun rôle** (ni patient) ; la compilation reçoit
   `passif_reduit_avec_attribut(Lemme)` et n'est pas `compilee`. Le sujet reste patient, « by » reste agent : l'abstention porte sur l'objet. Conséquence à connaître : un ditransitif
   (« given the keys ») tombe dans ce cas, et son sujet, lu patient, est en réalité le destinataire (la compilation est `partielle`).
+- **Objet direct sans sujet** (« crucified Christ », « branded person ») : participe antéposé ou épithète, l'objet est bien le patient (spécification,
+  § 3 bis). La règle ne touche pas le verbe : lecture d'avant, « by » compris, et aucune raison, que les conditions soient établies ou non. « Sujet »
+  s'entend d'un enfant `nsubj` du verbe (sous-relations comprises) : un verbe conjoint qui partage le sujet de sa tête sans `nsubj` propre tombe dans ce cas.
 - **Condition non établie** : `Tense=Past` sans `VerbForm`, relation `dep`, `orphan` ou `reparandum`, tête absente de la phrase : la lecture est celle d'avant et la raison
   `passif_reduit_indetermine(Lemme)` est émise. Une condition établie fausse l'emporte sur une condition non établie.
 
@@ -912,7 +915,3 @@ scènes).
 L'attribut résultatif n'est pas représenté (décision à formuler). La règle ne sait pas distinguer un participe passif d'un passé actif d'un verbe intransitif écrit sans auxiliaire
 (« Christ ascended into heaven » : le sujet serait lu patient) ni d'une erreur d'étiquetage ; la qualification sur échantillon (spécification, § 5) la juge. Elle ne touche pas aux relations
 `advcl`, `xcomp`, `amod`, `ccomp`, ni à un participe dont l'attribut est analysé en `xcomp` et non en `obj`. Les tests d'implémentation sont `tests/plunit/test_passif_reduit_impl.pl`.
-
-**Cas à arbitrer (mesuré, non tranché ici).** La justification de l'abstention (« l'objet est un attribut, non un patient ») ne vaut pas pour un participe antéposé à un nom que l'analyseur lit comme
-un verbe avec objet et sans sujet (« crucified Christ », « laid table as still life », « branded person ») : l'objet est alors le patient, et la règle, appliquée à la lettre, lui retire ce rôle
-(la ligne est `partielle`). La lecture d'avant était juste dans ces cas.

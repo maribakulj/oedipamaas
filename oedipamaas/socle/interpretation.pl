@@ -527,7 +527,9 @@ passif(Ts, V) :-
 %   3. la relation de V est root, conj d'un verbe qui satisfait la règle, parataxis ou acl (hors acl:relcl) ;
 %   4. V n'a pas de sujet pronom relatif (who, which, that) et ne se trouve pas dans une relative.
 % Lecture : le sujet est patient, un obl introduit par « by » est agent (passif/2), les autres compléments gardent leur lecture ; un objet direct est un
-% attribut résultatif que le lecteur ne sait pas écrire : il ne reçoit aucun rôle (abstention, raison passif_reduit_avec_attribut). Quand une condition ne
+% attribut résultatif que le lecteur ne sait pas écrire : il ne reçoit aucun rôle (abstention, raison passif_reduit_avec_attribut). L'abstention ne vaut
+% que si V a aussi un sujet (spécification v0.2, § 3 bis) : avec un objet et sans sujet (« crucified Christ », « branded person »), le participe est
+% antéposé ou épithète et l'objet est bien le patient ; la règle ne touche pas V, sans raison. Quand une condition ne
 % peut pas être établie (VerbForm absent sous Tense=Past ; relation dep, orphan ou reparandum ; tête absente de la phrase), la lecture est celle d'avant et la
 % raison passif_reduit_indetermine le dit. Une condition établie fausse l'emporte : ni lecture changée ni raison.
 
@@ -538,14 +540,19 @@ cas_lu(Ts, V, Cas) :-
     option_de_lecture(libelle_iconclass), b_getval(interpretation_langue, en),
     passif_reduit_jeton(Ts, V, Cas0), !, Cas = Cas0.
 
-% passif_reduit_jeton(+Ts, +V, -Cas) : Cas = passif | avec_attribut | indetermine ; échoue si V n'est pas un passif réduit (pur : aucune option lue)
+% passif_reduit_jeton(+Ts, +V, -Cas) : Cas = passif | avec_attribut | indetermine ; échoue si la règle ne touche pas V (pur : aucune option lue)
 passif_reduit_jeton(Ts, V, Cas) :-
     conditions_passif_reduit(Ts, V, Valeur),
     Valeur \== faux,
+    V = t(S, I, _, _, _, _, _, _, _, _),
+    \+ objet_sans_sujet(Ts, S, I),
     (   Valeur == inconnu -> Cas = indetermine
-    ;   V = t(S, I, _, _, _, _, _, _, _, _), enfant(Ts, S, I, obj, _) -> Cas = avec_attribut
+    ;   enfant(Ts, S, I, obj, _) -> Cas = avec_attribut
     ;   Cas = passif
     ).
+
+% un objet et aucun sujet : la lecture d'avant est gardée, sans raison (§ 3 bis), que les conditions soient établies ou non
+objet_sans_sujet(Ts, S, I) :- enfant(Ts, S, I, obj, _), \+ enfant(Ts, S, I, nsubj, _).
 
 % conditions_passif_reduit(+Ts, +V, -Valeur) : vrai | faux | inconnu ; échoue si V n'est pas un verbe au passé (aucune question ne se pose)
 conditions_passif_reduit(Ts, V, Valeur) :-

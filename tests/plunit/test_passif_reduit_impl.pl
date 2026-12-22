@@ -42,6 +42,15 @@ ex(oint, [ m(1, 'David', 'David', 'PROPN', [], 2, nsubj), m(2, anointed, anoint,
 % « monk consecrated bishop by pope »
 ex(oint_moine, [ m(1, monk, monk, 'NOUN', [], 2, nsubj), m(2, consecrated, consecrate, 'VERB', T, 0, root),
                  m(3, bishop, bishop, 'NOUN', [], 2, obj), m(4, by, by, 'ADP', [], 5, case), m(5, pope, pope, 'NOUN', [], 2, obl) ]) :- passe(T).
+% « crucified Christ » : un objet et aucun sujet (§ 3 bis)
+ex(antepose, [ m(1, crucified, crucify, 'VERB', T, 0, root), m(2, 'Christ', 'Christ', 'PROPN', [], 1, obj),
+               m(3, by, by, 'ADP', [], 4, case), m(4, soldiers, soldier, 'NOUN', [], 1, obl) ]) :- passe(T).
+% le même avec une condition non établie (relation dep)
+ex(antepose_dep, [ m(1, scene, scene, 'NOUN', [], 0, root), m(2, branded, brand, 'VERB', P, 1, dep),
+                   m(3, person, person, 'NOUN', [], 2, obj) ]) :- passe(P).
+% « Nicholas was consecrated » n'est pas en cause ; un sujet de sous-relation (nsubj:pass) sans auxiliaire compte comme sujet
+ex(oint_sujet_passif, [ m(1, 'David', 'David', 'PROPN', [], 2, 'nsubj:pass'), m(2, anointed, anoint, 'VERB', T, 0, root),
+                        m(3, king, king, 'NOUN', [], 2, obj) ]) :- passe(T).
 % « Jesse brings sons »
 ex(present, [ m(1, 'Jesse', 'Jesse', 'PROPN', [], 2, nsubj), m(2, brings, bring, 'VERB', T, 0, root),
               m(3, sons, son, 'NOUN', [], 2, obj) ]) :- present(T).
@@ -135,6 +144,18 @@ test(objet_abstention) :-
 test(objet_lecture_active_sans_option) :-
     roles(oint, en, [], Rs),
     assertion(Rs == [anoint-agent-'David', anoint-patient-king]).
+
+% § 3 bis : avec un objet et sans sujet, la lecture d'avant est gardée (« by » compris) et aucune raison n'est émise
+test(objet_sans_sujet_inchange) :-
+    libelle(O),
+    forall(member(Cle, [antepose, antepose_dep]),
+           ( lecture(Cle, en, O, Avec), lecture(Cle, en, [], Sans), assertion(Avec == Sans),
+             cas(Cle, C), assertion(C == []),
+             ex(Cle, Ms), phrase_de(Ms, Ph, _), interpretation:raisons_passif_reduit(en, Ph, Rs), assertion(Rs == []) )),
+    roles(antepose, en, O, Rc), assertion(Rc == [crucify-patient-'Christ']).
+
+test(sujet_de_sous_relation) :-
+    cas(oint_sujet_passif, C), assertion(C == [anointed-avec_attribut]).
 
 test(present_inchange) :-
     libelle(O), roles(present, en, O, Avec), roles(present, en, [], Sans),
