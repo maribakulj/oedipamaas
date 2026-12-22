@@ -211,6 +211,7 @@ est_nouvelle(nouvelle(_)).
 % (elles en écarteraient C6, C7, C10 et C11, et perdraient les raisons des autres corrections) : elles s'ajoutent après, à toute compilation qui a une
 % requête ; une compilee devient partielle, les autres statuts restent. Une compilation sans requête (C7, invalide) est rendue telle quelle.
 est_de_lecture(passif_reduit_avec_attribut(_)).
+est_de_lecture(passif_reduit_voix_indeterminee(_)).
 est_de_lecture(passif_reduit_indetermine(_)).
 avec_lecture([], _, S, Rs, S, Rs) :- !.
 avec_lecture(_, aucune, S, Rs, S, Rs) :- !.

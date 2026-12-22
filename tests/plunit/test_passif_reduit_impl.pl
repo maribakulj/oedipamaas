@@ -1,6 +1,6 @@
 /*  Les tests d'IMPLÉMENTATION de PR-1 (passif réduit des libellés Iconclass anglais ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
     Les tests de SPÉCIFICATION sont écrits par un autre agent. Ici : des analyses écrites à la main (fixtures synthétiques, aucune base, aucun
-    analyseur) qui vérifient les conditions 1 à 4 de la règle, les trois cas (passif, avec_attribut, indetermine), le signal (l'option
+    analyseur) qui vérifient les conditions 1 à 4 de la règle, les quatre cas (passif, avec_attribut, voix_indeterminee, indetermine), le signal (l'option
     libelle_iconclass : jamais un texte, jamais le français), les raisons et la règle de statut.
 
     GROUPES
@@ -42,6 +42,43 @@ ex(oint, [ m(1, 'David', 'David', 'PROPN', [], 2, nsubj), m(2, anointed, anoint,
 % « monk consecrated bishop by pope »
 ex(oint_moine, [ m(1, monk, monk, 'NOUN', [], 2, nsubj), m(2, consecrated, consecrate, 'VERB', T, 0, root),
                  m(3, bishop, bishop, 'NOUN', [], 2, obj), m(4, by, by, 'ADP', [], 5, case), m(5, pope, pope, 'NOUN', [], 2, obl) ]) :- passe(T).
+% « Nicholas consecrated bishop » : un objet et un sujet, sans « by » (§ 3 ter : voix indécidable)
+ex(sans_by, [ m(1, 'Nicholas', 'Nicholas', 'PROPN', [], 2, nsubj), m(2, consecrated, consecrate, 'VERB', T, 0, root),
+              m(3, bishop, bishop, 'NOUN', [], 2, obj) ]) :- passe(T).
+% le même, noms communs (pour la requête), avec un « in » : un complément de lieu qui n'est pas « by »
+ex(sans_by_moine, [ m(1, monk, monk, 'NOUN', [], 2, nsubj), m(2, consecrated, consecrate, 'VERB', T, 0, root),
+                    m(3, bishop, bishop, 'NOUN', [], 2, obj), m(4, in, in, 'ADP', [], 5, case),
+                    m(5, church, church, 'NOUN', [], 2, obl) ]) :- passe(T).
+% le participe étiqueté Voice=Pass, avec objet et sujet, sans « by » : indécidable aussi
+ex(sans_by_voix_pass, [ m(1, 'Nicholas', 'Nicholas', 'PROPN', [], 2, nsubj), m(2, consecrated, consecrate, 'VERB', T, 0, root),
+                        m(3, bishop, bishop, 'NOUN', [], 2, obj) ]) :- participe(P), T = ['Voice'='Pass'|P].
+% « man crowned king » en acl, avec un nsubj propre : le nom de tête ne reçoit pas de rôle non plus
+ex(sans_by_acl, [ m(1, man, man, 'NOUN', [], 0, root), m(2, he, he, 'PRON', ['PronType'='Prs'], 3, nsubj),
+                  m(3, crowned, crown, 'VERB', T, 1, acl), m(4, king, king, 'NOUN', [], 3, obj) ]) :- passe(T).
+% « Samuel mocked and crowned king » : le conjoint hérite le sujet de son gouverneur
+ex(herite, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, mocked, mock, 'VERB', T, 0, root),
+             m(3, and, and, 'CCONJ', [], 4, cc), m(4, crowned, crown, 'VERB', T, 2, conj),
+             m(5, king, king, 'NOUN', [], 4, obj) ]) :- passe(T).
+% le même avec « by » sous le conjoint
+ex(herite_by, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, mocked, mock, 'VERB', T, 0, root),
+                m(3, and, and, 'CCONJ', [], 4, cc), m(4, crowned, crown, 'VERB', T, 2, conj),
+                m(5, king, king, 'NOUN', [], 4, obj), m(6, by, by, 'ADP', [], 7, case),
+                m(7, elders, elder, 'NOUN', [], 4, obl) ]) :- passe(T).
+% un conjoint de conjoint : le sujet est hérité à travers la chaîne
+ex(herite_chaine, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, fed, feed, 'VERB', T, 0, root),
+                    m(3, mocked, mock, 'VERB', T, 2, conj), m(4, crowned, crown, 'VERB', T, 3, conj),
+                    m(5, king, king, 'NOUN', [], 4, obj) ]) :- passe(T).
+% le gouverneur a un sujet mais ne satisfait pas la règle (auxiliaire) : le conjoint non plus
+ex(herite_aux, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 3, 'nsubj:pass'), m(2, was, be, 'AUX', A, 3, 'aux:pass'),
+                 m(3, mocked, mock, 'VERB', P, 0, root), m(4, crowned, crown, 'VERB', P, 3, conj),
+                 m(5, king, king, 'NOUN', [], 4, obj) ]) :- participe(P), passe(A).
+% le gouverneur n'a pas de sujet (« crucified Christ and crowned king ») : rien à hériter
+ex(herite_sans_sujet, [ m(1, crucified, crucify, 'VERB', T, 0, root), m(2, 'Christ', 'Christ', 'PROPN', [], 1, obj),
+                        m(3, and, and, 'CCONJ', [], 4, cc), m(4, crowned, crown, 'VERB', T, 1, conj),
+                        m(5, king, king, 'NOUN', [], 4, obj) ]) :- passe(T).
+% conjoint sans VerbForm, sujet hérité : indéterminé
+ex(herite_indetermine, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, mocked, mock, 'VERB', T, 0, root),
+                         m(3, crowned, crown, 'VERB', ['Tense'='Past'], 2, conj), m(4, king, king, 'NOUN', [], 3, obj) ]) :- passe(T).
 % « crucified Christ » : un objet et aucun sujet (§ 3 bis)
 ex(antepose, [ m(1, crucified, crucify, 'VERB', T, 0, root), m(2, 'Christ', 'Christ', 'PROPN', [], 1, obj),
                m(3, by, by, 'ADP', [], 4, case), m(4, soldiers, soldier, 'NOUN', [], 1, obl) ]) :- passe(T).
@@ -155,7 +192,36 @@ test(objet_sans_sujet_inchange) :-
     roles(antepose, en, O, Rc), assertion(Rc == [crucify-patient-'Christ']).
 
 test(sujet_de_sous_relation) :-
-    cas(oint_sujet_passif, C), assertion(C == [anointed-avec_attribut]).
+    cas(oint_sujet_passif, C), assertion(C == [anointed-voix_indeterminee]),
+    libelle(O), roles(oint_sujet_passif, en, O, Rs), assertion(Rs == []).
+
+% § 3 ter : objet et sujet sans « by », ni le sujet ni l'objet n'ont de rôle ; les autres compléments gardent leur lecture
+test(voix_indecidable) :-
+    libelle(O),
+    forall(member(Cle, [sans_by, sans_by_voix_pass, sans_by_acl]),
+           ( roles(Cle, en, O, Rs), assertion(Rs == []) )),
+    roles(sans_by_moine, en, O, Rm), assertion(Rm == [consecrate-lieu-church]),
+    roles(sans_by_moine, en, [], Ra), assertion(Ra == [consecrate-agent-monk, consecrate-lieu-church, consecrate-patient-bishop]),
+    roles(sans_by_acl, en, [], Raa), assertion(Raa \== []).
+
+% l'évènement reste, seuls ses rôles de sujet et d'objet tombent
+test(voix_indecidable_evenement, Ps == [consecrate]) :-
+    libelle(O), lecture(sans_by, en, O, Fs), findall(P, member(evenement(_, P, _), Fs), Ps).
+
+test(sujet_herite) :-
+    libelle(O),
+    roles(herite, en, O, Rs), assertion(Rs == [mock-patient-'Samuel']),
+    roles(herite_chaine, en, O, Rc), assertion(Rc == [feed-patient-'Samuel']),
+    % avec « by » : agent ; le sujet hérité n'est pas écrit (le lecteur ne distribue pas un sujet sur une coordination)
+    roles(herite_by, en, O, Rb), assertion(Rb == [crown-agent-elder, mock-patient-'Samuel']).
+
+test(sujet_herite_refuse) :-
+    libelle(O),
+    forall(member(Cle, [herite_aux, herite_sans_sujet]),
+           ( lecture(Cle, en, O, Avec), lecture(Cle, en, [], Sans),
+             findall(F, ( member(F, Avec), F = role(V, _, _), member(evenement(V, crown, _), Avec) ), Ac),
+             findall(F, ( member(F, Sans), F = role(V, _, _), member(evenement(V, crown, _), Sans) ), Sc),
+             assertion(Ac == Sc), assertion(Ac \== []) )).
 
 test(present_inchange) :-
     libelle(O), roles(present, en, O, Avec), roles(present, en, [], Sans),
@@ -189,6 +255,17 @@ test(reconnus, Obtenus == [allaite-[suckled-passif], oint-[anointed-avec_attribu
                            acl-[suckled-passif], parataxe-[suckled-passif]]) :-
     findall(Cle-C, ( member(Cle, [allaite, oint, coordonnes, acl, parataxe]), cas(Cle, C) ), Obtenus).
 
+test(objet_selon_by, Obtenus == [sans_by-[consecrated-voix_indeterminee], sans_by_voix_pass-[consecrated-voix_indeterminee],
+                                 sans_by_moine-[consecrated-voix_indeterminee], sans_by_acl-[crowned-voix_indeterminee],
+                                 oint_moine-[consecrated-avec_attribut],
+                                 herite-[mocked-passif, crowned-voix_indeterminee],
+                                 herite_by-[mocked-passif, crowned-avec_attribut],
+                                 herite_chaine-[fed-passif, mocked-passif, crowned-voix_indeterminee],
+                                 herite_aux-[], herite_sans_sujet-[],
+                                 herite_indetermine-[mocked-passif, crowned-indetermine]]) :-
+    findall(Cle-C, ( member(Cle, [sans_by, sans_by_voix_pass, sans_by_moine, sans_by_acl, oint_moine, herite, herite_by,
+                                  herite_chaine, herite_aux, herite_sans_sujet, herite_indetermine]), cas(Cle, C) ), Obtenus).
+
 test(exclus, Obtenus == [present-[], relative-[], relative_coord-[], auxiliaire-[], faux_et_inconnu-[], copule-[], advcl-[],
                          sujet_that-[]]) :-
     findall(Cle-C, ( member(Cle, [present, relative, relative_coord, auxiliaire, faux_et_inconnu, copule, advcl, sujet_that]),
@@ -218,6 +295,9 @@ raisons(Cle, Rs) :-
     ex(Cle, Ms), phrase_de(Ms, Ph, _), interpretation:raisons_passif_reduit(en, Ph, Rs).
 
 test(avec_attribut, Rs == [passif_reduit_avec_attribut(anoint)]) :- raisons(oint, Rs).
+test(voix_indeterminee, Rs == [passif_reduit_voix_indeterminee(consecrate)]) :- raisons(sans_by, Rs).
+test(voix_indeterminee_heritee, Rs == [passif_reduit_voix_indeterminee(crown)]) :- raisons(herite, Rs).
+test(avec_attribut_herite, Rs == [passif_reduit_avec_attribut(crown)]) :- raisons(herite_by, Rs).
 test(passif_lu_sans_raison, Rs == []) :- raisons(allaite, Rs).
 test(indetermine, Rs == [passif_reduit_indetermine(suckle)]) :- raisons(sans_forme, Rs).
 test(sans_doublon, Rs == [passif_reduit_avec_attribut(anoint)]) :-
@@ -244,6 +324,14 @@ test(graphe_requete) :-
     findall(R, member(role(_, R, _), Cs), Roles0), msort(Roles0, Roles),
     assertion(Roles == [agent, patient]).
 
+test(graphe_requete_voix_indeterminee) :-
+    ex(sans_by_moine, Ms), phrase_de(Ms, Ph, Texte),
+    b_setval(definitions_langue, en),
+    requetes_iconclass:graphe(x, en, Texte, Ph, Fs),
+    requetes_iconclass:graphe_requete(Fs, Ph, all, Cs, _),
+    findall(R, member(role(_, R, _), Cs), Roles),
+    assertion(Roles == [lieu]).
+
 :- end_tests(passif_reduit_raisons).
 
 % --- Statut ----------------------------------------------------------------------------------------------------------
@@ -261,8 +349,9 @@ test(requete, Obtenus == [partielle-[n, p], partielle-[b, p], non_prise_en_charg
                                                [p]-aucune-non_prise_en_charge-[reference_textuelle], []-requete-compilee-[n]]),
                     requetes_iconclass:avec_lecture(Lect, Suff, S0, Rs0, S, Rs) ), Obtenus).
 
-test(seules_les_raisons_de_lecture, L == [passif_reduit_avec_attribut(v), passif_reduit_indetermine(w)]) :-
+test(seules_les_raisons_de_lecture,
+     L == [passif_reduit_avec_attribut(v), passif_reduit_voix_indeterminee(x), passif_reduit_indetermine(w)]) :-
     include(requetes_iconclass:est_de_lecture,
-            [non_couvert(a), passif_reduit_avec_attribut(v), nouvelle(b), passif_reduit_indetermine(w)], L).
+            [non_couvert(a), passif_reduit_avec_attribut(v), nouvelle(b), passif_reduit_voix_indeterminee(x), passif_reduit_indetermine(w)], L).
 
 :- end_tests(passif_reduit_statut).

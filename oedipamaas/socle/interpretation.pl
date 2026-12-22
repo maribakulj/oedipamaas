@@ -481,10 +481,11 @@ evenement_jeton(Ts, T) :-
 role_de(Ts, Ents, T, Role, E) :-
     T = t(S, I, _, _, _, _, H, R, _, _),
     (   enfant(Ts, S, I, R0, X), R0 \== case,
+        \+ ( memberchk(R0, [nsubj, obj]), passif_reduit_sans_voix(Ts, T) ),       % PR-1 : voix indécidable
         X = t(_, IX, _, _, _, _, _, RX, _, _),
         role_syntaxique(Ts, T, RX, S, IX, Role),
         referent(Ts, Ents, X, E)
-    ;   rel_de_base(R, acl), \+ relative(Ts, T),
+    ;   rel_de_base(R, acl), \+ relative(Ts, T), \+ passif_reduit_sans_voix(Ts, T),
         jeton(Ts, S, H, N), entite_du_jeton(Ts, Ents, N, E),
         (   ( trait(T, 'Tense', 'Past') ; trait(T, 'Voice', 'Pass') ) -> Role = patient ; Role = agent )
     ).
@@ -492,7 +493,7 @@ role_de(Ts, Ents, T, Role, E) :-
 role_syntaxique(Ts, V, nsubj, _, _, Role) :-
     ( ( passif_reduit_lu(Ts, V) ; complement_d_agent(Ts, V, _) ) -> Role = patient ; Role = agent ).
 role_syntaxique(_, _, 'nsubj:pass', _, _, patient).
-% l'objet d'un passif réduit est un attribut du sujet (« consecrated bishop ») : ni patient ni autre rôle (abstention, PR-1)
+% l'objet d'un passif réduit à agent « by » est un attribut du sujet (« anointed king by the elders ») : ni patient ni autre rôle (PR-1)
 role_syntaxique(Ts, V, obj, _, _, patient) :- \+ passif_reduit_attribut(Ts, V).
 role_syntaxique(_, _, iobj, _, _, destinataire).
 role_syntaxique(_, _, 'obl:agent', _, _, agent).
@@ -526,33 +527,52 @@ passif(Ts, V) :-
 %   2. V n'a aucun enfant aux, aux:pass ni cop ;
 %   3. la relation de V est root, conj d'un verbe qui satisfait la règle, parataxis ou acl (hors acl:relcl) ;
 %   4. V n'a pas de sujet pronom relatif (who, which, that) et ne se trouve pas dans une relative.
-% Lecture : le sujet est patient, un obl introduit par « by » est agent (passif/2), les autres compléments gardent leur lecture ; un objet direct est un
-% attribut résultatif que le lecteur ne sait pas écrire : il ne reçoit aucun rôle (abstention, raison passif_reduit_avec_attribut). L'abstention ne vaut
-% que si V a aussi un sujet (spécification v0.2, § 3 bis) : avec un objet et sans sujet (« crucified Christ », « branded person »), le participe est
-% antéposé ou épithète et l'objet est bien le patient ; la règle ne touche pas V, sans raison. Quand une condition ne
-% peut pas être établie (VerbForm absent sous Tense=Past ; relation dep, orphan ou reparandum ; tête absente de la phrase), la lecture est celle d'avant et la
-% raison passif_reduit_indetermine le dit. Une condition établie fausse l'emporte : ni lecture changée ni raison.
+% Lecture : le sujet est patient, un obl introduit par « by » est agent (passif/2), les autres compléments gardent leur lecture. Avec un objet direct et
+% un sujet (spécification v0.3, § 3 ter), la voix ne se décide que par « by » :
+%   - avec « by » (« anointed king by the elders ») : passif avec attribut ; l'objet est un attribut résultatif que le lecteur ne sait pas écrire, il ne
+%     reçoit aucun rôle (raison passif_reduit_avec_attribut) ;
+%   - sans « by » (« consecrated bishop » comme « sowed good seeds ») : voix indécidable ; ni le sujet ni l'objet ne reçoivent de rôle de V, ni la lecture
+%     active ni la passive ne sont affirmées (raison passif_reduit_voix_indeterminee).
+% Le sujet est un enfant nsubj de V (sous-relations comprises) ; un conj sans nsubj propre prend pour sujet celui du verbe qui le gouverne, quand ce verbe
+% satisfait la règle. Ce sujet hérité décide du cas seulement : le lecteur ne lui écrit aucun rôle (il ne distribue pas un sujet sur une coordination).
+% Avec un objet et sans sujet (« crucified Christ », « branded person »), le participe est antéposé ou épithète et l'objet est bien le patient : la règle ne
+% touche pas V, sans raison (§ 3 bis). Quand une condition ne peut pas être établie (VerbForm absent sous Tense=Past ; relation dep, orphan ou
+% reparandum ; tête absente de la phrase), la lecture est celle d'avant et la raison passif_reduit_indetermine le dit. Une condition établie fausse
+% l'emporte : ni lecture changée ni raison.
 
 % la règle n'agit que sous l'option libelle_iconclass, en anglais : jamais sur un texte
-passif_reduit_lu(Ts, V) :- cas_lu(Ts, V, Cas), Cas \== indetermine.
+passif_reduit_lu(Ts, V) :- cas_lu(Ts, V, Cas), memberchk(Cas, [passif, avec_attribut]).
 passif_reduit_attribut(Ts, V) :- cas_lu(Ts, V, avec_attribut).
+passif_reduit_sans_voix(Ts, V) :- cas_lu(Ts, V, voix_indeterminee).
 cas_lu(Ts, V, Cas) :-
     option_de_lecture(libelle_iconclass), b_getval(interpretation_langue, en),
     passif_reduit_jeton(Ts, V, Cas0), !, Cas = Cas0.
 
-% passif_reduit_jeton(+Ts, +V, -Cas) : Cas = passif | avec_attribut | indetermine ; échoue si la règle ne touche pas V (pur : aucune option lue)
+% passif_reduit_jeton(+Ts, +V, -Cas) : Cas = passif | avec_attribut | voix_indeterminee | indetermine ; échoue si la règle ne touche pas V (pur : aucune
+% option lue). Un objet et aucun sujet : la lecture d'avant est gardée, sans raison (§ 3 bis), que les conditions soient établies ou non
 passif_reduit_jeton(Ts, V, Cas) :-
     conditions_passif_reduit(Ts, V, Valeur),
     Valeur \== faux,
     V = t(S, I, _, _, _, _, _, _, _, _),
-    \+ objet_sans_sujet(Ts, S, I),
-    (   Valeur == inconnu -> Cas = indetermine
-    ;   enfant(Ts, S, I, obj, _) -> Cas = avec_attribut
+    (   enfant(Ts, S, I, obj, _)
+    ->  a_un_sujet(Ts, V), cas_avec_objet(Valeur, Ts, V, Cas)
+    ;   Valeur == inconnu -> Cas = indetermine
     ;   Cas = passif
     ).
 
-% un objet et aucun sujet : la lecture d'avant est gardée, sans raison (§ 3 bis), que les conditions soient établies ou non
-objet_sans_sujet(Ts, S, I) :- enfant(Ts, S, I, obj, _), \+ enfant(Ts, S, I, nsubj, _).
+cas_avec_objet(inconnu, _, _, indetermine).
+cas_avec_objet(vrai, Ts, V, Cas) :- ( complement_en_by(Ts, V) -> Cas = avec_attribut ; Cas = voix_indeterminee ).
+
+% un sujet propre, ou, pour un conj, celui du verbe qui le gouverne quand ce verbe satisfait la règle (§ 3 ter) ; semi-déterministe
+a_un_sujet(Ts, t(S, I, _, _, _, _, H, R, _, _)) :-
+    (   enfant(Ts, S, I, nsubj, _) -> true
+    ;   rel_de_base(R, conj), jeton(Ts, S, H, Tete), conditions_passif_reduit(Ts, Tete, vrai), a_un_sujet(Ts, Tete)
+    ).
+
+% un obl de V introduit par « by »
+complement_en_by(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
+    enfant(Ts, S, I, obl, t(_, J, _, _, _, _, _, _, _, _)),
+    enfant(Ts, S, J, case, t(_, _, _, by, _, _, _, _, _, _)), !.
 
 % conditions_passif_reduit(+Ts, +V, -Valeur) : vrai | faux | inconnu ; échoue si V n'est pas un verbe au passé (aucune question ne se pose)
 conditions_passif_reduit(Ts, V, Valeur) :-
@@ -592,7 +612,8 @@ pr_ancetres(Ts, t(S, _, _, _, _, _, H, R, _, _), C) :-
     ).
 
 % passifs_reduits(+Langue, +Phrases, -Liste) : passif_reduit(Phrase, Rang, Forme, Lemme, Debut, Cas) pour chaque verbe d'une définition anglaise que la
-% règle reconnaît (Cas = passif | avec_attribut) ou ne peut pas trancher (indetermine) ; la liste est vide pour une autre langue
+% règle reconnaît (Cas = passif | avec_attribut | voix_indeterminee) ou dont elle ne peut pas établir les conditions (indetermine) ; la liste est vide
+% pour une autre langue
 passifs_reduits(Langue, Phrases, Liste) :-
     must_be(oneof([en, fr]), Langue),
     must_be(list, Phrases),
@@ -610,6 +631,7 @@ raisons_passif_reduit(Langue, Phrases, Raisons) :-
     findall(R, ( member(passif_reduit(_, _, _, L, _, Cas), Liste), raison_du_cas(Cas, L, R) ), Rs),
     sort(Rs, Raisons).
 raison_du_cas(avec_attribut, L, passif_reduit_avec_attribut(L)).
+raison_du_cas(voix_indeterminee, L, passif_reduit_voix_indeterminee(L)).
 raison_du_cas(indetermine, L, passif_reduit_indetermine(L)).
 
 % --- Qualificatifs --------------------------------------------------------------------------------------------------

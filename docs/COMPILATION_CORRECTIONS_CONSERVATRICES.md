@@ -870,7 +870,7 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. PR-1 : le passif réduit des libellés anglais (22/12)
 
-Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.2 (v0.1 puis les adjudications du § 3 bis ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). Contrairement aux corrections
+Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.3 (v0.1, puis les adjudications des § 3 bis et 3 ter ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). Contrairement aux corrections
 précédentes, celle-ci **change la lecture** (elle remplace un rôle par un autre) : c'est une correction de validité d'une lecture inversée.
 
 ### 13.1 Le constat
@@ -892,12 +892,18 @@ une relative (`acl:relcl`, `advcl:relcl`).
 
 Lecture : le `nsubj` est patient ; un `obl` introduit par « by » est agent (la règle entre dans `passif/2`) ; les autres compléments gardent leur lecture.
 
-- **Objet direct et sujet présents** (« St. Nicholas consecrated bishop ») : l'objet est un attribut résultatif que le lecteur ne sait pas écrire. Il ne reçoit **aucun rôle** (ni patient) ; la compilation reçoit
-  `passif_reduit_avec_attribut(Lemme)` et n'est pas `compilee`. Le sujet reste patient, « by » reste agent : l'abstention porte sur l'objet. Conséquence à connaître : un ditransitif
-  (« given the keys ») tombe dans ce cas, et son sujet, lu patient, est en réalité le destinataire (la compilation est `partielle`).
+- **Objet direct, sujet et « by »** (« David anointed king by the elders ») : passif avec attribut. Le sujet est patient, « by » est agent, l'objet est un
+  attribut résultatif que le lecteur ne sait pas écrire : il ne reçoit **aucun rôle** ; raison `passif_reduit_avec_attribut(Lemme)`, jamais `compilee`.
+- **Objet direct et sujet sans « by »** (« St. Nicholas consecrated bishop » comme « a sower sowed good seeds ») : la voix est **indécidable**. Ni le sujet ni
+  l'objet ne reçoivent de rôle de V (ni le nom de tête d'un `acl`) : ni la lecture active ni la passive ne sont affirmées. L'événement reste, les autres
+  compléments gardent leur lecture. Raison `passif_reduit_voix_indeterminee(Lemme)`, jamais `compilee`.
+- **Verbe coordonné** : un `conj` sans `nsubj` propre prend pour sujet celui du verbe qui le gouverne, quand ce verbe satisfait la règle (à travers une
+  chaîne de `conj`) : « Samuel mocked and crowned king » est indécidable pour « crowned ». Ce sujet hérité décide du cas **seulement** : le lecteur ne
+  distribue pas un sujet sur une coordination et ne lui écrit donc aucun rôle, ni ici ni pour un passif sans objet (§ 4 de la spécification : la
+  correction ne fait que remplacer un rôle, ajouter un agent « by » ou ajouter une raison). Point remonté à l'orchestrateur.
 - **Objet direct sans sujet** (« crucified Christ », « branded person ») : participe antéposé ou épithète, l'objet est bien le patient (spécification,
   § 3 bis). La règle ne touche pas le verbe : lecture d'avant, « by » compris, et aucune raison, que les conditions soient établies ou non. « Sujet »
-  s'entend d'un enfant `nsubj` du verbe (sous-relations comprises) : un verbe conjoint qui partage le sujet de sa tête sans `nsubj` propre tombe dans ce cas.
+  s'entend d'un enfant `nsubj` du verbe (sous-relations comprises) ou, pour un `conj`, du sujet hérité.
 - **Condition non établie** : `Tense=Past` sans `VerbForm`, relation `dep`, `orphan` ou `reparandum`, tête absente de la phrase : la lecture est celle d'avant et la raison
   `passif_reduit_indetermine(Lemme)` est émise. Une condition établie fausse l'emporte sur une condition non établie.
 
@@ -912,6 +918,7 @@ scènes).
 
 ### 13.5 Ce que la règle ne fait pas
 
-L'attribut résultatif n'est pas représenté (décision à formuler). La règle ne sait pas distinguer un participe passif d'un passé actif d'un verbe intransitif écrit sans auxiliaire
+L'attribut résultatif n'est pas représenté (décision à formuler). Le cas ditransitif avec « by » (« given the keys by Christ » : le sujet, lu patient, est le
+destinataire) reste une limite déclarée ; la compilation est `partielle`. La règle ne sait pas distinguer un participe passif d'un passé actif d'un verbe intransitif écrit sans auxiliaire
 (« Christ ascended into heaven » : le sujet serait lu patient) ni d'une erreur d'étiquetage ; la qualification sur échantillon (spécification, § 5) la juge. Elle ne touche pas aux relations
 `advcl`, `xcomp`, `amod`, `ccomp`, ni à un participe dont l'attribut est analysé en `xcomp` et non en `obj`. Les tests d'implémentation sont `tests/plunit/test_passif_reduit_impl.pl`.
