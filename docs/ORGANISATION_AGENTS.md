@@ -422,3 +422,11 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 20/12 | campagne B, lot 1 : revue ciblée | semantic-auditor | Opus 5.5 (rapport) | frontmatter | D1b : affaiblissement de requêtes et performance : D1b différé | D2 accepté avec corrections |
 | 20/12 | campagne B, lot 1 : mesure avant/après sur descriptions réelles | python-engineer | Sonnet 5.5 (rapport) | frontmatter | banc v3 introuvable ; bruit d'exécution de 2 % constaté | `CAMPAGNE_B_LOT1.md` § 8 |
 | 21/12 | campagne B, lot 1 : spécification v1 à v4, arbitrages, découpage D2 / D1b | orchestrateur | Opus 5.5 | — | — | `CAMPAGNE_B_LOT1.md` |
+| 22/12 | point 4 : gardes de séparation figure / canal A⁻ / N, mutations | test-engineer | Sonnet 5.6 (commit) | frontmatter | angle mort des gardes existantes (`xref_uses_file/3`) remonté | `test_separation_couches.pl`, 23 tests, 13 mutations tuées |
+| 22/12 | canal A⁻ : D17 (segment-personnage et référence) | prolog-engineer | Sonnet 5.6 (commit) | frontmatter | monotonie générale non tenue : options O0-O3 remontées, O0 retenue | 0 ligne réelle changée, 0 montée sur charge construite |
+| 22/12 | canal A⁻ : revue ciblée de D17 | semantic-auditor | Opus 5.5 (rapport) | frontmatter | — | non bloquant ; faux conflits prudents documentés ; 3 mutants à tuer |
+| 22/12 | canal A⁻ : tests des clauses de D17, correction des gardes `separation` | test-engineer | Sonnet 5.6 (commit) | frontmatter | — | 3 mutants tués ; 261 tests |
+| 22/12 | X-ic bis : typologie des écarts récits sources / conventions, relation avec N | researcher | Sonnet (rapport) | frontmatter | point d'accomplissement X-ic / N remonté | `etudes_s9/XIC2/RAPPORT.md` |
+| 22/12 | X-ic bis : second classement à l'aveugle | semantic-annotator | Sonnet (rapport) | frontmatter | — | accord 48/59, κ 0,78 |
+| 22/12 | X-ic bis : adjudication des 11 désaccords | semantic-auditor | Opus 5.5 (rapport) | frontmatter | F066 (découpe du renvoi `~`) remonté ; jugement X-ic conservé | `TYPOLOGIE_FINALE.tsv` |
+| 22/12 | point 4 : protocole d'utilité de N, synthèses | orchestrateur | Opus 5.5 | — | — | `utilite_n/PROTOCOLE.md`, CHANTIER_R § 5.1 |
