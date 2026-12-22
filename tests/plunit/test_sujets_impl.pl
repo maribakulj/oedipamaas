@@ -678,23 +678,60 @@ hexa_vide("0000000000000000000000000000000000000000000000000000000000000000").
 % ===============================================================================================================================
 :- begin_tests(separation).
 
+% Les fichiers que F charge par directive (use_module, ensure_loaded, consult, include, load_files), quels que soient les prédicats importés :
+% xref_uses_file(Source, Spec, Chemin). prolog_xref rend '<not_found>' pour un fichier sans module : Spec est alors résolue depuis le dossier
+% de F ; une spécification introuvable est rendue non_resolu(F, Spec) et fait échouer la garde (aucun chargement ignoré en silence).
+% Limite : un chargement fait à l'exécution (corps de clause, initialization/1) n'est pas vu.
+fichiers_charges(F, Ps) :-
+    xref_source(F, [silent(true)]),
+    findall(P, ( xref_uses_file(F, Spec, P0), chemin_charge(F, Spec, P0, P) ), Ps0),
+    findall(P, xref_defined(F, _, imported(P)), Ps1),
+    append(Ps0, Ps1, Ps2), sort(Ps2, Ps).
+chemin_charge(_, _, P, P) :- P \== '<not_found>', !.
+chemin_charge(F, Spec, _, P) :-
+    file_directory_name(F, D),
+    absolute_file_name(Spec, P, [relative_to(D), file_type(prolog), access(read), file_errors(fail)]), !.
+chemin_charge(F, Spec, _, non_resolu(F, Spec)).
+
+hors_de(Dossier, P) :- atom(P), \+ sub_atom(P, 0, _, _, Dossier).
+
+% la garde elle-même : un fichier qui charge sans rien importer, ou un fichier sans module, est vu (positif) ; une bibliothèque seule ne
+% viole rien (négatif) ; une spécification introuvable n'est pas ignorée (limite)
+test(garde_voit_un_chargement_sans_import_et_un_fichier_sans_module) :-
+    nouveau_dossier(D),
+    atomic_list_concat([D, '/avec_module.pl'], M), ecrire_lignes(M, [":- module(avec_module, [p/0]).", "p."]),
+    atomic_list_concat([D, '/sans_module.pl'], N), ecrire_lignes(N, ["q."]),
+    atomic_list_concat([D, '/inclus.pl'], I), ecrire_lignes(I, ["r."]),
+    forall(member(Directive-Cible, [":- use_module('avec_module', [])."-M, ":- ensure_loaded(sans_module)."-N, ":- consult(sans_module)."-N,
+                                    ":- include(inclus)."-I, ":- load_files([avec_module], [])."-M]),
+           ( atomic_list_concat([D, '/c.pl'], C), ecrire_lignes(C, [":- module(c, []).", Directive]),
+             fichiers_charges(C, Ps), assertion(memberchk(Cible, Ps)), xref_clean(C) )),
+    delete_directory_and_contents(D).
+test(garde_une_bibliotheque_seule_ne_viole_rien) :-
+    nouveau_dossier(D), atomic_list_concat([D, '/c.pl'], C),
+    ecrire_lignes(C, [":- module(c, []).", ":- use_module(library(lists), [])."]),
+    fichiers_charges(C, Ps), assertion(Ps \== []), assertion(forall(member(P, Ps), hors_de(D, P))),
+    delete_directory_and_contents(D).
+test(garde_un_chargement_introuvable_n_est_pas_ignore) :-
+    nouveau_dossier(D), atomic_list_concat([D, '/c.pl'], C),
+    ecrire_lignes(C, [":- module(c, []).", ":- use_module(absent, [])."]),
+    fichiers_charges(C, Ps), assertion(Ps == [non_resolu(C, absent)]), assertion(\+ forall(member(P, Ps), hors_de(D, P))),
+    delete_directory_and_contents(D).
+
 test(s1_la_commande_de_figure_ne_charge_aucun_module_du_canal) :-
     racine(R), atomic_list_concat([R, '/oedipamaas/socle'], Socle), atomic_list_concat([R, '/oedipamaas/sujets/'], Canal),
     findall(F, directory_member(Socle, F, [extensions([pl])]), Fs), assertion(Fs \== []),
-    forall(member(F, Fs), xref_source(F, [silent(true)])),
-    findall(P, ( member(F, Fs), xref_defined(F, _, imported(P)) ), Ps0),
-    findall(P, ( member(F, Fs), prolog_xref:xref_uses_file(_, P, F) ), Ps1),
-    append(Ps0, Ps1, Ps), forall(member(P, Ps), assertion(\+ sub_atom(P, 0, _, _, Canal))).
+    findall(P, ( member(F, Fs), fichiers_charges(F, Ps), member(P, Ps) ), Tous), assertion(Tous \== []),
+    forall(member(P, Tous), assertion(hors_de(Canal, P))).
 test(s1_aucun_fichier_du_socle_ne_nomme_le_canal) :-
     racine(R), atomic_list_concat([R, '/oedipamaas/socle'], Socle),
     forall(( directory_member(Socle, F, [extensions([pl, py])]) ),
            ( lire_fichier(F, S), assertion(\+ sub_string(S, _, _, _, "oedipamaas/sujets")), assertion(\+ sub_string(S, _, _, _, "canal_sujets")) )).
 test(le_canal_ne_charge_aucun_module_du_socle_ni_du_noyau) :-
     racine(R), atomic_list_concat([R, '/oedipamaas/sujets'], Canal), atomic_list_concat([R, '/oedipamaas/socle'], Socle),
-    forall(directory_member(Canal, F, [extensions([pl])]),
-           ( xref_source(F, [silent(true)]),
-             findall(P, ( xref_defined(F, _, imported(P)) ; prolog_xref:xref_uses_file(_, P, F) ), Ps),
-             forall(member(P, Ps), assertion(\+ sub_atom(P, 0, _, _, Socle))) )).
+    findall(F, directory_member(Canal, F, [extensions([pl])]), Fs), assertion(Fs \== []),
+    findall(P, ( member(F, Fs), fichiers_charges(F, Ps), member(P, Ps) ), Tous), assertion(Tous \== []),
+    forall(member(P, Tous), assertion(hors_de(Socle, P))).
 test(x0_la_commande_de_figure_est_intacte_dans_ce_depot) :-
     racine(R), process_create(path(git), ['-C', R, 'diff', '--quiet', 'HEAD~0', '--', 'oedipamaas/socle'], [process(P)]),
     process_wait(P, St), assertion(St == exit(0)).
@@ -1489,6 +1526,206 @@ test(d17_un_segment_personnage_compatible_garde_le_declare) :-
              assertion(Ch-S == Ch-declare(reference('acts 13'))), assertion(Ns == ['11H(BARNABAS)3']) )).
 
 :- end_tests(d17_compatible).
+
+% ===============================================================================================================================
+% D17, clauses écrites que les tests précédents ne tenaient pas (revue ciblée, § 4). Texte de référence : docs/CANAL_SUJETS.md, § 7 ter D17
+% et § 9 (« D17 : ... une seule désignation incompatible suffit, et l'union garde alors les notations de la référence et de toutes les
+% désignations confrontées. Une forme entière désignée [...] n'est pas découpée »). Banc synthétique ; l'attendu est écrit d'après la
+% spécification (le modèle du générateur ne lit pas la table construite et n'appelle aucun prédicat du canal).
+% Les clauses « toutes les désignations » et « une seule suffit » demandent deux découpes du même titre : la seconde ne s'observe qu'avec un
+% connecteur à majuscule (« In Rome By Rubens »), lu comme un nom propre (§ 9 « mots à majuscule » ; § 10, R3, noté et non mesuré).
+:- begin_tests(d17_clauses, [setup(banc_d17c), cleanup(oublier_banc_d17c)]).
+
+:- dynamic banc17c/2.
+
+lib17c(f_01, '11H(PAUL)', "the apostle Paul", "l'apôtre Paul").
+lib17c(f_01, '11H(BARNABAS)', "Barnabas", "Barnabé").
+lib17c(f_01, '11H(BARNABAS)3', "Barnabas sent out as missionary (Acts 13:1-3)", "Barnabé envoyé en mission (Actes 13:1-3)").
+lib17c(f_01, '11H(BARNABAS)31', "Barnabas at Antioch", "Barnabas à Antioche").
+lib17c(f_5678, '71C131', "the sacrifice of Isaac (Genesis 22)", "le sacrifice d'Isaac (Genèse 22)").
+lib17c(f_5678, '71U1', "Judith and Holofernes", "Judith et Holopherne").
+lib17c(f_5678, '73E1', "Barnabas in Rome", "Barnabas à Rome").
+lib17c(f_5678, '73F22', "the last journey of the apostle (Acts 27-28)", "le dernier voyage de l'apôtre (Actes 27-28)").
+lib17c(f_5678, '73F221', "Paul in Rome", "Paul à Rome").
+
+banc_d17c :-
+    nouveau_dossier(R),
+    atomic_list_concat([R, '/iconclass-data'], Ic),
+    forall(member(L, [fr, en]),
+           ( atomic_list_concat([Ic, '/txt/', L], D), make_directory_path(D),
+             forall(member(Fi, [f_01, f_5678]),
+                    ( fichier_de(Fi, Suffixe), atomic_list_concat([D, '/txt_', L, '_', Suffixe, '.txt'], Fich),
+                      setup_call_cleanup(open(Fich, write, O, [encoding(utf8)]),
+                          forall(lib17c(Fi, N, En, Fr), ( ( L == en -> T = En ; T = Fr ), format(O, "~w|~w~n", [N, T]) )), close(O)) )) )),
+    atomic_list_concat([R, '/extrait.jsonl'], Ex), ecrire_lignes(Ex, []),
+    atomic_list_concat([R, '/table'], Tb), make_directory_path(Tb),
+    construire_table([sortie(Tb), iconclass(Ic), extrait_l2(Ex), commit_iconclass('0123456789abcdef0123456789abcdef01234567')]),
+    retractall(banc17c(_, _)), assertz(banc17c(R, Tb)),
+    charger_table(Tb).
+oublier_banc_d17c :- ( banc17c(R, _) -> delete_directory_and_contents(R) ; true ), retractall(banc17c(_, _)).
+
+d17c(La, Sorte, Ch, S, Ns, Notations_de_provenance) :-
+    designer(La, Sorte, Ch, designation(S, Ns, Prov, _, _)),
+    findall(N, member(e(_, _, _, _, N), Prov), Ps0), sort(Ps0, Notations_de_provenance).
+
+% --- une forme entière désignée n'est pas découpée -------------------------------------------------------------------------------------
+test(d17_forme_entiere_designee_et_compatible_n_est_pas_decoupee) :-                                       % positif
+    forall(( member(La-Ch, [fr-"Paul à Rome (Ac 27-28)", en-"Paul in Rome (Ac 27-28)", aucune-"Paul in Rome (Ac 27-28)"]),
+             member(Sorte, [titre, titre_texte, sujet]) ),
+           ( d17c(La, Sorte, Ch, S, Ns, Pn),
+             assertion(Ch-S-Ns-Pn == Ch-declare(reference('acts 27-28'))-['73F22']-['73F22']) )).
+test(d17_forme_entiere_non_designee_est_decoupee) :-                                                       % contre-exemple
+    d17c(en, titre, "Paul at Ephesus (Ac 27-28)", S, Ns, Pn),
+    assertion(S == ambigu(['11H(PAUL)', '73F22'], [designation_partielle(nom_seul), reference('acts 27-28')])),
+    assertion(Ns == ['11H(PAUL)', '73F22']), assertion(Pn == ['11H(PAUL)', '73F22']).
+test(d17_forme_entiere_designee_incompatible_l_union_n_a_pas_le_segment) :-                                % limite
+    d17c(en, titre, "Paul in Rome (Gn 22)", S, Ns, Pn),
+    assertion(S == ambigu(['71C131', '73F221'], [usage_conventionnel, reference('genesis 22')])),
+    assertion(Ns == ['71C131', '73F221']), assertion(Pn == ['71C131', '73F221']).
+test(d17_forme_entiere_apres_normalisation_n_est_pas_decoupee) :-                                          % limite : article et date ôtés
+    d17c(en, titre, "The Paul in Rome (Ac 27-28), c. 1603.", S, Ns, _),
+    assertion(S == declare(reference('acts 27-28'))), assertion(Ns == ['73F22']).
+
+% --- l'union garde la référence et TOUTES les désignations confrontées -----------------------------------------------------------------
+test(d17_union_garde_la_designation_compatible_avec_le_segment_incompatible) :-                            % positif
+    d17c(en, titre, "Paul In Rome By Rubens (Ac 27-28)", S, Ns, Pn),
+    assertion(S == ambigu(['11H(PAUL)', '73F22', '73F221'],
+                          [designation_partielle(nom_seul), designation_partielle(prefixe_de_titre), reference('acts 27-28')])),
+    assertion(Ns == ['11H(PAUL)', '73F22', '73F221']), assertion(Pn == ['11H(PAUL)', '73F22', '73F221']).
+test(d17_union_garde_le_segment_compatible_avec_la_designation_incompatible) :-                            % limite : l'autre sens
+    d17c(en, titre, "Barnabas in Rome By Rubens (Ac 13)", S, Ns, Pn),
+    assertion(S == ambigu(['11H(BARNABAS)', '11H(BARNABAS)3', '73E1'],
+                          [designation_partielle(nom_seul), designation_partielle(prefixe_de_titre), reference('acts 13')])),
+    assertion(Ns == ['11H(BARNABAS)', '11H(BARNABAS)3', '73E1']), assertion(Pn == ['11H(BARNABAS)', '11H(BARNABAS)3', '73E1']).
+test(d17_tout_compatible_aucune_union) :-                                                                  % négatif
+    d17c(en, titre, "Barnabas At Antioch By Rubens (Ac 13)", S, Ns, Pn),
+    assertion(S == declare(reference('acts 13'))), assertion(Ns == ['11H(BARNABAS)3']), assertion(Pn == ['11H(BARNABAS)3']).
+test(d17_union_a_trois_fondements_ecrite_et_validee_par_la_commande) :-
+    banc17c(R, T), atomic_list_concat([R, '/e.jsonl'], E), atomic_list_concat([R, '/s.jsonl'], S),
+    ecrire_lignes(E, ["{\"id\":\"a\",\"titre\":\"Paul In Rome By Rubens (Ac 27-28)\",\"langue\":\"en\"}"]),
+    lancer('commande_sujets.pl', ['--entree', E, '--sortie', S, '--table', T], Exit, Err), assertion(Exit == 0), assertion(Err == ""),
+    lignes_json(S, [D]), valider_ligne(D, Es), assertion(Es == []),
+    D.designations = [X], assertion(X.notations == ["11H(PAUL)", "73F22", "73F221"]),
+    assertion(X.statut == "ambigu(['11H(PAUL)', '73F22', '73F221'], [designation_partielle(nom_seul), designation_partielle(prefixe_de_titre), reference('acts 27-28')])").
+
+% --- une seule désignation incompatible suffit -------------------------------------------------------------------------------------------
+test(d17_une_seule_designation_incompatible_suffit) :-                                                     % positif : une sur deux, dans les deux sens
+    forall(member(Ch, ["Paul In Rome By Rubens (Ac 27-28)", "Barnabas in Rome By Rubens (Ac 13)"]),
+           ( d17c(en, titre, Ch, S, _, _), assertion(Ch-S \= Ch-declare(_)), assertion(S = ambigu(_, _)) )).
+test(d17_aucune_designation_incompatible_garde_le_declare) :-                                              % négatif
+    forall(member(Ch-R, ["Barnabas At Antioch By Rubens (Ac 13)"-'acts 13', "Barnabas By Rubens (Ac 13)"-'acts 13',
+                         "Paysage In Rome By Rubens (Ac 27-28)"-'acts 27-28']),
+           ( d17c(en, titre, Ch, S, _, _), assertion(Ch-S == Ch-declare(reference(R))) )).
+test(d17_toutes_incompatibles_ambigu_sur_tout) :-                                                          % limite
+    d17c(en, titre, "Paul In Rome By Rubens (Gn 22)", S, Ns, _),
+    assertion(S = ambigu(_, _)), assertion(Ns == ['11H(PAUL)', '71C131', '73F221']).
+
+% --- propriété générale : titres construits, attendu calculé par un modèle écrit d'après § 7 ter D4, D17 et § 9 --------------------------
+% Titre = nom [complément [complément à majuscule]] « (référence) ». Le modèle connaît le banc par les faits m_* ci-dessous.
+m_personnage("paul", '11H(PAUL)').
+m_personnage("saint paul", '11H(PAUL)').
+m_personnage("barnabas", '11H(BARNABAS)').
+m_personnage("saint barnabas", '11H(BARNABAS)').
+m_libelle(en, "paul in rome", '73F221').
+m_libelle(fr, "paul à rome", '73F221').
+m_libelle(en, "barnabas in rome", '73E1').
+m_libelle(fr, "barnabas à rome", '73E1').
+m_libelle(en, "barnabas at antioch", '11H(BARNABAS)31').
+m_libelle(fr, "barnabas à antioche", '11H(BARNABAS)31').
+m_libelle(en, "judith and holofernes", '71U1').
+m_libelle(fr, "judith et holopherne", '71U1').
+m_reference("Ac 27-28", 'acts 27-28', '73F22').
+m_reference("Ac 13", 'acts 13', '11H(BARNABAS)3').
+m_reference("Gn 22", 'genesis 22', '71C131').
+% les seuls couples « égale, ancêtre ou descendante » du banc, hors égalité
+m_descend('73F221', '73F22').
+m_descend('11H(BARNABAS)3', '11H(BARNABAS)').
+m_descend('11H(BARNABAS)31', '11H(BARNABAS)3').
+m_descend('11H(BARNABAS)31', '11H(BARNABAS)').
+m_compatible(A, B) :- ( A == B ; m_descend(A, B) ; m_descend(B, A) ), !.
+
+m_noms(en, ["Paul", "Saint Paul", "Barnabas", "Saint Barnabas", "Judith and Holofernes", "Landscape"]).
+m_noms(fr, ["Paul", "Saint Paul", "Barnabas", "Saint Barnabas", "Judith et Holopherne", "Paysage"]).
+m_connecteurs(en, ["in", "at", "by", "In", "At", "By"], ["In", "At", "By"]).
+m_connecteurs(fr, ["à", "par", "À", "Par"], ["À", "Par"]).
+m_lieux(en, ["Rome", "Antioch", "Ephesus", "Rubens"]).
+m_lieux(fr, ["Rome", "Antioche", "Éphèse", "Rubens"]).
+
+m_cas(c(La, Nom, C1, C2, Ref)) :-
+    random_member(La, [en, fr]), m_noms(La, Noms), random_member(Nom, Noms),
+    m_connecteurs(La, Tous, Majuscules), m_lieux(La, Lieux),
+    random_between(0, 3, K),
+    ( K =:= 0 -> C1 = "", C2 = ""
+    ; random_member(A, Tous), random_member(B, Lieux), format(string(C1), " ~s ~s", [A, B]),
+      ( K =:= 1 -> random_member(A2, Majuscules), random_member(B2, Lieux), format(string(C2), " ~s ~s", [A2, B2]) ; C2 = "" ) ),
+    findall(R, m_reference(R, _, _), Rs), random_member(Ref, Rs).
+
+% la désignation d'un segment : d(Fondement, Notation) ; un personnage passe avant un libellé (D1, D13)
+m_entiere(_, F, d(designation_partielle(nom_seul), N)) :- m_personnage(F, N), !.
+m_entiere(La, F, d(usage_conventionnel, N)) :- m_libelle(La, F, N).
+m_segment(_, F, d(designation_partielle(nom_seul), N)) :- m_personnage(F, N), !.
+m_segment(La, F, d(designation_partielle(prefixe_de_titre), N)) :- m_libelle(La, F, N).
+
+% les désignations confrontées : la forme entière si elle est désignée ; sinon chaque découpe devant un complément
+m_confrontees(La, Nom, C1, C2, Ds) :-
+    atomics_to_string([Nom, C1, C2], Entier), string_lower(Entier, F),
+    (   m_entiere(La, F, D0)
+    ->  Ds = [D0]
+    ;   findall(Seg, m_decoupe(Nom, C1, C2, Seg), Segs),
+        findall(D, ( member(Seg, Segs), string_lower(Seg, Fs), m_segment(La, Fs, D) ), Ds)
+    ).
+m_decoupe(Nom, C1, _, Nom) :- C1 \== "".
+m_decoupe(Nom, C1, C2, Seg) :- C2 \== "", string_concat(Nom, C1, Seg).
+
+m_attendu(c(La, Nom, C1, C2, Ref), Statut, Ns) :-
+    m_reference(Ref, R, NR), m_confrontees(La, Nom, C1, C2, Ds),
+    (   member(d(_, N), Ds), \+ m_compatible(N, NR)
+    ->  findall(N1, member(d(_, N1), Ds), N0), sort([NR|N0], Ns),
+        findall(F, member(d(F, _), Ds), F0), sort([reference(R)|F0], Fond),
+        Statut = ambigu(Ns, Fond)
+    ;   Statut = declare(reference(R)), Ns = [NR]
+    ).
+
+m_titre(c(_, Nom, C1, C2, Ref), T) :- atomics_to_string([Nom, C1, C2, " (", Ref, ")"], T).
+
+m_genre(Cas, Genre) :-
+    Cas = c(La, Nom, C1, C2, Ref), m_reference(Ref, _, NR), m_confrontees(La, Nom, C1, C2, Ds),
+    atomics_to_string([Nom, C1, C2], Entier), string_lower(Entier, F),
+    (   C1 \== "", m_entiere(La, F, _) -> Genre = entiere_designee
+    ;   member(d(_, N), Ds), \+ m_compatible(N, NR), member(d(_, M), Ds), m_compatible(M, NR) -> Genre = melange
+    ;   member(d(_, N), Ds), \+ m_compatible(N, NR) -> Genre = incompatible
+    ;   Ds \== [] -> Genre = compatible
+    ;   Genre = rien
+    ).
+
+m_campagne(Graine) :-
+    set_random(seed(Graine)),
+    findall(Cas, ( between(1, 3000, _), m_cas(Cas) ), Cas_tous),
+    findall(G, ( member(Cas, Cas_tous), m_genre(Cas, G) ), Gs0), sort(Gs0, Genres),
+    assertion(Graine-Genres == Graine-[compatible, entiere_designee, incompatible, melange, rien]),
+    findall(Graine-T-attendu(S, Ns)-obtenu(So, No),
+            ( member(Cas, Cas_tous), Cas = c(La, _, _, _, _), m_titre(Cas, T), m_attendu(Cas, S, Ns),
+              d17c(La, titre, T, So, No, _), So-No \== S-Ns ),
+            Ecarts0),
+    sort(Ecarts0, Ecarts), length(Ecarts, NbEcarts),
+    ( Ecarts = [Premier|_] -> true ; Premier = aucun ),
+    assertion(NbEcarts-Premier == 0-aucun),
+    % aucune montée avec un complément unique (§ 10) : le nom seul ambigu le reste, hors forme entière désignée
+    findall(La-T,
+            ( member(Cas, Cas_tous), Cas = c(La, Nom, C1, "", Ref), C1 \== "", \+ m_genre(Cas, entiere_designee),
+              atomics_to_string([Nom, " (", Ref, ")"], Seul), d17c(La, titre, Seul, ambigu(_, _), _, _),
+              m_titre(Cas, T) ),
+            Paires),
+    assertion(Paires \== []),                                  % la propriété n'est pas vide
+    findall(Graine-T, ( member(La-T, Paires), d17c(La, titre, T, declare(_), _, _) ), Montees),
+    assertion(Montees == []).
+
+test(d17_propriete_titres_construits_graine_fixee) :- m_campagne(20261222).
+test(d17_propriete_titres_construits_graine_variable) :-
+    ( getenv('OEDIPAMAAS_GRAINE', A), atom_number(A, G), integer(G) -> true ; G = 20261223 ),
+    m_campagne(G).
+
+:- end_tests(d17_clauses).
 
 % ===============================================================================================================================
 :- begin_tests(construction_reelle, [condition(exists_directory('/home/user/donnees/iconclass-data'))]).
