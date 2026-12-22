@@ -1027,6 +1027,10 @@ multiplier les protocoles et les instruments de mesure. INT-20b est maintenue.
   QC-1 ; les seuils précédents restent dans son historique.
 - **Plancher de 40 contre-annotations humaines par famille et langue confirmé pour le pilote** (la lecture laissée à
   confirmer dans QC-1 est tranchée). Ce plancher n'est pas, à lui seul, une certification statistique suffisante.
+- **Contre-annotation par un modèle, pour le moment** (précision de la propriétaire, 22/12 au soir) : il n'y a pas
+  d'annotateur humain pour l'instant ; le plancher de 40 est rempli par un modèle de la famille Opus (le modèle employé
+  est inscrit au journal des délégations, `docs/ORGANISATION_AGENTS.md`). Ces jugements sont **étiquetés comme venant
+  d'un modèle** et ne comptent pas comme des données de référence validées humainement.
 - Privilégier la **qualification effective de quelques familles prometteuses** plutôt que la qualification simultanée
   des dix familles prioritaires.
 
