@@ -530,27 +530,65 @@ def _nouveaux(sortie):
 
 
 def test_plafond_retire_des_textes_jamais_des_profondeurs(tmp_path):
-    """§ 3.2 : sous un plafond, chaque texte gardé a exactement le même pool que sans plafond."""
+    """§ 3.2 : sous un plafond, chaque texte gardé a exactement le même pool que sans plafond. Le plafond porte sur la
+    taille attendue (README, lot 5) : 120 codes, 10 + 40 x 0,2 + 70 x 0,05 = 21,5 par texte ; plafond 100 : 4 textes
+    (86 attendus, 107,5 avec un cinquième) ; plafond 50 : 2 textes (43 attendus)."""
     m = monde_l0(tmp_path, fiches=("a", "b", "c", "d"), n=120)
     libre = m.construire("libre")
-    total = _nouveaux(libre)
     assert len(libre.retenus()) == 8 and libre.rapport["textes_retires_par_le_plafond"] == []
-    for plafond in (total // 2, total // 4):
+    assert libre.rapport["taille_attendue"]["total"] == 8 * 21.5
+    for plafond, n_textes in ((100, 4), (50, 2)):
         s = m.construire("p%d" % plafond, plafond=plafond)
         gardes = set(s.retenus())
-        assert 0 < len(gardes) < 8 and gardes < set(libre.retenus())
-        assert _nouveaux(s) <= plafond
+        assert len(gardes) == n_textes and gardes < set(libre.retenus())
+        assert s.rapport["taille_attendue"]["total"] == n_textes * 21.5 <= plafond
+        assert s.rapport["taille_realisee"]["total"] == _nouveaux(s)
         assert s.pool() == {k: v for k, v in libre.pool().items() if k[:3] in gardes}
-        assert len(s.rapport["textes_retires_par_le_plafond"]) == 8 - len(gardes)
+        assert len(s.rapport["textes_retires_par_le_plafond"]) == 8 - n_textes
 
 
 def test_plafond_exactement_atteint_et_un_de_moins(tmp_path):
-    """Limite : au plafond exact rien n'est retiré ; un de moins retire un texte."""
+    """Limite (§ 3.2, plafond sur la taille attendue) : 30 codes, 10 + 20 x 0,2 = 14 attendus par texte, 6 textes,
+    84. Plafond 84 : rien n'est retiré ; 83 : un texte retiré, 70 attendus."""
     m = monde_l0(tmp_path, n=30)
-    total = _nouveaux(m.construire("libre"))
-    assert len(m.construire("exact", plafond=total).retenus()) == 6
-    s = m.construire("moins", plafond=total - 1)
-    assert len(s.retenus()) == 5 and _nouveaux(s) <= total - 1
+    exact = m.construire("exact", plafond=84)
+    assert len(exact.retenus()) == 6 and exact.rapport["textes_retires_par_le_plafond"] == []
+    assert exact.rapport["taille_attendue"] == {"total": 84.0, "par_langue": {"en": 42.0, "fr": 42.0}}
+    moins = m.construire("moins", plafond=83)
+    assert len(moins.retenus()) == 5 and len(moins.rapport["textes_retires_par_le_plafond"]) == 1
+    assert set(moins.retenus()) < set(exact.retenus())
+    assert moins.rapport["taille_attendue"]["total"] == 70.0
+    for s in (exact, moins):
+        assert s.rapport["taille_realisee"]["total"] == _nouveaux(s)
+
+
+def test_taille_realisee_au_dessus_du_plafond_aucun_retrait_apres_tirage(tmp_path):
+    """§ 3.2 (README, lot 5) : le nombre de textes ne dépend que de la taille attendue ; la taille réalisée peut
+    dépasser le plafond par le hasard, rien n'est retiré après le tirage. Sur 30 graines, plafond 84 (6 textes de 14
+    attendus) : toujours 6 textes, et la réalisée dépasse 84 au moins une fois et reste dessous au moins une fois."""
+    m = monde_l0(tmp_path, n=30)
+    realisees = []
+    for i in range(30):
+        s = m.construire("g%d" % i, plafond=84, graine=GRAINE + i)
+        ctx = "graine %d, CONFORMITE_GRAINE=%d" % (GRAINE + i, GRAINE)
+        assert len(s.retenus()) == 6 and s.rapport["taille_attendue"]["total"] == 84.0, ctx
+        assert s.rapport["taille_realisee"]["total"] == _nouveaux(s), ctx
+        realisees.append(_nouveaux(s))
+    assert min(realisees) <= 84 < max(realisees), (realisees, GRAINE)
+
+
+def test_plafond_on_s_arrete_au_premier_depassement():
+    """§ 3.2 (README, lot 5) : on suit l'ordre tiré d'avance et on s'arrête avant de dépasser ; un texte plus petit
+    situé après celui qui dépasse n'est pas repris. Positif : tout tient ; négatif : le deuxième dépasse ; limite :
+    le premier dépasse seul."""
+    textes = [cle("fr", f) for f in "abcd"]
+    ordre, retires = pool.selectionner_textes(textes, lambda k: Fraction(1), plafond=4, graine=GRAINE)
+    assert sorted(ordre) == textes and retires == []
+    tailles = {ordre[0]: Fraction(10), ordre[1]: Fraction(100), ordre[2]: Fraction(1), ordre[3]: Fraction(1)}
+    retenus, retires = pool.selectionner_textes(textes, tailles.__getitem__, plafond=20, graine=GRAINE)
+    assert retenus == ordre[:1] and retires == ordre[1:], GRAINE
+    retenus, retires = pool.selectionner_textes(textes, tailles.__getitem__, plafond=9, graine=GRAINE)
+    assert retenus == [] and retires == ordre, GRAINE
 
 
 def test_plafond_ne_compte_que_les_nouveaux_couples(tmp_path):
@@ -570,8 +608,9 @@ def test_nombre_de_textes_fixe_avant_le_tirage(tmp_path):
     retenus = []
     for prefixe in range(8):
         m = monde_l0(tmp_path / str(prefixe), fiches=("a", "b", "c", "d"), langues=("fr",), n=200, prefixe=prefixe)
-        # taille attendue d'un pool : 10 + 40 x 0,2 + 150 x 0,05 = 25,5 ; plafond à trois textes attendus
-        retenus.append(tuple(m.construire(plafond=int(3 * 25.5)).retenus()))
+        # taille attendue d'un pool : 10 + 40 x 0,2 + 150 x 0,05 = 25,5 ; trois textes : 76,5, sous le plafond 77
+        retenus.append(tuple(m.construire(plafond=77).retenus()))
+        assert len(retenus[-1]) == 3
     assert len(set(retenus)) == 1, "textes gardés selon l'issue du tirage : %s" % sorted({len(r) for r in retenus})
 
 
@@ -846,6 +885,67 @@ def test_estimateur_horvitz_thompson_a_la_main(systeme, langue, seuil, couples, 
     assert l["precision_stricte"] == pytest.approx(float(stricts / Fraction(denominateur)))
 
 
+def test_estimateur_globale_ponderee_a_la_main():
+    """Décision du lot 5 (§ 3.2, README) : « globale » pondère chaque texte annoté par textes de l'ensemble commun de
+    sa langue / textes annotés de la langue. Exemple : fr 3 annotés sur 6 (poids 2), en 2 sur 8 (poids 4). L0 au rang
+    201 : fr justes larges 26, stricts 21, faux 6, indécidable 5, codes 37 ; en 1, 1, 100, 0, 101.
+    Globale : larges 2x26 + 4x1 = 56 ; stricts 46 ; faux 2x6 + 4x100 = 412 ; codes 478 ; textes représentés 14."""
+    joints, textes = _exemple()
+    res = estimation_pool.estimer(joints, textes, seuils=[201], ensemble_commun={"fr": 6, "en": 8})
+    g = _ligne(res, "L0", "globale", 201)
+    assert (g["textes"], g["textes_representes"], g["couples_juges"]) == (5, 14, 8)
+    assert (g["justes_estimes_larges"], g["justes_estimes_stricts"], g["codes_estimes"]) == (56, 46, 478)
+    assert g["indecidables_estimes"] == 10
+    assert g["precision_large"] == pytest.approx(56 / 468)
+    assert g["precision_stricte"] == pytest.approx(46 / 468)
+    assert g["justes_larges_pour_100_textes"] == pytest.approx(400)
+    # négatif : la somme sans pondération (27 larges, 106 faux) n'est pas la valeur globale, elle est à part ;
+    # les lignes par langue ne sont pas pondérées
+    b = _ligne(res, "L0", "globale_somme_brute", 201)
+    assert (b["justes_estimes_larges"], b["textes_representes"]) == (27, 5)
+    assert b["precision_large"] == pytest.approx(27 / 133)
+    assert _ligne(res, "L0", "fr", 201)["justes_estimes_larges"] == 26
+    assert _ligne(res, "L0", "en", 201)["codes_estimes"] == 101
+
+
+@pytest.mark.parametrize("ensemble", [None, {"fr": 3, "en": 2}])
+def test_estimateur_globale_poids_un(ensemble):
+    """Limite : appelé sans `ensemble_commun`, ou tous les textes communs annotés, les poids valent 1."""
+    joints, textes = _exemple()
+    res = estimation_pool.estimer(joints, textes, seuils=[201], ensemble_commun=ensemble)
+    g = _ligne(res, "L0", "globale", 201)
+    assert (g["justes_estimes_larges"], g["codes_estimes"], g["textes_representes"]) == (27, 138, 5)
+    assert g["precision_large"] == pytest.approx(27 / 133)
+
+
+def test_estimateur_globale_ponderee_propriete_generale():
+    """Décision du lot 5 : sur 200 cas aléatoires (tailles d'ensemble, textes annotés, rangs, probabilités,
+    jugements), la précision globale est le ratio pondéré recalculé ici."""
+    alea = random.Random(GRAINE)
+    for essai in range(200):
+        annotes = {lg: alea.randint(1, 5) for lg in ("fr", "en")}
+        commun = {lg: n + alea.randint(0, 300) for lg, n in annotes.items()}
+        joints, larges, faux = [], Fraction(0), Fraction(0)
+        for i in range(alea.randint(1, 30)):
+            lg = alea.choice(("fr", "en"))
+            pi = alea.choice((Fraction(1), Fraction(1, 5), Fraction(1, 20), Fraction(1, 100), Fraction(9, 25)))
+            reponse, sp = alea.choice((("juste", "adequate"), ("juste", "trop_generale"), ("fausse", None),
+                                       ("indecidable", None)))
+            rangs = {"L0": i + 1}
+            joints.append({"langue": lg, "rangs": rangs, "rangs_u_k": rangs, "o_c": False, "pi": pi,
+                           "reponse": reponse, "specificite": sp})
+            w = Fraction(commun[lg], annotes[lg]) / pi
+            larges += w * (reponse == "juste")
+            faux += w * (reponse == "fausse")
+        textes = [{"langue": lg} for lg, n in annotes.items() for _ in range(n)]
+        res = estimation_pool.estimer(joints, textes, seuils=[1000], ensemble_commun=commun)
+        g = _ligne(res, "L0", "globale", 1000)
+        ctx = "essai %d, CONFORMITE_GRAINE=%d" % (essai, GRAINE)
+        assert g["justes_estimes_larges"] == pytest.approx(float(larges)), ctx
+        attendu = float(larges / (larges + faux)) if larges + faux else None
+        assert g["precision_large"] == (None if attendu is None else pytest.approx(attendu)), ctx
+
+
 def test_estimateur_vue_o_c_est_un_point():
     joints, textes = _exemple()
     res = estimation_pool.estimer(joints, textes)
@@ -985,3 +1085,40 @@ def test_chaine_complete_en_ligne_de_commande(tmp_path):
         assert l["precision_large"] == pytest.approx(float(larges / (larges + faux)))
         assert l["precision_stricte"] == pytest.approx(float(stricts / (larges + faux)))
         assert l["justes_larges_pour_100_textes"] == pytest.approx(float(100 * larges / 3))
+
+
+def test_ligne_de_commande_globale_ponderee(tmp_path):
+    """Décision du lot 5 : par la ligne de commande, les poids viennent de l'ensemble commun. fr : 5 textes, en : 2,
+    un annoté par langue (poids 5 et 2) ; listes identiques dans une langue, tous les rangs <= 10 (probabilité 1).
+    fr : 1 juste, 3 faux ; en : 2 justes (dont un trop général). Globale : larges 5x1 + 2x2 = 9, stricts 5 + 2 = 7,
+    faux 15, précisions 9/24 et 7/24 ; 7 textes représentés. Somme brute : 3 larges, 3 faux, 1/2."""
+    textes = [cle("fr", f) for f in "abcde"] + [cle("en", f) for f in "ab"]
+    codes = {"fr": [nt(1), nt(2), nt(3), nt(4)], "en": [nt(5), nt(6)]}
+    m = Monde(tmp_path, textes, {"L0": {k: codes[k[0]] for k in textes}})
+    sortie = str(tmp_path / "cli")
+    cmd = [sys.executable, os.path.join(CODE, "pool.py"), "--c5", m.c5, "--sortie", sortie, "--textes", m.corpus,
+           "--univers-tout", m.univers, "--univers-k", m.univers_k, "--iconclass", m.iconclass,
+           "--textes-par-langue", "1"]
+    for s in SOURCES:
+        cmd += ["--" + s, m.systemes[s]]
+    subprocess.run(cmd, check=True, capture_output=True)
+    verdicts = {nt(1): ("juste", "adequate"), nt(5): ("juste", "adequate"), nt(6): ("juste", "trop_generale")}
+    reponses = [dict(zip(("id", "reponse", "specificite"), (c["id"],) + verdicts.get(c["notation"], ("fausse", None))))
+                for t in Sortie(sortie, None).feuilles() for c in t["couples"]]
+    assert len(reponses) == 6
+    fj = tmp_path / "jugements.jsonl"
+    fj.write_text("".join(json.dumps(r) + "\n" for r in reponses), encoding="utf-8")
+    fr = tmp_path / "res.json"
+    subprocess.run([sys.executable, os.path.join(CODE, "estimation_pool.py"), "--dossier", sortie, "--jugements",
+                    str(fj), "--sortie", str(fr), "--seuils", "10"], check=True, capture_output=True)
+    res = json.loads(fr.read_text(encoding="utf-8"))["lignes"]
+    g = _ligne(res, "L0", "globale", 10)
+    assert (g["textes"], g["textes_representes"], g["codes_estimes"]) == (2, 7, 24)
+    assert (g["justes_estimes_larges"], g["justes_estimes_stricts"]) == (9, 7)
+    assert g["precision_large"] == pytest.approx(9 / 24)
+    assert g["precision_stricte"] == pytest.approx(7 / 24)
+    assert g["justes_larges_pour_100_textes"] == pytest.approx(900 / 7)
+    b = _ligne(res, "L0", "globale_somme_brute", 10)
+    assert (b["justes_estimes_larges"], b["codes_estimes"]) == (3, 6) and b["precision_large"] == 0.5
+    assert _ligne(res, "L0", "fr", 10)["precision_large"] == 0.25
+    assert _ligne(res, "L0", "en", 10)["precision_large"] == 1.0
