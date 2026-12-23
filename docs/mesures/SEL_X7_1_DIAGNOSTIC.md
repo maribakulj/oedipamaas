@@ -106,6 +106,61 @@ que ce départage arbitraire décide (M3 de `POLITIQUE_PREFERENCE.md`).
   qu'il évalue (`ETUDE_SELECTION_CONTEXTUELLE.md`, § 2.8 et tableau des langages, « Harnais d'évaluation : Python,
   indépendance de l'évaluateur vis-à-vis du moteur »). Il ne lit que des TSV et ne charge aucun code du moteur.
 
-## 8. Résultats
+## 8. Résultats (23/12, données de développement)
 
-(À remplir après mesure. Les mesures défavorables sont gardées telles quelles.)
+Tout ce qui suit est **exploratoire** : 150 occurrences évaluées (fr 73 sur 43 textes, en 77 sur 46 textes ; 4 occurrences X
+exclues, 2 occurrences M), jugements de modèle, intervalles descriptifs (bootstrap par texte). Aucun gain n'est mesuré.
+Détail : `sel_jeu/x7_1/mesure/RESULTATS_X7_1.md` et `resultats.json` (hors dépôt).
+
+**Les outils.** Le classement (`outils/sel/classer_pilote.pl`) appelle l'interface publique de `preference.pl` sur l'index
+reconstruit avec le code de `main` (identique octet pour octet à celui d'E11). Deux exécutions donnent le même TSV.
+L'évaluateur (`outils/sel/evaluer_x7_1.py`) est indépendant du moteur. Tests écrits d'après cette spécification par un
+autre agent : 34 plunit (`tests/plunit/test_classer_pilote.pl`) et 70 pytest (`tests/sel/test_evaluer_x7_1.py`), tous
+verts ; 12 défauts introduits dans des copies des outils ont tous été détectés.
+
+**Le sens de tête** (A@1 strict, N@1, en %) :
+
+| | fr A@1 | fr N@1 | en A@1 | en N@1 |
+|---|---|---|---|---|
+| B0 (aléatoire) | 29,2 | 57,2 | 26,6 | 57,7 |
+| B2 (rang de traduction) | 46,6 [33,3 ; 60,6] | 38,4 [23,9 ; 51,7] | 61,0 [49,3 ; 72,2] | 23,4 [14,3 ; 32,9] |
+| B2-f (indicatif) | 47,9 | 28,8 | 61,0 | 23,4 |
+| B3 (ordre historique) | 35,6 | 58,9 | 29,9 | 57,1 |
+| oracle (au moins un sens A) | 94,5 | | 97,4 | |
+
+- B2 abstient (groupe de tête = tous les sens) sur 9,6 % des occurrences fr et 1,3 % en. En fr, 44 % des couples n'ont pas
+  de rang (clé `r(1,0)`) ; en en, 3,4 %.
+- En verbe fr, B3 met un sens N en tête 14 fois sur 15 ; B2, 7 fois.
+- B2-f (fondement attesté d'abord) baisse N@1 fr de 38 % à 29 %, mais il n'est pas l'ordre du noyau : à ne pas lire comme un
+  gain disponible (§ 2).
+
+**Le typage des erreurs.** 289 couples typés (fr 156, en 133) : les N en tête de B2 ou de B3, plus 20 % des autres N en
+contrôle, mêlés. Accord des deux annotateurs : fr 152/156 (κ 0,95), en 133/133 ; 4 désaccords arbitrés en deux phases,
+aucun changement entre les phases.
+
+| N@1 | effectif | E1 (inventaire) | E2 (contexte) | E3 (hors champ) |
+|---|---|---|---|---|
+| B2, fr | 28 | 5 (18 %) | 23 (82 %) | 0 |
+| B2, en | 18 | 1 (6 %) | 17 (94 %) | 0 |
+| B3, fr | 43 | 21 (49 %) | 21 (49 %) | 1 |
+| B3, en | 44 | 0 | 39 (89 %) | 5 (11 %) |
+| contrôle (autres N), fr | 97 | 34 (35 %) | 58 (60 %) | 5 (5 %) |
+| contrôle (autres N), en | 73 | 0 | 62 (85 %) | 11 (15 %) |
+
+**Lecture.**
+- La règle indicative de l'étude (E2 + E3 < 30 % des N@1 de B2) n'est **pas** atteinte : E2 + E3 vaut 87 % [75 ; 96]. Les
+  erreurs de tête de B2 sont presque toutes des **sens réels hors contexte**. Le contexte peut donc les corriger, et les
+  expériences contextuelles ne sont pas suspendues.
+- **E3 est nul en tête de B2.** Un a priori de domaine iconographique seul (la partie « domaine » de X7.2) n'a presque
+  rien à corriger en tête ; il pourrait servir plus bas dans l'ordre (contrôle : 5 % fr, 15 % en).
+- **E1 pèse en français** : 18 % des N@1 de B2 et 35 % des autres N. Le rang de traduction écarte déjà de la tête la
+  moitié des défauts d'alignement que l'ordre historique y met (21 sur 43). Les autres relèvent de la correction de K
+  (alignements WOLF et DBnary), pas d'une politique.
+- Prochaine étape : une politique **contextuelle** composée avec B2 (X7.3 domaines à profil de texte, X7.4 Lesk étendu),
+  évaluée d'abord sur ces mêmes données de développement, puis seulement sur le jeu principal.
+
+**Limites.** Petit échantillon (46 N@1 de B2) ; textes du pilote dont le recoupement avec la qualification n'est pas
+vérifié ; jugements de modèle ; projection sur l'occurrence, sans L. Les annotateurs ont signalé que la consigne ne
+tranche pas le doute E1/E2 (locutions, pronominaux, abréviations) ; l'arbitre a proposé une règle, gardée pour une
+version suivante de la consigne et non appliquée rétroactivement (`sel_jeu/x7_1/typage/arbitrage/`). La question des
+spécimens d'histoire naturelle comme « notices d'œuvre » (E2 ou E3) reste ouverte ; elle touche un couple.
