@@ -1,0 +1,65 @@
+# Pilote SEL : candidats sur le K de E11 (exécution du 23/12/2026)
+
+Pilote exploratoire, non figé. L'absence de recoupement entre ces textes et ceux de la qualification n'est pas vérifiée (les empreintes côté qualification n'ont pas été calculées).
+
+## Commandes
+1. Code : worktree /home/user/wt/E11, commit db3cf034 (propre), outils/sel/candidats_k.pl, sha256 209deaa376e54827e3b966339219ecf9f7360352238a7e8bd888d480b57d371c. Sortie : code 0.
+   `LANG=C.UTF-8 LC_ALL=C.UTF-8 swipl --stack-limit=3g outils/sel/candidats_k.pl $SEL/pilote/etape1_textes/mots_a_interroger.tsv $SEL/pilote/etape2_candidats_E11 --k $E11/k --base $E11/base`
+   Sans --alternatives (alternatives.jsonl de l'état absent du pilote ; controle_alternatives non fait).
+2. Tirage : `cd $SEL/scripts && python3 -I pilote_tirer.py $SEL/pilote/etape1_textes $SEL/pilote/etape2_candidats_E11 $E11/k $SEL/pilote/etape3_tirage_E11` (sans --test). Sortie : code 0.
+3. Comptes : `swipl outils/sel/compter_candidats.pl $SEL/pilote/etape1_textes/occurrences_candidates.tsv <dossier> <sortie.json>` (code 0 pour E7 et E11).
+
+Empreinte du K (E11) : c105c5ea16dfc324404c5289b54f9df4c06e9d80c9a3f92e4c3a7c252d3cc895
+
+## Comptes E7 contre E11
+| Mesure | E7 | E11 |
+|---|---|---|
+| Triplets | 1387 | 1387 |
+| Lignes de candidats | 11989 | 11989 |
+| Triplets à 0 sens | 255 | 255 |
+| Occurrences > 30 candidats, fr | 153 / 695 (22,0 %) | 153 / 695 (22,0 %) |
+| Occurrences > 30 candidats, en | 20 / 1244 (1,6 %) | 20 / 1244 (1,6 %) |
+| Occurrences > 30 candidats, toutes | 173 / 1939 (8,9 %) | 173 / 1939 (8,9 %) |
+
+candidats_k.tsv et mots_k.tsv sont identiques octet pour octet entre E7 et E11.
+
+## Tirage E11
+- fr : 36 tirés sur 389 éligibles, 20 textes. Quotas non atteints : catégorie n (4 manquants) et classe 2-3 (4 manquants).
+- en : 40 tirés sur 968 éligibles, 21 textes. Quotas atteints.
+- Rien n'a été relâché. Le script n'a pas refusé l'exécution.
+
+## Fichiers
+- $SEL/pilote/etape2_candidats_E11/ (MANIFESTE_candidats.json, candidats_k.tsv, mots_k.tsv, comptes_occurrences.json)
+- $SEL/pilote/etape3_tirage_E11/ (MANIFESTE.json, rapport_tirage.json, feuilles/, cle/)
+
+## Pilote élargi (exécution du 23/12/2026)
+
+Pilote exploratoire, non figé. L'absence de recoupement entre ces textes et ceux de la qualification n'est pas vérifiée (les empreintes côté qualification n'ont pas été calculées).
+
+Réservoir : `reservoir/reservoir.jsonl`, sha256 990ba93ca69edb7aca44ddeed01ac820c73f10afd3635e7406b07ad170e28802 (égal au `reservoir_sha256` de `pilote/etape1_textes/MANIFESTE.json`).
+Code : worktree /home/user/wt/E11, commit db3cf034 (propre). Les résultats ci-dessous ne concernent que le dossier retenu `_50`. Le dossier `_40` est conservé : quotas fr non atteints (38 tirées, n 26/28, classe 2-3 12/14), d'où le passage à 50.
+
+### Commandes
+1. Étape 1 : `cd $SEL/scripts && LANG=C.UTF-8 python3 -I pilote_textes.py $SEL/reservoir/reservoir.jsonl $SEL/pilote/etape1_textes_40 40`, puis le même avec `$SEL/pilote/etape1_textes_50 50`. Préfixe stable : les 30 premiers textes de chaque langue sont ceux de `etape1_textes/pilote_textes_ids.tsv` (vérifié pour 40 et 50).
+2. Candidats : `cd /home/user/wt/E11 && LANG=C.UTF-8 LC_ALL=C.UTF-8 swipl --stack-limit=3g outils/sel/candidats_k.pl $SEL/pilote/etape1_textes_50/mots_a_interroger.tsv $SEL/pilote/etape2_candidats_E11_50 --k $E11/k --base $E11/base` (code 0 ; 2019 triplets, 16283 candidats). Sans --alternatives.
+3. Tirage : `cd $SEL/scripts && python3 -I pilote_tirer.py $SEL/pilote/etape1_textes_50 $SEL/pilote/etape2_candidats_E11_50 $E11/k $SEL/pilote/etape3_tirage_E11_50` (sans --test ; code 0).
+4. Comptes : `swipl outils/sel/compter_candidats.pl $SEL/pilote/etape1_textes_50/occurrences_candidates.tsv $SEL/pilote/etape2_candidats_E11_50 $SEL/pilote/etape2_candidats_E11_50/comptes_occurrences.json` (code 0 ; 3187 occurrences).
+
+### Comptes (dossier _50)
+- Textes : 100 (50 fr, 50 en) ; occurrences : 3187 (fr 1094, en 2093) ; mots distincts : 2019.
+- fr : 1094 occurrences candidates, 616 éligibles, 239 rejetées (moins de 2 sens), 239 rejetées (plus de 30 sens) ; 40 tirées sur 26 textes.
+- en : 2093 occurrences candidates, 1648 éligibles, 412 rejetées (moins de 2 sens), 33 rejetées (plus de 30 sens) ; 40 tirées sur 25 textes.
+
+### Quotas
+- fr : n 28/28, v 8/8, a 4/4 ; 2-3 14/14, 4-9 13/13, 10+ 13/13. Atteints.
+- en : n 28/28, v 8/8, a 4/4 ; 2-3 14/14, 4-9 13/13, 10+ 13/13. Atteints.
+- Aucun quota relâché. Dossier `_40` : fr non atteint (rapporté, non retenu).
+
+### Contrôle de réservation
+- Source : `campagnes_2012/c5_suivante/p_reel/population.jsonl`, seuls les champs identifiant, source et empreinte normalisée ont été lus (200 lignes). Aucun autre fichier de p_reel/ ouvert.
+- Résultat : aucun recoupement pour les 100 textes du dossier `_50` (et pour les 80 textes de `_40`). Par identifiant complet : aucun. Par identifiant natif (partie après le préfixe de source) : aucun. Par empreinte normalisée : aucune. Par sha256 du texte : aucun.
+- Le champ `source` (aic, cleveland, joconde) est commun aux deux ensembles : c'est le nom du corpus, non un identifiant de texte ; ce n'est pas un recoupement.
+
+### Fichiers
+- `$SEL/pilote/etape1_textes_50/`, `$SEL/pilote/etape2_candidats_E11_50/` (dont comptes_occurrences.json), `$SEL/pilote/etape3_tirage_E11_50/` (dont rapport_tirage.json, feuilles/) ; même structure pour `_40` (sans comptes_occurrences.json).
+- sha256 de ces fichiers (hors cle/) : SHA256SUMS_E11_2312.

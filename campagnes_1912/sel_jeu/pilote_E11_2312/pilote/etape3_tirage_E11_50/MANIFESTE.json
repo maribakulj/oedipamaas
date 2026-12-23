@@ -1,0 +1,80 @@
+{
+ "graine": 20261219,
+ "test": false,
+ "candidats_k_manifeste": {
+  "base": {
+   "chemin": "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/base",
+   "fichiers": 31,
+   "lue_par_l_outil": false,
+   "sha256": "be202494207b01fd40e757afb22d887dadfc67cc16a2af94e9ee89d04112fa6b"
+  },
+  "code": {
+   "commit": "db3cf034e541458f00f7efbb20d5c8df8d439a12",
+   "fichier_modifie_depuis_le_commit": false,
+   "sha256_candidats_k_pl": "209deaa376e54827e3b966339219ecf9f7360352238a7e8bd888d480b57d371c"
+  },
+  "colonne_ressources": "NA pour un nœud lexicalisé : la provenance de K:fondement/2 ne cite que des identifiants de relations ; la ressource d'un sens ouvert est celle d'ouvert(Ressource, Id)",
+  "comptes": {
+   "controle_alternatives": {
+    "absences": null,
+    "enregistrements_du_jeu": null,
+    "fait": false,
+    "repli_d20_ignores": null,
+    "s0_verifies": null
+   },
+   "lignes_candidats": 16283,
+   "triplets": 2019,
+   "triplets_a_0_sens": 386
+  },
+  "entrees": {
+   "mots_tsv": {
+    "chemin": "/home/user/donnees/campagnes_1912/sel_jeu/pilote/etape1_textes_50/mots_a_interroger.tsv",
+    "sha256": "aeeade3dad8e33a326d5d94eb26603bf525bda8f3fb60ad0d2819fbec3b486a6"
+   }
+  },
+  "execution": {
+   "date": "2026-12-23T17:14:59+00:00",
+   "duree_chargement_s": 110.38699054718018,
+   "duree_extraction_s": 2.852710247039795,
+   "duree_s": 113.66696643829346,
+   "ecraser": false,
+   "pic_memoire_ko": 2666340
+  },
+  "k": {
+   "chemin": "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/k",
+   "empreinte_k": "c105c5ea16dfc324404c5289b54f9df4c06e9d80c9a3f92e4c3a7c252d3cc895",
+   "empreinte_k_pl": "0e537ea5a956a996e27d2b5f27165242899ae495b61cef63107cc393f34dc8dd",
+   "mode": "complet",
+   "module": "connaissances_k",
+   "usage": "normal",
+   "version": "k_iconclass_0_4_aat202612 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(c105c5ea16dfc324404c5289b54f9df4c06e9d80c9a3f92e4c3a7c252d3cc895)"
+  },
+  "outil": {
+   "nom": "candidats_k",
+   "specification": "sel_jeu/SPEC_OUTIL_CANDIDATS_K.md",
+   "version": "1.0"
+  },
+  "sorties": {
+   "candidats_k_tsv": {
+    "lignes": 16283,
+    "sha256": "a47bd73bf83010cebde606e381d8bcd64074ddecfb2ef3c9efa80fc8ce348144"
+   },
+   "mots_k_tsv": {
+    "lignes": 2019,
+    "sha256": "56c755bc85e68868d2f1ab2f0c0722497d2911c691cafc6e2045d0424c91b105"
+   }
+  },
+  "test": false
+ },
+ "entrees_sha256": {
+  "textes_pilote.jsonl": "12dddec50d352ea1b7e4f2d612b3b99da57c774d3f758b5cb660bd694dff4369",
+  "occurrences_candidates.tsv": "6139082c0240e53e4b9da666a778744c5a61f93895e2826fc2a550a02ea1f1eb",
+  "candidats_k.tsv": "a47bd73bf83010cebde606e381d8bcd64074ddecfb2ef3c9efa80fc8ce348144",
+  "mots_k.tsv": "56c755bc85e68868d2f1ab2f0c0722497d2911c691cafc6e2045d0424c91b105"
+ },
+ "sorties_sha256": {
+  "feuilles/pilote_en.tsv": "d6a8d7a1ff810b3d1fd30e9a649006b2db658c83f392eefa088bd7600cc79804",
+  "feuilles/pilote_fr.tsv": "66803cb13a518cbdceefe870fe66dca30c3ca5da45fdf36250df8c74be37c230",
+  "cle/pilote_cle.tsv": "3984e648547bd85c9a0d2bda0a60affb1509c2f23f99e99403f6e0843f4e140a"
+ }
+}

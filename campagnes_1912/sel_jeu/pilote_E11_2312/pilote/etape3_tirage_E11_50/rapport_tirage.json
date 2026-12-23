@@ -1,0 +1,66 @@
+{
+ "graine": 20261219,
+ "max_candidats": 30,
+ "quota_cat": {
+  "n": 28,
+  "v": 8,
+  "a": 4
+ },
+ "quota_classe": {
+  "2-3": 14,
+  "4-9": 13,
+  "10+": 13
+ },
+ "max_par_texte": 4,
+ "test": false,
+ "langues": {
+  "fr": {
+   "occurrences_candidates": 1094,
+   "eligibles": 616,
+   "rejetees": {
+    "moins_de_2_sens": 239,
+    "plus_de_30_sens": 239
+   },
+   "tirees": 40,
+   "par_cat": {
+    "n": 28,
+    "a": 4,
+    "v": 8
+   },
+   "par_classe": {
+    "10+": 13,
+    "2-3": 14,
+    "4-9": 13
+   },
+   "textes": 26,
+   "quota_non_atteint": {
+    "cat": {},
+    "classe": {}
+   }
+  },
+  "en": {
+   "occurrences_candidates": 2093,
+   "eligibles": 1648,
+   "rejetees": {
+    "moins_de_2_sens": 412,
+    "plus_de_30_sens": 33
+   },
+   "tirees": 40,
+   "par_cat": {
+    "n": 28,
+    "v": 8,
+    "a": 4
+   },
+   "par_classe": {
+    "2-3": 14,
+    "4-9": 13,
+    "10+": 13
+   },
+   "textes": 25,
+   "quota_non_atteint": {
+    "cat": {},
+    "classe": {}
+   }
+  }
+ }
+}
