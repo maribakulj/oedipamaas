@@ -509,7 +509,11 @@ plan qui décide**, pas le compte d'erreurs.
   forcé en cas de bootstrap dégénéré ; contre-exemples conservés dans les tests.)
 - Sur le jeu indépendant, les codes de la vue retenue sont tirés directement (tirage aléatoire de textes ayant au moins un
   code de la famille, puis un code par texte, probabilités enregistrées) ; la borne de décision ci-dessus s'applique, et le
-  bootstrap est publié à côté.
+  bootstrap est publié à côté. **Ce tirage se fait à probabilités égales** dans chaque cellule : d = 1 et la borne est celle,
+  exacte, de Clopper-Pearson. À poids inégaux, la formule de Kish suppose les poids sans lien avec les verdicts ; quand ce
+  n'est pas le cas, la borne peut être légèrement optimiste (essai : 6,9 % de qualifications à tort au lieu de 5 % au plus,
+  pour une précision vraie de 0,90). Une décision de qualification n'est donc prise que sur un échantillon à probabilités
+  égales ; ailleurs, les niveaux sont indicatifs et étiquetés comme tels.
 - R2, R3 et R4 se calculent de la même façon (par texte pour R3, qui compte des textes).
 
 ### 7.4 Ce qui est publié, et sous quelle étiquette
