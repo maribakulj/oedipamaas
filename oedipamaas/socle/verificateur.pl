@@ -87,9 +87,11 @@ taille_memo_graphes(N) :- aggregate_all(count, graphe_memo(_, _), N).
 % ne change pas pendant un appel. Dans l'appel, les clés sont complètes :
 %   fermeture_memo(N, Mode, Promus, K, Noeuds) : la fermeture des inclusions de N ne dépend que de K, de Mode et, en mode certain,
 %       des faits tenus pour certains (le dernier argument de c/5 : certain/2 ne lit que lui et K) ; en mode tout, Promus = [] ;
-%   pas_memo(A, K, B), pas_memo_etat(K, Etat) : les pas inclus(A, B) de K, tels que K:inclus(A, B) les énumère, rangés par A.
-:- thread_local fermeture_memo/5, pas_memo/3, pas_memo_etat/2.
-vider_memo_recherche :- retractall(fermeture_memo(_, _, _, _, _)), retractall(pas_memo(_, _, _)), retractall(pas_memo_etat(_, _)).
+%   pas_memo(K, Etat) : les pas inclus(A, B) de K, tels que K:inclus(A, B) les énumère (Etat : voir pas_ranges/2).
+:- thread_local fermeture_memo/5, pas_memo/2.
+vider_memo_recherche :-
+    retractall(fermeture_memo(_, _, _, _, _)),
+    forall(retract(pas_memo(_, Etat)), ( Etat = trie(T) -> trie_destroy(T) ; true )).
 
 % LT : la langue de doc/2 (exactement une)
 langue_du_texte(G, LT) :- findall(L, member(doc(L, _), G), [LT]).
@@ -514,19 +516,22 @@ fait_du_couple(_, _, FS, _, S, F) :- member(S-F, FS).
 % les pas inclus(A, B) de K sur un chemin de N à S : A dans la fermeture de N, S dans celle de B
 fait_du_couple(C, _, _, N, S, inclus(A, B)) :-
     C = c(K, _, _, _, _), pas_ranges(K, Etat), fermeture(C, tout, N, Depuis),
-    pas_depuis(Etat, K, Depuis, A, B), atteint_inclus(C, tout, B, S).
+    pas_depuis(Etat, Depuis, A, B), atteint_inclus(C, tout, B, S).
 
 % Les pas de K sont ceux que K:inclus(A, B) énumère, A et B libres, et non ceux de K:inclus(A, B) appelé avec A lié : un K peut
 % n'en énumérer aucun (connaissances_commun exige integer(A)), et l'ensemble des faits rendus ne doit pas en dépendre. Ils sont
-% énumérés une fois par appel et rangés par A (ranges) ; des pas non clos ne se rangent pas, la liste est parcourue (liste(Pas)).
+% énumérés une fois par appel et rangés dans un trie, lu par A (un trie se construit et se détruit en bien moins de temps que des
+% clauses) ; des pas non clos ne se rangent pas, la liste est parcourue (liste(Pas)).
 pas_ranges(K, Etat) :-
-    (   pas_memo_etat(K, Etat0) -> Etat = Etat0
+    (   pas_memo(K, Etat0) -> Etat = Etat0
     ;   findall(A-B, K:inclus(A, B), Pas),
-        (   ground(Pas) -> forall(member(A-B, Pas), assertz(pas_memo(A, K, B))), Etat = ranges ; Etat = liste(Pas) ),
-        assertz(pas_memo_etat(K, Etat))
+        (   ground(Pas)
+        ->  trie_new(T), forall(member(P, Pas), ignore(trie_insert(T, P))), Etat = trie(T)     % un pas énuméré deux fois : une entrée
+        ;   Etat = liste(Pas) ),
+        assertz(pas_memo(K, Etat))
     ).
-pas_depuis(ranges, K, Depuis, A, B) :- member(A, Depuis), pas_memo(A, K, B).
-pas_depuis(liste(Pas), _, Depuis, A, B) :- member(A-B, Pas), memberchk(A, Depuis).
+pas_depuis(trie(T), Depuis, A, B) :- member(A, Depuis), trie_gen(T, A-B).
+pas_depuis(liste(Pas), Depuis, A, B) :- member(A-B, Pas), memberchk(A, Depuis).
 
 % une négation certaine d'un atome fermé (§ 6 pour la négation d'un nom : une liste de clés est une disjonction, D24, niée si chaque
 % clé est certainement touchée ; la prémisse d'un appui de nom est l'atome nom(R, [Cl]) lu dans LT)

@@ -46,7 +46,7 @@ compare_appel(K, G, Q, LQ, P, Origine, acc(A0, R0, E0), acc(A, R, E)) :-
     ( Va =@= Vn -> E = E0 ; E = [ecart(Origine, Va, Vn)|E0] ).
 
 memos_vides :-
-    \+ verificateur:fermeture_memo(_, _, _, _, _), \+ verificateur:pas_memo(_, _, _), \+ verificateur:pas_memo_etat(_, _).
+    \+ verificateur:fermeture_memo(_, _, _, _, _), \+ verificateur:pas_memo(_, _).
 
 bilan(Titre, acc(A, R, E)) :-
     length(E, NE), format(user_error, "~n% P2 ~w : ~d acceptees, ~d rejetees, ~d ecarts~n", [Titre, A, R, NE]),
@@ -307,7 +307,7 @@ mutant_sans_vidage :-
                          "verifier_(K, G, Q, LQ, P, Verdict)"]).
 % les pas demandés à K avec A lié : faux pour un K dont inclus/2 n'énumère rien à A libre
 mutant_pas_directs :-
-    mutant(pas_directs, ["pas_depuis(Etat, K, Depuis, A, B)"-"Etat \\== aucun, member(A, Depuis), K:inclus(A, B)"]).
+    mutant(pas_directs, ["pas_depuis(Etat, Depuis, A, B)"-"Etat \\== aucun, member(A, Depuis), K:inclus(A, B)"]).
 
 % k_cle(+Nom, +Faits) : un K de faits att(F) | prop(F)
 k_cle(Nom, Faits, M) :- k_de_faits(Nom, complet, Faits, M).
@@ -377,6 +377,15 @@ test(verifier_deterministe, [true(D1-D2 == true-true)]) :-
     setup_call_cleanup(true, verificateur:verifier(K, Gn, Q, en, Pn, _), D1 = true), ( D1 == true -> true ; D1 = false ),
     graphe_du_cas(en, [entite(e1, wyvern, p_1)], G), preuves_reference(K, G, Q, [langue_requete(en)], [P|_]),
     setup_call_cleanup(true, verificateur:verifier(K, G, Q, en, P, accepte), D2 = true), ( D2 == true -> true ; D2 = false ).
+
+% un K qui énumère deux fois le même pas (deux clauses) : les faits rendus restent les mêmes
+test(pas_en_double, [true(Fn-Fa == [inclus(a, b), inclus(b, c)]-[inclus(a, b), inclus(b, c)])]) :-
+    k_cle(p2_double, [att(inclus(a, b)), att(inclus(b, c))], K), assertz(K:inclus(a, b)),
+    C = c(K, [], en, en, []),
+    verificateur:vider_memo_recherche,
+    findall(F, verificateur:fait_du_couple(C, [], [], a, c, F), F0n), sort(F0n, Fn),
+    findall(F, verificateur_ancien:fait_du_couple(C, [], [], a, c, F), F0a), sort(F0a, Fa),
+    verificateur:vider_memo_recherche.
 
 % une exception de ressource est relancée, comme avant, et rien ne reste en mémoire
 test(ressource_relancee_memos_vides, [true(Vn-Va == erreur(error(resource_error(essai), x))-erreur(error(resource_error(essai), x)))]) :-
