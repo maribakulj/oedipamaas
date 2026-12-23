@@ -1,7 +1,8 @@
 # QC-1 : proposition de seuils pour la qualification renforcée des familles (22/12)
 
-**Décision de la propriétaire, 22/12 : jeu B retenu.** Les seuils de la colonne B du § 2 s'appliquent à la qualification
-renforcée, avant toute mesure sur le jeu indépendant.
+**Décision de la propriétaire, 22/12 : jeu B retenu comme niveau opérationnel, et un niveau supérieur A gardé (borne ≥ 0,95 ;
+repère : au plus 4 erreurs sur 200).** Les critères en vigueur sont au § 7.2 de `BANC_COMPARATIF_CODAGE_LIBRE.md`, qui fait
+foi ; ce document garde la proposition telle qu'elle a été soumise.
 
 Objet : fixer, **avant toute mesure sur le jeu indépendant**, les seuils des critères R1 à R9 (R7 retiré) du § 7.2 de
 `BANC_COMPARATIF_CODAGE_LIBRE.md`, en une seule décision. Ce document ne mesure rien : il donne, pour chaque option, ce
