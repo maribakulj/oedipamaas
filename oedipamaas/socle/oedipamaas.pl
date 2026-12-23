@@ -579,11 +579,12 @@ parcourir(Ctx, Vs, Prep, [Item|Items], Pour, E0, E) :-
 une_ligne(noyau(Analyses), Ctx, Vs, Item, L) :- ligne_noyau(Ctx, Vs, Analyses, Item, L).
 une_ligne(historique(Vold, ParLangue, Tr), Ctx, Vs, Item, L) :- ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, Item, L).
 
+% le lexique des noms joints est exigé après le chargement : la péremption de l'index des requêtes est dite d'abord
 charger_chemin(Ctx, Langues) :-
-    exiger_noms_joints(Ctx.base),
     (   Ctx.raisonneur == noyau -> charger_noyau(Ctx.base, Langues, Ctx.k)
     ;   charger_base(Ctx.base), echauffer_historique(Langues)
-    ).
+    ),
+    exiger_noms_joints(Ctx.base).
 
 mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 - T0) * 1000000) / 1000.0.
 
