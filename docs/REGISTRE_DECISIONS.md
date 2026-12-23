@@ -971,16 +971,97 @@ politique d'intégration (INT-20b), qui est maintenue.
    d'exploitabilité, au-delà du nombre de tests, de protocoles ou de conclusions formellement démontrées.
 - Les travaux validés continuent d'être intégrés sans attendre de nouveaux arbitrages non bloquants.
 
+## XVII. Priorités du 22/12 (après-midi)
+
+Message de la propriétaire du 22/12, après les fusions #80 à #87. Elle juge les résultats du 22/12 encourageants,
+notamment la résolution du défaut de reproductibilité (#84, voir L-DET) et la mesure ouverte du rappel (R-B, #83).
+INT-20b est maintenue.
+
+### PRI-22b. Priorités
+- **Date :** 22/12. **Auteur :** propriétaire. **État :** décidée. Complète PRI-22 sans la retirer.
+1. **Définitions compilées et sélection contextuelle.** Prioriser la correction effective des définitions compilées,
+   compte tenu des causes d'omission identifiées (#82, #83), ainsi que la sélection contextuelle des sens (SEL-20).
+2. **Mesures rejouées.** Rejouer les mesures pertinentes sur l'état intégré, avec le lecteur corrigé (#84). Les
+   mesures faites avant #84 gardent leur valeur historique (voir L-DET).
+3. **Statut des mesures.** Distinguer les résultats exploratoires R-B (`docs/mesures/RAPPEL_RB_E7_2212.md`) des futures
+   mesures indépendantes.
+4. **Prototype narratif.** Ne pas étendre N en l'absence de gain démontré (mesure d'utilité défavorable,
+   `docs/CHANTIER_R.md` § 5.1, #86).
+5. **Objectif principal.** La qualification effective des premières familles de notations (PRI-22, 5). Les chantiers
+   autonomes se poursuivent sans attendre les arbitrages non bloquants.
+
+### QC-1. Seuils de la qualification renforcée des familles
+- **Date :** 22/12 (carte de décision du fil du banc comparatif). **Auteur :** propriétaire. **État :** décidée.
+- **Question :** seuils des critères R1 à R9 (R7 retiré, EXT-20b) du § 7.2 de
+  `docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md`, fixés **avant toute mesure sur le jeu indépendant**. Options et calculs :
+  `docs/mesures/QC1_PROPOSITION_SEUILS_2212.md` (PR #89).
+- **Décision : jeu B.**
+  - R1, précision stricte par famille × langue × vue : au plus 9 erreurs sur 200 codes jugés (borne unilatérale de
+    Clopper-Pearson à 95 % ≥ 0,92 ; estimation ≥ 0,955).
+  - R2, précision par genre (genre avec au moins 50 codes jugés, sinon non qualifié) : au plus 2 erreurs sur 50.
+  - R3 à R9 comme proposés (R3 : 0 faux sur 200 textes de sûreté ou au plus 1 sur 300, par langue ; R4 : ≥ 90 % ;
+    R5 : CAH.Q10 ; R6 : critère de priorité, non de qualification ; R8 et R9 inchangés).
+- Le jeu A (au plus 2 erreurs sur 150) n'est pas la condition d'entrée ; la proposition suggère de l'afficher comme
+  niveau supérieur, ce qui n'est pas décidé ici. Lecture à confirmer : plancher de 40 de la contre-annotation appliqué à
+  chaque famille × langue (proposition, § 3).
+
+## XVIII. Arbitrages du 22/12 (soir)
+
+Message de la propriétaire du 22/12 au soir, après les fusions #88 à #90. Elle juge satisfaisants les nouveaux outils du
+banc comparatif. Elle demande d'en privilégier l'emploi effectif et les corrections sémantiques du moteur, plutôt que de
+multiplier les protocoles et les instruments de mesure. INT-20b est maintenue.
+
+### QC-1b. Qualification des familles : niveaux et publication
+- **Date :** 22/12 (soir). **Auteur :** propriétaire. **État :** décidée. Confirme QC-1 et la complète.
+- **Niveau opérationnel B** (QC-1 confirmée) : au plus 9 erreurs sur 200. Il permet d'avancer, mais **il ne doit pas
+  être présenté comme garantissant une précision réelle de 95,5 %** : 0,955 est une estimation, la garantie à 95 % est
+  la borne de 0,92.
+- **Niveau supérieur A, conservé** : borne inférieure de confiance à 95 % d'au moins 0,95, soit au plus 4 erreurs sur
+  200 observations indépendantes.
+- **Données semi-automatiquement qualifiées** (niveaux A ou B) et **données de référence validées humainement** restent
+  distinguées.
+- Les intervalles de confiance tiennent compte des **dépendances entre couples texte–notation** et des **probabilités
+  d'inclusion** du plan d'échantillonnage (voir CAH-20, C14).
+- **Publication systématique :** précision, rappel, volume absolu de codes justes et coût de production.
+- Le **tableau des critères du protocole** (`docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md`, § 7.2) est harmonisé avec
+  QC-1 ; les seuils précédents restent dans son historique.
+- **Plancher de 40 contre-annotations humaines par famille et langue confirmé pour le pilote** (la lecture laissée à
+  confirmer dans QC-1 est tranchée). Ce plancher n'est pas, à lui seul, une certification statistique suffisante.
+- **Contre-annotation par un modèle, pour le moment** (précision de la propriétaire, 22/12 au soir) : il n'y a pas
+  d'annotateur humain pour l'instant ; le plancher de 40 est rempli par un modèle de la famille Opus (le modèle employé
+  est inscrit au journal des délégations, `docs/ORGANISATION_AGENTS.md`). Ces jugements sont **étiquetés comme venant
+  d'un modèle** et ne comptent pas comme des données de référence validées humainement.
+- Privilégier la **qualification effective de quelques familles prometteuses** plutôt que la qualification simultanée
+  des dix familles prioritaires.
+
+### OPT-22. Optimisations
+- **Date :** 22/12 (soir). **Auteur :** propriétaire. **État :** décidée. Pistes et identifiants :
+  `docs/mesures/OPTIMISATION_PISTES_2212.md`, § 4 et § 5 (PR #89).
+- **Engagées :** P1 (index des clés par mot ou nom en premier argument), P3 (libérer `valider_db` après le contrôle
+  INV-C3), P6 (un seul sha256 par fichier dans le contrôle de la chaîne).
+- **P2 poursuivie** (vérificateur : recherche restreinte à la fermeture du nœud, fermetures mémorisées), avec une
+  **vérification indépendante des preuves acceptées et rejetées, des contre-modèles et des mutants**. Modification
+  critique : elle reçoit en plus la revue Opus ciblée.
+- **Parallélisme :** privilégier le `fork` après chargement avec une file de travail (P4) plutôt que les fils
+  d'exécution partagés (P4 bis).
+- **E1 (cache du K) et E2 (mémoire dans `satisfaction.pl`) reportées** tant que leur nécessité n'est pas démontrée.
+- **Aucune garantie logique n'est modifiée pour obtenir un gain de performance.**
+
+### OBJ-22. Objectif prioritaire
+- **Date :** 22/12 (soir). **Auteur :** propriétaire. **État :** décidée.
+- Produire un **premier ensemble substantiel d'annotations Iconclass fiables, justifiées et reproductibles, à faible coût
+  computationnel**.
+
 ---
 
-## État des questions (tenu à jour ; dernière mise à jour : 22/12)
+## État des questions (tenu à jour ; dernière mise à jour : 22/12, soir)
 
 Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
 CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
 
 ### 1. Décisions prises
 
-Toute entrée des sections I à XIV d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
+Toute entrée des sections I à XVIII d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
 Questions du bilan du 16/12 tranchées depuis :
 
 | identifiant | tranchée par | date |
@@ -1037,7 +1118,7 @@ même quand une décision les traite.
 | L-C5 | les améliorations du noyau, de K et de la compilation ne se traduisent pas encore en précision du codage libre | campagne c5 (#67) | ORI-20 |
 | L-ECH | aucun code juste observé dans un échantillon de résultats écartés ne prouve l'absence de perte de rappel | C5-20 | mesure des omissions de bout en bout |
 | L-REP | l'égalité des comptes de codes ne garantit pas l'identité de deux états du moteur | c5 (#67) | REP-20 |
-| L-DET | deux exécutions du même état du moteur divergent sur 12 textes parmi 600 ; cause (délai ou défaut de déterminisme) non établie | `docs/CAMPAGNE_B_LOT1.md` § 8 (mesure du lot 1, #78) | PRI-22 (1) : à identifier et résoudre |
+| L-DET | deux exécutions du même état du moteur divergent sur 12 textes parmi 600 ; cause : défaut de déterminisme (segmenteur UDPipe lisant tous les textes d'une langue en un seul bloc), pas le délai | `docs/CAMPAGNE_B_LOT1.md` § 8 (mesure du lot 1, #78) ; `docs/REPRODUCTIBILITE_LECTURE.md` (#84) | PRI-22 (1) : corrigé par #84 (`--immediate`), 0 écart décisionnel sur 570 textes complets ; restent dépendants de l'horloge, et signalés, les documents incomplets et le diagnostic des nécessaires interrompu ; les mesures par lots antérieures contiennent ce bruit (PRI-22b, 2) |
 
 ### 4. Questions réellement ouvertes
 

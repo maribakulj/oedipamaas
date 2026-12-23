@@ -59,12 +59,15 @@ Chemin mesuré : **la commande du moteur** (`commande.pl`, délai par défaut de
 
 - **Noyau.** Sur les 400 textes, le noyau se répartit en indexation (28 % de son CPU), raisonnement (57 %, préférence
   comprise : elle n'est pas séparable sans toucher au noyau) et vérification (12 %).
+  *Rectificatif du 22/12* : ces parts excluent les 10 documents interrompus. Sur les 400 documents, la vérification fait
+  21 % du CPU total (72 % chez les interrompus, qui consomment 17 % du CPU) ; voir `OPTIMISATION_PISTES_2212.md`, § 2.1.
 - **Parallélisation (60 textes).** Débit de la machine : 617 textes/h à 1 processus, 903 à 2, 1 113 à 4 ; efficacité
   1,00, 0,73 et 0,45. Chaque processus charge sa propre copie de K et de la base (environ 3 Go chacun) : le parallélisme
   est borné par la mémoire et par le chargement. Les sorties sont identiques à celles de la série pour les 58 textes non
   interrompus.
 - **Chargement et compilation.** Chargement de K et de la base : 12,6 s de CPU avec les `.qlf`, 15,8 s s'il faut régénérer
-  `requetes_index.qlf`. Compilation initiale, mesurée au lot 3 (une fois, machine partagée avec un second processus) :
+  `requetes_index.qlf`. *Rectificatif du 22/12* : ces 12,6 s ne comptent que la base ; le chargement et la vérification de K
+  coûtent en plus 73 à 85 s de CPU (enregistrement `chargement_k` des mêmes séries), soit 85 à 100 s par lancement. Compilation initiale, mesurée au lot 3 (une fois, machine partagée avec un second processus) :
   chaîne de la base 919 s (dont `definitions_index` 589 s et `requetes_index` 260 s), K 652 s.
 - **Index et caches (3 textes seulement).** CPU de codage : 5,5 s avec l'index (mode par défaut), 263 s sans (×48), 380 s
   sans mémo (×69) ; codes identiques dans les trois cas.

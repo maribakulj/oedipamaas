@@ -433,7 +433,7 @@ Trois rangs, à confirmer par le banc :
   configuration figée. Une famille non qualifiée reste codée par le moteur ; ses codes ne sont simplement pas versés dans
   les données d'entraînement « fiables ».
 
-### 7.2 Les critères proposés (seuils à décider par la propriétaire, QC-1)
+### 7.2 Les critères proposés (QC-1 tranchée le 22/12 : jeu B de `QC1_PROPOSITION_SEUILS_2212.md`, qui fait foi)
 
 Une famille est qualifiée pour la production dans une langue et un genre si **tous** ces critères tiennent :
 
@@ -524,9 +524,14 @@ peu coûteux ; il n'est pas une condition du rapport.
 
 Seules celles qui changent une garantie, engagent une dépense ou demandent une décision :
 
-- **QC-1 (seuils de la qualification renforcée, § 7.2, R7 retiré).** Les seuils proposés (R1 : borne ≥ 0,95 sur au moins 150 codes, soit au plus 2 erreurs sur 150 ; R3 :
+- **QC-1 : tranchée le 22/12 par la propriétaire, jeu B** de `QC1_PROPOSITION_SEUILS_2212.md` (R1 : au plus 9 erreurs
+  sur 200 codes jugés, borne ≥ 0,92 ; R2 : au plus 2 sur 50 par genre ; R3 à R9 comme proposés). Le § 7.2 ci-dessus garde
+  la proposition 0.2 pour mémoire ; en cas d'écart, le jeu B fait foi. Question d'origine :
+  **(seuils de la qualification renforcée, § 7.2, R7 retiré).** Les seuils proposés (R1 : borne ≥ 0,95 sur au moins 150 codes, soit au plus 2 erreurs sur 150 ; R3 :
   2 faux pour 100 textes ; R4 : 90 % ; R6 : 20 justes pour 1 000 descriptions) conviennent-ils, ou faut-il les durcir ou les
   assouplir ? Ils doivent être fixés avant la mesure sur le jeu indépendant ; ils ne bloquent pas le banc de développement.
+  Proposition détaillée en trois jeux de seuils, avec probabilités de qualification et charge d'annotation :
+  `QC1_PROPOSITION_SEUILS_2212.md` (recommandé : B, au plus 9 erreurs sur 200 codes jugés).
 - **QC-2 (codage direct par LLM)** : **tranchée** le 20/12 par le recentrage : facultatif et secondaire, aucun chantier
   coûteux ; L4 sort du programme (§ 2.6).
 - **QC-3 (ICARUS, volume potentiel).** Le jeu ICARUS (Zenodo, CC BY 4.0 au niveau de l'enregistrement, titres et notations
