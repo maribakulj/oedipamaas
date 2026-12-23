@@ -1,10 +1,10 @@
 /*  TESTS DE SPÉCIFICATION de la PR-2a : distribution des alternatives des classes Iconclass.
 
-    SPÉCIFICATION : /home/user/donnees/etudes/ou_et_2312/pr2/SPEC_OU_DISTRIBUE.md, version 0.1 (23/12), sha256 0fc04eb09d4f4221f5156a35db596bbfa214014a6a395f036d937f5b5f709f97
-    (§ 2 portée, § 3 règle, § 4 invariants, § 6 cas). Les attendus viennent de ce texte et de rien d'autre. Le code de la branche d'implémentation n'a pas été lu. Le code de
-    main (6c866186) n'a servi qu'à lire des interfaces (compiler/3, la forme des requêtes et des lectures, les données que la garde C1 de fidelite.pl consulte, pour que les libellés
-    écrits ici soient « compilee » avant quand c'est possible) et, pour les seuls attendus « inchangé » (§ 2, § 4, § 6) et « avant »
-    (§ 4, « aucune ligne de partielle à compilee »), à relever la sortie AVANT la correction : ces attendus sont définis par la sortie d'avant.
+    SPÉCIFICATION : /home/user/donnees/etudes/ou_et_2312/pr2/SPEC_OU_DISTRIBUE.md, version 0.2 (23/12), sha256 f615d8d1641faf18ca8a04c849d1190818e520547561f6d3ac0d8ece943738b9
+    (§ 2 portée, § 3 règle, § 3 bis adjudications, § 4 invariants, § 6 cas). Les attendus viennent de ce texte et de rien d'autre. Le code de la branche d'implémentation n'a pas
+    été lu. Le code de main (6c866186) n'a servi qu'à lire des interfaces (compiler/3, la forme des requêtes et des lectures, les données que la garde C1 de fidelite.pl consulte,
+    pour que les libellés écrits ici soient « compilee » avant quand c'est possible) et, pour les seuls attendus « inchangé » (§ 2, § 4, § 6) et « avant » (§ 3 bis, § 4 : raisons
+    gardées, aucune ligne vers compilee), à relever la sortie AVANT la correction : ces attendus sont définis par la sortie d'avant.
 
     SANS BASE ET SANS DONNÉES. Des libellés et leurs analyses (format UD de libelles_lus:partie/7) sont écrits ici ; WordNet est un petit lexique fictif, Iconclass est vide.
     Chaque libellé a un jumeau dans l'autre langue (définitions:type_libelle/2 lit l'anglais d'abord ; la garde C1 lit le nombre de segments de l'autre langue). Le même
@@ -13,17 +13,20 @@
     CHOIX DE LECTURE (la spécification ne précise pas) :
       L1  l'entrée publique d'une ligne est requetes_iconclass:compiler/3 ;
       L2  « la même relation » : le nom de la relation de la branche 1 (pour amod : la préposition du second conjoint, « en buste ») ;
-      L3  abstention « aucune recopie » : aucune relation ne lie la tête à un autre conjoint. Un type de tête que la lecture d'avant copiait DÉJÀ sans relation (ellipse) n'est ni
-          exigé ni interdit (le retirer rendrait la branche plus générale, § 4) ;
+      L3  abstention « aucune recopie » : aucune relation ne lie la tête à un autre conjoint. Un type de tête que la lecture d'avant copiait DÉJÀ sans relation (ellipse, en
+          anglais) n'est ni exigé ni interdit (le retirer rendrait la branche plus générale, § 4) ;
       L4  une branche distribuée est connexe (§ 3 « ne jamais recopier un type ni une propriété seule ») ;
       L5  « la ligne prend la raison X et devient partielle » : la raison est exigée même si la ligne était déjà partielle pour une autre cause ;
       L6  la forme de alternative_lemme_douteux(Forme) : un atome ou une chaîne, le mot écrit ;
-      L7  un pluriel français dont le lemme n'est que la forme sans « s » (« vigiles ») n'est jugé ni douteux ni sûr : les cas négatifs français sont au singulier ; de même
-          l'anglais « matins » (connu de WordNet, lemme « matin ») n'est jugé ni douteux ni sûr ;
-      L8  « nécessaire identique » (§ 2, § 4) : Q_n d'une ligne dont Q_s change reste celle d'avant ;
-      L9  À DÉCIDER : dans la base, l'analyse de « peinture du corps ou du visage » (31A515 fr) fait de « visage » un conj de « peinture » (la tête) et non de « corps ». La règle
-          du § 3, lue à la lettre, ne s'y applique pas, alors que les § 1, § 3 et § 6 donnent pour ce texte ou([peinture de corps, peinture de visage]). Le test sur la base exige
-          la distribution (le texte de la spécification) ; ici, l'analyse réelle n'exige que « distribuée, ou partielle avec coordination_non_resolue ».
+      L8  « nécessaire identique » (§ 2) : Q_n d'une ligne dont Q_s change et garde au moins une branche reste celle d'avant ; sans branche restante, Q_n n'est pas jugée ;
+      L9  C2 rattaché à H SANS aucun marqueur (« painting of body or face », « face » conj de « painting ») : aucune recopie de relation exigée, la raison n'est ni exigée ni
+          interdite (le § 3 bis ne dit « sinon abstention » que pour le marqueur) ;
+      L10 À DÉCIDER : un pluriel invariable (« bras », « croix » : lemme égal à la forme) n'est PAS douteux (§ 3 : « lemme différent de la forme »). La lettre de E2 (§ 3 bis :
+          « le lemme n'est pas la forme moins s ou x ») le dirait douteux ;
+      L11 un pluriel irrégulier (« chevaux » → « cheval », « yeux » → « œil ») est douteux (lettre de E2) ;
+      L12 « la branche douteuse est retirée » : aucun atome type(_, lemme douteux) ne reste dans Q_s ;
+      L13 « un âne et des serviteurs » seul n'a pas de tête H : on exige l'absence de recopie, pas la raison. Le cas « des » avec une tête H (« peinture d'un âne et des
+          serviteurs », « peinture des corps ou des visages ») exige l'abstention complète. « de » face à « d' » n'est pas testé.
 
     GRAINES : fixée 20261223 ; variable par OEDIPAMAAS_GRAINE (sinon tirée de l'horloge et écrite sur la sortie d'erreur). Chaque forme de cas est tirée quel que soit la graine : la
     graine ne choisit que les mots.  */
@@ -64,6 +67,19 @@ traits(sg, ['Number'='Sing']).
 traits(pl, ['Number'='Plur']).
 traits(x, []).
 traits(neg, ['Polarity'='Neg']).
+
+marqueur(du, H, m(du, de, 'DET', x, H, det)) :- !.
+marqueur(Q, H, m(Q, L, 'ADP', x, H, case)) :- ( Q == 'd''' -> L = de ; L = Q ).
+
+% « a, b ou c » : des noms coordonnés, rattachés au premier
+coordonnes(L, [X|Xs], Ms) :- mot_de(X, 0, root, M), cc_mot(L, ou, Cc), coordonnes_(Xs, Cc, [M], Ms).
+mot_de(pl(F, Le), H, R, m(F, Le, 'NOUN', pl, H, R)).
+mot_de(sg(F, Le), H, R, m(F, Le, 'NOUN', sg, H, R)).
+coordonnes_([X], Cc, Ms0, Ms) :- !,
+    length(Ms0, N0), Id is N0 + 2, mot_de(X, 1, conj, M), append(Ms0, [m(Cc, Cc, 'CCONJ', x, Id, cc), M], Ms).
+coordonnes_([X|Xs], Cc, Ms0, Ms) :-
+    length(Ms0, N0), Id is N0 + 2, mot_de(X, 1, conj, M), append(Ms0, [m(',', ',', 'PUNCT', x, Id, punct), M], Ms1),
+    coordonnes_(Xs, Cc, Ms1, Ms).
 
 % texte et lecture : les formes séparées par une espace, sauf avant une virgule
 lecture(Ms, Texte, phrase(Mots)) :- lecture_(Ms, 1, 0, Mots, Codes), string_codes(S, Codes), atom_string(Texte, S).
@@ -118,6 +134,53 @@ texte_cas(sceptre_globe_en, en, [m(angel, angel, 'NOUN', sg, 0, root), m(with, w
     m(and, and, 'CCONJ', x, 7, cc), m('/', '/', 'SYM', x, 6, cc), m(or, or, 'CCONJ', x, 4, conj), m(globe, globe, 'NOUN', sg, 3, conj)]).
 texte_cas(sceptre_globe_fr, fr, [m(ange, ange, 'NOUN', sg, 0, root), m(avec, avec, 'ADP', x, 3, case), m(sceptre, sceptre, 'NOUN', sg, 1, nmod),
     m(et, et, 'CCONJ', x, 7, cc), m('/', '/', 'SYM', x, 6, cc), m(ou, ou, 'CCONJ', x, 4, conj), m(globe, globe, 'NOUN', sg, 3, conj)]).
+% § 3 bis E1 : C2 rattaché à H avec le même marqueur que C1. mq(Nom, Langue, H, Marqueur1, C1, Marqueur2, C2)
+mq(mq_de, fr, statue, de, bois, de, pierre).
+mq(mq_d, fr, statue, 'd''', ange, 'd''', enfant).
+mq(mq_avec, fr, ange, avec, sceptre, avec, globe).
+mq(mq_en, fr, statue, en, bois, en, pierre).
+mq(mq_of, en, painting, of, body, of, face).
+mq(mq_with, en, angel, with, sceptre, with, globe).
+% § 3 bis E1 : marqueur différent, « des », ou hors de la liste : abstention
+mq(mq_de_du, fr, peinture, de, corps, du, visage).
+mq(mq_du_de, fr, peinture, du, corps, de, visage).
+mq(mq_avec_en, fr, statue, avec, ange, en, bois).
+mq(mq_sur, fr, peinture, sur, bois, sur, toile).
+texte_cas(Nom, L, [MH, M1c, M1, m(Cc, Cc, 'CCONJ', x, 6, cc), M2c, M2]) :-
+    mq(Nom, L, H, Q1, C1, Q2, C2), cc_mot(L, ou, Cc),
+    MH = m(H, H, 'NOUN', sg, 0, root), marqueur(Q1, 3, M1c), M1 = m(C1, C1, 'NOUN', sg, 1, nmod), marqueur(Q2, 6, M2c), M2 = m(C2, C2, 'NOUN', sg, 1, conj).
+% « des » (§ 3 bis E1 : ambigu avec l'article indéfini) : des deux côtés, puis après « d'un » ; et le cas cité seul, sans tête H
+texte_cas(des_des_fr, fr, [m(peinture, peinture, 'NOUN', sg, 0, root), m(des, de, 'DET', x, 3, det), m(corps, corps, 'NOUN', pl, 1, nmod),
+    m(ou, ou, 'CCONJ', x, 6, cc), m(des, de, 'DET', x, 6, det), m(visages, visage, 'NOUN', pl, 1, conj)]).
+texte_cas(dun_des_fr, fr, [m(peinture, peinture, 'NOUN', sg, 0, root), m('d''', de, 'ADP', x, 4, case), m(un, un, 'DET', x, 4, det),
+    m('âne', 'âne', 'NOUN', sg, 1, nmod), m(et, et, 'CCONJ', x, 7, cc), m(des, un, 'DET', x, 7, det), m(serviteurs, serviteur, 'NOUN', pl, 1, conj)]).
+texte_cas(ane_serviteurs_fr, fr, [m(un, un, 'DET', x, 2, det), m('âne', 'âne', 'NOUN', sg, 0, root), m(et, et, 'CCONJ', x, 5, cc), m(des, un, 'DET', x, 5, det),
+    m(serviteurs, serviteur, 'NOUN', pl, 2, conj)]).
+% L9 : C2 rattaché à H sans marqueur
+texte_cas(nu_en, en, [m(painting, painting, 'NOUN', sg, 0, root), m(of, of, 'ADP', x, 3, case), m(body, body, 'NOUN', sg, 1, nmod),
+    m(or, or, 'CCONJ', x, 5, cc), m(face, face, 'NOUN', sg, 1, conj)]).
+% § 3 bis : H est lui-même un conjoint
+texte_cas(h_conjoint_fr, fr, [m(statue, statue, 'NOUN', sg, 0, root), m(et, et, 'CCONJ', x, 3, cc), m(peinture, peinture, 'NOUN', sg, 1, conj),
+    m(du, de, 'DET', x, 5, det), m(corps, corps, 'NOUN', sg, 3, nmod), m(ou, ou, 'CCONJ', x, 8, cc), m(du, de, 'DET', x, 8, det),
+    m(visage, visage, 'NOUN', sg, 5, conj)]).
+texte_cas(h_conjoint_en, en, [m(statue, statue, 'NOUN', sg, 0, root), m(and, and, 'CCONJ', x, 3, cc), m(painting, painting, 'NOUN', sg, 1, conj),
+    m(of, of, 'ADP', x, 5, case), m(body, body, 'NOUN', sg, 3, nmod), m(or, or, 'CCONJ', x, 7, cc), m(face, face, 'NOUN', sg, 5, conj)]).
+% § 3 bis : H sous une négation
+texte_cas(h_negation_fr, fr, [m(pas, pas, 'ADV', neg, 3, advmod), m(de, de, 'ADP', x, 3, case), m(peinture, peinture, 'NOUN', sg, 0, root),
+    m(du, de, 'DET', x, 5, det), m(corps, corps, 'NOUN', sg, 3, nmod), m(ou, ou, 'CCONJ', x, 8, cc), m(du, de, 'DET', x, 8, det),
+    m(visage, visage, 'NOUN', sg, 5, conj)]).
+texte_cas(h_negation_en, en, [m(not, not, 'PART', neg, 2, advmod), m(painting, painting, 'NOUN', sg, 0, root), m(of, of, 'ADP', x, 4, case),
+    m(body, body, 'NOUN', sg, 2, nmod), m(or, or, 'CCONJ', x, 6, cc), m(face, face, 'NOUN', sg, 4, conj)]).
+% § 3 bis E2 : les lemmes, des noms coordonnés (pl(Forme, Lemme) ou sg(Forme, Lemme))
+lemmes(jumelles_fr, fr, [pl(offices, office), pl(jumelles, jumeau), pl(vigiles, vigile)]).
+lemmes(tous_douteux_fr, fr, [pl(matines, matin), pl(jumelles, jumeau)]).
+lemmes(reguliers_fr, fr, [pl(statues, statue), pl(bateaux, bateau)]).
+lemmes(chevaux_fr, fr, [pl(chevaux, cheval), pl(statues, statue)]).
+lemmes(invariables_fr, fr, [pl(bras, bras), pl(croix, croix)]).
+lemmes(majuscule_fr, fr, [pl('Vigiles', vigile), pl(statues, statue)]).
+lemmes(singulier_different_fr, fr, [sg(office, office), sg(matine, matin)]).
+texte_cas(Nom, L, Ms) :- lemmes(Nom, L, Ls), coordonnes(L, Ls, Ms).
+
 % virgule puis « ou » : trois conjoints
 texte_cas(trois_fr, fr, [m(peinture, peinture, 'NOUN', sg, 0, root), m(du, de, 'DET', x, 3, det), m(corps, corps, 'NOUN', sg, 1, nmod),
     m(',', ',', 'PUNCT', x, 6, punct), m(du, de, 'DET', x, 6, det), m(visage, visage, 'NOUN', sg, 3, conj),
@@ -138,9 +201,7 @@ texte_cas(offices_sg_fr, fr, [m(office, office, 'NOUN', sg, 0, root), m(nocturne
 texte_cas(Nom, en, [m(office, office, 'NOUN', sg, 0, root), m(',', ',', 'PUNCT', x, 3, punct), m(vigils, vigil, 'NOUN', pl, 1, conj),
     m(or, or, 'CCONJ', x, 5, cc), m(F, Le, 'NOUN', T, 1, conj)]) :- dernier_en(Nom, F, Le, T).
 dernier_en(douteux_en, grimps, grimp, pl).        % pluriel inconnu de WordNet, lemme différent
-dernier_en(connu_en, saints, saint, pl).          % pluriel connu (saint)
-dernier_en(invariable_en, grimps, grimps, pl).    % pluriel inconnu, lemme égal à la forme
-dernier_en(singulier_en, grimpx, grimp, sg).      % inconnu, lemme différent, mais singulier
+dernier_en(irregulier_en, matines, matin, pl).    % le même couple que « matines » en français : l'anglais n'est pas concerné
 
 % § 3 complément partagé porté par la dernière tête : § 6 « banquets, feasts of the gods »
 texte_cas(banquets_en, en, [m(banquets, banquet, 'NOUN', pl, 0, root), m(',', ',', 'PUNCT', x, 3, punct), m(feasts, feast, 'NOUN', pl, 1, conj),
@@ -183,6 +244,7 @@ evenement_accident :- forall(wordnet:s(S, _, accident, _, _, _), ( wordnet:lexfi
 % Lire une requête
 % ================================================================================================================================
 
+branches(aucune, []) :- !.
 branches(requete(_, ou(Bs)), Bs) :- !.
 branches(requete(_, F), [F]).
 atomes(et(As), Bs) :- !, maplist(atomes, As, Ls), append(Ls, Bs).
@@ -238,11 +300,21 @@ test(corps_ou_visage_deux_branches_de_peinture) :-
     assertion(a_type(B2, peinture)),
     assertion(( relation_de(B1, peinture, corps, R), relation_de(B2, peinture, visage, R) )),
     assertion(connexe(B2)).
-% cas limite (L9) : avec l'analyse de la base, la précondition de § 3 (« C2 dépend de C1 ») n'est pas remplie ; le § 1 exclut quand même de laisser « visage » seul dans une
-% ligne compilee : soit la tête est distribuée, soit la ligne est partielle avec coordination_non_resolue
-test(analyse_reelle_de_31A515_fr_pas_de_visage_seul_compile) :-
-    cas(corps_visage_reel_fr, c(_, S, _, St, Rs)), branches(S, Bs),
-    assertion(( forall(member(B, Bs), a_type(B, peinture)) -> true ; St == partielle, coordination_non_resolue_dans(Rs) )).
+% § 3 bis E1 (31A515 fr, l'analyse de la base) : « visage » est conj de la tête, avec le même « du » que « corps » : la distribution est exigée
+test(arbre_francais_c2_rattache_a_la_tete_du) :-
+    cas(corps_visage_reel_fr, c(classe, S, _, _, _)), branches(S, Bs),
+    assertion(length(Bs, 2)),
+    branche_de(Bs, corps, B1), branche_de(Bs, visage, B2),
+    assertion(( relation_de(B1, peinture, corps, R), relation_de(B2, peinture, visage, R) )),
+    assertion(connexe(B2)), assertion(\+ a_type(B2, corps)).
+% § 3 bis E1 : chaque marqueur de la liste (« de », « d' », « avec », « en », « of », « with » ; « du » ci-dessus)
+test(meme_marqueur_distribue, [forall(member(Nom, [mq_de, mq_d, mq_avec, mq_en, mq_of, mq_with]))]) :-
+    mq(Nom, _, H, _, C1, _, C2),
+    cas(Nom, c(classe, S, _, _, _)), branches(S, Bs),
+    assertion(length(Bs, 2)),
+    branche_de(Bs, C1, B1), branche_de(Bs, C2, B2),
+    assertion(( relation_de(B1, H, C1, R), relation_de(B2, H, C2, R) )),
+    assertion(connexe(B2)), assertion(\+ a_type(B2, C1)).
 % négatif : la branche du second ne reçoit pas le premier conjoint, ni l'inverse
 test(corps_et_visage_ne_se_melangent_pas) :-
     cas(corps_visage_fr, c(_, S, _, _, _)), branches(S, Bs),
@@ -314,32 +386,51 @@ test(necessaire_inchangee, [forall(necessaire_avant(Nom, F0))]) :-
 
 :- begin_tests(ou_distribue_lemme).
 
-% positif (§ 6) : « offices nocturnes, vigiles ou matines » : alternative_lemme_douteux(matines), partielle
-test(matines_douteux) :-
-    cas(offices_fr, c(_, _, _, St, Rs)),
-    assertion(douteux(Rs, matines)), assertion(St == partielle).
-% positif (§ 3) : l'alternative reste celle des segments, chaque branche garde la tête de son segment, rien n'est recopié
-test(branches_restent_les_segments) :-
-    cas(offices_fr, c(_, S, _, _, _)), branches(S, Bs),
-    assertion(length(Bs, 3)),
-    branche_de(Bs, office, B1), branche_de(Bs, vigile, B2), branche_de(Bs, matin, B3),
+% aucun atome type(_, W) ne reste dans la requête (L12)
+sans_type(S, W) :- \+ ( sub_term(A, S), nonvar(A), A = type(_, T), T == W ).
+
+% positif (§ 6, § 3 bis E2) : « offices nocturnes, vigiles ou matines » : la branche « matines » est retirée, raison, partielle
+test(matines_retiree) :-
+    cas(offices_fr, c(_, S, _, St, Rs)), branches(S, Bs),
+    assertion(douteux(Rs, matines)), assertion(St == partielle),
+    assertion(sans_type(S, matin)),
+    assertion(length(Bs, 2)),
+    branche_de(Bs, office, B1), branche_de(Bs, vigile, B2),
     assertion(( atomes(B1, A1), memberchk(propriete(_, nocturne), A1) )),
-    assertion(\+ a_type(B2, office)), assertion(\+ a_type(B3, office)).
-test(douteux_en_pluriel_inconnu) :-
-    cas(douteux_en, c(_, _, _, St, Rs)),
-    assertion(douteux(Rs, grimps)), assertion(St == partielle).
-% négatif : des pluriels connus de WordNet ne sont pas douteux
-test(pluriels_connus_non_douteux) :-
-    cas(connu_en, c(_, _, _, _, Rs)), assertion(aucun_douteux(Rs)).
-% négatif : des singuliers (lemme égal à la forme) ne sont pas douteux
-test(singuliers_non_douteux) :-
-    cas(offices_sg_fr, c(_, _, _, _, Rs)), assertion(aucun_douteux(Rs)).
-% cas limite : pluriel inconnu mais lemme égal à la forme
-test(lemme_egal_a_la_forme_non_douteux) :-
-    cas(invariable_en, c(_, _, _, _, Rs)), assertion(aucun_douteux(Rs)).
-% cas limite : inconnu et lemme différent, mais au singulier (la règle vise le nom pluriel)
-test(singulier_au_lemme_different_non_douteux) :-
-    cas(singulier_en, c(_, _, _, _, Rs)), assertion(aucun_douteux(Rs)).
+    assertion(\+ a_type(B2, office)).
+% négatif : « vigiles » (singulier régulier) n'est pas douteux
+test(vigiles_non_douteux) :-
+    cas(offices_fr, c(_, _, _, _, Rs)), assertion(\+ douteux(Rs, vigiles)).
+test(jumelles_retiree) :-
+    cas(jumelles_fr, c(_, S, _, St, Rs)), branches(S, Bs),
+    assertion(douteux(Rs, jumelles)), assertion(St == partielle), assertion(sans_type(S, jumeau)),
+    assertion(length(Bs, 2)), assertion(( branche_de(Bs, office, _), branche_de(Bs, vigile, _) )).
+test(singuliers_reguliers_en_s_et_x_non_douteux) :-
+    cas(reguliers_fr, c(_, S, _, _, Rs)), branches(S, Bs), assertion(aucun_douteux(Rs)), assertion(length(Bs, 2)).
+% cas limite (L11) : pluriel irrégulier en x
+test(chevaux_douteux) :-
+    cas(chevaux_fr, c(_, S, _, St, Rs)),
+    assertion(douteux(Rs, chevaux)), assertion(St == partielle), assertion(sans_type(S, cheval)), assertion(\+ sans_type(S, statue)).
+% cas limite (L10, à décider) : pluriels invariables
+test(invariables_non_douteux) :-
+    cas(invariables_fr, c(_, S, _, _, Rs)), branches(S, Bs), assertion(aucun_douteux(Rs)), assertion(length(Bs, 2)).
+% cas limite : la forme en tête de libellé porte la majuscule
+test(majuscule_non_douteuse) :-
+    cas(majuscule_fr, c(_, _, _, _, Rs)), assertion(aucun_douteux(Rs)).
+% négatif : des singuliers, même au lemme différent de la forme (la règle vise le nom pluriel)
+test(singuliers_non_douteux, [forall(member(Nom, [offices_sg_fr, singulier_different_fr]))]) :-
+    cas(Nom, c(_, _, _, _, Rs)), assertion(aucun_douteux(Rs)).
+% cas limite : plus aucune branche : non_prise_en_charge
+test(tous_douteux_non_prise_en_charge) :-
+    cas(tous_douteux_fr, c(_, S, _, St, Rs)),
+    assertion(St == non_prise_en_charge),
+    assertion(( douteux(Rs, matines) ; douteux(Rs, jumelles) )),
+    assertion(sans_type(S, matin)), assertion(sans_type(S, jumeau)).
+% négatif (§ 3 bis) : « l'anglais n'est jamais concerné » : ni raison ni retrait
+test(anglais_jamais_concerne, [forall(member(Nom-Lemme, [douteux_en-grimp, irregulier_en-matin]))]) :-
+    cas(Nom, c(_, S, _, St, Rs)), branches(S, Bs),
+    assertion(aucun_douteux(Rs)), assertion(St \== non_prise_en_charge),
+    assertion(length(Bs, 3)), assertion(\+ sans_type(S, Lemme)).
 
 :- end_tests(ou_distribue_lemme).
 
@@ -348,6 +439,7 @@ test(singulier_au_lemme_different_non_douteux) :-
 % ================================================================================================================================
 
 % l'abstention : la raison, partielle, et aucune relation recopiée de la tête vers un autre conjoint
+sans_recopie(S, Paires) :- branches(S, Bs), forall(member(H-C, Paires), assertion(\+ ( member(B, Bs), lie(B, H, _, C) ))).
 abstention(Nom, Paires) :-
     cas(Nom, c(_, S, _, St, Rs)), branches(S, Bs),
     assertion(coordination_non_resolue_dans(Rs)),
@@ -370,10 +462,35 @@ test(negation_en) :- abstention(negation_en, [painting-face]).
 % positif : l'analyse n'a pas de « conj »
 test(sans_conj_fr) :- abstention(sans_conj_fr, [peinture-visage]).
 test(sans_conj_en) :- abstention(sans_conj_en, [painting-face]).
+% § 3 bis E1 : marqueur différent ou hors de la liste
+test(marqueur_different, [forall(member(Nom, [mq_de_du, mq_du_de, mq_avec_en, mq_sur]))]) :-
+    mq(Nom, _, H, _, _, _, C2), abstention(Nom, [H-C2]).
+% § 3 bis E1 : « des » est exclu
+test(des_exclu_des_deux_cotes) :- abstention(des_des_fr, [peinture-visage]).
+test(des_exclu_apres_d_un) :- abstention(dun_des_fr, ['peinture'-serviteur]).
+% cas limite (L13) : « un âne et des serviteurs » : pas de tête, rien n'est recopié
+test(un_ane_et_des_serviteurs) :-
+    cas(ane_serviteurs_fr, c(classe, S, _, _, Rs)), branches(S, Bs),
+    sans_recopie(S, ['âne'-serviteur, serviteur-'âne']),
+    assertion(length(Bs, 2)), assertion(forall(member(B, Bs), ( atomes(B, As), findall(T, member(type(_, T), As), [_]) ))),
+    assertion(aucun_douteux(Rs)).
+% cas limite (L9) : C2 rattaché à H sans marqueur : aucune relation recopiée
+test(c2_sans_marqueur_rien_recopie) :- cas(nu_en, c(_, S, _, _, _)), sans_recopie(S, [painting-face]).
+% § 3 bis : H est lui-même un conjoint
+test(tete_conjointe, [forall(member(Nom-H-C2, [h_conjoint_fr-peinture-visage, h_conjoint_en-painting-face]))]) :-
+    abstention(Nom, [H-C2, statue-C2]).
+% § 3 bis : H sous une négation
+test(tete_niee_pas_de_recopie, [forall(member(Nom-H-C2, [h_negation_fr-peinture-visage, h_negation_en-painting-face]))]) :-
+    cas(Nom, c(_, S, _, St, Rs)),
+    sans_recopie(S, [H-C2]),
+    assertion(coordination_non_resolue_dans(Rs)), assertion(St == partielle).
 % cas limite : en français, aucun type de tête non plus sur la branche du second conjoint
-test(abstention_francaise_sans_type_recopie, [forall(member(Nom, [negation_fr, sans_conj_fr]))]) :-
+test(abstention_francaise_sans_type_recopie,
+     [forall(member(Nom-H-C2, [negation_fr-peinture-visage, sans_conj_fr-peinture-visage, h_conjoint_fr-peinture-visage, h_negation_fr-peinture-visage,
+                               mq_de_du-peinture-visage, mq_du_de-peinture-visage, mq_avec_en-statue-bois, mq_sur-peinture-toile,
+                               des_des_fr-peinture-visage, dun_des_fr-peinture-serviteur]))]) :-
     cas(Nom, c(_, S, _, _, _)), branches(S, Bs),
-    branche_de(Bs, visage, B2), assertion(\+ a_type(B2, peinture)).
+    branche_de(Bs, C2, B2), assertion(\+ a_type(B2, H)).
 % négatif : les mêmes libellés sans le motif d'abstention distribuent (la raison n'est pas posée partout) : la relation apparaît
 test(sans_le_motif_la_tete_est_distribuee) :-
     cas(corps_visage_fr, c(_, S, _, _, _)), branches(S, Bs), assertion(( member(B, Bs), lie(B, peinture, _, visage) )).
@@ -403,6 +520,11 @@ test(scene_avec_ou_inchangee) :-
         requete(x, et([type(v(e_1_1), accident), type(v(e_1_3), snow), type(v(e_1_5), ice), relation(v(e_1_1), on, v(e_1_3))])),
         requete(x, et([type(v(e_1_1), accident), ou([type(v(e_1_3), snow), type(v(e_1_5), ice)])])),
         partielle, [non_lie([v(e_1_1), v(e_1_5)])])).
+% § 3 bis « Statut » : une ligne dont la requête change garde ses raisons (relevées sur main) et ne devient pas compilee
+test(raisons_gardees, [forall(raisons_avant(Nom, St0, Rs0))]) :-
+    cas(Nom, c(_, _, _, St, Rs)),
+    assertion(forall(member(R, Rs0), memberchk(R, Rs))),
+    assertion(( St0 == compilee ; St \== compilee )).
 % § 6 : le même texte comme description d'œuvre : lecture inchangée
 test(description_inchangee_fr) :-
     description(corps_visage_fr, fr, Fs), description_avant(corps_visage_fr, Av), msort(Fs, A), msort(Av, B), assertion(A == B).
@@ -419,6 +541,17 @@ test(description_sans_tete_dupliquee) :-
 description(Nom, L, Fs) :-
     installer_lexique, once(texte_cas(Nom, L, Ms)), lecture(Ms, Texte, Ph),
     once(interpretation:interpreter(Texte, L, description, [Ph], Fs)).
+
+% statut et raisons d'avant, relevés sur main 6c866186
+raisons_avant(body_face_en, partielle, [non_lie([v(e_1_1), v(e_1_5)])]).
+raisons_avant(sceptre_globe_en, partielle, [coordination_non_resolue(['angel with sceptre', '/ globe'])]).
+raisons_avant(sceptre_globe_fr, partielle, [coordination_non_resolue(['ange avec sceptre', '/ globe'])]).
+raisons_avant(amod_fr, partielle, [coordination_non_resolue(['statue équestre', 'en buste'])]).
+raisons_avant(mq_of, partielle, [non_lie([v(e_1_1), v(e_1_6)]), limite_necessaire(alternative_de_portee_incertaine), limite_necessaire(necessaire_vide)]).
+raisons_avant(mq_with, partielle, [non_lie([v(e_1_1), v(e_1_6)]), limite_necessaire(alternative_de_portee_incertaine), limite_necessaire(necessaire_vide)]).
+raisons_avant(mq_de, partielle, [coordination_non_resolue(['statue de bois', 'de pierre'])]).
+raisons_avant(offices_fr, partielle, [non_couvert(matines)]).
+raisons_avant(jumelles_fr, partielle, [non_couvert(jumelles)]).
 
 % relevé sur main 6c866186
 description_avant(corps_visage_fr, Fs) :- fs_avant_fr(Fs).
@@ -438,6 +571,13 @@ forme(partage, L, Cc, 2) :- member(L, [fr, en]), member(Cc, [virgule, ou]).
 forme(negation, L, ou, 2) :- member(L, [fr, en]).
 forme(sans_conj, L, ou, 2) :- member(L, [fr, en]).
 forme(gouverneurs, L, ou, 2) :- member(L, [fr, en]).
+forme(marqueur_meme(Q), fr, Cc, 2) :- member(Q, [du, de, 'd''', avec, en]), member(Cc, [ou, et]).
+forme(marqueur_meme(Q), en, Cc, 2) :- member(Q, [of, with]), member(Cc, [ou, et]).
+forme(marqueur_autre(P), fr, ou, 2) :- member(P, [du-de, de-du, avec-en, sur-sur, des-des, 'd'''-des]).
+forme(h_conjoint, L, ou, 2) :- member(L, [fr, en]).
+forme(h_negation, L, ou, 2) :- member(L, [fr, en]).
+forme(lemme(Motif), fr, ou, N) :- member(Motif, [[r, r], [r, d], [d, r], [d, d], [r, d, r], [d, r, d], [d, d, d]]), length(Motif, N).
+forme(lemme(Motif), en, ou, 2) :- member(Motif, [[d, r], [d, d]]).
 
 categorie(nmod, distribution).
 categorie(avec, distribution).
@@ -448,6 +588,21 @@ categorie(sans_conj, abstention).
 categorie(gouverneurs, abstention).
 categorie(autonomes, autonome).
 categorie(especes, autonome).
+categorie(marqueur_meme(_), distribution).
+categorie(marqueur_autre(_), abstention).
+categorie(h_conjoint, abstention).
+categorie(h_negation, abstention).
+categorie(lemme(_), lemme).
+
+% des pluriels réguliers (r : singulier = forme moins s ou x) et irréguliers (d : douteux en français seulement)
+pluriels(fr, r, [statues-statue, vigiles-vigile, lampes-lampe, masques-masque, bateaux-bateau, coupes-coupe]).
+pluriels(fr, d, [matines-matin, jumelles-jumeau, chevaux-cheval, vitraux-vitrail, yeux-'œil', travaux-travail]).
+pluriels(en, r, [angels-angel, cups-cup, masks-mask, vases-vase, lamps-lamp]).
+pluriels(en, d, [grimps-grimp, matines-matin, blorves-blorf]).
+% des mots distincts, un par lettre du motif
+choisir_pluriels(_, [], _, []).
+choisir_pluriels(L, [G|Gs], Pris, [G-F-Le|Ws]) :-
+    pluriels(L, G, Pool0), subtract(Pool0, Pris, Pool), random_member(F-Le, Pool), !, choisir_pluriels(L, Gs, [F-Le|Pris], Ws).
 
 mots_de(fr, tetes, [statue, ange, masque, coupe, vase, lampe]).
 mots_de(en, tetes, [statue, angel, mask, cup, vase, lamp]).
@@ -510,6 +665,39 @@ generer(forme(gouverneurs, L, _, _), Ms, [seg([H1], [], non), seg([H2, C1], [], 
     nom(H1, 0, root, M1), Ms = [M1, m(Et, Et, 'CCONJ', x, 3, cc), m(H2, H2, 'NOUN', sg, 1, conj), D1, m(C1, C1, 'NOUN', sg, 3, nmod),
                                 m(Ou, Ou, 'CCONJ', x, 8, cc), D2, m(C2, C2, 'NOUN', sg, 5, conj)].
 
+generer(forme(marqueur_meme(Q), L, Cc, _), [MH, M1c, m(C1, C1, 'NOUN', sg, 1, nmod), m(CcM, CcM, 'CCONJ', x, 6, cc), M2c, m(C2, C2, 'NOUN', sg, 1, conj)],
+        [seg([H, C1], [], oui), seg([C2], [], non)], meta(H, [C1, C2])) :-
+    !, tirer(L, tetes, 1, [H]), tirer(L, objets, 2, [C1, C2]), cc_mot(L, Cc, CcM), nom(H, 0, root, MH), marqueur(Q, 3, M1c), marqueur(Q, 6, M2c).
+generer(forme(marqueur_autre(Q1-Q2), fr, _, _), [MH, M1c, M1, m(ou, ou, 'CCONJ', x, 6, cc), M2c, M2],
+        [seg([H, C1], [], oui), seg([C2], [], non)], meta(H, [C1, C2])) :-
+    !, tirer(fr, tetes, 1, [H]), nom(H, 0, root, MH),
+    (   ( Q1 == des ; Q2 == des ) -> random_permutation([visage-visages, pied-pieds, sceptre-sceptres, globe-globes], [C1-F1, C2-F2|_]), T = pl
+    ;   tirer(fr, objets, 2, [C1, C2]), F1 = C1, F2 = C2, T = sg ),
+    liaison_de(Q1, 3, M1c), M1 = m(F1, C1, 'NOUN', T, 1, nmod), liaison_de(Q2, 6, M2c), M2 = m(F2, C2, 'NOUN', T, 1, conj).
+generer(forme(h_conjoint, L, _, _), Ms, [seg([H1], [], non), seg([H2, C1], [], oui), seg([C2], [], non)], meta(H2, [C1, C2])) :-
+    !, tirer(L, tetes, 2, [H1, H2]), tirer(L, objets, 2, [C1, C2]), liaison(L, 5, D1), liaison(L, 8, D2), cc_mot(L, et, Et), cc_mot(L, ou, Ou),
+    nom(H1, 0, root, M1), Ms = [M1, m(Et, Et, 'CCONJ', x, 3, cc), m(H2, H2, 'NOUN', sg, 1, conj), D1, m(C1, C1, 'NOUN', sg, 3, nmod),
+                                m(Ou, Ou, 'CCONJ', x, 8, cc), D2, m(C2, C2, 'NOUN', sg, 5, conj)].
+generer(forme(h_negation, L, _, _), Ms, [seg([H, C1], [], oui), seg([C2], [], non)], meta(H, [C1, C2])) :-
+    !, tirer(L, tetes, 1, [H]), tirer(L, objets, 2, [C1, C2]), cc_mot(L, ou, Ou),
+    (   L == fr
+    ->  liaison(L, 5, D1), liaison(L, 8, D2),
+        Ms = [m(pas, pas, 'ADV', neg, 3, advmod), m(de, de, 'ADP', x, 3, case), m(H, H, 'NOUN', sg, 0, root), D1, m(C1, C1, 'NOUN', sg, 3, nmod),
+              m(Ou, Ou, 'CCONJ', x, 8, cc), D2, m(C2, C2, 'NOUN', sg, 5, conj)]
+    ;   liaison(L, 4, D1),
+        Ms = [m(not, not, 'PART', neg, 2, advmod), m(H, H, 'NOUN', sg, 0, root), D1, m(C1, C1, 'NOUN', sg, 2, nmod),
+              m(Ou, Ou, 'CCONJ', x, 6, cc), m(C2, C2, 'NOUN', sg, 4, conj)]
+    ).
+generer(forme(lemme(Motif), L, _, _), Ms, Segs, meta(lemme, Retires)) :-
+    !, choisir_pluriels(L, Motif, [], Ws),
+    findall(pl(F, Le), member(_-F-Le, Ws), Ls), coordonnes(L, Ls, Ms),
+    (   L == fr -> findall(F-Le, member(d-F-Le, Ws), Retires), findall(seg([Le], [], non), member(r-_-Le, Ws), Segs)
+    ;   Retires = [], findall(seg([Le], [], non), member(_-_-Le, Ws), Segs) ).
+
+% le marqueur écrit ; « des » (contraction) est lu comme « du »
+liaison_de(des, H, m(des, de, 'DET', x, H, det)) :- !.
+liaison_de(Q, H, M) :- marqueur(Q, H, M).
+
 % les conjoints suivants de C1 (le gouverneur 3) : une virgule entre eux, « ou »/« et » avant le dernier
 conjoints(L, [C], Cc, Ms0, Ms) :- !,
     length(Ms0, N0), Id is N0 + 3, liaison(L, Id, D),
@@ -535,6 +723,12 @@ compilee_avant(forme(autonomes, _, _, _)).
 compilee_avant(forme(especes, _, _, _)).
 compilee_avant(forme(negation, fr, _, _)).
 compilee_avant(forme(sans_conj, fr, _, _)).
+compilee_avant(forme(marqueur_meme(du), fr, _, _)).
+compilee_avant(forme(marqueur_autre(de-du), fr, _, _)).
+compilee_avant(forme(marqueur_autre(des-des), fr, _, _)).
+compilee_avant(forme(marqueur_autre('d'''-des), fr, _, _)).
+compilee_avant(forme(h_negation, fr, _, _)).
+compilee_avant(forme(lemme(_), _, _, _)).       % selon les mots ; avec une branche retirée, l'attendu exige partielle
 
 % ce que la branche du segment doit toujours contenir : ses types, ses propriétés, et une relation s'il a un complément
 contient_segment(B, seg(Ts, Ps, Liee)) :-
@@ -554,11 +748,18 @@ attendu_par_categorie(distribution, forme(F, _, _, _), Bs, meta(H, Conjoints), _
     forall(member(C, Autres),
            ( branche_de(Bs, C, B), connexe(B), lie(B, H, R1, C),
              ( F == amod -> R1 == R ; branche_de(Bs, C1, B1), lie(B1, H, R1, C1) ) )).
-attendu_par_categorie(abstention, _, Bs, Meta, St, Rs) :-
+attendu_par_categorie(abstention, forme(F, L, _, _), Bs, Meta, St, Rs) :-
     Meta = meta(H, [_, C2]),
+    % en français, pas non plus le type de la tête sur la branche du second ; « partage » excepté (L3 : la lecture d'avant y copie déjà le complément sans relation)
+    ( ( L == fr, F \== partage ) -> \+ ( member(B2, Bs), a_type(B2, C2), a_type(B2, H) ) ; true ),
     coordination_non_resolue_dans(Rs), St == partielle,
     % aucune relation de la tête (partage : la première tête) vers le second terme (partage : le complément)
     \+ ( member(B, Bs), lie(B, H, _, C2) ).
+% § 3 bis E2 : chaque forme douteuse a sa raison, sa branche n'est plus dans la requête, les autres formes n'en ont pas
+attendu_par_categorie(lemme, _, Bs, meta(lemme, Retires), St, Rs) :-
+    ( Retires == [] -> aucun_douteux(Rs) ; memberchk(St, [partielle, non_prise_en_charge]) ),
+    forall(member(F-Le, Retires), ( douteux(Rs, F), \+ ( member(B, Bs), a_type(B, Le) ) )),
+    forall(member(alternative_lemme_douteux(X), Rs), ( member(F-_, Retires), text_to_string(X, XS), atom_string(F, XS) )).
 attendu_par_categorie(autonome, _, Bs, _, _, _) :-
     % aucune recopie : chaque branche a un seul type
     forall(member(B, Bs), ( atomes(B, As), findall(T, member(type(_, T), As), [_]) )).
@@ -570,7 +771,7 @@ verifier_forme(Forme, Graine) :-
     (   compiler_cas(L, Ms, factice, c(classe, S, _, St, Rs)) -> true ; format(user_error, "graine ~w ~q « ~w » : compilation en echec~n", [Graine, Forme, Texte]), fail ),
     branches(S, Bs),
     categorie(F, Cat),
-    (   jamais_plus_generale(Bs, Segs) -> true ; signaler(branche_plus_generale, Graine, Forme, Texte, S, St, Rs), fail ),
+    (   ( Segs == [] -> St == non_prise_en_charge ; St \== non_prise_en_charge, jamais_plus_generale(Bs, Segs) ) -> true ; signaler(branche_plus_generale, Graine, Forme, Texte, S, St, Rs), fail ),
     (   ( St \== compilee ; compilee_avant(Forme) ) -> true ; signaler(partielle_devenue_compilee, Graine, Forme, Texte, S, St, Rs), fail ),
     (   attendu_par_categorie(Cat, Forme, Bs, Meta, St, Rs) -> true ; signaler(Cat, Graine, Forme, Texte, S, St, Rs), fail ).
 signaler(Quoi, Graine, Forme, Texte, S, St, Rs) :-
@@ -605,10 +806,13 @@ test(abstention_graine_variable) :- graine_variable(S), verifier_categorie(abste
 % cas limite : les têtes autonomes et l'hyperonyme suivi d'espèces : rien n'est recopié
 test(autonomes_graine_fixee) :- graine_fixee(S), verifier_categorie(autonome, S, 4).
 test(autonomes_graine_variable) :- graine_variable(S), verifier_categorie(autonome, S, 4).
+% E2 : retrait de la branche douteuse (positif : motifs avec d ; négatif : motifs r et l'anglais ; cas limite : tout douteux)
+test(lemme_graine_fixee) :- graine_fixee(S), verifier_categorie(lemme, S, 4).
+test(lemme_graine_variable) :- graine_variable(S), verifier_categorie(lemme, S, 4).
 % le générateur couvre chaque forme quelle que soit la graine
 test(chaque_famille_est_tiree) :-
-    findall(F, forme(F, _, _, _), Fs0), sort(Fs0, Fs),
-    assertion(Fs == [amod, autonomes, avec, especes, gouverneurs, negation, nmod, partage, sans_conj]).
+    findall(N, ( forme(F, _, _, _), functor(F, N, _) ), Fs0), sort(Fs0, Fs),
+    assertion(Fs == [amod, autonomes, avec, especes, gouverneurs, h_conjoint, h_negation, lemme, marqueur_autre, marqueur_meme, negation, nmod, partage, sans_conj]).
 % le vérificateur n'est pas vide : il refuse une branche privée d'une condition et une branche de trop
 test(invariant_refuse_une_branche_affaiblie) :-
     Segs = [seg([statue, corps], [], oui), seg([visage], [], non)],

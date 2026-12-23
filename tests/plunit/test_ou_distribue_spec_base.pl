@@ -1,17 +1,22 @@
-/*  TESTS DE SPÉCIFICATION de la PR-2a sur la VRAIE BASE. Spécification : /home/user/donnees/etudes/ou_et_2312/pr2/SPEC_OU_DISTRIBUE.md (sha256 0fc04eb0…), § 2, § 3, § 4, § 6.
-    Les règles de lecture (L1 à L8) et le contrôle sans base sont dans test_ou_distribue_spec.pl.
+/*  TESTS DE SPÉCIFICATION de la PR-2a sur la VRAIE BASE. Spécification : /home/user/donnees/etudes/ou_et_2312/pr2/SPEC_OU_DISTRIBUE.md, version 0.2 (sha256 f615d8d1…), § 2, § 3, § 3 bis,
+    § 4, § 6. Les règles de lecture (L1 à L13) et le contrôle sans base sont dans test_ou_distribue_spec.pl.
 
     Les attendus des lignes à distribuer viennent de la spécification. Les attendus « inchangé » et l'état « avant » du différentiel sont la sortie de main 6c866186, relevée AVANT
     la correction : écrite ci-dessous pour les lignes nommées, et dans un fichier de données (hors des branches de code) pour le périmètre.
 
     SANS OEDIPAMAAS_BASE, tout le fichier est SAUTÉ, avec un message. AVEC la base, un fichier « avant » absent fait ÉCHOUER le différentiel.
 
-    VARIABLES : OEDIPAMAAS_BASE ; OEDIPAMAAS_OU_AVANT (défaut /home/user/donnees/etudes/ou_et_2312/pr2/avant_main_6c866186.pl). Toutes les lignes du fichier sont comparées
-    (4 873 lignes au relevé du 23/12 ; quelques minutes).
+    C8 et C9 (§ 3 bis « Statut ») : compiler/3 seul ne les applique pas. Un second fichier liste les lignes des familles (mêmes parents) du périmètre qui, sur main, ne sont
+    partielles QUE par une collision de sœurs ou une divergence des langues : les seules qu'une requête changée ailleurs pourrait faire passer à compilee. Elles sont
+    recompilées par compiler_avec_voisins/3.
+
+    VARIABLES : OEDIPAMAAS_BASE ; OEDIPAMAAS_OU_AVANT (défaut /home/user/donnees/etudes/ou_et_2312/pr2/avant_main_6c866186.pl) ; OEDIPAMAAS_OU_AVANT_VOISINS (défaut
+    avant_voisins_main_6c866186.pl, même dossier). Toutes les lignes du fichier sont comparées (4 873 lignes au relevé du 23/12).
 
     LE FICHIER « AVANT » se refait depuis un arbre de travail de main (jamais depuis la branche à tester) :
         LANG=C.UTF-8 swipl -g ecrire_avant -t halt tests/plunit/test_ou_distribue_spec_base.pl
-    Il contient les classes dont Q_s est ou(...) et dont le libellé a un séparateur, et les scènes dont le libellé a « or/ou » (compiler/3, fr et en).  */
+    Il contient les classes dont Q_s est ou(...) et dont le libellé a un séparateur, et les scènes dont le libellé a « or/ou » (compiler/3, fr et en). Le second, de même :
+        LANG=C.UTF-8 swipl -g ecrire_avant_voisins -t halt tests/plunit/test_ou_distribue_spec_base.pl  */
 :- encoding(utf8).
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
@@ -52,6 +57,7 @@ compiler(N, L, c(T, S, Ne, St, Rs)) :- requetes_iconclass:compiler(N, L, compila
 % Lire une requête
 % ================================================================================================================================
 
+branches(aucune, []) :- !.
 branches(requete(_, ou(Bs)), Bs) :- !.
 branches(requete(_, F), [F]).
 atomes(et(As), Bs) :- !, maplist(atomes, As, Ls), append(Ls, Bs).
@@ -107,19 +113,39 @@ test('11D6_en_nom_propre') :-
     compiler('11D6', en, c(classe, S, _, St, _)), branches(S, Bs),
     assertion(( member(B, Bs), atomes(B, As), member(nom(V2, ['CHRIST-CHILD']), As), member(type(V1, statue), As), memberchk(relation(V1, of, V2), As) )),
     assertion(St \== compilee).
-% § 6 et § 3 : 11Q7441 « offices nocturnes, vigiles ou matines » : lemme douteux, partielle, les segments inchangés
-test('11Q7441_fr_lemme_douteux') :-
-    compiler('11Q7441', fr, c(classe, S, _, St, Rs)),
+% § 6 et § 3 bis E2 : 11Q7441 « offices nocturnes, vigiles ou matines » : la branche « matines » est retirée, raison, partielle ; « vigiles » reste ; Q_n inchangée
+test('11Q7441_fr_branche_douteuse_retiree') :-
+    compiler('11Q7441', fr, c(classe, S, Ne, St, Rs)),
     assertion(St == partielle),
     assertion(( member(alternative_lemme_douteux(F), Rs), text_to_string(F, "matines") )),
-    assertion(memes_requetes(S, requete('11Q7441', ou([et([type(v(e_1_1), office), propriete(v(e_1_1), nocturne)]), type(v(e_1_4), vigile), type(v(e_1_6), matin)])))).
+    assertion(\+ ( member(alternative_lemme_douteux(G), Rs), text_to_string(G, "vigiles") )),
+    assertion(memes_requetes(S, requete('11Q7441', ou([et([type(v(e_1_1), office), propriete(v(e_1_1), nocturne)]), type(v(e_1_4), vigile)])))),
+    assertion(memes_requetes(Ne, requete('11Q7441', ou([type(v(e_1_1), office), type(v(e_1_4), vigile), type(v(e_1_6), matin)])))).
 % négatif / cas limite : en anglais, aucune tête à recopier ; la requête reste celle des segments
 test('11Q7441_en_segments_inchanges') :-
     compiler('11Q7441', en, c(classe, S, _, St, _)),
     assertion(memes_requetes(S, requete('11Q7441', ou([et([type(v(e_1_2), office), propriete(v(e_1_2), nocturnal)]), type(v(e_1_4), vigil), type(v(e_1_6), matin)])))),
-    assertion(St \== compilee).
+    assertion(St \== compilee),
+    compiler('11Q7441', en, c(_, _, _, _, Rs)), assertion(\+ memberchk(alternative_lemme_douteux(_), Rs)).
+% § 3 bis E3 : 11D1 « symbols and prefigurations of Christ » / « symboles et préfigurations du Christ » : complément partagé, abstention ; aucune recopie (Q_s et Q_n de
+% main 6c866186), partielle, coordination_non_resolue, les raisons d'avant gardées
+test('11D1_complement_partage_abstention', [forall(ligne_11D1(L, c(T0, S0, N0, _, Rs0)))]) :-
+    compiler('11D1', L, c(T, S, Ne, St, Rs)),
+    assertion(T == T0), assertion(memes_requetes(S0, S)), assertion(memes_requetes(N0, Ne)),
+    assertion(St == partielle),
+    assertion(memberchk(coordination_non_resolue(_), Rs)),
+    assertion(forall(member(R, Rs0), memberchk(R, Rs))).
 
 :- end_tests(ou_distribue_base_tete).
+
+ligne_11D1(en, c(classe,
+    requete('11D1', ou([et([type(v(e_1_3), prefiguration), nom(v(e_1_5), ['CHRIST']), relation(v(e_1_3), of, v(e_1_5))]), type(v(e_1_1), symbol)])),
+    requete('11D1', ou([et([type(v(e_1_3), prefiguration), nom(v(e_1_5), ['CHRIST'])]), type(v(e_1_1), symbol)])),
+    partielle, [coordination_non_resolue([symbols, 'prefigurations of christ'])])).
+ligne_11D1(fr, c(classe,
+    requete('11D1', ou([et([type(v(e_1_1), symbole), nom(v(e_1_5), ['CHRIST']), meme(v(e_1_1), v(e_1_5))]), et([type(v(e_1_3), 'préfiguration'), nom(v(e_1_5), ['CHRIST'])])])),
+    requete('11D1', ou([et([type(v(e_1_1), symbole), nom(v(e_1_5), ['CHRIST'])]), et([type(v(e_1_3), 'préfiguration'), nom(v(e_1_5), ['CHRIST'])])])),
+    partielle, [non_lie([v(e_1_3), v(e_1_5)])])).
 
 % § 2 et § 6 : lignes qui ne changent pas. 93A1 (« banquets, feasts of the gods ») et 42A (« procréation, naissance et petite enfance ») sont des SCÈNES dans la base :
 % le § 2 les exclut, donc rien n'y change (l'abstention du § 6 y est l'absence de recopie ; le cas « classe » est dans le fichier sans base). Attendus : main 6c866186.
@@ -189,16 +215,41 @@ contenue(B0, B) :- atomes(B0, A0), atomes(B, A), maplist(abstrait, A0, X0), mapl
 sous_multi([], _).
 sous_multi([X|Xs], Ys) :- selectchk(X, Ys, Zs), sous_multi(Xs, Zs).
 
-% les violations du § 2 et du § 4 d'une ligne : Av = l'état d'avant, Ap = l'état d'après
-violation(c(T0, _, _, _, _), c(T, _, _, _, _), type_change(T0, T)) :- T0 \== T.
-violation(c(_, _, _, St0, _), c(_, _, _, St, _), devenue_compilee(St0)) :- St0 \== compilee, St == compilee.
-violation(c(scene, S0, N0, St0, Rs0), c(_, S, Ne, St, Rs), scene_changee) :-
+% les violations du § 2, du § 3 bis et du § 4 d'une ligne : L = la langue, Av = l'état d'avant, Ap = l'état d'après
+violation(_, c(T0, _, _, _, _), c(T, _, _, _, _), type_change(T0, T)) :- T0 \== T.
+violation(_, c(_, _, _, St0, _), c(_, _, _, St, _), devenue_compilee(St0)) :- St0 \== compilee, St == compilee.
+violation(_, c(scene, S0, N0, St0, Rs0), c(_, S, Ne, St, Rs), scene_changee) :-
     \+ ( memes_requetes(S0, S), memes_requetes(N0, Ne), St0 == St, msort(Rs0, A), msort(Rs, B), A == B ).
-violation(c(classe, _, N0, _, _), c(_, _, Ne, _, _), necessaire_changee) :- \+ memes_requetes(N0, Ne).
-violation(c(classe, S0, _, _, _), c(_, S, _, _, _), branche_plus_generale) :-
+% § 2 : Q_n inchangée ; sans branche restante (non_prise_en_charge), elle n'est pas jugée (L8)
+violation(_, c(classe, _, N0, _, _), c(_, _, Ne, St, _), necessaire_changee) :-
+    \+ ( St == non_prise_en_charge, Ne == aucune ), \+ memes_requetes(N0, Ne).
+% § 3 bis « Statut » : les raisons d'avant restent
+violation(_, c(classe, _, _, _, Rs0), c(_, _, _, St, Rs), raison_perdue(R)) :-
+    St \== non_prise_en_charge, member(R, Rs0), \+ memberchk(R, Rs).
+% sans lemme douteux : autant de branches, chacune contient une branche d'avant et réciproquement
+violation(_, c(classe, S0, _, _, _), c(_, S, _, _, Rs), branche_plus_generale) :-
+    formes_douteuses(Rs, []),
     \+ ( branches(S0, B0s), branches(S, Bs), length(B0s, K), length(Bs, K),
          forall(member(B0, B0s), ( member(B, Bs), contenue(B0, B) )),
          forall(member(B, Bs), ( member(B0, B0s), contenue(B0, B) )) ).
+violation(L, _, c(_, _, _, _, Rs), lemme_hors_francais) :- L \== fr, \+ formes_douteuses(Rs, []).
+violation(_, _, c(_, _, _, St, Rs), lemme_sans_partielle) :- \+ formes_douteuses(Rs, []), \+ memberchk(St, [partielle, non_prise_en_charge]).
+% avec lemme douteux : les branches restantes s'apparient à des branches d'avant ; chaque branche retirée est un nom seul, une par forme ; rien d'autre n'est retiré
+violation(_, c(classe, S0, _, _, _), c(_, S, _, St, Rs), retrait_incorrect) :-
+    formes_douteuses(Rs, Fs), Fs \== [],
+    \+ ( branches(S0, B0s), branches(S, Bs), apparier(Bs, B0s, Retirees),
+         length(Fs, D), length(Retirees, D),
+         forall(member(R, Retirees), R = type(_, _)),
+         forall(member(F, Fs), ( member(type(_, Le), Retirees), forme_douteuse_de(F, Le) )),
+         ( Bs == [] -> St == non_prise_en_charge ; St == partielle ) ).
+
+formes_douteuses(Rs, Fs) :- findall(F, member(alternative_lemme_douteux(F), Rs), Fs0), sort(Fs0, Fs).
+apparier([], Restes, Restes).
+apparier([B|Bs], B0s, Restes) :- select(B0, B0s, B0s1), contenue(B0, B), apparier(Bs, B0s1, Restes).
+% E2 : un segment réduit à UN nom (un terme à plusieurs mots, « oiseau de proie », n'en est pas un), dont la forme n'est pas le lemme suivi de rien, de « s » ou de « x »
+forme_douteuse_de(F, Le) :-
+    text_to_string(F, S0), string_lower(S0, S), atom_string(Le, L), \+ sub_string(L, _, _, _, " "), S \== L,
+    string_concat(L, "s", Ls), S \== Ls, string_concat(L, "x", Lx), S \== Lx.
 
 lire_avant(F, Ts) :-
     setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_termes(S, Ts), close(S)).
@@ -215,12 +266,19 @@ differentiel(Lignes, Violations, Changees) :-
     findall(v(N, L, Vs)-Ch,
         ( member(avant(N, L, T0, St0, S0, N0, Rs0), Lignes),
           Av = c(T0, S0, N0, St0, Rs0),
-          (   compiler(N, L, Ap) -> findall(V, violation(Av, Ap, V), Vs0), sort(Vs0, Vs), Ap = c(_, S, _, St, _),
-              ( memes_requetes(S0, S), St == St0 -> Ch = non ; Ch = oui )
-          ;   Vs = [compilation_en_echec], Ch = oui ) ),
+          (   compiler(N, L, Ap) -> findall(V, violation(L, Av, Ap, V), Vs0), sort(Vs0, Vs), Ap = c(_, S, _, St, Rs1),
+              ( memes_requetes(S0, S), St == St0, msort(Rs0, M0), msort(Rs1, M1), M0 == M1 -> Ch = non
+              ; genre_de_changement(S0, S, Rs0, Rs1, G) -> Ch = oui(L, G)
+              ; Ch = oui(L, autre) )
+          ;   Vs = [compilation_en_echec], Ch = oui(L, echec) ) ),
         Rs),
     findall(N-L-Vs, ( member(v(N, L, Vs)-_, Rs), Vs \== [] ), Violations),
-    aggregate_all(count, member(_-oui, Rs), Changees).
+    findall(C, ( member(_-C, Rs), C \== non ), Cs0), msort(Cs0, Cs), clumped(Cs, Changees).
+
+genre_de_changement(_, _, Rs0, Rs, retrait) :- formes_douteuses(Rs, F), F \== [], formes_douteuses(Rs0, []), !.
+genre_de_changement(S0, S, _, _, requete) :- \+ memes_requetes(S0, S), !.
+genre_de_changement(_, _, Rs0, Rs, coordination_ajoutee) :-
+    memberchk(coordination_non_resolue(_), Rs), \+ memberchk(coordination_non_resolue(_), Rs0), !.
 
 :- begin_tests(ou_distribue_base_differentiel, [condition(base_dir(_)), setup(charger_la_base)]).
 
@@ -231,24 +289,59 @@ test(aucune_violation_sur_le_perimetre) :-
     lire_avant(F, Ts), assertion(Ts \== []),
     differentiel(Ts, Vs, Changees),
     length(Ts, NC), length(Vs, NV),
-    format(user_error, "differentiel PR-2a : ~d lignes comparees, ~d changees (Q_s ou statut), ~d en violation~n", [NC, Changees, NV]),
+    format(user_error, "differentiel PR-2a : ~d lignes comparees, ~d en violation ; changements par langue et genre : ~q~n", [NC, NV, Changees]),
     (   Vs == [] -> true
     ;   findall(G, ( member(_-_-Gs, Vs), member(G, Gs) ), Genres0), msort(Genres0, Genres), clumped(Genres, Comptes),
         ( length(Tete, 20), append(Tete, _, Vs) -> true ; Tete = Vs ),
         format(user_error, "violations par genre : ~q~npremieres : ~q~n", [Comptes, Tete]) ),
     assertion(NV =:= 0).
-% cas limite : le contrôle refuse une branche affaiblie, une scène changée, une nécessaire changée, une partielle devenue compilee
+% cas limite : le contrôle refuse une branche affaiblie, une scène changée, une nécessaire changée, une partielle devenue compilee, une raison perdue et un retrait mal fait
 test(le_controle_n_est_pas_vide) :-
     S0 = requete(n, ou([et([type(v(a), x), type(v(b), y), relation(v(a), de, v(b))]), type(v(c), z)])),
-    Av = c(classe, S0, S0, partielle, []),
-    assertion(\+ violation(Av, Av, _)),
+    Av = c(classe, S0, S0, partielle, [r]),
+    assertion(\+ violation(fr, Av, Av, _)),
     S1 = requete(n, ou([type(v(b), y), type(v(c), z)])),
-    assertion(violation(Av, c(classe, S1, S0, partielle, []), branche_plus_generale)),
-    assertion(violation(Av, c(classe, S0, S1, partielle, []), necessaire_changee)),
-    assertion(violation(Av, c(classe, S0, S0, compilee, []), devenue_compilee(partielle))),
-    assertion(violation(c(scene, S0, S0, partielle, []), c(scene, S0, S0, partielle, [r]), scene_changee)).
+    assertion(violation(fr, Av, c(classe, S1, S0, partielle, [r]), branche_plus_generale)),
+    assertion(violation(fr, Av, c(classe, S0, S1, partielle, [r]), necessaire_changee)),
+    assertion(violation(fr, Av, c(classe, S0, S0, compilee, [r]), devenue_compilee(partielle))),
+    assertion(violation(fr, Av, c(classe, S0, S0, partielle, []), raison_perdue(r))),
+    assertion(violation(fr, c(scene, S0, S0, partielle, []), c(scene, S0, S0, partielle, [r]), scene_changee)),
+    % retrait bien fait : « zees » au lemme « z »... n'est PAS douteux (singulier régulier + « es ») ; « zaux » l'est
+    S2 = requete(n, et([type(v(a), x), type(v(b), y), relation(v(a), de, v(b))])),
+    Bon = c(classe, S2, S0, partielle, [r, alternative_lemme_douteux(zaux)]),
+    assertion(\+ violation(fr, Av, Bon, _)),
+    assertion(violation(en, Av, Bon, lemme_hors_francais)),
+    assertion(violation(fr, Av, c(classe, S2, S0, partielle, [r, alternative_lemme_douteux(zs)]), retrait_incorrect)),
+    assertion(violation(fr, Av, c(classe, S0, S0, partielle, [r, alternative_lemme_douteux(zaux)]), retrait_incorrect)),
+    assertion(violation(fr, Av, c(classe, requete(n, type(v(c), z)), S0, partielle, [r, alternative_lemme_douteux(yaux)]), retrait_incorrect)),
+    % un terme à plusieurs mots n'est pas « un segment réduit à un nom » (« oiseaux de proies »)
+    S3 = requete(n, ou([type(v(a), 'oiseau de proie'), type(v(c), z)])),
+    assertion(violation(fr, c(classe, S3, S0, partielle, [r]), c(classe, requete(n, type(v(c), z)), S0, partielle, [r, alternative_lemme_douteux(oiseaux)]), retrait_incorrect)).
 
 :- end_tests(ou_distribue_base_differentiel).
+
+% ================================================================================================================================
+% § 3 bis « Statut » : aucune ligne ne passe à compilee par C8 ou C9 ailleurs
+% ================================================================================================================================
+
+chemin_voisins(F) :- ( getenv('OEDIPAMAAS_OU_AVANT_VOISINS', F0), F0 \== '' -> F = F0
+                     ; F = '/home/user/donnees/etudes/ou_et_2312/pr2/avant_voisins_main_6c866186.pl' ).
+
+:- begin_tests(ou_distribue_base_voisins, [condition(base_dir(_)), setup(charger_la_base)]).
+
+test(aucune_ligne_debloquee_par_c8_c9) :-
+    chemin_voisins(F),
+    ( exists_file(F) -> true ; throw(error(existence_error(fichier_avant_voisins, F), _)) ),
+    lire_avant(F, Ts),
+    assertion(memberchk(bilan(_, _), Ts)), memberchk(bilan(NF, NC), Ts),
+    findall(N-L, member(candidat(N, L), Ts), Cands), assertion(length(Cands, NC)),
+    % le statut se lit APRÈS l'appel : un motif déjà lié à compilee ferait lever « la compilation demandée manque »
+    findall(N-L, ( member(N-L, Cands),
+                   requetes_iconclass:compiler_avec_voisins(N, L, C), C = compilation(_, _, _, _, _, compilee, _, _) ), Debloquees),
+    format(user_error, "voisins PR-2a : ~d familles, ~d lignes partielles par C8/C9 seules, ~w devenues compilees~n", [NF, NC, Debloquees]),
+    assertion(Debloquees == []).
+
+:- end_tests(ou_distribue_base_voisins).
 
 % ================================================================================================================================
 % Écrire le fichier « avant » (depuis main)
@@ -268,3 +361,38 @@ ecrire_avant :-
                    ;   true )
                ;   format(user_error, "compilation en echec : ~w ~w~n", [N, L]) )),
         close(S)).
+
+% les familles (enfants du même parent) des classes du périmètre ; la suite des corrections est celle de compiler_avec_voisins/3 de main, contrôlée sur les candidats
+ecrire_avant_voisins :-
+    charger_la_base,
+    chemin_voisins(F),
+    ( exists_file(F) -> throw(error(permission_error(remplacer, fichier_avant_voisins, F), _)) ; true ),
+    chemin_avant(FA), lire_avant(FA, Ts),
+    findall(E, ( member(avant(N, _, classe, _, _, _, _), Ts),
+                 ( once(arbre:parent(N, P)), arbre:enfants(P, Es) -> sort([N|Es], E) ; E = [N] ) ), Fs0),
+    sort(Fs0, Familles),
+    findall(N-L, ( member(Fam, Familles), candidats_de(Fam, Cs), member(N-L, Cs) ), Cands0),
+    sort(Cands0, Cands),
+    forall(member(N-L, Cands),
+           ( requetes_iconclass:compiler_avec_voisins(N, L, C), C = compilation(_, _, _, _, _, partielle, _, _) -> true
+           ; throw(error(candidat_non_confirme(N, L), _)) )),
+    length(Familles, NF), length(Cands, NC),
+    setup_call_cleanup(
+        open(F, write, S, [encoding(utf8)]),
+        ( format(S, "~q.~n", [bilan(NF, NC)]), forall(member(N-L, Cands), format(S, "~q.~n", [candidat(N, L)])) ),
+        close(S)).
+
+candidats_de(Famille, Cands) :-
+    findall(M-L, ( member(M, Famille), member(L, [en, fr]), libelles_lus:partie(M, L, 1, _, _, _, _) ), Ps0), sort(Ps0, Ps),
+    findall(C, ( member(M-L, Ps), requetes_iconclass:compiler(M, L, C) ), Cs0),
+    requetes_iconclass:univers_de_la_collision(Cs0, U),
+    fidelite:corriger_voisinage(Cs0, U, Cs1),
+    ( fidelite:registre_absent_declare -> Cs14 = Cs1 ; fidelite:corriger_defauts(Cs1, Cs14) ),
+    fidelite:corriger_lot2(Cs14, Cs2),
+    fidelite:corriger_lot3(Cs2, Cs),
+    findall(N-L, ( member(compilation(N, L, _, _, _, partielle, Rs, _), Cs), seulement_c8_c9(Rs) ), Cands).
+seulement_c8_c9(Rs) :-
+    member(R0, Rs), voisinage(R0), !,
+    forall(member(R, Rs), ( voisinage(R) -> true ; renforcement:note_de_compilation(R) )).
+voisinage(collision_de_soeurs(_)).
+voisinage(divergence_des_langues).
