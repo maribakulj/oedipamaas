@@ -146,8 +146,8 @@ libellé français.
 une seconde fois, précédé de « . » (une phrase d'un seul point, puis une espace) : le segmenteur aborde alors le texte comme
 une suite. La relecture est retenue si et seulement si ce point forme à lui seul la première phrase ; ses positions sont
 ramenées de 2 caractères. La décision et la relecture ne dépendent que du texte : la propriété du § 3 reste vraie
-(`tests/plunit/test_debut_de_texte.pl`, 7 tests, dont le lot retourné et deux lectures du même lot ; ils échouent sans la
-correction). L'étiquetage et l'analyse se font phrase par phrase : la phrase du point ne change pas les autres. Stanza
+(`tests/plunit/test_debut_de_texte.pl`, 7 tests, dont le lot retourné et deux lectures du même lot ; les 4 qui portent sur
+la correction échouent sans elle). L'étiquetage et l'analyse se font phrase par phrase : la phrase du point ne change pas les autres. Stanza
 n'est pas concerné. Le même code lit les descriptions des documents : un texte qui commence par « St. Jérôme » ou par un
 guillemet est lu de la même façon.
 
@@ -167,13 +167,20 @@ guillemet est lu de la même façon.
 - **De « avant » à « seul »** (4 482 lignes) : 934 lignes changent de noms, 288 de statut (108 `partielle` → `compilee`,
   146 `compilee` → `partielle`, 16 sortent d'`invalide`, 12 y entrent).
 - **De « seul » à « corrigé »** (2 280 lignes) : 453 changent de noms, 142 de statut (103 `partielle` → `compilee`, 30
-  `compilee` → `partielle`, 7 sortent d'`invalide`). Les 30 retours à `partielle` reviennent à l'état « avant » : la lecture
-  coupée faisait de « St . Adrian as plague-patron » (`11H(ADRIAN)11`) une simple requête de nom, `compilee`, qui ignorait
+  `compilee` → `partielle`, 7 sortent d'`invalide`, dont 1 vers `compilee`). Des 30 passages à `partielle`, 28 reviennent à
+  l'état « avant » ; les 2 autres, `11H(RUMBOLD)52` fr et `13C241` fr, sont des pertes nettes. La lecture coupée faisait de « St . Adrian as plague-patron » (`11H(ADRIAN)11`) une simple requête de nom, `compilee`, qui ignorait
   « as plague-patron » ; bien lue, c'est une scène `partielle` (`type(_, st)`, défaut connu, traité par le fil des
   arbitrages F-0 à F-30, règle R4).
 - **De « avant » à « corrigé »** (2 712 lignes) : ce qui reste est l'effet propre de la lecture texte par texte, hors début
-  de texte (644 lignes changent de noms, 177 de statut : 93 gains vers `compilee`, 59 pertes). C'est le prix de la
+  de texte (644 lignes changent de noms, 177 de statut : 93 `partielle` → `compilee`, 59 `compilee` → `partielle`, 16
+  sorties d'`invalide`, dont 1 vers `compilee`, 5 entrées, dont 2 depuis `compilee` ; le tableau donne les totaux). C'est le prix de la
   reproductibilité : il n'y a pas d'ancienne lecture « juste » à retrouver, puisqu'elle dépendait du lot.
+
+**Effets de bord, déclarés** (revue ciblée de la PR #94). La relecture refait toute la segmentation du texte, pas seulement
+son début : plus loin, elle peut couper autrement (`pre-modern` lu `pre` `-modern` dans `32B36`, comme avant #84 ; `sets`
+lu `set` `s` dans un autre libellé). Un mot seul entre guillemets (« 'Anna » sans suite) est relu `'` `An` `na`. En
+français, « St. Jérôme » est relu sans gain. Ces cas sont rares, mais la correction ne garantit pas que le reste du texte
+soit mieux lu : elle garantit que son début l'est, et que la lecture ne dépend que du texte.
 
 **Limites.** (1) Un guillemet collé que le segmenteur colle encore après le point (« 'Et in Arcadia ego' ») reste collé : 51
 des 260 libellés. (2) Deux noms propres lus comme deux phrases (« Marcus Sextus », `98B(SEXTUS, M.)2`) ne sont pas repris :

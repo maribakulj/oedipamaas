@@ -279,7 +279,8 @@ hors des piles, ligne trop grande signalée, hachage par `crypto_file_hash/3`) s
 gelées AVANT toute production (`provenance_lot_debut/CLASSES_LOT_DEBUT.md`, sha256 `579be7b1…`, amendée avant production pour
 ajouter `oedipamaas.pl`) ; l'arbre « après » de la septième étape, **augmenté du seul diff du lot** (`provenance_lot_debut/lot_debut.diff`,
 diff de main `a22866fa` à la branche, deux fichiers) : `udpipe.pl` s'applique sans conflit (celui de l'arbre de départ est celui de
-main) ; `oedipamaas.pl` s'applique en 3 hunks sur 4 ; le 4e (hachage de la sortie) ne s'applique pas, l'arbre de départ n'ayant pas
+main) ; `oedipamaas.pl` s'applique en 3 hunks sur 4 (décalés de 13, 331 et 337 lignes, deux avec un écart de contexte d'une
+ligne, `patch` « fuzz 1 », sans changement des lignes du lot) ; le 4e (hachage de la sortie) ne s'applique pas, l'arbre de départ n'ayant pas
 `sha256_du_fichier/2` (`provenance_lot_debut/controle_hunks.txt`). Fichiers résolus : `provenance_lot_debut/udpipe.pl.resolu` et
 `provenance_lot_debut/oedipamaas.pl.resolu`.
 

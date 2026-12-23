@@ -30,7 +30,10 @@ de 17 780 cadres) n'a pas été reproduit isolément.
    (mêmes options).
 2. **Une ligne trop grande est signalée, jamais perdue.** Si la validation épuise la mémoire (`error(resource_error(_), _)`),
    la ligne du document devient une `erreur_interne` qui le dit (« ressources épuisées … pendant la validation de la sortie du
-   document »), validée à son tour ; elle compte au manifeste et met le code de sortie à 1. Le lot continue.
+   document »), validée à son tour ; elle compte au manifeste et met le code de sortie à 1. Le lot continue. Seule
+   `resource_error` est capturée : toute autre exception suit son chemin d'avant. La ligne de remplacement ne garde pas
+   `declarations` (ni `historique` en mode baseline), à la différence du chemin `sortie_non_conforme` : elle reste conforme,
+   mais la déclaration d'un titre est perdue pour ce document.
 3. **Hachage en C.** `sha256_du_fichier/2` appelle `crypto_file_hash/3` : la mémoire ne dépend plus de la taille de la sortie.
    L'empreinte est la même (les octets du fichier).
 
