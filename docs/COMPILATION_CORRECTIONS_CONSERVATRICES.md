@@ -870,7 +870,8 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. PR-1 : le passif réduit des libellés anglais (22 et 23/12)
 
-Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.6 (SHA-256 8c902873…1ac427 : v0.1, puis les adjudications des § 3 bis, 3 ter, 3 quater, 3 quinquies et 3 sexies ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). La v0.3 n'a pas passé sa qualification (51 lectures justes sur 60, borne de Wilson 0,739, conservée) : les règles de la v0.4 et de la v0.5 corrigent les causes observées. La requalification de la v0.5 atteint les critères 1 (60 lectures justes sur 60, borne 0,940) et 2, pas le critère 3 (« Iris fetched in the likeness of Laodice » donnait un lieu) : la v0.6 complète la liste des locutions de forme. Contrairement aux corrections
+Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.7 (SHA-256 a6675d7a…9f61aa : v0.1, puis les adjudications des § 3 bis, 3 ter, 3 quater, 3 quinquies, 3 sexies et 3 septies ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). La v0.3 n'a pas passé sa qualification (51 lectures justes sur 60, borne de Wilson 0,739, conservée) : les règles de la v0.4 et de la v0.5 corrigent les causes observées. La requalification de la v0.5 atteint les critères 1 (60 lectures justes sur 60, borne 0,940) et 2, pas le critère 3 (« Iris fetched in the likeness of Laodice » donnait un lieu) : la v0.6 complète la liste des locutions de forme. La revue ciblée de la v0.6 a montré que des lignes de `definitions_index` passaient à `compilee` par le seul sujet hérité d'un verbe coordonné, dont des définitions niées
+lues à l'affirmative (« not meant or mentioned above ») : la v0.7 (§ 3 septies) rend le sujet hérité prudent et refuse l'héritage sous une négation. Contrairement aux corrections
 précédentes, celle-ci **change la lecture** (elle remplace un rôle par un autre) : c'est une correction de validité d'une lecture inversée.
 
 ### 13.1 Le constat
@@ -900,8 +901,17 @@ Lecture : le `nsubj` est patient ; un `obl` introduit par « by » est agent (la
 - **Verbe coordonné** : un `conj` sans `nsubj` propre prend pour sujet celui du verbe qui le gouverne, quand ce verbe satisfait la règle (à travers une
   chaîne de `conj`) : « Samuel mocked and crowned king » est indécidable pour « crowned ». Ce sujet hérité décide du cas et reçoit le rôle qu'un sujet
   propre recevrait : patient d'un passif réduit (avec ou sans attribut, « Samuel fed and suckled by Hannah »), aucun rôle quand la voix est
-  indécidable. C'est un rôle **ajouté**, que l'énumération du § 4 de la spécification (remplacer un rôle, ajouter un agent « by » ou une raison) ne
-  mentionne pas : point remonté à l'orchestrateur. Le nom de tête d'un `acl` gouverneur n'est pas un `nsubj` : il n'est pas hérité.
+  indécidable. C'est un rôle **ajouté** par rapport à la lecture d'avant la PR. Le nom de tête d'un `acl` gouverneur n'est pas un `nsubj` : il n'est pas
+  hérité. La v0.7 encadre ce rôle (les deux puces suivantes).
+- **Sujet hérité prudent (v0.7, § 3 septies).** Tout événement qui reçoit un rôle du sujet hérité donne la raison `passif_reduit_sujet_herite(Lemme)`, qui
+  rend la ligne `partielle`, dans `requetes_index` comme dans `definitions_index`, que l'événement ait ou non d'autres participants (« Andrew imprisoned
+  and maltreated by cannibals » reste `partielle` bien que « by » y donne un agent). La spécification dit « ne peut pas, à lui seul, faire passer une
+  ligne à `compilee` » : la raison est émise dès que le rôle hérité est donné, sans calculer le statut qu'aurait la ligne sans lui (garde, connexité du
+  graphe et divergence des langues peuvent chacune le faire dépendre du rôle hérité). En voix indécidable, aucun rôle n'est hérité : pas de raison.
+- **Pas d'héritage sous une négation (v0.7).** Le verbe coordonné ne reçoit aucun rôle du sujet hérité si un mot de la coordination (le verbe de tête,
+  ses conjoints à travers la chaîne, leurs `cc`) a un dépendant `advmod` « not » ou « never » (ou `Polarity=Neg`). Aucune raison propre : le rôle n'est
+  pas donné, et les autres compléments du verbe gardent leur lecture. Le **cas** du verbe (passif, attribut, voix indécidable) se décide comme avant :
+  sinon un objet redeviendrait patient, ce qui ajouterait un rôle.
 - **Objet direct sans sujet** (« crucified Christ », « branded person ») : participe antéposé ou épithète, l'objet est bien le patient (spécification,
   § 3 bis). La règle ne touche pas le verbe : lecture d'avant, « by » compris, et aucune raison, que les conditions soient établies ou non. « Sujet »
   s'entend d'un enfant `nsubj` du verbe (sous-relations comprises) ou, pour un `conj`, du sujet hérité.
@@ -922,7 +932,7 @@ Toutes valent pour les seules définitions anglaises, comme la règle elle-même
 
 ### 13.4 Les raisons et le statut
 
-`interpretation:raisons_passif_reduit/3` donne les raisons de chaque partie lue (scène et classe : la partie propre entière, segments écartés compris ; parties de gabarit des aspects) ; les trois raisons de R2, R3 et des obliques suivent les mêmes voies. Elles ne passent pas par la décision de statut de `compiler/3`
+`interpretation:raisons_passif_reduit/3` donne les raisons de chaque partie lue (scène et classe : la partie propre entière, segments écartés compris ; parties de gabarit des aspects) ; les raisons de R2, R3, des obliques et du sujet hérité suivent les mêmes voies. Elles ne passent pas par la décision de statut de `compiler/3`
 (sinon les détecteurs C6, C7, C10, C11 et les raisons de C1, C2 et C5 seraient écartés) : elles s'ajoutent après, à toute compilation qui a une requête ; une `compilee` devient `partielle`,
 les autres statuts restent (`requetes_iconclass:avec_lecture/6`). Même règle pour `definitions_index.pl` (`compilation:statut_avec_lecture/4`, appelée par `compiler_definitions.pl` pour les
 scènes).
@@ -938,8 +948,8 @@ Elle ne touche pas aux relations `advcl`, `xcomp`, `amod`, `ccomp`, ni à un par
 ### 13.6 Lignes françaises dont le statut change (C9), admises
 
 La raison C9 (`divergence_des_langues`) compare les deux langues : une ligne française peut changer de statut parce que sa jumelle anglaise est lue
-autrement. Le § 3 bis de la spécification n'admettait qu'un changement de raison à statut identique ; l'orchestrateur admet aussi ces deux
-changements de statut, conséquences de la lecture anglaise corrigée. Les requêtes françaises sont identiques avant et après.
+autrement. Adjudication écrite (spécification, § 3 septies) : un statut français qui change par `divergence_des_langues` seulement, la requête
+française restant identique, est admis ; chaque cas est listé ici.
 
 | notation (français) | statut | cause, sur la ligne anglaise |
 |---|---|---|
@@ -950,7 +960,13 @@ changements de statut, conséquences de la lecture anglaise corrigée. Les requ�
 
 - **R2 retire de vrais agents.** « wave caused by ship » et « machine driven by water » perdent leur agent : « ship » et « water » sont dans la liste
   fermée, qui reste inchangée. La perte est prudente : la raison `by_non_agentif` est émise et la ligne est `partielle`. Le participe épithète, sans
-  agent, redevient une propriété : l'événement disparaît.
+  agent, redevient une propriété : l'événement disparaît. R2 s'applique aussi à un « by » que l'analyseur avait déjà lu comme agent (`obl:agent`,
+  `Voice=Pass`) : adjudication de la v0.7 (§ 3 septies), inchangée.
+- **Portée de la négation sur les conjoints.** La négation d'un verbe n'est pas distribuée sur ses conjoints : « not meant or mentioned above » garde
+  une polarité positive sur « mention ». C'est un défaut antérieur à PR-1. La v0.7 ne le corrige pas : elle empêche seulement le conjoint de recevoir le
+  sujet hérité. Sans participant, il reste gardé par `evenement_sans_participant` dans `definitions_index` ; s'il a un participant propre (un agent
+  « by », un lieu), rien ne signale la négation. Seuls les `advmod` « not », « never » et `Polarity=Neg` sont reconnus (pas « nor », « neither », « no
+  longer »).
 - **R4 sans raison.** Un titre qui cède la place au nom propre est une correction de tête, non un rôle retiré : aucune raison n'est émise, et l'entité
   titre (ou le type « st », « saint ») disparaît.
 - **Locutions de forme.** Seuls les sept noms de la liste sont reconnus, introduits par « in » et suivis d'un « of » ; toute autre tournure de même

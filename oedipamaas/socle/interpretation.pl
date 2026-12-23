@@ -502,12 +502,17 @@ role_de(Ts, Ents, T, Role, E) :-
         jeton(Ts, S, H, N), entite_du_jeton(Ts, Ents, N, E),
         (   ( trait(T, 'Tense', 'Past') ; trait(T, 'Voice', 'Pass') ) -> Role = patient ; Role = agent ),
         \+ patient_retire(Ts, T, Role, N)
-    ;   passif_reduit_lu(Ts, T), \+ enfant(Ts, S, I, nsubj, _),              % PR-1 : le sujet hérité d'un conj
-        sujet_du_verbe(Ts, T, X), X = t(_, IX, _, _, _, _, _, RX, _, _),
-        role_syntaxique(Ts, T, RX, S, IX, Role),
-        \+ patient_retire(Ts, T, Role, X),
-        referent(Ts, Ents, X, E)
+    ;   role_herite(Ts, Ents, T, Role, E)                                    % PR-1 : le sujet hérité d'un conj
     ).
+
+% le rôle qui ne vient que du sujet hérité d'un verbe coordonné (§ 3 ter) ; aucun sous une négation de la coordination (§ 3 septies)
+role_herite(Ts, Ents, V, Role, E) :-
+    V = t(S, I, _, _, _, _, _, _, _, _),
+    passif_reduit_lu(Ts, V), \+ enfant(Ts, S, I, nsubj, _), \+ coordination_niee(Ts, V),
+    sujet_du_verbe(Ts, V, X), X = t(_, IX, _, _, _, _, _, RX, _, _),
+    role_syntaxique(Ts, V, RX, S, IX, Role),
+    \+ patient_retire(Ts, V, Role, X),
+    referent(Ts, Ents, X, E).
 
 role_syntaxique(Ts, V, nsubj, _, _, Role) :-
     ( ( passif_reduit_lu(Ts, V) ; complement_d_agent(Ts, V, _) ) -> Role = patient ; Role = agent ).
@@ -542,7 +547,7 @@ passif(Ts, V) :-
 % --- Le passif réduit des libellés Iconclass anglais (PR-1 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) ----
 
 % Les libellés anglais suivent la convention des titres : l'actif est au présent, le passif est un participe passé sans auxiliaire (« Samuel suckled by
-% Hannah »), que l'analyseur étiquette souvent comme un passé fini. Règle (spécification PR-1 v0.6, SHA-256 8c902873…1ac427, § 3) : un verbe V est un
+% Hannah »), que l'analyseur étiquette souvent comme un passé fini. Règle (spécification PR-1 v0.7, SHA-256 a6675d7a…9f61aa, § 3) : un verbe V est un
 % passif réduit si
 %   1. V porte Tense=Past, avec VerbForm=Fin ou VerbForm=Part ;
 %   2. V n'a aucun enfant aux, aux:pass ni cop ;
@@ -556,6 +561,8 @@ passif(Ts, V) :-
 %     active ni la passive ne sont affirmées (raison passif_reduit_voix_indeterminee).
 % Le sujet est un enfant nsubj de V (sous-relations comprises) ; un conj sans nsubj propre prend pour sujet celui du verbe qui le gouverne, quand ce verbe
 % satisfait la règle : ce sujet hérité décide du cas et reçoit le rôle que le sujet propre recevrait (patient ; aucun rôle quand la voix est indécidable).
+% § 3 septies (sujet hérité prudent) : un événement qui reçoit ainsi un rôle donne la raison passif_reduit_sujet_herite, qui rend la ligne partielle ;
+% sous une négation de la coordination (coordination_niee/2), le conjoint ne reçoit aucun rôle du sujet hérité.
 % Avec un objet et sans sujet (« crucified Christ », « branded person »), le participe est antéposé ou épithète et l'objet est bien le patient : la règle ne
 % touche pas V, sans raison (§ 3 bis). Quand une condition ne peut pas être établie (VerbForm absent sous Tense=Past ; relation dep, orphan ou
 % reparandum ; tête absente de la phrase), la lecture est celle d'avant et la raison passif_reduit_indetermine le dit. Une condition établie fausse
@@ -599,6 +606,27 @@ passif_reduit_jeton(Ts, V, Cas) :-
 
 cas_avec_objet(inconnu, _, _, indetermine).
 cas_avec_objet(vrai, Ts, V, Cas) :- ( complement_en_by(Ts, V) -> Cas = avec_attribut ; Cas = voix_indeterminee ).
+
+% § 3 septies : « not meant or mentioned above » : la portée d'une négation sur les conjoints n'est pas lue ; le verbe coordonné n'hérite alors pas
+% du sujet. La coordination est le verbe de tête, ses conjoints (à travers la chaîne) et leurs « cc » ; la négation est un dépendant advmod « not »,
+% « never » (ou Polarity=Neg). Le cas du verbe (sujet_du_verbe/3) n'est pas touché : aucun rôle ne s'ajoute à un objet.
+coordination_niee(Ts, V) :-
+    tete_de_coordination(Ts, V, Tete),
+    membre_de_coordination(Ts, Tete, M),
+    mot_de_coordination(Ts, M, t(S, I, _, _, _, _, _, _, _, _)),
+    enfant(Ts, S, I, advmod, N),
+    negation_de_coordination(N), !.
+tete_de_coordination(Ts, V, Tete) :-
+    V = t(S, _, _, _, _, _, H, R, _, _),
+    (   rel_de_base(R, conj), jeton(Ts, S, H, P) -> tete_de_coordination(Ts, P, Tete) ; Tete = V ).
+membre_de_coordination(_, Tete, Tete).
+membre_de_coordination(Ts, t(S, I, _, _, _, _, _, _, _, _), M) :-
+    enfant(Ts, S, I, conj, C), membre_de_coordination(Ts, C, M).
+mot_de_coordination(_, M, M).
+mot_de_coordination(Ts, t(S, I, _, _, _, _, _, _, _, _), C) :- enfant(Ts, S, I, cc, C).
+negation_de_coordination(N) :-
+    N = t(_, _, _, L, _, _, _, _, _, _),
+    ( memberchk(L, [not, never]) -> true ; trait(N, 'Polarity', 'Neg') ).
 
 % R1 : la forme est le lemme (elle peut être un présent) ; un lemme en « ed » n'est pas ambigu
 forme_ambigue(t(_, _, Fo, L, _, _, _, _, _, _)) :- downcase_atom(Fo, L), \+ sub_atom(L, _, 2, 0, ed).
@@ -785,7 +813,7 @@ passifs_reduits(Langue, Phrases, Liste) :-
     ).
 
 % raisons_passif_reduit(+Langue, +Phrases, -Raisons) : les raisons de compilation d'une définition (d'une partie lue). Un passif réduit sans objet est
-% lu : il ne donne de raison que si R2, R3 ou les rôles obliques lui retirent quelque chose. Les rôles se calculent sous les options de lecture d'un
+% lu : il ne donne de raison que si R2, R3 ou les rôles obliques lui retirent quelque chose, ou s'il reçoit un rôle d'un sujet hérité (§ 3 septies). Les rôles se calculent sous les options de lecture d'un
 % libellé (b_setval, défait par le retour arrière de findall)
 raisons_passif_reduit(Langue, Phrases, Raisons) :-
     must_be(oneof([en, fr]), Langue),
@@ -806,6 +834,10 @@ raison_du_verbe(Cas, Ts, _, V, L, by_non_agentif(L)) :- Cas \== indetermine, onc
 raison_du_verbe(Cas, Ts, _, V, L, passif_reduit_patient_ambigu(L)) :-
     memberchk(Cas, [passif, avec_attribut]),
     once(( tete_patient(Ts, V, X), tete_effective(Ts, X, Tete), patient_ambigu(Ts, Tete) )).
+% § 3 septies : un événement qui reçoit un rôle du seul sujet hérité garde la ligne partielle
+raison_du_verbe(Cas, Ts, Ents, V, L, passif_reduit_sujet_herite(L)) :-
+    memberchk(Cas, [passif, avec_attribut]), once(evenement_jeton(Ts, V)),
+    once(role_herite(Ts, Ents, V, _, _)).
 % un oblique non lu (rôles obliques) d'un événement : la raison accompagne le motif, qu'il ait ou non une entité à qui donner un rôle
 raison_du_verbe(Cas, Ts, Ents, V, L, oblique_non_lu(L, Prep)) :-
     Cas \== indetermine, once(evenement_jeton(Ts, V)),

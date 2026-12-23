@@ -3,7 +3,7 @@
     analyseur) qui vérifient les conditions 1 à 4 de la règle, les quatre cas (passif, avec_attribut, voix_indeterminee, indetermine), le signal (l'option
     libelle_iconclass : jamais un texte, jamais le français), les raisons et la règle de statut. Spécification v0.5 : R1 (forme ambiguë), R2 (« by » de
     manière), R3 (patient ambigu), R4 (titre en tête) et les rôles obliques (groupe passif_reduit_v05). Spécification v0.6 : la liste fermée des locutions de
-    forme (groupe passif_reduit_v06).
+    forme (groupe passif_reduit_v06). Spécification v0.7 (§ 3 septies) : le sujet hérité prudent et la négation de la coordination (groupe passif_reduit_v07).
 
     GROUPES
       lecture      les rôles lus par interpreter/7 avec et sans l'option libelle_iconclass.
@@ -11,7 +11,8 @@
       raisons      raisons_passif_reduit/3 et la requête du compilateur : la langue, l'absence de doublon.
       statut       la règle « compilee -> partielle, les autres inchangés » (compilation:statut_avec_lecture/4 et requetes_iconclass:avec_lecture/6).
       v05          R1 à R4, les rôles obliques, leurs raisons et la non-fuite vers la lecture des textes.
-      v06          la liste fermée des locutions de forme : chacun de ses noms, et un nom hors de la liste.  */
+      v06          la liste fermée des locutions de forme : chacun de ses noms, et un nom hors de la liste.
+      v07          la raison passif_reduit_sujet_herite et l'absence d'héritage sous une négation.  */
 :- use_module('../../oedipamaas/socle/interpretation', []).
 :- use_module('../../oedipamaas/socle/compilation', []).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
@@ -306,7 +307,8 @@ raisons(Cle, Rs) :-
 test(avec_attribut, Rs == [passif_reduit_avec_attribut(anoint)]) :- raisons(oint, Rs).
 test(voix_indeterminee, Rs == [passif_reduit_voix_indeterminee(consecrate)]) :- raisons(sans_by, Rs).
 test(voix_indeterminee_heritee, Rs == [passif_reduit_voix_indeterminee(crown)]) :- raisons(herite, Rs).
-test(avec_attribut_herite, Rs == [passif_reduit_avec_attribut(crown)]) :- raisons(herite_by, Rs).
+% § 3 septies (v0.7) : le patient de « crowned » ne vient que du sujet hérité ; la raison s'ajoute à celle de l'attribut
+test(avec_attribut_herite, Rs == [passif_reduit_avec_attribut(crown), passif_reduit_sujet_herite(crown)]) :- raisons(herite_by, Rs).
 test(passif_lu_sans_raison, Rs == []) :- raisons(allaite, Rs).
 test(indetermine, Rs == [passif_reduit_indetermine(suckle)]) :- raisons(sans_forme, Rs).
 test(sans_doublon, Rs == [passif_reduit_avec_attribut(anoint)]) :-
@@ -560,3 +562,106 @@ test(texte_inchange) :-
     lecture_locution(likeness, [], Rs), assertion(memberchk(lieu-likeness, Rs)).
 
 :- end_tests(passif_reduit_v06).
+
+% --- Spécification v0.7 : sujet hérité prudent, pas d'héritage sous une négation --------------------------------------
+% « Samuel fed and suckled » : coordination(Variante, Mots) ; la variante place (ou non) une négation
+
+adv(I, F, L, T, H, m(I, F, L, 'PART', T, H, advmod)).
+
+% sans négation : « suckled » hérite « Samuel »
+ex(h_sans, [ A, B, C, D ]) :-
+    pn(1, 'Samuel', 2, nsubj, A), v(2, fed, feed, 0, root, B), m(3, and, and, 'CCONJ', [], 4, cc) = C, v(4, suckled, suckle, 2, conj, D).
+% « not » sur le gouverneur
+ex(h_neg_tete, [ A, N, B, C, D ]) :-
+    pn(1, 'Samuel', 3, nsubj, A), adv(2, not, not, [], 3, N), v(3, fed, feed, 0, root, B),
+    m(4, and, and, 'CCONJ', [], 5, cc) = C, v(5, suckled, suckle, 3, conj, D).
+% « never » sur le gouverneur
+ex(h_never, [ A, N, B, C, D ]) :-
+    pn(1, 'Samuel', 3, nsubj, A), adv(2, never, never, [], 3, N), v(3, fed, feed, 0, root, B),
+    m(4, and, and, 'CCONJ', [], 5, cc) = C, v(5, suckled, suckle, 3, conj, D).
+% « n't » : lemme autre, trait Polarity=Neg
+ex(h_neg_trait, [ A, N, B, C, D ]) :-
+    pn(1, 'Samuel', 3, nsubj, A), adv(2, 'n\'t', 'n\'t', ['Polarity'='Neg'], 3, N), v(3, fed, feed, 0, root, B),
+    m(4, and, and, 'CCONJ', [], 5, cc) = C, v(5, suckled, suckle, 3, conj, D).
+% « not » sur le conjoint
+ex(h_neg_conj, [ A, B, C, N, D ]) :-
+    pn(1, 'Samuel', 2, nsubj, A), v(2, fed, feed, 0, root, B), m(3, and, and, 'CCONJ', [], 5, cc) = C,
+    adv(4, not, not, [], 5, N), v(5, suckled, suckle, 2, conj, D).
+% « not » rattaché à la conjonction « cc »
+ex(h_neg_cc, [ A, B, C, N, D ]) :-
+    pn(1, 'Samuel', 2, nsubj, A), v(2, fed, feed, 0, root, B), m(3, but, but, 'CCONJ', [], 5, cc) = C,
+    adv(4, not, not, [], 3, N), v(5, suckled, suckle, 2, conj, D).
+% « not » sur un autre conjoint de la coordination
+ex(h_neg_frere, [ A, B, N, C, D ]) :-
+    pn(1, 'Samuel', 2, nsubj, A), v(2, fed, feed, 0, root, B), adv(3, not, not, [], 4, N), v(4, mocked, mock, 2, conj, C),
+    v(5, suckled, suckle, 2, conj, D).
+% « not » en tête d'une chaîne de conj
+ex(h_neg_chaine, [ A, N, B, C, D ]) :-
+    pn(1, 'Samuel', 3, nsubj, A), adv(2, not, not, [], 3, N), v(3, fed, feed, 0, root, B), v(4, mocked, mock, 3, conj, C),
+    v(5, suckled, suckle, 4, conj, D).
+% sous négation, « by » reste l'agent du conjoint
+ex(h_neg_by, [ A, N, B, C, D, E, F ]) :-
+    pn(1, 'Samuel', 3, nsubj, A), adv(2, not, not, [], 3, N), v(3, fed, feed, 0, root, B),
+    m(4, and, and, 'CCONJ', [], 5, cc) = C, v(5, suckled, suckle, 3, conj, D), prep(6, by, 7, E), pn(7, 'Hannah', 5, obl, F).
+% sous négation, avec objet : la voix reste indécidable, l'objet ne reçoit aucun rôle (rien n'est ajouté)
+ex(h_neg_objet, [ A, N, B, C, D, E ]) :-
+    pn(1, 'Samuel', 3, nsubj, A), adv(2, not, not, [], 3, N), v(3, mocked, mock, 0, root, B),
+    m(4, and, and, 'CCONJ', [], 5, cc) = C, v(5, crowned, crown, 3, conj, D), nc(6, king, king, 5, obj, E).
+% une négation hors de la coordination (sur un nom) ne bloque pas l'héritage
+ex(h_neg_hors, [ A, B, C, D, E, F ]) :-
+    pn(1, 'Samuel', 2, nsubj, A), v(2, fed, feed, 0, root, B), m(3, and, and, 'CCONJ', [], 4, cc) = C, v(4, suckled, suckle, 2, conj, D),
+    adv(5, not, not, [], 6, E), nc(6, milk, milk, 4, obl, F).
+
+:- begin_tests(passif_reduit_v07).
+
+lus(Cle, Rs) :- libelle(O), roles(Cle, en, O, Rs).
+avant(Cle, Rs) :- roles(Cle, en, [], Rs).
+raisons5(Cle, Rs) :- ex(Cle, Ms), phrase_de(Ms, Ph, _), interpretation:raisons_passif_reduit(en, Ph, Rs).
+raisons(Cle, Rs) :- raisons5(Cle, Rs).
+
+test(heritage_avec_raison) :-
+    lus(h_sans, Rs), assertion(Rs == [feed-patient-'Samuel', suckle-patient-'Samuel']),
+    raisons5(h_sans, R), assertion(R == [passif_reduit_sujet_herite(suckle)]).
+% le sujet propre ne donne pas la raison
+test(sujet_propre_sans_raison) :- raisons(allaite, R), assertion(R == []).
+% voix indécidable : aucun rôle hérité, donc pas de raison d'héritage
+test(voix_indeterminee_sans_raison) :-
+    raisons(herite, R), assertion(R == [passif_reduit_voix_indeterminee(crown)]).
+test(heritage_en_chaine) :-
+    raisons(coordonnes, R), assertion(R == [passif_reduit_sujet_herite(suckle)]).
+
+test(negation_pas_d_heritage,
+     [forall(member(Cle, [h_neg_tete, h_never, h_neg_trait, h_neg_conj, h_neg_cc]))]) :-
+    lus(Cle, Rs), assertion(\+ member(suckle-_-_, Rs)), assertion(memberchk(feed-patient-'Samuel', Rs)),
+    raisons5(Cle, R), assertion(R == []).
+test(negation_d_un_autre_conjoint) :-
+    lus(h_neg_frere, Rs), assertion(Rs == [feed-patient-'Samuel']),
+    raisons5(h_neg_frere, R), assertion(R == []).
+test(negation_en_tete_de_chaine) :-
+    lus(h_neg_chaine, Rs), assertion(Rs == [feed-patient-'Samuel']),
+    raisons5(h_neg_chaine, R), assertion(R == []).
+test(negation_agent_garde) :-
+    lus(h_neg_by, Rs), assertion(Rs == [feed-patient-'Samuel', suckle-agent-'Hannah']),
+    raisons5(h_neg_by, R), assertion(R == []).
+test(negation_avec_objet_rien_ajoute) :-
+    cas(h_neg_objet, C), assertion(C == [mocked-passif, crowned-voix_indeterminee]),
+    lus(h_neg_objet, Rs), assertion(Rs == [mock-patient-'Samuel']),
+    raisons5(h_neg_objet, R), assertion(R == [passif_reduit_voix_indeterminee(crown)]).
+test(negation_hors_coordination) :-
+    lus(h_neg_hors, Rs), assertion(memberchk(suckle-patient-'Samuel', Rs)),
+    raisons5(h_neg_hors, R), assertion(R == [passif_reduit_sujet_herite(suckle)]).
+% sans l'option, rien ne change
+test(texte_inchange) :-
+    avant(h_neg_tete, Rs), avant(h_sans, Ra), assertion(\+ member(suckle-_-'Samuel', Rs)), assertion(\+ member(suckle-_-'Samuel', Ra)).
+
+% la raison rend partielle : requetes_index (avec_lecture/6) et definitions_index (statut_avec_lecture/4)
+test(raison_de_lecture_partielle) :-
+    R = passif_reduit_sujet_herite(suckle),
+    assertion(requetes_iconclass:est_de_lecture(R)),
+    requetes_iconclass:avec_lecture([R], requete, compilee, [], S1, Rs1), assertion(S1-Rs1 == partielle-[R]),
+    compilation:statut_avec_lecture([R], compilee-[], S2, Rs2), assertion(S2-Rs2 == partielle-[R]).
+
+test(raisons_determinees, N == 1) :-
+    ex(h_sans, Ms), phrase_de(Ms, Ph, _), findall(R, interpretation:raisons_passif_reduit(en, Ph, R), Ls), length(Ls, N).
+
+:- end_tests(passif_reduit_v07).

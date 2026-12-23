@@ -214,6 +214,7 @@ est_de_lecture(passif_reduit_avec_attribut(_)).
 est_de_lecture(passif_reduit_voix_indeterminee(_)).
 est_de_lecture(passif_reduit_indetermine(_)).
 est_de_lecture(passif_reduit_patient_ambigu(_)).
+est_de_lecture(passif_reduit_sujet_herite(_)).
 est_de_lecture(by_non_agentif(_)).
 est_de_lecture(oblique_non_lu(_, _)).
 avec_lecture([], _, S, Rs, S, Rs) :- !.
