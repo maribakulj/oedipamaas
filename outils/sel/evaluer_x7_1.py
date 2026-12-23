@@ -12,6 +12,7 @@ aucun gain et les intervalles sont descriptifs.
 Sous-commandes :
   reference        étiquettes finales et vérifications du § 3 -> reference_dev.tsv
   feuilles-typage  feuilles de typage à l'aveugle du § 5 et leur clé séparée
+  typage-final     fusion des deux typages et de la décision d'arbitrage (§ 5), accord brut et kappa de Cohen
   mesurer          mesures du § 4, typage des erreurs -> resultats.json, RESULTATS_X7_1.md
 """
 
@@ -38,27 +39,39 @@ TYPES_E = ("E1", "E2", "E3")
 CATEGORIES = {"nom": "n", "verbe": "v", "adjectif": "a"}  # feuilles -> colonne cat de classements.tsv (§ 2)
 CLASSES = ("1", "2-3", "4-9", "10+")
 
-COLONNES_ANNOTATION = ("occurrence", "sens", "lemme", "categorie", "etiquette_A_P_N_I")
-COLONNES_STABLES = ("texte", "forme", "lemme", "categorie", "rang_affichage",
+# § 5 : les libellés du sens (lemmes_en, lemmes_fr) sont montrés au typage ; ils sont donc exigés des annotations.
+COLONNES_ANNOTATION = ("occurrence", "sens", "lemme", "categorie", "lemmes_en", "lemmes_fr", "etiquette_A_P_N_I")
+COLONNES_STABLES = ("texte", "forme", "lemme", "categorie", "rang_affichage", "lemmes_en", "lemmes_fr",
                     "glose_wordnet_ou_libelle", "definitions_wiktionnaire_entrees_liees")
 COLONNES_REFERENCE = (
-    "campagne", "langue", "occurrence", "sens", "categorie", "lemme", "forme", "texte",
+    "campagne", "langue", "occurrence", "sens", "categorie", "lemme", "forme", "texte", "lemmes_en", "lemmes_fr",
     "glose_wordnet_ou_libelle", "definitions_wiktionnaire_entrees_liees",
     "etiquette_1", "etiquette_2", "etiquette_finale", "origine", "marque_m", "exclue_x", "nb_sens", "classe",
 )
+# Format produit par l'outil de classement Prolog (§ 2, § 6).
 COLONNES_CLASSEMENTS = (
-    "occurrence", "sens", "langue", "cat", "lemme", "noeud_k", "L", "cle_b2", "rang_b2", "rang_b3",
-    "tete_b2", "tete_b3", "groupe_tete_b2", "taille_groupe_tete_b2",
+    "occurrence", "sens", "langue", "cat", "lemme", "noeud_k", "fondement", "cle_b2",
+    "rang_b2", "rang_b2f", "rang_b3", "tete_b2", "tete_b2f", "tete_b3", "groupe_tete_b2", "taille_groupe_tete_b2",
 )
+POLITIQUES_ORDRE = ("b2", "b2f", "b3")  # § 2 : ordres totaux lus dans classements.tsv
 COLONNES_FEUILLE_TYPAGE = (
-    "identifiant", "texte", "lemme", "categorie", "glose_wordnet_ou_libelle",
+    "identifiant", "texte", "lemme", "categorie", "lemmes_en", "lemmes_fr", "glose_wordnet_ou_libelle",
     "definitions_wiktionnaire_entrees_liees", "etiquette_finale", "etiquette_E1_E2_E3", "justification",
 )
-COLONNES_CLE_TYPAGE = ("identifiant", "occurrence", "sens", "en_tete_b2", "en_tete_b3", "controle")
+# § 5 : ce que les deux annotateurs de typage ont vu doit être identique.
+COLONNES_STABLES_TYPAGE = COLONNES_FEUILLE_TYPAGE[1:-2]
+COLONNES_CLE_TYPAGE = ("identifiant", "langue", "occurrence", "sens", "en_tete_b2", "en_tete_b3", "controle")
+COLONNES_TYPAGE_FINAL = ("identifiant", "langue", "typage_1", "typage_2", "typage_final", "origine")
+# § 2 : raison pour laquelle B1 n'est pas calculée.
+NOTE_B1 = ("B1 (premier sens) n'est pas calculée : en anglais, la clé de B2 est déjà le numéro de sens WordNet du mot "
+           "lui-même, B1 et B2 coïncident par définition (§ 2) ; en français, l'étude ne la définit que par le rang "
+           "du synset dans K, on ne la calcule pas non plus.")
 
 LIMITES = (
     "Données de développement : aucun gain n'est mesuré ; les intervalles sont descriptifs (§ 1, § 4).",
     "Le classement est projeté sur l'occurrence : les interactions entre atomes d'une preuve sont ignorées (§ 2).",
+    "La clé primaire L du noyau n'est pas simulée : le diagnostic porte sur la clé de la politique à L égal ; "
+    "B2-f (fondement d'abord) est une indication, pas l'ordre du noyau (§ 2).",
     "Les jugements sont des jugements de modèle, sans validation humaine (statut du document).",
     "Le recoupement des textes avec la qualification n'est pas vérifié (statut du document, SEL.Q4).",
 )
@@ -114,6 +127,10 @@ def ecrire_tsv(chemin, colonnes, lignes):
 
 def empreinte(chemin):
     return hashlib.sha256(Path(chemin).read_bytes()).hexdigest()
+
+
+def ecrire_sommes(dossier, noms):
+    ecrire_texte(dossier / "SHA256SUMS", "".join(f"{empreinte(dossier / nom)}  {nom}\n" for nom in noms))
 
 
 def rang_hache(*morceaux):
@@ -238,7 +255,7 @@ def construire_campagne(dossier_annotations, dossier_arbitrage):
             lignes_reference.append({
                 "campagne": campagne, "langue": langue_de[occurrence], "occurrence": occurrence, "sens": cle[1],
                 "categorie": base["categorie"], "lemme": base["lemme"], "forme": base.get("forme", ""),
-                "texte": base.get("texte", ""),
+                "texte": base.get("texte", ""), "lemmes_en": base["lemmes_en"], "lemmes_fr": base["lemmes_fr"],
                 "glose_wordnet_ou_libelle": base.get("glose_wordnet_ou_libelle", ""),
                 "definitions_wiktionnaire_entrees_liees": base.get("definitions_wiktionnaire_entrees_liees", ""),
                 "etiquette_1": base["etiquette_A_P_N_I"], "etiquette_2": a2[cle]["etiquette_A_P_N_I"],
@@ -297,8 +314,7 @@ def cmd_reference(args):
         "entrees_sha256": {str(chemin): empreinte(chemin) for chemin in entrees},
     }
     ecrire_texte(sortie / "rapport_reference.json", json.dumps(rapport, ensure_ascii=False, indent=2) + "\n")
-    ecrire_texte(sortie / "SHA256SUMS", "".join(
-        f"{empreinte(sortie / nom)}  {nom}\n" for nom in ("rapport_reference.json", "reference_dev.tsv")))
+    ecrire_sommes(sortie, ("rapport_reference.json", "reference_dev.tsv"))
     print(json.dumps({"total": total, "par_langue": par_langue}, ensure_ascii=False, indent=2))
 
 
@@ -329,16 +345,20 @@ def entier(valeur, quoi):
     return int(valeur)
 
 
-def drapeau(valeur, quoi):
-    if valeur in ("1", "oui", "true"):
-        return True
-    if valeur in ("0", "non", "false"):
-        return False
-    raise Erreur(f"booléen (1/0, oui/non, true/false) attendu pour {quoi}, lu « {valeur} »")
+def booleen_01(valeur, quoi):
+    if valeur not in ("0", "1"):
+        raise Erreur(f"0 ou 1 attendu pour {quoi}, lu « {valeur} »")
+    return int(valeur)
+
+
+def oui_non(valeur, quoi):
+    if valeur not in ("oui", "non"):
+        raise Erreur(f"oui ou non attendu pour {quoi}, lu « {valeur} »")
+    return valeur == "oui"
 
 
 def charger_classements(chemin, reference):
-    """classements.tsv (§ 6), contrôlé contre la référence et contre l'ordre (L, ...) du § 2."""
+    """classements.tsv (§ 6), contrôlé contre la référence et contre les ordres définis au § 2."""
     par_occurrence = OrderedDict()
     for ligne in lire_tsv(chemin, COLONNES_CLASSEMENTS):
         occurrence, sens = ligne["occurrence"], ligne["sens"]
@@ -367,35 +387,50 @@ def charger_classements(chemin, reference):
             if ligne["cat"] != CATEGORIES.get(ref["categorie"], ref["categorie"]):
                 raise Erreur(f"{chemin} : catégorie différente de la référence {ou}")
             classes[sens] = {
-                "L": entier(ligne["L"], f"L {ou}"), "cle_b2": ligne["cle_b2"],
-                "rang_b2": entier(ligne["rang_b2"], f"rang_b2 {ou}"),
-                "rang_b3": entier(ligne["rang_b3"], f"rang_b3 {ou}"),
-                "rang_b1": entier(ligne["rang_b1"], f"rang_b1 {ou}") if ligne.get("rang_b1") else None,
-                "tete_b2": drapeau(ligne["tete_b2"], f"tete_b2 {ou}"),
-                "tete_b3": drapeau(ligne["tete_b3"], f"tete_b3 {ou}"),
-                "groupe": drapeau(ligne["groupe_tete_b2"], f"groupe_tete_b2 {ou}"),
+                "noeud": ligne["noeud_k"], "cle_b2": ligne["cle_b2"],
+                "fondement": booleen_01(ligne["fondement"], f"fondement {ou}"),
+                "groupe": oui_non(ligne["groupe_tete_b2"], f"groupe_tete_b2 {ou}"),
                 "taille": ligne["taille_groupe_tete_b2"],
-                "occurrence_source": ligne.get("occurrence_source", ""),
             }
-        n = len(classes)
-        for politique in ("b2", "b3"):
-            ordre = sorted(classes.values(), key=lambda c: c["rang_" + politique])
-            if [c["rang_" + politique] for c in ordre] != list(range(1, n + 1)):
-                raise Erreur(f"{chemin} : rang_{politique} n'est pas un ordre total 1..{n} pour {occurrence}")
-            # § 2 : L est la clé primaire de B2 et de B3.
-            if [c["L"] for c in ordre] != sorted(c["L"] for c in ordre):
-                raise Erreur(f"{chemin} : rang_{politique} ne respecte pas la clé primaire L pour {occurrence}")
-            if any(c["tete_" + politique] != (c["rang_" + politique] == 1) for c in classes.values()):
-                raise Erreur(f"{chemin} : tete_{politique} incohérent avec rang_{politique} pour {occurrence}")
-        # § 2 : le groupe de tête de B2 est l'ensemble des ex æquo (même L, même clé) du sens de rang 1.
-        tete = next(c for c in classes.values() if c["rang_b2"] == 1)
-        attendus = {s for s, c in classes.items() if (c["L"], c["cle_b2"]) == (tete["L"], tete["cle_b2"])}
-        if attendus != {s for s, c in classes.items() if c["groupe"]}:
-            raise Erreur(f"{chemin} : groupe_tete_b2 incohérent avec (L, cle_b2) pour {occurrence}")
-        if any(entier(classes[s]["taille"], f"taille_groupe_tete_b2 {occurrence}") != len(attendus) for s in attendus):
-            raise Erreur(f"{chemin} : taille_groupe_tete_b2 incohérente pour {occurrence}")
+            for politique in POLITIQUES_ORDRE:
+                classes[sens]["rang_" + politique] = entier(ligne["rang_" + politique], f"rang_{politique} {ou}")
+                classes[sens]["tete_" + politique] = oui_non(ligne["tete_" + politique], f"tete_{politique} {ou}")
+        verifier_ordres(chemin, occurrence, classes)
         resultat[occurrence] = classes
     return resultat
+
+
+def verifier_ordres(chemin, occurrence, classes):
+    """§ 2 : B2 = (clé, nœud), B2-f = (fondement, clé, nœud), B3 = nœud ; on vérifie ce que ces définitions imposent.
+
+    L'ordre standard des termes Prolog n'est pas recalculé : B3 en tient lieu, et la clé reste un texte opaque.
+    """
+    n = len(classes)
+    ordres = {}
+    for politique in POLITIQUES_ORDRE:
+        ordre = sorted(classes.values(), key=lambda c: c["rang_" + politique])
+        if [c["rang_" + politique] for c in ordre] != list(range(1, n + 1)):
+            raise Erreur(f"{chemin} : rang_{politique} n'est pas un ordre total 1..{n} pour {occurrence}")
+        if any(c["tete_" + politique] != (c["rang_" + politique] == 1) for c in classes.values()):
+            raise Erreur(f"{chemin} : tete_{politique} incohérent avec rang_{politique} pour {occurrence}")
+        ordres[politique] = ordre
+    b2 = ordres["b2"]
+    # Les sens de même clé sont contigus dans B2, et départagés par l'ordre du nœud (celui de B3).
+    blocs = [c["cle_b2"] for i, c in enumerate(b2) if i == 0 or c["cle_b2"] != b2[i - 1]["cle_b2"]]
+    if len(blocs) != len(set(blocs)):
+        raise Erreur(f"{chemin} : rang_b2 sépare des sens de même cle_b2 pour {occurrence}")
+    for a, b in zip(b2, b2[1:]):
+        if a["cle_b2"] == b["cle_b2"] and a["noeud"] != b["noeud"] and a["rang_b3"] > b["rang_b3"]:
+            raise Erreur(f"{chemin} : ex æquo de B2 non départagés dans l'ordre du nœud pour {occurrence}")
+    # B2-f est B2 précédé du fondement : tri stable de B2 par fondement.
+    if [c["rang_b2"] for c in ordres["b2f"]] != [c["rang_b2"] for c in sorted(b2, key=lambda c: c["fondement"])]:
+        raise Erreur(f"{chemin} : rang_b2f n'est pas l'ordre (fondement, clé, nœud) pour {occurrence}")
+    # § 2 : le groupe de tête de B2 est l'ensemble des ex æquo (même clé) du sens de rang 1.
+    attendus = {s for s, c in classes.items() if c["cle_b2"] == b2[0]["cle_b2"]}
+    if attendus != {s for s, c in classes.items() if c["groupe"]}:
+        raise Erreur(f"{chemin} : groupe_tete_b2 incohérent avec cle_b2 pour {occurrence}")
+    if any(entier(classes[s]["taille"], f"taille_groupe_tete_b2 {occurrence}") != len(attendus) for s in attendus):
+        raise Erreur(f"{chemin} : taille_groupe_tete_b2 incohérente pour {occurrence}")
 
 
 def tete(classes, politique):
@@ -422,7 +457,7 @@ def choisir_couples_a_typer(reference, classements):
         for sens, etiquette in etiquettes.items():
             if etiquette != "N":
                 continue
-            couple = {"occurrence": occurrence, "sens": sens,
+            couple = {"langue": ref["langue"], "occurrence": occurrence, "sens": sens,
                       "en_tete_b2": "oui" if sens == tetes["b2"] else "non",
                       "en_tete_b3": "oui" if sens == tetes["b3"] else "non",
                       "controle": "non"}
@@ -459,7 +494,8 @@ def cmd_feuilles_typage(args):
                 sans_description += 1
             feuille.append({
                 "identifiant": identifiant, "texte": ligne["texte"], "lemme": ligne["lemme"],
-                "categorie": ligne["categorie"], "glose_wordnet_ou_libelle": glose,
+                "categorie": ligne["categorie"], "lemmes_en": ligne["lemmes_en"], "lemmes_fr": ligne["lemmes_fr"],
+                "glose_wordnet_ou_libelle": glose,
                 "definitions_wiktionnaire_entrees_liees": definitions,
                 "etiquette_finale": ligne["etiquette_finale"], "etiquette_E1_E2_E3": "", "justification": "",
             })
@@ -473,37 +509,117 @@ def cmd_feuilles_typage(args):
         }
     ecrire_tsv(sortie / "cle" / "typage_cle.tsv", COLONNES_CLE_TYPAGE, cle)
     noms = [f"feuilles/typage_{langue}.tsv" for langue in LANGUES] + ["cle/typage_cle.tsv"]
-    ecrire_texte(sortie / "SHA256SUMS", "".join(f"{empreinte(sortie / nom)}  {nom}\n" for nom in noms))
+    ecrire_sommes(sortie, noms)
     print(json.dumps({"graine": GRAINE, "feuilles": resume}, ensure_ascii=False, indent=2))
+
+
+# --------------------------------------------------------------------------- typage-final (§ 5, règle du § 3)
+
+def lire_cle(chemin):
+    cle = OrderedDict()
+    for ligne in lire_tsv(chemin, COLONNES_CLE_TYPAGE):
+        identifiant = ligne["identifiant"]
+        if identifiant in cle:
+            raise Erreur(f"{chemin} : identifiant en double {identifiant}")
+        if ligne["langue"] not in LANGUES:
+            raise Erreur(f"{chemin} : langue inconnue « {ligne['langue']} »")
+        cle[identifiant] = ligne
+    return cle
+
+
+def lire_typage_annotateur(chemins, cle):
+    """Feuilles de typage remplies d'un annotateur : elles couvrent exactement les identifiants de la clé."""
+    lignes = {}
+    for chemin in chemins:
+        for ligne in lire_tsv(chemin, COLONNES_FEUILLE_TYPAGE):
+            identifiant = ligne["identifiant"]
+            if identifiant not in cle:
+                raise Erreur(f"{chemin} : identifiant absent de la clé : {identifiant}")
+            if identifiant in lignes:
+                raise Erreur(f"{chemin} : typage en double pour {identifiant}")
+            if ligne["etiquette_E1_E2_E3"] not in TYPES_E:  # § 5 : E1, E2 ou E3
+                raise Erreur(f"{chemin} : typage inadmis « {ligne['etiquette_E1_E2_E3']} » pour {identifiant}")
+            if not ligne["justification"].strip():  # § 5 : « avec une justification d'une ligne »
+                raise Erreur(f"{chemin} : justification absente pour {identifiant}")
+            lignes[identifiant] = ligne
+    manquants = [i for i in cle if i not in lignes]
+    if manquants:
+        raise Erreur(f"{', '.join(map(str, chemins))} : {len(manquants)} couples sans typage, ex. {manquants[:5]}")
+    return lignes
+
+
+def kappa_cohen(paires):
+    """§ 5 : accord brut et kappa de Cohen ; kappa indéfini (None) si l'accord attendu vaut 1."""
+    n = len(paires)
+    observe = Fraction(sum(1 for a, b in paires if a == b), n)
+    attendu = sum((Fraction(sum(1 for a, _ in paires if a == t), n) * Fraction(sum(1 for _, b in paires if b == t), n)
+                   for t in TYPES_E), Fraction(0))
+    kappa = None if attendu == 1 else (observe - attendu) / (1 - attendu)
+    return {
+        "couples": n, "accords": int(observe * n),
+        "accord_brut": float(observe), "accord_brut_exact": f"{observe.numerator}/{observe.denominator}",
+        "kappa": None if kappa is None else float(kappa),
+        "kappa_exact": None if kappa is None else f"{kappa.numerator}/{kappa.denominator}",
+    }
+
+
+def cmd_typage_final(args):
+    cle = lire_cle(args.cle)
+    a1 = lire_typage_annotateur(args.annotateur_1, cle)
+    a2 = lire_typage_annotateur(args.annotateur_2, cle)
+    for identifiant in cle:
+        for colonne in COLONNES_STABLES_TYPAGE:
+            if a1[identifiant][colonne] != a2[identifiant][colonne]:
+                raise Erreur(f"colonne « {colonne} » différente entre annotateurs pour {identifiant}")
+
+    decisions = {}
+    for ligne in lire_tsv(args.decision, ("identifiant", "etiquette_finale")):
+        identifiant = ligne["identifiant"]
+        if identifiant not in cle:
+            raise Erreur(f"{args.decision} : décision sur un identifiant absent de la clé : {identifiant}")
+        if identifiant in decisions:
+            raise Erreur(f"{args.decision} : décision en double pour {identifiant}")
+        if ligne["etiquette_finale"] not in TYPES_E:
+            raise Erreur(f"{args.decision} : décision inadmise « {ligne['etiquette_finale']} » pour {identifiant}")
+        decisions[identifiant] = ligne["etiquette_finale"]
+
+    # § 3, repris au § 5 : accord, sinon décision ; chaque désaccord est décidé, chaque décision porte sur un désaccord.
+    typages = {i: (a1[i]["etiquette_E1_E2_E3"], a2[i]["etiquette_E1_E2_E3"]) for i in cle}
+    sans_decision = [i for i, (x, y) in typages.items() if x != y and i not in decisions]
+    if sans_decision:
+        raise Erreur(f"{len(sans_decision)} désaccords sans décision de phase 2, ex. {sans_decision[:5]}")
+    sans_desaccord = [i for i in decisions if typages[i][0] == typages[i][1]]
+    if sans_desaccord:
+        raise Erreur(f"{len(sans_desaccord)} décisions sans désaccord, ex. {sans_desaccord[:5]}")
+
+    lignes = [{"identifiant": i, "langue": cle[i]["langue"], "typage_1": x, "typage_2": y,
+               "typage_final": decisions.get(i, x), "origine": "arbitrage" if i in decisions else "accord"}
+              for i, (x, y) in typages.items()]
+    par_langue = {}
+    for langue in LANGUES:
+        paires = [typages[i] for i in cle if cle[i]["langue"] == langue]
+        par_langue[langue] = kappa_cohen(paires) if paires else {"couples": 0}
+
+    sortie = Path(args.sortie)
+    ecrire_tsv(sortie / "typage_final.tsv", COLONNES_TYPAGE_FINAL, lignes)
+    entrees = [args.cle, *args.annotateur_1, *args.annotateur_2, args.decision]
+    rapport = {"par_langue": par_langue, "desaccords": len(decisions),
+               "entrees_sha256": {str(c): empreinte(c) for c in entrees}}
+    ecrire_texte(sortie / "rapport_typage.json", json.dumps(rapport, ensure_ascii=False, indent=2) + "\n")
+    ecrire_sommes(sortie, ("rapport_typage.json", "typage_final.tsv"))
+    print(json.dumps({"par_langue": par_langue}, ensure_ascii=False, indent=2))
 
 
 # --------------------------------------------------------------------------- mesurer (§ 4)
 
-def textes_des_occurrences(reference, classements, chemin_textes):
-    """Unité du bootstrap (§ 4) : le texte.
-
-    Source : la colonne « texte » des feuilles (marques d'occurrence retirées) ; à défaut « occurrence_source »
-    (préfixe avant « # ») ; à défaut le fichier de correspondance (colonnes occurrence, texte).
-    """
-    correspondance = {}
-    if chemin_textes:
-        for ligne in lire_tsv(chemin_textes, ("occurrence", "texte")):
-            if correspondance.setdefault(ligne["occurrence"], ligne["texte"]) != ligne["texte"]:
-                raise Erreur(f"{chemin_textes} : deux textes pour {ligne['occurrence']}")
+def textes_des_occurrences(reference, classements):
+    """Unité du bootstrap (§ 4) : le texte, colonne « texte » de la référence, marques d'occurrence retirées."""
     resultat = {}
-    for occurrence, classes in classements.items():
+    for occurrence in classements:
         nu = reference[occurrence]["texte"].replace("⟦", "").replace("⟧", "")
-        sources = {c["occurrence_source"].split("#")[0] for c in classes.values()}
-        if nu:
-            resultat[occurrence] = "texte:" + nu
-        elif sources != {""}:
-            if len(sources) != 1:
-                raise Erreur(f"occurrence_source incohérente pour {occurrence}")
-            resultat[occurrence] = "source:" + sources.pop()
-        elif correspondance.get(occurrence):
-            resultat[occurrence] = "correspondance:" + correspondance[occurrence]
-        else:
-            raise Erreur(f"texte introuvable pour {occurrence} : ni colonne texte, ni occurrence_source, ni --textes")
+        if not nu:
+            raise Erreur(f"texte absent de la référence pour {occurrence}")
+        resultat[occurrence] = nu
     return resultat
 
 
@@ -515,17 +631,16 @@ def part_tete(etiquettes_tete, admises):
 METRIQUES_TETE = (("a_strict", ("A",)), ("a_indulgent", ("A", "P")), ("n", ("N",)), ("i", ("I",)))
 
 
-def valeurs_occurrence(ref, classes, avec_b1):
+def valeurs_occurrence(ref, classes):
     """§ 4 : valeurs d'une occurrence pour chaque politique et métrique."""
     etiquettes = {s: ligne["etiquette_finale"] for s, ligne in ref["sens"].items()}
     tetes = {
         "B0": list(etiquettes.values()),  # § 2 : espérance exacte sur tous les ordres
         "B2": [etiquettes[tete(classes, "b2")]],  # ex æquo départagés par l'ordre du nœud, comme le noyau
         "B2_esperance": [etiquettes[s] for s, c in classes.items() if c["groupe"]],  # § 2 : moyenne du groupe
+        "B2_f": [etiquettes[tete(classes, "b2f")]],  # § 2 : indicatif, pas l'ordre du noyau
         "B3": [etiquettes[tete(classes, "b3")]],
     }
-    if avec_b1:
-        tetes["B1"] = [etiquettes[tete(classes, "b1")]]
     valeurs = {(p, m): part_tete(t, admises) for p, t in tetes.items() for m, admises in METRIQUES_TETE}
     # § 4 : abstention, oracle (au moins un sens A), part M.
     valeurs[("-", "abstention_b2")] = Fraction(int(all(c["groupe"] for c in classes.values())))
@@ -574,32 +689,13 @@ def bootstrap(unites, etiquette_groupe):
     return resultat
 
 
-def etat_b1(reference, classements):
-    """§ 2 : B1 en anglais seulement, et seulement si son sens de tête diffère de celui de B2 une fois au moins."""
-    anglaises = [o for o in classements if reference[o]["langue"] == "en"]
-    renseignes = [c["rang_b1"] is not None for o in anglaises for c in classements[o].values()]
-    if not any(renseignes):
-        return False, ("B1 non calculée : classements.tsv ne porte pas le rang WordNet (colonne rang_b1) ; "
-                       "on ne sait donc pas si B1 diffère de B2.")
-    if not all(renseignes):
-        raise Erreur("rang_b1 renseigné pour une partie seulement des couples anglais")
-    for o in anglaises:
-        if sorted(c["rang_b1"] for c in classements[o].values()) != list(range(1, len(classements[o]) + 1)):
-            raise Erreur(f"rang_b1 n'est pas un ordre total pour {o}")
-    differentes = sum(1 for o in anglaises if tete(classements[o], "b1") != tete(classements[o], "b2"))
-    if differentes == 0:
-        return False, "B1 non calculée : en anglais, son sens de tête est celui de B2 sur toutes les occurrences."
-    return True, f"B1 (anglais) : son sens de tête diffère de celui de B2 sur {differentes} occurrences."
-
-
-def mesures_par_langue(reference, classements, textes, avec_b1):
+def mesures_par_langue(reference, classements, textes):
     resultat = {}
     for langue in LANGUES:
         occurrences = [o for o in classements if reference[o]["langue"] == langue]
         if not occurrences:
             continue
-        valeurs = {o: valeurs_occurrence(reference[o], classements[o], avec_b1 and langue == "en")
-                   for o in occurrences}
+        valeurs = {o: valeurs_occurrence(reference[o], classements[o]) for o in occurrences}
         groupes = [("ensemble", "ensemble", occurrences)]
         for categorie in sorted({reference[o]["categorie"] for o in occurrences}):
             groupes.append(("categorie", categorie, [o for o in occurrences if reference[o]["categorie"] == categorie]))
@@ -621,35 +717,59 @@ def mesures_par_langue(reference, classements, textes, avec_b1):
     return resultat
 
 
-def charger_typage(chemins_typage, chemin_cle):
-    """Typages arbitrés (colonnes identifiant, etiquette_finale) rapportés aux couples par la clé."""
-    cle = OrderedDict()
-    for ligne in lire_tsv(chemin_cle, COLONNES_CLE_TYPAGE):
-        if ligne["identifiant"] in cle:
-            raise Erreur(f"{chemin_cle} : identifiant en double {ligne['identifiant']}")
-        cle[ligne["identifiant"]] = ligne
+def charger_typage(chemin_typage, chemin_cle, reference, classements):
+    """typage_final.tsv rapporté aux couples par la clé ; la clé doit être celle de ces données (§ 5)."""
+    cle = lire_cle(chemin_cle)
+    attendus = {tuple(c[k] for k in COLONNES_CLE_TYPAGE[1:])
+                for couples in choisir_couples_a_typer(reference, classements).values() for c in couples}
+    lus = {tuple(c[k] for k in COLONNES_CLE_TYPAGE[1:]) for c in cle.values()}
+    if attendus != lus or len(lus) != len(cle):
+        raise Erreur(f"{chemin_cle} : la clé ne correspond pas à la référence et aux classements fournis, "
+                     f"ex. {sorted(attendus ^ lus)[:3]}")
     types = {}
-    for chemin in chemins_typage:
-        for ligne in lire_tsv(chemin, ("identifiant", "etiquette_finale")):
-            identifiant = ligne["identifiant"]
-            if identifiant not in cle:
-                raise Erreur(f"{chemin} : identifiant absent de la clé : {identifiant}")
-            if identifiant in types:
-                raise Erreur(f"{chemin} : typage en double pour {identifiant}")
-            if ligne["etiquette_finale"] not in TYPES_E:  # § 5 : E1, E2 ou E3
-                raise Erreur(f"{chemin} : typage inadmis « {ligne['etiquette_finale']} » pour {identifiant}")
-            types[identifiant] = ligne["etiquette_finale"]
+    for ligne in lire_tsv(chemin_typage, COLONNES_TYPAGE_FINAL):
+        identifiant = ligne["identifiant"]
+        if identifiant not in cle:
+            raise Erreur(f"{chemin_typage} : identifiant absent de la clé : {identifiant}")
+        if identifiant in types:
+            raise Erreur(f"{chemin_typage} : typage en double pour {identifiant}")
+        if ligne["typage_final"] not in TYPES_E:
+            raise Erreur(f"{chemin_typage} : typage inadmis « {ligne['typage_final']} » pour {identifiant}")
+        types[identifiant] = ligne["typage_final"]
     manquants = [i for i in cle if i not in types]
     if manquants:
         raise Erreur(f"{len(manquants)} couples de la clé sans typage, ex. {manquants[:5]}")
     return {(ligne["occurrence"], ligne["sens"]): (types[i], ligne) for i, ligne in cle.items()}
 
 
-def mesures_typage(reference, classements, textes, typage):
-    """§ 1 et § 5 : répartition E1/E2/E3 des N@1 de B2 et de B3, et règle indicative E2+E3 < 30 %."""
+def repartition(reference, textes, couples, etiquette_groupe):
+    """Répartition E1/E2/E3 de couples (occurrence, type), par portée ; intervalles par texte (§ 4)."""
     resultat = {}
-    for politique, colonne in (("B2", "en_tete_b2"), ("B3", "en_tete_b3")):
+    for portee in ("ensemble",) + LANGUES:
         unites = []
+        for occurrence, type_e in couples:
+            if portee != "ensemble" and reference[occurrence]["langue"] != portee:
+                continue
+            valeurs = {t: Fraction(int(type_e == t)) for t in TYPES_E}
+            valeurs["E2+E3"] = valeurs["E2"] + valeurs["E3"]
+            unites.append((textes[occurrence], valeurs))
+        if not unites:
+            resultat[portee] = {"couples": 0}
+            continue
+        resultat[portee] = {
+            "couples": len(unites),
+            "effectifs": {t: int(sum(v[t] for _, v in unites)) for t in TYPES_E},
+            "parts": bootstrap(unites, f"{etiquette_groupe}:{portee}"),
+        }
+    return resultat
+
+
+def mesures_typage(reference, classements, textes, typage):
+    """§ 1 et § 5 : répartition E1/E2/E3 des N@1 de B2 et de B3, des couples de contrôle, et règle indicative."""
+    resultat = {}
+    for politique in ("B2", "B3"):
+        colonne = "en_tete_" + politique.lower()
+        couples = []
         for occurrence, classes in classements.items():
             sens = tete(classes, politique.lower())
             if reference[occurrence]["sens"][sens]["etiquette_finale"] != "N":
@@ -657,23 +777,14 @@ def mesures_typage(reference, classements, textes, typage):
             entree = typage.get((occurrence, sens))
             if entree is None or entree[1][colonne] != "oui":
                 raise Erreur(f"clé de typage incohérente : ({occurrence}, {sens}) est N@1 de {politique}")
-            valeurs = {t: Fraction(int(entree[0] == t)) for t in TYPES_E}
-            valeurs["E2+E3"] = valeurs["E2"] + valeurs["E3"]
-            unites.append((occurrence, textes[occurrence], valeurs))
-        resultat[politique] = {}
-        for portee in ("ensemble",) + LANGUES:
-            choisies = [(t, v) for o, t, v in unites if portee == "ensemble" or reference[o]["langue"] == portee]
-            if not choisies:
-                resultat[politique][portee] = {"n_a_1": 0}
-                continue
-            parts = bootstrap(choisies, f"typage:{politique}:{portee}")
-            sous_seuil = Fraction(parts["E2+E3"]["exact"]) < SEUIL_E2_E3
-            resultat[politique][portee] = {
-                "n_a_1": len(choisies),
-                "effectifs": {t: int(sum(v[t] for _, v in choisies)) for t in TYPES_E},
-                "parts": parts,
-                "e2_e3_sous_30_pour_cent": sous_seuil,
-            }
+            couples.append((occurrence, entree[0]))
+        resultat[politique] = repartition(reference, textes, couples, f"typage:{politique}")
+        for portee in resultat[politique].values():
+            if portee["couples"]:  # § 1 : E2 + E3 < 30 % des N@1
+                portee["e2_e3_sous_30_pour_cent"] = Fraction(portee["parts"]["E2+E3"]["exact"]) < SEUIL_E2_E3
+    # § 5 : tirage de contrôle des autres couples N.
+    controle = [(occurrence, type_e) for (occurrence, _), (type_e, c) in typage.items() if c["controle"] == "oui"]
+    resultat["controle"] = repartition(reference, textes, controle, "typage:controle")
     return resultat
 
 
@@ -691,8 +802,8 @@ def rediger(resultats):
     lignes += ["", "## Référence", "",
                f"Occurrences évaluées : {resultats['reference']['occurrences_evaluees']} ; exclues (X) : "
                f"{resultats['reference']['occurrences_exclues_x']}.", "", resultats["b1"], ""]
-    noms = {"B0": "B0 (aléatoire)", "B1": "B1 (premier sens)", "B2": "B2", "B2_esperance": "B2, espérance ex æquo",
-            "B3": "B3"}
+    noms = {"B0": "B0 (aléatoire)", "B2": "B2", "B2_esperance": "B2, espérance ex æquo",
+            "B2_f": "B2-f (indicatif)", "B3": "B3"}
     for langue, groupes in resultats["mesures"].items():
         lignes += [f"## Langue : {langue}", ""]
         for g in groupes:
@@ -702,28 +813,28 @@ def rediger(resultats):
                        f"Abstention de B2 : {pourcent(g['abstention_b2'])}. Oracle (au moins un sens A) : "
                        f"{pourcent(g['oracle_a'])}. Part M : {pourcent(g['part_m'])}.", "",
                        "| Politique | A@1 strict | A@1 indulgent | N@1 | I@1 |", "|---|---|---|---|---|"]
-            for politique in ("B0", "B1", "B2", "B2_esperance", "B3"):
-                if politique in g["politiques"]:
-                    m = g["politiques"][politique]
-                    lignes.append("| " + " | ".join(
-                        [noms[politique]] + [pourcent(m[k]) for k, _ in METRIQUES_TETE]) + " |")
+            for politique, nom in noms.items():
+                m = g["politiques"][politique]
+                lignes.append("| " + " | ".join([nom] + [pourcent(m[k]) for k, _ in METRIQUES_TETE]) + " |")
             lignes.append("")
     lignes += ["## Typage des erreurs", ""]
     if resultats["typage"] is None:
         lignes += ["Aucun typage arbitré fourni : la répartition E1/E2/E3 et la règle E2+E3 < 30 % ne sont pas "
                    "évaluées.", ""]
     else:
-        lignes += ["| Politique | Portée | N@1 | E1 | E2 | E3 | E2+E3 | E2+E3 < 30 % |",
+        lignes += ["| Couples typés | Portée | Effectif | E1 | E2 | E3 | E2+E3 | E2+E3 < 30 % |",
                    "|---|---|---|---|---|---|---|---|"]
-        for politique, portees in resultats["typage"].items():
+        titres = {"B2": "N@1 de B2", "B3": "N@1 de B3", "controle": "Contrôle (autres couples N)"}
+        for groupe, portees in resultats["typage"].items():
             for portee, r in portees.items():
-                if r["n_a_1"] == 0:
-                    lignes.append(f"| {politique} | {portee} | 0 | | | | | sans objet |")
+                if r["couples"] == 0:
+                    lignes.append(f"| {titres[groupe]} | {portee} | 0 | | | | | sans objet |")
                     continue
                 cellules = [f"{r['effectifs'][t]} : {pourcent(r['parts'][t])}" for t in TYPES_E]
                 cellules.append(pourcent(r["parts"]["E2+E3"]))
-                cellules.append("oui" if r["e2_e3_sous_30_pour_cent"] else "non")
-                lignes.append("| " + " | ".join([politique, portee, str(r["n_a_1"])] + cellules) + " |")
+                seuil = r.get("e2_e3_sous_30_pour_cent")
+                cellules.append("sans objet" if seuil is None else ("oui" if seuil else "non"))
+                lignes.append("| " + " | ".join([titres[groupe], portee, str(r["couples"])] + cellules) + " |")
         lignes += ["", "Règle de l'étude (§ 1), à titre indicatif seulement : si E2+E3 < 30 % des N@1 de B2, la "
                    "priorité va à l'inventaire et à l'alignement de K. Elle oriente l'ordre des travaux, elle ne "
                    "tranche pas.", ""]
@@ -737,13 +848,12 @@ def cmd_mesurer(args):
     classements = charger_classements(args.classements, reference)
     if not classements:
         raise Erreur("aucune occurrence à évaluer")
-    textes = textes_des_occurrences(reference, classements, args.textes)
-    avec_b1, note_b1 = etat_b1(reference, classements)
+    textes = textes_des_occurrences(reference, classements)
     typage = None
     if args.typage:
-        typage = mesures_typage(reference, classements, textes, charger_typage(args.typage, args.cle))
-    entrees = [args.reference, args.classements] + ([args.textes] if args.textes else [])
-    entrees += (args.typage or []) + ([args.cle] if args.cle else [])
+        types = charger_typage(args.typage, args.cle, reference, classements)
+        typage = mesures_typage(reference, classements, textes, types)
+    entrees = [args.reference, args.classements] + ([args.typage, args.cle] if args.typage else [])
     resultats = {
         "specification": "docs/mesures/SEL_X7_1_DIAGNOSTIC.md",
         "limites": list(LIMITES),
@@ -753,15 +863,15 @@ def cmd_mesurer(args):
             "occurrences_evaluees": len(classements),
             "occurrences_exclues_x": sum(1 for o in reference.values() if o["exclue"]),
         },
-        "b1": note_b1,
-        "mesures": mesures_par_langue(reference, classements, textes, avec_b1),
+        "b1": NOTE_B1,
+        "mesures": mesures_par_langue(reference, classements, textes),
         "typage": typage,
     }
     sortie = Path(args.sortie)
     ecrire_texte(sortie / "resultats.json", json.dumps(resultats, ensure_ascii=False, indent=2) + "\n")
     ecrire_texte(sortie / "RESULTATS_X7_1.md", rediger(resultats))
-    print(f"écrit : {sortie / 'resultats.json'}, {sortie / 'RESULTATS_X7_1.md'}")
-    print(note_b1)
+    ecrire_sommes(sortie, ("RESULTATS_X7_1.md", "resultats.json"))
+    print(f"écrit : {sortie / 'resultats.json'}, {sortie / 'RESULTATS_X7_1.md'}, {sortie / 'SHA256SUMS'}")
 
 
 # --------------------------------------------------------------------------- ligne de commande
@@ -783,11 +893,18 @@ def analyser(argv):
     p.add_argument("--sortie", required=True, help="dossier de sortie (feuilles/, cle/)")
     p.set_defaults(fonction=cmd_feuilles_typage)
 
+    p = sous.add_parser("typage-final", help="fusion des typages et de l'arbitrage (§ 5)")
+    p.add_argument("--cle", required=True, help="clé des feuilles de typage (typage_cle.tsv)")
+    p.add_argument("--annotateur-1", nargs="+", required=True, help="feuilles remplies (typage_fr.tsv typage_en.tsv)")
+    p.add_argument("--annotateur-2", nargs="+", required=True, help="feuilles remplies (typage_fr.tsv typage_en.tsv)")
+    p.add_argument("--decision", required=True, help="phase2_decision.tsv (identifiant, etiquette_finale)")
+    p.add_argument("--sortie", required=True)
+    p.set_defaults(fonction=cmd_typage_final)
+
     p = sous.add_parser("mesurer", help="mesures du § 4 et typage des erreurs")
     p.add_argument("--reference", required=True)
     p.add_argument("--classements", required=True)
-    p.add_argument("--textes", help="correspondance occurrence -> texte (TSV : occurrence, texte)")
-    p.add_argument("--typage", nargs="+", help="typages arbitrés (TSV : identifiant, etiquette_finale)")
+    p.add_argument("--typage", help="typage_final.tsv produit par typage-final")
     p.add_argument("--cle", help="clé des feuilles de typage (typage_cle.tsv)")
     p.add_argument("--sortie", required=True)
     p.set_defaults(fonction=cmd_mesurer)
