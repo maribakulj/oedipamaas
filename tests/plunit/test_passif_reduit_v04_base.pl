@@ -1,7 +1,11 @@
 /*  TESTS DE SPÉCIFICATION de PR-1 sur la VRAIE base : les libellés que la spécification et la mission nomment.
 
-    SPÉCIFICATION : SPEC_PASSIF_REDUIT.md, version 0.6 (23/12), SHA-256 8c90287345dd4505791a98ec446b0c66e3e22e82c547b7b3e621fcc38b1ac427,
-    § 3 quater à § 3 sexies. Le pendant sans base est test_passif_reduit_spec.pl.
+    SPÉCIFICATION : SPEC_PASSIF_REDUIT.md, version 0.7 (23/12), SHA-256 a6675d7adca8f8d5275040b8ff07f91f22030ea7d93db4059e8acc3ef89f61aa,
+    § 3 quater à § 3 septies. Le pendant sans base est test_passif_reduit_spec.pl.
+
+    v0.7 (§ 3 septies) : le statut de definitions_index est lu par l'interface publique : outils/definitions/compiler_definitions.pl est lancé
+    sur une base temporaire (liens vers iconclass, wordnet et ressources ; libelles_lus restreint aux notations nommées et à leurs ancêtres) ;
+    la base désignée n'est pas modifiée.
 
     DEMANDE OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus, definitions_index) ; sinon tout est SAUTÉ, avec un
     message sur la sortie d'erreur. Depuis la v0.5, aucun attendu ne dépend d'une attestation de transitivité dans la base.
@@ -16,6 +20,8 @@
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(process)).
+:- use_module(library(filesex)).
 
 base_disponible :-
     getenv('OEDIPAMAAS_BASE', B), B \== '',
@@ -186,3 +192,92 @@ test(joshua_presence) :-
     verifier(moses_agent, role(S, encourage, agent, moses), S).
 
 :- end_tests(passif_reduit_v05_base).
+
+% ================================================================================================================================
+% v0.7 (§ 3 septies) : definitions_index
+% ================================================================================================================================
+
+:- prolog_load_context(directory, D), atom_concat(D, '/../../outils/definitions/compiler_definitions.pl', S),
+   assertz(script_definitions(S)).
+
+% le conjoint lu par le seul sujet hérité (sans négation), et les lignes sous négation
+herite('12B10', symbolize).
+herite('71D12', take).
+herite('73F3441', behead).
+herite('31A25561', close).
+nie('46C166').
+nie('49D38').
+nie('71O97').
+nie('71O97(...)').
+
+:- dynamic index_v07/4.                                     % N, Statut, Raisons, Def (définition anglaise)
+indexer_v07 :- index_v07(_, _, _, _), !.
+indexer_v07 :-
+    charger,
+    findall(N, ( herite(N, _) ; nie(N) ), Ns0), sort(Ns0, Ns),
+    findall(M, ( member(N, Ns), ( M = N ; arbre:ancetre(N, M) ) ), Ms0), sort(Ms0, Ms),
+    findall(partie(M, L, R, T, Net, Mq, Ph), ( member(M, Ms), libelles_lus:partie(M, L, R, T, Net, Mq, Ph) ), Cls),
+    getenv('OEDIPAMAAS_BASE', Base0), absolute_file_name(Base0, Base, [file_type(directory), access(read)]),
+    tmp_file(pr1_base, Dir),
+    setup_call_cleanup(
+        make_directory(Dir),
+        ( forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf']),
+                 ( directory_file_path(Base, F, De), directory_file_path(Dir, F, Vers), link_file(De, Vers, symbolic) )),
+          ecrire_libelles(Dir, Cls), lancer_definitions(Dir), lire_index(Dir, Ts) ),
+        delete_directory_and_contents(Dir)),
+    forall(member(N, Ns),
+           ( memberchk(statut(N, en, St, Rs), Ts), memberchk(definition(N, en, Def), Ts), assertz(index_v07(N, St, Rs, Def)) )).
+ecrire_libelles(Dir, Cls) :-
+    directory_file_path(Dir, 'libelles_lus.pl', F),
+    setup_call_cleanup(
+        open(F, write, S, [encoding(utf8)]),
+        ( format(S, ":- module(libelles_lus, [partie/7, type/2, aspect/3]).~n:- encoding(utf8).~n:- dynamic partie/7, type/2, aspect/3.~n", []),
+          forall(member(C, Cls), format(S, "~q.~n", [C])) ),
+        close(S)).
+lancer_definitions(Dir) :-
+    script_definitions(Script),
+    process_create(path(swipl), [Script, Dir],
+                   [environment(['LANG'='C.UTF-8', 'LC_ALL'='C.UTF-8']), stdin(null), stdout(null), stderr(pipe(E)), process(P)]),
+    set_stream(E, encoding(utf8)), read_string(E, _, Journal), close(E),
+    process_wait(P, Statut),
+    ( Statut == exit(0) -> true ; format(user_error, "~n  compiler_definitions : ~w~n~s~n", [Statut, Journal]), fail ).
+lire_index(Dir, Ts) :-
+    directory_file_path(Dir, 'definitions_index.pl', F),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_termes(S, Ts), close(S)).
+lire_termes(S, Ts) :-
+    read_term(S, T, []),
+    (   T == end_of_file -> Ts = []
+    ;   ( T = definition(_, _, _) ; T = statut(_, _, _, _) ) -> Ts = [T|R], lire_termes(S, R)
+    ;   lire_termes(S, Ts)
+    ).
+
+graphe_index(N, St, Rs, G) :-
+    indexer_v07, once(index_v07(N, St, Rs, def(scene, _, _, Cs, _))), memberchk(assertions(G), Cs).
+sans_role_graphe(G, Lemme) :- \+ ( member(evenement(V, Lemme, _), G), member(role(V, _, _), G) ).
+avec_evenement(G, Lemme) :- memberchk(evenement(_, Lemme, _), G).
+
+:- begin_tests(passif_reduit_v07_base, [condition(base_disponible), setup(charger)]).
+
+test(sujet_herite_index, [forall(herite(N, Lemme))]) :-
+    graphe_index(N, St, Rs, G),
+    verifier(N-evenement(Lemme), avec_evenement(G, Lemme), G),
+    verifier(N-raison, memberchk(passif_reduit_sujet_herite(_), Rs), St-Rs),
+    verifier(N-partielle, St == partielle, St-Rs).
+test(sujet_herite_requete, [forall(herite(N, _))]) :-
+    compiler(N, c(St, _, _, Rs)),
+    verifier(N-pas_compilee, St \== compilee, St-Rs),
+    ( St == partielle -> verifier(N-raison, memberchk(passif_reduit_sujet_herite(_), Rs), St-Rs) ; true ).
+% « … not meant or mentioned above » : « mention » ne reçoit aucun rôle, ni dans l'index ni dans la requête
+test(negation_index, [forall(nie(N))]) :-
+    graphe_index(N, St, Rs, G),
+    verifier(N-evenement_mention, avec_evenement(G, mention), G),
+    verifier(N-mention_sans_role, sans_role_graphe(G, mention), G),
+    verifier(N-pas_compilee, St \== compilee, St-Rs).
+test(negation_requete, [forall(nie(N))]) :-
+    compiler(N, c(St, S, Nec, Rs)),
+    verifier(N-pas_compilee, St \== compilee, St-Rs),
+    atomes(S, As), atomes(Nec, An),
+    verifier(N-mention_sans_role,
+             \+ ( member(L, [As, An]), member(evenement(V, mention), L), member(role(V, _, _), L) ), S-Nec).
+
+:- end_tests(passif_reduit_v07_base).

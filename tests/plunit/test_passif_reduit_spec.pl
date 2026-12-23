@@ -1,9 +1,10 @@
 /*  TESTS DE SPÉCIFICATION de PR-1 : le passif réduit des libellés Iconclass anglais.
 
-    SPÉCIFICATION : /home/user/donnees/etudes/compil_non_lie_2212/SPEC_PASSIF_REDUIT.md, version 0.6 (23/12), SHA-256
-    8c90287345dd4505791a98ec446b0c66e3e22e82c547b7b3e621fcc38b1ac427 ; citée ci-dessous par « § n », « condition k » (§ 3), « R1 » à « R4 »,
+    SPÉCIFICATION : /home/user/donnees/etudes/compil_non_lie_2212/SPEC_PASSIF_REDUIT.md, version 0.7 (23/12), SHA-256
+    a6675d7adca8f8d5275040b8ff07f91f22030ea7d93db4059e8acc3ef89f61aa ; citée ci-dessous par « § n », « condition k » (§ 3), « R1 » à « R4 »,
     « obliques », « prudence » (§ 3 quater) et, pour ce qui les remplace ou les précise, § 3 quinquies. Les § 3 bis à § 3 sexies (adjudications
-    de l'orchestrateur) l'emportent sur le § 3, le § 3 quinquies sur le § 3 quater et le § 3 sexies (locutions de forme) sur les deux. Les attendus viennent de ce texte et de rien d'autre : ni du code testé,
+    de l'orchestrateur) l'emportent sur le § 3, le § 3 quinquies sur le § 3 quater le § 3 sexies (locutions de forme) sur les deux et le § 3 septies (sujet hérité, négation) sur
+    ce qui précède. Les attendus viennent de ce texte et de rien d'autre : ni du code testé,
     ni de ses sorties. Le code n'a servi qu'à lire des interfaces (compiler/3, interpreter/5 et /7, graphe/5, partie/7 de libelles_lus, les
     formes des requêtes et des assertions, definitions:conditions/7).
 
@@ -46,6 +47,27 @@
         (1) un numéral est un déterminant au sens de R2 (« by two horses » reste agent) ; (3) R4 s'applique à un nom complété par un
         participe (« St. Odilia baptized by … » : patient Odilia). Le point (2) reste non testé.
 
+    CHANGEMENTS v0.6 -> v0.7 (§ 3 septies) :
+      - « sujet hérité prudent » : un rôle qui ne vient que d'un sujet hérité ne fait pas passer une ligne à `compilee`, ni dans la requête ni
+        dans definitions_index ; raison passif_reduit_sujet_herite(V). Le rôle hérité reste (T7) ;
+      - pas d'héritage sous une négation (« not », « never ») portée par le gouverneur ou par la coordination ;
+      - la propriété du § 4 couvre le statut de definitions_index : aucun passage à `compilee` sans « by » (§ 3 bis) ;
+      - attendus antérieurs changés, dictés par le § 3 septies : « Samuel come and mocked » (le seul participant de « mocked » est hérité)
+        attend désormais passif_reduit_sujet_herite et `partielle` au lieu d'« aucune raison » ; dans le générateur de la v0.3, un conjoint
+        hérité sans objet ni « by » attend la même raison.
+
+    LECTURES DE LA v0.7, choisies ici :
+      X1. « La coordination en porte un » : la négation attachée au verbe coordonné lui-même (« mocked and not crowned ») empêche l'héritage.
+      X2. Conjoint hérité AVEC « by » (« Samuel mocked and crowned by angels ») : le rôle hérité n'est pas le seul participant ; le texte ne
+          dit pas si la raison est alors émise. Elle n'est ni exigée ni interdite, et le statut n'est pas contraint.
+      X3. Gouverneur qui satisfait les conditions 1 à 4 mais garde la lecture actuelle par R1 (« come ») : son sujet est bien « hérité » (W3).
+      X4. Un conjoint qui garde la lecture actuelle (R1 : « set » sans « by ») : la raison n'est ni exigée ni interdite.
+
+    DEFINITIONS_INDEX (§ 3 septies). Le statut est lu par l'interface publique : outils/definitions/compiler_definitions.pl est lancé (un
+    sous-processus) sur une base temporaire écrite ici (lexique de remplacement et libellés des fixtures), et l'on lit les faits statut/4 et
+    definition/3 du definitions_index.pl produit, ce que fait projection.pl (statut(N, L, compilee, _)). Le statut « avant » PR-1 est celui
+    de compilation:statut/5 sur la même exigence et sur la lecture comme texte (§ 2, § 4 : inchangée).
+
     LECTURES DE LA v0.4 CONSERVÉES, que le texte ne fixe toujours pas :
       V1. R3 : « aucun patient n'est affirmé » : la lecture active n'est pas rétablie, donc aucun des deux noms n'est agent non plus.
       V4. R4 ne tient pas compte de la casse (« St », « S. »), et le titre ne reste pas parmi les désignations de l'agent ou du patient.
@@ -85,6 +107,9 @@
 :- use_module('../../oedipamaas/socle/definitions', []).
 :- use_module('../../oedipamaas/socle/morphologie', []).
 :- use_module('../../oedipamaas/socle/raisonnement', []).
+:- use_module('../../oedipamaas/socle/compilation', []).
+:- use_module(library(process)).
+:- use_module(library(filesex)).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -97,13 +122,14 @@
 lexique_verbes([suckle, consecrate, anoint, sell, bring, crown, mock, behead, stone, weep, crow, heal, see, flee, crucify, slay, be, have,
                 sow, brand, love, change, abduct, deliver, lead, baptize, enthrone, mention, set, carry, pull, come, arrive, appear, strike,
                 show, present, invade, put, cut, cast, spread, attend, designate, release, enthroned, strike, lie,
-                fetch, encourage, assemble, kneel]).
+                fetch, encourage, assemble, kneel, mean, ston, personify, symbolize, take, raise, close]).
 lexique_noms([king, bishop, elder, tribe, soul, devil, monk, son, bitch, infant, soldier, cock, man, angel, saint, cross, stone, thorn,
               friend, child, sheep, lightning, shepherd, sower, seed, person, night, force, land, rod, serpent, miracle, 'ex-voto', woman,
               issue, blood, shape, form, guise, horse, temple, middle, sceptre, globe, officer, army, rescue, servant, gate, heaven, bull,
               gesture, sword, crown, shame, day, daylight, moonlight, torchlight, candlelight, sea, water, boat, ship, foot, lot,
               chance, hand, name, nature, birth, accident, mistake, heart, fire, order, queen, head, prison, table, perjurer, side,
-              hermit, abbot, likeness, semblance, appearance, disguise, presence, wall, people]).
+              hermit, abbot, likeness, semblance, appearance, disguise, presence, wall, people, religion, slavery, finger,
+              'motor-vehicle', figure, scene, book]).
 
 :- dynamic pret/0.
 preparer :- pret, !.
@@ -363,6 +389,14 @@ raison_passif(passif_reduit_indetermine(_)).
 raison_passif(by_non_agentif(_)).
 raison_passif(passif_reduit_patient_ambigu(_)).
 raison_passif(oblique_non_lu(_, _)).
+raison_passif(passif_reduit_sujet_herite(_)).
+sujet_herite(Rs) :- member(passif_reduit_sujet_herite(_), Rs), !.
+% X2 : les fixtures dont un conjoint hérite du sujet ET a un « by » : la raison du sujet hérité n'y est ni exigée ni interdite
+mixte(conj).
+mixte(conj_herite_sans_objet).
+mixte(coord(mocked_put_by)).
+mixte(coord(put_crowned_by)).
+sans_mixte(Id, Rs, Rs1) :- ( mixte(Id) -> exclude([R]>>subsumes_chk(passif_reduit_sujet_herite(_), R), Rs, Rs1) ; Rs1 = Rs ).
 raisons_passif(Rs, Ps) :- include([R]>>( raison_passif(P), subsumes_chk(P, R) ), Rs, Ps).
 avec_attribut(Rs) :- member(passif_reduit_avec_attribut(_), Rs), !.
 voix_indeterminee(Rs) :- member(passif_reduit_voix_indeterminee(_), Rs), !.
@@ -388,7 +422,7 @@ verifier_passif(Id, Lemme, Patient, Agent, Admises) :-
         verifier(Id-pas_patient(Agent), \+ role_q(S, Lemme, patient, Agent), S)
     ),
     verifier(Id-sans_autre_raison_passif,
-             ( raisons_passif(Rs, Ps), forall(member(P, Ps), member_motif(P, Admises)) ), Rs),
+             ( sans_mixte(Id, Rs, Rs1), raisons_passif(Rs1, Ps), forall(member(P, Ps), member_motif(P, Admises)) ), Rs),
     forall(member(M, Admises), verifier(Id-raison_attendue(M), ( member_motif_dans(M, Rs), Statut == partielle ), def(Statut, Rs))).
 member_motif(P, Ms) :- member(M, Ms), subsumes_chk(M, P), !.
 member_motif_dans(M, Rs) :- member(R, Rs), subsumes_chk(M, R), !.
@@ -898,8 +932,8 @@ conforme_v(attribut, e(_, _, _, _, _, _, V, S, Ag), def(Statut, Q, Rs), _) :-
     role_q(Q, V, patient, Sc), \+ role_q(Q, V, agent, Sc),
     role_q(Q, V, agent, Agc), \+ role_q(Q, V, patient, Agc),
     sans_role(Q, V, king).
-conforme_v(passif, e(_, C, _, _, _, B, V, S, Ag), def(_, Q, Rs), _) :-
-    raisons_passif(Rs, []),
+conforme_v(passif, e(_, C, _, _, _, B, V, S, Ag), def(Statut, Q, Rs), _) :-
+    passif_du_conjoint(C, B, Statut, Rs),
     canon(S, Sc), canon(Ag, Agc),
     ( C == sans_sujet -> true ; role_q(Q, V, patient, Sc), \+ role_q(Q, V, agent, Sc) ),
     ( B == oui -> role_q(Q, V, agent, Agc), \+ role_q(Q, V, patient, Agc) ; true ).
@@ -918,10 +952,15 @@ conforme_v(epithete, e(_, _, _, _, _, _, V, S, _), def(_, Q, Rs), Fs) :-
 conforme_v(indetermine, e(_, _, _, _, _, _, V, _, _), def(Statut, Q, Rs), Fs) :-
     Statut == partielle, indetermine(Rs), \+ abstention(Rs),
     roles_requete(Q, Rq), roles_texte(Fs, Rt), roles_de_v(V, Rq, Vq), roles_de_v(V, Rt, Vt), Vq == Vt.
-conforme_v(inchange, e(_, _, _, _, _, _, V, _, _), def(_, Q, Rs), Fs) :-
-    raisons_passif(Rs, []),
+conforme_v(inchange, e(_, C, _, _, _, _, V, _, _), def(_, Q, Rs), Fs) :-
+    ( C == conj -> raisons_passif(Rs, Ps), subtract_herite(Ps, []) ; raisons_passif(Rs, []) ),        % X4
     roles_requete(Q, Rq), roles_texte(Fs, Rt), roles_de_v(V, Rq, Vq), roles_de_v(V, Rt, Vt), Vq == Vt.
 
+% v0.7 : un conjoint hérité sans objet ni « by » n'a que le sujet hérité : raison nommée et `partielle` ; avec « by » : X2
+passif_du_conjoint(conj, non, Statut, Rs) :- !, Statut == partielle, sujet_herite(Rs), raisons_passif(Rs, Ps), subtract_herite(Ps, []).
+passif_du_conjoint(conj, oui, _, Rs) :- !, raisons_passif(Rs, Ps), subtract_herite(Ps, []).
+passif_du_conjoint(_, _, _, Rs) :- raisons_passif(Rs, []).
+subtract_herite(Ps, Autres) :- exclude([R]>>subsumes_chk(passif_reduit_sujet_herite(_), R), Ps, Autres).
 campagne(Graine) :-
     preparer,
     set_random(seed(Graine)), nombre_de_cas(N),
@@ -1456,7 +1495,10 @@ test(conjoint_lu_sans_by_sous_come) :-                                          
     verifier(mock-pas_agent, \+ role_q(S, mock, agent, samuel), S),
     verifier(come-pas_patient, \+ role_q(S, come, patient, samuel), S),
     verifier(come-agent, role_q(S, come, agent, samuel), S),
-    verifier(sans_raison_passif, raisons_passif(Rs, []), Rs).
+    % v0.7 (§ 3 septies, X3) : le seul participant de « mocked » est hérité
+    definition(coord(come_mocked), def(Statut, _, _)),
+    verifier(mock-raison_sujet_herite, ( raisons_passif(Rs, Ps), Ps = [passif_reduit_sujet_herite(_)|_] ), Rs),
+    verifier(mock-partielle, Statut == partielle, def(Statut, Rs)).
 
 % l'option de interpreter/7 et graphe/5 suivent la même règle
 test(option_et_graphe_lecture_actuelle, [forall(member(Id, [jehoram, amb_sans_by(put), stone_cast]))]) :-
@@ -1906,3 +1948,460 @@ test(graine_fixee) :- graine_fixee(G), campagne4(G).
 test(graine_variable) :- graine_variable(G), campagne4(G).
 
 :- end_tests(passif_reduit_v04_generateur).
+
+% ================================================================================================================================
+% ================================================================================================================================
+% § 3 septies (v0.7) : sujet hérité prudent, pas d'héritage sous une négation, statut de definitions_index
+% ================================================================================================================================
+% ================================================================================================================================
+
+% --- les analyses réelles (libelles_lus.pl), recopiées telles quelles ---------------------------------------------------------------
+
+cas(motor_vehicles, '46C166', en, 'other motor-vehicles not meant or mentioned above',
+    [mot(1,other,other,'ADJ',['Degree'='Pos'],2,amod,0,5),mot(2,'motor-vehicles','motor-vehicle','NOUN',['Number'='Plur'],4,'nsubj:pass',6,20),
+     mot(3,not,not,'PART',['Polarity'='Neg'],4,advmod,21,24),mot(4,meant,mean,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],0,root,25,30),
+     mot(5,or,or,'CCONJ',[],6,cc,31,33),mot(6,mentioned,mention,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],4,conj,34,43),
+     mot(7,above,above,'ADV',[],6,advmod,44,49)]).
+cas(figures, '49D38', en, 'other planimetric figures not meant or mentioned above',
+    [mot(1,other,other,'ADJ',['Degree'='Pos'],3,amod,0,5),mot(2,planimetric,planimetric,'ADJ',['Degree'='Pos'],3,amod,6,17),
+     mot(3,figures,figure,'NOUN',['Number'='Plur'],5,'nsubj:pass',18,25),mot(4,not,not,'PART',['Polarity'='Neg'],5,advmod,26,29),
+     mot(5,meant,mean,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],0,root,30,35),mot(6,or,or,'CCONJ',[],7,cc,36,38),
+     mot(7,mentioned,mention,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],5,conj,39,48),mot(8,above,above,'ADV',[],7,advmod,49,54)]).
+% 71O97 : ici « mentioned » est au passé FINI sans Voice=Pass : c'est la règle de PR-1 qui le lit
+cas(ezekiel, '71O97', en, 'other scenes from the book of Ezekiel not meant or mentioned above',
+    [mot(1,other,other,'ADJ',['Degree'='Pos'],2,amod,0,5),mot(2,scenes,scene,'NOUN',['Number'='Plur'],9,'nsubj:pass',6,12),
+     mot(3,from,from,'ADP',[],5,case,13,17),mot(4,the,the,'DET',['Definite'='Def','PronType'='Art'],5,det,18,21),
+     mot(5,book,book,'NOUN',['Number'='Sing'],2,nmod,22,26),mot(6,of,of,'ADP',[],7,case,27,29),
+     mot(7,'Ezekiel','Ezekiel','PROPN',['Number'='Sing'],5,nmod,30,37),mot(8,not,not,'PART',['Polarity'='Neg'],9,advmod,38,41),
+     mot(9,meant,mean,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],0,root,42,47),mot(10,or,or,'CCONJ',[],11,cc,48,50),
+     mot(11,mentioned,mention,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'],9,conj,51,60),
+     mot(12,above,above,'ADV',[],11,advmod,61,66)]).
+% les passages à `compilee` par le seul sujet hérité relevés par la revue (conjoint sans négation)
+cas(religion, '12B10', en, 'non-Christian religion personified or symbolized',
+    [mot(1,'non-Christian','non-Christian','ADJ',['Degree'='Pos'],2,amod,0,13),mot(2,religion,religion,'NOUN',['Number'='Sing'],3,nsubj,14,22),
+     mot(3,personified,personify,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'],0,root,23,34),
+     mot(4,or,or,'CCONJ',[],5,cc,35,37),
+     mot(5,symbolized,symbolize,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin','Voice'='Pass'],3,conj,38,48)]).
+cas(joseph_vendu, '71D12', en, 'Joseph sold into slavery and taken to Egypt',
+    [mot(1,'Joseph','Joseph','PROPN',['Number'='Sing'],2,nsubj,0,6),
+     mot(2,sold,sell,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'],0,root,7,11),
+     mot(3,into,into,'ADP',[],4,case,12,16),mot(4,slavery,slavery,'NOUN',['Number'='Sing'],2,obl,17,24),mot(5,and,and,'CCONJ',[],6,cc,25,28),
+     mot(6,taken,take,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],2,conj,29,34),mot(7,to,to,'ADP',[],8,case,35,37),
+     mot(8,'Egypt','Egypt','PROPN',['Number'='Sing'],6,obl,38,43)]).
+cas(matthias, '73F3441', en, 'Matthias stoned and beheaded',
+    [mot(1,'Matthias','Matthias','PROPN',['Number'='Sing'],2,nsubj,0,8),
+     mot(2,stoned,ston,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'],0,root,9,15),
+     mot(3,and,and,'CCONJ',[],4,cc,16,19),
+     mot(4,beheaded,behead,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'],2,conj,20,28)]).
+cas(doigts, '31A25561', en, 'index finger and middle finger raised, closed',
+    [mot(1,index,index,'NOUN',['Number'='Sing'],2,compound,0,5),mot(2,finger,finger,'NOUN',['Number'='Sing'],6,'nsubj:pass',6,12),
+     mot(3,and,and,'CCONJ',[],5,cc,13,16),mot(4,middle,middle,'ADJ',['Degree'='Pos'],5,amod,17,23),
+     mot(5,finger,finger,'NOUN',['Number'='Sing'],2,conj,24,30),
+     mot(6,raised,raise,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],0,root,31,37),mot(7,',',',','PUNCT',[],8,punct,37,38),
+     mot(8,closed,close,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],6,conj,39,45)]).
+
+% --- les analyses écrites à la main --------------------------------------------------------------------------------------------------
+
+% « Samuel [adverbe] mocked [by Herod] and [adverbe] [David] crowned [by angels] »
+coordination(Id, AdvG, ByG, AdvC, SujetC, ByC, Specs) :-
+    trait_fin(T),
+    ( AdvG == sans -> NG = 0 ; NG = 1 ),
+    IG is 2 + NG,
+    ( ByG == oui -> NBG = 2 ; NBG = 0 ),
+    ( AdvC == sans -> NC = 0 ; NC = 1 ),
+    ( SujetC == sans -> NS = 0 ; NS = 1 ),
+    IC is IG + NBG + 1 + NC + NS + 1,
+    adverbe(AdvG, IG, AG),
+    ( ByG == oui -> IH is IG + 2, BG = [m(by,by,'ADP',[],IH,case), m('Herod','Herod','PROPN',['Number'='Sing'],IG,obl)] ; BG = [] ),
+    adverbe(AdvC, IC, AC),
+    ( SujetC == sans -> SC = [] ; SC = [m(SujetC,SujetC,'PROPN',['Number'='Sing'],IC,nsubj)] ),
+    ( ByC == oui -> IA is IC + 2, BC = [m(by,by,'ADP',[],IA,case), m(angels,angel,'NOUN',['Number'='Plur'],IC,obl)] ; BC = [] ),
+    append([[m('Samuel','Samuel','PROPN',['Number'='Sing'],IG,nsubj)], AG, [m(mocked,mock,'VERB',T,0,root)], BG,
+            [m(and,and,'CCONJ',[],IC,cc)], AC, SC, [m(crowned,crown,'VERB',T,IG,conj)], BC], Specs),
+    Id \== [].
+adverbe(sans, _, []).
+adverbe(not, H, [m(not,not,'PART',['Polarity'='Neg'],H,advmod)]).
+adverbe(never, H, [m(never,never,'ADV',['PronType'='Neg'],H,advmod)]).
+adverbe(solemnly, H, [m(solemnly,solemnly,'ADV',[],H,advmod)]).
+
+% h(Id, adverbe du gouverneur, « by » du gouverneur, adverbe du conjoint, sujet propre du conjoint, « by » du conjoint)
+h(h_nu, sans, non, sans, sans, non).                    % « Samuel mocked and crowned »
+h(h_by_gouverneur, sans, oui, sans, sans, non).         % « Samuel mocked by Herod and crowned »
+h(h_solemnly, solemnly, non, sans, sans, non).          % un adverbe qui n'est pas une négation
+h(h_never, never, non, sans, sans, non).                % « Samuel never mocked and crowned »
+h(h_not, not, non, sans, sans, non).
+h(h_never_by_gouverneur, never, oui, sans, sans, non).
+h(h_not_by_conjoint, not, non, sans, sans, oui).        % le « by » du conjoint reste un agent ; le sujet n'est pas hérité
+h(h_never_by_conjoint, never, non, sans, sans, oui).
+h(h_neg_sur_le_conjoint, sans, non, not, sans, non).    % X1
+h(h_never_sur_le_conjoint, sans, non, never, sans, non).
+h(h_sujet_propre, sans, non, sans, 'David', non).       % « Samuel mocked and David crowned »
+h(h_sujet_propre_by, sans, non, sans, 'David', oui).
+
+a(Id, N, en, Specs) :- h(Id, AG, BG, AC, SC, BC), coordination(Id, AG, BG, AC, SC, BC, Specs), atom_concat('99H_', Id, N).
+
+% --- definitions_index par le programme public --------------------------------------------------------------------------------------
+
+:- prolog_load_context(directory, D), atom_concat(D, '/../../outils/definitions/compiler_definitions.pl', S),
+   assertz(script_definitions(S)).
+
+% compiler_index(+Parties, -Termes) : Parties = [N-Langue-Net-Mots] ; une base temporaire, le programme lancé, les faits lus
+compiler_index(Parties, Termes) :-
+    preparer,
+    tmp_file(pr1_index, Dir),
+    setup_call_cleanup(
+        make_directory(Dir),
+        ( ecrire_base(Dir, Parties), lancer_definitions(Dir), lire_index(Dir, Termes) ),
+        delete_directory_and_contents(Dir)).
+
+ecrire_base(Dir, Parties) :-
+    lexique_verbes(Vs), lexique_noms(Ns),
+    findall(s(S, 1, V, v, 1, 1), ( nth1(I, Vs, V), S is 200000000 + I ), Sv),
+    findall(s(S, 1, N, n, 1, 1), ( nth1(I, Ns, N), S is 100000000 + I ), Sn),
+    append(Sv, Sn, Sens),
+    module_factice(Dir, iconclass, [n/1, enfant/3, famille_cle/2, renvoi/2, equivalent/2, libelle/3, libelle_hors_arbre/3, mot_cle/3,
+                                    suffixe_cle/3, libelle_cle/4, mot_cle_cle/4, renvoi_mot/4], [], F1),
+    module_factice(Dir, wordnet, [sim/2, s/6, hyp/2, lexfile/2, exc/3, ins/2, per/4, mm/2, ms/2, mp/2, der/4], Sens, F2),
+    module_factice(Dir, ressources, [morphosem/5, wolf/2], [], F3),
+    format(atom(But), "maplist(qcompile, ~q)", [[F1, F2, F3]]),
+    executer(['-f', none, '-g', But, '-t', halt]),
+    findall(partie(N, L, 1, propre, Net, [], [phrase(Ms)]), member(N-L-Net-Ms, Parties), Cls),
+    module_factice(Dir, libelles_lus, [partie/7, type/2, aspect/3], Cls, _).
+module_factice(Dir, Module, Exports, Clauses, F) :-
+    format(atom(F), "~w/~w.pl", [Dir, Module]),
+    setup_call_cleanup(
+        open(F, write, S, [encoding(utf8)]),
+        ( format(S, ":- module(~q, ~q).~n:- encoding(utf8).~n:- dynamic ~q.~n:- discontiguous ~q.~n", [Module, Exports, Exports, Exports]),
+          forall(member(C, Clauses), ( \+ \+ ( numbervars(C, 0, _), format(S, "~q.~n", [C]) ) )) ),
+        close(S)).
+lancer_definitions(Dir) :- script_definitions(S), executer([S, Dir]).
+executer(Args) :-
+    process_create(path(swipl), Args,
+                   [environment(['LANG'='C.UTF-8', 'LC_ALL'='C.UTF-8']), stdin(null), stdout(null), stderr(pipe(E)), process(P)]),
+    set_stream(E, encoding(utf8)), read_string(E, _, Journal), close(E),
+    process_wait(P, Statut),
+    (   Statut == exit(0) -> true ; format(user_error, "~n  sous-processus ~q : ~w~n~s~n", [Args, Statut, Journal]), fail ).
+lire_index(Dir, Termes) :-
+    atom_concat(Dir, '/definitions_index.pl', F),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_termes(S, Termes), close(S)).
+lire_termes(S, Ts) :-
+    read_term(S, T, []),
+    (   T == end_of_file -> Ts = []
+    ;   ( T = definition(_, _, _) ; T = statut(_, _, _, _) ) -> Ts = [T|R], lire_termes(S, R)
+    ;   lire_termes(S, Ts)
+    ).
+
+% l'index de toutes les fixtures, compilé une fois ; chaque fixture y porte une notation à elle (pas de collision, pas d'héritage)
+:- dynamic index_fixtures/4.                                    % Id, Langue, Statut-Raisons, Def
+indexer_fixtures :- index_fixtures(_, _, _, _), !.
+indexer_fixtures :-
+    preparer,
+    findall(Id-L-Net-Ms, cas(Id, _, L, Net, Ms), Cas),
+    findall(N-L-Net-Ms, ( nth1(I, Cas, _-L-Net-Ms), notation_index(I, N) ), Parties),
+    compiler_index(Parties, Ts),
+    forall(nth1(I, Cas, Id-L-_-_),
+           (   notation_index(I, N),
+               memberchk(statut(N, L, St, Rs), Ts),
+               ( memberchk(definition(N, L, Def), Ts) -> true ; Def = aucune ),
+               assertz(index_fixtures(Id, L, St-Rs, Def))
+           )).
+notation_index(I, N) :- format(atom(N), '99X~d', [I]).
+
+% index(+Id, -Statut, -Raisons, -Graphe) : une définition de scène (sinon le test échoue : il serait vide)
+index(Id, St, Rs, G) :-
+    indexer_fixtures,
+    once(index_fixtures(Id, _, St-Rs, Def)),
+    verifier(Id-definition_de_scene, Def = def(scene, _, _, _, _), Def),
+    Def = def(scene, _, _, Cs, _), memberchk(assertions(G), Cs).
+
+% le statut « avant » PR-1 : compilation:statut/5 sur la même exigence et sur la lecture comme texte
+statut_avant(TexteFs, def(scene, Ex, Cp, _, Ms), St) :-
+    include(definitions:utile, TexteFs, Fs),
+    once(compilation:statut('99X', en, def(scene, Ex, Cp, [assertions(Fs)], Ms), St, _)).
+
+% § 3 bis : un passage à `compilee` vient d'un « by » qui relie : un agent désigne le complément de « by »
+by_relie(Mots, G) :-
+    member(mot(_, By, _, 'ADP', _, H, case, _, _), Mots), downcase_atom(By, by),
+    member(mot(I, F, L, _, _, Tete, _, _, _), Mots), ( I == H ; Tete == H ),
+    ( Q0 = F ; Q0 = L ), canon(Q0, Q),
+    member(role(_, agent, E), G), denote_t(G, E, Q), !.
+pas_de_passage_sans_by(Avant, Apres, Mots, G) :-
+    (   Apres == compilee, Avant \== compilee -> by_relie(Mots, G) ; true ).
+
+% aucun rôle pour le verbe Lemme (ni dans la requête, ni dans la condition nécessaire, ni dans le graphe de la définition)
+aucun_role(Atomes, Lemme) :- atomes(Atomes, As), \+ ( member(evenement(V, Lemme), As), member(role(V, _, _), As) ).
+aucun_role_g(G, Lemme) :- \+ ( member(evenement(V, Lemme, _), G), member(role(V, _, _), G) ).
+
+% --- sujet hérité prudent ------------------------------------------------------------------------------------------------------------
+
+% le seul participant du conjoint vient du sujet hérité : rôle gardé (T7), raison nommée, `partielle`, des deux côtés
+herite_prudent(Id, Lemme, Qui) :-
+    definition(Id, def(StQ, S, RsQ)),
+    verifier(Id-requete_raison, sujet_herite(RsQ), StQ-RsQ),
+    verifier(Id-requete_partielle, StQ == partielle, StQ-RsQ),
+    index(Id, St, Rs, G),
+    verifier(Id-index_raison, sujet_herite(Rs), St-Rs),
+    verifier(Id-index_partielle, St == partielle, St-Rs),
+    (   Qui == aucun -> true
+    ;   verifier(Id-requete_patient, role_q(S, Lemme, patient, Qui), S),
+        verifier(Id-requete_pas_agent, \+ role_q(S, Lemme, agent, Qui), S),
+        verifier(Id-index_patient, role_t(G, Lemme, patient, Qui), G),
+        verifier(Id-index_pas_agent, \+ role_t(G, Lemme, agent, Qui), G)
+    ).
+
+:- begin_tests(passif_reduit_v07_sujet_herite, [setup(preparer)]).
+
+% positifs
+test(samuel_mocked_and_crowned) :- herite_prudent(h_nu, crown, samuel).
+test(by_sur_le_gouverneur_seul) :-                         % le « by » relie « mocked », pas « crowned »
+    herite_prudent(h_by_gouverneur, crown, samuel),
+    definition(h_by_gouverneur, def(_, S, _)), verifier(mock-agent, role_q(S, mock, agent, herod), S).
+test(matthias_reel) :- herite_prudent(matthias, behead, matthias).
+test(religion_reelle) :- herite_prudent(religion, symbolize, religion).
+test(joseph_vendu_reel) :- herite_prudent(joseph_vendu, take, joseph).
+test(doigts_reel) :- herite_prudent(doigts, close, aucun).
+% un adverbe qui n'est pas une négation n'arrête pas l'héritage
+test(adverbe_non_negatif) :- herite_prudent(h_solemnly, crown, samuel).
+
+% négatifs : pas de sujet hérité, pas de raison
+test(sans_heritage, [forall(member(Id, [samuel, cyrus, crowned_by_angels, parataxis, conj_d_un_present, h_sujet_propre,
+                                        h_sujet_propre_by, jesse, theophilus]))]) :-
+    definition(Id, def(_, _, RsQ)), index(Id, St, Rs, _),
+    verifier(Id-requete_sans_raison, \+ sujet_herite(RsQ), RsQ),
+    verifier(Id-index_sans_raison, \+ sujet_herite(Rs), St-Rs).
+test(sujet_propre_lu) :-
+    definition(h_sujet_propre_by, def(_, S, _)),
+    verifier(patient, role_q(S, crown, patient, david), S),
+    verifier(agent, role_q(S, crown, agent, angel), S),
+    verifier(pas_samuel, \+ role_q(S, crown, _, samuel), S).
+
+% limite : « Samuel mocked and crowned king » : l'héritage continue (voix indéterminée pour « crowned »), aussi dans definitions_index
+test(mocked_and_crowned_king) :-
+    verifier_voix_indeterminee(conj_herite, crown, samuel, king),
+    index(conj_herite, St, Rs, G),
+    verifier(index-voix_indeterminee, voix_indeterminee(Rs), St-Rs),
+    verifier(index-partielle, St == partielle, St-Rs),
+    verifier(index-sujet_sans_role, \+ role_t(G, crown, _, samuel), G),
+    verifier(index-objet_sans_role, \+ role_t(G, crown, _, king), G).
+% limite (X2) : conjoint hérité avec « by » : les rôles restent ceux de v0.3
+test(herite_avec_by) :-
+    verifier_passif(conj_herite_sans_objet, crown, samuel, angel),
+    index(conj_herite_sans_objet, _, _, G),
+    verifier(index-patient, role_t(G, crown, patient, samuel), G),
+    verifier(index-agent, role_t(G, crown, agent, angel), G).
+
+% invariant : la raison du sujet hérité rend toujours la ligne `partielle`
+test(raison_rend_partielle, [forall(cas(Id, _, en, _, _))]) :-
+    definition(Id, def(StQ, _, RsQ)),
+    ( sujet_herite(RsQ) -> verifier(Id-requete_partielle, StQ \== compilee, StQ-RsQ) ; true ),
+    indexer_fixtures, once(index_fixtures(Id, _, St-Rs, _)),
+    ( sujet_herite(Rs) -> verifier(Id-index_partielle, St \== compilee, St-Rs) ; true ).
+
+:- end_tests(passif_reduit_v07_sujet_herite).
+
+% --- pas d'héritage sous une négation ------------------------------------------------------------------------------------------------
+
+% le conjoint Lemme ne reçoit aucun rôle pour le sujet du gouverneur ; la ligne n'est pas `compilee`
+sans_heritage_nie(Id, Lemme, Qui) :-
+    definition_complete(Id, def(StQ, S, RsQ), Nec),
+    index(Id, St, Rs, G),
+    verifier(Id-index_sans_role_herite, \+ role_t(G, Lemme, _, Qui), G),
+    verifier(Id-requete_sans_role_herite, \+ role_q(S, Lemme, _, Qui), S),
+    verifier(Id-necessaire_sans_role_herite, \+ role_q(Nec, Lemme, _, Qui), Nec),
+    verifier(Id-index_pas_compilee, St \== compilee, St-Rs),
+    verifier(Id-requete_pas_compilee, StQ \== compilee, StQ-RsQ).
+
+:- begin_tests(passif_reduit_v07_negation, [setup(preparer)]).
+
+% positifs (la négation arrête l'héritage) : « … not meant or mentioned above » (analyses réelles)
+test(reel, [forall(member(Id-Q, [motor_vehicles-'motor-vehicle', figures-figure, ezekiel-scene]))]) :-
+    sans_heritage_nie(Id, mention, Q),
+    index(Id, _, _, G), verifier(Id-aucun_role_pour_mention, aucun_role_g(G, mention), G),
+    definition_complete(Id, def(_, S, _), Nec),
+    verifier(Id-aucun_role_en_requete, ( aucun_role(S, mention), aucun_role(Nec, mention) ), S-Nec),
+    % le gouverneur garde son patient
+    verifier(Id-gouverneur_patient, role_t(G, mean, patient, Q), G).
+test(never_et_not, [forall(member(Id, [h_never, h_not]))]) :-
+    sans_heritage_nie(Id, crown, samuel),
+    index(Id, _, _, G), verifier(Id-gouverneur_patient, role_t(G, mock, patient, samuel), G),
+    verifier(Id-conjoint_sans_role, aucun_role_g(G, crown), G).
+test(never_avec_by_sur_le_gouverneur) :- sans_heritage_nie(h_never_by_gouverneur, crown, samuel).
+test(negation_sur_le_conjoint, [forall(member(Id, [h_neg_sur_le_conjoint, h_never_sur_le_conjoint]))]) :-     % X1
+    sans_heritage_nie(Id, crown, samuel).
+% le « by » du conjoint reste un agent (§ 3) : seule la règle de l'héritage est retirée
+test(by_du_conjoint_garde, [forall(member(Id, [h_not_by_conjoint, h_never_by_conjoint]))]) :-
+    definition(Id, def(_, S, RsQ)), index(Id, St, Rs, G),
+    verifier(Id-index_sujet_non_herite, \+ role_t(G, crown, _, samuel), G),
+    verifier(Id-index_agent, role_t(G, crown, agent, angel), G),
+    verifier(Id-requete_sujet_non_herite, \+ role_q(S, crown, _, samuel), S),
+    verifier(Id-sans_raison_herite, ( \+ sujet_herite(Rs), \+ sujet_herite(RsQ) ), St-Rs-RsQ).
+
+% négatif : sans négation (ou avec un adverbe quelconque), l'héritage a lieu
+test(sans_negation_herite, [forall(member(Id, [h_nu, h_solemnly, conj_herite_sans_objet]))]) :-
+    index(Id, _, _, G), verifier(Id-patient_herite, role_t(G, crown, patient, samuel), G).
+
+:- end_tests(passif_reduit_v07_negation).
+
+% --- § 4 étendu : aucun passage à `compilee` sans « by » dans definitions_index --------------------------------------------------------
+
+:- begin_tests(passif_reduit_v07_index_non_permissive, [setup(preparer)]).
+
+test(corpus_des_fixtures, [forall(cas(Id, _, L, _, Ms))]) :-
+    indexer_fixtures, once(index_fixtures(Id, L, St-Rs, Def)),
+    (   Def = def(scene, _, _, Cs, _), memberchk(assertions(G), Cs)
+    ->  texte(Id, Fs), statut_avant(Fs, Def, Avant),
+        verifier(Id-pas_de_passage_sans_by, pas_de_passage_sans_by(Avant, St, Ms, G), Avant-St-Rs)
+    ;   verifier(Id-pas_compilee, St \== compilee, St-Rs)
+    ).
+% les lignes sans « by » et `partielle` avant le restent (les passages par le seul sujet hérité relevés par la revue)
+test(passages_de_la_revue, [forall(member(Id, [motor_vehicles, figures, ezekiel, religion, joseph_vendu, matthias, doigts]))]) :-
+    index(Id, St, Rs, _), verifier(Id-index_partielle, St == partielle, St-Rs).
+% la référence « avant » et la propriété ne sont pas vides
+test(la_propriete_refuse_un_passage_sans_by, [fail]) :-
+    once(cas(matthias, _, _, _, Ms)), texte(matthias, Fs),
+    pas_de_passage_sans_by(partielle, compilee, Ms, Fs).
+test(la_propriete_admet_un_passage_par_by) :-
+    once(cas(samuel, _, _, _, Ms)), index(samuel, _, _, G),
+    pas_de_passage_sans_by(partielle, compilee, Ms, G).
+test(avant_matthias_partielle) :-
+    index(matthias, _, _, _), once(index_fixtures(matthias, _, _, Def)), texte(matthias, Fs),
+    statut_avant(Fs, Def, A), verifier(avant, A == partielle, A).
+% un passage par « by » reste admis (§ 3 bis) : la ligne n'est pas rendue `partielle` à tort
+test(samuel_index_compilee) :-
+    index(samuel, St, Rs, _), verifier(samuel-compilee, St == compilee, St-Rs).
+
+:- end_tests(passif_reduit_v07_index_non_permissive).
+
+% --- le générateur de la v0.7 ; l'oracle est le § 3 septies écrit ici ----------------------------------------------------------------
+
+% k(Negation, Place, ByGouverneur, FormeConjoint, SujetConjoint, ByConjoint, Objet, VerbeGouverneur, VerbeConjoint, Sujet, Sujet2, Agent, AgentG)
+verbe7(crown, crowned, crowns).
+verbe7(behead, beheaded, beheads).
+verbe7(stone, stoned, stones).
+verbe7(suckle, suckled, suckles).
+verbe7(mock, mocked, mocks).
+
+tirer7(k(Neg, Place, BG, F, SC, BC, O, VG, VC, S, S2, Ag, AgG)) :-
+    random_member(Neg, [aucun, aucun, aucun, not, never, solemnly]),
+    ( Neg == solemnly -> Place = gouverneur ; random_member(Place, [gouverneur, gouverneur, conjoint]) ),
+    random_member(BG, [non, non, oui]),
+    random_member(F, [past_fin, past_fin, past_fin, past_part, pres_fin]),
+    random_member(SC, [herite, herite, herite, herite, propre]),
+    random_member(BC, [non, non, oui]),
+    random_member(O, [non, non, non, oui]),
+    findall(V, verbe7(V, _, _), Vs), random_select(VG, Vs, Vs1), random_member(VC, Vs1),
+    noms_gen(Ns), random_select(S, Ns, N1), random_select(S2, N1, N2), random_select(Ag, N2, N3), random_member(AgG, N3).
+
+enonce7(k(Neg, Place, BG, F, SC, BC, O, VG, VC, S, S2, Ag, AgG), Specs) :-
+    trait_fin(T), traits_gen(F, Tr), verbe7(VG, FG, _), verbe7(VC, PasseC, PresentC),
+    ( F == pres_fin -> FC = PresentC ; FC = PasseC ),
+    ( Neg \== aucun, Place == gouverneur -> AdvG = Neg ; AdvG = sans ),
+    ( Neg \== aucun, Place == conjoint -> AdvC = Neg ; AdvC = sans ),
+    ( AdvG == sans -> NG = 0 ; NG = 1 ), IG is 2 + NG,
+    ( BG == oui -> NBG = 2 ; NBG = 0 ),
+    ( AdvC == sans -> NC = 0 ; NC = 1 ),
+    ( SC == propre -> NS = 1 ; NS = 0 ),
+    IC is IG + NBG + 1 + NC + NS + 1,
+    adverbe(AdvG, IG, AG),
+    ( BG == oui -> IH is IG + 2, ByG = [m(by,by,'ADP',[],IH,case), m(AgG,AgG,'PROPN',['Number'='Sing'],IG,obl)] ; ByG = [] ),
+    adverbe(AdvC, IC, AC),
+    ( SC == propre -> Su = [m(S2,S2,'PROPN',['Number'='Sing'],IC,nsubj)] ; Su = [] ),
+    ( O == oui -> Obj = [m(king,king,'NOUN',['Number'='Sing'],IC,obj)] ; Obj = [] ), length(Obj, NO),
+    ( BC == oui -> IB is IC + NO + 2, ByC = [m(by,by,'ADP',[],IB,case), m(Ag,Ag,'PROPN',['Number'='Sing'],IC,obl)] ; ByC = [] ),
+    append([[m(S,S,'PROPN',['Number'='Sing'],IG,nsubj)], AG, [m(FG,VG,'VERB',T,0,root)], ByG,
+            [m(and,and,'CCONJ',[],IC,cc)], AC, Su, [m(FC,VC,'VERB',Tr,IG,conj)], Obj, ByC], Specs).
+
+nie(k(Neg, _, _, _, _, _, _, _, _, _, _, _, _)) :- memberchk(Neg, [not, never]).
+
+attendu7(k(_, _, _, pres_fin, _, _, _, _, _, _, _, _, _), present) :- !.
+attendu7(k(_, _, _, _, propre, _, non, _, _, _, _, _, _), propre) :- !.
+attendu7(k(_, _, _, _, propre, _, oui, _, _, _, _, _, _), propre_objet) :- !.
+attendu7(K, nie) :- nie(K), !.
+attendu7(k(_, _, _, _, herite, non, non, _, _, _, _, _, _), herite_seul) :- !.
+attendu7(k(_, _, _, _, herite, oui, non, _, _, _, _, _, _), herite_by) :- !.
+attendu7(k(_, _, _, _, herite, oui, oui, _, _, _, _, _, _), herite_attribut) :- !.
+attendu7(k(_, _, _, _, herite, non, oui, _, _, _, _, _, _), herite_voix).
+
+% conforme7(+Classe, +Cas, +StatutIndex, +RaisonsIndex, +Graphe, +DefRequete, +TexteFs)
+conforme7(present, k(_, _, _, _, _, _, _, _, VC, _, _, _, _), _, Rs, G, def(_, _, RsQ), Fs) :-
+    \+ sujet_herite(Rs), \+ sujet_herite(RsQ),
+    roles_texte(G, R1), roles_texte(Fs, R2), findall(R-Q, member(VC-R-Q, R1), A), findall(R-Q, member(VC-R-Q, R2), B), A == B.
+conforme7(propre, k(_, _, _, _, _, BC, _, _, VC, S, S2, Ag, _), _, Rs, G, def(_, _, RsQ), _) :-
+    \+ sujet_herite(Rs), \+ sujet_herite(RsQ),
+    canon(S, Sc), canon(S2, S2c), canon(Ag, Agc),
+    role_t(G, VC, patient, S2c), \+ role_t(G, VC, agent, S2c), \+ role_t(G, VC, _, Sc),
+    ( BC == oui -> role_t(G, VC, agent, Agc) ; true ).
+conforme7(propre_objet, k(_, _, _, _, _, BC, _, _, VC, S, S2, _, _), St, Rs, G, def(StQ, _, RsQ), _) :-
+    \+ sujet_herite(Rs), \+ sujet_herite(RsQ), St \== compilee, StQ \== compilee,
+    canon(S, Sc), canon(S2, S2c), \+ role_t(G, VC, _, Sc), \+ role_t(G, VC, agent, S2c),
+    ( BC == oui -> true ; \+ role_t(G, VC, _, S2c) ).
+conforme7(nie, k(_, _, _, _, _, BC, O, _, VC, S, _, Ag, _), St, Rs, G, def(StQ, Q, RsQ), _) :-
+    canon(S, Sc), canon(Ag, Agc),
+    \+ role_t(G, VC, _, Sc), \+ role_q(Q, VC, _, Sc),
+    \+ sujet_herite(Rs), \+ sujet_herite(RsQ),
+    ( BC == oui, O == non -> role_t(G, VC, agent, Agc) ; true ),
+    ( BC == non, O == non -> St \== compilee, StQ \== compilee ; true ).
+conforme7(herite_seul, k(_, _, _, _, _, _, _, _, VC, S, _, _, _), St, Rs, G, def(StQ, Q, RsQ), _) :-
+    canon(S, Sc),
+    St == partielle, StQ == partielle, sujet_herite(Rs), sujet_herite(RsQ),
+    role_t(G, VC, patient, Sc), \+ role_t(G, VC, agent, Sc),
+    role_q(Q, VC, patient, Sc), \+ role_q(Q, VC, agent, Sc).
+conforme7(herite_by, k(_, _, _, _, _, _, _, _, VC, S, _, Ag, _), _, _, G, _, _) :-
+    canon(S, Sc), canon(Ag, Agc),
+    role_t(G, VC, patient, Sc), \+ role_t(G, VC, agent, Sc), role_t(G, VC, agent, Agc), \+ role_t(G, VC, patient, Agc).
+conforme7(herite_attribut, k(_, _, _, _, _, _, _, _, VC, S, _, Ag, _), St, Rs, G, def(StQ, _, _), _) :-
+    canon(S, Sc), canon(Ag, Agc),
+    St == partielle, StQ == partielle, avec_attribut(Rs),
+    role_t(G, VC, patient, Sc), \+ role_t(G, VC, agent, Sc), role_t(G, VC, agent, Agc), \+ role_t(G, VC, _, king).
+conforme7(herite_voix, k(_, _, _, _, _, _, _, _, VC, S, _, _, _), St, Rs, G, def(StQ, _, _), _) :-
+    canon(S, Sc),
+    St == partielle, StQ == partielle, voix_indeterminee(Rs),
+    \+ role_t(G, VC, _, Sc), \+ role_t(G, VC, _, king).
+
+% le gouverneur (au participe, avec son nsubj) reste un passif réduit
+gouverneur7(k(_, _, BG, _, _, _, _, VG, _, S, _, _, AgG), G) :-
+    canon(S, Sc), role_t(G, VG, patient, Sc), \+ role_t(G, VG, agent, Sc),
+    ( BG == oui -> canon(AgG, Agc), role_t(G, VG, agent, Agc) ; true ).
+
+campagne7(Graine) :-
+    preparer,
+    set_random(seed(Graine)), nombre_de_cas(N),
+    length(Ks, N), maplist(tirer7, Ks),
+    findall(I-K-Net-Ms, ( nth1(I, Ks, K), enonce7(K, Sp), positions(Sp, Net, Ms) ), Es),
+    findall(No-en-Net-Ms, ( member(I-_-Net-Ms, Es), format(atom(No), '99G~d', [I]) ), Parties),
+    compiler_index(Parties, Ts),
+    findall(Motif-K-Net-(St-Rs),
+            ( member(I-K-Net-Ms, Es), attendu7(K, A), format(atom(No), '99G~d', [I]),
+              echec7(A, K, No, Net, Ms, Ts, St, Rs, Motif) ),
+            Echecs),
+    findall(A, ( member(K, Ks), attendu7(K, A) ), As0), msort(As0, As), clumped(As, Effectifs),
+    format(user_error, "test_passif_reduit_spec : v0.7, graine ~d, ~d cas, attendus ~w~n", [Graine, N, Effectifs]),
+    forall(member(Classe, [present, propre, propre_objet, nie, herite_seul, herite_by, herite_attribut, herite_voix]),
+           memberchk(Classe-_, Effectifs)),
+    (   Echecs == [] -> true
+    ;   length(Echecs, NE), findall(M, member(M-_-_-_, Echecs), M0), msort(M0, M1), clumped(M1, Mc),
+        format(user_error, "  ~d echecs, par (attendu, motif) : ~w~n", [NE, Mc]),
+        findall(Lg-X, ( member(X, Echecs), X = _-_-Txt-_, atom_length(Txt, Lg) ), P0), keysort(P0, [_-(Mo-_-Net1-Obtenu)|_]),
+        format(user_error, "  exemple minimal : « ~w » ; ~w, obtenu dans definitions_index ~q~n", [Net1, Mo, Obtenu]),
+        fail
+    ).
+
+% echec7(+Classe, +Cas, +Notation, +Net, +Mots, +Index, -Statut, -Raisons, -Motif) : un motif par défaut observé
+echec7(A, K, No, Net, Ms, Ts, St, Rs, Motif) :-
+    (   memberchk(statut(No, en, St, Rs), Ts), memberchk(definition(No, en, Def), Ts),
+        Def = def(scene, _, _, Cs, _), memberchk(assertions(G), Cs)
+    ->  compiler_mots(No, en, Net, Ms, compilation(_, _, _, S, _, StQ, RsQ, _)),
+        once(interpretation:interpreter(Net, en, description, [phrase(Ms)], Fs)),
+        (   \+ conforme7(A, K, St, Rs, G, def(StQ, S, RsQ), Fs) -> Motif = A-oracle
+        ;   \+ gouverneur7(K, G) -> Motif = A-gouverneur
+        ;   statut_avant(Fs, Def, Avant), \+ pas_de_passage_sans_by(Avant, St, Ms, G) -> Motif = A-compilee_sans_by
+        )
+    ;   Motif = A-pas_de_definition, St = absent, Rs = []
+    ).
+
+:- begin_tests(passif_reduit_v07_generateur, [setup(preparer)]).
+
+test(graine_fixee) :- graine_fixee(G), campagne7(G).
+test(graine_variable) :- graine_variable(G), campagne7(G).
+
+:- end_tests(passif_reduit_v07_generateur).
