@@ -1005,16 +1005,63 @@ INT-20b est maintenue.
   niveau supérieur, ce qui n'est pas décidé ici. Lecture à confirmer : plancher de 40 de la contre-annotation appliqué à
   chaque famille × langue (proposition, § 3).
 
+## XVIII. Arbitrages du 22/12 (soir)
+
+Message de la propriétaire du 22/12 au soir, après les fusions #88 à #90. Elle juge satisfaisants les nouveaux outils du
+banc comparatif. Elle demande d'en privilégier l'emploi effectif et les corrections sémantiques du moteur, plutôt que de
+multiplier les protocoles et les instruments de mesure. INT-20b est maintenue.
+
+### QC-1b. Qualification des familles : niveaux et publication
+- **Date :** 22/12 (soir). **Auteur :** propriétaire. **État :** décidée. Confirme QC-1 et la complète.
+- **Niveau opérationnel B** (QC-1 confirmée) : au plus 9 erreurs sur 200. Il permet d'avancer, mais **il ne doit pas
+  être présenté comme garantissant une précision réelle de 95,5 %** : 0,955 est une estimation, la garantie à 95 % est
+  la borne de 0,92.
+- **Niveau supérieur A, conservé** : borne inférieure de confiance à 95 % d'au moins 0,95, soit au plus 4 erreurs sur
+  200 observations indépendantes.
+- **Données semi-automatiquement qualifiées** (niveaux A ou B) et **données de référence validées humainement** restent
+  distinguées.
+- Les intervalles de confiance tiennent compte des **dépendances entre couples texte–notation** et des **probabilités
+  d'inclusion** du plan d'échantillonnage (voir CAH-20, C14).
+- **Publication systématique :** précision, rappel, volume absolu de codes justes et coût de production.
+- Le **tableau des critères du protocole** (`docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md`, § 7.2) est harmonisé avec
+  QC-1 ; les seuils précédents restent dans son historique.
+- **Plancher de 40 contre-annotations humaines par famille et langue confirmé pour le pilote** (la lecture laissée à
+  confirmer dans QC-1 est tranchée). Ce plancher n'est pas, à lui seul, une certification statistique suffisante.
+- **Contre-annotation par un modèle, pour le moment** (précision de la propriétaire, 22/12 au soir) : il n'y a pas
+  d'annotateur humain pour l'instant ; le plancher de 40 est rempli par un modèle de la famille Opus (le modèle employé
+  est inscrit au journal des délégations, `docs/ORGANISATION_AGENTS.md`). Ces jugements sont **étiquetés comme venant
+  d'un modèle** et ne comptent pas comme des données de référence validées humainement.
+- Privilégier la **qualification effective de quelques familles prometteuses** plutôt que la qualification simultanée
+  des dix familles prioritaires.
+
+### OPT-22. Optimisations
+- **Date :** 22/12 (soir). **Auteur :** propriétaire. **État :** décidée. Pistes et identifiants :
+  `docs/mesures/OPTIMISATION_PISTES_2212.md`, § 4 et § 5 (PR #89).
+- **Engagées :** P1 (index des clés par mot ou nom en premier argument), P3 (libérer `valider_db` après le contrôle
+  INV-C3), P6 (un seul sha256 par fichier dans le contrôle de la chaîne).
+- **P2 poursuivie** (vérificateur : recherche restreinte à la fermeture du nœud, fermetures mémorisées), avec une
+  **vérification indépendante des preuves acceptées et rejetées, des contre-modèles et des mutants**. Modification
+  critique : elle reçoit en plus la revue Opus ciblée.
+- **Parallélisme :** privilégier le `fork` après chargement avec une file de travail (P4) plutôt que les fils
+  d'exécution partagés (P4 bis).
+- **E1 (cache du K) et E2 (mémoire dans `satisfaction.pl`) reportées** tant que leur nécessité n'est pas démontrée.
+- **Aucune garantie logique n'est modifiée pour obtenir un gain de performance.**
+
+### OBJ-22. Objectif prioritaire
+- **Date :** 22/12 (soir). **Auteur :** propriétaire. **État :** décidée.
+- Produire un **premier ensemble substantiel d'annotations Iconclass fiables, justifiées et reproductibles, à faible coût
+  computationnel**.
+
 ---
 
-## État des questions (tenu à jour ; dernière mise à jour : 22/12)
+## État des questions (tenu à jour ; dernière mise à jour : 22/12, soir)
 
 Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
 CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
 
 ### 1. Décisions prises
 
-Toute entrée des sections I à XIV d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
+Toute entrée des sections I à XVIII d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
 Questions du bilan du 16/12 tranchées depuis :
 
 | identifiant | tranchée par | date |
