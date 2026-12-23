@@ -40,7 +40,7 @@ alternatives(L, Ms, Ss0, Ss, Alts, Ref) :-
     ;   foldl(distribuer(Bs0), As, Bs0-non, Bs2-Abs),
         ( Abs == oui -> Bs1 = Bs0 ; Bs1 = Bs2 )
     ),
-    retirer_douteuses(L, Ss0, Bs1, Bs, Formes),
+    retirer_douteuses(L, Ss, Bs1, Bs, Formes),     % E2 juge le segment de la branche (segments_complets, reprise comprise)
     (   Abs == oui -> maplist(fidelite:terme_du_segment, Ss, Termes), Rc = [coordination_non_resolue(Termes)] ; Rc = [] ),
     findall(alternative_lemme_douteux(F), member(F, Formes), Rl),
     append(Rc, Rl, Rs),

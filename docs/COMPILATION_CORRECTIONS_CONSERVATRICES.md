@@ -886,12 +886,15 @@ plus générale que l'énoncé (« Le visage d'un enfant. » recevait 31A515). C
   tête et absent de la première (ou rattaché à la première mais écrit après la dernière) ; E1 avec un marqueur différent ou
   absent, ou deux compléments au même marqueur ; préposition propre à C2 autre que celle de C1 ; H conjoint ou nié ; relation
   de H à C1 non lue (jamais un type, une propriété ni un `meme` seuls) ; « or/and » écrit sans `conj` devant un complément.
-- **Lemme douteux** (E2, français) : une branche réduite à un nom pluriel dont le lemme employé par la requête n'est ni la
+- **Lemme douteux** (E2, français) : une branche dont le segment (`segments_complets/3`, reprise du contexte comprise) est
+  réduit à un nom pluriel dont le lemme employé par la requête n'est ni la
   forme ni la forme moins « s » ou « x » final est retirée (`alternative_lemme_douteux(Forme)`, `partielle` ; sans branche
   restante, `non_prise_en_charge`). Un lemme égal à la forme n'est pas douteux (§ 3 de la spécification : « lemme différent de
   la forme »).
 
 ### 13.2 Limites déclarées
+- Un `amod` en C1 suivi d'un C2 qui a sa propre préposition (« statue équestre ou en buste ») n'est pas tranché par la
+  spécification : abstention à ce jour (aucune ligne de la base).
 - Les gouverneurs hors de la liste (objet d'un verbe, composé anglais, `compound`) ne sont pas distribués.
 - E2 applique la définition à la lettre : « métaux » → « métal » et « travaux » → « travail », lemmes justes mais pluriels
   irréguliers, sont retirés. C'est une perte de rappel, jamais un faux.
