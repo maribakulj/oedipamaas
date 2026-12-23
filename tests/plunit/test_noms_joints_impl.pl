@@ -6,6 +6,7 @@
 :- use_module('../../oedipamaas/socle/noms_joints').
 :- use_module('../../oedipamaas/socle/noms_propres', []).
 :- use_module('../../oedipamaas/socle/empreinte_code').
+:- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -205,6 +206,32 @@ test(fraicheur_du_lexique) :-
     controler_chaine(B, R, M2), assertion(M2 == [noms_joints_index-produit_remplace]).
 
 :- end_tests(noms_joints_lexique).
+
+% --- le chargement depuis la base (docs/CAMPAGNE_B_D1C.md, § 7) : la commande exige le lexique, les autres lectures
+% échouent au premier candidat
+base_sans_lexique(B) :- tmp_file(base_sans_lexique, B), make_directory(B).
+
+:- begin_tests(noms_joints_chargement, [cleanup(absence_du_lexique)]).
+
+test(la_commande_exige_le_lexique, [error(existence_error(file, F))]) :-
+    absence_du_lexique, base_sans_lexique(B), directory_file_path(B, 'noms_joints_index.pl', F),
+    oedipamaas:exiger_noms_joints(B).
+
+test(chargement_sans_lexique_rien_n_est_mis_a_sa_place) :-
+    absence_du_lexique, base_sans_lexique(B),
+    oedipamaas:charger_noms_joints(B),
+    assertion(\+ predicate_property(noms_joints_index:nom_joint(_), defined)).
+
+test(sans_lexique_un_candidat_arrete_la_lecture, [error(existence_error(lexique_des_noms_joints, noms_joints_index))]) :-
+    absence_du_lexique, base_sans_lexique(B), oedipamaas:charger_noms_joints(B), joseph(T, S), noms(T, S, _).
+
+test(le_lexique_de_la_base_satisfait_la_commande) :-
+    absence_du_lexique, base_sans_lexique(B), directory_file_path(B, 'noms_joints_index.pl', F),
+    ecrire_noms_joints(F, ['JOSEPH OF ARIMATHAEA']),
+    oedipamaas:exiger_noms_joints(B),
+    findall(K, noms_joints_index:nom_joint(K), Ks), assertion(Ks == ['JOSEPH OF ARIMATHAEA']).
+
+:- end_tests(noms_joints_chargement).
 
 % --- la construction : les notations d'individu seules (docs/CAMPAGNE_B_D1C.md, § 7) ; demande OEDIPAMAAS_BASE (WordNet)
 base_la :- getenv('OEDIPAMAAS_BASE', B), directory_file_path(B, 'wordnet.qlf', F), exists_file(F).

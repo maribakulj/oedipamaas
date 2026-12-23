@@ -99,8 +99,8 @@ charger_base(Base) :-
     ),
     preparer_t1t2.
 
-% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass, WordNet et le lexique des
-% noms joints. Ni la
+% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass, WordNet et, s'il y est, le
+% lexique des noms joints. Ni la
 % morphologie, ni l'index de T1/T2, ni la couche de sens n'y sont : ils ne sont pas chargés, et le module
 % raisonnement n'est pas nécessaire (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
 charger_ressources(Base) :-
@@ -110,15 +110,23 @@ charger_ressources(Base) :-
     ),
     charger_noms_joints(Base).
 
-% le lexique des noms joints par une particule (R-J, interpretation.pl) : pas de repli ; absent de la base, c'est une erreur.
-% Un module noms_joints_index déjà présent (un test qui le fournit) est gardé.
+% le lexique des noms joints par une particule (R-J, interpretation.pl) : chargé s'il est dans la base. Absent, rien n'est
+% mis à sa place : le lecteur lève son erreur au premier texte qui le demande (interpretation:nom_joint_atteste/1) ; la
+% commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà
+% présent (un test qui le fournit) est gardé.
 charger_noms_joints(Base) :-
     (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
     ;   directory_file_path(Base, 'noms_joints_index.pl', F),
-        (   exists_file(F) -> load_files(F, [redefine_module(true)])
-        ;   throw(error(existence_error(file, F),
-                        context(charger_ressources/1, 'lexique des noms joints absent de la base : swipl outils/base/reconstruire_chaine.pl BASE (docs/INSTALLATION.md)')))
-        )
+        (   exists_file(F) -> load_files(F, [redefine_module(true)]) ; true )
+    ).
+
+% la commande : le lexique est demandé au chargement, avant tout document
+exiger_noms_joints(Base) :-
+    charger_noms_joints(Base),
+    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
+    ;   directory_file_path(Base, 'noms_joints_index.pl', F),
+        throw(error(existence_error(file, F),
+                    context(exiger_noms_joints/1, 'lexique des noms joints absent de la base : swipl outils/base/reconstruire_chaine.pl BASE (docs/INSTALLATION.md)')))
     ).
 
 % la morphologie (T1/T2 et outils de compilation) : après WordNet, son index se construit au chargement
@@ -572,6 +580,7 @@ une_ligne(noyau(Analyses), Ctx, Vs, Item, L) :- ligne_noyau(Ctx, Vs, Analyses, I
 une_ligne(historique(Vold, ParLangue, Tr), Ctx, Vs, Item, L) :- ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, Item, L).
 
 charger_chemin(Ctx, Langues) :-
+    exiger_noms_joints(Ctx.base),
     (   Ctx.raisonneur == noyau -> charger_noyau(Ctx.base, Langues, Ctx.k)
     ;   charger_base(Ctx.base), echauffer_historique(Langues)
     ).
