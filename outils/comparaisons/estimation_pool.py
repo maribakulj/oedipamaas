@@ -19,8 +19,10 @@ README). La somme sans cette pondération est rapportée sous le nom « globale_
 
 Intervalles (§ 7.3), clé « intervalles » de la sortie, par famille de notations, système ou vue et langue : bootstrap
 PAR TEXTE (les textes annotés sont rééchantillonnés avec remise dans chaque strate de leur tirage, avec tous leurs
-couples jugés et leurs poids d'inclusion), estimateur recalculé à chaque réplique, effet de plan, taille effective,
-repère de Clopper-Pearson et indicateurs des niveaux A et B du critère R1 (§ 7.2).
+couples jugés et leurs poids d'inclusion), estimateur recalculé à chaque réplique, effet de plan d (au moins 1),
+taille effective n' et erreurs effectives e', borne de décision (la plus basse du percentile 5 du bootstrap et de
+Clopper-Pearson sur (n', e')), repère de Clopper-Pearson sur les comptes bruts et indicateurs des niveaux A et B du
+critère R1 (§ 7.2).
 """
 import argparse
 import json
@@ -40,9 +42,8 @@ from pool import (Erreur, GRAINE, SYSTEMES, chaine, ecrire_json, empreinte, lire
 
 UNIVERS = {"u_tout": "rangs", "u_k": "rangs_u_k"}    # BANC § 2.7
 REPLIQUES = 10000                                    # BANC § 7.3 : 10 000 répliques
-# BANC § 7.2, R1 : (niveau, borne inférieure minimale de la précision STRICTE) ; § 7.3 : taille effective minimale
+# BANC § 7.2, R1 : (niveau, borne de décision minimale de la précision STRICTE) ; § 7.3 : « pas de seuil séparé sur n' »
 NIVEAUX = (("B", 0.92), ("A", 0.95))
-TAILLE_EFFECTIVE_MINIMALE = 200
 TOLERANCE = 1e-9                                     # arrondis des flottants : répliques égales, seuils atteints
 ETIQUETTE_CP = "repère, observations supposées indépendantes"
 
@@ -236,39 +237,80 @@ def quantile(tries, pour_mille):
     return tries[max(-(-len(tries) * pour_mille // 1000), 1) - 1]
 
 
-def clopper_pearson_inferieure(justes, n, risque=0.05):
-    """Borne inférieure exacte unilatérale (BANC § 7.2, « convention de la borne ») : le p tel que
-    P(Bin(n, p) >= justes) = risque, par dichotomie."""
-    if not 0 <= justes <= n or n < 1:
-        raise Erreur("comptes impossibles pour Clopper-Pearson : %r sur %r" % (justes, n))
-    if justes == 0:
-        return 0.0
-    logs = [math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1) for k in range(justes, n + 1)]
+def _fraction_continue_beta(a, b, x):
+    """Fraction continue de la fonction bêta incomplète (méthode de Lentz), convergente pour x <= (a+1)/(a+b+2)."""
+    petit = 1e-300
+    c, d = 1.0, 1.0 - (a + b) * x / (a + 1)
+    d = 1.0 / (d if abs(d) > petit else petit)
+    h = d
+    for m in range(1, 10000):
+        m2 = 2 * m
+        for coef in (m * (b - m) * x / ((a + m2 - 1) * (a + m2)),
+                     -(a + m) * (a + b + m) * x / ((a + m2) * (a + m2 + 1))):
+            d = 1.0 + coef * d
+            d = 1.0 / (d if abs(d) > petit else petit)
+            c = 1.0 + coef / c
+            c = c if abs(c) > petit else petit
+            h *= d * c
+        if abs(d * c - 1.0) < 1e-15:
+            return h
+    raise Erreur("bêta incomplète sans convergence : a = %r, b = %r, x = %r" % (a, b, x))
+
+
+def beta_incomplete_regularisee(x, a, b):
+    """I_x(a, b), fonction de répartition de la loi Beta(a, b), a et b réels strictement positifs (BANC § 7.3 : « un
+    e' non entier traité par la loi bêta »)."""
+    if not (a > 0 and b > 0 and 0 <= x <= 1):
+        raise Erreur("bêta incomplète hors domaine : a = %r, b = %r, x = %r" % (a, b, x))
+    if x in (0, 1):
+        return float(x)
+    if x > (a + 1) / (a + b + 2):                     # symétrie I_x(a, b) = 1 - I_{1-x}(b, a)
+        return 1.0 - beta_incomplete_regularisee(1 - x, b, a)
+    devant = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log1p(-x))
+    return devant * _fraction_continue_beta(a, b, x) / a
+
+
+def quantile_beta(q, a, b):
+    """Quantile d'ordre q de la loi Beta(a, b), par bissection."""
     bas, haut = 0.0, 1.0
     for _ in range(60):
-        p = (bas + haut) / 2
-        lp, lq = math.log(p), math.log1p(-p)
-        queue = math.fsum(math.exp(c + k * lp + (n - k) * lq) for k, c in enumerate(logs, justes))
-        bas, haut = (p, haut) if queue < risque else (bas, p)
+        x = (bas + haut) / 2
+        bas, haut = (x, haut) if beta_incomplete_regularisee(x, a, b) < q else (bas, x)
     return (bas + haut) / 2
 
 
-def niveaux(borne, taille_effective):
-    """Critère R1 seul (BANC § 7.2) avec la taille effective exigée par le § 7.3. Renvoie les indicateurs des deux
-    niveaux et, quand l'un est faux, ses raisons."""
+def _verifier_comptes(justes, n):
+    if not (n > 0 and 0 <= justes <= n):
+        raise Erreur("comptes impossibles pour Clopper-Pearson : %r sur %r" % (justes, n))
+
+
+def clopper_pearson_inferieure(justes, n, risque=0.05):
+    """Borne inférieure exacte unilatérale (BANC § 7.2, « convention de la borne ») : quantile `risque` de
+    Beta(justes, n - justes + 1) ; 0 sans juste. `justes` et `n` réels (§ 7.3 : n' - e' sur n') ; sans erreur,
+    la valeur est 0,05^(1/n)."""
+    _verifier_comptes(justes, n)
+    return quantile_beta(risque, justes, n - justes + 1) if justes else 0.0
+
+
+def clopper_pearson_superieure(justes, n, risque=0.05):
+    """Borne supérieure exacte unilatérale (BANC § 7.3) : quantile 1 - `risque` de Beta(justes + 1, n - justes) ;
+    1 sans erreur."""
+    _verifier_comptes(justes, n)
+    return quantile_beta(1 - risque, justes + 1, n - justes) if justes < n else 1.0
+
+
+def niveaux(borne):
+    """Critère R1 seul (BANC § 7.2), sur la borne de décision du § 7.3. Renvoie les indicateurs des deux niveaux et,
+    quand l'un est faux, sa raison."""
     res = {}
     for nom, seuil in NIVEAUX:
-        raisons = []
+        raison = None
         if borne is None:
-            raisons.append("borne non calculable")
+            raison = "borne non calculable"
         elif borne < seuil - TOLERANCE:
-            raisons.append("borne inférieure %.4f < %.2f" % (borne, seuil))
-        if taille_effective is None:
-            raisons.append("taille effective non calculable")
-        elif taille_effective < TAILLE_EFFECTIVE_MINIMALE:
-            raisons.append("taille effective %.1f < %d" % (taille_effective, TAILLE_EFFECTIVE_MINIMALE))
-        res["niveau_%s" % nom] = not raisons
-        res["raison_niveau_%s" % nom] = " ; ".join(raisons) or None
+            raison = "borne de décision %.4f < %.2f" % (borne, seuil)
+        res["niveau_%s" % nom] = raison is None
+        res["raison_niveau_%s" % nom] = raison
     return res
 
 
@@ -286,27 +328,35 @@ def _mesure(num, den, colonne_num, colonne_den, justes, n):
     d'origine ; `colonne_num`/`colonne_den` les mêmes par réplique ; `justes`/`n` les comptes bruts."""
     p = float(num / den) if den else None
     valeurs = sorted(a / b for a, b in zip(colonne_num, colonne_den) if b > 0) if den else []
-    res = {"estimation": p, "borne_inferieure_95": None, "borne_superieure_95": None, "bilaterale_95": None,
-           "effet_de_plan": None, "taille_effective": None, "degenere": None,
+    res = {"estimation": p, "borne_inferieure_95": None, "borne_superieure_95": None,
+           "percentile_5": None, "percentile_95": None, "bilaterale_95": None,
+           "effet_de_plan": None, "taille_effective": None, "erreurs_effectives": None, "degenere": None,
            # répliques qui ne tirent aucun couple de la cellule : précision non définie, hors des quantiles
            "repliques_sans_code": len(colonne_den) - len(valeurs) if den else None,
            "clopper_pearson": {"justes": justes, "n": n, "etiquette": ETIQUETTE_CP,
                                "borne_inferieure_95": clopper_pearson_inferieure(justes, n) if n else None}}
     if len(valeurs) < 2:
         return res
-    # BANC § 4.3 : « aucune strate ne reçoit un intervalle de largeur nulle » ; des répliques toutes égales ne
-    # donnent ni borne ni effet de plan (le § 7.3 ne dit pas quoi mettre à leur place : README)
+    # répliques toutes égales : bootstrap dégénéré, ignoré (BANC § 7.3 ; § 4.3 : aucun intervalle de largeur nulle)
     res["degenere"] = valeurs[-1] - valeurs[0] <= TOLERANCE
-    if res["degenere"]:
-        return res
-    variance = statistics.variance(valeurs)
-    res["borne_inferieure_95"] = quantile(valeurs, 50)        # BANC § 7.3 : unilatérale, percentile 5
-    res["borne_superieure_95"] = quantile(valeurs, 950)       # unilatérale, percentile 95
-    res["bilaterale_95"] = [quantile(valeurs, 25), quantile(valeurs, 975)]     # § 7.2 : pour information
-    if 0 < num < den:
-        # variance bootstrap / variance binomiale d'un tirage simple de même taille n ; taille effective = n / effet
-        res["effet_de_plan"] = variance / (p * (1 - p) / n)
-        res["taille_effective"] = n / res["effet_de_plan"]
+    effet = 1.0
+    if not res["degenere"]:
+        # BANC § 7.3 : d = variance bootstrap / variance binomiale d'un tirage simple de même taille n,
+        # « plafonné vers le bas à 1 »
+        effet = max(1.0, statistics.variance(valeurs) / (p * (1 - p) / n))
+    taille = n / effet                                        # BANC § 7.3 : n' = n / d
+    erreurs = taille * float(1 - num / den)                   # e' = n' x (1 - p), p pondérée
+    inferieure = clopper_pearson_inferieure(taille - erreurs, taille)          # BANC § 7.3, borne (b)
+    superieure = clopper_pearson_superieure(taille - erreurs, taille)
+    res.update(effet_de_plan=effet, taille_effective=taille, erreurs_effectives=erreurs)
+    if not res["degenere"]:
+        res["percentile_5"] = quantile(valeurs, 50)           # BANC § 7.3, borne (a)
+        res["percentile_95"] = quantile(valeurs, 950)
+        res["bilaterale_95"] = [quantile(valeurs, 25), quantile(valeurs, 975)]     # § 7.2 : pour information
+        # borne de décision : la plus basse des deux ; en haut (R3), la plus haute
+        inferieure = min(inferieure, res["percentile_5"])
+        superieure = max(superieure, res["percentile_95"])
+    res["borne_inferieure_95"], res["borne_superieure_95"] = inferieure, superieure
     return res
 
 
@@ -379,8 +429,7 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
                          "couples": comptes[2], "indecidables": indecidables, "langues_non_representees": absentes}
                 for i, nom in enumerate(("stricte", "large")):
                     ligne[nom] = _mesure(totaux[i], totaux[2], colonne(par_grandeur[i]), den, comptes[i], comptes[2])
-                st = ligne["stricte"]
-                ligne.update(niveaux(st["borne_inferieure_95"], st["taille_effective"]))
+                ligne.update(niveaux(ligne["stricte"]["borne_inferieure_95"]))
                 if langue == "globale":                # BANC § 7.2 : une famille se qualifie par langue
                     for nom, _ in NIVEAUX:
                         ligne["niveau_%s" % nom] = False

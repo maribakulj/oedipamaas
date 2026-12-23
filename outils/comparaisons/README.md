@@ -152,42 +152,45 @@ Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, 
 ## Intervalles selon le plan de tirage (protocole § 7.2 et § 7.3, version de la PR 103)
 
 La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés ne changent pas. Fonctions publiques :
-`intervalles`, `niveaux`, `multiplicites`, `strates_des_textes`, `clopper_pearson_inferieure`, `famille_n3`, `quantile`.
+`intervalles`, `niveaux`, `multiplicites`, `strates_des_textes`, `quantile`, `famille_n3`,
+`clopper_pearson_inferieure`, `clopper_pearson_superieure`, `beta_incomplete_regularisee`, `quantile_beta`.
 
 - **Bootstrap par texte** : dans chaque strate du tirage des textes, on tire avec remise autant de textes annotés que la
   strate en a, avec tous leurs couples jugés et leurs poids 1/π ; l'estimateur par ratio (strict et large) est recalculé
   à chaque réplique. `pool.py` ne stratifie le tirage que par **langue** : c'est la seule strate (le genre et T-réel ne
   sont pas enregistrés). Graine publique 20261220, 10 000 répliques ; la suite de chaque strate ne dépend que de la graine
   et de la strate. Quantiles au rang le plus proche (percentile 5 et 95 ; 2,5 et 97,5 pour information).
-- **Effet de plan** = variance des répliques / (p(1 − p)/n), avec p l'estimation et n le nombre de couples jugés juste ou
-  fausse ; **taille effective** = n / effet de plan, non plafonnée à n.
+- **Effet de plan** d = variance des répliques / (p(1 − p)/n), avec p l'estimation pondérée et n le nombre de couples
+  jugés juste ou fausse, **plafonné vers le bas à 1** ; **taille effective** n' = n / d ; **erreurs effectives**
+  e' = n' × (1 − p).
+- **Borne de décision** (`borne_inferieure_95`) : la plus basse du percentile 5 du bootstrap et de la borne unilatérale
+  de Clopper-Pearson sur (n', e'), quantile 5 % de Beta(n' − e', e' + 1). `borne_superieure_95` (même principe, pour
+  R3) : la plus haute du percentile 95 et du quantile 95 % de Beta(n' − e' + 1, e'). La fonction bêta incomplète est
+  écrite dans le module (fraction continue), le quantile par bissection : bibliothèque standard seulement.
+- **Bootstrap dégénéré** (répliques toutes égales, par exemple aucune erreur observée) : ignoré (`degenere` vrai,
+  percentiles à `null`), d = 1, la borne de Clopper-Pearson seule ; sans erreur, 0,05^(1/n').
 - **Cellules** : famille (préfixes `--famille`, sinon les familles N3 du pool : deux chiffres et une lettre ; les couples
   d'une autre forme sont comptés dans `couples_sans_famille_N3`) × système (liste entière, `seuil` null ; plus chaque rang
   de `--seuils`) ou vue O-c × langue, plus `globale` (pondérée par la fraction de tirage). Champs : `famille`, `systeme`,
   `seuil`, `langue`, `textes_du_tirage`, `textes` (avec au moins un couple jugé juste ou fausse), `couples`,
   `indecidables`, `langues_non_representees`, `stricte` et `large` {`estimation`, `borne_inferieure_95`,
-  `borne_superieure_95`, `bilaterale_95`, `effet_de_plan`, `taille_effective`, `degenere`, `repliques_sans_code`,
-  `clopper_pearson` {`justes`, `n`, `borne_inferieure_95`, `etiquette`}}, `niveau_B`, `raison_niveau_B`, `niveau_A`,
-  `raison_niveau_A`.
-- **Niveaux** : critère R1 seul, sur la précision stricte (B : borne ≥ 0,92 ; A : ≥ 0,95 ; taille effective ≥ 200).
-  Ce n'est pas la qualification d'une famille (R2 à R9, jeu indépendant, § 7.1). La ligne `globale` n'a jamais de niveau.
-- **Bootstrap dégénéré** (répliques toutes égales, par exemple aucune erreur observée) : ni borne, ni effet de plan, ni
-  niveau (`degenere` vrai) ; le § 4.3 interdit un intervalle de largeur nulle.
-- **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées.
+  `borne_superieure_95`, `percentile_5`, `percentile_95`, `bilaterale_95`, `effet_de_plan`, `taille_effective`,
+  `erreurs_effectives`, `degenere`, `repliques_sans_code`, `clopper_pearson` {`justes`, `n`, `borne_inferieure_95`,
+  `etiquette`}}, `niveau_B`, `raison_niveau_B`, `niveau_A`, `raison_niveau_A`. `clopper_pearson` reste le repère sur les
+  comptes bruts, qui ne décide pas.
+- **Niveaux** : critère R1 seul, sur la borne de décision de la précision stricte (B : ≥ 0,92 ; A : ≥ 0,95), sans seuil
+  séparé sur n'. Ce n'est pas la qualification d'une famille (R2 à R9, jeu indépendant, § 7.1). La ligne `globale` n'a
+  jamais de niveau.
+- **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées. Avec moins de deux
+  répliques définies, aucune borne.
 
-**Points à trancher, non choisis ici** (mesurés sur des données factices, un couple par texte) :
+**Limites de la règle** (conséquences du § 7.3, non corrigées ici) : quand le bootstrap dégénère, d n'est pas mesurable
+et vaut 1, même si les codes viennent de peu de textes. Une cellule de 200 codes sans erreur, ou dont tous les codes
+viennent d'un seul texte, est traitée comme 200 observations indépendantes.
 
-1. Sur 200 codes indépendants, le percentile 5 du bootstrap est plus indulgent que les repères du § 7.2 : il passe B
-   jusqu'à **10** erreurs (repère et décision : 9) et A jusqu'à **6** erreurs (repère : 4).
-2. La taille effective d'un tirage indépendant de 200 codes vaut 200 au bruit de simulation près (de 1 à 2 %) : le seuil
-   « ≥ 200 » s'y joue sur ce bruit.
-3. Une famille sans aucune erreur observée (bootstrap dégénéré) n'obtient aucun niveau, alors qu'une famille avec
-   quelques erreurs peut l'obtenir.
-4. Une cellule où les textes ont tous à peu près la même proportion de justes a un effet de plan inférieur à 1, donc une
-   taille effective supérieure au nombre de codes.
-
-Non calculés : R2 (par genre), R3 (sûreté), R4 (traçabilité) ; l'intervalle du nombre absolu de justes (§ 7.4) ; la borne
-de Wilson par strate du § 4.3.
+Non calculés : R2 (par genre : le genre n'est pas enregistré), R3 (sûreté : les jugements ne disent pas si un faux porte
+sur une entité niée ou absente), R4 (traçabilité) ; l'intervalle du nombre absolu de justes (§ 7.4) ; la borne de Wilson
+par strate du § 4.3.
 
 ## Limite déclarée
 

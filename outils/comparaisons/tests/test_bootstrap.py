@@ -1,6 +1,6 @@
 """Tests de la borne de précision selon le plan de tirage (bootstrap par texte), d'après
-BANC_COMPARATIF_CODAGE_LIBRE.md, § 7.2 et § 7.3 (version de la PR 103). Données factices ; les valeurs attendues
-viennent du protocole ou d'un calcul fait ici."""
+BANC_COMPARATIF_CODAGE_LIBRE.md, § 7.2 et § 7.3 (version de la PR 103 : borne de décision). Données factices ; les
+valeurs attendues viennent du protocole ou d'un calcul fait ici."""
 import json
 import math
 import subprocess
@@ -47,21 +47,91 @@ def cp_par_somme(k, n, risque=0.05):
     return bas
 
 
+def beta_par_integration(x, a, b, pas=20000):
+    """Recalcul indépendant de I_x(a, b) pour a, b >= 2 : règle de Simpson sur la densité."""
+    cste = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+
+    def densite(t):
+        return math.exp(cste + (a - 1) * math.log(t) + (b - 1) * math.log1p(-t)) if 0 < t < 1 else 0.0
+
+    h = x / pas
+    somme = densite(0) + densite(x) + math.fsum((4 if i % 2 else 2) * densite(i * h) for i in range(1, pas))
+    return somme * h / 3
+
+
+def decision(s):
+    """Borne (b) du § 7.3, recalculée à partir de l'estimation et de la taille effective publiées."""
+    n = s["taille_effective"]
+    assert s["erreurs_effectives"] == pytest.approx(n * (1 - s["estimation"]))
+    return estimation_pool.clopper_pearson_inferieure(n - s["erreurs_effectives"], n)
+
+
 def test_clopper_pearson_valeurs_du_protocole():
-    """§ 7.2 : 4 erreurs sur 200 : 0,9548 ; 9 erreurs : 0,9228 (unilatérale) et 0,9163 (bilatérale à 95 %)."""
+    """§ 7.2 : 9 erreurs sur 200 : 0,9228 (unilatérale) et 0,9163 (bilatérale à 95 %) ; 4 sur 200 : 0,9548 ; historique
+    des seuils : 2 sur 150 : 0,959 ; § 7.3 : sans erreur, 0,05^(1/n)."""
     cp = estimation_pool.clopper_pearson_inferieure
-    assert cp(196, 200) == pytest.approx(0.9548, abs=5e-5)
     assert cp(191, 200) == pytest.approx(0.9228, abs=5e-5)
+    assert cp(196, 200) == pytest.approx(0.9548, abs=5e-5)
+    assert cp(148, 150) == pytest.approx(0.959, abs=5e-4)
+    assert cp(200, 200) == pytest.approx(0.05 ** (1 / 200), abs=1e-12)
     assert cp(191, 200, 0.025) == pytest.approx(0.9163, abs=5e-5)
-    assert cp(191, 200) == pytest.approx(cp_par_somme(191, 200), abs=1e-9)
-    assert cp(0, 7) == 0.0 and cp(7, 7) == pytest.approx(0.05 ** (1 / 7))
-    with pytest.raises(pool.Erreur):
-        cp(3, 2)
+    for k, n in ((191, 200), (196, 200), (148, 150), (1, 7), (45, 50), (3, 1000)):
+        assert cp(k, n) == pytest.approx(cp_par_somme(k, n), abs=1e-9), (k, n)
+    assert cp(0, 7) == 0.0 and cp(7, 7) == pytest.approx(0.05 ** (1 / 7), abs=1e-12)
+    for k, n in ((3, 2), (-1, 5), (0, 0)):
+        with pytest.raises(pool.Erreur):
+            cp(k, n)
+
+
+def test_beta_incomplete_et_quantile_non_entiers():
+    """§ 7.3 : un e' non entier passe par la loi bêta : borne inférieure = quantile 5 % de Beta(n' - e', e' + 1)."""
+    inc, q = estimation_pool.beta_incomplete_regularisee, estimation_pool.quantile_beta
+    for x, a, b in ((0.3, 2.5, 3.5), (0.9, 40.2, 3.7), (0.95, 180.6, 9.4), (0.5, 7, 7)):
+        assert inc(x, a, b) == pytest.approx(beta_par_integration(x, a, b), abs=1e-9), (x, a, b)
+    assert inc(0, 2, 3) == 0.0 and inc(1, 2, 3) == 1.0
+    # cas à formule close : I_x(a, 1) = x^a, I_x(1, b) = 1 - (1 - x)^b
+    assert inc(0.8, 3.3, 1) == pytest.approx(0.8 ** 3.3) and inc(0.2, 1, 0.4) == pytest.approx(1 - 0.8 ** 0.4)
+    n, e = 187.3, 8.6
+    borne = estimation_pool.clopper_pearson_inferieure(n - e, n)
+    assert borne == pytest.approx(q(0.05, n - e, e + 1), abs=1e-12)
+    assert beta_par_integration(borne, n - e, e + 1) == pytest.approx(0.05)
+    # monotonie entre valeurs entières
+    cp = estimation_pool.clopper_pearson_inferieure
+    assert cp(191, 200) > cp(190.5, 200) > cp(190, 200)
+    for args in ((0.5, 0, 1), (0.5, 1, 0), (1.2, 2, 2)):
+        with pytest.raises(pool.Erreur):
+            inc(*args)
+
+
+def test_borne_superieure_de_clopper_pearson():
+    """§ 7.3 : symétrique de la borne inférieure ; repères de R3 (§ 7.2 : au plus 2 pour 100 textes : 0 faux sur 200,
+    au plus 1 sur 300)."""
+    sup = estimation_pool.clopper_pearson_superieure
+    for k, n in ((0, 200), (9, 200), (2.4, 30.5)):
+        assert sup(k, n) == pytest.approx(1 - estimation_pool.clopper_pearson_inferieure(n - k, n), abs=1e-12)
+    assert sup(0, 200) <= 0.02 < sup(1, 200)
+    assert sup(1, 300) <= 0.02 < sup(2, 300)
+    assert sup(5, 5) == 1.0
+
+
+@pytest.mark.parametrize("n,erreurs,b,a", [
+    (200, 4, True, True), (200, 5, True, False), (200, 9, True, False), (200, 10, False, False),
+    (100, 2, True, False)])                       # § 7.3 : pas de seuil séparé sur n'
+def test_reperes_des_niveaux_sur_codes_independants(n, erreurs, b, a):
+    """§ 7.2 : sur 200 codes indépendants, au plus 9 erreurs pour B et 4 pour A ; § 7.3 : la borne (b) garantit qu'aucun
+    plan ne qualifie plus facilement, le percentile du bootstrap n'est jamais employé seul."""
+    couples, textes = independants(n, erreurs)
+    x = ligne(estimation_pool.intervalles(couples, textes))
+    s = x["stricte"]
+    assert (x["niveau_B"], x["niveau_A"]) == (b, a), s
+    assert s["effet_de_plan"] >= 1 and s["taille_effective"] <= n
+    assert s["borne_inferieure_95"] == pytest.approx(min(s["percentile_5"], decision(s)))
+    assert s["borne_inferieure_95"] <= cp_par_somme(n - erreurs, n) + 1e-9
 
 
 def test_textes_justes_ou_faux_en_bloc():
-    """40 textes de 10 couples, 4 textes entièrement faux : l'effet de plan vaut environ 10 (les couples d'un texte),
-    la taille effective tombe vers 40 pour 400 codes, et la borne est sous le repère d'indépendance."""
+    """40 textes de 10 couples, 4 textes entièrement faux : d vaut environ 10 (les couples d'un texte), n' tombe vers
+    40 pour 400 codes, et la borne est sous le repère d'indépendance."""
     textes = [texte(i) for i in range(40)]
     couples = [couple(i, "25F%d" % j, FAUX if i < 4 else JUSTE, rang=j) for i in range(40) for j in range(1, 11)]
     x = ligne(estimation_pool.intervalles(couples, textes))
@@ -69,22 +139,46 @@ def test_textes_justes_ou_faux_en_bloc():
     assert (x["textes"], x["textes_du_tirage"], x["couples"], s["estimation"]) == (40, 40, 400, 0.9)
     assert 8.5 < s["effet_de_plan"] < 11.5 and 35 < s["taille_effective"] < 47
     assert s["taille_effective"] == pytest.approx(x["couples"] / s["effet_de_plan"])
+    assert s["borne_inferieure_95"] == pytest.approx(min(s["percentile_5"], decision(s)))
     assert s["borne_inferieure_95"] < s["clopper_pearson"]["borne_inferieure_95"] - 0.03
+    assert s["borne_superieure_95"] >= s["percentile_95"]
     assert s["clopper_pearson"]["justes"] == 360 and s["clopper_pearson"]["n"] == 400
-    assert x["niveau_B"] is False and "taille effective" in x["raison_niveau_B"]
+    assert x["niveau_B"] is False and "borne de décision" in x["raison_niveau_B"]
 
 
-def test_couples_independants_proche_de_clopper_pearson():
-    """§ 7.3 : « Clopper-Pearson sert de contrôle quand l'effet de plan est proche de 1 »."""
-    couples, textes = independants(200, 10)
-    s = ligne(estimation_pool.intervalles(couples, textes))["stricte"]
-    assert s["estimation"] == 0.95 and s["degenere"] is False
-    assert 0.9 < s["effet_de_plan"] < 1.1 and 180 < s["taille_effective"] < 222
-    assert s["clopper_pearson"]["borne_inferieure_95"] == pytest.approx(cp_par_somme(190, 200), abs=1e-9)
-    assert s["clopper_pearson"]["etiquette"] == "repère, observations supposées indépendantes"
-    assert s["borne_inferieure_95"] == pytest.approx(cp_par_somme(190, 200), abs=0.015)
-    bas, haut = s["bilaterale_95"]
-    assert bas <= s["borne_inferieure_95"] < s["estimation"] < s["borne_superieure_95"] <= haut
+def test_memes_comptes_groupes_par_texte_perdent_le_niveau():
+    """§ 7.3 : 200 codes et 8 erreurs passent B s'ils sont indépendants ; groupés (50 textes de 4 codes, 2 textes
+    entièrement faux), d > 1, la borne est plus basse et B n'est plus atteint."""
+    couples, textes = independants(200, 8)
+    seul = ligne(estimation_pool.intervalles(couples, textes))
+    textes = [texte(i) for i in range(50)]
+    couples = [couple(i, "25F%d" % j, FAUX if i < 2 else JUSTE, rang=j) for i in range(50) for j in range(1, 5)]
+    groupe = ligne(estimation_pool.intervalles(couples, textes))
+    assert seul["stricte"]["estimation"] == groupe["stricte"]["estimation"] == 0.96
+    assert groupe["stricte"]["effet_de_plan"] > 2
+    assert groupe["stricte"]["borne_inferieure_95"] < seul["stricte"]["borne_inferieure_95"] - 0.02
+    assert seul["niveau_B"] is True and groupe["niveau_B"] is False
+
+
+def test_poids_inegaux_augmentent_l_effet_de_plan():
+    """§ 7.3 : 100 textes de poids 1 et 100 de poids 10, un code chacun, 5 erreurs de poids 10 : p = 1 - 50/1100. La
+    variance linéarisée du ratio, calculée ici, donne d d'environ 1,8 ; la borne tombe sous B, alors que les comptes
+    bruts (5 sur 200) passeraient."""
+    textes = [texte(i) for i in range(200)]
+    poids = [1] * 100 + [10] * 100
+    faux = set(range(100, 105))
+    couples = [couple(i, "25F1", FAUX if i in faux else JUSTE, Fraction(1, poids[i])) for i in range(200)]
+    x = ligne(estimation_pool.intervalles(couples, textes))
+    s = x["stricte"]
+    p = 1 - 50 / 1100
+    variance = sum(w ** 2 * ((i not in faux) - p) ** 2 for i, w in enumerate(poids)) / 1100 ** 2
+    attendu = variance / (p * (1 - p) / 200)
+    assert s["estimation"] == pytest.approx(p) and 1.7 < attendu < 1.9
+    assert s["effet_de_plan"] == pytest.approx(attendu, rel=0.08)
+    assert s["taille_effective"] == pytest.approx(200 / s["effet_de_plan"])
+    assert s["borne_inferieure_95"] == pytest.approx(min(s["percentile_5"], decision(s)))
+    assert s["borne_inferieure_95"] < 0.92 < s["clopper_pearson"]["borne_inferieure_95"]
+    assert x["niveau_B"] is False
 
 
 def test_deterministe_a_graine_fixee():
@@ -116,6 +210,10 @@ def test_poids_d_inclusion_inegaux_a_la_main():
                couple(4, "25F2", FAUX, 1, "en")]
     res = estimation_pool.intervalles(couples, textes, ensemble_commun={"fr": 10, "en": 4}, repliques=400)
     fr = ligne(res)
+    for l in (fr, ligne(res, langue="globale")):                   # e' d'après l'estimation pondérée (§ 7.3)
+        for g in ("stricte", "large"):
+            assert l[g]["effet_de_plan"] >= 1
+            assert l[g]["borne_inferieure_95"] <= decision(l[g]) + 1e-12
     assert fr["stricte"]["estimation"] == pytest.approx(1 / 26) and fr["large"]["estimation"] == pytest.approx(6 / 26)
     assert (fr["couples"], fr["indecidables"], fr["textes"]) == (3, 1, 2)
     assert fr["stricte"]["clopper_pearson"]["justes"] == 1 and fr["large"]["clopper_pearson"]["justes"] == 2
@@ -135,8 +233,18 @@ def test_repliques_recalculent_le_ratio_de_horvitz_thompson():
     a, b, c = (m[k] for k in sorted(m))
     valeurs = sorted((a[r] + 20 * b[r]) / (6 * a[r] + 20 * b[r] + c[r]) for r in range(1000))
     s = ligne(estimation_pool.intervalles(couples, textes, repliques=1000))["stricte"]
-    assert s["borne_inferieure_95"] == pytest.approx(valeurs[49])              # rang 50 sur 1000 : percentile 5
-    assert s["borne_superieure_95"] == pytest.approx(valeurs[949])
+    assert s["percentile_5"] == pytest.approx(valeurs[49])                     # rang 50 sur 1000 : percentile 5
+    assert s["percentile_95"] == pytest.approx(valeurs[949])
+    # § 7.3 : avec trois textes, la borne retenue est la plus basse (en haut : la plus haute) des deux
+    p = 21 / 27
+    moyenne = math.fsum(valeurs) / 1000
+    d = max(1.0, math.fsum((v - moyenne) ** 2 for v in valeurs) / 999 / (p * (1 - p) / 4))
+    n = 4 / d
+    cp_bas = estimation_pool.quantile_beta(0.05, n * p, n * (1 - p) + 1)
+    cp_haut = estimation_pool.quantile_beta(0.95, n * p + 1, n * (1 - p))
+    assert s["effet_de_plan"] == pytest.approx(d)
+    assert s["borne_inferieure_95"] == pytest.approx(min(valeurs[49], cp_bas))
+    assert s["borne_superieure_95"] == pytest.approx(max(valeurs[949], cp_haut))
     assert s["bilaterale_95"] == pytest.approx([valeurs[24], valeurs[974]])
 
 
@@ -146,29 +254,21 @@ def test_strates_de_langue_conservees():
     textes = [texte(i, lg) for lg in ("fr", "en") for i in range(5)]
     couples = [couple(i, "25F1", JUSTE if lg == "fr" else FAUX, langue=lg) for lg in ("fr", "en") for i in range(5)]
     g = ligne(estimation_pool.intervalles(couples, textes, repliques=300), langue="globale")
-    assert g["stricte"]["estimation"] == 0.5 and g["stricte"]["degenere"] is True
+    s = g["stricte"]
+    assert s["estimation"] == 0.5 and s["degenere"] is True
+    # répliques toutes égales avec des erreurs : d = 1 (plancher), la borne (b) seule
+    assert (s["effet_de_plan"], s["taille_effective"], s["erreurs_effectives"]) == (1.0, 10.0, 5.0)
+    assert s["percentile_5"] is None
+    assert s["borne_inferieure_95"] == pytest.approx(cp_par_somme(5, 10), abs=1e-9)
 
 
-@pytest.mark.parametrize("borne,taille,b,a", [
-    (0.92, 200, True, False), (0.9199, 500, False, False), (0.95, 200, True, True), (0.9499, 200, True, False),
-    (0.99, 199.9, False, False), (None, 500, False, False), (0.99, None, False, False)])
-def test_seuils_des_niveaux(borne, taille, b, a):
-    """§ 7.2 (R1 : B >= 0,92 ; A >= 0,95) et § 7.3 (taille effective inférieure à 200 : pas de qualification)."""
-    r = estimation_pool.niveaux(borne, taille)
+@pytest.mark.parametrize("borne,b,a", [
+    (0.92, True, False), (0.9199, False, False), (0.95, True, True), (0.9499, True, False), (None, False, False)])
+def test_seuils_des_niveaux(borne, b, a):
+    """§ 7.2 (R1) et § 7.3 : B si la borne de décision >= 0,92 ; A si >= 0,95."""
+    r = estimation_pool.niveaux(borne)
     assert (r["niveau_B"], r["niveau_A"]) == (b, a)
     assert (r["raison_niveau_B"] is None) == b and (r["raison_niveau_A"] is None) == a
-
-
-def test_niveaux_de_bout_en_bout():
-    """300 codes indépendants : 6 erreurs passent B et A ; 15 erreurs (0,95) passent B seul (repère Clopper-Pearson
-    0,925) ; 45 erreurs ni l'un ni l'autre ; 2 erreurs sur 100 codes : borne suffisante mais taille effective trop
-    petite."""
-    for n, erreurs, attendu in ((300, 6, (True, True)), (300, 15, (True, False)), (300, 45, (False, False)),
-                                (100, 2, (False, False))):
-        couples, textes = independants(n, erreurs)
-        x = ligne(estimation_pool.intervalles(couples, textes))
-        assert (x["niveau_B"], x["niveau_A"]) == attendu, (n, erreurs, x["stricte"])
-    assert x["stricte"]["borne_inferieure_95"] >= 0.95 and x["raison_niveau_A"].startswith("taille effective")
 
 
 def test_borne_sur_la_precision_stricte():
@@ -177,19 +277,28 @@ def test_borne_sur_la_precision_stricte():
     couples = [couple(i, "25F1", GENERAL if i < 60 else JUSTE) for i in range(300)]
     x = ligne(estimation_pool.intervalles(couples, textes, repliques=500))
     assert x["large"]["estimation"] == 1.0 and x["stricte"]["estimation"] == 0.8 and x["niveau_B"] is False
+    assert x["large"]["borne_inferieure_95"] == pytest.approx(0.05 ** (1 / 300), abs=1e-12)
 
 
-def test_bootstrap_degenere_ni_borne_ni_niveau():
-    """§ 4.3 : aucun intervalle de largeur nulle. Toutes les réponses justes : les répliques valent toutes 1, pas de
-    borne ni de taille effective, le repère Clopper-Pearson reste."""
-    couples, textes = independants(250, 0)
+@pytest.mark.parametrize("n,b,a", [(250, True, True), (59, True, True), (36, True, False), (30, False, False)])
+def test_aucune_erreur_borne_de_clopper_pearson_seule(n, b, a):
+    """§ 7.3 : « sans erreur observée, le bootstrap dégénéré est ignoré et seule la borne (b) compte » : 0,05^(1/n')."""
+    couples, textes = independants(n, 0)
     x = ligne(estimation_pool.intervalles(couples, textes, repliques=500))
     s = x["stricte"]
     assert s["degenere"] is True and s["estimation"] == 1.0
-    assert [s[k] for k in ("borne_inferieure_95", "borne_superieure_95", "bilaterale_95", "effet_de_plan",
-                           "taille_effective")] == [None] * 5
-    assert s["clopper_pearson"]["borne_inferieure_95"] == pytest.approx(0.05 ** (1 / 250))
-    assert x["niveau_B"] is False and "non calculable" in x["raison_niveau_B"]
+    assert [s[k] for k in ("percentile_5", "percentile_95", "bilaterale_95")] == [None] * 3
+    assert (s["effet_de_plan"], s["taille_effective"], s["erreurs_effectives"]) == (1.0, n, 0.0)
+    assert s["borne_inferieure_95"] == pytest.approx(0.05 ** (1 / n), abs=1e-12)
+    assert s["borne_superieure_95"] == 1.0
+    assert (x["niveau_B"], x["niveau_A"]) == (b, a)
+
+
+def test_aucun_juste():
+    couples, textes = independants(20, 20)
+    s = ligne(estimation_pool.intervalles(couples, textes, repliques=200))["stricte"]
+    assert s["estimation"] == 0.0 and s["borne_inferieure_95"] == 0.0
+    assert s["borne_superieure_95"] == pytest.approx(1 - 0.05 ** (1 / 20))
 
 
 def test_repliques_sans_code_comptees():
