@@ -491,25 +491,23 @@ plan qui décide**, pas le compte d'erreurs.
 
 - Estimateur : ratio de Horvitz-Thompson (§ 3.2), pondéré par l'inverse de la probabilité d'inclusion de chaque couple et,
   entre langues ou strates, par la fraction de tirage des textes (`estimation_pool.py`).
-- Effet de plan : **bootstrap par texte** (on rééchantillonne les textes, avec tous leurs couples jugés, dans chaque strate
-  du tirage des textes, en gardant les poids d'inclusion ; 10 000 répliques, graine publique). Il donne la variance de
-  l'estimateur selon le plan, et l'effet de plan d = variance bootstrap / variance binomiale d'un tirage simple de même
-  taille, **plafonné vers le bas à 1** (on ne compte jamais plus d'observations qu'on n'en a). Taille effective n' = n / d ;
-  nombre effectif d'erreurs e' = n' × (1 − p̂), p̂ étant l'estimation pondérée.
-- **Borne de décision** : la plus basse de deux bornes, (a) le percentile 5 du bootstrap et (b) la borne unilatérale de
-  Clopper-Pearson calculée sur (n', e'), avec un e' non entier traité par la loi bêta. La borne (b) garantit qu'aucun plan
-  ne qualifie plus facilement que les repères du § 7.2 sous l'hypothèse d'indépendance (le percentile du bootstrap seul,
-  sur 200 codes indépendants, admettrait 10 erreurs au lieu de 9 pour B et 6 au lieu de 4 pour A : il n'est donc jamais
-  employé seul) ; elle reste définie quand aucune erreur n'est observée (le bootstrap dégénère alors). Pas de seuil séparé
-  sur n' : la borne (b) le pénalise déjà.
-- **Dispersion minimale** : une cellule (famille × langue × vue) n'est qualifiable que si ses codes jugés viennent d'au moins
-  **50 textes distincts** et qu'aucun texte n'en fournit plus de **10 %**. Quand le bootstrap est dégénéré (aucune erreur, ou
-  toutes les répliques égales), d = 1 ; la dispersion minimale tient lieu de garde. (Une première règle, d = n / nombre de
-  textes en cas de dégénérescence, n'était pas monotone : sur 10 textes de 20 codes, 0 erreur ne passait rien alors qu'une
-  erreur passait A. Elle est remplacée par cette condition, qui ne dépend pas du nombre d'erreurs.)
-- Pour la qualification sur le jeu indépendant, où les codes de la vue retenue sont tirés directement (un tirage aléatoire
-  simple de codes émis, stratifié par texte), le même bootstrap par texte s'applique ; Clopper-Pearson sert de contrôle
-  quand l'effet de plan est proche de 1.
+- **Estimation descriptive** (banc de développement, rapports) : estimateur pondéré et intervalle par **bootstrap par
+  texte** (on rééchantillonne les textes, avec tous leurs couples jugés, dans chaque strate du tirage, en gardant les poids
+  d'inclusion ; 10 000 répliques, graine publique). Il est publié, il ne décide pas.
+- **Borne de décision** (niveaux A et B) : borne unilatérale de Clopper-Pearson sur la taille effective n' = n / d et le
+  nombre effectif d'erreurs e' = n' × (1 − p̂), avec un **effet de plan fixé par la seule structure de l'échantillon**,
+  d = Σ m_t² / n (m_t : codes jugés du texte t ; c'est l'effet de plan d'une corrélation intra-texte totale, le cas le plus
+  défavorable). d ne dépend pas des jugements : la borne baisse toujours quand un juste devient faux, et vaut le repère du
+  § 7.2 quand chaque texte fournit un seul code (d = 1). e' non entier : loi bêta.
+- Conséquence de plan : l'échantillon de qualification tire **au plus un code jugé par texte** (ou très peu), pour que d
+  reste proche de 1. Sur le banc de développement, où un texte fournit des dizaines de couples, d est grand et aucune
+  cellule n'y est qualifiée : c'est voulu, le banc ne qualifie pas.
+- (Deux règles essayées le 23/12 et écartées parce qu'elles n'étaient pas monotones en nombre d'erreurs : le minimum du
+  percentile du bootstrap et de Clopper-Pearson sur un effet de plan estimé d'après les jugements, avec ou sans effet de plan
+  forcé en cas de bootstrap dégénéré ; contre-exemples conservés dans les tests.)
+- Sur le jeu indépendant, les codes de la vue retenue sont tirés directement (tirage aléatoire de textes ayant au moins un
+  code de la famille, puis un code par texte, probabilités enregistrées) ; la borne de décision ci-dessus s'applique, et le
+  bootstrap est publié à côté.
 - R2, R3 et R4 se calculent de la même façon (par texte pour R3, qui compte des textes).
 
 ### 7.4 Ce qui est publié, et sous quelle étiquette
