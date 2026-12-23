@@ -294,6 +294,42 @@ def test_aucune_erreur_borne_de_clopper_pearson_seule(n, b, a):
     assert (x["niveau_B"], x["niveau_A"]) == (b, a)
 
 
+@pytest.mark.parametrize("textes_sans_code", [0, 9])
+def test_deux_cents_justes_d_un_seul_texte_ne_qualifient_rien(textes_sans_code):
+    """§ 7.3 : « 200 codes justes venus d'un seul texte valent une observation, et ne qualifient rien » : d = n / nombre
+    de textes de la cellule, que le tirage compte ou non d'autres textes sans code de la famille."""
+    textes = [texte(i) for i in range(1 + textes_sans_code)]
+    couples = [couple(0, "25F%d" % j, JUSTE, rang=j) for j in range(1, 201)]
+    x = ligne(estimation_pool.intervalles(couples, textes, repliques=500))
+    s = x["stricte"]
+    assert (x["textes"], x["couples"], s["degenere"]) == (1, 200, True)
+    assert (s["effet_de_plan"], s["taille_effective"], s["erreurs_effectives"]) == (200.0, 1.0, 0.0)
+    assert s["borne_inferieure_95"] == pytest.approx(0.05, abs=1e-12)
+    assert (x["niveau_B"], x["niveau_A"]) == (False, False)
+
+
+def test_deux_cents_justes_de_deux_cents_textes_passent_a():
+    """§ 7.3 : un texte par code, d = 1, borne 0,05^(1/200)."""
+    couples, textes = independants(200, 0)
+    x = ligne(estimation_pool.intervalles(couples, textes, repliques=500))
+    s = x["stricte"]
+    assert (s["degenere"], s["effet_de_plan"], s["taille_effective"]) == (True, 1.0, 200.0)
+    assert s["borne_inferieure_95"] == pytest.approx(0.05 ** (1 / 200), abs=1e-12)
+    assert (x["niveau_B"], x["niveau_A"]) == (True, True)
+
+
+def test_repliques_toutes_egales_avec_des_erreurs():
+    """§ 7.3 : « ou toutes les répliques égales » : 10 textes de 10 codes, chacun avec une erreur ; chaque réplique vaut
+    0,9, donc d = 100 / 10, n' = 10, e' = 1."""
+    textes = [texte(i) for i in range(10)]
+    couples = [couple(i, "25F%d" % j, FAUX if j == 1 else JUSTE, rang=j) for i in range(10) for j in range(1, 11)]
+    s = ligne(estimation_pool.intervalles(couples, textes, repliques=500))["stricte"]
+    assert s["degenere"] is True and s["percentile_5"] is None
+    assert (s["effet_de_plan"], s["taille_effective"]) == (10.0, 10.0)
+    assert s["erreurs_effectives"] == pytest.approx(1.0)
+    assert s["borne_inferieure_95"] == pytest.approx(cp_par_somme(9, 10), abs=1e-9)
+
+
 def test_aucun_juste():
     couples, textes = independants(20, 20)
     s = ligne(estimation_pool.intervalles(couples, textes, repliques=200))["stricte"]

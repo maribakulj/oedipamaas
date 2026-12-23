@@ -149,7 +149,7 @@ Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, 
 `lire_jugements`, `charger_execution`, `lire_sel`, `construire` (`pool.py`) ; `joindre`, `estimer`
 (`estimation_pool.py`, qui réexporte `lire_jugements`).
 
-## Intervalles selon le plan de tirage (protocole § 7.2 et § 7.3, version de la PR 103)
+## Intervalles selon le plan de tirage (protocole § 7.2 et § 7.3, version du commit f4913a5f)
 
 La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés ne changent pas. Fonctions publiques :
 `intervalles`, `niveaux`, `multiplicites`, `strates_des_textes`, `quantile`, `famille_n3`,
@@ -167,8 +167,10 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
   de Clopper-Pearson sur (n', e'), quantile 5 % de Beta(n' − e', e' + 1). `borne_superieure_95` (même principe, pour
   R3) : la plus haute du percentile 95 et du quantile 95 % de Beta(n' − e' + 1, e'). La fonction bêta incomplète est
   écrite dans le module (fraction continue), le quantile par bissection : bibliothèque standard seulement.
-- **Bootstrap dégénéré** (répliques toutes égales, par exemple aucune erreur observée) : ignoré (`degenere` vrai,
-  percentiles à `null`), d = 1, la borne de Clopper-Pearson seule ; sans erreur, 0,05^(1/n').
+- **Bootstrap dégénéré** (répliques toutes égales, par exemple aucune erreur observée) : `degenere` vrai, percentiles
+  à `null`, la borne de Clopper-Pearson seule. L'effet de plan n'est pas estimable : d = n / nombre de textes de la
+  cellule (ceux qui ont au moins un couple jugé juste ou fausse, champ `textes`), soit n' = nombre de textes. 200 codes
+  justes d'un seul texte valent une observation (borne 0,05) ; sans erreur, la borne est 0,05^(1/nombre de textes).
 - **Cellules** : famille (préfixes `--famille`, sinon les familles N3 du pool : deux chiffres et une lettre ; les couples
   d'une autre forme sont comptés dans `couples_sans_famille_N3`) × système (liste entière, `seuil` null ; plus chaque rang
   de `--seuils`) ou vue O-c × langue, plus `globale` (pondérée par la fraction de tirage). Champs : `famille`, `systeme`,
@@ -183,10 +185,6 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
   jamais de niveau.
 - **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées. Avec moins de deux
   répliques définies, aucune borne.
-
-**Limites de la règle** (conséquences du § 7.3, non corrigées ici) : quand le bootstrap dégénère, d n'est pas mesurable
-et vaut 1, même si les codes viennent de peu de textes. Une cellule de 200 codes sans erreur, ou dont tous les codes
-viennent d'un seul texte, est traitée comme 200 observations indépendantes.
 
 Non calculés : R2 (par genre : le genre n'est pas enregistré), R3 (sûreté : les jugements ne disent pas si un faux porte
 sur une entité niée ou absente), R4 (traçabilité) ; l'intervalle du nombre absolu de justes (§ 7.4) ; la borne de Wilson

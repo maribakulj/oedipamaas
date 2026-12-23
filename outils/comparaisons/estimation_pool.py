@@ -19,8 +19,8 @@ README). La somme sans cette pondération est rapportée sous le nom « globale_
 
 Intervalles (§ 7.3), clé « intervalles » de la sortie, par famille de notations, système ou vue et langue : bootstrap
 PAR TEXTE (les textes annotés sont rééchantillonnés avec remise dans chaque strate de leur tirage, avec tous leurs
-couples jugés et leurs poids d'inclusion), estimateur recalculé à chaque réplique, effet de plan d (au moins 1),
-taille effective n' et erreurs effectives e', borne de décision (la plus basse du percentile 5 du bootstrap et de
+couples jugés et leurs poids d'inclusion), estimateur recalculé à chaque réplique, effet de plan d (au moins 1 ;
+bootstrap dégénéré : n / nombre de textes), taille effective n' et erreurs effectives e', borne de décision (la plus basse du percentile 5 du bootstrap et de
 Clopper-Pearson sur (n', e')), repère de Clopper-Pearson sur les comptes bruts et indicateurs des niveaux A et B du
 critère R1 (§ 7.2).
 """
@@ -323,9 +323,10 @@ def _colonne(valeurs, colonnes, repliques):
     return res
 
 
-def _mesure(num, den, colonne_num, colonne_den, justes, n):
+def _mesure(num, den, colonne_num, colonne_den, justes, n, textes):
     """Une précision (stricte ou large) d'une cellule : `num`/`den` sommes pondérées exactes de l'échantillon
-    d'origine ; `colonne_num`/`colonne_den` les mêmes par réplique ; `justes`/`n` les comptes bruts."""
+    d'origine ; `colonne_num`/`colonne_den` les mêmes par réplique ; `justes`/`n` les comptes bruts ; `textes` : textes
+    ayant au moins un de ces `n` couples."""
     p = float(num / den) if den else None
     valeurs = sorted(a / b for a, b in zip(colonne_num, colonne_den) if b > 0) if den else []
     res = {"estimation": p, "borne_inferieure_95": None, "borne_superieure_95": None,
@@ -337,10 +338,14 @@ def _mesure(num, den, colonne_num, colonne_den, justes, n):
                                "borne_inferieure_95": clopper_pearson_inferieure(justes, n) if n else None}}
     if len(valeurs) < 2:
         return res
-    # répliques toutes égales : bootstrap dégénéré, ignoré (BANC § 7.3 ; § 4.3 : aucun intervalle de largeur nulle)
+    # répliques toutes égales (dont le cas sans erreur) : bootstrap dégénéré, ses percentiles ne sont pas employés
+    # (BANC § 4.3 : aucun intervalle de largeur nulle)
     res["degenere"] = valeurs[-1] - valeurs[0] <= TOLERANCE
-    effet = 1.0
-    if not res["degenere"]:
+    if res["degenere"]:
+        # BANC § 7.3 : « l'effet de plan n'est pas estimable : on prend alors le plus défavorable, d = n / nombre de
+        # textes (chaque texte compte pour une observation) »
+        effet = n / textes
+    else:
         # BANC § 7.3 : d = variance bootstrap / variance binomiale d'un tirage simple de même taille n,
         # « plafonné vers le bas à 1 »
         effet = max(1.0, statistics.variance(valeurs) / (p * (1 - p) / n))
@@ -428,7 +433,8 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
                          "textes_du_tirage": sum(len(strates[lg]) for lg in poids), "textes": len(sommes),
                          "couples": comptes[2], "indecidables": indecidables, "langues_non_representees": absentes}
                 for i, nom in enumerate(("stricte", "large")):
-                    ligne[nom] = _mesure(totaux[i], totaux[2], colonne(par_grandeur[i]), den, comptes[i], comptes[2])
+                    ligne[nom] = _mesure(totaux[i], totaux[2], colonne(par_grandeur[i]), den, comptes[i], comptes[2],
+                                         len(sommes))
                 ligne.update(niveaux(ligne["stricte"]["borne_inferieure_95"]))
                 if langue == "globale":                # BANC § 7.2 : une famille se qualifie par langue
                     for nom, _ in NIVEAUX:
