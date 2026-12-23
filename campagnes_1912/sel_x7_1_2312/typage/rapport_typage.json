@@ -1,0 +1,29 @@
+{
+  "par_langue": {
+    "fr": {
+      "couples": 156,
+      "accords": 152,
+      "accord_brut": 0.9743589743589743,
+      "accord_brut_exact": "38/39",
+      "kappa": 0.949685534591195,
+      "kappa_exact": "151/159"
+    },
+    "en": {
+      "couples": 133,
+      "accords": 133,
+      "accord_brut": 1.0,
+      "accord_brut_exact": "1/1",
+      "kappa": 1.0,
+      "kappa_exact": "1/1"
+    }
+  },
+  "desaccords": 4,
+  "entrees_sha256": {
+    "/home/user/donnees/campagnes_1912/sel_jeu/x7_1/typage/cle/typage_cle.tsv": "f7ef079b4a9d4a51b80ef0306cb3f64d165ab402f42a725bff1101f7b70a29a8",
+    "/home/user/donnees/campagnes_1912/sel_jeu/x7_1/typage/annotateur_1/typage_fr.tsv": "e828a74f6fc49b283a423fbbd80f2b42d0eb4fc299a8495962a1fbaf5d999890",
+    "/home/user/donnees/campagnes_1912/sel_jeu/x7_1/typage/annotateur_1/typage_en.tsv": "6370756554a71408576455fe383c46f1d8b4104702f7c50b1bd065e96ffc5f99",
+    "/home/user/donnees/campagnes_1912/sel_jeu/x7_1/typage/annotateur_2/typage_fr.tsv": "d64639b274c8342d534947f3285aba112a404ca2fd47d2c0b3f80b96b5249e9f",
+    "/home/user/donnees/campagnes_1912/sel_jeu/x7_1/typage/annotateur_2/typage_en.tsv": "79942cf95742aa0bddd8629b521e7bc4c5ddd544ee40fc878b9fde84e3789487",
+    "/home/user/donnees/campagnes_1912/sel_jeu/x7_1/typage/arbitrage/phase2_decision.tsv": "19ecd96f669252498b62d75b3413b69e35dd2991cd0ec308068668403e688714"
+  }
+}

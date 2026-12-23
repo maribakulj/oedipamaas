@@ -1,0 +1,911 @@
+{
+  "date": "2026-12-23",
+  "commande": "python3 -I /home/user/brouillons/data-operator_exclusion_qualif/controle_exclusion.py",
+  "seuil_inclusion": 0.5,
+  "regle_c": "inclusion de 5-grammes >= 0,5, dans un sens ou l'autre (min des tailles), scripts/regle_quasi_doublons.py",
+  "reservoir": {
+    "fichier": "/home/user/donnees/campagnes_1912/sel_jeu/reservoir_v2/reservoir_v2.jsonl",
+    "sha256": "984c5ff18c33170b3f7ab66a898f39477bce43c02ad88d7b705231303350b443",
+    "notices": 10003,
+    "empreintes_normalisees_non_conformes": 0,
+    "identifiants_uniques": 10003,
+    "pilotes": 60
+  },
+  "ensembles_inventories": 64,
+  "ensembles_lus": 35,
+  "ensembles_non_lus": [],
+  "textes_de_developpement_compares": 18998,
+  "chaines_collecte_comparees": 160898,
+  "empreintes_collecte": 160898,
+  "exclusions_par_raison_principale": {
+    "a": 7702,
+    "b": 0,
+    "c": 20
+  },
+  "notices_touchees_par_raison": {
+    "a": 7702,
+    "b": 7667,
+    "c": 7707
+  },
+  "exclues_total": 7722,
+  "restantes": 2281,
+  "lignes_exclusions_tsv": 28166,
+  "par_ensemble": [
+    {
+      "ensemble": "pilote_etape1_textes",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 60,
+      "textes_non_vides": 60,
+      "ids_distincts": 60,
+      "fichiers": [
+        {
+          "sha256": "9c7d69eab83ad46b89deeb0f8015711fedd6b16f5171bd0273b9e4b2497e63b7",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 180
+    },
+    {
+      "ensemble": "pilote_etape1_textes_40",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 80,
+      "textes_non_vides": 80,
+      "ids_distincts": 80,
+      "fichiers": [
+        {
+          "sha256": "92e74ede75bfcd26c4b555ad6c8afa71f89755d59faf3299af2a75afe8d30994",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 236
+    },
+    {
+      "ensemble": "pilote_etape1_textes_50",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 100,
+      "textes_non_vides": 100,
+      "ids_distincts": 100,
+      "fichiers": [
+        {
+          "sha256": "12dddec50d352ea1b7e4f2d612b3b99da57c774d3f758b5cb660bd694dff4369",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 296
+    },
+    {
+      "ensemble": "pilote_etape1_textes_51_80",
+      "statut": "abandonne_mais_compare",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 60,
+      "textes_non_vides": 60,
+      "ids_distincts": 60,
+      "fichiers": [
+        {
+          "sha256": "8b0ede5fc53bcc93d3a603983ea33059a9d9087eb5f95e52be07c32f7b3fbc83",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 194
+    },
+    {
+      "ensemble": "pilote_etape1_textes_51_80_sans_reserves",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 60,
+      "textes_non_vides": 60,
+      "ids_distincts": 60,
+      "fichiers": [
+        {
+          "sha256": "9fdffbbd3c3f563f20139e0291a6fa2e28624020793b4c5ee59d8cd35ab5aacb",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 194
+    },
+    {
+      "ensemble": "pilote_etape1_textes_80",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 160,
+      "textes_non_vides": 160,
+      "ids_distincts": 160,
+      "fichiers": [
+        {
+          "sha256": "8b33a3dfd2359f1a9d10ef1b847f276d887fab8c8a7253100f2f57e6f7d61f8c",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 490
+    },
+    {
+      "ensemble": "pilote_etape1_textes_90",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 180,
+      "textes_non_vides": 180,
+      "ids_distincts": 180,
+      "fichiers": [
+        {
+          "sha256": "c7b5b1dc6f9551d783d6f5e37f3b4de5c9044e5c883d64c6dc2bccfc8b1b5df8",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 549
+    },
+    {
+      "ensemble": "p_reel_population",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 200,
+      "textes_non_vides": 200,
+      "ids_distincts": 200,
+      "fichiers": [
+        {
+          "sha256": "65cebecd78415a5319ea2c1ae7147909b3ade32c007209b75f1f230fc16ab797",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 600
+    },
+    {
+      "ensemble": "p_reel_entrees_C",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 200,
+      "textes_non_vides": 200,
+      "ids_distincts": 200,
+      "fichiers": [
+        {
+          "sha256": "02b7027527b2b9a9ca6e1afb78517c57aefe42c6800c9492af42e21c48811f6e",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 400
+    },
+    {
+      "ensemble": "p_reel_entrees_S",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 200,
+      "textes_non_vides": 200,
+      "ids_distincts": 200,
+      "fichiers": [
+        {
+          "sha256": "449da5ce79df267874a7449f478b775a94135bdffb4edc01f445b62c25c9474b",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 400
+    },
+    {
+      "ensemble": "p_reel_ancien_v1_120_population",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 120,
+      "textes_non_vides": 120,
+      "ids_distincts": 120,
+      "fichiers": [
+        {
+          "sha256": "0c4c03825321e26332c07818bddb2f395c6d0a36fe2cb8862592462fc109001b",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 360
+    },
+    {
+      "ensemble": "p_reel_ancien_v1_120_entrees_C",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 120,
+      "textes_non_vides": 120,
+      "ids_distincts": 120,
+      "fichiers": [
+        {
+          "sha256": "c52c233a1ee6fad948e8d5beb705441396928e4ff914728525b97c3e0f6ccc68",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 240
+    },
+    {
+      "ensemble": "p_reel_ancien_v1_120_entrees_S",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 120,
+      "textes_non_vides": 120,
+      "ids_distincts": 120,
+      "fichiers": [
+        {
+          "sha256": "a3b778a77aa56e4415d77cd96e4b20bf0b9687dce4df70dd359aa5deff4cc3b4",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 240
+    },
+    {
+      "ensemble": "r_a_requete_fermee_ra1",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 100,
+      "textes_non_vides": 100,
+      "ids_distincts": 100,
+      "fichiers": [
+        {
+          "sha256": "e28026352e34d0bc0e0e065c038209a194cc30ba45257fb7f647e5f241b525fa",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "r_a_rappel_ra_ra1_entree_E7",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 100,
+      "textes_non_vides": 100,
+      "ids_distincts": 100,
+      "fichiers": [
+        {
+          "sha256": "fe3db2d4cf892270705c6edb04107cef5d4f99d74694209ad7b7100748b6b851",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "r_a_rappel_ra_ra2_complement_E7",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 1494,
+      "textes_non_vides": 1494,
+      "ids_distincts": 216,
+      "fichiers": [
+        {
+          "sha256": "e5fdbfc9dcef44e207b1b343d6e7abe420471e805b4ae3e8f73a46d689a64c6c",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "r_a_rappel_ra_ra2_complement_E10",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 0,
+      "textes_non_vides": 0,
+      "ids_distincts": 0,
+      "fichiers": [
+        {
+          "sha256": "e5fdbfc9dcef44e207b1b343d6e7abe420471e805b4ae3e8f73a46d689a64c6c",
+          "doublon_de": "r_a_rappel_ra_ra2_complement_E7"
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "k_cas_developpement",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 192,
+      "textes_non_vides": 192,
+      "ids_distincts": 192,
+      "fichiers": [
+        {
+          "sha256": "e85f9a292325ee204c13b3526bf191e4080fbbf1fe52d891e20c50b5bb3665aa",
+          "doublon_de": null
+        },
+        {
+          "sha256": "dbbf9d5903170a2f3927f0d35e089e516853cc5645f45ccdaa17e32c2ea40118",
+          "doublon_de": null
+        },
+        {
+          "sha256": "99e23f9470cefb2e4f875f4d8d9d02da6b6ae59f51ce04721923be9f960a5dc8",
+          "doublon_de": null
+        },
+        {
+          "sha256": "ee071d18d6f0c81a68ab128edae45ead44ef192c6fd72fe9a2d19b69e9e3d226",
+          "doublon_de": null
+        },
+        {
+          "sha256": "6a895e6393f91e4f75a7768ab698416a257f589d7c8e09cbd419ba9c86685922",
+          "doublon_de": null
+        },
+        {
+          "sha256": "69b0419cad5c8305409d74d914965ea55b9a86c47a3a2b56371917b680a69678",
+          "doublon_de": null
+        },
+        {
+          "sha256": "2e923d5abc8728d8b1869918ce7902af9b4bb133fa6bea91bb03c377dfa0305b",
+          "doublon_de": null
+        },
+        {
+          "sha256": "39f6ed0d9e8f22a81aadb432425c01610ce6b971ad0cdaa02b75b71f1dfb3c88",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "r_b_mesure_e7_entrees",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 60,
+      "textes_non_vides": 60,
+      "ids_distincts": 60,
+      "fichiers": [
+        {
+          "sha256": "c156521fed7213b56b35d2db515c756305b8f422d843125377cc58d95e0990ed",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "r_b_adjudication_items",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 225,
+      "textes_non_vides": 225,
+      "ids_distincts": 76,
+      "fichiers": [
+        {
+          "sha256": "5935bc92e9b696f310f61ff65a518a9eafd5fb12c6e18eaef1aa555e93984144",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 20
+    },
+    {
+      "ensemble": "cah_v2_c5_contenu",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 334,
+      "textes_non_vides": 334,
+      "ids_distincts": 334,
+      "fichiers": [
+        {
+          "sha256": "32feb2889437a4736d559a1f1f44cff221ee6fba2463fbf2bd9c6f9bc1f0444a",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "cah_p1_c5_c5_contenu",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 130,
+      "textes_non_vides": 130,
+      "ids_distincts": 130,
+      "fichiers": [
+        {
+          "sha256": "6ab2f53680fc4cac0a943fb44f8849eee3aa5de7bf020799658ea946ca551008",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "cah_v2_p1_contenu",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 904,
+      "textes_non_vides": 904,
+      "ids_distincts": 904,
+      "fichiers": [
+        {
+          "sha256": "8b234253862849cc92b39e33efe9038c8b72f9f9c15f996fb5c7efd838095826",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "cah_p1_c5_p1_contenu",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 0,
+      "textes_non_vides": 0,
+      "ids_distincts": 0,
+      "fichiers": [
+        {
+          "sha256": "8b234253862849cc92b39e33efe9038c8b72f9f9c15f996fb5c7efd838095826",
+          "doublon_de": "cah_v2_p1_contenu"
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "c5_mesure_preference_c5f8ca7",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 700,
+      "textes_non_vides": 700,
+      "ids_distincts": 400,
+      "fichiers": [
+        {
+          "sha256": "29332314b460ac9de21ef7f1a399d93c5173dcf2ce4c11dd6006e056afde2795",
+          "doublon_de": null
+        },
+        {
+          "sha256": "9e962b2dfaaedb893587787536ff36a39bd802e4bbfc8473baec77b37f5e16d1",
+          "doublon_de": null
+        },
+        {
+          "sha256": "6c72ac4eee94622387d9d98e4f69d07dcd1c27b466db4b38243789ab41832800",
+          "doublon_de": null
+        },
+        {
+          "sha256": "fbf233a5471ddb9b74df4d09d7db951e03e349a762a4bed9adbbacc290a92941",
+          "doublon_de": null
+        },
+        {
+          "sha256": "d1f1202978075bd8db30a874ea7822a8d101cd1a3703180e7a5daf8f44ba2279",
+          "doublon_de": null
+        },
+        {
+          "sha256": "cbbc24c0d9ab98d189b7966b6286f256999a666554c4928df11a6ed462933fc3",
+          "doublon_de": null
+        },
+        {
+          "sha256": "e515b3338d7e384724e1a3cb63640c6ec53062f59ed94657afddddad7bf49771",
+          "doublon_de": null
+        },
+        {
+          "sha256": "773a1d0af0b91289bb991cbe916971bbf1f971246e21773f2b629d376b3058e6",
+          "doublon_de": null
+        },
+        {
+          "sha256": "f39fdbada7ad0992098621e95478b08064df800821d0e4c6e6f7571b234dc82f",
+          "doublon_de": null
+        },
+        {
+          "sha256": "fa82f69f453afeef547cc6c25ff41ea8ff645bff4b7dfc545d2d0af41bd33184",
+          "doublon_de": null
+        },
+        {
+          "sha256": "c4b6d60c686ddca81b1976aa82e9d9face478009dbd5012502f1479719143057",
+          "doublon_de": null
+        },
+        {
+          "sha256": "03eb4f1dad767b56fd68aff3c375393c62741c129df6a35f23eecc95939ef90d",
+          "doublon_de": null
+        },
+        {
+          "sha256": "387b16baa334532455b856ca6fdc988a0da98365af3be5afb36f361057a54e3d",
+          "doublon_de": null
+        },
+        {
+          "sha256": "36ab8a0912c253e6fcf711cdb270c07aa238a28d28dc81d7f12cceb6bdd0cde3",
+          "doublon_de": null
+        },
+        {
+          "sha256": "50513573536cd46c6d4855a98968540742dc7ca4c474693bf539b227140b60e5",
+          "doublon_de": null
+        },
+        {
+          "sha256": "6c04334f34c7590dbd3b43f9c095eb425c9b27c04b27b5db2d90df2627b0ddd9",
+          "doublon_de": null
+        },
+        {
+          "sha256": "a4ff77e630f2f87c354d3cc5365b7027d01b20e887d1b7a7a0017fcd2bf2acd1",
+          "doublon_de": null
+        },
+        {
+          "sha256": "c29f5b76df68a9302f278241a3804064f2f37b6301742968ef32f68408a10499",
+          "doublon_de": null
+        },
+        {
+          "sha256": "0075f75f74c927662ac120bdab02215a61bad2437e2485599cf011c418ef3a2c",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "banc_comparatif_lot3b_entrees",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 470,
+      "textes_non_vides": 470,
+      "ids_distincts": 400,
+      "fichiers": [
+        {
+          "sha256": "c50d2c4ea3a72a5e7c4242af3fcb75e09e9c5c0c3e55af2dd5fb8cfe7f317778",
+          "doublon_de": null
+        },
+        {
+          "sha256": "3d352c70765d7e6e8d0a3e78420490ffda587fb939a872504f7f23f7a7e1b72a",
+          "doublon_de": null
+        },
+        {
+          "sha256": "d8b8dd75f282cf6eca32494f50d5a1aa88830fd82d503fe49601efc25a29713c",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "campagne_b_corpus",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 4000,
+      "textes_non_vides": 4000,
+      "ids_distincts": 4000,
+      "fichiers": [
+        {
+          "sha256": "ded5d88b025bbec8d33688c9de8d845b93f27a9a5397d487c1a8ca9d58e51d02",
+          "doublon_de": null
+        },
+        {
+          "sha256": "c3089d8686cda97bb84fee831acd4eb33a8bb6f7019594b103d68f634fe1b2e2",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 980
+    },
+    {
+      "ensemble": "canal_sujets_lot_entree_xnorm_temoins",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 208,
+      "textes_non_vides": 208,
+      "ids_distincts": 208,
+      "fichiers": [
+        {
+          "sha256": "d56ae1a5225ddcb00fece44a0af00e7c43749c39b49a03671a6ed8e21c08dd07",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 3
+    },
+    {
+      "ensemble": "banc_graphes_validation_m1_textes",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 204,
+      "textes_non_vides": 204,
+      "ids_distincts": 40,
+      "fichiers": [
+        {
+          "sha256": "64c7d485cd85cfd86761483967d021ae72079c15535da0865368346769338a37",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "banc_graphes_vertical_textes",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 120,
+      "textes_non_vides": 120,
+      "ids_distincts": 40,
+      "fichiers": [
+        {
+          "sha256": "8447b46f6aba383eb43843fac4269eaf0cbd478776f14cf25b0419cd2d9f3eb1",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "jeu_essai_synthetique_paquet",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 7,
+      "textes_non_vides": 7,
+      "ids_distincts": 1,
+      "fichiers": [
+        {
+          "sha256": "4e1415b0da92806dbf792f53357680d69b1182bc62b9648c77c71d8988fa8d05",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "reservoir_v1",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 8000,
+      "textes_non_vides": 8000,
+      "ids_distincts": 8000,
+      "fichiers": [
+        {
+          "sha256": "990ba93ca69edb7aca44ddeed01ac820c73f10afd3635e7406b07ad170e28802",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 22758
+    },
+    {
+      "ensemble": "e11_entrees",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 0,
+      "textes_non_vides": 0,
+      "ids_distincts": 0,
+      "fichiers": [
+        {
+          "sha256": "d8b8dd75f282cf6eca32494f50d5a1aa88830fd82d503fe49601efc25a29713c",
+          "doublon_de": "banc_comparatif_lot3b_entrees"
+        },
+        {
+          "sha256": "02b7027527b2b9a9ca6e1afb78517c57aefe42c6800c9492af42e21c48811f6e",
+          "doublon_de": "p_reel_entrees_C"
+        },
+        {
+          "sha256": "449da5ce79df267874a7449f478b775a94135bdffb4edc01f445b62c25c9474b",
+          "doublon_de": "p_reel_entrees_S"
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "qualif_pr1_2312_echantillon",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 90,
+      "textes_non_vides": 90,
+      "ids_distincts": 90,
+      "fichiers": [
+        {
+          "sha256": "71ee5410138e26d6748c4ff25c78d8be9bd0234b464a859dd0b20d026d5bed73",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 0
+    },
+    {
+      "ensemble": "collecte_20261219",
+      "statut": "lu",
+      "lu": true,
+      "erreur": null,
+      "enregistrements": 160898,
+      "textes_non_vides": 160898,
+      "ids_distincts": 0,
+      "fichiers": [
+        {
+          "sha256": "35ba351027d25550ccde8a655d38a34ec814d27e54222855da7daf0ea81d14ad",
+          "doublon_de": null
+        },
+        {
+          "sha256": "0d33e529991e1ea09a4004fc0e47e998476f3323ea8ed4ee1a10f7de6321d6ed",
+          "doublon_de": null
+        }
+      ],
+      "notices_du_reservoir_touchees": 26
+    }
+  ],
+  "par_source": {
+    "aic": {
+      "total": 2000,
+      "exclus": 1929,
+      "raison_a": 1925,
+      "raison_c": 4,
+      "restant": 71
+    },
+    "aic_alt": {
+      "total": 400,
+      "exclus": 31,
+      "raison_a": 31,
+      "restant": 369
+    },
+    "cleveland": {
+      "total": 2000,
+      "exclus": 1914,
+      "raison_a": 1913,
+      "raison_c": 1,
+      "restant": 86
+    },
+    "cooperhewitt": {
+      "total": 370,
+      "exclus": 17,
+      "raison_a": 17,
+      "restant": 353
+    },
+    "hac": {
+      "total": 26,
+      "restant": 26
+    },
+    "joconde": {
+      "total": 4000,
+      "exclus": 3776,
+      "raison_a": 3769,
+      "raison_c": 7,
+      "restant": 224
+    },
+    "nmaahc": {
+      "total": 200,
+      "exclus": 7,
+      "raison_a": 7,
+      "restant": 193
+    },
+    "nmafa": {
+      "total": 7,
+      "restant": 7
+    },
+    "palissy": {
+      "total": 1000,
+      "exclus": 48,
+      "raison_a": 40,
+      "raison_c": 8,
+      "restant": 952
+    }
+  },
+  "par_langue": {
+    "en": {
+      "total": 5003,
+      "exclus": 3898,
+      "raison_a": 3893,
+      "raison_c": 5,
+      "restant": 1105
+    },
+    "fr": {
+      "total": 5000,
+      "exclus": 3824,
+      "raison_a": 3809,
+      "raison_c": 15,
+      "restant": 1176
+    }
+  },
+  "par_source_et_langue": {
+    "aic|en": {
+      "total": 2000,
+      "exclus": 1929,
+      "raison_a": 1925,
+      "raison_c": 4,
+      "restant": 71
+    },
+    "aic_alt|en": {
+      "total": 400,
+      "exclus": 31,
+      "raison_a": 31,
+      "restant": 369
+    },
+    "cleveland|en": {
+      "total": 2000,
+      "exclus": 1914,
+      "raison_a": 1913,
+      "raison_c": 1,
+      "restant": 86
+    },
+    "cooperhewitt|en": {
+      "total": 370,
+      "exclus": 17,
+      "raison_a": 17,
+      "restant": 353
+    },
+    "hac|en": {
+      "total": 26,
+      "restant": 26
+    },
+    "joconde|fr": {
+      "total": 4000,
+      "exclus": 3776,
+      "raison_a": 3769,
+      "raison_c": 7,
+      "restant": 224
+    },
+    "nmaahc|en": {
+      "total": 200,
+      "exclus": 7,
+      "raison_a": 7,
+      "restant": 193
+    },
+    "nmafa|en": {
+      "total": 7,
+      "restant": 7
+    },
+    "palissy|fr": {
+      "total": 1000,
+      "exclus": 48,
+      "raison_a": 40,
+      "raison_c": 8,
+      "restant": 952
+    }
+  },
+  "sensibilite": {
+    "exclues_sans_chaines_de_collecte_en_c": 7714,
+    "exclues_sans_regle_c": 7702,
+    "exclues_sans_collecte_entiere": 7714,
+    "exclues_par_identifiant_seul": 7702
+  },
+  "coherence_exclusions_deja_prononcees": {
+    "reservoir_v2_ids_tsv_egal_jsonl": true,
+    "exclusions_jeu_principal_lignes": 211,
+    "exclusions_jeu_principal_ids_dans_v2": 200,
+    "exclusions_jeu_principal_ids_dans_v1": 128,
+    "exclusions_jeu_principal_ids_dans_pilote": 0,
+    "exclusions_jeu_principal_ids_dans_v2_et_exclus_ici": 200,
+    "exclus_du_pool_v2_lignes": 809,
+    "exclus_du_pool_v2_ids_presents_dans_v2": 0,
+    "exclus_du_pool_v2_raisons": {
+      "recouvrement_5grammes": 4,
+      "tranche_de_tirage_de_developpement_joconde": 805
+    },
+    "exclus_du_pool_v2_doublons_d_identifiant": 0
+  },
+  "textes_sans_champ_texte": [
+    {
+      "chemin": "/home/user/donnees/campagnes_1912/c5_ablations/echantillon/population.jsonl",
+      "sha256": "f2ec798c5895d6827ca82c551b9aa80fc01e62f3abbd4308da4d7c9509e91b34",
+      "lignes": 76110
+    },
+    {
+      "chemin": "/home/user/donnees/campagnes_2012/c5_suivante/precision_e11/population_e11.jsonl",
+      "sha256": "768191d2e6f74fe5e4917492c02de62b8eb3057b46bd4eb571624303ea3ac84f",
+      "lignes": 75846
+    },
+    {
+      "chemin": "/home/user/donnees/campagnes_2012/c5_suivante/precision_e11/tirage_v1_avec_reemploi/population_e11.jsonl",
+      "sha256": "11290c588883cd86ccc1ba8f8c6ef05ec1e58c236bec1179e9601d8230388865",
+      "lignes": 75846
+    },
+    {
+      "chemin": "/home/user/donnees/campagnes_2012/c5_suivante/precision_e11/reference_precision_e11.jsonl",
+      "sha256": "0427045403ae51df0ec104fa6577ab96e0e8a0890bdebe8c943ed4a22979c04e",
+      "lignes": 2518
+    },
+    {
+      "chemin": "/home/user/donnees/campagnes_2012/c5_suivante/r_b/reference_phase1.jsonl",
+      "sha256": "655d014e7e3d4fddf1efa8709b66073c00ecfa2cbf0b16bee278614d1f697f8b",
+      "lignes": 470
+    },
+    {
+      "chemin": "/home/user/donnees/campagnes_1912/sel_jeu/exclusion/collecte_20261219/identifiants_notices.tsv",
+      "sha256": "0853d2d8953250f6c7bda8971213cfb03ca7fcf4f5377dce679f0cd05c3e50e3",
+      "lignes": 1
+    },
+    {
+      "chemin": "/mnt/project-files/canal_sujets_lots_2212/wikidata_iconclass_2012/extrait_v2_2026-12-20.jsonl",
+      "sha256": "0223632a11677f89aa7ce90909b615ed61acf63012886a7e91db6d4aa9ee9e67",
+      "lignes": 44183
+    },
+    {
+      "chemin": "/mnt/project-files/desig_parentheses_2212/entree/population.tsv",
+      "sha256": "dffbc0995f30fd0a4bed6dc70ea9e2501d57874e09fc666167ad55d83a143b28",
+      "lignes": 88
+    }
+  ],
+  "duree_secondes": 16.5
+}
