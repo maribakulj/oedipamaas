@@ -627,6 +627,7 @@ by_de_maniere(Ts, V, X) :-
     obl_en_by(Ts, V, X),
     X = t(S, J, _, L, _, _, _, _, _, _), mot_de_maniere(L),
     \+ enfant(Ts, S, J, det, _),
+    \+ enfant(Ts, S, J, nummod, _),
     \+ enfant(Ts, S, J, nmod, t(_, _, _, _, _, _, _, 'nmod:poss', _, _)).
 
 % le « by » de manière d'un verbe que la règle lit
