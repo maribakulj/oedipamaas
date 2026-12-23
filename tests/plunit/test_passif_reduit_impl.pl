@@ -4,14 +4,16 @@
     libelle_iconclass : jamais un texte, jamais le français), les raisons et la règle de statut. Spécification v0.5 : R1 (forme ambiguë), R2 (« by » de
     manière), R3 (patient ambigu), R4 (titre en tête) et les rôles obliques (groupe passif_reduit_v05). Spécification v0.6 : la liste fermée des locutions de
     forme (groupe passif_reduit_v06). Spécification v0.7 (§ 3 septies) : le sujet hérité prudent et la négation de la coordination (groupe passif_reduit_v07).
+    Spécification v0.8 (§ 3 octies) : des principes au lieu de listes (forme syncrétique, agent en « by » et lieu en « in » par les types WordNet ;
+    groupe passif_reduit_v08). Les listes de R2 et de la v0.6 et la substitution de titre (R4) sont retirées : les tests de ces groupes suivent la v0.8.
 
     GROUPES
       lecture      les rôles lus par interpreter/7 avec et sans l'option libelle_iconclass.
       conditions   passif_reduit_jeton/3 (par passifs_reduits/3) : chaque condition, à vrai, à faux, à inconnu.
       raisons      raisons_passif_reduit/3 et la requête du compilateur : la langue, l'absence de doublon.
       statut       la règle « compilee -> partielle, les autres inchangés » (compilation:statut_avec_lecture/4 et requetes_iconclass:avec_lecture/6).
-      v05          R1 à R4, les rôles obliques, leurs raisons et la non-fuite vers la lecture des textes.
-      v06          la liste fermée des locutions de forme : chacun de ses noms, et un nom hors de la liste.
+      v05          forme syncrétique, « by » sans agent, patient ambigu, rôles obliques, leurs raisons et la non-fuite vers la lecture des textes.
+      v06          les noms de forme et d'attribut : aucun lieu.
       v07          la raison passif_reduit_sujet_herite et l'absence d'héritage sous une négation.  */
 :- use_module('../../oedipamaas/socle/interpretation', []).
 :- use_module('../../oedipamaas/socle/compilation', []).
@@ -22,8 +24,35 @@
 :- use_module(library(yall)).
 :- encoding(utf8).
 
-% la chaîne du compilateur consulte WordNet (composés, singuliers) : des relations vides suffisent aux fixtures
-:- dynamic wordnet:s/6, wordnet:exc/3, wordnet:ins/2.
+% la chaîne du compilateur consulte WordNet (composés, singuliers), et la règle (v0.8) les verbes et les fichiers lexicographiques : un extrait
+% synthétique, aux types relevés dans WordNet 3.0 pour les mots des fixtures (aucune base chargée)
+:- dynamic wordnet:s/6, wordnet:exc/3, wordnet:ins/2, wordnet:lexfile/2.
+
+verbe_wn(set). verbe_wn(put). verbe_wn(come).
+
+noms_wn(angel, [person]).        noms_wn(priest, [person]).       noms_wn(pope, [person]).       noms_wn(shepherd, [person]).
+noms_wn(saint, [person]).        noms_wn(soldier, [animal, person]).                              noms_wn(tribe, [group]).
+noms_wn(elder, [person, plant]). noms_wn(servant, [person, state]).                               noms_wn(bishop, [person, food, artifact]).
+noms_wn(animal, ['Tops']).
+noms_wn(hand, [body, person, communication, cognition, location, group, artifact, quantity, animal, act]).
+noms_wn(land, [possession, object, location, state, group, act]).
+noms_wn(night, [time, state]).   noms_wn(force, [attribute, phenomenon, group, act, person]).
+noms_wn(shape, [attribute, 'Tops', body, cognition, state]).
+noms_wn(form, [communication, cognition, attribute, body, 'Tops', group, artifact]).
+noms_wn(guise, [attribute]).     noms_wn(likeness, [attribute, artifact]).
+noms_wn(semblance, [attribute, cognition, artifact]).
+noms_wn(appearance, [attribute, event, act, cognition]).
+noms_wn(disguise, [attribute, artifact, act]).
+noms_wn(presence, [state, location, person, cognition, attribute, act]).
+noms_wn(church, [act, artifact, group]).  noms_wn(prison, [artifact, state]).
+noms_wn(desert, [location]).     noms_wn(meditation, [cognition]).
+
+extrait_wordnet :-
+    forall(( verbe_wn(V), \+ wordnet:s(_, _, V, v, _, _) ), ( atom_concat(v_, V, S), assertz(wordnet:s(S, 1, V, v, 1, 0)) )),
+    forall(( noms_wn(N, Ts), \+ wordnet:s(_, _, N, n, _, _) ),
+           forall(nth1(K, Ts, T), ( atomic_list_concat([n, N, K], '_', S), atom_concat('noun.', T, Lf),
+                                    assertz(wordnet:s(S, 1, N, n, K, 0)), assertz(wordnet:lexfile(S, Lf)) ))).
+:- initialization(extrait_wordnet).
 
 % --- Fixtures --------------------------------------------------------------------------------------------------------
 % m(Rang, Forme, Lemme, Cat, Traits, Tete, Relation) ; les positions en caractères sont calculées (un espace entre les mots)
@@ -42,9 +71,9 @@ present(['Tense'='Pres', 'VerbForm'='Fin']).
 % « Samuel suckled by Hannah »
 ex(allaite, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, suckled, suckle, 'VERB', T, 0, root),
               m(3, by, by, 'ADP', [], 4, case), m(4, 'Hannah', 'Hannah', 'PROPN', [], 2, obl) ]) :- passe(T).
-% « David anointed king by elders »
+% « David anointed king by priests »
 ex(oint, [ m(1, 'David', 'David', 'PROPN', [], 2, nsubj), m(2, anointed, anoint, 'VERB', T, 0, root),
-           m(3, king, king, 'NOUN', [], 2, obj), m(4, by, by, 'ADP', [], 5, case), m(5, elders, elder, 'NOUN', [], 2, obl) ]) :- passe(T).
+           m(3, king, king, 'NOUN', [], 2, obj), m(4, by, by, 'ADP', [], 5, case), m(5, priests, priest, 'NOUN', [], 2, obl) ]) :- passe(T).
 % « monk consecrated bishop by pope »
 ex(oint_moine, [ m(1, monk, monk, 'NOUN', [], 2, nsubj), m(2, consecrated, consecrate, 'VERB', T, 0, root),
                  m(3, bishop, bishop, 'NOUN', [], 2, obj), m(4, by, by, 'ADP', [], 5, case), m(5, pope, pope, 'NOUN', [], 2, obl) ]) :- passe(T).
@@ -69,7 +98,7 @@ ex(herite, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, mocked, mock,
 ex(herite_by, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, mocked, mock, 'VERB', T, 0, root),
                 m(3, and, and, 'CCONJ', [], 4, cc), m(4, crowned, crown, 'VERB', T, 2, conj),
                 m(5, king, king, 'NOUN', [], 4, obj), m(6, by, by, 'ADP', [], 7, case),
-                m(7, elders, elder, 'NOUN', [], 4, obl) ]) :- passe(T).
+                m(7, priests, priest, 'NOUN', [], 4, obl) ]) :- passe(T).
 % un conjoint de conjoint : le sujet est hérité à travers la chaîne
 ex(herite_chaine, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, fed, feed, 'VERB', T, 0, root),
                     m(3, mocked, mock, 'VERB', T, 2, conj), m(4, crowned, crown, 'VERB', T, 3, conj),
@@ -112,9 +141,9 @@ ex(auxiliaire, [ m(1, 'Christ', 'Christ', 'PROPN', [], 3, 'nsubj:pass'), m(2, wa
 ex(coordonnes, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, fed, feed, 'VERB', P, 0, root),
                  m(3, and, and, 'CCONJ', [], 4, cc), m(4, suckled, suckle, 'VERB', P, 2, conj),
                  m(5, by, by, 'ADP', [], 6, case), m(6, 'Hannah', 'Hannah', 'PROPN', [], 4, obl) ]) :- passe(P).
-% « child suckled by animal » comme épithète (acl) sans Voice=Pass
+% « child suckled by shepherd » comme épithète (acl) sans Voice=Pass
 ex(acl, [ m(1, child, child, 'NOUN', [], 0, root), m(2, suckled, suckle, 'VERB', P, 1, acl),
-          m(3, by, by, 'ADP', [], 4, case), m(4, animal, animal, 'NOUN', [], 2, obl) ]) :- participe(P).
+          m(3, by, by, 'ADP', [], 4, case), m(4, shepherd, shepherd, 'NOUN', [], 2, obl) ]) :- participe(P).
 % parataxe
 ex(parataxe, [ m(1, scene, scene, 'NOUN', [], 0, root), m(2, ',', ',', 'PUNCT', [], 4, punct),
                m(3, 'Samuel', 'Samuel', 'PROPN', [], 4, nsubj), m(4, suckled, suckle, 'VERB', P, 1, parataxis) ]) :- passe(P).
@@ -182,7 +211,7 @@ test(francais_inchange) :-
 
 test(objet_abstention) :-
     libelle(O), roles(oint, en, O, Rs),
-    assertion(Rs == [anoint-agent-elder, anoint-patient-'David']).
+    assertion(Rs == [anoint-agent-priest, anoint-patient-'David']).
 
 test(objet_lecture_active_sans_option) :-
     roles(oint, en, [], Rs),
@@ -220,7 +249,7 @@ test(sujet_herite) :-
     roles(herite, en, O, Rs), assertion(Rs == [mock-patient-'Samuel']),
     roles(herite_chaine, en, O, Rc), assertion(Rc == [feed-patient-'Samuel', mock-patient-'Samuel']),
     % avec « by » : le sujet hérité est patient, « by » agent
-    roles(herite_by, en, O, Rb), assertion(Rb == [crown-agent-elder, crown-patient-'Samuel', mock-patient-'Samuel']),
+    roles(herite_by, en, O, Rb), assertion(Rb == [crown-agent-priest, crown-patient-'Samuel', mock-patient-'Samuel']),
     % un passif réduit sans objet hérite aussi ; sans l'option, rien n'est distribué
     roles(coordonnes, en, O, Rp), assertion(memberchk(suckle-patient-'Samuel', Rp)),
     roles(coordonnes, en, [], Rt), assertion(\+ memberchk(suckle-_-'Samuel', Rt)).
@@ -248,7 +277,7 @@ test(conjoint) :-
 
 test(epithete_acl) :-
     libelle(O), roles(acl, en, O, Rs),
-    assertion(Rs == [suckle-agent-animal, suckle-patient-child]).
+    assertion(Rs == [suckle-agent-shepherd, suckle-patient-child]).
 
 test(indetermine_lecture_d_avant) :-
     libelle(O),
@@ -367,8 +396,8 @@ test(seules_les_raisons_de_lecture,
 
 :- end_tests(passif_reduit_statut).
 
-% --- Spécification v0.5 : R1, R2, R3, R4, rôles obliques -------------------------------------------------------------
-% ex5(Cle, Mots) : comme ex/2, mais des passés finis écrits en toutes lettres (le lemme en « ed » ou non compte pour R1)
+% --- Spécification v0.5, revue par la v0.8 : forme syncrétique, « by » sans agent, patient ambigu, rôles obliques ----
+% comme ex/2, mais des passés finis écrits en toutes lettres (la forme et le lemme comptent pour la forme syncrétique)
 
 v(I, F, L, H, R, m(I, F, L, 'VERB', T, H, R)) :- passe(T).
 pn(I, F, H, R, m(I, F, F, 'PROPN', [], H, R)).
@@ -377,25 +406,25 @@ prep(I, P, H, m(I, P, P, 'ADP', [], H, case)).
 
 % « Jehoram set out » ; « set out » n'a pas d'agent : lecture d'avant
 ex(set_out, [A, B, m(3, out, out, 'ADP', [], 2, 'compound:prt')]) :- pn(1, 'Jehoram', 2, nsubj, A), v(2, set, set, 0, root, B).
-% « Samuel set upon throne by angels » : forme ambiguë, agent « by » : passif
+% « Samuel set upon throne by angels » : forme syncrétique, agent « by » : passif
 ex(set_by, [A, B, C, D, E, F]) :-
     pn(1, 'Samuel', 2, nsubj, A), v(2, set, set, 0, root, B), prep(3, upon, 4, C), nc(4, throne, throne, 2, obl, D),
     prep(5, by, 6, E), nc(6, angels, angel, 2, obl, F).
 % « by night Joshua come » : seul « by night », qui n'est pas un agent : lecture d'avant, sans raison
 ex(come_night, [A, B, C, D]) :-
     prep(1, by, 2, A), nc(2, night, night, 4, obl, B), pn(3, 'Joshua', 4, nsubj, C), v(4, come, come, 0, root, D).
-% un lemme en « ed » n'est pas ambigu
+% « beloved » n'est pas la forme de base d'un verbe : pas syncrétique
 ex(beloved, [A, B]) :- pn(1, 'Psyche', 2, nsubj, A), v(2, beloved, beloved, 0, root, B).
-% « Samuel mocked and put in prison » : R1 porte sur le verbe lu (« put » n'est pas lu, « mocked » si)
+% « Samuel mocked and put in prison » : la condition porte sur le verbe lu (« put » n'est pas lu, « mocked » si)
 ex(put_conj, [A, B, C, D, E, F]) :-
     pn(1, 'Samuel', 2, nsubj, A), v(2, mocked, mock, 0, root, B), m(3, and, and, 'CCONJ', [], 4, cc) = C,
     v(4, put, put, 2, conj, D), prep(5, in, 6, E), nc(6, prison, prison, 4, obl, F).
-% « Samuel put and crowned by Christ » : le gouverneur ambigu sans « by » n'est pas lu, le conjoint hérite quand même
+% « Samuel put and crowned by Christ » : le gouverneur syncrétique sans « by » n'est pas lu, le conjoint hérite quand même
 ex(gouverneur_ambigu, [A, B, C, D, E, F]) :-
     pn(1, 'Samuel', 2, nsubj, A), v(2, put, put, 0, root, B), m(3, and, and, 'CCONJ', [], 4, cc) = C,
     v(4, crowned, crown, 2, conj, D), prep(5, by, 6, E), pn(6, 'Christ', 4, obl, F).
 
-% R2
+% « by » : agent selon les types
 ex(by_land, [A, B, C, D]) :- pn(1, 'Joseph', 2, nsubj, A), v(2, led, lead, 0, root, B), prep(3, by, 4, C), nc(4, land, land, 2, obl, D).
 ex(by_the_hand, [A, B, C, D, E]) :-
     pn(1, 'Joseph', 2, nsubj, A), v(2, led, lead, 0, root, B), prep(3, by, 5, C), m(4, the, the, 'DET', [], 5, det) = D,
@@ -408,7 +437,7 @@ ex(oint_by_force, [A, B, C, D, E]) :-
     pn(1, 'David', 2, nsubj, A), v(2, anointed, anoint, 0, root, B), nc(3, king, king, 2, obj, C), prep(4, by, 5, D),
     nc(5, force, force, 2, obl, E).
 
-% R3
+% patient ambigu
 ex(miracle, [A, B, C, D, E]) :-
     nc(1, miracle, miracle, 5, nsubj, A), prep(2, of, 4, B), m(3, the, the, 'DET', [], 4, det) = C, nc(4, rod, rod, 1, nmod, D),
     v(5, changed, change, 0, root, E).
@@ -420,14 +449,14 @@ ex(ex_voto_acl, [A, B, C, D]) :-
     nc(1, 'ex-voto', 'ex-voto', 0, root, A), prep(2, of, 3, B), nc(3, woman, woman, 1, nmod, C),
     m(4, healed, heal, 'VERB', T, 1, acl) = D, participe(T).
 
-% R4
+% titres : la convention générale du lecteur (le titre est la tête de l'entité, le nom suit), sans substitution
 ex(ambrose_point, [A, B, C, D, E, F]) :-
     pn(1, 'Augustine', 2, nsubj, A), v(2, baptized, baptize, 0, root, B), prep(3, by, 4, C), pn(4, 'St', 2, obl, D),
     m(5, '.', '.', 'PUNCT', [], 6, punct) = E, pn(6, 'Ambrose', 4, flat, F).
 ex(ambrose_saint, [A, B, C, D, E]) :-
     pn(1, 'Augustine', 2, nsubj, A), v(2, baptized, baptize, 0, root, B), prep(3, by, 4, C), nc(4, saint, saint, 2, obl, D),
     pn(5, 'Ambrose', 4, appos, E).
-ex(lucy, [A, B, C]) :- pn(1, 's.', 3, nsubj, A), pn(2, 'Lucy', 1, flat, B), v(3, beheaded, behead, 0, root, C).
+ex(lucy, [A, B, C]) :- pn(1, 'St', 3, nsubj, A), pn(2, 'Lucy', 1, flat, B), v(3, beheaded, behead, 0, root, C).
 ex(saint_de_sienne, [A, B, C, D, E, F]) :-
     pn(1, 'Augustine', 2, nsubj, A), v(2, baptized, baptize, 0, root, B), prep(3, by, 4, C), nc(4, saint, saint, 2, obl, D),
     prep(5, of, 6, E), pn(6, 'Siena', 4, nmod, F).
@@ -458,29 +487,25 @@ raisons5(Cle, Rs) :- ex(Cle, Ms), phrase_de(Ms, Ph, _), interpretation:raisons_p
 lus(Cle, Rs) :- libelle(O), roles(Cle, en, O, Rs).
 avant(Cle, Rs) :- roles(Cle, en, [], Rs).
 
-test(r1_sans_agent_lecture_d_avant) :-
+test(syncretique_sans_agent_lecture_d_avant) :-
     forall(member(Cle, [set_out, come_night]),
            ( lus(Cle, Rs), avant(Cle, Ra), assertion(Rs == Ra), cas(Cle, C), assertion(C == []), raisons5(Cle, R), assertion(R == []) )).
-test(r1_avec_agent) :- lus(set_by, Rs), assertion(Rs == [set-agent-angel, set-patient-'Samuel']).
-test(r1_lemme_en_ed) :- cas(beloved, C), assertion(C == [beloved-passif]), lus(beloved, Rs), assertion(Rs == [beloved-patient-'Psyche']).
-test(r1_verbe_lu) :- cas(put_conj, C), assertion(C == [mocked-passif]),
+test(syncretique_avec_agent) :- lus(set_by, Rs), assertion(Rs == [set-agent-angel, set-patient-'Samuel']).
+test(sans_verbe_de_base) :- cas(beloved, C), assertion(C == [beloved-passif]), lus(beloved, Rs), assertion(Rs == [beloved-patient-'Psyche']).
+test(syncretique_verbe_lu) :- cas(put_conj, C), assertion(C == [mocked-passif]),
     lus(put_conj, Rs), assertion(Rs == [mock-patient-'Samuel', put-lieu-prison]).
-test(r1_pas_le_gouverneur) :-
+test(syncretique_pas_le_gouverneur) :-
     cas(gouverneur_ambigu, C), assertion(C == [crowned-passif]),
     lus(gouverneur_ambigu, Rs), assertion(memberchk(crown-patient-'Samuel', Rs)), assertion(memberchk(crown-agent-'Christ', Rs)).
 
-test(r2_de_maniere) :-
-    lus(by_land, Rs), assertion(Rs == [lead-patient-'Joseph']),
-    raisons5(by_land, R), assertion(R == [by_non_agentif(lead)]).
-test(r2_agent, [forall(member(Cle-Ag, [by_the_hand-hand, by_his_hand-hand, by_servant-servant]))]) :-
-    lus(Cle, Rs), assertion(memberchk(lead-agent-Ag, Rs)), raisons5(Cle, R), assertion(R == []).
-test(r2_voix_indeterminee) :-
+% v0.8 : « by land », « by the hand », « by his hand », « by servant » (servant a aussi un sens d'état) : aucun agent, avec la raison
+test(by_sans_agent, [forall(member(Cle, [by_land, by_the_hand, by_his_hand, by_servant]))]) :-
+    lus(Cle, Rs), assertion(Rs == [lead-patient-'Joseph']),
+    raisons5(Cle, R), assertion(R == [by_non_agentif(lead)]).
+test(by_sans_agent_voix_indeterminee) :-
     cas(oint_by_force, C), assertion(C == [anointed-voix_indeterminee]),
     lus(oint_by_force, Rs), assertion(Rs == []),
     raisons5(oint_by_force, R), assertion(R == [by_non_agentif(anoint), passif_reduit_voix_indeterminee(anoint)]).
-test(r2_liste_fermee, L == [accident, birth, boat, candlelight, chance, day, daylight, foot, force, hand, heart, horse, land, lot, mistake,
-                             moonlight, name, nature, night, sea, ship, torchlight, water]) :-
-    findall(M, interpretation:mot_de_maniere(M), L0), msort(L0, L).
 
 test(r3_ambigu) :-
     lus(miracle, Rs), assertion(Rs == []), raisons5(miracle, R), assertion(R == [passif_reduit_patient_ambigu(change)]),
@@ -488,15 +513,22 @@ test(r3_ambigu) :-
 test(r3_epithete) :- raisons5(ex_voto_acl, R), assertion(R == [passif_reduit_patient_ambigu(heal)]).
 test(r3_nom_propre) :- lus(mary_of_egypt, Rs), assertion(Rs == [carry-patient-'Mary']), raisons5(mary_of_egypt, R), assertion(R == []).
 
-% R4 : une seule entité, désignée par le nom, sans type « st » ou « saint »
-test(r4_agent, [forall(member(Cle, [ambrose_point, ambrose_saint]))]) :-
-    lus(Cle, Rs), assertion(Rs == [baptize-agent-'Ambrose', baptize-patient-'Augustine']),
-    libelle(O), lecture(Cle, en, O, Fs),
-    assertion(\+ ( member(entite(_, T, _), Fs), memberchk(T, [st, saint]) )),
-    raisons5(Cle, R), assertion(R == []).
-test(r4_sujet) :- lus(lucy, Rs), assertion(Rs == [behead-patient-'Lucy']).
-test(r4_pas_suivi) :- lus(saint_de_sienne, Rs), assertion(memberchk(baptize-agent-saint, Rs)).
-test(r4_texte_inchange) :-
+% v0.8 : plus de substitution de titre ; « St » (PROPN) est un nom propre, donc un agent possible ; l'entité est celle de la convention générale
+test(titre_agent) :-
+    lus(ambrose_saint, Rs), assertion(Rs == [baptize-agent-saint, baptize-patient-'Augustine']),
+    libelle(O), lecture(ambrose_saint, en, O, Fs),
+    assertion(( member(entite(E, saint, _), Fs), member(nom(_, E, 'Ambrose', _), Fs) )),
+    raisons5(ambrose_saint, R), assertion(R == []).
+% limite : « St . Ambrose » (le point en un jeton) coupe le nom du titre ; l'agent est l'entité « st », sans nom (R4 le recollait ; point remonté)
+test(titre_agent_avec_point) :-
+    lus(ambrose_point, Rs), assertion(Rs == [baptize-agent-st, baptize-patient-'Augustine']),
+    libelle(O), lecture(ambrose_point, en, O, Fs),
+    assertion(( member(entite(E, st, _), Fs), \+ member(nom(_, E, _, _), Fs) )),
+    raisons5(ambrose_point, R), assertion(R == []).
+test(titre_patient) :- lus(lucy, Rs), assertion(Rs == [behead-patient-st]),
+    libelle(O), lecture(lucy, en, O, Fs), assertion(( member(entite(E, st, _), Fs), member(nom(_, E, 'Lucy', _), Fs) )).
+test(titre_sans_nom) :- lus(saint_de_sienne, Rs), assertion(memberchk(baptize-agent-saint, Rs)).
+test(titre_texte_inchange) :-
     lecture(ambrose_point, en, [], Fs), assertion(member(entite(_, st, _), Fs)).
 
 test(forme_de) :-
@@ -543,19 +575,16 @@ raisons_locution(N, Rs) :- locution(N, Ms), phrase_de(Ms, Ph, _), interpretation
 
 :- begin_tests(passif_reduit_v06).
 
-test(liste_fermee, L == [appearance, disguise, form, guise, likeness, semblance, shape]) :-
-    findall(N, interpretation:nom_de_forme(N), L0), msort(L0, L).
-
 test(aucun_lieu, [forall(member(N, [shape, form, guise, likeness, semblance, appearance, disguise]))]) :-
     libelle(O),
     lecture_locution(N, O, Rs), assertion(Rs == [patient-'Iris']),
     raisons_locution(N, R), assertion(R == [oblique_non_lu(fetch, in)]).
 
-% hors de la liste (« in the presence of ») : le lieu est gardé, sans raison
-test(presence_hors_liste) :-
+% v0.8 : « presence » a un sens d'attribut : pas de lieu (la liste de la v0.6 le laissait lieu)
+test(presence_a_un_sens_d_attribut) :-
     libelle(O),
-    lecture_locution(presence, O, Rs), assertion(Rs == [lieu-presence, patient-'Iris']),
-    raisons_locution(presence, R), assertion(R == []).
+    lecture_locution(presence, O, Rs), assertion(Rs == [patient-'Iris']),
+    raisons_locution(presence, R), assertion(R == [oblique_non_lu(fetch, in)]).
 
 % un texte n'est pas touché : sans l'option, le lieu reste
 test(texte_inchange) :-
@@ -665,3 +694,53 @@ test(raisons_determinees, N == 1) :-
     ex(h_sans, Ms), phrase_de(Ms, Ph, _), findall(R, interpretation:raisons_passif_reduit(en, Ph, R), Ls), length(Ls, N).
 
 :- end_tests(passif_reduit_v07).
+
+% --- Spécification v0.8 : les principes -------------------------------------------------------------------------------
+
+% « Joseph led by X » : par(Cle, Forme, Lemme, Cat)
+par_tete(angels, angels, angel, 'NOUN').
+par_tete(tribe, tribe, tribe, 'NOUN').
+par_tete(soldiers, soldiers, soldier, 'NOUN').
+par_tete(hannah, 'Hannah', 'Hannah', 'PROPN').
+par_tete(bishop, bishop, bishop, 'NOUN').
+par_tete(elders, elders, elder, 'NOUN').
+par_tete(animal, animal, animal, 'NOUN').
+par_tete(inconnu, gryphon, gryphon, 'NOUN').
+par_tete(pronom, him, he, 'PRON').
+ex(par(K), [ A, B, C, m(4, F, L, Cat, [], 2, obl) ]) :-
+    par_tete(K, F, L, Cat), pn(1, 'Joseph', 2, nsubj, A), v(2, led, lead, 0, root, B), prep(3, by, 4, C).
+
+% « Joseph seated in X »
+ex(dans(N), [ A, B, C, D ]) :- pn(1, 'Joseph', 2, nsubj, A), v(2, seated, seat, 0, root, B), prep(3, in, 4, C), nc(4, N, N, 2, obl, D).
+
+:- begin_tests(passif_reduit_v08).
+
+raisons8(Cle, Rs) :- ex(Cle, Ms), phrase_de(Ms, Ph, _), interpretation:raisons_passif_reduit(en, Ph, Rs).
+
+% tous les sens personne, animal ou groupe, ou un nom propre : agent
+test(agent, [forall(member(K-T, [angels-angel, tribe-tribe, soldiers-soldier, hannah-'Hannah']))]) :-
+    libelle(O), roles(par(K), en, O, Rs), assertion(Rs == [lead-agent-T, lead-patient-'Joseph']),
+    raisons8(par(K), R), assertion(R == []).
+% un seul sens d'un autre type, un nom inconnu, un pronom : aucun agent. « animal » (fichier noun.Tops) : la lettre de la spécification
+test(aucun_agent, [forall(member(K, [bishop, elders, animal, inconnu, pronom]))]) :-
+    libelle(O), roles(par(K), en, O, Rs), assertion(Rs == [lead-patient-'Joseph']),
+    raisons8(par(K), R), assertion(R == [by_non_agentif(lead)]).
+
+test(lieu, [forall(member(N, [desert, church, prison, hand]))]) :-
+    libelle(O), roles(dans(N), en, O, Rs), assertion(Rs == [seat-lieu-N, seat-patient-'Joseph']),
+    raisons8(dans(N), R), assertion(R == []).
+test(pas_de_lieu, [forall(member(N, [guise, likeness, meditation, night, gryphon]))]) :-
+    libelle(O), roles(dans(N), en, O, Rs), assertion(Rs == [seat-patient-'Joseph']),
+    raisons8(dans(N), R), assertion(R == [oblique_non_lu(seat, in)]).
+% sans l'option, le lieu reste
+test(texte_inchange) :- roles(dans(likeness), en, [], Rs), assertion(memberchk(seat-lieu-likeness, Rs)).
+
+test(forme_syncretique, Obtenu == [set-oui, led-non, beloved-non]) :-
+    findall(F-R, ( member(F-L, [set-set, led-lead, beloved-beloved]),
+                   ( interpretation:forme_syncretique(t(1, 1, F, L, 'VERB', [], 0, root, 0, 0)) -> R = oui ; R = non ) ), Obtenu).
+
+test(determinisme, Ns == [1, 1, 1]) :-
+    findall(N, ( member(K, [angels, bishop, hannah]), ex(par(K), Ms), phrase_de(Ms, Ph, _),
+                 findall(L, interpretation:passifs_reduits(en, Ph, L), Ls), length(Ls, N) ), Ns).
+
+:- end_tests(passif_reduit_v08).
