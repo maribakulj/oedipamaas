@@ -117,8 +117,9 @@ k_de(_, Opts, K) :- ( memberchk(k(K0), Opts) -> K = K0 ; K = adaptateur_historiq
 % cle(?Cle, ?Langue, ?N) ; Cle : nom(K) | mot(T) | toujours. Les clés sont rangées « à plat », cle_fait(Atome, Genre, Langue, N), le
 % nom ou le mot en premier argument : l'index de SWI-Prolog y mène directement, alors qu'un premier argument nom(K) | mot(T) le
 % laissait parcourir toutes les clés de la langue. Une clause de cle_fait par clé, dans l'ordre d'indexer/0 : mêmes solutions,
-% même ordre (tests/plunit/test_codage_index.pl). cle/3 est la vue de ces faits ; dynamique, comme avant : indexer/0 la pose avec
-% les faits, et retractall(cle(_, _, _)) vide l'index.
+% même ordre (tests/plunit/test_codage_index.pl). cle/3 est la vue de ces faits (une seule clause, posée par indexer/0) :
+% retractall(cle(_, _, _)) vide toute la vue, et un retractall partiel (cle(mot(lion), fr, _)) aussi, sans retirer indexe/0 ; seul
+% reindexer/0 refait l'index. Aucun appelant ne retire de clé une à une (revue du 23/12).
 :- dynamic cle/3, cle_fait/4, indexe/0.
 
 cle_vue(C, L, N) :- var(C), !, cle_fait(A, Genre, L, N), cle_a_plat(C, A, Genre).      % tout l'index, dans son ordre
