@@ -38,7 +38,9 @@
                                            « base:Nom » d'une entrée ; triée.
     controler_chaine(+Base, +Racine, -Maillons)
         Maillons : [Produit-Raison] des maillons périmés, dans l'ordre de la chaîne ([] : la chaîne est à jour). Un produit absent de la
-        base n'est pas un maillon périmé : il n'est pas chargé, et la chaîne s'arrête à lui.  */
+        base n'est pas un maillon périmé : il n'est pas chargé, et la chaîne s'arrête à lui. Un fichier commun à plusieurs maillons (le
+        code, les produits, les entrées de la base) n'est haché qu'une fois par contrôle ; les empreintes ainsi retenues ne vivent que
+        le temps de ce contrôle (aucune n'est gardée d'un appel à l'autre : un fichier modifié est vu au contrôle suivant).  */
 :- module(empreinte_code, [ racine_du_depot/1,           % -Racine : le dossier du dépôt (celui qui contient oedipamaas/socle)
                             chaine_de_la_base/1,          % -[Produit] : les maillons, dans l'ordre de production
                             fichiers_du_code/3,           % +Racine, +Extras, -[Rel-Sha256] : les fichiers du dépôt chargés (source_file/1)
@@ -59,6 +61,7 @@
 :- use_module(library(error)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(assoc)).
 :- use_module(library(readutil)).
 :- use_module(library(filesex)).
 :- use_module(library(yall)).
@@ -159,34 +162,57 @@ ecrire_empreinte_du_programme(Base, Produit, Extras, Params) :-
     format(user_error, "empreinte du code de ~w : ~d fichiers, ~d entrées de la base ; produit ~w~n", [Produit, NF, NE, Sha]).
 
 controler_produit(Base, Racine, Produit, Verdict) :-
+    empty_assoc(H0),
+    controler_produit_retenu(Base, Racine, Produit, V, H0, _),
+    Verdict = V.
+
+% Hs0, Hs : les empreintes (Fichier -> Sha256) déjà calculées pendant le contrôle en cours
+controler_produit_retenu(Base, Racine, Produit, Verdict, Hs0, Hs) :-
     must_be(atom, Base), must_be(atom, Racine),
     fichier_empreinte_produit(Base, Produit, F),
     fichier_du_produit(Base, Produit, Src),
-    (   \+ exists_file(F) -> Verdict = perime(sans_empreinte_de_code)
+    (   \+ exists_file(F) -> Verdict = perime(sans_empreinte_de_code), Hs = Hs0
     ;   catch(lire_terme(F, T), error(syntax_error(_), _), T = illisible), nonvar(T),
         T = code_produit(2, Produit, ShaEnr, Global, Fs, Es, Ps),
         atom(ShaEnr), atom(Global), is_list(Ps), is_list(Fs), maplist(fichier_bien_forme, Fs), is_list(Es), maplist(entree_bien_formee, Es)
     ->  pairs_fichiers(Fs, FPs), pairs_entrees(Es, EPs),
-        (   global_du_produit(ShaEnr, FPs, EPs, G1), G1 \== Global -> Verdict = perime(empreinte_incoherente)
-        ;   sha256_fichier(Src, Sha), Sha \== ShaEnr -> Verdict = perime(produit_remplace)
-        ;   findall(R-Etat, fichier_different(Racine, FPs, R, Etat), Ds1),
-            findall(N2-Etat, ( entree_differente(Base, EPs, N, Etat), atom_concat('base:', N, N2) ), Ds2),
-            append(Ds1, Ds2, Ds0), sort(Ds0, Ds),
-            (   Ds \== [] -> Verdict = perime(differences(Ds))
-            ;   parametre_perime(Produit, Ps, P) -> Verdict = perime(parametre(P))
-            ;   Produit == requetes_index, registre_present(Base), \+ memberchk('defauts_ressource.pl'-_, EPs) -> Verdict = perime(registre_ajoute)
-            ;   Verdict = ok
+        (   global_du_produit(ShaEnr, FPs, EPs, G1), G1 \== Global -> Verdict = perime(empreinte_incoherente), Hs = Hs0
+        ;   sha256_une_fois(Src, Sha, Hs0, Hs1),
+            (   Sha \== ShaEnr -> Verdict = perime(produit_remplace), Hs = Hs1
+            ;   foldl(fichier_different(Racine), FPs, Ls1, Hs1, Hs2),
+                foldl(entree_differente(Base), EPs, Ls2, Hs2, Hs),
+                append(Ls1, Ds1), append(Ls2, Ds2),
+                append(Ds1, Ds2, Ds0), sort(Ds0, Ds),
+                (   Ds \== [] -> Verdict = perime(differences(Ds))
+                ;   parametre_perime(Produit, Ps, P) -> Verdict = perime(parametre(P))
+                ;   Produit == requetes_index, registre_present(Base), \+ memberchk('defauts_ressource.pl'-_, EPs) -> Verdict = perime(registre_ajoute)
+                ;   Verdict = ok
+                )
             )
         )
-    ;   Verdict = perime(empreinte_illisible)
+    ;   Verdict = perime(empreinte_illisible), Hs = Hs0
     ).
 
 % controler_chaine(+Base, +Racine, -Maillons) : les maillons présents dans la base et périmés, dans l'ordre de la chaîne
 controler_chaine(Base, Racine, Maillons) :-
     chaine_de_la_base(Chaine),
-    findall(P-R, ( member(P, Chaine), fichier_du_produit(Base, P, Src), exists_file(Src),
-                   controler_produit(Base, Racine, P, perime(R)) ),
-            Maillons).
+    empty_assoc(Hs0),                                           % les empreintes de ce contrôle, et de lui seul
+    foldl(controler_maillon(Base, Racine), Chaine, Ls, Hs0, _),
+    append(Ls, Maillons).
+
+% [Produit-Raison] si le maillon est présent et périmé, [] sinon
+controler_maillon(Base, Racine, P, Ls, Hs0, Hs) :-
+    fichier_du_produit(Base, P, Src),
+    (   exists_file(Src)
+    ->  controler_produit_retenu(Base, Racine, P, Verdict, Hs0, Hs),
+        ( Verdict = perime(R) -> Ls = [P-R] ; Ls = [] )
+    ;   Ls = [], Hs = Hs0
+    ).
+
+sha256_une_fois(F, Sha, Hs0, Hs) :-
+    (   get_assoc(F, Hs0, Sha0) -> Sha = Sha0, Hs = Hs0
+    ;   sha256_fichier(F, Sha), put_assoc(F, Hs0, Sha, Hs)
+    ).
 
 registre_present(Base) :- directory_file_path(Base, 'defauts_ressource.pl', F), exists_file(F).
 
@@ -196,20 +222,24 @@ entree_bien_formee(entree(N, H)) :- atom(N), atom(H).
 pairs_fichiers(Fs, Ps) :- maplist([fichier(R, H), R-H]>>true, Fs, Ps).
 pairs_entrees(Es, Ps) :- maplist([entree(N, H), N-H]>>true, Es, Ps).
 
-fichier_different(Racine, Ps, Rel, Etat) :-
-    member(Rel-Sha, Ps),
+% [Rel-Etat] si le fichier du dépôt diffère de l'empreinte enregistrée, [] sinon
+fichier_different(Racine, Rel-Sha, Ds, Hs0, Hs) :-
     directory_file_path(Racine, Rel, F),
-    (   \+ exists_file(F) -> Etat = absent
-    ;   sha256_fichier(F, H), H \== Sha, Etat = modifie
+    (   \+ exists_file(F) -> Ds = [Rel-absent], Hs = Hs0
+    ;   sha256_une_fois(F, H, Hs0, Hs), difference(H, Sha, Rel, Ds)
     ).
 
-entree_differente(Base, Ps, Nom, Etat) :-
-    member(Nom-Sha, Ps),
+% de même pour une entrée de la base, nommée « base:Nom »
+entree_differente(Base, Nom-Sha, Ds, Hs0, Hs) :-
     directory_file_path(Base, Nom, F),
-    (   exists_file(F) -> sha256_fichier(F, H), H \== Sha, Etat = modifie
-    ;   file_name_extension(R0, pl, F), file_name_extension(R0, qlf, Q), exists_file(Q) -> sha256_fichier(Q, H), H \== Sha, Etat = modifie
-    ;   Etat = absent
+    atom_concat('base:', Nom, N),
+    (   exists_file(F) -> sha256_une_fois(F, H, Hs0, Hs), difference(H, Sha, N, Ds)
+    ;   file_name_extension(R0, pl, F), file_name_extension(R0, qlf, Q), exists_file(Q)
+    ->  sha256_une_fois(Q, H, Hs0, Hs), difference(H, Sha, N, Ds)
+    ;   Ds = [N-absent], Hs = Hs0
     ).
+
+difference(H, Sha, Nom, Ds) :- ( H == Sha -> Ds = [] ; Ds = [Nom-modifie] ).
 
 % texte_du_refus(+Base, +Maillons, -Texte) : le message d'un refus, avec les maillons, les fichiers nommés et la commande de reconstruction
 texte_du_refus(Base, Maillons, Texte) :-
