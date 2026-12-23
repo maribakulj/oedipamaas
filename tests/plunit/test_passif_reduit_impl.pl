@@ -2,14 +2,16 @@
     Les tests de SPÉCIFICATION sont écrits par un autre agent. Ici : des analyses écrites à la main (fixtures synthétiques, aucune base, aucun
     analyseur) qui vérifient les conditions 1 à 4 de la règle, les quatre cas (passif, avec_attribut, voix_indeterminee, indetermine), le signal (l'option
     libelle_iconclass : jamais un texte, jamais le français), les raisons et la règle de statut. Spécification v0.5 : R1 (forme ambiguë), R2 (« by » de
-    manière), R3 (patient ambigu), R4 (titre en tête) et les rôles obliques (groupe passif_reduit_v05).
+    manière), R3 (patient ambigu), R4 (titre en tête) et les rôles obliques (groupe passif_reduit_v05). Spécification v0.6 : la liste fermée des locutions de
+    forme (groupe passif_reduit_v06).
 
     GROUPES
       lecture      les rôles lus par interpreter/7 avec et sans l'option libelle_iconclass.
       conditions   passif_reduit_jeton/3 (par passifs_reduits/3) : chaque condition, à vrai, à faux, à inconnu.
       raisons      raisons_passif_reduit/3 et la requête du compilateur : la langue, l'absence de doublon.
       statut       la règle « compilee -> partielle, les autres inchangés » (compilation:statut_avec_lecture/4 et requetes_iconclass:avec_lecture/6).
-      v05          R1 à R4, les rôles obliques, leurs raisons et la non-fuite vers la lecture des textes.  */
+      v05          R1 à R4, les rôles obliques, leurs raisons et la non-fuite vers la lecture des textes.
+      v06          la liste fermée des locutions de forme : chacun de ses noms, et un nom hors de la liste.  */
 :- use_module('../../oedipamaas/socle/interpretation', []).
 :- use_module('../../oedipamaas/socle/compilation', []).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
@@ -522,3 +524,39 @@ test(raisons_determinees, N == 1) :-
     ex(oint_by_force, Ms), phrase_de(Ms, Ph, _), findall(R, interpretation:raisons_passif_reduit(en, Ph, R), Ls), length(Ls, N).
 
 :- end_tests(passif_reduit_v05).
+
+% --- Spécification v0.6 : les locutions de forme ---------------------------------------------------------------------
+% « Iris fetched in the likeness of Laodice », avec chacun des noms : locution(Nom, Mots)
+
+locution(N, [A, B, C, D, E, F, G]) :-
+    pn(1, 'Iris', 2, nsubj, A), v(2, fetched, fetch, 0, root, B), prep(3, in, 5, C), m(4, the, the, 'DET', [], 5, det) = D,
+    nc(5, N, N, 2, obl, E), prep(6, of, 7, F), pn(7, 'Laodice', 5, nmod, G).
+
+lecture_locution(N, Options, Roles) :-
+    locution(N, Ms), phrase_de(Ms, Ph, Texte),
+    interpretation:interpreter(Texte, en, description, 0, Ph, Fs, Options),
+    findall(R-L, ( member(role(_, R, E), Fs), libelle_entite(Fs, E, L) ), Rs0), msort(Rs0, Roles).
+libelle_entite(Fs, E, L) :- ( memberchk(nom(_, E, N, _), Fs) -> L = N ; memberchk(entite(E, L, _), Fs) ).
+raisons_locution(N, Rs) :- locution(N, Ms), phrase_de(Ms, Ph, _), interpretation:raisons_passif_reduit(en, Ph, Rs).
+
+:- begin_tests(passif_reduit_v06).
+
+test(liste_fermee, L == [appearance, disguise, form, guise, likeness, semblance, shape]) :-
+    findall(N, interpretation:nom_de_forme(N), L0), msort(L0, L).
+
+test(aucun_lieu, [forall(member(N, [shape, form, guise, likeness, semblance, appearance, disguise]))]) :-
+    libelle(O),
+    lecture_locution(N, O, Rs), assertion(Rs == [patient-'Iris']),
+    raisons_locution(N, R), assertion(R == [oblique_non_lu(fetch, in)]).
+
+% hors de la liste (« in the presence of ») : le lieu est gardé, sans raison
+test(presence_hors_liste) :-
+    libelle(O),
+    lecture_locution(presence, O, Rs), assertion(Rs == [lieu-presence, patient-'Iris']),
+    raisons_locution(presence, R), assertion(R == []).
+
+% un texte n'est pas touché : sans l'option, le lieu reste
+test(texte_inchange) :-
+    lecture_locution(likeness, [], Rs), assertion(memberchk(lieu-likeness, Rs)).
+
+:- end_tests(passif_reduit_v06).

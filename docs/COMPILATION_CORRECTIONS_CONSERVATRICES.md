@@ -870,7 +870,7 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. PR-1 : le passif réduit des libellés anglais (22 et 23/12)
 
-Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.5 (SHA-256 150da2a2…222d : v0.1, puis les adjudications des § 3 bis, 3 ter, 3 quater et 3 quinquies ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). La v0.3 n'a pas passé sa qualification (51 lectures justes sur 60, borne de Wilson 0,739, conservée) : les règles de la v0.4 et de la v0.5 corrigent les causes observées. Contrairement aux corrections
+Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.6 (SHA-256 8c902873…1ac427 : v0.1, puis les adjudications des § 3 bis, 3 ter, 3 quater, 3 quinquies et 3 sexies ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). La v0.3 n'a pas passé sa qualification (51 lectures justes sur 60, borne de Wilson 0,739, conservée) : les règles de la v0.4 et de la v0.5 corrigent les causes observées. La requalification de la v0.5 atteint les critères 1 (60 lectures justes sur 60, borne 0,940) et 2, pas le critère 3 (« Iris fetched in the likeness of Laodice » donnait un lieu) : la v0.6 complète la liste des locutions de forme. Contrairement aux corrections
 précédentes, celle-ci **change la lecture** (elle remplace un rôle par un autre) : c'est une correction de validité d'une lecture inversée.
 
 ### 13.1 Le constat
@@ -910,7 +910,7 @@ Lecture : le `nsubj` est patient ; un `obl` introduit par « by » est agent (la
 
 `Lemme` est le lemme du verbe tel que le lecteur le lit (après la correction S2 de l'analyse).
 
-### 13.3 bis Les règles ajoutées (v0.4, puis v0.5)
+### 13.3 bis Les règles ajoutées (v0.4, v0.5 et v0.6)
 
 Toutes valent pour les seules définitions anglaises, comme la règle elle-même.
 
@@ -918,7 +918,7 @@ Toutes valent pour les seules définitions anglaises, comme la règle elle-même
 - **R2, « by » de manière, de moyen ou de temps (v0.5).** Un `obl` en « by » dont la tête n'a ni déterminant ni possessif (`nmod:poss`) et a pour lemme un mot de la liste fermée `mot_de_maniere/1` (night, day, daylight, moonlight, torchlight, candlelight, land, sea, water, boat, ship, foot, horse, lot, chance, force, hand, name, nature, birth, accident, mistake, heart) n'est pas un agent : ni rôle, ni voix (« David anointed king by force » est indécidable). Raison `by_non_agentif(Lemme)`, émise pour tout verbe touché par la règle. La liste ne s'étend que par une nouvelle version de la spécification.
 - **R3, patient ambigu.** Une tête patient étiquetée `NOUN` avec un `nmod` `NOUN` introduit par « of » (« miracle of the rod changed ») : aucun patient affirmé, l'agent reste. Raison `passif_reduit_patient_ambigu(Lemme)`, y compris pour un participe épithète (`acl`), dont la propriété n'est pas touchée.
 - **R4, titre en tête.** Quand le sujet (patient, nom complété par un `acl` compris) ou l'agent lu par la règle est « st », « st. », « saint » ou « s. » (ou « s » suivi de son point) et qu'un nom propre le suit immédiatement (`flat`, `appos`, `compound`, `nmod` sans préposition ; un point peut les séparer), les deux forment une seule entité désignée par le nom seul (`entites/2`, `titres_remplaces/2`). « the saint of Siena » n'est pas touché.
-- **Rôles obliques**, sur les verbes touchés par la règle, voix indéterminée comprise : « in the shape|form|guise of » ne donne pas de lieu ; un oblique dont la tête est une lettre majuscule ou un nombre, dans une suite contiguë qui mêle les deux (« 31 A 25 1 »), ne reçoit aucun rôle ; « with » ne donne pas d'instrument à un verbe sans agent affirmé. Raison `oblique_non_lu(Lemme, Preposition)`, émise pour tout oblique de ces formes d'un verbe qui est un événement, qu'il ait ou non une entité.
+- **Rôles obliques**, sur les verbes touchés par la règle, voix indéterminée comprise : les **locutions de forme** (v0.6 ; liste fermée `nom_de_forme/1`, fixée sur la langue) « in the shape of », « in the form of », « in the guise of », « in the likeness of », « in the semblance of », « in the appearance of » et « in the disguise of » ne donnent pas de lieu (« in the presence of » n'y entre pas : localisation non physique admise, le lieu reste) ; un oblique dont la tête est une lettre majuscule ou un nombre, dans une suite contiguë qui mêle les deux (« 31 A 25 1 »), ne reçoit aucun rôle ; « with » ne donne pas d'instrument à un verbe sans agent affirmé. Raison `oblique_non_lu(Lemme, Preposition)`, émise pour tout oblique de ces formes d'un verbe qui est un événement, qu'il ait ou non une entité.
 
 ### 13.4 Les raisons et le statut
 
@@ -934,3 +934,24 @@ destinataire) reste une limite déclarée ; la compilation est `partielle`. La r
 quand sa forme diffère du lemme (« Christ ascended into heaven » : le sujet serait lu patient) ni d'une erreur d'étiquetage ; la qualification sur échantillon (spécification, § 5) la juge.
 Elle ne touche pas aux relations `advcl`, `xcomp`, `amod`, `ccomp`, ni à un participe dont l'attribut est analysé en `xcomp` et non en `obj`. Les tests d'implémentation sont
 `tests/plunit/test_passif_reduit_impl.pl`.
+
+### 13.6 Lignes françaises dont le statut change (C9), admises
+
+La raison C9 (`divergence_des_langues`) compare les deux langues : une ligne française peut changer de statut parce que sa jumelle anglaise est lue
+autrement. Le § 3 bis de la spécification n'admettait qu'un changement de raison à statut identique ; l'orchestrateur admet aussi ces deux
+changements de statut, conséquences de la lecture anglaise corrigée. Les requêtes françaises sont identiques avant et après.
+
+| notation (français) | statut | cause, sur la ligne anglaise |
+|---|---|---|
+| `25H23112` | `compilee` -> `partielle` | R2 : « wave caused by ship » n'a plus d'agent ni d'événement ; `divergence_des_langues` apparaît |
+| `11H(LEONARD)32` | `partielle` -> `compilee` | R4 : « St. Leonard » est lu comme le seul nom et rejoint le français ; `divergence_des_langues` est retirée |
+
+### 13.7 Limites connues des règles ajoutées
+
+- **R2 retire de vrais agents.** « wave caused by ship » et « machine driven by water » perdent leur agent : « ship » et « water » sont dans la liste
+  fermée, qui reste inchangée. La perte est prudente : la raison `by_non_agentif` est émise et la ligne est `partielle`. Le participe épithète, sans
+  agent, redevient une propriété : l'événement disparaît.
+- **R4 sans raison.** Un titre qui cède la place au nom propre est une correction de tête, non un rôle retiré : aucune raison n'est émise, et l'entité
+  titre (ou le type « st », « saint ») disparaît.
+- **Locutions de forme.** Seuls les sept noms de la liste sont reconnus, introduits par « in » et suivis d'un « of » ; toute autre tournure de même
+  sens (« as a swan », « under the form of ») garde la lecture des compléments.

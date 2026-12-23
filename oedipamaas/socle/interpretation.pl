@@ -542,7 +542,7 @@ passif(Ts, V) :-
 % --- Le passif réduit des libellés Iconclass anglais (PR-1 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) ----
 
 % Les libellés anglais suivent la convention des titres : l'actif est au présent, le passif est un participe passé sans auxiliaire (« Samuel suckled by
-% Hannah »), que l'analyseur étiquette souvent comme un passé fini. Règle (spécification PR-1 v0.5, SHA-256 150da2a2…222d, § 3) : un verbe V est un
+% Hannah »), que l'analyseur étiquette souvent comme un passé fini. Règle (spécification PR-1 v0.6, SHA-256 8c902873…1ac427, § 3) : un verbe V est un
 % passif réduit si
 %   1. V porte Tense=Past, avec VerbForm=Fin ou VerbForm=Part ;
 %   2. V n'a aucun enfant aux, aux:pass ni cop ;
@@ -569,9 +569,10 @@ passif(Ts, V) :-
 % (raison passif_reduit_patient_ambigu).
 % R4 (§ 3 quater) : dans le sujet et l'agent lus par la règle, un titre « st », « st. », « saint » ou « s. » suivi d'un nom propre (flat, appos, compound,
 % nmod) cède la place au nom propre (titres_remplaces/2, entites/2).
-% Rôles obliques (§ 3 quater et quinquies), sur les verbes touchés par la règle (voix indéterminée comprise) : « in the shape|form|guise of » ne donne pas
-% de lieu ; un oblique dont la tête est un fragment de notation ne reçoit aucun rôle ; « with » ne donne pas d'instrument à un verbe sans agent affirmé
-% (raison oblique_non_lu(V, Prep), émise pour tout oblique de ces trois formes d'un événement).
+% Rôles obliques (§ 3 quater, quinquies et sexies), sur les verbes touchés par la règle (voix indéterminée comprise) : « in the shape|form|guise|likeness|
+% semblance|appearance|disguise of » (liste fermée nom_de_forme/1) ne donne pas de lieu ; un oblique dont la tête est un fragment de notation ne reçoit
+% aucun rôle ; « with » ne donne pas d'instrument à un verbe sans agent affirmé (raison oblique_non_lu(V, Prep), émise pour tout oblique de ces trois
+% formes d'un événement).
 
 % la règle n'agit que sous l'option libelle_iconclass, en anglais : jamais sur un texte
 passif_reduit_lu(Ts, V) :- cas_lu(Ts, V, Cas), memberchk(Cas, [passif, avec_attribut]).
@@ -700,8 +701,12 @@ motif_oblique(Ts, Ents, V, X, Prep) :-
     ;   Prep == with, \+ agent_affirme(Ts, Ents, V)
     ).
 
+% la liste des locutions de forme est fermée, fixée par la spécification (v0.6, § 3 sexies) sur la langue ; « in the presence of » n'y entre pas
+nom_de_forme(shape). nom_de_forme(form). nom_de_forme(guise). nom_de_forme(likeness). nom_de_forme(semblance).
+nom_de_forme(appearance). nom_de_forme(disguise).
+
 locution_de_forme(Ts, t(S, I, _, L, _, _, _, _, _, _), in) :-
-    memberchk(L, [shape, form, guise]),
+    nom_de_forme(L),
     enfant(Ts, S, I, nmod, t(_, J, _, _, _, _, _, _, _, _)),
     enfant(Ts, S, J, case, t(_, _, _, of, _, _, _, _, _, _)), !.
 
