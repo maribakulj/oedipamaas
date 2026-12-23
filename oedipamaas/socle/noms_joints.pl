@@ -10,7 +10,9 @@
     Sources, les deux :
       - le nom entre parenthèses de ces notations (11H(JOSEPH OF ARIMATHAEA)) ;
       - la tête des mots clés en et fr de CES NOTATIONS, de la forme « Nom (rôle) » (noms_propres:tete_mot_cle/2) dont le
-        rôle est un titre de saint (noms_propres:role_titre_de_saint/1, A3). Aucun autre rôle n'est admis.
+        tête commence par une capitale (un nom propre ; « fils de Noé (les) » n'en est pas un), quel que soit le rôle entre
+        parenthèses : titre de saint, rôle (« Icarus of Caria (King) »), article (« Chastelaine de Vergi (la) »)
+        (docs/CAMPAGNE_B_D1C.md, § 9 : la restriction aux notations d'individu suffit, sans liste de rôles).
     Ne sont gardées que les clés (normaliser_nom/2) qui contiennent, ailleurs qu'en tête, une particule
     (noms_propres:particule_de_nom_joint/1) : un mot entier entre deux mots, ou une élision d'/d’ collée au mot suivant.
 
@@ -25,7 +27,7 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(error)).
-:- use_module(noms_propres, [normaliser_nom/2, tete_mot_cle/2, particule_de_nom_joint/1, role_titre_de_saint/1]).
+:- use_module(noms_propres, [normaliser_nom/2, tete_mot_cle/2, particule_de_nom_joint/1]).
 :- use_module(notation).
 :- use_module(libelles_iconclass, []).
 
@@ -53,7 +55,7 @@ cle_du_nom(N, K) :-
 
 cle_de_mot_cle(N, K) :-
     iconclass:mot_cle(N, Langue, Mot), memberchk(Langue, [en, fr]),
-    sub_atom(Mot, _, _, _, ' ('), role_titre_de_saint(Mot), tete_mot_cle(Mot, Nom),
+    sub_atom(Mot, _, _, _, ' ('), sub_atom(Mot, 0, 1, _, Ini), char_type(Ini, upper(_)), tete_mot_cle(Mot, Nom),
     normaliser_nom(Nom, K), cle_a_particule(K).
 
 cle_a_particule(K) :-

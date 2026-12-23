@@ -104,3 +104,29 @@ au relecteur, affiché « hors famille » dans la fiche), graphies voisines (ali
 - **Test existant `test_paires.pl`** : il reçoit un lexique fourni par le test (fixture, attendus inchangés), avec un
   commentaire qui cite ce paragraphe ; aucun attendu n'est modifié.
 - **Base** : rebaser sur `origin/main` à jour (reproductibilité de la lecture, PR #84) avant toute mesure.
+
+## 8. Décisions après la revue ciblée (orchestrateur, 23/12)
+
+- **D1 (homonymes laïcs d'un saint du lexique : « Louis d'Anjou, roi de Naples » → `11H(LOUIS OF TOULOUSE)`)** : option (a),
+  limite déclarée. Raisons : effet nul mesuré sur le corpus réel ; la règle est générale (aucune exception propre à un nom) ;
+  la distinction entre homonymes relève du K de la campagne B (distinctions et clôture de portée déclarées par la
+  relecture), qui est le mécanisme prévu pour cela ; le titre de saint attaché, déjà admis avant le lot, a le même risque.
+  À remesurer avec le K de B ; si une désignation fausse est observée, l'option (c) (hypothèse propre aux désignations par
+  R-J seul) sera spécifiée.
+- **C1 (« d’ » analysé en `flat:name` par UDPipe en français)** : limite déclarée et mesurée (53 occurrences de « d’ » suivi
+  d'une capitale dans 32 textes du corpus français ; « Joseph d’Arimathie » garde `JOSEPH`). La règle ’ → ' reste (sans
+  effet tant que l'analyse est `flat:name`). Correction à traiter avec la lecture des grappes `flat`, hors lot.
+- **C2** : tests de l'amendement v2 écrits d'après la spécification par un autre auteur que l'implémenteur, puis mutations
+  rejouées sur la tête de la branche.
+
+## 9. Précisions après les tests de l'amendement (orchestrateur, 23/12)
+
+- **Source 2 du lexique** : tout mot clé en/fr « Nom (X) » d'une notation d'individu, quel que soit X (titre de saint,
+  rôle : « Icarus of Caria (King) », article : « Chastelaine de Vergi (la) »). La restriction aux notations d'individu
+  suffit ; le filtre par titre de saint est retiré (principe général, sans liste de rôles). La tête doit commencer par une
+  capitale (un nom propre) : « fils de Noé (les) » n'entre pas.
+- **Notation d'individu** : critère de l'implémentation (nom entre parenthèses et gabarit de personnes, plus 95A/95B) ;
+  le critère littéral (tout nom entre parenthèses) ferait entrer des objets et des animaux (`25F35(BIRD OF PARADISE)`).
+- **Chaîne** : seule « B de C » au lexique dans « A de B de C » : B et C sont joints (§ 1, un niveau par tête).
+- **Articles** : comparés sans tenir compte de la casse ; « van de » n'est pas joint (`de` n'est pas un article) :
+  limite déclarée.
