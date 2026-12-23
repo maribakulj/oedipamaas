@@ -7,6 +7,8 @@
        quand son premier argument est libre (la forme du K historique).
     3. Les mémos : vides après chaque appel ; rien ne passe d'un contenu de K à l'autre ; la clé est complète (K, mode, faits
        promus, nœud). Chaque cas est aussi joué contre un vérificateur mutant, privé d'un élément, qui doit s'y tromper.
+    4. Les suites de la revue : un appel imbriqué ne détruit pas le trie de l'englobant ; un pas cyclique donne les faits et le
+       verdict d'avant ; aucun trie ne reste, appel interrompu compris ; le mode libre ou inconnu est refusé.
 
     Différentiel sur des documents réels (facultatif, les données sont hors dépôt) : OEDIPAMAAS_APPELS_VERIF = un dossier de
     fichiers *.appels (termes appel(K, Graphe, Requete, Langue, Preuve) écrits par fast_write/2) et OEDIPAMAAS_K_COMPILE = le K
@@ -459,6 +461,109 @@ test(pas_directs_se_trompe, [true(Fs == [inclus(10, 11), inclus(11, 12)])]) :-
     mutant_pas_directs, pas_sans_enumeration(verificateur_mutant_pas_directs, Fs).
 
 :- end_tests(verificateur_p2_memos).
+
+% --- les suites de la revue : appels imbriqués, pas cycliques, mode ------------------------------------------------------
+
+% les tries vivants (un trie détruit reste un blob, mais n'est plus un trie)
+tries_vivants(Ts) :- findall(T, ( current_blob(T, trie), is_trie(T) ), Ts0), sort(Ts0, Ts).
+rien_ne_reste(Avant) :-
+    assertion(memos_vides), assertion(verificateur:niveau_courant(0)),
+    tries_vivants(Apres), subtract(Apres, Avant, Restants), assertion(Restants == []).
+
+faits_du_couple(M, K, N, S, Fs) :-
+    findall(F, M:fait_du_couple(c(K, [], en, en, []), [], [], N, S, F), Fs0), msort(Fs0, Fs).
+
+% un appel complet imbriqué (un niveau au plus) : il range ses propres pas pendant que l'englobant lit les siens. Chaque appel imbriqué
+% note son verdict, le nombre de tries englobants et s'ils ont survécu
+:- dynamic en_imbrication/0, imbrique/2.
+imbriquer(K, G, Q, P) :-
+    (   en_imbrication -> true
+    ;   findall(T, ( verificateur:pas_memo(_, trie(T)), is_trie(T) ), Ts),
+        setup_call_cleanup(assertz(en_imbrication), issue(verificateur, K, G, Q, en, P, V), retractall(en_imbrication)),
+        ( forall(member(T, Ts), is_trie(T)) -> S = intacts ; S = detruits ),
+        length(Ts, N),
+        assertz(imbrique(V, N-S))
+    ).
+% le K du cas des faits promus, dont chaque lecture de inclus/2 à A lié lance d'abord une vérification complète
+k_imbrique(Gn, Q, Pn, M) :-
+    cas_promu(K, Gn, Q, Pn), copie(K, p2_imbrique, M),
+    findall(A-B, M:inclus(A, B), Pas), retractall(M:inclus(_, _)),
+    dynamic(M:pas/2), retractall(M:pas(_, _)), forall(member(A-B, Pas), assertz(M:pas(A, B))),
+    assertz((M:inclus(X, Y) :- ( nonvar(X) -> user:imbriquer(p2_imbrique, Gn, Q, Pn) ; true ), M:pas(X, Y))).
+
+% un pas cyclique énuméré à A libre seulement, ou un nœud cyclique dans la fermeture d'un nœud
+pas_cyclique(liste_seule, _, K) :- assertz((K:inclus(A, B) :- var(A), A = f(A), B = zzz)).
+pas_cyclique(dans_la_fermeture, N, K) :- assertz((K:inclus(X, Y) :- X = N, Y = f(Y))).
+
+:- begin_tests(verificateur_p2_suites).
+
+% un K dont inclus/2, appelé avec A lié, appelle verifier/6 (la forme de l'essai de la revue) : les faits rendus sont ceux d'avant
+test(imbrique_pendant_fait_du_couple, [true(Fn-Fa == [inclus(a, b), inclus(b, c)]-[inclus(a, b), inclus(b, c)])]) :-
+    k_cle(p2_imbrique_court, [], K),
+    assertz((K:inclus(A, B) :- var(A), !, member(A-B, [a-b, b-c]))),
+    assertz((K:inclus(A, B) :- verificateur:verifier(p2_imbrique_court, [pas_un_graphe], q, en, p, _), member(A-B, [a-b, b-c]))),
+    tries_vivants(Avant),
+    verificateur:vider_memo_recherche,
+    faits_du_couple(verificateur, K, a, c, Fn),
+    verificateur:vider_memo_recherche,
+    faits_du_couple(verificateur_ancien, K, a, c, Fa),
+    rien_ne_reste(Avant).
+
+% un appel complet imbriqué dans un appel complet, sur le même K : verdicts identiques à ceux d'avant, le trie englobant intact
+test(imbrique_dans_verifier, [true(t(V, Vs) =@= t(Va, [Va]))]) :-
+    retractall(user:imbrique(_, _)), retractall(user:en_imbrication),
+    k_imbrique(Gn, Q, Pn, K),
+    tries_vivants(Avant),
+    issue(verificateur, K, Gn, Q, en, Pn, V),
+    rien_ne_reste(Avant),
+    findall(Vi, user:imbrique(Vi, _), Vis), sort(Vis, Vs),
+    findall(E, user:imbrique(_, E), Es),
+    assertion(\+ memberchk(_-detruits, Es)),              % aucun trie englobant détruit
+    assertion(memberchk(1-intacts, Es)),                  % et des appels ont bien été faits sous un trie englobant
+    setup_call_cleanup(assertz(user:en_imbrication), issue(verificateur_ancien, K, Gn, Q, en, Pn, Va), retractall(user:en_imbrication)),
+    assertion(Va = rejete(_)).
+
+test(pas_cyclique_memes_faits, [forall(member(Forme, [liste_seule, dans_la_fermeture])), true(Fn == Fa)]) :-
+    atom_concat(p2_cyclique_, Forme, Nom),
+    k_cle(Nom, [att(inclus(a, b)), att(inclus(b, c))], K), pas_cyclique(Forme, c, K),
+    tries_vivants(Avant),
+    verificateur:vider_memo_recherche,
+    faits_du_couple(verificateur, K, a, c, Fn), faits_du_couple(verificateur, K, a, c, Fn2),      % deux demandes de suite
+    assertion(Fn == Fn2),
+    assertion(\+ verificateur:pas_memo(_, _)),
+    verificateur:vider_memo_recherche,
+    faits_du_couple(verificateur_ancien, K, a, c, Fa),
+    assertion(Fa \== []),
+    rien_ne_reste(Avant).
+
+test(pas_cyclique_meme_verdict, [forall(member(Forme, [liste_seule, dans_la_fermeture])), true(Vn =@= Va)]) :-
+    cas_promu(K, Gn, Q, Pn), pas_cyclique(Forme, c_d, K),
+    tries_vivants(Avant),
+    issue(verificateur, K, Gn, Q, en, Pn, Vn),
+    rien_ne_reste(Avant),
+    issue(verificateur_ancien, K, Gn, Q, en, Pn, Va),
+    assertion(Va = rejete(_)).
+
+% aucun trie ne reste, où que l'appel soit interrompu : des limites d'inférences réparties sur toute sa durée
+test(interruption_aucun_trie, [true(Interrompus-Finis == oui-oui)]) :-
+    cas_promu(K, Gn, Q, Pn),
+    tries_vivants(Avant),
+    findall(R, ( between(1, 800, I), Limite is I*25,
+                 call_with_inference_limit(verificateur:verifier(K, Gn, Q, en, Pn, _), Limite, R0),
+                 ( R0 == inference_limit_exceeded -> R = interrompu ; R = fini ),
+                 rien_ne_reste(Avant) ), Rs),
+    ( memberchk(interrompu, Rs) -> Interrompus = oui ; Interrompus = non ),
+    ( memberchk(fini, Rs) -> Finis = oui ; Finis = non ),
+    aggregate_all(count, member(interrompu, Rs), NI),
+    format(user_error, "~n% P2 interruptions : ~d appels interrompus sur 800~n", [NI]).
+
+% le mode est lié et vaut certain ou tout
+test(mode_libre_refuse, [error(instantiation_error)]) :-
+    k_cle(p2_mode_libre, [att(inclus(a, b))], K), verificateur:atteint_inclus(c(K, [], en, en, []), _, a, b).
+test(mode_inconnu_refuse, [error(type_error(_, autre))]) :-
+    k_cle(p2_mode_libre, [att(inclus(a, b))], K), verificateur:atteint_inclus(c(K, [], en, en, []), autre, a, b).
+
+:- end_tests(verificateur_p2_suites).
 
 % --- des documents réels (facultatif) --------------------------------------------------------------------------------
 
