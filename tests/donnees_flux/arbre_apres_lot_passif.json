@@ -1,0 +1,98 @@
+{
+ "nom": "lot_passif",
+ "arbre": "0b6067c641d56264296ff91c3f14cd3c70693030",
+ "remplacements": [
+  {
+   "fichier": "oedipamaas/socle/analyse_corrigee.pl",
+   "sha256": "a5923e99273bb1c0ad8e6b278e9fbf1a78771542fef56ccfc5d509b21686b69c",
+   "depuis": "890a7a1c9ff758fe1684c00467dc5e921526a120:oedipamaas/socle/analyse_corrigee.pl"
+  },
+  {
+   "fichier": "oedipamaas/socle/definitions.pl",
+   "sha256": "33f402d4ff997c28537e0109a3c3d62dedda93af3912c2fee95921faa95f8307",
+   "contenu": "provenance_lot_passif/definitions.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/empreinte_code.pl",
+   "sha256": "fe0457878527b56ea7bfb9707039256809ecb2bfa938a003ff4f8e50e072f6ed",
+   "contenu": "provenance_f5a/empreinte_code.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/fidelite.pl",
+   "sha256": "ee9e30879386e91003a73314543d9807d21a2ca05fe22ef665dd428dea088b13",
+   "contenu": "provenance_lot3/fidelite.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/necessaire_separee.pl",
+   "sha256": "6a68ff4a0981ac5ce6dbcdebdd5673565ae4d45cd4e3bf7920889fb29b58b797",
+   "depuis": "370529af5a6e13dd6b246da9a261e0040d0bc33b:oedipamaas/socle/necessaire_separee.pl"
+  },
+  {
+   "fichier": "oedipamaas/socle/requetes_iconclass.pl",
+   "sha256": "e9462d54de07172ae0aa10b09f3b5fd37413170a901ee7cfd9a111b0e25e3e34",
+   "contenu": "provenance_lot_passif/requetes_iconclass.pl.resolu"
+  },
+  {
+   "fichier": "outils/requetes/compiler_tout.pl",
+   "sha256": "ae9525307543338b8cc542d7578165c3de825216a64ab949776304fc3d80f517",
+   "contenu": "provenance_lot3/compiler_tout.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/udpipe.pl",
+   "sha256": "6b5d9744b2dd3c425e416b7413dede49a4e64d87d5490622b078ced521f57f52",
+   "contenu": "provenance_lot_debut/udpipe.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/oedipamaas.pl",
+   "sha256": "122beee9390e48456e3e1474c298a64b78f3035f4124428dcbc89532c43d7faf",
+   "contenu": "provenance_lot_debut/oedipamaas.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/interpretation.pl",
+   "sha256": "842e6d512963fe44926d2dc126f2e9fa0c0579c2ce5f5fc08f91bce0900d8913",
+   "contenu": "provenance_lot_passif/interpretation.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/compilation.pl",
+   "sha256": "038faef3629746b515e96a2aa992380c5b7c887233daf887862bc2d34f239827",
+   "depuis": "eba877f8d3ca19f0f4424ca0f332e4c900d5060f:oedipamaas/socle/compilation.pl"
+  },
+  {
+   "fichier": "outils/definitions/compiler_definitions.pl",
+   "sha256": "4f794dd41f3147051bfade622ae3913898a8de18708d8b77d4c3713533eeb54d",
+   "depuis": "eba877f8d3ca19f0f4424ca0f332e4c900d5060f:outils/definitions/compiler_definitions.pl"
+  }
+ ],
+ "lot": {
+  "base_de_diff": "1f660bf8",
+  "fichiers": [
+   "oedipamaas/socle/interpretation.pl",
+   "oedipamaas/socle/requetes_iconclass.pl",
+   "oedipamaas/socle/definitions.pl",
+   "oedipamaas/socle/compilation.pl",
+   "outils/definitions/compiler_definitions.pl"
+  ],
+  "diff": "provenance_lot_passif/lot_passif.diff"
+ },
+ "avant": {
+  "arbre_resultant": "a921e52cf4e4e49fa2c29c87fb4a83cdae38c4ae"
+ },
+ "harnais": [
+  {
+   "fichier": "tests/test_chaine_ci_flux.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "5db43a235309dd9f3ed2c5ba00774a5dc341ddfdeee9ac25959d4e4c62d59b84"
+  },
+  {
+   "fichier": "tests/donnees_flux/produire_attendu.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "ea8bb89141c33119af8246f87b3f48bd1beda2b2d29bc6969a60ac9659247e66"
+  },
+  {
+   "fichier": "tests/donnees_flux/entree_avec_fautes.jsonl",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "c7380599e3713073b5b264c22c38508e344248a5a1d6a90b8b02bef4e68259f3"
+  }
+ ],
+ "arbre_resultant": "ebea140920a38cd829194dcd114aa99629c351ed"
+}

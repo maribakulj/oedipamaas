@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement du début d'un texte lu seul, puis du seul changement de PR-1 (passif réduit des libellés Iconclass anglais)** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -296,6 +296,43 @@ bouge ; les récapitulatifs sont identiques. (3) **Recoupement** : la base const
 résolus) ; arbre résultant `a921e52cf4e4e49fa2c29c87fb4a83cdae38c4ae`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_debut.json`).
+
+**Provenance, neuvième étape : PR-1, le passif réduit des libellés Iconclass anglais** (`docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 13 ;
+branche `claude/project-thread-fg1g4c-passif`, tête `eba877f8`, qui contient main `1f660bf8`). La sortie de la commande change légitimement avec ce lot
+(des requêtes compilées changent ; l'empreinte de l'index dans `versions.base`). Même procédure, refaite à la main (l'outil de réfection des étapes
+précédentes, hors du dépôt, n'a pas été retrouvé) : classes gelées AVANT toute production (`provenance_lot_passif/CLASSES_LOT_PASSIF.md`, sha256
+`9b4c1dbf…`) ; l'arbre « après » de la huitième étape (`a921e52c…`, refait à l'identique), **augmenté du seul diff du lot** (`provenance_lot_passif/lot_passif.diff` :
+`git diff 1f660bf8 eba877f8` restreint à `interpretation.pl`, `requetes_iconclass.pl`, `definitions.pl`, `compilation.pl` et `compiler_definitions.pl` ; ni docs,
+ni tests ; `outils/bancs/adaptateur_scene.pl` n'est pas dans la chaîne de la CI), appliqué en trois voies. Le diff est établi contre main, qui contient en plus
+D0-b, D-r, C14, F-28, F-27 et la suite, absents de cette version de référence. Chaque écart entre la résolution et le diff du lot est listé ligne par ligne dans
+`provenance_lot_passif/controle_hunks.txt` :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/interpretation.pl` | diff du lot ; deux conflits de contexte. (1) Liste d'exports : celle de l'arbre de départ plus `passifs_reduits/3`, `raisons_passif_reduit/3` et `interpreter/7` ; `ancrage_du_genre/3` (D0-b) n'est pas repris. (2) **Pont, lignes qui ne sont PAS du lot** : le lot lit son option `libelle_iconclass` par `interpreter/7` et `option_de_lecture/1`, qui viennent de D0-b et n'existent pas dans cette version ; la résolution les ajoute au plus court (`interpreter/6` appelle `interpreter/7` avec `[]` ; `interpreter/7` vérifie la liste, pose `interpretation_options` et garde le corps de l'ancienne `interpreter/6` ; `option_de_lecture/1` en une clause), sans aucune autre option de D0-b. Le contrôle des têtes cycliques de `jetons/2` (de main), que la section du lot cite dans un commentaire, est absent d'ici |
+| `oedipamaas/socle/requetes_iconclass.pl` | diff du lot ; un conflit de contexte : la décision de statut de l'arbre de départ (écrite en ligne ; `decision_de_statut/3` et `statut_apres_corrections/4` sont de F-28, absents ici) est gardée, et la résolution n'y reporte que le changement du lot (`Statut1`, `Raisons1`, puis `avec_lecture/6`) |
+| `oedipamaas/socle/definitions.pl` | diff du lot, sans conflit (le fichier de départ est celui du lot D2) |
+| `oedipamaas/socle/compilation.pl`, `outils/definitions/compiler_definitions.pl` | diff du lot, sans conflit ; identiques, octet pour octet, à ceux de la branche |
+| tous les autres fichiers, dont `oedipamaas/socle/oedipamaas.pl` et `outils/preference/rangs_construction.pl` (le code du flux) | inchangés |
+
+Contrôles (tous passés) : (1) **périmètre** : seuls les cinq fichiers du lot changent ; (2) **prédicats indéfinis** : l'arbre « après » n'en a aucun de plus que
+l'arbre de départ (56 -> 56 par parcours du code chargé, 14 -> 14 appels qualifiés vers un module absent de l'arbre ; listes identiques ; l'outil de cette étape
+est refait, ses comptes ne se comparent pas à ceux des étapes précédentes) ; (3) **construction de la base** de la CI dans une copie de chacun des deux arbres ;
+(4) l'arbre AVANT le lot, avec sa base, reproduit les sept références **octet pour octet** ; (5) l'écart est tout entier dans les classes ; (6) **recoupement** :
+la base construite depuis l'arbre complet de la branche (`eba877f8`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques,
+octet pour octet, à ceux de l'arbre « après » (le pont et les résolutions rendent les mêmes index que le code de la branche).
+
+Écarts : l'index passe de `7abde957…` à `e1e6c5b2…`, avec **5 lignes** de `requetes_index.pl` modifiées : `11P11` en (requête changée, `partielle`), `44F74` en
+(requête changée, `partielle` -> `compilee`) et fr (requête identique, `divergence_des_langues` retirée, `partielle` -> `compilee`), `71S22` en (`partielle` ->
+`compilee`), `96A` en (requête changée, `partielle`). `definitions_index.pl` : 4 lignes `definition/3` (les mêmes notations, en), aucune ligne `statut/4` ;
+`libelles_lus.pl` est inchangé. **Dans les sorties, aucun de ces cinq codes n'apparaît** : seule la feuille `versions.base` change (17 lignes de sortie et
+2 manifestes) ; aucun code, statut, preuve, raison ou compte ne bouge ; les récapitulatifs sont identiques. Les extraits de la CI n'observent donc pas
+l'effet de PR-1 sur les codes rendus.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_passif.json` (l'arbre de la huitième étape plus les cinq fichiers) ; arbre résultant
+`ebea140920a38cd829194dcd114aa99629c351ed`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_passif.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
