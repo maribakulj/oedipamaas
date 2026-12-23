@@ -45,3 +45,148 @@ Chaque lecture est aussi citée dans l'en-tête du module concerné.
 - Lemmes sans aucune lettre écartés (symboles mal étiquetés).
 
 Tests : `python3 -m pytest -q outils/comparaisons/tests` (UDPipe requis pour le test de bout en bout).
+
+# Lot 5 : pool, tirage, feuilles aveugles, hybrides et estimateur
+
+Protocole : `docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md`, § 1.2, § 2.1, § 2.7, § 3.1 à § 3.5, § 4.1. Python, justifié au
+§ 9.1. Aucun code du moteur n'est importé ; bibliothèque standard ; aucun appel réseau. Les sorties (textes, feuilles,
+pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le dépôt.
+
+| module | rôle |
+|---|---|
+| `pool.py` | ensemble commun, hybrides H1 à H3, pool et tirage, réemploi c5, textes annotés et plafond, feuilles, clé, rapport, manifeste |
+| `estimation_pool.py` | précision pondérée (Horvitz-Thompson par ratio) et justes estimés, par système, seuil de rang et langue |
+
+## Lancer
+
+    python3 pool.py --c5 DIR/c5_ablations --sortie DOSSIER [--O F] [--L0 F] [--L1a F] [--L1b F] [--textes F]
+                    [--univers-tout F] [--univers-k F] [--iconclass DIR] [--textes-par-langue 10] [--plafond 4000]
+                    [--graine 20261220] [--reemploi PREC_DOSSIER JUGEMENTS [JUGEMENTS ...]] [--sel FICHIER]
+    python3 estimation_pool.py --dossier DOSSIER --jugements F [F ...] --sortie RESULTATS.json
+                    [--univers u_tout|u_k] [--seuils 10,50,200]
+
+`--sortie` doit être absent ou vide. Une entrée incohérente arrête l'outil (code 1, message sur la sortie d'erreur).
+
+## Entrées
+
+- Systèmes `O`, `L0`, `L1a`, `L1b` : `<nom>.jsonl` et son compagnon `<nom>.textes.jsonl` au même endroit
+  (`FORMAT_SORTIE.md`). Contrôles : univers U-tout, rangs contigus, tri par score puis notation, comptes annoncés.
+- `--textes` : corpus (`textes_c5.json`). `--univers-tout`, `--univers-k` : une notation par ligne.
+- `--c5` : dossier `c5_ablations/` extrait de `campagnes_1912_prive.tar.xz`. Fichiers lus : `reference.json`,
+  `echantillon/cle.json`, `echantillon/reemplois.json`, `feuilles/fr.json`, `feuilles/en.json` (contrôle : le texte jugé
+  est à l'octet celui du corpus) et `etats/E0/textes_exclus_1412.json` (périmètre comparable de T-c5 : 292 + 100).
+- `--iconclass` : `notations.txt` et `txt/<langue>/`.
+- `--reemploi` (répétable) : sortie d'une exécution précédente et ses jugements adjugés (mêmes formats que
+  l'estimateur). Fichiers lus : `cle/cle.jsonl`, `feuilles/feuille_*.jsonl`, `pool.jsonl`.
+- `--sel` : fichier `cle/sel.hex` d'une exécution, pour la rejouer à l'identique.
+
+Arrêts sans écriture (pas de valeur par défaut) : ligne O sans `niveau`, `s1_b2` ou `classe_d_usage` ; aucun libellé
+dans `txt/<langue>/` (langues des textes et anglais) ; plafond qui ne laisse aucun texte, ou pool vide ; notation de U-K
+hors U-tout sans clé ni parenthèse (celles-là sont hors U-tout par définition, § 2.7) ; U-K vide alors que O conclut des codes ; `--sel` mal formé ; `--reemploi` incomplet ou incohérent.
+
+## Sorties du dossier
+
+| fichier | contenu |
+|---|---|
+| `pool.jsonl` | un couple tiré par ligne : `langue`, `fiche`, `type_de_texte`, `notation`, `rangs` {système: rang}, `rangs_u_k`, `o_c`, `probabilite`, `probabilite_fraction`, `tire_par`, `reemploi`, `jugement` (null ou {reponse, specificite, origine}), `id` (null si réemploi) |
+| `feuilles/feuille_<langue>.jsonl` | un texte par ligne : `texte_id`, `langue`, `texte`, `couples` [{`id`, `notation`, `libelle_langue_du_texte`, `libelle_en`, `ancetres` [{`notation`, `libelle_langue_du_texte`, `libelle_en`}]}] |
+| `feuilles/CONSIGNE.txt` | la consigne de c5 (« Question et réponses ») et le format de réponse, en entier ; aucun texte de notice |
+| `cle/cle.jsonl` | un couple des feuilles par ligne : `id`, `texte_id`, texte, `notation`, `systemes`, `rangs`, `rangs_u_k`, `o_c`, `tire_par`, `probabilite`, `probabilite_fraction` |
+| `hybrides/H1.jsonl`, `H2`, `H3` et `.textes.jsonl` | format commun, sur tout l'ensemble commun ; `temps_cpu` et `temps_mur` sont null (non mesurés) |
+| `cle/sel.hex` | sel secret de l'exécution (32 octets en hexadécimal) ; ne sort jamais avec les feuilles |
+| `rapport_pool.json` | tailles par texte, langue et système ; nouveaux, réemplois ; taille attendue et réalisée ; textes exclus et raisons ; textes retirés par le plafond ; vue O-c ; c5 ; exécutions précédentes |
+| `MANIFESTE.json` | sha256 des entrées, du code et des sorties ; commit ; configuration |
+
+**Ne remettre aux annotateurs qu'une copie de `feuilles/`**, dans leur propre dossier : `pool.jsonl`, `cle/` (dont le
+sel) et les autres fichiers disent les systèmes. Ils ne doivent avoir accès ni à la sortie de l'outil, ni au code.
+
+## Règles de calcul
+
+- Probabilité par système et par rang : 1 (rangs 1 à 10), 1/5 (11 à 50), 1/20 (51 à 200), 1/100 au-delà ; 1 pour toute
+  la vue O-c. Couple : 1 − produit des (1 − p), sur les sept listes O, L0, L1a, L1b, H1, H2, H3 (fraction exacte).
+  Les hybrides comptent comme des systèmes dans l'union (§ 3.2 et § 3.5 : chaque hybride a sa strate).
+- Tirage, indépendant par système : u = 64 premiers bits de SHA-256 de la liste JSON compacte
+  `[graine,"tirage",systeme,langue,fiche,type_de_texte,notation]` ; retenu si u / 2^64 < p. Un texte ajouté ne change pas
+  le tirage des autres.
+- Ordre des textes : tri par SHA-256 de `[graine,"ordre-textes",langue,fiche,type_de_texte]`. On prend les N premiers de
+  chaque langue dans l'ensemble commun, entrelacés (en, fr, …).
+- Plafond (§ 3.2, « le nombre de textes est réduit avant le tirage »), lecture stricte : il s'applique à chaque exécution
+  (`--plafond`, défaut 4 000) et porte sur la taille **attendue** (somme des probabilités d'inclusion des couples
+  nouveaux, réemplois c5 et exécutions précédentes déduits). Le nombre de textes gardés se fixe avant tout tirage : on parcourt l'entrelacement et
+  on s'arrête avant de dépasser le plafond attendu. Le tirage ne porte ensuite que sur les textes gardés et ne retire
+  rien après coup. Les profondeurs ne changent jamais. La taille réalisée peut dépasser le plafond par le hasard ; le
+  rapport donne l'attendue (`taille_attendue`, `couples_nouveaux_attendus`) et la réalisée (`taille_realisee`).
+- Identifiants opaques et ordres des feuilles : HMAC-SHA256, sous un sel secret, de `[graine,type,...]` (`id`,
+  `texte`, `ordre`, `ordre-feuille`). Le sel (32 octets de l'aléa du système) est tiré à chaque exécution et écrit dans
+  `cle/sel.hex` ; `--sel` le reprend. Le **tirage** ne dépend pas du sel : graine publique, reproductible par tous. Deux
+  appels de `construire` sans `sel` dans un même processus partagent le sel de ce processus. Pour les mêmes entrées, le
+  même code et le même sel, toute la sortie est identique à l'octet.
+- Réemploi d'une exécution précédente (§ 3.1) : comme c5. Tout couple de ses feuilles doit être jugé, rien d'autre ;
+  texte à l'octet et notation contrôlés ; origine `lot5:<12 chiffres de l'empreinte de sa clé>` ; couple jugé deux fois :
+  arrêt. Si elle avait elle-même repris des jugements, donner aussi l'exécution qui les a fait annoter.
+- Réemploi c5 : seulement pour les couples tirés (identité : langue, fiche, type_de_texte, notation). Un couple jugé
+  dans c5 mais non tiré n'est pas compté (il biaiserait l'estimateur).
+- Estimateur : J(s, t) = somme des 1/π des justes du pool que s classe au rang ≤ t ; P = J / somme des 1/π des justes et
+  faux. Large (mesure principale) : `trop_generale` juste ; stricte : faux. `indecidable` exclu et compté. La vue O-c est
+  un point (`seuil` null). Tout couple du pool sans jugement, ou tout jugement sans couple, est une erreur.
+- Langues : le rapport principal est **par langue**. La ligne `globale` pondère en plus chaque texte annoté par
+  l'inverse de sa fraction de tirage dans sa langue (textes de l'ensemble commun de la langue / textes annotés de la
+  langue) ; ses totaux estimés portent donc sur l'ensemble commun (`textes_representes`), et elle donne les poids
+  (`poids_des_textes`). Si une langue de l'ensemble commun n'a aucun texte annoté, ses estimations sont null
+  (`langues_non_representees`). La somme sans pondération des textes est la ligne `globale_somme_brute`. La fonction
+  `estimer` appelée sans `ensemble_commun` prend les textes passés pour l'ensemble entier (poids 1) ; la ligne de
+  commande le lit toujours dans `rapport_pool.json`.
+- Sortie : {`univers`, `rapport_principal`, `ensemble_commun`, `lignes` [{`systeme`, `langue` (`en`, `fr`, `globale`,
+  `globale_somme_brute`), `seuil`, `textes`, `textes_representes`, `couples_juges`, `indecidables`,
+  `indecidables_estimes`, `codes_estimes`, `justes_estimes_stricts`, `justes_estimes_larges`,
+  `justes_stricts_pour_100_textes`, `justes_larges_pour_100_textes`, `precision_stricte`, `precision_large`}]},
+  et `empreintes` : sha256 de `pool.jsonl`, de `rapport_pool.json` et de chaque fichier de jugements.
+- Jugements d'entrée : JSON {id: {reponse, specificite}}, liste JSON ou JSONL d'objets {id, reponse, specificite}.
+
+Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, `candidats_du_texte`, `pool_du_texte`,
+`hybrides_du_texte`, `ensemble_commun`, `ordre_textes`, `taille_attendue`, `selectionner_textes`, `charger_c5`, `feuilles_et_cle`,
+`lire_jugements`, `charger_execution`, `lire_sel`, `construire` (`pool.py`) ; `joindre`, `estimer`
+(`estimation_pool.py`, qui réexporte `lire_jugements`).
+
+## Limite déclarée
+
+- **H2** : « absent de L1b » = hors des 200 rangs de L1b. Un code de O-tout dans ce cas est placé après ceux qui y sont,
+  par score ordinal puis notation (scores écrits −1, −2, …, sous tout score BM25) : son score BM25 n'est pas connu
+  au-delà du rang 200, cet ordre n'est pas celui que BM25 lui donnerait.
+- **Plafond et fraction de tirage** : l'arrêt dépend de la taille attendue du texte suivant ; près du plafond, la
+  fraction de tirage d'une langue (poids de la ligne `globale`) n'est pas celle d'un tirage de taille fixée d'avance.
+
+- **Réemploi du 14/12** : `reemplois.json` ne porte pas le texte, et `c5_ablations/` n'a pas les feuilles du 14/12. Le
+  texte est contrôlé à l'octet quand une feuille de c5 porte le même texte ; sinon le couple est réemployé et listé au
+  rapport (`c5.reemplois_1412_texte_non_controle`).
+- **Plafond après une exécution précédente** : la taille attendue d'un texte déjà tiré compte encore ses candidats non
+  jugés, qui ne seront pas tirés à graine et listes égales. Elle est alors surestimée : moins de textes, jamais plus.
+- **Tirage public** : qui aurait le code, les sorties ou le corpus pourrait, malgré le sel, inférer statistiquement des
+  propriétés d'un texte d'après les couples tirés (les probabilités < 1 se recalculent). Le sel protège les
+  identifiants et les ordres ; l'isolement de l'annotateur reste nécessaire.
+
+## Choix provisoires, à confirmer
+
+1. **Vue O-c** : niveau 2 ou 3, ou `s1_b2`, ou classe `appui_lexical_direct` (union). `a_pref_rang` manquant : la vue (c)
+   reste au niveau 3, les niveaux 2 et 4 n'existent pas. Les désaccords entre critères sont comptés au rapport.
+2. **Identité c5** : (langue, fiche, type_de_texte, notation), textes contrôlés à l'octet. Les jugements du 14/12 non
+   repris par c5 ne sont pas réemployés.
+3. **U-K** : `univers_k.txt` (union des langues, `compilee` ou `partielle`), non U-K par langue.
+4. **Rangs dans U-K** (`--univers u_k`) : renumérotés dans la liste restreinte à U-K ; le tirage et π restent ceux des
+   listes complètes.
+5. **Textes du pilote** : tirés dans l'ensemble commun, sans stratification par type de texte.
+6. **Feuilles** : libellés et ancêtres comme c5 ; ancêtres = tous les parents de `notations.txt` (c5 prenait l'arbre
+   canonique) ; libellé absent dans la langue : null.
+
+## Non couvert
+
+- **N exact** du § 4.1 (codes émis par 100 textes, comptés sur les listes complètes) : `codes_estimes` n'est qu'une
+  estimation Horvitz-Thompson. À rendre au lot 8.
+- **Vues O-rang, O-exploitable, O-établie** (§ 2.1 ; comparaisons du § 4.3) : `pool.jsonl` ne porte ni niveau ni statut.
+  Lot 8.
+- **Référence ouverte** et rappel (§ 3.3).
+- **T-réel** (§ 1.1) : seul T-c5 est lu.
+- Intervalles (bootstrap, lot 8), appariement « au même N » (§ 4.3), strates du tirage humain (§ 3.5 ; `cle.jsonl` donne
+  les systèmes d'origine), partition de réglage (§ 3.3).
+- Le plafond vaut pour une exécution : une campagne qui suit le pilote passe `--reemploi` (le pilote et ses jugements)
+  et un `--plafond` diminué des couples déjà annotés.
