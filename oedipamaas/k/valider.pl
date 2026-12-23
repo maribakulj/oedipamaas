@@ -107,8 +107,12 @@ charger_db(Termes) :-
 % la base indexée rendue dès que les règles ont tourné (sur les ressources entières, elle fait près de 2 Go de tas, que l'écriture de
 % k.pl qui suit n'a plus à partager)
 liberer_db :-
-    forall(schema(k, F/A, _), ( functor(M, F, A), retractall(valider_db:M) )),
+    liberer_termes,
     retractall(valider_db:hyper_ab(_, _, _)).
+
+% les termes rangés seuls (l'index hyper_ab, quelques Mo, reste)
+liberer_termes :-
+    forall(schema(k, F/A, _), ( functor(M, F, A), retractall(valider_db:M) )).
 
 % t(+Motif) : un terme de K qui s'unifie au motif (l'équivalent de member/2 sur la liste, indexé)
 t(P) :- call(valider_db:P).

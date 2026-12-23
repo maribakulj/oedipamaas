@@ -30,6 +30,7 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(error), [must_be/2]).
 :- use_module(assertions, [valider/2]).
 
 % la version du noyau pour laquelle ce vérificateur est écrit
@@ -43,7 +44,17 @@ verifier(_, _, _, _, _) :-
                 context(verificateur:verifier/5,
                         'NOYAU 0.4 : la langue de la requête est un argument ; appeler verifier(K, G, Q, LQ, P, Verdict)'))).
 
+% le niveau est posé par b_setval/2 : une exception, un échec ou une limite d'inférences le rétablit d'eux-mêmes
 verifier(K, G, Q, LQ, P, Verdict) :-
+    niveau_courant(N0), N is N0+1, b_setval(verificateur_niveau, N),
+    verifier_niveau(K, G, Q, LQ, P, Verdict),
+    b_setval(verificateur_niveau, N0).
+
+% les mémos de la recherche à ce niveau d'appel : vidés à l'entrée et à la sortie
+verifier_niveau(K, G, Q, LQ, P, Verdict) :-
+    setup_call_cleanup(vider_memo_recherche, verifier_(K, G, Q, LQ, P, Verdict), vider_memo_recherche).
+
+verifier_(K, G, Q, LQ, P, Verdict) :-
     (   \+ acyclic_term(Q-P-LQ)                         -> Verdict = rejete([terme_cyclique])
     ;   \+ atom(LQ)                                     -> Verdict = rejete([langue_requete_invalide])
     ;   \+ graphe_valide(G)                             -> Verdict = rejete([graphe_invalide])
@@ -78,6 +89,23 @@ graphe_valide(G) :-
 vider_memo_graphes :- retractall(graphe_memo(_, _)).
 %!  taille_memo_graphes(-N)  le nombre de graphes dont la validation est mémorisée
 taille_memo_graphes(N) :- aggregate_all(count, graphe_memo(_, _), N).
+
+% Les mémos de la recherche (piste P2 : docs/mesures/OPTIMISATION_PISTES_2212.md). Ils ne vivent que le temps d'un appel de verifier/6
+% (vidés à l'entrée et à la sortie, exception comprise) : rien ne passe d'un document, d'un K ou d'un contenu de K à l'autre, et K
+% ne change pas pendant un appel. Dans l'appel, les clés sont complètes :
+%   fermeture_memo(N, Mode, Promus, K, Noeuds) : la fermeture des inclusions de N ne dépend que de K, de Mode et, en mode certain,
+%       des faits tenus pour certains (le dernier argument de c/5 : certain/2 ne lit que lui et K) ; en mode tout, Promus = [] ;
+%   pas_memo(Niveau-K, Etat) : les pas inclus(A, B) de K, tels que K:inclus(A, B) les énumère (Etat : voir pas_ranges/2).
+% Appels imbriqués (une primitive de K qui appelle verifier/6) : chaque appel a son niveau (0 hors de verifier/6 ; variable globale
+% verificateur_niveau, propre au fil) et ne détruit que les tries de son niveau ou d'un niveau plus profond (restes d'un nettoyage
+% interrompu) : le trie de l'appel englobant lui reste. Les fermetures sont vidées à tous les niveaux : l'englobant en tient des copies et recalcule les autres.
+:- thread_local fermeture_memo/5, pas_memo/2.
+niveau_courant(N) :- ( nb_current(verificateur_niveau, N0), integer(N0) -> N = N0 ; N = 0 ).
+vider_memo_recherche :-
+    retractall(fermeture_memo(_, _, _, _, _)),
+    niveau_courant(N),
+    forall(( clause(pas_memo(M-_, Etat), true, Ref), M >= N ),
+           ( erase(Ref), ( Etat = trie(T) -> trie_destroy(T) ; true ) )).
 
 % LT : la langue de doc/2 (exactement une)
 langue_du_texte(G, LT) :- findall(L, member(doc(L, _), G), [LT]).
@@ -301,7 +329,18 @@ pas_nomme(K, A, B, F) :- K:sous(A, B), ( K:inclus(A, B) -> F = inclus(A, B) ; F 
 % atteignable par sous (un chemin existe) : l'ensemble des nœuds atteints, chacun vu une fois
 atteint_sous(K, S, Ns) :- ferme(K, sous, [S], [S], Vus), member(N, Ns), memberchk(N, Vus), !.
 % l'inclusion : par des pas certains (Mode = certain) ou par tous (Mode = tout) ; réflexive
-atteint_inclus(C, Mode, N, S) :- ferme_inclus(C, Mode, [N], [N], Vus), memberchk(S, Vus).
+atteint_inclus(C, Mode, N, S) :- fermeture(C, Mode, N, Vus), memberchk(S, Vus).
+% la fermeture de N (N compris), mémorisée (clé : voir fermeture_memo/5) après un calcul qui a abouti ; ni une clé non close ni un terme
+% cyclique (assertz/1 le refuse) ne se mémorisent
+fermeture(C, Mode, N, Vus) :-
+    must_be(oneof([certain, tout]), Mode),
+    C = c(K, _, _, _, Ex),
+    ( Mode == tout -> Promus = [] ; Promus = Ex ),
+    (   \+ ( ground(N-Promus), acyclic_term(N-Promus) ) -> ferme_inclus(C, Mode, [N], [N], Vus)
+    ;   fermeture_memo(N, Mode, Promus, K, Vus0) -> Vus = Vus0
+    ;   ferme_inclus(C, Mode, [N], [N], Vus),
+        ( acyclic_term(Vus) -> assertz(fermeture_memo(N, Mode, Promus, K, Vus)) ; true )
+    ).
 ferme(K, sous, Front, Vus, Fin) :-
     findall(Y, ( member(X, Front), K:sous(X, Y), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
     ( Ys == [] -> Fin = Vus ; append(Vus, Ys, V1), ferme(K, sous, Ys, V1, Fin) ).
@@ -491,8 +530,35 @@ statut(C, L, Cat, T, W2, Stat) :-
     ).
 fait_du_couple(_, FN, _, N, _, F) :- member(N-F, FN).
 fait_du_couple(_, _, FS, _, S, F) :- member(S-F, FS).
+% les pas inclus(A, B) de K sur un chemin de N à S : A dans la fermeture de N, S dans celle de B
 fait_du_couple(C, _, _, N, S, inclus(A, B)) :-
-    C = c(K, _, _, _, _), K:inclus(A, B), atteint_inclus(C, tout, N, A), atteint_inclus(C, tout, B, S).
+    C = c(K, _, _, _, _), pas_ranges(K, Etat), fermeture(C, tout, N, Depuis),
+    pas_depuis(Etat, Depuis, A, B), atteint_inclus(C, tout, B, S).
+
+% Les pas de K sont ceux que K:inclus(A, B) énumère, A et B libres, et non ceux de K:inclus(A, B) appelé avec A lié : un K peut
+% n'en énumérer aucun (connaissances_commun exige integer(A)), et l'ensemble des faits rendus ne doit pas en dépendre. Ils sont
+% énumérés une fois par appel et rangés dans un trie, lu par A (un trie se construit et se détruit en bien moins de temps que des
+% clauses) ; des pas non clos ne se rangent pas, la liste est parcourue (liste(Pas)). Des pas cycliques ne passent ni par le trie ni
+% par le mémo (trie_insert/2 et assertz/1 les refusent) : la liste est énumérée à chaque demande.
+pas_ranges(K, Etat) :-
+    niveau_courant(Niveau),
+    (   pas_memo(Niveau-K, Etat0) -> Etat = Etat0
+    ;   findall(A-B, K:inclus(A, B), Pas),
+        (   \+ acyclic_term(Pas) -> Etat = liste(Pas)
+        ;   ground(Pas) -> ranger_trie(Niveau-K, Pas, Etat)
+        ;   Etat = liste(Pas), assertz(pas_memo(Niveau-K, Etat))
+        )
+    ).
+% le trie n'est gardé qu'une fois rempli et inscrit au mémo (vider_memo_recherche/0 le détruit) ; toute autre issue le détruit ici
+ranger_trie(Cle, Pas, trie(T)) :-
+    setup_call_catcher_cleanup(
+        trie_new(T),
+        ( forall(member(P, Pas), ignore(trie_insert(T, P))),                  % un pas énuméré deux fois : une entrée
+          assertz(pas_memo(Cle, trie(T))) ),
+        Issue,
+        ( Issue == exit -> true ; retractall(pas_memo(Cle, trie(T))), trie_destroy(T) )).
+pas_depuis(trie(T), Depuis, A, B) :- member(A, Depuis), trie_gen(T, A-B).
+pas_depuis(liste(Pas), Depuis, A, B) :- member(A-B, Pas), memberchk(A, Depuis).
 
 % une négation certaine d'un atome fermé (§ 6 pour la négation d'un nom : une liste de clés est une disjonction, D24, niée si chaque
 % clé est certainement touchée ; la prémisse d'un appui de nom est l'atome nom(R, [Cl]) lu dans LT)

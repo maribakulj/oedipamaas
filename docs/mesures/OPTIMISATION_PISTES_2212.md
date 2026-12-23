@@ -200,3 +200,31 @@ Reste à rejouer sur cet état : le bloc parallèle (au plus 3 processus) et les
 - Données (hors dépôt) : étude complète et prototypes `/home/user/brouillons/prolog-engineer_profil/` (`ETUDE_PROFIL.md`,
   `ab.pl`, `par.pl`, `qlf_k.pl`, profils bruts) ; lot 3c `/home/user/donnees/banc_comparatif/lot3c/` (`JOURNAL.md`,
   `determinisme_serie400.json`, `COMPARAISON_3B.md`, `SHA256SUMS`). Archive privée : § 8 de ce document une fois faite.
+
+## 8. Mise en œuvre de P1, P3 et P6 (23/12)
+
+Décision de la propriétaire du 22/12 au soir : engager P1, P3 et P6, sans modifier de garantie logique. Branche
+`claude/optim-p1-p3-p6`, un commit par piste.
+
+| piste | ce qui change | mesure A/B (même session, 60 textes, délai 600 s, commande) |
+|---|---|---|
+| P1 | `codage.pl` : clés rangées à plat, le mot ou le nom en premier argument ; `cle/3` en est la vue | indexation 54,3 s → 0,32 s ; CPU médian par document 2,67 → 2,07 s |
+| P3 | `connaissances_k.pl`, `valider.pl` : les termes de `valider_db` rendus après le contrôle INV-C3 ; l'index `hyper_ab` (environ 33 000 clauses, 8 Mo) reste | RSS après chargement 2,50 → **1,81 Go** (et non 1,65 Go : l'index gardé et le reste du tas), pic 2,95 → 2,80 Go |
+| P6 | `empreinte_code.pl` : un sha256 par fichier distinct, cache local à un contrôle | 91 → 43 hachages ; chargement de la base 18,7 → 9,7 s |
+
+**Choix de P3 (orchestrateur)** : l'option qui garde `hyper_ab`. Vider aussi cet index demandait de modifier un test
+existant (`test_k_perf.pl`, qui l'exige après `charger/1`) pour 0,01 Go de plus : non retenu.
+
+Vérifications : sorties identiques sur les 60 textes (hors durées et `versions.regles`) ; tests indépendants
+(`tests/plunit/test_optim_conformite.pl`, 21 mutants sur 21 détectés ; index réel identique dans le même ordre, 196 562
+clés ; 58 K sains et altérés chargés à l'identique ; 200 bases synthétiques contrôlées à l'identique) ; revue ciblée :
+intégrable, aucun bloquant (P1 : 24 000 motifs comparés sans écart, l'ordre n'est de toute façon pas observable en aval,
+les lecteurs trient ; P3 : plus aucun lecteur de `valider_db` après la libération, refus C3 calculés avant ; P6 : refus
+identiques à l'octet sur 14 scénarios d'altération). La suite plunit a les mêmes 8 fichiers en échec sur la branche et sur
+`main` (données absentes de cet environnement ou cause antérieure).
+
+**Conséquences à connaître.** `versions.regles` change (P1 et P3 touchent des fichiers comptés). P6 change
+`empreinte_code.pl`, qui fait partie de l'empreinte de la chaîne : **toute base existante devient `index_perime`** et se
+reconstruit (`outils/base/reconstruire_chaine.pl BASE --tout --analyses=…`) ; les produits reconstruits sont identiques à
+l'octet. Ne pas contourner ce refus par `OEDIPAMAAS_INDEX_PERIME=accepter`. Un `retractall` partiel sur `codage:cle/3`
+vide désormais toute la vue (aucun appelant ne le fait). Limite : machine bruitée, une passe par côté.

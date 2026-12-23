@@ -114,16 +114,31 @@ k_de(_, Opts, K) :- ( memberchk(k(K0), Opts) -> K = K0 ; K = adaptateur_historiq
 
 % --- L'index --------------------------------------------------------------------------------------------------------
 
-:- dynamic cle/3, indexe/0.        % cle(Cle, Langue, N) ; Cle : nom(K) | mot(T) | toujours (la clé en tête : l'index)
+% cle(?Cle, ?Langue, ?N) ; Cle : nom(K) | mot(T) | toujours. Les clés sont rangées « à plat », cle_fait(Atome, Genre, Langue, N), le
+% nom ou le mot en premier argument : l'index de SWI-Prolog y mène directement, alors qu'un premier argument nom(K) | mot(T) le
+% laissait parcourir toutes les clés de la langue. Une clause de cle_fait par clé, dans l'ordre d'indexer/0 : mêmes solutions,
+% même ordre (tests/plunit/test_codage_index.pl). cle/3 est la vue de ces faits (une seule clause, posée par indexer/0) :
+% retractall(cle(_, _, _)) vide toute la vue, et un retractall partiel (cle(mot(lion), fr, _)) aussi, sans retirer indexe/0 ; seul
+% reindexer/0 refait l'index. Aucun appelant ne retire de clé une à une (revue du 23/12).
+:- dynamic cle/3, cle_fait/4, indexe/0.
+
+cle_vue(C, L, N) :- var(C), !, cle_fait(A, Genre, L, N), cle_a_plat(C, A, Genre).      % tout l'index, dans son ordre
+cle_vue(C, L, N) :- cle_a_plat(C, A, Genre), cle_fait(A, Genre, L, N).
+
+cle_a_plat(toujours, toujours, toujours).
+cle_a_plat(nom(K), K, nom).
+cle_a_plat(mot(T), T, mot).
 
 indexer :- indexe, !.
 indexer :-
+    retractall(cle(_, _, _)), retractall(cle_fait(_, _, _, _)),
     forall(( requetes_index:requete_compilee(N, L, _, Qs, Qn, St, _, _), memberchk(St, [compilee, partielle]),
              member(requete(_, F), [Qs, Qn]), cas_dnf(F, As), cle_de_clause(As, C) ),
-           assertz(cle(C, L, N))),
+           ( cle_a_plat(C, A, Genre), assertz(cle_fait(A, Genre, L, N)) )),
+    assertz((cle(C1, L1, N1) :- cle_vue(C1, L1, N1))),
     assertz(indexe).
 % un index refait (après un changement des requêtes compilées)
-reindexer :- retractall(cle(_, _, _)), retractall(indexe), indexer.
+reindexer :- retractall(indexe), indexer.
 
 cas_dnf(et(Fs), As) :- !, cas_liste(Fs, As).
 cas_dnf(ou(Fs), As) :- !, member(F, Fs), cas_dnf(F, As).
@@ -188,7 +203,7 @@ atteints(K, Front, Vus, Xs) :-
 index_inverse(K, L) :-
     must_be(atom, K), must_be(atom, L),                  % le fait inv_pret(K, L, Sig) d'une langue libre vaudrait pour toute langue
     satisfaction:signature_de_k(K, SigK),
-    ( predicate_property(cle(_, _, _), last_modified_generation(Gi)) -> true ; Gi = 0 ),     % l'index change : les types aussi
+    ( predicate_property(cle_fait(_, _, _, _), last_modified_generation(Gi)) -> true ; Gi = 0 ),     % l'index change : les types aussi
     Sig = SigK-Gi,
     (   inv_pret(K, L, Sig) -> true
     ;   retractall(inv_noeud(K, L, _, _)), retractall(inv_pret(K, L, _)),
