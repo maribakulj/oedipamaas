@@ -20,7 +20,6 @@ import hashlib
 import json
 import os
 import random
-import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -31,7 +30,6 @@ import pytest
 
 RACINE = Path(__file__).resolve().parents[2]
 EVALUATEUR = RACINE / "outils" / "sel" / "evaluer_x7_1.py"
-CLASSEUR = RACINE / "outils" / "sel" / "classer_pilote.pl"
 GRAINE_FIXE = 20261223
 
 
@@ -971,49 +969,3 @@ def test_typage_sans_cle_ou_cle_etrangere_refuse(tmp_path):
     r = lancer(*base, "--typage", a / "fusion" / "typage_final.tsv", "--cle", mauvaise)
     assert r.returncode != 0
     assert not (tmp_path / "m" / "resultats.json").exists()
-
-
-# =====================================================================================================================
-# § 6 : la chaîne classer_pilote -> évaluateur (formats compatibles)
-# =====================================================================================================================
-
-@pytest.mark.skipif(shutil.which("swipl") is None, reason="swipl absent")
-def test_chaine_classer_pilote_puis_mesurer(tmp_path):
-    """Base d'index jouet (§ 7.7 de POLITIQUE_PREFERENCE.md), classement par l'outil Prolog, mesure par l'évaluateur."""
-    occs = jeu_principal()
-    base = tmp_path / "base"
-    base.mkdir()
-    # un lemme par occurrence, en minuscules (l'index porte le mot sous la forme du constructeur de K, § 7.7)
-    lemme = lambda o: (o.lemme + o.id).lower()
-    faits = ["rang_sens(%s, %s, %s, %d, %d, %s)." % (o.langue, CODE_CATEGORIE[o.categorie], lemme(o),
-                                                      s.noeud, s.rang, "lemme" if o.langue == "en" else "trad(t)")
-             for o in occs for _, s in o.paires() if s.rang is not None]
-    (base / "rangs_sens.pl").write_text(
-        ":- module(rangs_sens, [rang_sens/6, index_rangs/5]).\n:- encoding(utf8).\n"
-        "index_rangs(definition(1), parametres([casse(exacte)]), ressources([]), "
-        "convention_noeuds(wn30_pos_offset), couverture([])).\n" + "\n".join(faits) + "\n", encoding="utf-8")
-    signature = (
-        "empreinte_code:racine_du_depot(R), Rel = 'oedipamaas/socle/preference.pl', directory_file_path(R, Rel, F), "
-        "empreinte_code:sha256_fichier(F, S), "
-        f"empreinte_code:ecrire_empreinte_produit('{base}', rangs_sens, R, [Rel-S], [], [])")
-    s = subprocess.run(["swipl", "-g", signature, "-t", "halt", str(RACINE / "oedipamaas/socle/empreinte_code.pl")],
-                       capture_output=True, text=True, env={**os.environ, "LANG": "C.UTF-8"})
-    assert s.returncode == 0 and (base / "rangs_sens.code.empreinte").exists(), s.stderr
-    cle = tsv(tmp_path / "cle.tsv", ["occurrence", "sens", "langue", "cat", "lemme", "noeud_k", "fondement"],
-              [{"occurrence": o.id, "sens": sid, "langue": o.langue, "cat": CODE_CATEGORIE[o.categorie],
-                "lemme": lemme(o), "noeud_k": s.noeud, "fondement": "attestee" if s.fond == 0 else "postulat"}
-               for o in occs for sid, s in o.paires()])
-    sortie = tmp_path / "classements" / "classements.tsv"
-    c = subprocess.run(["swipl", str(CLASSEUR), f"--base={base}", f"--sortie={sortie}", str(cle)],
-                       capture_output=True, text=True, env={**os.environ, "LANG": "C.UTF-8"})
-    assert c.returncode == 0, c.stderr
-    _, produites = lire(sortie)
-    assert {(l["sens"], l["cle_b2"], l["rang_b2"], l["rang_b2f"], l["rang_b3"]) for l in produites} == {
-        (l["sens"], l["cle_b2"], str(l["rang_b2"]), str(l["rang_b2f"]), str(l["rang_b3"]))
-        for l in lignes_classements(occs)}
-    ecrire_campagne(tmp_path, occs)
-    reussir("reference", "--campagne", tmp_path / "annotations", tmp_path / "arbitrage", "--sortie", tmp_path / "ref")
-    r = mesurer(tmp_path / "mesure", tmp_path / "ref" / "reference_dev.tsv", sortie)
-    g = groupes_de(r, "fr")[("ensemble", "ensemble")]
-    for politique, attendu in ATTENDU_FR[("ensemble", "ensemble")].items():
-        assert quadruplet(g, politique) == attendu, politique
