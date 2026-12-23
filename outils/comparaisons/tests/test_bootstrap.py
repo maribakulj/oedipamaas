@@ -1,8 +1,10 @@
-"""Tests de la borne de précision selon le plan de tirage (bootstrap par texte), d'après
-BANC_COMPARATIF_CODAGE_LIBRE.md, § 7.2 et § 7.3 (version de la PR 103 : borne de décision). Données factices ; les
-valeurs attendues viennent du protocole ou d'un calcul fait ici."""
+"""Tests de la borne de précision selon le plan de tirage, d'après BANC_COMPARATIF_CODAGE_LIBRE.md, § 7.2 et § 7.3
+(commit 9ea6d937 : borne de décision monotone, d = somme des m_t² / n ; bootstrap par texte descriptif). Données
+factices ; les valeurs attendues viennent du protocole ou d'un calcul fait ici."""
 import json
 import math
+import random
+import statistics
 import subprocess
 import sys
 from fractions import Fraction
@@ -60,7 +62,7 @@ def beta_par_integration(x, a, b, pas=20000):
 
 
 def decision(s):
-    """Borne (b) du § 7.3, recalculée à partir de l'estimation et de la taille effective publiées."""
+    """Borne de décision du § 7.3, recalculée à partir de l'estimation et de la taille effective publiées."""
     n = s["taille_effective"]
     assert s["erreurs_effectives"] == pytest.approx(n * (1 - s["estimation"]))
     return estimation_pool.clopper_pearson_inferieure(n - s["erreurs_effectives"], n)
@@ -117,68 +119,73 @@ def test_borne_superieure_de_clopper_pearson():
 @pytest.mark.parametrize("n,erreurs,b,a", [
     (200, 4, True, True), (200, 5, True, False), (200, 9, True, False), (200, 10, False, False),
     (100, 2, True, False)])                       # § 7.3 : pas de seuil séparé sur n'
-def test_reperes_des_niveaux_sur_codes_independants(n, erreurs, b, a):
-    """§ 7.2 : sur 200 codes indépendants, au plus 9 erreurs pour B et 4 pour A ; § 7.3 : la borne (b) garantit qu'aucun
-    plan ne qualifie plus facilement, le percentile du bootstrap n'est jamais employé seul."""
+def test_un_code_par_texte_clopper_pearson_sur_les_comptes_bruts(n, erreurs, b, a):
+    """§ 7.3 : « vaut le repère du § 7.2 quand chaque texte fournit un seul code (d = 1) » : 9/200 donne 0,9228 et passe
+    B, 10 non ; 4/200 donne 0,9548 et passe A, 5 non."""
     couples, textes = independants(n, erreurs)
-    x = ligne(estimation_pool.intervalles(couples, textes))
+    x = ligne(estimation_pool.intervalles(couples, textes, repliques=500))
     s = x["stricte"]
     assert (x["niveau_B"], x["niveau_A"]) == (b, a), s
-    assert s["effet_de_plan"] >= 1 and s["taille_effective"] <= n
-    assert s["borne_inferieure_95"] == pytest.approx(min(s["percentile_5"], decision(s)))
-    assert s["borne_inferieure_95"] <= cp_par_somme(n - erreurs, n) + 1e-9
+    assert (s["effet_de_plan"], s["taille_effective"]) == (1.0, n)
+    assert s["erreurs_effectives"] == pytest.approx(erreurs)
+    assert s["borne_inferieure_95"] == pytest.approx(s["clopper_pearson"]["borne_inferieure_95"], abs=1e-12)
+    assert s["borne_inferieure_95"] == pytest.approx(cp_par_somme(n - erreurs, n), abs=1e-9)
+    if (n, erreurs) == (200, 9):
+        assert s["borne_inferieure_95"] == pytest.approx(0.9228, abs=5e-5)
+    if (n, erreurs) == (200, 4):
+        assert s["borne_inferieure_95"] == pytest.approx(0.9548, abs=5e-5)
 
 
 def test_textes_justes_ou_faux_en_bloc():
-    """40 textes de 10 couples, 4 textes entièrement faux : d vaut environ 10 (les couples d'un texte), n' tombe vers
-    40 pour 400 codes, et la borne est sous le repère d'indépendance."""
+    """40 textes de 10 couples, 4 textes entièrement faux : d = 10, n' = 40, e' = 4 ; la borne est sous le repère
+    d'indépendance."""
     textes = [texte(i) for i in range(40)]
     couples = [couple(i, "25F%d" % j, FAUX if i < 4 else JUSTE, rang=j) for i in range(40) for j in range(1, 11)]
     x = ligne(estimation_pool.intervalles(couples, textes))
     s = x["stricte"]
     assert (x["textes"], x["textes_du_tirage"], x["couples"], s["estimation"]) == (40, 40, 400, 0.9)
-    assert 8.5 < s["effet_de_plan"] < 11.5 and 35 < s["taille_effective"] < 47
-    assert s["taille_effective"] == pytest.approx(x["couples"] / s["effet_de_plan"])
-    assert s["borne_inferieure_95"] == pytest.approx(min(s["percentile_5"], decision(s)))
+    assert (s["effet_de_plan"], s["taille_effective"]) == (10.0, 40.0)
+    assert s["erreurs_effectives"] == pytest.approx(4.0)
+    assert s["borne_inferieure_95"] == pytest.approx(cp_par_somme(36, 40), abs=1e-9)
     assert s["borne_inferieure_95"] < s["clopper_pearson"]["borne_inferieure_95"] - 0.03
-    assert s["borne_superieure_95"] >= s["percentile_95"]
+    assert s["percentile_5"] < s["estimation"] < s["percentile_95"]              # descriptif, publié à côté
     assert s["clopper_pearson"]["justes"] == 360 and s["clopper_pearson"]["n"] == 400
     assert x["niveau_B"] is False and "borne de décision" in x["raison_niveau_B"]
 
 
 def test_memes_comptes_groupes_par_texte_perdent_le_niveau():
-    """§ 7.3 : 200 codes et 8 erreurs passent B s'ils sont indépendants ; groupés (50 textes de 4 codes, 2 textes
-    entièrement faux), d > 1, la borne est plus basse et B n'est plus atteint."""
+    """§ 7.3 : 200 codes et 8 erreurs passent B à un code par texte ; groupés (50 textes de 4 codes, 2 textes
+    entièrement faux), d = 4, la borne est plus basse et B n'est plus atteint."""
     couples, textes = independants(200, 8)
     seul = ligne(estimation_pool.intervalles(couples, textes))
     textes = [texte(i) for i in range(50)]
     couples = [couple(i, "25F%d" % j, FAUX if i < 2 else JUSTE, rang=j) for i in range(50) for j in range(1, 5)]
     groupe = ligne(estimation_pool.intervalles(couples, textes))
     assert seul["stricte"]["estimation"] == groupe["stricte"]["estimation"] == 0.96
-    assert groupe["stricte"]["effet_de_plan"] > 2
+    assert (groupe["stricte"]["effet_de_plan"], groupe["stricte"]["taille_effective"]) == (4.0, 50.0)
     assert groupe["stricte"]["borne_inferieure_95"] < seul["stricte"]["borne_inferieure_95"] - 0.02
     assert seul["niveau_B"] is True and groupe["niveau_B"] is False
 
 
-def test_poids_inegaux_augmentent_l_effet_de_plan():
-    """§ 7.3 : 100 textes de poids 1 et 100 de poids 10, un code chacun, 5 erreurs de poids 10 : p = 1 - 50/1100. La
-    variance linéarisée du ratio, calculée ici, donne d d'environ 1,8 ; la borne tombe sous B, alors que les comptes
-    bruts (5 sur 200) passeraient."""
+@pytest.mark.parametrize("lourds_faux,legers_faux,b,a", [(6, 0, False, False), (0, 12, True, True)])
+def test_poids_inegaux(lourds_faux, legers_faux, b, a):
+    """§ 7.3 : 100 textes de poids 1 et 100 de poids 10, un code chacun. Les poids entrent dans p (ratio de
+    Horvitz-Thompson), pas dans d = 1 : e' = 200 (1 - p). 6 erreurs lourdes : B perdu alors que les comptes bruts
+    passeraient ; 12 erreurs légères : A, alors que les comptes bruts ne passeraient pas B."""
     textes = [texte(i) for i in range(200)]
     poids = [1] * 100 + [10] * 100
-    faux = set(range(100, 105))
+    faux = set(range(legers_faux)) | set(range(100, 100 + lourds_faux))
     couples = [couple(i, "25F1", FAUX if i in faux else JUSTE, Fraction(1, poids[i])) for i in range(200)]
-    x = ligne(estimation_pool.intervalles(couples, textes))
+    x = ligne(estimation_pool.intervalles(couples, textes, repliques=500))
     s = x["stricte"]
-    p = 1 - 50 / 1100
-    variance = sum(w ** 2 * ((i not in faux) - p) ** 2 for i, w in enumerate(poids)) / 1100 ** 2
-    attendu = variance / (p * (1 - p) / 200)
-    assert s["estimation"] == pytest.approx(p) and 1.7 < attendu < 1.9
-    assert s["effet_de_plan"] == pytest.approx(attendu, rel=0.08)
-    assert s["taille_effective"] == pytest.approx(200 / s["effet_de_plan"])
-    assert s["borne_inferieure_95"] == pytest.approx(min(s["percentile_5"], decision(s)))
-    assert s["borne_inferieure_95"] < 0.92 < s["clopper_pearson"]["borne_inferieure_95"]
-    assert x["niveau_B"] is False
+    p = 1 - (10 * lourds_faux + legers_faux) / 1100
+    assert s["estimation"] == pytest.approx(p)
+    assert (s["effet_de_plan"], s["taille_effective"]) == (1.0, 200.0)
+    assert s["erreurs_effectives"] == pytest.approx(200 * (1 - p))
+    assert s["borne_inferieure_95"] == pytest.approx(decision(s), abs=1e-12)
+    assert (x["niveau_B"], x["niveau_A"]) == (b, a)
+    brut = s["clopper_pearson"]["borne_inferieure_95"]
+    assert (brut >= 0.92) is not b
 
 
 def test_deterministe_a_graine_fixee():
@@ -212,8 +219,9 @@ def test_poids_d_inclusion_inegaux_a_la_main():
     fr = ligne(res)
     for l in (fr, ligne(res, langue="globale")):                   # e' d'après l'estimation pondérée (§ 7.3)
         for g in ("stricte", "large"):
-            assert l[g]["effet_de_plan"] >= 1
-            assert l[g]["borne_inferieure_95"] <= decision(l[g]) + 1e-12
+            assert l[g]["borne_inferieure_95"] == pytest.approx(decision(l[g]), abs=1e-12)
+    # fr : textes de 2 et 1 codes jugés (l'indécidable ne compte pas), d = 5/3 ; les poids n'y entrent pas
+    assert fr["stricte"]["effet_de_plan"] == pytest.approx(5 / 3)
     assert fr["stricte"]["estimation"] == pytest.approx(1 / 26) and fr["large"]["estimation"] == pytest.approx(6 / 26)
     assert (fr["couples"], fr["indecidables"], fr["textes"]) == (3, 1, 2)
     assert fr["stricte"]["clopper_pearson"]["justes"] == 1 and fr["large"]["clopper_pearson"]["justes"] == 2
@@ -235,16 +243,12 @@ def test_repliques_recalculent_le_ratio_de_horvitz_thompson():
     s = ligne(estimation_pool.intervalles(couples, textes, repliques=1000))["stricte"]
     assert s["percentile_5"] == pytest.approx(valeurs[49])                     # rang 50 sur 1000 : percentile 5
     assert s["percentile_95"] == pytest.approx(valeurs[949])
-    # § 7.3 : avec trois textes, la borne retenue est la plus basse (en haut : la plus haute) des deux
+    # § 7.3 : la borne de décision ne vient pas des répliques : codes par texte 2, 1, 1, d = 6/4
     p = 21 / 27
-    moyenne = math.fsum(valeurs) / 1000
-    d = max(1.0, math.fsum((v - moyenne) ** 2 for v in valeurs) / 999 / (p * (1 - p) / 4))
-    n = 4 / d
-    cp_bas = estimation_pool.quantile_beta(0.05, n * p, n * (1 - p) + 1)
-    cp_haut = estimation_pool.quantile_beta(0.95, n * p + 1, n * (1 - p))
-    assert s["effet_de_plan"] == pytest.approx(d)
-    assert s["borne_inferieure_95"] == pytest.approx(min(valeurs[49], cp_bas))
-    assert s["borne_superieure_95"] == pytest.approx(max(valeurs[949], cp_haut))
+    n = 4 / 1.5
+    assert s["effet_de_plan"] == 1.5
+    assert s["borne_inferieure_95"] == pytest.approx(estimation_pool.quantile_beta(0.05, n * p, n * (1 - p) + 1))
+    assert s["borne_superieure_95"] == pytest.approx(estimation_pool.quantile_beta(0.95, n * p + 1, n * (1 - p)))
     assert s["bilaterale_95"] == pytest.approx([valeurs[24], valeurs[974]])
 
 
@@ -256,7 +260,7 @@ def test_strates_de_langue_conservees():
     g = ligne(estimation_pool.intervalles(couples, textes, repliques=300), langue="globale")
     s = g["stricte"]
     assert s["estimation"] == 0.5 and s["degenere"] is True
-    # répliques toutes égales avec des erreurs : d = 1 (plancher), la borne (b) seule
+    # répliques toutes égales avec des erreurs : pas de cas spécial, un code par texte, d = 1
     assert (s["effet_de_plan"], s["taille_effective"], s["erreurs_effectives"]) == (1.0, 10.0, 5.0)
     assert s["percentile_5"] is None
     assert s["borne_inferieure_95"] == pytest.approx(cp_par_somme(5, 10), abs=1e-9)
@@ -281,8 +285,8 @@ def test_borne_sur_la_precision_stricte():
 
 
 @pytest.mark.parametrize("n,b,a", [(250, True, True), (59, True, True), (36, True, False), (30, False, False)])
-def test_aucune_erreur_borne_de_clopper_pearson_seule(n, b, a):
-    """§ 7.3 : « sans erreur observée, le bootstrap dégénéré est ignoré et seule la borne (b) compte » : 0,05^(1/n')."""
+def test_aucune_erreur(n, b, a):
+    """§ 7.3 : sans erreur, la borne est 0,05^(1/n') ; le bootstrap, sans dispersion, ne publie pas de percentiles."""
     couples, textes = independants(n, 0)
     x = ligne(estimation_pool.intervalles(couples, textes, repliques=500))
     s = x["stricte"]
@@ -296,8 +300,8 @@ def test_aucune_erreur_borne_de_clopper_pearson_seule(n, b, a):
 
 @pytest.mark.parametrize("textes_sans_code", [0, 9])
 def test_deux_cents_justes_d_un_seul_texte_ne_qualifient_rien(textes_sans_code):
-    """§ 7.3 : « 200 codes justes venus d'un seul texte valent une observation, et ne qualifient rien » : d = n / nombre
-    de textes de la cellule, que le tirage compte ou non d'autres textes sans code de la famille."""
+    """§ 7.3 : 200 codes justes d'un seul texte : d = 200² / 200, n' = 1, rien ne passe, que le tirage compte ou non
+    d'autres textes sans code de la famille."""
     textes = [texte(i) for i in range(1 + textes_sans_code)]
     couples = [couple(0, "25F%d" % j, JUSTE, rang=j) for j in range(1, 201)]
     x = ligne(estimation_pool.intervalles(couples, textes, repliques=500))
@@ -319,8 +323,7 @@ def test_deux_cents_justes_de_deux_cents_textes_passent_a():
 
 
 def test_repliques_toutes_egales_avec_des_erreurs():
-    """§ 7.3 : « ou toutes les répliques égales » : 10 textes de 10 codes, chacun avec une erreur ; chaque réplique vaut
-    0,9, donc d = 100 / 10, n' = 10, e' = 1."""
+    """§ 7.3 : 10 textes de 10 codes, chacun avec une erreur ; chaque réplique vaut 0,9 ; d = 10, n' = 10, e' = 1."""
     textes = [texte(i) for i in range(10)]
     couples = [couple(i, "25F%d" % j, FAUX if j == 1 else JUSTE, rang=j) for i in range(10) for j in range(1, 11)]
     s = ligne(estimation_pool.intervalles(couples, textes, repliques=500))["stricte"]
@@ -399,3 +402,135 @@ def test_ligne_de_commande_champs_ajoutes(tmp_path):
     assert ligne(i)["stricte"]["estimation"] == 0.5 and ligne(i, "25F1")["stricte"]["estimation"] == 1.0
     assert estimation_pool.main(["--dossier", str(tmp_path), "--jugements", str(tmp_path / "j.jsonl"), "--sortie",
                                  str(sortie), "--repliques", "1"]) == 1
+
+
+# ------------------------------------------------------------------ monotonie de la borne de décision (§ 7.3)
+def par_blocs(comptes_de_faux, codes_par_texte):
+    """Un bloc de `codes_par_texte` codes par texte, dont les `comptes_de_faux[t]` premiers sont faux."""
+    textes = [texte(t) for t in range(len(comptes_de_faux))]
+    couples = [couple(t, "25F%d" % j, FAUX if j < k else JUSTE)
+               for t, k in enumerate(comptes_de_faux) for j in range(codes_par_texte)]
+    return couples, textes
+
+
+def cellule(couples, textes):
+    return ligne(estimation_pool.intervalles(couples, textes, repliques=2))
+
+
+def verifier_non_croissante(avant, apres, contexte):
+    """Un juste devenu faux : aucune borne (stricte, large, basse, haute) ne monte, aucun niveau n'est gagné."""
+    for g in ("stricte", "large"):
+        for k in ("borne_inferieure_95", "borne_superieure_95"):
+            assert apres[g][k] <= avant[g][k] + 1e-12, (contexte, g, k)
+        assert apres[g]["effet_de_plan"] == avant[g]["effet_de_plan"], contexte      # d : la structure seule
+    for niveau in ("niveau_B", "niveau_A"):
+        assert avant[niveau] or not apres[niveau], (contexte, niveau)
+
+
+@pytest.mark.parametrize("codes", [1, 4, 20])
+@pytest.mark.parametrize("n_textes", [1, 10, 50, 60])
+@pytest.mark.parametrize("concentre", [True, False])
+def test_monotonie_sur_grille(n_textes, codes, concentre):
+    """§ 7.3 : « la borne baisse toujours quand un juste devient faux » : erreurs ajoutées une à une, texte après texte
+    (concentrées) ou à tour de rôle (dispersées)."""
+    comptes = [0] * n_textes
+    couples, textes = par_blocs(comptes, codes)
+    avant = cellule(couples, textes)
+    for i in range(min(n_textes * codes, 24)):
+        t = i // codes if concentre else i % n_textes
+        comptes[t] += 1
+        couples, textes = par_blocs(comptes, codes)
+        apres = cellule(couples, textes)
+        verifier_non_croissante(avant, apres, (n_textes, codes, concentre, i + 1))
+        assert apres["stricte"]["borne_inferieure_95"] < avant["stricte"]["borne_inferieure_95"]
+        avant = apres
+
+
+def test_monotonie_sur_structures_tirees_au_sort():
+    """§ 7.3 : 1 000 structures (textes, codes par texte, poids, verdicts) tirées au sort ; à chaque pas, un juste devient
+    faux (ou un trop général, qui ne change que la précision large)."""
+    alea = random.Random(20261223)
+    pas = 0
+    for structure in range(1000):
+        textes = [texte(t) for t in range(alea.randint(1, 12))]
+        poids_egaux = alea.random() < 0.3
+        taux_juste = alea.choice((0.5, 0.9, 0.99, 1.0))
+        couples = []
+        for t in range(len(textes)):
+            for j in range(alea.randint(1, alea.choice((1, 3, 12)))):
+                verdict = JUSTE if alea.random() < taux_juste else alea.choice((GENERAL, FAUX))
+                pi = 1 if poids_egaux else Fraction(1, alea.choice((1, 2, 5, 20, 1000)))
+                couples.append(couple(t, "25F%d" % j, verdict, pi))
+        avant = cellule(couples, textes)
+        for _ in range(3):
+            justes = [c for c in couples if c["reponse"] == "juste"]
+            if not justes:
+                break
+            alea.choice(justes).update(reponse="fausse", specificite=None)
+            apres = cellule(couples, textes)
+            verifier_non_croissante(avant, apres, structure)
+            avant, pas = apres, pas + 1
+    assert pas > 2500
+
+
+def test_la_borne_ne_depend_pas_du_bootstrap():
+    """§ 7.3 : le bootstrap « est publié, il ne décide pas » : autre graine, autre nombre de répliques, mêmes bornes."""
+    couples, textes = par_blocs([4] + [0] * 59, 4)
+    a, b = (ligne(estimation_pool.intervalles(couples, textes, repliques=r, graine=g))["stricte"]
+            for r, g in ((2000, 1), (3, 2)))
+    for k in ("borne_inferieure_95", "borne_superieure_95", "effet_de_plan", "taille_effective"):
+        assert a[k] == b[k]
+
+
+@pytest.mark.parametrize("erreurs", [0, 1])
+def test_dix_textes_de_vingt_codes_rien_ne_passe(erreurs):
+    """§ 7.3 : d = 20, n' = 10 : ni sans erreur (0,05^(1/10) = 0,741) ni avec une."""
+    x = cellule(*par_blocs([erreurs] + [0] * 9, 20))
+    s = x["stricte"]
+    assert (x["couples"], s["effet_de_plan"], s["taille_effective"]) == (200, 20.0, 10.0)
+    assert s["borne_inferieure_95"] <= 0.05 ** (1 / 10) + 1e-12
+    assert (x["niveau_B"], x["niveau_A"]) == (False, False)
+
+
+# ------------------------------------------------------------------ règles écartées (§ 7.3, dernier alinéa des bornes)
+# Documentation de ce qui n'est PLUS fait : ces fonctions rejouent ici les deux règles essayées le 23/12 ; le module ne
+# les contient pas. Le percentile 5 du bootstrap et les multiplicités viennent du module.
+def regle_ecartee(comptes_de_faux, codes, d_force, repliques=10000):
+    """Minimum du percentile 5 et de Clopper-Pearson sur n / d, d estimé d'après les jugements (variance du bootstrap).
+    Bootstrap dégénéré : d = n / nombre de textes (`d_force`, commit 21b8ffc1) ou d = 1 (commit 59ab3401, avec la
+    « dispersion minimale » : 50 textes au moins, aucun au-delà de 10 % des codes)."""
+    cles = ["%04d" % t for t in range(len(comptes_de_faux))]
+    colonnes = estimation_pool.multiplicites({"fr": cles}, repliques)
+    valeurs = sorted(sum((codes - k) * colonnes[c][r] for c, k in zip(cles, comptes_de_faux))
+                     / (codes * len(cles)) for r in range(repliques))
+    n = codes * len(cles)
+    p = 1 - sum(comptes_de_faux) / n
+    if valeurs[-1] - valeurs[0] <= 1e-9:
+        d = codes if d_force else 1.0
+        percentile = 1.0
+    else:
+        d = max(1.0, statistics.variance(valeurs) / (p * (1 - p) / n))
+        percentile = estimation_pool.quantile(valeurs, 50)
+    return min(percentile, estimation_pool.clopper_pearson_inferieure(n / d * p, n / d))
+
+
+def test_regle_ecartee_effet_de_plan_force_non_monotone():
+    """Premier contre-exemple : 10 textes de 20 codes, 0 erreur ne passait rien, 1 erreur passait A. La borne actuelle ne
+    monte pas."""
+    sans, avec = [0] * 10, [1] + [0] * 9
+    assert regle_ecartee(sans, 20, True) < 0.92 and regle_ecartee(avec, 20, True) >= 0.95
+    a, b = (cellule(*par_blocs(c, 20)) for c in (sans, avec))
+    verifier_non_croissante(a, b, "10 x 20")
+    assert b["niveau_B"] is False
+
+
+@pytest.mark.parametrize("n_textes,codes", [(60, 4), (50, 20)])
+def test_regle_ecartee_dispersion_minimale_non_monotone(n_textes, codes):
+    """Second contre-exemple, dans la dispersion minimale : un texte à 4 erreurs, puis une cinquième erreur dans un autre
+    texte : la dispersion des erreurs baisse le d estimé et la borne écartée montait. La borne actuelle baisse."""
+    avant = [4] + [0] * (n_textes - 1)
+    apres = [4, 1] + [0] * (n_textes - 2)
+    assert regle_ecartee(apres, codes, False) > regle_ecartee(avant, codes, False)
+    a, b = (cellule(*par_blocs(c, codes)) for c in (avant, apres))
+    assert b["stricte"]["borne_inferieure_95"] < a["stricte"]["borne_inferieure_95"]
+    verifier_non_croissante(a, b, (n_textes, codes))

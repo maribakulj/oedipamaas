@@ -55,7 +55,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
 | module | rôle |
 |---|---|
 | `pool.py` | ensemble commun, hybrides H1 à H3, pool et tirage, réemploi c5, textes annotés et plafond, feuilles, clé, rapport, manifeste |
-| `estimation_pool.py` | précision pondérée (Horvitz-Thompson par ratio) et justes estimés, par système, seuil de rang et langue ; intervalles selon le plan (bootstrap par texte) par famille |
+| `estimation_pool.py` | précision pondérée (Horvitz-Thompson par ratio) et justes estimés, par système, seuil de rang et langue ; borne de décision selon le plan et bootstrap par texte descriptif, par famille |
 
 ## Lancer
 
@@ -149,28 +149,27 @@ Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, 
 `lire_jugements`, `charger_execution`, `lire_sel`, `construire` (`pool.py`) ; `joindre`, `estimer`
 (`estimation_pool.py`, qui réexporte `lire_jugements`).
 
-## Intervalles selon le plan de tirage (protocole § 7.2 et § 7.3, version du commit f4913a5f)
+## Intervalles selon le plan de tirage (protocole § 7.2 et § 7.3, version du commit 9ea6d937)
 
 La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés ne changent pas. Fonctions publiques :
 `intervalles`, `niveaux`, `multiplicites`, `strates_des_textes`, `quantile`, `famille_n3`,
 `clopper_pearson_inferieure`, `clopper_pearson_superieure`, `beta_incomplete_regularisee`, `quantile_beta`.
 
-- **Bootstrap par texte** : dans chaque strate du tirage des textes, on tire avec remise autant de textes annotés que la
-  strate en a, avec tous leurs couples jugés et leurs poids 1/π ; l'estimateur par ratio (strict et large) est recalculé
-  à chaque réplique. `pool.py` ne stratifie le tirage que par **langue** : c'est la seule strate (le genre et T-réel ne
-  sont pas enregistrés). Graine publique 20261220, 10 000 répliques ; la suite de chaque strate ne dépend que de la graine
-  et de la strate. Quantiles au rang le plus proche (percentile 5 et 95 ; 2,5 et 97,5 pour information).
-- **Effet de plan** d = variance des répliques / (p(1 − p)/n), avec p l'estimation pondérée et n le nombre de couples
-  jugés juste ou fausse, **plafonné vers le bas à 1** ; **taille effective** n' = n / d ; **erreurs effectives**
-  e' = n' × (1 − p).
-- **Borne de décision** (`borne_inferieure_95`) : la plus basse du percentile 5 du bootstrap et de la borne unilatérale
-  de Clopper-Pearson sur (n', e'), quantile 5 % de Beta(n' − e', e' + 1). `borne_superieure_95` (même principe, pour
-  R3) : la plus haute du percentile 95 et du quantile 95 % de Beta(n' − e' + 1, e'). La fonction bêta incomplète est
-  écrite dans le module (fraction continue), le quantile par bissection : bibliothèque standard seulement.
-- **Bootstrap dégénéré** (répliques toutes égales, par exemple aucune erreur observée) : `degenere` vrai, percentiles
-  à `null`, la borne de Clopper-Pearson seule. L'effet de plan n'est pas estimable : d = n / nombre de textes de la
-  cellule (ceux qui ont au moins un couple jugé juste ou fausse, champ `textes`), soit n' = nombre de textes. 200 codes
-  justes d'un seul texte valent une observation (borne 0,05) ; sans erreur, la borne est 0,05^(1/nombre de textes).
+- **Borne de décision** (`borne_inferieure_95`, § 7.3) : borne unilatérale de Clopper-Pearson sur la **taille
+  effective** n' = n / d et les **erreurs effectives** e' = n' × (1 − p), quantile 5 % de Beta(n' − e', e' + 1), avec p
+  l'estimation pondérée, n le nombre de couples jugés juste ou fausse et l'**effet de plan** d = Σ m_t² / n (m_t :
+  couples jugés du texte t dans la cellule). d ne dépend que de la structure de l'échantillon : la borne ne monte jamais
+  quand un juste devient faux ; un code par texte donne d = 1 ; 10 textes de 20 codes donnent d = 20, n' = 10, et aucun
+  niveau. `borne_superieure_95` (R3) : symétrique, quantile 95 % de Beta(n' − e' + 1, e'). La fonction bêta incomplète
+  est écrite dans le module (fraction continue), le quantile par bissection : bibliothèque standard seulement.
+- **Bootstrap par texte, descriptif** (`percentile_5`, `percentile_95`, `bilaterale_95`) : publié, il ne décide pas.
+  Dans chaque strate du tirage des textes, on tire avec remise autant de textes annotés que la strate en a, avec tous
+  leurs couples jugés et leurs poids 1/π ; l'estimateur par ratio (strict et large) est recalculé à chaque réplique.
+  `pool.py` ne stratifie le tirage que par **langue** : c'est la seule strate (le genre et T-réel ne sont pas
+  enregistrés). Graine publique 20261220, 10 000 répliques ; la suite de chaque strate ne dépend que de la graine et de la
+  strate. Quantiles au rang le plus proche (percentile 5 et 95 ; 2,5 et 97,5 pour information). Répliques toutes égales
+  (par exemple aucune erreur) : `degenere` vrai, percentiles à `null` (§ 4.3 : aucun intervalle de largeur nulle) ; la
+  borne de décision est inchangée.
 - **Cellules** : famille (préfixes `--famille`, sinon les familles N3 du pool : deux chiffres et une lettre ; les couples
   d'une autre forme sont comptés dans `couples_sans_famille_N3`) × système (liste entière, `seuil` null ; plus chaque rang
   de `--seuils`) ou vue O-c × langue, plus `globale` (pondérée par la fraction de tirage). Champs : `famille`, `systeme`,
@@ -184,7 +183,12 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
   séparé sur n'. Ce n'est pas la qualification d'une famille (R2 à R9, jeu indépendant, § 7.1). La ligne `globale` n'a
   jamais de niveau.
 - **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées. Avec moins de deux
-  répliques définies, aucune borne.
+  répliques définies, pas de percentiles (la borne de décision reste calculée).
+- **Limite de la borne de décision : les poids inégaux.** Les probabilités d'inclusion n'entrent que dans p, pas dans d :
+  la dispersion des poids ne réduit pas n'. Exemple : 200 textes d'un code, 100 faux et 99 justes de poids 1, un juste de
+  poids 10 000 : p = 0,990, borne 0,969, niveau A, alors que la moitié des codes jugés sont faux. La borne n'est à lire
+  que pour un tirage à probabilités égales ou voisines (§ 7.3 : un code par texte) ; `clopper_pearson` (comptes bruts) et
+  les percentiles sont à regarder à côté.
 
 Non calculés : R2 (par genre : le genre n'est pas enregistré), R3 (sûreté : les jugements ne disent pas si un faux porte
 sur une entité niée ou absente), R4 (traçabilité) ; l'intervalle du nombre absolu de justes (§ 7.4) ; la borne de Wilson

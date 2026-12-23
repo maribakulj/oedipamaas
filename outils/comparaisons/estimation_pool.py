@@ -17,12 +17,12 @@ même nombre par langue), la valeur « globale » pondère en plus chaque texte 
 tirage dans sa langue : textes de l'ensemble commun de la langue / textes annotés de la langue (décision du lot 5,
 README). La somme sans cette pondération est rapportée sous le nom « globale_somme_brute ».
 
-Intervalles (§ 7.3), clé « intervalles » de la sortie, par famille de notations, système ou vue et langue : bootstrap
-PAR TEXTE (les textes annotés sont rééchantillonnés avec remise dans chaque strate de leur tirage, avec tous leurs
-couples jugés et leurs poids d'inclusion), estimateur recalculé à chaque réplique, effet de plan d (au moins 1 ;
-bootstrap dégénéré : n / nombre de textes), taille effective n' et erreurs effectives e', borne de décision (la plus basse du percentile 5 du bootstrap et de
-Clopper-Pearson sur (n', e')), repère de Clopper-Pearson sur les comptes bruts et indicateurs des niveaux A et B du
-critère R1 (§ 7.2).
+Intervalles (§ 7.3), clé « intervalles » de la sortie, par famille de notations, système ou vue et langue : borne de
+décision (Clopper-Pearson unilatéral, loi bêta, sur la taille effective n' = n / d et les erreurs effectives
+e' = n' (1 - p), avec d = somme des m_t² / n, m_t codes jugés du texte t : d ne dépend pas des jugements) ;
+intervalle descriptif par bootstrap PAR TEXTE (les textes annotés sont rééchantillonnés avec remise dans chaque strate
+de leur tirage, avec tous leurs couples jugés et leurs poids d'inclusion), publié et qui ne décide pas ; repère de
+Clopper-Pearson sur les comptes bruts et indicateurs des niveaux A et B du critère R1 (§ 7.2).
 """
 import argparse
 import json
@@ -30,7 +30,6 @@ import math
 import os
 import random
 import re
-import statistics
 import sys
 from fractions import Fraction
 from operator import add
@@ -323,10 +322,10 @@ def _colonne(valeurs, colonnes, repliques):
     return res
 
 
-def _mesure(num, den, colonne_num, colonne_den, justes, n, textes):
+def _mesure(num, den, colonne_num, colonne_den, justes, n, somme_carres):
     """Une précision (stricte ou large) d'une cellule : `num`/`den` sommes pondérées exactes de l'échantillon
-    d'origine ; `colonne_num`/`colonne_den` les mêmes par réplique ; `justes`/`n` les comptes bruts ; `textes` : textes
-    ayant au moins un de ces `n` couples."""
+    d'origine ; `colonne_num`/`colonne_den` les mêmes par réplique (descriptif seulement) ; `justes`/`n` les comptes
+    bruts ; `somme_carres` : somme des m_t², m_t étant le nombre de ces `n` couples venant du texte t."""
     p = float(num / den) if den else None
     valeurs = sorted(a / b for a, b in zip(colonne_num, colonne_den) if b > 0) if den else []
     res = {"estimation": p, "borne_inferieure_95": None, "borne_superieure_95": None,
@@ -336,32 +335,26 @@ def _mesure(num, den, colonne_num, colonne_den, justes, n, textes):
            "repliques_sans_code": len(colonne_den) - len(valeurs) if den else None,
            "clopper_pearson": {"justes": justes, "n": n, "etiquette": ETIQUETTE_CP,
                                "borne_inferieure_95": clopper_pearson_inferieure(justes, n) if n else None}}
-    if len(valeurs) < 2:
+    if not den:
         return res
-    # répliques toutes égales (dont le cas sans erreur) : bootstrap dégénéré, ses percentiles ne sont pas employés
-    # (BANC § 4.3 : aucun intervalle de largeur nulle)
-    res["degenere"] = valeurs[-1] - valeurs[0] <= TOLERANCE
-    if res["degenere"]:
-        # BANC § 7.3 : « l'effet de plan n'est pas estimable : on prend alors le plus défavorable, d = n / nombre de
-        # textes (chaque texte compte pour une observation) »
-        effet = n / textes
-    else:
-        # BANC § 7.3 : d = variance bootstrap / variance binomiale d'un tirage simple de même taille n,
-        # « plafonné vers le bas à 1 »
-        effet = max(1.0, statistics.variance(valeurs) / (p * (1 - p) / n))
+    # BANC § 7.3, « borne de décision » : « un effet de plan fixé par la seule structure de l'échantillon,
+    # d = Σ m_t² / n » (corrélation intra-texte totale) ; d >= 1, et 1 quand chaque texte fournit un seul code
+    effet = somme_carres / n
     taille = n / effet                                        # BANC § 7.3 : n' = n / d
     erreurs = taille * float(1 - num / den)                   # e' = n' x (1 - p), p pondérée
-    inferieure = clopper_pearson_inferieure(taille - erreurs, taille)          # BANC § 7.3, borne (b)
-    superieure = clopper_pearson_superieure(taille - erreurs, taille)
-    res.update(effet_de_plan=effet, taille_effective=taille, erreurs_effectives=erreurs)
-    if not res["degenere"]:
-        res["percentile_5"] = quantile(valeurs, 50)           # BANC § 7.3, borne (a)
+    # BANC § 7.3 : « borne unilatérale de Clopper-Pearson sur la taille effective », « e' non entier : loi bêta » ;
+    # en haut (R3), la borne symétrique sur les mêmes n' et e'
+    res.update(effet_de_plan=effet, taille_effective=taille, erreurs_effectives=erreurs,
+               borne_inferieure_95=clopper_pearson_inferieure(taille - erreurs, taille),
+               borne_superieure_95=clopper_pearson_superieure(taille - erreurs, taille))
+    # BANC § 7.3, « estimation descriptive » : l'intervalle par bootstrap par texte « est publié, il ne décide pas »
+    if len(valeurs) < 2:
+        return res
+    res["degenere"] = valeurs[-1] - valeurs[0] <= TOLERANCE
+    if not res["degenere"]:                  # BANC § 4.3 : aucun intervalle de largeur nulle
+        res["percentile_5"] = quantile(valeurs, 50)
         res["percentile_95"] = quantile(valeurs, 950)
         res["bilaterale_95"] = [quantile(valeurs, 25), quantile(valeurs, 975)]     # § 7.2 : pour information
-        # borne de décision : la plus basse des deux ; en haut (R3), la plus haute
-        inferieure = min(inferieure, res["percentile_5"])
-        superieure = max(superieure, res["percentile_95"])
-    res["borne_inferieure_95"], res["borne_superieure_95"] = inferieure, superieure
     return res
 
 
@@ -412,6 +405,7 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
             for langue, poids, _, _, absentes in vues:
                 # poids exacts par texte : [justes stricts, justes larges, justes ou faux] (BANC § 3.2, § 4.1)
                 sommes, comptes, indecidables = {}, [0, 0, 0], 0
+                codes = {}                             # m_t : codes jugés juste ou fausse par texte (§ 7.3)
                 if not absentes:                       # pas de valeur globale partielle (README)
                     for k, c in dans:
                         if c["langue"] not in poids:
@@ -423,6 +417,7 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
                         large = c["reponse"] == "juste"
                         parts = (large and c["specificite"] == "adequate", large, True)
                         somme = sommes.setdefault(k, [Fraction(0)] * 3)
+                        codes[k] = codes.get(k, 0) + 1
                         for i, part in enumerate(parts):
                             somme[i] += w * part
                             comptes[i] += part
@@ -432,9 +427,10 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
                 ligne = {"famille": famille, "systeme": systeme, "seuil": seuil, "langue": langue,
                          "textes_du_tirage": sum(len(strates[lg]) for lg in poids), "textes": len(sommes),
                          "couples": comptes[2], "indecidables": indecidables, "langues_non_representees": absentes}
+                somme_carres = sum(m * m for m in codes.values())
                 for i, nom in enumerate(("stricte", "large")):
                     ligne[nom] = _mesure(totaux[i], totaux[2], colonne(par_grandeur[i]), den, comptes[i], comptes[2],
-                                         len(sommes))
+                                         somme_carres)
                 ligne.update(niveaux(ligne["stricte"]["borne_inferieure_95"]))
                 if langue == "globale":                # BANC § 7.2 : une famille se qualifie par langue
                     for nom, _ in NIVEAUX:
