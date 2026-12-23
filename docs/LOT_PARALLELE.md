@@ -11,12 +11,13 @@ swipl oedipamaas/socle/commande_parallele.pl --base BASE --entree E.jsonl --sort
 
 - `--fils N` : nombre de fils (entier >= 1). Défaut : le nombre de processeurs moins un, au moins 1.
 - Les autres options sont celles de la commande (`--k`, `--delai-ms`, `--budget`, `--strict`, `--preference`, …).
-- Refusés, avec le code 2 : `--texte` (un seul document : la commande), `OEDIPAMAAS_MESURE_ETAPES` (un fichier par processus),
-  un système sans `fork/1` (`fork_indisponible` ; aucun repli sur la série).
+- Refusés, avec le code 2 : `--texte` (un seul document : la commande), `--raisonneur historique-t1t2` (la commande déclare que
+  la sortie de la baseline dépend du lot : défaut connu et figé, `docs/INTEGRATION_NOYAU.md`), `OEDIPAMAAS_MESURE_ETAPES` (un
+  fichier par processus), un système sans `fork/1` (`fork_indisponible` ; aucun repli sur la série).
 - La commande en série (`socle/commande.pl`) ne change pas.
 
-Sortie : `S.jsonl` (les lignes, dans l'ordre de l'entrée) et `S.manifeste.json`, comme la commande ; le résumé de la commande
-sur la sortie standard ; sur la sortie d'erreur, une ligne de compte du pilote :
+Sortie : `S.jsonl` (les lignes, dans l'ordre de l'entrée) et `S.manifeste.json`, comme la commande ; `S.jsonl.pertes.json`, les
+fils perdus (§ 3) ; le résumé de la commande sur la sortie standard ; sur la sortie d'erreur, une ligne de compte du pilote :
 
 ```
 {"lot_parallele": {"documents_abandonnes":0, "documents_ecrits":60, "documents_en_erreur":0, "documents_lus":60,
@@ -32,9 +33,14 @@ sur la sortie standard ; sur la sortie d'erreur, une ligne de compte du pilote :
 Le pilote (`socle/lot_parallele.pl`) appelle `oedipamaas:main/1` après avoir remplacé, dans son seul processus, la boucle des
 documents (`oedipamaas:parcourir/7`) : options, contrôles, refus, chargement de K et de la base, lecture de l'entrée,
 analyse UDPipe de tout le lot, fichier `.partiel`, manifeste et codes de sortie sont ceux de la commande, sans copie ni
-modification de `oedipamaas.pl`. La boucle en série (`ecrire_et_compter/4`) lève une erreur si elle est atteinte, et le
-pilote refuse de démarrer si un des prédicats qu'il emploie a disparu : la commande remaniée ne peut pas retomber en série en
-silence.
+modification de `oedipamaas.pl`. Contre une commande remaniée, trois contrôles :
+
+- le pilote refuse de démarrer si un des prédicats qu'il emploie a disparu ;
+- la boucle en série (`ecrire_et_compter/4`) lève une erreur si elle est atteinte ;
+- si la commande n'a pas appelé `parcourir/7` (la distribution), le pilote échoue avec `chemin_parallele_non_emprunte` et un
+  code non nul : avant l'écriture du manifeste (`manifeste_du_lot/9`), et de toute façon au retour d'`executer/2`.
+
+Ce dernier contrôle vient après le travail : une commande remaniée a alors pu écrire `S.jsonl` en série avant d'échouer.
 
 Après le chargement, le pilote crée N fils par `fork`. Chaque fils reçoit un numéro de document à la fois, par un tube ; il
 le code par les prédicats de la commande (`une_ligne/5`, `ecrire_ligne/2`, `compter_ligne/4`), écrit la ligne dans un fichier
@@ -50,17 +56,43 @@ Signal (dont le tueur de mémoire du noyau), épuisement des piles, exception so
 la fin du tube, lit la cause (`wait`), et
 
 1. écrit sur la sortie d'erreur une ligne nommant le fils, le document (identifiant et numéro de ligne), la tentative et la
-   cause observée ;
+   cause observée (la perte est aussi consignée dans `S.jsonl.pertes.json`, voir plus bas) ;
 2. à la première perte, relance le document **une fois** dans un fils neuf ;
 3. à la seconde, écrit à la place du document une ligne `erreur_interne` conforme au protocole (avec `declarations` s'il a un
    titre), qui nomme les deux causes ; le lot continue et le code de sortie vaut 1.
 
 **Une perte suivie d'une relance réussie ne laisse dans `S.jsonl` que la ligne normale du document** (une ligne par document,
-identique à la série) : la perte n'est dite que sur la sortie d'erreur et dans le compte du pilote.
+identique à la série), et le manifeste de la commande ne change pas (objet fermé du protocole). Les pertes sont consignées à
+côté, dans **`S.jsonl.pertes.json`**, écrit à chaque lot terminé, liste vide s'il n'y a eu aucune perte :
+
+```
+{"pertes": [{"document": "d2", "ligne": 2, "cause": "fils tué par le signal 9 (SIGKILL)", "tentative": 1,
+             "issue": "relance_reussie"}]}
+```
+
+- une entrée par perte, dans l'ordre des lignes de l'entrée puis des tentatives ; `document` vaut `null` pour une ligne sans
+  identifiant ; `ligne` est le numéro de ligne dans l'entrée ;
+- `issue` est celle du document : `relance_reussie` (la seconde tentative a rendu la ligne) ou `erreur_interne` (les deux
+  tentatives perdues) ;
+- un fils qui finit mal **après** avoir rendu son dernier document (au congé) ne perd aucun document : il n'est dit que sur la
+  sortie d'erreur ;
+- écriture : le fichier est d'abord écrit en entier à côté (`S.jsonl.pertes.json.partiel`) et celui d'un lancement précédent
+  supprimé, avant que la sortie ne soit remplacée ; il est renommé aussitôt après elle. Deux fichiers ne se renomment pas en
+  une seule opération : un arrêt brutal entre les deux laisse `S.jsonl` sans fichier de pertes, jamais avec celui d'une autre
+  sortie. Un lot qui échoue avant ce point laisse intacts la sortie, le manifeste et le fichier de pertes précédents. La
+  commande en série ne connaît pas ce fichier : relancée sur le même `S.jsonl`, elle le laisse en place.
 
 Un fils vérifie d'abord que les alarmes sonnent : le délai par document de la commande en dépend, et le fil d'alarmes de
 `library(time)` n'est pas copié par `fork`. Si le pilote en avait lancé un avant de créer ses fils, tout le lot échoue
 (`alarmes_inoperantes`) au lieu de coder sans délai.
+
+### Un signal au pilote
+
+SIGHUP, SIGINT et SIGTERM reçus par le pilote **pendant la distribution** : les fils sont arrêtés, le dossier des parties est
+supprimé, la sortie, le manifeste et les pertes ne sont pas écrits, `S.jsonl.partiel` reste (comme pour toute interruption), et
+le code de sortie est 128 + le numéro du signal (129, 130, 143). Hors de la distribution (chargement, manifeste) il n'y a ni
+fils ni dossier : le comportement est celui de la commande. SIGKILL ne se rattrape pas (§ 5). Un signal reçu par un fils seul
+le tue : c'est une perte comme une autre.
 
 ## 4. Identité et mesures
 
@@ -70,6 +102,13 @@ acceptés par `OEDIPAMAAS_INDEX_PERIME=accepter` : la série et le parallèle li
 **Identité** (règle de `docs/REPRODUCTIBILITE_LECTURE.md`, § 5) : sur `entree_60` (lot 3b) et pour N = 1, 2, 3, 60 documents
 complets des deux côtés, 60 lignes identiques à la série hors `couts_ms` (clés et ordre compris), manifestes identiques hors
 durées et empreinte de la sortie. De même sur les 58 documents restants quand on retire les deux plus longs.
+
+Contrôle refait après les suites de la revue et la fusion de `main` (23/12, mêmes base et K, `OEDIPAMAAS_INDEX_PERIME=accepter`) :
+sur les 10 premières lignes d'`entree_60`, à 2 fils et 600 s, 10 lignes identiques à la série hors `couts_ms`, manifestes identiques
+hors durées et empreinte de la sortie, `pertes` vide (sorties hors dépôt : `donnees/banc_comparatif/lot_parallele_revue/`).
+
+**L'identité n'est établie qu'à délai long** (600 s). Sous le délai par défaut de 30 s, les fils se disputent le processeur et la
+mémoire : les documents interrompus par le délai peuvent ne pas être les mêmes qu'en série.
 
 **Débit** (temps de mur de la phase des documents, du fichier `.partiel` créé à la fin du processus ; analyse UDPipe comprise).
 La machine n'était pas libre : d'autres processus `swipl` calculaient pendant toutes les mesures (colonne « autres »). Les
@@ -112,9 +151,12 @@ correction sont gardées hors dépôt, comme mesures invalides.
 ## 5. Limites
 
 - Linux (`fork`) seulement.
-- Un fils **bloqué** sans mourir n'est pas détecté par le pilote : seule la garde de la commande (2 × délai + 5 s) le borne.
-- Si le pilote est tué, chaque fils finit son document puis s'arrête (fin du tube) ; restent `S.jsonl.partiel` et le dossier
-  des parties.
+- Un fils **bloqué** sans mourir n'est pas détecté par le pilote. La garde de la commande (2 × délai + 5 s) n'entoure que le
+  calcul du document (`calcul_noyau` : lecteur et noyau) : ni la validation de la sortie ni l'écriture de la ligne ne sont
+  bornées, et un blocage dans du code natif peut ne pas être interrompu.
+- Si le pilote est tué sans pouvoir réagir (SIGKILL, tueur de mémoire, ou un autre signal que SIGHUP, SIGINT, SIGTERM), chaque
+  fils finit son document puis s'arrête (fin du tube) ; restent `S.jsonl.partiel` et le dossier des parties.
+- Une erreur du pilote arrête ses fils mais laisse le dossier des parties (diagnostic).
 - Le dossier des parties est à côté de la sortie : tant qu'un document lent retient l'ordre, les lignes suivantes y
   attendent (au plus la taille de la sortie).
 - Comme la commande, le pilote garde en mémoire toute l'entrée et les analyses UDPipe du lot.

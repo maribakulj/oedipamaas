@@ -5,7 +5,8 @@
         fils tué, fils mort deux fois, mémoire épuisée, sortie anormale, codage qui échoue, alarmes inopérantes ;
       - la recopie d'une ligne de 100 Mo sous une pile de 32 Mo, et la fusion des comptes comparée à compter_ligne/4 ;
       - le pilote entier contre la commande, sur un lot de lignes refusées à l'entrée (ni base ni analyseur ne sont alors
-        chargés) : mêmes lignes, même manifeste hors durées, mêmes refus d'usage.
+        chargés) : mêmes lignes, même manifeste hors durées, mêmes refus d'usage ; SORTIE.pertes.json ; une commande remaniée qui
+        n'emprunte plus la distribution fait échouer le pilote ; SIGHUP, SIGINT et SIGTERM au pilote.
     Avec la base (OEDIPAMAAS_BASE, qui doit avoir requetes_index.pl ; OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES ; OEDIPAMAAS_K facultatif) : série et parallèle sur
     quelques phrases, et un fils tué en plein codage ; sautés sinon, comme les autres tests de bout en bout. */
 :- use_module('../../oedipamaas/socle/lot_parallele').
@@ -16,6 +17,7 @@
 :- use_module(library(filesex)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(aggregate)).
 :- use_module(library(crypto)).
 :- use_module(library(unix)).
 :- encoding(utf8).
@@ -141,6 +143,19 @@ test(codage_qui_leve) :-
     lancer_factice([t("a", 0), t("b", 0)], 2, coder_qui_leve_sur("a"), [A, B0], _, _),
     assertion(sub_string(A, _, _, _, "exception dans le fils")), assertion(B0 == "b").
 
+% halt/1 dans un fils : il hérite du setup_call_cleanup du pilote ; son frère, créé avant lui et encore au travail, n'est pas tué
+test(halt_dans_un_fils_ne_tue_pas_les_autres) :-
+    avec_essai([("halteur"-1)-halt(0)],
+               lancer_factice([t("halteur", 0), t("innocent", 1.0)], 2, Lignes, Comptes, B)),
+    assertion(Lignes == ["halteur", "innocent"]), assertion(Comptes == 2-0),
+    assertion(B.pertes == 1), assertion(B.relances == 1), assertion(B.abandonnes == 0).
+
+% aucun fils ne garde la liste des fils du pilote (ses frères créés avant lui), ni les pertes déjà vues
+test(le_fils_oublie_l_etat_du_pilote) :-
+    avec_essai([("a"-1)-tuer],
+               lancer_factice([t("a", 0), t("b", 0.2), t("c", 0.2), t("d", 0.2)], 3, coder_avec_etat, Lignes, _, B)),
+    assertion(Lignes == ["a 0 0", "b 0 0", "c 0 0", "d 0 0"]), assertion(B.pertes == 1).
+
 % une erreur du pilote arrête ses fils
 test(erreur_du_pilote_arrete_les_fils) :-
     tmp_file(parties, Dossier), make_directory(Dossier),
@@ -161,6 +176,10 @@ test(alarmes_inoperantes_refusees) :-
 
 coder_avec_pid(t(Nom, S), F, n(1, 0)) :-
     sleep(S), current_prolog_flag(pid, P), format(string(L), "~w ~d", [Nom, P]), ecrire(F, L).
+
+coder_avec_etat(t(Nom, S), F, n(1, 0)) :-
+    sleep(S), aggregate_all(count, lot_parallele:vivant_(_), V), aggregate_all(count, lot_parallele:perte_(_, _, _), P),
+    format(string(L), "~w ~d ~d", [Nom, V, P]), ecrire(F, L).
 
 coder_qui_echoue_sur(N, t(M, S), F, D) :- M \== N, coder_factice(t(M, S), F, D).
 coder_qui_leve_sur(N, t(M, S), F, D) :- ( M == N -> throw(panne_du_codage) ; coder_factice(t(M, S), F, D) ).
@@ -323,7 +342,86 @@ test(pertes_dans_le_pilote) :-
     compte_du_pilote(Err, K),
     assertion(K.documents_ecrits == 6), assertion(K.documents_relances == 2), assertion(K.documents_abandonnes == 1),
     assertion(K.fils_perdus == 3),
-    manifeste(FP, MP), assertion(MP.documents == 6), assertion(MP.erreurs == 6).
+    manifeste(FP, MP), assertion(MP.documents == 6), assertion(MP.erreurs == 6),
+    % les trois pertes, dans l'ordre des lignes puis des tentatives ; la ligne 2 a été relancée avec succès, la ligne 6 abandonnée
+    pertes(FP, Ps),
+    assertion(length(Ps, 3)), Ps = [Q1, Q2, Q3],
+    assertion([Q1.ligne, Q1.tentative, Q1.issue] == [2, 1, "relance_reussie"]),
+    assertion([Q2.ligne, Q2.tentative, Q2.issue] == [6, 1, "erreur_interne"]),
+    assertion([Q3.ligne, Q3.tentative, Q3.issue] == [6, 2, "erreur_interne"]),
+    assertion(Q2.document == P4.document), assertion(Q3.document == P4.document),
+    assertion(Q1.document == P2.document),
+    forall(member(Q, Ps), assertion(sub_string(Q.cause, _, _, _, "signal 9 (SIGKILL)"))).
+
+% sans perte, le fichier est écrit avec une liste vide et remplace celui d'un lancement précédent ; aucun fichier provisoire ne reste
+test(pertes_vides_toujours_ecrites) :-
+    base_factice(B), entree_refusee(E),
+    socle('commande_parallele.pl', P),
+    tmp_file(par, FP0), atom_concat(FP0, '.jsonl', FP), atom_concat(FP, '.pertes.json', FPe),
+    ecrire(FPe, "{\"pertes\": [{\"ligne\": 1}]}"),
+    forall(member(_, [premier, second]),
+           ( lancer_swipl([P, '--base', B, '--entree', E, '--sortie', FP, '--fils', '2'], [], Code, _, _),
+             assertion(Code == 0), pertes(FP, Ps), assertion(Ps == []) )),
+    atom_concat(FPe, '.partiel', Provisoire), assertion(\+ exists_file(Provisoire)).
+
+% un fils tué par SIGTERM (et non le pilote) est une perte comme une autre : le lot continue
+test(sigterm_a_un_fils) :-
+    base_factice(B), entree_refusee(E),
+    chargeur_avec_essai("lot_parallele:avant_document(Nom, 1) :- sub_string(Nom, _, _, _, \"(ligne 2 \"), current_prolog_flag(pid, P), kill(P, term), sleep(5).", Ch),
+    tmp_file(par, FP0), atom_concat(FP0, '.jsonl', FP),
+    lancer_swipl([Ch, '--base', B, '--entree', E, '--sortie', FP, '--fils', '2'], [], Code, _, Err),
+    assertion(Code == 0),
+    compte_du_pilote(Err, K), assertion(K.documents_ecrits == 6), assertion(K.fils_perdus == 1),
+    pertes(FP, Ps), assertion(length(Ps, 1)), Ps = [Q],
+    assertion(sub_string(Q.cause, _, _, _, "signal 15 (SIGTERM)")), assertion(Q.issue == "relance_reussie").
+
+% SIGHUP, SIGINT, SIGTERM au pilote pendant que ses fils travaillent : fils arrêtés, dossier des parties supprimé, ni sortie, ni
+% manifeste, ni pertes ; code 128 + numéro du signal
+test(signal_au_pilote, [forall(member(Signal-Attendu, [hup-129, int-130, term-143]))]) :-
+    base_factice(B), entree_refusee(E),
+    tmp_file(marques, D), make_directory(D),
+    format(string(Essai), "lot_parallele:avant_document(_, _) :- current_prolog_flag(pid, P), format(atom(F), '~w/~~d', [P]), open(F, write, S), close(S), sleep(60).", [D]),
+    chargeur_avec_essai(Essai, Ch),
+    tmp_file(par, FP0), atom_concat(FP0, '.jsonl', FP),
+    process_create(path(swipl), [Ch, '--base', B, '--entree', E, '--sortie', FP, '--fils', '2'],
+                   [stdout(null), stderr(pipe(Se)), process(Pilote), environment(['LANG'='C.UTF-8'])]),
+    set_stream(Se, encoding(utf8)),
+    attendre_les_fils(D, 2, 600, Fils),
+    atom_concat(FP, '.partiel', Partiel), atom_concat(Partiel, '.parties.', Prefixe0),
+    format(atom(Dossier), "~w~d", [Prefixe0, Pilote]),
+    assertion(exists_directory(Dossier)),
+    process_kill(Pilote, Signal),
+    process_wait(Pilote, Fin),
+    assertion(Fin == exit(Attendu)),
+    % avant de lire la sortie d'erreur : un fils resté vivant tiendrait le tube ouvert
+    include(vivant, Fils, Vivants), assertion(Vivants == []),
+    forall(member(V, Vivants), kill(V, kill)),
+    read_string(Se, _, Err), close(Se),
+    assertion(sub_string(Err, _, _, _, "signal")),
+    assertion(\+ exists_directory(Dossier)),
+    assertion(\+ exists_file(FP)),
+    atom_concat(FP, '.pertes.json', Pe), assertion(\+ exists_file(Pe)),
+    atom_concat(FP0, '.manifeste.json', Ma), assertion(\+ exists_file(Ma)),
+    delete_directory_and_contents(D).
+
+% une commande remaniée qui ne passe plus par parcourir/7 (la boucle en série écrite dans lancer/4) : le pilote échoue, erreur nommée.
+% « intacte » : la copie non modifiée réussit (le refus vient du remaniement, non de la copie). « manifeste » : le remaniement
+% contourne aussi manifeste_du_lot/9, et c'est le contrôle après executer/2 qui refuse.
+test(commande_remaniee_refusee, [forall(member(Variante, [intacte, parcourir, manifeste]))]) :-
+    base_factice(B), entree_refusee(E),
+    commande_remaniee(Variante, Dir),
+    atom_concat(Dir, '/socle/commande_parallele.pl', P),
+    tmp_file(par, FP0), atom_concat(FP0, '.jsonl', FP),
+    lancer_swipl([P, '--base', B, '--entree', E, '--sortie', FP, '--fils', '2'], [], Code, _, Err),
+    atom_concat(FP0, '.manifeste.json', Ma), atom_concat(FP, '.pertes.json', Pe),
+    (   Variante == intacte
+    ->  assertion(Code == 0), assertion(exists_file(Ma)), assertion(exists_file(Pe))
+    ;   assertion(Code \== 0),
+        assertion(sub_string(Err, _, _, _, "chemin_parallele_non_emprunte")),
+        assertion(\+ exists_file(Pe)),
+        ( Variante == parcourir -> assertion(\+ exists_file(Ma)) ; true )
+    ),
+    delete_directory_and_contents(Dir).
 
 test(refus, [forall(member(Args-Env-Mot,
                            [ ['--texte', 'Un lion.']-[]-"--texte",
@@ -333,12 +431,69 @@ test(refus, [forall(member(Args-Env-Mot,
                              ['--fils', '2', '--fils=3']-[]-"répétée",
                              ['--entree', 'e', '--sortie', 's']-['OEDIPAMAAS_MESURE_ETAPES'='1']-"MESURE_ETAPES",
                              ['--entree', 'e', '--sortie', 's', '--inconnue']-[]-"option inconnue",
-                             ['--fils', '2']-[]-"--entree et --sortie" ]))]) :-
+                             ['--fils', '2']-[]-"--entree et --sortie",
+                             ['--entree', 'e', '--sortie', 's', '--raisonneur', 'historique-t1t2']-[]-"dépend du lot" ]))]) :-
     base_factice(B), socle('commande_parallele.pl', P),
     lancer_swipl([P, '--base', B|Args], Env, Code, _, Err),
     assertion(Code == 2), assertion(sub_string(Err, _, _, _, Mot)).
 
 :- end_tests(lot_parallele_commande).
+
+pertes(Sortie, Ps) :-
+    atom_concat(Sortie, '.pertes.json', F),
+    setup_call_cleanup(open(F, read, I, [encoding(utf8)]), json_read_dict(I, M), close(I)),
+    Ps = M.pertes.
+
+% un point d'entrée du pilote avec une clause du point d'essai
+chargeur_avec_essai(Essai, Ch) :-
+    socle('lot_parallele.pl', M),
+    tmp_file(chargeur, Ch0), atom_concat(Ch0, '.pl', Ch),
+    format(string(Src), ":- use_module('~w').~n:- use_module(library(unix)).~n~s~n:- initialization(main, main).~nmain :- current_prolog_flag(argv, A), lot_parallele:main(A).~n", [M, Essai]),
+    ecrire(Ch, Src).
+
+% les fils qui ont posé leur marque (un fichier nommé par leur PID) ; au plus Essais dixièmes de seconde
+attendre_les_fils(D, N, Essais, Pids) :-
+    directory_files(D, Fs0), subtract(Fs0, ['.', '..'], Fs),
+    length(Fs, L),
+    (   L >= N -> maplist(atom_number, Fs, Pids)
+    ;   Essais > 0 -> sleep(0.1), E1 is Essais - 1, attendre_les_fils(D, N, E1, Pids)
+    ;   throw(error(essai(fils_jamais_au_travail(L, N)), _))
+    ).
+
+vivant(Pid) :-
+    format(atom(F), '/proc/~d/stat', [Pid]),
+    exists_file(F),
+    read_file_to_string(F, S, []),
+    \+ sub_string(S, _, _, _, ") Z ").
+
+% une copie du moteur où lancer/4 est remanié
+commande_remaniee(Variante, Dir) :-
+    ici(Ici), atom_concat(Ici, '/../../oedipamaas', Source),
+    tmp_file(remanie, Dir), copy_directory(Source, Dir),
+    atom_concat(Dir, '/socle/oedipamaas.pl', F),
+    read_file_to_string(F, T0, [encoding(utf8)]),
+    remanier(Variante, T0, T),
+    setup_call_cleanup(open(F, write, S, [encoding(utf8)]), write(S, T), close(S)).
+
+remanier(intacte, T, T).
+remanier(parcourir, T0, T) :-
+    remplacer_une_fois(T0, "parcourir(Ctx, Vs, Prep, Items, ecrire_et_compter(Out), C0, Compte),",
+                       "foldl(serie_remaniee(Prep, Ctx, Vs, Out), Items, C0, Compte),", T1),
+    string_concat(T1, "\nserie_remaniee(Prep, Ctx, Vs, Out, Item, C0, C) :- une_ligne(Prep, Ctx, Vs, Item, Ligne-Mes), ecrire_ligne(Out, Ligne), compter_ligne(Ligne, Mes, C0, C).\n", T).
+remanier(manifeste, T0, T) :-
+    remanier(parcourir, T0, T1),
+    remplacer_une_fois(T1, "manifeste_du_lot(Ctx, Vs, E, S, Compte, Vides, Chargement, Duree, M),",
+                       "manifeste_remanie(Ctx, Vs, E, S, Compte, Vides, Chargement, Duree, M),", T2),
+    remplacer_une_fois(T2, "\nmanifeste_du_lot(Ctx, Vs, Entree, Sortie, Compte, Vides, ChargementMs, Duree, M) :-",
+                       "\nmanifeste_remanie(Ctx, Vs, Entree, Sortie, Compte, Vides, ChargementMs, Duree, M) :-", T3),
+    string_concat(T3, "manifeste_du_lot(_, _, _, _, _, _, _, _, _).\n", T).
+
+% la ligne visée doit exister une fois et une seule : sinon le test ne simule plus rien et échoue
+remplacer_une_fois(T0, Avant, Apres, T) :-
+    findall(B-A, sub_string(T0, B, _, A, Avant), Os),
+    (   Os = [B-A] -> true ; throw(error(essai(ligne_introuvable_ou_repetee(Avant, Os)), _)) ),
+    sub_string(T0, 0, B, _, Debut), sub_string(T0, _, A, 0, Fin),
+    atomics_to_string([Debut, Apres, Fin], T).
 
 lignes_json(F, Ls) :-
     read_file_to_string(F, T, [encoding(utf8)]), split_string(T, "\n", "", L0), exclude(==(""), L0, L1),
@@ -388,6 +543,10 @@ test(serie_et_parallele_avec_un_fils_tue) :-
     assertion(length(LS, 4)), assertion(LP =@= LS),
     compte_du_pilote(ErrP, K), assertion(K.fils_perdus == 1), assertion(K.documents_relances == 1),
     assertion(K.documents_ecrits == 4), assertion(K.documents_en_erreur == 0),
-    assertion(sub_string(ErrP, _, _, _, "SIGKILL")).
+    assertion(sub_string(ErrP, _, _, _, "SIGKILL")),
+    % le kill a atteint d2, et non un document suivant confié au même fils
+    assertion(sub_string(ErrP, _, _, _, "sur le document \"d2\"")),
+    pertes(FP, Ps), assertion(length(Ps, 1)), Ps = [Q],
+    assertion([Q.document, Q.ligne, Q.tentative, Q.issue] == ["d2", 2, 1, "relance_reussie"]).
 
 :- end_tests(lot_parallele_base).

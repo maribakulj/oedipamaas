@@ -12,7 +12,12 @@
 
     La perte d'un fils (signal, mémoire épuisée, sortie anormale) n'emporte pas le lot : elle est dite sur la sortie d'erreur avec
     l'identifiant du document et la cause observée ; le document est relancé une fois dans un fils neuf ; s'il échoue de nouveau, sa
-    ligne est une erreur_interne qui le dit. Aucun document ne disparaît sans ligne.
+    ligne est une erreur_interne qui le dit. Aucun document ne disparaît sans ligne. Chaque perte est aussi consignée dans
+    SORTIE.pertes.json, écrit à chaque lot terminé (liste vide sans perte) ; le manifeste de la commande n'est pas changé.
+
+    Le pilote échoue explicitement si la commande n'a pas emprunté la distribution (une commande remaniée ne travaille pas en série
+    sans le dire). La baseline historique-t1t2, dont la sortie dépend du lot, est refusée. SIGHUP, SIGINT et SIGTERM reçus par le
+    pilote pendant la distribution arrêtent les fils et suppriment le dossier des parties (code 128 + numéro du signal).
 
     Linux (fork/1) : sur un système sans fork, le pilote refuse (code 2) ; jamais de repli sur la série.
 */
@@ -40,13 +45,18 @@
 % de robustesse s'en servent pour perdre un fils à un moment choisi (signal, mémoire épuisée, sortie anormale).
 :- multifile avant_document/2.
 :- dynamic avant_document/2.
-% les fils vivants, pour les arrêter si le pilote échoue
-:- dynamic vivant_/1.
+% L'état du pilote (un fils l'oublie à sa naissance : oublier_le_pilote/0)
+:- dynamic vivant_/1,                  % les fils vivants, pour les arrêter si le pilote échoue
+           perte_/3,                   % perte_(Tache, Tentative, Cause) : les pertes du lot en cours
+           dossier_des_parties_/1,     % à supprimer si le pilote reçoit un signal
+           chemin_emprunte_/0,         % la commande a confié ses documents à la distribution
+           pertes_a_publier_/2.        % pertes_a_publier_(Provisoire, Final) : écrit, pas encore publié
 
 usage_parallele("usage : swipl oedipamaas/socle/commande_parallele.pl --base BASE --entree E.jsonl --sortie S.jsonl [--fils N] [options]
   --fils N   le nombre de fils (entier >= 1 ; défaut : le nombre de processeurs moins un, au moins 1)
   les autres options sont celles de la commande (swipl oedipamaas/socle/commande.pl --aide) ; --texte n'est pas pris
-  (un seul document : la commande) ; OEDIPAMAAS_MESURE_ETAPES n'est pas prise. Linux (fork) seulement.\n").
+  (un seul document : la commande), ni --raisonneur historique-t1t2 (sa sortie dépend du lot) ; OEDIPAMAAS_MESURE_ETAPES
+  n'est pas prise. Les fils perdus sont consignés dans SORTIE.pertes.json. Linux (fork) seulement.\n").
 
 % --- La commande --------------------------------------------------------------------------------------------------------
 
@@ -59,6 +69,7 @@ main(Argv0) :-
     ;   exiger_fork,
         refuser_la_mesure,
         refuser_le_texte(Argv),
+        refuser_la_baseline(Argv),
         ( Demande = nombre(N) -> true ; fils_par_defaut(N) ),
         installer(N),
         oedipamaas:main(Argv)
@@ -116,17 +127,40 @@ refuser_le_texte(Argv) :-
     ;   true
     ).
 
+% la baseline déclare elle-même « la sortie dépend du lot » (docs/INTEGRATION_NOYAU.md, défaut connu et figé) : répartie entre des
+% fils, elle ne rendrait pas la sortie de la série
+refuser_la_baseline(Argv) :-
+    (   catch(oedipamaas:analyser_argv(Argv, Opts), usage(_), fail), get_dict(raisonneur, Opts, 'historique-t1t2')
+    ->  refuser("--raisonneur historique-t1t2 n'est pas pris par le pilote parallèle : sa sortie dépend du lot (commande.pl)", [])
+    ;   true
+    ).
+
 % installer(+N) : dans ce processus, la boucle des documents de la commande devient la distribution à N fils. Les prédicats
 % remplacés doivent exister (une commande remaniée ne doit pas laisser le pilote travailler en série sans le dire) ; et la boucle
-% série (ecrire_et_compter/4) lève une erreur si elle est atteinte.
+% série (ecrire_et_compter/4) lève une erreur si elle est atteinte. L'existence ne dit pas que la commande les appelle encore : après
+% la boucle, manifeste_du_lot/9 (avant d'écrire le manifeste) et executer/2 (quoi qu'il en soit) exigent que la distribution ait eu lieu.
 installer(N) :-
     forall(member(PI, [parcourir/7, ecrire_et_compter/4, une_ligne/5, ecrire_ligne/2, compte_initial/1, compter_ligne/4,
-                       ligne_en_erreur/7, avec_declaration/3, valider_ligne/4, analyser_argv/2]),
+                       ligne_en_erreur/7, avec_declaration/3, valider_ligne/4, analyser_argv/2, manifeste_du_lot/9, executer/2]),
            exiger_predicat(PI)),
+    retractall(chemin_emprunte_),
+    retractall(pertes_a_publier_(_, _)),
+    % la sortie vient d'être renommée : les pertes sont publiées aussitôt
+    wrap_predicate(oedipamaas:manifeste_du_lot(_, _, _, _, _, _, _, _, _), lot_parallele, Manifeste,
+                   ( lot_parallele:exiger_chemin_parallele, lot_parallele:publier_les_pertes, Manifeste )),
+    wrap_predicate(oedipamaas:executer(_, _), lot_parallele, Executer,
+                   ( Executer, lot_parallele:exiger_lot_complet )),
     wrap_predicate(oedipamaas:parcourir(Ctx, Vs, Prep, Items, Pour, E0, E), lot_parallele, _,
                    lot_parallele:parcourir_en_parallele(N, Ctx, Vs, Prep, Items, Pour, E0, E)),
     wrap_predicate(oedipamaas:ecrire_et_compter(_, _, _, _), lot_parallele, _,
                    throw(error(lot_parallele(chemin_serie_atteint), _))).
+
+exiger_chemin_parallele :-
+    (   chemin_emprunte_ -> true ; throw(error(lot_parallele(chemin_parallele_non_emprunte), _)) ).
+
+exiger_lot_complet :-
+    exiger_chemin_parallele,
+    (   pertes_a_publier_(_, F) -> throw(error(lot_parallele(pertes_non_publiees(F)), _)) ; true ).
 
 exiger_predicat(Nom/A) :-
     functor(H, Nom, A),
@@ -140,9 +174,24 @@ parcourir_en_parallele(N, Ctx, Vs, Prep, Items, Pour, C0, C) :-
     (   strip_module(Pour, _, ecrire_et_compter(Out)) -> true
     ;   throw(error(lot_parallele(pour_inattendu(Pour)), _))
     ),
+    assertz(chemin_emprunte_),
     stream_property(Out, file_name(Partiel)),
+    (   atom_concat(Sortie, '.partiel', Partiel) -> true
+    ;   throw(error(lot_parallele(sortie_partielle_inattendue(Partiel)), _))
+    ),
     current_prolog_flag(pid, Pid),
     format(atom(Dossier), "~w.parties.~d", [Partiel, Pid]),
+    avec_les_signaux(Dossier, distribuer_le_lot(N, Ctx, Vs, Prep, Items, Out, Dossier, C0, C, Bilan)),
+    preparer_les_pertes(Items, Sortie),
+    Erreurs is C.erreurs - C0.erreurs,
+    json_write_dict(user_error, _{lot_parallele: _{fils: N, documents_lus: Bilan.lus, documents_ecrits: Bilan.ecrits,
+                                                   documents_en_erreur: Erreurs, documents_relances: Bilan.relances,
+                                                   documents_abandonnes: Bilan.abandonnes, fils_perdus: Bilan.pertes,
+                                                   fils_crees: Bilan.fils_crees}},
+                    [width(0)]),
+    nl(user_error), flush_output(user_error).
+
+distribuer_le_lot(N, Ctx, Vs, Prep, Items, Out, Dossier, C0, C, Bilan) :-
     make_directory(Dossier),
     % la mémoire copiée par fork : ce que le chargement a laissé à ramasser n'a pas à l'être une fois par fils
     garbage_collect, garbage_collect_clauses, garbage_collect_atoms, trim_stacks,
@@ -152,14 +201,68 @@ parcourir_en_parallele(N, Ctx, Vs, Prep, Items, Pour, C0, C) :-
                livrer_ligne(Out),
                identifiant_du_document,
                C0, C, Bilan),
-    delete_directory(Dossier),
-    Erreurs is C.erreurs - C0.erreurs,
-    json_write_dict(user_error, _{lot_parallele: _{fils: N, documents_lus: Bilan.lus, documents_ecrits: Bilan.ecrits,
-                                                   documents_en_erreur: Erreurs, documents_relances: Bilan.relances,
-                                                   documents_abandonnes: Bilan.abandonnes, fils_perdus: Bilan.pertes,
-                                                   fils_crees: Bilan.fils_crees}},
-                    [width(0)]),
-    nl(user_error), flush_output(user_error).
+    delete_directory(Dossier).
+
+% --- Les pertes du lot (SORTIE.pertes.json) -----------------------------------------------------------------------------
+%
+% Le fichier est écrit à côté, avant que la commande ne renomme la sortie (un disque plein arrête donc le lot sans la remplacer), et
+% celui d'un lancement précédent est alors supprimé ; il est renommé aussitôt après la sortie. Un SORTIE.pertes.json présent ne
+% décrit ainsi jamais une autre sortie de ce pilote.
+preparer_les_pertes(Items, Sortie) :-
+    atom_concat(Sortie, '.pertes.json', Final),
+    atom_concat(Final, '.partiel', Provisoire),
+    pertes_du_lot(Items, Pertes),
+    setup_call_cleanup(open(Provisoire, write, O, [encoding(utf8)]),
+                       ( json_write_dict(O, _{pertes: Pertes}, [width(80)]), nl(O) ),
+                       close(O)),
+    (   exists_file(Final) -> delete_file(Final) ; true ),
+    assertz(pertes_a_publier_(Provisoire, Final)).
+
+publier_les_pertes :-
+    (   retract(pertes_a_publier_(Provisoire, Final)) -> rename_file(Provisoire, Final)
+    ;   throw(error(lot_parallele(pertes_non_preparees), _))
+    ).
+
+% une entrée par perte, dans l'ordre des lignes de l'entrée puis des tentatives ; l'issue est celle du document
+pertes_du_lot(Items, Pertes) :-
+    findall(I-T-C, perte_(I, T, C), Ps0),
+    msort(Ps0, Ps),
+    maplist(perte_en_dict(Items), Ps, Pertes).
+
+perte_en_dict(Items, I-T-Cause, _{document: Id, ligne: N, cause: Cause, tentative: T, issue: Issue}) :-
+    nth1(I, Items, item(N, R)),
+    id_de_l_item(R, Id),
+    (   perte_(I, 2, _) -> Issue = "erreur_interne" ; Issue = "relance_reussie" ).
+
+id_de_l_item(ok(Doc), Doc.id).
+id_de_l_item(erreur(Id, _, _, _), Id).
+
+% --- Les signaux au pilote ----------------------------------------------------------------------------------------------
+%
+% Pendant la distribution seulement (hors d'elle il n'y a ni fils ni dossier). Le gestionnaire nettoie lui-même puis arrête le
+% processus : aucun « attrape-tout » du code appelé ne peut ainsi avaler le signal. S.partiel reste, comme pour toute interruption.
+signal_du_pilote(hup, 1).
+signal_du_pilote(int, 2).
+signal_du_pilote(term, 15).
+
+:- meta_predicate avec_les_signaux(+, 0).
+avec_les_signaux(Dossier, But) :-
+    setup_call_cleanup(
+        ( assertz(dossier_des_parties_(Dossier)),
+          findall(S-Ancien, ( signal_du_pilote(S, _), on_signal(S, Ancien, lot_parallele:interrompre_le_pilote) ), Anciens) ),
+        once(But),
+        ( forall(member(S-Ancien, Anciens), on_signal(S, _, Ancien)),
+          retractall(dossier_des_parties_(_)) )).
+
+interrompre_le_pilote(Signal) :-
+    signal_du_pilote(Signal, Numero),
+    format(user_error, "lot_parallele : signal ~w reçu : les fils sont arrêtés, le dossier des parties est supprimé, la sortie n'est pas remplacée~n",
+           [Signal]),
+    flush_output(user_error),
+    arreter_les_fils,
+    forall(( retract(dossier_des_parties_(D)), exists_directory(D) ), delete_directory_and_contents(D)),
+    Code is 128 + Numero,
+    halt(Code).
 
 % dans le fils : la ligne du document, exactement comme la commande, dans Fichier ; Delta est le compte de cette seule ligne
 coder_document(Ctx, Vs, Prep, Item, Fichier, Delta) :-
@@ -197,7 +300,7 @@ ligne_abandonnee(Ctx, Vs, erreur(Id, _, _, _), Msg, L) :-
     oedipamaas:ligne_en_erreur(Ctx, Vs, Id, erreur_interne, null, Msg, L).
 
 identifiant_du_document(item(N, R), Texte) :-
-    ( R = ok(Doc) -> Id = Doc.id ; R = erreur(Id, _, _, _) ),
+    id_de_l_item(R, Id),
     format(string(Texte), "~q (ligne ~d de l'entrée)", [Id, N]).
 
 % dans le pilote : la ligne d'un fils est recopiée par blocs, octet pour octet (le pilote ne la tient jamais en mémoire, quelle que
@@ -267,6 +370,7 @@ distribuer(Taches, N, Dossier, Coder, Abandonner, Livrer, Identifiant, E0, E, Bi
     length(Taches, M),
     T =.. [taches|Taches],
     Env = env(T, M, Dossier, Coder, Abandonner, Livrer, Identifiant),
+    retractall(perte_(_, _, _)),
     findall(I, between(1, M, I), File),
     empty_assoc(Vide),
     setup_call_cleanup(
@@ -301,20 +405,38 @@ creer_fils(Env, Autres, fils(Pid, CmdE, RepL, libre)) :-
 
 % le corps d'un fils : il ne revient JAMAIS dans le code du pilote. Il sort par exec(true) : ni les traitements de fin de Prolog
 % (qui supprimeraient les fichiers temporaires du pilote, hérités), ni les tampons hérités du pilote ne sont exécutés.
+% halt/1 dans un fils lève unwind(halt(_)), et l'arrêt complet (nettoyages hérités du pilote, fichiers temporaires) suivrait le
+% rattrapage : le fils le dit, puis sort lui aussi par exec(true), depuis le rattrapage même.
 % (la garde extérieure : même le compte rendu d'une exception qui échoue à son tour ne doit pas faire remonter dans le pilote)
 fils_au_travail(Env, Commandes, Reponses, AFermer) :-
-    catch(( catch(travail_du_fils(Env, Commandes, Reponses, AFermer), Ex, signaler_exception(Reponses, Ex)) -> true ; true ),
+    catch(( catch(travail_du_fils(Env, Commandes, Reponses, AFermer), Ex,
+                  ( signaler_exception(Reponses, Ex), quitter_le_fils )) -> true ; true ),
           _, true),
+    quitter_le_fils.
+
+quitter_le_fils :-
     catch(( flush_output(user_output), flush_output(user_error) ), _, true),      % ce que le fils a écrit (avertissements)
     catch(exec(true), _, true),
     halt(abort).
 
 travail_du_fils(Env, Commandes, Reponses, AFermer) :-
+    oublier_le_pilote,
     maplist([S]>>close(S, [force(true)]), AFermer),
     (   alarmes_operantes
     ->  boucle_du_fils(Env, Commandes, Reponses)
     ;   envoyer(Reponses, alarmes_inoperantes)
     ).
+
+% Le fils hérite de l'état du pilote et de ses gestionnaires de signaux : il les oublie avant tout travail. Sans quoi un halt/1 dans
+% un fils exécuterait le nettoyage hérité (arreter_les_fils/0) et tuerait les autres fils, et un signal reçu par un fils le ferait
+% agir en pilote au lieu de mourir.
+oublier_le_pilote :-
+    retractall(vivant_(_)),
+    retractall(perte_(_, _, _)),
+    retractall(dossier_des_parties_(_)),
+    retractall(chemin_emprunte_),
+    retractall(pertes_a_publier_(_, _)),
+    forall(signal_du_pilote(S, _), on_signal(S, _, default)).
 
 % library(time) lance un fil d'alarmes à la première alarme ; il n'est pas copié par fork : si le pilote en avait lancé un, aucune
 % alarme ne sonnerait dans le fils et le délai des documents serait sans effet, sans le dire
@@ -443,6 +565,7 @@ perdre(Env, Pid, I, Tentative, Cause, etat(Fils0, File, Faites0, Pertes0, S, E, 
            [Pid, Nom, Tentative, Cause, Suite]),
     flush_output(user_error),
     NPertes is B0.pertes + 1,
+    assertz(perte_(I, Tentative, Cause)),
     (   Tentative =:= 1
     ->  put_assoc(I, Pertes0, Cause, Pertes), Faites = Faites0,
         creer_fils(Env, Fils0, Neuf0), confier(Neuf0, I, 2, Neuf), Fils = [Neuf|Fils0],
@@ -471,6 +594,8 @@ cause_du_statut(signaled(Sig), Cause) :- !,
     ; format(string(Cause), "fils tué par le signal ~w", [Sig]) ).
 cause_du_statut(Statut, Cause) :- format(string(Cause), "fils arrêté : ~w", [Statut]).
 
+nom_du_signal(1, 'SIGHUP').
+nom_du_signal(2, 'SIGINT').
 nom_du_signal(4, 'SIGILL').
 nom_du_signal(6, 'SIGABRT').
 nom_du_signal(7, 'SIGBUS').
@@ -504,4 +629,6 @@ arreter_les_fils :-
 :- multifile prolog:error_message//1.
 prolog:error_message(lot_parallele(alarmes_inoperantes)) -->
     [ 'lot_parallele : les alarmes ne sonnent pas dans un fils (un fil d\'alarmes existait avant le fork) : le delai par document serait sans effet' ].
-prolog:error_message(lot_parallele(E)) --> [ 'lot_parallele : ~q'-[E] ].
+prolog:error_message(lot_parallele(chemin_parallele_non_emprunte)) -->
+    [ 'lot_parallele : chemin_parallele_non_emprunte : la commande n\'a pas confie ses documents a la distribution (commande remaniee ?) ; si une sortie a ete ecrite, elle l\'a ete en serie, sans le pilote' ].
+prolog:error_message(lot_parallele(E)) --> { E \== chemin_parallele_non_emprunte }, [ 'lot_parallele : ~q'-[E] ].
