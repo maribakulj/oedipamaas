@@ -55,7 +55,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
 | module | rôle |
 |---|---|
 | `pool.py` | ensemble commun, hybrides H1 à H3, pool et tirage, réemploi c5, textes annotés et plafond, feuilles, clé, rapport, manifeste |
-| `estimation_pool.py` | précision pondérée (Horvitz-Thompson par ratio) et justes estimés, par système, seuil de rang et langue |
+| `estimation_pool.py` | précision pondérée (Horvitz-Thompson par ratio) et justes estimés, par système, seuil de rang et langue ; intervalles selon le plan (bootstrap par texte) par famille |
 
 ## Lancer
 
@@ -64,6 +64,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
                     [--graine 20261220] [--reemploi PREC_DOSSIER JUGEMENTS [JUGEMENTS ...]] [--sel FICHIER]
     python3 estimation_pool.py --dossier DOSSIER --jugements F [F ...] --sortie RESULTATS.json
                     [--univers u_tout|u_k] [--seuils 10,50,200]
+                    [--famille PREFIXE]... [--repliques 10000] [--graine 20261220]
 
 `--sortie` doit être absent ou vide. Une entrée incohérente arrête l'outil (code 1, message sur la sortie d'erreur).
 
@@ -148,6 +149,46 @@ Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, 
 `lire_jugements`, `charger_execution`, `lire_sel`, `construire` (`pool.py`) ; `joindre`, `estimer`
 (`estimation_pool.py`, qui réexporte `lire_jugements`).
 
+## Intervalles selon le plan de tirage (protocole § 7.2 et § 7.3, version de la PR 103)
+
+La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés ne changent pas. Fonctions publiques :
+`intervalles`, `niveaux`, `multiplicites`, `strates_des_textes`, `clopper_pearson_inferieure`, `famille_n3`, `quantile`.
+
+- **Bootstrap par texte** : dans chaque strate du tirage des textes, on tire avec remise autant de textes annotés que la
+  strate en a, avec tous leurs couples jugés et leurs poids 1/π ; l'estimateur par ratio (strict et large) est recalculé
+  à chaque réplique. `pool.py` ne stratifie le tirage que par **langue** : c'est la seule strate (le genre et T-réel ne
+  sont pas enregistrés). Graine publique 20261220, 10 000 répliques ; la suite de chaque strate ne dépend que de la graine
+  et de la strate. Quantiles au rang le plus proche (percentile 5 et 95 ; 2,5 et 97,5 pour information).
+- **Effet de plan** = variance des répliques / (p(1 − p)/n), avec p l'estimation et n le nombre de couples jugés juste ou
+  fausse ; **taille effective** = n / effet de plan, non plafonnée à n.
+- **Cellules** : famille (préfixes `--famille`, sinon les familles N3 du pool : deux chiffres et une lettre ; les couples
+  d'une autre forme sont comptés dans `couples_sans_famille_N3`) × système (liste entière, `seuil` null ; plus chaque rang
+  de `--seuils`) ou vue O-c × langue, plus `globale` (pondérée par la fraction de tirage). Champs : `famille`, `systeme`,
+  `seuil`, `langue`, `textes_du_tirage`, `textes` (avec au moins un couple jugé juste ou fausse), `couples`,
+  `indecidables`, `langues_non_representees`, `stricte` et `large` {`estimation`, `borne_inferieure_95`,
+  `borne_superieure_95`, `bilaterale_95`, `effet_de_plan`, `taille_effective`, `degenere`, `repliques_sans_code`,
+  `clopper_pearson` {`justes`, `n`, `borne_inferieure_95`, `etiquette`}}, `niveau_B`, `raison_niveau_B`, `niveau_A`,
+  `raison_niveau_A`.
+- **Niveaux** : critère R1 seul, sur la précision stricte (B : borne ≥ 0,92 ; A : ≥ 0,95 ; taille effective ≥ 200).
+  Ce n'est pas la qualification d'une famille (R2 à R9, jeu indépendant, § 7.1). La ligne `globale` n'a jamais de niveau.
+- **Bootstrap dégénéré** (répliques toutes égales, par exemple aucune erreur observée) : ni borne, ni effet de plan, ni
+  niveau (`degenere` vrai) ; le § 4.3 interdit un intervalle de largeur nulle.
+- **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées.
+
+**Points à trancher, non choisis ici** (mesurés sur des données factices, un couple par texte) :
+
+1. Sur 200 codes indépendants, le percentile 5 du bootstrap est plus indulgent que les repères du § 7.2 : il passe B
+   jusqu'à **10** erreurs (repère et décision : 9) et A jusqu'à **6** erreurs (repère : 4).
+2. La taille effective d'un tirage indépendant de 200 codes vaut 200 au bruit de simulation près (de 1 à 2 %) : le seuil
+   « ≥ 200 » s'y joue sur ce bruit.
+3. Une famille sans aucune erreur observée (bootstrap dégénéré) n'obtient aucun niveau, alors qu'une famille avec
+   quelques erreurs peut l'obtenir.
+4. Une cellule où les textes ont tous à peu près la même proportion de justes a un effet de plan inférieur à 1, donc une
+   taille effective supérieure au nombre de codes.
+
+Non calculés : R2 (par genre), R3 (sûreté), R4 (traçabilité) ; l'intervalle du nombre absolu de justes (§ 7.4) ; la borne
+de Wilson par strate du § 4.3.
+
 ## Limite déclarée
 
 - **H2** : « absent de L1b » = hors des 200 rangs de L1b. Un code de O-tout dans ce cas est placé après ceux qui y sont,
@@ -186,7 +227,8 @@ Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, 
   Lot 8.
 - **Référence ouverte** et rappel (§ 3.3).
 - **T-réel** (§ 1.1) : seul T-c5 est lu.
-- Intervalles (bootstrap, lot 8), appariement « au même N » (§ 4.3), strates du tirage humain (§ 3.5 ; `cle.jsonl` donne
-  les systèmes d'origine), partition de réglage (§ 3.3).
+- Intervalles des courbes et des comparaisons du § 4.3 (lot 8 ; seuls les intervalles de précision du § 7.3 sont
+  calculés), appariement « au même N », strates du tirage humain (§ 3.5 ; `cle.jsonl` donne les systèmes d'origine),
+  partition de réglage (§ 3.3).
 - Le plafond vaut pour une exécution : une campagne qui suit le pilote passe `--reemploi` (le pilote et ses jugements)
   et un `--plafond` diminué des couples déjà annotés.
