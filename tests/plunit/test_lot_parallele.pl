@@ -6,7 +6,7 @@
       - la recopie d'une ligne de 100 Mo sous une pile de 32 Mo, et la fusion des comptes comparée à compter_ligne/4 ;
       - le pilote entier contre la commande, sur un lot de lignes refusées à l'entrée (ni base ni analyseur ne sont alors
         chargés) : mêmes lignes, même manifeste hors durées, mêmes refus d'usage.
-    Avec la base (OEDIPAMAAS_BASE, OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES ; OEDIPAMAAS_K facultatif) : série et parallèle sur
+    Avec la base (OEDIPAMAAS_BASE, qui doit avoir requetes_index.pl ; OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES ; OEDIPAMAAS_K facultatif) : série et parallèle sur
     quelques phrases, et un fils tué en plein codage ; sautés sinon, comme les autres tests de bout en bout. */
 :- use_module('../../oedipamaas/socle/lot_parallele').
 :- use_module(library(plunit)).
@@ -346,8 +346,10 @@ lignes_json(F, Ls) :-
 
 % --- avec la base --------------------------------------------------------------------------------------------------------
 
+% la base réelle : celle qui a l'index des requêtes (comme test_commande_04.pl)
 avec_base :-
-    getenv('OEDIPAMAAS_BASE', _), getenv('OEDIPAMAAS_UDPIPE', _), getenv('OEDIPAMAAS_MODELES', _).
+    getenv('OEDIPAMAAS_BASE', B), directory_file_path(B, 'requetes_index.pl', S), exists_file(S),
+    getenv('OEDIPAMAAS_UDPIPE', _), getenv('OEDIPAMAAS_MODELES', _).
 
 entree_phrases(F) :-
     tmp_file(entree, F),
