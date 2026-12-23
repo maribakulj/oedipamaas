@@ -870,104 +870,108 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. PR-1 : le passif réduit des libellés anglais (22 et 23/12)
 
-Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.7 (SHA-256 a6675d7a…9f61aa : v0.1, puis les adjudications des § 3 bis, 3 ter, 3 quater, 3 quinquies, 3 sexies et 3 septies ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). La v0.3 n'a pas passé sa qualification (51 lectures justes sur 60, borne de Wilson 0,739, conservée) : les règles de la v0.4 et de la v0.5 corrigent les causes observées. La requalification de la v0.5 atteint les critères 1 (60 lectures justes sur 60, borne 0,940) et 2, pas le critère 3 (« Iris fetched in the likeness of Laodice » donnait un lieu) : la v0.6 complète la liste des locutions de forme. La revue ciblée de la v0.6 a montré que des lignes de `definitions_index` passaient à `compilee` par le seul sujet hérité d'un verbe coordonné, dont des définitions niées
-lues à l'affirmative (« not meant or mentioned above ») : la v0.7 (§ 3 septies) rend le sujet hérité prudent et refuse l'héritage sous une négation. Contrairement aux corrections
-précédentes, celle-ci **change la lecture** (elle remplace un rôle par un autre) : c'est une correction de validité d'une lecture inversée.
+Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.8 (SHA-256 c614952c…, § 3 octies ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). La v0.8 remplace les listes de cas des versions antérieures par des principes (consigne de la propriétaire, 23/12). L'historique des versions v0.1 à v0.7 (qualifications de la v0.3, de la v0.5 et de la v0.6, revue de la v0.6) est dans la spécification et dans `docs/mesures/PASSIF_REDUIT_2312.md` ; ses mesures sont conservées. Contrairement aux corrections précédentes, celle-ci **change la lecture** (elle remplace un rôle par un autre) : c'est une correction de validité d'une lecture inversée. La v0.8 n'est pas encore requalifiée.
 
 ### 13.1 Le constat
 
 Les libellés Iconclass anglais suivent la convention des titres : l'actif est au présent (« Jesse brings his sons »), le passif est un participe passé sans auxiliaire (« Samuel suckled by
 Hannah »). L'analyseur étiquette souvent ce participe comme un passé fini : le lecteur le lisait à l'actif (Samuel allaite) et le complément « by » n'avait pas de rôle.
 
-### 13.2 Le signal : une définition, non un texte
+### 13.2 Les principes, et les conventions de l'adaptateur Iconclass
 
-Le genre passé au lecteur est `description` pour les textes comme pour les libellés : aucun signal propre n'existait. Ajout : l'option `libelle_iconclass` de `interpretation:interpreter/7`,
-passée par les seuls lecteurs de définitions (`requetes_iconclass:graphe/5`, `definitions:conditions/7` des scènes, et `outils/bancs/adaptateur_scene.pl`, qui compile les définitions des
-bancs comme un libellé de scène). Aucun chemin de lecture des textes ne la passe ; sans elle le lecteur est celui d'avant. La règle exige en outre la langue `en`.
+Chaque règle de PR-1 est un cas d'un principe de langue ou de logique ; aucune liste de mots pleins n'est dans le code.
+
+- **P1, lectures multiples et supervaluation** : on n'affirme que ce qui vaut dans toutes les lectures ; sinon on s'abstient, avec une raison nommée.
+- **P2, distributivité (ellipse)** : un verbe coordonné sans sujet partage celui de son gouverneur.
+- **P4, types et restrictions de sélection** : un rôle ne se donne qu'à un nom que ses types permettent ; les types sont les fichiers lexicographiques de WordNet, déjà dans la base.
+- **Rôles** : un instrument présuppose un agent.
+
+**Conventions de l'adaptateur Iconclass.** Ce ne sont pas des règles de la langue ; elles valent pour la seule lecture des définitions.
+
+1. **Voix.** Un libellé est écrit comme un titre : l'actif au présent. Un participe passé sans auxiliaire n'y est donc pas lu comme un actif au passé (lecture que la langue permet).
+2. **Notation citée.** Une notation citée dans un libellé (« 31 A 25 1 ») est une mention, non un objet : elle ne reçoit aucun rôle.
+
+Le signal de la définition : le genre passé au lecteur est `description` pour les textes comme pour les libellés. L'option `libelle_iconclass` de `interpretation:interpreter/7` est passée par les seuls
+lecteurs de définitions (`requetes_iconclass:graphe/5`, `definitions:conditions/7` des scènes, `outils/bancs/adaptateur_scene.pl`) ; aucun chemin de lecture des textes ne la passe. Les règles exigent en
+outre la langue `en`.
+
+Les catégories fermées qui restent dans le code de PR-1 sont des catégories grammaticales ou des types de WordNet, non des mots pleins : les types d'un agent (`type_agentif/1`), d'un lieu (`type_de_lieu/1`,
+`type_sans_lieu/1`), les relations et traits d'Universal Dependencies, les pronoms relatifs (who, which, that), les prépositions « by », « in », « with », « of » et la négation « not », « never ».
 
 ### 13.3 La règle
 
 Un verbe V (étiquette VERB) d'une définition anglaise est un passif réduit si : (1) `Tense=Past` avec `VerbForm=Fin` ou `Part` ; (2) aucun enfant `aux`, `aux:pass` ni `cop` ; (3) relation
-`root`, `conj` d'un verbe qui satisfait la règle, `parataxis` ou `acl` (hors `acl:relcl`) ; (4) aucun sujet pronom relatif (who, which, that ; ou `PronType=Rel`) et ni V ni un ancêtre dans
-une relative (`acl:relcl`, `advcl:relcl`).
+`root`, `conj` d'un verbe qui satisfait la règle, `parataxis` ou `acl` (hors `acl:relcl`) ; (4) aucun sujet pronom relatif et ni V ni un ancêtre dans une relative (`acl:relcl`, `advcl:relcl`).
 
 Lecture : le `nsubj` est patient ; un `obl` introduit par « by » est agent (la règle entre dans `passif/2`) ; les autres compléments gardent leur lecture.
 
-- **Objet direct, sujet et « by »** (« David anointed king by the elders ») : passif avec attribut. Le sujet est patient, « by » est agent, l'objet est un
-  attribut résultatif que le lecteur ne sait pas écrire : il ne reçoit **aucun rôle** ; raison `passif_reduit_avec_attribut(Lemme)`, jamais `compilee`.
-- **Objet direct et sujet sans « by »** (« St. Nicholas consecrated bishop » comme « a sower sowed good seeds ») : la voix est **indécidable**. Ni le sujet ni
-  l'objet ne reçoivent de rôle de V (ni le nom de tête d'un `acl`) : ni la lecture active ni la passive ne sont affirmées. L'événement reste, les autres
-  compléments gardent leur lecture. Raison `passif_reduit_voix_indeterminee(Lemme)`, jamais `compilee`.
-- **Verbe coordonné** : un `conj` sans `nsubj` propre prend pour sujet celui du verbe qui le gouverne, quand ce verbe satisfait la règle (à travers une
-  chaîne de `conj`) : « Samuel mocked and crowned king » est indécidable pour « crowned ». Ce sujet hérité décide du cas et reçoit le rôle qu'un sujet
-  propre recevrait : patient d'un passif réduit (avec ou sans attribut, « Samuel fed and suckled by Hannah »), aucun rôle quand la voix est
-  indécidable. C'est un rôle **ajouté** par rapport à la lecture d'avant la PR. Le nom de tête d'un `acl` gouverneur n'est pas un `nsubj` : il n'est pas
-  hérité. La v0.7 encadre ce rôle (les deux puces suivantes).
-- **Sujet hérité prudent (v0.7, § 3 septies).** Tout événement qui reçoit un rôle du sujet hérité donne la raison `passif_reduit_sujet_herite(Lemme)`, qui
-  rend la ligne `partielle`, dans `requetes_index` comme dans `definitions_index`, que l'événement ait ou non d'autres participants (« Andrew imprisoned
-  and maltreated by cannibals » reste `partielle` bien que « by » y donne un agent). La spécification dit « ne peut pas, à lui seul, faire passer une
-  ligne à `compilee` » : la raison est émise dès que le rôle hérité est donné, sans calculer le statut qu'aurait la ligne sans lui (garde, connexité du
-  graphe et divergence des langues peuvent chacune le faire dépendre du rôle hérité). En voix indécidable, aucun rôle n'est hérité : pas de raison.
-- **Pas d'héritage sous une négation (v0.7).** Le verbe coordonné ne reçoit aucun rôle du sujet hérité si un mot de la coordination (le verbe de tête,
-  ses conjoints à travers la chaîne, leurs `cc`) a un dépendant `advmod` « not » ou « never » (ou `Polarity=Neg`). Aucune raison propre : le rôle n'est
-  pas donné, et les autres compléments du verbe gardent leur lecture. Le **cas** du verbe (passif, attribut, voix indécidable) se décide comme avant :
-  sinon un objet redeviendrait patient, ce qui ajouterait un rôle.
-- **Objet direct sans sujet** (« crucified Christ », « branded person ») : participe antéposé ou épithète, l'objet est bien le patient (spécification,
-  § 3 bis). La règle ne touche pas le verbe : lecture d'avant, « by » compris, et aucune raison, que les conditions soient établies ou non. « Sujet »
-  s'entend d'un enfant `nsubj` du verbe (sous-relations comprises) ou, pour un `conj`, du sujet hérité.
-- **Condition non établie** : `Tense=Past` sans `VerbForm`, relation `dep`, `orphan` ou `reparandum`, tête absente de la phrase : la lecture est celle d'avant et la raison
-  `passif_reduit_indetermine(Lemme)` est émise. Une condition établie fausse l'emporte sur une condition non établie.
+**Voix (convention 1, puis P1).** La convention exclut l'actif au passé ; là où deux lectures restent, on s'abstient.
+
+- **Forme syncrétique** (`forme_syncretique/1`) : la forme est aussi la forme de base d'un verbe de WordNet de même lemme (« set », « put », « come ») ; elle peut être un présent. La règle ne touche
+  V que s'il garde un agent « by », sinon la lecture est celle d'avant, sans raison. « beloved » n'est la forme de base d'aucun verbe : il n'est pas syncrétique. Aucune exception écrite. La
+  condition porte sur le verbe lu, non sur le gouverneur d'un `conj`.
+- **Objet direct, sujet et agent « by »** (« David anointed king by priests ») : passif avec attribut ; le sujet est patient, « by » agent, l'objet, attribut résultatif que le lecteur ne sait pas
+  écrire, ne reçoit **aucun rôle** ; raison `passif_reduit_avec_attribut(Lemme)`, jamais `compilee`.
+- **Objet direct et sujet sans agent « by »** (« St. Nicholas consecrated bishop » comme « a sower sowed good seeds ») : la voix est indécidable ; ni le sujet ni l'objet ne reçoivent de rôle de V
+  (ni le nom de tête d'un `acl`). L'événement reste, les autres compléments gardent leur lecture. Raison `passif_reduit_voix_indeterminee(Lemme)`, jamais `compilee`.
+- **Objet direct sans sujet** (« crucified Christ », « branded person ») : participe antéposé ou épithète, l'objet est bien le patient ; la règle ne touche pas le verbe, sans raison.
+- **Condition non établie** (`Tense=Past` sans `VerbForm`, relation `dep`, `orphan` ou `reparandum`, tête absente) : lecture d'avant et raison `passif_reduit_indetermine(Lemme)`. Une condition
+  établie fausse l'emporte.
+
+**Agent en « by » (P4 et P1).** Un complément en « by » n'est lu comme agent que si sa tête peut être un agent (`peut_etre_agent/1`) : un nom propre (`PROPN`), ou un nom commun (`NOUN`) que
+WordNet connaît et dont **tous** les sens sont `noun.person`, `noun.animal` ou `noun.group`. Les sens sont ceux du lemme, tel quel et en minuscules. Sinon (un nom à un sens d'un autre type, un
+nom inconnu, un pronom, un adjectif), aucun agent : raison `by_non_agentif(Lemme)`, et le verbe est traité comme sans « by ». Cela s'applique aussi à un « by » que l'analyseur avait lu `obl:agent`.
+
+**Lieu en « in » (P4).** Sur les verbes touchés par la règle, voix indéterminée comprise, « in » ne donne un lieu que si sa tête est un nom (`NOUN` ou `PROPN`) qui a au moins un sens
+`noun.location`, `noun.object`, `noun.artifact`, `noun.body`, `noun.plant` ou `noun.substance`, et aucun sens `noun.shape` ni `noun.attribute` (`peut_etre_un_lieu/1`). Sinon, raison
+`oblique_non_lu(Lemme, in)`.
+
+**Instrument en « with » (rôles).** « with » ne donne pas d'instrument à un verbe touché qui n'a pas d'agent affirmé : raison `oblique_non_lu(Lemme, with)`. La notation citée (convention 2) donne
+la même raison avec sa préposition.
+
+**Patient ambigu (P1).** Une tête patient `NOUN` avec un `nmod` `NOUN` introduit par « of » (« miracle of the rod changed ») : le patient peut être l'un ou l'autre nom, aucun n'est affirmé ; raison
+`passif_reduit_patient_ambigu(Lemme)`, y compris pour un participe épithète.
+
+**Sujet hérité (P2, P1).** Un `conj` sans `nsubj` propre prend pour sujet celui du verbe qui le gouverne, quand ce verbe satisfait la règle (à travers une chaîne de `conj`) ; ce sujet décide du cas
+et reçoit le rôle qu'un sujet propre recevrait. Tout événement qui reçoit un rôle du sujet hérité donne la raison `passif_reduit_sujet_herite(Lemme)`, qui rend la ligne `partielle`. Sous une
+négation de la coordination (`advmod` « not », « never » ou `Polarity=Neg` sur un de ses mots), dont la portée n'est pas lue, le conjoint n'hérite pas ; le cas du verbe se décide comme avant. Le
+nom de tête d'un `acl` gouverneur n'est pas hérité.
 
 `Lemme` est le lemme du verbe tel que le lecteur le lit (après la correction S2 de l'analyse).
 
-### 13.3 bis Les règles ajoutées (v0.4, v0.5 et v0.6)
-
-Toutes valent pour les seules définitions anglaises, comme la règle elle-même.
-
-- **R1, forme ambiguë (v0.5, remplace la « transitivité attestée » de la v0.4).** Une forme identique à son lemme (« set », « put », « come », « cast ») peut être un présent : la règle ne touche le verbe que s'il garde un agent « by » après R2. Sinon la lecture est celle d'avant, sans raison. Un lemme qui finit en « ed » (« beloved ») n'est pas ambigu (à la lettre : « wed », « shed » ou « bleed » n'ont donc pas la réserve). La règle porte sur le verbe lu, non sur le gouverneur d'un `conj`, et ne dépend pas de la base.
-- **R2, « by » de manière, de moyen ou de temps (v0.5).** Un `obl` en « by » dont la tête n'a ni déterminant ni possessif (`nmod:poss`) et a pour lemme un mot de la liste fermée `mot_de_maniere/1` (night, day, daylight, moonlight, torchlight, candlelight, land, sea, water, boat, ship, foot, horse, lot, chance, force, hand, name, nature, birth, accident, mistake, heart) n'est pas un agent : ni rôle, ni voix (« David anointed king by force » est indécidable). Raison `by_non_agentif(Lemme)`, émise pour tout verbe touché par la règle. La liste ne s'étend que par une nouvelle version de la spécification.
-- **R3, patient ambigu.** Une tête patient étiquetée `NOUN` avec un `nmod` `NOUN` introduit par « of » (« miracle of the rod changed ») : aucun patient affirmé, l'agent reste. Raison `passif_reduit_patient_ambigu(Lemme)`, y compris pour un participe épithète (`acl`), dont la propriété n'est pas touchée.
-- **R4, titre en tête.** Quand le sujet (patient, nom complété par un `acl` compris) ou l'agent lu par la règle est « st », « st. », « saint » ou « s. » (ou « s » suivi de son point) et qu'un nom propre le suit immédiatement (`flat`, `appos`, `compound`, `nmod` sans préposition ; un point peut les séparer), les deux forment une seule entité désignée par le nom seul (`entites/2`, `titres_remplaces/2`). « the saint of Siena » n'est pas touché.
-- **Rôles obliques**, sur les verbes touchés par la règle, voix indéterminée comprise : les **locutions de forme** (v0.6 ; liste fermée `nom_de_forme/1`, fixée sur la langue) « in the shape of », « in the form of », « in the guise of », « in the likeness of », « in the semblance of », « in the appearance of » et « in the disguise of » ne donnent pas de lieu (« in the presence of » n'y entre pas : localisation non physique admise, le lieu reste) ; un oblique dont la tête est une lettre majuscule ou un nombre, dans une suite contiguë qui mêle les deux (« 31 A 25 1 »), ne reçoit aucun rôle ; « with » ne donne pas d'instrument à un verbe sans agent affirmé. Raison `oblique_non_lu(Lemme, Preposition)`, émise pour tout oblique de ces formes d'un verbe qui est un événement, qu'il ait ou non une entité.
+Ce que la v0.8 retire : la liste des 23 noms de manière (R2), la liste des titres et la substitution du nom au titre (R4), la liste des sept locutions de forme, et l'exception « -ed » à la
+condition « forme égale au lemme ». Un titre reste la tête de l'entité, comme partout dans le lecteur.
 
 ### 13.4 Les raisons et le statut
 
-`interpretation:raisons_passif_reduit/3` donne les raisons de chaque partie lue (scène et classe : la partie propre entière, segments écartés compris ; parties de gabarit des aspects) ; les raisons de R2, R3, des obliques et du sujet hérité suivent les mêmes voies. Elles ne passent pas par la décision de statut de `compiler/3`
-(sinon les détecteurs C6, C7, C10, C11 et les raisons de C1, C2 et C5 seraient écartés) : elles s'ajoutent après, à toute compilation qui a une requête ; une `compilee` devient `partielle`,
-les autres statuts restent (`requetes_iconclass:avec_lecture/6`). Même règle pour `definitions_index.pl` (`compilation:statut_avec_lecture/4`, appelée par `compiler_definitions.pl` pour les
-scènes).
+`interpretation:raisons_passif_reduit/3` donne les raisons de chaque partie lue (scène et classe : la partie propre entière, segments écartés compris ; parties de gabarit des aspects). Elles ne passent
+pas par la décision de statut de `compiler/3` (sinon les détecteurs C6, C7, C10, C11 et les raisons de C1, C2 et C5 seraient écartés) : elles s'ajoutent après, à toute compilation qui a une requête ;
+une `compilee` devient `partielle`, les autres statuts restent (`requetes_iconclass:avec_lecture/6`). Même règle pour `definitions_index.pl` (`compilation:statut_avec_lecture/4`, appelée par
+`compiler_definitions.pl` pour les scènes).
 
 ### 13.5 Ce que la règle ne fait pas
 
-L'attribut résultatif n'est pas représenté (décision à formuler). Le cas ditransitif avec « by » (« given the keys by Christ » : le sujet, lu patient, est le
-destinataire) reste une limite déclarée ; la compilation est `partielle`. La règle ne sait pas distinguer un participe passif d'un passé actif d'un verbe intransitif écrit sans auxiliaire
-quand sa forme diffère du lemme (« Christ ascended into heaven » : le sujet serait lu patient) ni d'une erreur d'étiquetage ; la qualification sur échantillon (spécification, § 5) la juge.
-Elle ne touche pas aux relations `advcl`, `xcomp`, `amod`, `ccomp`, ni à un participe dont l'attribut est analysé en `xcomp` et non en `obj`. Les tests d'implémentation sont
-`tests/plunit/test_passif_reduit_impl.pl`.
+L'attribut résultatif n'est pas représenté (décision à formuler). Le cas ditransitif avec « by » (« given the keys by Christ » : le sujet, lu patient, est le destinataire) reste une limite déclarée ;
+la compilation est `partielle`. La règle ne sait pas distinguer un participe passif d'un passé actif d'un verbe intransitif écrit sans auxiliaire quand la forme n'est pas syncrétique (« Christ
+ascended into heaven » : le sujet serait lu patient) ni d'une erreur d'étiquetage ; la qualification sur échantillon la juge. Elle ne touche pas aux relations `advcl`, `xcomp`, `amod`, `ccomp`, ni à
+un participe dont l'attribut est analysé en `xcomp` et non en `obj`. Les tests d'implémentation sont `tests/plunit/test_passif_reduit_impl.pl`.
 
 ### 13.6 Lignes françaises dont le statut change (C9), admises
 
 La raison C9 (`divergence_des_langues`) compare les deux langues : une ligne française peut changer de statut parce que sa jumelle anglaise est lue
 autrement. Adjudication écrite (spécification, § 3 septies) : un statut français qui change par `divergence_des_langues` seulement, la requête
-française restant identique, est admis ; chaque cas est listé ici.
+française restant identique, est admis ; chaque cas est listé ici. Contre main, avec la v0.8 (requêtes françaises toutes identiques) :
 
-| notation (français) | statut | cause, sur la ligne anglaise |
-|---|---|---|
-| `25H23112` | `compilee` -> `partielle` | R2 : « wave caused by ship » n'a plus d'agent ni d'événement ; `divergence_des_langues` apparaît |
-| `11H(LEONARD)32` | `partielle` -> `compilee` | R4 : « St. Leonard » est lu comme le seul nom et rejoint le français ; `divergence_des_langues` est retirée |
+| statut (français) | notations |
+|---|---|
+| `partielle` -> `compilee` (2) | `11H(LEONARD)32`, `94A321` |
+| `compilee` -> `partielle` (17) | `11G42`, `11P116`, `13A342`, `23F`, `23L1`, `23L2`, `23L3`, `23L4`, `25H23112`, `31D21`, `41B123`, `43C7852`, `45B313`, `47D3`, `47D63`, `47D692`, `71E526` |
 
-### 13.7 Limites connues des règles ajoutées
+### 13.7 Ce que les principes coûtent, et limites
 
-- **R2 retire de vrais agents.** « wave caused by ship » et « machine driven by water » perdent leur agent : « ship » et « water » sont dans la liste
-  fermée, qui reste inchangée. La perte est prudente : la raison `by_non_agentif` est émise et la ligne est `partielle`. Le participe épithète, sans
-  agent, redevient une propriété : l'événement disparaît. R2 s'applique aussi à un « by » que l'analyseur avait déjà lu comme agent (`obl:agent`,
-  `Voice=Pass`) : adjudication de la v0.7 (§ 3 septies), inchangée.
-- **Portée de la négation sur les conjoints.** La négation d'un verbe n'est pas distribuée sur ses conjoints : « not meant or mentioned above » garde
-  une polarité positive sur « mention ». C'est un défaut antérieur à PR-1. La v0.7 ne le corrige pas : elle empêche seulement le conjoint de recevoir le
-  sujet hérité. Sans participant, il reste gardé par `evenement_sans_participant` dans `definitions_index` ; s'il a un participant propre (un agent
-  « by », un lieu), rien ne signale la négation. Seuls les `advmod` « not », « never » et `Polarity=Neg` sont reconnus (pas « nor », « neither », « no
-  longer »).
-- **R4 sans raison.** Un titre qui cède la place au nom propre est une correction de tête, non un rôle retiré : aucune raison n'est émise, et l'entité
-  titre (ou le type « st », « saint ») disparaît.
-- **Locutions de forme.** Seuls les sept noms de la liste sont reconnus, introduits par « in » et suivis d'un « of » ; toute autre tournure de même
-  sens (« as a swan », « under the form of ») garde la lecture des compléments.
+- **Supervaluation sur les sens.** Un seul sens non agentif suffit pour ne rien affirmer : « by a man » (un sens de pièce de jeu), « by a king », « by a mother », « by a devil », « by a bishop » ne donnent pas d'agent, avec la raison `by_non_agentif`. La perte est prudente.
+- **Fichier `noun.Tops`.** La règle retient les trois fichiers nommés par la spécification : les noms de tête de hiérarchie (« animal », sens unique dans `noun.Tops`) ne sont donc pas des agents. Point remonté.
+- **Participe épithète sans agent.** La règle du lecteur antérieure à PR-1 fait d'un participe en `acl` sans objet ni complément d'agent une propriété : quand « by » n'est pas lu comme agent, l'événement disparaît avec son patient, et pas seulement l'agent (« measures taken by a council » si « council » est inconnu). Contre la lecture de main, des lectures passives justes sont perdues ; la raison rend la ligne `partielle`.
+- **Titres.** La v0.8 retire la substitution du nom au titre : « St. Denis », où le point est un jeton à part, donne un rôle à l'entité « st » sans nom, le nom restant une autre entité (convention générale du lecteur).
+- **Portée de la négation sur les conjoints.** La négation d'un verbe n'est pas distribuée sur ses conjoints : « not meant or mentioned above » garde une polarité positive sur « mention ». C'est un défaut antérieur à PR-1. Le sujet hérité est seulement refusé au conjoint. Seuls les `advmod` « not », « never » et `Polarity=Neg` sont reconnus (pas « nor », « neither », « no longer »).
+- **WordNet restreint de la CI.** Les règles lisent les types des noms : un extrait de WordNet qui n'a pas un nom (« council », « pantheon ») le traite comme inconnu (ni agent ni lieu), à la différence de la base complète.
