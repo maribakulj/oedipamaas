@@ -1,0 +1,99 @@
+{
+ "commande": "python3 -I -B /home/user/donnees/campagnes_2012/c5_suivante/precision_e11/scripts/tirer_precision_e11.py",
+ "commande_allocation": "python3 -I -B /home/user/donnees/campagnes_2012/c5_suivante/mesure_v2/scripts/allouer_echantillon.py --effectifs /home/user/donnees/campagnes_2012/c5_suivante/precision_e11/effectifs.json --resultats /home/user/donnees/campagnes_2012/c5_suivante/mesure_v2/resultats_v2.json --sortie /home/user/donnees/campagnes_2012/c5_suivante/precision_e11/allocation.json --table /home/user/donnees/campagnes_2012/c5_suivante/precision_e11/allocation.md --objectif-fr 0.05 --objectif-en 0.05 --processus 4",
+ "ecarts_au_format_du_19_12": {
+  "libelle_iconclass_absent": {
+   "par_langue": {
+    "en": {
+     "champs_portant_la_mention": {
+      "en": 0,
+      "fr": 0
+     },
+     "elements_portant_une_mention": 0
+    },
+    "fr": {
+     "champs_portant_la_mention": {
+      "en": 0,
+      "fr": 2
+     },
+     "elements_portant_une_mention": 1
+    }
+   },
+   "regle": "libellé absent d'Iconclass dans la langue d'un champ : le champ porte la mention de cette langue (« (pas de libellé français dans Iconclass) » ; « (no English label in Iconclass) ») ; clés et types inchangés, aucune autre langue recopiée, aucun couple écarté"
+  }
+ },
+ "entrees_sha256": {
+  "/home/user/donnees/campagnes_1912/c5_ablations/echantillon/SHA256SUMS": "bf953510c0f66ef754062eeb9f0d4e159480ca4e28677e4c6ce2beff20da7b12",
+  "/home/user/donnees/campagnes_1912/c5_ablations/echantillon/population.jsonl": "f2ec798c5895d6827ca82c551b9aa80fc01e62f3abbd4308da4d7c9509e91b34",
+  "/home/user/donnees/campagnes_1912/c5_ablations/echantillon/tirage.json": "a58ec2ed161a1aad9d608fc267e5a77a9fd990825414f9e7d145b9f391675309",
+  "/home/user/donnees/campagnes_1912/c5_ablations/etats/textes/textes.json": "0c325fc58ab7a8f3bce791872969c3a840f09a27a395df6e6004675b34e4ee18",
+  "/home/user/donnees/campagnes_1912/c5_ablations/feuilles/en.json": "d33540f2adea505dc6d892141e0727e40877744a71825d1568a1e032872fd927",
+  "/home/user/donnees/campagnes_1912/c5_ablations/feuilles/en.md": "e6042f208eb40313da4ad2e8f82f2913ad6fa7269c1d04a3c2c6a05c57281b50",
+  "/home/user/donnees/campagnes_1912/c5_ablations/feuilles/fr.json": "b1184e5f95f16b3b256d0dc1a53d08188b3da48c2fcb8788f3541ce3f96a507f",
+  "/home/user/donnees/campagnes_1912/c5_ablations/feuilles/fr.md": "52fe67869df57f744faaa958e2209a021f388c2f65b4bab195a48a433977d35f",
+  "/home/user/donnees/campagnes_1912/c5_ablations/scripts/03_arbre_parents.pl": "088e035fcb169a54375f4b39d45018744c834b3cd163a6b5fc585221816b72fa",
+  "/home/user/donnees/campagnes_1912/c5_ablations/scripts/04_feuilles.py": "46c1bb17585241e4f3a73f92ee2b7dbf09e34fdd190d75632ed969ea59d08582",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/SHA256SUMS": "bf4da18736ad349e116bb4f6b6061a7a50c0fdf0259284eeeff2a81ec7b85683",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/base/iconclass.pl": "a644bc56ca15c0af3fed3a3bf8decc139c20ce8aba750947818fe69451debc1c",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/comparaison/resultats.json": "5866ff2355ebef6a878d406e654a1dd2da47cb24ce765c0199743173b7b4ea74",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/comparaison/textes_passe1_commande.jsonl": "e4bea655bbd884f06fde81d8d425e5b53d6f523fb53ae67e8e8bc2eec399370d",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/comparaison/textes_passe2_commande.jsonl": "5191f42e1d0d2d876e254573feebca80fa3c248daa128caa03e7c05107076004",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/entrees/commande_P-comp.jsonl": "d8b8dd75f282cf6eca32494f50d5a1aa88830fd82d503fe49601efc25a29713c",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe1/commande/P-comp/lot_00/sortie.jsonl": "47113bb78377f117a4b2c08d938a21809291a21cb150e7afe4254c1944ff7658",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe1/commande/P-comp/lot_01/sortie.jsonl": "93fd98e28bbfd3a39047df807e7661cc3ec92e6f8dcb9d1e40a433c2a5da9887",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe1/commande/P-comp/lot_02/sortie.jsonl": "b4b4ef63b13ffb8ad76b95fe6e66f8a01ceff6913bdf3d8730d9c86b9abf2fb9",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe1/commande/P-comp/lot_03/sortie.jsonl": "aa823f90f3df6c8f145ccee7b0dc4aed91455f67dca2ab15740912e1a873b2b7",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe1/commande/P-comp/lot_04/sortie.jsonl": "f04dd9479cb313b336222eb60156ef0aef36f92ec863109d133d9384c6610fd1",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe1/commande/P-comp/lot_05/sortie.jsonl": "aae99e51951fe1c6ea543847d463e99c5ae7e718e04d55240192c4646341976a",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe1/commande/P-comp/lot_06/sortie.jsonl": "55b860e06ebabb0968c4f77dff7d739176fc1128469a2c0cf5f08953f61bc540",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe1/commande/P-comp/lot_07/sortie.jsonl": "d04e50accb88d64a76060de0a096e6ecb3b9efe2837341dfadc32296b1c627d4",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_00/sortie.jsonl": "8ba033b1f1162344664aad272737a5e1e81c402d561fa5549159b430eff62596",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_01/sortie.jsonl": "62a19a9cb62e89ffb13d8fd9163c6cf16a5be10bee4866875332bd7db7a223b4",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_02/sortie.jsonl": "5d82f65eea1d7f2574a28c410ca87bd3a97b0a2c7e72c45bf4543e20a2d7c595",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_03/sortie.jsonl": "d876cef0890301d16d8be21a73921569583b41ebd27ec45327d6cfaee637b276",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_04/sortie.jsonl": "e7d19057e2bc74e949a47067f237458d5720117431b9729d19a73273df41d460",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_05/sortie.jsonl": "5f1c3b7cc77d2a7d7ae590e429947b36d4db05b69b2e62a4bf645e496efaaa04",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_06/sortie.jsonl": "9ae06f0d2566e2f6678addd03957d4f97d42b2304900a4abb0f0d005ad18763a",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_07/sortie.jsonl": "57d9b1b2007e8b65362aff74b30bfec8fd6d6fd6055cded232c954cc947a2c1d",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_08/sortie.jsonl": "bff8653c349db0131247b1028f23a64ee2dd058ff95cea0bf5f56ec7f62cb5cd",
+  "/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/passe2/commande/P-comp/lot_09/sortie.jsonl": "524f176302dcfd7a6d2ec5fc4c7553466172b4fd9e653b9a9bbfc878e0dd00d2",
+  "/home/user/donnees/campagnes_2012/c5_suivante/mesure_v2/resultats_v2.json": "96bb39a64f5a71ff24b0cf283e05ced8a24916416d593ae4d7ef8afe4e4406d7",
+  "/home/user/donnees/campagnes_2012/c5_suivante/mesure_v2/scripts/allouer_echantillon.py": "a911113183491dd09617838cb844f5bffc9fa288724ca4d28641ee75114db1ec",
+  "/home/user/donnees/campagnes_2012/c5_suivante/mesure_v2/scripts/mesurer_v2.py": "9360eeb7df217f19e8dd00d9319f726f76814e618d95d3cb393943c8a8b52aee",
+  "/home/user/wt/E11/oedipamaas/socle/arbre.pl": "81eddfdc3d4bde4c3cdf1af3f8cbf390c99f5e0b114ddd09ac5e40baf608e92b",
+  "/home/user/wt/E11/oedipamaas/socle/notation.pl": "d78692d39fd52b60fd49406ba6b118cfb813f6eb5870700401c587f0765f8d36"
+ },
+ "graine": 20261223,
+ "graine_des_simulations_d_allocation": 20261219,
+ "graine_identifiants": "20261223:ids",
+ "graines_ordre_des_feuilles": {
+  "A/en": "20261223:ordre:A:en",
+  "A/fr": "20261223:ordre:A:fr",
+  "B/en": "20261223:ordre:B:en",
+  "B/fr": "20261223:ordre:B:fr"
+ },
+ "python": "3.13.18",
+ "script_sha256": "4292a43a0ff542eb8b1a9263d68bc1324fe52c8aa54a44b0ea4ffc42c5e8d55c",
+ "sorties_sha256": {
+  "LISEZMOI.md": "5c8ba4a5bf6125ab44a08f9669d8e7107dc0f3056994958bb348c86dc1c03c6b",
+  "allocation.json": "549a3fb5aa5583e22a9af4c8ea97d4e2686f972936233070a328087503f8105b",
+  "allocation.md": "4d737afb8aa7308ec9249052e053daa8c16baf9349eade1aab8e4adb2fa9f761",
+  "cle_privee.json": "a2ad80c2542f75a4cbbf782c8a139d2e11c99e4143540b685d6c061ff0f219fb",
+  "controle_format.json": "ba2b439a707c2ee90aed7c14a3907ee2e673c599eb659b5afbb25559a7775d0d",
+  "effectifs.json": "f91a9673dadfab2e6c0d0e51dfe8740e7059b70b45e7f8e305e768c8e7e2cf40",
+  "exclusions.json": "59474fb8e2b80000265b327460a3c7d1c4acf04853738d312e38c7d8e746a419",
+  "feuilles/A/en.json": "03b32a9c87fb137a40dab07f3717950d43c8fad3a0166f5e47726b354a4f4f53",
+  "feuilles/A/en.md": "62e0bcfba6f123aa6a7eea90944d33776e420e0928098336bf0c9ee68180ec4c",
+  "feuilles/A/fr.json": "f465bf109acd536fae9aebc9629e960a12da98aaa1974b9119b580834ec85db7",
+  "feuilles/A/fr.md": "fac8ba737d54592482eda3b1a0624dac324e5a694b3aebb57e73c159a5832cc6",
+  "feuilles/B/en.json": "adc9c7fa35f93904a8ef24a7f2f28cfbf806543b09e35a97d15fbb366a4c6dec",
+  "feuilles/B/en.md": "9675fd8aedfdf0d5a5e635917a62b31a7a388a92cb5da6cf69e561c68933aa7c",
+  "feuilles/B/fr.json": "19f92c887234b8380764d39e2407a3913c2b7364eeb9c4f0491dc7ca95097f71",
+  "feuilles/B/fr.md": "c7c1e49afb7e875a5bac493a0743209a24c079525e086dd5057e0092ea87233a",
+  "notations_tirees.txt": "efc9bf892d89606958fb8e2395e2b9aa5dfee7b69e0b04cb81f98ce12b31aaf5",
+  "parents.tsv": "63bfcbc724abdf84cb1a667533755f854dc014a6cab3d0f1ab14381bd31b5c6d",
+  "population_e11.jsonl": "768191d2e6f74fe5e4917492c02de62b8eb3057b46bd4eb571624303ea3ac84f",
+  "tirage.json": "68628b53b619b1dd8b0ce1ef84baea61d3fa015666db09e83d227860ebdce1db"
+ },
+ "swipl": "SWI-Prolog version 11.0.3 for x86_64-linux"
+}

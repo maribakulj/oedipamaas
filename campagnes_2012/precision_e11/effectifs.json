@@ -1,0 +1,60 @@
+{
+ "couples_hors_population_19_12": 29,
+ "effectifs": {
+  "en": {
+   "en|commun|S1|11111111|pr0": 33,
+   "en|commun|S1|11111111|pr1": 455,
+   "en|commun|S2|11111111|pr0": 3803,
+   "en|commun|S2|11111111|pr1": 1050,
+   "en|gagne|S1|01111111": 67
+  },
+  "fr": {
+   "fr|commun|S1|11111111|pr0lx0": 298,
+   "fr|commun|S1|11111111|pr0lx1": 31,
+   "fr|commun|S1|11111111|pr1lx0": 1644,
+   "fr|commun|S1|11111111|pr1lx1": 104,
+   "fr|commun|S2|11111111|pr0lx0": 51002,
+   "fr|commun|S2|11111111|pr0lx1": 1133,
+   "fr|commun|S2|11111111|pr1lx0": 13795,
+   "fr|commun|S2|11111111|pr1lx1": 1731,
+   "fr|gagne|S1|00000011": 17,
+   "fr|gagne|S1|01111111": 144,
+   "fr|gagne|S2|00000011": 359,
+   "fr|nouveau_E11": 29,
+   "fr|perdu|S1|11111100": 24,
+   "fr|perdu|S2|11111100": 127
+  }
+ },
+ "effectifs_19_12": {
+  "en|commun|S1|11111111|pr0": 33,
+  "en|commun|S1|11111111|pr1": 455,
+  "en|commun|S2|11111111|pr0": 3803,
+  "en|commun|S2|11111111|pr1": 1050,
+  "en|gagne|S1|01111111": 72,
+  "en|nouveau_E11": 0,
+  "fr|commun|S1|11111111|pr0lx0": 299,
+  "fr|commun|S1|11111111|pr0lx1": 31,
+  "fr|commun|S1|11111111|pr1lx0": 1654,
+  "fr|commun|S1|11111111|pr1lx1": 104,
+  "fr|commun|S2|11111111|pr0lx0": 51195,
+  "fr|commun|S2|11111111|pr0lx1": 1145,
+  "fr|commun|S2|11111111|pr1lx0": 13830,
+  "fr|commun|S2|11111111|pr1lx1": 1734,
+  "fr|gagne|S1|00000011": 17,
+  "fr|gagne|S1|01111111": 161,
+  "fr|gagne|S2|00000011": 362,
+  "fr|nouveau_E11": 0,
+  "fr|perdu|S1|11111100": 24,
+  "fr|perdu|S2|11000000": 12,
+  "fr|perdu|S2|11111100": 129
+ },
+ "strates_vides": [
+  "en|nouveau_E11",
+  "fr|perdu|S2|11000000"
+ ],
+ "total": 75846,
+ "totaux": {
+  "en": 5408,
+  "fr": 70438
+ }
+}
