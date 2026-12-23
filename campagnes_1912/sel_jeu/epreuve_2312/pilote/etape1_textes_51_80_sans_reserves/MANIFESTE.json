@@ -1,0 +1,108 @@
+{
+ "graine": 20261219,
+ "n_par_langue": 30,
+ "rangs_retenus": {
+  "fr": [
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81
+  ],
+  "en": [
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80
+  ]
+ },
+ "retires_reserves": [
+  {
+   "id": "joconde:M0301000187",
+   "langue": "fr",
+   "rang": 71,
+   "motifs": [
+    "identifiant",
+    "identifiant_natif",
+    "empreinte_normalisee"
+   ]
+  }
+ ],
+ "textes": 60,
+ "occurrences": 2292,
+ "mots_distincts": 1586,
+ "reservoir_sha256": "990ba93ca69edb7aca44ddeed01ac820c73f10afd3635e7406b07ad170e28802",
+ "udpipe": {
+  "binaire_sha256": "6df1373a23deddc2015775af38e1675ade9b34152f37622ee834aaf963f79293",
+  "modeles_sha256": {
+   "en": "784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957",
+   "fr": "3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30"
+  },
+  "version": "UDPipe 1.4.0 (sortie de --version)"
+ },
+ "par_langue_et_cat": {
+  "fr|a": 179,
+  "fr|n": 542,
+  "fr|v": 169,
+  "en|n": 812,
+  "en|v": 334,
+  "en|a": 256
+ },
+ "entrees_sha256": {
+  "etape1_textes_90/textes_pilote.jsonl": "c7b5b1dc6f9551d783d6f5e37f3b4de5c9044e5c883d64c6dc2bccfc8b1b5df8",
+  "etape1_textes_90/occurrences_candidates.tsv": "d6f816a83843480c094699dcd30b029234981d25f34935580c2b720ac18f3fba",
+  "etape1_textes_50/textes_pilote.jsonl": "12dddec50d352ea1b7e4f2d612b3b99da57c774d3f758b5cb660bd694dff4369",
+  "etape1_textes_50/occurrences_candidates.tsv": "6139082c0240e53e4b9da666a778744c5a61f93895e2826fc2a550a02ea1f1eb"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "graine": 20261219,
+ "rangs_par_langue": {
+  "fr": [
+   51,
+   80
+  ],
+  "en": [
+   51,
+   80
+  ]
+ },
+ "textes": 60,
+ "occurrences": 2242,
+ "mots_distincts": 1554,
+ "reservoir_sha256": "990ba93ca69edb7aca44ddeed01ac820c73f10afd3635e7406b07ad170e28802",
+ "udpipe": {
+  "binaire_sha256": "6df1373a23deddc2015775af38e1675ade9b34152f37622ee834aaf963f79293",
+  "modeles_sha256": {
+   "en": "784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957",
+   "fr": "3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30"
+  },
+  "version": "UDPipe 1.4.0 (sortie de --version)"
+ },
+ "par_langue_et_cat": {
+  "fr|a": 168,
+  "fr|n": 514,
+  "fr|v": 158,
+  "en|n": 812,
+  "en|v": 334,
+  "en|a": 256
+ },
+ "entrees_sha256": {
+  "etape1_textes_80/textes_pilote.jsonl": "8b33a3dfd2359f1a9d10ef1b847f276d887fab8c8a7253100f2f57e6f7d61f8c",
+  "etape1_textes_80/occurrences_candidates.tsv": "84aba8cf12f8d2fa18bc1f22749a18330b5aa2562e9c6e471b74d25f280ce951",
+  "etape1_textes_50/textes_pilote.jsonl": "12dddec50d352ea1b7e4f2d612b3b99da57c774d3f758b5cb660bd694dff4369",
+  "etape1_textes_50/occurrences_candidates.tsv": "6139082c0240e53e4b9da666a778744c5a61f93895e2826fc2a550a02ea1f1eb"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "graine": 20261219,
+ "n_textes_par_langue": 90,
+ "textes": 180,
+ "occurrences": 6238,
+ "mots_distincts": 3390,
+ "reservoir_sha256": "990ba93ca69edb7aca44ddeed01ac820c73f10afd3635e7406b07ad170e28802",
+ "udpipe": {
+  "binaire_sha256": "6df1373a23deddc2015775af38e1675ade9b34152f37622ee834aaf963f79293",
+  "modeles_sha256": {
+   "en": "784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957",
+   "fr": "3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30"
+  },
+  "version": "UDPipe 1.4.0 (sortie de --version)"
+ },
+ "par_langue_et_cat": {
+  "fr|n": 1332,
+  "fr|a": 459,
+  "fr|v": 419,
+  "en|a": 767,
+  "en|n": 2303,
+  "en|v": 958
+ }
+}
