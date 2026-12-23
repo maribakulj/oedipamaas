@@ -868,9 +868,9 @@ le registre, elle garde la raison de C24 et reçoit en plus celle de C14. `tests
 vérifie ligne à ligne, avec l'ancien et le nouveau compte. La règle « une compilation déjà partielle est inchangée,
 raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un détecteur postérieur s'ajoutent.
 
-## 13. PR-1 : le passif réduit des libellés anglais (22/12)
+## 13. PR-1 : le passif réduit des libellés anglais (22 et 23/12)
 
-Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.3 (v0.1, puis les adjudications des § 3 bis et 3 ter ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). Contrairement aux corrections
+Rôle : ingénieur Prolog. Spécification : celle de l'orchestrateur, `SPEC_PASSIF_REDUIT.md` v0.5 (SHA-256 150da2a2…222d : v0.1, puis les adjudications des § 3 bis, 3 ter, 3 quater et 3 quinquies ; copie sous `/home/user/donnees/etudes/compil_non_lie_2212/`). La v0.3 n'a pas passé sa qualification (51 lectures justes sur 60, borne de Wilson 0,739, conservée) : les règles de la v0.4 et de la v0.5 corrigent les causes observées. Contrairement aux corrections
 précédentes, celle-ci **change la lecture** (elle remplace un rôle par un autre) : c'est une correction de validité d'une lecture inversée.
 
 ### 13.1 Le constat
@@ -910,9 +910,19 @@ Lecture : le `nsubj` est patient ; un `obl` introduit par « by » est agent (la
 
 `Lemme` est le lemme du verbe tel que le lecteur le lit (après la correction S2 de l'analyse).
 
+### 13.3 bis Les règles ajoutées (v0.4, puis v0.5)
+
+Toutes valent pour les seules définitions anglaises, comme la règle elle-même.
+
+- **R1, forme ambiguë (v0.5, remplace la « transitivité attestée » de la v0.4).** Une forme identique à son lemme (« set », « put », « come », « cast ») peut être un présent : la règle ne touche le verbe que s'il garde un agent « by » après R2. Sinon la lecture est celle d'avant, sans raison. Un lemme qui finit en « ed » (« beloved ») n'est pas ambigu (à la lettre : « wed », « shed » ou « bleed » n'ont donc pas la réserve). La règle porte sur le verbe lu, non sur le gouverneur d'un `conj`, et ne dépend pas de la base.
+- **R2, « by » de manière, de moyen ou de temps (v0.5).** Un `obl` en « by » dont la tête n'a ni déterminant ni possessif (`nmod:poss`) et a pour lemme un mot de la liste fermée `mot_de_maniere/1` (night, day, daylight, moonlight, torchlight, candlelight, land, sea, water, boat, ship, foot, horse, lot, chance, force, hand, name, nature, birth, accident, mistake, heart) n'est pas un agent : ni rôle, ni voix (« David anointed king by force » est indécidable). Raison `by_non_agentif(Lemme)`, émise pour tout verbe touché par la règle. La liste ne s'étend que par une nouvelle version de la spécification.
+- **R3, patient ambigu.** Une tête patient étiquetée `NOUN` avec un `nmod` `NOUN` introduit par « of » (« miracle of the rod changed ») : aucun patient affirmé, l'agent reste. Raison `passif_reduit_patient_ambigu(Lemme)`, y compris pour un participe épithète (`acl`), dont la propriété n'est pas touchée.
+- **R4, titre en tête.** Quand le sujet (patient, nom complété par un `acl` compris) ou l'agent lu par la règle est « st », « st. », « saint » ou « s. » (ou « s » suivi de son point) et qu'un nom propre le suit immédiatement (`flat`, `appos`, `compound`, `nmod` sans préposition ; un point peut les séparer), les deux forment une seule entité désignée par le nom seul (`entites/2`, `titres_remplaces/2`). « the saint of Siena » n'est pas touché.
+- **Rôles obliques**, sur les verbes touchés par la règle, voix indéterminée comprise : « in the shape|form|guise of » ne donne pas de lieu ; un oblique dont la tête est une lettre majuscule ou un nombre, dans une suite contiguë qui mêle les deux (« 31 A 25 1 »), ne reçoit aucun rôle ; « with » ne donne pas d'instrument à un verbe sans agent affirmé. Raison `oblique_non_lu(Lemme, Preposition)`, émise pour tout oblique de ces formes d'un verbe qui est un événement, qu'il ait ou non une entité.
+
 ### 13.4 Les raisons et le statut
 
-`interpretation:raisons_passif_reduit/3` donne les raisons de chaque partie lue (scène et classe : la partie propre entière, segments écartés compris ; parties de gabarit des aspects). Elles ne passent pas par la décision de statut de `compiler/3`
+`interpretation:raisons_passif_reduit/3` donne les raisons de chaque partie lue (scène et classe : la partie propre entière, segments écartés compris ; parties de gabarit des aspects) ; les trois raisons de R2, R3 et des obliques suivent les mêmes voies. Elles ne passent pas par la décision de statut de `compiler/3`
 (sinon les détecteurs C6, C7, C10, C11 et les raisons de C1, C2 et C5 seraient écartés) : elles s'ajoutent après, à toute compilation qui a une requête ; une `compilee` devient `partielle`,
 les autres statuts restent (`requetes_iconclass:avec_lecture/6`). Même règle pour `definitions_index.pl` (`compilation:statut_avec_lecture/4`, appelée par `compiler_definitions.pl` pour les
 scènes).
@@ -921,5 +931,6 @@ scènes).
 
 L'attribut résultatif n'est pas représenté (décision à formuler). Le cas ditransitif avec « by » (« given the keys by Christ » : le sujet, lu patient, est le
 destinataire) reste une limite déclarée ; la compilation est `partielle`. La règle ne sait pas distinguer un participe passif d'un passé actif d'un verbe intransitif écrit sans auxiliaire
-(« Christ ascended into heaven » : le sujet serait lu patient) ni d'une erreur d'étiquetage ; la qualification sur échantillon (spécification, § 5) la juge. Elle ne touche pas aux relations
-`advcl`, `xcomp`, `amod`, `ccomp`, ni à un participe dont l'attribut est analysé en `xcomp` et non en `obj`. Les tests d'implémentation sont `tests/plunit/test_passif_reduit_impl.pl`.
+quand sa forme diffère du lemme (« Christ ascended into heaven » : le sujet serait lu patient) ni d'une erreur d'étiquetage ; la qualification sur échantillon (spécification, § 5) la juge.
+Elle ne touche pas aux relations `advcl`, `xcomp`, `amod`, `ccomp`, ni à un participe dont l'attribut est analysé en `xcomp` et non en `obj`. Les tests d'implémentation sont
+`tests/plunit/test_passif_reduit_impl.pl`.

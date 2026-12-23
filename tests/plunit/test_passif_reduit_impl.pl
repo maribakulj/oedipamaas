@@ -1,13 +1,15 @@
 /*  Les tests d'IMPLÉMENTATION de PR-1 (passif réduit des libellés Iconclass anglais ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
     Les tests de SPÉCIFICATION sont écrits par un autre agent. Ici : des analyses écrites à la main (fixtures synthétiques, aucune base, aucun
     analyseur) qui vérifient les conditions 1 à 4 de la règle, les quatre cas (passif, avec_attribut, voix_indeterminee, indetermine), le signal (l'option
-    libelle_iconclass : jamais un texte, jamais le français), les raisons et la règle de statut.
+    libelle_iconclass : jamais un texte, jamais le français), les raisons et la règle de statut. Spécification v0.5 : R1 (forme ambiguë), R2 (« by » de
+    manière), R3 (patient ambigu), R4 (titre en tête) et les rôles obliques (groupe passif_reduit_v05).
 
     GROUPES
       lecture      les rôles lus par interpreter/7 avec et sans l'option libelle_iconclass.
       conditions   passif_reduit_jeton/3 (par passifs_reduits/3) : chaque condition, à vrai, à faux, à inconnu.
       raisons      raisons_passif_reduit/3 et la requête du compilateur : la langue, l'absence de doublon.
-      statut       la règle « compilee -> partielle, les autres inchangés » (compilation:statut_avec_lecture/4 et requetes_iconclass:avec_lecture/6).  */
+      statut       la règle « compilee -> partielle, les autres inchangés » (compilation:statut_avec_lecture/4 et requetes_iconclass:avec_lecture/6).
+      v05          R1 à R4, les rôles obliques, leurs raisons et la non-fuite vers la lecture des textes.  */
 :- use_module('../../oedipamaas/socle/interpretation', []).
 :- use_module('../../oedipamaas/socle/compilation', []).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
@@ -33,6 +35,7 @@ passe(['Tense'='Past', 'VerbForm'='Fin']).
 participe(['Tense'='Past', 'VerbForm'='Part']).
 present(['Tense'='Pres', 'VerbForm'='Fin']).
 
+:- discontiguous ex/2.
 % « Samuel suckled by Hannah »
 ex(allaite, [ m(1, 'Samuel', 'Samuel', 'PROPN', [], 2, nsubj), m(2, suckled, suckle, 'VERB', T, 0, root),
               m(3, by, by, 'ADP', [], 4, case), m(4, 'Hannah', 'Hannah', 'PROPN', [], 2, obl) ]) :- passe(T).
@@ -359,3 +362,163 @@ test(seules_les_raisons_de_lecture,
             [non_couvert(a), passif_reduit_avec_attribut(v), nouvelle(b), passif_reduit_voix_indeterminee(x), passif_reduit_indetermine(w)], L).
 
 :- end_tests(passif_reduit_statut).
+
+% --- Spécification v0.5 : R1, R2, R3, R4, rôles obliques -------------------------------------------------------------
+% ex5(Cle, Mots) : comme ex/2, mais des passés finis écrits en toutes lettres (le lemme en « ed » ou non compte pour R1)
+
+v(I, F, L, H, R, m(I, F, L, 'VERB', T, H, R)) :- passe(T).
+pn(I, F, H, R, m(I, F, F, 'PROPN', [], H, R)).
+nc(I, F, L, H, R, m(I, F, L, 'NOUN', [], H, R)).
+prep(I, P, H, m(I, P, P, 'ADP', [], H, case)).
+
+% « Jehoram set out » ; « set out » n'a pas d'agent : lecture d'avant
+ex(set_out, [A, B, m(3, out, out, 'ADP', [], 2, 'compound:prt')]) :- pn(1, 'Jehoram', 2, nsubj, A), v(2, set, set, 0, root, B).
+% « Samuel set upon throne by angels » : forme ambiguë, agent « by » : passif
+ex(set_by, [A, B, C, D, E, F]) :-
+    pn(1, 'Samuel', 2, nsubj, A), v(2, set, set, 0, root, B), prep(3, upon, 4, C), nc(4, throne, throne, 2, obl, D),
+    prep(5, by, 6, E), nc(6, angels, angel, 2, obl, F).
+% « by night Joshua come » : seul « by night », qui n'est pas un agent : lecture d'avant, sans raison
+ex(come_night, [A, B, C, D]) :-
+    prep(1, by, 2, A), nc(2, night, night, 4, obl, B), pn(3, 'Joshua', 4, nsubj, C), v(4, come, come, 0, root, D).
+% un lemme en « ed » n'est pas ambigu
+ex(beloved, [A, B]) :- pn(1, 'Psyche', 2, nsubj, A), v(2, beloved, beloved, 0, root, B).
+% « Samuel mocked and put in prison » : R1 porte sur le verbe lu (« put » n'est pas lu, « mocked » si)
+ex(put_conj, [A, B, C, D, E, F]) :-
+    pn(1, 'Samuel', 2, nsubj, A), v(2, mocked, mock, 0, root, B), m(3, and, and, 'CCONJ', [], 4, cc) = C,
+    v(4, put, put, 2, conj, D), prep(5, in, 6, E), nc(6, prison, prison, 4, obl, F).
+% « Samuel put and crowned by Christ » : le gouverneur ambigu sans « by » n'est pas lu, le conjoint hérite quand même
+ex(gouverneur_ambigu, [A, B, C, D, E, F]) :-
+    pn(1, 'Samuel', 2, nsubj, A), v(2, put, put, 0, root, B), m(3, and, and, 'CCONJ', [], 4, cc) = C,
+    v(4, crowned, crown, 2, conj, D), prep(5, by, 6, E), pn(6, 'Christ', 4, obl, F).
+
+% R2
+ex(by_land, [A, B, C, D]) :- pn(1, 'Joseph', 2, nsubj, A), v(2, led, lead, 0, root, B), prep(3, by, 4, C), nc(4, land, land, 2, obl, D).
+ex(by_the_hand, [A, B, C, D, E]) :-
+    pn(1, 'Joseph', 2, nsubj, A), v(2, led, lead, 0, root, B), prep(3, by, 5, C), m(4, the, the, 'DET', [], 5, det) = D,
+    nc(5, hand, hand, 2, obl, E).
+ex(by_his_hand, [A, B, C, D, E]) :-
+    pn(1, 'Joseph', 2, nsubj, A), v(2, led, lead, 0, root, B), prep(3, by, 5, C),
+    m(4, his, his, 'PRON', [], 5, 'nmod:poss') = D, nc(5, hand, hand, 2, obl, E).
+ex(by_servant, [A, B, C, D]) :- pn(1, 'Joseph', 2, nsubj, A), v(2, led, lead, 0, root, B), prep(3, by, 4, C), nc(4, servant, servant, 2, obl, D).
+ex(oint_by_force, [A, B, C, D, E]) :-
+    pn(1, 'David', 2, nsubj, A), v(2, anointed, anoint, 0, root, B), nc(3, king, king, 2, obj, C), prep(4, by, 5, D),
+    nc(5, force, force, 2, obl, E).
+
+% R3
+ex(miracle, [A, B, C, D, E]) :-
+    nc(1, miracle, miracle, 5, nsubj, A), prep(2, of, 4, B), m(3, the, the, 'DET', [], 4, det) = C, nc(4, rod, rod, 1, nmod, D),
+    v(5, changed, change, 0, root, E).
+ex(miracle_moses, [A, B, C, D, E, F, G]) :-
+    nc(1, miracle, miracle, 4, nsubj, A), prep(2, of, 3, B), nc(3, rod, rod, 1, nmod, C), v(4, changed, change, 0, root, D),
+    prep(5, by, 6, E), pn(6, 'Moses', 4, obl, F), G = m(7, '.', '.', 'PUNCT', [], 4, punct).
+ex(mary_of_egypt, [A, B, C, D]) :- pn(1, 'Mary', 4, nsubj, A), prep(2, of, 3, B), pn(3, 'Egypt', 1, nmod, C), v(4, carried, carry, 0, root, D).
+ex(ex_voto_acl, [A, B, C, D]) :-
+    nc(1, 'ex-voto', 'ex-voto', 0, root, A), prep(2, of, 3, B), nc(3, woman, woman, 1, nmod, C),
+    m(4, healed, heal, 'VERB', T, 1, acl) = D, participe(T).
+
+% R4
+ex(ambrose_point, [A, B, C, D, E, F]) :-
+    pn(1, 'Augustine', 2, nsubj, A), v(2, baptized, baptize, 0, root, B), prep(3, by, 4, C), pn(4, 'St', 2, obl, D),
+    m(5, '.', '.', 'PUNCT', [], 6, punct) = E, pn(6, 'Ambrose', 4, flat, F).
+ex(ambrose_saint, [A, B, C, D, E]) :-
+    pn(1, 'Augustine', 2, nsubj, A), v(2, baptized, baptize, 0, root, B), prep(3, by, 4, C), nc(4, saint, saint, 2, obl, D),
+    pn(5, 'Ambrose', 4, appos, E).
+ex(lucy, [A, B, C]) :- pn(1, 's.', 3, nsubj, A), pn(2, 'Lucy', 1, flat, B), v(3, beheaded, behead, 0, root, C).
+ex(saint_de_sienne, [A, B, C, D, E, F]) :-
+    pn(1, 'Augustine', 2, nsubj, A), v(2, baptized, baptize, 0, root, B), prep(3, by, 4, C), nc(4, saint, saint, 2, obl, D),
+    prep(5, of, 6, E), pn(6, 'Siena', 4, nmod, F).
+
+% obliques
+ex(forme, [A, B, C, D, E, F, G, H]) :-
+    pn(1, 'Philyra', 2, nsubj, A), v(2, loved, love, 0, root, B), prep(3, by, 4, C), pn(4, 'Saturn', 2, obl, D),
+    prep(5, in, 6, E), nc(6, shape, shape, 2, obl, F), prep(7, of, 8, G), nc(8, horse, horse, 6, nmod, H).
+ex(fragment, [A, B, C, D, E, F, G]) :-
+    nc(1, gestures, gesture, 2, nsubj, A), v(2, mentioned, mention, 0, root, B), prep(3, under, 4, C),
+    m(4, 'A', 'A', 'NOUN', [], 2, obl) = D, m(5, '31', '31', 'NUM', [], 4, nummod) = E, m(6, '25', '25', 'NUM', [], 4, nummod) = F,
+    m(7, '1', '1', 'NUM', [], 4, nummod) = G.
+ex(avec_sans_agent, [A, B, C, D]) :- pn(1, 'Stephen', 2, nsubj, A), v(2, stoned, stone, 0, root, B), prep(3, with, 4, C), nc(4, stones, stone, 2, obl, D).
+ex(avec_agent, [A, B, C, D, E, F]) :-
+    pn(1, 'Stephen', 2, nsubj, A), v(2, stoned, stone, 0, root, B), prep(3, by, 4, C), nc(4, soldiers, soldier, 2, obl, D),
+    prep(5, with, 6, E), nc(6, stones, stone, 2, obl, F).
+ex(avec_voix, [A, B, C, D, E]) :-
+    pn(1, 'Peter', 2, nsubj, A), v(2, struck, strike, 0, root, B), nc(3, man, man, 2, obj, C), prep(4, with, 5, D),
+    nc(5, sword, sword, 2, obl, E).
+
+:- begin_tests(passif_reduit_v05).
+
+nouveaux([set_out, set_by, come_night, beloved, put_conj, gouverneur_ambigu, by_land, by_the_hand, by_his_hand, by_servant, oint_by_force,
+          miracle, miracle_moses, mary_of_egypt, ex_voto_acl, ambrose_point, ambrose_saint, lucy, saint_de_sienne, forme, fragment,
+          avec_sans_agent, avec_agent, avec_voix]).
+
+raisons5(Cle, Rs) :- ex(Cle, Ms), phrase_de(Ms, Ph, _), interpretation:raisons_passif_reduit(en, Ph, Rs).
+lus(Cle, Rs) :- libelle(O), roles(Cle, en, O, Rs).
+avant(Cle, Rs) :- roles(Cle, en, [], Rs).
+
+test(r1_sans_agent_lecture_d_avant) :-
+    forall(member(Cle, [set_out, come_night]),
+           ( lus(Cle, Rs), avant(Cle, Ra), assertion(Rs == Ra), cas(Cle, C), assertion(C == []), raisons5(Cle, R), assertion(R == []) )).
+test(r1_avec_agent) :- lus(set_by, Rs), assertion(Rs == [set-agent-angel, set-patient-'Samuel']).
+test(r1_lemme_en_ed) :- cas(beloved, C), assertion(C == [beloved-passif]), lus(beloved, Rs), assertion(Rs == [beloved-patient-'Psyche']).
+test(r1_verbe_lu) :- cas(put_conj, C), assertion(C == [mocked-passif]),
+    lus(put_conj, Rs), assertion(Rs == [mock-patient-'Samuel', put-lieu-prison]).
+test(r1_pas_le_gouverneur) :-
+    cas(gouverneur_ambigu, C), assertion(C == [crowned-passif]),
+    lus(gouverneur_ambigu, Rs), assertion(memberchk(crown-patient-'Samuel', Rs)), assertion(memberchk(crown-agent-'Christ', Rs)).
+
+test(r2_de_maniere) :-
+    lus(by_land, Rs), assertion(Rs == [lead-patient-'Joseph']),
+    raisons5(by_land, R), assertion(R == [by_non_agentif(lead)]).
+test(r2_agent, [forall(member(Cle-Ag, [by_the_hand-hand, by_his_hand-hand, by_servant-servant]))]) :-
+    lus(Cle, Rs), assertion(memberchk(lead-agent-Ag, Rs)), raisons5(Cle, R), assertion(R == []).
+test(r2_voix_indeterminee) :-
+    cas(oint_by_force, C), assertion(C == [anointed-voix_indeterminee]),
+    lus(oint_by_force, Rs), assertion(Rs == []),
+    raisons5(oint_by_force, R), assertion(R == [by_non_agentif(anoint), passif_reduit_voix_indeterminee(anoint)]).
+test(r2_liste_fermee, L == [accident, birth, boat, candlelight, chance, day, daylight, foot, force, hand, heart, horse, land, lot, mistake,
+                             moonlight, name, nature, night, sea, ship, torchlight, water]) :-
+    findall(M, interpretation:mot_de_maniere(M), L0), msort(L0, L).
+
+test(r3_ambigu) :-
+    lus(miracle, Rs), assertion(Rs == []), raisons5(miracle, R), assertion(R == [passif_reduit_patient_ambigu(change)]),
+    lus(miracle_moses, Rm), assertion(Rm == [change-agent-'Moses']).
+test(r3_epithete) :- raisons5(ex_voto_acl, R), assertion(R == [passif_reduit_patient_ambigu(heal)]).
+test(r3_nom_propre) :- lus(mary_of_egypt, Rs), assertion(Rs == [carry-patient-'Mary']), raisons5(mary_of_egypt, R), assertion(R == []).
+
+% R4 : une seule entité, désignée par le nom, sans type « st » ou « saint »
+test(r4_agent, [forall(member(Cle, [ambrose_point, ambrose_saint]))]) :-
+    lus(Cle, Rs), assertion(Rs == [baptize-agent-'Ambrose', baptize-patient-'Augustine']),
+    libelle(O), lecture(Cle, en, O, Fs),
+    assertion(\+ ( member(entite(_, T, _), Fs), memberchk(T, [st, saint]) )),
+    raisons5(Cle, R), assertion(R == []).
+test(r4_sujet) :- lus(lucy, Rs), assertion(Rs == [behead-patient-'Lucy']).
+test(r4_pas_suivi) :- lus(saint_de_sienne, Rs), assertion(memberchk(baptize-agent-saint, Rs)).
+test(r4_texte_inchange) :-
+    lecture(ambrose_point, en, [], Fs), assertion(member(entite(_, st, _), Fs)).
+
+test(forme_de) :-
+    lus(forme, Rs), assertion(Rs == [love-agent-'Saturn', love-patient-'Philyra']),
+    raisons5(forme, R), assertion(R == [oblique_non_lu(love, in)]).
+test(fragment) :-
+    lus(fragment, Rs), assertion(Rs == [mention-patient-gesture]),
+    avant(fragment, Ra), assertion(memberchk(mention-lieu-a, Ra)),
+    raisons5(fragment, R), assertion(R == [oblique_non_lu(mention, under)]).
+test(with_sans_agent) :-
+    lus(avec_sans_agent, Rs), assertion(Rs == [stone-patient-'Stephen']),
+    raisons5(avec_sans_agent, R), assertion(R == [oblique_non_lu(stone, with)]).
+test(with_avec_agent) :-
+    lus(avec_agent, Rs), assertion(Rs == [stone-agent-soldier, stone-instrument-stone, stone-patient-'Stephen']),
+    raisons5(avec_agent, R), assertion(R == []).
+test(with_voix_indeterminee) :-
+    cas(avec_voix, C), assertion(C == [struck-voix_indeterminee]),
+    lus(avec_voix, Rs), assertion(Rs == []),
+    raisons5(avec_voix, R), assertion(R == [passif_reduit_voix_indeterminee(strike), oblique_non_lu(strike, with)]).
+
+% sans l'option, aucune des règles n'agit
+test(sans_option_aucune_regle) :-
+    nouveaux(Ks),
+    forall(member(Cle, Ks),
+           ( lecture(Cle, fr, [libelle_iconclass], Fo), lecture(Cle, fr, [], Fs), assertion(Fo == Fs) )).
+test(raisons_determinees, N == 1) :-
+    ex(oint_by_force, Ms), phrase_de(Ms, Ph, _), findall(R, interpretation:raisons_passif_reduit(en, Ph, R), Ls), length(Ls, N).
+
+:- end_tests(passif_reduit_v05).
