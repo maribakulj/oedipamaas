@@ -1,8 +1,9 @@
 /*  TESTS DE SPÉCIFICATION de PR-1 : le passif réduit des libellés Iconclass anglais.
 
-    SPÉCIFICATION : /home/user/donnees/etudes/compil_non_lie_2212/SPEC_PASSIF_REDUIT.md, version 0.3 (22/12), SHA-256
-    cfde12c0e69d21fb845cd74703ecf5f4288a07c217b7da43776e8bfcfcb25018 ; citée ci-dessous par « § n » et « condition k » (§ 3). Les § 3 bis et
-    § 3 ter (adjudications de l'orchestrateur) l'emportent sur le § 3. Les attendus viennent de ce texte et de rien d'autre : ni du code testé,
+    SPÉCIFICATION : /home/user/donnees/etudes/compil_non_lie_2212/SPEC_PASSIF_REDUIT.md, version 0.5 (23/12), SHA-256
+    150da2a20be1d4108522e369a11aebed6a71326b8abe8998b60dc1486acc222d ; citée ci-dessous par « § n », « condition k » (§ 3), « R1 » à « R4 »,
+    « obliques », « prudence » (§ 3 quater) et, pour ce qui les remplace ou les précise, § 3 quinquies. Les § 3 bis à § 3 quinquies (adjudications
+    de l'orchestrateur) l'emportent sur le § 3, et le § 3 quinquies sur le § 3 quater. Les attendus viennent de ce texte et de rien d'autre : ni du code testé,
     ni de ses sorties. Le code n'a servi qu'à lire des interfaces (compiler/3, interpreter/5 et /7, graphe/5, partie/7 de libelles_lus, les
     formes des requêtes et des assertions, definitions:conditions/7).
 
@@ -22,6 +23,40 @@
           est alors le patient du conj (§ 3, « le nsubj devient patient »).
       T8. Sans `nsubj` et avec objet, la lecture actuelle est gardée (§ 3 bis) ; si la phrase porte aussi « by », le seul écart toléré est un
           agent « by » ajouté (§ 4).
+
+    CHANGEMENTS v0.3 -> v0.4 dans les tests antérieurs, tous dictés par la spécification (aucun attendu n'est ajusté au code) :
+      - obliques : « with » ne donne plus d'instrument à un verbe sans agent affirmé : « Stephen stoned with stones » (ancien test
+        instrument_garde) et « Christ crowned with thorns and mocked by soldiers » (conj) attendent `oblique_non_lu` au lieu de l'instrument ;
+      - les raisons de v0.4 (by_non_agentif, passif_reduit_patient_ambigu, oblique_non_lu) s'ajoutent à la liste « aucune raison » ;
+      - la propriété du § 4 admet un rôle retiré s'il est justifié par la raison v0.4 qui le couvre, et la ligne `partielle`.
+
+    CHANGEMENTS v0.4 -> v0.5 (§ 3 quinquies) :
+      - R1 : plus de liste de lemmes attestés. Les attestations posées dans la base de remplacement et les tests « non attesté » de la v0.4 sont
+        retirés. « arrived by the gate », « appeared by the gate », « pulled by the soldier » (actifs en v0.4) sont désormais des passifs : forme
+        distincte du lemme. « set » (forme = lemme) sans agent « by » garde la lecture actuelle, avec ou sans particule ;
+      - R2 : liste fermée de noms, sans déterminant ni possessif ; « by servant », « by bishop Erhard », « by lightning » sont des agents ;
+      - R3 : deux NOUN seulement ; « Mary of Egypt » (retiré en v0.4 par la lecture V2) garde son patient ;
+      - R1 vaut au verbe lu (conjoints) ; les obliques valent aussi en voix indéterminée.
+
+    LECTURES DE LA v0.4 CONSERVÉES, que le texte ne fixe toujours pas :
+      V1. R3 : « aucun patient n'est affirmé » : la lecture active n'est pas rétablie, donc aucun des deux noms n'est agent non plus.
+      V4. R4 ne tient pas compte de la casse (« St », « S. »), et le titre ne reste pas parmi les désignations de l'agent ou du patient.
+      V5. Les raisons sont reconnues par leur foncteur et leur arité (by_non_agentif/1, passif_reduit_patient_ambigu/1, oblique_non_lu/2),
+          quels que soient les arguments.
+      V6. Sur un verbe qui garde la lecture actuelle (R1), aucune raison passif_reduit_* ni oblique_non_lu ; by_non_agentif n'est ni exigé ni
+          interdit, et un « by » de la liste n'y devient pas agent.
+      V7. Un « by » non agentif (R2) ne décide pas la voix (§ 3 ter) : avec objet et nsubj, la voix est indéterminée, comme sans « by » (la
+          phrase « traité comme sans by » de la v0.4 n'est pas reprise par la v0.5).
+      (V2 est renversée par R3 précisée ; V3 est sans objet : « saint » n'est pas dans la liste de R2.)
+
+    LECTURES NOUVELLES DE LA v0.5, choisies ici :
+      W1. R2 porte sur le lemme : un pluriel nu d'un mot de la liste (« by horses ») n'est pas un agent (la v0.4 exigeait le singulier).
+      W2. Un génitif (« by God's hand ») est un possessif : agent.
+      W3. « R1 au verbe lu » : un conjoint non ambigu d'un verbe ambigu qui remplit les conditions 1 à 4 est un passif réduit (condition 3), même
+          si son gouverneur garde la lecture actuelle ; son sujet hérité est alors patient (T7).
+      W4. Une forme égale au lemme, sans VerbForm ni agent « by » (lecture indéterminable et ambiguë) n'est pas testée.
+    Non testé faute de précision : « by two horses » (numéral : la v0.5 ne le nomme plus parmi les exceptions de R2) ; un mot de la liste
+    étiqueté PROPN ; un lemme en « -ed » qui est aussi un présent (« shed », « wed »).
 
     DONNÉES. Aucune base n'est lue : les analyses sont des fixtures figées (celles des cas réels de l'étude sont recopiées de libelles_lus.pl ; les
     autres sont écrites à la main au même format mot/9), et iconclass, WordNet et WOLF sont remplacés par un petit lexique écrit ici. Les tests
@@ -52,9 +87,14 @@
 % ================================================================================================================================
 
 lexique_verbes([suckle, consecrate, anoint, sell, bring, crown, mock, behead, stone, weep, crow, heal, see, flee, crucify, slay, be, have,
-                sow, brand]).
+                sow, brand, love, change, abduct, deliver, lead, baptize, enthrone, mention, set, carry, pull, come, arrive, appear, strike,
+                show, present, invade, put, cut, cast, spread, attend, designate, release, enthroned, strike, lie]).
 lexique_noms([king, bishop, elder, tribe, soul, devil, monk, son, bitch, infant, soldier, cock, man, angel, saint, cross, stone, thorn,
-              friend, child, sheep, lightning, shepherd, sower, seed, person]).
+              friend, child, sheep, lightning, shepherd, sower, seed, person, night, force, land, rod, serpent, miracle, 'ex-voto', woman,
+              issue, blood, shape, form, guise, horse, temple, middle, sceptre, globe, officer, army, rescue, servant, gate, heaven, bull,
+              gesture, sword, crown, shame, day, daylight, moonlight, torchlight, candlelight, sea, water, boat, ship, foot, lot,
+              chance, hand, name, nature, birth, accident, mistake, heart, fire, order, queen, head, prison, table, perjurer, side,
+              hermit, abbot]).
 
 :- dynamic pret/0.
 preparer :- pret, !.
@@ -72,6 +112,7 @@ preparer :-
 % ================================================================================================================================
 
 :- discontiguous cas/5.
+:- discontiguous a/4.
 
 % --- analyses réelles de l'étude, recopiées telles quelles de libelles_lus.pl ------------------------------------------------------
 
@@ -310,6 +351,9 @@ role_t(Fs, Lemme, Role, Qui) :-
 raison_passif(passif_reduit_avec_attribut(_)).
 raison_passif(passif_reduit_voix_indeterminee(_)).
 raison_passif(passif_reduit_indetermine(_)).
+raison_passif(by_non_agentif(_)).
+raison_passif(passif_reduit_patient_ambigu(_)).
+raison_passif(oblique_non_lu(_, _)).
 raisons_passif(Rs, Ps) :- include([R]>>( raison_passif(P), subsumes_chk(P, R) ), Rs, Ps).
 avec_attribut(Rs) :- member(passif_reduit_avec_attribut(_), Rs), !.
 voix_indeterminee(Rs) :- member(passif_reduit_voix_indeterminee(_), Rs), !.
@@ -320,7 +364,10 @@ abstention(Rs) :- ( avec_attribut(Rs) -> true ; voix_indeterminee(Rs) ).
 sans_role(Suff, Lemme, Qui) :- \+ role_q(Suff, Lemme, _, Qui).
 
 % le passif réduit est lu : Patient patient, Agent agent, jamais l'inverse ; la requête existe et aucune raison du passif réduit n'est émise
-verifier_passif(Id, Lemme, Patient, Agent) :-
+verifier_passif(Id, Lemme, Patient, Agent) :- verifier_passif(Id, Lemme, Patient, Agent, []).
+
+% Admises : les raisons v0.4 attendues (des motifs) ; aucune autre raison de PR-1
+verifier_passif(Id, Lemme, Patient, Agent, Admises) :-
     definition(Id, def(Statut, S, Rs)),
     verifier(Id-requete_presente, ( S = requete(_, _), Statut \== invalide, Statut \== non_prise_en_charge ), def(Statut, S, Rs)),
     (   Patient == aucun -> true
@@ -331,7 +378,11 @@ verifier_passif(Id, Lemme, Patient, Agent) :-
     ;   verifier(Id-agent(Agent), role_q(S, Lemme, agent, Agent), S),
         verifier(Id-pas_patient(Agent), \+ role_q(S, Lemme, patient, Agent), S)
     ),
-    verifier(Id-sans_raison_passif, raisons_passif(Rs, []), Rs).
+    verifier(Id-sans_autre_raison_passif,
+             ( raisons_passif(Rs, Ps), forall(member(P, Ps), member_motif(P, Admises)) ), Rs),
+    forall(member(M, Admises), verifier(Id-raison_attendue(M), ( member_motif_dans(M, Rs), Statut == partielle ), def(Statut, Rs))).
+member_motif(P, Ms) :- member(M, Ms), subsumes_chk(M, P), !.
+member_motif_dans(M, Rs) :- member(R, Rs), subsumes_chk(M, R), !.
 
 % § 3 ter, objet et nsubj AVEC « by » : sujet patient, « by » agent, objet sans rôle, raison avec_attribut, partielle
 verifier_attribut(Id, Lemme, Sujet, Agent, Objet) :-
@@ -491,8 +542,9 @@ test(gouverneur_au_present_inchange) :- verifier_memes_roles_que_texte(conj_d_un
 % condition 3, positifs : acl, conj, parataxis
 test(acl) :- verifier_passif(acl, crown, saint, angel).
 test(conj_d_un_passif_reduit) :-
-    verifier_passif(conj, mock, christ, soldier),                                % T7 : le sujet hérité
-    verifier_passif(conj, crown, christ, aucun).
+    verifier_passif(conj, mock, christ, soldier, [oblique_non_lu(_, _)]),         % T7 : le sujet hérité
+    verifier_passif(conj, crown, christ, aucun, [oblique_non_lu(_, _)]),          % v0.4 : « crowned » n'a pas d'agent
+    definition(conj, def(_, S, _)), verifier(conj-pas_d_instrument, \+ role_q(S, crown, instrument, thorn), S).
 test(parataxis) :- verifier_passif(parataxis, behead, john, herod).
 % condition 3, négatifs
 test(advcl_inchange) :- verifier_inchange(advcl, [r(crow, agent, cock)], [r(crow, patient, cock)]).
@@ -509,9 +561,10 @@ test(participe_amod_inchange) :- verifier_memes_roles_que_texte(kilian).
 test(lieu_garde) :-
     verifier_passif(lieu, crucify, peter, aucun),
     definition(lieu, def(_, S, _)), verifier(lieu-lieu, role_q(S, crucify, lieu, cross), S).
-test(instrument_garde) :-
-    verifier_passif(instrument, stone, stephen, aucun),
-    definition(instrument, def(_, S, _)), verifier(instrument-instrument, role_q(S, stone, instrument, stone), S).
+% v0.4 (obliques) : « with » ne donne pas d'instrument à un verbe sans agent affirmé (avec un agent : passif_reduit_v04_obliques)
+test(instrument_sans_agent_non_lu) :-
+    verifier_passif(instrument, stone, stephen, aucun, [oblique_non_lu(_, _)]),
+    definition(instrument, def(_, S, _)), verifier(instrument-pas_d_instrument, \+ role_q(S, stone, instrument, stone), S).
 % § 3 ter, cas limite : un actif au passé avec objet et sans « by » : l'actif n'est plus affirmé
 test(objet_sans_by_voix_indeterminee) :- verifier_voix_indeterminee(objet_sans_by, slay, david, goliath).
 
@@ -628,7 +681,10 @@ test(jesse_inchange) :-
 %   Pour chaque énoncé : tout événement et tout participant désigné de la référence reste dans la requête, avec le même rôle, ou avec
 %   `patient` à la place d'`agent` (§ 3) ; sinon la requête est `partielle` avec une raison d'abstention (avec_attribut ou voix_indeterminee,
 %   § 3 ter) et garde tous les événements. Le passage à `compilee` d'une lecture passive est admis (§ 3 bis) : le statut n'est contraint que
-%   par les abstentions.
+%   par les abstentions et les retraits.
+%   v0.4 (§ 3 quater, « prudence ») : un rôle peut aussi manquer si la raison qui le couvre est présente et la ligne `partielle` :
+%   oblique_non_lu pour un rôle autre qu'agent et patient, passif_reduit_patient_ambigu pour agent ou patient. Un titre (st, saint…) que R4
+%   remplace par le nom propre n'est pas un nom perdu.
 % ================================================================================================================================
 
 qui_q(As, X, Q) :- member(nom(X, [K|_]), As), !, canon(K, Q).
@@ -649,9 +705,21 @@ pas_plus_permissive(Statut, Suff, Raisons, Fs) :-
     (   abstention(Raisons)
     ->  Statut == partielle                                                     % l'abstention ne peut rien établir
     ;   roles_requete(Suff, Rq), roles_texte(Fs, Rt),
-        forall(member(L-R-Q, Rt), ( memberchk(L-R-Q, Rq) -> true ; R == agent, memberchk(L-patient-Q, Rq) )),
-        forall(member(nom(_, _, Nom, _), Fs), ( mots_de(Nom, [W|_]), once(denote(As, _, W)) ))
+        forall(member(L-R-Q, Rt),
+               (   memberchk(L-R-Q, Rq) -> true
+               ;   R == agent, memberchk(L-patient-Q, Rq) -> true
+               ;   titre(Q), ( memberchk(L-R-_, Rq) ; R == agent, memberchk(L-patient-_, Rq) ) -> true       % R4 : la tête remplacée
+               ;   Statut == partielle, retrait_justifie(R, Raisons)
+               )),
+        forall(member(nom(_, _, Nom, _), Fs),
+               ( mots_de(Nom, Ws), ( member(W, Ws), \+ titre(W) -> once(denote(As, _, W)) ; true ) ))
     ).
+retrait_justifie(R, Rs) :- \+ memberchk(R, [agent, patient]), memberchk(oblique_non_lu(_, _), Rs), !.
+retrait_justifie(R, Rs) :- memberchk(R, [agent, patient]), memberchk(passif_reduit_patient_ambigu(_), Rs).
+
+% les titres de R4 (V4 : la casse ne compte pas)
+titre(W) :- atom_concat(B, '.', W), !, titre(B).
+titre(W) :- downcase_atom(W, D), memberchk(D, [st, saint, s]).
 
 :- begin_tests(passif_reduit_non_permissive, [setup(preparer)]).
 
@@ -697,20 +765,24 @@ verbe_gen(behead, beheaded, beheads).
 verbe_gen(anoint, anointed, anoints).
 verbe_gen(crown, crowned, crowns).
 verbe_gen(stone, stoned, stones).
+verbe_gen(set, set, sets).
+verbe_gen(put, put, puts).
+verbe_gen(cut, cut, cuts).
 noms_gen(['Samuel', 'Hannah', 'Lucy', 'Herod', 'David', 'John']).
 
 tirer(E) :-
     (   random_between(1, 8, 1)
     ->  tirer_fr(E)
     ;   random_member(C, [root, root, conj, conj, conj_present, parataxis, acl, relcl, advcl, sans_sujet]),
-        random_member(F, [past_fin, past_fin, past_part, pres_fin, past_sans_forme]),
+        random_member(F0, [past_fin, past_fin, past_part, pres_fin, past_sans_forme]),
         ( memberchk(C, [acl, relcl, sans_sujet]) -> A0 = aucun ; random_member(A0, [aucun, aucun, aucun, aucun, has, was]) ),
+        random_member(B, [non, oui]),
+        findall(V0, verbe_gen(V0, _, _), Vs), random_member(V, Vs),
+        ( F0 == past_sans_forme, B == non, ambigu(V) -> F = past_fin ; F = F0 ),            % hors générateur : W4
         (   A0 == was -> O = non
         ;   F == past_sans_forme, \+ a_un_nsubj(C) -> O = non             % hors générateur : le § 3 bis et « indéterminé » se croiseraient
         ;   random_member(O, [non, oui])
         ),
-        random_member(B, [non, oui]),
-        findall(V, verbe_gen(V, _, _), Vs), random_member(V, Vs),
         noms_gen(Ns), random_select(S, Ns, Ns1), random_member(Ag, Ns1),
         E = e(en, C, F, A0, O, B, V, S, Ag)
     ).
@@ -722,6 +794,8 @@ tirer_fr(e(fr, root, F, aucun, O, B, allaiter, S, Ag)) :-
 % l'oracle : § 3 (conditions 1 à 4), § 3 bis, § 3 ter, § 2 (le français)
 position_admise(C) :- memberchk(C, [root, conj, parataxis, acl, sans_sujet]).   % conj_present, relcl, advcl : condition 3 ou 4 fausse
 a_un_nsubj(C) :- memberchk(C, [root, conj, conj_present, parataxis, relcl, advcl]).   % propre, ou hérité (conj)
+% R1 (v0.5) : forme égale au lemme et pas d'agent « by » : lecture actuelle
+attendu(e(en, _, _, _, _, non, V, _, _), inchange) :- ambigu(V), !.
 attendu(e(en, acl, F, _, non, non, _, _, _), epithete) :- memberchk(F, [past_fin, past_part]), !.   % sans « by » ni objet (T6)
 attendu(e(en, C, F, aucun, O, B, _, _, _), A) :- position_admise(C), memberchk(F, [past_fin, past_part]), !,
     (   O == non -> A = passif
@@ -863,3 +937,808 @@ test(graine_fixee) :- graine_fixee(G), campagne(G).
 test(graine_variable) :- graine_variable(G), campagne(G).
 
 :- end_tests(passif_reduit_generateur).
+
+% ================================================================================================================================
+% ================================================================================================================================
+% § 3 quater (v0.4) : R1 à R4, rôles obliques, invariant de prudence
+% ================================================================================================================================
+% ================================================================================================================================
+
+% --- un constructeur d'énoncés au participe : sujet, verbe (et particule), objet, groupes ----------------------------------------------
+% g(Forme, Lemme, Cat, Traits, Tete, Relation) : Tete = v (le verbe), ou le rang (1…) d'un mot du même groupe
+
+participe(Forme, Lemme, Prt, Sujet, Objet, Groupes, Specs) :-
+    sujet_g(Sujet, GS), length(GS, NS), IV is NS + 1,
+    placer(GS, 0, IV, MS),
+    trait_fin(T), V = [m(Forme, Lemme, 'VERB', T, 0, root)],
+    (   Prt == sans -> MP = [] ; MP = [m(Prt, Prt, 'ADP', [], IV, 'compound:prt')] ),
+    length(MP, NP),
+    (   Objet == sans -> MO = [] ; MO = [m(Objet, Objet, 'NOUN', ['Number'='Sing'], IV, obj)] ),
+    length(MO, NO),
+    Debut is IV + NP + NO,
+    groupes(Groupes, Debut, IV, MG),
+    append([MS, V, MP, MO, MG], Specs).
+groupes([], _, _, []).
+groupes([G|Gs], Base, IV, Ms) :-
+    groupe_g(G, Ws), placer(Ws, Base, IV, M1), length(Ws, N), B1 is Base + N, groupes(Gs, B1, IV, M2), append(M1, M2, Ms).
+placer(Ws, Base, IV, Ms) :- maplist(place(Base, IV), Ws, Ms).
+place(Base, IV, g(F, L, C, Tr, H, R), m(F, L, C, Tr, H1, R)) :- ( H == v -> H1 = IV ; H1 is Base + H ).
+
+sing(['Number'='Sing']).
+plur(['Number'='Plur']).
+
+sujet_g(nom(N), [g(N, N, 'PROPN', Ss, v, nsubj)]) :- sing(Ss).
+sujet_g(commun(N), [g(the, the, 'DET', [], 2, det), g(N, N, 'NOUN', Ss, v, nsubj)]) :- sing(Ss).
+sujet_g(de(A, B), [g(A, A, 'NOUN', Ss, v, nsubj), g(of, of, 'ADP', [], 4, case), g(the, the, 'DET', [], 4, det),
+                   g(B, B, 'NOUN', Ss, 1, nmod)]) :- sing(Ss).
+sujet_g(titre(T, Rel, N), [g(T, T, Cat, Ss, v, nsubj), g(N, N, 'PROPN', Ss, 1, Rel)]) :- sing(Ss), categorie_titre(T, Cat).
+sujet_g(reine, [g(the, the, 'DET', [], 2, det), g(queen, queen, 'NOUN', Ss, v, nsubj), g(of, of, 'ADP', [], 4, case),
+                g('Sheba', 'Sheba', 'PROPN', Ss, 2, nmod)]) :- sing(Ss).
+% « saint » en minuscules est un nom commun pour l'analyseur ; les abréviations sont des noms propres (analyses réelles : « St »)
+categorie_titre(saint, 'NOUN') :- !.
+categorie_titre(_, 'PROPN').
+
+groupe_g(sans, []).
+groupe_g(by(propre(N)), [g(by, by, 'ADP', [], 2, case), g(N, N, 'PROPN', Ss, v, obl)]) :- sing(Ss).
+groupe_g(by(det(Det, N)), [g(by, by, 'ADP', [], 3, case), g(Det, Det, 'DET', [], 3, det), g(N, N, 'NOUN', Ss, v, obl)]) :- sing(Ss).
+groupe_g(by(nu(N)), [g(by, by, 'ADP', [], 2, case), g(N, N, 'NOUN', Ss, v, obl)]) :- sing(Ss).
+groupe_g(by(pluriel(F, L)), [g(by, by, 'ADP', [], 2, case), g(F, L, 'NOUN', Ps, v, obl)]) :- plur(Ps).
+groupe_g(by(poss(N)), [g(by, by, 'ADP', [], 3, case), g(his, his, 'PRON', ['Poss'='Yes','PronType'='Prs'], 3, 'nmod:poss'),
+                       g(N, N, 'NOUN', Ss, v, obl)]) :- sing(Ss).
+groupe_g(by(genitif(P, N)), [g(by, by, 'ADP', [], 4, case), g(P, P, 'PROPN', Ss, 4, 'nmod:poss'), g('\'s', '\'s', 'PART', [], 2, case),
+                             g(N, N, 'NOUN', Ss, v, obl)]) :- sing(Ss).
+groupe_g(by(num(Num, N)), [g(by, by, 'ADP', [], 3, case), g(Num, Num, 'NUM', ['NumType'='Card'], 3, nummod), g(N, N, 'NOUN', Ss, v, obl)]) :-
+    sing(Ss).
+groupe_g(by(titre(T, Rel, N)), [g(by, by, 'ADP', [], 2, case), g(T, T, Cat, Ss, v, obl), g(N, N, 'PROPN', Ss, 2, Rel)]) :-
+    sing(Ss), categorie_titre(T, Cat).
+groupe_g(with(F, L), [g(with, with, 'ADP', [], 2, case), g(F, L, 'NOUN', Ps, v, obl)]) :- plur(Ps).
+groupe_g(forme(Mot), [g(in, in, 'ADP', [], 3, case), g(the, the, 'DET', [], 3, det), g(Mot, Mot, 'NOUN', Ss, v, obl),
+                      g(of, of, 'ADP', [], 6, case), g(a, a, 'DET', [], 6, det), g(horse, horse, 'NOUN', Ss, 3, nmod)]) :- sing(Ss).
+groupe_g(temple, [g(in, in, 'ADP', [], 3, case), g(the, the, 'DET', [], 3, det), g(temple, temple, 'NOUN', Ss, v, obl)]) :- sing(Ss).
+groupe_g(milieu, [g(in, in, 'ADP', [], 3, case), g(the, the, 'DET', [], 3, det), g(middle, middle, 'NOUN', Ss, v, obl),
+                  g(of, of, 'ADP', [], 6, case), g(the, the, 'DET', [], 6, det), g(temple, temple, 'NOUN', Ss, 3, nmod)]) :- sing(Ss).
+
+% --- les analyses réelles des exemples (libelles_lus.pl), tronquées à la proposition citée ------------------------------------------
+
+% 71E5293, entière
+cas(joshua, '71E5293', en, 'by night Joshua and his army come to the rescue of Gibeon',
+    [mot(1,by,by,'ADP',[],2,case,0,2), mot(2,night,night,'NOUN',['Number'='Sing'],7,obl,3,8),
+     mot(3,'Joshua','Joshua','PROPN',['Number'='Sing'],7,nsubj,9,15), mot(4,and,and,'CCONJ',[],6,cc,16,19),
+     mot(5,his,his,'PRON',['Case'='Gen','Gender'='Masc','Number'='Sing','Person'='3','Poss'='Yes','PronType'='Prs'],6,'nmod:poss',20,23),
+     mot(6,army,army,'NOUN',['Number'='Sing'],3,conj,24,28),
+     mot(7,come,come,'VERB',['Mood'='Ind','Number'='Plur','Person'='3','Tense'='Past','VerbForm'='Fin'],0,root,29,33),
+     mot(8,to,to,'ADP',[],10,case,34,36), mot(9,the,the,'DET',['Definite'='Def','PronType'='Art'],10,det,37,40),
+     mot(10,rescue,rescue,'NOUN',['Number'='Sing'],7,obl,41,47), mot(11,of,of,'ADP',[],12,case,48,50),
+     mot(12,'Gibeon','Gibeon','PROPN',['Number'='Sing'],10,nmod,51,57)]).
+% 71L1521, entière
+cas(jehoram_officiers, '71L1521', en, 'Jehoram and his officers set out and invade Edom',
+    [mot(1,'Jehoram','Jehoram','PROPN',['Number'='Sing'],5,nsubj,0,7), mot(2,and,and,'CCONJ',[],4,cc,8,11),
+     mot(3,his,his,'PRON',['Case'='Gen','Gender'='Masc','Number'='Sing','Person'='3','Poss'='Yes','PronType'='Prs'],4,'nmod:poss',12,15),
+     mot(4,officers,officer,'NOUN',['Number'='Plur'],1,conj,16,24),
+     mot(5,set,set,'VERB',['Mood'='Ind','Number'='Plur','Person'='3','Tense'='Past','VerbForm'='Fin'],0,root,25,28),
+     mot(6,out,out,'ADP',[],5,'compound:prt',29,32), mot(7,and,and,'CCONJ',[],8,cc,33,36),
+     mot(8,invade,invade,'VERB',['Mood'='Ind','Number'='Plur','Person'='3','Tense'='Pres','VerbForm'='Fin'],5,conj,37,43),
+     mot(9,'Edom','Edom','PROPN',['Number'='Sing'],8,obj,44,48)]).
+% 11H(AUGUSTINE)32, la première proposition
+cas(augustine, '11H(AUGUSTINE)32', en, 'St. Augustine baptized by St. Ambrose of Milan',
+    [mot(1,'St','St','PROPN',['Number'='Sing'],4,vocative,0,2), mot(2,'.','.','PUNCT',[],1,punct,2,3),
+     mot(3,'Augustine','Augustine','PROPN',['Number'='Sing'],4,nsubj,4,13),
+     mot(4,baptized,baptize,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'],0,root,14,22),
+     mot(5,by,by,'ADP',[],6,case,23,25), mot(6,'St','St','PROPN',['Number'='Sing'],4,obl,26,28), mot(7,'.','.','PUNCT',[],8,punct,28,29),
+     mot(8,'Ambrose','Ambrose','PROPN',['Number'='Sing'],6,flat,30,37), mot(9,of,of,'ADP',[],10,case,38,40),
+     mot(10,'Milan','Milan','PROPN',['Number'='Sing'],8,nmod,41,46)]).
+
+% --- les analyses écrites à la main --------------------------------------------------------------------------------------------------
+
+% 71E114231 et 11D316 : les analyses réelles (tronquées), le lemme « healed » de l'analyseur étant écrit « heal »
+a(miracle, '99A1', en,
+  [m(miracle,miracle,'NOUN',['Number'='Sing'],5,nsubj), m(of,of,'ADP',[],4,case), m(the,the,'DET',[],4,det),
+   m(rod,rod,'NOUN',['Number'='Sing'],1,nmod), m(changed,change,'VERB',T,0,root), m(into,into,'ADP',[],8,case), m(a,a,'DET',[],8,det),
+   m(serpent,serpent,'NOUN',['Number'='Sing'],5,obl)]) :- trait_fin(T).
+a(ex_voto, '99A2', en,
+  [m('ex-voto','ex-voto','NOUN',['Number'='Sing'],5,nsubj), m(of,of,'ADP',[],4,case), m(the,the,'DET',[],4,det),
+   m(woman,woman,'NOUN',['Number'='Sing'],1,nmod), m(healed,heal,'VERB',T,0,root), m(from,from,'ADP',[],8,case), m(the,the,'DET',[],8,det),
+   m(issue,issue,'NOUN',['Number'='Sing'],5,obl), m(of,of,'ADP',[],10,case), m(blood,blood,'NOUN',['Number'='Sing'],8,nmod)]) :- trait_fin(T).
+% le participe épithète de « ex-voto » (l'autre attache possible)
+a(ex_voto_acl, '99A3', en,
+  [m('ex-voto','ex-voto','NOUN',['Number'='Sing'],0,root), m(of,of,'ADP',[],4,case), m(the,the,'DET',[],4,det),
+   m(woman,woman,'NOUN',['Number'='Sing'],1,nmod), m(healed,heal,'VERB',['Tense'='Past','VerbForm'='Part'],1,acl)]).
+% négatif : le participe est attaché à « woman », qui n'a pas de `nmod` en « of »
+a(femme_guerie_acl, '99A4', en,
+  [m('ex-voto','ex-voto','NOUN',['Number'='Sing'],0,root), m(of,of,'ADP',[],4,case), m(the,the,'DET',[],4,det),
+   m(woman,woman,'NOUN',['Number'='Sing'],1,nmod), m(healed,heal,'VERB',['Tense'='Past','VerbForm'='Part'],4,acl)]).
+a(miracle_by_moses, '99A5', en, Specs) :-
+    participe(changed, change, sans, de(miracle, rod), sans, [by(propre('Moses'))], Specs).
+a(mary_of_egypt, '99A6', en,
+  [m('Mary','Mary','PROPN',['Number'='Sing'],4,nsubj), m(of,of,'ADP',[],3,case), m('Egypt','Egypt','PROPN',['Number'='Sing'],1,nmod),
+   m(carried,carry,'VERB',T,0,root), m(to,to,'ADP',[],6,case), m(heaven,heaven,'NOUN',['Number'='Sing'],4,obl)]) :- trait_fin(T).
+% négatif de R3 : un `nmod` introduit par « in »
+a(homme_du_temple, '99A7', en,
+  [m(the,the,'DET',[],2,det), m(man,man,'NOUN',['Number'='Sing'],6,nsubj), m(in,in,'ADP',[],5,case), m(the,the,'DET',[],5,det),
+   m(temple,temple,'NOUN',['Number'='Sing'],2,nmod), m(healed,heal,'VERB',T,0,root)]) :- trait_fin(T).
+% négatif de R3 : le `nmod` en « of » est sur l'agent
+a(by_elders_of_israel, '99A8', en,
+  [m('David','David','PROPN',['Number'='Sing'],2,nsubj), m(mocked,mock,'VERB',T,0,root), m(by,by,'ADP',[],5,case),
+   m(the,the,'DET',[],5,det), m(elders,elder,'NOUN',['Number'='Plur'],2,obl), m(of,of,'ADP',[],7,case),
+   m('Israel','Israel','PROPN',['Number'='Sing'],5,nmod)]) :- trait_fin(T).
+
+% R3 précisée : les noms propres gardent leur patient
+a(francis_of_paola, '99A9', en,
+  [m('Francis','Francis','PROPN',['Number'='Sing'],4,nsubj), m(of,of,'ADP',[],3,case), m('Paola','Paola','PROPN',['Number'='Sing'],1,nmod),
+   m(crowned,crown,'VERB',T,0,root), m(by,by,'ADP',[],6,case), m(angels,angel,'NOUN',['Number'='Plur'],4,obl)]) :- trait_fin(T).
+% NOUN « of » PROPN, les analyses réelles de 73C1337 (tronquée) et 71I333 (lemme « enthron » écrit « enthrone »)
+a(head_of_john, '99A10', en,
+  [m(the,the,'DET',[],2,det), m(head,head,'NOUN',['Number'='Sing'],7,nsubj), m(of,of,'ADP',[],4,case),
+   m('John','John','PROPN',['Number'='Sing'],2,nmod), m(the,the,'DET',[],6,det), m('Baptist','Baptist','PROPN',['Number'='Sing'],4,appos),
+   m(brought,bring,'VERB',T,0,root), m(to,to,'ADP',[],9,case), m(table,table,'NOUN',['Number'='Sing'],7,obl)]) :- trait_fin(T).
+a(queen_of_sheba, '99A11', en,
+  [m(the,the,'DET',[],2,det), m(queen,queen,'NOUN',['Number'='Sing'],5,nsubj), m(of,of,'ADP',[],4,case),
+   m('Sheba','Sheba','PROPN',['Number'='Sing'],2,nmod), m(enthroned,enthrone,'VERB',T,0,root), m(at,at,'ADP',[],7,case),
+   m(side,side,'NOUN',['Number'='Sing'],5,obl)]) :- trait_fin(T).
+% limite : la tête est un nom propre, le nom introduit par « of » un nom commun
+a(mary_of_the_cross, '99A12', en,
+  [m('Mary','Mary','PROPN',['Number'='Sing'],5,nsubj), m(of,of,'ADP',[],4,case), m(the,the,'DET',[],4,det),
+   m(cross,cross,'NOUN',['Number'='Sing'],1,nmod), m(carried,carry,'VERB',T,0,root), m(to,to,'ADP',[],7,case),
+   m(heaven,heaven,'NOUN',['Number'='Sing'],5,obl)]) :- trait_fin(T).
+
+% R1
+a(jehoram, '99B1', en, Specs) :- participe(set, set, out, nom('Jehoram'), sans, [], Specs).
+a(psyche, '99B2', en, Specs) :- participe(loved, love, sans, nom('Psyche'), sans, [by(propre('Cupid'))], Specs).
+a(carried_off, '99B3', en, Specs) :- participe(carried, carry, off, nom('Proserpina'), sans, [by(propre('Pluto'))], Specs).
+a(pulled, '99B4', en, Specs) :- participe(pulled, pull, sans, nom('Samson'), sans, [by(det(the, soldier))], Specs).
+a(pulled_down, '99B5', en, Specs) :- participe(pulled, pull, down, nom('Samson'), sans, [by(det(the, soldier))], Specs).
+a(arrived, '99B6', en, Specs) :- participe(arrived, arrive, sans, nom('Paul'), sans, [by(det(the, gate))], Specs).
+a(appeared_sans_by, '99B7', en, Specs) :- participe(appeared, appear, sans, nom('Paul'), sans, [], Specs).
+% les formes égales au lemme nommées par R1
+ambigu(set). ambigu(put). ambigu(cut). ambigu(come). ambigu(cast). ambigu(spread).
+a(amb_sans_by(V), '99B8', en, Specs) :- ambigu(V), participe(V, V, sans, nom('Samson'), sans, [], Specs).
+a(amb_by_agent(V), '99B9', en, Specs) :- ambigu(V), participe(V, V, sans, nom('Samson'), sans, [by(det(the, soldier))], Specs).
+a(amb_by_propre(V), '99B10', en, Specs) :- ambigu(V), participe(V, V, sans, nom('Samson'), sans, [by(propre('Herod'))], Specs).
+a(amb_by_force(V), '99B11', en, Specs) :- ambigu(V), participe(V, V, sans, nom('Samson'), sans, [by(nu(force))], Specs).
+a(amb_by_night_et_agent(V), '99B12', en, Specs) :-
+    ambigu(V), participe(V, V, sans, nom('Samson'), sans, [by(det(an, angel)), by(nu(night))], Specs).
+a(set_out_by, '99B13', en, Specs) :- participe(set, set, out, nom('Jehoram'), sans, [by(pluriel(soldiers, soldier))], Specs).
+% « X set free by Y » : « free » attribut (xcomp), « by » sur « set »
+a(set_free, '99B14', en,
+  [m('Peter','Peter','PROPN',['Number'='Sing'],2,nsubj), m(set,set,'VERB',T,0,root), m(free,free,'ADJ',['Degree'='Pos'],2,xcomp),
+   m(by,by,'ADP',[],6,case), m(an,an,'DET',[],6,det), m(angel,angel,'NOUN',['Number'='Sing'],2,obl)]) :- trait_fin(T).
+% participe épithète ambigu
+a(stone_cast_by, '99B15', en,
+  [m(stone,stone,'NOUN',['Number'='Sing'],0,root), m(cast,cast,'VERB',['Tense'='Past','VerbForm'='Part'],1,acl), m(by,by,'ADP',[],4,case),
+   m('Herod','Herod','PROPN',['Number'='Sing'],2,obl)]).
+a(stone_cast, '99B16', en,
+  [m(stone,stone,'NOUN',['Number'='Sing'],0,root), m(cast,cast,'VERB',['Tense'='Past','VerbForm'='Part'],1,acl),
+   m(in,in,'ADP',[],5,case), m(the,the,'DET',[],5,det), m(temple,temple,'NOUN',['Number'='Sing'],2,obl)]).
+% « beloved » : l'analyse écrit le lemme égal à la forme, et il finit en « -ed »
+a(beloved_sans_by, '99B17', en, Specs) :- participe(beloved, beloved, sans, nom('Psyche'), sans, [], Specs).
+
+% R1 au verbe lu : quatre coordinations (gouverneur et conjoint, ambigu ou non)
+coord(mocked_put, mocked, mock, put, put, []).
+coord(mocked_put_by, mocked, mock, put, put, [by(propre('Herod'))]).
+coord(put_crowned_by, put, put, crowned, crown, [by(pluriel(angels, angel))]).
+coord(come_mocked, come, come, mocked, mock, []).
+a(coord(K), '99B18', en,
+  [m('Samuel','Samuel','PROPN',['Number'='Sing'],2,nsubj), m(F1,L1,'VERB',T,0,root), m(and,and,'CCONJ',[],4,cc),
+   m(F2,L2,'VERB',T,2,conj) | G]) :-
+    coord(K, F1, L1, F2, L2, Gs), trait_fin(T), groupes(Gs, 4, 4, G).
+
+% R1 et R2 sur des analyses réelles (libelles_lus.pl) ; 11HH(ODILIA)32 est à lettres doublées (non prise en charge) : notation 99A13 ici
+cas(odilia, '99A13', en, 'St. Odilia baptized by bishop Erhard',
+    [mot(1,'St','St','PROPN',['Number'='Sing'],0,root,0,2), mot(2,'.','.','PUNCT',[],1,punct,2,3),
+     mot(3,'Odilia','Odilia','PROPN',['Number'='Sing'],1,flat,4,10),
+     mot(4,baptized,baptize,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],1,acl,11,19), mot(5,by,by,'ADP',[],6,case,20,22),
+     mot(6,bishop,bishop,'NOUN',['Number'='Sing'],4,'obl:agent',23,29), mot(7,'Erhard','Erhard','PROPN',['Number'='Sing'],6,flat,30,36)]).
+cas(bathsheba, '71H712', en, 'Bathsheba attended by servant',
+    [mot(1,'Bathsheba','Bathsheba','PROPN',['Number'='Sing'],2,nsubj,0,9),
+     mot(2,attended,attend,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'],0,root,10,18),
+     mot(3,by,by,'ADP',[],4,case,19,21), mot(4,servant,servant,'NOUN',['Number'='Sing'],2,obl,22,29)]).
+cas(jonathan_lot, '71G235', en, 'Jonathan designated by lot as the perjurer',
+    [mot(1,'Jonathan','Jonathan','PROPN',['Number'='Sing'],2,nsubj,0,8),
+     mot(2,designated,designate,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin'],0,root,9,19),
+     mot(3,by,by,'ADP',[],4,case,20,22), mot(4,lot,lot,'NOUN',['Number'='Sing'],2,obl,23,26), mot(5,as,as,'ADP',[],7,case,27,29),
+     mot(6,the,the,'DET',['Definite'='Def','PronType'='Art'],7,det,30,33), mot(7,perjurer,perjurer,'NOUN',['Number'='Sing'],2,obl,34,42)]).
+
+% R2
+a(abducted_by_force, '99C1', en, Specs) :- participe(abducted, abduct, sans, nom('Dinah'), sans, [by(nu(force))], Specs).
+a(carried_off_by_force, '99C2', en, Specs) :- participe(carried, carry, off, nom('Proserpina'), sans, [by(nu(force))], Specs).
+a(led_by_land, '99C3', en, Specs) :- participe(led, lead, sans, nom('Joseph'), sans, [by(nu(land))], Specs).
+a(delivered_by_night, '99C4', en, Specs) :- participe(delivered, deliver, sans, nom('Peter'), sans, [by(nu(night))], Specs).
+a(anointed_by_force, '99C5', en, Specs) :- participe(anointed, anoint, sans, nom('David'), king, [by(nu(force))], Specs).
+a(delivered_angel_night, '99C6', en, Specs) :-
+    participe(delivered, deliver, sans, nom('Peter'), sans, [by(det(an, angel)), by(nu(night))], Specs).
+% négatifs de R2 : un « by » qui reste agent
+by_agentif(det,       by(det(an, angel)),            angel).
+by_agentif(pluriel,   by(pluriel(angels, angel)),    angel).
+by_agentif(possessif, by(poss(servant)),             servant).
+by_agentif(genitif,   by(genitif('Herod', servant)), servant).
+by_agentif(numeral,   by(num(one, soldier)),         soldier).
+by_agentif(propre,    by(propre('Hannah')),          hannah).
+by_agentif(genitif_de_la_liste, by(genitif('God', hand)), hand).                    % W2
+by_agentif(nu_servant,   by(nu(servant)),   servant).                              % § 3 quinquies : tout autre « by » reste agent
+by_agentif(nu_lightning, by(nu(lightning)), lightning).
+by_agentif(nu_fire,      by(nu(fire)),      fire).
+by_agentif(nu_order,     by(nu(order)),     order).
+
+% la liste fermée de R2 (§ 3 quinquies), recopiée de la spécification
+mot_r2(W) :- member(W, [night, day, daylight, moonlight, torchlight, candlelight, land, sea, water, boat, ship, foot, horse, lot, chance,
+                        force, hand, name, nature, birth, accident, mistake, heart]).
+a(r2_liste(W), '99C8', en, Specs) :- mot_r2(W), participe(delivered, deliver, sans, nom('Peter'), sans, [by(nu(W))], Specs).
+a(r2_det(W), '99C9', en, Specs) :- mot_r2(W), participe(delivered, deliver, sans, nom('Peter'), sans, [by(det(the, W))], Specs).
+a(r2_poss(W), '99C10', en, Specs) :- mot_r2(W), participe(delivered, deliver, sans, nom('Peter'), sans, [by(poss(W))], Specs).
+a(r2_pluriel, '99C11', en, Specs) :- participe(delivered, deliver, sans, nom('Peter'), sans, [by(pluriel(horses, horse))], Specs).
+a(r2_agent(K), '99C7', en, Specs) :- by_agentif(K, G, _), participe(delivered, deliver, sans, nom('Peter'), sans, [G], Specs).
+
+% R4
+titre_teste(T) :- member(T, [st, 'St', 'st.', 's.', 'S.', saint, 'Saint']).
+relation_titre(R) :- member(R, [flat, appos, compound, nmod]).
+a(r4_agent(T, R), '99D1', en, Specs) :-
+    titre_teste(T), relation_titre(R),
+    participe(baptized, baptize, sans, nom('Augustine'), sans, [by(titre(T, R, 'Ambrose'))], Specs).
+a(r4_sujet(T, R), '99D2', en, Specs) :-
+    titre_teste(T), relation_titre(R),
+    participe(beheaded, behead, sans, titre(T, R, 'Lucy'), sans, [by(pluriel(soldiers, soldier))], Specs).
+a(by_a_saint, '99D3', en, Specs) :- participe(baptized, baptize, sans, nom('Augustine'), sans, [by(det(a, saint))], Specs).
+a(by_mary_magdalene, '99D4', en,
+  [m('Peter','Peter','PROPN',['Number'='Sing'],2,nsubj), m(mocked,mock,'VERB',T,0,root), m(by,by,'ADP',[],4,case),
+   m('Mary','Mary','PROPN',['Number'='Sing'],2,obl), m('Magdalene','Magdalene','PROPN',['Number'='Sing'],4,flat)]) :- trait_fin(T).
+
+% Rôles obliques. 91B11121 : l'analyse réelle (le lemme de l'analyseur est « beloved », lu par l'exception en « -ed »)
+a(philyra(Mot), '99E1', en,
+  [m('Philyra','Philyra','PROPN',['Number'='Sing'],2,nsubj), m(beloved,beloved,'VERB',T,0,root), m(by,by,'ADP',[],4,case),
+   m('Saturn','Saturn','PROPN',['Number'='Sing'],2,obl), m(',',',','PUNCT',[],8,punct), m(in,in,'ADP',[],8,case),
+   m(the,the,'DET',[],8,det), m(Mot,Mot,'NOUN',['Number'='Sing'],2,obl), m(of,of,'ADP',[],11,case), m(a,a,'DET',[],11,det),
+   m(horse,horse,'NOUN',['Number'='Sing'],8,nmod)]) :- trait_fin(T), member(Mot, [shape, form, guise]).
+a(dans_le_temple, '99E2', en, Specs) :- participe(beheaded, behead, sans, nom('Peter'), sans, [temple], Specs).
+a(au_milieu_du_temple, '99E3', en, Specs) :- participe(beheaded, behead, sans, nom('Peter'), sans, [milieu], Specs).
+a(forme_au_present, '99E4', en,
+  [m('Jupiter','Jupiter','PROPN',['Number'='Sing'],2,nsubj), m(appears,appear,'VERB',P,0,root), m(in,in,'ADP',[],5,case),
+   m(the,the,'DET',[],5,det), m(form,form,'NOUN',['Number'='Sing'],2,obl), m(of,of,'ADP',[],8,case), m(a,a,'DET',[],8,det),
+   m(bull,bull,'NOUN',['Number'='Sing'],5,nmod)]) :- trait_pres(P).
+% 11C211 : l'analyse réelle, au lemme « enthrone » (l'analyseur écrit « enthron », que le compilateur corrige)
+a(dieu_trone, '99E5', en,
+  [m('God','God','PROPN',['Number'='Sing'],4,nsubj), m(the,the,'DET',[],3,det), m('Father','Father','PROPN',['Number'='Sing'],4,nsubj),
+   m(enthroned,enthrone,'VERB',['Mood'='Ind','Number'='Sing','Tense'='Past','VerbForm'='Fin','Voice'='Pass'],0,root),
+   m(',',',','PUNCT',[],7,punct), m(with,with,'ADP',[],7,case), m(sceptre,sceptre,'NOUN',['Number'='Sing'],4,obl),
+   m(and,and,'CCONJ',[],9,cc), m(globe,globe,'NOUN',['Number'='Sing'],7,conj)]).
+a(lapide_par_des_soldats, '99E6', en, Specs) :-
+    participe(stoned, stone, sans, nom('Stephen'), sans, [by(pluriel(soldiers, soldier)), with(stones, stone)], Specs).
+a(lapide_par_force, '99E7', en, Specs) :-
+    participe(stoned, stone, sans, nom('Stephen'), sans, [by(nu(force)), with(stones, stone)], Specs).
+a(frappe_au_present, '99E8', en,
+  [m('Peter','Peter','PROPN',['Number'='Sing'],2,nsubj), m(strikes,strike,'VERB',P,0,root), m(with,with,'ADP',[],5,case),
+   m(a,a,'DET',[],5,det), m(sword,sword,'NOUN',['Number'='Sing'],2,obl)]) :- trait_pres(P).
+% un oblique fragment de notation (d'après 31A259, « meant under 31 A 25 1 »), tête lettre
+a(fragment_lettre, '99E9', en,
+  [m(gestures,gesture,'NOUN',['Number'='Plur'],2,nsubj), m(mentioned,mention,'VERB',T,0,root), m(under,under,'ADP',[],4,case),
+   m('A','A','NOUN',['Number'='Sing'],2,obl), m('31','31','NUM',['NumType'='Card'],4,nummod), m('25','25','NUM',['NumType'='Card'],4,nummod),
+   m('1','1','NUM',['NumType'='Card'],4,nummod)]) :- trait_fin(T).
+% le même, tête nombre, dans la suite « 31 A 25 1 »
+a(fragment_nombre, '99E10', en,
+  [m(gestures,gesture,'NOUN',['Number'='Plur'],2,nsubj), m(mentioned,mention,'VERB',T,0,root), m(under,under,'ADP',[],4,case),
+   m('31','31','NUM',['NumType'='Card'],2,obl), m('A','A','PROPN',['Number'='Sing'],4,flat), m('25','25','NUM',['NumType'='Card'],4,flat),
+   m('1','1','NUM',['NumType'='Card'],4,flat)]) :- trait_fin(T).
+% négatif : un nombre seul qui n'est pas dans une suite de notation
+a(en_325, '99E11', en,
+  [m('Augustine','Augustine','PROPN',['Number'='Sing'],2,nsubj), m(baptized,baptize,'VERB',T,0,root), m(in,in,'ADP',[],4,case),
+   m('325','325','NUM',['NumType'='Card'],2,obl)]) :- trait_fin(T).
+
+% obliques en voix indéterminée (§ 3 quinquies) : objet, nsubj, pas d'agent « by »
+oblique_voix(with, [with(stones, stone)], stone).
+oblique_voix(forme, [forme(shape)], shape).
+oblique_voix(by_force_with, [by(nu(force)), with(stones, stone)], stone).
+a(voix_oblique(K), '99E12', en, Specs) :- oblique_voix(K, Gs, _), participe(consecrated, consecrate, sans, nom('Nicholas'), bishop, Gs, Specs).
+a(voix_temple, '99E13', en, Specs) :- participe(consecrated, consecrate, sans, nom('Nicholas'), bishop, [temple], Specs).
+a(attribut_with, '99E14', en, Specs) :-
+    participe(anointed, anoint, sans, nom('David'), king, [by(det(the, soldier)), with(stones, stone)], Specs).
+% obliques sur un verbe qui garde la lecture actuelle (forme = lemme, pas d'agent « by »)
+a(set_out_with, '99E15', en, Specs) :- participe(set, set, out, nom('Jehoram'), sans, [with(stones, stone)], Specs).
+a(come_forme, '99E16', en, Specs) :- participe(come, come, sans, nom('Jupiter'), sans, [forme(shape)], Specs).
+
+% --- les vérifications de la v0.4 ------------------------------------------------------------------------------------------------------
+
+raison_v04(Motif, Rs) :- member(R, Rs), subsumes_chk(Motif, R), !.
+raisons_v04_interdites(Rs, Interdites) :- forall(member(R, Rs), \+ raison_parmi(R, Interdites)).
+raison_parmi(R, Motifs) :- member(M, Motifs), subsumes_chk(M, R), !.
+
+% R1 : lecture actuelle gardée (V6 : by_non_agentif ni exigé ni interdit)
+lecture_actuelle_gardee(Id) :-
+    definition(Id, def(Statut, S, Rs)), texte(Id, Fs),
+    roles_requete(S, Rq), roles_texte(Fs, Rt),
+    verifier(Id-memes_roles, Rq == Rt, Rq/Rt),
+    verifier(Id-sans_raison_de_lecture_passive,
+             raisons_v04_interdites(Rs, [passif_reduit_avec_attribut(_), passif_reduit_voix_indeterminee(_), passif_reduit_indetermine(_),
+                                         passif_reduit_patient_ambigu(_), oblique_non_lu(_, _)]), def(Statut, Rs)).
+
+% un retrait : la raison est là, la ligne est partielle, et aucun des couples (Role, Qui) n'est affirmé (suffisante ni nécessaire)
+verifier_retrait(Id, Motif, Absents) :-
+    definition_complete(Id, def(Statut, S, Rs), Nec),
+    verifier(Id-raison(Motif), raison_v04(Motif, Rs), def(Statut, Rs)),
+    verifier(Id-partielle, Statut == partielle, def(Statut, Rs)),
+    forall(member(R-Q, Absents),
+           ( verifier(Id-suffisante_sans(R, Q), \+ role_q(S, _, R, Q), S),
+             verifier(Id-necessaire_sans(R, Q), \+ role_q(Nec, _, R, Q), Nec) )).
+
+% R3 : aucun des deux noms n'est patient ni agent (V1)
+verifier_ambigu(Id, Noms) :-
+    findall(R-Q, ( member(Q, Noms), member(R, [patient, agent]) ), Absents),
+    verifier_retrait(Id, passif_reduit_patient_ambigu(_), Absents).
+
+% R4. Les désignations d'une entité : ses noms et ses types, et ceux des entités que la requête dit la même (meme/2)
+memes(As, X, Xs) :- memes_(As, [X], Xs).
+memes_(As, X0, Xs) :-
+    findall(Y, ( member(X, X0), ( member(meme(X, Y), As) ; member(meme(Y, X), As) ), \+ member(Y, X0) ), N0),
+    sort(N0, N), ( N == [] -> Xs = X0 ; append(X0, N, X1), memes_(As, X1, Xs) ).
+designations(As, X, Ws) :-
+    memes(As, X, Xs),
+    findall(W, ( member(Y, Xs), ( member(nom(Y, Ks), As), member(K, Ks) ; member(type(Y, K), As) ), mots_de(K, Ws0), member(W, Ws0) ), Ws).
+titre_present(Ws) :- member(W, Ws), titre(W), !.
+role_d(As, Role, Nom) :- member(role(_, Role, X), As), designations(As, X, Ws), memberchk(Nom, Ws), !.
+
+% « la tête … cède la place au nom propre (agent Ambrose) » : l'entité du rôle Role est désignée par Nom
+verifier_nom_propre(Id, Role, Nom) :-
+    definition(Id, def(Statut, S, Rs)), atomes(S, As),
+    verifier(Id-role(Role, Nom), role_d(As, Role, Nom), def(Statut, S, Rs)),
+    verifier(Id-sans_raison_passif, raisons_passif(Rs, []), Rs).
+% V4 : le titre ne reste pas parmi les désignations des participants
+verifier_sans_titre(Id) :-
+    definition(Id, def(_, S, _)), atomes(S, As),
+    verifier(Id-aucun_titre_dans_les_roles, \+ ( member(role(_, _, Y), As), designations(As, Y, Wy), titre_present(Wy) ), S).
+
+% ================================================================================================================================
+
+:- begin_tests(passif_reduit_v05_r1, [setup(preparer)]).
+
+% forme égale au lemme, sans agent « by » : la lecture actuelle
+test(forme_ambigue_sans_by, [forall(ambigu(V))]) :-
+    lecture_actuelle_gardee(amb_sans_by(V)),
+    definition(amb_sans_by(V), def(_, S, _)),
+    verifier(V-pas_patient, \+ role_q(S, _, patient, samson), S).
+% avec un agent « by » (déterminé ou nom propre) : passif
+test(forme_ambigue_by_agent, [forall(ambigu(V))]) :- verifier_passif(amb_by_agent(V), _, samson, soldier).
+test(forme_ambigue_by_propre, [forall(ambigu(V))]) :- verifier_passif(amb_by_propre(V), _, samson, herod).
+% limite : le seul « by » est retiré par R2 : lecture actuelle, et « force » n'est pas un agent
+test(forme_ambigue_by_force, [forall(ambigu(V))]) :-
+    lecture_actuelle_gardee(amb_by_force(V)),
+    definition(amb_by_force(V), def(_, S, _)),
+    verifier(V-pas_patient, \+ role_q(S, _, patient, samson), S),
+    verifier(V-force_pas_agent, \+ role_q(S, _, agent, force), S).
+% limite : un agent « by » subsiste à côté d'un « by night » : passif, et « night » est retiré avec sa raison
+test(forme_ambigue_agent_et_by_night, [forall(ambigu(V))]) :-
+    verifier_retrait(amb_by_night_et_agent(V), by_non_agentif(_), [agent-night, patient-night]),
+    definition(amb_by_night_et_agent(V), def(_, S, _)),
+    verifier(V-patient, role_q(S, _, patient, samson), S),
+    verifier(V-agent, role_q(S, _, agent, angel), S).
+
+% les exemples de la spécification et de la mission
+test(jehoram_set_out) :-
+    lecture_actuelle_gardee(jehoram),
+    definition(jehoram, def(_, S, _)),
+    verifier(jehoram-pas_patient, \+ role_q(S, _, patient, jehoram), S),
+    verifier(jehoram-agent, role_q(S, _, agent, jehoram), S).
+test(jehoram_et_ses_officiers) :-
+    definition(jehoram_officiers, def(_, S, _)),
+    verifier(officiers-pas_patient, \+ role_q(S, set, patient, jehoram), S),
+    verifier(officiers-agent, role_q(S, _, agent, jehoram), S).
+test(joshua_come) :-
+    definition(joshua, def(_, S, Rs)),
+    verifier(joshua-night_pas_agent, \+ role_q(S, _, agent, night), S),
+    verifier(joshua-pas_patient, \+ role_q(S, come, patient, joshua), S),
+    verifier(joshua-agent, role_q(S, come, agent, joshua), S),
+    verifier(joshua-sans_raison_de_lecture_passive,
+             raisons_v04_interdites(Rs, [passif_reduit_avec_attribut(_), passif_reduit_voix_indeterminee(_),
+                                         passif_reduit_indetermine(_), passif_reduit_patient_ambigu(_)]), Rs).
+% « X set free by Y » est passif
+test(set_free_by) :- verifier_passif(set_free, set, peter, angel).
+% la particule ne change pas la forme : « set out by soldiers » est passif
+test(set_out_by) :- verifier_passif(set_out_by, _, jehoram, soldier).
+% participe épithète ambigu
+test(epithete_by) :- verifier_passif(stone_cast_by, cast, stone, herod).
+test(epithete_sans_by) :- lecture_actuelle_gardee(stone_cast).
+
+% l'exception en « -ed » : « beloved » reste lu
+test(beloved_sans_by) :- verifier_passif(beloved_sans_by, beloved, psyche, aucun).
+test(beloved_avec_by_real) :-
+    definition(philyra(shape), def(_, S, _)),
+    verifier(patient, role_q(S, beloved, patient, philyra), S),
+    verifier(agent, role_q(S, beloved, agent, saturn), S),
+    verifier(pas_agent, \+ role_q(S, beloved, agent, philyra), S).
+
+% forme distincte du lemme : passif sans liste de transitivité, avec ou sans « by »
+test(forme_distincte_love) :- verifier_passif(psyche, love, psyche, cupid).
+test(forme_distincte_carried_off) :- verifier_passif(carried_off, _, proserpina, pluto).
+test(forme_distincte_pulled) :- verifier_passif(pulled, pull, samson, soldier).
+test(forme_distincte_arrived) :- verifier_passif(arrived, arrive, paul, gate).
+test(forme_distincte_sans_by_ni_obj) :- verifier_passif(appeared_sans_by, appear, paul, aucun).
+
+% « aucune dépendance à la base » : des propositions avec `obj` ajoutées aux libellés ne changent aucune lecture de définition
+test(sans_dependance_a_la_base,
+     [forall(member(Id, [jehoram, joshua, arrived, appeared_sans_by, pulled, psyche, set_free, beloved_sans_by, amb_sans_by(come)]))]) :-
+    definition(Id, D1),
+    T = ['Mood'='Ind','Tense'='Pres','VerbForm'='Fin'],
+    findall(N-Net-Ms,
+            ( nth1(I, [set, come, arrive, appear, pull, love, beloved], Le), format(atom(N), '00OBJ~d', [I]),
+              positions([m('Peter','Peter','PROPN',[],2,nsubj), m(Le,Le,'VERB',T,0,root), m('Paul','Paul','PROPN',[],2,obj)], Net, Ms) ),
+            Ps),
+    setup_call_cleanup(
+        forall(member(N-Net-Ms, Ps), assertz(libelles_lus:partie(N, en, 1, propre, Net, [], [phrase(Ms)]))),
+        definition(Id, D2),
+        forall(member(N-_-_, Ps), retractall(libelles_lus:partie(N, _, _, _, _, _, _)))),
+    verifier(Id-meme_lecture, D1 =@= D2, D1/D2).
+
+% R1 au verbe lu, pas à son gouverneur
+test(conjoint_ambigu_sans_by) :-
+    definition(coord(mocked_put), def(_, S, _)), texte(coord(mocked_put), Fs),
+    verifier(mock-patient, role_q(S, mock, patient, samuel), S),
+    roles_requete(S, Rq), roles_texte(Fs, Rt),
+    findall(R-Q, member(put-R-Q, Rq), A), findall(R-Q, member(put-R-Q, Rt), B),
+    verifier(put-lecture_actuelle, A == B, A/B),
+    verifier(put-pas_patient, \+ role_q(S, put, patient, samuel), S).
+test(conjoint_ambigu_avec_by) :-
+    verifier_passif(coord(mocked_put_by), put, samuel, herod),
+    verifier_passif(coord(mocked_put_by), mock, samuel, aucun).
+test(conjoint_lu_sous_gouverneur_ambigu) :-                                        % W3
+    verifier_passif(coord(put_crowned_by), crown, samuel, angel),
+    definition(coord(put_crowned_by), def(_, S, _)),
+    verifier(put-pas_patient, \+ role_q(S, put, patient, samuel), S).
+test(conjoint_lu_sans_by_sous_come) :-                                             % W3
+    definition(coord(come_mocked), def(_, S, Rs)),
+    verifier(mock-patient, role_q(S, mock, patient, samuel), S),
+    verifier(mock-pas_agent, \+ role_q(S, mock, agent, samuel), S),
+    verifier(come-pas_patient, \+ role_q(S, come, patient, samuel), S),
+    verifier(come-agent, role_q(S, come, agent, samuel), S),
+    verifier(sans_raison_passif, raisons_passif(Rs, []), Rs).
+
+% l'option de interpreter/7 et graphe/5 suivent la même règle
+test(option_et_graphe_lecture_actuelle, [forall(member(Id, [jehoram, amb_sans_by(put), stone_cast]))]) :-
+    texte(Id, Sans), lire_libelle(Id, Avec),
+    roles_texte(Sans, R1), roles_texte(Avec, R2),
+    verifier(Id-option_memes_roles, R1 == R2, R1/R2),
+    once(cas(Id, _, en, Net, Ms)), once(requetes_iconclass:graphe(scene, en, Net, [phrase(Ms)], G)),
+    roles_texte(G, R3), verifier(Id-graphe_memes_roles, R1 == R3, R1/R3).
+test(option_passif_set_free) :-
+    lire_libelle(set_free, Fs),
+    verifier(patient, role_t(Fs, set, patient, peter), Fs),
+    verifier(agent, role_t(Fs, set, agent, angel), Fs),
+    verifier(pas_agent, \+ role_t(Fs, set, agent, peter), Fs).
+
+:- end_tests(passif_reduit_v05_r1).
+
+:- begin_tests(passif_reduit_v04_r2, [setup(preparer)]).
+
+test(by_force, [forall(member(Id-Q-Mot, [abducted_by_force-dinah-force, carried_off_by_force-proserpina-force,
+                                         led_by_land-joseph-land, delivered_by_night-peter-night]))]) :-
+    verifier_retrait(Id, by_non_agentif(_), [agent-Mot, patient-Mot, agent-Q]),
+    definition(Id, def(_, S, _)),
+    verifier(Id-sujet_patient, role_q(S, _, patient, Q), S).
+% « le verbe est alors traité comme sans by » : avec objet et nsubj, la voix est indéterminée (§ 3 ter), pas de passif avec attribut
+test(objet_et_by_force) :-
+    verifier_voix_indeterminee(anointed_by_force, anoint, david, king),
+    verifier_retrait(anointed_by_force, by_non_agentif(_), [agent-force, patient-force, agent-david]).
+% un vrai agent et un « by night » : l'agent reste, « night » est retiré avec sa raison
+test(agent_et_by_night) :-
+    verifier_retrait(delivered_angel_night, by_non_agentif(_), [agent-night, patient-night]),
+    definition(delivered_angel_night, def(_, S, _)),
+    verifier(agent_angel, role_q(S, deliver, agent, angel), S),
+    verifier(patient_peter, role_q(S, deliver, patient, peter), S).
+% la liste fermée, mot par mot
+test(liste, [forall(mot_r2(W))]) :-
+    verifier_retrait(r2_liste(W), by_non_agentif(_), [agent-W, patient-W, agent-peter]),
+    definition(r2_liste(W), def(_, S, _)),
+    verifier(W-sujet_patient, role_q(S, deliver, patient, peter), S).
+% négatifs : avec un déterminant ou un possessif, le mot de la liste reste agent
+test(liste_avec_determinant, [forall(mot_r2(W))]) :- verifier_passif(r2_det(W), deliver, peter, W).
+test(liste_avec_possessif, [forall(mot_r2(W))]) :- verifier_passif(r2_poss(W), deliver, peter, W).
+% limite (W1) : le lemme décide, un pluriel nu aussi
+test(liste_pluriel_nu) :- verifier_retrait(r2_pluriel, by_non_agentif(_), [agent-horses, agent-horse]).
+% négatifs et limites : déterminant, pluriel nu hors liste, possessif, génitif, numéral, nom propre, nom nu hors liste : agent, sans raison
+test(by_agentif, [forall(by_agentif(K, _, Q))]) :- verifier_passif(r2_agent(K), deliver, peter, Q).
+% les libellés réels de la mission
+test(by_bishop_erhard) :-
+    definition(odilia, def(_, S, Rs)), atomes(S, As),
+    verifier(agent_erhard, ( role_d(As, agent, erhard) ; role_d(As, agent, bishop) ), S),
+    % le nom complété par l'épithète est « St » (racine) : R4 ne dit pas s'il vaut « sujet » ; « st » ou « odilia » sont admis
+    verifier(patient_la_sainte, ( role_d(As, patient, odilia) ; role_d(As, patient, st) ), S),
+    verifier(odilia_pas_agent, \+ role_d(As, agent, odilia), S),
+    verifier(sans_raison_passif, raisons_passif(Rs, []), Rs).
+test(by_servant) :- verifier_passif(bathsheba, attend, bathsheba, servant).
+test(by_lot) :-
+    verifier_retrait(jonathan_lot, by_non_agentif(_), [agent-lot, patient-lot, agent-jonathan]),
+    definition(jonathan_lot, def(_, S, _)),
+    verifier(jonathan_patient, role_q(S, designate, patient, jonathan), S).
+
+
+:- end_tests(passif_reduit_v04_r2).
+
+:- begin_tests(passif_reduit_v04_r3, [setup(preparer)]).
+
+test(miracle_of_the_rod) :- verifier_ambigu(miracle, [miracle, rod]).
+test(ex_voto_of_the_woman) :- verifier_ambigu(ex_voto, ['ex-voto', woman]).
+test(ex_voto_participe_epithete) :- verifier_ambigu(ex_voto_acl, ['ex-voto', woman]).
+test(patient_ambigu_agent_garde) :-
+    verifier_ambigu(miracle_by_moses, [miracle, rod]),
+    definition(miracle_by_moses, def(_, S, _)),
+    verifier(agent_moses, role_q(S, change, agent, moses), S).
+% négatifs : un des deux noms n'est pas un nom commun : le patient est gardé
+test(mary_of_egypt) :- verifier_passif(mary_of_egypt, carry, mary, aucun).
+test(francis_of_paola) :- verifier_passif(francis_of_paola, crown, francis, angel).
+test(queen_of_sheba) :- verifier_passif(queen_of_sheba, enthrone, queen, aucun).
+test(head_of_john) :- verifier_passif(head_of_john, bring, head, aucun).
+% limite : tête nom propre, nom de « of » commun
+test(mary_of_the_cross) :- verifier_passif(mary_of_the_cross, carry, mary, aucun).
+% négatifs : la tête patient n'a pas de `nmod` en « of »
+test(participe_attache_a_woman) :-
+    definition(femme_guerie_acl, def(_, S, Rs)),
+    verifier(woman_pas_agent, \+ role_q(S, heal, agent, woman), S),
+    verifier(pas_ambigu, \+ raison_v04(passif_reduit_patient_ambigu(_), Rs), Rs).
+test(nmod_in) :- verifier_passif(homme_du_temple, heal, man, aucun).
+test(nmod_of_sur_l_agent) :- verifier_passif(by_elders_of_israel, mock, david, elder).
+
+:- end_tests(passif_reduit_v04_r3).
+
+:- begin_tests(passif_reduit_v04_r4, [setup(preparer)]).
+
+% l'analyse réelle : « St. Augustine baptized by St. Ambrose of Milan »
+test(augustine_ambrose) :-
+    verifier_nom_propre(augustine, agent, ambrose),
+    verifier_nom_propre(augustine, patient, augustine).
+test(augustine_sans_titre) :- verifier_sans_titre(augustine).
+test(agent, [forall(( titre_teste(T), relation_titre(R) ))]) :-
+    verifier_nom_propre(r4_agent(T, R), agent, ambrose),
+    verifier_nom_propre(r4_agent(T, R), patient, augustine).
+test(agent_sans_titre, [forall(( titre_teste(T), relation_titre(R) ))]) :- verifier_sans_titre(r4_agent(T, R)).
+test(sujet, [forall(( titre_teste(T), relation_titre(R) ))]) :-
+    verifier_nom_propre(r4_sujet(T, R), patient, lucy).
+test(sujet_sans_titre, [forall(( titre_teste(T), relation_titre(R) ))]) :- verifier_sans_titre(r4_sujet(T, R)).
+% négatifs : un titre sans nom propre reste la tête ; une tête qui n'est pas un titre n'est pas remplacée
+test(by_a_saint) :- verifier_passif(by_a_saint, baptize, augustine, saint).
+test(tete_qui_n_est_pas_un_titre) :- verifier_passif(by_mary_magdalene, mock, peter, mary).
+
+:- end_tests(passif_reduit_v04_r4).
+
+:- begin_tests(passif_reduit_v04_obliques, [setup(preparer)]).
+
+test(forme_de, [forall(member(Mot, [shape, form, guise]))]) :-
+    verifier_retrait(philyra(Mot), oblique_non_lu(_, _), [lieu-Mot, lieu-horse]),
+    definition(philyra(Mot), def(_, S, _)),
+    verifier(patient_philyra, role_q(S, beloved, patient, philyra), S),
+    verifier(agent_saturn, role_q(S, beloved, agent, saturn), S).
+% négatif : un lieu ordinaire reste un lieu
+test(lieu_ordinaire) :-
+    verifier_passif(dans_le_temple, behead, peter, aucun),
+    definition(dans_le_temple, def(_, S, _)),
+    verifier(lieu_temple, role_q(S, behead, lieu, temple), S).
+% limite : « in the middle of » n'est pas une des trois locutions
+test(au_milieu_de) :- verifier_passif(au_milieu_du_temple, behead, peter, aucun).
+% négatif : un verbe non lu par la règle (présent) garde sa lecture
+test(forme_au_present_inchangee) :- verifier_memes_roles_que_texte(forme_au_present).
+test(dieu_trone_sans_instrument) :-
+    verifier_retrait(dieu_trone, oblique_non_lu(_, _), [instrument-sceptre, instrument-globe, agent-god, agent-father]).
+% négatif : avec un agent affirmé, « with » donne toujours l'instrument
+test(instrument_avec_agent) :-
+    verifier_passif(lapide_par_des_soldats, stone, stephen, soldier),
+    definition(lapide_par_des_soldats, def(_, S, _)),
+    verifier(instrument_stone, role_q(S, stone, instrument, stone), S).
+% limite : un « by » sans déterminant n'affirme pas d'agent : pas d'instrument non plus (R2 et obliques)
+test(by_force_puis_with) :-
+    verifier_retrait(lapide_par_force, by_non_agentif(_), [agent-force, instrument-stone]),
+    verifier_retrait(lapide_par_force, oblique_non_lu(_, _), [instrument-stone]).
+test(instrument_au_present_inchange) :- verifier_memes_roles_que_texte(frappe_au_present).
+test(fragment_de_notation, [forall(member(Id, [fragment_lettre, fragment_nombre]))]) :-
+    definition(Id, def(Statut, S, Rs)),
+    verifier(Id-raison, raison_v04(oblique_non_lu(_, _), Rs), def(Statut, Rs)),
+    verifier(Id-partielle, Statut == partielle, def(Statut, Rs)),
+    atomes(S, As),
+    verifier(Id-aucun_role_au_fragment,
+             \+ ( member(role(_, _, X), As), designations(As, X, Ws), member(W, Ws), memberchk(W, [a, '31', '25', '1']) ), S),
+    verifier(Id-patient_gardé, role_q(S, mention, patient, gesture), S).
+test(nombre_seul_hors_notation) :-
+    definition(en_325, def(_, _, Rs)),
+    verifier(pas_oblique_non_lu, \+ raison_v04(oblique_non_lu(_, _), Rs), Rs).
+
+% § 3 quinquies : les obliques valent aussi en voix indéterminée
+test(voix_indeterminee_oblique, [forall(oblique_voix(K, _, Mot))]) :-
+    verifier_voix_indeterminee(voix_oblique(K), consecrate, nicholas, bishop),
+    verifier_retrait(voix_oblique(K), oblique_non_lu(_, _), [instrument-Mot, lieu-Mot]).
+% négatif : un lieu ordinaire reste un lieu en voix indéterminée
+test(voix_indeterminee_lieu_garde) :-
+    verifier_voix_indeterminee(voix_temple, consecrate, nicholas, bishop),
+    definition(voix_temple, def(_, S, Rs)),
+    verifier(lieu, role_q(S, consecrate, lieu, temple), S),
+    verifier(pas_oblique_non_lu, \+ raison_v04(oblique_non_lu(_, _), Rs), Rs).
+% négatif : avec un agent « by » (passif avec attribut), « with » garde l'instrument
+test(attribut_avec_agent_garde_l_instrument) :-
+    verifier_attribut(attribut_with, anoint, david, soldier, king),
+    definition(attribut_with, def(_, S, Rs)),
+    verifier(instrument, role_q(S, anoint, instrument, stone), S),
+    verifier(pas_oblique_non_lu, \+ raison_v04(oblique_non_lu(_, _), Rs), Rs).
+% limite : un verbe qui garde la lecture actuelle (R1) garde ses obliques
+test(lecture_actuelle_garde_les_obliques, [forall(member(Id, [set_out_with, come_forme]))]) :- lecture_actuelle_gardee(Id).
+
+:- end_tests(passif_reduit_v04_obliques).
+
+:- begin_tests(passif_reduit_v04_prudence, [setup(preparer)]).
+
+test(samuel_toujours_juste) :- verifier_passif(samuel, suckle, samuel, hannah).
+% toute raison de retrait rend la ligne partielle (sur toutes les fixtures)
+test(raison_de_retrait_rend_partielle, [forall(cas(Id, _, _, _, _))]) :-
+    definition(Id, def(Statut, _, Rs)),
+    (   member(M, [by_non_agentif(_), passif_reduit_patient_ambigu(_), oblique_non_lu(_, _)]), raison_v04(M, Rs)
+    ->  verifier(Id-partielle, Statut == partielle, def(Statut, Rs))
+    ;   true
+    ).
+% la propriété du § 4 refuse un rôle retiré sans raison, et l'admet avec la raison qui le couvre
+test(la_propriete_refuse_un_retrait_sans_raison, [fail]) :-
+    texte(lapide_par_force, Fs),
+    pas_plus_permissive(partielle, requete(x, et([nom(v(a), ['STEPHEN']), evenement(v(b), stone), role(v(b), patient, v(a))])), [], Fs).
+test(la_propriete_refuse_un_retrait_compile, [fail]) :-
+    texte(lapide_par_des_soldats, Fs),
+    pas_plus_permissive(compilee, requete(x, et([nom(v(a), ['STEPHEN']), evenement(v(b), stone), role(v(b), patient, v(a))])),
+                        [oblique_non_lu(stone, with)], Fs).
+
+:- end_tests(passif_reduit_v04_prudence).
+
+% § 2 et § 4 : les descriptions d'œuvres sont inchangées
+:- begin_tests(passif_reduit_v04_textes, [setup(preparer)]).
+
+test(textes_actifs, [forall(member(Id-Le-Q, [augustine-baptize-augustine, abducted_by_force-abduct-dinah, psyche-love-psyche,
+                                             carried_off-carry-proserpina, delivered_by_night-deliver-peter,
+                                             lapide_par_force-stone-stephen,
+                                             set_free-set-peter, beloved_sans_by-beloved-psyche,
+                                             jonathan_lot-designate-jonathan, head_of_john-bring-head]))]) :-
+    texte(Id, Fs),
+    verifier(Id-agent, role_t(Fs, Le, agent, Q), Fs),
+    verifier(Id-pas_patient, \+ role_t(Fs, Le, patient, Q), Fs).
+% R4 ne vaut que pour « le sujet et l'agent lus par la règle » : un texte garde le titre
+test(texte_garde_le_titre, [forall(member(Id, [augustine, r4_sujet(st, flat), r4_agent(st, flat), r4_agent(saint, appos)]))]) :-
+    texte(Id, Fs),
+    verifier(Id-titre_garde, ( member(entite(_, T, _), Fs), mots_de(T, Ws), titre_present(Ws) ), Fs).
+% l'instrument sans agent « by » n'est retiré qu'aux définitions
+test(texte_garde_l_instrument) :-
+    texte(instrument, Fs), verifier(instrument, role_t(Fs, stone, instrument, stone), Fs).
+
+:- end_tests(passif_reduit_v04_textes).
+
+% ================================================================================================================================
+% Le générateur de la v0.4 ; l'oracle est le § 3 quater écrit ici
+% ================================================================================================================================
+
+% v4(Verbe, Sujet, By, Autre). verbe4(Nom, Forme, Lemme, Particule, Classe) : Classe = ambigu (forme = lemme) ou distinct
+verbe4(suckle, suckled, suckle, sans, distinct).
+verbe4(behead, beheaded, behead, sans, distinct).
+verbe4(crown, crowned, crown, sans, distinct).
+verbe4(love, loved, love, sans, distinct).
+verbe4(heal, healed, heal, sans, distinct).
+verbe4(carry_off, carried, carry, off, distinct).
+verbe4(arrive, arrived, arrive, sans, distinct).
+verbe4(beloved, beloved, beloved, sans, distinct).                                  % exception en « -ed »
+verbe4(set, set, set, sans, ambigu).
+verbe4(set_out, set, set, out, ambigu).
+verbe4(put, put, put, sans, ambigu).
+verbe4(cut, cut, cut, off, ambigu).
+verbe4(come, come, come, sans, ambigu).
+verbe4(cast, cast, cast, sans, ambigu).
+verbe4(spread, spread, spread, sans, ambigu).
+
+tirer4(v4(V, Su, By, Autre)) :-
+    findall(K, verbe4(K, _, _, _, _), Ks), random_member(V, Ks),
+    random_member(Su, [nom, nom, nom, de, titre, reine]),
+    random_member(T, [st, 'St', 's.', saint]), random_member(R, [flat, appos, compound, nmod]),
+    findall(W, mot_r2(W), Ws), random_member(Nu, Ws), random_member(Hors, [servant, lightning, fire, order]),
+    random_member(By0, [aucun, aucun, propre, det, det_liste(Nu), nu(Nu), nu(Nu), hors(Hors), pluriel, poss, num, titre]),
+    ( By0 == titre -> By = titre(T, R) ; By = By0 ),
+    random_member(Autre, [sans, sans, with, forme(shape), forme(form), forme(guise), temple]).
+
+sujet4(nom, nom('Samuel')).
+sujet4(de, de(miracle, rod)).
+sujet4(titre, titre(st, flat, 'Lucy')).
+sujet4(reine, reine).
+by4(aucun, sans, aucun).
+by4(propre, by(propre('Herod')), agent(herod)).
+by4(det, by(det(a, soldier)), agent(soldier)).
+by4(det_liste(N), by(det(the, N)), agent(N)).
+by4(nu(N), by(nu(N)), non(N)).
+by4(hors(N), by(nu(N)), agent(N)).
+by4(pluriel, by(pluriel(soldiers, soldier)), agent(soldier)).
+by4(poss, by(poss(servant)), agent(servant)).
+by4(num, by(num(one, soldier)), agent(soldier)).
+by4(titre(T, R), by(titre(T, R, 'Ambrose')), agent(ambrose)).
+autre4(sans, sans).
+autre4(with, with(stones, stone)).
+autre4(forme(M), forme(M)).
+autre4(temple, temple).
+
+enonce4(v4(V, Su, By, Autre), Specs) :-
+    verbe4(V, Forme, Lemme, Prt, _), sujet4(Su, S), by4(By, GBy, _), autre4(Autre, GA),
+    participe(Forme, Lemme, Prt, S, sans, [GBy, GA], Specs).
+
+% lu4(+Enonce) : R1 (v0.5) : la règle lit le verbe
+lu4(v4(V, _, By, _)) :- verbe4(V, _, _, _, C), ( C == distinct -> true ; by4(By, _, agent(_)) ).
+
+% conforme4(+Enonce, +Definition, +FaitsTexte)
+conforme4(E, def(Statut, Q, Rs), Fs) :-
+    \+ lu4(E), !, E = v4(_, _, By, _),
+    roles_requete(Q, Rq), roles_texte(Fs, Rt),
+    subtract(Rq, Rt, []), subtract(Rt, Rq, Manque),
+    (   by4(By, _, non(N))
+    ->  \+ role_q(Q, _, agent, N), ( Manque == [] -> true ; forall(member(M, Manque), M = _-agent-N), raison_v04(by_non_agentif(_), Rs) )
+    ;   Manque == []
+    ),
+    raisons_v04_interdites(Rs, [passif_reduit_avec_attribut(_), passif_reduit_voix_indeterminee(_), passif_reduit_indetermine(_),
+                                passif_reduit_patient_ambigu(_), oblique_non_lu(_, _)]),
+    Statut \== invalide.
+conforme4(v4(_, Su, By, Autre), def(Statut, Q, Rs), Fs) :-
+    by4(By, _, Effet),
+    conforme_sujet(Su, Q, Rs),
+    conforme_by(Effet, Q, Rs),
+    conforme_autre(Autre, Effet, Q, Rs, Fs),
+    (   ( Su == de ; Effet = non(_) ; Autre = forme(_) ; Autre == with, Effet \= agent(_) ) -> Statut == partielle ; true ),
+    \+ raison_v04(passif_reduit_avec_attribut(_), Rs), \+ raison_v04(passif_reduit_voix_indeterminee(_), Rs),
+    \+ raison_v04(passif_reduit_indetermine(_), Rs).
+conforme_sujet(nom, Q, Rs) :-
+    role_q(Q, _, patient, samuel), \+ role_q(Q, _, agent, samuel), \+ raison_v04(passif_reduit_patient_ambigu(_), Rs).
+conforme_sujet(reine, Q, Rs) :-                                                     % R3 précisée : NOUN « of » PROPN
+    role_q(Q, _, patient, queen), \+ role_q(Q, _, agent, queen), \+ raison_v04(passif_reduit_patient_ambigu(_), Rs).
+conforme_sujet(titre, Q, Rs) :-
+    atomes(Q, As), role_d(As, patient, lucy), \+ role_d(As, agent, lucy), \+ raison_v04(passif_reduit_patient_ambigu(_), Rs),
+    \+ ( member(role(_, patient, X), As), designations(As, X, Ws), titre_present(Ws) ).
+conforme_sujet(de, Q, Rs) :-
+    raison_v04(passif_reduit_patient_ambigu(_), Rs),
+    \+ ( member(N, [miracle, rod]), member(R, [patient, agent]), role_q(Q, _, R, N) ).
+conforme_by(aucun, _, Rs) :- \+ raison_v04(by_non_agentif(_), Rs).
+conforme_by(agent(A), Q, Rs) :-
+    atomes(Q, As), role_d(As, agent, A), \+ role_d(As, patient, A), \+ raison_v04(by_non_agentif(_), Rs),
+    \+ ( member(role(_, agent, X), As), designations(As, X, Ws), titre_present(Ws) ).
+conforme_by(non(N), Q, Rs) :-
+    raison_v04(by_non_agentif(_), Rs), \+ role_q(Q, _, agent, N), \+ role_q(Q, _, patient, N).
+conforme_autre(sans, _, _, Rs, _) :- \+ raison_v04(oblique_non_lu(_, _), Rs).
+conforme_autre(temple, _, Q, Rs, Fs) :-
+    \+ raison_v04(oblique_non_lu(_, _), Rs), roles_de_qui(Q, Fs, temple).
+conforme_autre(with, agent(_), Q, Rs, Fs) :- !,
+    \+ raison_v04(oblique_non_lu(_, _), Rs), roles_de_qui(Q, Fs, stone).
+conforme_autre(with, _, Q, Rs, _) :- raison_v04(oblique_non_lu(_, _), Rs), \+ role_q(Q, _, instrument, stone).
+conforme_autre(forme(M), _, Q, Rs, _) :-
+    raison_v04(oblique_non_lu(_, _), Rs), \+ role_q(Q, _, lieu, M), \+ role_q(Q, _, lieu, horse).
+% les rôles de Qui sont ceux de la lecture actuelle (« les autres compléments gardent leur lecture »)
+roles_de_qui(Q, Fs, Qui) :-
+    roles_requete(Q, Rq), roles_texte(Fs, Rt),
+    findall(R, member(_-R-Qui, Rq), A0), sort(A0, A), findall(R, member(_-R-Qui, Rt), B0), sort(B0, B), A == B.
+
+campagne4(Graine) :-
+    preparer,
+    set_random(seed(Graine)), nombre_de_cas(N),
+    length(Es, N), maplist(tirer4, Es),
+    findall(E-D-Motif,
+            ( member(E, Es), enonce4(E, Sp), positions(Sp, Net, Ms),
+              compiler_mots('99Z0', en, Net, Ms, compilation(_, _, _, S, _, St, Rs, _)),
+              once(interpretation:interpreter(Net, en, description, [phrase(Ms)], Fs)),
+              D = def(St, S, Rs),
+              (   \+ conforme4(E, D, Fs) -> Motif = oracle
+              ;   \+ pas_plus_permissive(St, S, Rs, Fs) -> Motif = plus_permissive
+              )
+            ), Echecs),
+    % la campagne n'est pas vide : chaque dimension est tirée
+    forall(member(K, [miracle_ambigu, reine, by_nu, hors_liste, forme, with_sans_agent, ambigu_sans_agent, ambigu_avec_agent, agentif]),
+           once(( member(E, Es), classe4(E, K) ))),
+    (   Echecs == [] -> true
+    ;   length(Echecs, NE), format(user_error, "  v0.5 : graine ~d : ~d echecs sur ~d~n", [Graine, NE, N]),
+        findall(Lg-X, ( member(X, Echecs), X = E-_-_, enonce4(E, Sp), length(Sp, Lg) ), P0), keysort(P0, [_-(E1-D1-M1)|_]),
+        enonce4(E1, Sp1), positions(Sp1, Net1, _),
+        format(user_error, "  exemple minimal : ~q « ~w » ; motif ~w, obtenu ~q~n", [E1, Net1, M1, D1]),
+        fail
+    ).
+classe4(E, miracle_ambigu) :- E = v4(_, de, _, _), lu4(E).
+classe4(E, reine) :- E = v4(_, reine, _, _), lu4(E).
+classe4(E, by_nu) :- E = v4(_, _, nu(_), _), lu4(E).
+classe4(E, hors_liste) :- E = v4(_, _, hors(_), _), lu4(E).
+classe4(E, forme) :- E = v4(_, _, _, forme(_)), lu4(E).
+classe4(E, with_sans_agent) :- E = v4(_, _, aucun, with), lu4(E).
+classe4(E, ambigu_sans_agent) :- \+ lu4(E).
+classe4(E, ambigu_avec_agent) :- E = v4(V, _, _, _), verbe4(V, _, _, _, ambigu), lu4(E).
+classe4(E, agentif) :- E = v4(_, _, propre, _), lu4(E).
+
+:- begin_tests(passif_reduit_v04_generateur, [setup(preparer)]).
+
+test(graine_fixee) :- graine_fixee(G), campagne4(G).
+test(graine_variable) :- graine_variable(G), campagne4(G).
+
+:- end_tests(passif_reduit_v04_generateur).
