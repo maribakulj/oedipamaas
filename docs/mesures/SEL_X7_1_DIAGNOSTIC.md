@@ -25,23 +25,30 @@ Rien ici ne retire un sens, ne touche au noyau ni n'entre dans le K de productio
 On classe les sens candidats de chaque occurrence annotée. Le classement est **projeté sur l'occurrence** : on ignore
 les interactions entre atomes d'une même preuve (§ 7.6 de `POLITIQUE_PREFERENCE.md`). C'est une limite déclarée.
 
-- **L, la clé primaire.** Le noyau range d'abord par le nombre d'hypothèses de l'appui. On l'approche, par sens, par
-  le nombre d'hypothèses de connaissance de son fondement : 0 si `fondement = attestee`, 1 sinon. L'implémenteur
-  **vérifie** cette approximation contre `hypotheses_d_appui/5` (`oedipamaas/socle/satisfaction.pl`), et escalade si
-  elle est fausse au lieu de la corriger à sa façon.
-- **B3, l'ordre historique** : (L, ordre standard du nœud K). C'est l'ordre `msort` du noyau à la même approximation.
-- **B2, le rang de traduction cumulé** : (L, clé, ordre standard du nœud K), où la clé est celle que rend
-  `preference:cle_candidat(rang_traduction_cumule, ctx(LT, LT), candidat(Atome, appui(_, _, _, chemin(W, [S0])), [], L), Cle)`,
+- **L n'entre pas dans la projection** (rectifié le 23/12, avant tout calcul). La spécification initiale approchait la
+  clé primaire L du noyau par le fondement du sens (0 si attesté, 1 sinon). L'implémenteur a montré, en lisant
+  `hypotheses_d_appui/5` et sur un K jouet, que cette approximation est fausse : L compte aussi chaque pas d'inclusion
+  non certain du chemin de S0 au type demandé (les 25 584 faits `inclus` du K d'E11 sont tous des hypothèses), et en R1
+  il est égal pour tous les sens. L dépend donc du type demandé par la requête, que l'occurrence seule n'a pas. On ne le
+  simule pas. X7.1 diagnostique **la clé de la politique**, à L égal ; l'effet sur les preuves réelles, L compris, est
+  l'objet de X7.10. La variante « fondement » est rapportée à part, sous le nom B2-f, comme indication, jamais comme
+  l'ordre du noyau.
+- **B3, l'ordre historique** projeté : l'ordre standard du nœud K (le départage du noyau à hypothèses égales).
+- **B2, le rang de traduction cumulé** : (clé, ordre standard du nœud K), où la clé est celle que rend
+  `preference:cle_candidat(rang_traduction_cumule, ctx(LT, LT), candidat(Atome, appui(_, _, _, chemin(W, [S0])), [], 0), Cle)`,
   après `preference:preparer_politique(rang_traduction_cumule, Base, _)`. Atome est un atome de la catégorie du sens
   (`type` pour n, `propriete` pour a, `evenement` pour v, `relation` pour r), W le lemme de la feuille, S0 le nœud K.
-  L'index est celui de l'état E11 : `campagnes_2012/c5_suivante/rejeu_e11/pref/base/rangs_sens.pl` (son empreinte est
-  contrôlée par `preparer_politique/3` ; un index périmé est une erreur, sans dérogation).
-- **B1, le premier sens** : en anglais, le numéro de sens WordNet du lemme ; en français, sans objet ici (B1 et B2 se
-  confondent presque, et l'étude ne définit B1 fr que par le rang du synset dans K). On ne le calcule qu'en anglais, et
-  seulement s'il diffère de B2 sur une occurrence au moins ; sinon on le dit.
+  L'index : celui de l'état E11 (`rejeu_e11/pref/base/rangs_sens.pl`) est refusé par le code de `main`, parce que
+  `empreinte_code.pl` a changé (P6). On l'a reconstruit avec le code de `main` dans
+  `sel_jeu/x7_1/base_rangs_main/` : son `rangs_sens.pl` est identique octet pour octet à celui d'E11 (sha256 `15944d9e…`).
+  On emploie ce dernier, sans dérogation.
+- **B2-f** : (fondement, clé, nœud), avec fondement 0 si attesté, 1 sinon. Indicatif (voir ci-dessus).
+- **B1, le premier sens** : en anglais, la clé de B2 est déjà le numéro de sens WordNet du mot lui-même (§ 7.3 de
+  `POLITIQUE_PREFERENCE.md`) : B1 et B2 coïncident par définition, on ne calcule pas B1. En français, l'étude ne le
+  définit que par le rang du synset dans K ; on ne le calcule pas non plus.
 - **B0, l'aléatoire** : l'espérance exacte sur tous les ordres.
 
-Les ex æquo résiduels de B2 (même L, même clé) sont départagés par l'ordre standard du nœud, comme dans le noyau. On
+Les ex æquo résiduels de B2 (même clé) sont départagés par l'ordre standard du nœud, comme dans le noyau. On
 rapporte **en plus** la valeur moyenne sur le groupe de tête (espérance sur les ordres des ex æquo), pour montrer ce
 que ce départage arbitraire décide (M3 de `POLITIQUE_PREFERENCE.md`).
 
@@ -71,7 +78,8 @@ que ce départage arbitraire décide (M3 de `POLITIQUE_PREFERENCE.md`).
   occurrences (graine `20261223:x7_1`), mêlés aux premiers dans un ordre aléatoire : l'annotateur ne sait pas quels
   couples sont en tête d'une politique.
 - **Ce qu'il voit** : le texte avec l'occurrence marquée, le lemme, la catégorie, la glose WordNet ou la définition
-  DBnary, et l'étiquette finale N. Ni rang, ni politique, ni nœud, ni notation, ni sortie du moteur.
+  DBnary, les libellés du sens (lemmes anglais et français, comme dans les feuilles du pilote : sans eux, un concept AAT
+  sans glose n'est pas identifiable), et l'étiquette finale N. Ni rang, ni politique, ni nœud, ni notation, ni sortie du moteur.
 - **Étiquettes** : E1 (ce n'est pas un sens de ce mot dans la langue : défaut d'inventaire ou d'alignement), E2 (sens
   réel du mot, que ce texte exclut), E3 (sens réel du mot, étranger au vocabulaire des descriptions d'œuvres, quel que
   soit le texte), avec une justification d'une ligne. E1 l'emporte : un sens qui n'est pas un sens du mot est E1 même
@@ -84,7 +92,7 @@ que ce départage arbitraire décide (M3 de `POLITIQUE_PREFERENCE.md`).
 ## 6. Les sorties
 
 - **Données** (hors dépôt) : `campagnes_1912/sel_jeu/x7_1/` : `classements/` (une ligne par couple : occurrence,
-  sens, L, clé B2, rang de tête B2 et B3), `typage/` (feuilles, annotations, arbitrage, scellés), `mesure/`
+  sens, clé B2, fondement, rangs B2, B2-f et B3), `typage/` (feuilles, annotations, arbitrage, scellés), `mesure/`
   (`resultats.json`, `RESULTATS_X7_1.md`), `MANIFESTE.json` (commit, empreintes de l'index, des feuilles et des
   annotations), `SHA256SUMS`.
 - **Dépôt** : l'outil de classement Prolog sous `outils/sel/`, ses tests sous `tests/plunit/`, l'évaluateur Python
