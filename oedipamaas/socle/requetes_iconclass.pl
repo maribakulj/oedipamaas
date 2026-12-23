@@ -70,6 +70,10 @@
     compiler_sans_garde_l11s/3 (interne) recompile la ligne sans elle, par compiler_brute/4 (Levees = [l11s]), puis necessaire_separee:affiner_compilation/2 et le contrôle R3). La ligne repasse par tous les détecteurs ; si elle devient compilee, elle porte la
     note recuperee(l11_verbe_seul) (analyse_corrigee:note/1) ; sinon la note est retirée (retirer_recuperations/3).
 
+    PR-2a (distribution_classe.pl ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) : la branche d'une classe en « ou » qui n'est que le complément
+    d'une tête reçoit la tête et la relation ; une abstention ou une branche au lemme douteux ajoute une raison. Appliqué dans compiler/3, après la
+    décision de statut : une ligne ne devient jamais compilee par cette règle ; Nec n'est pas changée.
+
     La condition nécessaire (Nec) est compilée à part, après tout le reste (F-5 (a), necessaire_separee.pl ; docs/INTEGRATION_NOYAU.md, § 8) :
     compiler/3 appelle compiler_brute/3 (= compiler_brute/4 sans garde levée ; la compilation décrite ci-dessus, avec Nec = les seuls types, noms et genres de la
     suffisante), puis necessaire_separee:affiner_compilation/2, qui remplace par ⊤ les atomes que le libellé ne donne que sous un marqueur
@@ -98,6 +102,7 @@
 :- use_module(arbre).
 :- use_module(fidelite, []).
 :- use_module(necessaire_separee, []).
+:- use_module(distribution_classe, []).
 :- use_module(empreinte_code, []).
 
 compiler(N, L, Compilation) :-
@@ -135,25 +140,31 @@ compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons
     b_setval(gardes_levees, Levees),                        % lot 1 : [] ou [l11s] (compiler_sans_garde_l11s/3)
     (   pas_pris_en_charge(N, Type0, R)
     ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [R], Famille = Type0-aucune
-    ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs00), E, ( Rs00 = [exception(E)], F = aucune, Type = Type0 ))
-    ->  partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
+    ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs000), E, ( Rs000 = [exception(E)], F = aucune, Type = Type0 ))
+    ->  partition(est_reformulation, Rs000, Refs, Rs00),     % PR-2a : la distribution des alternatives, au plus une
+        ( Refs = [Ref] -> true ; Refs == [] -> Ref = aucune ),
+        partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
         (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
         ;   S0 = requete(N, F), N0 = requete(N, Fn),
             requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
             append([Es, Esn], Ef),
             Famille0 = Type,
             decision_de_statut(Ef, Rs0, Decision),
-            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
-            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+            (   Decision == invalide -> St1 = invalide, append(Rs0, [mal_formee(Ef)], Rs1), Su1 = S0, Ne1 = N0
+            ;   Decision == non_prise_en_charge -> St1 = non_prise_en_charge, Rs1 = Rs0, Su1 = S0, Ne1 = N0
             ;   Decision == corriger                                         % compilee jusqu'ici : les corrections conservatrices
             ->  corrections_conservatrices(N, L, Type, F, Nv0, Nv),
-                statut_apres_corrections(Nv, Rs0, Statut, Raisons),
-                (   Statut == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
-                ;   Suff = S0, Nec = N0
+                statut_apres_corrections(Nv, Rs0, St1, Rs1),
+                (   St1 == non_prise_en_charge -> Su1 = aucune, Ne1 = aucune        % C7 : jamais une requête
+                ;   Su1 = S0, Ne1 = N0
                 )
-            ;   Statut = partielle, Raisons = Rs0, Suff = S0, Nec = N0
+            ;   St1 = partielle, Rs1 = Rs0, Su1 = S0, Ne1 = N0
             ),
-            (   Suff == aucune -> Famille = Famille0-aucune ; famille(Type, F, Famille) )
+            % PR-2a, après la décision de statut (les détecteurs ont jugé la lecture par segments) : jamais vers compilee
+            (   ( Su1 == aucune ; St1 == invalide ) -> Statut = St1, Raisons = Rs1, Suff = Su1, Nec = Ne1
+            ;   distribution_classe:reformuler(Ref, St1, Rs1, Su1, Ne1, Statut, Raisons, Suff, Nec)
+            ),
+            (   Suff = requete(_, Ff) -> famille(Type, Ff, Famille) ; Famille = Famille0-aucune )
         )
     ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons = [echec], Famille = Type0-aucune
     ).
@@ -204,6 +215,7 @@ detecter(Nom, But, Rs, Liste) :-
     ;   Liste = [detecteur_en_echec(Nom)]
     ).
 est_nouvelle(nouvelle(_)).
+est_reformulation(reformulation(_, _)).
 
 pas_pris_en_charge(N, _, cle) :- sub_atom(N, _, _, _, '(+'), !.
 pas_pris_en_charge(N, _, gabarit_a_remplir) :- sub_atom(N, _, _, _, '(...)'), !.
@@ -271,6 +283,7 @@ compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
 compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
     definitions:mots(Ph, Ws0), definitions:defini(Ws0, Ws), definitions:segments_complets(L, Ws, Ss),
+    definitions:segments_avant_reprise(Ws, Ss0),
     findall(Cs1-Ra-S, ( member(S, Ss), debuts_du_segment(S, Ds), graphe_requete(Fs, Ph, debuts(Ds), Cs0, Ra0), Cs0 \== [],
                        heritage(N, L, Cs0, Cs1), liens_apres_heritage(Cs0, Cs1, Rh), append(Ra0, Rh, Ra) ), Alts0),
     Alts0 \== [], tete_partagee_a_droite(L, Alts0, Alts),
@@ -290,7 +303,9 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     (   F0 = ou(_) -> garde(c1, fidelite:union_non_resolue(N, L, SsTous, Termes), coordination_non_resolue(Termes), Rc1) ; Rc1 = [] ),
     % C5 : le contexte avant le dernier « : » n'est abandonné que si le terme défini en est un hyponyme
     garde(c5, fidelite:contexte_coupe(L, Ws0, SsTous), contexte_coupe, Rc5),
-    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv], Rs2), sort(Rs2, Rs).
+    ( F0 = ou(_) -> distribution_classe:alternatives(L, Ws0, Ss0, Ss, Alts, Ref) ; Ref = aucune ),
+    ( Ref == aucune -> Rd = [] ; Rd = [Ref] ),
+    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv], Rs2), sort(Rs2, Rs5), append(Rs5, Rd, Rs).
 
 % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
 % demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/3, comme outils/requetes/compiler_tout.pl)

@@ -867,3 +867,35 @@ n'est plus comptée comme un passage dû à C14 (40 passages au lieu de 41 ; 39 
 le registre, elle garde la raison de C24 et reçoit en plus celle de C14. `tests/plunit/test_defauts_ressource.pl` le
 vérifie ligne à ligne, avec l'ancien et le nouveau compte. La règle « une compilation déjà partielle est inchangée,
 raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un détecteur postérieur s'ajoutent.
+
+## 13. PR-2a : la distribution des alternatives des classes (`oedipamaas/socle/distribution_classe.pl`)
+
+Spécification : `SPEC_OU_DISTRIBUE.md`, version 0.2 (23/12). Une classe est lue comme un « ou » de ses segments. Quand un
+segment n'est que le complément d'une tête dite dans un autre (« peinture du corps ou du visage », 31A515), la branche était
+plus générale que l'énoncé (« Le visage d'un enfant. » recevait 31A515). Contrairement aux corrections précédentes, celle-ci
+**modifie des requêtes** ; elle ne fait qu'ajouter des conditions à une branche, en retirer une, ou ajouter une raison.
+
+### 13.1 La règle
+- **Point d'application** : `requetes_iconclass:compiler/3`, classes dont la requête est un `ou`, après la décision de statut.
+  Les détecteurs C1 à C13 jugent toujours la lecture par segments ; les raisons existantes restent ; une ligne ne devient
+  jamais `compilee` par cette règle. La nécessaire n'est pas changée (sans branche restante, ni l'une ni l'autre requête).
+- **Distribution** : C2 est conjoint de C1 et C1 dépend de H (`nmod`, `obl`, `amod`, `acl`, « with/avec ») ; ou (E1) C2 est
+  conjoint de H et porte exactement le marqueur d'un complément C1 de H (de, du, d', of, with, avec, en ; pas « des »). La
+  branche de C2 reçoit les atomes de H (type, propriétés, nom) et la relation qui liait H à C1, reportée sur C2.
+- **Abstention** (`coordination_non_resolue`, `partielle`, aucune recopie sur la ligne) : complément porté par la dernière
+  tête et absent de la première (ou rattaché à la première mais écrit après la dernière) ; E1 avec un marqueur différent ou
+  absent, ou deux compléments au même marqueur ; préposition propre à C2 autre que celle de C1 ; H conjoint ou nié ; relation
+  de H à C1 non lue (jamais un type, une propriété ni un `meme` seuls) ; « or/and » écrit sans `conj` devant un complément.
+- **Lemme douteux** (E2, français) : une branche réduite à un nom pluriel dont le lemme employé par la requête n'est ni la
+  forme ni la forme moins « s » ou « x » final est retirée (`alternative_lemme_douteux(Forme)`, `partielle` ; sans branche
+  restante, `non_prise_en_charge`). Un lemme égal à la forme n'est pas douteux (§ 3 de la spécification : « lemme différent de
+  la forme »).
+
+### 13.2 Limites déclarées
+- Les gouverneurs hors de la liste (objet d'un verbe, composé anglais, `compound`) ne sont pas distribués.
+- E2 applique la définition à la lettre : « métaux » → « métal » et « travaux » → « travail », lemmes justes mais pluriels
+  irréguliers, sont retirés. C'est une perte de rappel, jamais un faux.
+- E1 compare les marqueurs à la lettre : « de » et « d' » diffèrent (abstention).
+- Les raisons d'abstention s'ajoutent aussi à des lignes déjà `partielle`, dont la requête ne change pas.
+- Les scènes (PR-2b) et les descriptions d'œuvres ne sont pas concernées.
+- Tests de développement : `tests/plunit/test_distribution_classe.pl` ; tests de spécification : `test_ou_distribue_spec*.pl`.

@@ -248,10 +248,14 @@ segments_([M|Ms], Acc, Ss) :- segments_(Ms, [M|Acc], Ss).
 %     précédent s'il est le dernier) ;
 %   - un segment elliptique reprend le contexte partagé (distribuer/3).
 segments_complets(L, Ws, Ss) :-
+    segments_avant_reprise(Ws, Ss2),
+    distribuer(L, Ss2, Ss).
+
+% les mêmes segments, avant la reprise du contexte partagé : chaque mot n'est que dans le sien (distribution_classe.pl)
+segments_avant_reprise(Ws, Ss) :-
     segments(Ws, Ss0),
     exclude(segment_exemple, Ss0, Ss1),
-    joindre_sans_nom(Ss1, Ss2),
-    distribuer(L, Ss2, Ss).
+    joindre_sans_nom(Ss1, Ss).
 
 segment_exemple([mot(_, E, _, _, _, _, _, _, _), mot(_, '.', _, _, _, _, _, _, _), mot(_, G, _, _, _, _, _, _, _)|_]) :-
     downcase_atom(E, e), downcase_atom(G, g), !.
