@@ -502,9 +502,11 @@ plan qui décide**, pas le compte d'erreurs.
   sur 200 codes indépendants, admettrait 10 erreurs au lieu de 9 pour B et 6 au lieu de 4 pour A : il n'est donc jamais
   employé seul) ; elle reste définie quand aucune erreur n'est observée (le bootstrap dégénère alors). Pas de seuil séparé
   sur n' : la borne (b) le pénalise déjà.
-- Quand le bootstrap est dégénéré (aucune erreur, ou toutes les répliques égales), l'effet de plan n'est pas estimable :
-  on prend alors le plus défavorable, d = n / nombre de textes (chaque texte compte pour une observation). Ainsi 200 codes
-  justes venus d'un seul texte valent une observation, et ne qualifient rien.
+- **Dispersion minimale** : une cellule (famille × langue × vue) n'est qualifiable que si ses codes jugés viennent d'au moins
+  **50 textes distincts** et qu'aucun texte n'en fournit plus de **10 %**. Quand le bootstrap est dégénéré (aucune erreur, ou
+  toutes les répliques égales), d = 1 ; la dispersion minimale tient lieu de garde. (Une première règle, d = n / nombre de
+  textes en cas de dégénérescence, n'était pas monotone : sur 10 textes de 20 codes, 0 erreur ne passait rien alors qu'une
+  erreur passait A. Elle est remplacée par cette condition, qui ne dépend pas du nombre d'erreurs.)
 - Pour la qualification sur le jeu indépendant, où les codes de la vue retenue sont tirés directement (un tirage aléatoire
   simple de codes émis, stratifié par texte), le même bootstrap par texte s'applique ; Clopper-Pearson sert de contrôle
   quand l'effet de plan est proche de 1.
