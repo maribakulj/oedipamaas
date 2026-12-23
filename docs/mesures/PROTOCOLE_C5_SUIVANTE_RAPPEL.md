@@ -226,6 +226,15 @@ R-A se fait donc avec deux instruments, sans annotation :
 
 - **Échantillon** : 60 textes de P-comp (40 fr, 20 en) et 60 de P-réel (12 par strate), tirés avant toute sortie des
   nouveaux états.
+- **Partition (23/12).** Les deux moitiés n'ont pas le même statut :
+  - la moitié P-comp est **exploratoire**. Ses omissions, notation par notation, sont remises au développement (correction
+    des définitions compilées). Elle mesure le suivi des états, pas un gain indépendant ;
+  - la moitié P-réel est **réservée**. Sa référence est construite, mais aucune sortie de moteur n'y est comparée, et rien
+    n'en est montré au développement, avant la mesure du gain. Elle sert alors une seule fois, sur l'état corrigé et sur
+    l'état de départ (E11). Si elle est ouverte plus tôt, elle devient exploratoire et c'est écrit.
+- **Provenance des jugements.** Chaque référence porte sa provenance : « annotation par agents, adjugée », ou « contre-
+  annotation par modèle, en contexte séparé et à l'aveugle » (décision de la propriétaire du 22/12 : pas d'annotateur
+  humain pour le moment). Aucune n'est présentée comme une validation humaine.
 - **Phase 1, annotation ouverte et aveugle** : pour chaque texte, la liste des notations que le texte justifie, cherchées
   dans Iconclass (`/home/user/donnees/iconclass-data`) sans aucune sortie de moteur ; deux annotateurs indépendants, puis
   adjudication (F-22 b : première lecture scellée).
