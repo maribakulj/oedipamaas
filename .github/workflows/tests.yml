@@ -132,7 +132,7 @@ jobs:
         env:
           OEDIPAMAAS_CI_CHAINE: "1"
           OEDIPAMAAS_CI_BASE: ${{ runner.temp }}/base_ci
-        run: python -m pytest -q tests/test_donnees_ci.py tests/test_chaine_ci.py tests/test_chaine_ci_flux.py tests/test_plunit.py -k "donnees_ci or chaine_ci or test_k_ci or d0_titre or lecture_independante"
+        run: python -m pytest -q tests/test_donnees_ci.py tests/test_chaine_ci.py tests/test_chaine_ci_flux.py tests/test_plunit.py -k "donnees_ci or chaine_ci or test_k_ci or d0_titre or lecture_independante or debut_de_texte"
 
   # ---------------------------------------------------------------------------------------------------------------------
   # COMPATIBILITÉ avec le SWI-Prolog du PPA officiel, SANS version : `stable` (la dernière version stable publiée) et `devel`
@@ -235,7 +235,7 @@ jobs:
           OEDIPAMAAS_MODELES: /home/runner/udpipe-ci/modeles
           OEDIPAMAAS_CI_CHAINE: "1"
           OEDIPAMAAS_CI_BASE: ${{ runner.temp }}/base_ci
-        run: python -m pytest -q tests/test_donnees_ci.py tests/test_chaine_ci.py tests/test_chaine_ci_flux.py tests/test_plunit.py -k "donnees_ci or chaine_ci or test_k_ci or d0_titre or lecture_independante"
+        run: python -m pytest -q tests/test_donnees_ci.py tests/test_chaine_ci.py tests/test_chaine_ci_flux.py tests/test_plunit.py -k "donnees_ci or chaine_ci or test_k_ci or d0_titre or lecture_independante or debut_de_texte"
       - name: "Verdict (échec visible : le job est rouge, sans bloquer la fusion)"
         if: ${{ !cancelled() && (steps.tests.outcome == 'failure' || steps.chaine.outcome == 'failure') }}
         run: |

@@ -272,6 +272,31 @@ L'objet arbre de départ `0b6067c6…` se refait par `git merge --no-commit c674
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_lecture.json`).
 
+**Provenance, huitième étape : le début d'un texte lu seul, et la mémoire de la commande** (`docs/REPRODUCTIBILITE_LECTURE.md`, § 8 ;
+`docs/MEMOIRE_COMMANDE.md` ; branche `claude/project-thread-9gjbpo`). La sortie change légitimement : `udpipe.pl` (relecture d'un
+texte dont la première phrase commence par une abréviation coupée ou un guillemet collé) et `oedipamaas.pl` (relecture d'une ligne
+hors des piles, ligne trop grande signalée, hachage par `crypto_file_hash/3`) sont dans les empreintes. Même procédure : classes
+gelées AVANT toute production (`provenance_lot_debut/CLASSES_LOT_DEBUT.md`, sha256 `579be7b1…`, amendée avant production pour
+ajouter `oedipamaas.pl`) ; l'arbre « après » de la septième étape, **augmenté du seul diff du lot** (`provenance_lot_debut/lot_debut.diff`,
+diff de main `a22866fa` à la branche, deux fichiers) : `udpipe.pl` s'applique sans conflit (celui de l'arbre de départ est celui de
+main) ; `oedipamaas.pl` s'applique en 3 hunks sur 4 (décalés de 13, 331 et 337 lignes, deux avec un écart de contexte d'une
+ligne, `patch` « fuzz 1 », sans changement des lignes du lot) ; le 4e (hachage de la sortie) ne s'applique pas, l'arbre de départ n'ayant pas
+`sha256_du_fichier/2` (`provenance_lot_debut/controle_hunks.txt`). Fichiers résolus : `provenance_lot_debut/udpipe.pl.resolu` et
+`provenance_lot_debut/oedipamaas.pl.resolu`.
+
+Contrôles : (1) l'arbre AVANT le lot (`0a628bf6…`), avec sa base, reproduit les sept références **octet pour octet** ; (2) écarts
+dans les classes : dans la base de la CI, **1 ligne** de `libelles_lus.pl` change, `partie('32B36', en, 1, …)` (« 'primitive',
+'pre-modern' peoples » : le guillemet ouvrant redevient un mot à part ; la lecture est celle d'avant la septième étape), d'où 2
+lignes de `definitions_index.pl` et 1 de `requetes_index.pl` (`32B36` en) ; l'index passe de `a205d9ce…` à `7abde957…`. Dans les
+sorties, seule la feuille `versions.base` change (17 lignes de sortie et 2 manifestes) ; aucun code, statut, preuve ou compte ne
+bouge ; les récapitulatifs sont identiques. (3) **Recoupement** : la base construite depuis l'arbre complet de la branche a un
+`libelles_lus.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de l'arbre « après ».
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_debut.json` (l'arbre de la septième étape plus les deux fichiers
+résolus) ; arbre résultant `a921e52cf4e4e49fa2c29c87fb4a83cdae38c4ae`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_debut.json`).
+
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
 (l'empreinte SHA-256 des sources du noyau, dont `oedipamaas.pl` : elle change avec tout changement de ce fichier). Tout le reste (codes,

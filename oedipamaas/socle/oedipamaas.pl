@@ -59,6 +59,7 @@
 :- use_module(library(json)).
 :- use_module(library(optparse)).
 :- use_module(library(crypto)).
+:- use_module(library(memfile)).
 :- use_module(udpipe).
 :- use_module(interpretation).
 :- use_module(alias_refutes, []).
@@ -1446,7 +1447,20 @@ ligne_en_erreur(Ctx, Vs, Id, Code, Champ, Msg, Int, L) :-
 
 % la ligne est contrôlée par le validateur sur son texte JSON relu ; une sortie non conforme n'est jamais écrite :
 % elle est remplacée par une erreur « sortie_non_conforme » qui nomme le champ en cause
+% Une validation qui épuise la mémoire (error(resource_error(_), _) : la ligne est trop grande pour être relue) ne perd ni le lot ni le
+% document : la ligne devient une erreur_interne qui le dit (code de sortie 1, comptée au manifeste), et le lot continue.
 valider_ligne(Ctx, Vs, L0, Ligne) :-
+    catch(valider_ligne_(Ctx, Vs, L0, Ligne), error(resource_error(R), _), ligne_trop_grande(Ctx, Vs, L0, R, Ligne)).
+
+ligne_trop_grande(Ctx, Vs, L0, R, Ligne) :-
+    garbage_collect,
+    ( get_dict(document, L0, Id) -> true ; Id = null ),
+    format(string(M), "ressources épuisées (~q) pendant la validation de la sortie du document : la ligne n'est pas écrite", [R]),
+    print_message(error, format("~s", [M])),
+    ligne_en_erreur(Ctx, Vs, Id, erreur_interne, null, M, Ligne1),
+    valider_ligne_(Ctx, Vs, Ligne1, Ligne).
+
+valider_ligne_(Ctx, Vs, L0, Ligne) :-
     atom_json_dict_ecrit(L0, L1), valider_sortie(L1, Es),
     (   Es == [] -> Ligne = L0
     ;   Es = [erreur(Champ, Msg)|_], length(Es, N),
@@ -1462,10 +1476,14 @@ valider_ligne(Ctx, Vs, L0, Ligne) :-
         )
     ).
 
-% le dict tel que le relira un client : écrit en JSON puis relu
+% le dict tel que le relira un client : écrit en JSON puis relu. Le texte JSON passe par un fichier en mémoire (hors des piles de
+% Prolog) et non par une chaîne : une ligne de 100 Mo ne tient plus deux fois sur la pile (docs/MEMOIRE_COMMANDE.md). Le dict relu
+% est le même qu'avec atom_json_dict/3 (mêmes options : json_read_dict/3 par défaut).
 atom_json_dict_ecrit(D, D1) :-
-    with_output_to(string(S), json_write_dict(current_output, D, [width(0)])),
-    atom_json_dict(S, D1, []).
+    setup_call_cleanup(new_memory_file(MF),
+        ( setup_call_cleanup(open_memory_file(MF, write, O, [encoding(utf8)]), json_write_dict(O, D, [width(0)]), close(O)),
+          setup_call_cleanup(open_memory_file(MF, read, I, [encoding(utf8)]), json_read_dict(I, D1, []), close(I)) ),
+        free_memory_file(MF)).
 
 ecrire_ligne(Out, L) :- json_write_dict(Out, L, [width(0)]), nl(Out).
 
@@ -1525,14 +1543,9 @@ omis_en_dict(Acc, _{codes_omis_par_usage: Somme}) :-
     dict_pairs(Somme, omis, Ps).
 
 % le sha256 des octets du fichier, lu par blocs (la sortie d'un lot ne tient pas en mémoire) ; le même que celui du texte relu en UTF-8
-sha256_du_fichier(Fichier, H) :-
-    crypto_context_new(C0, [algorithm(sha256), encoding(octet)]),
-    setup_call_cleanup(open(Fichier, read, In, [type(binary)]), hacher_flux(In, C0, C), close(In)),
-    crypto_context_hash(C, H).
-hacher_flux(In, C0, C) :-
-    (   at_end_of_stream(In) -> C = C0
-    ;   read_pending_codes(In, Octets, []), crypto_data_context(Octets, C0, C1), hacher_flux(In, C1, C)
-    ).
+% le fichier est haché par la bibliothèque (crypto_file_hash/3, en C) : rien de ce qui grossit avec la sortie n'est sur les piles de
+% Prolog. L'ancien hachage par blocs lus en Prolog débordait la limite de pile sur une sortie de 601 Mo (rejeu E11, docs/MEMOIRE_COMMANDE.md)
+sha256_du_fichier(Fichier, H) :- crypto_file_hash(Fichier, H, [algorithm(sha256), encoding(octet)]).
 
 % les agrégats d'une phase sur les valeurs des documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
 agregat_phase(Vs0, Agg) :-

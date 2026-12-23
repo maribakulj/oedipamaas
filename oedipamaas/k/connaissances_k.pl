@@ -90,6 +90,9 @@ charger(Dossier) :-
     % le schéma k (INV-C2) : le contrôle de schéma n'est pas refait (valider:verifier_c3_termes_lus/2 en donne la preuve).
     garbage_collect,
     verifier_c3_termes_lus(Faits, ViosC3),
+    % les termes rangés pour le contrôle ne sont plus lus : ils sont rendus avant le recalcul de la vue (l'index hyper_ab reste)
+    valider:liberer_termes,
+    garbage_collect_clauses,
     garbage_collect,
     (   ViosC3 == [] -> true
     ;   ViosC3 = [violation(Regle, _, Objet, Detail)|_],
