@@ -499,7 +499,8 @@ plan qui décide**, pas le compte d'erreurs.
   d = n × Σ_t W_t² / (Σ_t W_t)², où W_t est la somme des poids (inverses des probabilités d'inclusion) des codes jugés du
   texte t. C'est l'effet de plan d'une corrélation intra-texte totale combinée à l'inégalité des poids (formule de Kish
   appliquée aux textes) : à poids égaux, d = Σ m_t² / n (m_t : codes jugés du texte t) ; à un code par texte, d est l'effet
-  de plan de Kish des poids. Un code de poids écrasant réduit donc n' presque à 1. d ne dépend pas des jugements : la borne baisse toujours quand un juste devient faux, et vaut le repère du
+  de plan de Kish des poids. Un code de poids écrasant réduit donc n' presque à 1. d se calcule sur les codes décidés (hors `indecidable`, exclus du dénominateur) : il ne dépend pas
+  de la répartition entre juste, trop général et faux ; la part d'indécidables de la cellule est publiée à côté. d ne dépend pas des jugements : la borne baisse toujours quand un juste devient faux, et vaut le repère du
   § 7.2 quand chaque texte fournit un seul code (d = 1). e' non entier : loi bêta.
 - Conséquence de plan : l'échantillon de qualification tire **au plus un code jugé par texte** (ou très peu), pour que d
   reste proche de 1. Sur le banc de développement, où un texte fournit des dizaines de couples, d est grand et aucune
