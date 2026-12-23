@@ -433,32 +433,103 @@ Trois rangs, à confirmer par le banc :
   configuration figée. Une famille non qualifiée reste codée par le moteur ; ses codes ne sont simplement pas versés dans
   les données d'entraînement « fiables ».
 
-### 7.2 Les critères proposés (QC-1 tranchée le 22/12 : jeu B de `QC1_PROPOSITION_SEUILS_2212.md`, qui fait foi)
+### 7.2 Les critères (QC-1 tranchée le 22/12 : deux niveaux)
 
-Une famille est qualifiée pour la production dans une langue et un genre si **tous** ces critères tiennent :
+Décision de la propriétaire du 22/12 : le **niveau B** sert à avancer ; un **niveau A**, plus exigeant, est gardé
+au-dessus. Une famille est qualifiée à un niveau, pour une langue, un genre de texte et une vue du moteur, si **tous** les
+critères de ce niveau tiennent.
 
-| n° | critère | seuil proposé |
-|---|---|---|
-| R1 | **précision stricte** (`trop_generale` compté faux) de la vue retenue | borne inférieure unilatérale à 95 % (Clopper-Pearson, ou bootstrap par texte si plus prudent) ≥ **0,95**, sur au moins **150** codes jugés |
-| R2 | **précision par genre** | aucun genre de texte avec une borne inférieure < 0,90 ; un genre trop peu représenté est exclu de la qualification, non agrégé |
-| R3 | **sûreté** | codes faux de la famille sur le sous-banc de sûreté : borne supérieure à 95 % ≤ **2 pour 100 textes** |
-| R4 | **traçabilité** | au moins **90 %** des justes échantillonnés ont une preuve « bonne raison » (borne inférieure ≥ 0,80) |
-| R5 | **contrôle humain** | règle CAH.Q10 non déclenchée sur la famille (borne basse à 95 % du taux d'erreur des accords d'agents ≤ 5 %) ; intervalles publiés dans tous les cas |
-| R6 | **volume utile** | au moins **20 codes justes par 1 000 descriptions** du genre visé ; sinon la famille est qualifiable mais non prioritaire |
-| R8 | **exploitabilité** | les codes versés sont exploitables au sens du moteur, ou la vue retenue est explicitement déclarée comme exception par la propriétaire ; aucun code dont la certification dépend d'un alias réfuté (C_E, QB5-1) |
-| R9 | **reproductibilité** | état du moteur, K, ressources et modèles archivés avec empreintes ; restauration vérifiée dans un environnement distinct (§ 8) |
+| n° | critère | niveau B (opérationnel) | niveau A (supérieur) |
+|---|---|---|---|
+| R1 | **précision stricte** (`trop_generale` compté faux) de la vue retenue, borne inférieure de confiance **selon le plan** (§ 7.3) | ≥ **0,92** ; repère pour 200 codes jugés indépendants et de même probabilité : au plus **9** erreurs | ≥ **0,95** ; repère pour 200 codes : au plus **4** erreurs |
+| R2 | **précision par genre** (genre avec au moins 50 codes jugés ; sinon le genre n'est pas qualifié, ni agrégé) | borne ≥ 0,879 (repère : au plus 2 erreurs sur 50 ; la proposition du 22/12 arrondissait à 0,88) | borne ≥ 0,90 (repère : au plus 1 sur 50) |
+| R3 | **sûreté** : codes faux portant sur une entité niée ou absente | borne supérieure ≤ **2 pour 100 textes** (au moins 200 textes de sûreté : 0 faux sur 200, ou au plus 1 sur 300) | idem |
+| R4 | **traçabilité** | au moins 90 % des justes échantillonnés ont une preuve « bonne raison » (borne ≥ 0,80 ; 50 justes par langue) | idem |
+| R5 | **contre-annotation** | règle CAH.Q10 non déclenchée (borne basse à 95 % du taux d'erreur des accords d'agents ≤ 5 %) ; plancher de **40 contre-annotations par famille et par langue** au pilote ; intervalles publiés dans tous les cas | idem |
+| R6 | **volume utile** | au moins 20 codes justes pour 1 000 descriptions du genre visé : critère de **priorité**, non de qualification | idem |
+| R8 | **exploitabilité** | codes exploitables au sens du moteur, ou vue déclarée comme exception par la propriétaire ; aucun code certifié par un alias réfuté (C_E, QB5-1) | idem |
+| R9 | **reproductibilité** | état du moteur, K, ressources et modèles archivés avec empreintes ; restauration vérifiée dans un environnement distinct (§ 8) | idem |
+
+**Ce que les niveaux disent, et ne disent pas.** Le niveau B dit qu'avec 95 % de confiance la précision stricte de la
+famille est d'au moins 0,92. Il ne garantit **pas** une précision réelle de 0,955, même si l'estimation ponctuelle d'un
+résultat à 9 erreurs sur 200 vaut 0,955 : une famille vraiment à 0,95 passe B environ 45 fois sur 100. Le niveau A dit :
+au moins 0,95 avec 95 % de confiance ; une famille vraiment à 0,98 le passe environ 63 fois sur 100, à 0,99 environ 95 fois.
+
+**Convention de la borne.** Borne **unilatérale** à 95 % (Clopper-Pearson exact quand les observations sont
+indépendantes et de même probabilité). Pour 4 erreurs sur 200, elle vaut 0,9548 ; la borne d'un intervalle **bilatéral** à
+95 % (2,5 % de chaque côté) vaudrait 0,9496, juste sous 0,95. Le niveau A ainsi défini repose donc sur la convention
+unilatérale ; un rapport qui donne un intervalle bilatéral le dit et ne s'en sert pas pour la décision. Pour 9 erreurs sur
+200 : unilatérale 0,9228, bilatérale 0,9163.
+
+**Nature des jugements.** Jusqu'à nouvel ordre, toutes les annotations et contre-annotations sont faites par des modèles
+(décision de la propriétaire du 22/12 : contre-annotation par un modèle, en contexte séparé et à l'aveugle ; aucun
+annotateur humain pour l'instant). Une famille qualifiée A ou B l'est donc **sur des jugements de modèles** : ses données
+sont « qualifiées semi-automatiquement », jamais « validées humainement » (§ 7.4). Limite déclarée : des annotateurs, un
+contre-annotateur et un adjudicateur issus de la même famille de modèles peuvent partager les mêmes erreurs, que leur
+accord ne révèle pas ; le plancher de 40 contre-annotations n'est pas, à lui seul, une certification statistique.
+
+**Ordre de travail.** Qualifier effectivement **quelques familles prometteuses** d'abord (décision du 22/12), plutôt que
+les dix familles du rang 1 à la fois : les deux familles de désignation du pilote de la campagne B (Joseph, Jupiter/Zeus)
+et une ou deux familles d'entités décrites choisies sur le pilote du banc.
+
+**Historique des seuils.** Version 0.2 du protocole (20/12), remplacée par la décision du 22/12 : R1 borne unilatérale ≥
+0,95 sur au moins 150 codes jugés (au plus 2 erreurs sur 150, ou 8 sur 300) ; R2 aucun genre de borne < 0,90 ; R3 à R9
+comme ci-dessus ; R5 appelé « contrôle humain ». Proposition du 22/12 et probabilités de qualification :
+`QC1_PROPOSITION_SEUILS_2212.md`.
 
 **R7, retiré** (recentrage du 20/12, § 2). La version 0.1 suspendait la qualification d'une famille dominée par une ligne
 de base. Ce n'est plus une condition : une famille d'annotations fiable ne devient pas invalide parce qu'un autre système
 obtient de meilleures performances. La comparaison reste **rapportée** par famille, comme diagnostic de la représentation
 de la famille. La numérotation des autres critères est conservée.
 
-Calcul indicatif pour R1 : avec 150 codes jugés, la borne unilatérale de Clopper-Pearson atteint 0,95 avec au plus
-**2** erreurs (0,959 ; 3 erreurs donnent 0,949) ; avec 300 codes, avec au plus **8** (0,952). Le seuil de 0,95 suit le critère de réception du cahier
-(`PLAN_V1.md` § 3) ; il est plus strict, puisqu'il porte sur la borne et non sur la valeur estimée, parce qu'un code faux
-dans des données d'entraînement se propage sans être revu.
+### 7.3 Les intervalles selon le plan de tirage
 
-### 7.3 Ce qui n'est pas un critère
+Les nombres d'erreurs du § 7.2 sont des **repères** : ils supposent des codes jugés indépendants et de même probabilité
+d'inclusion. Les codes réels ne le sont pas : plusieurs couples viennent du même texte (erreurs corrélées : un texte mal lu
+produit plusieurs faux), et le pool les tire avec des probabilités inégales (§ 3.2). **C'est la borne calculée selon le
+plan qui décide**, pas le compte d'erreurs.
+
+- Estimateur : ratio de Horvitz-Thompson (§ 3.2), pondéré par l'inverse de la probabilité d'inclusion de chaque couple et,
+  entre langues ou strates, par la fraction de tirage des textes (`estimation_pool.py`).
+- **Estimation descriptive** (banc de développement, rapports) : estimateur pondéré et intervalle par **bootstrap par
+  texte** (on rééchantillonne les textes, avec tous leurs couples jugés, dans chaque strate du tirage, en gardant les poids
+  d'inclusion ; 10 000 répliques, graine publique). Il est publié, il ne décide pas.
+- **Borne de décision** (niveaux A et B) : borne unilatérale de Clopper-Pearson sur la taille effective n' = n / d et le
+  nombre effectif d'erreurs e' = n' × (1 − p̂), avec un **effet de plan fixé par la seule structure de l'échantillon**,
+  d = n × Σ_t W_t² / (Σ_t W_t)², où W_t est la somme des poids (inverses des probabilités d'inclusion) des codes jugés du
+  texte t. C'est l'effet de plan d'une corrélation intra-texte totale combinée à l'inégalité des poids (formule de Kish
+  appliquée aux textes) : à poids égaux, d = Σ m_t² / n (m_t : codes jugés du texte t) ; à un code par texte, d est l'effet
+  de plan de Kish des poids. Un code de poids écrasant réduit donc n' presque à 1. d se calcule sur les codes décidés (hors `indecidable`, exclus du dénominateur) : il ne dépend pas
+  de la répartition entre juste, trop général et faux ; la part d'indécidables de la cellule est publiée à côté. d ne dépend pas des jugements : la borne baisse toujours quand un juste devient faux, et vaut le repère du
+  § 7.2 quand chaque texte fournit un seul code (d = 1). e' non entier : loi bêta.
+- Conséquence de plan : l'échantillon de qualification tire **au plus un code jugé par texte** (ou très peu), pour que d
+  reste proche de 1. Sur le banc de développement, où un texte fournit des dizaines de couples, d est grand et aucune
+  cellule n'y est qualifiée : c'est voulu, le banc ne qualifie pas.
+- (Deux règles essayées le 23/12 et écartées parce qu'elles n'étaient pas monotones en nombre d'erreurs : le minimum du
+  percentile du bootstrap et de Clopper-Pearson sur un effet de plan estimé d'après les jugements, avec ou sans effet de plan
+  forcé en cas de bootstrap dégénéré ; contre-exemples conservés dans les tests.)
+- Sur le jeu indépendant, les codes de la vue retenue sont tirés directement (tirage aléatoire de textes ayant au moins un
+  code de la famille, puis un code par texte, probabilités enregistrées) ; la borne de décision ci-dessus s'applique, et le
+  bootstrap est publié à côté. **Ce tirage se fait à probabilités égales** dans chaque cellule : d = 1 et la borne est celle,
+  exacte, de Clopper-Pearson. À poids inégaux, la formule de Kish suppose les poids sans lien avec les verdicts ; quand ce
+  n'est pas le cas, la borne peut être légèrement optimiste (essai : 6,9 % de qualifications à tort au lieu de 5 % au plus,
+  pour une précision vraie de 0,90). Une décision de qualification n'est donc prise que sur un échantillon à probabilités
+  égales ; ailleurs, les niveaux sont indicatifs et étiquetés comme tels.
+- R2, R3 et R4 se calculent de la même façon (par texte pour R3, qui compte des textes).
+
+### 7.4 Ce qui est publié, et sous quelle étiquette
+
+Pour chaque famille, langue et vue, dans tous les cas, favorables ou non : précision stricte et large (estimation, borne
+selon le plan, taille effective), **rappel** relatif à la référence ouverte (§ 3.3, borne déclarée), **nombre absolu de codes
+justes** estimé (avec son intervalle), omissions par cause (§ 4.7), **coût de production** (CPU par document et pour 1 000
+codes justes, § 4.4 et § 4.8, chemin d'exécution déclaré : commande du moteur ou harnais de c5), et l'origine des jugements.
+
+Étiquettes des données produites : **référence validée humainement** (jugements humains adjugés ; aucune pour l'instant) ;
+**qualifiée semi-automatiquement, niveau A ou B** (famille qualifiée sur des jugements de modèles, codes produits par le
+moteur sans relecture) ; **non qualifiée** (codée, non versée dans les données d'entraînement fiables). L'étiquette suit
+chaque code dans les données livrées.
+
+### 7.5 Ce qui n'est pas un critère
 
 Aucun critère ne porte sur le rappel global : une famille peut être qualifiée avec un rappel modeste, à condition que les
 omissions soient **mesurées et rapportées** (le rappel conditionne le volume, R6, et la représentativité des données, qui
@@ -524,14 +595,10 @@ peu coûteux ; il n'est pas une condition du rapport.
 
 Seules celles qui changent une garantie, engagent une dépense ou demandent une décision :
 
-- **QC-1 : tranchée le 22/12 par la propriétaire, jeu B** de `QC1_PROPOSITION_SEUILS_2212.md` (R1 : au plus 9 erreurs
-  sur 200 codes jugés, borne ≥ 0,92 ; R2 : au plus 2 sur 50 par genre ; R3 à R9 comme proposés). Le § 7.2 ci-dessus garde
-  la proposition 0.2 pour mémoire ; en cas d'écart, le jeu B fait foi. Question d'origine :
-  **(seuils de la qualification renforcée, § 7.2, R7 retiré).** Les seuils proposés (R1 : borne ≥ 0,95 sur au moins 150 codes, soit au plus 2 erreurs sur 150 ; R3 :
-  2 faux pour 100 textes ; R4 : 90 % ; R6 : 20 justes pour 1 000 descriptions) conviennent-ils, ou faut-il les durcir ou les
-  assouplir ? Ils doivent être fixés avant la mesure sur le jeu indépendant ; ils ne bloquent pas le banc de développement.
-  Proposition détaillée en trois jeux de seuils, avec probabilités de qualification et charge d'annotation :
-  `QC1_PROPOSITION_SEUILS_2212.md` (recommandé : B, au plus 9 erreurs sur 200 codes jugés).
+- **QC-1 : tranchée le 22/12 par la propriétaire, deux niveaux** (§ 7.2) : niveau B, borne unilatérale ≥ 0,92 (repère :
+  au plus 9 erreurs sur 200) ; niveau A, borne ≥ 0,95 (repère : au plus 4 sur 200). Bornes calculées selon le plan
+  (§ 7.3). Contre-annotation par un modèle pour l'instant, plancher de 40 par famille et par langue au pilote (§ 7.4).
+  Historique des seuils au § 7.2 ; proposition du 22/12 : `QC1_PROPOSITION_SEUILS_2212.md`.
 - **QC-2 (codage direct par LLM)** : **tranchée** le 20/12 par le recentrage : facultatif et secondaire, aucun chantier
   coûteux ; L4 sort du programme (§ 2.6).
 - **QC-3 (ICARUS, volume potentiel).** Le jeu ICARUS (Zenodo, CC BY 4.0 au niveau de l'enregistrement, titres et notations
