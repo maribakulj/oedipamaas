@@ -1,5 +1,6 @@
 """Tests de la borne de précision selon le plan de tirage, d'après BANC_COMPARATIF_CODAGE_LIBRE.md, § 7.2 et § 7.3
-(commit 9ea6d937 : borne de décision monotone, d = somme des m_t² / n ; bootstrap par texte descriptif). Données
+(commit b0c8ce03 : borne de décision monotone, d = n × somme des W_t² / (somme des W_t)² ; bootstrap par texte
+descriptif). Données
 factices ; les valeurs attendues viennent du protocole ou d'un calcul fait ici."""
 import json
 import math
@@ -170,8 +171,9 @@ def test_memes_comptes_groupes_par_texte_perdent_le_niveau():
 @pytest.mark.parametrize("lourds_faux,legers_faux,b,a", [(6, 0, False, False), (0, 12, True, True)])
 def test_poids_inegaux(lourds_faux, legers_faux, b, a):
     """§ 7.3 : 100 textes de poids 1 et 100 de poids 10, un code chacun. Les poids entrent dans p (ratio de
-    Horvitz-Thompson), pas dans d = 1 : e' = 200 (1 - p). 6 erreurs lourdes : B perdu alors que les comptes bruts
-    passeraient ; 12 erreurs légères : A, alors que les comptes bruts ne passeraient pas B."""
+    Horvitz-Thompson) et dans d, effet de plan de Kish : 200 × (100 × 1 + 100 × 100) / 1100² = 202/121, n' = 12100/101.
+    6 erreurs lourdes : B perdu alors que les comptes bruts passeraient ; 12 erreurs légères : A, alors que les comptes
+    bruts ne passeraient pas B."""
     textes = [texte(i) for i in range(200)]
     poids = [1] * 100 + [10] * 100
     faux = set(range(legers_faux)) | set(range(100, 100 + lourds_faux))
@@ -180,8 +182,8 @@ def test_poids_inegaux(lourds_faux, legers_faux, b, a):
     s = x["stricte"]
     p = 1 - (10 * lourds_faux + legers_faux) / 1100
     assert s["estimation"] == pytest.approx(p)
-    assert (s["effet_de_plan"], s["taille_effective"]) == (1.0, 200.0)
-    assert s["erreurs_effectives"] == pytest.approx(200 * (1 - p))
+    assert (s["effet_de_plan"], s["taille_effective"]) == (pytest.approx(202 / 121), pytest.approx(12100 / 101))
+    assert s["erreurs_effectives"] == pytest.approx(12100 / 101 * (1 - p))
     assert s["borne_inferieure_95"] == pytest.approx(decision(s), abs=1e-12)
     assert (x["niveau_B"], x["niveau_A"]) == (b, a)
     brut = s["clopper_pearson"]["borne_inferieure_95"]
@@ -220,12 +222,14 @@ def test_poids_d_inclusion_inegaux_a_la_main():
     for l in (fr, ligne(res, langue="globale")):                   # e' d'après l'estimation pondérée (§ 7.3)
         for g in ("stricte", "large"):
             assert l[g]["borne_inferieure_95"] == pytest.approx(decision(l[g]), abs=1e-12)
-    # fr : textes de 2 et 1 codes jugés (l'indécidable ne compte pas), d = 5/3 ; les poids n'y entrent pas
-    assert fr["stricte"]["effet_de_plan"] == pytest.approx(5 / 3)
+    # fr : W_t = 1 + 5 et 20 (l'indécidable ne compte pas), n = 3, d = 3 × (36 + 400) / 26²
+    assert fr["stricte"]["effet_de_plan"] == pytest.approx(327 / 169)
     assert fr["stricte"]["estimation"] == pytest.approx(1 / 26) and fr["large"]["estimation"] == pytest.approx(6 / 26)
     assert (fr["couples"], fr["indecidables"], fr["textes"]) == (3, 1, 2)
     assert fr["stricte"]["clopper_pearson"]["justes"] == 1 and fr["large"]["clopper_pearson"]["justes"] == 2
     g = ligne(res, langue="globale")
+    # globale : W_t = 30, 100, 10, 2 (fraction de tirage comprise), n = 5, d = 5 × 11004 / 142²
+    assert g["stricte"]["effet_de_plan"] == pytest.approx(5 * 11004 / 142 ** 2)
     assert g["stricte"]["estimation"] == pytest.approx(15 / 142)
     assert g["large"]["estimation"] == pytest.approx(40 / 142)
     assert g["niveau_B"] is False and "par langue" in g["raison_niveau_B"]
@@ -243,10 +247,10 @@ def test_repliques_recalculent_le_ratio_de_horvitz_thompson():
     s = ligne(estimation_pool.intervalles(couples, textes, repliques=1000))["stricte"]
     assert s["percentile_5"] == pytest.approx(valeurs[49])                     # rang 50 sur 1000 : percentile 5
     assert s["percentile_95"] == pytest.approx(valeurs[949])
-    # § 7.3 : la borne de décision ne vient pas des répliques : codes par texte 2, 1, 1, d = 6/4
+    # § 7.3 : la borne de décision ne vient pas des répliques : W_t = 6, 20, 1, n = 4, d = 4 × 437 / 27²
     p = 21 / 27
-    n = 4 / 1.5
-    assert s["effet_de_plan"] == 1.5
+    n = 27 ** 2 / 437
+    assert s["effet_de_plan"] == pytest.approx(4 * 437 / 27 ** 2)
     assert s["borne_inferieure_95"] == pytest.approx(estimation_pool.quantile_beta(0.05, n * p, n * (1 - p) + 1))
     assert s["borne_superieure_95"] == pytest.approx(estimation_pool.quantile_beta(0.95, n * p + 1, n * (1 - p)))
     assert s["bilaterale_95"] == pytest.approx([valeurs[24], valeurs[974]])
@@ -490,6 +494,67 @@ def test_dix_textes_de_vingt_codes_rien_ne_passe(erreurs):
     assert (x["couples"], s["effet_de_plan"], s["taille_effective"]) == (200, 20.0, 10.0)
     assert s["borne_inferieure_95"] <= 0.05 ** (1 / 10) + 1e-12
     assert (x["niveau_B"], x["niveau_A"]) == (False, False)
+
+
+@pytest.mark.parametrize("pi", ["1", "1/7", "3/1000"])
+def test_effet_de_plan_a_poids_egaux(pi):
+    """§ 7.3 : « à poids égaux, d = Σ m_t² / n » (textes de 3, 1 et 4 codes : 26/8) ; « à un code par texte », poids
+    égaux, d = 1."""
+    textes = [texte(t) for t in range(3)]
+    couples = [couple(t, "25F%d" % j, JUSTE, pi) for t, m in enumerate((3, 1, 4)) for j in range(m)]
+    s = cellule(couples, textes)["stricte"]
+    assert (s["effet_de_plan"], s["taille_effective"]) == (26 / 8, 64 / 26)
+    textes = [texte(t) for t in range(200)]
+    s = cellule([couple(t, "25F1", JUSTE, pi) for t in range(200)], textes)["stricte"]
+    assert (s["effet_de_plan"], s["taille_effective"]) == (1.0, 200.0)
+
+
+def test_un_code_de_poids_ecrasant_ne_qualifie_rien():
+    """§ 7.3 : « un code de poids écrasant réduit donc n' presque à 1 ». 200 textes d'un code : 100 faux et 99 justes de
+    poids 1, un juste de poids 10 000 : p = 10099/10199, d = 200 × (199 + 10⁸) / 10199², plus aucun niveau."""
+    textes = [texte(t) for t in range(200)]
+    couples = [couple(t, "25F1", FAUX if t < 100 else JUSTE, Fraction(1, 10000) if t == 199 else 1)
+               for t in range(200)]
+    x = cellule(couples, textes)
+    s = x["stricte"]
+    n = 10199 ** 2 / (199 + 10 ** 8)
+    assert s["estimation"] == pytest.approx(10099 / 10199)
+    assert s["effet_de_plan"] == pytest.approx(200 / n) and s["taille_effective"] == pytest.approx(n)
+    assert 1 < s["taille_effective"] < 1.05
+    assert s["borne_inferieure_95"] == pytest.approx(decision(s), abs=1e-12) and s["borne_inferieure_95"] < 0.1
+    assert (x["niveau_B"], x["niveau_A"]) == (False, False)
+
+
+def test_monotonie_sur_structures_a_poids_inegaux():
+    """§ 7.3 : « d ne dépend pas des jugements : la borne baisse toujours quand un juste devient faux », sur 1 000
+    structures dont les poids sont toutes inégaux. d recalculé ici à partir des W_t ; 1 <= d <= n."""
+    alea = random.Random(20261224)
+    pas = 0
+    for structure in range(1000):
+        textes = [texte(t) for t in range(alea.randint(2, 12))]
+        taux_juste = alea.choice((0.5, 0.9, 0.99, 1.0))
+        couples = []
+        for t in range(len(textes)):
+            for j in range(alea.randint(1, alea.choice((1, 1, 3, 12)))):
+                verdict = JUSTE if alea.random() < taux_juste else alea.choice((GENERAL, FAUX))
+                couples.append(couple(t, "25F%d" % j, verdict, Fraction(1, alea.choice((1, 2, 5, 20, 1000, 100000)))))
+        couples[0]["pi"], couples[-1]["pi"] = Fraction(1), Fraction(1, 3)          # jamais tous égaux
+        sommes = {}
+        for c in couples:
+            sommes[c["fiche"]] = sommes.get(c["fiche"], 0) + 1 / c["pi"]
+        d = len(couples) * sum(w * w for w in sommes.values()) / sum(sommes.values()) ** 2
+        assert 1 <= d <= len(couples)
+        avant = cellule(couples, textes)
+        assert avant["stricte"]["effet_de_plan"] == pytest.approx(float(d), rel=1e-12), structure
+        for _ in range(3):
+            justes = [c for c in couples if c["reponse"] == "juste"]
+            if not justes:
+                break
+            alea.choice(justes).update(reponse="fausse", specificite=None)
+            apres = cellule(couples, textes)
+            verifier_non_croissante(avant, apres, structure)
+            avant, pas = apres, pas + 1
+    assert pas > 2500
 
 
 # ------------------------------------------------------------------ règles écartées (§ 7.3, dernier alinéa des bornes)

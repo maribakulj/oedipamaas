@@ -149,7 +149,7 @@ Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, 
 `lire_jugements`, `charger_execution`, `lire_sel`, `construire` (`pool.py`) ; `joindre`, `estimer`
 (`estimation_pool.py`, qui réexporte `lire_jugements`).
 
-## Intervalles selon le plan de tirage (protocole § 7.2 et § 7.3, version du commit 9ea6d937)
+## Intervalles selon le plan de tirage (protocole § 7.2 et § 7.3, version du commit b0c8ce03)
 
 La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés ne changent pas. Fonctions publiques :
 `intervalles`, `niveaux`, `multiplicites`, `strates_des_textes`, `quantile`, `famille_n3`,
@@ -157,10 +157,13 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
 
 - **Borne de décision** (`borne_inferieure_95`, § 7.3) : borne unilatérale de Clopper-Pearson sur la **taille
   effective** n' = n / d et les **erreurs effectives** e' = n' × (1 − p), quantile 5 % de Beta(n' − e', e' + 1), avec p
-  l'estimation pondérée, n le nombre de couples jugés juste ou fausse et l'**effet de plan** d = Σ m_t² / n (m_t :
-  couples jugés du texte t dans la cellule). d ne dépend que de la structure de l'échantillon : la borne ne monte jamais
-  quand un juste devient faux ; un code par texte donne d = 1 ; 10 textes de 20 codes donnent d = 20, n' = 10, et aucun
-  niveau. `borne_superieure_95` (R3) : symétrique, quantile 95 % de Beta(n' − e' + 1, e'). La fonction bêta incomplète
+  l'estimation pondérée, n le nombre de couples jugés juste ou fausse et l'**effet de plan**
+  d = n × Σ_t W_t² / (Σ_t W_t)², W_t étant la somme des poids (inverses des probabilités d'inclusion) des codes jugés du
+  texte t dans la cellule (pour `globale`, fraction de tirage des textes comprise, comme dans p). À poids égaux,
+  d = Σ m_t² / n (m_t : couples jugés du texte t) ; à un code par texte, d est l'effet de plan de Kish des poids. d ne
+  dépend pas des jugements : la borne ne monte jamais quand un juste devient faux. Un code par texte et poids égaux :
+  d = 1 ; 10 textes de 20 codes : d = 20, n' = 10, et aucun niveau ; un code de poids écrasant : n' presque 1.
+  `borne_superieure_95` (R3) : symétrique, quantile 95 % de Beta(n' − e' + 1, e'). La fonction bêta incomplète
   est écrite dans le module (fraction continue), le quantile par bissection : bibliothèque standard seulement.
 - **Bootstrap par texte, descriptif** (`percentile_5`, `percentile_95`, `bilaterale_95`) : publié, il ne décide pas.
   Dans chaque strate du tirage des textes, on tire avec remise autant de textes annotés que la strate en a, avec tous
@@ -184,11 +187,11 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
   jamais de niveau.
 - **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées. Avec moins de deux
   répliques définies, pas de percentiles (la borne de décision reste calculée).
-- **Limite de la borne de décision : les poids inégaux.** Les probabilités d'inclusion n'entrent que dans p, pas dans d :
-  la dispersion des poids ne réduit pas n'. Exemple : 200 textes d'un code, 100 faux et 99 justes de poids 1, un juste de
-  poids 10 000 : p = 0,990, borne 0,969, niveau A, alors que la moitié des codes jugés sont faux. La borne n'est à lire
-  que pour un tirage à probabilités égales ou voisines (§ 7.3 : un code par texte) ; `clopper_pearson` (comptes bruts) et
-  les percentiles sont à regarder à côté.
+- **Limite de la borne de décision : poids inégaux liés au verdict.** La formule de Kish suppose les poids sans lien
+  avec la justesse. Si les erreurs se concentrent dans les codes de fort poids, peu nombreux à être tirés, la borne peut
+  être un peu optimiste. Exemple calculé, un code par texte : 200 textes de poids 1 tous justes, 12 textes représentant
+  la moitié du poids et justes à 80 % (précision réelle 0,90) : le niveau B est attribué dans environ 7 % des tirages
+  (ces 12 codes tous justes), au lieu d'au plus 5 %. Une probabilité d'inclusion commune évite ce cas.
 
 Non calculés : R2 (par genre : le genre n'est pas enregistré), R3 (sûreté : les jugements ne disent pas si un faux porte
 sur une entité niée ou absente), R4 (traçabilité) ; l'intervalle du nombre absolu de justes (§ 7.4) ; la borne de Wilson
