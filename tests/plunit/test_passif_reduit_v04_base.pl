@@ -1,7 +1,7 @@
 /*  TESTS DE SPÉCIFICATION de PR-1 sur la VRAIE base : les libellés que la spécification et la mission nomment.
 
-    SPÉCIFICATION : SPEC_PASSIF_REDUIT.md, version 0.5 (23/12), SHA-256 150da2a20be1d4108522e369a11aebed6a71326b8abe8998b60dc1486acc222d,
-    § 3 quater et § 3 quinquies. Le pendant sans base est test_passif_reduit_spec.pl.
+    SPÉCIFICATION : SPEC_PASSIF_REDUIT.md, version 0.6 (23/12), SHA-256 8c90287345dd4505791a98ec446b0c66e3e22e82c547b7b3e621fcc38b1ac427,
+    § 3 quater à § 3 sexies. Le pendant sans base est test_passif_reduit_spec.pl.
 
     DEMANDE OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus, definitions_index) ; sinon tout est SAUTÉ, avec un
     message sur la sortie d'erreur. Depuis la v0.5, aucun attendu ne dépend d'une attestation de transitivité dans la base.
@@ -113,7 +113,10 @@ test(bathsheba_by_servant) :-
 test(odilia_by_bishop_erhard) :-
     lire('11HH(ODILIA)32', Fs),
     verifier(erhard_agent, ( role_f(Fs, baptize, agent, erhard) ; role_f(Fs, baptize, agent, bishop) ), Fs),
-    verifier(odilia_pas_agent, \+ role_f(Fs, baptize, agent, odilia), Fs).
+    verifier(odilia_pas_agent, \+ role_f(Fs, baptize, agent, odilia), Fs),
+    % v0.6 : R4 s'applique au nom complété par le participe
+    verifier(odilia_patient, role_f(Fs, baptize, patient, odilia), Fs),
+    verifier(st_pas_patient, \+ ( role_f(Fs, baptize, patient, st) ; role_f(Fs, baptize, patient, 'st.') ), Fs).
 % R3 précisée : NOUN « of » PROPN garde son patient
 test(queen_of_sheba) :-
     compiler('71I333', c(_, S, _, Rs)),
@@ -166,5 +169,20 @@ test(fragment_de_notation) :-
     compiler('31A259', c(_, S, Nec, Rs)),
     forall(member(Q, [a, '31', '25', '1', '6']),
            verifier(sans_role(Q), ( \+ role(S, _, _, Q), \+ role(Nec, _, _, Q) ), S-Rs)).
+
+% v0.6 : « in the likeness of » n'est pas un lieu (« Iris fetched in the likeness of Laodice »)
+test(iris_likeness) :-
+    compiler('94F311', c(St, S, Nec, Rs)),
+    verifier(raison, memberchk(oblique_non_lu(_, in), Rs), St-Rs),
+    verifier(pas_compilee, St \== compilee, St-Rs),
+    forall(member(Q, [likeness, laodice]),
+           verifier(sans_lieu(Q), ( \+ role(S, _, lieu, Q), \+ role(Nec, _, lieu, Q) ), S-Nec)).
+% v0.6 : « in the presence of » n'entre pas dans la liste : le lieu reste
+test(joshua_presence) :-
+    compiler('71E421', c(_, S, _, Rs)),
+    verifier(lieu_presence, role(S, encourage, lieu, presence), S-Rs),
+    verifier(pas_oblique_non_lu, \+ memberchk(oblique_non_lu(_, _), Rs), Rs),
+    verifier(joshua_patient, role(S, encourage, patient, joshua), S),
+    verifier(moses_agent, role(S, encourage, agent, moses), S).
 
 :- end_tests(passif_reduit_v05_base).
