@@ -127,3 +127,57 @@ deux cas est un défaut de déterminisme, à signaler.
 Les sorties brutes, les scripts de diagnostic et les journaux de ce fil sont dans l'archive privée
 `/mnt/project-files/reproductibilite_2212/` (textes de musées : conservation privée). Aucun texte de notice n'est dans le
 dépôt.
+
+## 8. Le début d'un texte lu seul (23/12/2026)
+
+**Constat** (fil « Préparer le pilote de la campagne B », base de `main` `a22866fa`). La lecture texte par texte (§ 3)
+change 4 482 lignes de `requetes_index.pl` sur 81 394. Deux dégradations : « St. Joseph of Arimathaea » donnait les noms
+JOSEPH et ARIMATHAEA dans des scènes de `11H(JOSEPH OF ARIMATHAEA)` (une fausse désignation de Joseph de Nazareth), et les
+noms à apostrophe initiale passaient de 6 à 33 lignes (`'ANNA`, de « 'Anna selbdritt' with Joseph present », `73A2221`).
+
+**Cause.** Avec `--immediate`, le segmenteur d'UDPipe 1 repart d'un état vide au premier caractère de chaque texte. Là, et
+seulement là, il coupe une abréviation (« St. Adrian » lu « St » « . » « Adrian » ; « L. Junius Brutus » lu « L » « . »,
+puis une autre phrase) et colle un guillemet ouvrant au mot qui suit (« 'Anna »). Au milieu d'un texte, la même suite est
+bien lue. Dans les anciens lots, seul le premier texte de chaque lot était lu ainsi ; lus seuls, tous le sont. Sur les
+libellés anglais distincts de la base : 645 commencent par une abréviation coupée, 260 par un guillemet collé ; aucun
+libellé français.
+
+**Correction** (`udpipe:relire_debuts/5`). Un texte dont la première phrase commence ainsi (`debut_defectueux/1`) est relu
+une seconde fois, précédé de « . » (une phrase d'un seul point, puis une espace) : le segmenteur aborde alors le texte comme
+une suite. La relecture est retenue si et seulement si ce point forme à lui seul la première phrase ; ses positions sont
+ramenées de 2 caractères. La décision et la relecture ne dépendent que du texte : la propriété du § 3 reste vraie
+(`tests/plunit/test_debut_de_texte.pl`, 7 tests, dont le lot retourné et deux lectures du même lot ; ils échouent sans la
+correction). L'étiquetage et l'analyse se font phrase par phrase : la phrase du point ne change pas les autres. Stanza
+n'est pas concerné. Le même code lit les descriptions des documents : un texte qui commence par « St. Jérôme » ou par un
+guillemet est lu de la même façon.
+
+**Bilan sur la base intégrale lue par UDPipe** (trois bases reconstruites sur `a22866fa`, `--udpipe --sans-registre` :
+« avant » = sans `--immediate`, lots de 2 000 ; « seul » = `main` ; « corrigé » = `main` + cette correction) :
+
+| | avant | seul | corrigé |
+|---|---|---|---|
+| requêtes `compilee` | 9 864 | 9 823 | 9 897 |
+| requêtes `partielle` | 54 792 | 54 837 | 54 770 |
+| requêtes `invalide` | 684 | 680 | 673 |
+| lignes avec un nom à apostrophe initiale | 6 | 33 | 6 |
+| lignes `11H(JOSEPH OF ARIMATHAEA)…` avec le nom JOSEPH seul | 0 | 2 | 0 |
+| lignes avec un nom d'une seule lettre (« L », « C », « P ») | 73 | 316 | 89 |
+| lignes différentes de « avant » | — | 4 482 | 2 712 |
+
+- **De « avant » à « seul »** (4 482 lignes) : 934 lignes changent de noms, 288 de statut (108 `partielle` → `compilee`,
+  146 `compilee` → `partielle`, 16 sortent d'`invalide`, 12 y entrent).
+- **De « seul » à « corrigé »** (2 280 lignes) : 453 changent de noms, 142 de statut (103 `partielle` → `compilee`, 30
+  `compilee` → `partielle`, 7 sortent d'`invalide`). Les 30 retours à `partielle` reviennent à l'état « avant » : la lecture
+  coupée faisait de « St . Adrian as plague-patron » (`11H(ADRIAN)11`) une simple requête de nom, `compilee`, qui ignorait
+  « as plague-patron » ; bien lue, c'est une scène `partielle` (`type(_, st)`, défaut connu, traité par le fil des
+  arbitrages F-0 à F-30, règle R4).
+- **De « avant » à « corrigé »** (2 712 lignes) : ce qui reste est l'effet propre de la lecture texte par texte, hors début
+  de texte (644 lignes changent de noms, 177 de statut : 93 gains vers `compilee`, 59 pertes). C'est le prix de la
+  reproductibilité : il n'y a pas d'ancienne lecture « juste » à retrouver, puisqu'elle dépendait du lot.
+
+**Limites.** (1) Un guillemet collé que le segmenteur colle encore après le point (« 'Et in Arcadia ego' ») reste collé : 51
+des 260 libellés. (2) Deux noms propres lus comme deux phrases (« Marcus Sextus », `98B(SEXTUS, M.)2`) ne sont pas repris :
+la phrase du point ne change rien à ce cas. (3) Seul le début du texte est traité, pas celui d'un paragraphe intérieur
+(un texte de document n'a pas de ligne vide : `analyser_lot/4` les retire). (4) Les données des trois bases (bilan ligne à
+ligne, empreintes) : `/mnt/project-files/lecture_debut_2312/`.
+

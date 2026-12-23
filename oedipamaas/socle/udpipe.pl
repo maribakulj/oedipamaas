@@ -94,10 +94,57 @@ analyser(Texte, Langue, Options, Phrases) :-
 analyser_lot(Textes, Langue, Ls) :- analyser_lot(Textes, Langue, [], Ls).
 analyser_lot(Textes, Langue, Options, Ls) :-
     maplist(sans_ligne_vide, Textes, Textes1),
+    lire_lot(Textes1, Langue, Options, Ls0),
+    (   getenv('OEDIPAMAAS_ANALYSEUR', stanza), \+ memberchk(syntaxe(false), Options) -> Ls = Ls0
+    ;   relire_debuts(Textes1, Langue, Options, Ls0, Ls)
+    ).
+
+lire_lot(Textes1, Langue, Options, Ls) :-
     atomic_list_concat(Textes1, '\n\n', Tout0), atom_string(Tout0, Tout),
     debuts(Textes1, 0, Debuts),
     analyser(Tout, Langue, Options, Phrases),
     maplist(phrases_du_texte(Phrases), Debuts, Textes1, Ls).
+
+/*  Le début d'un texte lu seul (UDPipe 1, docs/REPRODUCTIBILITE_LECTURE.md, § 8). Avec --immediate, le segmenteur repart
+    d'un état vide à chaque paragraphe ; au tout premier caractère, il coupe une abréviation (« St. Adrian » lu « St »
+    « . » « Adrian » ; « L. Junius Brutus » lu « L » « . », puis une autre phrase) et colle un guillemet ouvrant au mot qui le suit (« 'Anna selbdritt' » lu « 'Anna »), ce qu'il ne
+    fait pas au milieu d'un texte. Un texte dont la première phrase commence ainsi (debut_defectueux/1) est relu une
+    seconde fois, précédé de « . » (une phrase d'un seul point, puis une espace) : le segmenteur aborde alors le texte
+    comme une suite. La relecture est retenue si et seulement si ce point forme à lui seul la première phrase (sinon la
+    première lecture reste, et c'est la règle, pas un repli) ; ses positions sont ramenées de 2 caractères. La décision
+    et la relecture ne dépendent que du texte : la lecture d'un texte ne dépend toujours pas du lot. L'étiquetage et
+    l'analyse se font phrase par phrase : la phrase du point ne change rien aux autres. Stanza n'est pas concerné.  */
+relire_debuts(Textes, Langue, Options, Ls0, Ls) :-
+    findall(I-T, ( nth1(I, Textes, T), nth1(I, Ls0, Ps), debut_defectueux(Ps) ), IT),
+    (   IT == [] -> Ls = Ls0
+    ;   pairs_values(IT, Ts), maplist(precede, Ts, Ts1),
+        lire_lot(Ts1, Langue, Options, Rs),
+        pairs_keys(IT, Is), pairs_keys_values(IR, Is, Rs),
+        numlist_de(Ls0, 1, Ls0N),
+        maplist(retenir(IR), Ls0N, Ls)
+    ).
+
+numlist_de([], _, []).
+numlist_de([X|Xs], I, [I-X|Ys]) :- I1 is I + 1, numlist_de(Xs, I1, Ys).
+
+precede(T, T1) :- string_concat(". ", T, T1).
+
+retenir(IR, I-Ps0, Ps) :-
+    (   memberchk(I-[phrase([mot(1, '.', _, _, _, _, _, 0, 1)])|Rs], IR)
+    ->  maplist(phrase_decalee, Rs, Ps)
+    ;   Ps = Ps0
+    ).
+
+phrase_decalee(phrase(Ms0), phrase(Ms)) :- maplist(decaler(2), Ms0, Ms).
+
+debut_defectueux([phrase([mot(_, F1, _, _, _, _, _, _, E1), mot(_, '.', _, _, _, _, _, E1, E2)|Reste])|Phrases]) :-
+    (   Reste = [mot(_, _, _, _, _, _, _, D3, _)|_] -> true
+    ;   Phrases = [phrase([mot(_, _, _, _, _, _, _, D3, _)|_])|_]      % « L. Junius Brutus » : « L » « . » est même une phrase à part
+    ),
+    D3 > E2, atom(F1), atom_codes(F1, [C|Cs]), code_type(C, upper(_)), C < 128,
+    length(Cs, N), N =< 2, forall(member(X, Cs), ( code_type(X, lower(_)), X < 128 )), !.
+debut_defectueux([phrase([mot(_, F1, _, _, _, _, _, 0, _)|_])|_]) :-
+    atom(F1), atom_length(F1, N), N > 1, sub_atom(F1, 0, 1, _, Q), memberchk(Q, ['\'', '‘', '"', '“']).
 
 sans_ligne_vide(T0, T) :-
     split_string(T0, "", "", [S0]),
