@@ -258,6 +258,7 @@ Chaque tâche importante y est inscrite, avec :
 | 06/12 | oracle indépendant de NOYAU 0.4, corrections 7 à 9 | python-engineer (déduit) | Sonnet (49) | high | — | — |
 | 06/12 | tests de NOYAU 0.4 issus de l'audit de sûreté | test-engineer (déduit) | Sonnet (94) | high | — | — |
 | 06/12 | commande publique et protocole JSON de NOYAU 0.4, tranche 1 | prolog-engineer (déduit) | Sonnet (337) | high | reprise après limite d'usage | — |
+| 23/12 | revue ciblée de la PR #94 (lecture du début d'un texte, mémoire de la commande, références du flux) | semantic-auditor | Opus (frontmatter ; 68 appels) | high | — | /mnt/project-files/revues_2312/pr94/REVUE_PR94.md : non bloquant |
 | 06/12 | corrections 7 à 9 de NOYAU 0.4 et défaut du vérificateur | prolog-engineer (déduit) | Sonnet (145) | high | — | — |
 | 06/12 | oracle indépendant de NOYAU 0.4, point 10 | python-engineer (déduit) | Sonnet (39) | high | — | — |
 | 06/12 | tests de NOYAU 0.4, point 10, et isolement de test_k_verticale | test-engineer (déduit) | Sonnet (121) | high | — | — |
