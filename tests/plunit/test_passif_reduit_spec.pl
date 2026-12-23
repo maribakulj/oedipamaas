@@ -56,10 +56,10 @@
         attend désormais passif_reduit_sujet_herite et `partielle` au lieu d'« aucune raison » ; dans le générateur de la v0.3, un conjoint
         hérité sans objet ni « by » attend la même raison.
 
-    LECTURES DE LA v0.7, choisies ici :
+    LECTURES DE LA v0.7 (X1 à X4 confirmées ensuite par l'orchestrateur ; pour X2, lecture A) :
       X1. « La coordination en porte un » : la négation attachée au verbe coordonné lui-même (« mocked and not crowned ») empêche l'héritage.
-      X2. Conjoint hérité AVEC « by » (« Samuel mocked and crowned by angels ») : le rôle hérité n'est pas le seul participant ; le texte ne
-          dit pas si la raison est alors émise. Elle n'est ni exigée ni interdite, et le statut n'est pas contraint.
+      X2. Conjoint hérité AVEC « by » (« Samuel mocked and crowned by angels ») : passif_reduit_sujet_herite est émise, car tout événement qui
+          reçoit un rôle hérité la porte (lecture A) ; la ligne reste donc `partielle`, dans la requête comme dans definitions_index.
       X3. Gouverneur qui satisfait les conditions 1 à 4 mais garde la lecture actuelle par R1 (« come ») : son sujet est bien « hérité » (W3).
       X4. Un conjoint qui garde la lecture actuelle (R1 : « set » sans « by ») : la raison n'est ni exigée ni interdite.
 
@@ -93,7 +93,8 @@
     tournent donc aussi en CI. Aucun appel à UDPipe.
 
     GRAINES. Le générateur a une graine fixée (20261222) ET une graine variable : OEDIPAMAAS_GRAINE (entier), sinon tirée de l'horloge ; elle est
-    écrite sur la sortie d'erreur, et OEDIPAMAAS_GRAINE=<valeur écrite> la rejoue. OEDIPAMAAS_CAS_PASSIF : le nombre de cas par graine (300).
+    écrite sur la sortie d'erreur, et OEDIPAMAAS_GRAINE=<valeur écrite> la rejoue. OEDIPAMAAS_CAS_PASSIF : le nombre de tirages par graine (300).
+    Aux tirages s'ajoute, sur la même graine, un cas de chaque famille exigée : le contrôle de non-vacuité ne dépend pas de la graine.
 
     Un test qui échoue contre l'implémentation est un résultat, pas un test à ajuster.  */
 :- encoding(utf8).
@@ -391,7 +392,8 @@ raison_passif(passif_reduit_patient_ambigu(_)).
 raison_passif(oblique_non_lu(_, _)).
 raison_passif(passif_reduit_sujet_herite(_)).
 sujet_herite(Rs) :- member(passif_reduit_sujet_herite(_), Rs), !.
-% X2 : les fixtures dont un conjoint hérite du sujet ET a un « by » : la raison du sujet hérité n'y est ni exigée ni interdite
+% X2 : les fixtures dont un conjoint hérite du sujet ET a un « by » : verifier_passif y laisse passer la raison du sujet hérité, que
+% test(herite_avec_by_raison) exige
 mixte(conj).
 mixte(conj_herite_sans_objet).
 mixte(coord(mocked_put_by)).
@@ -805,6 +807,17 @@ graines :-
     format(user_error, "test_passif_reduit_spec : graine fixee ~d ; graine variable ~d (OEDIPAMAAS_GRAINE=~d la rejoue)~n", [F, V, V]).
 nombre_de_cas(N) :- ( getenv('OEDIPAMAAS_CAS_PASSIF', A), atom_number(A, N), integer(N) -> true ; N = 300 ).
 
+% tirer_avec_familles(:Tirer, :EstDe, +Familles, +N, -Cas) : les N tirages (la même suite qu'auparavant pour une graine donnée), puis un cas de
+% chaque famille exigée, tiré avec rejet sur la même graine. Au-delà de 100 000 essais, la famille est hors de portée du générateur : échec dit.
+tirer_avec_familles(Tirer, EstDe, Familles, N, Es) :-
+    length(Es0, N), maplist(Tirer, Es0),
+    maplist(tirer_famille(Tirer, EstDe), Familles, Es1),
+    append(Es0, Es1, Es).
+tirer_famille(Tirer, EstDe, Famille, E) :-
+    (   between(1, 100000, _), once(call(Tirer, E)), call(EstDe, E, Famille) -> true
+    ;   format(user_error, "  generateur : aucun cas de la famille ~w en 100000 essais~n", [Famille]), fail
+    ).
+
 % e(Langue, Construction, Forme, Auxiliaire, Objet, By, Verbe, Sujet, Complement)
 % Constructions : root, conj (conjoint d'un passé qui hérite du sujet), conj_present, parataxis, acl, relcl, advcl, sans_sujet (racine sans
 % aucun nsubj ; S n'apparaît pas)
@@ -926,8 +939,9 @@ conforme(A, E, D, Fs) :- tete_de_coordination(E, D, Fs), conforme_v(A, E, D, Fs)
 conforme_v(voix, e(_, _, _, _, _, _, V, S, _), def(Statut, Q, Rs), _) :-
     Statut == partielle, voix_indeterminee(Rs), \+ avec_attribut(Rs),
     canon(S, Sc), sans_role(Q, V, Sc), sans_role(Q, V, king).
-conforme_v(attribut, e(_, _, _, _, _, _, V, S, Ag), def(Statut, Q, Rs), _) :-
+conforme_v(attribut, e(_, C, _, _, _, _, V, S, Ag), def(Statut, Q, Rs), _) :-
     Statut == partielle, avec_attribut(Rs), \+ voix_indeterminee(Rs),
+    ( C == conj -> sujet_herite(Rs) ; true ),                                               % X2 : le patient est hérité
     canon(S, Sc), canon(Ag, Agc),
     role_q(Q, V, patient, Sc), \+ role_q(Q, V, agent, Sc),
     role_q(Q, V, agent, Agc), \+ role_q(Q, V, patient, Agc),
@@ -956,15 +970,18 @@ conforme_v(inchange, e(_, C, _, _, _, _, V, _, _), def(_, Q, Rs), Fs) :-
     ( C == conj -> raisons_passif(Rs, Ps), subtract_herite(Ps, []) ; raisons_passif(Rs, []) ),        % X4
     roles_requete(Q, Rq), roles_texte(Fs, Rt), roles_de_v(V, Rq, Vq), roles_de_v(V, Rt, Vt), Vq == Vt.
 
-% v0.7 : un conjoint hérité sans objet ni « by » n'a que le sujet hérité : raison nommée et `partielle` ; avec « by » : X2
+% v0.7 : un conjoint qui reçoit le sujet hérité porte la raison nommée et la ligne est `partielle`, avec ou sans « by » (X2, lecture A)
 passif_du_conjoint(conj, non, Statut, Rs) :- !, Statut == partielle, sujet_herite(Rs), raisons_passif(Rs, Ps), subtract_herite(Ps, []).
-passif_du_conjoint(conj, oui, _, Rs) :- !, raisons_passif(Rs, Ps), subtract_herite(Ps, []).
+passif_du_conjoint(conj, oui, Statut, Rs) :- !, Statut == partielle, sujet_herite(Rs), raisons_passif(Rs, Ps), subtract_herite(Ps, []).
 passif_du_conjoint(_, _, _, Rs) :- raisons_passif(Rs, []).
 subtract_herite(Ps, Autres) :- exclude([R]>>subsumes_chk(passif_reduit_sujet_herite(_), R), Ps, Autres).
+familles3([voix, attribut, passif, objet_sans_sujet, epithete, indetermine, inchange]).
+famille3(E, K) :- attendu(E, A), A == K.                                % attendu/2 a des coupures : il se calcule, puis se compare
+
 campagne(Graine) :-
     preparer,
-    set_random(seed(Graine)), nombre_de_cas(N),
-    length(Es, N), maplist(tirer, Es),
+    set_random(seed(Graine)), nombre_de_cas(N), familles3(Familles),
+    tirer_avec_familles(tirer, famille3, Familles, N, Es),
     findall(E-A-D-Fs-Motif,
             ( member(E, Es), attendu(E, A), lire_enonce(E, D, Fs), D = def(Statut, S, Rs),
               (   \+ conforme(A, E, D, Fs) -> Motif = oracle
@@ -972,8 +989,9 @@ campagne(Graine) :-
               )
             ), Echecs),
     findall(A, ( member(E, Es), attendu(E, A) ), As0), msort(As0, As), clumped(As, Effectifs),
-    format(user_error, "test_passif_reduit_spec : graine ~d, ~d cas, attendus ~w~n", [Graine, N, Effectifs]),
-    forall(member(Classe, [voix, attribut, passif, objet_sans_sujet, epithete, indetermine, inchange]), memberchk(Classe-_, Effectifs)),
+    length(Es, Total),
+    format(user_error, "test_passif_reduit_spec : graine ~d, ~d cas, attendus ~w~n", [Graine, Total, Effectifs]),
+    forall(member(Classe, Familles), memberchk(Classe-_, Effectifs)),                       % la campagne n'est pas vide
     (   Echecs == [] -> true
     ;   length(Echecs, NE), findall(K-M, ( member(_-K-_-_-M, Echecs) ), Ks0), msort(Ks0, Ks1), clumped(Ks1, Ks),
         format(user_error, "  ~d echecs, par (attendu, motif) : ~w~n", [NE, Ks]),
@@ -1905,10 +1923,13 @@ roles_de_qui(Q, Fs, Qui) :-
     roles_requete(Q, Rq), roles_texte(Fs, Rt),
     findall(R, member(_-R-Qui, Rq), A0), sort(A0, A), findall(R, member(_-R-Qui, Rt), B0), sort(B0, B), A == B.
 
+familles4([miracle_ambigu, reine, by_nu, hors_liste, forme, presence, autre_preposition, numeral, with_sans_agent,
+           ambigu_sans_agent, ambigu_avec_agent, agentif]).
+
 campagne4(Graine) :-
     preparer,
-    set_random(seed(Graine)), nombre_de_cas(N),
-    length(Es, N), maplist(tirer4, Es),
+    set_random(seed(Graine)), nombre_de_cas(N), familles4(Familles),
+    tirer_avec_familles(tirer4, classe4, Familles, N, Es),
     findall(E-D-Motif,
             ( member(E, Es), enonce4(E, Sp), positions(Sp, Net, Ms),
               compiler_mots('99Z0', en, Net, Ms, compilation(_, _, _, S, _, St, Rs, _)),
@@ -1919,11 +1940,9 @@ campagne4(Graine) :-
               )
             ), Echecs),
     % la campagne n'est pas vide : chaque dimension est tirée
-    forall(( member(K, [miracle_ambigu, reine, by_nu, hors_liste, forme, presence, autre_preposition, numeral, with_sans_agent,
-                        ambigu_sans_agent, ambigu_avec_agent, agentif]) ),
-           once(( member(E, Es), classe4(E, K) ))),
+    forall(member(K, Familles), once(( member(E, Es), classe4(E, K) ))),
     (   Echecs == [] -> true
-    ;   length(Echecs, NE), format(user_error, "  v0.5 : graine ~d : ~d echecs sur ~d~n", [Graine, NE, N]),
+    ;   length(Echecs, NE), length(Es, Total), format(user_error, "  v0.5 : graine ~d : ~d echecs sur ~d~n", [Graine, NE, Total]),
         findall(Lg-X, ( member(X, Echecs), X = E-_-_, enonce4(E, Sp), length(Sp, Lg) ), P0), keysort(P0, [_-(E1-D1-M1)|_]),
         enonce4(E1, Sp1), positions(Sp1, Net1, _),
         format(user_error, "  exemple minimal : ~q « ~w » ; motif ~w, obtenu ~q~n", [E1, Net1, M1, D1]),
@@ -2190,6 +2209,17 @@ test(herite_avec_by) :-
     verifier(index-patient, role_t(G, crown, patient, samuel), G),
     verifier(index-agent, role_t(G, crown, agent, angel), G).
 
+% X2 (lecture A) : le conjoint a aussi un « by » : il reçoit un rôle hérité, donc la raison et `partielle`, des deux côtés ; le « by » reste
+% agent. Négatifs : h_sujet_propre_by (sans_heritage) et h_not_by_conjoint (négation). Limite : avec un objet (conj_herite_by, § 3 ter).
+test(herite_avec_by_raison,
+     [forall(member(Id-Lemme-Patient-Agent, [conj_herite_sans_objet-crown-samuel-angel, conj-mock-christ-soldier,
+                                             coord(mocked_put_by)-put-samuel-herod, coord(put_crowned_by)-crown-samuel-angel,
+                                             conj_herite_by-anoint-samuel-elder]))]) :-
+    herite_prudent(Id, Lemme, Patient),
+    definition(Id, def(_, S, _)), index(Id, _, _, G),
+    verifier(Id-requete_agent, role_q(S, Lemme, agent, Agent), S),
+    verifier(Id-index_agent, role_t(G, Lemme, agent, Agent), G).
+
 % invariant : la raison du sujet hérité rend toujours la ligne `partielle`
 test(raison_rend_partielle, [forall(cas(Id, _, en, _, _))]) :-
     definition(Id, def(StQ, _, RsQ)),
@@ -2346,12 +2376,13 @@ conforme7(herite_seul, k(_, _, _, _, _, _, _, _, VC, S, _, _, _), St, Rs, G, def
     St == partielle, StQ == partielle, sujet_herite(Rs), sujet_herite(RsQ),
     role_t(G, VC, patient, Sc), \+ role_t(G, VC, agent, Sc),
     role_q(Q, VC, patient, Sc), \+ role_q(Q, VC, agent, Sc).
-conforme7(herite_by, k(_, _, _, _, _, _, _, _, VC, S, _, Ag, _), _, _, G, _, _) :-
+conforme7(herite_by, k(_, _, _, _, _, _, _, _, VC, S, _, Ag, _), St, Rs, G, def(StQ, _, RsQ), _) :-
     canon(S, Sc), canon(Ag, Agc),
+    St == partielle, StQ == partielle, sujet_herite(Rs), sujet_herite(RsQ),                 % X2
     role_t(G, VC, patient, Sc), \+ role_t(G, VC, agent, Sc), role_t(G, VC, agent, Agc), \+ role_t(G, VC, patient, Agc).
-conforme7(herite_attribut, k(_, _, _, _, _, _, _, _, VC, S, _, Ag, _), St, Rs, G, def(StQ, _, _), _) :-
+conforme7(herite_attribut, k(_, _, _, _, _, _, _, _, VC, S, _, Ag, _), St, Rs, G, def(StQ, _, RsQ), _) :-
     canon(S, Sc), canon(Ag, Agc),
-    St == partielle, StQ == partielle, avec_attribut(Rs),
+    St == partielle, StQ == partielle, avec_attribut(Rs), sujet_herite(Rs), sujet_herite(RsQ),   % X2
     role_t(G, VC, patient, Sc), \+ role_t(G, VC, agent, Sc), role_t(G, VC, agent, Agc), \+ role_t(G, VC, _, king).
 conforme7(herite_voix, k(_, _, _, _, _, _, _, _, VC, S, _, _, _), St, Rs, G, def(StQ, _, _), _) :-
     canon(S, Sc),
@@ -2363,10 +2394,13 @@ gouverneur7(k(_, _, BG, _, _, _, _, VG, _, S, _, _, AgG), G) :-
     canon(S, Sc), role_t(G, VG, patient, Sc), \+ role_t(G, VG, agent, Sc),
     ( BG == oui -> canon(AgG, Agc), role_t(G, VG, agent, Agc) ; true ).
 
+familles7([present, propre, propre_objet, nie, herite_seul, herite_by, herite_attribut, herite_voix]).
+famille7(K, F) :- attendu7(K, A), A == F.
+
 campagne7(Graine) :-
     preparer,
-    set_random(seed(Graine)), nombre_de_cas(N),
-    length(Ks, N), maplist(tirer7, Ks),
+    set_random(seed(Graine)), nombre_de_cas(N), familles7(Familles),
+    tirer_avec_familles(tirer7, famille7, Familles, N, Ks),
     findall(I-K-Net-Ms, ( nth1(I, Ks, K), enonce7(K, Sp), positions(Sp, Net, Ms) ), Es),
     findall(No-en-Net-Ms, ( member(I-_-Net-Ms, Es), format(atom(No), '99G~d', [I]) ), Parties),
     compiler_index(Parties, Ts),
@@ -2375,9 +2409,9 @@ campagne7(Graine) :-
               echec7(A, K, No, Net, Ms, Ts, St, Rs, Motif) ),
             Echecs),
     findall(A, ( member(K, Ks), attendu7(K, A) ), As0), msort(As0, As), clumped(As, Effectifs),
-    format(user_error, "test_passif_reduit_spec : v0.7, graine ~d, ~d cas, attendus ~w~n", [Graine, N, Effectifs]),
-    forall(member(Classe, [present, propre, propre_objet, nie, herite_seul, herite_by, herite_attribut, herite_voix]),
-           memberchk(Classe-_, Effectifs)),
+    length(Ks, Total),
+    format(user_error, "test_passif_reduit_spec : v0.7, graine ~d, ~d cas, attendus ~w~n", [Graine, Total, Effectifs]),
+    forall(member(Classe, Familles), memberchk(Classe-_, Effectifs)),                       % la campagne n'est pas vide
     (   Echecs == [] -> true
     ;   length(Echecs, NE), findall(M, member(M-_-_-_, Echecs), M0), msort(M0, M1), clumped(M1, Mc),
         format(user_error, "  ~d echecs, par (attendu, motif) : ~w~n", [NE, Mc]),
