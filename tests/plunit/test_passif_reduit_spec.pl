@@ -1,12 +1,11 @@
 /*  TESTS DE SPÉCIFICATION de PR-1 : le passif réduit des libellés Iconclass anglais.
 
-    SPÉCIFICATION : /home/user/donnees/etudes/compil_non_lie_2212/SPEC_PASSIF_REDUIT.md, version 0.7 (23/12), SHA-256
-    a6675d7adca8f8d5275040b8ff07f91f22030ea7d93db4059e8acc3ef89f61aa ; citée ci-dessous par « § n », « condition k » (§ 3), « R1 » à « R4 »,
-    « obliques », « prudence » (§ 3 quater) et, pour ce qui les remplace ou les précise, § 3 quinquies. Les § 3 bis à § 3 sexies (adjudications
-    de l'orchestrateur) l'emportent sur le § 3, le § 3 quinquies sur le § 3 quater le § 3 sexies (locutions de forme) sur les deux et le § 3 septies (sujet hérité, négation) sur
-    ce qui précède. Les attendus viennent de ce texte et de rien d'autre : ni du code testé,
-    ni de ses sorties. Le code n'a servi qu'à lire des interfaces (compiler/3, interpreter/5 et /7, graphe/5, partie/7 de libelles_lus, les
-    formes des requêtes et des assertions, definitions:conditions/7).
+    SPÉCIFICATION : /home/user/donnees/etudes/compil_non_lie_2212/SPEC_PASSIF_REDUIT.md, version v0.8 (23/12), SHA-256
+    c614952c9708a889f5379ca461d99b01ddefdf4a8f0ce0771ddf5b20904afe28 ; citée ci-dessous par « § n », « condition k » (§ 3), « R1 », « R3 »,
+    « prudence » (§ 3 quater) et « § 3 octies » (v0.8 : des principes au lieu des listes). Une section postérieure l'emporte sur les précédentes.
+    Les attendus viennent de ce texte et de rien d'autre : ni du code testé, ni de ses sorties. Le code n'a servi qu'à lire des interfaces
+    (compiler/3, interpreter/5 et /7, graphe/5, partie/7 de libelles_lus, wordnet:s/6 et lexfile/2, les formes des requêtes et des assertions,
+    definitions:conditions/7).
 
     INTERFACE (§ 3 bis, « Signal de définition »).
       I1. Le signal est l'option `libelle_iconclass` (un atome de la liste d'options) de interpretation:interpreter/7 (arité 7 avec FinTitre et
@@ -25,68 +24,58 @@
       T8. Sans `nsubj` et avec objet, la lecture actuelle est gardée (§ 3 bis) ; si la phrase porte aussi « by », le seul écart toléré est un
           agent « by » ajouté (§ 4).
 
-    CHANGEMENTS v0.3 -> v0.4 dans les tests antérieurs, tous dictés par la spécification (aucun attendu n'est ajusté au code) :
-      - obliques : « with » ne donne plus d'instrument à un verbe sans agent affirmé : « Stephen stoned with stones » (ancien test
-        instrument_garde) et « Christ crowned with thorns and mocked by soldiers » (conj) attendent `oblique_non_lu` au lieu de l'instrument ;
-      - les raisons de v0.4 (by_non_agentif, passif_reduit_patient_ambigu, oblique_non_lu) s'ajoutent à la liste « aucune raison » ;
-      - la propriété du § 4 admet un rôle retiré s'il est justifié par la raison v0.4 qui le couvre, et la ligne `partielle`.
+    CHANGEMENTS v0.7 -> v0.8 (§ 3 octies), dictés par la spécification :
+      - forme syncrétique : la forme est aussi la forme de base d'un verbe de WordNet de même lemme. Plus d'exception « -ed » : « shed » et
+        « wed » (verbes posés) sont syncrétiques ; « beloved » (aucun verbe posé) ne l'est pas ; une forme égale au lemme sans verbe WordNet
+        (« zorp ») ne l'est pas non plus ;
+      - agent « by » : nom propre, ou nom commun dont TOUS les sens WordNet sont noun.person, noun.animal ou noun.group ; sinon aucun agent,
+        by_non_agentif(V). La liste de 23 noms et la distinction avec / sans déterminant disparaissent : les tests « liste » deviennent des
+        tests de principe (un nom par type, un nom ambigu, un nom inconnu, un nom propre ; le déterminant ne change rien) ;
+      - lieu « in » : la liste des locutions de forme devient un principe de sens (voir L2) ;
+      - R4 disparaît : « aucun agent st » ; la tête n'est plus remplacée par le nom propre ;
+      - attendus antérieurs changés : « by servant » (personne ET état), « by lightning / fire / order », « by the gate », « by bishop Erhard »,
+        « by two horses », « by God's hand » ne sont plus des agents ; « in the presence of » ne donne plus de lieu (L2).
 
-    CHANGEMENTS v0.4 -> v0.5 (§ 3 quinquies) :
-      - R1 : plus de liste de lemmes attestés. Les attestations posées dans la base de remplacement et les tests « non attesté » de la v0.4 sont
-        retirés. « arrived by the gate », « appeared by the gate », « pulled by the soldier » (actifs en v0.4) sont désormais des passifs : forme
-        distincte du lemme. « set » (forme = lemme) sans agent « by » garde la lecture actuelle, avec ou sans particule ;
-      - R2 : liste fermée de noms, sans déterminant ni possessif ; « by servant », « by bishop Erhard », « by lightning » sont des agents ;
-      - R3 : deux NOUN seulement ; « Mary of Egypt » (retiré en v0.4 par la lecture V2) garde son patient ;
-      - R1 vaut au verbe lu (conjoints) ; les obliques valent aussi en voix indéterminée.
+    LECTURES CHOISIES en v0.8, à confirmer (chaque test concerné le dit) :
+      L1. Forme syncrétique sans agent « by », sans objet : la lecture actuelle est gardée, sans raison de lecture passive (R1, § 3 quinquies),
+          dont le § 3 octies ne remplace que la définition de « syncrétique ». Le § 3 octies écrit aussi « Si les deux lectures restent
+          (...; forme syncrétique sans agent), on s'abstient », et le § 3 donne à « s'abstenir » le sens « raison nommée, la lecture active
+          n'est pas gardée » : AMBIGUÏTÉ remontée. Sont concernés lecture_actuelle_gardee/1 et les deux oracles des générateurs.
+      L2. « in » : lieu seulement si la tête a au moins un sens location, object, artifact, body, plant ou substance ET aucun sens shape ou
+          attribute. Lue à la lettre (« au moins un sens de lieu »), la règle donnerait un lieu à « shape » (noun.body) et à « likeness »
+          (noun.artifact), que la spécification exclut en toutes lettres : c'est la seule lecture compatible avec ces exemples. Un sens
+          noun.cognition seul à côté d'un sens de lieu (« middle ») n'empêche pas le lieu (« forme ou attribut »). CONSÉQUENCE : « presence »
+          (noun.attribute parmi ses sens) ne donne plus de lieu.
+      L3. « by » : « nom propre, ou nom commun » : un pronom (« by them ») n'est ni l'un ni l'autre, donc aucun agent.
+      L4. « st » : nom commun inconnu -> aucun agent et by_non_agentif. Étiqueté PROPN (les analyses réelles), « nom propre » et l'exemple « st »
+          se contredisent : on exige seulement qu'aucun agent ne soit désigné par le seul titre (un agent nommé « St Ambrose » est admis).
+      L5. « nom commun dont tous les sens » : un nom sans aucun sens (inconnu) n'est pas agentif (« un nom inconnu » est cité) ; seuls les sens
+          NOMINAUX comptent (un verbe homographe ne décide pas).
+      L6. « in » suivi d'un nom sans sens connu (nom propre de lieu compris) : pas de lieu.
+      La raison oblique_non_lu(V, in) n'est exigée que si la lecture actuelle donnait un lieu (« chaque rôle retiré ajoute sa raison »).
 
-    CHANGEMENTS v0.5 -> v0.6 :
-      - § 3 sexies : les locutions de forme sans lieu sont « in the shape / form / guise / likeness / semblance / appearance / disguise of »,
-        raison oblique_non_lu(V, in) ; « in the presence of » n'en est pas (lieu gardé) ; une autre préposition (« before the likeness of »)
-        n'en est pas non plus (la liste est donnée avec « in ») ;
-      - adjudications de l'orchestrateur sur les points ouverts de la v0.5, données avec la mission v0.6 et NON ÉCRITES dans la spécification :
-        (1) un numéral est un déterminant au sens de R2 (« by two horses » reste agent) ; (3) R4 s'applique à un nom complété par un
-        participe (« St. Odilia baptized by … » : patient Odilia). Le point (2) reste non testé.
+    LECTURES DES VERSIONS PRÉCÉDENTES CONSERVÉES :
+      V1. R3 : « aucun patient n'est affirmé » : la lecture active n'est pas rétablie, donc aucun des deux noms n'est agent non plus.
+      V5. Les raisons sont reconnues par leur foncteur et leur arité, quels que soient les arguments.
+      V6. Sur un verbe qui garde la lecture actuelle, aucune raison passif_reduit_* ni oblique_non_lu ; by_non_agentif n'est ni exigé ni
+          interdit, et un « by » non agentif n'y devient pas agent.
+      V7. Un « by » non agentif ne décide pas la voix (§ 3 ter) : avec objet et nsubj, la voix est indéterminée, comme sans « by ».
+      W3. « R1 au verbe lu » : un conjoint non syncrétique d'un verbe syncrétique qui remplit les conditions 1 à 4 est un passif réduit.
+      W4. Une forme syncrétique, sans VerbForm ni agent « by » (lecture indéterminable et ambiguë) n'est pas testée.
 
-    CHANGEMENTS v0.6 -> v0.7 (§ 3 septies) :
-      - « sujet hérité prudent » : un rôle qui ne vient que d'un sujet hérité ne fait pas passer une ligne à `compilee`, ni dans la requête ni
-        dans definitions_index ; raison passif_reduit_sujet_herite(V). Le rôle hérité reste (T7) ;
-      - pas d'héritage sous une négation (« not », « never ») portée par le gouverneur ou par la coordination ;
-      - la propriété du § 4 couvre le statut de definitions_index : aucun passage à `compilee` sans « by » (§ 3 bis) ;
-      - attendus antérieurs changés, dictés par le § 3 septies : « Samuel come and mocked » (le seul participant de « mocked » est hérité)
-        attend désormais passif_reduit_sujet_herite et `partielle` au lieu d'« aucune raison » ; dans le générateur de la v0.3, un conjoint
-        hérité sans objet ni « by » attend la même raison.
-
-    LECTURES DE LA v0.7 (X1 à X4 confirmées ensuite par l'orchestrateur ; pour X2, lecture A) :
-      X1. « La coordination en porte un » : la négation attachée au verbe coordonné lui-même (« mocked and not crowned ») empêche l'héritage.
-      X2. Conjoint hérité AVEC « by » (« Samuel mocked and crowned by angels ») : passif_reduit_sujet_herite est émise, car tout événement qui
-          reçoit un rôle hérité la porte (lecture A) ; la ligne reste donc `partielle`, dans la requête comme dans definitions_index.
-      X3. Gouverneur qui satisfait les conditions 1 à 4 mais garde la lecture actuelle par R1 (« come ») : son sujet est bien « hérité » (W3).
-      X4. Un conjoint qui garde la lecture actuelle (R1 : « set » sans « by ») : la raison n'est ni exigée ni interdite.
+    FAITS WORDNET POSÉS (sans base). Verbes : la liste lexique_verbes/1 (dont set, put, cut, come, cast, spread, shed, wed, found, fell, find,
+    fall ; PAS beloved ni zorp) ; « shepherd » porte en plus le fichier verb.motion. Noms : la table sens_nom/2 ci-dessous, recopiée des
+    fichiers lexicographiques de WordNet 3.0, à DEUX écarts déclarés près : « elder » (réel : personne et plante) et « bitch » (réel : animal,
+    personne, état, communication) sont posés tout agentifs pour exercer la voix sur les analyses réelles « by the elders », « by a bitch » ;
+    sur la vraie base ces deux agents sont retirés (fichier sur base). « grumblet », « st », « ex-voto » et « motor-vehicle » n'ont aucun sens.
 
     DEFINITIONS_INDEX (§ 3 septies). Le statut est lu par l'interface publique : outils/definitions/compiler_definitions.pl est lancé (un
     sous-processus) sur une base temporaire écrite ici (lexique de remplacement et libellés des fixtures), et l'on lit les faits statut/4 et
     definition/3 du definitions_index.pl produit, ce que fait projection.pl (statut(N, L, compilee, _)). Le statut « avant » PR-1 est celui
     de compilation:statut/5 sur la même exigence et sur la lecture comme texte (§ 2, § 4 : inchangée).
 
-    LECTURES DE LA v0.4 CONSERVÉES, que le texte ne fixe toujours pas :
-      V1. R3 : « aucun patient n'est affirmé » : la lecture active n'est pas rétablie, donc aucun des deux noms n'est agent non plus.
-      V4. R4 ne tient pas compte de la casse (« St », « S. »), et le titre ne reste pas parmi les désignations de l'agent ou du patient.
-      V5. Les raisons sont reconnues par leur foncteur et leur arité (by_non_agentif/1, passif_reduit_patient_ambigu/1, oblique_non_lu/2),
-          quels que soient les arguments.
-      V6. Sur un verbe qui garde la lecture actuelle (R1), aucune raison passif_reduit_* ni oblique_non_lu ; by_non_agentif n'est ni exigé ni
-          interdit, et un « by » de la liste n'y devient pas agent.
-      V7. Un « by » non agentif (R2) ne décide pas la voix (§ 3 ter) : avec objet et nsubj, la voix est indéterminée, comme sans « by » (la
-          phrase « traité comme sans by » de la v0.4 n'est pas reprise par la v0.5).
-      (V2 est renversée par R3 précisée ; V3 est sans objet : « saint » n'est pas dans la liste de R2.)
-
-    LECTURES NOUVELLES DE LA v0.5, choisies ici :
-      W1. R2 porte sur le lemme : un pluriel nu d'un mot de la liste (« by horses ») n'est pas un agent (la v0.4 exigeait le singulier).
-      W2. Un génitif (« by God's hand ») est un possessif : agent.
-      W3. « R1 au verbe lu » : un conjoint non ambigu d'un verbe ambigu qui remplit les conditions 1 à 4 est un passif réduit (condition 3), même
-          si son gouverneur garde la lecture actuelle ; son sujet hérité est alors patient (T7).
-      W4. Une forme égale au lemme, sans VerbForm ni agent « by » (lecture indéterminable et ambiguë) n'est pas testée.
-    Non testé faute de précision : un mot de la liste de R2 étiqueté PROPN ; un lemme en « -ed » qui est aussi un présent (« shed », « wed » :
-    l'exception est prise à la lettre) ; « in the form » sans « of ».
+    Non testé faute de précision : une forme syncrétique avec un « by » titré étiqueté PROPN (L4) ; « by » suivi d'une coordination dont un
+    seul membre est agentif.
 
     DONNÉES. Aucune base n'est lue : les analyses sont des fixtures figées (celles des cas réels de l'étude sont recopiées de libelles_lus.pl ; les
     autres sont écrites à la main au même format mot/9), et iconclass, WordNet et WOLF sont remplacés par un petit lexique écrit ici. Les tests
@@ -123,22 +112,72 @@
 lexique_verbes([suckle, consecrate, anoint, sell, bring, crown, mock, behead, stone, weep, crow, heal, see, flee, crucify, slay, be, have,
                 sow, brand, love, change, abduct, deliver, lead, baptize, enthrone, mention, set, carry, pull, come, arrive, appear, strike,
                 show, present, invade, put, cut, cast, spread, attend, designate, release, enthroned, strike, lie,
-                fetch, encourage, assemble, kneel, mean, ston, personify, symbolize, take, raise, close]).
+                fetch, encourage, assemble, kneel, mean, ston, personify, symbolize, take, raise, close,
+                shed, wed, find, found, fall, fell, recognize, drive, hold, shepherd]).
 lexique_noms([king, bishop, elder, tribe, soul, devil, monk, son, bitch, infant, soldier, cock, man, angel, saint, cross, stone, thorn,
               friend, child, sheep, lightning, shepherd, sower, seed, person, night, force, land, rod, serpent, miracle, 'ex-voto', woman,
               issue, blood, shape, form, guise, horse, temple, middle, sceptre, globe, officer, army, rescue, servant, gate, heaven, bull,
               gesture, sword, crown, shame, day, daylight, moonlight, torchlight, candlelight, sea, water, boat, ship, foot, lot,
               chance, hand, name, nature, birth, accident, mistake, heart, fire, order, queen, head, prison, table, perjurer, side,
               hermit, abbot, likeness, semblance, appearance, disguise, presence, wall, people, religion, slavery, finger,
-              'motor-vehicle', figure, scene, book]).
+              'motor-vehicle', figure, scene, book,
+              ox, crowd, meadow, cliff, hut, ankle, oak, wax, crescent, belief, noon, trapezoid, house, mother, school, machine, job, leg,
+              hand, grumblet, st]).
+
+% sens_nom(Nom, Fichiers) : les fichiers lexicographiques « noun.* » des sens du nom (WordNet 3.0, sauf elder et bitch, voir l'en-tête).
+% Un nom absent de la table n'a AUCUN sens.
+sens_nom(Nom, Fs) :- member(Nom-Fs, [
+    king-[artifact,person,state], bishop-[artifact,food,person], elder-[person], tribe-[group], soul-['Tops',act,communication,feeling,person],
+    devil-[communication,person], monk-[person], son-[person], bitch-[animal], infant-[person], soldier-[animal,person],
+    cock-[animal,artifact,body], man-[animal,artifact,person], angel-[person], saint-[person], cross-[act,animal,artifact,attribute,state],
+    stone-[artifact,attribute,object,plant,quantity,substance], thorn-[cognition,communication,plant], friend-[person], child-[person],
+    sheep-[animal,person], lightning-[event,phenomenon], shepherd-[person], sower-[person], seed-[body,cognition,person,plant],
+    person-['Tops',body,communication], night-[state,time], force-[act,attribute,group,person,phenomenon],
+    land-[act,group,location,object,possession,state], rod-[animal,artifact,body,quantity], serpent-[animal,artifact], miracle-[event],
+    woman-[group,person], issue-[act,artifact,cognition,communication,event,person,phenomenon,possession], blood-[attribute,body,group,person],
+    shape-['Tops',attribute,body,cognition,state], form-['Tops',artifact,attribute,body,cognition,communication,group,state],
+    guise-[attribute], horse-[animal,artifact,group], temple-[artifact,body], middle-[body,cognition,location,time],
+    sceptre-[communication,state], globe-[artifact,object,shape], officer-[person], army-[group], rescue-[act], servant-[person,state],
+    gate-[artifact,possession], heaven-[location], bull-[act,animal,communication,location,person], gesture-[act,communication],
+    sword-[artifact], crown-[artifact,body,communication,location,plant,possession], shame-[event,feeling,state], day-[state,time],
+    daylight-[phenomenon,time], moonlight-[phenomenon], torchlight-[phenomenon], candlelight-[phenomenon], sea-[object,phenomenon,quantity],
+    water-[artifact,food,object,substance], boat-[artifact], ship-[artifact],
+    foot-[act,animal,artifact,body,communication,group,location,person,quantity], lot-[artifact,group,location,quantity,state],
+    chance-[act,attribute,phenomenon,state], hand-[act,animal,artifact,body,cognition,communication,group,location,person,quantity],
+    name-[act,communication,group,person,state], nature-[attribute,cognition,object,person], birth-[event,person,process,relation,time],
+    accident-[event], mistake-[act,cognition,communication],
+    heart-[artifact,attribute,body,cognition,feeling,food,location,shape], fire-[act,artifact,communication,event,feeling,process,substance],
+    order-[act,attribute,communication,group,state], queen-[animal,artifact,person],
+    head-[act,animal,artifact,body,cognition,communication,event,group,location,object,person,phenomenon,plant,quantity,state],
+    prison-[artifact,state], table-[artifact,food,group,object], perjurer-[person],
+    side-[artifact,body,cognition,communication,event,food,group,location,object], hermit-[person], abbot-[person],
+    likeness-[artifact,attribute], semblance-[artifact,attribute,cognition], appearance-[act,attribute,cognition,event],
+    disguise-[act,artifact,attribute], presence-[act,attribute,cognition,location,person,state], wall-[artifact,body,object,state],
+    people-[group], religion-[cognition,group], slavery-[act,state], finger-[artifact,body,quantity],
+    figure-[act,artifact,attribute,body,cognition,communication,person,possession,quantity,shape],
+    scene-[artifact,cognition,communication,event,location,state], book-[artifact,communication,group,possession],
+    ox-[animal], crowd-[group], meadow-[location], cliff-[object], hut-[artifact], ankle-[body], oak-[plant], wax-[substance],
+    crescent-[shape], belief-[cognition], noon-[time], trapezoid-[body,shape], house-[act,artifact,group,location],
+    mother-[cognition,person,substance], school-[artifact,cognition,group,time], machine-[artifact,group,person],
+    job-[act,artifact,communication,state], leg-[act,artifact,body,food,shape]
+]).
+
+% les faits WordNet posés, pour la mémoire comme pour la base temporaire de definitions_index
+faits_wordnet(Faits) :-
+    lexique_verbes(Vs),
+    findall(s(S, 1, V, v, 1, 1), ( nth1(I, Vs, V), S is 200000000 + I ), Sv),
+    findall(lexfile(S, 'verb.motion'), ( nth1(I, Vs, shepherd), S is 200000000 + I ), Lv),
+    lexique_noms(Ns),
+    findall(F, ( nth1(I, Ns, N), sens_nom(N, Ts), nth1(K, Ts, T), S is 100000000 + I * 100 + K,
+                 atom_concat('noun.', T, Lf), ( F = s(S, 1, N, n, K, 1) ; F = lexfile(S, Lf) ) ), Sn),
+    append([Sv, Lv, Sn], Faits).
 
 :- dynamic pret/0.
 preparer :- pret, !.
 preparer :-
     unsetenv('OEDIPAMAAS_SURETE'), unsetenv('OEDIPAMAAS_REFONTE'), unsetenv('OEDIPAMAAS_ANCRAGE'),
-    lexique_verbes(Vs), lexique_noms(Ns),
-    forall(nth1(I, Vs, V), ( S is 200000000 + I, assertz(wordnet:s(S, 1, V, v, 1, 1)) )),
-    forall(nth1(I, Ns, N), ( S is 100000000 + I, assertz(wordnet:s(S, 1, N, n, 1, 1)) )),
+    faits_wordnet(Faits),
+    forall(member(F, Faits), assertz(wordnet:F)),
     morphologie:indexer,
     graines,
     assertz(pret).
@@ -728,8 +767,9 @@ test(jesse_inchange) :-
 %   § 3 ter) et garde tous les événements. Le passage à `compilee` d'une lecture passive est admis (§ 3 bis) : le statut n'est contraint que
 %   par les abstentions et les retraits.
 %   v0.4 (§ 3 quater, « prudence ») : un rôle peut aussi manquer si la raison qui le couvre est présente et la ligne `partielle` :
-%   oblique_non_lu pour un rôle autre qu'agent et patient, passif_reduit_patient_ambigu pour agent ou patient. Un titre (st, saint…) que R4
-%   remplace par le nom propre n'est pas un nom perdu.
+%   oblique_non_lu pour un rôle autre qu'agent et patient, passif_reduit_patient_ambigu pour agent ou patient, by_non_agentif pour un agent.
+%   Un participe épithète sans autre participant est écrit propriete(X, Lemme) : l'événement y reste, et X en est le patient.
+%   R4 ayant disparu (§ 3 octies), plus aucune tête n'est remplacée ; un titre seul n'est pas compté comme un nom à retrouver.
 % ================================================================================================================================
 
 qui_q(As, X, Q) :- member(nom(X, [K|_]), As), !, canon(K, Q).
@@ -747,14 +787,14 @@ roles_texte(Fs, Rs) :-
 pas_plus_permissive(Statut, Suff, Raisons, Fs0) :-
     atomes(Suff, As),
     renommer_lemmes(Raisons, Fs0, Fs),
-    forall(member(evenement(_, L, _), Fs), memberchk(evenement(_, L), As)),
+    forall(member(evenement(_, L, _), Fs), ( memberchk(evenement(_, L), As) -> true ; memberchk(propriete(_, L), As) )),
     (   abstention(Raisons)
     ->  Statut == partielle                                                     % l'abstention ne peut rien établir
     ;   roles_requete(Suff, Rq), roles_texte(Fs, Rt),
         forall(member(L-R-Q, Rt),
                (   memberchk(L-R-Q, Rq) -> true
                ;   R == agent, memberchk(L-patient-Q, Rq) -> true
-               ;   titre(Q), ( memberchk(L-R-_, Rq) ; R == agent, memberchk(L-patient-_, Rq) ) -> true       % R4 : la tête remplacée
+               ;   memberchk(R, [agent, patient]), member(propriete(X, L), As), denote(As, X, Q) -> true
                ;   Statut == partielle, retrait_justifie(R, Raisons)
                )),
         forall(member(nom(_, _, Nom, _), Fs),
@@ -765,9 +805,10 @@ pas_plus_permissive(Statut, Suff, Raisons, Fs0) :-
 renommer_lemmes(Rs, Fs0, Fs) :-
     maplist([F0, F]>>(   F0 = evenement(V, L0, X), member(lemme_corrige(_, L0, L), Rs) -> F = evenement(V, L, X) ; F = F0 ), Fs0, Fs).
 retrait_justifie(R, Rs) :- \+ memberchk(R, [agent, patient]), memberchk(oblique_non_lu(_, _), Rs), !.
-retrait_justifie(R, Rs) :- memberchk(R, [agent, patient]), memberchk(passif_reduit_patient_ambigu(_), Rs).
+retrait_justifie(R, Rs) :- memberchk(R, [agent, patient]), memberchk(passif_reduit_patient_ambigu(_), Rs), !.
+retrait_justifie(agent, Rs) :- memberchk(by_non_agentif(_), Rs).
 
-% les titres de R4 (V4 : la casse ne compte pas)
+% les titres que visait R4 (la casse ne compte pas)
 titre(W) :- atom_concat(B, '.', W), !, titre(B).
 titre(W) :- downcase_atom(W, D), memberchk(D, [st, saint, s]).
 
@@ -829,6 +870,11 @@ verbe_gen(stone, stoned, stones).
 verbe_gen(set, set, sets).
 verbe_gen(put, put, puts).
 verbe_gen(cut, cut, cuts).
+% v0.8 : syncrétiques en « -ed » (verbe posé), et formes égales au lemme sans verbe de base
+verbe_gen(shed, shed, sheds).
+verbe_gen(wed, wed, weds).
+verbe_gen(beloved, beloved, beloveds).
+verbe_gen(zorp, zorp, zorps).
 noms_gen(['Samuel', 'Hannah', 'Lucy', 'Herod', 'David', 'John']).
 
 tirer(E) :-
@@ -975,8 +1021,14 @@ passif_du_conjoint(conj, non, Statut, Rs) :- !, Statut == partielle, sujet_herit
 passif_du_conjoint(conj, oui, Statut, Rs) :- !, Statut == partielle, sujet_herite(Rs), raisons_passif(Rs, Ps), subtract_herite(Ps, []).
 passif_du_conjoint(_, _, _, Rs) :- raisons_passif(Rs, []).
 subtract_herite(Ps, Autres) :- exclude([R]>>subsumes_chk(passif_reduit_sujet_herite(_), R), Ps, Autres).
-familles3([voix, attribut, passif, objet_sans_sujet, epithete, indetermine, inchange]).
-famille3(E, K) :- attendu(E, A), A == K.                                % attendu/2 a des coupures : il se calcule, puis se compare
+familles3([voix, attribut, passif, objet_sans_sujet, epithete, indetermine, inchange, syncretique_ed, sans_verbe_de_base]).
+% attendu/2 a des coupures : il se calcule, puis se compare
+famille3(E, K) :- memberchk(K, [syncretique_ed, sans_verbe_de_base]), !, famille_forme(E, K).
+famille3(E, K) :- attendu(E, A), A == K.
+famille_forme(E, syncretique_ed) :-
+    E = e(en, _, F, _, _, non, V, _, _), memberchk(V, [shed, wed]), F \== pres_fin, attendu(E, A), A == inchange.
+famille_forme(E, sans_verbe_de_base) :-
+    E = e(en, _, F, _, _, _, V, _, _), memberchk(V, [beloved, zorp]), F \== pres_fin, attendu(E, A), A == passif.
 
 campagne(Graine) :-
     preparer,
@@ -991,7 +1043,7 @@ campagne(Graine) :-
     findall(A, ( member(E, Es), attendu(E, A) ), As0), msort(As0, As), clumped(As, Effectifs),
     length(Es, Total),
     format(user_error, "test_passif_reduit_spec : graine ~d, ~d cas, attendus ~w~n", [Graine, Total, Effectifs]),
-    forall(member(Classe, Familles), memberchk(Classe-_, Effectifs)),                       % la campagne n'est pas vide
+    forall(member(Classe, Familles), once(( member(E, Es), famille3(E, Classe) ))),         % la campagne n'est pas vide
     (   Echecs == [] -> true
     ;   length(Echecs, NE), findall(K-M, ( member(_-K-_-_-M, Echecs) ), Ks0), msort(Ks0, Ks1), clumped(Ks1, Ks),
         format(user_error, "  ~d echecs, par (attendu, motif) : ~w~n", [NE, Ks]),
@@ -1011,7 +1063,7 @@ test(graine_variable) :- graine_variable(G), campagne(G).
 
 % ================================================================================================================================
 % ================================================================================================================================
-% § 3 quater (v0.4) : R1 à R4, rôles obliques, invariant de prudence
+% § 3 quater et suivants : forme, « by », patient, obliques, prudence
 % ================================================================================================================================
 % ================================================================================================================================
 
@@ -1046,7 +1098,11 @@ sujet_g(titre(T, Rel, N), [g(T, T, Cat, Ss, v, nsubj), g(N, N, 'PROPN', Ss, 1, R
 sujet_g(reine, [g(the, the, 'DET', [], 2, det), g(queen, queen, 'NOUN', Ss, v, nsubj), g(of, of, 'ADP', [], 4, case),
                 g('Sheba', 'Sheba', 'PROPN', Ss, 2, nmod)]) :- sing(Ss).
 % « saint » en minuscules est un nom commun pour l'analyseur ; les abréviations sont des noms propres (analyses réelles : « St »)
+% le lemme d'un nom commun est en minuscules
+lemme_titre('NOUN', T, L) :- !, downcase_atom(T, L).
+lemme_titre(_, T, T).
 categorie_titre(saint, 'NOUN') :- !.
+categorie_titre('Saint', 'NOUN') :- !.
 categorie_titre(_, 'PROPN').
 
 groupe_g(sans, []).
@@ -1060,8 +1116,8 @@ groupe_g(by(genitif(P, N)), [g(by, by, 'ADP', [], 4, case), g(P, P, 'PROPN', Ss,
                              g(N, N, 'NOUN', Ss, v, obl)]) :- sing(Ss).
 groupe_g(by(num(Num, N)), [g(by, by, 'ADP', [], 3, case), g(Num, Num, 'NUM', ['NumType'='Card'], 3, nummod), g(N, N, 'NOUN', Ss, v, obl)]) :-
     sing(Ss).
-groupe_g(by(titre(T, Rel, N)), [g(by, by, 'ADP', [], 2, case), g(T, T, Cat, Ss, v, obl), g(N, N, 'PROPN', Ss, 2, Rel)]) :-
-    sing(Ss), categorie_titre(T, Cat).
+groupe_g(by(titre(T, Rel, N)), [g(by, by, 'ADP', [], 2, case), g(T, L, Cat, Ss, v, obl), g(N, N, 'PROPN', Ss, 2, Rel)]) :-
+    sing(Ss), categorie_titre(T, Cat), lemme_titre(Cat, T, L).
 groupe_g(with(F, L), [g(with, with, 'ADP', [], 2, case), g(F, L, 'NOUN', Ps, v, obl)]) :- plur(Ps).
 groupe_g(by(num_pl(Num, F, L)), [g(by, by, 'ADP', [], 3, case), g(Num, Num, 'NUM', ['NumType'='Card'], 3, nummod), g(F, L, 'NOUN', Ps, v, obl)]) :-
     plur(Ps).
@@ -1071,6 +1127,7 @@ groupe_g(avant_forme(Mot), [g(before, before, 'ADP', [], 3, case), g(the, the, '
                             g(of, of, 'ADP', [], 6, case), g(a, a, 'DET', [], 6, det), g(horse, horse, 'NOUN', Ss, 3, nmod)]) :- sing(Ss).
 groupe_g(forme(Mot), [g(in, in, 'ADP', [], 3, case), g(the, the, 'DET', [], 3, det), g(Mot, Mot, 'NOUN', Ss, v, obl),
                       g(of, of, 'ADP', [], 6, case), g(a, a, 'DET', [], 6, det), g(horse, horse, 'NOUN', Ss, 3, nmod)]) :- sing(Ss).
+groupe_g(dans(N), [g(in, in, 'ADP', [], 3, case), g(the, the, 'DET', [], 3, det), g(N, N, 'NOUN', Ss, v, obl)]) :- sing(Ss).
 groupe_g(temple, [g(in, in, 'ADP', [], 3, case), g(the, the, 'DET', [], 3, det), g(temple, temple, 'NOUN', Ss, v, obl)]) :- sing(Ss).
 groupe_g(milieu, [g(in, in, 'ADP', [], 3, case), g(the, the, 'DET', [], 3, det), g(middle, middle, 'NOUN', Ss, v, obl),
                   g(of, of, 'ADP', [], 6, case), g(the, the, 'DET', [], 6, det), g(temple, temple, 'NOUN', Ss, 3, nmod)]) :- sing(Ss).
@@ -1166,8 +1223,9 @@ a(pulled, '99B4', en, Specs) :- participe(pulled, pull, sans, nom('Samson'), san
 a(pulled_down, '99B5', en, Specs) :- participe(pulled, pull, down, nom('Samson'), sans, [by(det(the, soldier))], Specs).
 a(arrived, '99B6', en, Specs) :- participe(arrived, arrive, sans, nom('Paul'), sans, [by(det(the, gate))], Specs).
 a(appeared_sans_by, '99B7', en, Specs) :- participe(appeared, appear, sans, nom('Paul'), sans, [], Specs).
-% les formes égales au lemme nommées par R1
-ambigu(set). ambigu(put). ambigu(cut). ambigu(come). ambigu(cast). ambigu(spread).
+% les formes syncrétiques
+% v0.8 : les formes syncrétiques sont celles dont le verbe est posé (« shed » et « wed » finissent en « -ed » : plus d'exception)
+ambigu(set). ambigu(put). ambigu(cut). ambigu(come). ambigu(cast). ambigu(spread). ambigu(shed). ambigu(wed).
 a(amb_sans_by(V), '99B8', en, Specs) :- ambigu(V), participe(V, V, sans, nom('Samson'), sans, [], Specs).
 a(amb_by_agent(V), '99B9', en, Specs) :- ambigu(V), participe(V, V, sans, nom('Samson'), sans, [by(det(the, soldier))], Specs).
 a(amb_by_propre(V), '99B10', en, Specs) :- ambigu(V), participe(V, V, sans, nom('Samson'), sans, [by(propre('Herod'))], Specs).
@@ -1186,7 +1244,7 @@ a(stone_cast_by, '99B15', en,
 a(stone_cast, '99B16', en,
   [m(stone,stone,'NOUN',['Number'='Sing'],0,root), m(cast,cast,'VERB',['Tense'='Past','VerbForm'='Part'],1,acl),
    m(in,in,'ADP',[],5,case), m(the,the,'DET',[],5,det), m(temple,temple,'NOUN',['Number'='Sing'],2,obl)]).
-% « beloved » : l'analyse écrit le lemme égal à la forme, et il finit en « -ed »
+% « beloved » : l'analyse écrit le lemme égal à la forme ; aucun verbe « beloved » dans WordNet : pas syncrétique
 a(beloved_sans_by, '99B17', en, Specs) :- participe(beloved, beloved, sans, nom('Psyche'), sans, [], Specs).
 
 % R1 au verbe lu : quatre coordinations (gouverneur et conjoint, ambigu ou non)
@@ -1199,7 +1257,7 @@ a(coord(K), '99B18', en,
    m(F2,L2,'VERB',T,2,conj) | G]) :-
     coord(K, F1, L1, F2, L2, Gs), trait_fin(T), groupes(Gs, 4, 4, G).
 
-% R1 et R2 sur des analyses réelles (libelles_lus.pl) ; 11HH(ODILIA)32 est à lettres doublées (non prise en charge) : notation 99A13 ici
+% forme syncrétique et « by » sur des analyses réelles (libelles_lus.pl) ; 11HH(ODILIA)32 est à lettres doublées (non prise en charge) : notation 99A13 ici
 cas(odilia, '99A13', en, 'St. Odilia baptized by bishop Erhard',
     [mot(1,'St','St','PROPN',['Number'='Sing'],0,root,0,2), mot(2,'.','.','PUNCT',[],1,punct,2,3),
      mot(3,'Odilia','Odilia','PROPN',['Number'='Sing'],1,flat,4,10),
@@ -1215,7 +1273,7 @@ cas(jonathan_lot, '71G235', en, 'Jonathan designated by lot as the perjurer',
      mot(3,by,by,'ADP',[],4,case,20,22), mot(4,lot,lot,'NOUN',['Number'='Sing'],2,obl,23,26), mot(5,as,as,'ADP',[],7,case,27,29),
      mot(6,the,the,'DET',['Definite'='Def','PronType'='Art'],7,det,30,33), mot(7,perjurer,perjurer,'NOUN',['Number'='Sing'],2,obl,34,42)]).
 
-% R2
+% « by » non agentif
 a(abducted_by_force, '99C1', en, Specs) :- participe(abducted, abduct, sans, nom('Dinah'), sans, [by(nu(force))], Specs).
 a(carried_off_by_force, '99C2', en, Specs) :- participe(carried, carry, off, nom('Proserpina'), sans, [by(nu(force))], Specs).
 a(led_by_land, '99C3', en, Specs) :- participe(led, lead, sans, nom('Joseph'), sans, [by(nu(land))], Specs).
@@ -1223,29 +1281,96 @@ a(delivered_by_night, '99C4', en, Specs) :- participe(delivered, deliver, sans, 
 a(anointed_by_force, '99C5', en, Specs) :- participe(anointed, anoint, sans, nom('David'), king, [by(nu(force))], Specs).
 a(delivered_angel_night, '99C6', en, Specs) :-
     participe(delivered, deliver, sans, nom('Peter'), sans, [by(det(an, angel)), by(nu(night))], Specs).
-% négatifs de R2 : un « by » qui reste agent
-by_agentif(det,       by(det(an, angel)),            angel).
-by_agentif(pluriel,   by(pluriel(angels, angel)),    angel).
-by_agentif(possessif, by(poss(servant)),             servant).
-by_agentif(genitif,   by(genitif('Herod', servant)), servant).
-by_agentif(numeral,   by(num(one, soldier)),         soldier).
-by_agentif(propre,    by(propre('Hannah')),          hannah).
-by_agentif(genitif_de_la_liste, by(genitif('God', hand)), hand).                    % W2
-by_agentif(nu_servant,   by(nu(servant)),   servant).                              % § 3 quinquies : tout autre « by » reste agent
-by_agentif(nu_lightning, by(nu(lightning)), lightning).
-by_agentif(nu_fire,      by(nu(fire)),      fire).
-by_agentif(nu_order,     by(nu(order)),     order).
+% § 3 octies, agent : les noms agentifs (tous les sens person, animal ou group) et non agentifs, avec leur raison d'être
+agentif(shepherd).  agentif(ox).  agentif(crowd).  agentif(sheep).  agentif(soldier).  agentif(friend).  agentif(tribe).  agentif(woman).
+% un sens au moins n'est pas agentif
+non_agentif(hand).      non_agentif(servant).   non_agentif(mother).    non_agentif(king).      non_agentif(bishop).    non_agentif(horse).
+% aucun sens agentif : un nom par type
+non_agentif(meadow).    non_agentif(cliff).     non_agentif(hut).       non_agentif(ankle).     non_agentif(oak).       non_agentif(wax).
+non_agentif(crescent).  non_agentif(guise).     non_agentif(belief).    non_agentif(noon).      non_agentif(lightning). non_agentif(night).
+non_agentif(force).     non_agentif(water).     non_agentif(sword).     non_agentif(gate).      non_agentif(order).     non_agentif(rescue).
+% inconnu de WordNet
+non_agentif(grumblet).  non_agentif(st).
 
-% la liste fermée de R2 (§ 3 quinquies), recopiée de la spécification
-mot_r2(W) :- member(W, [night, day, daylight, moonlight, torchlight, candlelight, land, sea, water, boat, ship, foot, horse, lot, chance,
-                        force, hand, name, nature, birth, accident, mistake, heart]).
-a(r2_liste(W), '99C8', en, Specs) :- mot_r2(W), participe(delivered, deliver, sans, nom('Peter'), sans, [by(nu(W))], Specs).
-a(r2_det(W), '99C9', en, Specs) :- mot_r2(W), participe(delivered, deliver, sans, nom('Peter'), sans, [by(det(the, W))], Specs).
-a(r2_poss(W), '99C10', en, Specs) :- mot_r2(W), participe(delivered, deliver, sans, nom('Peter'), sans, [by(poss(W))], Specs).
-a(r2_pluriel, '99C11', en, Specs) :- participe(delivered, deliver, sans, nom('Peter'), sans, [by(pluriel(horses, horse))], Specs).
-a(r2_agent(K), '99C7', en, Specs) :- by_agentif(K, G, _), participe(delivered, deliver, sans, nom('Peter'), sans, [G], Specs).
+% les déterminants : aucun ne décide plus (§ 3 octies)
+determinant(nu).  determinant(the).  determinant(a).  determinant(poss).  determinant(num).  determinant(pluriel).
+pluriel_de(N, F) :- atom_concat(N, s, F).
+by_nom(nu, N, by(nu(N))).
+by_nom(the, N, by(det(the, N))).
+by_nom(a, N, by(det(a, N))).
+by_nom(poss, N, by(poss(N))).
+by_nom(num, N, by(num_pl(two, F, N))) :- pluriel_de(N, F).
+by_nom(pluriel, N, by(pluriel(F, N))) :- pluriel_de(N, F).
 
-% R4
+a(pr_by(D, N), '99P1', en, Specs) :-
+    determinant(D), ( agentif(N) ; non_agentif(N) ), by_nom(D, N, G),
+    participe(delivered, deliver, sans, nom('Peter'), sans, [G], Specs).
+% nom propre : agent, connu ou non de WordNet, même homographe d'un nom commun non agentif
+nom_propre_essai('Hannah').  nom_propre_essai('Zorobabel').  nom_propre_essai('Force').  nom_propre_essai('Night').
+a(pr_by_propre(N), '99P2', en, Specs) :- nom_propre_essai(N), participe(delivered, deliver, sans, nom('Peter'), sans, [by(propre(N))], Specs).
+a(pr_by_pronom, '99P3', en,
+  [m('Peter','Peter','PROPN',['Number'='Sing'],2,nsubj), m(delivered,deliver,'VERB',T,0,root), m(by,by,'ADP',[],4,case),
+   m(them,they,'PRON',['Case'='Acc','Number'='Plur','PronType'='Prs'],2,obl)]) :- trait_fin(T).
+% un génitif et un numéral devant un nom non agentif ne le rendent pas agent
+a(pr_by_genitif(N), '99P4', en, Specs) :-
+    member(N, [hand, servant, friend]), participe(delivered, deliver, sans, nom('Peter'), sans, [by(genitif('Herod', N))], Specs).
+% « st » étiqueté nom commun, suivi d'un nom propre : la tête « st » n'est pas un agent
+a(pr_by_st(R), '99P5', en,
+  [m('Augustine','Augustine','PROPN',['Number'='Sing'],2,nsubj), m(baptized,baptize,'VERB',T,0,root), m(by,by,'ADP',[],4,case),
+   m(st,st,'NOUN',['Number'='Sing'],2,obl), m('Ambrose','Ambrose','PROPN',['Number'='Sing'],4,R)]) :- trait_fin(T), relation_titre(R).
+
+% les analyses réelles (libelles_lus.pl) : « driven by water » (obl:agent), « struck by lightning », « by his mother Monica », et
+% « is recognized by his mother Auge » (auxiliaire : hors de la règle)
+cas(machine_water, '47D4', en, 'machine driven by water',
+    [mot(1,machine,machine,'NOUN',['Number'='Sing'],0,root,0,7), mot(2,driven,drive,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],1,acl,8,14),
+     mot(3,by,by,'ADP',[],4,case,15,17), mot(4,water,water,'NOUN',['Number'='Sing'],2,'obl:agent',18,23)]).
+cas(job_lightning, '71W3121', en, 'Job\'s sheep and shepherds struck by lightning',
+    [mot(1,'Job','Job','PROPN',['Number'='Sing'],3,'nmod:poss',0,3), mot(2,'\'s','\'s','PART',[],1,case,3,5),
+     mot(3,sheep,sheep,'NOUN',['Number'='Plur'],6,nsubj,6,11), mot(4,and,and,'CCONJ',[],5,cc,12,15),
+     mot(5,shepherds,shepherd,'NOUN',['Number'='Plur'],3,conj,16,25),
+     mot(6,struck,strike,'VERB',['Mood'='Ind','Number'='Plur','Person'='3','Tense'='Past','VerbForm'='Fin'],0,root,26,32),
+     mot(7,by,by,'ADP',[],8,case,33,35), mot(8,lightning,lightning,'NOUN',['Number'='Sing'],6,obl,36,45)]).
+cas(augustine_monica, '11H(AUGUSTINE)21', en, 'St. Augustine taken to school by his mother Monica',
+    [mot(1,'St','St','PROPN',['Number'='Sing'],4,vocative,0,2), mot(2,'.','.','PUNCT',[],1,punct,2,3),
+     mot(3,'Augustine','Augustine','PROPN',['Number'='Sing'],4,nsubj,4,13),
+     mot(4,taken,take,'VERB',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Past','VerbForm'='Fin','Voice'='Pass'],0,root,14,19),
+     mot(5,to,to,'ADP',[],6,case,20,22), mot(6,school,school,'NOUN',['Number'='Sing'],4,obl,23,29), mot(7,by,by,'ADP',[],9,case,30,32),
+     mot(8,his,his,'PRON',['Case'='Gen','Gender'='Masc','Number'='Sing','Person'='3','Poss'='Yes','PronType'='Prs'],9,'nmod:poss',33,36),
+     mot(9,mother,mother,'NOUN',['Number'='Sing'],4,obl,37,43), mot(10,'Monica','Monica','PROPN',['Number'='Sing'],9,appos,44,50)]).
+cas(telephus, '95A(TELEPHUS)51', en, 'Telephus in Mysia is recognized by his mother Auge',
+    [mot(1,'Telephus','Telephus','PROPN',['Number'='Sing'],5,'nsubj:pass',0,8), mot(2,in,in,'ADP',[],3,case,9,11),
+     mot(3,'Mysia','Mysia','PROPN',['Number'='Sing'],1,nmod,12,17),
+     mot(4,is,be,'AUX',['Mood'='Ind','Number'='Sing','Person'='3','Tense'='Pres','VerbForm'='Fin'],5,'aux:pass',18,20),
+     mot(5,recognized,recognize,'VERB',['Tense'='Past','VerbForm'='Part','Voice'='Pass'],0,root,21,31), mot(6,by,by,'ADP',[],8,case,32,34),
+     mot(7,his,his,'PRON',['Case'='Gen','Gender'='Masc','Number'='Sing','Person'='3','Poss'='Yes','PronType'='Prs'],8,'nmod:poss',35,38),
+     mot(8,mother,mother,'NOUN',['Number'='Sing'],5,'obl:agent',39,45), mot(9,'Auge','Auge','PROPN',['Number'='Sing'],8,appos,46,50)]).
+
+% § 3 octies, forme syncrétique : le verbe décide par WordNet, non par sa terminaison
+% non syncrétiques : forme = lemme sans verbe WordNet (zorp, beloved) ; forme qui est la base d'un AUTRE verbe (found de find, fell de fall)
+non_syncretique(beloved, beloved).  non_syncretique(zorp, zorp).  non_syncretique(found, find).  non_syncretique(fell, fall).
+a(pr_nonsync(F), '99S1', en, Specs) :- non_syncretique(F, L), participe(F, L, sans, nom('Psyche'), sans, [], Specs).
+a(pr_nonsync_by(F), '99S2', en, Specs) :- non_syncretique(F, L), participe(F, L, sans, nom('Psyche'), sans, [by(propre('Cupid'))], Specs).
+
+% § 3 octies, lieu « in » : la tête a un sens de lieu ou d'objet, et aucun sens de forme ou d'attribut (lecture L2)
+lieu_oui(meadow).  lieu_oui(cliff).  lieu_oui(hut).  lieu_oui(ankle).  lieu_oui(oak).  lieu_oui(wax).       % un nom par type admis
+lieu_oui(temple).  lieu_oui(house).  lieu_oui(middle).                                                     % sens mêlés sans forme ni attribut
+lieu_non(crescent).  lieu_non(guise).                                                                      % forme seule, attribut seul
+lieu_non(belief).  lieu_non(noon).  lieu_non(friend).  lieu_non(crowd).  lieu_non(rescue).                  % aucun sens de lieu
+lieu_non(likeness).  lieu_non(shape).  lieu_non(form).  lieu_non(semblance).  lieu_non(disguise).           % lieu ou objet, mais aussi
+lieu_non(trapezoid).  lieu_non(presence).  lieu_non(appearance).                                           % forme ou attribut
+lieu_non(grumblet).                                                                                        % inconnu
+a(pr_dans(N), '99T1', en, Specs) :- ( lieu_oui(N) ; lieu_non(N) ), participe(beheaded, behead, sans, nom('Peter'), sans, [dans(N)], Specs).
+a(pr_dans_voix(N), '99T2', en, Specs) :-
+    ( lieu_oui(N) ; lieu_non(N) ), participe(consecrated, consecrate, sans, nom('Nicholas'), bishop, [dans(N)], Specs).
+a(pr_dans_propre, '99T3', en,
+  [m('Peter','Peter','PROPN',['Number'='Sing'],2,nsubj), m(beheaded,behead,'VERB',T,0,root), m(in,in,'ADP',[],4,case),
+   m('Zorobabel','Zorobabel','PROPN',['Number'='Sing'],2,obl)]) :- trait_fin(T).
+% « on » : la règle ne porte que sur « in »
+a(pr_sur(N), '99T4', en,
+  [m('Peter','Peter','PROPN',['Number'='Sing'],2,nsubj), m(beheaded,behead,'VERB',T,0,root), m(on,on,'ADP',[],5,case),
+   m(the,the,'DET',[],5,det), m(N,N,'NOUN',['Number'='Sing'],2,obl)]) :- trait_fin(T), lieu_non(N).
+
+% les titres (R4 a disparu : les fixtures restent, les attendus changent)
 titre_teste(T) :- member(T, [st, 'St', 'st.', 's.', 'S.', saint, 'Saint']).
 relation_titre(R) :- member(R, [flat, appos, compound, nmod]).
 a(r4_agent(T, R), '99D1', en, Specs) :-
@@ -1259,10 +1384,10 @@ a(by_mary_magdalene, '99D4', en,
   [m('Peter','Peter','PROPN',['Number'='Sing'],2,nsubj), m(mocked,mock,'VERB',T,0,root), m(by,by,'ADP',[],4,case),
    m('Mary','Mary','PROPN',['Number'='Sing'],2,obl), m('Magdalene','Magdalene','PROPN',['Number'='Sing'],4,flat)]) :- trait_fin(T).
 
-% la liste des locutions de forme (§ 3 sexies), recopiée de la spécification
+% des noms de forme (ceux de l'ancienne liste du § 3 sexies), pour les négatifs : autre préposition, présent, lecture actuelle
 mot_forme(M) :- member(M, [shape, form, guise, likeness, semblance, appearance, disguise]).
 
-% Rôles obliques. 91B11121 : l'analyse réelle (le lemme de l'analyseur est « beloved », lu par l'exception en « -ed »)
+% Rôles obliques. 91B11121 : l'analyse réelle (le lemme de l'analyseur est « beloved », aucun verbe WordNet : pas syncrétique)
 a(philyra(Mot), '99E1', en,
   [m('Philyra','Philyra','PROPN',['Number'='Sing'],2,nsubj), m(beloved,beloved,'VERB',T,0,root), m(by,by,'ADP',[],4,case),
    m('Saturn','Saturn','PROPN',['Number'='Sing'],2,obl), m(',',',','PUNCT',[],8,punct), m(in,in,'ADP',[],8,case),
@@ -1298,13 +1423,14 @@ a(fragment_nombre, '99E10', en,
    m('31','31','NUM',['NumType'='Card'],2,obl), m('A','A','PROPN',['Number'='Sing'],4,flat), m('25','25','NUM',['NumType'='Card'],4,flat),
    m('1','1','NUM',['NumType'='Card'],4,flat)]) :- trait_fin(T).
 % négatif : un nombre seul qui n'est pas dans une suite de notation
+% v0.8 : « under » et non « in », que la règle de lieu juge désormais par les sens
 a(en_325, '99E11', en,
-  [m('Augustine','Augustine','PROPN',['Number'='Sing'],2,nsubj), m(baptized,baptize,'VERB',T,0,root), m(in,in,'ADP',[],4,case),
+  [m('Augustine','Augustine','PROPN',['Number'='Sing'],2,nsubj), m(baptized,baptize,'VERB',T,0,root), m(under,under,'ADP',[],4,case),
    m('325','325','NUM',['NumType'='Card'],2,obl)]) :- trait_fin(T).
 
 % obliques en voix indéterminée (§ 3 quinquies) : objet, nsubj, pas d'agent « by »
 oblique_voix(with, [with(stones, stone)], stone).
-oblique_voix(forme(M), [forme(M)], M) :- mot_forme(M).
+oblique_voix(forme(M), [forme(M)], M) :- member(M, [shape, likeness, guise, crescent, grumblet]).
 oblique_voix(by_force_with, [by(nu(force)), with(stones, stone)], stone).
 a(voix_oblique(K), '99E12', en, Specs) :- oblique_voix(K, Gs, _), participe(consecrated, consecrate, sans, nom('Nicholas'), bishop, Gs, Specs).
 a(voix_temple, '99E13', en, Specs) :- participe(consecrated, consecrate, sans, nom('Nicholas'), bishop, [temple], Specs).
@@ -1349,13 +1475,10 @@ a(forme_present(M), '99F6', en,
    m(the,the,'DET',[],5,det), m(M,M,'NOUN',['Number'='Sing'],2,obl), m(of,of,'ADP',[],8,case), m(a,a,'DET',[],8,det),
    m(bull,bull,'NOUN',['Number'='Sing'],5,nmod)]) :- mot_forme(M), trait_pres(P).
 
-% R2 : un numéral est un déterminant (adjudication de la mission v0.6)
-a(r2_num(W), '99F7', en, Specs) :- mot_r2(W), participe(delivered, deliver, sans, nom('Peter'), sans, [by(num_pl(two, W, W))], Specs).
-a(r2_deux_chevaux, '99F8', en, Specs) :-
-    participe(delivered, deliver, sans, nom('Peter'), sans, [by(num_pl(two, horses, horse))], Specs).
-a(amb_by_num(V), '99F9', en, Specs) :- ambigu(V), participe(V, V, sans, nom('Samson'), sans, [by(num_pl(two, horses, horse))], Specs).
+% un numéral devant un nom agentif (l'ancien « by two horses », qui n'est plus agentif : « horse » a des sens artifact)
+a(amb_by_num(V), '99F9', en, Specs) :- ambigu(V), participe(V, V, sans, nom('Samson'), sans, [by(num_pl(two, soldiers, soldier))], Specs).
 
-% R4 sur le nom complété par un participe (adjudication de la mission v0.6)
+% un titre complété par un participe
 a(r4_acl(T, R), '99F10', en,
   [m(T,T,Cat,['Number'='Sing'],0,root), m('Odilia','Odilia','PROPN',['Number'='Sing'],1,R),
    m(baptized,baptize,'VERB',['Tense'='Past','VerbForm'='Part'],1,acl), m(by,by,'ADP',[],5,case),
@@ -1390,7 +1513,7 @@ verifier_ambigu(Id, Noms) :-
     findall(R-Q, ( member(Q, Noms), member(R, [patient, agent]) ), Absents),
     verifier_retrait(Id, passif_reduit_patient_ambigu(_), Absents).
 
-% R4. Les désignations d'une entité : ses noms et ses types, et ceux des entités que la requête dit la même (meme/2)
+% Les désignations d'une entité : ses noms et ses types, et ceux des entités que la requête dit la même (meme/2)
 memes(As, X, Xs) :- memes_(As, [X], Xs).
 memes_(As, X0, Xs) :-
     findall(Y, ( member(X, X0), ( member(meme(X, Y), As) ; member(meme(Y, X), As) ), \+ member(Y, X0) ), N0),
@@ -1401,15 +1524,10 @@ designations(As, X, Ws) :-
 titre_present(Ws) :- member(W, Ws), titre(W), !.
 role_d(As, Role, Nom) :- member(role(_, Role, X), As), designations(As, X, Ws), memberchk(Nom, Ws), !.
 
-% « la tête … cède la place au nom propre (agent Ambrose) » : l'entité du rôle Role est désignée par Nom
-verifier_nom_propre(Id, Role, Nom) :-
-    definition(Id, def(Statut, S, Rs)), atomes(S, As),
-    verifier(Id-role(Role, Nom), role_d(As, Role, Nom), def(Statut, S, Rs)),
-    verifier(Id-sans_raison_passif, raisons_passif(Rs, []), Rs).
-% V4 : le titre ne reste pas parmi les désignations des participants
-verifier_sans_titre(Id) :-
-    definition(Id, def(_, S, _)), atomes(S, As),
-    verifier(Id-aucun_titre_dans_les_roles, \+ ( member(role(_, _, Y), As), designations(As, Y, Wy), titre_present(Wy) ), S).
+% un agent dont toutes les désignations sont des titres (L4)
+agent_titre_seul(Suff) :-
+    atomes(Suff, As), member(role(_, agent, X), As), designations(As, X, Ws), Ws \== [], forall(member(W, Ws), titre(W)), !.
+agent_ou_patient_titre(As, Role) :- member(role(_, Role, X), As), designations(As, X, Ws), titre_present(Ws), !.
 
 % ================================================================================================================================
 
@@ -1423,7 +1541,7 @@ test(forme_ambigue_sans_by, [forall(ambigu(V))]) :-
 % avec un agent « by » (déterminé ou nom propre) : passif
 test(forme_ambigue_by_agent, [forall(ambigu(V))]) :- verifier_passif(amb_by_agent(V), _, samson, soldier).
 test(forme_ambigue_by_propre, [forall(ambigu(V))]) :- verifier_passif(amb_by_propre(V), _, samson, herod).
-% limite : le seul « by » est retiré par R2 : lecture actuelle, et « force » n'est pas un agent
+% limite : le seul « by » n'est pas agentif : lecture actuelle, et « force » n'est pas un agent
 test(forme_ambigue_by_force, [forall(ambigu(V))]) :-
     lecture_actuelle_gardee(amb_by_force(V)),
     definition(amb_by_force(V), def(_, S, _)),
@@ -1462,7 +1580,7 @@ test(set_out_by) :- verifier_passif(set_out_by, _, jehoram, soldier).
 test(epithete_by) :- verifier_passif(stone_cast_by, cast, stone, herod).
 test(epithete_sans_by) :- lecture_actuelle_gardee(stone_cast).
 
-% l'exception en « -ed » : « beloved » reste lu
+% « beloved » reste lu : aucun verbe de base
 test(beloved_sans_by) :- verifier_passif(beloved_sans_by, beloved, psyche, aucun).
 test(beloved_avec_by_real) :-
     definition(philyra(shape), def(_, S, _)),
@@ -1474,7 +1592,10 @@ test(beloved_avec_by_real) :-
 test(forme_distincte_love) :- verifier_passif(psyche, love, psyche, cupid).
 test(forme_distincte_carried_off) :- verifier_passif(carried_off, _, proserpina, pluto).
 test(forme_distincte_pulled) :- verifier_passif(pulled, pull, samson, soldier).
-test(forme_distincte_arrived) :- verifier_passif(arrived, arrive, paul, gate).
+% v0.8 : « gate » (artifact, possession) n'est pas un agent ; le passif reste lu
+test(forme_distincte_arrived) :-
+    verifier_retrait(arrived, by_non_agentif(_), [agent-gate, patient-gate, agent-paul]),
+    definition(arrived, def(_, S, _)), verifier(patient, role_q(S, arrive, patient, paul), S).
 test(forme_distincte_sans_by_ni_obj) :- verifier_passif(appeared_sans_by, appear, paul, aucun).
 
 % « aucune dépendance à la base » : des propositions avec `obj` ajoutées aux libellés ne changent aucune lecture de définition
@@ -1550,35 +1671,111 @@ test(agent_et_by_night) :-
     definition(delivered_angel_night, def(_, S, _)),
     verifier(agent_angel, role_q(S, deliver, agent, angel), S),
     verifier(patient_peter, role_q(S, deliver, patient, peter), S).
-% la liste fermée, mot par mot
-test(liste, [forall(mot_r2(W))]) :-
-    verifier_retrait(r2_liste(W), by_non_agentif(_), [agent-W, patient-W, agent-peter]),
-    definition(r2_liste(W), def(_, S, _)),
-    verifier(W-sujet_patient, role_q(S, deliver, patient, peter), S).
-% négatifs : avec un déterminant ou un possessif, le mot de la liste reste agent
-test(liste_avec_determinant, [forall(mot_r2(W))]) :- verifier_passif(r2_det(W), deliver, peter, W).
-test(liste_avec_possessif, [forall(mot_r2(W))]) :- verifier_passif(r2_poss(W), deliver, peter, W).
-% limite (W1) : le lemme décide, un pluriel nu aussi
-test(liste_pluriel_nu) :- verifier_retrait(r2_pluriel, by_non_agentif(_), [agent-horses, agent-horse]).
-% négatifs et limites : déterminant, pluriel nu hors liste, possessif, génitif, numéral, nom propre, nom nu hors liste : agent, sans raison
-test(by_agentif, [forall(by_agentif(K, _, Q))]) :- verifier_passif(r2_agent(K), deliver, peter, Q).
-% les libellés réels de la mission
-test(by_bishop_erhard) :-
-    definition(odilia, def(_, S, Rs)), atomes(S, As),
-    verifier(agent_erhard, ( role_d(As, agent, erhard) ; role_d(As, agent, bishop) ), S),
-    % v0.6 : le nom complété par l'épithète est « St » (racine) ; R4 s'y applique : patient Odilia
-    verifier(patient_la_sainte, role_d(As, patient, odilia), S),
-    verifier_sans_titre(odilia),
-    verifier(odilia_pas_agent, \+ role_d(As, agent, odilia), S),
-    verifier(sans_raison_passif, raisons_passif(Rs, []), Rs).
-test(by_servant) :- verifier_passif(bathsheba, attend, bathsheba, servant).
 test(by_lot) :-
     verifier_retrait(jonathan_lot, by_non_agentif(_), [agent-lot, patient-lot, agent-jonathan]),
     definition(jonathan_lot, def(_, S, _)),
     verifier(jonathan_patient, role_q(S, designate, patient, jonathan), S).
 
-
 :- end_tests(passif_reduit_v04_r2).
+
+% les libellés réels de la mission : « bishop » (artifact, food, person) et « servant » (person, state) ne sont plus des agents
+:- begin_tests(passif_reduit_v08_reels, [setup(preparer)]).
+
+test(by_bishop_erhard) :-
+    definition(odilia, def(St, S, Rs)), atomes(S, As),
+    verifier(raison, raison_v04(by_non_agentif(_), Rs), St-Rs),
+    verifier(partielle, St == partielle, St-Rs),
+    verifier(aucun_agent, \+ a_un_agent(S), S),
+    % sans agent, le participe épithète est écrit propriete(X, baptize) : X est le patient
+    verifier(patient_la_sainte,
+             ( role_d(As, patient, odilia) ; agent_ou_patient_titre(As, patient)
+             ; member(propriete(X, baptize), As), designations(As, X, Ws), ( memberchk(odilia, Ws) ; titre_present(Ws) ) ), S).
+test(by_servant) :-
+    verifier_retrait(bathsheba, by_non_agentif(_), [agent-servant, patient-servant, agent-bathsheba]),
+    definition(bathsheba, def(_, S, _)),
+    verifier(patient, role_q(S, attend, patient, bathsheba), S).
+
+:- end_tests(passif_reduit_v08_reels).
+
+% ================================================================================================================================
+% § 3 octies (v0.8) : l'agent « by » par les sens WordNet
+% ================================================================================================================================
+
+% agent affirmé, patient gardé, aucune raison
+agent_lu(Id, Qui) :- verifier_passif(Id, deliver, peter, Qui).
+% aucun agent, raison nommée, partielle ; le patient reste lu (forme non syncrétique)
+agent_refuse(Id, Qui) :-
+    verifier_retrait(Id, by_non_agentif(_), [agent-Qui, patient-Qui, agent-peter]),
+    definition_complete(Id, def(_, S, _), Nec),
+    verifier(Id-aucun_agent, ( \+ a_un_agent(S), \+ a_un_agent(Nec) ), S-Nec),
+    verifier(Id-patient_garde, role_q(S, deliver, patient, peter), S).
+a_un_agent(Suff) :- atomes(Suff, As), member(role(_, agent, _), As), !.
+
+:- begin_tests(passif_reduit_v08_agent, [setup(preparer)]).
+
+% positifs : person (shepherd, friend), animal (ox), group (crowd, tribe), plusieurs types tous agentifs (sheep, soldier, woman)
+test(agentif, [forall(agentif(N))]) :- agent_lu(pr_by(the, N), N).
+% négatifs : un sens au moins n'est pas agentif (hand, servant, mother, king, bishop, horse), ou aucun (un nom par type), ou inconnu
+test(non_agentif, [forall(non_agentif(N))]) :- agent_refuse(pr_by(the, N), N).
+% le déterminant ne décide rien : nu, the, a, possessif, numéral, pluriel nu
+test(determinant_sans_effet_agentif, [forall(( determinant(D), member(N, [friend, ox, crowd, soldier]) ))]) :- agent_lu(pr_by(D, N), N).
+test(determinant_sans_effet_non_agentif, [forall(( determinant(D), member(N, [hand, servant, noon, grumblet]) ))]) :-
+    agent_refuse(pr_by(D, N), N).
+% nom propre : agent, même inconnu de WordNet ou homographe d'un nom non agentif
+test(nom_propre, [forall(nom_propre_essai(N))]) :- downcase_atom(N, Q), agent_lu(pr_by_propre(N), Q).
+% limite (L3) : un pronom n'est ni un nom propre ni un nom commun
+test(pronom) :- agent_refuse(pr_by_pronom, them).
+% limite : un génitif ne change rien non plus
+test(genitif_non_agentif, [forall(member(N, [hand, servant]))]) :- agent_refuse(pr_by_genitif(N), N).
+test(genitif_agentif) :- agent_lu(pr_by_genitif(friend), friend).
+% limite (L5) : seuls les sens nominaux comptent : « shepherd » est aussi un verbe (verb.motion)
+test(verbe_homographe) :- agent_lu(pr_by(the, shepherd), shepherd).
+% les noms nus de la v0.5, par principe : « servant », « lightning », « fire », « order » ne sont plus agents
+test(servant_lightning, [forall(member(N, [servant, lightning, order]))]) :- agent_refuse(pr_by(nu, N), N).
+% obl:agent déjà lu par l'analyseur (« driven by water ») : la règle s'applique aussi
+test(obl_agent_reel) :-
+    verifier_retrait(machine_water, by_non_agentif(_), [agent-water, patient-water]).
+test(struck_by_lightning) :-
+    verifier_retrait(job_lightning, by_non_agentif(_), [agent-lightning, patient-lightning]),
+    definition(job_lightning, def(_, S, _)),
+    verifier(brebis_patient, role_q(S, strike, patient, sheep), S).
+% « by his mother Monica » : la tête est « mother » (personne, substance, cognition) : aucun agent, pas même Monica
+test(mother_monica) :-
+    verifier_retrait(augustine_monica, by_non_agentif(_), [agent-mother, agent-monica, agent-augustine]),
+    definition_complete(augustine_monica, def(_, S, _), Nec),
+    verifier(aucun_agent, ( \+ a_un_agent(S), \+ a_un_agent(Nec) ), S-Nec),
+    verifier(augustine_patient, role_q(S, take, patient, augustine), S).
+% négatif de portée : avec un auxiliaire, ce n'est pas un passif réduit : « by his mother » reste agent
+test(aux_hors_de_la_regle) :-
+    definition(telephus, def(_, S, Rs)),
+    verifier(mere_agent, role_q(S, recognize, agent, mother), S),
+    verifier(sans_raison_passif, raisons_passif(Rs, []), Rs).
+% § 2 : les textes ne sont pas concernés : la lecture d'un « by » non agentif y est celle d'avant (ici un obl:agent)
+test(texte_garde_l_agent_obl_agent) :-
+    texte(machine_water, Fs), verifier(water_agent_texte, role_t(Fs, drive, agent, water), Fs).
+
+:- end_tests(passif_reduit_v08_agent).
+
+% ================================================================================================================================
+% § 3 octies (v0.8) : la forme syncrétique par WordNet
+% ================================================================================================================================
+
+:- begin_tests(passif_reduit_v08_syncretique, [setup(preparer)]).
+
+% positifs : la forme est la base d'un verbe de même lemme, sans agent : lecture actuelle (L1) ; « shed » et « wed » inclus
+test(syncretique_sans_agent, [forall(ambigu(V))]) :- lecture_actuelle_gardee(amb_sans_by(V)).
+test(syncretique_avec_agent, [forall(ambigu(V))]) :- verifier_passif(amb_by_agent(V), _, samson, soldier).
+% un « by » non agentif ne lève pas l'ambiguïté
+test(syncretique_by_non_agentif, [forall(ambigu(V))]) :- lecture_actuelle_gardee(amb_by_force(V)).
+% négatifs : aucun verbe de base de même lemme : passif, avec ou sans « by » (« beloved », « zorp », « found » de find, « fell » de fall)
+test(non_syncretique_sans_by, [forall(non_syncretique(F, L))]) :- verifier_passif(pr_nonsync(F), L, psyche, aucun).
+test(non_syncretique_avec_by, [forall(non_syncretique(F, L))]) :- verifier_passif(pr_nonsync_by(F), L, psyche, cupid).
+% limite : la particule ne change pas la forme
+test(particule) :- lecture_actuelle_gardee(jehoram).
+% limite : avec un objet et un nsubj, sans « by », syncrétique ou non, la voix est indéterminée (§ 3 ter)
+test(objet_voix_indeterminee) :- verifier_voix_indeterminee(anointed_by_force, anoint, david, king).
+
+:- end_tests(passif_reduit_v08_syncretique).
 
 :- begin_tests(passif_reduit_v04_r3, [setup(preparer)]).
 
@@ -1608,19 +1805,36 @@ test(nmod_of_sur_l_agent) :- verifier_passif(by_elders_of_israel, mock, david, e
 
 :- begin_tests(passif_reduit_v04_r4, [setup(preparer)]).
 
-% l'analyse réelle : « St. Augustine baptized by St. Ambrose of Milan »
-test(augustine_ambrose) :-
-    verifier_nom_propre(augustine, agent, ambrose),
-    verifier_nom_propre(augustine, patient, augustine).
-test(augustine_sans_titre) :- verifier_sans_titre(augustine).
-test(agent, [forall(( titre_teste(T), relation_titre(R) ))]) :-
-    verifier_nom_propre(r4_agent(T, R), agent, ambrose),
-    verifier_nom_propre(r4_agent(T, R), patient, augustine).
-test(agent_sans_titre, [forall(( titre_teste(T), relation_titre(R) ))]) :- verifier_sans_titre(r4_agent(T, R)).
+% § 3 octies : R4 disparaît ; aucun agent désigné par le seul titre (L4)
+test(augustine_sans_agent_titre) :-
+    definition(augustine, def(_, S, _)),
+    verifier(pas_d_agent_st, \+ agent_titre_seul(S), S),
+    verifier(augustine_patient, role_q(S, baptize, patient, augustine), S),
+    verifier(augustine_pas_agent, \+ role_q(S, baptize, agent, augustine), S).
+% les abréviations étiquetées PROPN, dans toutes les attaches
+test(agent_abrege, [forall(( titre_teste(T), T \== saint, T \== 'Saint', relation_titre(R) ))]) :-
+    definition(r4_agent(T, R), def(_, S, _)),
+    verifier(T-R-pas_d_agent_titre, \+ agent_titre_seul(S), S),
+    verifier(T-R-patient, role_q(S, baptize, patient, augustine), S),
+    verifier(T-R-pas_agent, \+ role_q(S, baptize, agent, augustine), S).
+% « saint » nom commun : tous ses sens sont des personnes : agent
+test(agent_saint, [forall(( member(T, [saint, 'Saint']), relation_titre(R) ))]) :-
+    definition(r4_agent(T, R), def(_, S, Rs)), atomes(S, As),
+    verifier(T-R-agent, ( role_d(As, agent, saint) ; role_d(As, agent, ambrose) ), S),
+    verifier(T-R-sans_raison, raisons_passif(Rs, []), Rs).
+% « st » nom commun inconnu : aucun agent, raison nommée
+test(st_nom_commun, [forall(relation_titre(R))]) :-
+    verifier_retrait(pr_by_st(R), by_non_agentif(_), [agent-st, patient-st, agent-augustine]),
+    definition(pr_by_st(R), def(_, S, _)),
+    verifier(R-aucun_agent, \+ a_un_agent(S), S),
+    verifier(R-patient, role_q(S, baptize, patient, augustine), S).
+% le sujet : la tête n'est plus remplacée ; il reste patient, désigné par le titre ou le nom, jamais agent
 test(sujet, [forall(( titre_teste(T), relation_titre(R) ))]) :-
-    verifier_nom_propre(r4_sujet(T, R), patient, lucy).
-test(sujet_sans_titre, [forall(( titre_teste(T), relation_titre(R) ))]) :- verifier_sans_titre(r4_sujet(T, R)).
-% négatifs : un titre sans nom propre reste la tête ; une tête qui n'est pas un titre n'est pas remplacée
+    definition(r4_sujet(T, R), def(_, S, _)), atomes(S, As),
+    verifier(T-R-patient, ( role_d(As, patient, lucy) ; agent_ou_patient_titre(As, patient) ), S),
+    verifier(T-R-pas_agent, \+ role_d(As, agent, lucy), S),
+    verifier(T-R-pas_d_agent_titre, \+ agent_titre_seul(S), S).
+% négatifs : « by a saint » est un agent ; une tête qui n'est pas un titre non plus n'est pas remplacée
 test(by_a_saint) :- verifier_passif(by_a_saint, baptize, augustine, saint).
 test(tete_qui_n_est_pas_un_titre) :- verifier_passif(by_mary_magdalene, mock, peter, mary).
 
@@ -1638,7 +1852,7 @@ test(lieu_ordinaire) :-
     verifier_passif(dans_le_temple, behead, peter, aucun),
     definition(dans_le_temple, def(_, S, _)),
     verifier(lieu_temple, role_q(S, behead, lieu, temple), S).
-% limite : « in the middle of » n'est pas une des trois locutions
+% limite : « middle » a un sens de lieu et aucun sens de forme ni d'attribut
 test(au_milieu_de) :- verifier_passif(au_milieu_du_temple, behead, peter, aucun).
 % négatif : un verbe non lu par la règle (présent) garde sa lecture
 test(forme_au_present_inchangee) :- verifier_memes_roles_que_texte(forme_au_present).
@@ -1649,7 +1863,7 @@ test(instrument_avec_agent) :-
     verifier_passif(lapide_par_des_soldats, stone, stephen, soldier),
     definition(lapide_par_des_soldats, def(_, S, _)),
     verifier(instrument_stone, role_q(S, stone, instrument, stone), S).
-% limite : un « by » sans déterminant n'affirme pas d'agent : pas d'instrument non plus (R2 et obliques)
+% limite : un « by » non agentif n'affirme pas d'agent : pas d'instrument non plus
 test(by_force_puis_with) :-
     verifier_retrait(lapide_par_force, by_non_agentif(_), [agent-force, instrument-stone]),
     verifier_retrait(lapide_par_force, oblique_non_lu(_, _), [instrument-stone]).
@@ -1720,7 +1934,7 @@ test(textes_actifs, [forall(member(Id-Le-Q, [augustine-baptize-augustine, abduct
     texte(Id, Fs),
     verifier(Id-agent, role_t(Fs, Le, agent, Q), Fs),
     verifier(Id-pas_patient, \+ role_t(Fs, Le, patient, Q), Fs).
-% R4 ne vaut que pour « le sujet et l'agent lus par la règle » : un texte garde le titre
+% un texte garde le titre
 test(texte_garde_le_titre, [forall(member(Id, [augustine, r4_sujet(st, flat), r4_agent(st, flat), r4_agent(saint, appos)]))]) :-
     texte(Id, Fs),
     verifier(Id-titre_garde, ( member(entite(_, T, _), Fs), mots_de(T, Ws), titre_present(Ws) ), Fs).
@@ -1749,25 +1963,17 @@ test(iris_court) :-
     definition(iris_court, def(_, S, _)),
     verifier(iris_patient, role_q(S, _, patient, iris), S),
     verifier(iris_pas_agent, \+ role_q(S, _, agent, iris), S).
-% chaque locution de la liste, sans « by » (avec « by » : forme_de ; en voix indéterminée : voix_indeterminee_oblique)
-test(chaque_locution, [forall(mot_forme(M))]) :-
-    verifier_retrait(forme_sans_by(M), oblique_non_lu(_, in), [lieu-M, lieu-horse]),
-    definition(forme_sans_by(M), def(_, S, _)),
-    verifier(M-patient, role_q(S, behead, patient, peter), S).
-% négatifs : « in the presence of » n'est pas dans la liste : le lieu est gardé
+% v0.8 : « in the presence of » n'est plus un cas à part : « presence » a un sens d'attribut, pas de lieu (L2)
 test(presence_reel) :-
-    verifier_passif(josue_presence, encourage, joshua, moses),
+    verifier_retrait(josue_presence, oblique_non_lu(_, in), [lieu-presence]),
     definition(josue_presence, def(_, S, _)),
-    verifier(lieu_presence, role_q(S, encourage, lieu, presence), S).
+    verifier(patient, role_q(S, encourage, patient, joshua), S),
+    verifier(agent, role_q(S, encourage, agent, moses), S).
 test(presence_sans_by) :-
-    verifier_passif(presence_sans_by, behead, peter, aucun),
-    definition(presence_sans_by, def(_, S, _)),
-    verifier(lieu_presence, role_q(S, behead, lieu, presence), S).
+    verifier_retrait(presence_sans_by, oblique_non_lu(_, in), [lieu-presence]).
 test(presence_voix_indeterminee) :-
     verifier_voix_indeterminee(presence_voix, consecrate, nicholas, bishop),
-    definition(presence_voix, def(_, S, Rs)),
-    verifier(lieu_presence, role_q(S, consecrate, lieu, presence), S),
-    verifier(pas_oblique_non_lu, \+ raison_v04(oblique_non_lu(_, _), Rs), Rs).
+    verifier_retrait(presence_voix, oblique_non_lu(_, in), [lieu-presence]).
 % limite : un mot de la liste avec une autre préposition (« before the likeness of ») garde sa lecture
 test(autre_preposition, [forall(mot_forme(M))]) :-
     verifier_passif(avant_forme(M), behead, peter, aucun),
@@ -1784,24 +1990,24 @@ test(texte_garde_le_lieu) :-
 
 :- begin_tests(passif_reduit_v06_numeral, [setup(preparer)]).
 
-test(by_two_horses) :- verifier_passif(r2_deux_chevaux, deliver, peter, horse).
-% chaque mot de la liste, précédé d'un numéral : agent, sans raison
-test(liste_avec_numeral, [forall(mot_r2(W))]) :- verifier_passif(r2_num(W), deliver, peter, W).
-% limite : sur une forme ambiguë, cet agent « by » suffit à la lecture passive (R1 après R2)
-test(forme_ambigue_by_numeral, [forall(ambigu(V))]) :- verifier_passif(amb_by_num(V), _, samson, horse).
-% négatif : sans le numéral, le pluriel nu reste retiré : test liste_pluriel_nu de passif_reduit_v04_r2
+% v0.8 : le numéral ne décide rien ; « by two horses » : « horse » a des sens artifact
+test(by_two_horses) :- agent_refuse(pr_by(num, horse), horse).
+test(by_two_soldiers) :- agent_lu(pr_by(num, soldier), soldier).
+% limite : sur une forme syncrétique, un agent numéroté suffit à la lecture passive
+test(forme_ambigue_by_numeral, [forall(ambigu(V))]) :- verifier_passif(amb_by_num(V), _, samson, soldier).
 
 :- end_tests(passif_reduit_v06_numeral).
 
 :- begin_tests(passif_reduit_v06_r4_participe, [setup(preparer)]).
 
+% v0.8 : sans R4, le nom complété par le participe reste patient, sous le titre ou le nom ; aucun agent ne se réduit au titre
 test(titre_complete_par_participe, [forall(( titre_teste(T), relation_titre(R) ))]) :-
     definition(r4_acl(T, R), def(St, S, Rs)), atomes(S, As),
-    verifier(T-R-patient, role_d(As, patient, odilia), def(St, S, Rs)),
+    verifier(T-R-patient, ( role_d(As, patient, odilia) ; agent_ou_patient_titre(As, patient) ), def(St, S, Rs)),
     verifier(T-R-pas_agent, \+ role_d(As, agent, odilia), S),
     verifier(T-R-agent, role_d(As, agent, angel), S),
-    verifier(T-R-sans_raison_passif, raisons_passif(Rs, []), Rs),
-    verifier_sans_titre(r4_acl(T, R)).
+    verifier(T-R-pas_d_agent_titre, \+ agent_titre_seul(S), S),
+    verifier(T-R-sans_raison_passif, raisons_passif(Rs, []), Rs).
 % négatif : une description d'œuvre garde le titre
 test(texte_garde_le_titre, [forall(member(Id, [odilia, r4_acl(st, flat), r4_acl(saint, appos)]))]) :-
     texte(Id, Fs),
@@ -1812,10 +2018,52 @@ test(titre_sans_nom_propre) :- verifier_passif(acl, crown, saint, angel).
 :- end_tests(passif_reduit_v06_r4_participe).
 
 % ================================================================================================================================
-% Le générateur de la v0.4 ; l'oracle est le § 3 quater écrit ici
+% § 3 octies (v0.8) : le lieu « in » par les sens WordNet
 % ================================================================================================================================
 
-% v4(Verbe, Sujet, By, Autre). verbe4(Nom, Forme, Lemme, Particule, Classe) : Classe = ambigu (forme = lemme) ou distinct
+% lieu gardé : la lecture actuelle donne un lieu et la définition le garde, sans raison
+lieu_garde(Id, Lemme, N) :-
+    definition(Id, def(Statut, S, Rs)), texte(Id, Fs),
+    verifier(Id-lieu_actuel(N), role_t(Fs, _, lieu, N), Fs),
+    verifier(Id-lieu(N), role_q(S, Lemme, lieu, N), def(Statut, S, Rs)),
+    verifier(Id-pas_oblique_non_lu, \+ raison_v04(oblique_non_lu(_, _), Rs), Rs).
+% aucun lieu ; la raison et `partielle` si la lecture actuelle en donnait un
+lieu_refuse(Id, N) :-
+    definition_complete(Id, def(Statut, S, Rs), Nec), texte(Id, Fs),
+    verifier(Id-sans_lieu(N), ( \+ role_q(S, _, lieu, N), \+ role_q(Nec, _, lieu, N) ), S-Nec),
+    (   role_t(Fs, _, lieu, N)
+    ->  verifier(Id-raison, raison_v04(oblique_non_lu(_, in), Rs), Statut-Rs),
+        verifier(Id-partielle, Statut == partielle, def(Statut, Rs))
+    ;   true
+    ).
+
+:- begin_tests(passif_reduit_v08_lieu, [setup(preparer)]).
+
+test(lieu, [forall(lieu_oui(N))]) :- lieu_garde(pr_dans(N), behead, N).
+test(pas_de_lieu, [forall(lieu_non(N))]) :- lieu_refuse(pr_dans(N), N).
+% la règle vaut aussi en voix indéterminée
+test(voix_indeterminee_lieu, [forall(lieu_oui(N))]) :-
+    verifier_voix_indeterminee(pr_dans_voix(N), consecrate, nicholas, bishop), lieu_garde(pr_dans_voix(N), consecrate, N).
+test(voix_indeterminee_pas_de_lieu, [forall(lieu_non(N))]) :-
+    verifier_voix_indeterminee(pr_dans_voix(N), consecrate, nicholas, bishop), lieu_refuse(pr_dans_voix(N), N).
+% limite (L6) : un nom propre inconnu de WordNet n'a aucun sens de lieu
+test(nom_propre_inconnu) :- lieu_refuse(pr_dans_propre, zorobabel).
+% limite : la règle ne porte que sur « in » : « on the crescent » garde sa lecture
+test(autre_preposition_on, [forall(lieu_non(N))]) :-
+    definition(pr_sur(N), def(_, S, Rs)), texte(pr_sur(N), Fs),
+    verifier(N-lecture_gardee, roles_de_qui(S, Fs, N), S),
+    verifier(N-pas_oblique_non_lu, \+ raison_v04(oblique_non_lu(_, _), Rs), Rs).
+% § 2 : un texte garde son lieu, forme comprise
+test(texte_garde_le_lieu, [forall(member(N, [likeness, crescent, presence, meadow]))]) :-
+    texte(pr_dans(N), Fs), verifier(N-lieu_texte, role_t(Fs, _, lieu, N), Fs).
+
+:- end_tests(passif_reduit_v08_lieu).
+
+% ================================================================================================================================
+% Le générateur de la v0.4, refait en v0.8 ; l'oracle est le § 3 octies écrit ici
+% ================================================================================================================================
+
+% v4(Verbe, Sujet, By, Autre). verbe4(Nom, Forme, Lemme, Particule, Classe) : Classe = ambigu (syncrétique) ou distinct
 verbe4(suckle, suckled, suckle, sans, distinct).
 verbe4(behead, beheaded, behead, sans, distinct).
 verbe4(crown, crowned, crown, sans, distinct).
@@ -1823,7 +2071,9 @@ verbe4(love, loved, love, sans, distinct).
 verbe4(heal, healed, heal, sans, distinct).
 verbe4(carry_off, carried, carry, off, distinct).
 verbe4(arrive, arrived, arrive, sans, distinct).
-verbe4(beloved, beloved, beloved, sans, distinct).                                  % exception en « -ed »
+verbe4(beloved, beloved, beloved, sans, distinct).                                  % aucun verbe de base
+verbe4(zorp, zorp, zorp, sans, distinct).
+verbe4(find, found, find, sans, distinct).                                          % « found » est la base d'un autre verbe
 verbe4(set, set, set, sans, ambigu).
 verbe4(set_out, set, set, out, ambigu).
 verbe4(put, put, put, sans, ambigu).
@@ -1831,16 +2081,26 @@ verbe4(cut, cut, cut, off, ambigu).
 verbe4(come, come, come, sans, ambigu).
 verbe4(cast, cast, cast, sans, ambigu).
 verbe4(spread, spread, spread, sans, ambigu).
+verbe4(shed, shed, shed, sans, ambigu).
+verbe4(wed, wed, wed, sans, ambigu).
 
 tirer4(v4(V, Su, By, Autre)) :-
     findall(K, verbe4(K, _, _, _, _), Ks), random_member(V, Ks),
     random_member(Su, [nom, nom, nom, de, titre, reine]),
     random_member(T, [st, 'St', 's.', saint]), random_member(R, [flat, appos, compound, nmod]),
-    findall(W, mot_r2(W), Ws), random_member(Nu, Ws), random_member(Hors, [servant, lightning, fire, order]),
-    random_member(By0, [aucun, aucun, propre, det, det_liste(Nu), nu(Nu), nu(Nu), hors(Hors), pluriel, poss, num, num_liste(Nu), titre]),
-    ( By0 == titre -> By = titre(T, R) ; By = By0 ),
-    findall(M, mot_forme(M), Formes), random_member(Forme, Formes), random_member(M1, Formes),
-    random_member(Autre, [sans, sans, with, forme(Forme), forme(Forme), temple, presence, avant_forme(M1)]).
+    findall(D, determinant(D), Ds), random_member(D1, Ds), random_member(D2, Ds),
+    findall(A, agentif(A), Ags), random_member(Ag, Ags),
+    findall(N, ( non_agentif(N), N \== grumblet, N \== st ), Nas), random_member(Na, Nas),
+    ( Su == titre -> In = grumblet ; random_member(In, [grumblet, st]) ),           % « st » désigne déjà le sujet titré
+    random_member(By0, [aucun, aucun, propre, agentif(D1, Ag), agentif(D1, Ag), non(D2, Na), non(D2, Na), non(D2, In), titre]),
+    (   By0 == titre
+    ->  verbe4(V, _, _, _, Classe),
+        ( Classe == ambigu, T \== saint -> By = propre ; By = titre(T, R) )        % L4 : la voix n'y serait pas décidable
+    ;   By = By0
+    ),
+    findall(Y, lieu_oui(Y), Ys), random_member(Oui, Ys), findall(Z, lieu_non(Z), Zs), random_member(Non, Zs),
+    findall(M, mot_forme(M), Formes), random_member(M1, Formes),
+    random_member(Autre, [sans, sans, with, lieu(Oui), lieu(Oui), non_lieu(Non), non_lieu(Non), forme(Non), temple, avant_forme(M1)]).
 
 sujet4(nom, nom('Samuel')).
 sujet4(de, de(miracle, rod)).
@@ -1848,83 +2108,87 @@ sujet4(titre, titre(st, flat, 'Lucy')).
 sujet4(reine, reine).
 by4(aucun, sans, aucun).
 by4(propre, by(propre('Herod')), agent(herod)).
-by4(det, by(det(a, soldier)), agent(soldier)).
-by4(det_liste(N), by(det(the, N)), agent(N)).
-by4(nu(N), by(nu(N)), non(N)).
-by4(hors(N), by(nu(N)), agent(N)).
-by4(pluriel, by(pluriel(soldiers, soldier)), agent(soldier)).
-by4(poss, by(poss(servant)), agent(servant)).
-by4(num, by(num(one, soldier)), agent(soldier)).
-by4(titre(T, R), by(titre(T, R, 'Ambrose')), agent(ambrose)).
-by4(num_liste(N), by(num_pl(two, N, N)), agent(N)).
+by4(agentif(D, N), G, agent(N)) :- by_nom(D, N, G).
+by4(non(D, N), G, non(N)) :- by_nom(D, N, G).
+by4(titre(T, R), by(titre(T, R, 'Ambrose')), Effet) :- ( T == saint -> Effet = saint ; Effet = titre_abrege ).
 autre4(sans, sans).
 autre4(with, with(stones, stone)).
+autre4(lieu(N), dans(N)).
+autre4(non_lieu(N), dans(N)).
 autre4(forme(M), forme(M)).
 autre4(temple, temple).
-autre4(presence, presence).
 autre4(avant_forme(M), avant_forme(M)).
 
 enonce4(v4(V, Su, By, Autre), Specs) :-
     verbe4(V, Forme, Lemme, Prt, _), sujet4(Su, S), by4(By, GBy, _), autre4(Autre, GA),
     participe(Forme, Lemme, Prt, S, sans, [GBy, GA], Specs).
 
-% lu4(+Enonce) : R1 (v0.5) : la règle lit le verbe
-lu4(v4(V, _, By, _)) :- verbe4(V, _, _, _, C), ( C == distinct -> true ; by4(By, _, agent(_)) ).
+agent_connu(agent(_)).
+agent_connu(saint).
+
+% lu4(+Enonce) : la règle lit le verbe (non syncrétique, ou syncrétique avec un agent)
+lu4(v4(V, _, By, _)) :- verbe4(V, _, _, _, C), ( C == distinct -> true ; once(( by4(By, _, E), agent_connu(E) )) ).
 
 % conforme4(+Enonce, +Definition, +FaitsTexte)
 conforme4(E, def(Statut, Q, Rs), Fs) :-
     \+ lu4(E), !, E = v4(_, _, By, _),
     roles_requete(Q, Rq), roles_texte(Fs, Rt),
-    subtract(Rq, Rt, []), subtract(Rt, Rq, Manque),
-    (   by4(By, _, non(N))
-    ->  \+ role_q(Q, _, agent, N), ( Manque == [] -> true ; forall(member(M, Manque), M = _-agent-N), raison_v04(by_non_agentif(_), Rs) )
+    subtract(Rq, Rt, []), subtract(Rt, Rq, Manque),                                  % L1 : lecture actuelle
+    (   once(by4(By, _, non(N)))
+    ->  \+ role_q(Q, _, agent, N), ( Manque == [] -> true ; forall(member(M, Manque), M = _-agent-_), raison_v04(by_non_agentif(_), Rs) )
     ;   Manque == []
     ),
     raisons_v04_interdites(Rs, [passif_reduit_avec_attribut(_), passif_reduit_voix_indeterminee(_), passif_reduit_indetermine(_),
                                 passif_reduit_patient_ambigu(_), oblique_non_lu(_, _)]),
     Statut \== invalide.
 conforme4(v4(_, Su, By, Autre), def(Statut, Q, Rs), Fs) :-
-    by4(By, _, Effet),
+    once(by4(By, _, Effet)),
     conforme_sujet(Su, Q, Rs),
     conforme_by(Effet, Q, Rs),
     conforme_autre(Autre, Effet, Q, Rs, Fs),
-    (   ( Su == de ; Effet = non(_) ; Autre = forme(_) ; Autre == with, Effet \= agent(_) ) -> Statut == partielle ; true ),
+    (   ( Su == de ; Effet = non(_) ; Autre == with, Effet == aucun ) -> Statut == partielle ; true ),
     \+ raison_v04(passif_reduit_avec_attribut(_), Rs), \+ raison_v04(passif_reduit_voix_indeterminee(_), Rs),
     \+ raison_v04(passif_reduit_indetermine(_), Rs).
 conforme_sujet(nom, Q, Rs) :-
     role_q(Q, _, patient, samuel), \+ role_q(Q, _, agent, samuel), \+ raison_v04(passif_reduit_patient_ambigu(_), Rs).
 conforme_sujet(reine, Q, Rs) :-                                                     % R3 précisée : NOUN « of » PROPN
     role_q(Q, _, patient, queen), \+ role_q(Q, _, agent, queen), \+ raison_v04(passif_reduit_patient_ambigu(_), Rs).
-conforme_sujet(titre, Q, Rs) :-
-    atomes(Q, As), role_d(As, patient, lucy), \+ role_d(As, agent, lucy), \+ raison_v04(passif_reduit_patient_ambigu(_), Rs),
-    \+ ( member(role(_, patient, X), As), designations(As, X, Ws), titre_present(Ws) ).
+conforme_sujet(titre, Q, Rs) :-                                                     % v0.8 : la tête n'est plus remplacée
+    atomes(Q, As), ( role_d(As, patient, lucy) -> true ; agent_ou_patient_titre(As, patient) ),
+    \+ role_d(As, agent, lucy), \+ raison_v04(passif_reduit_patient_ambigu(_), Rs).
 conforme_sujet(de, Q, Rs) :-
     raison_v04(passif_reduit_patient_ambigu(_), Rs),
     \+ ( member(N, [miracle, rod]), member(R, [patient, agent]), role_q(Q, _, R, N) ).
-conforme_by(aucun, _, Rs) :- \+ raison_v04(by_non_agentif(_), Rs).
+conforme_by(aucun, Q, Rs) :- \+ raison_v04(by_non_agentif(_), Rs), \+ a_un_agent(Q).
 conforme_by(agent(A), Q, Rs) :-
     atomes(Q, As), role_d(As, agent, A), \+ role_d(As, patient, A), \+ raison_v04(by_non_agentif(_), Rs),
-    \+ ( member(role(_, agent, X), As), designations(As, X, Ws), titre_present(Ws) ).
+    \+ agent_titre_seul(Q).
+conforme_by(saint, Q, Rs) :-
+    atomes(Q, As), ( role_d(As, agent, saint) -> true ; role_d(As, agent, ambrose) ), \+ raison_v04(by_non_agentif(_), Rs).
+conforme_by(titre_abrege, Q, _) :- \+ agent_titre_seul(Q).
 conforme_by(non(N), Q, Rs) :-
-    raison_v04(by_non_agentif(_), Rs), \+ role_q(Q, _, agent, N), \+ role_q(Q, _, patient, N).
+    raison_v04(by_non_agentif(_), Rs), \+ role_q(Q, _, agent, N), \+ role_q(Q, _, patient, N), \+ a_un_agent(Q).
 conforme_autre(sans, _, _, Rs, _) :- \+ raison_v04(oblique_non_lu(_, _), Rs).
 conforme_autre(temple, _, Q, Rs, Fs) :-
     \+ raison_v04(oblique_non_lu(_, _), Rs), roles_de_qui(Q, Fs, temple).
-conforme_autre(with, agent(_), Q, Rs, Fs) :- !,
+conforme_autre(with, E, Q, Rs, Fs) :- agent_connu(E), !,
     \+ raison_v04(oblique_non_lu(_, _), Rs), roles_de_qui(Q, Fs, stone).
+conforme_autre(with, titre_abrege, _, _, _) :- !.                                   % L4 : agent ou non, non fixé
 conforme_autre(with, _, Q, Rs, _) :- raison_v04(oblique_non_lu(_, _), Rs), \+ role_q(Q, _, instrument, stone).
-conforme_autre(forme(M), _, Q, Rs, _) :-
-    raison_v04(oblique_non_lu(_, in), Rs), \+ role_q(Q, _, lieu, M), \+ role_q(Q, _, lieu, horse).
-conforme_autre(presence, _, Q, Rs, Fs) :-
-    \+ raison_v04(oblique_non_lu(_, _), Rs), role_q(Q, _, lieu, presence), roles_de_qui(Q, Fs, presence).
+conforme_autre(lieu(N), _, Q, Rs, Fs) :-
+    \+ raison_v04(oblique_non_lu(_, _), Rs), role_q(Q, _, lieu, N), roles_de_qui(Q, Fs, N).
+conforme_autre(non_lieu(N), _, Q, Rs, Fs) :-
+    \+ role_q(Q, _, lieu, N), ( role_t(Fs, _, lieu, N) -> raison_v04(oblique_non_lu(_, in), Rs) ; true ).
+conforme_autre(forme(N), E, Q, Rs, Fs) :-
+    conforme_autre(non_lieu(N), E, Q, Rs, Fs), \+ role_q(Q, _, lieu, horse).
 conforme_autre(avant_forme(M), _, Q, Rs, Fs) :- \+ raison_v04(oblique_non_lu(_, _), Rs), roles_de_qui(Q, Fs, M).
 % les rôles de Qui sont ceux de la lecture actuelle (« les autres compléments gardent leur lecture »)
 roles_de_qui(Q, Fs, Qui) :-
     roles_requete(Q, Rq), roles_texte(Fs, Rt),
     findall(R, member(_-R-Qui, Rq), A0), sort(A0, A), findall(R, member(_-R-Qui, Rt), B0), sort(B0, B), A == B.
 
-familles4([miracle_ambigu, reine, by_nu, hors_liste, forme, presence, autre_preposition, numeral, with_sans_agent,
-           ambigu_sans_agent, ambigu_avec_agent, agentif]).
+familles4([miracle_ambigu, reine, agentif_commun, non_agentif, inconnu, saint, lieu, non_lieu, autre_preposition, numeral,
+           with_sans_agent, ambigu_sans_agent, ambigu_avec_agent, sans_verbe_de_base, agentif]).
 
 campagne4(Graine) :-
     preparer,
@@ -1942,7 +2206,7 @@ campagne4(Graine) :-
     % la campagne n'est pas vide : chaque dimension est tirée
     forall(member(K, Familles), once(( member(E, Es), classe4(E, K) ))),
     (   Echecs == [] -> true
-    ;   length(Echecs, NE), length(Es, Total), format(user_error, "  v0.5 : graine ~d : ~d echecs sur ~d~n", [Graine, NE, Total]),
+    ;   length(Echecs, NE), length(Es, Total), format(user_error, "  v0.8 : graine ~d : ~d echecs sur ~d~n", [Graine, NE, Total]),
         findall(Lg-X, ( member(X, Echecs), X = E-_-_, enonce4(E, Sp), length(Sp, Lg) ), P0), keysort(P0, [_-(E1-D1-M1)|_]),
         enonce4(E1, Sp1), positions(Sp1, Net1, _),
         format(user_error, "  exemple minimal : ~q « ~w » ; motif ~w, obtenu ~q~n", [E1, Net1, M1, D1]),
@@ -1950,15 +2214,18 @@ campagne4(Graine) :-
     ).
 classe4(E, miracle_ambigu) :- E = v4(_, de, _, _), lu4(E).
 classe4(E, reine) :- E = v4(_, reine, _, _), lu4(E).
-classe4(E, by_nu) :- E = v4(_, _, nu(_), _), lu4(E).
-classe4(E, hors_liste) :- E = v4(_, _, hors(_), _), lu4(E).
-classe4(E, forme) :- E = v4(_, _, _, forme(_)), lu4(E).
-classe4(E, presence) :- E = v4(_, _, _, presence), lu4(E).
+classe4(E, agentif_commun) :- E = v4(_, _, agentif(_, _), _), lu4(E).
+classe4(E, non_agentif) :- E = v4(_, _, non(_, N), _), N \== grumblet, N \== st, lu4(E).
+classe4(E, inconnu) :- E = v4(_, _, non(_, N), _), memberchk(N, [grumblet, st]), lu4(E).
+classe4(E, saint) :- E = v4(_, _, titre(saint, _), _), lu4(E).
+classe4(E, lieu) :- E = v4(_, _, _, lieu(_)), lu4(E).
+classe4(E, non_lieu) :- E = v4(_, _, _, non_lieu(_)), lu4(E).
 classe4(E, autre_preposition) :- E = v4(_, _, _, avant_forme(_)), lu4(E).
-classe4(E, numeral) :- E = v4(_, _, num_liste(_), _), lu4(E).
+classe4(E, numeral) :- E = v4(_, _, agentif(num, _), _), lu4(E).
 classe4(E, with_sans_agent) :- E = v4(_, _, aucun, with), lu4(E).
 classe4(E, ambigu_sans_agent) :- \+ lu4(E).
 classe4(E, ambigu_avec_agent) :- E = v4(V, _, _, _), verbe4(V, _, _, _, ambigu), lu4(E).
+classe4(E, sans_verbe_de_base) :- E = v4(V, _, _, _), memberchk(V, [beloved, zorp]).
 classe4(E, agentif) :- E = v4(_, _, propre, _), lu4(E).
 
 :- begin_tests(passif_reduit_v04_generateur, [setup(preparer)]).
@@ -2074,10 +2341,7 @@ compiler_index(Parties, Termes) :-
         delete_directory_and_contents(Dir)).
 
 ecrire_base(Dir, Parties) :-
-    lexique_verbes(Vs), lexique_noms(Ns),
-    findall(s(S, 1, V, v, 1, 1), ( nth1(I, Vs, V), S is 200000000 + I ), Sv),
-    findall(s(S, 1, N, n, 1, 1), ( nth1(I, Ns, N), S is 100000000 + I ), Sn),
-    append(Sv, Sn, Sens),
+    faits_wordnet(Sens),
     module_factice(Dir, iconclass, [n/1, enfant/3, famille_cle/2, renvoi/2, equivalent/2, libelle/3, libelle_hors_arbre/3, mot_cle/3,
                                     suffixe_cle/3, libelle_cle/4, mot_cle_cle/4, renvoi_mot/4], [], F1),
     module_factice(Dir, wordnet, [sim/2, s/6, hyp/2, lexfile/2, exc/3, ins/2, per/4, mm/2, ms/2, mp/2, der/4], Sens, F2),
