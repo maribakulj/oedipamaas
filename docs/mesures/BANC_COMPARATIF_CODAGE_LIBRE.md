@@ -442,7 +442,7 @@ critères de ce niveau tiennent.
 | n° | critère | niveau B (opérationnel) | niveau A (supérieur) |
 |---|---|---|---|
 | R1 | **précision stricte** (`trop_generale` compté faux) de la vue retenue, borne inférieure de confiance **selon le plan** (§ 7.3) | ≥ **0,92** ; repère pour 200 codes jugés indépendants et de même probabilité : au plus **9** erreurs | ≥ **0,95** ; repère pour 200 codes : au plus **4** erreurs |
-| R2 | **précision par genre** (genre avec au moins 50 codes jugés ; sinon le genre n'est pas qualifié, ni agrégé) | borne ≥ 0,88 (repère : au plus 2 erreurs sur 50) | borne ≥ 0,90 (repère : au plus 1 sur 50) |
+| R2 | **précision par genre** (genre avec au moins 50 codes jugés ; sinon le genre n'est pas qualifié, ni agrégé) | borne ≥ 0,879 (repère : au plus 2 erreurs sur 50 ; la proposition du 22/12 arrondissait à 0,88) | borne ≥ 0,90 (repère : au plus 1 sur 50) |
 | R3 | **sûreté** : codes faux portant sur une entité niée ou absente | borne supérieure ≤ **2 pour 100 textes** (au moins 200 textes de sûreté : 0 faux sur 200, ou au plus 1 sur 300) | idem |
 | R4 | **traçabilité** | au moins 90 % des justes échantillonnés ont une preuve « bonne raison » (borne ≥ 0,80 ; 50 justes par langue) | idem |
 | R5 | **contre-annotation** | règle CAH.Q10 non déclenchée (borne basse à 95 % du taux d'erreur des accords d'agents ≤ 5 %) ; plancher de **40 contre-annotations par famille et par langue** au pilote ; intervalles publiés dans tous les cas | idem |
@@ -502,6 +502,9 @@ plan qui décide**, pas le compte d'erreurs.
   sur 200 codes indépendants, admettrait 10 erreurs au lieu de 9 pour B et 6 au lieu de 4 pour A : il n'est donc jamais
   employé seul) ; elle reste définie quand aucune erreur n'est observée (le bootstrap dégénère alors). Pas de seuil séparé
   sur n' : la borne (b) le pénalise déjà.
+- Quand le bootstrap est dégénéré (aucune erreur, ou toutes les répliques égales), l'effet de plan n'est pas estimable :
+  on prend alors le plus défavorable, d = n / nombre de textes (chaque texte compte pour une observation). Ainsi 200 codes
+  justes venus d'un seul texte valent une observation, et ne qualifient rien.
 - Pour la qualification sur le jeu indépendant, où les codes de la vue retenue sont tirés directement (un tirage aléatoire
   simple de codes émis, stratifié par texte), le même bootstrap par texte s'applique ; Clopper-Pearson sert de contrôle
   quand l'effet de plan est proche de 1.
