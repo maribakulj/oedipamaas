@@ -491,10 +491,17 @@ plan qui décide**, pas le compte d'erreurs.
 
 - Estimateur : ratio de Horvitz-Thompson (§ 3.2), pondéré par l'inverse de la probabilité d'inclusion de chaque couple et,
   entre langues ou strates, par la fraction de tirage des textes (`estimation_pool.py`).
-- Intervalle : **bootstrap par texte** (on rééchantillonne les textes, avec tous leurs couples jugés, dans chaque strate du
-  tirage des textes, en gardant les poids d'inclusion), 10 000 répliques, borne unilatérale au percentile 5 ; graine
-  publique. On rapporte aussi la taille effective (nombre de codes indépendants équivalents, d'après l'effet de plan) : une
-  famille dont la taille effective est inférieure à 200 ne peut pas être qualifiée, même si la borne passe.
+- Effet de plan : **bootstrap par texte** (on rééchantillonne les textes, avec tous leurs couples jugés, dans chaque strate
+  du tirage des textes, en gardant les poids d'inclusion ; 10 000 répliques, graine publique). Il donne la variance de
+  l'estimateur selon le plan, et l'effet de plan d = variance bootstrap / variance binomiale d'un tirage simple de même
+  taille, **plafonné vers le bas à 1** (on ne compte jamais plus d'observations qu'on n'en a). Taille effective n' = n / d ;
+  nombre effectif d'erreurs e' = n' × (1 − p̂), p̂ étant l'estimation pondérée.
+- **Borne de décision** : la plus basse de deux bornes, (a) le percentile 5 du bootstrap et (b) la borne unilatérale de
+  Clopper-Pearson calculée sur (n', e'), avec un e' non entier traité par la loi bêta. La borne (b) garantit qu'aucun plan
+  ne qualifie plus facilement que les repères du § 7.2 sous l'hypothèse d'indépendance (le percentile du bootstrap seul,
+  sur 200 codes indépendants, admettrait 10 erreurs au lieu de 9 pour B et 6 au lieu de 4 pour A : il n'est donc jamais
+  employé seul) ; elle reste définie quand aucune erreur n'est observée (le bootstrap dégénère alors). Pas de seuil séparé
+  sur n' : la borne (b) le pénalise déjà.
 - Pour la qualification sur le jeu indépendant, où les codes de la vue retenue sont tirés directement (un tirage aléatoire
   simple de codes émis, stratifié par texte), le même bootstrap par texte s'applique ; Clopper-Pearson sert de contrôle
   quand l'effet de plan est proche de 1.
