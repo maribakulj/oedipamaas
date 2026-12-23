@@ -95,8 +95,14 @@ que ce départage arbitraire décide (M3 de `POLITIQUE_PREFERENCE.md`).
   sens, clé B2, fondement, rangs B2, B2-f et B3), `typage/` (feuilles, annotations, arbitrage, scellés), `mesure/`
   (`resultats.json`, `RESULTATS_X7_1.md`), `MANIFESTE.json` (commit, empreintes de l'index, des feuilles et des
   annotations), `SHA256SUMS`.
-- **Dépôt** : l'outil de classement Prolog sous `outils/sel/`, ses tests sous `tests/plunit/`, l'évaluateur Python
-  sous `outils/sel/` (justification ci-dessous), ses tests ; la synthèse dans ce document, § 8, une fois mesurée.
+- **Dépôt** : l'évaluateur Python sous `outils/sel/` (justification ci-dessous), ses tests ; la synthèse dans ce
+  document, § 8, une fois mesurée.
+- **Hors dépôt** (rectifié après la revue) : l'outil de classement Prolog et ses tests, sous `sel_jeu/x7_1/outils/`. Il
+  appelle `preference:cle_candidat/4`, et l'invariant « un seul point d'appel » (`POLITIQUE_PREFERENCE.md` § 4.2) est
+  vérifié par des tests statiques sur tout `oedipamaas/` et `outils/` (`test_preference_spec.pl`). On ne touche ni à ces
+  tests ni à cet invariant : l'outil de diagnostic devient un script de campagne, qui charge le moteur d'un dépôt donné
+  (`--depot`) et inscrit au manifeste son commit et son état. Une politique destinée au moteur, elle, s'enregistre dans
+  `preference.pl` et passe par le point d'appel du noyau.
 
 ## 7. Langages
 
@@ -112,11 +118,14 @@ Tout ce qui suit est **exploratoire** : 150 occurrences évaluées (fr 73 sur 43
 exclues, 2 occurrences M), jugements de modèle, intervalles descriptifs (bootstrap par texte). Aucun gain n'est mesuré.
 Détail : `sel_jeu/x7_1/mesure/RESULTATS_X7_1.md` et `resultats.json` (hors dépôt).
 
-**Les outils.** Le classement (`outils/sel/classer_pilote.pl`) appelle l'interface publique de `preference.pl` sur l'index
+**Les outils.** Le classement (`sel_jeu/x7_1/outils/classer_pilote.pl`, hors dépôt, § 6) appelle l'interface publique de `preference.pl` sur l'index
 reconstruit avec le code de `main` (identique octet pour octet à celui d'E11). Deux exécutions donnent le même TSV.
 L'évaluateur (`outils/sel/evaluer_x7_1.py`) est indépendant du moteur. Tests écrits d'après cette spécification par un
-autre agent : 34 plunit (`tests/plunit/test_classer_pilote.pl`) et 70 pytest (`tests/sel/test_evaluer_x7_1.py`), tous
-verts ; 12 défauts introduits dans des copies des outils ont tous été détectés.
+autre agent : 34 plunit et 1 test de chaîne pour le classeur (hors dépôt, à lancer avec `OEDIPAMAAS_DEPOT` ; la CI ne
+les exécute pas), 69 pytest pour l'évaluateur (`tests/sel/test_evaluer_x7_1.py`), tous verts. Selon l'agent de tests,
+12 défauts introduits dans des copies des outils ont été détectés ; ce compte n'est pas revérifié. Une première version
+plaçait le classeur dans le dépôt : elle faisait échouer deux tests statiques de `test_preference_spec.pl`, d'où son
+déplacement.
 
 **Le sens de tête** (A@1 strict, N@1, en %) :
 
@@ -131,12 +140,14 @@ verts ; 12 défauts introduits dans des copies des outils ont tous été détect
 - B2 abstient (groupe de tête = tous les sens) sur 9,6 % des occurrences fr et 1,3 % en. En fr, 44 % des couples n'ont pas
   de rang (clé `r(1,0)`) ; en en, 3,4 %.
 - En verbe fr, B3 met un sens N en tête 14 fois sur 15 ; B2, 7 fois.
-- B2-f (fondement attesté d'abord) baisse N@1 fr de 38 % à 29 %, mais il n'est pas l'ordre du noyau : à ne pas lire comme un
-  gain disponible (§ 2).
+- B2-f (fondement attesté d'abord) baisse N@1 fr de 38 % à 29 %, mais fait monter I@1 fr de 1,4 % à 13,7 % et baisser
+  l'A@1 indulgent de 60,3 % à 57,5 %. Il n'est pas l'ordre du noyau : à ne pas lire comme un gain disponible (§ 2).
+- L'espérance sur les ex æquo de B2 change peu les valeurs (fr A@1 45,4 %, N@1 39,6 %) : le départage arbitraire par le
+  nœud ne décide presque rien en moyenne.
 
 **Le typage des erreurs.** 289 couples typés (fr 156, en 133) : les N en tête de B2 ou de B3, plus 20 % des autres N en
 contrôle, mêlés. Accord des deux annotateurs : fr 152/156 (κ 0,95), en 133/133 ; 4 désaccords arbitrés en deux phases,
-aucun changement entre les phases.
+aucun changement entre les phases. Le κ anglais vaut 1 (accord total).
 
 | N@1 | effectif | E1 (inventaire) | E2 (contexte) | E3 (hors champ) |
 |---|---|---|---|---|
@@ -153,8 +164,8 @@ aucun changement entre les phases.
   expériences contextuelles ne sont pas suspendues.
 - **E3 est nul en tête de B2.** Un a priori de domaine iconographique seul (la partie « domaine » de X7.2) n'a presque
   rien à corriger en tête ; il pourrait servir plus bas dans l'ordre (contrôle : 5 % fr, 15 % en).
-- **E1 pèse en français** : 18 % des N@1 de B2 et 35 % des autres N. Le rang de traduction écarte déjà de la tête la
-  moitié des défauts d'alignement que l'ordre historique y met (21 sur 43). Les autres relèvent de la correction de K
+- **E1 pèse en français** : 18 % des N@1 de B2 et 35 % des autres N. L'ordre historique met un défaut d'alignement en tête de
+  21 occurrences fr (49 % de ses 43 N@1) ; le rang de traduction n'en laisse que 5, soit 16 de moins sur 21. Les autres relèvent de la correction de K
   (alignements WOLF et DBnary), pas d'une politique.
 - Prochaine étape : une politique **contextuelle** composée avec B2 (X7.3 domaines à profil de texte, X7.4 Lesk étendu),
   évaluée d'abord sur ces mêmes données de développement, puis seulement sur le jeu principal.
