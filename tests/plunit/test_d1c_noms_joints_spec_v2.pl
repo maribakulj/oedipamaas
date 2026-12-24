@@ -2,7 +2,8 @@
 
     SPÉCIFICATION (fait foi) : SPEC_D1C.md, lot 1 bis de la campagne B. Ce fichier complète
     test_d1c_noms_joints_spec.pl (v1, §§ 1 à 4), qu'il ne modifie pas. Les valeurs attendues viennent des §§ 7 et 8 (et
-    du § 1 pour la règle), jamais de la sortie du moteur. Le « titre de saint au sens de A3 » est lu dans
+    du § 1 pour la règle) et du § 9 de docs/CAMPAGNE_B_D1C.md, qui fixe la lecture de la source (2) du § 7 : titres de
+    saint seuls ; jamais de la sortie du moteur. Le « titre de saint au sens de A3 » est lu dans
     docs/CAMPAGNE_B_LOT1.md (amendements v3 et v4 : « (St) », « (St.) », « (Ste) », « (Sts) » et leurs variantes,
     « (Saint) », « San », « Santa »).
 
@@ -14,8 +15,7 @@
     testée porte sur les clés (’) ; ailleurs ils sont posés à la main, comme en v1.
 
     Non fixé par la spécification, donc non asserté ici (voir le rapport du testeur) : notations à parenthèses qui ne
-    nomment pas une personne (83(…), 73D82(…), 25F35(…)) ; la liste des « rôles de personne » hors titre de saint (seuls
-    « King » et « roi », qui en sont sans conteste, sont assertés) ; « B de C » quand « A de B » n'est pas au lexique ;
+    nomment pas une personne (83(…), 73D82(…), 25F35(…)) ; « B de C » quand « A de B » n'est pas au lexique ;
     article en capitale.
 
     Environnement : OEDIPAMAAS_BASE, une base COMPLÈTE (iconclass.qlf, wordnet.qlf ; index pour le groupe de la
@@ -239,12 +239,25 @@ test(chaque_titre_de_saint, [forall((titre(T)))]) :-
     lexique_du_monde([[n('11H(ALIX)'), mot_cle('11H(ALIX)', fr, Mc)]], Ks),
     assertion(Ks == [K]).
 
-% § 7, source (2) : « … le rôle est un titre de saint au sens de A3 (…) OU un rôle de personne déjà reconnu par
-% tete_mot_cle/2 ». « (King) », « (roi) » sont des rôles de personne ; les deux mots clés existent tels quels dans la
-% ressource sur des notations de 95B(THEONOE). (Contraste : « (les) », « (order) » n'en sont pas, tests plus bas.)
-test(role_de_personne_hors_titre_de_saint, [forall(member(L-Mc-K, [en-'Icarus of Caria (King)'-'ICARUS OF CARIA',
-                                                                  fr-'Icare de Carie (roi)'-'ICARE DE CARIE']))]) :-
+% § 9 (qui fixe la lecture du § 7, source (2)) : « seuls les mots clés en/fr « Nom (X) » d'une notation d'individu dont
+% le rôle X est un titre de saint (A3) entrent au lexique » ; « (King) », « (roi) » ne sont pas des titres de saint : la
+% clé n'entre PAS. Les deux mots clés existent tels quels dans la ressource sur des notations de 95B(THEONOE).
+% Ancien attendu (§ 7 lu « titre de saint OU rôle de personne »), retiré par le § 9, gardé pour mémoire :
+%   assertion(Ks == [K]), avec K = 'ICARUS OF CARIA' (en) et 'ICARE DE CARIE' (fr).
+test(role_de_personne_hors_titre_de_saint, [forall(member(L-Mc, [en-'Icarus of Caria (King)',
+                                                                fr-'Icare de Carie (roi)']))]) :-
+    lexique_du_monde([[n('95B(THEONOE)'), mot_cle('95B(THEONOE)', L, Mc)]], Ks), assertion(Ks == []).
+
+test(meme_nom_avec_titre_de_saint_entre,             % § 9, positif en regard : c'est bien le rôle qui exclut
+     [forall(member(L-Mc-K, [en-'Icarus of Caria (St.)'-'ICARUS OF CARIA',
+                             fr-'Icare de Carie (St)'-'ICARE DE CARIE']))]) :-
     lexique_du_monde([[n('95B(THEONOE)'), mot_cle('95B(THEONOE)', L, Mc)]], Ks), assertion(Ks == [K]).
+
+% § 9, troisième clé citée, rôle « la » : seul le nom entre parenthèses de la notation (source (1)) entre
+test(role_article_hors_titre_de_saint) :-
+    lexique_du_monde([[n('82AA(LADY OF VERGI)'),
+                       mot_cle('82AA(LADY OF VERGI)', fr, 'Chastelaine de Vergi (la)')]], Ks),
+    assertion(Ks == ['LADY OF VERGI']).
 
 test(exclusion_des_mots_cles_d_autres_notations,
      [forall(member(K, ['FILS DE NOE', 'NEF DES FOUS', 'SONGE D\'UNE NUIT D\'ETE', 'GUY DE LA NEF', 'MARC DE VILLE',
@@ -743,7 +756,7 @@ tirer_mc(N, Genre, mot_cle(N, L, Mc), A) :-
     tirer_nom(Nom, Part),
     random_member(L, [en, fr, fr, en, de, nl]),
     random_member(R-Saint, ['St'-oui, 'St.'-oui, 'Ste'-oui, 'Sts'-oui, 'Saint'-oui, 'Sainte'-oui, 'order'-non, 'la'-non,
-                            'les'-non, 'le'-non, aucun-non]),
+                            'les'-non, 'le'-non, 'King'-non, 'roi'-non, aucun-non]),        % § 9 : titres de saint seuls
     (   R == aucun -> Mc = Nom ; format(atom(Mc), "~w (~w)", [Nom, R]) ),
     (   Genre == personne, Part == oui, Saint == oui, memberchk(L, [en, fr]) -> normaliser_nom(Nom, K), A = [K] ; A = [] ).
 
