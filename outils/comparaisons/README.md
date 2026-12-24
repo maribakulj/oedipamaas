@@ -198,11 +198,24 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
     d'inclusion π (comparaison exacte en fractions), `null` sans code décidé. `statut_niveaux` vaut `"decisionnel"` si la
     ligne est de la vue déclarée et `probabilites_egales` vrai, `"indicatif"` sinon, `null` sans code décidé et pour la
     ligne `globale`.
-  - **Cellule contrôlée** : famille × vue déclarée × langue. Des π différents dans une de ces cellules (indécidables
-    compris) contredisent la déclaration : `Erreur`, sans repli. Rien d'autre n'est contrôlé : des π différents d'une
-    famille à l'autre, d'une langue à l'autre, ou entre la vue déclarée et une autre vue sont admis.
+  - **Un échantillon tiré dans une seule vue** : la déclaration est réservée à un échantillon de qualification tiré
+    dans la seule vue nommée, un seul tirage. Tout code du pool (toutes familles, y compris celles exclues par
+    `--famille`, toutes langues, indécidables compris) doit appartenir à cette vue : son système figure dans les rangs du code (ceux de l'univers choisi) avec un rang ≤ seuil s'il y en a un ;
+    pour `O-c`, `o_c` vrai et O présent. Sinon `Erreur` (« code hors de la vue déclarée »), sans repli. **Conséquence
+    assumée** : un pool qui réunit des tirages de plusieurs vues ne peut pas être déclaré.
+  - **Cellules contrôlées**, réunion de deux ensembles : (1) chaque famille demandée en sortie (`--famille`, quel que
+    soit son niveau : `25`, `2`, `31`, `25F`… ; sans l'option, les familles N3 du pool) × langue ; (2) chaque famille
+    N3 du pool × langue, qu'elle soit sortie ou non. Des π différents entre les codes d'une cellule (indécidables
+    compris) contredisent aussi la déclaration : `Erreur`, sans repli. Un code sans famille N3 est contrôlé par (1) dès
+    qu'une famille demandée le contient. Des π différents sont admis entre langues, et entre familles qu'aucune famille
+    demandée ne réunit. **Limite** (identique à main) : sans `--famille`, ou hors de toute famille demandée, un code
+    sans famille N3 n'entre dans aucune ligne et son π n'est pas contrôlé ; il reste soumis au contrôle d'appartenance
+    à la vue déclarée, et n'ouvre aucun statut `"decisionnel"`.
+  - **Option non répétable** : `--plan-probabilites-egales` donnée deux fois, même avec la même vue, est une erreur.
   - Seul un statut `"decisionnel"` permet une décision de qualification ; les niveaux sont émis tels quels dans les deux
-    cas. La déclaration elle-même (vue tirée et un code par texte compris) n'est pas vérifiée au-delà des π.
+    cas. Ces contrôles sont nécessaires, pas suffisants : la déclaration elle-même (vue tirée et un
+    code par texte compris) n'est pas vérifiée au-delà ; un échantillon tiré dans une autre vue, dont tous les codes
+    appartiennent à la vue nommée, est admis.
 - **Probabilités d'inclusion** : π doit être un nombre fini, non booléen, avec 0 < π ≤ 1 ; sinon `Erreur`.
 - **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées. Avec moins de deux
   répliques définies, pas de percentiles (la borne de décision reste calculée).

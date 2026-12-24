@@ -418,6 +418,16 @@ def test_ligne_de_commande_champs_ajoutes(tmp_path):
                                  str(sortie), "--repliques", "1"]) == 1
 
 
+@pytest.mark.parametrize("vues", [("L0", "L1a"), ("L1a", "L0"), ("L0", "L0")])
+def test_ligne_de_commande_declaration_repetee_refusee(tmp_path, capsys, vues):
+    """§ 7.3 : « La déclaration nomme la vue tirée » : une option répétée est refusée, aucune valeur n'est retenue."""
+    sortie = tmp_path / "res.json"
+    options = [o for v in vues for o in ("--plan-probabilites-egales", v)]
+    assert estimation_pool.main(["--dossier", str(tmp_path), "--sortie", str(sortie)] + options) == 1
+    assert "répétée" in capsys.readouterr().err
+    assert not sortie.exists()
+
+
 # ------------------------------------------------------------------ monotonie de la borne de décision (§ 7.3)
 def par_blocs(comptes_de_faux, codes_par_texte):
     """Un bloc de `codes_par_texte` codes par texte, dont les `comptes_de_faux[t]` premiers sont faux."""
@@ -657,9 +667,12 @@ def vues_melees():
 
 @pytest.mark.parametrize("vue", ["L0", "L0@10", "O", "O@10", "O-c"])
 def test_seules_les_lignes_de_la_vue_declaree_sont_decisionnelles(vue):
-    """§ 7.3 : la déclaration nomme la vue tirée (système et seuil) ; les autres vues restent indicatives, et leurs pi
-    inégaux (L1a) ne la contredisent pas."""
-    res = estimation_pool.intervalles(*vues_melees(), seuils=[10, 50], repliques=2, plan_probabilites_egales=vue)
+    """§ 7.3 : la déclaration nomme la vue tirée (système et seuil) ; les autres vues restent indicatives. Le code de
+    L1a seul, hors de la vue déclarée, la fait refuser ; sans lui, elle est admise."""
+    couples, textes = vues_melees()
+    with pytest.raises(pool.Erreur, match="code hors de la vue déclarée"):
+        estimation_pool.intervalles(couples, textes, seuils=[10, 50], repliques=2, plan_probabilites_egales=vue)
+    res = estimation_pool.intervalles(couples[:-1], textes, seuils=[10, 50], repliques=2, plan_probabilites_egales=vue)
     assert res["methode"]["plan_probabilites_egales"] == vue
     for x in res["lignes"]:
         nom = x["systeme"] if x["seuil"] is None else "%s@%d" % (x["systeme"], x["seuil"])
@@ -667,8 +680,66 @@ def test_seules_les_lignes_de_la_vue_declaree_sont_decisionnelles(vue):
             assert x["statut_niveaux"] is None, nom
         else:
             assert x["statut_niveaux"] == ("decisionnel" if nom == vue else "indicatif"), nom
-    assert ligne(res, systeme="L1a")["probabilites_egales"] is False
     assert ligne(res, systeme="L1a", seuil=10)["statut_niveaux"] is None               # aucun code au rang <= 10
+
+
+def tire_sur_l0():
+    """Contre-exemple r1 de la revue de la PR 105 : 100 codes justes de L0 et L1a, 100 codes faux de L0 seul, tirés sur
+    L0 à pi = 1/2."""
+    textes = [texte(i) for i in range(200)]
+    couples = [couple(i, "25F1", JUSTE if i < 100 else FAUX, "1/2") for i in range(200)]
+    for c in couples[:100]:
+        c["rangs"] = c["rangs_u_k"] = {"L0": 1, "L1a": 1}
+    return couples, textes
+
+
+def test_declaration_d_une_vue_non_tiree_refusee():
+    """§ 7.3 : tout code tiré de la cellule appartient à la vue déclarée."""
+    with pytest.raises(pool.Erreur, match="code hors de la vue déclarée : famille 25F, vue L1a, langue fr, 100 "):
+        estimation_pool.intervalles(*tire_sur_l0(), repliques=2, plan_probabilites_egales="L1a")
+    res = estimation_pool.intervalles(*tire_sur_l0(), repliques=2, plan_probabilites_egales="L0")
+    assert ligne(res)["statut_niveaux"] == "decisionnel"
+    assert ligne(res, systeme="L1a")["statut_niveaux"] == "indicatif"
+
+
+@pytest.mark.parametrize("vue,change", [
+    ("L0", {"rangs": {"L1a": 1}}),                     # système absent
+    ("L0@10", {"rangs": {"L0": 11}}),                  # rang au-delà du seuil
+    ("O-c", {"rangs": {"O": 1}, "o_c": False}),        # o_c faux
+    ("O-c", {"rangs": {"L0": 1}, "o_c": True}),        # O absent
+], ids=["systeme", "rang", "o_c", "sans_O"])
+@pytest.mark.parametrize("verdict", [JUSTE, ("indecidable", None)], ids=["juste", "indecidable"])
+def test_un_code_hors_de_la_vue_suffit(vue, change, verdict):
+    """§ 7.3 : un seul code hors de la vue, même indécidable, fait refuser la déclaration."""
+    couples, textes = independants(5, 0)
+    for c in couples:
+        c["rangs"] = c["rangs_u_k"] = {"L0": 10, "O": 1}
+        c["o_c"] = True
+    autre = dict(couple(0, "25F2", verdict, o_c=True), **change)
+    autre["rangs_u_k"] = autre["rangs"]
+    res = estimation_pool.intervalles(couples, textes, seuils=[10], repliques=2, plan_probabilites_egales=vue)
+    assert [x["statut_niveaux"] for x in res["lignes"] if x["langue"] == "fr"].count("decisionnel") == 1
+    with pytest.raises(pool.Erreur, match="code hors de la vue déclarée"):
+        estimation_pool.intervalles(couples + [autre], textes, seuils=[10], repliques=2, plan_probabilites_egales=vue)
+
+
+def test_code_hors_de_la_vue_dans_une_famille_non_demandee():
+    """§ 7.3 : tout code du pool appartient à la vue déclarée, même dans une famille absente de `familles`."""
+    couples, textes = independants(5, 0)
+    autre = couple(0, "11H1", JUSTE, systeme="L1a")
+    with pytest.raises(pool.Erreur, match="code hors de la vue déclarée : famille 11H, "):
+        estimation_pool.intervalles(couples + [autre], textes, familles=["25F"], repliques=2,
+                                    plan_probabilites_egales="L0")
+
+
+def test_appartenance_dans_l_univers_choisi():
+    """§ 7.3 : la vue est celle de l'univers des lignes (rangs de U-K pour u_k)."""
+    couples, textes = independants(3, 0)
+    couples[0]["rangs_u_k"] = {}
+    res = estimation_pool.intervalles(couples, textes, repliques=2, plan_probabilites_egales="L0")
+    assert ligne(res)["statut_niveaux"] == "decisionnel"
+    with pytest.raises(pool.Erreur, match="code hors de la vue déclarée"):
+        estimation_pool.intervalles(couples, textes, "u_k", repliques=2, plan_probabilites_egales="L0")
 
 
 @pytest.mark.parametrize("vue", ["L1a", "L1a@50"])
@@ -676,6 +747,45 @@ def test_vue_declaree_contredite(vue):
     """§ 7.3 : des pi différents dans la cellule famille × langue de la vue déclarée."""
     with pytest.raises(pool.Erreur, match="contredit"):
         estimation_pool.intervalles(*vues_melees(), seuils=[10, 50], repliques=2, plan_probabilites_egales=vue)
+
+
+@pytest.mark.parametrize("demandee,justes,autre", [
+    ("25", "25F1", "25G1"),                            # famille plus large que N3
+    ("2", "25F1", "25G1"),                             # niveau N1
+    ("31", "31A1", "31<n>"),                           # code sans famille N3
+], ids=["25", "2", "31_sans_N3"])
+def test_famille_demandee_a_probabilites_inegales_refusee(demandee, justes, autre):
+    """§ 7.3 : même probabilité dans chaque famille demandée × langue (contre-exemples B1 de la revue de la PR 106 :
+    200 codes justes à pi = 1 et un indécidable à pi = 1/200 d'une autre famille N3, ou sans N3)."""
+    couples, textes = independants(200, 0, justes)
+    lourd = couple(0, autre, ("indecidable", None), "1/200")
+    with pytest.raises(pool.Erreur, match="contredit : famille %s, vue L0, langue fr, 2 .*de 1/200 à 1" % demandee):
+        estimation_pool.intervalles(couples + [lourd], textes, familles=[demandee], repliques=2,
+                                    plan_probabilites_egales="L0")
+    egal = dict(lourd, pi=Fraction(1))                 # témoin : à pi égal, la déclaration est admise
+    res = estimation_pool.intervalles(couples + [egal], textes, familles=[demandee], repliques=2,
+                                      plan_probabilites_egales="L0")
+    assert ligne(res, famille=demandee)["statut_niveaux"] == "decisionnel"
+    sans_declaration = estimation_pool.intervalles(couples + [lourd], textes, familles=[demandee], repliques=2)
+    assert ligne(sans_declaration, famille=demandee)["statut_niveaux"] == "indicatif"
+
+
+def test_famille_n3_controlee_meme_si_non_demandee():
+    """§ 7.3 : chaque famille N3 du pool × langue est contrôlée, sortie ou non."""
+    couples, textes = independants(5, 0)
+    autres = couples + [couple(0, "11H1", JUSTE), couple(1, "11H2", JUSTE, "1/2")]
+    with pytest.raises(pool.Erreur, match="contredit : famille 11H, "):
+        estimation_pool.intervalles(autres, textes, familles=["25F"], repliques=2, plan_probabilites_egales="L0")
+
+
+def test_famille_demandee_probabilites_differentes_entre_langues_admises():
+    """§ 7.3 : le contrôle est par famille demandée × langue ; les langues peuvent avoir chacune leur pi."""
+    couples, textes = independants(5, 0)
+    textes += [texte(i, "en") for i in range(5)]
+    couples += [couple(i, "25G1", JUSTE, "1/2", langue="en") for i in range(5)]
+    res = estimation_pool.intervalles(couples, textes, familles=["25"], repliques=2, plan_probabilites_egales="L0")
+    for langue in ("fr", "en"):
+        assert ligne(res, famille="25", langue=langue)["statut_niveaux"] == "decisionnel"
 
 
 @pytest.mark.parametrize("vue", ["L2", "l0", "", "L0@", "L0@20", "L0@010", "L0@10@10", "@10", "O-c@10", "L0 "])

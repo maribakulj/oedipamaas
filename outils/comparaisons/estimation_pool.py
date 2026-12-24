@@ -420,6 +420,49 @@ def _vue_declaree(vue, selections):
     return des_lignes[vue]
 
 
+def _dans_la_vue(c, champ, systeme, seuil):
+    """Appartenance d'un couple à la vue (système, seuil) de l'univers `champ` ; O-c : BANC § 2.1, un point."""
+    if systeme == "O-c":
+        return bool(c["o_c"]) and "O" in c[champ]
+    return systeme in c[champ] and (seuil is None or c[champ][systeme] <= seuil)
+
+
+def _controler_plan_declare(couples, champ, declaree, vue, familles):
+    """BANC § 7.3, conditions nécessaires (non suffisantes) d'un plan déclaré, sur le pool entier : l'échantillon de
+    qualification est un seul tirage dans la vue, quelles que soient les familles demandées en sortie. Le tirage précède
+    le jugement : les indécidables comptent. `couples` : [(clé du texte, couple)] ; `familles` : les préfixes des lignes
+    de la sortie. Pas de repli : `Erreur`."""
+    cellules = {}                                    # (famille N3 ou None, langue) -> codes tirés
+    for _, c in couples:
+        cellules.setdefault((famille_n3(c["notation"]), c["langue"]), []).append(c)
+    ordonnees = sorted(cellules.items(), key=lambda x: (x[0][0] is None, x[0][0] or "", x[0][1]))
+    # BANC § 7.3 : « Sous une déclaration, tout code du pool, toutes familles et toutes langues, indécidables compris,
+    # appartient à la vue nommée ; sinon la déclaration est refusée. »
+    for (famille, langue), codes in ordonnees:
+        hors = sum(not _dans_la_vue(c, champ, *declaree) for c in codes)
+        if hors:
+            raise Erreur("plan à probabilités égales : code hors de la vue déclarée : famille %s, vue %s, langue %s, "
+                         "%d code(s) tiré(s) sur %d hors de la vue (la déclaration est réservée à un échantillon tiré "
+                         "dans cette seule vue)" % (famille or "sans N3", vue, langue, hors, len(codes)))
+    # BANC § 7.3 : « Une décision de qualification n'est donc prise que sur un échantillon à probabilités égales » ;
+    # « les codes tirés ont la même probabilité d'inclusion dans chaque famille demandée en sortie et chaque langue, et
+    # dans chaque famille N3 du pool et chaque langue, sortie ou non ». Des pi différents entre des cellules qu'aucune de
+    # ces deux familles de cellules ne réunit sont admis.
+    a_controler = [(cle, codes) for cle, codes in ordonnees if cle[0] is not None]     # famille N3 × langue, tout le pool
+    for famille in familles:                                                          # famille demandée × langue
+        par_langue = {}
+        for _, c in couples:
+            if c["notation"].startswith(famille):                 # y compris les codes sans famille N3
+                par_langue.setdefault(c["langue"], []).append(c)
+        a_controler.extend(((famille, langue), codes) for langue, codes in sorted(par_langue.items()))
+    for (famille, langue), codes in a_controler:
+        distinctes = sorted({c["pi"] for c in codes})
+        if len(distinctes) > 1:
+            raise Erreur("plan à probabilités égales déclaré mais contredit : famille %s, vue %s, langue %s, "
+                         "%d probabilités d'inclusion différentes (de %s à %s)"
+                         % (famille, vue, langue, len(distinctes), distinctes[0], distinctes[-1]))
+
+
 def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=None, familles=None,
                 repliques=REPLIQUES, graine=GRAINE, plan_probabilites_egales=None):
     """Intervalles selon le plan (BANC § 7.3). Arguments comme `estimer` ; chaque texte et chaque couple porte en plus
@@ -430,8 +473,12 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
     `plan_probabilites_egales` (§ 7.3) : None, ou la vue (« SYSTEME » ou « SYSTEME@SEUIL ») que l'on déclare tirée à
     probabilités égales, un code par texte, par une procédure qui le garantit. Seules les lignes de cette vue peuvent
     être « decisionnel » : sans déclaration aucune, car des pi tirés égaux ne prouvent pas un plan à probabilités égales
-    (nécessaire, pas suffisant). Des pi différents dans une cellule famille × langue de la vue déclarée la
-    contredisent : `Erreur`."""
+    (nécessaire, pas suffisant). La déclaration est réservée à un échantillon de qualification, un seul tirage dans
+    cette vue : sous elle, tout code du pool (toutes familles, y compris hors de `familles`, toutes langues,
+    indécidables compris) doit appartenir à la vue (système présent dans les rangs de `univers`, rang <= seuil ; O-c :
+    `o_c` vrai et O présent), sinon `Erreur` ; un pool qui réunit des tirages de plusieurs vues ne peut donc pas être
+    déclaré. Des pi différents la contredisent aussi (`Erreur`), dans une cellule famille demandée (celle des lignes,
+    quel que soit son niveau) × langue ou famille N3 × langue du pool."""
     champ = UNIVERS[univers]
     if familles is not None and not all(familles):
         raise Erreur("préfixe de famille vide")
@@ -462,25 +509,21 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
             memo[cle] = _colonne(valeurs, colonnes, repliques)
         return memo[cle]
 
+    if declaree is not None:
+        _controler_plan_declare(couples, champ, declaree, plan_probabilites_egales, familles)
     lignes = []
     for famille in familles:
         de_la_famille = [(k, c) for k, c in couples if c["notation"].startswith(famille)]
         for systeme, seuil in selections:
-            if systeme == "O-c":                       # BANC § 2.1 : la vue O-c, un point
-                dans = [(k, c) for k, c in de_la_famille if c["o_c"] and "O" in c[champ]]
-            else:
-                dans = [(k, c) for k, c in de_la_famille
-                        if systeme in c[champ] and (seuil is None or c[champ][systeme] <= seuil)]
+            dans = [(k, c) for k, c in de_la_famille if _dans_la_vue(c, champ, systeme, seuil)]
             for langue, poids, _, _, absentes in vues:
                 # poids exacts par texte : [justes stricts, justes larges, justes ou faux] (BANC § 3.2, § 4.1)
                 sommes, comptes, indecidables = {}, [0, 0, 0], 0
                 probabilites = set()                   # pi distincts des codes décidés de la cellule (§ 7.3)
-                tires = set()                          # pi distincts de tous les codes tirés de la cellule
                 if not absentes:                       # pas de valeur globale partielle (README)
                     for k, c in dans:
                         if c["langue"] not in poids:
                             continue
-                        tires.add(c["pi"])
                         if c["reponse"] == "indecidable":
                             indecidables += 1
                             continue
@@ -492,19 +535,6 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
                         for i, part in enumerate(parts):
                             somme[i] += w * part
                             comptes[i] += part
-                # BANC § 7.3 : « Une décision de qualification n'est donc prise que sur un échantillon à probabilités
-                # égales » ; « La déclaration nomme la vue tirée ; les autres vues restent indicatives sur cet
-                # échantillon ». Elle vaut cellule par cellule (une famille, la vue déclarée, une langue) ; le tirage
-                # précède le jugement, donc les indécidables comptent ; des pi différents d'une cellule à l'autre, ou
-                # dans une autre vue, sont admis. Une déclaration contredite n'a pas de repli. « globale » mêle les
-                # langues et n'a pas de niveau.
-                de_la_vue_declaree = (systeme, seuil) == declaree
-                if de_la_vue_declaree and langue != "globale" and len(tires) > 1:
-                    distinctes = sorted(tires)
-                    raise Erreur("plan à probabilités égales déclaré mais contredit : famille %s, vue %s, langue %s, "
-                                 "%d probabilités d'inclusion différentes (de %s à %s)"
-                                 % (famille, plan_probabilites_egales, langue, len(distinctes), distinctes[0],
-                                    distinctes[-1]))
                 par_grandeur = [{k: v[i] for k, v in sommes.items()} for i in range(3)]
                 totaux = [sum(d.values(), Fraction(0)) for d in par_grandeur]
                 den = colonne(par_grandeur[2])
@@ -526,6 +556,7 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
                 # égales ; ailleurs, les niveaux sont » émis avec le statut « indicatif ». L'échantillon, c'est le plan
                 # déclaré ; l'égalité exacte (Fraction) des pi tirés est nécessaire, pas suffisante. Les niveaux
                 # eux-mêmes ne changent pas. « globale » n'a jamais de niveau (§ 7.2), donc pas de statut.
+                de_la_vue_declaree = (systeme, seuil) == declaree
                 ligne["probabilites_egales"] = len(probabilites) == 1 if probabilites else None
                 ligne["statut_niveaux"] = (None if not probabilites or langue == "globale"
                                            else "decisionnel"
@@ -558,19 +589,23 @@ def main(argv=None):
                    help="préfixe Iconclass d'une famille, répétable (défaut : les familles N3 du pool)")
     p.add_argument("--repliques", type=int, default=REPLIQUES, help="répliques du bootstrap par texte")
     p.add_argument("--graine", type=int, default=GRAINE, help="graine publique du bootstrap")
-    p.add_argument("--plan-probabilites-egales", metavar="VUE",
+    p.add_argument("--plan-probabilites-egales", metavar="VUE", action="append",
                    help="déclare que la VUE (SYSTEME ou SYSTEME@SEUIL) a été tirée à probabilités égales, un code par "
                         "texte, par une procédure qui le garantit ; les autres vues, et tout sans cette option, sont "
-                        "indicatives (protocole § 7.3)")
+                        "indicatives ; tout code du pool doit appartenir à la VUE ; option non répétable (protocole § 7.3)")
     a = p.parse_args(argv)
     chemin_pool, chemin_rapport = (os.path.join(a.dossier, n) for n in ("pool.jsonl", "rapport_pool.json"))
     try:
+        declarations = a.plan_probabilites_egales or [None]
+        if len(declarations) > 1:     # BANC § 7.3 : « La déclaration nomme la vue tirée » : une seule, aucune écartée
+            raise Erreur("--plan-probabilites-egales répétée (%s) : une seule vue peut être déclarée"
+                         % ", ".join(map(repr, declarations)))
         couples = joindre(list(lire_jsonl(chemin_pool)), lire_jugements(a.jugements))
         rapport = lire_json(chemin_rapport)
         seuils = [int(x) for x in a.seuils.split(",")] if a.seuils else None
         lignes = estimer(couples, rapport["textes_retenus"], a.univers, seuils, rapport["ensemble_commun"])
         selon_le_plan = intervalles(couples, rapport["textes_retenus"], a.univers, seuils, rapport["ensemble_commun"],
-                                    a.famille, a.repliques, a.graine, a.plan_probabilites_egales)
+                                    a.famille, a.repliques, a.graine, declarations[0])
     except Erreur as e:
         print("erreur : %s" % e, file=sys.stderr)
         return 1
