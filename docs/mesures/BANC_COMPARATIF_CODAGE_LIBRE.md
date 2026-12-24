@@ -517,7 +517,9 @@ plan qui décide**, pas le compte d'erreurs.
   qualification n'est donc prise que sur un échantillon à probabilités égales ; ailleurs, les niveaux sont émis avec le
   statut « indicatif ». Sans déclaration du plan, tous les niveaux sont indicatifs : l'égalité observée des probabilités
   d'inclusion est nécessaire, pas suffisante. La déclaration nomme la vue tirée ; les autres vues restent indicatives
-  sur cet échantillon.
+  sur cet échantillon. Sous une déclaration, tout code du pool, toutes familles et toutes langues, indécidables
+  compris, appartient à la vue nommée ; sinon la déclaration est refusée. De même, pour chaque famille N3 du pool et
+  chaque langue, sortie ou non, les codes tirés ont la même probabilité d'inclusion ; sinon la déclaration est refusée.
 - R2, R3 et R4 se calculent de la même façon (par texte pour R3, qui compte des textes).
 
 ### 7.4 Ce qui est publié, et sous quelle étiquette
