@@ -7,6 +7,8 @@
     chargé, la table des sortes, la configuration et les fichiers de la base lus). Les comptes vont aussi sur la sortie d'erreur.
     Écrit aussi BASE/typage_parentheses.pl : les analyses (UDPipe 1) des textes de parenthèses des libellés lus, que
     libelles_lus n'analyse pas ; parenthese(Notation, Langue, Rang, Marque, Texte, Phrases), les ancres mR_K_S_I des points.
+    Ce fichier entre dans l'empreinte de la ressource (§ 4.7) : version_typage (parentheses-H) et, parmi les entrées, dans
+    typage_libelles.code.empreinte : modifié, il périme la ressource.
     --config       la configuration (défaut : oedipamaas/typage/config_defaut.pl)
     --attestation  provenance_lexicale.pl de outils/k/attester_accord.pl (étape 3) : les liens français validés indépendamment
                    sont cités atteste(Regle, Temoins). Sans l'option (le défaut), aucun lien français n'est attesté.
@@ -62,17 +64,35 @@ main(Argv) :-
     append([[TableF, ConfigF], AttFs, Analyseur], Lus),
     extras(Racine, Lus, Extras),
     empreintes(Base, Racine, TableF, Extras, Empreintes),
-    calculer_typage(Config, Empreintes, Ressource, Stats),
+    calculer_typage(Config, Empreintes, Ressource0, Stats),
     directory_file_path(Base, 'typage_parentheses.pl', SortieP),
     ecrire_parentheses(SortieP, Stats),
+    sha256_fichier(SortieP, HP),
+    avec_empreinte(parentheses-HP, Ressource0, Ressource),
     directory_file_path(Base, 'typage_libelles.pl', Sortie),
     ecrire_ressource(Sortie, Ressource),
     directory_file_path(Base, 'typage_libelles.rapport.txt', Rapport),
     ecrire_rapport(Rapport, Base, ConfigF, AttF, Config, Ressource, Stats),
-    ecrire_empreinte_du_programme(Base, typage_libelles, Extras, []),
+    ecrire_empreinte_de_la_ressource(Base, Racine, Extras, ['typage_parentheses.pl'-HP]),
     get_time(T1), Dt is T1 - T0,
     format(user_error, "typage_libelles : écrit en ~1f s : ~w (rapport : ~w)~n", [Dt, Sortie, Rapport]),
     setup_call_cleanup(open(Rapport, read, S, [encoding(utf8)]), copier_resume(S), close(S)).
+
+avec_empreinte(E, ressource(v(V, empreintes(Es0), B), Ps, Di, Ex, Ds, Ms, As, Ts, Prs, Cs, Sus),
+               ressource(v(V, empreintes(Es), B), Ps, Di, Ex, Ds, Ms, As, Ts, Prs, Cs, Sus)) :-
+    append(Es0, [E], Es).
+
+% comme ecrire_empreinte_du_programme/4, avec en plus les fichiers de la base que la commande écrit et dont la ressource dépend
+% (ils ne sont pas chargés : source_file/1 ne les voit pas)
+ecrire_empreinte_de_la_ressource(Base, Racine, Extras, Autres) :-
+    fichiers_du_code(Racine, Extras, Fichiers),
+    entrees_de_base(Base, Entrees0),
+    exclude({Autres}/[N-_]>>( N == 'typage_libelles.pl' ; memberchk(N-_, Autres) ), Entrees0, Entrees1),
+    append(Entrees1, Autres, Entrees2), sort(Entrees2, Entrees),
+    ecrire_empreinte_produit(Base, typage_libelles, Racine, Fichiers, Entrees, []),
+    length(Fichiers, NF), length(Entrees, NE),
+    directory_file_path(Base, 'typage_libelles.pl', Src), sha256_fichier(Src, Sha),
+    format(user_error, "empreinte du code de typage_libelles : ~d fichiers, ~d entrées de la base ; produit ~w~n", [NF, NE, Sha]).
 
 % le binaire et les modèles d'UDPipe 1 (analyse des parenthèses), pour l'empreinte ; leur absence arrête la commande
 fichiers_de_l_analyseur([B|Modeles]) :-

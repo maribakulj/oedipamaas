@@ -488,7 +488,7 @@ par chargement contrôlé, comme `definitions_index.pl`. Faits (termes clos, éc
 :- module(typage_libelles, [version_typage/1, point/6, domaine_initial/3, exclusion/4, domaine/3,
                             meme_point/3, appariement/4, temoin/2, premisse/2, contradiction/3, suspension/3]).
 version_typage(v(Version, empreintes(Entrees), borne_cas(B))).
-    % Entrees : [iconclass-H, wordnet-H, k-H, sortes-H, definitions_index-H, code-H]
+    % Entrees : [iconclass-H, wordnet-H, k-H, sortes-H, definitions_index-H, code-H, parentheses-H]
 point(P, N, L, Ancre, Cat, Mot).          % P = p(N, L, Ancre), canonique ; formes d'ancre ci-dessous (§ 4.7)
 domaine_initial(P, Valeurs, Inventaire).  % Valeurs triées ; bot si ouvert ; Inventaire = clos(Fondement) | ouvert
 exclusion(P, V, Contrainte, Premisses).   % Contrainte = cat | trad(P2) | cls(P2) | ac(Comp, Supports)
@@ -511,8 +511,9 @@ suspension(P, cls(Q), Verbes).            % axiome suspendu (§ 4.6) pour la con
 - **Suspensions.** Une contrainte suspendue n'est pas posée au filtrage ; elle est consignée par `suspension/3`, un fait
   par point de la contrainte. Le verbe est un mot étiqueté `VERB` par l'analyse, dans le libellé de la langue du point ou
   dans ses parenthèses (§ 4.7). Une suspension par référent (§ 4.7) est consignée avec les verbes de l'autre langue : la
-  `Langue` d'un `verbe_de_changement/4` peut donc différer de celle du point. Sans axiome, les contraintes `cls` ne sont
-  pas posées ; les suspensions restent consignées.
+  `Langue` d'un `verbe_de_changement/4` peut donc différer de celle du point. Quand la langue du partenaire ne pose pas la
+  contrainte (en-tête français non hérité), la suspension y est consignée avec la contrainte vue par les partenaires. Sans
+  axiome, les contraintes `cls` ne sont pas posées ; les suspensions restent consignées.
 - **Écriture.** `ecrire_ressource/2` reçoit `ressource/11`, la liste des suspensions en dernier. La version de la
   ressource est 3.
 - **Ancres (§ 4.7).** `p_S_I` : phrase `S`, mot `I` de la partie 1 ; `rR_S_I` : de la partie `R`, `R ≥ 2` ;
@@ -521,7 +522,9 @@ suspension(P, cls(Q), Verbes).            % axiome suspendu (§ 4.6) pour la con
   `parenthese(N, L, R, K, Texte, Phrases)` : les analyses, par UDPipe 1 sans syntaxe (catégories et lemmes), des textes
   des marques `facultatif`, `exclusion`, `exemple`, `alternative`, `qualificatif`, `type`, `variante` et `nom`, que
   `libelles_lus` n'analyse pas. Les marques sans texte sont comptées au rapport. La commande exige donc UDPipe ; son
-  binaire et ses modèles entrent dans l'empreinte.
+  binaire et ses modèles entrent dans l'empreinte. Le fichier `typage_parentheses.pl` lui-même y entre aussi (§ 4.7) :
+  `parentheses-H` dans `version_typage`, et parmi les entrées de `typage_libelles.code.empreinte` ; modifié, il périme la
+  ressource.
 - **Liens cités par C-trad (§ 4.7).** Une exclusion `trad` cite `appariement(N, U, V)` et, pour chaque arête utilisée,
   les faits `sens(Langue, Mot, Synset)` des deux côtés, pour **tous** les synsets communs aux deux mots. Ce terme à trois
   arguments est distinct de `sens/4` (le synset porte sa catégorie). Son fondement, dans `premisse/2`, est : celui de K
