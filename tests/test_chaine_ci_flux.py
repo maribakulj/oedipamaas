@@ -266,7 +266,7 @@ def test_b_la_sortie_ne_differe_de_sa_projection_que_par_la_liste_fermee(lots, n
         vues |= diff
         # D0 (A2, A1-3) : ces lots n'ont aucun titre ; declarations et figure n'y paraissent pas (leur apparition sur un document sans titre est un échec)
         assert "declarations" not in o and "figure" not in o, o["document"]
-        assert (o["protocole"], q["protocole"]) == ("1.5", "1.2")      # D0-b : la commande écrit la 1.5
+        assert (o["protocole"], q["protocole"]) == ("1.6", "1.2")      # étape 0 de la V1 : la commande écrit la 1.6
         assert o["qualification"] == q["qualification"] + " " + proj.PHRASE_QUALIFICATION_1_3
         assert "complet_diagnostic" not in q and "interruption_diagnostique" not in q
         assert q["complet"] == o["complet"]                              # couplé = décisionnel quand rien n'est interrompu
@@ -372,7 +372,7 @@ def test_b_projection_negatif_toute_cle_ou_valeur_inattendue_leve_une_erreur():
     casse(lambda m: m.pop("complet_diagnostic"))
     casse(lambda m: m.pop("interruption_diagnostique"))
     casse(lambda m: m.update(protocole="1.2"))
-    casse(lambda m: m.update(protocole="1.6"))      # D0-b : la 1.5 est projetable ; la 1.6 est inconnue
+    casse(lambda m: m.update(protocole="1.7"))      # étape 0 de la V1 : la 1.6 est projetable ; la 1.7 est inconnue
     casse(lambda m: m.update(qualification=m["qualification"].replace(proj.PHRASE_QUALIFICATION_1_3, "")))                 # phrase absente
     casse(lambda m: m.update(qualification=m["qualification"] + " " + proj.PHRASE_QUALIFICATION_1_3))                      # phrase deux fois
     casse(lambda m: m.update(qualification=m["qualification"] + " fin"))                                                     # pas en fin de chaîne
@@ -843,7 +843,7 @@ def test_e_lot_vide_un_fichier_vide_des_comptes_a_zero_et_le_code_0(base, tmp_pa
     assert (m["documents"], m["erreurs"], m["incomplets"], m["lignes_vides"], m["codes"]) == (0, 0, 0, 0, {})
     assert all(m["couts_ms"][ph] is None for ph in PHASES)               # aucune valeur mesurée : pas d'agrégat (null, que le validateur accepte)
     assert (recap["documents"], recap["erreurs"], recap["incomplets"]) == (0, 0, 0)
-    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.5"
+    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.6"
 
 
 def test_e_lot_de_lignes_blanches_aucune_ligne_de_sortie_et_les_lignes_vides_comptees(base, tmp_path):

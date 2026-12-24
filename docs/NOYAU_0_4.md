@@ -774,6 +774,8 @@ manifeste, `incomplets_diagnostiques`. L'annexe `annexe(Complet, Necessaire)` de
 calcul complet, `aucune`, `mal_formee` ou `interrompue(S)` ; les statuts et la vérification des suffisantes sont calculés avant le lot des
 nécessaires. Voir `docs/INTEGRATION_NOYAU.md`, § 3, « Protocole 1.3 : complétude décisionnelle et diagnostique (F-27) ».
 
+Version 1.6 (étape 0 de la V1, 24/12) : sans champ ajouté, `appui_lexical_direct` exige une requête `compilee` ; voir `docs/USAGES_SORTIE.md`, § 4.
+
 ## 8. Les tranches
 
 **Tranche 1** (langue, `fondement/2`, exhaustivité ; `sens`, `sous`, `inclus`).

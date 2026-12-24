@@ -9,13 +9,13 @@
     INTERFACES employées (fixées par le contrat) :
       oedipamaas:assertions_de_figure(+Base, +Doc, -Fs), Doc : celui de lire_entree/3, `options.strict` booléen facultatif ;
       la commande (oedipamaas/socle/commande.pl) : `--strict`, `options.strict` du document, champ de sortie `lecture` {genre, ancrage, strict},
-        `"protocole": "1.5"` ; protocole:valider_sortie/2, valider_manifeste/2, lire_entree/3, version_protocole/1.
+        `"protocole": "1.6"` ; protocole:valider_sortie/2, valider_manifeste/2, lire_entree/3, version_protocole/1.
     Le compteur du manifeste (« le manifeste compte les documents par valeur d'ancrage », point 5) n'a pas de nom fixé : il est cherché comme un dict
     à clés requis / par_construction, à n'importe quelle profondeur du manifeste.
 
     CRITÈRES ET TESTS
       A1  a1_ligne_identique_a_la_1_4 (noyau, description / inconnu hors strict : mêmes empreintes champ par champ qu'en 1.4, hors protocole, versions.regles,
-          couts_ms, lecture) ; a1_lecture_ecrite (le champ `lecture` : genre, ancrage par_construction, strict faux) ; a1_protocole_1_5.
+          couts_ms, lecture) ; a1_lecture_ecrite (le champ `lecture` : genre, ancrage par_construction, strict faux) ; a1_protocole_1_6.
       A2  a2_chemin_historique_inchange (aucun champ, aucun sous-champ de `versions` de plus ; mêmes empreintes) ; a2_pas_de_lecture.
       A3  a3_sans_rattachement_aucun_represente / a3_sans_rattachement_aucun_code (les trois textes de la spécification, genres notice, cartel, savant, inconnu strict) ;
           a3_rattaches_gardent_represente (les deux textes rattachés de la spécification) ; a3_controle_description (négatif : les mêmes textes, genre description,
@@ -147,7 +147,7 @@ id_doc(Id, Nom, IdDoc) :- format(atom(IdDoc), "~w_~w", [Id, Nom]).
 
 :- begin_tests(d0b_protocole).
 
-test(p_version) :- protocole:version_protocole(V), assertion(V == "1.5").
+test(p_version) :- protocole:version_protocole(V), assertion(V == "1.6").
 
 test(p_entree_1_5) :-
     protocole:lire_entree(_{id: "x", texte: "Un lion.", langue: "fr", protocole: "1.5"}, R, inconnu),
@@ -202,10 +202,10 @@ test(a1_lecture_ecrite) :-
     (   Pbs == [] -> true ; forall(member(P, Pbs), format(user_error, "  écart : ~p~n", [P])) ),
     assertion(Pbs == []).
 
-test(a1_protocole_1_5) :-
+test(a1_protocole_1_6) :-
     a1_lot(Sorties-M),
-    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.5" ))),
-    assertion(( get_dict(protocole, M, MP), MP == "1.5" )).
+    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.6" ))),
+    assertion(( get_dict(protocole, M, MP), MP == "1.6" )).
 
 % A2 : le chemin historique : mêmes empreintes, aucun champ ni sous-champ de plus
 test(a2_chemin_historique_inchange) :-
@@ -369,7 +369,7 @@ test(a5_ligne_1_5_valide) :-
     forall(member(S, Sorties),
            (   protocole:valider_sortie(S, Es), get_dict(document, S, Id),
                (   Es == [] -> true ; format(user_error, "  écart : ~w : ~p~n", [Id, Es]), fail ) )),
-    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.5" ))),
+    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.6" ))),
     forall(member(S, Sorties), assertion(get_dict(lecture, S, _))).
 
 % une ligne avec texte de figure sans `lecture` est refusée, et l'erreur nomme `lecture`
