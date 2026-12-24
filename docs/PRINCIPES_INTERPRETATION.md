@@ -81,15 +81,15 @@ Ce sont celles de `docs/INTERPRETATIONS_ADMISSIBLES.md`, § 3.3, avec trois sort
 | `accord` | un antécédent d'un autre genre ou d'un autre nombre (« his » exclut une femme, « their » un singulier) | grammaire |
 | `cadre` | une voix ou une projection d'arguments que le verbe n'admet pas (§ 4.3) | cadres verbaux |
 | `selection` | une combinaison (argument, sens) dont l'incompatibilité est attestée (§ 3.2) | restrictions de sélection, sortes |
-| `semblables` (P2) | la lecture union ou énumération d'une coordination dont aucune paire de sens des conjoints n'a le même fichier lexicographique | WordNet, WOLF |
+| `semblables` (P2) | la lecture union ou énumération d'une coordination dont chaque paire de sens des conjoints est couverte par un axiome de disjonction déclaré (§ 3.2, H-SORTES) | axiomes de disjonction |
 | `arbre` (P5) | une lecture d'un libellé incompatible avec la requête de son parent, quand l'adaptateur déclare la branche « est un » | arbre du vocabulaire |
 | `autre_langue` (P6) | une lecture qui n'a aucun correspondant dans les lectures de l'autre libellé de la même notation | libellé de l'autre langue, alignement attesté |
 | `identite_dite` | une identité ou une distinction contraire à ce que dit le texte | texte |
 
-« Semblables » veut dire « de même sorte », et la sorte est le fichier lexicographique de WordNet, la seule source de
-disjonction des types déjà admise (`docs/FONDEMENTS.md`, § 2). Aucun hyperonyme commun ni aucune profondeur sous la
-racine n'entre dans la règle. Elle n'exclut que la lecture union ; le libellé garde ses autres lectures
-(copresence, theme, relation).
+« Semblables » veut dire « que rien ne déclare disjoints ». Deux conjoints ne sont dissemblables que si un axiome de
+disjonction déclaré les sépare, pour chaque paire de sens. Aucun hyperonyme commun ni aucune profondeur sous la racine
+n'entre dans la règle. Elle n'exclut que la lecture union ; le libellé garde ses autres lectures (copresence, theme,
+relation).
 
 ### 3.2 L'attestation d'une exclusion
 
@@ -97,8 +97,16 @@ Une exclusion fautive est dangereuse : si elle écarte la bonne lecture, la seul
 fausse peut être certifiée. Garder une lecture de trop ne l'est pas : elle ne fait que retirer des conclusions. D'où
 la règle, conséquence directe de la décision de la propriétaire sur l'attestation par deux ressources (24/12) :
 
-- **La sorte d'un nom** (son fichier lexicographique) est le système de types de K : c'est une prémisse du moteur,
-  déjà admise, qui n'a pas à être attestée deux fois.
+- **La disjonction de deux sortes est une hypothèse déclarée, pas un acquis (H-SORTES).** FONDEMENTS v2 (§ 2)
+  tenait les fichiers lexicographiques de WordNet pour disjoints. Le plan de la v3 retire cette disjonction
+  (`docs/PLAN_V1.md`, C2.1) : ce sont des regroupements lexicographiques, pas des axiomes, et un centaure, une statue
+  de saint, l'Agneau ou la Mort personnifiée les traversent. Il la remplace par une liste explicite et courte
+  d'axiomes de disjonction entre sens, chacun motivé, valable dans un même contexte et pour un même référent, et retiré
+  s'il produit une fausse contradiction (D22). Cette liste n'est pas écrite à ce jour, et le noyau n'emploie aucune
+  disjonction de types. Donc une exclusion qui suppose deux sortes disjointes (`semblables`, `selection`) ne
+  s'applique qu'à une paire couverte par un axiome déclaré ; un écart de fichiers lexicographiques seul n'est qu'un
+  indice, enregistré comme `exclusion_non_attestee`. Le choix de cette liste engage une garantie : il revient à la
+  propriétaire.
 - **La restriction de sélection d'un verbe** est un fait lexical : elle n'exclut que si deux ressources indépendantes
   l'attestent (par exemple les cadres de WordNet, « Somebody ----s », et la restriction `+animate` de VerbNet). Deux
   ressources dont l'une dérive de l'autre ne comptent qu'une fois (WOLF dérive de WordNet).
