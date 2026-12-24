@@ -7,7 +7,7 @@
                 et son empreinte)
     --config    la configuration du calcul (défaut : oedipamaas/typage/config_defaut.pl)
     --attestation  le provenance_lexicale.pl du calcul (§ 4.7) ; sans lui, un lien français présenté comme attesté est refusé
-    --morphologie  le dossier dict/ de WordNet (noun.exc, verb.exc, adj.exc) ; défaut : la variable WORDNET_DICT
+    --morphologie  le dossier dict/ de WordNet (noun.exc, verb.exc, adj.exc, adv.exc) ; défaut : la variable WORDNET_DICT
     --rapport   le rapport complet (défaut : BASE/typage_libelles.verification.txt)
     --attendus  des refus attendus, un terme par ligne : refus(Point, Valeur, FoncteurDeLaRaison). ou violation(Foncteur).
 

@@ -92,7 +92,7 @@ test(la_ressource_valide_est_acceptee, [nondet]) :-
 
 test(chaque_mutant_est_refuse, [nondet]) :-
     valide(Faits), mutants(Ms),
-    length(Ms, N), assertion(N == 59),
+    length(Ms, N), assertion(N == 63),
     forall(member(mutant(Nom, Ops, Attendus), Ms),
            ( foldl([Op, F0, F]>>appliquer(F0, Op, F), Ops, Faits, Mutes),
              verifier(Mutes, R),
@@ -221,15 +221,42 @@ test(variante_a_casse_exacte_sans_sens_ne_compte_pas, [nondet]) :-
         temoin(comp(p('2Y(ACER)',fr,p_1_1)), [p('2Y(ACER)',fr,p_1_1)-100000606])],
        [F-100000605, F-bot]).
 
-% § 4.7, le mot retenu : la morphologie de WordNet réécrite par le vérificateur. La liste d'exceptions l'emporte ; sinon la
-% première règle de détachement qui donne un mot de WordNet de la catégorie
-test(formes_de_base_de_wordnet,
-     [forall(member(Cat-Forme-Attendues,
-                    [ n-brows-[brow], n-'Brows'-[brow], n-bases-[base], n-axes-[ax, axis], n-'finger rings'-['finger ring'],
-                      n-brow-[], n-glass-[], n-zzzs-[], v-turning-[turn], v-turned-[turn], v-turns-[turn], v-ran-[run],
-                      a-better-[good, well], a-brows-[] ]))]) :-
+% § 4.8, précisions après la revue finale : l'union de toutes les règles de détachement et de toutes les listes d'exceptions
+% (adverbes compris) ; ni première règle seulement, ni exception qui exclut les règles. Les bases d'une règle sont des mots
+% de WordNet du monde d'essai
+test(formes_de_base_union,
+     [forall(member(Forme-Attendues,
+                    [ brows-[brow], 'Brows'-[brow], browses-[brows, browse], axes-[ax, axis], 'finger rings'-['finger ring'],
+                      brow-[], glass-[], zzzs-[], best-[well] ]))]) :-
     monde(M), options(O), verificateur_typage:charger_monde(M, O),
-    findall(B, verificateur_typage:forme_de_base(Cat, Forme, B), Bs), assertion(Bs == Attendues).
+    verificateur_typage:bases_anglaises(Forme, Bs), assertion(Bs == Attendues).
+
+% en français, le singulier régulier (« s » ou « x » final) de la forme et du lemme est une variante ; pas en anglais
+test(singulier_regulier_francais,
+     [forall(member(L-Forme-Lemme-Attendues,
+                    [ fr-bandelettes-bandelettes-[bandelette, bandelettes],
+                      fr-'Choux'-chou-['Choux', chou, choux],
+                      fr-s-s-[s],
+                      en-zzzs-zzzs-[zzzs] ]))]) :-
+    monde(M), options(O), verificateur_typage:charger_monde(M, O),
+    verificateur_typage:mots_du_jeton(L, t(Forme, Lemme, 'NOUN', 0, 1, t(1, 0, 1, 1)), Ms), assertion(Ms == Attendues).
+
+% § 4.8, précisions : la composition entre notations sœurs sur-approche la lecture jointe, quel que soit l'ordre des
+% notations. cQ (anglais, clos {951, 952}), cP (français, ouvert {951, 954}) ; une seule notation a l'arête, qui écrit 952
+% dans cP par transfert ; ⊥ couvre 952 dans l'autre, qui ne doit donc pas le retirer
+test(composition_des_soeurs_sans_dependance_a_l_ordre,
+     [forall(member(Avec-Sans, [a-z, z-a]))]) :-
+    monde(M), options(O), verificateur_typage:charger_monde(M, O),
+    V = verificateur_typage,
+    Dom = [cP-[951, 954], cQ-[951, 952]],
+    msort([Avec, Sans], Ns), findall(N-C, ( member(N, Ns), member(C, [cP, cQ]) ), NC),
+    setup_call_cleanup(
+        ( assertz(V:pt(cQ, h, en, a, n, eel)), assertz(V:pt(cP, h, fr, a, n, anguille)),
+          assertz(V:options_classe(cQ, [o([951, 952], [951, 952])])), assertz(V:options_classe(cP, [o([951, 954], [951, 954])])),
+          assertz(V:issues(Avec, [issue(Dom, [cQ-cP], [], [])])), assertz(V:issues(Sans, [issue(Dom, [], [], [])])) ),
+        V:union_du_groupe(tout, NC, Ns, Union),
+        ( retractall(V:pt(_, _, _, _, _, _)), retractall(V:options_classe(_, _)), retractall(V:issues(_, _)) )),
+    assertion(Union == [cP-[951, 952], cQ-[951, 952]]).
 
 % le mot retenu d'un point : forme, lemme ou forme de base de la forme, jeton par jeton, les jetons séparés le restant
 test(mot_retenu_admis,

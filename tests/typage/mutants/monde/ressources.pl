@@ -35,3 +35,4 @@ wolf(100000402, serpents).
 wolf(100000606, arbres).
 wolf(100000702, coup).
 wolf(100000704, coup).
+wolf(100000512, bandelette).

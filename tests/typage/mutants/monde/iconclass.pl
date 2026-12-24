@@ -83,6 +83,10 @@ libelle('2ZE', en, 'tiara and head-bands').
 libelle('2ZE', fr, 'front').
 libelle('2ZB', en, 'tiara and head band').
 libelle('2ZB', fr, 'front').
+libelle('2Q1', en, 'tiara and browses').
+libelle('2Q1', fr, 'front').
+libelle('2Q3', en, 'tiara').
+libelle('2Q3', fr, 'front et bandelettes').
 enfant('2', '2A', 0).
 enfant('2A', '2A(...)', 0).
 enfant('2A(...)', '2A(VIPER)', 0).
@@ -120,3 +124,5 @@ enfant('2', '2ZA', 25).
 enfant('2', '2ZC', 26).
 enfant('2', '2ZD', 27).
 enfant('2', '2ZE', 28).
+enfant('2', '2Q1', 41).
+enfant('2', '2Q3', 42).

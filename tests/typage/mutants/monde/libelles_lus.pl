@@ -150,6 +150,14 @@ partie('2ZE', en, 1, propre, 'tiara and head-bands', [],
        [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,'head-bands','head-bands','NOUN',[],1,conj,10,20)])]).
 partie('2ZE', fr, 1, propre, front, [],
        [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2Q1', en, 1, propre, 'tiara and browses', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,browses,browse,'NOUN',[],1,conj,10,17)])]).
+partie('2Q1', fr, 1, propre, front, [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2Q3', en, 1, propre, tiara, [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5)])]).
+partie('2Q3', fr, 1, propre, 'front et bandelettes', [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5),mot(2,et,et,'CCONJ',[],3,cc,6,8),mot(3,bandelettes,bandelettes,'NOUN',[],1,conj,9,20)])]).
 type('2', concept).
 type('2A', classe).
 type('2A(VIPER)', classe).
@@ -185,3 +193,5 @@ type('2ZA', concept).
 type('2ZC', concept).
 type('2ZD', concept).
 type('2ZE', concept).
+type('2Q1', concept).
+type('2Q3', concept).

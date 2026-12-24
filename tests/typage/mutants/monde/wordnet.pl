@@ -64,6 +64,7 @@ s(100000606, 2, trees, n, 1, 0).
 s(100000104, 2, birds, n, 1, 0).
 s(100000512, 3, brows, n, 1, 0).
 s(100000513, 3, brows, n, 2, 0).
+s(100000591, 1, browse, n, 1, 0).
 hyp(100000100, 100000001).
 hyp(100000200, 100000001).
 hyp(100000300, 100000001).
@@ -102,6 +103,7 @@ hyp(100000605, 100000001).
 hyp(100000606, 100000001).
 hyp(100000607, 100000001).
 hyp(100000608, 100000001).
+hyp(100000591, 100000001).
 lexfile(100000001, 'noun.Tops').
 lexfile(100000100, 'noun.Tops').
 lexfile(100000200, 'noun.Tops').
@@ -143,3 +145,4 @@ lexfile(100000605, 'noun.artifact').
 lexfile(100000606, 'noun.artifact').
 lexfile(100000607, 'noun.artifact').
 lexfile(100000608, 'noun.artifact').
+lexfile(100000591, 'noun.artifact').

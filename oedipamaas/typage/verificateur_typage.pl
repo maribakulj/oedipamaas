@@ -22,8 +22,10 @@
     § 4.8 (et « Les variantes d'une lecture », § 6.2), qui remplace les arbitrages du § 4.7 sur les sommets (mot retenu,
     casse, composés, arête de graphie) : un retrait n'est accepté que s'il est obtenu dans chaque lecture admissible. Le
     vérificateur énumère les lectures depuis l'analyse du libellé, sans lire aucun choix dans la ressource :
-      - mot d'un jeton : forme et lemme, tels qu'écrits et en minuscules, le mot retenu (point/6), et en anglais les formes
-        de base de la morphologie de WordNet, réécrite ci-dessous (règles de détachement et listes *.exc), toutes catégories ;
+      - mot d'un jeton : forme et lemme, tels qu'écrits et en minuscules, le mot retenu (point/6), en anglais les formes
+        de base de WordNet (précisions après la revue finale : UNION de toutes les règles de détachement et de toutes les
+        listes *.exc, adverbes compris, réécrites ci-dessous), et en français le singulier régulier (un « s » ou un « x »
+        final retiré) ;
       - inventaire : à casse exacte ou sans casse ;
       - variante sans entrée : une variante (mot × casse) sans aucun sens dans K n'est pas une lecture ; elle ne compte
         pas dès qu'une autre variante du même jeton (ou du même point) a un sens ; si aucune n'en a, une seule lecture,
@@ -37,7 +39,8 @@
     Le point fixe est refait dans chaque lecture ; la valeur possible est celle qui reste, ou que ⊥ désigne (hors de
     l'inventaire de la lecture). Les lectures des notations qui partagent un point (préfixe hérité) sont composées comme au
     § 6.2 : par choix des mots partagés, intersection des unions de chaque notation, jusqu'au point fixe ; ce calcul retire
-    au plus ce que retireraient les lectures jointes. Une notation de plus de B lectures (B de la configuration, comptées
+    au plus ce que retireraient les lectures jointes (⊥ d'un point partagé couvre, dans chaque notation, les concepts hors
+    de son univers : l'intersection les garde, croiser/4). Une notation de plus de B lectures (B de la configuration, comptées
     sans les composés qu'aucun point n'emploie) n'est pas lue : toute exclusion sur ses points est refusée.
     Les exclusions citent l'union des prémisses des lectures : elles doivent exister, avec leur fondement, comprendre les
     liens de chaque arête citée, et retirer la valeur, dans chaque lecture, par les seules arêtes et clôtures citées.
@@ -48,8 +51,8 @@
           oedipamaas/k/sortes_wordnet30.pl), attestation(F) (le provenance_lexicale.pl de outils/k/attester_accord.pl ; sans
           elle, aucun lien français n'est accepté comme attesté), empreinte(exiger|ignorer) (défaut exiger ; ignorer n'est
           prévu que pour les mondes d'essai de tests/typage/mutants/, et le rapport le dit),
-          morphologie(Dossier) (le dict/ de WordNet : noun.exc, verb.exc, adj.exc ; défaut : la variable d'environnement
-          WORDNET_DICT ; ni l'un ni l'autre est une erreur).
+          morphologie(Dossier) (le dict/ de WordNet : noun.exc, verb.exc, adj.exc, adv.exc ; défaut : la variable
+          d'environnement WORDNET_DICT ; ni l'un ni l'autre est une erreur).
         Rapport = rapport(Verdicts, Violations, Constats, Comptes) :
           Verdicts    verdict(P, V, Contrainte, acceptee | refusee(Raison)), une par exclusion, dans l'ordre de la ressource ;
           Violations  liste triée : ce qui refuse la ressource hors d'une exclusion (fraîcheur, INV-Δ2, Δ3, Δ4, Δ7, témoin,
@@ -194,7 +197,7 @@ dossier_de_morphologie(Options, D) :-
 % les listes d'exceptions de WordNet : « forme base1 base2... », un mot composé s'écrit avec des traits de soulignement
 lire_exceptions(Dossier) :-
     retractall(exc_wn(_, _, _)),
-    maplist(lire_exc(Dossier), [n-'noun.exc', v-'verb.exc', a-'adj.exc']).
+    maplist(lire_exc(Dossier), [n-'noun.exc', v-'verb.exc', a-'adj.exc', r-'adv.exc']).
 lire_exc(Dossier, Cat-Nom) :-
     directory_file_path(Dossier, Nom, F),
     ( exists_file(F) -> true ; existence_error(file, F) ),
@@ -672,8 +675,8 @@ jetons_contigus(Js) :- maplist([t(_, _, _, _, _, O), O]>>true, Js, Os), occurren
 % l'espace et le trait d'union (graphies/2 les confond pour les sens). Aucune autre transformation.
 mot_conforme(L, C, Js, W) :- cle_de_mot(W, NW), mot_admis(L, C, Js, NW), !.
 mot_admis(L, C, Js, NW) :- suite_admise(Js, L, C, NW).
-mot_admis(en, C, [J|Js], NW) :-
-    Js \== [], ecrire_suite([J|Js], Forme, _), forme_de_base(C, Forme, B), cle_de_mot(B, NW).
+mot_admis(en, _, [J|Js], NW) :-
+    Js \== [], ecrire_suite([J|Js], Forme, _), bases_anglaises(Forme, Bs), member(B, Bs), cle_de_mot(B, NW).
 suite_admise([t(F, Lm, _, _, E, O)|Ts], L, C, NW) :-
     mot_admis_du_jeton(L, C, F, Lm, V), cle_de_mot(V, NV), atom_concat(NV, Reste, NW),
     suite_admise_(Ts, E, O, L, C, Reste).
@@ -685,25 +688,26 @@ suite_admise_([J|Ts], E0, O0, L, C, Reste) :-
 colle(E, t(R, K, S, I0), D, t(R, K, S, I)) :- I =:= I0 + 1, D == E.
 mot_admis_du_jeton(_, _, F, _, F).
 mot_admis_du_jeton(_, _, _, Lm, Lm).
-mot_admis_du_jeton(en, C, F, _, B) :- forme_de_base(C, F, B).
+mot_admis_du_jeton(en, _, F, _, B) :- bases_anglaises(F, Bs), member(B, Bs).
 cle_de_mot(A, N) :- downcase_atom(A, D), atomic_list_concat(P, '-', D), atomic_list_concat(P, ' ', N).
 
-% la morphologie de WordNet (morphy(7WN)) : la liste d'exceptions de la catégorie, si elle connaît la forme ; sinon la
-% PREMIÈRE règle de détachement, dans l'ordre de WordNet, qui donne un mot de WordNet de la catégorie. Comme dans WordNet,
-% un nom en « ss » ou d'au plus deux lettres n'est pas détaché, et « -ful » est remis après le détachement.
+% les formes de base anglaises (§ 4.8, précisions après la revue finale) : l'UNION de toutes les règles de détachement de
+% WordNet et de toutes ses listes d'exceptions (*.exc, adverbes compris). Plus large que morphy(7WN) : ni la première
+% règle seulement, ni l'exception qui exclut les règles, ni les noms en « ss » ou d'au plus deux lettres écartés. Une base
+% obtenue par une règle est un mot de WordNet de la catégorie de la règle ; « -ful » est aussi remis après le détachement.
+bases_anglaises(Forme, Bases) :-
+    findall(B, ( member(C, [n, v, a, r]), forme_de_base(C, Forme, B) ), B0), sort(B0, Bases).
 forme_de_base(C, Forme, B) :-
     downcase_atom(Forme, F), atomic_list_concat(P, ' ', F), atomic_list_concat(P, '_', Fu),
-    (   exc_wn(C, Fu, _)
-    ->  exc_wn(C, Fu, Bu), atomic_list_concat(Q, '_', Bu), atomic_list_concat(Q, ' ', B)
+    (   exc_wn(C, Fu, Bu), atomic_list_concat(Q, '_', Bu), atomic_list_concat(Q, ' ', B)
     ;   detachement(C, F, B)
     ).
 detachement(C, F, B) :-
-    (   C == n, atom_concat(Tronc, ful, F), Tronc \== '' -> Mot = Tronc, Fin = ful
-    ;   C == n, ( atom_concat(_, ss, F) ; atom_length(F, Len), Len =< 2 ) -> fail
-    ;   Mot = F, Fin = ''
+    (   Mot = F, Fin = ''
+    ;   C == n, atom_concat(Mot, ful, F), Mot \== '', Fin = ful
     ),
-    once(( regle_de_detachement(C, Suffixe, Ajout), atom_concat(Racine, Suffixe, Mot), Racine \== '',
-           atom_concat(Racine, Ajout, B0), sens_k(en, C, B0, [_|_]) )),
+    regle_de_detachement(C, Suffixe, Ajout), atom_concat(Racine, Suffixe, Mot), Racine \== '',
+    atom_concat(Racine, Ajout, B0), sens_k(en, C, B0, [_|_]),
     atom_concat(B0, Fin, B).
 regle_de_detachement(n, s, '').
 regle_de_detachement(n, ses, s).
@@ -1050,12 +1054,16 @@ sens_inventaire(ex, L, Cats, W, S) :-
 sens_exact(en, C, W, S) :- pos_wn(C, P), lemme_ex(W, en, P, S).
 sens_exact(fr, C, W, S) :- prefixe_cat(C, Pre), lemme_ex(W, fr, Pre, S).
 
-% les variantes d'un jeton (§ 6.2) : la forme et le lemme, tels qu'écrits et en minuscules, et, en anglais, les formes de
-% base de WordNet de la forme, de toutes les catégories (la forme « dove » a la base verbale « dive », lue dans la catégorie
-% du point). Celles qui n'ont aucun sens sont écartées ensuite (sans_entree/3)
+% les variantes d'un jeton (§ 6.2) : la forme et le lemme, tels qu'écrits et en minuscules ; en anglais, les formes de base
+% de WordNet de la forme, de toutes les catégories (la forme « dove » a la base verbale « dive », lue dans la catégorie du
+% point) ; en français, le singulier régulier de la forme et du lemme (§ 4.8, précisions). Celles qui n'ont aucun sens sont
+% écartées ensuite (sans_entree/3)
 mots_du_jeton(L, t(F, Lm, _, _, _, _), Ms) :-
     downcase_atom(F, Fb), downcase_atom(Lm, Lb),
-    findall(M, ( member(M, [F, Fb, Lm, Lb]) ; L == en, member(C, [n, v, a]), forme_de_base(C, F, M) ), Ms0), sort(Ms0, Ms).
+    findall(M, ( member(M, [F, Fb, Lm, Lb]) ; autre_variante(L, F, Lm, M) ), Ms0), sort(Ms0, Ms).
+autre_variante(en, F, _, M) :- bases_anglaises(F, Bs), member(M, Bs).
+autre_variante(fr, F, Lm, M) :-
+    member(W, [F, Lm]), downcase_atom(W, D), member(Fin, [s, x]), atom_concat(M, Fin, D), M \== ''.
 % celles d'une suite de jetons : le texte écrit (tel quel et en minuscules), les jonctions d'une variante par jeton qui sont
 % des mots de K (avec espace, trait d'union ou sans séparateur), et les formes de base de la collocation
 mots_de_la_suite(N, L, [J], Ms) :- !,
@@ -1152,7 +1160,7 @@ mots_du_compose(N, L, Js, Vs, Mots) :-
     findall(W, ( cle_ecrite(L, Cless, '', Cle), lemme_cle(L, Cle, W0), downcase_atom(W0, D), jonction(Vars, D, W) ), J0),
     textes_ecrits(N, L, Js, Es),
     (   L == en, ecrire_suite(Js, Forme, _)
-    ->  findall(B, ( member(C, [n, v, a]), forme_de_base(C, Forme, B) ), Bases)
+    ->  bases_anglaises(Forme, Bases)
     ;   Bases = [] ),
     append([J0, Es, Bases], M0), sort(M0, Mots).
 % une clé de K écrite par une clé de variante de chaque jeton
@@ -1331,9 +1339,18 @@ restreindre_par(Mode, _-Is, Q0, Q) :-
     maplist(restreindre(Dom, Toutes), Q0, Q).
 restreindre(Dom, Toutes, C-V0, C-V) :-
     (   memberchk(C-_, Dom)
-    ->  findall(X, ( member(C-P, Toutes), member(X, P) ), X0), sort(X0, X), ( V0 == tout -> V = X ; ord_intersection(V0, X, V) )
+    ->  findall(X, ( member(C-P, Toutes), member(X, P) ), X0), sort(X0, X), ( V0 == tout -> V = X ; croiser(C, V0, X, V) )
     ;   V = V0
     ).
+% l'intersection des valeurs possibles de deux notations. Les concepts hors de l'univers de la classe (les valeurs qu'un
+% transfert a écrites) ne sont dans aucun de ses inventaires : ⊥ les couvre dans toute notation qui le garde, même si elle ne
+% les écrit pas. Retirer ⊥ d'un côté ne les retire pas de l'autre (§ 4.8, précisions), et le résultat ne dépend pas de l'ordre
+croiser(C, V0, X, V) :-
+    ord_intersection(V0, X, I),
+    univers(C, U),
+    ( memberchk(bot, V0) -> ord_subtract(X, U, H0), ord_del_element(H0, bot, H1) ; H1 = [] ),
+    ( memberchk(bot, X) -> ord_subtract(V0, U, K0), ord_del_element(K0, bot, K1) ; K1 = [] ),
+    ord_union([I, H1, K1], V).
 noter(C-P, U0, U) :-
     ( P == tout -> domain_error(classe_partagee_lue_par_une_notation, C) ; true ),
     ( get_assoc(C, U0, V0) -> ord_union(V0, P, V) ; V = P ),
@@ -1388,7 +1405,7 @@ valeurs_possibles(Vide, Q, D1, Inv, C, C-P) :-
     (   Vide == oui -> P = []
     ;   get_assoc(C, D1, X),
         ( memberchk(bot, X) -> univers(C, Univ), get_assoc(C, Inv, I), ord_subtract(Univ, I, H), ord_union(X, H, P0) ; P0 = X ),
-        ( memberchk(C-V, Q), V \== tout -> ord_intersection(P0, V, P) ; P = P0 )
+        ( memberchk(C-V, Q), V \== tout -> croiser(C, P0, V, P) ; P = P0 )
     ).
 reunir(C, X) :-
     (   retract(union_classe(C, U0)) -> ord_union(U0, X, U) ; U = X ),
