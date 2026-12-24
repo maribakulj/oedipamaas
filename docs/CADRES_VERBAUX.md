@@ -1,6 +1,6 @@
 # Les cadres verbaux de WordNet et de VerbNet, avec leur provenance
 
-Version 0.3 (`cadres_0_3`), 24/12/2026 (0.2 : corrections de la revue de la PR 111 ; 0.3 : appartenance en fait séparé ; § 7). Besoin : `docs/PRINCIPES_INTERPRETATION.md` (PR 109), § 3.2, § 4.1 et § 6.
+Version 0.3 (`cadres_0_3`), 24/12/2026 (0.2 : corrections de la revue de la PR 111 ; 0.3 : appartenance en fait séparé ; § 7). Besoin : `docs/PRINCIPES_INTERPRETATION.md` (PR 109), § 3.3, § 4.1 et § 6.
 Code : `oedipamaas/k/cadres_verbaux.pl` (la lecture, sans I/O), `outils/k/importer_cadres_verbaux.pl` (la commande).
 Tests : `tests/plunit/test_cadres_verbaux_spec.pl`. Lignées : `oedipamaas/k/configs/lignees_0_2.pl`. Règle d'indépendance :
 `docs/ATTESTATION_ACCORD.md`, § 2.3.
