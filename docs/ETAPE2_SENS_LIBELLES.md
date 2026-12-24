@@ -398,6 +398,10 @@ Ce rectificatif l'emporte sur les §§ 4.2 à 4.6 là où ils diffèrent. Il sui
   Le vérificateur reconstruit les sommets depuis l'analyse du libellé, sans se fier au mot écrit dans la ressource.
   Les analyses des parenthèses (`typage_parentheses.pl`) sont une entrée, comme `libelles_lus.pl` : le vérificateur ne
   les refait pas (§ 3.3), et c'est une limite déclarée de son indépendance.
+- **Arête de graphie.** Une arête qui n'existe que par la forme ou le lemme d'un jeton, et non par le mot retenu des
+  deux points, concurrence les autres arêtes mais n'apparie pas (abstention ; 78 arêtes au 24/12). L'union des sens
+  n'est pas monotone : une clé qui a un sens sous sa forme écrite couvre ses jetons et peut rendre une arête vitale
+  (11D123(LORRAINE CROSS), 3 exclusions).
 - **Fondements de Q-A, en configuration.** P_pref, P_cls et P_trad ont chacun leur fondement, `hypothese` par défaut,
   en attendant la décision de la propriétaire. Une recommandation lui est faite : P_pref et P_trad ensemble, sous les
   conditions ci-dessus, avec la clôture de l'inventaire anglais attestée et une mesure d'au moins 368 arêtes forcées

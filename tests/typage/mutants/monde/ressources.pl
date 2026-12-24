@@ -12,3 +12,9 @@ wolf(200000001, transformer).
 wolf(100000501, couronne).
 wolf(100000301, 'dent-de-lion').
 wolf(100000301, '12').
+wolf(100000512, front).
+wolf(100000513, front).
+wolf(100000521, bandeau).
+wolf(100000522, frontal).
+wolf(100000523, frontal).
+wolf(100000531, bague).

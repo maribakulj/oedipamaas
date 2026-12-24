@@ -3,7 +3,9 @@
 %   2E : une composante contradictoire ; 2F et 2G : une arête qui n'est vitale que sans la deuxième partie ou sans la
 %   parenthèse ; 2H : une recopie qui n'est pas stricte. 2I : une arête vitale dans le graphe complet mais pas dans celui
 %   des points ; 2K : une clé sans sens dans K ; 2L : un second libellé qui ajoute un mot ; 2M : deux libellés dont les
-%   clés diffèrent ; 2N : un numéral.
+%   clés diffèrent ; 2N : un numéral ; 2P à 2T : le mot d'un point ne masque aucun jeton (2P : deux mots anglais, un français ;
+%   2Q : un pluriel français ; 2R : un composé qui a un sens ; 2S : un lemme fautif que seul le mot retenu corrige ; 2T : un
+%   lemme fautif que seule la forme rattrape).
 :- module(iconclass, [libelle/3, enfant/3]).
 :- encoding(utf8).
 libelle('2', en, nature).
@@ -46,6 +48,16 @@ libelle('2M(VIPER)', fr, 'serpents : vipère').
 libelle('2M(VIPER)', fr, 'serpents : aspic').
 libelle('2N', en, dandelion).
 libelle('2N', fr, 'pissenlit (12)').
+libelle('2P', en, 'tiara and brow').
+libelle('2P', fr, 'front').
+libelle('2Q', en, 'circlet').
+libelle('2Q', fr, 'frontal et bandeaux').
+libelle('2R', en, 'finger ring').
+libelle('2R', fr, 'bague').
+libelle('2S', en, 'tiara and brows').
+libelle('2S', fr, 'front').
+libelle('2T', en, 'tiara and brow').
+libelle('2T', fr, 'front').
 enfant('2', '2A', 0).
 enfant('2A', '2A(...)', 0).
 enfant('2A(...)', '2A(VIPER)', 0).
@@ -67,3 +79,8 @@ enfant('2', '2K(HORN ASP)', 9).
 enfant('2', '2L', 10).
 enfant('2', '2M(VIPER)', 11).
 enfant('2', '2N', 12).
+enfant('2', '2P', 13).
+enfant('2', '2Q', 14).
+enfant('2', '2R', 15).
+enfant('2', '2S', 16).
+enfant('2', '2T', 17).

@@ -83,7 +83,7 @@ test(la_ressource_valide_est_acceptee, [nondet]) :-
     assertion(Refus == []), assertion(Violations == []),
     % les comptes du monde d'essai : 8 + 6 + 4 + 8 exclusions, aucune oubliée ; un seul lien français attesté
     memberchk(exclusions-N, Comptes), assertion(N == 26),
-    memberchk(points-Np, Comptes), assertion(Np == 47),
+    memberchk(points-Np, Comptes), assertion(Np == 58),
     memberchk(liens_en_attestes-LA, Comptes), assertion(LA == 5),
     memberchk(liens_fr_attestes-LF, Comptes), assertion(LF == 1),
     memberchk(liens_fr_hypotheses-LH, Comptes), assertion(LH == 3),
@@ -92,7 +92,7 @@ test(la_ressource_valide_est_acceptee, [nondet]) :-
 
 test(chaque_mutant_est_refuse, [nondet]) :-
     valide(Faits), mutants(Ms),
-    length(Ms, N), assertion(N == 39),
+    length(Ms, N), assertion(N == 48),
     forall(member(mutant(Nom, Ops, Attendus), Ms),
            ( foldl([Op, F0, F]>>appliquer(F0, Op, F), Ops, Faits, Mutes),
              verifier(Mutes, R),
@@ -165,5 +165,29 @@ test(inv_s1_refuse_une_paire_qui_partage_un_concept, [nondet]) :-
 
 test(ressource_illisible_refusee, throws(error(domain_error(en_tete_de_typage_libelles, _), _))) :-
     dossier(D), atom_concat(D, '/mutants.pl', F), lire_ressource(F, _).
+
+% § 4.7, arbitrage après la revue : un composé qui a un sens couvre ses jetons. « finger ring » / « bague » : avec « ring »
+% comme sommet séparé, aucune arête ne serait vitale ; la ressource correcte est acceptée sans réserve
+test(compose_qui_a_un_sens_couvre_ses_jetons, [nondet]) :-
+    valide(Faits0),
+    U = p('2R', en, [p_1_1, p_1_2]), V = p('2R', fr, p_1_1),
+    Clos = hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []),
+    Pr = [exhaustif(sens(en, n, 'finger ring')), appariement('2R', U, V), sens(en, 'finger ring', 100000531),
+          sens(fr, bague, 100000531)],
+    append(Faits0,
+           [ point(U, '2R', en, [p_1_1, p_1_2], n, 'finger ring'), point(V, '2R', fr, p_1_1, n, bague),
+             domaine_initial(U, [100000531], clos(Clos)), domaine_initial(V, [100000531, bot], ouvert),
+             domaine(U, [100000531], fixe), domaine(V, [100000531], fixe),
+             appariement('2R', U, V, vitale([U-V])),
+             premisse(appariement('2R', U, V), hypothese(connaissance_non_attestee, adaptateur(p_trad), [])),
+             premisse(exhaustif(sens(en, n, 'finger ring')), Clos),
+             premisse(sens(en, 'finger ring', 100000531), attestee(prov(wordnet30, synset))),
+             premisse(sens(fr, bague, 100000531), hypothese(lien_non_atteste, prov(wolf, omw_1_4), [])),
+             exclusion(V, bot, trad(U), Pr),
+             temoin(comp(U), [U-100000531, V-100000531]) ], Faits),
+    verifier(Faits, rapport(Verdicts, Violations, _, _)),
+    assertion(Violations == []),
+    assertion(memberchk(verdict(V, bot, _, acceptee), Verdicts)),
+    assertion(forall(member(verdict(_, _, _, R), Verdicts), R == acceptee)).
 
 :- end_tests(verificateur_typage).

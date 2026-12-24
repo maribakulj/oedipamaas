@@ -19,6 +19,12 @@
     d'attestation sans assertion, même vide, est lu. Le « mot d'un second libellé » est lu sans dépendre de l'ordre des
     libellés : un mot qui n'est pas à la même place, sous la même forme, dans chaque libellé de la langue n'est pas un point.
 
+    Arbitrage après la revue ciblée (§ 4.7) : le mot d'un point ne masque jamais un jeton. Les sommets sont reconstruits
+    depuis l'analyse du libellé ; chaque sommet porte l'union des sens de sa forme, de son lemme et du mot retenu pour le
+    point ; un composé ne couvre ses jetons que s'il a au moins un sens dans K. Un jeton n'est compté que dans un sommet :
+    une ancre a une seule écriture (§ 6.2, « canonique ») et deux points qui ont un sens ne se partagent aucun jeton.
+    Les analyses des libellés et des parenthèses sont des entrées : elles ne sont pas refaites (limite déclarée).
+
     verifier_base(+Base, +Options, -Rapport)
         Options : config(F) (défaut : oedipamaas/typage/config_defaut.pl), table(F) (défaut :
           oedipamaas/k/sortes_wordnet30.pl), attestation(F) (le provenance_lexicale.pl de outils/k/attester_accord.pl ; sans
@@ -289,6 +295,7 @@ verifier_(Faits, Fraicheur, rapport(Verdicts, Violations, Constats, Comptes)) :-
     controler_fraicheur(Fraicheur),
     controler_parentheses,
     controler_points,
+    controler_jetons_partages,
     controler_inv_delta7,
     classes_de_points,
     controler_domaines_initiaux,
@@ -427,6 +434,19 @@ ancre_(Pre, [S, I], R, 0, S, I) :- atom_concat(r, A, Pre), !, entier(A, R), R >=
 ancre_(Pre, [K, S, I], R, K, S, I) :- atom_concat(m, A, Pre), entier(A, R), R >= 1, K >= 1.
 entier(A, N) :- atom_codes(A, Cs), Cs \== [], forall(member(C, Cs), code_type(C, digit)), number_codes(N, Cs).
 
+% § 6.2, « P = p(N, L, Ancre), canonique » : une occurrence n'a qu'une écriture, et la liste d'un composé a au moins deux
+% ancres distinctes dans l'ordre du texte. Sans cela, un même jeton donnerait deux points, donc deux sommets.
+ancre_canonique(A) :-
+    (   is_list(A) -> A = [_, _|_], maplist(occurrence_canonique, A, Os), sort(0, @<, Os, Os)
+    ;   occurrence_canonique(A, _)
+    ).
+occurrence_canonique(A, t(R, K, S, I)) :-
+    ancre_occ(A, t(R, K, S, I)), !,
+    (   K =:= 0, R =:= 1 -> atomic_list_concat([p, S, I], '_', A)
+    ;   K =:= 0 -> atom_concat(r, R, Pre), atomic_list_concat([Pre, S, I], '_', A)
+    ;   atom_concat(m, R, Pre), atomic_list_concat([Pre, K, S, I], '_', A)
+    ).
+
 % le token de l'ancre : t(Forme, Lemme, Pos, Debut, Fin, occ(R, K, S, I))
 token_de(N, L, A, t(F, Lm, Pos, D, E, Oc)) :-
     ancre_occ(A, Oc), Oc = t(R, K, S, I), occurrence(N, L, t(R, K, S, I), F, Lm, Pos, D, E), !.
@@ -502,6 +522,7 @@ defaut_de_point(N, L, cle(K), C, W, D) :- !,
     (   \+ ( C == n, cle_de_la_notation(N, K), mot_de_cle(N, L, K, W) ) -> D = cle_non_conforme
     ;   cles_divergentes(N, L) -> D = cles_divergentes
     ).
+defaut_de_point(_, _, A, _, _, ancre_non_canonique) :- \+ ancre_canonique(A), !.
 defaut_de_point(N, L, A, _, _, ancre_sans_token) :-
     anc_liste(A, As), \+ maplist(token_de(N, L), As, _), !.
 defaut_de_point(N, L, A, C, _, categorie_non_conforme) :-
@@ -778,11 +799,16 @@ prefixe_tag(1, n). prefixe_tag(2, v). prefixe_tag(3, a). prefixe_tag(4, r).
 cle_attestation(W, K) :- unicode_nfc(W, N1), unicode_map(N1, K, [casefold, compose, stable]).
 
 % --- l'appariement : le graphe A_N de tous les mots pleins (§§ 4.2 et 4.7) et l'arête vitale ----------------------------
-% deux graphes : celui des seuls points, et, pour chaque couple de libellés (un anglais, un français), le graphe complet, où
-% chaque mot plein d'une partie ou d'une parenthèse qu'aucun point ne couvre est aussi un sommet. Arête entre un sommet
-% anglais et un sommet français qui ont un sens commun dans K (le synset porte sa catégorie). Une clé (cle(K)) qui a un sens
-% est une seule occurrence (D1) : elle couvre ses mots ; sans sens dans K, elle ne couvre rien (§ 4.7). L'arête (u, v) est
-% vitale si la retirer fait baisser la taille du couplage maximum ; elle doit l'être dans tous ces graphes.
+% deux graphes : celui des seuls points, et, pour chaque couple de libellés (un anglais, un français), le graphe complet, dont
+% les sommets sont reconstruits depuis l'analyse : chaque mot plein d'une partie ou d'une parenthèse est un sommet, sauf s'il
+% est couvert par un point qui a un sens. Un sommet porte l'union des sens de sa forme, de son lemme et, s'il est un point, du
+% mot retenu pour lui : le mot écrit par la ressource ne retire jamais rien à l'analyse. Un composé (liste d'ancres, ou clé)
+% sans aucun sens n'est pas un sommet et ne couvre rien : ses jetons restent. Arête entre un sommet anglais et un sommet
+% français qui ont un sens commun dans K (le synset porte sa catégorie). Une clé (cle(K)) qui a un sens est une seule
+% occurrence (D1). L'arête (u, v) est vitale si la retirer fait baisser la taille du couplage maximum ; elle doit l'être dans
+% tous ces graphes. L'arête d'un appariement demande de plus un sens commun aux mots retenus des deux points (les liens
+% qu'elle cite) : une arête qui n'existe que par la forme ou le lemme compte comme concurrente, mais n'apparie pas (choix
+% le plus prudent ; la spécification ne le dit pas).
 
 defaut_appariement(N, A, B, Declarees, R) :-
     (   \+ pt(A, N, en, _, _, _) -> R = appariement_hors_notation(A)
@@ -808,38 +834,84 @@ graphe(Mode, N, G) :-
         assertz(memo_graphe(Mode, N, G))
     ).
 
-sommet(_, N, L, s(P, S)) :- point_valide(P, N, L, _, _, _), inventaire(P, S), S \== [].
-sommet(complet(I-J), N, L, s(tok(L, Occ), S)) :-
-    ( L == en -> V = I ; V = J ),
-    variantes(N, L, Vs), nth1(V, Vs, Variante),
-    couverture(N, L, Variante, Couverts),
-    findall(Occ0-(Lm-Pos), mot_de_variante(N, L, Variante, Occ0, _, Lm, Pos), Os0), sort(Os0, Os),
-    member(Occ-(Lm-Pos), Os),
-    contenu(Pos, Cats), mot_plein(Lm), \+ ord_memberchk(Occ, Couverts),
-    downcase_atom(Lm, W),
-    findall(X, ( member(C, Cats), sens_k(L, C, W, Ss), member(X, Ss) ), X0), sort(X0, S), S \== [].
+sommet(points, N, L, s(P, S)) :-
+    point_valide(P, N, L, A, C, W), variantes(N, L, Vs),
+    findall(Js, ( member(V, Vs), suite_du_point(N, L, V, A, W, Js) ), Suites),
+    sens_du_point(L, C, W, points, Suites, S), S \== [].
+sommet(complet(I-J), N, L, Sommet) :-
+    ( L == en -> Rang = I ; Rang = J ),
+    variantes(N, L, Vs), nth1(Rang, Vs, Variante),
+    sommets_de_points(N, L, Variante, Points),
+    (   member(P-S-_, Points), Sommet = s(P, S)
+    ;   findall(O, ( member(_-_-Os, Points), member(O, Os) ), C0), sort(C0, Couverts),
+        findall(Occ-T, ( jeton_de_variante(N, L, Variante, T), T = t(_, _, _, _, _, Occ) ), J0), sort(J0, Jetons),
+        member(Occ-T, Jetons),
+        T = t(_, Lm, Pos, _, _, _), contenu(Pos, Cats), mot_plein(Lm), \+ ord_memberchk(Occ, Couverts),
+        sens_de_la_suite(L, Cats, [T], S), S \== [],
+        Sommet = s(tok(L, Occ), S)
+    ).
+
+% les points qui sont des sommets dans un libellé (leur occurrence y est, et ils ont un sens), avec les jetons qu'ils couvrent
+sommets_de_points(N, L, Variante, Points) :-
+    findall(P-S-Occs,
+            ( point_valide(P, N, L, A, C, W),
+              findall(Js, suite_du_point(N, L, Variante, A, W, Js), Suites), Suites \== [],
+              sens_du_point(L, C, W, complet, Suites, S), S \== [],
+              findall(O, ( member(Js1, Suites), member(t(_, _, _, _, _, O), Js1) ), O0), sort(O0, Occs) ),
+            Points).
+
+% les suites de jetons d'un point dans un libellé : ses ancres ; pour une clé, chaque suite de jetons qui écrit son mot
+suite_du_point(N, L, Variante, cle(_), W, Js) :- !,
+    candidats_de_cle(N, L, Variante, Cands), append(_, Fin, Cands), append(Js, _, Fin), Js \== [],
+    mot_conforme(Js, W).
+suite_du_point(N, L, Variante, A, _, Js) :-
+    anc_liste(A, As), maplist(jeton_de_l_ancre(N, L, Variante), As, Js).
+jeton_de_l_ancre(N, L, Variante, A, T) :-
+    ancre_occ(A, Occ), T = t(_, _, _, _, _, Occ), jeton_de_variante(N, L, Variante, T), !.
+jeton_de_variante(N, L, Variante, t(F, Lm, Pos, D, E, t(R, K, S, I))) :-
+    phrases_de_variante(N, L, Variante, R, K, Phs), nth1(S, Phs, phrase(Ms)),
+    member(mot(I, F, Lm, Pos, _, _, _, D, E), Ms).
+
+% les sens d'un point : le mot retenu (dans la catégorie du point), et la forme et le lemme de chacune de ses suites. Dans le
+% graphe complet, un jeton seul garde aussi les catégories de son étiquette : le point ne lui retire aucun sens
+sens_du_point(L, C, W, Mode, Suites, Sens) :-
+    sens_des_mots(L, [C], [W], SW),
+    findall(S, ( member(Js, Suites), categories_de_la_suite(Mode, C, Js, Cats), sens_de_la_suite(L, Cats, Js, S) ), Ss),
+    ord_union([SW|Ss], Sens).
+categories_de_la_suite(complet, C, [t(_, _, Pos, _, _, _)], Cats) :- contenu(Pos, Cs), !, sort([C|Cs], Cats).
+categories_de_la_suite(_, C, _, [C]).
+sens_de_la_suite(L, Cats, Js, Sens) :-
+    ecrire_suite(Js, Forme, Lemme), sens_des_mots(L, Cats, [Forme, Lemme], Sens).
+sens_des_mots(L, Cats, Mots, Sens) :-
+    findall(X, ( member(M0, Mots), casse(M0, M), member(C, Cats), sens_k(L, C, M, Ss), member(X, Ss) ), X0),
+    sort(X0, Sens).
+casse(M, M).
+casse(M0, M) :- downcase_atom(M0, M), M \== M0.
+% la forme et le lemme d'une suite : les jetons collés dans le texte le restent, les autres sont séparés par une espace
+% (graphies/2 essaie aussi le trait d'union)
+ecrire_suite([t(F, Lm, _, _, E, O)|Ts], Forme, Lemme) :- ecrire_suite_(Ts, E, O, F, Lm, Forme, Lemme).
+ecrire_suite_([], _, _, F, Lm, F, Lm).
+ecrire_suite_([t(F, Lm, _, D, E, O)|Ts], E0, O0, F0, Lm0, Forme, Lemme) :-
+    O0 = t(R, K, S, I0), ( O = t(R, K, S, I), I =:= I0 + 1, D == E0 -> Sep = '' ; Sep = ' ' ),
+    atomic_list_concat([F0, F], Sep, F1), atomic_list_concat([Lm0, Lm], Sep, Lm1),
+    ecrire_suite_(Ts, E, O, F1, Lm1, Forme, Lemme).
 contenu('NOUN', [n]). contenu('PROPN', [n]). contenu('VERB', [v, a]). contenu('ADJ', [a]). contenu('NUM', [n, a]).
 % § 4.7 : catégories NOUN, PROPN, VERB, ADJ, NUM (contenu/2), hors « other » et « autre »
 mot_plein(Lm) :- downcase_atom(Lm, W), \+ memberchk(W, [other, others, autre, autres]).
 
-% les occurrences d'un libellé couvertes par un point : ses ancres ; pour une clé qui a un sens, les mots de la clé
-couverture(N, L, Variante, Couverts) :-
-    findall(O, ( point_valide(_, N, L, A, _, _), A \= cle(_), anc_liste(A, As), member(X, As), ancre_occ(X, O) ), O1),
-    findall(O, couvert_par_cle(N, L, Variante, O), O2),
-    append(O1, O2, O0), sort(O0, Couverts).
-couvert_par_cle(N, L, Variante, O) :-
-    point_valide(P, N, L, cle(_), _, W),
-    inventaire(P, I), I \== [],
-    findall(Cands, candidats_de_cle(N, L, Variante, Cands), Cs0),
-    member(Cands, Cs0), append(_, Suite, Cands), append(Sous, _, Suite), Sous \== [],
-    pairs_keys_values(Sous, Occs, Toks), mot_conforme(Toks, W),
-    member(O, Occs).
+% aucun jeton n'est compté deux fois : deux points qui sont des sommets d'un libellé ne se partagent aucun jeton
+controler_jetons_partages :-
+    notations_des_points(NLs),
+    forall(( member(N-L, NLs), variantes(N, L, Vs), member(Variante, Vs),
+             sommets_de_points(N, L, Variante, Points),
+             select(P-_-O1, Points, Autres), member(Q-_-O2, Autres), P @< Q, ord_intersect(O1, O2) ),
+           violer(jeton_dans_deux_points(N, L, P, Q))).
 % les mots d'une phrase (sans ponctuation), après ses deux-points ; sans deux-points nulle part dans le libellé, toute phrase
 candidats_de_cle(N, L, Variante, Cands) :-
     ( libelle_a_deux_points(N, L) -> Exige = oui ; Exige = non ),
     phrases_de_variante(N, L, Variante, R, K, Phs), nth1(S, Phs, phrase(Ms)),
     (   Exige == oui -> member(mot(J0, ':', _, _, _, _, _, _, _), Ms) ; J0 = 0 ),
-    findall(t(R, K, S, I)-t(F, Lm, Pos, D, E, t(R, K, S, I)),
+    findall(t(F, Lm, Pos, D, E, t(R, K, S, I)),
             ( member(mot(I, F, Lm, Pos, _, _, _, D, E), Ms), I > J0, Pos \== 'PUNCT' ), Cands).
 libelle_a_deux_points(N, L) :- iconclass:libelle(N, L, T), sub_atom(T, _, _, _, ':'), !.
 

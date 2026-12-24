@@ -86,6 +86,26 @@ partie('2N', en, 1, propre, dandelion, [],
        [phrase([mot(1,dandelion,dandelion,'NOUN',[],0,root,0,9)])]).
 partie('2N', fr, 1, propre, pissenlit, [qualificatif("12")],
        [phrase([mot(1,pissenlit,pissenlit,'NOUN',[],0,root,0,9)])]).
+partie('2P', en, 1, propre, 'tiara and brow', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,brow,brow,'NOUN',[],1,conj,10,14)])]).
+partie('2P', fr, 1, propre, front, [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2Q', en, 1, propre, circlet, [],
+       [phrase([mot(1,circlet,circlet,'NOUN',[],0,root,0,7)])]).
+partie('2Q', fr, 1, propre, 'frontal et bandeaux', [],
+       [phrase([mot(1,frontal,frontal,'NOUN',[],0,root,0,7),mot(2,et,et,'CCONJ',[],3,cc,8,10),mot(3,bandeaux,bandeau,'NOUN',[],1,conj,11,19)])]).
+partie('2R', en, 1, propre, 'finger ring', [],
+       [phrase([mot(1,finger,finger,'NOUN',[],2,compound,0,6),mot(2,ring,ring,'NOUN',[],0,root,7,11)])]).
+partie('2R', fr, 1, propre, bague, [],
+       [phrase([mot(1,bague,bague,'NOUN',[],0,root,0,5)])]).
+partie('2S', en, 1, propre, 'tiara and brows', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,brows,brows,'NOUN',[],1,conj,10,15)])]).
+partie('2S', fr, 1, propre, front, [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2T', en, 1, propre, 'tiara and brow', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,brow,braw,'NOUN',[],1,conj,10,14)])]).
+partie('2T', fr, 1, propre, front, [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
 type('2', concept).
 type('2A', classe).
 type('2A(VIPER)', classe).
@@ -105,3 +125,8 @@ type('2K(HORN ASP)', classe).
 type('2L', concept).
 type('2M(VIPER)', classe).
 type('2N', concept).
+type('2P', concept).
+type('2Q', concept).
+type('2R', concept).
+type('2S', concept).
+type('2T', concept).

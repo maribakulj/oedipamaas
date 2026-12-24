@@ -24,6 +24,17 @@ s(100000501, 1, crown, n, 1, 0).
 s(100000502, 1, crown, n, 2, 0).
 s(100000502, 2, head, n, 1, 0).
 s(200000001, 1, turn, v, 1, 0).
+% masquage (§ 4.7, revue ciblée) : 2P, 2Q, 2S, 2T et 2R
+s(100000511, 1, tiara, n, 1, 0).
+s(100000512, 1, tiara, n, 2, 0).
+s(100000512, 2, brow, n, 1, 0).
+s(100000513, 1, brow, n, 2, 0).
+s(100000521, 1, circlet, n, 1, 0).
+s(100000522, 1, circlet, n, 2, 0).
+s(100000523, 1, frontlet, n, 1, 0).
+s(100000531, 1, 'finger ring', n, 1, 0).
+s(100000531, 2, ring, n, 1, 0).
+s(100000532, 1, finger, n, 1, 0).
 hyp(100000100, 100000001).
 hyp(100000200, 100000001).
 hyp(100000300, 100000001).
@@ -38,6 +49,14 @@ hyp(100000104, 100000100).
 hyp(100000301, 100000300).
 hyp(100000501, 100000400).
 hyp(100000502, 100000001).
+hyp(100000511, 100000001).
+hyp(100000512, 100000001).
+hyp(100000513, 100000001).
+hyp(100000521, 100000001).
+hyp(100000522, 100000001).
+hyp(100000523, 100000001).
+hyp(100000531, 100000001).
+hyp(100000532, 100000001).
 lexfile(100000001, 'noun.Tops').
 lexfile(100000100, 'noun.Tops').
 lexfile(100000200, 'noun.Tops').
@@ -54,3 +73,11 @@ lexfile(100000301, 'noun.plant').
 lexfile(100000501, 'noun.artifact').
 lexfile(100000502, 'noun.body').
 lexfile(200000001, 'verb.change').
+lexfile(100000511, 'noun.body').
+lexfile(100000512, 'noun.body').
+lexfile(100000513, 'noun.body').
+lexfile(100000521, 'noun.body').
+lexfile(100000522, 'noun.body').
+lexfile(100000523, 'noun.body').
+lexfile(100000531, 'noun.body').
+lexfile(100000532, 'noun.body').
