@@ -8,7 +8,10 @@
       fait_en(Contexte, Fait)                            Fait vaut dans les lectures qui satisfont Contexte ;
       exclu(Contexte, justif(Principe, Source, Provenance))
                                                          aucune lecture admissible ne satisfait Contexte ;
-      exclusion_non_attestee(Contexte, Justification)    un indice, gardé et jamais appliqué (PRINCIPES_INTERPRETATION, § 3.2).
+      exclusion_non_attestee(Contexte, Justification)    un indice, gardé et jamais appliqué (PRINCIPES_INTERPRETATION, § 3.2) ;
+      prefere(Contexte, justif(Principe, Source, Provenance))
+                                                         une préférence (accord pronom-antécédent, expression figée) : elle n'entre
+                                                         ni dans la suffisante, ni dans la nécessaire, ni dans le statut (§ 13).
 
     Formes exigées (sinon une erreur : aucun fait n'est ignoré ni corrigé) :
       Site      site(Partie, Phrase, Rang), trois entiers positifs ou nuls ;
@@ -59,10 +62,10 @@ arites_(_, P, P).
 % l'identifiant du site et ne touche pas au schéma des variables de mots (e_P_I, v_P_I).
 variable_locale(site(P, Ph, R), K, v(Nom)) :-
     must_be(nonneg, P), must_be(nonneg, Ph), must_be(nonneg, R), must_be(nonneg, K),
-    atomic_list_concat([loc, P, Ph, R, K], '_', Nom).
+    atomic_list_concat([l, P, Ph, R, K], '_', Nom).
 
 site_de_la_variable(v(Nom), site(P, Ph, R)) :-
-    atom(Nom), atomic_list_concat([loc, AP, APh, AR, AK], '_', Nom),
+    atom(Nom), atomic_list_concat([l, AP, APh, AR, AK], '_', Nom),
     maplist(entier, [AP, APh, AR, AK], [P, Ph, R, _]).
 entier(A, N) :- atom_number(A, N), integer(N).
 
@@ -98,7 +101,8 @@ controler_terme_(fait_en(C, F)) :- !,
     must_be(ground, F),
     ( F = choix(S, D, Vs) -> controler_choix(S, D, Vs) ; true ).
 controler_terme_(exclu(C, J)) :- !, controler_forme_du_contexte(C), controler_justification(J).
-controler_terme_(exclusion_non_attestee(C, J)) :- controler_forme_du_contexte(C), controler_justification(J).
+controler_terme_(exclusion_non_attestee(C, J)) :- !, controler_forme_du_contexte(C), controler_justification(J).
+controler_terme_(prefere(C, J)) :- controler_forme_du_contexte(C), controler_justification(J).
 
 controler_choix(S, D, Vs) :-
     controler_site(S),
@@ -134,6 +138,7 @@ controler_contexte(Sites, Terme) :-
 contexte_de(fait_en(C, _), C).
 contexte_de(exclu(C, _), C).
 contexte_de(exclusion_non_attestee(C, _), C).
+contexte_de(prefere(C, _), C).
 
 % chaque Site=Valeur désigne un choix déclaré ; aucun choix n'est pris deux fois ; rien ne pend à bot
 controler_references(Sites, C) :-
@@ -207,8 +212,12 @@ fusionner([G|Gs], R) :-
     ).
 
 composante(Sites, Excl, Cles, comp(Cles, SitesC, ExclC)) :-
-    include([s(S, D, _, _)]>>memberchk(S-D, Cles), Sites, SitesC),
-    include([E]>>( cles(Sites, E, Ks), ord_intersect(Ks, Cles) ), Excl, ExclC).
+    include(site_de_la_composante(Cles), Sites, SitesC),
+    include(exclusion_de_la_composante(Sites, Cles), Excl, ExclC).
+% (aucune lambda à variable globale : sous library(yall) déjà chargée, l'expansion à la compilation la rendrait locale)
+site_de_la_composante(Cles, s(S, D, _, _)) :- memberchk(S-D, Cles).
+exclusion_de_la_composante(Sites, Cles, E) :- cles(Sites, E, Ks), ord_intersect(Ks, Cles).
+choix_du_site(Sites, S=V) :- member(s(S, _, Vs, _), Sites), ord_memberchk(V, Vs).
 
 % possible(+Modele, +Composantes, +Impose) : il existe une lecture admissible qui satisfait Impose
 possible(modele(Sites, _, Excl), Comps, Impose) :-
@@ -216,7 +225,7 @@ possible(modele(Sites, _, Excl), Comps, Impose) :-
     cles(Sites, Impose, Ki),
     forall(member(comp(Cles, SitesC, ExclC), Comps),
            (   ord_intersect(Cles, Ki)
-           ->  include([S=V]>>( member(s(S, _, Vs, _), SitesC), ord_memberchk(V, Vs) ), Impose, ImposeC),
+           ->  include(choix_du_site(SitesC), Impose, ImposeC),
                once(completer(SitesC, ImposeC, ExclC, _))
            ;   once(completer(SitesC, [], ExclC, _))
            )).
@@ -256,8 +265,10 @@ faits_de_la_lecture(Termes, Affectation, Liste) :-
 %              contexte n'est pas un nœud (conjonction de sites indépendants) n'est pas dans l'arbre : la nécessaire en est plus
 %              faible, jamais plus forte
 %   Restants   les faits d'au moins une lecture admissible, triés (le contenu de la suffisante : options entières)
-%   Raisons    triées : lectures_en_desaccord(Site) (A3 : les sous-arbres d'un site ne sont pas syntaxiquement identiques) et
-%              aucune_lecture_admissible(Site) (A2)
+%   Raisons    triées : lectures_en_desaccord(Site) (A3 : les sous-arbres d'un site ne sont pas syntaxiquement identiques ; et
+%              § 13 : un fait dont le contexte cite plusieurs sites qui ne sont pas sur un même chemin de l'arbre, sauf si chacun
+%              n'a qu'une option restante) et aucune_lecture_admissible(Site) (A2, seulement quand R_adm est vide : un site vidé sous
+%              un contexte, R_adm non vide, écarte ce contexte comme le ferait une exclusion)
 % A2 : sans lecture admissible, les exclusions sont déclarées inopérantes pour cet ensemble de faits : l'arbre et Restants sont
 % calculés sur les lectures grammaticales, et la raison le dit. Jamais un ensemble vide de branches.
 analyser_lectures(Termes, analyse(Temoin, Arbre, Restants, Raisons)) :-
@@ -273,10 +284,35 @@ analyser_lectures(Termes, analyse(Temoin, Arbre, Restants, Raisons)) :-
     M1 = modele(Sites1, Faits1, _),
     findall(F, ( member(f(C, F), Faits1), possible(M1, Comps1, C) ), Restants0),
     sort(Restants0, Restants),
-    desaccords(Sites1, Arbre, Desaccords),
+    desaccords(Sites1, Arbre, Desaccords0),
+    desaccords_des_contextes_joints(Sites1, Faits1, M1, Comps1, Arbre, Joints),
+    ord_union(Desaccords0, Joints, Desaccords),
     findall(lectures_en_desaccord(S), member(S, Desaccords), R1),
     findall(aucune_lecture_admissible(S), member(S, Vides), R2),
     append(R1, R2, R0), sort(R0, Raisons).
+
+% § 13 (contexte joignant plusieurs sites) : un fait possible dont le contexte clos n'est celui d'aucun nœud de l'arbre n'est pas sur
+% un seul chemin ; il n'est pas dans la nécessaire. Si l'un des choix qu'il cite a plus d'une option restante, tous les sites cités
+% sont en désaccord
+desaccords_des_contextes_joints(Sites, Faits, M, Comps, Arbre, Ss) :-
+    findall(C, contexte_de_noeud(Arbre, [], C), Noeuds0), sort(Noeuds0, Noeuds),
+    findall(K-N, ( options_restantes(Arbre, K, N) ), Restantes),
+    findall(S, ( member(f(C, _), Faits), C \== [], \+ ord_memberchk(C, Noeuds), possible(M, Comps, C),
+                 plusieurs_options(Sites, Restantes, C), member(S=_, C) ), Ss0),
+    sort(Ss0, Ss).
+
+contexte_de_noeud(noeud(_, _), C, C).
+contexte_de_noeud(noeud(_, Ouverts), C, C2) :-
+    member(ouvert(S, _, Branches), Ouverts), member(V-N, Branches), ord_add_element(C, S=V, C1), contexte_de_noeud(N, C1, C2).
+
+options_restantes(noeud(_, Ouverts), K, N) :-
+    member(ouvert(S, D, Branches), Ouverts),
+    (   K = S-D, length(Branches, N)
+    ;   member(_-Noeud, Branches), options_restantes(Noeud, K, N)
+    ).
+
+plusieurs_options(Sites, Restantes, C) :-
+    member(X, C), cle_du_choix(Sites, X, K), member(K-N, Restantes), N > 1, !.
 
 % les sites à nommer quand R_adm est vide : ceux dont chaque valeur est exclue à elle seule ; à défaut (exclusions conjointes),
 % tous les sites que citent les exclusions
@@ -374,6 +410,8 @@ renommer_(T, Locaux, R, E0, E) :-
         ;   R = v(locale(K)), K1 is K + 1, E = K1-[T-R|Vus]
         )
     ;   compound(T)
-    ->  T =.. [N|As], foldl([A, B, S0, S]>>renommer_(A, Locaux, B, S0, S), As, Bs, E0, E), R =.. [N|Bs]
+    ->  T =.. [N|As], foldl(renommer_arg(Locaux), As, Bs, E0, E), R =.. [N|Bs]
     ;   R = T, E = E0
     ).
+
+renommer_arg(Locaux, A, B, E0, E) :- renommer_(A, Locaux, B, E0, E).

@@ -1,6 +1,8 @@
 /*  Tests unitaires du module lectures.pl (faits contextualisés ; spécification de l'étape 1, §§ 2 et 11). Aucune donnée requise.
     Les atomes sont abstraits : le module ne connaît ni langue ni requête. Les contre-modèles CM3, CM3 bis et CM4 sont ceux de la
     revue formelle de l'étape 1.  */
+% yall est chargée AVANT le module : ses lambdas seraient alors expansées à la compilation (régression)
+:- use_module(library(yall)).
 :- use_module('../../oedipamaas/socle/lectures').
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -79,7 +81,7 @@ test(exclusion_retire_la_valeur, A == analyse(temoin([S=b]), noeud([], [ouvert(S
     analyser_lectures([choix(S, coordination, [a, b]), fait_en([S=a], fa), fait_en([S=b], fb), exclu([S=a], J)], A).
 
 % une contradiction entre les deux derniers de 40 sites : les composantes se résolvent à part (pas de parcours du produit)
-test(composantes_independantes, [condition(T < 2.0), nondet]) :-
+test(composantes_independantes, [true(T < 2.0), nondet]) :-
     numlist(1, 40, Ns),
     findall(choix(site(1, 1, I), coordination, [a, b]), member(I, Ns), Cs),
     findall(exclu([site(1, 1, 39)=X, site(1, 1, 40)=Y], justif(p2, essai, e)), ( member(X, [a, b]), member(Y, [a, b]) ), Es),
@@ -157,3 +159,33 @@ test(produit_de_rien, P == 1) :- produit_des_arites([], P).
 test(formule_libre_refusee, error(instantiation_error)) :- produit_des_arites([_], _).
 
 :- end_tests(lectures_borne).
+
+:- begin_tests(lectures_paragraphe_13).
+
+% une préférence n'écarte rien et n'entre ni dans le témoin, ni dans l'arbre, ni dans les raisons
+test(preference_hors_du_calcul) :-
+    s1(S), j(J),
+    Fs = [choix(S, coordination, [a, b]), fait_en([S=a], fa), fait_en([S=b], fb)],
+    analyser_lectures(Fs, A), analyser_lectures([prefere([S=b], J)|Fs], B), A == B,
+    lectures_admissibles([prefere([S=b], J)|Fs], Ls), Ls == [[S=a], [S=b]].
+test(preference_mal_formee, error(type_error(justification, _))) :-
+    s1(S), lectures_admissibles([choix(S, coordination, [a]), prefere([S=a], parce_que)], _).
+
+% un fait dont le contexte joint deux sites indépendants n'est sur aucun chemin : désaccord sur les deux
+test(contexte_joignant_deux_sites, R == [lectures_en_desaccord(S1), lectures_en_desaccord(S2)]) :-
+    s1(S1), s2(S2),
+    analyser_lectures([choix(S1, coordination, [a, b]), choix(S2, coordination, [c, d]), fait_en([S1=a, S2=c], f)],
+                      analyse(_, _, _, R)).
+% sauf si chacun n'a qu'une option restante
+test(contexte_joint_a_option_unique, R == []) :-
+    s1(S1), s2(S2),
+    analyser_lectures([choix(S1, coordination, [a]), choix(S2, coordination, [c]), fait_en([S1=a, S2=c], f)],
+                      analyse(_, _, _, R)).
+
+% un site imbriqué vidé, R_adm non vide : son contexte est écarté, sans aucune_lecture_admissible
+test(site_imbrique_vide, A == analyse(temoin([S1=b]), noeud([], [ouvert(S1, coordination, [b-noeud([fb], [])])]), [fb], [])) :-
+    s1(S1), s2(S2), j(J),
+    analyser_lectures([choix(S1, coordination, [a, b]), fait_en([S1=a], choix(S2, coordination, [c])),
+                       fait_en([S1=a], fa), fait_en([S1=b], fb), exclu([S1=a, S2=c], J)], A).
+
+:- end_tests(lectures_paragraphe_13).
