@@ -932,3 +932,161 @@ def test_sortie_reelle_somme_des_cases_egale_nombre_de_codes():
         assert j["codes_juges_retrouves"] + j["codes_sans_jugement"] == attendu
     jt = r["jointure"]
     assert jt["codes_juges_retrouves"] + jt["jugements_sans_code"] == jt["jugements"]
+
+
+# --------------------------------------------------------------------------- jugements sans poids (« Entrées »)
+# ATTRIBUTION_PREUVE.md : `sans_poids` compte toutes les lignes sans champ `poids`, jointes ou non ;
+# `melange_pondere` est vrai s'il y en a et s'il y a aussi des lignes pondérées ; une ligne d'avertissement est alors
+# écrite dans le .md (section « Jointure ») et sur stderr ; aucun refus, aucune estimation changée (poids 1).
+# Le texte de l'avertissement n'est pas fixé : on exige seulement qu'il parle des poids.
+
+PARLE_DES_POIDS = re.compile(r"poids|pondér", re.IGNORECASE)
+
+
+def lancer_poids(dossier, docs, jug, **kw):
+    """Commande réussie (aucun refus). Rend (résultat, lignes de stderr sur les poids, section « Jointure »)."""
+    p, r = lancer(dossier, docs, jug, **kw)
+    assert p.returncode == 0, p.stderr
+    assert r is not None
+    md = (dossier / "r.md").read_text(encoding="utf-8")
+    sections = [s for s in re.split(r"(?m)^#{1,6}[ \t]+", md) if s.startswith("Jointure")]
+    assert sections, "pas de section « Jointure » dans le .md"
+    # les nombres sont neutralisés pour comparer deux sections de même gabarit
+    jointure = [re.sub(r"\d+", "N", x.strip()) for s in sections for x in s.splitlines()[1:] if x.strip()]
+    return r, [x for x in p.stderr.splitlines() if PARLE_DES_POIDS.search(x)], jointure
+
+
+def champs_poids(r):
+    j = r["entrees"]["jugements"]
+    assert type(j["sans_poids"]) is int and type(j["melange_pondere"]) is bool, j
+    return j["sans_poids"], j["melange_pondere"]
+
+
+def sans_avertissement(stderr, jointure):
+    assert stderr == [], stderr
+    fautives = [x for x in jointure if PARLE_DES_POIDS.search(x) and re.search(r"(?i)avertissement|attention", x)]
+    assert fautives == [], fautives
+
+
+def completer(jug, un=1):
+    return [j if "poids" in j else dict(j, poids=un) for j in jug]
+
+
+def depouiller(jug, garder=()):
+    """Retire `poids` de toutes les lignes, sauf celles dont le rang est dans `garder`."""
+    return [j if i in garder else {k: v for k, v in j.items() if k != "poids"} for i, j in enumerate(jug)]
+
+
+def test_aucun_poids_toutes_les_lignes_comptees_sans_avertissement(tmp_path):
+    docs, base = corpus_quatre_cases()
+    jug = depouiller(base + [jugement("absent", "Z1", "juste"), jugement("d1", "Z2", "fausse")])
+    r, stderr, jointure = lancer_poids(tmp_path, docs, jug)
+    assert champs_poids(r) == (len(base) + 2, False)
+    sans_avertissement(stderr, jointure)
+    verifier_tout(r, docs, jug)
+
+
+def test_tous_ponderes_dont_des_poids_un_explicites(tmp_path):
+    docs, base = corpus_quatre_cases()
+    jug = base + [jugement("absent", "Z1", "juste", 1), jugement("d1", "Z2", "fausse", "1")]
+    r, stderr, jointure = lancer_poids(tmp_path, docs, jug)
+    assert champs_poids(r) == (0, False)
+    sans_avertissement(stderr, jointure)
+
+
+def test_fichier_de_jugements_vide(tmp_path):
+    r, stderr, jointure = lancer_poids(tmp_path, [document("d", [code("A1")])], [])
+    assert champs_poids(r) == (0, False)
+    sans_avertissement(stderr, jointure)
+
+
+def test_melange_compte_exact_lignes_non_jointes_comprises_et_avertissement(tmp_path):
+    docs, base = corpus_quatre_cases()
+    docs = docs + [document_en_erreur("casse")]
+    jug = depouiller(base, garder=range(3, len(base))) + [   # 3 lignes jointes sans poids
+        jugement("absent", "Z1", "juste"),                   # document absent
+        jugement("d1", "Z2", "fausse"),                      # notation non rendue
+        jugement("casse", "A1", "indecidable"),              # document en erreur
+        jugement("absent", "Z3", "juste", 9),                # non jointe et pondérée : non comptée
+    ]
+    r, stderr, jointure = lancer_poids(tmp_path / "mel", docs, jug)
+    assert champs_poids(r) == (6, True)
+    assert len(stderr) == 1, stderr
+    _, _, pondere = lancer_poids(tmp_path / "pond", docs, completer(jug))
+    _, _, nu = lancer_poids(tmp_path / "nu", docs, depouiller(jug))
+    avertissement = [x for x in jointure if x not in pondere and x not in nu]
+    assert any(PARLE_DES_POIDS.search(x) for x in avertissement), (jointure, pondere, nu)
+    verifier_tout(r, docs, jug)                              # les lignes sans poids valent 1
+
+
+@pytest.mark.parametrize("ligne_nue", [jugement("d1", "A1", "juste"), jugement("absent", "Z9", "fausse")],
+                         ids=["jointe", "non_jointe"])
+def test_melange_une_seule_ligne_sans_poids(tmp_path, ligne_nue):
+    docs, base = corpus_quatre_cases()
+    cle = (ligne_nue["document"], ligne_nue["notation"])
+    jug = [j for j in base if (j["document"], j["notation"]) != cle] + [ligne_nue]
+    r, stderr, _ = lancer_poids(tmp_path, docs, jug)
+    assert champs_poids(r) == (1, True)
+    assert len(stderr) == 1, stderr
+    verifier_tout(r, docs, jug)
+
+
+@pytest.mark.parametrize("ponderee", [jugement("d1", "A1", "juste", 1), jugement("absent", "Z9", "juste", "5/2")],
+                         ids=["jointe_poids_un", "non_jointe"])
+def test_melange_une_seule_ligne_ponderee(tmp_path, ponderee):
+    docs, base = corpus_quatre_cases()
+    cle = (ponderee["document"], ponderee["notation"])
+    jug = depouiller([j for j in base if (j["document"], j["notation"]) != cle]) + [ponderee]
+    r, stderr, _ = lancer_poids(tmp_path, docs, jug)
+    assert champs_poids(r) == (len(jug) - 1, True)
+    assert len(stderr) == 1, stderr
+
+
+def generer_melange(graine):
+    """Corpus de `generer`, poids tirés ligne à ligne ; au moins une ligne jointe pondérée et une ligne nue."""
+    docs, jug = generer(graine)
+    rnd = random.Random(graine + 2)
+    docs.append(document("temoin", [code("T1"), code("T2")]))
+    jug = [dict(j) for j in jug]
+    for j in jug:
+        if rnd.random() < 0.5:
+            j.pop("poids", None)
+        else:
+            j.setdefault("poids", rnd.choice(["3/7", 4, 0.5]))
+    jug += [jugement("temoin", "T1", "juste", "2/3"), jugement("temoin", "T2", "fausse")]
+    rnd.shuffle(jug)
+    return docs, jug
+
+
+@pytest.mark.parametrize("un", [1, "1"], ids=repr)
+@pytest.mark.parametrize("graine", [GRAINE_FIXE + i for i in range(6)]
+                         + [GRAINE_VARIABLE * 1000 + i for i in range(3)])
+def test_metamorphique_poids_un_explicite_ne_change_aucune_estimation(tmp_path, graine, un):
+    docs, jug = generer_melange(graine)
+    nues = sum("poids" not in j for j in jug)
+    try:
+        commune = [ecrire(tmp_path / "s.jsonl", docs)]  # même fichier : `documents` porte son chemin
+        a, stderr_a, _ = lancer_poids(tmp_path / "a", None, jug, entrees=commune)
+        b, stderr_b, jointure_b = lancer_poids(tmp_path / "b", None, completer(jug, un), entrees=commune)
+        assert champs_poids(a) == (nues, True)
+        assert champs_poids(b) == (0, False)
+        assert len(stderr_a) == 1, stderr_a
+        sans_avertissement(stderr_b, jointure_b)
+        for cle in ("langues", "jointure", "documents"):
+            assert a[cle] == b[cle], cle
+        verifier_tout(a, docs, jug)
+    except (AssertionError, KeyError) as e:
+        raise AssertionError(f"graine {graine} : {e!r}") from e
+
+
+def test_sans_aucun_poids_poser_un_ne_change_que_les_parts_ponderees(tmp_path):
+    """Cas limite de la propriété précédente : « null si aucun jugement ne donne de `poids` » (« Sorties »)."""
+    docs, base = corpus_quatre_cases()
+    jug = depouiller(base)
+    a, _, _ = lancer_poids(tmp_path / "a", docs, jug)
+    b, _, _ = lancer_poids(tmp_path / "b", docs, completer(jug))
+    ca = a["langues"]["fr"]["tableau"]["compilee"]["mot_egal_type"]
+    cb = b["langues"]["fr"]["tableau"]["compilee"]["mot_egal_type"]
+    assert ca["part_du_volume_ponderee"] is None and cb["part_du_volume_ponderee"] is not None
+    for cle in ("codes", "justes", "faux", "indecidables", "precision_ponderee", "part_du_volume", "part_des_justes"):
+        assert ca[cle] == cb[cle], cle

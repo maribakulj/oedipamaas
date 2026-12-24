@@ -111,3 +111,15 @@ def test_echantillon_de_faux_reproductible_et_sans_texte(tmp_path):
     assert len(lignes) == 3
     assert all(set(x) == {"document", "notation", "langue", "case", "indicateurs"} for x in lignes)
     assert ap.main(args[:-2]) == 2                                                  # sans graine
+
+
+@pytest.mark.parametrize("poids, attendu", [(("3", None), (1, True)), ((None, None), (2, False)), (("3", "1"), (0, False))])
+def test_jugements_sans_poids_comptes_et_melange_signale(tmp_path, capsys, poids, attendu):
+    s = ecrire(tmp_path / "s.jsonl", [document("d1", [code("a"), code("b")])])
+    j = ecrire(tmp_path / "j.jsonl", [{"document": "d1", "notation": n, "reponse": "juste", **({"poids": p} if p else {})}
+                                      for n, p in zip("ab", poids)])
+    assert ap.main([s, "--jugements", j, "--json", str(tmp_path / "r.json"), "--md", str(tmp_path / "r.md")]) == 0
+    d = json.loads((tmp_path / "r.json").read_text(encoding="utf-8"))["entrees"]["jugements"]
+    assert (d["sans_poids"], d["melange_pondere"]) == attendu
+    for texte in (capsys.readouterr().err, (tmp_path / "r.md").read_text(encoding="utf-8")):
+        assert ("mêle des lignes pondérées et non pondérées" in texte) is attendu[1]

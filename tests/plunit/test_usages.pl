@@ -466,7 +466,7 @@ test(la_sortie_1_2_privee_des_champs_ajoutes_est_la_sortie_1_1) :-
             Codes),
     forall(( member(Code, Codes), Code = code(_, St0, _, _), \+ memberchk(St0, [suffisante_ecartee, suffisante_mal_formee, contradictoire,
                                                                           non_certifie, incomplet]) ),
-           ( Regl = r(300000, 30000, [], []),
+           ( Regl = r(300000, 30000, [], [], []),        % r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins) : reglage_complet/2
              sortie_noyau:un_code_1_1(fr, Regl, true, K, Kv, Us, Code, J0),
              sortie_noyau:un_code(fr, Regl, true, K, Kv, Us, Code, J),
              % privée de usage et des appui_lexical des preuves, la sortie 1.2 est exactement J0
