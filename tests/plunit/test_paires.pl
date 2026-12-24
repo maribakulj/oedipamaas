@@ -13,7 +13,14 @@
 :- dynamic analyse/2.
 udpipe_configure :- getenv('OEDIPAMAAS_UDPIPE', _), getenv('OEDIPAMAAS_MODELES', _).
 
+% Le lecteur consulte le lexique des noms joints dès qu'un texte porte une forme candidate (« Le Sacrifice d'Isaac. ») ; ce
+% test lit sans base : il fournit lui-même le lexique, vide (un lexique vide est une donnée valide ; seul un lexique absent est
+% une erreur : docs/CAMPAGNE_B_D1C.md § 7). Les attendus des paires sont inchangés.
+fournir_le_lexique :-
+    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true ; dynamic(noms_joints_index:nom_joint/1) ).
+
 preparer :-
+    fournir_le_lexique,
     retractall(analyse(_, _)),
     forall(member(L, [fr, en]),
            ( findall(T, ( paire(_, L, A, _, B, _), member(T, [A, B]) ), Ts0), sort(Ts0, Ts),

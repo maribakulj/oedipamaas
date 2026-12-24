@@ -26,6 +26,10 @@
     Les entrées des produits aval comprennent les produits amont : un produit amont reconstruit sans son aval est détecté (entrée
     modifiée), et le contrôle des trois maillons à chaque lancement vérifie ainsi la chaîne entière.
 
+    Un produit annexe, noms_joints_index.pl (le lexique des noms joints, outils/noms_joints/construire_noms_joints.pl), porte la même
+    empreinte : il ne dépend d'aucun maillon, mais definitions_index et requetes_index le lisent (il est dans leurs entrées : le changer
+    les périme), et controler_chaine/3 le contrôle quand il est dans la base.
+
     controler_produit(+Base, +Racine, +Produit, -Verdict)
         Verdict : ok | perime(Raison), avec Raison :
           sans_empreinte_de_code           le produit n'en porte pas (un produit antérieur à ce contrôle) ;
@@ -37,10 +41,11 @@
           differences(Liste)               Liste : [Nom-Etat], Etat : modifie | absent ; Nom : « Rel » d'un fichier du dépôt, ou
                                            « base:Nom » d'une entrée ; triée.
     controler_chaine(+Base, +Racine, -Maillons)
-        Maillons : [Produit-Raison] des maillons périmés, dans l'ordre de la chaîne ([] : la chaîne est à jour). Un produit absent de la
-        base n'est pas un maillon périmé : il n'est pas chargé, et la chaîne s'arrête à lui. Un fichier commun à plusieurs maillons (le
-        code, les produits, les entrées de la base) n'est haché qu'une fois par contrôle ; les empreintes ainsi retenues ne vivent que
-        le temps de ce contrôle (aucune n'est gardée d'un appel à l'autre : un fichier modifié est vu au contrôle suivant).  */
+        Maillons : [Produit-Raison] des produits périmés, l'annexe puis les maillons dans l'ordre de la chaîne ([] : tout est à jour).
+        Un produit absent de la base n'est pas un maillon périmé : il n'est pas chargé, et la chaîne s'arrête à lui. Un fichier commun à
+        plusieurs produits (le code, les produits, les entrées de la base) n'est haché qu'une fois par contrôle ; les empreintes ainsi
+        retenues ne vivent que le temps de ce contrôle (aucune n'est gardée d'un appel à l'autre : un fichier modifié est vu au contrôle
+        suivant).  */
 :- module(empreinte_code, [ racine_du_depot/1,           % -Racine : le dossier du dépôt (celui qui contient oedipamaas/socle)
                             chaine_de_la_base/1,          % -[Produit] : les maillons, dans l'ordre de production
                             fichiers_du_code/3,           % +Racine, +Extras, -[Rel-Sha256] : les fichiers du dépôt chargés (source_file/1)
@@ -73,7 +78,7 @@ chaine_de_la_base([libelles_lus, definitions_index, requetes_index]).
 % empreinte, mais il n'est PAS un maillon de la chaîne : il n'est contrôlé que par la politique qui le demande (preference.pl), jamais
 % par controler_chaine/3
 fichier_empreinte_produit(Base, Produit, F) :-
-    must_be(oneof([libelles_lus, definitions_index, requetes_index, rangs_sens]), Produit),
+    must_be(oneof([libelles_lus, definitions_index, requetes_index, rangs_sens, noms_joints_index]), Produit),
     atom_concat(Produit, '.code.empreinte', N), directory_file_path(Base, N, F).
 
 fichier_du_produit(Base, Produit, F) :- atom_concat(Produit, '.pl', N), directory_file_path(Base, N, F).
@@ -193,11 +198,12 @@ controler_produit_retenu(Base, Racine, Produit, Verdict, Hs0, Hs) :-
     ;   Verdict = perime(empreinte_illisible), Hs = Hs0
     ).
 
-% controler_chaine(+Base, +Racine, -Maillons) : les maillons présents dans la base et périmés, dans l'ordre de la chaîne
+% controler_chaine(+Base, +Racine, -Maillons) : les produits présents dans la base et périmés : le lexique des noms joints, puis les
+% maillons dans l'ordre de la chaîne
 controler_chaine(Base, Racine, Maillons) :-
     chaine_de_la_base(Chaine),
     empty_assoc(Hs0),                                           % les empreintes de ce contrôle, et de lui seul
-    foldl(controler_maillon(Base, Racine), Chaine, Ls, Hs0, _),
+    foldl(controler_maillon(Base, Racine), [noms_joints_index|Chaine], Ls, Hs0, _),
     append(Ls, Maillons).
 
 % [Produit-Raison] si le maillon est présent et périmé, [] sinon

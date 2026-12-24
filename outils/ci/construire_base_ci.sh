@@ -15,7 +15,8 @@
 #     (morphosem/5 non vide ; demande xlrd, dépendance de compilation, épinglée dans outils/ci/requirements-ci.in) ;
 #   - les libellés d'Iconclass sont lus par UDPipe 1 (OEDIPAMAAS_LIBELLES_UDPIPE=1) et non par Stanza, le lecteur de la base
 #     intégrale (D18) : la CI n'a pas les modèles de Stanza ;
-#   - les trois maillons dérivés du code (libelles_lus.pl, definitions_index.pl, requetes_index.pl) sont produits par
+#   - les trois maillons dérivés du code (libelles_lus.pl, definitions_index.pl, requetes_index.pl), et avant eux le lexique des
+#     noms joints (noms_joints_index.pl), sont produits par
 #     outils/base/reconstruire_chaine.pl (avec --udpipe) puis contrôlés (--controle : « chaîne à jour ») ; chacun porte donc son
 #     PRODUIT.code.empreinte, sans quoi la commande refuserait la base (`index_perime`, code 2) ;
 #   - la correction C14 (défaut de la ressource ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 8) est DÉCLARÉE absente
@@ -81,7 +82,7 @@ python3 -c 'import json, sys; m = json.load(open(sys.argv[1], encoding="utf-8"))
   "$BASE/manifeste-ressources.json" || { echo "base de la CI : ressources compilées sans liens morphosémantiques" >&2; exit 1; }
 grep -q '^morphosem(' "$BASE/ressources.pl" || { echo "base de la CI : ressources.pl ne porte aucun fait morphosem/5" >&2; exit 1; }
 
-for f in iconclass.qlf wordnet.qlf ressources.qlf libelles_lus.pl libelles_lus.code.empreinte definitions_index.pl definitions_index.code.empreinte \
+for f in iconclass.qlf wordnet.qlf ressources.qlf noms_joints_index.pl noms_joints_index.code.empreinte libelles_lus.pl libelles_lus.code.empreinte definitions_index.pl definitions_index.code.empreinte \
          requetes_index.pl requetes_index.code.empreinte; do
   test -s "$BASE/$f" || { echo "base de la CI : $f manquant" >&2; exit 1; }
 done

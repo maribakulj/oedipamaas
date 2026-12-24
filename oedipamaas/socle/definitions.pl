@@ -43,6 +43,7 @@
 :- use_module(interpretation, []).
 :- use_module(libelles_iconclass, []).
 :- use_module(sujets, []).
+:- use_module(noms_propres, [role_titre_de_saint/1]).
 
 % Le type est recalculé sur la lecture en cache (libelles_iconclass:type_de_libelle/4) : changer la typologie ne
 % demande pas de relire les libellés
@@ -603,14 +604,9 @@ mot_cle_nom(Kn, Mcs, K, S, A) :-
     member(Mc, Mcs), sub_atom(Mc, _, _, _, ' ('),
     sub_atom(Mc, 0, 1, _, Ini), char_type(Ini, upper(_)),
     raisonnement:tete_mot_cle(Mc, Nom), raisonnement:normaliser_nom(Nom, K),
-    ( titre_de_saint(Mc) -> S = saint ; S = autre ),
+    ( role_titre_de_saint(Mc) -> S = saint ; S = autre ),
     ( nom_de_la_personne(Mc, K, Kn) -> A = adm ; A = non ),
     ( S == saint ; A == adm ).
-% le rôle entre parenthèses est un titre de saint : « (St) », « (St.) », « (Ste) », « (Sts) », « (Saint) »… (ceux de
-% nom_de_la_personne/3, plus le pluriel : « (Sts) », « (Stes) »)
-titre_de_saint(Mc) :-
-    sub_atom(Mc, B, _, _, '('), sub_atom(Mc, B, _, 0, R0), downcase_atom(R0, R),
-    re_match("^\\((sts?\\.?|stes?\\.?|saint|sainte|san|santa|santo|sankt|sv\\.?|s\\.)\\)", R), !.
 nomme_plusieurs_personnes(Kn, Ks) :-
     Kn = [K0], \+ paire([K0]),
     member(A, Ks), member(B, Ks), A @< B, \+ meme_personne([A], B), \+ meme_personne([B], A), !.

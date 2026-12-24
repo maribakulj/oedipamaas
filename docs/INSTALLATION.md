@@ -335,6 +335,11 @@ entrées.
 | `definitions_index.pl` : les définitions, statuts et sens de chaque notation | `outils/definitions/compiler_definitions.pl` | `libelles_lus.pl`, `ressources.qlf`, `iconclass.qlf`, `wordnet.qlf` |
 | `requetes_index.pl` : une requête compilée par notation et par langue (81 394 faits) | `outils/requetes/compiler_tout.pl` | `definitions_index.pl`, `libelles_lus.pl`, `ressources.qlf`, `iconclass.qlf`, `wordnet.qlf` |
 
+Avant eux, un produit annexe, `noms_joints_index.pl` (le lexique des noms joints par une particule, lot 1 bis D1c :
+`outils/noms_joints/construire_noms_joints.pl`, depuis `iconclass.qlf` et `wordnet.qlf`) : le lecteur le consulte (« Joseph of
+Arimathaea » est un seul nom) et son absence est une erreur. `definitions_index.pl` et `requetes_index.pl` le lisent : il est dans
+leurs entrées. Le script ci-dessous le construit s'il est périmé, s'il manque alors qu'un maillon est à refaire, ou avec `--tout`.
+
 **Les produire** : un seul script, dans l'ordre, dans le dossier de la base (`iconclass.qlf`, `wordnet.qlf` et `ressources.qlf` y sont
 déjà : « Base compilée », ci-dessus) :
 

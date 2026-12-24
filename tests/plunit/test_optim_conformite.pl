@@ -747,9 +747,14 @@ test(limite_la_derogation_sert_et_marque) :-
 
 % --- sur la base réelle ------------------------------------------------------------------------------------------------
 % les fichiers que la chaîne de cette base doit hacher, d'après les empreintes (produits, code sous la racine, entrées)
+% docs/CAMPAGNE_B_D1C.md, § 2 : le lexique des noms joints (noms_joints_index.pl) a son empreinte et « entre dans
+% l'empreinte de la base (péremption, comme les autres index) » : il est contrôlé avant les trois maillons.
+% Ancien attendu (avant D1c), gardé pour mémoire : [libelles_lus, definitions_index, requetes_index]
+produits_controles([noms_joints_index, libelles_lus, definitions_index, requetes_index]).
 fichiers_attendus(B, R, Fs) :-
+    produits_controles(Ps),
     findall(F,
-            ( member(P, [libelles_lus, definitions_index, requetes_index]),
+            ( member(P, Ps),
               atom_concat(P, '.pl', NP), directory_file_path(B, NP, Src), exists_file(Src),
               atom_concat(P, '.code.empreinte', NE), directory_file_path(B, NE, E), exists_file(E),
               read_term_from_file_(E, code_produit(2, _, _, _, Cs, Es, _)),
@@ -769,7 +774,9 @@ test(un_hachage_par_fichier_distinct_et_memes_verdicts) :-
     fichiers_attendus(B, R, Attendus),
     hachages(controler_chaine(B, R, M), Fs),
     msort(Fs, Tries), assertion(Tries == Attendus),
-    findall(P-Rs, ( member(P, [libelles_lus, definitions_index, requetes_index]),
+    % ancien attendu (avant D1c) : member(P, [libelles_lus, definitions_index, requetes_index]) (docs/CAMPAGNE_B_D1C.md, § 2)
+    produits_controles(Ps),
+    findall(P-Rs, ( member(P, Ps),
                     atom_concat(P, '.pl', N), directory_file_path(B, N, F), exists_file(F),
                     controler_produit(B, R, P, perime(Rs)) ), Seuls),
     assertion(Seuls == M),

@@ -446,3 +446,9 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 23/12 | précision E11 : adjudication des 30 désaccords ; contre-annotation à l'aveugle de 15 % | semantic-auditor (3 délégations) | Opus (alias du frontmatter ; version exacte non vérifiée) | frontmatter | — | κ 0,81 (fr), 0,93 (en) |
 | 23/12 | précision E11 : estimation et intervalles ; revue indépendante | python-engineer ; code-reviewer | Sonnet (rapport) | frontmatter | — | `docs/mesures/PRECISION_E11_2312.md` |
 | 23/12 | précision E11 : archives privée et publique | data-operator | Haiku (rapport) | frontmatter | — | banc-graphes 303a03ed |
+| 21/12 | campagne B, lot 1 : réfection des références de la commande en flux (D2) | python-engineer | Sonnet 5.5 (rapport) | frontmatter | outil de réfection perdu, reconstruit | `tests/donnees_flux/LISEZMOI.md`, sixième étape |
+| 22-23/12 | campagne B, pilote : fiches v2 et v3 (après D2, après #84) | python-engineer (2) | Sonnet (rapports) | frontmatter | lecture des libellés dégradée après #84 : signalée | dossier `pilote_v3_2312` (fichiers du projet) |
+| 22-24/12 | campagne B, D1c : implémentation, amendements v2 et § 9, vérification sur main | prolog-engineer (3) | Sonnet (rapports) | frontmatter | test existant sans lexique ; élargissement du lexique retiré | `CAMPAGNE_B_D1C.md` |
+| 22-24/12 | campagne B, D1c : tests d'après la spécification (v1, v2, § 9), mutations | test-engineer (3) | Sonnet (rapports) | frontmatter | ambiguïtés de spécification remontées puis tranchées | 81 + 63 tests ; mutations 42/50 puis 63/71 tuées |
+| 23/12 | campagne B, D1c : revue ciblée | semantic-auditor | Opus (frontmatter) | frontmatter | homonymes laïcs, « d’ » : limites déclarées (§ 8) | accepté avec corrections, aucune bloquante |
+| 22-24/12 | campagne B, D1c : spécification, amendements, décisions § 8 et § 9 | orchestrateur | Opus 5.5 | — | — | `CAMPAGNE_B_D1C.md` |
