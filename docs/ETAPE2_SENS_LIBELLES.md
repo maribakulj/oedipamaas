@@ -414,6 +414,35 @@ Ce rectificatif l'emporte sur les §§ 4.2 à 4.6 là où ils diffèrent. Il sui
   conditions ci-dessus, avec la clôture de l'inventaire anglais attestée et une mesure d'au moins 368 arêtes forcées
   sans faute avant toute activation.
 
+### 4.8 Principe de robustesse : un retrait tient pour tous les choix admissibles de la ressource
+
+Ce paragraphe l'emporte sur les arbitrages ponctuels du § 4.7 qui portent sur les sommets (arête de graphie, mot
+retenu, casse, composés) ; il les remplace par une seule règle.
+
+**Constat.** Chaque arbitrage ponctuel a ouvert une variante du même défaut. Unir des sens, ignorer la casse ou admettre
+plusieurs mots pour un point ne sont pas des opérations monotones : un sens de plus peut absorber un concurrent et
+rendre une arête vitale (25F23(BADGER) par le sens *Badger* ; 25G3(ACER) par le genre *Acer* ; « glasses » / « verre »
+selon le mot retenu). La cause est commune : la ressource fait un choix que rien n'impose, et le retrait dépend de ce
+choix.
+
+**Règle.** Une lecture de la ressource est un choix, pour chaque jeton et chaque point, parmi les variantes admissibles :
+- le mot retenu : la forme, le lemme ou, en anglais, une forme de base de WordNet ;
+- l'inventaire : à casse exacte ou sans casse ;
+- le découpage : un composé contigu qui a un sens dans K, ou ses jetons séparés.
+
+Un retrait n'est admis que s'il est obtenu dans **chaque** lecture : le point fixe de la composante, calculé lecture
+par lecture, retire la valeur dans toutes. Le domaine restant d'un point est l'**union** de ses domaines restants sur
+les lectures. C'est la supervaluation appliquée aux choix de la ressource elle-même : ce qui n'est vrai que dans
+certaines lectures n'est pas établi.
+
+**Conséquences.**
+- Le résultat ne dépend plus d'aucun choix de la ressource, et le vérificateur n'a plus à contrôler un choix : il
+  énumère les lectures lui-même, depuis l'analyse du libellé, et refait le point fixe dans chacune.
+- La règle est antitone : ajouter une variante admissible ne crée jamais de retrait.
+- Le nombre de lectures est borné par notation ; au-delà de la borne B du § 5.2, la notation n'est pas lue.
+- Les retraits contestés (BADGER, ACER, « glasses ») tombent si une lecture les évite. LORRAINE CROSS tombe aussi si la
+  lecture à casse exacte ne l'obtient pas : c'est le prix de la prudence, accepté.
+
 ## 5. Ce que vaut l'atome après élimination (question 3)
 
 ### 5.1 Trois choses séparées
