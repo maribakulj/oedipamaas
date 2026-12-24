@@ -3,7 +3,7 @@
 
     ecrire_ressource(+Fichier, +Ressource)
         Ressource = ressource(Version, Points, DomainesInitiaux, Exclusions, Domaines, MemePoints, Appariements, Temoins,
-        Premisses, Contradictions) : des listes de faits (ou, pour Version, le terme v/3). Chaque liste est triée par l'ordre
+        Premisses, Contradictions, Suspensions) : des listes de faits (ou, pour Version, le terme v/3). Chaque liste est triée par l'ordre
         standard (sans doublon) ; tout terme doit être clos et de la forme attendue. Écrite sous un nom temporaire puis
         renommée ; deux calculs donnent les mêmes octets.
 
@@ -23,7 +23,7 @@
 
 % les prédicats de la ressource, dans l'ordre d'écriture (celui du § 6.2)
 predicats([ version_typage/1, point/6, domaine_initial/3, exclusion/4, domaine/3, meme_point/3, appariement/4, temoin/2,
-            premisse/2, contradiction/3 ]).
+            premisse/2, contradiction/3, suspension/3 ]).
 
 forme(version_typage(v(_, empreintes(Es), borne_cas(B)))) :- is_list(Es), integer(B), B > 0.
 forme(point(p(N, L, A), N, L, A, Cat, W)) :- atom(N), atom(L), atom(Cat), atom(W), ancre(A).
@@ -35,6 +35,9 @@ forme(appariement(_, p(_, _, _), p(_, _, _), vitale(As))) :- is_list(As).
 forme(temoin(comp(p(_, _, _)), A)) :- is_list(A).
 forme(premisse(_, F)) :- ( F = attestee(_) -> true ; F = postulat(_, _) -> true ; F = hypothese(_, _, _) ).
 forme(contradiction(comp(p(_, _, _)), Cs, Pr)) :- is_list(Cs), is_list(Pr).
+forme(suspension(p(_, _, _), C, Vs)) :- C = cls(_), contrainte(C), is_list(Vs), Vs \== [], maplist(verbe, Vs).
+
+verbe(verbe_de_changement(N, L, W, S)) :- atom(N), atom(L), atom(W), integer(S).
 
 ancre(cle(K)) :- !, atom(K).
 ancre(A) :- atom(A), !.
@@ -48,9 +51,9 @@ contrainte(ac(comp(_), S)) :- is_list(S).
 
 verifier(T) :- ( ground(T), forme(T) -> true ; domain_error(fait_de_typage_libelles, T) ).
 
-ecrire_ressource(Fichier, ressource(V, Ps, DIs, Es, Ds, Ms, As, Ts, Prs, Cs)) :-
+ecrire_ressource(Fichier, ressource(V, Ps, DIs, Es, Ds, Ms, As, Ts, Prs, Cs, Sus)) :-
     must_be(atom, Fichier),
-    Listes = [[version_typage(V)], Ps, DIs, Es, Ds, Ms, As, Ts, Prs, Cs],
+    Listes = [[version_typage(V)], Ps, DIs, Es, Ds, Ms, As, Ts, Prs, Cs, Sus],
     maplist([L0, L]>>( must_be(list, L0), maplist(typage_ressource:verifier, L0), sort(L0, L) ), Listes, Triees),
     predicats(Preds),
     maplist([N/A, Faits]>>forall(member(F, Faits), functor(F, N, A)), Preds, Triees),

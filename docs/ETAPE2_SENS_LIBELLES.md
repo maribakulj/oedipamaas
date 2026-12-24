@@ -443,7 +443,7 @@ par chargement contrôlé, comme `definitions_index.pl`. Faits (termes clos, éc
 
 ```prolog
 :- module(typage_libelles, [version_typage/1, point/6, domaine_initial/3, exclusion/4, domaine/3,
-                            meme_point/3, appariement/4, temoin/2, premisse/2, contradiction/3]).
+                            meme_point/3, appariement/4, temoin/2, premisse/2, contradiction/3, suspension/3]).
 version_typage(v(Version, empreintes(Entrees), borne_cas(B))).
     % Entrees : [iconclass-H, wordnet-H, k-H, sortes-H, definitions_index-H, code-H]
 point(P, N, L, Ancre, Cat, Mot).          % P = p(N, L, Ancre), canonique
@@ -455,7 +455,22 @@ appariement(N, Pen, Pfr, vitale(Aretes)). % l'arête est dans tout couplage maxi
 temoin(Comp, Affectation).                % une affectation complète admissible
 premisse(Pr, Fondement).                  % attestee(Prov) | postulat(Id, Prov) | hypothese(Nature, Prov, Cond)
 contradiction(Comp, Contraintes, Premisses).
+suspension(P, cls(Q), Verbes).            % axiome suspendu (§ 4.6) pour la contrainte entre P et Q (cls([Q1,Q2,…]) si têtes
+                                          % disjonctives) ; Verbes = [verbe_de_changement(Notation, Langue, Mot, Synset)],
+                                          % Notation : celle du point ou un ancêtre, dont le libellé porte le verbe
 ```
+
+- **Table des sortes et statuts (§ 4.6).** Le fichier de la table déclare chaque paire par
+  `paire_declaree(A, B, axiome|indice)` ; le chargement refuse un axiome hors des trois paires admises. `k_sortes`
+  exporte `paire_disjointe/3` (les axiomes : les seules paires qui excluent), `paire_indice/3`, `disjoints/3` (axiomes) et
+  `disjoints_avec_indices/3` (diagnostic seulement).
+- **Suspensions.** Une contrainte suspendue n'est pas posée au filtrage ; elle est consignée par `suspension/3`, un fait
+  par point de la contrainte. Le verbe est un mot étiqueté `VERB` par l'analyse, dans le libellé de la langue du point ;
+  le texte entre parenthèses n'est pas analysé (compté au rapport).
+- **Écriture.** `ecrire_ressource/2` reçoit `ressource/11`, la liste des suspensions en dernier. La version de la
+  ressource est 2.
+- **Rapport.** Il compte les exclusions évitées par le statut `indice` et par les suspensions (calculs de diagnostic,
+  sans effet sur la ressource).
 
 - **Provenance.** Chaque exclusion nomme ses prémisses par des termes de `premisse/2` : faits de K
   (`sens/4`, `inclus/2`, `exhaustif/1`, `lexfile/2`), entrée de la table (`paire_disjointe(σ, τ)`), instance de prémisse

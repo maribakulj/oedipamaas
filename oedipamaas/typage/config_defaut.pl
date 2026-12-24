@@ -4,14 +4,14 @@
 %   Le fondement des prémisses est un paramètre de la ressource : une décision ultérieure (Q-A, Q-B) change les certificats
 %   sans recalculer les exclusions. Dans l'attente de la propriétaire, le choix le plus prudent : des hypothèses.
 %   La clôture des inventaires nominaux anglais de WordNet est la proposition K1 (INTERPRETATIONS § 3.2), que K ne déclare pas
-%   aujourd'hui (§ 5.5) ; elle est enregistrée comme hypothèse, et ne porte que sur les noms qui ont au moins un sens. Sans la
-%   ligne cloture/3, aucun inventaire n'est clos et aucune exclusion n'est possible. Aucun inventaire français n'est clos
-%   (Q-C, étape 3).
+%   aujourd'hui (§ 5.5) ; elle est enregistrée comme hypothèse, et ne porte que sur les noms qui ont au moins un sens. Sa nature,
+%   inventaire_non_atteste (rectificatif § 4.6), est distincte de celle du fondement des paires. Sans la ligne cloture/3, aucun
+%   inventaire n'est clos et aucune exclusion n'est possible. Aucun inventaire français n'est clos (Q-C, étape 3).
 
-version_ressource(1).
+version_ressource(2).
 borne_cas(64).
 fondement(p_cls, hypothese(connaissance_non_attestee, adaptateur(p_cls), [])).
 fondement(p_pref, hypothese(connaissance_non_attestee, adaptateur(p_pref), [])).
 fondement(p_trad, hypothese(connaissance_non_attestee, adaptateur(p_trad), [])).
 fondement(paires, hypothese(connaissance_non_attestee, table_sortes(_), [])).
-cloture(en, n, hypothese(connaissance_non_attestee, inventaire_k1(wordnet30), [])).
+cloture(en, n, hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), [])).

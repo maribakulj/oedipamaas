@@ -7,6 +7,7 @@
     chargé, la table des sortes, la configuration et les fichiers de la base lus). Les comptes vont aussi sur la sortie d'erreur.
     --config  la configuration (défaut : oedipamaas/typage/config_defaut.pl). Aucun repli : une entrée absente ou mal formée
     arrête la commande.  */
+:- encoding(utf8).
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas', R), asserta(user:file_search_path(moteur, R)).
 :- use_module(moteur(socle/oedipamaas), []).
@@ -88,12 +89,13 @@ copier_resume(S) :-
 
 % --- le rapport -----------------------------------------------------------------------------------------------------------------
 
-ecrire_rapport(Fichier, Base, ConfigF, ressource(V, Points, _, Exclusions, Domaines, Memes, Apps, _, Prem, Contras), Stats) :-
+ecrire_rapport(Fichier, Base, ConfigF, ressource(V, Points, _, Exclusions, Domaines, Memes, Apps, _, Prem, Contras, Sus),
+               Stats) :-
     setup_call_cleanup(open(Fichier, write, S, [encoding(utf8)]),
-                       rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Contras, Stats),
+                       rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Contras, Sus, Stats),
                        close(S)).
 
-rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Contras, Stats) :-
+rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Contras, Sus, Stats) :-
     format(S, "Typage des mots des libellés (docs/ETAPE2_SENS_LIBELLES.md)~nBase : ~w~nConfiguration : ~w~nVersion : ~q~n~n",
            [Base, ConfigF, V]),
     list_to_assoc_dom(Domaines, DomA),
@@ -120,16 +122,49 @@ rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Co
     findall(P, ( member(exclusion(P, _, C, _), Exclusions), genre_trad(C) ), Tr0), sort(Tr0, Tr),
     length(Tr, NTr),
     format(S, "points transférés ou réduits par C-trad : ~d~n~n", [NTr]),
-    forall(( member(K-Vl, Stats), K \== entetes, K \== classifieurs, K \== appuis ), format(S, "~w : ~w~n", [K, Vl])),
+    memberchk(evitees_par_indices-EvInd, Stats), memberchk(evitees_par_suspensions-EvSus, Stats),
+    memberchk(contraintes_suspendues-CSus, Stats), memberchk(verbes_sans_sens_dans_K-SansSens, Stats),
+    memberchk(libelles_absents-Absents, Stats), memberchk(parentheses_non_analysees-Par, Stats),
+    format(S, "indices (statut indice, sans effet) : exclusions évitées (ce qu'ils retireraient en plus, compté comme axiomes)~n", []),
+    resume_evitees(S, EvInd, Points, Memes),
+    findall(Pa, ( member(e(_, _, Ps), EvInd), member(Pa, Ps) ), Pas0), msort(Pas0, Pas1), clumped(Pas1, ParPaire),
+    format(S, "  exclusions évitées par paire citée (une exclusion peut en citer plusieurs) : ~w~n~n", [ParPaire]),
+    length(Sus, NSus), length(CSus, NCSus),
+    findall(Pt, member(suspension(Pt, _, _), Sus), Pts0), sort(Pts0, PtsSus), length(PtsSus, NPtsSus),
+    findall(N, ( member(compatible(p(N, _, _), _, _), CSus) ), Ns0), sort(Ns0, NsSus), length(NsSus, NNsSus),
+    format(S, "suspensions par changement d'état : contraintes non posées : ~d (~d notations) ; faits suspension/3 : ~d ; points : ~d~n",
+           [NCSus, NNsSus, NSus, NPtsSus]),
+    resume_evitees(S, EvSus, Points, Memes),
+    findall(L-W, ( member(suspension(_, _, Vs), Sus), member(verbe_de_changement(_, L, W, _), Vs) ), VS0),
+    msort(VS0, VS1), clumped(VS1, VSus),
+    format(S, "  verbes à l'origine des suspensions (faits qui les citent) : ~w~n", [VSus]),
+    length(SansSens, NSS), length(Absents, NAb), length(Par, NPar),
+    format(S, "  verbes de libellés sans sens dans K (ne suspendent rien) : ~d : ~w~n", [NSS, SansSens]),
+    format(S, "  libellés absents (notation, langue) : ~d ; textes entre parenthèses non analysés : ~d~n~n", [NAb, NPar]),
+    forall(( member(K-Vl, Stats), \+ memberchk(K, [entetes, classifieurs, appuis, evitees_par_indices, evitees_par_suspensions,
+                                                   suspensions, contraintes_suspendues, verbes_sans_sens_dans_K,
+                                                   libelles_absents, parentheses_non_analysees]) ),
+           format(S, "~w : ~w~n", [K, Vl])),
     format(S, "~nsortes : ", []),
     findall(N, sorte(N, _), Ns), length(Ns, NNs), format(S, "~d ; ", [NNs]),
     findall(A-B, paire_disjointe(A, B, _), Ret), length(Ret, NRet),
+    findall(A-B, paire_indice(A, B, _), Ind), length(Ind, NInd),
     findall(A-B-R, paire_rejetee(A, B, R), Rej), length(Rej, NRej),
-    format(S, "paires retenues : ~d ; rejetées : ~d~n", [NRet, NRej]),
-    version_table(VT), findall(F, paire_disjointe(_, _, F), Fs0), sort(Fs0, Fs),
+    format(S, "paires axiomes : ~d ; indices : ~d ; rejetées : ~d~n", [NRet, NInd, NRej]),
+    version_table(VT), findall(F, ( paire_disjointe(_, _, F) ; paire_indice(_, _, F) ), Fs0), sort(Fs0, Fs),
     format(S, "version de la table : ~w ; fondement des paires : ~q~n", [VT, Fs]),
-    format(S, "~n== Détail~n~n-- paires retenues (INV-S1 : aucun synset sous les deux)~n", []),
+    format(S, "~n== Détail~n~n-- axiomes de disjonction (INV-S1 : aucun synset sous les deux)~n", []),
     forall(member(A-B, Ret), format(S, "  ~w / ~w~n", [A, B])),
+    format(S, "~n-- indices (INV-S1 vérifié, sans effet)~n", []),
+    forall(member(A-B, Ind), format(S, "  ~w / ~w~n", [A, B])),
+    format(S, "~n-- suspensions par changement d'état (point, contrainte, verbes)~n", []),
+    forall(member(suspension(Pt2, Co2, Vs2), Sus), format(S, "  ~q ~q ~q~n", [Pt2, Co2, Vs2])),
+    format(S, "~n-- textes entre parenthèses non analysés (langue, texte)~n", []),
+    forall(member(L2-T3, Par), format(S, "  ~w ~q~n", [L2, T3])),
+    format(S, "~n-- exclusions évitées par les indices (point, valeur, paires)~n", []),
+    forall(member(e(Pt3, V3, Ps3), EvInd), ( nom_de_valeur(V3, Nom3), format(S, "  ~q ~w ~w ~w~n", [Pt3, V3, Nom3, Ps3]) )),
+    format(S, "~n-- exclusions évitées par les suspensions (point, valeur)~n", []),
+    forall(member(e(Pt4, V4, _), EvSus), ( nom_de_valeur(V4, Nom4), format(S, "  ~q ~w ~w~n", [Pt4, V4, Nom4]) )),
     format(S, "~n-- paires rejetées (nombre de synsets sous les deux, un exemple)~n", []),
     forall(member(A-B-communs(K, E, W), Rej), format(S, "  ~w / ~w : ~d synsets sous les deux, ex. ~w (~w)~n", [A, B, K, E, W])),
     memberchk(entetes-Entetes, Stats), memberchk(classifieurs-Cls, Stats),
@@ -150,6 +185,14 @@ rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Co
     format(S, "~nvaleurs d'en-tête retirées par une seule sœur (points, hors de toute preuve) : ~d~n", [NFr]),
     format(S, "~n-- contradictions~n", []),
     forall(member(contradiction(Comp, Cos, _), Contras), format(S, "  ~q ~q~n", [Comp, Cos])).
+
+% les exclusions évitées : par couple (point, valeur), et sur les variables distinctes
+resume_evitees(S, Evitees, Points, Memes) :-
+    length(Evitees, N),
+    findall(P, member(e(P, _, _), Evitees), Ps0), sort(Ps0, Ps), length(Ps, NP),
+    classes_de_points(Points, Memes, Classes),
+    include({Classes}/[e(P, _, _)]>>ord_memberchk(P, Classes), Evitees, EvC), length(EvC, NC),
+    format(S, "  exclusions évitées : ~d (sur les variables distinctes : ~d) ; points touchés : ~d~n", [N, NC, NP]).
 
 adaptateur_sens(Points, P, N) :-
     memberchk(point(P, _, L, _, Cat, W), Points),

@@ -1,6 +1,8 @@
 %   La table des sortes sur WordNet 3.0 (docs/ETAPE2_SENS_LIBELLES.md, § 4.3, § 6.1). Lue par oedipamaas/k/sortes.pl (lecture
 %   contrôlée, jamais consultée), qui vérifie INV-S1 et INV-S2 au chargement. Les 15 sortes candidates du § 4.3 ; parmi leurs 105
 %   paires, 74 passent INV-S1 et sont déclarées, 31 sont rejetées (un synset au moins est sous les deux ; le nombre et un exemple).
+%   Statut (rectificatif § 4.6) : 3 axiomes de disjonction (personne/animal, personne/plante, animal/plante ; D22, H-SORTES),
+%   qui seuls excluent ; 71 indices, sans effet.
 %   Le fondement des paires n'est pas écrit ici : il vient de la configuration (question Q-B ; par défaut une hypothèse).
 %   La correspondance lexfile -> sorte est celle des sondes S6 à S8 (annexe A, sortes_communes.pl) : 14 fichiers lexicographiques.
 %   noun.object n'a pas de sorte ici (la question est remontée).
@@ -38,81 +40,81 @@ lexfile_sorte('noun.attribute', attribut).
 lexfile_sorte('noun.communication', communication).
 lexfile_sorte('noun.group', groupe).
 
-% --- paires déclarées disjointes (INV-S1 vérifié au chargement) ----------------------------------------------------------
-paire_declaree(acte, animal).
-paire_declaree(acte, attribut).
-paire_declaree(acte, lieu).
-paire_declaree(acte, nourriture).
-paire_declaree(acte, objet_naturel).
-paire_declaree(acte, partie_du_corps).
-paire_declaree(acte, personne).
-paire_declaree(acte, plante).
-paire_declaree(acte, sentiment).
-paire_declaree(acte, substance).
-paire_declaree(animal, artefact).
-paire_declaree(animal, attribut).
-paire_declaree(animal, communication).
-paire_declaree(animal, evenement).
-paire_declaree(animal, lieu).
-paire_declaree(animal, nourriture).
-paire_declaree(animal, objet_naturel).
-paire_declaree(animal, partie_du_corps).
-paire_declaree(animal, personne).
-paire_declaree(animal, plante).
-paire_declaree(animal, sentiment).
-paire_declaree(animal, substance).
-paire_declaree(artefact, objet_naturel).
-paire_declaree(artefact, partie_du_corps).
-paire_declaree(artefact, personne).
-paire_declaree(artefact, plante).
-paire_declaree(artefact, sentiment).
-paire_declaree(attribut, communication).
-paire_declaree(attribut, groupe).
-paire_declaree(attribut, nourriture).
-paire_declaree(attribut, objet_naturel).
-paire_declaree(attribut, plante).
-paire_declaree(attribut, substance).
-paire_declaree(communication, nourriture).
-paire_declaree(communication, objet_naturel).
-paire_declaree(communication, partie_du_corps).
-paire_declaree(communication, plante).
-paire_declaree(communication, sentiment).
-paire_declaree(communication, substance).
-paire_declaree(evenement, lieu).
-paire_declaree(evenement, nourriture).
-paire_declaree(evenement, objet_naturel).
-paire_declaree(evenement, partie_du_corps).
-paire_declaree(evenement, personne).
-paire_declaree(evenement, plante).
-paire_declaree(evenement, sentiment).
-paire_declaree(evenement, substance).
-paire_declaree(groupe, objet_naturel).
-paire_declaree(groupe, partie_du_corps).
-paire_declaree(groupe, sentiment).
-paire_declaree(lieu, nourriture).
-paire_declaree(lieu, objet_naturel).
-paire_declaree(lieu, partie_du_corps).
-paire_declaree(lieu, personne).
-paire_declaree(lieu, plante).
-paire_declaree(lieu, sentiment).
-paire_declaree(lieu, substance).
-paire_declaree(nourriture, partie_du_corps).
-paire_declaree(nourriture, personne).
-paire_declaree(nourriture, plante).
-paire_declaree(nourriture, sentiment).
-paire_declaree(objet_naturel, personne).
-paire_declaree(objet_naturel, plante).
-paire_declaree(objet_naturel, sentiment).
-paire_declaree(partie_du_corps, personne).
-paire_declaree(partie_du_corps, plante).
-paire_declaree(partie_du_corps, sentiment).
-paire_declaree(partie_du_corps, substance).
-paire_declaree(personne, plante).
-paire_declaree(personne, sentiment).
-paire_declaree(personne, substance).
-paire_declaree(plante, sentiment).
-paire_declaree(plante, substance).
-paire_declaree(sentiment, substance).
+% --- paires disjointes dans WordNet (INV-S1 vérifié au chargement), avec leur statut : axiome ou indice -------------------
+paire_declaree(acte, animal, indice).
+paire_declaree(acte, attribut, indice).
+paire_declaree(acte, lieu, indice).
+paire_declaree(acte, nourriture, indice).
+paire_declaree(acte, objet_naturel, indice).
+paire_declaree(acte, partie_du_corps, indice).
+paire_declaree(acte, personne, indice).
+paire_declaree(acte, plante, indice).
+paire_declaree(acte, sentiment, indice).
+paire_declaree(acte, substance, indice).
+paire_declaree(animal, artefact, indice).
+paire_declaree(animal, attribut, indice).
+paire_declaree(animal, communication, indice).
+paire_declaree(animal, evenement, indice).
+paire_declaree(animal, lieu, indice).
+paire_declaree(animal, nourriture, indice).
+paire_declaree(animal, objet_naturel, indice).
+paire_declaree(animal, partie_du_corps, indice).
+paire_declaree(animal, personne, axiome).
+paire_declaree(animal, plante, axiome).
+paire_declaree(animal, sentiment, indice).
+paire_declaree(animal, substance, indice).
+paire_declaree(artefact, objet_naturel, indice).
+paire_declaree(artefact, partie_du_corps, indice).
+paire_declaree(artefact, personne, indice).
+paire_declaree(artefact, plante, indice).
+paire_declaree(artefact, sentiment, indice).
+paire_declaree(attribut, communication, indice).
+paire_declaree(attribut, groupe, indice).
+paire_declaree(attribut, nourriture, indice).
+paire_declaree(attribut, objet_naturel, indice).
+paire_declaree(attribut, plante, indice).
+paire_declaree(attribut, substance, indice).
+paire_declaree(communication, nourriture, indice).
+paire_declaree(communication, objet_naturel, indice).
+paire_declaree(communication, partie_du_corps, indice).
+paire_declaree(communication, plante, indice).
+paire_declaree(communication, sentiment, indice).
+paire_declaree(communication, substance, indice).
+paire_declaree(evenement, lieu, indice).
+paire_declaree(evenement, nourriture, indice).
+paire_declaree(evenement, objet_naturel, indice).
+paire_declaree(evenement, partie_du_corps, indice).
+paire_declaree(evenement, personne, indice).
+paire_declaree(evenement, plante, indice).
+paire_declaree(evenement, sentiment, indice).
+paire_declaree(evenement, substance, indice).
+paire_declaree(groupe, objet_naturel, indice).
+paire_declaree(groupe, partie_du_corps, indice).
+paire_declaree(groupe, sentiment, indice).
+paire_declaree(lieu, nourriture, indice).
+paire_declaree(lieu, objet_naturel, indice).
+paire_declaree(lieu, partie_du_corps, indice).
+paire_declaree(lieu, personne, indice).
+paire_declaree(lieu, plante, indice).
+paire_declaree(lieu, sentiment, indice).
+paire_declaree(lieu, substance, indice).
+paire_declaree(nourriture, partie_du_corps, indice).
+paire_declaree(nourriture, personne, indice).
+paire_declaree(nourriture, plante, indice).
+paire_declaree(nourriture, sentiment, indice).
+paire_declaree(objet_naturel, personne, indice).
+paire_declaree(objet_naturel, plante, indice).
+paire_declaree(objet_naturel, sentiment, indice).
+paire_declaree(partie_du_corps, personne, indice).
+paire_declaree(partie_du_corps, plante, indice).
+paire_declaree(partie_du_corps, sentiment, indice).
+paire_declaree(partie_du_corps, substance, indice).
+paire_declaree(personne, plante, axiome).
+paire_declaree(personne, sentiment, indice).
+paire_declaree(personne, substance, indice).
+paire_declaree(plante, sentiment, indice).
+paire_declaree(plante, substance, indice).
+paire_declaree(sentiment, substance, indice).
 
 % --- paires rejetées : communs(Nombre, ExempleSynset, Mot) : le nombre de synsets sous les deux sortes, et l'un d'eux ---------------
 paire_rejetee(acte, artefact, communs(3, 107186148, invitation)).
