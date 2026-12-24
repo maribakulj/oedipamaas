@@ -404,12 +404,16 @@ def test_ligne_de_commande_champs_ajoutes(tmp_path):
     i = res["intervalles"]
     assert (i["methode"]["repliques"], i["methode"]["graine"], i["methode"]["familles"]) == (200, 7, ["25F", "25F1"])
     assert ligne(i)["stricte"]["estimation"] == 0.5 and ligne(i, "25F1")["stricte"]["estimation"] == 1.0
-    assert i["methode"]["plan_probabilites_egales"] is False and ligne(i)["statut_niveaux"] == "indicatif"
+    assert i["methode"]["plan_probabilites_egales"] is None and ligne(i)["statut_niveaux"] == "indicatif"
     subprocess.run([sys.executable, estimation_pool.__file__, "--dossier", str(tmp_path), "--jugements",
                     str(tmp_path / "j.jsonl"), "--sortie", str(tmp_path / "declare.json"), "--famille", "25F",
-                    "--repliques", "2", "--plan-probabilites-egales"], check=True, capture_output=True)
+                    "--repliques", "2", "--plan-probabilites-egales", "L0"], check=True, capture_output=True)
     declare = json.loads((tmp_path / "declare.json").read_text(encoding="utf-8"))["intervalles"]
-    assert declare["methode"]["plan_probabilites_egales"] is True and ligne(declare)["statut_niveaux"] == "decisionnel"
+    assert declare["methode"]["plan_probabilites_egales"] == "L0" and ligne(declare)["statut_niveaux"] == "decisionnel"
+    assert estimation_pool.main(["--dossier", str(tmp_path), "--jugements", str(tmp_path / "j.jsonl"), "--sortie",
+                                 str(tmp_path / "refus.json"), "--repliques", "2", "--plan-probabilites-egales",
+                                 "L0@10"]) == 1                                   # rang absent de --seuils
+    assert not (tmp_path / "refus.json").exists()
     assert estimation_pool.main(["--dossier", str(tmp_path), "--jugements", str(tmp_path / "j.jsonl"), "--sortie",
                                  str(sortie), "--repliques", "1"]) == 1
 
@@ -614,7 +618,7 @@ def mixte(n, pi_dernier=1, erreurs=0):
     return couples, textes
 
 
-@pytest.mark.parametrize("plan,attendu", [(False, "indicatif"), (True, "decisionnel")])
+@pytest.mark.parametrize("plan,attendu", [(None, "indicatif"), ("L0", "decisionnel")])
 def test_statut_vient_du_plan_declare(plan, attendu):
     """§ 7.3 : des pi tirés égaux ne prouvent pas le plan ; les niveaux ne dépendent pas de la déclaration."""
     res = estimation_pool.intervalles(*independants(200, 0), repliques=2, plan_probabilites_egales=plan)
@@ -623,7 +627,7 @@ def test_statut_vient_du_plan_declare(plan, attendu):
         assert x["probabilites_egales"] is True
         assert x["statut_niveaux"] == (None if langue == "globale" else attendu)
     assert ligne(res)["niveau_A"] is True
-    assert res["methode"]["plan_probabilites_egales"] is plan
+    assert res["methode"]["plan_probabilites_egales"] == plan
     assert "plan_probabilites_egales" in res["methode"]["statut_niveaux"]
 
 
@@ -634,15 +638,61 @@ def test_plan_declare_contredit(verdict):
     couples, textes = independants(5, 0)
     autres = couples + [couple(0, "25F1", verdict, "1/2")]
     with pytest.raises(pool.Erreur, match="contredit"):
-        estimation_pool.intervalles(autres, textes, repliques=2, plan_probabilites_egales=True)
+        estimation_pool.intervalles(autres, textes, repliques=2, plan_probabilites_egales="L0")
     ailleurs = estimation_pool.intervalles(couples + [couple(0, "11H1", verdict, "1/2")], textes, repliques=2,
-                                           plan_probabilites_egales=True)
+                                           plan_probabilites_egales="L0")
     assert ligne(ailleurs)["statut_niveaux"] == "decisionnel"
     x = ligne(estimation_pool.intervalles(*mixte(5, "1/2"), repliques=2))
     assert x["probabilites_egales"] is False and x["statut_niveaux"] == "indicatif"
 
 
-@pytest.mark.parametrize("plan", [False, True])
+def vues_melees():
+    """Cinq textes : un code vu par L0 (rang 1), L1a (rang 20) et O (vue O-c) ; un code de L1a seul, de pi = 1/2."""
+    couples, textes = independants(5, 0)
+    for c in couples:
+        c["rangs"] = c["rangs_u_k"] = {"L0": 1, "L1a": 20, "O": 1}
+        c["o_c"] = True
+    return couples + [couple(0, "25F2", JUSTE, "1/2", rang=30, systeme="L1a")], textes
+
+
+@pytest.mark.parametrize("vue", ["L0", "L0@10", "O", "O@10", "O-c"])
+def test_seules_les_lignes_de_la_vue_declaree_sont_decisionnelles(vue):
+    """§ 7.3 : la déclaration nomme la vue tirée (système et seuil) ; les autres vues restent indicatives, et leurs pi
+    inégaux (L1a) ne la contredisent pas."""
+    res = estimation_pool.intervalles(*vues_melees(), seuils=[10, 50], repliques=2, plan_probabilites_egales=vue)
+    assert res["methode"]["plan_probabilites_egales"] == vue
+    for x in res["lignes"]:
+        nom = x["systeme"] if x["seuil"] is None else "%s@%d" % (x["systeme"], x["seuil"])
+        if x["langue"] == "globale" or x["probabilites_egales"] is None:
+            assert x["statut_niveaux"] is None, nom
+        else:
+            assert x["statut_niveaux"] == ("decisionnel" if nom == vue else "indicatif"), nom
+    assert ligne(res, systeme="L1a")["probabilites_egales"] is False
+    assert ligne(res, systeme="L1a", seuil=10)["statut_niveaux"] is None               # aucun code au rang <= 10
+
+
+@pytest.mark.parametrize("vue", ["L1a", "L1a@50"])
+def test_vue_declaree_contredite(vue):
+    """§ 7.3 : des pi différents dans la cellule famille × langue de la vue déclarée."""
+    with pytest.raises(pool.Erreur, match="contredit"):
+        estimation_pool.intervalles(*vues_melees(), seuils=[10, 50], repliques=2, plan_probabilites_egales=vue)
+
+
+@pytest.mark.parametrize("vue", ["L2", "l0", "", "L0@", "L0@20", "L0@010", "L0@10@10", "@10", "O-c@10", "L0 "])
+def test_vue_inconnue(vue):
+    """§ 7.3 : la vue déclarée est celle d'une ligne de la sortie, sinon Erreur."""
+    with pytest.raises(pool.Erreur, match="vue inconnue"):
+        estimation_pool.intervalles(*independants(3, 0), seuils=[10], repliques=2, plan_probabilites_egales=vue)
+
+
+@pytest.mark.parametrize("valeur", [True, False, 0, 1, ["L0"], ("L0", None)])
+def test_declaration_sans_nom_de_vue(valeur):
+    """§ 7.3 : la déclaration nomme la vue ; un booléen (ancienne interface) n'est pas interprété."""
+    with pytest.raises(pool.Erreur, match="doit nommer la vue"):
+        estimation_pool.intervalles(*independants(3, 0), repliques=2, plan_probabilites_egales=valeur)
+
+
+@pytest.mark.parametrize("plan", [None, "L0"])
 def test_cellule_sans_code_decide_sans_statut(plan):
     """§ 7.3 : sans code décidé, ni égalité à vide ni statut."""
     couples, textes = independants(3, 0)
