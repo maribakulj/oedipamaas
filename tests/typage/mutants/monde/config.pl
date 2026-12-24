@@ -1,5 +1,5 @@
 %   Monde d'essai : la configuration, au format de oedipamaas/typage/config_defaut.pl.
-version_ressource(2).
+version_ressource(3).
 borne_cas(64).
 fondement(p_cls, hypothese(connaissance_non_attestee, adaptateur(p_cls), [])).
 fondement(p_pref, hypothese(connaissance_non_attestee, adaptateur(p_pref), [])).

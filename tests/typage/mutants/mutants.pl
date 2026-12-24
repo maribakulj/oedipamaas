@@ -1,53 +1,74 @@
-%   Les mutants du vérificateur de typage (docs/ETAPE2_SENS_LIBELLES.md, § 6.3 et § 7.1). Chaque mutant altère la ressource
-%   d'essai VALIDE (monde/typage_libelles.pl) ; le vérificateur doit le refuser pour la raison dite. Lu par read_term.
+%   Les mutants du vérificateur de typage (docs/ETAPE2_SENS_LIBELLES.md, §§ 4.7, 6.3 et 7.1). Chaque mutant altère la
+%   ressource d'essai VALIDE (monde/typage_libelles.pl) ; le vérificateur doit le refuser pour la raison dite. Lu par
+%   read_term.
 %
 %   mutant(Nom, Operations, Attendus)
 %     Operations : ajouter(Fait) | retirer(Motif) (retire les faits que le motif subsume, au moins un)
 %                | premisses(Point, Valeur, sans(Premisse) | avec(Premisse) | aucune)
+%                | fondement(Premisse, Fondement) (remplace le fondement d'une prémisse enregistrée)
 %     Attendus   : refus(Point, Valeur, Raison) (l'exclusion est refusée pour cette raison) | violation(Motif)
 
 mutant(exclusion_sans_premisse,
-       [premisses(p('2A(VIPER)', en, cle('VIPER')), 100000201, aucune)],
-       [refus(p('2A(VIPER)', en, cle('VIPER')), 100000201, sans_premisse)]).
+       [premisses(p('2A(VIPER)', fr, cle('VIPER')), bot, aucune)],
+       [refus(p('2A(VIPER)', fr, cle('VIPER')), bot, sans_premisse)]).
 
 mutant(premisse_retiree_certificat_insuffisant,
-       [premisses(p('2A(VIPER)', en, cle('VIPER')), 100000201, sans(exhaustif(sens(en, n, snake))))],
-       [refus(p('2A(VIPER)', en, cle('VIPER')), 100000201, premisses_insuffisantes(_))]).
+       [premisses(p('2A(VIPER)', fr, cle('VIPER')), bot, sans(exhaustif(sens(en, n, viper))))],
+       [refus(p('2A(VIPER)', fr, cle('VIPER')), bot, premisses_insuffisantes(_))]).
 
 mutant(premisse_inconnue,
-       [premisses(p('2A(VIPER)', en, cle('VIPER')), 100000201, avec(inclus(100000101, 100000300)))],
-       [refus(p('2A(VIPER)', en, cle('VIPER')), 100000201, premisse_inconnue(_))]).
+       [premisses(p('2A(VIPER)', fr, cle('VIPER')), bot, avec(inclus(100000101, 100000300)))],
+       [refus(p('2A(VIPER)', fr, cle('VIPER')), bot, premisse_inconnue(_))]).
 
 mutant(premisse_fausse,
        [ajouter(premisse(inclus(100000101, 100000300), attestee(prov(wordnet30, hyp)))),
-        premisses(p('2A(VIPER)', en, cle('VIPER')), 100000201, avec(inclus(100000101, 100000300)))],
-       [refus(p('2A(VIPER)', en, cle('VIPER')), 100000201, premisse_fausse(_)),
+        premisses(p('2A(VIPER)', fr, cle('VIPER')), bot, avec(inclus(100000101, 100000300)))],
+       [refus(p('2A(VIPER)', fr, cle('VIPER')), bot, premisse_fausse(_)),
         violation(premisse_enregistree_non_fondee(premisse_fausse(_)))]).
 
 mutant(fondement_altere,
-       [retirer(premisse(paire_disjointe(animal, personne), _)),
-        ajouter(premisse(paire_disjointe(animal, personne), attestee(prov(invente, paire))))],
-       [refus(p('2A(VIPER)', en, cle('VIPER')), 100000201, fondement_different(_, _))]).
+       [fondement(prefixe_herite('2A(VIPER)', '2A'), attestee(prov(invente, prefixe)))],
+       [refus(p('2A(VIPER)', fr, p_1_1), 100000402, fondement_different(_, _))]).
 
-% la paire animal/artefact n'est qu'un indice (§ 4.6) : elle n'exclut rien
-mutant(paire_indice_comme_axiome,
-       [ajouter(premisse(paire_disjointe(animal, artefact), hypothese(connaissance_non_attestee, table_sortes('essai-1'), []))),
-        ajouter(premisse(inclus(100000103, 100000101), attestee(prov(wordnet30, hyp)))),
-        ajouter(premisse(inclus(100000401, 100000400), attestee(prov(wordnet30, hyp)))),
-        ajouter(premisse(lexfile(100000103, 'noun.animal'), attestee(prov(wordnet30, lexfile)))),
-        ajouter(premisse(lexfile(100000401, 'noun.artifact'), attestee(prov(wordnet30, lexfile)))),
-        ajouter(premisse(classement('2A(ASP)', p('2A(ASP)', en, cle('ASP')), p('2A(ASP)', en, p_1_1), libelle(en, 'snakes: asp')),
-                         hypothese(connaissance_non_attestee, adaptateur(p_cls), []))),
-        ajouter(exclusion(p('2A(ASP)', en, cle('ASP')), 100000401, cls(p('2A(ASP)', en, p_1_1)),
-                          [non_vacuite, exhaustif(sens(en, n, snake)), inclus(100000101, 100000100),
-                           inclus(100000103, 100000101), inclus(100000401, 100000400), lexfile(100000103, 'noun.animal'),
-                           lexfile(100000401, 'noun.artifact'), paire_disjointe(animal, artefact),
-                           prefixe_herite('2A(ASP)', '2A'),
-                           classement('2A(ASP)', p('2A(ASP)', en, cle('ASP')), p('2A(ASP)', en, p_1_1),
-                                      libelle(en, 'snakes: asp'))])),
-        retirer(domaine(p('2A(ASP)', en, cle('ASP')), _, _)),
-        ajouter(domaine(p('2A(ASP)', en, cle('ASP')), [100000103], fixe))],
-       [refus(p('2A(ASP)', en, cle('ASP')), 100000401, paire_non_axiome(animal, artefact))]).
+% § 4.7 : une paire de sortes n'exclut plus rien, ni par une contrainte de classement...
+mutant(exclusion_par_une_paire_de_sortes,
+       [ajouter(premisse(paire_disjointe(animal, personne), hypothese(connaissance_non_attestee, table_sortes('essai-2'), []))),
+        ajouter(exclusion(p('2A(VIPER)', en, cle('VIPER')), 100000201, cls(p('2A(VIPER)', en, p_1_1)),
+                          [non_vacuite, exhaustif(sens(en, n, viper)), paire_disjointe(animal, personne)])),
+        retirer(domaine(p('2A(VIPER)', en, cle('VIPER')), _, _)),
+        ajouter(domaine(p('2A(VIPER)', en, cle('VIPER')), [100000102], fixe))],
+       [refus(p('2A(VIPER)', en, cle('VIPER')), 100000201, exclusion_par_les_sortes),
+        violation(premisse_enregistree_non_fondee(paire_non_axiome(animal, personne)))]).
+
+% ... ni citée par une exclusion de C-trad
+mutant(paire_de_sortes_citee_par_une_exclusion,
+       [ajouter(premisse(paire_disjointe(animal, plante), hypothese(connaissance_non_attestee, table_sortes('essai-2'), []))),
+        premisses(p('2A(VIPER)', fr, cle('VIPER')), bot, avec(paire_disjointe(animal, plante)))],
+       [refus(p('2A(VIPER)', fr, cle('VIPER')), bot, exclusion_par_les_sortes)]).
+
+% § 4.7 : les liens dont dépend chaque arête sont cités
+mutant(lien_wolf_omis,
+       [premisses(p('2A(VIPER)', fr, p_1_1), 100000402, sans(sens(fr, serpent, 100000101)))],
+       [refus(p('2A(VIPER)', fr, p_1_1), 100000402, liens_non_cites([sens(fr, serpent, 100000101)]))]).
+
+mutant(lien_anglais_omis,
+       [premisses(p('2A(VIPER)', fr, p_1_1), 100000402, sans(sens(en, snake, 100000101)))],
+       [refus(p('2A(VIPER)', fr, p_1_1), 100000402, liens_non_cites([sens(en, snake, 100000101)]))]).
+
+mutant(lien_hypothese_presente_comme_atteste,
+       [fondement(sens(fr, 'vipère', 100000102),
+                  atteste(accord_0_1, [temoin(fr, 'vipère', 'wn30:00000102-n', wolf, automatique, wolf('00000102-n/vipère'))]))],
+       [refus(p('2A(VIPER)', fr, cle('VIPER')), bot, lien_presente_comme_atteste(_)),
+        violation(premisse_enregistree_non_fondee(lien_presente_comme_atteste(_)))]).
+
+% l'assertion est validée dans le fichier, mais avec d'autres témoins que ceux écrits
+mutant(temoins_de_l_attestation_falsifies,
+       [fondement(sens(fr, serpent, 100000101), atteste(accord_0_1, []))],
+       [refus(p('2A', fr, p_1_1), bot, lien_presente_comme_atteste(_))]).
+
+mutant(lien_atteste_presente_comme_hypothese,
+       [fondement(sens(fr, serpent, 100000101), hypothese(lien_non_atteste, prov(wolf, omw_1_4), []))],
+       [refus(p('2A', fr, p_1_1), bot, fondement_different(_, _))]).
 
 % « crown and head » / « tête » : deux couplages maximaux, aucune arête vitale
 mutant(arete_non_vitale,
@@ -56,8 +77,11 @@ mutant(arete_non_vitale,
         ajouter(premisse(appariement('2D', p('2D', en, p_1_3), p('2D', fr, p_1_1)),
                          hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
         ajouter(premisse(exhaustif(sens(en, n, head)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        ajouter(premisse(sens(en, head, 100000502), attestee(prov(wordnet30, synset)))),
+        ajouter(premisse(sens(fr, 'tête', 100000502), hypothese(lien_non_atteste, prov(wolf, omw_1_4), []))),
         ajouter(exclusion(p('2D', fr, p_1_1), bot, trad(p('2D', en, p_1_3)),
-                          [exhaustif(sens(en, n, head)), appariement('2D', p('2D', en, p_1_3), p('2D', fr, p_1_1))])),
+                          [exhaustif(sens(en, n, head)), appariement('2D', p('2D', en, p_1_3), p('2D', fr, p_1_1)),
+                           sens(en, head, 100000502), sens(fr, 'tête', 100000502)])),
         retirer(domaine(p('2D', fr, p_1_1), _, _)),
         ajouter(domaine(p('2D', fr, p_1_1), [100000502], fixe))],
        [refus(p('2D', fr, p_1_1), bot, arete_non_vitale(_, _, _)),
@@ -69,17 +93,58 @@ mutant(graphe_tronque,
                             vitale([p('2D', en, p_1_3)-p('2D', fr, p_1_1)])))],
        [violation(appariement_refuse(graphe_different(_)))]).
 
+% § 4.7 : l'arête n'est vitale que si l'on oublie la partie 2 du libellé (« ~ taraxacum »)
+mutant(arete_vitale_seulement_sur_la_partie_1,
+       [ajouter(appariement('2F', p('2F', en, p_1_1), p('2F', fr, p_1_1), vitale([p('2F', en, p_1_1)-p('2F', fr, p_1_1)]))),
+        ajouter(premisse(appariement('2F', p('2F', en, p_1_1), p('2F', fr, p_1_1)),
+                         hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(premisse(exhaustif(sens(en, n, dandelion)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        ajouter(premisse(sens(en, dandelion, 100000301), attestee(prov(wordnet30, synset)))),
+        ajouter(premisse(sens(fr, pissenlit, 100000301), hypothese(lien_non_atteste, prov(wolf, omw_1_4), []))),
+        ajouter(exclusion(p('2F', fr, p_1_1), bot, trad(p('2F', en, p_1_1)),
+                          [exhaustif(sens(en, n, dandelion)), appariement('2F', p('2F', en, p_1_1), p('2F', fr, p_1_1)),
+                           sens(en, dandelion, 100000301), sens(fr, pissenlit, 100000301)])),
+        retirer(domaine(p('2F', fr, p_1_1), _, _)),
+        ajouter(domaine(p('2F', fr, p_1_1), [100000301], fixe))],
+       [refus(p('2F', fr, p_1_1), bot, arete_non_vitale_avec_tous_les_mots(_, _, _)),
+        violation(appariement_refuse(arete_non_vitale_avec_tous_les_mots(_, _, _)))]).
+
+% idem pour le mot d'une parenthèse
+mutant(arete_vitale_seulement_sans_les_parentheses,
+       [ajouter(appariement('2G', p('2G', en, p_1_1), p('2G', fr, p_1_1), vitale([p('2G', en, p_1_1)-p('2G', fr, p_1_1)]))),
+        ajouter(premisse(appariement('2G', p('2G', en, p_1_1), p('2G', fr, p_1_1)),
+                         hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(premisse(exhaustif(sens(en, n, dandelion)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        ajouter(premisse(sens(en, dandelion, 100000301), attestee(prov(wordnet30, synset)))),
+        ajouter(premisse(sens(fr, pissenlit, 100000301), hypothese(lien_non_atteste, prov(wolf, omw_1_4), []))),
+        ajouter(exclusion(p('2G', fr, p_1_1), bot, trad(p('2G', en, p_1_1)),
+                          [exhaustif(sens(en, n, dandelion)), appariement('2G', p('2G', en, p_1_1), p('2G', fr, p_1_1)),
+                           sens(en, dandelion, 100000301), sens(fr, pissenlit, 100000301)])),
+        retirer(domaine(p('2G', fr, p_1_1), _, _)),
+        ajouter(domaine(p('2G', fr, p_1_1), [100000301], fixe))],
+       [refus(p('2G', fr, p_1_1), bot, arete_non_vitale_avec_tous_les_mots(_, _, _))]).
+
+% § 4.7 : « snakes: asp ~ reptiles » n'est pas la recopie stricte de « snakes » : P_pref ne s'applique pas
+mutant(recopie_non_stricte_traitee_en_p_pref,
+       [ajouter(meme_point(p('2H(ASP)', en, p_1_1), p('2H', en, p_1_1), prefixe_herite('2H'))),
+        ajouter(premisse(prefixe_herite('2H(ASP)', '2H'), hypothese(connaissance_non_attestee, adaptateur(p_pref), []))),
+        premisses(p('2H', fr, p_1_1), 100000402, avec(prefixe_herite('2H(ASP)', '2H')))],
+       [refus(p('2H', fr, p_1_1), 100000402, prefixe_non_fonde(_, prefixe_non_strict)),
+        violation(identification_non_fondee(_, _, prefixe_non_strict))]).
+
+% INV-Δ7 : par clôture, deux points de la même notation et de la même langue se trouvent réunis
+mutant(fusion_de_deux_points_d_une_meme_notation,
+       [ajouter(meme_point(p('2A(VIPER)', fr, cle('VIPER')), p('2A', fr, p_1_1), prefixe_herite('2A')))],
+       [violation(inv_delta7('2A(VIPER)', fr, [_, _])), violation(identification_non_fondee(_, _, points_differents))]).
+
 % l'affectation du témoin viole l'identité des deux langues (asp : serpent en anglais, objet en français)
 mutant(temoin_faux_identite,
        [retirer(temoin(comp(p('2A(ASP)', en, cle('ASP'))), _)),
-        ajouter(temoin(comp(p('2A(ASP)', en, cle('ASP'))),
-                       [p('2A(ASP)', en, cle('ASP'))-100000401, p('2A(ASP)', fr, cle('ASP'))-100000103]))],
+        ajouter(temoin(comp(p('2A(ASP)', en, cle('ASP'))), [p('2A(ASP)', en, cle('ASP'))-100000401]))],
        [violation(temoin_faux(id(_, _), _, _))]).
 
 mutant(temoin_hors_domaine,
-       [retirer(temoin(comp(p('2D', en, p_1_1)), _)),
-        ajouter(temoin(comp(p('2D', en, p_1_1)), [p('2D', en, p_1_1)-100000502])),
-        retirer(temoin(comp(p('2D', en, p_1_3)), _)),
+       [retirer(temoin(comp(p('2D', en, p_1_3)), _)),
         ajouter(temoin(comp(p('2D', en, p_1_3)), [p('2D', en, p_1_3)-100000501]))],
        [violation(temoin_hors_domaine(p('2D', en, p_1_3), 100000501))]).
 
@@ -89,17 +154,18 @@ mutant(temoin_absent,
 
 % INV-Δ4 : ⊥ n'est interdit par aucune contrainte de compatibilité
 mutant(bot_exclu_par_compatibilite,
-       [ajouter(exclusion(p('2A(VIPER)', fr, cle('VIPER')), bot, cls(p('2A(VIPER)', fr, p_1_1)),
-                          [non_vacuite]))],
-       [refus(p('2A(VIPER)', fr, cle('VIPER')), bot, bot_exclu_par_compatibilite),
-        violation(inv_delta4_bot(_, _))]).
+       [ajouter(exclusion(p('2D', fr, p_1_1), bot, cat, [non_vacuite])),
+        retirer(domaine(p('2D', fr, p_1_1), _, _)),
+        ajouter(domaine(p('2D', fr, p_1_1), [100000502], fixe))],
+       [refus(p('2D', fr, p_1_1), bot, bot_exclu_par_compatibilite), violation(inv_delta4_bot(_, _))]).
 
 % aucun inventaire français n'est déclaré clos (Q-C) : C-trad n'élimine aucun sens anglais (T1)
 mutant(inventaire_ouvert,
        [ajouter(premisse(exhaustif(sens(fr, n, aspic)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
         ajouter(exclusion(p('2A(ASP)', en, cle('ASP')), 100000401, trad(p('2A(ASP)', fr, cle('ASP'))),
                           [exhaustif(sens(fr, n, aspic)),
-                           appariement('2A(ASP)', p('2A(ASP)', en, cle('ASP')), p('2A(ASP)', fr, cle('ASP')))])),
+                           appariement('2A(ASP)', p('2A(ASP)', en, cle('ASP')), p('2A(ASP)', fr, cle('ASP'))),
+                           sens(en, asp, 100000103), sens(fr, aspic, 100000103)])),
         retirer(domaine(p('2A(ASP)', en, cle('ASP')), _, _)),
         ajouter(domaine(p('2A(ASP)', en, cle('ASP')), [100000103], fixe))],
        [refus(p('2A(ASP)', en, cle('ASP')), 100000401, inventaire_non_declare_clos(_))]).
@@ -113,48 +179,39 @@ mutant(domaine_francais_declare_clos,
 mutant(valeur_avec_support,
        [ajouter(exclusion(p('2A(ASP)', en, cle('ASP')), 100000103, trad(p('2A(ASP)', fr, cle('ASP'))),
                           [exhaustif(sens(en, n, asp)),
-                           appariement('2A(ASP)', p('2A(ASP)', en, cle('ASP')), p('2A(ASP)', fr, cle('ASP')))])),
+                           appariement('2A(ASP)', p('2A(ASP)', en, cle('ASP')), p('2A(ASP)', fr, cle('ASP'))),
+                           sens(en, asp, 100000103), sens(fr, aspic, 100000103)])),
         retirer(domaine(p('2A(ASP)', en, cle('ASP')), _, _)),
         ajouter(domaine(p('2A(ASP)', en, cle('ASP')), [100000401], fixe))],
        [refus(p('2A(ASP)', en, cle('ASP')), 100000103, valeur_avec_support(_))]).
-
-% l'axiome animal/personne est suspendu (ancêtre « nature turning ») ; la ressource s'en sert quand même
-mutant(suspension_ignoree,
-       [ajouter(premisse(classement('2C1(VIPER)', p('2C1(VIPER)', en, cle('VIPER')), p('2C1(VIPER)', en, p_1_1),
-                                    libelle(en, 'snakes: viper')),
-                         hypothese(connaissance_non_attestee, adaptateur(p_cls), []))),
-        ajouter(exclusion(p('2C1(VIPER)', en, cle('VIPER')), 100000201, cls(p('2C1(VIPER)', en, p_1_1)),
-                          [non_vacuite, exhaustif(sens(en, n, snake)), inclus(100000101, 100000100),
-                           inclus(100000201, 100000200), lexfile(100000101, 'noun.animal'),
-                           lexfile(100000201, 'noun.person'), paire_disjointe(animal, personne),
-                           prefixe_herite('2C1(VIPER)', '2C1'),
-                           classement('2C1(VIPER)', p('2C1(VIPER)', en, cle('VIPER')), p('2C1(VIPER)', en, p_1_1),
-                                      libelle(en, 'snakes: viper'))])),
-        retirer(domaine(p('2C1(VIPER)', en, cle('VIPER')), _, _)),
-        ajouter(domaine(p('2C1(VIPER)', en, cle('VIPER')), [100000102], fixe))],
-       [refus(p('2C1(VIPER)', en, cle('VIPER')), 100000201, axiome_suspendu(_, _, _))]).
 
 mutant(suspension_inventee,
        [ajouter(suspension(p('2A(VIPER)', en, cle('VIPER')), cls(p('2A(VIPER)', en, p_1_1)),
                            [verbe_de_changement('2A', en, turn, 200000001)]))],
        [violation(suspension_non_fondee(_, verbe_non_fonde(_))), violation(suspension_partielle(_, _))]).
 
+% suspension par référent : un verbe de l'autre langue sans point identifié par C-trad dont la lignée le porte
+mutant(suspension_par_referent_sans_partenaire,
+       [ajouter(suspension(p('2F', en, p_1_1), cls(p('2F', fr, p_1_1)),
+                           [verbe_de_changement('2C', fr, transformer, 200000001)]))],
+       [violation(suspension_non_fondee(p('2F', en, p_1_1), verbe_non_fonde(_)))]).
+
 mutant(exclusion_retiree,
-       [retirer(exclusion(p('2A(VIPER)', en, cle('VIPER')), 100000201, _, _))],
-       [violation(inv_delta2_retrait_sans_exclusion(p('2A(VIPER)', en, cle('VIPER')), [100000201]))]).
+       [retirer(exclusion(p('2A(VIPER)', fr, cle('VIPER')), bot, _, _))],
+       [violation(inv_delta2_retrait_sans_exclusion(p('2A(VIPER)', fr, cle('VIPER')), [bot]))]).
 
 mutant(identification_non_fondee,
-       [ajouter(meme_point(p('2A(VIPER)', en, p_1_1), p('2B', en, p_1_1), prefixe_herite('2B')))],
+       [ajouter(meme_point(p('2A(VIPER)', en, p_1_1), p('2C1', en, p_1_1), prefixe_herite('2C1')))],
        [violation(identification_non_fondee(_, _, _))]).
 
 mutant(contradiction_retiree,
        [retirer(contradiction(_, _, _))],
-       [violation(inv_delta3_vide_sans_contradiction(p('2B', en, p_1_1)))]).
+       [violation(inv_delta3_vide_sans_contradiction(p('2E', en, p_1_1)))]).
 
 mutant(contradiction_fabriquee,
        [ajouter(contradiction(comp(p('2D', en, p_1_1)), [], []))],
        [violation(contradiction_non_confirmee(p('2D', en, p_1_1), composante_satisfiable))]).
 
 mutant(composante_non_fermee,
-       [retirer(domaine(p('2B', en, p_1_1), _, _)), ajouter(domaine(p('2B', en, p_1_1), [100000104], fixe))],
+       [retirer(domaine(p('2E(B)', en, p_1_1), _, _)), ajouter(domaine(p('2E(B)', en, p_1_1), [100000402], fixe))],
        [violation(composante_contradictoire_non_fermee(_))]).

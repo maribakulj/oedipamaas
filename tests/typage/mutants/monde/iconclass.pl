@@ -1,5 +1,7 @@
-%   Monde d'essai : quelques notations inventées. 2A : deux sœurs « snakes: … » ; 2B : une sœur qui contredit l'en-tête ;
-%   2C1 : sous un ancêtre qui porte un verbe de changement d'état ; 2D : deux mots anglais, un seul mot français.
+%   Monde d'essai : quelques notations inventées. 2A et 2C1 : des sœurs « snakes: … » (2C1 sous un ancêtre dont le libellé
+%   porte un verbe de changement d'état, en anglais dans une parenthèse) ; 2D : deux mots anglais, un seul mot français ;
+%   2E : une composante contradictoire ; 2F et 2G : une arête qui n'est vitale que sans la deuxième partie ou sans la
+%   parenthèse ; 2H : une recopie qui n'est pas stricte.
 :- module(iconclass, [libelle/3, enfant/3]).
 :- encoding(utf8).
 libelle('2', en, nature).
@@ -10,11 +12,7 @@ libelle('2A(VIPER)', en, 'snakes: viper').
 libelle('2A(VIPER)', fr, 'serpents : vipère').
 libelle('2A(ASP)', en, 'snakes: asp').
 libelle('2A(ASP)', fr, 'serpents : aspic').
-libelle('2B', en, birds).
-libelle('2B', fr, oiseaux).
-libelle('2B(DANDELION)', en, 'birds: dandelion').
-libelle('2B(DANDELION)', fr, 'oiseaux : pissenlit').
-libelle('2C', en, 'nature turning').
+libelle('2C', en, 'nature (turning)').
 libelle('2C', fr, 'nature transformant').
 libelle('2C1', en, snakes).
 libelle('2C1', fr, serpents).
@@ -22,15 +20,31 @@ libelle('2C1(VIPER)', en, 'snakes: viper').
 libelle('2C1(VIPER)', fr, 'serpents : vipère').
 libelle('2D', en, 'crown and head').
 libelle('2D', fr, 'tête').
+libelle('2E', en, serpents).
+libelle('2E', fr, serpents).
+libelle('2E(B)', en, worms).
+libelle('2E(B)', fr, 'serpents : orvet').
+libelle('2F', en, 'dandelion ~ taraxacum').
+libelle('2F', fr, pissenlit).
+libelle('2G', en, 'dandelion (taraxacum)').
+libelle('2G', fr, pissenlit).
+libelle('2H', en, snakes).
+libelle('2H', fr, serpents).
+libelle('2H(ASP)', en, 'snakes: asp ~ reptiles').
+libelle('2H(ASP)', fr, 'serpents : aspic').
 enfant('2', '2A', 0).
 enfant('2A', '2A(...)', 0).
 enfant('2A(...)', '2A(VIPER)', 0).
 enfant('2A(...)', '2A(ASP)', 1).
-enfant('2', '2B', 1).
-enfant('2B', '2B(...)', 0).
-enfant('2B(...)', '2B(DANDELION)', 0).
 enfant('2', '2C', 2).
 enfant('2C', '2C1', 0).
 enfant('2C1', '2C1(...)', 0).
 enfant('2C1(...)', '2C1(VIPER)', 0).
 enfant('2', '2D', 3).
+enfant('2', '2E', 4).
+enfant('2E', '2E(B)', 0).
+enfant('2', '2F', 5).
+enfant('2', '2G', 6).
+enfant('2', '2H', 7).
+enfant('2H', '2H(...)', 0).
+enfant('2H(...)', '2H(ASP)', 0).

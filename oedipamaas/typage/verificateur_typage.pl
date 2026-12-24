@@ -1,18 +1,26 @@
-/*  Le vérificateur de typage (docs/ETAPE2_SENS_LIBELLES.md, § 6.3, avec les §§ 2, 4, 4.6, 5.4, 6.2 et 7.1). Module
+/*  Le vérificateur de typage (docs/ETAPE2_SENS_LIBELLES.md, § 6.3, avec les §§ 2, 4, 4.6, 4.7, 5.4, 6.2 et 7.1). Module
     indépendant du calcul : il relit la ressource par son propre lecteur, lit les données de la base (WordNet, WOLF,
-    Iconclass, analyse des libellés), la table des sortes et la configuration, et refait chaque contrôle par ses propres
-    prédicats. Il n'importe aucun module de oedipamaas/typage/ ni de oedipamaas/k/. Seul le contrôle de fraîcheur
-    (socle/empreinte_code.pl) est partagé avec les autres produits de la base. Il ne vérifie pas l'analyse des libellés
-    (§ 3.3, deuxième précision) : il lit ce qu'elle a enregistré.
+    Iconclass, analyse des libellés, analyses des parenthèses), la table des sortes, la configuration et, s'il est donné,
+    le fichier d'attestation, et refait chaque contrôle par ses propres prédicats. Il n'importe aucun module de
+    oedipamaas/typage/ ni de oedipamaas/k/. Seul le contrôle de fraîcheur (socle/empreinte_code.pl) est partagé avec les
+    autres produits de la base. Il ne vérifie pas l'analyse des libellés ni celle des parenthèses (§ 3.3, deuxième
+    précision) : il lit ce qu'elles ont enregistré, et contrôle seulement qu'aucun texte n'en est absent.
+
+    Le rectificatif § 4.7 l'emporte : aucune paire de sortes n'exclut (la liste d'axiomes est vide) ; chaque exclusion de
+    C-trad cite les liens sens(Langue, Mot, Synset) de ses arêtes, avec leur statut ; une arête n'est vitale que dans le
+    graphe de tous les mots pleins du libellé ; P_pref ne vaut que pour la recopie stricte ; meme_point/3 ne fusionne
+    jamais deux points d'une même notation dans une même langue (INV-Δ7) ; une suspension vaut aussi pour le point
+    identifié par C-trad dans l'autre langue.
 
     verifier_base(+Base, +Options, -Rapport)
         Options : config(F) (défaut : oedipamaas/typage/config_defaut.pl), table(F) (défaut :
-          oedipamaas/k/sortes_wordnet30.pl), empreinte(exiger|ignorer) (défaut exiger ; ignorer n'est prévu que pour les
-          mondes d'essai de tests/typage/mutants/, et le rapport le dit).
+          oedipamaas/k/sortes_wordnet30.pl), attestation(F) (le provenance_lexicale.pl de outils/k/attester_accord.pl ; sans
+          elle, aucun lien français n'est accepté comme attesté), empreinte(exiger|ignorer) (défaut exiger ; ignorer n'est
+          prévu que pour les mondes d'essai de tests/typage/mutants/, et le rapport le dit).
         Rapport = rapport(Verdicts, Violations, Constats, Comptes) :
           Verdicts    verdict(P, V, Contrainte, acceptee | refusee(Raison)), une par exclusion, dans l'ordre de la ressource ;
-          Violations  liste triée : ce qui refuse la ressource hors d'une exclusion (fraîcheur, INV-Δ2, Δ3, Δ4, témoin,
-                      contradictions, domaines, points, identifications) ;
+          Violations  liste triée : ce qui refuse la ressource hors d'une exclusion (fraîcheur, INV-Δ2, Δ3, Δ4, Δ7, témoin,
+                      contradictions, domaines, points, identifications, parenthèses) ;
           Constats    liste triée : informations qui ne refusent rien (limites du contrôle) ;
           Comptes     liste Cle-N.
         verifier_ressource/4 fait de même sur une liste de faits donnée (les mutants), avec le même monde.
@@ -32,23 +40,23 @@
 :- use_module(library(filesex)).
 :- use_module(library(ugraphs)).
 :- use_module(library(aggregate)).
+:- use_module(library(unicode)).
 :- use_module('../socle/empreinte_code', [racine_du_depot/1, controler_produit/4, sha256_fichier/2]).
 
 % le monde : chargé une fois
 :- dynamic monde_charge/1, sorte_concept/2, lex_sorte/2, paire_table/3, version_table_lue/1,
-           config_fondement/2, config_cloture/3, config_inconnue/1, config_version/1, config_borne/1, memo_sous/2, memo_sens/4, memo_disj/3, table_violation/1.
+           config_fondement/2, config_cloture/3, config_inconnue/1, config_version/1, config_borne/1, memo_sous/2, memo_sens/4,
+           table_violation/1, par/6, attestee_par/2, regle_attestation/1, sha_attestation/1.
 % la ressource en cours de vérification
 :- dynamic pt/6, di/3, ex/5, dm/3, meme/3, app/4, tem/2, prem/2, contra/3, susp/3, version_res/1,
-           rep/2, contrainte/3, memo_premisse/2, violation/1, constat/1, anomalie_point/2,
-           memo_restreint/2.
-
-% la liste des axiomes de disjonction : § 4.6 (D22, hypothèse H-SORTES) ; trois paires, et elles seules
-axiome_disjonction(animal, personne).
-axiome_disjonction(animal, plante).
-axiome_disjonction(personne, plante).
+           rep/2, contrainte/3, app_valide/2, memo_premisse/2, violation/1, constat/1, anomalie_point/2,
+           memo_restreint/2, memo_graphe/3.
 
 predicats_ressource([ version_typage/1, point/6, domaine_initial/3, exclusion/4, domaine/3, meme_point/3, appariement/4,
                       temoin/2, premisse/2, contradiction/3, suspension/3 ]).
+
+% les marques dont le texte est analysé (§ 6.2, « Parenthèses »)
+marque_analysee(M) :- memberchk(M, [facultatif, exclusion, exemple, alternative, qualificatif, type, variante, nom]).
 
 % =====================================================================================================================
 % La lecture contrôlée de la ressource
@@ -78,7 +86,7 @@ lire_corps(S, Preds, Faits) :-
     ).
 
 % =====================================================================================================================
-% Le monde : données de la base, table des sortes, configuration
+% Le monde : données de la base, parenthèses, table des sortes, configuration, attestation
 % =====================================================================================================================
 
 charger_monde(Base, Options) :-
@@ -90,12 +98,15 @@ charger_monde_(Base, Options) :-
     directory_file_path(R, 'oedipamaas/k/sortes_wordnet30.pl', TableDefaut),
     option(config(Config), Options, ConfigDefaut),
     option(table(Table), Options, TableDefaut),
-    Cle = monde(Base, Config, Table),
+    option(attestation(Attest), Options, aucune),
+    Cle = monde(Base, Config, Table, Attest),
     (   monde_charge(Cle) -> true
     ;   retractall(monde_charge(_)),
         maplist(charger_donnees(Base), [wordnet, ressources, iconclass, libelles_lus]),
+        lire_parentheses(Base),
         lire_config(Config),
         lire_table(Table),
+        lire_attestation(Attest),
         assertz(monde_charge(Cle))
     ).
 
@@ -104,6 +115,25 @@ charger_donnees(Base, Nom) :-
     (   exists_file(F) -> true ; existence_error(file, F) ),
     (   module_property(Nom, file(Ancien)), Ancien \== F -> unload_file(Ancien) ; true ),
     load_files(F, [silent(true), if(not_loaded), imports([])]).
+
+% les analyses des parenthèses (§ 6.2), lues par read_term, jamais consultées
+lire_parentheses(Base) :-
+    retractall(par(_, _, _, _, _, _)),
+    directory_file_path(Base, 'typage_parentheses.pl', F),
+    ( exists_file(F) -> true ; existence_error(file, F) ),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_par(S), close(S)).
+lire_par(S) :-
+    read_term(S, T, [syntax_errors(error)]),
+    ( T = (:- module(typage_parentheses, [parenthese/6])) -> lire_par_corps(S)
+    ; domain_error(en_tete_de_typage_parentheses, T) ).
+lire_par_corps(S) :-
+    read_term(S, T, [syntax_errors(error)]),
+    (   T == end_of_file -> true
+    ;   ( T == (:- encoding(utf8)) ; T == (:- dynamic parenthese/6) ) -> lire_par_corps(S)
+    ;   ground(T), T = parenthese(N, L, R, K, Tx, Phs), atom(N), atom(L), integer(R), integer(K), string(Tx), is_list(Phs)
+    ->  assertz(par(N, L, R, K, Tx, Phs)), lire_par_corps(S)
+    ;   domain_error(fait_de_typage_parentheses, T)
+    ).
 
 lire_termes(Fichier, Termes) :-
     (   exists_file(Fichier) -> true ; existence_error(file, Fichier) ),
@@ -128,12 +158,12 @@ ranger_config(version_ressource(V)) :- !, assertz(config_version(V)).
 ranger_config(borne_cas(B)) :- !, assertz(config_borne(B)).
 ranger_config(T) :- assertz(config_inconnue(T)).
 
-% la table (une donnée) : sortes, correspondances lexfile, paires déclarées ; contrôles INV-S1 (paires qui servent
-% d'axiomes) et INV-S2 (les sortes elles-mêmes), et le point muet noun.object (§ 4.6)
+% la table (une donnée) : sortes, correspondances lexfile, paires déclarées. § 4.7 : aucune paire n'est un axiome ; INV-S1
+% (sur toutes les paires déclarées) et INV-S2 (les sortes elles-mêmes) restent contrôlés ; noun.object sans sorte (§ 4.6)
 lire_table(Fichier) :-
     lire_termes(Fichier, Ts),
     retractall(sorte_concept(_, _)), retractall(lex_sorte(_, _)), retractall(paire_table(_, _, _)),
-    retractall(version_table_lue(_)), retractall(memo_sous(_, _)), retractall(memo_disj(_, _, _)),
+    retractall(version_table_lue(_)), retractall(memo_sous(_, _)),
     retractall(memo_sens(_, _, _, _)), retractall(table_violation(_)),
     forall(member(sorte(N, C), Ts), assertz(sorte_concept(N, C))),
     forall(member(lexfile_sorte(L, N), Ts), assertz(lex_sorte(L, N))),
@@ -141,28 +171,55 @@ lire_table(Fichier) :-
     ( paire_table(_, _, _) -> true ; existence_error(terme_de_table, paire_declaree) ),
     forall(member(version_table(V), Ts), assertz(version_table_lue(V))),
     ( version_table_lue(_) -> true ; existence_error(terme_de_table, version_table) ),
-    forall(axiome_disjonction(A, B),
-           ( sorte_concept(A, _), sorte_concept(B, _), paire_table(A, B, axiome) -> true
-           ; assertz(table_violation(axiome_non_declare_dans_la_table(A, B))) )),
-    forall(( paire_table(A, B, axiome), \+ axiome_disjonction(A, B) ),
-           assertz(table_violation(axiome_hors_de_la_liste_du_4_6(A, B)))),
+    forall(paire_table(A, B, axiome), assertz(table_violation(axiome_declare_dans_la_table(A, B)))),
     forall(( lex_sorte('noun.object', So) ), assertz(table_violation(noun_object_rattache(So)))),
     forall(sorte_concept(N, C), ( coherent(C) -> true ; assertz(table_violation(inv_s2_sorte_incoherente(N, C))) )),
-    forall(( axiome_disjonction(A, B), sorte_concept(A, CA), sorte_concept(B, CB) ), inv_s1(A, CA, B, CB)).
+    findall(N-D, ( sorte_concept(N, C), descendants(C, D) ), NDs), list_to_assoc(NDs, DA),
+    forall(paire_table(A, B, _), inv_s1(DA, A, B)).
 
 ordonner(A, B, A, B) :- A @< B, !.
 ordonner(A, B, B, A).
 
-inv_s1(A, CA, B, CB) :-
-    descendants(CA, DA), descendants(CB, DB),
-    ord_intersection(DA, DB, I),
-    ( I == [] -> true ; I = [E|_], assertz(table_violation(inv_s1(A, B, concept_commun(E)))) ).
-descendants(C, D) :- desc_([C], [C], D).
-desc_([], V, V).
-desc_([X|F], V0, V) :-
-    findall(Y, ( wordnet:hyp(Y, X) ; wordnet:ins(Y, X) ), Ys0), sort(Ys0, Ys),
-    ord_subtract(Ys, V0, N), ord_union(V0, N, V1), append(N, F, F1),
-    desc_(F1, V1, V).
+inv_s1(DA, A, B) :-
+    (   get_assoc(A, DA, SA), get_assoc(B, DA, SB)
+    ->  ord_intersection(SA, SB, I),
+        ( I == [] -> true ; I = [E|_], assertz(table_violation(inv_s1(A, B, concept_commun(E)))) )
+    ;   assertz(table_violation(paire_de_sorte_non_declaree(A, B)))
+    ).
+
+% les descendants d'un concept (et lui-même), par les pas hyp et ins
+descendants(C, D) :-
+    setup_call_cleanup(true, ( desc_([C]), findall(X, vu_desc(X), L), sort(L, D) ), retractall(vu_desc(_))).
+:- dynamic vu_desc/1.
+desc_([]).
+desc_([X|F]) :-
+    (   vu_desc(X) -> desc_(F)
+    ;   assertz(vu_desc(X)),
+        findall(Y, ( wordnet:hyp(Y, X) ; wordnet:ins(Y, X) ), Ys),
+        append(Ys, F, F1), desc_(F1)
+    ).
+
+% l'attestation (§ 4.7, § 6.2) : la règle d'accord et les assertions validées indépendamment, avec leurs témoins
+lire_attestation(Attest) :-
+    retractall(attestee_par(_, _)), retractall(regle_attestation(_)), retractall(sha_attestation(_)),
+    (   Attest == aucune -> true
+    ;   must_be(atom, Attest),
+        ( exists_file(Attest) -> true ; existence_error(file, Attest) ),
+        setup_call_cleanup(open(Attest, read, S, [encoding(utf8)]), lire_att(S, 0, N), close(S)),
+        ( N > 0 -> true ; domain_error(attestation_non_vide, Attest) ),
+        ( regle_attestation(_) -> true ; existence_error(terme_d_attestation, version) ),
+        sha256_fichier(Attest, H), assertz(sha_attestation(H))
+    ).
+lire_att(S, N0, N) :-
+    read_term(S, T, [syntax_errors(error)]),
+    (   T == end_of_file -> N = N0
+    ;   ground(T), T = version(V), \+ regle_attestation(_) -> assertz(regle_attestation(V)), lire_att(S, N0, N)
+    ;   ground(T), T = assertion(L, Cle, C, Statut, _, Temoins), is_list(Temoins)
+    ->  ( Statut == validee_independamment -> assertz(attestee_par(L-Cle-C, Temoins)) ; true ),
+        N1 is N0 + 1, lire_att(S, N1, N)
+    ;   ground(T), ( T = divergence(_, _, _) ; T = relations_k(_, _, _, _) ) -> lire_att(S, N0, N)
+    ;   domain_error(terme_d_attestation, T)
+    ).
 
 % --- WordNet et WOLF (K de la base : mêmes conventions de graphie que l'adaptateur) -----------------------------------
 
@@ -180,7 +237,7 @@ graphies(W, [W|Gs]) :-
 sens_graphie(en, Cat, W, S) :- pos_wn(Cat, P), wordnet:s(S, _, W, P, _, _).
 sens_graphie(fr, Cat, W, S) :- prefixe_cat(Cat, Pre), ressources:wolf(S, W), S // 100000000 =:= Pre.
 pos_wn(n, n). pos_wn(v, v). pos_wn(a, a). pos_wn(a, s). pos_wn(r, r).
-prefixe_cat(n, 1). prefixe_cat(v, 2). prefixe_cat(a, 3).
+prefixe_cat(n, 1). prefixe_cat(v, 2). prefixe_cat(a, 3). prefixe_cat(r, 4).
 
 % l'ensemble des ancêtres stricts et de soi
 ancetres_wn(S, As) :-
@@ -198,16 +255,6 @@ sous_sorte_wn(S, Sorte) :- sorte_concept(Sorte, C), ancetres_wn(S, As), ord_memb
 % INV-S2 : la sorte de la lexfile, quand elle en a une, est parmi les sortes que donne l'hyperonymie
 coherent(S) :-
     forall(( wordnet:lexfile(S, Lf), lex_sorte(Lf, A) ), sous_sorte_wn(S, A)).
-
-% disjonction vraie : deux sens cohérents sous les deux sortes d'un axiome
-disj_vraie(S, T) :-
-    (   memo_disj(S, T, R) -> R == oui
-    ;   (   coherent(S), coherent(T), axiome_disjonction(A, B),
-            ( sous_sorte_wn(S, A), sous_sorte_wn(T, B) ; sous_sorte_wn(S, B), sous_sorte_wn(T, A) )
-        ->  R = oui ; R = non ),
-        assertz(memo_disj(S, T, R)),
-        R == oui
-    ).
 
 % =====================================================================================================================
 % La vérification
@@ -233,7 +280,9 @@ verifier_(Faits, Fraicheur, rapport(Verdicts, Violations, Constats, Comptes)) :-
     forall(table_violation(V), violer(table(V))),
     forall(config_inconnue(K), constater(cle_de_configuration_ignoree(K))),
     controler_fraicheur(Fraicheur),
+    controler_parentheses,
     controler_points,
+    controler_inv_delta7,
     classes_de_points,
     controler_domaines_initiaux,
     contraintes_declarees,
@@ -255,7 +304,8 @@ verifier_(Faits, Fraicheur, rapport(Verdicts, Violations, Constats, Comptes)) :-
 ranger(Faits) :-
     retractall(pt(_, _, _, _, _, _)), retractall(di(_, _, _)), retractall(ex(_, _, _, _, _)), retractall(dm(_, _, _)),
     retractall(meme(_, _, _)), retractall(app(_, _, _, _)), retractall(tem(_, _)), retractall(prem(_, _)),
-    retractall(contra(_, _, _)), retractall(susp(_, _, _)), retractall(version_res(_)), retractall(rep(_, _)), retractall(contrainte(_, _, _)),
+    retractall(contra(_, _, _)), retractall(susp(_, _, _)), retractall(version_res(_)), retractall(rep(_, _)),
+    retractall(contrainte(_, _, _)), retractall(app_valide(_, _)), retractall(memo_graphe(_, _, _)),
     retractall(memo_premisse(_, _)), retractall(violation(_)), retractall(constat(_)),
     retractall(anomalie_point(_, _)), retractall(memo_restreint(_, _)),
     ranger_(Faits, 0),
@@ -290,7 +340,7 @@ controler_version_declaree :-
     ;   true
     ).
 
-% toute prémisse enregistrée est fondée, même non citée : les contraintes en sont tirées
+% toute prémisse enregistrée est fondée, même non citée
 controler_premisses_enregistrees :-
     findall(Pr, prem(Pr, _), Ps0), sort(Ps0, Ps),
     forall(( member(Pr, Ps), premisse_ok(Pr, D), D \== ok ), violer(premisse_enregistree_non_fondee(D))).
@@ -303,7 +353,8 @@ controler_fraicheur(fraicheur(Base, exiger)) :-
     racine_du_depot(R),
     controler_produit(Base, R, typage_libelles, Verdict),
     ( Verdict == ok -> true ; violer(ressource_perimee(Verdict)) ),
-    controler_versions(Base, R).
+    controler_versions(Base, R),
+    controler_attestation_de_l_empreinte(Base).
 
 controler_versions(Base, R) :-
     (   version_res(v(_, empreintes(Es), _)) -> true ; Es = [] ),
@@ -315,6 +366,98 @@ controler_versions(Base, R) :-
     constater(empreintes_k_et_code_non_recalculees).
 chemin_de(B, base(N), F) :- directory_file_path(B, N, F).
 chemin_de(_, abs(F), F).
+
+% le fichier d'attestation donné est celui qui entre dans l'empreinte du calcul (§ 6.2)
+controler_attestation_de_l_empreinte(Base) :-
+    (   sha_attestation(H)
+    ->  directory_file_path(Base, 'typage_libelles.code.empreinte', F),
+        (   exists_file(F), lire_termes(F, Ts), member(code_produit(_, typage_libelles, _, _, Fs, _, _), Ts),
+            member(fichier(_, H0), Fs), H0 == H
+        ->  true
+        ;   violer(attestation_absente_de_l_empreinte)
+        )
+    ;   true
+    ).
+
+% --- les occurrences des libellés (§ 6.2, « Ancres ») --------------------------------------------------------------------
+% t(R, K, S, I) : partie R, K = 0 pour le texte de la partie, K >= 1 pour sa K-ième marque ; phrase S, mot I
+
+occurrence(N, L, t(R, K, S, I), F, Lm, Pos, D, E) :-
+    phrases(N, L, R, K, Phs),
+    nth1(S, Phs, phrase(Ms)),
+    member(mot(I, F, Lm, Pos, _, _, _, D, E), Ms).
+phrases(N, L, R, 0, Phs) :- libelles_lus:partie(N, L, R, _, _, _, Phs).
+phrases(N, L, R, K, Phs) :- par(N, L, R, K, _, Phs).
+texte_de(N, L, R, 0, T) :- libelles_lus:partie(N, L, R, _, T, _, _), !.
+texte_de(N, L, R, K, T) :- K > 0, par(N, L, R, K, T0, _), !, atom_string(T, T0).
+
+% l'ancre : p_S_I (partie 1), rR_S_I (partie R >= 2), mR_K_S_I (K-ième marque de la partie R)
+ancre_occ(A, t(R, K, S, I)) :-
+    atom(A), atomic_list_concat([Pre|Nums], '_', A), maplist(entier, Nums, Is),
+    ancre_(Pre, Is, R, K, S, I).
+ancre_(p, [S, I], 1, 0, S, I) :- !.
+ancre_(Pre, [S, I], R, 0, S, I) :- atom_concat(r, A, Pre), !, entier(A, R), R >= 2.
+ancre_(Pre, [K, S, I], R, K, S, I) :- atom_concat(m, A, Pre), entier(A, R), R >= 1, K >= 1.
+entier(A, N) :- atom_codes(A, Cs), Cs \== [], forall(member(C, Cs), code_type(C, digit)), number_codes(N, Cs).
+
+% le token de l'ancre : t(Forme, Lemme, Pos, Debut, Fin, occ(R, K, S, I))
+token_de(N, L, A, t(F, Lm, Pos, D, E, Oc)) :-
+    ancre_occ(A, Oc), Oc = t(R, K, S, I), occurrence(N, L, t(R, K, S, I), F, Lm, Pos, D, E), !.
+
+cat_pos(n, 'NOUN'). cat_pos(n, 'PROPN'). cat_pos(v, 'VERB'). cat_pos(a, 'ADJ'). cat_pos(a, 'VERB').
+
+% --- les parenthèses : aucun texte ne manque au graphe (§ 4.7 « parenthèses comprises », § 6.2) --------------------------
+
+notations_des_points(NLs) :- findall(N-L, pt(_, N, L, _, _, _), NL0), sort(NL0, NLs).
+
+controler_parentheses :-
+    notations_des_points(NLs),
+    % les notations des points et leurs ancêtres (les verbes de suspension se lisent aussi chez eux)
+    findall(M-L, ( member(N-L, NLs), lignee(N, Ns), member(M, Ns) ), ML0), sort(ML0, MLs),
+    forall(member(M-L, MLs), controler_marques(M, L)),
+    forall(par(N, L, R, K, Tx, _),
+           ( marque_de(N, L, R, K, Tx) -> true ; violer(parenthese_sans_marque(N, L, R, K)) )),
+    findall(N-L-R-K, par(N, L, R, K, _, _), Cles), msort(Cles, C1),
+    forall(( append(_, [C, C|_], C1) ), violer(parenthese_en_double(C))),
+    forall(member(N-L, NLs), controler_textes(N, L)).
+marque_de(N, L, R, K, Tx) :-
+    libelles_lus:partie(N, L, R, _, _, Ms, _), nth1(K, Ms, M), compound(M), functor(M, F, 1), marque_analysee(F),
+    arg(1, M, Tx), !.
+controler_marques(N, L) :-
+    forall(( libelles_lus:partie(N, L, R, _, _, Ms, _), nth1(K, Ms, M), compound(M), functor(M, F, 1), arg(1, M, Tx),
+             string(Tx) ),
+           (   marque_analysee(F)
+           ->  (   par(N, L, R, K, Tx2, _) -> ( Tx2 == Tx -> true ; violer(parenthese_differente(N, L, R, K)) )
+               ;   violer(parenthese_non_analysee(N, L, R, K)) )
+           ;   notation_avec_points(N, L) -> constater(marque_a_texte_hors_de_la_liste_du_6_2(N, L, F))
+           ;   true
+           )).
+notation_avec_points(N, L) :- pt(_, N, L, _, _, _), !.
+
+% les lettres de chaque texte sont couvertes par des tokens ; chaque mot du libellé est dans une partie ou une parenthèse
+controler_textes(N, L) :-
+    forall(( phrases_de(N, L, R, K, Phs), texte_de(N, L, R, K, T), \+ texte_couvert(T, Phs) ),
+           violer(texte_non_couvert_par_l_analyse(N, L, R, K))),
+    (   iconclass:libelle(N, L, Lib)
+    ->  mots_de(Lib, Ws),
+        findall(W, ( ( libelles_lus:partie(N, L, _, _, T, _, _) ; par(N, L, _, _, T, _) ), mots_de(T, Xs), member(W, Xs) ), Vs0),
+        sort(Vs0, Vs), ord_subtract(Ws, Vs, Manq),
+        ( Manq == [] -> true ; violer(mots_du_libelle_hors_du_graphe(N, L, Manq)) )
+    ;   true
+    ).
+phrases_de(N, L, R, K, Phs) :-
+    ( libelles_lus:partie(N, L, R, _, _, _, Phs), K = 0 ; par(N, L, R, K, _, Phs) ).
+texte_couvert(T, Phs) :-
+    atom_codes(T, Cs),
+    findall(D-E, ( member(phrase(Ms), Phs), member(mot(_, _, _, _, _, _, _, D, E), Ms) ), Is),
+    forall(( nth0(P, Cs, C), code_type(C, alpha) ), ( member(D-E, Is), integer(D), D =< P, P < E -> true ; fail )).
+mots_de(T, Ws) :-
+    atom_codes(T, Cs), mots_codes(Cs, W0), maplist([C, A]>>(atom_codes(A0, C), downcase_atom(A0, A)), W0, W1), sort(W1, Ws).
+mots_codes([], []).
+mots_codes([C|Cs], Ws) :-
+    ( code_type(C, alpha) -> mot_codes([C|Cs], W, R), Ws = [W|Ws1], mots_codes(R, Ws1) ; mots_codes(Cs, Ws) ).
+mot_codes([C|Cs], [C|W], R) :- code_type(C, alpha), !, mot_codes(Cs, W, R).
+mot_codes(R, [], R).
 
 % --- les points : l'occurrence existe dans l'analyse enregistrée, avec ce mot et cette catégorie --------------------------
 
@@ -333,26 +476,18 @@ defaut_de_point(N, L, A, C, _, categorie_non_conforme) :-
     anc_liste(A, As),
     % l'occurrence partagée avec le parent (préfixe hérité) : la catégorie est celle de l'une des deux analyses
     \+ ( notation_de_l_occurrence(N, L, A, M), maplist(token_de(M, L), As, Ts),
-          member(t(_, _, Pos, _, _, _, _), Ts), cat_pos(C, Pos) ), !.
+          member(t(_, _, Pos, _, _, _), Ts), cat_pos(C, Pos) ), !.
 defaut_de_point(N, L, A, _, W, mot_non_conforme) :-
     anc_liste(A, As), maplist(token_de(N, L), As, Ts), \+ mot_conforme(Ts, W).
 
 anc_liste(A, As) :- ( is_list(A) -> As = A ; As = [A] ).
 notation_de_l_occurrence(N, _, _, N).
 notation_de_l_occurrence(N, L, A, M) :- meme(p(N, L, A), p(M, L, A), prefixe_herite(M)), ancetre_direct(M, N).
-cat_pos(n, 'NOUN'). cat_pos(n, 'PROPN'). cat_pos(v, 'VERB'). cat_pos(a, 'ADJ'). cat_pos(a, 'VERB').
-
-% le token p_I_J de la notation dans la langue : t(Forme, Lemme, Pos, Debut, Fin, Tete, Relation)
-token_de(N, L, A, T) :-
-    atomic_list_concat([p, I0, J0], '_', A), atom_number(I0, I), atom_number(J0, J),
-    libelles_lus:partie(N, L, _, _, _, _, Phs), nth1(I, Phs, phrase(Ms)),
-    member(mot(J, F, Lm, Pos, _, H, Rel, D, E), Ms), !,
-    T = t(F, Lm, Pos, D, E, H, Rel).
 
 % le mot : chaque token y contribue sa forme ou son lemme (avec ou sans pluriel), sans les espaces ni les traits d'union
 mot_conforme(Ts, W) :- normaliser(W, NW), mot_conforme_(Ts, NW), !.
 mot_conforme_([], '').
-mot_conforme_([t(F, Lm, _, _, _, _, _)|Ts], W) :-
+mot_conforme_([t(F, Lm, _, _, _, _)|Ts], W) :-
     ( V = F ; V = Lm ), variante(V, V1), normaliser(V1, NV), atom_concat(NV, Reste, W), mot_conforme_(Ts, Reste).
 variante(V, V).
 variante(V, B) :-
@@ -377,10 +512,8 @@ partie_y(T, Y) :- sub_atom(T, _, _, 1, I), sub_atom(I, B, 1, _, '('), !, S is B 
     ( atom_concat('with ', Y1, Y0) -> true ; atom_concat('avec ', Y1, Y0) -> true ; Y1 = Y0 ), rogner(Y1, Y).
 rogner(A, B) :- atom_string(A, S0), split_string(S0, "", " .", [S]), atom_string(B, S).
 
-% --- les points identifiés (C-sœurs : préfixe hérité, § 4.4) -------------------------------------------------------------
+% --- les points identifiés (C-sœurs : préfixe hérité strict, §§ 4.4 et 4.7) et INV-Δ7 --------------------------------------
 
-% l'identification est valide : même langue, ancre, catégorie et mot ; le parent est un ancêtre à travers des « (...) » ;
-% le libellé de la sœur est celui du parent suivi de « : » ; les tokens de l'occurrence sont dans le préfixe
 meme_valide(P1, P2, Par, Raison) :-
     (   \+ pt(P1, _, _, _, _, _) -> Raison = point_inconnu(P1)
     ;   \+ pt(P2, _, _, _, _, _) -> Raison = point_inconnu(P2)
@@ -388,20 +521,34 @@ meme_valide(P1, P2, Par, Raison) :-
         (   \+ (L == L2, A == A2, C == C2, W == W2) -> Raison = points_differents
         ;   N2 \== Par -> Raison = parent_different
         ;   defaut_prefixe(N1, Par, L, D) -> Raison = D
-        ;   A \= cle(_), anc_liste(A, As), iconclass:libelle(Par, L, TP), atom_length(TP, LP),
-            member(X, As), token_de(N1, L, X, t(_, _, _, _, Fin, _, _)), Fin > LP -> Raison = ancre_hors_prefixe
+        ;   A \= cle(_), anc_liste(A, As), member(X, As), \+ ancre_heritee(N1, Par, L, X) -> Raison = ancre_hors_prefixe
         ;   Raison = ok
         )
     ).
 
+% la forme stricte (§ 4.7) : le libellé du parent, recopié caractère pour caractère, suivi de « : » et d'une clé, rien d'autre
 defaut_prefixe(N, P, L, D) :-
     (   \+ ancetre_direct(P, N) -> D = pas_le_parent
     ;   \+ iconclass:libelle(N, L, _) -> D = libelle_absent
     ;   \+ iconclass:libelle(P, L, _) -> D = libelle_du_parent_absent
     ;   iconclass:libelle(N, L, T), iconclass:libelle(P, L, TP),
-        \+ ( atom_concat(TP, Reste, T), ( sub_atom(Reste, 0, _, _, ':') ; sub_atom(Reste, 0, _, _, ' :') ) )
-    ->  D = prefixe_different
+        (   atom_concat(TP, Suite, T)
+        ->  ( suite_stricte(Suite) -> fail ; D = prefixe_non_strict )
+        ;   D = prefixe_different
+        )
     ).
+suite_stricte(Suite) :-
+    (   atom_concat(' :', R0, Suite) -> true ; atom_concat(':', R0, Suite) ),
+    ( atom_concat(' ', K, R0) -> true ; K = R0 ),
+    K \== '',
+    \+ ( member(M, [':', '(', ')', '~', ' - ']), sub_atom(K, _, _, _, M) ).
+
+% l'occurrence de l'enfant est dans le texte recopié : la partie (ou la marque) du parent en est un préfixe, et le mot y tient
+ancre_heritee(N, P, L, A) :-
+    token_de(N, L, A, t(F, _, _, _, E, t(R, K, S, I))),
+    texte_de(P, L, R, K, TP), texte_de(N, L, R, K, T), atom_concat(TP, _, T), !,
+    atom_length(TP, LP), E =< LP,
+    ( occurrence(P, L, t(R, K, S, I), FP, _, _, _, _) -> FP == F ; true ).
 
 % parent direct, en traversant les nœuds « (...) »
 ancetre_direct(P, N) :-
@@ -414,6 +561,16 @@ classes_de_points :-
                    ( R == ok -> true ; violer(identification_non_fondee(A, B, R)), fail ) ), Aretes),
     composantes(Ps, Aretes, Comps),
     forall(member(Comp, Comps), ( Comp = [Rep|_], forall(member(P, Comp), assertz(rep(P, Rep))) )).
+
+% INV-Δ7, sur tous les faits meme_point/3 (fondés ou non) : aucune classe ne réunit deux points d'une notation et d'une langue
+controler_inv_delta7 :-
+    findall(A-B, meme(A, B, _), Aretes),
+    findall(X, ( member(X-_, Aretes) ; member(_-X, Aretes) ), S0), sort(S0, Sommets),
+    composantes(Sommets, Aretes, Comps),
+    forall(( member(Comp, Comps),
+             findall((N-L)-P, ( member(P, Comp), P = p(N, L, _) ), K0), msort(K0, K1),
+             group_pairs_by_key(K1, G), member((N-L)-Ms, G), Ms = [_, _|_] ),
+           violer(inv_delta7(N, L, Ms))).
 
 composantes(Sommets, Aretes, Comps) :-
     findall(B-A, member(A-B, Aretes), Inv), append(Aretes, Inv, Sym),
@@ -475,6 +632,18 @@ premisse_fait(sens(L, C, W, S), F, R) :- !,
     ->  fondement_sens(L, G), fondement_ok(F, G, Pr, R)
     ;   R = premisse_fausse(Pr)
     ).
+% les liens cités par C-trad (§ 4.7) : sens(Langue, Mot, Synset), avec le statut que donne l'attestation
+premisse_fait(sens(L, W, S), F, R) :- !,
+    Pr = sens(L, W, S),
+    (   memberchk(L, [en, fr]), integer(S), S // 100000000 >= 1, prefixe_cat(C, P), P =:= S // 100000000,
+        sens_k(L, C, W, Ss), ord_memberchk(S, Ss)
+    ->  fondement_lien(L, C, W, S, G),
+        (   F =@= G -> R = ok
+        ;   F = atteste(_, _) -> R = lien_presente_comme_atteste(Pr)
+        ;   R = fondement_different(Pr, F)
+        )
+    ;   R = premisse_fausse(Pr)
+    ).
 premisse_fait(inclus(A, B), F, R) :- !,
     (   wordnet:hyp(A, B) -> fondement_ok(F, attestee(prov(wordnet30, hyp)), inclus(A, B), R)
     ;   wordnet:ins(A, B)
@@ -485,15 +654,10 @@ premisse_fait(lexfile(S, Lf), F, R) :- !,
     (   wordnet:lexfile(S, Lf) -> fondement_ok(F, attestee(prov(wordnet30, lexfile)), lexfile(S, Lf), R)
     ;   R = premisse_fausse(lexfile(S, Lf))
     ).
-premisse_fait(paire_disjointe(A, B), F, R) :- !,
-    Pr = paire_disjointe(A, B),
+% § 4.7 : la liste d'axiomes est vide : aucune paire ne fonde quoi que ce soit
+premisse_fait(paire_disjointe(A, B), _, R) :- !,
     ordonner(A, B, A1, B1),
-    (   \+ paire_table(A1, B1, _) -> R = paire_non_declaree(A, B)
-    ;   \+ ( paire_table(A1, B1, axiome), axiome_disjonction(A1, B1) ) -> R = paire_non_axiome(A, B)
-    ;   table_violation(inv_s1(A1, B1, _)) -> R = paire_viole_inv_s1(A, B)
-    ;   version_table_lue(V), config_fondement(paires, G0), copy_term(G0, G), substituer_version(G, V),
-        fondement_ok(F, G, Pr, R)
-    ).
+    ( paire_table(A1, B1, _) -> R = paire_non_axiome(A, B) ; R = paire_non_declaree(A, B) ).
 premisse_fait(non_vacuite, F, R) :- !,
     version_table_lue(V),
     fondement_ok(F, postulat('sortes:non_vacuite_des_concepts', prov(table_sortes, V)), non_vacuite, R).
@@ -522,55 +686,82 @@ premisse_fait(classement(N, Y, X, libelle(L, T)), F, R) :- !,
     ).
 premisse_fait(Pr, _, premisse_de_forme_inconnue(Pr)).
 
-substituer_version(G, V) :- ( sub_term(table_sortes(X), G), var(X) -> X = V ; true ).
-
 fondement_sens(en, attestee(prov(wordnet30, synset))).
 fondement_sens(fr, hypothese(connaissance_non_attestee, prov(wolf, omw_1_4), conditions(fr, historique))).
 
-% --- l'appariement : le graphe A_N et l'arête vitale (§ 4.2) ---------------------------------------------------------------
-% A_N : les occurrences du libellé anglais et du libellé français de N ; arête si même catégorie et un sens commun.
-% L'arête (u, v) est vitale si la retirer fait baisser la taille du couplage maximum (méthode : chemins augmentants,
-% avec et sans l'arête), indépendante de la décomposition de Dulmage-Mendelsohn.
+% le statut d'un lien cité (§ 6.2) : K pour l'anglais ; l'accord pour le français validé ; sinon une hypothèse
+fondement_lien(en, _, _, _, attestee(prov(wordnet30, synset))).
+fondement_lien(fr, _, W, S, G) :-
+    (   concept_attestation(S, C), cle_attestation(W, Cle), attestee_par(fr-Cle-C, Temoins), regle_attestation(Regle)
+    ->  G = atteste(Regle, Temoins)
+    ;   G = hypothese(lien_non_atteste, prov(wolf, omw_1_4), [])
+    ).
+concept_attestation(S, C) :-
+    P is S // 100000000, prefixe_tag(P, T), O is S mod 100000000,
+    format(atom(C), "wn30:~|~`0t~d~8+-~w", [O, T]).
+prefixe_tag(1, n). prefixe_tag(2, v). prefixe_tag(3, a). prefixe_tag(4, r).
+% la clé de recherche de K (SPECIFICATION_K, § 4), réécrite ici : NFC, pliage de casse complet, NFC
+cle_attestation(W, K) :- unicode_nfc(W, N1), unicode_map(N1, K, [casefold, compose, stable]).
+
+% --- l'appariement : le graphe A_N de tous les mots pleins (§§ 4.2 et 4.7) et l'arête vitale ----------------------------
+% sommets : les occurrences des points, et chaque mot plein d'une partie ou d'une parenthèse qu'aucun point ne couvre ;
+% arête entre un sommet anglais et un sommet français qui ont un sens commun dans K (le synset porte sa catégorie). Une clé
+% (cle(K)) est une seule occurrence (D1) : elle couvre ses mots ; la variante « clé non lexicalisée décomposée » n'est
+% qu'un constat. L'arête (u, v) est vitale si la retirer fait baisser la taille du couplage maximum.
 
 defaut_appariement(N, A, B, Declarees, R) :-
     (   \+ pt(A, N, en, _, _, _) -> R = appariement_hors_notation(A)
     ;   \+ pt(B, N, fr, _, _, _) -> R = appariement_hors_notation(B)
-    ;   \+ arete(N, A, B) -> R = arete_sans_sens_commun(N, A, B)
-    ;   graphe(N, G), msort(Declarees, D1), D1 \== G -> R = graphe_different(N)
-    ;   graphe(N, G), \+ vitale(G, A-B) -> R = arete_non_vitale(N, A, B)
-    ;   graphe_etendu(N, G2), \+ vitale(G2, A-B) -> R = arete_non_vitale_avec_tous_les_mots(N, A, B)
+    ;   \+ arete_points(A, B) -> R = arete_sans_sens_commun(N, A, B)
+    ;   graphe(complet, N, G), include(entre_points, G, GP), msort(Declarees, D1), D1 \== GP -> R = graphe_different(N)
+    ;   graphe(points, N, GP2), \+ vitale(GP2, A-B) -> R = arete_non_vitale(N, A, B)
+    ;   graphe(complet, N, G2), \+ vitale(G2, A-B) -> R = arete_non_vitale_avec_tous_les_mots(N, A, B)
     ;   fail
     ).
+entre_points(p(_, _, _)-p(_, _, _)).
+arete_points(A, B) :- inventaire(A, SA), inventaire(B, SB), ord_intersect(SA, SB).
 
-arete(_, A, B) :-
-    pt(A, _, en, _, C, _), pt(B, _, fr, _, C, _), inventaire(A, SA), inventaire(B, SB), ord_intersect(SA, SB).
+graphe(Mode, N, G) :-
+    (   memo_graphe(Mode, N, G0) -> G = G0
+    ;   findall(S, sommet(Mode, N, en, S), En), findall(S, sommet(Mode, N, fr, S), Fr),
+        findall(A-B, ( member(s(A, SA), En), member(s(B, SB), Fr), ord_intersect(SA, SB) ), G1), sort(G1, G),
+        assertz(memo_graphe(Mode, N, G))
+    ).
 
-graphe(N, G) :-
-    findall(A-B, ( pt(A, N, en, _, _, _), pt(B, N, fr, _, _, _), arete(N, A, B) ), G0), sort(G0, G).
+sommet(_, N, L, s(P, S)) :- pt(P, N, L, _, _, _), inventaire(P, S), S \== [].
+sommet(Mode, N, L, s(tok(L, Occ), S)) :-
+    Mode \== points,
+    couverture(Mode, N, L, Couverts),
+    findall(Occ0-(Lm-Pos-F), occurrence(N, L, Occ0, F, Lm, Pos, _, _), Os0), sort(Os0, Os),
+    member(Occ-(Lm-Pos-F), Os),
+    contenu(Pos, Cats), mot_plein(F, Lm), \+ ord_memberchk(Occ, Couverts),
+    downcase_atom(Lm, W),
+    findall(X, ( member(C, Cats), sens_k(L, C, W, Ss), member(X, Ss) ), X0), sort(X0, S), S \== [].
+contenu('NOUN', [n]). contenu('PROPN', [n]). contenu('VERB', [v, a]). contenu('ADJ', [a]). contenu('NUM', [n, a]).
+mot_plein(F, Lm) :-
+    atom_codes(F, Cs), ( member(C, Cs), code_type(C, alpha) -> true ),
+    downcase_atom(Lm, W), \+ memberchk(W, [other, others, autre, autres]).
 
-% avec, en plus, les mots de contenu qu'aucun point ne couvre (hors noms propres et mots grammaticaux « other », « autre »)
-graphe_etendu(N, G) :-
-    findall(S, sommet(N, en, S), En), findall(S, sommet(N, fr, S), Fr),
-    findall(IdA-IdB, ( member(s(IdA, C, SA), En), member(s(IdB, C, SB), Fr), ord_intersect(SA, SB) ), G0), sort(G0, G).
-
-sommet(N, L, s(P, C, S)) :- pt(P, N, L, _, C, _), inventaire(P, S).
-sommet(N, L, s(tok(L, K, A), C, S)) :-
-    libelles_lus:partie(N, L, K, _, _, _, Phs), nth1(I, Phs, phrase(Ms)),
-    member(mot(J, F, Lm, Pos, _, _, _, _, _), Ms), cat_pos(C, Pos), Pos \== 'PROPN',
-    char_code_lettre(F), downcase_atom(Lm, W), \+ memberchk(W, [other, autre]),
-    atomic_list_concat([p, I, J], '_', A),
-    \+ couvert(N, L, K, Ms, J, A),
-    sens_k(L, C, W, S), S \== [].
-char_code_lettre(F) :- atom_codes(F, Cs), member(C, Cs), code_type(C, alpha), !.
-% couvert par un point (ancres : la première partie qui porte l'ancre), ou le mot-clé : les mots après les deux-points
-couvert(N, L, K, _, _, A) :-
-    partie_de_l_ancre(N, L, A, K), pt(_, N, L, Anc, _, _), Anc \= cle(_), anc_liste(Anc, As), memberchk(A, As), !.
-couvert(N, L, _, Ms, J, _) :-
-    pt(_, N, L, cle(_), _, _), member(mot(J0, ':', _, _, _, _, _, _, _), Ms), J > J0, !.
-partie_de_l_ancre(N, L, A, K) :-
-    atomic_list_concat([p, I0, J0], '_', A), atom_number(I0, I), atom_number(J0, J),
-    libelles_lus:partie(N, L, K, _, _, _, Phs), nth1(I, Phs, phrase(Ms)), memberchk_mot(J, Ms), !.
-memberchk_mot(J, Ms) :- member(mot(J, _, _, _, _, _, _, _, _), Ms), !.
+% les occurrences couvertes par un point : ses ancres ; pour une clé, les mots de la clé (après les deux-points)
+couverture(Mode, N, L, Couverts) :-
+    findall(O, ( pt(_, N, L, A, _, _), A \= cle(_), anc_liste(A, As), member(X, As), ancre_occ(X, O) ), O1),
+    findall(O, couvert_par_cle(Mode, N, L, O), O2),
+    append(O1, O2, O0), sort(O0, Couverts).
+couvert_par_cle(Mode, N, L, O) :-
+    pt(P, N, L, cle(_), _, W),
+    ( Mode == cle_decomposee -> inventaire(P, I), I \== [] ; true ),
+    findall(Cands, candidats_de_cle(N, L, Cands), Cs0),
+    member(Cands, Cs0), append(_, Suite, Cands), append(Sous, _, Suite), Sous \== [],
+    pairs_keys_values(Sous, Occs, Toks), mot_conforme(Toks, W),
+    member(O, Occs).
+% les mots d'une phrase (sans ponctuation), après ses deux-points ; sans deux-points nulle part dans le libellé, toute phrase
+candidats_de_cle(N, L, Cands) :-
+    ( libelle_a_deux_points(N, L) -> Exige = oui ; Exige = non ),
+    phrases_de(N, L, R, K, Phs), nth1(S, Phs, phrase(Ms)),
+    (   Exige == oui -> member(mot(J0, ':', _, _, _, _, _, _, _), Ms) ; J0 = 0 ),
+    findall(t(R, K, S, I)-t(F, Lm, Pos, D, E, t(R, K, S, I)),
+            ( member(mot(I, F, Lm, Pos, _, _, _, D, E), Ms), I > J0, Pos \== 'PUNCT' ), Cands).
+libelle_a_deux_points(N, L) :- iconclass:libelle(N, L, T), sub_atom(T, _, _, _, ':'), !.
 
 vitale(G, U-V) :-
     memberchk(U-V, G),
@@ -594,7 +785,8 @@ essayer([V|Vs], G, U, M0, Vus0, Vus, M) :-
     ;   Vus = [V|Vus0], M = [V-U|M0]
     ).
 
-% --- le classement « X : Y » (P_cls, § 4.3 et § 4.6) -------------------------------------------------------------------------
+% --- le classement « X : Y » (P_cls, § 4.3 et § 4.6) : il n'exclut plus rien ; il sert à contrôler les prémisses citées et
+% les suspensions ----------------------------------------------------------------------------------------------------------
 
 defaut_classement(N, Y, X, L, T, R) :-
     (   \+ pt(Y, N, L, _, n, _) -> R = classement_point_inconnu(Y)
@@ -607,12 +799,11 @@ defaut_classement(N, Y, X, L, T, R) :-
     ;   forme_classement(N, L, T, Coupe, _), pt(Y, _, _, AY, _, _), \+ apres(N, L, AY, Coupe) -> R = cle_hors_du_classe(Y)
     ;   forme_classement(N, L, T, Coupe, _), modificateur(N, L, Coupe, M) -> R = classifieur_modifie(N, L, M)
     ;   suspension(L, N, V) -> R = axiome_suspendu(N, L, V)
-    ;   declare_suspendu(Y, X) -> R = axiome_declare_suspendu(Y, X)
     ;   fail
     ).
 
 % la forme « X : Y » (ou « X (with / avec NAME) ») d'un libellé en UNE partie ; Coupe : la position, dans le texte de la partie,
-% qui sépare le classifieur (avant) de la clé (après). Un libellé en plusieurs parties (« ~ ») n'est pas la forme du § 4.3.
+% qui sépare le classifieur (avant) de la clé (après)
 forme_classement(N, L, T, Coupe, Genre) :-
     findall(Ms-Txt, libelles_lus:partie(N, L, _, _, Txt, _, [phrase(Ms)]), [Ms-Txt]),
     findall(1, libelles_lus:partie(N, L, _, _, _, _, _), [_]),
@@ -622,19 +813,13 @@ forme_classement(N, L, T, Coupe, Genre) :-
         cle_de_la_notation(N, _) -> atom_length(Txt, Len), Coupe is Len + 1, Genre = avec
     ).
 
-declare_suspendu(Y, X) :-
-    ( susp(Y, cls(Q), _), cibles(Q, Qs), memberchk(X, Qs) -> true ; susp(X, cls(Q), _), cibles(Q, Qs), memberchk(Y, Qs) ).
-
 coordination(N, L, W) :-
-    tokens_libelle(N, L, Ts), member(t(F, _, _, _, _, _, _), Ts), downcase_atom(F, W), memberchk(W, [and, et]), !.
-tokens_libelle(N, L, Ts) :-
-    findall(t(F, Lm, Pos, D, E, H, Rel),
-            ( libelles_lus:partie(N, L, _, _, _, _, Phs), member(phrase(Ms), Phs),
-              member(mot(_, F, Lm, Pos, _, H, Rel, D, E), Ms) ), Ts).
+    phrases(N, L, _, 0, Phs), member(phrase(Ms), Phs), member(mot(_, F, _, _, _, _, _, _, _), Ms),
+    downcase_atom(F, W), memberchk(W, [and, et]), !.
 
-avant(N, L, A, Coupe) :- A \= cle(_), anc_liste(A, As), forall(member(X, As), ( token_de(N, L, X, t(_, _, _, _, F, _, _)), F =< Coupe )).
+avant(N, L, A, Coupe) :- A \= cle(_), anc_liste(A, As), forall(member(X, As), ( token_de(N, L, X, t(_, _, _, _, F, _)), F =< Coupe )).
 apres(N, _, cle(K), _) :- !, cle_de_la_notation(N, K).
-apres(N, L, A, Coupe) :- anc_liste(A, As), forall(member(X, As), ( token_de(N, L, X, t(_, _, _, D, _, _, _)), D >= Coupe )).
+apres(N, L, A, Coupe) :- anc_liste(A, As), forall(member(X, As), ( token_de(N, L, X, t(_, _, _, D, _, _)), D >= Coupe )).
 
 % un mot de contenu du classifieur qu'aucune tête ne couvre (« other », « autre » sont grammaticaux) : Q-D, strict
 modificateur(N, L, Coupe, M) :-
@@ -645,28 +830,24 @@ modificateur(N, L, Coupe, M) :-
     \+ ( tete_point(N, L, Coupe, P), pt(P, _, _, Anc, _, _), anc_liste(Anc, As), memberchk(A, As) ), !.
 
 % une tête du classifieur : un point nominal avant la coupe, dont l'occurrence est la racine de la partie, ou coordonnée
-% ou apposée à elle (un complément, « les outils d'un artisan », n'est pas un classifieur)
+% ou apposée à elle
 tete_point(N, L, Coupe, P) :-
     pt(P, N, L, A, n, _), A \= cle(_), avant(N, L, A, Coupe),
-    anc_liste(A, As), member(X, As), token_de(N, L, X, _), atomic_list_concat([p, _, J0], '_', X), atom_number(J0, J),
-    libelles_lus:partie(N, L, _, _, _, _, [phrase(Ms)|_]), tete_syntaxique(Ms, J, 10), !.
+    anc_liste(A, As), member(X, As), ancre_occ(X, t(1, 0, _, J)),
+    libelles_lus:partie(N, L, 1, _, _, _, [phrase(Ms)|_]), tete_syntaxique(Ms, J, 10), !.
 tete_syntaxique(Ms, J, K) :-
     K > 0, member(mot(J, _, _, _, _, H, Rel, _, _), Ms), !,
     ( H =:= 0 -> true ; memberchk(Rel, [conj, appos, list, parataxis]), K1 is K - 1, tete_syntaxique(Ms, H, K1) ).
 
-% têtes en apposition lue par l'analyse : la tête de la seconde est la première, relation « appos »
-apposition(N, L, Ps) :-
-    Ps = [P0|Reste], pt(P0, _, _, A0, _, _), anc_liste(A0, As0),
-    forall(member(P, Reste),
-           ( pt(P, _, _, A, _, _), anc_liste(A, As), member(X, As), token_de(N, L, X, t(_, _, _, _, _, H, appos)),
-             member(Y, As0), atomic_list_concat([p, _, J], '_', Y), atom_number(J, H) )).
+% --- la suspension d'un axiome par changement d'état (§§ 4.6 et 4.7) ----------------------------------------------------------
+% un verbe (étiqueté VERB) du libellé de N ou d'un ancêtre, dans la langue, ou de ses parenthèses, dont un sens (K) est classé
+% verb.change dans WordNet ; une suspension vaut aussi pour les points identifiés par C-trad, dans l'autre langue
 
-% --- la suspension d'un axiome par changement d'état (§ 4.6) ------------------------------------------------------------------
-% un verbe du libellé de N ou d'un ancêtre, dans la langue du point, dont un sens (K : WordNet, WOLF) est classé
-% verb.change dans WordNet
+verbe_du_libelle(M, L, W) :-
+    phrases_de(M, L, _, _, Phs), member(phrase(Ms), Phs), member(mot(_, _, Lm, 'VERB', _, _, _, _, _), Ms),
+    downcase_atom(Lm, W).
 suspension(L, N, Verbe) :-
-    lignee(N, Ns), member(M, Ns), tokens_libelle(M, L, Ts), member(t(_, Lm, 'VERB', _, _, _, _), Ts),
-    downcase_atom(Lm, Verbe), sens_de_changement(L, Verbe, _), !.
+    lignee(N, Ns), member(M, Ns), verbe_du_libelle(M, L, Verbe), sens_de_changement(L, Verbe, _), !.
 sens_de_changement(L, Verbe, S) :- sens_k(L, v, Verbe, Ss), member(S, Ss), wordnet:lexfile(S, 'verb.change').
 % N et tous ses ancêtres (une notation peut avoir plusieurs parents)
 lignee(N, Ns) :- lignee_([N], [N], Ns).
@@ -687,42 +868,36 @@ defaut_suspension(P, C, Vs, D) :-
     ;   C \= cls(_) -> D = contrainte_inattendue(C)
     ;   C = cls(Q), cibles(Q, Qs), member(X, Qs), \+ pt(X, _, _, _, _, _) -> D = point_inconnu_de_la_contrainte(X)
     ;   Vs == [] -> D = sans_verbe
-    ;   pt(P, N, L, _, _, _), member(V, Vs), \+ verbe_de_la_lignee(N, L, V) -> D = verbe_non_fonde(V)
+    ;   pt(P, N, L, _, _, _), C = cls(Q), cibles(Q, Qs), member(V, Vs), \+ verbe_fonde(N, L, [P|Qs], V) -> D = verbe_non_fonde(V)
     ;   fail
     ).
 cibles(Q, Qs) :- ( is_list(Q) -> Qs = Q ; Qs = [Q] ).
+% dans la langue du point : la lignée de sa notation ; dans l'autre : par référent, la lignée d'un point identifié par C-trad
+% à l'un des points de la contrainte
+verbe_fonde(N, L, Ps, verbe_de_changement(M, L2, W, S)) :-
+    (   L2 == L
+    ->  verbe_de_la_lignee(N, L, verbe_de_changement(M, L, W, S))
+    ;   member(X, Ps), partenaire(X, Y), pt(Y, NY, L2, _, _, _),
+        verbe_de_la_lignee(NY, L2, verbe_de_changement(M, L2, W, S))
+    ), !.
+partenaire(X, Y) :-
+    classe(X, CX),
+    ( app_valide(A, Y), classe(A, CX) ; app_valide(Y, B), classe(B, CX) ).
 verbe_de_la_lignee(N, L, verbe_de_changement(M, L, W, S)) :-
     lignee(N, Ns), memberchk(M, Ns),
-    tokens_libelle(M, L, Ts), member(t(_, Lm, 'VERB', _, _, _, _), Ts), downcase_atom(Lm, W),
-    sens_de_changement(L, W, S), !.
+    verbe_du_libelle(M, L, W), sens_de_changement(L, W, S), !.
 
-% --- les contraintes déclarées par la ressource et légitimes ----------------------------------------------------------------
-% contrainte(id, [A, B], id(A, B)) ; contrainte(cls, [Y|Xs], cls(Y, Xs)) ; les points sont des classes
+% --- les contraintes déclarées par la ressource et légitimes : les seules identités des deux langues (§ 4.7) ---------------
 
 contraintes_declarees :-
-    findall(N-A-B, ( app(N, A, B, vitale(Ar)),
-                     ( defaut_appariement(N, A, B, Ar, D) -> violer(appariement_refuse(D)), fail ; true ) ), Is),
-    forall(member(_-A-B, Is), ( classe(A, CA), classe(B, CB), ajouter_contrainte(id, [CA, CB], id(CA, CB)) )),
-    findall(cl(N, Y, L, X), ( prem(classement(N, Y, X, libelle(L, T)), _),
-                              premisse_ok(classement(N, Y, X, libelle(L, T)), ok) ), Cls0),
-    sort(Cls0, Cls),
-    findall(N-Y-L, member(cl(N, Y, L, _), Cls), Clefs0), sort(Clefs0, Clefs),
-    forall(member(N-Y-L, Clefs), contrainte_de_classement(N, Y, L)).
-
-contrainte_de_classement(N, Y, L) :-
-    iconclass:libelle(N, L, T), forme_classement(N, L, T, Coupe, _),
-    findall(P, tete_point(N, L, Coupe, P), Ps0), sort(Ps0, Ps),
-    classe(Y, CY),
-    (   Ps = [_, _|_], \+ apposition(N, L, Ps)
-    ->  maplist(classe, Ps, CXs0), sort(CXs0, CXs), ajouter_contrainte(cls, [CY|CXs], cls(CY, CXs))
-    ;   forall(member(P, Ps), ( classe(P, CX), ajouter_contrainte(cls, [CY, CX], cls(CY, [CX])) ))
-    ).
+    findall(A-B, ( app(N, A, B, vitale(Ar)),
+                   ( defaut_appariement(N, A, B, Ar, D) -> violer(appariement_refuse(D)), fail ; true ) ), Is),
+    forall(member(A-B, Is), ( assertz(app_valide(A, B)), classe(A, CA), classe(B, CB), ajouter_contrainte(id, [CA, CB], id(CA, CB)) )).
 
 ajouter_contrainte(G, Vs, C) :- ( contrainte(G, Vs, C) -> true ; assertz(contrainte(G, Vs, C)) ).
 
 % --- le point fixe (§ 3.6 ; D4) : par composante, révision jusqu'à stabilité --------------------------------------------
-% la sémantique : une identité admet (s, s), (s, bot) si s hors de l'inventaire de l'autre, (bot, bot) ; un classement
-% admet (y, x) si y ou x est bot, ou si aucune paire d'axiome ne les sépare ; avec plusieurs têtes, une suffit
+% la sémantique : une identité admet (s, s), (s, bot) si s hors de l'inventaire de l'autre, (bot, bot)
 
 ok_id(P, Q, S, T) :-
     (   S == bot, T == bot -> true
@@ -730,42 +905,15 @@ ok_id(P, Q, S, T) :-
     ;   T == bot -> inventaire(Q, I), \+ ord_memberchk(S, I)
     ;   S == T
     ).
-ok_cls(Src, Y, X) :- ( Y == bot -> true ; X == bot -> true ; \+ disj(Src, Y, X) ).
 
-disj(vraie, S, T) :- disj_vraie(S, T).
-disj(citees(E, Lx, Paires), S, T) :-
-    member(A-B, Paires),
-    ( sous_citee(E, Lx, S, A), sous_citee(E, Lx, T, B) ; sous_citee(E, Lx, S, B), sous_citee(E, Lx, T, A) ), !.
-% sous la sorte A, avec la lexfile citée et, si elle a une sorte, le chemin vers elle : uniquement par les faits cités
-sous_citee(E, Lx, S, A) :-
-    sorte_concept(A, C), chemin_cite(E, S, C),
-    memberchk(S-Lf, Lx), ( lex_sorte(Lf, B) -> sorte_concept(B, CB), chemin_cite(E, S, CB) ; true ),
-    coherent(S).
-chemin_cite(E, S, C) :- chemin_cite_(E, [S], [S], C).
-chemin_cite_(E, [X|F], V, C) :-
-    (   X == C -> true
-    ;   findall(P, get_pas(E, X, P), Ps0), sort(Ps0, Ps), ord_subtract(Ps, V, N), ord_union(V, N, V1), append(N, F, F1),
-        chemin_cite_(E, F1, V1, C)
-    ).
-get_pas(E, X, P) :- member(X-P, E).
-
-% reviser(+Source, +Contrainte, +D0, -D) : D0, D : assoc classe -> liste ordonnée
-reviser(_, id(A, B), D0, D) :- !,
+reviser(id(A, B), D0, D) :-
     get_assoc(A, D0, DA), get_assoc(B, D0, DB),
     transferer(A, B, DA, DB, DA1),
     put_assoc(A, D0, DA1, D1),
     transferer(B, A, DB, DA1, DB1),
     put_assoc(B, D1, DB1, D).
-reviser(Src, cls(Y, Xs), D0, D) :-
-    get_assoc(Y, D0, DY), maplist(domaine_de(D0), Xs, DXs),
-    (   member([], DXs) -> DY1 = []
-    ;   include(soutenu_y(Src, DXs), DY, DY1)
-    ),
-    put_assoc(Y, D0, DY1, D1),
-    revise_tetes(Src, Xs, DXs, DY1, 1, D1, D).
 % le domaine de P sous l'identité avec Q (§ 4.2) : consistance d'arc ; si Q n'a plus de bot (théorème T2), le bot de P n'a
-% plus d'instance que les concepts de Q hors de l'inventaire de P, qui sont alors écrits (« le domaine devient, en
-% concepts, celui de l'autre »)
+% plus d'instance que les concepts de Q hors de l'inventaire de P, qui sont alors écrits
 transferer(P, Q, DP, DQ, D) :-
     (   memberchk(bot, DQ)
     ->  include(soutenu_par(P, Q, DQ), DP, D)
@@ -775,36 +923,23 @@ transferer(P, Q, DP, DQ, D) :-
     ).
 soutenu_par(P, Q, DQ, S) :- member(T, DQ), ok_id(P, Q, S, T), !.
 dans(L, X) :- memberchk(X, L).
-domaine_de(D, V, Dom) :- get_assoc(V, D, Dom).
-soutenu_y(Src, DXs, V) :- member(DX, DXs), member(T, DX), ok_cls(Src, V, T), !.
-revise_tetes(_, [], _, _, _, D, D).
-revise_tetes(Src, [X|Xs], DXs, DY, I, D0, D) :-
-    nth1(I, DXs, DX, Autres),
-    include(soutenu_x(Src, DY, Autres), DX, DX1),
-    put_assoc(X, D0, DX1, D1),
-    I1 is I + 1, revise_tetes(Src, Xs, DXs, DY, I1, D1, D).
-soutenu_x(Src, DY, Autres, T) :-
-    member(Y, DY), ( ok_cls(Src, Y, T) -> true ; member(DX, Autres), member(T2, DX), ok_cls(Src, Y, T2) ), !.
 
-fixer(Src, Cs, D0, D) :-
-    foldl(reviser(Src), Cs, D0, D1),
-    ( D1 == D0 -> D = D0 ; assoc_to_list(D1, L1), assoc_to_list(D0, L0), L1 == L0 -> D = D1 ; fixer(Src, Cs, D1, D) ).
+fixer(Cs, D0, D) :-
+    foldl(reviser, Cs, D0, D1),
+    ( D1 == D0 -> D = D0 ; assoc_to_list(D1, L1), assoc_to_list(D0, L0), L1 == L0 -> D = D1 ; fixer(Cs, D1, D) ).
 
-% le domaine initial d'une classe : l'intersection de celles de ses points (qui sont le même mot)
+% le domaine initial d'une classe (le même mot pour tous ses points)
 domaine_classe(C, D) :- domaine_recalcule(C, D, _).
 
-% les composantes des contraintes : [comp(Classes, Contraintes)]
 composantes_contraintes(Classes, Contraintes, Comps) :-
-    findall(A-B, ( member(C, Contraintes), portee(C, [A|R]), member(B, R) ), Aretes),
+    findall(A-B, ( member(id(A, B), Contraintes) ), Aretes),
     composantes(Classes, Aretes, Cs),
     index_contraintes(Contraintes, Idx),
     maplist(contraintes_de_la_composante(Idx), Cs, Comps).
 contraintes_de_la_composante(Idx, Vars, comp(Vars, Cts)) :-
     findall(Ct, ( member(V, Vars), get_assoc(V, Idx, L), member(Ct, L) ), Cts0), sort(Cts0, Cts).
-portee(id(A, B), [A, B]).
-portee(cls(Y, Xs), [Y|Xs]).
 index_contraintes(Cs, Idx) :-
-    findall(V-C, ( member(C, Cs), portee(C, [V|_]) ), Ps0), msort(Ps0, Ps1), group_pairs_by_key(Ps1, G),
+    findall(V-id(V, W), member(id(V, W), Cs), Ps0), msort(Ps0, Ps1), group_pairs_by_key(Ps1, G),
     list_to_assoc(G, Idx).
 
 % Dstar : assoc classe -> domaine après point fixe de sa composante ; composante vidée si un domaine l'est (§ 4.6)
@@ -818,7 +953,7 @@ point_fixe_global(Dstar-Infos) :-
 point_fixe_composante(comp(Vars, Cts), D0-I0, D-[info(Vars, Cts, Vide)|I0]) :-
     maplist(paire_domaine, Vars, Ps),
     list_to_assoc(Ps, Di),
-    fixer(vraie, Cts, Di, Df),
+    fixer(Cts, Di, Df),
     ( ( member(V, Vars), get_assoc(V, Df, []) ) -> Vide = oui ; Vide = non ),
     foldl(reporter_domaine(Vide, Df), Vars, D0, D).
 paire_domaine(V, V-Dom) :- domaine_classe(V, Dom).
@@ -837,6 +972,8 @@ raison_de_refus(P, V, _, _, _, valeur_hors_domaine_initial) :- \+ ( di(P, Vs, _)
 raison_de_refus(P, V, _, _, _, valeur_dans_le_domaine_restant) :- dm(P, R, _), memberchk(V, R), !.
 raison_de_refus(P, _, _, _, _, point_non_conforme(D)) :- anomalie_point(P, D), !.
 raison_de_refus(_, bot, C, _, _, bot_exclu_par_compatibilite) :- compatibilite_seule(C), !.
+% § 4.7 : les sortes n'excluent rien
+raison_de_refus(_, _, C, Pr, _, exclusion_par_les_sortes) :- par_les_sortes(C, Pr), !.
 raison_de_refus(_, _, _, [], _, sans_premisse) :- !.
 raison_de_refus(_, _, _, Pr, _, D) :- member(X, Pr), premisse_ok(X, D), D \== ok, !.
 raison_de_refus(P, V, cat, _, _, categorie_compatible) :- !,
@@ -844,28 +981,32 @@ raison_de_refus(P, V, cat, _, _, categorie_compatible) :- !,
 raison_de_refus(P, _, C, _, Dstar, D) :- contrainte_inapplicable(C, P, Dstar, D), !.
 raison_de_refus(P, V, _, _, Dstar-_, valeur_avec_support(V)) :-
     classe(P, CP), \+ ( get_assoc(CP, Dstar, D), \+ memberchk(V, D) ), !.
+% § 4.7 : les liens dont dépend chaque arête citée
+raison_de_refus(_, _, _, Pr, _, liens_non_cites(M)) :- liens_manquants(Pr, M), M \== [], !.
 raison_de_refus(P, V, C, Pr, _, premisses_insuffisantes(C)) :- \+ exclue_par_les_citees(P, V, Pr), !.
 
 compatibilite_seule(cls(_)).
 compatibilite_seule(cat).
 compatibilite_seule(ac(_, S)) :- \+ memberchk(sans_temoin, S), \+ memberchk(trad(_), S).
 
+par_les_sortes(cls(_), _) :- !.
+par_les_sortes(ac(_, S), _) :- member(cls(_), S), !.
+par_les_sortes(_, Pr) :- member(paire_disjointe(_, _), Pr), !.
+
+% chaque appariement cité cite les liens sens(L, Mot, Synset) des deux côtés, pour tous les synsets communs
+liens_manquants(Pr, Manquants) :-
+    findall(sens(L, W, S),
+            ( member(appariement(_, A, B), Pr), pt(A, _, en, _, _, WA), pt(B, _, fr, _, _, WB),
+              inventaire(A, SA), inventaire(B, SB), ord_intersection(SA, SB, Com), member(S, Com),
+              member(L-W, [en-WA, fr-WB]), \+ memberchk(sens(L, W, S), Pr) ),
+            M0),
+    sort(M0, Manquants).
+
 % la contrainte nommée par l'exclusion doit correspondre à une contrainte déclarée légitime qui porte sur la classe
 contrainte_inapplicable(trad(Q), P, _, D) :- !,
     classe(P, CP), classe(Q, CQ),
     \+ ( contrainte(id, _, id(CP, CQ)) ; contrainte(id, _, id(CQ, CP)) ),
     D = pas_d_appariement(P, Q).
-contrainte_inapplicable(cls(Q), P, _, D) :- Q = p(_, _, _), !,
-    classe(P, CP), classe(Q, CQ),
-    (   contrainte(cls, _, cls(CQ, Xs)), memberchk(CP, Xs) -> fail
-    ;   contrainte(cls, _, cls(CP, [CQ])) -> fail
-    ;   contrainte(cls, _, cls(CP, Xs2)), memberchk(CQ, Xs2) -> D = disjonction_de_tetes_attendue(P, Q)
-    ;   D = pas_de_classement(P, Q)
-    ).
-contrainte_inapplicable(cls(L), P, _, D) :- is_list(L), !,
-    classe(P, CP), maplist(classe, L, CL0), sort(CL0, CL),
-    \+ contrainte(cls, _, cls(CP, CL)),
-    D = pas_de_classement_disjonctif(P, L).
 contrainte_inapplicable(ac(comp(C), Supports), P, _-Infos, D) :- !,
     classe(P, CP),
     (   \+ composante_de(Infos, CP, _) -> D = composante_inconnue
@@ -879,8 +1020,6 @@ contrainte_inapplicable(C, _, _, contrainte_de_forme_inconnue(C)).
 
 support_fonde(sans_temoin, _, _, oui).
 support_fonde(trad(Q), _, Cts, _) :- classe(Q, CQ), ( memberchk(id(CQ, _), Cts) ; memberchk(id(_, CQ), Cts) ), !.
-support_fonde(cls(Q), _, Cts, _) :- Q = p(_, _, _), !, classe(Q, CQ), member(cls(Y, Xs), Cts), ( Y == CQ ; memberchk(CQ, Xs) ), !.
-support_fonde(cls(L), _, Cts, _) :- is_list(L), maplist(classe, L, C0), sort(C0, CL), memberchk(cls(_, CL), Cts).
 
 % --- la suffisance : les seules prémisses citées doivent retirer la valeur (le certificat du § 5.3) -----------------------
 
@@ -901,16 +1040,12 @@ monde_restreint(Pr, w(Rep, D)) :-
     findall(X, ( member(X-_, Aretes) ; member(_-X, Aretes) ), S0), sort(S0, Sommets),
     composantes(Sommets, Aretes, Cps),
     findall(M-R, ( member([R|Ms], Cps), member(M, [R|Ms]) ), Ps0), sort(Ps0, Ps), list_to_assoc(Ps, Rep),
-    % contraintes citées
-    findall(id(CA, CB), ( member(appariement(_, A, B), Pr), classe_r(Rep, A, CA), classe_r(Rep, B, CB) ), Is),
-    findall(N-Y-L-X, member(classement(N, Y, X, libelle(L, _)), Pr), Ks0), sort(Ks0, Ks),
-    findall(N-Y-L, member(N-Y-L-_, Ks), Kc0), sort(Kc0, Kc),
-    findall(C, ( member(N-Y-L, Kc), contrainte_citee(Rep, Ks, N, Y, L, C) ), Cls),
-    append(Is, Cls, Cts0), sort(Cts0, Cts),
-    findall(C, ( member(Ct, Cts), portee(Ct, Po), member(C, Po) ), Va0), sort(Va0, Vars),
+    % contraintes citées : les seuls appariements
+    findall(id(CA, CB), ( member(appariement(_, A, B), Pr), classe_r(Rep, A, CA), classe_r(Rep, B, CB) ), Cts0),
+    sort(Cts0, Cts),
+    findall(C, ( member(id(X1, X2), Cts), member(C, [X1, X2]) ), Va0), sort(Va0, Vars),
     maplist(paire_restreinte(Pr), Vars, DPs), list_to_assoc(DPs, D0),
-    source_citee(Pr, Src),
-    fixer(Src, Cts, D0, D1),
+    fixer(Cts, D0, D1),
     % une composante vidée : toute la composante (§ 4.6)
     composantes_contraintes(Vars, Cts, Comps),
     foldl(vider_composante(D1), Comps, D1, D).
@@ -919,26 +1054,9 @@ vider_composante(D1, comp(Vs, _), A0, A) :-
     (   member(V0, Vs), get_assoc(V0, D1, []) -> foldl(vider_variable, Vs, A0, A) ; A = A0 ).
 vider_variable(V, A0, A) :- put_assoc(V, A0, [], A).
 
-contrainte_citee(Rep, Ks, N, Y, L, C) :-
-    iconclass:libelle(N, L, T), forme_classement(N, L, T, Coupe, _),
-    findall(P, tete_point(N, L, Coupe, P), Ps0), sort(Ps0, Ps),
-    classe_r(Rep, Y, CY),
-    (   Ps = [_, _|_], \+ apposition(N, L, Ps)
-    ->  maplist(classe_r(Rep), Ps, CXs0), sort(CXs0, CXs), C = cls(CY, CXs)
-    ;   member(P, Ps), memberchk(N-Y-L-P, Ks), classe_r(Rep, P, CX), C = cls(CY, [CX])
-    ).
-
 domaine_restreint(Pr, C, D) :-
     pt(C, _, L, _, Cat, W), sens_k(L, Cat, W, S),
     ( memberchk(exhaustif(sens(L, Cat, W)), Pr) -> D = S ; ord_union(S, [bot], D) ), !.
-
-source_citee(Pr, citees(E, Lx, Paires)) :-
-    findall(A-B, member(inclus(A, B), Pr), E),
-    findall(S-Lf, member(lexfile(S, Lf), Pr), Lx),
-    (   memberchk(non_vacuite, Pr)
-    ->  findall(A-B, ( member(paire_disjointe(A0, B0), Pr), ordonner(A0, B0, A, B) ), Paires)
-    ;   Paires = []
-    ).
 
 % =====================================================================================================================
 % Les invariants (§ 7.1)
@@ -995,15 +1113,8 @@ controler_temoins :-
            ;   violer(inv_delta3_sans_temoin(P))
            )),
     forall(( rep(P, C), get_assoc(P, AA, V1), get_assoc(C, AA, V2), V1 \== V2 ), violer(temoin_non_identifie(P, C))),
-    forall(contrainte(_, _, Ct), temoin_satisfait(Ct, AA)).
-
-temoin_satisfait(id(A, B), AA) :- !,
-    ( get_assoc(A, AA, S), get_assoc(B, AA, T) -> ( ok_id(A, B, S, T) -> true ; violer(temoin_faux(id(A, B), S, T)) ) ; true ).
-temoin_satisfait(cls(Y, Xs), AA) :-
-    (   get_assoc(Y, AA, S), maplist(domaine_de(AA), Xs, Ts)
-    ->  ( member(T, Ts), ok_cls(vraie, S, T) -> true ; violer(temoin_faux(cls(Y, Xs), S, Ts)) )
-    ;   true
-    ).
+    forall(contrainte(id, _, id(A, B)),
+           ( get_assoc(A, AA, S), get_assoc(B, AA, T), \+ ok_id(A, B, S, T) -> violer(temoin_faux(id(A, B), S, T)) ; true )).
 
 % § 5.4 : un domaine vide a une contradiction de sa composante ; la contradiction est refaite
 controler_contradictions(Dstar-Infos) :-
@@ -1042,7 +1153,7 @@ solution([], _, _).
 solution([V|Vs], Cts, D0) :-
     get_assoc(V, D0, Dom), member(X, Dom),
     put_assoc(V, D0, [X], D1),
-    fixer(vraie, Cts, D1, D2),
+    fixer(Cts, D1, D2),
     \+ ( member(W, [V|Vs]), get_assoc(W, D2, []) ),
     solution(Vs, Cts, D2).
 
@@ -1050,62 +1161,67 @@ solution([V|Vs], Cts, D0) :-
 constats_globaux(Dstar-_) :-
     aggregate_all(count, ( rep(P, C), dm(P, R, _), di(P, I, _), get_assoc(C, Dstar, D), sous_exclusion(R, I, D) ), N1),
     ( N1 > 0 -> constater(domaines_plus_larges_que_le_point_fixe(N1)) ; true ),
-    temoins_des_classements_derives,
     suspensions_derivees_non_consignees,
+    suspensions_par_referent_non_consignees,
+    sensibilite_a_la_cle,
     aggregate_all(count, ( pt(P, _, _, _, _, _), \+ rep(P, _) ), N2), ( N2 > 0 -> violer(points_hors_classe(N2)) ; true ),
-    % lecture non tranchée par le § 4.6 : un verbe de changement dans le libellé de l'AUTRE langue seulement
-    findall(N-L-V, ( prem(classement(N, _, _, libelle(L, _)), _), \+ suspension(L, N, _), autre_langue(L, L2),
-                     suspension(L2, N, V) ), S0),
-    sort(S0, S), length(S, N3),
-    ( N3 > 0 -> constater(verbe_de_changement_dans_l_autre_langue_seulement(N3, S)) ; true ),
-    forall(( lex_sorte(Lf, _), Lf == 'noun.object' ), violer(noun_object_rattache)).
-autre_langue(en, fr).
-autre_langue(fr, en).
+    constater(analyses_des_libelles_et_des_parentheses_non_verifiees).
 sous_exclusion(R, I, D) :- msort(R, RS), msort(I, IS), ord_intersection(RS, IS, RI), ord_subtract(RI, D, X), X \== [].
-
-% les classements « X : Y » qui n'excluent rien ne sont pas enregistrés par la ressource : le témoin est aussi confronté à
-% ceux que la forme des libellés permet de reconstruire ; un écart est un constat (l'abstention du calcul peut avoir
-% d'autres motifs que ceux que la spécification dit)
-temoins_des_classements_derives :-
-    findall(N-L, ( pt(_, N, L, cle(_), n, _), libelles_lus:type(N, classe), iconclass:libelle(N, L, T),
-                   forme_classement(N, L, T, _, _), \+ coordination(N, L, _), \+ suspension(L, N, _) ), NL0),
-    sort(NL0, NL),
-    findall(P-V, ( tem(_, A), member(P-V, A) ), Aff0), sort(1, @<, Aff0, Aff), list_to_assoc(Aff, AA),
-    findall(N-L, ( member(N-L, NL), viole_derive(N, L, AA) ), Ecarts),
-    length(NL, NT), length(Ecarts, NE),
-    constater(classements_derives_confrontes_au_temoin(NT, ecarts(NE))),
-    ( Ecarts \== [] -> findall(E, ( nth1(I, Ecarts, E), I =< 10 ), Ex), constater(exemples_d_ecarts_derives(Ex)) ; true ).
 
 % les classements reconstruits d'après la forme dont le libellé porte un verbe de changement, sans suspension consignée
 suspensions_derivees_non_consignees :-
-    findall(N-L, ( pt(Y, N, L, cle(_), n, _), libelles_lus:type(N, classe), iconclass:libelle(N, L, T),
-                   forme_classement(N, L, T, Coupe, _), \+ coordination(N, L, _), \+ modificateur(N, L, Coupe, _),
-                   tete_point(N, L, Coupe, _), suspension(L, N, _), \+ susp(Y, _, _) ), S0),
+    findall(N-L, ( pt(Y, N, L, cle(_), n, _), classement_derive(N, L), suspension(L, N, _), \+ susp(Y, _, _) ), S0),
     sort(S0, S), length(S, K),
     ( K > 0 -> constater(suspensions_derivees_non_consignees(K, S)) ; true ).
+classement_derive(N, L) :-
+    libelles_lus:type(N, classe), iconclass:libelle(N, L, T),
+    forme_classement(N, L, T, Coupe, _), \+ coordination(N, L, _), \+ modificateur(N, L, Coupe, _),
+    once(tete_point(N, L, Coupe, _)).
+% § 4.7 : la suspension vaut aussi pour les points identifiés par C-trad (sans effet : aucune paire n'exclut)
+suspensions_par_referent_non_consignees :-
+    findall(Y, ( susp(P, _, Vs), pt(P, _, L, _, _, _), memberchk(verbe_de_changement(_, L, _, _), Vs),
+                 partenaire(P, Y), pt(Y, N, L2, cle(_), _, _), L2 \== L, classement_derive(N, L2), \+ susp(Y, _, _) ), Y0),
+    sort(Y0, Ys), length(Ys, K),
+    ( K > 0 -> constater(suspensions_par_referent_non_consignees(K, Ys)) ; true ).
 
-viole_derive(N, L, AA) :-
-    iconclass:libelle(N, L, T), forme_classement(N, L, T, Coupe, _), \+ modificateur(N, L, Coupe, _),
-    findall(P, tete_point(N, L, Coupe, P), Ps), Ps \== [],
-    pt(Y, N, L, cle(_), n, _), get_assoc(Y, AA, S),
-    maplist(domaine_de(AA), Ps, Ts),
-    \+ ( member(X, Ts), ok_cls(vraie, S, X) ).
+% sensibilité : les arêtes utilisées qui ne seraient plus vitales si les mots d'une clé sans sens dans K étaient des sommets
+sensibilite_a_la_cle :-
+    findall(N-A-B, ( app_valide(A, B), A = p(N, _, _), graphe(cle_decomposee, N, G), \+ vitale(G, A-B) ), E0), sort(E0, E),
+    (   E == [] -> true
+    ;   length(E, NE),
+        aggregate_all(count, ( ex(I, _, _, _, Pr), once(( member(N-A-B, E), memberchk(appariement(N, A, B), Pr) )), I = I ), NX),
+        findall(N, member(N-_-_, E), Ns0), sort(Ns0, Ns),
+        constater(aretes_non_vitales_si_les_mots_d_une_cle_sans_sens_sont_des_sommets(aretes(NE), exclusions(NX), notations(Ns)))
+    ).
 
 % =====================================================================================================================
 % Les comptes et le rapport
 % =====================================================================================================================
 
-comptes(Verdicts, Violations, [exclusions-N, acceptees-Na, refusees-Nr, violations-Nv, points-Np, contraintes-Nc]) :-
+comptes(Verdicts, Violations,
+        [exclusions-N, acceptees-Na, refusees-Nr, violations-Nv, points-Np, contraintes-Nc, liens_en_attestes-LA,
+         liens_fr_attestes-LF, liens_fr_hypotheses-LH, exclusions_dont_tous_les_liens_sont_attestes-XL,
+         exclusions_dont_toutes_les_premisses_sont_certaines-XC]) :-
     length(Verdicts, N),
     include(acceptee, Verdicts, A), length(A, Na), Nr is N - Na,
     length(Violations, Nv),
     aggregate_all(count, pt(_, _, _, _, _, _), Np),
-    aggregate_all(count, contrainte(_, _, _), Nc).
+    aggregate_all(count, contrainte(_, _, _), Nc),
+    findall(sens(L, W, S), ( ex(_, _, _, _, Pr), member(sens(L, W, S), Pr) ), Ls0), sort(Ls0, Ls),
+    aggregate_all(count, ( member(sens(en, W, S), Ls), prem(sens(en, W, S), attestee(_)) ), LA),
+    aggregate_all(count, ( member(sens(fr, W, S), Ls), prem(sens(fr, W, S), atteste(_, _)) ), LF),
+    aggregate_all(count, ( member(sens(fr, W, S), Ls), prem(sens(fr, W, S), hypothese(_, _, _)) ), LH),
+    aggregate_all(count, ( ex(_, _, _, _, Pr), tous_liens_attestes(Pr) ), XL),
+    aggregate_all(count, ( ex(_, _, _, _, Pr), Pr \== [], forall(member(X, Pr), certaine(X)) ), XC).
 
 acceptee(verdict(_, _, _, acceptee)).
+tous_liens_attestes(Pr) :-
+    memberchk(sens(_, _, _), Pr),
+    forall(member(sens(L, W, S), Pr), ( prem(sens(L, W, S), F), F \= hypothese(_, _, _) )).
+certaine(Pr) :- prem(Pr, F), F \= hypothese(_, _, _).
 
 ecrire_rapport(S, rapport(Verdicts, Violations, Constats, Comptes)) :-
-    format(S, "Vérification du typage (docs/ETAPE2_SENS_LIBELLES.md, § 6.3)~n~n== Comptes~n", []),
+    format(S, "Vérification du typage (docs/ETAPE2_SENS_LIBELLES.md, §§ 4.7 et 6.3)~n~n== Comptes~n", []),
     forall(member(K-V, Comptes), format(S, "  ~w : ~w~n", [K, V])),
     format(S, "~n== Refus par raison (foncteur), puis par contrainte~n", []),
     findall(F-G, ( member(verdict(_, _, C, refusee(R)), Verdicts), functor(R, F, _), genre(C, G) ), FGs),

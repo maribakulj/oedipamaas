@@ -1,17 +1,19 @@
 :- encoding(utf8).
-/*  Le vérificateur de typage (docs/ETAPE2_SENS_LIBELLES.md, § 6.3) sur le monde d'essai de tests/typage/mutants/ : la
-    ressource valide est acceptée sans réserve (sinon les refus des mutants ne prouveraient rien), chaque mutant est refusé
-    pour la raison dite, et le résultat est déterministe. */
+/*  Le vérificateur de typage (docs/ETAPE2_SENS_LIBELLES.md, §§ 4.7 et 6.3) sur le monde d'essai de tests/typage/mutants/ :
+    la ressource valide est acceptée sans réserve (sinon les refus des mutants ne prouveraient rien), chaque mutant est
+    refusé pour la raison dite, et le résultat est déterministe. */
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(filesex)).
 :- use_module('../../oedipamaas/typage/verificateur_typage').
 
 :- prolog_load_context(directory, D), assertz(ici(D)).
 dossier(F) :- ici(D), atomic_list_concat([D, '/../typage/mutants'], F).
 monde(F) :- dossier(D), atom_concat(D, '/monde', F).
-options([config(C), table(T), empreinte(ignorer)]) :-
-    monde(M), atom_concat(M, '/config.pl', C), atom_concat(M, '/sortes.pl', T).
+options(Options) :- monde(M), options(M, Options).
+options(M, [config(C), table(T), attestation(A), empreinte(ignorer)]) :-
+    atom_concat(M, '/config.pl', C), atom_concat(M, '/sortes.pl', T), atom_concat(M, '/provenance_lexicale.pl', A).
 
 valide(Faits) :- monde(M), atom_concat(M, '/typage_libelles.pl', F), lire_ressource(F, Faits).
 
@@ -28,6 +30,8 @@ appliquer(Faits0, retirer(Motif), Faits) :-
 appliquer(Faits0, premisses(P, V, Op), Faits) :-
     partition(exclusion_de(P, V), Faits0, [exclusion(P, V, C, Pr0)], Reste),
     modifier(Op, Pr0, Pr), append(Reste, [exclusion(P, V, C, Pr)], Faits).
+appliquer(Faits0, fondement(Pr, F), Faits) :-
+    selectchk(premisse(Pr, _), Faits0, Reste), append(Reste, [premisse(Pr, F)], Faits).
 exclusion_de(P, V, exclusion(P1, V1, _, _)) :- P1 == P, V1 == V.
 modifier(aucune, _, []).
 modifier(sans(X), Pr0, Pr) :- selectchk(X, Pr0, Pr).
@@ -41,19 +45,54 @@ attendu(rapport(Verdicts, _, _, _), refus(P, V, Raison)) :- !,
 attendu(rapport(_, Violations, _, _), violation(Motif)) :-
     assertion(( member(Vi, Violations), subsumes_term(Motif, Vi) )).
 
+% une copie du monde dans un dossier temporaire, dont un fichier est réécrit ; détruite ensuite
+avec_monde_modifie(Fichier, Transformer, But) :-
+    monde(M), tmp_file(monde_typage, Tmp),
+    setup_call_cleanup(
+        copier(M, Tmp),
+        ( directory_file_path(Tmp, Fichier, F),
+          setup_call_cleanup(open(F, read, E, [encoding(utf8)]), read_string(E, _, S0), close(E)),
+          call(Transformer, S0, S1),
+          setup_call_cleanup(open(F, write, W, [encoding(utf8)]), write(W, S1), close(W)),
+          call(But, Tmp) ),
+        delete_directory_and_contents(Tmp)).
+copier(M, Tmp) :-
+    make_directory(Tmp),
+    forall(directory_member(M, F, [file_type(regular)]),
+           ( file_base_name(F, B), directory_file_path(Tmp, B, G), copy_file(F, G) )).
+
+sans_ligne(Prefixe, S0, S) :-
+    split_string(S0, "\n", "", Ls0),
+    exclude({Prefixe}/[L]>>sub_string(L, 0, _, _, Prefixe), Ls0, Ls), length(Ls0, N0), length(Ls, N), assertion(N < N0),
+    atomics_to_string(Ls, "\n", S).
+remplacer(A, B, S0, S) :-
+    assertion(sub_string(S0, _, _, _, A)), atomic_list_concat(P, A, S0), atomic_list_concat(P, B, S1),
+    atom_string(S1, S).
+
+violations_de(Base, Violations) :-
+    atom_concat(Base, '/typage_libelles.pl', F), lire_ressource(F, Faits),
+    options(Base, O), verifier_ressource(Base, Faits, O, rapport(_, Violations, _, _)).
+constate(Motif, Base) :-
+    violations_de(Base, V), assertion(( member(X, V), subsumes_term(Motif, X) )).
+
 :- begin_tests(verificateur_typage).
 
 test(la_ressource_valide_est_acceptee, [nondet]) :-
     valide(Faits), verifier(Faits, rapport(Verdicts, Violations, _, Comptes)),
     exclude([verdict(_, _, _, acceptee)]>>true, Verdicts, Refus),
     assertion(Refus == []), assertion(Violations == []),
-    % les comptes du monde d'essai : 1 + 6 + 2 + 5 + 9 exclusions, aucune oubliée
-    memberchk(exclusions-N, Comptes), assertion(N == 23),
-    memberchk(points-Np, Comptes), assertion(Np == 25).
+    % les comptes du monde d'essai : 8 + 6 + 4 + 8 exclusions, aucune oubliée ; un seul lien français attesté
+    memberchk(exclusions-N, Comptes), assertion(N == 26),
+    memberchk(points-Np, Comptes), assertion(Np == 33),
+    memberchk(liens_en_attestes-LA, Comptes), assertion(LA == 5),
+    memberchk(liens_fr_attestes-LF, Comptes), assertion(LF == 1),
+    memberchk(liens_fr_hypotheses-LH, Comptes), assertion(LH == 3),
+    memberchk(exclusions_dont_tous_les_liens_sont_attestes-XL, Comptes), assertion(XL == 16),
+    memberchk(exclusions_dont_toutes_les_premisses_sont_certaines-XC, Comptes), assertion(XC == 0).
 
 test(chaque_mutant_est_refuse, [nondet]) :-
     valide(Faits), mutants(Ms),
-    length(Ms, N), assertion(N == 22),
+    length(Ms, N), assertion(N == 32),
     forall(member(mutant(Nom, Ops, Attendus), Ms),
            ( foldl([Op, F0, F]>>appliquer(F0, Op, F), Ops, Faits, Mutes),
              verifier(Mutes, R),
@@ -63,6 +102,26 @@ test(chaque_mutant_est_refuse, [nondet]) :-
 
 test(deux_verifications_identiques) :-
     valide(Faits), verifier(Faits, R1), verifier(Faits, R2), assertion(R1 =@= R2).
+
+test(sans_fichier_d_attestation_aucun_lien_francais_n_est_atteste, [nondet]) :-
+    monde(M), valide(Faits), options(O0), exclude([attestation(_)]>>true, O0, O),
+    verifier_ressource(M, Faits, O, rapport(Verdicts, Violations, _, _)),
+    assertion(( member(verdict(_, _, _, refusee(lien_presente_comme_atteste(_))), Verdicts) )),
+    assertion(memberchk(premisse_enregistree_non_fondee(lien_presente_comme_atteste(sens(fr, serpent, 100000101))),
+                        Violations)).
+
+test(parenthese_non_analysee_refusee, [nondet]) :-
+    avec_monde_modifie('typage_parentheses.pl', sans_ligne("parenthese('2G'"),
+                       constate(parenthese_non_analysee('2G', en, 1, 1))).
+
+test(axiome_de_sortes_dans_la_table_refuse, [nondet]) :-
+    avec_monde_modifie('sortes.pl', remplacer("paire_declaree(animal, personne, indice)",
+                                              "paire_declaree(animal, personne, axiome)"),
+                       constate(table(axiome_declare_dans_la_table(animal, personne)))).
+
+test(inv_s1_refuse_une_paire_qui_partage_un_concept, [nondet]) :-
+    avec_monde_modifie('sortes.pl', remplacer("sorte(plante, 100000300).", "sorte(plante, 100000101)."),
+                       constate(table(inv_s1(_, _, _)))).
 
 test(ressource_illisible_refusee, throws(error(domain_error(en_tete_de_typage_libelles, _), _))) :-
     dossier(D), atom_concat(D, '/mutants.pl', F), lire_ressource(F, _).
