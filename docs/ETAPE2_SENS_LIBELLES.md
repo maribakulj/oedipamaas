@@ -318,6 +318,34 @@ point fixe.
   catégorie.
 - Les noms propres sont des points d'identité (§ 5.2), non de sens.
 
+### 4.6 Rectificatif du 24/12 : disjonction déclarée, clôture des inventaires, points muets
+
+Ce rectificatif l'emporte sur les §§ 4.3 à 4.5 là où ils diffèrent.
+
+- **Une paire disjointe n'exclut que si elle est un axiome de disjonction déclaré.** La liste commune avec le fil des
+  principes (D22, `docs/PRINCIPES_INTERPRETATION.md` § 3.2, hypothèse H-SORTES) compte trois paires : personne/animal,
+  personne/plante, animal/plante. INV-S1 et INV-S2 restent exigés pour elles. Les 71 autres paires qui passent INV-S1
+  sont des **indices** : elles restent dans la table, avec le statut `indice`, et n'entraînent aucune exclusion. La
+  raison : INV-S1 montre que les sens sont disjoints, pas qu'un même référent figuré ne peut être nommé par deux sortes.
+  La représentation (une statue de Vénus), la matière (une couronne de laurier) et la personnification (la Mort) le
+  démentent pour la plupart des paires.
+- **Suspension par changement d'état.** Un axiome est suspendu pour un point dont le libellé, ou un libellé ancêtre,
+  porte un verbe dont un sens est classé `verb.change` dans WordNet (métamorphoses : Daphné changée en laurier). La
+  suspension est consignée dans la ressource, pas silencieuse.
+- **La disjonction ne suffit pas : il faut un inventaire clos.** Une valeur n'est exclue par C-cls ou C-sœurs que si
+  l'inventaire du mot qui la contredit est déclaré clos. K ne déclare aucune clôture. La clôture « noms anglais non
+  vides » (K1) est une hypothèse de configuration, `hypothese(inventaire_non_atteste, …)`. Elle devient une prémisse
+  certaine seulement par l'étape 3, quand deux ressources indépendantes s'accordent sur l'inventaire. Le premier calcul
+  montre le risque : HELIOTROPE, au seul sens minéral dans WordNet, retire à tort le sens végétal de « flower » dans
+  la famille 25G41.
+- **Une contradiction ferme la composante.** Quand le filtrage vide un domaine, les valeurs restantes de la composante,
+  `bot` compris, sont retirées au titre `ac(comp(C), [sans_temoin])`. Ce n'est pas une exclusion de compatibilité :
+  INV-Δ4 ne la vise pas. La composante porte une `contradiction/3` et tous ses points sont `vide`.
+- **Points muets, tranchés.** Une coordination (« and », « et ») dans le libellé entraîne l'abstention de C-cls et de
+  C-sœurs pour ce libellé. `noun.object` n'est rattaché à aucune sorte. Les statuts négatifs suivent la définition 10.
+  La borne de cas vaut B = 64. Les états sont ordonnés vide, fixe, inchangé, ouvert. Les têtes disjonctives s'écrivent
+  `cls([X1,X2,…])`. Un retrait qui dépend de retraits antérieurs s'écrit `ac(comp(C),[Contrainte])`.
+
 ## 5. Ce que vaut l'atome après élimination (question 3)
 
 ### 5.1 Trois choses séparées
