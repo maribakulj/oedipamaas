@@ -447,6 +447,16 @@ certaines lectures n'est pas établi.
 - Conséquence acceptée : un point composé ne reçoit jamais de retrait, puisque la lecture en jetons séparés reste
   admissible.
 
+**Précisions après la revue finale (24/12 soir).**
+- *Formes de base anglaises* : l'union de toutes les règles de détachement de WordNet et de toutes ses listes
+  d'exceptions (`*.exc`, adverbes compris), pour chaque catégorie cherchée. Une forme qui n'en donne qu'une dans la
+  morphologie de WordNet en C peut en donner plusieurs ici : l'union est la définition prudente.
+- *Français* : outre la forme et le lemme de l'analyse, le singulier régulier (retrait d'un « s » ou d'un « x » final)
+  est une variante admissible. Le lemme de l'analyse reste une entrée déclarée, comme l'analyse elle-même (§ 3.3).
+- *Points identifiés* : des points réunis par `meme_point/3` font un seul choix de lecture.
+- *Composition entre notations sœurs* : elle doit sur-approcher la lecture jointe. Retirer ⊥ d'un point partagé ne
+  retire pas les concepts que ⊥ couvrait dans une sœur.
+
 **Conséquences.**
 - Le résultat ne dépend plus d'aucun choix de la ressource, et le vérificateur n'a plus à contrôler un choix : il
   énumère les lectures lui-même, depuis l'analyse du libellé, et refait le point fixe dans chacune.
