@@ -119,7 +119,9 @@ la règle, conséquence directe de la décision de la propriétaire sur l'attest
   aucun sens WordNet du lemme n'a de cadre transitif **et** si aucune classe VerbNet dont le lemme est membre n'en a.
   C'est le quantificateur du § 3.3 (il suffit d'un sens qui l'admette), et il évite le rattachement des sens WordNet aux
   classes VerbNet, qui n'a qu'un témoin et dont la lignée contient WordNet. L'appartenance d'un lemme à une classe est
-  une donnée propre de VerbNet.
+  une donnée propre de VerbNet, lue par `vn_appartenance/3` (lignée [verbnet, levin], PR 111) ; les lemmes des deux
+  ressources se comparent par la même normalisation, `cle_lemme/2`. Un lemme absent de VerbNet n'a pas de second
+  témoin : rien ne s'exclut pour lui.
 - **Une exclusion à une seule attestation** est enregistrée comme `exclusion_non_attestee(Contexte, Justification)`.
   Elle sert au diagnostic, et n'est pas appliquée.
 
