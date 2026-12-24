@@ -24,3 +24,14 @@ lignee(aat, [getty_aat],
 % Iconclass : libellés français et anglais d'une même notation, rédigés par l'équipe d'Iconclass (couche Iconclass : outils/k/temoins_iconclass.pl).
 lignee(iconclass, [iconclass],
        'Iconclass : textes fr et en d une meme notation ; le traducteur francais n est pas documente (dependance a WOLF ou au Wiktionnaire non etablie, non exclue)').
+
+% --- les cadres verbaux (docs/CADRES_VERBAUX.md ; outils/k/importer_cadres_verbaux.pl) -------------------------------------------
+% Les cadres de WordNet 3.0 : 35 phrases-types attribuées à la main aux sens par les lexicographes de Princeton.
+lignee(cadres_wordnet, [wordnet30],
+       'WordNet 3.0 : cadres verbaux (frames) des sens, rédigés à Princeton ; antérieurs à VerbNet, qui ne les a pas repris').
+% VerbNet 3.3 : classes de Levin (1993) étendues ; rôles thématiques, restrictions de sélection et cadres syntaxiques rédigés par l'équipe
+% de VerbNet. Sa correspondance vers les sens de WordNet dépend de WordNet (elle y pointe) : elle a sa propre lignée.
+lignee(verbnet, [verbnet, levin],
+       'VerbNet 3.3 : classes, rôles, restrictions et cadres rédigés (Kipper et al. 2008), sans les cadres de WordNet').
+lignee(correspondance_verbnet_wordnet, [verbnet, levin, wordnet30],
+       'VerbNet 3.3 : clés de sens WordNet des membres, choisies par l équipe de VerbNet dans l inventaire de WordNet').
