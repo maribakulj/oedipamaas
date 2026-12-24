@@ -603,19 +603,29 @@ suspension(P, cls(Q), Verbes).            % axiome suspendu (§ 4.6) pour la con
   aucun lien français n'est attesté.
 - **Les variantes d'une lecture (§ 4.8), précisément.** Le vérificateur les recalcule de la même façon, depuis l'analyse.
   - *Mot d'un jeton* : la forme et le lemme de l'analyse, tels qu'écrits et en minuscules, le mot retenu par les définitions
-    et, en anglais, les formes de base WordNet de la forme. **Non fixé par le § 4.8 (question ouverte) :** le
-    statut d'une variante sans sens dans K (« symbols »). Le calcul la compte, à la lettre : elle donne un inventaire vide,
-    ouvert.
-  - *Composé contigu* (nom composé d'un en-tête ; clé d'au moins deux jetons, ponctuation exceptée) : le texte écrit (tel
-    quel et en minuscules), les suites d'une variante par jeton séparées par des espaces, et le mot retenu. Une clé d'un seul
-    jeton est ce jeton : ses variantes et le texte écrit.
+    et, en anglais, les formes de base WordNet de la forme. Une base est un lemme de WordNet au trait d'union et à l'espace
+    près, comme K la lit (« kitchen-utensils » a pour base « kitchen-utensil »).
+  - *Composé contigu* : toute suite d'au moins deux jetons qui se suivent (même partie ou parenthèse, même phrase, numéros
+    consécutifs, ponctuation comprise) dont la jonction d'une variante par jeton est un lemme de K, avec espace, avec trait
+    d'union ou sans séparateur, sous toute catégorie (n, v, a, r ; `typage/composes.pl` compare à la casse, aux espaces et aux
+    traits d'union près). Ses mots sont ces jonctions ; un composé de l'en-tête (occurrence du classifieur) et une clé de
+    plusieurs jetons sont les mêmes composés, avec aussi le texte écrit (tel quel et en minuscules). Une suite d'un en-tête hérité
+    vaut pour toutes les notations qui le recopient, avec les mots de toutes. Une clé d'un seul jeton est ce jeton : ses
+    variantes et le texte écrit.
+  - *Variante sans entrée* : une variante (mot × casse) qui n'a aucun sens dans K, sous aucune des catégories où le point ou le
+    mot est cherché, ne compte pas dès qu'une autre en a ; si aucune n'en a, il reste une lecture, d'inventaire ouvert. La
+    règle porte sur les points, les mots qui ne sont pas des points et les composés. Une variante qui a un sens sous une autre
+    catégorie que celle du point compte : le domaine du point est alors ouvert dans cette lecture.
   - *Point* : un seul choix, sur les mots de toutes ses occurrences. Un point d'en-tête hérité et le point qui lui est
     identique (et les jetons d'un composé hérité, séparés) ont le même choix : les mots du libellé de P et de toutes les
     notations qui le recopient.
   - *Inventaire* : à casse exacte (`adaptateur_historique`) ou sans casse (`k_sans_casse`), sous la catégorie du point ; pour
     le sommet d'un graphe complet, aussi sous les catégories de ses jetons.
-  - *Découpage* : le composé est un sommet seulement sous un choix où il a un sens ; sinon, ou au choix, ses jetons sont des
-    sommets et le point composé n'en est pas un.
+  - *Découpage* : le composé est un sommet seulement sous un choix où il a un sens ; au choix (et toujours), ses jetons sont des
+    sommets et le point composé n'en est pas un. Une suite qui n'est ni un point ni une clé composés est, au choix, un sommet de
+    plus des graphes complets de son libellé (ses sens sous toute catégorie), qui remplace les sommets de ses jetons dans tous les
+    graphes de ces libellés et dans le graphe des points : un point ainsi couvert n'est pas un sommet dans cette lecture. Une
+    lecture prend des suites disjointes ; une suite qui chevauche un composé réuni par son point ou sa clé n'est pas prise.
   - Les choix de même effet (les mêmes ensembles de sens) sont une seule lecture. Le nombre de lectures d'une notation est le
     produit de ces choix ; au-delà de B (`borne_cas`), la notation n'est pas lue (aucun point, aucune exclusion).
 - **La composition des notations.** Des sœurs partagent le point d'en-tête : les lectures jointes d'une famille sont le

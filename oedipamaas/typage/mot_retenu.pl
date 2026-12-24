@@ -3,7 +3,8 @@
 
     La morphologie de WordNet (morphy(7)), par catégorie (n, v, a, r) : la liste d'exceptions d'abord (wordnet:exc/3, la
     transcription des listes .exc de dict) ; pour un mot qui n'y est pas dans la catégorie, les règles de détachement. Une forme
-    de base n'est rendue que si c'est un lemme de WordNet dans la catégorie (morphologie:forme_connue/2, les lemmes en minuscules).
+    de base n'est rendue que si c'est un lemme de WordNet dans la catégorie (morphologie:forme_connue/2, les lemmes en minuscules),
+    à la graphie près (trait d'union ou espace, comme K la lit).
     L'exception exclut les règles (« bases » nom : « basis », donc ni « base » ni « bas ») : le choix le plus prudent.
 
     Suppose chargés WordNet et l'index de socle/morphologie.pl (oedipamaas:charger_morphologie) ; sinon l'appel échoue
@@ -37,7 +38,18 @@ forme_de_base(Cat, Mot, Base) :-
         atom_concat(Racine, Fin, Mot), Racine \== '',
         atom_concat(Racine, Remplacement, Base)
     ),
-    morphologie:forme_connue(Base, Cat).
+    forme_lue(Base, Cat).
+
+% K lit un mot à trait d'union et le même mot à espaces (adaptateur_historique) : la base est un lemme sous l'une de ces
+% graphies (« kitchen-utensils » a pour base « kitchen-utensil », lemme « kitchen utensil »)
+forme_lue(Base, Cat) :-
+    (   morphologie:forme_connue(Base, Cat) -> true
+    ;   graphie(Base, G), morphologie:forme_connue(G, Cat)
+    ->  true
+    ).
+
+graphie(W, G) :- sub_atom(W, _, _, _, '-'), atomic_list_concat(Ps, '-', W), atomic_list_concat(Ps, ' ', G).
+graphie(W, G) :- sub_atom(W, _, _, _, ' '), atomic_list_concat(Ps, ' ', W), atomic_list_concat(Ps, '-', G).
 
 mot_admis(Langue, Jetons, Mot) :-
     must_be(oneof([en, fr]), Langue), must_be(list, Jetons), must_be(atom, Mot),

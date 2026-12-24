@@ -52,6 +52,10 @@ contrainte(trad(p(_, _, _))).
 contrainte(cls(p(_, _, _))).
 contrainte(cls(L)) :- is_list(L), L = [_, _|_].
 contrainte(ac(comp(_), S)) :- is_list(S).
+% § 4.8 : la contrainte diffère selon les lectures (au moins deux, chacune d'une des formes ci-dessus)
+contrainte(lectures(Cs)) :- is_list(Cs), Cs = [_, _|_], maplist(contrainte_d_une_lecture, Cs).
+
+contrainte_d_une_lecture(C) :- C \= lectures(_), contrainte(C).
 
 verifier(T) :- ( ground(T), forme(T) -> true ; domain_error(fait_de_typage_libelles, T) ).
 

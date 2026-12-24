@@ -1,4 +1,4 @@
-/*  Calcule la ressource BASE/typage_libelles.pl (docs/ETAPE2_SENS_LIBELLES.md, § 6.2, § 9 point 5), hors ligne, sur les
+/*  Calcule la ressource BASE/typage_libelles.pl (docs/ETAPE2_SENS_LIBELLES.md, § 4.8, § 6.2, § 9 point 5), hors ligne, sur les
     gabarits à en-tête hérité :
         swipl outils/typage/calculer_typage.pl BASE [--config=FICHIER] [--attestation=FICHIER]
     BASE doit contenir iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl et definitions_index.pl. K est le K
@@ -15,6 +15,8 @@
     Toute autre option est une erreur. Aucun repli : une entrée absente ou mal formée arrête la commande.  */
 :- encoding(utf8).
 :- initialization(main, main).
+% les lectures du § 4.8 retiennent plus que la limite par défaut (1 Go) : le calcul d'empreinte qui les suit débordait
+:- set_prolog_flag(stack_limit, 4_294_967_296).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas', R), asserta(user:file_search_path(moteur, R)).
 :- use_module(moteur(socle/oedipamaas), []).
 :- use_module(moteur(socle/empreinte_code)).
@@ -303,6 +305,9 @@ genre(trad(_), trad).
 genre(cls(_), cls).
 genre(cat, cat).
 genre(ac(_, [C|_]), G) :- ( C == sans_temoin -> G = sans_temoin ; genre(C, G0), atom_concat(ac_, G0, G) ).
+% des contraintes différentes selon les lectures (§ 4.8) : lectures_ puis les genres
+genre(lectures(Cs), G) :- maplist(genre, Cs, Gs0), sort(Gs0, Gs), atomic_list_concat([lectures|Gs], '_', G).
+genre_trad(lectures(Cs)) :- !, once(( member(C, Cs), genre_trad(C) )).
 genre_trad(C) :- genre(C, G), memberchk(G, [trad, ac_trad]).
 
 list_to_assoc_dom(Ds, A) :- maplist([domaine(P, R, E), P-(R-E)]>>true, Ds, L), list_to_assoc(L, A).

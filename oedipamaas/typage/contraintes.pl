@@ -13,7 +13,13 @@
 
     resoudre(+Probleme, -Resultat)
         Probleme = probleme(K, Clotures, Variables, Identifications, Contraintes, Disjoints)
-          Variables        [var(P, Langue, Cat, Mot)] : les points (P clos et unique)
+                 | probleme(K, Clotures, Variables, Identifications, Contraintes, Disjoints, Restrictions)
+          Variables        [var(P, Langue, Cat, Mot)] : les points (P clos et unique). Mot peut aussi être
+                           inventaire(Valeurs, Inventaire, Premisses) : l'inventaire d'une lecture de la ressource (§ 4.8),
+                           donné avec ses prémisses (les faits sens/4 et la clôture) ; K n'est alors pas interrogé
+          Restrictions     [restriction(P, V, Contrainte, Premisses)] : V, retiré à P hors de ce problème (les autres
+                           notations d'une famille, § 4.8), est retiré d'emblée ; les retraits qui en dépendent citent
+                           Premisses
           Identifications  [meme(P1, P2, Premisses)] : P1 et P2 sont le même point (une seule variable) ; Premisses justifient P1
           Contraintes      [identite(P, Q, Premisses), compatible(Y, [X|...], Premisses)]
                            identite : les deux points contribuent le même concept ; (s, bot_Q) admis si s n'est pas dans V_K(Q),
@@ -70,7 +76,10 @@ domaine_initial(K, Clotures, L, Cat, W, D, Inv) :-
 
 % --- la résolution --------------------------------------------------------------------------------------------------------
 
-resoudre(M:probleme(K, Clotures, Variables0, Ids0, Contraintes0, Disj0), Resultat) :-
+resoudre(M:probleme(K, Clotures, Variables, Ids, Contraintes, Disj), Resultat) :- !,
+    resoudre(M:probleme(K, Clotures, Variables, Ids, Contraintes, Disj, []), Resultat).
+resoudre(M:probleme(K, Clotures, Variables0, Ids0, Contraintes0, Disj0, Restrictions), Resultat) :-
+    must_be(list, Restrictions),
     strip_module(M:Disj0, DM, DG), Disj = DM:DG,
     must_be(list, Variables0), must_be(list, Ids0), must_be(list, Contraintes0),
     sort(Variables0, Variables), sort(Ids0, Ids), sort(Contraintes0, Contraintes),
@@ -85,7 +94,8 @@ resoudre(M:probleme(K, Clotures, Variables0, Ids0, Contraintes0, Disj0), Resulta
     normaliser_contraintes(Contraintes, Classe, Ks),
     domaines_materialises(CInfos, Ks, Dom0),
     composantes(CInfos, Ks, Comps),
-    Ctx = ctx(K, Disj, Membres, CInfos, Fus, Dom0),
+    restreindre(Restrictions, Classe, Comps, Dom0, DomR, Retraits0),
+    Ctx = ctx(K, Disj, Membres, CInfos, Fus, Dom0, DomR, Retraits0),
     maplist(resoudre_composante(Ctx), Comps, Rs),
     assembler(Rs, Ctx, Points, Classe, Resultat).
 
@@ -100,8 +110,30 @@ point_de(compatible(Y, _, _), Y).
 point_de(compatible(_, Xs, _), X) :- member(X, Xs).
 
 infos_des_points(Variables, K, Clotures, Infos) :-
-    maplist({K, Clotures}/[var(P, L, Cat, W), P-inv(L, Cat, W, Vs, Inv)]>>inventaire(K, Clotures, L, Cat, W, Vs, Inv), Variables, Ps),
+    maplist(info_du_point(K, Clotures), Variables, Ps),
     list_to_assoc(Ps, Infos).
+
+info_du_point(_, _, var(P, L, Cat, inventaire(Vs0, Inv, Prs0)), P-inv(L, Cat, explicite(Prs), Vs, Inv)) :- !,
+    must_be(list(integer), Vs0), sort(Vs0, Vs), sort(Prs0, Prs),
+    ( Inv == ouvert -> true ; Inv = clos(F), ground(F) -> true ; type_error(inventaire, Inv) ).
+info_du_point(K, Clotures, var(P, L, Cat, W), P-inv(L, Cat, W, Vs, Inv)) :-
+    inventaire(K, Clotures, L, Cat, W, Vs, Inv).
+
+% les valeurs retirées hors du problème : ôtées des domaines de départ, consignées comme des retraits avec leurs prémisses
+restreindre(Restrictions, Classe, Comps, Dom0, Dom, Retraits) :-
+    empty_assoc(Re0),
+    foldl(restreindre_une(Classe, Comps), Restrictions, Dom0-Re0, Dom-Retraits).
+
+restreindre_une(Classe, Comps, restriction(P, V, Co, Prems), D0-Re0, D-Re) :-
+    ( get_assoc(P, Classe, C) -> true ; existence_error(point, P) ),
+    get_assoc(C, D0, Dc),
+    (   ord_memberchk(V, Dc)
+    ->  ord_del_element(Dc, V, Dc1), put_assoc(C, D0, Dc1, D),
+        ( member(comp(_, Vars, _), Comps), memberchk(C, Vars) -> Vars = [R|_] ; R = C ),
+        sort(Prems, Ps),
+        put_assoc(C-V, Re0, r(ac(comp(R), [Co]), Ps, []), Re)
+    ;   D = D0, Re = Re0
+    ).
 
 % union-find : la classe d'un point est son plus petit représentant
 classes(Points, Ids, Classe) :-
@@ -189,10 +221,13 @@ composantes(CInfos, Ks, Comps) :-
 % --- le filtrage ---------------------------------------------------------------------------------------------------------
 
 resoudre_composante(Ctx, comp(R, Vars, Ks), rc(R, Vars, Ks, Dom, Retraits, Temoin, Vide)) :-
-    Ctx = ctx(_, Disj, _, _, _, Dom0),
+    Ctx = ctx(_, Disj, _, _, _, Dom0, DomR, Retraits0),
+    % le domaine initial (avant restriction) sert à reconnaître un retrait direct ; le filtrage part du domaine restreint
     maplist({Dom0}/[C, C-D]>>get_assoc(C, Dom0, D), Vars, Ps), list_to_assoc(Ps, D0),
-    empty_assoc(Re0),
-    filtrer(Ctx, R, Vars, Ks, D0, D0, Re0, D1, Re1),
+    maplist({DomR}/[C, C-D]>>get_assoc(C, DomR, D), Vars, PsR), list_to_assoc(PsR, DR),
+    findall((C-V)-Rt, ( assoc_to_list(Retraits0, L0), member((C-V)-Rt, L0), memberchk(C, Vars) ), Prealables),
+    list_to_assoc(Prealables, Re0),
+    filtrer(Ctx, R, Vars, Ks, D0, DR, Re0, D1, Re1),
     (   un_domaine_vide(Vars, D1)
     ->  vider_composante(Ctx, R, Vars, Ks, D1, Re1, Dom, Retraits), Temoin = aucun, Vide = oui
     ;   assignation(Disj, Ks, D1, Aff)
@@ -206,7 +241,7 @@ un_domaine_vide(Vars, D) :- member(V, Vars), get_assoc(V, D, []), !.
 % ses autres valeurs sont retirées à ce titre (ac(Comp, [sans_temoin])), jamais au titre d'une contrainte de compatibilité (bot
 % n'est interdit par aucune, INV-Δ4)
 filtrer(Ctx, R, Vars, Ks, DInit, D0, Re0, D, Re) :-
-    Ctx = ctx(_, Disj, _, _, _, _),
+    Ctx = ctx(_, Disj, _, _, _, _, _, _),
     ( un_domaine_vide(Vars, D0) -> Sans0 = [] ; sans_support(Disj, Ks, D0, Sans0) ),
     (   Sans0 == []
     ->  D = D0, Re = Re0
@@ -238,7 +273,7 @@ compatibles(Disj, S, T) :- ( S == bot -> true ; T == bot -> true ; \+ call(Disj,
 
 % un retrait : la justification directe (le retrait ne dépend d'aucun autre) si elle existe, sinon la justification propagée
 retrait(Ctx, R, DInit, D, Re, (C-V)-Ks, r(C-V, Desc, Prem, Appuis)) :-
-    Ctx = ctx(_, Disj, _, _, _, _),
+    Ctx = ctx(_, Disj, _, _, _, _, _, _),
     include({Disj, DInit, C, V}/[k(Cle, _)]>>( \+ supporte(Disj, Cle, DInit, C, V) ), Ks, Directes),
     (   Directes \== []
     ->  findall(Ge-(De-K), ( member(K, Directes), descripteur(K, C, De), functor(De, Ge, _) ), L0),
@@ -261,7 +296,7 @@ descripteur(k(co(Y, _), compatible(OY, OXs, _)), C, cls(O)) :-
 % les prémisses d'un retrait de V sur la classe C par la contrainte K, les domaines des autres étant D ; Re : les retraits
 % antérieurs dont les prémisses comptent (none : retrait direct)
 premisses(Ctx, k(Cle, Orig), C, V, D, Re, Prem) :-
-    Ctx = ctx(K, Disj, _, CInfos, Fus, _),
+    Ctx = ctx(K, Disj, _, CInfos, Fus, _, _, _),
     contrainte_parties(Orig, Pts, PrC),
     foldl({Fus}/[P, A0, A1]>>( fus(Fus, P, Prs), append(Prs, A0, A1) ), Pts, PrC, P0),
     variables_de(Cle, Vars), exclude(==(C), Vars, Autres),
@@ -281,6 +316,10 @@ contrainte_parties(compatible(Y, Xs, Pr), [Y|Xs], Pr).
 
 premisses_inventaire(K, CInfos, C, Ps) :-
     get_assoc(C, CInfos, inv(L, Cat, W, Vs, Inv)),
+    premisses_de_l_inventaire(W, K, L, Cat, Vs, Inv, Ps).
+
+premisses_de_l_inventaire(explicite(Ps), _, _, _, _, _, Ps) :- !.
+premisses_de_l_inventaire(W, K, L, Cat, Vs, Inv, Ps) :-
     findall(sens(L, Cat, W, S)-F, ( member(S, Vs), premiere(F, K:fondement(sens(L, Cat, W, S), F)) ), P0),
     ( Inv = clos(FC) -> Ps = [exhaustif(sens(L, Cat, W))-FC|P0] ; Ps = P0 ),
     ( length(P0, N), length(Vs, N) -> true ; existence_error(fondement, sens(L, Cat, W)) ).
@@ -325,7 +364,7 @@ propager(Disj, Ks, D0, D) :-
 
 % sans témoin, le domaine est traité comme vide (D5, § 5.4) : toutes les valeurs restantes sont retirées
 vider_composante(Ctx, R, Vars, Ks, D0, Re0, D, Re) :-
-    Ctx = ctx(K, _, _, CInfos, Fus, _),
+    Ctx = ctx(K, _, _, CInfos, Fus, _, _, _),
     findall(Pr, ( member(k(_, Orig), Ks), contrainte_parties(Orig, Pts, PrC),
                   ( member(Pr, PrC) ; member(P, Pts), fus(Fus, P, Prs), member(Pr, Prs) ) ), P0),
     maplist(premisses_inventaire(K, CInfos), Vars, Is), append(Is, P1),
@@ -338,7 +377,7 @@ vider_composante(Ctx, R, Vars, Ks, D0, Re0, D, Re) :-
 % --- l'assemblage ----------------------------------------------------------------------------------------------------------
 
 assembler(Rs, Ctx, Points, Classe, resultat(Domaines, Exclusions, Temoins, Contradictions, Premisses, Appuis)) :-
-    Ctx = ctx(_, _, Membres, CInfos, Fus, _),
+    Ctx = ctx(_, _, Membres, CInfos, Fus, _, _, _),
     findall(e(P, V, Co, Pr, Ap),
             ( member(rc(_, _, _, _, Re, _, _), Rs), assoc_to_list(Re, L), member((C-V)-r(Desc, Prem, Appui), L),
               get_assoc(C, Membres, Ms), member(P, Ms), dans_le_domaine_initial(CInfos, C, V),
@@ -368,11 +407,16 @@ assembler(Rs, Ctx, Points, Classe, resultat(Domaines, Exclusions, Temoins, Contr
     % toutes les prémisses citées, avec leur fondement
     findall(Pr, ( member(e(_, _, _, Prs, _), Es), member(Pr, Prs) ), Pa),
     findall(Pr, ( member(rc(_, Vars, Ks, _, Re, _, oui), Rs), contradiction_de(Ctx, Vars, Ks, Re, _, Prs), member(Pr, Prs) ), Pb),
-    findall(exhaustif(sens(L, Cat, W))-F,
-            ( member(P, Points), get_assoc(P, Classe, C), get_assoc(C, CInfos, inv(L, Cat, W, _, clos(F))) ), Pc),
+    findall(Pr,
+            ( member(P, Points), get_assoc(P, Classe, C), get_assoc(C, CInfos, inv(L, Cat, W, _, clos(F))),
+              cloture_citee(W, L, Cat, F, Pr) ), Pc),
     append([Pa, Pb, Pc], Toutes0), sort(Toutes0, Premisses),
     pairs_keys(Premisses, Cles0), msort(Cles0, Cles1), sort(Cles1, Cles2),
     ( same_length(Cles1, Cles2) -> true ; premisse_a_deux_fondements(Premisses) ).
+
+% les clôtures d'inventaire d'un point clos (citées même sans exclusion)
+cloture_citee(explicite(Ps), _, _, _, exhaustif(S)-F) :- !, member(exhaustif(S)-F, Ps).
+cloture_citee(W, L, Cat, F, exhaustif(sens(L, Cat, W))-F).
 
 premisse_a_deux_fondements(Ps) :-
     append(_, [P-F1, P-F2|_], Ps), !, domain_error(un_fondement_par_premisse, P-[F1, F2]).
@@ -401,7 +445,7 @@ affectation_des_points(A, Membres, CInfos, Finals, Aff) :-
     sort(L0, Aff).
 
 contradiction_de(Ctx, Vars, Ks, Re, Cos, Pr) :-
-    Ctx = ctx(K, _, _, CInfos, Fus, _),
+    Ctx = ctx(K, _, _, CInfos, Fus, _, _, _),
     findall(Co, ( member(k(Cle, Orig), Ks), variables_de(Cle, [V|_]), descripteur(k(Cle, Orig), V, Co) ), Cos0), sort(Cos0, Cos),
     findall(P, ( assoc_to_values(Re, Rs), member(r(De, Pr0, _), Rs), premisses_du_retrait(De, Pr0, Ps), member(P, Ps) ), P0),
     maplist(premisses_inventaire(K, CInfos), Vars, Is), append(Is, P1),
