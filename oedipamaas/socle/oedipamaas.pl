@@ -100,13 +100,34 @@ charger_base(Base) :-
     ),
     preparer_t1t2.
 
-% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass et WordNet. Ni la
+% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass, WordNet et, s'il y est, le
+% lexique des noms joints. Ni la
 % morphologie, ni l'index de T1/T2, ni la couche de sens n'y sont : ils ne sont pas chargés, et le module
 % raisonnement n'est pas nécessaire (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
 charger_ressources(Base) :-
     (   current_predicate(iconclass:n/1) -> true
     ;   forall(member(F, ['iconclass.qlf', 'wordnet.qlf']),
                ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) ))
+    ),
+    charger_noms_joints(Base).
+
+% le lexique des noms joints par une particule (R-J, interpretation.pl) : chargé s'il est dans la base. Absent, rien n'est
+% mis à sa place : le lecteur lève son erreur au premier texte qui le demande (interpretation:nom_joint_atteste/1) ; la
+% commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà
+% présent (un test qui le fournit) est gardé.
+charger_noms_joints(Base) :-
+    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
+    ;   directory_file_path(Base, 'noms_joints_index.pl', F),
+        (   exists_file(F) -> load_files(F, [redefine_module(true)]) ; true )
+    ).
+
+% la commande : le lexique est demandé au chargement, avant tout document
+exiger_noms_joints(Base) :-
+    charger_noms_joints(Base),
+    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
+    ;   directory_file_path(Base, 'noms_joints_index.pl', F),
+        throw(error(existence_error(file, F),
+                    context(exiger_noms_joints/1, 'lexique des noms joints absent de la base : swipl outils/base/reconstruire_chaine.pl BASE (docs/INSTALLATION.md)')))
     ).
 
 % la morphologie (T1/T2 et outils de compilation) : après WordNet, son index se construit au chargement
@@ -559,10 +580,12 @@ parcourir(Ctx, Vs, Prep, [Item|Items], Pour, E0, E) :-
 une_ligne(noyau(Analyses), Ctx, Vs, Item, L) :- ligne_noyau(Ctx, Vs, Analyses, Item, L).
 une_ligne(historique(Vold, ParLangue, Tr), Ctx, Vs, Item, L) :- ligne_historique(Ctx, Vs, Vold, ParLangue, Tr, Item, L).
 
+% le lexique des noms joints est exigé après le chargement : la péremption de l'index des requêtes est dite d'abord
 charger_chemin(Ctx, Langues) :-
     (   Ctx.raisonneur == noyau -> charger_noyau(Ctx.base, Langues, Ctx.k)
     ;   charger_base(Ctx.base), echauffer_historique(Langues)
-    ).
+    ),
+    exiger_noms_joints(Ctx.base).
 
 mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 - T0) * 1000000) / 1000.0.
 
@@ -1312,7 +1335,8 @@ assertions_de_figure(Base, Doc0, Fs) :-
     ;   R = erreur(Code, Champ, Msg) -> throw(error(entree_invalide(Code, Champ, Msg), _))
     ),
     texte_de_figure(Doc, _),
-    (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> atom_string(BaseA, Base), charger_ressources(BaseA) ; true ),
+    atom_string(BaseA, Base),
+    (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> charger_ressources(BaseA) ; charger_noms_joints(BaseA) ),   % le lecteur lit le lexique (R-J)
     Ctx = ctx{genre: inconnu, strict: false},
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, Langue),
     udpipe:analyser_lot([Texte], Langue, [Phrases]),

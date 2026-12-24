@@ -35,6 +35,9 @@ vérifiables. Pas de LLM à l'exécution. Tout le travail (docs, commits, PR) es
 
 - **Les données ne vont jamais dans une branche de code.** Elles vont sous `/home/user/donnees/` et sur la branche
   orpheline `donnees/banc-graphes`.
+- **Rien ne vit seul dans un conteneur** (`docs/CONSERVATION_DONNEES.md`) : données, annotations, scripts, état du moteur
+  sont archivés dans `/mnt/project-files/`, avec sommes, restauration testée et inscription au registre, dans le tour
+  même de la mesure. Le scellé est chiffré.
 - **Développement et qualification restent séparés.** On n'ouvre ni les références scellées, ni le jeu indépendant, ni
   leurs scripts de construction : la liste est au § 3 de `docs/ORGANISATION_AGENTS.md`.
 - **L'oracle, les références et les critères d'acceptation ne se modifient jamais d'après les sorties du moteur.** On ne
