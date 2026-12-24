@@ -9,6 +9,9 @@
     2. Exception (ordinaire, puis de ressource) levée à la n-ième consultation de K, pour tout n.
     3. K tirés au sort (graine fixe 20261224 ; OEDIPAMAAS_GRAINE_INTERRUPTION en ajoute une), limites tirées au sort, dont
        la moitié vers la fin de l'appel.
+    4. Niveau du vidage refait dans le gestionnaire : un appel imbriqué (niveau 2) est interrompu par une limite d'inférences posée
+       dans K, et l'appel englobant continue. Il rend le verdict du même cas sans interruption, son trie reste intact et l'appel
+       interne ne laisse rien. Balayage au pas de 1 de la limite interne (preuve acceptée, preuve rejetée), puis K tirés au sort.
 
     Les verdicts attendus viennent de la spécification : une preuve du moteur de référence est acceptée ; le cas des faits
     promus est rejeté par INC-4 (incompatibilites) ; une hypothèse nécessaire retirée donne hypotheses (V5).
@@ -120,6 +123,76 @@ rearmer :- nb_setval(int_imbrication, libre).
 
 verdict(c(K, G, Q, P, _), V) :- rearmer, verificateur:verifier(K, G, Q, en, P, V).
 
+% --- la limite posée dans K, autour d'un appel imbriqué : l'englobant continue --------------------------------------
+
+% L'appel de verifier/6 au niveau 2 est fait sous la limite int_limite, depuis inclus/2 à A lié, pendant que l'englobant
+% (niveau 1) tient un trie. Ce qui est vu est noté dans int_obs/1 et jugé hors du vérificateur, qui rattrape les erreurs de K.
+:- dynamic int_obs/1.
+
+peut_etre_limiter(c(M, G, Q, P), inclus(A, _)) :-
+    nonvar(A), nb_getval(int_imbrication, libre),
+    verificateur:niveau_courant(1), tries_englobants(Ts), Ts \== [], !,
+    nb_setval(int_imbrication, faite), nb_getval(int_limite, L), tries_vivants(Avant), fermetures(Fermetures),
+    catch(( call_with_inference_limit(verificateur:verifier(M, G, Q, en, P, V), L, R) -> true ; R = echec ),
+          E, R = exception(E)),
+    include(encore_tenu, Ts, Ts2), length(Ts, NT), length(Ts2, NT2),
+    verificateur:niveau_courant(Niveau),
+    aggregate_all(count, ( verificateur:pas_memo(N-_, _), N >= 2 ), Pas),
+    fermetures(Fermetures2), subtract(Fermetures2, Fermetures, Neuves), length(Neuves, Ferm),
+    tries_vivants(Apres), subtract(Apres, Avant, Neufs), length(Neufs, Tries),
+    assertz(int_obs(obs(R-V, englobant(NT, NT2), niveau(Niveau), reste(Pas, Ferm, Tries)))).
+peut_etre_limiter(_, _).
+
+tries_englobants(Ts) :- findall(T, ( verificateur:pas_memo(1-_, trie(T)), is_trie(T) ), Ts).
+encore_tenu(T) :- is_trie(T), verificateur:pas_memo(1-_, trie(T)), !.
+% les fermetures de l'englobant peuvent rester si l'interne est interrompu avant son premier vidage : seules les neuves comptent
+fermetures(Rs) :- findall(R, clause(verificateur:fermeture_memo(_, _, _, _, _), _, R), Rs).
+
+% cas_interne(+Base, +Module, -Cas) : le cas Base, dont K délègue en appelant le même cas sous limite
+cas_interne(c(K, G, Q, P, Attendu), M, c(M, G, Q, P, Attendu)) :-
+    delegue(K, M, user:peut_etre_limiter(c(M, G, Q, P))),
+    nb_setval(int_imbrication, faite), nb_setval(int_limite, 0).
+
+% le coût d'un appel seul (sans appel imbriqué), chargements et mémo des graphes faits
+cout_interne(c(K, G, Q, P, _), Cout) :-
+    nb_setval(int_imbrication, faite),
+    verificateur:verifier(K, G, Q, en, P, _), verificateur:verifier(K, G, Q, en, P, _),
+    statistics(inferences, I0), verificateur:verifier(K, G, Q, en, P, _), statistics(inferences, I1), Cout is I1-I0.
+
+% une_limite_interne(+Cas, +Avant, +L, -Issue, -Violations, ?Suite) : l'englobant sans limite, l'interne sous la limite L
+une_limite_interne(c(K, G, Q, P, Attendu), Avant, L, Issue, Vs, Vs0) :-
+    rearmer, retractall(int_obs(_)), nb_setval(int_limite, L), verificateur:vider_memo_graphes,
+    catch(( verificateur:verifier(K, G, Q, en, P, V) -> true ; V = echec ), E, V = exception(E)),
+    residu(Avant, Res),
+    ( Res == aucun -> true ; nettoyer(Avant) ),
+    noter(V =@= Attendu, v(L, verdict_englobant, V), Vs, Vs1),
+    noter(Res == aucun, v(L, apres_appel, Res), Vs1, Vs2),
+    (   int_obs(obs(Issue-VI, Englobant, Niveau, Reste))
+    ->  noter(( Englobant = englobant(NT, NT), NT >= 1 ), v(L, trie_englobant, Englobant), Vs2, Vs3),
+        noter(Niveau == niveau(1), v(L, niveau_apres_interne, Niveau), Vs3, Vs4),
+        noter(Reste == reste(0, 0, 0), v(L, reste_de_l_interne, Reste), Vs4, Vs5),
+        noter(( Issue == inference_limit_exceeded ; memberchk(Issue, [true, !]), VI =@= Attendu ),
+              v(L, issue_interne, Issue-VI), Vs5, Vs0)
+    ;   Issue = non_appele, Vs2 = [v(L, interne_non_appele, V)|Vs0]
+    ).
+
+balayer_interne(L, M, Cas, Avant, Cout, Fin, Vs, Vs0) :-
+    ( L > 4*Cout+1000 -> throw(error(balayage_sans_fin(L, Cout), _)) ; true ),
+    une_limite_interne(Cas, Avant, L, Issue, Vs, Vs1),
+    ( (L//M) mod 200 =:= 0 -> garbage_collect_atoms ; true ),
+    (   Issue == inference_limit_exceeded
+    ->  L1 is L+M, balayer_interne(L1, M, Cas, Avant, Cout, Fin, Vs1, Vs0)
+    ;   Fin = L,
+        noter(2*L >= Cout, v(L, achevement_premature, cout(Cout)), Vs1, Vs0)
+    ).
+
+% des limites internes tirées au sort, comme limites_alea/3
+limites_internes_alea(CasBase, Module, Nb, Vs) :-
+    cas_interne(CasBase, Module, Cas), cout_interne(Cas, Cout), tries_vivants(Avant),
+    Max is Cout+200, Bas is max(1, Cout-100),
+    findall(L, ( between(1, Nb, _), ( random_between(1, Max, L) ; random_between(Bas, Max, L) ) ), Ls),
+    foldl([L, V0, V1]>>une_limite_interne(Cas, Avant, L, _, V0, V1), Ls, Vs, []).
+
 % --- le balayage au pas de 1 -----------------------------------------------------------------------------------------
 
 % Chaque balayage est réparti entre quatre processus (les tries vivants sont communs aux fils d'un processus : des fils ne pourraient
@@ -148,6 +221,12 @@ recueillir(Pid-Flux, R) :-
     assertion(Statut == exit(0)), assertion(R = r(_, _)).
 
 % tranche(+Constr, +I, +M) : le travail d'un processus ; écrit r(LimiteDAchevement, Violations)
+% interne(Base) : la limite porte sur l'appel imbriqué fait dans K, non sur l'appel englobant
+tranche(interne(Base), I, M) :- !,
+    sans_agc(_), call(Base, Cas0), cas_interne(Cas0, int_limite, Cas),
+    cout_interne(Cas, Cout), tries_vivants(Avant), L is I+1,
+    balayer_interne(L, M, Cas, Avant, Cout, Fin, Vs, []),
+    format("~q.~n", [r(Fin, Vs)]).
 tranche(Constr, I, M) :-
     sans_agc(_), call(Constr, Cas),
     verdict(Cas, _), verdict(Cas, _),                              % chargements et index paresseux faits avant de compter
@@ -322,5 +401,21 @@ test(limites_k_alea, [forall(graine(Graine)), true(NV-Pr == 0-[])]) :-
     assertion(length(Vss, 16)),
     append(Vss, Vs), length(Vs, NV), premieres(Vs, Pr),
     format(user_error, "~n% graine ~d : 16 cas, 960 limites, ~d violations~n", [Graine, NV]).
+
+% le niveau du vidage refait dans le gestionnaire : accepté (cas_mini) et rejeté par INC-4 (cas_rejete), les verdicts restent
+% ceux du cas sans interruption, à toute limite interne, de 1 au premier achèvement de l'appel interne
+test(limite_dans_k_englobant_continue, [forall(member(Base, [cas_mini, cas_rejete])), true(NV-Pr == 0-[])]) :-
+    balayer(interne(Base), N, Vs), assertion(N > 1),
+    resume(interne(Base), N, Vs), length(Vs, NV), premieres(Vs, Pr).
+
+test(limite_dans_k_alea, [forall(graine(Graine)), true(NV-Pr == 0-[])]) :-
+    set_random(seed(Graine)),
+    findall(Vs1, ( between(1, 4, I), format(atom(J), "lim_~d_~d", [Graine, I]),
+                   cas_alea(J, CasA, CasR), member(S-Cas, [a-CasA, r-CasR]),
+                   atomic_list_concat([int_interne, Graine, I, S], '_', M),
+                   limites_internes_alea(Cas, M, 30, Vs1) ), Vss),
+    assertion(length(Vss, 8)),
+    append(Vss, Vs), length(Vs, NV), premieres(Vs, Pr),
+    format(user_error, "~n% graine ~d, limite dans K : 8 cas, 480 limites, ~d violations~n", [Graine, NV]).
 
 :- end_tests(verificateur_interruption).
