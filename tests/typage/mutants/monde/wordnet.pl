@@ -35,6 +35,12 @@ s(100000523, 1, frontlet, n, 1, 0).
 s(100000531, 1, 'finger ring', n, 1, 0).
 s(100000531, 2, ring, n, 1, 0).
 s(100000532, 1, finger, n, 1, 0).
+% contre-vérification : 2U (« bas » pour « bases »), 2V (« browband »), 2W (un lemme à majuscule, comme Cross)
+s(100000541, 1, base, n, 1, 0).
+s(100000515, 1, browband, n, 1, 0).
+s(100000516, 1, band, n, 1, 0).
+s(100000551, 1, cross, n, 1, 0).
+s(100000552, 1, 'Cross', n, 1, 0).
 hyp(100000100, 100000001).
 hyp(100000200, 100000001).
 hyp(100000300, 100000001).
@@ -57,6 +63,11 @@ hyp(100000522, 100000001).
 hyp(100000523, 100000001).
 hyp(100000531, 100000001).
 hyp(100000532, 100000001).
+hyp(100000541, 100000001).
+hyp(100000515, 100000001).
+hyp(100000516, 100000001).
+hyp(100000551, 100000001).
+hyp(100000552, 100000001).
 lexfile(100000001, 'noun.Tops').
 lexfile(100000100, 'noun.Tops').
 lexfile(100000200, 'noun.Tops').
@@ -81,3 +92,8 @@ lexfile(100000522, 'noun.body').
 lexfile(100000523, 'noun.body').
 lexfile(100000531, 'noun.body').
 lexfile(100000532, 'noun.body').
+lexfile(100000541, 'noun.artifact').
+lexfile(100000515, 'noun.artifact').
+lexfile(100000516, 'noun.artifact').
+lexfile(100000551, 'noun.artifact').
+lexfile(100000552, 'noun.artifact').

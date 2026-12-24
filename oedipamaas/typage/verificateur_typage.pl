@@ -25,11 +25,19 @@
     une ancre a une seule écriture (§ 6.2, « canonique ») et deux points qui ont un sens ne se partagent aucun jeton.
     Les analyses des libellés et des parenthèses sont des entrées : elles ne sont pas refaites (limite déclarée).
 
+    Arbitrages après la contre-vérification (§ 4.7) : un composé ne couvre que des jetons contigus ; le mot retenu d'un
+    point est recalculé ici (forme ou lemme de chaque jeton et, en anglais, formes de base de la morphologie de WordNet,
+    réécrite ci-dessous d'après ses règles de détachement et ses listes d'exceptions *.exc) ; l'inventaire d'un mot est
+    clos sans tenir compte de la casse. La spécification donne un ensemble de mots admis, pas un choix unique : la
+    ressource garde le choix à l'intérieur de cet ensemble (limite déclarée).
+
     verifier_base(+Base, +Options, -Rapport)
         Options : config(F) (défaut : oedipamaas/typage/config_defaut.pl), table(F) (défaut :
           oedipamaas/k/sortes_wordnet30.pl), attestation(F) (le provenance_lexicale.pl de outils/k/attester_accord.pl ; sans
           elle, aucun lien français n'est accepté comme attesté), empreinte(exiger|ignorer) (défaut exiger ; ignorer n'est
-          prévu que pour les mondes d'essai de tests/typage/mutants/, et le rapport le dit).
+          prévu que pour les mondes d'essai de tests/typage/mutants/, et le rapport le dit),
+          morphologie(Dossier) (le dict/ de WordNet : noun.exc, verb.exc, adj.exc ; défaut : la variable d'environnement
+          WORDNET_DICT ; ni l'un ni l'autre est une erreur).
         Rapport = rapport(Verdicts, Violations, Constats, Comptes) :
           Verdicts    verdict(P, V, Contrainte, acceptee | refusee(Raison)), une par exclusion, dans l'ordre de la ressource ;
           Violations  liste triée : ce qui refuse la ressource hors d'une exclusion (fraîcheur, INV-Δ2, Δ3, Δ4, Δ7, témoin,
@@ -59,7 +67,7 @@
 % le monde : chargé une fois
 :- dynamic monde_charge/1, sorte_concept/2, lex_sorte/2, paire_table/3, version_table_lue/1,
            config_fondement/2, config_cloture/3, config_inconnue/1, config_version/1, config_borne/1, memo_sous/2, memo_sens/4,
-           table_violation/1, par/6, attestee_par/2, regle_attestation/1, sha_attestation/1.
+           table_violation/1, par/6, attestee_par/2, regle_attestation/1, sha_attestation/1, lemme_bas/4, exc_wn/3.
 % la ressource en cours de vérification
 :- dynamic pt/6, di/3, ex/5, dm/3, meme/3, app/4, tem/2, prem/2, contra/3, susp/3, version_res/1,
            rep/2, contrainte/3, app_valide/2, memo_premisse/2, violation/1, constat/1, anomalie_point/2,
@@ -112,10 +120,13 @@ charger_monde_(Base, Options) :-
     option(config(Config), Options, ConfigDefaut),
     option(table(Table), Options, TableDefaut),
     option(attestation(Attest), Options, aucune),
-    Cle = monde(Base, Config, Table, Attest),
+    dossier_de_morphologie(Options, Morpho),
+    Cle = monde(Base, Config, Table, Attest, Morpho),
     (   monde_charge(Cle) -> true
     ;   retractall(monde_charge(_)),
         maplist(charger_donnees(Base), [wordnet, ressources, iconclass, libelles_lus]),
+        indexer_inventaires,
+        lire_exceptions(Morpho),
         lire_parentheses(Base),
         lire_config(Config),
         lire_table(Table),
@@ -128,6 +139,38 @@ charger_donnees(Base, Nom) :-
     (   exists_file(F) -> true ; existence_error(file, F) ),
     (   module_property(Nom, file(Ancien)), Ancien \== F -> unload_file(Ancien) ; true ),
     load_files(F, [silent(true), if(not_loaded), imports([])]).
+
+% l'inventaire sans casse (§ 4.7) : chaque lemme de WordNet et de WOLF, indexé par sa forme en minuscules
+indexer_inventaires :-
+    retractall(lemme_bas(_, _, _, _)),
+    forall(wordnet:s(S, _, W, P, _, _), ( downcase_atom(W, D), assertz(lemme_bas(D, en, P, S)) )),
+    forall(ressources:wolf(S, W), ( downcase_atom(W, D), Pre is S // 100000000, assertz(lemme_bas(D, fr, Pre, S)) )),
+    forall(member(L, [en, fr]), ( lemme_bas(_, L, _, _) -> true ; existence_error(inventaire_des_sens, L) )).
+
+dossier_de_morphologie(Options, D) :-
+    (   option(morphologie(D0), Options) -> true
+    ;   getenv('WORDNET_DICT', D0), D0 \== '' -> true
+    ;   existence_error(dossier_de_morphologie, 'morphologie(Dossier) ou WORDNET_DICT')
+    ),
+    must_be(atom, D0),
+    ( exists_directory(D0) -> D = D0 ; existence_error(directory, D0) ).
+
+% les listes d'exceptions de WordNet : « forme base1 base2... », un mot composé s'écrit avec des traits de soulignement
+lire_exceptions(Dossier) :-
+    retractall(exc_wn(_, _, _)),
+    maplist(lire_exc(Dossier), [n-'noun.exc', v-'verb.exc', a-'adj.exc']).
+lire_exc(Dossier, Cat-Nom) :-
+    directory_file_path(Dossier, Nom, F),
+    ( exists_file(F) -> true ; existence_error(file, F) ),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), read_string(S, _, Texte), close(S)),
+    split_string(Texte, "\n", "\r", Lignes0), exclude(==(""), Lignes0, Lignes),
+    ( Lignes == [] -> domain_error(liste_d_exceptions_non_vide, F) ; true ),
+    maplist(ranger_exc(F, Cat), Lignes).
+ranger_exc(F, Cat, Ligne) :-
+    split_string(Ligne, " ", "", Champs0), exclude(==(""), Champs0, Champs),
+    (   Champs = [Forme0, B1|Bs] -> true ; domain_error(ligne_d_exception(F), Ligne) ),
+    atom_string(Forme, Forme0),
+    forall(member(B0, [B1|Bs]), ( atom_string(B, B0), assertz(exc_wn(Cat, Forme, B)) )).
 
 % les analyses des parenthèses (§ 6.2), lues par read_term, jamais consultées
 lire_parentheses(Base) :-
@@ -247,8 +290,8 @@ sens_un(L, Cat, Mot, S) :- graphies(Mot, Gs), member(W, Gs), sens_graphie(L, Cat
 graphies(W, [W|Gs]) :-
     findall(G, ( member(De-Vers, ['-'-' ', ' '-'-']), sub_atom(W, _, _, _, De), atomic_list_concat(Ps, De, W),
                  atomic_list_concat(Ps, Vers, G) ), Gs).
-sens_graphie(en, Cat, W, S) :- pos_wn(Cat, P), wordnet:s(S, _, W, P, _, _).
-sens_graphie(fr, Cat, W, S) :- prefixe_cat(Cat, Pre), ressources:wolf(S, W), S // 100000000 =:= Pre.
+sens_graphie(en, Cat, W, S) :- downcase_atom(W, D), pos_wn(Cat, P), lemme_bas(D, en, P, S).
+sens_graphie(fr, Cat, W, S) :- downcase_atom(W, D), prefixe_cat(Cat, Pre), lemme_bas(D, fr, Pre, S).
 pos_wn(n, n). pos_wn(v, v). pos_wn(a, a). pos_wn(a, s). pos_wn(r, r).
 prefixe_cat(n, 1). prefixe_cat(v, 2). prefixe_cat(a, 3). prefixe_cat(r, 4).
 
@@ -530,8 +573,9 @@ defaut_de_point(N, L, A, C, _, categorie_non_conforme) :-
     % l'occurrence partagée avec le parent (préfixe hérité) : la catégorie est celle de l'une des deux analyses
     \+ ( notation_de_l_occurrence(N, L, A, M), maplist(token_de(M, L), As, Ts),
           member(t(_, _, Pos, _, _, _), Ts), cat_pos(C, Pos) ), !.
-defaut_de_point(N, L, A, _, W, mot_non_conforme) :-
-    anc_liste(A, As), maplist(token_de(N, L), As, Ts), \+ mot_conforme(Ts, W), !.
+defaut_de_point(_, _, A, _, _, compose_non_contigu) :- is_list(A), \+ ancres_contigues(A), !.
+defaut_de_point(N, L, A, C, W, mot_non_conforme) :-
+    anc_liste(A, As), maplist(token_de(N, L), As, Ts), \+ mot_conforme(L, C, Ts, W), !.
 % § 4.7 : les mots qu'aucun atome n'emploie ne sont pas des points
 defaut_de_point(N, L, A, _, _, mot_d_un_second_libelle) :-
     anc_liste(A, As), member(X, As), absent_d_un_libelle(N, L, X), !.
@@ -577,16 +621,73 @@ anc_liste(A, As) :- ( is_list(A) -> As = A ; As = [A] ).
 notation_de_l_occurrence(N, _, _, N).
 notation_de_l_occurrence(N, L, A, M) :- meme(p(N, L, A), p(M, L, A), prefixe_herite(M)), ancetre_direct(M, N).
 
-% le mot : chaque token y contribue sa forme ou son lemme (avec ou sans pluriel), sans les espaces ni les traits d'union
-mot_conforme(Ts, W) :- normaliser(W, NW), mot_conforme_(Ts, NW), !.
-mot_conforme_([], '').
-mot_conforme_([t(F, Lm, _, _, _, _)|Ts], W) :-
-    ( V = F ; V = Lm ), variante(V, V1), normaliser(V1, NV), atom_concat(NV, Reste, W), mot_conforme_(Ts, Reste).
-variante(V, V).
-variante(V, B) :-
-    downcase_atom(V, D),
-    ( wordnet_exc(D, B) ; member(S, ['s', 'es']), atom_concat(B, S, D) ; atom_concat(R, ies, D), atom_concat(R, y, B) ).
-wordnet_exc(F, B) :- current_predicate(wordnet:exc/3), wordnet:exc(_, F, B).
+% § 4.7 : un composé ne couvre que des jetons contigus : même texte, même phrase, mots de rangs consécutifs
+ancres_contigues(As) :- maplist([A, O]>>ancre_occ(A, O), As, Os), occurrences_contigues(Os).
+occurrences_contigues([_]) :- !.
+occurrences_contigues([t(R, K, S, I), t(R, K, S, J)|Os]) :- J =:= I + 1, occurrences_contigues([t(R, K, S, J)|Os]).
+jetons_contigus(Js) :- maplist([t(_, _, _, _, _, O), O]>>true, Js, Os), occurrences_contigues(Os).
+
+% § 4.7, le mot retenu : chaque jeton y contribue sa forme, son lemme ou, en anglais, une forme de base de WordNet pour sa
+% forme ; deux jetons collés dans le texte le restent, les autres sont séparés. Le mot composé entier a aussi ses formes de
+% base (morphologie de WordNet sur la collocation). La comparaison ignore la casse (inventaire sans casse) et confond
+% l'espace et le trait d'union (graphies/2 les confond pour les sens). Aucune autre transformation.
+mot_conforme(L, C, Js, W) :- cle_de_mot(W, NW), mot_admis(L, C, Js, NW), !.
+mot_admis(L, C, Js, NW) :- suite_admise(Js, L, C, NW).
+mot_admis(en, C, [J|Js], NW) :-
+    Js \== [], ecrire_suite([J|Js], Forme, _), forme_de_base(C, Forme, B), cle_de_mot(B, NW).
+suite_admise([t(F, Lm, _, _, E, O)|Ts], L, C, NW) :-
+    mot_admis_du_jeton(L, C, F, Lm, V), cle_de_mot(V, NV), atom_concat(NV, Reste, NW),
+    suite_admise_(Ts, E, O, L, C, Reste).
+suite_admise_([], _, _, _, _, '').
+suite_admise_([J|Ts], E0, O0, L, C, Reste) :-
+    J = t(_, _, _, D, _, O),
+    ( colle(E0, O0, D, O) -> Suite = Reste ; atom_concat(' ', Suite, Reste) ),
+    suite_admise([J|Ts], L, C, Suite).
+colle(E, t(R, K, S, I0), D, t(R, K, S, I)) :- I =:= I0 + 1, D == E.
+mot_admis_du_jeton(_, _, F, _, F).
+mot_admis_du_jeton(_, _, _, Lm, Lm).
+mot_admis_du_jeton(en, C, F, _, B) :- forme_de_base(C, F, B).
+cle_de_mot(A, N) :- downcase_atom(A, D), atomic_list_concat(P, '-', D), atomic_list_concat(P, ' ', N).
+
+% la morphologie de WordNet (morphy(7WN)) : la liste d'exceptions de la catégorie, si elle connaît la forme ; sinon la
+% PREMIÈRE règle de détachement, dans l'ordre de WordNet, qui donne un mot de WordNet de la catégorie. Comme dans WordNet,
+% un nom en « ss » ou d'au plus deux lettres n'est pas détaché, et « -ful » est remis après le détachement.
+forme_de_base(C, Forme, B) :-
+    downcase_atom(Forme, F), atomic_list_concat(P, ' ', F), atomic_list_concat(P, '_', Fu),
+    (   exc_wn(C, Fu, _)
+    ->  exc_wn(C, Fu, Bu), atomic_list_concat(Q, '_', Bu), atomic_list_concat(Q, ' ', B)
+    ;   detachement(C, F, B)
+    ).
+detachement(C, F, B) :-
+    (   C == n, atom_concat(Tronc, ful, F), Tronc \== '' -> Mot = Tronc, Fin = ful
+    ;   C == n, ( atom_concat(_, ss, F) ; atom_length(F, Len), Len =< 2 ) -> fail
+    ;   Mot = F, Fin = ''
+    ),
+    once(( regle_de_detachement(C, Suffixe, Ajout), atom_concat(Racine, Suffixe, Mot), Racine \== '',
+           atom_concat(Racine, Ajout, B0), sens_k(en, C, B0, [_|_]) )),
+    atom_concat(B0, Fin, B).
+regle_de_detachement(n, s, '').
+regle_de_detachement(n, ses, s).
+regle_de_detachement(n, xes, x).
+regle_de_detachement(n, zes, z).
+regle_de_detachement(n, ches, ch).
+regle_de_detachement(n, shes, sh).
+regle_de_detachement(n, men, man).
+regle_de_detachement(n, ies, y).
+regle_de_detachement(v, s, '').
+regle_de_detachement(v, ies, y).
+regle_de_detachement(v, es, e).
+regle_de_detachement(v, es, '').
+regle_de_detachement(v, ed, e).
+regle_de_detachement(v, ed, '').
+regle_de_detachement(v, ing, e).
+regle_de_detachement(v, ing, '').
+regle_de_detachement(a, er, '').
+regle_de_detachement(a, est, '').
+regle_de_detachement(a, er, e).
+regle_de_detachement(a, est, e).
+
+% la comparaison des clés de gabarit : sans casse, espaces ni traits d'union
 normaliser(A, N) :- downcase_atom(A, D), atomic_list_concat(P1, ' ', D), atomic_list_concat(P1, '', A1),
     atomic_list_concat(P2, '-', A1), atomic_list_concat(P2, '', N).
 
@@ -595,11 +696,19 @@ cle_de_la_notation(N, K) :-
     sub_atom(N, B, _, 0, Reste), sub_atom(Reste, 0, 1, _, '('), !,
     Debut is B + 1, sub_atom(N, Debut, Len, 1, K), Len > 0.
 
-% le mot d'une clé : la clé (anglais) ou la partie après les deux-points, au singulier près (l'analyse lemmatise)
+% le mot d'une clé : des jetons contigus du libellé écrivent le texte de la clé (la clé de la notation, en anglais, ou la
+% partie après les deux-points), et le mot retenu est un mot admis pour ces jetons
 mot_de_cle(N, L, K, W) :-
-    normaliser(W, NW),
+    variantes(N, L, Vs), member(Variante, Vs),
     (   L == en, B = K ; iconclass:libelle(N, L, T), partie_y(T, B) ),
-    variante(B, V), normaliser(V, NW), !.
+    lettres(B, LB),
+    suite_de_cle(N, L, Variante, Js),
+    ecrire_suite(Js, Forme, _), lettres(Forme, LB),
+    mot_conforme(L, n, Js, W), !.
+% les lettres et les chiffres d'un texte, en minuscules : sert seulement à situer la clé parmi les jetons
+lettres(A, Cs) :- downcase_atom(A, D), atom_codes(D, Cs0), include([C]>>code_type(C, alnum), Cs0, Cs).
+suite_de_cle(N, L, Variante, Js) :-
+    candidats_de_cle(N, L, Variante, Cands), append(_, Fin, Cands), append(Js, _, Fin), Js \== [], jetons_contigus(Js).
 partie_y(T, Y) :- sub_atom(T, B, 1, _, ':'), !, S is B + 1, sub_atom(T, S, _, 0, Y0), rogner(Y0, Y).
 partie_y(T, Y) :- sub_atom(T, _, _, 1, I), sub_atom(I, B, 1, _, '('), !, S is B + 1, sub_atom(I, S, _, 0, Y0),
     ( atom_concat('with ', Y1, Y0) -> true ; atom_concat('avec ', Y1, Y0) -> true ; Y1 = Y0 ), rogner(Y1, Y).
@@ -862,8 +971,7 @@ sommets_de_points(N, L, Variante, Points) :-
 
 % les suites de jetons d'un point dans un libellé : ses ancres ; pour une clé, chaque suite de jetons qui écrit son mot
 suite_du_point(N, L, Variante, cle(_), W, Js) :- !,
-    candidats_de_cle(N, L, Variante, Cands), append(_, Fin, Cands), append(Js, _, Fin), Js \== [],
-    mot_conforme(Js, W).
+    suite_de_cle(N, L, Variante, Js), mot_conforme(L, n, Js, W).
 suite_du_point(N, L, Variante, A, _, Js) :-
     anc_liste(A, As), maplist(jeton_de_l_ancre(N, L, Variante), As, Js).
 jeton_de_l_ancre(N, L, Variante, A, T) :-
@@ -883,10 +991,8 @@ categories_de_la_suite(_, C, _, [C]).
 sens_de_la_suite(L, Cats, Js, Sens) :-
     ecrire_suite(Js, Forme, Lemme), sens_des_mots(L, Cats, [Forme, Lemme], Sens).
 sens_des_mots(L, Cats, Mots, Sens) :-
-    findall(X, ( member(M0, Mots), casse(M0, M), member(C, Cats), sens_k(L, C, M, Ss), member(X, Ss) ), X0),
+    findall(X, ( member(M, Mots), member(C, Cats), sens_k(L, C, M, Ss), member(X, Ss) ), X0),
     sort(X0, Sens).
-casse(M, M).
-casse(M0, M) :- downcase_atom(M0, M), M \== M0.
 % la forme et le lemme d'une suite : les jetons collés dans le texte le restent, les autres sont séparés par une espace
 % (graphies/2 essaie aussi le trait d'union)
 ecrire_suite([t(F, Lm, _, _, E, O)|Ts], Forme, Lemme) :- ecrire_suite_(Ts, E, O, F, Lm, Forme, Lemme).

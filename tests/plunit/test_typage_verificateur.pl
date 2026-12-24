@@ -12,7 +12,7 @@
 dossier(F) :- ici(D), atomic_list_concat([D, '/../typage/mutants'], F).
 monde(F) :- dossier(D), atom_concat(D, '/monde', F).
 options(Options) :- monde(M), options(M, Options).
-options(M, [config(C), table(T), attestation(A), empreinte(ignorer)]) :-
+options(M, [config(C), table(T), attestation(A), morphologie(M), empreinte(ignorer)]) :-
     atom_concat(M, '/config.pl', C), atom_concat(M, '/sortes.pl', T), atom_concat(M, '/provenance_lexicale.pl', A).
 
 valide(Faits) :- monde(M), atom_concat(M, '/typage_libelles.pl', F), lire_ressource(F, Faits).
@@ -83,7 +83,7 @@ test(la_ressource_valide_est_acceptee, [nondet]) :-
     assertion(Refus == []), assertion(Violations == []),
     % les comptes du monde d'essai : 8 + 6 + 4 + 8 exclusions, aucune oubliée ; un seul lien français attesté
     memberchk(exclusions-N, Comptes), assertion(N == 26),
-    memberchk(points-Np, Comptes), assertion(Np == 58),
+    memberchk(points-Np, Comptes), assertion(Np == 68),
     memberchk(liens_en_attestes-LA, Comptes), assertion(LA == 5),
     memberchk(liens_fr_attestes-LF, Comptes), assertion(LF == 1),
     memberchk(liens_fr_hypotheses-LH, Comptes), assertion(LH == 3),
@@ -92,7 +92,7 @@ test(la_ressource_valide_est_acceptee, [nondet]) :-
 
 test(chaque_mutant_est_refuse, [nondet]) :-
     valide(Faits), mutants(Ms),
-    length(Ms, N), assertion(N == 48),
+    length(Ms, N), assertion(N == 52),
     forall(member(mutant(Nom, Ops, Attendus), Ms),
            ( foldl([Op, F0, F]>>appliquer(F0, Op, F), Ops, Faits, Mutes),
              verifier(Mutes, R),
@@ -189,5 +189,42 @@ test(compose_qui_a_un_sens_couvre_ses_jetons, [nondet]) :-
     assertion(Violations == []),
     assertion(memberchk(verdict(V, bot, _, acceptee), Verdicts)),
     assertion(forall(member(verdict(_, _, _, R), Verdicts), R == acceptee)).
+
+% § 4.7, le mot retenu : la morphologie de WordNet réécrite par le vérificateur. La liste d'exceptions l'emporte ; sinon la
+% première règle de détachement qui donne un mot de WordNet de la catégorie
+test(formes_de_base_de_wordnet,
+     [forall(member(Cat-Forme-Attendues,
+                    [ n-brows-[brow], n-'Brows'-[brow], n-bases-[base], n-axes-[ax, axis], n-'finger rings'-['finger ring'],
+                      n-brow-[], n-glass-[], n-zzzs-[], v-turning-[turn], v-turned-[turn], v-turns-[turn], v-ran-[run],
+                      a-better-[good, well], a-brows-[] ]))]) :-
+    monde(M), options(O), verificateur_typage:charger_monde(M, O),
+    findall(B, verificateur_typage:forme_de_base(Cat, Forme, B), Bs), assertion(Bs == Attendues).
+
+% le mot retenu d'un point : forme, lemme ou forme de base de la forme, jeton par jeton, les jetons séparés le restant
+test(mot_retenu_admis,
+     [forall(member(Cas-Attendu-L-W-Jetons,
+        [ 1-oui-fr-base-[t(bases, base, 'NOUN', 0, 5, t(1, 0, 1, 1))],
+          2-oui-fr-'Bases'-[t(bases, base, 'NOUN', 0, 5, t(1, 0, 1, 1))],
+          3-non-fr-bas-[t(bases, base, 'NOUN', 0, 5, t(1, 0, 1, 1))],
+          4-oui-en-brow-[t(brows, brows, 'NOUN', 0, 5, t(1, 0, 1, 1))],
+          5-non-fr-brow-[t(brows, brows, 'NOUN', 0, 5, t(1, 0, 1, 1))],
+          6-oui-en-'brow band'-[t(brow, brow, 'NOUN', 0, 4, t(1, 0, 1, 1)), t(band, band, 'NOUN', 5, 9, t(1, 0, 1, 2))],
+          7-oui-en-'brow-band'-[t(brow, brow, 'NOUN', 0, 4, t(1, 0, 1, 1)), t(band, band, 'NOUN', 5, 9, t(1, 0, 1, 2))],
+          8-non-en-browband-[t(brow, brow, 'NOUN', 0, 4, t(1, 0, 1, 1)), t(band, band, 'NOUN', 5, 9, t(1, 0, 1, 2))],
+          9-oui-en-browband-[t(brow, brow, 'NOUN', 0, 4, t(1, 0, 1, 1)), t(band, band, 'NOUN', 4, 8, t(1, 0, 1, 2))],
+          10-non-en-brow-[t(brow, brow, 'NOUN', 0, 4, t(1, 0, 1, 1)), t(band, band, 'NOUN', 5, 9, t(1, 0, 1, 2))] ]))]) :-
+    monde(M), options(O), verificateur_typage:charger_monde(M, O),
+    ( verificateur_typage:mot_conforme(L, n, Jetons, W) -> R = oui ; R = non ), assertion(Cas-R == Cas-Attendu).
+
+% § 4.7, la casse : l'inventaire d'un mot réunit les synsets de tous ses lemmes, quelle que soit leur casse
+test(inventaire_sans_casse, [forall(member(Mot, [cross, 'Cross', 'CROSS']))]) :-
+    monde(M), options(O), verificateur_typage:charger_monde(M, O),
+    findall(S, verificateur_typage:sens_k(en, n, Mot, S), Ss), assertion(Ss == [[100000551, 100000552]]).
+
+% sans dossier de morphologie, ou sans une de ses listes, le vérificateur échoue explicitement
+test(liste_d_exceptions_absente_refusee, [error(existence_error(file, _))]) :-
+    avec_monde_modifie('noun.exc', [S, S]>>true,
+                       [Base]>>( atom_concat(Base, '/noun.exc', F), delete_file(F), options(Base, O),
+                                 verificateur_typage:charger_monde(Base, O) )).
 
 :- end_tests(verificateur_typage).

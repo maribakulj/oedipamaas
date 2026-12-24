@@ -6,6 +6,7 @@
 %   clés diffèrent ; 2N : un numéral ; 2P à 2T : le mot d'un point ne masque aucun jeton (2P : deux mots anglais, un français ;
 %   2Q : un pluriel français ; 2R : un composé qui a un sens ; 2S : un lemme fautif que seul le mot retenu corrige ; 2T : un
 %   lemme fautif que seule la forme rattrape).
+%   2U (un mot retenu qui n'est ni la forme ni le lemme), 2V (un composé non contigu) : la contre-vérification ; 2W : la casse.
 :- module(iconclass, [libelle/3, enfant/3]).
 :- encoding(utf8).
 libelle('2', en, nature).
@@ -58,6 +59,12 @@ libelle('2S', en, 'tiara and brows').
 libelle('2S', fr, 'front').
 libelle('2T', en, 'tiara and brow').
 libelle('2T', fr, 'front').
+libelle('2U', en, 'tiara and brow').
+libelle('2U', fr, 'front et bases').
+libelle('2V', en, 'tiara and brow and band').
+libelle('2V', fr, 'front').
+libelle('2W', en, 'cross').
+libelle('2W', fr, 'croix').
 enfant('2', '2A', 0).
 enfant('2A', '2A(...)', 0).
 enfant('2A(...)', '2A(VIPER)', 0).
@@ -84,3 +91,6 @@ enfant('2', '2Q', 14).
 enfant('2', '2R', 15).
 enfant('2', '2S', 16).
 enfant('2', '2T', 17).
+enfant('2', '2U', 18).
+enfant('2', '2V', 19).
+enfant('2', '2W', 20).

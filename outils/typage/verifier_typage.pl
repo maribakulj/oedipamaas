@@ -1,12 +1,13 @@
 /*  Vérifie BASE/typage_libelles.pl (docs/ETAPE2_SENS_LIBELLES.md, § 6.3) par le module indépendant
     oedipamaas/typage/verificateur_typage.pl.
 
-        swipl outils/typage/verifier_typage.pl BASE [--config=F] [--attestation=F] [--rapport=F] [--attendus=F]
+        swipl outils/typage/verifier_typage.pl BASE [--config=F] [--attestation=F] [--morphologie=D] [--rapport=F] [--attendus=F]
 
     BASE        la base (iconclass.pl, wordnet.pl, ressources.pl, libelles_lus.pl, typage_parentheses.pl, typage_libelles.pl
                 et son empreinte)
     --config    la configuration du calcul (défaut : oedipamaas/typage/config_defaut.pl)
     --attestation  le provenance_lexicale.pl du calcul (§ 4.7) ; sans lui, un lien français présenté comme attesté est refusé
+    --morphologie  le dossier dict/ de WordNet (noun.exc, verb.exc, adj.exc) ; défaut : la variable WORDNET_DICT
     --rapport   le rapport complet (défaut : BASE/typage_libelles.verification.txt)
     --attendus  des refus attendus, un terme par ligne : refus(Point, Valeur, FoncteurDeLaRaison). ou violation(Foncteur).
 
@@ -31,13 +32,15 @@ principal :-
 
 executer(Argv, Code) :-
     argv_options(Argv, Args, Opts),
-    ( Args = [Base] -> true ; format(user_error, "usage : swipl outils/typage/verifier_typage.pl BASE [--config=F] [--attestation=F] [--rapport=F] [--attendus=F]~n", []), throw(error(domain_error(usage, verifier_typage), _)) ),
-    forall(member(O, Opts), ( O =.. [K, _], memberchk(K, [config, attestation, rapport, attendus]) -> true ; throw(error(domain_error(option, O), _)) )),
+    ( Args = [Base] -> true ; format(user_error, "usage : swipl outils/typage/verifier_typage.pl BASE [--config=F] [--attestation=F] [--morphologie=D] [--rapport=F] [--attendus=F]~n", []), throw(error(domain_error(usage, verifier_typage), _)) ),
+    forall(member(O, Opts), ( O =.. [K, _], memberchk(K, [config, attestation, morphologie, rapport, attendus]) -> true ; throw(error(domain_error(option, O), _)) )),
     absolute_file_name(Base, B, [file_type(directory), access(read)]),
     ( option(config(C), Opts) -> OptsC = [config(C)] ; OptsC = [] ),
     ( option(attestation(A0), Opts) -> absolute_file_name(A0, A, [access(read)]), OptsV = [attestation(A)|OptsC]
     ; OptsV = OptsC ),
-    verifier_base(B, OptsV, Rapport),
+    ( option(morphologie(M0), Opts) -> absolute_file_name(M0, M, [file_type(directory), access(read)]), OptsM = [morphologie(M)|OptsV]
+    ; OptsM = OptsV ),
+    verifier_base(B, OptsM, Rapport),
     directory_file_path(B, 'typage_libelles.verification.txt', Defaut),
     option(rapport(F), Opts, Defaut),
     setup_call_cleanup(open(F, write, S, [encoding(utf8)]), ecrire_rapport(S, Rapport), close(S)),

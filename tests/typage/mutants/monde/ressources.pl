@@ -18,3 +18,7 @@ wolf(100000521, bandeau).
 wolf(100000522, frontal).
 wolf(100000523, frontal).
 wolf(100000531, bague).
+wolf(100000541, base).
+wolf(100000513, bas).
+wolf(100000551, croix).
+wolf(100000552, croix).

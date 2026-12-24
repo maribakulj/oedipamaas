@@ -106,6 +106,18 @@ partie('2T', en, 1, propre, 'tiara and brow', [],
        [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,brow,braw,'NOUN',[],1,conj,10,14)])]).
 partie('2T', fr, 1, propre, front, [],
        [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2U', en, 1, propre, 'tiara and brow', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,brow,brow,'NOUN',[],1,conj,10,14)])]).
+partie('2U', fr, 1, propre, 'front et bases', [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5),mot(2,et,et,'CCONJ',[],3,cc,6,8),mot(3,bases,base,'NOUN',[],1,conj,9,14)])]).
+partie('2V', en, 1, propre, 'tiara and brow and band', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,brow,brow,'NOUN',[],1,conj,10,14),mot(4,and,and,'CCONJ',[],5,cc,15,18),mot(5,band,band,'NOUN',[],1,conj,19,23)])]).
+partie('2V', fr, 1, propre, front, [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2W', en, 1, propre, cross, [],
+       [phrase([mot(1,cross,cross,'NOUN',[],0,root,0,5)])]).
+partie('2W', fr, 1, propre, croix, [],
+       [phrase([mot(1,croix,croix,'NOUN',[],0,root,0,5)])]).
 type('2', concept).
 type('2A', classe).
 type('2A(VIPER)', classe).
@@ -130,3 +142,6 @@ type('2Q', concept).
 type('2R', concept).
 type('2S', concept).
 type('2T', concept).
+type('2U', concept).
+type('2V', concept).
+type('2W', concept).
