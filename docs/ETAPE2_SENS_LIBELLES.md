@@ -1,5 +1,10 @@
 # Étape 2 du chemin vers la V1 : le sens des mots des libellés (spécification 1.0, 24/12)
 
+> **État au 24/12 au soir : mesure d'arrêt échouée, retraits de C-trad réfutés.** La mesure du § 8 donne 32 faux sur
+> 200 en lecture stricte (critère : au plus 4) ; voir le § 8.1. La ressource `typage_libelles` et le code de cette
+> spécification restent des instruments d'étude : aucun composant de production ne lit la ressource, et elle ne doit
+> être branchée sur aucun calcul de codes tant qu'une règle révisée n'a pas passé un tirage neuf.
+
 Écrite par l'architecte formel, relue par l'orchestrateur. Base des relevés : `main` à 0a6b919e ; base E11
 (`/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/base`). Les sondes sont en lecture seule. Elles sont des
 données : elles ne sont pas dans le dépôt, mais sous `campagnes_2412/etape2/sondes/` (branche `donnees/banc-graphes`
@@ -769,6 +774,32 @@ l'échantillon.
 des domaines), vides et inchangés ; le nombre d'exclusions ; la part des certificats dont toutes les prémisses sont
 certaines (0 aujourd'hui) ; les contradictions. Puis, quand l'étape 4 le permettra, l'effet sur la précision et le
 rappel du codage libre : codes certifiés, propositions, abstentions.
+
+### 8.1 Résultat de la mesure (24/12) : critère non atteint
+
+Tirage déterministe (graine 20261226, écrite après le calcul de la ressource mais avant tout tirage), 100 classes
+fixées et 100 restées ouvertes, toutes françaises et toutes issues de C-trad ; les notations vues pendant la conception
+et les revues sont exclues. Deux annotateurs à l'aveugle, jugements de modèle, accord sur 196 cas ; 4 désaccords
+arbitrés sans la clé (union des réponses). Ressource lue au commit producteur de16372f.
+
+| lecture | faux sur 200 | borne inférieure unilatérale à 95 % |
+|---|---|---|
+| stricte, J ⊄ R (critère) | **32** (fixés 18, ouverts 14) | 0,791 |
+| indulgente, sens fixé hors de J (publiée, ne décide pas) | 4 | 0,955 |
+
+**Causes.** (1) Dans 4 cas, l'inventaire français de K ne contient pas le sens juste (héliotrope, conque, tympan,
+barbeau) : ⊥ a été retiré à tort, de la même façon que pour ACER. (2) Dans les 28 autres, le sens retiré est voisin,
+dans la hiérarchie de WordNet, d'un sens gardé : hyponyme dans 17 cas (« pinson » apparié à *finch* : *chaffinch*
+retiré), hyperonyme dans 5 cas, taxon collectif dans 3 cas, sœur dans 2 cas, autre dans 1 cas. Un mot et sa traduction
+ne désignent pas le même synset : ils se traduisent à un niveau voisin. C-trad suppose l'identité des synsets entre les
+deux mots appariés, et c'est cette prémisse qui est fausse.
+
+**Conséquences.** Les retraits de C-trad ne sont pas admis. Aucun correctif ponctuel n'est fait. La règle doit être
+respécifiée par principe, puis requalifiée sur un tirage neuf qui exclut ces 200 cas. Deux pistes sont à spécifier :
+(a) un sens n'est retiré que s'il n'est relié à aucun sens gardé du partenaire (hyperonymie, hyponymie, appartenance,
+sœurs) ; (b) ⊥ n'est retiré pour le français que si l'inventaire est attesté complet. Données, clé et jugements :
+`campagnes_2412/etape2/mesure_arret/`, archivés dans `etape2_mesure_2412/` avec restauration testée.
+
 
 ## 9. Les dépendances avec l'étape 1 (question 7)
 
