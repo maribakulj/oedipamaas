@@ -369,6 +369,10 @@ Ce rectificatif l'emporte sur les §§ 4.2 à 4.6 là où ils diffèrent. Il sui
 - **Suspension par référent.** Une suspension (§ 4.6) vaut pour le point et pour tout point qui lui est identifié par
   C-trad, dans l'autre langue. Sans exclusion par les sortes, la règle n'a pas d'effet aujourd'hui ; elle reste écrite pour
   le jour où une autre contrainte de compatibilité serait admise.
+- **Précisions de l'orchestrateur, après implémentation.** Un lien anglais `sens(en, Mot, Synset)` vient de la liste des
+  mots du synset dans WordNet, qui définit ce sens : il garde le fondement `attestee` de K. Ce qui reste une hypothèse
+  côté anglais est la complétude de l'inventaire (K1). La vitalité d'une arête dépend aussi de l'absence d'autres liens :
+  cette absence est couverte par P_trad et par les clôtures citées, pas par les liens cités.
 - **Fondements de Q-A, en configuration.** P_pref, P_cls et P_trad ont chacun leur fondement, `hypothese` par défaut,
   en attendant la décision de la propriétaire. Une recommandation lui est faite : P_pref et P_trad ensemble, sous les
   conditions ci-dessus, avec la clôture de l'inventaire anglais attestée et une mesure d'au moins 368 arêtes forcées
