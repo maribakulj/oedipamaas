@@ -88,7 +88,9 @@
     Les usages (protocole 1.2, docs/USAGES_SORTIE.md) : chaque code porte `usage` {classe, appui_lexical, raison, nature} et chaque
     preuve `appui_lexical`. C'est un classement de présentation, calculé d'après la forme des preuves et le statut déjà établi ; il
     ne change aucun champ existant (statut, preuves, hypothèses, exploitabilité, qualification, raisons) et ne rend jamais un code
-    exploitable. classe_d_une_preuve/2, classe_d_un_code/2 et usage_d_un_code/5 en sont le calcul.
+    exploitable. classe_d_une_preuve/2, classe_d_un_code/2 et usage_d_un_code/7 en sont le calcul. Étape 0 de la V1 (24/12) : la
+    règle 2 (appui_lexical_direct) exige en plus que la requête soit `compilee` ; une définition partielle ne certifie rien, un code dont la
+    requête est partielle ou non prise en charge est au mieux `exploratoire`.
     Le protocole 1.3 (F-27 : le découplage de la condition nécessaire et de la complétude décisionnelle) : `complet`, par code et pour le
     document, est la complétude DÉCISIONNELLE (le calcul de ce qui peut changer un statut ou des preuves : la suffisante et la vérification
     de ses preuves) ; `complet_diagnostic` (nouveau) est la complétude diagnostique (le calcul de la nécessaire s'est terminé, ou
@@ -99,7 +101,7 @@
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
 :- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, qualification_du_noyau/1, kctx_de/3,
-                          classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6,
+                          classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6, usage_d_un_code/7,
                           usage_sans_appui_lexical/1, diagnostic_des_codes/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -193,7 +195,8 @@ un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
     classe_du_code_json(PJs, ClasseCode),
     sans_appui_lexical_accepte(Ps, PJs, SansAppui),
     get_dict(exploitabilite, J0, Expl), get_dict(exploitable, Expl, Exploitable), get_dict(complet, J0, CodeComplet),
-    usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, UsageDuCode),
+    get_dict(compilation, J0, Compilation), get_dict(statut, Compilation, CompStS), atom_string(CompSt, CompStS),
+    usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, CompSt, UsageDuCode),
     J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageDuCode).
 
 % avec_appui_lexical(+PreuveDuNoyau, +PreuveJson, -PreuveJson) : la classe de la preuve (USAGES_SORTIE § 2)
@@ -559,14 +562,16 @@ classe_du_code_json(PJs, Classe) :-
     findall(C, ( member(PJ, PJs), get_dict(verificateur, PJ, "accepte"), get_dict(appui_lexical, PJ, S), atom_string(C, S) ), Cs),
     classe_d_un_code(Cs, Classe).
 
-% usage_d_un_code(+Statut, +Exploitable, +Complet, +ClasseDuCode, -Usage) : les règles de USAGES_SORTIE § 3, dans l'ordre ; la première
-% qui vaut donne l'usage. Total : un statut qui n'est dans aucune liste de la spécification est un domain_error.
-usage_d_un_code(St, Exploitable, Complet, Classe, Usage) :-
-    usage_d_un_code(St, Exploitable, Complet, Classe, false, Usage).
-
-% usage_d_un_code/6 : SansAppuiLexical vaut true quand aucune preuve acceptée du code n'a d'appui lexical : la raison d'un usage
-% appui_lexical_direct le dit alors en clair (USAGES_SORTIE § 2, amendement du 14/12) ; le manifeste du lot compte ces codes
-usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, _{classe: Cl, appui_lexical: Lex, raison: Raison, nature: "presentation"}) :-
+% usage_d_un_code(+Statut, +Exploitable, +Complet, +ClasseDuCode, +SansAppuiLexical, +StatutDeCompilation, -Usage) : les règles de
+% USAGES_SORTIE § 3, dans l'ordre ; la première qui vaut donne l'usage. Total : un statut, une classe d'appui lexical ou un statut de
+% compilation qui n'est dans aucune liste est un domain_error. StatutDeCompilation : le statut de compilation de la requête du code
+% (protocole:statuts_compilation/1), lu dans l'index par compilation/6 ; la règle 2 exige `compilee` (étape 0 de la V1, 24/12). Quand c'est
+% la seule condition de la règle 2 qui manque, la raison de la règle 3 le dit : « définition partielle » (compilation partielle) ou
+% « compilation non_prise_en_charge ». SansAppuiLexical vaut true quand aucune preuve acceptée du code n'a d'appui lexical : la raison d'un
+% usage appui_lexical_direct le dit alors en clair (USAGES_SORTIE § 2, amendement du 14/12), comme celle de la règle 3 d'un code rétrogradé
+% par la compilation. Le manifeste du lot ne compte que les codes appui_lexical_direct (usage_sans_appui_lexical/1).
+usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, CompSt,
+                _{classe: Cl, appui_lexical: Lex, raison: Raison, nature: "presentation"}) :-
     must_be(boolean, Exploitable), must_be(boolean, Complet), must_be(boolean, SansAppuiLexical),
     (   memberchk(Classe, [null, mot_egal_type, direct, inclusion]) -> true ; domain_error(classe_d_appui_lexical, Classe) ),
     (   Classe == null -> Lex = null ; atom_string(Classe, Lex) ),
@@ -575,17 +580,28 @@ usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, _{classe: Cl
     ->  true
     ;   domain_error(statut_des_usages, St)
     ),
+    (   atom(CompSt), statuts_compilation(CompSts), memberchk(CompSt, CompSts) -> true ; domain_error(statut_de_compilation, CompSt) ),
     (   Exploitable == true
     ->  Cl = "certifie", Raison = "règle 1 : le code est exploitable"
-    ;   memberchk(St, [etabli, conditionnel]), Complet == true, Classe == mot_egal_type
+    ;   conditions_de_la_regle_2_hors_compilation(St, Complet, Classe), CompSt == compilee
     ->  Cl = "appui_lexical_direct",
         (   SansAppuiLexical == true
         ->  raison_sans_appui_lexical(Mention),
-            format(string(Raison), "règle 2 : statut ~w, code complet, appui lexical mot_egal_type par défaut : ~s", [St, Mention])
-        ;   format(string(Raison), "règle 2 : statut ~w, code complet, appui lexical mot_egal_type", [St])
+            format(string(Raison), "règle 2 : statut ~w, code complet, définition compilée, appui lexical mot_egal_type par défaut : ~s",
+                   [St, Mention])
+        ;   format(string(Raison), "règle 2 : statut ~w, code complet, définition compilée, appui lexical mot_egal_type", [St])
         )
     ;   memberchk(St, [etabli, conditionnel, etablissable, candidat]), Classe \== null
-    ->  Cl = "exploratoire", format(string(Raison), "règle 3 : statut ~w, au moins une preuve acceptée", [St])
+    ->  Cl = "exploratoire",
+        (   conditions_de_la_regle_2_hors_compilation(St, Complet, Classe)
+        ->  cause_de_retrogradation(CompSt, Cause),
+            format(string(Retrogradation), "règle 3 : statut ~w, au moins une preuve acceptée ; pas appui_lexical_direct : ~s", [St, Cause]),
+            (   SansAppuiLexical == true
+            ->  raison_sans_appui_lexical(Mention), format(string(Raison), "~s ; ~s", [Retrogradation, Mention])
+            ;   Raison = Retrogradation
+            )
+        ;   format(string(Raison), "règle 3 : statut ~w, au moins une preuve acceptée", [St])
+        )
     ;   Cl = "hors_usage",
         (   memberchk(St, [etabli, conditionnel, etablissable, candidat])
         ->  format(string(Raison), "règle 4 : statut ~w, aucune preuve acceptée", [St])
@@ -593,8 +609,35 @@ usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, _{classe: Cl
         )
     ).
 
+% ce qui retire appui_lexical_direct à un code qui remplit les autres conditions de la règle 2
+cause_de_retrogradation(partielle, "définition partielle (compilation partielle)").
+cause_de_retrogradation(non_prise_en_charge, "compilation non_prise_en_charge").
+
+% les conditions de la règle 2 autres que la compilation
+conditions_de_la_regle_2_hors_compilation(St, Complet, Classe) :-
+    memberchk(St, [etabli, conditionnel]), Complet == true, Classe == mot_egal_type.
+
+% usage_d_un_code/5 et /6 : les anciennes interfaces, sans le statut de compilation. Elles rendent l'usage quand il n'en dépend pas ; quand
+% il en dépend (un code non exploitable qui remplit les autres conditions de la règle 2), elles lèvent une erreur : appeler
+% usage_d_un_code/7. Aucune valeur n'est supposée dans ce cas.
+usage_d_un_code(St, Exploitable, Complet, Classe, Usage) :-
+    usage_sans_statut_de_compilation(St, Exploitable, Complet, Classe, false, 5, Usage).
+usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, Usage) :-
+    usage_sans_statut_de_compilation(St, Exploitable, Complet, Classe, SansAppuiLexical, 6, Usage).
+
+% le seul usage qui dépend de la compilation est celui qui vaudrait appui_lexical_direct pour une requête compilée
+usage_sans_statut_de_compilation(St, Exploitable, Complet, Classe, SansAppuiLexical, Arite, Usage) :-
+    usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, compilee, SiCompilee),
+    (   SiCompilee.classe == "appui_lexical_direct"
+    ->  throw(error(domain_error(usage_sans_statut_de_compilation, St),
+                    context(sortie_noyau:usage_d_un_code/Arite,
+                            'la règle 2 demande le statut de compilation de la requête : appeler usage_d_un_code/7')))
+    ;   Usage = SiCompilee
+    ).
+
 % la mention de la raison quand aucune preuve acceptée n'a d'appui lexical ; usage_sans_appui_lexical/1 la reconnaît (le manifeste
-% du lot compte les codes qui la portent : l'usage est un schéma fermé, la raison est le seul endroit où la sortie le dit)
+% du lot compte les codes appui_lexical_direct qui la portent : l'usage est un schéma fermé, la raison est le seul endroit où la sortie le
+% dit. Un code rétrogradé par la compilation porte la mention sans être compté : le compteur reste défini sur appui_lexical_direct)
 raison_sans_appui_lexical("aucune preuve acceptée n'a d'appui lexical (preuve par clé, alias ou égalité)").
 usage_sans_appui_lexical(Usage) :-
     get_dict(classe, Usage, "appui_lexical_direct"), get_dict(raison, Usage, R),

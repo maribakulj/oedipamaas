@@ -3,7 +3,7 @@
   "conditionnel": 490,
   "non_certifie": 10
  },
- "codes_appui_lexical_direct_sans_appui_lexical": 5,
+ "codes_appui_lexical_direct_sans_appui_lexical": 4,
  "codes_omis_par_usage": {},
  "documents": 10,
  "entree": "tests/donnees_ci/textes/descriptions.jsonl",

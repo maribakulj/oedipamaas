@@ -311,8 +311,8 @@ nomme(Es, Ch) :- member(erreur(Ch, _), Es), !.
 
 :- begin_tests(f27_protocole).
 
-test(la_commande_ecrit_la_1_5_et_les_versions_anterieures_restent_connues) :-          % D0-b : la 1.5 s'ajoute
-    version_protocole(V), assertion(V == "1.5"), versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5"]).
+test(la_commande_ecrit_la_1_6_et_les_versions_anterieures_restent_connues) :-          % étape 0 de la V1 : la 1.6 s'ajoute
+    version_protocole(V), assertion(V == "1.6"), versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]).
 
 test(le_document_1_3_conforme_est_accepte) :- doc13(D), valide(D, Es), assertion(Es == []).
 
@@ -435,7 +435,7 @@ test(la_ligne_d_un_document_diagnostiquement_incomplet, [setup(famille_f_justifi
     Doc = _{id: "d1", options: _{}},
     oedipamaas:document_du_calcul(_, Vs, Doc, ok(Js, Ecartes, SS, Complet, "budget", "satisfaction", [], CD, ID), 30000, lecture,
                                   _{lecture: 1, compilation: 1, indexation: 1, raisonnement: 1, verification: 1}, true, L),
-    assertion(L.protocole == "1.5"), assertion(L.complet == true), assertion(L.interruption == null),
+    assertion(L.protocole == "1.6"), assertion(L.complet == true), assertion(L.interruption == null),
     assertion(L.complet_diagnostic == false), assertion(L.interruption_diagnostique.cause == "delai"),
     assertion(L.interruption_diagnostique.necessaires_interrompues == 2),
     assertion(L.ecartes == []), assertion(L.diagnostic.sans_suffisante == ["f27_s"]),

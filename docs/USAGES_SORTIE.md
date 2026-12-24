@@ -9,6 +9,12 @@ Version expérimentale, non qualifiée pour la production.
 La sortie du moteur range chaque code dans un **usage**. L'usage est un classement de présentation : il dit à quel
 emploi un code se prête, d'après sa forme. **Il n'est jamais un statut de vérité.**
 
+**Deux sorties** (étape 0 de la V1, 24/12). La **sortie certifiée** est l'ensemble des codes d'usage `certifie`
+(⇔ `exploitable`, règle 1 du § 3) ; elle s'obtient avec l'option existante `usages: ["certifie"]` (aucune option ni aucun
+champ nouveau). Les **propositions** sont tous les autres codes rendus (`appui_lexical_direct`, `exploratoire`,
+`hors_usage`) : accessibles, sans garantie. Toute mesure de précision de la V1 porte sur la sortie certifiée ; une mesure
+des propositions le dit. Au départ, la sortie certifiée est vide : c'est un résultat attendu.
+
 - Le statut du code (`satisfaction.statut`), ses preuves, ses hypothèses et son exploitabilité ne changent pas. L'usage
   se lit dans ces champs ; il ne les modifie pas.
 - Un code `appui_lexical_direct` reste conditionnel, avec toutes ses hypothèses. L'appui lexical direct est une propriété
@@ -69,7 +75,8 @@ emploi un code se prête, d'après sa forme. **Il n'est jamais un statut de vér
     d'un K en `attestees_seules` peut devoir sa force au masquage d'une information incertaine pertinente ; la vérification
     complémentaire est le calcul sur la vue `complet`. Un K sans mode déclaré (adaptateur historique) n'est pas concerné.
   Comme `certifie` ⇔ `exploitable`, un code `etabli` dans l'un de ces cas n'est jamais `certifie` ; il est classé selon
-  les règles suivantes du § 3 (`appui_lexical_direct` si sa preuve est de classe `mot_egal_type`, sinon `exploratoire`).
+  les règles suivantes du § 3 (`appui_lexical_direct` si sa preuve est de classe `mot_egal_type` et sa requête
+  `compilee`, sinon `exploratoire`).
 - La précision des usages n'est pas mesurée par cette spécification. La mesure de précision du codage libre
   (`precision_codage_libre/`, strates S1 = appui lexical direct et S2 = les autres) la donnera.
 
@@ -113,17 +120,27 @@ Remarques :
 Les règles s'appliquent dans l'ordre ; la première qui vaut donne l'usage.
 
 1. **`certifie`** : `exploitabilite.exploitable` est vrai.
-2. **`appui_lexical_direct`** : le statut est `etabli` ou `conditionnel`, le code est complet (`complet: true`) et sa classe est
-   `mot_egal_type`.
+2. **`appui_lexical_direct`** : le statut est `etabli` ou `conditionnel`, le code est complet (`complet: true`), sa classe est
+   `mot_egal_type` **et sa requête est compilée** (`compilation.statut == "compilee"` ; étape 0 de la V1, 24/12 : une
+   définition partielle ne certifie rien). La `raison` le dit (« définition compilée »).
 3. **`exploratoire`** : le statut est `etabli`, `conditionnel`, `etablissable` ou `candidat`, et le code a au moins une
-   preuve acceptée.
+   preuve acceptée. Un code dont la requête est `partielle` ou `non_prise_en_charge` est donc au mieux `exploratoire` ; quand
+   c'est la seule condition de la règle 2 qui lui manque, la `raison` le dit : « définition partielle (compilation
+   partielle) » ou « compilation non_prise_en_charge ». Si, de plus, aucune preuve acceptée de ce code n'a d'appui lexical,
+   la `raison` garde la mention « aucune preuve acceptée n'a d'appui lexical » (§ 2).
 4. **`hors_usage`** : tous les autres codes. C'est le cas de `rejete_par_le_verificateur`, `incomplet`,
    `suffisante_ecartee`, `contradictoire`, `non_certifie`, `suffisante_mal_formee`, et des codes sans preuve acceptée.
 
-L'application est totale. Un statut absent de ces listes lève une erreur (`domain_error`) : la liste des statuts du
-protocole est fermée.
+L'application est totale. Un statut absent de ces listes, ou un statut de compilation inconnu, lève une erreur
+(`domain_error`) : les listes des statuts du protocole sont fermées. Aucun statut, preuve, hypothèse ni exploitabilité ne
+change, et aucun code n'est retiré.
 
 ## 4. Le protocole 1.2
+
+**Version 1.6 (étape 0 de la V1, 24/12).** La commande écrit `"protocole": "1.6"`. La forme est celle de la 1.5, sans
+champ ajouté ni retiré ; seule une règle de cohérence du validateur change :
+`appui_lexical_direct` ⇒ `compilation.statut == "compilee"`. Le validateur accepte 1.0 à 1.5 avec leurs règles, inchangées :
+un document écrit avant reste valide sous sa version. L'entrée accepte `protocole` de « 1.0 » à « 1.6 ».
 
 C'est un ajout de champs : un lecteur 1.1 qui ignore les champs inconnus n'est pas cassé. Le validateur garde le schéma
 fermé : il accepte 1.0, 1.1 et 1.2, chacun avec sa forme.
@@ -146,9 +163,12 @@ fermé : il accepte 1.0, 1.1 et 1.2, chacun avec sa forme.
   champs sont toujours présents ; `codes_omis_par_usage` a une clé par classe non retenue dans au moins un document du
   lot (valeur possiblement 0) et vaut `{}` si aucun document n'a l'option ; `codes_appui_lexical_direct_sans_appui_lexical`
   compte, comme les statuts, les codes écrits seulement. Une ligne en erreur a `codes: null`.
+  **Ce compteur reste défini sur `appui_lexical_direct`** (étape 0 de la V1) : un code rétrogradé en `exploratoire` parce que
+  sa requête n'est pas compilée n'y entre pas, même si sa `raison` dit qu'aucune preuve acceptée n'a d'appui lexical.
 - Le validateur contrôle les règles de cohérence :
   - `certifie` ⇔ `exploitable` ;
   - `appui_lexical_direct` ⇒ statut `etabli` ou `conditionnel`, `complet`, classe `mot_egal_type` ;
+  - à partir de la 1.6, `appui_lexical_direct` ⇒ `compilation.statut == "compilee"` ;
   - la classe d'un code est la meilleure des classes de ses preuves acceptées ;
   - `omis` a exactement une entrée par classe non retenue, un entier positif ou nul ; aucun code écrit n'est d'une
     classe non retenue. Que la somme des `omis` soit le nombre de codes non écrits ne se décide pas d'après le seul

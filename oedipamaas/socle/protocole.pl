@@ -1,8 +1,11 @@
-/*  Le protocole JSON/JSONL, versions 1.0 à 1.5 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
+/*  Le protocole JSON/JSONL, versions 1.0 à 1.6 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
     document, et le validateur de schéma de la sortie. Le module ne dépend ni du lecteur ni du noyau : il ne lit que des dicts
     (json_read_dict).
 
-    Six versions. La 1.5 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 ») ; la 1.2, la 1.1
+    Sept versions. La 1.6 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.6 (étape 0 de la V1,
+    24/12 ; docs/USAGES_SORTIE.md, § 4) a la forme de la 1.5, sans champ ajouté, et change une règle de cohérence : un code
+    `appui_lexical_direct` a `compilation.statut` « compilee ». Les documents des versions précédentes restent contrôlés selon leur
+    version, sans cette règle. La 1.5, la 1.2, la 1.1
     et la 1.0 (raisonneur « noyau-0.3 », ou « historique-t1t2 ») restent valides, contrôlées selon leur version, inchangées : un
     document dit sa version par `protocole`, et il est contrôlé selon elle. Ce que la 1.3 ajoute (F-27 : le découplage de la condition
     nécessaire et de la complétude décisionnelle ; version mineure : des champs ajoutés, schéma toujours fermé, et le SENS de `complet`
@@ -41,7 +44,7 @@
         Les six codes d'entrée (liste fermée) : ligne_illisible, protocole_inconnu, id_manquant, id_invalide, texte_absent,
         champ_invalide. Une langue, un genre ou une option invalide est champ_invalide, de champ « langue », « genre » ou
         « options.CLE » ; un id vide est id_invalide. Les champs inconnus de l'entrée sont ignorés (semver : un champ ajouté
-        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 » à « 1.5 » (une entrée 1.0 à 1.4 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
+        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 » à « 1.6 » (une entrée 1.0 à 1.5 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
         est champ_invalide (options.usages).
 
     valider_sortie(+Dict, -Erreurs)
@@ -86,8 +89,8 @@
 :- use_module(library(apply)).
 
 % la version que la commande écrit ; la 1.0 (noyau-0.3), la 1.1 et la 1.2 restent valides pour le validateur
-version_protocole("1.5").
-versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5"]).
+version_protocole("1.6").
+versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]).
 
 % les usages de la sortie (protocole 1.2, USAGES_SORTIE § 4), dans l'ordre de présentation ; les classes d'un appui lexical, de la meilleure
 % à la pire
@@ -115,6 +118,7 @@ raisonneurs_de("1.2", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.3", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.4", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.5", ["noyau-0.4", "historique-t1t2"]).
+raisonneurs_de("1.6", ["noyau-0.4", "historique-t1t2"]).
 % les raisons que le noyau fournit, dans l'ordre où la sortie les donne ; celles que T1/T2 donnait et que le noyau ne
 % fournit pas
 raisons_fournies([sans_suffisante, appui_manquant, hypothese_requise, contradiction, non_certifiable, refutation_locale,
@@ -150,7 +154,7 @@ lire_entree(D, R, GenreDefaut) :-
 
 entree_(D, GenreDefaut, R) :-
     (   get_dict(protocole, D, P), P \== null, \+ ( versions_protocole(Vp), memberchk(P, Vp) )
-    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\" ou \"1.5\")")
+    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\" ou \"1.6\")")
     ;   \+ ( get_dict(id, D, Id0), Id0 \== null )
     ->  R = erreur(id_manquant, id, "id absent ou nul")
     ;   get_dict(id, D, Id), \+ id_valide(Id)
@@ -322,20 +326,22 @@ absence_d_historique(D, E) :-
     get_dict(erreur, D, null), get_dict(raisonneur, D, "historique-t1t2"),
     err(historique, "champ obligatoire absent (raisonneur historique)", E).
 
-c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\" ou \"1.5\" attendue", E).
+c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\" ou \"1.6\" attendue", E).
 
 % la version du protocole d'un document (ou du manifeste) ; « 1.0 » si elle est absente ou illisible (l'erreur est donnée ailleurs)
 version_du(D, V) :- ( is_dict(D), get_dict(protocole, D, V0), string(V0), versions_protocole(Vs), memberchk(V0, Vs) -> V = V0 ; V = "1.0" ).
 % les ajouts de la 1.1 valent aussi pour la 1.2 et la 1.3 (version mineure) ; ceux de la 1.2 (les usages) valent aussi pour la 1.3
-depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5"]).
-depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5"]).
+depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]).
+depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5", "1.6"]).
 % ceux de la 1.3 (la complétude décisionnelle et diagnostique : F-27) valent aussi pour la 1.4
-depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5"]).
-% ceux de la 1.4 (le titre comme déclaration : F-37) valent aussi pour la 1.5
-depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5"]).
-% ceux de la 1.5 (le genre et le mode strict de la lecture, la liste M du récit rapporté : D0-b, D-r) ne valent que pour elle
-depuis_1_5(D) :- version_du(D, "1.5").
-% un document ou un manifeste du noyau (noyau-0.4) en 1.5
+depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5", "1.6"]).
+% ceux de la 1.4 (le titre comme déclaration : F-37) valent aussi pour la 1.5 et la 1.6
+depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5", "1.6"]).
+% ceux de la 1.5 (le genre et le mode strict de la lecture, la liste M du récit rapporté : D0-b, D-r) valent aussi pour la 1.6
+depuis_1_5(D) :- version_du(D, V), memberchk(V, ["1.5", "1.6"]).
+% celui de la 1.6 (étape 0 de la V1 : la règle de cohérence sur appui_lexical_direct) ne vaut que pour elle
+depuis_1_6(D) :- version_du(D, "1.6").
+% un document ou un manifeste du noyau (noyau-0.4) en 1.5 et suivantes
 noyau_1_5(D) :- depuis_1_5(D), is_dict(D), get_dict(raisonneur, D, "noyau-0.4").
 % le raisonneur : celui de la version du protocole (noyau-0.3 en 1.0, noyau-0.4 en 1.1 ; la baseline va avec les deux)
 c_raisonneur(D, Ch, X, E) :-
@@ -882,7 +888,7 @@ coherence_code(D, Ch, C, E) :-
     ;   coherence_raisons(Ch, C, S, E)
     ;   depuis_1_1(D), coherence_connaissances(Ch, C, E)
     ;   depuis_1_1(D), coherence_k_d_essai(D, Ch, C, E)
-    ;   depuis_1_2(D), coherence_usage(Ch, C, S, E)
+    ;   depuis_1_2(D), coherence_usage(D, Ch, C, S, E)
     ;   depuis_1_3(D), coherence_necessaire(Ch, C, E)
     ).
 
@@ -908,8 +914,9 @@ coherence_necessaire(Ch, C, E) :-
     err(P, "la raison budget_interrompu ne vient que de l'interruption décisionnelle : un code complet ne la porte pas (1.3)", E).
 
 % 1.2 (USAGES_SORTIE § 4) : certifie <=> exploitable ; appui_lexical_direct => statut etabli ou conditionnel, complet, classe mot_egal_type ; la
-% classe lexicale d'un code est la meilleure de ses preuves acceptées (null sans preuve acceptée)
-coherence_usage(Ch, C, S, E) :-
+% classe lexicale d'un code est la meilleure de ses preuves acceptées (null sans preuve acceptée). 1.6 : appui_lexical_direct => compilation
+% « compilee » (étape 0 de la V1) ; un statut de compilation absent est signalé par le schéma, pas une seconde fois ici
+coherence_usage(D, Ch, C, S, E) :-
     noeud(C, usage, U), is_dict(U), noeud(U, classe, Cl), string(Cl), noeud(U, appui_lexical, Lex),
     (   noeud(C, exploitabilite, X), noeud(X, exploitable, Ex), memberchk(Ex, [true, false]),
         (   Cl == "certifie", Ex \== true
@@ -922,6 +929,8 @@ coherence_usage(Ch, C, S, E) :-
         (   \+ memberchk(S, [etabli, conditionnel]) -> Motif = "un code appui_lexical_direct est établi ou conditionnel"
         ;   noeud(C, complet, B), B \== true -> Motif = "un code appui_lexical_direct est complet"
         ;   Lex \== "mot_egal_type" -> Motif = "un code appui_lexical_direct a l'appui lexical mot_egal_type"
+        ;   depuis_1_6(D), compilation_du(C, Cs), Cs \== compilee, Cs \== inconnue
+        ->  Motif = "un code appui_lexical_direct a une compilation « compilee » (1.6)"
         ),
         sous(Ch, 'usage/classe', P), err(P, Motif, E)
     ;   preuves_du(C, Ps), findall(L, ( member(Pr, Ps), noeud(Pr, verificateur, "accepte"), noeud(Pr, appui_lexical, L), string(L) ), Ls),
