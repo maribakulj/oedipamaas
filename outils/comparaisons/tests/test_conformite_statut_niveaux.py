@@ -18,9 +18,12 @@ pi égaux ; « indicatif » sinon) ; `niveau_A` et `niveau_B` émis d'après la 
 Sous une déclaration de vue V (§ 7.3 ; revue de la PR 105, R6, option (a)) : TOUT code du pool (toutes familles, y
 compris hors des familles demandées, toutes langues, indécidables compris) appartient à V (système de V dans ses rangs
 de l'univers choisi, rang <= seuil ; O-c : `o_c` vrai et O présent), sinon `Erreur` « code hors de la vue déclarée » ;
-pi différents parmi les codes tirés d'une cellule (famille N3 × langue, indécidables compris : le tirage précède le
-jugement), pour toute famille du pool, sortie ou non : `Erreur` ; d'une famille ou d'une langue à l'autre, des pi
-différents sont admis. Un pool qui mêle des codes hors de V n'est donc pas déclarable V. L'option de la ligne de commande
+pi différents parmi les codes tirés d'une cellule (indécidables compris : le tirage précède le jugement) : `Erreur`
+« contredit ». Les cellules contrôlées sont la réunion (revue de la PR 106, B1) : (1) de chaque famille DEMANDÉE en
+sortie (préfixe, à tout niveau : 2, 25, 31, 25F ; sans demande, les familles N3 du pool) × langue, et (2) de chaque
+famille N3 du pool × langue, sortie ou non ; un code sans famille N3 est contrôlé par (1) dès qu'une famille demandée le
+contient. D'une langue à l'autre, et entre familles qu'aucune famille demandée ne réunit, des pi différents sont admis.
+Un pool qui mêle des codes hors de V n'est donc pas déclarable V. L'option de la ligne de commande
 donnée deux fois est refusée (R5).
 
 Propriétés générales : graine fixe 20261223 ; la variable d'environnement `CONFORMITE_GRAINE` ajoute une graine,
@@ -75,7 +78,7 @@ def calculer(codes, familles=("25F",), seuils=None, plan=OMIS, univers="u_tout")
     textes, pool, jugements = entrees(codes)
     options = {} if plan is OMIS else {"plan_probabilites_egales": plan}
     return estimation_pool.intervalles(estimation_pool.joindre(pool, jugements), textes, univers=univers,
-                                       familles=list(familles), seuils=seuils, repliques=2, graine=GRAINE_FIXE,
+                                       familles=None if familles is None else list(familles), seuils=seuils, repliques=2, graine=GRAINE_FIXE,
                                        **options)
 
 
@@ -356,7 +359,7 @@ def test_methode_inscrit_la_declaration(plan, inscrit):
     assert methode["plan_probabilites_egales"] == inscrit
 
 
-def lancer(dossier, codes, *options):
+def lancer(dossier, codes, *options, familles=("25F",)):
     textes, pool, jugements = entrees(codes)
     (dossier / "pool.jsonl").write_text("".join(json.dumps(o) + "\n" for o in pool), encoding="utf-8")
     (dossier / "rapport_pool.json").write_text(json.dumps({"textes_retenus": textes, "ensemble_commun": {"fr": len(textes)}}),
@@ -366,8 +369,8 @@ def lancer(dossier, codes, *options):
         for i, (r, s) in jugements.items()), encoding="utf-8")
     sortie = dossier / "res.json"
     fin = subprocess.run([sys.executable, estimation_pool.__file__, "--dossier", str(dossier), "--jugements",
-                          str(dossier / "j.jsonl"), "--sortie", str(sortie), "--famille", "25F", "--repliques", "2",
-                          *options], capture_output=True, text=True)
+                          str(dossier / "j.jsonl"), "--sortie", str(sortie),
+                          *[a for f in familles for a in ("--famille", f)], "--repliques", "2", *options], capture_output=True, text=True)
     return fin, sortie
 
 
@@ -872,3 +875,192 @@ def test_statut_et_niveaux_conformes_sur_pools_tires(graine):
     assert min(par_vue.values()) > 20, par_vue
     assert min(n.values()) > 0 and n["hors"] > 20 and n["contredit"] > 20, n
     assert qualifies.get("decisionnel", 0) > 0 and qualifies.get("indicatif", 0) > 0, qualifies
+
+
+# ------------------------------------------------------------------ cas 7 : revue de la PR 106, B1 (familles demandées)
+# 200 codes d'une famille N3, justes, à pi = 1, et un code d'une autre famille N3 (ou sans famille N3) à pi = 1/200 :
+# (famille des 200, famille de l'autre code, famille demandée qui les réunit).
+B1 = [("25F", "25G", "25"), ("25F", "25G", "2"), ("31A", "31", "31"), ("31A", "31", "3"), ("25F", "25", "25")]
+IDS_B1 = ["famille_25", "famille_2", "sans_N3_famille_31", "sans_N3_famille_3", "sans_N3_famille_25"]
+
+
+def b1(grande, autre, pi=Fraction(1, 200), verdict=INDECIDABLE, langue="fr"):
+    return [code(i, famille=grande) for i in range(200)] + [code(200, verdict, pi, famille=autre, langue=langue)]
+
+
+@pytest.mark.parametrize("verdict", [INDECIDABLE, JUSTE, FAUX], ids=["indecidable", "juste", "fausse"])
+@pytest.mark.parametrize("grande, autre, demandee", B1, ids=IDS_B1)
+def test_b1_pi_inegaux_dans_une_famille_demandee_refuses(grande, autre, demandee, verdict):
+    """Négatif : la famille demandée réunit les deux pi ; la déclaration est refusée, quel que soit le verdict du code à
+    pi = 1/200."""
+    refuse(b1(grande, autre, verdict=verdict), familles=(demandee,))
+
+
+@pytest.mark.parametrize("grande, autre, demandee", B1, ids=IDS_B1)
+def test_b1_temoin_pi_egaux_decisionnel(grande, autre, demandee):
+    """Positif : les mêmes codes, tous à pi = 1."""
+    x = cellule(b1(grande, autre, pi=1), famille=demandee, familles=(demandee,), plan="L0")
+    assert statut(x) == DECISIONNEL
+    assert (x["couples"], x["indecidables"]) == (200, 1)
+    assert x["niveau_A"] is True and x["niveau_B"] is True
+
+
+def test_b1_chiffre_sans_declaration():
+    """Le contre-exemple de la revue : sans déclaration, la ligne (25, L0, fr) a tous ses pi décidés égaux, la borne
+    0,05^(1/200) = 0,985133 et le niveau A, indicatif. C'est cette ligne que la déclaration rendait « decisionnel »."""
+    x = cellule(b1("25F", "25G"), famille="25", familles=("25",))
+    assert statut(x) == NON_DECLARE
+    assert x["stricte"]["borne_inferieure_95"] == pytest.approx(0.985133, abs=1e-6)
+    assert x["niveau_A"] is True
+
+
+@pytest.mark.parametrize("grande, autre, demandees", [
+    ("25F", "25G", ("25F",)), ("31A", "31", ("31A",)), ("25F", "25G", None), ("31A", "31", None),
+    ("25F", "25G", ("25F", "25G")),
+], ids=["N3_demandee", "sans_N3_hors_demande", "defaut_deux_N3", "defaut_sans_N3", "deux_N3_demandees"])
+def test_b1_familles_qu_aucune_demande_ne_reunit_admises(grande, autre, demandees):
+    """Cas limite : les mêmes codes qu'en B1, mais aucune famille demandée ni famille N3 ne contient les deux pi."""
+    x = cellule(b1(grande, autre), famille=grande, familles=demandees, plan="L0")
+    assert statut(x) == DECISIONNEL
+
+
+@pytest.mark.parametrize("demandees", [("25F", "25"), ("25", "25F"), ("11H", "25")], ids=",".join)
+def test_b1_une_seule_famille_demandee_large_suffit(demandees):
+    """Cas limite : parmi plusieurs demandes, une seule réunit les deux pi ; l'ordre ne compte pas."""
+    refuse(b1("25F", "25G"), familles=demandees)
+
+
+def test_b1_pi_differents_d_une_langue_a_l_autre_admis():
+    """Cas limite : le code à pi = 1/200 est d'une autre langue : deux cellules (25, langue)."""
+    x = cellule(b1("25F", "25G", langue="en"), famille="25", familles=("25",), plan="L0")
+    assert statut(x) == DECISIONNEL
+
+
+@pytest.mark.parametrize("langue", ["fr", "en"])
+def test_b1_controle_de_chaque_langue(langue):
+    """La famille demandée est contrôlée dans chaque langue, pas seulement la première."""
+    codes = [code(i, famille="25F", langue=langue) for i in range(10)]
+    codes += [code(10, INDECIDABLE, Fraction(1, 2), famille="25G", langue=langue)]
+    codes += [code(i, famille="25F", langue="en" if langue == "fr" else "fr") for i in range(10)]
+    refuse(codes, familles=("25",))
+
+
+def test_famille_demandee_plus_etroite_que_N3_la_cellule_N3_reste_controlee():
+    """La réunion garde l'ensemble (2) : on demande « 25F1 », les pi diffèrent entre 25F1 et 25F2."""
+    codes = [code(i, famille="25F1") for i in range(10)]
+    refuse(codes + [code(10, INDECIDABLE, Fraction(1, 2), famille="25F2")], familles=("25F1",))
+    x = cellule(codes + [code(10, INDECIDABLE, famille="25F2")], famille="25F1", familles=("25F1",), plan="L0")
+    assert statut(x) == DECISIONNEL
+
+
+@pytest.mark.parametrize("grande, autre, demandee", [("25F", "25G", "25"), ("25F", "25G", "2"), ("31A", "31", "31")],
+                         ids=["famille_25", "famille_2", "sans_N3_famille_31"])
+def test_b1_ligne_de_commande(tmp_path, grande, autre, demandee):
+    """`--famille` plus large que N3 : erreur et aucune sortie ; témoin à pi égaux : décisionnel."""
+    plan = ("--plan-probabilites-egales", "L0")
+    (tmp_path / "non").mkdir()
+    fin, sortie = lancer(tmp_path / "non", b1(grande, autre), *plan, familles=(demandee,))
+    assert fin.returncode == 1, fin.stderr
+    assert fin.stderr.startswith("erreur : ") and "contredit" in fin.stderr, fin.stderr
+    assert not sortie.exists()
+    (tmp_path / "oui").mkdir()
+    fin, sortie = lancer(tmp_path / "oui", b1(grande, autre, pi=1), *plan, familles=(demandee,))
+    assert fin.returncode == 0, fin.stderr
+    res = json.loads(sortie.read_text(encoding="utf-8"))["intervalles"]
+    assert statut(indexer(res["lignes"])[(demandee, "L0", "fr", None)]) == DECISIONNEL
+
+
+# ------------------------------------------------------------------ propriété générale, familles demandées larges
+# Notations : « 25 » et « 31 » (suivis du rang du code) sont sans famille N3.
+NOTATIONS_LARGES = ("25F", "25G", "21A", "31A", "31", "25", "11H")
+DEMANDES_POSSIBLES = ("1", "2", "3", "25", "31", "25F", "25G", "31A", "11H")
+
+
+def n3_de(notation):
+    """§ 6.1 : deux chiffres et une lettre."""
+    return notation[:3] if re.match("[0-9]{2}[A-Z]", notation) else None
+
+
+def reunions_inegales(codes, notations, familles):
+    """Les cellules (famille, langue) de la famille `familles` dont les codes tirés ont des pi différents ; `familles` :
+    préfixes."""
+    return {(f, l) for f in familles for l in ("fr", "en")
+            if len({c["pi"] for c, n in zip(codes, notations) if c["langue"] == l and n.startswith(f)}) > 1}
+
+
+def tirer_pool_large(alea, seuil):
+    """Un pool tout entier dans L0 (ou L0@seuil). Probabilités : une par (premier chiffre, langue), une par (préfixe de
+    notation, langue), la même sauf un seul code, ou quelconques."""
+    probas = (1, Fraction(1, 2), Fraction(1, 200))
+    mode = alea.choice(("chiffre", "famille", "famille", "un_seul", "libre"))
+    familles = alea.sample(NOTATIONS_LARGES, alea.randint(1, 4))
+    part_indecidable = alea.choice((0.0, 0.2, 0.9))
+    fixes = {}
+    codes = []
+    for _ in range(alea.choice((2, 3, 6, 20, 80))):
+        famille, langue = alea.choice(familles), alea.choice(("fr", "fr", "en"))
+        verdict = INDECIDABLE if alea.random() < part_indecidable else alea.choice((JUSTE, JUSTE, JUSTE, FAUX))
+        if mode == "libre":
+            pi = alea.choice(probas)
+        elif mode == "un_seul":
+            pi = 1
+        else:
+            cle = (famille[0] if mode == "chiffre" else famille, langue)
+            pi = fixes.setdefault(cle, alea.choice(probas))
+        codes.append(code(alea.randrange(50), verdict, pi, famille, langue, rang=alea.randint(1, seuil or 3)))
+    if mode == "un_seul":
+        c = alea.choice(codes)
+        c["pi"], c["ecriture"] = Fraction(1, 7), "1/7"
+    return codes
+
+
+@pytest.mark.parametrize("graine", GRAINES)
+def test_familles_demandees_larges_conformes_sur_pools_tires(graine):
+    """La déclaration est refusée si et seulement si les pi diffèrent dans une cellule de la réunion (famille demandée ×
+    langue) et (famille N3 × langue). Sinon le statut suit la ligne, et toute ligne « decisionnel » a les mêmes pi sur
+    TOUS ses codes tirés, indécidables compris."""
+    alea = random.Random(graine)
+    n = dict.fromkeys(("par_la_demande_seule", "par_la_demande_seule_sans_N3", "par_N3_seule", "admis_pi_differents",
+                       "admis_sans_demande", "lignes_larges_decisionnelles", "lignes_decisionnelles"), 0)
+    for essai in range(600):
+        seuil = alea.choice((None, None, 2))
+        nom = "L0" if seuil is None else "L0@%d" % seuil
+        codes = tirer_pool_large(alea, seuil)
+        notations = [o["notation"] for o in entrees(codes)[1]]
+        demandees = (None if alea.random() < 0.15
+                     else tuple(alea.sample(DEMANDES_POSSIBLES, alea.randint(1, 3))))
+        du_pool = sorted({n3_de(x) for x in notations} - {None})
+        sorties = du_pool if demandees is None else list(demandees)
+        ici = "graine %d, essai %d, demandées %s, vue %s" % (graine, essai, demandees, nom)
+        options = {"familles": demandees, "seuils": [2]}
+        par_demande = reunions_inegales(codes, notations, sorties)
+        par_n3 = reunions_inegales(codes, notations, du_pool)
+        if par_demande or par_n3:
+            n["par_N3_seule"] += not par_demande
+            if not par_n3:
+                n["par_la_demande_seule"] += 1
+                n["par_la_demande_seule_sans_N3"] += any(
+                    len({c["pi"] for c, x in zip(codes, notations)
+                         if c["langue"] == l and x.startswith(f) and n3_de(x)}) <= 1 for f, l in par_demande)
+            with pytest.raises(estimation_pool.Erreur, match="contredit"):
+                mesurer(codes, plan=nom, **options)
+            continue
+        lignes = mesurer(codes, plan=nom, **options)
+        n["admis_pi_differents"] += len({c["pi"] for c in codes}) > 1
+        n["admis_sans_demande"] += demandees is None
+        assert {cle[0] for cle in lignes} == set(sorties), ici
+        for (famille, systeme, langue, s), x in lignes.items():
+            ou = "%s, %s" % (ici, (famille, systeme, langue, s))
+            tires = [c for c, y in zip(codes, notations)
+                     if y.startswith(famille) and langue in (c["langue"], "globale") and systeme in c["vues"]
+                     and (s is None or c["vues"][systeme] <= s)]
+            decides = [c for c in tires if c["verdict"] != INDECIDABLE]
+            egales = None if not decides else len({c["pi"] for c in decides}) == 1
+            voulu = (None if not decides or langue == "globale"
+                     else "decisionnel" if (systeme, s) == ("L0", seuil) and egales else "indicatif")
+            assert statut(x) == (egales, voulu), ou
+            if x["statut_niveaux"] == "decisionnel":
+                assert len({c["pi"] for c in tires}) == 1, ou
+                n["lignes_decisionnelles"] += 1
+                n["lignes_larges_decisionnelles"] += len(famille) < 3
+    assert min(n.values()) > 10, n

@@ -427,10 +427,11 @@ def _dans_la_vue(c, champ, systeme, seuil):
     return systeme in c[champ] and (seuil is None or c[champ][systeme] <= seuil)
 
 
-def _controler_plan_declare(couples, champ, declaree, vue):
+def _controler_plan_declare(couples, champ, declaree, vue, familles):
     """BANC § 7.3, conditions nécessaires (non suffisantes) d'un plan déclaré, sur le pool entier : l'échantillon de
     qualification est un seul tirage dans la vue, quelles que soient les familles demandées en sortie. Le tirage précède
-    le jugement : les indécidables comptent. `couples` : [(clé du texte, couple)]. Pas de repli : `Erreur`."""
+    le jugement : les indécidables comptent. `couples` : [(clé du texte, couple)] ; `familles` : les préfixes des lignes
+    de la sortie. Pas de repli : `Erreur`."""
     cellules = {}                                    # (famille N3 ou None, langue) -> codes tirés
     for _, c in couples:
         cellules.setdefault((famille_n3(c["notation"]), c["langue"]), []).append(c)
@@ -444,11 +445,19 @@ def _controler_plan_declare(couples, champ, declaree, vue):
                          "%d code(s) tiré(s) sur %d hors de la vue (la déclaration est réservée à un échantillon tiré "
                          "dans cette seule vue)" % (famille or "sans N3", vue, langue, hors, len(codes)))
     # BANC § 7.3 : « Une décision de qualification n'est donc prise que sur un échantillon à probabilités égales » ;
-    # « pour chaque famille N3 du pool et chaque langue, sortie ou non, les codes tirés ont la même probabilité ». Des
-    # pi différents d'une cellule à l'autre sont admis.
-    for (famille, langue), codes in ordonnees:
+    # « les codes tirés ont la même probabilité d'inclusion dans chaque famille demandée en sortie et chaque langue, et
+    # dans chaque famille N3 du pool et chaque langue, sortie ou non ». Des pi différents entre des cellules qu'aucune de
+    # ces deux familles de cellules ne réunit sont admis.
+    a_controler = [(cle, codes) for cle, codes in ordonnees if cle[0] is not None]     # famille N3 × langue, tout le pool
+    for famille in familles:                                                          # famille demandée × langue
+        par_langue = {}
+        for _, c in couples:
+            if c["notation"].startswith(famille):                 # y compris les codes sans famille N3
+                par_langue.setdefault(c["langue"], []).append(c)
+        a_controler.extend(((famille, langue), codes) for langue, codes in sorted(par_langue.items()))
+    for (famille, langue), codes in a_controler:
         distinctes = sorted({c["pi"] for c in codes})
-        if famille is not None and len(distinctes) > 1:
+        if len(distinctes) > 1:
             raise Erreur("plan à probabilités égales déclaré mais contredit : famille %s, vue %s, langue %s, "
                          "%d probabilités d'inclusion différentes (de %s à %s)"
                          % (famille, vue, langue, len(distinctes), distinctes[0], distinctes[-1]))
@@ -468,7 +477,8 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
     cette vue : sous elle, tout code du pool (toutes familles, y compris hors de `familles`, toutes langues,
     indécidables compris) doit appartenir à la vue (système présent dans les rangs de `univers`, rang <= seuil ; O-c :
     `o_c` vrai et O présent), sinon `Erreur` ; un pool qui réunit des tirages de plusieurs vues ne peut donc pas être
-    déclaré. Des pi différents dans une cellule famille N3 × langue du pool la contredisent aussi : `Erreur`."""
+    déclaré. Des pi différents la contredisent aussi (`Erreur`), dans une cellule famille demandée (celle des lignes,
+    quel que soit son niveau) × langue ou famille N3 × langue du pool."""
     champ = UNIVERS[univers]
     if familles is not None and not all(familles):
         raise Erreur("préfixe de famille vide")
@@ -500,7 +510,7 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
         return memo[cle]
 
     if declaree is not None:
-        _controler_plan_declare(couples, champ, declaree, plan_probabilites_egales)
+        _controler_plan_declare(couples, champ, declaree, plan_probabilites_egales, familles)
     lignes = []
     for famille in familles:
         de_la_famille = [(k, c) for k, c in couples if c["notation"].startswith(famille)]

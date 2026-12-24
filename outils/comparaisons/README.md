@@ -203,9 +203,12 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
     `--famille`, toutes langues, indécidables compris) doit appartenir à cette vue : son système figure dans les rangs du code (ceux de l'univers choisi) avec un rang ≤ seuil s'il y en a un ;
     pour `O-c`, `o_c` vrai et O présent. Sinon `Erreur` (« code hors de la vue déclarée »), sans repli. **Conséquence
     assumée** : un pool qui réunit des tirages de plusieurs vues ne peut pas être déclaré.
-  - **Cellule contrôlée** : famille N3 × langue, pour toutes les familles N3 du pool, qu'elles soient sorties ou non.
-    Des π différents entre les codes d'une cellule (indécidables compris) contredisent aussi la déclaration : `Erreur`,
-    sans repli. Des π différents d'une famille à l'autre ou d'une langue à l'autre sont admis.
+  - **Cellules contrôlées**, réunion de deux ensembles : (1) chaque famille demandée en sortie (`--famille`, quel que
+    soit son niveau : `25`, `2`, `31`, `25F`… ; sans l'option, les familles N3 du pool) × langue ; (2) chaque famille
+    N3 du pool × langue, qu'elle soit sortie ou non. Des π différents entre les codes d'une cellule (indécidables
+    compris) contredisent aussi la déclaration : `Erreur`, sans repli. Un code sans famille N3 est contrôlé par (1) dès
+    qu'une famille demandée le contient. Des π différents sont admis entre langues, et entre familles qu'aucune famille
+    demandée ne réunit.
   - **Option non répétable** : `--plan-probabilites-egales` donnée deux fois, même avec la même vue, est une erreur.
   - Seul un statut `"decisionnel"` permet une décision de qualification ; les niveaux sont émis tels quels dans les deux
     cas. Ces contrôles sont nécessaires, pas suffisants : la déclaration elle-même (vue tirée et un
