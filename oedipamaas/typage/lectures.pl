@@ -37,8 +37,10 @@
     énumérées. Pour chaque choix σ des emplacements partagés, chaque unité est résolue dans chacune de ses lectures ; un point
     partagé garde l'intersection, sur les unités, de l'union, sur leurs lectures, des valeurs possibles ; une valeur ainsi
     retirée d'un point partagé est retirée de toutes les unités de la famille (avec les prémisses de celle qui la retire), et
-    on recommence jusqu'au point fixe. Une valeur n'est retirée que si elle l'est dans chaque lecture jointe (sûr) ; la
-    composition est exacte quand aucun retrait ne se propage d'un point partagé à un autre.
+    on recommence jusqu'au point fixe. Retirer ⊥ d'un point partagé ne retire pas les concepts que ⊥ couvrait dans une sœur
+    (§ 4.8) : les concepts de la classe dans la famille (son univers), moins ceux qui lui sont retirés, sont écrits dans les
+    domaines des unités. La composition sur-approche ainsi la lecture jointe : une valeur n'est retirée que si elle l'est dans
+    chaque lecture jointe (sûr) ; elle est exacte quand aucun retrait ne se propage d'un point partagé à un autre.
 
     Une valeur v d'un point est possible dans une lecture si elle reste dans son domaine, ou si ⊥ y reste et que v n'est pas
     dans son inventaire (⊥ désigne un concept hors de l'inventaire, § 2, D2). L'exclusion d'une valeur cite les prémisses de
@@ -244,19 +246,22 @@ lectures_de_sigma(Lectures, Sigma, Choisies) :-
 
 % sigma(Sigma, [Id-[r(Doms, Exc, Fonds, Contras, Appuis, Clos, Points)]], Restrictions)
 resoudre_sigma(Disj, Classe, Unites, UnitesDe, Partagees, Sigma, sigma(Sigma, Res, Restr)) :-
+    empty_assoc(Vide),
     findall(Id-Ls, ( member(u(Id, Ls0, _, _, _), Unites), lectures_de_sigma(Ls0, Sigma, Ls) ), Choisies),
     findall(Id-Rs, ( member(Id-Ls, Choisies), unite(Unites, Id, U),
-                     maplist(resoudre_lecture(Disj, Classe, U, []), Ls, Rs) ), Res0),
-    propager(Disj, Classe, Unites, Choisies, UnitesDe, Partagees, Res0, [], Res, Restr).
+                     maplist(resoudre_lecture(Disj, Classe, U, [], Vide), Ls, Rs) ), Res0),
+    propager(Disj, Classe, Unites, Choisies, UnitesDe, Partagees, Res0, [], Vide, Res, Restr).
 
 unite(Unites, Id, U) :- member(U, Unites), U = u(Id0, _, _, _, _), Id0 == Id, !.
 
-propager(Disj, Classe, Unites, Choisies, UnitesDe, Partagees, Res0, Restr0, Res, Restr) :-
+% Univ0 : assoc C -> les concepts de la classe partagée vus dans la famille (croissant)
+propager(Disj, Classe, Unites, Choisies, UnitesDe, Partagees, Res0, Restr0, Univ0, Res, Restr) :-
     list_to_assoc(Res0, ResA),
+    foldl(univers_de_la_classe(ResA, UnitesDe), Partagees, Univ0, Univ),
     findall(rs(C, V, Cos, Keys),
             ( member(C, Partagees), get_assoc(C, UnitesDe, Ids),
               % l'univers : les concepts de la classe dans toutes les unités (⊥ d'une lecture couvre ceux des autres)
-              findall(X, ( member(Id, Ids), get_assoc(Id, ResA, Rs), univers(Rs, C, U0), member(X, U0) ), U1), sort(U1, U),
+              get_assoc(C, Univ, U),
               maplist({ResA, C, U}/[Id, Id-Poss]>>( get_assoc(Id, ResA, Rs), possibles_de_l_unite(Rs, C, U, Poss) ), Ids,
                       ParUnite),
               pairs_values(ParUnite, Sets), ord_union(Sets, Union),
@@ -264,25 +269,37 @@ propager(Disj, Classe, Unites, Choisies, UnitesDe, Partagees, Res0, Restr0, Res,
               premiere_sans(ParUnite, V, Id1),
               get_assoc(Id1, ResA, Rs1), retraits_de_l_unite(Rs1, C, V, Cos, Keys) ),
             Neufs),
-    (   Neufs == [] -> Res = Res0, Restr = Restr0
-    ;   append(Neufs, Restr0, Restr1),
-        findall(C, member(rs(C, _, _, _), Neufs), Cs0), sort(Cs0, Cs),
-        findall(Id-Rs,
+    append(Neufs, Restr0, Restr1),
+    % à résoudre de nouveau : les classes qui ont une restriction neuve, et celles privées de ⊥ dont l'univers a grandi
+    findall(C, ( member(rs(C, _, _, _), Neufs)
+               ; member(rs(C, bot, _, _), Restr0), get_assoc(C, Univ, U1), \+ get_assoc(C, Univ0, U1) ),
+            Cs0),
+    sort(Cs0, Cs),
+    (   Cs == [] -> Res = Res0, Restr = Restr0
+    ;   findall(Id-Rs,
                 ( member(Id-Rs0, Res0),
                   (   once(( member(C, Cs), get_assoc(C, UnitesDe, Is), memberchk(Id, Is) ))
                   ->  unite(Unites, Id, U), memberchk(Id-Ls, Choisies),
-                      maplist(resoudre_lecture(Disj, Classe, U, Restr1), Ls, Rs)
+                      maplist(resoudre_lecture(Disj, Classe, U, Restr1, Univ), Ls, Rs)
                   ;   Rs = Rs0 ) ),
                 Res1),
-        propager(Disj, Classe, Unites, Choisies, UnitesDe, Partagees, Res1, Restr1, Res, Restr)
+        propager(Disj, Classe, Unites, Choisies, UnitesDe, Partagees, Res1, Restr1, Univ, Res, Restr)
     ).
+
+univers_de_la_classe(ResA, UnitesDe, C, A0, A) :-
+    get_assoc(C, UnitesDe, Ids),
+    findall(X, ( member(Id, Ids), get_assoc(Id, ResA, Rs), univers(Rs, C, U0), member(X, U0) ), L0),
+    ( get_assoc(C, A0, Avant) -> true ; Avant = [] ),
+    sort(L0, L), ord_union(Avant, L, U),
+    put_assoc(C, A0, U, A).
 
 premiere_sans(ParUnite, V, Id) :- member(Id-Set, ParUnite), \+ ord_memberchk(V, Set), !.
 
 % une lecture résolue : r(Reps, Doms, Exc, Fonds, Contradictions, Appuis, Points)
 %   Reps assoc Classe -> le plus petit point de la classe dans la lecture (les points identiques ont le même domaine) ;
 %   Doms assoc P -> d(Valeurs, Inventaire, Restant) ; Exc assoc (P-V) -> [Contrainte-Cles] ; Fonds : [Cle-Fondement]
-resoudre_lecture(Disj, Classe, u(_, _, Ids, Compatibles, Citeur), Restr, lecture(_, Points, Retenues, _),
+% Univ : les univers des classes partagées : ⊥ retiré à une classe, les concepts qu'elle garde sont écrits
+resoudre_lecture(Disj, Classe, u(_, _, Ids, Compatibles, Citeur), Restr, Univ, lecture(_, Points, Retenues, _),
                  r(Reps, Doms, Exc, Fonds, Contras, Apps, Points)) :-
     probleme_de_la_lecture(Citeur, Ids, Compatibles, Points, Retenues, Vars, IdsL, Cons),
     findall(restriction(P, V, Co, Prems),
@@ -290,7 +307,12 @@ resoudre_lecture(Disj, Classe, u(_, _, Ids, Compatibles, Citeur), Restr, lecture
               contrainte_commune(Cos, Co), Keys = Prems ),
             Restrictions0),
     un_point_par_classe(Restrictions0, Classe, Restrictions),
-    typage_contraintes:resoudre(typage_lectures:probleme(typage_lectures, [], Vars, IdsL, Cons, Disj, Restrictions),
+    findall(ecrits(P, Gardes),
+            ( member(pt(P, _, _, _, _), Points), get_assoc(P, Classe, C), memberchk(rs(C, bot, _, _), Restr),
+              concepts_gardes(Restr, Univ, C, Gardes) ),
+            Ecrits),
+    append(Restrictions, Ecrits, Hors),
+    typage_contraintes:resoudre(typage_lectures:probleme(typage_lectures, [], Vars, IdsL, Cons, Disj, Hors),
                                 resultat(Ds, Es, _, Contras, Prems, Apps)),
     findall(P-d(Vs, Inv, Rest),
             ( member(domaine(P, DI, Inv, Rest, _), Ds), exclude(==(bot), DI, Vs) ), Dl),
@@ -303,6 +325,12 @@ resoudre_lecture(Disj, Classe, u(_, _, Ids, Compatibles, Citeur), Restr, lecture
     findall(K-F, member(K-F, Prems), F2),
     findall(K-F, ( member(restriction(_, _, _, Prs), Restrictions), member(K-F, Prs) ), F3),
     append([F1, F2, F3], F0), sort(F0, Fonds).
+
+% l'univers de la classe moins les concepts que la famille lui retire
+concepts_gardes(Restr, Univ, C, Gardes) :-
+    get_assoc(C, Univ, U),
+    findall(V, member(rs(C, V, _, _), Restr), Vs0), sort(Vs0, Vs),
+    ord_subtract(U, Vs, Gardes).
 
 % une restriction par classe et par valeur suffit (sur le plus petit point de la classe dans la lecture)
 un_point_par_classe(Rs0, Classe, Rs) :-
@@ -356,7 +384,7 @@ retraits_de_l_unite(Rs, C, V, Cos, Keys) :-
     ( same_length(Keys, Keys0) -> true ; domain_error(un_fondement_par_premisse, Keys0) ).
 
 % dans une lecture : la valeur est dans l'inventaire (ou ⊥) : ses retraits ; sinon : les faits de l'inventaire et, s'il est
-% ouvert, le retrait de ⊥ ; la valeur ne doit pas y être possible
+% ouvert, le retrait de ⊥ et, pour une valeur écrite à la place de ⊥, son propre retrait ; la valeur ne doit pas y être possible
 retrait_de_la_lecture(R, C, V, Cos, Cles, PrInv) :-
     R = r(_, _, Exc, _, _, _, Points),
     point_de_classe(R, C, P, d(Vs, Inv, Rest)),
@@ -366,8 +394,9 @@ retrait_de_la_lecture(R, C, V, Cos, Cles, PrInv) :-
         ( Cos \== [] -> true ; domain_error(valeur_retiree_dans_chaque_lecture, P-V) )
     ;   memberchk(pt(P, _, _, inventaire(_, _, Prs), _), Points), pairs_keys(Prs, PrInv),
         (   Inv == ouvert
-        ->  ( ord_memberchk(bot, Rest) -> domain_error(valeur_retiree_dans_chaque_lecture, P-V) ; true ),
-            exclusions_du_point(Exc, P, bot, Cos, Cles)
+        ->  ( ( ord_memberchk(bot, Rest) ; ord_memberchk(V, Rest) ) -> domain_error(valeur_retiree_dans_chaque_lecture, P-V) ; true ),
+            exclusions_du_point(Exc, P, bot, Cos1, Cles1), exclusions_du_point(Exc, P, V, Cos2, Cles2),
+            ord_union(Cos1, Cos2, Cos), ord_union(Cles1, Cles2, Cles)
         ;   Cos = [], Cles = []
         )
     ).

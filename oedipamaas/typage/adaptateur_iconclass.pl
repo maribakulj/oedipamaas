@@ -901,10 +901,16 @@ mode_k(sans, typage_k_sans_casse).
 casses(Textes, Gs) :-
     findall(G, ( member(T, Textes), ( G = T ; downcase_atom(T, G) ) ), Gs0), sort(Gs0, Gs).
 
-% les mots d'un jeton
+% les mots d'un jeton : la forme, le lemme et le mot retenu, aux deux casses ; en anglais, les formes de base WordNet de la forme ;
+% en français, le singulier régulier de la forme (§ 4.8)
 mots_du_jeton(L, F, Lm, W, Mots) :-
     casses([F, Lm, W], Cs),
-    ( L == en -> formes_de_base(F, Bs), ord_union(Cs, Bs, Mots) ; Mots = Cs ).
+    (   L == en
+    ->  formes_de_base(F, Bs)
+    ;   casses([F], Fs),
+        findall(S, ( member(G, Fs), singulier_regulier(G, S) ), Bs0), sort(Bs0, Bs)
+    ),
+    ord_union(Cs, Bs, Mots).
 
 mots_de_j(L, j(_, F, Lm, W, _, _, _), Mots) :- mots_du_jeton(L, F, Lm, W, Mots).
 

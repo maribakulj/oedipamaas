@@ -20,6 +20,10 @@
           Restrictions     [restriction(P, V, Contrainte, Premisses)] : V, retiré à P hors de ce problème (les autres
                            notations d'une famille, § 4.8), est retiré d'emblée ; les retraits qui en dépendent citent
                            Premisses
+                           [ecrits(P, Valeurs)] : les concepts que ⊥ de P désignait hors de son inventaire et que la famille lui
+                           laisse : écrits dans les domaines ouverts de sa composante d'identité (retirer ⊥ à un point
+                           partagé ne retire pas ces concepts, § 4.8). Une valeur écrite puis retirée figure dans les
+                           exclusions, avec ses prémisses
           Identifications  [meme(P1, P2, Premisses)] : P1 et P2 sont le même point (une seule variable) ; Premisses justifient P1
           Contraintes      [identite(P, Q, Premisses), compatible(Y, [X|...], Premisses)]
                            identite : les deux points contribuent le même concept ; (s, bot_Q) admis si s n'est pas dans V_K(Q),
@@ -87,17 +91,31 @@ resoudre(M:probleme(K, Clotures, Variables0, Ids0, Contraintes0, Disj0, Restrict
     forall(( member(C, Contraintes), point_de(C, P) ), ( memberchk(P, Points) -> true ; existence_error(point, P) )),
     forall(( member(meme(P1, P2, _), Ids), member(P, [P1, P2]) ), ( memberchk(P, Points) -> true ; existence_error(point, P) )),
     infos_des_points(Variables, K, Clotures, Infos),
+    partition([T]>>( T = ecrits(_, _) ), Restrictions, Ecrits0, Retirees),
     classes(Points, Ids, Classe),
     verifier_fusions(Points, Classe, Infos),
     fusions_premisses(Ids, Fus),
     ctx_classes(Points, Classe, Infos, Membres, CInfos),
     normaliser_contraintes(Contraintes, Classe, Ks),
-    domaines_materialises(CInfos, Ks, Dom0),
+    valeurs_ecrites(Ecrits0, Classe, CInfos, Ecrites),
+    domaines_materialises(CInfos, Ks, Ecrites, Dom0),
     composantes(CInfos, Ks, Comps),
-    restreindre(Restrictions, Classe, Comps, Dom0, DomR, Retraits0),
+    restreindre(Retirees, Classe, Comps, Dom0, DomR, Retraits0),
     Ctx = ctx(K, Disj, Membres, CInfos, Fus, Dom0, DomR, Retraits0),
     maplist(resoudre_composante(Ctx), Comps, Rs),
-    assembler(Rs, Ctx, Points, Classe, Resultat).
+    assembler(Rs, Ctx, Ecrites, Points, Classe, Resultat).
+
+% Ecrites : assoc C -> [V] : les valeurs écrites des classes d'inventaire ouvert (une classe close n'a pas de ⊥)
+valeurs_ecrites(Ecrits, Classe, CInfos, Ecrites) :-
+    findall(C-V,
+            ( member(ecrits(P, Vs), Ecrits),
+              ( get_assoc(P, Classe, C) -> true ; existence_error(point, P) ),
+              get_assoc(C, CInfos, inv(_, _, _, _, ouvert)),
+              must_be(list(integer), Vs), member(V, Vs) ),
+            L0),
+    sort(L0, L), group_pairs_by_key(L, G), list_to_assoc(G, Ecrites).
+
+ecrites_de(Ecrites, C, Vs) :- ( get_assoc(C, Ecrites, Vs) -> true ; Vs = [] ).
 
 points_uniques(Variables, Points) :-
     findall(P, member(var(P, _, _, _), Variables), Ps), msort(Ps, Ps1), sort(Ps1, Points),
@@ -187,13 +205,14 @@ cle_contrainte(compatible(Y, Xs, _), Classe, co(CY, CXs)) :-
 variables_de(id(A, B), [A, B]).
 variables_de(co(Y, Xs), [Y|Xs]).
 
-% le domaine matérialisé : V_K, et pour un inventaire ouvert les concepts des partenaires d'identité (les instances connues de
-% bot) puis bot
-domaines_materialises(CInfos, Ks, Dom0) :-
+% le domaine matérialisé : V_K, et pour un inventaire ouvert les concepts des partenaires d'identité et les valeurs écrites de
+% la composante (les instances connues de bot) puis bot
+domaines_materialises(CInfos, Ks, Ecrites, Dom0) :-
     assoc_to_keys(CInfos, Cs),
     findall(A-B, member(k(id(A, B), _), Ks), Aretes),
     union_classes(Cs, Aretes, Rep),
-    findall(R-Vs, ( member(C, Cs), get_assoc(C, Rep, R), get_assoc(C, CInfos, inv(_, _, _, Vs, _)) ), RVs0),
+    findall(R-Vs, ( member(C, Cs), get_assoc(C, Rep, R),
+                    ( get_assoc(C, CInfos, inv(_, _, _, Vs, _)) ; get_assoc(C, Ecrites, Vs) ) ), RVs0),
     keysort(RVs0, RVs), group_pairs_by_key(RVs, GV),
     maplist([R-Ls, R-U]>>( append(Ls, L1), sort(L1, U) ), GV, GU), list_to_assoc(GU, W),
     maplist({CInfos, Rep, W}/[C, C-D]>>(
@@ -376,11 +395,12 @@ vider_composante(Ctx, R, Vars, Ks, D0, Re0, D, Re) :-
 
 % --- l'assemblage ----------------------------------------------------------------------------------------------------------
 
-assembler(Rs, Ctx, Points, Classe, resultat(Domaines, Exclusions, Temoins, Contradictions, Premisses, Appuis)) :-
+assembler(Rs, Ctx, Ecrites, Points, Classe, resultat(Domaines, Exclusions, Temoins, Contradictions, Premisses, Appuis)) :-
     Ctx = ctx(_, _, Membres, CInfos, Fus, _, _, _),
     findall(e(P, V, Co, Pr, Ap),
             ( member(rc(_, _, _, _, Re, _, _), Rs), assoc_to_list(Re, L), member((C-V)-r(Desc, Prem, Appui), L),
-              get_assoc(C, Membres, Ms), member(P, Ms), dans_le_domaine_initial(CInfos, C, V),
+              get_assoc(C, Membres, Ms), member(P, Ms),
+              ( dans_le_domaine_initial(CInfos, C, V) -> true ; ecrites_de(Ecrites, C, Es), ord_memberchk(V, Es) ),
               justification(Desc, Prem, Co, Pr0), fus(Fus, P, FP), append(FP, Pr0, Pr1), sort(Pr1, Pr),
               ( memberchk(Co-N, Appui) -> Ap = N ; Ap = 0 ) ),
             Es0),
