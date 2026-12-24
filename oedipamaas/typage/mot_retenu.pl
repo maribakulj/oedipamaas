@@ -1,0 +1,60 @@
+/*  Le mot retenu d'un point (docs/ETAPE2_SENS_LIBELLES.md, § 4.7, arbitrages après la contre-vérification) : la forme ou le
+    lemme de chacun de ses jetons et, pour l'anglais, les formes de base de WordNet. Module générique.
+
+    La morphologie de WordNet (morphy(7)), par catégorie (n, v, a, r) : la liste d'exceptions d'abord (wordnet:exc/3, la
+    transcription des listes .exc de dict) ; pour un mot qui n'y est pas dans la catégorie, les règles de détachement. Une forme
+    de base n'est rendue que si c'est un lemme de WordNet dans la catégorie (morphologie:forme_connue/2, les lemmes en minuscules).
+    L'exception exclut les règles (« bases » nom : « basis », donc ni « base » ni « bas ») : le choix le plus prudent.
+
+    Suppose chargés WordNet et l'index de socle/morphologie.pl (oedipamaas:charger_morphologie) ; sinon l'appel échoue
+    explicitement (procédure inconnue).
+
+    formes_de_base(+Forme, -Bases)        les formes de base WordNet de la forme, triées, toutes catégories
+    mot_admis(+Langue, +Jetons, +Mot)     Jetons = [Forme-Lemme] ; Mot s'écrit par la suite d'une variante de chaque jeton
+                                          (forme, lemme ou, en anglais, forme de base), à la casse, aux espaces et aux traits
+                                          d'union près. Déterministe.  */
+:- module(typage_mot_retenu, [ formes_de_base/2, mot_admis/3 ]).
+:- encoding(utf8).
+:- use_module(library(lists)).
+:- use_module(library(error)).
+
+detachement(n, s, '').    detachement(n, ses, s).  detachement(n, xes, x).  detachement(n, zes, z).
+detachement(n, ches, ch). detachement(n, shes, sh). detachement(n, men, man). detachement(n, ies, y).
+detachement(v, s, '').    detachement(v, ies, y).  detachement(v, es, e).   detachement(v, es, '').
+detachement(v, ed, e).    detachement(v, ed, '').  detachement(v, ing, e).  detachement(v, ing, '').
+detachement(a, er, '').   detachement(a, est, ''). detachement(a, er, e).   detachement(a, est, e).
+
+formes_de_base(Forme, Bases) :-
+    must_be(atom, Forme),
+    downcase_atom(Forme, Mot),
+    findall(B, ( member(Cat, [n, v, a, r]), forme_de_base(Cat, Mot, B) ), Bs),
+    sort(Bs, Bases).
+
+forme_de_base(Cat, Mot, Base) :-
+    (   wordnet:exc(Cat, Mot, _)
+    ->  wordnet:exc(Cat, Mot, Base)
+    ;   detachement(Cat, Fin, Remplacement),
+        atom_concat(Racine, Fin, Mot), Racine \== '',
+        atom_concat(Racine, Remplacement, Base)
+    ),
+    morphologie:forme_connue(Base, Cat).
+
+mot_admis(Langue, Jetons, Mot) :-
+    must_be(oneof([en, fr]), Langue), must_be(list, Jetons), must_be(atom, Mot),
+    ecriture(Mot, E),
+    ecrit_par(Jetons, Langue, E), !.
+
+ecrit_par([], _, '').
+ecrit_par([Forme-Lemme|Jetons], L, E) :-
+    variante(L, Forme, Lemme, V), ecriture(V, EV), atom_concat(EV, Reste, E),
+    ecrit_par(Jetons, L, Reste).
+
+variante(_, Forme, _, Forme).
+variante(_, _, Lemme, Lemme).
+variante(en, Forme, _, Base) :- formes_de_base(Forme, Bases), member(Base, Bases).
+
+% l'écriture comparée : en minuscules, sans espaces ni traits d'union
+ecriture(A, E) :-
+    downcase_atom(A, D),
+    atomic_list_concat(P1, ' ', D), atomic_list_concat(P1, '', A1),
+    atomic_list_concat(P2, '-', A1), atomic_list_concat(P2, '', E).

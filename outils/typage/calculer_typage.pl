@@ -22,6 +22,7 @@
 :- use_module(moteur(socle/udpipe), []).
 :- use_module(moteur(k/sortes)).
 :- use_module(moteur(k/adaptateur_historique), []).
+:- use_module(moteur(typage/k_sans_casse), []).
 :- use_module(moteur(typage/contraintes)).
 :- use_module(moteur(typage/adaptateur_iconclass)).
 :- use_module(moteur(typage/ressource)).
@@ -293,7 +294,7 @@ resume_evitees(S, Evitees, Points, Memes) :-
 
 adaptateur_sens(Points, P, N) :-
     memberchk(point(P, _, L, _, Cat, W), Points),
-    findall(X, adaptateur_historique:sens(L, Cat, W, X), Xs0), sort(Xs0, Xs), length(Xs, N).
+    findall(X, typage_k_sans_casse:sens(L, Cat, W, X), Xs0), sort(Xs0, Xs), length(Xs, N).
 
 nom_de_valeur(bot, bot) :- !.
 nom_de_valeur(S, W/Lf) :- ( wordnet:s(S, 1, W, _, _, _) -> true ; W = '?' ), ( wordnet:lexfile(S, Lf) -> true ; Lf = '?' ).

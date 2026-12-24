@@ -40,6 +40,13 @@
       d'accord n'est exigée que si une assertion est validée) ;
     - une suspension par référent est consignée aussi quand la langue du partenaire ne pose pas la contrainte.
 
+    Arbitrages après la contre-vérification (§ 4.7) :
+    - un composé ne couvre que des jetons contigus (numéros qui se suivent dans une phrase) : un composé non contigu est refusé,
+      et ses jetons restent des mots ordinaires ;
+    - le mot retenu d'un point est la forme ou le lemme de ses jetons, ou en anglais une forme de base de WordNet
+      (mot_retenu.pl) ; tout autre mot est une erreur ;
+    - les inventaires (domaines, sommets, liens, verbes) sont lus sans tenir compte de la casse (k_sans_casse.pl).
+
     Rectificatif § 4.6 :
     - une coordination (« and », « et », « & ») n'importe où dans le libellé de la notation : abstention de C-cls et de C-sœurs ;
     - suspension par changement d'état : la contrainte d'une notation n'est pas posée, dans une langue, quand son libellé ou un
@@ -48,8 +55,9 @@
       ne suspend rien et est nommé au rapport. Les verbes des textes entre parenthèses comptent (§ 4.7).
 
     Ce que l'adaptateur suppose chargé : iconclass et wordnet (la base), ressources (WOLF), libelles_lus (les analyses),
-    definitions_index (les têtes des définitions actuelles), la morphologie de WordNet, adaptateur_historique (K), la table des
-    sortes (k_sortes). UDPipe 1 (socle/udpipe.pl) quand un libellé employé a des parenthèses.
+    definitions_index (les têtes des définitions actuelles), la morphologie de WordNet, adaptateur_historique (K, lu par
+    k_sans_casse, indexé sur les bases chargées), la table des sortes (k_sortes). UDPipe 1 (socle/udpipe.pl) quand un libellé
+    employé a des parenthèses.
 
     Choix, tous abstentifs (une abstention n'exclut rien), comptés au rapport :
     - population : ni les clés « (+…) » ni les gabarits « (...) » ; ni les gabarits de personnes ni les types individu et récit
@@ -99,7 +107,8 @@
 :- use_module(contraintes).
 :- use_module(appariement).
 :- use_module('../k/sortes').
-:- use_module('../k/adaptateur_historique', []).
+:- use_module(k_sans_casse, []).
+:- use_module(mot_retenu).
 :- use_module('../socle/definitions', []).
 :- use_module('../socle/libelles_iconclass', []).
 :- use_module('../socle/arbre', []).
@@ -271,7 +280,7 @@ mot_cle(N, L, Reste, Mot) :-
     (   a_des_noms(L, Surface) -> Mot = Surface
     ;   partie_de_la_cle(N, L, _, B, Phrases), phrases_jetons(Phrases, 1, Js0),
         include({B}/[mot(_, _, _, _, _, _, _, S, _)]>>(S > B), Js0, [J]), lemme(L, J, Lm), a_des_noms(L, Lm)
-    ->  Mot = Lm
+    ->  controler_mot(L, [J], Lm), Mot = Lm
     ;   Mot = Surface
     ).
 
@@ -280,7 +289,15 @@ partie_de_la_cle(N, L, R, B, Phrases) :-
     findall(R0-B0-Ph, ( libelles_lus:partie(N, L, R0, _, Net, _, Ph), dernier_deux_points(Net, B0, _) ), Ps0),
     sort(1, @>=, Ps0, [R-B-Phrases|_]).
 
-a_des_noms(L, W) :- once(adaptateur_historique:sens(L, n, W, _)).
+a_des_noms(L, W) :- once(typage_k_sans_casse:sens(L, n, W, _)).
+
+% le mot retenu d'un point est la forme ou le lemme de ses jetons, ou une forme de base de WordNet (§ 4.7) : sinon le point ne
+% serait pas conforme ; aucun repli, le calcul s'arrête
+controler_mot(L, Jetons, W) :-
+    maplist([mot(_, F, Lm, _, _, _, _, _, _), F-Lm]>>true, Jetons, FLs),
+    (   mot_admis(L, FLs, W) -> true
+    ;   domain_error(mot_retenu_forme_lemme_ou_forme_de_base, L-W-FLs)
+    ).
 
 % le lemme de l'atome : celui que les définitions actuelles emploient (D1 : w(p) est le lemme de l'atome)
 lemme(L, Jeton, W) :- definitions:lemme(L, Jeton, W).
@@ -316,7 +333,7 @@ mot_cle_du_libelle(L, Parties, R) :-
             (   a_des_noms(L, Surface) -> W = Surface
             ;   memberchk(p(Rang, _, _, Phrases), Parties), phrases_jetons(Phrases, 1, Js0),
                 include({B}/[mot(_, _, _, _, _, _, _, S, _)]>>(S > B), Js0, [J]), lemme(L, J, Lm), a_des_noms(L, Lm)
-            ->  W = Lm
+            ->  controler_mot(L, [J], Lm), W = Lm
             ;   W = Surface
             ),
             R = mot(W, Reste)
@@ -393,6 +410,7 @@ jetons_hors_partie_1(M, L, Par, Jetons) :-
 % --- l'en-tête et le classifieur (les têtes), sans l'étape 1 ---------------------------------------------------------------
 
 analyse_entete(P, L, Entete) :-
+    typage_k_sans_casse:indexer,
     analyses_parentheses([P-L], Par),
     analyse_entete(P, L, Par, Entete).
 
@@ -434,10 +452,18 @@ analyser_segment(L, Net, Seg0, R) :-
     ;   Seg == [] -> R = aucune(segment_vide)
     ;   Seg = [J0|_], last(Seg, J1), J0 = mot(_, _, _, _, _, _, _, B, _), J1 = mot(_, _, _, _, _, _, _, _, E),
         Lg is E - B, sub_atom(Net, B, Lg, _, Surface0), downcase_atom(Surface0, Surface),
-        (   \+ sub_atom(Surface, _, _, _, ' ') -> segment_d_un_mot(L, Surface, Seg, R)
+        (   \+ contigus(Seg) -> R = aucune(compose_non_contigu(Surface))     % § 4.7 : un composé non contigu est refusé
+        ;   \+ sub_atom(Surface, _, _, _, ' ') -> segment_d_un_mot(L, Surface, Seg, R)
         ;   segment_de_plusieurs_mots(L, Surface, Seg, R)
-        )
+        ),
+        ( R = compose(Js, W) -> controler_mot(L, Js, W) ; true )
     ).
+
+% des jetons qui se suivent dans une même phrase (un seul jeton : contigu)
+contigus([_]) :- !.
+contigus([mot(S-I, _, _, _, _, _, _, _, _), J|Js]) :-
+    J = mot(S-I1, _, _, _, _, _, _, _, _), I1 =:= I + 1,
+    contigus([J|Js]).
 
 sans_determinant([mot(_, F, _, U, _, _, _, _, _)|Js], R) :-
     downcase_atom(F, W), ( U == 'DET' -> true ; metalangage(W) ), !, sans_determinant(Js, R).
@@ -479,7 +505,8 @@ occurrences(L, Js, Composes, Occs) :-
     findall(occ(As, n, W), ( member(Seg-W, Composes), maplist(ancre_jeton, Seg, As0), ( As0 = [As] -> true ; As = As0 ) ), O1),
     findall(occ(A, Cat, W),
             ( member(J, Js), J = mot(Id, F, _, U, _, _, _, _, _), \+ memberchk(Id, Couverts), categorie(U, F, Cat),
-              downcase_atom(F, Fm), \+ metalangage(Fm), lemme(L, J, W), \+ metalangage(W), ancre_jeton(J, A) ),
+              downcase_atom(F, Fm), \+ metalangage(Fm), lemme(L, J, W), \+ metalangage(W), ancre_jeton(J, A),
+              controler_mot(L, [J], W) ),
             O2),
     append(O1, O2, O0), sort(O0, Occs).
 
@@ -515,6 +542,7 @@ definition_classe(P, L, Alts) :- definitions_index:definition(P, L, def(classe, 
 % --- le côté français ------------------------------------------------------------------------------------------------------
 
 cle_francaise(N, P, Cle) :-
+    typage_k_sans_casse:indexer,
     cle_fr(N, P, Cle0),
     (   Cle0 = propre(W) -> analyses_parentheses([N-fr], Par), entete_propre(N, Par, E), Cle = propre(W, E)
     ;   Cle = Cle0
@@ -612,6 +640,7 @@ mot_apres_la_cle(Rc, B, mot(a(r(Rc), _, _), _, _, _, _, _, _, _, E)) :- E > B.
 % --- le problème -------------------------------------------------------------------------------------------------------------
 
 probleme_typage(Config, Probleme, extra(Memes, Appariements, Premisses, Stats)) :-
+    typage_k_sans_casse:indexer,
     population_gabarits(Retenus, Ecartes),
     findall(N-Cle, ( member(g(N, P, _, _), Retenus), once(cle_fr(N, P, Cle)) ), ClesFr0), list_to_assoc(ClesFr0, ClesFr),
     findall(P, member(g(_, P, _, _), Retenus), Ps0), sort(Ps0, Parents),
@@ -647,7 +676,7 @@ probleme_typage(Config, Probleme, extra(Memes, Appariements, Premisses, Stats)) 
     append(Pm, Pa, Prem0), sort(Prem0, Premisses),
     % sans axiome, les contraintes de classement n'excluent rien : elles ne sont pas posées (elles ne relient aucune composante)
     ( k_sortes:paire_disjointe(_, _, _) -> append(Identites, Classements, Contraintes) ; Contraintes = Identites ),
-    Probleme = probleme(adaptateur_historique, Config.clotures, Variables, Ids, Contraintes, k_sortes:disjoints),
+    Probleme = probleme(typage_k_sans_casse, Config.clotures, Variables, Ids, Contraintes, k_sortes:disjoints),
     statistiques(Retenus, Ecartes, EntetesEn, EntetesFr, Morceaux, Stats0),
     findall(parenthese(M, L, R, K, T, Ph),
             ( gen_assoc(M-L, Par, As), member(q(R, K, T, Ph), As) ), Parentheses0),
@@ -782,7 +811,7 @@ verbes_du_libelle(A-L, Par, Vs) :-
     maplist(verbe_dans_k(A, L), Ws, Vs0), exclude(==(sans_changement), Vs0, Vs).
 
 verbe_dans_k(A, L, W, R) :-
-    findall(S, adaptateur_historique:sens(L, v, W, S), S0), sort(S0, Ss),
+    findall(S, typage_k_sans_casse:sens(L, v, W, S), S0), sort(S0, Ss),
     (   Ss == [] -> R = sans_sens(W)
     ;   member(S, Ss), wordnet:lexfile(S, 'verb.change') -> R = verbe_de_changement(A, L, W, S)
     ;   R = sans_changement
@@ -1070,7 +1099,7 @@ prefixe_de_categorie(2, v).
 prefixe_de_categorie(3, a).
 
 lien(Att, L, Cat, W, S, sens(L, W, S)-F) :-
-    (   adaptateur_historique:fondement(sens(L, Cat, W, S), FK) -> true ; existence_error(fondement, sens(L, Cat, W, S)) ),
+    (   typage_k_sans_casse:fondement(sens(L, Cat, W, S), FK) -> true ; existence_error(fondement, sens(L, Cat, W, S)) ),
     (   FK = attestee(_) -> F = FK
     ;   attestation_du_lien(Att, L, Cat, W, S, Regle, Temoins) -> F = atteste(Regle, Temoins)
     ;   source_du_lien(FK, Source), F = hypothese(lien_non_atteste, Source, [])
@@ -1095,7 +1124,7 @@ cles_du_mot(W, Cles) :-
 
 sens_memo(L, Cat, W, S, C0, C) :-
     (   get_assoc(k(L, Cat, W), C0, S) -> C = C0
-    ;   findall(X, adaptateur_historique:sens(L, Cat, W, X), S0), sort(S0, S), put_assoc(k(L, Cat, W), C0, S, C)
+    ;   findall(X, typage_k_sans_casse:sens(L, Cat, W, X), S0), sort(S0, S), put_assoc(k(L, Cat, W), C0, S, C)
     ).
 
 % --- les comptes de la population ------------------------------------------------------------------------------------------
@@ -1130,7 +1159,9 @@ statistiques(Retenus, Ecartes, En, Fr, Morceaux, Stats) :-
 
 compter(L, C) :- msort(L, S), clumped(S, C).
 compter_classes(L, C) :-
-    maplist([X, Y]>>( X = abstention(classifieur_modifie(_)) -> Y = abstention(classifieur_modifie) ; Y = X ), L, L1),
+    maplist([X, Y]>>( X = abstention(classifieur_modifie(_)) -> Y = abstention(classifieur_modifie)
+                    ; X = abstention(compose_non_contigu(_)) -> Y = abstention(compose_non_contigu)
+                    ; Y = X ), L, L1),
     compter(L1, C).
 
 % --- le calcul ------------------------------------------------------------------------------------------------------------------
