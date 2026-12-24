@@ -1,0 +1,31 @@
+couples de sortes déclarés disjoints (INV-S1 vérifié) : 74
+familles de gabarits à en-tête hérité : 89 ; sœurs : 580
+clés à au moins deux sens nominaux : 208
+   fixées 20 ; réduites, ouvertes 21 ; rien d'exclu 167 ; famille sans témoin (contradiction) 0
+témoin 25F23(WEASEL) : 2 -> 2 [102441942/noun.animal,110771990/noun.person] (témoin oui)
+témoin 25F38(QUAIL) : 2 -> 2 [101806567/noun.animal,107647321/noun.food] (témoin oui)
+témoin 25F37(CRANE) : hors de la simulation
+
+Échantillon (graine 3) de 20 clés fixées :
+  25F28(BAT) « flying mammals: bat » -> 102139199 (bat, noun.animal) sur 5
+  25G3(WILLOW) « trees: willow » -> 112724942 (willow, noun.plant) sur 2
+  25F51(FROG) « tailless amphibians: frog » -> 101639765 (frog, noun.animal) sur 3
+  25D13(MERCURY) « minerals and metals: mercury » -> 114645346 (mercury, noun.substance) sur 2
+  25F711(CRICKET) « insects: cricket » -> 102229544 (cricket, noun.animal) sur 2
+  25F23(LEOPARD) « beasts of prey, predatory animals: leopard » -> 102128385 (leopard, noun.animal) sur 2
+  25F61(SHARK) « cartilaginous fishes: shark » -> 101482330 (shark, noun.animal) sur 3
+  25F26(RAT) « rodents: rat » -> 102331046 (rat, noun.animal) sur 5
+  25F23(OTTER) « beasts of prey, predatory animals: otter » -> 102444819 (otter, noun.animal) sur 2
+  25F711(FLY) « insects: fly » -> 102190166 (fly, noun.animal) sur 5
+  25F29(SLOTH) « other mammals: sloth » -> 102456962 (sloth, noun.animal) sur 3
+  25F711(BEETLE) « insects: beetle » -> 102164464 (beetle, noun.animal) sur 2
+  25F711(BUTTERFLY) « insects: butterfly » -> 102274259 (butterfly, noun.animal) sur 2
+  25G3(LAUREL) « trees: laurel » -> 111703669 (laurel, noun.plant) sur 2
+  25F26(SQUIRREL) « rodents: squirrel » -> 102355227 (squirrel, noun.animal) sur 2
+  25F24(ONAGER) « hoofed animals: onager » -> 102390834 (onager, noun.animal) sur 2
+  25F27(WHALE) « swimming mammals: whale » -> 102062744 (whale, noun.animal) sur 2
+  25F23(ERMINE) « beasts of prey, predatory animals: ermine » -> 102442172 (ermine, noun.animal) sur 2
+  25F26(MOUSE) « rodents: mouse » -> 102330245 (mouse, noun.animal) sur 4
+  25F27(SEAL) « swimming mammals: seal » -> 102076196 (seal, noun.animal) sur 8
+
+Familles sans témoin :

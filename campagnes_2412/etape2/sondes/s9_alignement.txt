@@ -1,0 +1,7 @@
+mots anglais (notation, mot) avec au moins un partenaire français : 71561 ; appariés (appariement forcé) : 65307
+  11D353 crown : partenaires [tête] ; apparié : non
+  11D353 head : partenaires [tête] ; apparié : non
+  25F23(WEASEL) weasel : partenaires [belette] ; apparié : belette
+  11F232 serpent : partenaires [serpent] ; apparié : serpent
+  10 cosmos : partenaires [cosmos,création,univers] ; apparié : non
+  11D351 crown : partenaires [couronne,tête] ; apparié : non

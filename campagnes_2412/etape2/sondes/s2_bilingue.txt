@@ -1,0 +1,38 @@
+en : 71561 entrées bilingue ; un seul partenaire 67659 ; deux ou plus 3902 ; gardés sur plusieurs lexfiles 44900
+   sous 25F : 6 entrées dont le sens noun.animal est éliminé par « bilingue »
+      25F23(WEASEL) weasel : gardé [110771990] [noun.person] par [belette] ; « beasts of prey, predatory animals: weasel » / « animaux prédateurs : belette »
+      25F37(CRANE) crane : gardé [103126707,200028167] [noun.artifact,verb.body] par [grue] ; « shore-birds and wading-birds: crane » / « échassiers et oiseaux riverains : grue »
+      25F38(QUAIL) quail : gardé [107647321,202061069] [noun.food,verb.motion] par [caille] ; « walker and runner birds: quail » / « oiseaux coureurs et gallinacés : caille »
+      25FF23(WEASEL) weasel : gardé [110771990] [noun.person] par [belette] ; « beasts of prey, predatory animals: weasel - FF - fabulous animals » / « animaux prédateurs : belette - FF - animaux fabuleux »
+      25FF37(CRANE) crane : gardé [103126707,200028167] [noun.artifact,verb.body] par [grue] ; « shore-birds and wading-birds: crane - FF - fabulous animals » / « échassiers et oiseaux riverains : grue - FF - animaux fabuleux »
+      25FF38(QUAIL) quail : gardé [107647321,202061069] [noun.food,verb.motion] par [caille] ; « walker and runner birds: quail - FF - fabulous animals » / « oiseaux coureurs et gallinacés : caille - FF - animaux fabuleux »
+   sous 25G : 2 entrées dont le sens noun.plant est éliminé par « bilingue »
+      25G41(ROSE) rose : gardé [104971313,107893253,300382173] [noun.attribute,noun.food] par [rose] ; « flowers: rose » / « fleurs : rose »
+      25GG41(ROSE) rose : gardé [104971313,107893253,300382173] [noun.attribute,noun.food] par [rose] ; « flowers: rose - GG - fantastic plants, fabulous vegetation » / « fleurs : rose - GG - plantes fantastiques, végétation fictive »
+fr : 72136 entrées bilingue ; un seul partenaire 68814 ; deux ou plus 3322 ; gardés sur plusieurs lexfiles 44158
+   sous 25F : 53 entrées dont le sens noun.animal est éliminé par « bilingue »
+      25F animal : gardé [100015388,301778572] [noun.Tops] par [animal] ; « animaux » / « animals »
+      25F1 animal : gardé [100015388,301778572] [noun.Tops] par [animal] ; « groupes d'animaux » / « groups of animals »
+      25F22 anthropoïde : gardé [109796185] [noun.person] par [ape] ; « singes, singes anthropoïdes » / « monkeys, apes »
+      25F22(...) anthropoïde : gardé [109796185,301259015,301260282] [noun.person] par [ape] ; « singes, singes anthropoïdes (avec NOM) » / « monkeys, apes (with NAME) »
+      25F23 animal : gardé [100015388,301778572] [noun.Tops] par [beast] ; « animaux prédateurs » / « beasts of prey, predatory animals »
+      25F23(...) animal : gardé [100015388,301778572] [noun.Tops] par [beast] ; « animaux prédateurs (avec NOM) » / « beasts of prey, predatory animals (with NAME) »
+      25F23(WEASEL) belette : gardé [110771990] [noun.person] par [weasel] ; « animaux prédateurs : belette » / « beasts of prey, predatory animals: weasel »
+      25F24 animal : gardé [100015388,301778572] [noun.Tops] par [animal] ; « les ongulés, animaux à sabots » / « hoofed animals »
+      25F24(...) animal : gardé [100015388,301778572] [noun.Tops] par [animal] ; « animaux à sabots (avec NOM) » / « hoofed animals (with NAME) »
+      25F25 animal : gardé [100015388,301778572] [noun.Tops] par [animal] ; « animaux à trompe » / « trunked animals »
+      25F25(...) animal : gardé [100015388,301778572] [noun.Tops] par [animal] ; « animaux à trompe (avec NOM) » / « trunked animals (with NAME) »
+      25F25(ELEPHANT) animal : gardé [100015388,301778572] [noun.Tops] par [animal] ; « animaux à trompe : éléphant » / « trunked animals: elephant »
+   sous 25G : 199 entrées dont le sens noun.plant est éliminé par « bilingue »
+      25G plante : gardé [100017222,200734790,201371201,201528821,201567275,202322810] [noun.Tops,verb.cognition,verb.contact,verb.possession] par [plant] ; « plantes; végétation » / « plants; vegetation »
+      25G1 plante : gardé [100017222,200734790,201371201,201528821,201567275,202322810] [noun.Tops,verb.cognition,verb.contact,verb.possession] par [plant] ; « plantes (en général) » / « plants (in general) »
+      25G13 plante : gardé [100017222,200734790,201371201,201528821,201567275,202322810] [noun.Tops,verb.cognition,verb.contact,verb.possession] par [plant] ; « groupes de plantes (herbes) » / « groups of plants (herbs) »
+      25G14 plante : gardé [100017222,200734790,201371201,201528821,201567275,202322810] [noun.Tops,verb.cognition,verb.contact,verb.possession] par [plant] ; « groupes de plantes inférieures » / « groups of lower plants »
+      25G2 plante : gardé [100017222,200734790,201371201,201528821,201567275,202322810] [noun.Tops,verb.cognition,verb.contact,verb.possession] par [plant] ; « produits de plantes en général » / « products of plants in general »
+      25G22 fruit : gardé [104007894,201652731,201652895] [noun.artifact,verb.creation] par [product] ; « produits de plantes ou d'arbres autres que des fruits » / « (non-fruit) products of plants or trees »
+      25G22 plante : gardé [100017222,200734790,201371201,201528821,201567275,202322810] [noun.Tops,verb.cognition,verb.contact,verb.possession] par [plant] ; « produits de plantes ou d'arbres autres que des fruits » / « (non-fruit) products of plants or trees »
+      25G22(...) fruit : gardé [104007894,201652731,201652895] [noun.artifact,verb.creation] par [product] ; « produits de plantes ou d'arbres autres que des fruits (avec NOM) » / « (non-fruit) products of plants or trees (with NAME) »
+      25G22(...) plante : gardé [100017222,200734790,201371201,201528821,201567275,202322810] [noun.Tops,verb.cognition,verb.contact,verb.possession] par [plant] ; « produits de plantes ou d'arbres autres que des fruits (avec NOM) » / « (non-fruit) products of plants or trees (with NAME) »
+      25G4 plante : gardé [100017222,200734790,201371201,201528821,201567275,202322810] [noun.Tops,verb.cognition,verb.contact,verb.possession] par [plant] ; « plantes et herbes » / « plants and herbs »
+      25G4(...) plante : gardé [100017222,200734790,201371201,201528821,201567275,202322810] [noun.Tops,verb.cognition,verb.contact,verb.possession] par [plant] ; « plantes et herbes (avec NOM) » / « plants and herbs (with NAME) »
+      25G41(ROSE) rose : gardé [104971313,107893253,300382173] [noun.attribute,noun.food] par [rose] ; « fleurs : rose » / « flowers: rose »

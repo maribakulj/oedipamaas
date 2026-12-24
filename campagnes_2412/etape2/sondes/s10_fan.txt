@@ -1,0 +1,9 @@
+41D262 en : fan
+41D262 fr : éventail
+41B1321 en : fan
+41B1321 fr : ventilateur
+fan#1 103320046 noun.artifact
+fan#3 110077593 noun.person
+fan#2 110639925 noun.person
+groupie#1 110148991 hyperonymes [110077593] [fan]
+chaque sens de groupie est sous un sens de fan : oui

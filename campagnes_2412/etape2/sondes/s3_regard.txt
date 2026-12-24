@@ -1,0 +1,25 @@
+11D353 en : Christ triumphing (with crown, head usually upright)
+11D353 fr : le Christ triomphant (avec la tête couronnée et généralement tenue droite)
+11D351 en : Christ suffering (with crown of thorns, head usually turned sidewards)
+11D351 fr : le Christ souffrant (avec couronne d'épines et la tête généralement tournée de côté)
+11C231 en : God the Father (as bearded old man) enthroned, usually with crown or tiara, and with sceptre and/or globe
+11C231 fr : Dieu le père (en vieillard barbu) assis sur un trône, généralement tenant un sceptre et/ou un globe
+11F232 en : 'Immaculata', 'Purisima': Mary, usually standing on a crescent moon, descending from heaven, exempt from original sin (sometimes trampling serpent)
+11F232 fr : 'Immaculata', 'Purisima' : Marie, généralement debout sur un croissant de lune, descend du ciel exempte du péché originel (éventuellement foulant le serpent)
+25F23(WEASEL) en : beasts of prey, predatory animals: weasel
+25F23(WEASEL) fr : animaux prédateurs : belette
+   105539595 pate n noun.body
+   103138669 crown n noun.artifact
+   103138981 crown n noun.artifact
+   103139089 crown n noun.artifact
+   104174500 serpent n noun.artifact
+   104174596 serpent n noun.artifact
+   101726692 snake n noun.animal
+   110771990 weasel n noun.person
+wolf belette    102441723 Mustela n noun.animal
+wolf belette    110771990 weasel n noun.person
+wolf grue    200028167 crane v verb.body
+wolf grue    102012715 Gruidae n noun.animal
+wolf grue    103126707 crane n noun.artifact
+wolf grue    109295455 Grus n noun.object
+wolf caille    107647321 quail n noun.food

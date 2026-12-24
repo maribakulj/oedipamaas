@@ -1,0 +1,4 @@
+couples de sortes déclarés disjoints (INV-S1 vérifié) : 74
+111636566 noun.plant [substance]
+112567490 noun.plant [plante]
+shrub 113112664 noun.plant [plante]

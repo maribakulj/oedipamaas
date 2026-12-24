@@ -1,0 +1,86 @@
+couples de sortes déclarés disjoints (INV-S1 vérifié) : 74
+familles de gabarits à en-tête hérité : 89 ; sœurs : 580
+clés à au moins deux sens nominaux : 208
+   fixées 8 ; réduites, ouvertes 10 ; rien d'exclu 51 ; famille sans témoin (contradiction) 139
+témoin 25F23(WEASEL) : 2 -> 0 [] (témoin non)
+témoin 25F38(QUAIL) : 2 -> 2 [101806567/noun.animal,107647321/noun.food] (témoin oui)
+témoin 25F37(CRANE) : hors de la simulation
+
+Échantillon (graine 3) de 20 clés fixées :
+  25D13(MERCURY) « minerals and metals: mercury » -> 114645346 (mercury, noun.substance) sur 2
+  25F27(SEAL) « swimming mammals: seal » -> 102076196 (seal, noun.animal) sur 8
+  25F51(FROG) « tailless amphibians: frog » -> 101639765 (frog, noun.animal) sur 3
+  25F27(WHALE) « swimming mammals: whale » -> 102062744 (whale, noun.animal) sur 2
+  25F61(SHARK) « cartilaginous fishes: shark » -> 101482330 (shark, noun.animal) sur 3
+  25F28(BAT) « flying mammals: bat » -> 102139199 (bat, noun.animal) sur 5
+  25F24(ONAGER) « hoofed animals: onager » -> 102390834 (onager, noun.animal) sur 2
+  25F29(SLOTH) « other mammals: sloth » -> 102456962 (sloth, noun.animal) sur 3
+
+Familles sans témoin :
+    clé sans appui 25F23(MANGOUSTE) mangouste []
+    clé sans appui 25F26(MUSK-RAT) 'musk-rat' []
+    clé sans appui 25F39(HUMMING-BIRD) 'humming-bird' []
+    clé sans appui 25F39(TURTLE DOVE) 'turtle dove' []
+    clé sans appui 25F62(PILOT-FISH) 'pilot-fish' []
+    clé sans appui 25F62(SCARUS) scarus []
+    clé sans appui 25F62(SEA-DEVIL) 'sea-devil' []
+    clé sans appui 25F62(SEA-PERCH) 'sea-perch' []
+    clé sans appui 25F62(SHEAT-FISH) 'sheat-fish' []
+    clé sans appui 25F62(SUN-FISH) 'sun-fish' []
+    clé sans appui 25F62(SWORD-FISH) 'sword-fish' []
+    clé sans appui 25F62(WEEVER) weever []
+    clé sans appui 25F63(SEA-EEL) 'sea-eel' []
+    clé sans appui 25F711(DAY-FLY) 'day-fly' []
+    clé sans appui 25F711(DRAGON-FLY) 'dragon-fly' []
+    clé sans appui 25F711(GLOW-WORM) 'glow-worm' []
+    clé sans appui 25F711(GRASS-HOPPER) 'grass-hopper' []
+    clé sans appui 25F72(CUTTLE-FISH) 'cuttle-fish' []
+    clé sans appui 25F72(MUREX) murex []
+    clé sans appui 25G21(BEANS) beans []
+    clé sans appui 25G21(KAKI PERSIMMON) 'kaki persimmon' []
+    clé sans appui 25G21(NUTS) nuts []
+    clé sans appui 25G21(PINE-CONE) 'pine-cone' []
+    clé sans appui 25G21(SPRUCE-CONE) 'spruce-cone' []
+    clé sans appui 25G3(ACER) acer []
+    clé sans appui 25G3(DRACENA) dracena []
+    clé sans appui 25G3(INDIAN BANYAN) 'indian banyan' []
+    clé sans appui 25G3(QUINCE-TREE) 'quince-tree' []
+    clé sans appui 25G31(ROSE-BUSH) 'rose-bush' []
+    clé sans appui 25G4(CHONDRILLA) chondrilla []
+    clé sans appui 25G4(DICTAMNUS) dictamnus []
+    clé sans appui 25G4(FIELD ERYNGO) 'field eryngo' []
+    clé sans appui 25G4(FLEA-BANE) 'flea-bane' []
+    clé sans appui 25G4(GIANT FENNEL) 'giant fennel' []
+    clé sans appui 25G4(HOUSELEEK) houseleek []
+    clé sans appui 25G41(ALMOND-BLOSSOM) 'almond-blossom' []
+    clé sans appui 41D211(CHEMISE À LA REINE) 'chemise à la reine' []
+    clé sans appui 41D211(COURT GOWN) 'court gown' []
+    clé sans appui 41D211(DAY DRESS) 'day dress' []
+    clé sans appui 41D211(MANTEAU) manteau []
+    clé sans appui 41D211(REDINGOTE) redingote []
+    clé sans appui 41D211(ROBE VOLANTE) 'robe volante' []
+    clé sans appui 41D211(ROBE À L'ANGLAISE) 'robe à l\'anglaise' []
+    clé sans appui 41D211(ROBE À LA CIRCASSIENNE) 'robe à la circassienne' []
+    clé sans appui 41D211(ROBE À LA FRANÇAISE) 'robe à la française' []
+    clé sans appui 41D211(ROBE À LA LÉVITE) 'robe à la lévite' []
+    clé sans appui 41D211(ROBE À LA POLONAISE) 'robe à la polonaise' []
+    clé sans appui 41D211(WALKING DRESS) 'walking dress' []
+    clé sans appui 41D2121(CARACO) caraco []
+    clé sans appui 47D8(ASCIA) ascia []
+    clé sans appui 47D8(COIN STAMP) 'coin stamp' []
+  25F23 [beast,predatory animal]
+  25F26 [rodent]
+  25F39 [bird]
+  25F62 [bony fish]
+  25F63 [eel]
+  25F711 [insect]
+  25F72 [mollusc]
+  25G21 [fruit]
+  25G3 [tree]
+  25G31 [shrub]
+  25G4 [herb,plant]
+  25G41 [flower]
+  41D211 [dress,gown]
+  41D2121 [coat]
+  45C14 [polearm,weapon]
+  47D8 [aid,implement,tool]

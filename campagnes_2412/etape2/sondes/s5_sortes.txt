@@ -1,0 +1,155 @@
+entite_physique = 100001930 (physical entity) : 46162 synsets
+abstraction = 100002137 (abstraction) : 39914 synsets
+personne = 100007846 (person) : 10297 synsets
+animal = 100015388 (animal) : 4017 synsets
+plante = 100017222 (plant) : 4488 synsets
+artefact = 100021939 (artifact) : 10699 synsets
+nourriture = 100021265 (food) : 1527 synsets
+partie_du_corps = 105220461 (body part) : 1792 synsets
+acte = 100030358 (act) : 6877 synsets
+evenement = 100029378 (event) : 8102 synsets
+attribut = 100024264 (attribute) : 7316 synsets
+communication = 100033020 (communication) : 4642 synsets
+lieu = 100027167 (location) : 3364 synsets
+substance = 100019613 (substance) : 3492 synsets
+objet_naturel = 100019128 (natural object) : 1246 synsets
+sentiment = 100026192 (feeling) : 446 synsets
+groupe = 100031264 (group) : 8379 synsets
+
+Couples de sortes et synsets placés sous les deux (0 : disjointes dans WordNet) :
+  entite_physique / abstraction : 3971  ex. [substance,belch,vomit]
+  entite_physique / personne : 10297  ex. [person,Hakham,Supreme Allied Commander Atlantic]
+  entite_physique / animal : 4017  ex. [animal,pest,critter]
+  entite_physique / plante : 4488  ex. [plant,phytoplankton,planktonic algae]
+  entite_physique / artefact : 10699  ex. [artifact,article,facility]
+  entite_physique / nourriture : 1527  ex. [food,Last Supper,Seder]
+  entite_physique / partie_du_corps : 1792  ex. [vent,horn,antler]
+  entite_physique / acte : 15  ex. [belch,vomit,rumination]
+  entite_physique / evenement : 48  ex. [belch,vomit,rumination]
+  entite_physique / attribut : 230  ex. [alto relievo,anaglyph,band]
+  entite_physique / communication : 47  ex. [bus,hectograph,Sharpie]
+  entite_physique / lieu : 3364  ex. [location,American Stock Exchange,apple orchard]
+  entite_physique / substance : 3492  ex. [substance,crib,capsid]
+  entite_physique / objet_naturel : 1246  ex. [natural object,virion,investment]
+  entite_physique / sentiment : 0
+  entite_physique / groupe : 87  ex. [world,bouquet,crown]
+  abstraction / personne : 107  ex. [Hakham,Bunyan,Aborigine]
+  abstraction / animal : 1  ex. [world]
+  abstraction / plante : 4  ex. [Yggdrasil,Agdestis,sweet lemon]
+  abstraction / artefact : 168  ex. [acrylic,alto relievo,anaglyph]
+  abstraction / nourriture : 349  ex. [milk,mother's milk,colostrum]
+  abstraction / partie_du_corps : 11  ex. [glenoid fossa,glenoid fossa,varicose vein]
+  abstraction / acte : 6877  ex. [act,thing,kindness]
+  abstraction / evenement : 8102  ex. [event,act,thing]
+  abstraction / attribut : 7316  ex. [attribute,state,feeling]
+  abstraction / communication : 4642  ex. [communication,naked option,covered option]
+  abstraction / lieu : 167  ex. [cell,compartment,corner pocket]
+  abstraction / substance : 3492  ex. [substance,crib,capsid]
+  abstraction / objet_naturel : 19  ex. [feather,down,duck down]
+  abstraction / sentiment : 446  ex. [feeling,civic pride,dignity]
+  abstraction / groupe : 8379  ex. [group,procession,Stations]
+  personne / animal : 0
+  personne / plante : 0
+  personne / artefact : 0
+  personne / nourriture : 0
+  personne / partie_du_corps : 0
+  personne / acte : 0
+  personne / evenement : 0
+  personne / attribut : 54  ex. [acolyte,altar boy,anagnost]
+  personne / communication : 1  ex. [old man]
+  personne / lieu : 0
+  personne / substance : 0
+  personne / objet_naturel : 0
+  personne / sentiment : 0
+  personne / groupe : 5  ex. [Aborigine,Kurd,Igbo]
+  animal / plante : 0
+  animal / artefact : 0
+  animal / nourriture : 0
+  animal / partie_du_corps : 0
+  animal / acte : 0
+  animal / evenement : 0
+  animal / attribut : 0
+  animal / communication : 0
+  animal / lieu : 0
+  animal / substance : 0
+  animal / objet_naturel : 0
+  animal / sentiment : 0
+  animal / groupe : 1  ex. [world]
+  plante / artefact : 0
+  plante / nourriture : 0
+  plante / partie_du_corps : 0
+  plante / acte : 0
+  plante / evenement : 0
+  plante / attribut : 0
+  plante / communication : 0
+  plante / lieu : 0
+  plante / substance : 0
+  plante / objet_naturel : 0
+  plante / sentiment : 0
+  plante / groupe : 3  ex. [Agdestis,sweet lemon,cultivar]
+  artefact / nourriture : 2  ex. [multivitamin,vitamin pill]
+  artefact / partie_du_corps : 0
+  artefact / acte : 3  ex. [invitation,bidding,invite]
+  artefact / evenement : 27  ex. [movie,telefilm,feature]
+  artefact / attribut : 38  ex. [alto relievo,anaglyph,band]
+  artefact / communication : 43  ex. [bus,hectograph,Sharpie]
+  artefact / lieu : 13  ex. [artist's loft,bakery,burial chamber]
+  artefact / substance : 46  ex. [acrylic,antifouling paint,aspirin powder]
+  artefact / objet_naturel : 0
+  artefact / sentiment : 0
+  artefact / groupe : 13  ex. [bouquet,crown,crown of thorns]
+  nourriture / partie_du_corps : 0
+  nourriture / acte : 0
+  nourriture / evenement : 0
+  nourriture / attribut : 0
+  nourriture / communication : 0
+  nourriture / lieu : 0
+  nourriture / substance : 348  ex. [milk,mother's milk,colostrum]
+  nourriture / objet_naturel : 3  ex. [olive,black olive,green olive]
+  nourriture / sentiment : 0
+  nourriture / groupe : 1  ex. [power breakfast]
+  partie_du_corps / acte : 0
+  partie_du_corps / evenement : 0
+  partie_du_corps / attribut : 10  ex. [glenoid fossa,glenoid fossa,varicose vein]
+  partie_du_corps / communication : 0
+  partie_du_corps / lieu : 0
+  partie_du_corps / substance : 0
+  partie_du_corps / objet_naturel : 27  ex. [investment,pellicle,plastron]
+  partie_du_corps / sentiment : 0
+  partie_du_corps / groupe : 0
+  acte / evenement : 6877  ex. [act,thing,kindness]
+  acte / attribut : 0
+  acte / communication : 30  ex. [scat,financial audit,lamentation]
+  acte / lieu : 0
+  acte / substance : 0
+  acte / objet_naturel : 0
+  acte / sentiment : 0
+  acte / groupe : 13  ex. [procession,Stations,Red Hand Defenders]
+  evenement / attribut : 5  ex. [coronary occlusion,coronary thrombosis,heart attack]
+  evenement / communication : 31  ex. [scat,financial audit,lamentation]
+  evenement / lieu : 0
+  evenement / substance : 0
+  evenement / objet_naturel : 0
+  evenement / sentiment : 0
+  evenement / groupe : 14  ex. [procession,Stations,masked ball]
+  attribut / communication : 0
+  attribut / lieu : 119  ex. [cell,compartment,corner pocket]
+  attribut / substance : 0
+  attribut / objet_naturel : 0
+  attribut / sentiment : 446  ex. [feeling,civic pride,dignity]
+  attribut / groupe : 0
+  communication / lieu : 3  ex. [finishing line,tape,wire]
+  communication / substance : 0
+  communication / objet_naturel : 0
+  communication / sentiment : 0
+  communication / groupe : 55  ex. [sentence,simple sentence,complex sentence]
+  lieu / substance : 0
+  lieu / objet_naturel : 0
+  lieu / sentiment : 0
+  lieu / groupe : 45  ex. [desert,commons,cow pasture]
+  substance / objet_naturel : 19  ex. [feather,down,duck down]
+  substance / sentiment : 0
+  substance / groupe : 8  ex. [astatine,bromine,chlorine]
+  objet_naturel / sentiment : 0
+  objet_naturel / groupe : 0
+  sentiment / groupe : 0

@@ -1,0 +1,43 @@
+en : 115193 entrées sens/5
+   gardés vide : 22138
+   gardés un : 23641
+   gardés plusieurs : 69414
+   origines [] : 7443
+   origines [aucun] : 14695
+   origines [aucun,bilingue] : 4943
+   origines [aucun,bilingue,hierarchie] : 89
+   origines [aucun,bilingue,unique] : 131
+   origines [aucun,hierarchie] : 1273
+   origines [aucun,hierarchie,unique] : 36
+   origines [aucun,unique] : 3137
+   origines [bilingue] : 60447
+   origines [bilingue,hierarchie] : 3428
+   origines [bilingue,hierarchie,unique] : 2
+   origines [bilingue,unique] : 2521
+   origines [hierarchie] : 11261
+   origines [hierarchie,unique] : 289
+   origines [unique] : 5498
+   un seul gardé : monosémique 13610, réduit d'au moins deux 10031
+   plusieurs gardés, aucun éliminé : 41694
+fr : 121576 entrées sens/5
+   gardés vide : 31332
+   gardés un : 21164
+   gardés plusieurs : 69080
+   origines [] : 16611
+   origines [aucun] : 14721
+   origines [aucun,bilingue] : 5562
+   origines [aucun,bilingue,hierarchie] : 55
+   origines [aucun,bilingue,hierarchie,unique] : 6
+   origines [aucun,bilingue,unique] : 165
+   origines [aucun,hierarchie] : 1155
+   origines [aucun,hierarchie,unique] : 42
+   origines [aucun,unique] : 3051
+   origines [bilingue] : 61361
+   origines [bilingue,hierarchie] : 3274
+   origines [bilingue,hierarchie,unique] : 11
+   origines [bilingue,unique] : 1702
+   origines [hierarchie] : 9674
+   origines [hierarchie,unique] : 279
+   origines [unique] : 3907
+   un seul gardé : monosémique 9238, réduit d'au moins deux 11926
+   plusieurs gardés, aucun éliminé : 22957

@@ -1,0 +1,18 @@
+couples de sortes déclarés disjoints (INV-S1 vérifié) : 74
+synsets nominaux dont le fichier lexicographique a une sorte : 68416 ; incohérents : 13303
+par fichier : [noun.act-311,noun.animal-3498,noun.artifact-1342,noun.attribute-222,noun.body-462,noun.communication-1184,noun.event-8,noun.feeling-3,noun.food-1087,noun.group-24,noun.location-381,noun.person-794,noun.plant-3549,noun.substance-438]
+  100076884 spill noun.act [evenement]
+  100077169 pratfall noun.act [evenement]
+  100077249 wipeout noun.act [evenement]
+  100080474 naked option noun.act [communication]
+  100080619 covered option noun.act [communication]
+  100080743 call option noun.act [communication]
+  100080968 put option noun.act [communication]
+  100081174 straddle noun.act [communication]
+  100081395 incentive option noun.act [communication]
+  100117124 accommodation reflex noun.act []
+  100117267 Babinski noun.act []
+  100117959 blink noun.act []
+  100118268 blush noun.act []
+  100187056 bowling score noun.act []
+  100188183 audible noun.act []

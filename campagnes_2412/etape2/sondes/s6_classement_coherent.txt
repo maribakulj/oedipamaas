@@ -1,0 +1,29 @@
+couples de sortes déclarés disjoints (INV-S1 vérifié) : 74
+gabarits anglais « classifieur : clé » dont la clé a au moins deux sens nominaux : 226
+   fixées (un sens restant) 18 ; réduites mais ouvertes 20 ; rien d'exclu 188 ; aucun sens restant 0
+
+Échantillon (graine 5) de 20 clés fixées :
+  25F26(RAT) « rodents: rat » : rat -> 102331046 (rat, noun.animal) sur 5
+  25F711(CRICKET) « insects: cricket » : cricket -> 102229544 (cricket, noun.animal) sur 2
+  25F711(BEETLE) « insects: beetle » : beetle -> 102164464 (beetle, noun.animal) sur 2
+  25F24(ONAGER) « hoofed animals: onager » : onager -> 102390834 (onager, noun.animal) sur 2
+  25F29(SLOTH) « other mammals: sloth » : sloth -> 102456962 (sloth, noun.animal) sur 3
+  25F23(ERMINE) « beasts of prey, predatory animals: ermine » : ermine -> 102442172 (ermine, noun.animal) sur 2
+  25F26(SQUIRREL) « rodents: squirrel » : squirrel -> 102355227 (squirrel, noun.animal) sur 2
+  25F711(FLY) « insects: fly » : fly -> 102190166 (fly, noun.animal) sur 5
+  25D13(MERCURY) « minerals and metals: mercury » : mercury -> 114645346 (mercury, noun.substance) sur 2
+  25F23(LEOPARD) « beasts of prey, predatory animals: leopard » : leopard -> 102128385 (leopard, noun.animal) sur 2
+  25F27(SEAL) « swimming mammals: seal » : seal -> 102076196 (seal, noun.animal) sur 8
+  25F26(MOUSE) « rodents: mouse » : mouse -> 102330245 (mouse, noun.animal) sur 4
+  25F61(SHARK) « cartilaginous fishes: shark » : shark -> 101482330 (shark, noun.animal) sur 3
+  25G3(LAUREL) « trees: laurel » : laurel -> 111703669 (laurel, noun.plant) sur 2
+  25F23(OTTER) « beasts of prey, predatory animals: otter » : otter -> 102444819 (otter, noun.animal) sur 2
+  25F27(WHALE) « swimming mammals: whale » : whale -> 102062744 (whale, noun.animal) sur 2
+  25F711(BUTTERFLY) « insects: butterfly » : butterfly -> 102274259 (butterfly, noun.animal) sur 2
+  25F28(BAT) « flying mammals: bat » : bat -> 102139199 (bat, noun.animal) sur 5
+
+Aucun sens restant (10 premiers) :
+témoin 25F23(WEASEL) weasel : [102441942/noun.animal,110771990/noun.person]
+témoin 25F37(CRANE) : hors de la simulation
+témoin 25F38(QUAIL) quail : [101806567/noun.animal,107647321/noun.food]
+témoin 25G41(ROSE) : hors de la simulation

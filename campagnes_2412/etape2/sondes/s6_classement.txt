@@ -1,0 +1,31 @@
+couples de sortes déclarés disjoints (INV-S1 vérifié) : 74
+gabarits anglais « classifieur : clé » dont la clé a au moins deux sens nominaux : 226
+   fixées (un sens restant) 45 ; réduites mais ouvertes 36 ; rien d'exclu 145 ; aucun sens restant 0
+
+Échantillon (graine 5) de 20 clés fixées :
+  25G3(AVOCADO) « trees: avocado » : avocado -> 111706761 (avocado, noun.plant) sur 2
+  25G3(ALDER) « trees: alder » : alder -> 112284262 (alder, noun.plant) sur 2
+  25G3(ELM) « trees: elm » : elm -> 112405714 (elm, noun.plant) sur 2
+  25G3(WHITE POPLAR) « trees: white poplar » : 'white poplar' -> 112732009 (white poplar, noun.plant) sur 2
+  25F26(MOUSE) « rodents: mouse » : mouse -> 102330245 (mouse, noun.animal) sur 4
+  25G3(FIR) « trees: fir » : fir -> 111620673 (fir, noun.plant) sur 2
+  25G3(LAUREL) « trees: laurel » : laurel -> 111703669 (laurel, noun.plant) sur 2
+  25F711(BUTTERFLY) « insects: butterfly » : butterfly -> 102274259 (butterfly, noun.animal) sur 2
+  25F61(SHARK) « cartilaginous fishes: shark » : shark -> 101482330 (shark, noun.animal) sur 3
+  25F24(ONAGER) « hoofed animals: onager » : onager -> 102390834 (onager, noun.animal) sur 2
+  25G3(OAK) « trees: oak » : oak -> 112268246 (oak, noun.plant) sur 2
+  25F28(BAT) « flying mammals: bat » : bat -> 102139199 (bat, noun.animal) sur 5
+  25G21(ALMOND) « fruits: almond » : almond -> 107750586 (almond, noun.food) sur 2
+  25G21(HAZELNUT) « fruits: hazelnut » : hazelnut -> 107772788 (hazelnut, noun.food) sur 2
+  25G21(BILBERRY) « fruits: bilberry » : bilberry -> 107743224 (bilberry, noun.food) sur 3
+  25G3(POPLAR) « trees: poplar » : poplar -> 112731401 (poplar, noun.plant) sur 2
+  25F23(ERMINE) « beasts of prey, predatory animals: ermine » : ermine -> 102442172 (ermine, noun.animal) sur 2
+  25F26(RAT) « rodents: rat » : rat -> 102331046 (rat, noun.animal) sur 5
+  25G3(LINDEN) « trees: linden » : linden -> 112202936 (linden, noun.plant) sur 2
+  25F711(CRICKET) « insects: cricket » : cricket -> 102229544 (cricket, noun.animal) sur 2
+
+Aucun sens restant (10 premiers) :
+témoin 25F23(WEASEL) weasel : [102441942/noun.animal,110771990/noun.person]
+témoin 25F37(CRANE) : hors de la simulation
+témoin 25F38(QUAIL) quail : [101806567/noun.animal,107647321/noun.food]
+témoin 25G41(ROSE) : hors de la simulation

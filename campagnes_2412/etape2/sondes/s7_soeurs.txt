@@ -1,0 +1,31 @@
+couples de sortes déclarés disjoints (INV-S1 vérifié) : 74
+familles de gabarits à en-tête hérité : 89 ; sœurs : 580
+clés à au moins deux sens nominaux : 208
+   fixées 54 ; réduites, ouvertes 28 ; rien d'exclu 126 ; famille sans témoin (contradiction) 0
+témoin 25F23(WEASEL) : 2 -> 2 [102441942/noun.animal,110771990/noun.person] (témoin oui)
+témoin 25F38(QUAIL) : 2 -> 2 [101806567/noun.animal,107647321/noun.food] (témoin oui)
+témoin 25F37(CRANE) : hors de la simulation
+
+Échantillon (graine 3) de 20 clés fixées :
+  25G21(PLUM) « fruits: plum » -> 107751451 (plum, noun.food) sur 3
+  25F27(WHALE) « swimming mammals: whale » -> 102062744 (whale, noun.animal) sur 2
+  25G21(ALMOND) « fruits: almond » -> 107750586 (almond, noun.food) sur 2
+  25G21(PEAR) « fruits: pear » -> 107767847 (pear, noun.food) sur 2
+  25G3(AVOCADO) « trees: avocado » -> 111706761 (avocado, noun.plant) sur 2
+  25G3(WHITE POPLAR) « trees: white poplar » -> 112732009 (white poplar, noun.plant) sur 2
+  25G3(LINDEN) « trees: linden » -> 112202936 (linden, noun.plant) sur 2
+  25G21(HAZELNUT) « fruits: hazelnut » -> 107772788 (hazelnut, noun.food) sur 2
+  25F29(SLOTH) « other mammals: sloth » -> 102456962 (sloth, noun.animal) sur 3
+  25G21(POMEGRANATE) « fruits: pomegranate » -> 107768694 (pomegranate, noun.food) sur 2
+  25D13(MERCURY) « minerals and metals: mercury » -> 114645346 (mercury, noun.substance) sur 2
+  25G21(APPLE) « fruits: apple » -> 107739125 (apple, noun.food) sur 2
+  25G21(STRAWBERRY) « fruits: strawberry » -> 107745940 (strawberry, noun.food) sur 3
+  25G3(WILLOW) « trees: willow » -> 112724942 (willow, noun.plant) sur 2
+  25F711(BUTTERFLY) « insects: butterfly » -> 102274259 (butterfly, noun.animal) sur 2
+  25F23(LEOPARD) « beasts of prey, predatory animals: leopard » -> 102128385 (leopard, noun.animal) sur 2
+  25F51(FROG) « tailless amphibians: frog » -> 101639765 (frog, noun.animal) sur 3
+  25F26(MOUSE) « rodents: mouse » -> 102330245 (mouse, noun.animal) sur 4
+  25G21(QUINCE) « fruits: quince » -> 107769584 (quince, noun.food) sur 2
+  25G31(JUNIPER) « shrubs: juniper » -> 112567490 (retem, noun.plant) sur 2
+
+Familles sans témoin :
