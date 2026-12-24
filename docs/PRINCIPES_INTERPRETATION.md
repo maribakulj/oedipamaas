@@ -108,8 +108,12 @@ la règle, conséquence directe de la décision de la propriétaire sur l'attest
   indice, enregistré comme `exclusion_non_attestee`. Le choix de cette liste engage une garantie : il revient à la
   propriétaire.
 - **La restriction de sélection d'un verbe** est un fait lexical : elle n'exclut que si deux ressources indépendantes
-  l'attestent (par exemple les cadres de WordNet, « Somebody ----s », et la restriction `+animate` de VerbNet). Deux
-  ressources dont l'une dérive de l'autre ne comptent qu'une fois (WOLF dérive de WordNet).
+  l'attestent. Deux ressources dont l'une dérive de l'autre ne comptent qu'une fois (WOLF dérive de WordNet). La revue
+  de la PR 111 l'applique à VerbNet : ses restrictions de sélection déclarent WordNet par précaution, car VerbNet ne
+  documente pas l'origine de sa hiérarchie de traits (lignée `restrictions_verbnet`). « Somebody ----s » de WordNet
+  et `+animate` de VerbNet ne font donc qu'un témoin : la sorte du sujet n'exclut rien aujourd'hui. La **valence**
+  (cadre transitif ou non) et les rôles thématiques de VerbNet restent indépendants des cadres de WordNet : la
+  contrainte `cadre` (voix, projection des arguments) a bien deux témoins.
 - **Une exclusion à une seule attestation** est enregistrée comme `exclusion_non_attestee(Contexte, Justification)`.
   Elle sert au diagnostic, et n'est pas appliquée.
 
@@ -177,7 +181,7 @@ valeur par défaut d'une ressource, et non une règle du moteur. Un verbe dont l
 
 **Prérequis.** Les cadres verbaux de WordNet ne sont pas dans la base du moteur (`analyse_corrigee.pl`, l. 41, le
 dit). Ils sont dans la distribution Prolog de WordNet 3.0 (`wn_fr.pl`, 21 649 faits) et s'importent comme une
-ressource, avec sa mesure, sous D17. VerbNet est la seconde attestation des restrictions (§ 3.2).
+ressource, avec sa mesure, sous D17. VerbNet est le second témoin de la valence ; il ne l'est pas des restrictions de sélection (§ 3.2).
 L'import des deux (cadres de WordNet et de VerbNet, avec leur provenance par lignée) est proposé par la PR 111
 (`docs/CADRES_VERBAUX.md`) ; la correspondance de VerbNet vers les sens de WordNet dépend des deux ressources et ne
 compte que pour un témoin.
@@ -218,8 +222,9 @@ principe, ou un fait de ressource. Les cadres cités sont ceux de `wn_fr.pl`.
 sens au lieu d'un seul (§ 3.3), et elle cherchait dans le moteur ce qui appartient aux ressources (titres, locutions,
 formes irrégulières). Aucune des quatre listes de la v0.7 ne reste dans le moteur.
 
-**Ce qui reste à mesurer.** L'élimination par la sélection ne s'applique qu'avec deux attestations (§ 3.2) : avant
-l'intégration de VerbNet, « by » garde souvent ses deux lectures et la ligne s'abstient. On perd du rappel par rapport
+**Ce qui reste à mesurer.** L'élimination par la sélection demande deux attestations (§ 3.2) ; la sorte du sujet n'en
+a qu'une (WordNet et VerbNet ne sont pas indépendants sur ce point). « by » garde donc ses deux lectures, sauf quand le
+cadre ou une expression figée tranche, et la ligne s'abstient alors. On perd du rappel par rapport
 à la v0.7, sans perdre de justesse. La requalification se fait avec les critères de la v0.5, sur des cas neufs.
 
 ## 7. Ce qui reste hors d'atteinte
