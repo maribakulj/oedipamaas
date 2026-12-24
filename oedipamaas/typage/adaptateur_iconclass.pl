@@ -25,9 +25,15 @@
     - les mots d'une clé sans sens dans K sont de ces sommets ; une clé qui a un sens est une seule occurrence (D1) ;
     - une clé à plusieurs parties (« ~ ») ou à parenthèse, dans une langue : la notation sort de la population ;
     - plusieurs libellés d'une notation dans une langue : tous sont lus ; P_pref ne vaut que si chacun a la forme stricte ;
-      une arête n'est retenue que si elle est vitale pour chacun (le point y est l'occurrence du même mot) ; le point de la
-      clé porte le mot de la clé du premier libellé (des mots de clé différents sont comptés au rapport) ;
-    - un fichier d'attestation sans assertion validée est lu : tous les liens restent des hypothèses ;
+      une arête n'est retenue que si elle est vitale pour chacun (le point y est l'occurrence du même mot) ;
+    - plusieurs libellés dont les clés diffèrent (le texte qui suit les deux-points, aux espaces près) : aucun point de clé
+      dans cette langue, donc aucune exclusion sur lui ; les mots des clés restent des sommets du graphe complet. La
+      notation reste dans la population (sauf si aucune clé anglaise n'est son nom, ou si l'une est un nom propre ou illisible) ;
+    - le mot d'un second libellé n'est pas un point, sans dépendre de l'ordre des libellés : un point d'un en-tête non hérité
+      est une occurrence présente dans chaque libellé de la langue, à la même place et sous la même forme ; les autres mots
+      sont des sommets du graphe ;
+    - un fichier d'attestation sans assertion validée, même vide, est lu : tous les liens restent des hypothèses (la règle
+      d'accord n'est exigée que si une assertion est validée) ;
     - une suspension par référent est consignée aussi quand la langue du partenaire ne pose pas la contrainte.
 
     Rectificatif § 4.6 :
@@ -57,10 +63,12 @@
                                           att(Regle, Assoc), Assoc : (Langue-Cle-Concept) -> Temoins, les seules assertions
                                           validee_independamment ; à mettre dans Config.attestation
     population_gabarits(-Retenus, -Ecartes)
-                                          Retenus : [g(N, P, Nom, CleEn)] ; Ecartes : [N-Raison] (parmi les notations à nom)
+                                          Retenus : [g(N, P, Nom, CleEn)], CleEn : le mot de la clé, ou divergentes(Textes) ;
+                                          Ecartes : [N-Raison] (parmi les notations à nom)
     analyse_entete(+P, +L, -Entete)       Entete = entete(Texte, Occurrences, Classifieur) ; Occurrences = [occ(Ancre, Cat, Mot)] ;
                                           Classifieur = tetes([Ancre]) | abstention(Raison)
-    cle_francaise(+N, +P, -CleFr)         herite(Mot, Texte) | propre(Mot, Entete) | aucune(Raison)
+    cle_francaise(+N, +P, -CleFr)         herite(Mot, Texte) | propre(Mot, Entete) | aucune(Raison) ; Mot : le mot de la clé,
+                                          ou divergentes(Textes) quand les clés des libellés diffèrent
     probleme_typage(+Config, -Probleme, -Extra)
                                           Probleme pour typage_contraintes:resoudre/2 (sans les contraintes suspendues, ni les
                                           contraintes de classement quand aucun axiome n'est déclaré) ;
@@ -116,9 +124,13 @@ lire_attestation(Fichier, att(Regle, Assoc)) :-
     ( exists_file(Fichier) -> true ; existence_error(file, Fichier) ),
     setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), lire_termes(S, Termes), close(S)),
     forall(member(T, Termes), ( forme_attestation(T) -> true ; domain_error(terme_d_attestation, T) )),
-    une(Termes, version(V), V), Regle = V, must_be(atom, Regle),
     findall((L-K-C)-Ts, member(assertion(L, K, C, validee_independamment, _, Ts), Termes), Ps0),
     sort(Ps0, Ps),                              % aucune assertion validée : tous les liens restent des hypothèses (§ 4.7)
+    findall(V, member(version(V), Termes), Vs),
+    (   Vs = [Regle] -> must_be(atom, Regle)
+    ;   Vs == [], Ps == [] -> Regle = sans_regle           % fichier vide : aucune règle n'est citée
+    ;   domain_error(une_seule_fois, version(_)-Vs)
+    ),
     ( pairs_keys(Ps, Ks), sort(Ks, Ku), same_length(Ks, Ku) -> true ; domain_error(une_assertion_par_triplet, Fichier) ),
     list_to_assoc(Ps, Assoc).
 
@@ -166,14 +178,38 @@ classer_notation(N-P-Nom, R) :-
     (   libelles_iconclass:gabarit_de_personnes(N) -> R = ecarte(N, gabarit_de_personnes)
     ;   \+ forme_stricte_partout(N, P, en) -> R = ecarte(N, entete_non_herite)
     ;   cle_composee(N, P) -> R = ecarte(N, cle_a_plusieurs_parties_ou_parenthese)
-    ;   entete_herite(N, P, en, _, Reste), \+ cle_unique(Reste) -> R = ecarte(N, reste_non_lisible)
-    ;   entete_herite(N, P, en, _, Reste), \+ meme_nom(Reste, Nom) -> R = ecarte(N, cle_differente_du_nom)
+    ;   restes_de_la_cle(N, P, en, Restes), member(Reste, Restes), \+ cle_unique(Reste) -> R = ecarte(N, reste_non_lisible)
+    ;   restes_de_la_cle(N, P, en, Restes), \+ ( member(Reste, Restes), meme_nom(Reste, Nom) )
+    ->  R = ecarte(N, cle_differente_du_nom)
     ;   \+ libelles_lus:partie(N, en, 1, _, _, _, _) -> R = ecarte(N, libelle_non_analyse)
     ;   definitions:type_libelle(N, T), memberchk(T, [individu, recit]) -> R = ecarte(N, type(T))
-    ;   entete_herite(N, P, en, _, Reste), nom_propre(Reste) -> R = ecarte(N, nom_propre)
-    ;   entete_herite(N, P, en, _, Reste), mot_cle(N, en, Reste, Mot)
-    ->  R = retenu(g(N, P, Nom, Mot))
+    ;   restes_de_la_cle(N, P, en, Restes), member(Reste, Restes), nom_propre(Reste) -> R = ecarte(N, nom_propre)
+    ;   restes_de_la_cle(N, P, en, Restes), mot_cle_anglais(N, Restes, Cle)
+    ->  ( Cle = aucune(Raison) -> R = ecarte(N, Raison) ; Cle = mot(Mot), R = retenu(g(N, P, Nom, Mot)) )
     ;   domain_error(cle_lisible, N)
+    ).
+
+% le texte qui suit l'en-tête recopié, dans chaque libellé de N (la forme stricte est contrôlée avant)
+restes_de_la_cle(N, P, L, Restes) :-
+    findall(Reste, ( iconclass:libelle(N, L, LN), iconclass:libelle(P, L, LP), once(recopie(L, LP, LN, _, Reste)) ), Rs),
+    sort(Rs, Restes), Restes \== [].
+
+% un libellé anglais : son mot de clé ; plusieurs : le mot commun, ou divergentes(Textes) (§ 4.7)
+mot_cle_anglais(N, Restes, Cle) :-
+    libelles_de(N, en, Groupes),
+    (   Groupes = [_] -> Restes = [Reste], mot_cle(N, en, Reste, Mot), Cle = mot(Mot)
+    ;   maplist(mot_cle_du_libelle(en), Groupes, Rs), mot_commun(Rs, Cle)
+    ).
+
+% les clés des libellés (mot(W, Texte) | aucune(Raison)) -> un seul résultat, indépendant de leur ordre ; des textes de clé
+% différents : pas de point (le mot d'un texte commun est le même)
+mot_commun(Rs, Cle) :-
+    findall(Raison, member(aucune(Raison), Rs), Raisons0), sort(Raisons0, Raisons),
+    (   Raisons = [R|_] -> Cle = aucune(R)
+    ;   findall(T, member(mot(_, T), Rs), Ts0), sort(Ts0, Ts),
+        findall(W, member(mot(W, _), Rs), Ws0), sort(Ws0, Ws),
+        ( Ts = [_], Ws = [Mot] -> true ; Mot = divergentes(Ts) ),
+        Cle = mot(Mot)
     ).
 
 % le libellé de N est « <libellé de P><séparateur><reste> »
@@ -267,7 +303,7 @@ cle_du_groupe(Parties, Rang, B, Net) :-
     findall(R-B0-Nt, ( member(p(R, Nt, _, _), Parties), dernier_deux_points(Nt, B0, _) ), Cs),
     last(Cs, Rang-B-Net).
 
-% le mot de la clé d'un libellé (plusieurs libellés dans la langue) : mot(W) | aucune(Raison)
+% la clé d'un libellé (plusieurs libellés dans la langue) : mot(W, Texte) | aucune(Raison)
 mot_cle_du_libelle(L, Parties, R) :-
     (   cle_du_groupe(Parties, Rang, B, Net)
     ->  A is B + 1, sub_atom(Net, A, _, 0, Reste0), normalize_space(atom(Reste), Reste0),
@@ -279,7 +315,7 @@ mot_cle_du_libelle(L, Parties, R) :-
             ->  W = Lm
             ;   W = Surface
             ),
-            R = mot(W)
+            R = mot(W, Reste)
         )
     ;   R = aucune(pas_de_deux_points)
     ).
@@ -496,17 +532,21 @@ cle_fr(N, P, Cle) :-
     ;   Cle = aucune(pas_de_deux_points)
     ).
 
-% plusieurs libellés (§ 4.7) : tous sont lus ; l'en-tête n'est hérité que si chacun a la forme stricte ; le mot de la clé est
-% celui du premier
+% plusieurs libellés (§ 4.7) : tous sont lus ; l'en-tête n'est hérité que si chacun a la forme stricte ; des mots de clé
+% différents donnent divergentes(Textes) : aucun point de clé
 cle_fr_multiple(N, P, Groupes, Cle) :-
-    maplist(mot_cle_du_libelle(fr), Groupes, Rs),
-    (   member(aucune(Raison), Rs) -> Cle = aucune(Raison)
-    ;   Rs = [mot(W)|_],
+    maplist(mot_cle_du_libelle(fr), Groupes, Rs), mot_commun(Rs, Commun),
+    (   Commun = aucune(Raison) -> Cle = aucune(Raison)
+    ;   Commun = mot(W),
         (   forme_stricte_partout(N, P, fr), forall(iconclass:libelle(N, fr, T), recopie_lisible(P, fr, T))
-        ->  once(iconclass:libelle(N, fr, T1)), Cle = herite(W, T1)
+        ->  libelle_canonique(N, fr, T1), Cle = herite(W, T1)
         ;   Cle = propre(W)
         )
     ).
+
+% parmi les libellés d'une notation, le premier dans l'ordre standard des termes (jamais le premier des faits)
+libelle_canonique(N, L, T) :-
+    findall(T0, iconclass:libelle(N, L, T0), Ts0), msort(Ts0, [T|_]).
 
 recopie_lisible(P, L, T) :-
     forall(iconclass:libelle(P, L, TP),
@@ -522,7 +562,24 @@ entete_propre(N, Par, entete(Texte, Occs, abstention(entete_non_herite))) :-
     libelles_de(N, fr, Groupes), Groupes \== [],
     parentheses_du_libelle(N, fr, Par, As),
     maplist(occurrences_propres(N, Groupes, As), Groupes, Oss),
-    append(Oss, Occs0), sort(Occs0, Occs).
+    % § 4.7 : le mot d'un second libellé n'est pas un point : seules les occurrences de chaque libellé, à la même place et sous
+    % la même forme (avec un seul libellé : toutes)
+    maplist(formes_du_libelle(As), Groupes, Fss),
+    commun_a_tous(Oss, Occs0), commun_a_tous(Fss, Formes),
+    include(a_sa_place(Formes), Occs0, Occs).
+
+commun_a_tous([X|Xs], C) :- foldl([Y, A0, A1]>>ord_intersection(A0, Y, A1), Xs, X, C).
+
+formes_du_libelle(As, Parties, Formes) :-
+    memberchk(p(1, _, _, Ph1), Parties), phrases_jetons(Ph1, 1, Js1),
+    findall(J, ( member(p(R, _, Ms, Ph), Parties), jetons_hors_tete(R, Ms, Ph, As, J) ), Js2),
+    append(Js1, Js2, Js),
+    findall(A-F, ( member(J, Js), J = mot(_, F, _, _, _, _, _, _, _), ancre_jeton(J, A) ), Fs0),
+    sort(Fs0, Formes).
+
+a_sa_place(Formes, occ(A, _, _)) :-
+    ( is_list(A) -> Ancres = A ; Ancres = [A] ),
+    forall(member(X, Ancres), memberchk(X-_, Formes)).
 
 occurrences_propres(N, Groupes, As, Parties, Occs) :-
     (   cle_du_groupe(Parties, Rc, B, _) -> true ; existence_error(partie_de_la_cle, N-fr) ),
@@ -607,11 +664,10 @@ notation_du_probleme(Config, cotes(EntetesEn, EntetesFr, EntetesPropres, ClesFr)
     get_assoc(N, ClesFr, CleFr),
     CleP = cle(Nom),
     cote(N, P, en, herite, OccsEn, VarsEnH, IdsEn, Config),
-    PCleEn = p(N, en, CleP),
-    VEn = [var(PCleEn, en, n, MotEn)|VarsEnH],
+    point_de_cle(Config, N, P, en, ClEn, CleP, MotEn, VarsCleEn, Cls10, ClsEn0),
+    append(VarsCleEn, VarsEnH, VEn),
     findall(o(Pt, Cat, W), member(var(Pt, en, Cat, W), VEn), Uns0),
     include({N}/[o(Pt, _, _)]>>( Pt = p(N, _, _) ), Uns0, Uns),
-    contraintes_cls(Config, N, P, en, ClEn, PCleEn, Cls10, ClsEn0),
     (   CleFr = aucune(RaisonFr)
     ->  VarsFr = [], IdsFr = [], Cls20 = [], ClsFr0 = sans_cote_francais, Deux = [], LibsFr = []
     ;   RaisonFr = lu,
@@ -620,9 +676,8 @@ notation_du_probleme(Config, cotes(EntetesEn, EntetesFr, EntetesPropres, ClesFr)
         ;   CleFr = propre(MotFr), get_assoc(N, EntetesPropres, entete(_, OccsFr, ClFr)), Mode = propre
         ),
         cote(N, P, fr, Mode, OccsFr, VarsFrH, IdsFr, Config),
-        PCleFr = p(N, fr, CleP),
-        VarsFr = [var(PCleFr, fr, n, MotFr)|VarsFrH],
-        contraintes_cls(Config, N, P, fr, ClFr, PCleFr, Cls20, ClsFr0),
+        point_de_cle(Config, N, P, fr, ClFr, CleP, MotFr, VarsCleFr, Cls20, ClsFr0),
+        append(VarsCleFr, VarsFrH, VarsFr),
         findall(o(Pt, Cat, W), member(var(Pt, fr, Cat, W), VarsFr), Deux0),
         include({N}/[o(Pt, _, _)]>>( Pt = p(N, _, _) ), Deux0, Deux),
         libelles_du_graphe(N, fr, Par, MotFr, LibsFr)
@@ -661,13 +716,19 @@ cote(N, P, L, herite, Occs, Vars, Ids, Config) :- !,
 cote(N, _, L, propre, Occs, Vars, [], _) :-
     findall(var(p(N, L, A), L, Cat, W), member(occ(A, Cat, W), Occs), Vars).
 
+% le point de la clé d'une langue et la contrainte qui le classe ; aucun des deux quand les clés des libellés diffèrent (§ 4.7)
+point_de_cle(_, _, _, _, _, _, divergentes(_), [], [], abstention(cles_divergentes)) :- !.
+point_de_cle(Config, N, P, L, Classifieur, CleP, Mot, [var(PCle, L, n, Mot)], Cons, Info) :-
+    PCle = p(N, L, CleP),
+    contraintes_cls(Config, N, P, L, Classifieur, PCle, Cons, Info).
+
 contraintes_cls(Config, N, P, L, Classifieur, PCle, Cons, Info) :-
     (   Classifieur = abstention(R) -> Cons = [], Info = abstention(R)
     ;   Classifieur = tetes(As),
         (   definitions:type_libelle(N, T), T \== classe -> Cons = [], Info = abstention(type_de_la_notation(T))
         ;   definitions:type_libelle(P, T2), T2 \== classe -> Cons = [], Info = abstention(type_de_l_en_tete(T2))
         ;   iconclass:libelle(N, L, Texte0), coordination(L, Texte0) -> Cons = [], Info = abstention(coordination_et)
-        ;   once(iconclass:libelle(N, L, Texte)),
+        ;   libelle_canonique(N, L, Texte),
             maplist({N, L}/[A, p(N, L, A)]>>true, As, Xs),
             F = Config.p_cls,
             maplist({N, PCle, L, Texte, F}/[X, classement(N, PCle, X, libelle(L, Texte))-F]>>true, Xs, Prs),
@@ -758,11 +819,12 @@ apparier(Config, N, cote(en, Uns, LibsEn), cote(fr, Deux, LibsFr), Cons, Apps, g
     sommets_des_points(en, Uns, SPEn, C0, C1), sommets_des_points(fr, Deux, SPFr, C1, C2),
     aretes(SPEn, SPFr, Aretes), aretes_vitales(Aretes, VitalesPoints),
     ( ( LibsEn = [_, _|_] -> true ; LibsFr = [_, _|_] ) -> Multi = oui ; Multi = non ),
-    foldl(sommets_du_libelle(en, Multi, Uns), LibsEn, GEn, LibresEn, C2, C3),
-    foldl(sommets_du_libelle(fr, Multi, Deux), LibsFr, GFr, LibresFr, C3, C4),
+    foldl(sommets_du_libelle(en, Multi, Uns), LibsEn, GEn, LibresEn, ClesEn, C2, C3),
+    foldl(sommets_du_libelle(fr, Multi, Deux), LibsFr, GFr, LibresFr, ClesFr, C3, C4),
     findall(V, ( member(SE, GEn), member(SF, GFr), aretes(SE, SF, A), aretes_vitales(A, V) ), ParCouple0),
     (   Multi == oui
-    ->  sommets_de_la_reunion(en, Uns, LibresEn, SUEn, C4, C5), sommets_de_la_reunion(fr, Deux, LibresFr, SUFr, C5, C),
+    ->  sommets_de_la_reunion(en, Uns, LibresEn, ClesEn, SUEn, C4, C5),
+        sommets_de_la_reunion(fr, Deux, LibresFr, ClesFr, SUFr, C5, C),
         aretes(SUEn, SUFr, AU), aretes_vitales(AU, VU), ParCouple = [VU|ParCouple0]
     ;   ParCouple = ParCouple0, C = C4
     ),
@@ -802,7 +864,7 @@ libelles_du_graphe(N, L, Par, MotCle, Libs) :-
     maplist(libelle_du_graphe(L, As, MotCle, Groupes), Groupes, Libs).
 
 libelle_du_graphe(L, As, MotCle0, Groupes, Parties, lib(MotCle, Mots)) :-
-    (   Groupes = [_] -> MotCle = MotCle0 ; mot_cle_du_libelle(L, Parties, mot(MotCle)) ),
+    (   Groupes = [_] -> MotCle = MotCle0 ; mot_cle_du_libelle(L, Parties, mot(MotCle, _)) ),
     ( cle_du_groupe(Parties, Rc, B, _) -> true ; Rc = 0, B = 0 ),
     memberchk(p(1, _, _, Ph1), Parties), phrases_jetons(Ph1, 1, Js1),
     findall(J, ( member(p(R, _, Ms, Ph), Parties), jetons_hors_tete(R, Ms, Ph, As, J) ), Js2),
@@ -837,8 +899,8 @@ sens_des_categories(L, Cats, W, S, C0, C) :-
 % les sommets d'un libellé. Avec un seul libellé par langue : tous les points, et les mots pleins qu'aucun point ne couvre
 % (un point couvre ses ancres ; la clé, si elle a un sens, les mots de la clé). Avec plusieurs : un point n'est un sommet que
 % s'il a dans ce libellé une occurrence : la sienne (ancre et mot ; pour la clé, le mot de la clé), ou un mot libre égal
-% Libres : les mots de ce libellé qui ne sont l'occurrence d'aucun point
-sommets_du_libelle(L, Multi, Points, lib(MotCle, Mots0), Sommets, Libres, C0, C) :-
+% Libres : les mots de ce libellé qui ne sont l'occurrence d'aucun point ; Cle : sa clé, quand elle est un sommet sans point
+sommets_du_libelle(L, Multi, Points, lib(MotCle, Mots0), Sommets, Libres, Cle, C0, C) :-
     sens_memo(L, n, MotCle, SensCle, C0, C1),
     ( SensCle == [] -> Mots = Mots0, Occurrence = [] ; exclude(dans_la_cle, Mots0, Mots), Occurrence = [MotCle-SensCle] ),
     (   Multi == non -> Presents = Points ; include(present_dans(MotCle, Mots0), Points, Presents) ),
@@ -849,7 +911,7 @@ sommets_du_libelle(L, Multi, Points, lib(MotCle, Mots0), Sommets, Libres, C0, C)
     ;   ord_subtract(Points, Presents, Absents),
         foldl(retrouver, Absents, Retrouves0, Libres0-Occurrence, Libres-Reste), append(Retrouves0, Retrouves),
         % la clé de ce libellé, quand elle n'est l'occurrence d'aucun point, reste un sommet
-        (   Reste = [W-S], \+ memberchk(o(p(_, _, cle(_)), _, W), Presents) -> Cle = [s(tok(cle), S)] ; Cle = [] )
+        (   Reste = [W-S], \+ memberchk(o(p(_, _, cle(_)), _, W), Presents) -> Cle = [s(tok(cle(W)), S)] ; Cle = [] )
     ),
     append(Presents, Retrouves, Ps),
     sommets_des_points(L, Ps, SP, C1, C2),
@@ -880,13 +942,14 @@ couvert(Ancres, tok(A, _, _, _)) :- ord_memberchk(A, Ancres).
 
 sommet_libre(L, tok(A, Cats, W, _), s(tok(A), S), C0, C) :- sens_des_categories(L, Cats, W, S, C0, C).
 
-% la réunion des libellés d'une langue : tous les points, et les mots de chaque libellé qui n'y sont l'occurrence d'aucun
-% point (l'occurrence d'un point dans un libellé n'est pas un second sommet)
-sommets_de_la_reunion(L, Points, LibresParLibelle, Sommets, C0, C) :-
+% la réunion des libellés d'une langue : tous les points, les mots de chaque libellé qui n'y sont l'occurrence d'aucun
+% point (l'occurrence d'un point dans un libellé n'est pas un second sommet) et les clés restées sans point (une par mot)
+sommets_de_la_reunion(L, Points, LibresParLibelle, ClesParLibelle, Sommets, C0, C) :-
+    append(ClesParLibelle, Cles0), sort(Cles0, Cles),
     append(LibresParLibelle, Libres0), sort(Libres0, Libres),
     sommets_des_points(L, Points, SP, C0, C1),
     foldl(sommet_libre(L), Libres, SL, C1, C),
-    append(SP, SL, Sommets).
+    append([SP, SL, Cles], Sommets).
 
 % les faits sens(Langue, Mot, Synset) qui créent l'arête (tous les synsets communs), chacun avec son statut
 liens_de_l_arete(Att, Uns, Deux, Cache, U-V, Liens) :-
