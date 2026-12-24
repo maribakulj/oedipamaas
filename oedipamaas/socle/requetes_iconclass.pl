@@ -82,7 +82,8 @@
     raison finale en porte une dont la règle n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
     (R3), il ne la rend ni compilee ni partielle en silence. Au codage une compilation renforcée est au plus etablissable (R4).
 */
-:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
+:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3,
+                                lectures_de_la_compilation/4 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -99,6 +100,9 @@
 :- use_module(fidelite, []).
 :- use_module(necessaire_separee, []).
 :- use_module(empreinte_code, []).
+:- use_module(lectures_grammaire, []).
+:- use_module(lectures_iconclass, []).
+:- use_module(lectures_compilation, []).
 
 compiler(N, L, Compilation) :-
     compiler_brute(N, L, C0),
@@ -136,10 +140,12 @@ compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons
     (   pas_pris_en_charge(N, Type0, R)
     ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [R], Famille = Type0-aucune
     ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs00), E, ( Rs00 = [exception(E)], F = aucune, Type = Type0 ))
-    ->  partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
+    ->  partition(est_nouvelle, Rs00, Nv00, Rs0),            % les raisons des corrections conservatrices
+        ( selectchk(nouvelle(corrections_dues), Nv00, Nv0) -> Dues = oui ; Nv0 = Nv00, Dues = non ),
         (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
-        ;   S0 = requete(N, F), N0 = requete(N, Fn),
-            requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
+        ;   S0 = requete(N, F),
+            requetes:bien_formee(S0, Es),
+            ( Fn == aucune -> N0 = aucune, Esn = [] ; N0 = requete(N, Fn), requetes:bien_formee(N0, Esn) ),   % étape 1 : une nécessaire projetée vide
             append([Es, Esn], Ef),
             Famille0 = Type,
             decision_de_statut(Ef, Rs0, Decision),
@@ -150,6 +156,12 @@ compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons
                 statut_apres_corrections(Nv, Rs0, Statut, Raisons),
                 (   Statut == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
                 ;   Suff = S0, Nec = N0
+                )
+            ;   Dues == oui                                                  % étape 1 : partielle par les lectures seulement
+            ->  corrections_conservatrices(N, L, Type, F, Nv0, Nv),
+                statut_apres_corrections(Nv, Rs0, Statut0, Raisons),
+                (   Statut0 == non_prise_en_charge -> Statut = Statut0, Suff = aucune, Nec = aucune
+                ;   Statut = partielle, Suff = S0, Nec = N0
                 )
             ;   Statut = partielle, Raisons = Rs0, Suff = S0, Nec = N0
             ),
@@ -260,6 +272,16 @@ compiler_(N, L, genre, genre, F, F, Rs) :- !,
     garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rs).
 compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
+    compiler_scene(N, L, Ph, Fs, F0, Fn0, Rs0, Gs, Fixes),
+    avec_les_lectures(N, L, scene, Net, Ph, Fs, anc(F0, Fn0, Rs0, Gs, Fixes), F, Fn, Rs).
+compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
+    partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
+    compiler_classe(N, L, Ph, Fs, F0, Fn0, Rs0, Gs, Fixes),
+    avec_les_lectures(N, L, classe, Net, Ph, Fs, anc(F0, Fn0, Rs0, Gs, Fixes), F, Fn, Rs).
+
+% la compilation d'une scène sans lectures multiples (celle d'avant l'étape 1) ; Gs : les aspects ; Fixes : les raisons qui ne
+% dépendent pas du graphe de la partie propre
+compiler_scene(N, L, Ph, Fs, F, Fn, Rs, Gs, Fixes) :-
     graphe_requete(Fs, Ph, all, Cs0, Ra0),
     heritage(N, L, Cs0, Cs1), liens_apres_heritage(Cs0, Cs1, Rh),
     aspects(N, L, Gs, Rg), append(Cs1, Gs, Cs),
@@ -267,9 +289,9 @@ compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
     couverture_etendue(L, Ph, Cs1, etendu, Rx),
     parentheses_non_lues(N, L, Rp),
     verbe_seul_leve(N, L, F, Ra0, Ra, Rv),
-    append([Ra, Rh, Rm, Rg, Rp, Rx, Rv], Rs).
-compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
-    partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
+    append([Ra, Rh, Rm, Rg, Rp, Rx, Rv], Rs),
+    append(Rg, Rp, Fixes).
+compiler_classe(N, L, Ph, Fs, F, Fn, Rs, Gs, Fixes) :-
     definitions:mots(Ph, Ws0), definitions:defini(Ws0, Ws), definitions:segments_complets(L, Ws, Ss),
     findall(Cs1-Ra-S, ( member(S, Ss), debuts_du_segment(S, Ds), graphe_requete(Fs, Ph, debuts(Ds), Cs0, Ra0), Cs0 \== [],
                        heritage(N, L, Cs0, Cs1), liens_apres_heritage(Cs0, Cs1, Rh), append(Ra0, Rh, Ra) ), Alts0),
@@ -290,7 +312,188 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     (   F0 = ou(_) -> garde(c1, fidelite:union_non_resolue(N, L, SsTous, Termes), coordination_non_resolue(Termes), Rc1) ; Rc1 = [] ),
     % C5 : le contexte avant le dernier « : » n'est abandonné que si le terme défini en est un hyponyme
     garde(c5, fidelite:contexte_coupe(L, Ws0, SsTous), contexte_coupe, Rc5),
-    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv], Rs2), sort(Rs2, Rs).
+    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv], Rs2), sort(Rs2, Rs),
+    append([Rg, Rp, Rc1, Rc5], Fixes).
+
+% --- Les lectures multiples (étape 1 : lectures_grammaire, lectures_iconclass, lectures_compilation) ------------------------------
+%
+% avec_les_lectures(+N, +L, +Type, +Net, +Ph, +Fs, +Anc, -F, -Fn, -Rs) : Anc = anc(F0, Fn0, Rs0, Aspects, Fixes), la compilation
+% sans lectures multiples. Une ligne sans site garde cette compilation, à l'octet près. Sinon :
+%   - classe dont une rubrique n'est pas un conjoint de l'arbre : la compilation d'avant à l'identique, plus rubriques_non_lues ;
+%   - coordination active : la suffisante est la conjonction des options restantes, la nécessaire leur disjonction factorisée,
+%     projetée sur les types, noms et genres (à défaut, les événements) ; les raisons sont celles de chaque lecture, celles des
+%     lectures contextualisées, et celles de Anc qui ne dépendent pas du graphe ;
+%   - pronoms seuls (P5) : la compilation d'avant, plus le nom de la personne sur la variable du pronom, que rien ne lie (non_lie) ;
+%   - au-delà de la borne (E6) : la compilation d'avant à l'identique, plus trop_de_lectures(Produit).
+% Une suffisante qui n'implique pas celle d'une ligne compilable d'avant porte suffisante_elargie (§ 7).
+avec_les_lectures(N, L, Type, Net, Ph, Fs, Anc, F, Fn, Rs) :-
+    Anc = anc(F0, Fn0, Rs0, _, _),
+    (   F0 \== aucune, lectures_possibles(Ph)
+    ->  (   lire_les_sites(N, L, Type, Net, Ph, Fs, Lus) -> true
+        ;   throw(error(echec_des_lectures(N, L), context(avec_les_lectures/10, 'la lecture des sites échoue')))      % jamais un repli
+        ),
+        Lus = lus(_, FaitsP, _, Active, _, _),
+        noter_la_capture(Ph, Lus),
+        (   Active == oui, Type == classe, lectures_iconclass:rubriques_non_lues(Ph)
+        % une rubrique que l'arbre ne lit pas comme un conjoint manquerait aux unions, et la nécessaire d'une branche l'exigerait à
+        % tort : la coupe en segments reste, à l'identique, et la ligne est partielle
+        ->  F = F0, Fn = Fn0, append(Rs0, [rubriques_non_lues], Rs1)
+        ;   ( Active == oui -> true ; FaitsP \== [] )
+        ->  compiler_les_lectures(N, Anc, Lus, F, Fn, Rs1)
+        ;   F = F0, Fn = Fn0, Rs1 = Rs0
+        ),
+        marquer_les_corrections_dues(Rs0, Rs1, Rs)
+    ;   F = F0, Fn = Fn0, Rs = Rs0
+    ).
+
+% les corrections conservatrices (C6, C7, C10, C11) ne passent que sur une ligne « compilee jusqu'ici » (decision_de_statut/3) : les
+% raisons qu'ajoutent les lectures ne doivent pas les faire taire. Quand la compilation d'avant les aurait passées, la ligne le
+% marque, et compiler_brute_/4 les passe sur la nouvelle suffisante ; la ligne reste partielle
+marquer_les_corrections_dues(Rs0, Rs1, Rs) :-
+    (   Rs1 \== Rs0, exclude(est_nouvelle, Rs0, Rp), exclude(renforcement:note_de_compilation, Rp, [])
+    ->  Rs = [nouvelle(corrections_dues)|Rs1]
+    ;   Rs = Rs1
+    ).
+
+% un « conj » ou un pronom : la seule source des sites de ce premier incrément
+lectures_possibles(Ph) :-
+    (   member(phrase(Ms), Ph), member(mot(_, _, _, _, _, _, R, _, _), Ms), sub_atom(R, 0, _, _, conj) -> true
+    ;   member(phrase(Ms), Ph), member(mot(_, _, _, _, T, _, _, _, _), Ms), memberchk('PronType'='Prs', T) -> true
+    ).
+
+lire_les_sites(N, L, Type, Net, Ph, Fs, Lus) :-
+    graphe_requete(Fs, Ph, all, Cs, _),
+    lectures_iconclass:ancetres_du_plus_proche(N, Ancetres),
+    lectures_iconclass:personnes_des_ancetres(Ancetres, requetes_iconclass:personne_heritee(L), Personnes),
+    lectures_iconclass:lectures_de_la_ligne(N, L, Type, Ph, Cs, Personnes,
+                                            requetes_iconclass:lire_variante(N, L, Net, Ph),
+                                            requetes_iconclass:distinctions, Lus).
+
+personne_heritee(L, A, Ks) :- personne_de(A, L, Ks).
+
+% lire_variante(+N, +L, +Net, +PhDuLibelle, +Phrases, -lu(Atomes, Raisons)) : une lecture d'une option (un arbre transformé), avec
+% les mêmes contrôles que le segment d'une classe : graphe, héritage, mots non couverts
+lire_variante(N, L, Net, PhLibelle, Ph, lu(Cs, Rs)) :-
+    graphe(N, L, Net, Ph, Fs),
+    graphe_requete(Fs, Ph, all, Cs0, Ra),
+    heritage(N, L, Cs0, Cs), liens_apres_heritage(Cs0, Cs, Rh),
+    mots_non_couverts(L, Ph, Cs, Rm),
+    couverture_etendue(L, Ph, PhLibelle, Cs, etendu, Rx),
+    append([Ra, Rh, Rm, Rx], Rs).
+
+compiler_les_lectures(N, Anc, lus(FaitsC, FaitsP, RaisonsL, Active, Dependants, _), F, Fn, Rs) :-
+    Anc = anc(F0, Fn0, Rs0, Aspects, Fixes),
+    ( Active == oui -> append(FaitsC, FaitsP, Faits) ; Faits = FaitsP ),
+    lectures_compilation:compiler_lectures(Faits, compilation(S, Nec0, _, R1)),
+    (   member(trop_de_lectures(P), R1)
+    ->  F = F0, Fn = Fn0, append(Rs0, [trop_de_lectures(P)], Rs)
+    ;   S == aucune
+    ->  F = F0, Fn = Fn0, append(Rs0, [lectures_sans_condition], Rs)
+    ;   Active \== oui
+    ->  lectures_compilation:conjonction_canonique([S], Sp),
+        joindre(F0, Sp, F1),
+        necessaire_des_lectures(Nec0, Dependants, Np), joindre(Fn0, Np, Fn),
+        composantes_de(F1, Ks), ( Ks = [_, _|_] -> maplist([K, X]>>( K = [X|_] ), Ks, Xs), Rp = [non_lie(Xs)] ; Rp = [] ),
+        append([Rs0, R1, Rp], Rs1), elargie(Rs0, F0, F1, Re), append(Rs1, Re, Rs),
+        lier_les_contraintes(N, Faits, F1, F)
+    ;   ( Aspects == [] -> Fa = S ; conjoints_de(S, Ss), append(Ss, Aspects, As), et_ou_un(As, Fa) ),
+        lier_les_contraintes(N, Faits, Fa, F),
+        necessaire_des_lectures(Nec0, Dependants, Fn),
+        include(raison_hors_du_graphe, Rs0, Rb),
+        non_lie_des_lectures(S, Rl),
+        elargie(Rs0, F0, F, Re),
+        append([Fixes, Rb, RaisonsL, Rl, R1, Re], Rs1), list_to_set(Rs1, Rs2),
+        exclude(recuperation, Rs2, Rs)
+    ).
+
+recuperation(recuperee(_)).
+
+conjoints_de(et(Fs), Fs) :- !.
+conjoints_de(F, [F]).
+
+% lier_les_contraintes(+N, +Faits, +F0, -F) : la suffisante réunit les options entières de sites différents ; une contrainte (meme,
+% distincts) d'une option peut alors comparer un référent que les autres options n'introduisent que dans une branche d'un « ou »
+% (ou dans une branche vide). La suffisante exige alors aussi les atomes qui introduisent ce référent (type, nom, genre, événement ;
+% à défaut tout atome qui le porte), pris dans les faits : elle n'en devient que plus stricte. Un référent qu'aucun atome des faits
+% ne porte reste tel quel : la requête est mal formée et la ligne invalide, jamais une contrainte retirée.
+lier_les_contraintes(N, Faits, F0, F) :-
+    requetes:bien_formee(requete(N, F0), Es),
+    findall(V, ( member(E, Es), referent_non_lie(E, F0, V) ), Vs0), sort(Vs0, Vs),
+    findall(A, ( member(V, Vs), atome_d_introduction(Faits, V, A) ), As0), sort(As0, As1),
+    conjoints_de(F0, Cs),
+    exclude(parmi_les_conjoints(Cs), As1, As),            % (pas de lambda à variable globale : sous yall, elle serait locale)
+    (   As == [] -> F = F0
+    ;   append(Cs, As, Tout), et_ou_un(Tout, F1),
+        lier_les_contraintes(N, Faits, F1, F)
+    ).
+
+parmi_les_conjoints(Cs, A) :- memberchk(A, Cs).
+
+referent_non_lie(variable_sans_atome(V), _, V).
+referent_non_lie(contrainte_non_liee(Co), F, V) :-          % une variable de la contrainte qu'aucun conjoint de tête n'introduit
+    requetes:variables(Co, Vs), member(V, Vs), conjoints_de(F, Cs),
+    \+ ( member(C, Cs), requetes:atome(C), requetes:variables(C, Vc), memberchk(V, Vc) ).
+
+atome_d_introduction(Faits, V, A) :-
+    findall(B, ( member(fait_en(_, G), Faits), atome_de(G, B), requetes:variables(B, Vb), memberchk(V, Vb) ), Bs0), sort(Bs0, Bs),
+    include(introduit_un_referent, Bs, Is),
+    ( Is == [] -> member(A, Bs) ; member(A, Is) ).
+
+introduit_un_referent(A) :- functor(A, F, _), memberchk(F, [type, nom, genre, evenement]).
+
+atome_de(et(Fs), A) :- !, member(F, Fs), atome_de(F, A).
+atome_de(ou(Fs), A) :- !, member(F, Fs), atome_de(F, A).
+atome_de(A, A) :- requetes:atome(A).
+
+joindre(F0, aucune, F0) :- !.
+joindre(aucune, G, G) :- !.
+joindre(F0, G, F) :- conjoints_de(F0, A), conjoints_de(G, B), append(A, B, C), et_ou_un(C, F).
+
+% la nécessaire de requete_compilee/8 (A5) : projetée sur les types, noms et genres, à défaut sur les événements
+necessaire_des_lectures(Nec0, Dependants, Fn) :-
+    lectures_compilation:retirer_atomes(Dependants, Nec0, Nec1),
+    lectures_compilation:projeter_formule([type, nom, genre], Nec1, Fn0),
+    ( Fn0 == aucune -> lectures_compilation:projeter_formule([evenement], Nec1, Fn) ; Fn = Fn0 ).
+
+% les raisons de la compilation d'avant qui ne portent pas sur le graphe de la partie propre, et restent donc vraies de ses lectures
+raison_hors_du_graphe(construction_negative(_)).
+raison_hors_du_graphe(construction_modale(_)).
+raison_hors_du_graphe(metalangage(_)).
+raison_hors_du_graphe(gerondif_reecrit(_, _)).
+raison_hors_du_graphe(lemme_corrige(_, _, _)).
+raison_hors_du_graphe(gerondif_non_reecrit(_)).
+
+% suffisante_elargie : la ligne d'avant était compilable (aucune raison qui ne soit une note) et la nouvelle suffisante ne
+% l'implique pas
+elargie(Rs0, F0, F, Re) :-
+    (   \+ member(nouvelle(_), Rs0), exclude(renforcement:note_de_compilation, Rs0, []), \+ lectures_compilation:implique_formule(F, F0)
+    ->  Re = [suffisante_elargie]
+    ;   Re = []
+    ).
+
+composantes_de(F, Ks) :- requetes:atomes(F, As0), findall(A, member(_-A, As0), As), composantes(As, Ks).
+
+% la compositionnalité (C2) reste exigée des lectures : chaque variante ne lit qu'un conjoint, la conjonction de coprésence peut
+% réunir des parties que rien ne lie. La raison est portée si une clause de la suffisante des faits n'est pas connexe (une
+% alternative ne l'est pas pour autant) ; la première dans l'ordre standard. Au plus 4 096 clauses (la borne est contrôlée avant).
+non_lie_des_lectures(S, Rs) :-
+    findall(Xs, ( lectures_compilation:clause_de_formule(S, C0), sort(C0, C), composantes(C, Ks), Ks = [_, _|_],
+                  maplist(premiere, Ks, Xs) ), Xss0),
+    sort(Xss0, Xss),
+    ( Xss = [Xs1|_] -> Rs = [non_lie(Xs1)] ; Rs = [] ).
+premiere([X|_], X).
+
+% la capture des faits d'une ligne, pour la sortie vers l'étape 2 (lectures_sortie) : seulement quand elle est demandée
+noter_la_capture(Ph, Lus) :-
+    ( nb_current(lectures_capture, attente) -> nb_setval(lectures_capture, capture(Ph, Lus)) ; true ).
+
+% lectures_de_la_compilation(+N, +L, -Compilation, -Capture) : compiler/3, avec les faits des lectures de la ligne ; Capture =
+% capture(Phrases, lus(…)) ou aucune (ligne sans site)
+lectures_de_la_compilation(N, L, Compilation, Capture) :-
+    setup_call_cleanup(nb_setval(lectures_capture, attente),
+                       ( compiler(N, L, Compilation), nb_getval(lectures_capture, C0) ),
+                       nb_setval(lectures_capture, aucune)),
+    ( C0 == attente -> Capture = aucune ; Capture = C0 ).
 
 % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
 % demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/3, comme outils/requetes/compiler_tout.pl)
