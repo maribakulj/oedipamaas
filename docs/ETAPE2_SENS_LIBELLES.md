@@ -435,6 +435,18 @@ par lecture, retire la valeur dans toutes. Le domaine restant d'un point est l'*
 les lectures. C'est la supervaluation appliquée aux choix de la ressource elle-même : ce qui n'est vrai que dans
 certaines lectures n'est pas établi.
 
+**Variantes admissibles, précisées (24/12 soir).**
+- *Variante sans entrée.* Une variante (mot × casse) qui n'a aucun sens dans K n'est pas une lecture lexicale : c'est un
+  échec de recherche, pas un sens possible. Elle ne compte pas dès qu'une autre variante du même jeton a un sens. Si
+  aucune n'en a, le jeton garde une seule lecture, d'inventaire ouvert (⊥). La règle vaut pour la casse comme pour le
+  mot.
+- *Composé.* Toute suite contiguë de jetons dont la jonction (avec espace, trait d'union ou sans séparateur, sur les
+  lemmes) est un lemme de K, de n'importe quelle catégorie (« strike a blow » compris), donne une variante de découpage.
+  Ajouter une variante n'ajoute jamais de retrait : la définition large est la plus prudente.
+- Une forme de base omise par le calcul (« kitchen-utensils » → « kitchen-utensil ») est un défaut du calcul.
+- Conséquence acceptée : un point composé ne reçoit jamais de retrait, puisque la lecture en jetons séparés reste
+  admissible.
+
 **Conséquences.**
 - Le résultat ne dépend plus d'aucun choix de la ressource, et le vérificateur n'a plus à contrôler un choix : il
   énumère les lectures lui-même, depuis l'analyse du libellé, et refait le point fixe dans chacune.
@@ -546,6 +558,7 @@ version_typage(v(Version, empreintes(Entrees), borne_cas(B))).
 point(P, N, L, Ancre, Cat, Mot).          % P = p(N, L, Ancre), canonique ; formes d'ancre ci-dessous (§ 4.7)
 domaine_initial(P, Valeurs, Inventaire).  % Valeurs triées ; bot si ouvert ; Inventaire = clos(Fondement) | ouvert
 exclusion(P, V, Contrainte, Premisses).   % Contrainte = cat | trad(P2) | cls(P2) | ac(Comp, Supports)
+                                          % | lectures([C1, C2, …]) : selon les lectures (§ 4.8)
 domaine(P, Restant, Etat).                % Etat = fixe | ouvert | vide | inchange
 meme_point(P1, P2, prefixe_herite(Parent)).
 appariement(N, Pen, Pfr, vitale(Aretes)). % l'arête est dans tout couplage maximum ; Aretes : le graphe A_N
@@ -588,6 +601,43 @@ suspension(P, cls(Q), Verbes).            % axiome suspendu (§ 4.6) pour la con
 - **Attestation.** `--attestation=F` : `F` est le `provenance_lexicale.pl` de `outils/k/attester_accord.pl`
   (`docs/ATTESTATION_ACCORD.md`) ; il est lu, jamais consulté, et entre dans l'empreinte. Sans l'option (le défaut),
   aucun lien français n'est attesté.
+- **Les variantes d'une lecture (§ 4.8), précisément.** Le vérificateur les recalcule de la même façon, depuis l'analyse.
+  - *Mot d'un jeton* : la forme et le lemme de l'analyse, tels qu'écrits et en minuscules, le mot retenu par les définitions
+    et, en anglais, les formes de base WordNet de la forme. **Non fixé par le § 4.8 (question ouverte) :** le
+    statut d'une variante sans sens dans K (« symbols »). Le calcul la compte, à la lettre : elle donne un inventaire vide,
+    ouvert.
+  - *Composé contigu* (nom composé d'un en-tête ; clé d'au moins deux jetons, ponctuation exceptée) : le texte écrit (tel
+    quel et en minuscules), les suites d'une variante par jeton séparées par des espaces, et le mot retenu. Une clé d'un seul
+    jeton est ce jeton : ses variantes et le texte écrit.
+  - *Point* : un seul choix, sur les mots de toutes ses occurrences. Un point d'en-tête hérité et le point qui lui est
+    identique (et les jetons d'un composé hérité, séparés) ont le même choix : les mots du libellé de P et de toutes les
+    notations qui le recopient.
+  - *Inventaire* : à casse exacte (`adaptateur_historique`) ou sans casse (`k_sans_casse`), sous la catégorie du point ; pour
+    le sommet d'un graphe complet, aussi sous les catégories de ses jetons.
+  - *Découpage* : le composé est un sommet seulement sous un choix où il a un sens ; sinon, ou au choix, ses jetons sont des
+    sommets et le point composé n'en est pas un.
+  - Les choix de même effet (les mêmes ensembles de sens) sont une seule lecture. Le nombre de lectures d'une notation est le
+    produit de ces choix ; au-delà de B (`borne_cas`), la notation n'est pas lue (aucun point, aucune exclusion).
+- **La composition des notations.** Des sœurs partagent le point d'en-tête : les lectures jointes d'une famille sont le
+  produit des lectures des notations et ne sont pas énumérées. Pour chaque choix des mots partagés, chaque notation est lue
+  seule ; un point partagé garde l'intersection, sur les notations, de l'union, sur leurs lectures, des valeurs possibles ;
+  une valeur ainsi retirée est retirée de toute la famille, et l'on recommence jusqu'au point fixe. Une valeur n'est retirée
+  que si elle l'est dans chaque lecture jointe ; le résultat est exact quand aucun retrait ne se propage d'un point partagé
+  à un autre, et sinon retire moins, jamais plus.
+- **Une valeur possible.** Une valeur v est possible dans une lecture si elle reste dans le domaine, ou si ⊥ y reste et que
+  v n'est pas dans l'inventaire de cette lecture (⊥ désigne un concept hors de l'inventaire, D2). `domaine_initial/3` est
+  l'union des inventaires des lectures (ouvert si l'une l'est) ; `domaine/3` est l'union des valeurs possibles, les
+  concepts hors de tous les inventaires restant compris dans ⊥.
+- **Citation d'une exclusion (§ 4.8).** La forme de `exclusion/4` ne change pas. Ses prémisses sont l'**union** des
+  prémisses de chaque lecture de la notation qui retire la valeur (en famille : la première, dans l'ordre standard, dont
+  aucune lecture ne la garde possible, sous chaque choix des mots partagés) : les prémisses du retrait dans la lecture ;
+  quand la valeur n'est pas dans l'inventaire de la lecture, les faits de cet inventaire (`sens/4`, `exhaustif/1`) et, s'il
+  est ouvert, les prémisses du retrait de ⊥. L'union suffit à la certification : l'exclusion dépend de toutes ces
+  prémisses à la fois. La contrainte est celle des lectures si elles ont la même ; sinon `lectures([C1, C2, …])`, triée.
+  Le vérificateur n'a pas à relire ce découpage : il énumère les lectures et refait le point fixe.
+- **Appariements et témoins.** Un `appariement/4` est écrit pour chaque arête retenue dans au moins une lecture ; ses arêtes
+  sont l'union de celles du graphe des points. Le témoin d'une composante (les points liés dans au moins une lecture) est
+  l'affectation d'une lecture jointe.
 - **INV-Δ7.** Le chargeur refuse une ressource dont la fermeture des `meme_point/3` réunit deux occurrences d'une même
   notation dans une même langue.
 - **Rapport.** Il compte les exclusions évitées par le statut `indice` et par les suspensions (calculs de diagnostic,
