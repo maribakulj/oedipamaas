@@ -383,6 +383,14 @@ Ce rectificatif l'emporte sur les §§ 4.2 à 4.6 là où ils diffèrent. Il sui
     chacun a la forme stricte ; une arête n'est vitale que si elle l'est pour chacun.
   - *Fichier d'attestation sans assertion validée* : il est lu ; tous les liens restent en hypothèse. Ce n'est pas une
     erreur.
+  - *Sommet sans point* : un mot plein qu'aucun atome n'emploie (mot d'une clé sans sens dans K, NUM, mot d'un second
+    libellé) est un sommet du graphe d'appariement, pas un point. Il peut seulement rendre une arête non vitale ; il ne
+    reçoit ni n'entraîne aucune exclusion. Une arête n'est vitale que si elle l'est dans le graphe complet et dans le
+    graphe des seuls points.
+  - *Plusieurs libellés dont les clés diffèrent* : abstention pour le point de clé de cette langue (aucun point, aucune
+    exclusion), afin que le résultat ne dépende pas de l'ordre des libellés.
+  - *Fichier d'attestation vide* (aucune assertion) : lu par le calcul et par le vérificateur ; tous les liens restent en
+    hypothèse.
   - *Analyses des parenthèses* (`typage_parentheses.pl`) : elles entrent dans l'empreinte de la ressource.
 - **Fondements de Q-A, en configuration.** P_pref, P_cls et P_trad ont chacun leur fondement, `hypothese` par défaut,
   en attendant la décision de la propriétaire. Une recommandation lui est faite : P_pref et P_trad ensemble, sous les
