@@ -170,6 +170,9 @@ valeur par défaut d'une ressource, et non une règle du moteur. Un verbe dont l
 **Prérequis.** Les cadres verbaux de WordNet ne sont pas dans la base du moteur (`analyse_corrigee.pl`, l. 41, le
 dit). Ils sont dans la distribution Prolog de WordNet 3.0 (`wn_fr.pl`, 21 649 faits) et s'importent comme une
 ressource, avec sa mesure, sous D17. VerbNet est la seconde attestation des restrictions (§ 3.2).
+L'import des deux (cadres de WordNet et de VerbNet, avec leur provenance par lignée) est proposé par la PR 111
+(`docs/CADRES_VERBAUX.md`) ; la correspondance de VerbNet vers les sens de WordNet dépend des deux ressources et ne
+compte que pour un témoin.
 
 ## 5. Désignation et noms propres (pour la PR 107)
 
