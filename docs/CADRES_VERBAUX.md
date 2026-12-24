@@ -69,9 +69,12 @@ Ce qui en découle, par la règle des lignées (`accord.pl`, `independants/3`) :
 - **Le lien qui les met en face l'un de l'autre n'a qu'un témoin.** Pour comparer un cadre de VerbNet au sens WordNet d'un
   verbe, il faut la correspondance de VerbNet vers WordNet. Elle est rédigée par l'équipe de VerbNet, et sa lignée contient
   WordNet. Chaque `vn_membre` porte donc `correspondance(…)` : un consommateur qui exige deux attestations doit savoir que ce
-  pas n'en a qu'une. Une correspondance que VerbNet marque d'un « ? » est `incertaine` (92 cas, qui tombent tous sur des
-  sens déjà couverts par une clé certaine). Sur 25 047 sens de verbes de WordNet 3.0, 6 733 (26,9 %) ont une
-  correspondance certaine ; par synset, 4 872 sur 13 767 (35,4 %).
+  pas n'en a qu'une. Une correspondance que VerbNet marque d'un « ? » est `incertaine` (92 clés, 91 sens). **54 de ces
+  sens n'ont aucune clé certaine** : écarter les correspondances incertaines les perd. Sur 25 047 sens de verbes de
+  WordNet 3.0, 6 679 (26,7 %) ont une correspondance certaine, et 6 733 en ont une, certaine ou incertaine ; par synset,
+  4 837 sur 13 767 (35,1 %) ont une correspondance certaine. (Une première version de ce paragraphe donnait 6 733 et 4 872
+  pour les seules certaines, et disait que les incertaines tombaient toutes sur des sens couverts : c'était faux, corrigé
+  après la contre-revue de la PR 111.)
 - **Aucune table des restrictions vers les fichiers lexicographiques de WordNet** (`animate` vers `noun.person`…) n'est
   importée : VerbNet 3.3 n'en contient pas (seul `vn_schema-3.xsd` énumère les traits), et aucune source publiée n'a été
   vérifiée. En écrire une à la main demanderait une source.
@@ -118,13 +121,22 @@ Cette lecture corrige la mention « à reconfirmer » de `INSTALLATION.md`.
 
 ## 5. Reproduction
 
+    mkdir -p /home/user/donnees/ressources/verbnet && cd /home/user/donnees/ressources/verbnet
     curl -sSLO https://verbs.colorado.edu/verb-index/vn/verbnet-3.3.tar.gz      # SHA-256 28c45504…02b9c
-    mkdir -p x && tar -xzf verbnet-3.3.tar.gz -C x
+    curl -sSLO https://verbs.colorado.edu/~mpalmer/projects/verbnet/license.3.0.txt   # SHA-256 6a28570a…2f13f
+    mkdir -p x && tar -xzf verbnet-3.3.tar.gz -C x                            # donne x/verbnet3.3/
+    cd /home/user/oedipamaas
     swipl --stack-limit=4g outils/k/importer_cadres_verbaux.pl --sortie /home/user/donnees/k/cadres_2412_v03 --date 2026-12-24
+
+Les défauts lisent VerbNet dans `/home/user/donnees/ressources/verbnet/x/verbnet3.3`, sa licence dans
+`/home/user/donnees/ressources/verbnet/license.3.0.txt`, WordNet dans `/home/user/donnees/WordNet-3.0/dict` (et sa licence
+dans `/home/user/donnees/WordNet-3.0/LICENSE`), WNprolog dans `/home/user/donnees/prolog` ; `--verbnet`,
+`--licence-verbnet`, `--wordnet` et `--wnprolog` les changent. Les chemins des deux licences sont écrits dans l'en-tête du
+fichier produit : l'empreinte publiée ci-dessous vaut pour ces chemins par défaut.
 
 Sortie : `cadres_verbaux.pl` (SHA-256 `a39151fe…778c` ; la 0.2 donnait `69306ca3…55f1`, la 0.1 `425feaf5…25e5`), `rapport.txt` et `MANIFESTE.pl`, qui empreint chaque fichier lu.
 Deux exécutions donnent les mêmes octets (vérifié le 24/12). Gardes : une option inconnue est une erreur ; `--sortie` ne
-peut être ni un dossier qui contient un `k.pl`, ni un dossier du dépôt. Durée : quelques secondes. Rien n'entre dans K ni dans le
+peut être ni un dossier qui contient un `k.pl`, ni un dossier d'un dépôt git (liens symboliques résolus). Durée : quelques secondes. Rien n'entre dans K ni dans le
 moteur : les consommateurs (PR 109) lisent ce fichier.
 
 ## 6. Contrôle sur les verbes du § 6 des principes
@@ -143,7 +155,7 @@ aucune classe : VerbNet ne lui donne pas ce sens.
   ont leur fait `vn_membre(…, aucune, …)` ; une clé dont le lemme n'est pas dans le synset est rapportée au lieu d'élargir
   au synset entier (0 cas).
 - Les prépositions sont lues en liste ou en classe (§ 2) : 0 préposition reste un atome du type `'about | of'`, et
-  152 cadres gardent la classe sémantique de leur préposition au lieu de `quelconque`.
+  149 cadres gardent la classe sémantique de leur préposition au lieu de `quelconque`.
 
 ## 8. Version 0.3
 

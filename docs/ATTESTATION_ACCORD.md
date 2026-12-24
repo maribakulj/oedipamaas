@@ -190,10 +190,13 @@ Une connaissance attestée par accord se présente donc toujours comme « attest
 
     swipl --stack-limit=8g outils/k/attester_accord.pl --sortie /home/user/donnees/k/accord_2412_v02 --date 2026-12-24 \
           --k /home/user/donnees/k/iconclass_04_aat202612
-    # la mesure du 24/12 : --lignees oedipamaas/k/configs/lignees_0_1.pl --sortie /home/user/donnees/k/accord_2412
+    # la mesure du 24/12 (archive accord_2412) : au commit ae113f6, avec --lignees oedipamaas/k/configs/lignees_0_1.pl
+    #   --sortie /home/user/donnees/k/accord_2412. Au commit courant, --lignees lignees_0_1 ne la rejoue pas à l'octet :
+    #   le filtre des libellés d'Iconclass (coordination, « - HH - ») retient 9 024 libellés bilingues au lieu de 9 831,
+    #   et 40 604 assertions témoignées au lieu de 40 605 ; jugements_accord.pl reste identique.
 
 Gardes : une option inconnue est une erreur ; `--sortie` ne peut être ni le K lu, ni un dossier qui contient un `k.pl`, ni
-un dossier du dépôt.
+un dossier d'un dépôt git (liens symboliques résolus).
 
 Entrées : le K `k_iconclass_0_4_aat202612` du 19/12 (`k.pl`, SHA-256 `a36ed2f6…7d50b5f`, copie
 `/mnt/project-files/donnees_1912/k/iconclass_04_aat202612/`), WordNet 3.0 (`data.noun`), Iconclass (commit `0595358b`).

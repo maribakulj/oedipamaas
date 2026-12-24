@@ -42,6 +42,9 @@
 
 :- dynamic fait_/1.
 
+% le dossier de cette commande (outils/k), noté au chargement, quel que soit le module qui la charge
+:- prolog_load_context(directory, D), retractall(dossier_outil(_)), assertz(dossier_outil(D)).
+
 main :-
     current_prolog_flag(argv, Argv),
     (   catch(options(Argv, Sortie, DWn, DPl, DVn, Lic, Date), E0, ( print_message(error, E0), halt(2) ))
@@ -58,7 +61,7 @@ options(Argv, Sortie, DWn, DPl, DVn, Lic, Date) :-
     opt_ou(Argv, '--verbnet', '/home/user/donnees/ressources/verbnet/x/verbnet3.3', DVn),
     opt_ou(Argv, '--licence-verbnet', '/home/user/donnees/ressources/verbnet/license.3.0.txt', Lic),
     ( append(_, ['--date', Date|_], Argv) -> true ; get_time(T), format_time(atom(Date), '%F', T) ),
-    source_file(user:importer(_, _, _, _, _, _), F), file_directory_name(F, D1), file_directory_name(D1, D2), file_directory_name(D2, Depot),
+    dossier_outil(D1), file_directory_name(D1, D2), file_directory_name(D2, Depot),
     garde_sortie(Sortie, [], Depot).
 opt_ou(Argv, N, D, V) :- ( append(_, [N, V0|_], Argv) -> V = V0 ; V = D ).
 
