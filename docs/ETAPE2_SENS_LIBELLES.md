@@ -402,6 +402,13 @@ Ce rectificatif l'emporte sur les §§ 4.2 à 4.6 là où ils diffèrent. Il sui
   deux points, concurrence les autres arêtes mais n'apparie pas (abstention ; 78 arêtes au 24/12). L'union des sens
   n'est pas monotone : une clé qui a un sens sous sa forme écrite couvre ses jetons et peut rendre une arête vitale
   (11D123(LORRAINE CROSS), 3 exclusions).
+- **Arbitrages après la contre-vérification (choix les plus prudents).**
+  - *Composé contigu* : un composé ne couvre que des jetons contigus du libellé. Un composé non contigu est refusé.
+  - *Mot retenu d'un point* : c'est une fonction fixe de l'analyse, que le vérificateur recalcule : la forme ou le lemme
+    du jeton, et pour l'anglais les formes de base de WordNet (morphologie de WordNet). Tout autre mot rend le point
+    non conforme.
+  - *Casse* : l'inventaire d'un mot est clos sans tenir compte de la casse. Les synsets d'un lemme à majuscule
+    (*Cross*, *Litany*) appartiennent à l'inventaire du mot en minuscules, et réciproquement.
 - **Fondements de Q-A, en configuration.** P_pref, P_cls et P_trad ont chacun leur fondement, `hypothese` par défaut,
   en attendant la décision de la propriétaire. Une recommandation lui est faite : P_pref et P_trad ensemble, sous les
   conditions ci-dessus, avec la clôture de l'inventaire anglais attestée et une mesure d'au moins 368 arêtes forcées
