@@ -114,6 +114,12 @@ la règle, conséquence directe de la décision de la propriétaire sur l'attest
   et `+animate` de VerbNet ne font donc qu'un témoin : la sorte du sujet n'exclut rien aujourd'hui. La **valence**
   (cadre transitif ou non) et les rôles thématiques de VerbNet restent indépendants des cadres de WordNet : la
   contrainte `cadre` (voix, projection des arguments) a bien deux témoins.
+- **Chaque pas d'une exclusion est attesté deux fois, ou l'exclusion n'a pas lieu.** Aucun pas n'est admis comme
+  prémisse. La contrainte `cadre` se décide donc **par lemme**, non par sens : le passif d'un lemme n'est exclu que si
+  aucun sens WordNet du lemme n'a de cadre transitif **et** si aucune classe VerbNet dont le lemme est membre n'en a.
+  C'est le quantificateur du § 3.3 (il suffit d'un sens qui l'admette), et il évite le rattachement des sens WordNet aux
+  classes VerbNet, qui n'a qu'un témoin et dont la lignée contient WordNet. L'appartenance d'un lemme à une classe est
+  une donnée propre de VerbNet.
 - **Une exclusion à une seule attestation** est enregistrée comme `exclusion_non_attestee(Contexte, Justification)`.
   Elle sert au diagnostic, et n'est pas appliquée.
 
