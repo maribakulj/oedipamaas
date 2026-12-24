@@ -102,6 +102,11 @@ taille_memo_graphes(N) :- aggregate_all(count, graphe_memo(_, _), N).
 % Appels imbriqués (une primitive de K qui appelle verifier/6) : chaque appel a son niveau (0 hors de verifier/6 ; variable globale
 % verificateur_niveau, propre au fil) et ne détruit que les tries de son niveau ou d'un niveau plus profond (restes d'un nettoyage
 % interrompu) : le trie de l'appel englobant lui reste. Les fermetures sont vidées à tous les niveaux : l'englobant en tient des copies et recalcule les autres.
+% Fenêtres résiduelles (revue de la PR 114, R2) : il en reste seulement avec deux interruptions indépendantes dans le même appel
+% (une limite d'inférences dans le nettoyage puis un signal pendant le gestionnaire du catch, qui n'est pas protégé des signaux ;
+% ou une erreur dans le but de ranger_trie/3 puis la limite, encore armée, entre retractall et trie_destroy). Elles n'ont d'effet
+% sur aucun verdict : le vidage d'entrée de l'appel suivant efface les clauses ; au plus un trie orphelin reste, que le ramasse-
+% miettes des atomes récupère. Le niveau du vidage refait dans le gestionnaire est fixé par test_verificateur_interruption.pl.
 :- thread_local fermeture_memo/5, pas_memo/2.
 niveau_courant(N) :- ( nb_current(verificateur_niveau, N0), integer(N0) -> N = N0 ; N = 0 ).
 vider_memo_recherche :-
