@@ -210,7 +210,13 @@ pondération d'inclusion (Horvitz-Thompson, estimateur par ratio).
 **Textes annotés.** Le pool d'un texte peut dépasser 60 couples. On annote donc un échantillon de textes : **pilote** de
 10 textes par langue (T-c5), qui mesure la taille réelle des pools, l'accord et la durée ; puis **campagne principale** de
 60 textes par langue (30 de T-c5, 30 de T-réel, stratifiés par genre). Plafond : 4 000 nouveaux couples ; au-delà, le
-nombre de textes est réduit **avant** le tirage, jamais les profondeurs.
+nombre de textes est réduit **avant** le tirage, jamais les profondeurs. Le nombre de textes est fixé d'après la taille
+**moyenne** attendue des textes de la langue, pour que la fraction tirée soit exacte (§ 7.3) : le plafond est donc tenu en
+moyenne, pas à chaque tirage (sur la population des tests, 24 % des tirages le dépassent, de 18 % au quantile à 95 %).
+Une borne dure à fraction exacte reste possible (nombre de textes fixé d'après les plus grands textes, ou d'après un
+quantile de la taille totale) ; c'est à revoir si le plafond engage une dépense. Avec `--reemploi` (campagne qui suit le
+pilote), l'exactitude de la fraction n'est pas établie : un modèle jouet donne un rapport de 0,984 pour les grands textes ;
+ce cas est simulé avant la campagne principale.
 
 ### 3.3 La référence ouverte, pour le rappel
 
@@ -494,8 +500,10 @@ plan qui décide**, pas le compte d'erreurs.
 - **Biais du ratio** (simulation du 24/12, `test_inclusion_simulee.py`) : les totaux de Horvitz-Thompson sont sans biais,
   le ratio ne l'est qu'approximativement (biais d'ordre 1/n). Sur une population défavorable (justesse liée à la taille
   des textes), le biais maximal vaut 0,026 à 6 textes annotés sur 12 par langue, 0,019 à 10 sur 24 (taille du pilote) et
-  0,003 à 60 sur 120. Une précision du pilote peut donc être surestimée de 2 points environ ; c'est dit à côté de chaque
-  estimation du pilote.
+  0,003 à 60 sur 120 (une autre graine donne 0,030 et 0,016 ; au plafond, k_L = 4, il atteint 0,060). Ce ne sont pas des
+  bornes : le signe et la grandeur du biais dépendent de la population. Une précision du pilote peut être surestimée ou
+  sous-estimée de quelques points ; le rapport du pilote le dit à côté de chaque estimation (l'outil d'estimation ne le
+  calcule pas).
 - **Estimation descriptive** (banc de développement, rapports) : estimateur pondéré et intervalle par **bootstrap par
   texte** (on rééchantillonne les textes, avec tous leurs couples jugés, dans chaque strate du tirage, en gardant les poids
   d'inclusion ; 10 000 répliques, graine publique). Il est publié, il ne décide pas.
@@ -515,17 +523,25 @@ plan qui décide**, pas le compte d'erreurs.
   forcé en cas de bootstrap dégénéré ; contre-exemples conservés dans les tests.)
 - **Plan du jeu indépendant (rectificatif du 24/12).** La version précédente prescrivait un tirage aléatoire de textes
   ayant au moins un code de la famille, puis d'un code par texte, et le disait « à probabilités égales ». C'est faux : un
-  code d'un texte qui en porte m_t a la probabilité π = (n/N) × 1/m_t, qui dépend de m_t (simulation : π = 0,40, 0,133 et
-  0,040 pour m_t = 1, 3 et 10, quand n/N = 0,4 ; un texte à un code y pèse 33 % de l'échantillon pour 7 % des codes ;
-  `outils/comparaisons/tests/test_inclusion_simulee.py`). La cellule est la population des codes de la vue retenue, d'une
-  famille et d'une langue, sur l'ensemble des textes du jeu ; N est son nombre de codes, M_t le nombre de ses codes portés
-  par le texte t. Deux plans sont admis, et eux seuls donnent des probabilités égales :
-  - **(P1) tirage aléatoire simple de n codes** parmi les N de la cellule : π = n/N pour chaque code. Un texte peut
+  code d'un texte qui en porte M_t a la probabilité π = (n/T) × 1/M_t, où T est le nombre de textes de la cellule et n
+  le nombre de textes tirés ; elle dépend de M_t (simulation sur 30 textes, 10 à 1 code, 10 à 3 et 10 à 10 : π = 0,40,
+  0,133 et 0,040 pour M_t = 1, 3 et 10, quand n/T = 0,4 ; un texte à un code y pèse 33 % de l'échantillon pour 7 % des
+  codes ; `outils/comparaisons/tests/test_inclusion_simulee.py`). La cellule est la population des codes de la vue
+  retenue, d'une famille et d'une langue, sur l'ensemble des textes du jeu ; T est son nombre de textes, N son nombre de
+  codes, M_t le nombre de ses codes portés par le texte t (à distinguer de m_t, codes jugés du texte, dans la formule de
+  d), et n désigne désormais le nombre de codes tirés. Deux plans sont admis (d'autres donnent aussi des probabilités
+  égales, par exemple le tirage de textes avec tous leurs codes, mais ne sont pas retenus) :
+  - **(P1) tirage aléatoire simple sans remise de n codes** parmi les N de la cellule : π = n/N pour chaque code (avec
+    remise, π vaudrait 1 − (1 − 1/N)^n, et un code pourrait être tiré deux fois). Un texte peut
     fournir plusieurs codes ; d (ci-dessus) le compte, et la borne reste prudente ;
   - **(P2) tirage des textes avec une probabilité proportionnelle à M_t** (tirage systématique sur l'ordre aléatoire des
-    textes, sans remise), puis d'un code uniforme dans le texte : π = (n M_t/N) × 1/M_t = n/N. Il donne un code par
+    textes, sans remise, de pas N/n et de **départ continu** u uniforme sur [0, N/n), ou l'un des N points de pas 1/n ;
+    un départ entier avec un pas arrondi ⌊N/n⌋ ne donne pas des probabilités égales : tailles (1, 1, 1, 1, 6) et n = 3,
+    π = 0,267 et 0,322 au lieu de 0,3), puis d'un code uniforme dans le texte : π = (n M_t/N) × 1/M_t = n/N. Il donne un code par
     texte (d = 1) si n M_t ≤ N pour tout texte ; un texte où n M_t > N est pris avec certitude et fournit
     ⌊n M_t/N⌋ ou ⌈n M_t/N⌉ codes tirés sans remise (π = n/N encore), que d compte.
+  Si l'on demande des familles de plusieurs niveaux, la fraction n/N est la même dans toutes les cellules agrégées (ou la
+  cellule est prise au niveau le plus large demandé) ; sinon le contrôle des probabilités égales refuse la déclaration.
   L'outil de tirage écrit π et la cellule de chaque code ; un test de simulation vérifie, avant le tirage réel, que la
   fréquence d'inclusion de chaque code approche π (comme pour le pool). La borne de décision ci-dessus s'applique, et le
   bootstrap est publié à côté. À probabilités égales et un code par texte, d = 1 et la borne est celle, exacte, de
@@ -539,6 +555,9 @@ plan qui décide**, pas le compte d'erreurs.
   compris, appartient à la vue nommée ; sinon la déclaration est refusée. De même, les codes tirés ont la même probabilité
   d'inclusion dans chaque famille demandée en sortie (quel que soit son niveau) et chaque langue, et dans chaque famille
   N3 du pool et chaque langue, sortie ou non ; sinon la déclaration est refusée.
+- **Outil de tirage du jeu indépendant.** Le plan appliqué par `outils/qualification/tirer_jeu_independant.py` n'est pas
+  vérifié (le script est fermé au développement) ; il ne sert à aucun tirage de qualification tant que ce point reste
+  ouvert (question portée à la propriétaire).
 - R2, R3 et R4 se calculent de la même façon (par texte pour R3, qui compte des textes).
 
 ### 7.4 Ce qui est publié, et sous quelle étiquette

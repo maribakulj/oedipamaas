@@ -111,6 +111,8 @@ sel) et les autres fichiers disent les systèmes. Ils ne doivent avoir accès ni
   le tirage des autres.
 - Ordre des textes : tri par SHA-256 de `[graine,"ordre-textes",langue,fiche,type_de_texte]`. On prend les k_L premiers
   de chaque langue L dans l'ensemble commun, entrelacés (en, fr, …).
+- Tirage du jeu indépendant : hors de cet outil. Le plan de `outils/qualification/tirer_jeu_independant.py` n'est pas
+  vérifié ; ce script ne sert à aucun tirage de qualification tant que ce point reste ouvert (§ 7.3 du protocole).
 - Plafond (§ 3.2, « le nombre de textes est réduit avant le tirage ») : il s'applique à chaque exécution (`--plafond`,
   défaut 4 000) et porte sur la taille **attendue** (somme des probabilités d'inclusion des couples nouveaux, réemplois
   c5 et exécutions précédentes déduits). Le nombre de textes par langue est fixé avant le tirage, sans regarder la taille
