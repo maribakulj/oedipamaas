@@ -24,8 +24,8 @@ dépend pas des jugements) ;
 intervalle descriptif par bootstrap PAR TEXTE (les textes annotés sont rééchantillonnés avec remise dans chaque strate
 de leur tirage, avec tous leurs couples jugés et leurs poids d'inclusion), publié et qui ne décide pas ; repère de
 Clopper-Pearson sur les comptes bruts et indicateurs des niveaux A et B du critère R1 (§ 7.2), avec leur statut
-(« decisionnel » seulement si le plan à probabilités égales est déclaré et que les probabilités d'inclusion de la
-cellule sont égales, « indicatif » sinon, § 7.3).
+(« decisionnel » seulement pour la vue nommée par la déclaration du plan à probabilités égales et si les
+probabilités d'inclusion de la cellule sont égales, « indicatif » sinon, § 7.3).
 """
 import argparse
 import json
@@ -334,8 +334,9 @@ def niveaux(borne):
     """Critère R1 seul (BANC § 7.2), sur la borne de décision du § 7.3. Renvoie les indicateurs des deux niveaux et,
     quand l'un est faux, sa raison.
 
-    Aucune tolérance sur les seuils (§ 7.2 : borne « >= 0,92 », « >= 0,95 ») : la borne calculée est précise à 1e-14
-    environ, et une marge ne pourrait qu'attribuer un niveau à une borne située sous le seuil."""
+    Aucune tolérance sur les seuils (§ 7.2 : borne « >= 0,92 », « >= 0,95 ») : une marge ne pourrait qu'attribuer un
+    niveau à une borne située sous le seuil. Précision de la borne calculée : écart avec la série de référence au pire
+    de l'ordre de 5e-13, au seuil de symétrie (contre-revue de la PR 104)."""
     res = {}
     for nom, seuil in NIVEAUX:
         raison = None
@@ -402,20 +403,40 @@ def _mesure(num, den, colonne_num, colonne_den, justes, n, effet):
     return res
 
 
+def _vue_declaree(vue, selections):
+    """BANC § 7.3 : « La déclaration nomme la vue tirée ». `vue` : None (pas de déclaration), « SYSTEME » (ligne de
+    `seuil` null) ou « SYSTEME@SEUIL » ; `selections` : les (système, seuil) des lignes de la sortie. Renvoie le couple
+    (système, seuil) déclaré, ou None. Toute autre valeur est une erreur, sans repli : en particulier un booléen, qui ne
+    nomme pas de vue, et une vue qu'aucune ligne ne porte (la déclaration serait sans effet, sans le dire)."""
+    if vue is None:
+        return None
+    if not isinstance(vue, str):
+        raise Erreur("plan à probabilités égales : la déclaration doit nommer la vue tirée (SYSTEME ou SYSTEME@SEUIL), "
+                     "reçu %r" % (vue,))
+    des_lignes = {s if t is None else "%s@%s" % (s, t): (s, t) for s, t in selections}
+    if vue not in des_lignes:
+        raise Erreur("plan à probabilités égales : vue inconnue %r (vues des lignes : %s)"
+                     % (vue, ", ".join(des_lignes)))
+    return des_lignes[vue]
+
+
 def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=None, familles=None,
-                repliques=REPLIQUES, graine=GRAINE, plan_probabilites_egales=False):
+                repliques=REPLIQUES, graine=GRAINE, plan_probabilites_egales=None):
     """Intervalles selon le plan (BANC § 7.3). Arguments comme `estimer` ; chaque texte et chaque couple porte en plus
     `fiche` et `type_de_texte`. `familles` : préfixes Iconclass ; absent : les familles N3 du pool. Une ligne par
     famille, système (liste entière, `seuil` null, puis chaque seuil demandé) ou vue O-c, et langue (chaque langue,
     puis « globale »).
 
-    `plan_probabilites_egales` (§ 7.3) : déclaration que l'échantillon a été tiré à probabilités égales, un code par
-    texte, par une procédure qui le garantit. Sans elle, aucun niveau n'est « decisionnel » : des pi tirés égaux ne
-    prouvent pas un plan à probabilités égales (nécessaire, pas suffisant). Des pi différents dans le pool la
+    `plan_probabilites_egales` (§ 7.3) : None, ou la vue (« SYSTEME » ou « SYSTEME@SEUIL ») que l'on déclare tirée à
+    probabilités égales, un code par texte, par une procédure qui le garantit. Seules les lignes de cette vue peuvent
+    être « decisionnel » : sans déclaration aucune, car des pi tirés égaux ne prouvent pas un plan à probabilités égales
+    (nécessaire, pas suffisant). Des pi différents dans une cellule famille × langue de la vue déclarée la
     contredisent : `Erreur`."""
     champ = UNIVERS[univers]
     if familles is not None and not all(familles):
         raise Erreur("préfixe de famille vide")
+    selections = [(s, t) for s in SYSTEMES for t in [None] + sorted(set(seuils or []))] + [("O-c", None)]
+    declaree = _vue_declaree(plan_probabilites_egales, selections)
     if ensemble_commun is None:
         ensemble_commun = {}
         for t in textes:
@@ -432,7 +453,6 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
         familles = sorted({famille_n3(c["notation"]) for _, c in couples} - {None})
         sans_famille = sum(famille_n3(c["notation"]) is None for _, c in couples)
     familles = list(dict.fromkeys(familles))
-    selections = [(s, t) for s in SYSTEMES for t in [None] + sorted(set(seuils or []))] + [("O-c", None)]
     vues = [v for v in vues_par_langue(textes, ensemble_commun) if v[0] != "globale_somme_brute"]
     memo = {}
 
@@ -473,14 +493,18 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
                             somme[i] += w * part
                             comptes[i] += part
                 # BANC § 7.3 : « Une décision de qualification n'est donc prise que sur un échantillon à probabilités
-                # égales » : la déclaration vaut cellule par cellule (une famille, une langue) ; le tirage précède le
-                # jugement, donc les indécidables comptent ; des pi différents d'une cellule à l'autre sont admis.
-                # Une déclaration contredite n'a pas de repli. « globale » mêle les langues et n'a pas de niveau.
-                if plan_probabilites_egales and langue != "globale" and len(tires) > 1:
+                # égales » ; « La déclaration nomme la vue tirée ; les autres vues restent indicatives sur cet
+                # échantillon ». Elle vaut cellule par cellule (une famille, la vue déclarée, une langue) ; le tirage
+                # précède le jugement, donc les indécidables comptent ; des pi différents d'une cellule à l'autre, ou
+                # dans une autre vue, sont admis. Une déclaration contredite n'a pas de repli. « globale » mêle les
+                # langues et n'a pas de niveau.
+                de_la_vue_declaree = (systeme, seuil) == declaree
+                if de_la_vue_declaree and langue != "globale" and len(tires) > 1:
                     distinctes = sorted(tires)
-                    raise Erreur("plan à probabilités égales déclaré mais contredit : famille %s, langue %s, %d "
-                                 "probabilités d'inclusion différentes (de %s à %s)"
-                                 % (famille, langue, len(distinctes), distinctes[0], distinctes[-1]))
+                    raise Erreur("plan à probabilités égales déclaré mais contredit : famille %s, vue %s, langue %s, "
+                                 "%d probabilités d'inclusion différentes (de %s à %s)"
+                                 % (famille, plan_probabilites_egales, langue, len(distinctes), distinctes[0],
+                                    distinctes[-1]))
                 par_grandeur = [{k: v[i] for k, v in sommes.items()} for i in range(3)]
                 totaux = [sum(d.values(), Fraction(0)) for d in par_grandeur]
                 den = colonne(par_grandeur[2])
@@ -505,7 +529,7 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
                 ligne["probabilites_egales"] = len(probabilites) == 1 if probabilites else None
                 ligne["statut_niveaux"] = (None if not probabilites or langue == "globale"
                                            else "decisionnel"
-                                           if plan_probabilites_egales and ligne["probabilites_egales"]
+                                           if de_la_vue_declaree and ligne["probabilites_egales"]
                                            else "indicatif")
                 lignes.append(ligne)
     return {"methode": {"bootstrap": "par texte, stratifié par langue", "repliques": repliques, "graine": graine,
@@ -513,12 +537,13 @@ def intervalles(pool, textes, univers="u_tout", seuils=None, ensemble_commun=Non
                         "familles": "N3" if sans_famille is not None else familles,
                         "niveaux": "critère R1 seul (précision stricte, § 7.2) ; R2 à R9 et le jeu indépendant "
                                    "(§ 7.1) ne sont pas vérifiés ici",
-                        "plan_probabilites_egales": bool(plan_probabilites_egales),
-                        "statut_niveaux": "decisionnel si le plan à probabilités égales est déclaré "
-                                          "(plan_probabilites_egales) et si tous les codes décidés de la cellule ont la "
-                                          "même probabilité d'inclusion (probabilites_egales, comparaison exacte), "
-                                          "indicatif sinon (§ 7.3), null sans code décidé et pour la ligne globale ; les "
-                                          "niveaux sont émis dans tous les cas"},
+                        "plan_probabilites_egales": plan_probabilites_egales,
+                        "statut_niveaux": "decisionnel si la ligne est de la vue déclarée tirée à probabilités égales "
+                                          "(plan_probabilites_egales : même système et même seuil) et si tous les codes "
+                                          "décidés de la cellule ont la même probabilité d'inclusion "
+                                          "(probabilites_egales, comparaison exacte), indicatif sinon (§ 7.3), null sans "
+                                          "code décidé et pour la ligne globale ; les niveaux sont émis dans tous les "
+                                          "cas"},
             "couples_sans_famille_N3": sans_famille, "lignes": lignes}
 
 
@@ -533,9 +558,10 @@ def main(argv=None):
                    help="préfixe Iconclass d'une famille, répétable (défaut : les familles N3 du pool)")
     p.add_argument("--repliques", type=int, default=REPLIQUES, help="répliques du bootstrap par texte")
     p.add_argument("--graine", type=int, default=GRAINE, help="graine publique du bootstrap")
-    p.add_argument("--plan-probabilites-egales", action="store_true",
-                   help="déclare que l'échantillon a été tiré à probabilités égales, un code par texte, par une "
-                        "procédure qui le garantit ; sans elle, tous les niveaux sont indicatifs (protocole § 7.3)")
+    p.add_argument("--plan-probabilites-egales", metavar="VUE",
+                   help="déclare que la VUE (SYSTEME ou SYSTEME@SEUIL) a été tirée à probabilités égales, un code par "
+                        "texte, par une procédure qui le garantit ; les autres vues, et tout sans cette option, sont "
+                        "indicatives (protocole § 7.3)")
     a = p.parse_args(argv)
     chemin_pool, chemin_rapport = (os.path.join(a.dossier, n) for n in ("pool.jsonl", "rapport_pool.json"))
     try:

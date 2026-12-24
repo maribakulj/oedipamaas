@@ -516,7 +516,8 @@ plan qui décide**, pas le compte d'erreurs.
   plus, pour une précision vraie de 0,90 ; construction : jusqu'à 90 % de qualifications à tort). Une décision de
   qualification n'est donc prise que sur un échantillon à probabilités égales ; ailleurs, les niveaux sont émis avec le
   statut « indicatif ». Sans déclaration du plan, tous les niveaux sont indicatifs : l'égalité observée des probabilités
-  d'inclusion est nécessaire, pas suffisante.
+  d'inclusion est nécessaire, pas suffisante. La déclaration nomme la vue tirée ; les autres vues restent indicatives
+  sur cet échantillon.
 - R2, R3 et R4 se calculent de la même façon (par texte pour R3, qui compte des textes).
 
 ### 7.4 Ce qui est publié, et sous quelle étiquette

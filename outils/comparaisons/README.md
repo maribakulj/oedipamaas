@@ -64,7 +64,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
                     [--graine 20261220] [--reemploi PREC_DOSSIER JUGEMENTS [JUGEMENTS ...]] [--sel FICHIER]
     python3 estimation_pool.py --dossier DOSSIER --jugements F [F ...] --sortie RESULTATS.json
                     [--univers u_tout|u_k] [--seuils 10,50,200]
-                    [--famille PREFIXE]... [--repliques 10000] [--graine 20261220] [--plan-probabilites-egales]
+                    [--famille PREFIXE]... [--repliques 10000] [--graine 20261220] [--plan-probabilites-egales VUE]
 
 `--sortie` doit être absent ou vide. Une entrée incohérente arrête l'outil (code 1, message sur la sortie d'erreur).
 
@@ -186,14 +186,23 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
   séparé sur n'. Ce n'est pas la qualification d'une famille (R2 à R9, jeu indépendant, § 7.1). La ligne `globale` n'a
   jamais de niveau. Aucune tolérance sur les seuils.
 - **Statut des niveaux** (§ 7.3) : sans déclaration du plan, tous les niveaux sont indicatifs ; l'égalité observée des π
-  est nécessaire, pas suffisante. La déclaration est `--plan-probabilites-egales` (`plan_probabilites_egales=True`) :
-  « l'échantillon a été tiré à probabilités égales, un code par texte, par une procédure qui le garantit » ; elle est
-  enregistrée dans `methode`. `probabilites_egales` est vrai quand tous les codes décidés (juste ou fausse) de la cellule
-  ont la même probabilité d'inclusion π (comparaison exacte en fractions), `null` sans code décidé. `statut_niveaux` vaut
-  `"decisionnel"` si le plan est déclaré et `probabilites_egales` vrai, `"indicatif"` sinon, `null` sans code décidé et
-  pour la ligne `globale`. Plan déclaré mais π différents dans une même cellule (famille et langue, indécidables compris) :
-  `Erreur`, sans repli ; des π différents d'une cellule à l'autre sont admis. Seul un statut `"decisionnel"` permet une décision de qualification ; les niveaux sont émis tels
-  quels dans les deux cas. La déclaration elle-même (un code par texte compris) n'est pas vérifiée au-delà des π.
+  est nécessaire, pas suffisante. La déclaration est `--plan-probabilites-egales VUE`
+  (`plan_probabilites_egales="VUE"`) : « la vue nommée a été tirée à probabilités égales, un code par texte, par une
+  procédure qui le garantit ». VUE est un système des lignes (`O`, `L0`, `L1a`, `L1b`, `H1`, `H2`, `H3`, `O-c`) pour la
+  liste entière (`seuil` null), ou `SYSTEME@SEUIL` avec un des rangs de `--seuils` (`O-c` n'a pas de seuil). Une vue
+  qu'aucune ligne ne porte, ou une valeur qui n'est pas un nom de vue (un booléen, par exemple) : `Erreur`. La vue
+  déclarée est enregistrée dans `methode.plan_probabilites_egales` (`null` sans déclaration).
+  - **Portée** : seules les lignes de la vue déclarée (même système et même seuil : `L0` ne couvre pas `L0@10`, ni
+    l'inverse) peuvent être `"decisionnel"` ; toutes les autres restent indicatives sur cet échantillon.
+  - `probabilites_egales` est vrai quand tous les codes décidés (juste ou fausse) de la cellule ont la même probabilité
+    d'inclusion π (comparaison exacte en fractions), `null` sans code décidé. `statut_niveaux` vaut `"decisionnel"` si la
+    ligne est de la vue déclarée et `probabilites_egales` vrai, `"indicatif"` sinon, `null` sans code décidé et pour la
+    ligne `globale`.
+  - **Cellule contrôlée** : famille × vue déclarée × langue. Des π différents dans une de ces cellules (indécidables
+    compris) contredisent la déclaration : `Erreur`, sans repli. Rien d'autre n'est contrôlé : des π différents d'une
+    famille à l'autre, d'une langue à l'autre, ou entre la vue déclarée et une autre vue sont admis.
+  - Seul un statut `"decisionnel"` permet une décision de qualification ; les niveaux sont émis tels quels dans les deux
+    cas. La déclaration elle-même (vue tirée et un code par texte compris) n'est pas vérifiée au-delà des π.
 - **Probabilités d'inclusion** : π doit être un nombre fini, non booléen, avec 0 < π ≤ 1 ; sinon `Erreur`.
 - **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées. Avec moins de deux
   répliques définies, pas de percentiles (la borne de décision reste calculée).
