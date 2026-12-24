@@ -409,7 +409,8 @@ leur donne. Le jour où une prémisse devient certaine, les certificats le devie
 
 ### 6.2 La ressource `BASE/typage_libelles.pl`
 
-Produite une fois, hors ligne, par `swipl outils/typage/calculer_typage.pl BASE K` (nom à fixer avec l'étape 1). Lue
+Produite une fois, hors ligne, par `swipl outils/typage/calculer_typage.pl BASE` (nom provisoire, à fixer avec l'étape 1 ;
+K est celui de la base et de la table des sortes ; `--config=F` change la configuration). Lue
 par chargement contrôlé, comme `definitions_index.pl`. Faits (termes clos, écrits avec quotation, triés) :
 
 ```prolog
