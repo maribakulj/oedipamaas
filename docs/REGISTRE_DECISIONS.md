@@ -1052,16 +1052,169 @@ multiplier les protocoles et les instruments de mesure. INT-20b est maintenue.
 - Produire un **premier ensemble substantiel d'annotations Iconclass fiables, justifiées et reproductibles, à faible coût
   computationnel**.
 
+## XIX. But du projet, cible de la V1 et attestation des connaissances (23-24/12)
+
+Messages de la propriétaire du 23/12 au soir, puis deux décisions du 24/12 au matin, prises après l'audit du 23/12
+(« Audit complet d'Œdipamaas et chemin vers une V1 fiable à 95 % », fil « Trouver le chemin vers une V1 fiable »). La
+répartition des étapes de l'audit entre les fils de travail relève de l'organisation du projet : ce n'est pas une
+décision de la propriétaire.
+
+### BUT-23. But du projet
+- **Date :** 23/12 (soir). **Auteur :** propriétaire. **État :** décidée.
+- Ses termes : « c'est un projet de linguistique qui vise à faire un moteur de raisonnement généraliste, il ne doit pas
+  avoir de bricolages, le raisonnement doit être parfait, c'est la chose qui garantie ensuite le prolongement à d'autres
+  systemes, il ne faut pas de bricolages inélégants ».
+- Conséquence retenue : une proposition de définitions écrites par un modèle de langage (essai sur 200 libellés) est
+  retirée.
+
+### HL-23. Fonctionnement hors ligne, sans modèle de langage à l'exécution
+- **Date :** 23/12 (soir). **Auteur :** propriétaire. **État :** décidée.
+- Ses termes : « mon systeme doit fonctionner hors ligne sans l'intervention d'un LLM (sauf pour le concevoir) ».
+
+### STO-23. Stockage durable des jeux de qualification
+- **Date :** 23/12 (soir). **Auteur :** propriétaire. **État :** décidée (exigence).
+- Les jeux de qualification d'avant (banc scellé, bancs de qualification) sont perdus avec leurs conteneurs, et la
+  propriétaire n'en a pas de copie : un jeu neuf est constitué. Elle exige de « trouver un moyen de les stocker pour
+  éviter que le problème se reproduise ».
+- La manière de les stocker (archive chiffrée, manifeste d'empreintes, restauration testée, seconde copie) est une mise
+  en œuvre du projet, pas une décision de la propriétaire.
+
+### V1-23. La V1 est le codage libre sur tout Iconclass
+- **Date :** 23/12 (soir). **Auteur :** propriétaire. **État :** décidée ; précisée par V1-24.
+- Ses termes : « la v1 pour moi c'est le codage libre sur tout iconclass ».
+
+### V1-24. Cible de la V1
+- **Date :** 24/12. **Auteur :** propriétaire. **État :** décidée (réponse « oui » à la question de savoir si la cible
+  est bien celle-ci). Précise V1-23.
+- **95 % de justesse des codes certifiés, dans tout Iconclass.** Aucune partie d'Iconclass n'est exclue d'avance.
+- **L'abstention est permise** : le moteur s'abstient quand il n'est pas sûr, plutôt que de donner un code douteux.
+- **Ensuite, augmenter la part des codes trouvés** (le rappel), sans toucher à l'exigence de 95 %. L'estimation de
+  l'audit (rappel de 0,20 à 0,35 pour une V1 à 95 %) n'est pas un plafond ; elle reste à démontrer.
+- La justesse se mesure selon QC-1b (§ XVIII) et le protocole du banc (`docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md`,
+  § 7).
+
+### ATT-24. Attestation d'une connaissance sans relecteur humain
+- **Date :** 24/12. **Auteur :** propriétaire. **État :** décidée (choix sur carte, option « Accord de deux
+  ressources », recommandée ; options écartées : « Accord, plus contrôle humain » d'un échantillon de 40 liens par
+  famille, et « Relecture humaine seulement »).
+- **Un lien lexical est attesté quand deux ressources indépendantes s'accordent ; sans accord, le moteur s'abstient.**
+- Aucun relecteur humain n'est requis pour attester un lien. Les liens ainsi attestés restent distincts des données de
+  référence validées humainement (QC-1b).
+
 ---
 
-## État des questions (tenu à jour ; dernière mise à jour : 22/12, soir)
+## XX. Orientations du 24/12
+
+Message de la propriétaire du 24/12 au matin, après l'analyse des travaux réalisés depuis le 23/12. Elle juge les
+avancées encourageantes (performances computationnelles, reproductibilité, parallélisme, diagnostic de la sélection
+contextuelle des sens) et précise les orientations et priorités. Ces orientations complètent BUT-23, HL-23, V1-24 et
+ATT-24 (§ XIX). Tous les points ci-dessous : **auteur :** propriétaire ; **état :** décidée.
+
+### ORI-24. Orientation scientifique fondamentale
+- Œdipamaas reste **avant tout un projet de linguistique computationnelle et de formalisation des connaissances, dont
+  Iconclass est le premier terrain d'application**. L'objectif n'est pas un classificateur spécialisé dans Iconclass par
+  accumulation de règles particulières, mais un moteur de raisonnement dont les principes pourront être réutilisés pour
+  d'autres systèmes de représentation des connaissances.
+- Exigences confirmées : fonctionnement hors ligne, sans LLM à l'exécution ; moteur de raisonnement généraliste,
+  explicite et inspectable ; séparation rigoureuse entre les connaissances, l'interprétation linguistique, la
+  formalisation des définitions et la déduction logique ; refus des corrections ad hoc lorsqu'un principe linguistique
+  plus général peut les expliquer ; possibilité de représenter plusieurs interprétations concurrentes d'un même texte,
+  sans nécessairement trancher prématurément entre elles.
+- Règles ad hoc et **particularités lexicales légitimes** se distinguent : les expressions lexicalisées, les
+  irrégularités linguistiques et les noms propres ont leur place dans les ressources de connaissances, mais ne doivent
+  pas conduire à multiplier les exceptions dans le moteur lui-même.
+
+### PRE-24. Interprétation des résultats de précision
+- La précision brute d'E11 (3,11 %) montre l'ampleur de la surgénération. Ce constat ne doit pas conduire
+  principalement à ajouter des filtres en sortie : il faut d'abord comprendre et corriger pourquoi le moteur produit des
+  conclusions sémantiquement inappropriées.
+- Distinguer les erreurs de compilation des définitions, d'alignement lexical, d'interprétation syntaxique et
+  sémantique, de sélection contextuelle des sens, et les véritables erreurs de raisonnement formel.
+- Ne pas remettre en cause le noyau logique lorsqu'une conclusion formellement valide repose sur une prémisse
+  incorrecte ; continuer à éprouver ses garanties par des contre-modèles et des oracles indépendants.
+
+### SEN-24. Sélection contextuelle des sens
+- Priorité élevée, justifiée par X7.1 (un sens acceptable figure parmi les candidats dans environ 95 % des occurrences
+  étudiées ; 87 % des erreurs de tête de B2 sont des sens réels mais inadaptés au contexte).
+- Pistes à explorer : restrictions de sélection des prédicats ; compatibilité des rôles sémantiques ; structure
+  syntaxique et argumentative des phrases ; relations entre entités et événements ; approches symboliques de
+  désambiguïsation lexicale, notamment Lesk étendu ; cohérence globale des interprétations possibles d'un texte.
+- Ces mécanismes sont étudiés comme des **composants linguistiques généralistes**, pas seulement comme des améliorations
+  de la classification Iconclass. Les données exploratoires restent distinctes des données qui mesurent indépendamment
+  les gains.
+
+### GRA-24. Compilation et interprétation grammaticale
+- **PR #95 suspendue dans sa forme actuelle** (confirmé). Le passif réduit devient un cas d'étude d'un mécanisme plus
+  général d'interprétation des structures grammaticales et d'attribution des rôles sémantiques : rechercher les
+  principes communs aux constructions actives, passives, participiales, nominalisées et elliptiques, plutôt que des
+  corrections indépendantes pour chacune.
+- **PR #107** : distinguer strictement la reconnaissance d'un nom propre composé et l'identification effective de
+  l'individu désigné. Qu'une forme nominale existe dans Iconclass ne suffit pas à établir l'identité de son référent
+  dans un texte. Une ambiguïté non résolue reste représentée comme telle et ne conduit pas à une certification erronée.
+
+### ATT-24b. Attestation : indépendance et provenance
+- Le principe d'attestation par deux ressources indépendantes (ATT-24) est confirmé, mais l'**indépendance** doit être
+  définie précisément : deux ressources qui dérivent directement ou indirectement d'une même source ne constituent pas
+  nécessairement deux attestations distinctes.
+- Représentation explicite de la **provenance des assertions lexicales**, distinguant : assertions originales ;
+  assertions dérivées ; correspondances établies automatiquement ; correspondances validées indépendamment ;
+  contradictions entre ressources.
+- L'accord entre deux ressources est une condition d'attestation, **pas une garantie absolue de vérité sémantique**.
+
+### V1-24b. Objectifs et qualification de la V1
+- La V1 permet le codage libre sur l'ensemble d'Iconclass, sans exclusion préalable de divisions ou de familles
+  (V1-23, V1-24) ; objectif : précision de 95 % des codes certifiés, avec possibilité d'abstention.
+- Deux niveaux conservés (QC-1b) : **B**, qualification opérationnelle, borne inférieure de confiance de 92 % ; **A**,
+  qualification supérieure, borne inférieure de confiance de 95 %, qui correspond à l'objectif de fiabilité de la V1. Le
+  niveau B permet d'avancer progressivement mais ne constitue pas à lui seul l'atteinte de l'objectif final.
+- Éviter que le moteur atteigne 95 % en ne produisant qu'un nombre insignifiant de codes : **proposer des objectifs
+  progressifs de rappel, de couverture et de volume de production**, sans diminuer l'exigence de précision.
+- **Vérifier que le plan d'échantillonnage assure effectivement les probabilités d'inclusion déclarées** : un tirage
+  uniforme des textes suivi d'un tirage uniforme d'une notation par texte ne garantit pas nécessairement
+  l'équiprobabilité des notations.
+- Les données annotées par des modèles restent explicitement distinguées des références validées humainement.
+
+### PERF-24. Performances computationnelles
+- Satisfaction pour P1, P2, P3, P4 et P6 et pour la parallélisation par fork. Les gains sont à **confirmer sur un état
+  intégré, avec des mesures comparables et des ressources reconstruites**.
+- Pas de nouvelle phase massive d'optimisation : la priorité redevient l'amélioration sémantique.
+- À terme, étudier une représentation factorisée des preuves (partage de sous-preuves) pour réduire le volume des
+  sorties sans perdre leur inspectabilité.
+- Report d'E1 et E2 maintenu tant que leur nécessité n'est pas démontrée (OPT-22).
+
+### CONS-24. Conservation et reproductibilité des données
+- La perte des anciens jeux de qualification ne doit pas se reproduire (STO-23). Politique systématique de stockage
+  durable comprenant : les données originales et leurs versions ; les annotations et adjudications ; les manifestes et
+  empreintes ; les scripts de génération et d'évaluation ; l'état exact du moteur et de ses ressources ; des copies
+  indépendantes et des tests de restauration effectifs.
+- La conservation des résultats scientifiques ne doit plus dépendre de la durée de vie d'un conteneur de développement.
+
+### PRI-24. Priorités des prochains travaux
+- Dans l'ordre : (1) formalisation des principes généraux d'interprétation linguistique ; (2) sélection contextuelle
+  des sens ; (3) fiabilisation des connaissances lexicales et de leur provenance ; (4) amélioration effective des
+  définitions compilées ; (5) production d'un premier ensemble substantiel de codes certifiés ; (6) augmentation
+  progressive du rappel et de la couverture, à précision constante.
+- Ne pas multiplier les protocoles, les instruments d'évaluation ou les études préparatoires lorsqu'ils existent déjà :
+  les exploiter pour obtenir des améliorations sémantiques mesurables.
+- Chantiers autonomes poursuivis en parallèle. **Politique d'intégration maintenue** (INT-20b) : fusionner les PR dès
+  que les tests pertinents passent, que les revues nécessaires sont terminées et que les garanties scientifiques sont
+  respectées.
+- Arbitrage de la propriétaire sollicité seulement lorsqu'une décision engage réellement une orientation scientifique,
+  une garantie logique, une question méthodologique substantielle ou une dépense.
+- Ses termes : « L'objectif n'est pas de faire fonctionner artificiellement Œdipamaas sur Iconclass à tout prix, mais
+  de construire un système dont la qualité de la formalisation linguistique et logique permettra ensuite de dépasser
+  Iconclass. »
+
+---
+
+## État des questions (tenu à jour ; dernière mise à jour : 24/12, matin)
 
 Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
 CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
 
 ### 1. Décisions prises
 
-Toute entrée des sections I à XVIII d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
+Toute entrée des sections I à XX d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
 Questions du bilan du 16/12 tranchées depuis :
 
 | identifiant | tranchée par | date |
