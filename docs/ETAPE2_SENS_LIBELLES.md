@@ -346,6 +346,34 @@ Ce rectificatif l'emporte sur les §§ 4.3 à 4.5 là où ils diffèrent.
   La borne de cas vaut B = 64. Les états sont ordonnés vide, fixe, inchangé, ouvert. Les têtes disjonctives s'écrivent
   `cls([X1,X2,…])`. Un retrait qui dépend de retraits antérieurs s'écrit `ac(comp(C),[Contrainte])`.
 
+### 4.7 Rectificatif du 24/12 après-midi : principes 1.1, citation des liens, forme stricte
+
+Ce rectificatif l'emporte sur les §§ 4.2 à 4.6 là où ils diffèrent. Il suit la fusion des principes 1.1
+(`docs/PRINCIPES_INTERPRETATION.md`, PR #113) et la relecture contradictoire de l'analyse de Q-A.
+
+- **Aucune paire de sortes n'exclut.** Les sortes ne font que préférer : la liste d'axiomes du § 4.6 est vide, toutes
+  les paires de la table sont des `indice`. C-cls et C-sœurs ne produisent donc aucune exclusion. Ce qu'elles auraient
+  retiré reste visible dans le rapport, compté comme indice. INV-S1 et INV-S2 restent contrôlés, parce que la table sert
+  encore la préférence.
+- **Une exclusion par C-trad cite les liens dont elle dépend.** Pour chaque arête de l'appariement utilisée, l'exclusion
+  cite les faits `sens(fr, Mot, Synset)` (et leurs analogues anglais) qui créent l'arête. Chaque fait porte le statut que
+  lui donne l'attestation (étape 3, règle d'accord en vigueur) : `atteste(Regle, Temoins)` ou
+  `hypothese(lien_non_atteste, Source, [])`. Une exclusion n'est certaine que si tous ses liens cités sont attestés, en
+  plus des autres prémisses. Le défaut, sans fichier d'attestation, est l'hypothèse.
+- **Le graphe d'appariement contient tous les mots pleins du libellé,** dans toutes ses parties (« ~ », « - XX - »,
+  parenthèses comprises). Une arête n'est vitale que dans ce graphe complet.
+- **P_pref ne s'applique qu'à la forme stricte :** le libellé enfant est le libellé du parent, recopié caractère par
+  caractère, suivi de « : » et d'une clé, sans autre ajout. Toute autre recopie donne des points distincts.
+- **INV-Δ7 (pas de fusion dans une requête).** `meme_point/3` ne réunit jamais deux occurrences d'une même notation dans
+  une même langue. Le chargeur refuse une ressource qui le fait.
+- **Suspension par référent.** Une suspension (§ 4.6) vaut pour le point et pour tout point qui lui est identifié par
+  C-trad, dans l'autre langue. Sans exclusion par les sortes, la règle n'a pas d'effet aujourd'hui ; elle reste écrite pour
+  le jour où une autre contrainte de compatibilité serait admise.
+- **Fondements de Q-A, en configuration.** P_pref, P_cls et P_trad ont chacun leur fondement, `hypothese` par défaut,
+  en attendant la décision de la propriétaire. Une recommandation lui est faite : P_pref et P_trad ensemble, sous les
+  conditions ci-dessus, avec la clôture de l'inventaire anglais attestée et une mesure d'au moins 368 arêtes forcées
+  sans faute avant toute activation.
+
 ## 5. Ce que vaut l'atome après élimination (question 3)
 
 ### 5.1 Trois choses séparées
