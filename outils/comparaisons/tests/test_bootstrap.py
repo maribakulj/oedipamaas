@@ -404,6 +404,12 @@ def test_ligne_de_commande_champs_ajoutes(tmp_path):
     i = res["intervalles"]
     assert (i["methode"]["repliques"], i["methode"]["graine"], i["methode"]["familles"]) == (200, 7, ["25F", "25F1"])
     assert ligne(i)["stricte"]["estimation"] == 0.5 and ligne(i, "25F1")["stricte"]["estimation"] == 1.0
+    assert i["methode"]["plan_probabilites_egales"] is False and ligne(i)["statut_niveaux"] == "indicatif"
+    subprocess.run([sys.executable, estimation_pool.__file__, "--dossier", str(tmp_path), "--jugements",
+                    str(tmp_path / "j.jsonl"), "--sortie", str(tmp_path / "declare.json"), "--famille", "25F",
+                    "--repliques", "2", "--plan-probabilites-egales"], check=True, capture_output=True)
+    declare = json.loads((tmp_path / "declare.json").read_text(encoding="utf-8"))["intervalles"]
+    assert declare["methode"]["plan_probabilites_egales"] is True and ligne(declare)["statut_niveaux"] == "decisionnel"
     assert estimation_pool.main(["--dossier", str(tmp_path), "--jugements", str(tmp_path / "j.jsonl"), "--sortie",
                                  str(sortie), "--repliques", "1"]) == 1
 
@@ -599,3 +605,90 @@ def test_regle_ecartee_dispersion_minimale_non_monotone(n_textes, codes):
     a, b = (cellule(*par_blocs(c, codes)) for c in (avant, apres))
     assert b["stricte"]["borne_inferieure_95"] < a["stricte"]["borne_inferieure_95"]
     verifier_non_croissante(a, b, (n_textes, codes))
+
+
+def mixte(n, pi_dernier=1, erreurs=0):
+    """n couples d'un texte chacun, le dernier à la probabilité `pi_dernier`."""
+    couples, textes = independants(n, erreurs)
+    couples[-1]["pi"] = Fraction(pi_dernier)
+    return couples, textes
+
+
+@pytest.mark.parametrize("plan,attendu", [(False, "indicatif"), (True, "decisionnel")])
+def test_statut_vient_du_plan_declare(plan, attendu):
+    """§ 7.3 : des pi tirés égaux ne prouvent pas le plan ; les niveaux ne dépendent pas de la déclaration."""
+    res = estimation_pool.intervalles(*independants(200, 0), repliques=2, plan_probabilites_egales=plan)
+    for langue in ("fr", "globale"):
+        x = ligne(res, langue=langue)
+        assert x["probabilites_egales"] is True
+        assert x["statut_niveaux"] == (None if langue == "globale" else attendu)
+    assert ligne(res)["niveau_A"] is True
+    assert res["methode"]["plan_probabilites_egales"] is plan
+    assert "plan_probabilites_egales" in res["methode"]["statut_niveaux"]
+
+
+@pytest.mark.parametrize("verdict", [JUSTE, FAUX, ("indecidable", None)], ids=["juste", "fausse", "indecidable"])
+def test_plan_declare_contredit(verdict):
+    """§ 7.3 : un pi différent dans la même cellule, même sur un indécidable, contredit la déclaration ; une autre
+    famille peut avoir son propre pi."""
+    couples, textes = independants(5, 0)
+    autres = couples + [couple(0, "25F1", verdict, "1/2")]
+    with pytest.raises(pool.Erreur, match="contredit"):
+        estimation_pool.intervalles(autres, textes, repliques=2, plan_probabilites_egales=True)
+    ailleurs = estimation_pool.intervalles(couples + [couple(0, "11H1", verdict, "1/2")], textes, repliques=2,
+                                           plan_probabilites_egales=True)
+    assert ligne(ailleurs)["statut_niveaux"] == "decisionnel"
+    x = ligne(estimation_pool.intervalles(*mixte(5, "1/2"), repliques=2))
+    assert x["probabilites_egales"] is False and x["statut_niveaux"] == "indicatif"
+
+
+@pytest.mark.parametrize("plan", [False, True])
+def test_cellule_sans_code_decide_sans_statut(plan):
+    """§ 7.3 : sans code décidé, ni égalité à vide ni statut."""
+    couples, textes = independants(3, 0)
+    for c in couples:
+        c["reponse"] = "indecidable"
+    x = ligne(estimation_pool.intervalles(couples, textes, repliques=2, plan_probabilites_egales=plan))
+    assert x["probabilites_egales"] is None and x["statut_niveaux"] is None
+
+
+@pytest.mark.parametrize("borne,seuil,ecrite", [(0.9, 0.92, "0.900000"), (0.91999, 0.92, "0.919990"),
+                                                (0.92 - 5e-10, 0.92, repr(0.92 - 5e-10))])
+def test_raison_n_affiche_pas_une_borne_egale_au_seuil(borne, seuil, ecrite):
+    assert estimation_pool.niveaux(borne)["raison_niveau_B"] == "borne de décision %s < %.2f" % (ecrite, seuil)
+
+
+def test_beta_incomplete_au_seuil_de_symetrie_sans_recursion():
+    """§ 7.3 (loi bêta) : à un ulp du seuil de symétrie, les deux côtés le dépassaient et l'appel bouclait."""
+    a, b = 7.179231987488287, 7.905642649984382
+    borne = estimation_pool.clopper_pearson_inferieure(a, b)
+    assert 0 < borne < 1
+    assert estimation_pool.beta_incomplete_regularisee(borne, a, b - a + 1) == pytest.approx(0.05, abs=1e-12)
+    # x au-delà du seuil mais 1 - x arrondi à 1 : la valeur reste définie
+    assert 0 <= estimation_pool.beta_incomplete_regularisee(1e-17, 1e-20, 1e20) <= 1
+
+
+@pytest.mark.parametrize("nom,seuil", [("B", 0.92), ("A", 0.95)])
+def test_borne_sous_le_seuil_sans_tolerance(nom, seuil):
+    """§ 7.2, R1 : « >= seuil » ; une borne à 5e-10 sous le seuil n'atteint pas le niveau."""
+    assert estimation_pool.niveaux(seuil - 5e-10)["niveau_" + nom] is False
+    assert estimation_pool.niveaux(seuil)["niveau_" + nom] is True
+
+
+@pytest.mark.parametrize("pi", [0, -1, 2, Fraction(3, 2), float("nan"), float("inf"), True, None, "1/2"])
+def test_probabilite_d_inclusion_invalide(pi):
+    """§ 3.2 : 0 < pi <= 1, nombre fini, non booléen ; sinon Erreur, dans `intervalles` comme dans `estimer`."""
+    couples, textes = independants(3, 0)
+    couples[1]["pi"] = pi
+    with pytest.raises(pool.Erreur, match="probabilité d'inclusion"):
+        estimation_pool.intervalles(couples, textes, repliques=10)
+    with pytest.raises(pool.Erreur, match="probabilité d'inclusion"):
+        estimation_pool.estimer(couples, textes)
+
+
+@pytest.mark.parametrize("ecrit", ["0", "-1/2", "2", "1/0", "nan", "x", True, None])
+def test_probabilite_d_inclusion_invalide_dans_le_pool(ecrit):
+    """§ 3.2 : la valeur écrite dans le pool est refusée dès la jointure."""
+    ligne_pool = {"id": "c1", "reemploi": False, "probabilite_fraction": ecrit}
+    with pytest.raises(pool.Erreur, match="probabilité d'inclusion"):
+        estimation_pool.joindre([ligne_pool], {"c1": JUSTE})

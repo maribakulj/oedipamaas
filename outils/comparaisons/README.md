@@ -64,7 +64,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
                     [--graine 20261220] [--reemploi PREC_DOSSIER JUGEMENTS [JUGEMENTS ...]] [--sel FICHIER]
     python3 estimation_pool.py --dossier DOSSIER --jugements F [F ...] --sortie RESULTATS.json
                     [--univers u_tout|u_k] [--seuils 10,50,200]
-                    [--famille PREFIXE]... [--repliques 10000] [--graine 20261220]
+                    [--famille PREFIXE]... [--repliques 10000] [--graine 20261220] [--plan-probabilites-egales]
 
 `--sortie` doit être absent ou vide. Une entrée incohérente arrête l'outil (code 1, message sur la sortie d'erreur).
 
@@ -180,16 +180,27 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
   `indecidables`, `langues_non_representees`, `stricte` et `large` {`estimation`, `borne_inferieure_95`,
   `borne_superieure_95`, `percentile_5`, `percentile_95`, `bilaterale_95`, `effet_de_plan`, `taille_effective`,
   `erreurs_effectives`, `degenere`, `repliques_sans_code`, `clopper_pearson` {`justes`, `n`, `borne_inferieure_95`,
-  `etiquette`}}, `niveau_B`, `raison_niveau_B`, `niveau_A`, `raison_niveau_A`. `clopper_pearson` reste le repère sur les
-  comptes bruts, qui ne décide pas.
+  `etiquette`}}, `niveau_B`, `raison_niveau_B`, `niveau_A`, `raison_niveau_A`, `probabilites_egales`,
+  `statut_niveaux`. `clopper_pearson` reste le repère sur les comptes bruts, qui ne décide pas.
 - **Niveaux** : critère R1 seul, sur la borne de décision de la précision stricte (B : ≥ 0,92 ; A : ≥ 0,95), sans seuil
   séparé sur n'. Ce n'est pas la qualification d'une famille (R2 à R9, jeu indépendant, § 7.1). La ligne `globale` n'a
-  jamais de niveau.
+  jamais de niveau. Aucune tolérance sur les seuils.
+- **Statut des niveaux** (§ 7.3) : sans déclaration du plan, tous les niveaux sont indicatifs ; l'égalité observée des π
+  est nécessaire, pas suffisante. La déclaration est `--plan-probabilites-egales` (`plan_probabilites_egales=True`) :
+  « l'échantillon a été tiré à probabilités égales, un code par texte, par une procédure qui le garantit » ; elle est
+  enregistrée dans `methode`. `probabilites_egales` est vrai quand tous les codes décidés (juste ou fausse) de la cellule
+  ont la même probabilité d'inclusion π (comparaison exacte en fractions), `null` sans code décidé. `statut_niveaux` vaut
+  `"decisionnel"` si le plan est déclaré et `probabilites_egales` vrai, `"indicatif"` sinon, `null` sans code décidé et
+  pour la ligne `globale`. Plan déclaré mais π différents dans une même cellule (famille et langue, indécidables compris) :
+  `Erreur`, sans repli ; des π différents d'une cellule à l'autre sont admis. Seul un statut `"decisionnel"` permet une décision de qualification ; les niveaux sont émis tels
+  quels dans les deux cas. La déclaration elle-même (un code par texte compris) n'est pas vérifiée au-delà des π.
+- **Probabilités d'inclusion** : π doit être un nombre fini, non booléen, avec 0 < π ≤ 1 ; sinon `Erreur`.
 - **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées. Avec moins de deux
   répliques définies, pas de percentiles (la borne de décision reste calculée).
 - **Limite de la borne de décision : poids inégaux liés au verdict.** La formule de Kish suppose les poids sans lien
-  avec la justesse. Si les erreurs se concentrent dans les codes de fort poids, peu nombreux à être tirés, la borne peut
-  être un peu optimiste. Exemple calculé, un code par texte : 200 textes de poids 1 tous justes, 12 textes représentant
+  avec la justesse. Si les erreurs se concentrent dans les codes de fort poids, peu nombreux à être tirés, la borne est
+  optimiste, sans borne générale (construction : jusqu'à 90 % de qualifications à tort ; les niveaux sont alors
+  `"indicatif"`). Exemple calculé, un code par texte : 200 textes de poids 1 tous justes, 12 textes représentant
   la moitié du poids et justes à 80 % (précision réelle 0,90) : le niveau B est attribué dans environ 7 % des tirages
   (ces 12 codes tous justes), au lieu d'au plus 5 %. Une probabilité d'inclusion commune évite ce cas.
 
