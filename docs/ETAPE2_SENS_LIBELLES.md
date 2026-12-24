@@ -373,6 +373,17 @@ Ce rectificatif l'emporte sur les §§ 4.2 à 4.6 là où ils diffèrent. Il sui
   mots du synset dans WordNet, qui définit ce sens : il garde le fondement `attestee` de K. Ce qui reste une hypothèse
   côté anglais est la complétude de l'inventaire (K1). La vitalité d'une arête dépend aussi de l'absence d'autres liens :
   cette absence est couverte par P_trad et par les clôtures citées, pas par les liens cités.
+- **Arbitrages de l'orchestrateur, deuxième série (choix les plus prudents).**
+  - *Mots pleins* : catégories NOUN, PROPN, VERB, ADJ, NUM, hors « other » / « autre ».
+  - *Clé sans sens dans K* (« Andrew's cross ») : ses mots pleins sont des sommets du graphe d'appariement, comme les
+    autres. Une arête n'est vitale que dans ce graphe. Ce choix retire des exclusions ; il n'en ajoute aucune.
+  - *Clé à plusieurs parties* (« crane ~ derrick », parenthèse sur la clé) : la notation n'est pas lue (abstention de
+    population, § 4.2, non-application). Aucun point, aucune exclusion.
+  - *Plusieurs libellés dans une langue* (25G3(ORANGE-TREE) en français) : tous sont lus ; P_pref ne s'applique que si
+    chacun a la forme stricte ; une arête n'est vitale que si elle l'est pour chacun.
+  - *Fichier d'attestation sans assertion validée* : il est lu ; tous les liens restent en hypothèse. Ce n'est pas une
+    erreur.
+  - *Analyses des parenthèses* (`typage_parentheses.pl`) : elles entrent dans l'empreinte de la ressource.
 - **Fondements de Q-A, en configuration.** P_pref, P_cls et P_trad ont chacun leur fondement, `hypothese` par défaut,
   en attendant la décision de la propriétaire. Une recommandation lui est faite : P_pref et P_trad ensemble, sous les
   conditions ci-dessus, avec la clôture de l'inventaire anglais attestée et une mesure d'au moins 368 arêtes forcées
