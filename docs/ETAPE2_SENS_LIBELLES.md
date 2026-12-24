@@ -392,6 +392,12 @@ Ce rectificatif l'emporte sur les §§ 4.2 à 4.6 là où ils diffèrent. Il sui
   - *Fichier d'attestation vide* (aucune assertion) : lu par le calcul et par le vérificateur ; tous les liens restent en
     hypothèse.
   - *Analyses des parenthèses* (`typage_parentheses.pl`) : elles entrent dans l'empreinte de la ressource.
+- **Arbitrage de l'orchestrateur après la revue ciblée (choix le plus prudent).** Le mot d'un point ne masque jamais un
+  jeton du graphe d'appariement. Chaque sommet porte l'union des sens de sa forme, de son lemme et du mot retenu pour le
+  point. Un composé ne couvre ses jetons que s'il a au moins un sens dans K ; sinon ses jetons restent des sommets.
+  Le vérificateur reconstruit les sommets depuis l'analyse du libellé, sans se fier au mot écrit dans la ressource.
+  Les analyses des parenthèses (`typage_parentheses.pl`) sont une entrée, comme `libelles_lus.pl` : le vérificateur ne
+  les refait pas (§ 3.3), et c'est une limite déclarée de son indépendance.
 - **Fondements de Q-A, en configuration.** P_pref, P_cls et P_trad ont chacun leur fondement, `hypothese` par défaut,
   en attendant la décision de la propriétaire. Une recommandation lui est faite : P_pref et P_trad ensemble, sous les
   conditions ci-dessus, avec la clôture de l'inventaire anglais attestée et une mesure d'au moins 368 arêtes forcées
