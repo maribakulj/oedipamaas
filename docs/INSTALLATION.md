@@ -415,7 +415,7 @@ mesure de leur intégration, une à la fois, chacune avec sa mesure.
 | Ressource | Source | Licence |
 |---|---|---|
 | Liens morphosémantiques de WordNet 3.0 | `https://wordnetcode.princeton.edu/standoff-files/morphosemantic-links.xls` | licence de WordNet 3.0 (Princeton) |
-| VerbNet 3.3 | `https://verbs.colorado.edu/verb-index/vn/verbnet-3.3.tar.gz` | « distributed with permission of the author » (University of Colorado) ; à reconfirmer avant toute redistribution |
+| VerbNet 3.3 | `https://verbs.colorado.edu/verb-index/vn/verbnet-3.3.tar.gz` | licence VerbNet 3.0 (vaut pour 3.X, University of Colorado) : usage, copie, modification et distribution permis, avec la mention de copyright et l'avertissement sur toute copie, citation de Kipper et al. 2008 (lu le 24/12/2026, `docs/CADRES_VERBAUX.md`, § 4) |
 | FrameNet 1.7 | `https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/framenet_v17.zip` | Creative Commons Attribution 3.0 Unported |
 | NomBank 1.0 | `https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/nombank.1.0.zip` | « distributed with permission » (NYU) ; les fichiers qui demandent une licence LDC (COMNOM, impression) ne sont pas inclus ; à reconfirmer avant toute redistribution |
 

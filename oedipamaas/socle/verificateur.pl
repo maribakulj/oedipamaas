@@ -44,10 +44,13 @@ verifier(_, _, _, _, _) :-
                 context(verificateur:verifier/5,
                         'NOYAU 0.4 : la langue de la requête est un argument ; appeler verifier(K, G, Q, LQ, P, Verdict)'))).
 
-% le niveau est posé par b_setval/2 : une exception, un échec ou une limite d'inférences le rétablit d'eux-mêmes
+% le niveau est posé par b_setval/2 : une exception, un échec ou une limite d'inférences le rétablit d'eux-mêmes.
+% La limite d'inférences (call_with_inference_limit/3), à la différence des signaux, n'est pas suspendue pendant un gestionnaire de
+% nettoyage : elle peut interrompre celui de verifier_niveau/6 et laisser des mémos et des tries. Elle se désarme en levant son
+% exception : le vidage est alors refait ici, au même niveau, puis l'exception est relancée.
 verifier(K, G, Q, LQ, P, Verdict) :-
     niveau_courant(N0), N is N0+1, b_setval(verificateur_niveau, N),
-    verifier_niveau(K, G, Q, LQ, P, Verdict),
+    catch(verifier_niveau(K, G, Q, LQ, P, Verdict), E, ( vider_memo_recherche, throw(E) )),
     b_setval(verificateur_niveau, N0).
 
 % les mémos de la recherche à ce niveau d'appel : vidés à l'entrée et à la sortie
@@ -104,8 +107,9 @@ niveau_courant(N) :- ( nb_current(verificateur_niveau, N0), integer(N0) -> N = N
 vider_memo_recherche :-
     retractall(fermeture_memo(_, _, _, _, _)),
     niveau_courant(N),
+    % le trie est détruit avant l'effacement de la clause qui le désigne : interrompu entre les deux, un nouveau vidage le retrouve
     forall(( clause(pas_memo(M-_, Etat), true, Ref), M >= N ),
-           ( erase(Ref), ( Etat = trie(T) -> trie_destroy(T) ; true ) )).
+           ( ( Etat = trie(T), is_trie(T) -> trie_destroy(T) ; true ), erase(Ref) )).
 
 % LT : la langue de doc/2 (exactement une)
 langue_du_texte(G, LT) :- findall(L, member(doc(L, _), G), [LT]).
