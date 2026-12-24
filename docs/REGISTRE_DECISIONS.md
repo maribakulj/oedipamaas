@@ -1052,15 +1052,40 @@ multiplier les protocoles et les instruments de mesure. INT-20b est maintenue.
 - Produire un **premier ensemble substantiel d'annotations Iconclass fiables, justifiées et reproductibles, à faible coût
   computationnel**.
 
-## XIX. Cible de la V1 et attestation des connaissances (24/12)
+## XIX. But du projet, cible de la V1 et attestation des connaissances (23-24/12)
 
-Deux décisions de la propriétaire du 24/12 au matin, prises après l'audit du 23/12 (« Audit complet d'Œdipamaas et
-chemin vers une V1 fiable à 95 % », fil « Trouver le chemin vers une V1 fiable »). La répartition des étapes de
-l'audit entre les fils de travail relève de l'organisation du projet : ce n'est pas une décision de la propriétaire.
+Messages de la propriétaire du 23/12 au soir, puis deux décisions du 24/12 au matin, prises après l'audit du 23/12
+(« Audit complet d'Œdipamaas et chemin vers une V1 fiable à 95 % », fil « Trouver le chemin vers une V1 fiable »). La
+répartition des étapes de l'audit entre les fils de travail relève de l'organisation du projet : ce n'est pas une
+décision de la propriétaire.
+
+### BUT-23. But du projet
+- **Date :** 23/12 (soir). **Auteur :** propriétaire. **État :** décidée.
+- Ses termes : « c'est un projet de linguistique qui vise à faire un moteur de raisonnement généraliste, il ne doit pas
+  avoir de bricolages, le raisonnement doit être parfait, c'est la chose qui garantie ensuite le prolongement à d'autres
+  systemes, il ne faut pas de bricolages inélégants ».
+- Conséquence retenue : une proposition de définitions écrites par un modèle de langage (essai sur 200 libellés) est
+  retirée.
+
+### HL-23. Fonctionnement hors ligne, sans modèle de langage à l'exécution
+- **Date :** 23/12 (soir). **Auteur :** propriétaire. **État :** décidée.
+- Ses termes : « mon systeme doit fonctionner hors ligne sans l'intervention d'un LLM (sauf pour le concevoir) ».
+
+### STO-23. Stockage durable des jeux de qualification
+- **Date :** 23/12 (soir). **Auteur :** propriétaire. **État :** décidée (exigence).
+- Les jeux de qualification d'avant (banc scellé, bancs de qualification) sont perdus avec leurs conteneurs, et la
+  propriétaire n'en a pas de copie : un jeu neuf est constitué. Elle exige de « trouver un moyen de les stocker pour
+  éviter que le problème se reproduise ».
+- La manière de les stocker (archive chiffrée, manifeste d'empreintes, restauration testée, seconde copie) est une mise
+  en œuvre du projet, pas une décision de la propriétaire.
+
+### V1-23. La V1 est le codage libre sur tout Iconclass
+- **Date :** 23/12 (soir). **Auteur :** propriétaire. **État :** décidée ; précisée par V1-24.
+- Ses termes : « la v1 pour moi c'est le codage libre sur tout iconclass ».
 
 ### V1-24. Cible de la V1
 - **Date :** 24/12. **Auteur :** propriétaire. **État :** décidée (réponse « oui » à la question de savoir si la cible
-  est bien celle-ci).
+  est bien celle-ci). Précise V1-23.
 - **95 % de justesse des codes certifiés, dans tout Iconclass.** Aucune partie d'Iconclass n'est exclue d'avance.
 - **L'abstention est permise** : le moteur s'abstient quand il n'est pas sûr, plutôt que de donner un code douteux.
 - **Ensuite, augmenter la part des codes trouvés** (le rappel), sans toucher à l'exigence de 95 %. L'estimation de
