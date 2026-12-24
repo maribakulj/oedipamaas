@@ -3,7 +3,9 @@
 > **État au 24/12 au soir : mesure d'arrêt échouée, retraits de C-trad réfutés.** La mesure du § 8 donne 32 faux sur
 > 200 en lecture stricte (critère : au plus 4) ; voir le § 8.1. La ressource `typage_libelles` et le code de cette
 > spécification restent des instruments d'étude : aucun composant de production ne lit la ressource, et elle ne doit
-> être branchée sur aucun calcul de codes tant qu'une règle révisée n'a pas passé un tirage neuf.
+> être branchée sur aucun calcul de codes tant qu'une règle révisée n'a pas passé un tirage neuf. La règle révisée est au
+> § 4.9 (C-trad au voisinage, ⊥ français gardé) : elle n'est encore ni implémentée ni requalifiée, et sur la ressource
+> actuelle sa requalification ne peut pas atteindre le critère (§ 4.9.8, question Q-G).
 
 Écrite par l'architecte formel, relue par l'orchestrateur. Base des relevés : `main` à 0a6b919e ; base E11
 (`/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/base`). Les sondes sont en lecture seule. Elles sont des
@@ -456,8 +458,17 @@ certaines lectures n'est pas établi.
 - *Formes de base anglaises* : l'union de toutes les règles de détachement de WordNet et de toutes ses listes
   d'exceptions (`*.exc`, adverbes compris), pour chaque catégorie cherchée. Une forme qui n'en donne qu'une dans la
   morphologie de WordNet en C peut en donner plusieurs ici : l'union est la définition prudente.
+- *Exceptions au séparateur près (24/12, réserve de la PR 116).* Une forme et une entrée d'une liste d'exceptions se
+  correspondent si elles sont égales une fois le trait d'union, l'espace et le trait de soulignement ramenés à un même
+  séparateur, dans les deux sens (« men-of-war » trouve `men_of_war` ; « aides de camp » trouve `aide-de-camp`). Le calcul
+  et le vérificateur appliquent la même comparaison.
+- *Suffixe « -ful » (morphy).* Si la forme finit par « ful », on ôte « ful », on ramène le tronc à sa base par les
+  exceptions ou par les règles, puis on remet « ful » (« teethful » → « toothful »).
 - *Français* : outre la forme et le lemme de l'analyse, le singulier régulier (retrait d'un « s » ou d'un « x » final)
-  est une variante admissible. Le lemme de l'analyse reste une entrée déclarée, comme l'analyse elle-même (§ 3.3).
+  est une variante admissible. Il se prend **de la forme et du lemme, chacun tel qu'écrit et en minuscules**
+  (« Bandelettes » donne « Bandelette » et « bandelette »). Le calcul ne le prend aujourd'hui que de la forme : il doit
+  être aligné (le vérificateur, plus large, est du côté sûr). Le lemme de l'analyse reste une entrée déclarée, comme
+  l'analyse elle-même (§ 3.3). Un singulier reconstruit ne supprime pas la lecture sans entrée (§ 4.9.6).
 - *Points identifiés* : des points réunis par `meme_point/3` font un seul choix de lecture.
 - *Composition entre notations sœurs* : elle doit sur-approcher la lecture jointe. Retirer ⊥ d'un point partagé ne
   retire pas les concepts que ⊥ couvrait dans une sœur.
@@ -469,6 +480,283 @@ certaines lectures n'est pas établi.
 - Le nombre de lectures est borné par notation ; au-delà de la borne B du § 5.2, la notation n'est pas lue.
 - Les retraits contestés (BADGER, ACER, « glasses ») tombent si une lecture les évite. LORRAINE CROSS tombe aussi si la
   lecture à casse exacte ne l'obtient pas : c'est le prix de la prudence, accepté.
+
+### 4.9 Rectificatif du 24/12 au soir : C-trad au voisinage, ⊥ français gardé, réserves de la PR 116
+
+Ce rectificatif l'emporte sur les §§ 4.2, 4.7 et 4.8, sur INV-Δ4 et sur le § 5.3 (le transfert français) là où ils
+diffèrent. Il répond au résultat négatif du § 8.1. Il est écrit par principe. Aucun cas de la mesure d'arrêt n'a été
+lu pour l'écrire. La règle ne contient aucune exception par mot et n'emploie aucune sorte.
+
+#### 4.9.1 La prémisse corrigée
+
+P_trad supposait i(p_u) = i(p_v) : deux occurrences appariées désignent le même synset. Le § 8.1 la réfute. Un mot et sa
+traduction désignent souvent deux synsets voisins : un niveau plus haut ou plus bas, un concept voisin du même champ, la
+collection pour le membre. **P_trad~ :** quand u (en) et v (fr) expriment la même composante du sujet, le concept de v est
+**voisin** de celui de u : i(p_v) ∈ N(i(p_u)), où N est la relation du § 4.9.2. Ce n'est plus une identité. C'est une
+contrainte de **compatibilité**. C'est aussi la forme du principe `autre_langue` (P6) des principes 1.1 : une lecture sans
+correspondant dans l'autre libellé, où le correspondant est voisin et non plus identique.
+
+#### 4.9.2 Le voisinage N
+
+**Notations** (WordNet 3.0 de la base, entre synsets d'une même catégorie, § 4.1) :
+- x ⊏ y : y est un hyperonyme direct de x, ou la classe dont x est une instance (`hyp`, `ins`) ; ⊑ est la clôture
+  réflexive et transitive de ⊏ ;
+- M(x, y) : y est un membre, une partie ou une substance de x (`mm`, `mp`, `ms`) ; Mˢ = M ∪ M⁻¹ ;
+- **H, les sommets exclus :** les synsets du fichier lexicographique `noun.Tops` (51 dans WordNet 3.0) et les racines,
+  c'est-à-dire les synsets nominaux ou verbaux sans hyperonyme. H est défini par la structure déclarée de WordNet, sans
+  liste ;
+- Λ_k(x) : les synsets atteints depuis x par au plus k pas de ⊏ dans un seul sens, vers le haut ou vers le bas (x compris) ;
+- Lat(x, y) : x ∉ H, y ∉ H, et soit Mˢ(x, y), soit ∃ a ∉ H tel que x ⊏ a et y ⊏ a (sœurs). Pour les adjectifs, qui n'ont
+  pas d'hyperonymie : sim(x, y), sim(y, x), ou ∃ h tel que sim(h, x) et sim(h, y) (la même grappe).
+
+**Définition.** t ∈ N(s) si et seulement si :
+- **(N1, recouvrement)** ∃ z tel que z ⊑ s et z ⊑ t ; ou
+- **(N2-N3, latéral relevé)** ∃ x ∈ Λ_k(s), ∃ y ∈ Λ_k(t) tels que Lat(x, y), avec **k = 1**.
+
+| relation | principe de traduction | borne |
+|---|---|---|
+| N1 : hyperonymie et hyponymie transitives, descendant commun | Une traduction peut nommer le référent à un autre degré de généralité, par une lacune lexicale ou un grain différent des deux langues (*pinson* et *finch*). Un hyperonyme reste vrai du référent, un hyponyme le précise. Un descendant commun (l'héritage multiple) dit que les deux concepts peuvent avoir le même référent. | aucune : N1 passe par un descendant commun, jamais par un ancêtre commun |
+| N2 : sœurs | Deux langues découpent un même champ lexical de deux façons. Un mot peut couvrir deux concepts voisins de l'autre langue, et la ressource le range sous l'un des deux (*crypt*, *vault*). | un parent direct commun, hors de H |
+| N3 : membre, partie, substance | Une métonymie régulière, que les langues et les ressources ne lexicalisent pas du même côté : la collection et le membre (le taxon et l'organisme : *Crustacea*, *crustacean*), le tout et la partie, la matière et l'objet. | un pas, entre deux synsets hors de H |
+| relèvement par Λ_1 | Les deux dérives se composent : une traduction peut être à la fois latérale et à un niveau voisin (le genre *Mustela* pour *weasel* ; le taxon d'une espèce pour le nom de la famille). | un niveau de chaque côté |
+
+**Pourquoi N1 n'est pas borné.** Sans borne, N1 ne fait pas tout voisin. Pour un synset à héritage simple,
+N1(s) = {t : t ⊑ s ou s ⊑ t} : ses ancêtres et ses descendants, pas ses cousins. Borner N1 retirerait les traductions
+lointaines mais vraies (« objet » pour « vase »), et ce serait moins sûr.
+
+**Pourquoi N2-N3 sont bornés (le risque d'effondrement).** Si l'on relève sans borne vers le haut, soit a un ancêtre
+commun de s et de t. Prenons x, l'enfant de a au-dessus de s, et y, l'enfant de a au-dessus de t : ce sont deux sœurs
+sous a, et N(s, t) vaut. Tout couple de synsets qui ont un ancêtre commun hors de H devient alors voisin. Avec H vide,
+c'est tout couple de noms, par *entity*. La borne k = 1 et l'exclusion de H coupent ce chemin : un pas latéral, au plus
+un niveau de relèvement de chaque côté, jamais par un sommet. Avec k = 1, les cousins germains (un grand-parent commun
+hors de H) sont voisins ; les cousins issus de germains ne le sont pas.
+
+**Pourquoi H.** Un sommet de `noun.Tops` ou une racine n'est pas un champ lexical : c'est une catégorie de l'ontologie
+(« entité », « objet », « acte »). Pris pour pivot, il rendrait voisins des concepts sans rapport de traduction. H borne
+seulement le voisinage. Il n'exclut rien par lui-même : aucune exclusion ne dit qu'un sens est d'une sorte disjointe d'une
+autre (principes 1.1, § 3.2). Un synset de H reste voisin par N1.
+
+**Pas de classes de voisinage.** N est réflexive et symétrique. Elle n'est pas transitive. Sa clôture transitive relie
+tous les noms, puisque par N1 tout synset est sous *entity*. Des classes d'équivalence n'en feraient qu'une. On ne
+quotiente donc rien : N se teste paire par paire.
+
+**Paramètres.** La version de la ressource porte `voisinage(k(1), hauts(noun_tops, racines))`. Les relations `hyp`, `ins`,
+`mm`, `mp`, `ms`, `sim` et `lexfile` de la base entrent dans l'empreinte `wordnet-H`. Ces paramètres sont fixés avant le
+tirage du § 4.9.8. Ils ne se règlent jamais sur une mesure. Agrandir N (k plus grand, H plus petit) ne crée aucun retrait
+à appariement fixé : c'est le sens sûr (§ 4.9.3).
+
+#### 4.9.3 La contrainte, l'exclusion, la sûreté
+
+- **Forme.** pts = {p_u, p_v} ; Interdits = {(s, t) : s et t des concepts, t ∉ N(s)}. Aucun couple qui contient ⊥ n'est
+  interdit : c'est une contrainte de compatibilité (D3).
+- **Condition exacte.** Une valeur t ∈ V_K(p_v) est exclue si p_u est clos et si t ∉ N(s) pour tout s ∈ R(p_u), dans
+  chaque lecture (§ 4.8). Le symétrique vaut pour p_u si p_v est clos, ce qui n'arrive pas en V1 (§ 4.9.5).
+- **T1 reste vrai.** Si p_v est ouvert, (s, ⊥_v) est admis pour tout s : rien n'est exclu de p_u.
+- **T2 est remplacé par T2~ (filtrage).** Si p_u est clos et p_v ouvert, au point fixe :
+  R(p_v) = (V_K(p_v) ∩ N(R(p_u))) ∪ {⊥}, et R(p_u) ne change pas.
+  *Preuve.* Une valeur t ∈ V_K(p_v) a un support si et seulement s'il existe s ∈ R(p_u) avec t ∈ N(s). ⊥_v a pour support
+  (s, ⊥_v), qu'aucun couple interdit ne contient. Toute valeur s de p_u a ce même support. □
+  Le domaine français n'est plus remplacé par l'anglais. Les sens anglais absents de WOLF ne deviennent pas des valeurs du
+  point français : ils restent compris dans ⊥.
+- **Jamais vide.** L'arête utilisée a un sens commun s₀ (§ 4.9.4). Comme s₀ ∈ N(s₀), s₀ garde un support, et ⊥ aussi.
+  C-trad ne produit aucune contradiction.
+- **Théorème T3 (sûreté sous P_trad~).** Supposons l'appariement juste, la clôture anglaise juste, et le concept voulu
+  c_v de v voisin du concept voulu c_u de u. Alors c_v n'est pas exclu.
+  *Preuve.* c_u ∈ V_K(p_u) = R(p_u), car rien n'est exclu côté anglais (T1, § 4.7). Si c_v ∈ V_K(p_v), le couple
+  (c_u, c_v) est admis, et c_v a un support. Sinon, c_v est une instance de ⊥, qui n'est jamais exclu (§ 4.9.5). □
+  C'est l'argument du principe : une traduction qui tombe à un autre niveau, ou à côté dans le champ, reste possible.
+- **Antitonie en N.** À appariement fixé, agrandir N ne fait qu'ajouter des supports. Un retrait n'en naît jamais.
+- **Ce qui reste hors de la garantie.** Une traduction hors de N : parmi les exemples nommés par la commande, *bitumen* et
+  *asphalt* n'ont aucune relation de N ; on ne l'ajoute pas, ce serait régler la règle sur les cas. Un appariement faux.
+  Une clôture anglaise fausse (K1).
+- **Citation.** Elle ne change pas (§ 4.7, § 6.2), mais ajoute `voisinage(Version)`. L'absence de voisinage (t ∉ N(s)
+  pour tout s) n'est pas une prémisse citée : le vérificateur la recalcule depuis les relations de WordNet de la base,
+  comme il refait le point fixe.
+
+#### 4.9.4 Le couplage biparti et les arêtes vitales
+
+- **Le couplage porte toujours sur des occurrences.** Seule l'arête change. Pour chaque lecture, deux graphes ont les
+  mêmes sommets (le graphe complet et le graphe des points, § 4.7) :
+  - A⁼ : u et v sont reliés si c(u) = c(v) et s'ils ont un sens commun (§ 4.2) ;
+  - A~ : u et v sont reliés si c(u) = c(v) et s'il existe s ∈ V(u) et t ∈ V(v) avec t ∈ N(s).
+
+  A⁼ ⊆ A~, puisque N est réflexive.
+- **Règle.** (u, v) est apparié si (u, v) ∈ A⁼ et si l'arête est vitale dans A⁼ **et** dans A~, chacun pris en graphe
+  complet et en graphe des points, dans chaque lecture.
+- **Pourquoi A~.** Sous P_trad~, deux occurrences de sens voisins peuvent se correspondre. Un concurrent voisin que A⁼
+  ignore peut être la vraie traduction. La vitalité dans A⁼ seule n'établit donc plus l'appariement. Exemple de forme :
+  dans « birds: finch » / « oiseaux : pinson », *finch* est voisin d'*oiseau* par N1, puisqu'une clé est l'hyponyme de
+  son en-tête.
+- **Pourquoi les deux graphes.** La vitalité n'est pas monotone en les arêtes. A⁼ = {u₁v₁, u₁v₂} n'a aucune arête
+  vitale. Si l'on ajoute u₂v₂, le couplage maximum devient unique, et u₁v₁ devient vitale. Une arête vitale dans A~
+  seulement ne serait appariée que par un concurrent inféré. Exiger les deux graphes, c'est la supervaluation du § 4.8
+  sur deux lectures de « correspondance possible » : le lien attesté seul, ou le voisinage. Les retraits ne peuvent que
+  diminuer par rapport à A⁼ seul. L'arête utilisée est une arête de A⁼ : ses liens cités restent ceux du § 4.7.
+- **Effet, et le risque d'effondrement.** Sur la ressource actuelle (§ 4.9.7), 352 des 1 270 appariements restent vitaux
+  dans A~. Avec N1 seul, 478 le restent : la perte vient surtout de N1. Sous la seule comparabilité, les arêtes
+  concurrentes neuves passent par des ancêtres de profondeur 5 à 12 (1 634 des 1 779 arêtes incidentes ; profondeur 4 ou
+  moins : 145 ; `regle_49/diagnostic_profondeur.pl`). Elles ne passent pas par les sommets : ce n'est pas un effondrement
+  par le haut. C'est la structure des libellés : l'en-tête et la clé sont
+  hyperonyme et hyponyme, et chacun est voisin de l'autre dans l'autre langue. Pour réparer cette perte, il faudrait
+  aligner les libellés par leur structure (en-tête avec en-tête, clé avec clé). Ce serait une prémisse de forme, celle de
+  l'étape 1 (§ 9), avec son propre statut (Q-A). Elle n'est pas spécifiée ici.
+
+#### 4.9.5 ⊥ français (règle 2), et la certification en V1
+
+- **Règle.** ⊥ n'est retiré d'aucun point. Il manque seulement à un domaine dont l'inventaire est clos (D2). Pour un point
+  ouvert, C-trad ne fait que réduire les valeurs de K. Sous P_trad~, la règle découle de D3, puisque la contrainte est de
+  compatibilité et qu'aucune n'interdit ⊥. **INV-Δ4 devient : aucune exclusion ne porte sur `bot`.**
+- **L'attestation de complétude.** Un inventaire `sens(fr, c, w)` serait attesté complet si K portait
+  `exhaustif(sens(fr, c, w))` avec un fondement certain. Il faudrait une source qui affirme, pour ce mot et cette
+  catégorie, qu'il n'a aucun autre sens dans l'usage des libellés, avec sa provenance, ou une relecture humaine par mot.
+  **Cette attestation n'existe pas.**
+  - K n'en déclare aucune (`oedipamaas/k/README.md`).
+  - L'attestation de l'étape 3 (`docs/ATTESTATION_ACCORD.md`) atteste des liens, « w peut vouloir dire s », jamais une
+    absence.
+  - L'accord exact de WOLF et de DBnary (option (B) de Q-C) ne l'atteste pas non plus : deux sources peuvent partager un
+    manque. Le § 8.1 trouve quatre manques de WOLF sur 200 classes.
+
+  Seule l'option (C) de Q-C, une relecture humaine, donnerait une attestation. Q-C reste à la propriétaire. En V1, le
+  français garde donc ⊥ partout.
+- **Ce que cela implique pour la certification en V1.**
+  1. Aucun point français n'est fixé. Tout point français a un cas ⊥, sans appui positif (§ 5.2). Une requête française
+     n'a donc jamais tous ses cas `etablie`. Aucun code n'est `etabli` par un atome d'un libellé français. Au mieux, il
+     est `conditionnel`, de couverture h = `choix(p, R(p) \ {⊥})` et de nature `lecture(sens)`.
+  2. L'anglais ne change pas, par T1, et parce qu'aucune contrainte de sortes n'exclut (§ 4.7). Ses certificats dépendent
+     de K1, une hypothèse (§ 5.5) : rien n'est `etabli` par un libellé anglais tant que K1 n'est pas attestée.
+  3. Les retraits de C-trad n'entrent donc dans aucun code `etabli` en V1. Ils réduisent le nombre de cas français et la
+     couverture h. Leurs prémisses (P_trad~, K1, les liens WOLF) sont des hypothèses.
+  4. Une description française ne pourrait aller jusqu'à `etabli` que par une requête dont les atomes sont des nœuds
+     anglais. La chaîne du noyau distingue déjà la langue du texte de celle de la requête (NOYAU 0.4, § 6). C'est la
+     question Q-F (§ 10).
+
+#### 4.9.6 Les trois réserves de la contre-revue de la PR 116
+
+1. **Un singulier reconstruit ne remplace pas ⊥.**
+   - *Règle.* Prenons une variante obtenue par une règle de détachement, sans contrôle de la flexion : le singulier
+     régulier français, ou une règle de détachement de morphy en anglais. Elle ne supprime pas la lecture sans entrée. Si
+     les seules variantes d'un jeton qui ont un sens dans K sont de cette espèce, le jeton garde aussi la lecture
+     d'inventaire ouvert, sans aucun sens.
+   - *Ce qui supprime encore la lecture sans entrée.* Les listes d'exceptions de WordNet, qui sont des faits lexicaux, et
+     le lemme de l'analyse, une entrée déclarée (§ 3.3), comme aujourd'hui.
+   - *Principe.* Une règle de détachement fait une hypothèse sur la forme : ôter « -s » peut donner un autre mot. Selon
+     le § 4.8, une hypothèse ajoute une lecture, elle n'en retire aucune.
+   - *Effet.* Sous la règle 2, l'effet sur le point lui-même est nul, puisque ⊥ est gardé. Il compte pour le graphe
+     d'appariement, où un sommet doté de sens peut rendre une arête vitale.
+   - C'est l'option (a) de la contre-revue, étendue à l'anglais par le même principe.
+2. **Les exceptions de morphy se comparent au séparateur près.** C'est écrit au § 4.8, avec le suffixe « -ful » et le
+   singulier français dans chaque casse.
+3. **Un test de F1 côté calcul (exigence de test).** Un test plunit de la composition des notations sœurs du calcul
+   (`resoudre_familles/4`, et les écrits de `contraintes.pl`), écrit d'après le § 6.2 par un autre agent que
+   l'implémenteur, doit contrôler les points suivants.
+   - *Propriété.* Toute exclusion produite pour une famille est une exclusion dans chaque lecture jointe, énumérée
+     exhaustivement. Le test porte sur des familles tirées au hasard, avec des graines fixes écrites dans le test et au
+     moins 1 000 essais : 2 ou 3 notations, des en-têtes partagés, des inventaires ouverts et clos, des points
+     identifiés, une ou deux lectures par notation.
+   - *Non-régression.* Il rejoue, en cas déterministe, le contre-exemple de composition de la revue finale.
+   - *Sensibilité.* Il échoue sur 8983d90f. Ce contrôle est documenté une fois, il n'entre pas dans la CI.
+   - Aucun attendu n'est tiré d'une sortie du calcul.
+
+#### 4.9.7 Effet estimé sur la ressource actuelle
+
+Estimation sur `campagnes_2412/etape2/base_typage/typage_libelles.pl` (ressource du 24/12, 3 589 exclusions, toutes
+C-trad et françaises : 1 063 de ⊥, 2 526 de concepts), avec WordNet en Prolog (`/home/user/donnees/prolog/`). Le script est
+hors du dépôt : `campagnes_2412/etape2/regle_49/estimer_49.pl` ; ses résultats sont dans `resultats_49.txt`. C'est une
+**estimation, pas le calcul**, sur trois points :
+- le domaine du partenaire est l'union de ses lectures ; comme N distribue sur l'union, le test de voisinage est exact
+  pour un partenaire unique ;
+- la vitalité dans A~ est recalculée sur le graphe des seuls points, avec les domaines initiaux, sans les sommets sans
+  point ni les lectures séparées ; à l'identité, ce graphe redonne 1 267 des 1 270 appariements de la ressource ;
+- une exclusion qui cite l'inventaire français d'une lecture (la valeur hors de l'inventaire, avec un retrait de ⊥) tombe
+  par la règle 2.
+
+| ce qui tombe, ou survit (règle : k = 1, H exclu) | exclusions |
+|---|---|
+| ⊥ retiré, gardé par la règle 2 | 1 063 |
+| concept dont le retrait dépendait d'un retrait de ⊥ dans une lecture (règle 2) | 54 |
+| concept voisin d'un sens anglais gardé (règle 1) | 953 |
+| concept dont l'appariement n'est plus vital dans A~ (§ 4.9.4) | 1 369 |
+| **survivent** | **150 sur 3 589** |
+
+Sans le changement d'appariement (A⁼ seul), 1 519 exclusions survivraient. Avec la seule règle 2, 2 472 survivraient.
+
+**Sensibilité (fixée avant le tirage, publiée pour information) :**
+
+| variante | survivent | appariements vitaux dans A~ |
+|---|---|---|
+| N1 sans héritage multiple (comparabilité seule) | 332 | 488 |
+| N1 | 325 | 478 |
+| N1 + sœurs, k = 0 | 220 | 429 |
+| N1 + sœurs + membre, partie, substance, k = 0 | 214 | 417 |
+| **règle : k = 1, H exclu** | **150** | **352** |
+| k = 2, H exclu | 86 | 257 |
+| k = 1, H non exclu | 134 | 343 |
+
+Les paires nommées par la commande sont dans N, sauf *bitumen* et *asphalt* : *finch* et *chaffinch* ; *crustacean* et
+*Crustacea* ; *crypt* et *vault* ; *rope* et *cord* ; *weasel* et le genre *Mustela* (`controle_exemples.pl`).
+
+**Domaines après les règles 1 et 2** (points de la ressource) :
+
+| langue | fixés | ouverts et réduits (atomes neufs) | inchangés | vides |
+|---|---|---|---|---|
+| en | 591 (monosémies closes) | 0 | 1 675 | 0 |
+| fr | 0 (avant : 273) | 59 (avant : 790 ouverts) | 2 135, ⊥ compris (avant : 1 131) | 0 |
+
+Les 59 points réduits gardent de 1 à 16 valeurs de K, plus ⊥ (1 : 8 ; 2 : 17 ; 3 : 10 ; 4 à 10 : 13 ; 13 : 2 ; 16 : 9).
+Ils forment environ 38 classes de décision. À 29 d'entre eux, la règle 1 garde au moins un voisin que l'identité aurait
+retiré.
+
+#### 4.9.8 La mesure de requalification
+
+- **Ressource.** Elle est recalculée selon les §§ 4.9.2 à 4.9.6, puis vérifiée. La graine est écrite avant ce calcul.
+- **Population, unité, jugement, erreur, critère.** Ce sont ceux du § 8, sans changement : les atomes neufs, la classe
+  de décision, deux annotateurs à l'aveugle et un arbitre, J ⊄ R, au plus 4 faux sur 200. La lecture indulgente est
+  publiée à côté.
+- **Exclusions du tirage**, déclarées avant lui. Une classe est exclue si l'une de ses notations l'est.
+  - Les notations des 200 cas déjà vus : la colonne `notation` de `mesure_arret/cle/cle.tsv`, lue seule, par `cut`
+    (189 notations distinctes, copiées dans `regle_49/notations_vues_mesure_arret.txt`).
+  - Les exclusions du § 8 : les sondes, leurs échantillons, le BCE-Δ.
+  - Les notations vues pendant l'écriture de ce paragraphe : 33, dans `regle_49/notations_vues_conception_49.txt`.
+- **Strates**, déclarées avant le tirage. La strate des fixés du § 8 est vide, puisque aucun point français n'est fixé
+  (§ 4.9.5) ; la règle du § 8 la fait compléter par les ouverts. Les ouverts se divisent en deux strates de 100 :
+  - **« voisins gardés »** : une classe dont un point garde, par la règle 1, une valeur que l'identité aurait retirée ;
+  - **« autres »** : le reste.
+
+  Une strate de moins de 100 classes est prise en entier, et l'autre complète. La strate « voisins gardés » éprouve la
+  règle là où l'ancienne a échoué : les valeurs qui y restent exclues sont celles que la règle juge sans voisin. On publie
+  aussi, sans que cela décide, la part des classes de cette strate dont J contient un voisin gardé.
+- **Ce que donne l'estimation, et pourquoi elle bloque.** Après les exclusions, il resterait environ **35 points en
+  22 classes**, dont 13 « voisins gardés ». La population compte moins de 200 classes : c'est un recensement, au niveau A.
+  Or, avec n classes et zéro faute, la borne inférieure unilatérale de Clopper-Pearson à 95 % vaut 0,05^(1/n). Elle
+  n'atteint 0,95 qu'à partir de n = 59 (à partir de 72 en bilatéral). Avec 22 classes, elle vaut au plus 0,873. **Sur
+  cette ressource, la requalification ne peut pas atteindre le critère, même sans aucune faute.** Le critère ne se
+  modifie pas. C'est la question Q-G (§ 10).
+
+#### 4.9.9 Ressource, vérificateur, tests
+
+- **Ressource**, en version 4 :
+  - `appariement(N, Pen, Pfr, vitale(AretesEgal, AretesVoisinage))` ;
+  - la contrainte d'une exclusion reste `trad(P2)`, et ses prémisses ajoutent `voisinage(Version)` ;
+  - aucune exclusion ne porte sur `bot`, et le chargeur refuse une ressource qui en a une.
+- **Vérificateur.** Il est indépendant (§ 6.3). Il recalcule H, Λ_1 et N depuis les relations de la base, et les deux
+  graphes avec leur vitalité, lecture par lecture. Il refuse une exclusion dont la valeur a un voisin dans le domaine
+  restant du partenaire.
+- **Propriétés**, sur des K construits d'après la spécification :
+  - N est réflexive et symétrique ;
+  - T2~ est exact ;
+  - T3 : une valeur voisine n'est jamais exclue. Le test couvre un voisin de chaque espèce : un hyponyme à trois
+    niveaux, un hyperonyme, un descendant commun, une sœur, un holonyme de membre, une partie, une substance, un holonyme
+    d'un hyponyme (k = 1), un cousin germain ;
+  - une valeur sans voisin est exclue : un cousin issu de germain, ou une sœur sous un sommet de H ;
+  - l'antitonie en N, à appariement fixé ;
+  - la vitalité exigée dans les deux graphes, avec le contre-exemple u₁v₁ du § 4.9.4 ;
+  - l'échange des langues (M1).
+- **Mutants** que le vérificateur doit refuser :
+  - un retrait de ⊥ français ;
+  - l'exclusion d'une sœur, d'un holonyme de membre, d'un cousin germain ;
+  - un appariement vital dans A⁼ seulement ;
+  - une arête vitale dans A~ seulement, présentée comme appariée ;
+  - une lecture sans entrée supprimée par un singulier reconstruit.
 
 ## 5. Ce que vaut l'atome après élimination (question 3)
 
@@ -703,8 +991,8 @@ contraintes. Il ne vérifie pas l'analyse du libellé (§ 3.3, deuxième précis
   `exclusion/4`. Toute valeur exclue est absente du domaine restant.
 - **INV-Δ3 (témoin).** Un domaine `fixe` ou `ouvert` a un témoin de sa composante. Un domaine `vide` a une
   `contradiction/3`.
-- **INV-Δ4 (⊥).** Aucune exclusion de compatibilité ne porte sur `bot`. `bot` ne disparaît que par C-trad avec un point
-  clos.
+- **INV-Δ4 (⊥), révisé au § 4.9.5.** Aucune exclusion ne porte sur `bot`. `bot` manque seulement au domaine d'un
+  inventaire clos.
 - **INV-Δ5 (indépendance).** La ressource ne dépend d'aucune description : même empreinte quel que soit le corpus.
 - **INV-S1, INV-S2** (§ 4.3), au chargement de la table.
 - **INV-Δ6 (préférence).** Aucun module de l'étape 2 n'appelle la politique de préférence ni ne lit `rangs_sens.pl`.
@@ -798,7 +1086,8 @@ deux mots appariés, et c'est cette prémisse qui est fausse.
 respécifiée par principe, puis requalifiée sur un tirage neuf qui exclut ces 200 cas. Deux pistes sont à spécifier :
 (a) un sens n'est retiré que s'il n'est relié à aucun sens gardé du partenaire (hyperonymie, hyponymie, appartenance,
 sœurs) ; (b) ⊥ n'est retiré pour le français que si l'inventaire est attesté complet. Données, clé et jugements :
-`campagnes_2412/etape2/mesure_arret/`, archivés dans `etape2_mesure_2412/` avec restauration testée.
+`campagnes_2412/etape2/mesure_arret/`, archivés dans `etape2_mesure_2412/` avec restauration testée. La règle est
+respécifiée au § 4.9.
 
 
 ## 9. Les dépendances avec l'étape 1 (question 7)
@@ -865,6 +1154,31 @@ paires qui passent INV-S1 et INV-S2. Le choix revient à la propriétaire.
   - (A) Strict : un sens admissible exclu est une faute. Je le recommande, parce qu'un choix arbitraire en est une.
   - (B) Indulgent : faute seulement si le sens fixé n'est pas admissible.
   - Et : les transferts de C-trad comptent-ils parmi les atomes neufs ? Je propose oui, dans la strate des ouverts.
+
+**Questions ouvertes par le § 4.9 (24/12 au soir).**
+
+- **Q-F. La langue de la requête pour une description française.** Sous la règle 2 (§ 4.9.5), tout point français garde
+  ⊥, et aucun code n'est `etabli` par un libellé français en V1.
+  - (A) Une description n'est confrontée qu'aux requêtes de sa langue. En V1, aucun code n'est `etabli` pour une
+    description française. Rien n'est à ajouter.
+  - (B) Une description française est aussi confrontée à la requête anglaise de la notation, dont les atomes sont des
+    nœuds de concept après l'étape 2. Le chemin passe alors par les sens WOLF des mots du texte (des hypothèses jusqu'à
+    l'étape 3), et le libellé français ne sert plus qu'au diagnostic. Il faut une spécification à part, et une revue du
+    noyau sur la langue de requête.
+  - Je ne tranche pas. (A) ne coûte rien en sûreté et perd la certification française. (B) la rend possible, au prix
+    d'une dépendance aux liens WOLF du texte.
+- **Q-G. La requalification de C-trad ne peut pas atteindre le critère sur la ressource actuelle** (§ 4.9.8). Il resterait
+  environ 22 classes, et le niveau A en demande au moins 59, même sans aucune faute.
+  - (A) Différer. Les retraits de C-trad restent non admis jusqu'à une population d'au moins 59 classes : la ressource
+    de toutes les notations après l'étape 1, ou l'alignement par la structure (§ 4.9.4). Le recensement se fait quand
+    même, comme mesure de réfutation : une faute réfute la règle, zéro faute ne la qualifie pas.
+  - (B) Renoncer aux retraits de C-trad en V1. L'appariement reste un diagnostic. La certification en V1 ne perd rien
+    (§ 4.9.5, point 3).
+  - (C) Un critère propre aux petites populations. Cette option va contre la règle permanente : un critère ne se modifie
+    pas d'après les sorties du moteur, et la taille de la population en est une. Elle relève de la seule propriétaire.
+  - Je recommande (A).
+- **Q-C, précision.** L'option (B) de Q-C (accord exact de WOLF et de DBnary) n'atteste pas la complétude (§ 4.9.5). Si
+  elle est retenue, je recommande de l'enregistrer comme une hypothèse, non comme une attestation.
 
 ## 11. Contradictions entre documents, et leur résolution
 
