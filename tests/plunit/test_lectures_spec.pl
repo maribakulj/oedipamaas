@@ -1,32 +1,33 @@
 /*  TESTS DE SPÉCIFICATION de l'étape 1 de la V1 : lectures multiples (module général lectures.pl et compilation des formes
     factorisées), sans aucune donnée ni base.
 
-    SPÉCIFICATION. /home/user/donnees/etudes/etape1_2412/SPEC_ETAPE1.md v0.3 (les § 11, A1 à A7, et § 12 priment sur les § 3 à 8) ;
-    REVUE_FORMELLE.md (même dossier : § 1 notations ; T1, T2 ; CM1, CM2, CM3, CM3 bis, CM4 ; § 3.5 ; § 6) ;
-    docs/PRINCIPES_INTERPRETATION.md § 2 (noms des prédicats). Les attendus viennent de ces textes et de rien d'autre.
+    SPÉCIFICATION. /home/user/donnees/etudes/etape1_2412/SPEC_ETAPE1.md v0.4 (le § 13 prime sur tout ; puis les § 11, A1 à A7, et
+    § 12) ; REVUE_FORMELLE.md (même dossier : § 1 notations ; T1, T2 ; CM1, CM2, CM3, CM3 bis, CM4 ; § 3.5 ; § 6) ;
+    docs/PRINCIPES_INTERPRETATION.md § 2 et § 3.1. Les attendus viennent de ces textes et de rien d'autre.
 
-    L'INTERFACE supposée est toute dans lectures_interface.pl (hypothèses I1 à I5).
+    L'INTERFACE est toute dans lectures_interface.pl.
 
-    LES FORMULES, recopiées de la revue (§ 1, § 2) et des amendements (A1, A2, A3, A5) :
+    LES FORMULES, recopiées de la revue (§ 1, § 2) et des amendements (A1, A2, A3, A5, § 13) :
       lecture grammaticale r   une valeur pour chaque site ouvert sous r, et lui seul ; R_gram
-      admissible               r ne satisfait le contexte d'aucune exclusion ; R_adm
+      admissible               r ne satisfait le contexte d'aucune exclusion (prefere/2 n'entre pas, § 13) ; R_adm
       Q_r                      et([α : r satisfait c(α)])
       Suff                     et des atomes des lectures de R, R = R_adm, ou R_gram si R_adm est vide (A2)
       N(c)                     les atomes de contexte exactement c ET, pour chaque site s ouvert sous c, ou_{v dans Rem_c(s)} N(c, s=v)
       Rem_c(s)                 les v tels qu'une lecture de R satisfait c et s=v ; Nec = N(vide) (A1, D4)
       compilee                 R_adm non vide ET, pour chaque site ouvert en un noeud admissible c, tous les N(c, s=v) identiques
-                               après aplatissement, tri, dédoublonnage et renommage des seules variables locales au site (A3)
-      borne                    produit des arités des « ou » d'une ligne <= 4096, sinon partielle, trop_de_lectures(Produit) (A5)
+                               après aplatissement, tri, dédoublonnage et renommage des seules variables locales au site (A3) ET
+                               (§ 13) tout fait dont le contexte cite plusieurs sites est sur un seul chemin de l'arbre des
+                               contextes, sauf si chacun de ces sites n'a qu'une option restante
+      site imbriqué vidé       vider un site sous c équivaut à exclu(c) ; A2 ne s'applique que si R_adm est vide (§ 13)
+      borne                    produit des arités des « ou » de la suffisante <= 4096, et celui de la nécessaire <= 4096,
+                               chacun à part ; au-delà, partielle, trop_de_lectures(Produit) (A5 ; § 13, E6)
 
     La comparaison de Suff et de Nec avec l'attendu est l'ÉQUIVALENCE PROPOSITIONNELLE (table de vérité sur les atomes) : le
     fragment est positif et les atomes sont des termes à variables partagées ; elle ne dépend d'aucune forme canonique choisie par
     l'implémentation.
 
-    PARTICULARITÉ NON TESTÉE, signalée (aucun attendu écrit, la spécification ne permet pas de décider) :
-      - un atome de contexte conjoint de deux sites indépendants, avec des options par ailleurs identiques : A3 à la lettre donne
-        compilee, mais la suffisante est alors plus forte que des lectures (contredit § 3.5 et § 3.1 de la revue) ;
-      - un site imbriqué vidé alors que R_adm n'est pas vide (A2 « site vidé » ou A3 « sous-arbres admissibles identiques ») ;
-      les deux classes sont exclues du générateur.
+    NON DÉCIDÉ (aucun attendu de statut) : un fait de contexte multiple hors chemin qu'aucune lecture admissible ne satisfait
+    (le § 13 dit « tout fait », sans dire s'il compte quand aucune lecture ne le porte).
 
     GRAINES : fixe 20261224 ; variable OEDIPAMAAS_GRAINE (défaut : tirée de l'horloge et écrite sur la sortie d'erreur).  */
 :- encoding(utf8).
@@ -87,7 +88,7 @@ formule_bien_formee(F) :- requetes:bien_formee(requete(essai, F), Es), ( Es == [
 % L'oracle de la spécification : forme(Sites, Atomes, Exclusions), Sites = s(Site, Ctx, Valeurs), Atomes = a(Ctx, F), x(Ctx)
 % ================================================================================================================================
 
-justif(justif(p5, texte, essai)).
+justif(justif(identite_dite, texte, essai)).
 
 faits_de(forme(Ss, As, Xs), Faits) :-
     maplist([S, F]>>( S = s(Id, C, Vs), msort(C, Cs), site_sous(Cs, Id, structure, Vs, F) ), Ss, F1),
@@ -122,19 +123,27 @@ noeud(Forme, Rs, C, et(Conj)) :-
     append(Ats, Ous, Conj).
 rem(Rs, C, Id, Vs) :- findall(V, ( member(R, Rs), satisfait(R, C), memberchk(Id=V, R) ), L), sort(L, Vs).
 
-% sites en désaccord dans l'arbre admissible (A3)
+% sites en désaccord : sous-arbres admissibles différents (A3), ou fait de contexte multiple hors chemin (§ 13)
 desaccords(Forme, Sites) :-
     adm(Forme, Rs), Forme = forme(Ss, _, _),
     findall(Id, ( member(s(Id, C0, _), Ss), msort(C0, C), member(R, Rs), satisfait(R, C), !,
                   rem(Rs, C, Id, Vs),
                   findall(K, ( member(V, Vs), msort([Id=V|C], C1), noeud(Forme, Rs, C1, N), sans_locales(N, N1), canon(N1, K) ), Ks0),
                   sort(Ks0, Ks), Ks = [_, _|_] ), L0),
-    sort(L0, Sites).
+    findall(Id, ( hors_chemin(Forme, _, Cites), \+ une_option_chacun(Rs, Cites), member(Id, Cites) ), L1),
+    append(L0, L1, L2), sort(L2, Sites).
 
-% la classe laissée non décidée : un site ouvert dans une lecture grammaticale mais dans aucune lecture admissible, R_adm non vide
-ambigue(Forme) :-
-    adm(Forme, A), A \== [], gram(Forme, G), Forme = forme(Ss, _, _),
-    member(s(Id, _, _), Ss), member(Rg, G), memberchk(Id=_, Rg), \+ ( member(Ra, A), memberchk(Id=_, Ra) ), !.
+% les faits dont le contexte cite des sites qui ne sont pas sur un même chemin de l'arbre des contextes
+hors_chemin(forme(Ss, As, _), C, Cites) :-
+    member(a(C0, _), As), msort(C0, C), findall(S, member(S=_, C), Cites),
+    member(A, Cites), member(B, Cites), A @< B, \+ ouvre(Ss, A, B), \+ ouvre(Ss, B, A), !.
+ouvre(Ss, A, B) :- member(s(B, CB, _), Ss), memberchk(A=_, CB).
+une_option_chacun(Rs, Cites) :-
+    forall(member(S, Cites), ( findall(V, ( member(R, Rs), memberchk(S=V, R) ), L), sort(L, [_]) )).
+
+% la classe laissée non décidée : un fait hors chemin qu'aucune lecture admissible ne satisfait
+non_decidee(Forme) :-
+    adm(Forme, Rs), Rs \== [], hors_chemin(Forme, C, _), \+ ( member(R, Rs), satisfait(R, C) ), !.
 
 compiler(Forme, Suff, Nec, Statut, Raisons) :- faits_de(Forme, F), compiler_forme(F, Suff, Nec, Statut, Raisons).
 
@@ -446,6 +455,10 @@ test(limite_site_a_une_seule_valeur_exclue) :-
 
 produit(Rs, P) :- memberchk(trop_de_lectures(P), Rs).
 
+% K « ou » binaires dans le noyau commun, à atomes tous différents
+noyau_de_ou(K, As) :-
+    findall(a([], ou([type(v(V), chien), type(v(V), cheval)])), ( between(1, K, I), format(atom(V), "y~w", [I]) ), As).
+
 :- begin_tests(lectures_borne_spec).
 
 test(positif_4096_accepte) :-
@@ -463,6 +476,15 @@ test(limite_4097_un_de_trop) :-
 test(la_borne_porte_sur_les_options_restantes) :-
     binaires(13, forme(Ss, As, _), _),
     compiler(forme(Ss, As, [x([site(1, 1, 2)=a])]), _, _, _, Rs), assertion(\+ produit(Rs, _)).
+
+% § 13, E6 : un produit pour la suffisante et un pour la nécessaire, chacun <= 4096 (leur cumul n'est pas borné)
+test(limite_deux_produits_separes) :-          % des « ou » du noyau : suffisante 2^12, nécessaire 2^12
+    noyau_de_ou(12, F), compiler(forme([], F, []), _, _, Statut, Rs),
+    assertion(\+ produit(Rs, _)), assertion(Statut == compilee).
+
+test(negatif_noyau_de_ou_au_dela) :-
+    noyau_de_ou(13, F), compiler(forme([], F, []), _, _, Statut, Rs),
+    assertion(Statut == partielle), assertion(( produit(Rs, P), P =:= 8192 )).
 
 test(jamais_d_enumeration_des_lectures) :-                  % 2^40 lectures : linéaire (A3), ou le test échoue
     binaires(40, Forme, []), faits_de(Forme, F),
@@ -531,7 +553,8 @@ reservoir([type(v(y), chien), type(v(y), cheval), type(v(z), chat), type(v(z), v
 forme_aleatoire(forme(Sites, [a([], type(v(x), homme))|Atomes], Excl)) :-
     random_between(1, 4, N),
     sites_aleatoires(1, N, [], Sites),
-    maplist(atomes_du_site, Sites, Ass), append(Ass, Atomes),
+    maplist(atomes_du_site, Sites, Ass), append(Ass, Atomes0),
+    ( maybe(0.3), fait_conjoint(Sites, Conjoint) -> append(Atomes0, [Conjoint], Atomes) ; Atomes = Atomes0 ),
     random_between(0, 2, Ne), length(Excl, Ne), maplist(exclusion_aleatoire(Sites), Excl).
 
 sites_aleatoires(I, N, Acc, Sites) :- I > N, !, reverse(Acc, Sites).
@@ -551,6 +574,14 @@ atomes_du_site(s(Id, Ctx, Vals), As) :-
 option_aleatoire(Os) :-
     reservoir(R), random_between(0, 2, N), length(Os, N), maplist({R}/[X]>>random_member(X, R), Os).
 
+% un atome de contexte conjoint de deux sites qui ne sont pas sur un même chemin (contexte non contradictoire)
+fait_conjoint(Sites, a(C, type(v(u), renard))) :-
+    findall(C0, ( member(s(A, CA, VA), Sites), member(s(B, CB, VB), Sites), A @< B,
+                  \+ memberchk(A=_, CB), \+ memberchk(B=_, CA),
+                  member(V, VA), member(W, VB), append([[A=V, B=W], CA, CB], L), sort(L, C0),
+                  findall(S, member(S=_, C0), Ids), sort(Ids, Ids1), same_length(Ids, Ids1) ), Cs),
+    Cs \== [], random_member(C, Cs).
+
 exclusion_aleatoire(Sites, x(C)) :-
     random_member(s(Id, Ctx, Vs), Sites), random_member(V, Vs), msort([Id=V|Ctx], C0),
     (   maybe(0.4), random_member(s(Id2, Ctx2, Vs2), Sites), Id2 \== Id, Ctx2 == [], \+ memberchk(Id2=_, C0)
@@ -564,8 +595,11 @@ verifier_forme(Forme, Categorie) :-
     forall(member(R, Adm),
            ( faits_ref(Forme, R, FR), faits_lecture(F, R, L0), sort(L0, L),
              ( L == FR -> true ; throw(ecart(faits_de_la_lecture, Forme, R, attendu(FR), obtenu(L))) ) )),
-    (   ambigue(Forme) -> Categorie = non_decidee
+    (   non_decidee(Forme) -> Categorie = non_decidee
     ;   compiler_forme(F, Suff, Nec, Statut, Raisons),
+        % § 13 : A2 ne s'applique que si R_adm est vide (un site imbriqué vidé ne fait qu'exclure son contexte)
+        ( Adm \== [], memberchk(aucune_lecture_admissible(_), Raisons)
+          -> throw(ecart(aucune_lecture_avec_r_adm_non_vide, Forme, Raisons)) ; true ),
         suff_ref(Forme, SR), nec_ref(Forme, NR),
         ( equivalent(Suff, SR) -> true ; throw(ecart(suffisante, Forme, attendu(SR), obtenu(Suff))) ),
         ( equivalent(Nec, NR) -> true ; throw(ecart(necessaire, Forme, attendu(NR), obtenu(Nec))) ),
@@ -596,6 +630,11 @@ tirer(Graine, N, Categories) :-
                        ( format(user_error, "cas ~d, graine ~d : ~q~n", [I, Graine, E]), C = echec )),
                  ( C == echec -> !, true ; true ) ), Categories).
 
+% un site ouvert dans une lecture grammaticale mais dans aucune lecture admissible
+site_vide(Forme) :-
+    adm(Forme, A), gram(Forme, G), Forme = forme(Ss, _, _),
+    member(s(Id, _, _), Ss), member(Rg, G), memberchk(Id=_, Rg), \+ ( member(Ra, A), memberchk(Id=_, Ra) ), !.
+
 :- begin_tests(lectures_generateur_spec).
 
 test(formes_aleatoires_graine_fixe) :-
@@ -607,4 +646,151 @@ test(formes_aleatoires_graine_fixe) :-
 test(formes_aleatoires_graine_variable) :-
     graine_tiree(G), tirer(G, 300, Cs), assertion(\+ memberchk(echec, Cs)).
 
+test(le_generateur_couvre_les_classes_du_paragraphe_13) :-
+    graine_fixe(G), set_random(seed(G)),
+    findall(Fm, ( between(1, 300, _), forme_aleatoire(Fm) ), Fms),
+    assertion(( member(F1, Fms), adm(F1, R1), R1 \== [], site_vide(F1) )),          % site imbriqué vidé, R_adm non vide
+    assertion(( member(F2, Fms), adm(F2, R2), R2 \== [], hors_chemin(F2, C2, Ci), \+ une_option_chacun(R2, Ci),
+                member(R, R2), satisfait(R, C2) )).
+
 :- end_tests(lectures_generateur_spec).
+
+% ================================================================================================================================
+% 10. § 13 : un fait dont le contexte joint deux sites (le contre-exemple à A3)
+% ================================================================================================================================
+
+% deux sites indépendants aux options identiques, et un atome E du seul contexte [s1=a, s3=e]
+joint(Excl, forme([s(S1, [], [a, b]), s(S3, [], [e, f])],
+                  [a([], K), a([S1=a], A), a([S1=b], A), a([S3=e], C), a([S3=f], C), a([S1=a, S3=e], E)], Excl)) :-
+    s1(S1), s3(S3), k(K), a(A), c(C), e(E).
+
+:- begin_tests(lectures_contexte_joint_spec).
+
+test(negatif_sites_independants_sous_arbres_identiques_mais_fait_joint) :-
+    joint([], Forme), compiler(Forme, Suff, Nec, Statut, Rs), s1(S1), s3(S3), k(K), a(A), c(C), e(E),
+    assertion(Statut == partielle),
+    assertion(( member(lectures_en_desaccord(X), Rs), ( X == S1 ; X == S3 ) )),
+    assertion(forall(member(lectures_en_desaccord(Y), Rs), ( Y == S1 ; Y == S3 ))),
+    assertion(equivalent(Suff, et([K, A, C, E]))), assertion(equivalent(Nec, et([K, A, C]))).
+
+test(positif_une_seule_option_restante_a_chacun_des_sites) :-
+    s1(S1), s3(S3), joint([x([S1=b]), x([S3=f])], Forme), compiler(Forme, Suff, Nec, Statut, Rs), k(K), a(A), c(C), e(E),
+    assertion(Statut == compilee), assertion(sans_lectures(Rs)),
+    assertion(equivalent(Suff, et([K, A, C, E]))), assertion(equivalent(Nec, et([K, A, C]))).
+
+test(limite_une_seule_option_a_un_des_deux_sites_seulement) :-
+    s1(S1), s3(S3), joint([x([S1=b])], Forme), compiler(Forme, _, _, Statut, Rs),
+    assertion(Statut == partielle),
+    assertion(( member(lectures_en_desaccord(X), Rs), ( X == S1 ; X == S3 ) )).
+
+% un contexte à plusieurs sites sur un seul chemin (site imbriqué) n'est pas concerné
+test(limite_contexte_multiple_sur_un_seul_chemin) :-
+    s1(S1), s2(S2), k(K), a(A), c(C),
+    Forme = forme([s(S1, [], [a, b]), s(S2, [S1=a], [c, d])],
+                  [a([], K), a([S1=b], A), a([S1=b], C), a([S1=a], A), a([S1=a, S2=c], C), a([S1=a, S2=d], C)], []),
+    compiler(Forme, Suff, _, _, Rs),
+    assertion(\+ memberchk(lectures_en_desaccord(S2), Rs)), assertion(equivalent(Suff, et([K, A, C]))).
+
+:- end_tests(lectures_contexte_joint_spec).
+
+% ================================================================================================================================
+% 11. § 13 : un site imbriqué vidé avec R_adm non vide vaut exclu(c)
+% ================================================================================================================================
+
+imbrique_vide(Excl, forme([s(S1, [], [a, b]), s(S2, [S1=a], [c, d])],
+                          [a([], K), a([S1=a], A), a([S1=b], B), a([S1=a, S2=c], C), a([S1=a, S2=d], D)], Excl)) :-
+    s1(S1), s2(S2), k(K), a(A), b(B), c(C), d(D).
+
+:- begin_tests(lectures_imbrique_vide_spec).
+
+test(positif_vider_le_site_imbrique_exclut_son_contexte) :-
+    s1(S1), s2(S2), imbrique_vide([x([S1=a, S2=c]), x([S1=a, S2=d])], Forme),
+    compiler(Forme, Suff, Nec, Statut, Rs), k(K), b(B),
+    assertion(Statut == compilee), assertion(sans_lectures(Rs)),
+    assertion(equivalent(Suff, et([K, B]))), assertion(equivalent(Nec, et([K, B]))),
+    % comme exclu([s1=a])
+    imbrique_vide([x([S1=a])], F2), compiler(F2, Suff2, Nec2, Statut2, _),
+    assertion(Suff-Nec-Statut == Suff2-Nec2-Statut2).
+
+test(negatif_r_adm_vide_la_contrainte_est_declaree_inoperante) :-
+    s1(S1), s2(S2), imbrique_vide([x([S1=a, S2=c]), x([S1=a, S2=d]), x([S1=b])], Forme),
+    compiler(Forme, Suff, Nec, Statut, Rs), k(K), a(A), b(B), c(C), d(D),
+    assertion(Statut == partielle), assertion(memberchk(aucune_lecture_admissible(_), Rs)),
+    assertion(equivalent(Suff, et([K, A, B, C, D]))),
+    assertion(equivalent(Nec, et([K, ou([et([A, ou([C, D])]), B])]))).
+
+test(limite_une_option_imbriquee_gardee) :-
+    s1(S1), s2(S2), imbrique_vide([x([S1=a, S2=c]), x([S1=b])], Forme),
+    compiler(Forme, Suff, Nec, Statut, Rs), k(K), a(A), d(D),
+    assertion(Statut == compilee), assertion(sans_lectures(Rs)),
+    assertion(equivalent(Suff, et([K, A, D]))), assertion(equivalent(Nec, et([K, A, D]))).
+
+:- end_tests(lectures_imbrique_vide_spec).
+
+% ================================================================================================================================
+% 12. § 13 : prefere/2 est hors du calcul de la suffisante, de la nécessaire et du statut
+% ================================================================================================================================
+
+preference(C0, prefere(C, justif(accord, texte, essai))) :- msort(C0, C).
+
+raisons_de_lecture(Rs, L) :-
+    include([R]>>( R = lectures_en_desaccord(_) ; R = aucune_lecture_admissible(_) ; R = trop_de_lectures(_) ), Rs, L0),
+    msort(L0, L).
+
+% sans_effet(+Faits, +Preferences) : mêmes lectures, mêmes faits par lecture, même suffisante, même nécessaire, même statut
+sans_effet(F, Ps) :-
+    append(Ps, F, F1), append(F, Ps, F2),
+    admissibles(F, As), compiler_forme(F, S, N, St, Rs), raisons_de_lecture(Rs, L),
+    forall(member(G, [F1, F2]),
+           ( admissibles(G, As1), compiler_forme(G, S1, N1, St1, Rs1), raisons_de_lecture(Rs1, L1),
+             assertion(As1 == As), assertion(S1-N1-St1-L1 == S-N-St-L),
+             forall(limit(20, member(A, As)),
+                    ( faits_lecture(F, A, X0), sort(X0, X), faits_lecture(G, A, Y0),
+                      exclude([Z]>>( Z = prefere(_, _) ), Y0, Y1), sort(Y1, Y), assertion(Y == X) )) )).
+
+:- begin_tests(lectures_preference_spec).
+
+test(positif_preferer_une_option_ne_change_rien) :-
+    s1(S1), s2(S2), cm1(Forme), faits_de(Forme, F),
+    preference([S1=a], P1), preference([S1=b], P2), preference([S1=a, S2=c], P3),
+    forall(member(P, [P1, P2, P3]), sans_effet(F, [P])),
+    compiler_forme(F, _, _, St, _), assertion(St == partielle).      % la préférence ne tranche pas un désaccord
+
+test(negatif_prefere_n_est_pas_exclu) :-
+    s1(S), k(K), a(A), b(B), binaire(S, A, B, Site, As),
+    faits_de(forme([Site], [a([], K)|As], []), F), preference([S=a], P),
+    admissibles([P|F], Adm0), msort(Adm0, Adm), assertion(Adm == [[S=a], [S=b]]),
+    compiler_forme([P|F], Suff, Nec, Statut, _),
+    assertion(Statut == partielle), assertion(equivalent(Suff, et([K, A, B]))), assertion(equivalent(Nec, et([K, ou([A, B])]))).
+
+test(limite_toutes_les_options_preferees_et_contexte_vide) :-     % jamais aucune_lecture_admissible
+    s1(S1), s2(S2), cm1(Forme), faits_de(Forme, F),
+    preference([], P0), preference([S1=a], Pa), preference([S1=b], Pb), preference([S1=a, S2=c], Pc), preference([S1=a, S2=d], Pd),
+    sans_effet(F, [P0, Pa, Pb, Pc, Pd]).
+
+test(limite_preference_contraire_a_la_seule_lecture_restante) :-
+    s1(S), k(K), a(A), b(B), binaire(S, A, B, Site, As),
+    faits_de(forme([Site], [a([], K)|As], [x([S=a])]), F), preference([S=a], P), sans_effet(F, [P]),
+    compiler_forme([P|F], Suff, _, Statut, _), assertion(Statut == compilee), assertion(equivalent(Suff, et([K, B]))).
+
+test(preference_sur_un_contexte_joint) :-
+    s1(S1), s3(S3), preference([S1=a, S3=e], P),
+    forall(( member(X, [[], [x([S1=b]), x([S3=f])]]), joint(X, Forme) ), ( faits_de(Forme, F), sans_effet(F, [P]) )).
+
+test(formes_aleatoires_graines_fixe_et_variable) :-
+    graine_fixe(G1), graine_tiree(G2),
+    forall(member(G, [G1, G2]),
+           ( set_random(seed(G)),
+             forall(between(1, 150, _),
+                    ( forme_aleatoire(Forme), faits_de(Forme, F), preferences_aleatoires(Forme, Ps), sans_effet(F, Ps) )) )).
+
+:- end_tests(lectures_preference_spec).
+
+preferences_aleatoires(forme(Ss, _, _), Ps) :-
+    random_between(1, 3, N), length(Ps0, N), maplist(preference_aleatoire(Ss), Ps0),
+    % une fois sur trois : toutes les options d'un site sont préférées
+    (   maybe(0.33), random_member(s(Id, C, Vs), Ss)
+    ->  findall(P, ( member(V, Vs), preference([Id=V|C], P) ), Toutes), append(Ps0, Toutes, Ps)
+    ;   Ps = Ps0 ).
+preference_aleatoire(Ss, P) :-
+    random_member(s(Id, C, Vs), Ss), random_member(V, Vs), ( maybe(0.15) -> preference([], P) ; preference([Id=V|C], P) ).

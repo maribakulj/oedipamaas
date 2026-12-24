@@ -1,37 +1,31 @@
-/*  INTERFACE DÉCLARÉE par les tests de l'étape 1 (lectures multiples), écrits d'après SPEC_ETAPE1.md (v0.3) et REVUE_FORMELLE.md
-    avant d'avoir vu l'implémentation. TOUTES les hypothèses sur les noms et les formats sont ICI, et nulle part ailleurs : pour
-    rapprocher les tests de l'implémentation, on modifie ce fichier seulement (jamais les attendus des test_lectures_*.pl).
+/*  INTERFACE des tests de l'étape 1 (lectures multiples). Écrite d'abord comme hypothèse (SPEC v0.3), avant d'avoir vu
+    l'implémentation ; la SPEC v0.4, § 13, la FIXE (« Interfaces, à tenir telles quelles ») et fixe le format du fichier de sortie
+    (E5). Tout ce qui est nom ou format est ICI : on ne touche jamais aux attendus des test_lectures_*.pl pour s'en rapprocher.
 
-    NOMS FIXÉS par la spécification (§ 2 ; docs/PRINCIPES_INTERPRETATION.md, § 2) : module oedipamaas/socle/lectures.pl ;
-    choix/3, fait_en/2, exclu/2, lectures_admissibles/2, faits_de_la_lecture/3 ; Site = site(Partie, Phrase, Rang) ; raisons
-    aucune_lecture_admissible/1, lectures_en_desaccord/1, trop_de_lectures/1.
+    FIXÉ (§ 2, § 13) : module oedipamaas/socle/lectures.pl ; choix/3, fait_en/2, exclu/2, prefere/2 (à côté de exclu/2, hors du
+    calcul) ; lectures_admissibles/2, faits_de_la_lecture/3 ; Site = site(Partie, Phrase, Rang) ; raisons
+    aucune_lecture_admissible/1, lectures_en_desaccord/1, trop_de_lectures/1 ; un site imbriqué se déclare par
+    fait_en(Ctx, choix(...)) ; variable locale v(l_Partie_Phrase_Rang_K) ;
+    lectures_compilation:compiler_lectures(+Faits, -compilation(Suff, Nec, Statut, Raisons)) ;
+    lectures_sortie:sortie_ligne/3 et ecrire_sortie/2 ;
+    fichier de sortie (E5) : lectures_empreinte(CodeSha, EntreesSha) ; lecture_site(Notation, Langue, Site, Dimension, Valeurs) ;
+    lecture_fait(Notation, Langue, Contexte, Atome, Mots), Mots = [mot(Site, Lemme, Upos, Langue, Fonction, Parent)] ;
+    lecture_exclu/4, lecture_prefere/4 ; lecture_statut(Notation, Langue, Statut, Raisons).
 
-    HYPOTHÈSES (rien ne les fixe) :
-      I1  Faits : une liste de choix/3, fait_en(Contexte, Fait) et exclu(Contexte, justif(Principe, Source, Provenance)). Un Contexte
-          est une liste triée de Site=Valeur qui donne TOUT le chemin : sous un site imbriqué, les choix des sites qui l'ouvrent y sont.
-      I2  Un site ouvert sous un contexte Ctx non vide se déclare fait_en(Ctx, choix(Site, Dimension, Valeurs)) ; sous [], par
-          choix/3 seul.
-      I3  lectures_admissibles/2 rend une liste d'affectations, chacune une liste de Site=Valeur des seuls sites ouverts.
-          faits_de_la_lecture/3 rend les faits (avec ou sans l'enveloppe fait_en/2 : les deux sont acceptées).
-      I4  La compilation d'un ensemble factorisé est lectures_compilation:compiler_lectures(+Faits, -C), module
-          oedipamaas/socle/lectures_compilation.pl, C = compilation(Suffisante, Necessaire, Statut, Raisons) : Fait est une formule
-          de requête ; Suffisante et Necessaire sont des formules (ou requete(Id, Formule)) ; Necessaire est la forme factorisée
-          complète, non projetée ; Statut est compilee ou partielle ; Raisons une liste.
-      I5  Une variable locale à un site (lectures distributives, A6) est v(Nom) avec Nom = l_Partie_Phrase_Rang_K.
-      I6  La sortie vers l'étape 2 : lectures_sortie:sortie_ligne(+N, +Langue, -Ligne), module oedipamaas/socle/lectures_sortie.pl,
-            Ligne  = ligne(N, Langue, Statut, Raisons, Suffisante, Necessaire, Sites, Atomes)
-            Sites  = [site(Site, Dimension, Restantes, Ecartees)]
-            Restantes = [option(Valeur, Formules)]          Ecartees = [ecartee(Valeur, Formules, justif(P, S, Prov))]
-            Atomes = [atome(Formule, Champs)], Champs contient mot(mot(Partie, Phrase, Rang)), lemme(L), categorie(C),
-                     langue(Lg), fonction(F), parent(P) (P = aucun, ou l'identifiant du mot du parent)
-      I7  lectures_sortie:ecrire_sortie(+Fichier, +Lignes) (Lignes = [N-Langue]) écrit des faits Prolog clos ; l'empreinte du code et
-          des entrées est un terme du fichier dont le foncteur contient « empreinte », et qui porte au moins deux sha256
-          (hexadécimal, 64 caractères) : le code, les entrées.
+    RESTE DE L'HYPOTHÈSE (le § 13 donne le nom et l'arité, pas la forme) :
+      I3  lectures_admissibles/2 rend des listes de Site=Valeur des seuls sites ouverts ; faits_de_la_lecture/3 rend les faits (avec
+          ou sans fait_en/2).
+      I6  lectures_sortie:sortie_ligne(+N, +Langue, -ligne(N, Langue, Statut, Raisons, Suffisante, Necessaire, Sites, Atomes)),
+          Sites = [site(Site, Dimension, Restantes, Ecartees)], Restantes = [option(Valeur, Formules)],
+          Ecartees = [ecartee(Valeur, Formules, justif(P, S, Prov))]. Les champs de chaque atome ne sont plus vérifiés sur cette
+          forme mais sur le fichier (E5), qui est fixé.
+      I7  ecrire_sortie(+Fichier, +Lignes), Lignes = [N-Langue].
+      I8  lecture_exclu(N, Langue, Contexte, Justification), lecture_prefere de même (ordre des arguments de exclu/2).
 
     Aucun repli : un module absent ou un prédicat absent fait ÉCHOUER le test qui l'appelle (existence_error), il n'est pas sauté.  */
 :- module(lectures_interface,
           [ admissibles/2, faits_lecture/3, compiler_forme/5, site_sous/5, variable_locale/3,
-            sortie_de/3, ecrire_fichier_sortie/2, empreintes_du_fichier/2 ]).
+            sortie_de/3, ecrire_fichier_sortie/2, termes_sortie/2, termes_du_fichier/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -71,11 +65,15 @@ sortie_de(N, L, Ligne) :- lectures_sortie:sortie_ligne(N, L, Ligne).
 % I7
 % nom distinct de lectures_sortie:ecrire_sortie/2 : module absent, l'appel remonterait à user et bouclerait
 ecrire_fichier_sortie(Fichier, Lignes) :- lectures_sortie:ecrire_sortie(Fichier, Lignes).
-empreintes_du_fichier(Fichier, Shas) :-
-    setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), lire(S, Ts), close(S)),
-    findall(H, ( member(T, Ts), compound(T), functor(T, F, _), sub_atom(F, _, _, _, empreinte),
-                 term_to_atom(T, A), re_foldl([M, A0, [H0|A0]]>>( get_dict(0, M, H0s), atom_string(H0, H0s) ),
-                                               "[0-9a-f]{64}", A, [], Hs, []), member(H, Hs) ), Shas).
+% les termes (clauses, hors directives) d'un fichier de sortie
+termes_du_fichier(Fichier, Ts) :-
+    setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), lire(S, Ts), close(S)).
 lire(S, Ts) :-
     read_term(S, T, []),
-    ( T == end_of_file -> Ts = [] ; Ts = [T|Ts1], lire(S, Ts1) ).
+    (   T == end_of_file -> Ts = []
+    ;   T = (:- _) -> lire(S, Ts)
+    ;   Ts = [T|Ts1], lire(S, Ts1) ).
+% écrit la sortie des lignes [N-Langue] dans un fichier temporaire et la relit
+termes_sortie(Lignes, Ts) :-
+    tmp_file_stream(text, F, S), close(S),
+    setup_call_cleanup(true, ( ecrire_fichier_sortie(F, Lignes), termes_du_fichier(F, Ts) ), delete_file(F)).
