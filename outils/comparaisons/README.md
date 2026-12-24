@@ -55,7 +55,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
 | module | rôle |
 |---|---|
 | `pool.py` | ensemble commun, hybrides H1 à H3, pool et tirage, réemploi c5, textes annotés et plafond, feuilles, clé, rapport, manifeste |
-| `estimation_pool.py` | précision pondérée (Horvitz-Thompson par ratio) et justes estimés, par système, seuil de rang et langue |
+| `estimation_pool.py` | précision pondérée (Horvitz-Thompson par ratio) et justes estimés, par système, seuil de rang et langue ; borne de décision selon le plan et bootstrap par texte descriptif, par famille |
 
 ## Lancer
 
@@ -64,6 +64,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
                     [--graine 20261220] [--reemploi PREC_DOSSIER JUGEMENTS [JUGEMENTS ...]] [--sel FICHIER]
     python3 estimation_pool.py --dossier DOSSIER --jugements F [F ...] --sortie RESULTATS.json
                     [--univers u_tout|u_k] [--seuils 10,50,200]
+                    [--famille PREFIXE]... [--repliques 10000] [--graine 20261220] [--plan-probabilites-egales VUE]
 
 `--sortie` doit être absent ou vide. Une entrée incohérente arrête l'outil (code 1, message sur la sortie d'erreur).
 
@@ -148,6 +149,87 @@ Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, 
 `lire_jugements`, `charger_execution`, `lire_sel`, `construire` (`pool.py`) ; `joindre`, `estimer`
 (`estimation_pool.py`, qui réexporte `lire_jugements`).
 
+## Intervalles selon le plan de tirage (protocole § 7.2 et § 7.3, version du commit b0c8ce03)
+
+La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés ne changent pas. Fonctions publiques :
+`intervalles`, `niveaux`, `multiplicites`, `strates_des_textes`, `quantile`, `famille_n3`,
+`clopper_pearson_inferieure`, `clopper_pearson_superieure`, `beta_incomplete_regularisee`, `quantile_beta`.
+
+- **Borne de décision** (`borne_inferieure_95`, § 7.3) : borne unilatérale de Clopper-Pearson sur la **taille
+  effective** n' = n / d et les **erreurs effectives** e' = n' × (1 − p), quantile 5 % de Beta(n' − e', e' + 1), avec p
+  l'estimation pondérée, n le nombre de couples jugés juste ou fausse et l'**effet de plan**
+  d = n × Σ_t W_t² / (Σ_t W_t)², W_t étant la somme des poids (inverses des probabilités d'inclusion) des codes jugés du
+  texte t dans la cellule (pour `globale`, fraction de tirage des textes comprise, comme dans p). À poids égaux,
+  d = Σ m_t² / n (m_t : couples jugés du texte t) ; à un code par texte, d est l'effet de plan de Kish des poids. d ne
+  dépend pas des jugements : la borne ne monte jamais quand un juste devient faux. Un code par texte et poids égaux :
+  d = 1 ; 10 textes de 20 codes : d = 20, n' = 10, et aucun niveau ; un code de poids écrasant : n' presque 1.
+  `borne_superieure_95` (R3) : symétrique, quantile 95 % de Beta(n' − e' + 1, e'). La fonction bêta incomplète
+  est écrite dans le module (fraction continue), le quantile par bissection : bibliothèque standard seulement.
+- **Bootstrap par texte, descriptif** (`percentile_5`, `percentile_95`, `bilaterale_95`) : publié, il ne décide pas.
+  Dans chaque strate du tirage des textes, on tire avec remise autant de textes annotés que la strate en a, avec tous
+  leurs couples jugés et leurs poids 1/π ; l'estimateur par ratio (strict et large) est recalculé à chaque réplique.
+  `pool.py` ne stratifie le tirage que par **langue** : c'est la seule strate (le genre et T-réel ne sont pas
+  enregistrés). Graine publique 20261220, 10 000 répliques ; la suite de chaque strate ne dépend que de la graine et de la
+  strate. Quantiles au rang le plus proche (percentile 5 et 95 ; 2,5 et 97,5 pour information). Répliques toutes égales
+  (par exemple aucune erreur) : `degenere` vrai, percentiles à `null` (§ 4.3 : aucun intervalle de largeur nulle) ; la
+  borne de décision est inchangée.
+- **Cellules** : famille (préfixes `--famille`, sinon les familles N3 du pool : deux chiffres et une lettre ; les couples
+  d'une autre forme sont comptés dans `couples_sans_famille_N3`) × système (liste entière, `seuil` null ; plus chaque rang
+  de `--seuils`) ou vue O-c × langue, plus `globale` (pondérée par la fraction de tirage). Champs : `famille`, `systeme`,
+  `seuil`, `langue`, `textes_du_tirage`, `textes` (avec au moins un couple jugé juste ou fausse), `couples`,
+  `indecidables`, `langues_non_representees`, `stricte` et `large` {`estimation`, `borne_inferieure_95`,
+  `borne_superieure_95`, `percentile_5`, `percentile_95`, `bilaterale_95`, `effet_de_plan`, `taille_effective`,
+  `erreurs_effectives`, `degenere`, `repliques_sans_code`, `clopper_pearson` {`justes`, `n`, `borne_inferieure_95`,
+  `etiquette`}}, `niveau_B`, `raison_niveau_B`, `niveau_A`, `raison_niveau_A`, `probabilites_egales`,
+  `statut_niveaux`. `clopper_pearson` reste le repère sur les comptes bruts, qui ne décide pas.
+- **Niveaux** : critère R1 seul, sur la borne de décision de la précision stricte (B : ≥ 0,92 ; A : ≥ 0,95), sans seuil
+  séparé sur n'. Ce n'est pas la qualification d'une famille (R2 à R9, jeu indépendant, § 7.1). La ligne `globale` n'a
+  jamais de niveau. Aucune tolérance sur les seuils.
+- **Statut des niveaux** (§ 7.3) : sans déclaration du plan, tous les niveaux sont indicatifs ; l'égalité observée des π
+  est nécessaire, pas suffisante. La déclaration est `--plan-probabilites-egales VUE`
+  (`plan_probabilites_egales="VUE"`) : « la vue nommée a été tirée à probabilités égales, un code par texte, par une
+  procédure qui le garantit ». VUE est un système des lignes (`O`, `L0`, `L1a`, `L1b`, `H1`, `H2`, `H3`, `O-c`) pour la
+  liste entière (`seuil` null), ou `SYSTEME@SEUIL` avec un des rangs de `--seuils` (`O-c` n'a pas de seuil). Une vue
+  qu'aucune ligne ne porte, ou une valeur qui n'est pas un nom de vue (un booléen, par exemple) : `Erreur`. La vue
+  déclarée est enregistrée dans `methode.plan_probabilites_egales` (`null` sans déclaration).
+  - **Portée** : seules les lignes de la vue déclarée (même système et même seuil : `L0` ne couvre pas `L0@10`, ni
+    l'inverse) peuvent être `"decisionnel"` ; toutes les autres restent indicatives sur cet échantillon.
+  - `probabilites_egales` est vrai quand tous les codes décidés (juste ou fausse) de la cellule ont la même probabilité
+    d'inclusion π (comparaison exacte en fractions), `null` sans code décidé. `statut_niveaux` vaut `"decisionnel"` si la
+    ligne est de la vue déclarée et `probabilites_egales` vrai, `"indicatif"` sinon, `null` sans code décidé et pour la
+    ligne `globale`.
+  - **Un échantillon tiré dans une seule vue** : la déclaration est réservée à un échantillon de qualification tiré
+    dans la seule vue nommée, un seul tirage. Tout code du pool (toutes familles, y compris celles exclues par
+    `--famille`, toutes langues, indécidables compris) doit appartenir à cette vue : son système figure dans les rangs du code (ceux de l'univers choisi) avec un rang ≤ seuil s'il y en a un ;
+    pour `O-c`, `o_c` vrai et O présent. Sinon `Erreur` (« code hors de la vue déclarée »), sans repli. **Conséquence
+    assumée** : un pool qui réunit des tirages de plusieurs vues ne peut pas être déclaré.
+  - **Cellules contrôlées**, réunion de deux ensembles : (1) chaque famille demandée en sortie (`--famille`, quel que
+    soit son niveau : `25`, `2`, `31`, `25F`… ; sans l'option, les familles N3 du pool) × langue ; (2) chaque famille
+    N3 du pool × langue, qu'elle soit sortie ou non. Des π différents entre les codes d'une cellule (indécidables
+    compris) contredisent aussi la déclaration : `Erreur`, sans repli. Un code sans famille N3 est contrôlé par (1) dès
+    qu'une famille demandée le contient. Des π différents sont admis entre langues, et entre familles qu'aucune famille
+    demandée ne réunit. **Limite** (identique à main) : sans `--famille`, ou hors de toute famille demandée, un code
+    sans famille N3 n'entre dans aucune ligne et son π n'est pas contrôlé ; il reste soumis au contrôle d'appartenance
+    à la vue déclarée, et n'ouvre aucun statut `"decisionnel"`.
+  - **Option non répétable** : `--plan-probabilites-egales` donnée deux fois, même avec la même vue, est une erreur.
+  - Seul un statut `"decisionnel"` permet une décision de qualification ; les niveaux sont émis tels quels dans les deux
+    cas. Ces contrôles sont nécessaires, pas suffisants : la déclaration elle-même (vue tirée et un
+    code par texte compris) n'est pas vérifiée au-delà ; un échantillon tiré dans une autre vue, dont tous les codes
+    appartiennent à la vue nommée, est admis.
+- **Probabilités d'inclusion** : π doit être un nombre fini, non booléen, avec 0 < π ≤ 1 ; sinon `Erreur`.
+- **Répliques sans aucun couple de la cellule** : précision non définie, hors des quantiles, comptées. Avec moins de deux
+  répliques définies, pas de percentiles (la borne de décision reste calculée).
+- **Limite de la borne de décision : poids inégaux liés au verdict.** La formule de Kish suppose les poids sans lien
+  avec la justesse. Si les erreurs se concentrent dans les codes de fort poids, peu nombreux à être tirés, la borne est
+  optimiste, sans borne générale (construction : jusqu'à 90 % de qualifications à tort ; les niveaux sont alors
+  `"indicatif"`). Exemple calculé, un code par texte : 200 textes de poids 1 tous justes, 12 textes représentant
+  la moitié du poids et justes à 80 % (précision réelle 0,90) : le niveau B est attribué dans environ 7 % des tirages
+  (ces 12 codes tous justes), au lieu d'au plus 5 %. Une probabilité d'inclusion commune évite ce cas.
+
+Non calculés : R2 (par genre : le genre n'est pas enregistré), R3 (sûreté : les jugements ne disent pas si un faux porte
+sur une entité niée ou absente), R4 (traçabilité) ; l'intervalle du nombre absolu de justes (§ 7.4) ; la borne de Wilson
+par strate du § 4.3.
+
 ## Limite déclarée
 
 - **H2** : « absent de L1b » = hors des 200 rangs de L1b. Un code de O-tout dans ce cas est placé après ceux qui y sont,
@@ -186,7 +268,8 @@ Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, 
   Lot 8.
 - **Référence ouverte** et rappel (§ 3.3).
 - **T-réel** (§ 1.1) : seul T-c5 est lu.
-- Intervalles (bootstrap, lot 8), appariement « au même N » (§ 4.3), strates du tirage humain (§ 3.5 ; `cle.jsonl` donne
-  les systèmes d'origine), partition de réglage (§ 3.3).
+- Intervalles des courbes et des comparaisons du § 4.3 (lot 8 ; seuls les intervalles de précision du § 7.3 sont
+  calculés), appariement « au même N », strates du tirage humain (§ 3.5 ; `cle.jsonl` donne les systèmes d'origine),
+  partition de réglage (§ 3.3).
 - Le plafond vaut pour une exécution : une campagne qui suit le pilote passe `--reemploi` (le pilote et ses jugements)
   et un `--plafond` diminué des couples déjà annotés.

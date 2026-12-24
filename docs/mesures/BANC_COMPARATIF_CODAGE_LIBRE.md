@@ -512,9 +512,15 @@ plan qui décide**, pas le compte d'erreurs.
   code de la famille, puis un code par texte, probabilités enregistrées) ; la borne de décision ci-dessus s'applique, et le
   bootstrap est publié à côté. **Ce tirage se fait à probabilités égales** dans chaque cellule : d = 1 et la borne est celle,
   exacte, de Clopper-Pearson. À poids inégaux, la formule de Kish suppose les poids sans lien avec les verdicts ; quand ce
-  n'est pas le cas, la borne peut être légèrement optimiste (essai : 6,9 % de qualifications à tort au lieu de 5 % au plus,
-  pour une précision vraie de 0,90). Une décision de qualification n'est donc prise que sur un échantillon à probabilités
-  égales ; ailleurs, les niveaux sont indicatifs et étiquetés comme tels.
+  n'est pas le cas, la borne est optimiste, sans borne générale (essai : 6,9 % de qualifications à tort au lieu de 5 % au
+  plus, pour une précision vraie de 0,90 ; construction : jusqu'à 90 % de qualifications à tort). Une décision de
+  qualification n'est donc prise que sur un échantillon à probabilités égales ; ailleurs, les niveaux sont émis avec le
+  statut « indicatif ». Sans déclaration du plan, tous les niveaux sont indicatifs : l'égalité observée des probabilités
+  d'inclusion est nécessaire, pas suffisante. La déclaration nomme la vue tirée ; les autres vues restent indicatives
+  sur cet échantillon. Sous une déclaration, tout code du pool, toutes familles et toutes langues, indécidables
+  compris, appartient à la vue nommée ; sinon la déclaration est refusée. De même, les codes tirés ont la même probabilité
+  d'inclusion dans chaque famille demandée en sortie (quel que soit son niveau) et chaque langue, et dans chaque famille
+  N3 du pool et chaque langue, sortie ou non ; sinon la déclaration est refusée.
 - R2, R3 et R4 se calculent de la même façon (par texte pour R3, qui compte des textes).
 
 ### 7.4 Ce qui est publié, et sous quelle étiquette
