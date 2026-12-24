@@ -1052,16 +1052,40 @@ multiplier les protocoles et les instruments de mesure. INT-20b est maintenue.
 - Produire un **premier ensemble substantiel d'annotations Iconclass fiables, justifiées et reproductibles, à faible coût
   computationnel**.
 
+## XIX. Cible de la V1 et attestation des connaissances (24/12)
+
+Deux décisions de la propriétaire du 24/12 au matin, prises après l'audit du 23/12 (« Audit complet d'Œdipamaas et
+chemin vers une V1 fiable à 95 % », fil « Trouver le chemin vers une V1 fiable »). La répartition des étapes de
+l'audit entre les fils de travail relève de l'organisation du projet : ce n'est pas une décision de la propriétaire.
+
+### V1-24. Cible de la V1
+- **Date :** 24/12. **Auteur :** propriétaire. **État :** décidée (réponse « oui » à la question de savoir si la cible
+  est bien celle-ci).
+- **95 % de justesse des codes certifiés, dans tout Iconclass.** Aucune partie d'Iconclass n'est exclue d'avance.
+- **L'abstention est permise** : le moteur s'abstient quand il n'est pas sûr, plutôt que de donner un code douteux.
+- **Ensuite, augmenter la part des codes trouvés** (le rappel), sans toucher à l'exigence de 95 %. L'estimation de
+  l'audit (rappel de 0,20 à 0,35 pour une V1 à 95 %) n'est pas un plafond ; elle reste à démontrer.
+- La justesse se mesure selon QC-1b (§ XVIII) et le protocole du banc (`docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md`,
+  § 7).
+
+### ATT-24. Attestation d'une connaissance sans relecteur humain
+- **Date :** 24/12. **Auteur :** propriétaire. **État :** décidée (choix sur carte, option « Accord de deux
+  ressources », recommandée ; options écartées : « Accord, plus contrôle humain » d'un échantillon de 40 liens par
+  famille, et « Relecture humaine seulement »).
+- **Un lien lexical est attesté quand deux ressources indépendantes s'accordent ; sans accord, le moteur s'abstient.**
+- Aucun relecteur humain n'est requis pour attester un lien. Les liens ainsi attestés restent distincts des données de
+  référence validées humainement (QC-1b).
+
 ---
 
-## État des questions (tenu à jour ; dernière mise à jour : 22/12, soir)
+## État des questions (tenu à jour ; dernière mise à jour : 24/12, matin)
 
 Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
 CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
 
 ### 1. Décisions prises
 
-Toute entrée des sections I à XVIII d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
+Toute entrée des sections I à XIX d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
 Questions du bilan du 16/12 tranchées depuis :
 
 | identifiant | tranchée par | date |
