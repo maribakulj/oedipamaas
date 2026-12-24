@@ -531,8 +531,8 @@ def _nouveaux(sortie):
 
 def test_plafond_retire_des_textes_jamais_des_profondeurs(tmp_path):
     """§ 3.2 : sous un plafond, chaque texte gardé a exactement le même pool que sans plafond. Le plafond porte sur la
-    taille attendue (README, lot 5) : 120 codes, 10 + 40 x 0,2 + 70 x 0,05 = 21,5 par texte ; plafond 100 : 4 textes
-    (86 attendus, 107,5 avec un cinquième) ; plafond 50 : 2 textes (43 attendus)."""
+    taille attendue (README, lot 5) : 120 codes, 10 + 40 x 0,2 + 70 x 0,05 = 21,5 par texte ; plafond 100 : part 50,
+    2 textes par langue (86 attendus) ; plafond 50 : part 25, 1 texte par langue (43 attendus)."""
     m = monde_l0(tmp_path, fiches=("a", "b", "c", "d"), n=120)
     libre = m.construire("libre")
     assert len(libre.retenus()) == 8 and libre.rapport["textes_retires_par_le_plafond"] == []
@@ -549,15 +549,15 @@ def test_plafond_retire_des_textes_jamais_des_profondeurs(tmp_path):
 
 def test_plafond_exactement_atteint_et_un_de_moins(tmp_path):
     """Limite (§ 3.2, plafond sur la taille attendue) : 30 codes, 10 + 20 x 0,2 = 14 attendus par texte, 6 textes,
-    84. Plafond 84 : rien n'est retiré ; 83 : un texte retiré, 70 attendus."""
+    84. Plafond 84 (part 42 = 3 x 14) : rien n'est retiré ; 83 (part 41,5) : un texte retiré par langue, 56 attendus."""
     m = monde_l0(tmp_path, n=30)
     exact = m.construire("exact", plafond=84)
     assert len(exact.retenus()) == 6 and exact.rapport["textes_retires_par_le_plafond"] == []
     assert exact.rapport["taille_attendue"] == {"total": 84.0, "par_langue": {"en": 42.0, "fr": 42.0}}
     moins = m.construire("moins", plafond=83)
-    assert len(moins.retenus()) == 5 and len(moins.rapport["textes_retires_par_le_plafond"]) == 1
+    assert len(moins.retenus()) == 4 and len(moins.rapport["textes_retires_par_le_plafond"]) == 2
     assert set(moins.retenus()) < set(exact.retenus())
-    assert moins.rapport["taille_attendue"]["total"] == 70.0
+    assert moins.rapport["taille_attendue"]["total"] == 56.0
     for s in (exact, moins):
         assert s.rapport["taille_realisee"]["total"] == _nouveaux(s)
 
@@ -577,18 +577,19 @@ def test_taille_realisee_au_dessus_du_plafond_aucun_retrait_apres_tirage(tmp_pat
     assert min(realisees) <= 84 < max(realisees), (realisees, GRAINE)
 
 
-def test_plafond_on_s_arrete_au_premier_depassement():
-    """§ 3.2 (README, lot 5) : on suit l'ordre tiré d'avance et on s'arrête avant de dépasser ; un texte plus petit
-    situé après celui qui dépasse n'est pas repris. Positif : tout tient ; négatif : le deuxième dépasse ; limite :
-    le premier dépasse seul."""
+def test_plafond_nombre_fixe_sans_regarder_les_textes_tires():
+    """§ 3.2 (README, lot 5) : k_L = partie entière de part_L / moyenne des tailles attendues de L, puis les k_L premiers
+    de l'ordre tiré, quelle que soit leur taille. Positif : tout tient ; les tirés dépassent le plafond : gardés ;
+    limite : part égale à la moyenne (un texte), juste dessous (erreur)."""
     textes = [cle("fr", f) for f in "abcd"]
     ordre, retires = pool.selectionner_textes(textes, lambda k: Fraction(1), plafond=4, graine=GRAINE)
     assert sorted(ordre) == textes and retires == []
-    tailles = {ordre[0]: Fraction(10), ordre[1]: Fraction(100), ordre[2]: Fraction(1), ordre[3]: Fraction(1)}
-    retenus, retires = pool.selectionner_textes(textes, tailles.__getitem__, plafond=20, graine=GRAINE)
-    assert retenus == ordre[:1] and retires == ordre[1:], GRAINE
-    retenus, retires = pool.selectionner_textes(textes, tailles.__getitem__, plafond=9, graine=GRAINE)
-    assert retenus == [] and retires == ordre, GRAINE
+    tailles = {ordre[0]: Fraction(100), ordre[1]: Fraction(10), ordre[2]: Fraction(5), ordre[3]: Fraction(5)}  # moy. 30
+    retenus, retires = pool.selectionner_textes(textes, tailles.__getitem__, plafond=60, graine=GRAINE)
+    assert retenus == ordre[:2] and retires == ordre[2:], GRAINE           # 110 attendus, au-dessus du plafond
+    assert pool.selectionner_textes(textes, tailles.__getitem__, plafond=30, graine=GRAINE)[0] == ordre[:1]
+    with pytest.raises(pool.Erreur, match="aucun texte"):
+        pool.selectionner_textes(textes, tailles.__getitem__, plafond=29, graine=GRAINE)
 
 
 def test_plafond_ne_compte_que_les_nouveaux_couples(tmp_path):
