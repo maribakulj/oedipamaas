@@ -22,3 +22,16 @@ wolf(100000541, base).
 wolf(100000513, bas).
 wolf(100000551, croix).
 wolf(100000552, croix).
+wolf(100000601, blaireau).
+wolf(100000603, blaireau).
+wolf(100000602, habitant).
+wolf(100000604, 'érable').
+wolf(100000605, 'érable').
+wolf(100000606, arbre).
+wolf(100000607, verre).
+wolf(100000608, verre).
+wolf(100000101, serpents).
+wolf(100000402, serpents).
+wolf(100000606, arbres).
+wolf(100000702, coup).
+wolf(100000704, coup).

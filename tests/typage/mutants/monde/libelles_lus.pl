@@ -118,6 +118,38 @@ partie('2W', en, 1, propre, cross, [],
        [phrase([mot(1,cross,cross,'NOUN',[],0,root,0,5)])]).
 partie('2W', fr, 1, propre, croix, [],
        [phrase([mot(1,croix,croix,'NOUN',[],0,root,0,5)])]).
+partie('2X', en, 1, propre, 'brush and badger', [],
+       [phrase([mot(1,brush,brush,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,badger,badger,'NOUN',[],1,conj,10,16)])]).
+partie('2X', fr, 1, propre, 'blaireau et habitant', [],
+       [phrase([mot(1,blaireau,blaireau,'NOUN',[],0,root,0,8),mot(2,et,et,'CCONJ',[],3,cc,9,11),mot(3,habitant,habitant,'NOUN',[],1,conj,12,20)])]).
+partie('2Y(ACER)', en, 1, propre, 'trees: acer', [],
+       [phrase([mot(1,trees,tree,'NOUN',[],0,root,0,5),mot(2,':',':','PUNCT',[],3,punct,5,6),mot(3,acer,acer,'NOUN',[],1,appos,7,11)])]).
+partie('2Y(ACER)', fr, 1, propre, 'arbres : érable', [],
+       [phrase([mot(1,arbres,arbre,'NOUN',[],0,root,0,6),mot(2,':',':','PUNCT',[],3,punct,7,8),mot(3,'érable','érable','NOUN',[],1,appos,9,15)])]).
+partie('2Z', en, 1, propre, 'glasses', [],
+       [phrase([mot(1,glasses,glass,'NOUN',[],0,root,0,7)])]).
+partie('2Z', fr, 1, propre, 'verre', [],
+       [phrase([mot(1,verre,verre,'NOUN',[],0,root,0,5)])]).
+partie('2ZB', en, 1, propre, 'tiara and head band', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],4,cc,6,9),mot(3,head,head,'NOUN',[],4,compound,10,14),mot(4,band,band,'NOUN',[],1,conj,15,19)])]).
+partie('2ZB', fr, 1, propre, 'front', [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2ZA', en, 1, propre, tiaras, [],
+       [phrase([mot(1,tiaras,tiara,'NOUN',[],0,root,0,6)])]).
+partie('2ZA', fr, 1, propre, front, [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2ZC', en, 1, propre, diadems, [],
+       [phrase([mot(1,diadems,diadem,'NOUN',[],0,root,0,7)])]).
+partie('2ZC', fr, 1, propre, front, [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2ZD', en, 1, propre, 'strike a blow', [],
+       [phrase([mot(1,strike,strike,'NOUN',[],0,root,0,6),mot(2,a,a,'DET',[],3,det,7,8),mot(3,blow,blow,'NOUN',[],1,appos,9,13)])]).
+partie('2ZD', fr, 1, propre, coup, [],
+       [phrase([mot(1,coup,coup,'NOUN',[],0,root,0,4)])]).
+partie('2ZE', en, 1, propre, 'tiara and head-bands', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,'head-bands','head-bands','NOUN',[],1,conj,10,20)])]).
+partie('2ZE', fr, 1, propre, front, [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
 type('2', concept).
 type('2A', classe).
 type('2A(VIPER)', classe).
@@ -145,3 +177,11 @@ type('2T', concept).
 type('2U', concept).
 type('2V', concept).
 type('2W', concept).
+type('2X', concept).
+type('2Y(ACER)', classe).
+type('2Z', concept).
+type('2ZB', concept).
+type('2ZA', concept).
+type('2ZC', concept).
+type('2ZD', concept).
+type('2ZE', concept).

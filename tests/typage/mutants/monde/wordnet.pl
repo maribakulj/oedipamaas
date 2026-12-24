@@ -41,6 +41,29 @@ s(100000515, 1, browband, n, 1, 0).
 s(100000516, 1, band, n, 1, 0).
 s(100000551, 1, cross, n, 1, 0).
 s(100000552, 1, 'Cross', n, 1, 0).
+% § 4.8 : 2X (BADGER : un sens à majuscule), 2Y (ACER : un mot qui n'a de sens qu'à majuscule), 2Z (« glasses »), 2ZB (un composé)
+s(100000601, 1, badger, n, 1, 0).
+s(100000602, 1, 'Badger', n, 1, 0).
+s(100000603, 1, brush, n, 1, 0).
+s(100000604, 1, 'Acer', n, 1, 0).
+s(100000606, 1, tree, n, 1, 0).
+s(100000607, 1, glass, n, 1, 0).
+s(100000607, 2, glasses, n, 1, 0).
+s(100000608, 1, glass, n, 2, 0).
+s(100000513, 2, 'head band', n, 1, 0).
+% les formes plurielles des libellés du monde valide ont aussi les sens de leur lemme (un pluriel sans sens : 2ZA)
+% 2ZD : « strike a blow », un verbe de K que les catégories de ses jetons (NOUN, DET) ne nomment pas
+s(100000701, 1, strike, n, 1, 0).
+s(100000702, 1, blow, n, 1, 0).
+s(100000703, 1, blow, n, 2, 0).
+s(200000002, 1, 'strike a blow', v, 1, 0).
+s(100000101, 3, snakes, n, 1, 0).
+s(100000101, 4, serpents, n, 1, 0).
+s(100000402, 3, worms, n, 1, 0).
+s(100000606, 2, trees, n, 1, 0).
+s(100000104, 2, birds, n, 1, 0).
+s(100000512, 3, brows, n, 1, 0).
+s(100000513, 3, brows, n, 2, 0).
 hyp(100000100, 100000001).
 hyp(100000200, 100000001).
 hyp(100000300, 100000001).
@@ -68,6 +91,17 @@ hyp(100000515, 100000001).
 hyp(100000516, 100000001).
 hyp(100000551, 100000001).
 hyp(100000552, 100000001).
+hyp(100000701, 100000001).
+hyp(100000702, 100000001).
+hyp(100000703, 100000001).
+hyp(100000601, 100000001).
+hyp(100000602, 100000001).
+hyp(100000603, 100000001).
+hyp(100000604, 100000001).
+hyp(100000605, 100000001).
+hyp(100000606, 100000001).
+hyp(100000607, 100000001).
+hyp(100000608, 100000001).
 lexfile(100000001, 'noun.Tops').
 lexfile(100000100, 'noun.Tops').
 lexfile(100000200, 'noun.Tops').
@@ -97,3 +131,15 @@ lexfile(100000515, 'noun.artifact').
 lexfile(100000516, 'noun.artifact').
 lexfile(100000551, 'noun.artifact').
 lexfile(100000552, 'noun.artifact').
+lexfile(100000701, 'noun.artifact').
+lexfile(100000702, 'noun.artifact').
+lexfile(100000703, 'noun.artifact').
+lexfile(200000002, 'verb.contact').
+lexfile(100000601, 'noun.artifact').
+lexfile(100000602, 'noun.artifact').
+lexfile(100000603, 'noun.artifact').
+lexfile(100000604, 'noun.artifact').
+lexfile(100000605, 'noun.artifact').
+lexfile(100000606, 'noun.artifact').
+lexfile(100000607, 'noun.artifact').
+lexfile(100000608, 'noun.artifact').

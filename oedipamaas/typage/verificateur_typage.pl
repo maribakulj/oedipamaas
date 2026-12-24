@@ -12,24 +12,36 @@
     jamais deux points d'une même notation dans une même langue (INV-Δ7) ; une suspension vaut aussi pour le point
     identifié par C-trad dans l'autre langue.
 
-    Arbitrages de la deuxième série et suivants (§ 4.7) : un mot plein qu'aucun atome n'emploie (mot d'une clé sans sens
-    dans K, NUM, mot d'un second libellé) est un sommet du graphe d'appariement, pas un point, et ne porte ni n'entraîne
-    d'exclusion ; une arête est vitale dans le graphe des seuls points ET dans le graphe complet de chaque libellé ; des
-    libellés d'une langue dont les clés diffèrent ne donnent aucun point de clé pour cette langue ; un fichier
-    d'attestation sans assertion, même vide, est lu. Le « mot d'un second libellé » est lu sans dépendre de l'ordre des
-    libellés : un mot qui n'est pas à la même place, sous la même forme, dans chaque libellé de la langue n'est pas un point.
+    Arbitrages de la deuxième série (§ 4.7) : un mot plein qu'aucun atome n'emploie (mot d'une clé sans sens dans K, NUM,
+    mot d'un second libellé) est un sommet du graphe d'appariement, pas un point, et ne porte ni n'entraîne d'exclusion ; une
+    arête est vitale dans le graphe des seuls points ET dans le graphe complet de chaque libellé ; des libellés d'une langue
+    dont les clés diffèrent ne donnent aucun point de clé pour cette langue ; un fichier d'attestation sans assertion, même
+    vide, est lu. Le « mot d'un second libellé » est lu sans dépendre de l'ordre des libellés : un mot qui n'est pas à la
+    même place, sous la même forme, dans chaque libellé de la langue n'est pas un point.
 
-    Arbitrage après la revue ciblée (§ 4.7) : le mot d'un point ne masque jamais un jeton. Les sommets sont reconstruits
-    depuis l'analyse du libellé ; chaque sommet porte l'union des sens de sa forme, de son lemme et du mot retenu pour le
-    point ; un composé ne couvre ses jetons que s'il a au moins un sens dans K. Un jeton n'est compté que dans un sommet :
-    une ancre a une seule écriture (§ 6.2, « canonique ») et deux points qui ont un sens ne se partagent aucun jeton.
+    § 4.8 (et « Les variantes d'une lecture », § 6.2), qui remplace les arbitrages du § 4.7 sur les sommets (mot retenu,
+    casse, composés, arête de graphie) : un retrait n'est accepté que s'il est obtenu dans chaque lecture admissible. Le
+    vérificateur énumère les lectures depuis l'analyse du libellé, sans lire aucun choix dans la ressource :
+      - mot d'un jeton : forme et lemme, tels qu'écrits et en minuscules, le mot retenu (point/6), et en anglais les formes
+        de base de la morphologie de WordNet, réécrite ci-dessous (règles de détachement et listes *.exc), toutes catégories ;
+      - inventaire : à casse exacte ou sans casse ;
+      - variante sans entrée : une variante (mot × casse) sans aucun sens dans K n'est pas une lecture ; elle ne compte
+        pas dès qu'une autre variante du même jeton (ou du même point) a un sens ; si aucune n'en a, une seule lecture,
+        d'inventaire vide et ouvert. « Aucun sens » : dans aucune des catégories où le jeton est cherché ;
+      - découpage : toute suite contiguë de jetons du libellé (qu'un point l'emploie ou non) dont la jonction, avec
+        espace, trait d'union ou sans séparateur, est un mot de K de n'importe quelle catégorie, ou ses jetons. La jonction
+        est essayée sur les lemmes et aussi sur les autres variantes des jetons (formes, formes de base), ponctuation
+        comprise. Une suite qui chevauche un point composé non retenu reste lue (plus de lectures que le § 6.2, donc
+        plus strict). Les mots d'un composé sont ceux de l'analyse de la notation lue, non ceux de toutes les notations
+        qui recopient un en-tête (limite).
+    Le point fixe est refait dans chaque lecture ; la valeur possible est celle qui reste, ou que ⊥ désigne (hors de
+    l'inventaire de la lecture). Les lectures des notations qui partagent un point (préfixe hérité) sont composées comme au
+    § 6.2 : par choix des mots partagés, intersection des unions de chaque notation, jusqu'au point fixe ; ce calcul retire
+    au plus ce que retireraient les lectures jointes. Une notation de plus de B lectures (B de la configuration, comptées
+    sans les composés qu'aucun point n'emploie) n'est pas lue : toute exclusion sur ses points est refusée.
+    Les exclusions citent l'union des prémisses des lectures : elles doivent exister, avec leur fondement, comprendre les
+    liens de chaque arête citée, et retirer la valeur, dans chaque lecture, par les seules arêtes et clôtures citées.
     Les analyses des libellés et des parenthèses sont des entrées : elles ne sont pas refaites (limite déclarée).
-
-    Arbitrages après la contre-vérification (§ 4.7) : un composé ne couvre que des jetons contigus ; le mot retenu d'un
-    point est recalculé ici (forme ou lemme de chaque jeton et, en anglais, formes de base de la morphologie de WordNet,
-    réécrite ci-dessous d'après ses règles de détachement et ses listes d'exceptions *.exc) ; l'inventaire d'un mot est
-    clos sans tenir compte de la casse. La spécification donne un ensemble de mots admis, pas un choix unique : la
-    ressource garde le choix à l'intérieur de cet ensemble (limite déclarée).
 
     verifier_base(+Base, +Options, -Rapport)
         Options : config(F) (défaut : oedipamaas/typage/config_defaut.pl), table(F) (défaut :
@@ -66,12 +78,13 @@
 
 % le monde : chargé une fois
 :- dynamic monde_charge/1, sorte_concept/2, lex_sorte/2, paire_table/3, version_table_lue/1,
-           config_fondement/2, config_cloture/3, config_inconnue/1, config_version/1, config_borne/1, memo_sous/2, memo_sens/4,
-           table_violation/1, par/6, attestee_par/2, regle_attestation/1, sha_attestation/1, lemme_bas/4, exc_wn/3.
+           config_fondement/2, config_cloture/3, config_inconnue/1, config_version/1, config_borne/1, memo_sous/2, memo_sens/4, lemme_ex/4, langue_courante/1,
+           table_violation/1, par/6, attestee_par/2, regle_attestation/1, sha_attestation/1, lemme_bas/4, exc_wn/3,
+           lemme_cle/3, cles_triees/2.
 % la ressource en cours de vérification
 :- dynamic pt/6, di/3, ex/5, dm/3, meme/3, app/4, tem/2, prem/2, contra/3, susp/3, version_res/1,
            rep/2, contrainte/3, app_valide/2, memo_premisse/2, violation/1, constat/1, anomalie_point/2,
-           memo_restreint/2, memo_graphe/3.
+           memo_restreint/2, options_classe/2, union_classe/2, issues/2, notation_non_lue/2, nombre_de_lectures/2.
 
 predicats_ressource([ version_typage/1, point/6, domaine_initial/3, exclusion/4, domaine/3, meme_point/3, appariement/4,
                       temoin/2, premisse/2, contradiction/3, suspension/3 ]).
@@ -142,10 +155,33 @@ charger_donnees(Base, Nom) :-
 
 % l'inventaire sans casse (§ 4.7) : chaque lemme de WordNet et de WOLF, indexé par sa forme en minuscules
 indexer_inventaires :-
-    retractall(lemme_bas(_, _, _, _)),
-    forall(wordnet:s(S, _, W, P, _, _), ( downcase_atom(W, D), assertz(lemme_bas(D, en, P, S)) )),
-    forall(ressources:wolf(S, W), ( downcase_atom(W, D), Pre is S // 100000000, assertz(lemme_bas(D, fr, Pre, S)) )),
-    forall(member(L, [en, fr]), ( lemme_bas(_, L, _, _) -> true ; existence_error(inventaire_des_sens, L) )).
+    retractall(lemme_bas(_, _, _, _)), retractall(lemme_ex(_, _, _, _)),
+    retractall(lemme_cle(_, _, _)), retractall(cles_triees(_, _)),
+    forall(wordnet:s(S, _, W, P, _, _), ( downcase_atom(W, D), assertz(lemme_bas(D, en, P, S)), assertz(lemme_ex(W, en, P, S)) )),
+    forall(ressources:wolf(S, W), ( downcase_atom(W, D), Pre is S // 100000000, assertz(lemme_bas(D, fr, Pre, S)),
+                                    assertz(lemme_ex(W, fr, Pre, S)) )),
+    forall(member(L, [en, fr]), ( lemme_bas(_, L, _, _) -> true ; existence_error(inventaire_des_sens, L) )),
+    findall(en-W, wordnet:s(_, _, W, _, _, _), En), findall(fr-W, ressources:wolf(_, W), Fr),
+    forall(member(L-Mots, [en-En, fr-Fr]), indexer_cles(L, Mots)).
+% la clé d'un mot : en minuscules, sans espace, trait d'union ni trait de soulignement. Les clés triées permettent de
+% savoir si une suite de jetons commence un mot de K
+indexer_cles(L, Mots0) :-
+    pairs_values(Mots0, Mots1), sort(Mots1, Mots),
+    findall(K-W, ( member(W, Mots), cle_de_compose(W, K) ), Paires),
+    forall(member(K-W, Paires), assertz(lemme_cle(L, K, W))),
+    pairs_keys(Paires, Ks0), sort(Ks0, Ks), Table =.. [cles|Ks], assertz(cles_triees(L, Table)).
+cle_de_compose(W, K) :-
+    downcase_atom(W, D), atom_codes(D, Cs0), exclude([C]>>memberchk(C, [0' , 0'-, 0'_]), Cs0, Cs), atom_codes(K, Cs).
+% une clé de K commence par P : la première clé qui n'est pas avant P, dans l'ordre standard, commence par P
+prefixe_de_cle(L, P) :-
+    cles_triees(L, T), functor(T, _, N), premiere_non_avant(T, P, 1, N, I), I =< N, arg(I, T, K),
+    sub_atom(K, 0, _, _, P), !.
+premiere_non_avant(T, P, Bas, Haut, I) :-
+    (   Bas > Haut -> I = Bas
+    ;   M is (Bas + Haut) // 2, arg(M, T, K),
+        ( K @< P -> Bas1 is M + 1, premiere_non_avant(T, P, Bas1, Haut, I)
+        ; Haut1 is M - 1, premiere_non_avant(T, P, Bas, Haut1, I) )
+    ).
 
 dossier_de_morphologie(Options, D) :-
     (   option(morphologie(D0), Options) -> true
@@ -341,6 +377,7 @@ verifier_(Faits, Fraicheur, rapport(Verdicts, Violations, Constats, Comptes)) :-
     controler_jetons_partages,
     controler_inv_delta7,
     classes_de_points,
+    calculer_lectures,
     controler_domaines_initiaux,
     contraintes_declarees,
     controler_suspensions,
@@ -362,7 +399,9 @@ ranger(Faits) :-
     retractall(pt(_, _, _, _, _, _)), retractall(di(_, _, _)), retractall(ex(_, _, _, _, _)), retractall(dm(_, _, _)),
     retractall(meme(_, _, _)), retractall(app(_, _, _, _)), retractall(tem(_, _)), retractall(prem(_, _)),
     retractall(contra(_, _, _)), retractall(susp(_, _, _)), retractall(version_res(_)), retractall(rep(_, _)),
-    retractall(contrainte(_, _, _)), retractall(app_valide(_, _)), retractall(memo_graphe(_, _, _)),
+    retractall(contrainte(_, _, _)), retractall(app_valide(_, _)),
+    retractall(options_classe(_, _)), retractall(union_classe(_, _)), retractall(issues(_, _)),
+    retractall(notation_non_lue(_, _)), retractall(nombre_de_lectures(_, _)), retractall(langue_courante(_)),
     retractall(memo_premisse(_, _)), retractall(violation(_)), retractall(constat(_)),
     retractall(anomalie_point(_, _)), retractall(memo_restreint(_, _)),
     ranger_(Faits, 0),
@@ -796,15 +835,21 @@ classe(P, C) :- ( rep(P, C0) -> C = C0 ; C = P ).
 % --- les domaines initiaux (D2) : recalculés par K et les clôtures DÉCLARÉES, jamais lus de la ressource -----------------
 
 clos(L, C, W) :- config_cloture(L, C, _), sens_k(L, C, W, S), S \== [].
-inventaire(P, Vs) :- pt(P, _, L, _, C, W), sens_k(L, C, W, Vs).
 domaine_recalcule(P, D, Inv) :-
     pt(P, _, L, _, C, W), sens_k(L, C, W, S),
     ( clos(L, C, W) -> config_cloture(L, C, F), D = S, Inv = clos(F) ; ord_union(S, [bot], D), Inv = ouvert ), !.
 
+% § 4.8 : domaine_initial/3 est l'union des inventaires des lectures, ouvert si l'une l'est
+domaine_des_lectures(P, D, Inv) :-
+    pt(P, _, L, _, Cat, _), classe(P, C), options_classe(C, Os), univers(C, U),
+    (   member(o(S, _), Os), \+ inventaire_clos(tout, L, Cat, S)
+    ->  ord_union(U, [bot], D), Inv = ouvert
+    ;   config_cloture(L, Cat, F), D = U, Inv = clos(F)
+    ), !.
 controler_domaines_initiaux :-
-    forall(pt(P, _, _, _, _, _),
+    forall(point_valide(P, _, _, _, _, _),
            (   \+ di(P, _, _) -> violer(point_sans_domaine_initial(P))
-           ;   di(P, V, I), domaine_recalcule(P, V1, I1),
+           ;   di(P, V, I), domaine_des_lectures(P, V1, I1),
                ( msort(V, V1) -> true ; violer(domaine_initial_different(P, attendu(V1), trouve(V))) ),
                ( I =@= I1 -> true ; I = clos(_), I1 == ouvert -> violer(inventaire_non_declare_clos(P))
                ; violer(cloture_differente(P, I, I1)) )
@@ -907,89 +952,34 @@ prefixe_tag(1, n). prefixe_tag(2, v). prefixe_tag(3, a). prefixe_tag(4, r).
 % la clé de recherche de K (SPECIFICATION_K, § 4), réécrite ici : NFC, pliage de casse complet, NFC
 cle_attestation(W, K) :- unicode_nfc(W, N1), unicode_map(N1, K, [casefold, compose, stable]).
 
-% --- l'appariement : le graphe A_N de tous les mots pleins (§§ 4.2 et 4.7) et l'arête vitale ----------------------------
-% deux graphes : celui des seuls points, et, pour chaque couple de libellés (un anglais, un français), le graphe complet, dont
-% les sommets sont reconstruits depuis l'analyse : chaque mot plein d'une partie ou d'une parenthèse est un sommet, sauf s'il
-% est couvert par un point qui a un sens. Un sommet porte l'union des sens de sa forme, de son lemme et, s'il est un point, du
-% mot retenu pour lui : le mot écrit par la ressource ne retire jamais rien à l'analyse. Un composé (liste d'ancres, ou clé)
-% sans aucun sens n'est pas un sommet et ne couvre rien : ses jetons restent. Arête entre un sommet anglais et un sommet
-% français qui ont un sens commun dans K (le synset porte sa catégorie). Une clé (cle(K)) qui a un sens est une seule
-% occurrence (D1). L'arête (u, v) est vitale si la retirer fait baisser la taille du couplage maximum ; elle doit l'être dans
-% tous ces graphes. L'arête d'un appariement demande de plus un sens commun aux mots retenus des deux points (les liens
-% qu'elle cite) : une arête qui n'existe que par la forme ou le lemme compte comme concurrente, mais n'apparie pas (choix
-% le plus prudent ; la spécification ne le dit pas).
+% --- l'appariement : les graphes d'une lecture (§§ 4.2, 4.7 et 4.8) ----------------------------------------------------------
+% Dans une lecture, chaque sommet a les sens d'un seul mot sous un seul inventaire. Deux graphes : celui des seuls points,
+% et, pour chaque couple de libellés (un anglais, un français), le graphe complet (points, composés du découpage, jetons
+% pleins restants). Une arête entre un point anglais et un point français n'est posée dans la lecture que si elle est vitale
+% (la retirer fait baisser la taille du couplage maximum) dans tous ces graphes.
 
 defaut_appariement(N, A, B, Declarees, R) :-
     (   \+ pt(A, N, en, _, _, _) -> R = appariement_hors_notation(A)
     ;   \+ pt(B, N, fr, _, _, _) -> R = appariement_hors_notation(B)
     ;   ( anomalie_point(A, _) ; anomalie_point(B, _) ) -> R = arete_sur_un_point_non_conforme(N, A, B)
-    ;   \+ arete_points(A, B) -> R = arete_sans_sens_commun(N, A, B)
-    ;   graphe(points, N, GP), msort(Declarees, D1), D1 \== GP -> R = graphe_different(N)
-    ;   graphe(points, N, GP2), \+ vitale(GP2, A-B) -> R = arete_non_vitale(N, A, B)
-    ;   non_vitale_dans_un_libelle(N, A-B) -> R = arete_non_vitale_avec_tous_les_mots(N, A, B)
-    ;   fail
+    ;   notation_non_lue(N, K) -> R = notation_non_lue(N, K)
+    ;   defaut_dans_les_lectures(N, A, B, Declarees, R)
     ).
-arete_points(A, B) :- inventaire(A, SA), inventaire(B, SB), ord_intersect(SA, SB).
-
-non_vitale_dans_un_libelle(N, Arete) :-
-    variantes(N, en, Ve), variantes(N, fr, Vf),
-    nth1(I, Ve, _), nth1(J, Vf, _),
-    graphe(complet(I-J), N, G), \+ vitale(G, Arete), !.
-
-graphe(Mode, N, G) :-
-    (   memo_graphe(Mode, N, G0) -> G = G0
-    ;   findall(S, sommet(Mode, N, en, S), En), findall(S, sommet(Mode, N, fr, S), Fr),
-        findall(A-B, ( member(s(A, SA), En), member(s(B, SB), Fr), ord_intersect(SA, SB) ), G1), sort(G1, G),
-        assertz(memo_graphe(Mode, N, G))
+defaut_dans_les_lectures(N, A, B, Declarees, R) :-
+    issues(N, Is), classe(A, CA), classe(B, CB), msort(Declarees, D),
+    (   \+ ( member(issue(_, _, Gp, _), Is), memberchk(A-B, Gp) ) -> R = arete_sans_sens_commun(N, A, B)
+    ;   findall(E, ( member(issue(_, _, Gp1, _), Is), member(E, Gp1) ), Es0), sort(Es0, Es), Es \== D -> R = graphe_different(N)
+    ;   member(issue(_, Ar, _, _), Is), memberchk(CA-CB, Ar) -> fail
+    ;   \+ ( member(issue(_, _, _, Vp), Is), memberchk(A-B, Vp) ) -> R = arete_non_vitale(N, A, B)
+    ;   R = arete_non_vitale_avec_tous_les_mots(N, A, B)
     ).
 
-sommet(points, N, L, s(P, S)) :-
-    point_valide(P, N, L, A, C, W), variantes(N, L, Vs),
-    findall(Js, ( member(V, Vs), suite_du_point(N, L, V, A, W, Js) ), Suites),
-    sens_du_point(L, C, W, points, Suites, S), S \== [].
-sommet(complet(I-J), N, L, Sommet) :-
-    ( L == en -> Rang = I ; Rang = J ),
-    variantes(N, L, Vs), nth1(Rang, Vs, Variante),
-    sommets_de_points(N, L, Variante, Points),
-    (   member(P-S-_, Points), Sommet = s(P, S)
-    ;   findall(O, ( member(_-_-Os, Points), member(O, Os) ), C0), sort(C0, Couverts),
-        findall(Occ-T, ( jeton_de_variante(N, L, Variante, T), T = t(_, _, _, _, _, Occ) ), J0), sort(J0, Jetons),
-        member(Occ-T, Jetons),
-        T = t(_, Lm, Pos, _, _, _), contenu(Pos, Cats), mot_plein(Lm), \+ ord_memberchk(Occ, Couverts),
-        sens_de_la_suite(L, Cats, [T], S), S \== [],
-        Sommet = s(tok(L, Occ), S)
-    ).
-
-% les points qui sont des sommets dans un libellé (leur occurrence y est, et ils ont un sens), avec les jetons qu'ils couvrent
-sommets_de_points(N, L, Variante, Points) :-
-    findall(P-S-Occs,
-            ( point_valide(P, N, L, A, C, W),
-              findall(Js, suite_du_point(N, L, Variante, A, W, Js), Suites), Suites \== [],
-              sens_du_point(L, C, W, complet, Suites, S), S \== [],
-              findall(O, ( member(Js1, Suites), member(t(_, _, _, _, _, O), Js1) ), O0), sort(O0, Occs) ),
-            Points).
-
-% les suites de jetons d'un point dans un libellé : ses ancres ; pour une clé, chaque suite de jetons qui écrit son mot
-suite_du_point(N, L, Variante, cle(_), W, Js) :- !,
-    suite_de_cle(N, L, Variante, Js), mot_conforme(L, n, Js, W).
-suite_du_point(N, L, Variante, A, _, Js) :-
-    anc_liste(A, As), maplist(jeton_de_l_ancre(N, L, Variante), As, Js).
 jeton_de_l_ancre(N, L, Variante, A, T) :-
     ancre_occ(A, Occ), T = t(_, _, _, _, _, Occ), jeton_de_variante(N, L, Variante, T), !.
 jeton_de_variante(N, L, Variante, t(F, Lm, Pos, D, E, t(R, K, S, I))) :-
     phrases_de_variante(N, L, Variante, R, K, Phs), nth1(S, Phs, phrase(Ms)),
     member(mot(I, F, Lm, Pos, _, _, _, D, E), Ms).
 
-% les sens d'un point : le mot retenu (dans la catégorie du point), et la forme et le lemme de chacune de ses suites. Dans le
-% graphe complet, un jeton seul garde aussi les catégories de son étiquette : le point ne lui retire aucun sens
-sens_du_point(L, C, W, Mode, Suites, Sens) :-
-    sens_des_mots(L, [C], [W], SW),
-    findall(S, ( member(Js, Suites), categories_de_la_suite(Mode, C, Js, Cats), sens_de_la_suite(L, Cats, Js, S) ), Ss),
-    ord_union([SW|Ss], Sens).
-categories_de_la_suite(complet, C, [t(_, _, Pos, _, _, _)], Cats) :- contenu(Pos, Cs), !, sort([C|Cs], Cats).
-categories_de_la_suite(_, C, _, [C]).
-sens_de_la_suite(L, Cats, Js, Sens) :-
-    ecrire_suite(Js, Forme, Lemme), sens_des_mots(L, Cats, [Forme, Lemme], Sens).
 sens_des_mots(L, Cats, Mots, Sens) :-
     findall(X, ( member(M, Mots), member(C, Cats), sens_k(L, C, M, Ss), member(X, Ss) ), X0),
     sort(X0, Sens).
@@ -1005,13 +995,14 @@ contenu('NOUN', [n]). contenu('PROPN', [n]). contenu('VERB', [v, a]). contenu('A
 % § 4.7 : catégories NOUN, PROPN, VERB, ADJ, NUM (contenu/2), hors « other » et « autre »
 mot_plein(Lm) :- downcase_atom(Lm, W), \+ memberchk(W, [other, others, autre, autres]).
 
-% aucun jeton n'est compté deux fois : deux points qui sont des sommets d'un libellé ne se partagent aucun jeton
+% aucun jeton n'est compté deux fois : deux points d'un libellé ne se partagent aucun jeton
 controler_jetons_partages :-
     notations_des_points(NLs),
-    forall(( member(N-L, NLs), variantes(N, L, Vs), member(Variante, Vs),
-             sommets_de_points(N, L, Variante, Points),
-             select(P-_-O1, Points, Autres), member(Q-_-O2, Autres), P @< Q, ord_intersect(O1, O2) ),
-           violer(jeton_dans_deux_points(N, L, P, Q))).
+    forall(( member(N-L, NLs), variantes(N, L, Vs), member(V, Vs),
+             findall(P-Occs, ( point_valide(P, N, L, A, _, _), suites_du_point(N, L, V, A, Ss), Ss \== [],
+                               findall(O, ( member(Js, Ss), member(t(_, _, _, _, _, O), Js) ), O0), sort(O0, Occs) ), Points),
+             select(P1-O1, Points, Autres), member(Q-O2, Autres), P1 @< Q, ord_intersect(O1, O2) ),
+           violer(jeton_dans_deux_points(N, L, P1, Q))).
 % les mots d'une phrase (sans ponctuation), après ses deux-points ; sans deux-points nulle part dans le libellé, toute phrase
 candidats_de_cle(N, L, Variante, Cands) :-
     ( libelle_a_deux_points(N, L) -> Exige = oui ; Exige = non ),
@@ -1041,6 +1032,392 @@ essayer([V|Vs], G, U, M0, Vus0, Vus, M) :-
         ;   essayer(Vs, G, U, M0, [V|Vus0], Vus, M)
         )
     ;   Vus = [V|Vus0], M = [V-U|M0]
+    ).
+
+% --- les lectures de la ressource (§ 4.8) ------------------------------------------------------------------------------------
+% Une lecture choisit, pour chaque jeton et chaque point, un mot (forme, lemme, ou forme de base de WordNet), un inventaire
+% (à casse exacte ou sans casse) et un découpage (composé contigu qui a un sens dans K, ou ses jetons). Le vérificateur les
+% énumère depuis l'analyse du libellé, sans lire aucun choix dans la ressource, et refait le point fixe dans chacune. Le
+% domaine restant d'un point est l'union de ses domaines restants. Une variante (mot × casse) sans sens n'est pas une
+% lecture dès qu'une autre en a (un « serpents » sans sens, un « acer » sans minuscule dans K). Deux lectures qui donnent les mêmes sens aux mêmes sommets n'en font qu'une : la borne B compte les lectures distinctes
+% par les sens de chaque sommet et par le découpage.
+
+% les sens d'un mot selon l'inventaire : sans casse (ci) ou à casse exacte (ex), réunis sur les catégories données
+sens_inventaire(ci, L, Cats, W, S) :- sens_des_mots(L, Cats, [W], S).
+sens_inventaire(ex, L, Cats, W, S) :-
+    graphies(W, Gs),
+    findall(X, ( member(G, Gs), member(C, Cats), sens_exact(L, C, G, X) ), X0), sort(X0, S).
+sens_exact(en, C, W, S) :- pos_wn(C, P), lemme_ex(W, en, P, S).
+sens_exact(fr, C, W, S) :- prefixe_cat(C, Pre), lemme_ex(W, fr, Pre, S).
+
+% les variantes d'un jeton (§ 6.2) : la forme et le lemme, tels qu'écrits et en minuscules, et, en anglais, les formes de
+% base de WordNet de la forme, de toutes les catégories (la forme « dove » a la base verbale « dive », lue dans la catégorie
+% du point). Celles qui n'ont aucun sens sont écartées ensuite (sans_entree/3)
+mots_du_jeton(L, t(F, Lm, _, _, _, _), Ms) :-
+    downcase_atom(F, Fb), downcase_atom(Lm, Lb),
+    findall(M, ( member(M, [F, Fb, Lm, Lb]) ; L == en, member(C, [n, v, a]), forme_de_base(C, F, M) ), Ms0), sort(Ms0, Ms).
+% celles d'une suite de jetons : le texte écrit (tel quel et en minuscules), les jonctions d'une variante par jeton qui sont
+% des mots de K (avec espace, trait d'union ou sans séparateur), et les formes de base de la collocation
+mots_de_la_suite(N, L, [J], Ms) :- !,
+    mots_du_jeton(L, J, Ms0), textes_ecrits(N, L, [J], Es), append(Es, Ms0, Ms1), sort(Ms1, Ms).
+mots_de_la_suite(N, L, Js, Ms) :-
+    maplist(variantes_du_jeton(L), Js, Vs), mots_du_compose(N, L, Js, Vs, Ms).
+variantes_du_jeton(L, J, v(Ms, Ks)) :-
+    mots_du_jeton(L, J, Ms), findall(K, ( member(M, Ms), cle_de_compose(M, K) ), Ks0), sort(Ks0, Ks).
+% le texte que couvrent les jetons, tel qu'écrit dans la partie (ou la marque)
+textes_ecrits(N, L, Js, Textes) :-
+    findall(X,
+            ( Js = [t(_, _, _, D, _, t(R, K, _, _))|_], last(Js, t(_, _, _, _, E, _)),
+              once(texte_de(N, L, R, K, T)), Lg is E - D, once(sub_atom(T, D, Lg, _, Sub)),
+              ( X = Sub ; downcase_atom(Sub, X) ) ),
+            Textes).
+
+% les sens possibles d'un sommet sans point : une valeur par (mot, inventaire), sans doublon
+options_de_sommet(L, Cats, Mots, Options) :-
+    findall(S, ( member(W, Mots), member(I, [ci, ex]), sens_inventaire(I, L, Cats, W, S) ), Ss0), sort(Ss0, Ss),
+    sans_entree([], Ss, Options).
+% § 4.8, « Variante sans entrée » : la variante sans sens ne compte pas dès qu'une autre en a ; si aucune n'en a, elle est
+% la seule lecture
+sans_entree(Vide, Os0, Os) :-
+    ( exclude(==(Vide), Os0, Os1), Os1 \== [] -> Os = Os1 ; Os = [Vide] ).
+% un point : o(Domaine, Sommet) ; le domaine est dans sa catégorie ; le sommet du graphe complet a aussi les catégories de
+% l'étiquette de ses jetons (CatsSommet, § 6.2). Le graphe des seuls points, où l'arête doit aussi être vitale, n'a que le
+% domaine
+options_de_point(L, C, CatsSommet, Mots, Options) :-
+    findall(o(D, G), ( member(W, Mots), member(I, [ci, ex]), sens_inventaire(I, L, [C], W, D),
+                       sens_inventaire(I, L, CatsSommet, W, G) ), Os0), sort(Os0, Os),
+    sans_entree(o([], []), Os, Options).
+
+% les jetons d'un libellé, dans l'ordre du texte
+jetons_de_variante(N, L, V, Js) :-
+    findall(Occ-T, ( jeton_de_variante(N, L, V, T), T = t(_, _, _, _, _, Occ) ), P0), sort(1, @<, P0, P), pairs_values(P, Js).
+
+% les occurrences d'un point dans un libellé, sans lire son mot
+suite_ecrite(N, L, V, cle(K), Js) :- !,
+    ( L == en, B = K ; iconclass:libelle(N, L, T), partie_y(T, B) ),
+    lettres(B, LB),
+    suite_de_cle(N, L, V, Js), ecrire_suite(Js, Forme, _), lettres(Forme, LB).
+suite_ecrite(N, L, V, A, Js) :- anc_liste(A, As), maplist(jeton_de_l_ancre(N, L, V), As, Js).
+suites_du_point(N, L, V, A, Suites) :- findall(Js, suite_ecrite(N, L, V, A, Js), S0), sort(S0, Suites).
+
+% les options d'un point, depuis les mots de toutes ses occurrences ; le mot retenu (point/6) est une variante de plus
+options_propres(P, Options) :-
+    pt(P, N, L, A, C, Retenu), variantes(N, L, Vs),
+    findall(Js, ( member(V, Vs), suites_du_point(N, L, V, A, Ss), member(Js, Ss) ), Suites0), sort(Suites0, Suites),
+    findall(M, ( member(Js, Suites), mots_de_la_suite(N, L, Js, Ms), member(M, Ms) ), M0),
+    sort([Retenu|M0], Mots),
+    findall(Cats, ( member(Js, Suites), cats_de_sommet(C, Js, Cats) ), Cs0), append([[C]|Cs0], Cs1), sort(Cs1, CatsSommet),
+    options_de_point(L, C, CatsSommet, Mots, Options).
+cats_de_sommet(C, [t(_, _, Pos, _, _, _)], Cats) :- contenu(Pos, Cs), !, sort([C|Cs], Cats).
+cats_de_sommet(C, _, [C]).
+
+% la classe d'un point et ses options (les points identifiés portent le même choix)
+calculer_options_de_classe :-
+    findall(C-Os, ( point_valide(P, _, _, _, _, _), classe(P, C), options_propres(P, Os) ), L0),
+    msort(L0, L1), group_pairs_by_key(L1, G),
+    % des points identifiés font le même choix : la règle de la variante sans entrée vaut sur leur réunion
+    forall(member(C-Oss, G), ( append(Oss, O0), sort(O0, Os1), sans_entree(o([], []), Os1, Os2),
+                               assertz(options_classe(C, Os2)) )).
+
+% --- le découpage d'un libellé ----------------------------------------------------------------------------------------------
+% comps/singles d'un libellé : les points (leur occurrence), les composés contigus qui sont des mots de K, les jetons pleins
+analyse_de_variante(N, L, V, var(Jetons, PtSimples, Composes)) :-
+    jetons_de_variante(N, L, V, Jetons),
+    findall(pv(P, Occs, Longueur),
+            ( point_valide(P, N, L, A, _, _), suites_du_point(N, L, V, A, Ss), Ss \== [],
+              findall(O, ( member(Js, Ss), member(t(_, _, _, _, _, O), Js) ), O0), sort(O0, Occs),
+              ( member(Js1, Ss), Js1 = [_, _|_] -> Longueur = multiple ; Longueur = simple ) ),
+            Pts),
+    findall(P-Occs, member(pv(P, Occs, simple), Pts), PtSimples),
+    % un composé sans aucun sens n'en est pas un : ses jetons restent, et son point n'est un sommet d'aucune lecture
+    findall(cpt(P, Occs), ( member(pv(P, Occs, multiple), Pts), a_un_sens(P) ), CPts),
+    % la suite d'un point composé qui a un sens est déjà un découpage (son point)
+    findall(Occs, member(cpt(_, Occs), CPts), DejaPoints),
+    findall(T-Vs, ( member(T, Jetons), variantes_du_jeton(L, T, Vs) ), JVs),
+    findall(cmp(Occs, Opts), compose_de_la_variante(N, L, JVs, DejaPoints, Occs, Opts), CAutres),
+    append(CPts, CAutres, Composes).
+a_un_sens(P) :- classe(P, C), options_classe(C, Os), member(o(_, G), Os), G \== [], !.
+% §§ 4.8 et 6.2 : toute suite contiguë, ponctuation comprise, dont la jonction est un mot de K, de n'importe quelle
+% catégorie, à la casse, aux espaces et aux traits d'union près. JVs : [Jeton-v(Variantes, Clés)]
+compose_de_la_variante(N, L, JVs, DejaPoints, Occs, Opts) :-
+    append(_, Fin, JVs), append(Suite, _, Fin), Suite = [_, _|_], pairs_keys_values(Suite, Js, Vs),
+    jetons_contigus(Js),
+    findall(O, member(t(_, _, _, _, _, O), Js), Occs0), sort(Occs0, Occs),
+    \+ memberchk(Occs, DejaPoints),
+    mots_du_compose(N, L, Js, Vs, Mots), Mots \== [],
+    options_de_sommet(L, [n, v, a, r], Mots, Opts0), exclude(==([]), Opts0, Opts), Opts \== [].
+% les mots candidats : les jonctions de variantes qui écrivent un mot de K, le texte écrit, les formes de base de la suite
+mots_du_compose(N, L, Js, Vs, Mots) :-
+    findall(Variantes, member(v(Variantes, _), Vs), Vars), findall(Cles, member(v(_, Cles), Vs), Cless),
+    findall(W, ( cle_ecrite(L, Cless, '', Cle), lemme_cle(L, Cle, W0), downcase_atom(W0, D), jonction(Vars, D, W) ), J0),
+    textes_ecrits(N, L, Js, Es),
+    (   L == en, ecrire_suite(Js, Forme, _)
+    ->  findall(B, ( member(C, [n, v, a]), forme_de_base(C, Forme, B) ), Bases)
+    ;   Bases = [] ),
+    append([J0, Es, Bases], M0), sort(M0, Mots).
+% une clé de K écrite par une clé de variante de chaque jeton
+cle_ecrite(L, [Ks|Kss], Debut, Cle) :-
+    member(K, Ks), atom_concat(Debut, K, P), prefixe_de_cle(L, P),
+    ( Kss == [] -> Cle = P ; cle_ecrite(L, Kss, P, Cle) ).
+% la jonction des variantes, telles qu'écrites, qui donne le mot de K en minuscules : entre deux jetons, rien, une espace ou
+% un trait d'union ; un jeton « - » peut n'être que le séparateur (comparaison aux traits d'union près)
+jonction(Vss, Mot, W) :- jonction_(Vss, Mot, '', W), W \== ''.
+jonction_([], '', W, W).
+jonction_([Vs|Vss], Mot, W0, W) :-
+    (   memberchk('-', Vs), jonction_(Vss, Mot, W0, W)
+    ;   ( W0 == '' -> S = '' ; member(S, ['', ' ', '-']) ), atom_concat(S, R0, Mot),
+        member(V, Vs), V \== '-', downcase_atom(V, D), atom_concat(D, R1, R0),
+        atomic_list_concat([W0, S, V], W1), jonction_(Vss, R1, W1, W)
+    ).
+
+% un découpage : des composés disjoints ; chaque jeton plein restant est un sommet, sauf s'il est celui d'un point
+decoupage(var(Jetons, PtSimples, Composes), Sommets) :-
+    choisir_composes(Composes, [], Choisis, Couverts),
+    findall(S, sommet_du_decoupage(Choisis, Couverts, Jetons, PtSimples, S), Sommets).
+choisir_composes([], Couverts, [], Couverts).
+choisir_composes([C|Cs], Couverts0, Choisis, Couverts) :-
+    (   occs_du_compose(C, Occs), \+ ord_intersect(Occs, Couverts0),
+        ord_union(Occs, Couverts0, Couverts1), Choisis = [C|R], choisir_composes(Cs, Couverts1, R, Couverts)
+    ;   choisir_composes(Cs, Couverts0, Choisis, Couverts)
+    ).
+occs_du_compose(cpt(_, O), O).
+occs_du_compose(cmp(O, _), O).
+sommet_du_decoupage(Choisis, _, _, _, ptc(P)) :- member(cpt(P, _), Choisis).
+sommet_du_decoupage(Choisis, _, _, _, libre(c(O), Opts)) :- member(cmp(O, Opts), Choisis).
+sommet_du_decoupage(_, Couverts, _, PtSimples, pt(P)) :- member(P-Occs, PtSimples), \+ ord_intersect(Occs, Couverts).
+sommet_du_decoupage(_, Couverts, Jetons, PtSimples, libre(j(Occ), Opts)) :-
+    member(T, Jetons), T = t(_, Lm, Pos, _, _, Occ), \+ ord_memberchk(Occ, Couverts),
+    \+ ( member(_-Occs, PtSimples), ord_memberchk(Occ, Occs) ),
+    contenu(Pos, Cats), mot_plein(Lm), mots_du_jeton_de_langue(T, Cats, Opts).
+mots_du_jeton_de_langue(T, Cats, Opts) :-
+    langue_courante(L), mots_du_jeton(L, T, Ms), options_de_sommet(L, Cats, Ms, Opts).
+
+% les découpages d'un libellé, au plus Borne + 1 (au-delà, la notation dépasse la borne)
+decoupages(N, L, V, Borne, Ds) :-
+    setup_call_cleanup(
+        assertz(langue_courante(L)),
+        ( analyse_de_variante(N, L, V, A), portee(P), M is max(Borne, P) + 1, findall(D, limit(M, decoupage(A, D)), Ds) ),
+        retractall(langue_courante(_))).
+
+% le nombre de lectures d'une notation : découpages × sens des sommets libres × options des points
+poids_du_decoupage(Sommets, P) :-
+    foldl([S, P0, P1]>>( S = libre(_, Opts) -> length(Opts, K), P1 is P0 * K ; P1 = P0 ), Sommets, 1, P).
+sans_composes_libres(Ds0, Ds) :- exclude([D]>>memberchk(libre(c(_), _), D), Ds0, Ds).
+% au-delà, la notation n'est pas énumérée par le vérificateur, et ses exclusions sont refusées
+portee(4096).
+% le nombre de lectures distinctes : pour chaque combinaison de découpages, les choix des sommets libres et des points ; un
+% composé n'est un sommet que sous un choix où il a un sens
+nombre_de_choix(Points, Variantes, Total) :-
+    foldl([Ds, A0, A1]>>( length(Ds, K), A1 is A0 * max(1, K) ), Variantes, 1, Combinaisons),
+    portee(Portee),
+    (   Combinaisons > Portee -> Total = Combinaisons
+    ;   aggregate_all(sum(P), ( maplist([Ds, D]>>member(D, Ds), Variantes, Choisis), poids_de_la_combinaison(Points, Choisis, P) ),
+                      Total)
+    ).
+poids_de_la_combinaison(Points, Decoupages, P) :-
+    foldl([D, A0, A1]>>( poids_du_decoupage(D, K), A1 is A0 * K ), Decoupages, 1, P0),
+    append(Decoupages, Sommets),
+    foldl({Sommets}/[_-_-C, A0, A1]>>choix_du_point(Sommets, C, A0, A1), Points, P0, P).
+choix_du_point(Sommets, C, A0, A1) :-
+    options_classe(C, Os),
+    (   member(ptc(Q), Sommets), classe(Q, C) -> aggregate_all(count, ( member(o(_, G), Os), G \== [] ), K)
+    ;   length(Os, K)
+    ),
+    A1 is A0 * K.
+
+% --- les issues d'une notation : pour chaque lecture, le domaine de chaque classe et les arêtes vitales ------------------------
+% issue(Domaines, Aretes) : Domaines = [Classe-Domaine] trié ; Aretes = [ClasseAnglaise-ClasseFrançaise] trié
+lectures_de_la_notation(N, Borne) :-
+    findall(L-P-C, ( point_valide(P, N, L, _, _, _), classe(P, C) ), Points0), sort(Points0, Points),
+    variantes(N, en, Ve), variantes(N, fr, Vf),
+    maplist({N, Borne}/[V, D]>>decoupages(N, en, V, Borne, D), Ve, Des),
+    maplist({N, Borne}/[V, D]>>decoupages(N, fr, V, Borne, D), Vf, Dfs),
+    append(Des, Dfs, Toutes),
+    nombre_de_choix(Points, Toutes, Total),
+    maplist(sans_composes_libres, Toutes, Declarees), nombre_de_choix(Points, Declarees, TotalD),
+    portee(Portee),
+    (   TotalD > Borne
+    ->  assertz(notation_non_lue(N, TotalD))
+    ;   Total > Portee
+    ->  assertz(notation_non_lue(N, hors_de_portee(Total)))
+    ;   assertz(nombre_de_lectures(N, TotalD)),
+        findall(I, issue_de_la_notation(Points, Des, Dfs, I), Is0), sort(Is0, Is),
+        assertz(issues(N, Is))
+    ).
+
+issue_de_la_notation(Points, Des, Dfs, issue(Domaines, Aretes, Gp, Vitales)) :-
+    maplist([Ds, D]>>member(D, Ds), Des, Se), maplist([Ds, D]>>member(D, Ds), Dfs, Sf),
+    maplist([L-P-C, P-L-C-O]>>( options_classe(C, Os), member(O, Os) ), Points, Choix),
+    maplist(instancier(Choix), Se, Ge), maplist(instancier(Choix), Sf, Gf),
+    % un composé sans sens sous ce mot et cet inventaire ne couvre rien : cette lecture est celle des jetons séparés
+    \+ ( ( member(S, Se) ; member(S, Sf) ), member(ptc(P), S), memberchk(P-_-_-o(_, []), Choix) ),
+    findall(C-D, member(_-_-C-o(D, _), Choix), Dm0), sort(Dm0, Domaines),
+    aretes_vitales(Choix, Se, Sf, Ge, Gf, Gp, Vitales, Aretes).
+% un découpage choisi devient une liste de sommets s(Id, Sens), non vides
+instancier(Choix, Sommets, G) :-
+    findall(S-Opts, ( member(X, Sommets), sommet_brut(X, Choix, S, Opts) ), L0),
+    maplist(choisir_sens, L0, L1), exclude([s(_, [])]>>true, L1, G).
+sommet_brut(pt(P), Choix, P, [Sens]) :- memberchk(P-_-_-o(_, Sens), Choix).
+sommet_brut(ptc(P), Choix, P, [Sens]) :- memberchk(P-_-_-o(_, Sens), Choix).
+sommet_brut(libre(Id, Opts), _, Id, Opts).
+choisir_sens(Id-Opts, s(Id, S)) :- member(S, Opts).
+
+aretes_vitales(Choix, Se, Sf, Ge, Gf, Gp, Vitales, Aretes) :-
+    % le graphe des seuls points : ceux qui sont des sommets d'un libellé, avec les sens de leur catégorie
+    findall(s(P, D), ( member(P-en-_-o(D, _), Choix), D \== [], member(S, Se), ( memberchk(pt(P), S) ; memberchk(ptc(P), S) ) ), E0), sort(E0, Ep),
+    findall(s(P, D), ( member(P-fr-_-o(D, _), Choix), D \== [], member(S, Sf), ( memberchk(pt(P), S) ; memberchk(ptc(P), S) ) ), F0), sort(F0, Fp),
+    aretes_de(Ep, Fp, Gp),
+    findall(G, ( member(A, Ge), member(B, Gf), aretes_de(A, B, G) ), Completes),
+    include(vitale(Gp), Gp, Vitales),
+    findall(CA-CB,
+            ( member(P-Q, Vitales), forall(member(G, Completes), vitale(G, P-Q)),
+              memberchk(P-en-CA-_, Choix), memberchk(Q-fr-CB-_, Choix) ),
+            A0), sort(A0, Aretes).
+aretes_de(En, Fr, G) :-
+    findall(A-B, ( member(s(A, SA), En), member(s(B, SB), Fr), ord_intersect(SA, SB) ), G0), sort(G0, G).
+
+% --- le point fixe d'une lecture et l'union --------------------------------------------------------------------------------
+calculer_lectures :-
+    calculer_options_de_classe,
+    config_borne(B),
+    findall(N, point_valide(_, N, _, _, _, _), N0), sort(N0, Ns),
+    maplist({B}/[N]>>lectures_de_la_notation(N, B), Ns),
+    findall(N-C, ( member(N, Ns), point_valide(P, N, _, _, _, _), classe(P, C) ), NC0), sort(NC0, NC),
+    % une notation non lue ne pose aucune contrainte : les classes qu'aucune notation lue n'a gardent tout
+    forall(( member(N-C, NC), notation_non_lue(N, _), \+ ( member(M-C, NC), \+ notation_non_lue(M, _) ) ),
+           ( univers(C, U), domaine_de_lecture(tout, C, U, D), reunir(C, D) )),
+    exclude([N-_]>>notation_non_lue(N, _), NC, Lues),
+    groupes(Lues, Groupes),
+    forall(member(G, Groupes),
+           ( union_du_groupe(tout, Lues, G, Union), forall(member(C-X, Union), reunir(C, X)) )).
+% les notations qui partagent une classe (préfixe hérité) forment un groupe
+groupes(NC, Groupes) :-
+    findall(n(N)-c(C), member(N-C, NC), A), findall(X, ( member(X-_, A) ; member(_-X, A) ), S0), sort(S0, S),
+    composantes(S, A, Comps),
+    findall(Ns, ( member(Comp, Comps), findall(N, member(n(N), Comp), Ns0), sort(Ns0, Ns), Ns \== [] ), Groupes).
+
+% les valeurs possibles de chaque classe d'un groupe, selon la composition du § 6.2 : pour chaque choix des mots partagés
+% (les classes de plusieurs notations), chaque notation est lue seule ; une classe partagée garde l'intersection, sur les
+% notations, de l'union, sur leurs lectures, des valeurs possibles, jusqu'au point fixe. Ce calcul retire au plus ce que
+% retireraient les lectures jointes (leur produit n'est pas énuméré). Mode : tout (toutes les arêtes de la lecture) ou
+% cite(Paires, Clotures) (les seules arêtes et clôtures citées par une exclusion). Union : Classe-Valeurs
+union_du_groupe(Mode, NC, Ns, Union) :-
+    findall(C, ( member(N, Ns), member(N-C, NC) ), Cs0), msort(Cs0, Cs1), clumped(Cs1, Cl),
+    findall(C, ( member(C-K, Cl), K > 1 ), Partagees),
+    findall(N-Is, ( member(N, Ns), issues_du_mode(Mode, N, Is) ), NIs),
+    findall(S-Ds, ( member(S, Partagees), options_classe(S, Os), findall(D, member(o(D, _), Os), Ds0), sort(Ds0, Ds) ), SOs),
+    findall(Choix, maplist([S-Ds, S-D]>>member(D, Ds), SOs, Choix), Tous),
+    empty_assoc(U0),
+    foldl(union_sous_choix(Mode, NIs), Tous, U0, U),
+    assoc_to_list(U, Union).
+union_sous_choix(Mode, NIs0, Choix, U0, U) :-
+    maplist(compatibles(Choix), NIs0, NIs),
+    maplist([S-_, S-tout]>>true, Choix, Q0),
+    stabiliser(Mode, NIs, Q0, Q),
+    findall(C-P, ( member(_-Is, NIs), member(I, Is), possibles_de_la_lecture(Mode, Q, I, Ps), member(C-P, Ps),
+                   \+ memberchk(C-_, Q) ), Privees),
+    foldl(noter, Privees, U0, U1),
+    foldl(noter, Q, U1, U).
+compatibles(Choix, N-Is0, N-Is) :-
+    include({Choix}/[D-_]>>( \+ ( member(C-X, D), memberchk(C-Y, Choix), X \== Y ) ), Is0, Is),
+    ( Is == [] -> domain_error(notation_avec_une_lecture_par_choix_partage, N-Choix) ; true ).
+stabiliser(Mode, NIs, Q0, Q) :-
+    foldl(restreindre_par(Mode), NIs, Q0, Q1),
+    ( Q1 == Q0 -> Q = Q0 ; stabiliser(Mode, NIs, Q1, Q) ).
+% les classes partagées d'une notation gardent l'union des valeurs possibles sur ses lectures
+restreindre_par(Mode, _-Is, Q0, Q) :-
+    findall(Ps, ( member(I, Is), possibles_de_la_lecture(Mode, Q0, I, Ps) ), Pss), append(Pss, Toutes),
+    Is = [Dom-_|_],
+    maplist(restreindre(Dom, Toutes), Q0, Q).
+restreindre(Dom, Toutes, C-V0, C-V) :-
+    (   memberchk(C-_, Dom)
+    ->  findall(X, ( member(C-P, Toutes), member(X, P) ), X0), sort(X0, X), ( V0 == tout -> V = X ; ord_intersection(V0, X, V) )
+    ;   V = V0
+    ).
+noter(C-P, U0, U) :-
+    ( P == tout -> domain_error(classe_partagee_lue_par_une_notation, C) ; true ),
+    ( get_assoc(C, U0, V0) -> ord_union(V0, P, V) ; V = P ),
+    put_assoc(C, U0, V, U).
+
+issues_du_mode(tout, N, Is) :-
+    issues(N, L0), findall(D-A, member(issue(D, A, _, _), L0), L), sort(L, Is).
+issues_du_mode(cite(Paires, _), N, Is) :-
+    issues(N, L0),
+    findall(D-A, ( member(issue(D, A0, _, _), L0), include({Paires}/[X]>>memberchk(X, Paires), A0, A) ), L), sort(L, Is).
+% le domaine initial d'une classe dans une lecture : son inventaire, avec ⊥ s'il n'est pas clos. L'anglais est clos par
+% la configuration ; dans le mode « cité », seulement par une clôture citée dont le mot couvre l'inventaire
+domaine_de_lecture(Mode, C, S, D) :-
+    pt(C, _, L, _, Cat, _),
+    ( inventaire_clos(Mode, L, Cat, S) -> D = S ; ord_union(S, [bot], D) ), !.
+inventaire_clos(tout, L, Cat, S) :- S \== [], config_cloture(L, Cat, _).
+inventaire_clos(cite(_, Clotures), L, Cat, S) :-
+    S \== [], config_cloture(L, Cat, _),
+    member(exhaustif(sens(L, Cat, W)), Clotures), sens_k(L, Cat, W, T), ord_subset(S, T), !.
+% tous les concepts d'un inventaire possible de la classe
+univers(C, U) :- options_classe(C, Os), findall(D, member(o(D, _), Os), Ds), ord_union(Ds, U).
+
+% une lecture d'une notation : les valeurs possibles de ses classes, les classes partagées restreintes à Q
+possibles_de_la_lecture(Mode, Q, Dom-Aretes, Possibles) :-
+    pairs_keys(Dom, Cs),
+    composantes(Cs, Aretes, Comps),
+    maplist(point_fixe_de_lecture(Mode, Q, Dom, Aretes), Comps, Pss),
+    append(Pss, Possibles).
+point_fixe_de_lecture(Mode, Q, Dom, Aretes, Comp, Possibles) :-
+    include({Comp}/[A-_]>>ord_memberchk(A, Comp), Aretes, Cts),
+    findall(C-D-I, ( member(C, Comp), memberchk(C-I, Dom), domaine_de_lecture(Mode, C, I, D0), restreint_a(Q, C, I, D0, D) ), L),
+    findall(C-D, member(C-D-_, L), DL), list_to_assoc(DL, D0s),
+    findall(C-I, member(C-_-I, L), IL), list_to_assoc(IL, Inv),
+    fixer_lecture(Cts, Inv, D0s, D1),
+    % une composante vidée dans cette lecture n'y laisse aucune valeur
+    ( member(C2, Comp), get_assoc(C2, D1, []) -> Vide = oui ; Vide = non ),
+    maplist(valeurs_possibles(Vide, Q, D1, Inv), Comp, Possibles).
+% le domaine d'une classe partagée, restreint aux valeurs que la famille lui laisse (⊥ retiré : les concepts hors de
+% l'inventaire qu'elle garde sont écrits)
+restreint_a(Q, C, I, D0, D) :-
+    (   memberchk(C-V, Q), V \== tout
+    ->  (   memberchk(bot, D0)
+        ->  ( memberchk(bot, V) -> ord_intersection(I, V, IV), ord_union(IV, [bot], D)
+            ; ord_intersection(I, V, IV), ord_subtract(V, I, H), ord_union(IV, H, D) )
+        ;   ord_intersection(D0, V, D)
+        )
+    ;   D = D0
+    ).
+% une valeur est possible si elle reste, ou si ⊥ reste et qu'elle n'est pas dans l'inventaire de la lecture (⊥ désigne un
+% concept hors de l'inventaire)
+valeurs_possibles(Vide, Q, D1, Inv, C, C-P) :-
+    (   Vide == oui -> P = []
+    ;   get_assoc(C, D1, X),
+        ( memberchk(bot, X) -> univers(C, Univ), get_assoc(C, Inv, I), ord_subtract(Univ, I, H), ord_union(X, H, P0) ; P0 = X ),
+        ( memberchk(C-V, Q), V \== tout -> ord_intersection(P0, V, P) ; P = P0 )
+    ).
+reunir(C, X) :-
+    (   retract(union_classe(C, U0)) -> ord_union(U0, X, U) ; U = X ),
+    assertz(union_classe(C, U)).
+
+fixer_lecture(Cts, Inv, D0, D) :-
+    foldl(reviser_lecture(Inv), Cts, D0, D1),
+    ( D1 == D0 -> D = D0 ; assoc_to_list(D1, L1), assoc_to_list(D0, L0), L1 == L0 -> D = D1
+    ; fixer_lecture(Cts, Inv, D1, D) ).
+reviser_lecture(Inv, A-B, D0, D) :-
+    get_assoc(A, D0, DA), get_assoc(B, D0, DB),
+    get_assoc(A, Inv, IA), get_assoc(B, Inv, IB),
+    transferer_lecture(IA, IB, DA, DB, DA1), put_assoc(A, D0, DA1, D1),
+    transferer_lecture(IB, IA, DB, DA1, DB1), put_assoc(B, D1, DB1, D).
+% comme transferer/5, l'inventaire de chaque côté étant celui de la lecture
+transferer_lecture(IP, IQ, DP, DQ, D) :-
+    (   memberchk(bot, DQ)
+    ->  include(soutenu_lecture(IP, IQ, DQ), DP, D)
+    ;   exclude(==(bot), DP, CP), include(dans(DQ), CP, Communs),
+        ( memberchk(bot, DP) -> ord_subtract(DQ, IP, Neufs) ; Neufs = [] ),
+        ord_union(Communs, Neufs, D)
+    ).
+dans(L, X) :- memberchk(X, L).
+soutenu_lecture(IP, IQ, DQ, S) :- member(T, DQ), ok_lecture(IP, IQ, S, T), !.
+ok_lecture(IP, IQ, S, T) :-
+    (   S == bot, T == bot -> true
+    ;   S == bot -> \+ ord_memberchk(T, IP)
+    ;   T == bot -> \+ ord_memberchk(S, IQ)
+    ;   S == T
     ).
 
 % --- le classement « X : Y » (P_cls, § 4.3 et § 4.6) : il n'exclut plus rien ; il sert à contrôler les prémisses citées et
@@ -1154,39 +1531,9 @@ contraintes_declarees :-
 
 ajouter_contrainte(G, Vs, C) :- ( contrainte(G, Vs, C) -> true ; assertz(contrainte(G, Vs, C)) ).
 
-% --- le point fixe (§ 3.6 ; D4) : par composante, révision jusqu'à stabilité --------------------------------------------
-% la sémantique : une identité admet (s, s), (s, bot) si s hors de l'inventaire de l'autre, (bot, bot)
+% --- les domaines et les composantes des contraintes déclarées ---------------------------------------------------------------
 
-ok_id(P, Q, S, T) :-
-    (   S == bot, T == bot -> true
-    ;   S == bot -> inventaire(P, I), \+ ord_memberchk(T, I)
-    ;   T == bot -> inventaire(Q, I), \+ ord_memberchk(S, I)
-    ;   S == T
-    ).
-
-reviser(id(A, B), D0, D) :-
-    get_assoc(A, D0, DA), get_assoc(B, D0, DB),
-    transferer(A, B, DA, DB, DA1),
-    put_assoc(A, D0, DA1, D1),
-    transferer(B, A, DB, DA1, DB1),
-    put_assoc(B, D1, DB1, D).
-% le domaine de P sous l'identité avec Q (§ 4.2) : consistance d'arc ; si Q n'a plus de bot (théorème T2), le bot de P n'a
-% plus d'instance que les concepts de Q hors de l'inventaire de P, qui sont alors écrits
-transferer(P, Q, DP, DQ, D) :-
-    (   memberchk(bot, DQ)
-    ->  include(soutenu_par(P, Q, DQ), DP, D)
-    ;   exclude(==(bot), DP, CP), include(dans(DQ), CP, Communs),
-        (   memberchk(bot, DP) -> inventaire(P, VP), ord_subtract(DQ, VP, Neufs) ; Neufs = [] ),
-        ord_union(Communs, Neufs, D)
-    ).
-soutenu_par(P, Q, DQ, S) :- member(T, DQ), ok_id(P, Q, S, T), !.
-dans(L, X) :- memberchk(X, L).
-
-fixer(Cs, D0, D) :-
-    foldl(reviser, Cs, D0, D1),
-    ( D1 == D0 -> D = D0 ; assoc_to_list(D1, L1), assoc_to_list(D0, L0), L1 == L0 -> D = D1 ; fixer(Cs, D1, D) ).
-
-% le domaine initial d'une classe (le même mot pour tous ses points)
+% le domaine d'une classe que les lectures n'atteignent pas
 domaine_classe(C, D) :- domaine_recalcule(C, D, _).
 
 composantes_contraintes(Classes, Contraintes, Comps) :-
@@ -1200,23 +1547,19 @@ index_contraintes(Cs, Idx) :-
     findall(V-id(V, W), member(id(V, W), Cs), Ps0), msort(Ps0, Ps1), group_pairs_by_key(Ps1, G),
     list_to_assoc(G, Idx).
 
-% Dstar : assoc classe -> domaine après point fixe de sa composante ; composante vidée si un domaine l'est (§ 4.6)
+% Dstar : assoc classe -> union de ses domaines restants sur les lectures (§ 4.8). Les composantes des contraintes déclarées
+% ne servent qu'à relire les contradictions et les contraintes « ac »
 point_fixe_global(Dstar-Infos) :-
     findall(C, ( rep(_, C) ), Cl0), sort(Cl0, Classes),
+    findall(C-D, ( member(C, Classes), union_de_la_classe(C, D) ), CDs), list_to_assoc(CDs, Dstar),
     findall(C, contrainte(_, _, C), Cts0), sort(Cts0, Cts),
     composantes_contraintes(Classes, Cts, Comps),
-    empty_assoc(E),
-    foldl(point_fixe_composante, Comps, E-[], Dstar-Infos).
-
-point_fixe_composante(comp(Vars, Cts), D0-I0, D-[info(Vars, Cts, Vide)|I0]) :-
-    maplist(paire_domaine, Vars, Ps),
-    list_to_assoc(Ps, Di),
-    fixer(Cts, Di, Df),
-    ( ( member(V, Vars), get_assoc(V, Df, []) ) -> Vide = oui ; Vide = non ),
-    foldl(reporter_domaine(Vide, Df), Vars, D0, D).
-paire_domaine(V, V-Dom) :- domaine_classe(V, Dom).
-reporter_domaine(oui, _, V, A0, A) :- put_assoc(V, A0, [], A).
-reporter_domaine(non, Df, V, A0, A) :- get_assoc(V, Df, X), put_assoc(V, A0, X, A).
+    maplist(info_de_composante(Dstar), Comps, Infos).
+union_de_la_classe(C, D) :- union_classe(C, D), !.
+% une classe que les lectures n'atteignent pas (points non conformes) : son domaine initial
+union_de_la_classe(C, D) :- domaine_classe(C, D), !.
+info_de_composante(Dstar, comp(Vars, Cts), info(Vars, Cts, Vide)) :-
+    ( member(V, Vars), get_assoc(V, Dstar, []) -> Vide = oui ; Vide = non ).
 
 composante_de(Infos, Classe, info(Vars, Cts, Vide)) :- member(info(Vars, Cts, Vide), Infos), memberchk(Classe, Vars), !.
 
@@ -1229,6 +1572,7 @@ raison_de_refus(P, _, _, _, _, point_inconnu(P)) :- \+ pt(P, _, _, _, _, _), !.
 raison_de_refus(P, V, _, _, _, valeur_hors_domaine_initial) :- \+ ( di(P, Vs, _), memberchk(V, Vs) ), !.
 raison_de_refus(P, V, _, _, _, valeur_dans_le_domaine_restant) :- dm(P, R, _), memberchk(V, R), !.
 raison_de_refus(P, _, _, _, _, point_non_conforme(D)) :- anomalie_point(P, D), !.
+raison_de_refus(P, _, _, _, _, notation_non_lue(N, K)) :- pt(P, N, _, _, _, _), notation_non_lue(N, K), !.
 raison_de_refus(_, bot, C, _, _, bot_exclu_par_compatibilite) :- compatibilite_seule(C), !.
 % § 4.7 : les sortes n'excluent rien
 raison_de_refus(_, _, C, Pr, _, exclusion_par_les_sortes) :- par_les_sortes(C, Pr), !.
@@ -1240,27 +1584,38 @@ raison_de_refus(P, _, C, _, Dstar, D) :- contrainte_inapplicable(C, P, Dstar, D)
 raison_de_refus(P, V, _, _, Dstar-_, valeur_avec_support(V)) :-
     classe(P, CP), \+ ( get_assoc(CP, Dstar, D), \+ memberchk(V, D) ), !.
 % § 4.7 : les liens dont dépend chaque arête citée
-raison_de_refus(_, _, _, Pr, _, liens_non_cites(M)) :- liens_manquants(Pr, M), M \== [], !.
+raison_de_refus(P, V, _, Pr, _, liens_non_cites(M)) :- liens_manquants(P, V, Pr, M), M \== [], !.
 raison_de_refus(P, V, C, Pr, _, premisses_insuffisantes(C)) :- \+ exclue_par_les_citees(P, V, Pr), !.
 
+compatibilite_seule(lectures(Cs)) :- !, forall(member(C, Cs), compatibilite_seule(C)).
 compatibilite_seule(cls(_)).
 compatibilite_seule(cat).
 compatibilite_seule(ac(_, S)) :- \+ memberchk(sans_temoin, S), \+ memberchk(trad(_), S).
 
+par_les_sortes(lectures(Cs), Pr) :- member(C, Cs), par_les_sortes(C, Pr), !.
 par_les_sortes(cls(_), _) :- !.
 par_les_sortes(ac(_, S), _) :- member(cls(_), S), !.
 par_les_sortes(_, Pr) :- member(paire_disjointe(_, _), Pr), !.
 
-% chaque appariement cité cite les liens sens(L, Mot, Synset) des deux côtés, pour tous les synsets communs
-liens_manquants(Pr, Manquants) :-
+% chaque appariement cité cite les liens sens(L, Mot, Synset) des deux côtés, pour les synsets communs de chaque lecture où
+% l'arête est posée (§ 6.2 : les prémisses sont l'union de celles des lectures). Seule exception : une lecture où le point
+% exclu est clos et où la valeur n'est pas dans son inventaire ne dépend pas de l'arête. Le mot écrit dans le terme
+% manquant est celui du point
+liens_manquants(P, V, Pr, Manquants) :-
+    classe(P, CP), pt(P, _, L0, _, Cat, _),
     findall(sens(L, W, S),
-            ( member(appariement(_, A, B), Pr), pt(A, _, en, _, _, WA), pt(B, _, fr, _, _, WB),
-              inventaire(A, SA), inventaire(B, SB), ord_intersection(SA, SB, Com), member(S, Com),
-              member(L-W, [en-WA, fr-WB]), \+ memberchk(sens(L, W, S), Pr) ),
+            ( member(appariement(N, A, B), Pr), classe(A, CA), classe(B, CB), pt(A, _, en, _, _, WA), pt(B, _, fr, _, _, WB),
+              issues(N, Is), member(issue(Dom, Ar, _, _), Is), memberchk(CA-CB, Ar),
+              \+ ( memberchk(CP-IP, Dom), inventaire_clos(tout, L0, Cat, IP), V \== bot, \+ ord_memberchk(V, IP) ),
+              memberchk(CA-IA, Dom), memberchk(CB-IB, Dom), ord_intersection(IA, IB, Com), member(S, Com),
+              member(L-W, [en-WA, fr-WB]), \+ memberchk(sens(L, _, S), Pr) ),
             M0),
     sort(M0, Manquants).
 
 % la contrainte nommée par l'exclusion doit correspondre à une contrainte déclarée légitime qui porte sur la classe
+contrainte_inapplicable(lectures(Cs), P, Dstar, D) :- !,
+    ( Cs \= [_, _|_] -> D = lectures_mal_formees ; member(C, Cs), contrainte_inapplicable(C, P, Dstar, D) ).
+contrainte_inapplicable(cat, _, _, _) :- !, fail.
 contrainte_inapplicable(trad(Q), P, _, D) :- !,
     classe(P, CP), classe(Q, CQ),
     \+ ( contrainte(id, _, id(CP, CQ)) ; contrainte(id, _, id(CQ, CP)) ),
@@ -1279,42 +1634,37 @@ contrainte_inapplicable(C, _, _, contrainte_de_forme_inconnue(C)).
 support_fonde(sans_temoin, _, _, oui).
 support_fonde(trad(Q), _, Cts, _) :- classe(Q, CQ), ( memberchk(id(CQ, _), Cts) ; memberchk(id(_, CQ), Cts) ), !.
 
-% --- la suffisance : les seules prémisses citées doivent retirer la valeur (le certificat du § 5.3) -----------------------
+% --- la suffisance : les seules prémisses citées doivent retirer la valeur, dans chaque lecture (§§ 5.3 et 4.8) ------------
 
 exclue_par_les_citees(P, V, Pr) :-
-    sort(Pr, Cle),
-    (   memo_restreint(Cle, W) -> true ; monde_restreint(Cle, W), assertz(memo_restreint(Cle, W)) ),
-    W = w(Rep, D),
-    classe_r(Rep, P, CP),
-    ( get_assoc(CP, D, X) -> \+ memberchk(V, X) ; domaine_restreint(Cle, CP, X), \+ memberchk(V, X) ).
-
-classe_r(Rep, P, C) :- ( get_assoc(P, Rep, C0) -> C = C0 ; C = P ).
-
-monde_restreint(Pr, w(Rep, D)) :-
-    % identifications : seuls les préfixes hérités cités
-    findall(N, member(prefixe_herite(N, _), Pr), Ns0), sort(Ns0, Ns),
-    findall(A-B, ( meme(A, B, prefixe_herite(Par)), pt(A, N, _, _, _, _), memberchk(N, Ns),
-                   memberchk(prefixe_herite(N, Par), Pr) ), Aretes),
-    findall(X, ( member(X-_, Aretes) ; member(_-X, Aretes) ), S0), sort(S0, Sommets),
-    composantes(Sommets, Aretes, Cps),
-    findall(M-R, ( member([R|Ms], Cps), member(M, [R|Ms]) ), Ps0), sort(Ps0, Ps), list_to_assoc(Ps, Rep),
-    % contraintes citées : les seuls appariements
-    findall(id(CA, CB), ( member(appariement(_, A, B), Pr), classe_r(Rep, A, CA), classe_r(Rep, B, CB) ), Cts0),
-    sort(Cts0, Cts),
-    findall(C, ( member(id(X1, X2), Cts), member(C, [X1, X2]) ), Va0), sort(Va0, Vars),
-    maplist(paire_restreinte(Pr), Vars, DPs), list_to_assoc(DPs, D0),
-    fixer(Cts, D0, D1),
-    % une composante vidée : toute la composante (§ 4.6)
-    composantes_contraintes(Vars, Cts, Comps),
-    foldl(vider_composante(D1), Comps, D1, D).
-paire_restreinte(Pr, C, C-Dom) :- domaine_restreint(Pr, C, Dom).
-vider_composante(D1, comp(Vs, _), A0, A) :-
-    (   member(V0, Vs), get_assoc(V0, D1, []) -> foldl(vider_variable, Vs, A0, A) ; A = A0 ).
-vider_variable(V, A0, A) :- put_assoc(V, A0, [], A).
-
-domaine_restreint(Pr, C, D) :-
-    pt(C, _, L, _, Cat, W), sens_k(L, Cat, W, S),
-    ( memberchk(exhaustif(sens(L, Cat, W)), Pr) -> D = S ; ord_union(S, [bot], D) ), !.
+    classe(P, C), union_restreinte(Pr, C, Union),
+    \+ memberchk(V, Union),
+    identifications_citees(P, C, Pr).
+% les valeurs possibles de la classe quand les seules arêtes et clôtures citées valent
+union_restreinte(Pr, C, Union) :-
+    findall(CA-CB, ( member(appariement(_, A, B), Pr), classe(A, CA), classe(B, CB) ), Ps0), sort(Ps0, Paires),
+    findall(exhaustif(X), member(exhaustif(X), Pr), Cl0), sort(Cl0, Clotures),
+    findall(N, ( member(appariement(N, _, _), Pr) ; point_valide(Q, N, _, _, _, _), classe(Q, C) ), Ns0), sort(Ns0, Ns1),
+    exclude([N]>>notation_non_lue(N, _), Ns1, Ns),
+    Cle = cle(C, Paires, Clotures, Ns),
+    (   memo_restreint(Cle, U0) -> Union = U0
+    ;   findall(N-X, ( member(N, Ns), point_valide(Q, N, _, _, _, _), classe(Q, X) ), NC0), sort(NC0, NC),
+        union_du_groupe(cite(Paires, Clotures), NC, Ns, UC),
+        ( memberchk(C-Union, UC) -> true ; Union = [] ),
+        assertz(memo_restreint(Cle, Union))
+    ).
+% un point identifié à un autre n'a que ce que les préfixes hérités cités lui donnent : la notation d'une arête citée doit
+% être la sienne, ou être reliée à la sienne par les préfixes cités
+identifications_citees(P, C, Pr) :-
+    findall(A-B, ( meme(A, B, prefixe_herite(Par)), pt(A, N, _, _, _, _), memberchk(prefixe_herite(N, Par), Pr) ), Ar),
+    findall(Q, ( member(appariement(_, A, B), Pr), ( Q = A ; Q = B ), classe(Q, C) ), Bouts0), sort(Bouts0, Bouts),
+    (   Bouts == [] -> true
+    ;   composantes_de(P, Bouts, Ar)
+    ).
+composantes_de(P, Bouts, Aretes) :-
+    findall(X, ( member(X-_, Aretes) ; member(_-X, Aretes) ), S0), sort([P|S0], S1), ord_union(S1, Bouts, Sommets),
+    composantes(Sommets, Aretes, Comps),
+    member(Comp, Comps), memberchk(P, Comp), member(B, Bouts), memberchk(B, Comp), !.
 
 % =====================================================================================================================
 % Les invariants (§ 7.1)
@@ -1339,8 +1689,10 @@ controler_inv_delta2 :-
 controler_restants(Dstar-_) :-
     forall(( pt(P, _, _, _, _, _), dm(P, R, _), di(P, I, _), classe(P, C), get_assoc(C, Dstar, D) ),
            ( msort(R, RS), msort(I, IS),
-             ord_subtract(D, RS, Manquantes), ord_subtract(Manquantes, IS, Transferees),
-             ( Transferees == [] -> true ; violer(valeur_transferee_absente_du_restant(P, Transferees)) ),
+             ord_subtract(D, RS, Manquantes), ord_subtract(Manquantes, IS, Transferees0),
+             ( memberchk(bot, RS), options_classe(C, _) -> univers(C, Univ), ord_intersection(Transferees0, Univ, Transferees)
+             ; Transferees = Transferees0 ),
+             ( Transferees == [] -> true ; violer(valeur_d_une_lecture_absente_du_restant(P, Transferees)) ),
              ord_subtract(RS, IS, Extra), ord_subtract(Extra, D, SansSupport),
              ( SansSupport == [] -> true ; violer(restant_hors_initial_sans_support(P, SansSupport)) ) )).
 
@@ -1371,8 +1723,16 @@ controler_temoins :-
            ;   violer(inv_delta3_sans_temoin(P))
            )),
     forall(( rep(P, C), get_assoc(P, AA, V1), get_assoc(C, AA, V2), V1 \== V2 ), violer(temoin_non_identifie(P, C))),
-    forall(contrainte(id, _, id(A, B)),
-           ( get_assoc(A, AA, S), get_assoc(B, AA, T), \+ ok_id(A, B, S, T) -> violer(temoin_faux(id(A, B), S, T)) ; true )).
+    % § 4.8 : l'affectation est celle d'une lecture : pour chaque notation, une lecture dont elle satisfait les arêtes
+    forall(issues(N, Is), controler_temoin_de_notation(N, Is, AA)).
+controler_temoin_de_notation(_, Is, AA) :-
+    member(issue(Dom, Ar, _, _), Is), \+ arete_violee(Dom, Ar, AA, _, _, _), !.
+controler_temoin_de_notation(_, Is, AA) :-
+    forall(( once(( member(issue(Dom, Ar, _, _), Is), arete_violee(Dom, Ar, AA, A, S, T) )), A = X-Y ),
+           violer(temoin_faux(id(X, Y), S, T))).
+arete_violee(Dom, Ar, AA, A-B, S, T) :-
+    member(A-B, Ar), get_assoc(A, AA, S), get_assoc(B, AA, T),
+    memberchk(A-IA, Dom), memberchk(B-IB, Dom), \+ ok_lecture(IA, IB, S, T).
 
 % § 5.4 : un domaine vide a une contradiction de sa composante ; la contradiction est refaite
 controler_contradictions(Dstar-Infos) :-
@@ -1392,28 +1752,14 @@ controler_contradiction(R, Cs, Pr, Infos) :-
     (   \+ composante_de(Infos, CR, _) -> violer(contradiction_sur_un_point_inconnu(R))
     ;   composante_de(Infos, CR, info(Vars, Cts, Vide)),
         (   Vide == oui -> true
-        ;   sans_solution(Vars, Cts) -> true
         ;   violer(contradiction_non_confirmee(R, composante_satisfiable))
         ),
         forall(( member(P, Pr), premisse_ok(P, D), D \== ok ), violer(premisse_de_contradiction(R, D))),
         forall(( member(C, Cs), \+ support_fonde(C, Vars, Cts, oui) ), violer(contrainte_de_contradiction(R, C))),
-        ( sort(Pr, Cle), monde_restreint(Cle, w(Rep, DR)), classe_r(Rep, R, RC), get_assoc(RC, DR, []) -> true
-        ; violer(contradiction_premisses_insuffisantes(R)) ),
+        ( union_restreinte(Pr, CR, []) -> true ; violer(contradiction_premisses_insuffisantes(R)) ),
         forall(( member(V, Vars), rep(P, V), dm(P, X, E), ( X \== [] ; E \== vide ) ),
                violer(contradiction_point_non_vide(P)))
     ).
-
-% recherche complète d'une affectation, seulement pour confirmer une contradiction que le filtrage ne voit pas
-sans_solution(Vars, Cts) :-
-    maplist(paire_domaine, Vars, Ps), list_to_assoc(Ps, D0),
-    \+ solution(Vars, Cts, D0).
-solution([], _, _).
-solution([V|Vs], Cts, D0) :-
-    get_assoc(V, D0, Dom), member(X, Dom),
-    put_assoc(V, D0, [X], D1),
-    fixer(Cts, D1, D2),
-    \+ ( member(W, [V|Vs]), get_assoc(W, D2, []) ),
-    solution(Vs, Cts, D2).
 
 % --- constats : ce que le contrôle ne garantit pas, et ce qui est resté sans exclusion ------------------------------------------
 constats_globaux(Dstar-_) :-
@@ -1421,6 +1767,8 @@ constats_globaux(Dstar-_) :-
     ( N1 > 0 -> constater(domaines_plus_larges_que_le_point_fixe(N1)) ; true ),
     suspensions_derivees_non_consignees,
     suspensions_par_referent_non_consignees,
+    findall(N-K, notation_non_lue(N, K), NLs), length(NLs, NNL),
+    ( NNL > 0 -> constater(notations_au_dela_de_la_borne(NNL)) ; true ),
     aggregate_all(count, ( pt(P, _, _, _, _, _), \+ rep(P, _) ), N2), ( N2 > 0 -> violer(points_hors_classe(N2)) ; true ),
     constater(analyses_des_libelles_et_des_parentheses_non_verifiees).
 sous_exclusion(R, I, D) :- msort(R, RS), msort(I, IS), ord_intersection(RS, IS, RI), ord_subtract(RI, D, X), X \== [].
@@ -1468,7 +1816,7 @@ tous_liens_attestes(Pr) :-
 certaine(Pr) :- prem(Pr, F), F \= hypothese(_, _, _).
 
 ecrire_rapport(S, rapport(Verdicts, Violations, Constats, Comptes)) :-
-    format(S, "Vérification du typage (docs/ETAPE2_SENS_LIBELLES.md, §§ 4.7 et 6.3)~n~n== Comptes~n", []),
+    format(S, "Vérification du typage (docs/ETAPE2_SENS_LIBELLES.md, §§ 4.8 et 6.3)~n~n== Comptes~n", []),
     forall(member(K-V, Comptes), format(S, "  ~w : ~w~n", [K, V])),
     format(S, "~n== Refus par raison (foncteur), puis par contrainte~n", []),
     findall(F-G, ( member(verdict(_, _, C, refusee(R)), Verdicts), functor(R, F, _), genre(C, G) ), FGs),
@@ -1486,6 +1834,7 @@ resumer(S, L) :-
     msort(L, M), clumped(M, Cs),
     ( Cs == [] -> format(S, "  aucun~n", []) ; forall(member((F-G)-N, Cs), format(S, "  ~w ~w : ~d~n", [F, G, N])) ).
 
+genre(lectures(_), lectures).
 genre(cat, cat).
 genre(trad(_), trad).
 genre(cls(_), cls).

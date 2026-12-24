@@ -7,6 +7,8 @@
 %   2Q : un pluriel français ; 2R : un composé qui a un sens ; 2S : un lemme fautif que seul le mot retenu corrige ; 2T : un
 %   lemme fautif que seule la forme rattrape).
 %   2U (un mot retenu qui n'est ni la forme ni le lemme), 2V (un composé non contigu) : la contre-vérification ; 2W : la casse.
+%   2X, 2Y, 2Z, 2ZB (§ 4.8) : un retrait qui ne tient pas dans toutes les lectures (casse, mot retenu, découpage).
+%   2ZA, 2ZC (variante sans entrée), 2ZD (composé verbal), 2ZE (forme de base d'un pluriel à trait d'union).
 :- module(iconclass, [libelle/3, enfant/3]).
 :- encoding(utf8).
 libelle('2', en, nature).
@@ -65,6 +67,22 @@ libelle('2V', en, 'tiara and brow and band').
 libelle('2V', fr, 'front').
 libelle('2W', en, 'cross').
 libelle('2W', fr, 'croix').
+libelle('2X', en, 'brush and badger').
+libelle('2X', fr, 'blaireau et habitant').
+libelle('2Y(ACER)', en, 'trees: acer').
+libelle('2Y(ACER)', fr, 'arbres : érable').
+libelle('2Z', en, 'glasses').
+libelle('2Z', fr, 'verre').
+libelle('2ZA', en, 'tiaras').
+libelle('2ZA', fr, 'front').
+libelle('2ZC', en, 'diadems').
+libelle('2ZC', fr, 'front').
+libelle('2ZD', en, 'strike a blow').
+libelle('2ZD', fr, 'coup').
+libelle('2ZE', en, 'tiara and head-bands').
+libelle('2ZE', fr, 'front').
+libelle('2ZB', en, 'tiara and head band').
+libelle('2ZB', fr, 'front').
 enfant('2', '2A', 0).
 enfant('2A', '2A(...)', 0).
 enfant('2A(...)', '2A(VIPER)', 0).
@@ -94,3 +112,11 @@ enfant('2', '2T', 17).
 enfant('2', '2U', 18).
 enfant('2', '2V', 19).
 enfant('2', '2W', 20).
+enfant('2', '2X', 21).
+enfant('2', '2Y(ACER)', 22).
+enfant('2', '2Z', 23).
+enfant('2', '2ZB', 24).
+enfant('2', '2ZA', 25).
+enfant('2', '2ZC', 26).
+enfant('2', '2ZD', 27).
+enfant('2', '2ZE', 28).

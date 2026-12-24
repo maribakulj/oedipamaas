@@ -92,7 +92,7 @@ test(la_ressource_valide_est_acceptee, [nondet]) :-
 
 test(chaque_mutant_est_refuse, [nondet]) :-
     valide(Faits), mutants(Ms),
-    length(Ms, N), assertion(N == 52),
+    length(Ms, N), assertion(N == 59),
     forall(member(mutant(Nom, Ops, Attendus), Ms),
            ( foldl([Op, F0, F]>>appliquer(F0, Op, F), Ops, Faits, Mutes),
              verifier(Mutes, R),
@@ -166,29 +166,60 @@ test(inv_s1_refuse_une_paire_qui_partage_un_concept, [nondet]) :-
 test(ressource_illisible_refusee, throws(error(domain_error(en_tete_de_typage_libelles, _), _))) :-
     dossier(D), atom_concat(D, '/mutants.pl', F), lire_ressource(F, _).
 
-% § 4.7, arbitrage après la revue : un composé qui a un sens couvre ses jetons. « finger ring » / « bague » : avec « ring »
-% comme sommet séparé, aucune arête ne serait vitale ; la ressource correcte est acceptée sans réserve
-test(compose_qui_a_un_sens_couvre_ses_jetons, [nondet]) :-
-    valide(Faits0),
-    U = p('2R', en, [p_1_1, p_1_2]), V = p('2R', fr, p_1_1),
-    Clos = hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []),
-    Pr = [exhaustif(sens(en, n, 'finger ring')), appariement('2R', U, V), sens(en, 'finger ring', 100000531),
-          sens(fr, bague, 100000531)],
-    append(Faits0,
-           [ point(U, '2R', en, [p_1_1, p_1_2], n, 'finger ring'), point(V, '2R', fr, p_1_1, n, bague),
-             domaine_initial(U, [100000531], clos(Clos)), domaine_initial(V, [100000531, bot], ouvert),
-             domaine(U, [100000531], fixe), domaine(V, [100000531], fixe),
-             appariement('2R', U, V, vitale([U-V])),
-             premisse(appariement('2R', U, V), hypothese(connaissance_non_attestee, adaptateur(p_trad), [])),
-             premisse(exhaustif(sens(en, n, 'finger ring')), Clos),
-             premisse(sens(en, 'finger ring', 100000531), attestee(prov(wordnet30, synset))),
-             premisse(sens(fr, bague, 100000531), hypothese(lien_non_atteste, prov(wolf, omw_1_4), [])),
-             exclusion(V, bot, trad(U), Pr),
-             temoin(comp(U), [U-100000531, V-100000531]) ], Faits),
+% § 4.8, « Variante sans entrée » : des retraits que la variante vide empêchait. Un pluriel sans sens (« tiaras », lemme
+% « tiara »), et un mot qui n'a de sens qu'à majuscule (« acer », genre « Acer » : la variante à casse exacte ne compte pas)
+accepte(Ajouts, Exclues) :-
+    valide(Faits0), append(Faits0, Ajouts, Faits),
     verifier(Faits, rapport(Verdicts, Violations, _, _)),
     assertion(Violations == []),
-    assertion(memberchk(verdict(V, bot, _, acceptee), Verdicts)),
+    forall(member(P-V, Exclues), assertion(memberchk(verdict(P, V, _, acceptee), Verdicts))),
     assertion(forall(member(verdict(_, _, _, R), Verdicts), R == acceptee)).
+
+test(pluriel_sans_sens_ne_bloque_plus, [nondet]) :-
+    F = p('2ZA', fr, p_1_1),
+    accepte(
+       [point(p('2ZA',en,p_1_1), '2ZA', en, p_1_1, n, tiara),
+        point(p('2ZA',fr,p_1_1), '2ZA', fr, p_1_1, n, front),
+        domaine_initial(p('2ZA',en,p_1_1), [100000511, 100000512], clos(hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        domaine_initial(p('2ZA',fr,p_1_1), [100000512, 100000513, bot], ouvert),
+        domaine(p('2ZA',en,p_1_1), [100000511, 100000512], inchange),
+        domaine(p('2ZA',fr,p_1_1), [100000511, 100000512], ouvert),
+        appariement('2ZA', p('2ZA',en,p_1_1), p('2ZA',fr,p_1_1), vitale([p('2ZA',en,p_1_1)-p('2ZA',fr,p_1_1)])),
+        premisse(appariement('2ZA', p('2ZA',en,p_1_1), p('2ZA',fr,p_1_1)), hypothese(connaissance_non_attestee, adaptateur(p_trad), [])),
+        premisse(exhaustif(sens(en, n, tiara)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), [])),
+        premisse(sens(en, tiara, 100000512), attestee(prov(wordnet30, synset))),
+        premisse(sens(fr, front, 100000512), hypothese(lien_non_atteste, prov(wolf, omw_1_4), [])),
+        exclusion(p('2ZA',fr,p_1_1), 100000513, trad(p('2ZA',en,p_1_1)), [exhaustif(sens(en, n, tiara)), appariement('2ZA', p('2ZA',en,p_1_1), p('2ZA',fr,p_1_1)), sens(en, tiara, 100000512), sens(fr, front, 100000512)]),
+        exclusion(p('2ZA',fr,p_1_1), bot, trad(p('2ZA',en,p_1_1)), [exhaustif(sens(en, n, tiara)), appariement('2ZA', p('2ZA',en,p_1_1), p('2ZA',fr,p_1_1)), sens(en, tiara, 100000512), sens(fr, front, 100000512)]),
+        temoin(comp(p('2ZA',en,p_1_1)), [p('2ZA',en,p_1_1)-100000512, p('2ZA',fr,p_1_1)-100000512])],
+       [F-100000513, F-bot]).
+
+test(variante_a_casse_exacte_sans_sens_ne_compte_pas, [nondet]) :-
+    F = p('2Y(ACER)', fr, cle('ACER')),
+    accepte(
+       [point(p('2Y(ACER)',en,p_1_1), '2Y(ACER)', en, p_1_1, n, tree),
+        point(p('2Y(ACER)',en,cle('ACER')), '2Y(ACER)', en, cle('ACER'), n, acer),
+        point(p('2Y(ACER)',fr,p_1_1), '2Y(ACER)', fr, p_1_1, n, arbre),
+        point(p('2Y(ACER)',fr,cle('ACER')), '2Y(ACER)', fr, cle('ACER'), n, 'érable'),
+        domaine_initial(p('2Y(ACER)',en,p_1_1), [100000606], clos(hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        domaine_initial(p('2Y(ACER)',en,cle('ACER')), [100000604], clos(hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        domaine_initial(p('2Y(ACER)',fr,p_1_1), [100000606, bot], ouvert),
+        domaine_initial(p('2Y(ACER)',fr,cle('ACER')), [100000604, 100000605, bot], ouvert),
+        domaine(p('2Y(ACER)',en,p_1_1), [100000606], fixe),
+        domaine(p('2Y(ACER)',en,cle('ACER')), [100000604], fixe),
+        domaine(p('2Y(ACER)',fr,p_1_1), [100000606, bot], inchange),
+        domaine(p('2Y(ACER)',fr,cle('ACER')), [100000604], fixe),
+        appariement('2Y(ACER)', p('2Y(ACER)',en,cle('ACER')), p('2Y(ACER)',fr,cle('ACER')), vitale([p('2Y(ACER)',en,cle('ACER'))-p('2Y(ACER)',fr,cle('ACER')), p('2Y(ACER)',en,p_1_1)-p('2Y(ACER)',fr,p_1_1)])),
+        premisse(appariement('2Y(ACER)', p('2Y(ACER)',en,cle('ACER')), p('2Y(ACER)',fr,cle('ACER'))), hypothese(connaissance_non_attestee, adaptateur(p_trad), [])),
+        premisse(exhaustif(sens(en, n, acer)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), [])),
+        premisse(sens(en, acer, 100000604), attestee(prov(wordnet30, synset))),
+        premisse(sens(fr, 'érable', 100000604), hypothese(lien_non_atteste, prov(wolf, omw_1_4), [])),
+        exclusion(p('2Y(ACER)',fr,cle('ACER')), 100000605, trad(p('2Y(ACER)',en,cle('ACER'))), [exhaustif(sens(en, n, acer)), appariement('2Y(ACER)', p('2Y(ACER)',en,cle('ACER')), p('2Y(ACER)',fr,cle('ACER'))), sens(en, acer, 100000604), sens(fr, 'érable', 100000604)]),
+        exclusion(p('2Y(ACER)',fr,cle('ACER')), bot, trad(p('2Y(ACER)',en,cle('ACER'))), [exhaustif(sens(en, n, acer)), appariement('2Y(ACER)', p('2Y(ACER)',en,cle('ACER')), p('2Y(ACER)',fr,cle('ACER'))), sens(en, acer, 100000604), sens(fr, 'érable', 100000604)]),
+        temoin(comp(p('2Y(ACER)',en,cle('ACER'))), [p('2Y(ACER)',en,cle('ACER'))-100000604, p('2Y(ACER)',fr,cle('ACER'))-100000604]),
+        temoin(comp(p('2Y(ACER)',en,p_1_1)), [p('2Y(ACER)',en,p_1_1)-100000606]),
+        temoin(comp(p('2Y(ACER)',fr,p_1_1)), [p('2Y(ACER)',fr,p_1_1)-100000606])],
+       [F-100000605, F-bot]).
 
 % § 4.7, le mot retenu : la morphologie de WordNet réécrite par le vérificateur. La liste d'exceptions l'emporte ; sinon la
 % première règle de détachement qui donne un mot de WordNet de la catégorie
