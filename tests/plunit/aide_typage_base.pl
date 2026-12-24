@@ -13,7 +13,26 @@
       96  en-tête « birds or blorps » : une tête sans sens (inventaire ouvert)
       97  en-tête « figures » (animal, plante), sœurs LION (animal seul) et LAUREL (plante, artefact)
       961 comme la 97, avec LAUREL seul ; 962 comme la 97, avec ZORG (sans sens) au lieu de LION
-      98  en-tête « figures », sœurs LION (animal seul) et ROSE (plante seule) : contradiction */
+      98  en-tête « figures », sœurs LION (animal seul) et ROSE (plante seule) : contradiction si les sortes excluaient
+
+    Options d'installer_base/1, pour les cas du rectificatif § 4.7 (toutes additives, sans effet par défaut) :
+      sens_en(Synset, Mot, Lexfile, Sorte), wolf_fr(Synset, Mot), verbe(Synset, Mot, Lexfile, Rang)   des sens de plus
+      seules(Familles)                    les seules familles installées
+      famille_gen(F, MotEntete, Cles)     une famille de plus : en-tête d'un mot, clés Cle-Mot
+      francais(F)                         les libellés français de la famille F (comme ceux de la 91 : « oiseaux : grue »)
+      cle_fr(F, Cle, Mot)                 le mot français d'une clé, à la place de « grue »
+      entete_fr(F, Mot)                   le mot français de l'en-tête de la famille F, à la place de « oiseaux »
+      ancetre_fr(F, Jetons)               un libellé français de l'ancêtre de la famille F
+      libelle_enfant(N, Langue, Texte, Jetons)   le libellé de la clé N, à la place de « <en-tête> : clé » (recopie non stricte)
+      partie_sup(N, Langue, Rang, Texte, Jetons) une partie de plus (« ~ ») au libellé de la clé N
+      parentheses(N, Langue, Contenu)     une parenthèse « (Contenu) » au libellé de la clé N, marque facultatif
+      libelle_exact(N, Langue, Libelle, Parties)   le libellé de N et ses parties, à la place de ceux construits (pour un en-tête à
+                                          parties ou à parenthèses, recopié par sa clé) ; Parties = [p(Rang, Origine, Net,
+                                          Jetons, Marques)]
+      libelle_second(N, Langue, Libelle, Parties)   un AUTRE libellé de N dans la même langue (25G3(ORANGE-TREE) en a deux), en plus
+                                          du premier : un fait libelle/3 de plus et ses parties, rangées à partir de 1 comme dans
+                                          libelles_lus
+      adj(Synset, Mot)                    un sens d'adjectif de plus */
 :- module(aide_typage_base,
           [ installer_base/1,        % +Options : sans_francais, permute(Graine), renomme(Ancien-Nouveau), sans_famille(F), sans_cle(F-CLE)
             lire_config_defaut/1, config_sans_cloture/1, calculer/2, calculer/3 ]).
@@ -58,6 +77,10 @@ wolf_fr(110000010, grue).
 wolf_fr(110000099, grue).
 wolf_fr(110000020, arbre).
 
+un_sens_en(Opts, S, W, L, Sorte) :- ( sens_en(S, W, L, Sorte) ; member(sens_en(S, W, L, Sorte), Opts) ).
+un_wolf(Opts, S, W) :- ( wolf_fr(S, W) ; member(wolf_fr(S, W), Opts) ).
+un_verbe(Opts, S, W, L, Num) :- ( verbe(S, W, L, Num) ; member(verbe(S, W, L, Num), Opts) ).
+
 % ---- les libellés : forme(Notation, Langue, Jetons) ; un jeton est w(Forme, Lemme, Categorie, Relation)
 libelle_essai('9', en, [w(nature, nature, 'NOUN', root)]).
 famille(F) :- member(F, ['91','92','93','94','95','96','97','961','962','98']).
@@ -88,9 +111,14 @@ installer_base_(Opts) :-
     vider,
     abolish_all_tables,
     charger_wordnet(Opts),
-    findall(F, ( famille(F), \+ memberchk(sans_famille(F), Opts) ), Fs0),
+    findall(F, ( ( famille(F) ; member(famille_gen(F, _, _), Opts) ),
+                 \+ memberchk(sans_famille(F), Opts),
+                 ( memberchk(seules(Seules), Opts) -> memberchk(F, Seules) ; true ) ), Fs0),
     ( memberchk(permute(G), Opts) -> set_random(seed(G)), random_permutation(Fs0, Fs) ; Fs = Fs0 ),
-    findall(Fait, fait_iconclass(Fs, Opts, Fait), Faits0),
+    findall(Fait, fait_iconclass(Fs, Opts, Fait), Faits00),
+    exclude(remplace(Opts), Faits00, Faits01),
+    findall(Fait, ( fait_exact(Opts, Fait) ; fait_second(Opts, Fait) ), Exacts),
+    append(Faits01, Exacts, Faits0),
     ( memberchk(permute(_), Opts) -> random_permutation(Faits0, Faits) ; Faits = Faits0 ),
     maplist([M:T]>>assertz(M:T), Faits),
     % l'index de la morphologie, reconstruit sur ce WordNet (comme oedipamaas:charger_morphologie)
@@ -117,26 +145,40 @@ sorte_id(Ts, N, C) :- member(sorte(N, C), Ts).
 % les quinze sortes, un concept commun par paire rejetée (INV-S1 et le chargement de la table réelle l'exigent), puis les sens
 charger_wordnet(Opts) :-
     table_termes(Ts),
-    findall(wordnet:F, fait_wordnet(Ts, F), L0),
+    findall(wordnet:F, fait_wordnet(Opts, Ts, F), L0),
     ( memberchk(permute(G), Opts) -> set_random(seed(G)), random_permutation(L0, L) ; L = L0 ),
     maplist([M:T]>>assertz(M:T), L),
-    findall(ressources:wolf(S, W), wolf_fr(S, W), R0),
+    findall(ressources:wolf(S, W), un_wolf(Opts, S, W), R0),
     ( memberchk(permute(_), Opts) -> random_permutation(R0, R) ; R = R0 ),
     maplist([M:T]>>assertz(M:T), R).
 
-fait_wordnet(Ts, s(C, 1, W, n, 1, 0)) :- sorte_id(Ts, N, C), atom_concat(sorte_, N, W).
-fait_wordnet(Ts, lexfile(C, L)) :- sorte_id(Ts, N, C), ( member(lexfile_sorte(L, N), Ts) -> true ; L = 'noun.object' ).
-fait_wordnet(Ts, F) :-
+fait_wordnet(_, Ts, s(C, 1, W, n, 1, 0)) :- sorte_id(Ts, N, C), atom_concat(sorte_, N, W).
+fait_wordnet(_, Ts, lexfile(C, L)) :- sorte_id(Ts, N, C), ( member(lexfile_sorte(L, N), Ts) -> true ; L = 'noun.object' ).
+fait_wordnet(_, Ts, F) :-
     findall(A-B, member(paire_rejetee(A, B, _), Ts), Rej),
     nth1(J, Rej, A-B), X is 190000000 + J, sorte_id(Ts, A, CA), sorte_id(Ts, B, CB),
     atom_number(N, J), atom_concat(commun_, N, W),
     member(F, [s(X, 1, W, n, 1, 0), hyp(X, CA), hyp(X, CB), lexfile(X, 'noun.Tops')]).
-fait_wordnet(Ts, F) :-
-    sens_en(S, W, L, Sorte), sorte_id(Ts, Sorte, C),
-    findall(S0, ( sens_en(S0, W, _, _), S0 =< S ), Ss), length(Ss, Num),
+fait_wordnet(Opts, Ts, F) :-
+    un_sens_en(Opts, S, W, L, Sorte), sorte_id(Ts, Sorte, C),
+    findall(S0, ( un_sens_en(Opts, S0, W, _, _), S0 =< S ), Ss), length(Ss, Num),
     member(F, [s(S, 1, W, n, Num, 0), hyp(S, C), lexfile(S, L)]).
-fait_wordnet(_, F) :-
-    verbe(S, W, L, Num), member(F, [s(S, 1, W, v, Num, 0), lexfile(S, L)]).
+fait_wordnet(Opts, _, F) :-
+    member(adj(S, W), Opts), member(F, [s(S, 1, W, a, 1, 0), lexfile(S, 'adj.all')]).
+fait_wordnet(Opts, _, F) :-
+    un_verbe(Opts, S, W, L, Num), member(F, [s(S, 1, W, v, Num, 0), lexfile(S, L)]).
+
+remplace(Opts, iconclass:libelle(N, L, _)) :- memberchk(libelle_exact(N, L, _, _), Opts).
+remplace(Opts, libelles_lus:partie(N, L, _, _, _, _, _)) :- memberchk(libelle_exact(N, L, _, _), Opts).
+fait_exact(Opts, iconclass:libelle(N, L, T)) :- member(libelle_exact(N, L, T, _), Opts).
+fait_exact(Opts, libelles_lus:partie(N, L, R, O, Net, Ms, Ph)) :-
+    member(libelle_exact(N, L, _, Parties), Opts), member(p(R, O, Net, Jetons, Ms), Parties),
+    partie_de(N, L, Net, Jetons, libelles_lus:partie(_, _, _, _, _, _, Ph)).
+
+fait_second(Opts, iconclass:libelle(N, L, T)) :- member(libelle_second(N, L, T, _), Opts).
+fait_second(Opts, libelles_lus:partie(N, L, R, O, Net, Ms, Ph)) :-
+    member(libelle_second(N, L, _, Parties), Opts), member(p(R, O, Net, Jetons, Ms), Parties),
+    partie_de(N, L, Net, Jetons, libelles_lus:partie(_, _, _, _, _, _, Ph)).
 
 % les faits d'une famille ; renomme(Ancien-Nouveau) remplace le préfixe des notations de la famille
 notation(Opts, F, Suffixe, N) :-
@@ -158,9 +200,12 @@ fait_iconclass(Fs, Opts, Fait) :-
 
 fait_famille(F, Opts, Fait) :-
     notation(Opts, F, '', Anc), notation(Opts, F, 'A', P), notation(Opts, F, 'A(...)', G),
-    ancetre_en(F, TA), texte(TA, LA), entete_en(F, TE, Tetes), texte(TE, LE),
+    ancetre_en(F, TA), texte(TA, LA),
+    ( memberchk(famille_gen(F, ME, Cles), Opts)
+    ->  TE = [w(ME, ME, 'NOUN', root)], Tetes = [[ME]]
+    ;   entete_en(F, TE, Tetes), cles(F, Cles) ),
+    texte(TE, LE),
     format(atom(LG), "~w (with NAME)", [LE]),
-    cles(F, Cles),
     (   member(Fait, [ iconclass:n(Anc), iconclass:enfant('9', Anc, 0), iconclass:libelle(Anc, en, LA), libelles_lus:type(Anc, scene),
                        iconclass:n(P), iconclass:enfant(Anc, P, 0), iconclass:libelle(P, en, LE), libelles_lus:type(P, classe),
                        iconclass:n(G), iconclass:enfant(P, G, 0), iconclass:libelle(G, en, LG), libelles_lus:type(G, classe) ])
@@ -170,26 +215,59 @@ fait_famille(F, Opts, Fait) :-
         Fait = libelles_lus:partie(G, en, 1, propre, LE, [gabarit], Ph)
     ;   definition_de(P, en, Tetes, Fait)
     ;   nth1(Rang, Cles, Cle-Mot), \+ memberchk(sans_cle(F-Cle), Opts), suffixe_cle_de(Cle, Suf), notation(Opts, F, Suf, N),
-        atomic_list_concat([LE, ': ', Mot], LN),
-        append(TE, [w(':', ':', 'PUNCT', punct), w(Mot, Mot, 'NOUN', appos)], TN),
+        atomic_list_concat([LE, ': ', Mot], LN0),
+        append(TE, [w(':', ':', 'PUNCT', punct), w(Mot, Mot, 'NOUN', appos)], TN0),
+        libelle_de_cle(Opts, N, en, LN0, TN0, LN, Net, TN, Marques),
         (   member(Fait, [ iconclass:n(N), iconclass:enfant(G, N, Rang), iconclass:libelle(N, en, LN), libelles_lus:type(N, classe) ])
-        ;   partie_de(N, en, LN, TN, Fait)
+        ;   partie_propre(N, en, Net, TN, Marques, Fait)
+        ;   parties_sup(Opts, N, en, Fait)
         ;   definition_de(N, en, [[Mot]], Fait) )
-    ;   \+ memberchk(sans_francais, Opts), francais(F, Opts, Fait) ).
+    ;   \+ memberchk(sans_francais, Opts), francais(F, Opts, Fait)
+    ;   \+ memberchk(sans_francais, Opts), memberchk(ancetre_fr(F, TAF), Opts), texte(TAF, LAF),
+        ( Fait = iconclass:libelle(Anc, fr, LAF) ; partie_de(Anc, fr, LAF, TAF, Fait) ) ).
+
+% le libellé d'une clé : remplacé (libelle_enfant), augmenté de parties (« ~ ») ou d'une parenthèse ; LN : le libellé entier,
+% Net : la partie propre sans parenthèse
+libelle_de_cle(Opts, N, L, LN0, TN0, LN, Net, TN, Marques) :-
+    ( memberchk(libelle_enfant(N, L, Net, TN), Opts) -> true ; Net = LN0, TN = TN0 ),
+    ( memberchk(parentheses(N, L, Contenu), Opts)
+    ->  format(atom(Avec), "~w (~w)", [Net, Contenu]), atom_string(Contenu, CS), Marques = [facultatif(CS)]
+    ;   Avec = Net, Marques = [] ),
+    findall(T, member(partie_sup(N, L, _, T, _), Opts), Sups),
+    atomic_list_concat([Avec|Sups], ' ~ ', LN).
+
+partie_propre(N, L, Net, Jetons, Marques, libelles_lus:partie(N, L, 1, propre, Net, Marques, Ph)) :-
+    partie_de(N, L, Net, Jetons, libelles_lus:partie(_, _, _, _, _, _, Ph)).
+
+parties_sup(Opts, N, L, libelles_lus:partie(N, L, R, gabarit, T, [], Ph)) :-
+    member(partie_sup(N, L, R, T, Jetons), Opts),
+    partie_de(N, L, T, Jetons, libelles_lus:partie(_, _, _, _, _, _, Ph)).
 
 suffixe_cle_de(Cle, Suf) :- atomic_list_concat(['A(', Cle, ')'], Suf).
 
+entete_fr_de(Opts, F, TE, Tetes) :-
+    ( memberchk(entete_fr(F, M), Opts) -> TE = [w(M, M, 'NOUN', root)], Tetes = [[M]]
+    ; entete_fr(F, TE, Tetes) -> true
+    ; memberchk(francais(F), Opts), entete_fr('91', TE, Tetes) ).
+
+cle_fr_de(Opts, F, Cle, Mot) :-
+    ( memberchk(cle_fr(F, Cle, Mot), Opts) -> true
+    ; cle_fr(F, Cle, Mot) -> true
+    ; memberchk(francais(F), Opts), cle_fr('91', Cle, Mot) ).
+
 francais(F, Opts, Fait) :-
-    entete_fr(F, TE, Tetes), texte(TE, LE),
+    entete_fr_de(Opts, F, TE, Tetes), texte(TE, LE),
     notation(Opts, F, 'A', P),
     (   member(Fait, [ iconclass:libelle(P, fr, LE) ])
     ;   partie_de(P, fr, LE, TE, Fait)
     ;   definition_de(P, fr, Tetes, Fait)
-    ;   cle_fr(F, Cle, Mot), suffixe_cle_de(Cle, Suf), notation(Opts, F, Suf, N),
-        atomic_list_concat([LE, ' : ', Mot], LN),
-        append(TE, [w(':', ':', 'PUNCT', punct), w(Mot, Mot, 'NOUN', appos)], TN),
+    ;   cle_fr_de(Opts, F, Cle, Mot), suffixe_cle_de(Cle, Suf), notation(Opts, F, Suf, N),
+        atomic_list_concat([LE, ' : ', Mot], LN0),
+        append(TE, [w(':', ':', 'PUNCT', punct), w(Mot, Mot, 'NOUN', appos)], TN0),
+        libelle_de_cle(Opts, N, fr, LN0, TN0, LN, Net, TN, Marques),
         (   Fait = iconclass:libelle(N, fr, LN)
-        ;   partie_de(N, fr, LN, TN, Fait)
+        ;   partie_propre(N, fr, Net, TN, Marques, Fait)
+        ;   parties_sup(Opts, N, fr, Fait)
         ;   definition_de(N, fr, [[Mot]], Fait) ) ).
 
 definition_de(N, L, Tetes, definitions_index:definition(N, L, def(classe, [un_de(Alt)], [], [], []))) :-

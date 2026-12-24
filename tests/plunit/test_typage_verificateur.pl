@@ -83,7 +83,7 @@ test(la_ressource_valide_est_acceptee, [nondet]) :-
     assertion(Refus == []), assertion(Violations == []),
     % les comptes du monde d'essai : 8 + 6 + 4 + 8 exclusions, aucune oubliée ; un seul lien français attesté
     memberchk(exclusions-N, Comptes), assertion(N == 26),
-    memberchk(points-Np, Comptes), assertion(Np == 33),
+    memberchk(points-Np, Comptes), assertion(Np == 47),
     memberchk(liens_en_attestes-LA, Comptes), assertion(LA == 5),
     memberchk(liens_fr_attestes-LF, Comptes), assertion(LF == 1),
     memberchk(liens_fr_hypotheses-LH, Comptes), assertion(LH == 3),
@@ -92,7 +92,7 @@ test(la_ressource_valide_est_acceptee, [nondet]) :-
 
 test(chaque_mutant_est_refuse, [nondet]) :-
     valide(Faits), mutants(Ms),
-    length(Ms, N), assertion(N == 32),
+    length(Ms, N), assertion(N == 39),
     forall(member(mutant(Nom, Ops, Attendus), Ms),
            ( foldl([Op, F0, F]>>appliquer(F0, Op, F), Ops, Faits, Mutes),
              verifier(Mutes, R),
@@ -109,6 +109,46 @@ test(sans_fichier_d_attestation_aucun_lien_francais_n_est_atteste, [nondet]) :-
     assertion(( member(verdict(_, _, _, refusee(lien_presente_comme_atteste(_))), Verdicts) )),
     assertion(memberchk(premisse_enregistree_non_fondee(lien_presente_comme_atteste(sens(fr, serpent, 100000101))),
                         Violations)).
+
+% § 4.7 : « fichier d'attestation vide (aucune assertion) : lu par le calcul et par le vérificateur ; tous les liens restent en
+% hypothèse » : le même rapport que sans fichier (le lien présenté comme attesté par la ressource est refusé)
+test(attestation_vide_comme_sans_fichier,
+     [nondet, forall(member(Nom-Contenu, [zero_octet-"", version_seule-"version(accord_0_1).\n"]))]) :-
+    monde(M), valide(Faits), options(O0), exclude([attestation(_)]>>true, O0, Sans),
+    tmp_file(attestation_vide, F),
+    setup_call_cleanup(open(F, write, S, [encoding(utf8)]), write(S, Contenu), close(S)),
+    verifier_ressource(M, Faits, [attestation(F)|Sans], rapport(Verdicts, Violations, _, _)),
+    verifier_ressource(M, Faits, Sans, rapport(Verdicts0, Violations0, _, _)),
+    assertion(Nom-Verdicts =@= Nom-Verdicts0), assertion(Nom-Violations =@= Nom-Violations0),
+    assertion(memberchk(premisse_enregistree_non_fondee(lien_presente_comme_atteste(sens(fr, serpent, 100000101))),
+                        Violations)).
+
+% § 4.7 : un fichier sans assertion est lu ; une ressource dont tous les liens sont en hypothèse est acceptée sans réserve
+test(attestation_sans_assertion_lue_et_liens_en_hypothese,
+     [nondet, forall(member(Contenu, ["", "version(accord_0_1).\n",
+                                      "version(accord_0_1).\ndivergence(l, s, []).\n"]))]) :-
+    monde(M), valide(Faits0), options(O0), exclude([attestation(_)]>>true, O0, Sans),
+    appliquer(Faits0, fondement(sens(fr, serpent, 100000101), hypothese(lien_non_atteste, prov(wolf, omw_1_4), [])), Faits),
+    tmp_file(attestation_vide, F),
+    setup_call_cleanup(
+        setup_call_cleanup(open(F, write, S, [encoding(utf8)]), write(S, Contenu), close(S)),
+        verifier_ressource(M, Faits, [attestation(F)|Sans], rapport(Verdicts, Violations, _, Comptes)),
+        delete_file(F)),
+    assertion(Violations == []),
+    assertion(forall(member(verdict(_, _, _, R), Verdicts), R == acceptee)),
+    memberchk(liens_fr_attestes-LF, Comptes), assertion(LF == 0),
+    memberchk(liens_fr_hypotheses-LH, Comptes), assertion(LH == 4).
+
+% un lien validé sans règle d'accord déclarée reste une erreur
+test(lien_valide_sans_version_refuse, [error(existence_error(terme_d_attestation, version))]) :-
+    monde(M), valide(Faits), options(O0), exclude([attestation(_)]>>true, O0, Sans),
+    tmp_file(attestation_sans_version, F),
+    setup_call_cleanup(
+        setup_call_cleanup(open(F, write, S, [encoding(utf8)]),
+                           format(S, "assertion(fr, serpent, 'wn30:00000101-n', validee_independamment, p, []).~n", []),
+                           close(S)),
+        verifier_ressource(M, Faits, [attestation(F)|Sans], _),
+        delete_file(F)).
 
 test(parenthese_non_analysee_refusee, [nondet]) :-
     avec_monde_modifie('typage_parentheses.pl', sans_ligne("parenthese('2G'"),

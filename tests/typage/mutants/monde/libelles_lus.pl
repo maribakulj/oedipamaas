@@ -58,6 +58,34 @@ partie('2H(ASP)', en, 2, gabarit, reptiles, [],
        [phrase([mot(1,reptiles,reptile,'NOUN',[],0,root,0,8)])]).
 partie('2H(ASP)', fr, 1, propre, 'serpents : aspic', [],
        [phrase([mot(1,serpents,serpent,'NOUN',[],0,root,0,8),mot(2,':',':','PUNCT',[],3,punct,9,10),mot(3,aspic,aspic,'NOUN',[],1,appos,11,16)])]).
+partie('2I', en, 1, propre, 'crown and head', [],
+       [phrase([mot(1,crown,crown,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,head,head,'NOUN',[],1,conj,10,14)])]).
+partie('2I', fr, 1, propre, 'tête', [qualificatif("couronne")],
+       [phrase([mot(1,'tête','tête','NOUN',[],0,root,0,4)])]).
+partie('2K(HORN ASP)', en, 1, propre, 'snakes: horn asp', [],
+       [phrase([mot(1,snakes,snake,'NOUN',[],0,root,0,6),mot(2,':',':','PUNCT',[],4,punct,6,7),mot(3,horn,horn,'NOUN',[],4,compound,8,12),mot(4,asp,asp,'NOUN',[],1,appos,13,16)])]).
+partie('2K(HORN ASP)', fr, 1, propre, 'serpents : aspic', [],
+       [phrase([mot(1,serpents,serpent,'NOUN',[],0,root,0,8),mot(2,':',':','PUNCT',[],3,punct,9,10),mot(3,aspic,aspic,'NOUN',[],1,appos,11,16)])]).
+partie('2L', en, 1, propre, dandelion, [],
+       [phrase([mot(1,dandelion,dandelion,'NOUN',[],0,root,0,9)])]).
+partie('2L', fr, 1, propre, pissenlit, [],
+       [phrase([mot(1,pissenlit,pissenlit,'NOUN',[],0,root,0,9)])]).
+partie('2L', fr, 1, propre, pissenlit, [],
+       [phrase([mot(1,pissenlit,pissenlit,'NOUN',[],0,root,0,9)])]).
+partie('2L', fr, 2, gabarit, 'AA', [],
+       [phrase([mot(1,'AA','AA','NOUN',[],0,root,0,2)])]).
+partie('2L', fr, 3, gabarit, 'dent-de-lion', [],
+       [phrase([mot(1,'dent-de-lion','dent-de-lion','NOUN',[],0,root,0,12)])]).
+partie('2M(VIPER)', en, 1, propre, 'birds: viper', [],
+       [phrase([mot(1,birds,bird,'NOUN',[],0,root,0,5),mot(2,':',':','PUNCT',[],3,punct,5,6),mot(3,viper,viper,'NOUN',[],1,appos,7,12)])]).
+partie('2M(VIPER)', fr, 1, propre, 'serpents : vipère', [],
+       [phrase([mot(1,serpents,serpent,'NOUN',[],0,root,0,8),mot(2,':',':','PUNCT',[],3,punct,9,10),mot(3,'vipère','vipère','NOUN',[],1,appos,11,17)])]).
+partie('2M(VIPER)', fr, 1, propre, 'serpents : aspic', [],
+       [phrase([mot(1,serpents,serpent,'NOUN',[],0,root,0,8),mot(2,':',':','PUNCT',[],3,punct,9,10),mot(3,aspic,aspic,'NOUN',[],1,appos,11,16)])]).
+partie('2N', en, 1, propre, dandelion, [],
+       [phrase([mot(1,dandelion,dandelion,'NOUN',[],0,root,0,9)])]).
+partie('2N', fr, 1, propre, pissenlit, [qualificatif("12")],
+       [phrase([mot(1,pissenlit,pissenlit,'NOUN',[],0,root,0,9)])]).
 type('2', concept).
 type('2A', classe).
 type('2A(VIPER)', classe).
@@ -72,3 +100,8 @@ type('2F', concept).
 type('2G', concept).
 type('2H', classe).
 type('2H(ASP)', classe).
+type('2I', concept).
+type('2K(HORN ASP)', classe).
+type('2L', concept).
+type('2M(VIPER)', classe).
+type('2N', concept).

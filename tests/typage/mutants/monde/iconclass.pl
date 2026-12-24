@@ -1,7 +1,9 @@
 %   Monde d'essai : quelques notations inventées. 2A et 2C1 : des sœurs « snakes: … » (2C1 sous un ancêtre dont le libellé
 %   porte un verbe de changement d'état, en anglais dans une parenthèse) ; 2D : deux mots anglais, un seul mot français ;
 %   2E : une composante contradictoire ; 2F et 2G : une arête qui n'est vitale que sans la deuxième partie ou sans la
-%   parenthèse ; 2H : une recopie qui n'est pas stricte.
+%   parenthèse ; 2H : une recopie qui n'est pas stricte. 2I : une arête vitale dans le graphe complet mais pas dans celui
+%   des points ; 2K : une clé sans sens dans K ; 2L : un second libellé qui ajoute un mot ; 2M : deux libellés dont les
+%   clés diffèrent ; 2N : un numéral.
 :- module(iconclass, [libelle/3, enfant/3]).
 :- encoding(utf8).
 libelle('2', en, nature).
@@ -32,6 +34,18 @@ libelle('2H', en, snakes).
 libelle('2H', fr, serpents).
 libelle('2H(ASP)', en, 'snakes: asp ~ reptiles').
 libelle('2H(ASP)', fr, 'serpents : aspic').
+libelle('2I', en, 'crown and head').
+libelle('2I', fr, 'tête (couronne)').
+libelle('2K(HORN ASP)', en, 'snakes: horn asp').
+libelle('2K(HORN ASP)', fr, 'serpents : aspic').
+libelle('2L', en, dandelion).
+libelle('2L', fr, pissenlit).
+libelle('2L', fr, 'pissenlit - AA - dent-de-lion').
+libelle('2M(VIPER)', en, 'birds: viper').
+libelle('2M(VIPER)', fr, 'serpents : vipère').
+libelle('2M(VIPER)', fr, 'serpents : aspic').
+libelle('2N', en, dandelion).
+libelle('2N', fr, 'pissenlit (12)').
 enfant('2', '2A', 0).
 enfant('2A', '2A(...)', 0).
 enfant('2A(...)', '2A(VIPER)', 0).
@@ -48,3 +62,8 @@ enfant('2', '2G', 6).
 enfant('2', '2H', 7).
 enfant('2H', '2H(...)', 0).
 enfant('2H(...)', '2H(ASP)', 0).
+enfant('2', '2I', 8).
+enfant('2', '2K(HORN ASP)', 9).
+enfant('2', '2L', 10).
+enfant('2', '2M(VIPER)', 11).
+enfant('2', '2N', 12).

@@ -12,6 +12,13 @@
     jamais deux points d'une même notation dans une même langue (INV-Δ7) ; une suspension vaut aussi pour le point
     identifié par C-trad dans l'autre langue.
 
+    Arbitrages de la deuxième série et suivants (§ 4.7) : un mot plein qu'aucun atome n'emploie (mot d'une clé sans sens
+    dans K, NUM, mot d'un second libellé) est un sommet du graphe d'appariement, pas un point, et ne porte ni n'entraîne
+    d'exclusion ; une arête est vitale dans le graphe des seuls points ET dans le graphe complet de chaque libellé ; des
+    libellés d'une langue dont les clés diffèrent ne donnent aucun point de clé pour cette langue ; un fichier
+    d'attestation sans assertion, même vide, est lu. Le « mot d'un second libellé » est lu sans dépendre de l'ordre des
+    libellés : un mot qui n'est pas à la même place, sous la même forme, dans chaque libellé de la langue n'est pas un point.
+
     verifier_base(+Base, +Options, -Rapport)
         Options : config(F) (défaut : oedipamaas/typage/config_defaut.pl), table(F) (défaut :
           oedipamaas/k/sortes_wordnet30.pl), attestation(F) (le provenance_lexicale.pl de outils/k/attester_accord.pl ; sans
@@ -205,19 +212,19 @@ lire_attestation(Attest) :-
     (   Attest == aucune -> true
     ;   must_be(atom, Attest),
         ( exists_file(Attest) -> true ; existence_error(file, Attest) ),
-        setup_call_cleanup(open(Attest, read, S, [encoding(utf8)]), lire_att(S, 0, N), close(S)),
-        ( N > 0 -> true ; domain_error(attestation_non_vide, Attest) ),
-        ( regle_attestation(_) -> true ; existence_error(terme_d_attestation, version) ),
+        setup_call_cleanup(open(Attest, read, S, [encoding(utf8)]), lire_att(S), close(S)),
+        % un fichier sans assertion, même vide, est lu (§ 4.7) ; la règle d'accord n'est exigée que si un lien est validé
+        ( attestee_par(_, _), \+ regle_attestation(_) -> existence_error(terme_d_attestation, version) ; true ),
         sha256_fichier(Attest, H), assertz(sha_attestation(H))
     ).
-lire_att(S, N0, N) :-
+lire_att(S) :-
     read_term(S, T, [syntax_errors(error)]),
-    (   T == end_of_file -> N = N0
-    ;   ground(T), T = version(V), \+ regle_attestation(_) -> assertz(regle_attestation(V)), lire_att(S, N0, N)
+    (   T == end_of_file -> true
+    ;   ground(T), T = version(V), \+ regle_attestation(_) -> assertz(regle_attestation(V)), lire_att(S)
     ;   ground(T), T = assertion(L, Cle, C, Statut, _, Temoins), is_list(Temoins)
     ->  ( Statut == validee_independamment -> assertz(attestee_par(L-Cle-C, Temoins)) ; true ),
-        N1 is N0 + 1, lire_att(S, N1, N)
-    ;   ground(T), ( T = divergence(_, _, _) ; T = relations_k(_, _, _, _) ) -> lire_att(S, N0, N)
+        lire_att(S)
+    ;   ground(T), ( T = divergence(_, _, _) ; T = relations_k(_, _, _, _) ) -> lire_att(S)
     ;   domain_error(terme_d_attestation, T)
     ).
 
@@ -391,6 +398,26 @@ phrases(N, L, R, K, Phs) :- par(N, L, R, K, _, Phs).
 texte_de(N, L, R, 0, T) :- libelles_lus:partie(N, L, R, _, T, _, _), !.
 texte_de(N, L, R, K, T) :- K > 0, par(N, L, R, K, T0, _), !, atom_string(T, T0).
 
+% les libellés d'une langue, chacun avec ses parties : l'analyse les enregistre à la suite, chacun à partir de la partie 1
+variantes(N, L, Vs) :-
+    findall(p(R, Ms, Phs), libelles_lus:partie(N, L, R, _, _, Ms, Phs), Ps),
+    decouper(Ps, Vs).
+decouper([], []).
+decouper([P|Ps], [[P|Q]|Vs]) :- suite_du_libelle(Ps, Q, Reste), decouper(Reste, Vs).
+suite_du_libelle([P|Ps], [P|Q], Reste) :- P = p(R, _, _), R \== 1, !, suite_du_libelle(Ps, Q, Reste).
+suite_du_libelle(Reste, [], Reste).
+
+% les phrases d'un libellé : le texte d'une partie (K = 0) ou de sa K-ième marque
+phrases_de_variante(N, L, Variante, R, K, Phs) :-
+    member(p(R, Ms, Phs0), Variante),
+    (   K = 0, Phs = Phs0
+    ;   nth1(K, Ms, M), compound(M), arg(1, M, Tx), string(Tx), par(N, L, R, K, Tx, Phs)
+    ).
+mot_de_variante(N, L, Variante, t(R, K, S, I), F, Lm, Pos) :-
+    phrases_de_variante(N, L, Variante, R, K, Phs),
+    nth1(S, Phs, phrase(Ms)),
+    member(mot(I, F, Lm, Pos, _, _, _, _, _), Ms).
+
 % l'ancre : p_S_I (partie 1), rR_S_I (partie R >= 2), mR_K_S_I (K-ième marque de la partie R)
 ancre_occ(A, t(R, K, S, I)) :-
     atom(A), atomic_list_concat([Pre|Nums], '_', A), maplist(entier, Nums, Is),
@@ -419,7 +446,12 @@ controler_parentheses :-
            ( marque_de(N, L, R, K, Tx) -> true ; violer(parenthese_sans_marque(N, L, R, K)) )),
     findall(N-L-R-K, par(N, L, R, K, _, _), Cles), msort(Cles, C1),
     forall(( append(_, [C, C|_], C1) ), violer(parenthese_en_double(C))),
+    forall(member(N-L, NLs), controler_variantes(N, L)),
     forall(member(N-L, NLs), controler_textes(N, L)).
+% autant de libellés reconstruits dans l'analyse que de libellés dans Iconclass
+controler_variantes(N, L) :-
+    variantes(N, L, Vs), length(Vs, A), aggregate_all(count, iconclass:libelle(N, L, _), B),
+    ( A == B -> true ; violer(libelles_et_analyses_differents(N, L, A, B)) ).
 marque_de(N, L, R, K, Tx) :-
     libelles_lus:partie(N, L, R, _, _, Ms, _), nth1(K, Ms, M), compound(M), functor(M, F, 1), marque_analysee(F),
     arg(1, M, Tx), !.
@@ -434,17 +466,16 @@ controler_marques(N, L) :-
            )).
 notation_avec_points(N, L) :- pt(_, N, L, _, _, _), !.
 
-% les lettres de chaque texte sont couvertes par des tokens ; chaque mot du libellé est dans une partie ou une parenthèse
+% les lettres de chaque texte sont couvertes par des tokens ; chaque mot de chaque libellé est dans une partie ou une parenthèse
 controler_textes(N, L) :-
-    forall(( phrases_de(N, L, R, K, Phs), texte_de(N, L, R, K, T), \+ texte_couvert(T, Phs) ),
+    forall(( libelles_lus:partie(N, L, R, _, T, _, Phs), \+ texte_couvert(T, Phs) ),
+           violer(texte_non_couvert_par_l_analyse(N, L, R, 0))),
+    forall(( par(N, L, R, K, Tx, Phs), atom_string(T, Tx), \+ texte_couvert(T, Phs) ),
            violer(texte_non_couvert_par_l_analyse(N, L, R, K))),
-    (   iconclass:libelle(N, L, Lib)
-    ->  mots_de(Lib, Ws),
-        findall(W, ( ( libelles_lus:partie(N, L, _, _, T, _, _) ; par(N, L, _, _, T, _) ), mots_de(T, Xs), member(W, Xs) ), Vs0),
-        sort(Vs0, Vs), ord_subtract(Ws, Vs, Manq),
-        ( Manq == [] -> true ; violer(mots_du_libelle_hors_du_graphe(N, L, Manq)) )
-    ;   true
-    ).
+    findall(W, ( ( libelles_lus:partie(N, L, _, _, T, _, _) ; par(N, L, _, _, T, _) ), mots_de(T, Xs), member(W, Xs) ), Vs0),
+    sort(Vs0, Vs),
+    forall(( iconclass:libelle(N, L, Lib), mots_de(Lib, Ws), ord_subtract(Ws, Vs, Manq), Manq \== [] ),
+           violer(mots_du_libelle_hors_du_graphe(N, L, Manq))).
 phrases_de(N, L, R, K, Phs) :-
     ( libelles_lus:partie(N, L, R, _, _, _, Phs), K = 0 ; par(N, L, R, K, _, Phs) ).
 texte_couvert(T, Phs) :-
@@ -467,9 +498,10 @@ controler_points :-
 
 defaut_de_point(_, L, _, _, _, langue_inconnue(L)) :- \+ memberchk(L, [en, fr]), !.
 defaut_de_point(N, L, _, _, _, libelle_absent) :- \+ iconclass:libelle(N, L, _), !.
-defaut_de_point(N, L, cle(K), C, W, cle_non_conforme) :- !,
-    C == n,
-    \+ ( cle_de_la_notation(N, K), mot_de_cle(N, L, K, W) ).
+defaut_de_point(N, L, cle(K), C, W, D) :- !,
+    (   \+ ( C == n, cle_de_la_notation(N, K), mot_de_cle(N, L, K, W) ) -> D = cle_non_conforme
+    ;   cles_divergentes(N, L) -> D = cles_divergentes
+    ).
 defaut_de_point(N, L, A, _, _, ancre_sans_token) :-
     anc_liste(A, As), \+ maplist(token_de(N, L), As, _), !.
 defaut_de_point(N, L, A, C, _, categorie_non_conforme) :-
@@ -478,7 +510,47 @@ defaut_de_point(N, L, A, C, _, categorie_non_conforme) :-
     \+ ( notation_de_l_occurrence(N, L, A, M), maplist(token_de(M, L), As, Ts),
           member(t(_, _, Pos, _, _, _), Ts), cat_pos(C, Pos) ), !.
 defaut_de_point(N, L, A, _, W, mot_non_conforme) :-
-    anc_liste(A, As), maplist(token_de(N, L), As, Ts), \+ mot_conforme(Ts, W).
+    anc_liste(A, As), maplist(token_de(N, L), As, Ts), \+ mot_conforme(Ts, W), !.
+% § 4.7 : les mots qu'aucun atome n'emploie ne sont pas des points
+defaut_de_point(N, L, A, _, _, mot_d_un_second_libelle) :-
+    anc_liste(A, As), member(X, As), absent_d_un_libelle(N, L, X), !.
+defaut_de_point(N, L, A, _, _, D) :-
+    anc_liste(A, As), member(X, As), ancre_occ(X, O), mot_de_cle_de_gabarit(N, L, O),
+    (   cles_divergentes(N, L) -> D = mot_d_une_cle_divergente
+    ;   cle_sans_sens(N, L) -> D = mot_d_une_cle_sans_sens
+    ), !.
+
+absent_d_un_libelle(N, L, X) :-
+    token_de(N, L, X, t(F, _, _, _, _, Occ)),
+    variantes(N, L, Vs), member(V, Vs), \+ mot_de_variante(N, L, V, Occ, F, _, _).
+
+% la clé d'un libellé : ce qui suit les deux-points dans chacun de ses segments (séparés par « - »), ou le nom de « (with X) »
+cles_du_libelle(T, Ks) :-
+    atomic_list_concat(Segments, ' - ', T),
+    findall(Y, ( member(Seg, Segments), sub_atom(Seg, _, _, _, ':'), partie_y(Seg, Y) ), Ys),
+    (   Ys \== [] -> Ks = Ys
+    ;   ( sub_atom(T, _, _, _, ' (with ') ; sub_atom(T, _, _, _, ' (avec ') ), partie_y(T, Y1) -> Ks = [Y1]
+    ;   Ks = []
+    ).
+cles_divergentes(N, L) :-
+    cle_de_la_notation(N, _),
+    findall(Ks, ( iconclass:libelle(N, L, T), cles_du_libelle(T, Ks) ), Kss0),
+    sort(Kss0, [_, _|_]).
+
+% un mot placé après les deux-points d'une notation dont la clé anglaise est celle du gabarit
+mot_de_cle_de_gabarit(N, L, t(R, 0, S, I)) :-
+    cle_de_la_notation(N, K), normaliser(K, NK),
+    once(( iconclass:libelle(N, en, T), cles_du_libelle(T, Ys), member(Y, Ys), normaliser(Y, NK) )),
+    libelles_lus:partie(N, L, R, _, _, _, Phs), nth1(S, Phs, phrase(Ms)),
+    member(mot(J, ':', _, _, _, _, _, _, _), Ms), I > J.
+cle_sans_sens(N, L) :-
+    (   pt(_, N, L, cle(_), C, W) -> sens_k(L, C, W, [])
+    ;   forall(( iconclass:libelle(N, L, T), cles_du_libelle(T, Ys), member(Y, Ys) ),
+               ( downcase_atom(Y, W1), sens_k(L, n, W1, []) ))
+    ).
+
+% un point que rien ne refuse : seul lui compte comme point dans le graphe d'appariement
+point_valide(P, N, L, A, C, W) :- pt(P, N, L, A, C, W), \+ anomalie_point(P, _).
 
 anc_liste(A, As) :- ( is_list(A) -> As = A ; As = [A] ).
 notation_de_l_occurrence(N, _, _, N).
@@ -517,6 +589,8 @@ rogner(A, B) :- atom_string(A, S0), split_string(S0, "", " .", [S]), atom_string
 meme_valide(P1, P2, Par, Raison) :-
     (   \+ pt(P1, _, _, _, _, _) -> Raison = point_inconnu(P1)
     ;   \+ pt(P2, _, _, _, _, _) -> Raison = point_inconnu(P2)
+    ;   anomalie_point(P1, _) -> Raison = point_non_conforme(P1)
+    ;   anomalie_point(P2, _) -> Raison = point_non_conforme(P2)
     ;   pt(P1, N1, L, A, C, W), pt(P2, N2, L2, A2, C2, W2),
         (   \+ (L == L2, A == A2, C == C2, W == W2) -> Raison = points_differents
         ;   N2 \== Par -> Raison = parent_different
@@ -704,22 +778,28 @@ prefixe_tag(1, n). prefixe_tag(2, v). prefixe_tag(3, a). prefixe_tag(4, r).
 cle_attestation(W, K) :- unicode_nfc(W, N1), unicode_map(N1, K, [casefold, compose, stable]).
 
 % --- l'appariement : le graphe A_N de tous les mots pleins (§§ 4.2 et 4.7) et l'arête vitale ----------------------------
-% sommets : les occurrences des points, et chaque mot plein d'une partie ou d'une parenthèse qu'aucun point ne couvre ;
-% arête entre un sommet anglais et un sommet français qui ont un sens commun dans K (le synset porte sa catégorie). Une clé
-% (cle(K)) est une seule occurrence (D1) : elle couvre ses mots ; la variante « clé non lexicalisée décomposée » n'est
-% qu'un constat. L'arête (u, v) est vitale si la retirer fait baisser la taille du couplage maximum.
+% deux graphes : celui des seuls points, et, pour chaque couple de libellés (un anglais, un français), le graphe complet, où
+% chaque mot plein d'une partie ou d'une parenthèse qu'aucun point ne couvre est aussi un sommet. Arête entre un sommet
+% anglais et un sommet français qui ont un sens commun dans K (le synset porte sa catégorie). Une clé (cle(K)) qui a un sens
+% est une seule occurrence (D1) : elle couvre ses mots ; sans sens dans K, elle ne couvre rien (§ 4.7). L'arête (u, v) est
+% vitale si la retirer fait baisser la taille du couplage maximum ; elle doit l'être dans tous ces graphes.
 
 defaut_appariement(N, A, B, Declarees, R) :-
     (   \+ pt(A, N, en, _, _, _) -> R = appariement_hors_notation(A)
     ;   \+ pt(B, N, fr, _, _, _) -> R = appariement_hors_notation(B)
+    ;   ( anomalie_point(A, _) ; anomalie_point(B, _) ) -> R = arete_sur_un_point_non_conforme(N, A, B)
     ;   \+ arete_points(A, B) -> R = arete_sans_sens_commun(N, A, B)
-    ;   graphe(complet, N, G), include(entre_points, G, GP), msort(Declarees, D1), D1 \== GP -> R = graphe_different(N)
+    ;   graphe(points, N, GP), msort(Declarees, D1), D1 \== GP -> R = graphe_different(N)
     ;   graphe(points, N, GP2), \+ vitale(GP2, A-B) -> R = arete_non_vitale(N, A, B)
-    ;   graphe(complet, N, G2), \+ vitale(G2, A-B) -> R = arete_non_vitale_avec_tous_les_mots(N, A, B)
+    ;   non_vitale_dans_un_libelle(N, A-B) -> R = arete_non_vitale_avec_tous_les_mots(N, A, B)
     ;   fail
     ).
-entre_points(p(_, _, _)-p(_, _, _)).
 arete_points(A, B) :- inventaire(A, SA), inventaire(B, SB), ord_intersect(SA, SB).
+
+non_vitale_dans_un_libelle(N, Arete) :-
+    variantes(N, en, Ve), variantes(N, fr, Vf),
+    nth1(I, Ve, _), nth1(J, Vf, _),
+    graphe(complet(I-J), N, G), \+ vitale(G, Arete), !.
 
 graphe(Mode, N, G) :-
     (   memo_graphe(Mode, N, G0) -> G = G0
@@ -728,36 +808,36 @@ graphe(Mode, N, G) :-
         assertz(memo_graphe(Mode, N, G))
     ).
 
-sommet(_, N, L, s(P, S)) :- pt(P, N, L, _, _, _), inventaire(P, S), S \== [].
-sommet(Mode, N, L, s(tok(L, Occ), S)) :-
-    Mode \== points,
-    couverture(Mode, N, L, Couverts),
-    findall(Occ0-(Lm-Pos-F), occurrence(N, L, Occ0, F, Lm, Pos, _, _), Os0), sort(Os0, Os),
-    member(Occ-(Lm-Pos-F), Os),
-    contenu(Pos, Cats), mot_plein(F, Lm), \+ ord_memberchk(Occ, Couverts),
+sommet(_, N, L, s(P, S)) :- point_valide(P, N, L, _, _, _), inventaire(P, S), S \== [].
+sommet(complet(I-J), N, L, s(tok(L, Occ), S)) :-
+    ( L == en -> V = I ; V = J ),
+    variantes(N, L, Vs), nth1(V, Vs, Variante),
+    couverture(N, L, Variante, Couverts),
+    findall(Occ0-(Lm-Pos), mot_de_variante(N, L, Variante, Occ0, _, Lm, Pos), Os0), sort(Os0, Os),
+    member(Occ-(Lm-Pos), Os),
+    contenu(Pos, Cats), mot_plein(Lm), \+ ord_memberchk(Occ, Couverts),
     downcase_atom(Lm, W),
     findall(X, ( member(C, Cats), sens_k(L, C, W, Ss), member(X, Ss) ), X0), sort(X0, S), S \== [].
 contenu('NOUN', [n]). contenu('PROPN', [n]). contenu('VERB', [v, a]). contenu('ADJ', [a]). contenu('NUM', [n, a]).
-mot_plein(F, Lm) :-
-    atom_codes(F, Cs), ( member(C, Cs), code_type(C, alpha) -> true ),
-    downcase_atom(Lm, W), \+ memberchk(W, [other, others, autre, autres]).
+% § 4.7 : catégories NOUN, PROPN, VERB, ADJ, NUM (contenu/2), hors « other » et « autre »
+mot_plein(Lm) :- downcase_atom(Lm, W), \+ memberchk(W, [other, others, autre, autres]).
 
-% les occurrences couvertes par un point : ses ancres ; pour une clé, les mots de la clé (après les deux-points)
-couverture(Mode, N, L, Couverts) :-
-    findall(O, ( pt(_, N, L, A, _, _), A \= cle(_), anc_liste(A, As), member(X, As), ancre_occ(X, O) ), O1),
-    findall(O, couvert_par_cle(Mode, N, L, O), O2),
+% les occurrences d'un libellé couvertes par un point : ses ancres ; pour une clé qui a un sens, les mots de la clé
+couverture(N, L, Variante, Couverts) :-
+    findall(O, ( point_valide(_, N, L, A, _, _), A \= cle(_), anc_liste(A, As), member(X, As), ancre_occ(X, O) ), O1),
+    findall(O, couvert_par_cle(N, L, Variante, O), O2),
     append(O1, O2, O0), sort(O0, Couverts).
-couvert_par_cle(Mode, N, L, O) :-
-    pt(P, N, L, cle(_), _, W),
-    ( Mode == cle_decomposee -> inventaire(P, I), I \== [] ; true ),
-    findall(Cands, candidats_de_cle(N, L, Cands), Cs0),
+couvert_par_cle(N, L, Variante, O) :-
+    point_valide(P, N, L, cle(_), _, W),
+    inventaire(P, I), I \== [],
+    findall(Cands, candidats_de_cle(N, L, Variante, Cands), Cs0),
     member(Cands, Cs0), append(_, Suite, Cands), append(Sous, _, Suite), Sous \== [],
     pairs_keys_values(Sous, Occs, Toks), mot_conforme(Toks, W),
     member(O, Occs).
 % les mots d'une phrase (sans ponctuation), après ses deux-points ; sans deux-points nulle part dans le libellé, toute phrase
-candidats_de_cle(N, L, Cands) :-
+candidats_de_cle(N, L, Variante, Cands) :-
     ( libelle_a_deux_points(N, L) -> Exige = oui ; Exige = non ),
-    phrases_de(N, L, R, K, Phs), nth1(S, Phs, phrase(Ms)),
+    phrases_de_variante(N, L, Variante, R, K, Phs), nth1(S, Phs, phrase(Ms)),
     (   Exige == oui -> member(mot(J0, ':', _, _, _, _, _, _, _), Ms) ; J0 = 0 ),
     findall(t(R, K, S, I)-t(F, Lm, Pos, D, E, t(R, K, S, I)),
             ( member(mot(I, F, Lm, Pos, _, _, _, D, E), Ms), I > J0, Pos \== 'PUNCT' ), Cands).
@@ -1163,7 +1243,6 @@ constats_globaux(Dstar-_) :-
     ( N1 > 0 -> constater(domaines_plus_larges_que_le_point_fixe(N1)) ; true ),
     suspensions_derivees_non_consignees,
     suspensions_par_referent_non_consignees,
-    sensibilite_a_la_cle,
     aggregate_all(count, ( pt(P, _, _, _, _, _), \+ rep(P, _) ), N2), ( N2 > 0 -> violer(points_hors_classe(N2)) ; true ),
     constater(analyses_des_libelles_et_des_parentheses_non_verifiees).
 sous_exclusion(R, I, D) :- msort(R, RS), msort(I, IS), ord_intersection(RS, IS, RI), ord_subtract(RI, D, X), X \== [].
@@ -1183,16 +1262,6 @@ suspensions_par_referent_non_consignees :-
                  partenaire(P, Y), pt(Y, N, L2, cle(_), _, _), L2 \== L, classement_derive(N, L2), \+ susp(Y, _, _) ), Y0),
     sort(Y0, Ys), length(Ys, K),
     ( K > 0 -> constater(suspensions_par_referent_non_consignees(K, Ys)) ; true ).
-
-% sensibilité : les arêtes utilisées qui ne seraient plus vitales si les mots d'une clé sans sens dans K étaient des sommets
-sensibilite_a_la_cle :-
-    findall(N-A-B, ( app_valide(A, B), A = p(N, _, _), graphe(cle_decomposee, N, G), \+ vitale(G, A-B) ), E0), sort(E0, E),
-    (   E == [] -> true
-    ;   length(E, NE),
-        aggregate_all(count, ( ex(I, _, _, _, Pr), once(( member(N-A-B, E), memberchk(appariement(N, A, B), Pr) )), I = I ), NX),
-        findall(N, member(N-_-_, E), Ns0), sort(Ns0, Ns),
-        constater(aretes_non_vitales_si_les_mots_d_une_cle_sans_sens_sont_des_sommets(aretes(NE), exclusions(NX), notations(Ns)))
-    ).
 
 % =====================================================================================================================
 % Les comptes et le rapport

@@ -36,6 +36,20 @@ point(p('2H(ASP)',en,p_1_1),'2H(ASP)',en,p_1_1,n,snake).
 point(p('2H(ASP)',fr,p_1_1),'2H(ASP)',fr,p_1_1,n,serpent).
 point(p('2H(ASP)',en,cle('ASP')),'2H(ASP)',en,cle('ASP'),n,asp).
 point(p('2H(ASP)',fr,cle('ASP')),'2H(ASP)',fr,cle('ASP'),n,aspic).
+point(p('2I',en,p_1_1),'2I',en,p_1_1,n,crown).
+point(p('2I',en,p_1_3),'2I',en,p_1_3,n,head).
+point(p('2I',fr,p_1_1),'2I',fr,p_1_1,n,tête).
+point(p('2K(HORN ASP)',en,p_1_1),'2K(HORN ASP)',en,p_1_1,n,snake).
+point(p('2K(HORN ASP)',fr,p_1_1),'2K(HORN ASP)',fr,p_1_1,n,serpent).
+point(p('2K(HORN ASP)',en,cle('HORN ASP')),'2K(HORN ASP)',en,cle('HORN ASP'),n,'horn asp').
+point(p('2K(HORN ASP)',fr,cle('HORN ASP')),'2K(HORN ASP)',fr,cle('HORN ASP'),n,aspic).
+point(p('2L',en,p_1_1),'2L',en,p_1_1,n,dandelion).
+point(p('2L',fr,p_1_1),'2L',fr,p_1_1,n,pissenlit).
+point(p('2M(VIPER)',en,p_1_1),'2M(VIPER)',en,p_1_1,n,bird).
+point(p('2M(VIPER)',fr,p_1_1),'2M(VIPER)',fr,p_1_1,n,serpent).
+point(p('2M(VIPER)',en,cle('VIPER')),'2M(VIPER)',en,cle('VIPER'),n,viper).
+point(p('2N',en,p_1_1),'2N',en,p_1_1,n,dandelion).
+point(p('2N',fr,p_1_1),'2N',fr,p_1_1,n,pissenlit).
 domaine_initial(p('2A',en,p_1_1),[100000101],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
 domaine_initial(p('2A',fr,p_1_1),[100000101,100000402,bot],ouvert).
 domaine_initial(p('2A(VIPER)',en,p_1_1),[100000101],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
@@ -69,6 +83,20 @@ domaine_initial(p('2H(ASP)',en,p_1_1),[100000101],clos(hypothese(inventaire_non_
 domaine_initial(p('2H(ASP)',fr,p_1_1),[100000101,100000402,bot],ouvert).
 domaine_initial(p('2H(ASP)',en,cle('ASP')),[100000103,100000401],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
 domaine_initial(p('2H(ASP)',fr,cle('ASP')),[100000103,bot],ouvert).
+domaine_initial(p('2I',en,p_1_1),[100000501,100000502],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
+domaine_initial(p('2I',en,p_1_3),[100000502],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
+domaine_initial(p('2I',fr,p_1_1),[100000502,bot],ouvert).
+domaine_initial(p('2K(HORN ASP)',en,p_1_1),[100000101],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
+domaine_initial(p('2K(HORN ASP)',fr,p_1_1),[100000101,100000402,bot],ouvert).
+domaine_initial(p('2K(HORN ASP)',en,cle('HORN ASP')),[bot],ouvert).
+domaine_initial(p('2K(HORN ASP)',fr,cle('HORN ASP')),[100000103,bot],ouvert).
+domaine_initial(p('2L',en,p_1_1),[100000301],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
+domaine_initial(p('2L',fr,p_1_1),[100000301,bot],ouvert).
+domaine_initial(p('2M(VIPER)',en,p_1_1),[100000104],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
+domaine_initial(p('2M(VIPER)',fr,p_1_1),[100000101,100000402,bot],ouvert).
+domaine_initial(p('2M(VIPER)',en,cle('VIPER')),[100000102,100000201],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
+domaine_initial(p('2N',en,p_1_1),[100000301],clos(hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[]))).
+domaine_initial(p('2N',fr,p_1_1),[100000301,bot],ouvert).
 exclusion(p('2A',fr,p_1_1),100000402,trad(p('2A',en,p_1_1)),[exhaustif(sens(en,n,snake)),appariement('2A',p('2A',en,p_1_1),p('2A',fr,p_1_1)),sens(en,snake,100000101),sens(fr,serpent,100000101)]).
 exclusion(p('2A',fr,p_1_1),bot,trad(p('2A',en,p_1_1)),[exhaustif(sens(en,n,snake)),appariement('2A',p('2A',en,p_1_1),p('2A',fr,p_1_1)),sens(en,snake,100000101),sens(fr,serpent,100000101)]).
 exclusion(p('2C1',fr,p_1_1),100000402,trad(p('2C1',en,p_1_1)),[exhaustif(sens(en,n,snake)),appariement('2C1',p('2C1',en,p_1_1),p('2C1',fr,p_1_1)),sens(en,snake,100000101),sens(fr,serpent,100000101)]).
@@ -128,6 +156,20 @@ domaine(p('2H(ASP)',en,p_1_1),[100000101],fixe).
 domaine(p('2H(ASP)',fr,p_1_1),[100000101],fixe).
 domaine(p('2H(ASP)',en,cle('ASP')),[100000103,100000401],inchange).
 domaine(p('2H(ASP)',fr,cle('ASP')),[100000103,100000401],ouvert).
+domaine(p('2I',en,p_1_1),[100000501,100000502],inchange).
+domaine(p('2I',en,p_1_3),[100000502],fixe).
+domaine(p('2I',fr,p_1_1),[100000502,bot],inchange).
+domaine(p('2K(HORN ASP)',en,p_1_1),[100000101],fixe).
+domaine(p('2K(HORN ASP)',fr,p_1_1),[100000101,100000402,bot],inchange).
+domaine(p('2K(HORN ASP)',en,cle('HORN ASP')),[bot],inchange).
+domaine(p('2K(HORN ASP)',fr,cle('HORN ASP')),[100000103,bot],inchange).
+domaine(p('2L',en,p_1_1),[100000301],fixe).
+domaine(p('2L',fr,p_1_1),[100000301,bot],inchange).
+domaine(p('2M(VIPER)',en,p_1_1),[100000104],fixe).
+domaine(p('2M(VIPER)',fr,p_1_1),[100000101,100000402,bot],inchange).
+domaine(p('2M(VIPER)',en,cle('VIPER')),[100000102,100000201],inchange).
+domaine(p('2N',en,p_1_1),[100000301],fixe).
+domaine(p('2N',fr,p_1_1),[100000301,bot],inchange).
 meme_point(p('2A(VIPER)',en,p_1_1),p('2A',en,p_1_1),prefixe_herite('2A')).
 meme_point(p('2A(VIPER)',fr,p_1_1),p('2A',fr,p_1_1),prefixe_herite('2A')).
 meme_point(p('2A(ASP)',en,p_1_1),p('2A',en,p_1_1),prefixe_herite('2A')).
@@ -177,6 +219,20 @@ temoin(comp(p('2H(ASP)',en,p_1_1)),[p('2H(ASP)',en,p_1_1)-100000101]).
 temoin(comp(p('2H(ASP)',fr,p_1_1)),[p('2H(ASP)',fr,p_1_1)-100000101]).
 temoin(comp(p('2H(ASP)',en,cle('ASP'))),[p('2H(ASP)',en,cle('ASP'))-100000103]).
 temoin(comp(p('2H(ASP)',fr,cle('ASP'))),[p('2H(ASP)',fr,cle('ASP'))-100000103]).
+temoin(comp(p('2I',en,p_1_1)),[p('2I',en,p_1_1)-100000501]).
+temoin(comp(p('2I',en,p_1_3)),[p('2I',en,p_1_3)-100000502]).
+temoin(comp(p('2I',fr,p_1_1)),[p('2I',fr,p_1_1)-100000502]).
+temoin(comp(p('2K(HORN ASP)',en,p_1_1)),[p('2K(HORN ASP)',en,p_1_1)-100000101]).
+temoin(comp(p('2K(HORN ASP)',fr,p_1_1)),[p('2K(HORN ASP)',fr,p_1_1)-100000101]).
+temoin(comp(p('2K(HORN ASP)',en,cle('HORN ASP'))),[p('2K(HORN ASP)',en,cle('HORN ASP'))-bot]).
+temoin(comp(p('2K(HORN ASP)',fr,cle('HORN ASP'))),[p('2K(HORN ASP)',fr,cle('HORN ASP'))-100000103]).
+temoin(comp(p('2L',en,p_1_1)),[p('2L',en,p_1_1)-100000301]).
+temoin(comp(p('2L',fr,p_1_1)),[p('2L',fr,p_1_1)-100000301]).
+temoin(comp(p('2M(VIPER)',en,p_1_1)),[p('2M(VIPER)',en,p_1_1)-100000104]).
+temoin(comp(p('2M(VIPER)',fr,p_1_1)),[p('2M(VIPER)',fr,p_1_1)-100000101]).
+temoin(comp(p('2M(VIPER)',en,cle('VIPER'))),[p('2M(VIPER)',en,cle('VIPER'))-100000102]).
+temoin(comp(p('2N',en,p_1_1)),[p('2N',en,p_1_1)-100000301]).
+temoin(comp(p('2N',fr,p_1_1)),[p('2N',fr,p_1_1)-100000301]).
 premisse(exhaustif(sens(en,n,asp)),hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[])).
 premisse(exhaustif(sens(en,n,serpent)),hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[])).
 premisse(exhaustif(sens(en,n,snake)),hypothese(inventaire_non_atteste,inventaire_k1(wordnet30),[])).

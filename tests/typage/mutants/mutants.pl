@@ -215,3 +215,120 @@ mutant(contradiction_fabriquee,
 mutant(composante_non_fermee,
        [retirer(domaine(p('2E(B)', en, p_1_1), _, _)), ajouter(domaine(p('2E(B)', en, p_1_1), [100000402], fixe))],
        [violation(composante_contradictoire_non_fermee(_))]).
+
+% --- § 4.7, deuxième série et suivantes -----------------------------------------------------------------------------------
+
+% « crown and head » / « tête (couronne) » : « couronne » n'est pas un point ; avec elle, head–tête est vitale dans le graphe
+% complet ; dans le graphe des seuls points elle ne l'est pas : elle doit l'être dans les deux
+mutant(arete_vitale_dans_le_seul_graphe_complet,
+       [ajouter(appariement('2I', p('2I', en, p_1_3), p('2I', fr, p_1_1),
+                            vitale([p('2I', en, p_1_1)-p('2I', fr, p_1_1), p('2I', en, p_1_3)-p('2I', fr, p_1_1)]))),
+        ajouter(premisse(appariement('2I', p('2I', en, p_1_3), p('2I', fr, p_1_1)),
+                         hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(premisse(exhaustif(sens(en, n, head)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        ajouter(premisse(sens(en, head, 100000502), attestee(prov(wordnet30, synset)))),
+        ajouter(premisse(sens(fr, 'tête', 100000502), hypothese(lien_non_atteste, prov(wolf, omw_1_4), []))),
+        ajouter(exclusion(p('2I', fr, p_1_1), bot, trad(p('2I', en, p_1_3)),
+                          [exhaustif(sens(en, n, head)), appariement('2I', p('2I', en, p_1_3), p('2I', fr, p_1_1)),
+                           sens(en, head, 100000502), sens(fr, 'tête', 100000502)])),
+        retirer(domaine(p('2I', fr, p_1_1), _, _)),
+        ajouter(domaine(p('2I', fr, p_1_1), [100000502], fixe))],
+       [refus(p('2I', fr, p_1_1), bot, arete_non_vitale(_, _, _)),
+        violation(appariement_refuse(arete_non_vitale(_, _, _)))]).
+
+% « snakes: horn asp » : la clé n'a pas de sens dans K ; « horn » est un sommet, et snake–serpent n'est pas vitale
+mutant(cle_sans_sens_dont_les_mots_sont_oublies,
+       [ajouter(appariement('2K(HORN ASP)', p('2K(HORN ASP)', en, p_1_1), p('2K(HORN ASP)', fr, p_1_1),
+                            vitale([p('2K(HORN ASP)', en, p_1_1)-p('2K(HORN ASP)', fr, p_1_1)]))),
+        ajouter(premisse(appariement('2K(HORN ASP)', p('2K(HORN ASP)', en, p_1_1), p('2K(HORN ASP)', fr, p_1_1)),
+                         hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(exclusion(p('2K(HORN ASP)', fr, p_1_1), bot, trad(p('2K(HORN ASP)', en, p_1_1)),
+                          [exhaustif(sens(en, n, snake)),
+                           appariement('2K(HORN ASP)', p('2K(HORN ASP)', en, p_1_1), p('2K(HORN ASP)', fr, p_1_1)),
+                           sens(en, snake, 100000101), sens(fr, serpent, 100000101)])),
+        retirer(domaine(p('2K(HORN ASP)', fr, p_1_1), _, _)),
+        ajouter(domaine(p('2K(HORN ASP)', fr, p_1_1), [100000101], fixe))],
+       [refus(p('2K(HORN ASP)', fr, p_1_1), bot, arete_non_vitale_avec_tous_les_mots(_, _, _))]).
+
+% sommet sans point : « asp », mot de la clé sans sens, déclaré comme point ; il ne reçoit ni n'entraîne aucune exclusion
+mutant(sommet_sans_point_portant_une_exclusion,
+       [ajouter(point(p('2K(HORN ASP)', en, p_1_4), '2K(HORN ASP)', en, p_1_4, n, asp)),
+        ajouter(domaine_initial(p('2K(HORN ASP)', en, p_1_4), [100000103, 100000401],
+                                clos(hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), [])))),
+        ajouter(domaine(p('2K(HORN ASP)', en, p_1_4), [100000103], fixe)),
+        ajouter(appariement('2K(HORN ASP)', p('2K(HORN ASP)', en, p_1_4), p('2K(HORN ASP)', fr, cle('HORN ASP')),
+                            vitale([p('2K(HORN ASP)', en, p_1_1)-p('2K(HORN ASP)', fr, p_1_1),
+                                    p('2K(HORN ASP)', en, p_1_4)-p('2K(HORN ASP)', fr, cle('HORN ASP'))]))),
+        ajouter(premisse(appariement('2K(HORN ASP)', p('2K(HORN ASP)', en, p_1_4), p('2K(HORN ASP)', fr, cle('HORN ASP'))),
+                         hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(exclusion(p('2K(HORN ASP)', en, p_1_4), 100000401, trad(p('2K(HORN ASP)', fr, cle('HORN ASP'))),
+                          [exhaustif(sens(en, n, asp)),
+                           appariement('2K(HORN ASP)', p('2K(HORN ASP)', en, p_1_4), p('2K(HORN ASP)', fr, cle('HORN ASP'))),
+                           sens(en, asp, 100000103), sens(fr, aspic, 100000103)])),
+        ajouter(exclusion(p('2K(HORN ASP)', fr, cle('HORN ASP')), bot, trad(p('2K(HORN ASP)', en, p_1_4)),
+                          [exhaustif(sens(en, n, asp)),
+                           appariement('2K(HORN ASP)', p('2K(HORN ASP)', en, p_1_4), p('2K(HORN ASP)', fr, cle('HORN ASP'))),
+                           sens(en, asp, 100000103), sens(fr, aspic, 100000103)])),
+        retirer(domaine(p('2K(HORN ASP)', fr, cle('HORN ASP')), _, _)),
+        ajouter(domaine(p('2K(HORN ASP)', fr, cle('HORN ASP')), [100000103], fixe))],
+       [violation(point_non_conforme(p('2K(HORN ASP)', en, p_1_4), mot_d_une_cle_sans_sens)),
+        violation(appariement_refuse(arete_sur_un_point_non_conforme(_, _, _))),
+        refus(p('2K(HORN ASP)', en, p_1_4), 100000401, point_non_conforme(mot_d_une_cle_sans_sens)),
+        refus(p('2K(HORN ASP)', fr, cle('HORN ASP')), bot, arete_sur_un_point_non_conforme(_, _, _))]).
+
+% un numéral est un mot plein : avec « 12 », dandelion–pissenlit n'est pas vitale
+mutant(numeral_oublie_du_graphe,
+       [ajouter(appariement('2N', p('2N', en, p_1_1), p('2N', fr, p_1_1), vitale([p('2N', en, p_1_1)-p('2N', fr, p_1_1)]))),
+        ajouter(premisse(appariement('2N', p('2N', en, p_1_1), p('2N', fr, p_1_1)),
+                         hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(premisse(exhaustif(sens(en, n, dandelion)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        ajouter(premisse(sens(en, dandelion, 100000301), attestee(prov(wordnet30, synset)))),
+        ajouter(premisse(sens(fr, pissenlit, 100000301), hypothese(lien_non_atteste, prov(wolf, omw_1_4), []))),
+        ajouter(exclusion(p('2N', fr, p_1_1), bot, trad(p('2N', en, p_1_1)),
+                          [exhaustif(sens(en, n, dandelion)), appariement('2N', p('2N', en, p_1_1), p('2N', fr, p_1_1)),
+                           sens(en, dandelion, 100000301), sens(fr, pissenlit, 100000301)])),
+        retirer(domaine(p('2N', fr, p_1_1), _, _)),
+        ajouter(domaine(p('2N', fr, p_1_1), [100000301], fixe))],
+       [refus(p('2N', fr, p_1_1), bot, arete_non_vitale_avec_tous_les_mots(_, _, _))]).
+
+% l'arête doit être vitale pour chaque libellé : le second (« … - AA - dent-de-lion ») ajoute un concurrent
+mutant(arete_non_vitale_dans_le_second_libelle,
+       [ajouter(appariement('2L', p('2L', en, p_1_1), p('2L', fr, p_1_1), vitale([p('2L', en, p_1_1)-p('2L', fr, p_1_1)]))),
+        ajouter(premisse(appariement('2L', p('2L', en, p_1_1), p('2L', fr, p_1_1)),
+                         hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(premisse(exhaustif(sens(en, n, dandelion)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        ajouter(premisse(sens(en, dandelion, 100000301), attestee(prov(wordnet30, synset)))),
+        ajouter(premisse(sens(fr, pissenlit, 100000301), hypothese(lien_non_atteste, prov(wolf, omw_1_4), []))),
+        ajouter(exclusion(p('2L', fr, p_1_1), bot, trad(p('2L', en, p_1_1)),
+                          [exhaustif(sens(en, n, dandelion)), appariement('2L', p('2L', en, p_1_1), p('2L', fr, p_1_1)),
+                           sens(en, dandelion, 100000301), sens(fr, pissenlit, 100000301)])),
+        retirer(domaine(p('2L', fr, p_1_1), _, _)),
+        ajouter(domaine(p('2L', fr, p_1_1), [100000301], fixe))],
+       [refus(p('2L', fr, p_1_1), bot, arete_non_vitale_avec_tous_les_mots(_, _, _))]).
+
+% un mot du seul second libellé n'est pas un point
+mutant(point_sur_un_mot_du_second_libelle,
+       [ajouter(point(p('2L', fr, r3_1_1), '2L', fr, r3_1_1, n, 'dent-de-lion')),
+        ajouter(domaine_initial(p('2L', fr, r3_1_1), [100000301, bot], ouvert)),
+        ajouter(domaine(p('2L', fr, r3_1_1), [100000301], fixe)),
+        ajouter(exclusion(p('2L', fr, r3_1_1), bot, trad(p('2L', en, p_1_1)), [exhaustif(sens(en, n, dandelion))])),
+        ajouter(premisse(exhaustif(sens(en, n, dandelion)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), [])))],
+       [violation(point_non_conforme(p('2L', fr, r3_1_1), mot_d_un_second_libelle)),
+        refus(p('2L', fr, r3_1_1), bot, point_non_conforme(mot_d_un_second_libelle))]).
+
+% « serpents : vipère » et « serpents : aspic » : les clés diffèrent ; aucun point de clé en français
+mutant(point_de_cle_malgre_des_cles_divergentes,
+       [ajouter(point(p('2M(VIPER)', fr, cle('VIPER')), '2M(VIPER)', fr, cle('VIPER'), n, 'vipère')),
+        ajouter(domaine_initial(p('2M(VIPER)', fr, cle('VIPER')), [100000102, bot], ouvert)),
+        ajouter(domaine(p('2M(VIPER)', fr, cle('VIPER')), [100000102, 100000201], ouvert)),
+        ajouter(temoin(comp(p('2M(VIPER)', fr, cle('VIPER'))), [p('2M(VIPER)', fr, cle('VIPER'))-100000102])),
+        ajouter(appariement('2M(VIPER)', p('2M(VIPER)', en, cle('VIPER')), p('2M(VIPER)', fr, cle('VIPER')),
+                            vitale([p('2M(VIPER)', en, cle('VIPER'))-p('2M(VIPER)', fr, cle('VIPER'))]))),
+        ajouter(premisse(appariement('2M(VIPER)', p('2M(VIPER)', en, cle('VIPER')), p('2M(VIPER)', fr, cle('VIPER'))),
+                         hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(exclusion(p('2M(VIPER)', fr, cle('VIPER')), bot, trad(p('2M(VIPER)', en, cle('VIPER'))),
+                          [exhaustif(sens(en, n, viper)),
+                           appariement('2M(VIPER)', p('2M(VIPER)', en, cle('VIPER')), p('2M(VIPER)', fr, cle('VIPER'))),
+                           sens(en, viper, 100000102), sens(fr, 'vipère', 100000102)]))],
+       [violation(point_non_conforme(p('2M(VIPER)', fr, cle('VIPER')), cles_divergentes)),
+        refus(p('2M(VIPER)', fr, cle('VIPER')), bot, point_non_conforme(cles_divergentes))]).

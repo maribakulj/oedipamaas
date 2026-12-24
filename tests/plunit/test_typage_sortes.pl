@@ -1,14 +1,20 @@
 :- encoding(utf8).
-/*  La table des sortes (docs/ETAPE2_SENS_LIBELLES.md, § 4.3 INV-S1 et INV-S2, § 4.6 statut axiome / indice, § 7.1).
+/*  La table des sortes (docs/ETAPE2_SENS_LIBELLES.md, § 4.3 INV-S1 et INV-S2, § 4.6 statut axiome / indice, § 4.7 liste
+    d'axiomes vide, § 6.2, § 7.1).
 
     Les attendus viennent de la spécification. Le K est synthétique (module typ_ks) : des identifiants de concepts, des pas
     d'inclusion et des fichiers lexicographiques écrits à la main. La table réelle (sortes_wordnet30.pl) est lue comme donnée
-    (sorte/2, lexfile_sorte/2, paire_declaree/3, paire_rejetee/3) pour le § 4.6, qui nomme les trois axiomes : personne /
-    animal, personne / plante, animal / plante. */
+    (sorte/2, lexfile_sorte/2, paire_declaree/3, paire_rejetee/3).
+
+    Depuis le § 4.7, aucune paire n'exclut (disjoints/3 ne tient jamais) et le chargement refuse tout axiome. Ce que les paires
+    retireraient, comptées comme des axiomes, reste un diagnostic (disjoints_avec_indices/3, § 4.7 « compté comme indice ») : la
+    définition de la disjonction (§ 4.3 : paire déclarée, appartenances par la clôture des inclusions, cohérence INV-S2) se
+    teste sur lui. */
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(random)).
+:- use_module(library(aggregate)).
 :- use_module('aide_typage').
 :- use_module('../../oedipamaas/k/sortes', []).
 
@@ -38,13 +44,14 @@ refusee(Fichier) :-
 
 % ---- petite table synthétique : les sortes personne (1), animal (2), plante (3), substance (4)
 
-% le format de la table réelle : paire_declaree(A, B, axiome | indice) ; seules les trois paires du § 4.6 sont des axiomes
-statut_essai(A-B, S) :- ( est_axiome(A, B) -> S = axiome ; S = indice ).
+% le format de la table réelle : paire_declaree(A, B, axiome | indice) ; la liste d'axiomes est vide (§ 4.7) : toutes les
+% paires d'une table admise sont des indices
+table_essai(Paires, Fichier) :- findall(A-B-indice, member(A-B, Paires), Ps), table_essai_statuts(Ps, Fichier).
 
-table_essai(Paires, Fichier) :-
+table_essai_statuts(Paires, Fichier) :-
     dossier_temporaire(D),
     directory_file_path(D, 'table.pl', Fichier),
-    findall(paire_declaree(A, B, S), ( member(A-B, Paires), statut_essai(A-B, S) ), Ps),
+    findall(paire_declaree(A, B, S), member(A-B-S, Paires), Ps),
     append([ version_table('essai-1'),
              sorte(personne, 1), sorte(animal, 2), sorte(plante, 3), sorte(substance, 4),
              lexfile_sorte('noun.person', personne), lexfile_sorte('noun.animal', animal),
@@ -57,6 +64,9 @@ k_de_base :-
     concept(1, [], 'noun.person'), concept(2, [], 'noun.animal'), concept(3, [], 'noun.plant'), concept(4, [], 'noun.substance'),
     % un pas d'inclusion hors des sortes : le chargeur refuse un K sans aucune inclusion (domaine « ensemble_non_vide »)
     concept(91, [], sans), concept(90, [91], sans).
+
+% remet en mémoire une table sans paire, pour qu'un refus ne soit pas jugé sur la table du test précédent
+vider_table :- k_de_base, table_essai([], V), ignore(catch(charger(V), _, true)).
 
 % ---- la table réelle, avec un K synthétique construit d'après ses faits
 
@@ -89,25 +99,31 @@ charger_reelle(Declarees, Membres) :-
     k_de_la_table_reelle(Sortes, Lexfiles, Rejetees, Membres),
     charger(F).
 
-axiome(A, B) :- member(A-B, [animal-personne, plante-personne, animal-plante]).
-est_axiome(A, B) :- ( axiome(A, B) -> true ; axiome(B, A) ).
+% les trois paires qui étaient des axiomes au § 4.6 et n'en sont plus au § 4.7
+ancien_axiome(A, B) :- member(A-B, [animal-personne, plante-personne, animal-plante]).
+
+% aucune exclusion : ni dans un sens ni dans l'autre
+n_exclut_pas(S, T) :- \+ k_sortes:disjoints(S, T, _), \+ k_sortes:disjoints(T, S, _).
 
 % ======================================================================================================================
 :- begin_tests(typage_inv_s1).
 
-% positif : la table dont aucune paire déclarée n'a de concept commun se charge et exclut
+% positif : la table dont aucune paire déclarée n'a de concept commun se charge ; aucune paire n'exclut (§ 4.7), ce qu'elles
+% retireraient reste lisible comme indice
 test(table_saine_chargee) :-
     k_de_base, concept(10, [2], 'noun.animal'), concept(11, [3], 'noun.plant'),
     table_essai([animal-plante, animal-personne, plante-personne], F),
     assertion(charger(F)),
-    assertion(k_sortes:disjoints(10, 11, _)).
+    assertion(n_exclut_pas(10, 11)),
+    assertion(k_sortes:disjoints_avec_indices(10, 11, _)).
 
 % négatif (INV-S1) : un concept sous les deux sortes d'une paire déclarée, la table est refusée
 test(concept_commun_direct_refuse) :-
     k_de_base, concept(10, [2, 3], sans),
     table_essai([animal-plante], F),
     assertion(refusee(F)),
-    assertion(\+ k_sortes:disjoints(10, 10, _)).
+    assertion(\+ k_sortes:disjoints(10, 10, _)),
+    assertion(\+ k_sortes:disjoints_avec_indices(10, 10, _)).
 
 % cas limite : le concept commun n'est sous les deux sortes que par clôture transitive
 test(concept_commun_transitif_refuse) :-
@@ -127,7 +143,8 @@ test(table_refusee_n_exclut_pas) :-
     concept(10, [2], 'noun.animal'), concept(11, [3], 'noun.plant'), concept(12, [2, 3], sans),
     table_essai([animal-plante], F),
     assertion(refusee(F)),
-    assertion(\+ k_sortes:disjoints(10, 11, _)).
+    assertion(\+ k_sortes:disjoints(10, 11, _)),
+    assertion(\+ k_sortes:disjoints_avec_indices(10, 11, _)).
 
 :- end_tests(typage_inv_s1).
 
@@ -148,26 +165,30 @@ test(juniper_conteste_n_exclut_rien) :-
     assertion(\+ k_sortes:coherent(20)),
     assertion(\+ k_sortes:appartient(20, substance)),
     assertion(\+ k_sortes:appartient(20, plante)),
-    assertion(\+ k_sortes:disjoints(20, 21, _)),
-    assertion(\+ k_sortes:disjoints(21, 20, _)),
-    assertion(\+ k_sortes:disjoints(20, 22, _)).
+    assertion(\+ k_sortes:disjoints_avec_indices(20, 21, _)),
+    assertion(\+ k_sortes:disjoints_avec_indices(21, 20, _)),
+    assertion(\+ k_sortes:disjoints_avec_indices(20, 22, _)),
+    assertion(n_exclut_pas(20, 21)).
 
-% négatif (INV-S2) : une appartenance contestée face à un axiome : lexfile noun.plant, hyperonymie vers l'animal seulement
-test(appartenance_contestee_face_a_un_axiome) :-
+% négatif (INV-S2) : une appartenance contestée face à une paire déclarée : lexfile noun.plant, hyperonymie vers l'animal
+% seulement ; elle ne compte pas même comme indice
+test(appartenance_contestee_face_a_une_paire) :-
     k_de_base, concept(20, [2], 'noun.plant'), concept(21, [3], 'noun.plant'), concept(22, [2], 'noun.animal'),
     table_essai([animal-plante, animal-personne, plante-personne], F),
     charger(F),
     assertion(\+ k_sortes:coherent(20)),
-    assertion(\+ k_sortes:disjoints(20, 21, _)),
-    assertion(\+ k_sortes:disjoints(20, 22, _)),
-    assertion(k_sortes:disjoints(22, 21, _)).
+    assertion(\+ k_sortes:disjoints_avec_indices(20, 21, _)),
+    assertion(\+ k_sortes:disjoints_avec_indices(20, 22, _)),
+    assertion(k_sortes:disjoints_avec_indices(22, 21, _)),
+    assertion(n_exclut_pas(22, 21)).
 
 % cas limite : une lexfile sans sorte (noun.object) ne conteste rien (la condition porte sur la lexfile « quand elle en a une »)
 test(lexfile_sans_sorte_ne_conteste_pas) :-
     k_de_base, concept(30, [2], 'noun.object'), concept(31, [3], 'noun.plant'),
     table_essai([animal-plante], F), charger(F),
     assertion(k_sortes:coherent(30)),
-    assertion(k_sortes:disjoints(30, 31, _)).
+    assertion(k_sortes:disjoints_avec_indices(30, 31, _)),
+    assertion(n_exclut_pas(30, 31)).
 
 % cas limite : la sorte de la lexfile n'est que l'une de plusieurs sortes par l'hyperonymie
 test(lexfile_parmi_plusieurs_sortes) :-
@@ -186,7 +207,7 @@ test(sorte_incoherente_refusee) :-
 test(premisses_de_la_disjonction) :-
     k_de_base, concept(10, [2], 'noun.animal'), concept(11, [3], 'noun.plant'),
     table_essai([animal-plante], F), charger(F),
-    once(k_sortes:disjoints(10, 11, Ps)),
+    once(k_sortes:disjoints_avec_indices(10, 11, Ps)),
     assertion(( member(paire_disjointe(_, _)-_, Ps) )),
     assertion(( member(inclus(10, 2)-_, Ps), member(inclus(11, 3)-_, Ps) )),
     assertion(( member(lexfile(10, _)-_, Ps), member(lexfile(11, _)-_, Ps) )).
@@ -195,58 +216,74 @@ test(premisses_de_la_disjonction) :-
 test(symetrie_et_irreflexivite) :-
     k_de_base, concept(10, [2], 'noun.animal'), concept(11, [3], 'noun.plant'),
     table_essai([animal-plante], F), charger(F),
-    assertion(k_sortes:disjoints(10, 11, _)),
-    assertion(k_sortes:disjoints(11, 10, _)),
-    assertion(\+ k_sortes:disjoints(10, 10, _)).
+    assertion(k_sortes:disjoints_avec_indices(10, 11, _)),
+    assertion(k_sortes:disjoints_avec_indices(11, 10, _)),
+    assertion(\+ k_sortes:disjoints_avec_indices(10, 10, _)),
+    assertion(n_exclut_pas(10, 11)).
 
 :- end_tests(typage_inv_s2).
 
 :- begin_tests(typage_statut_axiome_indice).
 
-% positif (§ 4.6) : les trois axiomes excluent
-test(les_trois_axiomes_excluent, [forall(axiome(A, B))]) :-
+% positif (§ 4.7) : les trois anciens axiomes n'excluent plus ; comptés comme indices, ils disjoindraient
+test(les_trois_anciens_axiomes_n_excluent_plus, [forall(ancien_axiome(A, B))]) :-
     charger_reelle(_, Membres),
     memberchk(A-MA, Membres), memberchk(B-MB, Membres),
-    assertion(k_sortes:disjoints(MA, MB, _)),
-    assertion(k_sortes:disjoints(MB, MA, _)).
+    assertion(n_exclut_pas(MA, MB)),
+    assertion(k_sortes:disjoints_avec_indices(MA, MB, _)),
+    assertion(k_sortes:disjoints_avec_indices(MB, MA, _)).
 
-% INV-S1 et INV-S2 restent exigés pour les axiomes (§ 4.6) : la table réelle se charge sur un K sans concept commun
-test(les_axiomes_passent_inv_s1) :-
+% § 4.6 et § 6.2 : la table réelle (version wordnet30-1.1) déclare ses 74 paires, toutes « indice » ; INV-S1 et INV-S2 passent
+test(table_reelle_74_indices_aucun_axiome) :-
     charger_reelle(Declarees, _),
-    assertion(forall(axiome(A, B), ( memberchk(A-B, Declarees) ; memberchk(B-A, Declarees) ))).
+    assertion(k_sortes:version_table('wordnet30-1.1')),
+    assertion(\+ k_sortes:paire_disjointe(_, _, _)),
+    aggregate_all(count, k_sortes:paire_indice(_, _, _), NI), assertion(NI == 74),
+    length(Declarees, ND), assertion(ND == 74),
+    k_sortes:fichier_table_wordnet(F), lire_termes(F, Ts),
+    assertion(\+ member(paire_declaree(_, _, axiome), Ts)),
+    assertion(forall(ancien_axiome(A, B), ( memberchk(A-B, Declarees) ; memberchk(B-A, Declarees) ))).
 
-% négatif (§ 4.6) : une paire « indice » reste dans la table mais n'exclut jamais
+% négatif (§ 4.7) : aucune des paires de la table réelle n'exclut
 test(les_indices_n_excluent_jamais) :-
     charger_reelle(Declarees, Membres),
-    exclude([A-B]>>est_axiome(A, B), Declarees, Indices),
-    assertion(Indices \== []),
-    findall(A-B, ( member(A-B, Indices), memberchk(A-MA, Membres), memberchk(B-MB, Membres),
-                   ( k_sortes:disjoints(MA, MB, _) ; k_sortes:disjoints(MB, MA, _) ) ), Fautives0),
-    sort(Fautives0, Fautives),
-    length(Fautives, NF), length(Indices, NI),
-    (   Fautives == [] -> true
-    ;   format(user_error, "~w paire(s) « indice » sur ~w excluent ; extrait : ~w~n", [NF, NI, Fautives]) ),
+    assertion(Declarees \== []),
+    findall(A-B, ( member(A-B, Declarees), memberchk(A-MA, Membres), memberchk(B-MB, Membres), \+ n_exclut_pas(MA, MB) ), Fautives),
     assertion(Fautives == []).
 
-% cas limite : un exemple minimal, animal / nourriture, et animal / artefact (la volaille et la figurine)
+% cas limite : un exemple minimal, animal / nourriture (la volaille)
 test(animal_nourriture_n_exclut_pas) :-
     charger_reelle(_, Membres),
     memberchk(animal-A, Membres), memberchk(nourriture-N, Membres),
-    assertion(\+ k_sortes:disjoints(A, N, _)).
+    assertion(n_exclut_pas(A, N)).
 
-% négatif : la même règle sur une petite table : une paire « indice » ne disjoint rien, une paire axiome disjoint
-test(indice_sur_petite_table) :-
-    k_de_base, concept(10, [2], 'noun.animal'), concept(11, [3], 'noun.plant'), concept(12, [4], 'noun.substance'),
-    table_essai([animal-plante, plante-substance, animal-substance], F), charger(F),
-    assertion(k_sortes:disjoints(10, 11, _)),
-    assertion(\+ k_sortes:disjoints(11, 12, _)),
-    assertion(\+ k_sortes:disjoints(12, 11, _)),
-    assertion(\+ k_sortes:disjoints(10, 12, _)).
+% positif (§ 6.2, « le chargement refuse tout axiome ») : une table d'indices seuls est admise
+test(table_d_indices_admise) :-
+    k_de_base, table_essai([animal-plante, plante-substance, animal-substance], F),
+    assertion(charger(F)),
+    assertion(\+ k_sortes:paire_disjointe(_, _, _)),
+    assertion(k_sortes:paire_indice(_, _, _)).
+
+% négatif : un axiome, même l'un des trois du § 4.6, fait refuser la table ; il n'exclut donc rien
+test(axiome_refuse, [forall(ancien_axiome(A, B))]) :-
+    vider_table, k_de_base, concept(10, [2], 'noun.animal'), concept(11, [3], 'noun.plant'),
+    table_essai_statuts([A-B-axiome], F),
+    assertion(refusee(F)),
+    assertion(n_exclut_pas(10, 11)),
+    assertion(\+ k_sortes:paire_disjointe(_, _, _)).
+
+% cas limite : un seul axiome parmi des indices suffit
+test(un_axiome_parmi_des_indices_refuse) :-
+    vider_table, k_de_base,
+    table_essai_statuts([animal-plante-indice, plante-substance-indice, animal-substance-axiome], F),
+    assertion(refusee(F)),
+    assertion(\+ k_sortes:paire_disjointe(_, _, _)).
 
 :- end_tests(typage_statut_axiome_indice).
 
 % ======================================================================================================================
-% génératif : la disjonction égale sa définition (paire déclarée, appartenances par la clôture des inclusions, cohérence)
+% génératif : aucune paire ne disjoint (§ 4.7) ; le diagnostic « indices comptés » égale la définition de la disjonction (paire
+% déclarée, appartenances par la clôture des inclusions, cohérence)
 :- begin_tests(typage_sortes_generatif).
 
 sorte_id(personne, 1). sorte_id(animal, 2). sorte_id(plante, 3). sorte_id(substance, 4).
@@ -274,22 +311,23 @@ tirer(Concepts) :-
     Concepts = [10,11,12,13,14,15,16],
     foldl([C, Vs, Vs1]>>(tirer_concept(C, Vs), append(Vs, [C], Vs1)), Concepts, [], _).
 
-test(disjoints_egale_la_definition) :-
+test(indices_egalent_la_definition) :-
     graine(G), set_random(seed(G)), nombre_de_cas(200, N),
-    Axiomes = [animal-plante, animal-personne, plante-personne],
-    table_essai(Axiomes, F),
+    Paires = [animal-plante, animal-personne, plante-personne],
+    table_essai(Paires, F),
     flag(typ_refus, _, 0), flag(typ_disj, _, 0),
     forall(between(1, N, I),
            ( tirer(Cs),
-             (   \+ ( member(C, [1,2,3|Cs]), member(X-Y, Axiomes), sortes_de(C, SC), memberchk(X, SC), memberchk(Y, SC) )
+             (   \+ ( member(C, [1,2,3|Cs]), member(X-Y, Paires), sortes_de(C, SC), memberchk(X, SC), memberchk(Y, SC) )
              ->  (   charger(F) -> true ; ( format(user_error, "graine ~w tirage ~w : table saine refusée~n", [G, I]), fail ) ),
                  forall(( member(A, [1,2,3|Cs]), member(B, [1,2,3|Cs]) ),
-                        (   ( disjoints_attendu(A, B, Axiomes) -> Att = oui ; Att = non ),
-                            ( k_sortes:disjoints(A, B, _) -> Obt = oui ; Obt = non ),
+                        (   ( disjoints_attendu(A, B, Paires) -> Att = oui ; Att = non ),
+                            assertion(n_exclut_pas(A, B)),
+                            ( k_sortes:disjoints_avec_indices(A, B, _) -> Obt = oui ; Obt = non ),
                             ( Att == oui -> flag(typ_disj, D, D + 1) ; true ),
                             (   Att == Obt -> true
                             ;   findall(C-Ps-L, (member(C, Cs), findall(P, typ_ks:inc(C, P), Ps), (typ_ks:lex(C, L) -> true ; L = sans)), K),
-                                format(user_error, "graine ~w tirage ~w : disjoints(~w,~w) attendu ~w obtenu ~w ; K ~w~n",
+                                format(user_error, "graine ~w tirage ~w : indice(~w,~w) attendu ~w obtenu ~w ; K ~w~n",
                                        [G, I, A, B, Att, Obt, K]),
                                 fail ) ))
              ;   % un concept est sous les deux sortes d'une paire déclarée : INV-S1 refuse

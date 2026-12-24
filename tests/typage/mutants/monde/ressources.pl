@@ -9,3 +9,6 @@ wolf(100000104, oiseau).
 wolf(100000301, pissenlit).
 wolf(100000502, 'tête').
 wolf(200000001, transformer).
+wolf(100000501, couronne).
+wolf(100000301, 'dent-de-lion').
+wolf(100000301, '12').
