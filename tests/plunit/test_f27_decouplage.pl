@@ -1162,11 +1162,11 @@ doc_13_diagnostic_interrompu_valide(D) :- doc_13_diagnostic_interrompu(D), valid
 
 :- begin_tests(protocole_1_3).
 
-test(la_version_ecrite_est_la_1_5_et_la_1_3_reste_connue) :-          % D0-b (1.5) : la commande écrit la 1.5 ; la 1.3 reste une version connue
-    protocole:version_protocole(V), assertion(V == "1.5"),
-    protocole:versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5"]).
+test(la_version_ecrite_est_la_1_6_et_la_1_3_reste_connue) :-          % étape 0 de la V1 : la commande écrit la 1.6 ; la 1.3 reste une version connue
+    protocole:version_protocole(V), assertion(V == "1.6"),
+    protocole:versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]).
 test(le_document_1_3_conforme_est_accepte) :- doc_13(D), valide(D, Es), assertion(Es == []).
-test(une_version_inconnue_est_refusee, [forall(member(V, ["1.6", "2.0", "1.12", "1", "1.3.0"]))]) :-
+test(une_version_inconnue_est_refusee, [forall(member(V, ["1.7", "2.0", "1.12", "1", "1.3.0"]))]) :-
     doc_13_valide(D0), maj([protocole], V, D0, D), valide(D, Es), nomme_oui(Es, protocole, R), assertion(V-R == V-oui).
 
 % --- les champs exigés ---

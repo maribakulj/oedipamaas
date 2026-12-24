@@ -542,6 +542,45 @@ omissions soient **mesurées et rapportées** (le rappel conditionne le volume, 
 fait l'objet d'un compte rendu, pas d'un seuil). Le rang d'une notation ne sert jamais à exclure définitivement un code
 (SEL.Q3).
 
+### 7.6 Objectifs progressifs de rappel, de couverture et de volume (proposition du 24/12, à trancher)
+
+Cette section répond à la demande de la propriétaire du 24/12, § 6 : « éviter une situation dans laquelle le moteur
+atteindrait 95 % de précision simplement en ne produisant qu'un nombre insignifiant de codes. Proposer des objectifs
+progressifs de rappel, de couverture et de volume de production, sans diminuer l'exigence de précision. » Le § 7.5 ne
+change pas pour une famille : on qualifie une famille sans seuil de rappel. Les objectifs ci-dessous portent sur la
+**sortie certifiée du moteur entier**, à chaque jalon du chemin vers la V1.
+
+**Grandeurs** (sur un jeu neuf de notices réelles, jamais vu, comme au § 7.3) :
+- **rappel certifié** : part des notations de la référence ouverte (§ 3.3) que la sortie certifiée retrouve justes ;
+- **couverture** : part des notices qui reçoivent au moins un code certifié juste ;
+- **volume** : nombre de codes certifiés justes pour 1 000 notices, estimé avec son intervalle ;
+- publiés à côté : taux d'abstention (notices sans code certifié), précision et coût (§ 7.4).
+
+**Règle.** L'exigence de précision ne baisse jamais. Un jalon n'est atteint que si sa précision **et** ses trois
+planchers le sont ensemble. Une précision atteinte sous les planchers n'est pas un jalon : c'est le cas que la
+propriétaire veut éviter. Les planchers ne s'abaissent pas d'après les sorties du moteur. Si un plancher n'est pas
+atteint, on le publie, et on revoit le plan (audit du 23/12, « Ce qui ferait réviser le plan »), pas le seuil.
+
+Le volume est à peu près le rappel multiplié par le nombre de notations de référence par notice : son plancher se
+déduit de celui du rappel sur la densité observée, et il sert de garde si le jeu de qualification est moins dense que R-B.
+Il est publié en nombre absolu, comme le demande le § 7.4.
+
+**Planchers proposés** (ordre de grandeur : 3,9 notations de référence par notice sur R-B ; rappel du flux actuel
+0,42 ; estimations de l'audit pour J1 et J2) :
+
+| jalon | après | précision de la sortie certifiée | rappel certifié | couverture | volume (justes pour 1 000 notices) |
+|---|---|---|---|---|---|
+| J1 | étapes 0 à 2 | niveau B (§ 7.2) | ≥ 0,10 | ≥ 25 % | ≥ 400 |
+| J2 | étapes 3 à 5 | niveau B | ≥ 0,20 | ≥ 45 % | ≥ 750 |
+| V1 (J3) | étape 6 | niveau A | ≥ 0,25 | ≥ 55 % | ≥ 1 000 |
+| après la V1 | | niveau A | croissant à chaque version | croissante | croissant |
+
+Les planchers de J1 et J2 sont sous les estimations de l'audit (rappel de 0,15 à 0,20 pour J1, de 0,20 à 0,35 pour J2),
+pour qu'un jalon manqué signale un vrai défaut du plan et non un aléa. Le plancher de la V1 est fixé au milieu de
+l'estimation, parce qu'une V1 qui retrouverait moins du quart des notations ne serait pas un premier ensemble
+substantiel. Ces nombres sont **à trancher par la propriétaire** (question QC-4, § 11) ; tant qu'ils ne le sont pas, ils
+sont publiés à titre indicatif à chaque mesure, sans arrêter aucun travail.
+
 ## 8. Reproductibilité (§ 11 de la demande)
 
 - **Avant tout lancement** : ce protocole est figé par un commit (empreinte reportée au journal) ; la liste des systèmes,
@@ -611,3 +650,7 @@ Seules celles qui changent une garantie, engagent une dépense ou demandent une 
   Iconclass de 19 collections) pourrait estimer la fréquence réelle des familles (critère V) hors de nos textes. La licence
   des métadonnées de chaque collection n'est pas vérifiée. Proposition : l'employer seulement pour des fréquences agrégées
   par famille, sans republier de titre, après vérification des licences par collection.
+- **QC-4 (objectifs progressifs, 24/12).** Les planchers de rappel certifié, de couverture et de volume par jalon (§ 7.6) :
+  J1 ≥ 0,10 / 25 % / 400 ; J2 ≥ 0,20 / 45 % / 750 ; V1 ≥ 0,25 / 55 % / 1 000 codes justes pour 1 000 notices, la précision
+  restant au niveau B puis A. Options : les adopter ; les relever (V1 à 0,35, haut de l'estimation de l'audit) ; ne fixer
+  que la V1 et publier les jalons sans plancher.
