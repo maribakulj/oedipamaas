@@ -208,7 +208,9 @@ La sortie de `estimation_pool.py` gagne la clé `intervalles` ; les autres clés
     N3 du pool × langue, qu'elle soit sortie ou non. Des π différents entre les codes d'une cellule (indécidables
     compris) contredisent aussi la déclaration : `Erreur`, sans repli. Un code sans famille N3 est contrôlé par (1) dès
     qu'une famille demandée le contient. Des π différents sont admis entre langues, et entre familles qu'aucune famille
-    demandée ne réunit.
+    demandée ne réunit. **Limite** (identique à main) : sans `--famille`, ou hors de toute famille demandée, un code
+    sans famille N3 n'entre dans aucune ligne et son π n'est pas contrôlé ; il reste soumis au contrôle d'appartenance
+    à la vue déclarée, et n'ouvre aucun statut `"decisionnel"`.
   - **Option non répétable** : `--plan-probabilites-egales` donnée deux fois, même avec la même vue, est une erreur.
   - Seul un statut `"decisionnel"` permet une décision de qualification ; les niveaux sont émis tels quels dans les deux
     cas. Ces contrôles sont nécessaires, pas suffisants : la déclaration elle-même (vue tirée et un
