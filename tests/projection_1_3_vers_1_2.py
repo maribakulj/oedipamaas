@@ -1,4 +1,8 @@
-"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), étendue à la 1.4 (F-37, amendement A1) et à la 1.5 (D0-b, D-r), pour comparer la sortie à des références ÉCRITES EN 1.2.
+"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), étendue à la 1.4 (F-37, amendement A1), à la 1.5 (D0-b, D-r) et à la 1.6 (étape 0 de la V1), pour comparer la sortie à des références ÉCRITES EN 1.2.
+
+LA 1.6 (étape 0 de la V1, 24/12). La commande écrit le protocole 1.6 : la forme de la 1.5, sans champ ajouté ni retiré ; seule une règle de cohérence du
+validateur change (appui_lexical_direct => compilation « compilee »). La projection traite une ligne ou un manifeste 1.6 comme une 1.5. Elle ne défait
+PAS le changement d'usage de l'étape 0 : les références le portent (tests/donnees_flux/LISEZMOI.md).
 
 LA 1.5 (D0-b, D-r). La commande écrit le protocole 1.5 : la 1.4 plus `lecture` {genre, ancrage, strict} (document du noyau sans erreur qui a un texte de figure),
 `versions.marqueurs_recit` {version, empreinte} (la liste M du récit rapporté) et, au manifeste, `documents_par_ancrage` {requis, par_construction}. La projection accepte
@@ -68,7 +72,7 @@ PHRASE_QUALIFICATION_1_3 = ("; complet est décisionnel (suffisantes et vérific
 
 # La liste fermée de ce que la 1.3 ajoute à une ligne (§ 4), par niveau ; les autres changements sont des réécritures (protocole, qualification,
 # valeurs dérivées par la vue couplée), dites dans le docstring.
-VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5")
+VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5", "1.6")
 CLES_AJOUTEES_PAR_LA_1_5 = {"document": ("lecture", "versions.marqueurs_recit"), "manifeste": ("documents_par_ancrage",)}
 CLES_LECTURE = {"genre", "ancrage", "strict", "marqueurs_sans_portee"}
 CLES_AJOUTEES_PAR_LA_1_4 = {"document": ("declarations", "figure"), "manifeste": ("documents_sans_description",)}
@@ -197,9 +201,11 @@ def _retirer_ajouts_1_5(ligne):
 
 
 def projeter_ligne(ligne, *, vue_couplee=False):
-    """La ligne de sortie 1.3, 1.4 ou 1.5 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
+    """La ligne de sortie 1.3, 1.4, 1.5 ou 1.6 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
     _exiger(isinstance(ligne, dict) and ligne.get("protocole") in VERSIONS_PROJETABLES,
             f"protocole : {VERSIONS_PROJETABLES} attendu, obtenu {ligne.get('protocole') if isinstance(ligne, dict) else ligne!r}")
+    if ligne["protocole"] == "1.6":
+        ligne = {**ligne, "protocole": "1.5"}       # la 1.6 a la forme de la 1.5
     if ligne["protocole"] == "1.5":
         ligne = _retirer_ajouts_1_5(ligne)         # la 1.5 = la 1.4 + lecture + versions.marqueurs_recit : retirés, la ligne est une 1.4
         ligne["protocole"] = "1.4"
@@ -244,10 +250,12 @@ def projeter_ligne(ligne, *, vue_couplee=False):
 
 
 def projeter_manifeste(m, *, vue_couplee=False):
-    """Le manifeste 1.3, 1.4 ou 1.5 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques` (ni, en 1.4, `documents_sans_description`),
+    """Le manifeste 1.3, 1.4, 1.5 ou 1.6 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques` (ni, en 1.4, `documents_sans_description`),
     `incomplets` couplé (somme)."""
     _exiger(isinstance(m, dict) and m.get("protocole") in VERSIONS_PROJETABLES,
             f"manifeste : protocole {VERSIONS_PROJETABLES} attendu, obtenu {m.get('protocole') if isinstance(m, dict) else m!r}")
+    if m["protocole"] == "1.6":
+        m = {**m, "protocole": "1.5"}               # la 1.6 a la forme de la 1.5
     if m["protocole"] == "1.5":
         pa = m.get("documents_par_ancrage")
         _exiger(isinstance(pa, dict) and set(pa) == {"requis", "par_construction"}

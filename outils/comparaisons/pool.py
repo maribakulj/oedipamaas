@@ -364,22 +364,50 @@ def taille_attendue(texte, listes, univers_k, jugements):
                Fraction(0))
 
 
+def quotas_textes(textes, attendus_par_texte, par_langue=TEXTES_PAR_LANGUE, plafond=PLAFOND):
+    """Nombre k_L de textes à annoter par langue, fixé AVANT le tirage (BANC § 3.2 : « au-delà, le nombre de textes est
+    réduit avant le tirage, jamais les profondeurs »), sans dépendre de l'ordre tiré :
+
+        part_L = plafond × par_langue / somme des par_langue = plafond / nombre de langues (même demande par langue)
+        m_L    = somme des tailles attendues des textes de L dans `textes` (l'ensemble commun) / N_L
+        k_L    = min(par_langue, N_L, partie entière de part_L / m_L)
+
+    Si m_L = 0 (aucun couple nouveau attendu dans L), le plafond ne borne pas L. La part qu'une langue n'emploie pas
+    n'est pas reportée sur une autre. k_L <= 0 pour une langue : Erreur. `attendus_par_texte` : fonction
+    texte -> nombre attendu de couples nouveaux (taille_attendue). Renvoie langue -> {textes_retenus (k_L),
+    textes_de_l_ensemble_commun (N_L), taille_attendue_moyenne (m_L), part_du_plafond (part_L)}."""
+    langues = sorted({k[0] for k in textes})
+    res = {}
+    for lg in langues:
+        de_la_langue = [k for k in textes if k[0] == lg]
+        nombre = len(de_la_langue)
+        moyenne = Fraction(sum((attendus_par_texte(k) for k in de_la_langue), Fraction(0))) / nombre
+        part = Fraction(plafond) / len(langues)
+        k_l = min(par_langue, nombre)
+        if moyenne:
+            k_l = min(k_l, part // moyenne)
+        if k_l <= 0:
+            raise Erreur("le plafond (%s couples attendus, %s textes par langue) ne laisse aucun texte en %s (part %.2f, "
+                         "taille attendue moyenne %.2f)" % (plafond, par_langue, lg, float(part), float(moyenne)))
+        res[lg] = {"textes_retenus": k_l, "textes_de_l_ensemble_commun": nombre, "taille_attendue_moyenne": moyenne,
+                   "part_du_plafond": part}
+    return res
+
+
 def selectionner_textes(textes, attendus_par_texte, par_langue=TEXTES_PAR_LANGUE, plafond=PLAFOND, graine=GRAINE):
-    """Les `par_langue` premiers textes de chaque langue dans l'ordre tiré d'avance, entrelacés (en, fr, en, fr, ...).
-    Le nombre de textes gardés se fixe AVANT tout tirage (BANC § 3.2) : on parcourt cet entrelacement et on s'arrête
-    avant que la somme des tailles attendues dépasse le plafond. Les profondeurs ne changent jamais, rien n'est retiré
-    après le tirage ; la taille réalisée peut dépasser le plafond par le hasard. `attendus_par_texte` : fonction
-    texte -> nombre attendu de couples nouveaux (taille_attendue). Renvoie (retenus, retirés_par_le_plafond)."""
-    ordres = [ordre_textes([k for k in textes if k[0] == lg], graine)[:par_langue]
-              for lg in sorted({k[0] for k in textes})]
-    entrelaces = [o[i] for i in range(par_langue) for o in ordres if i < len(o)]
-    total, n = 0, 0
-    for k in entrelaces:
-        total += attendus_par_texte(k)
-        if total > plafond:
-            break
-        n += 1
-    return entrelaces[:n], entrelaces[n:]
+    """Tirage aléatoire simple de k_L textes par langue (quotas_textes) : les k_L premiers de L dans l'ordre tiré
+    d'avance, entrelacés (en, fr, en, fr, ...). La fraction de tirage de L est donc k_L / N_L (BANC § 3.2). La taille des
+    textes tirés n'est pas regardée : leur taille attendue peut dépasser le plafond, elle est déclarée au rapport,
+    jamais rognée ; les profondeurs ne changent jamais. Renvoie (retenus, retirés_par_le_plafond), les retirés étant
+    ceux des `par_langue` premiers de chaque langue au-delà de k_L."""
+    quotas = quotas_textes(textes, attendus_par_texte, par_langue, plafond)
+    ordres = {lg: ordre_textes([k for k in textes if k[0] == lg], graine)[:par_langue] for lg in quotas}
+    retenus, retires = [], []
+    for i in range(par_langue):
+        for lg, o in ordres.items():
+            if i < len(o):
+                (retenus if i < quotas[lg]["textes_retenus"] else retires).append(o[i])
+    return retenus, retires
 
 
 # ------------------------------------------------------------------ jugements c5 (BANC § 3.1)
@@ -705,12 +733,8 @@ def construire(systemes, textes, univers_tout, univers_k, c5, dossier_iconclass,
             attendus[k] = taille_attendue(k, par_texte[k], u_k, jugements)
         return attendus[k]
 
+    quotas = quotas_textes(communs, attendu, par_langue, plafond)      # pour le rapport
     retenus, retires = selectionner_textes(communs, attendu, par_langue, plafond, graine)
-    for k in retires:
-        attendu(k)                                           # pour le rapport (textes au-delà de l'arrêt)
-    if not retenus:
-        raise Erreur("le plafond (%s couples attendus, %s textes par langue) ne laisse aucun texte"
-                     % (plafond, par_langue))
     pools = {}
     for k in retenus:
         pools[k] = pool_du_texte(k, par_texte[k], u_k, graine)
@@ -754,7 +778,7 @@ def construire(systemes, textes, univers_tout, univers_k, c5, dossier_iconclass,
         jsonl("hybrides/%s.jsonl" % s, hybrides[s])
         jsonl("hybrides/%s.textes.jsonl" % s, hybrides_textes[s])
 
-    rapport = faire_rapport(corpus, communs, exclus, retenus, retires, par_texte, pools, jugements, feuilles,
+    rapport = faire_rapport(corpus, communs, exclus, retenus, retires, quotas, par_texte, pools, jugements, feuilles,
                             attendus, par_langue, plafond, graine, sel, precedentes)
     ecrire_json(os.path.join(sortie, "rapport_pool.json"), rapport)
     sorties.append("rapport_pool.json")
@@ -771,10 +795,10 @@ def construire(systemes, textes, univers_tout, univers_k, c5, dossier_iconclass,
     return rapport
 
 
-def faire_rapport(corpus, communs, exclus, retenus, retires, par_texte, pools, jugements, feuilles,
+def faire_rapport(corpus, communs, exclus, retenus, retires, quotas, par_texte, pools, jugements, feuilles,
                   attendus, par_langue, plafond, graine, sel, precedentes):
-    """rapport_pool.json : tailles par texte, par langue, par système ; nouveaux, réemplois ; taille attendue (celle
-    que le plafond borne) et réalisée (BANC § 3.2) ; exclus (BANC § 5)."""
+    """rapport_pool.json : tailles par texte, par langue, par système ; nouveaux, réemplois ; k_L et taille moyenne qui
+    le fixe, taille attendue des textes retenus et taille réalisée (BANC § 3.2) ; exclus (BANC § 5)."""
     langues = sorted({k[0] for k in corpus})
 
     def ident(k):
@@ -837,6 +861,9 @@ def faire_rapport(corpus, communs, exclus, retenus, retires, par_texte, pools, j
         "textes_retenus": textes,
         "textes_retires_par_le_plafond": [dict(ident(k), couples_nouveaux_attendus=float(attendus[k]))
                                           for k in retires],
+        "selection_des_textes": {lg: dict(q, taille_attendue_moyenne=float(q["taille_attendue_moyenne"]),
+                                          part_du_plafond=float(q["part_du_plafond"]))
+                                 for lg, q in quotas.items()},   # BANC § 3.2 : k_L fixé avant le tirage
         "taille_attendue": {                                  # BANC § 3.2 : couples nouveaux des textes gardés
             "total": float(sum((attendus[k] for k in retenus), Fraction(0))),
             "par_langue": {lg: float(sum((attendus[k] for k in retenus if k[0] == lg), Fraction(0)))

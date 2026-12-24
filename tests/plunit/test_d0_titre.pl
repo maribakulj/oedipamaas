@@ -969,7 +969,7 @@ derniere_ligne_json(Out, D) :-
 
 % ------------------------------------------------------------------------------------------------------------------
 % A1 (C4, côté CI) : test DIFFÉRENTIEL, sans empreinte figée. Pour des documents sans titre, plusieurs écritures équivalentes d'après la doc (R1 : le texte d'un
-% genre autre que titre est la description ; le genre par défaut est `inconnu`) ont la même sortie, aucun champ additif, et le protocole est la 1.5.
+% genre autre que titre est la description ; le genre par défaut est `inconnu`) ont la même sortie, aucun champ additif, et le protocole est la 1.6.
 
 docs_differentiel(Docs) :-
     donnees_ci_descriptions(Ds), findall(T, member(d(fr, T), Ds), TFr), findall(T, member(d(en, T), Ds), TEn),
@@ -995,7 +995,7 @@ test(des_ecritures_equivalentes_sans_titre_ont_la_meme_sortie_sans_champ_additif
               member(V, [a, b, c, d, e]), format(string(Iv), "diff|~w|~w|~w", [N, V, B]), par_id(Sorties, Iv, Sv),
               (   get_dict(erreur, Sv, E), E \== null -> Pb = erreur(Iv)
               ;   champs_additifs(Sv, Cs), Cs \== [] -> Pb = champ_additif(Iv, Cs)
-              ;   get_dict(protocole, Sv, P), P \== "1.5" -> Pb = protocole(Iv, P)
+              ;   get_dict(protocole, Sv, P), P \== "1.6" -> Pb = protocole(Iv, P)
               ;   sortie_sans_id(Sv, Fv), Fv \== Fa -> cles_ecart(Fv, Fa, Cles), Pb = difference(Iv, Cles) ) ),
             Problemes),
     rapporter(Problemes), assertion(Problemes == []).
@@ -1060,10 +1060,10 @@ mentionne(Es, Champ) :- member(erreur(Champ, _), Es), !.
 
 :- begin_tests(protocole_1_4, [condition(chaine_ou_saut(protocole_1_4))]).
 
-% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.5 (version écrite depuis D0-b)
-test(toute_ligne_porte_le_protocole_1_5) :-
+% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.6 (version écrite depuis l'étape 0 de la V1)
+test(toute_ligne_porte_le_protocole_1_6) :-
     lot_declaration(S1), lot_equivalence(S2), docs_differentiel(_), append(S1, S2, Toutes),
-    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.5", get_dict(document, S, Id) ), Pbs),
+    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.6", get_dict(document, S, Id) ), Pbs),
     rapporter(Pbs), assertion(Pbs == []),
     assertion(Toutes \== []).
 

@@ -82,7 +82,7 @@ pool) sont des données : elles vont sous `/home/user/donnees/`, jamais dans le 
 - `--sel` : fichier `cle/sel.hex` d'une exécution, pour la rejouer à l'identique.
 
 Arrêts sans écriture (pas de valeur par défaut) : ligne O sans `niveau`, `s1_b2` ou `classe_d_usage` ; aucun libellé
-dans `txt/<langue>/` (langues des textes et anglais) ; plafond qui ne laisse aucun texte, ou pool vide ; notation de U-K
+dans `txt/<langue>/` (langues des textes et anglais) ; plafond qui ne laisse aucun texte dans une langue (k_L = 0), ou pool vide ; notation de U-K
 hors U-tout sans clé ni parenthèse (celles-là sont hors U-tout par définition, § 2.7) ; U-K vide alors que O conclut des codes ; `--sel` mal formé ; `--reemploi` incomplet ou incohérent.
 
 ## Sorties du dossier
@@ -95,7 +95,7 @@ hors U-tout sans clé ni parenthèse (celles-là sont hors U-tout par définitio
 | `cle/cle.jsonl` | un couple des feuilles par ligne : `id`, `texte_id`, texte, `notation`, `systemes`, `rangs`, `rangs_u_k`, `o_c`, `tire_par`, `probabilite`, `probabilite_fraction` |
 | `hybrides/H1.jsonl`, `H2`, `H3` et `.textes.jsonl` | format commun, sur tout l'ensemble commun ; `temps_cpu` et `temps_mur` sont null (non mesurés) |
 | `cle/sel.hex` | sel secret de l'exécution (32 octets en hexadécimal) ; ne sort jamais avec les feuilles |
-| `rapport_pool.json` | tailles par texte, langue et système ; nouveaux, réemplois ; taille attendue et réalisée ; textes exclus et raisons ; textes retirés par le plafond ; vue O-c ; c5 ; exécutions précédentes |
+| `rapport_pool.json` | tailles par texte, langue et système ; nouveaux, réemplois ; k_L, N_L, taille moyenne et part du plafond par langue ; taille attendue et réalisée ; textes exclus et raisons ; textes retirés par le plafond ; vue O-c ; c5 ; exécutions précédentes |
 | `MANIFESTE.json` | sha256 des entrées, du code et des sorties ; commit ; configuration |
 
 **Ne remettre aux annotateurs qu'une copie de `feuilles/`**, dans leur propre dossier : `pool.jsonl`, `cle/` (dont le
@@ -109,14 +109,32 @@ sel) et les autres fichiers disent les systèmes. Ils ne doivent avoir accès ni
 - Tirage, indépendant par système : u = 64 premiers bits de SHA-256 de la liste JSON compacte
   `[graine,"tirage",systeme,langue,fiche,type_de_texte,notation]` ; retenu si u / 2^64 < p. Un texte ajouté ne change pas
   le tirage des autres.
-- Ordre des textes : tri par SHA-256 de `[graine,"ordre-textes",langue,fiche,type_de_texte]`. On prend les N premiers de
-  chaque langue dans l'ensemble commun, entrelacés (en, fr, …).
-- Plafond (§ 3.2, « le nombre de textes est réduit avant le tirage »), lecture stricte : il s'applique à chaque exécution
-  (`--plafond`, défaut 4 000) et porte sur la taille **attendue** (somme des probabilités d'inclusion des couples
-  nouveaux, réemplois c5 et exécutions précédentes déduits). Le nombre de textes gardés se fixe avant tout tirage : on parcourt l'entrelacement et
-  on s'arrête avant de dépasser le plafond attendu. Le tirage ne porte ensuite que sur les textes gardés et ne retire
-  rien après coup. Les profondeurs ne changent jamais. La taille réalisée peut dépasser le plafond par le hasard ; le
-  rapport donne l'attendue (`taille_attendue`, `couples_nouveaux_attendus`) et la réalisée (`taille_realisee`).
+- Ordre des textes : tri par SHA-256 de `[graine,"ordre-textes",langue,fiche,type_de_texte]`. On prend les k_L premiers
+  de chaque langue L dans l'ensemble commun, entrelacés (en, fr, …).
+- Tirage du jeu indépendant : hors de cet outil. Le plan de `outils/qualification/tirer_jeu_independant.py` n'est pas
+  vérifié ; ce script ne sert à aucun tirage de qualification tant que ce point reste ouvert (§ 7.3 du protocole).
+- Plafond (§ 3.2, « le nombre de textes est réduit avant le tirage ») : il s'applique à chaque exécution (`--plafond`,
+  défaut 4 000) et porte sur la taille **attendue** (somme des probabilités d'inclusion des couples nouveaux, réemplois
+  c5 et exécutions précédentes déduits). Le nombre de textes par langue est fixé avant le tirage, sans regarder la taille
+  des textes tirés :
+  - part_L = plafond × textes_par_langue / somme des textes_par_langue, soit plafond / nombre de langues de l'ensemble
+    commun (la demande est la même dans chaque langue) ;
+  - m_L = moyenne des tailles attendues des N_L textes de L de **tout** l'ensemble commun ;
+  - k_L = min(textes_par_langue, N_L, partie entière de part_L / m_L). Si m_L = 0, le plafond ne borne pas L. La part
+    qu'une langue n'emploie pas n'est pas reportée sur une autre. k_L = 0 dans une langue : arrêt.
+
+  Puis tirage aléatoire simple de k_L textes de L (les k_L premiers de l'ordre ci-dessus) : la fraction de tirage k_L/N_L
+  est exacte (exécution sans `--reemploi` ; voir la limite ci-dessous). Le tirage des couples ne porte que sur ces textes
+  et ne retire rien après coup ; les profondeurs ne changent jamais. La taille attendue des textes retenus, comme la
+  taille réalisée, **peut dépasser le plafond** (textes plus gros que la moyenne, hasard des couples) : elles sont
+  déclarées au rapport, jamais rognées. Le plafond n'est borné qu'en moyenne sur les ordres de textes. Le rapport donne
+  k_L, N_L, m_L et part_L (`selection_des_textes`), la taille attendue des textes retenus (`taille_attendue`,
+  `couples_nouveaux_attendus`) et la réalisée (`taille_realisee`).
+
+  Règle antérieure, abandonnée : on parcourait l'entrelacement et on s'arrêtait avant que la taille attendue cumulée
+  dépasse le plafond. La taille attendue ne le dépassait jamais, mais l'arrêt dépendait de la taille des textes tirés :
+  près du plafond, les grands textes étaient annotés moins souvent que la fraction déclarée (simulation : z = −5,9), et
+  les poids d'inclusion déclarés étaient faux.
 - Identifiants opaques et ordres des feuilles : HMAC-SHA256, sous un sel secret, de `[graine,type,...]` (`id`,
   `texte`, `ordre`, `ordre-feuille`). Le sel (32 octets de l'aléa du système) est tiré à chaque exécution et écrit dans
   `cle/sel.hex` ; `--sel` le reprend. Le **tirage** ne dépend pas du sel : graine publique, reproductible par tous. Deux
@@ -145,7 +163,7 @@ sel) et les autres fichiers disent les systèmes. Ils ne doivent avoir accès ni
 - Jugements d'entrée : JSON {id: {reponse, specificite}}, liste JSON ou JSONL d'objets {id, reponse, specificite}.
 
 Fonctions publiques : `probabilite_rang`, `probabilite_union`, `tire`, `vue_c`, `candidats_du_texte`, `pool_du_texte`,
-`hybrides_du_texte`, `ensemble_commun`, `ordre_textes`, `taille_attendue`, `selectionner_textes`, `charger_c5`, `feuilles_et_cle`,
+`hybrides_du_texte`, `ensemble_commun`, `ordre_textes`, `taille_attendue`, `quotas_textes`, `selectionner_textes`, `charger_c5`, `feuilles_et_cle`,
 `lire_jugements`, `charger_execution`, `lire_sel`, `construire` (`pool.py`) ; `joindre`, `estimer`
 (`estimation_pool.py`, qui réexporte `lire_jugements`).
 
@@ -235,14 +253,15 @@ par strate du § 4.3.
 - **H2** : « absent de L1b » = hors des 200 rangs de L1b. Un code de O-tout dans ce cas est placé après ceux qui y sont,
   par score ordinal puis notation (scores écrits −1, −2, …, sous tout score BM25) : son score BM25 n'est pas connu
   au-delà du rang 200, cet ordre n'est pas celui que BM25 lui donnerait.
-- **Plafond et fraction de tirage** : l'arrêt dépend de la taille attendue du texte suivant ; près du plafond, la
-  fraction de tirage d'une langue (poids de la ligne `globale`) n'est pas celle d'un tirage de taille fixée d'avance.
-
 - **Réemploi du 14/12** : `reemplois.json` ne porte pas le texte, et `c5_ablations/` n'a pas les feuilles du 14/12. Le
   texte est contrôlé à l'octet quand une feuille de c5 porte le même texte ; sinon le couple est réemployé et listé au
   rapport (`c5.reemplois_1412_texte_non_controle`).
-- **Plafond après une exécution précédente** : la taille attendue d'un texte déjà tiré compte encore ses candidats non
-  jugés, qui ne seront pas tirés à graine et listes égales. Elle est alors surestimée : moins de textes, jamais plus.
+- **Plafond après une exécution précédente** : m_L suit la même formule, sur tout l'ensemble commun, textes déjà tirés
+  compris. Un couple jugé (c5 ou exécution précédente) y compte pour 0 ; un candidat d'un texte déjà tiré qui n'a pas été
+  tiré compte encore pour sa probabilité, alors qu'il ne le sera pas à graine et listes égales. m_L est alors surestimée :
+  k_L plus petit, jamais plus grand, que si ces candidats comptaient pour 0. À graine égale, l'ordre des textes est le
+  même et les textes déjà tirés sont repris en tête. Comme m_L dépend alors des couples jugés, donc des textes tirés à
+  l'exécution précédente, **l'exactitude de la fraction k_L/N_L n'est pas établie avec `--reemploi`** (non simulé).
 - **Tirage public** : qui aurait le code, les sorties ou le corpus pourrait, malgré le sel, inférer statistiquement des
   propriétés d'un texte d'après les couples tirés (les probabilités < 1 se recalculent). Le sel protège les
   identifiants et les ordres ; l'isolement de l'annotateur reste nécessaire.

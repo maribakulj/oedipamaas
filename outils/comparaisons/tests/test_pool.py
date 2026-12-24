@@ -78,8 +78,9 @@ def test_plafond_retire_des_textes_pas_des_profondeurs():
     textes = [(lg, i, "positif") for lg in ("en", "fr") for i in range(5)]
     sans, rien = pool.selectionner_textes(textes, lambda k: 30, par_langue=3, plafond=1000)
     assert len(sans) == 6 and rien == [] and [k[0] for k in sans] == ["en", "fr"] * 3
+    # part de chaque langue : 100 / 2 = 50 ; k = partie entière de 50 / 30 = 1 (README, lot 5)
     avec, retires = pool.selectionner_textes(textes, lambda k: 30, par_langue=3, plafond=100)
-    assert avec == sans[:3] and retires == sans[3:]                # préfixe de l'ordre tiré d'avance
+    assert avec == sans[:2] and retires == sans[2:]                # préfixe de l'ordre tiré d'avance
 
 
 def test_hybrides():
@@ -271,8 +272,8 @@ def test_bout_en_bout(tmp_path):
 
 def test_plafond_sur_la_taille_attendue(tmp_path):
     """§ 3.2 : quatre textes communs, L0 seul avec 30 codes (attendu 10 + 20/5 = 14 par texte), dont un couple jugé
-    dans c5 au rang 2 (13 pour ce texte) : 55 attendus. Plafond 55 : quatre textes ; 54 : trois, quel que soit le
-    tirage."""
+    dans c5 au rang 2 (13 pour ce texte, en fr) : 55 attendus. Moyennes : en 14, fr 13,5 ; part = plafond / 2. Plafond
+    56 : part 28, deux textes par langue ; 54 : part 27, un texte en en, deux en fr, quel que soit le tirage."""
     args = monter(tmp_path)
     textes = [K1, K2, K3, ("en", 4, "indetermine"), ("fr", 5, "positif")]
     for s in pool.SOURCES:
@@ -281,12 +282,17 @@ def test_plafond_sur_la_taille_attendue(tmp_path):
         jsonl(tmp_path / (s + ".textes.jsonl"),
               [{"systeme": s, "langue": k[0], "fiche": k[1], "type_de_texte": k[2], "etat": "complet",
                 "nombre_couples": 30 if s == "L0" else 0} for k in textes])
-    r = pool.construire(sortie=str(tmp_path / "s55"), plafond=55, **args)
+    r = pool.construire(sortie=str(tmp_path / "s56"), plafond=56, **args)
     assert r["total"]["textes"] == 4 and not r["plafond_applique"]
     assert r["taille_attendue"] == {"total": 55.0, "par_langue": {"en": 28.0, "fr": 27.0}}
     assert r["taille_realisee"]["total"] == r["total"]["couples_nouveaux"]
     r = pool.construire(sortie=str(tmp_path / "s54"), plafond=54, **args)
     assert r["total"]["textes"] == 3 and r["plafond_applique"]
+    assert r["selection_des_textes"] == {
+        "en": {"textes_retenus": 1, "textes_de_l_ensemble_commun": 2, "taille_attendue_moyenne": 14.0,
+               "part_du_plafond": 27.0},
+        "fr": {"textes_retenus": 2, "textes_de_l_ensemble_commun": 2, "taille_attendue_moyenne": 13.5,
+               "part_du_plafond": 27.0}}
     (retire,) = r["textes_retires_par_le_plafond"]
     assert r["taille_attendue"]["total"] == 55.0 - retire["couples_nouveaux_attendus"]
 

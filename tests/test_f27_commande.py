@@ -77,8 +77,8 @@ def invariants_1_3(ligne):
         if ligne.get("interruption_diagnostique", "absent") is not None:
             v.append(f"ligne en erreur : interruption_diagnostique {ligne.get('interruption_diagnostique', 'absent')!r} au lieu de null (A-1)")
         return v
-    if ligne.get("protocole") != "1.5":      # D0-b : la commande écrit la 1.5 (la 1.4 plus lecture ; la 1.3 plus declarations et figure, facultatifs)
-        v.append(f"protocole {ligne.get('protocole')!r} au lieu de '1.5'")
+    if ligne.get("protocole") != "1.6":      # étape 0 de la V1 : la commande écrit la 1.6 (la forme de la 1.5 : la 1.4 plus lecture)
+        v.append(f"protocole {ligne.get('protocole')!r} au lieu de '1.6'")
     for ch in ("complet", "complet_diagnostic"):
         if not isinstance(ligne.get(ch), bool):
             v.append(f"{ch} n'est pas un booléen : {ligne.get(ch)!r}")
@@ -226,7 +226,7 @@ def _code(notation, statut="etabli", etat="calculee", nec=True, complet=True, cd
 
 
 def _ligne(codes, complet=True, cd=True, interruption=None, diag=None, ecartes=(), sans=()):
-    return {"protocole": "1.5", "document": "d", "erreur": None, "complet": complet, "complet_diagnostic": cd,
+    return {"protocole": "1.6", "document": "d", "erreur": None, "complet": complet, "complet_diagnostic": cd,
             "interruption": interruption, "interruption_diagnostique": diag, "codes": codes, "ecartes": None if ecartes is None else list(ecartes),
             "diagnostic": {"sans_suffisante": None if sans is None else list(sans)}}
 
@@ -304,7 +304,7 @@ def test_verificateur_a1_refuse_la_completude_par_vacuite_et_les_formes_voisines
 def test_verificateur_a1_la_ligne_en_erreur_est_false_et_null():
     """SPEC § 7, A-1 : une ligne en erreur : complet_diagnostic false, interruption_diagnostique null."""
     erreur = {"code": "id_manquant", "champ": "id", "message": "m"}
-    bonne = {"protocole": "1.5", "document": "d", "erreur": erreur, "complet_diagnostic": False, "interruption_diagnostique": None}
+    bonne = {"protocole": "1.6", "document": "d", "erreur": erreur, "complet_diagnostic": False, "interruption_diagnostique": None}
     assert invariants_1_3(bonne) == []
     assert invariants_1_3({**bonne, "complet_diagnostic": True}) != []                                           # la baseline n'est pas celle d'une erreur
     assert invariants_1_3({**bonne, "interruption_diagnostique": {"cause": "budget", "necessaires_interrompues": 0}}) != []
@@ -455,10 +455,10 @@ def _lignes(sorties):
 
 
 @bout_en_bout
-def test_la_commande_ecrit_le_protocole_1_5(r1):      # D0-b : la 1.5 ; les invariants 1.3 de ce fichier y restent vrais
+def test_la_commande_ecrit_le_protocole_1_6(r1):      # étape 0 de la V1 : la 1.6 ; les invariants 1.3 de ce fichier y restent vrais
     for k, (lignes, manif) in ((k, v) for k, v in r1.items() if k != "dossier"):
-        assert manif["protocole"] == "1.5", (k, manif["protocole"])
-        assert all(l["protocole"] == "1.5" for l in lignes), k
+        assert manif["protocole"] == "1.6", (k, manif["protocole"])
+        assert all(l["protocole"] == "1.6" for l in lignes), k
 
 
 @bout_en_bout
@@ -509,14 +509,43 @@ def test_la_vue_1_2_deduite_est_la_sortie_de_main_en_budget_seul(r1, tmp_path):
 @bout_en_bout
 def test_un_calcul_complet_est_celui_de_main_aux_champs_nouveaux_pres(r1, tmp_path):
     """I-F27-2 : en calcul complet, mêmes codes, statuts, preuves, verdicts, exploitabilités et `ecartes` que main ; seuls s'ajoutent
-    complet_diagnostic: true, necessaire_etat, interruption_diagnostique: null."""
+    complet_diagnostic: true, necessaire_etat, interruption_diagnostique: null.
+    Étape 0 de la V1 (24/12), seules exclusions ajoutées, pour les seuls codes appui_lexical_direct sur main (_sans_les_ecarts_de_l_etape_0) :
+    requête non `compilee` : exploratoire ici, `usage.classe` et `usage.raison` ne sont pas comparés ; requête `compilee` : seul le texte de
+    `usage.raison` change, par l'insertion de « définition compilée, » après « code complet, » (rien d'autre : la classe reste comparée)."""
     main = commande_de_main(tmp_path)
     l12s, _ = lot(tmp_path, "main_complet", DOCS, "--delai-ms", DELAI_R1, "--diagnostic", commande=main)
     for l12, l13 in zip(l12s, r1[300000][0]):
         assert l13["complet"] is True and l13["complet_diagnostic"] is True and l13["interruption_diagnostique"] is None
-        assert l12["codes"] == [_sans_champs_1_3(c) for c in l13["codes"]], l13["document"]
+        codes13 = [_sans_champs_1_3(c) for c in l13["codes"]]
+        assert len(l12["codes"]) == len(codes13), l13["document"]
+        paires = [_sans_les_ecarts_de_l_etape_0(c12, c13) for c12, c13 in zip(l12["codes"], codes13)]
+        assert [a for a, _ in paires] == [b for _, b in paires], l13["document"]
         assert l12["ecartes"] == l13["ecartes"] and l12["diagnostic"] == l13["diagnostic"]
         assert l12["complet"] is True and l12["interruption"] is None
+
+
+def _sans_les_ecarts_de_l_etape_0(c12, c13):
+    """La paire (code de main, code de la branche) sans les seuls écarts voulus de l'étape 0, si le code de main est appui_lexical_direct.
+    Requête non `compilee` : le code de la branche doit être exploratoire ; `usage.classe` et `usage.raison` sont retirés des deux.
+    Requête `compilee` : la raison de la branche doit être celle de main avec « définition compilée, » insérée après « code complet, »,
+    exactement ; elle est alors retirée des deux. Toute autre paire est rendue telle quelle."""
+    if c12["usage"]["classe"] != "appui_lexical_direct":
+        return c12, c13
+    c12, c13 = json.loads(json.dumps(c12)), json.loads(json.dumps(c13))
+    if c12["compilation"]["statut"] != "compilee":
+        assert c13["usage"]["classe"] == "exploratoire", (c13["notation"], c13["usage"])
+        retires = ("classe", "raison")
+    else:
+        avant = "code complet, appui lexical mot_egal_type"
+        assert c12["usage"]["raison"].count(avant) == 1, (c12["notation"], c12["usage"]["raison"])
+        attendue = c12["usage"]["raison"].replace(avant, "code complet, définition compilée, appui lexical mot_egal_type")
+        assert c13["usage"]["raison"] == attendue, (c13["notation"], c13["usage"]["raison"], attendue)
+        retires = ("raison",)
+    for c in (c12, c13):
+        for champ in retires:
+            del c["usage"][champ]
+    return c12, c13
 
 
 def _sans_champs_1_3(c):

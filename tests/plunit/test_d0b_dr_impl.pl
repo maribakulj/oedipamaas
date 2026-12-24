@@ -1390,7 +1390,7 @@ test(lecture_par_genre_et_strict) :-
                                  inconnu-['--strict']-"requis", cartel-[]-"requis", savant-[]-"requis"]),
            (   append(['--texte', 'Un lion couché.', '--genre', G, '--langue', fr], Strict, Args),
                commande(Args, [L]),
-               L.protocole == "1.5", L.erreur == null,
+               L.protocole == "1.6", L.erreur == null,
                L.lecture.ancrage == Anc, atom_string(G, GS), L.lecture.genre == GS,
                ( Strict == [] -> Sv = false ; Sv = true ), L.lecture.strict == Sv,
                L.lecture.marqueurs_sans_portee == 0,
@@ -1410,7 +1410,7 @@ test(l_option_du_document_l_emporte, [setup(tmp_file(jsonl, F)), cleanup(delete_
     C.lecture = _{genre: "notice", ancrage: "requis", strict: true, marqueurs_sans_portee: 0},
     file_name_extension(Racine, _, Sortie), atom_concat(Racine, '.manifeste.json', FM),
     setup_call_cleanup(open(FM, read, M, [encoding(utf8)]), json_read_dict(M, Man), close(M)),
-    Man.documents_par_ancrage = _{requis: 2, par_construction: 1}, Man.protocole == "1.5",
+    Man.documents_par_ancrage = _{requis: 2, par_construction: 1}, Man.protocole == "1.6",
     protocole:valider_manifeste(Man, []),
     delete_file(Sortie), delete_file(FM).
 test(le_validateur_refuse) :-
