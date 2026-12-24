@@ -265,11 +265,8 @@ construire_individus(Ks) :-
 
 :- begin_tests(noms_joints_construction, [condition(base_la)]).
 
-% docs/CAMPAGNE_B_D1C.md § 9 : tout rôle entre parenthèses est admis pour un mot clé d'une notation d'individu dont la tête
-% commence par une capitale ; ancien attendu (§ 7, titres de saint seuls), gardé pour mémoire :
-%   assertion(Ks == ['ANNE DE BRETAGNE', 'ANNE OF BRITTANY', 'GLAUCUS OF CRETE']).
-test(seuls_les_individus_et_les_noms_propres) :-
+test(seuls_les_individus_et_les_titres_de_saint) :-
     construire_individus(Ks),
-    assertion(Ks == ['ANNE DE BRETAGNE', 'ANNE OF BRITTANY', 'GLAUCUS OF CRETE', 'ICARUS OF CARIA']).
+    assertion(Ks == ['ANNE DE BRETAGNE', 'ANNE OF BRITTANY', 'GLAUCUS OF CRETE']).
 
 :- end_tests(noms_joints_construction).

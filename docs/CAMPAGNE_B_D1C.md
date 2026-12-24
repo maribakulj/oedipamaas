@@ -121,10 +121,12 @@ au relecteur, affiché « hors famille » dans la fiche), graphies voisines (ali
 
 ## 9. Précisions après les tests de l'amendement (orchestrateur, 23/12)
 
-- **Source 2 du lexique** : tout mot clé en/fr « Nom (X) » d'une notation d'individu, quel que soit X (titre de saint,
-  rôle : « Icarus of Caria (King) », article : « Chastelaine de Vergi (la) »). La restriction aux notations d'individu
-  suffit ; le filtre par titre de saint est retiré (principe général, sans liste de rôles). La tête doit commencer par une
-  capitale (un nom propre) : « fils de Noé (les) » n'entre pas.
+- **Source 2 du lexique** (lecture du § 7 fixée) : seuls les mots clés en/fr « Nom (X) » d'une notation d'individu dont
+  le rôle X est un **titre de saint** (A3) entrent au lexique. L'élargissement à tout rôle a été essayé (23/12) : il
+  ajoute 3 clés (« Icarus of Caria (King) », « Icare de Carie (roi) », « Chastelaine de Vergi (la) ») sans effet sur
+  l'index, mais il admet aussi des noms de groupe (« Frères de la Merci (order) »). Il n'est pas retenu. Limite déclarée :
+  un nom joint qui n'a qu'un rôle autre qu'un titre de saint n'est pas lu comme un seul nom. Les tests d'après la
+  spécification qui attendaient ces clés suivent cette lecture.
 - **Notation d'individu** : critère de l'implémentation (nom entre parenthèses et gabarit de personnes, plus 95A/95B) ;
   le critère littéral (tout nom entre parenthèses) ferait entrer des objets et des animaux (`25F35(BIRD OF PARADISE)`).
 - **Chaîne** : seule « B de C » au lexique dans « A de B de C » : B et C sont joints (§ 1, un niveau par tête).
