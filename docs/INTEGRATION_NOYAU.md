@@ -463,7 +463,7 @@ fondement est INV-NEC (§ 8, `docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8) : Q_n ne 
 une conclusion ; son calcul est diagnostique. Avant la 1.3, l'interruption du calcul de Q_n rendait le code incomplet, puis le document
 (couplage), et `necessaire: null` disait à la fois « aucune », « calcul incomplet » et « mal formée ».
 
-La commande écrivait `"protocole": "1.3"` (elle écrit la 1.5 depuis le chantier R, voir « Protocole 1.4 » et « Protocole 1.5 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
+La commande écrivait `"protocole": "1.3"` (elle écrit la 1.6 depuis l'étape 0 de la V1, voir « Protocole 1.4 », « Protocole 1.5 » et « Protocole 1.6 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
 fermé : un champ de la 1.3 dans un document 1.2 est refusé), et les quatre versions sont acceptées en entrée. C'est une version mineure :
 des champs ajoutés ; mais le **sens** de `complet` est précisé, ce qui est la raison d'une nouvelle version et non d'un simple ajout.
 
@@ -626,7 +626,7 @@ le champ `protocole`**, hors `couts_ms` (temps mesurés) et hors `versions.regle
   `\r`. Une déclaration ou un texte de figure peut donc garder un `\r` de bord. Le corriger changerait la sortie de documents sans titre.
 
 **Protocole 1.5 : le genre de lecture, le mode strict et le récit rapporté (chantier R : lots D0-b et D-r ; décisions de la propriétaire du 19/12, Q-R2 (b)
-et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La commande écrit `"protocole": "1.5"` sur toutes les lignes et dans le manifeste ; la 1.0
+et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La commande écrivait `"protocole": "1.5"` (elle écrit la 1.6, voir « Protocole 1.6 ») sur toutes les lignes et dans le manifeste ; la 1.0
 à la 1.4 restent valides pour le validateur, chacune avec sa forme (le schéma est fermé : `lecture`, `versions.marqueurs_recit` et
 `documents_par_ancrage` sont refusés hors 1.5), et les six versions sont acceptées en entrée.
 
@@ -762,6 +762,12 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
 - **Coût de l'ancrage v1 (A6 le publie).** Sur les genres à ancrage requis, la v1 perd du rappel sur les notices (de l'ordre de la moitié des éléments d'après l'étude F3) : un
   élément que le texte ne rattache pas à l'image (« Le Sacrifice d'Isaac. », « Abraham sacrifie son fils Isaac. », « Saint Jérôme, vers 1603. ») n'appuie aucun code ;
   « On y voit un ange qui retient le bras d'Abraham. » et « The painting shows a lion. » gardent `represente` pour les référents rattachés.
+
+**Protocole 1.6 : une définition partielle ne certifie rien (étape 0 de la V1, 24/12 ; `docs/USAGES_SORTIE.md`, §§ 3 et 4).** La commande
+écrit `"protocole": "1.6"` sur toutes les lignes et dans le manifeste. La forme est celle de la 1.5 (schéma fermé, aucun champ ajouté ni retiré, les mêmes
+obligations). Ce qui change : la règle d'usage 2 (`appui_lexical_direct`) exige une requête `compilee`, et le validateur contrôle en 1.6
+`appui_lexical_direct` ⇒ `compilation.statut == "compilee"`. La 1.0 à la 1.5 restent valides, chacune avec sa forme et ses règles, et les sept
+versions sont acceptées en entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.
 
 ## 4. Les dépendances par catégorie
 

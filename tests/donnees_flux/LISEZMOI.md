@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée)** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -296,6 +296,25 @@ bouge ; les récapitulatifs sont identiques. (3) **Recoupement** : la base const
 résolus) ; arbre résultant `a921e52cf4e4e49fa2c29c87fb4a83cdae38c4ae`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_debut.json`).
+
+**Provenance, neuvième étape : étape 0 de la V1** (une définition partielle ne certifie rien : `docs/USAGES_SORTIE.md`, §§ 3 et 4 ; protocole 1.6).
+La sortie change légitimement : la règle d'usage 2 exige une requête `compilee`. Même procédure : l'arbre « après » de la huitième étape
+(`a921e52c…`, `arbre_apres_lot_debut.json`), **augmenté du seul changement de l'étape 0** (`provenance_lot_etape0/etape0.diff` : le diff de
+`sortie_noyau.pl` et de `protocole.pl` depuis `0a6b919e`). Aucun hunk de `protocole.pl` n'est repris (version 1.6 et règle propre à la 1.6 ;
+l'arbre de référence écrit la 1.2) ; `sortie_noyau.pl` : deux conflits de contexte (commentaire d'en-tête, exports), résolus
+(`provenance_lot_etape0/controle_hunks.txt`, `provenance_lot_etape0/sortie_noyau.pl.resolu`).
+
+Contrôles : (1) l'arbre AVANT, avec sa base, reproduit les sept références **octet pour octet** ; (2) la base de la CI des deux arbres a les mêmes
+`libelles_lus.pl`, `definitions_index.pl` et `requetes_index.pl` (`7abde957…` pour ce dernier) ; (3) **contrôle obligatoire** : la différence entre
+anciennes et nouvelles références se limite à `usage.classe` et `usage.raison` des codes qui étaient `appui_lexical_direct` avec une
+compilation non `compilee`, à la `usage.raison` des codes `appui_lexical_direct` compilés (« définition compilée » : mention voulue, écart validé le 24/12, option (a)),
+et au compteur `codes_appui_lexical_direct_sans_appui_lexical` du manifeste (5 -> 4 dans `descriptions_ci`) ; `protocole` reste « 1.2 ».
+Comptes : 39 codes rétrogradés en `exploratoire` (30 dans `descriptions_ci`, 7 dans `avec_fautes`, 2 dans le mode texte), dont 1 sans appui
+lexical ; 24 codes compilés de `descriptions_ci` ne changent que de raison. Aucun autre écart ; récapitulatifs identiques.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_etape0.json` ; arbre résultant `6dd1c4fb89b9957a4611c875e2db11fca60339d6`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
