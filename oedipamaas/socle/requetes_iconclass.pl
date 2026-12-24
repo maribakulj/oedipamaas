@@ -136,23 +136,25 @@ compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons
     (   pas_pris_en_charge(N, Type0, R)
     ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [R], Famille = Type0-aucune
     ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs00), E, ( Rs00 = [exception(E)], F = aucune, Type = Type0 ))
-    ->  partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
+    ->  partition(est_de_lecture, Rs00, Lect0, Rs01), sort(Lect0, Lect),   % PR-1 : appliquées après la décision de statut (avec_lecture/6)
+        partition(est_nouvelle, Rs01, Nv0, Rs0),             % les raisons des corrections conservatrices
         (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
         ;   S0 = requete(N, F), N0 = requete(N, Fn),
             requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
             append([Es, Esn], Ef),
             Famille0 = Type,
             decision_de_statut(Ef, Rs0, Decision),
-            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
-            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+            (   Decision == invalide -> Statut1 = invalide, append(Rs0, [mal_formee(Ef)], Raisons1), Suff = S0, Nec = N0
+            ;   Decision == non_prise_en_charge -> Statut1 = non_prise_en_charge, Raisons1 = Rs0, Suff = S0, Nec = N0
             ;   Decision == corriger                                         % compilee jusqu'ici : les corrections conservatrices
             ->  corrections_conservatrices(N, L, Type, F, Nv0, Nv),
-                statut_apres_corrections(Nv, Rs0, Statut, Raisons),
-                (   Statut == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
+                statut_apres_corrections(Nv, Rs0, Statut1, Raisons1),
+                (   Statut1 == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
                 ;   Suff = S0, Nec = N0
                 )
-            ;   Statut = partielle, Raisons = Rs0, Suff = S0, Nec = N0
+            ;   Statut1 = partielle, Raisons1 = Rs0, Suff = S0, Nec = N0
             ),
+            avec_lecture(Lect, Suff, Statut1, Raisons1, Statut, Raisons),
             (   Suff == aucune -> Famille = Famille0-aucune ; famille(Type, F, Famille) )
         )
     ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons = [echec], Famille = Type0-aucune
@@ -204,6 +206,22 @@ detecter(Nom, But, Rs, Liste) :-
     ;   Liste = [detecteur_en_echec(Nom)]
     ).
 est_nouvelle(nouvelle(_)).
+
+% PR-1 : les raisons d'une lecture que le langage n'écrit pas (interpretation:raisons_passif_reduit/3). Elles ne passent pas par la décision de statut
+% (elles en écarteraient C6, C7, C10 et C11, et perdraient les raisons des autres corrections) : elles s'ajoutent après, à toute compilation qui a une
+% requête ; une compilee devient partielle, les autres statuts restent. Une compilation sans requête (C7, invalide) est rendue telle quelle.
+est_de_lecture(passif_reduit_avec_attribut(_)).
+est_de_lecture(passif_reduit_voix_indeterminee(_)).
+est_de_lecture(passif_reduit_indetermine(_)).
+est_de_lecture(passif_reduit_patient_ambigu(_)).
+est_de_lecture(passif_reduit_sujet_herite(_)).
+est_de_lecture(by_non_agentif(_)).
+est_de_lecture(oblique_non_lu(_, _)).
+avec_lecture([], _, S, Rs, S, Rs) :- !.
+avec_lecture(_, aucune, S, Rs, S, Rs) :- !.
+avec_lecture(Lect, _, S0, Rs0, S, Rs) :-
+    ( S0 == compilee -> S = partielle ; S = S0 ),
+    append(Rs0, Lect, Rs).
 
 pas_pris_en_charge(N, _, cle) :- sub_atom(N, _, _, _, '(+'), !.
 pas_pris_en_charge(N, _, gabarit_a_remplir) :- sub_atom(N, _, _, _, '(...)'), !.
@@ -267,7 +285,8 @@ compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
     couverture_etendue(L, Ph, Cs1, etendu, Rx),
     parentheses_non_lues(N, L, Rp),
     verbe_seul_leve(N, L, F, Ra0, Ra, Rv),
-    append([Ra, Rh, Rm, Rg, Rp, Rx, Rv], Rs).
+    interpretation:raisons_passif_reduit(L, Ph, Rl),                % PR-1
+    append([Ra, Rh, Rm, Rg, Rp, Rx, Rv, Rl], Rs).
 compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
     definitions:mots(Ph, Ws0), definitions:defini(Ws0, Ws), definitions:segments_complets(L, Ws, Ss),
@@ -290,7 +309,8 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     (   F0 = ou(_) -> garde(c1, fidelite:union_non_resolue(N, L, SsTous, Termes), coordination_non_resolue(Termes), Rc1) ; Rc1 = [] ),
     % C5 : le contexte avant le dernier « : » n'est abandonné que si le terme défini en est un hyponyme
     garde(c5, fidelite:contexte_coupe(L, Ws0, SsTous), contexte_coupe, Rc5),
-    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv], Rs2), sort(Rs2, Rs).
+    interpretation:raisons_passif_reduit(L, Ph, Rl),                % PR-1 : la partie entière, segments écartés compris
+    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv, Rl], Rs2), sort(Rs2, Rs).
 
 % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
 % demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/3, comme outils/requetes/compiler_tout.pl)
@@ -415,7 +435,8 @@ role_de_preposition(P, lieu) :- interpretation:lieu_case(P).
 role_de_preposition(P, instrument) :- interpretation:instrument_case(P).
 role_de_preposition(P, agent) :- interpretation:agent_case(P).
 
-graphe(_, L, Net, Ph, Fs) :- interpretation:interpreter(Net, L, description, Ph, Fs).
+% le graphe d'un libellé : lu comme une définition Iconclass (option libelle_iconclass : passifs réduits de l'anglais, PR-1), jamais comme un texte
+graphe(_, L, Net, Ph, Fs) :- interpretation:interpreter(Net, L, description, 0, Ph, Fs, [libelle_iconclass]).
 
 et_ou_un([A], A) :- !.
 et_ou_un(As, et(As)).
@@ -669,7 +690,10 @@ aspects(N, L, Gs, Rs) :-
                                             graphe_requete(Fs, Ph, all, [], _),
                                             \+ mots_non_couverts(L, Ph, [], [_|_]),
                                             couverture_etendue(L, Ph, [], etendu, [_|_]) ), Rs3),
-    append([Rs1, Rs2, Rs3], Rs0), sort(Rs0, Rs).
+    % PR-1 : ce que la lecture d'une partie de gabarit n'écrit pas
+    findall(R, ( libelles_lus:partie(N, L, K, gabarit, Net, _, Ph0), K > 1, \+ definitions:lettres_doublees(Net),
+                 analyse_corrigee(L, Net, Ph0, Ph), interpretation:raisons_passif_reduit(L, Ph, Rl), member(R, Rl) ), Rs4),
+    append([Rs1, Rs2, Rs3, Rs4], Rs0), sort(Rs0, Rs).
 renommer_aspects([], _, []).
 renommer_aspects([G|Gs], I, [G1|Gs1]) :- prefixer(I, G, G1), I1 is I + 1, renommer_aspects(Gs, I1, Gs1).
 prefixer(I, v(X), v(Y)) :- !, format(atom(Y), "a~w_~w", [I, X]).

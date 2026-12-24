@@ -29,7 +29,9 @@
                             interpreter/6,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits
                             interpreter/7,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits, +Options : le chemin du noyau (D0-b, D-r)
                             interpreter/8,  % idem, et -MarqueursSansPortee : le nombre d'occurrences d'un marqueur de M qui n'ont ouvert aucune portée (amendement 3 du 19/12)
-                            ancrage_du_genre/3  % +Genre, +Strict, -Ancrage : requis | par_construction (D0-b, Q-R2 (b))
+                            ancrage_du_genre/3,  % +Genre, +Strict, -Ancrage : requis | par_construction (D0-b, Q-R2 (b))
+                            passifs_reduits/3,   % +Langue, +Phrases, -Liste : les passifs réduits d'une définition Iconclass (PR-1)
+                            raisons_passif_reduit/3  % +Langue, +Phrases, -Raisons : ce que la lecture n'écrit pas (PR-1)
                           ]).
 :- encoding(utf8).
 :- use_module(mondes, []).                 % l'ancrage, version 2
@@ -115,6 +117,9 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %   experience(passe_narratif) : EXPÉRIMENTALE, désactivée par défaut (étude E2, Q-R13 (b) ; section « Le passé narratif » plus bas, qui écrit la règle exacte). Avec
 %       ancrage(par_construction), une proposition au passé fini non rattachée à l'image (ancrage RESTREINT) est `non_ancre`. Sans effet avec ancrage(requis) (déjà
 %       requis). Exige l'option ancrage(_) (le chemin du noyau) ; toute autre valeur que passe_narratif est une erreur. Sans cette option, rien ne change.
+%   libelle_iconclass : le texte lu est un libellé d'Iconclass (une définition), non une description d'œuvre. Seuls les compilateurs des définitions le
+%       passent (requetes_iconclass:graphe/5, definitions:conditions/7, l'adaptateur des définitions des bancs) ; aucun chemin de lecture des textes. Il
+%       active, en anglais seulement, la lecture des passifs réduits (section « Le passif réduit » plus bas). Sans cette option, rien ne change.
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, _).
 
 % MarqueursSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (marqueur rattaché à un nom, parataxe, incise non
@@ -305,11 +310,21 @@ sous(Ts, X, R) :-
     (   H == I -> true ; jeton(Ts, S, H, P), sous(Ts, P, R) ).
 
 entites(Ts, Ents) :-
-    findall(E, entite_de(Ts, E), Ents).
+    titres_remplaces(Ts, Paires),             % PR-1, R4 (vide hors d'une définition anglaise)
+    findall(E, entite_de(Ts, Paires, E), Ents).
 
 % ent(E, Tete, MotsDuNom, JetonTete, Membres)
-entite_de(Ts, ent(E, Tete, Noms, TT, Ms)) :-
+% R4 : un titre lu comme sujet ou agent d'un passif réduit, suivi d'un nom propre, forme avec lui une seule entité, désignée par le nom seul
+entite_de(Ts, Paires, ent(E, nom_propre, Noms, X, Ms)) :-
+    member(X-P, Paires),
+    membres(Ts, X, Mx), membres(Ts, P, Mp),
+    append(Mx, Mp, M0), sort(M0, M1), nom_ordonne(M1, Ms),
+    include(mot_du_nom(Ts), Ms, Noms),
+    X = t(S, I, _, _, _, _, _, _, _, _),
+    atomic_list_concat([e, S, I], '_', E).
+entite_de(Ts, Paires, ent(E, Tete, Noms, TT, Ms)) :-
     member(T, Ts), racine_de_grappe(Ts, T),
+    \+ memberchk(T-_, Paires), \+ memberchk(_-T, Paires),
     membres(Ts, T, Ms),
     include(mot_du_nom(Ts), Ms, Noms),
     (   Noms == [], \+ nominal(T) -> fail ; true ),
@@ -320,8 +335,9 @@ entite_de(Ts, ent(E, Tete, Noms, TT, Ms)) :-
     ),
     T = t(S, I, _, _, _, _, _, _, _, _),
     atomic_list_concat([e, S, I], '_', E).
-entite_de(Ts, ent(E, L, [], T, [T])) :-
+entite_de(Ts, Paires, ent(E, L, [], T, [T])) :-
     member(T, Ts), nominal(T), \+ mot_du_nom(Ts, T), \+ est_titre(T), \+ propriete_en_ing(T),
+    \+ memberchk(T-_, Paires),
     \+ nom_de_cadre_ou_de_locution(Ts, T),
     T = t(_, _, Fo, _, _, _, _, _, _, _), downcase_atom(Fo, Fm), \+ negation_adj(Fm),
     T = t(S, I, _, L, _, _, _, _, _, _),
@@ -476,17 +492,33 @@ evenement_jeton(Ts, T) :-
 role_de(Ts, Ents, T, Role, E) :-
     T = t(S, I, _, _, _, _, H, R, _, _),
     (   enfant(Ts, S, I, R0, X), R0 \== case,
+        \+ ( memberchk(R0, [nsubj, obj]), passif_reduit_sans_voix(Ts, T) ),       % PR-1 : voix indécidable
+        \+ oblique_ecarte(Ts, Ents, T, X),                                       % PR-1 : R2 et obliques
         X = t(_, IX, _, _, _, _, _, RX, _, _),
         role_syntaxique(Ts, T, RX, S, IX, Role),
+        \+ patient_retire(Ts, T, Role, X),                                      % PR-1 : R3
         referent(Ts, Ents, X, E)
-    ;   rel_de_base(R, acl), \+ relative(Ts, T),
+    ;   rel_de_base(R, acl), \+ relative(Ts, T), \+ passif_reduit_sans_voix(Ts, T),
         jeton(Ts, S, H, N), entite_du_jeton(Ts, Ents, N, E),
-        (   ( trait(T, 'Tense', 'Past') ; trait(T, 'Voice', 'Pass') ) -> Role = patient ; Role = agent )
+        (   ( trait(T, 'Tense', 'Past') ; trait(T, 'Voice', 'Pass') ) -> Role = patient ; Role = agent ),
+        \+ patient_retire(Ts, T, Role, N)
+    ;   role_herite(Ts, Ents, T, Role, E)                                    % PR-1 : le sujet hérité d'un conj
     ).
 
-role_syntaxique(Ts, V, nsubj, _, _, Role) :- ( complement_d_agent(Ts, V, _) -> Role = patient ; Role = agent ).
+% le rôle qui ne vient que du sujet hérité d'un verbe coordonné (§ 3 ter) ; aucun sous une négation de la coordination (§ 3 septies)
+role_herite(Ts, Ents, V, Role, E) :-
+    V = t(S, I, _, _, _, _, _, _, _, _),
+    passif_reduit_lu(Ts, V), \+ enfant(Ts, S, I, nsubj, _), \+ coordination_niee(Ts, V),
+    sujet_du_verbe(Ts, V, X), X = t(_, IX, _, _, _, _, _, RX, _, _),
+    role_syntaxique(Ts, V, RX, S, IX, Role),
+    \+ patient_retire(Ts, V, Role, X),
+    referent(Ts, Ents, X, E).
+
+role_syntaxique(Ts, V, nsubj, _, _, Role) :-
+    ( ( passif_reduit_lu(Ts, V) ; complement_d_agent(Ts, V, _) ) -> Role = patient ; Role = agent ).
 role_syntaxique(_, _, 'nsubj:pass', _, _, patient).
-role_syntaxique(_, _, obj, _, _, patient).
+% l'objet d'un passif réduit à agent « by » est un attribut du sujet (« anointed king by the elders ») : ni patient ni autre rôle (PR-1)
+role_syntaxique(Ts, V, obj, _, _, patient) :- \+ passif_reduit_attribut(Ts, V).
 role_syntaxique(_, _, iobj, _, _, destinataire).
 role_syntaxique(_, _, 'obl:agent', _, _, agent).
 role_syntaxique(Ts, V, RX, S, IX, Role) :-
@@ -504,11 +536,315 @@ complement_d_agent(Ts, V, X) :-
     ;   enfant(Ts, S, I, obl, X), X = t(_, IX, _, _, _, _, _, _, _, _),
         enfant(Ts, S, IX, case, Ca), Ca = t(_, _, _, L, _, _, _, _, _, _), agent_case(L),
         ( C == 'ADJ' ; passif(Ts, V) ; enfant(Ts, S, I, cop, _) )
-    ), !.
+    ),
+    \+ by_ecarte(Ts, V, X), !.                % PR-1, R2 : un « by » de manière d'un verbe lu par la règle n'est pas un agent
 
 passif(Ts, V) :-
     V = t(S, I, _, _, _, _, _, _, _, _),
-    ( trait(V, 'Voice', 'Pass') ; enfant(Ts, S, I, 'aux:pass', _) ; enfant(Ts, S, I, aux, A), A = t(_, _, _, _, _, _, _, 'aux:pass', _, _) ), !.
+    ( trait(V, 'Voice', 'Pass') ; enfant(Ts, S, I, 'aux:pass', _) ; enfant(Ts, S, I, aux, A), A = t(_, _, _, _, _, _, _, 'aux:pass', _, _)
+    ; passif_reduit_lu(Ts, V) ), !.
+
+% --- Le passif réduit des libellés Iconclass anglais (PR-1 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) ----
+
+% Les libellés anglais suivent la convention des titres : l'actif est au présent, le passif est un participe passé sans auxiliaire (« Samuel suckled by
+% Hannah »), que l'analyseur étiquette souvent comme un passé fini. Règle (spécification PR-1 v0.7, SHA-256 a6675d7a…9f61aa, § 3) : un verbe V est un
+% passif réduit si
+%   1. V porte Tense=Past, avec VerbForm=Fin ou VerbForm=Part ;
+%   2. V n'a aucun enfant aux, aux:pass ni cop ;
+%   3. la relation de V est root, conj d'un verbe qui satisfait la règle, parataxis ou acl (hors acl:relcl) ;
+%   4. V n'a pas de sujet pronom relatif (who, which, that) et ne se trouve pas dans une relative.
+% Lecture : le sujet est patient, un obl introduit par « by » est agent (passif/2), les autres compléments gardent leur lecture. Avec un objet direct et
+% un sujet (§ 3 ter), la voix ne se décide que par un agent « by » :
+%   - avec « by » (« anointed king by the elders ») : passif avec attribut ; l'objet est un attribut résultatif que le lecteur ne sait pas écrire, il ne
+%     reçoit aucun rôle (raison passif_reduit_avec_attribut) ;
+%   - sans « by » (« consecrated bishop » comme « sowed good seeds ») : voix indécidable ; ni le sujet ni l'objet ne reçoivent de rôle de V, ni la lecture
+%     active ni la passive ne sont affirmées (raison passif_reduit_voix_indeterminee).
+% Le sujet est un enfant nsubj de V (sous-relations comprises) ; un conj sans nsubj propre prend pour sujet celui du verbe qui le gouverne, quand ce verbe
+% satisfait la règle : ce sujet hérité décide du cas et reçoit le rôle que le sujet propre recevrait (patient ; aucun rôle quand la voix est indécidable).
+% § 3 septies (sujet hérité prudent) : un événement qui reçoit ainsi un rôle donne la raison passif_reduit_sujet_herite, qui rend la ligne partielle ;
+% sous une négation de la coordination (coordination_niee/2), le conjoint ne reçoit aucun rôle du sujet hérité.
+% Avec un objet et sans sujet (« crucified Christ », « branded person »), le participe est antéposé ou épithète et l'objet est bien le patient : la règle ne
+% touche pas V, sans raison (§ 3 bis). Quand une condition ne peut pas être établie (VerbForm absent sous Tense=Past ; relation dep, orphan ou
+% reparandum ; tête absente de la phrase), la lecture est celle d'avant et la raison passif_reduit_indetermine le dit. Une condition établie fausse
+% l'emporte : ni lecture changée ni raison.
+% R1 (§ 3 quinquies) : une forme identique à son lemme (« set », « come ») peut être un présent ; la règle ne touche V que s'il garde un agent « by »
+% après R2 (un lemme qui finit en « ed », « beloved », n'est pas ambigu). Sinon la lecture est celle d'avant, sans raison. R1 porte sur le verbe lu, non
+% sur le gouverneur d'un conj.
+% R2 (§ 3 quinquies) : un obl en « by » dont la tête, sans déterminant ni possessif, a pour lemme un mot de la liste fermée mot_de_maniere/1 n'est pas un
+% agent (raison by_non_agentif).
+% R3 (§ 3 quater et quinquies) : une tête patient NOUN avec un nmod NOUN introduit par « of » (« miracle of the rod changed ») : aucun patient affirmé
+% (raison passif_reduit_patient_ambigu).
+% R4 (§ 3 quater) : dans le sujet et l'agent lus par la règle, un titre « st », « st. », « saint » ou « s. » suivi d'un nom propre (flat, appos, compound,
+% nmod) cède la place au nom propre (titres_remplaces/2, entites/2).
+% Rôles obliques (§ 3 quater, quinquies et sexies), sur les verbes touchés par la règle (voix indéterminée comprise) : « in the shape|form|guise|likeness|
+% semblance|appearance|disguise of » (liste fermée nom_de_forme/1) ne donne pas de lieu ; un oblique dont la tête est un fragment de notation ne reçoit
+% aucun rôle ; « with » ne donne pas d'instrument à un verbe sans agent affirmé (raison oblique_non_lu(V, Prep), émise pour tout oblique de ces trois
+% formes d'un événement).
+
+% la règle n'agit que sous l'option libelle_iconclass, en anglais : jamais sur un texte
+passif_reduit_lu(Ts, V) :- cas_lu(Ts, V, Cas), memberchk(Cas, [passif, avec_attribut]).
+passif_reduit_attribut(Ts, V) :- cas_lu(Ts, V, avec_attribut).
+passif_reduit_sans_voix(Ts, V) :- cas_lu(Ts, V, voix_indeterminee).
+% le verbe est lu par la règle (indetermine : la lecture est celle d'avant)
+passif_reduit_touche(Ts, V) :- cas_lu(Ts, V, Cas), Cas \== indetermine.
+cas_lu(Ts, V, Cas) :-
+    option_de_lecture(libelle_iconclass), b_getval(interpretation_langue, en),
+    passif_reduit_jeton(Ts, V, Cas0), !, Cas = Cas0.
+
+% passif_reduit_jeton(+Ts, +V, -Cas) : Cas = passif | avec_attribut | voix_indeterminee | indetermine ; échoue si la règle ne touche pas V (pur : aucune
+% option lue). Un objet et aucun sujet : la lecture d'avant est gardée, sans raison (§ 3 bis), que les conditions soient établies ou non
+passif_reduit_jeton(Ts, V, Cas) :-
+    conditions_passif_reduit(Ts, V, Valeur),
+    Valeur \== faux,
+    (   forme_ambigue(V) -> complement_en_by(Ts, V) ; true ),               % R1
+    V = t(S, I, _, _, _, _, _, _, _, _),
+    (   enfant(Ts, S, I, obj, _)
+    ->  once(sujet_du_verbe(Ts, V, _)), cas_avec_objet(Valeur, Ts, V, Cas)
+    ;   Valeur == inconnu -> Cas = indetermine
+    ;   Cas = passif
+    ).
+
+cas_avec_objet(inconnu, _, _, indetermine).
+cas_avec_objet(vrai, Ts, V, Cas) :- ( complement_en_by(Ts, V) -> Cas = avec_attribut ; Cas = voix_indeterminee ).
+
+% § 3 septies : « not meant or mentioned above » : la portée d'une négation sur les conjoints n'est pas lue ; le verbe coordonné n'hérite alors pas
+% du sujet. La coordination est le verbe de tête, ses conjoints (à travers la chaîne) et leurs « cc » ; la négation est un dépendant advmod « not »,
+% « never » (ou Polarity=Neg). Le cas du verbe (sujet_du_verbe/3) n'est pas touché : aucun rôle ne s'ajoute à un objet.
+coordination_niee(Ts, V) :-
+    tete_de_coordination(Ts, V, Tete),
+    membre_de_coordination(Ts, Tete, M),
+    mot_de_coordination(Ts, M, t(S, I, _, _, _, _, _, _, _, _)),
+    enfant(Ts, S, I, advmod, N),
+    negation_de_coordination(N), !.
+tete_de_coordination(Ts, V, Tete) :-
+    V = t(S, _, _, _, _, _, H, R, _, _),
+    (   rel_de_base(R, conj), jeton(Ts, S, H, P) -> tete_de_coordination(Ts, P, Tete) ; Tete = V ).
+membre_de_coordination(_, Tete, Tete).
+membre_de_coordination(Ts, t(S, I, _, _, _, _, _, _, _, _), M) :-
+    enfant(Ts, S, I, conj, C), membre_de_coordination(Ts, C, M).
+mot_de_coordination(_, M, M).
+mot_de_coordination(Ts, t(S, I, _, _, _, _, _, _, _, _), C) :- enfant(Ts, S, I, cc, C).
+negation_de_coordination(N) :-
+    N = t(_, _, _, L, _, _, _, _, _, _),
+    ( memberchk(L, [not, never]) -> true ; trait(N, 'Polarity', 'Neg') ).
+
+% R1 : la forme est le lemme (elle peut être un présent) ; un lemme en « ed » n'est pas ambigu
+forme_ambigue(t(_, _, Fo, L, _, _, _, _, _, _)) :- downcase_atom(Fo, L), \+ sub_atom(L, _, 2, 0, ed).
+
+% sujet_du_verbe(+Ts, +V, -Sujet) : un sujet propre de V, ou, à défaut et pour un conj, celui du verbe qui le gouverne quand ce verbe satisfait la règle
+% (§ 3 ter), à travers une chaîne de conj
+sujet_du_verbe(Ts, t(S, I, _, _, _, _, H, R, _, _), Sujet) :-
+    (   enfant(Ts, S, I, nsubj, _) -> enfant(Ts, S, I, nsubj, Sujet)
+    ;   rel_de_base(R, conj), jeton(Ts, S, H, Tete), conditions_passif_reduit(Ts, Tete, vrai), sujet_du_verbe(Ts, Tete, Sujet)
+    ).
+
+% --- R2 : « by » de manière, de moyen ou de temps
+
+% la liste est fermée, fixée par la spécification (v0.5, § 3 quinquies) sur la langue, avant la mesure ; elle ne s'étend que par une nouvelle version
+mot_de_maniere(night). mot_de_maniere(day). mot_de_maniere(daylight). mot_de_maniere(moonlight). mot_de_maniere(torchlight).
+mot_de_maniere(candlelight). mot_de_maniere(land). mot_de_maniere(sea). mot_de_maniere(water). mot_de_maniere(boat). mot_de_maniere(ship).
+mot_de_maniere(foot). mot_de_maniere(horse). mot_de_maniere(lot). mot_de_maniere(chance). mot_de_maniere(force). mot_de_maniere(hand).
+mot_de_maniere(name). mot_de_maniere(nature). mot_de_maniere(birth). mot_de_maniere(accident). mot_de_maniere(mistake).
+mot_de_maniere(heart).
+
+obl_en_by(Ts, t(S, I, _, _, _, _, _, _, _, _), X) :-
+    enfant(Ts, S, I, obl, X), X = t(_, J, _, _, _, _, _, _, _, _),
+    once(enfant(Ts, S, J, case, t(_, _, _, by, _, _, _, _, _, _))).
+
+by_de_maniere(Ts, V, X) :-
+    obl_en_by(Ts, V, X),
+    X = t(S, J, _, L, _, _, _, _, _, _), mot_de_maniere(L),
+    \+ enfant(Ts, S, J, det, _),
+    \+ enfant(Ts, S, J, nummod, _),
+    \+ enfant(Ts, S, J, nmod, t(_, _, _, _, _, _, _, 'nmod:poss', _, _)).
+
+% le « by » de manière d'un verbe que la règle lit
+by_ecarte(Ts, V, X) :- passif_reduit_touche(Ts, V), by_de_maniere(Ts, V, X).
+
+% un agent « by » : un obl en « by » qui n'est pas de manière
+agent_en_by(Ts, V, X) :- obl_en_by(Ts, V, X), \+ by_de_maniere(Ts, V, X).
+complement_en_by(Ts, V) :- agent_en_by(Ts, V, _), !.
+
+% --- Les patients que la règle lit, et R3
+
+% tete_patient(+Ts, +V, -X) : le sujet (propre ou hérité) d'un passif réduit, ou le nom que V complète en acl : ce que la règle lit patient
+tete_patient(Ts, V, X) :-
+    V = t(S, I, _, _, _, _, H, R, _, _),
+    (   enfant(Ts, S, I, nsubj, X)
+    ;   \+ enfant(Ts, S, I, nsubj, _), sujet_du_verbe(Ts, V, X)
+    ;   rel_de_base(R, acl), \+ relative(Ts, V), jeton(Ts, S, H, X)
+    ).
+
+% une tête NOUN avec un nmod NOUN en « of » : le patient peut être l'un ou l'autre nom
+patient_ambigu(Ts, t(S, I, _, _, 'NOUN', _, _, _, _, _)) :-
+    enfant(Ts, S, I, nmod, t(_, J, _, _, 'NOUN', _, _, _, _, _)),
+    enfant(Ts, S, J, case, t(_, _, _, of, _, _, _, _, _, _)), !.
+
+patient_retire(Ts, V, patient, X) :- passif_reduit_lu(Ts, V), tete_effective(Ts, X, Tete), patient_ambigu(Ts, Tete).
+
+% --- R4 : le titre en tête
+
+% titres_remplaces(+Ts, -Paires) : les titres (X-Nom) qui cèdent la place à leur nom propre
+titres_remplaces(Ts, Paires) :-
+    findall(X-P, ( member(X, Ts), titre_suivi_d_un_nom(Ts, X, P), argument_lu(Ts, X) ), Paires).
+
+tete_effective(Ts, X, Tete) :- ( titre_suivi_d_un_nom(Ts, X, P) -> Tete = P ; Tete = X ).
+
+titre_suivi_d_un_nom(Ts, X, P) :-
+    titre_en_tete(Ts, X),
+    X = t(S, I, _, _, _, _, _, _, _, _),
+    enfant(Ts, S, I, R, P), rel_de_base(R, RB), memberchk(RB, [flat, appos, compound, nmod]),
+    P = t(_, IP, _, _, _, _, _, _, _, _), suit(Ts, S, I, IP),
+    (   RB == nmod -> \+ enfant(Ts, S, IP, case, _) ; true ),
+    mot_du_nom(Ts, P), !.
+
+% « st », « st. », « saint », « s. » (ou « s » suivi de son point, en un jeton à part)
+titre_en_tete(Ts, t(S, I, Fo, _, _, _, _, _, _, _)) :-
+    downcase_atom(Fo, F),
+    (   memberchk(F, [st, 'st.', saint, 's.']) -> true
+    ;   F == s, J is I + 1, jeton(Ts, S, J, t(_, _, '.', _, _, _, _, _, _, _))
+    ).
+
+suit(_, _, I, J) :- J =:= I + 1, !.
+suit(Ts, S, I, J) :- J =:= I + 2, K is I + 1, jeton(Ts, S, K, t(_, _, '.', _, _, _, _, _, _, _)).
+
+% le titre est le sujet, ou l'agent, d'un passif réduit
+argument_lu(Ts, X) :-
+    member(V, Ts), passif_reduit_lu(Ts, V),
+    (   tete_patient(Ts, V, X) ; agent_en_by(Ts, V, X) ), !.
+
+% --- Les rôles obliques
+
+% un oblique (R2 ou rôles obliques) qui ne reçoit aucun rôle
+oblique_ecarte(Ts, Ents, V, X) :-
+    passif_reduit_touche(Ts, V),
+    (   by_de_maniere(Ts, V, X) ; motif_oblique(Ts, Ents, V, X, _) ), !.
+
+% motif_oblique(+Ts, +Ents, +V, ?X, -Prep) : un des trois défauts des obliques, sur un obl de V introduit par Prep
+motif_oblique(Ts, Ents, V, X, Prep) :-
+    V = t(S, I, _, _, _, _, _, _, _, _),
+    enfant(Ts, S, I, obl, X), X = t(_, J, _, _, _, _, _, _, _, _),
+    once(enfant(Ts, S, J, case, t(_, _, _, Prep, _, _, _, _, _, _))),
+    (   locution_de_forme(Ts, X, Prep) -> true
+    ;   fragment_de_notation(Ts, X) -> true
+    ;   Prep == with, \+ agent_affirme(Ts, Ents, V)
+    ).
+
+% la liste des locutions de forme est fermée, fixée par la spécification (v0.6, § 3 sexies) sur la langue ; « in the presence of » n'y entre pas
+nom_de_forme(shape). nom_de_forme(form). nom_de_forme(guise). nom_de_forme(likeness). nom_de_forme(semblance).
+nom_de_forme(appearance). nom_de_forme(disguise).
+
+locution_de_forme(Ts, t(S, I, _, L, _, _, _, _, _, _), in) :-
+    nom_de_forme(L),
+    enfant(Ts, S, I, nmod, t(_, J, _, _, _, _, _, _, _, _)),
+    enfant(Ts, S, J, case, t(_, _, _, of, _, _, _, _, _, _)), !.
+
+% la tête est une lettre majuscule ou un nombre seul, dans une suite contiguë de tels jetons qui mêle nombres et lettres (« 31 A 25 1 »)
+fragment_de_notation(Ts, X) :-
+    X = t(S, I, _, _, _, _, _, _, _, _), genre_de_fragment(X, G),
+    Avant is I - 1, Apres is I + 1,
+    suite_de_fragments(Ts, S, Avant, -1, Gs1), suite_de_fragments(Ts, S, Apres, 1, Gs2),
+    append([[G], Gs1, Gs2], Gs), Gs = [_, _|_], memberchk(nombre, Gs), memberchk(lettre, Gs).
+suite_de_fragments(Ts, S, I, Pas, Gs) :-
+    (   jeton(Ts, S, I, T), genre_de_fragment(T, G) -> Gs = [G|Gs1], J is I + Pas, suite_de_fragments(Ts, S, J, Pas, Gs1) ; Gs = [] ).
+genre_de_fragment(t(_, _, Fo, _, _, _, _, _, _, _), G) :-
+    atom_codes(Fo, Cs),
+    (   Cs = [C], code_type(C, upper(_)) -> G = lettre
+    ;   Cs \== [], maplist([D]>>code_type(D, digit), Cs) -> G = nombre
+    ).
+
+% un agent affirmé : un obl de V qui reçoit le rôle agent
+agent_affirme(Ts, Ents, V) :-
+    V = t(S, I, _, _, _, _, _, _, _, _),
+    enfant(Ts, S, I, obl, X), \+ by_de_maniere(Ts, V, X), \+ fragment_de_notation(Ts, X),
+    X = t(_, IX, _, _, _, _, _, RX, _, _),
+    role_syntaxique(Ts, V, RX, S, IX, agent), referent(Ts, Ents, X, _), !.
+
+% --- Les conditions 1 à 4
+
+% conditions_passif_reduit(+Ts, +V, -Valeur) : vrai | faux | inconnu ; échoue si V n'est pas un verbe au passé (aucune question ne se pose)
+conditions_passif_reduit(Ts, V, Valeur) :-
+    V = t(_, _, _, _, 'VERB', _, _, _, _, _), trait(V, 'Tense', 'Past'),
+    pr_forme(V, C1), pr_sans_auxiliaire(Ts, V, C2), pr_relation(Ts, V, C3), pr_hors_relative(Ts, V, C4),
+    Cs = [C1, C2, C3, C4],
+    (   memberchk(faux, Cs) -> Valeur = faux ; memberchk(inconnu, Cs) -> Valeur = inconnu ; Valeur = vrai ).
+
+pr_forme(V, C) :-
+    (   trait(V, 'VerbForm', F) -> ( memberchk(F, ['Fin', 'Part']) -> C = vrai ; C = faux ) ; C = inconnu ).
+
+pr_sans_auxiliaire(Ts, t(S, I, _, _, _, _, _, _, _, _), C) :-
+    (   ( enfant(Ts, S, I, aux, _) ; enfant(Ts, S, I, cop, _) ) -> C = faux ; C = vrai ).
+
+pr_relation(Ts, t(S, _, _, _, _, _, H, R, _, _), C) :-
+    rel_de_base(R, RB),
+    (   R == root -> C = vrai
+    ;   RB == parataxis -> C = vrai
+    ;   RB == acl -> ( R == 'acl:relcl' -> C = faux ; C = vrai )
+    ;   RB == conj
+    ->  (   jeton(Ts, S, H, Tete) -> ( conditions_passif_reduit(Ts, Tete, C0) -> C = C0 ; C = faux ) ; C = inconnu )
+    ;   memberchk(RB, [dep, orphan, reparandum]) -> C = inconnu
+    ;   C = faux
+    ).
+
+% ni sujet pronom relatif, ni dans une relative (V ou un de ses ancêtres) ; l'analyse est sans cycle (jetons/2)
+pr_hors_relative(Ts, V, C) :-
+    V = t(S, I, _, _, _, _, _, _, _, _),
+    (   enfant(Ts, S, I, nsubj, P), pronom_relatif(P) -> C = faux ; pr_ancetres(Ts, V, C) ).
+pronom_relatif(P) :-
+    P = t(_, _, _, L, 'PRON', _, _, _, _, _), ( trait(P, 'PronType', 'Rel') -> true ; memberchk(L, [who, which, that]) ).
+pr_ancetres(Ts, t(S, _, _, _, _, _, H, R, _, _), C) :-
+    (   memberchk(R, ['acl:relcl', 'advcl:relcl']) -> C = faux
+    ;   H == 0 -> C = vrai
+    ;   jeton(Ts, S, H, P) -> pr_ancetres(Ts, P, C)
+    ;   C = inconnu
+    ).
+
+% passifs_reduits(+Langue, +Phrases, -Liste) : passif_reduit(Phrase, Rang, Forme, Lemme, Debut, Cas) pour chaque verbe d'une définition anglaise que la
+% règle reconnaît (Cas = passif | avec_attribut | voix_indeterminee) ou dont elle ne peut pas établir les conditions (indetermine) ; la liste est vide
+% pour une autre langue
+passifs_reduits(Langue, Phrases, Liste) :-
+    must_be(oneof([en, fr]), Langue),
+    must_be(list, Phrases),
+    (   Langue == en
+    ->  jetons(Phrases, Ts),
+        findall(passif_reduit(S, I, Fo, L, D, Cas),
+                ( member(V, Ts), V = t(S, I, Fo, L, _, _, _, _, D, _), passif_reduit_jeton(Ts, V, Cas) ), Liste)
+    ;   Liste = []
+    ).
+
+% raisons_passif_reduit(+Langue, +Phrases, -Raisons) : les raisons de compilation d'une définition (d'une partie lue). Un passif réduit sans objet est
+% lu : il ne donne de raison que si R2, R3 ou les rôles obliques lui retirent quelque chose, ou s'il reçoit un rôle d'un sujet hérité (§ 3 septies). Les rôles se calculent sous les options de lecture d'un
+% libellé (b_setval, défait par le retour arrière de findall)
+raisons_passif_reduit(Langue, Phrases, Raisons) :-
+    must_be(oneof([en, fr]), Langue),
+    must_be(list, Phrases),
+    (   Langue == en
+    ->  findall(R, raison_de_lecture(Phrases, R), Rs), sort(Rs, Raisons)
+    ;   Raisons = []
+    ).
+raison_de_lecture(Phrases, R) :-
+    b_setval(interpretation_langue, en), b_setval(interpretation_options, [libelle_iconclass]),
+    jetons(Phrases, Ts), entites(Ts, Ents),
+    member(V, Ts), V = t(_, _, _, L, _, _, _, _, _, _),
+    passif_reduit_jeton(Ts, V, Cas),
+    raison_du_verbe(Cas, Ts, Ents, V, L, R).
+
+raison_du_verbe(Cas, _, _, _, L, R) :- raison_du_cas(Cas, L, R).
+raison_du_verbe(Cas, Ts, _, V, L, by_non_agentif(L)) :- Cas \== indetermine, once(by_de_maniere(Ts, V, _)).
+raison_du_verbe(Cas, Ts, _, V, L, passif_reduit_patient_ambigu(L)) :-
+    memberchk(Cas, [passif, avec_attribut]),
+    once(( tete_patient(Ts, V, X), tete_effective(Ts, X, Tete), patient_ambigu(Ts, Tete) )).
+% § 3 septies : un événement qui reçoit un rôle du seul sujet hérité garde la ligne partielle
+raison_du_verbe(Cas, Ts, Ents, V, L, passif_reduit_sujet_herite(L)) :-
+    memberchk(Cas, [passif, avec_attribut]), once(evenement_jeton(Ts, V)),
+    once(role_herite(Ts, Ents, V, _, _)).
+% un oblique non lu (rôles obliques) d'un événement : la raison accompagne le motif, qu'il ait ou non une entité à qui donner un rôle
+raison_du_verbe(Cas, Ts, Ents, V, L, oblique_non_lu(L, Prep)) :-
+    Cas \== indetermine, once(evenement_jeton(Ts, V)),
+    motif_oblique(Ts, Ents, V, X, Prep), \+ by_de_maniere(Ts, V, X).
+raison_du_cas(avec_attribut, L, passif_reduit_avec_attribut(L)).
+raison_du_cas(voix_indeterminee, L, passif_reduit_voix_indeterminee(L)).
+raison_du_cas(indetermine, L, passif_reduit_indetermine(L)).
 
 % --- Qualificatifs --------------------------------------------------------------------------------------------------
 

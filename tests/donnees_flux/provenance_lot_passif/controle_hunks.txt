@@ -1,0 +1,53 @@
+# Contrôle des écarts entre le diff du lot (1f660bf8 -> eba877f8) et la résolution (arbre de départ a921e52c -> fichiers résolus).
+# Lignes comparées en multiensembles ; une ligne à la fois retirée et ajoutée par un même diff (déplacement) n'est pas comptée.
+
+== oedipamaas/socle/interpretation.pl : lot +346/-10, résolution +354/-11
+-- lignes du lot AJOUTÉES non reprises (1) :
+   1 x |                            ancrage_du_genre/3,  % +Genre, +Strict, -Ancrage : requis | par_construction (D0-b, Q-R2 (b))
+-- lignes ajoutées par la résolution, hors lot (9) :
+   1 x |                            interpreter/6,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits
+   1 x |                            interpreter/7,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits, +Options (pont de l'arbre de référence)
+   1 x |% --- pont de l'arbre de référence (hors lot) : interpreter/7 et option_de_lecture/1 viennent de D0-b, absent de cet arbre ; le lot les appelle.
+   1 x |% La seule option lue est :
+   1 x |interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, []).
+   1 x |option_de_lecture(O) :- b_getval(interpretation_options, Os), memberchk(O, Os).
+   1 x |interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
+   1 x |    must_be(list, Options),
+   1 x |    b_setval(interpretation_options, Options),
+-- lignes du lot RETIRÉES non retirées par la résolution (1) :
+   1 x |                            ancrage_du_genre/3  % +Genre, +Strict, -Ancrage : requis | par_construction (D0-b, Q-R2 (b))
+-- lignes retirées par la résolution, hors lot (2) :
+   1 x |                            interpreter/6   % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits
+   1 x |interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :-
+
+== oedipamaas/socle/requetes_iconclass.pl : lot +34/-10, résolution +36/-12
+-- lignes du lot AJOUTÉES non reprises (4) :
+   1 x |            (   Decision == invalide -> Statut1 = invalide, append(Rs0, [mal_formee(Ef)], Raisons1), Suff = S0, Nec = N0
+   1 x |            ;   Decision == non_prise_en_charge -> Statut1 = non_prise_en_charge, Raisons1 = Rs0, Suff = S0, Nec = N0
+   1 x |                statut_apres_corrections(Nv, Rs0, Statut1, Raisons1),
+   1 x |                (   Statut1 == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
+-- lignes ajoutées par la résolution, hors lot (6) :
+   1 x |            (   Ef \== [] -> Statut1 = invalide, append(Rs0, [mal_formee(Ef)], Raisons1), Suff = S0, Nec = N0
+   1 x |            ->  Statut1 = non_prise_en_charge, Raisons1 = Rs0, Suff = S0, Nec = N0
+   1 x |                ->  Statut1 = non_prise_en_charge, Raisons1 = [reference_textuelle], Suff = aucune, Nec = aucune
+   1 x |                ;   Nv == [] -> Statut1 = compilee, Raisons1 = Rs0, Suff = S0, Nec = N0
+   1 x |                ;   Statut1 = partielle, Suff = S0, Nec = N0,
+   1 x |                    findall(Rn, member(nouvelle(Rn), Nv), Rns0), sort(Rns0, Rns), append(Rs0, Rns, Raisons1)
+-- lignes du lot RETIRÉES non retirées par la résolution (4) :
+   1 x |            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
+   1 x |            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+   1 x |                statut_apres_corrections(Nv, Rs0, Statut, Raisons),
+   1 x |                (   Statut == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
+-- lignes retirées par la résolution, hors lot (6) :
+   1 x |            (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
+   1 x |            ->  Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+   1 x |                ->  Statut = non_prise_en_charge, Raisons = [reference_textuelle], Suff = aucune, Nec = aucune
+   1 x |                ;   Nv == [] -> Statut = compilee, Raisons = Rs0, Suff = S0, Nec = N0
+   1 x |                ;   Statut = partielle, Suff = S0, Nec = N0,
+   1 x |                    findall(Rn, member(nouvelle(Rn), Nv), Rns0), sort(Rns0, Rns), append(Rs0, Rns, Raisons)
+
+== oedipamaas/socle/definitions.pl : lot +1/-1, résolution +1/-1
+
+== oedipamaas/socle/compilation.pl : lot +9/-1, résolution +9/-1
+
+== outils/definitions/compiler_definitions.pl : lot +11/-1, résolution +11/-1
