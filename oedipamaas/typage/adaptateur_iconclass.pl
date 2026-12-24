@@ -29,6 +29,10 @@
     - plusieurs libellés dont les clés diffèrent (le texte qui suit les deux-points, aux espaces près) : aucun point de clé
       dans cette langue, donc aucune exclusion sur lui ; les mots des clés restent des sommets du graphe complet. La
       notation reste dans la population (sauf si aucune clé anglaise n'est son nom, ou si l'une est un nom propre ou illisible) ;
+    - aucun point ne masque un jeton (arbitrage après la revue ciblée) : un sommet porte l'union des sens de la forme, du lemme
+      de l'analyse et du mot retenu ; un composé ne couvre ses jetons que s'il a au moins un sens dans K ; l'arête peut naître
+      d'une graphie que le mot du point n'a pas : elle concurrence, mais n'apparie pas (la spécification ne tranche pas :
+      abstention, comptée au rapport) ; le domaine du point reste celui de son mot (D2) ;
     - le mot d'un second libellé n'est pas un point, sans dépendre de l'ordre des libellés : un point d'un en-tête non hérité
       est une occurrence présente dans chaque libellé de la langue, à la même place et sous la même forme ; les autres mots
       sont des sommets du graphe ;
@@ -811,20 +815,28 @@ suspensions(Suspendues, Suspensions) :-
     sort(S0, Suspensions).
 
 % C-trad : le graphe A_N (§§ 4.2 et 4.7) : sommets, les points et les autres mots pleins des libellés ; arêtes, un sens commun
-% dans K. Une arête entre deux points est retenue si elle est vitale dans le graphe des points, dans le graphe complet de chaque
-% couple de libellés (en, fr) et, quand une langue en a plusieurs, dans le graphe de leur réunion. Chaque identité cite, avec
+% dans K. Un sommet porte l'union des sens de ses graphies : la forme et le lemme de ses jetons, et le mot retenu (§ 4.7,
+% « aucun point ne masque un jeton ») ; le domaine d'un point, lui, ne vient que de son mot (D2). Dans le graphe des points,
+% un sommet cherche sous la seule catégorie du point (§ 4.2 : c(u) = c(v)) ; dans les graphes complets, aussi sous celles de
+% ses jetons. Une arête entre deux points est retenue si elle est vitale dans le graphe des points, dans le graphe complet de
+% chaque couple de libellés (en, fr) et, quand une langue en a plusieurs, dans le graphe de leur réunion. Cas que la
+% spécification ne tranche pas : une arête qui n'existe que par une forme ou un lemme (les mots des deux points n'ont aucun
+% sens commun) compte comme concurrente, mais n'apparie pas (abstention, comptée au rapport). Chaque identité cite, avec
 % l'appariement, les liens qui créent l'arête. g(VitalesDesPoints, Retenues, Ecartees, VitalesDuSeulGrapheComplet,
-% ClesSansSens, ClesDifferentes) : les comptes de la notation
-apparier(Config, N, cote(en, Uns, LibsEn), cote(fr, Deux, LibsFr), Cons, Apps, g(NP, NR, NE, NA, Sans, Diff), C0, C) :-
-    sommets_des_points(en, Uns, SPEn, C0, C1), sommets_des_points(fr, Deux, SPFr, C1, C2),
+% Abstenues, ClesSansSens, ClesDifferentes) : les comptes de la notation
+apparier(Config, N, cote(en, Uns, LibsEn), cote(fr, Deux, LibsFr), Cons, Apps, g(NP, NR, NE, NA, Abstenues, Sans, Diff), C0, C) :-
+    profils_des_points(en, LibsEn, Uns, PEn, C0, C1a), profils_des_points(fr, LibsFr, Deux, PFr, C1a, C1),
+    sommets_des_mots(en, Uns, SMEn, C1, C1b), sommets_des_mots(fr, Deux, SMFr, C1b, C2),
+    aretes(SMEn, SMFr, AretesDesMots),
+    sommets_des_points(PEn, Uns, SPEn), sommets_des_points(PFr, Deux, SPFr),
     aretes(SPEn, SPFr, Aretes), aretes_vitales(Aretes, VitalesPoints),
     ( ( LibsEn = [_, _|_] -> true ; LibsFr = [_, _|_] ) -> Multi = oui ; Multi = non ),
-    foldl(sommets_du_libelle(en, Multi, Uns), LibsEn, GEn, LibresEn, ClesEn, C2, C3),
-    foldl(sommets_du_libelle(fr, Multi, Deux), LibsFr, GFr, LibresFr, ClesFr, C3, C4),
+    foldl(sommets_du_libelle(en, Multi, PEn, Uns), LibsEn, GEn, LibresEn, ClesEn, C2, C3),
+    foldl(sommets_du_libelle(fr, Multi, PFr, Deux), LibsFr, GFr, LibresFr, ClesFr, C3, C4),
     findall(V, ( member(SE, GEn), member(SF, GFr), aretes(SE, SF, A), aretes_vitales(A, V) ), ParCouple0),
     (   Multi == oui
-    ->  sommets_de_la_reunion(en, Uns, LibresEn, ClesEn, SUEn, C4, C5),
-        sommets_de_la_reunion(fr, Deux, LibresFr, ClesFr, SUFr, C5, C),
+    ->  sommets_de_la_reunion(en, PEn, Uns, LibresEn, ClesEn, SUEn, C4, C5),
+        sommets_de_la_reunion(fr, PFr, Deux, LibresFr, ClesFr, SUFr, C5, C),
         aretes(SUEn, SUFr, AU), aretes_vitales(AU, VU), ParCouple = [VU|ParCouple0]
     ;   ParCouple = ParCouple0, C = C4
     ),
@@ -832,58 +844,135 @@ apparier(Config, N, cote(en, Uns, LibsEn), cote(fr, Deux, LibsFr), Cons, Apps, g
     ;   ParCouple = [V0|Vs], foldl([V1, A0, A1]>>ord_intersection(A0, V1, A1), Vs, V0, Complet0),
         include(entre_points, Complet0, Complet)
     ),
-    ord_intersection(VitalesPoints, Complet, Retenues),
-    ord_subtract(VitalesPoints, Retenues, Ecartees), ord_subtract(Complet, VitalesPoints, Ajoutees),
+    ord_intersection(VitalesPoints, Complet, Forcees),
+    ord_intersection(Forcees, AretesDesMots, Retenues), ord_subtract(Forcees, AretesDesMots, Abstenues),
+    ord_subtract(VitalesPoints, Forcees, Ecartees), ord_subtract(Complet, VitalesPoints, Ajoutees),
     length(VitalesPoints, NP), length(Retenues, NR), length(Ecartees, NE), length(Ajoutees, NA),
-    cles_sans_sens([Uns, Deux], Sans, C), cles_differentes([LibsEn, LibsFr], Diff),
+    cles_sans_sens([PEn, PFr], Sans), cles_differentes([LibsEn, LibsFr], Diff),
     F = Config.p_trad,
     findall(identite(U, V, [appariement(N, U, V)-F|Liens]),
-            ( member(U-V, Retenues), liens_de_l_arete(Config.attestation, Uns, Deux, C, U-V, Liens) ),
+            ( member(U-V, Retenues), liens_de_l_arete(Config.attestation, PEn, PFr, C, U-V, Liens) ),
             Cons),
     findall(appariement(N, U, V, vitale(Aretes)), member(U-V, Retenues), Apps).
 
 entre_points(p(_, _, _)-p(_, _, _)).
 
-cles_sans_sens(Cotes, Sans, Cache) :-
-    findall(W, ( member(Os, Cotes), member(o(p(_, L, cle(_)), Cat, W), Os), get_assoc(k(L, Cat, W), Cache, []) ), Sans).
+cles_sans_sens(Profils, Sans) :-
+    findall(P, ( member(Pr, Profils), gen_assoc(P, Pr, profil(_, [], _, _)), P = p(_, _, cle(_)) ), Sans).
 cles_differentes(Cotes, Diff) :-
-    findall(Ws, ( member(Libs, Cotes), findall(W, member(lib(W, _), Libs), Ws0), sort(Ws0, Ws), Ws = [_, _|_] ), Diff).
+    findall(Ws, ( member(Libs, Cotes), findall(W, member(lib(W, _, _, _, _), Libs), Ws0), sort(Ws0, Ws), Ws = [_, _|_] ),
+            Diff).
 
 aretes(SommetsEn, SommetsFr, Aretes) :-
     findall(U-V, ( member(s(U, SU), SommetsEn), member(s(V, SV), SommetsFr), ord_intersect(SU, SV) ), As0),
     sort(As0, Aretes).
 
-sommets_des_points(L, Points, Sommets, C0, C) :- foldl(sommet_du_point(L), Points, Sommets, C0, C).
-sommet_du_point(L, o(P, Cat, W), s(P, S), C0, C) :- sens_memo(L, Cat, W, S, C0, C).
+% les sommets du graphe des points (la catégorie du point) et ceux d'un graphe complet (aussi celles des jetons)
+sommets_des_points(Profils, Points, Sommets) :- maplist(sommet_du_point(Profils), Points, Sommets).
+sommet_du_point(Profils, o(P, _, _), s(P, S)) :- get_assoc(P, Profils, profil(S, _, _, _)).
+sommets_complets(Profils, Points, Sommets) :- maplist(sommet_complet(Profils), Points, Sommets).
+sommet_complet(Profils, o(P, _, _), s(P, S)) :- get_assoc(P, Profils, profil(_, S, _, _)).
 
-% les libellés d'une notation dans une langue, pour le graphe : [lib(MotDeLaCle, Mots)] ; Mots : tous les mots pleins,
-% tok(Ancre, Categories, Mot, DansLaCle). Un seul libellé : le mot de la clé est celui du point de la clé
+% les sommets aux sens du seul mot du point
+sommets_des_mots(L, Points, Sommets, C0, C) :- foldl(sommet_du_mot(L), Points, Sommets, C0, C).
+sommet_du_mot(L, o(P, Cat, W), s(P, S), C0, C) :- sens_memo(L, Cat, W, S, C0, C).
+
+% le profil d'un point, sur toutes ses occurrences dans les libellés de la langue : profil(SensDuPoint, SensComplets,
+% Categories, Graphies). Les graphies : les formes et les lemmes (tels qu'écrits et en minuscules) et le mot retenu. Les
+% sens du point : sous sa catégorie ; les sens complets : aussi sous les catégories des jetons qu'il couvre
+profils_des_points(L, Libs, Points, Profils, C0, C) :-
+    foldl(profil_du_point(L, Libs), Points, Paires, C0, C),
+    list_to_assoc(Paires, Profils).
+
+profil_du_point(L, Libs, o(P, Cat, W), P-profil(SP, SC, Cats, Gs), C0, C) :-
+    P = p(_, _, Ancre),
+    ( Libs = [_] -> Seul = oui ; Seul = non ),
+    findall(Cs-G, ( member(Lib, Libs), occurrence_du_point(Ancre, Seul, W, Lib, Cs, G) ), Occs),
+    pairs_keys_values(Occs, Css, Gss),
+    ord_union([[Cat]|Css], Cats), ord_union([[W]|Gss], Gs),
+    sens_des_graphies(L, [Cat], Gs, SP, C0, C1), sens_des_graphies(L, Cats, Gs, SC, C1, C).
+
+% les graphies d'un texte : tel qu'écrit et en minuscules
+casses(Textes, Gs) :-
+    findall(G, ( member(T, Textes), ( G = T ; downcase_atom(T, G) ) ), Gs0), sort(Gs0, Gs).
+
+% l'occurrence du point dans un libellé : ses catégories et ses graphies. La clé : ce que le libellé écrit après les
+% deux-points ; un composé : le texte et les lemmes de ses jetons ; un mot : le jeton à son ancre (avec plusieurs libellés,
+% seulement si c'est le même mot)
+occurrence_du_point(cle(_), _, _, lib(_, cle(Cats, Gs), _, _, _), Cats, Gs) :- !.
+occurrence_du_point(Ancres, _, _, lib(_, _, Net, Jetons, _), [], Gs) :- is_list(Ancres), !,
+    maplist({Jetons}/[A, J]>>( memberchk(j(A, F, Lm, W, U, D, E), Jetons), J = j(A, F, Lm, W, U, D, E) ), Ancres, Js),
+    findall(D-E, member(j(_, _, _, _, _, D, E), Js), DEs),
+    pairs_keys_values(DEs, Ds, Es), min_list(Ds, D0), max_list(Es, E1), Lg is E1 - D0,
+    sub_atom(Net, D0, Lg, _, Texte0), downcase_atom(Texte0, Texte),
+    findall(Lm, member(j(_, _, Lm, _, _, _, _), Js), Lms), atomic_list_concat(Lms, ' ', Lemmes),
+    casses([Texte0, Texte, Lemmes], Gs).
+occurrence_du_point(A, Seul, Mot, lib(_, _, _, Jetons, _), Cats, Gs) :-
+    memberchk(j(A, F, Lm, W, U, _, _), Jetons),
+    ( Seul == oui -> true ; W == Mot ),
+    ( categories_du_mot(U, Cats) -> true ; Cats = [] ),
+    casses([F, Lm, W], Gs).
+
+sens_des_graphies(L, Cats, Graphies, S, C0, C) :-
+    findall(Cat-G, ( member(Cat, Cats), member(G, Graphies) ), Paires),
+    foldl({L}/[Cat-G, S0-A0, S1-A1]>>( sens_memo(L, Cat, G, Sc, A0, A1), ord_union(S0, Sc, S1) ), Paires, []-C0, S-C).
+
+% les libellés d'une notation dans une langue, pour le graphe : [lib(MotDeLaCle, cle(Categories, Graphies), Texte1, Jetons,
+% Mots)] ; Jetons : tous les jetons, j(Ancre, Forme, Lemme, Mot, Etiquette, Debut, Fin), forme et lemme tels qu'écrits ;
+% Mots : tous les mots pleins,
+% tok(Ancre, Categories, Mot, DansLaCle, Graphies) ; Texte1 : le texte de la partie 1. Un seul libellé : le mot de la clé
+% est celui du point de la clé
 libelles_du_graphe(N, L, Par, MotCle, Libs) :-
     libelles_de(N, L, Groupes), Groupes \== [],
     parentheses_du_libelle(N, L, Par, As),
     maplist(libelle_du_graphe(L, As, MotCle, Groupes), Groupes, Libs).
 
-libelle_du_graphe(L, As, MotCle0, Groupes, Parties, lib(MotCle, Mots)) :-
+libelle_du_graphe(L, As, MotCle0, Groupes, Parties, lib(MotCle, Cle, Net1, Jetons, Mots)) :-
     (   Groupes = [_] -> MotCle = MotCle0 ; mot_cle_du_libelle(L, Parties, mot(MotCle, _)) ),
-    ( cle_du_groupe(Parties, Rc, B, _) -> true ; Rc = 0, B = 0 ),
-    memberchk(p(1, _, _, Ph1), Parties), phrases_jetons(Ph1, 1, Js1),
+    ( cle_du_groupe(Parties, Rc, B, NetCle) -> true ; Rc = 0, B = 0, NetCle = '' ),
+    memberchk(p(1, Net1, _, Ph1), Parties), phrases_jetons(Ph1, 1, Js1),
     findall(J, ( member(p(R, _, Ms, Ph), Parties), jetons_hors_tete(R, Ms, Ph, As, J) ), Js2),
     append(Js1, Js2, Js),
-    findall(tok(A, Cats, W, K),
-            ( member(J, Js), mot_plein(L, J, Cats, W), ancre_jeton(J, A), ( apres_la_cle(Rc, B, J) -> K = oui ; K = non ) ),
+    maplist(jeton_du_graphe(L), Js, Jetons0), sort(Jetons0, Jetons),
+    findall(tok(A, Cats, W, K, Gs),
+            ( member(J, Js), mot_plein(L, J, Cats, W, Gs), ancre_jeton(J, A),
+              ( apres_la_cle(Rc, B, J) -> K = oui ; K = non ) ),
             Mots0),
-    sort(Mots0, Mots).
+    sort(Mots0, Mots),
+    graphies_de_la_cle(Rc, B, NetCle, Js, L, MotCle, Cle).
+
+jeton_du_graphe(L, J, j(A, F, Lm, W, U, D, E)) :-
+    J = mot(_, F, Lm, U, _, _, _, D, E),
+    ancre_jeton(J, A),
+    (   lemme(L, J, W) -> true ; domain_error(mot_a_lemme, J) ).
+
+% les graphies de la clé d'un libellé : le mot retenu, le texte écrit après les deux-points et les lemmes de ses jetons ; une
+% clé d'un seul jeton prend aussi les catégories de ce jeton
+graphies_de_la_cle(0, _, _, _, _, MotCle, cle([n], Gs)) :- !, casses([MotCle], Gs).
+graphies_de_la_cle(Rc, B, NetCle, Js, L, MotCle, cle(Cats, Gs)) :-
+    A is B + 1, sub_atom(NetCle, A, _, 0, Reste0), normalize_space(atom(Reste), Reste0),
+    include({Rc, B}/[J]>>( apres_la_cle(Rc, B, J), J = mot(_, _, _, U0, _, _, _, _, _), U0 \== 'PUNCT' ), Js, JsCle),
+    (   JsCle == [] -> Cats = [n], casses([MotCle, Reste], Gs)
+    ;   maplist(jeton_du_graphe(L), JsCle, Cles),
+        findall(Lm, member(j(_, _, Lm, _, _, _, _), Cles), Lms), atomic_list_concat(Lms, ' ', Lemmes),
+        (   Cles = [j(_, F, _, W, U, _, _)], categories_du_mot(U, Cs)
+        ->  ord_union([n], Cs, Cats), casses([MotCle, Reste, F, Lemmes, W], Gs)
+        ;   Cats = [n], casses([MotCle, Reste, Lemmes], Gs)
+        )
+    ).
 
 apres_la_cle(1, B, mot(_-_, _, _, _, _, _, _, S, _)) :- !, S > B.
 apres_la_cle(Rc, B, mot(a(r(Rc), _, _), _, _, _, _, _, _, S, _)) :- S > B.
 
-% les mots pleins (§ 4.7) et les catégories sous lesquelles un mot qui n'est pas un point cherche ses sens
-mot_plein(L, J, Cats, W) :-
+% les mots pleins (§ 4.7), les catégories sous lesquelles un mot qui n'est pas un point cherche ses sens, son mot (celui que
+% les définitions actuelles emploient) et ses graphies (forme et lemme de l'analyse, tels qu'écrits et en minuscules ; mot)
+mot_plein(L, J, Cats, W, Gs) :-
     J = mot(_, F, Lm, U, _, _, _, _, _),
     categories_du_mot(U, Cats),
     downcase_atom(F, F1), downcase_atom(Lm, Lm1), \+ autre(F1), \+ autre(Lm1),
     (   lemme(L, J, W) -> true ; domain_error(mot_a_lemme, J) ),
-    \+ autre(W).
+    \+ autre(W),
+    casses([F, Lm, W], Gs).
 
 categories_du_mot('NOUN', [n]).
 categories_du_mot('PROPN', [n]).
@@ -893,18 +982,16 @@ categories_du_mot('NUM', [a, n]).
 
 autre(W) :- memberchk(W, [other, others, autre, autres]).
 
-sens_des_categories(L, Cats, W, S, C0, C) :-
-    foldl({L, W}/[Cat, S0-A0, S1-A1]>>( sens_memo(L, Cat, W, Sc, A0, A1), ord_union(S0, Sc, S1) ), Cats, []-C0, S-C).
-
 % les sommets d'un libellé. Avec un seul libellé par langue : tous les points, et les mots pleins qu'aucun point ne couvre
-% (un point couvre ses ancres ; la clé, si elle a un sens, les mots de la clé). Avec plusieurs : un point n'est un sommet que
-% s'il a dans ce libellé une occurrence : la sienne (ancre et mot ; pour la clé, le mot de la clé), ou un mot libre égal
-% Libres : les mots de ce libellé qui ne sont l'occurrence d'aucun point ; Cle : sa clé, quand elle est un sommet sans point
-sommets_du_libelle(L, Multi, Points, lib(MotCle, Mots0), Sommets, Libres, Cle, C0, C) :-
-    sens_memo(L, n, MotCle, SensCle, C0, C1),
+% (un point couvre ses ancres, un composé seulement s'il a un sens dans K ; la clé, si elle a un sens, les mots de la clé).
+% Avec plusieurs : un point n'est un sommet que s'il a dans ce libellé une occurrence : la sienne (ancre et mot ; pour la
+% clé, le mot de la clé), ou un mot libre égal. Libres : les mots de ce libellé qui ne sont l'occurrence d'aucun point ;
+% Cle : sa clé, quand elle est un sommet sans point
+sommets_du_libelle(L, Multi, Profils, Points, lib(MotCle, cle(CatsCle, GsCle), _, _, Mots0), Sommets, Libres, Cle, C0, C) :-
+    sens_des_graphies(L, CatsCle, GsCle, SensCle, C0, C1),
     ( SensCle == [] -> Mots = Mots0, Occurrence = [] ; exclude(dans_la_cle, Mots0, Mots), Occurrence = [MotCle-SensCle] ),
     (   Multi == non -> Presents = Points ; include(present_dans(MotCle, Mots0), Points, Presents) ),
-    ancres_des_points(Presents, Couvertes),
+    ancres_des_points(Profils, Presents, Couvertes),
     exclude(couvert(Couvertes), Mots, Libres0),
     (   Multi == non
     ->  Retrouves = [], Libres = Libres0, Cle = []
@@ -913,50 +1000,74 @@ sommets_du_libelle(L, Multi, Points, lib(MotCle, Mots0), Sommets, Libres, Cle, C
         % la clé de ce libellé, quand elle n'est l'occurrence d'aucun point, reste un sommet
         (   Reste = [W-S], \+ memberchk(o(p(_, _, cle(_)), _, W), Presents) -> Cle = [s(tok(cle(W)), S)] ; Cle = [] )
     ),
-    append(Presents, Retrouves, Ps),
-    sommets_des_points(L, Ps, SP, C1, C2),
+    sommets_complets(Profils, Presents, SP),
+    foldl(sommet_retrouve(L, Profils), Retrouves, SR, C1, C2),
     foldl(sommet_libre(L), Libres, SL, C2, C),
-    append([SP, SL, Cle], Sommets).
+    append([SP, SR, SL, Cle], Sommets).
 
-dans_la_cle(tok(_, _, _, oui)).
+dans_la_cle(tok(_, _, _, oui, _)).
 
 present_dans(MotCle, _, o(p(_, _, cle(_)), _, W)) :- !, W == MotCle.
 present_dans(_, Mots, o(p(_, _, A), Cat, W)) :-
-    ( is_list(A) -> forall(member(X, A), memberchk(tok(X, _, _, _), Mots))
-    ; member(tok(A, Cats, W, _), Mots), memberchk(Cat, Cats) ), !.
+    ( is_list(A) -> forall(member(X, A), memberchk(tok(X, _, _, _, _), Mots))
+    ; member(tok(A, Cats, W, _, _), Mots), memberchk(Cat, Cats) ), !.
 
+% un point absent du libellé, retrouvé par son mot : r(Point, Occurrence), Occurrence = cle(Sens) | mot(Categories, Graphies)
 retrouver(o(P, Cat, W), Retrouve, Libres0-Occ0, Libres-Occ) :-
-    (   P \= p(_, _, cle(_)), Cat == n, Occ0 = [W-_] -> Retrouve = [o(P, Cat, W)], Libres = Libres0, Occ = []
-    ;   selectchk_mot(Cat, W, Libres0, Libres1) -> Retrouve = [o(P, Cat, W)], Libres = Libres1, Occ = Occ0
+    (   P \= p(_, _, cle(_)), Cat == n, Occ0 = [W-S] -> Retrouve = [r(P, cle(S))], Libres = Libres0, Occ = []
+    ;   selectchk_mot(Cat, W, Libres0, tok(_, Cats, _, _, Gs), Libres1)
+    ->  Retrouve = [r(P, mot(Cats, Gs))], Libres = Libres1, Occ = Occ0
     ;   Retrouve = [], Libres = Libres0, Occ = Occ0
     ).
 
-selectchk_mot(Cat, W, [tok(A, Cats, W0, K)|Ts], Reste) :-
-    (   W0 == W, memberchk(Cat, Cats) -> Reste = Ts ; Reste = [tok(A, Cats, W0, K)|R1], selectchk_mot(Cat, W, Ts, R1) ).
+% le sommet d'un point retrouvé : ses sens et ceux de l'occurrence qui le représente
+sommet_retrouve(L, Profils, r(P, Occurrence), s(P, S), C0, C) :-
+    get_assoc(P, Profils, profil(_, S0, _, _)),
+    (   Occurrence = cle(S1) -> C = C0 ; Occurrence = mot(Cats, Gs), sens_des_graphies(L, Cats, Gs, S1, C0, C) ),
+    ord_union(S0, S1, S).
 
-ancres_des_points(Points, Ancres) :-
-    findall(X, ( member(o(p(_, _, A), _, _), Points), A \= cle(_), ( is_list(A) -> member(X, A) ; X = A ) ), As0),
+selectchk_mot(Cat, W, [T|Ts], Tok, Reste) :-
+    (   T = tok(_, Cats, W0, _, _), W0 == W, memberchk(Cat, Cats) -> Tok = T, Reste = Ts
+    ;   Reste = [T|R1], selectchk_mot(Cat, W, Ts, Tok, R1)
+    ).
+
+% les ancres couvertes : celles des points, sauf celles d'un composé sans aucun sens dans K (ses jetons restent des sommets)
+ancres_des_points(Profils, Points, Ancres) :-
+    findall(X, ( member(o(P, _, _), Points), P = p(_, _, A), A \= cle(_),
+                 ( is_list(A) -> get_assoc(P, Profils, profil(_, [_|_], _, _)), member(X, A) ; X = A ) ),
+            As0),
     sort(As0, Ancres).
 
-couvert(Ancres, tok(A, _, _, _)) :- ord_memberchk(A, Ancres).
+couvert(Ancres, tok(A, _, _, _, _)) :- ord_memberchk(A, Ancres).
 
-sommet_libre(L, tok(A, Cats, W, _), s(tok(A), S), C0, C) :- sens_des_categories(L, Cats, W, S, C0, C).
+sommet_libre(L, tok(A, Cats, _, _, Gs), s(tok(A), S), C0, C) :- sens_des_graphies(L, Cats, Gs, S, C0, C).
 
 % la réunion des libellés d'une langue : tous les points, les mots de chaque libellé qui n'y sont l'occurrence d'aucun
 % point (l'occurrence d'un point dans un libellé n'est pas un second sommet) et les clés restées sans point (une par mot)
-sommets_de_la_reunion(L, Points, LibresParLibelle, ClesParLibelle, Sommets, C0, C) :-
+sommets_de_la_reunion(L, Profils, Points, LibresParLibelle, ClesParLibelle, Sommets, C0, C) :-
     append(ClesParLibelle, Cles0), sort(Cles0, Cles),
     append(LibresParLibelle, Libres0), sort(Libres0, Libres),
-    sommets_des_points(L, Points, SP, C0, C1),
-    foldl(sommet_libre(L), Libres, SL, C1, C),
+    sommets_complets(Profils, Points, SP),
+    foldl(sommet_libre(L), Libres, SL, C0, C),
     append([SP, SL, Cles], Sommets).
 
-% les faits sens(Langue, Mot, Synset) qui créent l'arête (tous les synsets communs), chacun avec son statut
-liens_de_l_arete(Att, Uns, Deux, Cache, U-V, Liens) :-
-    memberchk(o(U, Cat, W1), Uns), memberchk(o(V, Cat, W2), Deux),
-    get_assoc(k(en, Cat, W1), Cache, S1), get_assoc(k(fr, Cat, W2), Cache, S2),
+% les faits sens(Langue, Mot, Synset) qui créent l'arête (tous les synsets communs, sous toutes les graphies des deux
+% sommets qui les portent), chacun avec son statut
+liens_de_l_arete(Att, PEn, PFr, Cache, U-V, Liens) :-
+    get_assoc(U, PEn, profil(S1, _, Cats1, Gs1)), get_assoc(V, PFr, profil(S2, _, Cats2, Gs2)),
     ord_intersection(S1, S2, Communs), Communs \== [],
-    findall(Lien, ( member(S, Communs), member(L-W, [en-W1, fr-W2]), lien(Att, L, Cat, W, S, Lien) ), Ls), sort(Ls, Liens).
+    findall(Lien,
+            ( member(S, Communs), categorie_du_synset(S, Cat),
+              member(L-Cats-Gs, [en-Cats1-Gs1, fr-Cats2-Gs2]), memberchk(Cat, Cats), member(W, Gs),
+              get_assoc(k(L, Cat, W), Cache, Sens), ord_memberchk(S, Sens),
+              lien(Att, L, Cat, W, S, Lien) ),
+            Ls),
+    sort(Ls, Liens).
+
+categorie_du_synset(S, Cat) :- P is S // 100000000, ( prefixe_de_categorie(P, Cat) -> true ; domain_error(synset, S) ).
+prefixe_de_categorie(1, n).
+prefixe_de_categorie(2, v).
+prefixe_de_categorie(3, a).
 
 lien(Att, L, Cat, W, S, sens(L, W, S)-F) :-
     (   adaptateur_historique:fondement(sens(L, Cat, W, S), FK) -> true ; existence_error(fondement, sens(L, Cat, W, S)) ),
@@ -996,9 +1107,11 @@ statistiques(Retenus, Ecartes, En, Fr, Morceaux, Stats) :-
     findall(C, member(m(_, _, _, _, infos(_, _, _, C, _, _), _), Morceaux), Ce), compter_classes(Ce, ClsEn),
     findall(C, member(m(_, _, _, _, infos(_, _, _, _, C, _), _), Morceaux), Cf), compter_classes(Cf, ClsFr),
     findall(G, member(m(_, _, _, _, infos(_, _, _, _, _, G), _), Morceaux), Gs),
-    foldl([g(P1, R1, E1, A1, S1, D1), g(P0, R0, E0, A0, S0, D0), g(P2, R2, E2, A2, S2, D2)]>>
-              ( P2 is P0 + P1, R2 is R0 + R1, E2 is E0 + E1, A2 is A0 + A1, append(S0, S1, S2), append(D0, D1, D2) ),
-          Gs, g(0, 0, 0, 0, [], []), g(AP, AR, AE, AA, SansSens, Differentes)),
+    foldl([g(P1, R1, E1, A1, B1, S1, D1), g(P0, R0, E0, A0, B0, S0, D0), g(P2, R2, E2, A2, B2, S2, D2)]>>
+              ( P2 is P0 + P1, R2 is R0 + R1, E2 is E0 + E1, A2 is A0 + A1, append(B0, B1, B2), append(S0, S1, S2),
+                append(D0, D1, D2) ),
+          Gs, g(0, 0, 0, 0, [], [], []), g(AP, AR, AE, AA, Abstenues, SansSens, Differentes)),
+    length(Abstenues, NAbstenues),
     length(SansSens, NSansSens), length(Differentes, NDifferentes),
     assoc_to_list(En, EnL), assoc_to_list(Fr, FrL),
     length(EnL, NPe), length(FrL, NPf),
@@ -1011,7 +1124,8 @@ statistiques(Retenus, Ecartes, En, Fr, Morceaux, Stats) :-
     Stats = [ notations_retenues-NR, notations_ecartees-NE, ecartees_par_raison-ParRaison, familles_en-NPe, familles_fr-NPf,
               cote_francais-ParFr, classement_en-ClsEn, classement_fr-ClsFr,
               aretes_vitales_dans_le_graphe_des_points-AP, aretes_retenues-AR, aretes_ecartees_par_le_graphe_complet-AE,
-              aretes_vitales_dans_le_seul_graphe_complet_non_retenues-AA, cles_sans_sens_dans_K-NSansSens,
+              aretes_vitales_dans_le_seul_graphe_complet_non_retenues-AA,
+              aretes_forcees_par_une_seule_graphie_non_retenues-NAbstenues, cles_sans_sens_dans_K-NSansSens,
               libelles_a_mots_de_cle_differents-NDifferentes, entetes-Entetes, classifieurs-Classifieurs ].
 
 compter(L, C) :- msort(L, S), clumped(S, C).
