@@ -132,3 +132,22 @@ au relecteur, affiché « hors famille » dans la fiche), graphies voisines (ali
 - **Chaîne** : seule « B de C » au lexique dans « A de B de C » : B et C sont joints (§ 1, un niveau par tête).
 - **Articles** : comparés sans tenir compte de la casse ; « van de » n'est pas joint (`de` n'est pas un article) :
   limite déclarée.
+
+## 10. Reconnaître un nom composé n'est pas identifier l'individu (orchestrateur, 24/12, arbitrage de Marcel du 24/12, § 4)
+
+R-J est une règle de **lecture** : elle décide seulement qu'une suite « P particule T » du texte forme **un nom propre
+composé**. Le lexique tiré d'Iconclass sert de critère de lexicalisation (la forme jointe est un nom attesté), **pas**
+d'identification du référent. L'identification reste à la charge du noyau, inchangé :
+- un fait `nom` du texte ne relie le référent à une notation que par une **hypothèse explicite**
+  `designation_supposee(Mention, Cle, Cles)` (nature `designation`), portée par chaque preuve ;
+- une preuve qui dépend de cette hypothèse a le statut `conditionnel`, la raison de non-établissement
+  `hypothese_requise`, une certification positive fausse, et n'est pas exploitable (`exploitabilite.raison =
+  conditionnel`) ; seule une connaissance attestée de K (`designe/3`, `exhaustif/1`, NOYAU_0_4 § 6) peut lever cette
+  hypothèse, ce que ce lot ne touche pas.
+
+Constaté sur la tête de la PR (commande publique, réglages par défaut, textes construits de la revue ciblée) :
+« Louis d'Anjou, roi de Naples » donne `11H(LOUIS OF TOULOUSE)` avec l'hypothèse
+`designation_supposee(_, 'LOUIS D''ANJOU', ['LOUIS D''ANJOU'])`, statut `conditionnel`, `hypothese_requise`,
+certification positive fausse ; de même pour « Guillaume d'Aquitaine » et « Joseph of Arimathaea ». Sur le corpus réel,
+aucun code des familles du pilote n'est `etabli`. L'ambiguïté d'un homonyme (§ 8, D1) reste donc représentée comme une
+hypothèse et ne mène à aucune certification.
