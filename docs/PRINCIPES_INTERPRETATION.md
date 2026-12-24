@@ -81,15 +81,15 @@ Ce sont celles de `docs/INTERPRETATIONS_ADMISSIBLES.md`, § 3.3, avec trois sort
 | `accord` | un antécédent d'un autre genre ou d'un autre nombre (« his » exclut une femme, « their » un singulier) | grammaire |
 | `cadre` | une voix ou une projection d'arguments que le verbe n'admet pas (§ 4.3) | cadres verbaux |
 | `selection` | une combinaison (argument, sens) dont l'incompatibilité est attestée (§ 3.2) | restrictions de sélection, sortes |
-| `semblables` (P2) | la lecture union ou énumération d'une coordination dont chaque paire de sens des conjoints est couverte par un axiome de disjonction déclaré (§ 3.2, H-SORTES) | axiomes de disjonction |
 | `arbre` (P5) | une lecture d'un libellé incompatible avec la requête de son parent, quand l'adaptateur déclare la branche « est un » | arbre du vocabulaire |
 | `autre_langue` (P6) | une lecture qui n'a aucun correspondant dans les lectures de l'autre libellé de la même notation | libellé de l'autre langue, alignement attesté |
 | `identite_dite` | une identité ou une distinction contraire à ce que dit le texte | texte |
 
-« Semblables » veut dire « que rien ne déclare disjoints ». Deux conjoints ne sont dissemblables que si un axiome de
-disjonction déclaré les sépare, pour chaque paire de sens. Aucun hyperonyme commun ni aucune profondeur sous la racine
-n'entre dans la règle. Elle n'exclut que la lecture union ; le libellé garde ses autres lectures (copresence, theme,
-relation).
+**P2, la coordination de semblables, n'est pas une contrainte dure.** La loi de Sag et al. (1985) porte sur les
+catégories syntaxiques, non sur les sortes : une union de classes de sortes différentes est souvent la bonne lecture
+(« horse and rider », animal et personne). P2 est donc une **préférence** (`docs/INTERPRETATIONS_ADMISSIBLES.md`,
+§ 4.1 à 4.3) et un diagnostic : elle ordonne, elle n'exclut jamais. La version 1.0 de ce document en faisait une
+exclusion ; c'est corrigé après la revue formelle du fil de la lecture des libellés (24/12).
 
 ### 3.2 L'attestation d'une exclusion
 
@@ -103,7 +103,7 @@ la règle, conséquence directe de la décision de la propriétaire sur l'attest
   de saint, l'Agneau ou la Mort personnifiée les traversent. Il la remplace par une liste explicite et courte
   d'axiomes de disjonction entre sens, chacun motivé, valable dans un même contexte et pour un même référent, et retiré
   s'il produit une fausse contradiction (D22). Cette liste n'est pas écrite à ce jour, et le noyau n'emploie aucune
-  disjonction de types. Donc une exclusion qui suppose deux sortes disjointes (`semblables`, `selection`) ne
+  disjonction de types. Donc une exclusion qui suppose deux sortes disjointes (`selection`, `identite_dite`) ne
   s'applique qu'à une paire couverte par un axiome déclaré ; un écart de fichiers lexicographiques seul n'est qu'un
   indice, enregistré comme `exclusion_non_attestee`. Le choix de cette liste engage une garantie : il revient à la
   propriétaire.
@@ -135,8 +135,13 @@ la règle, conséquence directe de la décision de la propriétaire sur l'attest
   substitution dans toutes les lectures, ∃x ∀r), contre la supervaluation simple (∀r ∃x) de
   `docs/INTERPRETATIONS_ADMISSIBLES.md`, § 3.5.
 - **Une rencontre se calcule, elle ne se choisit pas.** Si les options restantes d'un site sont totalement ordonnées
-  par implication (vérifiée par `inclusion.pl`), la plus forte implique toutes les autres et suffit : c'est la
-  rencontre A3 (F-6). Sinon le site reste en désaccord (`lectures_en_desaccord(Site)`), et la ligne s'abstient.
+  par implication, la plus forte implique toutes les autres : c'est la rencontre A3 (F-6). Elle est sûre, mais plus
+  stricte que la lecture la plus faible : c'est une suffisante renforcée (F-28, note `renforcee`, plafond
+  `etablissable`), dont l'usage en `compilee` attend la décision de la propriétaire. L'équivalence de deux options ne
+  se juge pas par `inclusion.pl` entre formules closes : deux formules où agent et patient sont échangés y sont
+  équivalentes, alors que leur conjonction à variables partagées est strictement plus forte (revue formelle du fil de
+  la lecture des libellés). Il faut un témoin admissible commun et des sous-arbres identiques. Sinon le site reste en
+  désaccord (`lectures_en_desaccord(Site)`), et la ligne s'abstient.
 
 ## 4. L'attribution des rôles : un mécanisme en deux étages
 
