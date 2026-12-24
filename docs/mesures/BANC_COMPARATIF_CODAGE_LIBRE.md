@@ -491,6 +491,11 @@ plan qui décide**, pas le compte d'erreurs.
 
 - Estimateur : ratio de Horvitz-Thompson (§ 3.2), pondéré par l'inverse de la probabilité d'inclusion de chaque couple et,
   entre langues ou strates, par la fraction de tirage des textes (`estimation_pool.py`).
+- **Biais du ratio** (simulation du 24/12, `test_inclusion_simulee.py`) : les totaux de Horvitz-Thompson sont sans biais,
+  le ratio ne l'est qu'approximativement (biais d'ordre 1/n). Sur une population défavorable (justesse liée à la taille
+  des textes), le biais maximal vaut 0,026 à 6 textes annotés sur 12 par langue, 0,019 à 10 sur 24 (taille du pilote) et
+  0,003 à 60 sur 120. Une précision du pilote peut donc être surestimée de 2 points environ ; c'est dit à côté de chaque
+  estimation du pilote.
 - **Estimation descriptive** (banc de développement, rapports) : estimateur pondéré et intervalle par **bootstrap par
   texte** (on rééchantillonne les textes, avec tous leurs couples jugés, dans chaque strate du tirage, en gardant les poids
   d'inclusion ; 10 000 répliques, graine publique). Il est publié, il ne décide pas.
@@ -502,16 +507,29 @@ plan qui décide**, pas le compte d'erreurs.
   de plan de Kish des poids. Un code de poids écrasant réduit donc n' presque à 1. d se calcule sur les codes décidés (hors `indecidable`, exclus du dénominateur) : il ne dépend pas
   de la répartition entre juste, trop général et faux ; la part d'indécidables de la cellule est publiée à côté. d ne dépend pas des jugements : la borne baisse toujours quand un juste devient faux, et vaut le repère du
   § 7.2 quand chaque texte fournit un seul code (d = 1). e' non entier : loi bêta.
-- Conséquence de plan : l'échantillon de qualification tire **au plus un code jugé par texte** (ou très peu), pour que d
-  reste proche de 1. Sur le banc de développement, où un texte fournit des dizaines de couples, d est grand et aucune
-  cellule n'y est qualifiée : c'est voulu, le banc ne qualifie pas.
+- Conséquence de plan : l'échantillon de qualification tire **peu de codes jugés par texte**, pour que d reste proche
+  de 1. Sur le banc de développement, où un texte fournit des dizaines de couples, d est grand et aucune cellule n'y est
+  qualifiée : c'est voulu, le banc ne qualifie pas.
 - (Deux règles essayées le 23/12 et écartées parce qu'elles n'étaient pas monotones en nombre d'erreurs : le minimum du
   percentile du bootstrap et de Clopper-Pearson sur un effet de plan estimé d'après les jugements, avec ou sans effet de plan
   forcé en cas de bootstrap dégénéré ; contre-exemples conservés dans les tests.)
-- Sur le jeu indépendant, les codes de la vue retenue sont tirés directement (tirage aléatoire de textes ayant au moins un
-  code de la famille, puis un code par texte, probabilités enregistrées) ; la borne de décision ci-dessus s'applique, et le
-  bootstrap est publié à côté. **Ce tirage se fait à probabilités égales** dans chaque cellule : d = 1 et la borne est celle,
-  exacte, de Clopper-Pearson. À poids inégaux, la formule de Kish suppose les poids sans lien avec les verdicts ; quand ce
+- **Plan du jeu indépendant (rectificatif du 24/12).** La version précédente prescrivait un tirage aléatoire de textes
+  ayant au moins un code de la famille, puis d'un code par texte, et le disait « à probabilités égales ». C'est faux : un
+  code d'un texte qui en porte m_t a la probabilité π = (n/N) × 1/m_t, qui dépend de m_t (simulation : π = 0,40, 0,133 et
+  0,040 pour m_t = 1, 3 et 10, quand n/N = 0,4 ; un texte à un code y pèse 33 % de l'échantillon pour 7 % des codes ;
+  `outils/comparaisons/tests/test_inclusion_simulee.py`). La cellule est la population des codes de la vue retenue, d'une
+  famille et d'une langue, sur l'ensemble des textes du jeu ; N est son nombre de codes, M_t le nombre de ses codes portés
+  par le texte t. Deux plans sont admis, et eux seuls donnent des probabilités égales :
+  - **(P1) tirage aléatoire simple de n codes** parmi les N de la cellule : π = n/N pour chaque code. Un texte peut
+    fournir plusieurs codes ; d (ci-dessus) le compte, et la borne reste prudente ;
+  - **(P2) tirage des textes avec une probabilité proportionnelle à M_t** (tirage systématique sur l'ordre aléatoire des
+    textes, sans remise), puis d'un code uniforme dans le texte : π = (n M_t/N) × 1/M_t = n/N. Il donne un code par
+    texte (d = 1) si n M_t ≤ N pour tout texte ; un texte où n M_t > N est pris avec certitude et fournit
+    ⌊n M_t/N⌋ ou ⌈n M_t/N⌉ codes tirés sans remise (π = n/N encore), que d compte.
+  L'outil de tirage écrit π et la cellule de chaque code ; un test de simulation vérifie, avant le tirage réel, que la
+  fréquence d'inclusion de chaque code approche π (comme pour le pool). La borne de décision ci-dessus s'applique, et le
+  bootstrap est publié à côté. À probabilités égales et un code par texte, d = 1 et la borne est celle, exacte, de
+  Clopper-Pearson. À poids inégaux, la formule de Kish suppose les poids sans lien avec les verdicts ; quand ce
   n'est pas le cas, la borne est optimiste, sans borne générale (essai : 6,9 % de qualifications à tort au lieu de 5 % au
   plus, pour une précision vraie de 0,90 ; construction : jusqu'à 90 % de qualifications à tort). Une décision de
   qualification n'est donc prise que sur un échantillon à probabilités égales ; ailleurs, les niveaux sont émis avec le
