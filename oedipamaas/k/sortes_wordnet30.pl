@@ -1,13 +1,13 @@
 %   La table des sortes sur WordNet 3.0 (docs/ETAPE2_SENS_LIBELLES.md, § 4.3, § 6.1). Lue par oedipamaas/k/sortes.pl (lecture
 %   contrôlée, jamais consultée), qui vérifie INV-S1 et INV-S2 au chargement. Les 15 sortes candidates du § 4.3 ; parmi leurs 105
 %   paires, 74 passent INV-S1 et sont déclarées, 31 sont rejetées (un synset au moins est sous les deux ; le nombre et un exemple).
-%   Statut (rectificatif § 4.6) : 3 axiomes de disjonction (personne/animal, personne/plante, animal/plante ; D22, H-SORTES),
-%   qui seuls excluent ; 71 indices, sans effet.
+%   Statut (rectificatif § 4.7) : la liste d'axiomes est vide ; les 74 paires sont des indices, qui n'excluent rien. Les sortes ne
+%   font que préférer (principes 1.1) ; INV-S1 et INV-S2 restent contrôlés, parce que la table sert encore la préférence.
 %   Le fondement des paires n'est pas écrit ici : il vient de la configuration (question Q-B ; par défaut une hypothèse).
 %   La correspondance lexfile -> sorte est celle des sondes S6 à S8 (annexe A, sortes_communes.pl) : 14 fichiers lexicographiques.
 %   noun.object n'a pas de sorte ici (la question est remontée).
 
-version_table('wordnet30-1.0').
+version_table('wordnet30-1.1').
 
 sorte(personne, 100007846).
 sorte(animal, 100015388).
@@ -40,7 +40,7 @@ lexfile_sorte('noun.attribute', attribut).
 lexfile_sorte('noun.communication', communication).
 lexfile_sorte('noun.group', groupe).
 
-% --- paires disjointes dans WordNet (INV-S1 vérifié au chargement), avec leur statut : axiome ou indice -------------------
+% --- paires disjointes dans WordNet (INV-S1 vérifié au chargement), avec leur statut (indice pour toutes) -------------------
 paire_declaree(acte, animal, indice).
 paire_declaree(acte, attribut, indice).
 paire_declaree(acte, lieu, indice).
@@ -59,8 +59,8 @@ paire_declaree(animal, lieu, indice).
 paire_declaree(animal, nourriture, indice).
 paire_declaree(animal, objet_naturel, indice).
 paire_declaree(animal, partie_du_corps, indice).
-paire_declaree(animal, personne, axiome).
-paire_declaree(animal, plante, axiome).
+paire_declaree(animal, personne, indice).
+paire_declaree(animal, plante, indice).
 paire_declaree(animal, sentiment, indice).
 paire_declaree(animal, substance, indice).
 paire_declaree(artefact, objet_naturel, indice).
@@ -109,7 +109,7 @@ paire_declaree(partie_du_corps, personne, indice).
 paire_declaree(partie_du_corps, plante, indice).
 paire_declaree(partie_du_corps, sentiment, indice).
 paire_declaree(partie_du_corps, substance, indice).
-paire_declaree(personne, plante, axiome).
+paire_declaree(personne, plante, indice).
 paire_declaree(personne, sentiment, indice).
 paire_declaree(personne, substance, indice).
 paire_declaree(plante, sentiment, indice).

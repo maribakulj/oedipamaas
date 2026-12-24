@@ -5,10 +5,10 @@
     à côté (sortes_wordnet30.pl), lu par read_term (jamais consulté) et contrôlé ; le module, lui, ne sait rien de WordNet : les
     pas d'inclusion et les fichiers lexicographiques lui sont donnés par des buts.
 
-    Une paire qui passe INV-S1 a un statut (rectificatif § 4.6) : axiome (un axiome de disjonction déclaré, qui seul exclut)
-    ou indice (il reste dans la table et n'exclut rien : INV-S1 montre que des sens sont disjoints, pas qu'un même référent
-    figuré ne peut être nommé par deux sortes). Seules personne/animal, personne/plante et animal/plante peuvent être des
-    axiomes (liste commune D22, H-SORTES) ; la table les déclare paire_declaree(A, B, axiome|indice).
+    Une paire qui passe INV-S1 a un statut : axiome (un axiome de disjonction déclaré, qui seul exclurait) ou indice (il reste
+    dans la table et n'exclut rien : INV-S1 montre que des sens sont disjoints, pas qu'un même référent figuré ne peut être
+    nommé par deux sortes). Rectificatif § 4.7 : la liste des axiomes admis est VIDE (les sortes ne font que préférer) ; aucune
+    paire n'exclut, et le chargement refuse tout axiome. La forme paire_declaree(A, B, axiome|indice) est gardée.
 
     charger_table(+Fichier, +Options)
         remplace la table en mémoire. Options (les trois premières obligatoires) :
@@ -20,7 +20,7 @@
                               Défaut : hypothese(connaissance_non_attestee, table_sortes(Version), [])
         Vérifie, avec une erreur explicite et sans aucune exception admise : la table non vide (sortes, correspondances
         lexfile, paires) ; les sortes distinctes, concepts de K, elles-mêmes cohérentes (INV-S2) ; les correspondances vers des
-        sortes déclarées ; un statut axiome ou indice pour chaque paire, axiome seulement pour les trois paires admises ; INV-S1
+        sortes déclarées ; un statut axiome ou indice pour chaque paire, aucun axiome (la liste admise est vide) ; INV-S1
         (aucun concept sous les deux sortes d'une paire déclarée, axiome ou indice) ; chaque paire rejetée a bien un concept
         commun. INV-S2 est aussi la condition d'appartenance ci-dessous.
 
@@ -62,10 +62,8 @@
 :- dynamic sorte_/2, paire_/4, rejetee_/3, lexsorte_/2, version_/1, sous_/2, but_inclus/1, but_lexfile/1, memo_chemin/3,
            memo_disjoints/4.
 
-% les seules paires qui peuvent être des axiomes (§ 4.6), ordonnées
-axiome_admis(animal, personne).
-axiome_admis(animal, plante).
-axiome_admis(personne, plante).
+% les paires qui peuvent être des axiomes, ordonnées : aucune (§ 4.7, la liste d'axiomes du § 4.6 est vide)
+axiome_admis(_, _) :- fail.
 
 sorte(N, C) :- sorte_(N, C).
 paire_disjointe(S, T, F) :- paire_(S, T, axiome, F).

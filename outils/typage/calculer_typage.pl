@@ -1,18 +1,23 @@
 /*  Calcule la ressource BASE/typage_libelles.pl (docs/ETAPE2_SENS_LIBELLES.md, § 6.2, § 9 point 5), hors ligne, sur les
     gabarits à en-tête hérité :
-        swipl outils/typage/calculer_typage.pl BASE [--config=FICHIER]
+        swipl outils/typage/calculer_typage.pl BASE [--config=FICHIER] [--attestation=FICHIER]
     BASE doit contenir iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl et definitions_index.pl. K est le K
     historique de la base (WordNet et WOLF, adaptateur_historique, sans option).
     Écrit BASE/typage_libelles.pl, son rapport BASE/typage_libelles.rapport.txt et BASE/typage_libelles.code.empreinte (le code
     chargé, la table des sortes, la configuration et les fichiers de la base lus). Les comptes vont aussi sur la sortie d'erreur.
-    --config  la configuration (défaut : oedipamaas/typage/config_defaut.pl). Aucun repli : une entrée absente ou mal formée
-    arrête la commande.  */
+    Écrit aussi BASE/typage_parentheses.pl : les analyses (UDPipe 1) des textes de parenthèses des libellés lus, que
+    libelles_lus n'analyse pas ; parenthese(Notation, Langue, Rang, Marque, Texte, Phrases), les ancres mR_K_S_I des points.
+    --config       la configuration (défaut : oedipamaas/typage/config_defaut.pl)
+    --attestation  provenance_lexicale.pl de outils/k/attester_accord.pl (étape 3) : les liens français validés indépendamment
+                   sont cités atteste(Regle, Temoins). Sans l'option (le défaut), aucun lien français n'est attesté.
+    Toute autre option est une erreur. Aucun repli : une entrée absente ou mal formée arrête la commande.  */
 :- encoding(utf8).
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas', R), asserta(user:file_search_path(moteur, R)).
 :- use_module(moteur(socle/oedipamaas), []).
 :- use_module(moteur(socle/empreinte_code)).
 :- use_module(moteur(socle/definitions), []).
+:- use_module(moteur(socle/udpipe), []).
 :- use_module(moteur(k/sortes)).
 :- use_module(moteur(k/adaptateur_historique), []).
 :- use_module(moteur(typage/contraintes)).
@@ -24,12 +29,16 @@
 :- use_module(library(apply)).
 :- use_module(library(yall)).
 :- use_module(library(pairs)).
+:- use_module(library(assoc)).
 :- use_module(library(filesex)).
 
 main(Argv) :-
     argv_options(Argv, Positionnels, Opts),
-    (   Positionnels = [Base0] -> true
-    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : calculer_typage.pl BASE [--config=FICHIER]')))
+    (   Positionnels = [Base0],
+        forall(member(O, Opts), ( O =.. [Cle, _], memberchk(Cle, [config, attestation]) ))
+    ->  true
+    ;   throw(error(domain_error(arguments, Argv),
+                    context(main/1, 'usage : calculer_typage.pl BASE [--config=FICHIER] [--attestation=FICHIER]')))
     ),
     absolute_file_name(Base0, Base, [file_type(directory), access(read)]),
     racine_du_depot(Racine),
@@ -40,20 +49,45 @@ main(Argv) :-
     ( Os == [] -> true ; throw(error(domain_error(adaptateur_sans_option, Os), context(main/1, 'OEDIPAMAAS_ADAPTATEUR_OPTIONS'))) ),
     get_time(T0),
     charger_base(Base),
-    lire_config(ConfigF, Config),
+    lire_config(ConfigF, Config0b),
+    (   option(attestation(Att0), Opts)
+    ->  absolute_file_name(Att0, AttF, [access(read)]),
+        lire_attestation(AttF, Att), Config = Config0b.put(attestation, Att), AttFs = [AttF]
+    ;   Config = Config0b, AttF = aucune, AttFs = []
+    ),
     charger_table_wordnet([fondement_paire(Config.paires)]),
     fichier_table_wordnet(TableF),
-    extras(Racine, [TableF, ConfigF], Extras),
+    % les fichiers lus qui ne sont pas des sources chargées : table, configuration, attestation, analyseur des parenthèses
+    fichiers_de_l_analyseur(Analyseur),
+    append([[TableF, ConfigF], AttFs, Analyseur], Lus),
+    extras(Racine, Lus, Extras),
     empreintes(Base, Racine, TableF, Extras, Empreintes),
     calculer_typage(Config, Empreintes, Ressource, Stats),
+    directory_file_path(Base, 'typage_parentheses.pl', SortieP),
+    ecrire_parentheses(SortieP, Stats),
     directory_file_path(Base, 'typage_libelles.pl', Sortie),
     ecrire_ressource(Sortie, Ressource),
     directory_file_path(Base, 'typage_libelles.rapport.txt', Rapport),
-    ecrire_rapport(Rapport, Base, ConfigF, Ressource, Stats),
+    ecrire_rapport(Rapport, Base, ConfigF, AttF, Config, Ressource, Stats),
     ecrire_empreinte_du_programme(Base, typage_libelles, Extras, []),
     get_time(T1), Dt is T1 - T0,
     format(user_error, "typage_libelles : écrit en ~1f s : ~w (rapport : ~w)~n", [Dt, Sortie, Rapport]),
     setup_call_cleanup(open(Rapport, read, S, [encoding(utf8)]), copier_resume(S), close(S)).
+
+% le binaire et les modèles d'UDPipe 1 (analyse des parenthèses), pour l'empreinte ; leur absence arrête la commande
+fichiers_de_l_analyseur([B|Modeles]) :-
+    udpipe:binaire(B),
+    findall(M, ( member(L, [en, fr]), udpipe:chemin_modele(L, M) ), Modeles).
+
+ecrire_parentheses(Fichier, Stats) :-
+    memberchk(parentheses_analysees-Faits, Stats),
+    current_prolog_flag(pid, Pid), format(atom(Tmp), "~w.~w.tmp", [Fichier, Pid]),
+    setup_call_cleanup(
+        open(Tmp, write, S, [encoding(utf8)]),
+        ( format(S, ":- module(typage_parentheses, [parenthese/6]).~n:- encoding(utf8).~n:- dynamic parenthese/6.~n", []),
+          forall(member(F, Faits), format(S, "~q.~n", [F])) ),
+        close(S)),
+    rename_file(Tmp, Fichier).
 
 charger_base(Base) :-
     forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf', 'libelles_lus.pl', 'definitions_index.pl']),
@@ -89,15 +123,21 @@ copier_resume(S) :-
 
 % --- le rapport -----------------------------------------------------------------------------------------------------------------
 
-ecrire_rapport(Fichier, Base, ConfigF, ressource(V, Points, _, Exclusions, Domaines, Memes, Apps, _, Prem, Contras, Sus),
-               Stats) :-
+ecrire_rapport(Fichier, Base, ConfigF, AttF, Config,
+               ressource(V, Points, _, Exclusions, Domaines, Memes, Apps, _, Prem, Contras, Sus), Stats) :-
     setup_call_cleanup(open(Fichier, write, S, [encoding(utf8)]),
-                       rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Contras, Sus, Stats),
+                       rapport(S, Base, ConfigF, AttF, Config, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Contras, Sus,
+                               Stats),
                        close(S)).
 
-rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Contras, Sus, Stats) :-
-    format(S, "Typage des mots des libellés (docs/ETAPE2_SENS_LIBELLES.md)~nBase : ~w~nConfiguration : ~w~nVersion : ~q~n~n",
+rapport(S, Base, ConfigF, AttF, Config, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Contras, Sus, Stats) :-
+    format(S, "Typage des mots des libellés (docs/ETAPE2_SENS_LIBELLES.md)~nBase : ~w~nConfiguration : ~w~nVersion : ~q~n",
            [Base, ConfigF, V]),
+    (   Config.attestation = att(Regle, AssocAtt)
+    ->  assoc_to_keys(AssocAtt, KsAtt), length(KsAtt, NAtt),
+        format(S, "Attestation : ~w (règle ~w ; ~d assertions validées indépendamment)~n~n", [AttF, Regle, NAtt])
+    ;   format(S, "Attestation : aucune (les liens français sont des hypothèses)~n~n", [])
+    ),
     list_to_assoc_dom(Domaines, DomA),
     findall(P-C, member(exclusion(P, _, C, _), Exclusions), PC0), sort(PC0, PC1), group_pairs_by_key(PC1, PCg),
     list_to_assoc(PCg, PCgA),
@@ -122,28 +162,35 @@ rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Co
     findall(P, ( member(exclusion(P, _, C, _), Exclusions), genre_trad(C) ), Tr0), sort(Tr0, Tr),
     length(Tr, NTr),
     format(S, "points transférés ou réduits par C-trad : ~d~n~n", [NTr]),
+    resume_liens(S, Points, Exclusions, Prem),
     memberchk(evitees_par_indices-EvInd, Stats), memberchk(evitees_par_suspensions-EvSus, Stats),
     memberchk(contraintes_suspendues-CSus, Stats), memberchk(verbes_sans_sens_dans_K-SansSens, Stats),
-    memberchk(libelles_absents-Absents, Stats), memberchk(parentheses_non_analysees-Par, Stats),
-    format(S, "indices (statut indice, sans effet) : exclusions évitées (ce qu'ils retireraient en plus, compté comme axiomes)~n", []),
+    memberchk(libelles_absents-Absents, Stats), memberchk(suspensions_par_referent-ParRef, Stats),
+    memberchk(parentheses_analysees-Par, Stats), memberchk(marques_sans_texte-SansTexte, Stats),
+    format(S, "indices (statut indice, sans effet) : C-cls et C-sœurs n'excluent rien ; ce qu'ils retireraient, les indices comptés comme des axiomes~n", []),
     resume_evitees(S, EvInd, Points, Memes),
     findall(Pa, ( member(e(_, _, Ps), EvInd), member(Pa, Ps) ), Pas0), msort(Pas0, Pas1), clumped(Pas1, ParPaire),
     format(S, "  exclusions évitées par paire citée (une exclusion peut en citer plusieurs) : ~w~n~n", [ParPaire]),
     length(Sus, NSus), length(CSus, NCSus),
     findall(Pt, member(suspension(Pt, _, _), Sus), Pts0), sort(Pts0, PtsSus), length(PtsSus, NPtsSus),
     findall(N, ( member(compatible(p(N, _, _), _, _), CSus) ), Ns0), sort(Ns0, NsSus), length(NsSus, NNsSus),
-    format(S, "suspensions par changement d'état : contraintes non posées : ~d (~d notations) ; faits suspension/3 : ~d ; points : ~d~n",
-           [NCSus, NNsSus, NSus, NPtsSus]),
+    length(ParRef, NParRef),
+    format(S, "suspensions par changement d'état : contraintes non posées : ~d (~d notations, dont ~d par référent) ; faits suspension/3 : ~d ; points : ~d~n",
+           [NCSus, NNsSus, NParRef, NSus, NPtsSus]),
     resume_evitees(S, EvSus, Points, Memes),
     findall(L-W, ( member(suspension(_, _, Vs), Sus), member(verbe_de_changement(_, L, W, _), Vs) ), VS0),
     msort(VS0, VS1), clumped(VS1, VSus),
     format(S, "  verbes à l'origine des suspensions (faits qui les citent) : ~w~n", [VSus]),
-    length(SansSens, NSS), length(Absents, NAb), length(Par, NPar),
+    length(SansSens, NSS), length(Absents, NAb),
     format(S, "  verbes de libellés sans sens dans K (ne suspendent rien) : ~d : ~w~n", [NSS, SansSens]),
-    format(S, "  libellés absents (notation, langue) : ~d ; textes entre parenthèses non analysés : ~d~n~n", [NAb, NPar]),
+    format(S, "  libellés absents (notation, langue) : ~d~n~n", [NAb]),
+    length(Par, NPar), findall(T, member(parenthese(_, _, _, _, T, _), Par), Ts0), sort(Ts0, Ts), length(Ts, NT),
+    format(S, "parenthèses analysées (UDPipe 1) : ~d (textes distincts : ~d) ; marques sans texte, non lues : ~w~n~n",
+           [NPar, NT, SansTexte]),
     forall(( member(K-Vl, Stats), \+ memberchk(K, [entetes, classifieurs, appuis, evitees_par_indices, evitees_par_suspensions,
                                                    suspensions, contraintes_suspendues, verbes_sans_sens_dans_K,
-                                                   libelles_absents, parentheses_non_analysees]) ),
+                                                   libelles_absents, contraintes_de_classement, parentheses_analysees,
+                                                   suspensions_par_referent, marques_sans_texte]) ),
            format(S, "~w : ~w~n", [K, Vl])),
     format(S, "~nsortes : ", []),
     findall(N, sorte(N, _), Ns), length(Ns, NNs), format(S, "~d ; ", [NNs]),
@@ -159,8 +206,9 @@ rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Co
     forall(member(A-B, Ind), format(S, "  ~w / ~w~n", [A, B])),
     format(S, "~n-- suspensions par changement d'état (point, contrainte, verbes)~n", []),
     forall(member(suspension(Pt2, Co2, Vs2), Sus), format(S, "  ~q ~q ~q~n", [Pt2, Co2, Vs2])),
-    format(S, "~n-- textes entre parenthèses non analysés (langue, texte)~n", []),
-    forall(member(L2-T3, Par), format(S, "  ~w ~q~n", [L2, T3])),
+    format(S, "~n-- textes entre parenthèses analysés (langue, texte)~n", []),
+    findall(L2-T3, member(parenthese(_, L2, _, _, T3, _), Par), LT0), sort(LT0, LT),
+    forall(member(L2-T3, LT), format(S, "  ~w ~q~n", [L2, T3])),
     format(S, "~n-- exclusions évitées par les indices (point, valeur, paires)~n", []),
     forall(member(e(Pt3, V3, Ps3), EvInd), ( nom_de_valeur(V3, Nom3), format(S, "  ~q ~w ~w ~w~n", [Pt3, V3, Nom3, Ps3]) )),
     format(S, "~n-- exclusions évitées par les suspensions (point, valeur)~n", []),
@@ -185,6 +233,35 @@ rapport(S, Base, ConfigF, V, Points, Exclusions, Domaines, Memes, Apps, Prem, Co
     format(S, "~nvaleurs d'en-tête retirées par une seule sœur (points, hors de toute preuve) : ~d~n", [NFr]),
     format(S, "~n-- contradictions~n", []),
     forall(member(contradiction(Comp, Cos, _), Contras), format(S, "  ~q ~q~n", [Comp, Cos])).
+
+% les liens cités par les exclusions de C-trad (les faits sens(Langue, Mot, Synset), § 4.7), leurs statuts ; les retraits de ⊥ du
+% côté français ; les exclusions dont toutes les prémisses sont certaines
+resume_liens(S, Points, Exclusions, Prem) :-
+    maplist([premisse(K, F), K-F]>>true, Prem, PL), list_to_assoc(PL, Fonds),
+    findall(Cles, ( member(exclusion(_, _, C, Cles), Exclusions), genre_trad(C) ), Trads), length(Trads, NT),
+    findall(x, ( member(Cles, Trads), tous_liens(Cles, Fonds) ), Oui), length(Oui, NOui),
+    findall(x, ( member(Cles, Trads), \+ un_lien(Cles) ), Sans), length(Sans, NSans),
+    format(S, "exclusions de C-trad (trad et ac_trad) : ~d ; dont tous les liens cités sont attestés : ~d ; sans lien cité : ~d~n",
+           [NT, NOui, NSans]),
+    findall(x, ( member(exclusion(_, _, _, Cles), Exclusions), forall(member(K, Cles), certaine(K, Fonds)) ), Certaines),
+    length(Certaines, NCert),
+    format(S, "exclusions dont toutes les prémisses sont certaines : ~d~n", [NCert]),
+    findall(sens(L, W, Sy), ( member(exclusion(_, _, _, Cles), Exclusions), member(sens(L, W, Sy), Cles) ), Ls0), sort(Ls0, Ls),
+    findall(L-St, ( member(sens(L, W, Sy), Ls), get_assoc(sens(L, W, Sy), Fonds, F), statut_de_lien(F, St) ), LS0),
+    msort(LS0, LS1), clumped(LS1, LS),
+    format(S, "liens distincts cités, par langue et statut : ~w~n", [LS]),
+    findall(P, ( member(exclusion(P, bot, _, _), Exclusions), P = p(_, fr, _) ), Bs), sort(Bs, BsU), length(BsU, NB),
+    findall(P, ( member(point(P, _, fr, _, _, _), Points) ), Fr), length(Fr, NFr),
+    format(S, "retraits de ⊥ côté français : ~d points (sur ~d points français)~n~n", [NB, NFr]).
+
+% une clé sens/3 (un lien) ; les clés sens/4 sont des faits d'inventaire
+tous_liens(Cles, Fonds) :-
+    un_lien(Cles), forall(member(sens(L, W, S), Cles), ( get_assoc(sens(L, W, S), Fonds, F), F \= hypothese(_, _, _) )).
+un_lien(Cles) :- memberchk(sens(_, _, _), Cles).
+certaine(K, Fonds) :- get_assoc(K, Fonds, F), F \= hypothese(_, _, _).
+statut_de_lien(attestee(_), attestee).
+statut_de_lien(atteste(_, _), atteste_par_accord).
+statut_de_lien(hypothese(_, _, _), hypothese).
 
 % les exclusions évitées : par couple (point, valeur), et sur les variables distinctes
 resume_evitees(S, Evitees, Points, Memes) :-

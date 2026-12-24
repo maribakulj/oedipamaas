@@ -143,6 +143,7 @@ hypotheses(Certificat, NonFermes, Resultats, Hyps) :-
     append([H1, H2, H3], H0), sort(H0, Hyps).
 
 fondement_connu(attestee(_)).
+fondement_connu(atteste(_, _)).              % un lien lexical attesté par accord (§ 4.7) : certain, aucune hypothèse
 fondement_connu(postulat(_, _)).
 fondement_connu(hypothese(_, _, _)).
 

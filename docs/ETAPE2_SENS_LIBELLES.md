@@ -474,34 +474,56 @@ par chargement contrôlé, comme `definitions_index.pl`. Faits (termes clos, éc
                             meme_point/3, appariement/4, temoin/2, premisse/2, contradiction/3, suspension/3]).
 version_typage(v(Version, empreintes(Entrees), borne_cas(B))).
     % Entrees : [iconclass-H, wordnet-H, k-H, sortes-H, definitions_index-H, code-H]
-point(P, N, L, Ancre, Cat, Mot).          % P = p(N, L, Ancre), canonique
+point(P, N, L, Ancre, Cat, Mot).          % P = p(N, L, Ancre), canonique ; formes d'ancre ci-dessous (§ 4.7)
 domaine_initial(P, Valeurs, Inventaire).  % Valeurs triées ; bot si ouvert ; Inventaire = clos(Fondement) | ouvert
 exclusion(P, V, Contrainte, Premisses).   % Contrainte = cat | trad(P2) | cls(P2) | ac(Comp, Supports)
 domaine(P, Restant, Etat).                % Etat = fixe | ouvert | vide | inchange
 meme_point(P1, P2, prefixe_herite(Parent)).
 appariement(N, Pen, Pfr, vitale(Aretes)). % l'arête est dans tout couplage maximum ; Aretes : le graphe A_N
 temoin(Comp, Affectation).                % une affectation complète admissible
-premisse(Pr, Fondement).                  % attestee(Prov) | postulat(Id, Prov) | hypothese(Nature, Prov, Cond)
+premisse(Pr, Fondement).                  % attestee(Prov) | atteste(Regle, Temoins) | postulat(Id, Prov)
+                                          % | hypothese(Nature, Prov, Cond)
 contradiction(Comp, Contraintes, Premisses).
 suspension(P, cls(Q), Verbes).            % axiome suspendu (§ 4.6) pour la contrainte entre P et Q (cls([Q1,Q2,…]) si têtes
                                           % disjonctives) ; Verbes = [verbe_de_changement(Notation, Langue, Mot, Synset)],
                                           % Notation : celle du point ou un ancêtre, dont le libellé porte le verbe
 ```
 
-- **Table des sortes et statuts (§ 4.6).** Le fichier de la table déclare chaque paire par
-  `paire_declaree(A, B, axiome|indice)` ; le chargement refuse un axiome hors des trois paires admises. `k_sortes`
-  exporte `paire_disjointe/3` (les axiomes : les seules paires qui excluent), `paire_indice/3`, `disjoints/3` (axiomes) et
+- **Table des sortes et statuts (§§ 4.6 et 4.7).** Le fichier de la table déclare chaque paire par
+  `paire_declaree(A, B, axiome|indice)` ; la liste d'axiomes est vide : le chargement refuse tout axiome. La table est en
+  version `wordnet30-1.1`. `k_sortes` exporte `paire_disjointe/3` (les axiomes : les seules paires qui excluent), `paire_indice/3`, `disjoints/3` (axiomes) et
   `disjoints_avec_indices/3` (diagnostic seulement).
 - **Suspensions.** Une contrainte suspendue n'est pas posée au filtrage ; elle est consignée par `suspension/3`, un fait
-  par point de la contrainte. Le verbe est un mot étiqueté `VERB` par l'analyse, dans le libellé de la langue du point ;
-  le texte entre parenthèses n'est pas analysé (compté au rapport).
+  par point de la contrainte. Le verbe est un mot étiqueté `VERB` par l'analyse, dans le libellé de la langue du point ou
+  dans ses parenthèses (§ 4.7). Une suspension par référent (§ 4.7) est consignée avec les verbes de l'autre langue : la
+  `Langue` d'un `verbe_de_changement/4` peut donc différer de celle du point. Sans axiome, les contraintes `cls` ne sont
+  pas posées ; les suspensions restent consignées.
 - **Écriture.** `ecrire_ressource/2` reçoit `ressource/11`, la liste des suspensions en dernier. La version de la
-  ressource est 2.
+  ressource est 3.
+- **Ancres (§ 4.7).** `p_S_I` : phrase `S`, mot `I` de la partie 1 ; `rR_S_I` : de la partie `R`, `R ≥ 2` ;
+  `mR_K_S_I` : de la `K`-ième marque de la partie `R` (texte entre parenthèses).
+- **Parenthèses.** La commande écrit aussi `BASE/typage_parentheses.pl` (module `typage_parentheses`), faits
+  `parenthese(N, L, R, K, Texte, Phrases)` : les analyses, par UDPipe 1 sans syntaxe (catégories et lemmes), des textes
+  des marques `facultatif`, `exclusion`, `exemple`, `alternative`, `qualificatif`, `type`, `variante` et `nom`, que
+  `libelles_lus` n'analyse pas. Les marques sans texte sont comptées au rapport. La commande exige donc UDPipe ; son
+  binaire et ses modèles entrent dans l'empreinte.
+- **Liens cités par C-trad (§ 4.7).** Une exclusion `trad` cite `appariement(N, U, V)` et, pour chaque arête utilisée,
+  les faits `sens(Langue, Mot, Synset)` des deux côtés, pour **tous** les synsets communs aux deux mots. Ce terme à trois
+  arguments est distinct de `sens/4` (le synset porte sa catégorie). Son fondement, dans `premisse/2`, est : celui de K
+  s'il est `attestee(Prov)` (l'anglais de WordNet, § 5.5) ; sinon `atteste(Regle, Temoins)` si le fichier d'attestation
+  donne l'assertion `validee_independamment` (`Temoins` : la liste des témoins de l'assertion) ; sinon
+  `hypothese(lien_non_atteste, Source, [])`.
+- **Attestation.** `--attestation=F` : `F` est le `provenance_lexicale.pl` de `outils/k/attester_accord.pl`
+  (`docs/ATTESTATION_ACCORD.md`) ; il est lu, jamais consulté, et entre dans l'empreinte. Sans l'option (le défaut),
+  aucun lien français n'est attesté.
+- **INV-Δ7.** Le chargeur refuse une ressource dont la fermeture des `meme_point/3` réunit deux occurrences d'une même
+  notation dans une même langue.
 - **Rapport.** Il compte les exclusions évitées par le statut `indice` et par les suspensions (calculs de diagnostic,
-  sans effet sur la ressource).
+  sans effet sur la ressource), les exclusions `trad` dont tous les liens cités sont attestés, les liens par langue et
+  statut, les retraits de ⊥ côté français, les suspensions par référent et les parenthèses analysées.
 
 - **Provenance.** Chaque exclusion nomme ses prémisses par des termes de `premisse/2` : faits de K
-  (`sens/4`, `inclus/2`, `exhaustif/1`, `lexfile/2`), entrée de la table (`paire_disjointe(σ, τ)`), instance de prémisse
+  (`sens/4`, `sens/3` pour les liens cités par C-trad, `inclus/2`, `exhaustif/1`, `lexfile/2`), entrée de la table (`paire_disjointe(σ, τ)`), instance de prémisse
   d'adaptateur (`classement(N, Py, Px, libelle(L, Texte))`, `prefixe_herite(N, P)`, `appariement(…)`).
 - **Empreinte.** `BASE/typage_libelles.code.empreinte` (le code et les entrées), par `empreinte_code.pl`, comme les trois
   maillons existants. La chaîne devient `libelles_lus → definitions_index → typage_libelles → requetes_index`. Une

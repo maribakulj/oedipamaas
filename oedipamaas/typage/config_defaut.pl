@@ -7,8 +7,12 @@
 %   aujourd'hui (§ 5.5) ; elle est enregistrée comme hypothèse, et ne porte que sur les noms qui ont au moins un sens. Sa nature,
 %   inventaire_non_atteste (rectificatif § 4.6), est distincte de celle du fondement des paires. Sans la ligne cloture/3, aucun
 %   inventaire n'est clos et aucune exclusion n'est possible. Aucun inventaire français n'est clos (Q-C, étape 3).
+%
+%   P_pref, P_cls et P_trad ont chacun leur fondement (rectificatif § 4.7, Q-A) : hypothese par défaut, en attendant la décision de
+%   la propriétaire. L'attestation des liens lexicaux (étape 3) n'est pas un terme de ce fichier : c'est l'option
+%   --attestation=FICHIER de calculer_typage.pl ; sans elle, aucun lien français n'est attesté.
 
-version_ressource(2).
+version_ressource(3).
 borne_cas(64).
 fondement(p_cls, hypothese(connaissance_non_attestee, adaptateur(p_cls), [])).
 fondement(p_pref, hypothese(connaissance_non_attestee, adaptateur(p_pref), [])).

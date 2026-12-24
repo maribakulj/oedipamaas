@@ -11,7 +11,8 @@
         Charge BASE/typage_libelles.pl dans le module typage_libelles, après contrôle : son empreinte
         BASE/typage_libelles.code.empreinte (socle/empreinte_code.pl : code et entrées) doit être à jour, sinon
         error(index_perime([typage_libelles-Raison], Texte), _) ; chaque terme doit être de la forme attendue et clos, sinon
-        domain_error. Aucune dérogation, aucun repli.
+        domain_error. INV-Δ7 (§ 4.7) : meme_point/3, par sa clôture, ne réunit jamais deux occurrences d'une même notation dans
+        une même langue ; sinon domain_error(inv_delta7, …). Aucune dérogation, aucun repli.
     decharger_ressource */
 :- module(typage_ressource, [ ecrire_ressource/2, charger_ressource/1, decharger_ressource/0 ]).
 :- encoding(utf8).
@@ -19,6 +20,9 @@
 :- use_module(library(apply)).
 :- use_module(library(error)).
 :- use_module(library(filesex)).
+:- use_module(library(yall)).
+:- use_module(library(assoc)).
+:- use_module(library(pairs)).
 :- use_module('../socle/empreinte_code', [racine_du_depot/1, controler_produit/4, maillons_en_chaine/2]).
 
 % les prédicats de la ressource, dans l'ordre d'écriture (celui du § 6.2)
@@ -33,7 +37,7 @@ forme(domaine(p(_, _, _), R, E)) :- is_list(R), memberchk(E, [fixe, ouvert, vide
 forme(meme_point(p(_, _, _), p(_, _, _), prefixe_herite(_))).
 forme(appariement(_, p(_, _, _), p(_, _, _), vitale(As))) :- is_list(As).
 forme(temoin(comp(p(_, _, _)), A)) :- is_list(A).
-forme(premisse(_, F)) :- ( F = attestee(_) -> true ; F = postulat(_, _) -> true ; F = hypothese(_, _, _) ).
+forme(premisse(_, F)) :- ( F = attestee(_) -> true ; F = atteste(_, _) -> true ; F = postulat(_, _) -> true ; F = hypothese(_, _, _) ).
 forme(contradiction(comp(p(_, _, _)), Cs, Pr)) :- is_list(Cs), is_list(Pr).
 forme(suspension(p(_, _, _), C, Vs)) :- C = cls(_), contrainte(C), is_list(Vs), Vs \== [], maplist(verbe, Vs).
 
@@ -87,16 +91,40 @@ decharger_ressource :-
 
 controler_termes(F) :-
     predicats(Preds),
-    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), controler_flux(S, Preds, 0), close(S)).
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), controler_flux(S, Preds, 0, Memes), close(S)),
+    controler_inv_delta7(Memes).
 
-controler_flux(S, Preds, N) :-
+% Memes : les couples P1-P2 des faits meme_point/3 lus
+controler_flux(S, Preds, N, Memes) :-
     read_term(S, T, [syntax_errors(error)]),
     (   T == end_of_file
-    ->  ( N > 0 -> true ; domain_error(ressource_non_vide, typage_libelles) )
+    ->  ( N > 0 -> Memes = [] ; domain_error(ressource_non_vide, typage_libelles) )
     ;   N == 0
     ->  ( T == (:- module(typage_libelles, Preds)) -> true ; domain_error(en_tete_de_typage_libelles, T) ),
-        controler_flux(S, Preds, 1)
-    ;   T == (:- encoding(utf8)) -> controler_flux(S, Preds, N)
-    ;   T = (:- dynamic PI), memberchk(PI, Preds) -> controler_flux(S, Preds, N)
-    ;   verifier(T), controler_flux(S, Preds, N)
+        controler_flux(S, Preds, 1, Memes)
+    ;   T == (:- encoding(utf8)) -> controler_flux(S, Preds, N, Memes)
+    ;   T = (:- dynamic PI), memberchk(PI, Preds) -> controler_flux(S, Preds, N, Memes)
+    ;   verifier(T),
+        ( T = meme_point(P1, P2, _) -> Memes = [P1-P2|Memes1] ; Memes = Memes1 ),
+        controler_flux(S, Preds, N, Memes1)
     ).
+
+% INV-Δ7 : aucune classe de meme_point/3 (clôture) ne contient deux points d'une même notation dans une même langue
+controler_inv_delta7(Couples) :-
+    findall(P, ( member(P1-P2, Couples), member(P, [P1, P2]) ), Ps0), sort(Ps0, Points),
+    pairs_keys_values(Init, Points, Points), list_to_assoc(Init, A0),
+    foldl([P-Q, Am, An]>>unir(P, Q, Am, An), Couples, A0, A),
+    maplist({A}/[P, R-P]>>racine(A, P, R), Points, Ps1), keysort(Ps1, Ps2), group_pairs_by_key(Ps2, Classes),
+    forall(member(_-Membres, Classes), controler_classe(Membres)).
+
+controler_classe(Membres) :-
+    findall((N-L)-P, ( member(P, Membres), P = p(N, L, _) ), Cles0), msort(Cles0, Cles),
+    (   append(_, [(N-L)-P1, (N-L)-P2|_], Cles)
+    ->  domain_error(inv_delta7, meme_point_dans_une_requete(N, L, [P1, P2]))
+    ;   true
+    ).
+
+racine(A, P, R) :- get_assoc(P, A, Q), ( Q == P -> R = P ; racine(A, Q, R) ).
+unir(P, Q, A0, A) :-
+    racine(A0, P, RP), racine(A0, Q, RQ),
+    ( RP == RQ -> A = A0 ; RP @< RQ -> put_assoc(RQ, A0, RP, A) ; put_assoc(RP, A0, RQ, A) ).

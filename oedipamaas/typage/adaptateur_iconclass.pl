@@ -4,16 +4,29 @@
     (« <libellé de P> : clé », P la notation avant la parenthèse : P_pref), et la forme « X : Y » (P_cls) quand elle est
     lisible sans l'étape 1. Ni le compilateur des requêtes ni les fichiers de l'étape 1 ne sont lus en écriture.
 
+    Rectificatif § 4.7 (il l'emporte) :
+    - les paires de sortes n'excluent plus : les contraintes de classement (C-cls, C-sœurs) sont construites mais ne sont posées
+      au filtrage que si un axiome de disjonction est déclaré (aucun) ; ce qu'elles retireraient, les indices comptés comme des
+      axiomes, est un diagnostic du rapport ;
+    - C-trad : chaque identité cite les faits sens(Langue, Mot, Synset) qui créent l'arête (tous les synsets communs), avec leur
+      statut : le fondement de K s'il est attestee (WordNet), sinon atteste(Regle, Temoins) si le fichier d'attestation donne
+      l'assertion pour validee_independamment, sinon hypothese(lien_non_atteste, Source, []) ;
+    - les occurrences d'un libellé sont celles de TOUTES ses parties (« ~ », « - XX - », attributs) et des textes de ses
+      parenthèses, analysés par UDPipe 1 (catégories et lemmes seulement ; libelles_lus ne les analyse pas) ; ancres :
+      p_S_I (partie 1, inchangées), rR_S_I (partie R), mR_K_S_I (la K-ième marque de la partie R) ;
+    - P_pref : la forme stricte seulement (libellé du parent recopié, « : », la clé) ;
+    - la suspension vaut pour le point et pour tout point que C-trad lui identifie dans l'autre langue.
+
     Rectificatif § 4.6 :
     - une coordination (« and », « et », « & ») n'importe où dans le libellé de la notation : abstention de C-cls et de C-sœurs ;
     - suspension par changement d'état : la contrainte d'une notation n'est pas posée, dans une langue, quand son libellé ou un
       libellé ancêtre (arbre:ancetre/2) de cette langue porte un verbe (étiquette VERB de l'analyse) dont un sens de K est classé
       verb.change (WordNet ; en français, les sens de WOLF). La suspension est consignée (suspension/3). Un verbe sans sens dans K
-      ne suspend rien et est nommé au rapport ; le texte entre parenthèses n'est pas analysé (compté au rapport).
+      ne suspend rien et est nommé au rapport. Les verbes des textes entre parenthèses comptent (§ 4.7).
 
     Ce que l'adaptateur suppose chargé : iconclass et wordnet (la base), ressources (WOLF), libelles_lus (les analyses),
     definitions_index (les têtes des définitions actuelles), la morphologie de WordNet, adaptateur_historique (K), la table des
-    sortes (k_sortes).
+    sortes (k_sortes). UDPipe 1 (socle/udpipe.pl) quand un libellé employé a des parenthèses.
 
     Choix, tous abstentifs (une abstention n'exclut rien), comptés au rapport :
     - population : ni les clés « (+…) » ni les gabarits « (...) » ; ni les gabarits de personnes ni les types individu et récit
@@ -26,23 +39,30 @@
       le français ne classe que quand son en-tête est lui aussi hérité.
     Le fondement de chaque prémisse vient de la configuration (config_defaut.pl).
 
-    lire_config(+Fichier, -Config)        la configuration contrôlée (toutes les clés, une fois)
+    lire_config(+Fichier, -Config)        la configuration contrôlée (toutes les clés, une fois) ; attestation: aucune
+    lire_attestation(+Fichier, -Att)      le fichier provenance_lexicale.pl de outils/k/attester_accord.pl :
+                                          att(Regle, Assoc), Assoc : (Langue-Cle-Concept) -> Temoins, les seules assertions
+                                          validee_independamment ; à mettre dans Config.attestation
     population_gabarits(-Retenus, -Ecartes)
                                           Retenus : [g(N, P, Nom, CleEn)] ; Ecartes : [N-Raison] (parmi les notations à nom)
     analyse_entete(+P, +L, -Entete)       Entete = entete(Texte, Occurrences, Classifieur) ; Occurrences = [occ(Ancre, Cat, Mot)] ;
                                           Classifieur = tetes([Ancre]) | abstention(Raison)
     cle_francaise(+N, +P, -CleFr)         herite(Mot, Texte) | propre(Mot, Entete) | aucune(Raison)
     probleme_typage(+Config, -Probleme, -Extra)
-                                          Probleme pour typage_contraintes:resoudre/2 (sans les contraintes suspendues) ;
+                                          Probleme pour typage_contraintes:resoudre/2 (sans les contraintes suspendues, ni les
+                                          contraintes de classement quand aucun axiome n'est déclaré) ;
                                           Extra = extra(MemePoints, Appariements, Premisses, Stats), Stats contenant
-                                          suspensions-[suspension(P, cls(Q), Verbes)] et contraintes_suspendues-[compatible/3]
+                                          suspensions-[suspension(P, cls(Q), Verbes)], contraintes_suspendues-[compatible/3],
+                                          contraintes_de_classement-[compatible/3] (non suspendues) et
+                                          parentheses_analysees-[parenthese(M, L, Rang, K, Texte, Phrases)]
     calculer_typage(+Config, +Empreintes, -Ressource, -Stats)
                                           Ressource pour typage_ressource:ecrire_ressource/2 ; Stats : une liste de Cle-Valeur,
                                           dont les diagnostics sans effet sur la ressource : evitees_par_indices-D et
                                           evitees_par_suspensions-D (D = [e(P, V, Paires)] : les exclusions que donneraient les
                                           indices comptés comme axiomes, ou les contraintes suspendues) */
 :- module(typage_adaptateur_iconclass,
-          [ lire_config/2, population_gabarits/2, analyse_entete/3, cle_francaise/3, probleme_typage/3, calculer_typage/4 ]).
+          [ lire_config/2, lire_attestation/2, population_gabarits/2, analyse_entete/3, cle_francaise/3, probleme_typage/3,
+            calculer_typage/4 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -58,6 +78,8 @@
 :- use_module('../socle/definitions', []).
 :- use_module('../socle/libelles_iconclass', []).
 :- use_module('../socle/arbre', []).
+:- use_module('../socle/udpipe', []).
+:- use_module('../k/cles', []).
 
 % --- la configuration ------------------------------------------------------------------------------------------------------
 
@@ -73,7 +95,26 @@ lire_config(Fichier, Config) :-
     une(Termes, fondement(paires, FS), FS),
     findall(cloture(L, Cat, F), member(cloture(L, Cat, F), Termes), Cl0), sort(Cl0, Clotures),
     forall(member(F1, [FC, FP, FT]), must_be(ground, F1)),
-    Config = config{version: V, borne: B, p_cls: FC, p_pref: FP, p_trad: FT, paires: FS, clotures: Clotures}.
+    Config = config{version: V, borne: B, p_cls: FC, p_pref: FP, p_trad: FT, paires: FS, clotures: Clotures,
+                    attestation: aucune}.
+
+% le fichier d'attestation (étape 3, docs/ATTESTATION_ACCORD.md) : lu par read_term, jamais consulté
+lire_attestation(Fichier, att(Regle, Assoc)) :-
+    ( exists_file(Fichier) -> true ; existence_error(file, Fichier) ),
+    setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), lire_termes(S, Termes), close(S)),
+    forall(member(T, Termes), ( forme_attestation(T) -> true ; domain_error(terme_d_attestation, T) )),
+    une(Termes, version(V), V), Regle = V, must_be(atom, Regle),
+    findall((L-K-C)-Ts, member(assertion(L, K, C, validee_independamment, _, Ts), Termes), Ps0),
+    ( Ps0 \== [] -> true ; domain_error(ensemble_non_vide, assertions_validees_independamment) ),
+    sort(Ps0, Ps),
+    ( pairs_keys(Ps, Ks), sort(Ks, Ku), same_length(Ks, Ku) -> true ; domain_error(une_assertion_par_triplet, Fichier) ),
+    list_to_assoc(Ps, Assoc).
+
+forme_attestation(version(V)) :- atom(V).
+forme_attestation(assertion(L, K, C, St, _, Ts)) :-
+    ground(assertion(L, K, C, Ts)), atom(L), atom(K), atom(C), atom(St), is_list(Ts), Ts \== [].
+forme_attestation(divergence(_, _, _)).
+forme_attestation(relations_k(_, _, _, _)).
 
 lire_termes(S, Ts) :-
     read_term(S, T, [syntax_errors(error)]),
@@ -117,7 +158,7 @@ classer_notation(N-P-Nom, R) :-
     ;   \+ libelles_lus:partie(N, en, 1, _, _, _, _) -> R = ecarte(N, libelle_non_analyse)
     ;   definitions:type_libelle(N, T), memberchk(T, [individu, recit]) -> R = ecarte(N, type(T))
     ;   entete_herite(N, P, en, _, Reste), nom_propre(Reste) -> R = ecarte(N, nom_propre)
-    ;   entete_herite(N, P, en, Pre, Reste), mot_cle(N, en, Pre, Reste, Mot)
+    ;   entete_herite(N, P, en, _, Reste), mot_cle(N, en, Reste, Mot)
     ->  R = retenu(g(N, P, Nom, Mot))
     ;   domain_error(cle_lisible, N)
     ).
@@ -145,15 +186,21 @@ nom_propre(Reste) :-
     exclude([S]>>memberchk(S, ["of", "the", "de", "la", "le", "von", "van"]), Ps1, Ps), Ps \== [],
     forall(member(S, Ps), ( sub_string(S, 0, 1, _, C), string_upper(C, C), \+ string_lower(C, C) )).
 
-% le mot de la clé : la forme écrite si K la connaît comme nom, sinon le lemme de l'analyse (un seul mot), sinon la forme écrite
-mot_cle(N, L, Pre, Reste, Mot) :-
+% le mot de la clé : la forme écrite si K la connaît comme nom, sinon le lemme de l'analyse (un seul mot, dans la partie qui porte
+% les derniers deux-points), sinon la forme écrite
+mot_cle(N, L, Reste, Mot) :-
     downcase_atom(Reste, Surface),
     (   a_des_noms(L, Surface) -> Mot = Surface
-    ;   atom_length(Pre, Deb), jetons(N, L, _, Js),
-        include({Deb}/[mot(_, _, _, _, _, _, _, S, _)]>>(S >= Deb), Js, [J]), lemme(L, J, Lm), a_des_noms(L, Lm)
+    ;   partie_de_la_cle(N, L, _, B, Phrases), phrases_jetons(Phrases, 1, Js0),
+        include({B}/[mot(_, _, _, _, _, _, _, S, _)]>>(S > B), Js0, [J]), lemme(L, J, Lm), a_des_noms(L, Lm)
     ->  Mot = Lm
     ;   Mot = Surface
     ).
+
+% la dernière partie dont le texte lu porte des deux-points (la clé les suit), et la position des derniers
+partie_de_la_cle(N, L, R, B, Phrases) :-
+    findall(R0-B0-Ph, ( libelles_lus:partie(N, L, R0, _, Net, _, Ph), dernier_deux_points(Net, B0, _) ), Ps0),
+    sort(1, @>=, Ps0, [R-B-Phrases|_]).
 
 a_des_noms(L, W) :- once(adaptateur_historique:sens(L, n, W, _)).
 
@@ -169,17 +216,73 @@ phrases_jetons([phrase(Ms)|Ps], I, Js) :- !,
     maplist({I}/[mot(J, F, Lm, U, Fe, H, R, S, E), mot(I-J, F, Lm, U, Fe, H, R, S, E)]>>true, Ms, Js0),
     I1 is I + 1, phrases_jetons(Ps, I1, Js1), append(Js0, Js1, Js).
 
-ancre_jeton(mot(S-I, _, _, _, _, _, _, _, _), A) :- format(atom(A), "p_~w_~w", [S, I]).
+% les jetons d'une autre partie (Lieu = r(Rang)) ou d'une parenthèse (Lieu = m(Rang, Marque)) : mêmes mots, d'autres ancres
+jetons_du_lieu(Phrases, Lieu, Jetons) :-
+    phrases_jetons(Phrases, 1, Js0),
+    maplist({Lieu}/[mot(S-I, F, Lm, U, Fe, H, R, D, E), mot(a(Lieu, S, I), F, Lm, U, Fe, H, R, D, E)]>>true, Js0, Jetons).
+
+ancre_jeton(mot(Id, _, _, _, _, _, _, _, _), A) :- ancre_id(Id, A).
+ancre_id(S-I, A) :- !, format(atom(A), "p_~w_~w", [S, I]).
+ancre_id(a(r(R), S, I), A) :- !, format(atom(A), "r~w_~w_~w", [R, S, I]).
+ancre_id(a(m(R, K), S, I), A) :- format(atom(A), "m~w_~w_~w_~w", [R, K, S, I]).
+
+% --- les textes entre parenthèses (§ 4.7) : libelles_lus les retire avant l'analyse ; ils sont analysés ici -------------------
+
+% la marque qui porte un texte ; les autres (renvoi, numero, gabarit, recit, residuel) n'en gardent aucun, et une définition
+% (« i.e. … ») est restée dans le texte lu
+texte_de_marque(facultatif(T), T).
+texte_de_marque(exclusion(T), T).
+texte_de_marque(exemple(T), T).
+texte_de_marque(alternative(T), T).
+texte_de_marque(qualificatif(T), T).
+texte_de_marque(type(T), T).
+texte_de_marque(variante(T), T).
+texte_de_marque(nom(T), T).
+
+% analyses_parentheses(+Libelles, -Par) : Libelles : [M-L] ; Par : assoc M-L -> [q(Rang, Marque, Texte, Phrases)]. Chaque texte
+% distinct d'une langue est analysé une fois, par un seul appel d'UDPipe (catégories et lemmes : aucune syntaxe)
+analyses_parentheses(MLs0, Par) :-
+    sort(MLs0, MLs),
+    findall(q(M, L, R, K, T),
+            ( member(M-L, MLs), libelles_lus:partie(M, L, R, _, _, Ms, _), nth1(K, Ms, Marque), texte_de_marque(Marque, T) ),
+            Qs),
+    findall((L-T)-Ph, ( member(L, [en, fr]), analyses_de_la_langue(L, Qs, T, Ph) ), LTs),
+    list_to_assoc(LTs, Lus),
+    maplist({Qs, Lus}/[M-L, (M-L)-As]>>
+                findall(q(R, K, T, Ph), ( member(q(M, L, R, K, T), Qs), get_assoc(L-T, Lus, Ph) ), As),
+            MLs, Ps),
+    list_to_assoc(Ps, Par).
+
+analyses_de_la_langue(L, Qs, T, Ph) :-
+    findall(T0, member(q(_, L, _, _, T0), Qs), Ts0), sort(Ts0, Ts), Ts \== [],
+    udpipe:analyser_lot(Ts, L, [syntaxe(false)], Phs),
+    nth1(I, Ts, T), nth1(I, Phs, Ph).
+
+parentheses_du_libelle(M, L, Par, As) :- ( get_assoc(M-L, Par, As) -> true ; existence_error(analyse_des_parentheses, M-L) ).
+
+% les jetons des parenthèses et des parties 2 et suivantes de (M, L) : un jeu de jetons par lieu (aucun composé)
+jetons_hors_partie_1(M, L, Par, Jetons) :-
+    findall(Js, ( libelles_lus:partie(M, L, R, _, _, _, Ph), R > 1, jetons_du_lieu(Ph, r(R), Js) ), Parties),
+    parentheses_du_libelle(M, L, Par, As),
+    findall(Js, ( member(q(R, K, _, Ph), As), jetons_du_lieu(Ph, m(R, K), Js) ), Parentheses),
+    append(Parties, Parentheses, Jss), append(Jss, Jetons).
 
 % --- l'en-tête et le classifieur (les têtes), sans l'étape 1 ---------------------------------------------------------------
 
-analyse_entete(P, L, entete(Texte, Occs, Classifieur)) :-
+analyse_entete(P, L, Entete) :-
+    analyses_parentheses([P-L], Par),
+    analyse_entete(P, L, Par, Entete).
+
+% Occurrences : toutes les parties et les parenthèses ; le classifieur ne lit que la partie 1
+analyse_entete(P, L, Par, entete(Texte, Occs, Classifieur)) :-
     iconclass:libelle(P, L, Texte),
     (   jetons(P, L, Net, Js) -> true ; Net = Texte, Js = [] ),
     decouper(Net, L, Js, Segments, Et),
     maplist(analyser_segment(L, Net), Segments, Resultats),
     findall(Js1-W, member(compose(Js1, W), Resultats), Composes),
-    occurrences(L, Js, Composes, Occs),
+    occurrences(L, Js, Composes, Occs1),
+    jetons_hors_partie_1(P, L, Par, Autres), occurrences(L, Autres, [], Occs2),
+    ord_union(Occs1, Occs2, Occs),
     classifieur(P, L, Texte, Et, Resultats, Classifieur).
 
 % les segments du classifieur : séparés par « , », « or » / « ou » (et « and » / « et », signalés)
@@ -289,16 +392,22 @@ definition_classe(P, L, Alts) :- definitions_index:definition(P, L, def(classe, 
 % --- le côté français ------------------------------------------------------------------------------------------------------
 
 cle_francaise(N, P, Cle) :-
+    cle_fr(N, P, Cle0),
+    (   Cle0 = propre(W) -> analyses_parentheses([N-fr], Par), entete_propre(N, Par, E), Cle = propre(W, E)
+    ;   Cle = Cle0
+    ).
+
+% cle_fr(+N, +P, -Cle) : herite(Mot, Texte) | propre(Mot) | aucune(Raison)
+cle_fr(N, P, Cle) :-
     (   \+ iconclass:libelle(N, fr, _) -> Cle = aucune(sans_libelle_francais)
     ;   \+ libelles_lus:partie(N, fr, 1, _, _, _, _) -> Cle = aucune(libelle_non_analyse)
-    ;   entete_herite(N, P, fr, Pre, Reste0), normalize_space(atom(Reste), Reste0), cle_unique(Reste)
-    ->  mot_cle(N, fr, Pre, Reste, W), iconclass:libelle(N, fr, T), Cle = herite(W, T)
-    ;   iconclass:libelle(N, fr, LN), dernier_deux_points(LN, B, Reste0)
+    ;   entete_herite(N, P, fr, _, Reste0), normalize_space(atom(Reste), Reste0), cle_unique(Reste)
+    ->  mot_cle(N, fr, Reste, W), iconclass:libelle(N, fr, T), Cle = herite(W, T)
+    ;   iconclass:libelle(N, fr, LN), dernier_deux_points(LN, _, Reste0)
     ->  normalize_space(atom(Reste), Reste0),
-        (   Reste \== '', cle_unique(Reste)
-        ->  B1 is B + 1, sub_atom(LN, 0, B1, _, Pre), mot_cle(N, fr, Pre, Reste, W), entete_propre(N, B, E),
-            Cle = propre(W, E)
-        ;   Cle = aucune(reste_non_lisible)
+        (   ( Reste == '' ; \+ cle_unique(Reste) ) -> Cle = aucune(reste_non_lisible)
+        ;   \+ partie_de_la_cle(N, fr, _, _, _) -> Cle = aucune(cle_hors_des_parties)
+        ;   mot_cle(N, fr, Reste, W), Cle = propre(W)
         )
     ;   Cle = aucune(pas_de_deux_points)
     ).
@@ -306,48 +415,81 @@ cle_francaise(N, P, Cle) :-
 dernier_deux_points(LN, B, Reste) :-
     findall(B0-A0, sub_atom(LN, B0, 1, A0, ':'), L), last(L, B-A), sub_atom(LN, _, A, 0, Reste).
 
-% l'en-tête français non hérité : les occurrences de la notation elle-même avant le « : » (aucun classement)
-entete_propre(N, B, entete(Texte, Occs, abstention(entete_non_herite))) :-
-    iconclass:libelle(N, fr, LN), sub_atom(LN, 0, B, _, Texte),
+% l'en-tête français non hérité : les occurrences de la notation elle-même, toutes parties et parenthèses, avant les derniers
+% deux-points (aucun classement)
+entete_propre(N, Par, entete(Texte, Occs, abstention(entete_non_herite))) :-
+    iconclass:libelle(N, fr, LN), dernier_deux_points(LN, BL, _), sub_atom(LN, 0, BL, _, Texte),
+    partie_de_la_cle(N, fr, Rc, B, _),
+    ( libelles_lus:partie(N, fr, R, _, _, _, _), R > Rc -> domain_error(cle_dans_la_derniere_partie, N-Rc) ; true ),
     jetons(N, fr, Net, Js0),
-    include({B}/[mot(_, _, _, _, _, _, _, _, E)]>>(E =< B), Js0, Js),
+    ( Rc =:= 1 -> include({B}/[mot(_, _, _, _, _, _, _, _, E)]>>(E =< B), Js0, Js) ; Js = Js0 ),
     decouper(Net, fr, Js, Segments, _),
     maplist(analyser_segment(fr, Net), Segments, Resultats),
     findall(Js1-W, member(compose(Js1, W), Resultats), Composes),
-    occurrences(fr, Js, Composes, Occs).
+    occurrences(fr, Js, Composes, Occs1),
+    jetons_hors_partie_1(N, fr, Par, Autres0),
+    ( Rc > 1 -> exclude(mot_apres_la_cle(Rc, B), Autres0, Autres) ; Autres = Autres0 ),
+    occurrences(fr, Autres, [], Occs2),
+    ord_union(Occs1, Occs2, Occs).
+
+mot_apres_la_cle(Rc, B, mot(a(r(Rc), _, _), _, _, _, _, _, _, _, E)) :- E > B.
 
 % --- le problème -------------------------------------------------------------------------------------------------------------
 
 probleme_typage(Config, Probleme, extra(Memes, Appariements, Premisses, Stats)) :-
     population_gabarits(Retenus, Ecartes),
+    % une notation a parfois deux libellés français (25G3(ORANGE-TREE)) : le premier, dans l'ordre des faits, comme avant
+    findall(N-Cle, ( member(g(N, P, _, _), Retenus), once(cle_fr(N, P, Cle)) ), ClesFr0), list_to_assoc(ClesFr0, ClesFr),
     findall(P, member(g(_, P, _, _), Retenus), Ps0), sort(Ps0, Parents),
-    maplist([P, P-E]>>analyse_entete(P, en, E), Parents, En), list_to_assoc(En, EntetesEn),
-    findall(P, ( member(g(N, P, _, _), Retenus), cle_francaise(N, P, herite(_, _)) ), PF0), sort(PF0, ParentsFr),
-    maplist([P, P-E]>>analyse_entete(P, fr, E), ParentsFr, Fr), list_to_assoc(Fr, EntetesFr),
+    findall(P, ( member(g(N, P, _, _), Retenus), get_assoc(N, ClesFr, herite(_, _)) ), PF0), sort(PF0, ParentsFr),
+    findall(N, ( member(g(N, _, _, _), Retenus), get_assoc(N, ClesFr, propre(_)) ), Propres),
+    lignees(Retenus, Lignees, Presents, Absents),
+    findall(ML,
+            ( member(P, Parents), ML = P-en ; member(P, ParentsFr), ML = P-fr ; member(N, Propres), ML = N-fr
+            ; member(ML, Presents) ),
+            MLs),
+    analyses_parentheses(MLs, Par),
+    maplist({Par}/[P, P-E]>>analyse_entete(P, en, Par, E), Parents, En), list_to_assoc(En, EntetesEn),
+    maplist({Par}/[P, P-E]>>analyse_entete(P, fr, Par, E), ParentsFr, Fr), list_to_assoc(Fr, EntetesFr),
+    maplist({Par}/[N, N-E]>>entete_propre(N, Par, E), Propres, Pr), list_to_assoc(Pr, EntetesPropres),
     empty_assoc(Cache0),
-    verbes_des_libelles(Retenus, Verbes, StatsVerbes),
-    foldl(notation_du_probleme(Config, EntetesEn, EntetesFr, Verbes), Retenus, Morceaux, Cache0, _),
+    verbes_des_libelles(Lignees, Presents, Absents, Par, Verbes, StatsVerbes),
+    Cotes = cotes(EntetesEn, EntetesFr, EntetesPropres, ClesFr),
+    foldl(notation_du_probleme(Config, Cotes, Verbes), Retenus, Morceaux, Cache0, _),
     findall(V, ( member(m(Vs, _, _, _, _, _), Morceaux), member(V, Vs) ), V0), sort(V0, Variables),
     findall(I, ( member(m(_, Is, _, _, _, _), Morceaux), member(I, Is) ), I0), sort(I0, Ids),
-    findall(C, ( member(m(_, _, Cs, _, _, _), Morceaux), member(C, Cs) ), C0), sort(C0, Contraintes),
+    findall(C, ( member(m(_, _, cons(Cs, _), _, _, _), Morceaux), member(C, Cs) ), C0), sort(C0, Identites),
+    findall(C, ( member(m(_, _, cons(_, Cs), _, _, _), Morceaux), member(C, Cs) ), C1), sort(C1, Classements),
     findall(A, ( member(m(_, _, _, As, _, _), Morceaux), member(A, As) ), A0), sort(A0, Appariements),
     findall(S, ( member(m(_, _, _, _, _, Ss), Morceaux), member(S, Ss) ), S0), sort(S0, Suspendues),
     suspensions(Suspendues, Suspensions),
-    findall(C, member(suspendue(C, _), Suspendues), Cs0), sort(Cs0, ContraintesSuspendues),
-    findall(meme_point(P1, P2, prefixe_herite(Par)),
-            ( member(meme(P1, P2, [prefixe_herite(_, Par)-_]), Ids) ), M0), sort(M0, Memes),
-    findall(Pr, ( member(meme(_, _, Prs), Ids), member(Pr, Prs) ), Pm),
-    findall(Pr, ( member(identite(_, _, Prs), Contraintes), member(Pr, Prs) ), Pa),
-    append(Pm, Pa, Pr0), sort(Pr0, Premisses),
+    findall(C, member(suspendue(C, _, _), Suspendues), Cs0), sort(Cs0, ContraintesSuspendues),
+    findall(C, member(suspendue(C, _, propagee), Suspendues), Cp0), sort(Cp0, ParReferent),
+    findall(meme_point(P1, P2, prefixe_herite(Par0)),
+            ( member(meme(P1, P2, [prefixe_herite(_, Par0)-_]), Ids) ), M0), sort(M0, Memes),
+    findall(Pr0, ( member(meme(_, _, Prs), Ids), member(Pr0, Prs) ), Pm),
+    findall(Pr0, ( member(identite(_, _, Prs), Identites), member(Pr0, Prs) ), Pa),
+    append(Pm, Pa, Prem0), sort(Prem0, Premisses),
+    % sans axiome, les contraintes de classement n'excluent rien : elles ne sont pas posées (elles ne relient aucune composante)
+    ( k_sortes:paire_disjointe(_, _, _) -> append(Identites, Classements, Contraintes) ; Contraintes = Identites ),
     Probleme = probleme(adaptateur_historique, Config.clotures, Variables, Ids, Contraintes, k_sortes:disjoints),
     statistiques(Retenus, Ecartes, EntetesEn, EntetesFr, Morceaux, Stats0),
-    append([Stats0, StatsVerbes, [suspensions-Suspensions, contraintes_suspendues-ContraintesSuspendues]], Stats).
+    findall(parenthese(M, L, R, K, T, Ph),
+            ( gen_assoc(M-L, Par, As), member(q(R, K, T, Ph), As) ), Parentheses0),
+    sort(Parentheses0, Parentheses),
+    findall(F, ( member(M-L, MLs), libelles_lus:partie(M, L, R, _, _, Ms, _), member(Mq, Ms),
+                 \+ texte_de_marque(Mq, _), functor(Mq, F, _) ), Sans0),
+    compter(Sans0, SansTexte),
+    append([Stats0, StatsVerbes,
+            [suspensions-Suspensions, contraintes_suspendues-ContraintesSuspendues, suspensions_par_referent-ParReferent,
+             contraintes_de_classement-Classements, parentheses_analysees-Parentheses, marques_sans_texte-SansTexte]], Stats).
 
-% m(Variables, Identifications, Contraintes, Appariements, Informations, Suspendues) d'une notation
-notation_du_probleme(Config, EntetesEn, EntetesFr, Verbes, g(N, P, Nom, MotEn),
-                     m(Vars, Ids, Cons, Apps, infos(N, P, RaisonFr, ClsEn, ClsFr), Suspendues), Cache0, Cache) :-
+% m(Variables, Identifications, cons(Identites, Classements), Appariements, Informations, Suspendues) d'une notation
+notation_du_probleme(Config, cotes(EntetesEn, EntetesFr, EntetesPropres, ClesFr), Verbes, g(N, P, Nom, MotEn),
+                     m(Vars, Ids, cons(Cons3, Classements), Apps, infos(N, P, RaisonFr, ClsEn, ClsFr), Suspendues),
+                     Cache0, Cache) :-
     get_assoc(P, EntetesEn, entete(_, OccsEn, ClEn)),
-    cle_francaise(N, P, CleFr),
+    get_assoc(N, ClesFr, CleFr),
     CleP = cle(Nom),
     cote(N, P, en, herite, OccsEn, VarsEnH, IdsEn, Config),
     PCleEn = p(N, en, CleP),
@@ -355,25 +497,30 @@ notation_du_probleme(Config, EntetesEn, EntetesFr, Verbes, g(N, P, Nom, MotEn),
     findall(o(Pt, Cat, W), member(var(Pt, en, Cat, W), VEn), Uns0),
     include({N}/[o(Pt, _, _)]>>( Pt = p(N, _, _) ), Uns0, Uns),
     contraintes_cls(Config, N, P, en, ClEn, PCleEn, Cls10, ClsEn0),
-    suspendre(N, en, Verbes, Cls10, Cls1, ClsEn0, ClsEn, Sus1),
     (   CleFr = aucune(RaisonFr)
-    ->  VarsFr = [], IdsFr = [], Cls2 = [], ClsFr = sans_cote_francais, Deux = [], Sus2 = []
+    ->  VarsFr = [], IdsFr = [], Cls20 = [], ClsFr0 = sans_cote_francais, Deux = []
     ;   RaisonFr = lu,
         (   CleFr = herite(MotFr, _)
         ->  get_assoc(P, EntetesFr, entete(_, OccsFr, ClFr)), Mode = herite
-        ;   CleFr = propre(MotFr, entete(_, OccsFr, ClFr)), Mode = propre
+        ;   CleFr = propre(MotFr), get_assoc(N, EntetesPropres, entete(_, OccsFr, ClFr)), Mode = propre
         ),
         cote(N, P, fr, Mode, OccsFr, VarsFrH, IdsFr, Config),
         PCleFr = p(N, fr, CleP),
         VarsFr = [var(PCleFr, fr, n, MotFr)|VarsFrH],
         contraintes_cls(Config, N, P, fr, ClFr, PCleFr, Cls20, ClsFr0),
-        suspendre(N, fr, Verbes, Cls20, Cls2, ClsFr0, ClsFr, Sus2),
         findall(o(Pt, Cat, W), member(var(Pt, fr, Cat, W), VarsFr), Deux0),
         include({N}/[o(Pt, _, _)]>>( Pt = p(N, _, _) ), Deux0, Deux)
     ),
     apparier(Config, N, Uns, Deux, Cons3, Apps, Cache0, Cache),
+    % la suspension : directe (le libellé de la langue porte un verbe) ou par référent (un point de la contrainte est identifié
+    % par C-trad à un point de l'autre langue, suspendu)
+    verbes_de(N, en, Verbes, VsEn), verbes_de(N, fr, Verbes, VsFr),
+    findall(U, member(appariement(N, U, _, _), Apps), ApEn0), sort(ApEn0, ApEn),
+    findall(V, member(appariement(N, _, V, _), Apps), ApFr0), sort(ApFr0, ApFr),
+    suspendre(Cls10, VsEn, VsFr, ApEn, Cls1, ClsEn0, ClsEn, Sus1),
+    suspendre(Cls20, VsFr, VsEn, ApFr, Cls2, ClsFr0, ClsFr, Sus2),
     append(VEn, VarsFr, Vars), append(IdsEn, IdsFr, Ids),
-    append([Cls1, Cls2, Cons3], Cons), append(Sus1, Sus2, Suspendues).
+    append(Cls1, Cls2, Classements), append(Sus1, Sus2, Suspendues).
 
 % les points d'un en-tête : ceux de P (le point d'origine) et ceux de N, identifiés quand l'en-tête est hérité
 cote(N, P, L, herite, Occs, Vars, Ids, Config) :- !,
@@ -407,18 +554,19 @@ conjonction(fr, "et").
 
 % --- la suspension par changement d'état (§ 4.6) ----------------------------------------------------------------------------
 
-% Verbes : assoc N-L -> [verbe_de_changement(A, L, Mot, Synset)], A la notation ou un de ses ancêtres
-verbes_des_libelles(Retenus, Verbes, [verbes_sans_sens_dans_K-SansSens, libelles_absents-Absents, parentheses_non_analysees-Par,
-                                       libelles_lus_pour_les_verbes-NLus]) :-
+% la lignée de chaque notation retenue (elle-même et ses ancêtres) : Lignees = [N-A] ; Presents = [A-L] (libellés existants)
+lignees(Retenus, NA, Presents, Absents) :-
     findall(N-A, ( member(g(N, _, _, _), Retenus), arbre:ancetre_ou_soi(N, A) ), NA0), sort(NA0, NA),
     findall(A-L, ( member(_-A, NA), member(L, [en, fr]) ), AL0), sort(AL0, AL),
     partition([A-L]>>once(iconclass:libelle(A, L, _)), AL, Presents, Absents),
     forall(member(A-L, Presents),
-           ( libelles_lus:partie(A, L, _, _, _, _, _) -> true ; existence_error(analyse_du_libelle, A-L) )),
-    maplist([K, K-V]>>verbes_du_libelle(K, V), Presents, Lus0), list_to_assoc(Lus0, Lus), length(Presents, NLus),
+           ( libelles_lus:partie(A, L, _, _, _, _, _) -> true ; existence_error(analyse_du_libelle, A-L) )).
+
+% Verbes : assoc N-L -> [verbe_de_changement(A, L, Mot, Synset)], A la notation ou un de ses ancêtres
+verbes_des_libelles(NA, Presents, Absents, Par, Verbes,
+                    [verbes_sans_sens_dans_K-SansSens, libelles_absents-Absents, libelles_lus_pour_les_verbes-NLus]) :-
+    maplist({Par}/[K, K-V]>>verbes_du_libelle(K, Par, V), Presents, Lus0), list_to_assoc(Lus0, Lus), length(Presents, NLus),
     findall(L-W, ( member((_-L)-Vs, Lus0), member(sans_sens(W), Vs) ), S0), sort(S0, SansSens),
-    findall(L-T, ( member(A-L, Presents), libelles_lus:partie(A, L, _, _, _, Es, _), member(facultatif(T), Es) ), P0),
-    sort(P0, Par),
     group_pairs_by_key(NA, Groupes),
     findall((N-L)-Vs,
             ( member(N-As, Groupes), member(L, [en, fr]),
@@ -427,8 +575,10 @@ verbes_des_libelles(Retenus, Verbes, [verbes_sans_sens_dans_K-SansSens, libelles
             Ps),
     list_to_assoc(Ps, Verbes).
 
-verbes_du_libelle(A-L, Vs) :-
-    findall(W, ( libelles_lus:partie(A, L, _, _, _, _, Phrases), member(phrase(Ms), Phrases), member(J, Ms),
+verbes_du_libelle(A-L, Par, Vs) :-
+    parentheses_du_libelle(A, L, Par, As),
+    findall(W, ( ( libelles_lus:partie(A, L, _, _, _, _, Phrases) ; member(q(_, _, _, Phrases), As) ),
+                 member(phrase(Ms), Phrases), member(J, Ms),
                  J = mot(_, _, _, 'VERB', _, _, _, _, _), lemme(L, J, W) ),
             W0),
     sort(W0, Ws),
@@ -441,31 +591,75 @@ verbe_dans_k(A, L, W, R) :-
     ;   R = sans_changement
     ).
 
-% la contrainte d'une notation dont le libellé, ou un ancêtre, porte un verbe de changement n'est pas posée : elle est consignée
-suspendre(N, L, Verbes, Cons0, Cons, Info0, Info, Suspendues) :-
-    (   Cons0 \== [], get_assoc(N-L, Verbes, Vs), Vs \== []
-    ->  Cons = [], Info = suspendu(changement_d_etat),
-        findall(suspendue(C, Vs), member(C, Cons0), Suspendues)
-    ;   Cons = Cons0, Info = Info0, Suspendues = []
-    ).
+verbes_de(N, L, Verbes, Vs) :- ( get_assoc(N-L, Verbes, Vs0) -> Vs = Vs0 ; Vs = [] ).
+
+% suspendre(+Classements, +VerbesDeLaLangue, +VerbesDeLAutre, +PointsApparies, -Posees, +Info0, -Info, -Suspendues) : la contrainte
+% d'une notation dont le libellé, ou un ancêtre, porte un verbe de changement n'est pas posée ; de même quand un de ses points est
+% identifié par C-trad à un point d'une langue suspendue (§ 4.7). Elle est consignée : suspendue(Contrainte, Verbes, directe|propagee)
+suspendre(Cons0, Vs, VsAutre, Apparies, Cons, Info0, Info, Suspendues) :-
+    findall(suspendue(C, Tous, Mode),
+            ( member(C, Cons0), points_de_la_contrainte(C, Pts),
+              ( VsAutre \== [], member(Pt, Pts), memberchk(Pt, Apparies) -> Propages = VsAutre ; Propages = [] ),
+              ord_union(Vs, Propages, Tous), Tous \== [],
+              ( Vs == [] -> Mode = propagee ; Mode = directe ) ),
+            Suspendues),
+    findall(C, member(suspendue(C, _, _), Suspendues), Cs),
+    exclude({Cs}/[C]>>memberchk(C, Cs), Cons0, Cons),
+    ( Suspendues \== [], Cons == [] -> Info = suspendu(changement_d_etat) ; Info = Info0 ).
+
+points_de_la_contrainte(compatible(Y, Xs, _), [Y|Xs]).
 
 % la consigne, point par point, la contrainte vue du point (comme dans exclusion/4)
 suspensions(Suspendues, Suspensions) :-
     findall(suspension(Pt, cls(Autre), Vs),
-            ( member(suspendue(compatible(Y, Xs0, _), Vs), Suspendues), sort(Xs0, Xs),
+            ( member(suspendue(compatible(Y, Xs0, _), Vs, _), Suspendues), sort(Xs0, Xs),
               ( Pt = Y, ( Xs = [Autre] -> true ; Autre = Xs ) ; member(Pt, Xs), Autre = Y ) ),
             S0),
     sort(S0, Suspensions).
 
-% C-trad : le graphe A_N (même catégorie, un sens commun dans K) et ses arêtes vitales
+% C-trad : le graphe A_N (même catégorie, un sens commun dans K), sur tous les mots pleins des deux libellés, et ses arêtes vitales ;
+% chaque identité cite, avec l'appariement, les liens qui créent l'arête
 apparier(Config, N, Uns, Deux, Cons, Apps, Cache0, Cache) :-
     findall(U-V, ( member(o(U, Cat, _), Uns), member(o(V, Cat, _), Deux) ), Paires),
     foldl(arete(Uns, Deux), Paires, Aretes0-Cache0, []-Cache),
     sort(Aretes0, Aretes),
     aretes_vitales(Aretes, Vitales),
     F = Config.p_trad,
-    findall(identite(U, V, [appariement(N, U, V)-F]), member(U-V, Vitales), Cons),
+    findall(identite(U, V, [appariement(N, U, V)-F|Liens]),
+            ( member(U-V, Vitales), liens_de_l_arete(Config.attestation, Uns, Deux, Cache, U-V, Liens) ),
+            Cons),
     findall(appariement(N, U, V, vitale(Aretes)), member(U-V, Vitales), Apps).
+
+% les faits sens(Langue, Mot, Synset) qui créent l'arête (tous les synsets communs), chacun avec son statut
+liens_de_l_arete(Att, Uns, Deux, Cache, U-V, Liens) :-
+    memberchk(o(U, Cat, W1), Uns), memberchk(o(V, Cat, W2), Deux),
+    get_assoc(k(en, Cat, W1), Cache, S1), get_assoc(k(fr, Cat, W2), Cache, S2),
+    ord_intersection(S1, S2, Communs), Communs \== [],
+    findall(Lien, ( member(S, Communs), member(L-W, [en-W1, fr-W2]), lien(Att, L, Cat, W, S, Lien) ), Ls), sort(Ls, Liens).
+
+lien(Att, L, Cat, W, S, sens(L, W, S)-F) :-
+    (   adaptateur_historique:fondement(sens(L, Cat, W, S), FK) -> true ; existence_error(fondement, sens(L, Cat, W, S)) ),
+    (   FK = attestee(_) -> F = FK
+    ;   attestation_du_lien(Att, L, Cat, W, S, Regle, Temoins) -> F = atteste(Regle, Temoins)
+    ;   source_du_lien(FK, Source), F = hypothese(lien_non_atteste, Source, [])
+    ).
+
+source_du_lien(hypothese(_, Source, _), Source) :- !.
+source_du_lien(postulat(_, Source), Source) :- !.
+source_du_lien(F, _) :- domain_error(fondement_de_lien, F).
+
+% l'attestation porte sur (Langue, clé du mot, concept du pivot nominal) ; seuls les noms sont dans son périmètre (accord 0.1)
+attestation_du_lien(att(Regle, Assoc), L, n, W, S, Regle, Temoins) :-
+    S // 100000000 =:= 1,
+    O is S - 100000000, format(atom(C), 'wn30:~|~`0t~d~8+-n', [O]),
+    cles_du_mot(W, Cles),
+    member(K, Cles), get_assoc(L-K-C, Assoc, Temoins), !.
+
+% les graphies sous lesquelles K lit le mot (trait d'union ou espace, comme adaptateur_historique), en clés de recherche
+cles_du_mot(W, Cles) :-
+    atomic_list_concat(P1, '-', W), atomic_list_concat(P1, ' ', W1),
+    atomic_list_concat(P2, ' ', W), atomic_list_concat(P2, '-', W2),
+    maplist(k_cles:cle_recherche, [W, W1, W2], Ks), sort(Ks, Cles).
 
 arete(Uns, Deux, U-V, A0-C0, A-C) :-
     memberchk(o(U, Cat, W1), Uns), memberchk(o(V, Cat, W2), Deux),
@@ -515,7 +709,8 @@ calculer_typage(Config, Empreintes,
     resoudre(Probleme, resultat(Doms, Exclusions, Temoins, Contradictions, Prem1, Appuis)),
     memberchk(suspensions-Suspensions, Stats),
     memberchk(contraintes_suspendues-Susp, Stats),
-    diagnostics(Probleme, Susp, Doms, EvInd, EvSus),
+    memberchk(contraintes_de_classement-Classements, Stats),
+    diagnostics(Probleme, Classements, Susp, Doms, EvInd, EvSus),
     findall(point(p(N, L, A), N, L, A, Cat, W), member(var(p(N, L, A), L, Cat, W), Vars), Points),
     findall(domaine_initial(P, DI, Inv), member(domaine(P, DI, Inv, _, _), Doms), DomInit),
     findall(domaine(P, R, E), member(domaine(P, _, _, R, E), Doms), Domaines),
@@ -526,9 +721,11 @@ calculer_typage(Config, Empreintes,
 
 % --- les diagnostics : ce que retireraient les indices et les contraintes suspendues (sans effet sur la ressource) -----------
 
-diagnostics(probleme(K, Cl, Vars, Ids, Cons, Disj), Suspendues, Doms, EvInd, EvSus) :-
-    evitees(probleme(K, Cl, Vars, Ids, Cons, k_sortes:disjoints_avec_indices), Doms, EvInd),
-    append(Cons, Suspendues, Toutes),
+% les indices : C-cls et C-sœurs (les contraintes de classement non suspendues), les indices comptés comme des axiomes
+diagnostics(probleme(K, Cl, Vars, Ids, Cons, Disj), Classements, Suspendues, Doms, EvInd, EvSus) :-
+    append(Cons, Classements, AvecCls0), sort(AvecCls0, AvecCls),
+    evitees(probleme(K, Cl, Vars, Ids, AvecCls, k_sortes:disjoints_avec_indices), Doms, EvInd),
+    append(AvecCls, Suspendues, Toutes),
     evitees(probleme(K, Cl, Vars, Ids, Toutes, Disj), Doms, EvSus).
 
 % les exclusions de la variante absentes de la ressource ; antitonie : la variante ne garde aucune valeur que la ressource retire
