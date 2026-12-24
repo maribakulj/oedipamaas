@@ -81,15 +81,15 @@ Ce sont celles de `docs/INTERPRETATIONS_ADMISSIBLES.md`, § 3.3, avec trois sort
 | `accord` | un antécédent d'un autre genre ou d'un autre nombre (« his » exclut une femme, « their » un singulier) | grammaire |
 | `cadre` | une voix ou une projection d'arguments que le verbe n'admet pas (§ 4.3) | cadres verbaux |
 | `selection` | une combinaison (argument, sens) dont l'incompatibilité est attestée (§ 3.2) | restrictions de sélection, sortes |
-| `semblables` (P2) | la lecture union ou énumération d'une coordination dont chaque paire de sens des conjoints est couverte par un axiome de disjonction déclaré (§ 3.2, H-SORTES) | axiomes de disjonction |
 | `arbre` (P5) | une lecture d'un libellé incompatible avec la requête de son parent, quand l'adaptateur déclare la branche « est un » | arbre du vocabulaire |
 | `autre_langue` (P6) | une lecture qui n'a aucun correspondant dans les lectures de l'autre libellé de la même notation | libellé de l'autre langue, alignement attesté |
 | `identite_dite` | une identité ou une distinction contraire à ce que dit le texte | texte |
 
-« Semblables » veut dire « que rien ne déclare disjoints ». Deux conjoints ne sont dissemblables que si un axiome de
-disjonction déclaré les sépare, pour chaque paire de sens. Aucun hyperonyme commun ni aucune profondeur sous la racine
-n'entre dans la règle. Elle n'exclut que la lecture union ; le libellé garde ses autres lectures (copresence, theme,
-relation).
+**P2, la coordination de semblables, n'est pas une contrainte dure.** La loi de Sag et al. (1985) porte sur les
+catégories syntaxiques, non sur les sortes : une union de classes de sortes différentes est souvent la bonne lecture
+(« horse and rider », animal et personne). P2 est donc une **préférence** (`docs/INTERPRETATIONS_ADMISSIBLES.md`,
+§ 4.1 à 4.3) et un diagnostic : elle ordonne, elle n'exclut jamais. La version 1.0 de ce document en faisait une
+exclusion ; c'est corrigé après la revue formelle du fil de la lecture des libellés (24/12).
 
 ### 3.2 L'attestation d'une exclusion
 
@@ -103,13 +103,25 @@ la règle, conséquence directe de la décision de la propriétaire sur l'attest
   de saint, l'Agneau ou la Mort personnifiée les traversent. Il la remplace par une liste explicite et courte
   d'axiomes de disjonction entre sens, chacun motivé, valable dans un même contexte et pour un même référent, et retiré
   s'il produit une fausse contradiction (D22). Cette liste n'est pas écrite à ce jour, et le noyau n'emploie aucune
-  disjonction de types. Donc une exclusion qui suppose deux sortes disjointes (`semblables`, `selection`) ne
+  disjonction de types. Donc une exclusion qui suppose deux sortes disjointes (`selection`, `identite_dite`) ne
   s'applique qu'à une paire couverte par un axiome déclaré ; un écart de fichiers lexicographiques seul n'est qu'un
   indice, enregistré comme `exclusion_non_attestee`. Le choix de cette liste engage une garantie : il revient à la
   propriétaire.
 - **La restriction de sélection d'un verbe** est un fait lexical : elle n'exclut que si deux ressources indépendantes
-  l'attestent (par exemple les cadres de WordNet, « Somebody ----s », et la restriction `+animate` de VerbNet). Deux
-  ressources dont l'une dérive de l'autre ne comptent qu'une fois (WOLF dérive de WordNet).
+  l'attestent. Deux ressources dont l'une dérive de l'autre ne comptent qu'une fois (WOLF dérive de WordNet). La revue
+  de la PR 111 l'applique à VerbNet : ses restrictions de sélection déclarent WordNet par précaution, car VerbNet ne
+  documente pas l'origine de sa hiérarchie de traits (lignée `restrictions_verbnet`). « Somebody ----s » de WordNet
+  et `+animate` de VerbNet ne font donc qu'un témoin : la sorte du sujet n'exclut rien aujourd'hui. La **valence**
+  (cadre transitif ou non) et les rôles thématiques de VerbNet restent indépendants des cadres de WordNet : la
+  contrainte `cadre` (voix, projection des arguments) a bien deux témoins.
+- **Chaque pas d'une exclusion est attesté deux fois, ou l'exclusion n'a pas lieu.** Aucun pas n'est admis comme
+  prémisse. La contrainte `cadre` se décide donc **par lemme**, non par sens : le passif d'un lemme n'est exclu que si
+  aucun sens WordNet du lemme n'a de cadre transitif **et** si aucune classe VerbNet dont le lemme est membre n'en a.
+  C'est le quantificateur du § 3.3 (il suffit d'un sens qui l'admette), et il évite le rattachement des sens WordNet aux
+  classes VerbNet, qui n'a qu'un témoin et dont la lignée contient WordNet. L'appartenance d'un lemme à une classe est
+  une donnée propre de VerbNet, lue par `vn_appartenance/3` (lignée [verbnet, levin], PR 111) ; les lemmes des deux
+  ressources se comparent par la même normalisation, `cle_lemme/2`. Un lemme absent de VerbNet n'a pas de second
+  témoin : rien ne s'exclut pour lui.
 - **Une exclusion à une seule attestation** est enregistrée comme `exclusion_non_attestee(Contexte, Justification)`.
   Elle sert au diagnostic, et n'est pas appliquée.
 
@@ -123,8 +135,13 @@ la règle, conséquence directe de la décision de la propriétaire sur l'attest
   substitution dans toutes les lectures, ∃x ∀r), contre la supervaluation simple (∀r ∃x) de
   `docs/INTERPRETATIONS_ADMISSIBLES.md`, § 3.5.
 - **Une rencontre se calcule, elle ne se choisit pas.** Si les options restantes d'un site sont totalement ordonnées
-  par implication (vérifiée par `inclusion.pl`), la plus forte implique toutes les autres et suffit : c'est la
-  rencontre A3 (F-6). Sinon le site reste en désaccord (`lectures_en_desaccord(Site)`), et la ligne s'abstient.
+  par implication, la plus forte implique toutes les autres : c'est la rencontre A3 (F-6). Elle est sûre, mais plus
+  stricte que la lecture la plus faible : c'est une suffisante renforcée (F-28, note `renforcee`, plafond
+  `etablissable`), dont l'usage en `compilee` attend la décision de la propriétaire. L'équivalence de deux options ne
+  se juge pas par `inclusion.pl` entre formules closes : deux formules où agent et patient sont échangés y sont
+  équivalentes, alors que leur conjonction à variables partagées est strictement plus forte (revue formelle du fil de
+  la lecture des libellés). Il faut un témoin admissible commun et des sous-arbres identiques. Sinon le site reste en
+  désaccord (`lectures_en_desaccord(Site)`), et la ligne s'abstient.
 
 ## 4. L'attribution des rôles : un mécanisme en deux étages
 
@@ -177,7 +194,7 @@ valeur par défaut d'une ressource, et non une règle du moteur. Un verbe dont l
 
 **Prérequis.** Les cadres verbaux de WordNet ne sont pas dans la base du moteur (`analyse_corrigee.pl`, l. 41, le
 dit). Ils sont dans la distribution Prolog de WordNet 3.0 (`wn_fr.pl`, 21 649 faits) et s'importent comme une
-ressource, avec sa mesure, sous D17. VerbNet est la seconde attestation des restrictions (§ 3.2).
+ressource, avec sa mesure, sous D17. VerbNet est le second témoin de la valence ; il ne l'est pas des restrictions de sélection (§ 3.2).
 L'import des deux (cadres de WordNet et de VerbNet, avec leur provenance par lignée) est proposé par la PR 111
 (`docs/CADRES_VERBAUX.md`) ; la correspondance de VerbNet vers les sens de WordNet dépend des deux ressources et ne
 compte que pour un témoin.
@@ -218,8 +235,9 @@ principe, ou un fait de ressource. Les cadres cités sont ceux de `wn_fr.pl`.
 sens au lieu d'un seul (§ 3.3), et elle cherchait dans le moteur ce qui appartient aux ressources (titres, locutions,
 formes irrégulières). Aucune des quatre listes de la v0.7 ne reste dans le moteur.
 
-**Ce qui reste à mesurer.** L'élimination par la sélection ne s'applique qu'avec deux attestations (§ 3.2) : avant
-l'intégration de VerbNet, « by » garde souvent ses deux lectures et la ligne s'abstient. On perd du rappel par rapport
+**Ce qui reste à mesurer.** L'élimination par la sélection demande deux attestations (§ 3.2) ; la sorte du sujet n'en
+a qu'une (WordNet et VerbNet ne sont pas indépendants sur ce point). « by » garde donc ses deux lectures, sauf quand le
+cadre ou une expression figée tranche, et la ligne s'abstient alors. On perd du rappel par rapport
 à la v0.7, sans perdre de justesse. La requalification se fait avec les critères de la v0.5, sur des cas neufs.
 
 ## 7. Ce qui reste hors d'atteinte
