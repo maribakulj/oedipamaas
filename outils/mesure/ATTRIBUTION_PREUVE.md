@@ -18,6 +18,10 @@ Les résultats, comme les entrées, restent sous `/home/user/donnees/`, jamais d
 - Facultatif : des jugements JSONL `{document, notation, reponse, poids}`. `reponse` vaut `juste`, `fausse`,
   `trop_generale` (compte faux) ou `indecidable` (hors du dénominateur). `poids` est le poids d'estimation : une
   fraction en chaîne (`"3/4"`) ou un nombre > 0 ; 1 par défaut.
+- Les lignes de jugements sans champ `poids` sont comptées dans `entrees.jugements.sans_poids` (toutes les lignes du
+  fichier, jointes ou non à un code). `entrees.jugements.melange_pondere` est vrai quand le fichier en a et a aussi des
+  lignes pondérées ; l'outil écrit alors une ligne d'avertissement dans le `.md` (section « Jointure ») et sur stderr.
+  Ce n'est pas un refus, et les estimations ne changent pas : ces lignes valent 1.
 
 ## Sorties (par langue du texte, `versions.langues.texte`)
 

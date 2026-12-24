@@ -120,15 +120,20 @@ def poids_de(v, lieu):
 
 
 def lire_jugements(chemin):
-    """Spéc. § B1 : {(document, notation): (reponse, poids)} et la description du fichier."""
+    """Spéc. § B1 : {(document, notation): (reponse, poids)} et la description du fichier.
+    ATTRIBUTION_PREUVE.md, § Entrées (revue de l'étape 0, R4, option a) : les lignes sans champ `poids` (elles valent 1) sont
+    comptées (`sans_poids`) ; `melange_pondere` dit qu'un même fichier en a et a aussi des lignes pondérées. Ni refus, ni
+    changement des estimations."""
     h = hashlib.sha256()
-    jugements, ignores, pondere = {}, {}, False
+    jugements, ignores, pondere, sans_poids = {}, {}, False, 0
     for n, o in lire_jsonl(chemin, h):
         lieu = f"{chemin}:{n}"
         cle = (champ(o, "document", str, lieu, ""), champ(o, "notation", str, lieu, ""))
         reponse = parmi(champ(o, "reponse", str, lieu, ""), REPONSES, lieu, "reponse")
         if "poids" in o:
             pondere = True
+        else:
+            sans_poids += 1
         poids = poids_de(o.get("poids", 1), lieu)
         if cle in jugements:                                                        # spéc. § B4
             raise EntreeRefusee(f"{lieu} : jugement en double : document {cle[0]}, notation {cle[1]}")
@@ -137,8 +142,17 @@ def lire_jugements(chemin):
             if k not in CHAMPS_JUGEMENT:                                            # dits, jamais ignorés en silence
                 ignores[k] = ignores.get(k, 0) + 1
     description = {"fichier": str(chemin), "sha256": h.hexdigest(), "jugements": len(jugements),
-                   "poids_donnes": pondere, "champs_ignores": ignores}
+                   "poids_donnes": pondere, "sans_poids": sans_poids, "melange_pondere": pondere and sans_poids > 0,
+                   "champs_ignores": ignores}
     return jugements, description
+
+
+def avertissement_melange(j):
+    """ATTRIBUTION_PREUVE.md, § Entrées : la ligne écrite dans le .md et sur stderr ; None sans mélange."""
+    if j is None or not j["melange_pondere"]:
+        return None
+    return (f"Avertissement : le fichier de jugements mêle des lignes pondérées et non pondérées ; {j['sans_poids']} sur "
+            f"{j['jugements']} n'ont pas de champ poids et valent 1 dans les estimations pondérées.")
 
 
 # --- Comptes -----------------------------------------------------------------------------------------------------------
@@ -535,6 +549,9 @@ def rendre_markdown(r):
         m += ["## Jointure", "",
               f"Jugements : {j['jugements']} ; codes jugés retrouvés : {j['codes_juges_retrouves']} ; jugements sans "
               f"code : {j['jugements_sans_code']} ; codes sans jugement : {j['codes_sans_jugement']}.", ""]
+        alerte = avertissement_melange(r["entrees"]["jugements"])
+        if alerte:
+            m += [f"**{alerte}**", ""]
         ignores = r["entrees"]["jugements"]["champs_ignores"]
         if ignores:
             m += ["Champs des jugements non lus : " + ", ".join(f"{k} ({n})" for k, n in sorted(ignores.items())) + ".", ""]
@@ -602,6 +619,9 @@ def main(argv=None):
             r["echantillon_faux"].update({"fichier": str(faux), "sha256": hashlib.sha256(octets).hexdigest()})
         Path(a.json).write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         Path(a.md).write_text(rendre_markdown(r), encoding="utf-8")
+        alerte = avertissement_melange(r["entrees"]["jugements"])
+        if alerte:
+            print(alerte, file=sys.stderr)
     except EntreeRefusee as e:
         print(f"erreur : {e}", file=sys.stderr)
         return 2

@@ -93,7 +93,8 @@ par graine publique dans chaque case et chaque langue, sans texte : 160 couples 
   n'est pas une mesure neuve : la mesure neuve viendra d'un tirage frais, après les étapes 1 et 2.
 - Les jugements sont des jugements de modèle, non validés par un humain.
 - Les textes de T-c5 sont des textes du banc de développement, pas un jeu de qualification.
-- Un jugement sans poids vaut 1 ; un fichier qui mêle des jugements pondérés et non pondérés n'est pas signalé (réserve
-  R4 de la revue, à traiter dans l'outil avant la prochaine mesure pondérée).
+- Un jugement sans poids vaut 1. L'outil compte ces lignes (`sans_poids`) et signale un fichier qui mêle des jugements
+  pondérés et non pondérés (`melange_pondere`, avec un avertissement dans le `.md` et sur stderr), sans refus ni
+  changement des estimations (réserve R4 de la revue). Les chiffres de cette page ont été produits avant ce signalement.
 - Le raisonnement formel n'est pas mesuré par cet outil. Il s'éprouve par les contre-modèles et les oracles
   indépendants.
