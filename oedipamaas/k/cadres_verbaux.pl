@@ -1,6 +1,6 @@
 :- encoding(utf8).
 /*  Les cadres verbaux de WordNet 3.0 et de VerbNet 3.3, lus comme des connaissances avec leur provenance
-    (docs/CADRES_VERBAUX.md). Version « cadres_0_1 ». Besoin : docs/PRINCIPES_INTERPRETATION.md (PR 109), § 3.2, § 4.1, § 6.
+    (docs/CADRES_VERBAUX.md). Version « cadres_0_2 » (0.2 : prépositions lues en liste ou en classe, NP après un mot lexical noté apres_lex). Besoin : docs/PRINCIPES_INTERPRETATION.md (PR 109), § 3.2, § 4.1, § 6.
 
     CE MODULE NE LIT AUCUN FICHIER : il reçoit des textes et des éléments XML déjà lus, et rend des termes. Les lectures et
     l'écriture sont dans outils/k/importer_cadres_verbaux.pl.
@@ -17,7 +17,7 @@
          argument. Un mot que la grammaire ne connaît pas est une erreur : aucun cadre n'est lu à moitié.
     2. LA LIAISON D'UN CADRE DE VERBNET (liaison_du_cadre/2). La syntaxe d'un cadre (NP value=Rôle, VERB, PREP value=…, LEX,
        ADJ, ADV) devient une liste de fonctions f(Fonction, role(Role, RestrictionsSyntaxiques)) : le premier NP avant le verbe est le sujet ; les NP après le verbe, sans
-       préposition devant, sont objet puis objet2 ; un NP précédé d'une préposition est pp(Prep, Role) ; LEX garde son mot.
+       préposition devant, sont objet puis objet2 ; un NP précédé d'une préposition est pp(Spec) ; un NP après un LEX est apres_lex(Mot).
     3. LES RESTRICTIONS (restrictions/2) : <SELRESTRS> en conjonction (par défaut) ou en disjonction (logic="or"), imbriquées :
        et([...]) / ou([...]) de r(Signe, Trait) ; aucune restriction : et([]).
     4. LES CORRESPONDANCES VERS WORDNET d'un membre de VerbNet (cles_wn/2) : les clés de sens (« admire%2:37:00 »), une clé
@@ -27,7 +27,7 @@
 :- use_module(library(apply)).
 :- use_module(library(error)).
 
-version_cadres(cadres_0_1).
+version_cadres(cadres_0_2).
 
 % --- 1. le schéma d'un cadre de WordNet ---------------------------------------------------------------------------------------
 %!  schema_du_cadre(+Texte, -Sujet, -Complements)
@@ -71,27 +71,45 @@ preposition(P) :- memberchk(P, [to, on, from, with, of]).
 % --- 2. la liaison d'un cadre de VerbNet ------------------------------------------------------------------------------------
 %!  liaison_du_cadre(+ElementsSyntaxe, -Liaison)
 %   ElementsSyntaxe : les éléments de <SYNTAX>, dans l'ordre, sous la forme element(Nom, Attributs, Contenu) de library(sgml).
-%   Liaison : liste de f(Fonction, role(Role, RestrictionsSyntaxiques)), Fonction parmi sujet, objet, objet2, pp(Prep), pp(lex(Mot)),
-%   np_avant ; et verbe, prep(P), lex(Mot), adj, adv, dans l'ordre. RestrictionsSyntaxiques : et([r(+, that_comp)]) etc.
+%   Liaison : liste de f(Fonction, role(Role, RestrictionsSyntaxiques)), Fonction parmi sujet, objet, objet2, pp(Spec) (Spec :
+%   prepositions/3), apres_lex(Mot) (un NP après un mot lexical de VerbNet, qui n'est pas forcément une préposition : « be », « 's »),
+%   np_avant ; et verbe, prep(Spec), lex(Mot), adj, adv, dans l'ordre. RestrictionsSyntaxiques : et([r(+, that_comp)]) etc.
 liaison_du_cadre(Els0, Liaison) :-
     include([element(N, _, _)]>>( \+ memberchk(N, ['SYNRESTRS', 'SELRESTRS']) ), Els0, Els),   % restrictions syntaxiques : non lues
     lier(Els, avant, aucun_objet, Liaison).
 
 lier([], _, _, []).
 lier([element('VERB', _, _)|R], _, Obj, [verbe|L]) :- !, lier(R, apres, Obj, L).
-lier([element('PREP', A, _), element('NP', B, BC)|R], Pos, Obj, [f(pp(P), Role)|L]) :- !,
-    ( memberchk(value=P0, A) -> P = P0 ; P = quelconque ), role_np(B, BC, Role), lier(R, Pos, Obj, L).
-lier([element('LEX', A, _), element('NP', B, BC)|R], Pos, Obj, [f(pp(lex(P)), Role)|L]) :- Pos == apres, memberchk(value=P, A), !,
+lier([element('PREP', A, C), element('NP', B, BC)|R], Pos, Obj, [f(pp(P), Role)|L]) :- !,
+    prepositions(A, C, P), role_np(B, BC, Role), lier(R, Pos, Obj, L).
+lier([element('LEX', A, _), element('NP', B, BC)|R], Pos, Obj, [f(apres_lex(P), Role)|L]) :- Pos == apres, memberchk(value=P, A), !,
     role_np(B, BC, Role), lier(R, Pos, Obj, L).
 lier([element('NP', B, BC)|R], avant, Obj, [f(sujet, Role)|L]) :- !, role_np(B, BC, Role), lier(R, avant_verbe, Obj, L).
 lier([element('NP', B, BC)|R], avant_verbe, Obj, [f(np_avant, Role)|L]) :- !, role_np(B, BC, Role), lier(R, avant_verbe, Obj, L).
 lier([element('NP', B, BC)|R], apres, aucun_objet, [f(objet, Role)|L]) :- !, role_np(B, BC, Role), lier(R, apres, un_objet, L).
 lier([element('NP', B, BC)|R], apres, _, [f(objet2, Role)|L]) :- !, role_np(B, BC, Role), lier(R, apres, deux_objets, L).
-lier([element('PREP', A, _)|R], Pos, Obj, [prep(P)|L]) :- !, ( memberchk(value=P0, A) -> P = P0 ; P = quelconque ), lier(R, Pos, Obj, L).
+lier([element('PREP', A, C)|R], Pos, Obj, [prep(P)|L]) :- !, prepositions(A, C, P), lier(R, Pos, Obj, L).
 lier([element('LEX', A, _)|R], Pos, Obj, [lex(V)|L]) :- !, ( memberchk(value=V, A) -> true ; V = '' ), lier(R, Pos, Obj, L).
 lier([element('ADJ', _, _)|R], Pos, Obj, [adj|L]) :- !, lier(R, Pos, Obj, L).
 lier([element('ADV', _, _)|R], Pos, Obj, [adv|L]) :- !, lier(R, Pos, Obj, L).
 lier([element(N, _, _)|_], _, _, _) :- domain_error(element_de_syntaxe_verbnet, N).
+
+%!  prepositions(+Attributs, +Contenu, -Spec)
+%   La préposition d'un <PREP> : preps(Ps), la liste des prépositions permises (value="to towards", "about | of" : les mots
+%   séparés par des espaces ou « | » ; « out_of » devient 'out of' ; « ?to » devient optionnelle(to), la marque d'incertitude de
+%   VerbNet) ; classe(Restrictions) pour un <PREP> sans valeur mais avec des <SELRESTRS> (+loc, +src, +path : la classe sémantique
+%   de la préposition) ; quelconque sans valeur ni restriction.
+prepositions(A, C, Spec) :-
+    (   memberchk(value=V, A), V \== ''
+    ->  split_string(V, " |", " |", Ss0), exclude(==(""), Ss0, Ss), Ss \== [],
+        maplist(une_preposition, Ss, Ps), Spec = preps(Ps)
+    ;   memberchk(element('SELRESTRS', SA, SC), C)
+    ->  restrictions(element('SELRESTRS', SA, SC), Rs), Spec = classe(Rs)
+    ;   Spec = quelconque
+    ).
+une_preposition(S, P) :-
+    (   sub_string(S, 0, 1, _, "?") -> sub_string(S, 1, _, 0, S1), P = optionnelle(P1) ; S1 = S, P = P1 ),
+    split_string(S1, "_", "", Ms), atomic_list_concat(Ms, ' ', P1).
 
 role_np(A, C, role(Role, Syn)) :-
     ( memberchk(value=R0, A) -> Role = R0 ; Role = sans_role ),

@@ -9,16 +9,17 @@
     nominal de WordNet (data.noun) et les libellés d'Iconclass (couche outils/k/temoins_iconclass.pl), et il écrit, dans --sortie :
       jugements_accord.pl    des jugements `attestee` (schéma `jugements`), un par relation de lexicalisation de K dont l'assertion a deux
                              témoins indépendants ; source ressource(T1+T2), méthode accord_independant_0_1 ; à donner à une configuration À PART
-                             (configs/iconclass_04_accord.pl) : rien n'entre dans le K de production (consigne du 17/12) ;
+                             (une configuration qui les nomme, à écrire au versement) : rien n'entre dans le K de production (consigne du 17/12) ;
       provenance_lexicale.pl la provenance de chaque assertion lexicale française nominale témoignée : assertion/6 (accord.pl) et divergence/3 ;
       rapport.txt, MANIFESTE.pl : comptes, empreintes des entrées, du code et des sorties, version, date.
-    Deux exécutions sur les mêmes entrées et la même date donnent les mêmes octets.
+    Deux exécutions sur les mêmes entrées et la même date donnent les mêmes octets. Gardes (garde_sortie.pl) : une option inconnue
+    est une erreur ; --sortie ne peut être ni le K lu, ni un dossier qui contient un k.pl, ni un dossier du dépôt.
 
     Options (défauts) :
       --k         /home/user/donnees/k/iconclass_04_aat202612     (k.pl d'un K nommé en mode complet)
       --wordnet   /home/user/donnees/WordNet-3.0/dict
       --iconclass /home/user/donnees/iconclass-data/txt
-      --lignees   oedipamaas/k/configs/lignees_0_1.pl
+      --lignees   oedipamaas/k/configs/lignees_0_2.pl
       --date      le jour
 
     PÉRIMÈTRE de la version 0.1 : le français, les noms (entrées WOLF de catégorie n, entrées DBnary `noun`, termes de l'AAT, libellés
@@ -36,6 +37,7 @@
 :- use_module('../../oedipamaas/k/lire_k', [lire_termes/3, lire_termes_texte/4]).
 :- use_module('../../oedipamaas/k/importer_wordnet', [lemmes_de_synsets/3]).
 :- use_module(temoins_iconclass).
+:- use_module(garde_sortie).
 
 :- if(\+ current_prolog_flag(attester_accord_bibliotheque, true)).
 :- initialization(main, main).
@@ -45,21 +47,23 @@
 
 main :-
     current_prolog_flag(argv, Argv),
-    (   options(Argv, Opts) -> true
+    (   catch(options(Argv, Opts), E0, ( print_message(error, E0), halt(2) )) -> true
     ;   format(user_error, 'usage : swipl outils/k/attester_accord.pl --sortie DOSSIER [--k D] [--wordnet D] [--iconclass D] [--lignees F] [--date J]~n', []),
         halt(2)
     ),
     (   catch_with_backtrace(attester(Opts), E, ( print_message(error, E), fail )) -> halt(0) ; halt(1) ).
 
 options(Argv, o(Sortie, K, Wn, Ic, Lig, Date)) :-
+    options_connues(Argv, ['--sortie', '--k', '--wordnet', '--iconclass', '--lignees', '--date']),
     opt(Argv, '--sortie', S0), absolute_file_name(S0, Sortie),
     racine_du_depot(R),
     opt_ou(Argv, '--k', '/home/user/donnees/k/iconclass_04_aat202612', K),
     opt_ou(Argv, '--wordnet', '/home/user/donnees/WordNet-3.0/dict', Wn),
     opt_ou(Argv, '--iconclass', '/home/user/donnees/iconclass-data/txt', Ic),
-    directory_file_path(R, 'oedipamaas/k/configs/lignees_0_1.pl', LigDef),
+    directory_file_path(R, 'oedipamaas/k/configs/lignees_0_2.pl', LigDef),
     opt_ou(Argv, '--lignees', LigDef, Lig),
-    (   opt(Argv, '--date', Date) -> true ; get_time(T), format_time(atom(Date), '%F', T) ).
+    (   opt(Argv, '--date', Date) -> true ; get_time(T), format_time(atom(Date), '%F', T) ),
+    garde_sortie(Sortie, [K], R).
 opt(Argv, Nom, V) :- append(_, [Nom, V|_], Argv), !.
 opt_ou(Argv, Nom, D, V) :- ( opt(Argv, Nom, V0) -> V = V0 ; V = D ).
 
@@ -93,7 +97,7 @@ attester(o(Sortie, DK, DWn, DIc, FLig, Date)) :-
     phase(temoins),
     assertions(Temoins, Lignees, Assertions),
     phase(assertions),
-    jugements(Assertions, Date, Jugements),
+    jugements(Assertions, VLig, Date, Jugements),
     phase(jugements),
     ecrire_sorties(Sortie, Assertions, Divergences, Jugements, Originales,
                    entrees(FK, FData, FicIc, FLig, VLig), Date).
@@ -163,22 +167,22 @@ resultat(divergence(Cs), _, K, Lig, Src, d(divergence(Lig, K-Src, Cs))).
 % --- les jugements ---------------------------------------------------------------------------------------------------------------------
 % Un jugement `attestee` par relation de lexicalisation de K qui porte une assertion validée indépendamment : les liens de WOLF et
 % les alignements de DBnary de même clé et même concept. Une assertion validée sans relation dans K n'ajoute rien à K (rapportée).
-jugements(Assertions, Date, Jugements) :-
+jugements(Assertions, VLig, Date, Jugements) :-
     findall(J, ( member(assertion(fr, K, C, validee_independamment, T1-T2, Ts), Assertions),
                  relation_de_k(K, C, Sel),
-                 jugement_accord(Sel, T1, T2, Ts, Date, J) ),
+                 jugement_accord(Sel, T1, T2, Ts, VLig, Date, J) ),
             J0),
     sort(J0, Jugements).
 
 relation_de_k(K, C, lexicalisation(wolf, Id, C)) :- wolf_(K, C, Id).
 relation_de_k(K, C, lexicalisation(dbnary_fr, E, C)) :- dbe_(_, E, K), dba_(E, C).
 
-jugement_accord(Sel, T1, T2, Ts, Date, jugement(Etiq, Sel, attestee, ressource(Src), accord_independant_0_1, iconographie_fr,
+jugement_accord(Sel, T1, T2, Ts, VLig, Date, jugement(Etiq, Sel, attestee, ressource(Src), accord_independant_0_1, iconographie_fr,
                                                   accord_0_1, Date, Just, [])) :-
     format(atom(Src), '~w+~w', [T1, T2]),
     findall(P, ( member(temoin(_, _, _, L, _, P0), Ts), memberchk(L, [T1, T2]), format(atom(P), '~w : ~q', [L, P0]) ), Ps),
     atomic_list_concat(Ps, ' ; ', Pj),
-    format(atom(Just), 'accord de deux temoins de lignees disjointes (lignees_0_1) : ~w', [Pj]),
+    format(atom(Just), 'accord de deux temoins de lignees disjointes (~w) : ~w', [VLig, Pj]),
     format(atom(T), '~q', [Sel]), crypto_data_hash(T, H, [algorithm(sha256), encoding(utf8)]), sub_atom(H, 0, 20, _, H20),
     atom_concat(acc_, H20, Etiq).
 

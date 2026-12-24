@@ -1,8 +1,8 @@
 # L'attestation des connaissances lexicales par l'accord de deux témoins indépendants
 
-Version 0.1 (règle `accord_0_1`, lignées `lignees_0_1`), 24/12/2026. Étape 3 du chemin vers la V1 (audit du 23/12).
+Version 0.1 (règle `accord_0_1`, lignées `lignees_0_2`), 24/12/2026. Étape 3 du chemin vers la V1 (audit du 23/12).
 Code : `oedipamaas/k/accord.pl` (la règle, sans aucune ressource nommée), `outils/k/attester_accord.pl` (la commande),
-`outils/k/temoins_iconclass.pl` (la couche Iconclass), `oedipamaas/k/configs/lignees_0_1.pl` (les lignées déclarées).
+`outils/k/temoins_iconclass.pl` (la couche Iconclass), `oedipamaas/k/configs/lignees_0_2.pl` (les lignées déclarées ; `lignees_0_1.pl` est gardé pour rejouer la mesure).
 Tests : `tests/plunit/test_accord_spec.pl`. Mesure : `docs/mesures/ATTESTATION_ACCORD_2412.md`.
 
 ## 0. En bref
@@ -14,12 +14,16 @@ Tests : `tests/plunit/test_accord_spec.pl`. Mesure : `docs/mesures/ATTESTATION_A
 - **La règle** : une assertion lexicale est attestée quand elle a deux témoins dont les lignées sont disjointes. Un témoin
   ne compte que si le concept y est **déterminé** sans choix. Un mot anglais polysémique seul ne détermine rien. Une source
   qui détermine plusieurs concepts est une **divergence**, rapportée et jamais tranchée.
-- **Ce que cela donne sur le K du 19/12** (noms français) : sur 40 605 assertions témoignées, 962 sont validées
-  indépendamment. 5 379 n'ont que des témoins dépendants (WOLF et le Wiktionnaire), 34 264 n'ont qu'un témoin, et 654 sources
-  divergent. Cela fait 1 764 jugements `attestee`, écrits **à part**. Rien n'entre dans le K de production.
-- **Mesure d'arrêt** : 200 liens validés tirés au hasard ont été jugés à l'aveugle **par modèle**, mêlés à 200 liens
-  témoins. Résultat : **1 faux sur 200** (seuil de l'audit : au plus 4), et 12 douteux. Si l'on compte les douteux comme
-  faux, on arrive à 13 sur 200. Les liens à témoins dépendants ont 7 faux et 15 douteux sur 100 ; ceux de WOLF seul,
+- **Ce que cela donne sur le K du 19/12** (noms français, lignées `lignees_0_2`) : sur 40 604 assertions témoignées, 510
+  sont validées indépendamment. 5 831 n'ont que des témoins dépendants, 34 263 n'ont qu'un témoin, et 654 sources divergent.
+  Cela fait 889 jugements `attestee`, écrits **à part**. Rien n'entre dans le K de production.
+- **Iconclass est déclaré dépendant de WOLF et du Wiktionnaire, par précaution.** Son traducteur français n'est pas
+  documenté ; la règle compte une dépendance seulement possible (§ 2.3). Avec les lignées `lignees_0_1`, qui déclaraient
+  Iconclass seul, on avait 962 validées et 1 764 jugements : 452 accords reposaient sur cette indépendance présumée.
+- **Mesure d'arrêt** : 200 liens validés sous `lignees_0_1` ont été tirés au hasard et jugés à l'aveugle **par modèle**,
+  mêlés à 200 liens témoins. Résultat : **1 faux sur 200** (seuil de l'audit : au plus 4), et 12 douteux. Sous
+  `lignees_0_2`, 108 de ces 200 restent validés : **0 faux**, 8 douteux (borne supérieure à 95 % : 2,7 %). Le seul faux
+  était un accord Iconclass + WOLF. Les liens à témoins dépendants ont 7 faux et 15 douteux sur 100 ; ceux de WOLF seul,
   32 faux sur 100.
 - **L'accord est une condition d'attestation, pas une garantie de vérité** (§ 5).
 
@@ -68,7 +72,7 @@ entre une correspondance **automatique** et une correspondance **dérivée**.
 ### 2.3 L'indépendance
 
 Chaque témoin déclare sa **lignée** : l'ensemble des sources dont ses assertions peuvent dériver, directement ou
-indirectement (`lignees_0_1.pl`, avec la justification de chaque déclaration). **Deux témoins sont indépendants quand leurs
+indirectement (`lignees_0_2.pl`, avec la justification de chaque déclaration). **Deux témoins sont indépendants quand leurs
 lignées sont disjointes.** Une source commune suffit à les rendre dépendants, même partielle ou seulement possible. Leur
 accord peut alors venir d'une seule assertion recopiée, ou d'une même méthode appliquée à la même source. On ne présume
 jamais l'indépendance : un témoin sans lignée déclarée n'est indépendant de rien.
@@ -98,9 +102,16 @@ Wiktionnaire plus large que deux synsets). La règle ne tranche pas, elle rappor
 | Assertion dérivée | `temoin(…, derivee, preuve(Source, mono(W) \| convergence(A, B)))` |
 | Correspondance automatique | `temoin(…, automatique, wolf(Id))` ; l'alignement DBnary par pivot polysémique ne fait aucun témoin et reste une relation `proposee` de K |
 | Correspondance validée indépendamment | `assertion(…, validee_independamment, T1-T2, Temoins)` et un `jugement(…, attestee, ressource('T1+T2'), accord_independant_0_1, …)` par relation de K |
-| Contradiction entre ressources | `divergence(Lignee, Source, Concepts)` |
+| Contradiction au sein d'une source | `divergence(Lignee, Source, Concepts)` : une même assertion originale qui détermine plusieurs concepts |
+| Contradiction entre ressources | **non représentée en 0.1** (ci-dessous) |
 
 Tout est dans `provenance_lexicale.pl` (sortie de la commande, hors dépôt).
+
+**Les contradictions entre ressources ne sont pas représentées dans la version 0.1, et leur définition reste ouverte.**
+Quand l'AAT détermine c1 pour un mot et le Wiktionnaire c2 pour le même mot, la 0.1 écrit deux assertions `temoin_unique`
+et ne note rien de plus. Ce n'est pas forcément une contradiction : un mot a plusieurs sens, et deux ressources peuvent en
+décrire chacune un. Pour parler de contradiction, il faudrait savoir que les deux ressources visent le même sens du mot
+français, ce qu'aucune ne dit. La définition demande donc une décision de méthode, qui n'est pas prise ici.
 
 ## 3. Les témoins de la version 0.1
 
@@ -109,7 +120,7 @@ Tout est dans `provenance_lexicale.pl` (sortie de la commande, hors dépôt).
 | `wolf` | wolf, corpus parallèles, wordnets BalkaNet, Wikipédia, EUROVOC, lexiques bilingues, **Wiktionnaire**, Lefff | automatique | les entrées WOLF nominales de K |
 | `wiktionnaire` | Wiktionnaire | dérivée | les traductions fr → en de DBnary, groupées par sens source ; une traduction sans sens lié est sa propre source |
 | `aat` | AAT du Getty | dérivée | les termes français et anglais d'un même concept de l'AAT |
-| `iconclass` | Iconclass | dérivée | les libellés français et anglais d'une même notation, quand chacun est un seul terme |
+| `iconclass` | Iconclass ; **WOLF et Wiktionnaire, par précaution** | dérivée | les libellés français et anglais d'une même notation, quand chacun est un seul terme |
 
 **Pourquoi WOLF et le Wiktionnaire sont dépendants.** WOLF a été construit par alignement de corpus parallèles et par
 lexiques bilingues. Il a ensuite été étendu par des paires de traduction et par le graphe des traductions du Wiktionnaire
@@ -125,9 +136,10 @@ Wiktionnaire ni à WOLF n'est connue.
 **Iconclass (couche séparée).** Ce qui est propre à Iconclass est dans `outils/k/temoins_iconclass.pl` : les fichiers,
 le séparateur de contexte « ~ » et les notations à clé entre parenthèses. Le principe appliqué est général : deux textes
 rédigés comme traductions l'un de l'autre, réduits chacun à un seul terme, donnent une équivalence de traduction. Un
-libellé n'est un seul terme que s'il n'a ni coordination, ni énumération, ni incise. **Limite** : le traducteur français
-d'Iconclass n'est pas documenté. Une dépendance à WOLF ou au Wiktionnaire n'est pas établie, mais elle n'est pas exclue
-non plus.
+libellé n'est un seul terme que s'il n'a ni coordination (« et », « ou », « & », « / »), ni énumération, ni incise, ni
+suffixe de rubrique (« X - HH - Y »). **Lignée** : le traducteur français d'Iconclass n'est pas documenté. Une dépendance à
+WOLF ou au Wiktionnaire n'est pas établie, mais elle n'est pas exclue. Par la règle (§ 2.3), elle compte : Iconclass ne
+s'accorde donc indépendamment qu'avec l'AAT (94 assertions).
 
 ## 4. Ce qui entre dans K, et ce qui n'y entre pas
 
@@ -136,7 +148,7 @@ non plus.
   `iconographie_fr`. Le statut effectif (`qualifier.pl`) les traite comme tout jugement : une relation jugée devient
   `attestee`. Un jugement `rejetee` ultérieur la rendrait contestée.
 - On attribue un jugement par relation de lexicalisation de K qui porte l'assertion : le lien WOLF et l'alignement DBnary
-  de même clé et de même concept. Les 1 764 sélecteurs se résolvent tous sur une relation du K du 19/12 (contrôle du 24/12).
+  de même clé et de même concept. Les 1 764 sélecteurs de la première exécution (`lignees_0_1`) se résolvent tous sur une relation du K du 19/12 (contrôle du 24/12) ; les 889 de `lignees_0_2` en sont un sous-ensemble.
   Une assertion validée sans relation dans K (25 cas) n'ajoute rien à K : on ne crée aucune connaissance.
 - **À part** : ces jugements sont destinés à une configuration distincte du K de production
   (`config(jugements, '/home/user/donnees/k/accord_2412/jugements_accord.pl')` dans une copie de la configuration du K
@@ -169,15 +181,19 @@ Une connaissance attestée par accord se présente donc toujours comme « attest
   une catégorie discordante (« uriner », verbe, pour *urination* : le libellé d'Iconclass et WOLF le donnent tous deux).
   La concordance de catégorie entre le terme français et le concept est un principe général candidat pour la 0.2. Comme il
   a été vu sur cet échantillon, il se requalifiera sur un autre.
-- **Rappel** : 962 assertions validées, contre 40 605 témoignées. L'attestation est rare, parce que les témoins
-  indépendants du Wiktionnaire et de WOLF (l'AAT, Iconclass) sont petits. Pour l'étendre, il faut d'autres sources
+- **Rappel** : 510 assertions validées, contre 40 604 témoignées. L'attestation est rare, parce que le seul témoin
+  indépendant à la fois du Wiktionnaire et de WOLF est l'AAT, qui est petit (Iconclass leur est lié par précaution). Pour l'étendre, il faut d'autres sources
   rédigées dont la lignée est connue, plutôt qu'un assouplissement de la règle.
 - **Les jugements sont des jugements de modèle**, à l'aveugle, non validés humainement.
 
 ## 7. Reproduction
 
-    swipl --stack-limit=8g outils/k/attester_accord.pl --sortie /home/user/donnees/k/accord_2412 --date 2026-12-24 \
+    swipl --stack-limit=8g outils/k/attester_accord.pl --sortie /home/user/donnees/k/accord_2412_v02 --date 2026-12-24 \
           --k /home/user/donnees/k/iconclass_04_aat202612
+    # la mesure du 24/12 : --lignees oedipamaas/k/configs/lignees_0_1.pl --sortie /home/user/donnees/k/accord_2412
+
+Gardes : une option inconnue est une erreur ; `--sortie` ne peut être ni le K lu, ni un dossier qui contient un `k.pl`, ni
+un dossier du dépôt.
 
 Entrées : le K `k_iconclass_0_4_aat202612` du 19/12 (`k.pl`, SHA-256 `a36ed2f6…7d50b5f`, copie
 `/mnt/project-files/donnees_1912/k/iconclass_04_aat202612/`), WordNet 3.0 (`data.noun`), Iconclass (commit `0595358b`).

@@ -57,12 +57,14 @@ ligne(L, S) :-
     ).
 
 %!  terme_unique(+Libelle, -Cle)
-%   La tête du libellé (avant « ~ »), si elle est un seul terme ; sa clé de recherche (cles.pl).
+%   La tête du libellé (avant « ~ »), si elle est un seul terme ; sa clé de recherche (cles.pl). Toute marque de liste ou de
+%   coordination écarte le libellé : un terme douteux n'est pas un témoin.
 terme_unique(Libelle, Cle) :-
     (   sub_atom(Libelle, B, _, _, ' ~') -> sub_atom(Libelle, 0, B, _, Tete0) ; Tete0 = Libelle ),
     normalize_space(atom(Tete), Tete0),
     Tete \== '',
-    \+ ( member(Marque, [',', ';', ':', '(', ')', '[', ']', '...', '…', '~']), sub_atom(Tete, _, _, _, Marque) ),
+    % ponctuation de liste, coordination (&, /, et/ou) et suffixe de rubrique (« X - HH - Y », tiret espacé) : jamais un terme unique
+    \+ ( member(Marque, [',', ';', ':', '(', ')', '[', ']', '...', '…', '~', '&', '/', ' - ', ' – ', ' — ']), sub_atom(Tete, _, _, _, Marque) ),
     atomic_list_concat(Mots, ' ', Tete),
     \+ ( member(M, Mots), member(M, [et, ou, and, or, 'Et', 'Ou', 'And', 'Or']) ),
     cle_recherche(Tete, Cle).

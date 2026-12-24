@@ -36,7 +36,7 @@ test(ditransitif_et_pp) :-
     liaison_du_cadre([element('NP', [value='Agent'], []), element('VERB', [], []), element('NP', [value='Recipient'], []),
                       element('NP', [value='Theme'], []), element('PREP', [value=for], []), element('NP', [value='Beneficiary'], [])], L),
     L == [f(sujet, role('Agent', et([]))), verbe, f(objet, role('Recipient', et([]))), f(objet2, role('Theme', et([]))),
-          f(pp(for), role('Beneficiary', et([])))].
+          f(pp(preps([for])), role('Beneficiary', et([])))].
 % intransitif à thème : la donnée des inaccusatifs (PRINCIPES_INTERPRETATION § 4.1)
 test(intransitif_theme) :-
     liaison_du_cadre([element('NP', [value='Theme'], []), element('VERB', [], [])], L), L == [f(sujet, role('Theme', et([]))), verbe].
@@ -46,6 +46,23 @@ test(np_proposition) :-
                       element('NP', [value='Stimulus'], [element('SYNRESTRS', [], [element('SYNRESTR', ['Value'=(+), type=that_comp], [])])])], L),
     L = [_, verbe, f(objet, role('Stimulus', et([r(+, that_comp)])))].
 
+test(prep_liste) :-
+    liaison_du_cadre([element('NP', [value='Agent'], []), element('VERB', [], []), element('PREP', [value='about | of'], []),
+                      element('NP', [value='Topic'], [])], L),
+    L == [f(sujet, role('Agent', et([]))), verbe, f(pp(preps([about, of])), role('Topic', et([])))].
+test(prep_espaces_optionnelle_composee) :-
+    liaison_du_cadre([element('PREP', [value='?to towards out_of'], []), element('NP', [value='Goal'], [])], L),
+    L == [f(pp(preps([optionnelle(to), towards, 'out of'])), role('Goal', et([])))].
+test(prep_classe) :-
+    liaison_du_cadre([element('PREP', [], [element('SELRESTRS', [], [element('SELRESTR', ['Value'='+', type=loc], [])])]),
+                      element('NP', [value='Location'], [])], L),
+    L == [f(pp(classe(et([r(+, loc)]))), role('Location', et([])))].
+test(prep_quelconque) :-
+    liaison_du_cadre([element('PREP', [], []), element('NP', [value='Location'], [])], L), L == [f(pp(quelconque), role('Location', et([])))].
+test(apres_lex) :-
+    liaison_du_cadre([element('NP', [value='Theme'], []), element('VERB', [], []), element('LEX', [value=be], []),
+                      element('NP', [value='Attribute'], [])], L),
+    L == [f(sujet, role('Theme', et([]))), verbe, f(apres_lex(be), role('Attribute', et([])))].
 :- end_tests(liaison_verbnet).
 
 :- begin_tests(restrictions_et_cles).

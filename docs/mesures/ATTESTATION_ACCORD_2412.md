@@ -30,11 +30,24 @@ Aucun n'est une validation humaine. Le jeu de qualification n'a pas été ouvert
   inférieure de confiance de la justesse vaut 97,7 %.
 - **Si l'on compte les douteux comme faux, elle ne l'est pas** : 13 sur 200, soit une justesse estimée de 93,5 % et une
   borne inférieure de 89,9 %. Le niveau B (≤ 9/200) n'est pas atteint non plus. La lecture des douteux est au § suivant.
-- **L'indépendance compte.** Les accords dépendants ont 7 fois plus de faux (7 % contre 0,5 %) et 2,5 fois plus de
+- **L'indépendance compte.** Les accords dépendants ont 14 fois plus de faux (7 % contre 0,5 %) et 2,5 fois plus de
   douteux. La règle exclut les 5 379 accords de WOLF et du Wiktionnaire : c'était un choix de principe, la mesure le
   confirme.
 - **Contrôle de l'annotateur.** WOLF seul donne 32 % de faux, et la mesure du 28/11 en trouvait 34,6 % sur un autre
   corpus avec un autre annotateur. L'annotateur n'est donc pas complaisant.
+
+## Relecture sous les lignées 0.2 (même échantillon, sans nouvelle annotation)
+
+La revue de la PR 111 a relevé que la lignée d'Iconclass (`[iconclass]` seul) contredisait la règle : la dépendance à WOLF
+ou au Wiktionnaire n'y était « pas exclue », et la règle compte une dépendance seulement possible. Les lignées
+`lignees_0_2` déclarent donc Iconclass dépendant de WOLF et du Wiktionnaire, par précaution. Rejouée sur le même K :
+510 assertions validées (au lieu de 962) et 889 jugements (au lieu de 1 764).
+
+Sur les 200 liens validés de l'échantillon, **108 restent validés** sous `lignees_0_2` : **O 100, ~ 8, X 0** (borne
+supérieure de X à 95 % : 2,7 %). Les 92 autres reposaient sur un accord d'Iconclass avec WOLF ou avec le Wiktionnaire ;
+le seul faux (« virginité », iconclass + wolf) en fait partie. Ces 108 liens ne sont pas un tirage uniforme parmi les
+510 : ils sont la part de l'échantillon tiré parmi 937 qui survit à la nouvelle règle. Ils montrent que la règle plus
+stricte ne fait pas apparaître de faux ; ils ne remplacent pas une mesure sur les 510.
 
 ## Les 13 liens validés non cotés O (après désaveuglement)
 
@@ -74,3 +87,11 @@ l'étape 4 (le sens dans le texte), pas celui de l'attestation. Trois ou quatre 
 `mesure/lots/lot_{1..4}.json` (ce que l'annotateur a vu), `mesure/jugements_lot_{1..4}.tsv`,
 `mesure/cle_desaveuglement.json` (la clé : à ne donner à aucun annotateur de ces lots). Archive :
 `/mnt/project-files/attestation_2412/`.
+
+## Ce qui n'a pas été conservé
+
+Le script du tirage (graine 20261224) et le texte exact de la consigne donnée aux annotateurs ont été exécutés et écrits
+dans la session, sans être enregistrés. Sont conservés (archive privée `/mnt/project-files/attestation_2412/`) : les
+quatre lots tels que les annotateurs les ont vus, leurs jugements, et la clé de désaveuglement. Le § Protocole décrit le
+tirage et la consigne ; on ne peut pas en revérifier le code. Une prochaine mesure enregistrera les deux avant le tirage.
+
