@@ -1,0 +1,11 @@
+%   Monde d'essai : un WOLF minimal (synsets du WordNet d'essai).
+:- module(ressources, [wolf/2]).
+:- encoding(utf8).
+wolf(100000101, serpent).
+wolf(100000402, serpent).
+wolf(100000102, 'vipère').
+wolf(100000103, aspic).
+wolf(100000104, oiseau).
+wolf(100000301, pissenlit).
+wolf(100000502, 'tête').
+wolf(200000001, transformer).
