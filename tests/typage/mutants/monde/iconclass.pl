@@ -9,6 +9,7 @@
 %   2U (un mot retenu qui n'est ni la forme ni le lemme), 2V (un composé non contigu) : la contre-vérification ; 2W : la casse.
 %   2X, 2Y, 2Z, 2ZB (§ 4.8) : un retrait qui ne tient pas dans toutes les lectures (casse, mot retenu, découpage).
 %   2ZA, 2ZC (variante sans entrée), 2ZD (composé verbal), 2ZE (forme de base d'un pluriel à trait d'union).
+%   2Q7 (exception écrite avec un autre séparateur que le mot), 2Q9 (singulier français à casse exacte).
 :- module(iconclass, [libelle/3, enfant/3]).
 :- encoding(utf8).
 libelle('2', en, nature).
@@ -87,6 +88,10 @@ libelle('2Q1', en, 'tiara and browses').
 libelle('2Q1', fr, 'front').
 libelle('2Q3', en, 'tiara').
 libelle('2Q3', fr, 'front et bandelettes').
+libelle('2Q7', en, 'tiara and men-of-war').
+libelle('2Q7', fr, 'front').
+libelle('2Q9', en, 'tiara and ribbon').
+libelle('2Q9', fr, 'front et Galons').
 enfant('2', '2A', 0).
 enfant('2A', '2A(...)', 0).
 enfant('2A(...)', '2A(VIPER)', 0).
@@ -126,3 +131,5 @@ enfant('2', '2ZD', 27).
 enfant('2', '2ZE', 28).
 enfant('2', '2Q1', 41).
 enfant('2', '2Q3', 42).
+enfant('2', '2Q7', 43).
+enfant('2', '2Q9', 45).

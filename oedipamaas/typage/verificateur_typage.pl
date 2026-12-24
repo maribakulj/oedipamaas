@@ -24,8 +24,9 @@
     vérificateur énumère les lectures depuis l'analyse du libellé, sans lire aucun choix dans la ressource :
       - mot d'un jeton : forme et lemme, tels qu'écrits et en minuscules, le mot retenu (point/6), en anglais les formes
         de base de WordNet (précisions après la revue finale : UNION de toutes les règles de détachement et de toutes les
-        listes *.exc, adverbes compris, réécrites ci-dessous), et en français le singulier régulier (un « s » ou un « x »
-        final retiré) ;
+        listes *.exc, adverbes compris, réécrites ci-dessous ; les listes se lisent au séparateur près : trait de
+        soulignement, trait d'union, espace), et en français le singulier régulier (un « s » ou un « x » final retiré), dans
+        chaque lecture de casse ;
       - inventaire : à casse exacte ou sans casse ;
       - variante sans entrée : une variante (mot × casse) sans aucun sens dans K n'est pas une lecture ; elle ne compte
         pas dès qu'une autre variante du même jeton (ou du même point) a un sens ; si aucune n'en a, une seule lecture,
@@ -194,7 +195,9 @@ dossier_de_morphologie(Options, D) :-
     must_be(atom, D0),
     ( exists_directory(D0) -> D = D0 ; existence_error(directory, D0) ).
 
-% les listes d'exceptions de WordNet : « forme base1 base2... », un mot composé s'écrit avec des traits de soulignement
+% les listes d'exceptions de WordNet : « forme base1 base2... », un mot composé s'écrit avec des traits de soulignement ou
+% des traits d'union. La forme est rangée sous sa clé de séparateur (cle_de_separateur/2) : l'exception se cherche « au
+% séparateur près », comme K lit un mot (« men-of-war » trouve l'entrée « men_of_war », et inversement)
 lire_exceptions(Dossier) :-
     retractall(exc_wn(_, _, _)),
     maplist(lire_exc(Dossier), [n-'noun.exc', v-'verb.exc', a-'adj.exc', r-'adv.exc']).
@@ -208,8 +211,13 @@ lire_exc(Dossier, Cat-Nom) :-
 ranger_exc(F, Cat, Ligne) :-
     split_string(Ligne, " ", "", Champs0), exclude(==(""), Champs0, Champs),
     (   Champs = [Forme0, B1|Bs] -> true ; domain_error(ligne_d_exception(F), Ligne) ),
-    atom_string(Forme, Forme0),
-    forall(member(B0, [B1|Bs]), ( atom_string(B, B0), assertz(exc_wn(Cat, Forme, B)) )).
+    atom_string(Forme, Forme0), cle_de_separateur(Forme, Cle),
+    forall(member(B0, [B1|Bs]), ( atom_string(B, B0), assertz(exc_wn(Cat, Cle, B)) )).
+
+% le trait de soulignement, le trait d'union et l'espace sont le même séparateur
+cle_de_separateur(A, K) :-
+    atomic_list_concat(P1, '-', A), atomic_list_concat(P1, '_', A1),
+    atomic_list_concat(P2, ' ', A1), atomic_list_concat(P2, '_', K).
 
 % les analyses des parenthèses (§ 6.2), lues par read_term, jamais consultées
 lire_parentheses(Base) :-
@@ -694,21 +702,27 @@ cle_de_mot(A, N) :- downcase_atom(A, D), atomic_list_concat(P, '-', D), atomic_l
 % les formes de base anglaises (§ 4.8, précisions après la revue finale) : l'UNION de toutes les règles de détachement de
 % WordNet et de toutes ses listes d'exceptions (*.exc, adverbes compris). Plus large que morphy(7WN) : ni la première
 % règle seulement, ni l'exception qui exclut les règles, ni les noms en « ss » ou d'au plus deux lettres écartés. Une base
-% obtenue par une règle est un mot de WordNet de la catégorie de la règle ; « -ful » est aussi remis après le détachement.
+% obtenue par une règle est un mot de WordNet de la catégorie de la règle. Un nom en « ful » prend aussi toutes les bases
+% (exceptions, règles, « ful ») de ce qui précède « ful », « ful » remis (morphy(7WN)) : « shelvesful » → « shelfful ».
 bases_anglaises(Forme, Bases) :-
     findall(B, ( member(C, [n, v, a, r]), forme_de_base(C, Forme, B) ), B0), sort(B0, Bases).
 forme_de_base(C, Forme, B) :-
-    downcase_atom(Forme, F), atomic_list_concat(P, ' ', F), atomic_list_concat(P, '_', Fu),
-    (   exc_wn(C, Fu, Bu), atomic_list_concat(Q, '_', Bu), atomic_list_concat(Q, ' ', B)
-    ;   detachement(C, F, B)
+    downcase_atom(Forme, F),
+    (   base_par_exception(C, F, B)
+    ;   base_par_regle(C, F, B), sens_k(en, C, B, [_|_])
+    ;   C == n, base_en_ful(F, B)
     ).
-detachement(C, F, B) :-
-    (   Mot = F, Fin = ''
-    ;   C == n, atom_concat(Mot, ful, F), Mot \== '', Fin = ful
-    ),
-    regle_de_detachement(C, Suffixe, Ajout), atom_concat(Racine, Suffixe, Mot), Racine \== '',
-    atom_concat(Racine, Ajout, B0), sens_k(en, C, B0, [_|_]),
-    atom_concat(B0, Fin, B).
+base_par_exception(C, F, B) :-
+    cle_de_separateur(F, K), exc_wn(C, K, Bu), atomic_list_concat(Q, '_', Bu), atomic_list_concat(Q, ' ', B).
+base_par_regle(C, F, B) :-
+    regle_de_detachement(C, Suffixe, Ajout), atom_concat(Racine, Suffixe, F), Racine \== '',
+    atom_concat(Racine, Ajout, B).
+% la base du tronc n'a pas à être un mot de WordNet si le nom en « ful » en est un (« menful » → « manful »)
+base_en_ful(F, B) :-
+    atom_concat(Tronc, ful, F), Tronc \== '',
+    (   base_par_exception(n, Tronc, B0) ; base_par_regle(n, Tronc, B0) ; base_en_ful(Tronc, B0) ),
+    atom_concat(B0, ful, B),
+    once(( sens_k(en, n, B0, [_|_]) ; sens_k(en, n, B, [_|_]) )).
 regle_de_detachement(n, s, '').
 regle_de_detachement(n, ses, s).
 regle_de_detachement(n, xes, x).
@@ -1056,14 +1070,15 @@ sens_exact(fr, C, W, S) :- prefixe_cat(C, Pre), lemme_ex(W, fr, Pre, S).
 
 % les variantes d'un jeton (§ 6.2) : la forme et le lemme, tels qu'écrits et en minuscules ; en anglais, les formes de base
 % de WordNet de la forme, de toutes les catégories (la forme « dove » a la base verbale « dive », lue dans la catégorie du
-% point) ; en français, le singulier régulier de la forme et du lemme (§ 4.8, précisions). Celles qui n'ont aucun sens sont
-% écartées ensuite (sans_entree/3)
+% point) ; en français, le singulier régulier de la forme et du lemme, tels qu'écrits et en minuscules (§ 4.8, précisions :
+% « Bandelettes » donne aussi « Bandelette », lu à casse exacte). Celles qui n'ont aucun sens sont écartées ensuite
+% (sans_entree/3)
 mots_du_jeton(L, t(F, Lm, _, _, _, _), Ms) :-
     downcase_atom(F, Fb), downcase_atom(Lm, Lb),
     findall(M, ( member(M, [F, Fb, Lm, Lb]) ; autre_variante(L, F, Lm, M) ), Ms0), sort(Ms0, Ms).
 autre_variante(en, F, _, M) :- bases_anglaises(F, Bs), member(M, Bs).
 autre_variante(fr, F, Lm, M) :-
-    member(W, [F, Lm]), downcase_atom(W, D), member(Fin, [s, x]), atom_concat(M, Fin, D), M \== ''.
+    member(W, [F, Lm]), ( D = W ; downcase_atom(W, D) ), member(Fin, [s, x]), atom_concat(M, Fin, D), M \== ''.
 % celles d'une suite de jetons : le texte écrit (tel quel et en minuscules), les jonctions d'une variante par jeton qui sont
 % des mots de K (avec espace, trait d'union ou sans séparateur), et les formes de base de la collocation
 mots_de_la_suite(N, L, [J], Ms) :- !,

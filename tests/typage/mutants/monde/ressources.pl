@@ -36,3 +36,5 @@ wolf(100000606, arbres).
 wolf(100000702, coup).
 wolf(100000704, coup).
 wolf(100000512, bandelette).
+wolf(100000512, 'Galon').
+wolf(100000614, galon).

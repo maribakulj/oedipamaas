@@ -158,6 +158,14 @@ partie('2Q3', en, 1, propre, tiara, [],
        [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5)])]).
 partie('2Q3', fr, 1, propre, 'front et bandelettes', [],
        [phrase([mot(1,front,front,'NOUN',[],0,root,0,5),mot(2,et,et,'CCONJ',[],3,cc,6,8),mot(3,bandelettes,bandelettes,'NOUN',[],1,conj,9,20)])]).
+partie('2Q7', en, 1, propre, 'tiara and men-of-war', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,'men-of-war','men-of-war','NOUN',[],1,conj,10,20)])]).
+partie('2Q7', fr, 1, propre, front, [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5)])]).
+partie('2Q9', en, 1, propre, 'tiara and ribbon', [],
+       [phrase([mot(1,tiara,tiara,'NOUN',[],0,root,0,5),mot(2,and,and,'CCONJ',[],3,cc,6,9),mot(3,ribbon,ribbon,'NOUN',[],1,conj,10,16)])]).
+partie('2Q9', fr, 1, propre, 'front et Galons', [],
+       [phrase([mot(1,front,front,'NOUN',[],0,root,0,5),mot(2,et,et,'CCONJ',[],3,cc,6,8),mot(3,'Galons',galons,'NOUN',[],1,conj,9,15)])]).
 type('2', concept).
 type('2A', classe).
 type('2A(VIPER)', classe).
@@ -195,3 +203,5 @@ type('2ZD', concept).
 type('2ZE', concept).
 type('2Q1', concept).
 type('2Q3', concept).
+type('2Q7', concept).
+type('2Q9', concept).

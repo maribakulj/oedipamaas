@@ -867,3 +867,60 @@ mutant(nf2_bandelettes_graphe_complet,
        [refus(p('2Q3', fr, p_1_1), 100000513, arete_non_vitale(_, _, _)),
         refus(p('2Q3', fr, p_1_1), bot, arete_non_vitale(_, _, _))]).
 
+
+% --- la contre-revue : l'exception au séparateur près (NFG) et le singulier français dans chaque casse (NFC) -------------
+
+% NFG : « tiara and men-of-war » / « front ». La liste d'exceptions écrit « men_of_war » : le mot à traits d'union a la base
+% « man of war », sens que « front » partage. La recherche littérale de « men-of-war » ne la trouvait pas
+mutant(nfg_men_of_war,
+       [ajouter(point(p('2Q7', en, p_1_3), '2Q7', en, p_1_3, n, 'men-of-war')),
+        ajouter(domaine_initial(p('2Q7', en, p_1_3), [bot], ouvert)),
+        ajouter(domaine(p('2Q7', en, p_1_3), [bot], inchange)),
+        ajouter(temoin(comp(p('2Q7', en, p_1_3)), [p('2Q7', en, p_1_3)-bot])),
+        ajouter(point(p('2Q7', en, p_1_1), '2Q7', en, p_1_1, n, tiara)),
+        ajouter(point(p('2Q7', fr, p_1_1), '2Q7', fr, p_1_1, n, front)),
+        ajouter(domaine_initial(p('2Q7', en, p_1_1), [100000511, 100000512], clos(hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), [])))),
+        ajouter(domaine_initial(p('2Q7', fr, p_1_1), [100000512, 100000513, bot], ouvert)),
+        ajouter(domaine(p('2Q7', en, p_1_1), [100000511, 100000512], inchange)),
+        ajouter(domaine(p('2Q7', fr, p_1_1), [100000511, 100000512], ouvert)),
+        ajouter(appariement('2Q7', p('2Q7', en, p_1_1), p('2Q7', fr, p_1_1), vitale([p('2Q7', en, p_1_1)-p('2Q7', fr, p_1_1)]))),
+        ajouter(premisse(appariement('2Q7', p('2Q7', en, p_1_1), p('2Q7', fr, p_1_1)), hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(premisse(exhaustif(sens(en, n, tiara)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        ajouter(premisse(sens(en, tiara, 100000512), attestee(prov(wordnet30, synset)))),
+        ajouter(premisse(sens(fr, front, 100000512), hypothese(lien_non_atteste, prov(wolf, omw_1_4), []))),
+        ajouter(exclusion(p('2Q7', fr, p_1_1), 100000513, trad(p('2Q7', en, p_1_1)), [exhaustif(sens(en, n, tiara)), appariement('2Q7', p('2Q7', en, p_1_1), p('2Q7', fr, p_1_1)), sens(en, tiara, 100000512), sens(fr, front, 100000512)])),
+        ajouter(exclusion(p('2Q7', fr, p_1_1), bot, trad(p('2Q7', en, p_1_1)), [exhaustif(sens(en, n, tiara)), appariement('2Q7', p('2Q7', en, p_1_1), p('2Q7', fr, p_1_1)), sens(en, tiara, 100000512), sens(fr, front, 100000512)])),
+        ajouter(temoin(comp(p('2Q7', en, p_1_1)), [p('2Q7', en, p_1_1)-100000512, p('2Q7', fr, p_1_1)-100000512]))],
+       [refus(p('2Q7', fr, p_1_1), 100000513, graphe_different(_)),
+        refus(p('2Q7', fr, p_1_1), bot, graphe_different(_)),
+        violation(domaine_initial_different(p('2Q7', en, p_1_3), _, _))]).
+
+% NFC : « tiara and ribbon » / « front et Galons ». Le singulier « Galon », à casse exacte, n'a que le sens de tiara : dans
+% cette lecture, « Galons » concurrence « front » auprès de tiara. Le singulier pris en minuscules seulement (« galon »,
+% sens de ribbon) ne lisait pas ce mot à casse exacte, et tiara-front restait vitale dans toutes les lectures
+mutant(nfc_galons_casse,
+       [ajouter(point(p('2Q9', en, p_1_3), '2Q9', en, p_1_3, n, ribbon)),
+        ajouter(point(p('2Q9', fr, p_1_3), '2Q9', fr, p_1_3, n, galons)),
+        ajouter(domaine_initial(p('2Q9', en, p_1_3), [100000614], clos(hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), [])))),
+        ajouter(domaine_initial(p('2Q9', fr, p_1_3), [100000512, 100000614, bot], ouvert)),
+        ajouter(domaine(p('2Q9', en, p_1_3), [100000614], fixe)),
+        ajouter(domaine(p('2Q9', fr, p_1_3), [100000512, 100000614, bot], inchange)),
+        ajouter(appariement('2Q9', p('2Q9', en, p_1_3), p('2Q9', fr, p_1_3), vitale([p('2Q9', en, p_1_1)-p('2Q9', fr, p_1_1), p('2Q9', en, p_1_1)-p('2Q9', fr, p_1_3), p('2Q9', en, p_1_3)-p('2Q9', fr, p_1_3)]))),
+        ajouter(premisse(appariement('2Q9', p('2Q9', en, p_1_3), p('2Q9', fr, p_1_3)), hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(temoin(comp(p('2Q9', en, p_1_3)), [p('2Q9', en, p_1_3)-100000614, p('2Q9', fr, p_1_3)-100000614])),
+        ajouter(point(p('2Q9', en, p_1_1), '2Q9', en, p_1_1, n, tiara)),
+        ajouter(point(p('2Q9', fr, p_1_1), '2Q9', fr, p_1_1, n, front)),
+        ajouter(domaine_initial(p('2Q9', en, p_1_1), [100000511, 100000512], clos(hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), [])))),
+        ajouter(domaine_initial(p('2Q9', fr, p_1_1), [100000512, 100000513, bot], ouvert)),
+        ajouter(domaine(p('2Q9', en, p_1_1), [100000511, 100000512], inchange)),
+        ajouter(domaine(p('2Q9', fr, p_1_1), [100000511, 100000512], ouvert)),
+        ajouter(appariement('2Q9', p('2Q9', en, p_1_1), p('2Q9', fr, p_1_1), vitale([p('2Q9', en, p_1_1)-p('2Q9', fr, p_1_1), p('2Q9', en, p_1_1)-p('2Q9', fr, p_1_3), p('2Q9', en, p_1_3)-p('2Q9', fr, p_1_3)]))),
+        ajouter(premisse(appariement('2Q9', p('2Q9', en, p_1_1), p('2Q9', fr, p_1_1)), hypothese(connaissance_non_attestee, adaptateur(p_trad), []))),
+        ajouter(premisse(exhaustif(sens(en, n, tiara)), hypothese(inventaire_non_atteste, inventaire_k1(wordnet30), []))),
+        ajouter(premisse(sens(en, tiara, 100000512), attestee(prov(wordnet30, synset)))),
+        ajouter(premisse(sens(fr, front, 100000512), hypothese(lien_non_atteste, prov(wolf, omw_1_4), []))),
+        ajouter(exclusion(p('2Q9', fr, p_1_1), 100000513, trad(p('2Q9', en, p_1_1)), [exhaustif(sens(en, n, tiara)), appariement('2Q9', p('2Q9', en, p_1_1), p('2Q9', fr, p_1_1)), sens(en, tiara, 100000512), sens(fr, front, 100000512)])),
+        ajouter(exclusion(p('2Q9', fr, p_1_1), bot, trad(p('2Q9', en, p_1_1)), [exhaustif(sens(en, n, tiara)), appariement('2Q9', p('2Q9', en, p_1_1), p('2Q9', fr, p_1_1)), sens(en, tiara, 100000512), sens(fr, front, 100000512)])),
+        ajouter(temoin(comp(p('2Q9', en, p_1_1)), [p('2Q9', en, p_1_1)-100000512, p('2Q9', fr, p_1_1)-100000512]))],
+       [refus(p('2Q9', fr, p_1_1), 100000513, valeur_avec_support(100000513)),
+        refus(p('2Q9', fr, p_1_1), bot, valeur_avec_support(bot))]).

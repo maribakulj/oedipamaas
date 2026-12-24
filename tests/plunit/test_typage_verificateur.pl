@@ -92,7 +92,7 @@ test(la_ressource_valide_est_acceptee, [nondet]) :-
 
 test(chaque_mutant_est_refuse, [nondet]) :-
     valide(Faits), mutants(Ms),
-    length(Ms, N), assertion(N == 63),
+    length(Ms, N), assertion(N == 65),
     forall(member(mutant(Nom, Ops, Attendus), Ms),
            ( foldl([Op, F0, F]>>appliquer(F0, Op, F), Ops, Faits, Mutes),
              verifier(Mutes, R),
@@ -223,19 +223,24 @@ test(variante_a_casse_exacte_sans_sens_ne_compte_pas, [nondet]) :-
 
 % § 4.8, précisions après la revue finale : l'union de toutes les règles de détachement et de toutes les listes d'exceptions
 % (adverbes compris) ; ni première règle seulement, ni exception qui exclut les règles. Les bases d'une règle sont des mots
-% de WordNet du monde d'essai
+% de WordNet du monde d'essai. Les listes d'exceptions se lisent au séparateur près, et un nom en « ful » prend les bases de
+% ce qui précède « ful », listes comprises (morphy(7WN))
 test(formes_de_base_union,
      [forall(member(Forme-Attendues,
                     [ brows-[brow], 'Brows'-[brow], browses-[brows, browse], axes-[ax, axis], 'finger rings'-['finger ring'],
-                      brow-[], glass-[], zzzs-[], best-[well] ]))]) :-
+                      brow-[], glass-[], zzzs-[], best-[well],
+                      bases-[base], turning-[turn], turned-[turn], turns-[turn], ran-[run], better-[good, well],
+                      'men-of-war'-['man of war'], 'men of war'-['man of war'], 'aides de camp'-['aide-de-camp'],
+                      teethful-[toothful] ]))]) :-
     monde(M), options(O), verificateur_typage:charger_monde(M, O),
     verificateur_typage:bases_anglaises(Forme, Bs), assertion(Bs == Attendues).
 
-% en français, le singulier régulier (« s » ou « x » final) de la forme et du lemme est une variante ; pas en anglais
+% en français, le singulier régulier (« s » ou « x » final) de la forme et du lemme est une variante, tel qu'écrit et en
+% minuscules ; pas en anglais
 test(singulier_regulier_francais,
      [forall(member(L-Forme-Lemme-Attendues,
                     [ fr-bandelettes-bandelettes-[bandelette, bandelettes],
-                      fr-'Choux'-chou-['Choux', chou, choux],
+                      fr-'Choux'-chou-['Chou', 'Choux', chou, choux],
                       fr-s-s-[s],
                       en-zzzs-zzzs-[zzzs] ]))]) :-
     monde(M), options(O), verificateur_typage:charger_monde(M, O),
