@@ -1,7 +1,7 @@
 :- encoding(utf8).
 /*  Les cadres verbaux de WordNet 3.0 et de VerbNet 3.3, lus comme des connaissances avec leur provenance
     (docs/CADRES_VERBAUX.md). Version « cadres_0_3 » (0.2 : prépositions lues en liste ou en classe, NP après un mot lexical noté apres_lex ; 0.3 :
-    appartenance d'un lemme à une classe en fait séparé, clé de lemme commune). Besoin : docs/PRINCIPES_INTERPRETATION.md (PR 109), § 3.2, § 4.1, § 6.
+    appartenance d'un lemme à une classe en fait séparé, clé de lemme commune). Besoin : docs/PRINCIPES_INTERPRETATION.md (PR 109), § 3.3, § 4.1, § 6.
 
     CE MODULE NE LIT AUCUN FICHIER : il reçoit des textes et des éléments XML déjà lus, et rend des termes. Les lectures et
     l'écriture sont dans outils/k/importer_cadres_verbaux.pl.
