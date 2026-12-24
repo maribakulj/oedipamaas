@@ -242,6 +242,10 @@ schema(config, ressource/6, [texte, atom, atom, texte, atom, atom]).
 schema(config, licence/5, [texte, atom, atom, atom, atom]).
 % les graines d'une extraction par graines de lemmes (outils/k/graines_iconclass.pl) : graine(Langue, Categorie, Lemme)
 schema(graines, graine/3, [atom, atom, atom]).
+% les lignées des témoins d'une attestation par accord (oedipamaas/k/accord.pl, docs/ATTESTATION_ACCORD.md) :
+% lignee(Temoin, Sources, Justification) ; version_lignees(Version)
+schema(lignees, lignee/3, [texte, liste(atom), texte]).
+schema(lignees, version_lignees/1, [texte]).
 % jugements écrits à la main, lus à part
 schema(jugements, jugement/10, [texte, terme, statut, source_j, methode_j, atom, atom, atom, atom, liste(atom)]).
 
