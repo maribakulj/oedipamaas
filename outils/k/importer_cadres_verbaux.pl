@@ -20,6 +20,9 @@
       vn_role(Classe, Role, Restrictions, Prov)           propres à la classe (originale) ou hérités (derivee(heritage(Parent))) ;
                                                           lignée [verbnet, levin, wordnet30] dès qu'il y a une restriction
       vn_cadre(Classe, Construction, Liaison, Prov)       Construction : la description primaire (« NP V NP »)
+      vn_appartenance(Classe, CleLemme, Prov)             un lemme membre de la classe, sa clé par cle_lemme/2 ; Prov toujours
+                                                          prov([verbnet, levin], originale, Fichier) : à lire seul pour
+                                                          l'appartenance (vn_membre porte la lignée du rattachement au sens)
       cle_vn_non_trouvee(Classe, Lemme, Cle)              une clé de VerbNet absente de WordNet 3.0 (rapportée, jamais devinée)
     Deux exécutions sur les mêmes entrées donnent les mêmes octets.  */
 :- use_module(library(lists)).
@@ -96,7 +99,7 @@ importer(Sortie, DWn, DPl, DVn, Lic, Date) :-
           format(O, '%~n', []),
           forall(member(T, Ts), ( write_term(O, T, [quoted(true), ignore_ops(true)]), write(O, '.'), nl(O) )) ),
         close(O)),
-    findall(N-C, ( member(N, [schema_cadre, cadre_wn, vn_classe, vn_membre, vn_role, vn_cadre, cle_vn_non_trouvee]),
+    findall(N-C, ( member(N, [schema_cadre, cadre_wn, vn_classe, vn_appartenance, vn_membre, vn_role, vn_cadre, cle_vn_non_trouvee]),
                    aggregate_all(count, ( member(T, Ts), functor(T, N, _) ), C) ), Cs),
     aggregate_all(count, member(vn_membre(_, _, aucune, _), Ts), NSans),
     aggregate_all(count, member(vn_membre(_, _, _, prov(_, correspondance(incertaine), _)), Ts), NInc),
@@ -167,6 +170,9 @@ lignee_role(_, _, LigR, LigR).
 % est rapportée (cle_vn_non_trouvee), jamais devinée ; un membre dont aucune clé n'aboutit garde son fait, avec SensWN = aucune.
 membre(Id, MA, Fic, IdxCle, NumMot) :-
     memberchk(name=Lemme, MA),
+    % l'appartenance du lemme à la classe : donnée propre de VerbNet, une seule lignée, clé de lemme commune (cle_lemme/2)
+    cle_lemme(Lemme, CleL),
+    assertz(fait_(vn_appartenance(Id, CleL, prov([verbnet, levin], originale, Fic)))),
     ( memberchk(wn=W, MA) -> true ; W = '' ),
     cles_wn(W, Cles),
     (   Cles == []

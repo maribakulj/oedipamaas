@@ -127,19 +127,28 @@ membres(MA, Faits) :-
 
 test(cle_trouvee_correspondance) :-
     membres([name=admire, wn='admire%2:37:00'], Fs),
-    Fs == [vn_membre(c, admire, [sens(201777210, 1)], prov([verbnet, levin, wordnet30], correspondance(certaine), 'c.xml'))].
+    msort(Fs, S),
+    S == [vn_appartenance(c, admire, prov([verbnet, levin], originale, 'c.xml')),
+          vn_membre(c, admire, [sens(201777210, 1)], prov([verbnet, levin, wordnet30], correspondance(certaine), 'c.xml'))].
 test(sans_cle) :-
-    membres([name=adore, wn=''], Fs), Fs == [vn_membre(c, adore, aucune, prov([verbnet, levin], originale, 'c.xml'))].
+    membres([name=adore, wn=''], Fs), msort(Fs, S),
+    S == [vn_appartenance(c, adore, prov([verbnet, levin], originale, 'c.xml')), vn_membre(c, adore, aucune, prov([verbnet, levin], originale, 'c.xml'))].
 % aucune clé trouvée : le membre garde son fait, la clé est rapportée
 test(cle_introuvable_membre_garde) :-
     membres([name=babysit, wn='babysit%2:41:00'], Fs), msort(Fs, S),
-    S == [cle_vn_non_trouvee(c, babysit, 'babysit%2:41:00::'), vn_membre(c, babysit, aucune, prov([verbnet, levin], originale, 'c.xml'))].
+    S == [cle_vn_non_trouvee(c, babysit, 'babysit%2:41:00::'), vn_appartenance(c, babysit, prov([verbnet, levin], originale, 'c.xml')),
+          vn_membre(c, babysit, aucune, prov([verbnet, levin], originale, 'c.xml'))].
 % une clé dont le lemme n'est pas dans le synset : rapportée, jamais élargie au synset entier
 test(lemme_absent_du_synset) :-
     membres([name=adore, wn='adore%2:37:00'], Fs), msort(Fs, S),
-    S == [cle_vn_non_trouvee(c, adore, 'adore%2:37:00::'), vn_membre(c, adore, aucune, prov([verbnet, levin], originale, 'c.xml'))].
+    S == [cle_vn_non_trouvee(c, adore, 'adore%2:37:00::'), vn_appartenance(c, adore, prov([verbnet, levin], originale, 'c.xml')),
+          vn_membre(c, adore, aucune, prov([verbnet, levin], originale, 'c.xml'))].
 test(lignee_role) :-
     cadres_cmd:lignee_role(et([]), [verbnet, levin], [verbnet, levin, wordnet30], L1), L1 == [verbnet, levin],
     cadres_cmd:lignee_role(et([r(+, animate)]), [verbnet, levin], [verbnet, levin, wordnet30], L2), L2 == [verbnet, levin, wordnet30].
 
+% l'appartenance : une seule lignée, celle de VerbNet, même quand le rattachement au sens dépend de WordNet ; clé de lemme commune
+test(appartenance_lignee_unique) :-
+    membres([name='Engage_in', wn=''], Fs),
+    memberchk(vn_appartenance(c, 'engage in', prov(L, originale, 'c.xml')), Fs), L == [verbnet, levin].
 :- end_tests(import_cadres).

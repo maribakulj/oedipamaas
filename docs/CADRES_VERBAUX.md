@@ -1,6 +1,6 @@
 # Les cadres verbaux de WordNet et de VerbNet, avec leur provenance
 
-Version 0.2 (`cadres_0_2`), 24/12/2026 (0.2 : corrections de la revue de la PR 111, § 7). Besoin : `docs/PRINCIPES_INTERPRETATION.md` (PR 109), § 3.2, § 4.1 et § 6.
+Version 0.3 (`cadres_0_3`), 24/12/2026 (0.2 : corrections de la revue de la PR 111 ; 0.3 : appartenance en fait séparé ; § 7). Besoin : `docs/PRINCIPES_INTERPRETATION.md` (PR 109), § 3.2, § 4.1 et § 6.
 Code : `oedipamaas/k/cadres_verbaux.pl` (la lecture, sans I/O), `outils/k/importer_cadres_verbaux.pl` (la commande).
 Tests : `tests/plunit/test_cadres_verbaux_spec.pl`. Lignées : `oedipamaas/k/configs/lignees_0_2.pl`. Règle d'indépendance :
 `docs/ATTESTATION_ACCORD.md`, § 2.3.
@@ -12,6 +12,7 @@ Tests : `tests/plunit/test_cadres_verbaux_spec.pl`. Lignées : `oedipamaas/k/con
 | `cadre_wn(Synset, NumMot, NumCadre, Prov)` | 21 649 | WordNet 3.0, `wn_fr.pl` (WNprolog de Princeton) | `prov([wordnet30], originale, …)` |
 | `schema_cadre(NumCadre, Sujet, Complements, Prov)` | 35 | `dict/verb.Framestext` | `prov([wordnet30], derivee(grammaire_des_cadres(Texte)), …)` |
 | `vn_classe(Classe, Parent, Prov)` | 601 | VerbNet 3.3 | `prov([verbnet, levin], originale, Fichier)` |
+| `vn_appartenance(Classe, CleLemme, Prov)` | 6 791 | VerbNet 3.3 | toujours `prov([verbnet, levin], originale, Fichier)` : le lemme est membre de la classe. C'est le fait à lire pour l'appartenance, car il n'a qu'une lignée. `CleLemme` vient de `cle_lemme/2` |
 | `vn_membre(Classe, Lemme, SensWN, Prov)` | 9 294 couples membre-sens, pour les 6 791 membres du XML | VerbNet 3.3 | `correspondance(certaine \| incertaine)` quand `SensWN` vient d'une clé de VerbNet (lignée `[verbnet, levin, wordnet30]`) ; `originale` et `aucune` sinon (1 294 : pas de clé, ou aucune clé trouvée dans WordNet) |
 | `vn_role(Classe, Role, Restrictions, Prov)` | 1 772 | VerbNet 3.3 | `originale`, ou `derivee(heritage(Parent))` pour un rôle hérité d'une classe mère ; lignée `[verbnet, levin]` sans restriction, `[verbnet, levin, wordnet30]` avec (1 011 rôles, § 3) |
 | `vn_cadre(Classe, Construction, Liaison, Prov)` | 1 567 | VerbNet 3.3 | `originale` |
@@ -22,6 +23,11 @@ mot ; 0 vaut pour tout le synset, selon la convention de WordNet). Une classe de
 chaque membre l'est aux sens WordNet que VerbNet lui donne.
 
 ## 2. Comment c'est lu
+
+- **La clé d'un lemme** (`cle_lemme/2`) est la seule normalisation qui sert à comparer un lemme de VerbNet et un lemme de
+  WordNet : minuscules, « _ » et espaces confondus, espaces réduits (`engage_in` et `Engage in` donnent `'engage in'`).
+  Un consommateur l'applique aussi au lemme de WordNet. Un lemme absent de VerbNet n'a pas de second témoin : rien ne
+  s'exclut pour lui.
 
 - **Les 35 phrases-types de WordNet ne sont pas recopiées à la main.** Une petite grammaire générale les lit
   (`schema_du_cadre/3`). Le sujet est `somebody`, `something`, `it` ou `partie_du_corps(somebody)`. Les compléments sont
@@ -114,9 +120,9 @@ Cette lecture corrige la mention « à reconfirmer » de `INSTALLATION.md`.
 
     curl -sSLO https://verbs.colorado.edu/verb-index/vn/verbnet-3.3.tar.gz      # SHA-256 28c45504…02b9c
     mkdir -p x && tar -xzf verbnet-3.3.tar.gz -C x
-    swipl --stack-limit=4g outils/k/importer_cadres_verbaux.pl --sortie /home/user/donnees/k/cadres_2412_v02 --date 2026-12-24
+    swipl --stack-limit=4g outils/k/importer_cadres_verbaux.pl --sortie /home/user/donnees/k/cadres_2412_v03 --date 2026-12-24
 
-Sortie : `cadres_verbaux.pl` (SHA-256 `69306ca3…55f1` ; la 0.1 donnait `425feaf5…25e5`), `rapport.txt` et `MANIFESTE.pl`, qui empreint chaque fichier lu.
+Sortie : `cadres_verbaux.pl` (SHA-256 `a39151fe…778c` ; la 0.2 donnait `69306ca3…55f1`, la 0.1 `425feaf5…25e5`), `rapport.txt` et `MANIFESTE.pl`, qui empreint chaque fichier lu.
 Deux exécutions donnent les mêmes octets (vérifié le 24/12). Gardes : une option inconnue est une erreur ; `--sortie` ne
 peut être ni un dossier qui contient un `k.pl`, ni un dossier du dépôt. Durée : quelques secondes. Rien n'entre dans K ni dans le
 moteur : les consommateurs (PR 109) lisent ce fichier.
@@ -138,4 +144,11 @@ aucune classe : VerbNet ne lui donne pas ce sens.
   au synset entier (0 cas).
 - Les prépositions sont lues en liste ou en classe (§ 2) : 0 préposition reste un atome du type `'about | of'`, et
   152 cadres gardent la classe sémantique de leur préposition au lieu de `quelconque`.
+
+## 8. Version 0.3
+
+- `vn_appartenance(Classe, CleLemme, Prov)` sépare l'appartenance d'un lemme à une classe, donnée propre de VerbNet (lignée
+  `[verbnet, levin]`), du rattachement à un sens de WordNet que porte `vn_membre`. Chaque fait n'a ainsi qu'une lignée.
+  C'est ce que lit la règle par lemme des principes (PR 109, § 3.2).
+- `cle_lemme/2`, la normalisation commune aux deux côtés, est écrite une fois dans `cadres_verbaux.pl` et testée.
 

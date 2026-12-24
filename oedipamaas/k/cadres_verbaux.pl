@@ -1,6 +1,7 @@
 :- encoding(utf8).
 /*  Les cadres verbaux de WordNet 3.0 et de VerbNet 3.3, lus comme des connaissances avec leur provenance
-    (docs/CADRES_VERBAUX.md). Version « cadres_0_2 » (0.2 : prépositions lues en liste ou en classe, NP après un mot lexical noté apres_lex). Besoin : docs/PRINCIPES_INTERPRETATION.md (PR 109), § 3.2, § 4.1, § 6.
+    (docs/CADRES_VERBAUX.md). Version « cadres_0_3 » (0.2 : prépositions lues en liste ou en classe, NP après un mot lexical noté apres_lex ; 0.3 :
+    appartenance d'un lemme à une classe en fait séparé, clé de lemme commune). Besoin : docs/PRINCIPES_INTERPRETATION.md (PR 109), § 3.2, § 4.1, § 6.
 
     CE MODULE NE LIT AUCUN FICHIER : il reçoit des textes et des éléments XML déjà lus, et rend des termes. Les lectures et
     l'écriture sont dans outils/k/importer_cadres_verbaux.pl.
@@ -21,13 +22,15 @@
     3. LES RESTRICTIONS (restrictions/2) : <SELRESTRS> en conjonction (par défaut) ou en disjonction (logic="or"), imbriquées :
        et([...]) / ou([...]) de r(Signe, Trait) ; aucune restriction : et([]).
     4. LES CORRESPONDANCES VERS WORDNET d'un membre de VerbNet (cles_wn/2) : les clés de sens (« admire%2:37:00 »), une clé
-       préfixée de « ? » est une correspondance que VerbNet marque incertaine.  */
-:- module(cadres_verbaux, [ version_cadres/1, schema_du_cadre/3, liaison_du_cadre/2, restrictions/2, cles_wn/2 ]).
+       préfixée de « ? » est une correspondance que VerbNet marque incertaine.
+    5. LA CLÉ D'UN LEMME (cle_lemme/2) : la seule normalisation qui sert à comparer un lemme de VerbNet et un lemme de WordNet :
+       minuscules, « _ » et espaces confondus, espaces réduits (« Engage_in », « engage  in » → 'engage in').  */
+:- module(cadres_verbaux, [ version_cadres/1, schema_du_cadre/3, liaison_du_cadre/2, restrictions/2, cles_wn/2, cle_lemme/2 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(error)).
 
-version_cadres(cadres_0_2).
+version_cadres(cadres_0_3).
 
 % --- 1. le schéma d'un cadre de WordNet ---------------------------------------------------------------------------------------
 %!  schema_du_cadre(+Texte, -Sujet, -Complements)
@@ -142,3 +145,11 @@ cles_wn(Attr, Cles) :-
 cle_wn(S, cle(K, Etat)) :-
     (   sub_string(S, 0, 1, _, "?") -> sub_string(S, 1, _, 0, S1), Etat = incertaine ; S1 = S, Etat = certaine ),
     atom_string(K0, S1), atom_concat(K0, '::', K).
+
+% --- 5. la clé d'un lemme ------------------------------------------------------------------------------------------------------
+%!  cle_lemme(+Lemme, -Cle)  Lemme : atome ou chaîne, de VerbNet ou de WordNet. Cle : atome.
+cle_lemme(L, Cle) :-
+    downcase_atom(L, L1),
+    split_string(L1, "_ ", "_ ", Ps0), exclude(==(""), Ps0, Ps),
+    atomic_list_concat(Ps, ' ', Cle).
+

@@ -77,4 +77,7 @@ test(vide) :- restrictions(element('SELRESTRS', [], []), R), R == et([]).
 test(cles) :- cles_wn("admire%2:37:00 ?favor%2:41:01", C), C == [cle('admire%2:37:00::', certaine), cle('favor%2:41:01::', incertaine)].
 test(aucune_cle) :- cles_wn("", C), C == [].
 
+test(cle_lemme_souligne) :- cle_lemme('Engage_in', K), K == 'engage in'.
+test(cle_lemme_espaces) :- cle_lemme("engage  in ", K), K == 'engage in'.
+test(cle_lemme_identique_des_deux_cotes) :- cle_lemme(engage_in, A), cle_lemme('engage in', B), A == B.
 :- end_tests(restrictions_et_cles).
