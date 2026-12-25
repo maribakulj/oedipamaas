@@ -139,10 +139,15 @@ change, et aucun code n'est retiré.
 
 **Entrée venant de K.** K peut publier `rang_relation(R, 2)`, où `R` est l'identifiant atomique d'une relation, tel qu'il
 apparaît sous la forme `rel(R)` dans les provenances `prov_k(Liste, _)`. Aucun autre rang n'est publié : une relation sans
-ce fait est de rang 1 ; un autre rang publié pour une relation citée par une preuve est une erreur
-(`domain_error(rang_de_relation_publie, R-Rangs)`). Un K qui ne définit pas `rang_relation/2` ne publie aucune relation de
-second rang, et la sortie l'écrit : `versions.k_rangs` vaut `"publies"` si K définit le prédicat (même sans aucun fait),
-`"absents"` sinon.
+ce fait est de rang 1 ; un autre rang publié, pour n'importe quelle relation, citée par une preuve ou non, est une erreur
+dès le premier document (`domain_error(rang_de_relation_publie, R-Rangs)` ; tout le prédicat est lu une fois par processus
+et par version de K). Un K qui ne définit pas `rang_relation/2` ne publie aucune relation de second rang, et la sortie
+l'écrit : `versions.k_rangs` vaut `"publies"` si K définit le prédicat (même sans aucun fait), `"absents"` sinon.
+
+**`k_rangs` ne dit pas que K est marqué.** Depuis la PR 130, le module `connaissances_k` exporte `rang_relation/2` : tout K
+compilé que charge la commande publie `"publies"`, quelles que soient sa règle de pivot et sa date de construction (un K
+antérieur au marquage compris). `"absents"` ne reste que pour l'adaptateur historique et l'absence de K. La règle de pivot
+et le sort du rang 2 d'un K se lisent dans son manifeste (§ 3 bis).
 
 - **Rang d'une preuve** (`rang` sur chaque preuve) : 2 si au moins une de ses hypothèses est de rang 2 ; 1 sinon. Une
   hypothèse de provenance `prov_k(L, _)` est de rang 2 si `L` cite au moins un `rel(R)` et que **tous** les `rel(R)` qu'elle
@@ -173,6 +178,10 @@ de rang 1 n'existe : une preuve de rang 1 peut avoir été écartée au profit d
 du rang 1 au rang 2. C'est pourquoi le rang est établi par construction, en deux passes (§ 3 bis). Le noyau n'est pas
 modifié.
 
+**Un seul passage sur un K marqué n'est pas un mode admis pour la certification.** En passage unique, la classe d'un code de
+rang 1 peut venir d'une preuve de rang 2 (point D-J) : un jugement sur une relation de rang 2 peut rendre « mixte », donc de
+rang 1, un fait que seule cette relation fait voir. Seul le document fusionné vaut (§ 3 bis).
+
 ## 3 bis. Les deux passes et leur fusion (protocole 1.7)
 
 - **Passe 1** : la commande sur le K où les sens de second rang ne sont pas visibles. Tous ses codes sont de rang 1 ; elle
@@ -185,8 +194,13 @@ modifié.
 - **Fusion** (`outils/sortie/fusion_rangs.pl`, en Prolog) :
 
 ```
-swipl outils/sortie/fusion_rangs.pl --passe1 S1.jsonl [--passe2 S2.jsonl] --sortie F.jsonl --rapport R.json
+swipl outils/sortie/fusion_rangs.pl --passe1 S1.jsonl --k1 K1 [--passe2 S2.jsonl --k2 K2] --sortie F.jsonl --rapport R.json
 ```
+
+`K1` et `K2` sont les dossiers de sortie de `oedipamaas/k/construire.pl` des K des deux passes ; `--k2` est obligatoire si et
+seulement si `--passe2` est donné. La fusion lit le `manifeste.pl` de chaque dossier comme des termes, sans charger K. Le
+rapport cite les deux manifestes (`manifestes` : `passe_1` et `passe_2`, chacun avec `chemin` et `empreinte_k` ; `passe_2`
+vaut `null` sans seconde passe).
 
 Pour chaque document, dans l'ordre de la passe 1 : les codes de la passe 1 dans leur ordre, puis les codes de rang 2 dans
 l'ordre de la passe 2. Aucun code de la passe 1 n'est retiré ni modifié. Dans `versions.rangs`, `passe_1` et `passe_2` donnent la
@@ -203,17 +217,23 @@ celle de la passe 1 si elle en a une (`delai` l'emporte), celle de la passe 2 si
 champs restent ceux de la passe 1 ». Une notation de `sans_suffisante` de la passe 1 ajoutée au rang 2 peut donc figurer dans
 les deux comptes : leur somme n'est pas un nombre de codes distincts.
 
-**Condition d'emploi (non contrôlée par l'outil).** La passe 1 est le K de règle 0.2 sans les sens de second rang ; la
-passe 2 est le même K marqué (mêmes configuration, graines et commit, hors l'option de marquage). Les deux K publient les
-rangs : celui de la passe 1 définit donc aussi `rang_relation/2`. Les contrôles ci-dessous refusent certains écarts
-(rangs non publiés, même K, mode différent), pas tous.
+**Condition d'emploi.** La passe 1 est le K de règle 0.2 sans les sens de second rang ; la passe 2 est le même K marqué
+(mêmes configuration, graines et commit, hors l'option de marquage). Les manifestes contrôlent la règle de pivot, le sort du
+rang 2 et l'appartenance de chaque ligne à son K. **Ne sont pas contrôlés** : que les deux K ont par ailleurs la même
+configuration, les mêmes graines et le même commit ; que chaque manifeste correspond à sa propre `empreinte_k` (un manifeste
+modifié à la main n'est pas détecté).
 
 Contrôles, sans repli : une erreur nommée `fusion_rangs(…)`, code de sortie 1, rien n'est écrit (code 2 pour une erreur
 d'usage ou un fichier illisible).
 
 - Chaque ligne d'entrée est conforme au validateur, en 1.7, du noyau, et pas déjà fusionnée. Une passe n'est pas vide, ne
   répète pas un identifiant de document, et n'emploie qu'un K.
-- Chaque passe a `versions.k_rangs = "publies"`, la passe 1 comprise quand elle est seule.
+- Le manifeste de chaque passe déclare, une seule fois chacun, `regle_pivot_dbnary(pivot_sens_a_sens_0_2)`, le
+  `pivot_rang_2` de sa passe (`cache` en passe 1, `visible_marque` en passe 2) et `empreinte_k(H)` ; chaque ligne de la passe
+  porte « `empreinte(H)` » dans `versions.k`. Un terme absent (K antérieur aux rangs) ou répété, une autre valeur, une autre
+  empreinte, un manifeste absent ou mal formé : erreur nommée.
+- Chaque passe a `versions.k_rangs = "publies"`, la passe 1 comprise quand elle est seule. Ce contrôle ne refuse que
+  l'adaptateur historique (§ 3 : tout K compilé publie) ; ce sont les manifestes qui distinguent les passes.
 - Avec une passe 2 : le même `versions.k_mode` dans les deux passes, et deux K de versions (empreinte comprise)
   différentes.
 - Mêmes code, base et réglages hors K : `protocole`, `raisonneur`, `qualification` et `versions` hors `k`, `k_mode`,

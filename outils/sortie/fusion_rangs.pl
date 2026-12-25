@@ -4,12 +4,18 @@
     le K marqué) n'apporte que les codes absents de la passe 1 pour le même document, de rang 2. Le rang est celui de la passe, que le
     code ait une preuve acceptée ou non (sans preuve acceptée, il est hors_usage, règle 4).
 
-        swipl outils/sortie/fusion_rangs.pl --passe1 S1.jsonl [--passe2 S2.jsonl] --sortie F.jsonl --rapport R.json
+        swipl outils/sortie/fusion_rangs.pl --passe1 S1.jsonl --k1 K1 [--passe2 S2.jsonl --k2 K2] --sortie F.jsonl --rapport R.json
 
+    K1 et K2 sont les dossiers de sortie de oedipamaas/k/construire.pl des K des deux passes (--k2 si et seulement si --passe2) ;
+    seul leur manifeste.pl est lu, comme des termes, sans charger K.
     Sans --passe2, la sortie est la passe 1, chaque code de rang 1, avec versions.rangs.passe_2 = null.
 
     Aucun repli : chaque contrôle qui échoue est une erreur nommée fusion_rangs(Nom...) (code de sortie 1) et rien n'est écrit ;
-    une erreur d'usage ou un fichier illisible donne le code 2. Les contrôles :
+    une erreur d'usage ou un fichier illisible donne le code 2 (un dossier de K sans manifeste.pl, ou au manifeste mal formé,
+    est une erreur nommée, code 1 : aucun des termes exigés n'y est lu). Les contrôles :
+      - le manifeste de chaque passe déclare, une seule fois chacun, regle_pivot_dbnary(pivot_sens_a_sens_0_2), le
+        pivot_rang_2 de sa passe (cache en passe 1, visible_marque en passe 2) et empreinte_k(H), H étant l'empreinte que porte
+        versions.k de chaque ligne de la passe (« empreinte(H) ») ;
       - chaque ligne d'entrée est conforme au validateur, en protocole 1.7, raisonneur noyau-0.4, non déjà fusionnée ;
       - une passe n'est pas vide ; un identifiant de document n'y est pas répété ; un seul K par passe ;
       - chaque passe, la passe 1 comprise sans seconde passe, a versions.k_rangs = "publies" (Révision 3, F1) ;
@@ -30,12 +36,13 @@
     interruption : les codes ajoutés la portent. Deux comptes séparés (Révision 4, F3) : necessaires_interrompues reste celui de la
     passe 1 ; les codes ajoutés dont la nécessaire est interrompue sont comptés dans versions.rangs.necessaires_interrompues_rang_2 ;
     complet_diagnostic et interruption_diagnostique suivent la somme des deux.
-    Condition d'emploi, que l'outil ne contrôle pas (F4) : la passe 1 est le K de règle 0.2 sans les sens de second rang, la
-    passe 2 le même K marqué (mêmes configuration, graines et commit, hors l'option de marquage).
+    Condition d'emploi (F4) : la passe 1 est le K de règle 0.2 sans les sens de second rang, la passe 2 le même K marqué. La
+    règle et le sort du rang 2 sont contrôlés par les manifestes ; l'outil ne contrôle pas que les deux K ont la même
+    configuration par ailleurs, les mêmes graines et le même commit, ni le manifeste contre sa propre empreinte.
     Mémoire : une sortie réelle dépasse la pile (quelques Mo par document). Les entrées sont lues deux fois : d'abord un résumé par
     ligne (les contrôles entre les passes), puis un document à la fois pour la fusion, écrite au fil de l'eau dans un fichier
     « .partiel », renommé après le dernier contrôle et supprimé sinon. */
-:- module(fusion_rangs, [ fusionner/4 ]).
+:- module(fusion_rangs, [ fusionner/6 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(json)).
@@ -45,41 +52,52 @@
 :- use_module(library(yall)).
 :- use_module(library(readutil)).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle/protocole', P), use_module(P, [valider_sortie/2]).
+:- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/k/lire_k', P), use_module(P, [lire_fichier_k/3]).
 :- initialization(main, main).
 
 :- multifile prolog:message//1.
 prolog:message(error(fusion_rangs(E), _)) --> [ 'fusion_rangs : ~q'-[E] ].
 
-usage_de_la_commande('usage : swipl outils/sortie/fusion_rangs.pl --passe1 S1.jsonl [--passe2 S2.jsonl] --sortie F.jsonl --rapport R.json').
+usage_de_la_commande('usage : swipl outils/sortie/fusion_rangs.pl --passe1 S1.jsonl --k1 DOSSIER [--passe2 S2.jsonl --k2 DOSSIER] --sortie F.jsonl --rapport R.json').
 
 main :-
     set_stream(user_error, encoding(utf8)),
     current_prolog_flag(argv, Argv),
-    (   options(Argv, Opts), memberchk(passe1-P1, Opts), memberchk(sortie-S, Opts), memberchk(rapport-R, Opts)
+    (   options(Argv, Opts), memberchk(passe1-P1, Opts), memberchk(k1-K1, Opts), memberchk(sortie-S, Opts),
+        memberchk(rapport-R, Opts), seconde_passe(Opts, P2, K2)
     ->  true
     ;   usage_de_la_commande(U), format(user_error, "~w~n", [U]), halt(2)
     ),
-    ( memberchk(passe2-P2, Opts) -> true ; P2 = aucune ),
-    catch(fusionner(P1, P2, S, R), error(fusion_rangs(E), C),
+    catch(fusionner(P1, K1, P2, K2, S, R), error(fusion_rangs(E), C),
           ( print_message(error, error(fusion_rangs(E), C)), halt(1) )).
 
-% les quatre options, chacune au plus une fois ; une autre forme échoue (message d'usage)
+% --passe2 et --k2 vont ensemble : les deux ou aucune
+seconde_passe(Opts, P2, K2) :-
+    (   memberchk(passe2-P2, Opts)
+    ->  memberchk(k2-K2, Opts)
+    ;   \+ memberchk(k2-_, Opts), P2 = aucune, K2 = aucun
+    ).
+
+% les six options, chacune au plus une fois ; une autre forme échoue (message d'usage)
 options(Argv, Opts) :-
     paires(Argv, Opts),
     pairs_keys(Opts, Ks), sort(Ks, Sans), same_length(Ks, Sans).
 paires([], []).
 paires([O, V|R], [N-V|Ps]) :-
-    memberchk(O-N, ['--passe1'-passe1, '--passe2'-passe2, '--sortie'-sortie, '--rapport'-rapport]),
+    memberchk(O-N, ['--passe1'-passe1, '--k1'-k1, '--passe2'-passe2, '--k2'-k2, '--sortie'-sortie, '--rapport'-rapport]),
     paires(R, Ps).
 
 erreur(E) :- throw(error(fusion_rangs(E), _)).
 
-% fusionner(+Passe1, +Passe2OuAucune, +Sortie, +Rapport) : les chemins des fichiers ; Passe2 = aucune sans seconde passe
-fusionner(F1, F2, Sortie, Rapport) :-
-    must_be(atom, F1), must_be(atom, F2), must_be(atom, Sortie), must_be(atom, Rapport),
+% fusionner(+Passe1, +K1, +Passe2OuAucune, +K2OuAucun, +Sortie, +Rapport) : les chemins des fichiers et des dossiers de K ;
+% Passe2 = aucune et K2 = aucun sans seconde passe
+fusionner(F1, D1, F2, D2, Sortie, Rapport) :-
+    must_be(atom, F1), must_be(atom, D1), must_be(atom, F2), must_be(atom, D2), must_be(atom, Sortie), must_be(atom, Rapport),
+    manifeste_de(passe_1, D1, M1),
+    ( F2 == aucune -> M2 = aucun ; manifeste_de(passe_2, D2, M2) ),
     resumer_passe(passe_1, F1, L1s),
     ( F2 == aucune -> L2s = aucune ; resumer_passe(passe_2, F2, L2s) ),
-    controler(L1s, L2s),
+    controler(M1, L1s, M2, L2s),
     passe_de(L1s, K1),
     ( L2s == aucune -> K2 = null ; passe_de(L2s, K2) ),
     Rangs = _{passe_1: K1, passe_2: K2},
@@ -95,8 +113,48 @@ fusionner(F1, F2, Sortie, Rapport) :-
     ( F2 == aucune -> P2 = null ; atom_string(F2, P2) ),
     atom_string(F1, P1), atom_string(Sortie, SortieS),
     R = _{passe_1: P1, passe_2: P2, sortie: SortieS, versions_rangs: Rangs, documents: N, codes_rang_1: N1, codes_rang_2: N2,
-          codes_rang_2_sans_preuve_acceptee: NS, documents_sans_rang_2: Ecartes},
+          codes_rang_2_sans_preuve_acceptee: NS, documents_sans_rang_2: Ecartes, manifestes: _{passe_1: C1, passe_2: C2}},
+    cite(M1, C1), cite(M2, C2),
     setup_call_cleanup(open(Rapport, write, O, [encoding(utf8)]), ( json_write_dict(O, R, [width(80)]), nl(O) ), close(O)).
+
+% --- Les manifestes de K ---------------------------------------------------------------------------------------------
+
+% manifeste_de(+Passe, +Dossier, -Manifeste) : m(Fichier, Empreinte), après le contrôle de la règle du pivot et du sort du rang 2 ;
+% le manifeste est lu comme des termes (lire_k), K n'est pas chargé
+manifeste_de(Passe, Dossier, m(Fichier, H)) :-
+    directory_file_path(Dossier, 'manifeste.pl', Fichier),
+    ( exists_file(Fichier) -> true ; erreur(manifeste_absent(Passe, Fichier)) ),
+    catch(lire_fichier_k(Fichier, manifeste, Termes), error(k_lecture(_, _, Detail), _),
+          erreur(manifeste_illisible(Passe, Fichier, Detail))),
+    attendu_du_manifeste(Passe, Regle, Rang2),
+    terme_du_manifeste(Passe, Fichier, Termes, regle_pivot_dbnary, Regle0),
+    ( Regle0 == Regle -> true ; erreur(manifeste_inattendu(Passe, Fichier, regle_pivot_dbnary(Regle0), attendu(Regle))) ),
+    terme_du_manifeste(Passe, Fichier, Termes, pivot_rang_2, Rang20),
+    ( Rang20 == Rang2 -> true ; erreur(manifeste_inattendu(Passe, Fichier, pivot_rang_2(Rang20), attendu(Rang2))) ),
+    terme_du_manifeste(Passe, Fichier, Termes, empreinte_k, H).
+attendu_du_manifeste(passe_1, pivot_sens_a_sens_0_2, cache).
+attendu_du_manifeste(passe_2, pivot_sens_a_sens_0_2, visible_marque).
+% le terme Nom/1 du manifeste, présent une seule fois : absent (un K antérieur aux rangs) ou répété, aucun choix n'est fait
+terme_du_manifeste(Passe, Fichier, Termes, Nom, Valeur) :-
+    findall(V, ( member(T, Termes), T =.. [Nom, V] ), Vs),
+    (   Vs = [Valeur] -> true
+    ;   Vs == [] -> erreur(manifeste_sans_terme(Passe, Fichier, Nom/1))
+    ;   erreur(manifeste_terme_repete(Passe, Fichier, Nom/1))
+    ).
+
+% chaque ligne de la passe est celle du K du manifeste : versions.k porte « empreinte(H) »
+lignes_du_manifeste(Passe, m(Fichier, H), Ls) :-
+    format(string(Marque), "empreinte(~w)", [H]),
+    maplist(ligne_du_manifeste(Passe, Fichier, Marque), Ls).
+ligne_du_manifeste(Passe, Fichier, Marque, R) :-
+    get_dict(version, R, V),
+    (   string(V), sub_string(V, _, _, _, Marque) -> true
+    ;   get_dict(document, R, Id), erreur(empreinte_de_k_differente_du_manifeste(Passe, Id, Fichier, attendu(Marque), versions_k(V)))
+    ).
+
+% la citation d'un manifeste au rapport
+cite(aucun, null).
+cite(m(Fichier, H), _{chemin: C, empreinte_k: E}) :- atom_string(Fichier, C), atom_string(H, E).
 
 % --- La lecture : chaque ligne est contrôlée à la frontière ------------------------------------------------------------
 
@@ -159,11 +217,12 @@ preuve_de(L, _, N, P) :-
 
 % --- Les contrôles entre les passes ------------------------------------------------------------------------------------
 
-controler(L1s, L2s) :-
+controler(M1, L1s, M2, L2s) :-
     L1s = [Premiere|_], Ref = Premiere.hors_k,
     maplist(memes_reglages(passe_1, Ref), L1s),
     un_seul_k(passe_1, L1s),
     rangs_publies(passe_1, Premiere),
+    lignes_du_manifeste(passe_1, M1, L1s),
     identifiants(passe_1, L1s, Ids1, Nuls1),
     maplist(passe_1_de_rang_1, L1s),
     (   L2s == aucune -> true
@@ -171,6 +230,7 @@ controler(L1s, L2s) :-
         un_seul_k(passe_2, L2s),
         L2s = [Seconde|_],
         rangs_publies(passe_2, Seconde),
+        lignes_du_manifeste(passe_2, M2, L2s),
         k_compatibles(Premiere, Seconde),
         identifiants(passe_2, L2s, Ids2, Nuls2),
         (   Ids1 == Ids2, Nuls1 == Nuls2 -> true
@@ -207,7 +267,8 @@ un_seul_k(Passe, Ls) :-
     ( Ks = [_] -> true ; erreur(plusieurs_k_dans_une_passe(Passe, Ks)) ).
 passe_de([R|_], K) :- get_dict(version, R, K).
 
-% F1 : une passe dont le K ne publie pas les rangs (un K antérieur au marquage) n'est pas une des deux passes
+% F1 : une passe dont le K ne publie pas les rangs n'est pas une des deux passes. Cela ne refuse que l'adaptateur historique (tout K
+% compilé publie) : ce sont les manifestes qui distinguent les passes (manifeste_de/3)
 rangs_publies(Passe, Resume) :-
     get_dict(k, Resume, k(_, _, Publication)),
     ( Publication == "publies" -> true ; erreur(rangs_non_publies(Passe, Publication)) ).

@@ -17,7 +17,8 @@
       sortie_noyau : rang_d_une_preuve/3, rang_d_un_code/2, usage_d_un_code/8 (Rang en 7e argument), k_rangs/2,
                      codes_vers_json/5 (liste déjà dans l'ordre de B4) ;
       protocole    : versions_protocole/1, version_protocole/1, valider_sortie/2, valider_manifeste/2 ;
-      outil        : swipl outils/sortie/fusion_rangs.pl --passe1 S1 [--passe2 S2] --sortie F --rapport R ; codes 0, 1, 2 ;
+      outil        : swipl outils/sortie/fusion_rangs.pl --passe1 S1 --k1 K1 [--passe2 S2 --k2 K2] --sortie F --rapport R ;
+                     codes 0, 1, 2 (Révision 6 : K1, K2 dossiers contenant manifeste.pl) ;
                      rapport : codes_rang_1, codes_rang_2, codes_rang_2_sans_preuve_acceptee, documents_sans_rang_2.
 
     CE QUE LA SPEC NE FIXE PAS, et comment les tests le traitent :
@@ -51,7 +52,12 @@
       rangs_r5           les quatre contrôles de la réserve R5 ;
       rangs_reserves_generative  F1, F2, F3, F5 sur des cas tirés au hasard (mêmes graine et variables que ci-dessus) ;
       rangs_a1_par_fait  Révision 5 de A1 (docs/PIVOT_SENS_A_SENS.md § 3 bis) : le rang d'un fait, « toutes les relations
-                         citées » ; rang_relation(R, N) avec N différent de 2 ; générateur (marquage tiré au hasard).  */
+                         citées » ; rang_relation(R, N) avec N différent de 2 ; générateur (marquage tiré au hasard) ;
+      rangs_revision_6   Révision 6 : G1 (la fusion contrôle les manifestes des deux K) et G2 (un rang_relation(R, N) avec N
+                         différent de 2 refuse la sortie, même si R n'est cité par aucune preuve).
+
+    Les appels de la fusion des autres groupes passent --k1 / --k2 avec des manifestes conformes, déduits de la première ligne
+    de chaque passe (k_conforme/4) ; les versions.k de ces passes portent donc « empreinte(<hex>) ».  */
 
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -797,8 +803,10 @@ test(manifeste_1_7) :-
 
 % deux passes : même moteur, mêmes base et réglages ; K différent (version)
 % F1 (R3) : les deux passes ont k_rangs "publies" (le K de la passe 1 définit rang_relation/2, sans relation de rang 2 visible)
-versions_de_passe(1, V) :- versions_16(V0), V = V0.put(_{k: "k-04/passe-1 sha256:11", k_rangs: "publies"}).
-versions_de_passe(2, V) :- versions_16(V0), V = V0.put(_{k: "k-04/passe-2 sha256:22", k_rangs: "publies"}).
+% Révision 6 (G1 a) : versions.k contient « empreinte(<hex>) », l'empreinte_k du manifeste de la passe
+k_de_passe(1, "k-04/passe-1 sha256:11 ; empreinte(11)").
+k_de_passe(2, "k-04/passe-2 sha256:22 ; empreinte(22)").
+versions_de_passe(P, V) :- versions_16(V0), k_de_passe(P, K), V = V0.put(_{k: K, k_rangs: "publies"}).
 
 doc_de_passe(P, Id, Codes, D) :- versions_de_passe(P, V), document_de("1.7", V, Codes, D0), put_dict(document, D0, Id, D).
 
@@ -848,14 +856,35 @@ fusion(Ds1, Ds2, Res) :-
 fusion_dans(Dos, Ds1, Ds2, Res) :-
     directory_file_path(Dos, 's1.jsonl', F1), directory_file_path(Dos, 's2.jsonl', F2),
     directory_file_path(Dos, 'f.jsonl', F), directory_file_path(Dos, 'r.json', R),
-    ecrire_jsonl(F1, Ds1),
-    (   Ds2 == aucune -> A2 = [] ; ecrire_jsonl(F2, Ds2), A2 = ['--passe2', F2] ),
-    append([['--passe1', F1], A2, ['--sortie', F, '--rapport', R]], Args),
+    ecrire_jsonl(F1, Ds1), k_conforme(Dos, 1, Ds1, K1),
+    (   Ds2 == aucune -> A2 = [] ; ecrire_jsonl(F2, Ds2), k_conforme(Dos, 2, Ds2, K2), A2 = ['--passe2', F2, '--k2', K2] ),
+    append([['--passe1', F1, '--k1', K1], A2, ['--sortie', F, '--rapport', R]], Args),
     lancer_outil(Args, Code, Err),
     (   Code == 0
     ->  lire_jsonl(F, Fs), read_file_to_string(R, TR, [encoding(utf8)]), atom_json_dict(TR, Rap, []),
         lire_jsonl(F1, L1s), Res = ok(Fs, Rap, L1s)
     ;   ( exists_file(F) -> Presente = true ; Presente = false ), Res = refus(Code, Err, Presente) ).
+
+% Révision 6 (G1) : les manifestes jouets. Le manifeste conforme de la passe P d'empreinte H
+manifeste_conforme(P, H, [ version_specification('0.3'), mode(attestees_seules),
+                           regle_pivot_dbnary(pivot_sens_a_sens_0_2), pivot_rang_2(R2), empreinte_k(A) ]) :-
+    rang_2_de_passe(P, R2), atom_string(A, H).
+rang_2_de_passe(1, cache).
+rang_2_de_passe(2, visible_marque).
+
+ecrire_manifeste(K, Termes) :-
+    make_directory(K), directory_file_path(K, 'manifeste.pl', F),
+    setup_call_cleanup(open(F, write, O, [encoding(utf8)]),
+                       forall(member(T, Termes), format(O, "~q.~n", [T])), close(O)).
+
+% le dossier K conforme d'une passe : l'empreinte est celle de sa première ligne (une ligne qui en diffère reste fautive)
+k_conforme(Dos, P, [D|_], K) :-
+    empreinte_de_ligne(D, H), manifeste_conforme(P, H, Termes),
+    atom_concat(k, P, Nom), directory_file_path(Dos, Nom, K), ecrire_manifeste(K, Termes).
+empreinte_de_ligne(D, H) :-
+    get_dict(versions, D, V), get_dict(k, V, S),
+    once(sub_string(S, B, L, _, "empreinte(")), Debut is B + L, sub_string(S, Debut, _, 0, Reste),
+    split_string(Reste, ")", "", [H|_]).
 
 fusion_ok(Ds1, Ds2, Fs, Rap) :-
     fusion(Ds1, Ds2, Res),
@@ -906,7 +935,7 @@ test(rang_1_est_la_passe_1_rang_2_la_difference) :-
 test(sans_passe_2) :-
     base_1("d1", A), fusion([A], aucune, Res), assertion(Res = ok(_, _, _)), Res = ok([F], Rap, [L1]),
     assertion(F.codes =@= L1.codes),
-    assertion(F.versions.rangs.passe_1 == "k-04/passe-1 sha256:11"), assertion(F.versions.rangs.passe_2 == null),
+    k_de_passe(1, K1), assertion(F.versions.rangs.passe_1 == K1), assertion(F.versions.rangs.passe_2 == null),
     assertion(Rap.codes_rang_2 == 0), doc_conforme(F).
 
 % E3 : versions.rangs = les empreintes des deux K ; les autres champs sont ceux de la passe 1 (R2)
@@ -916,8 +945,9 @@ test(les_champs_du_document_sont_ceux_de_la_passe_1) :-
     put_dict(_{diagnostic: _{sans_suffisante: ["9Z"], preuves_avant_interruption: []},
                couts_ms: _{lecture: 7, compilation: 7, indexation: 7, raisonnement: 7, verification: 7}}, B0, B),
     fusion([A], [B], Res), assertion(Res = ok(_, _, _)), Res = ok([F], _, [L1]),
-    assertion(F.versions.rangs.passe_1 == "k-04/passe-1 sha256:11"),
-    assertion(F.versions.rangs.passe_2 == "k-04/passe-2 sha256:22"),
+    k_de_passe(1, K1), k_de_passe(2, K2),
+    assertion(F.versions.rangs.passe_1 == K1),
+    assertion(F.versions.rangs.passe_2 == K2),
     del_dict(rangs, F.versions, _, V), assertion(V =@= L1.versions),
     del_dict(versions, F, _, F1), del_dict(codes, F1, _, F2),
     del_dict(versions, L1, _, M1), del_dict(codes, M1, _, M2),
@@ -927,7 +957,7 @@ test(les_champs_du_document_sont_ceux_de_la_passe_1) :-
 test(passe_2_sans_code_nouveau, [forall(member(Ns, [["1A", "2B"], ["2B"], []]))]) :-
     base_1("d1", A), maplist([N, C]>>c2(N, sous_connaissance, C), Ns, Cs), doc_de_passe(2, "d1", Cs, B0), completer(B0, B),
     fusion([A], [B], Res), assertion(Res = ok(_, _, _)), Res = ok([F], Rap, [L1]),
-    assertion(F.codes =@= L1.codes), assertion(F.versions.rangs.passe_2 == "k-04/passe-2 sha256:22"),
+    assertion(F.codes =@= L1.codes), k_de_passe(2, K2), assertion(F.versions.rangs.passe_2 == K2),
     assertion(Rap.codes_rang_2 == 0), assertion(Rap.documents_sans_rang_2 == []), doc_conforme(F).
 
 test(passe_1_sans_code) :-
@@ -1043,7 +1073,7 @@ test(meme_identifiant_autre_langue_ou_genre_arret, [forall(member(Cas, [langue, 
     refus_nomme([A], [B]).
 
 test(passe_d_un_protocole_anterieur_arret) :-
-    base_1("d1", A), code_16("3C", exploratoire, C), doc16([C], B), refus_nomme([A], [B]).
+    base_1("d1", A), code_16("3C", exploratoire, C), doc16([C], B0), avec_k("22", B0, B), refus_nomme([A], [B]).
 
 test(ligne_illisible_arret) :-
     base_1("d1", A),
@@ -1059,7 +1089,8 @@ illisible(Dos, A, Code, Presente) :-
     directory_file_path(Dos, 'f.jsonl', F), directory_file_path(Dos, 'r.json', R),
     ecrire_jsonl(F1, [A]),
     setup_call_cleanup(open(F2, write, O, [encoding(utf8)]), format(O, "{pas du json~n", []), close(O)),
-    lancer_outil(['--passe1', F1, '--passe2', F2, '--sortie', F, '--rapport', R], Code, _),
+    k_conforme(Dos, 1, [A], K1), k_conforme(Dos, 2, [A], K2),
+    lancer_outil(['--passe1', F1, '--k1', K1, '--passe2', F2, '--k2', K2, '--sortie', F, '--rapport', R], Code, _),
     ( exists_file(F) -> Presente = true ; Presente = false ).
 
 atom_json_dict_de(D0, D) :-
@@ -1777,3 +1808,247 @@ cas_a1(G, I, [Classe|Sortes]) :-
     ( rang_preuve(K, P, Obs) -> true ; Obs = echec ),
     (   Obs == Att -> true
     ;   echec_du_cas(G, I, rang_par_fait(k(K, Marquees), provenances(Provs), attendu(Att), observe(Obs))) ).
+
+% ------------------------------------------------------------------------------------------------------------------
+% Révision 6.
+% G1 : « --k1 obligatoire ; --k2 obligatoire ssi --passe2. K1/K2 sont des dossiers contenant manifeste.pl. Exigences, chacune
+% refusée par code de sortie 1, aucune sortie écrite, message « fusion_rangs : ... » : (a) empreinte_k du manifeste =
+% l'empreinte écrite dans versions.k de chaque ligne de la passe ; (b) passe 1 : regle_pivot_dbnary(pivot_sens_a_sens_0_2) et
+% pivot_rang_2(cache) ; passe 2 : pivot_sens_a_sens_0_2 et visible_marque ; terme absent, autre valeur => refus. Option
+% manquante => code 2. Le rapport cite les deux manifestes. »
+% G2 : « Une sortie 1.7 produite avec un K dont un fait rang_relation(R, N) a N différent de 2 est refusée (erreur) même si R
+% n'est cité par aucune preuve. »
+
+% des empreintes de la forme réelle (64 chiffres hexadécimaux) : l'une commence par un chiffre, l'autre par une lettre
+h_r6(1, "3f9a0c1e5b7d2468ace013579bdf2468ace013579bdf2468ace013579bdf2468").
+h_r6(2, "c41d8e2a96b0357fdb9753102eca8642fdb9753102eca8642fdb9753102eca86").
+h_r6(3, "9b27e4f0a1c3d5e7f9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5").
+
+% les lignes : deux documents par passe, versions.k à l'empreinte voulue
+lignes_r6(P, H1, H2, [A, B]) :-
+    ( P == 1 -> base_1("d1", A0), base_1("d2", B0) ; base_2("d1", A0), base_2("d2", B0) ),
+    avec_k(H1, A0, A), avec_k(H2, B0, B).
+lignes_r6(P, Ds) :- h_r6(P, H), lignes_r6(P, H, H, Ds).
+manifeste_r6(P, T) :- h_r6(P, H), manifeste_conforme(P, H, T).
+
+sans_terme(Nom, T0, T) :- exclude([X]>>functor(X, Nom, 1), T0, T), assertion(T \== T0).
+changer_terme(Nouveau, T0, [Nouveau|T]) :- functor(Nouveau, Nom, 1), sans_terme(Nom, T0, T).
+
+% lancer_r6(+Lignes1, +K1, +Lignes2, +K2, -res(Code, Erreur, SortiePresente, TexteRapport, Docs, Dossiers))
+% K : termes(Ts) | sans_option (pas de --kN) | sans_manifeste (dossier vide) ; Lignes2 : aucune (pas de --passe2)
+lancer_r6(Ds1, K1, Ds2, K2, Res) :- avec_dossier(Dos, lancer_r6_dans(Dos, Ds1, K1, Ds2, K2, Res)).
+lancer_r6_dans(Dos, Ds1, K1, Ds2, K2, res(Code, Err, Presente, TexteR, Fs, [D1, D2])) :-
+    directory_file_path(Dos, 's1.jsonl', F1), directory_file_path(Dos, 's2.jsonl', F2),
+    directory_file_path(Dos, 'f.jsonl', F), directory_file_path(Dos, 'r.json', R),
+    directory_file_path(Dos, 'manifeste_k_premier', D1), directory_file_path(Dos, 'manifeste_k_second', D2),
+    ecrire_jsonl(F1, Ds1), option_k_r6('--k1', D1, K1, O1),
+    ( Ds2 == aucune -> P2 = [] ; ecrire_jsonl(F2, Ds2), P2 = ['--passe2', F2] ),
+    option_k_r6('--k2', D2, K2, O2),
+    append([['--passe1', F1], O1, P2, O2, ['--sortie', F, '--rapport', R]], Args),
+    lancer_outil(Args, Code, Err),
+    ( exists_file(F) -> Presente = true ; Presente = false ),
+    ( exists_file(R) -> read_file_to_string(R, TexteR, [encoding(utf8)]) ; TexteR = "" ),
+    ( Code == 0, Presente == true -> lire_jsonl(F, Fs) ; Fs = [] ).
+option_k_r6(_, _, sans_option, []).
+option_k_r6(Opt, D, termes(Ts), [Opt, D]) :- ecrire_manifeste(D, Ts).
+option_k_r6(Opt, D, sans_manifeste, [Opt, D]) :- make_directory(D).
+
+% refus d'une exigence : code 1, message de l'outil, aucune sortie écrite
+refus_r6(Ds1, K1, Ds2, K2) :-
+    maplist(doc_conforme, Ds1), ( Ds2 == aucune -> true ; maplist(doc_conforme, Ds2) ),
+    lancer_r6(Ds1, K1, Ds2, K2, res(Code, Err, Presente, _, _, _)),
+    assertion(Code-Presente == 1-false), assertion(contient(Err, "fusion_rangs : ")).
+usage_r6(Ds1, K1, Ds2, K2) :-
+    lancer_r6(Ds1, K1, Ds2, K2, res(Code, _, Presente, _, _, _)), assertion(Code-Presente == 2-false).
+
+% le défaut D porte sur le manifeste de la passe Passe ; l'autre reste conforme
+refus_du_manifeste(Passe, Defaut) :-
+    lignes_r6(1, Ds1), lignes_r6(2, Ds2), manifeste_r6(1, T1), manifeste_r6(2, T2),
+    (   Passe == 1 -> call(Defaut, T1, X1), refus_r6(Ds1, termes(X1), Ds2, termes(T2))
+    ;   call(Defaut, T2, X2), refus_r6(Ds1, termes(T1), Ds2, termes(X2)) ).
+
+% production d'une sortie 1.7 par le module de sortie : versions.k_rangs et les codes traduits
+issue_production(K, Cs, Issue) :-
+    catch(( k_rangs_de(K, _), json(K, Cs, Js) -> Issue = sortie(Js) ; Issue = echec ), E,
+          ( E = error(F, _), nonvar(F), F \= existence_error(_, _), F \== instantiation_error
+            -> Issue = erreur(F) ; Issue = autre(E) )).
+
+codes_g2(sans_code, []).
+codes_g2(sans_preuve, [c('g2_nu', non_certifie, [], compilee)]).
+codes_g2(rang_1, [c('g2_r1', conditionnel, [P-"accepte"], compilee)]) :- p_rang1(1, P).
+codes_g2(rang_2, [c('g2_r2', conditionnel, [P-"accepte"], compilee)]) :- p_rang2(1, P).
+codes_g2(lecture_seule, [c('g2_le', conditionnel, [P-"accepte"], compilee)]) :- hl(1, H), preuve_fx(1, [H], P).
+
+:- begin_tests(rangs_revision_6).
+
+% --- G1, positifs ---------------------------------------------------------------------------------------------------
+test(g1_conforme_accepte) :-
+    lignes_r6(1, Ds1), lignes_r6(2, Ds2), manifeste_r6(1, T1), manifeste_r6(2, T2),
+    maplist(doc_conforme, Ds1), maplist(doc_conforme, Ds2),
+    lancer_r6(Ds1, termes(T1), Ds2, termes(T2), res(Code, Err, Presente, _, Fs, _)),
+    ( Code == 0 -> true ; format(user_error, "refus inattendu : ~w~n", [Err]) ),
+    assertion(Code-Presente == 0-true), assertion(length(Fs, 2)),
+    forall(member(F, Fs), ( rangs_de_doc(F, Rs), assertion(Rs == ["1A"-1, "2B"-1, "3C"-2, "4D"-2]), doc_conforme(F) )).
+
+test(g1_sans_passe2_k1_conforme_accepte) :-
+    lignes_r6(1, Ds1), manifeste_r6(1, T1),
+    lancer_r6(Ds1, termes(T1), aucune, sans_option, res(Code, _, Presente, _, Fs, _)),
+    assertion(Code-Presente == 0-true), assertion(length(Fs, 2)),
+    forall(member(F, Fs), ( rangs_de_doc(F, Rs), assertion(Rs == ["1A"-1, "2B"-1]), doc_conforme(F) )).
+
+% « le rapport cite les deux manifestes » : la forme n'est pas fixée ; l'empreinte ou le dossier de chacun doit y figurer
+test(g1_le_rapport_cite_les_deux_manifestes) :-
+    lignes_r6(1, Ds1), lignes_r6(2, Ds2), manifeste_r6(1, T1), manifeste_r6(2, T2), h_r6(1, H1), h_r6(2, H2),
+    lancer_r6(Ds1, termes(T1), Ds2, termes(T2), res(Code, _, _, Texte, _, [D1, D2])),
+    assertion(Code == 0),
+    assertion(( contient(Texte, H1) -> true ; contient(Texte, D1) )),
+    assertion(( contient(Texte, H2) -> true ; contient(Texte, D2) )).
+
+% --- G1, négatifs -----------------------------------------------------------------------------------------------------
+test(g1_k1_et_k2_inverses_refuse) :-
+    lignes_r6(1, Ds1), lignes_r6(2, Ds2), manifeste_r6(1, T1), manifeste_r6(2, T2),
+    refus_r6(Ds1, termes(T2), Ds2, termes(T1)).
+
+test(g1_regle_0_1_refusee, [forall(member(Passe, [1, 2]))]) :-
+    refus_du_manifeste(Passe, changer_terme(regle_pivot_dbnary(pivot_traduction_anglaise_0_1))).
+
+test(g1_passe1_en_regle_0_1_sans_passe2_refusee) :-
+    lignes_r6(1, Ds1), manifeste_r6(1, T1), changer_terme(regle_pivot_dbnary(pivot_traduction_anglaise_0_1), T1, X),
+    refus_r6(Ds1, termes(X), aucune, sans_option).
+
+test(g1_pivot_rang_2_d_une_autre_valeur_refuse,
+     [forall(member(Passe-V, [1-visible_marque, 2-cache, 1-visible, 2-visible]))]) :-
+    refus_du_manifeste(Passe, changer_terme(pivot_rang_2(V))).
+
+test(g1_passe1_visible_marque_sans_passe2_refusee) :-
+    lignes_r6(1, Ds1), manifeste_r6(1, T1), changer_terme(pivot_rang_2(visible_marque), T1, X),
+    refus_r6(Ds1, termes(X), aucune, sans_option).
+
+test(g1_terme_absent_refuse,
+     [forall(( member(Passe, [1, 2]), member(Nom, [pivot_rang_2, regle_pivot_dbnary, empreinte_k]) ))]) :-
+    refus_du_manifeste(Passe, sans_terme(Nom)).
+
+% (a) « chaque ligne » : une seule ligne diffère, la première ou la seconde
+test(g1_empreinte_differente_sur_une_seule_ligne_refusee,
+     [forall(( member(Passe, [1, 2]), member(Ligne, [premiere, seconde]) ))]) :-
+    h_r6(Passe, H), h_r6(3, X),
+    ( Ligne == premiere -> lignes_r6(Passe, X, H, Ds) ; lignes_r6(Passe, H, X, Ds) ),
+    manifeste_r6(1, T1), manifeste_r6(2, T2),
+    ( Passe == 1 -> Ds1 = Ds, lignes_r6(2, Ds2) ; lignes_r6(1, Ds1), Ds2 = Ds ),
+    refus_r6(Ds1, termes(T1), Ds2, termes(T2)).
+
+% (a) seul : toutes les lignes portent le même K, le manifeste une autre empreinte ; limites : préfixe et prolongement
+test(g1_manifeste_d_une_autre_empreinte_refuse,
+     [forall(( member(Passe, [1, 2]), member(Cas, [autre, prefixe, prolongee]) ))]) :-
+    h_r6(Passe, H),
+    (   Cas == autre -> h_r6(3, X)
+    ;   Cas == prefixe -> sub_string(H, 0, 16, _, X)
+    ;   string_concat(H, "0", X) ),
+    atom_string(A, X),
+    refus_du_manifeste(Passe, changer_terme(empreinte_k(A))).
+
+% limite : versions.k sans « empreinte(...) » : rien à comparer, pas d'acceptation silencieuse
+test(g1_versions_k_sans_empreinte_refuse, [forall(member(Passe-K, [1-"k-04", 2-"k-04", 1-nue, 2-nue]))]) :-
+    ( K == nue -> h_r6(Passe, S) ; S = K ),                  % l'empreinte écrite hors de « empreinte(...) »
+    lignes_r6(1, L1), lignes_r6(2, L2), manifeste_r6(1, T1), manifeste_r6(2, T2),
+    (   Passe == 1 -> maplist(changer_version(k, S), L1, Ds1), Ds2 = L2
+    ;   Ds1 = L1, maplist(changer_version(k, S), L2, Ds2) ),
+    refus_r6(Ds1, termes(T1), Ds2, termes(T2)).
+
+% limite : dossier sans manifeste.pl, ou manifeste vide : tous les termes sont absents
+test(g1_sans_manifeste_refuse, [forall(( member(Passe, [1, 2]), member(Cas, [sans_manifeste, termes([])]) ))]) :-
+    lignes_r6(1, Ds1), lignes_r6(2, Ds2), manifeste_r6(1, T1), manifeste_r6(2, T2),
+    ( Passe == 1 -> K1 = Cas, K2 = termes(T2) ; K1 = termes(T1), K2 = Cas ),
+    refus_r6(Ds1, K1, Ds2, K2).
+
+% --- G1, erreurs d'usage ----------------------------------------------------------------------------------------------
+test(g1_k2_manquant_avec_passe2_code_2) :-
+    lignes_r6(1, Ds1), lignes_r6(2, Ds2), manifeste_r6(1, T1), usage_r6(Ds1, termes(T1), Ds2, sans_option).
+
+test(g1_k1_manquant_code_2) :-
+    lignes_r6(1, Ds1), lignes_r6(2, Ds2), manifeste_r6(2, T2),
+    usage_r6(Ds1, sans_option, Ds2, termes(T2)), usage_r6(Ds1, sans_option, aucune, sans_option).
+
+% --- G1, générateur : défauts tirés au hasard ; l'outil accepte si et seulement si aucune exigence n'est violée --------
+test(g1_generatif) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N0), N is max(60, N0 // 16),
+    numlist(1, N, Is), maplist(cas_g1(G), Is, Attendus),
+    assertion(( memberchk(0, Attendus), memberchk(1, Attendus) )).
+
+cas_g1(G, I, Att) :-
+    un_de([oui, oui, oui, non], Seconde),
+    manifeste_au_hasard(1, T1, H1, Ok1), ligne_au_hasard(1, Ds1, H1, OkL1),
+    (   Seconde == oui -> manifeste_au_hasard(2, T2, H2, Ok2), ligne_au_hasard(2, Ds2, H2, OkL2), K2 = termes(T2)
+    ;   Ds2 = aucune, K2 = sans_option, Ok2 = oui, OkL2 = oui ),
+    ( [Ok1, Ok2, OkL1, OkL2] == [oui, oui, oui, oui] -> Att = 0 ; Att = 1 ),
+    lancer_r6(Ds1, termes(T1), Ds2, K2, res(Code, Err, Presente, _, _, _)),
+    ( Att == 0 -> PresAtt = true ; PresAtt = false ),
+    (   Code-Presente == Att-PresAtt -> true
+    ;   echec_du_cas(G, I, g1(manifestes(T1, K2), lignes([Ok1, Ok2, OkL1, OkL2]), attendu(Att), observe(Code, Presente, Err))) ).
+
+% le manifeste de la passe P : conforme le plus souvent ; H : l'empreinte que la passe devrait porter
+manifeste_au_hasard(P, T, H, Ok) :-
+    h_r6(P, H), manifeste_r6(P, T0),
+    (   maybe(0.75) -> T1 = T0, Ok = oui
+    ;   Ok = non, rang_2_de_passe(P, Bon), h_r6(3, X), atom_string(AX, X),
+        un_de([ sans(pivot_rang_2), sans(regle_pivot_dbnary), sans(empreinte_k),
+                mis(regle_pivot_dbnary(pivot_traduction_anglaise_0_1)), mis(pivot_rang_2(autre)),
+                mis(pivot_rang_2(_)), mis(empreinte_k(AX)) ], D),
+        ( D = mis(pivot_rang_2(V)), var(V) -> ( Bon == cache -> V = visible_marque ; V = cache ) ; true ),
+        ( D = sans(Nom) -> sans_terme(Nom, T0, T1) ; D = mis(Terme), changer_terme(Terme, T0, T1) ) ),
+    random_permutation(T1, T).
+
+ligne_au_hasard(P, Ds, H, Ok) :-
+    h_r6(3, X),
+    (   maybe(0.85) -> lignes_r6(P, H, H, Ds), Ok = oui
+    ;   Ok = non, un_de([1-1, 1-0, 0-1], M), ( M == 1-1 -> lignes_r6(P, X, X, Ds)
+                                             ; M == 1-0 -> lignes_r6(P, X, H, Ds) ; lignes_r6(P, H, X, Ds) ) ).
+
+% --- G2 ---------------------------------------------------------------------------------------------------------------
+% positif : des faits de rang 2 seulement, dont sur une relation que personne ne cite
+test(g2_tous_les_faits_a_2_accepte, [forall(member(S, [sans_code, sans_preuve, rang_1, rang_2, lecture_seule])),
+                                     cleanup(marquer(k_mauvais, []))]) :-
+    marquer(k_mauvais, [r2a-2, jamais_citee-2]), codes_g2(S, Cs), issue_production(k_mauvais, Cs, Issue),
+    assertion(Issue = sortie(_)).
+
+% négatif et limites : la relation fautive n'est citée par aucune preuve ; y compris sans code et sans preuve
+test(g2_fait_autre_que_2_non_cite_refuse,
+     [forall(( member(S, [sans_code, sans_preuve, rang_1, rang_2, lecture_seule]), member(N, [1, 3]) )),
+      cleanup(marquer(k_mauvais, []))]) :-
+    marquer(k_mauvais, [r2a-2, jamais_citee-N]), codes_g2(S, Cs), issue_production(k_mauvais, Cs, Issue),
+    assertion(Issue = erreur(_)).
+
+test(g2_valeur_autre_que_l_entier_2_refusee,
+     [forall(member(N, [0, -2, "2", '2', 2.0, null])), cleanup(marquer(k_mauvais, []))]) :-
+    marquer(k_mauvais, [jamais_citee-N]), codes_g2(rang_1, Cs), issue_production(k_mauvais, Cs, Issue),
+    assertion(Issue = erreur(_)).
+
+% limite : le fait fautif vient après de nombreux faits conformes, ou après un fait conforme de la même relation citée
+test(g2_fait_fautif_lu_tard_refuse,
+     [forall(member(S-Cas, [rang_1-apres_cent, rang_2-apres_cent, sans_code-apres_cent,
+                            rang_2-meme_relation, rang_1-meme_relation, sans_code-meme_relation])),
+      cleanup(marquer(k_mauvais, []))]) :-
+    (   Cas == apres_cent
+    ->  numlist(1, 100, Js), maplist([J, R-2]>>atom_concat(rg_, J, R), Js, F0), append(F0, [tardive-3], Faits)
+    ;   Faits = [r2a-2, r2b-2, r2a-3] ),
+    marquer(k_mauvais, Faits), codes_g2(S, Cs), issue_production(k_mauvais, Cs, Issue), assertion(Issue = erreur(_)).
+
+test(g2_generatif, [cleanup(marquer(k_mauvais, []))]) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N0), N is max(100, N0 // 4),
+    numlist(1, N, Is), maplist(cas_g2(G), Is, Attendus),
+    assertion(( memberchk(sortie, Attendus), memberchk(erreur, Attendus) )).
+
+cas_g2(G, I, Att) :-
+    random_between(0, 6, Nf), numlist_ou_vide(Nf, Xs),
+    maplist([X, R-2]>>( un_de([r1b, r2a, r2b, zz1, zz2], B), atom_concat(B, '', R), integer(X) ), Xs, Bons),
+    (   maybe(0.5)
+    ->  Att = erreur, un_de([r1b, r2a, r2b, zz1, zz3], Rm), un_de([1, 3, 0, -1, "2", 2.0, trois], Nm),
+        random_between(0, Nf, Pos), length(Avant, Pos), append(Avant, Apres, Bons), append(Avant, [Rm-Nm|Apres], Faits)
+    ;   Att = sortie, Faits = Bons ),
+    marquer(k_mauvais, Faits),
+    random_between(0, 3, Nc), ( Nc =:= 0 -> Cs = [] ; melange(Nc, 0, Cs) ),
+    issue_production(k_mauvais, Cs, Issue),
+    (   functor(Issue, Att, 1) -> true
+    ;   echec_du_cas(G, I, g2(faits(Faits), codes(Cs), attendu(Att), observe(Issue))) ).
+
+:- end_tests(rangs_revision_6).

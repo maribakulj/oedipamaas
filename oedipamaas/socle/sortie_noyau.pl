@@ -99,7 +99,8 @@
     document, `interruption_diagnostique`. Elle n'ajoute aucune raison de non-établissement.
     Le protocole 1.7 : les propositions en deux rangs (docs/USAGES_SORTIE.md, § 3, règle 5). K peut publier `rang_relation(R, 2)` pour
     une relation R (l'identifiant atomique des `rel(R)` de ses provenances `prov_k/2`) ; aucun autre rang n'est publié (un autre
-    nombre pour une relation citée par une preuve est un domain_error), et une relation sans ce fait est de rang 1. Chaque preuve
+    nombre pour une relation, citée ou non, est un domain_error dès le premier document), et une relation sans ce fait est de
+    rang 1. Chaque preuve
     porte `rang` (2 si l'une de ses hypothèses est de rang 2 : sa provenance cite au moins une relation et toutes celles qu'elle
     cite sont de second rang, docs/PIVOT_SENS_A_SENS.md, § 3 bis ; sinon 1) ; chaque code porte
     `usage.rang` (2 si toutes ses preuves acceptées, au moins une, sont de rang 2 ; sinon 1) ; les codes de rang 1 précèdent ceux
@@ -142,6 +143,7 @@ kctx(KCtx, _, _, _) :- domain_error(contexte_de_k, KCtx).
 codes_vers_json(Langue, Reglage, Codes, KCtx0, sortie(Js, Ecartes, SansSuff, Complet)) :-
     reglage_complet(Reglage, Reg),
     kctx(KCtx0, K, Version, Usage),
+    controler_les_rangs(K, Version),
     must_be(list, Codes),
     ( forall(member(C, Codes), C = code(_, _, _, annexe(_, _))) -> true ; domain_error(codes_du_noyau, Codes) ),
     Reg = r(_, _, _, Verdicts, _),
@@ -259,6 +261,22 @@ rang_d_une_provenance(K, Items, Rang) :-
     sort(Rs0, Rs),
     include(relation_de_second_rang(K), Rs, Seconds),
     ( Rs \== [], Seconds == Rs -> Rang = 2 ; Rang = 1 ).
+
+% controler_les_rangs(+K, +Version) : K qui publie les rangs ne publie que des rang_relation(R, 2) : tout autre rang, d'une
+% relation citée ou non, est une erreur dès le premier document. Tout le prédicat est lu une fois par processus et par K : le
+% succès est mémorisé sous la version de K (empreinte comprise) et, comme la signature de K du noyau, la génération du
+% prédicat ; un échec n'est pas mémorisé.
+:- dynamic rangs_controles/3.
+controler_les_rangs(K, Version) :-
+    (   \+ k_definit_les_rangs(K) -> true
+    ;   ( predicate_property(K:rang_relation(_, _), last_modified_generation(G)) -> true ; G = statique ),
+        (   rangs_controles(K, Version, G) -> true
+        ;   (   K:rang_relation(R, N), N \== 2
+            ->  findall(M, K:rang_relation(R, M), Ms0), sort(Ms0, Ms), domain_error(rang_de_relation_publie, R-Ms)
+            ;   assertz(rangs_controles(K, Version, G))
+            )
+        )
+    ).
 
 % K publie rang_relation(R, 2) seulement : un autre rang pour une relation citée est une erreur, jamais ignoré
 relation_de_second_rang(K, R) :-
