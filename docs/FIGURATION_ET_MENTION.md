@@ -142,7 +142,7 @@ passe par les sens WOLF des mots, comme le reste du lexique. Provenance : `[word
 | `texte` | written communication (106349220), written record (106502378), la publication (sens du livre et du manuel), le titre, l'étiquette |
 | `representer` | les sens de « represent », « depict », « portray », « show » qui ont pour objet ce qui est représenté |
 | `communiquer` | les verbes du fichier `verb.communication` |
-| `non_visible` | « hide » et « conceal » (verbes), « disappear », « erase » et « efface », « wear away », « lose » (sens de perdre de vue ; « cut off » n'a pas de synset de ce sens et n'est pas couvert), les adjectifs « invisible », « hidden », « illegible » et leurs satellites (`sim/2`) |
+| `non_visible` | « hide » et « conceal » (verbes), « disappear », « erase » et « efface », « wear away », les adjectifs « invisible », « hidden », « illegible », « lost » (« cut off » n'a pas de synset de ce sens et n'est pas couvert) et leurs satellites (`sim/2`) |
 | `contenant_ou_collection` | container, collection (« group » de membres), quantity et measure, bunch |
 
 Les racines sont une **déclaration** : elles nomment des sens, non des formes, et la liste est courte et motivée. Toute
