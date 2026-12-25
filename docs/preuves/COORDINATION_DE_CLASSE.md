@@ -44,8 +44,11 @@ termes (parenthèses, aspects) restent des alternatives, comme avant.
 **La condition nécessaire** ne change pas : c'est celle de l'union.
 
 **Statut et note.** La ligne garde son statut et porte la note `renforcee(coordination_de_classe)` (F-28 ; au codage, au
-plus `etablissable`). Les gardes existantes (C1, C5, etc.) sont évaluées sur l'union, comme avant. Aucune ligne ne gagne le
-statut `compilee`.
+plus `etablissable`). Les gardes existantes (C1, C5, etc.) et les étapes d'ensemble sont évaluées sur l'union, comme avant ;
+C8 (collision de sœurs) et C9 (divergence des deux langues) repassent ensuite sur les suffisantes changées (R6 de F-28) et
+leurs raisons nouvelles s'ajoutent. Aucune ligne ne gagne le statut `compilee` ; une ligne peut le perdre par cette seconde
+passe (sur la base de développement du 25/12 : `11P31521` en et fr, `divergence_des_langues` : « monk, friar » reste une
+union, « moines et frères » devient une conjonction).
 
 ## 2. La preuve
 
@@ -107,7 +110,8 @@ R3 ou R4.
 | `definitions:definition/3` | un groupe exigé par terme ; `coordination_de_classe(K, Union)` dans les contraintes |
 | `definitions:exigences_en_union/2` | l'union, lue par le typage de K (`adaptateur_iconclass:definition_classe/3`) |
 | `requetes_iconclass:compiler/3` | la suffisante, la note, les abstentions |
-| `requetes_iconclass:renforcer_ensemble/3` | la même chose après C8, C9, C14 et les lots 2 et 3 ; C8 et C9 repassent ensuite |
+| `requetes_iconclass:version_union/3` | dans le lot (`compiler_tout.pl`), l'union des lignes que la règle change, pour les étapes d'ensemble |
+| `requetes_iconclass:renforcer_ensemble/3` | la suffisante, la note et les abstentions après C8, C9, C14 et les lots 2 et 3 ; C8 et C9 repassent ensuite |
 
 La note est émise par le code ; tant que le registre est vide, `compiler/3` lève `regle_hors_registre` sur toute ligne que
 la règle renforce (R3 de F-28 : ni repli, ni ligne silencieuse).

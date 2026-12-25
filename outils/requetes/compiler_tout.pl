@@ -49,7 +49,6 @@
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(renforcement), []).
-:- use_module(library(pairs)).
 
 main :-
     current_prolog_flag(argv, [Base|Opt0]),
@@ -66,8 +65,9 @@ main :-
     ( Opt = [Lim0|_] -> atom_number(Lim0, Lim), length(Ps, Lim), append(Ps, _, Ps0) ; Ps = Ps0 ),
     length(Ps, Total), format(user_error, "~d compilations~n", [Total]),
     get_time(T0),
-    concurrent_maplist(compiler_un, Ps, CKs),
-    pairs_keys_values(CKs, Cs0, Coordinations),
+    concurrent_maplist(compiler_un, Ps, Compilees),
+    % les lignes que la coordination des classes change sont reprises sur l'union : les étapes d'ensemble décident sur elle
+    concurrent_maplist(requetes_iconclass:version_union, Compilees, Cs0, Coordinations),
     % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
     % L11s (lot 1) : B4 se décide sur l'univers global : l'index COMPLET (Cs0, avant la levée : deux candidates se voient). Avec LIMITE l'index est
     % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence).
@@ -174,12 +174,12 @@ releve_des_defauts(Base, Cs1, Cs, Opt) :-
 
 % R3 bis (docs/RENFORCEMENT_SUFFISANTE.md) : une note renforcee(R) hors registre (renforcement(regle_hors_registre(R))) arrête le lot : elle est
 % relancée, elle ne devient pas une ligne « invalide ». Les autres exceptions gardent leur traitement.
-compiler_un(N-L, C-K) :-
-    (   catch(requetes_iconclass:compiler_sans_coordination(N, L, C0, K0), E,
+compiler_un(N-L, C) :-
+    (   catch(requetes_iconclass:compiler(N, L, C0), E,
               ( renforcement:relancer_si_hors_registre(E),          % R3 bis : arrête le lot (sinon : réussit, et l'exception devient une ligne invalide)
-                C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune), K0 = aucune ))
-    ->  C = C0, K = K0
-    ;   C = compilation(N, L, inconnu, aucune, aucune, invalide, [echec], aucune), K = aucune
+                C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
+    ->  C = C0
+    ;   C = compilation(N, L, inconnu, aucune, aucune, invalide, [echec], aucune)
     ).
 
 % options(+Argv, -Positionnels, -SansRegistre) : [LIMITE] et --sans-registre ; toute autre option est une erreur

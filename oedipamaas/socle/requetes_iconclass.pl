@@ -90,8 +90,8 @@
     suffisante est inchangée et la ligne est partielle (portee_coordination_ambigue, coordination_sous_exception,
     coordination_figee).
 */
-:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, compiler_sans_coordination/4, renforcer_ensemble/3,
-                                controler_morphologie/0, lecture_corrigee/3 ]).
+:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, version_union/3,
+                                renforcer_ensemble/3, controler_morphologie/0, lecture_corrigee/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -111,7 +111,7 @@
 
 compiler(N, L, Compilation) :-
     compiler_sans_coordination(N, L, C0, Coordination),
-    appliquer_coordination(Coordination, C0, Compilation),
+    appliquer_coordination(Coordination, C0, Compilation),          % docs/preuves/COORDINATION_DE_CLASSE.md
     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
     renforcement:controler_raisons(Raisons).                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
 
@@ -120,10 +120,29 @@ compiler(N, L, Compilation) :-
 % Coordination : aucune | renforcee(Suffisante) | abstention(Raisons). Réservé aux traitements d'ensemble : compiler/3 et
 % compiler_avec_voisins/3 sont les interfaces d'une ligne.
 compiler_sans_coordination(N, L, Compilation, Coordination) :-
-    compiler_brute(N, L, [], C0, Coordination),
-    necessaire_separee:affiner_compilation(C0, Compilation),        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
+    compiler_brute(N, L, C0),
+    necessaire_separee:affiner_compilation(C0, C1),                 % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
+    separer_coordination(C1, Compilation, Coordination),
     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
     renforcement:controler_raisons(Raisons).
+
+% compiler_brute/3 rend la coordination à appliquer comme un marqueur privé coordination(C), dernière des raisons
+separer_coordination(compilation(N, L, T, S, Ne, St, Rs0, Fa), compilation(N, L, T, S, Ne, St, Rs, Fa), Coordination) :-
+    extraire_coordination(Rs0, Coordination, Rs).
+
+% version_union(+Compilation, -Union, -Coordination) : d'une compilation rendue par compiler/3, la compilation sur l'union et la
+% coordination à appliquer après les étapes d'ensemble. compiler/3 ne change une ligne qu'en y laissant la note
+% renforcee(coordination_de_classe) ou une raison d'abstention : seules ces lignes sont recompilées
+version_union(C, Union, Coordination) :-
+    C = compilation(N, L, _, _, _, _, Raisons, _),
+    (   member(R, Raisons), marque_de_coordination(R)
+    ->  compiler_sans_coordination(N, L, Union, Coordination)
+    ;   Union = C, Coordination = aucune
+    ).
+marque_de_coordination(renforcee(coordination_de_classe)).
+marque_de_coordination(portee_coordination_ambigue).
+marque_de_coordination(coordination_sous_exception).
+marque_de_coordination(coordination_figee).
 
 % renforcer_ensemble(+Compilations0, +Coordinations, -Compilations) : après les étapes d'ensemble, la coordination de chaque
 % ligne, puis C8 et C9 une seconde fois sur les suffisantes changées (docs/RENFORCEMENT_SUFFISANTE.md, § 2, R6 : les
@@ -161,9 +180,9 @@ appliquer_coordination(renforcee(F), compilation(N, L, T, S0, Ne, St, Rs0, Fa0),
 % levée seulement si la suffisante est exactement evenement(v(V), Lemme) pour le verbe seul de la lecture (B3, fidelite:verbe_seul/3). Sans B4
 % vérifié, ne jamais l'appeler : il lève la garde sans collision. R3 (renforcement:controler_raisons/1) vaut aussi pour ce chemin.
 compiler_sans_garde_l11s(N, L, Compilation) :-
-    compiler_brute(N, L, [l11s], C0, Coordination),
+    compiler_brute(N, L, [l11s], C0),
     necessaire_separee:affiner_compilation(C0, C1),
-    appliquer_coordination(Coordination, C1, Compilation),
+    separer_coordination(C1, Compilation, _),      % sur l'union, comme les lignes de l'ensemble : renforcer_ensemble/3 applique
     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
     renforcement:controler_raisons(Raisons).
 
@@ -171,44 +190,48 @@ compiler_sans_garde_l11s(N, L, Compilation) :-
 retirer_recuperations(compilee, Rs, Rs) :- !.
 retirer_recuperations(_, Rs0, Rs) :- fidelite:sans_recuperation(Rs0, Rs).
 
-% compiler_brute(+N, +L, +Levees, -Compilation, -Coordination) : la compilation sans la séparation de Nec (F-5 (a)), sur
-% l'union ; Levees = [] ou [l11s] (lot 1) ; les notes recuperee(_) d'une ligne qui n'est pas compilee sont retirées
-compiler_brute(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille), Coordination) :-
-    compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons0, Famille), Coordination),
+% compiler_brute(+N, +L, -Compilation) : la compilation sans la séparation de Nec (F-5 (a)), sans garde levée
+compiler_brute(N, L, C) :- compiler_brute(N, L, [], C).
+
+% compiler_brute(+N, +L, +Levees, -Compilation) : Levees = [] ou [l11s] (lot 1) ; les notes recuperee(_) d'une ligne qui n'est pas compilee sont
+% retirées ; la compilation est sur l'union des classes, et un marqueur coordination(C) suit les raisons s'il y a une coordination à appliquer
+compiler_brute(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+    compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons0, Famille)),
     retirer_recuperations(Statut, Raisons0, Raisons).
 
-compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille), Coordination) :-
+compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
     controler_morphologie,                                  % R5 : pas de lecture sans morphologie
     ( definitions:type_libelle(N, Type0) -> true ; Type0 = inconnu ),
     b_setval(definitions_langue, L),
     b_setval(gardes_levees, Levees),                        % lot 1 : [] ou [l11s] (compiler_sans_garde_l11s/3)
     (   pas_pris_en_charge(N, Type0, R)
-    ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [R], Famille = Type0-aucune,
+    ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons1 = [R], Famille = Type0-aucune,
         Coordination = aucune
     ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs000), E, ( Rs000 = [exception(E)], F = aucune, Type = Type0 ))
     ->  extraire_coordination(Rs000, Coordination, Rs00),
         partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
-        (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
+        (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons1 = Rs0, Famille = Type-aucune
         ;   S0 = requete(N, F), N0 = requete(N, Fn),
             requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
             append([Es, Esn], Ef),
             Famille0 = Type,
             decision_de_statut(Ef, Rs0, Decision),
-            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
-            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons1), Suff = S0, Nec = N0
+            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons1 = Rs0, Suff = S0, Nec = N0
             ;   Decision == corriger                                         % compilee jusqu'ici : les corrections conservatrices
             ->  corrections_conservatrices(N, L, Type, F, Nv0, Nv),
-                statut_apres_corrections(Nv, Rs0, Statut, Raisons),
+                statut_apres_corrections(Nv, Rs0, Statut, Raisons1),
                 (   Statut == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
                 ;   Suff = S0, Nec = N0
                 )
-            ;   Statut = partielle, Raisons = Rs0, Suff = S0, Nec = N0
+            ;   Statut = partielle, Raisons1 = Rs0, Suff = S0, Nec = N0
             ),
             (   Suff == aucune -> Famille = Famille0-aucune ; famille(Type, F, Famille) )
         )
-    ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons = [echec], Famille = Type0-aucune,
+    ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons1 = [echec], Famille = Type0-aucune,
         Coordination = aucune
-    ).
+    ),
+    (   Coordination == aucune -> Raisons = Raisons1 ; append(Raisons1, [coordination(Coordination)], Raisons) ).
 
 extraire_coordination(Rs0, Coordination, Rs) :-
     (   select(coordination(Coordination), Rs0, Rs) -> true ; Coordination = aucune, Rs = Rs0 ).
