@@ -5,6 +5,9 @@
         K:cle_de_nom/2 (recherche de candidats seulement), K:designe/3, K:alias/2 (identifiants), K:distincts/3 (tranche 2 : ils remplacent alias/2 et
         distincts_documentes/3 sur des clés)
 
+    K:rang_relation/2 (docs/PIVOT_SENS_A_SENS.md, § 3 bis) est hors de cette interface : ni le noyau ni le vérificateur ne le lisent,
+    seule la sortie le lit.
+
     CHARGEMENT. `charger/1` lit la sortie de oedipamaas/k/construire.pl (manifeste.pl, k.pl, violations.pl) avec la lecture
     sûre de lire_k.pl : aucun `consult`, aucune directive, une liste de foncteurs et d'arités. Il REFUSE (erreur de lecture,
     code 2 de la commande) :
@@ -46,7 +49,7 @@
                              charger/1, dossier_charge/1,
                              qualification/6, statut_effectif/3, hierarchie_documentaire/2, distinction_individus/5,
                              cle_ambigue/2, cle_ambigue/3, mot_retenu/5, mode/1, usage/1, manifeste/1,
-                             provenance_de_inclusion/4
+                             provenance_de_inclusion/4, rang_relation/2
                            ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -64,7 +67,7 @@
 
 :- dynamic dossier_charge/1, k_version/1, k_mode/1, k_usage/1, k_manifeste/1,
            k_perimetre/1, n_sens/4, n_concept/1, n_inclus/4, n_designe/3, n_exhd/2, n_alias/2, n_distincts/3, n_sans_appui/6, n_qualif/3, n_hdoc/2,
-           n_dist_ind/5, n_ambigue/3, n_retenu/5, n_exh/3, n_fond/2, n_lexique_partiel/1.
+           n_dist_ind/5, n_ambigue/3, n_retenu/5, n_exh/3, n_fond/2, n_lexique_partiel/1, n_rang/2.
 
 % Le mémo des clés d'un mot (cles_du_mot/2) est rempli à la demande, pendant les requêtes : il vit dans un module à part,
 % pas dans celui de K. Le noyau tient la génération de chaque prédicat du module de K pour sa signature (satisfaction.pl,
@@ -110,7 +113,8 @@ charger(Dossier) :-
     retractall(n_inclus(_, _, _, _)), retractall(n_designe(_, _, _)), retractall(n_exhd(_, _)), retractall(n_alias(_, _)),
     retractall(n_distincts(_, _, _)), retractall(n_sans_appui(_, _, _, _, _, _)), retractall(n_qualif(_, _, _)),
     retractall(n_hdoc(_, _)), retractall(n_dist_ind(_, _, _, _, _)), retractall(n_ambigue(_, _, _)),
-    retractall(n_retenu(_, _, _, _, _)), retractall(n_lexique_partiel(_)), retractall(connaissances_k_memo:cache_cle(_, _)),
+    retractall(n_retenu(_, _, _, _, _)), retractall(n_lexique_partiel(_)), retractall(n_rang(_, _)),
+    retractall(connaissances_k_memo:cache_cle(_, _)),
     memberchk(k_nomme(NomK, _, _, _, Perimetre, _), Faits),
     version_de_k(NomK, HK, Mode, Perimetre, Usage, V),
     assertz(k_perimetre(Perimetre)),
@@ -258,6 +262,7 @@ poser(qualification(R, S, E, _, _)) :- !, assertz(n_qualif(R, S, E)).
 poser(hierarchie_documentaire_k(E, P, _, _)) :- !, assertz(n_hdoc(E, P)).
 poser(distinction_individus_k(A, B, S, R, P)) :- !, assertz(n_dist_ind(A, B, S, R, P)).
 poser(cle_ambigue_k(C, Is, Ca)) :- !, assertz(n_ambigue(C, Is, Ca)).
+poser(rang_relation(R, N)) :- !, assertz(n_rang(R, N)).
 poser(_).
 
 poser_noeud(N) :- ( n_concept(N) -> true ; assertz(n_concept(N)) ).
@@ -394,3 +399,6 @@ mode(M) :- ensure, k_mode(M).
 usage(U) :- ensure, k_usage(U).
 manifeste(M) :- ensure, k_manifeste(M).
 provenance_de_inclusion(A, B, Regle, Rel-Prov) :- ensure, n_inclus(A, B, Regle, Rel-Prov).
+%!  rang_relation(?Relation, ?Rang)
+%   La relation de lexicalisation Relation est de rang 2 (§ 3 bis) ; une relation sans ce fait est de rang 1.
+rang_relation(R, Rang) :- ensure, n_rang(R, Rang).

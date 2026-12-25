@@ -555,9 +555,12 @@ plan qui décide**, pas le compte d'erreurs.
   compris, appartient à la vue nommée ; sinon la déclaration est refusée. De même, les codes tirés ont la même probabilité
   d'inclusion dans chaque famille demandée en sortie (quel que soit son niveau) et chaque langue, et dans chaque famille
   N3 du pool et chaque langue, sortie ou non ; sinon la déclaration est refusée.
-- **Outil de tirage du jeu indépendant.** Le plan appliqué par `outils/qualification/tirer_jeu_independant.py` n'est pas
-  vérifié (le script est fermé au développement) ; il ne sert à aucun tirage de qualification tant que ce point reste
-  ouvert (question portée à la propriétaire).
+- **Outil de tirage du jeu indépendant.** Vérifié le 25/12 par un agent à contexte séparé, sur données fictives :
+  `outils/qualification/tirer_jeu_independant.py` n'applique ni P1 ni P2 (notations stratifiées par division, arrondis
+  puis troncature lexicographique : certaines notations ont π = 0 ; π non écrite). Il ne sert à aucun tirage de
+  qualification ; le jeu du 27/11 qu'il a tiré est gardé en historique, scellé et intact (choix du 25/12, modifiable par
+  la propriétaire). L'outil conforme est `outils/qualification/tirer_codes_qualification.py` (P1, π et cellule écrites,
+  `docs/SPEC_TIRAGE_CODES_QUALIFICATION.md`, tests de simulation dans `outils/qualification/tests/`).
 - R2, R3 et R4 se calculent de la même façon (par texte pour R3, qui compte des textes).
 
 ### 7.4 Ce qui est publié, et sous quelle étiquette
@@ -579,7 +582,7 @@ omissions soient **mesurées et rapportées** (le rappel conditionne le volume, 
 fait l'objet d'un compte rendu, pas d'un seuil). Le rang d'une notation ne sert jamais à exclure définitivement un code
 (SEL.Q3).
 
-### 7.6 Objectifs progressifs de rappel, de couverture et de volume (proposition du 24/12, à trancher)
+### 7.6 Objectifs progressifs de rappel, de couverture et de volume (tranchés le 25/12 : QC-4)
 
 Cette section répond à la demande de la propriétaire du 24/12, § 6 : « éviter une situation dans laquelle le moteur
 atteindrait 95 % de précision simplement en ne produisant qu'un nombre insignifiant de codes. Proposer des objectifs
@@ -615,8 +618,11 @@ Il est publié en nombre absolu, comme le demande le § 7.4.
 Les planchers de J1 et J2 sont sous les estimations de l'audit (rappel de 0,15 à 0,20 pour J1, de 0,20 à 0,35 pour J2),
 pour qu'un jalon manqué signale un vrai défaut du plan et non un aléa. Le plancher de la V1 est fixé au milieu de
 l'estimation, parce qu'une V1 qui retrouverait moins du quart des notations ne serait pas un premier ensemble
-substantiel. Ces nombres sont **à trancher par la propriétaire** (question QC-4, § 11) ; tant qu'ils ne le sont pas, ils
-sont publiés à titre indicatif à chaque mesure, sans arrêter aucun travail.
+substantiel. **La propriétaire a validé ces planchers le 25/12 (QC-4) : ce sont des planchers, pas des plafonds.** La V1
+garde sa borne inférieure de confiance de 95 % sur la précision des codes certifiés, avec abstention permise et sans
+exclusion préalable d'aucune famille de notations Iconclass. Les jugements de modèles restent distincts des références
+validées humainement ; les plans de qualification tiennent compte des dépendances et garantissent les probabilités
+d'inclusion déclarées (§ 7.3) ; le script de tirage indépendant est vérifié avant toute nouvelle qualification.
 
 ## 8. Reproductibilité (§ 11 de la demande)
 
@@ -687,7 +693,7 @@ Seules celles qui changent une garantie, engagent une dépense ou demandent une 
   Iconclass de 19 collections) pourrait estimer la fréquence réelle des familles (critère V) hors de nos textes. La licence
   des métadonnées de chaque collection n'est pas vérifiée. Proposition : l'employer seulement pour des fréquences agrégées
   par famille, sans republier de titre, après vérification des licences par collection.
-- **QC-4 (objectifs progressifs, 24/12).** Les planchers de rappel certifié, de couverture et de volume par jalon (§ 7.6) :
+- **QC-4 : tranchée le 25/12 par la propriétaire, planchers adoptés** (§ 7.6). Proposition du 24/12 : les planchers de rappel certifié, de couverture et de volume par jalon (§ 7.6) :
   J1 ≥ 0,10 / 25 % / 400 ; J2 ≥ 0,20 / 45 % / 750 ; V1 ≥ 0,25 / 55 % / 1 000 codes justes pour 1 000 notices, la précision
   restant au niveau B puis A. Options : les adopter ; les relever (V1 à 0,35, haut de l'estimation de l'audit) ; ne fixer
   que la V1 et publier les jalons sans plancher.

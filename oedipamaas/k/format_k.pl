@@ -68,6 +68,14 @@ type(origine, postulat_reference).
 type(source_j, personne(N)) :- atom(N).
 type(source_j, ressource(N)) :- atom(N).
 type(statut, S) :- memberchk(S, [proposee, attestee, rejetee]).
+% pour les seuls alignements (docs/PIVOT_SENS_A_SENS.md, § 3) : le statut `rang_inferieur` d'un alignement gardé sans relation ni vote, et,
+% dans la liste Via d'un alignement de rang 1, les termes determination(Sens, Justification) (accord:determination/3) après les traductions
+type(statut_alignement, rang_inferieur).
+type(statut_alignement, S) :- type(statut, S).
+type(via_t, V) :- type(un_de([atom, determination_t]), V).
+type(determination_t, determination(S, J)) :- atom(S), type(justification_t, J).
+type(justification_t, mono(W)) :- atom(W).
+type(justification_t, convergence(A, B)) :- atom(A), atom(B).
 type(espece, E) :- memberchk(E, [lexicalisation, inclusion, partie, alias, distinction, incompatibilite,
                                  restriction_de_selection, typique, alignement_concept,
                                  hyperonymie, instance, hierarchie_documentaire, exhaustivite, exhaustivite_designation]).
@@ -100,7 +108,11 @@ schema(k, cle/5, [atom, atom, atom, atom, atom]).
 % (§ 6, P5), [Langue, Cle, ListeDesIndividusDeclares]
 schema(k, relation/6, [texte, espece, liste(un_de([eref, atom, entier, liste(sens_decl)])), methode, origine, prov]).
 % alignement(Id, Ressource, VersionSource, IdOrigineEntree, Pivot, VersionPivot, Cible, Methode, Statut, Via)
-schema(k, alignement/10, [texte, atom, atom, atom, atom, atom, atom, methode, statut, liste(atom)]).
+schema(k, alignement/10, [texte, atom, atom, atom, atom, atom, atom, methode, statut_alignement, liste(via_t)]).
+% rang_relation(Relation, Rang) : la relation de lexicalisation de rang 2, visible et marquée (docs/PIVOT_SENS_A_SENS.md, § 3 bis) ;
+% une relation sans ce fait est de rang 1
+schema(k, rang_relation/2, [texte, rang_t]).
+type(rang_t, 2).
 % vote(Id, CleVote, Concept, Entrees, Familles, Statut)
 schema(k, vote/6, [texte, atom, atom, liste(eref), liste(atom), statut]).
 % jugement(Id, Relation, Statut, Source, Methode, Perimetre, Version, Date, Justification, Cites)
@@ -194,6 +206,10 @@ schema(manifeste, version_specification/1, [atom]).
 schema(manifeste, version_constructeur/1, [atom]).
 schema(manifeste, k_nomme/6, [texte, liste(atom), liste(atom), liste(atom), atom, atom]).
 schema(manifeste, mode/1, [atom]).
+% la règle du pivot de DBnary qu'a employée la construction (docs/PIVOT_SENS_A_SENS.md, § 4)
+schema(manifeste, regle_pivot_dbnary/1, [atom]).
+% le sort des alignements de rang 2 de cette construction : cache | visible_marque (§ 3 bis)
+schema(manifeste, pivot_rang_2/1, [atom]).
 % historique(Fichier, EmpreinteDeLEtat, NombreDeJugements) : l'historique hors du dossier de sortie, tel qu'il est après cette construction
 schema(manifeste, historique/3, [texte, texte, entier]).
 % historique_aucun(Raison) : la configuration a déclaré qu'elle n'a pas d'historique (§ 6.3)
