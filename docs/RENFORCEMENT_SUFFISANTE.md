@@ -96,6 +96,11 @@ Rien n'est implémenté ici. Le contrat, pour la règle à venir :
   une règle au registre, donc une preuve, et la mesure sur la partition de développement de la vague 0.
 - Le passage d'une compilation renforcée au-delà d'`etablissable` : qualification indépendante (F-24), puis décision.
 
+- La règle `coordination_de_classe` (D1, étape 0 : un « et » d'un libellé de classe ou de genre exige ses termes) a sa
+  preuve et ses limites dans `docs/preuves/COORDINATION_DE_CLASSE.md`. Limite de la juxtaposition (R4 de cette règle) :
+  les libellés dont les termes ne sont séparés que par des virgules ou des points-virgules restent lus en union
+  (1 800 lignes en anglais, 1 684 en français ; 116 et 91 `compilee`).
+
 ## 5 bis. Limites connues (revue du 15/12)
 
 - La raison d'exploitabilité publiée pour un code `etablissable` dit « la famille de constructions n'est pas

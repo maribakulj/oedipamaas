@@ -5,7 +5,8 @@
                 exigés (« dead bird » : bird + dead) et ses compléments (« woman with a child »). L'union n'est qu'une
                 lecture : elle n'est exploitable que si la coordination est reconnue énumération ou alternative (critère
                 C1, fidelite:union_non_resolue/4) ; sinon la compilation est partielle (FONDEMENTS § 3.2, révision du
-                15/12, et § 3.3, révision du 16/12 ; décision F-12 (a))
+                15/12, et § 3.3, révision du 16/12 ; décision F-12 (a)). Une coordination conjonctive (« and », « et », « & »)
+                n'est pas une union : chacun de ses termes est un groupe exigé (docs/preuves/COORDINATION_DE_CLASSE.md)
       individu  un nom et ses variantes (« Lucy (Lucia) », le nom français) ; la description biographique (« apostle »,
                 « first bishop of Rome ») n'est qu'une contrainte de compatibilité
       recit     la personne du récit (« (story of) Hercules (Heracles) »)
@@ -30,15 +31,20 @@
           compatible(R, Mot)            une description qui ne doit pas être contredite (individus)
           personne([Nom…])              la personne du récit ou de l'individu dont la notation fait partie (héritage, § 3.4)
           assertions(Faits)             le graphe d'une scène, assertions du lecteur
+          coordination_de_classe(K, Alternatives)
+                                        classe ou genre dont une coordination conjonctive est lue comme telle : les K premiers
+                                        groupes d'Exige sont les termes exigés, Alternatives l'union de la partie propre
+                                        (exigences_en_union/2 ; docs/preuves/COORDINATION_DE_CLASSE.md)
         Marques : celles du prétraitement (libelles_iconclass:pretraiter/3) de la partie propre.
 */
-:- module(definitions, [ definition/3, type_libelle/2 ]).
+:- module(definitions, [ definition/3, type_libelle/2, exigences_en_union/2 ]).
 :- encoding(utf8).
 :- use_module(arbre).
 :- use_module(library(pcre)).
 :- use_module(library(yall)).
 :- use_module(library(apply)).
 :- use_module(library(lists)).
+:- use_module(library(pairs)).
 :- use_module(raisonnement, []).
 :- use_module(interpretation, []).
 :- use_module(libelles_iconclass, []).
@@ -70,7 +76,8 @@ definition(N, L, def(Type, Exige, Compatible, Contraintes, Ms)) :-
     type_libelle(N, Type),
     libelles_lus:partie(N, L, 1, _, Net, Ms, Ph), !,
     ( conditions(Type, N, L, Net, Ph, Ms, Cs0) -> true ; Cs0 = [] ),
-    exigences_propres(Type, L, Ph, Cs0, Ms, E0),
+    exigences_propres(Type, L, Ph, Cs0, Ms, E00),
+    coordonner_exigences(Type, L, Ph, E00, E0, Coordination),
     exigences_d_aspects(N, L, E1),
     heritage(Type, N, L, Hs),
     findall(un_de([[nom(Ks)]]), member(personne(Ks), Hs), E2),
@@ -78,7 +85,8 @@ definition(N, L, def(Type, Exige, Compatible, Contraintes, Ms)) :-
     append([E0, E1, E2, E3], Exige),
     Exige \== [],
     findall(W, member(compatible(_, W), Cs0), Compatible),
-    exclude(non_structurel, Cs0, Contraintes).
+    exclude(non_structurel, Cs0, Contraintes0),
+    append(Contraintes0, Coordination, Contraintes).
 
 % (la tête, les noms et les propriétés du référent principal r sont déjà dans Exige ; ceux des autres référents, un
 % complément « with a child », un porteur « of Cupid », restent : la projection en vérifie la structure)
@@ -121,13 +129,172 @@ exigences_propres(attribut, L, Ph, Cs, _, [un_de(Alts)|Porteur]) :- !,
     ;   Porteur = []
     ).
 exigences_propres(Type, L, Ph, _, _, Groupes) :-          % classe, genre, scène
-    mots(Ph, Ws0), ( Type == classe -> defini(Ws0, Ws) ; Ws = Ws0 ),
-    ( Type == scene -> segments(Ws, Ss) ; segments_complets(L, Ws, Ss) ),
-    findall(A, ( member(S, Ss), unites(L, S, A0), genres(Type, A0, A), A \== [] ), As),
+    alternatives_par_segment(Type, L, Ph, _, _, Paires),
+    pairs_values(Paires, As),
     As \== [],
     (   Type == scene -> findall(un_de([A]), member(A, As), Groupes)      % une scène : tout ensemble
     ;   Groupes = [un_de(As)]                                              % une classe, un genre : l'une des têtes
     ).
+
+% alternatives_par_segment(+Type, +L, +Ph, -Mots, -Definis, -Paires) : Mots, tous les mots de la phrase lue ; Definis, ceux
+% que le libellé définit (pour une classe : après le dernier « : ») ; Paires, I-Alternative pour chaque segment I (au
+% numéro des segments de Definis) qui a des unités
+alternatives_par_segment(Type, L, Ph, Ws0, Ws, Paires) :-
+    mots(Ph, Ws0), ( Type == classe -> defini(Ws0, Ws) ; Ws = Ws0 ),
+    ( Type == scene -> segments(Ws, Ss) ; segments_complets(L, Ws, Ss) ),
+    findall(I-A, ( nth1(I, Ss, S), unites(L, S, A0), genres(Type, A0, A), A \== [] ), Paires).
+
+% --- La coordination des classes (docs/preuves/COORDINATION_DE_CLASSE.md) --------------------------------------------
+
+% coordonner_exigences(+Type, +L, +Ph, +Union, -Exigences, -Marque) : classe et genre : une coordination conjonctive donne un
+% groupe exigé par terme (R1), les segments juxtaposés hors de la coordination restant des alternatives de chaque terme (R4) ;
+% Marque garde l'union (exigences_en_union/2). Sinon l'union est inchangée (R2, R4, et les abstentions de R3, dont la
+% raison est donnée par la compilation en requêtes : une définition n'a pas de raison).
+coordonner_exigences(Type, L, Ph, [un_de(Union)], Exigences, [coordination_de_classe(K, Union)]) :-
+    memberchk(Type, [classe, genre]),
+    alternatives_par_segment(Type, L, Ph, Ms, Ws, Paires),
+    analyser_coordination(L, Ms, Ws, conjonction(Termes, Hors)),
+    findall(G, ( member(T, Termes), alternatives_des_segments(T, Paires, G), G \== [] ), Gs),
+    length(Gs, K), K >= 2, !,
+    alternatives_des_segments(Hors, Paires, Juxtaposees),
+    findall(un_de(Alts), ( member(G, Gs), append(G, Juxtaposees, Alts) ), Exigences).
+coordonner_exigences(_, _, _, Exigences, Exigences, []).
+
+alternatives_des_segments(Is, Paires, Alts) :- findall(A, ( member(I, Is), memberchk(I-A, Paires) ), Alts).
+
+% exigences_en_union(+Def, -Exigences) : les groupes de la définition avec la coordination relue en union, comme avant le
+% renforcement (le typage de K lit les têtes ici : R7)
+exigences_en_union(def(_, Exige, _, Cs, _), Union) :-
+    (   memberchk(coordination_de_classe(K, Alts), Cs)
+    ->  length(Termes, K), append(Termes, Reste, Exige), !, Union = [un_de(Alts)|Reste]
+    ;   Union = Exige
+    ).
+
+% analyser_coordination(+L, +Mots, +Definis, -Analyse) : la coordination des mots Definis, lue dans les chaînes « conj » de
+% l'analyse (Universal Dependencies). Analyse :
+%   aucune                    pas de chaîne conjonctive entre deux segments au moins : rien ne change (R2, R4)
+%   abstention(Raisons)       R3 : la portée est douteuse
+%   conjonction(Termes, Hors) R1 : Termes, une liste (au moins deux) de listes de numéros de segments, un terme exigé
+%                             chacune (le segment d'un conjoint, puis ceux que l'analyse rattache sous lui : des
+%                             alternatives à l'intérieur du terme) ; Hors, les segments juxtaposés à la coordination (R4)
+% Les numéros sont ceux des segments de segments_de_base/2, donc de segments_complets/3. Mots sert aux rattachements et
+% aux marqueurs d'exception.
+analyser_coordination(L, Ms, Ws, Analyse) :-
+    segments_de_base(Ws, Ss),
+    chaines_conjonctives(Ws, Chaines0),
+    include(chaine_entre_segments(Ss), Chaines0, Chaines),
+    (   Chaines == [] -> Analyse = aucune
+    ;   findall(R, ( member(C, Chaines), raison_d_abstention(L, Ms, Ws, C, R) ), Rs0), sort(Rs0, Rs),
+        (   Rs \== [] -> Analyse = abstention(Rs)
+        ;   termes_des_chaines(Ms, Ss, Chaines, Termes, Hors), Analyse = conjonction(Termes, Hors)
+        )
+    ).
+
+% une chaîne : chaine(Membres, Coordinateurs) ; Membres, les numéros (triés) des conjoints ; Coordinateurs, les
+% c(Nature, Lemme) de ses « cc » (Nature : conj | disj). La tête d'une chaîne n'est ni une conjonction ni une ponctuation
+% (« and/or » : « or » est analysé comme un conjoint de « and »)
+chaines_conjonctives(Ws, Chaines) :-
+    findall(H-I, ( member(mot(I, _, _, _, _, H, D, _, _), Ws), relation_ud(D, conj),
+                   memberchk(mot(H, _, _, Ch, _, _, _, _, _), Ws), \+ memberchk(Ch, ['CCONJ', 'PUNCT', 'SYM']) ), Aretes),
+    findall(N, ( member(H-I, Aretes), ( N = H ; N = I ) ), Ns0), sort(Ns0, Ns),
+    composantes_conjointes(Ns, Aretes, Ensembles),
+    findall(chaine(E, Ks), ( member(E, Ensembles), coordinateurs(Ws, E, Ks) ), Chaines).
+
+relation_ud(D, R) :- atom(D), ( D == R -> true ; atom_concat(R, ':', P), atom_concat(P, _, D) ).
+
+composantes_conjointes([], _, []).
+composantes_conjointes([N|Ns], As, [C|Cs]) :-
+    fermeture_conjointe(As, [N], C), subtract(Ns, C, Reste), composantes_conjointes(Reste, As, Cs).
+fermeture_conjointe(As, C0, C) :-
+    findall(Y, ( member(X, C0), ( member(X-Y, As) ; member(Y-X, As) ), \+ memberchk(Y, C0) ), Ys0), sort(Ys0, Ys),
+    ( Ys == [] -> msort(C0, C) ; append(C0, Ys, C1), fermeture_conjointe(As, C1, C) ).
+
+coordinateurs(Ws, Membres, Ks) :-
+    findall(c(Nature, Lemme),
+            ( member(M, Ws), M = mot(_, _, _, _, _, H, D, _, _), relation_ud(D, cc), memberchk(H, Membres),
+              nature_du_coordinateur(Ws, M, Nature, Lemme) ), Ks).
+
+% « and/or », « et/ou » : une disjonction inclusive (R2)
+nature_du_coordinateur(Ws, mot(I, F, L, _, _, _, _, _, _), Nature, Lemme) :-
+    downcase_atom(F, Fm), downcase_atom(L, Lemme),
+    (   memberchk(Fm, ['and/or', 'et/ou']) -> Nature = disj
+    ;   memberchk(Lemme, [and, et, '&'])
+    ->  ( I1 is I + 1, I2 is I + 2, memberchk(mot(I1, '/', _, _, _, _, _, _, _), Ws),
+          memberchk(mot(I2, O, _, _, _, _, _, _, _), Ws), downcase_atom(O, Om), memberchk(Om, [or, ou])
+        -> Nature = disj ; Nature = conj )
+    ;   memberchk(Lemme, [or, ou]) -> Nature = disj
+    ).
+
+% une chaîne ne change quelque chose que si elle a un coordinateur conjonctif et des conjoints dans deux segments au moins
+chaine_entre_segments(Ss, chaine(Membres, Ks)) :-
+    memberchk(c(conj, _), Ks),
+    findall(I, ( member(M, Membres), segment_du_mot(Ss, M, I) ), Is0), sort(Is0, [_, _|_]).
+
+segment_du_mot(Ss, M, I) :- nth1(I, Ss, S), memberchk(mot(M, _, _, _, _, _, _, _, _), S), !.
+
+% R1 et R4 : un terme par segment qui porte un conjoint ; un autre segment va sous le terme dont il dépend (le premier
+% conjoint rencontré en remontant ses têtes), sinon il est juxtaposé à la coordination
+termes_des_chaines(Ms, Ss, Chaines, Termes, Hors) :-
+    findall(M, ( member(chaine(Membres, _), Chaines), member(M, Membres) ), Conjoints0), sort(Conjoints0, Conjoints),
+    findall(I, ( member(M, Conjoints), segment_du_mot(Ss, M, I) ), Is0), sort(Is0, Requis),
+    findall(I-T, ( nth1(I, Ss, S), \+ memberchk(I, Requis), terme_englobant(Ms, Ss, Conjoints, S, T) ), Sous),
+    findall([J|Js], ( member(J, Requis), findall(I, member(I-J, Sous), Js) ), Termes),
+    findall(I, ( nth1(I, Ss, _), \+ memberchk(I, Requis), \+ memberchk(I-_, Sous) ), Hors).
+
+terme_englobant(Ms, Ss, Conjoints, S, J) :-
+    findall(I, member(mot(I, _, _, _, _, _, _, _, _), S), Is),
+    member(mot(_, _, _, C, _, H, _, _, _), S), C \== 'PUNCT', \+ memberchk(H, Is),
+    conjoint_au_dessus(Ms, Conjoints, H, [], M), segment_du_mot(Ss, M, J), !.
+
+conjoint_au_dessus(Ms, Conjoints, H, Vus, M) :-
+    H \== 0, \+ memberchk(H, Vus),
+    (   memberchk(H, Conjoints) -> M = H
+    ;   memberchk(mot(H, _, _, _, _, H2, _, _, _), Ms), conjoint_au_dessus(Ms, Conjoints, H2, [H|Vus], M)
+    ).
+
+% R3 : les trois cas d'abstention
+raison_d_abstention(_, _, _, chaine(_, Ks), portee_coordination_ambigue) :-
+    memberchk(c(disj, _), Ks).
+raison_d_abstention(_, Ms, _, chaine(Membres, _), coordination_sous_exception) :-
+    sous_marqueur(Ms, Membres).
+raison_d_abstention(L, _, Ws, chaine(Membres, Ks), coordination_figee) :-
+    coordination_figee(L, Ws, Membres, Ks).
+
+% (b) R3 : les marqueurs d'exception et de comparaison, une classe grammaticale fermée (spécification de la coordination
+% des classes, § 2, R3 b) ; aucun mot plein
+marqueurs_d_exception([than, except, but, que, sauf, 'excepté', hormis]).
+
+% la coordination dépend d'un marqueur (le pronom « que » n'en est pas un) : il porte sur l'un des conjoints, ou il précède
+% la coordination et porte sur un mot qui la domine
+sous_marqueur(Ms, Membres) :-
+    marqueurs_d_exception(Marqueurs), Membres = [Premier|_],
+    member(mot(I, F, _, C, _, H, D, _, _), Ms), C \== 'PRON',
+    downcase_atom(F, F0), elision_retiree(F0, W), memberchk(W, Marqueurs),
+    porte_sur(Ms, D, H, Cible),
+    (   memberchk(Cible, Membres) -> true
+    ;   I < Premier, member(M, Membres), domine(Ms, Cible, M, [])
+    ), !.
+% « autre que » : le second mot d'une locution figée porte par sa tête
+porte_sur(Ms, D, H, Cible) :-
+    (   relation_ud(D, fixed), memberchk(mot(H, _, _, _, _, H2, D2, _, _), Ms) -> porte_sur(Ms, D2, H2, Cible) ; Cible = H ).
+domine(Ms, A, M, Vus) :-
+    M \== 0, \+ memberchk(M, Vus), memberchk(mot(M, _, _, _, _, H, _, _, _), Ms), H \== 0,
+    ( H == A -> true ; domine(Ms, A, H, [M|Vus]) ).
+
+% (c) R3 : « X and Y » est une entrée composée de la ressource lexicale (WordNet en anglais, WOLF en français), pour deux
+% conjoints consécutifs de la chaîne, formes ou lemmes
+coordination_figee(L, Ws, Membres, Ks) :-
+    append(_, [A, B|_], Membres),
+    memberchk(mot(A, FA, LA, _, _, _, _, _, _), Ws), memberchk(mot(B, FB, LB, _, _, _, _, _, _), Ws),
+    member(c(conj, K), Ks), conjonction_lexicale(L, K, Et),
+    forme_ou_lemme(FA, LA, X), forme_ou_lemme(FB, LB, Y),
+    atomic_list_concat([X, Et, Y], ' ', P),
+    entree_lexicale(L, P), !.
+conjonction_lexicale(en, K, Et) :- ( K == '&' -> member(Et, ['&', and]) ; Et = K ).
+conjonction_lexicale(fr, K, Et) :- ( K == '&' -> member(Et, ['&', et]) ; Et = K ).
+forme_ou_lemme(F, Lm, X) :- ( X = F ; downcase_atom(F, X) ; X = Lm ; downcase_atom(Lm, X) ).
+entree_lexicale(en, P) :- wordnet:s(_, _, P, _, _, _), !.
+entree_lexicale(fr, P) :- ressources:wolf(_, P), !.
 
 % dans un libellé de genre, les mots de la représentation sont des prédicats sur l'œuvre
 genres(genre, A0, A) :- !, maplist(genre_unite, A0, A).
@@ -249,10 +416,13 @@ segments_([M|Ms], Acc, Ss) :- segments_(Ms, [M|Acc], Ss).
 %     précédent s'il est le dernier) ;
 %   - un segment elliptique reprend le contexte partagé (distribuer/3).
 segments_complets(L, Ws, Ss) :-
+    segments_de_base(Ws, Ss2),
+    distribuer(L, Ss2, Ss).
+% les segments avant la reprise du contexte partagé : un à un ceux de segments_complets/3, sans mot emprunté
+segments_de_base(Ws, Ss) :-
     segments(Ws, Ss0),
     exclude(segment_exemple, Ss0, Ss1),
-    joindre_sans_nom(Ss1, Ss2),
-    distribuer(L, Ss2, Ss).
+    joindre_sans_nom(Ss1, Ss).
 
 segment_exemple([mot(_, E, _, _, _, _, _, _, _), mot(_, '.', _, _, _, _, _, _, _), mot(_, G, _, _, _, _, _, _, _)|_]) :-
     downcase_atom(E, e), downcase_atom(G, g), !.

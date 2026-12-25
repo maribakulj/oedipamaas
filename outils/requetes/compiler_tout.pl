@@ -38,14 +38,18 @@
     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
 
-    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2 et le lot 3) passent par renforcement:controler_compilations/1 AVANT l'ouverture
+    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md) : après le lot 3, requetes_iconclass:renforcer_ensemble/3 applique la suffisante
+    renforcée (note renforcee(coordination_de_classe)) et les abstentions, puis repasse C8 et C9 sur les suffisantes changées ; les raisons acquises avant restent.
+
+    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3 et la coordination) passent par renforcement:controler_compilations/1 AVANT l'ouverture
     de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),
-    la commande s'arrête et aucun fichier de l'index n'est écrit. Le registre est vide à ce jour : aucune sortie ne change.  */
+    la commande s'arrête et aucun fichier de l'index n'est écrit.  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(renforcement), []).
+:- use_module(library(pairs)).
 
 main :-
     current_prolog_flag(argv, [Base|Opt0]),
@@ -62,7 +66,8 @@ main :-
     ( Opt = [Lim0|_] -> atom_number(Lim0, Lim), length(Ps, Lim), append(Ps, _, Ps0) ; Ps = Ps0 ),
     length(Ps, Total), format(user_error, "~d compilations~n", [Total]),
     get_time(T0),
-    concurrent_maplist(compiler_un, Ps, Cs0),
+    concurrent_maplist(compiler_un, Ps, CKs),
+    pairs_keys_values(CKs, Cs0, Coordinations),
     % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
     % L11s (lot 1) : B4 se décide sur l'univers global : l'index COMPLET (Cs0, avant la levée : deux candidates se voient). Avec LIMITE l'index est
     % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence).
@@ -77,8 +82,11 @@ main :-
     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
-    fidelite:corriger_lot3(Cs2, Cs),
-    renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
+    fidelite:corriger_lot3(Cs2, Cs3),
+    % la coordination des classes (D1, étape 0), après toutes les étapes d'ensemble, sur la liste complète : la suffisante renforcée,
+    % puis C8 et C9 une seconde fois ; aucune ligne n'y gagne « compilee ». F-28 R3 : les raisons FINALES, avant toute écriture de l'index
+    % (erreur : la commande s'arrête, rien n'est écrit)
+    requetes_iconclass:renforcer_ensemble(Cs3, Coordinations, Cs),
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
@@ -166,12 +174,12 @@ releve_des_defauts(Base, Cs1, Cs, Opt) :-
 
 % R3 bis (docs/RENFORCEMENT_SUFFISANTE.md) : une note renforcee(R) hors registre (renforcement(regle_hors_registre(R))) arrête le lot : elle est
 % relancée, elle ne devient pas une ligne « invalide ». Les autres exceptions gardent leur traitement.
-compiler_un(N-L, C) :-
-    (   catch(requetes_iconclass:compiler(N, L, C0), E,
+compiler_un(N-L, C-K) :-
+    (   catch(requetes_iconclass:compiler_sans_coordination(N, L, C0, K0), E,
               ( renforcement:relancer_si_hors_registre(E),          % R3 bis : arrête le lot (sinon : réussit, et l'exception devient une ligne invalide)
-                C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
-    ->  C = C0
-    ;   C = compilation(N, L, inconnu, aucune, aucune, invalide, [echec], aucune)
+                C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune), K0 = aucune ))
+    ->  C = C0, K = K0
+    ;   C = compilation(N, L, inconnu, aucune, aucune, invalide, [echec], aucune), K = aucune
     ).
 
 % options(+Argv, -Positionnels, -SansRegistre) : [LIMITE] et --sans-registre ; toute autre option est une erreur
