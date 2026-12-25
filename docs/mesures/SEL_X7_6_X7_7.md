@@ -352,3 +352,5 @@ tous les sens WordNet sont « incompatibles » (clé 2) et les sens sans synset 
 (clé 1) : **ces derniers passent devant tous les sens WordNet**. L'attente ne s'abstient pas. La revue compte 21 lemmes
 anglais dont le sujet est dans ce cas (`control`, `detain`, `enforce`, `get out`, `pay`…) et 2 pour un `pp(to)`
 (`count`, `matter`).
+
+Remesure sur des occurrences neuves (tirage 2) : `SEL_TIRAGE2.md`.
