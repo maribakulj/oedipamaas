@@ -1,4 +1,4 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner : les règles F1 à F5 (docs/FIGURATION_ET_MENTION.md, 1.2),
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner : les règles F1 à F5 (docs/FIGURATION_ET_MENTION.md, 1.3),
     écrites d'après la seule spécification, avant et sans l'implémentation. Les analyses en dépendances sont faites à la
     main (sans analyseur) et le K est minuscule (synsets injectés), comme tests/plunit/test_surete_lecteur.pl. Toutes
     les phrases sont inventées.
@@ -189,7 +189,7 @@ vb(200000040, 'verb.stative', [],
    [accrocher, pendre, reposer, poser, orner, tourmenter, retentir, prier, ignorer, dormir, porter, travailler]).
 
 adj(300000010, a, [illegible], [illisible]).
-adj(300000011, s, [undecipherable], ['indéchiffrable']).                 % satellite de « illegible » (sim)
+adj(300000011, s, [undecipherable], ['indéchiffrable']).                 % satellite de « illegible » (sim) : hors de la classe (1.3)
 adj(300000020, a, [hidden], ['caché']).
 adj(300000030, a, [invisible, absent, missing], [invisible, absent]).
 adj(300000040, a, [lost], [perdu]).
@@ -871,6 +871,24 @@ cas(f4_has_lost_battle, en, 'A man has lost a battle.', [[
     w(lost, lose, 'VERB', ['VerbForm'='Part'], 0, root), w(a, a, 'DET', ['Definite'='Ind'], 6, det),
     w(battle, battle, 'NOUN', [], 4, obj)]]).
 
+% F4 : coordination ; le sujet, porté par le premier verbe, est le thème du passif conjoint, non du verbe actif conjoint
+cas(f4_coord_passif_en, en, 'A monk stands and is hidden.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(monk, monk, 'NOUN', [], 3, nsubj), w(stands, stand, 'VERB', [], 0, root),
+    w(and, and, 'CCONJ', [], 6, cc), w(is, be, 'AUX', [], 6, 'aux:pass'),
+    w(hidden, hide, 'VERB', ['VerbForm'='Part'], 3, conj)]]).
+cas(f4_coord_passif_fr, fr, 'Un moine prie et est caché.', [[
+    w('Un', un, 'DET', ['Definite'='Ind'], 2, det), w(moine, moine, 'NOUN', [], 3, nsubj), w(prie, prier, 'VERB', [], 0, root),
+    w(et, et, 'CCONJ', [], 6, cc), w(est, 'être', 'AUX', [], 6, 'aux:pass'),
+    w('caché', cacher, 'VERB', ['VerbForm'='Part'], 3, conj)]]).
+cas(f4_coord_actif_en, en, 'A monk stands and hides a coin.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(monk, monk, 'NOUN', [], 3, nsubj), w(stands, stand, 'VERB', [], 0, root),
+    w(and, and, 'CCONJ', [], 5, cc), w(hides, hide, 'VERB', [], 3, conj), w(a, a, 'DET', ['Definite'='Ind'], 7, det),
+    w(coin, coin, 'NOUN', [], 5, obj)]]).
+cas(f4_coord_actif_fr, fr, 'Un moine prie et cache une pièce.', [[
+    w('Un', un, 'DET', ['Definite'='Ind'], 2, det), w(moine, moine, 'NOUN', [], 3, nsubj), w(prie, prier, 'VERB', [], 0, root),
+    w(et, et, 'CCONJ', [], 5, cc), w(cache, cacher, 'VERB', [], 3, conj), w(une, un, 'DET', ['Definite'='Ind'], 7, det),
+    w('pièce', 'pièce', 'NOUN', [], 5, obj)]]).
+
 % les phrases sans marqueur de récit (le chemin historique et le chemin du noyau les lisent de même)
 sans_marqueur(Id) :- cas(Id, _, _, _), \+ sub_atom(Id, 0, _, _, d_selon).
 
@@ -1066,9 +1084,9 @@ test(f4_s2_participe_epithete) :- verifier(f4_hidden_dagger, [f4], [e_1_6-non_af
 % F4, § 2 : sujet d'un attribut (en, fr)
 test(f4_s2_attribut_illegible) :- verifier(f4_date_illegible, [f4], [e_1_2-non_affirme]).
 test(f4_s2_attribut_illisible) :- verifier(f4_illisible, [f4], [e_1_2-non_affirme]).
-% F4, § 3 (cas limite) : les adjectifs sont fermés par les satellites (sim/2) ; les verbes de retrait ne sont PAS
-% fermés par troponymie (1.1) : « bury » (troponyme de « hide »), « die » (troponyme de « disappear ») ne retirent rien
-test(f4_s3_limite_satellite) :- verifier(f4_satellite, [f4], [e_1_2-non_affirme]).
+% F4, § 3 (cas limite, 1.3) : ni les satellites des adjectifs (sim/2 : « undecipherable » ne change pas), ni la troponymie
+% des verbes de retrait (1.1) : « bury » (troponyme de « hide »), « die » (troponyme de « disappear ») ne retirent rien
+test(f4_s3_limite_satellite) :- identique(f4_satellite, [f4]).
 test(f4_s3_limite_troponyme_de_hide) :- identique(f4_troponyme, [f4]).
 test(f4_s3_troponyme_dying_man) :- toutes(R), identique(f4_c_dying, R).
 test(f4_s3_troponyme_has_died) :- toutes(R), identique(f4_c_died, R).
@@ -1089,6 +1107,11 @@ test(f4_s2_verbe_perd_une_bataille) :- toutes(R), identique(f4_perd_bataille, R)
 test(f4_s2_limite_has_lost_a_battle) :- toutes(R), identique(f4_has_lost_battle, R).
 test(f4_s2_objet_actif_en) :- verifier(f4_hides, [f4], [e_1_5-non_affirme, e_1_2-figure]).
 test(f4_s2_objet_actif_fr) :- verifier(f4_cache_fr, [f4], [e_1_5-non_affirme, e_1_2-figure]).
+% F4, § 2 : le thème sous coordination (passif conjoint : le moine ; actif conjoint : la pièce seule)
+test(f4_s2_coordination_passif_en) :- verifier(f4_coord_passif_en, [f4], [e_1_2-non_affirme]).
+test(f4_s2_coordination_passif_fr) :- verifier(f4_coord_passif_fr, [f4], [e_1_2-non_affirme]).
+test(f4_s2_coordination_actif_en) :- verifier(f4_coord_actif_en, [f4], [e_1_2-figure, e_1_7-non_affirme]).
+test(f4_s2_coordination_actif_fr) :- verifier(f4_coord_actif_fr, [f4], [e_1_2-figure, e_1_7-non_affirme]).
 % F4, § 2 (1.1, contre-exemple) : « couvert » n'est pas non visible : « covered with flowers » montre les fleurs
 test(f4_s2_covered_with_flowers) :- toutes(R), identique(f4_c_covered, R).
 test(f4_s2_couverte_de_fleurs) :- toutes(R), identique(f4_c_couverte, R).
