@@ -129,8 +129,13 @@ lire_k_(S) :-
 
 ajouter_alignement(L) :-
     term_string(T, L),
-    T = alignement(_, R, _, E, Pivot, _, C, _, _, Via),
-    (   R == dbnary_fr, Pivot == wordnet30 -> assertz(k_alignement(E, C, Via)) ; true ).
+    T = alignement(_, R, _, E, Pivot, _, C, _, St, Via),
+    % un alignement de rang 2 (`rang_inferieur`) est ignoré ; dans Via, seules les traductions (des atomes) sont prises, non les
+    % termes determination/2 (docs/PIVOT_SENS_A_SENS.md, § 3)
+    (   R == dbnary_fr, Pivot == wordnet30, St \== rang_inferieur
+    ->  include(atom, Via, Traductions), assertz(k_alignement(E, C, Traductions))
+    ;   true
+    ).
 
 ajouter_entree(L) :-
     term_string(T, L),
