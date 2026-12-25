@@ -539,6 +539,8 @@ l'implémentation ; le journal le dit. Toute autre modification d'un test exista
 | `test_preference_classe.pl` | `les_politiques_de_production_sont_les_deux_attendues` | devient `…_les_trois_attendues`, avec `[historique, rang_traduction_cumule, rang_traduction_lesk]` | idem |
 | `test_preference_classe.pl` | `cle_constante_sur_des_candidats_de_nom_generes`, `cle_constante_sur_les_candidats_reels_du_moteur_et_liens_par_sorte_d_atome` (boucles sur `cl_production/1`) | `cl_une_cle/5` passe `ctx(LT, LQ, [texte(V0)])`, V0 la vue vide `vue_texte(1, [], [], [])`, aux politiques qui déclarent un contexte ; `setup` prépare aussi l'index synthétique des signatures (§ 7.1, m10) ; l'assertion attendue pour `rang_traduction_lesk` est `Cles == [k(r(0, 0), lesk(0, 0))]` | sans vue, la clé de Lesk lève `politique_sans_contexte` (contrat, point 7) : la boucle sur les politiques de production l'appellerait sans vue |
 
+`test_preference_classe.pl`, `cle_constante_sur_des_candidats_de_nom_sous_toute_langue`, n'est **pas** modifié : il nomme `rang_traduction_cumule` et reste vrai, mais il ne contrôle pas `rang_traduction_lesk`. Ce contrôle est un **test nouveau** (même énoncé, vue vide V0, attendu `lesk(0, 0)` en second composant), pas une modification.
+
 `test_preference.pl`, `le_registre_est_la_seule_liste_de_politiques_de_production`, n'est **pas** modifié : il filtre
 les noms sur `[historique, rang_traduction_cumule]` et reste vrai. Les appels de `preparer_politique/3` ne changent
 pas (§ 3.7). La liste a été établie par lecture des cinq fichiers qui appellent `preparer_politique/3` et de ceux qui
@@ -1263,7 +1265,8 @@ sert aux tests de clés sur des candidats de nom (§ 3.9).
   signalés.
 - **T-C9 (T1 étendu).** Sous `historique` et sous `rang_traduction_cumule`, la suite plunit et les oracles passent
   **sans autre modification de test que la liste fermée du § 3.9**, qui ne touche que des tests du registre et des
-  boucles sur les politiques de production ; aucun appel de `preparer_politique/3` n'est modifié (§ 3.7). Les sorties
+  boucles sur les politiques de production (les autres tests de clé restent inchangés et sont complétés par des tests
+  nouveaux) ; aucun appel de `preparer_politique/3` n'est modifié (§ 3.7). Les sorties
   de la commande sur un lot de référence sont identiques **octet pour octet** à celles de `main`, hors
   `versions.regles` et `couts_ms`, y compris sous `rang_traduction_cumule`, dont le rangement passe désormais par le
   mémo (§ 3.6). Aucune vue n'est construite, comme le contrôle une enveloppe de test sur `contexte_texte:vue/3`.
@@ -1382,6 +1385,8 @@ fidèle).
 Il y a deux points connexes. Ils relèvent de l'orchestrateur, sauf avis contraire de la propriétaire :
 - la dérogation `index_perime`, refusée pour un autre K ou un autre analyseur (§ 5.2) ;
 - les seuils de X7.10 (§ 7.2), de T-C5 (§ 7.1) et la règle d'arrêt de A0 (§ 7.0), à confirmer avant exécution.
+
+**Confirmation de l'orchestrateur (25/12, avant toute exécution).** Les seuils proposés sont retenus tels quels : règle d'arrêt de A0 (moins de 2 % des appels français à groupe (L, B2)) ; T-C5 (couverture ≥ 90 % par langue et par tirage, écarts de préordre ≤ 5 % en français et ≤ 1 % en anglais, zéro écart sans cause) ; contrôle positif de l'index synthétique (≥ 10 % d'ordres changés) ; X7.10 retenue si Δ ≥ 3 points et borne inférieure de l'IC à 95 % > 0. Ils ne changent plus après le début de l'exécution. Le refus sans dérogation de `index_perime` pour un autre K ou un autre analyseur est confirmé.
 
 ---
 
