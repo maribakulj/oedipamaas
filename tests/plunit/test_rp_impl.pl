@@ -1,14 +1,15 @@
 /*  R-P (campagne B) : le possesseur d'un nom relationnel ne nomme pas l'individu. Tests d'implémentation, écrits d'après
-    la spécification SPEC_RP.md (§ 1, § 3, § 4), sans base : les libellés (libelles_lus:partie/7), le libellé brut
-    (iconclass:libelle/3), les mots clés (iconclass:mot_cle/3) et un petit WordNet (wordnet:s/6) sont écrits ici.
+    la spécification docs/CAMPAGNE_B_RP.md (§ 1, § 3, § 4, amendement § 6), sans base : les libellés (libelles_lus:partie/7),
+    le libellé brut (iconclass:libelle/3), les mots clés (iconclass:mot_cle/3), un petit WordNet (wordnet:s/6) et un petit
+    WOLF (ressources:wolf/2) sont écrits ici.
 
         cd tests/plunit && swipl -g run_tests -t halt test_rp_impl.pl
 
-    Le dernier groupe (rp_base) demande la base compilée (OEDIPAMAAS_BASE) ; sans elle, il est sauté, avec un message.  */
+    Le dernier groupe (rp_base), qui contient le contrôle des variantes retirées (§ 6), demande la base compilée (OEDIPAMAAS_BASE) ; sans elle, il est sauté, avec un message.  */
 :- encoding(utf8).
 % (déclarées AVANT le chargement des modules : morphologie.pl indexe wordnet:s/6 à son chargement)
 :- dynamic iconclass:mot_cle/3, iconclass:libelle/3, libelles_lus:partie/7.
-:- dynamic wordnet:s/6, wordnet:lexfile/2, wordnet:hyp/2, wordnet:ins/2, wordnet:exc/3, wordnet:fr/3.
+:- dynamic wordnet:s/6, wordnet:lexfile/2, wordnet:hyp/2, wordnet:ins/2, wordnet:exc/3, wordnet:fr/3, ressources:wolf/2.
 :- use_module('../../oedipamaas/socle/definitions', []).
 :- use_module('../../oedipamaas/socle/raisonnement', []).
 :- use_module('../../oedipamaas/socle/sujets', []).
@@ -19,11 +20,16 @@
 
 % le petit WordNet : des noms communs en minuscules (et « john », que WordNet connaît aussi comme nom commun)
 nom_wn(son). nom_wn(wife). nom_wn(daughter). nom_wn(martyr). nom_wn(head). nom_wn(god). nom_wn(table). nom_wn(round).
-nom_wn(travel). nom_wn(knight).
+nom_wn(travel). nom_wn(knight). nom_wn(friend). nom_wn(house). nom_wn(page).
+% le petit WOLF : les traductions françaises (mêmes synsets)
+traduction_wn(son, fils). traduction_wn(wife, femme). traduction_wn(wife, 'épouse'). traduction_wn(daughter, fille).
+traduction_wn(friend, ami). traduction_wn(friend, amie). traduction_wn(house, maison). traduction_wn(page, page).
 
 installer_lexique :-
     forall(member(F, [s/6, lexfile/2, hyp/2, ins/2, exc/3, fr/3]), ( F = N/A, functor(H, N, A), retractall(wordnet:H) )),
     forall(( nom_wn(W), nom_wn_numero(W, I) ), assertz(wordnet:s(I, 1, W, n, 1, 5))),
+    retractall(ressources:wolf(_, _)),
+    forall(( traduction_wn(E, F), nom_wn_numero(E, I) ), assertz(ressources:wolf(I, F))),
     morphologie:indexer.
 nom_wn_numero(W, I) :- findall(X, nom_wn(X), Xs), nth1(I, Xs, W), !.
 
@@ -139,6 +145,68 @@ test(non_relationnel, [true(Ks == ['ALCANTARA', 'PETER OF ALCANTARA'])]) :-
     definitions:sans_possesseur(n, ['PETER OF ALCANTARA'], ['ALCANTARA', 'PETER OF ALCANTARA'], Ks).
 :- end_tests(rp_invariants).
 
+% § 6, amendement v2
+fiche(N, En, Fr, Vs, Kws) :-
+    findall(variante(S), ( member(V, Vs), atom_string(V, S) ), Ms),
+    foldl([V, A0, A]>>format(atom(A), '~w (~w)', [A0, V]), Vs, Fr, Brut),
+    etat(N, [lab(en, En, [], En), lab(fr, Fr, Ms, Brut)], Kws).
+
+:- begin_tests(rp_amendement).
+% (1) le complément d'une autre relation n'est pas X
+test(autre_relation_en, [true(En-Fr == ['ANDREA', 'DION\'S WIFE']-['ANDREA', 'DION\'S WIFE'])]) :-
+    N = '98C(DION\'S WIFE)', fiche(N, 'the friend of Andrea', 'une femme', [], [kw(en, 'Andrea (St)')]),
+    liste(N, en, En), liste(N, fr, Fr).
+test(autre_relation_fr, [true(Ks == ['ANDREA', 'DION\'S WIFE'])]) :-
+    N = '98C(DION\'S WIFE)', fiche(N, 'a woman', 'l\' amie d\' Andrea', [], [kw(fr, 'Andrea (St)')]), liste(N, fr, Ks).
+% la traduction de la tête de R (FILS, FEMME) désigne la même relation : JACQUES n'a aucun préfixe commun avec JAMES
+test(traduction_de_la_tete, [true(En-Fr == ['JAMES\'S SON']-['JAMES\'S SON'])]) :-
+    N = '82A(JAMES\'S SON)', fiche(N, 'James \'s son', 'le fils de Jacques', [], [kw(fr, 'Jacques (St)')]),
+    liste(N, en, En), liste(N, fr, Fr).
+% deux compléments : seul celui de la relation R est X
+test(deux_complements, [true(Ks == ['JAMES\'S SON'])]) :-
+    N = '82A(JAMES\'S SON)',
+    fiche(N, 'the son of James in the house of Andrea', 'le fils de Jacques dans la maison d\' Andrea', [], [kw(fr, 'Jacques (St)')]),
+    liste(N, fr, Ks).
+% sans traduction de R dans WOLF, la relation française n'est pas reconnue comme la même : pas de rang seul ; la clé que le
+% mot clé apporte reste
+test(sans_traduction_pas_x, [true(Ks == ['GUILLAUME', 'WILLIAM\'S BROTHER'])]) :-
+    N = '82A(WILLIAM\'S BROTHER)',
+    fiche(N, 'the brother of William', 'le frere de Guillaume', [], [kw(fr, 'Guillaume (St)')]),
+    assertz(wordnet:s(999, 1, brother, n, 1, 5)), morphologie:indexer, abolish_all_tables,
+    liste(N, fr, Ks).
+% (2) une clé qui contient R ou sa traduction n'est jamais retirée
+test(cle_avec_traduction_gardee, [true(Ks == ['FILIPPO FILS', 'FILIPPO\'S SON'])]) :-
+    N = '82A(FILIPPO\'S SON)', fiche(N, 'Filippo \'s son', 'un jeune', ['Filippo Fils'], []), liste(N, fr, Ks).
+test(cle_avec_r_au_milieu_gardee, [true(Ks == ['FILIPPO\'S SON', 'JEUNE FILS DE FILIPPE'])]) :-
+    N = '82A(FILIPPO\'S SON)', fiche(N, 'Filippo \'s son', 'le fils de Filippe', ['Jeune Fils de Filippe'], []),
+    liste(N, fr, Ks).
+test(contient_r, [forall(member(K-Rs, ['FILIPPO FILS'-[son], 'NOAH\'S SONS'-[son], 'LA FEMME D\'EPOUSE'-[wife],
+                                        'DION\'S WIVES'-[wife], 'LES FILLES'-[daughter]])), nondet]) :-
+    installer_lexique, assertz(wordnet:exc(n, wives, wife)), definitions:contient_r(Rs, K).
+test(ne_contient_pas_r, [forall(member(K, ['THOMSON', 'PERSON', 'SONG'])), fail]) :-
+    installer_lexique, definitions:contient_r([son], K).
+% la traduction de R suffit à remplir la condition
+test(traduction_remplit_la_condition, [true(Ks == ['FILS DE FILIPPE'])]) :-
+    N = '82A(FILIPPO\'S SON)', fiche(N, 'Filippo \'s son', 'le fils de Filippe', [], []),
+    definitions:sans_possesseur(N, ['FILIPPO\'S SON'], ['FILIPPO', 'FILS DE FILIPPE'], Ks).
+% (3) « X (St) » n'est pas une autre personne pour R-K : Andrea, seule autre personne, reste
+test(dd_x_pas_une_autre_personne, [true(Ks == ['ANDREA', 'FILIPPO\'S SON'])]) :-
+    N = '82A(FILIPPO\'S SON)', fiche(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)')]),
+    liste(N, en, Ks).
+% deux vraies autres personnes : R-K s'applique comme avant
+test(dd_deux_autres_personnes, [true(Ks == ['FILIPPO\'S SON'])]) :-
+    N = '82A(FILIPPO\'S SON)',
+    fiche(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)'), kw(en, 'Menippe (St)')]),
+    liste(N, en, Ks).
+% WOLF absent : erreur, pas de repli
+test(wolf_absent_erreur, [error(existence_error(procedure, _))]) :-
+    N = '82A(FILIPPO\'S SON)', fiche(N, 'a youth', 'un jeune', [], []),
+    setup_call_cleanup(
+        ( findall(S-W, ressources:wolf(S, W), Faits), abolish(ressources:wolf/2) ),
+        definitions:sans_possesseur(N, ['FILIPPO\'S SON'], ['FILIPPO', 'FILIPPO\'S SON'], _),
+        ( dynamic(ressources:wolf/2), forall(member(S-W, Faits), assertz(ressources:wolf(S, W))) )).
+:- end_tests(rp_amendement).
+
 % --- Sur la base compilée ---------------------------------------------------------------------------------------------
 
 base(B) :- getenv('OEDIPAMAAS_BASE', B), B \== ''.
@@ -148,6 +216,7 @@ charger_base_reelle :-
     retractall(iconclass:libelle(_, _, _)),
     forall(member(F, [s/6, lexfile/2, hyp/2, ins/2, exc/3, fr/3]), ( F = N/A, functor(H, N, A), retractall(wordnet:H) )),
     abolish_all_tables,
+    retractall(ressources:wolf(_, _)),
     use_module('../../oedipamaas/socle/oedipamaas', []),
     oedipamaas:charger_base(B),
     atom_concat(B, '/libelles_lus', Lus), load_files(Lus, []),
@@ -168,7 +237,24 @@ base_donnee :-
     ;   format(user_error, "test_rp_impl : groupe rp_base SAUTÉ : OEDIPAMAAS_BASE n'est pas définie~n", []), fail
     ).
 
+% § 6 : toutes les variantes que la convention « variante entre parenthèses » retire de la base, à relire à chaque
+% reconstruction (une variante qui nommerait l'individu lui-même serait retirée à tort)
+variantes_retirees(Vs) :-
+    findall(N-L-C-K,
+            ( distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)),
+              definitions:type_libelle(N, T), memberchk(T, [individu, recit]),
+              definitions:nom_de_la_notation(N, [Kn]), definitions:relationnel(Kn, _, Tete),
+              definitions:lemmes_de_r(Tete, Rs), member(L, [en, fr]),
+              definitions:complement_du_possesseur(N, L, Rs, C),
+              definitions:variante_du_complement(N, L, C, K) ),
+            Vs0),
+    sort(Vs0, Vs),
+    forall(member(V, Vs), format(user_error, "variante retirée par convention : ~q~n", [V])).
+
 :- begin_tests(rp_base, [condition(base_donnee), setup(charger_base_reelle)]).
+% une variante de plus ou de moins après une reconstruction : à relire, le test échoue
+test(variantes_retirees_par_convention, [true(Vs == ['82A(FILIPPO\'S SON)'-fr-'FILIPPE'-'PHILIPPE'])]) :-
+    variantes_retirees(Vs).
 test(liste, [forall(( attendu(N, A), member(L, [en, fr]) )), true(Ks == A)]) :-
     findall(K, ( definitions:definition(N, L, def(_, Ex, _, _, _)), member(un_de([[nom(K0)]]), Ex), msort(K0, K) ), [Ks|_]).
 % I-P1, cles_propres suit (comme pour D2) : le possesseur n'est pas une clé propre
