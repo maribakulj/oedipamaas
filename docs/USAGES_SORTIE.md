@@ -192,6 +192,10 @@ version de K (empreinte comprise) de chaque passe, `passe_2` valant `null` sans 
 `versions` (dont `k`, `k_mode`, `k_rangs`), `couts_ms`, `ecartes` et `diagnostic` sont ceux de la passe 1. Sans `--passe2`,
 la sortie est la passe 1, tous les codes de rang 1. La fusion n'écrit pas de manifeste.
 
+Exception à « les autres champs restent ceux de la passe 1 », exigée par le validateur : quand un code ajouté a une
+nécessaire interrompue (`complet_diagnostic: false`), la fusion met à jour `complet_diagnostic` (`false`) et
+`interruption_diagnostique` (`necessaires_interrompues` compte en plus ces codes) du document.
+
 Contrôles, sans repli : une erreur nommée `fusion_rangs(…)`, code de sortie 1, rien n'est écrit (code 2 pour une erreur
 d'usage ou un fichier illisible).
 

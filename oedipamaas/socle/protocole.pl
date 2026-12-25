@@ -923,19 +923,22 @@ coherence_code(D, Ch, C, E) :-
     ;   depuis_1_1(D), coherence_k_d_essai(D, Ch, C, E)
     ;   depuis_1_2(D), coherence_usage(D, Ch, C, S, E)
     ;   depuis_1_3(D), coherence_necessaire(Ch, C, E)
-    ;   depuis_1_7(D), coherence_rang(Ch, C, E)
+    ;   depuis_1_7(D), coherence_rang(D, Ch, C, E)
     ).
 
 % 1.7 (les propositions en deux rangs) : un code de rang 2 est exploratoire ou hors_usage (ni certifie, ni appui_lexical_direct) ; sans
 % preuve acceptée, il est hors_usage ; avec des preuves acceptées, elles sont toutes de rang 2 ; un code de rang 1 a au moins une preuve
-% acceptée de rang 1 ou aucune preuve acceptée
-coherence_rang(Ch, C, E) :-
+% acceptée de rang 1 ou aucune preuve acceptée. Hors d'un document fusionné (versions.rangs absent : passage unique, A2), un code sans
+% preuve acceptée est de rang 1 ; dans un document fusionné, le rang est celui de la passe (Révision 2)
+coherence_rang(D, Ch, C, E) :-
     noeud(C, usage, U), is_dict(U), noeud(U, rang, Rg), memberchk(Rg, [1, 2]),
     preuves_du(C, Ps), findall(R, ( member(Pr, Ps), noeud(Pr, verificateur, "accepte"), noeud(Pr, rang, R) ), Rs),
     (   Rg == 2, noeud(U, classe, Cl), \+ memberchk(Cl, ["exploratoire", "hors_usage"])
     ->  Motif = "un code de rang 2 est exploratoire ou hors_usage", Champ = 'usage/classe'
     ;   Rg == 2, Rs == [], noeud(U, classe, Cl), Cl \== "hors_usage"
     ->  Motif = "un code de rang 2 sans preuve acceptée est hors_usage", Champ = 'usage/classe'
+    ;   Rg == 2, Rs == [], \+ ( noeud(D, versions, V), noeud(V, rangs, _) )
+    ->  Motif = "hors d'un document fusionné (versions.rangs), un code sans preuve acceptée est de rang 1", Champ = 'usage/rang'
     ;   Rg == 2, memberchk(1, Rs)
     ->  Motif = "les preuves acceptées d'un code de rang 2 sont toutes de rang 2", Champ = 'usage/rang'
     ;   Rg == 1, Rs \== [], \+ memberchk(1, Rs)
