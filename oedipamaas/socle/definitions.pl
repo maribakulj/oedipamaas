@@ -423,6 +423,8 @@ conditions(classe, _, L, _, Ph, Ms, Cs) :-
 % (« the father of Mary » : MARY n'est pas un nom de JOACHIM ; sans_complements_de_relation/4, R-C), ni le nom d'une
 % autre personne citée par les mots clés (les membres de FOURTEEN HOLY HELPERS ; mots_cles_de_la_personne/3, R-K). Les deux
 % règles ne font que retirer des clés d'une liste : jamais le nom de la notation, jamais une clé de plus.
+% R-P : quand le nom de la notation est relationnel (FILIPPO'S SON, DION'S WIFE), le possesseur ne nomme pas la personne ;
+% sa clé est retirée de la liste réunie (sans_possesseur/4).
 conditions(individu, N, L, _, Ph, Ms, Cs) :-
     mots(Ph, Ws), avant_deux_points(Ws, Ws0), premier_segment(Ws0, Ws1),
     nom_de_la_notation(N, Kn),
@@ -433,7 +435,8 @@ conditions(individu, N, L, _, Ph, Ms, Cs) :-
     findall(compatible(r, W), ( member(M, Ws0), M = mot(_, _, _, 'NOUN', _, _, _, _, _), \+ propre(M), lemme(M, W) ), Cp),
     autre_langue(N, L, Ka),
     append(Ks, Ka, Ks2), sort(Ks2, Ks3),
-    (   Ks3 \== [] -> Cs = [nom(r, Ks3)|Cp]
+    sans_possesseur(N, Kn, Ks3, Ks4),                                  % R-P
+    (   Ks4 \== [] -> Cs = [nom(r, Ks4)|Cp]
     ;   sub_atom(N, _, _, _, '(...)') -> Cs = [nom(r, a_remplir)|Cp]
     ).
 
@@ -490,8 +493,14 @@ noms_de_la_personne(Kn, Ks, Ks1) :- include(meme_personne(Kn), Ks, Ks1).
 
 meme_personne([], _) :- !.
 meme_personne([Kn], K) :-
-    atomic_list_concat(As0, ' ', K), atomic_list_concat(Bs, ' ', Kn), maplist(sans_elision, As0, As),
+    atomic_list_concat(Bs0, ' ', Kn), sans_mots_du_possesseur(Kn, Bs0, Bs),
+    partage_un_mot(K, Bs).
+% un mot d'au moins quatre lettres de la clé K (hors élision) est l'un des mots Bs
+partage_un_mot(K, Bs) :-
+    atomic_list_concat(As0, ' ', K), maplist(sans_elision, As0, As),
     member(X, As), atom_length(X, Lg), Lg >= 4, memberchk(X, Bs), !.
+% deux clés de mots clés (R-K) qui ont un mot commun : aucune des deux n'est le nom d'une notation, pas de possesseur
+mot_partage(A, B) :- atomic_list_concat(Bs, ' ', A), partage_un_mot(B, Bs).
 sans_elision(A0, A) :- ( sub_atom(A0, B, 1, _, '\''), B =< 2 -> sub_atom(A0, _, _, 0, A1), B1 is B + 1, sub_atom(A0, B1, _, 0, A), A1 = A1 ; A = A0 ).
 
 % --- D2 : une clé n'est un nom de la personne que si elle l'identifie ----------------------------------------------
@@ -547,8 +556,8 @@ complements_de_rang(Ws, Ks) :-
 protege(Kn, K) :- ( memberchk(K, Kn) ; mot_commun_avec_kn(Kn, K) ; forme_du_nom(Kn, K) ), !.
 mot_commun_avec_kn([], _) :- !.
 mot_commun_avec_kn([Kn], K) :-
-    atomic_list_concat(As0, ' ', K), mots_de_kn(Kn, Bs), maplist(sans_elision, As0, As),
-    member(X, As), atom_length(X, Lg), Lg >= 4, memberchk(X, Bs), !.
+    mots_de_kn(Kn, Bs0), sans_mots_du_possesseur(Kn, Bs0, Bs),
+    partage_un_mot(K, Bs).
 % les mots d'un nom de notation : séparés sur les espaces, la virgule, le point et les parenthèses
 mots_de_kn(Kn, Ws) :-
     split_string(Kn, " ,.()", "", Ps0), exclude(==(""), Ps0, Ps), maplist([S, A]>>atom_string(A, S), Ps, Ws).
@@ -569,7 +578,11 @@ article_de_complement(mot(_, F, _, _, _, _, _, _, _)) :-
 % une forme du nom de la notation : le premier mot de K et celui de Kn ont un préfixe commun d'au moins 4 lettres qui couvre
 % au moins la longueur du plus court moins 2 (NERO / NERON, HOMER / HOMERE, AUGUSTUS / AUGUSTE, FULVIA / FULVIE)
 forme_du_nom([Kn], K) :-
-    premier_mot(K, A), mots_de_kn(Kn, [B|_]),
+    mots_de_kn(Kn, Bs0), sans_mots_du_possesseur(Kn, Bs0, [B|_]),       % R-P : le possesseur n'est pas un mot de Kn
+    premier_mot(K, A),
+    meme_forme(A, B).
+% deux mots dont l'un est une forme de l'autre au sens de D-a
+meme_forme(A, B) :-
     atom_codes(A, As), atom_codes(B, Bs), prefixe_commun(As, Bs, P),
     length(As, LA), length(Bs, LB), Min is min(LA, LB),
     P >= 4, P >= Min - 2.
@@ -609,11 +622,114 @@ mot_cle_nom(Kn, Mcs, K, S, A) :-
     ( S == saint ; A == adm ).
 nomme_plusieurs_personnes(Kn, Ks) :-
     Kn = [K0], \+ paire([K0]),
-    member(A, Ks), member(B, Ks), A @< B, \+ meme_personne([A], B), \+ meme_personne([B], A), !.
+    member(A, Ks), member(B, Ks), A @< B, \+ mot_partage(A, B), \+ mot_partage(B, A), !.
 paire([K]) :- sub_atom(K, _, _, _, ' & ').
 
 premier_segment(Ws, S) :- segments_(Ws, [], [S|_]), !.
 premier_segment(Ws, Ws).
+
+% --- R-P : le possesseur d'un nom relationnel ne nomme pas la personne ----------------------------------------------
+%
+% Le nom Kn d'une notation d'individu (ou de récit) est RELATIONNEL s'il a la forme « X'S R » (génitif, 'S ou S') ou
+% « R OF X », « R DE X », « R D'X », où X est une suite de mots de nom propre (au moins un) et R une suite non vide de mots
+% dont la tête est un nom commun (lemme nom de WordNet en minuscules, qui n'est pas lui-même la clé d'un individu) : SON,
+% WIFE, DAUGHTERS, MARTYRS… Aucune liste de noms de relation n'est écrite. La tête de R est son dernier mot (« X'S R »),
+% ou le mot qui précède le lien (« R OF X »). Kn est lu segment par segment (les virgules) : « AEDON, WIFE OF ZETHUS »,
+% « SWIFT, GULLIVER'S TRAVELS ». Un mot de X est un mot de nom propre s'il n'est ni d'une classe fermée ni un nom commun
+% (un titre de saint ne compte pas) : « OF THE ROUND TABLE » n'a pas de X.
+% X est le possesseur : ses mots ne sont pas des mots de Kn (règle 2, D-a, D-c, D-d, meme_personne/2), et sa clé est
+% retirée de la liste (sans_possesseur/4).
+
+% relationnel(+Kn, -X, -Tete) : X, les mots du possesseur ; Tete, la tête de R ; échoue si Kn n'est pas relationnel
+relationnel(Kn, X, Tete) :-
+    atomic_list_concat(Morceaux, ',', Kn),
+    maplist([M, Ws]>>( atomic_list_concat(Ws0, ' ', M), exclude(==(''), Ws0, Ws) ), Morceaux, Segments),
+    once(( append(_, [Seg|_], Segments), relation_dans(Seg, X, Tete), nom_commun(Tete) )).
+
+% la relation d'un segment de Kn : génitif (« FILIPPO'S SON ») ou complément (« MARTYRS OF MAROC », « X D'Y »)
+relation_dans(Seg, X, Tete) :-
+    append(Avant, [G|R], Seg), R \== [], genitif(G, G0),
+    last(R, Tete),
+    append(Avant, [G0], X0), mots_propres(X0, X).
+relation_dans(Seg, X, Tete) :-
+    append(Avant, [Lien|Ap], Seg), last(Avant, Tete),
+    complement_de_kn(Lien, Ap, X0), mots_propres(X0, X).
+genitif(G, G0) :-
+    member(Suffixe-Garde, ['\'S'-0, '’S'-0, 'S\''-1, 'S’'-1]),
+    atom_concat(Base, Suffixe, G), Base \== '', !,
+    ( Garde =:= 1 -> atom_concat(Base, 'S', G0) ; G0 = Base ).
+complement_de_kn(Lien, Ap, Ap) :- memberchk(Lien, ['OF', 'DE']), !.
+complement_de_kn(Mot, Ap, [Y|Ap]) :- member(D, ['D\'', 'D’']), atom_concat(D, Y, Mot), Y \== '', !.
+
+% les mots de nom propre d'un X : tous, sauf les titres ; au moins un
+mots_propres(X0, X) :-
+    exclude(titre, X0, X), X \== [],
+    forall(member(W, X), ( alphabetique(W), \+ mot_ferme(W), \+ nom_commun(W) )).
+
+% un nom commun : un lemme (le mot ou son lemme nominal) que WordNet connaît comme nom EN MINUSCULES et qui n'est pas la
+% clé d'un individu (JOHN, PETER)
+nom_commun(Mot) :-
+    downcase_atom(Mot, W),
+    (   L = W ; lemmes_nom(W, Ls), member(L, Ls) ),
+    wordnet:s(_, _, L, n, _, _),
+    upcase_atom(L, U), \+ cle_d_individu(U), !.
+
+% U est le nom d'une notation d'individu (« 11H(JOHN) »)
+:- table cle_d_individu/1.
+cle_d_individu(U) :-
+    atomic_list_concat(['(', U, ')'], P),
+    libelles_lus:partie(N, en, 1, _, _, _, _), sub_atom(N, _, _, _, P),
+    type_libelle(N, individu), !.
+
+% les mots Ws d'un nom de notation Kn, sans ceux du possesseur (« FILIPPO'S », « SEBASTE, »)
+sans_mots_du_possesseur(Kn, Ws0, Ws) :-
+    (   relationnel(Kn, X, _) -> exclude(mot_du_possesseur(X), Ws0, Ws) ; Ws = Ws0 ).
+mot_du_possesseur(X, W0) :-
+    ( atom_concat(W1, ',', W0) -> true ; W1 = W0 ),
+    ( genitif(W1, W2) -> true ; member(D, ['D\'', 'D’']), atom_concat(D, W2, W1) -> true ; W2 = W1 ),
+    memberchk(W2, X).
+
+% sans_possesseur(+N, +Kn, +Ks0, -Ks) : quand Kn est relationnel, les clés qui nomment le possesseur X sont retirées de la
+% liste (les deux langues) : X lui-même, une forme de X au sens de D-a, et le complément de relation de même rang d'un
+% libellé (« fils de Filippe », avec sa variante « Filippe (Philippe) »). Une clé qui porte la tête de R (le nom de la
+% notation) n'est jamais retirée. Condition : la liste garde une clé qui porte la tête de R ; sinon rien n'est retiré.
+% Retrait pur : aucune clé ajoutée ; une autre personne (PASIPHAE pour ORION'S DAUGHTERS) n'est pas touchée.
+sans_possesseur(_, [], Ks, Ks).
+sans_possesseur(N, [Kn], Ks0, Ks) :-
+    (   relationnel(Kn, X, Tete)
+    ->  atomic_list_concat(X, ' ', KX),
+        complements_du_possesseur(N, Compls),
+        exclude(nomme_le_possesseur(Tete, KX, Compls), Ks0, Ks1),
+        (   member(K, Ks1), porte_la_tete(Tete, K) -> Ks = Ks1 ; Ks = Ks0 )
+    ;   Ks = Ks0
+    ).
+nomme_le_possesseur(Tete, KX, Compls, K) :-
+    \+ porte_la_tete(Tete, K),
+    (   K == KX -> true
+    ;   premier_mot(K, A), premier_mot(KX, B), meme_forme(A, B) -> true
+    ;   memberchk(K, Compls)
+    ).
+porte_la_tete(Tete, K) :- mots_de_kn(K, Ws), memberchk(Tete, Ws).
+
+% les clés que les libellés donnent au possesseur : le complément de relation du premier segment de chaque langue, quand
+% il est seul (même rang que la relation unique de Kn, comme D-c), et la variante entre parenthèses qui le suit
+complements_du_possesseur(N, Ks) :-
+    findall(K, ( member(L, [en, fr]), segment_du_libelle(N, L, Ws), complements_de_rang(Ws, [C]),
+                 ( K = C ; variante_du_complement(N, L, C, K) ) ),
+            Ks0),
+    sort(Ks0, Ks).
+% la variante V d'une partie « … C (V) » du libellé brut : une autre écriture du complément C
+variante_du_complement(N, L, C, K) :-
+    libelles_lus:partie(N, L, 1, _, _, Ms, _),
+    member(variante(V), Ms),
+    iconclass:libelle(N, L, Brut),
+    atomic_list_concat([' (', V, ')'], Suite), sub_atom(Brut, B, _, _, Suite), sub_atom(Brut, 0, B, _, Avant),
+    raisonnement:normaliser_nom(Avant, A), finit_par_le_nom(A, C),
+    raisonnement:normaliser_nom(V, K).
+finit_par_le_nom(A, C) :-
+    (   A == C -> true
+    ;   atom_concat(Debut, C, A), sub_atom(Debut, _, 1, 0, D), memberchk(D, [' ', '\'', '’']) -> true
+    ).
 
 % les parties de gabarit d'une notation (« - miraculous activities and events », « - portrayed alone ») : un aspect
 % exigé, par ses têtes
