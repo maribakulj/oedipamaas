@@ -25,6 +25,7 @@ d'une relation. Tous sont uniques dans le document.
 | `nombre(E, N)` | le nombre du référent quand il est dit (entier ≥ 1) |
 | `evenement(V, Predicat, P)` | une action ou une situation (`tuer`, `tenir`, `prier`) |
 | `role(V, Role, E)` | le rôle de `E` dans `V` : `agent`, `patient`, `theme`, `instrument`, `destinataire`, `lieu` ; actif et passif ramenés aux mêmes rôles |
+| `complement(V, L, E)` | `E` est relié à l'événement `V` par la préposition `L`, que le lecteur ne range sous aucun rôle : `L` est un atome non vide, le lemme en minuscules (avec ses mots figés, joints par `_` : `because_of`), les contractions françaises ramenées à la préposition (`au`, `aux` → `à` ; `du`, `des` → `de`). Ni identifiant d'assertion, ni passage, ni qualificatif : il a l'état de son événement (docs/NOYAU.md, § 1) |
 | `relation(A, E1, Rel, E2, P)` | relation orientée : `E1` est le sujet, `E2` l'objet (`tient`, `regarde`, `a_cote_de`, `sur`) |
 | `polarite(A, Pol)` | `pos` (affirmé) ou `neg` (nié) |
 | `modalite(A, Mod)` | `affirme`, `probable`, `possible`, `traditionnel` (« traditionnellement identifié »), `ancien` (« autrefois attribué »), `anterieur` (événement dit antérieur au moment figuré par la grammaire du texte : participe composé, plus-que-parfait, subordonnée d'antériorité ; ni affirmé au moment figuré, ni nié ; voir « L'antériorité » ci-dessous), `non_affirme` (mentionné sans être affirmé : l'objet d'un verbe nié, « il ne regarde pas le livre »), `titre` (dit seulement par le titre de l'œuvre : un indice, jamais une preuve) |
@@ -98,7 +99,8 @@ qui a son sujet ou son auxiliaire est lu pour lui-même. Le parfait présent act
 
 - un seul `texte/1` et un seul `doc/2`, aux valeurs permises ;
 - passages dans les bornes du texte, identifiants uniques ;
-- toute référence (passage, entité, événement, assertion) existe ;
+- toute référence (passage, entité, événement, assertion) existe (pour `complement(V, L, E)` : `E` est une entité,
+  `V` un événement, `L` un atome non vide) ;
 - chaque assertion a exactement un terme de chaque qualificatif, aux valeurs permises ;
 - rôles et valeurs dans leurs domaines ; alternatives d'au moins deux assertions ; `coref` entre entités.
 

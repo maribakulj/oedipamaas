@@ -291,9 +291,10 @@ On perd du rappel certifié par rapport à la v0.7, sans perdre de justesse. La 
   « by land », « by water », « by moonlight » ou « by candlelight ». Les 1 120 libellés anglais où un participe est
   suivi de « by » gardaient déjà leurs deux lectures en 1.0, sauf par le cadre. Ces lignes s'abstiennent ou passent en
   propositions ; aucune conclusion fausse ne s'y ajoute.
-- **P3 demande une extension du langage des requêtes.** Garder la préposition ne demande rien (`relation(_, by, _)`
-  existe) ; représenter la négation d'un atome ou une hiérarchie des relations demande une décision et une revue du
-  noyau. Ce n'est pas un prérequis de cette spécification.
+- **P3 demande une extension du langage des requêtes.** Garder la préposition ne demande rien entre deux entités
+  (`relation(_, by, _)` existe) ; entre un événement et une entité, il faut l'atome `complement(E, L, X)` (ajouté le
+  25/12, spécification P3 v0.2 ; NOYAU § 3). Représenter la négation d'un atome ou une hiérarchie des relations
+  demande toujours une décision et une revue du noyau. Ce n'est pas un prérequis de cette spécification.
 
 ## 8. Mise en œuvre et répartition
 

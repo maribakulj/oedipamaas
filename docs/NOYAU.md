@@ -11,6 +11,11 @@ ses noms l'est ; un porteur n'est admissible que présent selon l'auteur ; une p
 contraintes ont quatre valeurs ; le nombre et les noms d'une distinction documentaire sont qualifiés ; un type entier
 est nié comme un mot ; l'alias est clos ; un calcul interrompu ne conclut pas « sous hypothèses ».
 
+**Extension du 25/12 (spécification P3 v0.2, complément prépositionnel).** Un terme `complement(V, L, E)` dans le
+graphe et un atome `complement(E, L, X)` dans la requête gardent une préposition que le lecteur ne range sous aucun
+rôle (§ 1, § 3). La négation d'un événement et l'entité nue en tiennent compte (§ 1.1). Sur un graphe et une requête
+sans complément, rien ne change. L'identifiant de version rendu dans les preuves reste celui du code (`noyau 0.4`).
+
 **Indépendance.** Le noyau ne connaît ni Iconclass ni WordNet : ni notation, ni arbre, ni libellé, ni ressource de
 langue n'y entre. Ce qui est propre à Iconclass relève des connaissances (le module K), des définitions (les requêtes
 qu'un compilateur tire des libellés) et des règles de composition (gabarits, clés, lettres doublées : C8) ; le seul
@@ -26,8 +31,8 @@ vérificateur, écrit à part). Les tests (`tests/plunit/test_noyau.pl`) ne port
 ## 1. Le graphe d'un texte
 
 Les assertions de `docs/ASSERTIONS.md` : `entite/3`, `nom/4`, `propriete/4`, `evenement/3`, `role/3`,
-`relation/5`, `coref/2`, `distinct/2`, `nombre/2`, `polarite/2`, `modalite/2`, `portee/2`, `enonciateur/2`,
-`alternative/2`, `passage/3`. Le graphe est validé (`assertions:valider/2`) avant toute évaluation ; un graphe invalide
+`complement/3`, `relation/5`, `coref/2`, `distinct/2`, `nombre/2`, `polarite/2`, `modalite/2`, `portee/2`,
+`enonciateur/2`, `alternative/2`, `passage/3`. Le graphe est validé (`assertions:valider/2`) avant toute évaluation ; un graphe invalide
 donne une erreur structurée, jamais un résultat.
 
 - **Les référents** sont les classes de coréférence établie (`coref/2`, fermeture réflexive, symétrique,
@@ -54,7 +59,10 @@ donne une erreur structurée, jamais un résultat.
     négatif nie est fixé au § 1.1 ;
   - aucun état sinon (une hypothèse, un titre, une alternative, un autre contexte) : l'assertion n'appuie rien, dans
     un sens ni dans l'autre.
-  Un rôle positif a l'état de son événement et demande son participant présent. Positifs et négatifs portent leur
+  Un rôle positif a l'état de son événement et demande son participant présent. Un complément
+  `complement(V, L, E)` (E relié à l'événement V par la préposition L ; comme un rôle, ni identifiant d'assertion, ni
+  passage, ni qualificatif) a de même l'état de son événement et demande son participant présent. Il n'a aucun appui
+  négatif. Positifs et négatifs portent leur
   énonciateur : un désaccord entre sources est gardé, avec ses sources (§ 4.3). `nombre/2` n'a pas de qualificatifs :
   il vaut ce que vaut son entité (il ne compte que si elle est présente, et n'est certifiable que si elle l'est selon
   l'auteur).
@@ -71,12 +79,13 @@ d'un atome, ou là où la description niée est entièrement couverte :
 | `nom(A, E, Nom)`, E présente | `nom(X, Ks)` sous σ(X) la classe de E, si **chaque** clé de Ks est niée ainsi (une liste de noms est une disjonction, D24) |
 | `propriete(A, E, W)`, E présente | `propriete(X, P)`, σ(X) la classe de E, P inclus dans W |
 | `relation(A, E1, W, E2)`, présentes | `relation(X, R, Y)`, σ(X), σ(Y) les classes de E1, E2, R inclus dans W (orientée) |
-| `entite(E, W)` **nue** (rien d'autre n'en est dit : ni nom, propriété, relation, rôle, nombre, distinction), dans une classe qui a un membre présent | `type(X, T)`, σ(X) cette classe, T inclus dans W (« ce personnage n'est pas un saint ») |
+| `entite(E, W)` **nue** (rien d'autre n'en est dit : ni nom, propriété, relation, rôle, complément, nombre, distinction), dans une classe qui a un membre présent | `type(X, T)`, σ(X) cette classe, T inclus dans W (« ce personnage n'est pas un saint ») |
 | `entite(E, W)` nue, seule dans sa classe | `type(X, T)` pour **tout** référent σ(X), T inclus dans W (« pas de lion » : aucun lion n'est figuré) |
 | `entite(E, W)` nue, dans une classe d'autres membres dont aucun n'est présent | rien |
 | `entite(E, W)` restreinte (« pas de lion mort ») | rien : la description niée n'est pas décomposée |
-| `evenement(N, W)` et ses rôles `role(N, Ro, E)`, chaque participant E présent | `evenement(V, P)` pour un **autre** événement V présent qui a, pour chaque rôle de N, le même rôle vers un membre de la même classe, P inclus dans W (« Marie ne tient pas l'enfant » contredit « Marie tient l'enfant » ; un événement nié sans rôle nie tout événement de ce prédicat : la lecture la plus prudente) |
+| `evenement(N, W)`, ses rôles `role(N, Ro, E)` et ses compléments `complement(N, L, E)`, chaque participant E présent | `evenement(V, P)` pour un **autre** événement V présent qui a, pour chaque rôle de N, le même rôle, et pour chaque complément de N la même préposition, vers un membre de la même classe, P inclus dans W (« il ne donne pas le pain à la foule » ne nie pas « il donne le pain aux apôtres » ; « Marie ne tient pas l'enfant » contredit « Marie tient l'enfant » ; un événement nié sans rôle nie tout événement de ce prédicat : la lecture la plus prudente) |
 | `role(N, …)` d'un événement nié | rien : un rôle n'est pas nié seul |
+| `complement(N, …)` d'un événement nié | rien : un complément n'est pas nié seul |
 | `entite(E, W)` nue de portée `oeuvre` | `genre(T)`, T inclus dans W (« pas un portrait mort » ne nie pas le genre) |
 
 Ces règles sont saines (chaque appui négatif découle de l'assertion niée) mais incomplètes : la réfutation d'une
@@ -143,6 +152,7 @@ Atome ::= type(X, T)            le référent X a un type égal ou plus spécifi
         | propriete(X, P)       X a la propriété P (ou plus spécifique)
         | evenement(E, P)       E est un événement de prédicat P (ou plus spécifique)
         | role(E, R, X)         X a le rôle R dans E (agent, patient, theme, instrument, destinataire, lieu)
+        | complement(E, L, X)   X est relié à l'événement E par la préposition L (un atome non vide)
         | relation(X, R, Y)     une relation orientée R de X vers Y (ou plus spécifique)
         | genre(T)              l'œuvre est de genre T (ou plus spécifique) : un prédicat de l'œuvre, sans variable
 Contrainte ::= meme(X, Y) | distincts(X, Y) | nombre(X, K)
@@ -155,9 +165,12 @@ Contrainte ::= meme(X, Y) | distincts(X, Y) | nombre(X, K)
 - **Une contrainte ne lie aucune variable** : ses variables doivent l'être par des atomes de la même sélection (un
   `distincts(X, Y)` dont Y n'apparaît que dans l'autre branche d'un `ou` n'est pas satisfait par cette branche).
 - `nombre(X, K)` : le texte dit que X est au nombre de K (`nombre/2`).
+- `complement(E, L, X)` : L est comparée par **égalité stricte**, sans hiérarchie et sans traversée des langues ; le
+  lien de l'appui est toujours `egal`. Si la langue du texte diffère de celle de la requête, l'atome n'a aucun appui
+  (une perte, du côté sûr). Il n'a aucun appui négatif. E est de sorte événement, X de sorte référent.
 - Une requête est **bien formée** si chaque variable apparaît dans au moins un atome (pas seulement dans une
   contrainte), si un `ou` a au moins deux branches et un `et` au moins une, si la sorte de chaque variable est unique
-  (référent ou événement : premier argument de `evenement` et de `role`), si, dans chaque sélection qui contient une
+  (référent ou événement : premier argument de `evenement`, de `role` et de `complement`), si, dans chaque sélection qui contient une
   contrainte, ses variables sont celles d'atomes de la même sélection, si aucune contrainte n'est `distincts(X, X)`
   (qu'aucune substitution ne peut satisfaire), et si aucune contrainte ne porte sur une variable d'événement (les
   événements n'ont ni coréférence, ni distinction, ni nombre : `contrainte_sur_evenement`, D35).
@@ -213,7 +226,7 @@ de ses seules variables, telle que chaque atome sélectionné est vrai (1,0) ave
 dont **aucune prémisse n'est niée** : l'atome reformé avec le mot même de l'appui (`type(X, W)` pour une entité de mot
 W, `nom(X, [Clé])` pour un nom, etc. : « une lionne » ne certifie pas « un lion » quand le texte dit aussi « pas de
 lionne ») ; l'existence de chaque entité que l'appui cite (le type de son mot n'est pas nié pour sa classe : « un
-homme nommé Pierre ; il n'y a pas d'homme ») ; pour un rôle, son événement (« la femme ne tient pas l'enfant » ôte au
+homme nommé Pierre ; il n'y a pas d'homme ») ; pour un rôle ou un complément, son événement (« la femme ne tient pas l'enfant » ôte au
 rôle de « la femme tient l'enfant » sa prémisse). Chaque contrainte sélectionnée est vraie et certifiable (ou vraie
 sous hypothèse) ; une distinction établie ou un nombre ne sont certifiables que si l'existence de leurs entités n'est
 pas niée de façon certaine ; une négation seulement possible de cette existence en fait une conclusion sous hypothèse
@@ -326,6 +339,9 @@ preuve(Id, Versions, Regime, Sigma, Justifications, Hypotheses)
                    | negation_autre_sens(Atome), …]                 vide pour une preuve déductive
 ```
 
+L'appui d'un atome `complement` est `appui(complement(V, L, E), E, Passage, egal)`, où Passage est celui de
+l'événement V et E l'entité citée.
+
 L'empreinte est celle du graphe validé (`variant_sha1` de ses assertions triées).
 
 ## 6. Le vérificateur
@@ -341,13 +357,15 @@ points suivants ; tout terme qu'il ne reconnaît pas est une raison de rejet.
 5. σ lie exactement les variables des atomes justifiés, chacune une fois, à une valeur de la bonne sorte
    (représentant d'une classe, ou événement).
 6. Chaque appui existe, est positif, de l'auteur, admissible (§ 1 : ses porteurs présents selon l'auteur), correspond
-   à σ, et son lien est un chemin de K.
+   à σ, et son lien est un chemin de K (pour un complément : la même préposition, le lien `egal`, la langue du texte
+   égale à celle de la requête).
 7. Chaque contrainte est vraie sous σ, par la justification qu'elle cite, et sans appui négatif (une classe dite une
    et deux, deux nombres) ; une distinction documentaire repose sur des noms admissibles et non partagés ; un nombre
    sur une entité présente selon l'auteur ; une hypothèse citée est dans la liste et y est légitime (les deux classes
    portent des noms non contredits, différents, sans alias, même par une chaîne) ; les hypothèses des atomes sont
    exactement celles que demandent les appuis cités (un sens supposé pour un lien qui n'est pas certain, une négation
-   seulement possible de l'atome, de l'assertion citée, de l'existence d'une entité citée, de l'événement d'un rôle).
+   seulement possible de l'atome, de l'assertion citée, de l'existence d'une entité citée, de l'événement d'un rôle ou
+   d'un complément).
 8. Aucun atome justifié n'a d'appui négatif sous σ, d'aucun énonciateur (§ 1.1), ni l'assertion qu'il cite, reformée
    avec son propre mot.
 9. Les lectures des appuis cités sont conjointes (§ 2, lot 4) : pour chaque occurrence citée par un appui à lien
@@ -374,6 +392,8 @@ un nombre seulement possible ou cité ; une distinction dans une classe dite une
   celles dont chaque variable liée est ancrée (un atome de la formule qui la contient a, sous elles, un appui de l'un
   ou l'autre signe), la valeur de Belnap de toute la formule sous chacune, les minimales de chaque classe ; et, à part,
   toutes les solutions certifiables (sélection et substitution de ses variables). Sans ordre, sans index, sans budget.
+- **Le complément** (25/12) est écrit dans les deux moteurs et dans le vérificateur. Les générateurs des bancs
+  génératifs ne le tirent pas ; l'oracle s'étend d'après ce document seul, par une autre main.
 - **Le moteur optimisé** (`satisfaction.pl`) cherche par arbres (§ 4.5), lie les atomes les plus sélectifs d'abord,
   charge chaque document dans un module temporaire, compte son budget. Il expose `solutions_classees/4`, la même vue
   que la référence : `vue(Certifiables, Contradictoires, NonCertifiees, Fausses)`.
@@ -428,9 +448,10 @@ célébrité, et `type(lion)` n'implique pas `type(félin)`) ; un contre-exemple
 **La méthode** (Chandra et Merlin, corrigée pour la sémantique du noyau ; journal, D37 à D40). Pour chaque cas de Q1
 — une sélection, et un nom de chaque liste de noms (`nom(x, [DAVID, GOLIATH])` est deux cas, jamais une
 conjonction) —, le graphe canonique du cas : une entité porteuse positive, affirmée, de l'auteur par variable de
-référent, un événement porteur par variable d'événement, d'identifiants tirés d'une table ; un atome, une assertion
-positive dont le mot est « $noeud:T » ; `meme` une coréférence, `distincts` une distinction établie, `nombre` un
-nombre ; rien n'y est nié.
+référent, un événement porteur par variable d'événement (premier argument d'`evenement`, de `role` ou de
+`complement`), d'identifiants tirés d'une table ; un atome, une assertion positive dont le mot est « $noeud:T »
+(un atome `complement(X, L, Y)` devient le terme `complement(I, L, J)`, la préposition telle quelle, puisque son lien
+est `egal`) ; `meme` une coréférence, `distincts` une distinction établie, `nombre` un nombre ; rien n'y est nié.
 1. Le graphe canonique doit établir Q1 ; sinon (un cas insatisfaisable, `meme` et `distincts` sur les mêmes
    variables) : `indetermine(cas_non_etabli)`, jamais un contre-exemple.
 2. S'il n'établit pas Q2 : `non(Cas)`, un contre-exemple (le graphe canonique est un modèle de Q1).
@@ -438,7 +459,7 @@ nombre ; rien n'y est nié.
    sont deux classes dans tout modèle : la même classe peut porter les deux noms) et dont chaque lien **transmet la
    négation** (pour chaque nœud S2 du type de Q2 que le lien négatif du noyau prend, un nœud du type de Q1 lui est
    inclus par `inclus` : alors ce qui nie Q2 nie Q1), le cas est inclus. Les noms (alias clos, liste niée seulement si
-   chaque clé l'est), les rôles, les contraintes transmettent la négation par construction (§ 1.1, § 4.1).
+   chaque clé l'est), les rôles, les compléments, les contraintes transmettent la négation par construction (§ 1.1, § 4.1).
 4. Sinon, pour un type : le graphe canonique plus « pas de T2 » ; s'il établit Q1 et pas Q2, c'est un contre-exemple
    (`non(negation(Cas, T2))`) ; sinon `indetermine(negation_non_transmise)`.
 5. Un `meme(X, Y)` de Q2 dont les deux variables tombent sur une classe que Q1 ne dit une par aucune coréférence (une
@@ -448,7 +469,8 @@ nombre ; rien n'y est nié.
 Q1 ⊆ Q2 si chaque cas est inclus. **Pourquoi c'est sûr** : dans un graphe G où Q1 est certifiée par une substitution
 σ, l'homomorphisme du graphe canonique vers G (σ) porte la preuve de Q2 ; chaque appui positif de Q2 est l'appui d'un
 atome de Q1 (même assertion, lien prolongé), donc de l'auteur, admissible, de prémisse non niée ; un appui négatif de
-Q2 serait, par la transmission, un appui négatif de Q1, exclu ; une prémisse de Q2 (porteur, événement d'un rôle) est
+Q2 serait, par la transmission, un appui négatif de Q1, exclu ; une prémisse de Q2 (porteur, événement d'un rôle ou
+d'un complément) est
 celle de l'atome de Q1 dont l'appui est le même ; un `meme` de Q2 tombe sur une classe que Q1 dit une, donc sans
 distinction interne dans G. Cet argument est écrit, non démontré mécaniquement ; il
 est mis à l'épreuve par les bancs ci-dessous.
