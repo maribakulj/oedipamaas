@@ -1,4 +1,4 @@
-# Les usages de la sortie : certifiés, à appui lexical direct, exploratoires (protocole 1.2)
+# Les usages de la sortie : certifiés, à appui lexical direct, exploratoires (protocoles 1.2 à 1.7)
 
 Statut : spécification approuvée le 14/12 (point 3 de la séquence du 14/12 ; étude `etude_selectivite_c5`, règle b2),
 terminologie arrêtée par la propriétaire le 14/12.
@@ -135,7 +135,102 @@ L'application est totale. Un statut absent de ces listes, ou un statut de compil
 (`domain_error`) : les listes des statuts du protocole sont fermées. Aucun statut, preuve, hypothèse ni exploitabilité ne
 change, et aucun code n'est retiré.
 
+### La règle 5 : les deux rangs (protocole 1.7, 25/12)
+
+**Entrée venant de K.** K peut publier `rang_relation(R, 2)`, où `R` est l'identifiant atomique d'une relation, tel qu'il
+apparaît sous la forme `rel(R)` dans les provenances `prov_k(Liste, _)`. Aucun autre rang n'est publié : une relation sans
+ce fait est de rang 1 ; un autre rang publié pour une relation citée par une preuve est une erreur
+(`domain_error(rang_de_relation_publie, R-Rangs)`). Un K qui ne définit pas `rang_relation/2` ne publie aucune relation de
+second rang, et la sortie l'écrit : `versions.k_rangs` vaut `"publies"` si K définit le prédicat (même sans aucun fait),
+`"absents"` sinon.
+
+- **Rang d'une preuve** (`rang` sur chaque preuve) : 2 si au moins une de ses hypothèses a une provenance `prov_k(L, _)`
+  où `L` contient un `rel(R)` de second rang ; 1 sinon. Seules comptent les hypothèses de la preuve elle-même.
+- **Rang d'un code** (`usage.rang`) : 1 si au moins une preuve **acceptée par le vérificateur** est de rang 1, ou si le code
+  n'a aucune preuve acceptée ; 2 si toutes ses preuves acceptées (au moins une) sont de rang 2. Cette définition vaut pour
+  un passage unique ; dans un document fusionné (`versions.rangs` présent, § 3 bis), `usage.rang` est celui de la fusion.
+
+La règle 5 s'applique après les règles 1 à 4, aux seuls codes de rang 2. Elle ne retire que les règles 1 et 2 :
+
+5. Un code de rang 2 n'est ni `certifie` ni `appui_lexical_direct`. Il passe aux règles 3 et 4 comme les autres :
+   - `exploratoire` s'il a une preuve acceptée et un statut de la règle 3 ; sa `raison` est « règle 5 : rang 2, seules des
+     preuves de second rang », suivie, quand la règle 2 aurait valu, de la mention
+     « ; aurait été appui_lexical_direct par la règle 2 : … » ;
+   - `hors_usage` sinon, avec la raison de la règle 4.
+
+- Un code de rang 2 avec `exploitable: true` viole `certifie` ⇔ `exploitable` : c'est une erreur, jamais une classe choisie.
+- Pour un code de rang 1, les règles 1 à 4 sont inchangées, raisons comprises.
+- Aucun code n'est retiré ; aucun statut, preuve, hypothèse ni exploitabilité ne change.
+
+**Limite (D1) : en un seul passage, le rang porte sur les preuves rendues.** Le noyau ne rend pas toutes les preuves
+acceptables d'un code : pour une substitution, il garde une seule combinaison d'appuis (la première : le moins d'hypothèses,
+puis l'ordre standard ; `oedipamaas/socle/satisfaction.pl`, `retenus_conjoints/8`, `once(choix_conjoint(...))`, vers les
+lignes 1195-1197), et pour un sens témoin un seul chemin canonique (`chemin_canon/11`, même fichier, vers la ligne 462). Ce
+choix ne regarde pas le rang. En un seul passage sur un K marqué, un code de rang 2 n'établit donc **pas** qu'aucune preuve
+de rang 1 n'existe : une preuve de rang 1 peut avoir été écartée au profit d'une preuve de rang 2, et le code passe à tort
+du rang 1 au rang 2. C'est pourquoi le rang est établi par construction, en deux passes (§ 3 bis). Le noyau n'est pas
+modifié.
+
+## 3 bis. Les deux passes et leur fusion (protocole 1.7)
+
+- **Passe 1** : la commande sur le K où les sens de second rang ne sont pas visibles. Tous ses codes sont de rang 1 ; elle
+  fait foi.
+- **Passe 2** (facultative) : la commande sur le K marqué, où ces sens sont visibles et `rang_relation(R, 2)` publié. Ses
+  codes absents de la passe 1 pour le même document sont de rang 2 ; ses codes présents dans la passe 1 sont ignorés.
+- **Le rang est celui de la passe** : un code propre à la passe 2 est de rang 2, qu'il ait une preuve acceptée ou non.
+  Sans preuve acceptée, il est `hors_usage` (règle 4) ; la fusion écrit alors `usage.rang = 2`, et son rapport le compte à
+  part (`codes_rang_2_sans_preuve_acceptee`, compris dans `codes_rang_2`).
+- **Fusion** (`outils/sortie/fusion_rangs.pl`, en Prolog) :
+
+```
+swipl outils/sortie/fusion_rangs.pl --passe1 S1.jsonl [--passe2 S2.jsonl] --sortie F.jsonl --rapport R.json
+```
+
+Pour chaque document, dans l'ordre de la passe 1 : les codes de la passe 1 dans leur ordre, puis les codes de rang 2 dans
+l'ordre de la passe 2. Aucun code de la passe 1 n'est retiré ni modifié. `versions.rangs` = `{passe_1, passe_2}` donne la
+version de K (empreinte comprise) de chaque passe, `passe_2` valant `null` sans seconde passe ; les autres champs de
+`versions` (dont `k`, `k_mode`, `k_rangs`), `couts_ms`, `ecartes` et `diagnostic` sont ceux de la passe 1. Sans `--passe2`,
+la sortie est la passe 1, tous les codes de rang 1. La fusion n'écrit pas de manifeste.
+
+Contrôles, sans repli : une erreur nommée `fusion_rangs(…)`, code de sortie 1, rien n'est écrit (code 2 pour une erreur
+d'usage ou un fichier illisible).
+
+- Chaque ligne d'entrée est conforme au validateur, en 1.7, du noyau, et pas déjà fusionnée. Une passe n'est pas vide, ne
+  répète pas un identifiant de document, et n'emploie qu'un K.
+- Mêmes code, base et réglages hors K : `protocole`, `raisonneur`, `qualification` et `versions` hors `k`, `k_mode`,
+  `k_rangs`, `langues`. Le commit n'est pas écrit dans la sortie : `versions.moteur`, `noyau` et `regles` (l'empreinte des
+  sources exécutées) en tiennent lieu.
+- Même corpus : mêmes identifiants de document ; pour un document sans erreur des deux côtés, mêmes langue, genre, ancrage,
+  mode strict, déclaration et figure.
+- Avec une passe 2, aucune des deux sorties n'est filtrée par l'option `usages` (un code omis de la passe 1 passerait pour
+  absent).
+- Tout code de la passe 1 est de rang 1.
+- Tout code ajouté depuis la passe 2 qui a au moins une preuve acceptée y a `usage.rang = 2` ; sinon erreur
+  `code_absent_de_la_passe_1_sans_usage_rang_2`.
+- Chaque document fusionné passe le validateur 1.7.
+
+Un document interrompu (`interruption` non nulle) ou en erreur dans l'une des passes garde les seuls codes de la passe 1 ;
+le rapport le liste (`documents_sans_rang_2`, avec la passe et le motif). Une nécessaire interrompue
+(`complet_diagnostic: false`) n'est pas une interruption : les codes ajoutés la gardent, et le document fusionné la compte
+(`complet_diagnostic`, `interruption_diagnostique`).
+
+**Limites.**
+
+- **`diagnostic.sans_suffisante`, `ecartes` et les autres champs du document restent ceux de la passe 1** : une notation de
+  `sans_suffisante` peut figurer parmi les codes de rang 2.
+- Une sortie réelle pèse quelques mégaoctets par document : la fusion lit les deux passes deux fois (les contrôles, puis
+  un document à la fois) et ne garde pas les sorties en mémoire. Les entrées sont donc des fichiers (pas un tube).
+
 ## 4. Le protocole 1.2
+
+**Version 1.7 (les deux rangs, 25/12).** La commande écrit `"protocole": "1.7"`. À la forme de la 1.6 s'ajoutent, tous
+obligatoires : `usage.rang` (1 ou 2) sur chaque code, `rang` (1 ou 2) sur chaque preuve, `versions.k_rangs` (`"publies"` ou
+`"absents"` ; `null` avec la référence historique, et sur une ligne en erreur). Facultatif, écrit par la seule fusion des deux
+passes (§ 3 bis) : `versions.rangs` = `{passe_1, passe_2}` (`passe_2` : chaîne ou `null`). Dans la liste `codes` d'un document, les
+codes de rang 1 précèdent ceux de rang 2 ; à l'intérieur d'un rang, l'ordre est celui d'avant. Le validateur contrôle en
+1.7 : rang 2 ⇒ classe `exploratoire` ou `hors_usage` ; rang 2 sans preuve acceptée ⇒ `hors_usage` ; rang 2 avec des
+preuves acceptées ⇒ toutes de rang 2 ; rang 1 ⇒ au moins une preuve acceptée de rang 1, ou aucune preuve acceptée. Il accepte 1.0 à 1.6 avec leurs règles, inchangées. L'entrée accepte `protocole` de « 1.0 » à
+« 1.7 ».
 
 **Version 1.6 (étape 0 de la V1, 24/12).** La commande écrit `"protocole": "1.6"`. La forme est celle de la 1.5, sans
 champ ajouté ni retiré ; seule une règle de cohérence du validateur change :
@@ -173,7 +268,7 @@ fermé : il accepte 1.0, 1.1 et 1.2, chacun avec sa forme.
   - `omis` a exactement une entrée par classe non retenue, un entier positif ou nul ; aucun code écrit n'est d'une
     classe non retenue. Que la somme des `omis` soit le nombre de codes non écrits ne se décide pas d'après le seul
     document : le moteur le garantit et ses tests le contrôlent (amendement du 14/12, après revue).
-- L'ordre des codes ne change pas. Le classement (b) n'en fait pas partie (§ 5).
+- L'ordre des codes ne change pas, hors la partition par rang de la 1.7. Le classement (b) n'en fait pas partie (§ 5).
 
 ## 5. Ce qui n'en fait pas partie
 

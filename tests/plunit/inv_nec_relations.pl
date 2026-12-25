@@ -365,7 +365,8 @@ json_relu(D, D1) :-
     with_output_to(string(S), json_write_dict(current_output, D, [width(0)])),
     atom_json_dict(S, D1, []).
 
-document_de(sortie(Js, Ec, SS, Co), Id, Usage, Doc) :-
+document_de(sortie(Js0, Ec, SS, Co), Id, Usage, Doc) :-
+    maplist(sans_rang_1_7, Js0, Js),
     (   Co == true -> Int = null ; Int = _{cause: "budget", phase: "satisfaction"} ),
     % F-27 : la complétude diagnostique du document d'après les codes écrits (les codes sans_suffisante ne sont pas écrits)
     findall(x, ( member(J, Js), get_dict(complet_diagnostic, J, false) ), Xs), length(Xs, NI),
@@ -379,6 +380,13 @@ document_de(sortie(Js, Ec, SS, Co), Id, Usage, Doc) :-
              complet: Co, interruption: Int, codes: Js, ecartes: Ec,
              diagnostic: _{sans_suffisante: SS, preuves_avant_interruption: []},
              couts_ms: _{lecture: 1, compilation: 1, indexation: 1, raisonnement: 1, verification: 1}, erreur: null }.
+
+% la 1.7 ajoute `usage.rang` et le `rang` des preuves (1 ici : ces K ne publient aucun second rang), hors de la forme des versions antérieures
+sans_rang_1_7(C0, C) :-
+    get_dict(usage, C0, U0), del_dict(rang, U0, R, U), assertion(R == 1),
+    get_dict(satisfaction, C0, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_rang_1_7, Ps0, Ps),
+    C = C0.put(usage, U).put(satisfaction, S0.put(preuves, Ps)).
+preuve_sans_rang_1_7(P0, P) :- del_dict(rang, P0, R, P), assertion(R == 1).
 
 % ================================================================================================================================
 % Les graphes : graphe_cas/2 (test_noyau_semantique.pl) et le langage de poche de test_compilation_fidelite.pl

@@ -97,11 +97,20 @@
     elle est absente ou mal formée) ; l'exploitabilité ne lit que la complétude décisionnelle. Une nécessaire interrompue ne change
     ni un statut, ni une preuve, ni une exploitabilité (INV-NEC) : elle se lit dans `necessaire_etat`, `complet_diagnostic` et, pour le
     document, `interruption_diagnostique`. Elle n'ajoute aucune raison de non-établissement.
+    Le protocole 1.7 : les propositions en deux rangs (docs/USAGES_SORTIE.md, § 3, règle 5). K peut publier `rang_relation(R, 2)` pour
+    une relation R (l'identifiant atomique des `rel(R)` de ses provenances `prov_k/2`) ; aucun autre rang n'est publié (un autre
+    nombre pour une relation citée par une preuve est un domain_error), et une relation sans ce fait est de rang 1. Chaque preuve
+    porte `rang` (2 si la provenance d'une de ses hypothèses cite une relation de second rang, sinon 1) ; chaque code porte
+    `usage.rang` (2 si toutes ses preuves acceptées, au moins une, sont de rang 2 ; sinon 1) ; les codes de rang 1 précèdent ceux
+    de rang 2 dans `codes`. Aucun code n'est retiré ; aucun statut, preuve, hypothèse ni exploitabilité ne change. Un K qui ne
+    définit pas rang_relation/2 n'a aucune relation de rang 2 : la sortie le dit (`versions.k_rangs`, k_rangs/2).
     Les statuts que le protocole 1.0 ne sait pas écrire (conditionnel_par_derivation, qui demande l'option derivations(oui),
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
-:- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, qualification_du_noyau/1, kctx_de/3,
+:- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, preuves_avant_interruption_json/4,
+                          qualification_du_noyau/1, kctx_de/3,
                           classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6, usage_d_un_code/7,
+                          usage_d_un_code/8, rang_d_une_preuve/3, rang_d_un_code/2, k_rangs/2,
                           usage_sans_appui_lexical/1, diagnostic_des_codes/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -142,11 +151,16 @@ codes_vers_json(Langue, Reglage, Codes, KCtx0, sortie(Js, Ecartes, SansSuff, Com
     % la complétude du document est DÉCISIONNELLE (F-27) : l'annexe Complet de chaque code ne dit que sa suffisante et sa vérification
     (   forall(member(code(_, _, _, annexe(Co, _)), Codes1), Co == complet) -> Complet = true ; Complet = false ),
     include(garder, Codes1, Gardes),
-    maplist(un_code(Langue, Reg, Complet, K, Version, Usage), Gardes, Js),
+    maplist(un_code(Langue, Reg, Complet, K, Version, Usage), Gardes, Js0),
+    rang_1_puis_rang_2(Js0, Js),
     findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes1), fondements_des_refutations(K, N, suffisante_ecartee, Det, Det1),
                  member(R, Det1), un_ecarte(N, R, E) ), Ecartes).
 
 garder(code(_, St, _, _)) :- St \== sans_suffisante.
+
+% B4 (protocole 1.7) : les codes de rang 1, puis ceux de rang 2 ; l'ordre reçu est gardé à l'intérieur de chaque rang
+rang_1_puis_rang_2(Js0, Js) :- partition(de_rang_1, Js0, Premiers, Seconds), append(Premiers, Seconds, Js).
+de_rang_1(J) :- get_dict(usage, J, U), get_dict(rang, U, 1).
 
 % diagnostic_des_codes(+Codes, -CompletDiagnostique, -NecessairesInterrompues) : la complétude diagnostique d'un ensemble de codes du
 % noyau, sans_suffisante compris : le calcul de la nécessaire de chaque code est terminé (ou absent, ou mal formé : non calculé n'est pas
@@ -184,24 +198,76 @@ verdict_de(Verdicts, P, V) :- variant_sha1(P, H), memberchk(H-V, Verdicts).
 
 % --- Un code -----------------------------------------------------------------------------------------------------------
 
-% un_code/8 : le code du protocole 1.2 : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code) et appui_lexical (chaque
-% preuve) : rien d'autre ne change (USAGES_SORTIE § 1)
+% un_code/8 : le code du protocole : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code, avec son rang : 1.7) et
+% appui_lexical et rang (chaque preuve) : rien d'autre ne change (USAGES_SORTIE § 1)
 un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
     un_code_1_1(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J0),
     Code = code(_, St, Det, _),
     preuves_du_detail(St, Det, Ps),
     get_dict(satisfaction, J0, Sat0), get_dict(preuves, Sat0, PJs0),
-    maplist(avec_appui_lexical, Ps, PJs0, PJs),
+    maplist(avec_appui_lexical, Ps, PJs0, PJs1),
+    maplist(avec_rang(K), Ps, PJs1, PJs),
+    rang_du_code_json(PJs, Rang),
     classe_du_code_json(PJs, ClasseCode),
     sans_appui_lexical_accepte(Ps, PJs, SansAppui),
     get_dict(exploitabilite, J0, Expl), get_dict(exploitable, Expl, Exploitable), get_dict(complet, J0, CodeComplet),
     get_dict(compilation, J0, Compilation), get_dict(statut, Compilation, CompStS), atom_string(CompSt, CompStS),
-    usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, CompSt, UsageDuCode),
+    usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, CompSt, Rang, UsageDuCode),
     J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageDuCode).
 
 % avec_appui_lexical(+PreuveDuNoyau, +PreuveJson, -PreuveJson) : la classe de la preuve (USAGES_SORTIE § 2)
 avec_appui_lexical(P, PJ0, PJ) :-
     classe_d_une_preuve(P, Classe), atom_string(Classe, Lex), PJ = PJ0.put(appui_lexical, Lex).
+
+% avec_rang(+K, +PreuveDuNoyau, +PreuveJson, -PreuveJson) : le rang de la preuve (A1, A3)
+avec_rang(K, P, PJ0, PJ) :- rang_d_une_preuve(K, P, Rang), PJ = PJ0.put(rang, Rang).
+
+% --- Les deux rangs (protocole 1.7 ; docs/USAGES_SORTIE.md, § 3, règle 5) ---------------------------------------------------
+
+% k_rangs(+K, -Publication) : "publies" si le module de K définit rang_relation/2 (même sans aucun fait), "absents" sinon (K == none
+% compris : sans module de K). Comme pour C_E (alias_refutes.pl) : un prédicat hérité de `user` ou de `system` n'est pas celui de K.
+k_rangs(K, Publication) :-
+    must_be(atom, K),
+    ( k_definit_les_rangs(K) -> Publication = "publies" ; Publication = "absents" ).
+k_definit_les_rangs(K) :-
+    K \== none,
+    predicate_property(K:rang_relation(_, _), defined),
+    \+ rangs_herites(K).
+rangs_herites(K) :-
+    predicate_property(K:rang_relation(_, _), implementation_module(Impl)),
+    member(M, [user, system]), M \== K,
+    predicate_property(M:rang_relation(_, _), defined),
+    predicate_property(M:rang_relation(_, _), implementation_module(Impl)), !.
+
+% A1 : rang_d_une_preuve(+K, +Preuve, -Rang) : 2 si la provenance prov_k(L, _) d'au moins une hypothèse de la preuve (les siennes, pas
+% celles du code) cite dans L une relation de second rang ; 1 sinon
+rang_d_une_preuve(K, preuve(_, _, _, _, _, Hs), Rang) :- !,
+    must_be(list, Hs),
+    (   k_definit_les_rangs(K)
+    ->  findall(R, ( member(hyp(_, connaissance(_, prov_k(Items, _), _)), Hs), member(rel(R), Items) ), Rs0),
+        sort(Rs0, Rs),
+        include(relation_de_second_rang(K), Rs, Seconds),
+        ( Seconds == [] -> Rang = 1 ; Rang = 2 )
+    ;   Rang = 1
+    ).
+rang_d_une_preuve(_, P, _) :- domain_error(preuve_du_noyau, P).
+
+% K publie rang_relation(R, 2) seulement : un autre rang pour une relation citée est une erreur, jamais ignoré
+relation_de_second_rang(K, R) :-
+    must_be(atomic, R),
+    findall(N, K:rang_relation(R, N), Ns0), sort(Ns0, Ns),
+    (   Ns == [] -> fail
+    ;   Ns == [2] -> true
+    ;   domain_error(rang_de_relation_publie, R-Ns)
+    ).
+
+% A2 : rang_d_un_code(+RangsDesPreuvesAcceptees, -Rang) : 1 si l'une est de rang 1 ou s'il n'y en a aucune ; 2 si toutes sont de rang 2
+rang_d_un_code(Rangs, Rang) :-
+    must_be(list(oneof([1, 2])), Rangs),
+    ( ( Rangs == [] ; memberchk(1, Rangs) ) -> Rang = 1 ; Rang = 2 ).
+rang_du_code_json(PJs, Rang) :-
+    findall(R, ( member(PJ, PJs), get_dict(verificateur, PJ, "accepte"), get_dict(rang, PJ, R) ), Rs),
+    rang_d_un_code(Rs, Rang).
 
 un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
     ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_1, St) ),
@@ -609,6 +675,36 @@ usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, CompSt,
         )
     ).
 
+% usage_d_un_code/8 (protocole 1.7) : usage_d_un_code/7 avec le rang du code (rang_d_un_code/2), que l'usage porte. Rang 1 : les règles
+% 1 à 4, sans aucun changement (B3). Rang 2 : la règle 5, qui ne retire que les règles 1 et 2 (révision 1) : le code passe aux règles 3
+% et 4 comme les autres (exploratoire ou hors_usage).
+usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, CompSt, Rang, Usage) :-
+    must_be(oneof([1, 2]), Rang),
+    usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, CompSt, Usage0),
+    (   Rang == 1
+    ->  Usage = Usage0.put(rang, 1)
+    ;   regle_5(St, Exploitable, Classe, Usage0, Usage)
+    ).
+
+% regle_5/5 : les cas qu'un code de rang 2 ne doit pas présenter lèvent une erreur, jamais une classe choisie en silence :
+%   - exploitable (B2 : certifie <=> exploitable, et un code de rang 2 n'est pas certifie) ;
+%   - aucune preuve acceptée (A2 : un tel code est de rang 1).
+% Ce que les règles 1 ou 2 donneraient (certifie est exclu par B2 ; appui_lexical_direct) devient exploratoire ; la raison d'un code
+% exploratoire est celle de la règle 5. Un code que la règle 4 range en hors_usage le reste, avec la raison de la règle 4.
+regle_5(St, Exploitable, Classe, Usage0, Usage) :-
+    (   Exploitable == true -> domain_error(exploitabilite_d_un_code_de_rang_2, exploitable)
+    ;   Classe == null -> domain_error(code_de_rang_2_avec_preuve_acceptee, St)
+    ;   true
+    ),
+    Regle = "règle 5 : rang 2, seules des preuves de second rang",
+    (   Usage0.classe == "hors_usage"
+    ->  Usage = Usage0.put(rang, 2)
+    ;   Usage0.classe == "appui_lexical_direct"
+    ->  format(string(Raison), "~s ; aurait été appui_lexical_direct par la ~s", [Regle, Usage0.raison]),
+        Usage = Usage0.put(_{classe: "exploratoire", raison: Raison, rang: 2})
+    ;   Usage = Usage0.put(_{raison: Regle, rang: 2})
+    ).
+
 % ce qui retire appui_lexical_direct à un code qui remplit les autres conditions de la règle 2
 cause_de_retrogradation(partielle, "définition partielle (compilation partielle)").
 cause_de_retrogradation(non_prise_en_charge, "compilation non_prise_en_charge").
@@ -860,6 +956,15 @@ preuves_avant_interruption_json(Verdicts, Entrees, Json) :-
     must_be(list, Entrees),
     mention_calcul_incomplet(Mention),
     maplist(entree_avant_interruption(Verdicts, Mention), Entrees, Json).
+
+% preuves_avant_interruption_json(+K, +Verdicts, +Entrees, -Json) (protocole 1.7, que la commande écrit) : la même liste, chaque preuve
+% avec son rang (A3) ; la forme à trois arguments ne connaît pas K et reste celle des protocoles antérieurs (sans rang)
+preuves_avant_interruption_json(K, Verdicts, Entrees, Json) :-
+    must_be(atom, K),
+    preuves_avant_interruption_json(Verdicts, Entrees, Json0),
+    maplist(entree_avec_rangs(K), Entrees, Json0, Json).
+entree_avec_rangs(K, pi(_, Ps), E0, E) :-
+    get_dict(preuves, E0, PJs0), maplist(avec_rang(K), Ps, PJs0, PJs), E = E0.put(preuves, PJs).
 
 entree_avant_interruption(Verdicts, Mention, pi(N, Ps), _{notation: Notation, mention: Mention, preuves: PJs}) :-
     must_be(nonvar, N), format(string(Notation), "~w", [N]),
