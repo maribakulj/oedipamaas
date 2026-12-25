@@ -536,8 +536,9 @@ statut_partage(C, Connus, E, oeuvre) :- ( a_statut(Connus, E, oeuvre, _) -> true
 statut_partage(_, Connus, E, nie_ou_cache) :- ( a_statut(Connus, E, nie_ou_cache, f2) -> true ; a_statut(Connus, E, nie_ou_cache, f3) ).
 
 % F2 (1.4) : un défini que son complément de nom (« of », « de », génitif) ancre dans la scène n'est pas un pont vers l'œuvre
-% (« le bord de l'eau ») ; le complément qui désigne lui-même l'œuvre (statut œuvre, ou pont de F2) n'ancre pas (« the lower edge
-% of the panel »)
+% (« le bord de l'eau ») ; le complément qui désigne lui-même l'œuvre (statut œuvre, ou pont de F2) dans la même lecture n'ancre
+% pas (« the lower edge of the panel ») ; la classe lexicale n'y suffit pas. La portée oeuvre que le lecteur donne à certains mots
+% quel que soit le déterminant (« panel ») ne compte que sous un défini : un indéfini est figuré (« the margin of a panel »)
 ancre_dans_la_scene(C, Connus, T) :-
     C = c(_, _, Ts, _, _),
     complement_de(Ts, T, X, G, P),
@@ -547,7 +548,7 @@ ancre_dans_la_scene(C, Connus, T) :-
 
 designe_l_oeuvre(C, Connus, X) :-
     entite(C, X, E),
-    (   fait(C, portee(E, oeuvre)) -> true
+    (   fait(C, portee(E, oeuvre)), defini(C, X) -> true
     ;   a_statut(Connus, E, oeuvre, _) -> true
     ;   a_statut(Connus, E, nie_ou_cache, f2)
     ).
