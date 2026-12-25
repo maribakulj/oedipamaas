@@ -1,31 +1,52 @@
-/*  Une coordination « and » / « et » (ou une apposition) d'un libellé de classe ou de genre exige tous ses segments : tests d'acceptation.
+/*  Une coordination « and » / « et » d'un libellé de classe ou de genre exige ses termes : tests d'acceptation.
 
-    SPÉCIFICATION. SPEC_COORD_CLASSES v0.1 du 25/12 (étude coord_classes_2512, « D1, étape 0 ») : R1 (les segments reliés par une conjonction ou
-    juxtaposés en apposition deviennent des groupes distincts, tous exigés ; une disjonction reste une alternative d'un même groupe), R2 (la
-    suffisante implique les deux lectures ; note renforcee(coordination_de_classe), inscrite au registre, plafond etablissable ; un seul segment :
-    rien ne change), R3 (la nécessaire reste l'union), R4 (parenthèses et marques facultatives inchangées), § 3 (toute suffisante qui change
-    implique l'ancienne, inclusion.pl, K d30, indetermine = échec ; scènes, individus, récits, gabarits, rubriques inchangés).
-    docs/RENFORCEMENT_SUFFISANTE.md, § 2 (R1 à R4, R4 bis). Les attendus viennent de ces documents et des libellés, jamais du code testé.
+    SPÉCIFICATION. SPEC_COORD_CLASSES v0.2 du 25/12 (étude coord_classes_2512), qui remplace la v0.1 :
+      R1  coordination conjonctive (chaîne UD conj d'une même tête, coordinateur cc de lemme and, et, &) : un groupe exigé par terme ;
+          « X, Y and Z » exige X, Y et Z.
+      R2  coordination disjonctive (or, ou, and/or, et/ou) : inchangée ; « X, Y or Z » = X ou Y ou Z.
+      R3  abstention : la ligne passe partielle, raison nommée : (a) coordinateurs conjonctif et disjonctif dans une même chaîne, hors and/or
+          (portee_coordination_ambigue) ; (b) coordination sous un marqueur d'exception ou de comparaison : than, except, but, que, sauf,
+          excepté, hormis (coordination_sous_exception) ; (c) « X and Y » entrée lexicale composée de la ressource chargée
+          (coordination_figee).
+      R4  juxtaposition sans coordinateur (virgule, point-virgule, apposition) : inchangée.
+      R5  une ligne compilee dont la suffisante change reste compilee avec la note renforcee(coordination_de_classe), plafond etablissable
+          (F-28, docs/RENFORCEMENT_SUFFISANTE.md) ; une ligne partielle le reste : aucune ligne ne gagne compilee.
+      R6  nécessaire inchangée (union des termes) ; pour un genre, nécessaire et suffisante deviennent deux termes distincts.
+      R7  typage K : typage/adaptateur_iconclass.pl produit exactement le même résultat qu'avant.
+      § 1 domaine : classe et genre, partie propre ; le reste (contexte avant « : », parenthèses, marques de fréquence, facultatif, gabarits,
+          scènes, individus, récits, rubriques) ne change pas. § 4 : toute suffisante changée implique l'ancienne (inclusion.pl, K d30) ;
+          indetermine est signalé ligne par ligne ; une suffisante devenue insatisfaisable est sûre mais signalée comme défaut antérieur.
+    Les attendus viennent de ces documents, des libellés et de leur analyse UD (libelles_lus, entrée que le changement ne touche pas), jamais
+    du code testé.
 
-    L'ANCIENNE VALEUR (« avant »). « Ne change pas » et « implique l'ancienne » se comparent aux index compilés AVANT le changement :
-    definitions_index.pl et requetes_index.pl de la base de référence (base_ref_2412b, construite sur main avant la règle), lus comme des termes,
-    jamais chargés comme modules. OEDIPAMAAS_BASE donne la base ; OEDIPAMAAS_BASE_AVANT (défaut : la même) donne le dossier de ces deux index
-    quand la base a été reconstruite avec le code nouveau. Le groupe coord_reference échoue si ces index ne sont pas ceux d'avant.
+    L'ANCIENNE VALEUR (« avant »).
+      - Définitions : definitions_index.pl compilé AVANT le changement, lu comme des termes, jamais chargé comme module. OEDIPAMAAS_BASE donne
+        la base ; OEDIPAMAAS_BASE_AVANT (défaut : la même) donne le dossier de cet index quand la base a été reconstruite avec le code nouveau.
+        Le groupe coord_reference échoue s'il n'est pas d'avant.
+      - Requêtes, statuts et raisons : compiler/3 du code d'AVANT, exécuté dans un sous-processus (aide_coord_classes.pl). Le code d'avant est
+        OEDIPAMAAS_CODE_AVANT (un dossier qui contient oedipamaas/), sinon « git archive 7148226b oedipamaas » du dépôt. L'index
+        requetes_index.pl ne convient pas : ses statuts viennent aussi des étapes d'ensemble (divergence_des_langues, ...), que compiler/3
+        n'applique pas. Les statuts après les étapes d'ensemble relèvent de la mesure (§ 5), pas de ces tests.
 
-    SANS BASE (OEDIPAMAAS_BASE absente ou incomplète) : seuls les tests du registre tournent ; les autres sont sautés, avec un avertissement.
+    REGISTRE. Le registre de production reste vide jusqu'à la revue : les tests injectent une règle d'essai coordination_de_classe (ajoutée
+    seulement si elle n'y est pas, retirée ensuite).
 
-    ÉCHANTILLONS. Graine : OEDIPAMAAS_GRAINE_COORD (défaut 25122601, volontairement distincte de la graine 20261225 de la mesure du § 4, pour que
-    les tests ne soient pas écrits sur le tirage de mesure). Taille par langue et par tirage : OEDIPAMAAS_N_COORD (défaut 150). Graine et taille
-    sont écrites sur la sortie d'erreur.
+    SANS BASE (OEDIPAMAAS_BASE absente ou incomplète) : seuls les tests du registre qui ne compilent rien tournent ; les autres sont sautés,
+    avec un avertissement.
 
-    NON IMPOSÉ PAR LA SPÉCIFICATION, DONC NON TESTÉ (à décider) :
-      - « X, Y or Z » (et « X, Y ou Z ») : la virgule est-elle une apposition (X exigé, Y ou Z) ou le séparateur d'une liste disjonctive
-        (X ou Y ou Z) ? Seul ce qui vaut dans les deux lectures est testé (groupe coord_liste_ou).
-      - le contexte avant « : » d'une classe (que la lecture actuelle abandonne) : exigé ou non ? Aucun attendu.
-      - le statut (compilee ou partielle) d'une ligne renforcée : aucun attendu.
+    ÉCHANTILLONS. Graine : OEDIPAMAAS_GRAINE_COORD (défaut 25122601 ; les graines 20261225 et 20261226 sont celles des mesures et ne sont pas
+    employées). Tailles : OEDIPAMAAS_N_COORD (libellés réels tirés, par langue, défaut 150), OEDIPAMAAS_N_SYNTH (lectures synthétiques, défaut
+    60). Graine et tailles sont écrites sur la sortie d'erreur.
 
-    GROUPES (préfixe coord_) : registre ; reference ; definition (R1, R2, R4) ; liste_ou ; requete (R1, R2, R3) ; plafond (F-28 R4) ;
-    inchanges (§ 3) ; metamorphique (§ 3, propriété à graine) ; determinisme.  */
+    NON TRANCHÉ PAR LA SPÉCIFICATION, DONC SANS ATTENDU : « flint and steel » (41B111 en, absent de la ressource) ; la suffisante d'une ligne
+    qui s'abstient (R3), hors « elle implique l'ancienne » ; la definitions:definition/3 des notations à nom sur gabarit ; un marqueur de (b)
+    qui porte sur une disjonction ; une coordination « et » que l'analyse UD ne rend pas par conj et cc (R1 la définit par là).
+
+    DÉFAUT ANTÉRIEUR GARDÉ ROUGE : coord_11l61:defaut_anterieur_la_suffisante_de_11L61_fr_implique_l_ancienne (voir ce groupe).
+
+    GROUPES (préfixe coord_) : registre, registre_compile ; reference ; definition (R1, R2, R4, § 1) ; disjonction (R2) ; requete (R1, R5, R6) ;
+    genre (R6) ; abstention (R3) ; synthetique (R1 à R4, lectures écrites par le test, générateur) ; forme (R1, R5, exhaustif) ; plafond
+    (R5, F-28 R4) ; 11l61 (§ 4) ; inchanges (§ 1) ; metamorphique (R3, R4, R5, R6, § 4) ; typage (R7) ; determinisme.  */
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module('../../oedipamaas/socle/definitions', []).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
@@ -39,9 +60,16 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(random)).
+:- use_module(library(assoc)).
+:- use_module(library(aggregate)).
+:- use_module(library(solution_sequences)).
+:- use_module(library(prolog_wrap)).
+:- use_module(library(process)).
+:- use_module(library(filesex)).
 :- encoding(utf8).
 
-:- dynamic base_chargee/0, avant_definition/3, avant_requete/6, avant_lu/1, echantillon_memo/3.
+:- dynamic base_chargee/0, avant_definition/3, avant_requete/6, avant_lu/1, avant_compile/1, echantillon_memo/3, synth_injecte/4,
+           essai_ajoute/1, typage_memo/1, code_avant_memo/1, dossier_temporaire/1.
 :- dynamic requetes_index:requete_compilee/8.
 
 % ================================================================================================================================
@@ -55,13 +83,12 @@ base_disponible :-
     forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf']), ( directory_file_path(B, F, P), exists_file(P) )),
     ( directory_file_path(B, 'libelles_lus.qlf', L1), exists_file(L1) ; directory_file_path(B, 'libelles_lus.pl', L2), exists_file(L2) ),
     dossier_avant(A),
-    directory_file_path(A, 'definitions_index.pl', Df), exists_file(Df),
-    directory_file_path(A, 'requetes_index.pl', Rf), exists_file(Rf), !.
+    directory_file_path(A, 'definitions_index.pl', Df), exists_file(Df), !.
 
 :- initialization(avertir).
 avertir :-
     (   base_disponible -> true
-    ;   format(user_error, "AVERTISSEMENT test_coord_classes_spec : base absente ou incomplète (OEDIPAMAAS_BASE : iconclass, wordnet, ressources, libelles_lus, definitions_index.pl, requetes_index.pl) ; les tests sur libellés réels sont SAUTÉS.~n", [])
+    ;   format(user_error, "AVERTISSEMENT test_coord_classes_spec : base absente ou incomplète (OEDIPAMAAS_BASE : iconclass, wordnet, ressources, libelles_lus, definitions_index.pl) ; les tests sur libellés sont SAUTÉS.~n", [])
     ).
 
 charger_la_base :-
@@ -76,26 +103,93 @@ charger_fichier(Base, F) :-
     ;   atomic_list_concat([Base, '/', F, '.pl'], P), load_files(P, [])
     ).
 
-% --- L'ancienne valeur : une seule passe sur chaque index, pour les notations demandées -------------------------------
+% --- Le registre d'essai ----------------------------------------------------------------------------------------------
 
-lire_avant(Ns0) :-
+regle_d_essai(renforcement:regle_de_renforcement(coordination_de_classe, 'docs/RENFORCEMENT_SUFFISANTE.md', 'revue d''essai du test')).
+
+injecter_registre :-
+    (   renforcement:regle_de_renforcement(coordination_de_classe, _, _) -> true
+    ;   regle_d_essai(R), assertz(R, Ref), assertz(essai_ajoute(Ref))
+    ).
+retirer_registre :- forall(retract(essai_ajoute(Ref)), erase(Ref)).
+
+preparer_la_base :- charger_la_base, injecter_registre, lire_les_cas.
+% les anciennes valeurs de tous les cas écrits, lues en une passe (les index sont gros)
+lire_les_cas :-
+    findall(N, ( conj(N, _, _, _) ; inchange_cas(N, _, _) ; liste_ou(N, _, _, _, _) ; exige(N, _, _) ; paire(N, _, _, _)
+               ; genre_coord(N, _, _) ; abstention(N, _, _) ; sans_abstention(N, _)
+               ; memberchk(N, ['43A343', '43C743', '49E32', '11L61']) ), Ns),
+    lire_avant(Ns).
+
+% un registre SANS la règle de coordination, pour la durée du but ; l'état d'avant est restauré
+:- meta_predicate sans_la_regle(0).
+sans_la_regle(But) :-
+    findall(renforcement:regle_de_renforcement(coordination_de_classe, P, V),
+            clause(renforcement:regle_de_renforcement(coordination_de_classe, P, V), true), Avant),
+    setup_call_cleanup(
+        retractall(renforcement:regle_de_renforcement(coordination_de_classe, _, _)),
+        But,
+        forall(member(F, Avant), assertz(F))).
+
+% --- Le code d'avant et l'ancienne valeur -----------------------------------------------------------------------------
+
+racine(R) :- source_file(racine(_), F), file_directory_name(F, D), atom_concat(D, '/../..', R0), absolute_file_name(R0, R).
+
+code_avant(Dir) :-
+    (   getenv('OEDIPAMAAS_CODE_AVANT', Dir), Dir \== '' -> true
+    ;   code_avant_memo(Dir) -> true
+    ;   racine(R), tmp_file(coord_code_avant, Dir), make_directory(Dir), assertz(dossier_temporaire(Dir)),
+        atom_concat(Dir, '/avant.tar', Tar),
+        process_create(path(git), ['-C', R, archive, '-o', Tar, '7148226b', 'oedipamaas'], []),
+        process_create(path(tar), ['-xf', Tar, '-C', Dir], []),
+        assertz(code_avant_memo(Dir))
+    ).
+:- at_halt(( forall(user:dossier_temporaire(D), delete_directory_and_contents(D)) )).
+
+% aide(+Arguments, -Pid) : le script d'aide, en sous-processus
+aide(Args, Pid) :-
+    racine(R), atom_concat(R, '/tests/plunit/aide_coord_classes.pl', Aide),
+    process_create(path(swipl), [Aide|Args], [process(Pid), stdout(null)]).
+
+lire_resultat(F, T) :- setup_call_cleanup(open(F, read, S, [type(binary)]), fast_read(S, T), close(S)).
+
+% définitions d'avant : une passe sur l'index, pour les notations demandées
+lire_definitions_avant(Ns0) :-
     sort(Ns0, Ns), exclude(avant_lu, Ns, Manquantes),
     (   Manquantes == [] -> true
-    ;   empty_assoc_(Manquantes, A),
+    ;   findall(N-t, member(N, Manquantes), Paires), list_to_assoc(Paires, A),
         dossier_avant(D),
-        directory_file_path(D, 'definitions_index.pl', Df), lire_termes(Df, garder_definition(A)),
-        directory_file_path(D, 'requetes_index.pl', Rf), lire_termes(Rf, garder_requete(A)),
+        directory_file_path(D, 'definitions_index.pl', Df),
+        setup_call_cleanup(open(Df, read, S, [encoding(utf8)]), lire_(S, A), close(S)),
         forall(member(N, Manquantes), assertz(avant_lu(N)))
     ).
-empty_assoc_(Ns, A) :- findall(N-t, member(N, Ns), Ps), list_to_assoc(Ps, A).
-:- use_module(library(assoc)).
-lire_termes(F, But) :-
-    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_(S, But), close(S)).
-lire_(S, But) :-
+lire_(S, A) :-
     read_term(S, T, []),
-    (   T == end_of_file -> true ; ignore(call(But, T)), lire_(S, But) ).
-garder_definition(A, definition(N, L, D)) :- get_assoc(N, A, _), assertz(avant_definition(N, L, D)).
-garder_requete(A, requete_compilee(N, L, _, S, Ne, St, Rs, _)) :- get_assoc(N, A, _), assertz(avant_requete(N, L, S, Ne, St, Rs)).
+    (   T == end_of_file -> true
+    ;   ( T = definition(N, L, D), get_assoc(N, A, _) -> assertz(avant_definition(N, L, D)) ; true ),
+        lire_(S, A) ).
+
+% requêtes d'avant : le compiler/3 du code d'avant, pour chaque langue dont la partie propre est lue
+compiler_avant(Ns0) :-
+    sort(Ns0, Ns), exclude(avant_compile, Ns, Manquantes),
+    (   Manquantes == [] -> true
+    ;   charger_la_base,
+        findall(N-L, ( member(N, Manquantes), member(L, [en, fr]), once(libelles_lus:partie(N, L, 1, _, _, _, _)) ), Paires),
+        code_avant(Code), getenv('OEDIPAMAAS_BASE', Base),
+        tmp_file(coord_paires, FP), tmp_file(coord_avant, FS),
+        setup_call_cleanup(open(FP, write, W, [type(binary)]), fast_write(W, Paires), close(W)),
+        aide([Code, Base, FP, FS, compiler], Pid), process_wait(Pid, St),
+        ( St == exit(0) -> true ; throw(error(compilation_d_avant_en_echec(St), _)) ),
+        lire_resultat(FS, Compilations),
+        forall(member(compilation(N, L, _, S, Ne, Statut, Rs, _), Compilations), assertz(avant_requete(N, L, S, Ne, Statut, Rs))),
+        delete_file(FP), delete_file(FS),
+        forall(member(N, Manquantes), assertz(avant_compile(N)))
+    ).
+
+lire_avant(Ns) :- lire_definitions_avant(Ns), compiler_avant(Ns).
+
+avant(N, L, S, Ne, St, Rs) :- compiler_avant([N]), once(avant_requete(N, L, S, Ne, St, Rs)).
+avant_def(N, L, D) :- lire_definitions_avant([N]), once(avant_definition(N, L, D)).
 
 % --- Les valeurs courantes (le code testé) : un échec ou une exception n'est jamais avalé -----------------------------
 
@@ -106,17 +200,21 @@ compilation_de(N, L, C) :-
 suffisante(N, L, S, Ne, St, Rs) :- compilation_de(N, L, compilation(N, L, _, S, Ne, St, Rs, _)).
 
 note_coord(renforcee(coordination_de_classe)).
+porte_la_note(Rs) :- note_coord(N), memberchk(N, Rs).
 nombre_de_notes(Rs, K) :- aggregate_all(count, ( member(R, Rs), R = renforcee(_) ), K).
 
-% --- K d30 (l'inclusion, § 3) et le K d'essai (satisfaction, codage) --------------------------------------------------
+raisons_r3([portee_coordination_ambigue, coordination_sous_exception, coordination_figee]).
+raison_nommee(Nom, Rs) :- member(R, Rs), nonvar(R), functor(R, Nom, _), !.
+une_raison_r3(Rs) :- raisons_r3(Ns), member(Nom, Ns), raison_nommee(Nom, Rs), !.
+
+% --- K d30 (l'inclusion, § 4) et le K d'essai (satisfaction, codage) --------------------------------------------------
 
 k_d30(K) :- oedipamaas:choisir_k(o{k: historique, k_convention: d30}, KInfo), get_dict(module, KInfo, K).
 k_essai(K) :- k04(connaissances_essai, [en, fr], K).
 
 incluse(L, Q1, Q2, R) :- k_d30(K), once(inclusion:inclusion(K, aucune, Q1, Q2, [langue_requete(L)], R0)), R = R0.
-% incluse_essai/4 : la même inclusion avec le K d'essai, où chaque mot est son propre type. Les cas écrits à la main l'emploient : ils portent sur la
-% FORME logique de la requête, sans synonymie ni hyponymie (physician / doctor sont un même synset de WordNet ; panorama / cyclorama rendent
-% « indetermine(negation_non_transmise) » un atome pourtant écrit dans la conjonction). Le § 3 (implique l'ancienne) reste jugé avec K d30.
+% incluse_essai/4 : le K d'essai, où chaque mot est son propre type : les cas écrits à la main portent sur la FORME logique, sans synonymie
+% (physician / doctor sont un même synset de WordNet). Le § 4 (implique l'ancienne) reste jugé avec K d30.
 incluse_essai(L, Q1, Q2, R) :- k_essai(K), once(inclusion:inclusion(K, aucune, Q1, Q2, [langue_requete(L)], R0)), R = R0.
 implique(L, Q, Atome) :- incluse_essai(L, Q, requete(ref, Atome), R), R == oui.
 % un « non » démontré (contre-exemple), jamais un indéterminé
@@ -137,28 +235,38 @@ etablie(L, Q, Mots) :-
     satisfaction:satisfaire(K, G, Q, [langue_requete(L)], resultat(St, _, _)), St == etablie.
 
 % ================================================================================================================================
-% Le registre (R2 ; F-28 R2) : tourne sans base
+% Le registre (R5 ; F-28 R2, R3) : le premier groupe tourne sans base
 % ================================================================================================================================
 
-racine(R) :- source_file(racine(_), F), file_directory_name(F, D), atom_concat(D, '/../..', R0), absolute_file_name(R0, R).
+:- begin_tests(coord_registre, [setup(injecter_registre), cleanup(retirer_registre)]).
 
-:- begin_tests(coord_registre).
-
-test(la_regle_coordination_de_classe_est_inscrite_une_seule_fois) :-
-    findall(P-V, renforcement:regle_de_renforcement(coordination_de_classe, P, V), Ps),
-    assertion(Ps = [_]).
-test(sa_preuve_existe_dans_le_depot_et_sa_revue_n_est_pas_vide, [nondet]) :-
-    renforcement:regle_de_renforcement(coordination_de_classe, Preuve, Revue),
-    racine(R), directory_file_path(R, Preuve, F), assertion(exists_file(F)),
-    assertion(( atomic(Revue), Revue \== '', Revue \== "" )).
-test(le_controle_du_registre_reussit) :- renforcement:controler_registre.
-test(la_note_est_acceptee) :- note_coord(N), renforcement:controler_raisons([N]).
+% § 3 : « document de preuve à écrire par l'implémenteur »
+test(le_document_de_preuve_existe) :-
+    racine(R), directory_file_path(R, 'docs/preuves/COORDINATION_DE_CLASSE.md', F), assertion(exists_file(F)).
+test(le_registre_d_essai_est_bien_forme) :- renforcement:controler_registre.
+test(la_note_est_acceptee_avec_la_regle) :- note_coord(N), renforcement:controler_raisons([N]).
 test(un_nom_voisin_reste_hors_registre, [error(renforcement(regle_hors_registre(coordination_de_classes)), _)]) :-
     renforcement:controler_raisons([renforcee(coordination_de_classes)]).
 test(la_note_ne_rend_pas_la_compilation_partielle) :-          % R1 de F-28
     note_coord(N), renforcement:note_de_compilation(N).
 
 :- end_tests(coord_registre).
+
+% sans la règle : une ligne renforcée ne passe jamais en silence (ni compilee sans note, ni note acceptée)
+compile_et_controle(N, L, Verdict) :-
+    catch(( abolish_all_tables, compilation_de(N, L, C), renforcement:controler_compilations([C]), Verdict = accepte(C) ),
+          error(renforcement(regle_hors_registre(R)), _), Verdict = refuse(R)).
+
+:- begin_tests(coord_registre_compile, [condition(base_disponible), setup(charger_la_base)]).
+
+test(sans_la_regle_une_ligne_renforcee_est_refusee) :-
+    sans_la_regle(compile_et_controle('43C743', en, V)),
+    assertion(V = refuse(coordination_de_classe)).
+test(sans_la_regle_une_ligne_non_touchee_passe) :-                % limite
+    sans_la_regle(compile_et_controle('49E32', en, V)),
+    assertion(V = accepte(_)).
+
+:- end_tests(coord_registre_compile).
 
 % ================================================================================================================================
 % La référence « avant » est bien celle d'avant (sinon toutes les comparaisons seraient vides)
@@ -167,122 +275,137 @@ test(la_note_ne_rend_pas_la_compilation_partielle) :-          % R1 de F-28
 :- begin_tests(coord_reference, [condition(base_disponible)]).
 
 test(les_index_de_reference_lisent_encore_la_classe_comme_l_une_de_ses_tetes) :-
-    lire_avant(['49B24', '43C743']),
-    once(avant_definition('49B24', en, def(classe, E1, _, _, _))),
-    assertion(E1 == [un_de([[mot(teacher)], [mot(pupil)]])]),
-    once(avant_definition('43C743', en, def(classe, E2, _, _, _))),
-    assertion(E2 == [un_de([[mot(child)], [mot(art)]])]).
+    avant_def('49B24', en, def(classe, E1, _, _, _)), assertion(E1 == [un_de([[mot(teacher)], [mot(pupil)]])]),
+    avant_def('43C743', en, def(classe, E2, _, _, _)), assertion(E2 == [un_de([[mot(child)], [mot(art)]])]).
 
 :- end_tests(coord_reference).
 
 % ================================================================================================================================
-% definitions:definition/3 (R1, R2, R4). Les groupes de la partie propre sont écrits ici d'après le libellé ; les autres groupes
-% (gabarits « ~ », parenthèses, héritage) sont ceux d'avant : la spécification les dit inchangés.
+% definitions:definition/3 (R1, R2, R4, § 1)
 % ================================================================================================================================
 
-% conj(Notation, Langue, Type, Groupes) : libellés à conjonction ou apposition, chaque segment avec ses unités
-conj('49B24', en, classe, [[[mot(teacher)]], [[mot(pupil)]]]).                                  % teacher and pupil
-conj('43C743', en, classe, [[[mot(child)]], [[mot(art)]]]).                                     % child and art (exemple du § 1)
-conj('43C743', fr, classe, [[[mot(enfant)]], [[mot(art)]]]).                                    % l'enfant et l'art
-conj('46B49', en, classe, [[[mot(import)]], [[mot(export)]]]).
-conj('46B49', fr, classe, [[[mot(importation)]], [[mot(exportation)]]]).
-conj('42D', fr, classe, [[[mot(fiançailles)]], [[mot(mariage)]]]).                              % fiançailles et mariage
-conj('48C9101', en, classe, [[[mot(poet)]], [[mot(muse)]]]).                                    % the poet and his muse
-conj('25G49', fr, classe, [[[mot(fleur), mot(artificiel)]], [[mot(plante), mot(artificiel)]]]). % fleurs et plantes artificielles
-conj('71K25', en, classe, [[[nom(['ZIMRI']), mot(story)]], [[nom(['ISRAEL']), mot(king)]]]).    % story of Zimri, king of Israel (§ 1)
-conj('71K25', fr, classe, [[[nom(['ZIMRI']), mot(histoire)]], [[nom(['ISRAEL']), mot(roi)]]]).
-conj('49G1', en, classe, [[[mot(physician)]], [[mot(doctor)]]]).                                % physician, doctor (apposition)
-conj('25I1411', en, classe, [[[mot(lane)]], [[mot(alley)]]]).                                   % lane, alley
-conj('48C5111', en, classe, [[[mot(workshop)]], [[mot(studio)]]]).                              % workshop, studio (+ gabarit inchangé)
-conj('46C381', en, classe, [[[mot(structure)]], [[mot(building)]]]).                            % (+ gabarit « airfield, airport » : alternative)
-conj('23D623', fr, classe, [[[mot(avril)]], [[mot(mai)]]]).                                     % (+ parenthèse inchangée)
-conj('23A3', fr, classe, [[[mot(passé)]], [[mot(présent)]], [[mot(futur)]]]).                   % le passé, le présent et le future
-conj('43A343', en, genre, [[[genre(panorama)]], [[mot(cyclorama)]]]).                           % panorama, cyclorama (genre)
-conj('43A343', fr, genre, [[[genre(panorama)]], [[mot(cyclorama)]]]).
+% conj(Notation, Langue, Type, K) : le libellé coordonne K termes par « and » / « et » (analyse UD : chaîne conj, cc and / et) ; avant, la partie
+% propre était un groupe de K alternatives (témoin) : chacune devient un groupe exigé, les autres groupes ne changent pas.
+conj('49B24', en, classe, 2).           % teacher and pupil
+conj('43C743', en, classe, 2).          % child and art
+conj('43C743', fr, classe, 2).          % l'enfant et l'art
+conj('46B49', en, classe, 2).           % import and export
+conj('46B49', fr, classe, 2).           % importation et exportation
+conj('42D', fr, classe, 2).             % fiançailles et mariage
+conj('48C9101', en, classe, 2).         % the poet and his muse
+conj('25G49', fr, classe, 2).           % fleurs et plantes artificielles
+conj('23A3', fr, classe, 3).            % le passé, le présent et le future : X, Y and Z
+conj('23D623', fr, classe, 2).          % avril et mai (+ parenthèse inchangée)
+conj('11P3152', en, classe, 2).         % monks and nuns
+conj('23R', en, classe, 2).             % day and night
+conj('23R', fr, classe, 2).
+conj('25A15', en, classe, 2).           % latitude and longitude
+conj('25A15', fr, classe, 2).
+conj('25G4', en, classe, 2).            % plants and herbs
+conj('25G4', fr, classe, 2).
+conj('11T', en, classe, 2).             % hell and purgatory
+conj('11T', fr, classe, 2).             % Enfer et Purgatoire
+conj('11B22', en, genre, 3).            % representation of the Trinity: hand, cross and dove
+conj('48C30', en, genre, 3).            % symbolic representations, allegories and emblems (+ gabarit)
+conj('48C30', fr, genre, 3).
 
-% inchange(Notation, Langue) : disjonction, un seul segment, coordinateur seulement entre parenthèses
-inchange_cas('41C19', en).       % insatiable hunger or thirst
-inchange_cas('41C19', fr).       % faim ou soif insatiable
-inchange_cas('31A5349', en).     % false beard or moustache
-inchange_cas('31A5349', fr).
-inchange_cas('43C78621', fr).    % cuisinière ou four (+ gabarit)
-inchange_cas('49E32', en).       % inorganic chemistry (un segment)
-inchange_cas('49E32', fr).
-inchange_cas('25I1411', fr).     % ruelle (un segment ; l'anglais en a deux)
-inchange_cas('11C13', en).       % tetragram (in Roman or Hebrew script) : « or » entre parenthèses seulement
-inchange_cas('11C13', fr).
-inchange_cas('11D353', fr).      % le Christ triomphant (avec la tête couronnée et ...) : « et » entre parenthèses seulement
+% inchange_cas(Notation, Langue, Motif)
+inchange_cas('41C19', en, disjonction).              % insatiable hunger or thirst
+inchange_cas('41C19', fr, disjonction).
+inchange_cas('31A5349', en, disjonction).            % false beard or moustache
+inchange_cas('31A5349', fr, disjonction).
+inchange_cas('43C78621', fr, disjonction).           % cuisinière ou four (+ gabarit)
+inchange_cas('44G321', en, liste_ou).                % instruments of torture, execution or punishment
+inchange_cas('44G321', fr, liste_ou).
+inchange_cas('43C39641', fr, liste_ou).              % combat à la lance, behort ou bouhourd
+inchange_cas('45B54', en, et_ou).                    % meeting of soldiers and/or officers
+inchange_cas('23M11', en, et_ou).                    % flowers and/or fruits (genre)
+inchange_cas('49G1', en, juxtaposition).             % physician, doctor
+inchange_cas('25I1411', en, juxtaposition).          % lane, alley
+inchange_cas('48C5111', en, juxtaposition).          % workshop, studio : chaîne conj SANS cc
+inchange_cas('46C381', en, juxtaposition).           % structures, buildings (+ gabarit « airfield, airport »)
+inchange_cas('71K25', en, apposition).               % story of Zimri, king of Israel
+inchange_cas('71K25', fr, apposition).
+inchange_cas('43A343', en, apposition).              % panorama, cyclorama (genre)
+inchange_cas('43A343', fr, apposition).
+inchange_cas('12I12', en, juxtaposition).            % Allah (supreme being, creator, etc.
+inchange_cas('49E32', en, un_segment).               % inorganic chemistry
+inchange_cas('49E32', fr, un_segment).
+inchange_cas('25I1411', fr, un_segment).             % ruelle
+inchange_cas('11C13', en, parentheses).              % tetragram (in Roman or Hebrew script)
+inchange_cas('11C13', fr, parentheses).
+inchange_cas('11D353', fr, parentheses).             % (avec la tête couronnée et ...)
+inchange_cas('94L3331', en, frequence).              % Hercules in Hades, sometimes with Minerva and Mercury
+inchange_cas('94L3331', fr, frequence).
+inchange_cas('11G186(URIEL)', en, contexte).         % other archangels than Michael, Gabriel and Raphael: Uriel
+inchange_cas('45C15(BOW AND ARROW)', en, gabarit).   % archer's weapons: bow and arrow
+inchange_cas('84(ONE THOUSAND AND ONE NIGHTS)', en, gabarit).
 
 groupe_trie(un_de(As0), un_de(As)) :- sort(As0, As).
 groupes_tries(Gs0, Gs) :- maplist(groupe_trie, Gs0, Gs1), msort(Gs1, Gs).
 
-controle_conj(N, L, Type, Propres) :-
-    lire_avant([N]),
-    once(avant_definition(N, L, def(Type, [un_de(Anciennes)|Reste], Comp, Contr, Ms))),
-    append(Propres, Attendues0), sort(Attendues0, Attendues), sort(Anciennes, Anc),
-    assertion(Anc == Attendues),                     % témoin : les segments sont ceux d'avant, seul le groupement change
-    definition_de(N, L, def(Type1, Exige, Comp1, Contr1, Ms1)),
-    maplist([As, un_de(As)]>>true, Propres, Gp), append(Gp, Reste, Voulus),
-    groupes_tries(Exige, E), groupes_tries(Voulus, V),
-    assertion(E == V),
+% groupes attendus : un groupe par alternative de l'ancien premier groupe, le reste inchangé
+attendus([un_de(As)|Reste], Attendus) :- findall(un_de([A]), member(A, As), Gs), append(Gs, Reste, Attendus).
+
+controle_conj(N, L, Type, K) :-
+    avant_def(N, L, def(Type, E0, Comp, Contr, Ms)),
+    E0 = [un_de(As)|_], length(As, Na), assertion(Na == K),        % témoin : les K termes sont ceux d'avant
+    definition_de(N, L, def(Type1, E, Comp1, Contr1, Ms1)),
+    attendus(E0, V0), groupes_tries(V0, V), groupes_tries(E, Obtenus),
+    assertion(Obtenus == V),
     assertion(Type1-Comp1-Contr1-Ms1 =@= Type-Comp-Contr-Ms).
 
+% une notation sans définition avant n'en a pas davantage après
 controle_inchange(N, L) :-
-    lire_avant([N]),
-    once(avant_definition(N, L, D0)),
-    definition_de(N, L, D), assertion(D =@= D0).
+    (   avant_def(N, L, D0) -> definition_de(N, L, D), assertion(D =@= D0)
+    ;   assertion(\+ definitions:definition(N, L, _)) ).
 
-:- begin_tests(coord_definition, [condition(base_disponible), setup(charger_la_base)]).
+:- begin_tests(coord_definition, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-test(conjonction_ou_apposition_un_groupe_exige_par_segment, [forall(conj(N, L, T, G))]) :-
-    controle_conj(N, L, T, G).
-% négatif : aucun groupe ne propose plus deux segments en alternative
-test(aucun_groupe_ne_reunit_deux_segments, [forall(conj(N, L, _, Propres))]) :-
-    append(Propres, Segments),
-    definition_de(N, L, def(_, Exige, _, _, _)),
-    forall(member(un_de(As), Exige),
-           assertion(\+ ( member(S1, Segments), member(S2, Segments), S1 \== S2, memberchk(S1, As), memberchk(S2, As) ))).
-% disjonction, un seul segment, parenthèses : la définition ne change pas
-test(disjonction_segment_unique_et_parentheses_inchanges, [forall(inchange_cas(N, L))]) :-
-    controle_inchange(N, L).
+test(coordination_conjonctive_un_groupe_exige_par_terme, [forall(conj(N, L, T, K))]) :- controle_conj(N, L, T, K).
+% négatif : aucun groupe ne propose plus deux termes en alternative
+test(aucun_groupe_ne_reunit_deux_termes, [forall(conj(N, L, _, _))]) :-
+    avant_def(N, L, def(_, [un_de(Termes)|_], _, _, _)),
+    definition_de(N, L, def(_, E, _, _, _)),
+    forall(member(un_de(As), E),
+           assertion(\+ ( member(T1, Termes), member(T2, Termes), T1 \== T2, memberchk(T1, As), memberchk(T2, As) ))).
+% disjonction, juxtaposition, un segment, parenthèses, fréquence, contexte, gabarit : définition inchangée
+% (les notations à nom sur gabarit ne sont jugées que sur la requête : leur compilation ne lit pas la partie propre, et la spécification ne
+% dit pas si leur definitions:definition/3 est du domaine)
+test(hors_coordination_conjonctive_inchange, [forall(( inchange_cas(N, L, Motif), Motif \== gabarit ))]) :- controle_inchange(N, L).
 
 :- end_tests(coord_definition).
 
 % ================================================================================================================================
-% « X, Y or Z » : la spécification ne tranche pas (voir l'en-tête). Ce qui vaut dans les deux lectures :
-%   avec X et l'un de Y, Z la définition est satisfaite ; sans rien, non ; jamais Y ni Z exigé seul ; la suffisante implique l'ancienne.
+% R2 : « X, Y or Z » = X ou Y ou Z
 % ================================================================================================================================
 
+% liste_ou(Notation, Langue, X, Y, Z) : les unités de chacune des trois alternatives du libellé
 liste_ou('44G321', en, [mot('instrument of torture')], [mot('instrument of execution')], [mot('instrument of punishment')]).
+liste_ou('44G321', fr, [mot(instrument), mot(torture)], [mot('exécution')], [mot(punition)]).
 liste_ou('43C39641', fr, [mot(combat), mot(lance)], [mot(behort)], [mot(bouhourd)]).
 
 satisfait(Exige, Unites) :- forall(member(un_de(As), Exige), ( member(A, As), subset(A, Unites) )).
 
-:- begin_tests(coord_liste_ou, [condition(base_disponible), setup(charger_la_base)]).
+:- begin_tests(coord_disjonction, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-test(x_et_y_ou_x_et_z_satisfont, [forall(liste_ou(N, L, X, Y, Z))]) :-
+test(chacun_des_trois_termes_suffit, [forall(liste_ou(N, L, X, Y, Z))]) :-
     definition_de(N, L, def(_, E, _, _, _)),
-    append(X, Y, XY), append(X, Z, XZ),
-    assertion(satisfait(E, XY)), assertion(satisfait(E, XZ)), assertion(\+ satisfait(E, [])).
-test(ni_y_ni_z_n_est_exige_seul, [forall(liste_ou(N, L, X, Y, Z))]) :-
-    definition_de(N, L, def(_, E, _, _, _)),
-    append(X, Z, XZ), append(X, Y, XY),
-    % satisfaite sans Y, et satisfaite sans Z
-    assertion(satisfait(E, XZ)), assertion(satisfait(E, XY)).
-test(la_suffisante_implique_l_ancienne, [forall(liste_ou(N, L, _, _, _))]) :-
-    lire_avant([N]), once(avant_requete(N, L, S0, _, _, _)),
-    suffisante(N, L, S, _, _, _),
-    (   S0 = requete(_, _) -> assertion(S = requete(_, _)), ( S =@= S0 -> true ; incluse(L, S, S0, R), assertion(R == oui) )
-    ;   assertion(S == aucune) ).
-test(behort_et_bouhourd_ne_sont_pas_exiges) :-
+    assertion(satisfait(E, X)), assertion(satisfait(E, Y)), assertion(satisfait(E, Z)).
+test(aucun_terme_ne_suffit_pas, [forall(liste_ou(N, L, _, _, _))]) :-
+    definition_de(N, L, def(_, E, _, _, _)), assertion(\+ satisfait(E, [mot(pierre_de_touche)])).
+test(la_requete_compilee_est_inchangee, [forall(liste_ou(N, L, _, _, _))]) :-
+    avant(N, L, S0, Ne0, St0, _), suffisante(N, L, S, Ne, St, Rs),
+    assertion(S-Ne =@= S0-Ne0), assertion(St == St0), nombre_de_notes(Rs, K), assertion(K == 0).
+test(behort_seul_et_bouhourd_seul_etablissent) :-
     suffisante('43C39641', fr, S, _, _, _),
-    assertion(n_implique_pas(fr, S, type(v(z), behort))),
-    assertion(n_implique_pas(fr, S, type(v(z), bouhourd))).
+    assertion(etablie(fr, S, [behort])), assertion(etablie(fr, S, [bouhourd])),
+    assertion(n_implique_pas(fr, S, type(v(z), behort))).
 
-:- end_tests(coord_liste_ou).
+:- end_tests(coord_disjonction).
 
 % ================================================================================================================================
-% La requête compilée (R1, R2, R3)
+% La requête compilée (R1, R5, R6)
 % ================================================================================================================================
 
 % exige(Notation, Langue, Atomes) : chaque atome est impliqué par la suffisante nouvelle
@@ -292,119 +415,333 @@ exige('43C743', fr, [type(v(z), enfant), type(v(z), art)]).
 exige('46B49', en, [type(v(z), import), type(v(z), export)]).
 exige('46B49', fr, [type(v(z), importation), type(v(z), exportation)]).
 exige('48C9101', en, [type(v(z), poet), type(v(z), muse)]).
-exige('49G1', en, [type(v(z), physician), type(v(z), doctor)]).
-exige('25I1411', en, [type(v(z), lane), type(v(z), alley)]).
-exige('48C5111', en, [type(v(z), workshop), type(v(z), studio), type(v(z), painter)]).
+exige('25G49', fr, [type(v(z), fleur), type(v(z), plante)]).
+exige('23A3', fr, [type(v(z), 'passé'), type(v(z), 'présent'), type(v(z), futur)]).
 exige('23D623', fr, [type(v(z), avril), type(v(z), mai)]).
-exige('71K25', en, [nom(v(z), ['ZIMRI']), type(v(z), king), nom(v(z), ['ISRAEL'])]).
-exige('43A343', en, [genre(panorama), genre(cyclorama)]).
-exige('43A343', fr, [genre(panorama), genre(cyclorama)]).
-exige('48C90111', en, [genre(allegory), genre(emblem)]).       % symbolic representations, allegories and emblems (genre)
+exige('11P3152', en, [type(v(z), monk), type(v(z), nun)]).
+exige('23R', en, [type(v(z), day), type(v(z), night)]).
+exige('23R', fr, [type(v(z), jour), type(v(z), nuit)]).
+exige('25A15', en, [type(v(z), latitude), type(v(z), longitude)]).
+exige('25A15', fr, [type(v(z), latitude), type(v(z), longitude)]).
+exige('25G4', en, [type(v(z), plant), type(v(z), herb)]).
+exige('25G4', fr, [type(v(z), plante), type(v(z), herbe)]).
+exige('11T', en, [type(v(z), hell), type(v(z), purgatory)]).
+exige('11T', fr, [type(v(z), enfer), nom(v(z), ['PURGATOIRE'])]).
+exige('11B22', en, [genre(hand), genre(cross), genre(dove)]).
+exige('48C30', en, [genre(allegory), genre(emblem), genre('symbolic representation')]).
+exige('48C30', fr, [genre('allégorie'), genre('emblème'), genre('représentation')]).
 
-% satisfaction(Notation, Langue, X, Y) : deux mots simples, sans lien ni propriété
-paire('49B24', en, teacher, pupil).
+% paire(Notation, Langue, X, Y) : deux mots simples, sans lien ni propriété ; lignes compilee avant le changement
 paire('43C743', en, child, art).
 paire('43C743', fr, enfant, art).
+paire('46B49', en, import, export).
 paire('46B49', fr, importation, exportation).
-paire('48C9101', en, poet, muse).
-paire('49G1', en, physician, doctor).
-paire('25I1411', en, lane, alley).
+paire('11P3152', en, monk, nun).
+paire('23R', en, day, night).
+paire('23R', fr, jour, nuit).
+paire('25A15', en, latitude, longitude).
+paire('25G4', en, plant, herb).
+paire('25G4', fr, plante, herbe).
 
-:- begin_tests(coord_requete, [condition(base_disponible), setup(charger_la_base)]).
+:- begin_tests(coord_requete, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-test(la_suffisante_exige_chaque_segment, [forall(exige(N, L, Atomes))]) :-
+test(la_suffisante_exige_chaque_terme, [forall(exige(N, L, Atomes))]) :-
     suffisante(N, L, S, _, _, _),
     assertion(S = requete(_, _)),
     forall(member(A, Atomes), ( implique(L, S, A) -> true ; format(user_error, "~w ~w : ~q n'implique pas ~q~n", [N, L, S, A]), fail )).
-test(la_suffisante_porte_la_note_et_aucune_autre_regle, [forall(exige(N, L, _))]) :-
-    suffisante(N, L, _, _, St, Rs), note_coord(Note),
-    format(user_error, "coord_requete : ~w ~w : statut ~w, raisons ~q~n", [N, L, St, Rs]),
-    assertion(memberchk(Note, Rs)),
-    assertion(\+ ( member(renforcee(R), Rs), R \== coordination_de_classe )).
+% R5 : une ligne compilee le reste et porte la note ; une ligne partielle le reste
+test(statut_et_note, [forall(exige(N, L, _))]) :-
+    avant(N, L, _, _, St0, _), suffisante(N, L, _, _, St, Rs),
+    format(user_error, "coord_requete : ~w ~w : statut ~w -> ~w, raisons ~q~n", [N, L, St0, St, Rs]),
+    (   St0 == compilee -> assertion(St == compilee), assertion(porte_la_note(Rs))
+    ;   assertion(St \== compilee) ),
+    assertion(\+ ( member(renforcee(R), Rs), R \== coordination_de_classe )),
+    assertion(\+ une_raison_r3(Rs)).
 test(la_suffisante_implique_l_ancienne_et_est_plus_forte, [forall(paire(N, L, _, _))]) :-
-    lire_avant([N]), once(avant_requete(N, L, S0, _, _, _)), suffisante(N, L, S, _, _, _),
-    incluse(L, S, S0, R1), assertion(R1 == oui),                 % § 3 : K d30
+    avant(N, L, S0, _, _, _), suffisante(N, L, S, _, _, _),
+    incluse(L, S, S0, R1), assertion(R1 == oui),                 % § 4 : K d30
     incluse_essai(L, S0, S, R2), assertion(R2 = non(_)).         % plus forte : contre-exemple avec le K d'essai
-test(les_deux_segments_presents_etablissent, [forall(paire(N, L, X, Y))]) :-
+test(les_deux_termes_presents_etablissent, [forall(paire(N, L, X, Y))]) :-
     suffisante(N, L, S, _, _, _), assertion(etablie(L, S, [X, Y])).
-test(un_seul_segment_n_etablit_pas, [forall(paire(N, L, X, Y))]) :-
+test(un_seul_terme_n_etablit_pas, [forall(paire(N, L, X, Y))]) :-
     suffisante(N, L, S, _, _, _),
     assertion(\+ etablie(L, S, [X])), assertion(\+ etablie(L, S, [Y])).
-test(l_aspect_reste_exige_avec_les_deux_segments) :-             % limite : segments + gabarit
-    suffisante('48C5111', en, S, _, _, _),
-    assertion(etablie(en, S, [workshop, studio, painter])),
-    assertion(\+ etablie(en, S, [workshop, painter])),
-    assertion(\+ etablie(en, S, [workshop, studio])).
-
-% R3 : la nécessaire reste l'union
-test(la_necessaire_est_satisfaite_par_un_seul_segment, [forall(paire(N, L, X, Y))]) :-
+test(trois_termes_les_trois_exiges) :-                           % limite : X, Y and Z
+    suffisante('23A3', fr, S, _, _, _),
+    assertion(etablie(fr, S, ['passé', 'présent', futur])),
+    assertion(\+ etablie(fr, S, ['passé', 'présent'])),
+    assertion(\+ etablie(fr, S, ['passé', futur])),
+    assertion(\+ etablie(fr, S, ['présent', futur])).
+test(la_necessaire_est_satisfaite_par_un_seul_terme, [forall(paire(N, L, X, Y))]) :-
     suffisante(N, L, _, Ne, _, _),
     assertion(etablie(L, Ne, [X])), assertion(etablie(L, Ne, [Y])).
-test(la_necessaire_n_est_pas_satisfaite_sans_segment, [forall(paire(N, L, _, _))]) :-
+test(la_necessaire_n_est_pas_satisfaite_sans_terme, [forall(paire(N, L, _, _))]) :-
     suffisante(N, L, _, Ne, _, _), assertion(\+ etablie(L, Ne, [pierre_de_touche])).
 test(la_necessaire_equivaut_a_l_ancienne, [forall(exige(N, L, _))]) :-
-    lire_avant([N]), once(avant_requete(N, L, _, Ne0, _, _)), suffisante(N, L, _, Ne, _, _),
+    avant(N, L, _, Ne0, _, _), suffisante(N, L, _, Ne, _, _),
     (   Ne0 = requete(_, _) -> assertion(Ne = requete(_, _)), assertion(equivalentes(L, Ne, Ne0))
     ;   assertion(Ne == aucune) ).
-
-% disjonction et segment unique : la requête ne change pas et ne porte pas la note
-test(disjonction_et_segment_unique_sans_note_ni_changement, [forall(inchange_cas(N, L))]) :-
-    lire_avant([N]), once(avant_requete(N, L, S0, Ne0, _, _)), suffisante(N, L, S, Ne, _, Rs),
-    assertion(S-Ne =@= S0-Ne0), nombre_de_notes(Rs, K), assertion(K == 0).
+test(sans_coordination_conjonctive_sans_note_ni_changement, [forall(inchange_cas(N, L, _))]) :-
+    avant(N, L, S0, Ne0, St0, _), suffisante(N, L, S, Ne, St, Rs),
+    assertion(S-Ne =@= S0-Ne0), assertion(St == St0), nombre_de_notes(Rs, K), assertion(K == 0).
 test(une_disjonction_reste_etablie_par_un_seul_terme) :-
     suffisante('31A5349', en, S, _, _, _), assertion(etablie(en, S, [moustache])).
 
 :- end_tests(coord_requete).
 
 % ================================================================================================================================
-% F-28 R4 : une ligne qui porte la note est au plus etablissable au codage, même famille justifiée
+% R6 : pour un genre, nécessaire et suffisante sont deux termes distincts
 % ================================================================================================================================
 
-avec_ligne(Ligne, But) :-
+genre_coord('11B22', en, genre(hand)).
+genre_coord('48C30', en, genre(allegory)).
+genre_coord('48C30', fr, genre('allégorie')).
+genre_coord('48C90111', en, genre(allegory)).
+
+:- begin_tests(coord_genre, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+test(la_necessaire_et_la_suffisante_sont_distinctes, [forall(genre_coord(N, L, _))]) :-
+    suffisante(N, L, S, Ne, _, _),
+    assertion(S \=@= Ne),
+    incluse_essai(L, Ne, S, R), assertion(R = non(_)).           % la nécessaire n'exige pas la coordination
+test(la_necessaire_garde_l_union, [forall(genre_coord(N, L, _))]) :-
+    avant(N, L, _, Ne0, _, _), suffisante(N, L, _, Ne, _, _), assertion(equivalentes(L, Ne, Ne0)).
+test(la_suffisante_implique_la_necessaire, [forall(genre_coord(N, L, _))]) :-
+    suffisante(N, L, S, Ne, _, _), incluse_essai(L, S, Ne, R), assertion(R == oui).
+test(un_terme_seul_ne_donne_pas_la_suffisante, [forall(genre_coord(N, L, A))]) :-
+    suffisante(N, L, S, _, _, _), incluse_essai(L, requete(ref, A), S, R), assertion(R = non(_)).
+test(un_genre_juxtapose_ne_change_pas) :-                        % limite : « panorama, cyclorama »
+    forall(member(L, [en, fr]),
+           ( avant('43A343', L, S0, Ne0, _, _), suffisante('43A343', L, S, Ne, _, _), assertion(S-Ne =@= S0-Ne0) )).
+
+:- end_tests(coord_genre).
+
+% ================================================================================================================================
+% R3 : abstention
+% ================================================================================================================================
+
+% abstention(Notation, Langue, Raison)
+abstention('42A3', en, portee_coordination_ambigue).           % mother and baby or young child
+abstention('11P162', fr, portee_coordination_ambigue).         % l'Église ou la Religion ... et l'incroyance (ou et et sous la même tête)
+abstention('11G186', en, coordination_sous_exception).         % other archangels than Michael, Gabriel and Raphael
+abstention('34B121', en, coordination_figee).                  % cat and mouse (WordNet)
+abstention('41C331', en, coordination_figee).                  % cup and saucer
+abstention('46B47', en, coordination_figee).                   % profit and loss
+abstention('11C16', en, coordination_figee).                   % alpha and omega
+
+% sans_abstention(Notation, Langue) : aucune des trois raisons
+sans_abstention('44G321', en).          % « X, Y or Z » : une seule sorte de coordinateur
+sans_abstention('43C39641', fr).
+sans_abstention('31A5349', en).
+sans_abstention('45B54', en).           % and/or : hors (a)
+sans_abstention('23M11', en).
+sans_abstention('11C2', en).            % or, or, and/or : aucune conjonction
+sans_abstention('43C743', en).          % child and art : ni marqueur, ni entrée lexicale
+sans_abstention('46B49', en).
+sans_abstention('25A15', en).
+sans_abstention('23R', en).
+sans_abstention('48C5111', en).         % juxtaposition
+
+:- begin_tests(coord_abstention, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+test(la_ligne_passe_partielle_avec_la_raison_nommee, [forall(abstention(N, L, Raison))]) :-
+    suffisante(N, L, _, _, St, Rs),
+    format(user_error, "coord_abstention : ~w ~w : ~w ~q~n", [N, L, St, Rs]),
+    assertion(St == partielle), assertion(raison_nommee(Raison, Rs)).
+test(les_autres_lignes_n_ont_aucune_raison_r3, [forall(sans_abstention(N, L))]) :-
+    suffisante(N, L, _, _, _, Rs), assertion(\+ une_raison_r3(Rs)).
+test(une_abstention_n_affaiblit_pas_la_suffisante, [forall(abstention(N, L, _))]) :-
+    avant(N, L, S0, _, _, _), suffisante(N, L, S, _, _, _),
+    (   S =@= S0 -> true
+    ;   assertion(S0 = requete(_, _)), incluse(L, S, S0, R), assertion(R == oui) ).
+
+:- end_tests(coord_abstention).
+
+% ================================================================================================================================
+% Lectures synthétiques (R1 à R4) : la lecture de 43C743 (la partie propre) est remplacée, le temps du test, par une phrase et son analyse UD
+% écrites ici. C'est la seule façon de couvrir chaque marqueur de la liste fermée, « & », les deux formes « and/or » et le français, que le
+% corpus n'offre pas. Hypothèse du montage : le compilateur lit la partie propre dans libelles_lus:partie/7.
+% ================================================================================================================================
+
+hote('43C743').
+
+% analyse(+Jetons, -Net, -Phrases) : Jetons = j(Forme, Lemme, UPOS, Tete, Relation) ; les décalages sont calculés, les virgules collées à
+% gauche, la barre de « and/or » collée des deux côtés (comme dans les libellés)
+analyse(Js, Net, [phrase(Ms)]) :- decaler(Js, debut, 1, 0, Ms, Net0), atom_string(Net, Net0).
+decaler([], _, _, _, [], "").
+decaler([j(F, Lm, U, H, D)|Js], Avant, I, Pos, [mot(I, F, Lm, U, [], H, D, B, E)|Ms], Net) :-
+    ( ( Avant == debut ; Avant == '/' ; F == ',' ; F == '/' ) -> Sep = "", B = Pos ; Sep = " ", B is Pos + 1 ),
+    atom_length(F, Len), E is B + Len, I1 is I + 1,
+    decaler(Js, F, I1, E, Ms, Reste),
+    format(string(Net), "~w~w~s", [Sep, F, Reste]).
+
+% coordination(+Langue, +Liens, +Termes, -Jetons) : « T1 lien2 T2 lien3 T3 ... » ; T1 est la tête, les autres lui sont conj ; lien : et, ou,
+% esperluette, et_ou, virgule. Forme UD : le coordinateur est cc du conjoint qu'il précède.
+coordination(L, Liens, [T|Ts], Base, Tete, Js) :-
+    I is Base + 1,
+    Js = [j(T, T, 'NOUN', Tete, root)|Reste],
+    suite(L, Liens, Ts, I, I, Reste).
+suite(_, [], [], _, _, []).
+suite(L, [Lien|Liens], [T|Ts], Racine, Dernier, Js) :-
+    lien(L, Lien, Mots), length(Mots, K), Conj is Dernier + K + 1,
+    findall(j(F, F, U, Conj, D), member(j0(F, U, D), Mots), Avant),
+    append(Avant, [j(T, T, 'NOUN', Racine, conj)|Reste], Js),
+    suite(L, Liens, Ts, Racine, Conj, Reste).
+lien(en, et, [j0(and, 'CCONJ', cc)]).
+lien(fr, et, [j0(et, 'CCONJ', cc)]).
+lien(en, ou, [j0(or, 'CCONJ', cc)]).
+lien(fr, ou, [j0(ou, 'CCONJ', cc)]).
+lien(_, esperluette, [j0('&', 'CCONJ', cc)]).
+lien(en, et_ou, [j0(and, 'CCONJ', cc), j0('/', 'PUNCT', punct), j0(or, 'CCONJ', cc)]).
+lien(fr, et_ou, [j0(et, 'CCONJ', cc), j0('/', 'PUNCT', punct), j0(ou, 'CCONJ', cc)]).
+lien(_, virgule, [j0(',', 'PUNCT', punct)]).
+
+simple(L, Liens, Termes, Js) :- once(coordination(L, Liens, Termes, 0, 0, Js)).
+
+% sous_marqueur(+Langue, +Marqueur, +Termes, -Jetons) : « <en-tête> <marqueur> X and Y » ; la coordination est sous le marqueur
+sous_marqueur(en, than, [X, Y], [j(other, other, 'ADJ', 2, amod), j(animals, animal, 'NOUN', 0, root), j(than, than, 'ADP', 4, case),
+                                 j(X, X, 'NOUN', 2, nmod), j(and, and, 'CCONJ', 6, cc), j(Y, Y, 'NOUN', 4, conj)]).
+sous_marqueur(en, except, [X, Y], [j(animals, animal, 'NOUN', 0, root), j(except, except, 'ADP', 3, case), j(X, X, 'NOUN', 1, nmod),
+                                   j(and, and, 'CCONJ', 5, cc), j(Y, Y, 'NOUN', 3, conj)]).
+sous_marqueur(en, but, [X, Y], [j(all, all, 'DET', 2, det), j(animals, animal, 'NOUN', 0, root), j(but, but, 'ADP', 4, case),
+                                j(X, X, 'NOUN', 2, nmod), j(and, and, 'CCONJ', 6, cc), j(Y, Y, 'NOUN', 4, conj)]).
+sous_marqueur(fr, que, [X, Y], [j(autres, autre, 'ADJ', 2, amod), j(animaux, animal, 'NOUN', 0, root), j(que, que, 'SCONJ', 4, mark),
+                                j(X, X, 'NOUN', 2, nmod), j(et, et, 'CCONJ', 6, cc), j(Y, Y, 'NOUN', 4, conj)]).
+sous_marqueur(fr, Marqueur, [X, Y], [j(animaux, animal, 'NOUN', 0, root), j(Marqueur, Marqueur, 'ADP', 3, case), j(X, X, 'NOUN', 1, nmod),
+                                     j(et, et, 'CCONJ', 5, cc), j(Y, Y, 'NOUN', 3, conj)]) :-
+    memberchk(Marqueur, [sauf, 'excepté', hormis]).
+
+marqueur(en, than). marqueur(en, except). marqueur(en, but).
+marqueur(fr, que). marqueur(fr, sauf). marqueur(fr, 'excepté'). marqueur(fr, hormis).
+
+% lecture_synthetique(+Langue, +Jetons, :But) : la partie propre de l'hôte est la phrase synthétique pendant But
+:- meta_predicate lecture_synthetique(+, +, 0).
+lecture_synthetique(L, Js, But) :-
+    hote(N), analyse(Js, Net, Ph),
     setup_call_cleanup(
-        ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
-          assertz(requetes_index:Ligne), codage:reindexer ),
-        But,
-        ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)), codage:reindexer )).
+        ( assertz(synth_injecte(N, L, Net, Ph), Ref),
+          wrap_predicate(libelles_lus:partie(N1, L1, R1, G1, Net1, Ms1, Ph1), coord_synthetique, Reel,
+                         (   nonvar(N1), nonvar(L1), user:synth_injecte(N1, L1, Net2, Ph2)
+                         ->  R1 = 1, G1 = propre, Net1 = Net2, Ms1 = [], Ph1 = Ph2
+                         ;   Reel )),
+          abolish_all_tables ),
+        once(But),
+        ( unwrap_predicate(libelles_lus:partie/7, coord_synthetique), erase(Ref), abolish_all_tables )).
 
-avec_familles(Fs, But) :-
-    findall(F, clause(codage:familles_justifiees(F), true), Avant),
-    setup_call_cleanup(
-        ( retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees(Fs)) ),
-        But,
-        ( retractall(codage:familles_justifiees(_)), forall(member(F, Avant), assertz(codage:familles_justifiees(F))) )).
+termes_de(Js, Termes) :- findall(T, member(j(T, T, 'NOUN', _, _), Js), Termes).
 
-% code_de(+Ligne, +Langue, +Mots, -Statut)
-code_de(Ligne, L, Mots, Statut) :-
-    Ligne = requete_compilee(N, _, _, _, _, _, _, Fa),
-    graphe(L, Mots, G), k_essai(K),
-    avec_familles([Fa], avec_ligne(Ligne, coder(L, G, exhaustif, [k(K), normaliser(non)], R))),
-    (   memberchk(code(N, S, _, _), R) -> Statut = S ; Statut = aucun_code ).
+% verifie_exiges(+Langue, +Jetons, +Termes) : un groupe exigé par terme, la suffisante exige chaque terme, aucune raison R3
+verifie_exiges(L, Js, Termes) :-
+    hote(N),
+    lecture_synthetique(L, Js, ( definition_de(N, L, def(_, E, _, _, _)), suffisante(N, L, S, Ne, St, Rs) )),
+    forall(member(T, Termes), assertion(memberchk(un_de([[mot(T)]]), E))),
+    assertion(\+ ( member(un_de(As), E), member([mot(T1)], As), member([mot(T2)], As), T1 \== T2, memberchk(T1, Termes), memberchk(T2, Termes) )),
+    assertion(S = requete(_, _)), assertion(Ne = requete(_, _)),
+    forall(member(T, Termes), assertion(implique(L, S, type(v(z), T)))),
+    forall(member(T, Termes), assertion(etablie(L, Ne, [T]))),
+    assertion(\+ une_raison_r3(Rs)),
+    assertion(memberchk(St, [compilee, partielle])),
+    ( St == compilee -> assertion(porte_la_note(Rs)) ; true ).
 
-ligne(N, L, St, Rs, requete_compilee(N, L, Ty, S, Ne, St, Rs, Fa)) :-
-    compilation_de(N, L, compilation(N, L, Ty, S, Ne, _, _, Fa)).
+% verifie_union(+Langue, +Jetons, +Termes) : un seul groupe, chaque terme suffit, pas de note, aucune raison R3
+verifie_union(L, Js, Termes) :-
+    hote(N),
+    lecture_synthetique(L, Js, ( definition_de(N, L, def(_, E, _, _, _)), suffisante(N, L, S, _, _, Rs) )),
+    assertion(E = [un_de(_)]),
+    forall(member(T, Termes), assertion(satisfait(E, [mot(T)]))),
+    forall(member(T, Termes), assertion(etablie(L, S, [T]))),
+    nombre_de_notes(Rs, K), assertion(K == 0),
+    assertion(\+ une_raison_r3(Rs)).
 
-:- begin_tests(coord_plafond, [condition(base_disponible), setup(charger_la_base)]).
+% verifie_abstention(+Langue, +Jetons, +Raison)
+verifie_abstention(L, Js, Raison) :-
+    hote(N),
+    lecture_synthetique(L, Js, suffisante(N, L, _, _, St, Rs)),
+    ( St == partielle, raison_nommee(Raison, Rs) -> true ; format(user_error, "synthetique ~w ~q : ~w ~q (attendu ~w)~n", [L, Js, St, Rs, Raison]) ),
+    assertion(St == partielle), assertion(raison_nommee(Raison, Rs)).
 
-test(compilee_avec_la_note_donne_etablissable_jamais_etabli, [forall(paire(N, L, X, Y))]) :-
-    suffisante(N, L, _, _, _, Rs), note_coord(Note), assertion(memberchk(Note, Rs)),
-    ligne(N, L, compilee, Rs, Ligne),                    % statut forcé à compilee : le plafond ne doit dépendre que de la note
-    code_de(Ligne, L, [X, Y], S), assertion(S == etablissable).
-test(la_meme_ligne_sans_la_note_donne_etabli, [forall(paire(N, L, X, Y))]) :-   % témoin : la famille est bien justifiée
-    suffisante(N, L, _, _, _, Rs), exclude([R]>>(R = renforcee(_)), Rs, Rs1),
-    ligne(N, L, compilee, Rs1, Ligne),
-    code_de(Ligne, L, [X, Y], S), assertion(S == etabli).
-test(la_ligne_telle_que_compilee_n_est_jamais_etablie, [forall(paire(N, L, X, Y))]) :-
-    suffisante(N, L, _, _, St, Rs), ligne(N, L, St, Rs, Ligne),
-    code_de(Ligne, L, [X, Y], S), assertion(S \== etabli).
-test(un_segment_seul_ne_donne_pas_un_code_etabli_ni_etablissable, [forall(paire(N, L, X, _))]) :-
-    suffisante(N, L, _, _, _, Rs), ligne(N, L, compilee, Rs, Ligne),
-    code_de(Ligne, L, [X], S), assertion(S \== etabli), assertion(S \== etablissable).
-test(un_libelle_a_un_segment_n_est_pas_plafonne) :-               % limite
-    suffisante('49E32', en, _, _, compilee, Rs), ligne('49E32', en, compilee, Rs, Ligne),
-    code_de(Ligne, en, ['inorganic chemistry'], S), assertion(S == etabli).
+% des noms simples dont aucune paire ne forme un lemme multimot « X Y » ou « X and Y » (témoin dans le groupe) : le compilateur réunit
+% déjà « bird, dog » en « bird dog », à travers la virgule
+vocabulaire(en, [horse, lion, eagle, bear, tree, violin, hat, ladder]).
+vocabulaire(fr, [chien, cheval, oiseau, arbre, lion, aigle, ours, violon]).
 
-:- end_tests(coord_plafond).
+paire_reunie(en, X, Y) :- member(Sep, [' ', ' and ']), atomic_list_concat([X, Sep, Y], W), wordnet:s(_, _, W, _, _, _), !.
+paire_reunie(fr, X, Y) :- member(Sep, [' ', ' et ']), atomic_list_concat([X, Sep, Y], W), ressources:wolf(_, W), !.
+
+% l'oracle du test pour (c) : lemme multimot « X and Y » / « X et Y » de la ressource chargée (WordNet, WOLF), casse ignorée
+:- dynamic multimot/2, multimots_lus/1.
+lemme_multimot(L, W) :- charger_multimots(L), multimot(L, W), !.
+charger_multimots(L) :-
+    (   multimots_lus(L) -> true
+    ;   findall(W, ( lemme_de_la_ressource(L, W0), downcase_atom(W0, W) ), Ws0), sort(Ws0, Ws),
+        forall(member(W, Ws), assertz(multimot(L, W))), assertz(multimots_lus(L)) ).
+lemme_de_la_ressource(en, W) :- wordnet:s(_, _, W, _, _, _), sub_atom(W, _, _, _, ' and ').
+lemme_de_la_ressource(fr, W) :- ressources:wolf(_, W), sub_atom(W, _, _, _, ' et ').
+entree_lexicale(L, X, Y) :- ( L == en -> C = ' and ' ; C = ' et ' ), atomic_list_concat([X, C, Y], W), lemme_multimot(L, W).
+
+test_cas_synthetique(en, et).
+test_cas_synthetique(fr, et).
+test_cas_synthetique(en, esperluette).
+test_cas_synthetique(fr, esperluette).
+
+:- begin_tests(coord_synthetique, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+test(temoin_le_vocabulaire_ne_forme_aucun_mot_compose) :-
+    findall(L-X-Y, ( vocabulaire(L, V), member(X, V), member(Y, V), X \== Y, paire_reunie(L, X, Y) ), Ps),
+    assertion(Ps == []).
+test(temoin_la_lecture_synthetique_est_bien_lue) :-              % sinon le reste du groupe ne prouverait rien
+    simple(en, [ou], [dog, horse], Js), hote(N),
+    lecture_synthetique(en, Js, definition_de(N, en, def(_, E, _, _, _))),
+    assertion(E == [un_de([[mot(dog)], [mot(horse)]])]),
+    definition_de(N, en, def(_, E2, _, _, _)), assertion(E2 \== E).           % retirée après
+
+test(et_et_esperluette_exigent_les_deux_termes, [forall(test_cas_synthetique(L, Lien))]) :-
+    vocabulaire(L, [X, Y|_]), simple(L, [Lien], [X, Y], Js), verifie_exiges(L, Js, [X, Y]).
+test(x_virgule_y_et_z_exige_les_trois, [forall(member(L, [en, fr]))]) :-
+    vocabulaire(L, [X, Y, Z|_]), simple(L, [virgule, et], [X, Y, Z], Js), verifie_exiges(L, Js, [X, Y, Z]).
+test(x_virgule_y_ou_z_reste_une_union, [forall(member(L, [en, fr]))]) :-
+    vocabulaire(L, [X, Y, Z|_]), simple(L, [virgule, ou], [X, Y, Z], Js), verifie_union(L, Js, [X, Y, Z]).
+test(et_ou_reste_une_union, [forall(member(L, [en, fr]))]) :-
+    vocabulaire(L, [X, Y|_]), simple(L, [et_ou], [X, Y], Js), verifie_union(L, Js, [X, Y]).
+test(la_virgule_seule_ne_change_rien, [forall(member(L, [en, fr]))]) :-
+    vocabulaire(L, [X, Y, Z|_]), simple(L, [virgule, virgule], [X, Y, Z], Js), verifie_union(L, Js, [X, Y, Z]).
+test(et_mele_a_ou_abstient, [forall(( member(L, [en, fr]), member(Liens, [[et, ou], [ou, et]]) ))]) :-
+    vocabulaire(L, [X, Y, Z|_]), simple(L, Liens, [X, Y, Z], Js), verifie_abstention(L, Js, portee_coordination_ambigue).
+test(sous_marqueur_abstient, [forall(marqueur(L, M))]) :-
+    vocabulaire(L, [X, Y|_]), once(sous_marqueur(L, M, [X, Y], Js)), verifie_abstention(L, Js, coordination_sous_exception).
+test(entree_lexicale_abstient, [forall(member(L-X-Y, [en-cat-mouse, fr-'échec'-mat]))]) :-
+    assertion(entree_lexicale(L, X, Y)),                          % témoin : la ressource a bien l'entrée
+    simple(L, [et], [X, Y], Js), verifie_abstention(L, Js, coordination_figee).
+
+% propriété générale : des coordinations tirées au hasard ; la classe attendue vient des règles
+tirer_cas(L, Genre, Liens, Termes) :-
+    random_member(L, [en, fr]),
+    random_member(Genre, [conjonction, conjonction, disjonction, juxtaposition, melange]),
+    ( Genre == melange -> K = 3 ; random_between(2, 4, K) ),
+    vocabulaire(L, V), random_permutation(V, P), length(Termes, K), append(Termes, _, P),
+    M is K - 1,
+    liens(Genre, M, Liens).
+liens(conjonction, M, Liens) :- random_member(C, [et, et, esperluette]), M1 is M - 1, liens_virgules(M1, Vs), append(Vs, [C], Liens).
+liens(disjonction, M, Liens) :- random_member(C, [ou, ou, et_ou]), M1 is M - 1, liens_virgules(M1, Vs), append(Vs, [C], Liens).
+liens(juxtaposition, M, Liens) :- liens_virgules(M, Liens).
+liens(melange, 2, Liens) :- random_member(Liens, [[et, ou], [ou, et]]).
+liens_virgules(M, Vs) :- length(Vs, M), maplist(=(virgule), Vs).
+
+lexicale(L, Termes) :- member(X, Termes), member(Y, Termes), X \== Y, entree_lexicale(L, X, Y), !.
+
+test(coordinations_tirees_au_hasard) :-
+    graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
+    format(user_error, "coord_synthetique : graine ~d, ~d cas (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n", [G, K]),
+    set_random(seed(G)),
+    findall(c(L, Genre, Liens, Termes), ( between(1, K, _), tirer_cas(L, Genre, Liens, Termes) ), Cas),
+    forall(( member(c(L, Genre, Liens, Termes), Cas), \+ lexicale(L, Termes) ),
+           ( simple(L, Liens, Termes, Js),
+             format(user_error, "  ~w ~w ~w ~w~n", [L, Genre, Liens, Termes]),
+             (   Genre == conjonction -> verifie_exiges(L, Js, Termes)
+             ;   Genre == melange -> verifie_abstention(L, Js, portee_coordination_ambigue)
+             ;   verifie_union(L, Js, Termes) ) )).
+
+:- end_tests(coord_synthetique).
 
 % ================================================================================================================================
 % Les échantillons à graine
@@ -413,11 +750,30 @@ test(un_libelle_a_un_segment_n_est_pas_plafonne) :-               % limite
 graine(G) :- ( getenv('OEDIPAMAAS_GRAINE_COORD', T), atom_number(T, G0), integer(G0) -> G = G0 ; G = 25122601 ).
 taille(N) :- ( getenv('OEDIPAMAAS_N_COORD', T), atom_number(T, N0), integer(N0), N0 > 0 -> N = N0 ; N = 150 ).
 
-jetons(N, L, Js) :-
-    once(libelles_lus:partie(N, L, 1, _, _, _, Ph)),
-    Ph = [phrase(Ms)|_],
-    findall(W, ( member(mot(_, F, _, _, _, _, _, _, _), Ms), downcase_atom(F, W) ), Js).
+% les mots (en minuscules) de la partie propre
+mots_propres(N, L, Ms) :- once(libelles_lus:partie(N, L, 1, _, _, _, Ph)), Ph = [phrase(Ms)|_].
+jetons(N, L, Js) :- mots_propres(N, L, Ms), findall(W, ( member(mot(_, F, _, _, _, _, _, _, _), Ms), downcase_atom(F, W) ), Js).
 coordinateur(W) :- memberchk(W, [and, et, or, ou, ',', ';', ':', '&']).
+
+a(Js, Liste) :- member(J, Js), memberchk(J, Liste), !.
+a_une_conjonction(N, L) :- jetons(N, L, Js), a(Js, [and, et, '&']).
+a_une_disjonction(Js) :- a(Js, [or, ou]).
+a_un_marqueur(N, L) :- jetons(N, L, Js), a(Js, [than, except, but, que, 'qu''', sauf, 'excepté', hormis]).
+% « and/or » : une disjonction, malgré son « and »
+et_ou_du_libelle(N, L) :-
+    once(libelles_lus:partie(N, L, 1, _, Net, _, _)), downcase_atom(Net, B),
+    ( sub_atom(B, _, _, _, 'and/or') ; sub_atom(B, _, _, _, 'et/ou') ), !.
+disjonction_ou_rien(N, L) :- ( et_ou_du_libelle(N, L), jetons(N, L, Js), \+ sans_et_ou(Js) -> true ; \+ a_une_conjonction(N, L) ).
+sans_et_ou(Js) :- member(C, [and, et, '&']), nth0(I, Js, C), J is I + 1, \+ nth0(J, Js, '/'), !.
+
+% la ressource a-t-elle un lemme multimot « … and/et … » présent dans la partie propre (formes ou lemmes) ?
+a_une_entree_lexicale(N, L) :-
+    mots_propres(N, L, Ms),
+    findall(F, ( member(mot(_, F0, _, _, _, _, _, _, _), Ms), downcase_atom(F0, F) ), Formes),
+    findall(Lm, ( member(mot(_, _, Lm0, _, _, _, _, _, _), Ms), downcase_atom(Lm0, Lm) ), Lemmes),
+    member(Suite, [Formes, Lemmes]),
+    append(_, Reste, Suite), append(Pref, _, Reste), length(Pref, K), K >= 3, K =< 7,
+    atomic_list_concat(Pref, ' ', W), lemme_multimot(L, W), !.
 
 forme_notation(sans_parenthese, N) :- \+ sub_atom(N, _, _, _, '('), \+ lettres_doublees(N).
 forme_notation(quelconque, _).
@@ -447,13 +803,155 @@ classes(Ps) :- echantillon(sans_parenthese-[classe, genre], Ps).
 preparer_classes(Ps) :- classes(Ps), pairs_keys(Ps, Ns), lire_avant(Ns).
 
 % ================================================================================================================================
-% § 3 : scènes, individus, récits, rubriques et notations à nom sur gabarit : inchangés
+% R1 et R5, exhaustif : tous les libellés de classe et de genre faits de noms seuls coordonnés par « and » / « et » (et virgules), sans « or »,
+% sans entrée lexicale composée, sans marqueur. La forme est lue dans l'analyse UD, pas dans le code testé.
+% ================================================================================================================================
+
+noms_coordonnes(Ms, K) :-
+    include([mot(_, _, _, U, _, _, _, _, _)]>>(U \== 'DET', U \== 'CCONJ', U \== 'PUNCT'), Ms, [mot(I, _, _, 'NOUN', _, 0, _, _, _)|Ts]),
+    Ts \== [],
+    forall(member(mot(_, _, _, U, _, H, D, _, _), Ts), ( U == 'NOUN', H == I, D == conj )),
+    once(( member(mot(_, F, _, 'CCONJ', _, _, cc, _, _), Ms), downcase_atom(F, Fd), memberchk(Fd, [and, et, '&']) )),
+    \+ ( member(mot(_, O, _, _, _, _, _, _, _), Ms), downcase_atom(O, Od), memberchk(Od, [or, ou, '/']) ),
+    length(Ts, K0), K is K0 + 1.
+
+% 41B111 en, « flint and steel » : l'exemple même de R3 c, mais ni WordNet ni WOLF de la base n'a cette entrée. La règle (« entrée de la
+% ressource chargée ») et l'exemple se contredisent : aucun attendu sur cette ligne (à décider).
+non_juge('41B111', en).
+
+lignes_de_forme(Ls) :-
+    findall(Forme, ( libelles_lus:partie(Forme, _, 1, _, _, [], [phrase(Ms)]), noms_coordonnes(Ms, _) ), Ns0),
+    sort(Ns0, Ns), lire_avant(Ns),
+    findall(N-L-K, ( member(N, Ns), member(L, [en, fr]),
+                     libelles_lus:partie(N, L, 1, _, _, [], [phrase(Ms)]), noms_coordonnes(Ms, K),
+                     definitions:type_libelle(N, T), memberchk(T, [classe, genre]),
+                     avant_definition(N, L, def(T, [un_de(As)|_], _, _, _)), length(As, K),
+                     avant_requete(N, L, _, _, _, _),
+                     \+ a_une_entree_lexicale(N, L), \+ a_un_marqueur(N, L), \+ non_juge(N, L) ), Ls0),
+    sort(Ls0, Ls).
+
+defaut_forme(N-L-_, D) :-
+    avant_definition(N, L, def(_, E0, _, _, _)),
+    definition_de(N, L, def(_, E, _, _, _)),
+    attendus(E0, A0), groupes_tries(A0, A), groupes_tries(E, O),
+    avant_requete(N, L, S0, _, St0, _),
+    suffisante(N, L, S, _, St, Rs),
+    (   O \== A -> D = definition(A, O)
+    ;   une_raison_r3(Rs) -> D = raison_r3(Rs)
+    ;   St0 == compilee, St \== compilee -> D = compilee_perdue(St, Rs)
+    ;   St0 \== compilee, St == compilee -> D = compilee_gagnee(St0)
+    ;   St0 == compilee, S \=@= S0, \+ porte_la_note(Rs) -> D = renforcee_sans_note(S0, S)
+    ;   S0 = requete(_, _), S \= requete(_, _) -> D = suffisante_disparue(S)
+    ;   S0 = requete(_, _), S \=@= S0, ( incluse(L, S, S0, R) -> true ; R = echec ), R \== oui
+    ->  D = n_implique_pas_l_ancienne(S0, S, R)
+    ).
+
+afficher_defauts(Titre, Ds) :-
+    length(Ds, K), format(user_error, "~w : ~d défaut(s)~n", [Titre, K]),
+    forall(limit(15, member(D, Ds)), format(user_error, "  ~q~n", [D])).
+
+:- begin_tests(coord_forme, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+test(chaque_terme_exige_statut_note_et_implication) :-
+    lignes_de_forme(Ls), length(Ls, K),
+    aggregate_all(count, ( member(N-L-_, Ls), avant_requete(N, L, _, _, compilee, _) ), Kc),
+    format(user_error, "coord_forme : ~d lignes, dont ~d compilee avant~n", [K, Kc]),
+    assertion(K >= 100), assertion(Kc >= 20),                        % non vacueux
+    findall(N-L-D, ( member(P, Ls), P = N-L-_, defaut_forme(P, D) ), Ds),
+    ( Ds == [] -> true ; afficher_defauts(forme, Ds) ),
+    assertion(Ds == []).
+
+:- end_tests(coord_forme).
+
+% ================================================================================================================================
+% R5 ; F-28 R4 : une ligne qui porte la note est au plus etablissable au codage, même famille justifiée
+% ================================================================================================================================
+
+avec_ligne(Ligne, But) :-
+    setup_call_cleanup(
+        ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
+          assertz(requetes_index:Ligne), codage:reindexer ),
+        But,
+        ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)), codage:reindexer )).
+
+avec_familles(Fs, But) :-
+    findall(F, clause(codage:familles_justifiees(F), true), Avant),
+    setup_call_cleanup(
+        ( retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees(Fs)) ),
+        But,
+        ( retractall(codage:familles_justifiees(_)), forall(member(F, Avant), assertz(codage:familles_justifiees(F))) )).
+
+% code_de(+Ligne, +Langue, +Mots, -Statut)
+code_de(Ligne, L, Mots, Statut) :-
+    Ligne = requete_compilee(N, _, _, _, _, _, _, Fa),
+    graphe(L, Mots, G), k_essai(K),
+    avec_familles([Fa], avec_ligne(Ligne, coder(L, G, exhaustif, [k(K), normaliser(non)], R))),
+    (   memberchk(code(N, S, _, _), R) -> Statut = S ; Statut = aucun_code ).
+
+ligne(N, L, St, Rs, requete_compilee(N, L, Ty, S, Ne, St, Rs, Fa)) :-
+    compilation_de(N, L, compilation(N, L, Ty, S, Ne, _, _, Fa)).
+
+:- begin_tests(coord_plafond, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+test(la_ligne_renforcee_donne_etablissable_jamais_etabli, [forall(paire(N, L, X, Y))]) :-
+    suffisante(N, L, _, _, St, Rs), assertion(St == compilee), assertion(porte_la_note(Rs)),
+    ligne(N, L, St, Rs, Ligne),
+    code_de(Ligne, L, [X, Y], S), assertion(S == etablissable).
+test(la_meme_ligne_sans_la_note_donne_etabli, [forall(paire(N, L, X, Y))]) :-   % témoin : la famille est bien justifiée
+    suffisante(N, L, _, _, _, Rs), exclude([R]>>(R = renforcee(_)), Rs, Rs1),
+    ligne(N, L, compilee, Rs1, Ligne),
+    code_de(Ligne, L, [X, Y], S), assertion(S == etabli).
+test(un_terme_seul_ne_donne_pas_un_code_etabli_ni_etablissable, [forall(paire(N, L, X, _))]) :-
+    suffisante(N, L, _, _, St, Rs), ligne(N, L, St, Rs, Ligne),
+    code_de(Ligne, L, [X], S), assertion(S \== etabli), assertion(S \== etablissable).
+test(un_libelle_a_un_segment_n_est_pas_plafonne) :-               % limite
+    suffisante('49E32', en, _, _, compilee, Rs), ligne('49E32', en, compilee, Rs, Ligne),
+    code_de(Ligne, en, ['inorganic chemistry'], S), assertion(S == etabli).
+
+:- end_tests(coord_plafond).
+
+% ================================================================================================================================
+% § 4 : le cas 11L61 fr, « 'De Civitate Dei', la Cité de Dieu de St Augustin »
+%
+% Deux termes juxtaposés (virgule, apposition : aucun cc) : R4, rien ne change. Mais DÉFAUT ANTÉRIEUR : le second terme compile en une
+% conjonction contradictoire, meme(X, Y) et distincts(Y, X), déjà dans l'index d'avant ; inclusion.pl rend alors indetermine, même de la
+% requête d'avant dans elle-même. Sous la v0.1 (apposition conjonctive), la règle propageait la contradiction à toute la suffisante ; sous la
+% v0.2 la ligne ne doit pas changer. Le test d'implication est gardé strict et reste ROUGE tant que le défaut de lecture existe (§ 4 : « signalé
+% comme défaut de lecture antérieur ») ; il ne s'exempte pas.
+% ================================================================================================================================
+
+contradictoire(requete(_, F)) :- contradictoire_(F).
+contradictoire_(ou(Fs)) :- !, member(F, Fs), contradictoire_(F), !.
+contradictoire_(F) :- conjoints(F, Cs), member(meme(X, Y), Cs), member(distincts(A, B), Cs), ( A-B == X-Y ; A-B == Y-X ), !.
+conjoints(et(Fs), Cs) :- !, maplist(conjoints, Fs, Css), append(Css, Cs).
+conjoints(ou(_), []) :- !.
+conjoints(A, [A]).
+
+:- begin_tests(coord_11l61, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+test(r4_la_ligne_11L61_fr_ne_change_pas) :-
+    avant_def('11L61', fr, D0), definition_de('11L61', fr, D), assertion(D =@= D0),
+    avant('11L61', fr, S0, Ne0, St0, _), suffisante('11L61', fr, S, Ne, St, Rs),
+    assertion(S-Ne =@= S0-Ne0), assertion(St == St0), nombre_de_notes(Rs, K), assertion(K == 0).
+test(temoin_la_contradiction_est_deja_dans_l_index_d_avant) :-
+    avant('11L61', fr, S0, _, _, _), assertion(contradictoire(S0)),
+    incluse(fr, S0, S0, R), assertion(R = indetermine(_)).
+test(defaut_anterieur_la_suffisante_de_11L61_fr_implique_l_ancienne) :-
+    avant('11L61', fr, S0, _, _, _), suffisante('11L61', fr, S, _, _, _),
+    incluse(fr, S, S0, R),
+    ( R == oui -> true ; format(user_error, "coord_11l61 : défaut de lecture antérieur, ~q~n", [R]) ),
+    assertion(R == oui).
+
+:- end_tests(coord_11l61).
+
+% ================================================================================================================================
+% § 1 : scènes, individus, récits, rubriques et notations à nom sur gabarit : inchangés
 % ================================================================================================================================
 
 inchangee_requete(N-L) :-
     (   once(avant_requete(N, L, S0, Ne0, _, _))
     ->  suffisante(N, L, S, Ne, _, Rs),
-        (   S-Ne =@= S0-Ne0, nombre_de_notes(Rs, 0) -> true
+        (   S-Ne =@= S0-Ne0, nombre_de_notes(Rs, 0), \+ une_raison_r3(Rs) -> true
         ;   format(user_error, "coord_inchanges : ~w ~w : avant ~q, après ~q, raisons ~q~n", [N, L, S0-Ne0, S-Ne, Rs]), fail )
     ;   true ).
 inchangee_definition(N-L) :-
@@ -464,7 +962,7 @@ inchangee_definition(N-L) :-
 
 preparer_autres(Cle, Ps) :- echantillon(Cle, Ps), pairs_keys(Ps, Ns), lire_avant(Ns).
 
-:- begin_tests(coord_inchanges, [condition(base_disponible), setup(charger_la_base)]).
+:- begin_tests(coord_inchanges, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
 test(definitions_des_scenes_individus_recits_rubriques) :-
     preparer_autres(quelconque-[scene, individu, recit, rubrique], Ps),
@@ -485,83 +983,72 @@ est_nom_sur_gabarit(N-_) :-
     sub_atom(N, B, 1, _, '('), !, sub_atom(N, 0, B, _, Racine), atom_concat(Racine, '(...)', G), iconclass:n(G).
 
 % ================================================================================================================================
-% § 3 : propriétés métamorphiques sur un échantillon de classes et de genres à coordination
+% Propriétés métamorphiques sur un échantillon de classes et de genres à coordination (R3, R4, R5, R6, § 4)
 % ================================================================================================================================
-
-% les libellés où une marque facultative ou un « and/or » rendrait la lecture du coordinateur discutable
-marque_discutable(N, L) :-
-    once(libelles_lus:partie(N, L, 1, _, Net, _, _)), downcase_atom(Net, B),
-    member(M, ['and/or', 'et/ou', 'sometimes', 'usually', 'possibly', 'often', 'generally', 'parfois', 'souvent', 'généralement', 'éventuellement', 'e.g', 'p.ex', 'par ex']),
-    sub_atom(B, _, _, _, M), !.
-
-a(Js, Liste) :- member(J, Js), memberchk(J, Liste), !.
-sans_coordinateur(Js) :- \+ a(Js, [and, et, or, ou, ',', ';', ':', '&']).
-disjonction_seule(Js) :- a(Js, [or, ou]), \+ a(Js, [and, et, ',', ';', ':', '&']).
-sans_disjonction(Js) :- \+ a(Js, [or, ou]), \+ a(Js, [':']).
 
 % defaut_definition(+N-L, -Defaut)
 defaut_definition(N-L, Defaut) :-
     once(avant_definition(N, L, def(T, E0, C0, K0, M0))),
     definition_de(N, L, def(T1, E, C, K, M)),
-    jetons(N, L, Js),
-    E0 = [un_de(Propres)|Reste],
+    E0 = [_|Reste],
     (   \+ def(T1, C, K, M) =@= def(T, C0, K0, M0) -> Defaut = autre_champ_change
     ;   \+ forall(member(un_de(O), E0), ( member(un_de(G), E), subset(G, O) )) -> Defaut = n_implique_pas(E0, E)
     ;   \+ forall(member(un_de(O), Reste), ( member(un_de(G), E), msort(G, S), msort(O, S) )) -> Defaut = autre_groupe_perdu(E0, E)
-    ;   disjonction_seule(Js), E \== E0 -> Defaut = disjonction_changee(E0, E)
-    ;   sans_coordinateur(Js), E \== E0 -> Defaut = segment_unique_change(E0, E)
-    ;   sans_disjonction(Js), \+ marque_discutable(N, L),
-        member(A, Propres), \+ ( member(un_de([B]), E), msort(B, S2), msort(A, S2) ) -> Defaut = segment_non_exige(A, E0, E)
+    ;   disjonction_ou_rien(N, L), E \== E0 -> Defaut = change_sans_conjonction(E0, E)         % R2, R4
     ).
 
 % defaut_requete(+N-L, -Defaut, -Forte) : Forte = 1 si la suffisante est strictement plus forte
 defaut_requete(N-L, Defaut, Forte) :-
-    once(avant_requete(N, L, S0, Ne0, _, _)),
-    suffisante(N, L, S, Ne, _, Rs),
-    Forte-Defaut = F-D, juger_suffisante(N-L, S0, S, Rs, F, D0), juger_necessaire(L, Ne0, Ne, D0, D).
+    once(avant_requete(N, L, S0, Ne0, St0, _)),
+    suffisante(N, L, S, Ne, St, Rs),
+    juger_suffisante(N-L, S0, S, Forte, D1),
+    premier_defaut([D1, statut(N-L, S0, S, St0, St, Rs), r3(N-L, Rs), necessaire(L, Ne0, Ne), inchangee(N-L, S0-Ne0, S-Ne, Rs)], Defaut).
 
-juger_suffisante(_, aucune, S, _, 0, D) :- !, ( S == aucune -> D = aucun ; D = suffisante_apparue(S) ).
-juger_suffisante(_, _, aucune, _, 0, aucun) :- !.          % aucune requête n'implique toute requête
-juger_suffisante(N-L, S0, S, Rs, 0, D) :- S =@= S0, !,
-    % un libellé sans coordinateur n'a qu'un segment : pas de note. Avec coordinateur, la spécification ne dit rien d'une requête inchangée
-    ( jetons(N, L, Js), sans_coordinateur(Js), nombre_de_notes(Rs, K), K > 0 -> D = note_sur_segment_unique ; D = aucun ).
-juger_suffisante(_-L, S0, S, Rs, Forte, D) :-
+premier_defaut([], aucun).
+premier_defaut([C|Cs], D) :-
+    ( controle(C, D0), D0 \== aucun -> D = D0 ; premier_defaut(Cs, D) ).
+
+controle(statut(_, S0, S, St0, St, Rs), D) :-
+    (   St0 \== compilee, St == compilee -> D = compilee_gagnee(St0)
+    ;   St0 == compilee, St \== compilee, \+ une_raison_r3(Rs) -> D = compilee_perdue_sans_raison_r3(St, Rs)
+    ;   St0 == compilee, St == compilee, S \=@= S0, \+ porte_la_note(Rs) -> D = renforcee_sans_note(S0, S)
+    ;   D = aucun ).
+controle(r3(N-L, Rs), D) :-
+    jetons(N, L, Js),
+    (   raison_nommee(portee_coordination_ambigue, Rs), \+ a_une_disjonction(Js) -> D = portee_ambigue_sans_disjonction
+    ;   raison_nommee(coordination_sous_exception, Rs), \+ a_un_marqueur(N, L) -> D = sous_exception_sans_marqueur
+    ;   raison_nommee(coordination_figee, Rs), \+ a_une_entree_lexicale(N, L) -> D = figee_sans_entree_lexicale
+    ;   D = aucun ).
+controle(necessaire(L, Ne0, Ne), D) :-                  % R6
+    (   Ne0 == aucune -> ( Ne == aucune -> D = aucun ; D = necessaire_apparue(Ne) )
+    ;   Ne == aucune -> D = necessaire_disparue(Ne0)
+    ;   equivalentes(L, Ne, Ne0) -> D = aucun
+    ;   D = necessaire_changee(Ne0, Ne) ).
+controle(inchangee(N-L, A, B, Rs), D) :-                % R2, R4 : sans coordination conjonctive, rien ne change
+    (   disjonction_ou_rien(N, L)
+    ->  ( B =@= A, nombre_de_notes(Rs, 0) -> D = aucun ; D = change_sans_conjonction(A, B, Rs) )
+    ;   D = aucun ).
+controle(D, D) :- \+ functor(D, statut, _), \+ functor(D, r3, _), \+ functor(D, necessaire, _), \+ functor(D, inchangee, _).
+
+juger_suffisante(_, aucune, S, 0, D) :- !, ( S == aucune -> D = aucun ; D = suffisante_apparue(S) ).
+juger_suffisante(_, _, aucune, 0, aucun) :- !.          % aucune requête n'implique toute requête
+juger_suffisante(_, S0, S, 0, aucun) :- S =@= S0, !.
+juger_suffisante(_-L, S0, S, Forte, D) :-
     (   incluse(L, S, S0, R), R == oui
-    ->  (   incluse(L, S0, S, R2), R2 == oui
-        ->  Forte = 0, D = aucun
-        ;   Forte = 1,
-            ( note_coord(Note), memberchk(Note, Rs) -> D = aucun ; D = plus_forte_sans_la_note(S0, S, Rs) )
-        )
+    ->  ( incluse(L, S0, S, R2), R2 == oui -> Forte = 0 ; Forte = 1 ), D = aucun
     ;   Forte = 0, ( incluse(L, S, S0, V) -> true ; V = echec ),
-        % toujours un défaut (§ 3 : indetermine = échec) ; le nom distingue une cause connue, antérieure à la règle
+        % toujours un défaut ; le nom distingue une cause antérieure à la règle (§ 4)
         ( contradictoire(S) -> D = indetermine_suffisante_contradictoire(S0, S, V) ; D = n_implique_pas_l_ancienne(S0, S, V) )
     ).
 
-% un meme(X, Y) et un distincts(X, Y) dans la même conjonction : la requête ne peut jamais être établie, et inclusion.pl rend indetermine
-contradictoire(requete(_, F)) :- conjoints(F, Cs), member(meme(X, Y), Cs), member(distincts(A, B), Cs), ( A-B == X-Y ; A-B == Y-X ), !.
-conjoints(et(Fs), Cs) :- !, maplist(conjoints, Fs, Css), append(Css, Cs).
-conjoints(ou(_), []) :- !.
-conjoints(A, [A]).
+:- begin_tests(coord_metamorphique, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-juger_necessaire(_, _, _, D0, D0) :- D0 \== aucun, !.
-juger_necessaire(_, aucune, Ne, _, D) :- !, ( Ne == aucune -> D = aucun ; D = necessaire_apparue(Ne) ).
-juger_necessaire(_, Ne0, aucune, _, necessaire_disparue(Ne0)) :- !.
-juger_necessaire(L, Ne0, Ne, _, D) :- ( equivalentes(L, Ne, Ne0) -> D = aucun ; D = necessaire_changee(Ne0, Ne) ).
-
-afficher_defauts(Titre, Ds) :-
-    length(Ds, K), format(user_error, "~w : ~d défaut(s)~n", [Titre, K]),
-    forall(limit(15, member(D, Ds)), format(user_error, "  ~q~n", [D])).
-
-:- use_module(library(solution_sequences)).
-
-:- begin_tests(coord_metamorphique, [condition(base_disponible), setup(charger_la_base)]).
-
-test(definitions_implication_disjonction_et_segments) :-
+test(definitions_implication_et_inchangees_sans_conjonction) :-
     preparer_classes(Ps), assertion(Ps \== []),
     findall(P-D, ( member(P, Ps), P = N-L, once(avant_definition(N, L, _)), defaut_definition(P, D) ), Ds),
     ( Ds == [] -> true ; afficher_defauts(definitions, Ds) ),
     assertion(Ds == []).
-test(suffisante_implique_l_ancienne_note_et_necessaire) :-
+test(suffisante_statut_raisons_et_necessaire) :-
     preparer_classes(Ps),
     findall(P-D-F, ( member(P, Ps), P = N-L, once(avant_requete(N, L, _, _, _, _)), defaut_requete(P, D, F) ), Rs),
     findall(P-D, ( member(P-D-_, Rs), D \== aucun ), Ds),
@@ -574,6 +1061,46 @@ test(suffisante_implique_l_ancienne_note_et_necessaire) :-
 :- end_tests(coord_metamorphique).
 
 % ================================================================================================================================
+% R7 : le typage K est identique. Trois calculs en parallèle (sous-processus, aide_coord_classes.pl) : avant (code d'avant, définitions de
+% l'index d'avant), après (code courant, définitions recalculées), et un contrôle de sensibilité (code d'avant, groupes coupés).
+% ================================================================================================================================
+
+calcul_typage(Code, Mode, Sortie, Pid) :-
+    getenv('OEDIPAMAAS_BASE', Base), dossier_avant(Avant),
+    tmp_file(coord_typage, Sortie),
+    aide([Code, Base, Avant, Sortie, Mode], Pid).
+
+typage(Resultats) :-
+    (   typage_memo(Resultats) -> true
+    ;   racine(R), code_avant(CodeAvant),
+        calcul_typage(CodeAvant, index, F1, P1),
+        calcul_typage(R, vif, F2, P2),
+        calcul_typage(CodeAvant, coupe, F3, P3),
+        maplist([P, St]>>process_wait(P, St), [P1, P2, P3], Sts),
+        ( Sts == [exit(0), exit(0), exit(0)] -> true ; throw(error(calcul_du_typage_en_echec(Sts), _)) ),
+        maplist(lire_resultat, [F1, F2, F3], Resultats),
+        maplist(delete_file, [F1, F2, F3]),
+        assertz(typage_memo(Resultats))
+    ).
+
+:- begin_tests(coord_typage, [condition(base_disponible)]).
+
+% le résumé (nombre de définitions à plusieurs têtes) décrit l'ENTRÉE, que la règle peut changer : seul le résultat du typage est comparé
+test(le_typage_est_exactement_celui_d_avant) :-
+    typage([resultat(R1, U1, E1), resultat(R2, U2, E2), _]),
+    format(user_error, "coord_typage : avant ~w, après ~w (en-têtes, en-têtes à plusieurs têtes, unités)~n", [R1, R2]),
+    R1 = resume(NP1, _, NU1), R2 = resume(NP2, _, NU2),
+    assertion(NP1-NU1 == NP2-NU2), assertion(resultat(U1, E1) =@= resultat(U2, E2)).
+test(temoin_le_calcul_n_est_pas_vide_et_l_union_compte) :-       % limite : des en-têtes à plusieurs têtes
+    typage([resultat(resume(NP, NPl, NU), _, _)|_]),
+    assertion(NP > 0), assertion(NPl > 0), assertion(NU > 0).
+test(la_comparaison_voit_une_union_perdue) :-                    % négatif : des groupes coupés changent le résultat
+    typage([resultat(_, U1, E1), _, resultat(_, U3, E3)]),
+    assertion(resultat(U1, E1) \=@= resultat(U3, E3)).
+
+:- end_tests(coord_typage).
+
+% ================================================================================================================================
 % Déterminisme
 % ================================================================================================================================
 
@@ -581,7 +1108,7 @@ deterministe(N-L) :-
     findall(D, definitions:definition(N, L, D), Ds), Ds = [D1|_], forall(member(D2, Ds), D2 =@= D1),
     compilation_de(N, L, C1), abolish_all_tables, compilation_de(N, L, C2), C1 =@= C2.
 
-:- begin_tests(coord_determinisme, [condition(base_disponible), setup(charger_la_base)]).
+:- begin_tests(coord_determinisme, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
 test(cas_explicites, [forall(conj(N, L, _, _))]) :- assertion(deterministe(N-L)).
 test(echantillon) :-
