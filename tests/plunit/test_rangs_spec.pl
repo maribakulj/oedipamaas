@@ -3,7 +3,11 @@
     indépendamment de l'implémentation :
       - SPEC.md d'orchestration « propositions en deux rangs » (dite « SPEC » : A1 à A3, B1 à B5, C1, C2, D1) et ses deux
         révisions (« R1 » : deux passes et fusion E1 à E4, la règle 5 ne retire que les règles 1 et 2, C1 modifiée ;
-        « R2 » : dans un document fusionné, le rang est celui de la passe) ;
+        « R2 » : dans un document fusionné, le rang est celui de la passe ; « R3 » : F1 à F4, réserves de la revue Opus ;
+        « R4 » : F1 précisé (toute preuve de la passe 1, acceptée ou non, est de rang 1), F3 remplacé (deux comptes de
+        nécessaires interrompues) ; « F5 » : le second compte est obligatoire dans un document fusionné) ;
+      - les quatre contrôles de la réserve R5 de la revue (REVUE_RANGS.md) : sortie filtrée par `usages`, un seul K par
+        passe, passe déjà fusionnée, identifiant répété ;
       - docs/USAGES_SORTIE.md de origin/main 2e4d5751, §§ 2 à 4 (dite « US » : règles 1 à 4, protocoles 1.0 à 1.6).
     La référence des règles 1 à 4 (B3 : « inchangées, octet pour octet ») est la version précédente, FIGÉE :
     references/sortie_noyau_1_6.pl.ref, copie exacte de oedipamaas/socle/sortie_noyau.pl de origin/main au commit 2e4d5751,
@@ -41,7 +45,11 @@
       rangs_validateur   C1 (R1, R2), C2 ;
       rangs_fusion       E1 à E3 (R1), R2 : l'outil, sur des sorties JSONL jouettes, un processus par cas ;
       rangs_fusion_generative  E3, R2 sur des paires de passes tirées au hasard ;
-      rangs_generatif    A1, A2, B1, B4, C1, E3 sur des cas tirés au hasard ; B3.  */
+      rangs_generatif    A1, A2, B1, B4, C1, E3 sur des cas tirés au hasard ; B3 ;
+      rangs_f1, rangs_f2 F1 (R3, R4) et F2 : rangs publiés, deux K distincts, même k_mode, aucune preuve de rang 2 en passe 1 ;
+      rangs_f3, rangs_f5 F3 remplacé (R4) et F5 : deux comptes de nécessaires interrompues, champ obligatoire ;
+      rangs_r5           les quatre contrôles de la réserve R5 ;
+      rangs_reserves_generative  F1, F2, F3, F5 sur des cas tirés au hasard (mêmes graine et variables que ci-dessus).  */
 
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -635,7 +643,10 @@ manifeste_de(P, Versions0,
     put_dict(langues, Versions0, _{texte: ["fr"], requete: ["fr"]}, Versions).
 
 avec_versions_rangs(R, D0, D) :- get_dict(versions, D0, V0), put_dict(rangs, V0, R, V), put_dict(versions, D0, V, D).
-fusionne(D0, D) :- avec_versions_rangs(_{passe_1: "k-passe-1", passe_2: "k-passe-2"}, D0, D).
+% F5 : versions.rangs.necessaires_interrompues_rang_2 est obligatoire dans un document fusionné
+fusionne(D0, D) :- fusionne_avec(0, D0, D).
+fusionne_avec(N2, D0, D) :-
+    avec_versions_rangs(_{passe_1: "k-passe-1", passe_2: "k-passe-2", necessaires_interrompues_rang_2: N2}, D0, D).
 
 % un code de rang 2 sans aucune preuve acceptée : non vérifiée, rejetée, ou aucune preuve
 sans_acceptee_de_rang_2(non_verifiee, C) :- code_17("1A", sans_acceptee, 2, C).
@@ -711,13 +722,16 @@ test(fusion_rang_2_avec_une_acceptee_de_rang_1) :-
     code_17("1A", sous_connaissance, 2, C0), avec_preuves(["accepte"-2, "accepte"-1], C0, C), doc17([C], D),
     fusionne(D, F), refuse(F, 'codes/1/').
 
-% E3 : versions.rangs = {passe_1: empreinte de K, passe_2: empreinte de K | null}
+% E3, F5 : versions.rangs = {passe_1: empreinte de K, passe_2: empreinte de K | null, necessaires_interrompues_rang_2}
 test(versions_rangs_conforme, [forall(member(P2, ["k-b", null]))]) :-
-    code_17("1A", exploratoire, 1, C), doc17([C], D), avec_versions_rangs(_{passe_1: "k-a", passe_2: P2}, D, F), accepte(F).
+    code_17("1A", exploratoire, 1, C), doc17([C], D),
+    avec_versions_rangs(_{passe_1: "k-a", passe_2: P2, necessaires_interrompues_rang_2: 0}, D, F), accepte(F).
 
 test(versions_rangs_mal_forme,
-     [forall(member(R, [ _{passe_1: null, passe_2: "b"}, _{passe_1: "a"}, _{passe_2: "b"}, _{passe_1: 1, passe_2: null},
-                         _{passe_1: "a", passe_2: 2}, _{passe_1: "a", passe_2: "b", passe_3: "c"}, "a", null, [] ]))]) :-
+     [forall(member(R0, [ _{passe_1: null, passe_2: "b"}, _{passe_1: "a"}, _{passe_2: "b"}, _{passe_1: 1, passe_2: null},
+                          _{passe_1: "a", passe_2: 2}, _{passe_1: "a", passe_2: "b", passe_3: "c"}, "a", null, [] ]))]) :-
+    % chaque forme fautive porte par ailleurs le champ de F5 : un seul défaut par cas
+    ( is_dict(R0) -> put_dict(necessaires_interrompues_rang_2, R0, 0, R) ; R = R0 ),
     code_17("1A", exploratoire, 1, C), doc17([C], D), avec_versions_rangs(R, D, F), refuse(F, 'versions').
 
 test(rang_2_avec_une_acceptee_de_rang_1, [forall(member(VRs, [["accepte"-2, "accepte"-1], ["accepte"-1]]))]) :-
@@ -775,8 +789,9 @@ test(manifeste_1_7) :-
 % ------------------------------------------------------------------------------------------------------------------
 % La fusion (R1 : E1 à E3 ; R2). Des sorties JSONL jouettes, écrites à la main d'après la spécification.
 
-% deux passes : même moteur, mêmes base et réglages ; K différent (version, k_rangs)
-versions_de_passe(1, V) :- versions_16(V0), V = V0.put(_{k: "k-04/passe-1 sha256:11", k_rangs: "absents"}).
+% deux passes : même moteur, mêmes base et réglages ; K différent (version)
+% F1 (R3) : les deux passes ont k_rangs "publies" (le K de la passe 1 définit rang_relation/2, sans relation de rang 2 visible)
+versions_de_passe(1, V) :- versions_16(V0), V = V0.put(_{k: "k-04/passe-1 sha256:11", k_rangs: "publies"}).
 versions_de_passe(2, V) :- versions_16(V0), V = V0.put(_{k: "k-04/passe-2 sha256:22", k_rangs: "publies"}).
 
 doc_de_passe(P, Id, Codes, D) :- versions_de_passe(P, V), document_de("1.7", V, Codes, D0), put_dict(document, D0, Id, D).
@@ -1108,6 +1123,380 @@ verifier_fusion(G, I, F, att(Rangs, _, _, _, _)) :-
     ( Obs == Rangs -> true ; echec_du_cas(G, I, fusion(attendu(Rangs), observe(Obs))) ),
     forall(( member(C, F.codes), C.usage.rang == 2, \+ code_avec_acceptee(C) ),
            ( C.usage.classe == "hors_usage" -> true ; echec_du_cas(G, I, rang_2_sans_preuve_pas_hors_usage(C.notation)) )).
+
+% ------------------------------------------------------------------------------------------------------------------
+% Révisions 3 et 4, F5 et réserve R5. Chaque refus est apparié à un témoin accepté qui n'en diffère que par le défaut visé.
+
+% la forme réelle de versions.k : deux K d'une même configuration ne diffèrent que par l'empreinte
+version_k(E, S) :-
+    format(string(S), "k_essai ; noyau 0.4 ; specification 0.3 ; mode(attestees_seules) ; perimetre(p) ; usage(normal) ; empreinte(~w)", [E]).
+avec_k(E, D0, D) :- version_k(E, S), changer_version(k, S, D0, D).
+
+% passes d'un seul document, et de deux
+passe1(D) :- base_1("d1", D).
+passe2(D) :- base_2("d1", D).
+deux_passes1([A, B]) :- base_1("d1", A), base_1("d2", B).
+deux_passes2([A, B]) :- base_2("d1", A), base_2("d2", B).
+
+acceptee(Ds1, Ds2) :- maplist(doc_conforme, Ds1), ( Ds2 == aucune -> true ; maplist(doc_conforme, Ds2) ), fusion_ok(Ds1, Ds2, _, _).
+
+% une passe 1 dont le code 1A porte les preuves VRs (Verdict-Rang), rang du code 1
+passe1_avec_preuves(Id, Sorte, VRs, D) :-
+    code_17("1A", Sorte, 1, C0), avec_preuves(VRs, C0, C), doc_de_passe(1, Id, [C], D0), completer(D0, D).
+% une passe 1 interrompue avec des preuves d'avant interruption de rangs Rs (INTEGRATION_NOYAU : diagnostic par code)
+passe1_avant_interruption(Id, Rs, D) :-
+    base_1(Id, D0), interrompu(D0, D1),
+    code_17("9Z", sous_connaissance, 1, C), get_dict(satisfaction, C, S), get_dict(preuves, S, [P0|_]),
+    maplist({P0}/[R, P]>>put_dict(rang, P0, R, P), Rs, Ps),
+    put_dict(diagnostic, D1, _{sans_suffisante: null, preuves_avant_interruption:
+        [ _{notation: "9Z", mention: "calcul incomplet : d'autres solutions, peut-être sans hypothèse, n'ont pas été cherchées",
+            preuves: Ps} ]}, D).
+
+:- begin_tests(rangs_f1).
+
+test(rangs_publies_dans_les_deux_passes_accepte) :- passe1(A), passe2(B), acceptee([A], [B]), acceptee([A], aucune).
+
+test(rangs_non_publies_arret, [forall(member(Passe-AvecSeconde, [1-oui, 2-oui, 1-non]))]) :-
+    passe1(A0), passe2(B0),
+    ( Passe == 1 -> changer_version(k_rangs, "absents", A0, A), B = B0 ; A = A0, changer_version(k_rangs, "absents", B0, B) ),
+    ( AvecSeconde == oui -> Ds2 = [B] ; Ds2 = aucune ),
+    refus_nomme([A], Ds2).
+
+% limite : un seul document sur deux, le second, ne publie pas les rangs
+test(rangs_non_publies_au_deuxieme_document_arret, [forall(member(Passe, [1, 2]))]) :-
+    deux_passes1([A1, A2]), deux_passes2([B1, B2]),
+    (   Passe == 1 -> changer_version(k_rangs, "absents", A2, A2x), refus_nomme([A1, A2x], [B1, B2]), refus_nomme([A1, A2x], aucune)
+    ;   changer_version(k_rangs, "absents", B2, B2x), refus_nomme([A1, A2], [B1, B2x]) ).
+
+test(deux_k_d_empreintes_differentes_accepte) :-
+    passe1(A0), passe2(B0), avec_k("aa", A0, A), avec_k("bb", B0, B), acceptee([A], [B]).
+
+test(meme_k_dans_les_deux_passes_arret) :-
+    passe1(A0), passe2(B0), avec_k("aa", A0, A), avec_k("aa", B0, B), refus_nomme([A], [B]).
+
+% limite : le même K, la passe 2 n'apportant aucun code : arrêt quand même
+test(meme_k_sans_code_nouveau_arret) :-
+    passe1(A0), avec_k("aa", A0, A), doc_de_passe(2, "d1", [], B0), avec_k("aa", B0, B), refus_nomme([A], [B]).
+
+% A1-A2 en passe 1 : positif (tout de rang 1), négatif et limites (une seule preuve de rang 2, acceptée ou non : F1, R4)
+test(preuves_toutes_de_rang_1_acceptees_ou_non_accepte) :-
+    passe1_avec_preuves("d1", sous_connaissance, ["accepte"-1, "rejete"-1, "non_verifie"-1], A), passe2(B),
+    acceptee([A], [B]), acceptee([A], aucune).
+
+test(une_preuve_de_rang_2_en_passe_1_arret,
+     [forall(member(Sorte-VRs, [ sous_connaissance-["accepte"-1, "accepte"-2],
+                                 sous_connaissance-["accepte"-1, "rejete"-2],
+                                 sous_connaissance-["accepte"-1, "non_verifie"-2],
+                                 sous_connaissance-["accepte"-1, "accepte"-1, "non_verifie"-2],
+                                 sans_acceptee-["non_verifie"-2],
+                                 sans_acceptee-["rejete"-1, "rejete"-2] ]))]) :-
+    passe1_avec_preuves("d1", Sorte, VRs, A), passe2(B), refus_nomme([A], [B]), refus_nomme([A], aucune).
+
+test(preuve_de_rang_2_au_deuxieme_document_arret) :-
+    passe1(A1), passe1_avec_preuves("d2", sous_connaissance, ["accepte"-1, "rejete"-2], A2), deux_passes2(B),
+    refus_nomme([A1, A2], B).
+
+test(preuves_avant_interruption_de_rang_1_accepte) :-
+    passe1_avant_interruption("d1", [1, 1], A), passe2(B),
+    maplist(doc_conforme, [A, B]), fusion_ok([A], [B], [F], Rap),
+    notations_de(F, Ns), assertion(Ns == ["1A", "2B"]), ids_sans_rang_2(Rap, Ids), assertion(Ids == ["d1"]),
+    acceptee([A], aucune).
+
+test(preuve_de_rang_2_avant_interruption_arret, [forall(member(Rs, [[2], [1, 2], [2, 1]]))]) :-
+    passe1_avant_interruption("d1", Rs, A), passe2(B), refus_nomme([A], [B]), refus_nomme([A], aucune).
+
+% F1 vise la passe 1 : en passe 2, les preuves de rang 2 sont attendues, y compris d'un code déjà dans la passe 1 (ignoré)
+test(preuve_de_rang_2_en_passe_2_admise) :-
+    passe1(A), c2("1A", sous_connaissance, C0), avec_preuves(["accepte"-2, "rejete"-2], C0, C),
+    doc_de_passe(2, "d1", [C], B0), completer(B0, B), maplist(doc_conforme, [A, B]),
+    fusion_ok([A], [B], [F], _), rangs_de_doc(F, Rs), assertion(Rs == ["1A"-1, "2B"-1]).
+
+:- end_tests(rangs_f1).
+
+:- begin_tests(rangs_f2).
+
+test(meme_mode_accepte, [forall(member(Mode-Usage, ["attestees_seules"-"normal", "complet"-"normal", "complet"-"tests"]))]) :-
+    passe1(A0), passe2(B0),
+    maplist({Mode, Usage}/[D0, D]>>( changer_version(k_mode/mode, Mode, D0, D1), changer_version(k_mode/usage, Usage, D1, D) ), [A0, B0], [A, B]),
+    acceptee([A], [B]).
+
+test(mode_de_k_different_arret,
+     [forall(member(Champ-V1-V2, [ mode-"attestees_seules"-"complet", mode-"complet"-"attestees_seules",
+                                   usage-"normal"-"tests" ]))]) :-
+    passe1(A0), passe2(B0),
+    changer_version(k_mode/Champ, V1, A0, A), changer_version(k_mode/Champ, V2, B0, B), refus_nomme([A], [B]).
+
+% limite : « versions.k_mode doit être égal » : même mode, options différentes (seul le K historique en a)
+test(options_de_k_mode_differentes_arret) :-
+    passe1(A0), passe2(B0), changer_version(k_mode/mode, "historique", A0, A), changer_version(k_mode/mode, "historique", B0, B1),
+    acceptee([A], [B1]),
+    changer_version(k_mode/options, ["une_option"], B1, B), refus_nomme([A], [B]).
+
+test(sans_passe_2_un_seul_mode_quelconque) :-
+    passe1(A0), changer_version(k_mode/mode, "complet", A0, A), acceptee([A], aucune).
+
+:- end_tests(rangs_f2).
+
+% F3 (R4) : deux comptes. Des codes dont la nécessaire est interrompue ou non, et le compte de la passe 1 (qui peut compter des
+% codes non écrits : Plus).
+code_de_compte(P, N-Int, C) :-
+    ( P == 1 -> c1(N, appui_direct, C0) ; c2(N, sous_connaissance, C0) ),
+    ( Int == oui -> necessaire_interrompue(C0, C) ; C = C0 ).
+passe_de_comptes(P, Id, Specs, Plus, D) :-
+    maplist(code_de_compte(P), Specs, Cs), aggregate_all(count, member(_-oui, Specs), N0), N is N0 + Plus,
+    doc_de_passe(P, Id, Cs, D0), completer(D0, D1),
+    (   N =:= 0 -> D = D1
+    ;   put_dict(_{complet_diagnostic: false, interruption_diagnostique: _{cause: "delai", necessaires_interrompues: N}}, D1, D) ).
+
+% l'attendu : le compte de la passe 1 inchangé, le second = codes ajoutés interrompus, complet_diagnostic selon la somme
+verifier_comptes(F, N1, N2) :-
+    assertion(F.versions.rangs.necessaires_interrompues_rang_2 == N2),
+    (   N1 + N2 =:= 0
+    ->  assertion(F.complet_diagnostic == true), assertion(F.interruption_diagnostique == null)
+    ;   assertion(F.complet_diagnostic == false),
+        (   is_dict(F.interruption_diagnostique)
+        ->  assertion(F.interruption_diagnostique.necessaires_interrompues == N1),
+            assertion(F.interruption_diagnostique.cause == "delai")
+        ;   assertion(is_dict(F.interruption_diagnostique)) ) ),
+    doc_conforme(F).
+
+:- begin_tests(rangs_f3).
+
+test(deux_comptes_separes) :-
+    passe_de_comptes(1, "d1", ["1A"-oui, "2B"-non], 0, A),
+    % 1A, déjà en passe 1, est ignoré : son interruption en passe 2 n'entre dans aucun compte
+    passe_de_comptes(2, "d1", ["1A"-oui, "3C"-oui, "4D"-oui, "5E"-non], 0, B),
+    maplist(doc_conforme, [A, B]), fusion_ok([A], [B], [F], _), verifier_comptes(F, 1, 2).
+
+test(aucune_interruption_compte_a_zero) :-
+    passe_de_comptes(1, "d1", ["1A"-non], 0, A), passe_de_comptes(2, "d1", ["3C"-non], 0, B),
+    fusion_ok([A], [B], [F], _), verifier_comptes(F, 0, 0).
+
+% limite : seule la passe 2 en apporte
+test(seule_la_passe_2_apporte) :-
+    passe_de_comptes(1, "d1", ["1A"-non], 0, A), passe_de_comptes(2, "d1", ["3C"-oui], 0, B),
+    fusion_ok([A], [B], [F], _), verifier_comptes(F, 0, 1).
+
+% limite : le code ajouté est un sans_suffisante de la passe 1, déjà compté par elle : plus d'arrêt, le compte 1 reste tel quel
+test(sans_suffisante_de_la_passe_1_ajoute_au_rang_2) :-
+    passe_de_comptes(1, "d1", ["1A"-non], 1, A0),
+    put_dict(diagnostic, A0, _{sans_suffisante: ["3C"], preuves_avant_interruption: []}, A),
+    passe_de_comptes(2, "d1", ["3C"-oui], 0, B),
+    maplist(doc_conforme, [A, B]), fusion_ok([A], [B], [F], _), verifier_comptes(F, 1, 1).
+
+test(sans_passe_2_compte_a_zero) :-
+    passe_de_comptes(1, "d1", ["1A"-oui], 2, A), fusion_ok([A], aucune, [F], _), verifier_comptes(F, 3, 0).
+
+test(document_sans_rang_2_compte_a_zero, [forall(member(Passe, [1, 2]))]) :-
+    passe_de_comptes(1, "d1", ["1A"-oui], 0, A0), passe_de_comptes(2, "d1", ["3C"-oui], 0, B0),
+    ( Passe == 1 -> interrompu(A0, A), B = B0 ; A = A0, interrompu(B0, B) ),
+    maplist(doc_conforme, [A, B]), fusion_ok([A], [B], [F], _), verifier_comptes(F, 1, 0).
+
+:- end_tests(rangs_f3).
+
+% un document fusionné écrit à la main : codes de rang 1 et 2 (Specs1, Specs2), compte de la passe 1 N1, second compte N2
+% (absent : sans le champ)
+doc_fusionne_a_la_main(Specs1, Specs2, N1, N2, F) :-
+    maplist(code_de_compte(1), Specs1, C1), maplist(code_de_compte(2), Specs2, C2), append(C1, C2, Cs),
+    doc17(Cs, D0), completer(D0, D1),
+    ( N2 == absent -> Somme = N1 ; integer(N2) -> Somme is N1 + N2 ; Somme = N1 ),
+    (   Somme =:= 0 -> D2 = D1
+    ;   put_dict(_{complet_diagnostic: false, interruption_diagnostique: _{cause: "delai", necessaires_interrompues: N1}}, D1, D2) ),
+    Base = _{passe_1: "k-a", passe_2: "k-b"},
+    ( N2 == absent -> R = Base ; put_dict(necessaires_interrompues_rang_2, Base, N2, R) ),
+    avec_versions_rangs(R, D2, F).
+
+:- begin_tests(rangs_f5).
+
+test(champ_present_accepte, [forall(member(N1-S1-S2-N2, [ 0-["1A"-non]-["3C"-non]-0, 1-["1A"-oui]-["3C"-oui]-1,
+                                                          0-["1A"-non]-["3C"-oui]-1, 2-["1A"-non]-["3C"-non]-0 ]))]) :-
+    doc_fusionne_a_la_main(S1, S2, N1, N2, F), accepte(F).
+
+% F5 : absent, le document est refusé, pas de valeur par défaut, même quand zéro serait la bonne valeur
+test(champ_absent_refuse, [forall(member(N1-S1-S2, [ 0-["1A"-non]-["3C"-non], 0-[]-[], 1-["1A"-oui]-[] ]))]) :-
+    doc_fusionne_a_la_main(S1, S2, N1, absent, F), refuse(F, 'versions').
+
+test(champ_absent_refuse_sans_passe_2) :-
+    code_17("1A", exploratoire, 1, C), doc17([C], D), avec_versions_rangs(_{passe_1: "k-a", passe_2: null}, D, F),
+    refuse(F, 'versions').
+
+% limite : « entier >= 0 »
+test(champ_hors_domaine_refuse, [forall(member(N, [-1, null, "0", 1.0, true, []]))]) :-
+    doc_fusionne_a_la_main(["1A"-non], [], 0, N, F), refuse(F, 'versions').
+
+% F3 (R4), validateur : les deux comptes sont rapprochés des codes écrits
+test(comptes_incoherents_refuses, [forall(member(N1-S1-S2-N2, [ 0-[]-["3C"-oui]-0,          % le second compte manque un code
+                                                                1-[]-["3C"-oui]-0,          % compté au mauvais endroit
+                                                                0-[]-["3C"-non]-1,          % second compte sans code
+                                                                0-["1A"-oui]-["3C"-oui]-1,  % somme trop petite
+                                                                0-[]-["3C"-oui]-2 ]))]) :-  % trop grand
+    doc_fusionne_a_la_main(S1, S2, N1, N2, F), erreurs(F, Es), assertion(Es \== []).
+
+:- end_tests(rangs_f5).
+
+% filtre de sortie `usages` (USAGES_SORTIE, § 4) : les codes des classes non retenues sont omis et comptés
+classe_de(C, Cl) :- get_dict(usage, C, U), get_dict(classe, U, Cl).
+classe_retenue(Retenus, C) :- classe_de(C, Cl), memberchk(Cl, Retenus).
+filtre(Retenus, D0, D) :-
+    get_dict(codes, D0, Cs0), include(classe_retenue(Retenus), Cs0, Cs),
+    findall(K-N, ( member(S, ["certifie", "appui_lexical_direct", "exploratoire", "hors_usage"]), \+ memberchk(S, Retenus),
+                   aggregate_all(count, ( member(Co, Cs0), classe_de(Co, S) ), N), atom_string(K, S) ), Paires),
+    dict_pairs(Omis, _, Paires),
+    put_dict(_{codes: Cs, usages_filtres: _{retenus: Retenus, omis: Omis}}, D0, D).
+
+doc_fusionne_d_une_passe(D, F) :- fusion_ok([D], aucune, [F], _).
+
+:- begin_tests(rangs_r5).
+
+% 1. sortie filtrée : avec une passe 2, un code omis de la passe 1 passerait pour absent
+test(temoin_sans_filtre) :- deux_passes1(A), deux_passes2(B), acceptee(A, B).
+
+test(passe_1_filtree_arret) :-
+    passe1(A0), filtre(["appui_lexical_direct"], A0, A), c2("2B", sous_connaissance, C), doc_de_passe(2, "d1", [C], B0),
+    completer(B0, B), refus_nomme([A], [B]).
+
+test(sortie_filtree_arret, [forall(member(Quelle-Retenus, [ passe_2-["exploratoire"], les_deux-["exploratoire", "hors_usage"],
+                                  % limite : un filtre qui n'omet rien est quand même un filtre
+                                  passe_1-["appui_lexical_direct", "exploratoire", "hors_usage"],
+                                  passe_2-["appui_lexical_direct", "exploratoire", "hors_usage"] ]))]) :-
+    passe1(A0), passe2(B0),
+    ( Quelle == passe_2 -> A = A0 ; filtre(Retenus, A0, A) ), ( Quelle == passe_1 -> B = B0 ; filtre(Retenus, B0, B) ),
+    refus_nomme([A], [B]).
+
+test(filtre_au_deuxieme_document_arret, [forall(member(Passe, [1, 2]))]) :-
+    deux_passes1([A1, A2]), deux_passes2([B1, B2]), Tout = ["appui_lexical_direct", "exploratoire", "hors_usage"],
+    ( Passe == 1 -> filtre(Tout, A2, A2x), refus_nomme([A1, A2x], [B1, B2]) ; filtre(Tout, B2, B2x), refus_nomme([A1, A2], [B1, B2x]) ).
+
+% 2. un seul K par passe
+test(un_k_par_passe_accepte) :-
+    deux_passes1(A0), deux_passes2(B0), maplist(avec_k("aa"), A0, A), maplist(avec_k("bb"), B0, B), acceptee(A, B), acceptee(A, aucune).
+
+test(deux_k_dans_une_passe_arret, [forall(member(E1-E2-F1-F2, [ "aa"-"a2"-"bb"-"bb", "aa"-"aa"-"bb"-"b2", "a2"-"aa"-"bb"-"bb",
+                                                                 % limite : le second K de la passe 2 est celui de la passe 1
+                                                                 "aa"-"aa"-"bb"-"aa" ]))]) :-
+    deux_passes1([A1, A2]), deux_passes2([B1, B2]),
+    avec_k(E1, A1, X1), avec_k(E2, A2, X2), avec_k(F1, B1, Y1), avec_k(F2, B2, Y2), refus_nomme([X1, X2], [Y1, Y2]).
+
+test(deux_k_dans_la_passe_1_seule_arret) :-
+    deux_passes1([A1, A2]), avec_k("aa", A1, X1), avec_k("a2", A2, X2), refus_nomme([X1, X2], aucune).
+
+% 3. une passe déjà fusionnée n'est pas une passe
+test(passe_deja_fusionnee_arret) :-
+    passe1(A), doc_fusionne_d_une_passe(A, F), refus_nomme([F], aucune).
+
+test(deux_passes_deja_fusionnees_arret) :-
+    passe1(A), passe2(B), doc_fusionne_d_une_passe(A, FA),
+    put_dict(rangs, B.versions, FA.versions.rangs, VB), put_dict(versions, B, VB, FB),
+    refus_nomme([FA], [FB]).
+
+test(passe_2_seule_deja_fusionnee_arret) :-
+    passe1(A), passe2(B0), fusionne(B0, B), refus_nomme([A], [B]).
+
+test(deuxieme_document_deja_fusionne_arret) :-
+    deux_passes1([A1, A2]), doc_fusionne_d_une_passe(A2, F2), refus_nomme([A1, F2], aucune).
+
+% 4. un identifiant de document répété
+test(identifiants_distincts_accepte) :- deux_passes1(A), deux_passes2(B), acceptee(A, B), acceptee(A, aucune).
+
+test(identifiant_repete_dans_les_deux_passes_arret) :-
+    passe1(A), passe2(B), refus_nomme([A, A], [B, B]).
+
+test(identifiant_repete_sans_passe_2_arret) :- passe1(A), refus_nomme([A, A], aucune).
+
+test(identifiant_repete_non_consecutif_arret) :-
+    deux_passes1([A1, A2]), deux_passes2([B1, B2]), refus_nomme([A1, A2, A1], [B1, B2, B1]), refus_nomme([A1, A2, A1], aucune).
+
+test(identifiant_repete_dans_la_passe_2_arret) :-
+    passe1(A), passe2(B), refus_nomme([A], [B, B]).
+
+% limite : deux lignes en erreur sans identifiant ne répètent pas un identifiant
+test(deux_lignes_sans_identifiant_admises) :-
+    passe1(A), en_erreur(A, E0), put_dict(document, E0, null, E), doc_conforme(E),
+    fusion_ok([E, E], aucune, Fs, _), length(Fs, N), assertion(N == 2).
+
+:- end_tests(rangs_r5).
+
+% ------------------------------------------------------------------------------------------------------------------
+:- begin_tests(rangs_reserves_generative).
+
+% F1, F2 : la fusion accepte si et seulement si aucune des conditions n'est violée ; un processus par cas
+test(f1_f2_acceptation) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N0), N is max(60, N0 // 16),
+    forall(between(1, N, I), un_cas_de_reserve(G, I)).
+
+un_cas_de_reserve(G, I) :-
+    tire(0.9, "publies", "absents", KR1), tire(0.9, "publies", "absents", KR2),
+    un_de(["aa", "aa", "aa", "bb"], E2), tire(0.85, "attestees_seules", "complet", M2),
+    un_de([oui, oui, oui, non], Seconde),
+    un_de([aucune, aucune, aucune, aucune, preuve, avant_interruption], Rg2),
+    random_between(1, 2, Ou),
+    defaut_de_passe_1(Rg2, "d1", Ou, 1, A1), defaut_de_passe_1(Rg2, "d2", Ou, 2, A2),
+    passe2(B1), base_2("d2", B2),
+    maplist({KR1}/[D0, D]>>( avec_k("bb", D0, D1), changer_version(k_rangs, KR1, D1, D) ), [A1, A2], As),
+    maplist({E2, M2, KR2}/[D0, D]>>( avec_k(E2, D0, D1), changer_version(k_mode/mode, M2, D1, D2), changer_version(k_rangs, KR2, D2, D) ),
+            [B1, B2], Bs),
+    ( Seconde == oui -> Ds2 = Bs ; Ds2 = aucune ),
+    (   KR1 == "publies", Rg2 == aucune,
+        ( Seconde == non -> true ; KR2 == "publies", E2 \== "bb", M2 == "attestees_seules" )
+    ->  Att = 0 ; Att = 1 ),
+    maplist(doc_conforme, As), maplist(doc_conforme, Bs),
+    fusion(As, Ds2, Res), ( Res = ok(_, _, _) -> Obs = 0 ; Res = refus(Obs, _, _) ),
+    ( Att == Obs -> true ; echec_du_cas(G, I, reserve(KR1, KR2, E2, M2, Seconde, Rg2, Ou, attendu(Att), Res)) ).
+
+tire(P, A, B, X) :- ( maybe(P) -> X = A ; X = B ).
+% le document Ou de la passe 1 porte le défaut
+defaut_de_passe_1(preuve, Id, Ou, Ou, D) :- !,
+    un_de(["accepte", "rejete", "non_verifie"], V), passe1_avec_preuves(Id, sous_connaissance, ["accepte"-1, V-2], D).
+defaut_de_passe_1(avant_interruption, Id, Ou, Ou, D) :- !, un_de([[2], [1, 2], [2, 1, 1]], Rs), passe1_avant_interruption(Id, Rs, D).
+defaut_de_passe_1(_, Id, _, _, D) :- base_1(Id, D).
+
+% F3 : sur des passes tirées au hasard, les deux comptes
+test(f3_deux_comptes) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N0), N is max(60, N0 // 5),
+    numlist(1, N, Is), maplist(paire_de_comptes, Is, As, Bs, Attendus),
+    maplist(doc_conforme, As), maplist(doc_conforme, Bs),
+    fusion_ok(As, Bs, Fs, _),
+    maplist(verifier_paire_de_comptes(G), Is, Fs, Attendus).
+
+paire_de_comptes(I, A, B, att(N1, N2)) :-
+    format(string(Id), "doc~w", [I]),
+    sous_ensemble_melange(Ns1), sous_ensemble_melange(Ns2),
+    maplist([N, N-X]>>un_de([oui, non], X), Ns1, S1), maplist([N, N-X]>>un_de([oui, non], X), Ns2, S2),
+    un_de([0, 0, 1, 2], Plus),
+    passe_de_comptes(1, Id, S1, Plus, A), passe_de_comptes(2, Id, S2, 0, B),
+    aggregate_all(count, member(_-oui, S1), C1), N1 is C1 + Plus,
+    aggregate_all(count, ( member(N-oui, S2), \+ memberchk(N, Ns1) ), N2).
+
+verifier_paire_de_comptes(G, I, F, att(N1, N2)) :-
+    ( F.versions.rangs.necessaires_interrompues_rang_2 == N2 -> true ; echec_du_cas(G, I, second_compte(N2, F.versions.rangs)) ),
+    (   N1 + N2 =:= 0
+    ->  ( F.complet_diagnostic == true, F.interruption_diagnostique == null -> true ; echec_du_cas(G, I, complet_attendu) )
+    ;   F.complet_diagnostic == false, F.interruption_diagnostique.necessaires_interrompues == N1 -> true
+    ;   echec_du_cas(G, I, compte_de_la_passe_1(N1, F.interruption_diagnostique)) ).
+
+% F3 : le validateur accepte un document fusionné si et seulement si le second compte vaut le nombre des codes de rang 2
+% interrompus et le compte de la passe 1 couvre ceux de rang 1
+test(f3_validateur) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N0), N is max(200, N0 // 2),
+    forall(between(1, N, I), un_cas_de_comptes(G, I, present)).
+
+% F5 : sans le champ, refusé, quels que soient les codes et le compte de la passe 1
+test(f5_validateur_champ_absent) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N0), N is max(50, N0 // 10),
+    forall(between(1, N, I), un_cas_de_comptes(G, I, absent)).
+
+un_cas_de_comptes(G, I, Champ) :-
+    random_between(0, 2, L1), random_between(0, 2, L2),
+    length(Ns1, L1), append(Ns1, _, ["1A", "2B"]), length(Ns2, L2), append(Ns2, _, ["3C", "4D"]),
+    maplist([Nn, Nn-X]>>un_de([oui, non], X), Ns1, S1), maplist([Nn, Nn-X]>>un_de([oui, non], X), Ns2, S2),
+    aggregate_all(count, member(_-oui, S1), C1), aggregate_all(count, member(_-oui, S2), C2),
+    random_between(0, 3, N1), ( Champ == absent -> N2 = absent ; un_de([0, 1, 2, 3, C2, C2, C2], N2) ),
+    doc_fusionne_a_la_main(S1, S2, N1, N2, F),
+    ( N2 == C2, N1 >= C1 -> Att = accepte ; Att = refuse ),
+    valider_sortie(F, Es), ( Es == [] -> Obs = accepte ; Obs = refuse ),
+    ( Att == Obs -> true ; echec_du_cas(G, I, comptes(S1, S2, N1, N2, attendu(Att), Es)) ).
+
+:- end_tests(rangs_reserves_generative).
 
 % ------------------------------------------------------------------------------------------------------------------
 graine(G) :- ( getenv('OEDIPAMAAS_GRAINE_RANGS', A), atom_number(A, G) -> true ; G = 20261225 ).

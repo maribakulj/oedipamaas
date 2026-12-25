@@ -5,7 +5,7 @@
     Huit versions. La 1.7 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.7 (les propositions en
     deux rangs ; docs/USAGES_SORTIE.md, §§ 3 et 4) ajoute par preuve `rang` (1 ou 2), par code `usage.rang` (1 ou 2), et
     `versions.k_rangs` (« publies » ou « absents » ; null pour la baseline) et, facultatif, `versions.rangs` {passe_1, passe_2,
-    necessaires_interrompues_rang_2 (facultatif, 0 s'il manque)} (écrit par
+    necessaires_interrompues_rang_2 (obligatoire, entier >= 0)} (écrit par
     outils/sortie/fusion_rangs.pl seulement) ; elle contrôle : un code de rang 2 est `exploratoire` ou `hors_usage` ; sans preuve
     acceptée, il est `hors_usage` (un code que seule la passe 2 rend : fusion) ; avec des preuves acceptées, elles sont toutes de
     rang 2 ; un code de rang 1 a une preuve acceptée de rang 1 ou aucune preuve acceptée. Les règles de la 1.6 valent aussi pour elle. La 1.6 (étape 0 de la V1,
@@ -442,16 +442,19 @@ c_k_rangs(D, Ch, X, E) :-
     ;   t_vocabulaire_chaines(["publies", "absents"], Ch, X, E)
     ).
 
-% 1.7 : versions.rangs (la fusion des deux passes) : {passe_1, passe_2} : la version de K de chaque passe ; passe_2 null sans passe 2
+% 1.7 : versions.rangs (la fusion des deux passes) : {passe_1, passe_2, necessaires_interrompues_rang_2} : la version de K de chaque
+% passe (passe_2 null sans passe 2), et le second compte des nécessaires interrompues (obligatoire : F5)
 c_rangs_fusionnes(Ch, X, E) :-
-    (   objet(Ch, X, [passe_1, passe_2], [necessaires_interrompues_rang_2], E)
+    (   objet(Ch, X, [passe_1, passe_2, necessaires_interrompues_rang_2], [], E)
     ;   enfant(Ch, X, passe_1, t_chaine, E)
     ;   enfant(Ch, X, passe_2, t_chaine_ou_nul, E)
     ;   enfant(Ch, X, necessaires_interrompues_rang_2, entier_positif_ou_nul, E)
     ).
-% le second compte d'un document fusionné ; absent : 0 (la clause de coherence_document le rapproche des codes écrits)
+% le second compte des nécessaires interrompues : 0 pour un document non fusionné (il n'en a qu'un). Dans un document fusionné, celui
+% qu'il écrit ; absent ou mal typé, pas de valeur : le prédicat échoue (c_rangs_fusionnes refuse le document).
 necessaires_du_rang_2(D, N) :-
-    (   noeud(D, versions, V), noeud(V, rangs, R), noeud(R, necessaires_interrompues_rang_2, N0), integer(N0) -> N = N0
+    (   noeud(D, versions, V), noeud(V, rangs, R)
+    ->  noeud(R, necessaires_interrompues_rang_2, N), integer(N), N >= 0
     ;   N = 0
     ).
 

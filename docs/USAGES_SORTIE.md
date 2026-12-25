@@ -245,7 +245,8 @@ le rapport le liste (`documents_sans_rang_2`, avec la passe et le motif). Une n�
 obligatoires : `usage.rang` (1 ou 2) sur chaque code, `rang` (1 ou 2) sur chaque preuve, `versions.k_rangs` (`"publies"` ou
 `"absents"` ; `null` avec la référence historique, et sur une ligne en erreur). Facultatif, écrit par la seule fusion des deux
 passes (§ 3 bis) : `versions.rangs` = `{passe_1, passe_2, necessaires_interrompues_rang_2}` (`passe_2` : chaîne ou `null` ;
-le dernier, un entier positif ou nul, facultatif : absent, il vaut 0). Dans la liste `codes` d'un document, les
+le dernier, un entier positif ou nul, obligatoire dès que `versions.rangs` est présent : absent ou mal typé, le document est
+refusé, sans valeur par défaut). Dans la liste `codes` d'un document, les
 codes de rang 1 précèdent ceux de rang 2 ; à l'intérieur d'un rang, l'ordre est celui d'avant. Le validateur contrôle en
 1.7 : rang 2 ⇒ classe `exploratoire` ou `hors_usage` ; rang 2 sans preuve acceptée ⇒ `hors_usage` ; rang 2 avec des
 preuves acceptées ⇒ toutes de rang 2 ; rang 1 ⇒ au moins une preuve acceptée de rang 1, ou aucune preuve acceptée.
