@@ -44,6 +44,8 @@
 :- use_module(libelles_iconclass, []).
 :- use_module(sujets, []).
 :- use_module(noms_propres, [role_titre_de_saint/1]).
+:- use_module(notation, []).
+:- use_module(noms_relationnels).     % R-P : la forme des noms relationnels et leurs formes (partagées avec le lexique)
 
 % Le type est recalculé sur la lecture en cache (libelles_iconclass:type_de_libelle/4) : changer la typologie ne
 % demande pas de relire les libellés
@@ -94,9 +96,6 @@ mots_de_parenthese(L, C, Us) :-
     split_string(C, " ,;:/", " ,;:/.()'", Ps), exclude(==(""), Ps, Ps1),
     findall(mot(W), ( member(P0, Ps1), atom_string(P, P0), \+ mot_ferme(P), alphabetique(P), \+ metalangage(P),
                       downcase_atom(P, Pm), lemme_simple(L, Pm, W) ), Us0), list_to_set(Us0, Us).
-% R5 (§ 6.3) : les lemmes nominaux de la morphologie ; absente (non chargée ou non indexée) elle lève l'exception du § 6.1 (sujets:morphologie_exigee/0),
-% jamais un échec silencieux ; une autre erreur se propage
-lemmes_nom(Mot, Ls) :- sujets:morphologie_exigee, morphologie:lemmes(Mot, n, Ls).
 lemme_simple(en, P, W) :- ( lemmes_nom(P, [W|_]) -> true ; W = P ), !.
 lemme_simple(_, P, P).
 
@@ -358,15 +357,6 @@ noms_de(S, K) :-
     joindre(Fs, Nom0), raisonnement:normaliser_nom(Nom0, K0),           % « Pierre d'Alcantara »
     atom_codes(K0, Cs0), exclude([C]>>memberchk(C, `;:,.`), Cs0, Cs), atom_codes(K1, Cs), normalize_space(atom(K), K1),
     K \== ''.
-titre(F) :- downcase_atom(F, W), memberchk(W, ['st.', st, saint, sainte, ste, 'ste.', 's.']).
-
-mot_ferme(F) :- downcase_atom(F, W0), elision_retiree(W0, W), ( sujets:ferme(en, W) ; sujets:ferme(fr, W) ; atom_length(W, 1) ), !.
-% « d' », « l' », « qu' » : le mot élidé (de, le, que) ; « d » seul a une lettre
-elision_retiree(W0, W) :- ( ( sub_atom(W0, B, 1, 0, '\'') ; sub_atom(W0, B, 1, 0, '’') ), B > 0 -> sub_atom(W0, 0, B, _, W1), elide(W1, W) ; W = W0 ).
-elide(d, de) :- !. elide(l, le) :- !. elide(qu, que) :- !. elide(s, se) :- !. elide(n, ne) :- !. elide(j, je) :- !.
-elide(m, me) :- !. elide(t, te) :- !. elide(c, ce) :- !. elide(W, W).
-alphabetique(F) :- atom_codes(F, Cs), Cs = [C|_], code_type(C, alpha), \+ code_type(C, digit(_)).
-
 % Le lemme d'une tête, ou d'un composé dont elle est la tête : en anglais, un composé que WordNet connaît (« still
 % life », « book of hours ») ; en français, un composé qui est un mot clé français d'Iconclass (« nature morte », « lit
 % de mort », « maison d'arrêt ») : Iconclass lui-même fournit le lexique des composés
@@ -436,7 +426,9 @@ conditions(individu, N, L, _, Ph, Ms, Cs) :-
     autre_langue(N, L, Ka),
     append(Ks, Ka, Ks2), sort(Ks2, Ks3),
     sans_possesseur(N, Kn, Ks3, Ks4),                                  % R-P
-    (   Ks4 \== [] -> Cs = [nom(r, Ks4)|Cp]
+    formes_de_la_personne(N, L, Kn, Fs),                               % R-P3 : les formes relationnelles de la langue L
+    append(Ks4, Fs, Ks5), sort(Ks5, Ks6),
+    (   Ks6 \== [] -> Cs = [nom(r, Ks6)|Cp]
     ;   sub_atom(N, _, _, _, '(...)') -> Cs = [nom(r, a_remplir)|Cp]
     ).
 
@@ -501,7 +493,6 @@ partage_un_mot(K, Bs) :-
     member(X, As), atom_length(X, Lg), Lg >= 4, memberchk(X, Bs), !.
 % deux clés de mots clés (R-K) qui ont un mot commun : aucune des deux n'est le nom d'une notation, pas de possesseur
 mot_partage(A, B) :- atomic_list_concat(Bs, ' ', A), partage_un_mot(B, Bs).
-sans_elision(A0, A) :- ( sub_atom(A0, B, 1, _, '\''), B =< 2 -> sub_atom(A0, _, _, 0, A1), B1 is B + 1, sub_atom(A0, B1, _, 0, A), A1 = A1 ; A = A0 ).
 
 % --- D2 : une clé n'est un nom de la personne que si elle l'identifie ----------------------------------------------
 %
@@ -560,9 +551,6 @@ mot_commun_avec_kn([], _) :- !.
 mot_commun_avec_kn([Kn], K) :-
     mots_de_kn(Kn, Bs0), sans_mots_du_possesseur(Kn, Bs0, Bs),
     partage_un_mot(K, Bs).
-% les mots d'un nom de notation : séparés sur les espaces, la virgule, le point et les parenthèses
-mots_de_kn(Kn, Ws) :-
-    split_string(Kn, " ,.()", "", Ps0), exclude(==(""), Ps0, Ps), maplist([S, A]>>atom_string(A, S), Ps, Ws).
 protege_seul(Kn, K, K-P) :- ( protege(Kn, K) -> P = oui ; P = non ).
 % D-c : le complément de même rang de l'autre langue, quand il est protégé, protège celui-ci (c'est sa traduction)
 protege_par(Kn, K, K2, K-P) :- ( ( protege(Kn, K) ; protege(Kn, K2) ) -> P = oui ; P = non ).
@@ -585,14 +573,6 @@ forme_du_nom([Kn], K) :-
 % D-d (R-K) : comme avant R-P, sur le nom entier, possesseur compris (docs/CAMPAGNE_B_RP.md, § 6)
 forme_du_nom_entier([Kn], K) :- mots_de_kn(Kn, Bs), forme_du_premier_mot(Bs, K).
 forme_du_premier_mot([B|_], K) :- premier_mot(K, A), meme_forme(A, B).
-% deux mots dont l'un est une forme de l'autre au sens de D-a
-meme_forme(A, B) :-
-    atom_codes(A, As), atom_codes(B, Bs), prefixe_commun(As, Bs, P),
-    length(As, LA), length(Bs, LB), Min is min(LA, LB),
-    P >= 4, P >= Min - 2.
-premier_mot(K, W) :- ( sub_atom(K, B, _, _, ' ') -> sub_atom(K, 0, B, _, W) ; W = K ), !.
-prefixe_commun([C|As], [C|Bs], P) :- !, prefixe_commun(As, Bs, P0), P is P0 + 1.
-prefixe_commun(_, _, 0).
 
 % R-K. Les mots clés « Nom (St) » d'une notation, dans une langue, qui nomment au moins deux personnes distinctes (des
 % noms qui n'ont pas de mot commun de quatre lettres) sont ceux des membres d'un groupe (FOURTEEN HOLY HELPERS) ou des
@@ -647,38 +627,9 @@ premier_segment(Ws, Ws).
 % (ressources:wolf/2) doit être chargé dès qu'il est consulté : son absence lève une erreur, il n'y a pas de repli.
 
 % relationnel(+Kn, -X, -Tete) : X, les mots du possesseur ; Tete, la tête de R ; échoue si Kn n'est pas relationnel
-relationnel(Kn, X, Tete) :-
-    atomic_list_concat(Morceaux, ',', Kn),
-    maplist([M, Ws]>>( atomic_list_concat(Ws0, ' ', M), exclude(==(''), Ws0, Ws) ), Morceaux, Segments),
-    once(( append(_, [Seg|_], Segments), relation_dans(Seg, X, Tete), nom_commun(Tete) )).
-
-% la relation d'un segment de Kn : génitif (« FILIPPO'S SON ») ou complément (« MARTYRS OF MAROC », « X D'Y »)
-relation_dans(Seg, X, Tete) :-
-    append(Avant, [G|R], Seg), R \== [], genitif(G, G0),
-    last(R, Tete),
-    append(Avant, [G0], X0), mots_propres(X0, X).
-relation_dans(Seg, X, Tete) :-
-    append(Avant, [Lien|Ap], Seg), last(Avant, Tete),
-    complement_de_kn(Lien, Ap, X0), mots_propres(X0, X).
-genitif(G, G0) :-
-    member(Suffixe-Garde, ['\'S'-0, '’S'-0, 'S\''-1, 'S’'-1]),
-    atom_concat(Base, Suffixe, G), Base \== '', !,
-    ( Garde =:= 1 -> atom_concat(Base, 'S', G0) ; G0 = Base ).
-complement_de_kn(Lien, Ap, Ap) :- memberchk(Lien, ['OF', 'DE']), !.
-complement_de_kn(Mot, Ap, [Y|Ap]) :- member(D, ['D\'', 'D’']), atom_concat(D, Y, Mot), Y \== '', !.
-
-% les mots de nom propre d'un X : tous, sauf les titres ; au moins un
-mots_propres(X0, X) :-
-    exclude(titre, X0, X), X \== [],
-    forall(member(W, X), ( alphabetique(W), \+ mot_ferme(W), \+ nom_commun(W) )).
-
-% un nom commun : un lemme (le mot ou son lemme nominal) que WordNet connaît comme nom EN MINUSCULES et qui n'est pas la
-% clé d'un individu (JOHN, PETER)
-nom_commun(Mot) :-
-    downcase_atom(Mot, W),
-    (   L = W ; lemmes_nom(W, Ls), member(L, Ls) ),
-    wordnet:s(_, _, L, n, _, _),
-    upcase_atom(L, U), \+ cle_d_individu(U), !.
+% (noms_relationnels:relationnel/4, avec la clé d'un individu telle que les définitions la connaissent : le type du libellé)
+relationnel(Kn, X, Tete) :- noms_relationnels:relationnel(Kn, definitions:cle_d_individu, X, Tete).
+nom_commun(Mot) :- noms_relationnels:nom_commun(Mot, definitions:cle_d_individu).
 
 % U est le nom d'une notation d'individu (« 11H(JOHN) »)
 :- table cle_d_individu/1.
@@ -728,35 +679,6 @@ nomme_le_possesseur(p(Rs, KX, Compls), K) :-
     ;   memberchk(K, Compls)
     ),
     \+ contient_r(Rs, K).
-
-% les lemmes nominaux de la tête de R (« DAUGHTERS » : daughter ; « CHILDREN » : child)
-lemmes_de_r(Tete, Rs) :-
-    downcase_atom(Tete, W),
-    findall(L, ( ( L = W ; lemmes_nom(W, Ls), member(L, Ls) ), wordnet:s(_, _, L, n, _, _) ), Rs0),
-    sort(Rs0, Rs).
-synset_de_r(Rs, S) :- member(R, Rs), wordnet:s(S, _, R, n, _, _).
-% un mot d'un synset de R, dans la langue donnée
-mot_de_synset_de_r(en, Rs, W) :- synset_de_r(Rs, S), wordnet:s(S, _, W, n, _, _).
-mot_de_synset_de_r(fr, Rs, W) :- synset_de_r(Rs, S), ressources:wolf(S, W).
-
-% la clé K contient R ou sa traduction (en mots, jamais en sous-chaîne ; pluriels compris) : R et ses synonymes anglais
-% d'abord, puis WOLF
-contient_r(Rs, K) :-
-    mots_de_kn(K, Ws0), maplist(sans_elision, Ws0, Ws),
-    (   member(R, Rs), upcase_atom(R, T), contient_le_terme(Ws, T) -> true
-    ;   member(L, [en, fr]), mot_de_synset_de_r(L, Rs, M), raisonnement:normaliser_nom(M, T), contient_le_terme(Ws, T) -> true
-    ).
-% T (clé d'un ou plusieurs mots) se lit dans la suite de mots Ws
-contient_le_terme(Ws, T) :-
-    atomic_list_concat(Ts, ' ', T), append(_, Suite, Ws), formes_des_mots(Ts, Suite), !.
-formes_des_mots([], _).
-formes_des_mots([T|Ts], [W|Ws]) :- forme_du_mot(W, T), formes_des_mots(Ts, Ws).
-% le mot W est le mot T ou son pluriel
-forme_du_mot(W, T) :-
-    (   W == T -> true
-    ;   atom_concat(T, 'S', W) -> true
-    ;   downcase_atom(W, Wm), lemmes_nom(Wm, Ls), member(L, Ls), upcase_atom(L, T) -> true
-    ).
 
 % le mot Q (tête d'une relation d'un libellé de langue L) est R ou sa traduction
 tete_de_la_relation(L, Rs, mot(_, F, Lm, _, _, _, _, _, _)) :-
@@ -825,15 +747,6 @@ nom_et_type(Ms, Ph, Cs0, Cs) :-
     ;   Cs = Cs0
     ).
 
-% le nom d'une notation à nom : 11H(PETER) → PETER ; 61B2(PETRARCA, Francesco) → PETRARCA FRANCESCO
-% (le nom est entre la première parenthèse et sa fermante, où qu'elle soit : 11H(PETER OF ALCANTARA)8)
-nom_de_la_notation(N, [K]) :-
-    sub_atom(N, B, 1, _, '('), B1 is B + 1, sub_atom(N, E, 1, _, ')'), E > B1, !,
-    Lg is E - B1, sub_atom(N, B1, Lg, _, Nom),
-    Nom \== '...', \+ sub_atom(Nom, 0, 1, _, '+'), !,
-    raisonnement:normaliser_nom(Nom, K).
-nom_de_la_notation(_, []).
-
 % les noms de la même notation dans l'autre langue (« Pierre » pour PETER) : variantes du même individu, filtrés comme
 % ceux de la langue : noms_de_la_personne/3, puis R-C (le complément d'un nom de relation du libellé de l'autre langue)
 autre_langue(N, L, Ka) :-
@@ -847,6 +760,25 @@ autre_langue(N, L, Ka) :-
         sans_complements_de_relation(N, L2, Kn, Ws1, Vs, Ka1, Ka)
     ;   Ka = []
     ).
+
+% R-P3 (§ 7) : les formes relationnelles de la personne dans la langue L, quand R-P s'applique (Kn relationnel). Celles de
+% la notation N et celles des notations de même nom dont N descend (leur code préfixe le sien) : « les notations
+% descendantes reçoivent ces formes comme elles reçoivent Kn ». Retrait fait avant (sans_possesseur/4) : ces formes
+% contiennent R, elles ne seraient pas retirées.
+formes_de_la_personne(_, _, [], []).
+formes_de_la_personne(N, L, [Kn], Fs) :-
+    (   relationnel(Kn, _, _)
+    ->  findall(F, ( porteur_des_formes(N, Kn, A),
+                     noms_relationnels:formes_propres(A, [Kn], definitions:cle_d_individu, En, Fr),
+                     ( L == en -> member(F, En) ; member(F, Fr) ) ),
+                Fs0),
+        sort(Fs0, Fs)
+    ;   Fs = []
+    ).
+porteur_des_formes(N, _, N).
+porteur_des_formes(N, Kn, A) :-
+    findall(P, ( notation:ancetre_syntaxique(N, P), P \== N ), Ps), member(A, Ps),
+    nom_de_la_notation(A, [Kn]), type_libelle(A, T), memberchk(T, [individu, recit]).
 
 % --- L'héritage (§ 3.4) : la personne du récit ou de l'individu dont la notation fait partie ------------------------
 

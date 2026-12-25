@@ -1,14 +1,17 @@
 /*  R-P (campagne B) : le possesseur d'un nom relationnel ne nomme pas l'individu. Tests d'implémentation, écrits d'après
-    la spécification docs/CAMPAGNE_B_RP.md (§ 1, § 3, § 4, amendement § 6), sans base : les libellés (libelles_lus:partie/7),
+    la spécification docs/CAMPAGNE_B_RP.md (§ 1, § 3, § 4, amendements § 6 et § 7), sans base : les libellés (libelles_lus:partie/7),
     le libellé brut (iconclass:libelle/3), les mots clés (iconclass:mot_cle/3), un petit WordNet (wordnet:s/6) et un petit
     WOLF (ressources:wolf/2) sont écrits ici.
 
         cd tests/plunit && swipl -g run_tests -t halt test_rp_impl.pl
 
+    Les attendus changés par le § 7 (v3 : les formes relationnelles entrent dans la liste de leur langue, avec l'alternant
+    anglais) gardent l'ancien attendu en commentaire (« v2 : »).
+
     Le dernier groupe (rp_base), qui contient le contrôle des variantes retirées (§ 6), demande la base compilée (OEDIPAMAAS_BASE) ; sans elle, il est sauté, avec un message.  */
 :- encoding(utf8).
 % (déclarées AVANT le chargement des modules : morphologie.pl indexe wordnet:s/6 à son chargement)
-:- dynamic iconclass:mot_cle/3, iconclass:libelle/3, libelles_lus:partie/7.
+:- dynamic iconclass:mot_cle/3, iconclass:libelle/3, iconclass:n/1, iconclass:enfant/3, libelles_lus:partie/7.
 :- dynamic wordnet:s/6, wordnet:lexfile/2, wordnet:hyp/2, wordnet:ins/2, wordnet:exc/3, wordnet:fr/3, ressources:wolf/2.
 :- use_module('../../oedipamaas/socle/oedipamaas', []).   % chargés au chargement du fichier (chemin relatif au fichier)
 :- use_module('../../oedipamaas/socle/fidelite', []).
@@ -16,6 +19,9 @@
 :- use_module('../../oedipamaas/socle/raisonnement', []).
 :- use_module('../../oedipamaas/socle/sujets', []).
 :- use_module('../../oedipamaas/socle/morphologie', []).
+:- use_module('../../oedipamaas/socle/noms_joints', []).
+:- use_module('../../oedipamaas/socle/noms_relationnels', []).
+:- use_module('../../oedipamaas/socle/interpretation', []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -91,12 +97,14 @@ listes(N, En, Fr) :-
 
 :- begin_tests(rp_exemples).
 % § 4, tableau : les listes attendues, dans les deux langues
-test(filippo, [true(En-Fr == ['FILIPPO\'S SON']-['FILIPPO\'S SON'])]) :- listes('82A(FILIPPO\'S SON)', En, Fr).
-test(dion, [true(En-Fr == ['DION\'S WIFE']-['DION\'S WIFE'])]) :- listes('98C(DION\'S WIFE)', En, Fr).
-test(noah, [true(En-Fr == ['NOAH\'S SONS']-['NOAH\'S SONS'])]) :- listes('11I62(NOAH\'S SONS)', En, Fr).
-test(orion_pasiphae_hors_rp, [true(En-Fr == ['ORION\'S DAUGHTERS', 'PASIPHAE']-['ORION\'S DAUGHTERS', 'PASIPHAE'])]) :-
+% (v2 : en et fr ['FILIPPO\'S SON'], etc. ; § 7 : l'alternant anglais, et les mots clés de forme relationnelle)
+test(filippo, [true(En-Fr == ['FILIPPO\'S SON', 'SON OF FILIPPO']-['FILIPPO\'S SON', 'FILS DE FILIPPE'])]) :-
+    listes('82A(FILIPPO\'S SON)', En, Fr).
+test(dion, [true(En-Fr == ['DION\'S WIFE', 'WIFE OF DION']-['DION\'S WIFE'])]) :- listes('98C(DION\'S WIFE)', En, Fr).
+test(noah, [true(En-Fr == ['NOAH\'S SONS', 'SONS OF NOAH']-['NOAH\'S SONS'])]) :- listes('11I62(NOAH\'S SONS)', En, Fr).
+test(orion_pasiphae_hors_rp, [true(En-Fr == ['DAUGHTERS OF ORION', 'ORION\'S DAUGHTERS', 'PASIPHAE']-['ORION\'S DAUGHTERS', 'PASIPHAE'])]) :-
     listes('95B(ORION\'S DAUGHTERS)', En, Fr).
-test(variante_non_collee_au_complement_gardee, [true(En == ['ARETE', 'DION\'S WIFE'])]) :- listes('82A(DION\'S WIFE)', En, _).
+test(variante_non_collee_au_complement_gardee, [true(En == ['ARETE', 'DION\'S WIFE', 'WIFE OF DION'])]) :- listes('82A(DION\'S WIFE)', En, _).
 % § 4, dernière ligne, et § 2 : ni X ni tête nom commun, liste inchangée
 test(john_of_god, [true(Ks == ['JEAN DE DIEU', 'JOHN OF GOD'])]) :- listes('11H(JOHN OF GOD)', En, Fr), append(En, Fr, A), sort(A, Ks).
 test(round_table_x_noms_communs, [fail]) :-
@@ -155,13 +163,13 @@ fiche(N, En, Fr, Vs, Kws) :-
 
 :- begin_tests(rp_amendement).
 % (1) le complément d'une autre relation n'est pas X
-test(autre_relation_en, [true(En-Fr == ['ANDREA', 'DION\'S WIFE']-['ANDREA', 'DION\'S WIFE'])]) :-
+test(autre_relation_en, [true(En-Fr == ['ANDREA', 'DION\'S WIFE', 'WIFE OF DION']-['ANDREA', 'DION\'S WIFE'])]) :-   % v2 : sans WIFE OF DION
     N = '98C(DION\'S WIFE)', fiche(N, 'the friend of Andrea', 'une femme', [], [kw(en, 'Andrea (St)')]),
     liste(N, en, En), liste(N, fr, Fr).
 test(autre_relation_fr, [true(Ks == ['ANDREA', 'DION\'S WIFE'])]) :-
     N = '98C(DION\'S WIFE)', fiche(N, 'a woman', 'l\' amie d\' Andrea', [], [kw(fr, 'Andrea (St)')]), liste(N, fr, Ks).
 % la traduction de la tête de R (FILS, FEMME) désigne la même relation : JACQUES n'a aucun préfixe commun avec JAMES
-test(traduction_de_la_tete, [true(En-Fr == ['JAMES\'S SON']-['JAMES\'S SON'])]) :-
+test(traduction_de_la_tete, [true(En-Fr == ['JAMES\'S SON', 'SON OF JAMES']-['JAMES\'S SON'])]) :-             % v2 : sans SON OF JAMES
     N = '82A(JAMES\'S SON)', fiche(N, 'James \'s son', 'le fils de Jacques', [], [kw(fr, 'Jacques (St)')]),
     liste(N, en, En), liste(N, fr, Fr).
 % deux compléments : seul celui de la relation R est X
@@ -192,16 +200,16 @@ test(traduction_remplit_la_condition, [true(Ks == ['FILS DE FILIPPE'])]) :-
     N = '82A(FILIPPO\'S SON)', fiche(N, 'Filippo \'s son', 'le fils de Filippe', [], []),
     definitions:sans_possesseur(N, ['FILIPPO\'S SON'], ['FILIPPO', 'FILS DE FILIPPE'], Ks).
 % (3) R-K s'applique comme avant le lot : « X'S R », X est une forme du premier mot de Kn (D-d), Andrea reste
-test(rk_comme_avant_genitif, [true(Ks == ['ANDREA', 'FILIPPO\'S SON'])]) :-
+test(rk_comme_avant_genitif, [true(Ks == ['ANDREA', 'FILIPPO\'S SON', 'SON OF FILIPPO'])]) :-                  % v2 : sans SON OF FILIPPO
     N = '82A(FILIPPO\'S SON)', fiche(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)')]),
     liste(N, en, Ks).
 % « R OF X » : X n'est pas une forme du premier mot de Kn, « X (St) » et « Andrea (St) » font deux personnes : R-K retire les
 % deux, comme avant le lot (I-P1 : aucune clé gardée que R-K retirait)
-test(rk_comme_avant_r_of_x, [true(Ks == ['SON OF FILIPPO'])]) :-
+test(rk_comme_avant_r_of_x, [true(Ks == ['FILIPPO\'S SON', 'SON OF FILIPPO'])]) :-                              % v2 : ['SON OF FILIPPO']
     N = '82A(SON OF FILIPPO)', fiche(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)')]),
     liste(N, en, Ks).
 % deux vraies autres personnes : R-K s'applique comme avant
-test(dd_deux_autres_personnes, [true(Ks == ['FILIPPO\'S SON'])]) :-
+test(dd_deux_autres_personnes, [true(Ks == ['FILIPPO\'S SON', 'SON OF FILIPPO'])]) :-                           % v2 : ['FILIPPO\'S SON']
     N = '82A(FILIPPO\'S SON)',
     fiche(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)'), kw(en, 'Menippe (St)')]),
     liste(N, en, Ks).
@@ -214,6 +222,190 @@ test(wolf_absent_erreur, [error(existence_error(procedure, _))]) :-
         ( dynamic(ressources:wolf/2), forall(member(S-W, Faits), assertz(ressources:wolf(S, W))) )).
 :- end_tests(rp_amendement).
 
+% --- § 7 (v3) : les formes relationnelles ------------------------------------------------------------------------------
+
+% un petit WordNet de plus pour ces tests (martyr, filles)
+installer_v3(N, Labs, Kws) :-
+    etat(N, Labs, Kws),
+    assertz(wordnet:s(800, 1, martyr, n, 1, 5)), assertz(ressources:wolf(800, martyr)),
+    morphologie:indexer, abolish_all_tables.
+
+% les formes de N dans les deux langues (deux listes, une seule réponse)
+formes(N, En, Fr) :-
+    definitions:nom_de_la_notation(N, Kn),
+    findall(E-F, ( definitions:formes_de_la_personne(N, en, Kn, E), definitions:formes_de_la_personne(N, fr, Kn, F) ), [En-Fr]).
+
+:- begin_tests(rp_formes_v3).
+
+% inversion d'Iconclass (« fils de Noé (les) ») et traduction par le complément de même relation (NOE) ; alternant en anglais
+% seulement
+test(noah, [true(En-Fr == ['NOAH\'S SONS', 'SONS OF NOAH']-['FILS DE NOE', 'NOAH\'S SONS'])]) :-
+    installer_v3('11I62(NOAH\'S SONS)',
+                 [ lab(en, 'Noah \'s sons', [], 'Noah\'s sons (not in biblical context)'),
+                   lab(fr, 'les fils de Noé', [], 'les fils de Noé (hors du contexte biblique)') ],
+                 [ kw(en, 'Noah\'s sons'), kw(fr, 'fils de Noé (les)'), kw(en, 'history') ]),
+    formes('11I62(NOAH\'S SONS)', En, Fr).
+% contraction « du » ; « R OF X » -> « X'S R » en anglais ; aucune forme d'une langue dans l'autre, aucune clé faite de X seul
+test(maroc, [true(En-Fr == ['MAROC\'S MARTYRS', 'MARTYRS OF MAROC']-['MARTYRS DU MAROC', 'MARTYRS OF MAROC'])]) :-
+    installer_v3('11H(MARTYRS OF MAROC)',
+                 [ lab(en, 'Martyrs of Maroc', [], 'Martyrs of Maroc'), lab(fr, 'Martyrs du Maroc', [], 'Martyrs du Maroc') ],
+                 [ kw(en, 'Martyrs of Maroc'), kw(en, 'Maroc'), kw(en, 'martyr'), kw(fr, 'Martyrs du Maroc'), kw(fr, 'Maroc') ]),
+    formes('11H(MARTYRS OF MAROC)', En, Fr).
+% autre relation, autre possesseur, « Nom (rôle) », génitif d'une autre tête : écartés
+test(ecartes, [true(En-Fr == ['DION\'S WIFE', 'WIFE OF DION']-['DION\'S WIFE'])]) :-
+    installer_v3('98C(DION\'S WIFE)',
+                 [ lab(en, 'the wife of Dion', [], 'the wife of Dion'), lab(fr, 'la femme de Dion', [], 'la femme de Dion') ],
+                 [ kw(en, 'house of Dion'), kw(en, 'wife of Andrea'), kw(en, 'Andrea (wife of Dion)'), kw(en, 'Dion\'s house'),
+                   kw(en, 'the wife of Dion, tyrant'), kw(fr, 'maison de Dion'), kw(fr, 'femme d\'Andrea') ]),
+    formes('98C(DION\'S WIFE)', En, Fr).
+% un X sans support (ni égal, ni forme au sens de D-a, ni complément de même relation dans un libellé) : écarté
+test(possesseur_sans_support, [true(Fr == ['PROETUS\' DAUGHTERS'])]) :-
+    installer_v3('95B(PROETUS\' DAUGHTERS)',
+                 [ lab(en, 'the daughters of Proetus', [], '(story of) the daughters of Proetus'), lab(fr, 'Sémélé', [], '(histoire de) Sémélé') ],
+                 [ kw(fr, 'filles de Protée') ]),
+    formes('95B(PROETUS\' DAUGHTERS)', _, Fr).
+% le même X, avec ce complément dans le libellé : c'est sa traduction (§ 6)
+test(possesseur_traduit_par_le_libelle, [true(Fr == ['FILLES DE PROTEE', 'PROETUS\' DAUGHTERS'])]) :-
+    installer_v3('95B(PROETUS\' DAUGHTERS)',
+                 [ lab(en, 'the daughters of Proetus', [], '(story of) the daughters of Proetus'), lab(fr, 'les filles de Protée', [], '(histoire de) les filles de Protée') ],
+                 [ kw(fr, 'filles de Protée') ]),
+    formes('95B(PROETUS\' DAUGHTERS)', _, Fr).
+% un libellé à aspect (« … - petite enfance ») : le complément s'arrête au tiret d'aspect
+test(possesseur_traduit_dans_un_libelle_a_aspect, [true(Fr == ['FILLES DE PROTEE', 'PROETUS\' DAUGHTERS'])]) :-
+    installer_v3('95B(PROETUS\' DAUGHTERS)',
+                 [ lab(en, 'the daughters of Proetus', [], '(story of) the daughters of Proetus - early life'),
+                   lab(fr, 'les filles de Protée', [], '(histoire des) filles de Protée - petite enfance') ],
+                 [ kw(fr, 'filles de Protée') ]),
+    formes('95B(PROETUS\' DAUGHTERS)', _, Fr).
+% les descendantes reçoivent les formes des notations de même nom dont elles descendent, comme elles reçoivent Kn
+test(descendantes,[true(En-Fr == ['DION\'S WIFE', 'WIFE OF DION']-['DION\'S WIFE', 'FEMME DE DION'])]) :-
+    installer_v3('98C(DION\'S WIFE)',
+                 [ lab(en, 'the wife of Dion', [recit], '(story of) the wife of Dion'), lab(fr, 'la femme de Dion', [recit], '(histoire de) la femme de Dion') ],
+                 [ kw(en, 'Dion\'s wife'), kw(fr, 'femme de Dion') ]),
+    F = '98C(DION\'S WIFE)1',
+    phrase_de('birth of the wife of Dion', Ph),
+    assertz(libelles_lus:partie(F, en, 1, propre, 'birth', [recit], Ph)),
+    assertz(libelles_lus:partie(F, fr, 1, propre, 'naissance', [recit], Ph)),
+    formes(F, En, Fr).
+% un nom non relationnel n'a pas de forme
+test(non_relationnel, [true(En-Fr == []-[])]) :-
+    installer_v3('11H(JOHN OF GOD)', [ lab(en, 'John of God', [], 'John of God') ], [ kw(en, 'John of God') ]),
+    formes('11H(JOHN OF GOD)', En, Fr).
+
+:- end_tests(rp_formes_v3).
+
+% --- § 7 : le lecteur joint les noms relationnels --------------------------------------------------------------------
+
+lexique_relationnel(Js, Rs) :-
+    sans_lexique, dynamic(noms_joints_index:nom_joint/1), dynamic(noms_joints_index:nom_relationnel/1),
+    forall(member(K, Js), assertz(noms_joints_index:nom_joint(K))),
+    forall(member(K, Rs), assertz(noms_joints_index:nom_relationnel(K))).
+sans_lexique :-
+    forall(member(P, [nom_joint, nom_relationnel]),
+           ( G =.. [P, _], ( predicate_property(noms_joints_index:G, defined) -> abolish(noms_joints_index:P/1) ; true ) )).
+
+% analyses écrites à la main (comme l'analyseur UDPipe les donne) : m(Forme, Lemme, Categorie, Tete, Relation) ; les
+% positions sont lues dans le texte
+analyse_de(Texte, Specs, [phrase(Ws)]) :- jetons_de(Specs, Texte, 0, 1, Ws).
+jetons_de([], _, _, _, []).
+jetons_de([m(F, L, C, H, R)|Ms], Texte, P, I, [mot(I, F, L, C, [], H, R, D, Fin)|Ws]) :-
+    once(( sub_atom(Texte, D, Lg, _, F), D >= P )),
+    Fin is D + Lg, J is I + 1, jetons_de(Ms, Texte, Fin, J, Ws).
+
+lecture(Texte, Specs, Options, Fs) :-
+    analyse_de(Texte, Specs, Ph),
+    findall(F, interpretation:interpreter(Texte, en, description, 0, Ph, F, Options), [Fs]).
+% les noms lus, avec la tête de leur référent
+noms_lus(Fs, Ns) :- findall(T-N, ( member(nom(_, E, N, _), Fs), member(entite(E, T, _), Fs) ), Ns0), msort(Ns0, Ns).
+
+noahs_sons(G, [m('Noah', 'Noah', 'PROPN', 3, 'nmod:poss'), m(G, '\'s', 'PART', 1, case), m(sons, son, 'NOUN', 0, root)]).
+
+:- begin_tests(rp_lecture_v3, [cleanup(sans_lexique)]).
+
+% le génitif : un nom de plus sur « sons », Noé reste un référent nommé ; rien d'autre ne change
+test(genitif, [true(Ns == [nom_propre-'Noah', son-'Noah\'s sons'])]) :-
+    lexique_relationnel([], ['NOAH\'S SONS']), noahs_sons('\'s', S),
+    lecture('Noah\'s sons', S, [noms_relationnels(true)], Fs), noms_lus(Fs, Ns).
+test(genitif_additif) :-
+    lexique_relationnel([], ['NOAH\'S SONS']), noahs_sons('\'s', S),
+    lecture('Noah\'s sons', S, [], F0), lecture('Noah\'s sons', S, [noms_relationnels(true)], F1),
+    subtract(F0, F1, Retires), assertion(Retires == []),
+    subtract(F1, F0, Ajoutes),
+    findall(A-P, member(nom(A, _, 'Noah\'s sons', P), Ajoutes), [A-P]),
+    % tout fait ajouté parle du nom ajouté (ses qualifications) ou de son passage
+    forall(member(X, Ajoutes), assertion(( X =.. [_|Args], ( memberchk(A, Args) -> true ; memberchk(P, Args) ) ))).
+test(hors_lexique_sans_changement) :-
+    lexique_relationnel([], ['NOAH\'S SONS']),
+    S = [m('Noah', 'Noah', 'PROPN', 3, 'nmod:poss'), m('\'s', '\'s', 'PART', 1, case), m('Arcs', 'Arcs', 'NOUN', 0, root)],
+    lecture('Noah\'s Arcs', S, [], F0), lecture('Noah\'s Arcs', S, [noms_relationnels(true)], F1),
+    assertion(F0 == F1).
+% sans l'option (la compilation des libellés) : la lecture d'avant
+test(sans_option, [true(Ns == [nom_propre-'Noah'])]) :-
+    lexique_relationnel([], ['NOAH\'S SONS']), noahs_sons('\'s', S),
+    lecture('Noah\'s sons', S, [], Fs), noms_lus(Fs, Ns).
+% l'apostrophe typographique donne la graphie des listes
+test(apostrophe_typographique, [true(Ns == [nom_propre-'Noah', son-'Noah\'s sons'])]) :-
+    lexique_relationnel([], ['NOAH\'S SONS']), noahs_sons('’s', S),
+    lecture('Noah’s sons', S, [noms_relationnels(true)], Fs), noms_lus(Fs, Ns).
+% après un « s », le génitif s'écrit « ' » ou « 's » : le nom ajouté est celui du lexique
+test(genitif_apres_s, [true(Ns == [daughter-'Proetus\' daughters', nom_propre-'Proetus'])]) :-
+    lexique_relationnel([], ['PROETUS\' DAUGHTERS']),
+    lecture('Proetus\'s daughters', [m('Proetus', 'Proetus', 'PROPN', 3, 'nmod:poss'), m('\'s', '\'s', 'PART', 1, case),
+                                     m(daughters, daughter, 'NOUN', 0, root)], [noms_relationnels(true)], Fs),
+    noms_lus(Fs, Ns).
+% « R OF X » sous une tête nom commun, précédée d'un article
+test(of, [true(Ns == [nom_propre-'Noah', son-'sons of Noah'])]) :-
+    lexique_relationnel([], ['SONS OF NOAH']),
+    lecture('The sons of Noah', [m('The', the, 'DET', 2, det), m(sons, son, 'NOUN', 0, root), m(of, of, 'ADP', 4, case),
+                                 m('Noah', 'Noah', 'PROPN', 2, nmod)], [noms_relationnels(true)], Fs),
+    noms_lus(Fs, Ns).
+% « d’ » analysé en flat:name (limite C1 de D1c) : la suite de mots est jointe quand même, sur « filles »
+test(elision_flat, [true(memberchk(filles-'filles d\'Orion', Ns))]) :-
+    lexique_relationnel([], ['FILLES D\'ORION']),
+    lecture('Les filles d’Orion', [m('Les', le, 'DET', 2, det), m(filles, filles, 'NOUN', 0, root),
+                                   m('d’', 'd’', 'PROPN', 2, appos), m('Orion', 'Orion', 'PROPN', 3, 'flat:name')],
+            [noms_relationnels(true)], Fs),
+    noms_lus(Fs, Ns).
+% plusieurs mots dans R : la tête est le dernier
+test(r_de_plusieurs_mots, [true(memberchk(wife-'Dion\'s second wife', Ns))]) :-
+    lexique_relationnel([], ['DION\'S SECOND WIFE']),
+    lecture('Dion\'s second wife', [m('Dion', 'Dion', 'PROPN', 4, 'nmod:poss'), m('\'s', '\'s', 'PART', 1, case),
+                                    m(second, second, 'ADJ', 4, amod), m(wife, wife, 'NOUN', 0, root)],
+            [noms_relationnels(true)], Fs),
+    noms_lus(Fs, Ns).
+% déjà un seul nom par R-J : pas de second nom identique
+test(pas_de_doublon_avec_r_j, [true(Ns == [nom_propre-'Martyrs of Maroc'])]) :-
+    lexique_relationnel(['MARTYRS OF MAROC'], ['MARTYRS OF MAROC']),
+    lecture('Martyrs of Maroc', [m('Martyrs', 'Martyrs', 'PROPN', 0, root), m(of, of, 'ADP', 3, case),
+                                 m('Maroc', 'Maroc', 'PROPN', 1, nmod)], [noms_relationnels(true)], Fs),
+    noms_lus(Fs, Ns).
+
+:- end_tests(rp_lecture_v3).
+
+% --- § 7 : le lexique -------------------------------------------------------------------------------------------------
+
+:- begin_tests(rp_lexique_v3, [cleanup(sans_lexique)]).
+
+% écrit et relu : les deux prédicats, triés ; vide : défini et non absent
+test(ecrit_et_relu, [true(Js-Rs == ['MARY OF EGYPT']-['NOAH\'S SONS', 'SONS OF NOAH'])]) :-
+    tmp_file(lexique_rp, D), make_directory(D), directory_file_path(D, 'noms_joints_index.pl', F),
+    noms_joints:ecrire_noms_joints(F, ['MARY OF EGYPT'], ['NOAH\'S SONS', 'SONS OF NOAH']),
+    sans_lexique, load_files(F, [redefine_module(true)]),
+    findall(J, noms_joints_index:nom_joint(J), Js), findall(R, noms_joints_index:nom_relationnel(R), Rs).
+test(vide_defini) :-
+    tmp_file(lexique_rp_vide, D), make_directory(D), directory_file_path(D, 'noms_joints_index.pl', F),
+    noms_joints:ecrire_noms_joints(F, []),
+    sans_lexique, load_files(F, [redefine_module(true)]),
+    assertion(predicate_property(noms_joints_index:nom_relationnel(_), defined)),
+    assertion(\+ noms_joints_index:nom_relationnel(_)).
+% un lexique de la base produit sans les noms relationnels est refusé au chargement
+test(lexique_ancien_refuse, [error(existence_error(noms_relationnels, F))]) :-
+    tmp_file(lexique_rp_ancien, D), make_directory(D), directory_file_path(D, 'noms_joints_index.pl', F),
+    setup_call_cleanup(open(F, write, S), format(S, ":- module(noms_joints_index, [nom_joint/1]).~n:- dynamic nom_joint/1.~n", []), close(S)),
+    sans_lexique, oedipamaas:charger_noms_joints(D).
+
+:- end_tests(rp_lexique_v3).
+
 % --- Sur la base compilée ---------------------------------------------------------------------------------------------
 
 base(B) :- getenv('OEDIPAMAAS_BASE', B), B \== ''.
@@ -224,18 +416,46 @@ charger_base_reelle :-
     forall(member(F, [s/6, lexfile/2, hyp/2, ins/2, exc/3, fr/3]), ( F = N/A, functor(H, N, A), retractall(wordnet:H) )),
     abolish_all_tables,
     retractall(ressources:wolf(_, _)),
+    % les prédicats que les fixtures de la v3 déclarent sont retirés : charger_base/1 tient iconclass:n/1 présent pour une
+    % base déjà chargée, et ne chargerait rien
+    abolish(iconclass:n/1), abolish(iconclass:enfant/3),
     oedipamaas:charger_base(B),
     atom_concat(B, '/libelles_lus', Lus), load_files(Lus, []),
     atom_concat(B, '/ressources.qlf', Res), load_files(Res, []),
     true.
 
-attendu('82A(FILIPPO\'S SON)', ['FILIPPO\'S SON']).
-attendu('98C(DION\'S WIFE)', ['DION\'S WIFE']).
-attendu('98C(HASDRUBAL\'S WIFE)', ['HASDRUBAL\'S WIFE']).
-attendu('11I62(NOAH\'S SONS)', ['NOAH\'S SONS']).
-attendu('95B(ORION\'S DAUGHTERS)', ['ORION\'S DAUGHTERS', 'PASIPHAE']).
-attendu('11H(MARTYRS OF MAROC)', ['MARTYRS', 'MARTYRS OF MAROC']).
-attendu('11H(PETER OF ALCANTARA)', ['PETER OF ALCANTARA', 'PIERRE D\'ALCANTARA']).
+% attendu(N, En, Fr) (§ 7 ; v2 : la même liste dans les deux langues, sans alternant ni forme des mots clés)
+attendu('82A(FILIPPO\'S SON)', ['FILIPPO\'S SON', 'SON OF FILIPPO'], ['FILIPPO\'S SON', 'FILS DE FILIPPE']).
+attendu('98C(DION\'S WIFE)', ['DION\'S WIFE', 'WIFE OF DION'], ['DION\'S WIFE', 'FEMME DE DION']).
+attendu('98C(HASDRUBAL\'S WIFE)', ['HASDRUBAL\'S WIFE', 'WIFE OF HASDRUBAL'], ['FEMME D\'HASDRUBAL', 'HASDRUBAL\'S WIFE']).
+attendu('11I62(NOAH\'S SONS)', ['NOAH\'S SONS', 'SONS OF NOAH'], ['FILS DE NOE', 'NOAH\'S SONS']).
+% la racine d'Orion n'a pas de mot clé français de forme relationnelle (« Pasiphaé ») : « filles d'Orion » est aux descendantes
+attendu('95B(ORION\'S DAUGHTERS)', ['DAUGHTERS OF ORION', 'ORION\'S DAUGHTERS', 'PASIPHAE'], ['ORION\'S DAUGHTERS', 'PASIPHAE']).
+attendu('11H(MARTYRS OF MAROC)', ['MAROC\'S MARTYRS', 'MARTYRS', 'MARTYRS OF MAROC'],
+        ['MARTYRS', 'MARTYRS DU MAROC', 'MARTYRS OF MAROC']).
+attendu('11H(PETER OF ALCANTARA)', K, K) :- K = ['PETER OF ALCANTARA', 'PIERRE D\'ALCANTARA'].
+
+% § 7 : le lexique de la base (construit sans les libellés analysés) contient exactement les formes que les définitions
+% mettent dans les listes
+notation_a_formes(N, Kn) :-
+    distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)),
+    definitions:nom_de_la_notation(N, [Kn]), definitions:relationnel(Kn, _, _),
+    definitions:type_libelle(N, T), memberchk(T, [individu, recit]).
+formes_des_definitions(Ks) :-
+    findall(K, ( notation_a_formes(N, Kn),
+                 noms_relationnels:formes_propres(N, [Kn], definitions:cle_d_individu, En, Fr), ( member(K, En) ; member(K, Fr) ) ),
+            Ks0),
+    sort(Ks0, Ks).
+lexique_de_la_base(Js, Rs) :-
+    base(B), directory_file_path(B, 'noms_joints_index.pl', F), sans_lexique, load_files(F, [redefine_module(true)]),
+    findall(J, noms_joints_index:nom_joint(J), Js), findall(R, noms_joints_index:nom_relationnel(R), Rs).
+% I-P5 au niveau des listes : chaque liste d'une notation à nom relationnel contient un nom que le lecteur peut produire
+% (un seul mot, un nom joint ou un nom relationnel)
+listes_sans_nom_lisible(Js, Rs, Vides) :-
+    findall(N-L, ( notation_a_formes(N, _), member(L, [en, fr]), libelles_lus:partie(N, L, 1, _, _, _, _),
+                   definitions:definition(N, L, def(_, Ex, _, _, _)), once(member(un_de([[nom(Ks)]]), Ex)),
+                   \+ ( member(K, Ks), ( \+ sub_atom(K, _, _, _, ' ') -> true ; memberchk(K, Rs) -> true ; memberchk(K, Js) ) ) ),
+            Vides).
 
 % sans OEDIPAMAAS_BASE (la CI sans données) le groupe est sauté ; avec elle, rien n'est sauté : une ressource manquante échoue
 base_donnee :-
@@ -261,12 +481,17 @@ variantes_retirees(Vs) :-
 % une variante de plus ou de moins après une reconstruction : à relire, le test échoue
 test(variantes_retirees_par_convention, [true(Vs == ['82A(FILIPPO\'S SON)'-fr-'FILIPPE'-'PHILIPPE'])]) :-
     variantes_retirees(Vs).
-test(liste, [forall(( attendu(N, A), member(L, [en, fr]) )), true(Ks == A)]) :-
+test(liste, [forall(( attendu(N, En, Fr), member(L-A, [en-En, fr-Fr]) )), true(Ks == A)]) :-
     findall(K, ( definitions:definition(N, L, def(_, Ex, _, _, _)), member(un_de([[nom(K0)]]), Ex), msort(K0, K) ), [Ks|_]).
 % I-P1, cles_propres suit (comme pour D2) : le possesseur n'est pas une clé propre
-test(cles_propres, [true(Ks == ['FILIPPO\'S SON'])]) :- once(fidelite:cles_propres('82A(FILIPPO\'S SON)', fr, Ks)).
+test(cles_propres, [true(Ks == ['FILIPPO\'S SON', 'FILS DE FILIPPE'])]) :- once(fidelite:cles_propres('82A(FILIPPO\'S SON)', fr, Ks)).   % v2 : sans FILS DE FILIPPE
 % « la clé d'un individu » : JOHN et PETER sont des noms communs de WordNet mais ne comptent pas comme tels
 test(john_cle_d_un_individu, [fail]) :- definitions:nom_commun('JOHN').
 test(john_of_god, [fail]) :- definitions:relationnel('JOHN OF GOD', _, _).
 test(son_nom_commun, [true]) :- definitions:nom_commun('SONS').
+test(lexique_egal_aux_definitions, [true(Rs == Ks)]) :-
+    lexique_de_la_base(_, Rs), formes_des_definitions(Ks), assertion(Ks \== []).
+test(comptes_du_lexique, [true(NJ-NR == 108-60)]) :-
+    lexique_de_la_base(Js, Rs), length(Js, NJ), length(Rs, NR).
+test(i_p5_listes, [true(Vides == [])]) :- lexique_de_la_base(Js, Rs), listes_sans_nom_lisible(Js, Rs, Vides).
 :- end_tests(rp_base).

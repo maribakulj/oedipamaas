@@ -7,7 +7,8 @@
     Couvert au J1 (le reste va dans incompris/2) :
     - référents : noms communs et noms propres ; un nom propre en plusieurs mots (flat, compound) est un seul nom ;
       un nom propre complément d'un autre par une particule, attesté par le lexique des noms joints de la base
-      (« Joseph of Arimathaea » ; R-J), est joint à ce nom ;
+      (« Joseph of Arimathaea » ; R-J), est joint à ce nom ; avec l'option noms_relationnels(true), une suite de mots qui
+      forme un nom relationnel du lexique (« Noah's sons », « la femme de Dion » ; R-P3) nomme de plus le référent de la tête ;
       un titre (« saint », « Saint ») rattaché à un nom propre en devient la tête (« Saint Jérôme » : entite saint,
       nom Jérôme) ;
     - propriétés : adjectifs épithètes (amod), participes sans complément (« agenouillé », « kneeling »), attributs
@@ -40,6 +41,7 @@
 :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
 :- use_module(connaissances_fr, []).       % K (WOLF)
 :- use_module(noms_propres, [normaliser_nom/2, particule_de_nom_joint/1]).   % R-J : la clé v1 et les particules
+:- use_module(noms_relationnels, [tete_de_forme/3]).   % R-P3 : la tête d'un nom relationnel
 
 % --- Les options de sûreté (expériences X1 à X3 de docs/EXPERIENCES_C7.md ; docs/mesures/SURETE_LECTEUR.md) --------
 % OEDIPAMAAS_SURETE : une liste d'options séparées par des virgules ; sans elle, le lecteur est celui d'avant les
@@ -118,6 +120,8 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %   experience(passe_narratif) : EXPÉRIMENTALE, désactivée par défaut (étude E2, Q-R13 (b) ; section « Le passé narratif » plus bas, qui écrit la règle exacte). Avec
 %       ancrage(par_construction), une proposition au passé fini non rattachée à l'image (ancrage RESTREINT) est `non_ancre`. Sans effet avec ancrage(requis) (déjà
 %       requis). Exige l'option ancrage(_) (le chemin du noyau) ; toute autre valeur que passe_narratif est une erreur. Sans cette option, rien ne change.
+%   noms_relationnels(true) : la jonction des noms relationnels (R-P3, section « R-P3 » plus bas). Sans elle, rien ne change : la compilation des libellés
+%       (interpreter/5) lit comme avant.
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, _).
 
 % MarqueursSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (marqueur rattaché à un nom, parataxe, incise non
@@ -132,7 +136,9 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     jonctions_du_lexique(Ts, Jonctions),     % R-J (noms joints par une particule), calculées une fois, avant les entités
     b_setval(interpretation_jonctions, Jonctions),
     entites(Ts, Ents),                       % liste de ent(E, Tete, ToksDuNom, TokTete, TokNom-ou-rien)
-    findall(F, fait(Ts, Ents, F), Fs000),
+    findall(F, fait(Ts, Ents, F), Fs000a),
+    noms_relationnels_du_texte(Ts, Ents, Fs000b),      % R-P3 : des noms en plus, aucun fait retiré
+    append(Fs000a, Fs000b, Fs000),
     sort(Fs000, Fs00),                       % les doublons exacts (même fait trouvé deux fois) s'effacent
     maplist(nom_du_texte(Texte), Fs00, Fs01),
     identifiants_uniques(Fs01, Fs0),
@@ -165,6 +171,8 @@ nom_du_texte(Texte, nom(A, E, texte_de(Ns), P), nom(A, E, Nom, P)) :- !,
     ;   findall(Fo, member(t(_, _, Fo, _, _, _, _, _, _, _), Ns), Fos), atomic_list_concat(Fos, ' ', Nom0)
     ),
     sans_point_final(Nom0, Nom).
+nom_du_texte(Texte, nom(A, E, relationnel(Ns), P), nom(A, E, Nom, P)) :- !,
+    graphie_relationnelle(Texte, Ns, Nom).
 nom_du_texte(_, F, F).
 
 sans_point_final(N0, N) :- ( sub_atom(N0, B, 1, 0, '.'), B > 1 -> sub_atom(N0, 0, B, _, N) ; N = N0 ).
@@ -492,6 +500,94 @@ referent(Ts, Ents, T, E) :-
         jeton(Ts, S, H, V), V = t(_, _, _, _, _, _, HN, RV, _, _), rel_de_base(RV, acl),
         jeton(Ts, S, HN, N), entite_du_jeton(Ts, Ents, N, E)
     ).
+
+% --- R-P3 : les noms relationnels (docs/CAMPAGNE_B_RP.md, § 7) ------------------------------------------------------
+%
+% Une suite de mots contigus d'une phrase dont la clé (la graphie de surface, apostrophe droite) est un nom relationnel du
+% lexique (noms_joints_index:nom_relationnel/1 : « NOAH'S SONS », « SONS OF NOAH », « FEMME DE DION ») donne au référent du
+% mot qui est la tête de la relation (« sons », « femme » : nom commun ou nom propre) ce nom de plus. La jonction se fait
+% sur les mots, quelle que soit l'analyse en dépendances (le génitif « 's » ou « ' », les deux après un « s » ; « d' » lu
+% en flat:name). Elle n'ôte
+% rien : le possesseur reste un référent nommé (« Noah » reste Noé), les autres faits sont ceux d'avant. La désignation
+% reste une hypothèse du noyau (D1c § 10). Seulement avec l'option noms_relationnels(true) (le chemin du noyau).
+%
+% Le lexique est celui de la base, que la commande exige (oedipamaas:exiger_noms_joints/1) ; un lexique fourni par un test,
+% sans nom_relationnel/1, n'a pas de nom relationnel. Une suite qui est une clé mais sans position de jeton est une
+% erreur, comme pour R-J (graphie_de_surface/2). Une tête que la lecture ne range pas parmi les référents ne reçoit rien.
+noms_relationnels_du_texte(Ts, Ents, Fs) :-
+    (   option_de_lecture(noms_relationnels(true)),
+        predicate_property(noms_joints_index:nom_relationnel(_), defined)
+    ->  findall(P-D-N, ( noms_joints_index:nom_relationnel(K), mots_extremes(K, P, D, N) ), Bords0),
+        sort(Bords0, Bords),
+        findall(F, nom_relationnel_du_texte(Ts, Ents, Bords, F), Fs0),
+        sort(Fs0, Fs)
+    ;   Fs = []
+    ).
+
+% le premier et le dernier mot d'une clé, et le nombre maximal de jetons de la suite (un mot peut en donner deux :
+% « Noah 's », « du » = de le)
+mots_extremes(K, Premier, Dernier, Max) :-
+    atomic_list_concat(Ws, ' ', K), Ws = [Premier|_], last(Ws, Dernier), length(Ws, L), Max is 2 * L.
+
+nom_relationnel_du_texte(Ts, Ents, Bords, nom(A, E, relationnel(Ns), passage_nom(Ns))) :-
+    append(_, [T1|Suite], Ts),
+    forme_de_jeton(T1, F1),
+    member(Premier-Dernier-Max, Bords), sub_atom(Premier, 0, _, _, F1),   % « NOAH » commence « NOAH'S »
+    suite_de_la_phrase(T1, Suite, Max, Ns),
+    last(Ns, Tn), forme_de_jeton(Tn, Fn), sub_atom(Dernier, _, _, 0, Fn),  % « ORION » finit « D'ORION »
+    b_getval(interpretation_texte, Texte),
+    graphie_relationnelle(Texte, Ns, Nom), normaliser_nom(Nom, K),
+    once(noms_joints_index:nom_relationnel(K)),
+    once(tete_de_forme(K, Tete, Sens)),
+    jeton_de_tete(Ns, Tete, Sens, H),
+    once(entite_du_jeton(Ts, Ents, H, E)),
+    \+ deja_nomme(Texte, Ents, E, K),
+    atom_concat(n_, E, A).
+
+% les suites Ns de la même phrase qui commencent à T1, de Max jetons au plus
+suite_de_la_phrase(T1, Suite, Max, [T1|Ms]) :-
+    T1 = t(S, _, _, _, _, _, _, _, _, _), Reste is Max - 1,
+    prefixe_de_phrase(S, Suite, Reste, Ms).
+prefixe_de_phrase(_, _, _, []).
+prefixe_de_phrase(S, [T|Ts], N, [T|Ms]) :-
+    N > 0, T = t(S, _, _, _, _, _, _, _, _, _), N1 is N - 1, prefixe_de_phrase(S, Ts, N1, Ms).
+
+forme_de_jeton(t(_, _, Fo, _, _, _, _, _, _, _), F) :-
+    normaliser_nom(Fo, F0), apostrophe_droite(F0, F), F \== ''.
+
+apostrophe_droite(A0, A) :- atomic_list_concat(Ps, '’', A0), atomic_list_concat(Ps, '\'', A).
+
+% la graphie du texte de la suite, avec l'apostrophe droite des clés du lexique et des listes (la clé v1 n'est pas changée)
+graphie_relationnelle(_, Ns, Nom) :-
+    graphie_de_surface(Ns, Nom0), apostrophe_droite(Nom0, Nom1),
+    graphie_du_genitif(Nom1, Nom).
+
+% le génitif d'un nom en « s » s'écrit « ' » ou « 's » (« Proetus' », « Proetus's ») : la graphie retenue est celle qui
+% est une clé du lexique ; si aucune ne l'est, celle du texte
+graphie_du_genitif(Nom, Nom) :- est_nom_relationnel(Nom), !.
+graphie_du_genitif(Nom0, Nom) :-
+    atomic_list_concat(Ws0, ' ', Nom0), append(A, [W0|B], Ws0), autre_genitif(W0, W),
+    append(A, [W|B], Ws), atomic_list_concat(Ws, ' ', Nom), est_nom_relationnel(Nom), !.
+graphie_du_genitif(Nom, Nom).
+
+est_nom_relationnel(Nom) :- normaliser_nom(Nom, K), once(noms_joints_index:nom_relationnel(K)).
+
+autre_genitif(W0, W) :-
+    downcase_atom(W0, M),
+    (   atom_concat(_, 's\'s', M) -> sub_atom(W0, 0, _, 1, W)
+    ;   atom_concat(_, 's\'', M) -> atom_concat(W0, s, W)
+    ).
+
+% le jeton de la tête de la relation : le dernier qui a cette forme pour un génitif, le premier sinon
+jeton_de_tete(Ns, Tete, Sens, H) :-
+    findall(T, ( member(T, Ns), forme_de_jeton(T, Tete) ), Hs),
+    (   Sens == genitif -> last(Hs, H) ; Hs = [H|_] ).
+
+% le référent porte déjà ce nom (R-J, ou une grappe de la grammaire)
+deja_nomme(Texte, Ents, E, K) :-
+    member(ent(E, _, Ns, _, _), Ents), Ns \== [],
+    nom_du_texte(Texte, nom(_, _, texte_de(Ns), _), nom(_, _, Nom, _)),
+    normaliser_nom(Nom, K0), apostrophe_droite(K0, K), !.
 
 % --- Faits ----------------------------------------------------------------------------------------------------------
 
