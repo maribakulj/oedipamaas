@@ -88,6 +88,8 @@ erreur(Fs, inconnu(F)) :- member(F, Fs), \+ terme_connu(F).
 erreur(Fs, non_clos(F)) :- member(F, Fs), \+ ground(F).               % une variable libre unifierait avec tout
 erreur(Fs, mot(F)) :-                                                    % un mot, un nom propre : un atome
     member(F, Fs), ground(F), mot_de(F, W), \+ atom(W).
+erreur(Fs, mot(F)) :-                                                    % une préposition : un atome non vide
+    member(F, Fs), F = complement(_, L, _), L == ''.
 erreur(Fs, identifiant(I)) :-
     member(F, Fs), ( id_assertion(F, I) ; F = passage(I, _, _) ; F = alternative(I, _) ), \+ atom(I).
 erreur(Fs, texte(nombre(N))) :- aggregate_all(count, member(texte(_), Fs), N), N =\= 1.
@@ -107,7 +109,7 @@ erreur(Fs, passage_inconnu(F)) :-
 erreur(Fs, entite_inconnue(F)) :-
     member(F, Fs), entite_citee(F, E), \+ memberchk(entite(E, _, _), Fs).
 erreur(Fs, evenement_inconnu(F)) :-
-    member(F, Fs), F = role(V, _, _), \+ memberchk(evenement(V, _, _), Fs).
+    member(F, Fs), ( F = role(V, _, _) ; F = complement(V, _, _) ), \+ memberchk(evenement(V, _, _), Fs).
 erreur(Fs, role(R)) :- member(role(_, R, _), Fs), \+ role_permis(R).
 erreur(Fs, nombre(E, N)) :- member(nombre(E, N), Fs), \+ ( integer(N), N >= 1 ).
 erreur(Fs, qualificatif(Q, A, nombre(N))) :-
@@ -131,6 +133,7 @@ terme_connu(nombre(_, _)).
 terme_connu(evenement(_, _, _)).
 terme_connu(role(_, _, _)).
 terme_connu(relation(_, _, _, _, _)).
+terme_connu(complement(_, _, _)).          % un complément d'un événement par une préposition : sans identifiant, comme un rôle
 terme_connu(polarite(_, _)).
 terme_connu(modalite(_, _)).
 terme_connu(portee(_, _)).
@@ -155,6 +158,7 @@ entite_citee(saillance(E, _), E).
 entite_citee(role(_, _, E), E).
 entite_citee(relation(_, E, _, _, _), E).
 entite_citee(relation(_, _, _, E, _), E).
+entite_citee(complement(_, _, E), E).
 entite_citee(coref(E, _), E).
 entite_citee(coref(_, E), E).
 entite_citee(distinct(E, _), E).
@@ -162,3 +166,4 @@ entite_citee(distinct(_, E), E).
 
 mot_de(entite(_, W, _), W). mot_de(nom(_, _, W, _), W). mot_de(propriete(_, _, W, _), W).
 mot_de(evenement(_, W, _), W). mot_de(relation(_, _, W, _, _), W).
+mot_de(complement(_, W, _), W).

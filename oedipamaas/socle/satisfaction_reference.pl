@@ -133,7 +133,7 @@ vue_et_preuves(K, G, requete(Id, F), Opts, vue(Cert, Cmin, NCmin, Fmin), Preuves
 % --- Formules, sélections, variables ---------------------------------------------------------------------------------
 
 atome(type(_, _)). atome(nom(_, _)). atome(propriete(_, _)). atome(evenement(_, _)). atome(role(_, _, _)).
-atome(relation(_, _, _)). atome(genre(_)).
+atome(relation(_, _, _)). atome(genre(_)). atome(complement(_, _, _)).
 contrainte(meme(_, _)). contrainte(distincts(_, _)). contrainte(nombre(_, _)).
 
 feuilles(et(Fs), Ls) :- !, maplist(feuilles, Fs, Lss), append(Lss, Ls).
@@ -152,7 +152,8 @@ sous_terme(T, V) :- compound(T), T =.. [_|As], member(A, As), sous_terme(A, V).
 vars_formule(F, Vs) :- findall(V, ( feuilles(F, Ls), member(L, Ls), sous_terme(L, V) ), Vs0), sort(Vs0, Vs).
 vars_atomes(Sel, Vs) :- findall(V, ( member(_-A, Sel), atome(A), sous_terme(A, V) ), Vs0), sort(Vs0, Vs).
 
-evenementielle(F, V) :- feuilles(F, Ls), member(A, Ls), ( A = evenement(V0, _) ; A = role(V0, _, _) ), V0 == V, !.
+evenementielle(F, V) :-
+    feuilles(F, Ls), member(A, Ls), ( A = evenement(V0, _) ; A = role(V0, _, _) ; A = complement(V0, _, _) ), V0 == V, !.
 domaine(G, F, V, X) :-
     (   evenementielle(F, V) -> setof(E, P^Pa^member(evenement(E, P, Pa), G), Es), member(X, Es)
     ;   setof(R, representant_de(G, R), Rs), member(X, Rs)
@@ -193,7 +194,7 @@ present_auteur(G, E) :- qualifie(G, E, pos, represente, auteur), !.
 % rien n'est dit d'une entité niée que son type (§ 1)
 seule_le_type(G, E) :-
     \+ member(nom(_, E, _, _), G), \+ member(propriete(_, E, _, _), G), \+ member(relation(_, E, _, _, _), G),
-    \+ member(relation(_, _, _, E, _), G), \+ member(role(_, _, E), G), \+ member(nombre(E, _), G),
+    \+ member(relation(_, _, _, E, _), G), \+ member(role(_, _, E), G), \+ member(complement(_, _, E), G), \+ member(nombre(E, _), G),
     \+ member(distinct(E, _), G), \+ member(distinct(_, E), G).
 % selon le mode : tout énonciateur (la valeur de Belnap), ou l'auteur seulement (la certification)
 qual(G, any, A, Pol, Ctx) :- qualifie(G, A, Pol, Ctx, _).
@@ -347,7 +348,10 @@ touche(C, evenement(V, P), v, P, N, W2, Q) :-
     member(evenement(V, _, _), G), qualifie(G, V, pos, represente, _),
     member(evenement(N, W2, _), G), N \== V, qualifie(G, N, neg, represente, Q),
     forall(member(role(N, Ro, E), G),
-           ( present(G, E), member(role(V, Ro, E2), G), composante(G, [E], [E], Cl), memberchk(E2, Cl) )).
+           ( present(G, E), member(role(V, Ro, E2), G), composante(G, [E], [E], Cl), memberchk(E2, Cl) )),
+    % la description niée comprend les compléments (§ 1.1) : la même préposition, vers un membre de la même classe
+    forall(member(complement(N, Lp, E), G),
+           ( present(G, E), member(complement(V, Lp, E2), G), composante(G, [E], [E], Cl), memberchk(E2, Cl) )).
 touche(C, relation(R1, Re, R2), r, Re, A, W2, Q) :-
     C = ctx(_, G, _, _, _),
     member(relation(A, E1, W2, E2, _), G), dans_la_classe(G, E1, R1), dans_la_classe(G, E2, R2),
@@ -436,6 +440,13 @@ base(C, S, evenement(X, Pr), Mo, b(V, V, P, V, evenement(X, W), [], [], lex(v, W
 base(C, S, role(X, Ro, Y), Mo, b(role(V, Ro, E), E, P, role(V, Ro, E), role(X, Ro, Y), [E], [V], role)) :-
     C = ctx(_, G, _, _, _),
     val(S, X, V), val(S, Y, R), member(role(V, Ro, E), G), dans_la_classe(G, E, R), member(evenement(V, _, P), G),
+    qual(G, Mo, V, pos, represente), pres(G, Mo, E).
+% un complément : l'état de son événement et son participant présent, comme un rôle ; la préposition égale, dans la seule
+% langue du texte (LT = LQ)
+base(C, S, complement(X, Prep, Y), Mo,
+     b(complement(V, Prep, E), E, P, complement(V, Prep, E), complement(X, Prep, Y), [E], [V], complement)) :-
+    C = ctx(_, G, LT, LQ, _), LT == LQ,
+    val(S, X, V), val(S, Y, R), member(complement(V, Prep, E), G), dans_la_classe(G, E, R), member(evenement(V, _, P), G),
     qual(G, Mo, V, pos, represente), pres(G, Mo, E).
 base(C, S, relation(X, Re, Y), Mo, b(A, E1, P, A, relation(X, W, Y), [E1, E2], [], lex(r, W, Re))) :-
     C = ctx(_, G, _, _, _),
@@ -799,6 +810,7 @@ lien_de(C, lex(Cat, W, T), O, B, Lien, Hs, occ(O, Cat, W, S0, B)) :-
 lien_de(C, nom(Cl, Ks), O, _, Lien, Hs, nomocc(O, Cl, Ks)) :-
     liens_nom(C, O, Cl, Ks, Liens), member(lien(Lien, Hs), Liens).
 lien_de(_, role, _, _, egal, [], nolex).
+lien_de(_, complement, _, _, egal, [], nolex).
 
 % les combinaisons de candidats, dans l'ordre lexicographique des atomes ; la première qui satisfait les
 % incompatibilités INC-1 à INC-4 (hypothèses des contraintes comprises)
