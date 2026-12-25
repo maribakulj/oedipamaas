@@ -110,7 +110,7 @@ de rang 1 et par une de rang 2, donc de rang 1. Les sens de concept sont ceux de
 
 **Précision 0.3.2 (25/12, avant l'implémentation).** Avec la règle 0.2, dans les deux modes, un jugement de la
 configuration qui désigne une lexicalisation DBnary dont le couple est de rang 2 est une **erreur de configuration**
-(code 2, avant toute construction, avec le couple et le jugement nommés). Elle remplace l'`INV-J1` de `cache` et
+(code 2, avant l’écriture de tout K, après les importations, avec le couple et le jugement nommés). Elle remplace l'`INV-J1` de `cache` et
 l'attestation silencieuse de `visible_marque`. La raison : un jugement peut rendre un fait contesté, et un fait contesté
 cite aussi la relation rejetée qui le contredit. Un fait pourrait alors être de rang 1 dans la vue marquée tout en
 étant invisible dans l'état B (revue du fil du banc, `/mnt/project-files/revues_2512/rangs/REVUE_REVISION5.md`). Juger

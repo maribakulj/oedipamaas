@@ -925,6 +925,20 @@ test(selecteur_rel_d_une_relation_de_rang_1,
     jugement_texte(j_rel1, rel(R), St, J), construit(principal, V, J, K),
     manquements_a_l_accord(K, R, St, Ms).
 
+% N3 (revue de la PR #133) : une entrée à DEUX couples de rang 2 (duo : 90000003 et 90000004) ; un jugement sur le second est refusé
+% comme sur le premier, par lexicalisation/3 et par rel(Id), et le couple nommé est le sien, pas l'autre. Les deux sont essayés, chacun
+% dans sa configuration : le « second » est couvert quel que soit l'ordre interne des alignements
+test(un_jugement_sur_chacun_des_deux_couples_de_rang_2_d_une_entree,
+     [forall(( mode_02(V), statut_juge(St), member(Forme, [couple, rel]),
+               member(N-Autre, [90000004-90000003, 90000003-90000004]) )), true(Ms == [])]) :-
+    couples_du_jeu(principal, 2, R2), findall(X, member(duo-1-X, R2), [90000003, 90000004]),
+    ( Forme == couple -> selecteur_couple(duo-1-N, Sel)
+    ; termes_k(principal, vm, Ts0), relation_du_couple(Ts0, duo-1-N, R), memberchk(rang_relation(R, 2), Ts0), Sel = rel(R) ),
+    jugement_texte(j_second, Sel, St, J), construit(principal, V, J, K),
+    manquements_au_refus(K, j_second, duo-1-N, Ms0),
+    K = k(_, Err, _, _, _, _, _, _), concept_n(Autre, CAutre),
+    ( sub_string(Err, _, _, _, CAutre) -> Ms = [autre_couple_nomme(CAutre)|Ms0] ; Ms = Ms0 ).
+
 % cas limites : un jugement de rang 1 à côté d'un jugement de rang 2 ; la configuration est refusée et nomme le fautif
 test(un_rang_1_a_cote_ne_fait_pas_passer_la_configuration,
      [forall(( mode_02(V), member(Ordre, [avant, apres]) )), true(Ms == [])]) :-

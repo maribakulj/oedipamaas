@@ -1,4 +1,6 @@
 % La configuration du K « Iconclass » 0.4 : le périmètre P1 de l'étude de périmètre (/home/user/donnees/k/etude_perimetre_fr/ETUDE.md), en mode COMPLET.
+% PASSE 2 de la sortie à deux rangs : identique à iconclass_04.pl (passe 1, état B, `cache`) sauf le nom, redaction_fichier et
+% config(pivot_rang_2, visible_marque) (docs/PIVOT_SENS_A_SENS.md, § 3 bis et § 4 ; test_configs_deux_passes.pl le contrôle).
 % Des termes Prolog en forme canonique (aucun opérateur), lus par lire_k.pl avec le schéma `config`.
 %
 % Ce qui diffère de configs/complet.pl (mêmes ressources, mêmes licences, aucun jugement, aucun postulat) :
