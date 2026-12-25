@@ -17,6 +17,10 @@
         pivot_rang_2 de sa passe (cache en passe 1, visible_marque en passe 2), empreinte_k, k_nomme, mode et usage ; versions.k de
         chaque ligne de la passe est la version de K recalculée de ces quatre derniers termes, comme la commande la calcule
         (Révision 7, G5) ;
+      - empreinte_k est le dernier terme du manifeste et l'empreinte des termes qui le précèdent, dont les deux ci-dessus et la
+        somme de k.pl : elle est recalculée par connaissances_k:verifier_manifeste/1, la fonction même du chargeur (Révision 8) ;
+        un manifeste retouché sans elle est refusé (manifeste_incoherent), et une empreinte recalculée change la version de K,
+        que les lignes ne portent pas ;
       - avec une passe 2, les deux manifestes déclarent les mêmes entrées (Révision 7, G4) : empreinte_code, version_constructeur,
         version_specification, k_nomme, empreinte_jugements, mode, usage, ressource, licence, regle_passage, regle_statut,
         regle_exhaustivite, regle_pivot_dbnary, index, obligation, historique_aucun et fichier, égaux comme ensembles de termes, sauf le fichier de la
@@ -43,8 +47,10 @@
     complet_diagnostic et interruption_diagnostique suivent la somme des deux.
     Condition d'emploi (F4) : la passe 1 est le K de règle 0.2 sans les sens de second rang, la passe 2 le même K marqué. La
     règle, le sort du rang 2 et les entrées sont contrôlés par les manifestes ; l'outil ne contrôle pas une différence de
-    configuration qui ne lit aucun fichier et ne change aucun terme comparé (empreinte_configuration diffère nécessairement),
-    ni le manifeste contre sa propre empreinte.
+    configuration qui ne lit aucun fichier et ne change aucun terme comparé (empreinte_configuration diffère nécessairement).
+    Les empreintes ne sont pas une authentification : un manifeste réécrit avec son empreinte recalculée et des sorties accordées
+    à lui (versions.k réécrit, ou commande exécutée sur ce manifeste) n'est pas détecté. k.pl n'est pas relu : la commande a
+    contrôlé sa somme contre le manifeste au chargement.
     Mémoire : une sortie réelle dépasse la pile (quelques Mo par document). Les entrées sont lues deux fois : d'abord un résumé par
     ligne (les contrôles entre les passes), puis un document à la fois pour la fusion, écrite au fil de l'eau dans un fichier
     « .partiel », renommé après le dernier contrôle et supprimé sinon. */
@@ -60,6 +66,8 @@
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle/protocole', P), use_module(P, [valider_sortie/2]).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/k/lire_k', P), use_module(P, [lire_fichier_k/3]).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/k/commun_k', P), use_module(P, [version_de_k/6]).
+% le code du chargeur seul, pour verifier_manifeste/1 (non exportée) : aucun K n'est chargé
+:- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/k/connaissances_k', P), use_module(P, []).
 :- initialization(main, main).
 
 :- multifile prolog:message//1.
@@ -143,10 +151,16 @@ manifeste_de(Passe, Dossier, m(Fichier, H, Version, Termes)) :-
     valeur_du_manifeste(Passe, Fichier, Termes, mode, Mode),
     valeur_du_manifeste(Passe, Fichier, Termes, usage, Usage),
     terme_du_manifeste(Passe, Fichier, Termes, k_nomme(NomK, _, _, _, Perimetre, _)),
+    % après les contrôles terme à terme, pour que chacun garde son erreur propre
+    manifeste_de_son_empreinte(Passe, Fichier, Termes),
     version_de_k(NomK, H, Mode, Perimetre, Usage, V),
     format(string(Version), "~w", [V]).
 attendu_du_manifeste(passe_1, pivot_sens_a_sens_0_2, cache).
 attendu_du_manifeste(passe_2, pivot_sens_a_sens_0_2, visible_marque).
+% Révision 8 : le manifeste est celui de sa propre empreinte, comme le chargeur l'exige
+manifeste_de_son_empreinte(Passe, Fichier, Termes) :-
+    catch(connaissances_k:verifier_manifeste(Termes), error(k_lecture(_, manifeste, Detail), _),
+          erreur(manifeste_incoherent(Passe, Fichier, Detail))).
 % le terme du manifeste de ce foncteur, présent une seule fois : absent (un K antérieur aux rangs) ou répété, aucun choix n'est fait
 terme_du_manifeste(Passe, Fichier, Termes, Terme) :-
     functor(Terme, Nom, Arite),

@@ -221,11 +221,13 @@ les deux comptes : leur somme n'est pas un nombre de codes distincts.
 (mêmes configuration, graines et commit, hors l'option de marquage). En production, les configurations des deux passes sont
 `oedipamaas/k/configs/iconclass_04.pl` (règle 0.2, `cache`) pour la passe 1 et `oedipamaas/k/configs/iconclass_04_marque.pl`
 (règle 0.2, `visible_marque`, même K nommé) pour la passe 2 ; elles sont apportées par la PR 133. Les manifestes contrôlent la
-règle de pivot, le sort du rang 2, les entrées des deux K (ci-dessous) et l'appartenance de chaque ligne à son K. **Ne sont pas
-contrôlés** : une différence entre les deux configurations qui ne lit aucun fichier et ne change aucun terme comparé
-(`empreinte_configuration` diffère nécessairement et le manifeste ne garde qu'elle) ; que chaque manifeste correspond à sa
-propre `empreinte_k` (un manifeste modifié à la main n'est pas détecté par ce contrôle) ; le commit, au-delà de
-`empreinte_code`.
+règle de pivot, le sort du rang 2, les entrées des deux K (ci-dessous), la cohérence de chaque manifeste avec son
+`empreinte_k` et l'appartenance de chaque ligne à son K. **Ne sont pas contrôlés** : une différence entre les deux
+configurations qui ne lit aucun fichier et ne change aucun terme comparé (`empreinte_configuration` diffère nécessairement et
+le manifeste ne garde qu'elle) ; une falsification recalculée (les empreintes ne sont pas une authentification : un manifeste
+réécrit avec sa nouvelle `empreinte_k`, accompagné de sorties dont `versions.k` est réécrit, ou sur lequel la commande a été
+exécutée, est accepté) ; `k.pl`, que la fusion ne relit pas (la commande a contrôlé sa somme contre le manifeste au
+chargement) ; le commit, au-delà de `empreinte_code`.
 
 Contrôles, sans repli : une erreur nommée `fusion_rangs(…)`, code de sortie 1, rien n'est écrit (code 2 pour une erreur
 d'usage ou un fichier illisible).
@@ -238,6 +240,11 @@ d'usage ou un fichier illisible).
   commande la calcule (`version_de_k/6` : nom et périmètre du K nommé, mode, usage, `empreinte_k`), et non plus seulement
   porteur de « `empreinte(H)` ». Un terme absent (K antérieur aux rangs) ou répété, une autre valeur, une autre version, un
   manifeste absent ou mal formé : erreur nommée.
+- `empreinte_k` est le dernier terme du manifeste et l'empreinte de tous les termes qui le précèdent (règle de pivot, sort du
+  rang 2 et somme de `k.pl` compris). La fusion la recalcule par la fonction du chargeur
+  (`connaissances_k:verifier_manifeste/1`, sans charger K) ; sinon erreur `manifeste_incoherent` : un manifeste de règle 0.1
+  réécrit à la main en 0.2 est refusé. S'il est réécrit avec une empreinte recalculée, la version de K change, et les lignes
+  produites avant ne la portent pas.
 - Avec une passe 2, **les deux K ont les mêmes entrées** : les termes suivants des deux manifestes sont égaux, comparés comme
   des ensembles (ordre indifférent) : `empreinte_code`, `version_constructeur`, `version_specification`, `k_nomme`,
   `empreinte_jugements`, `mode`, `usage`, `ressource`, `licence`, `regle_passage`, `regle_statut`, `regle_exhaustivite`,
