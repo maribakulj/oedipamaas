@@ -452,12 +452,19 @@ versions_a1912(_{moteur: "1.3.0", noyau: "0.4", regles: "sha256:ab", base: "icon
                  k_mode: _{mode: "attestees_seules", options: [], usage: "normal"}, langues: _{texte: "en", requete: "en"}}).
 couts_a1912(_{lecture: 12, compilation: 3, indexation: 4, raisonnement: 50, verification: 7}).
 
-document_de(Js, Ec, Doc) :-
-    versions_a1912(V), couts_a1912(Cs),
+document_de(Js0, Ec, Doc) :-
+    maplist(sans_rang_1_7, Js0, Js), versions_a1912(V), couts_a1912(Cs),
     Doc = _{protocole: "1.3", document: "d1", raisonneur: "noyau-0.4",
             qualification: "noyau 0.4, non qualifié pour la production ; une famille justifiée",
             versions: V, complet: true, complet_diagnostic: true, interruption: null, interruption_diagnostique: null,
             codes: Js, ecartes: Ec, diagnostic: null, couts_ms: Cs, erreur: null}.
+
+% la 1.7 ajoute `usage.rang` et le `rang` des preuves (1 ici : ces K ne publient aucun second rang), hors de la forme des versions antérieures
+sans_rang_1_7(C0, C) :-
+    get_dict(usage, C0, U0), del_dict(rang, U0, R, U), assertion(R == 1),
+    get_dict(satisfaction, C0, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_rang_1_7, Ps0, Ps),
+    C = C0.put(usage, U).put(satisfaction, S0.put(preuves, Ps)).
+preuve_sans_rang_1_7(P0, P) :- del_dict(rang, P0, R, P), assertion(R == 1).
 
 test(un_document_a_fondements_postulat_est_accepte, [forall(member(Mode, [complet, attestees_seules]))]) :-
     executer_cas(cp_02, Mode, Js, Ec), fondements_ecartes(Ec, Fs), assertion(memberchk("postulat(p_clot_david)", Fs)),

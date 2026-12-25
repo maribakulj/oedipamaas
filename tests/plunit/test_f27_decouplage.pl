@@ -614,6 +614,13 @@ sup([K|Ks], D0, D) :- get_in(K, D0, X0), sup(Ks, X0, X), ( is_dict(D0) -> put_di
 get_in(K, D, X) :- ( is_dict(D) -> get_dict(K, D, X) ; nth0(K, D, X) ).
 set_nth(I, L0, X, L) :- length(P, I), append(P, [_|S], L0), append(P, [X|S], L).
 
+% la 1.7 ajoute `usage.rang` et le `rang` des preuves (1 ici : ces K ne publient aucun second rang), hors de la forme des versions antérieures
+sans_rang_1_7(C0, C) :-
+    get_dict(usage, C0, U0), del_dict(rang, U0, R, U), assertion(R == 1),
+    get_dict(satisfaction, C0, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_rang_1_7, Ps0, Ps),
+    C = C0.put(usage, U).put(satisfaction, S0.put(preuves, Ps)).
+preuve_sans_rang_1_7(P0, P) :- del_dict(rang, P0, R, P), assertion(R == 1).
+
 valide(D, Es) :- protocole:valider_sortie(D, Es).
 % un document tel que la commande le valide : après l'aller-retour JSON (les atomes deviennent des chaînes à l'écriture)
 valide_apres_json(D0, Es) :-
@@ -627,7 +634,7 @@ nomme_oui(Es, A, R) :- ( nomme(Es, A) -> R = oui ; R = non ).
 % document ; interruption_diagnostique : nul, ou {cause, necessaires_interrompues} avec le nombre de codes, sans_suffisante compris, dont
 % la Q_n est interrompue) ; la cause d'un budget épuisé est "budget"
 document_de_la_traduction(R, Res, Doc) :-
-    champs(Res, Js, Ec, _, Co), doc_13(D0), nb_interrompues(R, NI),
+    champs(Res, Js0, Ec, _, Co), maplist(sans_rang_1_7, Js0, Js), doc_13(D0), nb_interrompues(R, NI),
     ( cd_document(R) -> Cd = true, Idiag = null ; Cd = false, Idiag = _{cause: "budget", necessaires_interrompues: NI} ),
     ( Co == true -> Int = null, Ec1 = Ec ; Int = _{cause: "budget", phase: "satisfaction"}, Ec1 = null ),
     Doc = D0.put(_{codes: Js, complet: Co, interruption: Int, ecartes: Ec1, complet_diagnostic: Cd, interruption_diagnostique: Idiag}).
@@ -911,7 +918,7 @@ meme_champ(Notation, Ch, J1, J2) :-
 % la comparaison de la sortie 1.3 d'un calcul R avec la sortie de main sur la vue 1.2 de R
 comparer_avec_main(K, R) :-
     charger_main,
-    verdicts_de(R, Vs), traduire(K, "normal", R, Vs, ResN), champs(ResN, JsN, EcN, SSN, CoN),
+    verdicts_de(R, Vs), traduire(K, "normal", R, Vs, ResN), champs(ResN, JsN17, EcN, SSN, CoN), maplist(sans_rang_1_7, JsN17, JsN),
     maplist(code_vue_1_2, R, R12),
     sortie_noyau:kctx_de(K, "normal", KC),
     sortie_noyau_main:codes_vers_json(essai, reglage(10, 30000, [], Vs), R12, KC, sortie(JsO, EcO, SSO, CoO)),
@@ -948,7 +955,7 @@ test(i_f27_5_echeance_passee) :-                              % le cas d'une éc
 test(i_f27_2_calcul_complet_meme_sortie_aux_champs_nouveaux_pres) :-
     avec_fj(( executer_docc([], K, R), charger_main, verdicts_de(R, Vs),
               assertion(\+ member(code(_, _, _, annexe(_, interrompue(_))), R)), assertion(cs_document(R)),
-              traduire(K, "normal", R, Vs, ResN), champs(ResN, JsN, EcN, SSN, CoN),
+              traduire(K, "normal", R, Vs, ResN), champs(ResN, JsN17, EcN, SSN, CoN), maplist(sans_rang_1_7, JsN17, JsN),
               sortie_noyau:kctx_de(K, "normal", KC),
               sortie_noyau_main:codes_vers_json(essai, reglage(10, 30000, [], Vs), R, KC, sortie(JsO, EcO, SSO, CoO)),
               assertion(CoN == CoO), assertion(CoN == true), assertion(EcN =@= EcO), assertion(SSN == SSO),
@@ -1162,11 +1169,11 @@ doc_13_diagnostic_interrompu_valide(D) :- doc_13_diagnostic_interrompu(D), valid
 
 :- begin_tests(protocole_1_3).
 
-test(la_version_ecrite_est_la_1_6_et_la_1_3_reste_connue) :-          % étape 0 de la V1 : la commande écrit la 1.6 ; la 1.3 reste une version connue
-    protocole:version_protocole(V), assertion(V == "1.6"),
-    protocole:versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]).
+test(la_version_ecrite_est_la_1_7_et_la_1_3_reste_connue) :-          % deux rangs : la commande écrit la 1.7 ; la 1.3 reste une version connue
+    protocole:version_protocole(V), assertion(V == "1.7"),
+    protocole:versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]).
 test(le_document_1_3_conforme_est_accepte) :- doc_13(D), valide(D, Es), assertion(Es == []).
-test(une_version_inconnue_est_refusee, [forall(member(V, ["1.7", "2.0", "1.12", "1", "1.3.0"]))]) :-
+test(une_version_inconnue_est_refusee, [forall(member(V, ["1.8", "2.0", "1.12", "1", "1.3.0"]))]) :-
     doc_13_valide(D0), maj([protocole], V, D0, D), valide(D, Es), nomme_oui(Es, protocole, R), assertion(V-R == V-oui).
 
 % --- les champs exigés ---

@@ -1,8 +1,8 @@
 # Le pivot de traduction : un sens vers un sens (règle `pivot_sens_a_sens_0_2`, 25/12)
 
-Statut : spécification 0.2 (précisions 0.2.1), écrite avant l'implémentation et avant la mesure ; adoption proposée le 25/12, activation différée (§ 4). Elle répond à la première correction de
-l'analyse des 160 codes faux de l'étape 0 (`docs/mesures/CAUSES_FAUX_ETAPE0_2512.md` de la PR 127, § 3 et § 4). Elle est livrée sur option.
-Son activation en production attend la sortie à deux rangs (§ 4).
+Statut : spécification 0.2 (précisions 0.2.1), écrite avant l'implémentation et avant la mesure ; adoptée le 25/12 avec la sortie à deux rangs (§ 4). Elle répond à la première correction de
+l'analyse des 160 codes faux de l'étape 0 (`docs/mesures/CAUSES_FAUX_ETAPE0_2512.md` de la PR 127, § 3 et § 4). Elle est employée en production
+avec la sortie à deux rangs (§ 4).
 
 ## 1. Le défaut de la règle 0.1
 
@@ -60,7 +60,7 @@ sens attaché ne donnent jamais de rang 1.
   redeviennent ouverts, et 64 restent comptés comme couverts sans déterminer le synset (39 traductions, 29 couples). Ne
   les rouvrir demanderait que le compilateur ne couvre que les sens nommés par `determination/2`, ce qui n'est pas fait.
 - Un jugement qui désigne une lexicalisation DBnary de rang 2 ne trouve pas de relation : la violation `INV-J1`
-  existante est gardée, sans repli. Les configurations Iconclass n'ont aucun jugement. Rétablir une relation par un
+  existante est gardée, sans repli. *(Remplacé par la précision 0.3.2 : c'est désormais une erreur de configuration.)* Les configurations Iconclass n'ont aucun jugement. Rétablir une relation par un
   jugement serait une décision distincte, non prise ici.
 - Les outils qui lisent `alignement/10` pour d'autres fins ignorent le statut `rang_inferieur` et ne prennent dans `Via`
   que des traductions.
@@ -108,17 +108,33 @@ Résultats sur le K du 19/12 (`visible_marque`) : 57 855 relations de rang 2 ; 2
 164 783 de rang 1, exactement ceux de `cache` (I9), et 35 856 de rang 2 ; 21 103 sens portés à la fois par une relation
 de rang 1 et par une de rang 2, donc de rang 1. Les sens de concept sont ceux de la 0.1 (I8).
 
-Limite : en `visible_marque`, un jugement peut désigner une relation de rang 2. Elle est alors attestée et marquée de
-rang 2. Aucune configuration Iconclass n'a de jugement, et ce cas n'est pas tranché ici.
+**Précision 0.3.2 (25/12, avant l'implémentation).** Avec la règle 0.2, dans les deux modes, un jugement de la
+configuration qui désigne une lexicalisation DBnary dont le couple est de rang 2 est une **erreur de configuration**
+(code 2, avant l’écriture de tout K, après les importations, avec le couple et le jugement nommés). Elle remplace l'`INV-J1` de `cache` et
+l'attestation silencieuse de `visible_marque`. La raison : un jugement peut rendre un fait contesté, et un fait contesté
+cite aussi la relation rejetée qui le contredit. Un fait pourrait alors être de rang 1 dans la vue marquée tout en
+étant invisible dans l'état B (revue du fil du banc, `/mnt/project-files/revues_2512/rangs/REVUE_REVISION5.md`). Juger
+un couple de rang 2 demande d'abord de décider ce que ce jugement change au rang, ce qui n'est pas fait ici. Aucune
+configuration Iconclass n'a de jugement.
+Lectures fixées avec l'implémentation : l'erreur vaut pour tout jugement de la configuration, quel que soit son statut
+ou son périmètre, et pour les sélecteurs `lexicalisation(dbnary_fr, E, C)` et `rel(Id)` qui portent l'identifiant de la
+relation de rang 2 (y compris en `cache`). Aucun `k.pl`, manifeste ni rapport de violations n'est écrit. Un `rel(Id)` qui
+porte l'identifiant que la règle 0.1 donnerait au couple ne désigne aucune relation d'un K 0.2 : il reste une `INV-J1`.
 
 ## 4. Choix de la règle
 
 `config(regle_pivot_dbnary, R)` dans la configuration de K, avec R = `pivot_traduction_anglaise_0_1` (défaut, le
 comportement actuel, octet pour octet) ou `pivot_sens_a_sens_0_2`. Le manifeste de K nomme la règle employée.
 
-**Adoption proposée (25/12).** La mesure (`docs/mesures/MESURE_PIVOT_2512.md`) satisfait le critère figé. L'activation dans
-la configuration de production est différée jusqu'à ce que la sortie rende les codes de rang 2 : activée seule, la règle
-ferait disparaître ces codes, ce que « qualifier sans retirer » exclut. Le défaut du code reste la règle 0.1.
+**Adoption (25/12).** La mesure (`docs/mesures/MESURE_PIVOT_2512.md`) satisfait le critère figé. Le contrôle réel des
+deux rangs (fil du banc, `/mnt/project-files/rangs_2512/controle_reel/RESULTATS_CONTROLE_RANGS_2512.md`) donne un rang 1
+égal à l'état B sur 399 documents sur 400 (le seul écart vient d'un document interrompu par le délai dans la mesure de
+B) et un rang 2 égal à A − B (39 688 codes). La production emploie donc deux configurations :
+`oedipamaas/k/configs/iconclass_04.pl` (règle 0.2, `cache` : passe 1) et `iconclass_04_marque.pl` (règle 0.2,
+`visible_marque` : passe 2), fusionnées par la sortie à deux rangs (protocole de sortie 1.7). **Ces configurations ne
+s'emploient qu'avec cette sortie** : la passe 1 seule ferait disparaître les codes de rang 2. Pour revenir à l'état
+antérieur, on remet `pivot_traduction_anglaise_0_1` dans `iconclass_04.pl` et on n'emploie pas la passe 2. Le défaut du
+code reste la règle 0.1. Coût : environ 4,4 fois l'état B seul, ou 2,2 fois l'état A.
 
 ## 5. Invariants (contrôlés par les tests)
 

@@ -1,7 +1,8 @@
 :- encoding(utf8).
 /*  La règle `pivot_sens_a_sens_0_2` du pivot de DBnary : un sens français vers un synset, ou rien au premier rang.
-    Source des attentes : docs/PIVOT_SENS_A_SENS.md (§§ 2 à 5 et précisions 0.2.1 du § 3 ; invariants I1 à I7) et, pour le
-    jugement qui vise une relation absente, docs/SPECIFICATION_K.md (§ 6.4, INV-J1). Aucune attente n'est tirée de la sortie de la
+    Source des attentes : docs/PIVOT_SENS_A_SENS.md (§§ 2 à 5 et précisions 0.2.1 du § 3 ; invariants I1 à I7 ; précision 0.3.2
+    du § 3 bis pour un jugement sur un couple de rang 2 : erreur de configuration, qui remplace la lecture 0.2.1 « violation
+    INV-J1 ») et, pour le jugement qui vise une relation absente, docs/SPECIFICATION_K.md (§ 6.4, INV-J1). Aucune attente n'est tirée de la sortie de la
     modification. La seule valeur gelée (I4) est la sortie du transformer d'AVANT la modification (origin/main), que la spécification
     désigne comme référence du comportement par défaut. Données : toutes synthétiques et inventées.
 
@@ -891,7 +892,10 @@ ecrire_config(D, R, Jugements, Config) :-
     ; process_create(path(zip), ['-q', '-X', '-j', Zip, FH, FS, FT], [process(Pz)]), process_wait(Pz, exit(0)) ),
     maplist([F, H]>>empreinte_fichier(F, H), [N, W, DO, DE, DL, Zip], [HN, HW, HDO, HDE, HDL, HZ]),
     chemin(D, wn, RWn), chemin(D, omw, ROmw), chemin(D, dbnary, RDb), chemin(D, aat, RAat),
-    ( R == aucune -> Regle = [] ; Regle = [config(regle_pivot_dbnary, R)] ),
+    (   R == aucune -> Regle = []
+    ;   R = mode(Rg, Mode) -> Regle = [config(regle_pivot_dbnary, Rg), config(pivot_rang_2, Mode)]
+    ;   Regle = [config(regle_pivot_dbnary, R)]
+    ),
     Cfg0 = [
         config(nom_de_la_configuration, 'pivot synthetique'),
         config(pivot, wordnet30),
@@ -988,12 +992,23 @@ jugement_texte(Id, Mot, N, Statut, Texte) :-
                                              iconographie_fr, guide_0_1, '2026-11-29', 'justification de l essai', [])]).
 k_juge(Regle, Id, Mot, N, Statut, K) :- jugement_texte(Id, Mot, N, Statut, J), k(jugee(Regle, J), K).
 
-% une seule INV-J1 primaire ; son objet est le jugement gardé dans K (identifiant renommé par K), son détail la lexicalisation visée
-inv_j1(S, Ts, Mot, N, Statut) :-
+% une seule INV-J1 primaire ; son objet est le jugement gardé dans K (identifiant renommé par K), son détail le sélecteur visé
+inv_j1(S, Ts, Selecteur, Statut) :-
     violations_ecrites(S, Vs), findall(O-D, member(violation('INV-J1', primaire, O, D), Vs), [jugement(Id)-Detail]),
     memberchk(jugement(Id, _, Statut, _, _, _, _, _, _, _), Ts),
-    concept_n(N, C), memberchk(entree(dbnary_fr, _, E, Mot, _, _), Ts),
-    once(sub_term(lexicalisation(dbnary_fr, E, C), Detail)).
+    once(sub_term(Selecteur, Detail)).
+% § 3 bis, 0.3.2 : les trois écritures de la règle 0.2 (option absente, c'est-à-dire `cache` ; `cache` ; `visible_marque`)
+ecriture_02(pivot_sens_a_sens_0_2).
+ecriture_02(mode(pivot_sens_a_sens_0_2, cache)).
+ecriture_02(mode(pivot_sens_a_sens_0_2, visible_marque)).
+% les manquements à l'erreur de configuration : code 2 ; rien d'écrit (ni k.pl, ni manifeste, ni violations : « avant toute
+% construction ») ; le message nomme le jugement et le couple (entrée, synset)
+manquements_au_refus(k(Code, Err, _, S, _, _, _), Id, Mot, N, Ms) :-
+    iri_entree(Mot, E), concept_n(N, C),
+    findall(M, manque_au_refus(Code, Err, S, [Id, E, C], M), Ms).
+manque_au_refus(Code, _, _, _, code(Code)) :- Code \== 2.
+manque_au_refus(_, _, S, _, ecrit(F)) :- member(F, ['k.pl', 'manifeste.pl', 'violations.pl']), chemin(S, F, P), exists_file(P).
+manque_au_refus(_, Err, _, Noms, non_nomme(X)) :- member(X, Noms), \+ sub_string(Err, _, _, _, X).
 relation_dbnary(Ts, Mot, N, IdRel) :-
     concept_n(N, C), member(entree(dbnary_fr, _, E, Mot, _, _), Ts),
     member(relation(IdRel, lexicalisation, [e(dbnary_fr, _, E), C], _, _, _), Ts), !.
@@ -1070,32 +1085,44 @@ test(k_0_2_le_noyau_voit_le_sens_ouvert_a_cote_du_rang_1) :-
 test(k_0_1_le_second_sens_est_couvert) :-
     r01(V), k_termes(V, Ts), ouverts_k(Ts, L), \+ memberchk(duo-_, L).
 
-% --- précision 0.2.1 / INV-J1 : un jugement qui désigne une lexicalisation de rang 2 ---------------------------------------------
-% témoin positif : sous la 0.1 la relation existe, le jugement s'applique
-test(j1_sous_la_0_1_le_jugement_trouve_sa_relation, [true(Code-St == 0-attestee)]) :-
-    k_juge(pivot_traduction_anglaise_0_1, j_truc, truc, 90000005, attestee, k(Code, _, _, S, Ts, _, _)),
+% --- précision 0.3.2 : un jugement qui désigne une lexicalisation DBnary de rang 2 est une erreur de configuration --------------
+% témoin positif : sous la 0.1 la relation existe, le jugement s'applique (règle 0.1 inchangée), attesté comme rejeté
+test(j1_sous_la_0_1_le_jugement_trouve_sa_relation, [forall(member(St0, [attestee, rejetee])), true(Code-St == 0-St0)]) :-
+    atom_concat(j_truc_, St0, Id),
+    k_juge(pivot_traduction_anglaise_0_1, Id, truc, 90000005, St0, k(Code, _, _, S, Ts, _, _)),
     violations_ecrites(S, Vs), \+ member(violation('INV-J1', _, _, _), Vs),
     relation_dbnary(Ts, truc, 90000005, Rel), memberchk(qualification(Rel, St, _, _, _), Ts).
-test(j1_sous_la_0_2_le_jugement_sur_un_rang_2_est_une_violation_primaire, [true(Code == 1)]) :-
-    k_juge(pivot_sens_a_sens_0_2, j_truc, truc, 90000005, attestee, k(Code, _, _, S, Ts, _, _)),
-    inv_j1(S, Ts, truc, 90000005, attestee).
-test(j1_un_rejet_sur_un_rang_2_est_aussi_une_violation, [true(Code == 1)]) :-
-    k_juge(pivot_sens_a_sens_0_2, j_truc_rejet, truc, 90000005, rejetee, k(Code, _, _, S, Ts, _, _)),
-    inv_j1(S, Ts, truc, 90000005, rejetee).
-% sans repli : le jugement est gardé, la relation n'est pas rétablie, le couple reste au rang 2, le K n'est pas chargeable
-test(j1_aucun_repli_silencieux) :-
-    k_juge(pivot_sens_a_sens_0_2, j_truc, truc, 90000005, attestee, k(_, _, _, S, Ts, _, _)),
-    memberchk(jugement(_, _, attestee, personne(relectrice_a), _, _, _, _, _, _), Ts),
-    \+ relation_dbnary(Ts, truc, 90000005, _),
-    \+ member(lexicalisation_k('wn30:90000005-n', _, _, _, fr, _, _), Ts),      % (l'anglais « toma » de WordNet y reste, lui)
-    couples_k(Ts, 2, R2), memberchk(truc-90000005, R2), couples_k(Ts, 1, R1), \+ memberchk(truc-90000005, R1),
-    catch(( connaissances_k:charger(S) -> Issue = charge ; Issue = refuse ), error(_, _), Issue = refuse),
-    Issue == refuse.
-% cas limite : sur un couple de rang 1 le même jugement s'applique sans violation
-test(j1_sous_la_0_2_le_jugement_sur_un_rang_1_s_applique, [true(Code-St == 0-attestee)]) :-
-    k_juge(pivot_sens_a_sens_0_2, j_machin, machin, 90000001, attestee, k(Code, _, _, S, Ts, _, _)),
+test(j_032_sous_la_0_2_une_attestation_sur_un_rang_2_est_une_erreur_de_configuration,
+     [forall(ecriture_02(R)), true(Ms == [])]) :-
+    k_juge(R, j_truc, truc, 90000005, attestee, K),
+    manquements_au_refus(K, j_truc, truc, 90000005, Ms).
+test(j_032_sous_la_0_2_un_rejet_sur_un_rang_2_est_une_erreur_de_configuration,
+     [forall(ecriture_02(R)), true(Ms == [])]) :-
+    k_juge(R, j_truc_rejet, truc, 90000005, rejetee, K),
+    manquements_au_refus(K, j_truc_rejet, truc, 90000005, Ms).
+% sans repli : aucun K chargeable ne sort de la commande, et un jugement de rang 1 écrit à côté ne fait pas passer la configuration
+test(j_032_aucun_repli_silencieux, [forall(ecriture_02(R)), true(Ms-Issue == []-refuse)]) :-
+    jugement_texte(j_machin, machin, 90000001, attestee, J1), jugement_texte(j_truc, truc, 90000005, attestee, J2),
+    string_concat(J1, J2, J), k(jugee(R, J), K), K = k(_, _, _, S, _, _, _),
+    manquements_au_refus(K, j_truc, truc, 90000005, Ms),
+    catch(( connaissances_k:charger(S) -> Issue = charge ; Issue = refuse ), error(_, _), Issue = refuse).
+% cas limite : sur un couple de rang 1 le même jugement s'applique sans violation, sous les trois écritures
+test(j1_sous_la_0_2_le_jugement_sur_un_rang_1_s_applique,
+     [forall(( ecriture_02(R), member(St0, [attestee, rejetee]) )), true(Code-St == 0-St0)]) :-
+    atom_concat(j_machin_, St0, Id),
+    k_juge(R, Id, machin, 90000001, St0, k(Code, _, _, S, Ts, _, _)),
     violations_ecrites(S, Vs), \+ member(violation('INV-J1', _, _, _), Vs),
     relation_dbnary(Ts, machin, 90000001, Rel), memberchk(qualification(Rel, St, _, _, _), Ts).
+% un sélecteur rel(Id) avec l'identifiant que la 0.1 donne au couple : la relation n'existe pas en 0.2, INV-J1 (§ 6.4), le
+% jugement est gardé et ne s'applique à rien
+test(j1_sous_la_0_2_le_selecteur_rel_de_la_0_1_reste_une_inv_j1, [forall(ecriture_02(R)), true(Code == 1)]) :-
+    r01(V), k_termes(V, T01), relation_dbnary(T01, truc, 90000005, Rel01),
+    format(string(J), "~q.~n", [jugement(j_rel01, rel(Rel01), attestee, personne(relectrice_a), relecture_de_test,
+                                         iconographie_fr, guide_0_1, '2026-11-29', 'justification de l essai', [])]),
+    k(jugee(R, J), k(Code, _, _, S, Ts, _, _)),
+    inv_j1(S, Ts, rel(Rel01), attestee),
+    \+ member(relation(Rel01, _, _, _, _, _), Ts),
+    forall(( relation_dbnary(Ts, truc, 90000005, Rel), member(qualification(Rel, St, _, _, _), Ts) ), St == proposee).
 
 :- end_tests(pivot_k_integration).
 
