@@ -656,12 +656,36 @@ def test_invariance_a_PYTHONHASHSEED(tmp_path, entree):
     assert all(o == vus[0][1] for _, o in vus)
 
 
-@pytest.mark.parametrize("python", ["/usr/bin/python3.11", "/usr/bin/python3.12"])
-def test_invariance_a_la_version_de_python(tmp_path, entree, python):
-    assert os.path.exists(python)
+def _autres_interpretes():
+    """Interprètes python3.X présents sur la machine, d'une autre version que celui des tests (liste éventuellement vide :
+    les chemins varient d'une machine à l'autre, la CI n'a pas de python3.11)."""
+    vus = {}
+    for m in range(8, 16):
+        chemin = shutil.which("python3.%d" % m)
+        if chemin and (3, m) != sys.version_info[:2]:
+            vus[(3, m)] = chemin
+    return [vus[v] for v in sorted(vus)]
+
+
+def test_invariance_a_la_version_de_python(tmp_path, entree):
+    """Même tirage avec chaque autre version de Python présente ; dans tous les cas, l'ensemble tiré par cellule est
+    celui que la spécification calcule (sha256(G + ":" + id_code), K premiers rangs), ce qui ne dépend d'aucune version."""
     a = reussir(entree, 14, "g é", tmp_path / "a")
-    b = reussir(entree, 14, "g é", tmp_path / "b", python=python)
-    assert octets(a) == octets(b)
+    for i, python in enumerate(_autres_interpretes()):
+        b = reussir(entree, 14, "g é", tmp_path / ("b%d" % i), python=python)
+        assert octets(a) == octets(b), python
+    with open(entree, encoding="utf-8") as f:
+        lignes = list(csv.DictReader(f, delimiter="\t"))
+    cellules = defaultdict(list)
+    for l in lignes:
+        cellules[(l["vue"], l["famille"], l["langue"])].append(l["id_code"])
+    attendu = set()
+    for ids in cellules.values():
+        rangs = sorted(ids, key=lambda i: hashlib.sha256(("g é:" + i).encode("utf-8")).hexdigest())
+        attendu.update(rangs[:14])
+    with open(os.path.join(a, "tirage.tsv"), encoding="utf-8") as f:
+        tires = {l["id_code"] for l in csv.DictReader(f, delimiter="\t")}
+    assert tires == attendu
 
 
 # ====================================================================== 5. refus
