@@ -38,7 +38,7 @@
 :- use_module('../../oedipamaas/socle/interpretation', []).
 :- use_module('../../oedipamaas/k/cadres_verbaux', [cle_lemme/2]).
 
-:- dynamic sig/4, idf/3, ctx/5, cv_fait/1, hyper/2, mots_verbe/2.
+:- dynamic sig/4, idf/3, ctx/5, cv_fait/1, hyper/2, mots_verbe/2, sans_candidat/3.
 
 main(Argv) :-
     set_stream(user_output, encoding(utf8)), set_stream(user_error, encoding(utf8)),
@@ -352,8 +352,14 @@ classes_du_verbe(Candidats, fr, Lemme, Classes) :-
 
 synsets_de_verbe(Candidats, L, Lemme, Ids) :-
     atom_string(W0, Lemme), downcase_atom(W0, W),
-    (   get_assoc(k(L, v, W), Candidats, Cs) -> true ; Cs = [] ),
+    candidats_du_mot(Candidats, L, v, W, Cs),
     findall(I, ( member(I-N, Cs), memberchk(N, [wordnet, ouvert_wordnet]) ), I0), sort(I0, Ids).
+
+% les candidats de K d'un mot ; un mot absent de la liste du tirage est sans information : noté (compté au manifeste)
+candidats_du_mot(Candidats, L, Cat, W, Cs) :-
+    (   get_assoc(k(L, Cat, W), Candidats, Cs)
+    ->  true
+    ;   Cs = [], ( sans_candidat(L, Cat, W) -> true ; assertz(sans_candidat(L, Cat, W)) ) ).
 
 % 'wn30:00001740-v' <-> 200001740 (la numérotation de wn_fr.pl)
 numero_de_synset(Id, N) :-
@@ -426,7 +432,7 @@ sortes_du_mot(_, L, 'PRON', Forme, _, Sortes) :- !,
     ;   toutes_les_sortes(Sortes) ).
 sortes_du_mot(Candidats, L, 'NOUN', _, Lemme, Sortes) :- !,
     atom_string(W0, Lemme), downcase_atom(W0, W),
-    (   get_assoc(k(L, n, W), Candidats, Cs) -> true ; Cs = [] ),
+    candidats_du_mot(Candidats, L, n, W, Cs),
     findall(S, ( member(I-_, Cs), synset_de_nom(I), ( somebody(I) -> S = somebody ; S = something ) ), S0),
     sort(S0, S1),
     (   S1 == [] -> toutes_les_sortes(Sortes) ; Sortes = S1 ).
@@ -525,10 +531,11 @@ manifeste(F, Jeu, Tables, Ressources, Sorties, Occurrences, Sens) :-
     ( Etat0 == "" -> Etat = propre ; Etat = modifie ),
     length(Occurrences, NOcc), assoc_to_values(Sens, VS), append(VS, Tous), length(Tous, NSens),
     version_types(VT),
+    findall([La, Ca, Wa], sans_candidat(La, Ca, Wa), Absents0), sort(Absents0, Absents),
     get_time(Heure), format_time(string(Date), '%FT%T%:z', Heure),
     setup_call_cleanup(open(F, write, S, [encoding(utf8)]),
         json_write_dict(S, _{date: Date, depot_commit: Commit, depot_etat: Etat, occurrences: NOcc, sens: NSens,
-                             types: VT, outil: EOutil, modules: Modules, fichiers: Empreintes}, [width(0)]),
+                             types: VT, lemmes_sans_candidat: Absents, outil: EOutil, modules: Modules, fichiers: Empreintes}, [width(0)]),
         close(S)).
 
 prolog_load_context_fichier(F) :- source_file(main(_), F), !.
