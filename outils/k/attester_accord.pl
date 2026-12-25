@@ -11,6 +11,9 @@
                              témoins indépendants ; source ressource(T1+T2), méthode accord_independant_0_1 ; à donner à une configuration À PART
                              (une configuration qui les nomme, à écrire au versement) : rien n'entre dans le K de production (consigne du 17/12) ;
       provenance_lexicale.pl la provenance de chaque assertion lexicale française nominale témoignée : assertion/6 (accord.pl) et divergence/3 ;
+      ecarts_versions.pl     les écarts entre versions d'une même notation : ecart_versions/5 (document, § 2.6). Ils sont dans un fichier
+                             à part, et non dans provenance_lexicale.pl : les lecteurs de ce dernier (oedipamaas/typage/, étape 4)
+                             refusent tout terme qu'ils ne connaissent pas ;
       rapport.txt, MANIFESTE.pl : comptes, empreintes des entrées, du code et des sorties, version, date.
     Deux exécutions sur les mêmes entrées et la même date donnent les mêmes octets. Gardes (garde_sortie.pl) : une option inconnue
     est une erreur ; --sortie ne peut être ni le K lu, ni un dossier qui contient un k.pl, ni un dossier du dépôt.
@@ -186,10 +189,25 @@ jugement_accord(Sel, T1, T2, Ts, VLig, Date, jugement(Etiq, Sel, attestee, resso
     format(atom(T), '~q', [Sel]), crypto_data_hash(T, H, [algorithm(sha256), encoding(utf8)]), sub_atom(H, 0, 20, _, H20),
     atom_concat(acc_, H20, Etiq).
 
+% --- les écarts entre versions d'une même notation --------------------------------------------------------------------------
+% ecart_versions(Langue, Cle, iconclass(Notation), ConceptDeLaVersionAnglaise, ConceptsValides) : le libellé anglais de la notation
+% détermine un concept qui n'est pas parmi les concepts validés indépendamment du mot français de son libellé. Ce n'est PAS une
+% contradiction : le mot peut avoir d'autres sens que ceux qui sont validés (aucune clôture de l'inventaire français, décision du
+% 25/12, Q-C). L'écart est rapporté pour que la divergence des versions reste représentable ; il n'est jamais tranché.
+ecarts_de_versions(Assertions, Ecarts) :-
+    findall(K-C, member(assertion(fr, K, C, validee_independamment, _, _), Assertions), KV0), sort(KV0, KV),
+    findall(ecart_versions(fr, K, iconclass(N), C2, Cs),
+            ( member(assertion(fr, K, C2, _, _, Ts), Assertions),
+              member(temoin(fr, K, C2, iconclass, derivee, preuve(iconclass(N), _)), Ts),
+              findall(C, member(K-C, KV), Cs), Cs \== [], \+ memberchk(C2, Cs) ),
+            E0),
+    sort(E0, Ecarts).
+
 % --- les sorties ---------------------------------------------------------------------------------------------------------------------
 ecrire_sorties(Sortie, Assertions, Divergences, Jugements, originales(NTr, NAat, NIc), entrees(FK, FData, FicIc, FLig, VLig), Date) :-
     directory_file_path(Sortie, 'jugements_accord.pl', FJ),
     directory_file_path(Sortie, 'provenance_lexicale.pl', FP),
+    directory_file_path(Sortie, 'ecarts_versions.pl', FE),
     directory_file_path(Sortie, 'rapport.txt', FR),
     directory_file_path(Sortie, 'MANIFESTE.pl', FM),
     version_accord(VA),
@@ -199,6 +217,9 @@ ecrire_sorties(Sortie, Assertions, Divergences, Jugements, originales(NTr, NAat,
     append(Divergences, RelsK, Annexes),
     ecrire_termes(FP, ['% Provenance des assertions lexicales francaises nominales (accord.pl, ~w) : assertion(Langue, Cle, Concept, Statut, Paire, Temoins) ; divergence(Lignee, Source, Concepts) ; relations_k(Langue, Cle, Concept, Selecteurs) : les relations de K que porte une assertion validee ([] : aucune).'-[VA]],
                   [version(VA)|Assertions], Annexes),
+    % les écarts, à part : calculés après les jugements, sans effet sur eux ni sur les divergences
+    ecarts_de_versions(Assertions, Ecarts),
+    ecrire_termes(FE, ['% Ecarts entre versions d une notation (outils/k/attester_accord.pl, ~w) : ecart_versions(Langue, Cle, iconclass(Notation), ConceptAnglais, ConceptsValides) : ecart rapporte, non une contradiction.'-[VA]], Ecarts),
     % comptes
     findall(St, member(assertion(_, _, _, St, _, _), Assertions), Sts), msort(Sts, StsM), clumped_compte(StsM, CSt),
     findall(Ls, ( member(assertion(_, _, _, _, _, Ts), Assertions), findall(L, member(temoin(_, _, _, L, _, _), Ts), Ls0), sort(Ls0, Ls) ), LsL),
@@ -217,6 +238,7 @@ ecrire_sorties(Sortie, Assertions, Divergences, Jugements, originales(NTr, NAat,
           format(S, '~nValidees independamment, par paire retenue :~n', []), forall(member(X-N, CPv), format(S, '  ~w : ~d~n', [X, N])),
           format(S, '~nValidees sans relation dans K (n ajoutent rien a K) : ~d~n', [NSans]),
           format(S, '~nDivergences (un sens source qui determine plusieurs concepts), par lignee :~n', []), forall(member(X-N, CDv), format(S, '  ~w : ~d~n', [X, N])),
+          length(Ecarts, NEc), format(S, '~nEcarts entre versions d une notation (rapportes, non des contradictions) : ~d~n', [NEc]),
           format(S, '~nJugements ecrits : ~d~n', [NJ]), forall(member(X-N, CJ), format(S, '  relations ~w : ~d~n', [X, N])) ),
         close(S)),
     % le manifeste
@@ -224,7 +246,7 @@ ecrire_sorties(Sortie, Assertions, Divergences, Jugements, originales(NTr, NAat,
     findall(f(Ff, H), ( member(Ff, [FK, FData, FLig|FicIc]), empreinte_fichier(Ff, H) ), EIn),
     findall(f(Ff, H), ( member(Rel, ['oedipamaas/k/accord.pl', 'outils/k/attester_accord.pl', 'outils/k/temoins_iconclass.pl']),
                         directory_file_path(Rac, Rel, Ff), empreinte_fichier(Ff, H) ), ECode),
-    findall(f(Ff, H), ( member(Ff, [FJ, FP, FR]), empreinte_fichier(Ff, H) ), EOut),
+    findall(f(Ff, H), ( member(Ff, [FJ, FP, FE, FR]), empreinte_fichier(Ff, H) ), EOut),
     ecrire_termes(FM, ['% Manifeste de l attestation par accord'-[]],
                   [version(VA), lignees(VLig), date(Date), entrees(EIn), code(ECode), sorties(EOut)], []).
 
