@@ -1,4 +1,4 @@
-/*  La ressource lexicale de la figuration (docs/FIGURATION_ET_MENTION.md 1.3, § 3) : des FAITS sur des sens, jamais sur des formes.
+/*  La ressource lexicale de la figuration (docs/FIGURATION_ET_MENTION.md 1.4, § 3) : des FAITS sur des sens, jamais sur des formes.
 
     Chaque classe est définie par des synsets racines de WordNet 3.0, déclarés un à un avec leur glose et leur raison. Les classes
     de noms (et `representer`) sont fermées par hyponymie (wordnet:hyp/2). Les classes qui retirent un appui par le verbe ou
@@ -15,18 +15,25 @@
     racine_figuration(?Classe, ?Synset)   les racines déclarées
     representation_figuration(+Synset)    le sens est celui d'une représentation : support_ou_representation, hors des supports nus
     partie_du_corps(+Synset)              F5, fichier `noun.body`
-    partie_figuration(+Partie, +Tout)     F5, méronymie de partie (wordnet:mp(Partie, Tout)), héritée par hyponymie des deux côtés  */
+    partie_figuration(+Partie, +Tout)     F5, méronymie de partie (wordnet:mp(Partie, Tout)), héritée par hyponymie des deux côtés
+    evenement_figuration(+Synset)         F5 (1.4), nom d'action ou d'événement : fichier `noun.act` ou `noun.event`, ou lien
+                                          dérivationnel (wordnet:der/4) vers un verbe
+
+    La fermeture des hyperonymes est calculée une fois par synset et gardée pour la session ; elle est recalculée si wordnet:hyp/2
+    change (génération du prédicat).  */
 :- module(figuration_lexique, [ classe_figuration/2,
                                 racine_figuration/2,
                                 representation_figuration/1,
                                 partie_du_corps/1,
-                                partie_figuration/2
+                                partie_figuration/2,
+                                evenement_figuration/1
                               ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(error)).
 
 :- dynamic racine_figuration/2.          % les racines sont des faits de la ressource ; les tests en injectent de minuscules
+:- dynamic ancetres_memo/3.              % ancetres_memo(Synset, Generation, Ancetres) : la fermeture des hyperonymes, gardée
 
 % --- Les classes ------------------------------------------------------------------------------------------------------------
 
@@ -50,6 +57,13 @@ racine_figuration(support_ou_representation, 104601690).   % work of art
 % art » : sans lui, les exemples des §§ 2 et 4 (« a woodcut shows a ship », « a view of a harbour », « a painting hangs on the
 % wall ») ne seraient couverts par aucune racine
 racine_figuration(support_ou_representation, 103453809).   % graphic art
+% « a three-dimensional work of plastic art » (1.4, § 3) : la sculpture (le bas-relief et le buste en sont des hyponymes) ; le sens
+% 100937656 (l'activité de sculpter) n'en est pas
+racine_figuration(support_ou_representation, 104157320).   % sculpture
+% « a sculpture representing a human or animal » (1.4, § 3) : la statue (déjà sous la précédente ; déclarée comme le dit le § 3)
+racine_figuration(support_ou_representation, 104306847).   % statue
+% « a painted or carved screen placed above and behind an altar or communion table » (1.4, § 3) : le retable (WOLF : « retable »)
+racine_figuration(support_ou_representation, 102699770).   % altarpiece, reredos
 % « a wall hanging of heavy handwoven fabric with pictorial designs » : la tapisserie à images (pas l'étoffe d'ameublement)
 racine_figuration(support_ou_representation, 104393404).   % tapestry, arras
 % « sheet that forms a distinct (usually flat and rectangular) section or component of something » : le panneau. WordNet 3.0 n'a
@@ -194,6 +208,12 @@ partie_du_corps(Synset) :-
     must_be(integer, Synset),
     once(wordnet:lexfile(Synset, 'noun.body')).
 
+evenement_figuration(Synset) :-
+    must_be(integer, Synset),
+    (   wordnet:lexfile(Synset, F), memberchk(F, ['noun.act', 'noun.event']) -> true
+    ;   wordnet:der(Synset, _, V, _), V // 100000000 =:= 2 -> true
+    ).
+
 partie_figuration(Partie, Tout) :-
     must_be(integer, Partie), must_be(integer, Tout),
     ancetres(Partie, Ps), ancetres(Tout, Ts),
@@ -201,7 +221,14 @@ partie_figuration(Partie, Tout) :-
 
 % ancetres(+S, -As) : S et tous ses hyperonymes ; descendants(+Racines, -Ds) : les racines et tous leurs hyponymes. Les synsets déjà
 % vus sont écartés : la hiérarchie des verbes de WordNet 3.0 a un cycle.
-ancetres(S, As) :- fermeture(monter, [S], [S], As).
+ancetres(S, As) :-
+    (   predicate_property(wordnet:hyp(_, _), last_modified_generation(G)) -> true
+    ;   existence_error(predicate, wordnet:hyp/2)
+    ),
+    (   ancetres_memo(S, G, As0) -> As = As0
+    ;   fermeture(monter, [S], [S], As),
+        retractall(ancetres_memo(S, _, _)), assertz(ancetres_memo(S, G, As))
+    ).
 descendants(Rs, Ds) :- fermeture(descendre, Rs, Rs, Ds).
 
 monter(S, P) :- wordnet:hyp(S, P).

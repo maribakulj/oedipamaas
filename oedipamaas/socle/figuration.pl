@@ -1,4 +1,4 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.3) : le statut des entités (règles F1
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.4) : le statut des entités (règles F1
     à F5) et la réécriture des qualificatifs `portee` et `modalite`, après les portées du discours, l'ancrage et le récit rapporté.
     Appelé par interpretation:interpreter/8 SEULEMENT avec l'option figuration(Regles).
 
@@ -26,6 +26,8 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(error)).
+:- use_module(library(assoc)).
+:- use_module(library(pairs)).
 :- use_module('../k/figuration_lexique').
 
 % --- L'option ----------------------------------------------------------------------------------------------------------------
@@ -44,22 +46,31 @@ regles_figuration(Options, Regles) :-
 
 % --- L'entrée ----------------------------------------------------------------------------------------------------------------
 
-% c(Langue, Regles, Jetons, Entites, Faits0) : le contexte d'un document
+% c(Langue, Regles, Arbre, Entites, Faits) : le contexte d'un document, indexé une fois (le coût par jeton ne dépend pas de la
+% longueur du texte) : Arbre = a(Jetons, ParPosition, Enfants) ; Entites = en(Liste, ParIdentifiant, ParMembre, ParTete, ParNoms) ;
+% Faits = fs(ParAssertion, Coreferences)
 figurer(_, [], _, _, Fs, Fs, []) :- !.
 figurer(La, Regles, Ts, Ents, Fs0, Fs, Trace) :-
     must_be(oneof([en, fr]), La),
     verifier_k(La),
-    C = c(La, Regles, Ts, Ents, Fs0),
-    zones(C, Zones),                                       % z(S, I, Statut, Regle)
+    indexer_jetons(Ts, Arbre),
+    indexer_entites(Ents, IxEnts),
+    indexer_faits(Fs0, IxFs),
+    C = c(La, Regles, Arbre, IxEnts, IxFs),
+    zones(C, Zones0),
+    indexer_zones(Zones0, Zones),                                       % z(S, I, Statut, Regle)
     sujets_de_representation(C, SujetsF1, ObjetsDuPont),
     themes_non_visibles(C, Caches),                        % e(E, nie_ou_cache, f4)
     (   memberchk(f1, Regles) -> findall(e(E, oeuvre, f1), member(E, SujetsF1), F1s) ; F1s = [] ),
     append(F1s, Caches, Directs),
-    exceptes(C, Zones, Directs, Exceptes),
+    indexer_statuts(Directs, IxDirects),
+    exceptes(C, Zones, IxDirects, Exceptes),
     partage(C, Zones, Directs, ObjetsDuPont, Exceptes, Partages),       % F2 et le partage de F3, jusqu'au point fixe
     append(Directs, Partages, Avant5),
-    (   memberchk(f5, Regles) -> supposes(C, Zones, Avant5, Exceptes, F5s) ; F5s = [] ),
-    append(Avant5, F5s, Statuts0), sort(Statuts0, Statuts),
+    indexer_statuts(Avant5, IxAvant5),
+    (   memberchk(f5, Regles) -> supposes(C, Zones, IxAvant5, Exceptes, F5s) ; F5s = [] ),
+    append(Avant5, F5s, Statuts0), sort(Statuts0, Statuts1),
+    indexer_statuts(Statuts1, Statuts),
     maplist(requalifier(C, Zones, Statuts), Fs0, Fs, Traces),
     append(Traces, Trace0), sort(Trace0, Trace).
 
@@ -73,10 +84,55 @@ verifier_k(La) :-
     ;   true
     ).
 
+% --- Les index ---------------------------------------------------------------------------------------------------------------
+
+indexer_jetons(Ts, a(Ts, ParPosition, Enfants)) :-
+    findall((S-I)-T, ( member(T, Ts), T = t(S, I, _, _, _, _, _, _, _, _) ), P0),
+    list_to_assoc(P0, ParPosition),                       % deux jetons à la même position sont refusés (erreur)
+    findall((S-H)-T, ( member(T, Ts), T = t(S, _, _, _, _, _, H, _, _, _), H > 0 ), E0),
+    grouper(E0, Enfants).
+
+% grouper(+Paires, -Assoc) : clé -> valeurs, dans leur ordre d'arrivée
+grouper(Paires, Assoc) :-
+    keysort(Paires, Triees), group_pairs_by_key(Triees, Groupes), list_to_assoc(Groupes, Assoc).
+
+indexer_entites(Ents, en(Ents, ParE, ParMembre, ParTete, ParNoms)) :-
+    findall(E-X, ( member(X, Ents), X = ent(E, _, _, _, _) ), P0), premiers(P0, ParE),
+    findall((S-I)-E, ( member(ent(E, _, _, _, Ms), Ents), member(t(S, I, _, _, _, _, _, _, _, _), Ms) ), M0), premiers(M0, ParMembre),
+    findall(Tete-E, member(ent(E, Tete, _, _, _), Ents), T0), grouper(T0, ParTete),
+    findall(Fs-E, ( member(ent(E, _, Noms, _, _), Ents), Noms \== [], maplist(forme_basse, Noms, Fs) ), N0), grouper(N0, ParNoms).
+
+% premiers(+Paires, -Assoc) : la première valeur de chaque clé
+premiers(Paires, Assoc) :-
+    keysort(Paires, Triees), group_pairs_by_key(Triees, Groupes),
+    findall(K-V, member(K-[V|_], Groupes), Ps), list_to_assoc(Ps, Assoc).
+
+indexer_faits(Fs, fs(ParA, Coref)) :-
+    findall(A-F, ( member(F, Fs), assertion_indexee(F, A) ), P0), grouper(P0, ParA),
+    findall(X-Y, ( member(coref(U, V), Fs), ( X = U, Y = V ; X = V, Y = U ) ), C0), grouper(C0, Coref).
+
+assertion_indexee(F, A) :-
+    F =.. [N, A|_],
+    memberchk(N, [portee, modalite, polarite, nom, propriete, evenement, relation]).
+
+indexer_statuts(Statuts, Assoc) :-
+    findall(E-(St-R), member(e(E, St, R), Statuts), P), grouper(P, Assoc).
+indexer_zones(Zones, Assoc) :-
+    findall((S-I)-(St-R), member(z(S, I, St, R), Zones), P), grouper(P, Assoc).
+
+a_statut(Statuts, E, St, R) :- get_assoc(E, Statuts, L), member(St-R, L).
+en_zone(Zones, S, I) :- get_assoc(S-I, Zones, _).
+
+% un fait d'une assertion (portee, modalite, polarite, nom…), l'assertion étant connue
+fait(c(_, _, _, _, fs(ParA, _)), F) :-
+    arg(1, F, A), get_assoc(A, ParA, L), memberchk(F, L).
+
 % --- L'arbre -----------------------------------------------------------------------------------------------------------------
 
-jeton(Ts, S, I, T) :- T = t(S, I, _, _, _, _, _, _, _, _), memberchk(T, Ts).
-enfant(Ts, t(S, I, _, _, _, _, _, _, _, _), E) :- E = t(S, _, _, _, _, _, I, _, _, _), member(E, Ts).
+jeton(a(_, ParPosition, _), S, I, T) :- get_assoc(S-I, ParPosition, T).
+noeud(a(Ts, _, _), T) :- member(T, Ts).
+enfant(a(_, _, Enfants), t(S, I, _, _, _, _, _, _, _, _), E) :-
+    get_assoc(S-I, Enfants, Es), member(E, Es).
 enfant(Ts, T, Rel, E) :- enfant(Ts, T, E), rel(E, Rel).
 tete(Ts, t(S, _, _, _, _, _, H, _, _, _), P) :- H > 0, jeton(Ts, S, H, P).
 
@@ -89,11 +145,7 @@ trait(t(_, _, _, _, _, Tr, _, _, _, _), N, V) :- memberchk(N=V, Tr).
 forme_basse(t(_, _, Fo, _, _, _, _, _, _, _), F) :- downcase_atom(Fo, F).
 
 % le sous-arbre d'un jeton, lui compris
-sous_arbre(Ts, T, Xs) :-
-    T = t(S, _, _, _, _, _, _, _, _, _),
-    findall(X, ( member(X, Ts), X = t(S, _, _, _, _, _, _, _, _, _), domine(Ts, T, X) ), Xs).
-domine(_, A, B) :- position(A, S, I), position(B, S, I), !.
-domine(Ts, A, B) :- tete(Ts, B, P), domine(Ts, A, P).
+sous_arbre(Ts, T, X) :- ( X = T ; enfant(Ts, T, K), sous_arbre(Ts, K, X) ).
 
 passif(Ts, V) :-
     (   trait(V, 'Voice', 'Pass') -> true
@@ -103,8 +155,13 @@ passif(Ts, V) :-
 relative(T) :- rel_complete(T, R), sub_atom(R, _, _, _, relcl), !.
 
 % l'entité d'un jeton ; un pronom relatif désigne le nom que la relative complète
-entite(c(_, _, _, Ents, _), T, E) :-
-    member(ent(E, _, _, _, Ms), Ents), memberchk(T, Ms), !.
+entite(c(_, _, _, en(_, _, ParMembre, _, _), _), t(S, I, _, _, _, _, _, _, _, _), E) :-
+    get_assoc(S-I, ParMembre, E).
+
+% l'entité d'identifiant E : ent(E, Tete, Noms, Jeton, Membres)
+ent(c(_, _, _, en(_, ParE, _, _, _), _), ent(E, Tete, Noms, T, Ms)) :-
+    ( nonvar(E) -> get_assoc(E, ParE, ent(E, Tete, Noms, T, Ms)) ; assoc_to_values(ParE, Vs), member(ent(E, Tete, Noms, T, Ms), Vs) ).
+entites(c(_, _, _, en(Ents, _, _, _, _), _), Ents).
 referent(C, T, E) :-
     (   entite(C, T, E) -> true
     ;   antecedent(C, T, N), entite(C, N, E)
@@ -147,10 +204,17 @@ verbe_de(C, T, Classe) :- categorie(T, 'VERB'), dans_la_classe(C, T, Classe).
 nom_de_representation(C, T) :-
     categorie(T, 'NOUN'), once(( sens(C, T, n, S), representation_figuration(S) )).
 
-% § 2, « Ordre et quantificateurs » : sans sens retenu, un mot n'est de la classe `texte` pour un retrait que si aucun de ses sens
-% n'atteste une partie du corps, une représentation ou un contenant (la partie par méronymie dépend du complément : contenu_de_texte)
+% § 2, « Ordre et quantificateurs » (1.4) : un retrait par la classe d'un mot exige que TOUS les sens du mot dans sa catégorie
+% soient de la classe (la lecture ne retient pas de sens : il n'y en a pas d'autre critère) ; un mot sans aucun sens n'en est pas
+tous_les_sens(Sens, Classe) :-
+    Sens \== [], forall(member(S, Sens), classe_figuration(Classe, S)).
+
+sens_de(C, T, Pos, Sens) :- findall(S, sens(C, T, Pos, S), Sens).
+
+% une attestation positive d'un seul sens l'emporte toujours : partie du corps, représentation, contenant (la partie par
+% méronymie dépend du complément : contenu_de_texte)
 texte_pour_le_retrait(C, T) :-
-    nom_de(C, T, texte),
+    categorie(T, 'NOUN'), sens_de(C, T, n, Ss), tous_les_sens(Ss, texte),
     \+ partie_du_corps_possible(C, T),
     \+ nom_de_representation(C, T),
     \+ nom_de(C, T, contenant_ou_collection).
@@ -163,8 +227,7 @@ partie_du_corps_possible(C, T) :-
 verbe_de_communication_seule(C, T) :-
     categorie(T, 'VERB'),
     \+ dans_la_classe(C, T, representer),
-    findall(S, sens(C, T, v, S), Ss), Ss \== [],
-    forall(member(S, Ss), classe_figuration(communiquer, S)).
+    sens_de(C, T, v, Ss), tous_les_sens(Ss, communiquer).
 
 % --- F1 : le sujet d'un prédicat de représentation -------------------------------------------------------------------------------
 
@@ -172,15 +235,15 @@ verbe_de_communication_seule(C, T) :-
 % demandée ou non : le pont existe indépendamment des règles actives
 sujets_de_representation(C, Sujets, Objets) :-
     C = c(_, _, Ts, _, _),
-    findall(E-V, ( member(V, Ts), verbe_de(C, V, representer), sujet_de(C, V, X), referent(C, X, E), peut_etre_l_oeuvre(C, E) ), EVs),
+    findall(E-V, ( noeud(Ts, V), verbe_de(C, V, representer), sujet_de(C, V, X), referent(C, X, E), peut_etre_l_oeuvre(C, E) ), EVs),
     findall(E, member(E-_, EVs), S0), sort(S0, Sujets),
     findall(O, ( member(_-V, EVs), enfant(Ts, V, obj, X), ( Y = X ; enfant(Ts, X, conj, Y) ), referent(C, Y, O) ), O0),
     sort(O0, Objets).
 
 % un nom de la classe des supports et représentations qui n'est pas une personne nommée (ni un nom propre)
-peut_etre_l_oeuvre(c(La, R, Ts, Ents, Fs), E) :-
-    memberchk(ent(E, _, [], T, _), Ents),
-    nom_de(c(La, R, Ts, Ents, Fs), T, support_ou_representation).
+peut_etre_l_oeuvre(C, E) :-
+    ent(C, ent(E, _, [], T, _)),
+    nom_de(C, T, support_ou_representation).
 
 % le sujet d'un verbe actif : `nsubj` et ses conjoints ; le nom que complète un participe actif à objet ; le sujet du verbe coordonné
 sujet_de(C, V, X) :-
@@ -199,26 +262,30 @@ themes_non_visibles(C, Statuts) :-
     C = c(_, Regles, Ts, _, _),
     (   memberchk(f4, Regles)
     ->  findall(e(E, nie_ou_cache, f4),
-                ( member(P, Ts), predicat_non_visible(C, P), theme(C, P, X0), ( X = X0 ; enfant(Ts, X0, conj, X) ), referent(C, X, E) ),
+                ( noeud(Ts, P), predicat_non_visible(C, P), theme(C, P, X0), ( X = X0 ; enfant(Ts, X0, conj, X) ), referent(C, X, E) ),
                 S0), sort(S0, Statuts)
     ;   Statuts = []
     ).
 
+% (1.4) tous les sens du mot dans sa catégorie : verbe, les sens du verbe (particule comprise) ; adjectif, les sens d'adjectif du
+% lemme, sinon de la forme (un participe rangé adjectif avec le lemme de son verbe : « hidden », lemme « hide » ; « lost », lemme
+% « lose »), sinon, la forme n'ayant aucun sens d'adjectif, les sens du verbe
 predicat_non_visible(C, P) :-
-    categorie(P, Cat), memberchk(Cat, ['VERB', 'ADJ']),
-    (   dans_la_classe(C, P, non_visible) -> true
-    ;   participe_adjectival(P), ( verbe_du_participe(C, P, non_visible) -> true ; adjectif_du_participe(C, P, non_visible) )
+    categorie(P, 'VERB'), sens_de(C, P, v, Ss), tous_les_sens(Ss, non_visible).
+predicat_non_visible(C, P) :-
+    categorie(P, 'ADJ'), sens_adjectif(C, P, Ss), tous_les_sens(Ss, non_visible).
+
+sens_adjectif(C, P, Ss) :-
+    sens_de(C, P, a, S1),
+    (   S1 \== [] -> Ss = S1
+    ;   participe_adjectival(P)
+    ->  C = c(La, _, _, _, _), forme_basse(P, F), findall(S, sens_du_mot(La, a, F, S), S2),
+        ( S2 \== [] -> Ss = S2 ; sens_de(C, P, v, Ss) )
+    ;   Ss = []
     ).
 
-% un participe rangé parmi les adjectifs avec le lemme de son verbe (« hidden », lemme « hide ») : les sens du verbe, et ceux de
-% l'adjectif de même forme (« lost », lemme « lose » : seul l'adjectif est de la classe)
 participe_adjectival(P) :-
     categorie(P, 'ADJ'), lemme(P, L), forme_basse(P, F), F \== L, \+ trait(P, 'Degree', 'Cmp'), \+ trait(P, 'Degree', 'Sup').
-verbe_du_participe(C, P, Classe) :-
-    once(( sens(C, P, v, S), classe_figuration(Classe, S) )).
-adjectif_du_participe(c(La, _, _, _, _), P, Classe) :-
-    forme_basse(P, F),
-    once(( sens_du_mot(La, a, F, S), classe_figuration(Classe, S) )).
 
 % le thème (§ 2, F4) : le sujet d'un attribut ou d'un passif, l'objet d'un verbe actif, le nom modifié par l'adjectif ou le
 % participe. Le sujet d'un intransitif fini n'en est pas (1.2) ; le passif est celui que pose l'analyse
@@ -285,7 +352,7 @@ forme_de_theme(Ts, P) :-
 zones(C, Zones) :-
     C = c(_, Regles, Ts, _, _),
     findall(z(S, I, St, R),
-            ( zone_de(C, Regles, Racine, St, R), sous_arbre(Ts, Racine, Xs), member(X, Xs), position(X, S, I) ),
+            ( zone_de(C, Regles, Racine, St, R), sous_arbre(Ts, Racine, X), position(X, S, I) ),
             Z0),
     findall(z(S, I, mentionne, f3),                 % un pronom relatif objet : le nom qu'il reprend, seul
             ( memberchk(f3, Regles), objet_de_communication(C, P), antecedent(C, P, N), position(N, S, I) ),
@@ -295,7 +362,7 @@ zones(C, Zones) :-
 zone_de(C, Regles, T, mentionne, f3) :-             % le contenu d'un nom de texte
     memberchk(f3, Regles),
     C = c(_, _, Ts, _, _),
-    member(T, Ts), contenu_de_texte(C, T).
+    noeud(Ts, T), contenu_de_texte(C, T).
 zone_de(C, Regles, T, mentionne, f3) :-             % l'objet ou la complétive d'un verbe de communication
     memberchk(f3, Regles),
     objet_de_communication(C, T).
@@ -324,7 +391,7 @@ de_contenu(P) :- memberchk(P, [of, about, de, 'd\'', 'd’']).
 
 objet_de_communication(C, X) :-
     C = c(_, _, Ts, _, _),
-    member(V, Ts), verbe_de_communication_seule(C, V),
+    noeud(Ts, V), verbe_de_communication_seule(C, V),
     enfant(Ts, V, X), rel_complete(X, R),
     (   memberchk(R, [obj, ccomp]) -> true
     ;   rel(X, obl), preposition(Ts, X, P), de_sujet(P)
@@ -336,16 +403,16 @@ preposition(Ts, T, P) :- enfant(Ts, T, case, K), lemme(K, P).
 
 % subordonnants et mots interrogatifs : des classes fermées
 portee_de_question(Ts, V) :-                        % « whether » ; « if », « si » d'une interrogative indirecte (pas d'une condition)
-    member(M, Ts), rel(M, Rm), memberchk(Rm, [mark, cc]), lemme(M, L),
+    noeud(Ts, M), rel(M, Rm), memberchk(Rm, [mark, cc]), lemme(M, L),
     tete(Ts, M, V),
     (   L == whether -> true
     ;   memberchk(L, [if, si]), rel(V, Rv), memberchk(Rv, [ccomp, csubj, xcomp, acl]), \+ relative(V)
     ).
 portee_de_question(Ts, R) :-                        % « whatever », « quoi que » : la relative libre
-    member(M, Ts), libre(Ts, M),
+    noeud(Ts, M), libre(Ts, M),
     (   enfant(Ts, M, acl, _) -> R = M ; proposition(Ts, M, R) ).
 portee_de_question(Ts, R) :-                        % « which », « lequel », « quel » interrogatifs (pas une relative à antécédent)
-    member(M, Ts), lemme(M, L), memberchk(L, [which, lequel, quel]),
+    noeud(Ts, M), lemme(M, L), memberchk(L, [which, lequel, quel]),
     \+ trait(M, 'PronType', 'Rel'),
     proposition(Ts, M, K), \+ relative(K),
     etendue_de_la_question(Ts, M, K, R).
@@ -380,6 +447,13 @@ complement(Ts, T, H, Genre, Premier) :-
     ;   genre_de_complement(T, Genre), tete(Ts, T, H), Premier = T
     ).
 
+% complement_de(+Ts, +H, -T, -Genre, -Premier) : les compléments de H (le même rapport que complement/5, pris par la tête)
+complement_de(Ts, H, T, Genre, Premier) :-
+    enfant(Ts, H, Premier), \+ rel(Premier, conj), genre_de_complement(Premier, Genre),
+    conjoint_de(Ts, Premier, T).
+conjoint_de(_, T, T).
+conjoint_de(Ts, T0, T) :- enfant(Ts, T0, conj, T1), conjoint_de(Ts, T1, T).
+
 genre_de_complement(T, G) :-
     rel_complete(T, R), rel(T, B),
     (   R == 'nmod:poss' -> G = possessif
@@ -399,7 +473,8 @@ dit_le_sujet(Ts, Genre, Premier) :-
 % Exceptes : les entités qui disent le sujet d'un nom de représentation figurée ou de l'œuvre. L'exception « ne s'applique pas aux noms
 % de la classe texte » (F3) : ni à la tête, ni au complément (« une planche d'un manuel » : le manuel partage le statut de la planche)
 exceptes(C, Zones, Directs, Es) :-
-    C = c(_, _, Ts, Ents, _),
+    C = c(_, _, Ts, _, _),
+    entites(C, Ents),
     findall(E, ( member(ent(E, _, _, T, _), Ents), complement(Ts, T, H, G, P), dit_le_sujet_figure(C, T, G, P),
                  representation_posee(C, Zones, Directs, H) ), Es0),
     sort(Es0, Es).
@@ -410,13 +485,12 @@ dit_le_sujet_figure(C, T, G, P) :-
     \+ texte_pour_le_retrait(C, T).
 
 representation_posee(C, Zones, Directs, H) :-
-    C = c(_, _, _, _, Fs),
     nom_de_representation(C, H),
-    position(H, S, I), \+ memberchk(z(S, I, _, _), Zones),
+    position(H, S, I), \+ en_zone(Zones, S, I),
     (   entite(C, H, E)
-    ->  \+ memberchk(e(E, nie_ou_cache, _), Directs),
-        \+ memberchk(polarite(E, neg), Fs),
-        memberchk(portee(E, Por), Fs), memberchk(Por, [represente, oeuvre])
+    ->  \+ a_statut(Directs, E, nie_ou_cache, _),
+        \+ fait(C, polarite(E, neg)),
+        fait(C, portee(E, Por)), memberchk(Por, [represente, oeuvre])
     ;   true
     ).
 
@@ -427,51 +501,74 @@ partage(C, Zones, Directs, Pont, Exceptes, Statuts) :-
     point_fixe(C, Zones, Directs, Pont, Exceptes, [], Statuts).
 
 point_fixe(C, Zones, Directs, Pont, Exceptes, S0, S) :-
-    append(Directs, S0, Connus),
+    append(Directs, S0, Connus0),
+    indexer_statuts(Connus0, Connus),
     findall(X, nouveau_statut(C, Zones, Connus, Pont, Exceptes, X), Xs0), sort(Xs0, Xs),
-    subtract(Xs, S0, Neufs),
+    sort(S0, T0), ord_subtract(Xs, T0, Neufs),
     (   Neufs == [] -> S = S0
     ;   append(S0, Neufs, S1), point_fixe(C, Zones, Directs, Pont, Exceptes, S1, S)
     ).
 
 nouveau_statut(C, Zones, Connus, Pont, Exceptes, e(E, nie_ou_cache, f2)) :-
-    C = c(_, Regles, _, Ents, Fs),
+    C = c(_, Regles, _, _, _),
     memberchk(f2, Regles),
+    entites(C, Ents),
     member(ent(E, Tete, _, T, _), Ents),
     ( nom_de(C, T, support_ou_representation) -> true ; nom_de(C, T, partie_de_l_oeuvre) ),
     defini(C, T),
-    \+ memberchk(e(E, oeuvre, f1), Connus),           % F1 l'emporte : le sujet de représentation désigne l'œuvre
-    \+ memberchk(portee(E, oeuvre), Fs),              % déjà l'œuvre
+    \+ a_statut(Connus, E, oeuvre, f1),                % F1 l'emporte : le sujet de représentation désigne l'œuvre
+    \+ fait(C, portee(E, oeuvre)),                     % déjà l'œuvre
     \+ memberchk(E, Pont), \+ memberchk(E, Exceptes),
+    \+ ancre_dans_la_scene(C, Connus, T),
     \+ antecedent_figure(C, Zones, Connus, E, Tete, T).
 
 nouveau_statut(C, _, Connus, Pont, Exceptes, e(E, Statut, f3)) :-
-    C = c(_, Regles, Ts, Ents, Fs),
+    C = c(_, Regles, Ts, _, _),
     memberchk(f3, Regles),
+    entites(C, Ents),
     member(ent(E, _, _, T, _), Ents),
     complement(Ts, T, H, _, _),
     entite(C, H, EH), EH \== E,
     \+ memberchk(E, Pont), \+ memberchk(E, Exceptes),
-    statut_partage(Connus, Fs, EH, Statut).
+    statut_partage(C, Connus, EH, Statut).
 
-statut_partage(Connus, Fs, E, oeuvre) :- ( memberchk(e(E, oeuvre, _), Connus) ; memberchk(portee(E, oeuvre), Fs) ).
-statut_partage(Connus, _, E, nie_ou_cache) :- ( memberchk(e(E, nie_ou_cache, f2), Connus) ; memberchk(e(E, nie_ou_cache, f3), Connus) ).
+statut_partage(C, Connus, E, oeuvre) :- ( a_statut(Connus, E, oeuvre, _) -> true ; fait(C, portee(E, oeuvre)) ).
+statut_partage(_, Connus, E, nie_ou_cache) :- ( a_statut(Connus, E, nie_ou_cache, f2) -> true ; a_statut(Connus, E, nie_ou_cache, f3) ).
+
+% F2 (1.4) : un défini que son complément de nom (« of », « de », génitif) ancre dans la scène n'est pas un pont vers l'œuvre
+% (« le bord de l'eau ») ; le complément qui désigne lui-même l'œuvre (statut œuvre, ou pont de F2) n'ancre pas (« the lower edge
+% of the panel »)
+ancre_dans_la_scene(C, Connus, T) :-
+    C = c(_, _, Ts, _, _),
+    complement_de(Ts, T, X, G, P),
+    complement_de_possession(Ts, G, P),
+    nom(X),
+    \+ designe_l_oeuvre(C, Connus, X), !.
+
+designe_l_oeuvre(C, Connus, X) :-
+    entite(C, X, E),
+    (   fait(C, portee(E, oeuvre)) -> true
+    ;   a_statut(Connus, E, oeuvre, _) -> true
+    ;   a_statut(Connus, E, nie_ou_cache, f2)
+    ).
 
 % une mention antérieure de même lemme, posée comme figurée
 antecedent_figure(C, Zones, Statuts, E, Tete, T) :-
-    C = c(_, _, _, Ents, _),
+    C = c(_, _, _, en(_, _, _, ParTete, _), _),
     position(T, S, I),
-    member(ent(E2, Tete, _, T2, _), Ents), E2 \== E,
+    get_assoc(Tete, ParTete, Es),
+    member(E2, Es), E2 \== E,
+    ent(C, ent(E2, _, _, T2, _)),
     position(T2, S2, I2), S2-I2 @< S-I,
     posee(C, Zones, Statuts, E2), !.
 
 % posée comme figurée : affirmée, représentée, sans statut ; un complément que F5 ne tient que par la coréférence ne pose rien
 posee(C, Zones, Statuts, E) :-
-    C = c(_, Regles, _, Ents, Fs),
-    memberchk(portee(E, represente), Fs), memberchk(modalite(E, affirme), Fs), memberchk(polarite(E, pos), Fs),
-    \+ memberchk(e(E, _, _), Statuts),
-    memberchk(ent(E, _, _, T, _), Ents),
-    position(T, S, I), \+ memberchk(z(S, I, _, _), Zones),
+    C = c(_, Regles, _, _, _),
+    fait(C, portee(E, represente)), fait(C, modalite(E, affirme)), fait(C, polarite(E, pos)),
+    \+ a_statut(Statuts, E, _, _),
+    ent(C, ent(E, _, _, T, _)),
+    position(T, S, I), \+ en_zone(Zones, S, I),
     \+ ( memberchk(f5, Regles), complement_qui_qualifie(C, T, H, G, P), \+ attestation(C, Zones, Statuts, T, H, G, P) ).
 
 % F2 : un déterminant défini ou démonstratif, ou le possessif « its » (les possessifs français ne marquent pas l'humain)
@@ -491,16 +588,26 @@ determinant_defini(D) :-
 % --- F5 : le complément de nom qui qualifie ---------------------------------------------------------------------------------------
 
 % le complément en position de possesseur : `nmod:poss` (génitif compris), `nmod` introduit par « of » ou « de »
-complement_qui_qualifie(c(_, _, Ts, _, _), T, H, G, P) :-
-    complement(Ts, T, H, G, P),
+complement_de_possession(Ts, G, P) :-
     (   G == possessif -> true
     ;   G == nmod, preposition(Ts, P, Pr), de_possession(Pr)
     ).
+
+% un nom (§ 2, F5 (1.4)) : NOUN ou PROPN, jamais un pronom ni un numéral
+nom(T) :- categorie(T, Cat), memberchk(Cat, ['NOUN', 'PROPN']).
+
+% F5 : un nom en position de complément d'un nom
+complement_qui_qualifie(c(_, _, Ts, _, _), T, H, G, P) :-
+    nom(T),
+    complement(Ts, T, H, G, P),
+    nom(H),
+    complement_de_possession(Ts, G, P).
 
 % les attestations positives qui ne passent pas par la coréférence
 attestation(C, Zones, Statuts, T, H, G, P) :-
     (   partie(C, H, T) -> true
     ;   dit_le_sujet_figure(C, T, G, P), representation_posee(C, Zones, Statuts, H) -> true
+    ;   evenement(C, H) -> true
     ;   nom_de(C, H, contenant_ou_collection)
     ).
 
@@ -510,31 +617,42 @@ partie(C, H, T) :-
     ;   categorie(T, 'NOUN'), sens(C, H, n, SH), sens(C, T, n, ST), partie_figuration(SH, ST) -> true
     ).
 
+% la tête est un nom d'action ou d'événement : son complément en est un argument (1.4, nominalisations)
+evenement(C, H) :-
+    nom(H), once(( sens(C, H, n, S), evenement_figuration(S) )).
+
+% F5 ne s'ajoute pas à un statut déjà posé (F1 à F4, portée ou modalité d'avant, zone) : seule une entité encore `represente` et
+% `affirme` est candidate
+encore_figure(C, Zones, Statuts, E, T) :-
+    fait(C, portee(E, represente)), fait(C, modalite(E, affirme)),
+    \+ a_statut(Statuts, E, _, _),
+    position(T, S, I), \+ en_zone(Zones, S, I).
+
 supposes(C, Zones, Statuts, Exceptes, Supposes) :-
-    C = c(_, _, _, Ents, _),
-    findall(E, ( member(ent(E, _, _, T, _), Ents), \+ memberchk(E, Exceptes),
+    entites(C, Ents),
+    findall(E, ( member(ent(E, _, _, T, _), Ents), \+ memberchk(E, Exceptes), encore_figure(C, Zones, Statuts, E, T),
                  complement_qui_qualifie(C, T, H, G, P), \+ attestation(C, Zones, Statuts, T, H, G, P) ), Cands0),
     sort(Cands0, Candidats),
     findall(e(E, suppose, f5), ( member(E, Candidats), \+ coreferent_pose(C, Zones, Statuts, E) ), Supposes).
 
-% coréférent d'une entité figurée par ailleurs : le lien du lecteur (copule, apposition), ou une autre mention de même nom, ou, sans
-% nom, de même tête
+% coréférent d'une entité figurée par ailleurs : le lien du lecteur (copule, apposition), ou une autre mention de même nom propre,
+% ou de même lemme de tête (titre compris : « the chair of saint Jerome … the saint sings »)
 coreferent_pose(C, Zones, Statuts, E) :-
     mentions_du_meme(C, E, E2), E2 \== E,
     posee(C, Zones, Statuts, E2), !.
 
 mentions_du_meme(C, E, E2) :-
     classe_de_coreference(C, [E], Es), member(E2, Es).
-mentions_du_meme(c(_, _, _, Ents, _), E, E2) :-
-    memberchk(ent(E, Tete, Noms, _, _), Ents),
-    member(ent(E2, Tete2, Noms2, _, _), Ents),
-    (   Noms \== [] -> maplist(forme_basse, Noms, Fs), Noms2 \== [], maplist(forme_basse, Noms2, Fs)
-    ;   Tete \== nom_propre, Tete2 == Tete
+mentions_du_meme(C, E, E2) :-
+    C = c(_, _, _, en(_, _, _, ParTete, ParNoms), _),
+    ent(C, ent(E, Tete, Noms, _, _)),
+    (   Noms \== [], maplist(forme_basse, Noms, Fs), get_assoc(Fs, ParNoms, Es), member(E2, Es)
+    ;   Tete \== nom_propre, get_assoc(Tete, ParTete, Es), member(E2, Es)
     ).
 
 classe_de_coreference(C, Es0, Es) :-
-    C = c(_, _, _, _, Fs),
-    findall(Y, ( member(X, Es0), ( member(coref(X, Y), Fs) ; member(coref(Y, X), Fs) ), \+ memberchk(Y, Es0) ), Ys0),
+    C = c(_, _, _, _, fs(_, Coref)),
+    findall(Y, ( member(X, Es0), get_assoc(X, Coref, Ys1), member(Y, Ys1), \+ memberchk(Y, Es0) ), Ys0),
     sort(Ys0, Ys),
     (   Ys == [] -> Es = Es0 ; append(Es0, Ys, Es1), classe_de_coreference(C, Es1, Es) ).
 
@@ -547,37 +665,36 @@ requalifier(C, Zones, Statuts, portee(A, represente), portee(A, P), Trace) :- !,
     ;   P = represente, Trace = []
     ).
 requalifier(C, Zones, Statuts, modalite(A, affirme), modalite(A, M), Trace) :- !,
-    C = c(_, _, _, _, Fs),
     statuts_de(C, Zones, Statuts, A, Ss),
-    (   memberchk(polarite(A, pos), Fs),
+    (   fait(C, polarite(A, pos)),
         ( memberchk(nie_ou_cache-R, Ss) -> St = nie_ou_cache ; memberchk(suppose-R, Ss) -> St = suppose )
     ->  M = non_affirme, tracer(C, A, R, St, Trace)
     ;   M = affirme, Trace = []
     ).
 requalifier(_, _, _, F, F, []).
 
-tracer(c(_, _, _, _, Fs), A, R, Apres, [figuration(A, R, Avant, Apres)]) :-
-    (   memberchk(polarite(A, neg), Fs) -> Avant = nie_ou_cache
-    ;   memberchk(portee(A, P), Fs), P \== represente -> Avant = P
-    ;   memberchk(modalite(A, M), Fs), M \== affirme -> Avant = M
+tracer(C, A, R, Apres, [figuration(A, R, Avant, Apres)]) :-
+    (   fait(C, polarite(A, neg)) -> Avant = nie_ou_cache
+    ;   fait(C, portee(A, P)), P \== represente -> Avant = P
+    ;   fait(C, modalite(A, M)), M \== affirme -> Avant = M
     ;   Avant = figure
     ).
 
 % les Statut-Regle d'une assertion, dans l'ordre des règles (la première règle est celle que la trace nomme)
 statuts_de(C, Zones, Statuts, A, Ss) :-
     cibles(C, A, Es, Ts),
-    findall(R-St, ( member(E, Es), member(e(E, St, R), Statuts)
-                  ; member(T, Ts), position(T, S, I), member(z(S, I, St, R), Zones) ), L0),
+    findall(R-St, ( member(E, Es), a_statut(Statuts, E, St, R)
+                  ; member(T, Ts), position(T, S, I), get_assoc(S-I, Zones, L1), member(St-R, L1) ), L0),
     sort(L0, L),
     findall(St-R, member(R-St, L), Ss).
 
 % les entités et les jetons d'une assertion : l'entité, ses noms et ses propriétés suivent l'entité ; les événements et les relations
 % gardent leurs qualificatifs, sauf dans une zone
-cibles(c(_, _, _, Ents, _), A, [A], [T]) :- memberchk(ent(A, _, _, T, _), Ents), !.
-cibles(c(_, _, _, Ents, Fs), A, [E], [T]) :- memberchk(nom(A, E, _, _), Fs), !, memberchk(ent(E, _, _, T, _), Ents).
-cibles(c(_, _, _, Ents, Fs), A, [E], [T, TP]) :-
-    memberchk(propriete(A, E, _, passage_de(TP)), Fs), !, memberchk(ent(E, _, _, T, _), Ents).
-cibles(c(_, _, _, _, Fs), A, [], [T]) :- memberchk(evenement(A, _, passage_de(T)), Fs), !.
-cibles(c(_, _, _, _, Fs), A, [], [T]) :- memberchk(relation(A, _, _, _, passage_de(T)), Fs), !.
+cibles(C, A, [A], [T]) :- ent(C, ent(A, _, _, T, _)), !.
+cibles(C, A, [E], [T]) :- fait(C, nom(A, E, _, _)), !, ent(C, ent(E, _, _, T, _)).
+cibles(C, A, [E], [T, TP]) :-
+    fait(C, propriete(A, E, _, passage_de(TP))), !, ent(C, ent(E, _, _, T, _)).
+cibles(C, A, [], [T]) :- fait(C, evenement(A, _, passage_de(T))), !.
+cibles(C, A, [], [T]) :- fait(C, relation(A, _, _, _, passage_de(T))), !.
 cibles(_, A, _, _) :-                               % toute assertion qualifiée est l'une des précédentes : jamais un échec muet
     throw(error(existence_error(assertion_qualifiee, A), context(figuration:requalifier/6, 'assertion inconnue'))).
