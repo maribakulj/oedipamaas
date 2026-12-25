@@ -1205,16 +1205,135 @@ ATT-24 (§ XIX). Tous les points ci-dessous : **auteur :** propriétaire ; **ét
   de construire un système dont la qualité de la formalisation linguistique et logique permettra ensuite de dépasser
   Iconclass. »
 
+## XXI. Arbitrages et orientations du 25/12
+
+Message de la propriétaire du 25/12 à midi, après une revue approfondie des travaux réalisés depuis le 24/12. Elle juge
+les avancées encourageantes, notamment la formalisation des principes linguistiques, la séparation des couches
+architecturales, l'intégration de VerbNet, la gestion de la provenance des connaissances et la rigueur avec laquelle les
+résultats négatifs sont documentés. Les questions Q-A à Q-G sont celles de `docs/ETAPE2_SENS_LIBELLES.md` (§ 4.8 et
+§ 10) ; QC-4 est celle de `docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md` (§ 7.6 et § 11). Tous les points ci-dessous :
+**auteur :** propriétaire ; **état :** décidée.
+
+### ORI-25. Orientation scientifique et couches
+- Œdipamaas reste avant tout un projet de linguistique computationnelle et de formalisation des connaissances, dont
+  Iconclass constitue le premier terrain d'application (confirme ORI-24).
+- **Séparation validée entre quatre couches** : noyau logique ; moteur d'interprétation linguistique ; ressources
+  lexicales et sémantiques ; adaptateur propre au vocabulaire documentaire. Elle doit permettre, à terme, d'appliquer le
+  moteur à d'autres systèmes de représentation des connaissances sans réécrire ses principes fondamentaux.
+- Les connaissances sur le monde, **même attestées**, ne doivent pas automatiquement exclure une interprétation
+  linguistique : les œuvres d'art, les mythologies, les allégories, les métaphores et les personnifications peuvent
+  précisément représenter ce qui serait impossible dans le monde réel.
+- Il faut toutefois veiller à ce que **l'incomplétude des ressources grammaticales** elles-mêmes ne conduise pas à
+  éliminer des constructions linguistiques légitimes.
+
+### E2-25. Arbitrages des questions de l'étape 2 (Q-A à Q-G)
+- **Q-A : option C**, en limitant les postulats aux **identités structurelles effectivement garanties**. Les conventions
+  sémantiques d'Iconclass restent des hypothèses tant que leur validité n'est pas établie. La correspondance entre
+  traductions ne constitue pas une identité conceptuelle.
+- **Q-B : option C.** Les catégories sémantiques et les restrictions de sélection doivent constituer des
+  **préférences**, et non des contraintes d'exclusion absolues.
+- **Q-C : option A pour le français.** L'accord entre WOLF et DBnary ne démontre ni l'indépendance des ressources ni
+  l'exhaustivité de leurs inventaires. La clôture d'un inventaire, **y compris anglais**, doit être justifiée dans un
+  périmètre explicite.
+- **Q-D : option A**, interprétation stricte des classifieurs modifiés.
+- **Q-E : option A.** L'élimination d'un sens admissible constitue une erreur. La mesure indulgente peut être publiée en
+  complément, mais ne doit pas servir de référence principale.
+- **Q-F : option B**, avec les réserves de MUL-25.
+- **Q-G : option A.** Différer la qualification des contraintes de traduction jusqu'à l'obtention d'une population
+  suffisante. Ne pas abaisser les exigences statistiques en fonction des résultats observés.
+
+### F-28b. Suffisante renforcée (confirmation)
+- La décision du 15/12 (F-28) est **maintenue** : une suffisante renforcée peut être compilée si son implication vers
+  toutes les lectures admissibles est démontrée. Elle reste au plus `etablissable` jusqu'à qualification indépendante.
+  Il n'est pas nécessaire de rouvrir cet arbitrage général.
+
+### MUL-25. Multilinguisme (réserves de Q-F)
+- Le moteur doit raisonner sur des **concepts** plutôt que sur des mots français ou anglais. Une description française
+  peut également être confrontée à la formalisation conceptuelle d'un libellé anglais.
+- L'anglais ne doit pas devenir une langue de référence implicitement supérieure : les différentes versions
+  linguistiques d'un vocabulaire sont des **sources complémentaires de connaissances, avec une provenance explicite**.
+- Une divergence entre deux versions linguistiques doit rester représentable. Une traduction ne garantit pas une
+  équivalence sémantique exacte.
+- Rechercher une architecture véritablement multilingue et conceptuelle, et non simplement contourner les insuffisances
+  de WOLF en privilégiant systématiquement les libellés anglais.
+
+### ATT-25. Attestation des connaissances lexicales
+- Poursuivre le travail sur les **510 assertions** retenues par la politique révisée d'indépendance (PR #111). Avant leur
+  intégration à la production certifiée : effectuer une nouvelle mesure représentative de cette population ;
+  distinguer les équivalences lexicales des relations de généralisation, de spécialisation et de simple compatibilité ;
+  documenter les cas douteux sans les considérer automatiquement comme corrects ; poursuivre la recherche de ressources
+  réellement indépendantes ; représenter les contradictions entre ressources lorsqu'elles peuvent être caractérisées.
+- Distinguer **l'attestation qu'un mot peut désigner un concept** de la détermination du concept effectivement désigné
+  dans un contexte particulier.
+
+### GRA-25. Interprétation linguistique et compilation
+- L'échec de l'expérience sur les lectures multiples (PR #120) ne remet pas en cause cette orientation : la possibilité
+  de représenter plusieurs interprétations concurrentes reste fondamentale.
+- Concentrer les efforts sur : l'attribution des rôles sémantiques ; l'interprétation des structures argumentatives ;
+  les relations entre entités et événements ; la factorisation des représentations concurrentes ; la maîtrise de la
+  complexité combinatoire. Les 2 291 définitions anglaises et 2 544 définitions françaises dont les seuls obstacles
+  identifiés concernent les rôles (`docs/mesures/ETAPE1_LECTURES_2412.md`) sont une piste prioritaire.
+- Un **mécanisme général** pour les constructions actives, passives, participiales, nominalisées et elliptiques, et non
+  une accumulation de correctifs spécifiques. La **PR #95 reste suspendue** dans sa forme actuelle.
+
+### SEL-25. Sélection contextuelle des sens
+- Poursuite validée des expérimentations sur la combinaison B2-Lesk. Le gain de 4,6 points en français (PR #122) est
+  encourageant, mais ne constitue pas encore une amélioration démontrée du codage Iconclass en production.
+- Approche validée : **mesurer les effets sur les preuves réellement produites par le moteur avant tout branchement**.
+- Les seuils expérimentaux sont fixés avant les mesures. Les données de développement et de qualification indépendante
+  restent strictement séparées. Le fonctionnement hors ligne, sans LLM à l'exécution, reste une exigence absolue.
+
+### QC-4. Objectifs progressifs de la V1
+- Objectifs validés, **planchers et non plafonds** :
+
+| jalon | niveau de précision | rappel certifié | couverture | codes certifiés justes pour 1 000 notices |
+|---|---|---|---|---|
+| J1 | B | 10 % | 25 % | 400 |
+| J2 | B | 20 % | 45 % | 750 |
+| V1 | A | 25 % | 55 % | 1 000 |
+
+- La V1 conserve son objectif d'une borne inférieure de confiance de 95 % pour la précision des codes certifiés, avec
+  possibilité d'abstention et sans exclusion préalable de familles de notations Iconclass (V1-24, V1-24b).
+- Les jugements de modèles restent distincts des références validées humainement. Les plans de qualification tiennent
+  compte des dépendances statistiques et garantissent les probabilités d'inclusion déclarées.
+- **Faire vérifier le script de tirage indépendant avant toute nouvelle qualification.**
+
+### PRI-25. Priorité aux améliorations effectives
+- Analyser rapidement les **160 classifications erronées** préparées dans l'étape 0
+  (`docs/mesures/ETAPE0_REGLE_DE_SORTIE_2412.md`) : identifier les causes effectives des erreurs, et pas uniquement les
+  indicateurs présents dans les preuves.
+- Dans l'ordre : (1) analyser les causes des classifications erronées ; (2) améliorer l'attribution des rôles
+  sémantiques ; (3) améliorer la formalisation des définitions ; (4) fiabiliser les connaissances lexicales ; (5) mesurer
+  les gains de sélection contextuelle ; (6) produire un premier ensemble substantiel de codes certifiés ; (7) mesurer les
+  performances sémantiques et computationnelles sur un état intégré et reproductible. Chantiers en parallèle lorsqu'ils
+  sont indépendants. Remplace l'ordre de PRI-24.
+- Ne pas multiplier les protocoles, les études préparatoires et les instruments d'évaluation lorsque ceux dont nous
+  disposons sont déjà suffisants.
+
+### CONS-25. Conservation, intégration et autonomie
+- Nouvelle politique de conservation des données **validée** (`docs/CONSERVATION_DONNEES.md`). Aucun script de tirage,
+  aucune consigne d'annotation, aucune donnée scientifique nécessaire à la reproductibilité ne doit rester uniquement dans
+  une session ou un conteneur temporaire. Préparer une procédure permettant à la propriétaire de conserver une seconde
+  copie indépendante des archives.
+- **Politique de fusion inchangée** (INT-20b) : fusionner dès que les tests pertinents passent, que les revues
+  nécessaires sont terminées et que les garanties scientifiques sont respectées. Les résultats expérimentaux négatifs
+  peuvent être intégrés à titre documentaire ou comme infrastructures non branchées sur la production.
+- La propriétaire n'est sollicitée que pour les véritables arbitrages scientifiques, méthodologiques ou architecturaux.
+  Les décisions techniques réversibles relèvent de l'autonomie des agents.
+- Ses termes : « Le prochain jalon important doit être une amélioration mesurable de la capacité d'Œdipamaas à produire
+  des classifications fiables, explicables et reproductibles, et non simplement une augmentation du volume de code, de
+  documentation ou de tests. »
+
 ---
 
-## État des questions (tenu à jour ; dernière mise à jour : 24/12, matin)
+## État des questions (tenu à jour ; dernière mise à jour : 25/12, midi)
 
 Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
 CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
 
 ### 1. Décisions prises
 
-Toute entrée des sections I à XX d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
+Toute entrée des sections I à XXI d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
 Questions du bilan du 16/12 tranchées depuis :
 
 | identifiant | tranchée par | date |
@@ -1227,6 +1346,8 @@ Questions du bilan du 16/12 tranchées depuis :
 | SEL.Q2, O3.Q6, LIC.Q8 (artefacts appris, B4 du bilan) | SEL-20 (SEL.Q2) : évaluation hors ligne seulement, jamais dépendance du moteur ni référence de vérité | 20/12 |
 | SEL.Q9 | réglée par correction de la prémisse (C8 du bilan) : B3 = politique `historique` | 16/12 |
 | F-12.lecture | F-12 | 17/12 |
+| Q-A, Q-B, Q-C, Q-D, Q-E, Q-F, Q-G (étape 2, `docs/ETAPE2_SENS_LIBELLES.md`) | E2-25 | 25/12 |
+| QC-4 : objectifs progressifs de rappel, de couverture et de volume | QC-4 | 25/12 |
 
 ### 2. Choix techniques réversibles (orchestrateur)
 
