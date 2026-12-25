@@ -1,4 +1,4 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner : les règles F1 à F5 (docs/FIGURATION_ET_MENTION.md, 1.0),
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner : les règles F1 à F5 (docs/FIGURATION_ET_MENTION.md, 1.1),
     écrites d'après la seule spécification, avant et sans l'implémentation. Les analyses en dépendances sont faites à la
     main (sans analyseur) et le K est minuscule (synsets injectés), comme tests/plunit/test_surete_lecteur.pl. Toutes
     les phrases sont inventées.
@@ -10,26 +10,16 @@
     Statuts (§ 1) : figuré = portee represente, modalite affirme (inchangé) ; œuvre = portee oeuvre ; mentionné =
     portee source ; nié ou caché, supposé = modalite non_affirme. La polarité reste celle du lecteur.
 
-    Points de la spécification laissés SANS test (deux attentes contraires seraient défendables) :
-      A1  « a man writes a letter » : § 2 F3 rend l'objet d'un verbe mêlé non_affirme, le § 4 le donne pour inchangé ;
-          seul est vérifié ce qui est commun aux deux lectures (la lettre n'est pas `source`, pas niée) ;
-      A2  modalité d'un sujet de représentation défini sous [f1, f2] (F1 : œuvre ; F2 : non_affirme) ;
-      A3  objet d'un verbe actif de non-visibilité (« a man hides a coin ») : F4 n'énumère que l'attribut, le passif et
-          le participe ;
-      A4  sujet d'une représentation au passif (« a woodcut is shown on a wall ») ;
-      A5  « invisible » sous F4 : la négation (polarité) reste ; la modalité non_affirme en plus n'est pas dite ;
-      A6  coréférence de F5 par la seule répétition d'un nom commun (« an abbot kneels. The abbot's chair… ») ;
-      A7  qualificatifs de l'événement d'une complétive ou d'une interrogative (F3, F4) : seules les entités sont
-          vérifiées ;
-      A8  « a label names the donor » (§ 1 : source) alors que « name » a des sens hors de verb.communication (F3 :
-          non_affirme) ;
-      A9  « covered », « couvert » (prose de F4) absents des racines de non_visible (§ 3) ;
-      A10 verbe de représentation dont tous les sens seraient de verb.communication : objet figuré (F1) ou mentionné
-          (F3) ; ici « show », « depict », « montrer » ont un sens hors de la classe ;
-      A11 « complément qui en dit le sujet » (exception de F3) sans critère pour les prépositions (« from », « on ») ;
-          les noms de ces compléments sont ici de la classe texte, que l'exception ne couvre pas ;
-      A12 « compléments et modifieurs nominaux » d'un nom de texte avec une préposition de lieu (« une étiquette sur
-          une bouteille » : la bouteille serait mentionnée à la lettre) : seuls « of », « de » et les composés sont testés.
+    La version 1.1 tranche les ambiguïtés A1 à A3 et A5 à A12 relevées sur la 1.0. Restent SANS test (deux attentes
+    contraires sont défendables, ou la phrase qui le provoquerait ne l'isole pas) :
+      A4  sujet d'une représentation au passif (« a woodcut is shown on a wall ») : « la fonction de sujet » ;
+      B1  l'exception de la représentation pour une tête de statut F2 (« the view of a harbour » sans antécédent sous
+          [f2, f3]) : le complément partage le statut F2 (puce 1), ou la tête n'est ni « figurée ni de l'œuvre » ;
+      B2  un mot dont certains sens seulement sont de la classe non_visible, ou de la classe texte sans qu'aucun autre
+          sens n'atteste une partie, une représentation ou un contenant (« qu'aucun sens du mot n'atteste l'inverse ») ;
+      B3  la coréférence de F5 par le seul fait coref (apposition, attribut), sans même nom ni même lemme : l'apposé d'un
+          complément supposé est-il « figuré par ailleurs » ? ;
+      B4  l'amod nominalisé d'un nom de texte (pas d'analyse à la main sûre).
 
     Graines du générateur : 20261225 (fixée) et OEDIPAMAAS_GRAINE_FIGURATION (7 par défaut), affichées.  */
 :- use_module('../../oedipamaas/socle/interpretation').
@@ -60,11 +50,16 @@ racine(partie_de_l_oeuvre,        100000020).
 racine(texte,                     100000030).
 racine(contenant_ou_collection,   100000040).
 racine(contenant_ou_collection,   100000041).
+racine(contenant_ou_collection,   100000042).
 racine(representer,               200000010).
-racine(communiquer,               200000020).
+% communiquer : « les verbes du fichier verb.communication » (§ 3), sans fermeture par troponymie (1.1) : chaque synset
+% verb.communication du K est donc déclaré un à un (voir aussi racine_communiquer ci-dessous)
+racine(communiquer,               S) :- vb(S, 'verb.communication', _, _, _).
 racine(non_visible,               200000030).
 racine(non_visible,               200000031).
 racine(non_visible,               200000032).
+racine(non_visible,               200000034).
+racine(representer,               200000029).                             % « illustrate » : aussi verb.communication (A10)
 racine(non_visible,               300000010).
 racine(non_visible,               300000020).
 racine(non_visible,               300000030).
@@ -75,6 +70,7 @@ n(100000020, 'noun.location', [], ['part of a picture'], []).
 n(100000030, 'noun.communication', [], ['written communication'], []).
 n(100000040, 'noun.artifact', [], [container], [contenant]).
 n(100000041, 'noun.group', [], [collection], [collection]).
+n(100000042, 'noun.quantity', [], ['definite quantity'], []).
 % l'œuvre et son support
 n(100000101, 'noun.artifact', [100000010], [painting, picture], [tableau]).
 n(100000102, 'noun.artifact', [100000010], [woodcut, engraving], [gravure]).
@@ -91,6 +87,8 @@ n(100000112, 'noun.location', [100000020], [corner], [coin]).
 n(100000121, 'noun.communication', [100000030], [note], [note]).
 n(100000122, 'noun.communication', [100000030], [manual], [manuel]).
 n(100000123, 'noun.communication', [100000030], [scroll], [rouleau]).
+n(100000124, 'noun.communication', [100000030], [caption], ['légende']).
+n(100000125, 'noun.communication', [100000030], [label], ['étiquette']).
 % contenants et collections
 n(100000131, 'noun.artifact', [100000040], [basket], [panier]).
 n(100000132, 'noun.group', [100000041], [group], [groupe]).
@@ -111,6 +109,7 @@ n(100000221, 'noun.body', [], [face], [visage]).
 n(100000222, 'noun.body', [], [beard], [barbe]).
 n(100000223, 'noun.body', [], [hand], [main]).
 n(100000224, 'noun.body', [], [tooth], [dent]).
+n(100000225, 'noun.communication', [100000030], [hand], [main]).          % « hand » a aussi un sens d'écriture (§ 2)
 % le reste
 n(100000301, 'noun.artifact', [], [ship], [navire]).
 n(100000302, 'noun.artifact', [], [wall], [mur]).
@@ -132,6 +131,8 @@ n(100000317, 'noun.artifact', [], [letter], [lettre]).
 n(100000318, 'noun.artifact', [], [signature], [signature]).
 n(100000319, 'noun.artifact', [], [canvas], []).
 n(100000320, 'noun.artifact', [], [panel], []).
+n(100000321, 'noun.artifact', [], [bottle], [bouteille]).
+n(100000330, 'noun.quantity', [100000042], [key], []).                    % « key » a aussi un sens de mesure (§ 6)
 n(100000401, 'noun.location', [], [harbour], [port]).
 n(100000402, 'noun.location', [], [garden], [jardin]).
 n(100000403, 'noun.act', [], [hunt], [chasse]).
@@ -158,10 +159,16 @@ vb(200000022, 'verb.communication', [200000020], [speak], [parler]).
 vb(200000023, 'verb.communication', [200000020], [announce], [annoncer]).
 vb(200000024, 'verb.communication', [200000020], [write], ['écrire']).
 vb(200000025, 'verb.creation', [], [write], ['écrire']).                  % « write » a aussi un sens hors de la classe
+vb(200000026, 'verb.communication', [200000020], [name], [nommer]).
+vb(200000027, 'verb.social', [], [name], [nommer]).                       % « name » a aussi un sens hors de la classe
+vb(200000028, 'verb.contact', [], [cover], [couvrir]).                    % « couvert » n'est pas non visible (§ 2, F4)
+vb(200000029, 'verb.communication', [], [illustrate], [illustrer]).       % représentation et communication (A10)
 vb(200000030, 'verb.perception', [], [hide, conceal], [cacher]).
 vb(200000031, 'verb.change', [], [erase, efface], [effacer]).
 vb(200000032, 'verb.possession', [], [lose], [perdre]).
 vb(200000033, 'verb.contact', [200000030], [bury], [enfouir]).           % troponyme de « hide »
+vb(200000034, 'verb.motion', [], [disappear, vanish], ['disparaître']).
+vb(200000035, 'verb.change', [200000034], [die], [mourir]).               % troponyme de « disappear »
 % les autres verbes des phrases ont un sens, hors de la classe « communiquer » (aucun verbe sans sens : « tous ses
 % sens » n'est pas vrai à vide)
 vb(200000040, 'verb.stative', [],
@@ -241,6 +248,7 @@ attendu(Fs, F0, A, S) :-
 statut(figure, Q0, Q) :- Q0 = q(represente, affirme, pos), Q == Q0.
 statut(inchange, Q0, Q) :- Q == Q0.
 statut(oeuvre, q(_, _, Pol), q(oeuvre, _, Pol)).
+statut(oeuvre_affirme, q(_, _, Pol), q(oeuvre, affirme, Pol)).          % F1 prime sur F2 (§ 2)
 statut(source, q(_, _, Pol), q(source, _, Pol)).
 statut(non_affirme, q(Por, _, Pol), q(Por, non_affirme, Pol)).
 
@@ -248,7 +256,7 @@ statut(non_affirme, q(Por, _, Pol), q(Por, non_affirme, Pol)).
 % on attend un changement est figurée (le test mesure bien un retrait d'appui)
 verifier(Id, Rs, Attentes) :-
     lire(noyau, Id, F0), lire(Rs, Id, Fs),
-    forall(( member(A-S, Attentes), memberchk(S, [oeuvre, source, non_affirme]) ), qualifs(F0, A, q(represente, affirme, _))),
+    forall(( member(A-S, Attentes), memberchk(S, [oeuvre, oeuvre_affirme, source, non_affirme]) ), qualifs(F0, A, q(represente, affirme, _))),
     forall(member(A-S, Attentes), attendu(Fs, F0, A, S)).
 
 % identique(+Cas, +Regles) : toutes les assertions sont celles du lecteur sans figuration
@@ -630,6 +638,165 @@ cas(d_perhaps_hidden, en, 'A key perhaps is hidden in a sleeve.', [[
     w(hidden, hide, 'VERB', ['VerbForm'='Part'], 0, root),
     w(in, in, 'ADP', [], 8, case), w(a, a, 'DET', ['Definite'='Ind'], 8, det), w(sleeve, sleeve, 'NOUN', [], 5, obl)]]).
 
+% ---- spécification 1.1
+% F2 : possessif de troisième personne non humain ; contre-exemples : humain, première personne
+cas(f2_sa_marge, fr, 'Sa marge est large.', [[
+    w('Sa', son, 'DET', ['Poss'='Yes', 'PronType'='Prs'], 2, det), w(marge, marge, 'NOUN', [], 4, nsubj),
+    w(est, 'être', 'AUX', [], 4, cop), w(large, large, 'ADJ', [], 0, root)]]).
+cas(f2_c_his_frame, en, 'His frame is wide.', [[
+    w('His', his, 'PRON', ['Gender'='Masc', 'Person'='3', 'Poss'='Yes', 'PronType'='Prs'], 2, 'nmod:poss'),
+    w(frame, frame, 'NOUN', [], 4, nsubj), w(is, be, 'AUX', [], 4, cop), w(wide, wide, 'ADJ', [], 0, root)]]).
+cas(f2_c_my_frame, en, 'My frame is wide.', [[
+    w('My', my, 'PRON', ['Person'='1', 'Poss'='Yes', 'PronType'='Prs'], 2, 'nmod:poss'),
+    w(frame, frame, 'NOUN', [], 4, nsubj), w(is, be, 'AUX', [], 4, cop), w(wide, wide, 'ADJ', [], 0, root)]]).
+
+% F3
+cas(f3_caption, en, 'A caption mentions the donor.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(caption, caption, 'NOUN', [], 3, nsubj),
+    w(mentions, mention, 'VERB', [], 0, root), w(the, the, 'DET', ['Definite'='Def'], 5, det),
+    w(donor, donor, 'NOUN', [], 3, obj)]]).
+cas(f3_label_names, en, 'A label names the donor.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(label, label, 'NOUN', [], 3, nsubj),
+    w(names, name, 'VERB', [], 0, root), w(the, the, 'DET', ['Definite'='Def'], 5, det),
+    w(donor, donor, 'NOUN', [], 3, obj)]]).
+cas(f3_write_that, en, 'We write that a boy sleeps.', [[
+    w('We', we, 'PRON', [], 2, nsubj), w(write, write, 'VERB', [], 0, root), w(that, that, 'SCONJ', [], 6, mark),
+    w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(boy, boy, 'NOUN', [], 6, nsubj), w(sleeps, sleep, 'VERB', [], 2, ccomp)]]).
+cas(f3_announces_garden, en, 'A herald announces that a dog sleeps in a garden.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(herald, herald, 'NOUN', [], 3, nsubj),
+    w(announces, announce, 'VERB', [], 0, root), w(that, that, 'SCONJ', [], 7, mark),
+    w(a, a, 'DET', ['Definite'='Ind'], 6, det), w(dog, dog, 'NOUN', [], 7, nsubj), w(sleeps, sleep, 'VERB', [], 3, ccomp),
+    w(in, in, 'ADP', [], 10, case), w(a, a, 'DET', ['Definite'='Ind'], 10, det), w(garden, garden, 'NOUN', [], 7, obl)]]).
+cas(f3_note_about, en, 'A note about a siege lies on a table.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(note, note, 'NOUN', [], 6, nsubj), w(about, about, 'ADP', [], 5, case),
+    w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(siege, siege, 'NOUN', [], 2, nmod), w(lies, lie, 'VERB', [], 0, root),
+    w(on, on, 'ADP', [], 9, case), w(a, a, 'DET', ['Definite'='Ind'], 9, det), w(table, table, 'NOUN', [], 6, obl)]]).
+cas(f3_label_on_bottle, en, 'A label on a bottle lies on a table.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(label, label, 'NOUN', [], 6, nsubj), w(on, on, 'ADP', [], 5, case),
+    w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(bottle, bottle, 'NOUN', [], 2, nmod), w(lies, lie, 'VERB', [], 0, root),
+    w(on, on, 'ADP', [], 9, case), w(a, a, 'DET', ['Definite'='Ind'], 9, det), w(table, table, 'NOUN', [], 6, obl)]]).
+cas(f3_etiquette_sur_bouteille, fr, 'Une étiquette sur une bouteille repose sur une table.', [[
+    w('Une', un, 'DET', ['Definite'='Ind'], 2, det), w('étiquette', 'étiquette', 'NOUN', [], 6, nsubj),
+    w(sur, sur, 'ADP', [], 5, case), w(une, un, 'DET', ['Definite'='Ind'], 5, det),
+    w(bouteille, bouteille, 'NOUN', [], 2, nmod), w(repose, reposer, 'VERB', [], 0, root), w(sur, sur, 'ADP', [], 9, case),
+    w(une, un, 'DET', ['Definite'='Ind'], 9, det), w(table, table, 'NOUN', [], 6, obl)]]).
+cas(f3_scroll_illustrates, en, 'A scroll illustrates a battle.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(scroll, scroll, 'NOUN', [], 3, nsubj),
+    w(illustrates, illustrate, 'VERB', [], 0, root), w(a, a, 'DET', ['Definite'='Ind'], 5, det),
+    w(battle, battle, 'NOUN', [], 3, obj)]]).
+cas(f3_woodcut_illustrates, en, 'A woodcut illustrates a battle.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(woodcut, woodcut, 'NOUN', [], 3, nsubj),
+    w(illustrates, illustrate, 'VERB', [], 0, root), w(a, a, 'DET', ['Definite'='Ind'], 5, det),
+    w(battle, battle, 'NOUN', [], 3, obj)]]).
+cas(f3_harbour_view_shows, en, 'A harbour view shows a ship.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 3, det), w(harbour, harbour, 'NOUN', [], 3, compound),
+    w(view, view, 'NOUN', [], 4, nsubj), w(shows, show, 'VERB', [], 0, root), w(a, a, 'DET', ['Definite'='Ind'], 6, det),
+    w(ship, ship, 'NOUN', [], 4, obj)]]).
+cas(f3_portrait_de_femme_montre, fr, 'Un portrait de femme montre un chien.', [[
+    w('Un', un, 'DET', ['Definite'='Ind'], 2, det), w(portrait, portrait, 'NOUN', [], 5, nsubj), w(de, de, 'ADP', [], 4, case),
+    w(femme, femme, 'NOUN', [], 2, nmod), w(montre, montrer, 'VERB', [], 0, root), w(un, un, 'DET', ['Definite'='Ind'], 7, det),
+    w(chien, chien, 'NOUN', [], 5, obj)]]).
+
+% § 2, « Ordre et quantificateurs » : « hand » a un sens de partie du corps et un sens de la classe texte
+cas(q_hand_of_saint, en, 'The hand of the saint is pale.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(hand, hand, 'NOUN', [], 7, nsubj), w(of, of, 'ADP', [], 5, case),
+    w(the, the, 'DET', ['Definite'='Def'], 5, det), w(saint, saint, 'NOUN', [], 2, nmod), w(is, be, 'AUX', [], 7, cop),
+    w(pale, pale, 'ADJ', [], 0, root)]]).
+cas(q_saint_s_hand, en, 'The saint\'s hand is pale.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(saint, saint, 'NOUN', [], 4, 'nmod:poss'),
+    w('\'s', '\'s', 'PART', [], 2, case), w(hand, hand, 'NOUN', [], 6, nsubj), w(is, be, 'AUX', [], 6, cop),
+    w(pale, pale, 'ADJ', [], 0, root)]]).
+cas(q_main_du_saint, fr, 'La main d\'un saint est pâle.', [[
+    w('La', le, 'DET', ['Definite'='Def'], 2, det), w(main, main, 'NOUN', [], 7, nsubj), w('d\'', de, 'ADP', [], 5, case),
+    w(un, un, 'DET', ['Definite'='Ind'], 5, det), w(saint, saint, 'NOUN', [], 2, nmod), w(est, 'être', 'AUX', [], 7, cop),
+    w('pâle', 'pâle', 'ADJ', [], 0, root)]]).
+
+% F4
+cas(f4_hides, en, 'A man hides a coin.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(man, man, 'NOUN', [], 3, nsubj), w(hides, hide, 'VERB', [], 0, root),
+    w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(coin, coin, 'NOUN', [], 3, obj)]]).
+cas(f4_cache_fr, fr, 'Un homme cache une clef.', [[
+    w('Un', un, 'DET', ['Definite'='Ind'], 2, det), w(homme, homme, 'NOUN', [], 3, nsubj),
+    w(cache, cacher, 'VERB', [], 0, root), w(une, un, 'DET', ['Definite'='Ind'], 5, det), w(clef, clef, 'NOUN', [], 3, obj)]]).
+cas(f4_disparu, en, 'A man has disappeared.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(man, man, 'NOUN', [], 4, nsubj), w(has, have, 'AUX', [], 4, aux),
+    w(disappeared, disappear, 'VERB', ['VerbForm'='Part'], 0, root)]]).
+cas(f4_c_died, en, 'A man has died.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(man, man, 'NOUN', [], 4, nsubj), w(has, have, 'AUX', [], 4, aux),
+    w(died, die, 'VERB', ['VerbForm'='Part'], 0, root)]]).
+cas(f4_c_dying, en, 'A dying man lies on a table.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 3, det), w(dying, die, 'VERB', ['VerbForm'='Part'], 3, amod),
+    w(man, man, 'NOUN', [], 4, nsubj), w(lies, lie, 'VERB', [], 0, root), w(on, on, 'ADP', [], 7, case),
+    w(a, a, 'DET', ['Definite'='Ind'], 7, det), w(table, table, 'NOUN', [], 4, obl)]]).
+cas(f4_c_covered, en, 'A table is covered with flowers.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(table, table, 'NOUN', [], 4, 'nsubj:pass'),
+    w(is, be, 'AUX', [], 4, 'aux:pass'), w(covered, cover, 'VERB', ['VerbForm'='Part'], 0, root),
+    w(with, with, 'ADP', [], 6, case), w(flowers, flower, 'NOUN', ['Number'='Plur'], 4, obl)]]).
+cas(f4_c_couverte, fr, 'Une table est couverte de fleurs.', [[
+    w('Une', un, 'DET', ['Definite'='Ind'], 2, det), w(table, table, 'NOUN', [], 4, 'nsubj:pass'),
+    w(est, 'être', 'AUX', [], 4, 'aux:pass'), w(couverte, couvrir, 'VERB', ['VerbForm'='Part'], 0, root),
+    w(de, de, 'ADP', [], 6, case), w(fleurs, fleur, 'NOUN', ['Number'='Plur'], 4, obl)]]).
+cas(f4_invisible, en, 'The key is invisible.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(key, key, 'NOUN', [], 4, nsubj), w(is, be, 'AUX', [], 4, cop),
+    w(invisible, invisible, 'ADJ', [], 0, root)]]).
+cas(f4_whether_garden, en, 'We ask whether a boy sleeps in a garden.', [[
+    w('We', we, 'PRON', [], 2, nsubj), w(ask, ask, 'VERB', [], 0, root), w(whether, whether, 'SCONJ', [], 6, mark),
+    w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(boy, boy, 'NOUN', [], 6, nsubj), w(sleeps, sleep, 'VERB', [], 2, ccomp),
+    w(in, in, 'ADP', [], 9, case), w(a, a, 'DET', ['Definite'='Ind'], 9, det), w(garden, garden, 'NOUN', [], 6, obl)]]).
+cas(f4_if_question, en, 'We ask if a boy sleeps.', [[
+    w('We', we, 'PRON', [], 2, nsubj), w(ask, ask, 'VERB', [], 0, root), w(if, if, 'SCONJ', [], 6, mark),
+    w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(boy, boy, 'NOUN', [], 6, nsubj), w(sleeps, sleep, 'VERB', [], 2, ccomp)]]).
+cas(f4_whatever, en, 'A man holds whatever a boy carries.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(man, man, 'NOUN', [], 3, nsubj), w(holds, hold, 'VERB', [], 0, root),
+    w(whatever, whatever, 'PRON', ['PronType'='Int,Rel'], 3, obj), w(a, a, 'DET', ['Definite'='Ind'], 6, det),
+    w(boy, boy, 'NOUN', [], 7, nsubj), w(carries, carry, 'VERB', [], 4, 'acl:relcl')]]).
+
+cas(f4_whether_relation, en, 'We ask whether the face of a boy is pale.', [[
+    w('We', we, 'PRON', [], 2, nsubj), w(ask, ask, 'VERB', [], 0, root), w(whether, whether, 'SCONJ', [], 10, mark),
+    w(the, the, 'DET', ['Definite'='Def'], 5, det), w(face, face, 'NOUN', [], 10, nsubj), w(of, of, 'ADP', [], 8, case),
+    w(a, a, 'DET', ['Definite'='Ind'], 8, det), w(boy, boy, 'NOUN', [], 5, nmod), w(is, be, 'AUX', [], 10, cop),
+    w(pale, pale, 'ADJ', [], 2, ccomp)]]).
+cas(f3_announces_relation, en, 'A herald announces that the face of a boy is pale.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(herald, herald, 'NOUN', [], 3, nsubj),
+    w(announces, announce, 'VERB', [], 0, root), w(that, that, 'SCONJ', [], 11, mark),
+    w(the, the, 'DET', ['Definite'='Def'], 6, det), w(face, face, 'NOUN', [], 11, nsubj), w(of, of, 'ADP', [], 9, case),
+    w(a, a, 'DET', ['Definite'='Ind'], 9, det), w(boy, boy, 'NOUN', [], 6, nmod), w(is, be, 'AUX', [], 11, cop),
+    w(pale, pale, 'ADJ', [], 3, ccomp)]]).
+
+% F5
+cas(f5_lemme_avant, en, 'An abbot prays. The abbot\'s chair is empty.', [[
+    w('An', a, 'DET', ['Definite'='Ind'], 2, det), w(abbot, abbot, 'NOUN', [], 3, nsubj), w(prays, pray, 'VERB', [], 0, root),
+    w('.', '.', 'PUNCT', [], 3, punct)], [
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(abbot, abbot, 'NOUN', [], 4, 'nmod:poss'),
+    w('\'s', '\'s', 'PART', [], 2, case), w(chair, chair, 'NOUN', [], 6, nsubj), w(is, be, 'AUX', [], 6, cop),
+    w(empty, empty, 'ADJ', [], 0, root)]]).
+cas(f5_lemme_apres, en, 'The abbot\'s chair is empty. An abbot prays.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(abbot, abbot, 'NOUN', [], 4, 'nmod:poss'),
+    w('\'s', '\'s', 'PART', [], 2, case), w(chair, chair, 'NOUN', [], 6, nsubj), w(is, be, 'AUX', [], 6, cop),
+    w(empty, empty, 'ADJ', [], 0, root), w('.', '.', 'PUNCT', [], 6, punct)], [
+    w('An', a, 'DET', ['Definite'='Ind'], 2, det), w(abbot, abbot, 'NOUN', [], 3, nsubj), w(prays, pray, 'VERB', [], 0, root)]]).
+cas(f5_lemme_deux_supposes, en, 'The abbot\'s chair is empty. The abbot\'s table is broken.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(abbot, abbot, 'NOUN', [], 4, 'nmod:poss'),
+    w('\'s', '\'s', 'PART', [], 2, case), w(chair, chair, 'NOUN', [], 6, nsubj), w(is, be, 'AUX', [], 6, cop),
+    w(empty, empty, 'ADJ', [], 0, root), w('.', '.', 'PUNCT', [], 6, punct)], [
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(abbot, abbot, 'NOUN', [], 4, 'nmod:poss'),
+    w('\'s', '\'s', 'PART', [], 2, case), w(table, table, 'NOUN', [], 6, nsubj), w(is, be, 'AUX', [], 6, cop),
+    w(broken, broken, 'ADJ', [], 0, root)]]).
+cas(f5_lemme_nie, en, 'No abbot prays. The abbot\'s chair is empty.', [[
+    w('No', no, 'DET', ['PronType'='Neg'], 2, det), w(abbot, abbot, 'NOUN', [], 3, nsubj), w(prays, pray, 'VERB', [], 0, root),
+    w('.', '.', 'PUNCT', [], 3, punct)], [
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(abbot, abbot, 'NOUN', [], 4, 'nmod:poss'),
+    w('\'s', '\'s', 'PART', [], 2, case), w(chair, chair, 'NOUN', [], 6, nsubj), w(is, be, 'AUX', [], 6, cop),
+    w(empty, empty, 'ADJ', [], 0, root)]]).
+cas(f5_peter_s_chair, en, 'Saint Peter\'s chair hangs on a wall.', [[
+    w('Saint', saint, 'PROPN', [], 2, compound), w('Peter', 'Peter', 'PROPN', [], 4, 'nmod:poss'),
+    w('\'s', '\'s', 'PART', [], 2, case), w(chair, chair, 'NOUN', [], 5, nsubj), w(hangs, hang, 'VERB', [], 0, root),
+    w(on, on, 'ADP', [], 8, case), w(a, a, 'DET', ['Definite'='Ind'], 8, det), w(wall, wall, 'NOUN', [], 5, obl)]]).
+cas(f5_roue_inversee, en, 'The cart of a wheel is broken.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(cart, cart, 'NOUN', [], 7, nsubj), w(of, of, 'ADP', [], 5, case),
+    w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(wheel, wheel, 'NOUN', [], 2, nmod), w(is, be, 'AUX', [], 7, cop),
+    w(broken, broken, 'ADJ', [], 0, root)]]).
+
 % les phrases sans marqueur de récit (le chemin historique et le chemin du noyau les lisent de même)
 sans_marqueur(Id) :- cas(Id, _, _, _), \+ sub_atom(Id, 0, _, _, d_selon).
 
@@ -663,6 +830,14 @@ test(f1_s2_personne_nommee) :- identique(f1_c_nom_de_personne, [f1]).
 % F1, § 2 (contre-exemple) : sujet d'un verbe qui n'est pas de représentation
 test(f1_s2_autre_verbe) :- toutes(R), identique(f1_c_woodcut_lies, R).
 
+% § 2, « F1 prime sur F2 » : un sujet de représentation défini est de l'œuvre, sans modalité non_affirme (en, fr)
+test(f1_s2_prime_sur_f2_en) :- toutes(R), verifier(f1_tapestry, R, [e_1_2-oeuvre_affirme, e_1_5-figure]).
+test(f1_s2_prime_sur_f2_fr) :- toutes(R), verifier(f1_tapisserie, R, [e_1_2-oeuvre_affirme, e_1_5-figure]).
+% § 2 (contre-exemple) : sans prédicat de représentation, F2 s'applique même si f1 est active
+test(f1_s2_sans_representation_f2_reste) :- verifier(f2_this_painting, [f1, f2], [e_1_2-non_affirme]).
+% § 2 (cas limite) : l'ordre est celui de la spécification, non celui de la liste
+test(f1_s2_limite_ordre_de_la_liste) :- verifier(f1_tapestry, [f2, f1], [e_1_2-oeuvre_affirme, e_1_5-figure]).
+
 :- end_tests(figuration_f1).
 
 % ------------------------------------------------------------------------------------------------------------------
@@ -678,6 +853,11 @@ test(f2_s2_outside_the_picture) :- verifier(f2_outside, [f2], [e_1_3-non_affirme
 test(f2_s2_demonstratif) :- verifier(f2_this_painting, [f2], [e_1_2-non_affirme]).
 % F2, § 2 : possessif de l'œuvre
 test(f2_s2_possessif) :- verifier(f2_its_margin, [f2], [e_1_2-non_affirme]).
+% F2, § 2 (1.1) : possessif de troisième personne non humain en français (« sa ») ; contre-exemples : un possessif
+% humain (« his ») ou de première personne (« my ») n'est pas un défini de la règle
+test(f2_s2_possessif_fr) :- verifier(f2_sa_marge, [f2], [e_1_2-non_affirme]).
+test(f2_s2_possessif_humain) :- identique(f2_c_his_frame, [f2]).
+test(f2_s2_possessif_premiere_personne) :- identique(f2_c_my_frame, [f2]).
 % F2, § 2 : en français (« la marge », « le cadre »)
 test(f2_s2_marge_fr) :- verifier(f2_marge, [f2], [e_1_2-non_affirme]).
 test(f2_s2_cadre_fr) :- verifier(f2_cadre, [f2], [e_1_2-non_affirme]).
@@ -734,20 +914,59 @@ test(f3_s2_limite_pas_d_exception_pour_un_texte) :- verifier(f3_note_of_debt, [f
 % F3, § 2 et § 4 (contre-exemple) : le sujet et le destinataire ne changent pas (l'Annonciation) (en, fr)
 test(f3_s4_angel_speaks_to_mary) :- toutes(R), identique(c_angel_speaks, R).
 test(f3_s4_ange_parle_a_marie) :- toutes(R), identique(c_ange_parle, R).
-% F3, § 2 et § 4 (contre-exemple) : « a man writes a letter » : ce que les deux lectures (A1) imposent : l'homme et
-% l'écriture inchangés ; la lettre n'est ni mentionnée ni niée (sa modalité n'est pas vérifiée)
-test(f3_s4_man_writes_a_letter) :-
-    toutes(R), verifier(c_man_letter, R, [e_1_2-figure, v_1_3-inchange]),
-    lire(R, c_man_letter, Fs), qualifs(Fs, e_1_5, q(represente, _, pos)).
-test(f3_s4_un_homme_ecrit_une_lettre) :-
-    toutes(R), verifier(c_homme_lettre, R, [e_1_2-figure, v_1_3-inchange]),
-    lire(R, c_homme_lettre, Fs), qualifs(Fs, e_1_5, q(represente, _, pos)).
+% F3, § 2 et § 4 (contre-exemple) : « a man writes a letter » : un verbe à sens mêlés ne change rien (en, fr)
+test(f3_s4_man_writes_a_letter) :- toutes(R), identique(c_man_letter, R).
+test(f3_s4_un_homme_ecrit_une_lettre) :- toutes(R), identique(c_homme_lettre, R).
+% F3, § 1 et § 2 : « a caption mentions the donor » : mentionné ; « a label names the donor » : inchangé
+test(f3_s1_caption_mentions_the_donor) :- verifier(f3_caption, [f3], [e_1_5-source, e_1_2-figure]).
+test(f3_s2_label_names_the_donor) :- toutes(R), identique(f3_label_names, R).
+% F3, § 2 (cas limite) : un verbe à sens mêlés ne change rien non plus à sa complétive
+test(f3_s2_limite_completive_verbe_mele) :- identique(f3_write_that, [f3]).
+% F3, § 2 : la complétive d'un verbe de pure communication : entités, événements, relations et propriétés ; le verbe
+% et son sujet ne changent pas
+test(f3_s2_completive_evenement) :- verifier(f3_announces_that, [f3], [v_1_7-source, v_1_3-inchange]).
+test(f3_s2_completive_avec_lieu) :-
+    verifier(f3_announces_garden, [f3], [e_1_6-source, e_1_10-source, v_1_7-source, e_1_2-figure, v_1_3-inchange]).
+test(f3_s2_completive_relation) :-
+    verifier(f3_announces_relation, [f3], [e_1_6-source, e_1_9-source, r_1_9-source, q_1_11-source, e_1_2-figure,
+                                           v_1_3-inchange]).
+% F3, § 2 : un prédicat `representer` n'est jamais un verbe de communication, même si tous ses sens sont de
+% verb.communication : ses objets restent figurés
+test(f3_s2_representer_jamais_communiquer) :- toutes(R), identique(f3_scroll_illustrates, R).
+test(f3_s2_representer_jamais_communiquer_oeuvre) :-
+    toutes(R), verifier(f3_woodcut_illustrates, R, [e_1_2-oeuvre_affirme, e_1_5-figure, v_1_3-inchange]).
+% F3, § 2 (puce 2) : nmod d'un nom de texte introduit par « about » : contenu
+test(f3_s2_note_about) :- verifier(f3_note_about, [f3], [e_1_5-source, e_1_2-figure, e_1_9-figure]).
+% F3, § 2 (contre-exemple) : une préposition de lieu ne dit pas le contenu (« une étiquette sur une bouteille »)
+test(f3_s2_label_on_a_bottle) :- toutes(R), identique(f3_label_on_bottle, R).
+test(f3_s2_etiquette_sur_une_bouteille) :- toutes(R), identique(f3_etiquette_sur_bouteille, R).
+% F3, § 2 (exception, 1.1) : elle vaut pour compound et « de » sous une tête de l'œuvre
+test(f3_s2_exception_compound) :-
+    toutes(R), verifier(f3_harbour_view_shows, R, [e_1_3-oeuvre_affirme, e_1_2-figure, e_1_6-figure]).
+test(f3_s2_exception_de) :-
+    toutes(R), verifier(f3_portrait_de_femme_montre, R, [e_1_2-oeuvre_affirme, e_1_4-figure, e_1_7-figure]).
 % F3, § 2 (contre-exemple) : un verbe hors de la classe ne mentionne pas
 test(f3_s2_verbe_hors_classe) :- identique(f3_c_carries, [f3]).
 % F3, § 2 (contre-exemple) : un complément qui n'est ni d'un nom de texte ni d'un nom de l'œuvre
 test(f3_s2_complement_d_un_nom_ordinaire) :- identique(f5_chair_of_abbot, [f3]).
 
 :- end_tests(figuration_f3).
+
+% ------------------------------------------------------------------------------------------------------------------
+% « Ordre et quantificateurs » (§ 2) : une attestation positive l'emporte sur une règle de retrait
+
+:- begin_tests(figuration_quantificateurs, [setup(preparer_k(A)), cleanup(restaurer_k(A))]).
+
+% « the hand of the saint » garde le saint : « hand » a un sens de partie du corps et un sens de la classe texte
+test(q_s2_hand_of_the_saint) :- toutes(R), identique(q_hand_of_saint, R).
+test(q_s2_saint_s_hand) :- toutes(R), identique(q_saint_s_hand, R).
+test(q_s2_main_d_un_saint) :- toutes(R), identique(q_main_du_saint, R).
+% contre-exemple : un nom de texte sans sens attestant dit le contenu
+test(q_s2_texte_sans_attestation) :- toutes(R), lire(R, f3_note_of_debt, Fs), qualifs(Fs, e_1_5, q(source, _, _)).
+% cas limite : « F3 seule » ne mentionne pas le saint non plus, ni « F5 seule » ne le suppose
+test(q_s2_limite_regle_seule) :- identique(q_hand_of_saint, [f3]), identique(q_hand_of_saint, [f5]).
+
+:- end_tests(figuration_quantificateurs).
 
 % ------------------------------------------------------------------------------------------------------------------
 % F4. La non-visibilité et la question ouverte (§ 2, F4)
@@ -764,14 +983,35 @@ test(f4_s2_participe_epithete) :- verifier(f4_hidden_dagger, [f4], [e_1_6-non_af
 % F4, § 2 : sujet d'un attribut (en, fr)
 test(f4_s2_attribut_illegible) :- verifier(f4_date_illegible, [f4], [e_1_2-non_affirme]).
 test(f4_s2_attribut_illisible) :- verifier(f4_illisible, [f4], [e_1_2-non_affirme]).
-% F4, § 3 (cas limite) : la classe est fermée par les satellites (sim/2) et par la troponymie (hyp/2)
+% F4, § 3 (cas limite) : les adjectifs sont fermés par les satellites (sim/2) ; les verbes de retrait ne sont PAS
+% fermés par troponymie (1.1) : « bury » (troponyme de « hide »), « die » (troponyme de « disappear ») ne retirent rien
 test(f4_s3_limite_satellite) :- verifier(f4_satellite, [f4], [e_1_2-non_affirme]).
-test(f4_s3_limite_troponyme) :- verifier(f4_troponyme, [f4], [e_1_2-non_affirme, e_1_7-figure]).
-% F4, § 2 : question ouverte (« which saint it is », « whether », « si », « quel »)
+test(f4_s3_limite_troponyme_de_hide) :- identique(f4_troponyme, [f4]).
+test(f4_s3_troponyme_dying_man) :- toutes(R), identique(f4_c_dying, R).
+test(f4_s3_troponyme_has_died) :- toutes(R), identique(f4_c_died, R).
+% F4, § 2 (1.1) : sujet d'un intransitif (« has disappeared ») ; objet d'un verbe actif (en, fr)
+test(f4_s2_intransitif) :- verifier(f4_disparu, [f4], [e_1_2-non_affirme]).
+test(f4_s2_objet_actif_en) :- verifier(f4_hides, [f4], [e_1_5-non_affirme, e_1_2-figure]).
+test(f4_s2_objet_actif_fr) :- verifier(f4_cache_fr, [f4], [e_1_5-non_affirme, e_1_2-figure]).
+% F4, § 2 (1.1, contre-exemple) : « couvert » n'est pas non visible : « covered with flowers » montre les fleurs
+test(f4_s2_covered_with_flowers) :- toutes(R), identique(f4_c_covered, R).
+test(f4_s2_couverte_de_fleurs) :- toutes(R), identique(f4_c_couverte, R).
+% F4, § 2 : question ouverte (« which saint it is », « whether », « si », « quel », « if » de question) : entités et
+% événements ; le verbe principal ne change pas
 test(f4_s2_which) :- verifier(f4_which, [f4], [e_1_4-non_affirme]).
-test(f4_s2_whether) :- verifier(f4_whether, [f4], [e_1_5-non_affirme]).
-test(f4_s2_si) :- verifier(f4_si, [f4], [e_1_5-non_affirme]).
-test(f4_s2_quel) :- verifier(f4_quel, [f4], [e_1_4-non_affirme]).
+test(f4_s2_whether) :- verifier(f4_whether, [f4], [e_1_5-non_affirme, v_1_6-non_affirme, v_1_2-inchange]).
+test(f4_s2_si) :- verifier(f4_si, [f4], [e_1_5-non_affirme, v_1_6-non_affirme, v_1_2-inchange]).
+test(f4_s2_quel) :- verifier(f4_quel, [f4], [e_1_4-non_affirme, v_1_5-non_affirme, v_1_2-inchange]).
+test(f4_s2_if_de_question) :- verifier(f4_if_question, [f4], [e_1_5-non_affirme, v_1_6-non_affirme, v_1_2-inchange]).
+test(f4_s2_whether_avec_lieu) :-
+    verifier(f4_whether_garden, [f4], [e_1_5-non_affirme, e_1_9-non_affirme, v_1_6-non_affirme, v_1_2-inchange]).
+% F4, § 2 (1.1) : relations et propriétés dans la portée
+test(f4_s2_relation_dans_la_portee) :-
+    verifier(f4_whether_relation, [f4], [e_1_5-non_affirme, e_1_8-non_affirme, r_1_8-non_affirme, q_1_10-non_affirme,
+                                         v_1_2-inchange]).
+% F4, § 2 : relative libre (« whatever a boy carries ») ; la proposition principale ne change pas
+test(f4_s2_relative_libre) :-
+    verifier(f4_whatever, [f4], [e_1_6-non_affirme, v_1_7-non_affirme, e_1_2-figure, v_1_3-inchange]).
 % F4, § 2 (contre-exemple) : une relative adjointe n'est pas une relative libre (en, fr)
 test(f4_s2_relative_which) :- identique(f4_c_relative, [f4]).
 test(f4_s2_relative_lequel) :- identique(f4_c_relative_fr, [f4]).
@@ -786,9 +1026,12 @@ test(f4_s2_without) :-
     lire(noyau, f4_without, F0), qualifs(F0, e_1_5, q(_, _, neg)), verifier(f4_without, [f4], [e_1_5-inchange, e_1_2-figure]).
 test(f4_s2_sans) :-
     lire(noyau, f4_sans, F0), qualifs(F0, e_1_4, q(_, _, neg)), verifier(f4_sans, [f4], [e_1_4-inchange, e_1_2-figure]).
-% F4, § 2 : les adjectifs d'absence passent dans la ressource « avec la même lecture » : polarité niée (A5 : la
-% modalité n'est pas vérifiée)
-test(f4_s2_adjectif_d_absence) :- lire([f4], f4_missing, Fs), qualifs(Fs, e_1_2, q(_, _, neg)).
+% F4, § 2 : les adjectifs d'absence passent dans la ressource « avec la même lecture » : polarité niée, et F4 n'ajoute
+% rien à « invisible », déjà nié (1.1)
+test(f4_s2_adjectif_d_absence) :-
+    lire([f4], f4_missing, Fs), qualifs(Fs, e_1_2, q(_, _, neg)), identique(f4_missing, [f4]).
+test(f4_s2_invisible) :-
+    lire([f4], f4_invisible, Fs), qualifs(Fs, e_1_2, q(_, _, neg)), identique(f4_invisible, [f4]).
 
 :- end_tests(figuration_f4).
 
@@ -803,10 +1046,12 @@ test(f5_s2_genitif) :- verifier(f5_abbot_s_chair, [f5], [e_1_2-non_affirme, e_1_
 test(f5_s2_of) :- verifier(f5_chair_of_abbot, [f5], [e_1_5-non_affirme, e_1_2-figure, r_1_5-inchange]).
 % F5, § 2 (préambule) : la propriété du référent suit
 test(f5_s2_propriete_du_suppose) :- verifier(f5_old_abbot, [f5], [e_1_3-non_affirme, q_1_2-non_affirme, e_1_5-figure]).
-% F5, § 2 et § 6 (« St Peter's keys » sans autre mention de Pierre) : l'entité et son nom
-test(f5_s6_nom_du_suppose) :-
-    lire(noyau, f5_peter_s_keys, F0), memberchk(nom(N, E, 'Peter', _), F0), !,
-    verifier(f5_peter_s_keys, [f5], [E-non_affirme, N-non_affirme, e_1_4-figure]).
+% F5, § 2 : le nom du supposé suit l'entité (« Saint Peter's chair »)
+test(f5_s2_nom_du_suppose) :-
+    lire(noyau, f5_peter_s_chair, F0), memberchk(nom(N, E, 'Peter', _), F0), !,
+    verifier(f5_peter_s_chair, [f5], [E-non_affirme, N-non_affirme, e_1_4-figure]).
+% F5, § 6 (1.1) : « St Peter's keys » garde Pierre : « key » a un sens de mesure, il suffit d'un sens
+test(f5_s6_peter_s_keys) :- toutes(R), identique(f5_peter_s_keys, R).
 % F5, § 2 : en français, « la sœur de X », « une salve d'honneur »
 test(f5_s2_soeur) :- verifier(f5_soeur, [f5], [e_1_5-non_affirme, e_1_2-figure]).
 test(f5_s2_salve_d_honneur) :- verifier(f5_salve, [f5], [e_1_4-non_affirme, e_1_2-figure]).
@@ -819,6 +1064,8 @@ test(f5_s4_visage_de_la_dame) :- toutes(R), identique(c_visage_dame, R).
 test(f5_s2_barbe_du_moine) :- identique(f5_c_beard, [f5]).
 % F5, § 2 : méronymie de partie (la roue d'une charrette)
 test(f5_s2_meronymie) :- identique(f5_c_wheel, [f5]).
+% F5, § 2 (cas limite) : la méronymie a un sens : la charrette n'est pas une partie de la roue
+test(f5_s2_limite_meronymie_inversee) :- verifier(f5_roue_inversee, [f5], [e_1_5-non_affirme, e_1_2-figure]).
 % F5, § 2 et § 4 (contre-exemple) : contenant : « a basket of apples » (en, fr)
 test(f5_s4_basket_of_apples) :- toutes(R), identique(c_basket, R).
 test(f5_s4_panier_de_pommes) :- toutes(R), identique(c_panier_pommes, R).
@@ -829,6 +1076,14 @@ test(f5_s2_bouquet_de_fleurs) :- identique(f5_c_bouquet, [f5]).
 test(f5_s2_representation) :- identique(f5_c_portrait, [f5]).
 % F5, § 2 : coréférence avec une entité figurée ailleurs (le même nom propre)
 test(f5_s2_coreference) :- verifier(f5_c_coref, [f5], [e_1_1-figure, e_2_4-figure]).
+% F5, § 2 (1.1) : coréférence par le même lemme de tête figuré ailleurs, avant ou après dans le texte
+test(f5_s2_coreference_lemme_avant) :- identique(f5_lemme_avant, [f5]).
+test(f5_s2_coreference_lemme_apres) :- identique(f5_lemme_apres, [f5]).
+% F5, § 2 (cas limite) : deux compléments supposés ne s'attestent pas l'un l'autre
+test(f5_s2_limite_deux_supposes) :-
+    verifier(f5_lemme_deux_supposes, [f5], [e_1_2-non_affirme, e_2_2-non_affirme, e_1_4-figure, e_2_4-figure]).
+% F5, § 1 et § 2 (contre-exemple) : une mention niée n'est pas « figurée par ailleurs »
+test(f5_s2_coreference_mention_niee) :- verifier(f5_lemme_nie, [f5], [e_2_2-non_affirme, e_1_2-inchange]).
 % F5, § 2 (cas limite) : seuls « 's », « of », « de » : « with », « dans » ne sont pas touchés
 test(f5_s2_limite_with) :- identique(f5_c_with, [f5]).
 test(f5_s2_limite_dans) :- identique(f5_c_in, [f5]).
@@ -843,6 +1098,13 @@ pur(f2, f2_margin, e_1_2).
 pur(f3, f3_manual, e_1_2).
 pur(f4, f4_key_hidden, e_1_2).
 pur(f5, f5_abbot_s_chair, e_1_2).
+
+% plafond(:Lire, +R, +Ajoutees, +Admissibles_de_R, -Plafond)
+plafond(Lire, R, Plus, A, Plafond) :-
+    (   memberchk(f1, Plus), \+ memberchk(f1, R), memberchk(f2, R)
+    ->  subtract(R, [f2], R0), call(Lire, [f1|R0], Fs), admissibles(Fs, B), ord_union(A, B, Plafond)
+    ;   Plafond = A
+    ).
 
 sous_ensemble([], []).
 sous_ensemble([X|Xs], [X|Ys]) :- sous_ensemble(Xs, Ys).
@@ -867,6 +1129,8 @@ proprietes(Contexte, F0, Fs) :-
     forall(( member(modalite(A, M0), F0), M0 \== affirme ),
            (   memberchk(modalite(A, M0), Fs) -> true ; throw(error(modalite_perdue(Contexte, A, M0), _)) )),
     findall(A, member(portee(A, _), F0), Ps0), findall(A, member(portee(A, _), Fs), Ps1), msort(Ps0, P0s), msort(Ps1, P0s).
+
+:- meta_predicate plafond(2, +, +, +, -).
 
 :- begin_tests(figuration_sans_option, [setup(preparer_k(A)), cleanup(restaurer_k(A))]).
 
@@ -899,13 +1163,15 @@ test(c_d_s1_s4_toutes_les_listes) :-
     forall(cas(Id, _, _, _),
            ( lire(noyau, Id, F0),
              forall(sous_ensemble(T, R), ( lire(R, Id, Fs), proprietes(Id-R, F0, Fs) )) )).
-% (c), § 1 : ajouter une règle ne rend jamais un appui retiré par les autres
+% (c), § 1 : ajouter une règle ne rend jamais un appui retiré par les autres, sauf ce que la priorité « F1 prime sur
+% F2 » (§ 2) lève : ajouter f1 à une liste qui a f2 ne rend alors que ce que la même liste sans f2 garde
 test(c_s1_monotonie_dans_les_regles) :-
     toutes(T),
     forall(cas(Id, _, _, _),
            forall(( sous_ensemble(T, R), member(X, T), \+ memberchk(X, R) ),
                   ( lire(R, Id, F1), lire([X|R], Id, F2), admissibles(F1, A1), admissibles(F2, A2),
-                    ( ord_subset(A2, A1) -> true ; throw(error(appui_rendu(Id, R, plus(X)), _)) ) ))).
+                    plafond([V]>>lire(V, Id), R, [X], A1, Plafond),
+                    ( ord_subset(A2, Plafond) -> true ; throw(error(appui_rendu(Id, R, plus(X)), _)) ) ))).
 % § 4 : la trace de diagnostic est « hors des assertions » : la liste reste valide, sans fait figuration
 test(s4_trace_hors_des_assertions) :-
     toutes(T),
@@ -963,7 +1229,8 @@ numero(Table, j(_, Fo, Le, C, Tr, H, R), w(Fo, Le, C, Tr, I, R)) :- ( H == 0 -> 
 
 determinant(a, ['Definite'='Ind']). determinant(the, ['Definite'='Def']). determinant(this, ['PronType'='Dem']).
 nom_libre(N) :- random_member(N, [abbot, monk, lady, herald, woodcut, painting, tapestry, note, manual, margin, corner,
-                                   basket, group, face, beard, chair, ship, key, lantern, view, harbour, frame, dog]).
+                                   basket, group, face, beard, chair, ship, key, lantern, view, harbour, frame, dog,
+                                   caption, label, hand, bottle]).
 
 % groupe(+Prefixe, +Tete, +Relation, +Forme, -Jetons) : un groupe nominal autour du jeton g(Prefixe)
 groupe(P, H, R, simple(D, N), [j(d(P), D, D, 'DET', Tr, g(P), det), j(g(P), N, N, 'NOUN', [], H, R)]) :- determinant(D, Tr).
@@ -986,7 +1253,9 @@ forme_au_hasard(F) :-
 predicat(Js) :-
     forme_au_hasard(F2),
     random_member(P, [obj(show, shows), obj(mention, mentions), obj(write, writes), obj(hold, holds), intr(sleep, sleeps),
-                      passif(hide, hidden), passif(lose, lost), attribut(empty), attribut(illegible), attribut(missing)]),
+                      obj(hide, hides), obj(illustrate, illustrates), intr(disappear, disappears), intr(die, dies),
+                      passif(hide, hidden), passif(lose, lost), passif(cover, covered), attribut(empty),
+                      attribut(illegible), attribut(missing), attribut(invisible)]),
     predicat_(P, F2, Js).
 predicat_(obj(L, Fo), F2, [j(v, Fo, L, 'VERB', [], 0, root)|Js]) :- groupe(o, v, obj, F2, Js).
 predicat_(intr(L, Fo), _, [j(v, Fo, L, 'VERB', [], 0, root)]).
@@ -1021,11 +1290,59 @@ tirage_f1(Texte, Ws, S, O) :-
     append([Ss, [j(v, Fo, V, 'VERB', [], 0, root)], Os], Js), numeroter(Js, Texte, Ws),
     indice(Ws, N, nsubj, S), indice(Ws, Obj, obj, O).
 
+% F3 (§ 2) : objet d'un verbe de pure communication (« mention », « announce ») : mentionné ; d'un verbe à sens mêlés
+% (« write », « name »), de représentation (« illustrate ») ou hors de la classe (« hold ») : inchangé
+tirage_f3_verbe(Texte, Ws, O, Attendu) :-
+    random_member(Attendu-V-Fo, [source-mention-mentions, source-announce-announces, inchange-write-writes,
+                                 inchange-name-names, inchange-illustrate-illustrates, inchange-hold-holds]),
+    random_member(S, [herald, monk, scroll, caption]), random_member(D, [a, the]),
+    random_member(Obj, [battle, comet, siege, dog, lady]),
+    groupe(s, v, nsubj, simple(D, S), Ss), groupe(o, v, obj, simple(a, Obj), Os),
+    append([Ss, [j(v, Fo, V, 'VERB', [], 0, root)], Os], Js), numeroter(Js, Texte, Ws), indice(Ws, Obj, obj, O).
+
+% F3 (§ 2) : nmod d'un nom de texte : contenu avec « of » et « about », non avec une préposition de lieu
+tirage_f3_prep(Texte, Ws, C, Attendu) :-
+    random_member(Attendu-Prep, [source-of, source-about, inchange-on, inchange-under, inchange-beside]),
+    random_member(H, [note, label, caption, manual]), random_member(X, [siege, hunt, bottle, harbour, dog, lady]),
+    random_member(D, [a, the]),
+    Js = [j(d, D, D, 'DET', Tr, g, det), j(g, H, H, 'NOUN', [], v, nsubj), j(c, Prep, Prep, 'ADP', [], m, case),
+          j(e, a, a, 'DET', ['Definite'='Ind'], m, det), j(m, X, X, 'NOUN', [], g, nmod),
+          j(v, lies, lie, 'VERB', [], 0, root)],
+    determinant(D, Tr), numeroter(Js, Texte, Ws), indice(Ws, X, nmod, C).
+
+% F4 (§ 2) : thème d'un prédicat de non-visibilité (passif, actif, intransitif) : non_affirme ; « die » (troponyme),
+% « cover » et « hold » : inchangé
+tirage_f4(Texte, Ws, E, Attendu) :-
+    random_member(N, [man, monk, coin, key, dog, boy]),
+    random_member(Attendu-K, [non_affirme-passif(hide, hidden), non_affirme-actif(hide, hides),
+                              non_affirme-intr(disappear, disappears), inchange-intr(die, dies),
+                              inchange-passif(cover, covered), inchange-actif(hold, holds)]),
+    f4_(K, N, Js, Rel), numeroter(Js, Texte, Ws), indice(Ws, N, Rel, E).
+f4_(passif(L, Fo), N, Js, 'nsubj:pass') :-
+    Js = [j(d, a, a, 'DET', ['Definite'='Ind'], g, det), j(g, N, N, 'NOUN', [], v, 'nsubj:pass'),
+          j(x, is, be, 'AUX', [], v, 'aux:pass'), j(v, Fo, L, 'VERB', ['VerbForm'='Part'], 0, root)].
+f4_(intr(L, Fo), N, Js, nsubj) :-
+    Js = [j(d, a, a, 'DET', ['Definite'='Ind'], g, det), j(g, N, N, 'NOUN', [], v, nsubj), j(v, Fo, L, 'VERB', [], 0, root)].
+f4_(actif(L, Fo), N, Js, obj) :-
+    Js = [j(d, a, a, 'DET', ['Definite'='Ind'], g, det), j(g, woman, woman, 'NOUN', [], v, nsubj),
+          j(v, Fo, L, 'VERB', [], 0, root), j(e, a, a, 'DET', ['Definite'='Ind'], m, det), j(m, N, N, 'NOUN', [], v, obj)].
+
+% propriete_tiree(:Tirage, +Regle) : 100 tirages par graine, l'attendu vient du tirage
+propriete_tiree(Tirage, Regle) :-
+    graines(Gs),
+    forall(member(G, Gs),
+           tirages(100, G,
+                   ( call(Tirage, T, Ws, E, Attendu),
+                     lire_analyse(noyau, en, T, [Ws], F0), lire_analyse([Regle], en, T, [Ws], Fs),
+                     (   qualifs(F0, E, q(represente, affirme, pos)), attendu(Fs, F0, E, Attendu) -> true
+                     ;   throw(error(propriete_violee(Regle, graine(G), T, attendu(Attendu)), _))
+                     ) ))).
+
 % F5 (§ 2) : complément de personne, « of » ou « 's », sous une tête sans attestation : supposé ; sous une tête qui est
-% une partie du corps, un contenant ou une collection : figuré
+% une partie du corps, un contenant ou une collection, ou qui a un sens de mesure (« key ») : figuré
 tirage_f5(Texte, Ws, C, Attendu) :-
     random_member(Attendu-N, [non_affirme-chair, non_affirme-lantern, non_affirme-ship, non_affirme-sister,
-                              non_affirme-dog, non_affirme-key, figure-face, figure-beard, figure-hand, figure-group]),
+                              non_affirme-dog, figure-key, figure-face, figure-beard, figure-hand, figure-group]),
     random_member(P, [abbot, monk, lady, herald]), random_member(K, [of, genitif]),
     random_member(D, [a, the]),
     ( K == of -> F = de(D, N, the, P) ; F = genitif(the, P, N) ),
@@ -1044,7 +1361,9 @@ test(gen_f1_s2) :-
            tirages(100, G,
                    ( tirage_f1(T, Ws, S, O),
                      lire_analyse(noyau, en, T, [Ws], F0), lire_analyse([f1], en, T, [Ws], Fs),
-                     (   attendu(Fs, F0, S, oeuvre), attendu(Fs, F0, O, figure) -> true
+                     toutes(R), lire_analyse(R, en, T, [Ws], FT),
+                     (   attendu(Fs, F0, S, oeuvre), attendu(Fs, F0, O, figure),
+                         attendu(FT, F0, S, oeuvre_affirme), attendu(FT, F0, O, figure) -> true
                      ;   throw(error(f1_viole(graine(G), T), _))
                      ) ))).
 % F5, § 2 : propriété générale sur des compléments tirés au hasard, attestés ou non
@@ -1060,6 +1379,9 @@ test(gen_f5_s2) :-
                      (   q(P, M, Pol) == q(represente, M1, pos) -> true
                      ;   throw(error(f5_viole(graine(G), T, attendu(M1), obtenu(P, M, Pol)), _))
                      ) ))).
+test(gen_f3_s2_verbes) :- propriete_tiree(tirage_f3_verbe, f3).
+test(gen_f3_s2_prepositions) :- propriete_tiree(tirage_f3_prep, f3).
+test(gen_f4_s2_theme) :- propriete_tiree(tirage_f4, f4).
 % (c) et (d), § 1 et § 4 : phrases libres, listes de règles tirées au hasard et liste complète
 test(gen_c_d_s1_s4) :-
     graines(Gs), toutes(T5),
@@ -1073,7 +1395,8 @@ test(gen_c_d_s1_s4) :-
                      union(R1, R2, U),
                      lire_analyse(R1, en, T, [Ws], FA), lire_analyse(U, en, T, [Ws], FU),
                      admissibles(FA, AA), admissibles(FU, AU),
-                     ( ord_subset(AU, AA) -> true ; throw(error(appui_rendu(graine(G), T, R1, U), _)) ) ))).
+                     plafond([V, Fs]>>lire_analyse(V, en, T, [Ws], Fs), R1, R2, AA, Plafond),
+                     ( ord_subset(AU, Plafond) -> true ; throw(error(appui_rendu(graine(G), T, R1, U), _)) ) ))).
 % le générateur n'est pas à vide : sur les phrases libres, chacune des cinq règles change au moins une lecture
 test(gen_le_generateur_exerce_les_regles) :-
     set_random(seed(20261225)),
