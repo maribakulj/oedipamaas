@@ -1,8 +1,8 @@
 # Le pivot de traduction : un sens vers un sens (règle `pivot_sens_a_sens_0_2`, 25/12)
 
-Statut : spécification 0.2 (précisions 0.2.1), écrite avant l'implémentation et avant la mesure ; adoptée le 25/12 (§ 4). Elle répond à la première correction de
-l'analyse des 160 codes faux de l'étape 0 (`docs/mesures/CAUSES_FAUX_ETAPE0_2512.md`, § 3 et § 4). Elle est adoptée
-pour le K de production depuis la mesure du 25/12 (§ 4).
+Statut : spécification 0.2 (précisions 0.2.1), écrite avant l'implémentation et avant la mesure ; adoption proposée le 25/12, activation différée (§ 4). Elle répond à la première correction de
+l'analyse des 160 codes faux de l'étape 0 (`docs/mesures/CAUSES_FAUX_ETAPE0_2512.md` de la PR 127, § 3 et § 4). Elle est livrée sur option.
+Son activation en production attend la sortie à deux rangs (§ 4).
 
 ## 1. Le défaut de la règle 0.1
 
@@ -73,9 +73,9 @@ sens attaché ne donnent jamais de rang 1.
 `config(regle_pivot_dbnary, R)` dans la configuration de K, avec R = `pivot_traduction_anglaise_0_1` (défaut, le
 comportement actuel, octet pour octet) ou `pivot_sens_a_sens_0_2`. Le manifeste de K nomme la règle employée.
 
-**Adoption (25/12).** La mesure (`docs/mesures/MESURE_PIVOT_2512.md`) satisfait le critère figé. La configuration de
-production `oedipamaas/k/configs/iconclass_04.pl` déclare donc la règle 0.2, ce qui reste réversible par la même option.
-Le défaut du code reste la règle 0.1, pour les configurations de CI et de test.
+**Adoption proposée (25/12).** La mesure (`docs/mesures/MESURE_PIVOT_2512.md`) satisfait le critère figé. L'activation dans
+la configuration de production est différée jusqu'à ce que la sortie rende les codes de rang 2 : activée seule, la règle
+ferait disparaître ces codes, ce que « qualifier sans retirer » exclut. Le défaut du code reste la règle 0.1.
 
 ## 5. Invariants (contrôlés par les tests)
 

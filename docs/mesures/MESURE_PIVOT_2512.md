@@ -39,20 +39,25 @@ données privées (sorties qui recopient des textes de notices), les sommes et l
 
 ## Décision
 
-D'après le § 5 du protocole, la règle 0.2 est adoptée pour le K de production. C'est un choix du coordinateur, et il
-reste réversible.
+D'après le § 5 du protocole, on propose d'adopter la règle 0.2, **en gardant le rang 2**. L'activation dans la
+configuration de production est **différée** jusqu'à ce que la sortie rende les codes de rang 2 (section suivante).
 
-- **Activation.** `oedipamaas/k/configs/iconclass_04.pl` déclare `config(regle_pivot_dbnary, pivot_sens_a_sens_0_2)`.
-  Pour revenir à l'état antérieur, on y met `pivot_traduction_anglaise_0_1`.
-- **Défaut du code.** Il reste à la règle 0.1, ce qui laisse la CI et les configurations de test inchangées.
-- **Ce qui ne change pas.** On ne fait que déclasser des sens. Rien n'est ajouté au K de production ni effacé, et
-  aucun sens n'est certifié.
+Pourquoi : activée seule, la règle ferait disparaître de la sortie les codes de rang 2, soit 39 688 codes français sur
+67 051, dont 19 % du poids des codes justes jugés. Cela contredirait « qualifier sans retirer » (consigne de la
+propriétaire du 17/12) et l'hypothèse du § 5 du protocole, qui justifie le seuil de rappel par le fait que le rang 2
+reste rendu (revue indépendante, `/mnt/project-files/revues_2412/pr129/REVUE.md`, B1).
+
+- **La règle est livrée sur option.** `config(regle_pivot_dbnary, pivot_sens_a_sens_0_2)` construit l'état B, et le
+  défaut reste la règle 0.1.
+- **Ce qui change dans K, une fois la règle activée.** On ne fait que déclasser des sens. Rien n'est ajouté au K de
+  production ni effacé, et aucun sens n'est certifié.
 
 ## Ce que deviennent les codes de rang 2
 
-**Dans l'état intégré, ils disparaissent de la sortie.** Un sens de rang 2 n'a pas de relation de lexicalisation, donc
-le noyau ne le voit pas, et aucun code ne s'en déduit. Les 19 % de codes justes jugés qui passent au rang 2 ne sont plus
-rendus. Les 81 % de codes faux qui y passent ne le sont plus non plus. Les faits `alignement/10` de rang 2 restent dans
+**Avec la règle 0.2 seule, ils disparaîtraient de la sortie.** Un sens de rang 2 n'a pas de relation de lexicalisation, donc
+le noyau ne le voit pas, et aucun code ne s'en déduit. Les codes justes jugés qui passent au rang 2 (19 % du poids des
+justes) ne seraient plus rendus, pas plus que les codes faux qui y passent (environ 59 % du poids des faux jugés, 531 sur
+998 en nombre). Les faits `alignement/10` de rang 2 restent dans
 K, avec leur provenance.
 
 **Pour les rendre visibles sans les mêler au rang 1,** il faut trois changements, proposés par le fil du banc dans
@@ -82,3 +87,9 @@ pas fait ici.
   partagent la même base.
 - **Des cas de diagnostic restent au rang 1** : 5 des 19 fiches L2, dont le synset est déterminé pour un sens.
 - **64 sens restent comptés comme couverts sans déterminer leur synset** (spécification, précision 0.2.1).
+- **Effets en aval non mesurés.** Sur un K B, les tables de contexte de B2-Lesk (`outils/sel/ressources_contexte.pl`) et
+  l'attestation par accord (`outils/k/attester_accord.pl`) ignorent le rang 2 : leurs entrées changent. Les mesures de
+  Lesk faites sur le K actuel ne valent pas pour un K B sans être refaites.
+- **Le schéma est large.** `format_k.pl` admet le statut `rang_inferieur` et les termes `determination/2` pour tout
+  alignement, WOLF compris. Aucune violation ne contrôle qu'un couple de rang 2 est sans relation : c'est garanti par le
+  transformateur et par les tests, pas par le validateur.
