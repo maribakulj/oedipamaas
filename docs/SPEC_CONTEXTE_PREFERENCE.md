@@ -1,11 +1,13 @@
 # Transmettre le contexte du texte aux politiques de préférence (interface 2)
 
-**Statut : spécification proposée, non implémentée.** Rédaction : rôle `formal-architect`, 25/12/2026, branche
-`claude/spec-contexte-preference`, créée depuis `main` (`4624beac`). Aucun fichier du noyau, du vérificateur, de l'oracle
-ni de l'interpréteur de référence n'est modifié par ce document. Il complète `docs/POLITIQUE_PREFERENCE.md` (désigné
-ci-dessous par « PP »), dont il garde toutes les décisions (G1, F-19, F-26, Q1 à Q10 du § 12), et il prépare le
-branchement de l'hypothèse H1 : la composition (B2, Lesk), où Lesk ne fait que départager les ex æquo du rang de
-traduction.
+**Statut : spécification proposée, non implémentée, révisée après revue ciblée.** Rédaction : rôle `formal-architect`,
+25/12/2026, branche `claude/spec-contexte-preference`, créée depuis `main` (`4624beac`). Première version : `b70b7a28`.
+Révision : d'après la revue `semantic-auditor` du 25/12 (B1, M1 à M4, m1 à m10) et les décisions de l'orchestrateur qui
+l'ont suivie ; la table du § 11 relie chaque point de la revue à la section corrigée. Aucun fichier du noyau, du
+vérificateur, de l'oracle ni de l'interpréteur de référence n'est modifié par ce document. Il complète
+`docs/POLITIQUE_PREFERENCE.md` (désigné ci-dessous par « PP »), dont il garde toutes les décisions (G1, F-19, F-26, Q1 à
+Q10 du § 12), et il prépare le branchement de l'hypothèse H1 : la composition (B2, Lesk), où Lesk ne fait que
+départager les ex æquo du rang de traduction.
 
 **Prérequis.** Les modules `oedipamaas/socle/contexte_lesk.pl` et `contexte_classement.pl` ne sont pas sur `main` : ils
 sont sur la branche de la PR 122 (`claude/sel-x7-coherence-selection`). Rien de ce qui suit ne s'implémente avant leur
@@ -19,7 +21,8 @@ branche. Les mesures faites pour ce document, ses scripts et ses sorties sont da
 
 **L'interface, en cinq lignes.**
 1. Ce qui est transmis : une **vue lexicale du texte**, terme clos `vue_texte(1, Phrases, Texte, Passages)` ; les lemmes
-   pleins de chaque phrase, ceux du texte entier, et la phrase de chaque passage du graphe. Ni l'arbre UD, ni le graphe.
+   pleins de chaque phrase, ceux du texte entier, et, pour chaque passage du graphe, sa phrase et les lemmes de ses
+   jetons. Ni l'arbre UD, ni le graphe.
 2. Elle est construite **une fois par document**, par une fonction pure, dans la commande, après le lecteur et avant
    `coder/5`, à partir des phrases que l'analyseur a rendues et des passages du graphe.
 3. Elle descend par l'option `contexte(Vue)` de `coder/5`, `satisfaire_lot/5`, `satisfaire/5` et
@@ -28,19 +31,32 @@ branche. Les mesures faites pour ce document, ses scripts et ses sorties sont da
 4. La signature `cle_candidat(+Nom, +Ctx, +Candidat, -Cle)` est inchangée. Seule une politique qui déclare un contexte
    reçoit `ctx/3` ; les autres reçoivent `ctx(LT, LQ)` comme aujourd'hui.
 5. Le registre de production reçoit `politique(rang_traduction_lesk, 1, contexte(texte(1), [rangs_sens,
-   signatures_lesk]))`, de clé `k(CleB2, lesk(-ScorePhrase, -ScoreTexte))`. Le noyau garde un mémo des clés par
-   document, et le test statique est étendu en un seul point, la liste des imports permis (§ 3.8).
+   signatures_lesk]))`, de clé `k(CleB2, lesk(-ScorePhrase, -ScoreTexte))`. Un sens témoin hors de K (repli D20
+   `mot(LT, W)`, dont toute relation sous le K actuel) reçoit `lesk(0, 0)` : c'est un élément **nouveau** de la v1
+   (§ 3.5), et la clé est **totale** sur tout candidat que le noyau peut produire (lemme T, § 4.2, sous la condition
+   P1, contrôlée). Le noyau garde un mémo
+   des clés par module de document, et le test statique est étendu : imports permis, liste blanche des modules cibles,
+   primitives interdites (§ 3.8).
 
 **Les garanties.** L'énoncé général « une préférence qui ne fait que réordonner des sens ou des preuves admissibles ne
 change aucune conclusion en calcul complet » est **réfuté**. Un contre-modèle exécuté existe : la proposition 2 bis de
 PP, `ce_incompletude`. Une préférence qui réordonne les candidats d'atomes `nom` y rend `etablie` là où l'ordre
 historique rend `etablie_sous_hypotheses`, et toutes les preuves sont acceptées. L'énoncé est en revanche **démontré
 dans le domaine de l'interface**. Ce domaine a quatre conditions : L reste la clé primaire, G1 tient, il y a un seul
-point d'appel, et la clé est une fonction de (candidat, contexte du document). (B2, Lesk) est dans ce domaine. Dans ce
+point d'appel, et la clé est une fonction **totale** de (candidat, contexte du document). (B2, Lesk), telle que le § 3.5
+la définit après révision, est dans ce domaine (lemme T, sous la condition P1 du § 4.2, contrôlée et nommée). Dans ce
 domaine, et en calcul complet, la politique laisse inchangés le statut, la projection {(σ, classe)}, `Cmin`, `NCmin` et
 `Fmin`. Elle ne certifie rien. Sous budget seul, le résultat est le même. Sous délai, rien n'est garanti (§ 4.5). Les
 sept garanties de la propriétaire tiennent toutes (§ 4.6). Une seule reste conditionnelle, comme aujourd'hui : que le
 vérificateur accepte toute combinaison compatible. C'est observé (T6), non démontré.
+
+**Ce qui n'est pas invariant, et qui est déclaré comme tel.** L'**exploitabilité** d'un code `etabli` (sa raison
+« clôture postulée » ou « alias réfuté ») et la **qualification** d'un code (postulats, connaissances non attestées ou
+contestées) lisent les preuves affichées. Elles dépendent donc du témoin, donc de la politique, même en calcul complet
+et dans le domaine du théorème C (contre-modèle CE-2 de la revue). C'est déjà vrai sous `rang_traduction_cumule`. Elles
+sont **mesurées**, non exigées (§ 4.7, T-C1). Le commentaire de `oedipamaas.pl` (aide de `--preference`, l. 191-192),
+l'en-tête de `satisfaction.pl` (l. 14-15) et PP § 13.2 affirment le contraire : ils sont inexacts, et seront corrigés à
+l'implémentation (§ 4.7).
 
 **Le coût.** Les ex æquo de B2 sont fréquents en français et presque absents en anglais :
 
@@ -55,10 +71,13 @@ lexicaux, pour seulement 312 couples (passage, sens) distincts. Cela donne :
 - **sans mémo**, environ 3,2 s par document français médian (+27 % du raisonnement), soit environ 67 min pour 1 000
   documents ;
 - **avec le mémo des clés par document** (§ 3.6), une clé par candidat distinct (2 382 en médiane) : environ 0,13 s
-  par document français médian (environ +1 %), soit environ 2,4 min pour 1 000 documents français. La recherche dans le
-  mémo s'y ajoute, de l'ordre de la microseconde par rangement ; elle est à mesurer.
+  par document français médian. S'y ajoutent la recherche dans le mémo (0,25 à 0,32 µs par rangement, mesurée par la
+  revue : environ 17 ms) et la copie de la vue, lue seulement en cas d'absence du mémo (2,4 à 12 µs par copie, une par
+  candidat distinct : 6 à 29 ms). Au total, de 0,15 à 0,18 s par document français médian (de +1 à +2 %), soit environ
+  3 min pour 1 000 documents français (§ 6.4).
 
-Le mémo est donc une condition de la spécification, pas une optimisation facultative.
+Le mémo est donc une condition de la spécification, pas une optimisation facultative. La lecture paresseuse de la vue
+en est une aussi : relue à chaque appel, elle coûterait à elle seule de 0,04 à 0,8 s par document (§ 6.4).
 
 **La reproductibilité.** Le calcul est déterministe : des ensembles, des entiers et un tri total, et aucun flottant à
 l'exécution. L'index `signatures_lesk` est un produit versionné, avec son empreinte de code (`empreinte_code.pl`). Il est
@@ -71,13 +90,16 @@ Les modifications prévues périment toutes les bases existantes : `satisfaction
 donc reconstruire à l'identique, puis faire une recette. `historique` et `rang_traduction_cumule` restent identiques
 bit pour bit, hors `versions.regles`. Les mesures de référence ne sont ni rejouées ni remplacées.
 
-**L'arbitrage.** Aucun arbitrage de la propriétaire n'est nécessaire sur la **garantie logique**, qui est démontrée et
-ne touche à aucun invariant. Il n'en faut pas non plus sur l'**orientation**, puisque SEN-24 et PRINCIPES § 3.2 nomment
-Lesk étendu. Une question se pose en revanche sur la **méthode** et sur la **dépense**. Le gain établi par H1 (+4,6
-points) est une espérance sur les ordres compatibles, mesurée hors moteur. Départagé de façon déterministe, comme le fait
-le moteur, l'écart vaut +3,6 [−0,7 ; +7,7] : son intervalle contient 0. Faut-il brancher le noyau avant de mesurer
-l'effet sur les preuves (X7.10), ou mesurer d'abord en mémoire ? La question est formulée au § 8, avec ses options, sans
-être tranchée.
+**L'arbitrage.** Aucun arbitrage de la propriétaire n'est nécessaire sur la **garantie logique**, à deux conditions,
+désormais remplies par cette révision : la clé est totale (B1, lemme T), et la dépendance de l'exploitabilité au témoin
+est déclarée et mesurée (M1, option (a), décidée par l'orchestrateur). Il n'en faut pas non plus sur l'**orientation**,
+puisque SEN-24 et PRINCIPES § 3.2 nomment Lesk étendu. Une question se pose en revanche sur la **méthode** et sur la
+**dépense**. Le gain établi par H1 (+4,6 points) est une espérance sur les ordres compatibles, mesurée hors moteur.
+Départagé de façon déterministe, comme le fait le moteur, l'écart vaut +3,6 [−0,7 ; +7,7] : son intervalle contient 0.
+Faut-il brancher le noyau avant de mesurer l'effet sur les preuves (X7.10), ou mesurer d'abord en mémoire ? La question
+est formulée au § 8, avec ses options. **Choix provisoire de l'orchestrateur : (B), précédée de A0** (§ 7.0). Le rejeu
+en mémoire ne modifie ni le noyau ni les bases ; l'arbitrage de la propriétaire ne sera demandé qu'avant le branchement,
+et seulement si le rejeu le justifie.
 
 ---
 
@@ -98,7 +120,7 @@ parce que B2 n'y laisse presque pas d'ex æquo.
 
 La sensibilité « ex æquo départagés par le nœud K » est la plus proche du moteur sur le troisième point : elle donne
 **+3,6 [−0,7 ; +7,7]**, et son intervalle contient 0. Les premier, deuxième et quatrième écarts ne sont mesurés par
-aucune expérience faite. C'est l'objet de X7.10 (§ 7.3). Ce document ne présente aucun gain du moteur comme établi.
+aucune expérience faite. C'est l'objet de X7.10 (§ 7.2). Ce document ne présente aucun gain du moteur comme établi.
 
 ---
 
@@ -106,7 +128,11 @@ aucune expérience faite. C'est l'objet de X7.10 (§ 7.3). Ce document ne prése
 
 - Un candidat est `candidat(Ai2, Ap, Hs, L)`, avec `Ap = appui(O, E, P, Lien)`. `P` est le passage de l'assertion
   citée ; tout appui lexical (`type`, `propriete`, `evenement`, `relation`, `genre`) en porte un. `Lien` vaut
-  `chemin(W, [S0|_])` ou `couverture(W, S0, _)` : c'est le **sens témoin** S0 du mot W.
+  `chemin(W, [S0|_])` ou `couverture(W, S0, _)` : c'est le **sens témoin** S0 du mot W. S0 est de deux formes
+  exactement (`sens_calcul/6`, `satisfaction.pl`) : un **nœud de K** (un N tel que `K:sens(LT, Cat, W, N)`), ou le
+  **repli** D20 `mot(LT, W)` quand W n'a aucun `sens/4` dans la langue du texte (nature `repli`, ou `retenu` sous
+  `retenu/3` ou `lexique_partiel/1`). Un nœud de K n'est jamais de la forme `mot(_, _)` : c'est un atome non vide ou
+  `ouvert(Id)` (`format_k.pl`, types `texte` et `sens_decl`).
 - B2 est `rang_traduction_cumule` v1 (PP § 7.2). Sa clé vaut `r(0, R)`, `r(1, 0)` ou `r(0, 0)`.
 - Lesk est la clé de `contexte_lesk:cle_lesk/6`, `lesk(−SP, −ST)` (`SEL_X7_3_X7_4.md`, § 2.2).
 - ≺ est l'ordre de rangement d'un atome hors `nom`, `(L, Clé, Hs, Ap-Ai2)` en ordre standard (PP § 6.1 ter).
@@ -142,30 +168,48 @@ vue_texte(Definition, Phrases, Texte, Passages)
   Definition  1                      la version de cette définition (toute modification : 2)
   Phrases     [phrase(I, Lemmes)]    I = 1..n dans l'ordre des phrases de l'analyse ; Lemmes : ensemble ordonné (sort/2) d'atomes
   Texte       Lemmes                 la réunion ordonnée des Lemmes de toutes les phrases
-  Passages    [P-I]                  pour chaque passage(P, D, F) du graphe, I la phrase qui contient D ; triée par P (sort/2)
+  Passages    [P-p(I, R)]            pour chaque passage(P, D, F) du graphe : I la phrase qui contient D (0 : aucune, ou
+                                     plusieurs) ; R l'ensemble ordonné des lemmes des jetons du passage (point 3) ;
+                                     la liste est triée par P (sort/2)
 ```
 
 1. **Les phrases** sont celles que l'analyseur rend à la commande pour le texte de figure, dans `analyse(Phrases, _)`
    (`analyse_de_langue/3`), **avant** toute correction du lecteur (`analyse_corrigee.pl`). Le titre n'en fait jamais
    partie (F-37). La vue d'un document ne lit ni les autres documents du lot ni leurs analyses : `analyser_lot/3`
    segmente chaque texte à part (`--immediate`, `test_lecture_independante.pl`).
-2. **Les lemmes pleins.** Un mot `mot(_, _, Lemme, Cat, _, _, _, _, _)` (`conllu.pl`) compte s'il remplit trois
-   conditions :
+2. **Les lemmes pleins.** Un mot compte s'il remplit trois conditions :
    - sa catégorie est `NOUN`, `PROPN`, `VERB`, `ADJ` ou `ADV` ;
    - son lemme a au moins une lettre (`code_type(C, alpha)`) ;
    - il est passé en minuscules par `string_lower/2`, puis converti en atome.
 
-   C'est la définition de `mots_pleins_conllu/2` (`outils/sel/ressources_contexte.pl`). L'implémentation **déplace**
-   cette fonction dans un module du socle, que la mesure et le moteur appellent tous deux. Elle ne la recopie pas.
-3. **Le passage et sa phrase.** La phrase d'un passage `passage(P, D, F)` est celle dont l'étendue des jetons
-   [min Début, max Fin) contient D. C'est la règle `phrase_contient/2` de la mesure. Les noms joints (`passage_nom`) se
-   traitent comme les autres. Deux cas sont des **erreurs nommées** du document, jamais un repli :
-   - un passage qu'aucune phrase ne contient : `contexte_passage_hors_phrase(P)` ;
-   - une phrase sans positions (Début = −1) : `contexte_sans_positions`.
+   C'est la définition de `mots_pleins_conllu/2` (`outils/sel/ressources_contexte.pl`). Les deux lecteurs n'ont pas la
+   même entrée : la mesure lit des `jeton(Id, Forme, Lemme, Upos, Plage)` (chaînes, lecteur CoNLL-U de la mesure), le
+   moteur des `mot(Id, Forme, Lemme, Cat, Traits, Tete, Rel, Debut, Fin)` (atomes, `conllu.pl`, qui ignore les lignes de
+   mots composés `1-2` et les nœuds vides `1.1`, et donne aux mots d'une contraction les positions de leur jeton).
+   L'implémentation **déplace** donc le seul noyau commun, `lemme_plein(+Lemme, +Upos, -Atome)` (échoue si le mot n'est
+   pas plein ; `Lemme` et `Upos` atomes ou chaînes, normalisés par `atom_string/2`), dans `contexte_texte.pl`, et chaque
+   lecteur l'appelle par un **adaptateur** défini ici :
+   - moteur : `mot(_, _, Lemme, Cat, _, _, _, _, _)` donne `lemme_plein(Lemme, Cat, A)` ;
+   - mesure : `jeton(_, _, Lemme, Upos, _)` donne `lemme_plein(Lemme, Upos, A)`. Une ligne de mot composé a l'UPOS `_` :
+     elle n'est jamais pleine, et son absence chez le moteur ne change pas les lemmes.
 
-   La ligne du document est alors en erreur ; elle est comptée au manifeste.
+   `mots_pleins_conllu/2` garde sa signature et son résultat ; son corps appelle `lemme_plein/3` sur chaque jeton, sans
+   recopie de la règle. L'équivalence des deux lecteurs sur les CoNLL-U de la mesure est un test (T-C5, point 4).
+3. **Le passage, sa phrase et ses lemmes.**
+   - L'**étendue** d'une phrase est [min Début, max Fin) sur ses seuls mots qui ont des positions (Début ≥ 0). C'est la
+     règle `phrase_contient/2` de la mesure, dont le lecteur ne retient que les jetons qui ont un `TokenRange` (les
+     autres ont la plage `aucune`). Une phrase dont aucun mot n'a de positions n'a pas d'étendue : elle ne contient aucun
+     passage, mais ses lemmes comptent dans `Phrases` et `Texte`, comme dans la mesure. Il n'y a donc pas d'erreur
+     « phrase sans positions ».
+   - I est l'**unique** phrase dont l'étendue contient D ; s'il n'y en a aucune, ou plusieurs, I vaut **0**.
+   - R est l'ensemble ordonné des lemmes, en minuscules (`string_lower/2`, puis atome), de tous les mots de la phrase I
+     dont la plage [Début, Fin) est incluse dans [D, F) ; R = [] si I = 0.
+   - Les noms joints (`passage_nom`) se traitent comme les autres.
+   - **Aucune erreur n'est levée à la construction.** Une erreur levée ici porterait sur tout passage, y compris ceux des
+     noms, que G1 ne range jamais, et élargirait sans nécessité le domaine d'échec par rapport à `historique`. Le cas
+     I = 0 n'est une erreur qu'au moment où une clé en a besoin (§ 3.5, erreur `contexte_passage_hors_phrase(P)`).
 4. **Le contrôle.** `contexte_texte:vue_valide/1` contrôle la forme : un terme clos, des listes ordonnées sans doublon,
-   chaque I dans 1..n. `options_valides/1` l'appelle.
+   chaque I dans 0..n, chaque R un ensemble ordonné d'atomes. `options_valides/1` l'appelle.
 
 Le constructeur est un nouveau module Prolog, `oedipamaas/socle/contexte_texte.pl`, avec
 `vue(+Phrases, +Graphe, -Vue)` et `vue_valide(+Vue)`. C'est une fonction pure de ses deux arguments. Il ne lit ni K, ni
@@ -182,20 +226,28 @@ une base, ni une variable d'environnement.
 2. **`codage:coder/5`** accepte l'option `contexte(Vue)` et la transmet telle quelle, comme `preference(Nom)`.
 3. **Le noyau** (`satisfaction.pl`) :
    - `option_valide(contexte(V)) :- contexte_texte:vue_valide(V).` ;
-   - `options_valides/1` exige au plus une option `contexte`, et une seule dans deux cas exactement : si la politique
-     demandée en déclare une, et seulement dans ce cas. Les deux erreurs, qui ne sont pas des replis :
+   - `options_valides/1` exige : **exactement une** option `contexte(_)` si la politique demandée déclare un contexte,
+     **aucune** sinon. Les trois erreurs, qui ne sont pas des replis :
      - une politique à contexte sans vue : `options_invalides`, motif `politique_sans_contexte(Nom)` ;
      - une vue sans politique qui l'emploie : `options_invalides`, motif `contexte_sans_usage` (« aucune option sans
-       effet », PP § 13.3 n° 10).
+       effet », PP § 13.3 n° 10) ;
+     - deux options `contexte(_)` ou plus : `options_invalides`, motif `contexte_multiple`.
    - `resoudre/6` et `solutions_classees_/6` appellent `poser_contexte(M, Opts)` à côté de `poser_preference/2`. Il
      pose `M:contexte(Vue)` ou `M:contexte(aucun)`. Le prédicat `contexte/1` s'ajoute à `predicats/1`.
    - `candidats_d_atome/5`, dans la seule branche « politique autre que `historique`, atome hors `nom` », forme le
-     terme de contexte, une fois par appel :
+     terme de contexte **seulement quand la clé d'un candidat est absente du mémo** (ou sous `memo(non)`). La relecture
+     d'une clause dynamique copie le terme ; relue à chaque appel, la vue coûterait de 0,04 à 0,8 s par document
+     (§ 6.4). Schéma (le mémo est au § 3.6) :
 
      ```prolog
-     M:langues(LT, LQ), M:contexte(C),
-     ( C == aucun -> Ctx = ctx(LT, LQ) ; Ctx = ctx(LT, LQ, [texte(C)]) ),
-     ... preference:cle_candidat(Pol, Ctx, Cand, C0) ...        % le même et unique point d'appel
+     M:langues(LT, LQ),
+     ... pour chaque Cand :
+     (   memo_actif(M, T), trie_lookup(T, k(Pol, Cand), Cle) -> true          % relue : la vue n'est pas lue
+     ;   M:contexte(C),                                                         % lue seulement ici
+         ( C == aucun -> Ctx = ctx(LT, LQ) ; Ctx = ctx(LT, LQ, [texte(C)]) ),
+         ... preference:cle_candidat(Pol, Ctx, Cand, C0) ...                    % le même et unique point d'appel
+         ... contrôles (une solution, close), puis trie_insert(T, k(Pol, Cand), Cle) si le mémo est actif
+     )
      ```
 
      La vue reste dans le module du document pendant toute la requête et pour toutes les requêtes du document. Elle
@@ -220,8 +272,11 @@ cle_candidat(+Nom, +Contexte, +Candidat, -Cle)
 quels. Le point 3 est précisé, et un point 7 s'ajoute :
 
 3. **Pure.** La clé ne lit le texte **que par la vue reçue**. Elle ne lit ni le graphe, ni l'analyse, ni K. Elle
-   n'appelle ni `satisfaction`, ni `appui/6`, ni `compter/1`. Elle n'a aucun effet de bord, aucun mémo en particulier :
-   le seul mémo est celui du noyau (§ 3.6).
+   n'appelle ni `satisfaction`, ni `appui/6`, ni `compter/1`, ni le lecteur. Elle n'a aucun effet de bord, aucun mémo
+   en particulier : le seul mémo est celui du noyau (§ 3.6). Elle ne lit aucun état global, hors l'état de préparation
+   `index_pret/2` de `preference.pl` et les faits des modules d'index chargés (`rangs_sens`, `signatures_lesk`), qui ne
+   changent pas pendant un document. Le test statique du § 3.8 (points 6 à 8) contrôle ce point de façon transitive,
+   sur le graphe d'appel de la clé.
 7. **Fonction du candidat et du document.** Pour un même document, la clé est une fonction de `(Nom, Candidat)` seuls :
    la vue est fixe. Pour une politique qui déclare un contexte, une vue absente est une **erreur**,
    `politique_sans_contexte(Nom)`. La clé ne se calcule jamais sans elle.
@@ -230,16 +285,45 @@ quels. Le point 3 est précisé, et un point 7 s'ajoute :
 
 ```
 cle_candidat(rang_traduction_lesk, Ctx, Cand, k(B, Lk))
-  B   la clé de rang_traduction_cumule v1 pour (Ctx, Cand), calculée par LE MÊME prédicat (cle_b2/3, partagé par les deux
-      clauses ; jamais une recopie)
-  Lk  - lien non lexical (cle, alias, egal) :                lesk(0, 0)
-      - lien lexical, Ap = appui(_, _, P, Lien), (W, S0) :
-          Cible = le lemme W en minuscules (string_lower/2), converti en atome
-          I     = la phrase de P dans Vue.Passages ; P absent : erreur contexte_passage_inconnu(P)
-          Sig   = la réunion ordonnée des signatures signature_lesk(LT, Cat, Cle, S0, Sg) pour chaque Cle de
+  Vue  Ctx = ctx(LT, LQ, Champs) et texte(Vue) ∈ Champs ; sinon (dont Ctx = ctx(LT, LQ)) :
+       erreur politique_sans_contexte(rang_traduction_lesk), pour TOUT candidat
+  —    index_prepare_ou_erreur(rang_traduction_cumule), index_prepare_ou_erreur(rang_traduction_lesk)
+  B    la clé de rang_traduction_cumule v1 pour (Ctx, Cand), calculée par LE MÊME prédicat (cle_b2/3, partagé par les deux
+       clauses ; jamais une recopie)
+  Lk   cas 1. lien non lexical (Lien n'est ni couverture/3 ni chemin/2 : egal, et les liens de nom) :   lesk(0, 0)
+       cas 2. lien lexical (W, S0), S0 = mot(_, _) (repli D20 : mot sans sens/4 dans LT, nature repli
+              ou retenu ; toute relation sous un K sans sens/4 de catégorie r) :                        lesk(0, 0)
+       cas 3. lien lexical (W, S0), S0 nœud de K, Ap = appui(_, _, P, Lien), Cat la catégorie de l'atome :
+          Cible = W en minuscules (string_lower/2), converti en atome
+          p(I, R) = l'entrée de P dans Vue.Passages ; P absent : erreur contexte_passage_inconnu(P) ;
+                  I = 0 : erreur contexte_passage_hors_phrase(P)
+          Retire = ord_union([Cible], R)          l'ensemble retiré (point « La cible » ci-dessous)
+          Sig   = la réunion ordonnée des Sg de signature_lesk(LT, Cat, Cle, S0, Sg), pour chaque Cle de
                   cles_du_lemme(W) (k/cles.pl) qui en a une ; aucune : erreur signature_absente(LT, Cat, W, S0)
-          Lk    = contexte_lesk:cle_lesk(Cible, LemmesDeI, Texte, Sig, idf_lesk(LT), Lk)
+          Lk    = contexte_lesk:cle_lesk(Cible, LemmesDeI \ Retire, Texte \ Retire, Sig \ Retire,
+                                         signatures_lesk:idf_lesk(LT), Lk)        (\ : ord_subtract/3)
 ```
+
+- **Le cas 2 est un élément nouveau de la v1.** La mesure SEL ne l'a jamais rencontré : elle ne porte que sur des
+  lemmes qui ont des sens dans K. Sans lui, la clé n'était pas totale (revue, B1, contre-modèle CE-1) : tout document
+  dont une relation du texte satisfait un atome `relation(_, of, _)` (14 212 occurrences de `of` et 20 253 de `de` dans
+  les requêtes de `base_1512`) passait d'un résultat à une erreur, puisque le K `iconclass_04_aat202612` n'a aucun
+  `sens/4` de catégorie `r`. La valeur `lesk(0, 0)` est celle d'un sens de signature vide : le sens de repli est le seul
+  sens témoin possible de son mot, Lesk n'a rien à départager parmi les sens de ce mot, et la clé laisse l'ordre de B2
+  (qui lui donne `r(1, 0)`), puis l'ordre historique. C'est une **valeur définie et testée** (T-C7, cas positifs), au
+  même titre que `r(1, 0)` pour B2, et non un repli. La forme `mot(_, _)` identifie exactement le repli, puisqu'aucun
+  nœud de K n'a cette forme (§ 2). L'erreur `signature_absente` reste pour un nœud de K sans signature ; le lemme T
+  (§ 4.2) montre qu'elle ne peut pas survenir avec un index du K chargé.
+- **La cible, et l'ensemble retiré.** W est le mot du graphe, après les normalisations du lecteur (et, en anglais, de
+  `analyse_corrigee`). La vue, elle, est faite **avant** correction, à partir des lemmes d'UDPipe. Si W diffère du lemme
+  UDPipe du jeton (gérondif réécrit, lemme corrigé, mot composé du lecteur), retirer W seul laisserait le lemme du jeton
+  dans le contexte, et gonflerait les sens dont la signature le contient. L'ensemble retiré est donc `{Cible} ∪ R`, R
+  étant les lemmes UDPipe des jetons du passage (§ 3.2, point 3). Dans la mesure, l'ensemble retiré était le seul lemme
+  SEL de l'occurrence, qui est le lemme UDPipe du jeton dans les cas contrôlés (`contexte_de/4`, compte `Diff`). Les
+  deux définitions coïncident quand W est ce lemme ; sinon l'écart est de cause « cible », compté par T-C5.
+- **Le méta-appel.** La fermeture de l'idf est passée **qualifiée**, `signatures_lesk:idf_lesk(LT)`, au méta-prédicat
+  `cle_lesk/6` (déclaré `meta_predicate … 2 …`). L'appel réel a lieu dans `contexte_lesk` (`call/3`). Le test statique
+  le voit par un parcours syntaxique des sous-termes (§ 3.8, point 6), et non par les seuls appels de `xref`.
 
 - **L'ordre réalisé.** `(L, k(B, Lk), Hs, Ap-Ai2)` égale `(L, B, Lk, Hs, Ap-Ai2)` lexicographiquement. Lesk ne
   départage donc que les candidats de même L et de même clé B2 : c'est la composition (B2, Lesk) de la mesure,
@@ -248,14 +332,23 @@ cle_candidat(rang_traduction_lesk, Ctx, Cand, k(B, Lk))
   vide s'il le faut : sens AAT, sens ouvert sans définition, ou glose vide. La raison de l'absence est dans l'index.
   Un sens vide a le score 0, comme dans la mesure. Un sens **absent** de l'index est une erreur : l'index est complet
   sur les faits `sens/4` du K qu'il déclare (§ 5.2).
-- **Pas de repli.** Il n'y a ni clé par défaut, ni « historique si l'index manque ». L'abstention de Lesk (scores nuls
-  partout) est une valeur, non une erreur : elle laisse l'ordre de B2, puis l'ordre historique.
+- **Pas de repli.** Il n'y a ni clé par défaut, ni « historique si l'index manque ». Les cas 1 et 2 ne sont pas des
+  défauts : ils sont définis par la **forme** du candidat, jamais par l'échec d'une recherche. L'abstention de Lesk
+  (scores nuls partout) est une valeur, non une erreur : elle laisse l'ordre de B2, puis l'ordre historique.
+- **L'ordre des contrôles.** La présence de la vue est contrôlée d'abord, pour tout candidat (contrat, point 7) ; puis
+  la préparation des deux index ; puis la forme du lien. Les cas 1 et 2 ne lisent ni `Vue.Passages` ni l'index des
+  signatures : un candidat de repli dont le passage serait hors phrase n'est pas une erreur.
 - **Les langues.** La version 1 applique Lesk dans les deux langues, comme la mesure. En anglais son effet attendu est
   presque nul : 1 tête changée sur 373. Son coût avec mémo est négligeable (§ 6). Le restreindre au français serait une
   version 1 *différente* de la composition mesurée. Ce choix est noté, non retenu.
 - **La version** passe à 2 dès que change l'un de ces éléments : la clé B2, la définition de la vue, celle des
-  signatures (bases, voisins, liaison DBnary, normalisation), la formule de l'idf, le retrait de la cible, l'ordre de
-  composition, la portée ou le traitement des absences.
+  signatures (bases, voisins, liaison DBnary, normalisation), la formule de l'idf, l'ensemble retiré, l'ordre de
+  composition, la portée, les cas 1 et 2 ou le traitement des absences.
+- **La v1 est celle de cette révision.** Aucune v1 n'a été implémentée ni mesurée avant elle : les éléments ajoutés par
+  la révision (cas 2, ensemble retiré, I = 0 traité à la clé) font partie de la v1, et ne sont pas une v2 ; de même, la
+  définition 1 de la vue est celle du § 3.2 révisé (entrées `P-p(I, R)`). Ils sont
+  déclarés comme **différences avec la composition mesurée** : le cas 2 est hors du domaine de la mesure ; l'ensemble
+  retiré et la règle de la phrase sont contrôlés par T-C5.
 
 ### 3.6 Le mémo des clés, dans le noyau
 
@@ -271,13 +364,22 @@ sens) distincts. Une clé de 55 µs sans mémo coûterait des secondes par docum
 - Au premier calcul, la clé est contrôlée, puis insérée. Les fois suivantes, elle est relue.
 - Sous `memo(non)` (diagnostic), le mémo n'est ni lu ni écrit.
 - La recherche et l'appel restent **dans le corps de `candidats_d_atome/5`**, pour que le point d'appel reste unique
-  (§ 3.8). L'appel `preference:cle_candidat/4` y figure une seule fois, dans la branche « absent du mémo ».
-- Le mémo vit et meurt avec le module temporaire du document. Il ne sert à aucun autre document.
+  (§ 3.8). L'appel `preference:cle_candidat/4` y figure une seule fois, dans la branche « absent du mémo ». La vue
+  n'est lue (`M:contexte/1`) que dans cette branche (§ 3.3).
+- **La portée exacte.** Le mémo est propre au **module temporaire** M que crée `charger/2` pour un appel de
+  `satisfaire/5`, `satisfaire_lot/5` ou `solutions_classees/5`, et il meurt avec lui. Il ne sert à aucun autre appel ni
+  à aucun autre document. Sa clé `k(Pol, Cand)` omet LT, LQ et la vue. C'est correct parce que les options d'un appel,
+  donc la politique, les langues (`M:langues/2`) et la vue (`M:contexte/1`), sont posées une fois avant tout calcul et
+  sont **communes à toutes les requêtes du module** (hypothèse « options fixes », que `charger/2`, `poser_preference/2`
+  et `poser_contexte/2` réalisent). Un test le contrôle : deux lots de LQ différentes, ou de vues différentes, dans un
+  même processus (T-C3).
 
 **La correction** est le lemme M (§ 4.3) : avec ou sans mémo, `candidats_d_atome/5` rend la même liste. Un test le
 vérifie (§ 7.1, T-C3).
 
-**Le mémo vaut aussi pour `rang_traduction_cumule`.** Ses résultats ne changent pas, son temps seulement. Comme toute
+**Le mémo vaut aussi pour `rang_traduction_cumule`.** Ses résultats ne changent pas, son temps seulement. Cela élargit
+la modification du noyau à une politique déjà en production : le lemme M la couvre, et T-C9 exige que ses sorties
+restent identiques **octet pour octet** à celles de `main`, hors `versions.regles` et `couts_ms`. Comme toute
 modification du noyau, elle reçoit la revue Opus ciblée.
 
 ### 3.7 Le registre de production et le versionnage
@@ -296,11 +398,20 @@ modification du noyau, elle reçoit la revue Opus ciblée.
   ```
 
   `controler_registre/0` exige ces trois entrées exactement, et une clause de `cle_candidat/4` pour chacune.
-- **`preparer_politique/3`** devient `preparer_politique/4`. Le nouvel argument est l'identité du K chargé : le
-  sha256 de `k.pl` et l'empreinte de son manifeste. Pour `contexte(…)`, elle prépare `rangs_sens` comme aujourd'hui, puis
-  `signatures_lesk` (§ 5.2). Elle compare l'identité du K et celle de l'analyseur (`udpipe:configuration/1`) à celles
-  de l'index. Elle lève une erreur sinon. L'arité 3 disparaît, puisqu'il n'y a qu'un appelant, la commande ;
-  `test_preference.pl` est à adapter en conséquence (§ 3.8).
+- **`preparer_politique/4`** s'ajoute, et **`preparer_politique/3` est gardé** (décision de l'orchestrateur, M3).
+  - `preparer_politique(+Nom, +Base, +IdentiteK, -Description)`. `IdentiteK` est l'identité du K chargé : le sha256 de
+    `k.pl` et l'empreinte de son manifeste. Pour des données `contexte(…)`, elle prépare `rangs_sens` comme aujourd'hui
+    (par la même préparation que `rang_traduction_cumule`, qui pose `index_pret(rang_traduction_cumule, _)`, lu par
+    `cle_b2/3`), puis `signatures_lesk` (§ 5.2), qui pose `index_pret(rang_traduction_lesk, _)`. Elle compare l'identité du K et celle de l'analyseur (`udpipe:configuration/1`) à
+    celles de l'index, et lève une erreur sinon. Pour des données `aucune` ou `index(_)`, elle ignore `IdentiteK` et se
+    comporte exactement comme `/3`.
+  - `preparer_politique/3` reste exporté, **inchangé** pour les données `aucune` et `index(_)` : même comportement,
+    mêmes erreurs, mêmes termes `context(preparer_politique/3, …)`. Pour des données `contexte(…)`, il lève
+    `politique_demande_identite_k(Nom)` (code 2 dans la commande) : il ne lit pas K lui-même, puisque `preference.pl`
+    n'importe aucun module de K hors `k/cles.pl`.
+  - La commande appelle `/4`, et elle seule. Les tests existants (`test_preference.pl`,
+    `test_preference_regressions.pl`, `test_preference_classe.pl`, `test_preference_spec.pl`, `campagne_a/ksa_harnais.pl`)
+    gardent `/3` **sans modification** pour ces appels.
 - **La commande** accepte `--preference rang_traduction_lesk`. Avec `OEDIPAMAAS_ANALYSEUR=stanza`, cette politique est
   une erreur d'usage, code 2 : ses signatures sont lemmatisées par UDPipe.
 - **La sortie.** `versions.preference` reçoit un champ facultatif `contexte` :
@@ -333,7 +444,8 @@ désactivé.
 1. `pf_imports_interdits/3` permet, en plus de `k/cles.pl` et `socle/empreinte_code.pl`, le seul fichier
    `oedipamaas/socle/contexte_lesk.pl`.
 2. Nouveau test, `contexte_lesk_n_importe_aucun_module_du_depot` : les imports internes au dépôt de `contexte_lesk.pl`
-   sont `[]` (il n'importe que des bibliothèques). La pureté de la clé reste ainsi transitive.
+   sont `[]` (il n'importe que des bibliothèques). C'est une condition de la pureté transitive, non une garantie : un
+   appel qualifié ou une primitive d'état global passeraient ce contrôle (CE-3) ; les points 6 à 9 les ferment.
 3. Le test négatif `le_controle_des_imports_rejette_satisfaction_et_les_modules_de_lecture` ajoute à sa liste
    `socle/contexte_texte.pl`, `socle/contexte_selection.pl`, `socle/contexte_roles.pl`, `socle/contexte_coherence.pl`
    et `socle/contexte_domaines.pl`. Le test `le_controle_des_imports_accepte_k_cles_seul` est doublé d'un test
@@ -347,8 +459,91 @@ désactivé.
    - `contexte_texte:vue/3` n'est appelé que par `oedipamaas.pl` (et les tests) ;
    - `memo_cles` n'apparaît que dans `charger/2` et `candidats_d_atome/5`.
 
-`test_preference.pl` (tests de l'implémentation, non du contrat) suit le passage de `preparer_politique/3` à `/4`. Ce
-changement est décidé ici.
+   Pour `idf_lesk`, le contrôle n'est pas celui de `pf_appels/3` (les appels vus par `xref`), qui ne voit pas une
+   fermeture passée à un méta-prédicat : il porte sur le **texte**. Dans `oedipamaas/`, seul `preference.pl` contient
+   les atomes `signature_lesk` et `idf_lesk` (le nom de produit `signatures_lesk` peut, lui, figurer dans
+   `empreinte_code.pl` et dans la commande) ; dans `outils/`, seuls les fichiers nommés à l'implémentation (le
+   constructeur de l'index, § 5.2, et l'outil de T-C5) les contiennent, et la liste est écrite dans le test.
+
+**L'extension contre les appels qualifiés et l'état global (M2).** Sans elle, la pureté n'est pas transitive : la revue a
+ajouté à la clé de `rang_traduction_cumule`, dans une copie jetable, un appel qualifié à `connaissances_k:sens/4` (une
+lecture de K), un appel qualifié à `interpretation:interpreter/8` (le lecteur) et `nb_getval/2` (un état global), et le
+groupe `pf_statique` passait encore 10 tests sur 10 (CE-3). `pf_imports_interdits/3` ne contrôle que les imports, et le
+contrôle des appels qualifiés ne vise que quatre modules. Trois éléments s'ajoutent, sur le **graphe d'appel de la clé**.
+
+6. **Le graphe d'appel de la clé, G(clé).** C'est le plus petit ensemble d'indicateurs de prédicats qui contient
+   `cle_candidat/4` (toutes ses clauses de `preference.pl`) et qui est clos par la règle suivante : si un sous-terme du
+   corps d'une clause d'un prédicat de G(clé), en position de but **ou non** (fermetures passées à un méta-prédicat
+   comprises), a pour nom et arité N/A, et si `preference.pl` ou `contexte_lesk.pl` définit un prédicat N/(A+k) avec
+   0 ≤ k ≤ 7, ce prédicat est dans G(clé). La règle sur-approxime le graphe, ce qui est sûr pour un test d'interdiction.
+   Les clauses sont lues par `read_term/3` (avec `module/1` et les opérateurs du fichier), non exécutées.
+   `preparer_politique/3,4` et leurs auxiliaires n'y entrent que s'ils sont atteints par la règle.
+   - **Liste blanche des modules cibles.** Tout sous-terme `Mod:_` d'une clause de G(clé) a un `Mod` atomique (jamais
+     une variable) qui appartient à cette liste : `preference`, `rangs_sens`, `signatures_lesk`, `contexte_lesk`,
+     `k_cles`, et les bibliothèques `lists`, `apply`, `ordsets`, `pairs`, `error`, `aggregate`, `assoc`. Tout autre module
+     (`connaissances_k`, `interpretation`, `satisfaction`, `user`, `system`…) est un échec.
+   - **Les imports des prédicats appelés sans qualification** restent contrôlés par les points 1 et 2.
+7. **Les primitives interdites dans G(clé).** Aucune clause de G(clé) ne contient, comme sous-terme, un but de l'une de
+   ces familles (nom et arité, avec ou sans qualification) :
+   - **état global** : tout prédicat dont le nom commence par `nb_` ou `b_` ; `recorda/2,3`, `recordz/2,3`,
+     `recorded/2,3`, `erase/1`, `flag/3` ; `getenv/2`, `setenv/2`, `unsetenv/1` ; `current_prolog_flag/2`,
+     `set_prolog_flag/2`, `create_prolog_flag/3` ;
+   - **base de données** : tout prédicat dont le nom commence par `assert` ou `retract`, `abolish/1,2`, `clause/2,3`,
+     `predicate_property/2`, `current_predicate/1,2` ; tout prédicat dont le nom commence par `trie_` ou `tabl` (le seul
+     mémo est celui du noyau) ;
+   - **flux et fichiers** : `open/3,4`, `close/1,2`, `see/1`, `seen/0`, `tell/1`, `told/0`, `append/1`,
+     `current_input/1`, `current_output/1`, `set_input/1`, `set_output/1`, `set_stream/2`, `stream_property/2`,
+     `with_output_to/2`, `read/1,2`, `read_term/2,3`, tout prédicat dont le nom commence par `read_`, `write`, `print`
+     ou `format`, `get_char`, `get_code`, `get_byte`, `peek_char`, `peek_code`, `peek_byte`, `put_char`, `put_code`,
+     `put_byte` (arités 1 et 2), `nl/0,1`, `tab/1,2`, `portray_clause/1,2`, `exists_file/1`,
+     `exists_directory/1`, `access_file/2`, `directory_files/2`, `delete_file/1`, `tmp_file/2`,
+     `tmp_file_stream/3`, `absolute_file_name/2,3`, `size_file/2`, `time_file/2` ;
+   - **chargement et système** : `consult/1`, `load_files/1,2`, `use_module/1,2`, `ensure_loaded/1`, `shell/0,1,2`,
+     `process_create/3`, `get_time/1`, `statistics/0,2`, `sleep/1`, tout prédicat dont le nom commence par `thread_`,
+     `mutex_` ou `with_mutex`, tout prédicat dont le nom commence par `random`, `set_random/1`, `getrand/1`,
+     `setrand/1`.
+
+   Deux exceptions, nommées : le prédicat dynamique `index_pret/2` de `preference.pl` peut être **lu** dans G(clé)
+   (c'est l'état de préparation, posé hors du calcul) ; `call/N` n'est permis que dans `contexte_lesk.pl`, sur un
+   argument déclaré méta par son `meta_predicate`. Toute autre lecture d'un prédicat dynamique de `preference.pl` dans
+   G(clé) est un échec.
+8. **`contexte_lesk.pl` en entier.** Outre le point 2 (aucun import interne), aucune de ses clauses ne contient une
+   primitive du point 7, ni un sous-terme `Mod:_` hors des bibliothèques de la liste blanche.
+9. **Les mutations de CE-3 sont tuées : tests négatifs attendus.** Sur le modèle de
+   `statique_le_modele_est_accepte_et_les_mutations_sont_vues` (`test_preference_classe.pl`), le contrôle des points 6
+   à 8 est appliqué à des **textes mutés en mémoire** de `preference.pl` et de `contexte_lesk.pl` (aucun fichier n'est
+   écrit). Chaque mutant doit être signalé (liste de problèmes non vide, et qui nomme le but ajouté) :
+   - M-1 : `ignore(connaissances_k:sens(LT, Cat, W, _))` ajouté au corps de la clause `rang_traduction_cumule` ;
+   - M-2 : `ignore(interpretation:interpreter(_, _, _, _, _, _, _, _))` ajouté au même corps ;
+   - M-3 : `ignore(nb_getval(phase_courante, _))` ajouté au même corps ;
+   - M-4 à M-6 : les trois mêmes buts ajoutés à la clause `rang_traduction_lesk` ;
+   - M-7 : les trois mêmes buts ajoutés à un **auxiliaire** de la clé (`rang_du_sens/5`), pour tester la clôture
+     transitive ;
+   - M-8 : `assertz(memo_local(_))` dans un auxiliaire de la clé ;
+   - M-9 : `format(user_error, "~w", [x])` dans `contexte_lesk:cle_lesk/6` ;
+   - M-10 : une fermeture `connaissances_k:sens(LT, Cat)` passée à `contexte_lesk:cle_lesk/6` à la place de l'idf ;
+   - M-11 : un appel `Mod:G` à module variable.
+
+   Le texte non muté est accepté (liste vide) : c'est le contrôle positif. Un mutant non signalé est un échec du test.
+
+### 3.9 Les modifications de tests existants : la liste fermée
+
+Les seules modifications de tests existants sont celles-ci. Chacune est **décidée par la spécification**, avant
+l'implémentation ; le journal le dit. Toute autre modification d'un test existant est une escalade.
+
+| fichier | test | modification | raison |
+|---|---|---|---|
+| `test_preference_spec.pl` | `preference_n_importe_que_k_cles_…` | `contexte_lesk.pl` permis (§ 3.8, point 1) ; liste blanche et primitives (points 6 et 7) | import nouveau |
+| `test_preference_spec.pl` | `le_controle_des_imports_rejette_…` | modules ajoutés à la liste (point 3) | négatif étendu |
+| `test_preference_spec.pl` | `le_registre_ne_contient_que_les_deux_…` | devient `…_trois_…` (point 4) | le registre compte trois entrées |
+| `test_preference_classe.pl` | `les_politiques_de_production_sont_les_deux_attendues` | devient `…_les_trois_attendues`, avec `[historique, rang_traduction_cumule, rang_traduction_lesk]` | idem |
+| `test_preference_classe.pl` | `cle_constante_sur_des_candidats_de_nom_generes`, `cle_constante_sur_les_candidats_reels_du_moteur_et_liens_par_sorte_d_atome` (boucles sur `cl_production/1`) | `cl_une_cle/5` passe `ctx(LT, LQ, [texte(V0)])`, V0 la vue vide `vue_texte(1, [], [], [])`, aux politiques qui déclarent un contexte ; `setup` prépare aussi l'index synthétique des signatures (§ 7.1, m10) ; l'assertion attendue pour `rang_traduction_lesk` est `Cles == [k(r(0, 0), lesk(0, 0))]` | sans vue, la clé de Lesk lève `politique_sans_contexte` (contrat, point 7) : la boucle sur les politiques de production l'appellerait sans vue |
+
+`test_preference.pl`, `le_registre_est_la_seule_liste_de_politiques_de_production`, n'est **pas** modifié : il filtre
+les noms sur `[historique, rang_traduction_cumule]` et reste vrai. Les appels de `preparer_politique/3` ne changent
+pas (§ 3.7). La liste a été établie par lecture des cinq fichiers qui appellent `preparer_politique/3` et de ceux qui
+lisent `politiques_de_production/1` ou `politique/3` ; l'implémenteur la contrôle en exécutant la suite **avant**
+toute modification de test (sur le code branché), et remonte tout échec qui n'y figure pas.
 
 ---
 
@@ -382,9 +577,9 @@ combinaison nulle de ce modèle, plutôt que la première, change de même le st
 - **H1 (clé primaire).** Le noyau range par `(L, Clé, Hs, Ap-Ai2)`, L posé par lui.
 - **H2 (G1).** Aucune clé n'est demandée pour un atome `nom(_, _)`. Leurs candidats sont rangés par `msort`, quelle que
   soit la politique.
-- **H3 (fonction fixe).** Pour un document, la clé est une fonction de `(Pol, Cand)`. Elle est totale, déterministe et
-  close (contrat 1, 2, 7). Le contexte est posé avant le calcul et ne change pas ; il est donc le même pour
-  `certifiable/5` et `preuve/6`.
+- **H3 (fonction fixe).** Pour un document, la clé est une fonction de `(Pol, Cand)`. Elle est totale (sur tout
+  candidat que le noyau peut former : lemme T ci-dessous pour (B2, Lesk)), déterministe et close (contrat 1, 2, 7). Le
+  contexte est posé avant le calcul et ne change pas ; il est donc le même pour `certifiable/5` et `preuve/6`.
 - **H4 (point unique, pureté).** La politique n'est appelée que dans `candidats_d_atome/5`. Elle n'appelle ni `appui/6`
   ni `compter/1`, n'écrit dans aucune table du noyau ni de K, et ne change aucun ordre d'énumération (`liens_pos`,
   arbres, tables).
@@ -412,9 +607,83 @@ Aucune solution certifiée n'apparaît, ni ne disparaît, ni ne passe de `sous_h
    recalcule exactement les hypothèses des appuis cités. Le contenu de la vue, c'est-à-dire ce que la clé lit, n'entre
    dans aucune des étapes 2 à 4. ∎
 
-**Ce que cela dit de (B2, Lesk).** Sa clé `k(B, Lk)` remplit H1 à H4. H1, H2 et H4 tiennent par construction du noyau,
-H3 par le contrat et par le mémo (lemme M). Le théorème C s'applique. En calcul complet, ses conclusions sont celles de
-`historique` et de `rang_traduction_cumule`.
+**Ce que le contexte n'ajoute pas.** Pour un document fixé, la vue est fixée : la clé est une fonction `f(Cand)` du seul
+candidat. L'interface 2 n'ajoute donc **aucune** classe d'ordres nouvelle par rapport à l'interface 1, où une clé est
+déjà une fonction quelconque du candidat. Les politiques adverses `t_cl_lex_a` (hachage de S0) et `t_cl_lex_b` (hachage
+de O-Lien) de `test_preference_classe.pl` échantillonnent déjà ces fonctions. La garantie se ramène ainsi aux tests
+existants de G3/T3a ; la revue n'y a trouvé aucun contre-modèle (graines 20261225 et 7, 60 cas tirés et 300 cas
+sensibles, 10 tests sur 10 pour chaque graine).
+
+**Lemme T (totalité de la clé de (B2, Lesk)).** Soit un K chargé par `connaissances_k` depuis un `k.pl` dont l'identité
+est celle de l'index `signatures_lesk` préparé ; un graphe G validé par la commande ; et `Vue = vue(Phrases, G)`, pour
+l'analyse brute `Phrases` que le lecteur a reçue. Sous la condition **P1** ci-dessous, pour tout candidat `Cand` que
+`candidats_d_atome/5` peut former dans la branche à clé (politique autre que `historique`, atome hors `nom`),
+`cle_candidat(rang_traduction_lesk, ctx(LT, LQ, [texte(Vue)]), Cand, Cle)` a exactement une solution, et elle est close.
+
+**P1.** Pour tout passage P d'une assertion lexicale de G (entité, propriété, événement, relation), une phrase unique
+de `Phrases` a une étendue (§ 3.2, point 3) qui contient le début D de P.
+
+*Preuve, par énumération des cas.*
+1. **Les atomes.** Les têtes positives de `appui_core/8` sont `type`, `nom`, `propriete`, `evenement`, `role`,
+   `relation` et `genre`. Sous G1, `nom` n'atteint jamais la clé. Il reste six formes.
+2. **Les liens.** `role` a le seul lien `egal` : cas 1 (`lesk(0, 0)`). Les cinq autres ont un lien de `lien_pos/7`,
+   donc de `liens_pos/7` : `couverture(W, S0, Chs)` ou `chemin(W, Ch)`, avec `Ch = [S0|_]` (un chemin canonique part
+   de S0). W est le mot d'une assertion du graphe validé : un atome (`assertions.pl`, erreur des mots non atomiques).
+3. **Les sens témoins.** S0 est un élément de `Ss`, rendu par `sens_mot/6` (`sens_calcul/6`) pour (LT, Cat, W) : soit
+   un nœud N tel que `K:sens(LT, Cat, W, N)`, soit `mot(LT, W)` quand il n'y en a aucun. Il n'y a pas d'autre forme.
+   - S0 = `mot(LT, W)` : cas 2, `lesk(0, 0)`. Le test `S0 = mot(_, _)` est exact, puisqu'aucun nœud de K n'a cette
+     forme (§ 2 ; les K synthétiques des tests doivent respecter la même règle, § 7.1).
+   - S0 nœud de K : cas 3. `connaissances_k:sens/4` rend N si et seulement s'il existe `Cle ∈ cles_du_mot(W)` avec
+     `n_sens(LT, Cat, Cle, N)` ; `cles_du_mot/2` est la règle de `k_cles:cles_du_lemme/2` (un test existant les
+     compare). L'index contient un fait `signature_lesk(LT, Cat, Cle, N, Sg)` pour chaque `(LT, Cat, Cle, N)` que
+     `connaissances_k` peut rendre visible, dans tout mode (§ 5.2 : complet sur `lexicalisation_k` et `ouvert_k` du
+     `k.pl`), et le constructeur le vérifie. Sig est donc défini (réunion d'au moins un ensemble ordonné) :
+     `signature_absente` ne peut pas survenir.
+4. **Le passage.** P est le passage de l'assertion citée. Le graphe validé déclare tout passage cité (`assertions.pl`,
+   erreur `passage_inconnu`), et la vue a une entrée pour chaque passage du graphe : `contexte_passage_inconnu` ne peut
+   pas survenir. Sous P1, I ≠ 0 : `contexte_passage_hors_phrase` ne survient pas.
+5. **Le calcul.** Tout lemme d'une signature de LT a un fait `idf_lesk(LT, Lemme, Idf)`, avec un entier Idf ≥ 0
+   (`idf_micro/3`, df ≤ N) ; or `score_recouvrement/4` ne demande l'idf que des lemmes communs, qui sont dans Sig.
+   `cle_lesk/6` est déterministe sur des listes d'atomes. Cible est un atome. B (cle_b2/3) est total : c'est la clé
+   existante de `rang_traduction_cumule`, déjà contrôlée.
+6. **La clôture.** Toutes les valeurs sont des entiers ou des atomes : `k(r(_, _), lesk(_, _))` est clos. ∎
+
+*Le statut de P1.* P1 n'est **pas démontrée** pour tout lecteur ; elle est argumentée par le code actuel et contrôlée :
+- un passage lexical vient de `passage_de(t(…, D, F))` (`interpretation.pl`, `bornes/2`) : D est le début d'un mot de
+  l'analyse que le lecteur a reçue, qui est `Phrases` même (`lire_la_figure/5`) ;
+- les corrections gardent les positions (`analyse_corrigee.pl`, `reecrire_mot` recopie D et Fin) ;
+- le graphe validé exige D ≥ 0 (`assertions.pl`, `hors_bornes`) : le mot a des positions, sa phrase a une étendue qui
+  contient D ;
+- l'unicité demande que les étendues des phrases soient disjointes, ce qui vaut pour les plages croissantes du
+  tokeniseur d'UDPipe, mais n'est pas garanti pour un autre analyseur (Stanza est refusé pour cette politique, § 3.7).
+
+Si P1 échoue, la clé lève l'erreur nommée `contexte_passage_hors_phrase(P)`, jamais un repli. Le document est alors en
+erreur, ce qu'aucune autre politique ne fait : c'est une **nouvelle classe d'issues** (§ 4.5), comptée par A0, T-C1 et
+M2. Sur les 200 textes de T-C1, une seule occurrence est un échec de T-C1 et une escalade.
+
+**Proposition N (les cas 1 et 2 ne décident d'aucun ordre).** Dans un même appel de `candidats_d_atome/5` (un atome
+hors `nom`, une substitution), les candidats sont **homogènes** : ou tous de lien non lexical (l'atome est un `role`),
+ou tous lexicaux de témoin nœud de K, ou tous lexicaux du **même** témoin de repli `mot(LT, T)`.
+
+*Preuve.* Le lien dépend de la forme de l'atome (lemme T, point 2) : `role` n'a que `egal`, les cinq autres formes que
+des liens lexicaux. Pour un atome lexical de type T, les nœuds cibles sont `Ns = noeuds_type(LQ, Cat, T)` : `[T]` si T
+est un concept, les sens de K de T sinon, et `[mot(LQ, T)]` si T n'en a aucun. Un chemin part de S0 et suit des pas
+`sous`/`inclus` de K (`pas_calcul/4`). Un témoin de repli `mot(LT, W)` n'a aucun pas : il n'atteint que lui-même, donc
+seulement si `mot(LT, W) ∈ Ns`, c'est-à-dire `Ns = [mot(LQ, T)]`, LT = LQ et W = T. Un nœud de K n'atteint que des nœuds
+de K (les pas de K relient des atomes), donc jamais `mot(LQ, T)`. Si `Ns = [mot(LQ, T)]`, tous les témoins sont donc ce
+même repli ; sinon, aucun ne l'est. ∎
+
+*Conséquence.* La valeur de `Lk` dans les cas 1 et 2 ne départage jamais deux candidats d'un même atome : tous ses
+candidats ont alors la même composante Lesk, et l'ordre est celui de B2, puis l'ordre historique. Toute constante
+donnerait le même ordre ; `lesk(0, 0)`, le score d'une signature vide, est retenue par uniformité. Le cas 2 ne sert
+donc qu'à rendre la clé **totale** ; il ne change aucun préordre. Le cas mixte de CE-1 (scénario 2) mêle les deux formes
+**entre** atomes d'une sélection, jamais dans un atome. T-C7 contrôle l'homogénéité sur les cas de test et le banc.
+
+**Ce que cela dit de (B2, Lesk).** Sa clé `k(B, Lk)` remplit H1 à H4. H1, H2 et H4 tiennent par construction du noyau ;
+H4 est contrôlée transitivement par le test statique étendu (§ 3.8, points 6 à 9). H3 tient par le contrat, par le
+mémo (lemme M) et, pour la totalité, par le lemme T sous P1. Le théorème C s'applique. En calcul complet, ses conclusions
+sont celles de `historique` et de `rang_traduction_cumule`. Il ne dit rien de l'exploitabilité ni de la qualification
+des codes (§ 4.7).
 
 **Ce que le théorème ne couvre pas, au niveau du codage.** Les statuts de code (`etabli`, `conditionnel`) demandent en
 plus que le vérificateur accepte chaque preuve rendue. Une politique rend des combinaisons que `historique` ne rend pas.
@@ -426,16 +695,24 @@ divergence latente entre le moteur et le vérificateur, et non un effet de la po
 **Lemme M.** Sous H3, `candidats_d_atome/5` avec le mémo des clés rend la même liste que sans le mémo.
 
 *Preuve.*
-- Le mémo est propre au document (`M`) et sa clé est `k(Pol, Cand)`.
-- Une valeur n'y est insérée qu'après les contrôles (une solution, close). C'est donc l'unique valeur de la fonction
-  en `(Pol, Cand)` pour ce document.
+- Le mémo est propre au module M d'un appel de `satisfaire/5`, `satisfaire_lot/5` ou `solutions_classees/5` (§ 3.6),
+  non au document en général, et sa clé est `k(Pol, Cand)`.
+- **Hypothèse « options fixes ».** Les options de l'appel (la politique, LT et LQ, la vue) sont posées dans M avant
+  tout calcul et ne changent pas : elles sont communes à toutes les requêtes du module. C'est ce qui permet d'omettre
+  LT, LQ et la vue de la clé du mémo. Sous H3, la clé est donc une fonction de `(Pol, Cand)` seuls dans M.
+- **L'ordre d'évaluation.** Le premier calcul contrôle (une solution, close), puis insère. Une exception n'est jamais
+  mise en mémo : elle se reproduit au calcul suivant, comme sans mémo. Une valeur insérée est donc l'unique valeur de la
+  fonction en `(Pol, Cand)` pour ce module.
 - Une lecture rend cette valeur, qui est celle qu'un nouveau calcul rendrait (H3).
+- **La lecture paresseuse de la vue** (§ 3.3) ne change pas le contexte : `M:contexte/1` est fixe dans M, donc le terme
+  `Ctx` formé à une absence du mémo est celui que formerait un appel sans mémo.
 - Les listes `Ks0`, donc `Ks` puis `Cs`, sont identiques.
 - Le mémo n'appelle ni `appui/6` ni `compter/1`, et n'est lu par aucun autre prédicat. ∎
 
 Si H3 était violée, par une clé qui dépendrait d'un état extérieur, le mémo figerait la première valeur. L'ordre en
 changerait, pas l'ensemble, et le théorème C tiendrait encore par l'étape 1, qui ne demande que la permutation. La
-cohérence entre `certifiable` et `preuve` serait même **renforcée** : les deux liraient la même valeur.
+cohérence entre `certifiable` et `preuve`, quand ils s'exécutent dans le même module, serait même **renforcée** : les
+deux liraient la même valeur. Ce n'est pas une garantie : H3 reste exigée, et contrôlée (§ 3.8, points 6 à 9).
 
 ### 4.4 Sous budget, sans échéance
 
@@ -454,9 +731,17 @@ Les effets E1 à E8 de PP, § 6.3, restent valables. L'interface 2 en ajoute ou 
 | E2′ coût de la clé | Lesk coûte environ 55 µs par clé calculée, plus la copie de la vue ; avec le mémo, une fois par candidat distinct du document (§ 6) | un document passe l'échéance, ou cesse de la passer : `incomplet` d'un côté, complet de l'autre |
 | E3′ chargement | l'index `signatures_lesk` (de l'ordre de 10² Mo, estimation, § 6.5) se charge une fois, avant le premier document, hors délai | temps de démarrage, mémoire |
 | E9 construction de la vue | linéaire en nombre de mots du texte, dans le délai du document (`couts_ms.lecture`) | quelques millisecondes, à mesurer (M5) |
-| E10 ordre des essais | un autre témoin en tête, donc d'autres préfixes essayés par `choix_conjoint`, qui n'est pas interruptible par l'échéance (Q10) | comme E1 de PP |
+| E10 ordre des essais | un autre témoin en tête, donc d'autres préfixes essayés par `choix_conjoint`, qui n'est pas interruptible par l'échéance (Q10) | comme E1 de PP ; le nombre de préfixes explorés avant la première combinaison compatible dépend de l'ordre : le risque de garde dure (`delai_depasse`) peut **monter ou descendre** ; M5 le compte, par politique |
 
-Un document que ni le délai ni la garde n'interrompent, sous aucune des politiques comparées, a les mêmes statuts
+E2′ comprend la copie de la vue, une par clé calculée (2,4 à 12 µs, § 6.4), et non une par appel.
+
+**Une nouvelle classe d'issues, hors délai.** Les erreurs nommées de la clé (`contexte_passage_hors_phrase`, et, en
+principe impossibles par le lemme T, `contexte_passage_inconnu` et `signature_absente`) sont des issues qu'aucune autre
+politique n'a : le document passe d'un résultat à une erreur. Ce n'est pas un effet de délai. Elles sont comptées par A0
+(sur la vue seule), par T-C1 (où une seule est un échec) et par M2, avec la liste des documents.
+
+Un document que ni le délai ni la garde n'interrompent, sous aucune des politiques comparées, et qui n'est pas en
+erreur nommée de la clé, a les mêmes statuts
 (théorème C et § 4.4). Pour les autres, la mesure compte les écarts et garde leur liste (§ 7.2, M2). Sous délai, un
 code ne peut jamais devenir `etabli` à tort. D32 ne rend `etablie` que pour une solution vraie entièrement certifiée,
 et une interruption rend `incomplet`, jamais `ecartee`.
@@ -469,6 +754,9 @@ et une interruption rend `incomplet`, jamais `ecartee`.
    - *Sous délai :* D32 ne rend `etablie` qu'une solution vraie entièrement certifiée. L'interruption donne
      `incomplet`.
    - Le contre-modèle du § 4.1 est hors du domaine : l'interface ne peut pas le produire (G1).
+   - L'exploitabilité n'est pas une conclusion : un code `etabli` peut devenir exploitable, ou cesser de l'être, selon
+     la preuve affichée (§ 4.7), sans que sa conclusion change de classe ni de statut. Ce n'est pas une conclusion
+     conditionnelle rendue inconditionnelle.
 2. **Ne jamais supprimer une hypothèse nécessaire.** Tenue, sans changement.
    - Les hypothèses d'une preuve sont exactement celles qu'exigent ses appuis cités (`hypotheses_d_appui/5`), et V5 les
      recalcule.
@@ -493,7 +781,9 @@ et une interruption rend `incomplet`, jamais `ecartee`.
    - Ce qui est certifiable (étape 2), la classe (étape 3) et le budget (§ 4.4) ne changent pas.
    - Le vérificateur et D32 sont inchangés, et la vue n'entre pas dans la preuve.
    - Ce qui change, c'est **quelle** preuve atteste une solution : ses témoins, ses hypothèses, leurs natures
-     (PP, proposition 4).
+     (PP, proposition 4). Avec elle peuvent changer l'exploitabilité d'un code `etabli` et sa qualification, qui lisent
+     les preuves affichées (§ 4.7). Ce ne sont pas des conditions de certification : le statut `etabli` et la classe
+     sont invariants, et chaque preuve affichée est valide et acceptée.
 7. **Ne jamais écarter définitivement une interprétation seulement parce que son rang est défavorable.** Tenue.
    - Aucun candidat n'est retiré, et le mémo ne garde que des clés, aucun choix.
    - `historique` ou une autre politique retrouve tout autre témoin.
@@ -518,6 +808,34 @@ dépendent pas de la vue.
   de la politique **et du texte** (PP, proposition 4). La minimisation reste locale (F-19 (a)).
 - Le même graphe, dans deux textes différents, peut recevoir deux témoins différents. C'est voulu.
 - Aucun rang ni score n'est une plausibilité ni une probabilité de pertinence (PP § 7.3 ; étude § 4.8).
+- **L'exploitabilité d'un code `etabli` n'est pas invariante par la politique** (décision de l'orchestrateur, M1,
+  option (a)). `sortie_noyau:exploitabilite/12` rend, pour un code `etabli`, `exploitable: false` de raison « alias
+  réfuté : … » (qualification C_E, lue sur les preuves) ou « clôture postulée » (`cloture_postulee_du_code/3` :
+  l'une des preuves affichées emploie un fait `exhaustif(_)` fondé sur un postulat, Q-A4 (a)). Ces deux entrées lisent
+  les **preuves affichées**, donc le témoin. Deux occurrences coréférentes de mots différents, qui couvrent toutes deux
+  le type sans hypothèse, sont deux candidats nuls du même atome : le noyau les tient pour équivalents (même L, même
+  classe), mais l'une peut passer par une clôture attestée et l'autre par une clôture postulée. Contre-modèle exécuté
+  (revue, CE-2) : sous `historique`, témoin `lion`, `exploitable: true` ; sous une politique du domaine du théorème C
+  qui préfère l'occurrence e2, témoin `beast`, `exploitable: false`, raison « clôture postulée » ; statut `etablie`
+  et preuves acceptées dans les deux cas. Le changement va **dans les deux sens**, et il vaut déjà, en principe, sous
+  `rang_traduction_cumule`.
+  - **Ce qui reste invariant**, en calcul complet : `exploitable: false` et sa raison pour tout code non `etabli`
+    (elles ne dépendent que du statut, invariant) ; pour un code `etabli`, les entrées qui ne lisent pas les preuves
+    (usage du K, masquage, compilation, complétude du code et du document).
+  - **Ce qui ne l'est pas** : pour un code `etabli`, `exploitable` et `raison` par les entrées « alias réfuté » et
+    « clôture postulée » ; pour tout code, `qualification` (`postulats`, `connaissances_non_attestees`,
+    `connaissances_contestees`), qui lit les faits des preuves (PP § 13.6 a déjà observé 16 codes dont
+    `connaissances_non_attestees` change sous `rang_traduction_cumule`).
+  - **Ce n'est pas une faute de sûreté.** Rien de faux n'est certifié ; la preuve affichée, valide et acceptée, est celle
+    qui fonde la raison. C'est une incomplétude de la première preuve de même nature que celle de PP § 6.1 bis, sur la
+    dimension des postulats. L'option (b) (« exploitable s'il existe une preuve sans clôture postulée ») n'est **pas
+    retenue** : elle changerait `historique` et demanderait un second parcours (F-19).
+  - **La mesure.** T-C1 et A0 mesurent ce changement au lieu de l'exiger (§ 7.0, § 7.1). Le critère est changé ici,
+    **avant** toute exécution : ce n'est pas un ajustement d'un test au code.
+  - **Trois textes existants sont inexacts**, et seront corrigés à l'implémentation (pas maintenant) : l'aide de
+    `--preference` dans `oedipamaas.pl` (l. 191-192, « ce que le vérificateur accepte et l'exploitabilité non plus ») ;
+    l'en-tête de `satisfaction.pl` (l. 14-15, même phrase) ; PP § 13.2 (« Ce que le vérificateur accepte et
+    l'exploitabilité ne changent pas non plus »). La correction est à signaler au fil de `POLITIQUE_PREFERENCE.md`.
 
 ---
 
@@ -529,7 +847,7 @@ dépendent pas de la vue.
 |---|---|
 | l'ordre des mots, des phrases, des assertions | la vue n'est faite que d'ensembles ordonnés (`sort/2`) et d'une table triée ; le score est une somme sur une intersection d'ensembles |
 | l'ordre des documents du lot | la vue d'un document ne lit que son analyse, et l'analyse d'un texte ne dépend pas du lot (`test_lecture_independante.pl`) |
-| les flottants | aucun à l'exécution : les idf sont des **entiers** calculés à la construction de l'index (`idf_micro/3`, arrondi de 10⁶ × ln((N+1)/(df+1))) et lus tels quels ; les scores sont des sommes d'entiers |
+| les flottants | aucun à l'exécution : les idf sont des **entiers** calculés à la construction de l'index (`idf_micro/3`, arrondi de 10⁶ × ln((N+1)/(df+1))) et lus tels quels ; les scores sont des sommes d'entiers. **À la construction**, `log/1` est celui de la `libm` de la machine : dans un cas d'arrondi limite (une valeur à 10⁻⁶ près d'un demi-entier), deux machines peuvent rendre deux entiers différents. La reconstruction de l'index n'est donc pas garantie bit pour bit d'une machine à l'autre. L'index de référence est le produit **archivé et signé** ; une reconstruction n'est acceptée comme le même index que si son sha256 est le même (contrôle de T-C6), sinon c'est un autre index, d'un autre sha256, que `preparer_politique/4` sert sous sa propre identité |
 | les égalités de clé | l'ordre historique (Hs, puis `Ap-Ai2`) départage : l'ordre est total |
 | le mémo | transparent (lemme M) |
 | la version de SWI-Prolog | l'ordre standard des atomes et des entiers ne dépend pas de la version ; le `.qlf` de l'index porte la version (comme `rangs_sens`) |
@@ -564,8 +882,12 @@ faits `sens/4` du K.
 **Lié au K.** Les bases françaises viennent des alignements DBnary de K. L'index n'est donc **pas** indépendant de K,
 contrairement à `rangs_sens` (Q7 (a)). Il enregistre le sha256 de `k.pl` et l'empreinte de son manifeste.
 `preparer_politique/4` refuse un index d'un autre K : erreur `index_lesk_autre_k`, code 2. L'index est **complet** sur
-les faits `sens/4` de ce K, et le constructeur le vérifie. Une signature absente à l'exécution est donc une erreur,
-non une valeur.
+les faits `sens/4` de ce K, et le constructeur le vérifie : un fait `signature_lesk/5` pour chaque
+`(Langue, Cat, Cle, Noeud)` que `connaissances_k` peut rendre visible **dans tout mode**, c'est-à-dire chaque
+`lexicalisation_k` et chaque `ouvert_k` du `k.pl` (`fait_visible_compile/1`), toutes catégories comprises (`r` aussi,
+s'il y en a). Les sens de repli `mot(_, _)` n'y sont pas : ils ne sont pas des nœuds de K, et la clé ne les cherche pas
+(§ 3.5, cas 2). Une signature absente à l'exécution, pour un nœud de K, est donc une erreur, non une valeur (lemme T :
+elle ne peut pas survenir).
 
 **Lié à l'analyseur.** Les lemmes du contexte et ceux des signatures doivent venir du même UDPipe, des mêmes modèles,
 de la même normalisation. L'index enregistre leurs sha256. `preparer_politique/4` les compare à
@@ -718,7 +1040,11 @@ Pour une clé de 55 µs, et à partir des comptes du § 6.2 :
 |---|---|---|---|---|
 | sans mémo, Lesk pour tout candidat lexical | 3,2 s (+27 % du raisonnement médian) | 14,8 s | 0,9 s | ≈ 67 min ; ≈ 21 min |
 | sans mémo, Lesk seulement dans les groupes de même L à au moins deux sens (évaluation paresseuse) | 2,0 s | 10,4 s | 0,4 s | ≈ 46 min ; ≈ 9 min |
-| **avec le mémo des clés** (une clé par candidat distinct) | 0,13 s (+1 %) | 0,32 s | 0,03 s | ≈ 2,4 min ; ≈ 0,6 min |
+| **avec le mémo des clés** (une clé par candidat distinct) : les clés seules | 0,13 s (+1 %) | 0,32 s | 0,03 s | ≈ 2,4 min ; ≈ 0,6 min |
+| + la recherche dans le mémo, une par rangement (0,25 à 0,32 µs, mesurée par la revue) | 14 à 18 ms | 67 à 86 ms | 4 à 5 ms | ≈ 0,3 à 0,4 min ; ≈ 0,1 min |
+| + la copie de la vue, **une par clé calculée** (2,4 à 12 µs selon la taille de la vue, mesurée par la revue) | 6 à 29 ms | 14 à 69 ms | 1 à 7 ms | ≈ 0,1 à 0,5 min ; ≈ 0,02 à 0,1 min |
+| **total avec mémo et lecture paresseuse de la vue** | **0,15 à 0,18 s** (+1 à +2 %) | 0,40 à 0,48 s | 0,04 s | **≈ 2,8 à 3,3 min** ; ≈ 0,7 à 0,8 min |
+| *écarté :* copie de la vue **à chaque appel** de `candidats_d_atome/5` (première version, § 3.3) | + 0,04 à 0,2 s | + 0,17 à 0,84 s | + 0,02 à 0,12 s | + 0,8 à 3,9 min ; + 0,5 à 2,5 min (moyennes : 19 483 et 12 453 appels) |
 | borne basse, non retenue : une clé par couple (passage, sens) | 17 ms | 61 ms | 8 ms | ≈ 22 s ; ≈ 9 s |
 
 - **Par occurrence** (projection SEL) : environ 0,6 ms, soit 0,6 s pour 1 000 occurrences.
@@ -727,8 +1053,15 @@ Pour une clé de 55 µs, et à partir des comptes du § 6.2 :
 - Sans mémo, la politique ne tient pas dans le délai de production : 14,8 s de plus pour le document le plus lourd,
   sous un délai de 30 s. **Le mémo est requis** (§ 3.6).
 - Avec le mémo, chaque rangement fait encore une recherche dans le trie, soit 57 000 recherches par document français
-  médian. Leur coût dépend de la taille du terme candidat. Il n'est pas mesuré ; à 1 ou 2 µs la recherche, il
-  ajouterait de 0,06 à 0,11 s. M5 le mesure.
+  médian. La revue l'a mesurée (`cout_copie_vue.txt` de son brouillon) : 0,25 à 0,32 µs pour un candidat de taille
+  ordinaire, la valeur `k(r(0, 3), lesk(-1234567, -7654321))` étant relue correctement. L'estimation de la première
+  version (1 à 2 µs) était pessimiste. Le coût réel, sur les candidats réels, reste à mesurer par M5.
+- **La copie de la vue.** La relecture de `M:contexte/1` copie le terme : 2,44 µs pour une vue de 10 phrases de 15 lemmes
+  (150 passages), 5,31 µs pour 20 × 20 (300 passages), 12,13 µs pour 40 × 25 (600 passages), mesurés par la revue. La
+  première version la relisait une fois par appel de `candidats_d_atome/5` : de 0,04 à 0,2 s pour le document français
+  médian, jusqu'à 0,84 s pour le plus lourd, soit autant que les clés elles-mêmes, et ce coût n'était pas compté. La
+  révision ne la lit qu'en cas d'absence du mémo (§ 3.3), donc une fois par clé calculée. La taille réelle des vues est
+  à mesurer (M5).
 - L'évaluation paresseuse (calculer Lesk seulement pour les ex æquo de B2) n'est **pas** retenue. Avec le mémo, elle
   ne gagnerait presque rien. Elle demanderait un second niveau de clé dans le noyau, donc un contrat plus complexe et
   une preuve d'équivalence de plus. Son équivalence est vraie (un tri par (L, K1), raffiné dans chaque classe par K2,
@@ -754,63 +1087,186 @@ Pour une clé de 55 µs, et à partir des comptes du § 6.2 :
 ## 7. Les tests et la mesure d'acceptation
 
 Les tests viennent de ce document. Ils sont écrits par un autre agent que l'implémenteur. Aucun test existant n'est
-désactivé. Les seules modifications de tests existants sont celles du § 3.8.
+désactivé. Les seules modifications de tests existants sont celles de la liste fermée du § 3.9.
+
+### 7.0 L'étape A0, commune aux trois options du § 8
+
+A0 se fait **avant** toute autre étape, quelle que soit l'option retenue au § 8. Elle ne modifie ni le noyau ni les
+bases, et ne demande pas l'index de Lesk : `rang_traduction_cumule` est déjà en production.
+
+- **Dispositif.** Celui du § 6.2 : les 40 documents de développement, le K `iconclass_04_aat202612`, la même
+  enveloppe en mémoire (`wrap_predicate/4`) de `candidats_d_atome/5`, sous `rang_traduction_cumule`. La copie de base,
+  sous `/home/user/donnees/`, reçoit un index `rangs_sens` construit par le code de `main` (environ 15 min, § 5.4) : la
+  copie de `base_ref_2412b` du § 6.2 n'en avait pas. Puis les 200 textes de `c5_suivante/p_reel/entrees_C.jsonl`
+  par la commande, en calcul complet (`--budget` très grand, `--delai-ms` assez grand pour qu'aucun document ne soit
+  interrompu), sous `historique` et sous `rang_traduction_cumule`.
+- **A0 (a), la fréquence réelle des ex æquo de B2 dans le moteur.** Par appel, les groupes de même (L, B2) à au moins
+  deux sens témoins distincts : part des appels qui en ont un, part des candidats lexicaux qui y sont, par langue.
+- **A0 (b), l'exploitabilité et la qualification entre `historique` et B2** (M1, § 4.7). Sur les codes des 200 textes :
+  la part des codes `etabli` dont `exploitable` change, par sens (vrai vers faux, faux vers vrai) et par raison avant et
+  après ; la part des codes dont `qualification` change, champ par champ ; la liste des codes. Le contrôle : aucun code
+  non `etabli` ne change d'exploitabilité (§ 4.7).
+- **A0 (c), P1 sur les vues** (si le constructeur de la vue existe, prototype pur hors dépôt sinon) : le nombre de
+  passages lexicaux d'entrée I = 0 sur les 200 textes. Attendu : 0.
+- **Règle d'arrêt, écrite ici avant l'exécution.** Si, en français, moins de 2 % des appels de `candidats_d_atome/5` ont
+  un groupe de même (L, B2) à au moins deux sens, la question du § 8 n'a plus d'objet : on s'arrête, et on le rapporte.
+  Le seuil peut être changé par l'orchestrateur **avant** l'exécution seulement.
+- Les résultats sont gardés tels quels, favorables ou non, et archivés (`CONSERVATION_DONNEES.md`).
 
 ### 7.1 Les tests
+
+**L'index synthétique des signatures** (pour T-C1, T-C3, T-C4, T-C6, T-C7 et les boucles de `test_preference_classe.pl`,
+§ 3.9). Il est écrit dans les tests, sur le modèle de l'index synthétique des rangs (`cl_index/1`), et chargé par
+`preparer_politique/4` depuis une base temporaire signée. Il doit :
+- être **complet** sur les `sens/4` des K de test employés (72 cas, générateur, mondes jouets, oracle) : un fait
+  `signature_lesk/5` par (langue, catégorie, clé, nœud), dont des signatures **vides** ; les nœuds des K de test ne sont
+  jamais de la forme `mot(_, _)` (lemme T) ;
+- tirer ses signatures, de façon déterministe (hachage de la graine et du nœud), dans un petit vocabulaire qui recouvre
+  les lemmes des vues synthétiques, de sorte que Lesk **réordonne** réellement des candidats : contrôle positif, au
+  moins 10 % des appels à groupe de même (L, B2) voient leur ordre changé par Lesk sur les 72 cas et le générateur ;
+- avoir un `idf_lesk/3` pour chaque lemme de signature, et `documents_lesk/2` ;
+- contenir les cas du lemme T : des mots **absents** de K (repli D20), des atomes `relation` sans `sens/4` de catégorie
+  `r`, et des sélections qui mêlent les deux formes de témoin (CE-1, scénario 2).
+
+La **vue synthétique** d'un cas de test est construite à partir de son graphe par une fonction pure des tests : chaque
+passage P en phrase I = 1 + (hachage de P mod 3) ; les lemmes d'une phrase sont les mots des assertions de ses passages,
+plus quelques mots tirés du vocabulaire ; R(P) = {le mot de l'assertion de P}. La vue vide `vue_texte(1, [], [], [])`
+sert aux tests de clés sur des candidats de nom (§ 3.9).
 
 - **T-C1 (équivalence des conclusions, calcul complet).** Sous `budget(inf)` et sans échéance, on compare `historique`,
   `rang_traduction_cumule` et `rang_traduction_lesk` deux à deux. Les jeux :
   - les 72 cas de tranche 1 ;
   - le générateur (`t_gen.pl`), y compris le générateur sensible de G1 ;
   - les cas aléatoires de l'oracle ;
+  - les cas positifs de B1 (CE-1, scénarios 1 et 2) ;
   - **un banc existant au niveau de la commande** : les 200 textes de `c5_suivante/p_reel/entrees_C.jsonl`, avec
     `--budget` très grand et `--delai-ms` assez grand pour qu'aucun document ne soit interrompu.
 
-  Les critères :
+  Les critères **exigés** :
   - même statut, même projection, mêmes `Cmin`, `NCmin` et `Fmin` ;
-  - au niveau de la commande, mêmes codes (notation, `exploitabilite`, `complet`), mêmes `ecartes`, même
-    `diagnostic.sans_suffisante` ;
+  - au niveau de la commande : mêmes codes (notation), même statut de code, même `complet`, mêmes `ecartes`, même
+    `diagnostic.sans_suffisante` ; pour tout code **non** `etabli`, même `exploitabilite` (`exploitable` et `raison`) ;
+  - aucune erreur nommée de la clé (`contexte_passage_hors_phrase`, `contexte_passage_inconnu`, `signature_absente`) ;
   - toute preuve est acceptée par le vérificateur.
 
-  Δ|Hs|, Δ des témoins et Δ des natures sont **enregistrés** : ce sont des mesures, pas des échecs. Un écart de
-  conclusion est une **escalade**, jamais une correction du test.
+  Les grandeurs **mesurées**, qui ne sont pas des critères (M1, option (a), § 4.7) :
+  - pour les codes `etabli`, la part dont `exploitable` change, par paire de politiques (`historique` et B2,
+    `historique` et (B2, Lesk), B2 et (B2, Lesk)), par sens (vrai vers faux, faux vers vrai) et par raison avant et
+    après (« clôture postulée », « alias réfuté », autre) ;
+  - pour tous les codes, la part dont `qualification` change, champ par champ (`postulats`,
+    `connaissances_non_attestees`, `connaissances_contestees`) ;
+  - Δ|Hs|, Δ des témoins et Δ des natures ;
+  - la liste des codes concernés, gardée.
+
+  Un écart sur un critère exigé est une **escalade**, jamais une correction du test. Le critère de la première version
+  (« mêmes codes (notation, `exploitabilite`, `complet`) ») n'était pas une conséquence du théorème C, et pouvait
+  échouer sans défaut d'implémentation (CE-2) : il est changé ici, avant toute exécution.
+
+  Sous l'option (B) du § 8, la partie « commande » se fait d'abord par le rejeu en mémoire (même clé, même rangement,
+  même mémo), puis, au branchement, par la commande même.
 - **T-C2 (budget).** Pour des budgets de 1 au budget suffisant : mêmes statuts, mêmes projections, et même compteur
   `M:compteur/1` en fin de requête sous les trois politiques (§ 4.4).
 - **T-C3 (mémo).** `memo(oui)` et `memo(non)` rendent les mêmes listes `Cs` à chaque appel, les mêmes preuves et les
   mêmes statuts, sous `rang_traduction_lesk` et `rang_traduction_cumule` (lemme M). Contrôle positif : un mémo
   volontairement faussé, dans le test seulement, change l'ordre sans changer l'ensemble (étape 1 du théorème C).
+  **Portée** (lemme M, options fixes) : dans un même processus, deux lots de LQ différentes, puis deux lots de vues
+  différentes, donnent chacun les listes `Cs` qu'ils donnent seuls (aucune clé d'un module n'est relue dans l'autre).
+  **Lecture paresseuse** : une enveloppe de test compte les lectures de `M:contexte/1` ; sous `memo(oui)`, leur nombre
+  est au plus celui des clés calculées.
 - **T-C4 (G1).** Les tests de `test_preference_g1.pl` sont rejoués avec `rang_traduction_lesk` : jamais appelée pour un
   atome `nom`.
-- **T-C5 (fidélité F1).** Sur les occurrences des tirages 1 et 2 du jeu SEL (données de développement, déjà
-  consommées : ce test ne mesure rien, il contrôle), la clé `k(B, Lk)` calculée par le code de production est comparée
-  à celle de la mesure (`b2_puis_lesk`). Le code de production comprend l'index de production, la vue construite
-  depuis l'analyse de la commande et la recherche par `cles_du_lemme/2`. Le critère est l'**identité des groupes, par
-  occurrence**.
-  - Tout écart est listé avec sa cause : segmentation `--immediate`, analyse syntaxique, texte de figure ou texte SEL,
-    clés de K, cible.
-  - On ne corrige ni la mesure ni le test pour l'effacer.
-  - S'il reste des écarts, la question de savoir si H1 se transfère à la définition de production est **remontée à
-    l'orchestrateur**.
+- **T-C5 (fidélité F1).** Il décide si H1, établie pour la définition mesurée, se transfère à la définition de
+  production. Il porte sur les occurrences des tirages 1 et 2 du jeu SEL (données de développement, déjà consommées :
+  ce test ne mesure aucun gain, il contrôle). Il ne demande pas le noyau branché : il se fait avec le code de clé qui
+  serait versé (§ 8, option (B)).
+  1. **Le dénominateur** est l'ensemble de ces occurrences : 400 et 368 en français, 400 et 400 en anglais (tirages 1
+     et 2, § 6.1), soit 1 568.
+  2. **La chaîne de production.** Pour chaque occurrence O (texte T, langue L, position D, lemme SEL W₀, catégorie Cat,
+     sens S₀ du lemme dans K) : le texte T est donné à la commande comme texte de figure ; on garde son analyse
+     (`analyse_de_langue/3`, `--immediate` et `--parse`), son graphe et sa vue (`contexte_texte:vue/3`). On cherche les
+     passages P du graphe de début D, et les assertions lexicales de catégorie Cat à P (entité pour `n`, propriété pour
+     `a`, événement pour `v`), de mot W.
+  3. **La couverture.** O est couverte si le document n'est pas en erreur, s'il existe un tel P et une telle
+     assertion, et si W a au moins un sens dans K (`connaissances_k:sens/4`). Sinon, O est **non couverte**, avec l'une
+     de ces causes, liste fermée : `document_en_erreur`, `pas_de_passage_a_D`, `pas_d_assertion_de_categorie`,
+     `aucun_sens_k`. Le taux de couverture est donné par langue et par tirage, avec la liste des occurrences non
+     couvertes. Aucune occurrence n'est écartée hors de ces causes.
+  4. **Les composants**, sur tous les sens de la mesure, avant toute comparaison de clés :
+     - **signatures** : pour chaque (L, Cat, W₀, S) des tables de la mesure, la réunion des `signature_lesk/5` de
+       production sous `cles_du_lemme(W₀)` est identique (`==`) à la signature de la mesure ;
+     - **idf** : pour chaque lemme des tables d'idf de la mesure, `idf_lesk(L, Lemme, V)` donne le même entier ; N
+       (`documents_lesk/2`) est le même ;
+     - **lecteurs** (adaptateur `jeton/5` → `mot/9`, § 3.2, point 2) : sur chaque CoNLL-U que la mesure a produit pour
+       les textes SEL, lus par les deux lecteurs, les lemmes pleins de chaque phrase (en ensembles ordonnés) et
+       l'étendue de chaque phrase sont les mêmes ;
+     - **vue** : pour chaque O couverte, les lemmes de la phrase de P et ceux du texte (en ensembles ordonnés) sont
+       comparés à ceux de la mesure (`ctx(O, L, W, Phrase, Texte)`) ; un écart est de cause `segmentation` (la phrase
+       change avec `--immediate`) ou `analyse` (lemme ou UPOS changé par `--parse`).
+
+     Les composants séparent une erreur du constructeur (signatures, idf, lecteurs) d'une différence de vue.
+  5. **La cible.** L'ensemble retiré de production est `{W en minuscules} ∪ R(P)` (§ 3.5) ; celui de la mesure,
+     `{W₀}`. Les occurrences où ils diffèrent sont comptées et listées, cause `cible`.
+  6. **Les clés.** Pour chaque O couverte, la clé de production est calculée sur des candidats formés pour chaque sens S
+     de S₀ : `candidat(A, appui(e, e, P, couverture(W, S, [])), [], 0)`, A l'atome de catégorie Cat. Elle dépend
+     seulement de (L, Cat, W, S, P, Vue). Si l'ensemble des sens de W dans K diffère de S₀ (W ≠ W₀, clés de K),
+     l'occurrence est un écart de cause `ensemble_de_sens`. Deux critères :
+     - **même préordre** sur S₀ : même partition en classes d'égalité **et** même ordre des classes, entre les clés
+       `k(B, Lk)` de production et les clés `b2_puis_lesk` de la mesure ;
+     - **mêmes entiers**, par (occurrence, sens) : le rang de B2 et les deux scores `lesk(SP, ST)`. Ce contrôle est plus
+       fort que le préordre : il voit une erreur d'idf ou de signature qui ne change pas encore les groupes.
+  7. **Les causes**, liste fermée : `segmentation`, `analyse`, `ensemble_de_sens`, `cible`, `composant`,
+     `inexpliquee`. Tout écart est listé avec sa cause. On ne corrige ni la mesure ni le test pour l'effacer.
+  8. **La règle de décision, écrite ici avant l'exécution.** La fidélité est établie si et seulement si :
+     - (R1) les composants signatures et idf ont **0** écart ; un écart y est un défaut du constructeur, corrigé dans le
+       constructeur (jamais dans la mesure ni dans le test), puis T-C5 est refait en entier, et la reprise est déclarée ;
+     - (R2) le composant lecteurs a **0** écart ;
+     - (R3) la couverture est d'au moins **90 %** des occurrences, dans chaque langue et chaque tirage ;
+     - (R4) aucun écart de préordre ni d'entiers n'est de cause `inexpliquee` ;
+     - (R5) les écarts de préordre, toutes causes confondues, touchent au plus **5 %** des occurrences couvertes en
+       français et **1 %** en anglais.
+
+     Si la fidélité est établie, H1 est réputée transférée à la définition de production, sur le domaine couvert, avec
+     les différences déclarées (§ 3.5). Sinon, la question est **remontée à l'orchestrateur avant tout branchement**.
+     Les seuils peuvent être changés par l'orchestrateur **avant** l'exécution seulement ; jamais après.
 - **T-C6 (déterminisme).**
   - Deux exécutions identiques donnent les mêmes lignes, hors temps.
   - Permuter l'ordre des documents du lot, ou des assertions du graphe, ne change ni les clés ni les preuves.
   - Renommer les identifiants de passage (par une bijection appliquée au graphe et à la vue) ne change aucune clé.
   - Ajouter au texte une phrase dont aucun lemme n'est dans une signature ne change aucune clé.
-- **T-C7 (contrat et erreurs).** Chaque cas lève une erreur nommée, sans repli :
-  - une politique à contexte sans vue ;
-  - une vue sans politique à contexte ;
-  - un passage inconnu ;
-  - une signature absente ;
-  - un index absent ou périmé ;
-  - un index d'un autre K ;
-  - un index d'un autre analyseur ;
-  - Stanza demandé avec cette politique ;
-  - une vue mal formée.
-- **T-C8 (statique).** Le § 3.8, extensions comprises.
+  - **La reconstruction de l'index** (m5) : l'index reconstruit depuis les mêmes ressources, sur la machine de
+    construction, a le même sha256 ; une reconstruction sur une autre machine est comparée par son sha256, et un écart
+    est rapporté (dépendance à la `libm`, § 5.1), non corrigé.
+- **T-C7 (contrat et erreurs).**
+  - **Les erreurs nommées**, chacune sans repli : une politique à contexte sans vue (`politique_sans_contexte`, pour un
+    candidat de chacun des cas 1, 2 et 3) ; une vue sans politique à contexte (`contexte_sans_usage`) ; deux vues
+    (`contexte_multiple`) ; un passage inconnu (vue synthétique privée d'un passage) ; un passage hors phrase (I = 0)
+    pour un candidat du cas 3 ; une signature absente (index synthétique privé d'un nœud) ; un index absent ou périmé ;
+    un index d'un autre K ; un index d'un autre analyseur ; Stanza demandé avec cette politique ; une vue mal formée ;
+    `preparer_politique/3` sur `rang_traduction_lesk` (`politique_demande_identite_k`).
+  - **Les cas positifs de B1**, sans erreur :
+    - le mot absent de K (CE-1, scénario 1, `type(x, unicorn)`, témoin `mot(en, unicorn)`) : clé
+      `k(r(1, 0), lesk(0, 0))`, statut `etablie` comme sous `historique` ;
+    - la relation `of` (CE-1, scénario 2, `relation(y, of, x)`, témoin `mot(en, of)`, K sans `sens/4` de catégorie
+      `r`) : clé `k(r(1, 0), lesk(0, 0))` pour le candidat de `of`, statut `etablie` comme sous `historique` ;
+    - le cas mixte : la même sélection, où l'atome `type` a un témoin de K (`s_lion`, mot `lion`), de clé
+      `k(r(_, _), lesk(SP, ST))` calculée par le cas 3, et l'atome `relation` un témoin de repli ; aucune erreur, et
+      la même conclusion que sous `historique` ;
+    - au niveau de la clé seule (hors noyau), une liste de candidats de même B2 qui mêle un nœud de K de score
+      SP > 0, un nœud de K de signature vide et un repli : l'ordre est le nœud de score positif, puis les deux autres
+      dans l'ordre historique ;
+    - un candidat de repli dont le passage a I = 0 : clé `k(r(1, 0), lesk(0, 0))`, aucune erreur (le cas 2 ne lit pas
+      les passages) ;
+    - un candidat de `role` (lien `egal`) : `k(r(0, 0), lesk(0, 0))`.
+  - **L'homogénéité des témoins par atome** (proposition N, § 4.2) : sur les 72 cas, le générateur et les 200 textes de
+    T-C1, aucun appel de `candidats_d_atome/5` ne mêle deux des trois formes (non lexical, nœud de K, repli).
+- **T-C8 (statique).** Le § 3.8, extensions comprises, dont les mutants M-1 à M-11 (point 9), qui doivent tous être
+  signalés.
 - **T-C9 (T1 étendu).** Sous `historique` et sous `rang_traduction_cumule`, la suite plunit et les oracles passent
-  sans modification. Les sorties de la commande sur un lot de référence sont identiques octet pour octet à celles de
-  `main`, hors `versions.regles` et `couts_ms`. Aucune vue n'est construite, comme le contrôle une enveloppe de test sur
-  `contexte_texte:vue/3`.
+  **sans autre modification de test que la liste fermée du § 3.9**, qui ne touche que des tests du registre et des
+  boucles sur les politiques de production ; aucun appel de `preparer_politique/3` n'est modifié (§ 3.7). Les sorties
+  de la commande sur un lot de référence sont identiques **octet pour octet** à celles de `main`, hors
+  `versions.regles` et `couts_ms`, y compris sous `rang_traduction_cumule`, dont le rangement passe désormais par le
+  mémo (§ 3.6). Aucune vue n'est construite, comme le contrôle une enveloppe de test sur `contexte_texte:vue/3`.
 - **T-C10 (T6).** Pour les solutions de T-C1, toutes les combinaisons compatibles sont énumérées et vérifiées. Un rejet
   est une escalade.
 
@@ -838,15 +1294,17 @@ acceptables ? Elle ne mesure pas la précision du codage. Par le théorème C, c
 - **Arrêt immédiat** si l'invariant I5 est violé, c'est-à-dire si T-C1 trouve un écart de conclusion.
 - **Descriptif, ne décide rien :**
   - **M2** : les changements de statut aux réglages de production (budget 300 000, délai 30 s), par cause, avec la
-    liste des documents ;
+    liste des documents, et les documents en **erreur nommée de la clé** (§ 4.5), qu'aucune autre politique n'a ;
   - **M3** : Δ|Hs|, hausses et baisses séparées, changements de nature, témoins départagés par Lesk, par l'ordre
     historique, et témoins sans signature ;
   - **M5** : le temps par document (raisonnement, vérification, total ; p50, p90, max), le temps et la mémoire du
-    chargement de l'index, le taux de succès du mémo, les documents `incomplet` et `delai_depasse`, par politique,
-    sur la même machine, le même jour, en ordre alterné ;
-  - **A0** : avant tout, la fréquence réelle des ex æquo de B2 dans le moteur. C'est le compte du § 6.2, refait sous
-    `rang_traduction_cumule` avec l'index des rangs : les groupes de même (L, B2) à au moins deux sens. Si A0 est
-    presque nul sur la population, X7.10 n'a pas d'objet et on s'arrête là.
+    chargement de l'index, le taux de succès du mémo, le coût des recherches dans le mémo et des copies de la vue, la
+    taille des vues, les documents `incomplet` et `delai_depasse`, **par politique** (le risque de garde dure peut
+    monter ou descendre, E10), sur la même machine, le même jour, en ordre alterné ;
+  - **M6** : l'exploitabilité et la qualification des codes, comme T-C1 les mesure (§ 4.7), aux réglages de
+    production.
+- **A0** n'est plus un descriptif de X7.10 : c'est l'étape commune qui précède tout (§ 7.0). X7.10 n'a lieu que si la
+  règle d'arrêt de A0 ne s'applique pas.
 - Les résultats défavorables sont gardés et rapportés tels quels.
 - L'adoption comme défaut reste une décision de la propriétaire (Q9), sur ces mesures.
 
@@ -854,13 +1312,13 @@ acceptables ? Elle ne mesure pas la précision du codage. Par le théorème C, c
 
 ## 8. L'arbitrage
 
-**Les critères** (orientations du 24/12, PRI-24, registre § XX) : un arbitrage de la propriétaire n'est sollicité que si
-la décision engage une orientation scientifique, une garantie logique, une question méthodologique substantielle ou
-une dépense.
+**Les critères** (registre des décisions, partie XX, « Orientations du 24/12 », PRI-24) : un arbitrage de la
+propriétaire n'est sollicité que si la décision engage une orientation scientifique, une garantie logique, une question
+méthodologique substantielle ou une dépense.
 
 | critère | engagé ? | pourquoi |
 |---|---|---|
-| garantie logique | **non** | le théorème C (avec G1) et le lemme M couvrent l'interface 2 ; aucun invariant de sûreté, aucune décision G1/F-19/F-26 n'est touchée ; l'extension du contexte était prévue par la conception approuvée (PP § 4.4 : « une nouvelle version de l'interface ; elle ne change aucune politique existante ») |
+| garantie logique | **non, sous deux conditions, remplies par cette révision** | (1) la clé est **totale** (B1 : cas 2 du § 3.5, lemme T, sous P1 contrôlée) ; (2) la dépendance de l'exploitabilité et de la qualification au témoin est **déclarée** non invariante et **mesurée** (M1, option (a), décidée par l'orchestrateur, § 4.7) ; à ces conditions, le théorème C (avec G1) et le lemme M couvrent l'interface 2 ; aucun invariant de sûreté, aucune décision G1/F-19/F-26 n'est touchée ; l'extension du contexte était prévue par la conception approuvée (PP § 4.4 : « une nouvelle version de l'interface ; elle ne change aucune politique existante ») ; l'option (b) de M1 (« exploitable s'il existe une preuve sans clôture postulée »), qui changerait `historique` et demanderait un second parcours, n'est pas retenue ; si elle était un jour voulue, ce serait une décision à part, à soumettre à la propriétaire |
 | orientation scientifique | **non** | SEN-24 nomme Lesk étendu ; PRINCIPES § 3.2 prévoit qu'une préférence « sert à la sélection des sens (Lesk étendu) » et n'entre jamais dans ce qui est certifié ; le défaut reste `historique` |
 | question méthodologique | **oui** | le gain établi (+4,6) est une espérance sur les ordres compatibles, hors moteur, sur des jugements de modèle ; départagé comme le ferait le moteur, il vaut +3,6 [−0,7 ; +7,7] ; l'effet sur les preuves (X7.10) n'est pas mesuré et peut être mesuré **sans** modifier le noyau, par un rejeu en mémoire (PP § 2.4) |
 | dépense | **oui, modérée** | voir ci-dessous |
@@ -871,8 +1329,14 @@ La dépense comprend :
 - une revue Opus ciblée du noyau ;
 - surtout, l'annotation double à l'aveugle de X7.10.
 
-**La question à la propriétaire.** Faut-il modifier le noyau pour transmettre le contexte du texte, et brancher (B2,
-Lesk) comme politique de production facultative, avant d'avoir mesuré son effet sur les preuves du moteur ?
+**L'étape 0, commune aux trois options : A0** (§ 7.0). Elle se mesure sans modifier le noyau et sans index de Lesk,
+par la même enveloppe que le § 6.2, sous `rang_traduction_cumule`. Elle donne la fréquence réelle des ex æquo de
+(L, B2) dans le moteur, et l'effet de B2 sur l'exploitabilité (M1). Si sa règle d'arrêt s'applique (ex æquo presque
+absents), la question ci-dessous n'a plus d'objet, quelle que soit l'option.
+
+**La question à la propriétaire.** Après A0 : faut-il modifier le noyau pour transmettre le contexte du texte, et
+brancher (B2, Lesk) comme politique de production facultative, avant d'avoir mesuré son effet sur les preuves du
+moteur ?
 
 - **(A) Brancher maintenant, mesurer ensuite.** Tout le § 3 est implémenté, avec la revue Opus et les tests du § 7.1.
   La politique est enregistrée en production, facultative, avec `historique` comme défaut. X7.10 se mesure ensuite sur
@@ -884,40 +1348,63 @@ Lesk) comme politique de production facultative, avant d'avoir mesuré son effet
     démontrée sûre).
 - **(B) Mesurer d'abord en mémoire, brancher selon le résultat.** X7.10 se fait par un rejeu hors dépôt, qui remplace
   en mémoire `candidats_d_atome/5` par le rangement `(L, k(B, Lk), Hs, Ap-Ai2)` avec mémo, comme le rejeu prévu en
-  PP § 2.4. Aucun fichier du noyau n'est modifié. Le branchement (A) n'a lieu que si X7.10 est retenue.
+  PP § 2.4. Le branchement (A) n'a lieu que si X7.10 est retenue. Trois conditions :
+  - le rejeu ne modifie **ni le noyau ni les bases** : il est chargé en mémoire depuis un dossier hors dépôt, et
+    enregistre la politique par les clauses `multifile`/`dynamic` de `preference` ;
+  - il emploie la **définition corrigée** de la clé (§ 3.5, cas 1 à 3) : sans elle, il échouerait sur toute relation, ou
+    écarterait en silence les relations ;
+  - son code de clé est **celui qui serait versé** : le texte de la clause de `preference.pl` (et de `cle_b2/3`), le
+    module `contexte_texte.pl` et l'index `signatures_lesk`, à l'identique. Ainsi T-C5 se fait dans le rejeu, et la
+    comparaison « rejeu contre code branché » se réduit à la plomberie du noyau (transmission de la vue, mémo, point
+    d'appel), contrôlée par T-C1 et T-C3 au branchement.
   - *Pour :* pas de modification du noyau ni de reconstruction des bases sans effet démontré, ce que F-19 demande déjà
-    pour les seconds parcours.
-  - *Contre :* les effets sous délai (M2, M5) ne se mesurent qu'approximativement. Le code du rejeu est en partie
-    refait au branchement : il faudra montrer que le rejeu et le code branché donnent les mêmes clés (T-C5 étendu).
+    pour les seconds parcours. La métrique principale de X7.10 est en calcul complet ; par le lemme M et le théorème C,
+    le rejeu y donne les mêmes preuves que le code branché, à clé égale.
+  - *Contre :* les effets sous délai (M2, M5) ne se mesurent qu'approximativement.
 - **(C) Brancher l'interface seule, enregistrer la politique en test.** Le noyau transmet le contexte et garde le mémo
   (§ 3.3, § 3.6). `rang_traduction_lesk` n'est enregistrée que dans les tests et dans un module de mesure, pas au
   registre de production. Elle y entre si X7.10 est retenue (une ligne et un test, § 3.7).
+  - **Où vit le module de mesure.** Il contient une clause `cle_candidat/4` : sous `oedipamaas/` ou `outils/`, il ferait
+    échouer `cle_candidat_n_apparait_que_dans_deux_fichiers` (§ 3.8), qui parcourt ces deux dossiers. Il vit donc sous
+    `tests/` (support de test) ou hors dépôt ; le placer ailleurs demanderait une modification de test décidée par une
+    nouvelle révision de ce document.
   - *Pour :* X7.10 se mesure dans le vrai noyau, sans politique de production non éprouvée.
   - *Contre :* la reconstruction des bases et la revue Opus sont dépensées avant le résultat. La commande ne peut pas
     servir la politique hors des tests, puisque le registre est figé.
 
 Toutes les options gardent `historique` par défaut. L'adoption comme défaut reste Q9.
 
+**Choix provisoire de l'orchestrateur : (B), précédée de A0.** Le rejeu en mémoire ne modifie ni le noyau ni les
+bases. Il emploie la définition corrigée de la clé, et son code de clé est celui qui serait versé. L'arbitrage de la
+propriétaire ne sera demandé qu'**avant le branchement**, et seulement si le rejeu le justifie (X7.10 retenue, T-C5
+fidèle).
+
 Il y a deux points connexes. Ils relèvent de l'orchestrateur, sauf avis contraire de la propriétaire :
 - la dérogation `index_perime`, refusée pour un autre K ou un autre analyseur (§ 5.2) ;
-- les seuils de X7.10 (§ 7.2).
+- les seuils de X7.10 (§ 7.2), de T-C5 (§ 7.1) et la règle d'arrêt de A0 (§ 7.0), à confirmer avant exécution.
 
 ---
 
 ## 9. Ce qui reste ouvert, et les doutes
 
 1. **La fidélité** de la définition de production à la mesure (T-C5) n'est pas établie. Les écarts possibles sont la
-   segmentation, la clé du mot, la cible et le texte de figure. Tant qu'elle ne l'est pas, H1 ne vaut que pour la
-   définition mesurée.
+   segmentation, l'analyse, l'ensemble des sens (clé du mot), la cible et le texte de figure. Tant qu'elle ne l'est
+   pas, H1 ne vaut que pour la définition mesurée. La règle de décision est écrite (§ 7.1, T-C5, point 8).
 2. **Le nombre de candidats distincts** par document, qui fixe le coût avec mémo, vient de deux exécutions
    instrumentées sur 40 documents, avec 5 documents français interrompus (§ 6.2). Le coût des recherches dans le mémo
-   n'est pas mesuré. M5 refait les deux mesures sans instrumentation.
+   et des copies de la vue a été mesuré par la revue sur des termes de taille ordinaire, non sur les candidats et les
+   vues réels. M5 refait ces mesures sans instrumentation.
 3. **La taille de l'index** et son temps de chargement sont estimés, non mesurés.
 4. **La liaison des définitions DBnary aux synsets** est un choix d'implémentation de la mesure, « à relire »
    (`SEL_X7_3_X7_4.md`, § 2.2). L'index de production en hérite.
-5. **Q10** (`choix_conjoint` non interruptible par l'échéance) reste ouverte. Le risque ne grandit pas avec Lesk, qui
-   ne change que l'ordre et non la taille du parcours, mais il demeure.
+5. **Q10** (`choix_conjoint` non interruptible par l'échéance) reste ouverte. Lesk change l'ordre des essais, donc le
+   nombre de préfixes explorés avant la première combinaison compatible : le risque de garde dure (`delai_depasse`)
+   peut monter ou descendre (E10, § 4.5). M5 le compte, par politique.
 6. **Le rapport des concurrentes** (Q5 (b)) n'est pas fait.
+7. **P1** (§ 4.2) est argumentée par le code et contrôlée (A0, T-C1), non démontrée pour tout lecteur.
+8. **L'exploitabilité et la qualification** d'un code dépendent du témoin (§ 4.7). C'est déclaré et mesuré ; ce n'est
+   pas résolu. Une politique qui chercherait, parmi les preuves équivalentes, celle sans clôture postulée serait un
+   second parcours (F-19), hors de cette interface.
 
 ---
 
@@ -938,3 +1425,49 @@ Brouillon : `/home/user/brouillons/formal-architect_contexte/`. Rien n'y est pri
 Les sorties complètes du moteur des deux exécutions instrumentées (250 Mo chacune) et la copie de travail de
 `base_ref_2412b` ont été supprimées après le calcul des comptes. Elles se refont avec les scripts et les entrées
 ci-dessus.
+
+**La revue ciblée** (rôle `semantic-auditor`, 25/12), citée par cette révision, est dans son propre brouillon,
+`/home/user/brouillons/semantic-auditor_spec_contexte/` (archive
+`/mnt/project-files/revues_2412/spec_contexte/revue_spec_contexte_2512.tar.xz`) :
+
+| fichier | contenu | cité au |
+|---|---|---|
+| `REVUE.md` | le rapport | § 11 |
+| `scripts/ce_repli_d20.pl`, `ce_repli_d20.txt` | CE-1 : la clé de la première version n'est pas totale (repli D20, relation `of`) | § 3.5, § 4.2, T-C7 |
+| `scripts/ce_exploitabilite.pl`, `ce_exploitabilite.txt` | CE-2 : l'exploitabilité d'un code `etabli` dépend du témoin | § 4.7, T-C1 |
+| `scripts/mutation_statique.patch`, `mutation_statique.txt` | CE-3 : trois appels interdits passent le test statique de la première version | § 3.8, points 6 à 9 |
+| `scripts/cout_copie_vue.pl`, `cout_copie_vue.txt` | coût de la copie de la vue et de la recherche dans le trie | § 3.3, § 6.4 |
+| `cl_t3a_graines.txt` | recherche de contre-modèle au théorème C dans le domaine (aucun trouvé) | § 4.2 |
+
+---
+
+## 11. Correspondance : points de la revue ciblée → sections corrigées
+
+Revue `semantic-auditor` du 25/12 (`REVUE.md`, § 10) ; décisions de l'orchestrateur appliquées sans être rouvertes.
+
+| point de la revue | décision appliquée | sections corrigées |
+|---|---|---|
+| **B1** clé non totale : repli D20 `mot(LT, W)`, relations sans `sens/4` (CE-1) | un sens hors de K reçoit `lesk(0, 0)`, élément nouveau de la v1, dans le domaine du théorème C ; totalité démontrée par cas | § 0 (point 5, garanties) ; § 2 (formes de S0) ; § 3.5 (cas 1 à 3, cas 2 déclaré nouveau, ordre des contrôles, v1) ; § 4.2 (H3, lemme T, P1, proposition N) ; § 5.2 (complétude de l'index, repli exclu) ; § 7.1 (index synthétique, T-C1 jeux, T-C7 cas positifs et homogénéité) ; § 8 (garantie logique conditionnée) |
+| Théorème C, réserve 1 : (B2, Lesk) hors du domaine tant que B1 | lemme T sous P1 | § 0 ; § 4.2 (« Ce que cela dit de (B2, Lesk) ») |
+| Théorème C, l'argument manquant (clé = f(Cand) pour un document fixé) | ajouté | § 4.2 (« Ce que le contexte n'ajoute pas ») |
+| **M1** exploitabilité d'un code `etabli` dépendante du témoin (CE-2) ; réserve 2 du théorème C | option (a) : non invariante, déclarée, mesurée ; option (b) non retenue ; textes inexacts signalés, non corrigés | § 0 (« Ce qui n'est pas invariant ») ; § 4.2 (fin) ; § 4.6 (garantie 6) ; § 4.7 ; § 7.0 (A0 (b)) ; § 7.1 (T-C1 : critères exigés et grandeurs mesurées) ; § 7.2 (M6) ; § 8 ; § 9 (point 8) |
+| **M2** test statique aveugle aux appels qualifiés et à l'état global (CE-3) | liste blanche des modules cibles sur G(clé) ; appels qualifiés hors liste interdits ; primitives d'état global et d'entrée-sortie interdites ; mutants de CE-3 en tests négatifs | § 3.4 (contrat, point 3) ; § 3.8 (points 6 à 9, mutants M-1 à M-11) ; § 7.1 (T-C8) |
+| **M3** suppression de `preparer_politique/3` contraire à « seules les modifications du § 3.8 » et à T-C9 | `/3` gardé en adaptateur, `/4` ajouté ; la liste des tests modifiés est fermée et complétée (tests de registre de `test_preference_classe.pl`) | § 3.7 ; § 3.8 (dernier paragraphe supprimé) ; § 3.9 (nouveau) ; § 7 (intro) ; § 7.1 (T-C9, T-C7) |
+| **M4** T-C5 pas assez exigeant | même préordre et mêmes entiers ; dénominateur et couverture ; composants (signatures, idf, lecteurs, vue) ; adaptateur `jeton/5` → `mot/9` ; ensemble retiré défini ; règle de décision écrite avant l'exécution | § 3.2 (point 2, adaptateur ; point 3, R(P)) ; § 3.5 (« La cible, et l'ensemble retiré ») ; § 7.1 (T-C5, points 1 à 8) |
+| Budget et délai : E2′ sous-estimé (= m1) | voir m1 | § 4.5 |
+| Budget et délai : nouvelle classe d'issues (erreurs nommées du document) | déclarée, comptée | § 4.2 (après P1) ; § 4.5 ; § 7.0 (A0 (c)) ; § 7.1 (T-C1) ; § 7.2 (M2) |
+| **m1** copie de la vue à chaque appel (0,04 à 0,8 s) | vue lue seulement en cas d'absence du mémo ; coût inscrit | § 0 (coût) ; § 3.3 (point 3, schéma) ; § 3.6 ; § 4.5 ; § 6.4 (table et puces) ; § 7.1 (T-C3, lecture paresseuse) |
+| **m2** § 9, point 5, contredit E10 | corrigé : le risque de garde dure peut monter ou descendre | § 4.5 (E10) ; § 7.2 (M5 par politique) ; § 9 (point 5) |
+| **m3** portée du mémo (module d'un appel) et hypothèse « options fixes » | écrites dans la spécification et dans la preuve ; test de deux lots | § 3.6 (« La portée exacte ») ; § 4.3 (preuve du lemme M) ; § 7.1 (T-C3) |
+| **m4** erreurs de la vue levées tôt ; « phrase sans positions » ambiguë | aucune erreur à la construction ; I = 0 traité à la clé (cas 3 seulement) ; étendue sur les seuls mots positionnés, plus d'erreur « sans positions » | § 3.2 (points 3 et 4) ; § 3.5 (cas 3, ordre des contrôles) ; § 4.2 (P1) ; § 7.1 (T-C7) |
+| **m5** idf flottants à la construction, dépendance à la `libm` | déclarée ; référence = index archivé et signé ; reconstruction contrôlée par sha256 | § 5.1 (ligne « les flottants ») ; § 7.1 (T-C6) |
+| **m6** option C et test statique | lieu du module de mesure fixé (`tests/` ou hors dépôt) | § 8 (option C) |
+| **m7** « registre § XX » ; phrase confuse sur les options `contexte` | référence précisée (partie XX du registre) ; règle « exactement une / aucune », erreur `contexte_multiple` | § 8 (critères) ; § 3.3 (point 3) ; § 7.1 (T-C7) |
+| **m8** méta-appel de `idf_lesk` | fermeture qualifiée `signatures_lesk:idf_lesk(LT)` ; contrôle textuel et syntaxique | § 3.5 (« Le méta-appel ») ; § 3.8 (point 5, point 6) |
+| **m9** mémo étendu à `rang_traduction_cumule` | T-C9 exige l'identité octet pour octet, mémo compris | § 3.6 ; § 7.1 (T-C9) |
+| **m10** index synthétique des tests non spécifié | spécifié, avec repli, relations et sélections mixtes | § 7.1 (« L'index synthétique des signatures ») ; § 3.9 |
+| § 8, correction 1 : « garantie logique : non » trop affirmative | conditionnée à B1 et M1, désormais traités | § 0 (arbitrage) ; § 8 (table) |
+| § 8, correction 2 : A0 étape commune | A0 devient l'étape 0 commune, avec règle d'arrêt | § 7.0 (nouveau) ; § 7.2 ; § 8 |
+| § 8, correction 3 : option C et test statique (= m6) | voir m6 | § 8 |
+| § 8, recommandation (B) précédée de A0 ; conditions de (B) | choix provisoire de l'orchestrateur inscrit ; conditions du rejeu écrites | § 0 (arbitrage) ; § 8 (option B, choix provisoire) |
+| § 9 de la revue, escalade 2 : signaler au fil de `POLITIQUE_PREFERENCE.md` | signalé ; aucun texte existant modifié par cette révision | § 0 ; § 4.7 (dernière puce) |
