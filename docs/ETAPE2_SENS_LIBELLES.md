@@ -6,6 +6,17 @@
 > être branchée sur aucun calcul de codes tant qu'une règle révisée n'a pas passé un tirage neuf. La règle révisée est au
 > § 4.9 (C-trad au voisinage, ⊥ français gardé) : elle n'est encore ni implémentée ni requalifiée, et sur la ressource
 > actuelle sa requalification ne peut pas atteindre le critère (§ 4.9.8, question Q-G).
+>
+> **État au 25/12 : questions Q-A à Q-G tranchées par la propriétaire** (`docs/REGISTRE_DECISIONS.md`, E2-25 et
+> MUL-25), reportées au § 10.1. En bref : aucune contrainte de sortes n'exclut, de façon définitive (Q-B) ; la
+> correspondance entre traductions n'est pas une identité (Q-A) ; aucun inventaire n'est clos sans justification dans
+> un périmètre explicite, **l'anglais compris** (Q-C), si bien que les monosémies anglaises ne sont plus fixées que sous
+> l'hypothèse K1 ; la requalification de C-trad est différée (Q-G). La langue de requête (Q-F) est traitée par une
+> architecture multilingue symétrique, proposée dans `docs/ARCHITECTURE_MULTILINGUE.md`. La lecture de Q-F qui y est
+> retenue est celle de l'orchestrateur et attend la confirmation de la propriétaire (§ 10.1). Un résultat de cette
+> révision corrige le § 4.9.5 : **sans clôture d'un inventaire français, aucun code n'est `etabli` pour une description
+> française**, quelle que soit la version du libellé employée (§ 4.9.5, point 4 révisé ; théorème T4 de l'architecture
+> multilingue).
 
 Écrite par l'architecte formel, relue par l'orchestrateur. Base des relevés : `main` à 0a6b919e ; base E11
 (`/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/base`). Les sondes sont en lecture seule. Elles sont des
@@ -41,6 +52,11 @@ une ressource de K calculée hors ligne, son vérificateur, et l'expansion des r
    leurs prémisses, son domaine restant (fixé, ouvert, vide), et un témoin par composante. Un vérificateur indépendant
    refait chaque exclusion. La certification d'un code demande que ses cas soient certifiés par le noyau et que les
    prémisses de ses exclusions soient certaines (§ 5).
+
+*Révision du 25/12.* Les points 3 et 5 sont révisés par les arbitrages du § 10.1. C-cls et C-sœurs n'excluent rien,
+de façon définitive (Q-B) : il reste C-cat et C-trad au voisinage (§ 4.9), dont les retraits sont différés (Q-G). La
+clôture « K1 » des noms anglais n'est plus une proposition tenue : elle doit être justifiée dans un périmètre explicite
+(Q-C). Le libellé anglais n'est plus « la référence » (§ 4.2) : chaque version est une source (MUL-25).
 
 ## 1. L'état actuel, vérifié (question 1)
 
@@ -164,6 +180,10 @@ l'adaptateur.
 - **Non-application.** Aucune. Une analyse fausse est une prémisse fausse : le vérificateur ne certifie pas l'analyse.
 
 ### 4.2 C-trad, l'autre langue
+
+*(25/12 : P_trad est réfutée par le § 8.1, remplacée par P_trad~ au § 4.9.1, et écartée comme identité par Q-A ; la
+phrase « le libellé anglais est la référence » est retirée par MUL-25, § 10.1. Le texte ci-dessous est gardé pour
+l'histoire.)*
 
 **La prémisse (P_trad).** Iconclass donne pour N deux libellés qui décrivent un même sujet. Le libellé anglais est la
 référence. Quand deux occurrences u (en) et v (fr) **expriment la même composante** du sujet, elles contribuent le même
@@ -419,7 +439,8 @@ Ce rectificatif l'emporte sur les §§ 4.2 à 4.6 là où ils diffèrent. Il sui
 - **Fondements de Q-A, en configuration.** P_pref, P_cls et P_trad ont chacun leur fondement, `hypothese` par défaut,
   en attendant la décision de la propriétaire. Une recommandation lui est faite : P_pref et P_trad ensemble, sous les
   conditions ci-dessus, avec la clôture de l'inventaire anglais attestée et une mesure d'au moins 368 arêtes forcées
-  sans faute avant toute activation.
+  sans faute avant toute activation. *Caduc le 25/12 pour P_trad* (Q-A, § 10.1) : la correspondance entre traductions
+  n'est pas une identité, et P_trad ne peut devenir un postulat. P_pref seul devient un postulat, dans sa forme stricte.
 
 ### 4.8 Principe de robustesse : un retrait tient pour tous les choix admissibles de la ressource
 
@@ -486,6 +507,18 @@ certaines lectures n'est pas établi.
 Ce rectificatif l'emporte sur les §§ 4.2, 4.7 et 4.8, sur INV-Δ4 et sur le § 5.3 (le transfert français) là où ils
 diffèrent. Il répond au résultat négatif du § 8.1. Il est écrit par principe. Aucun cas de la mesure d'arrêt n'a été
 lu pour l'écrire. La règle ne contient aucune exception par mot et n'emploie aucune sorte.
+
+**Effet des arbitrages du 25/12 sur ce paragraphe** (détail au § 10.1) :
+- **P_trad~ reste une hypothèse** (Q-A, option C) : c'est une convention sémantique sur les traductions, non une
+  identité structurelle. Toute exclusion de C-trad la cite, de fondement `hypothese`. Elle ne devient jamais un postulat
+  par la seule mesure de l'appariement.
+- **La clôture du partenaire anglais n'est plus tenue** (Q-C) : T2~ ne filtre un point français que si p_u est clos.
+  Hors d'un périmètre où la clôture anglaise est justifiée, p_u est ouvert, et par T1 C-trad n'exclut rien, dans aucun
+  sens. Dans la ressource d'étude, la clôture K1 reste calculable comme une **hypothèse citée**
+  (`hypothese(inventaire_non_atteste, …)`) ; elle ne rend aucune exclusion certaine.
+- **⊥ français : confirmé** (Q-C, option A pour le français) : la règle 2 du § 4.9.5 tient.
+- **La requalification est différée** (Q-G, option A, § 4.9.8) ; le recensement reste une mesure de réfutation.
+- **La certification en V1** (§ 4.9.5, points 2 et 4) est corrigée : voir ci-dessous.
 
 #### 4.9.1 La prémisse corrigée
 
@@ -618,6 +651,8 @@ tirage du § 4.9.8. Ils ne se règlent jamais sur une mesure. Agrandir N (k plus
 
   Seule l'option (C) de Q-C, une relecture humaine, donnerait une attestation. Q-C reste à la propriétaire. En V1, le
   français garde donc ⊥ partout.
+  *(25/12)* Q-C est tranchée : option (A) pour le français. ⊥ est gardé partout en V1 (lecture stricte ; question Q-C'
+  du § 10.2).
 - **Ce que cela implique pour la certification en V1.**
   1. Aucun point français n'est fixé. Tout point français a un cas ⊥, sans appui positif (§ 5.2). Une requête française
      n'a donc jamais tous ses cas `etablie`. Aucun code n'est `etabli` par un atome d'un libellé français. Au mieux, il
@@ -629,6 +664,18 @@ tirage du § 4.9.8. Ils ne se règlent jamais sur une mesure. Agrandir N (k plus
   4. Une description française ne pourrait aller jusqu'à `etabli` que par une requête dont les atomes sont des nœuds
      anglais. La chaîne du noyau distingue déjà la langue du texte de celle de la requête (NOYAU 0.4, § 6). C'est la
      question Q-F (§ 10).
+     *Corrigé le 25/12.* Ce point est **incomplet, et sa conclusion est fausse** : il ne regarde que le côté Δ. Côté D,
+     le lien positif R1 du noyau (NOYAU_0_4 § 3.2) porte l'hypothèse `sens_inventorie(O, W)` tant que
+     `exhaustif(sens(fr, Cat, W))` n'est pas certain pour le mot W de la description. En termes de supervaluation, le
+     point du mot français de D garde ⊥, et sous ⊥ aucun lien n'existe. Une requête faite de nœuds anglais ne lève donc
+     pas l'obstacle : elle ne fait que le déplacer du libellé vers la description. **Sans clôture d'un inventaire
+     français, aucun code n'est `etabli` pour une description française**, quelle que soit la version du libellé
+     employée. C'est le théorème T4 de `docs/ARCHITECTURE_MULTILINGUE.md` (§ 5), qui examine aussi les contre-exemples
+     possibles.
+  5. *(25/12)* Le point 2 vaut aussi, désormais, sans attendre l'étape 3 : par Q-C, K1 n'est pas une prémisse
+     certaine tant qu'aucun périmètre de clôture anglaise n'est justifié. Rien n'est `etabli` par un libellé anglais,
+     ni pour une description anglaise (côté D, la même hypothèse `sens_inventorie` vaut en anglais), avant une telle
+     justification.
 
 #### 4.9.6 Les trois réserves de la contre-revue de la PR 116
 
@@ -706,6 +753,9 @@ Les 59 points réduits gardent de 1 à 16 valeurs de K, plus ⊥ (1 : 8 ; 2 : 17
 Ils forment environ 38 classes de décision. À 29 d'entre eux, la règle 1 garde au moins un voisin que l'identité aurait
 retiré.
 
+*(25/12, Q-C.)* Les 591 points anglais « fixés » ne le sont que sous l'hypothèse K1. Sans périmètre de clôture
+justifié, chacun a pour domaine {s, ⊥} : il est ouvert, et ses cas comptent un cas ⊥ sans appui positif.
+
 #### 4.9.8 La mesure de requalification
 
 - **Ressource.** Elle est recalculée selon les §§ 4.9.2 à 4.9.6, puis vérifiée. La graine est écrite avant ce calcul.
@@ -731,6 +781,12 @@ retiré.
   n'atteint 0,95 qu'à partir de n = 59 (à partir de 72 en bilatéral). Avec 22 classes, elle vaut au plus 0,873. **Sur
   cette ressource, la requalification ne peut pas atteindre le critère, même sans aucune faute.** Le critère ne se
   modifie pas. C'est la question Q-G (§ 10).
+- **Décision du 25/12 (Q-G, option A).** La qualification est différée jusqu'à une population suffisante (au moins
+  59 classes, au niveau A, en unilatéral). Le critère ne s'abaisse pas. Le recensement des 22 classes peut être fait
+  comme mesure de réfutation : une faute réfute la règle, zéro faute ne la qualifie pas. Les deux sources d'une
+  population suffisante restent celles de l'option (A) : la ressource de toutes les notations après l'étape 1, ou
+  l'alignement par la structure (§ 4.9.4). Par Q-C, un retrait n'existe en outre que si la clôture du partenaire anglais
+  est déclarée, même comme hypothèse citée (§ 4.9, effet des arbitrages).
 
 #### 4.9.9 Ressource, vérificateur, tests
 
@@ -823,15 +879,19 @@ sans appui positif ni négatif (§ 3.2 : « sous ⊥, aucun lien et aucune néga
 
 ### 5.5 Ce qui est attesté, ce qui est une hypothèse de compilation, et ce que l'étape 2 attend de l'étape 3
 
-| prémisse | aujourd'hui | ce que l'étape 3 doit dire |
-|---|---|---|
-| `sens/4` anglais (WordNet) | `attestee` | rien |
-| `exhaustif(sens(en, n, w))` | absent | la proposition K1 (§ 3.2) : WordNet, noms communs |
-| `exhaustif(sens(fr, …))` | absent | quand un inventaire français est clos (Q-C) ; sans cela, C-trad n'élimine aucun sens anglais (T1) |
-| hyperonymie WordNet (`inclus`) | `attestee` (hiérarchie interne) | rien ; INV-S2 traite les désaccords internes |
-| paires de sortes disjointes | à déclarer | Q-B |
-| P_cls, P_pref, P_trad (instances) | hypothèses de compilation de l'adaptateur | Q-A |
-| les arêtes d'appariement (WOLF, DBnary) | `hypothese` | ce qui atteste un lien lexical français |
+| prémisse | aujourd'hui | ce que l'étape 3 doit dire | après les arbitrages du 25/12 (§ 10.1) |
+|---|---|---|---|
+| `sens/4` anglais (WordNet) | `attestee` | rien | inchangé : WordNet atteste qu'un mot **peut** désigner un synset (ATT-25), rien sur le sens en contexte |
+| `exhaustif(sens(en, n, w))` | absent | la proposition K1 (INTERPRETATIONS § 3.2) : WordNet, noms communs | **Q-C** : K1 n'est plus une proposition tenue. Une clôture n'est certaine que justifiée dans un périmètre explicite (langue, catégorie, lemmes, usage). Hors périmètre : `hypothese(inventaire_non_atteste, …)`, citée. Aucun périmètre n'est justifié au 25/12 ; la mesure de la PR #126 la réfute sur le sien (§ 10.1, Q-C) |
+| `exhaustif(sens(fr, …))` | absent | quand un inventaire français est clos (Q-C) ; sans cela, C-trad n'élimine aucun sens anglais (T1) | **Q-C, option A** : aucun en V1 (lecture stricte, question Q-C' du § 10.2). L'accord de WOLF et de DBnary ne vaut ni clôture ni hypothèse de clôture recevable |
+| hyperonymie WordNet (`inclus`) | `attestee` (hiérarchie interne) | rien ; INV-S2 traite les désaccords internes | inchangé |
+| paires de sortes disjointes | à déclarer | Q-B | **Q-B, option C** : aucune table d'exclusion. La table reste une ressource de **préférence** (`indice`), contrôlée par INV-S1 et INV-S2 |
+| P_pref (instances) | hypothèse de compilation | Q-A | **postulat de référence** (SPECIFICATION_K § 2.5, INV-P1), limité à la forme stricte du § 4.7 |
+| P_cls (instances) | hypothèse de compilation | Q-A | **hypothèse** (convention sémantique d'Iconclass) ; ne sert qu'aux préférences, puisque aucune sorte n'exclut |
+| P_trad (identité) | hypothèse de compilation | Q-A | **écartée** : réfutée (§ 8.1), et la correspondance entre traductions n'est pas une identité |
+| P_trad~ (voisinage, § 4.9.1) | — | — | **hypothèse**, citée par toute exclusion de C-trad ; retraits différés (Q-G) |
+| les arêtes d'appariement (WOLF, DBnary) | `hypothese` | ce qui atteste un lien lexical français | inchangé ; un lien attesté par accord (PR #126) est une équivalence de traduction entre mots, jamais un rattachement au concept (§ 10.1, Q-C) |
+| fidélité d'une version du libellé | implicite (l'anglais) | — | **nouvelle prémisse explicite**, par version, `hypothese` par défaut (`docs/ARCHITECTURE_MULTILINGUE.md`, § 3 ; question Q-H) |
 
 L'étape 2 ne préjuge d'aucune de ces réponses. Elle calcule les domaines et cite les prémisses avec le fondement que K
 leur donne. Le jour où une prémisse devient certaine, les certificats le deviennent, sans recalcul des exclusions.
@@ -1051,7 +1111,9 @@ domaine restant. Il rend l'ensemble J des sens admissibles, avec « aucun » (�
 
 **Erreur.** Un « sens faux » est une classe où J ⊄ R (R le domaine restant) : un sens admissible a été exclu, ou aucun
 sens de K ne convient et le point a été fixé. Le calcul est mécanique. La lecture plus indulgente (le sens fixé n'est
-pas admissible) est publiée à côté. Question Q-E.
+pas admissible) est publiée à côté. Question Q-E. *Tranchée le 25/12 (option A)* : l'élimination d'un sens admissible
+est une erreur ; J ⊄ R est la seule référence principale. La lecture indulgente peut être publiée en complément ; elle
+ne décide de rien et ne sert de référence à aucune mesure.
 
 **Critère.** Au plus 4 faux sur 200 (niveau A de QC-1b). Si la population a moins de 200 classes : un recensement,
 avec le même niveau A (borne inférieure de Clopper-Pearson à 95 % ≥ 0,95). En cas d'échec : arrêt. Une règle se
@@ -1073,7 +1135,7 @@ arbitrés sans la clé (union des réponses). Ressource lue au commit producteur
 | lecture | faux sur 200 | borne inférieure unilatérale à 95 % |
 |---|---|---|
 | stricte, J ⊄ R (critère) | **32** (fixés 18, ouverts 14) | 0,791 |
-| indulgente, sens fixé hors de J (publiée, ne décide pas) | 4 | 0,955 |
+| indulgente, sens fixé hors de J (publiée en complément, ne décide pas : Q-E, 25/12) | 4 | 0,955 |
 
 **Causes.** (1) Dans 4 cas, l'inventaire français de K ne contient pas le sens juste (héliotrope, conque, tympan,
 barbeau) : ⊥ a été retiré à tort, de la même façon que pour ACER. (2) Dans les 28 autres, le sens retiré est voisin,
@@ -1112,6 +1174,9 @@ respécifiée au § 4.9.
 - l'expansion dans `codage.pl` et la raison `point_non_ferme`, après la règle de sortie de l'étape 0.
 
 ## 10. Questions pour la propriétaire (question 8)
+
+*Les questions Q-A à Q-G ci-dessous ont été tranchées par la propriétaire le 25/12 (§ 10.1). Leur texte du 24/12 est
+gardé pour l'histoire. Les questions qui restent ouvertes sont au § 10.2.*
 
 **Ce qui est tranché pour avancer, et ce qui est demandé (24/12, orchestrateur).** Q-A et Q-B engagent une garantie :
 elles sont posées à la propriétaire. En attendant, l'implémentation prend le choix **le plus prudent**, qui ne certifie
@@ -1180,6 +1245,173 @@ paires qui passent INV-S1 et INV-S2. Le choix revient à la propriétaire.
 - **Q-C, précision.** L'option (B) de Q-C (accord exact de WOLF et de DBnary) n'atteste pas la complétude (§ 4.9.5). Si
   elle est retenue, je recommande de l'enregistrer comme une hypothèse, non comme une attestation.
 
+### 10.1 Les arbitrages de la propriétaire du 25/12, appliqués
+
+Source : `docs/REGISTRE_DECISIONS.md`, E2-25 (texte de la propriétaire, verbatim) et MUL-25 (les réserves de Q-F).
+Chaque décision est datée du 25/12. Pour chacune : ce qu'elle dit, ce qu'elle change ici, ce qui devient caduc.
+
+| question | décision (25/12) | effet principal |
+|---|---|---|
+| Q-A | option C, limitée aux identités structurelles effectivement garanties | P_pref postulat (forme stricte) ; P_cls et P_trad~ hypothèses ; P_trad (identité) écartée |
+| Q-B | option C | aucune exclusion par une sorte ; la table ne sert qu'à préférer |
+| Q-C | option A pour le français ; toute clôture, anglaise comprise, justifiée dans un périmètre explicite | ⊥ français gardé ; K1 n'est plus tenue ; `mono(W)` ne détermine plus sans périmètre |
+| Q-D | option A | seuls un classifieur nu ou un groupe lexicalisé de K donnent une sorte, désormais une préférence |
+| Q-E | option A | J ⊄ R est la référence principale ; l'indulgente en complément |
+| Q-F | option B, avec les réserves de MUL-25 | architecture multilingue symétrique (`docs/ARCHITECTURE_MULTILINGUE.md`) ; **lecture de l'orchestrateur, à confirmer** |
+| Q-G | option A | qualification de C-trad différée ; critère inchangé |
+
+**Q-A. Le statut des prémisses de l'adaptateur.**
+- *Décision.* « Option C, en limitant les postulats aux identités structurelles effectivement garanties. Les conventions
+  sémantiques d'Iconclass restent des hypothèses tant que leur validité n'est pas établie. La correspondance entre
+  traductions ne constitue pas une identité conceptuelle. »
+- *Conséquences.*
+  - **P_pref devient un postulat de référence** (SPECIFICATION_K § 2.5), dans la seule forme stricte du § 4.7 : le
+    libellé enfant recopie le libellé du parent caractère par caractère, suivi de « : » et d'une clé, sans autre ajout.
+    C'est une identité de texte, garantie par la recopie elle-même. Le postulat doit être complet (INV-P1) : énoncé,
+    justification, version, cas, et au moins un contre-exemple de son extension refusée (une recopie suivie d'un ajout,
+    qui donne des points distincts). Son effet est aujourd'hui une identification de points (`meme_point/3`) : un seul
+    choix de lecture et moins de cas. Il n'exclut rien, puisque C-sœurs n'exclut plus rien (Q-B).
+  - **P_cls reste une hypothèse.** « X : Y fait de Y un hyponyme de X » est une convention sémantique d'Iconclass. Elle
+    ne nourrit que des préférences (Q-B).
+  - **P_trad, l'identité, est écartée** comme prémisse, même à titre d'hypothèse d'identité. Elle était déjà réfutée
+    par le § 8.1. **P_trad~** (le voisinage, § 4.9.1) est une convention sur les traductions : elle reste une hypothèse,
+    citée par toute exclusion de C-trad.
+  - La phrase « le libellé anglais est la référence » (§ 4.2) est retirée (MUL-25).
+- *Caduc.* Les options (A) et (B) ; la recommandation du § 4.7 sur l'activation de P_trad ; la « suspension par
+  référent » du § 4.7 pour des points identifiés par C-trad (aucun point n'est plus identifié par C-trad).
+- *Doute déclaré.* La forme stricte est la lecture la plus étroite de « identité structurelle effectivement garantie ».
+  Si la propriétaire entend seulement les recopies que la construction d'Iconclass produit elle-même (les clés des
+  gabarits), le domaine du postulat se restreint encore. Le choix le plus étroit s'applique en attendant.
+
+**Q-B. La table des sortes disjointes.**
+- *Décision.* « Option C. Les catégories sémantiques et les restrictions de sélection doivent constituer des
+  préférences, et non des contraintes d'exclusion absolues. »
+- *Conséquences.*
+  - **C-cls et C-sœurs n'excluent rien, de façon définitive.** Le § 4.7 l'avait fait à titre provisoire. La table des
+    sortes reste une ressource de **préférence** (statut `indice`), partagée avec l'étape 4. INV-S1 et INV-S2 restent
+    contrôlés, parce que la préférence s'en sert.
+  - Ce que C-cls et C-sœurs auraient retiré reste visible dans le rapport, compté comme indice, jamais comme exclusion.
+  - Les restrictions de sélection suivent la même règle : INTERPRETATIONS § 3.3 doit être aligné (§ 11, point 7).
+  - **C-cat n'est pas touchée.** Elle porte sur la catégorie grammaticale de l'occurrence, non sur une catégorie
+    sémantique. C'est ma lecture. ORI-25 demande en outre que l'incomplétude des ressources grammaticales n'élimine
+    pas de construction légitime : une analyse fausse reste une prémisse fausse, citée (§ 4.1).
+- *Caduc.* Les options (A) et (B) ; la liste d'axiomes du § 4.6 (déjà vide au § 4.7) ; la suspension par changement
+  d'état (§ 4.6), qui n'a plus d'objet ; la contradiction « à lever pour Q-B » ci-dessus, résolue : la disjonction des
+  fichiers lexicographiques (FONDEMENTS v2 § 2) n'est pas une prémisse d'exclusion, et PRINCIPES 1.2 (§ 3.2) est déjà
+  aligné.
+
+**Q-C. La clôture des inventaires.**
+- *Décision.* « Option A pour le français. L'accord entre WOLF et DBnary ne démontre ni l'indépendance des ressources ni
+  l'exhaustivité de leurs inventaires. La clôture d'un inventaire, y compris anglais, doit être justifiée dans un
+  périmètre explicite. »
+- *Conséquences pour le français.* Aucun inventaire français n'est clos en V1 (lecture stricte, question Q-C' du
+  § 10.2). ⊥ est gardé dans tout point français (§ 4.9.5, règle 2). L'accord de WOLF et de DBnary ne fonde ni une
+  clôture ni une hypothèse de clôture recevable.
+- *Conséquences pour l'anglais : ce qui change.*
+  - **La proposition K1 n'est plus tenue.** INTERPRETATIONS § 3.2 la donnait pour « tenue pour WordNet sur les noms
+    communs anglais, comme une partie de (K1) ». Ce n'est plus le cas. Une clôture `exhaustif(sens(en, c, w))` n'est
+    certaine que si elle est **justifiée dans un périmètre explicite** : une langue, une catégorie, un ensemble de
+    lemmes ou un critère qui les donne, un usage (les libellés d'une branche d'Iconclass, ou les descriptions d'un
+    corpus), une justification (relecture humaine par mot, source qui affirme la complétude pour cet usage, ou règle de
+    clôture qualifiée sur un tirage du périmètre, avec un critère fixé avant) et sa mesure. Hors de son périmètre, une
+    clôture est une `hypothese(inventaire_non_atteste, …)`, citée, jamais certaine. Aucun périmètre n'est justifié au
+    25/12.
+  - **Les monosémies anglaises ne sont plus fixées.** Sans périmètre, un point anglais monosémique a pour domaine
+    {s, ⊥} (§ 4.9.7). Sous K1 prise comme hypothèse citée, il est fixé, mais le certificat cite l'hypothèse. Par T1,
+    C-trad n'exclut rien sans la clôture du partenaire anglais.
+  - **La certification anglaise attend un périmètre**, côté Δ (le point du libellé) comme côté D (le lien R1 du noyau
+    porte `sens_inventorie` sans `exhaustif` certain ; § 4.9.5, point 5). Il en va de même des négations : une négation
+    n'est certaine que si l'inventaire du mot de la description est certainement clos (NOYAU_0_4 § 3.3).
+  - **`mono(W)` ne détermine plus un concept sans périmètre** (`docs/ATTESTATION_ACCORD.md`, § 2.2 (a) et § 2.3). La
+    détermination `mono(W)` suppose l'inventaire de W clos. Hors d'un périmètre justifié, elle dit seulement deux
+    choses : « W peut désigner c » (un fait de WordNet) et « c est le seul sens que WordNet donne à W » (un fait sur la
+    ressource). Elle ne dit pas « le mot français désigne c ». La mesure de la PR #126 (`docs/mesures/
+    MESURE_ACCORD_2512.md`) porte sur le périmètre « noms français à deux témoins indépendants, détermination `mono` »
+    (199 des 200 assertions de la strate A). Elle compte **25 non-équivalences sûres sur 200** : 13 inclusions
+    (4 généralisations, 9 spécialisations), 2 compatibilités et 10 équivalences douteuses, et **0 faux**. Le seuil
+    était de 4. Sur ce périmètre, la clôture de l'inventaire anglais, prise comme ce qui fait d'une traduction une
+    équivalence, est donc réfutée. *Rectification d'un chiffre de la commande :* il y a 25 non-équivalences, dont
+    13 inclusions, non 25 inclusions. La cause « pas du pivot » est une lecture des 25 cas, et non une classification
+    selon le protocole : la PR #126 déclare cet écart elle-même.
+  - **Les assertions `mono(W)` deviennent des liens typés proposés** entre un mot français et un mot anglais, ou entre
+    un mot et un concept : équivalence de traduction, généralisation, spécialisation, compatibilité. Elles ne sont
+    jamais des identités de concept, et n'entrent pas dans la production certifiée (`docs/ARCHITECTURE_MULTILINGUE.md`,
+    § 7).
+- *Caduc.* Les options (B) et (C) pour le français, et la « précision » sur (B) ci-dessus. La proposition K1 de
+  INTERPRETATIONS § 3.2 comme proposition générale : le § 11, point 5, devient une contradiction à corriger. L'attente
+  du § 5.5 « l'étape 3 dira K1 » : l'étape 3 atteste des liens, jamais une absence (§ 4.9.5) ; une clôture se justifie
+  à part, dans son périmètre.
+
+**Q-D. Les classifieurs modifiés.**
+- *Décision.* « Option A, interprétation stricte des classifieurs modifiés. »
+- *Conséquence.* Seuls un classifieur nu ou un groupe nominal lexicalisé dans K donnent une sorte à la clé. Par Q-B,
+  cette sorte n'est plus qu'une préférence. Q-D fixe donc le domaine de la préférence de classement : un classifieur
+  modifié (« fabulous animals », « toy animals ») n'en donne aucune.
+- *Caduc.* L'option (B), avec sa liste déclarée de modificateurs non subsectifs.
+
+**Q-E. Le critère « sens faux ».**
+- *Décision.* « Option A. L'élimination d'un sens admissible constitue une erreur. La mesure indulgente peut être
+  publiée en complément, mais ne doit pas servir de référence principale. »
+- *Conséquence.* Le § 8 et le § 4.9.8 gardent J ⊄ R comme seule référence principale. La lecture indulgente est publiée
+  en complément, sans décider.
+- *Non tranché par la décision.* La sous-question « les transferts de C-trad comptent-ils parmi les atomes neufs ? »
+  reste un choix réversible de l'orchestrateur (oui, dans la strate des ouverts). Sous T2~, il n'y a d'ailleurs plus de
+  transfert : il y a des réductions, qui sont des atomes neufs par D6.
+- *Caduc.* L'option (B) comme référence.
+
+**Q-F. La langue de la requête pour une description française.**
+- *Décision.* « Option B, avec les réserves » de MUL-25 : le moteur raisonne sur des concepts ; une description
+  française peut aussi être confrontée à la formalisation conceptuelle d'un libellé anglais ; l'anglais n'est pas une
+  langue de référence implicitement supérieure ; les versions linguistiques sont des sources complémentaires, avec une
+  provenance explicite ; une divergence entre versions reste représentable ; une traduction ne garantit pas une
+  équivalence exacte.
+- *Lecture retenue, celle de l'orchestrateur, en attente de confirmation par la propriétaire.* La lettre de (B) et
+  les réserves divergent sur un point. (B) disait : « le libellé français ne sert plus qu'au diagnostic ». Les réserves
+  refusent que l'anglais soit la référence. La lecture retenue est donc **(B) sans cette phrase**, remplacée par
+  l'architecture multilingue symétrique de `docs/ARCHITECTURE_MULTILINGUE.md`. Chaque version est une source. Une
+  description de langue L est confrontée à chaque version. Le statut d'un code suit une règle invariante par
+  permutation des langues (théorème T6 de `docs/ARCHITECTURE_MULTILINGUE.md`).
+- *Conséquences.*
+  - **La certification française n'est pas rendue possible en V1.** Le texte de (B) disait qu'elle la « rend
+    possible ». C'est faux sous Q-C : côté D, le noyau exige la clôture de l'inventaire français du mot de la
+    description (T4). La confrontation aux autres versions apporte des cas couverts, des preuves sous hypothèses et des
+    divergences représentées ; elle n'apporte aucun `etabli` français en V1.
+  - La revue du noyau sur la langue de requête est spécifiée au § 8 de l'architecture : le noyau ne change pas.
+  - Une nouvelle question naît : la fidélité de chaque version (Q-H, § 10.2).
+- *Caduc.* L'option (A) ; la phrase « le libellé français ne sert plus qu'au diagnostic » ; le point 4 du § 4.9.5 dans
+  sa forme du 24/12.
+
+**Q-G. La requalification de C-trad.**
+- *Décision.* « Option A. Différer la qualification des contraintes de traduction jusqu'à l'obtention d'une population
+  suffisante. Ne pas abaisser les exigences statistiques en fonction des résultats observés. »
+- *Conséquence.* Les retraits de C-trad restent non admis. Ils ne réduisent aucun domaine dans un calcul de codes tant
+  qu'une population d'au moins 59 classes n'a pas passé le critère du § 8 sans changement (§ 4.9.8). Le recensement
+  reste permis comme mesure de réfutation.
+- *Caduc.* Les options (B) et (C). En particulier, aucun critère propre aux petites populations.
+
+### 10.2 Questions ouvertes après le 25/12
+
+- **Confirmation de Q-F.** La propriétaire confirme-t-elle la lecture « (B) sans la phrase sur le diagnostic,
+  remplacée par l'architecture multilingue symétrique » ? En attendant, cette lecture s'applique, puisqu'elle ne
+  certifie rien de plus que (A) en V1 (T4).
+- **Q-C'. La lettre de Q-C et son commentaire.** L'option (A) disait : « jamais en V1 ». Le commentaire de la décision
+  pose que toute clôture, « y compris anglaise », se justifie dans un périmètre explicite, ce qui suppose qu'une
+  clôture justifiée est recevable. Pour le français, les deux ne disent pas la même chose.
+  - (a) Lecture stricte : aucun inventaire français n'est clos en V1, même justifié. Par T4, aucun code n'est
+    `etabli` pour une description française en V1, et, par T5, aucun code d'une notation qui a un libellé français
+    n'est `etabli` tant qu'aucune version n'est déclarée fidèle (Q-H).
+  - (b) L'option (A) n'exclut que la clôture tirée de l'accord de WOLF et de DBnary. Une clôture française justifiée
+    dans un périmètre explicite (relecture humaine par mot, ou règle de clôture qualifiée) est recevable en V1, côté Δ
+    et côté D.
+  - La lecture (a) s'applique en attendant : c'est la plus prudente. Elle ferme toute certification française en V1.
+- **Q-H. La fidélité des versions d'un libellé.** C'est ce qui décide, quand une notation a plusieurs versions, laquelle
+  peut suffire à établir un code. Les options sont développées dans `docs/ARCHITECTURE_MULTILINGUE.md`, § 9.
+  - (A) Une seule prémisse générale : au moins une version de chaque notation est fidèle. Un code n'est `etabli` que si
+    chaque version l'établit.
+  - (B) Chaque version publiée par Iconclass est fidèle.
+  - (C) La fidélité se déclare par version, d'après une provenance explicite. Par défaut, elle est une hypothèse.
+  - En attendant, l'option (A) s'applique : elle est symétrique, et c'est la plus prudente.
+
 ## 11. Contradictions entre documents, et leur résolution
 
 1. **NOYAU § 2 (D30 : le type d'un mot est l'union de ses sens) et INTERPRETATIONS § 5.3 avec la décision 3 (l'union
@@ -1203,6 +1435,28 @@ paires qui passent INV-S1 et INV-S2. Le choix revient à la propriétaire.
      ressource (§ 9, point 5).
 5. **INTERPRETATIONS § 3.2 (la clôture de WordNet « tenue », comme une partie de (K1)) et K 0.4 (aucune exhaustivité
    attestée).** Ce n'est pas une contradiction : c'est une proposition non réalisée. Elle conditionne l'étape 2 (§ 5.5).
+   *Révisé le 25/12 : c'est désormais une contradiction.* Q-C demande que toute clôture, anglaise comprise, soit
+   justifiée dans un périmètre explicite. La proposition générale d'INTERPRETATIONS § 3.2 ne l'est pas.
+   - Résolution proposée : INTERPRETATIONS § 3.2 dit que la complétude n'est tenue que dans un périmètre où elle est
+     justifiée (`docs/ARCHITECTURE_MULTILINGUE.md`, § 5.1), et que le domaine reçoit ⊥ hors de ce périmètre, dans toute
+     langue.
+   - Le changement d'un document de base revient à l'orchestrateur. Au passage, le nom « K1 » de cette spécification
+     (la clôture des noms anglais) se confond avec la condition (K1) d'INTERPRETATIONS § 2.6 (« K est correct ») : je
+     propose de l'appeler « clôture anglaise » dans les textes à venir.
+6. **Le § 4.2 de cette spécification (« le libellé anglais est la référence ») et MUL-25 (25/12).** La phrase est
+   retirée. Chaque version est une source (`docs/ARCHITECTURE_MULTILINGUE.md`, § 2 et § 3).
+7. **INTERPRETATIONS § 3.3 (la restriction de sélection, contrainte dure quand une incompatibilité est attestée) et Q-B
+   (25/12), avec PRINCIPES 1.2 § 3.2.** Q-B fait des catégories sémantiques et des restrictions de sélection des
+   préférences. PRINCIPES 1.2 est aligné ; INTERPRETATIONS § 3.3 et § 4.5 ne le sont pas.
+   - Résolution proposée : la ligne « restriction de sélection » passe des contraintes dures aux préférences.
+   - Changement d'un document de base, à faire par l'orchestrateur.
+8. **Le § 4.9.5, point 4, du 24/12 et NOYAU_0_4 § 3.2 (R1).** Le point 4 promettait un `etabli` français par une
+   requête à nœuds anglais. Il ignorait l'hypothèse `sens_inventorie` que R1 porte côté description. Le point est
+   corrigé, et le théorème T4 de `docs/ARCHITECTURE_MULTILINGUE.md` en donne la preuve.
+9. **`docs/ATTESTATION_ACCORD.md` § 2.2 (a) (`mono(W)` détermine le concept) et Q-C.** Le § 2.3 de ce document
+   enregistre déjà la conséquence : `mono(W)` suppose la clôture de W, que la mesure de la PR #126 ne justifie pas.
+   - Rien à résoudre ici, sinon la cohérence : un lien `mono(W)` est un lien typé proposé, non une détermination
+     (`docs/ARCHITECTURE_MULTILINGUE.md`, § 7).
 
 ## 12. Risques
 
