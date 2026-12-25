@@ -1,4 +1,4 @@
-# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.1, 25/12)
+# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.2, 25/12)
 
 **Pour qui.** La propriétaire, l'implémenteur et le testeur du lecteur des textes. **Statut.** Spécification d'un
 principe de lecture, rattachée à `docs/PRINCIPES_INTERPRETATION.md` (1.2). Elle ne touche ni le noyau ni le langage
@@ -63,7 +63,7 @@ qu'il représente qui est figurée par ce mot.
 
 ### F2. L'œuvre désignée par un défini sans antécédent
 
-Un groupe nominal défini (déterminant défini, démonstratif, ou possessif de troisième personne non humain : « its », « son », « sa », « ses ») dont la tête a un sens de la classe
+Un groupe nominal défini (déterminant défini, démonstratif, ou possessif de troisième personne qui marque le non-humain, « its » ; les possessifs français « son », « sa », « ses » ne marquent pas l'humain et n'en font pas partie : « sur ses épaules » reste figuré) dont la tête a un sens de la classe
 `support_ou_representation` ou `partie_de_l_oeuvre`, et qui n'a pas d'antécédent figuré dans le texte (aucune mention
 antérieure de même lemme posée comme figurée), renvoie à l'œuvre par pont référentiel (Clark 1975) : « the frame cuts
 off », « outside the picture », « la marge ». Ce n'est pas certain (un tableau peut être figuré dans la scène, puis
@@ -93,9 +93,11 @@ représente. Cette exception ne s'applique pas aux noms de la classe `texte`.
 ### F4. La non-visibilité et la question ouverte
 
 - **Prédicats de non-visibilité.** Le thème d'un prédicat de la classe `non_visible` (caché, effacé, perdu, usé,
-  arraché, coupé par le cadre : « hidden », « worn away », « lost », « illegible », « illisible », « effacé »), qu'il soit
-  sujet d'un attribut, d'un passif ou d'un intransitif (« has disappeared »), objet d'un verbe actif (« she hides a
-  coin »), ou nom modifié par le participe, est `non_affirme`. « Couvert » n'en est pas : « covered with flowers » montre
+  arraché : « hidden », « worn away », « lost », « illegible », « illisible », « effacé »), qu'il soit
+  sujet d'un attribut ou d'un passif, objet d'un verbe actif (« she hides a coin »), ou nom modifié par le participe,
+  est `non_affirme`. Le sujet d'un intransitif fini n'en est pas (« partir », « manquer » ont des sens de disparition
+  dans WOLF et ne disent pas l'invisibilité), et « lose » ne compte que par l'adjectif « lost » (« he loses a battle »
+  montre la bataille). « Couvert » n'en est pas : « covered with flowers » montre
   les fleurs. Un
   objet caché peut être présent dans l'œuvre, mais le texte ne dit pas qu'on le voit.
 - **Question ouverte et relative libre.** Ce qui est dans la portée (entités, événements et relations) d'une interrogative indirecte, d'une relative libre
@@ -140,7 +142,7 @@ passe par les sens WOLF des mots, comme le reste du lexique. Provenance : `[word
 | `texte` | written communication (106349220), written record (106502378), la publication (sens du livre et du manuel), le titre, l'étiquette |
 | `representer` | les sens de « represent », « depict », « portray », « show » qui ont pour objet ce qui est représenté |
 | `communiquer` | les verbes du fichier `verb.communication` |
-| `non_visible` | « hide » et « conceal » (verbes), « disappear », « erase » et « efface », « wear away », « lose » (sens de perdre de vue ; « cut off » n'a pas de synset de ce sens et n'est pas couvert), les adjectifs « invisible », « hidden », « illegible » et leurs satellites (`sim/2`) |
+| `non_visible` | « hide » et « conceal » (verbes), « disappear », « erase » et « efface », « wear away », les adjectifs « invisible », « hidden », « illegible », « lost » (« cut off » n'a pas de synset de ce sens et n'est pas couvert) et leurs satellites (`sim/2`) |
 | `contenant_ou_collection` | container, collection (« group » de membres), quantity et measure, bunch |
 
 Les racines sont une **déclaration** : elles nomment des sens, non des formes, et la liste est courte et motivée. Toute
@@ -210,6 +212,8 @@ l'activer par défaut est une PR distincte, avec la mise à jour des référence
 
 ## Historique
 
+- 1.2 (25/12, avant toute mesure) : possessifs français hors de F2 ; F4 sans l'intransitif fini ni le verbe « lose » ;
+  « coupé par le cadre » retiré des exemples (non couvert).
 - 1.1 (25/12) : ambiguïtés relevées par l'implémenteur et le testeur tranchées avant toute mesure : ordre F1 avant F2 ;
   quantificateurs (§ 2) ; F3 sans effet pour les verbes à sens mêlés et limité aux compléments de contenu ; F4 étendu
   à l'objet actif et à l'intransitif, sans « couvert » ; classes de retrait non fermées par troponymie ; racine graphic
