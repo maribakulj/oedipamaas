@@ -9,6 +9,7 @@
         - les entrées, avec l'attribut `forme_suspecte` quand la forme d'origine contient un caractère de contrôle (INV-N3) ;
         - cle(Ress, Version, IdOrigine, CleRecherche, CleVote), une par entrée (§ 4) ;
         - alignement/10 : par identité du décalage OMW (WOLF) et par pivot de la traduction anglaise (DBnary) ;
+        - rang_relation(IdRelation, 2), une par relation de lexicalisation de rang 2 (option `pivot_rang_2`, visible_marque) ;
         - relation(_, lexicalisation, [e(R,V,Id), Concept], alignement_automatique(Regle), ressource_externe, Prov), une
           par alignement de statut `proposee` (aucune pour un alignement de rang 2, `rang_inferieur`) ; la relation est
           `proposee` tant qu'aucun jugement ne la qualifie ;
@@ -22,9 +23,13 @@
     (entrée, concept) de la règle 0.1 est au rang 1 quand le concept est déterminé sans choix (accord:determination/3) par les
     traductions attachées à un même sens de l'entrée ; les autres sont gardés au rang 2 (`rang_inferieur`), sans relation de
     lexicalisation ni vote. Au rang 1, la liste Via ne garde, des traductions de la règle 0.1, que celles attachées à un sens qui
-    détermine le concept (précision 0.2.1) : le compilateur tient pour couverts les sens des traductions citées.  */
-:- module(transformer, [ transformer/3, regle_pivot_dbnary/1, regle_pivot_config/2, regle_wolf/1, cle_de_l_entree/2,
-                         alignements_dbnary/4, alignements_dbnary/5 ]).
+    détermine le concept (précision 0.2.1) : le compilateur tient pour couverts les sens des traductions citées.
+
+    Rang 2 visible et marqué (précision 0.3, § 3 bis), avec la règle 0.2 seulement : `config(pivot_rang_2, R2)`, R2 = `cache`
+    (défaut : le comportement ci-dessus) ou `visible_marque` : un alignement de rang 2 reçoit le statut `proposee`, donc une
+    relation de lexicalisation et des votes, et sa relation est marquée par rang_relation(IdRelation, 2).  */
+:- module(transformer, [ transformer/3, regle_pivot_dbnary/1, regle_pivot_config/2, pivot_rang_2_config/2, regle_wolf/1,
+                         cle_de_l_entree/2, alignements_dbnary/4, alignements_dbnary/5 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
@@ -57,9 +62,45 @@ regle_pivot_config(Cfg, Regle) :-
     ;   erreur_config(regle_pivot_dbnary, cle_declaree_plusieurs_fois(Vs))
     ).
 
+%!  pivot_rang_2_config(+Cfg, -R2)
+%   Ce que choisit `config(pivot_rang_2, R2)` ; absente : `cache`. Une valeur inconnue, une clé déclarée plusieurs fois, ou
+%   `visible_marque` sans la règle 0.2, est une erreur de configuration (§ 3 bis ; aucun repli).
+pivot_rang_2_config(Cfg, R2) :-
+    regle_pivot_config(Cfg, Regle),
+    findall(V, member(config(pivot_rang_2, V), Cfg), Vs),
+    valeurs_pivot_rang_2(Connues),
+    (   Vs = [] -> R2 = cache
+    ;   Vs = [V0]
+    ->  (   atom(V0), memberchk(V0, Connues) -> R2 = V0
+        ;   erreur_config(pivot_rang_2, valeur_mal_typee(oneof(Connues), V0))
+        )
+    ;   erreur_config(pivot_rang_2, cle_declaree_plusieurs_fois(Vs))
+    ),
+    (   R2 == visible_marque, Regle \== pivot_sens_a_sens_0_2
+    ->  erreur_config(pivot_rang_2, exige_la_regle(pivot_sens_a_sens_0_2, Regle))
+    ;   true
+    ).
+valeurs_pivot_rang_2([cache, visible_marque]).
+
+% les alignements tels que la suite les emploie : avec `visible_marque`, un alignement de rang 2 est proposé comme un autre
+selon_pivot_rang_2(cache, Als, Als).
+selon_pivot_rang_2(visible_marque, Als0, Als) :- maplist(rang_2_propose, Als0, Als).
+
+rang_2_propose(alignement(Id, R, V, E, P, VP, C, M, rang_inferieur, Via),
+               alignement(Id, R, V, E, P, VP, C, M, proposee, Via)) :- !.
+rang_2_propose(A, A).
+
+% les marques : une par relation dont la méthode est celle des alignements de rang 2 (I10)
+marques_de_rang_2(Rels, Marques) :-
+    regle_pivot_rang_2(Regle2),
+    findall(rang_relation(Id, 2),
+            member(relation(Id, lexicalisation, _, alignement_automatique(Regle2), _, _), Rels),
+            Marques).
+
 transformer(Cfg, Termes, Resultat) :-
     cfg_valeur(Cfg, pivot, Pivot),                     % wordnet30
     regle_pivot_config(Cfg, ReglePivot),
+    pivot_rang_2_config(Cfg, Rang2),
     include(est_entree, Termes, Entrees0),
     maplist(marquer_suspecte, Entrees0, Entrees),
     findall(cle(R, V, I, K, K), ( member(E, Entrees), E = entree(R, V, I, _, _, _), cle_de_l_entree(E, K) ), Cles),
@@ -69,20 +110,27 @@ transformer(Cfg, Termes, Resultat) :-
     findall(ressource(Id, V, L, Fam, So, D), member(ressource(Id, V, L, Fam, So, D), Termes), Ress),
     versions_du_pivot(Ress, Termes, Pivot, VPivot),
     alignements_wolf(Entrees, Pivot, VPivot, AlW),
-    alignements_dbnary(ReglePivot, Entrees, Pivot, VPivot, AlD),
+    alignements_dbnary(ReglePivot, Entrees, Pivot, VPivot, AlD0),
+    selon_pivot_rang_2(Rang2, AlD0, AlD),
     append(AlW, AlD, Als),
     length(Als, NA), compter(transformer_alignements, NA),
     exiger_non_vide('INV-E1', 'alignements', NA),
-    % seuls les alignements proposés donnent une relation et des votes (un alignement de rang 2 est gardé, sans effet)
+    % seuls les alignements proposés donnent une relation et des votes (un alignement de rang 2 resté `rang_inferieur` est
+    % gardé, sans effet)
     include(alignement_propose, Als, AlsP),
     identites_alignees(AlsP, Need),
     index_des_entrees(Entrees, Need, IdxE),
     findall(R, ( member(A, AlsP), relation_d_alignement(A, IdxE, R) ), Rels0),
     sort(Rels0, Rels),
+    marques_de_rang_2(Rels, Marques),
+    (   Rang2 == visible_marque
+    ->  length(Marques, NM), compter(transformer_relations_de_rang_2, NM)
+    ;   true
+    ),
     votes(AlsP, Need, Ress, Cles, Votes),
     length(Votes, NV), compter(transformer_votes, NV),
     exiger_non_vide('INV-E1', 'votes', NV),
-    append([Entrees, Cles, Als, Rels, Votes], Resultat).
+    append([Entrees, Cles, Als, Rels, Marques, Votes], Resultat).
 
 % la version du pivot : celle de sa déclaration ; un pivot non déclaré n'est pas une erreur de la transformation (INV-R1, sur la
 % référence au pivot, le dira : le validateur) : l'alignement cite alors la version de ses concepts, ou la chaîne vide
