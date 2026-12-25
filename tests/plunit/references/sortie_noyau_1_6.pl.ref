@@ -1,0 +1,868 @@
+/*  La sortie du noyau 0.4 dans le protocole 1.3 (docs/INTEGRATION_NOYAU.md, § 3 et « Protocole 1.3 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : les codes de
+    codage:coder/5, tels que le noyau les rend, en dicts JSON. Aucune logique de raisonnement : chaque champ est lu dans les structures du noyau (statut,
+    détail, annexe, preuves) ou dans l'index des requêtes compilées (statut de compilation et ses raisons). Ce que le noyau
+    ne fournit pas est dit « disponible: false », jamais reconstruit.
+
+    codes_vers_json(+Langue, +Reglage, +Codes, +KCtx, -Res)
+        KCtx : kctx(Module, Version, Usage) : le module de K, sa version (K:version/1) et son usage ("normal" | "tests" : un K
+               d'essai ne rend aucun code exploitable). Un atome ou une chaîne (la version seule) est admis pour les tests de
+               la traduction : sans module de K, un code qui a des preuves est refusé (domain_error), puisque ses postulats et
+               ses connaissances ne sont pas calculables.
+        Reglage : reglage(Budget, DelaiMs, EnRetard[, Verdicts[, VerdictsMoins]]) : VerdictsMoins, les verdicts du vérificateur par preuve
+                  sous K⁻ (K privé de ses alias réfutés : alias_refutes.pl), [Empreinte-accepte|rejete(Raisons)|non_verifie], notés par la
+                  commande ; [] (formes /3 et /4) : aucun verdict K⁻ ; sans effet si K n'a aucun alias réfuté (garde C_E, docs/USAGES_SORTIE.md).
+                  Verdicts, les verdicts du vérificateur par preuve
+                  (variant_sha1 de la preuve - "accepte" | "rejete"), notés par la commande autour de verificateur:verifier/5 ;
+                  une preuve sans verdict noté est « non_verifie » ; une preuve notée « non_verifie » est une preuve dont la vérification
+                  n'a pas été commencée parce que l'échéance du document était passée (oedipamaas.pl : on ne COMMENCE plus de
+                  vérification passé le délai, on n'interrompt jamais un appel du vérificateur). Un code `rejete_par_le_verificateur`
+                  dont aucune preuve n'est rejetée et dont une preuve est ainsi non vérifiée n'est pas rejeté : il est écrit
+                  `incomplet` (complet: faux), avec ses preuves restituées « non_verifie » (C+ faux : jamais exploitable). EnRetard, les notations dont une requête SUFFISANTE a été interrompue par le délai
+                  du document (resultat(incomplet, [temps_depasse], incomplet) : l'échéance du noyau, relevée par la commande, oedipamaas.pl ;
+                  depuis F-27 les requêtes nécessaires interrompues n'y sont plus : elles ne disent rien de l'établissement)
+        Codes : [code(Notation, Statut, Detail, annexe(Complet, Necessaire))] (codage.pl ; Complet : la complétude DÉCISIONNELLE du code ;
+                Necessaire : un statut du noyau, aucune, mal_formee ou interrompue(S) : F-27)
+        Res   : sortie(Codes, Ecartes, SansSuffisante, Complet)
+                  Codes : les dicts du protocole, sans les codes « sans_suffisante » (E4 : ils ne sont pas des candidats ;
+                  leurs notations vont dans SansSuffisante, que la commande n'écrit qu'avec l'option diagnostic)
+                  Ecartes : les réfutations (E2), une par substitution réfutée
+                  Complet : la complétude DÉCISIONNELLE du document (F-27) : faux si le calcul de la suffisante ou la vérification de l'un
+                            des codes (sans_suffisante compris) s'est arrêté avant la fin ; l'arrêt d'une seule condition nécessaire n'y entre pas
+    diagnostic_des_codes(+Codes, -CompletDiagnostique, -NecessairesInterrompues) : la complétude DIAGNOSTIQUE d'un ensemble de codes du
+        noyau (sans_suffisante compris) : vraie si aucune nécessaire n'est interrompue(_) ; le nombre de codes dont elle l'est
+    Une preuve (preuve/6 du noyau) est une solution certifiable (docs/NOYAU.md, § 4.3 et § 4.4 ; définitions 1 et 2 de
+    docs/INTERPRETATIONS_ADMISSIBLES.md) : de l'existence d'une preuve se déduisent, sans calcul, belnap = "V" (valeur
+    (1,0)), derivation.positive = vrai (arbre positif), derivation.negative = faux (chaque atome sélectionné est vrai, (1,0)),
+    certification.negative = faux (C- demande un arbre négatif, absent). certification.positive vaut « certifié sans
+    hypothèse » : vrai si la liste des hypothèses de la preuve est vide, faux pour une conclusion sous hypothèses (statut
+    conditionnel).
+
+    Arbitrages de la propriétaire du 19/12 (Q-A2, Q-A3, Q-A4) : aucun statut, aucune preuve, aucun terme refutation/3 ne change ; seuls
+    les fondements écrits d'une réfutation et l'exploitabilité sont touchés.
+      - Postulats des réfutations (Q-A3 (a)) : pour un code `suffisante_ecartee`, chaque refutation dont un fondement est documentaire(_)
+        reçoit, après les fondements du noyau, une chaîne « postulat(P) » (P écrit comme ~w ; triées, sans doublon) par postulat des faits dont
+        dépend chacune de ses contraintes `meme` réfutées documentairement : les faits de faits_de_contrainte/4 (B1) appliqué aux justifications
+        que le noyau a relevées (satisfaction:justifications_des_refutations/1, relevées par codage:coder/5 et lues par
+        codage:justifications_des_refutations/2). La même liste sert `ecartes[].fondements` et
+        `raisons_non_etablissement[refutation_locale].detail.refutations[].fondements` (elles restent égales). Une réfutation sans postulat est
+        écrite à l'identique ; les autres fondements (auteur, cite(S), texte, négation d'un atome) n'ont aucun postulat. Limite : seuls les
+        postulats des distinctions documentaires. Avec un module de K, une réfutation à fondement documentaire sans justification relevée est
+        une erreur (domain_error), jamais une liste vide ; avec un contexte de K sans module (version seule : tests de la traduction), rien
+        n'est calculé et le comportement antérieur est gardé.
+      - Raisons d'inexploitabilité nouvelles (Q-A4 (a), Q-A2 (a), R2-3, C_E), dans l'ordre de exploitabilite/12, d'un code `etabli` : « K d'essai
+        (usage tests) », « hypothèse non attestée », puis « alias réfuté » (garde C_E, SPEC_CE, § 3 : docs/USAGES_SORTIE.md), puis
+        « clôture postulée » (une preuve emploie un fait exhaustif(_), de désignation ou
+        lexical, fondé par un postulat ; les postulats d'inclusion, de `distincts` ou d'`alias` n'y comptent pas), puis « K en mode
+        attestees_seules : information incertaine masquée (vérification en mode complet requise) », puis « compilation partielle », « code
+        incomplet », « document incomplet ». Le code reste rendu en entier (statut, preuves, qualification.postulats inchangés) ; il n'est plus
+        `certifie` en usage (`certifie` ⇔ `exploitable`).
+      - Lecture du mode (R2-3) : K:mode/1 si le module de K le définit (K compilés : connaissances_k:mode/1), sinon « mode(attestees_seules) »
+        dans la version de K ; un K qui ne déclare aucun mode (adaptateur historique, format 0.3, dont `--k-convention d30`) ne masque rien de
+        déclaré : pas de restriction par R2-3. Mais l'adaptateur historique déclare ses clôtures par le postulat `convention:d30_inventaire_clos` :
+        ce sont des clôtures postulées, donc aucun code n'est exploitable avec `--k-convention d30`.
+
+    Limites du noyau 0.3, qui ne sont pas celles de la commande (rien n'est reconstruit pour les combler) :
+      - appui_manquant : donnée seulement pour le statut incomplet, dont le détail est partiel(Satisfaits, Manquants) ;
+        codage:statut/9 jette ce détail pour sans_suffisante ; quand il n'est pas rendu, la raison est omise ;
+      - non_certifiable : le détail est la liste des substitutions ; le noyau ne rend pas l'appui négatif connu, ce que
+        dit detail.appui_negatif (disponible: false) ;
+      - ecartes : seulement les réfutations du statut suffisante_ecartee (refutation/3) ; celles d'une condition
+        nécessaire écartée ne sont pas dans le résultat de codage:coder/5 ;
+      - qualification : K 0.3 ne porte aucun statut proposée, attestée ou rejetée : connaissances_non_attestees et
+        connaissances_contestees valent null (indisponible), et non [] (qui dirait « rien de non attesté », alors qu'un
+        sens_suppose peut reposer sur une connaissance non attestée) ;
+      - satisfaction.necessaire (annexe du noyau : la condition nécessaire), trois valeurs : vrai si elle est établie (etablie, ou
+        sous hypothèses, même si son calcul a été interrompu après cette conclusion) ; faux si elle n'est pas établie au terme d'un
+        calcul COMPLET (ecartee, contradictoire, non_certifiee, inconnue : un non-établissement, pas une réfutation) ; null si la
+        requête n'en a pas (aucune : sans objet), si son calcul est interrompu sans conclusion (interrompue(incomplet) : D32, jamais
+        de conclusion négative d'un calcul interrompu) ou si elle est mal formée (mal_formee : non calculée). Depuis la 1.3, le code
+        incomplet dit lui aussi sa nécessaire (elle est un calcul séparé) ; satisfaction.necessaire_etat (« absente », « calculee »,
+        « interrompue », « mal_formee ») distingue une nécessaire absente d'un calcul interrompu ;
+      - verificateur (par preuve) : le verdict de verificateur:verifier/5 noté par la commande : accepte ; rejete ; non_verifie
+        (codage.pl s'arrête à la première preuve rejetée : les suivantes ne sont pas examinées). certification.positive
+        est vrai si la preuve est sans hypothèse ET acceptée ; une preuve rejetée a C+ faux et reste restituée ;
+      - une réfutation (ecartes) n'est jamais dans les preuves d'un code (L6) ; la portée vaut « substitution » ;
+      - rejete_par_le_verificateur : les preuves rejetées sont restituées avec leur certification, comme les autres ;
+        suffisante_mal_formee : les erreurs du compilateur ne sont pas restituées (aucune raison disponible) ;
+      - modalite, alternative, portee, ambigu (T1/T2) : non fournies, disponible: false sur tout code non établi.
+    Les usages (protocole 1.2, docs/USAGES_SORTIE.md) : chaque code porte `usage` {classe, appui_lexical, raison, nature} et chaque
+    preuve `appui_lexical`. C'est un classement de présentation, calculé d'après la forme des preuves et le statut déjà établi ; il
+    ne change aucun champ existant (statut, preuves, hypothèses, exploitabilité, qualification, raisons) et ne rend jamais un code
+    exploitable. classe_d_une_preuve/2, classe_d_un_code/2 et usage_d_un_code/7 en sont le calcul. Étape 0 de la V1 (24/12) : la
+    règle 2 (appui_lexical_direct) exige en plus que la requête soit `compilee` ; une définition partielle ne certifie rien, un code dont la
+    requête est partielle ou non prise en charge est au mieux `exploratoire`.
+    Le protocole 1.3 (F-27 : le découplage de la condition nécessaire et de la complétude décisionnelle) : `complet`, par code et pour le
+    document, est la complétude DÉCISIONNELLE (le calcul de ce qui peut changer un statut ou des preuves : la suffisante et la vérification
+    de ses preuves) ; `complet_diagnostic` (nouveau) est la complétude diagnostique (le calcul de la nécessaire s'est terminé, ou
+    elle est absente ou mal formée) ; l'exploitabilité ne lit que la complétude décisionnelle. Une nécessaire interrompue ne change
+    ni un statut, ni une preuve, ni une exploitabilité (INV-NEC) : elle se lit dans `necessaire_etat`, `complet_diagnostic` et, pour le
+    document, `interruption_diagnostique`. Elle n'ajoute aucune raison de non-établissement.
+    Les statuts que le protocole 1.0 ne sait pas écrire (conditionnel_par_derivation, qui demande l'option derivations(oui),
+    jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
+*/
+:- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, qualification_du_noyau/1, kctx_de/3,
+                          classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6, usage_d_un_code/7,
+                          usage_sans_appui_lexical/1, diagnostic_des_codes/3 ]).
+:- encoding(utf8).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(yall)).
+:- use_module(protocole).
+:- use_module(renforcement, []).
+:- use_module(alias_refutes, []).
+
+% la qualification du document (E9) : dite à chaque sortie, avec le nombre de familles justifiées que lit codage.pl
+qualification_du_noyau(Q) :-
+    (   current_predicate(codage:familles_justifiees/1), codage:familles_justifiees(Fs), is_list(Fs), Fs \== []
+    ->  length(Fs, N), format(string(F), "~d famille(s) justifiée(s)", [N])
+    ;   F = "aucune famille justifiée"
+    ),
+    format(string(Q), "noyau 0.4, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot ; complet est décisionnel (suffisantes et vérification), complet_diagnostic dit la complétude des conditions nécessaires (protocole 1.3)", [F]).
+
+% kctx_de(+Module, +Usage, -KCtx) : le contexte de K de la traduction : le module, sa version (K:version/1), son usage
+kctx_de(K, Usage, kctx(K, Version, Usage)) :-
+    must_be(oneof(["normal", "tests"]), Usage),
+    K:version(V0), format(string(Version), "~w", [V0]).
+
+% le contexte de K de la traduction : (Module, Version, Usage) ; une version seule (atome ou chaîne) : sans module de K
+kctx(kctx(K, V, U), K, V, U) :- !.
+kctx(V, none, S, "normal") :- ( string(V) ; atom(V) ), !, format(string(S), "~w", [V]).
+kctx(KCtx, _, _, _) :- domain_error(contexte_de_k, KCtx).
+
+codes_vers_json(Langue, Reglage, Codes, KCtx0, sortie(Js, Ecartes, SansSuff, Complet)) :-
+    reglage_complet(Reglage, Reg),
+    kctx(KCtx0, K, Version, Usage),
+    must_be(list, Codes),
+    ( forall(member(C, Codes), C = code(_, _, _, annexe(_, _))) -> true ; domain_error(codes_du_noyau, Codes) ),
+    Reg = r(_, _, _, Verdicts, _),
+    % un code dont la vérification n'a pas été commencée (échéance passée) est un code incomplet, non un code rejeté
+    maplist(reclasser(Verdicts), Codes, Codes1),
+    findall(N, member(code(N, sans_suffisante, _, _), Codes1), SansSuff0), sort(SansSuff0, SansSuffN),
+    maplist([N, S]>>format(string(S), "~w", [N]), SansSuffN, SansSuff),
+    % la complétude du document est DÉCISIONNELLE (F-27) : l'annexe Complet de chaque code ne dit que sa suffisante et sa vérification
+    (   forall(member(code(_, _, _, annexe(Co, _)), Codes1), Co == complet) -> Complet = true ; Complet = false ),
+    include(garder, Codes1, Gardes),
+    maplist(un_code(Langue, Reg, Complet, K, Version, Usage), Gardes, Js),
+    findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes1), fondements_des_refutations(K, N, suffisante_ecartee, Det, Det1),
+                 member(R, Det1), un_ecarte(N, R, E) ), Ecartes).
+
+garder(code(_, St, _, _)) :- St \== sans_suffisante.
+
+% diagnostic_des_codes(+Codes, -CompletDiagnostique, -NecessairesInterrompues) : la complétude diagnostique d'un ensemble de codes du
+% noyau, sans_suffisante compris : le calcul de la nécessaire de chaque code est terminé (ou absent, ou mal formé : non calculé n'est pas
+% interrompu) ; le nombre de codes dont la nécessaire est interrompue(_). Une annexe hors de la forme du noyau est un domain_error.
+diagnostic_des_codes(Codes, CompletDiag, N) :-
+    must_be(list, Codes),
+    findall(x, ( member(C, Codes), ( C = code(_, _, _, annexe(_, Ne)) -> true ; domain_error(codes_du_noyau, C) ), Ne = interrompue(_) ), Xs),
+    length(Xs, N),
+    ( N =:= 0 -> CompletDiag = true ; CompletDiag = false ).
+
+% reglage(Budget, DelaiMs, EnRetard) ou reglage(Budget, DelaiMs, EnRetard, Verdicts) : Verdicts, les verdicts du vérificateur
+% par preuve, [Empreinte-accepte|rejete|non_verifie] (l'empreinte est variant_sha1 de la preuve) ; sans eux, aucune preuve n'est vérifiée
+% reglage(B, D, E, Vs, VsMoins) : VsMoins, les verdicts sous K⁻ (garde C_E) ; les formes /3 et /4 valent VsMoins = []
+reglage_complet(reglage(B, D, E), r(B, D, E, [], [])) :- !.
+reglage_complet(reglage(B, D, E, Vs), r(B, D, E, Vs, [])) :- !.
+reglage_complet(reglage(B, D, E, Vs, VsM), r(B, D, E, Vs, VsM)) :- !.
+reglage_complet(R, _) :- domain_error(reglage, R).
+
+% --- La vérification non commencée -----------------------------------------------------------------------------------------
+% codage.pl rend `rejete_par_le_verificateur` dès qu'une preuve n'est pas acceptée : la commande ne commence plus de vérification
+% passé le délai du document, et note alors « non_verifie » pour chaque preuve non examinée. Un code dont aucune preuve n'est
+% rejetée, et dont une preuve au moins est ainsi non vérifiée, n'est pas rejeté par le vérificateur : son calcul s'est arrêté
+% avant la fin de la vérification. Il devient `incomplet` (complet: faux) ; ses preuves restent restituées, non vérifiées. Sa condition
+% nécessaire reste celle que le calcul a donnée (F-27 : elle est un calcul séparé, qui ne dépend pas de la vérification ; avant la 1.3
+% elle était dite null).
+
+reclasser(Verdicts, code(N, rejete_par_le_verificateur, Det, annexe(_, Ne)), code(N, incomplet, Det, annexe(incomplet, Ne))) :-
+    is_list(Det), Det \== [], forall(member(P, Det), P = preuve(_, _, _, _, _, _)),
+    findall(V, ( member(P, Det), verdict_de(Verdicts, P, V) ), Vs),
+    \+ memberchk("rejete", Vs), memberchk("non_verifie", Vs), !.
+reclasser(_, C, C).
+
+% le verdict noté d'une preuve : échoue si aucun n'a été noté (la preuve n'a pas été examinée par la suite d'un rejet)
+verdict_de(Verdicts, P, V) :- variant_sha1(P, H), memberchk(H-V, Verdicts).
+
+% --- Un code -----------------------------------------------------------------------------------------------------------
+
+% un_code/8 : le code du protocole 1.2 : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code) et appui_lexical (chaque
+% preuve) : rien d'autre ne change (USAGES_SORTIE § 1)
+un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
+    un_code_1_1(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J0),
+    Code = code(_, St, Det, _),
+    preuves_du_detail(St, Det, Ps),
+    get_dict(satisfaction, J0, Sat0), get_dict(preuves, Sat0, PJs0),
+    maplist(avec_appui_lexical, Ps, PJs0, PJs),
+    classe_du_code_json(PJs, ClasseCode),
+    sans_appui_lexical_accepte(Ps, PJs, SansAppui),
+    get_dict(exploitabilite, J0, Expl), get_dict(exploitable, Expl, Exploitable), get_dict(complet, J0, CodeComplet),
+    get_dict(compilation, J0, Compilation), get_dict(statut, Compilation, CompStS), atom_string(CompSt, CompStS),
+    usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, CompSt, UsageDuCode),
+    J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageDuCode).
+
+% avec_appui_lexical(+PreuveDuNoyau, +PreuveJson, -PreuveJson) : la classe de la preuve (USAGES_SORTIE § 2)
+avec_appui_lexical(P, PJ0, PJ) :-
+    classe_d_une_preuve(P, Classe), atom_string(Classe, Lex), PJ = PJ0.put(appui_lexical, Lex).
+
+un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
+    ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_1, St) ),
+    format(string(Notation), "~w", [N]),
+    compilation(N, Langue, CompSt, CompRs, Famille, CompRaw),
+    famille_justifiee(Famille, FJ),
+    preuves_du_detail(St, Det, Ps),
+    maplist(preuve_json(Verdicts), Ps, PJs),
+    hypotheses_des_preuves(Ps, Hs),
+    maplist(hypothese_json, Hs, HJs),
+    ( Co == complet -> CodeComplet = true ; Co == incomplet -> CodeComplet = false ; domain_error(complet_du_code, Co) ),
+    necessaire(Ne, Nec, NecEtat),                         % la nécessaire, d'après son propre calcul
+    ( Ne = interrompue(_) -> CodeCompletDiag = false ; CodeCompletDiag = true ),
+    cloture_postulee_du_code(K, Ps, Cloture),                                      % Q-A4 (a)
+    k_masque_l_incertain(K, Kversion, Masque),                                       % Q-A2 (a), R2-3
+    qualification_alias_refutes_du_code(K, St, Hs, Ps, VerdictsMoins, QCE),             % C_E (SPEC_CE, § 3) : lot 1, établi sans hypothèse
+    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Cloture, Masque, QCE, Expl),
+    % l'interruption du code : le délai du document (le noyau l'a relevée, ou la vérification n'a pas été commencée) ou le budget
+    (   ( memberchk(N, EnRetard) ; St == incomplet, Ps \== [] )
+    ->  ( Ps \== [] -> Interrompu = _{delai_ms: Delai, phase: "verification"} ; Interrompu = _{delai_ms: Delai} )
+    ;   Interrompu = _{budget: Budget}
+    ),
+    fondements_des_refutations(K, N, St, Det, Det1),                                 % Q-A3 (a) : les postulats des réfutations documentaires
+    raisons(St, Det1, Co, CompSt, CompRs, Interrompu, HJs, Raisons),
+    atom_string(St, StS), atom_string(CompSt, CompStS),
+    qualification_du_code(K, Ps, Hs, Kversion, FJ, Q),
+    J = _{notation: Notation,
+          satisfaction: _{statut: StS, necessaire: Nec, necessaire_etat: NecEtat, preuves: PJs},
+          compilation: _{statut: CompStS, raisons: CompRs},
+          qualification: Q,
+          exploitabilite: Expl,
+          hypotheses: HJs,
+          complet: CodeComplet,
+          complet_diagnostic: CodeCompletDiag,
+          raisons_non_etablissement: Raisons}.
+
+% qualification_alias_refutes_du_code(+K, +St, +Hs, +Ps, +VerdictsMoins, -Q) : la garde C_E ne vaut que pour un code `etabli` sans hypothèse (lot 1) ;
+% sans module de K (version seule), aucun alias réfuté. Sur un K sans alias réfuté : aucun, sans coût.
+qualification_alias_refutes_du_code(K, St, Hs, Ps, VerdictsMoins, Q) :-
+    (   St == etabli, Hs == [], K \== none
+    ->  alias_refutes:qualification_alias_refutes(K, Ps, VerdictsMoins, Q)
+    ;   Q = aucun
+    ).
+
+% --- La qualification d'un code (NOYAU 0.4, § 7) -------------------------------------------------------------------------------
+% connaissances_non_attestees, connaissances_contestees : les faits que les hypothèses de ses preuves emploient (une hypothèse
+% connaissance(Fait, …) nomme son fait ; une négation non établie, ses faits non certains, chacun classé d'après K:fondement/2), et
+% ceux dont dépend chacune de leurs contraintes (B1, tranche 2 : voir faits_de_contrainte/4) ;
+% postulats : les postulats que ses preuves emploient (les faits de leurs chemins cités, de leur exhaustivité, et ceux dont dépend chacune
+% de leurs contraintes), d'après K:fondement/2 ; une liste vide dit « aucun », non « indisponible » (null est réservé à noyau-0.3).
+
+qualification_du_code(K, Ps, Hs, Kversion, FJ, _{k: Kversion, famille_justifiee: FJ, connaissances_non_attestees: Na,
+                                               connaissances_contestees: Co, postulats: Po}) :-
+    findall(N-F, ( member(hyp(Nat, Ct), Hs), fait_non_certain(K, Nat, Ct, N, F) ), NFs0),
+    findall(N-F, ( member(P, Ps), fait_de_contrainte_de_preuve(K, P, F), K:fondement(F, hypothese(N, _, _)) ), NFs1),
+    append(NFs0, NFs1, NFs),
+    findall(S, ( member(connaissance_non_attestee-F, NFs), format(string(S), "~q", [F]) ), Na0), sort(Na0, Na),
+    findall(S, ( member(connaissance_contestee-F, NFs), format(string(S), "~q", [F]) ), Co0), sort(Co0, Co),
+    findall(Id, ( member(P, Ps), postulats_de_preuve(K, P, Id) ), Po0), sort(Po0, Po).
+
+% le fait d'une hypothèse connaissance(Fait, …) est de la nature de l'hypothèse ; les faits d'une négation non établie sont classés
+% un par un, d'après K:fondement/2 (la nature de l'hypothèse est celle du plus fort : contestée si l'un l'est)
+fait_non_certain(_, Nat, connaissance(F, _, _), Nat, F).
+fait_non_certain(K, _, negation_non_etablie(_, _, Fs), N, F) :-
+    member(F, Fs),
+    (   K == none -> domain_error(k_pour_classer_un_fait, F) ; true ),
+    findall(Nat, K:fondement(F, hypothese(Nat, _, _)), [N]).
+
+% les postulats d'une preuve : le fondement postulat(Id, _) d'un fait de ses chemins cités (sens du mot et du type, pas, exhaustivité
+% d'une couverture) ; la liste des faits est celle du vérificateur (§ 5 : V4), relue ici pour dire ce que la preuve emploie
+postulats_de_preuve(K, P, Id) :- postulat_de_preuve(K, P, _, Id).
+
+% postulat_de_preuve(+K, +Preuve, -Fait, -Id) : le fait F de la preuve (ceux de postulats_de_preuve/3) dont le fondement est postulat(Id, _)
+postulat_de_preuve(K, preuve(_, Vs, _, _, Js, _), F, Id) :-
+    (   K == none -> domain_error(k_pour_les_postulats, preuve)
+    ;   Vs = [_, _, _, langues(LT, LQ)] -> true
+    ;   domain_error(versions_de_la_preuve, Vs)
+    ),
+    (   member(j(_, A, appui(_, _, _, Lien)), Js), atome_cat_type(A, Cat, T),
+        fait_du_lien(K, LT, LQ, Cat, T, Lien, F)
+    ;   fait_de_contrainte_de_preuve(K, preuve(_, Vs, _, _, Js, _), F)                    % B1 : ceux dont dépendent les contraintes
+    ),
+    findall(F0, K:fondement(F, F0), [postulat(Id, _)]).
+
+% Q-A4 (a), 19/12 : la preuve emploie-t-elle une clôture postulée ? un fait exhaustif(_) (clôture de désignation exhaustif(designe(L, C)) ou
+% clôture lexicale exhaustif(sens(L, Cat, W))) dont le fondement est un postulat, parmi les faits que postulats_de_preuve/3 parcourt
+% (chemins cités, exhaustivités, faits des contraintes : B1). Les postulats d'une autre forme (inclusion, distincts, alias) n'y comptent pas.
+preuve_a_cloture_postulee(K, P) :-
+    postulat_de_preuve(K, P, F, _), nonvar(F), F = exhaustif(_), !.
+
+% B1 (NOYAU 0.4, « Tranche 2 après la revue sémantique » ; § 7) : les faits de K dont dépend chaque contrainte d'une preuve. La justification
+% documentaire(I1, I2, Src, Cles1, Cles2) porte les clés des noms admissibles de chaque classe (la preuve ne porte pas le graphe : un nom de classe qui ne
+% désigne ni I1 ni I2 conditionne pourtant la distinction, car chaque nom admissible doit avoir une désignation certainement close). Seuls des faits
+% certains fondent une distinction documentaire (§ 6) : ils peuvent grossir `postulats`, jamais `connaissances_*` ; ils sont pourtant classés par le
+% même code, d'après K:fondement/2, sans exception.
+fait_de_contrainte_de_preuve(K, preuve(_, Vs, _, _, Js, _), F) :-
+    (   K == none -> domain_error(k_pour_les_postulats, preuve)
+    ;   Vs = [_, _, _, langues(LT, _)] -> true
+    ;   domain_error(versions_de_la_preuve, Vs)
+    ),
+    member(j(_, _, contrainte(J)), Js),
+    faits_de_contrainte(K, LT, J, Fs), member(F, Fs).
+
+% faits_de_contrainte(+K, +LT, +Justification, -Faits) : les faits dont dépend la justification d'une contrainte, triés. Une justification
+% qui ne s'appuie sur aucun fait de K (etablie(…), nombre(…), egalite, hypothese) n'en a aucun. Pour documentaire(I1, I2, Src, Cles1, Cles2) :
+%   - les désignations closes de chaque classe : pour chaque clé citée, exhaustif(designe(LT, C)) et tous les designe(LT, C, J) de Dom(LT, C) ;
+%     les candidats de la classe sont les individus de ces désignations ;
+%   - pour chaque couple de candidats, un témoin canonique : un fait distincts certain entre leurs classes d'alias certains, et les pas
+%     d'alias certains qui y mènent (le moins de faits postulés, puis le moins de faits, puis l'ordre standard) ; pour le couple cité, la source
+%     du témoin est Src. Un couple cité sans témoin est une erreur : la justification ne vient pas de ce K.
+faits_de_contrainte(K, LT, documentaire(I1, I2, Src, Ns1, Ns2), Fs) :- !,
+    must_be(list(atomic), Ns1), must_be(list(atomic), Ns2),
+    ( Ns1 \== [], Ns2 \== [] -> true ; domain_error(cles_de_documentaire, documentaire(I1, I2, Src, Ns1, Ns2)) ),
+    cloture_des(K, LT, Ns1, FA, CA), cloture_des(K, LT, Ns2, FB, CB),
+    (   temoin_distincts(K, I1, I2, Src, W0) -> true
+    ;   domain_error(documentaire_sans_temoin_dans_k, documentaire(I1, I2, Src))
+    ),
+    findall(W, ( member(J1, CA), member(J2, CB), \+ ( J1 == I1, J2 == I2 ), temoin_distincts(K, J1, J2, _, W) ), Ws),
+    append([FA, FB, W0|Ws], Fs0), sort(Fs0, Fs).
+faits_de_contrainte(_, _, J, []) :-
+    (   J = etablie(_) ; J = nombre(_) ; J == egalite ; J == hypothese ), !.
+faits_de_contrainte(_, _, J, _) :- domain_error(justification_de_contrainte, J).
+
+% la clôture de clés de noms : leurs exhaustivités, leurs designe, et les candidats qu'elles désignent ; une clé sans exhaustif(designe) est une erreur
+cloture_des(K, LT, Cs, Fs, Cands) :-
+    findall(F, ( member(C, Cs),
+                 (   F = exhaustif(designe(LT, C))
+                 ;   satisfaction:dom_designe(K, LT, C, Dom), member(J, Dom), F = designe(LT, C, J) ) ),
+            Fs0),
+    sort(Fs0, Fs),
+    forall(member(C, Cs), ( K:exhaustif(designe(LT, C)) -> true ; domain_error(cle_de_documentaire_sans_cloture, designe(LT, C)) )),
+    findall(J, ( member(C, Cs), satisfaction:dom_designe(K, LT, C, Dom), member(J, Dom) ), Js0), sort(Js0, Cands).
+
+% le témoin canonique de la distinction de J1 et J2 : les faits (triés) du moins coûteux des triplets (chemin d'alias certains de J1 à X,
+% fait distincts certain entre X et Y, chemin d'alias certains de J2 à Y) ; Src, si elle est donnée, est la source du fait distincts
+temoin_distincts(K, J1, J2, Src, Fs) :-
+    chemins_certains(K, J1, As), chemins_certains(K, J2, Bs),
+    findall(c(NP, Len, Fs1)-Fs1,
+            ( member(X-c(NPa, La, Fa), As), member(Y-c(NPb, Lb, Fb), Bs),
+              (   satisfaction:distincts_k(K, X, Y, S), F = distincts(X, Y, S)
+              ;   satisfaction:distincts_k(K, Y, X, S), F = distincts(Y, X, S) ),
+              ( var(Src) -> true ; S == Src ),
+              satisfaction:fait_certain(K, [], F),
+              ( postulat_de(K, F) -> NPf = 1 ; NPf = 0 ),
+              NP is NPa + NPb + NPf, Len is La + Lb + 1,
+              append([[F], Fa, Fb], Fs0), sort(Fs0, Fs1) ),
+            Cs),
+    msort(Cs, [_-Fs|_]).
+postulat_de(K, F) :- findall(F0, K:fondement(F, F0), [postulat(_, _)]).
+
+% les chemins d'alias certains depuis I : [J-c(NbPostules, Longueur, Faits)], le meilleur par individu J atteint (I compris, chemin vide),
+% par une relaxation jusqu'au point fixe ; l'ordre est le coût (postulés, longueur), puis l'ordre standard de la liste de faits
+chemins_certains(K, I, Best) :- relaxer_chemins(K, [I-c(0, 0, [])], [I-c(0, 0, [])], Best0), msort(Best0, Best).
+relaxer_chemins(_, Best, [], Best) :- !.
+relaxer_chemins(K, Best0, Front, Best) :-
+    findall(B-c(NP1, L1, [F|Fs0]),
+            ( member(A-c(NP0, L0, Fs0), Front),
+              satisfaction:alias_pas(K, A, Pas), member(p(B, F, c), Pas),
+              ( postulat_de(K, F) -> NP1 is NP0 + 1 ; NP1 = NP0 ), L1 is L0 + 1 ),
+            Cand0),
+    msort(Cand0, Cand),
+    foldl(ameliorer_chemin, Cand, Best0-[], Best1-Neufs),
+    relaxer_chemins(K, Best1, Neufs, Best).
+ameliorer_chemin(B-C, Best0-N0, Best-N) :-
+    (   memberchk(B-C0, Best0)
+    ->  (   C @< C0 -> selectchk(B-C0, Best0, Best1), Best = [B-C|Best1], N = [B-C|N0] ; Best = Best0, N = N0 )
+    ;   Best = [B-C|Best0], N = [B-C|N0]
+    ).
+
+atome_cat_type(nom(_, Ks), nom, Ks).
+atome_cat_type(type(_, T), n, T).
+atome_cat_type(genre(T), n, T).
+atome_cat_type(propriete(_, T), a, T).
+atome_cat_type(evenement(_, T), v, T).
+atome_cat_type(relation(_, T, _), r, T).
+
+fait_du_lien(K, LT, LQ, Cat, T, couverture(W, _, Chs), F) :-
+    (   member(Ch, Chs), fait_du_chemin(K, LT, LQ, Cat, W, T, Ch, F)
+    ;   atom(W), K:exhaustif(sens(LT, Cat, W)), F = exhaustif(sens(LT, Cat, W))
+    ).
+fait_du_lien(K, LT, LQ, Cat, T, chemin(W, Ch), F) :- fait_du_chemin(K, LT, LQ, Cat, W, T, Ch, F).
+% les liens d'un nom (NOYAU 0.4, § 6) : les faits designe et alias de ses chaînes, et exhaustif(designe(LT, C)) quand le lien est une désignation
+% (R1) ; une désignation par la clé n'emploie aucun fait de K. Cat vaut `nom` et T la liste Ks de l'atome.
+fait_du_lien(K, LT, LQ, nom, Ks, designation(C, _, Chs), F) :-
+    (   member(Ch, Chs), satisfaction:faits_chaine_nom(K, LT, C, LQ, Ks, Ch, Fs), member(F, Fs)
+    ;   F = exhaustif(designe(LT, C)), K:exhaustif(designe(LT, C))
+    ).
+fait_du_lien(K, LT, LQ, nom, Ks, designation_chaine(C, Ch), F) :-
+    satisfaction:faits_chaine_nom(K, LT, C, LQ, Ks, Ch, Fs), member(F, Fs).
+
+fait_du_chemin(K, LT, LQ, Cat, W, T, [S0|Ch], F) :-
+    last([S0|Ch], Sn),
+    (   atom(W), K:sens(LT, Cat, W, S0), F = sens(LT, Cat, W, S0)
+    ;   atom(T), K:sens(LQ, Cat, T, Sn), F = sens(LQ, Cat, T, Sn)
+    ;   append(_, [A, B|_], [S0|Ch]), ( K:inclus(A, B) -> F = inclus(A, B) ; F = sous(A, B) )
+    ).
+
+% satisfaction.necessaire et satisfaction.necessaire_etat (5e précision ; D32 : un calcul interrompu ne donne jamais de conclusion négative ;
+% F-27 : la nécessaire est un calcul séparé, dont la valeur se dit d'après son propre calcul). necessaire(+Annexe, -Valeur, -Etat) :
+%   Valeur true   la condition nécessaire est établie (etablie, ou sous hypothèses), même si son calcul a été interrompu ensuite
+%          false  elle n'est pas établie au terme d'un calcul COMPLET (ecartee, contradictoire, non_certifiee, inconnue) : un
+%                 non-établissement, pas une réfutation
+%          null   la requête n'a pas de condition nécessaire (aucune), ou son calcul est interrompu sans conclusion
+%                 (interrompue(incomplet)), ou elle est mal formée (mal_formee : elle n'a pas été calculée)
+%   Etat   "absente" (aucune), "calculee" (calcul complet), "interrompue" (calcul arrêté avant la fin, quelle que soit la valeur),
+%          "mal_formee" : la distinction d'une nécessaire absente et d'un calcul interrompu. Jamais false avec « interrompue ».
+% Toute autre annexe (dont l'ancien `incomplet`, que codage.pl n'écrit plus) est un domain_error : pas de repli.
+necessaire(Ne, Nec, Etat) :-
+    (   Ne == aucune -> Nec = null, Etat = "absente"
+    ;   Ne == mal_formee -> Nec = null, Etat = "mal_formee"
+    ;   Ne = interrompue(S)
+    ->  Etat = "interrompue",
+        (   S == incomplet -> Nec = null
+        ;   memberchk(S, [etablie, etablie_sous_hypotheses]) -> Nec = true
+        ;   domain_error(statut_de_la_condition_necessaire_interrompue, S)
+        )
+    ;   memberchk(Ne, [etablie, etablie_sous_hypotheses]) -> Nec = true, Etat = "calculee"
+    ;   memberchk(Ne, [ecartee, contradictoire, non_certifiee, inconnue]) -> Nec = false, Etat = "calculee"
+    ;   domain_error(statut_de_la_condition_necessaire, Ne)
+    ).
+
+% le statut de compilation de la requête, et ses raisons : lus dans l'index compilé (jamais recalculés)
+% Rs : les raisons en texte (« ~q », ce que la sortie publie) ; Raw : les raisons de l'index telles quelles (termes, ou chaînes si l'index en porte : une
+% note bien formée en chaîne « renforcee(r) » équivaut partout au terme, § 5 ter), que lit la raison d'exploitabilité (renforcement:part_compilee/2)
+compilation(N, L, St, Rs, Famille, Raw) :-
+    (   requetes_index:requete_compilee(N, L, _, _, _, St, Raw, Famille) -> true
+    ;   existence_error(requete_compilee, N-L)
+    ),
+    maplist(terme_texte, Raw, Rs).
+
+% I3 : la famille de constructions de la requête est-elle justifiée ? codage.pl l'affirme (familles_justifiees/1), ou non
+famille_justifiee(Famille, Bool) :-
+    (   codage:famille_justifiee(Famille) -> Bool = true ; Bool = false ).
+
+terme_texte(T, S) :- format(string(S), "~q", [T]).
+
+% les preuves : pour les statuts qui en portent, Detail est la liste des preuves du noyau
+% un code `incomplet` n'a pas de preuve, sauf celui dont la vérification n'a pas été commencée (reclasser/3) : son détail est alors la
+% liste des preuves trouvées, non vérifiées
+preuves_du_detail(St, Det, Ps) :-
+    (   memberchk(St, [etabli, etablissable, candidat, conditionnel, rejete_par_le_verificateur])
+    ->  must_be(list, Det), ( forall(member(P, Det), P = preuve(_, _, _, _, _, _)) -> Ps = Det ; domain_error(preuves, Det) )
+    ;   St == incomplet, is_list(Det), Det = [_|_], forall(member(P, Det), P = preuve(_, _, _, _, _, _))
+    ->  Ps = Det
+    ;   Ps = []
+    ).
+
+preuve_json(Verdicts, P, _{referents: Rf, belnap: "V",
+                           derivation: _{positive: true, negative: false},
+                           certification: _{positive: Pos, negative: false},
+                           verificateur: Verif,
+                           hypotheses: HJs,
+                           terme: T}) :-
+    P = preuve(_, _, _, Sigma, _, Hs),
+    referents_json(Sigma, Rf),
+    maplist(hypothese_json, Hs, HJs),
+    % le verdict du vérificateur de cette preuve : accepte, rejete, ou non_verifie (le vérificateur ne l'a pas examinée :
+    % codage.pl s'arrête à la première preuve rejetée, ou l'échéance du document était passée) ; il vient des appels de
+    % verificateur:verifier/6, jamais d'une déduction
+    variant_sha1(P, H),
+    (   memberchk(H-Vd, Verdicts) -> Verif = Vd ; Verif = "non_verifie" ),
+    % une preuve est une solution certifiable : valeur (1,0) ; C+ : certifiée sans hypothèse et acceptée par le
+    % vérificateur (une preuve rejetée a C+ faux)
+    ( Hs == [], Verif == "accepte" -> Pos = true ; Pos = false ),
+    format(string(T), "~q", [P]).
+
+referents_json(Sigma, Dict) :-
+    findall(K-V, ( member(X-Val, Sigma), cle_variable(X, K), format(string(V), "~w", [Val]) ), Ps),
+    dict_pairs(Dict, referents, Ps).
+cle_variable(v(Nom), K) :- !, ( atom(Nom) -> K = Nom ; term_to_atom(Nom, K) ).
+cle_variable(X, K) :- term_to_atom(X, K).
+
+hypotheses_des_preuves(Ps, Hs) :-
+    findall(H, ( member(preuve(_, _, _, _, _, L), Ps), member(H, L) ), Hs0), sort(Hs0, Hs).
+
+% une hypothèse du noyau 0.4 : hyp(Nature, Contenu), de nature de la liste fermée (NOYAU 0.4, § 2) : {nature, contenu} ; une
+% hypothèse de connaissance connaissance(Fait, Provenance, Conditions) dit aussi fait, provenance et conditions
+hypothese_json(hyp(N, Ct), J) :- !,
+    natures_hypotheses_1_1(Ns),
+    ( atom(N), memberchk(N, Ns) -> true ; domain_error(nature_d_hypothese, N) ),
+    must_be(callable, Ct),
+    atom_string(N, Nature), format(string(C), "~q", [Ct]),
+    (   Ct = connaissance(F, Pv, Cd)
+    ->  format(string(Fs), "~q", [F]), format(string(Ps), "~q", [Pv]), format(string(Cs), "~q", [Cd]),
+        J = _{nature: Nature, contenu: C, fait: Fs, provenance: Ps, conditions: Cs}
+    ;   J = _{nature: Nature, contenu: C}
+    ).
+hypothese_json(H, _) :- domain_error(hypothese_du_noyau_0_4, H).
+
+% --- Les usages (protocole 1.2 ; docs/USAGES_SORTIE.md) --------------------------------------------------------------------------
+% Un classement de présentation, jamais un statut de vérité : il se lit dans les champs du code et ne les modifie pas.
+%
+% Le lien lexical d'un appui (§ 2) : un jugement j(C, A, appui(_, _, _, Lien)) d'une preuve dont le lien est chemin(W, Ch) (R2, la
+% lecture supposée), ou couverture(W, S0, Chs) (R1) ; la chaîne de la couverture est l'unique élément de Chs dont la tête est S0 (s'il
+% n'y en a pas exactement un : domain_error, jamais un repli). Les autres liens (cle/1, alias/2, egal, negation/6, contrainte/1) ne sont
+% pas lexicaux. La classe d'un appui lexical : mot_egal_type (un seul nœud, mêmes langues, W == T), direct (un seul nœud), inclusion
+% (deux nœuds ou plus). La classe d'une preuve est la pire de ses appuis, mot_egal_type > direct > inclusion ; sans appui lexical,
+% mot_egal_type (comme dans l'étude, règle b2 sur une liste vide). La classe d'un code est la meilleure de ses preuves acceptées ; null
+% sans preuve acceptée.
+
+% classe_d_une_preuve(+Preuve, -Classe) : Classe : mot_egal_type | direct | inclusion
+classe_d_une_preuve(P, Classe) :-
+    classes_des_appuis_lexicaux(P, Cs),
+    pire_classe(Cs, Classe).
+
+% classes_des_appuis_lexicaux(+Preuve, -Classes) : la classe de chacun de ses appuis lexicaux ([] : aucun appui lexical)
+classes_des_appuis_lexicaux(preuve(_, Vs, _, _, Js, _), Cs) :-
+    must_be(list, Js),
+    (   Vs = [_, _, _, langues(LT, LQ)] -> true ; domain_error(versions_de_la_preuve, Vs) ),
+    findall(C, ( member(J, Js), J = j(_, A, appui(_, _, _, Lien)), lien_lexical(Lien, W, Ch),
+                 type_de_l_atome(A, T), classe_d_un_appui(Ch, LT, LQ, W, T, C) ),
+            Cs).
+
+% sans_appui_lexical_accepte(+PreuvesDuNoyau, +PreuvesJson, -Booleen) : true si le code a au moins une preuve acceptée par le
+% vérificateur et qu'aucune de ses preuves acceptées n'a d'appui lexical (la classe mot_egal_type y vaut par défaut)
+sans_appui_lexical_accepte(Ps, PJs, Sans) :-
+    findall(Cs, ( nth1(I, PJs, PJ), get_dict(verificateur, PJ, "accepte"), nth1(I, Ps, P), classes_des_appuis_lexicaux(P, Cs) ), Acceptees),
+    (   Acceptees \== [], forall(member(Cs, Acceptees), Cs == []) -> Sans = true ; Sans = false ).
+
+% lien_lexical(+Lien, -Mot, -Chaine) : réussit seulement pour un lien lexical
+lien_lexical(chemin(W, Ch), W, Ch).
+lien_lexical(couverture(W, S0, Chs), W, Ch) :-
+    must_be(list, Chs),
+    findall(C, ( member(C, Chs), C = [S0|_] ), Cs),
+    (   Cs = [Ch] -> true ; domain_error(couverture_sans_chaine_unique, couverture(W, S0, Chs)) ).
+
+type_de_l_atome(type(_, T), T) :- !.
+type_de_l_atome(genre(T), T) :- !.
+type_de_l_atome(propriete(_, T), T) :- !.
+type_de_l_atome(evenement(_, T), T) :- !.
+type_de_l_atome(relation(_, T, _), T) :- !.
+type_de_l_atome(A, _) :- domain_error(atome_d_un_appui_lexical, A).
+
+classe_d_un_appui([_], LT, LQ, W, T, Classe) :- !,
+    (   LT == LQ, W == T -> Classe = mot_egal_type ; Classe = direct ).
+classe_d_un_appui([_, _|_], _, _, _, _, inclusion) :- !.
+classe_d_un_appui(Ch, _, _, _, _, _) :- domain_error(chaine_d_un_appui_lexical, Ch).
+
+% la pire classe : mot_egal_type > direct > inclusion ; aucun appui lexical : mot_egal_type
+rang_de_classe(mot_egal_type, 0).
+rang_de_classe(direct, 1).
+rang_de_classe(inclusion, 2).
+pire_classe([], mot_egal_type) :- !.
+pire_classe(Cs, Classe) :- classe_extreme(Cs, max, Classe).
+classe_extreme(Cs, Sens, Classe) :-
+    findall(R-C, ( member(C, Cs), rang_de_classe(C, R) ), Ps),
+    (   Ps == [] -> domain_error(classes_d_appui_lexical, Cs) ; true ),
+    pairs_keys(Ps, Rs),
+    (   Sens == max -> max_list(Rs, Rx) ; min_list(Rs, Rx) ),
+    rang_de_classe(Classe, Rx).
+
+% classe_d_un_code(+ClassesDesPreuvesAcceptees, -Classe) : la meilleure ; null (l'atome) si aucune preuve n'est acceptée
+classe_d_un_code([], null) :- !.
+classe_d_un_code(Cs, Classe) :- classe_extreme(Cs, min, Classe).
+
+% la classe du code d'après ses preuves JSON : celles que le vérificateur a acceptées
+classe_du_code_json(PJs, Classe) :-
+    findall(C, ( member(PJ, PJs), get_dict(verificateur, PJ, "accepte"), get_dict(appui_lexical, PJ, S), atom_string(C, S) ), Cs),
+    classe_d_un_code(Cs, Classe).
+
+% usage_d_un_code(+Statut, +Exploitable, +Complet, +ClasseDuCode, +SansAppuiLexical, +StatutDeCompilation, -Usage) : les règles de
+% USAGES_SORTIE § 3, dans l'ordre ; la première qui vaut donne l'usage. Total : un statut, une classe d'appui lexical ou un statut de
+% compilation qui n'est dans aucune liste est un domain_error. StatutDeCompilation : le statut de compilation de la requête du code
+% (protocole:statuts_compilation/1), lu dans l'index par compilation/6 ; la règle 2 exige `compilee` (étape 0 de la V1, 24/12). Quand c'est
+% la seule condition de la règle 2 qui manque, la raison de la règle 3 le dit : « définition partielle » (compilation partielle) ou
+% « compilation non_prise_en_charge ». SansAppuiLexical vaut true quand aucune preuve acceptée du code n'a d'appui lexical : la raison d'un
+% usage appui_lexical_direct le dit alors en clair (USAGES_SORTIE § 2, amendement du 14/12), comme celle de la règle 3 d'un code rétrogradé
+% par la compilation. Le manifeste du lot ne compte que les codes appui_lexical_direct (usage_sans_appui_lexical/1).
+usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, CompSt,
+                _{classe: Cl, appui_lexical: Lex, raison: Raison, nature: "presentation"}) :-
+    must_be(boolean, Exploitable), must_be(boolean, Complet), must_be(boolean, SansAppuiLexical),
+    (   memberchk(Classe, [null, mot_egal_type, direct, inclusion]) -> true ; domain_error(classe_d_appui_lexical, Classe) ),
+    (   Classe == null -> Lex = null ; atom_string(Classe, Lex) ),
+    (   memberchk(St, [etabli, conditionnel, etablissable, candidat,
+                       rejete_par_le_verificateur, incomplet, suffisante_ecartee, contradictoire, non_certifie, suffisante_mal_formee])
+    ->  true
+    ;   domain_error(statut_des_usages, St)
+    ),
+    (   atom(CompSt), statuts_compilation(CompSts), memberchk(CompSt, CompSts) -> true ; domain_error(statut_de_compilation, CompSt) ),
+    (   Exploitable == true
+    ->  Cl = "certifie", Raison = "règle 1 : le code est exploitable"
+    ;   conditions_de_la_regle_2_hors_compilation(St, Complet, Classe), CompSt == compilee
+    ->  Cl = "appui_lexical_direct",
+        (   SansAppuiLexical == true
+        ->  raison_sans_appui_lexical(Mention),
+            format(string(Raison), "règle 2 : statut ~w, code complet, définition compilée, appui lexical mot_egal_type par défaut : ~s",
+                   [St, Mention])
+        ;   format(string(Raison), "règle 2 : statut ~w, code complet, définition compilée, appui lexical mot_egal_type", [St])
+        )
+    ;   memberchk(St, [etabli, conditionnel, etablissable, candidat]), Classe \== null
+    ->  Cl = "exploratoire",
+        (   conditions_de_la_regle_2_hors_compilation(St, Complet, Classe)
+        ->  cause_de_retrogradation(CompSt, Cause),
+            format(string(Retrogradation), "règle 3 : statut ~w, au moins une preuve acceptée ; pas appui_lexical_direct : ~s", [St, Cause]),
+            (   SansAppuiLexical == true
+            ->  raison_sans_appui_lexical(Mention), format(string(Raison), "~s ; ~s", [Retrogradation, Mention])
+            ;   Raison = Retrogradation
+            )
+        ;   format(string(Raison), "règle 3 : statut ~w, au moins une preuve acceptée", [St])
+        )
+    ;   Cl = "hors_usage",
+        (   memberchk(St, [etabli, conditionnel, etablissable, candidat])
+        ->  format(string(Raison), "règle 4 : statut ~w, aucune preuve acceptée", [St])
+        ;   format(string(Raison), "règle 4 : statut ~w", [St])
+        )
+    ).
+
+% ce qui retire appui_lexical_direct à un code qui remplit les autres conditions de la règle 2
+cause_de_retrogradation(partielle, "définition partielle (compilation partielle)").
+cause_de_retrogradation(non_prise_en_charge, "compilation non_prise_en_charge").
+
+% les conditions de la règle 2 autres que la compilation
+conditions_de_la_regle_2_hors_compilation(St, Complet, Classe) :-
+    memberchk(St, [etabli, conditionnel]), Complet == true, Classe == mot_egal_type.
+
+% usage_d_un_code/5 et /6 : les anciennes interfaces, sans le statut de compilation. Elles rendent l'usage quand il n'en dépend pas ; quand
+% il en dépend (un code non exploitable qui remplit les autres conditions de la règle 2), elles lèvent une erreur : appeler
+% usage_d_un_code/7. Aucune valeur n'est supposée dans ce cas.
+usage_d_un_code(St, Exploitable, Complet, Classe, Usage) :-
+    usage_sans_statut_de_compilation(St, Exploitable, Complet, Classe, false, 5, Usage).
+usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, Usage) :-
+    usage_sans_statut_de_compilation(St, Exploitable, Complet, Classe, SansAppuiLexical, 6, Usage).
+
+% le seul usage qui dépend de la compilation est celui qui vaudrait appui_lexical_direct pour une requête compilée
+usage_sans_statut_de_compilation(St, Exploitable, Complet, Classe, SansAppuiLexical, Arite, Usage) :-
+    usage_d_un_code(St, Exploitable, Complet, Classe, SansAppuiLexical, compilee, SiCompilee),
+    (   SiCompilee.classe == "appui_lexical_direct"
+    ->  throw(error(domain_error(usage_sans_statut_de_compilation, St),
+                    context(sortie_noyau:usage_d_un_code/Arite,
+                            'la règle 2 demande le statut de compilation de la requête : appeler usage_d_un_code/7')))
+    ;   Usage = SiCompilee
+    ).
+
+% la mention de la raison quand aucune preuve acceptée n'a d'appui lexical ; usage_sans_appui_lexical/1 la reconnaît (le manifeste
+% du lot compte les codes appui_lexical_direct qui la portent : l'usage est un schéma fermé, la raison est le seul endroit où la sortie le
+% dit. Un code rétrogradé par la compilation porte la mention sans être compté : le compteur reste défini sur appui_lexical_direct)
+raison_sans_appui_lexical("aucune preuve acceptée n'a d'appui lexical (preuve par clé, alias ou égalité)").
+usage_sans_appui_lexical(Usage) :-
+    get_dict(classe, Usage, "appui_lexical_direct"), get_dict(raison, Usage, R),
+    raison_sans_appui_lexical(M), sub_string(R, _, _, 0, M).
+
+% --- L'exploitabilité (§ 3 : les quatre dimensions) ----------------------------------------------------------------------
+% jamais exploitable : un statut autre qu'établi (un conditionnel, un établissable : la famille n'est pas justifiée), une
+% hypothèse (une connaissance non attestée ou contestée, ou un sens supposé), une compilation partielle, un code ou un document
+% incomplet, un K d'essai (usage tests : ses jugements sont d'essai, non validés), une clôture postulée (Q-A4 (a), 19/12), un K en mode
+% attestees_seules (Q-A2 (a), R2-3, 19/12). « Incomplet » s'entend au sens DÉCISIONNEL (F-27) : la
+% complétude diagnostique (la nécessaire) n'y entre pas
+
+% exploitabilite/7 : l'ancienne interface (protocole 1.1), sans la famille ni les raisons de compilation. Elle ne peut pas dire la cause du plafond
+% d'un code etablissable : pour ce statut, elle lève une erreur (appeler exploitabilite/9) ; pour les autres, elle est exploitabilite/9, dont les deux
+% arguments en plus ne servent pas.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, Expl) :-
+    (   St == etablissable
+    ->  throw(error(domain_error(statut_sans_cause_du_plafond, etablissable),
+                    context(sortie_noyau:exploitabilite/7, 'la cause du plafond d''un code etablissable demande la famille et les raisons de compilation : appeler exploitabilite/9')))
+    ;   exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, false, [], Expl)
+    ).
+
+% exploitabilite(+St, +Hs, +CompSt, +CodeComplet, +DocComplet, +Usage, +FJ, +CompRs, -Expl) : FJ (true | false), la famille de constructions du code
+% est-elle justifiée (famille_justifiee/2, d'après codage:famille_justifiee/1, comme le statut) ; CompRs, les raisons de compilation de la requête,
+% de l'index (termes, ou chaînes ; renforcement:part_compilee/2 lit les deux). Ils ne servent qu'à la raison d'un code etablissable
+% (L1, docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) ; `exploitable` ne dépend d'aucun des deux.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Expl) :-
+    exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, false, false, Expl).
+
+% exploitabilite/11 : Cloture (true | false) : une preuve du code emploie une clôture postulée (Q-A4 (a)) ; Masque (true | false) : K est en
+% mode attestees_seules (Q-A2 (a), R2-3). Ordre des raisons : K d'essai, hypothèse non attestée, alias réfuté (C_E : exploitabilite/12, `aucun` ici),
+% clôture postulée, masquage, puis les autres.
+% (avec C_E : exploitabilite/12.) Sans qualification C_E : `aucun`.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, Expl) :-
+    exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, aucun, Expl).
+
+% exploitabilite/12 : QCE, la qualification C_E du code (alias_refutes:qualification_alias_refutes/4) : aucun | independante_observee |
+% depend(N, R) | autre_motif(Raison) | incomplet(K, N, R) ; hors `aucun` et `independante_observee`, le code n'est pas exploitable, de raison
+% « alias réfuté : ... » (SPEC_CE, § 3 ; docs/USAGES_SORTIE.md). Ordre des raisons : K d'essai, hypothèse non attestée, ALIAS RÉFUTÉ (C_E),
+% clôture postulée, masquage, compilation partielle, code incomplet, document incomplet.
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, QCE, _{exploitable: Exp, raison: Raison}) :-
+    must_be(callable, QCE),
+    (   memberchk(QCE, [aucun, independante_observee]) -> true
+    ;   QCE = depend(_, _) -> true
+    ;   QCE = autre_motif(_) -> true
+    ;   QCE = incomplet(_, _, _) -> true
+    ;   domain_error(qualification_alias_refutes, QCE)
+    ),
+    must_be(boolean, Cloture), must_be(boolean, Masque),
+    (   memberchk(St, [conditionnel, conditionnel_par_derivation]) -> Exp = false, Raison = "conditionnel"
+    ;   St == etablissable -> Exp = false, raison_du_plafond(FJ, CompRs, Raison)
+    ;   St \== etabli -> Exp = false, atom_string(St, Raison)
+    ;   Usage == "tests" -> Exp = false, Raison = "K d'essai (usage tests) : jugements d'essai, non validés"
+    ;   Hs \== [] -> Exp = false, Raison = "hypothèse non attestée"
+    ;   QCE = depend(N, R) -> Exp = false, raison_alias_refute_depend(N, R, Raison)
+    ;   QCE = autre_motif(Raison0) -> Exp = false, Raison = Raison0
+    ;   QCE = incomplet(Ex, N, R) -> Exp = false, raison_alias_refute_incomplet(Ex, N, R, Raison)
+    ;   Cloture == true -> Exp = false, Raison = "clôture postulée"
+    ;   Masque == true -> Exp = false, Raison = "K en mode attestees_seules : information incertaine masquée (vérification en mode complet requise)"
+    ;   CompSt \== compilee -> Exp = false, Raison = "compilation partielle"
+    ;   CodeComplet == false -> Exp = false, Raison = "code incomplet"
+    ;   DocComplet == false -> Exp = false, Raison = "document incomplet"
+    ;   Exp = true, Raison = "etabli, complet, sans hypothèse, compilation complète"
+    ).
+
+% les raisons C_E (SPEC_CE, § 3) : « aucune des N preuves rendues » dit les preuves RENDUES, jamais toutes les preuves possibles
+raison_alias_refute_depend(N, R, Raison) :-
+    format(string(Raison), "alias réfuté : aucune des ~d preuves rendues ne tient sans les alias réfutés (preuve indépendante non observée ; énumération des preuves non exhaustive : son absence n'est pas établie) ; alias réfutés : ~s", [N, R]).
+raison_alias_refute_incomplet(Ex, N, R, Raison) :-
+    format(string(Raison), "alias réfuté : vérification sans les alias réfutés incomplète (~d sur ~d preuves examinées) ; alias réfutés : ~s", [Ex, N, R]).
+
+% cloture_postulee_du_code(+K, +Preuves, -Bool) : Q-A4 (a) : l'une des preuves du code emploie une clôture postulée (preuve_a_cloture_postulee/2)
+cloture_postulee_du_code(K, Ps, Bool) :-
+    (   Ps \== [], member(P, Ps), preuve_a_cloture_postulee(K, P) -> Bool = true ; Bool = false ).
+
+% k_masque_l_incertain(+K, +Version, -Bool) : Q-A2 (a), R2-3 : K est en mode attestees_seules (il masque les connaissances incertaines : une conclusion
+% peut y être plus forte qu'en `complet`). Le mode se lit par K:mode/1 si le module le définit (K compilés : connaissances_k:mode/1), sinon dans la
+% version de K (mode(attestees_seules)) ; un K qui ne déclare aucun mode (adaptateur historique, format 0.3) ne masque rien de déclaré.
+k_masque_l_incertain(K, Version, Bool) :-
+    (   K \== none, predicate_property(K:mode(_), defined), \+ predicate_property(K:mode(_), built_in)    % mode/1 du système : pas celui d'un K
+    ->  ( K:mode(M) -> true ; domain_error(mode_de_k, K) ),
+        ( M == attestees_seules -> Bool = true ; Bool = false )
+    ;   sub_string(Version, _, _, _, "mode(attestees_seules)") -> Bool = true
+    ;   Bool = false
+    ).
+
+% raison_du_plafond(+FJ, +CompRs, -Raison) : L1. Les deux causes d'un statut etablissable, lues dans les données du statut (la famille ; la note
+% renforcee(_) des raisons de compilation, renforcement:part_compilee/2). Les quatre cas, et les seuls textes admis :
+%   famille non justifiée, sans note : « etablissable : la famille de constructions n'est pas justifiée »
+%   famille non justifiée, note R    : « etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (R) »
+%   famille justifiée, note R        : « etablissable : suffisante renforcée (R), plafond F-28 »
+%   famille justifiée, sans note     : ne se produit pas (le statut serait etabli) : erreur levée, aucun texte
+% R : les règles des notes, triées, séparées par « , ».
+raison_du_plafond(FJ, CompRs, Raison) :-
+    must_be(boolean, FJ),
+    renforcement:part_compilee(CompRs, Part),
+    (   FJ == false, Part == equivalente
+    ->  Raison = "etablissable : la famille de constructions n'est pas justifiée"
+    ;   FJ == false, Part = renforcee(Regles)
+    ->  regles_texte(Regles, R),
+        format(string(Raison), "etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (~s)", [R])
+    ;   FJ == true, Part = renforcee(Regles)
+    ->  regles_texte(Regles, R),
+        format(string(Raison), "etablissable : suffisante renforcée (~s), plafond F-28", [R])
+    ;   throw(error(domain_error(cause_du_plafond_etablissable, famille_justifiee_sans_note_renforcee),
+                    context(sortie_noyau:exploitabilite/9, 'un code etablissable dont la famille est justifiée doit porter une note renforcee(_) : sinon son statut serait etabli')))
+    ).
+
+regles_texte(Regles, Texte) :-
+    maplist([R, S]>>format(string(S), "~w", [R]), Regles, Ss),
+    atomic_list_concat(Ss, ', ', A), atom_string(A, Texte).
+
+% --- Les raisons de non-établissement ----------------------------------------------------------------------------------------
+% un code établi n'en a aucune. Sinon : celles que le noyau fournit, lues dans ses structures, puis celles de T1/T2 qu'il
+% ne fournit pas (E7), non disponibles. Un statut « établissable » n'a de raison listée que celles qui s'y appliquent
+% (la famille non justifiée est dans le statut lui-même).
+
+raisons(etabli, _, Co, _, _, Interrompu, _, Rs) :- !,
+    (   Co == incomplet -> Rs = [_{code: "budget_interrompu", disponible: true, detail: Interrompu}] ; Rs = [] ).
+raisons(St, Det, Co, CompSt, CompRs, Interrompu, Hs, Rs) :-
+    findall(R, raison_fournie(St, Det, Co, CompSt, CompRs, Interrompu, Hs, R), Fournies),
+    findall(_{code: Nom, disponible: false, detail: "non fournie par le noyau"},
+            ( raisons_t1t2(Ts), member(T, Ts), atom_string(T, Nom) ), Indispo),
+    append(Fournies, Indispo, Rs).
+
+raison_fournie(St, _, _, _, _, _, _, R) :-
+    St == sans_suffisante, R = _{code: "sans_suffisante", disponible: true, detail: _{statut: "sans_suffisante"}}.
+% les atomes sans appui : seulement si le noyau les rend (partiel/2) ; sinon la raison n'est pas donnée
+raison_fournie(incomplet, Det, _, _, _, _, _, R) :-
+    Det = [partiel(_, Manq)],
+    maplist(atome_manquant, Manq, As), R = _{code: "appui_manquant", disponible: true, detail: _{atomes: As}}.
+raison_fournie(St, _, _, _, _, _, Hs, R) :-
+    memberchk(St, [conditionnel, conditionnel_par_derivation]),
+    findall(S, ( member(H, Hs), S = H.contenu ), Ss),
+    R = _{code: "hypothese_requise", disponible: true, detail: _{hypotheses: Ss}}.
+raison_fournie(contradictoire, Det, _, _, _, _, _, R) :-
+    findall(_{referents: Rf, nature: Nat, atomes: As},
+            ( member(contradictoire(S, Nature, Atomes), Det), referents_json(S, Rf), atom_string(Nature, Nat),
+              findall(_{atome: A, positifs: Ps, negatifs: Ns},
+                      ( member(At-Qp-Qn, Atomes), terme_texte(At, A),
+                        maplist(terme_texte, Qp, Ps), maplist(terme_texte, Qn, Ns) ), As) ),
+            Subs),
+    Subs \== [],
+    R = _{code: "contradiction", disponible: true, detail: _{substitutions: Subs}}.
+raison_fournie(non_certifie, Det, _, _, _, _, _, R) :-
+    findall(_{referents: Rf}, ( member(S, Det), referents_json(S, Rf) ), Subs),
+    Subs \== [],
+    R = _{code: "non_certifiable", disponible: true,
+          detail: _{substitutions: Subs,
+                    appui_negatif: _{disponible: false,
+                                     detail: "le noyau ne rend que les substitutions non certifiables, pas l'appui négatif connu"}}}.
+raison_fournie(suffisante_ecartee, Det, _, _, _, _, _, R) :-
+    findall(_{referents: Rf, fondements: Fs}, ( member(refutation(S, _, Fd), Det), referents_json(S, Rf), fondements_textes(Fd, Fs) ),
+            Refs),
+    Refs \== [],
+    R = _{code: "refutation_locale", disponible: true, detail: _{refutations: Refs}}.
+% le budget épuisé, ou le délai du document (le détail dit lequel)
+raison_fournie(St, _, Co, _, _, Interrompu, _, R) :-
+    ( St == incomplet -> true ; Co == incomplet ),
+    R = _{code: "budget_interrompu", disponible: true, detail: Interrompu}.
+raison_fournie(St, _, _, CompSt, CompRs, _, _, R) :-
+    St \== etabli, CompSt \== compilee,
+    atom_string(CompSt, CS),
+    R = _{code: "compilation_partielle", disponible: true, detail: _{statut: CS, raisons: CompRs}}.
+
+atome_manquant(_-A, S) :- !, terme_texte(A, S).
+atome_manquant(A, S) :- terme_texte(A, S).
+
+% --- Les réfutations --------------------------------------------------------------------------------------------------------------
+
+un_ecarte(N, refutation(S, Portee, Fondements), _{notation: Notation, portee: P, referents: Rf, fondements: Fs}) :-
+    format(string(Notation), "~w", [N]), format(string(P), "~w", [Portee]),
+    referents_json(S, Rf), fondements_textes(Fondements, Fs).
+
+% --- Les postulats des réfutations documentaires (Q-A3 (a), 19/12 ; docs/NOYAU_0_4.md, § 7) ----------------------------------------------
+% fondements_des_refutations(+K, +Notation, +Statut, +Det, -Det1) : pour un code `suffisante_ecartee`, chaque refutation(S, P, Fd) dont un fondement
+% est documentaire(_) reçoit, après ses fondements, un terme postulat_de_refutation(Id) par postulat des faits dont dépend chacune de ses contraintes `meme`
+% réfutées documentairement (faits_de_contrainte/4 appliqué aux justifications que le noyau a relevées : codage:justifications_des_refutations/2),
+% triés, sans doublon. Le terme refutation/3 du noyau est inchangé ; une réfutation sans postulat est écrite à l'identique. Les autres fondements
+% (auteur, cite(S), texte, négation d'un atome) n'ont aucun postulat. Avec un contexte de K sans module (version seule : tests de la traduction),
+% rien n'est calculé (comme pour les preuves : sans K, ni postulats ni connaissances ne sont calculables). Avec un module de K, une réfutation à
+% fondement documentaire sans justification relevée est une erreur (domain_error), jamais une liste de postulats vide.
+fondements_des_refutations(K, N, St, Det, Det1) :-
+    (   St == suffisante_ecartee, K \== none
+    ->  maplist(refutation_avec_postulats(K, N), Det, Det1)
+    ;   Det1 = Det
+    ).
+
+refutation_avec_postulats(K, N, refutation(S, P, Fd), refutation(S, P, Fd1)) :- !,
+    (   memberchk(documentaire(_), Fd)
+    ->  (   current_predicate(codage:justifications_des_refutations/2), codage:justifications_des_refutations(N, Tous),
+            member(S1-Js, Tous), S1 == S
+        ->  true
+        ;   domain_error(refutation_documentaire_sans_justification, N-S)
+        ),
+        findall(Id, ( member(justif(LT, J), Js), faits_de_contrainte(K, LT, J, Fs), member(F, Fs),
+                      findall(F0, K:fondement(F, F0), [postulat(Id, _)]) ),
+                Ids0),
+        sort(Ids0, Ids),
+        findall(postulat_de_refutation(Id), member(Id, Ids), Ps),
+        append(Fd, Ps, Fd1)
+    ;   Fd1 = Fd
+    ).
+% un élément qui n'est pas une réfutation du noyau passe tel quel (comportement antérieur : un_ecarte/3 ne retient que refutation/3)
+refutation_avec_postulats(_, _, R, R).
+
+% les fondements en chaînes : ceux du noyau (~q), puis les postulats (« postulat(P) » : P écrit comme ~w), triés
+fondements_textes(Fd, Fs) :-
+    partition([T]>>( nonvar(T), T = postulat_de_refutation(_) ), Fd, Ps, Autres),
+    maplist(terme_texte, Autres, Fs1),
+    findall(S, ( member(postulat_de_refutation(Id), Ps), format(string(S), "postulat(~w)", [Id]) ), Ss0), sort(Ss0, Ss),
+    append(Fs1, Ss, Fs).
+
+% --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) ------------------------------------------------------------------
+% preuves_avant_interruption_json(+Verdicts, +Entrees, -Json) : Entrees : [pi(Notation, Preuves)], les preuves du noyau trouvées
+% avant l'interruption d'une requête de la notation (non rendues dans `codes`) ; Verdicts : ceux que la commande a notés en les
+% vérifiant. Json : [{notation, mention, preuves}] : code par code, chaque preuve avec son verdict, la mention « calcul incomplet »,
+% hors de `codes`, de tout statut et de toute mesure. Une preuve non vérifiée y est « non_verifie » (C+ faux).
+preuves_avant_interruption_json(Verdicts, Entrees, Json) :-
+    must_be(list, Entrees),
+    mention_calcul_incomplet(Mention),
+    maplist(entree_avant_interruption(Verdicts, Mention), Entrees, Json).
+
+entree_avant_interruption(Verdicts, Mention, pi(N, Ps), _{notation: Notation, mention: Mention, preuves: PJs}) :-
+    must_be(nonvar, N), format(string(Notation), "~w", [N]),
+    ( Ps = [_|_], forall(member(P, Ps), P = preuve(_, _, _, _, _, _)) -> true ; domain_error(preuves, Ps) ),
+    maplist(preuve_json(Verdicts), Ps, PJs0),
+    maplist(avec_appui_lexical, Ps, PJs0, PJs).

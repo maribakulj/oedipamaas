@@ -969,7 +969,7 @@ derniere_ligne_json(Out, D) :-
 
 % ------------------------------------------------------------------------------------------------------------------
 % A1 (C4, côté CI) : test DIFFÉRENTIEL, sans empreinte figée. Pour des documents sans titre, plusieurs écritures équivalentes d'après la doc (R1 : le texte d'un
-% genre autre que titre est la description ; le genre par défaut est `inconnu`) ont la même sortie, aucun champ additif, et le protocole est la 1.6.
+% genre autre que titre est la description ; le genre par défaut est `inconnu`) ont la même sortie, aucun champ additif, et le protocole est la 1.7.
 
 docs_differentiel(Docs) :-
     donnees_ci_descriptions(Ds), findall(T, member(d(fr, T), Ds), TFr), findall(T, member(d(en, T), Ds), TEn),
@@ -995,7 +995,7 @@ test(des_ecritures_equivalentes_sans_titre_ont_la_meme_sortie_sans_champ_additif
               member(V, [a, b, c, d, e]), format(string(Iv), "diff|~w|~w|~w", [N, V, B]), par_id(Sorties, Iv, Sv),
               (   get_dict(erreur, Sv, E), E \== null -> Pb = erreur(Iv)
               ;   champs_additifs(Sv, Cs), Cs \== [] -> Pb = champ_additif(Iv, Cs)
-              ;   get_dict(protocole, Sv, P), P \== "1.6" -> Pb = protocole(Iv, P)
+              ;   get_dict(protocole, Sv, P), P \== "1.7" -> Pb = protocole(Iv, P)
               ;   sortie_sans_id(Sv, Fv), Fv \== Fa -> cles_ecart(Fv, Fa, Cles), Pb = difference(Iv, Cles) ) ),
             Problemes),
     rapporter(Problemes), assertion(Problemes == []).
@@ -1015,13 +1015,25 @@ test(le_differentiel_n_est_pas_vide) :-
 
 % la 1.3 se déduit de la 1.4 en retirant ses champs additifs ; la 1.2 en retirant en plus les champs de la 1.3 (docs/INTEGRATION_NOYAU.md, « Protocole 1.3 ») ;
 % la 1.1 en retirant en plus ceux de la 1.2 (usage par code, appui_lexical par preuve)
-en_version(L14, "1.3", L) :- sans_additifs(L14, L00), del(lecture, L00, L0), L = L0.put(protocole, "1.3").       % `lecture` est un champ de la 1.5
+en_version(L14, "1.3", L) :-                % `lecture` est un champ de la 1.5 ; versions.k_rangs, usage.rang et le rang des preuves, de la 1.7
+    sans_additifs(L14, L00), del(lecture, L00, L01), sans_champs_1_7(L01, L0), L = L0.put(protocole, "1.3").
 en_version(L14, "1.2", L) :-
     en_version(L14, "1.3", L0), del(complet_diagnostic, L0, L1), del(interruption_diagnostique, L1, L2),
     sur_codes(retirer_1_3, L2, L3), L = L3.put(protocole, "1.2").
 en_version(L14, "1.1", L) :-
     en_version(L14, "1.2", L0), sur_codes(retirer_1_2, L0, L1), L = L1.put(protocole, "1.1").
 
+% sans_champs_1_7(+L0, -L) : la ligne sans ce que la 1.7 ajoute (le rang vaut 1 ici : ces K ne publient aucun second rang)
+sans_champs_1_7(L0, L) :-
+    (   get_dict(versions, L0, V0) -> del(k_rangs, V0, V), L1 = L0.put(versions, V) ; L1 = L0 ),
+    sur_codes(sans_rang_1_7, L1, L).
+sans_rang_1_7(C0, C) :-
+    (   get_dict(usage, C0, U0), get_dict(rang, U0, R) -> assertion(R == 1), del(rang, U0, U), C1 = C0.put(usage, U) ; C1 = C0 ),
+    (   get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), is_list(Ps0)
+    ->  maplist(preuve_sans_rang_1_7, Ps0, Ps), C = C1.put(satisfaction, S0.put(preuves, Ps))
+    ;   C = C1
+    ).
+preuve_sans_rang_1_7(P0, P) :- ( get_dict(rang, P0, R) -> assertion(R == 1) ; true ), del(rang, P0, P).
 sur_codes(Goal, L0, L) :-
     (   get_dict(codes, L0, Cs), is_list(Cs) -> maplist(Goal, Cs, Cs1), L = L0.put(codes, Cs1) ; L = L0 ).
 retirer_1_3(C0, C) :-
@@ -1060,10 +1072,10 @@ mentionne(Es, Champ) :- member(erreur(Champ, _), Es), !.
 
 :- begin_tests(protocole_1_4, [condition(chaine_ou_saut(protocole_1_4))]).
 
-% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.6 (version écrite depuis l'étape 0 de la V1)
-test(toute_ligne_porte_le_protocole_1_6) :-
+% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.7 (version écrite depuis les deux rangs)
+test(toute_ligne_porte_le_protocole_1_7) :-
     lot_declaration(S1), lot_equivalence(S2), docs_differentiel(_), append(S1, S2, Toutes),
-    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.6", get_dict(document, S, Id) ), Pbs),
+    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.7", get_dict(document, S, Id) ), Pbs),
     rapporter(Pbs), assertion(Pbs == []),
     assertion(Toutes \== []).
 

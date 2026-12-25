@@ -981,13 +981,14 @@ versions_du_chemin(Ctx, Vs, V0) :-
         regles_noyau(Ctx.base, Rn),
         marqueurs_recit:descripteur_m(Mr),       % protocole 1.5 : la liste M du récit rapporté (version, empreinte du contenu)
         format(string(Bn), "~s ; requetes ~s", [V0.base, Rn.requetes]),
+        k_rangs(KI.module, KRangs),              % protocole 1.7 : "publies" ou "absents" (K définit-il rang_relation/2 ?)
         % protocole 1.1 : k (la version de K, empreinte comprise), k_mode (le mode, ses options, son usage), langues (par document :
         % ici null, la langue du texte et celle des requêtes sont dites par chaque document, traiter_un_noyau/6)
         % protocole 1.1 : preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique, sa version et son index
         Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
-               k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, langues: null,
+               k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, k_rangs: KRangs, langues: null,
                analyseur: V0.analyseur, reglages: Rg, preference: Ctx.preference_desc, marqueurs_recit: Mr}
-    ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, langues: null,
+    ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, k_rangs: null, langues: null,
                analyseur: V0.analyseur, reglages: Rg}
     ).
 
@@ -1257,7 +1258,7 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         findall(H-V, verdict_preuve(H, V), Verdicts),
         findall(H-V, verdict_preuve_moins(H, V), VerdictsMoins),                       % garde C_E : [] si K n'a aucun alias réfuté
         codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, sortie(Js, Ecartes, SansSuff, Complet)),
-        preuves_avant_interruption_json(Verdicts, Avant0, Avant),
+        preuves_avant_interruption_json(K.module, Verdicts, Avant0, Avant),
         (   ( EnRetard \== [] ; Sautee == true ) -> Cause = "delai" ; Cause = "budget" ),
         ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),
         interruption_diagnostique(Codes, EnRetardN, CompletDiag, IntDiag),
