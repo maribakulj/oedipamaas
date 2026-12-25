@@ -94,6 +94,23 @@ Invariants supplémentaires :
 - **I10, marquage exact.** `rang_relation(R, 2)` existe si et seulement si R est la relation d'un alignement
   `pivot_forme_seule_0_2`.
 
+**Précision 0.3.1 (25/12, après l'implémentation, avant toute mesure de codes).** I8 et I9 portent sur les **sens de
+concept**. Pris aussi sur les sens ouverts (`ouvert(ws)`), ils seraient incompatibles entre eux. En `cache`, un sens
+couvert seulement par des couples de rang 2 est ouvert, alors qu'il est couvert avec la règle 0.1 et en
+`visible_marque`. Inversement, 0.2.1 rouvre des sens que la 0.1 couvrait. Sur le K du 19/12, 4 sens ouverts sont en
+`visible_marque` sans l'être avec la 0.1 (I8), et 7 049 sont en `cache` sans l'être en `visible_marque` (I9). Un sens
+ouvert ne cite aucune relation et n'a aucun pas d'inclusion, donc il ne porte aucun code par inclusion. **Il est de rang
+1 par convention** : « toutes ses relations sont de rang 2 » serait vrai à vide, et la règle de rang ne s'applique qu'aux
+faits dont la provenance cite au moins une relation. Le contrôle décisif reste celui de la sortie : les codes de rang 1
+marqués sont égaux aux codes de l'état B.
+
+Résultats sur le K du 19/12 (`visible_marque`) : 57 855 relations de rang 2 ; 200 639 sens de concept visibles, dont
+164 783 de rang 1, exactement ceux de `cache` (I9), et 35 856 de rang 2 ; 21 103 sens portés à la fois par une relation
+de rang 1 et par une de rang 2, donc de rang 1. Les sens de concept sont ceux de la 0.1 (I8).
+
+Limite : en `visible_marque`, un jugement peut désigner une relation de rang 2. Elle est alors attestée et marquée de
+rang 2. Aucune configuration Iconclass n'a de jugement, et ce cas n'est pas tranché ici.
+
 ## 4. Choix de la règle
 
 `config(regle_pivot_dbnary, R)` dans la configuration de K, avec R = `pivot_traduction_anglaise_0_1` (défaut, le
