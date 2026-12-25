@@ -68,6 +68,32 @@ sens attaché ne donnent jamais de rang 1.
   pas ce synset : c'est la lecture de `accord:determination/3`. Deux déterminations différentes pour un même sens donnent
   une divergence, et aucun rang 1.
 
+## 3 bis. Rang 2 visible et marqué (précision 0.3, 25/12, avant l'implémentation)
+
+Pour que la sortie rende les codes de rang 2 sans les mêler au rang 1 (`docs/mesures/MESURE_PIVOT_2512.md`, « Ce que
+deviennent les codes de rang 2 »), une seconde option, valable seulement avec la règle 0.2 :
+`config(pivot_rang_2, R2)`, R2 ∈ {`cache` (défaut : le comportement du § 3), `visible_marque`}. Toute autre valeur, ou
+`visible_marque` avec la règle 0.1, est une erreur de configuration.
+
+Avec `visible_marque` :
+- **Les alignements de rang 2** gardent la méthode `alignement_automatique(pivot_forme_seule_0_2)`, mais reçoivent le
+  statut `proposee`, une relation de lexicalisation et des votes, comme un alignement de la règle 0.1. Le noyau les voit
+  donc, avec l'hypothèse ordinaire `connaissance_non_attestee`.
+- **Le marquage.** K contient un fait `rang_relation(IdRelation, 2)` pour chaque relation de lexicalisation de rang 2,
+  et pour elles seules. Une relation sans ce fait est de rang 1. Le module de connaissances l'expose par
+  `connaissances_k:rang_relation/2`. Le noyau et le vérificateur ne le lisent pas : seule la sortie le lit.
+- **Le rang d'un fait.** Un fait visible (un sens) est de rang 2 si et seulement si **toutes** les relations que cite
+  la provenance de son fondement (`prov_k(Items, _)`) sont de rang 2. Un sens que porte aussi WOLF, ou une entrée de
+  rang 1, est de rang 1. La sortie doit appliquer ce rang par fait, pas « dès qu'une relation de rang 2 est citée ».
+
+Invariants supplémentaires :
+- **I8, vue de la règle 0.1.** Les faits visibles du noyau (`sens/4`, avec la nature de leur fondement) sont les mêmes
+  qu'avec la règle 0.1 sur les mêmes entrées. Seuls changent l'identité et la méthode des relations de rang 2.
+- **I9, vue de l'état B.** Les faits de rang 1 (au sens ci-dessus) sont exactement les faits visibles avec
+  `pivot_rang_2 = cache`.
+- **I10, marquage exact.** `rang_relation(R, 2)` existe si et seulement si R est la relation d'un alignement
+  `pivot_forme_seule_0_2`.
+
 ## 4. Choix de la règle
 
 `config(regle_pivot_dbnary, R)` dans la configuration de K, avec R = `pivot_traduction_anglaise_0_1` (défaut, le
