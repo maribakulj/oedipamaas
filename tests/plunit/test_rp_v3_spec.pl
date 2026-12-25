@@ -525,10 +525,11 @@ test(liste_changee_a_une_cle_du_lexique) :-
 :- end_tests(rp_v3_lexique).
 
 % ================================================================================================================================
-% A DECIDER (voir non_tranche/1) : un echec ici n'est pas un defaut certain
+% TRANCHE (orchestrateur, 25/12, § 7.1) : la meme relation se juge par WordNet/WOLF (§ 6). CHASTELAINE n'y traduit pas
+% LADY, ni FIANCEE BRIDE : ces formes ne sont pas ajoutees (gain manque declare, pas un recul).
 :- begin_tests(rp_v3_a_decider_relation, [condition(deux_bases), setup(charger)]).
-test(chastelaine_de_vergi) :- contient_formes('82AA(LADY OF VERGI)', fr, ['CHASTELAINE DE VERGI']).
-test(fiancee_d_abydos) :- contient_formes('83(BYRON, Bride of Abydos)', fr, ['FIANCEE D\'ABYDOS']).
+test(chastelaine_de_vergi) :- liste_de_noms(nouvelle, '82AA(LADY OF VERGI)', fr, Ks), \+ memberchk('CHASTELAINE DE VERGI', Ks).
+test(fiancee_d_abydos) :- liste_de_noms(nouvelle, '83(BYRON, Bride of Abydos)', fr, Ks), \+ memberchk('FIANCEE D\'ABYDOS', Ks).
 :- end_tests(rp_v3_a_decider_relation).
 
 % ================================================================================================================================

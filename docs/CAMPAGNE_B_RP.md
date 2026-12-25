@@ -140,6 +140,9 @@ la rend lisible, sans liste écrite à la main et sans traduction ajoutée.
   sons building the ark » garde Noah). La jonction ne s'applique qu'aux textes, jamais aux libellés.
 - **Étendue.** Les formes valent pour toute notation où R-P s'applique, œuvres littéraires comprises. Un nom « Auteur,
   Titre » ne reçoit pas d'alternant.
+- **Même relation et titres.** La même relation se juge, comme au § 6, par WordNet/WOLF. « Chastelaine de Vergi » pour
+  LADY OF VERGI et « Fiancée d'Abydos » pour BRIDE OF ABYDOS ne sont donc pas ajoutés : c'est un gain manqué, pas un
+  recul. L'alternant du génitif vaut aussi pour un titre d'œuvre (« ABYDOS' BRIDE »), comme construction de l'anglais.
 - **Limites déclarées.** Une forme non contiguë (« Noah's three sons ») n'est pas jointe. Un titre sans article, si
   l'analyseur ne l'étiquette pas comme nom (« Bride of Abydos »), non plus. Les deux relèvent de la désignation
   relationnelle générale.
