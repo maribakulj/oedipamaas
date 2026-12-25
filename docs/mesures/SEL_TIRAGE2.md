@@ -71,8 +71,11 @@ A@1 strict, sans poids, ex æquo comptés pour leur espérance ; écarts en poin
 
 - H1 fr : N@1 −2,7 [−5,2 ; −0,2] ; NDCG@3 +2,4 [+1,1 ; +3,7] ; 110 têtes changées sur 347.
 - H2 en, occurrences concernées : N@1 −7,7 [−20,0 ; +2,5] ; 14 têtes changées sur 373.
-- **La retenue de H1 dépend de la lecture des ex æquo.** Le gain est établi en espérance sur les ordres compatibles
-  (principal préinscrit) ; avec le départage par le nœud K, celui qu'emploie le noyau, l'intervalle contient 0.
+- **Sensibilité au départage des ex æquo.** Le gain est établi en espérance sur les ordres compatibles, qui est la
+  comparaison principale préinscrite. Si les deux bras sont départagés par le nœud K, l'écart vaut +3,6 [−0,7 ; +7,7] et
+  l'intervalle contient 0. Cette même sensibilité donnait +3,7 [+0,3 ; +7,1] sur le tirage 1, et elle vaut +5,2
+  [+1,4 ; +9,0] en lecture indulgente. Aucun de ces chiffres ne mesure le gain en production : par défaut, le noyau suit
+  la politique `historique`, et sous B2 il départage par les hypothèses puis par l'appui.
 - H1 fr par strate : noms +5,2 [+1,4 ; +8,9], verbes +2,4 [−3,3 ; +8,3], adjectifs +4,4 [−4,0 ; +13,0] ; 2-3 sens +1,9,
   4-9 sens +3,9, 10-60 sens +7,3 ; cartel ou notice +5,3 [+1,8 ; +8,7], description visuelle +1,6 [−1,4 ; +4,9].
 
@@ -124,7 +127,12 @@ Aucune occurrence du tirage 2 n'a pour seule attente une conjonction insatisfiab
 3. Français : 368 occurrences au lieu de 400, répartition par classe d'ambiguïté différente de celle du tirage 1 ; il ne
    reste aucun texte français neuf pour un troisième tirage dans la part SEL actuelle.
 4. Poids N_h/n_h approchés.
-5. La correction de la coordination et la mesure sont du même agent ; la correction n'a pas reçu de revue indépendante.
+5. La correction de la coordination et la mesure sont du même agent. Une revue indépendante a ensuite été faite
+   (archivée dans `revues_2412/sel_tirage2/`) : aucun point bloquant ni majeur, et H1 fr est recalculé à l'identique
+   (+4,56 [+1,70 ; +7,34]). Le nouveau test ne couvre ni trois verbes dans une même coordination ni le passif réduit.
+6. Le critère d'arrêt `nr-` de H2 a été retiré du verdict par une décision de l'orchestrateur prise avant
+   l'annotation (préinscription, section des décisions) : les cas `nr-` étaient déjà consultés. La disjonction avec
+   le jeu de qualification n'a pas été vérifiée par l'auteur du tirage. Elle repose sur le partage des parts du 23/12.
 6. `decider.py` a échoué à sa première exécution (nom de clé) avant d'écrire ou d'afficher un résultat ; corrigé sur ces
    deux seules lignes (`outils/decider.avant_correction.py` conservé). Aucune règle, aucun paramètre n'a changé.
 7. Mesures hors moteur, sur la projection par occurrence.
