@@ -1,4 +1,9 @@
-"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), étendue à la 1.4 (F-37, amendement A1), à la 1.5 (D0-b, D-r) et à la 1.6 (étape 0 de la V1), pour comparer la sortie à des références ÉCRITES EN 1.2.
+"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), étendue à la 1.4 (F-37, amendement A1), à la 1.5 (D0-b, D-r), à la 1.6 (étape 0 de la V1) et à la 1.7 (deux rangs), pour comparer la sortie à des références ÉCRITES EN 1.2.
+
+LA 1.7 (les propositions en deux rangs). La commande écrit le protocole 1.7 : la 1.6 plus `usage.rang`, `rang` des preuves et
+`versions.k_rangs`. La projection en retire ces trois champs (forme vérifiée avant retrait), comme pour les champs ajoutés par la 1.3 à la 1.5, et traite
+le reste comme une 1.6. Elle n'est définie que si tous les rangs valent 1 : un rang 2 change la classe d'usage et l'ordre des codes, que la 1.2 ne sait
+pas dire (ProjectionImpossible, jamais une projection approchée).
 
 LA 1.6 (étape 0 de la V1, 24/12). La commande écrit le protocole 1.6 : la forme de la 1.5, sans champ ajouté ni retiré ; seule une règle de cohérence du
 validateur change (appui_lexical_direct => compilation « compilee »). La projection traite une ligne ou un manifeste 1.6 comme une 1.5. Elle ne défait
@@ -72,7 +77,9 @@ PHRASE_QUALIFICATION_1_3 = ("; complet est décisionnel (suffisantes et vérific
 
 # La liste fermée de ce que la 1.3 ajoute à une ligne (§ 4), par niveau ; les autres changements sont des réécritures (protocole, qualification,
 # valeurs dérivées par la vue couplée), dites dans le docstring.
-VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5", "1.6")
+VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5", "1.6", "1.7")
+CLES_AJOUTEES_PAR_LA_1_7 = {"document": ("versions.k_rangs",), "code": ("usage.rang",), "preuve": ("rang",), "manifeste": ("versions.k_rangs",)}
+PUBLICATIONS_DES_RANGS = ("publies", "absents")
 CLES_AJOUTEES_PAR_LA_1_5 = {"document": ("lecture", "versions.marqueurs_recit"), "manifeste": ("documents_par_ancrage",)}
 CLES_LECTURE = {"genre", "ancrage", "strict", "marqueurs_sans_portee"}
 CLES_AJOUTEES_PAR_LA_1_4 = {"document": ("declarations", "figure"), "manifeste": ("documents_sans_description",)}
@@ -167,6 +174,38 @@ def _projeter_code(code, i, complet_document, complet_diag_document, vue_couplee
     return p
 
 
+def _rang_1(objet, ou):
+    """L'objet sans `rang`, qui doit être l'entier 1 (un rang 2 n'a pas de projection)."""
+    _exiger(isinstance(objet, dict) and type(objet.get("rang")) is int and objet["rang"] == 1,
+            f"{ou}.rang : 1 attendu (un rang 2 n'a pas de projection), obtenu {objet.get('rang') if isinstance(objet, dict) else objet!r}")
+    return {k: v for k, v in objet.items() if k != "rang"}
+
+
+def _retirer_k_rangs(versions, *, erreur):
+    """`versions` sans `k_rangs` : "publies" ou "absents" ; null avec la référence historique (k_mode null) ou sur une ligne en erreur."""
+    _exiger(isinstance(versions, dict) and "k_rangs" in versions, "versions.k_rangs : champ obligatoire en 1.7")
+    v = versions["k_rangs"]
+    _exiger(v in PUBLICATIONS_DES_RANGS or (v is None and (erreur or versions.get("k_mode") is None)),
+            f"versions.k_rangs : {PUBLICATIONS_DES_RANGS} attendu, obtenu {v!r}")
+    return {k: x for k, x in versions.items() if k != "k_rangs"}
+
+
+def _retirer_ajouts_1_7(ligne):
+    """Vérifie `versions.k_rangs`, `usage.rang` des codes et `rang` des preuves d'une ligne 1.7, puis rend la ligne sans eux (copie)."""
+    ligne = copy.deepcopy(ligne)
+    ligne["versions"] = _retirer_k_rangs(ligne.get("versions"), erreur=ligne.get("erreur") is not None)
+    for i, c in enumerate(ligne.get("codes") or []):
+        c["usage"] = _rang_1(c.get("usage"), f"codes[{i}].usage")
+        c["satisfaction"]["preuves"] = [_rang_1(p, f"codes[{i}].satisfaction.preuves[{j}]") for j, p in enumerate(c["satisfaction"]["preuves"])]
+    diagnostic = ligne.get("diagnostic")
+    if isinstance(diagnostic, dict):                # les preuves trouvées avant une interruption portent leur rang, quel qu'il soit
+        for e in diagnostic.get("preuves_avant_interruption") or []:
+            for p in e["preuves"]:
+                _exiger(p.get("rang") in (1, 2), "diagnostic.preuves_avant_interruption : rang attendu")
+                del p["rang"]
+    return ligne
+
+
 def _retirer_ajouts_1_4(ligne):
     """Vérifie `declarations` et `figure` d'une ligne 1.4 (forme et cohérence), puis rend la ligne sans eux (copie ; l'argument n'est pas modifié)."""
     ligne = dict(ligne)
@@ -201,9 +240,12 @@ def _retirer_ajouts_1_5(ligne):
 
 
 def projeter_ligne(ligne, *, vue_couplee=False):
-    """La ligne de sortie 1.3, 1.4, 1.5 ou 1.6 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
+    """La ligne de sortie 1.3, 1.4, 1.5, 1.6 ou 1.7 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
     _exiger(isinstance(ligne, dict) and ligne.get("protocole") in VERSIONS_PROJETABLES,
             f"protocole : {VERSIONS_PROJETABLES} attendu, obtenu {ligne.get('protocole') if isinstance(ligne, dict) else ligne!r}")
+    if ligne["protocole"] == "1.7":
+        ligne = _retirer_ajouts_1_7(ligne)         # la 1.7 = la 1.6 + les rangs et versions.k_rangs : retirés, la ligne est une 1.6
+        ligne["protocole"] = "1.6"
     if ligne["protocole"] == "1.6":
         ligne = {**ligne, "protocole": "1.5"}       # la 1.6 a la forme de la 1.5
     if ligne["protocole"] == "1.5":
@@ -250,10 +292,12 @@ def projeter_ligne(ligne, *, vue_couplee=False):
 
 
 def projeter_manifeste(m, *, vue_couplee=False):
-    """Le manifeste 1.3, 1.4, 1.5 ou 1.6 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques` (ni, en 1.4, `documents_sans_description`),
+    """Le manifeste 1.3, 1.4, 1.5, 1.6 ou 1.7 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques` (ni, en 1.4, `documents_sans_description`),
     `incomplets` couplé (somme)."""
     _exiger(isinstance(m, dict) and m.get("protocole") in VERSIONS_PROJETABLES,
             f"manifeste : protocole {VERSIONS_PROJETABLES} attendu, obtenu {m.get('protocole') if isinstance(m, dict) else m!r}")
+    if m["protocole"] == "1.7":
+        m = {**m, "protocole": "1.6", "versions": _retirer_k_rangs(m.get("versions"), erreur=False)}
     if m["protocole"] == "1.6":
         m = {**m, "protocole": "1.5"}               # la 1.6 a la forme de la 1.5
     if m["protocole"] == "1.5":

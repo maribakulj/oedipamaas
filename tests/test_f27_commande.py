@@ -77,8 +77,8 @@ def invariants_1_3(ligne):
         if ligne.get("interruption_diagnostique", "absent") is not None:
             v.append(f"ligne en erreur : interruption_diagnostique {ligne.get('interruption_diagnostique', 'absent')!r} au lieu de null (A-1)")
         return v
-    if ligne.get("protocole") != "1.6":      # étape 0 de la V1 : la commande écrit la 1.6 (la forme de la 1.5 : la 1.4 plus lecture)
-        v.append(f"protocole {ligne.get('protocole')!r} au lieu de '1.6'")
+    if ligne.get("protocole") != "1.7":      # deux rangs : la commande écrit la 1.7 (la 1.6 plus les rangs)
+        v.append(f"protocole {ligne.get('protocole')!r} au lieu de '1.7'")
     for ch in ("complet", "complet_diagnostic"):
         if not isinstance(ligne.get(ch), bool):
             v.append(f"{ch} n'est pas un booléen : {ligne.get(ch)!r}")
@@ -167,6 +167,16 @@ def invariants_1_3(ligne):
     return v
 
 
+def _sans_rangs_1_7(c):
+    """Le code sans ce que la 1.7 ajoute (usage.rang, rang des preuves). Le K de ces tests ne publie pas rang_relation/2 : un rang autre
+    que 1 est un échec, jamais retiré en silence."""
+    c = json.loads(json.dumps(c))
+    for porteur in [c.get("usage", {})] + c["satisfaction"].get("preuves", []):
+        if "rang" in porteur:
+            assert porteur.pop("rang") == 1, (c["notation"], porteur)
+    return c
+
+
 def vue_1_2_deduite(ligne13):
     """SPEC § 4, « Équivalence avec l'ancien contrat » : la vue couplée (1.2) déduite d'une ligne 1.3 :
       complet_1_2 = complet ∧ complet_diagnostic (code et document) ; exploitable_1_2 = exploitable ∧ complet_diagnostic(code) ∧
@@ -176,7 +186,7 @@ def vue_1_2_deduite(ligne13):
     complet12 = ligne13["complet"] and cd
     codes = []
     for c in ligne13["codes"]:
-        c12 = json.loads(json.dumps(c))
+        c12 = _sans_rangs_1_7(c)
         c12["complet"] = c["complet"] and c["complet_diagnostic"]
         c12["exploitabilite"]["exploitable"] = c["exploitabilite"]["exploitable"] and c["complet_diagnostic"] and cd
         c12["satisfaction"]["necessaire"] = None if c["satisfaction"]["statut"] == "incomplet" else c["satisfaction"]["necessaire"]
@@ -226,7 +236,7 @@ def _code(notation, statut="etabli", etat="calculee", nec=True, complet=True, cd
 
 
 def _ligne(codes, complet=True, cd=True, interruption=None, diag=None, ecartes=(), sans=()):
-    return {"protocole": "1.6", "document": "d", "erreur": None, "complet": complet, "complet_diagnostic": cd,
+    return {"protocole": "1.7", "document": "d", "erreur": None, "complet": complet, "complet_diagnostic": cd,
             "interruption": interruption, "interruption_diagnostique": diag, "codes": codes, "ecartes": None if ecartes is None else list(ecartes),
             "diagnostic": {"sans_suffisante": None if sans is None else list(sans)}}
 
@@ -304,7 +314,7 @@ def test_verificateur_a1_refuse_la_completude_par_vacuite_et_les_formes_voisines
 def test_verificateur_a1_la_ligne_en_erreur_est_false_et_null():
     """SPEC § 7, A-1 : une ligne en erreur : complet_diagnostic false, interruption_diagnostique null."""
     erreur = {"code": "id_manquant", "champ": "id", "message": "m"}
-    bonne = {"protocole": "1.6", "document": "d", "erreur": erreur, "complet_diagnostic": False, "interruption_diagnostique": None}
+    bonne = {"protocole": "1.7", "document": "d", "erreur": erreur, "complet_diagnostic": False, "interruption_diagnostique": None}
     assert invariants_1_3(bonne) == []
     assert invariants_1_3({**bonne, "complet_diagnostic": True}) != []                                           # la baseline n'est pas celle d'une erreur
     assert invariants_1_3({**bonne, "interruption_diagnostique": {"cause": "budget", "necessaires_interrompues": 0}}) != []
@@ -455,10 +465,10 @@ def _lignes(sorties):
 
 
 @bout_en_bout
-def test_la_commande_ecrit_le_protocole_1_6(r1):      # étape 0 de la V1 : la 1.6 ; les invariants 1.3 de ce fichier y restent vrais
+def test_la_commande_ecrit_le_protocole_1_7(r1):      # deux rangs : la 1.7 ; les invariants 1.3 de ce fichier y restent vrais
     for k, (lignes, manif) in ((k, v) for k, v in r1.items() if k != "dossier"):
-        assert manif["protocole"] == "1.6", (k, manif["protocole"])
-        assert all(l["protocole"] == "1.6" for l in lignes), k
+        assert manif["protocole"] == "1.7", (k, manif["protocole"])
+        assert all(l["protocole"] == "1.7" for l in lignes), k
 
 
 @bout_en_bout
@@ -549,7 +559,7 @@ def _sans_les_ecarts_de_l_etape_0(c12, c13):
 
 
 def _sans_champs_1_3(c):
-    c = json.loads(json.dumps(c))
+    c = _sans_rangs_1_7(c)
     del c["complet_diagnostic"]
     del c["satisfaction"]["necessaire_etat"]
     return c
