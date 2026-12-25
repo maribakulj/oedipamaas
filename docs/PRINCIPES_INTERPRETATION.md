@@ -1,4 +1,4 @@
-# Les principes d'interprétation linguistique (spécification 1.1, 24/12)
+# Les principes d'interprétation linguistique (spécification 1.2, 25/12)
 
 **Pour qui.** La propriétaire, et les fils qui lisent les libellés et les textes. **Statut.** Spécification de
 référence pour la lecture (libellés et textes). Elle ne modifie ni le noyau (`satisfaction.pl`, `verificateur.pl`,
@@ -20,6 +20,12 @@ de perte (C1 à C24) peut rester comme filet de sécurité, mais le sens ne se d
 un saint est déguisé en femme. La version 1.1 sépare donc ce qui peut exclure une lecture (la forme du texte, la
 logique, ce que le texte dit) de ce qui ne peut que la faire préférer (les connaissances sur le monde, même attestées
 deux fois) : § 3.1 et 3.2. Le projet de liste D22 (disjonctions entre sortes) n'est pas adopté.
+
+**Révision 1.2 (25/12).** Les ressources grammaticales elles-mêmes sont incomplètes : qu'un cadre, un genre ou un
+sens manque dans WordNet ou VerbNet ne prouve pas que la construction est impossible (arbitrage de la propriétaire
+du 25/12, § 1). La version 1.2 pose qu'**une absence dans une ressource n'exclut rien**, sauf dans un périmètre où
+l'inventaire est déclaré clos avec sa justification (§ 3.3). Elle applique aussi les arbitrages Q-A et Q-C du même
+jour aux contraintes `arbre` et `autre_langue`.
 
 ## 1. Quatre couches, et la règle de frontière
 
@@ -85,11 +91,11 @@ peut faire) est une connaissance sur le monde, même quand elle se dit en termes
 
 | Principe | Ce qu'il exclut | Pourquoi c'est de la forme ou de la logique | Source |
 | --- | --- | --- | --- |
-| `categorie` | un sens d'une autre catégorie que l'analyse | la partie du discours est une propriété de la forme | analyse, WordNet |
-| `accord` | un rattachement contraire à l'accord morphologique **à l'intérieur du syntagme** : déterminant, adjectif ou participe avec son nom, verbe fini avec son sujet (« robe et manteau noire » : « noire » ne se rattache pas à « manteau ») | la flexion est une propriété des formes, non des référents | grammaire, morphologie |
-| `cadre` | une voix ou une projection d'arguments que le verbe n'admet pas (§ 4.3) | la valence est une propriété grammaticale du mot ; elle demande deux témoins (§ 3.3) | cadres verbaux |
-| `arbre` (P5) | une lecture d'un libellé incompatible avec la requête de son parent, quand l'adaptateur déclare la branche « est un » | inclusion logique entre requêtes, sur une déclaration de l'adaptateur | arbre du vocabulaire |
-| `autre_langue` (P6) | une lecture qui n'a aucun correspondant dans les lectures de l'autre libellé de la même notation | logique, sous la prémisse que les deux libellés disent la même chose ; cette prémisse tirée de la forme d'Iconclass est en question (Q-A, `docs/ETAPE2_SENS_LIBELLES.md`) et n'exclut rien tant qu'elle n'est pas adoptée | libellé de l'autre langue, alignement attesté |
+| `categorie` | un sens d'une autre catégorie que l'analyse | la partie du discours est une propriété de la forme ; si la ressource n'a aucun sens de la catégorie analysée, il reste `bot`, jamais une lecture vide | analyse, WordNet |
+| `accord` | un rattachement contraire à l'accord morphologique **à l'intérieur du syntagme** : déterminant, adjectif ou participe avec son nom, verbe fini avec son sujet (« robe et manteau noire » : « noire » ne se rattache pas à « manteau ») | la flexion est une propriété des formes, non des référents ; seulement entre des traits **attestés** des deux formes, et seulement si l'inventaire de leurs analyses morphologiques est clos (§ 3.3) : un nom dont le lexique ne donne qu'un genre peut en avoir deux (« un » ou « une après-midi ») | grammaire, morphologie |
+| `cadre` | une voix ou une projection d'arguments que le verbe n'admet pas (§ 4.3) | la valence est une propriété grammaticale du mot, mais l'exclusion repose sur l'absence d'un cadre : elle ne vaut que dans un périmètre déclaré clos (§ 3.3). Aucun ne l'est aujourd'hui : le cadre ne fait que préférer | cadres verbaux |
+| `arbre` (P5) | une lecture d'un libellé incompatible avec la requête de son parent, quand l'adaptateur déclare la branche « est un » | inclusion logique entre requêtes ; « est un » est une convention sémantique d'Iconclass, donc une hypothèse tant que sa validité n'est pas établie pour la branche (Q-A, option C, 25/12) : jusque-là, une préférence | arbre du vocabulaire |
+| `autre_langue` (P6) | rien : une préférence | la correspondance entre traductions n'est pas une identité conceptuelle (Q-A, option C, 25/12) ; une divergence entre les deux libellés reste représentable, chaque version est une source avec sa provenance | libellé de l'autre langue |
 | `identite_dite` | une identité ou une distinction contraire à ce que dit le texte | ce que dit le texte l'emporte | texte |
 
 **L'accord d'un pronom avec son antécédent n'est pas une contrainte dure.** En anglais, « his », « her » et « their »
@@ -138,26 +144,33 @@ forme, la logique et le texte laissent (§ 3.4). Si une seule lecture préféré
 pas certifiée. C'est le prix de la sûreté : une exclusion par le monde qui se trompe sur une œuvre ferait certifier
 une fausse conclusion, ce qu'une préférence ne peut pas faire.
 
-### 3.3 L'attestation d'un fait lexical qui exclut
+### 3.3 Une absence dans une ressource n'est pas une impossibilité
 
 Une exclusion fautive est dangereuse : si elle écarte la bonne lecture, la seule qui reste est fausse, et la conclusion
-fausse peut être certifiée. Garder une lecture de trop ne l'est pas : elle ne fait que retirer des conclusions. D'où
-la règle, conséquence directe de la décision de la propriétaire sur l'attestation par deux ressources (24/12), pour la
-seule contrainte dure qui repose sur un fait lexical, la valence (`cadre`) :
+fausse peut être certifiée. Garder une lecture de trop ne l'est pas : elle ne fait que retirer des conclusions.
 
-- **Deux ressources dont l'une dérive de l'autre ne comptent qu'une fois** (WOLF dérive de WordNet). La **valence**
-  (cadre transitif ou non) et les rôles thématiques de VerbNet sont indépendants des cadres de WordNet : la
-  contrainte `cadre` (voix, projection des arguments) a deux témoins.
-- **Chaque pas d'une exclusion est attesté deux fois, ou l'exclusion n'a pas lieu.** Aucun pas n'est admis comme
-  prémisse. La contrainte `cadre` se décide donc **par lemme**, non par sens : le passif d'un lemme n'est exclu que si
-  aucun sens WordNet du lemme n'a de cadre transitif **et** si aucune classe VerbNet dont le lemme est membre n'en a.
-  C'est le quantificateur du § 3.4 (il suffit d'un sens qui l'admette), et il évite le rattachement des sens WordNet aux
-  classes VerbNet, qui n'a qu'un témoin et dont la lignée contient WordNet. L'appartenance d'un lemme à une classe est
-  une donnée propre de VerbNet, lue par `vn_appartenance/3` (lignée [verbnet, levin], PR 111) ; les lemmes des deux
-  ressources se comparent par la même normalisation, `cle_lemme/2`. Un lemme absent de VerbNet n'a pas de second
-  témoin : rien ne s'exclut pour lui.
-- **Une exclusion à une seule attestation** est enregistrée comme `exclusion_non_attestee(Contexte, Justification)`.
-  Elle sert au diagnostic, et n'est pas appliquée.
+- **Une ressource atteste ce qu'elle contient, pas ce qu'elle omet.** Un cadre transitif de « love » dans WordNet
+  atteste que « love » peut être transitif ; l'absence d'un cadre intransitif n'atteste pas qu'il ne peut pas l'être.
+  WordNet et VerbNet sont incomplets, et l'usage étend la valence (« he sneezed the napkin off the table »). Une
+  attestation positive peut créer ou appuyer une lecture ; seule une absence pourrait en exclure une, et une absence
+  ne prouve rien.
+- **Une exclusion par absence demande un inventaire clos.** Elle ne s'applique que dans un périmètre où l'inventaire de
+  la ressource est déclaré complet, avec sa justification et sa mesure, comme `bot` au § 2 (arbitrage Q-C du 25/12 :
+  la clôture d'un inventaire se justifie dans un périmètre explicite). L'accord de deux ressources sur une absence ne
+  suffit pas : il ne prouve ni leur indépendance ni leur exhaustivité (WOLF et DBnary). Aucun périmètre clos n'est
+  déclaré aujourd'hui, ni pour les cadres, ni pour les genres, ni pour les sens.
+- **Sans clôture, l'absence est une préférence.** Une exclusion qui reposerait sur une absence s'enregistre comme
+  `exclusion_non_attestee(Contexte, Justification)` et comme `prefere/2` pour l'autre lecture ; elle sert au
+  diagnostic et à l'ordre des propositions, jamais au calcul de ce qui est certifié.
+- **La valence se lit par lemme, non par sens,** quand elle sert de préférence ou, plus tard, dans un périmètre clos :
+  un lemme admet le passif dès qu'un de ses sens WordNet **ou** une classe VerbNet dont il est membre a un cadre
+  transitif (quantificateur du § 3.4). L'appartenance d'un lemme à une classe est une donnée propre de VerbNet, lue par
+  `vn_appartenance/3` (lignée [verbnet, levin], PR 111) ; les lemmes se comparent par `cle_lemme/2`. Deux ressources
+  dont l'une dérive de l'autre ne comptent qu'une fois (WOLF dérive de WordNet).
+- **Ce qui exclut sans ressource.** Restent dures sans condition les contraintes que le moteur tire de ses classes
+  fermées (auxiliaires, déterminants, prépositions, finies par nature : § 1), la projectivité de l'arbre, la logique
+  et ce que dit le texte (`identite_dite`). Une construction absente de la table de diathèse (§ 4.1) n'est pas exclue :
+  elle n'est pas lue, et la ligne s'abstient sur ce qu'elle porterait.
 
 ### 3.4 Les quantificateurs
 
@@ -196,7 +209,7 @@ Une table finie dit, pour chaque construction, quel dépendant réalise quel arg
 | --- | --- | --- |
 | actif fini | verbe fini, `nsubj`, `obj`, `iobj` | `nsubj` → a1 ; `obj` → a2 ; `iobj` → a3 |
 | passif périphrastique | `aux:pass`, `nsubj:pass` | `nsubj:pass` → a2 ; `obl:agent`, ou « by » / « par » en lecture agentive (§ 4.2) → a1 |
-| passif réduit | participe passé `acl`, `amod` ou apposé, sans auxiliaire | le nom modifié → a2 si le verbe n'a que des cadres transitifs ; → a1 s'il n'a que des cadres intransitifs ; un choix `argument` s'il a les deux (« fallen angel » : « fall » a aussi des cadres transitifs dans WordNet, 8, 10 et 11, donc le choix reste, et l'autre langue, « ange déchu », tranche ; la sélection ne fait que préférer) |
+| passif réduit | participe passé `acl`, `amod` ou apposé, sans auxiliaire | un choix `argument` {a1, a2} pour le nom modifié ; un cadre transitif attesté fait préférer a2, un cadre intransitif attesté fait préférer a1 ; aucune absence de cadre n'en retire un (§ 3.3). « fallen angel » : « fall » a des cadres des deux sortes (8, 10 et 11 sont transitifs) ; « ange déchu » et la sélection ne font que préférer |
 | participe présent, gérondif à sujet | `acl` ou `advcl` en -ing, participe présent | le nom modifié ou le sujet partagé → a1 ; `obj` → a2 |
 | composé à tête verbale | nom en -ing, modifieur en `compound` (« hermit reading », « witch burning ») | un choix `argument` {a1, a2} pour le modifieur ; les deux lectures sont canonisées vers l'événement |
 | nominalisation | nom relié à un verbe par un lien morphosémantique de type événement | génitif (« of », « de ») → choix {a1, a2} ; déterminant possessif → choix {a1, a2} ; « by » / « par » → a1 ; le nom devient l'événement du verbe (canonisation) |
@@ -210,12 +223,13 @@ introduire l'agent d'un participe passé (« aimé de tous », « couronné d'é
 ### 4.2 Les ambiguïtés de forme deviennent des choix
 
 - **La voix d'une forme en -ed** (prétérit ou participe passé : « set », « crowned ») est un choix `voix`
-  {actif, passif}. Le cadre l'élimine : un objet direct exclut le passif si le verbe n'a aucun cadre à deux objets ;
-  un verbe sans cadre transitif n'a pas de passif.
+  {actif, passif}. Les cadres attestés ordonnent ce choix ; aucun ne l'élimine par son absence (§ 3.3) : un objet
+  direct fait préférer l'actif, sauf cadre à deux objets attesté, et un verbe sans cadre transitif connu garde son
+  passif possible.
 - **« by » et « par »** ont toujours deux lectures, `argument` (a1) et `relation(by)` ; la préposition n'est jamais
-  réduite à `lieu` (P3, décision F-33). La lecture a1 n'existe qu'avec un passif ou un participe passé ; seul le
-  cadre l'élimine (pas de passif sans cadre transitif). La sélection et les expressions figées de la ressource
-  (« by night », « par terre ») ne font que préférer l'une des deux (§ 3.2).
+  réduite à `lieu` (P3, décision F-33). La lecture a1 n'existe qu'avec un passif ou un participe passé : c'est la
+  forme qui le dit. Le cadre, la sélection et les expressions figées de la ressource (« by night », « par terre ») ne
+  font que préférer l'une des deux (§ 3.2, § 3.3).
 - **Le rattachement** d'un complément prépositionnel ou d'un participe à un nom ou à un autre est un choix
   `structure`, borné par la projectivité de l'arbre.
 
@@ -226,11 +240,13 @@ cadres de WordNet (35 phrases-types, données par WordNet lui-même) donnent la 
 (« Somebody » ou « Something », une préférence) ; VerbNet, une fois intégré (D17), donne les rôles et les restrictions.
 Sans entrée : a1 → `agent`, a2 → `patient`, a3 → `destinataire`. C'est le comportement actuel, mais il devient la
 valeur par défaut d'une ressource, et non une règle du moteur. Un verbe dont la ressource dit qu'il n'a pas d'agent
-(un inaccusatif, comme « tomber » dans son sens intransitif) projette son a1 en `patient`.
+(un inaccusatif, comme « tomber » dans son sens intransitif) projette son a1 en `patient`. Un verbe sans entrée, ou
+dont l'entrée ne prévoit pas la construction lue, garde la lecture que la forme donne : la ressource ajoute des rôles,
+elle n'en retire pas.
 
 **Prérequis.** Les cadres verbaux de WordNet ne sont pas dans la base du moteur (`analyse_corrigee.pl`, l. 41, le
 dit). Ils sont dans la distribution Prolog de WordNet 3.0 (`wn_fr.pl`, 21 649 faits) et s'importent comme une
-ressource, avec sa mesure, sous D17. VerbNet est le second témoin de la valence ; ses restrictions de sélection ne sont qu'un indice (§ 3.2).
+ressource, avec sa mesure, sous D17. VerbNet est un second témoin positif de la valence (il atteste des cadres, son silence n'exclut rien, § 3.3) ; ses restrictions de sélection ne sont qu'un indice (§ 3.2).
 L'import des deux (cadres de WordNet et de VerbNet, avec leur provenance par lignée) est proposé par la PR 111
 (`docs/CADRES_VERBAUX.md`) ; la correspondance de VerbNet vers les sens de WordNet dépend des deux ressources et ne
 compte que pour un témoin.
@@ -256,9 +272,9 @@ principe, ou un fait de ressource. Les cadres cités sont ceux de `wn_fr.pl`.
 
 | Règle de la v0.7 | Principe ou fait | Où |
 | --- | --- | --- |
-| « Philyra beloved by Saturn » : le sujet est patient, « by » agent | passif réduit, table § 4.1 : le nom → a2 (« love » a les cadres 8 et 9, transitifs) ; « by » → a1 | moteur |
-| abstention si objet direct | choix `voix` ; l'objet exclut le passif par le `cadre`, sauf verbe à deux objets (cadre 14) | moteur et cadres |
-| formes ambiguës (« set », « come ») passives seulement avec « by » | choix `voix` ; le `cadre` élimine le passif d'un verbe sans cadre transitif. « come » a des cadres transitifs (8, 11) dans WordNet : le choix reste ouvert et la ligne s'abstient, ce qui est plus prudent que la v0.7 | moteur et cadres |
+| « Philyra beloved by Saturn » : le sujet est patient, « by » agent | passif réduit, table § 4.1 : choix {a1, a2} pour le nom, a2 préféré (« love » a les cadres 8 et 9, transitifs) ; « by » → choix {a1, relation(by)}, a1 préféré | moteur |
+| abstention si objet direct | choix `voix` ; l'objet fait préférer l'actif, sauf verbe à deux objets attesté (cadre 14) ; rien n'est exclu | moteur et cadres |
+| formes ambiguës (« set », « come ») passives seulement avec « by » | choix `voix`, toujours ouvert ; le `cadre` attesté l'ordonne. « come » a des cadres transitifs (8, 11) dans WordNet ; la ligne s'abstient, ce qui est plus prudent que la v0.7 | moteur et cadres |
 | liste de noms non agentifs après « by » | préférence `selection` (§ 3.2), avec il existe un sens : elle n'exclut rien ; « king », « mother », « man » ont un sens `noun.person` et sont préférés comme agents | ressource |
 | « by » de manière ou de temps (« by night », « by sea ») | expression figée de la ressource, qui fait préférer relation(by) ; la lecture a1 reste (la Nuit personnifiée), et la ligne ne certifie que ce qui est vrai dans les deux | ressource |
 | sujet hérité des verbes coordonnés, jamais sous une négation | coordination de prédicats (§ 4.1) ; la négation est un choix `portee`, jamais un partage implicite | moteur |
@@ -272,15 +288,17 @@ sens au lieu d'un seul (§ 3.4), et elle cherchait dans le moteur ce qui apparti
 formes irrégulières). Aucune des quatre listes de la v0.7 ne reste dans le moteur.
 
 **Ce qui reste à mesurer.** La sélection et les expressions figées ne font que préférer (§ 3.2). « by » garde donc
-ses deux lectures, sauf quand le cadre tranche, et la ligne ne certifie pas l'agent ; la lecture préférée est proposée.
+ses deux lectures, et le passif réduit garde le choix {a1, a2} : la ligne ne certifie ni l'agent ni le patient, et la
+lecture préférée est proposée.
 On perd du rappel certifié par rapport à la v0.7, sans perdre de justesse. La requalification se fait avec les critères de la v0.5, sur des cas neufs.
 
 ## 7. Ce qui reste hors d'atteinte
 
 - **La bonne lecture absente.** L'analyseur (Stanza pour les libellés, UDPipe pour les textes) est statistique. Si la
   bonne structure n'est pas parmi les choix qu'on en tire, aucune contrainte ne la retrouve.
-- **Les ressources ont des erreurs.** Un cadre manquant fait garder une lecture de trop (sûr) ; un cadre faux, attesté
-  par une seule ressource, n'exclut rien (§ 3.3). Deux ressources fausses de la même façon restent possibles.
+- **Les ressources ont des erreurs et des lacunes.** Un cadre manquant n'exclut rien (§ 3.3) ; un cadre faux ne fait
+  que préférer à tort. Une clôture déclarée à tort ferait exclure : c'est pourquoi chaque périmètre clos porte sa
+  justification et sa mesure.
 - **L'ambiguïté réelle demeure.** Quand rien ne tranche, la ligne s'abstient. C'est voulu, et le rappel en dépend.
 - **Ce que coûte la révision 1.1.** Les restrictions de sélection et les disjonctions de sortes n'excluaient déjà rien
   en 1.0 (un seul témoin, liste D22 non écrite), et P2 était déjà une préférence : rien ne change pour elles. Les
@@ -291,6 +309,12 @@ On perd du rappel certifié par rapport à la v0.7, sans perdre de justesse. La 
   « by land », « by water », « by moonlight » ou « by candlelight ». Les 1 120 libellés anglais où un participe est
   suivi de « by » gardaient déjà leurs deux lectures en 1.0, sauf par le cadre. Ces lignes s'abstiennent ou passent en
   propositions ; aucune conclusion fausse ne s'y ajoute.
+- **Ce que coûte la révision 1.2.** Aucun cadre n'est encore branché dans le lecteur (la diathèse est le second
+  incrément du fil de la lecture des libellés) : aucune conclusion produite aujourd'hui ne change. Le coût porte sur ce
+  que la diathèse aurait certifié : le rôle du nom dans un passif réduit, la voix d'une forme en -ed ambiguë, l'agent
+  de « by ». Ces lignes donnent des propositions ordonnées, non des codes certifiés, tant que le texte, une classe
+  fermée ou la logique ne tranchent pas, ou qu'un périmètre clos n'est pas déclaré et mesuré. Les 1 120 libellés
+  anglais où un participe est suivi de « by » en font partie.
 - **P3 demande une extension du langage des requêtes.** Garder la préposition ne demande rien (`relation(_, by, _)`
   existe) ; représenter la négation d'un atome ou une hiérarchie des relations demande une décision et une revue du
   noyau. Ce n'est pas un prérequis de cette spécification.

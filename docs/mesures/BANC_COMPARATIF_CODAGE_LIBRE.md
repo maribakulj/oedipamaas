@@ -555,9 +555,12 @@ plan qui décide**, pas le compte d'erreurs.
   compris, appartient à la vue nommée ; sinon la déclaration est refusée. De même, les codes tirés ont la même probabilité
   d'inclusion dans chaque famille demandée en sortie (quel que soit son niveau) et chaque langue, et dans chaque famille
   N3 du pool et chaque langue, sortie ou non ; sinon la déclaration est refusée.
-- **Outil de tirage du jeu indépendant.** Le plan appliqué par `outils/qualification/tirer_jeu_independant.py` n'est pas
-  vérifié (le script est fermé au développement) ; il ne sert à aucun tirage de qualification tant que ce point reste
-  ouvert (question portée à la propriétaire).
+- **Outil de tirage du jeu indépendant.** Vérifié le 25/12 par un agent à contexte séparé, sur données fictives :
+  `outils/qualification/tirer_jeu_independant.py` n'applique ni P1 ni P2 (notations stratifiées par division, arrondis
+  puis troncature lexicographique : certaines notations ont π = 0 ; π non écrite). Il ne sert à aucun tirage de
+  qualification ; le jeu du 27/11 qu'il a tiré est gardé en historique, scellé et intact (choix du 25/12, modifiable par
+  la propriétaire). L'outil conforme est `outils/qualification/tirer_codes_qualification.py` (P1, π et cellule écrites,
+  `docs/SPEC_TIRAGE_CODES_QUALIFICATION.md`, tests de simulation dans `outils/qualification/tests/`).
 - R2, R3 et R4 se calculent de la même façon (par texte pour R3, qui compte des textes).
 
 ### 7.4 Ce qui est publié, et sous quelle étiquette
