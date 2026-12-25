@@ -194,6 +194,14 @@ test(participes_amod) :-
 test(parfait_actif_by_reste_une_preposition) :-
     args(parfait, 7, A), assertion(A == [verbe(4, non)-pp(by)]).
 
+% deux coordinations dans la phrase : l'agent du premier passif est aussi celui du second, même quand une coordination
+% d'actifs vient avant (amendement, § 3 : « au passif, l'agent du premier est aussi celui du second »)
+test(agent_partage_au_dela_de_la_premiere_coordination) :-
+    args(deux_coordinations, 17, A), args(deux_coordinations, 11, B), args(deux_coordinations, 2, C),
+    sort([verbe(13, non)-pp(by), verbe(13, non)-sujet, verbe(15, non)-sujet], Attendu), assertion(A == Attendu),
+    assertion(B == [verbe(13, non)-objet, verbe(15, non)-objet]),
+    assertion(C == [verbe(3, non)-sujet, verbe(5, non)-sujet]).
+
 test(deterministe, [nondet]) :-
     ud(coord_passifs, Ms), findall(A, fonctions_d_argument(Ms, 8, A), As), assertion(As = [_]).
 
@@ -505,6 +513,26 @@ ud(coord_passifs,
     mot(7, by, by, 'ADP', [], 8, case, 33, 35),
     mot(8, angels, angel, 'NOUN', ['Number'='Plur'], 4, obl, 36, 42),
     mot(9, '.', '.', 'PUNCT', [], 4, punct, 42, 43)]).
+% The king stands and raises his sword, and the saint is crowned and adorned by angels.
+ud(deux_coordinations,
+   [mot(1, 'The', the, 'DET', ['Definite'='Def', 'PronType'='Art'], 2, det, 0, 3),
+    mot(2, king, king, 'NOUN', ['Number'='Sing'], 3, nsubj, 4, 8),
+    mot(3, stands, stand, 'VERB', ['Mood'='Ind', 'Number'='Sing', 'Person'='3', 'Tense'='Pres', 'VerbForm'='Fin'], 0, root, 9, 15),
+    mot(4, and, and, 'CCONJ', [], 5, cc, 16, 19),
+    mot(5, raises, raise, 'VERB', ['Mood'='Ind', 'Number'='Sing', 'Person'='3', 'Tense'='Pres', 'VerbForm'='Fin'], 3, conj, 20, 26),
+    mot(6, his, he, 'PRON', ['Gender'='Masc', 'Number'='Sing', 'Person'='3', 'Poss'='Yes', 'PronType'='Prs'], 7, 'nmod:poss', 27, 30),
+    mot(7, sword, sword, 'NOUN', ['Number'='Sing'], 5, obj, 31, 36),
+    mot(8, ',', ',', 'PUNCT', [], 13, punct, 36, 37),
+    mot(9, and, and, 'CCONJ', [], 13, cc, 38, 41),
+    mot(10, the, the, 'DET', ['Definite'='Def', 'PronType'='Art'], 11, det, 42, 45),
+    mot(11, saint, saint, 'NOUN', ['Number'='Sing'], 13, 'nsubj:pass', 46, 51),
+    mot(12, is, be, 'AUX', ['Mood'='Ind', 'Number'='Sing', 'Person'='3', 'Tense'='Pres', 'VerbForm'='Fin'], 13, 'aux:pass', 52, 54),
+    mot(13, crowned, crown, 'VERB', ['Tense'='Past', 'VerbForm'='Part', 'Voice'='Pass'], 3, conj, 55, 62),
+    mot(14, and, and, 'CCONJ', [], 15, cc, 63, 66),
+    mot(15, adorned, adorn, 'VERB', ['Tense'='Past', 'VerbForm'='Part'], 13, conj, 67, 74),
+    mot(16, by, by, 'ADP', [], 17, case, 75, 77),
+    mot(17, angels, angel, 'NOUN', ['Number'='Plur'], 13, obl, 78, 84),
+    mot(18, '.', '.', 'PUNCT', [], 3, punct, 84, 85)]).
 % The boy was stripped and beaten by soldiers.
 ud(coord_aux_partage,
    [mot(1, 'The', the, 'DET', ['Definite'='Def', 'PronType'='Art'], 2, det, 0, 3),

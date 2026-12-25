@@ -220,9 +220,10 @@ sujet_propre(Mots, V) :-
     member(mot(_, _, _, _, _, V, R, _, _), Mots),
     ( relation_base(R, nsubj) ; relation_base(R, csubj) ; R == expl ; R == 'expl:subj' ), !.
 
-% V2 coordonné au verbe V1
+% V2 coordonné au verbe V1. Sans coupure : avec V2 libre (règle 5), toutes les coordinations de la phrase sont examinées,
+% pas seulement la première
 coordonne(Mots, V2, V1) :-
-    member(mot(V2, _, _, 'VERB', _, V1, R, _, _), Mots), relation_base(R, conj), verbe(Mots, V1), !.
+    member(mot(V2, _, _, 'VERB', _, V1, R, _, _), Mots), relation_base(R, conj), verbe(Mots, V1).
 
 forme_participe(Mots, V, Forme) :-
     traits(Mots, V, Traits),

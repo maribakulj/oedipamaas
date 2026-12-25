@@ -13,8 +13,10 @@
     information, compté » ; « le jeton qui commence au début de l'occurrence, sinon celui qui le contient ; sinon
     occurrence non alignée »).
 
-    Non couvert : « pronom he/she : somebody ; it : something ou it ». Le lecteur du moteur ne donne aucun rôle à un sujet
-    pronom, la règle n'est pas atteignable par la commande.
+    Amendement daté (PREINSCRIPTION_AMENDEMENT_2512.json), lu dans le monde 3 : « quand le lecteur ne donne aucun a1, un
+    pronom personnel sujet lu dans l'arbre UD le réalise » (he : somebody) ; « si une seule des positions ou un seul des
+    verbes dont le nom est argument laisse la position libre, l'occurrence n'a aucune restriction attendue » ; « un verbe
+    sans classe n'ajoute rien ».
 
     Graine des générateurs : fixée (20261225) et variable (OEDIPAMAAS_GRAINE_SEL, 7 par défaut).  */
 :- use_module(library(plunit)).
@@ -60,9 +62,13 @@ lemmes_pleins(P, Ls) :- findall(L, ( member(m(_, L0, U, _, _), P), plein(U), dow
 lexique_et_arbres(Textes, Langue, Table) :-
     findall(phrase(Ts),
             ( member(t(_, Langue, Ps), Textes), member(P, Ps),
-              findall(t(F, L, U, H, R, "_"), member(m(F, L, U, H, R), P), Ts) ),
+              findall(t(F, L, U, H, R, Traits), ( member(m(F, L, U, H, R), P), traits_factices(F, Traits) ), Ts) ),
             Table0),
     sort(Table0, Table).
+
+% les traits CoNLL-U des formes factices : aucun, sauf le pronom personnel (tel qu'UDPipe l'étiquette)
+traits_factices('He', "Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs") :- !.
+traits_factices(_, "_").
 
 id_wn(Offset, P, Id) :- atomic_list_concat(['wn30:', Offset, -, P], Id).
 
@@ -429,6 +435,57 @@ test(lemme_sans_candidat_compte_au_manifeste) :-
     assertion(\+ memberchk(["en", "v", "read"], Ma.lemmes_sans_candidat)).
 
 :- end_tests(classer_roles).
+
+% =====================================================================================================================
+% Monde 3 : ce que l'outil fait du module (sujet pronom ; union avec une position libre)
+% =====================================================================================================================
+
+monde_pronom_et_union(monde(Textes, Occs, [], Sens, K, Cadres, Noms, Verbes, aucune)) :-
+    Pronom = [m('He', he, 'PRON', 2, nsubj), m(reads, read, 'VERB', 0, root), m(a, a, 'DET', 4, det),
+              m(book, book, 'NOUN', 2, obj), m('.', '.', 'PUNCT', 2, punct)],
+    deux_verbes(sees, see, Libre), deux_verbes(sleeps, sleep, SansClasse),
+    Textes = [ t(g1, en, [Pronom]), t(u1, en, [Libre]), t(u2, en, [SansClasse]) ],
+    Occs = [ o('o-il-lit', g1, v, read, mot(1, 2)), o('o-man-libre', u1, n, man, mot(1, 2)),
+             o('o-man-sans-classe', u2, n, man, mot(1, 2)) ],
+    maplist([N, I]>>id_wn(N, n, I), ['10000001', '09000003', '06000001', '09000002'], [Person, Object, Book, Imaginary]),
+    maplist([N, I]>>id_wn(N, v, I), ['00000100', '00000200', '00000300', '00000400'], [V1, V2, V3, V4]),
+    Sens = [ s(en, v, read, [V1-1, V2-2, V3-3, V4-4]), s(en, n, man, [Object-1, Person-2]) ],
+    K = [ k(en, n, man, Person), k(en, n, book, Book), k(en, n, book, Imaginary) ],
+    cadres_factices(Cadres0),
+    % une classe dont le sujet n'a aucune restriction de sélection déclarée
+    append(Cadres0, [ vn_classe('see-30', aucune, x), vn_appartenance('see-30', see, x), vn_role('see-30', 'Experiencer', et([]), x),
+                      vn_cadre('see-30', 1, [f(sujet, role('Experiencer', [])), verbe], x) ], Cadres),
+    noms(Noms), verbes(Verbes).
+
+% « The man eats and Vs . » : le sujet de « eats » (animé attendu) est aussi celui du verbe coordonné
+deux_verbes(Forme, Lemme,
+    [m('The', the, 'DET', 2, det), m(man, man, 'NOUN', 3, nsubj), m(eats, eat, 'VERB', 0, root), m(and, and, 'CCONJ', 5, cc),
+     m(Forme, Lemme, 'VERB', 3, conj), m('.', '.', 'PUNCT', 3, punct)]).
+
+:- dynamic resultat_pronom_et_union/1.
+monter_pronom_et_union :-
+    retractall(resultat_pronom_et_union(_)), monde_pronom_et_union(M), construire(M, R),
+    assertz(resultat_pronom_et_union(R)).
+
+gu(Occ, Politique, G) :- resultat_pronom_et_union(R), groupes(R, Occ, Politique, G).
+iu(Occ, I) :- resultat_pronom_et_union(R), info(R, Occ, I).
+
+:- begin_tests(classer_pronom_et_union, [setup(monter_pronom_et_union)]).
+
+% « He » : somebody. Sens 1 (somebody, objet) compatible ; 3 sans cadre de « read » ; 2 (sans objet) et 4 (sujet something)
+% incompatibles. Sans le pronom, le sens 4 serait compatible lui aussi.
+test(sujet_pronom_realise_a1, G-C-D == [[1], [3], [2, 4]]-oui-oui) :-
+    gu('o-il-lit', roles, G), iu('o-il-lit', i(_, _, _, _, _, C, D)).
+
+% un verbe dont la classe laisse le sujet libre rend libre l'union : aucune restriction, malgré « eats »
+test(position_libre_d_un_autre_verbe_libere_l_union, G-C-D == [[1, 2]]-non-non) :-
+    gu('o-man-libre', selection, G), iu('o-man-libre', i(_, _, _, C, D, _, _)).
+
+% témoin : un verbe sans classe n'ajoute rien et ne libère pas
+test(verbe_sans_classe_ne_libere_pas, G-C-D == [[2], [1]]-oui-oui) :-
+    gu('o-man-sans-classe', selection, G), iu('o-man-sans-classe', i(_, _, _, C, D, _, _)).
+
+:- end_tests(classer_pronom_et_union).
 
 % =====================================================================================================================
 % Propriété : sur des textes tirés, les frères sont exactement les autres occurrences du même (texte, langue, catégorie,

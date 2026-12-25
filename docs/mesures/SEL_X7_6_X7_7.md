@@ -336,3 +336,19 @@ coordination avec un prédicat non verbal, verbe sans classe VerbNet (il n'ajout
 
 **À savoir avant de remesurer.** La position libre réduit la couverture : sur les 4 577 lemmes de VerbNet, le sujet
 reste restreint pour 3 167 et l'objet pour 1 961. Le seuil de couverture de 10 % n'est pas acquis.
+
+## Correction après la revue de l'amendement (25/12, avant la remesure)
+
+La revue de `5ee6d8bd` relève un point majeur : la règle « au passif, l'agent du premier verbe est aussi celui du
+second » ne valait que pour la première coordination de la phrase (coupure dans `coordonne/3`). La coupure est retirée.
+Un test à deux coordinations, sur la sortie réelle d'UDPipe, le vérifie (« The king stands and raises his sword, and the
+saint is crowned and adorned by angels. »). Deux emplois du module par l'outil, que la revue montrait non testés (sujet
+pronom ; union avec une position libre), ont leurs tests dans `test_classer_x7_67.pl`. Correction faite avant toute
+mesure sur le tirage 2.
+
+**Conséquence déclarée des conjonctions insatisfiables (non modifiées, préinscrites).** Quand l'union des attentes ne
+contient qu'une conjonction qu'aucun synset ne satisfait (`animate` ET `organization`, `concrete` ET `organization`),
+tous les sens WordNet sont « incompatibles » (clé 2) et les sens sans synset (AAT, sens ouverts DBnary) « inconnus »
+(clé 1) : **ces derniers passent devant tous les sens WordNet**. L'attente ne s'abstient pas. La revue compte 21 lemmes
+anglais dont le sujet est dans ce cas (`control`, `detain`, `enforce`, `get out`, `pay`…) et 2 pour un `pp(to)`
+(`count`, `matter`).
