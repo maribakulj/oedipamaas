@@ -36,9 +36,13 @@
                                            formule de N0 ; F la formule de N, ou l'atome aucune ; Limites triées, sans doublon ;
                                            Info = info(Causes, NbTop, NbOu) pour la mesure (affiner_formule/7)
       coupes_des_marques(+N, +L, +Net, +Marques, -Alts)   les positions de coupe des marques alternative(_)
+      regions_facultatives(+Langue, +Ph, -Ids)            les mots (indices dans la première phrase de Ph) des régions de fréquence et
+                                           d'option, telles que la règle les calcule, quel que soit le palier actif. Lecture seule : la
+                                           coordination des classes n'y exige aucun conjoint (docs/preuves/COORDINATION_DE_CLASSE.md)
     Une anomalie (exception, N non bien formée) laisse la ligne telle quelle et s'écrit sur la sortie d'erreur : elle n'est jamais tue.
 */
-:- module(necessaire_separee, [ affiner_compilation/2, affiner_formule/6, affiner_formule/7, affiner_ligne/6, coupes_des_marques/5, paliers_actifs/1 ]).
+:- module(necessaire_separee, [ affiner_compilation/2, affiner_formule/6, affiner_formule/7, affiner_ligne/6, coupes_des_marques/5, paliers_actifs/1,
+                                regions_facultatives/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -296,6 +300,18 @@ effets_proposition(L, Ws, Coupes, E) :-
         effet_frequence(Ws, N, I, F, E)
     ;   effet_conjonction(L, Ws, N, Claimed, Coupes, E)
     ).
+
+% regions_facultatives(+L, +Ph, -Ids) : l'union des régions de fréquence (F) et d'option (O) des propositions de la première phrase ;
+% Ids : les indices des mots, triés. Les alternatives (A) n'en sont pas : « or » est une disjonction, lue comme telle ailleurs.
+regions_facultatives(L, Ph, Ids) :-
+    must_be(oneof([en, fr]), L),
+    propositions(Ph, Props),
+    findall(I, ( member(Ws, Props), effets_proposition(L, Ws, [], E), region_facultative(E, Rs), member(1-I, Rs) ), Ids0),
+    sort(Ids0, Ids).
+
+region_facultative(reg(Ids, _, Cause), Ids) :- cause_facultative(Cause).
+cause_facultative(frequence(_, _)).
+cause_facultative(option(_)).
 
 % --- Les options (O) : « with or without X », « or not », « not necessarily », « at will » ---
 

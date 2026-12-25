@@ -88,7 +88,10 @@
     (compiler/3 : appliquer_coordination/3 ; compiler_avec_voisins/3 et compiler_tout.pl : corriger_coordination/3, après les étapes
     d'ensemble). Portée douteuse (coordinateurs mêlés, marqueur d'exception, expression figée de la ressource lexicale) : la
     suffisante est inchangée et la ligne est partielle (portee_coordination_ambigue, coordination_sous_exception,
-    coordination_figee).
+    coordination_figee). La ligne est aussi partielle quand la conjonction lue n'est pas celle de tous les termes (segments
+    juxtaposés ou rattachés sous un conjoint, terme sans lecture : coordination_incomplete) et quand un « et » n'est couvert par
+    aucune chaîne conjonctive (coordination_non_analysee). Les conjoints d'une région de fréquence ou de facultatif ne sont
+    jamais exigés. Rien ne s'applique à une ligne non_prise_en_charge ou invalide.
 */
 :- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, version_union/3,
                                 corriger_coordination/3, controler_morphologie/0, lecture_corrigee/3 ]).
@@ -117,7 +120,7 @@ compiler(N, L, Compilation) :-
 
 % compiler_sans_coordination(+N, +L, -Compilation, -Coordination) : la compilation avec l'union des classes, sur laquelle les
 % gardes et les étapes d'ensemble décident comme avant, et la coordination à appliquer ensuite (corriger_coordination/3).
-% Coordination : aucune | renforcee(Suffisante) | abstention(Raisons). Réservé aux traitements d'ensemble : compiler/3 et
+% Coordination : aucune | appliquer(Suffisante, Raisons), Suffisante = inchangee | renforcee(Formule). Réservé aux traitements d'ensemble : compiler/3 et
 % compiler_avec_voisins/3 sont les interfaces d'une ligne.
 compiler_sans_coordination(N, L, Compilation, Coordination) :-
     compiler_brute(N, L, C0),
@@ -132,7 +135,7 @@ separer_coordination(compilation(N, L, T, S, Ne, St, Rs0, Fa), compilation(N, L,
 
 % version_union(+Compilation, -Union, -Coordination) : d'une compilation rendue par compiler/3, la compilation sur l'union et la
 % coordination à appliquer après les étapes d'ensemble. compiler/3 ne change une ligne qu'en y laissant la note
-% renforcee(coordination_de_classe) ou une raison d'abstention : seules ces lignes sont recompilées
+% renforcee(coordination_de_classe) ou une raison de la coordination : seules ces lignes sont recompilées
 version_union(C, Union, Coordination) :-
     C = compilation(N, L, _, _, _, _, Raisons, _),
     (   member(R, Raisons), marque_de_coordination(R)
@@ -143,6 +146,8 @@ marque_de_coordination(renforcee(coordination_de_classe)).
 marque_de_coordination(portee_coordination_ambigue).
 marque_de_coordination(coordination_sous_exception).
 marque_de_coordination(coordination_figee).
+marque_de_coordination(coordination_incomplete).
+marque_de_coordination(coordination_non_analysee).
 
 % corriger_coordination(+Compilations0, +Coordinations, -Compilations) : la dernière étape d'ensemble : la coordination de
 % chaque ligne, puis C8 et C9 une seconde fois sur les suffisantes changées (docs/RENFORCEMENT_SUFFISANTE.md, § 2, R6 : les
@@ -151,7 +156,7 @@ marque_de_coordination(coordination_figee).
 % ensuite les raisons finales (renforcement:controler_compilations/1), avant de rendre ou d'écrire la liste
 corriger_coordination(Cs0, Coordinations, Cs) :-
     maplist(appliquer_coordination, Coordinations, Cs0, Cs1),
-    (   memberchk(renforcee(_), Coordinations)
+    (   memberchk(appliquer(renforcee(_), _), Coordinations)
     ->  fidelite:corriger_voisinage(Cs1, Cs2),
         maplist(ajouter_raisons_nouvelles, Cs1, Cs2, Cs)
     ;   Cs = Cs1
@@ -160,20 +165,27 @@ ajouter_raisons_nouvelles(compilation(N, L, T, S, Ne, _, Rs1, Fa), compilation(N
                           compilation(N, L, T, S, Ne, St, Rs, Fa)) :-
     subtract(Rs2, Rs1, Neuves), append(Rs1, Neuves, Rs).
 
-% appliquer_coordination(+Coordination, +Compilation0, -Compilation) : R5, la suffisante renforcée garde son statut et porte
-% la note renforcee(coordination_de_classe) ; R3, quand la portée est douteuse la suffisante ne change pas, la ligne est
-% « partielle » et la raison est nommée (une ligne déjà partielle la reçoit aussi ; une ligne non prise en charge ou invalide
-% ne change pas)
+% appliquer_coordination(+Coordination, +Compilation0, -Compilation) : ne touche que les lignes compilee et partielle (une
+% ligne non prise en charge ou invalide ne change pas, sans note ni raison). R5 : la suffisante renforcée porte la note
+% renforcee(coordination_de_classe) et ne change pas à elle seule le statut. Toute raison de la coordination (R3, incomplétude,
+% « et » non analysé) rend la ligne partielle et s'ajoute, même à une ligne déjà partielle
 appliquer_coordination(aucune, C, C).
-appliquer_coordination(abstention(Ra), compilation(N, L, T, S, Ne, St0, Rs0, Fa), compilation(N, L, T, S, Ne, St, Rs, Fa)) :-
-    (   memberchk(St0, [compilee, partielle]) -> St = partielle, append(Rs0, Ra, Rs) ; St = St0, Rs = Rs0 ).
-appliquer_coordination(renforcee(F), compilation(N, L, T, S0, Ne, St, Rs0, Fa0), compilation(N, L, T, S, Ne, St, Rs, Fa)) :-
-    (   S0 = requete(Id, _), St \== invalide
-    ->  S = requete(Id, F),
-        (   requetes:bien_formee(S, []) -> true ; throw(error(coordination_mal_formee(N-L, F), context(appliquer_coordination/3, _))) ),
-        append(Rs0, [renforcee(coordination_de_classe)], Rs), famille(T, F, Fa)
-    ;   S = S0, Rs = Rs0, Fa = Fa0
+appliquer_coordination(appliquer(Suffisante, Ra), C0, C) :-
+    C0 = compilation(N, L, T, S0, Ne, St0, Rs0, Fa0),
+    (   memberchk(St0, [compilee, partielle])
+    ->  renforcer(Suffisante, N-L, T, S0, Fa0, S, Fa, Notes),
+        ( Ra == [] -> St = St0 ; St = partielle ),
+        append([Rs0, Notes, Ra], Rs),
+        C = compilation(N, L, T, S, Ne, St, Rs, Fa)
+    ;   C = C0
     ).
+
+renforcer(inchangee, _, _, S, Fa, S, Fa, []).
+renforcer(renforcee(F), Ligne, T, S0, _, requete(Id, F), Fa, [renforcee(coordination_de_classe)]) :-
+    (   S0 = requete(Id, _), requetes:bien_formee(requete(Id, F), []) -> true
+    ;   throw(error(coordination_mal_formee(Ligne, S0-F), context(appliquer_coordination/3, _)))
+    ),
+    famille(T, F, Fa).
 
 % compiler_sans_garde_l11s(+N, +L, -Compilation) : INTERNE (non exporté ; appelé par fidelite:lever_verbes_seuls/3, qui décide B4 sur l'ensemble et ne
 % l'appelle que pour une ligne qui vérifie B1 à B3 et n'a aucune collision). compiler/3 SANS la garde evenement_sans_participant(V) (L11s, lot 1),
@@ -336,7 +348,7 @@ compiler_(N, L, genre, genre, F, F, Rs) :- !,
     % C3 : seuls les mots de genre sont des prédicats sur l'œuvre ; tout autre mot plein (ou nom) est une condition de figuration
     % (le sujet du genre, « portraits of Christ ») que genre/1 n'exprime pas
     garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rc3),
-    coordination_de_genre(N, L, F, Coordination),
+    coordination_de_genre(N, L, Ex, F, Coordination),
     append(Rc3, Coordination, Rs).
 compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
@@ -383,26 +395,34 @@ avec_aspects(F0, Gs, et([F0|Gs])).
 % coordination(C) parmi les raisons de compiler_/7 (extraire_coordination/3) : [] sans changement.
 
 % coordination_de_classe(+L, +Mots, +Definis, +Segments, +Alternatives, +Aspects, +SuffisanteUnion, -Marqueur) :
-% Segments, les segments distribués (un à un ceux que numérote definitions:analyser_coordination/4) ; Alternatives, les
-% Conditions-Raisons-Segment lues ; un terme dont aucun segment n'a de condition ne s'exige pas
+% Segments, les segments distribués (un à un ceux que numérote definitions:analyser_coordination/5) ; Alternatives, les
+% Conditions-Raisons-Segment lues
 coordination_de_classe(L, Ms, Ws, Ss, Alts, Gs, F, Marqueur) :-
-    definitions:analyser_coordination(L, Ms, Ws, Analyse),
+    definitions:analyser_coordination(L, Ms, Ws, Conjonction, Ra0),
     findall(I-Fa, ( member(Cs-_-S, Alts), nth1(I, Ss, S0), S0 == S, et_ou_un(Cs, Fa) ), Paires),
-    marqueur_de_coordination(Analyse, Paires, Gs, F, Marqueur).
+    suffisante_de_classe(Conjonction, Paires, Gs, F, Suffisante, Ra1),
+    marqueur(Suffisante, Ra0, Ra1, Marqueur).
 
-% Paires : numéro de segment - sa formule
-marqueur_de_coordination(aucune, _, _, _, []).
-marqueur_de_coordination(abstention(Rs), _, _, _, [coordination(abstention(Rs))]).
-marqueur_de_coordination(conjonction(Termes, Hors), Paires, Gs, F, Marqueur) :-
+% le marqueur de ce qui s'applique après les étapes d'ensemble : [] quand rien ne change
+marqueur(Suffisante, Ra0, Ra1, Marqueur) :-
+    append(Ra0, Ra1, Ra2), sort(Ra2, Ra),
+    (   Suffisante == inchangee, Ra == [] -> Marqueur = [] ; Marqueur = [coordination(appliquer(Suffisante, Ra))] ).
+
+% Paires : numéro de segment - sa formule. Un terme dont aucun segment n'a de condition ne peut pas être exigé : la
+% conjonction lue n'est alors pas celle de la liste (coordination_incomplete), et avec moins de deux termes rien ne s'exige
+suffisante_de_classe(aucune, _, _, _, inchangee, []).
+suffisante_de_classe(conjonction(Termes, Hors), Paires, Gs, F, Suffisante, Ra) :-
     findall(Fas, ( member(T, Termes), formules_des_segments(T, Paires, Fas), Fas \== [] ), Fass),
+    length(Termes, Nt), length(Fass, Nl),
+    (   Nl < Nt -> Ra = [coordination_incomplete] ; Ra = [] ),
     (   Fass = [_, _|_]
     ->  maplist(ou_ou_un, Fass, Ts0),
         termes_separes(Ts0, Ts),
         formules_des_segments(Hors, Paires, Fh),
         (   Fh == [] -> F0 = et(Ts) ; ou_ou_un([et(Ts)|Fh], F0) ),
         avec_aspects(F0, Gs, Fr),
-        ( Fr == F -> Marqueur = [] ; Marqueur = [coordination(renforcee(Fr))] )
-    ;   Marqueur = []
+        ( Fr == F -> Suffisante = inchangee ; Suffisante = renforcee(Fr) )
+    ;   Suffisante = inchangee
     ).
 formules_des_segments(Is, Paires, Fs) :- findall(F, ( member(I, Is), memberchk(I-F, Paires) ), Fs).
 
@@ -425,22 +445,26 @@ renommer_terme(_, T, T).
 % le genre : la suffisante d'union est « genre(M1) ou genre(M2)… » (la nécessaire) ; les termes d'une coordination sont
 % exigés, comme les groupes de la définition (chaque alternative d'un terme avec tous ses mots de genre) ; les unités hors
 % des termes (aspects, parenthèses, héritage) restent des alternatives
-coordination_de_genre(N, L, F, Marqueur) :-
-    definitions:definition(N, L, def(_, Ex, _, Cs, _)),
+coordination_de_genre(N, L, Ex, F, Marqueur) :-
     libelles_lus:partie(N, L, 1, _, _, _, Ph), definitions:mots(Ph, Ms),
-    definitions:analyser_coordination(L, Ms, Ms, Analyse),
-    marqueur_de_genre(Analyse, Ex, Cs, F, Marqueur).
-marqueur_de_genre(aucune, _, _, _, []).
-marqueur_de_genre(abstention(Rs), _, _, _, [coordination(abstention(Rs))]).
-marqueur_de_genre(conjonction(_, _), Ex, Cs, F, Marqueur) :-
-    (   memberchk(coordination_de_classe(K, _), Cs),
-        length(Groupes, K), append(Groupes, Reste, Ex),
-        maplist(genres_du_groupe, Groupes, Fss), \+ memberchk([], Fss)
+    definitions:analyser_coordination(L, Ms, Ms, Conjonction, Ra0),
+    suffisante_de_genre(Conjonction, N-L, Ex, F, Suffisante, Ra1),
+    marqueur(Suffisante, Ra0, Ra1, Marqueur).
+
+suffisante_de_genre(aucune, _, _, _, inchangee, []).
+suffisante_de_genre(conjonction(Termes, _), N-L, Ex, F, Suffisante, Ra) :-
+    definitions:groupes_de_la_partie_propre(N, L, genre, Union, Groupes),
+    (   append(Groupes, Reste, Ex) -> true
+    ;   throw(error(definition_incoherente(N-L, Ex), context(suffisante_de_genre/6, _)))
+    ),
+    length(Termes, Nt), length(Groupes, K),
+    (   Groupes \== Union, maplist(genres_du_groupe, Groupes, Fss), \+ memberchk([], Fss)
     ->  maplist(ou_ou_un, Fss, Ts),
         findall(G, ( member(un_de(As), Reste), genre_d_alternatives(As, G) ), Hs0), sort(Hs0, Hs),
         (   Hs == [] -> Fr = et(Ts) ; ou_ou_un([et(Ts)|Hs], Fr) ),
-        ( Fr == F -> Marqueur = [] ; Marqueur = [coordination(renforcee(Fr))] )
-    ;   Marqueur = []
+        ( Fr == F -> Suffisante = inchangee ; Suffisante = renforcee(Fr) ),
+        ( K < Nt -> Ra = [coordination_incomplete] ; Ra = [] )
+    ;   Suffisante = inchangee, Ra = [coordination_incomplete]
     ).
 % les alternatives d'un terme : chacune, la conjonction de ses mots de genre (celles qui n'en ont pas ne se disent pas)
 genres_du_groupe(un_de(As), Fs) :-

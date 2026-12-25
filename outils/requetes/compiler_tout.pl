@@ -39,7 +39,7 @@
     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
 
     Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md) : après le lot 3, requetes_iconclass:corriger_coordination/3 applique la suffisante
-    renforcée (note renforcee(coordination_de_classe)) et les abstentions, puis repasse C8 et C9 sur les suffisantes changées ; les raisons acquises avant restent.
+    renforcée (note renforcee(coordination_de_classe)) et les raisons de la coordination, puis repasse C8 et C9 sur les suffisantes changées ; les raisons acquises avant restent.
 
     F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3 et la coordination) passent par renforcement:controler_compilations/1 AVANT l'ouverture
     de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),

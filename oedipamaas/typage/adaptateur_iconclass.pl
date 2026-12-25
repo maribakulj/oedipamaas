@@ -535,10 +535,11 @@ classifieur(P, L, Texte, Et, Resultats, C) :-
 tete_de_resultat(tete(J, W), A-W) :- ancre_jeton(J, A).
 tete_de_resultat(compose(Seg, W), A-W) :- maplist(ancre_jeton, Seg, As), ( As = [A] -> true ; A = As ).
 
-% les têtes se lisent sur l'union, sans la coordination renforcée des définitions (R7 ; definitions:exigences_en_union/2)
+% les têtes se lisent sur l'union, sans la coordination renforcée des définitions (R7 ; definitions:exigences_en_union/4)
 definition_classe(P, L, Alts) :-
-    definitions_index:definition(P, L, def(classe, Exige, C, Cs, Ms)),
-    definitions:exigences_en_union(def(classe, Exige, C, Cs, Ms), [un_de(Alts)]).
+    definitions_index:definition(P, L, Def),
+    Def = def(classe, _, _, _, _),
+    definitions:exigences_en_union(P, L, Def, [un_de(Alts)]).
 
 % --- le côté français ------------------------------------------------------------------------------------------------------
 
