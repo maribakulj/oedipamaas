@@ -1453,8 +1453,9 @@ au_sens(genre(_), S, genre(noeud(S))).
 % ne tient pas l'enfant » contre le rôle de « la femme tient l'enfant »)
 conteste(K, M, Ai, Ap) :- M:langues(LT, _), base(M, Ai, Ap, B), once(appui_(K, M, LT, B, neg, _, _)), !.
 conteste(K, M, Ai, Ap) :- porteur(M, Ai, Ap, E), porteur_nie(K, M, E), !.
-conteste(K, M, Ai, _) :-
-    ( Ai = role(V, _, _) ; Ai = complement(V, _, _) ),
+conteste(K, M, role(V, _, _), _) :-
+    M:langues(LT, _), M:evenement(V, W, _), once(appui_(K, M, LT, evenement(V, W), neg, _, _)), !.
+conteste(K, M, complement(V, _, _), _) :-
     M:langues(LT, _), M:evenement(V, W, _), once(appui_(K, M, LT, evenement(V, W), neg, _, _)), !.
 porteur(_, Ai, appui(_, E, _, _), E) :- Ai \= genre(_).     % le genre : sa prémisse est sa propre assertion
 porteur(M, relation(_, _, _), appui(A, _, _, _), E2) :- M:relation(A, _, _, E2, _).
