@@ -3,6 +3,11 @@
     SPECIFICATION (fait foi) : docs/CAMPAGNE_B_RP.md (copie de SPEC_RP.md), v1 (25/12) citee par « § 1 » a « § 4 », I-P1 a I-P4, et
     amendement v2 (25/12) cite par « § 6 ». Les attendus changes par le § 6 gardent l'ancien attendu en commentaire (« v1 : »).
     D2 (R-C, R-K, D-a, D-c, D-d) : docs/CAMPAGNE_B_LOT1.md (v4). Les valeurs attendues viennent de ces deux textes et de rien d'autre.
+    MISE A JOUR v3.1 (§ 7 I-P1', § 7.1 « Tests de la v2 ») : « aucune cle ajoutee » devient « seules les formes de R-P3 sont ajoutees ».
+    Les retraits, « aucune cle de X seul », « aucune liste videe », « Kn garde » et les fiches non relationnelles (identite stricte)
+    sont inchanges. Les anciens attendus changes sont gardes en commentaire (« v2 : »). R-P3 dans ces fiches : les mots cles
+    relationnels de la fiche (tableau du § 4, listes ecrites dans ligne/5) et l'alternant du genitif anglais (« X'S R » <-> « R OF X »,
+    liste anglaise seulement, egal_rp3/5) ; un nom a virgule ne recoit pas d'alternant.
     Ecrits SANS lire l'implementation de R-P (branche claude/rp-travail) pour la v1 ; la mise a jour du § 6 a ete faite apres lecture
     de son interface (noms, appels a WOLF), sans tirer aucun attendu de ses sorties.
 
@@ -29,7 +34,8 @@
       rp_types        type classe / attribut : inchange ; recit : applique.
       rp_amendement_v2  § 6 : meme relation (traduction), cle qui contient R, variante entre parentheses, D-d retire, WOLF absent.
       rp_metamorphique  I-P2 : meme fiche, Kn rendu non relationnel ou type change : liste identique a l'etat d'avant.
-      rp_generateur   200 cas tires, oracle : avant moins les cles du possesseur (I-P1, I-P2, retrait). */
+      rp_i_p1_prime   le comparateur des attendus v3 lui-meme (positif, negatif, limite) : il n'est pas vide.
+      rp_generateur   200 cas tires, oracle : avant moins les cles du possesseur, plus l'alternant anglais (I-P1', I-P2). */
 :- dynamic iconclass:mot_cle/3, iconclass:libelle/3, iconclass:n/1, iconclass:enfant/3, libelles_lus:partie/7.
 :- dynamic wordnet:s/6, wordnet:lexfile/2, wordnet:hyp/2, wordnet:ins/2, wordnet:exc/3, wordnet:fr/3, ressources:wolf/2.
 :- multifile user:file_search_path/2.
@@ -149,11 +155,37 @@ egal(Contexte, Obtenu, Attendu) :-
     (   meme(Obtenu, Attendu) -> true
     ;   format(user_error, "~w : obtenu ~q, attendu ~q~n", [Contexte, Obtenu, Attendu]), fail ).
 
+% ---------------- I-P1' (§ 7) : « aucune cle n'est ajoutee sauf les formes de R-P3 ; aucune liste n'est videe ; Kn est garde » ----------------
+% l'alternant anglais de Kn (§ 7, « Alternance du genitif anglais ») ; un nom a virgule n'en recoit pas (§ 7.1, « Etendue ») ; « R DE X »
+% et « R D'X » sont francais : aucune alternance. Apres un X en S, « X' R » et « X'S R » sont deux ecritures du meme genitif.
+alternants(Kn, []) :- sub_atom(Kn, _, _, _, ', '), !.
+alternants(Kn, [A]) :- member(G, ['\'S ', '\' ']), sub_atom(Kn, B, _, A0, G), !,
+    sub_atom(Kn, 0, B, _, X), sub_atom(Kn, _, A0, 0, R), atomic_list_concat([R, ' OF ', X], A).
+alternants(Kn, As) :- sub_atom(Kn, B, 4, A0, ' OF '), !,
+    sub_atom(Kn, 0, B, _, R), sub_atom(Kn, _, A0, 0, X), atomic_list_concat([X, '\'S ', R], A1),
+    ( sub_atom(X, _, 1, 0, 'S') -> atomic_list_concat([X, '\' ', R], A2), As = [A1, A2] ; As = [A1] ).
+alternants(_, []).
+% egal_rp3(Contexte, N, Langue, Obtenu, Base) : Obtenu = Base, plus, en anglais, l'alternant de Kn (exige : « l'autre est ajoutee a la
+% liste anglaise »), et rien d'autre ; rien de Base ne manque.
+egal_rp3(Contexte, N, L, Obtenu, Base) :-
+    nom_entre_parentheses(N, Kn), alternants(Kn, As),
+    (   L == en, As \== []
+    ->  (   is_list(Obtenu), sort(Obtenu, O), sort(Base, B), subtract(B, O, []), subtract(O, B, Aj), subtract(Aj, As, []),
+            once(( member(A, As), memberchk(A, O) )) -> true
+        ;   format(user_error, "~w : obtenu ~q, attendu ~q plus un de ~q (et rien d'autre)~n", [Contexte, Obtenu, Base, As]), fail )
+    ;   egal(Contexte, Obtenu, Base) ).
+
+% egal_ou_alternant : comme egal, l'alternant anglais de Kn admis sans etre exige (cles_propres/3, nom a titre)
+% (v2 : egal strict) Le § 7 parle des « listes » et ne dit rien de cles_propres/3 : l'alternant anglais y est admis, pas exige.
+egal_ou_alternant(Ctx, N, L, Obtenu, Base) :-
+    nom_entre_parentheses(N, Kn), ( L == en -> alternants(Kn, As) ; As = [] ),
+    (   is_list(Obtenu), sort(Obtenu, O), sort(Base, B), subtract(B, O, []), subtract(O, B, Aj), subtract(Aj, As, []) -> true
+    ;   format(user_error, "~w : obtenu ~q, attendu ~q, admis en plus ~q~n", [Ctx, Obtenu, Base, As]), fail ).
 % verifie(Type, N, En, Fr) : listes attendues dans l'etat teste
 verifie(Type, N, En, Fr) :-
     forall(member(L-E, [en-En, fr-Fr]),
            (   libelles_lus:partie(N, L, 1, _, _, _, _)
-           ->  apres(Type, N, L, Ks), egal(N-L, Ks, E)
+           ->  apres(Type, N, L, Ks), egal_rp3(N-L, N, L, Ks, E)
            ;   true )).
 verifie_avant(Type, N, En, Fr) :-
     forall(member(L-E, [en-En, fr-Fr]),
@@ -195,19 +227,41 @@ reelle('95B(ORION\'S DAUGHTERS)', [
 etat_reel(N, Type) :- reelle(N, Labs, Kws, Type), etat(N, Labs, Kws).
 
 % ligne du § 4 : notation, liste avant (en, fr), liste attendue (en, fr)
+% v2 : FILIPPO'S SON : ['FILIPPO\'S SON'] deux fois ; DION, HASDRUBAL, NOAH : [Kn] deux fois ; ORION : [Kn, PASIPHAE] deux fois.
+% v3.1 : memes retraits ; s'ajoutent les formes de R-P3 tirees des mots cles de la fiche (§ 7, § 7.1 : « fils de Noe » admis) et l'alternant.
 ligne('82A(FILIPPO\'S SON)', ['FILIPPO', 'FILIPPO\'S SON'], ['FILIPPE', 'FILIPPO', 'FILIPPO\'S SON', 'PHILIPPE'],
-      ['FILIPPO\'S SON'], ['FILIPPO\'S SON']).
-ligne('98C(DION\'S WIFE)', ['DION', 'DION\'S WIFE'], ['DION', 'DION\'S WIFE'], ['DION\'S WIFE'], ['DION\'S WIFE']).
+      ['FILIPPO\'S SON', 'SON OF FILIPPO'], ['FILIPPO\'S SON', 'FILS DE FILIPPE']).
+ligne('98C(DION\'S WIFE)', ['DION', 'DION\'S WIFE'], ['DION', 'DION\'S WIFE'],
+      ['DION\'S WIFE', 'WIFE OF DION'], ['DION\'S WIFE', 'FEMME DE DION']).
 ligne('98C(HASDRUBAL\'S WIFE)', ['HASDRUBAL', 'HASDRUBAL\'S WIFE'], ['HASDRUBAL', 'HASDRUBAL\'S WIFE'],
-      ['HASDRUBAL\'S WIFE'], ['HASDRUBAL\'S WIFE']).
-ligne('11I62(NOAH\'S SONS)', ['NOAH', 'NOAH\'S SONS'], ['NOAH', 'NOAH\'S SONS'], ['NOAH\'S SONS'], ['NOAH\'S SONS']).
+      ['HASDRUBAL\'S WIFE', 'WIFE OF HASDRUBAL'], ['HASDRUBAL\'S WIFE', 'FEMME D\'HASDRUBAL']).
+ligne('11I62(NOAH\'S SONS)', ['NOAH', 'NOAH\'S SONS'], ['NOAH', 'NOAH\'S SONS'],
+      ['NOAH\'S SONS', 'SONS OF NOAH'], ['NOAH\'S SONS', 'FILS DE NOE']).
 ligne('95B(ORION\'S DAUGHTERS)', ['ORION', 'ORION\'S DAUGHTERS', 'PASIPHAE'], ['ORION', 'ORION\'S DAUGHTERS', 'PASIPHAE'],
-      ['ORION\'S DAUGHTERS', 'PASIPHAE'], ['ORION\'S DAUGHTERS', 'PASIPHAE']).
+      ['ORION\'S DAUGHTERS', 'DAUGHTERS OF ORION', 'PASIPHAE'], ['ORION\'S DAUGHTERS', 'PASIPHAE']).
 
 john_of_god(N) :-
     N = '11H(JOHN OF GOD)',
     etat(N, [lab(en, 'John of God of Granada , the founder of the order', []), lab(fr, 'Jean de Dieu , de Grenade , fondateur', [])],
          [kw(en, 'John of God (St)'), kw(fr, 'Jean de Dieu (St)')]).
+
+% ================================================================================================================================
+% Le comparateur des attendus v3 : il accepte ce que I-P1' permet et refuse le reste (non vide)
+:- begin_tests(rp_i_p1_prime).
+kf('82A(FILIPPO\'S SON)').
+test(positif) :- kf(N), egal_rp3(t, N, en, ['SON OF FILIPPO', 'FILIPPO\'S SON'], ['FILIPPO\'S SON']),
+    egal_rp3(t, N, fr, ['FILIPPO\'S SON'], ['FILIPPO\'S SON']).
+test(negatif, [forall(member(L-O, [en-['FILIPPO\'S SON', 'SON OF FILIPPO', 'FILIPPO'],      % cle de X seul
+                                  en-['FILIPPO\'S SON'],                                    % alternant absent
+                                  en-['SON OF FILIPPO'],                                    % Kn perdu
+                                  en-[],                                                    % liste videe
+                                  fr-['FILIPPO\'S SON', 'SON OF FILIPPO']])), fail]) :-       % alternant anglais en francais
+    kf(N), egal_rp3(t, N, L, O, ['FILIPPO\'S SON']).
+test(limite_virgule) :- alternants('MARTYRS OF SEBASTE, FORTY', []), alternants('SHAKESPEARE, THE MERCHANT OF VENICE', []).
+test(limite_x_en_s) :- alternants('SISTER OF ORESTES', ['ORESTES\'S SISTER', 'ORESTES\' SISTER']),
+    alternants('ORESTES\' SISTER', ['SISTER OF ORESTES']).
+test(limite_francais) :- alternants('PAGE DE FILIPPO', []), alternants('PAGE D\'ALBERTO', []).
+:- end_tests(rp_i_p1_prime).
 
 % ================================================================================================================================
 :- begin_tests(rp_avant).
@@ -349,7 +403,7 @@ test(autre_personne_variante) :- N = '98C(DION\'S WIFE)', cas(N, 'the wife of Di
 test(complement_d_une_autre_personne_mot_cle) :- N = '98C(DION\'S WIFE)',
     cas(N, 'the friend of Andrea', 'une femme', [], [kw(en, 'Andrea (St)')]),
     avant(individu, N, en, A), egal(avant-N, A, ['ANDREA', 'DION\'S WIFE']),
-    apres(individu, N, en, B), egal(N-en, B, ['ANDREA', 'DION\'S WIFE']).
+    apres(individu, N, en, B), egal_rp3(N-en, N, en, B, ['ANDREA', 'DION\'S WIFE']).          % v2 : egal strict
 test(complement_d_une_autre_personne_seule_en_fr) :- N = '98C(DION\'S WIFE)',
     cas(N, 'a woman', 'l\' amie d\' Andrea', [], [kw(fr, 'Andrea (St)')]),
     inchange_hors_dion(N).
@@ -360,13 +414,13 @@ test(cle_qui_contient_fils_commencant_par_x) :- N = '82A(FILIPPO\'S SON)',
 % fidelite:cles_propres/3 (noms d'une seule langue) applique la meme regle (§ 1, « les deux langues »)
 test(cles_propres_sans_possesseur) :- N = '98C(DION\'S WIFE)',
     cas(N, 'the wife of Dion', 'la femme de Dion', [], [kw(en, 'Dion (St)'), kw(fr, 'Dion (St)')]),
-    forall(member(L, [en, fr]), ( once(fidelite:cles_propres(N, L, Ks)), egal(cles_propres-N-L, Ks, ['DION\'S WIFE']) )).
+    forall(member(L, [en, fr]), ( once(fidelite:cles_propres(N, L, Ks)), egal_ou_alternant(cles_propres-N-L, N, L, Ks, ['DION\'S WIFE']) )).
 % la tete de R est le nom d'une notation qui n'est pas un individu : elle reste un nom commun
 test(tete_nom_d_une_classe) :- N = '98C(DION\'S HEAD)', cas(N, 'the head of Dion', 'la tête de Dion', [], []),
     assertz(iconclass:n('25F(HEAD)')), phrase_de(head, Ph), assertz(libelles_lus:partie('25F(HEAD)', en, 1, propre, head, [], Ph)),
     abolish_all_tables, verifie(individu, N, ['DION\'S HEAD'], ['DION\'S HEAD']).
 inchange_hors_dion(N) :-
-    forall(member(L, [en, fr]), ( avant(individu, N, L, A), apres(individu, N, L, B), subtract(A, ['DION'], E), egal(N-L, B, E) )),
+    forall(member(L, [en, fr]), ( avant(individu, N, L, A), apres(individu, N, L, B), subtract(A, ['DION'], E), egal_rp3(N-L, N, L, B, E) )),
     avant(individu, N, fr, Af), assertion(memberchk('ANDREA', Af)).
 % § 6, « Variante entre parenthèses » : par la convention d'Iconclass, une variante entre parenthèses est la variante du mot qui la précède :
 % « le fils d' Eve (Evandre) » → EVANDRE est lu comme variante de Eve (X), donc retiré (limite déclarée).
@@ -383,10 +437,13 @@ test(cle_qui_contient_r) :- N = '82A(FILIPPO\'S SON)', cas(N, 'Filippo \'s son',
 test(cle_qui_contient_r_commencant_par_x) :- N = '82A(FILIPPO\'S SON)',
     cas(N, 'Filippo \'s son', 'le fils de Filippe', ['Filippo\'s eldest son'], []),
     apres(individu, N, fr, Ks), egal(N-fr, Ks, ['FILIPPO\'S SON', 'FILIPPO\'S ELDEST SON']).
-% retrait pur : ni cle ajoutee (§ 3 I-P1)
+% § 3 I-P1 remplace par § 7 I-P1' : hors formes de R-P3 (ici le seul alternant de Kn, en anglais), aucune cle ajoutee
+% v2 : assertion(subset(B, A)) dans les deux langues
 test(retrait_pur) :- N = '82A(FILIPPO\'S SON)',
     cas(N, 'the friend Andrea with Filippo', 'le fils de Filippe', ['Andrea'], [kw(en, 'Filippo (St)')]),
-    forall(member(L, [en, fr]), ( avant(individu, N, L, A), apres(individu, N, L, B), assertion(subset(B, A)) )).
+    forall(member(L, [en, fr]), ( avant(individu, N, L, A), apres(individu, N, L, B),
+                                  ( L == en -> As = ['SON OF FILIPPO'] ; As = [] ),
+                                  subtract(B, A, Aj), assertion(subset(Aj, As)) )).
 % D-a porte sur le premier mot (CAMPAGNE_B_LOT1 D-a, repris par le § 1)
 test(da_sur_le_premier_mot) :- N = '98C(SON OF AENEAS SILVIUS)', cas(N, 'a youth', 'un jeune', [], [kw(en, 'Aenee Piccolomini (St)')]),
     avant(individu, N, en, A), assertion(memberchk('AENEE PICCOLOMINI', A)),
@@ -414,17 +471,17 @@ test(variante_loin_du_complement) :- N = '98C(DION\'S WIFE)', cas(N, 'the wife o
 % regle 2 : le complement « of Andrea Filippo » n'etait protege que par FILIPPO, mot de Kn
 test(regle_2_x_ne_protege_plus) :- N = '98C(SON OF FILIPPO)', cas(N, 'the friend of Andrea Filippo', 'un homme', [], []),
     avant(individu, N, en, A), assertion(memberchk('ANDREA FILIPPO', A)),
-    apres(individu, N, en, B), egal(N-en, B, ['SON OF FILIPPO']).
+    apres(individu, N, en, B), egal_rp3(N-en, N, en, B, ['SON OF FILIPPO']).          % v2 : egal strict
 % noms_de_la_personne : de deux noms du segment, celui qui ne partage que X avec Kn ne passe plus le filtre
 test(noms_de_la_personne_x_ne_compte_plus) :- N = '98C(SON OF FILIPPO)', cas(N, 'Andrea Filippo with Giovanni', 'un homme', [], []),
     avant(individu, N, en, A), assertion(memberchk('ANDREA FILIPPO', A)),
-    apres(individu, N, en, B), egal(N-en, B, ['SON OF FILIPPO']).
+    apres(individu, N, en, B), egal_rp3(N-en, N, en, B, ['SON OF FILIPPO']).          % v2 : egal strict
 % negatif : un mot de R protege toujours (regle 2) : « of Andrea Sons » partage SONS avec Kn
 % (deux complements : le retrait du possesseur par le libelle ne masque pas la regle 2)
 test(regle_2_x_ne_protege_plus_deux_complements) :- N = '98C(SON OF FILIPPO)',
     cas(N, 'the friend of Andrea Filippo with the brother of Paolo', 'un homme', [], []),
     avant(individu, N, en, A), assertion(memberchk('ANDREA FILIPPO', A)),
-    apres(individu, N, en, B), egal(N-en, B, ['SON OF FILIPPO']).
+    apres(individu, N, en, B), egal_rp3(N-en, N, en, B, ['SON OF FILIPPO']).          % v2 : egal strict
 test(mot_de_r_protege_toujours) :- N = '98C(SONS OF FILIPPO)', cas(N, 'the friend of Andrea Sons', 'un homme', [], []),
     apres(individu, N, en, B), assertion(memberchk('ANDREA SONS', B)).
 % negatif : Kn non relationnel : X reste un mot de Kn
@@ -441,7 +498,7 @@ test(non_relationnel_protege_toujours) :- N = '98C(ANDREA FILIPPO)', cas(N, 'the
 test(dd_x_compte_comme_personne) :- N = '82A(FILIPPO\'S SON)',
     cas(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)')]),
     avant(individu, N, en, A), assertion(memberchk('ANDREA', A)),
-    apres(individu, N, en, B), egal(N-en, B, ['FILIPPO\'S SON', 'ANDREA']).
+    apres(individu, N, en, B), egal_rp3(N-en, N, en, B, ['FILIPPO\'S SON', 'ANDREA']).          % v2 : egal strict
 % Variante entre parentheses APRES le complement : « fils de Filippe (Philippe) » nomme X (§ 4, PHILIPPE retire) ; « la femme de Dion (Arete) »
 % peut nommer le referent lui-meme (§ 1 : une autre personne que X n'est pas touchee). La specification ne dit pas les distinguer.
 % § 6, « Variante entre parentheses » : tranche : « la femme de Dion (Arete) » → ARETE est lue comme variante de Dion (limite declaree).
@@ -454,8 +511,10 @@ test(virgule_apposition) :- N = '95B(AEDON, WIFE OF ZETHUS)', cas(N, 'a woman', 
 test(virgule_nombre) :- N = '11H(MARTYRS OF SEBASTE, FORTY)', cas(N, 'a group', 'un groupe', [], [kw(en, 'Sebaste (St)')]),
     verifie(individu, N, ['MARTYRS OF SEBASTE, FORTY'], ['MARTYRS OF SEBASTE, FORTY']).
 % un titre de saint dans X n'est pas un mot de nom propre : le possesseur est DION (lecture proposee)
+% v2 : verifie(individu, N, [Kn], [Kn]). Le § 7.1 ne dit pas ou va le titre dans l'alternant : « ST. DION'S SISTER » admis, pas exige.
 test(titre_dans_x) :- N = '11H(SISTER OF ST. DION)', cas(N, 'a woman', 'une femme', [], [kw(en, 'Dion (St)')]),
-    verifie(individu, N, ['SISTER OF ST. DION'], ['SISTER OF ST. DION']).
+    apres(individu, N, en, En), egal_ou_alternant(N-en, N, en, En, ['SISTER OF ST. DION']),
+    apres(individu, N, fr, Fr), egal(N-fr, Fr, ['SISTER OF ST. DION']).
 :- end_tests(rp_ambigu).
 
 % La condition « la liste garde une cle qui contient R » (§ 1) n'est pas atteignable par conditions/7 (Kn est toujours dans la liste) : elle est
@@ -514,6 +573,7 @@ test(rk_deux_autres_personnes) :- N = '82A(FILIPPO\'S SON)',
     cas(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)'), kw(en, 'Giovanni (St)')]),
     verifie(individu, N, ['FILIPPO\'S SON'], ['FILIPPO\'S SON']).
 % limite « R OF X » (le cas qui contredisait I-P1) : avant le lot, FILIPPO est compte avec ANDREA, R-K retire les deux ; aucune cle ajoutee
+% hors R-P3 (v3.1 : verifie/4 admet et exige l'alternant « FILIPPO'S SON », et lui seul ; ANDREA et FILIPPO restent absents)
 test(rk_r_of_x_aucune_cle_ajoutee) :- N = '98C(SON OF FILIPPO)',
     cas(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)')]),
     verifie_avant(individu, N, ['SON OF FILIPPO'], ['SON OF FILIPPO']),
@@ -564,14 +624,20 @@ transforme(tete_propre_of, '82A(SON OF FILIPPO)', '82A(JOHN OF FILIPPO)').
 transforme(sans_of,        '82A(SON OF FILIPPO)', '82A(SON FILIPPO)').
 test(kn_non_relationnel, [forall(( transforme(_, _, N2), fiche(En, Fr, Vs, Kws) ))]) :-
     cas(N2, En, Fr, Vs, Kws), inchange(individu, N2), inchange(recit, N2).
-% et la meme fiche avec un Kn relationnel change bien quelque chose (le test precedent n'est pas vide) et retire seulement
+% et la meme fiche avec un Kn relationnel change bien quelque chose (le test precedent n'est pas vide) et retire (v3.1 : et n'ajoute
+% que l'alternant ; non_vide compte les RETRAITS, car l'ajout de l'alternant rendrait « A \== B » vrai sans aucun retrait)
 test(kn_relationnel_retrait_pur, [forall(( relationnel(N), fiche(En, Fr, Vs, Kws) ))]) :-
     cas(N, En, Fr, Vs, Kws),
     forall(member(L, [en, fr]),
-           ( avant(individu, N, L, A), apres(individu, N, L, B), assertion(subset(B, A)),
-             nom_entre_parentheses(N, Kn), assertion(memberchk(Kn, B)) )).
+           ( avant(individu, N, L, A), apres(individu, N, L, B),
+             nom_entre_parentheses(N, Kn), assertion(memberchk(Kn, B)),
+             % v2 : assertion(subset(B, A)). I-P1' : ajouts = le seul alternant de Kn, en anglais, et il y est
+             ( L == en -> alternants(Kn, As) ; As = [] ),
+             subtract(B, A, Aj), assertion(subset(Aj, As)),
+             ( As == [] -> true ; assertion(( member(X, As), memberchk(X, B) )) ) )).
 test(non_vide) :- findall(x, ( relationnel(N), fiche(En, Fr, Vs, Kws), cas(N, En, Fr, Vs, Kws),
-                               member(L, [en, fr]), avant(individu, N, L, A), apres(individu, N, L, B), A \== B ), Xs),
+                               member(L, [en, fr]), avant(individu, N, L, A), apres(individu, N, L, B),
+                               subtract(A, B, Retirees), Retirees \== [] ), Xs),
     length(Xs, Nb), assertion(Nb >= 8).
 :- end_tests(rp_metamorphique).
 % le nom entre parentheses, tel quel (les Kn d'ici sont deja en capitales sans accent)
@@ -579,7 +645,8 @@ nom_entre_parentheses(N, K) :- sub_atom(N, B, 1, _, '('), !, B1 is B + 1, sub_at
 
 % ================================================================================================================================
 % Generateur : fiches fictives relationnelles ou non. Oracle (d'apres la spec) :
-%   apres = avant \ Possesseur   si Kn relationnel et type individu/recit ;   apres = avant   sinon.
+%   apres = (avant \ Possesseur) + alternant anglais de Kn (liste en)   si Kn relationnel et type individu/recit ;   apres = avant   sinon.
+%   (v2 : apres = avant \ Possesseur. Les mots cles tires sont « martyr » et « X (St) » : aucun n'est une forme de R-P3.)
 % Possesseur = { cle de X ; cle de X_fr si forme D-a de X, ou egale a X, ou complement « de X_fr » de rang egal }.
 % Le tirage evite les points ambigus : jamais « X (St) » avec un autre mot cle de saint (D-d), pas de variante de X_fr traduite (PHILIPPE).
 % ================================================================================================================================
@@ -667,10 +734,16 @@ verifie_cas(C, Change) :-
                  avant(T, N, L, A), apres(T, N, L, B),
                  ( C.rel == oui -> subtract(A, C.poss, E0) ; E0 = A ),
                  sort(E0, E),
-                 ( B == E, memberchk(C.kn, B), subset(B, A) -> true
+                 ( conforme(C, L, B, E), memberchk(C.kn, B) -> true
                  ; format(user_error, "cas ~q~n  ~w : avant ~q~n  obtenu ~q~n  attendu ~q~n", [C, L, A, B, E]), throw(echec) ),
-                 A \== B ), Xs),
+                 subtract(A, B, Retirees), Retirees \== [] ), Xs),
     length(Xs, Change).
+
+% v2 : B == E et subset(B, A)
+conforme(C, L, B, E) :-
+    (   C.rel == oui, L == en, alternants(C.kn, As), As \== []
+    ->  subtract(E, B, []), subtract(B, E, Aj), subtract(Aj, As, []), once(( member(A, As), memberchk(A, B) ))
+    ;   B == E ).
 
 jouer(Graine, Nb) :-
     set_random(seed(Graine)),

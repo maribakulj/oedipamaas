@@ -1,7 +1,8 @@
 /*  TESTS DE SPECIFICATION de R-P, amendement v3 (formes relationnelles tirees d'Iconclass, lisibles par le lecteur).
 
     SPECIFICATION (fait foi) : docs/CAMPAGNE_B_RP.md, § 7 (v3) : R-P3, alternance du genitif anglais, listes, lexique des noms joints,
-    I-P1', I-P4', I-P5 ; § 6 (v2) pour « meme relation » et la variante entre parentheses ; D-a : docs/CAMPAGNE_B_LOT1.md § 5.
+    I-P1', I-P4', I-P5 ; § 7.1 (decisions de lecture, v3.1) : meme possesseur, formes partagees, jonction additive, etendue, limites ;
+    § 6 (v2) pour « meme relation » et la variante entre parentheses ; D-a : docs/CAMPAGNE_B_LOT1.md § 5.
     Les attendus viennent de ces textes, des mots cles d'Iconclass (BASE/iconclass.pl) et de l'etat d'avant R-P (la base AVANT, qui sert
     seulement de reference de « ce que R-P change »). Aucun attendu n'est tire d'une sortie de la v3, ecrite en parallele et non lue.
 
@@ -14,22 +15,25 @@
 
     LANCEMENT (locale UTF-8) :
       LANG=C.UTF-8 LC_ALL=C.UTF-8 OEDIPAMAAS_BASE=B swipl -g run_tests -t halt tests/plunit/test_rp_v3_spec.pl
-    Sans le bout en bout (lent) : -g 'run_tests([rp_v3_preconditions,rp_v3_invariants,rp_v3_listes,rp_v3_sans_x,rp_v3_lexique,
-    rp_v3_a_decider_listes])'.
+    Sans le bout en bout (lent) : -g 'run_tests([rp_v3_preconditions,rp_v3_invariants,rp_v3_listes,rp_v3_partage,rp_v3_sans_x,
+    rp_v3_lexique,rp_v3_a_decider_relation])'.
 
     GROUPES ET CE QU'ILS DOIVENT DONNER
-      groupe                    AVANT            v2                  v3
+      groupe                    AVANT            v2                  v3.1
       rp_v3_preconditions       reussit          reussit             reussit     (les mots cles cites existent : attendus non vides)
       rp_v3_invariants          reussit          reussit             reussit     (hors R-P inchange, aucune liste vide, ajouts permis)
       rp_v3_sans_x              echoue           reussit             reussit     (aucune cle de X seul)
       rp_v3_listes              echoue           echoue (B1, B2)     reussit
+      rp_v3_partage             echoue           echoue              reussit     (§ 7.1 : formes partagees, toutes les notations)
       rp_v3_lexique             echoue en partie echoue (B1, B2)     reussit
       rp_v3_bout_en_bout        echoue (cle X)   echoue (B1, B2)     reussit
       rp_v3_bout_en_bout_faux   echoue           reussit             reussit     (les trois faux et « X seul » ne reviennent pas)
+      rp_v3_limites             -                echoue en partie    reussit     (§ 7.1 : non contigu, jonction additive)
+      rp_v3_a_decider_relation  -                -                   a decider   (tete fr hors du synset WOLF : voir non_tranche/1)
       rp_v3_generateur          -                echoue              reussit
-      rp_v3_a_decider_*         points que la specification ne tranche pas : un echec est « a decider », pas un defaut certain.
     Le bout en bout sur AVANT ne sert qu'a verifier que les negatifs ne sont pas vides ; il demande OEDIPAMAAS_INDEX_PERIME=accepter
     (index construits avec le code de main).
+    v3.1 : les anciens groupes rp_v3_a_decider_* (tranches par le § 7.1) sont fondus dans les groupes ordinaires, noms de tests gardes.
 */
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -75,10 +79,10 @@ nom_rp('MACPHERSON, POEMS OF OSSIAN', ['OSSIAN'], ['POEMS', 'POEMES']).
 nom_rp('MARTYRS OF GORKUM', ['GORKUM'], ['MARTYRS']).
 nom_rp('MARTYRS OF MAROC', ['MAROC'], ['MARTYRS']).
 nom_rp('MARTYRS OF SEBASTE, FORTY', ['SEBASTE'], ['MARTYRS']).
-nom_rp('NOAH\'S SONS', ['NOAH', 'NOE'], ['SONS', 'FILS']).
+nom_rp('NOAH\'S SONS', ['NOAH', 'NOE'], ['SONS', 'FILS']).                               % NOE : § 7.1, complement de rang egal
 nom_rp('ORION\'S DAUGHTERS', ['ORION'], ['DAUGHTERS', 'FILLES']).
 nom_rp('PANDAREUS\' DAUGHTERS', ['PANDAREUS'], ['DAUGHTERS', 'FILLES']).
-nom_rp('PROETUS\' DAUGHTERS', ['PROETUS'], ['DAUGHTERS', 'FILLES']).
+nom_rp('PROETUS\' DAUGHTERS', ['PROETUS', 'PROTEE'], ['DAUGHTERS', 'FILLES']).            % PROTEE : § 7.1 (limite declaree)
 nom_rp('SHAKESPEARE, MIDSUMMERNIGHT\'S DREAM', ['MIDSUMMERNIGHT'], ['DREAM', 'SONGE']).
 nom_rp('SHAKESPEARE, THE MERCHANT OF VENICE', ['VENICE', 'VENISE'], ['MERCHANT', 'MARCHAND']).
 nom_rp('SHAKESPEARE, THE MERRY WIVES OF WINDSOR', ['WINDSOR'], ['WIVES', 'COMMERES', 'FEMMES']).
@@ -137,7 +141,8 @@ sub_terme(S, T) :- compound(T), T \= '$VAR'(_), arg(_, T, A), sub_terme(S, A).
 charger_lexique(Tag) :-
     dossier(Tag, B), directory_file_path(B, 'noms_joints_index.pl', P),
     lire_termes(P, noter_lexique(Tag)).
-noter_lexique(Tag, T) :- ( T = nom_joint(K) -> assertz(cle_lexique(Tag, K)) ; true ).
+% interface (format releve dans la base v3.1) : noms_joints_index porte nom_joint/1 et nom_relationnel/1
+noter_lexique(Tag, T) :- ( ( T = nom_joint(K) ; T = nom_relationnel(K) ) -> assertz(cle_lexique(Tag, K)) ; true ).
 
 % ================================================================================================================================
 % La cle d'un texte (capitales sans accents, espaces simples), independante du code teste ; l'article final entre parentheses est
@@ -177,6 +182,9 @@ prefixe_commun(_, _, 0).
 
 possesseur_permis(Kn, X) :- nom_rp(Kn, Xs, _), member(X0, Xs), forme_da(X, X0), !.
 
+% les noms « Auteur, Titre » (§ 7.1, « Etendue ») : oeuvres litteraires
+oeuvre(Kn) :- member(A, ['BYRON, ', 'MACPHERSON, ', 'SHAKESPEARE, ', 'SWIFT, ', 'TENNYSON, ']), atom_concat(A, _, Kn), !.
+
 % l'alternance anglaise : « X'S R » <-> « R OF X » (l'apostrophe seule est admise apres un S)
 alternance(K, A) :- forme(K, genitif, X, R), !, atomic_list_concat([R, ' OF ', X], A).
 alternance(K, A) :-
@@ -185,7 +193,8 @@ alternance(K, A) :-
 
 % permis(Kn, Langue, Cle) : ce que la v3 peut AJOUTER a une liste ou au lexique (I-P1') pour le nom Kn
 permis(Kn, L, K) :- source_relationnelle(Kn, L, K).
-permis(Kn, en, A) :- ( source_relationnelle(Kn, en, K) ; segment_relationnel(Kn, K) ), alternance(K, A).
+% § 7.1 : un nom « Auteur, Titre » ne recoit pas d'alternant (l'alternant d'un mot cle d'oeuvre n'est ni exige ni interdit)
+permis(Kn, en, A) :- ( source_relationnelle(Kn, en, K) ; segment_relationnel(Kn, K) ), \+ ( K == Kn, oeuvre(Kn) ), alternance(K, A).
 permis(Kn, en, K) :- segment_relationnel(Kn, K).
 source_relationnelle(Kn, _, Kn).
 source_relationnelle(Kn, L, K) :-
@@ -208,7 +217,7 @@ indexer_mots_cles :-
 % La table : formes exigees. attendu(Notation, En, Fr) ; les formes citees sont les mots cles de la notation (prerequis/3) et
 % l'alternant anglais. 95B(...)1 et ...2 : les descendants qui portent le mot cle fr (la tete ne le porte pas : voir a_decider).
 % ================================================================================================================================
-attendu('11I62(NOAH\'S SONS)', ['NOAH\'S SONS', 'SONS OF NOAH'], ['NOAH\'S SONS']).       % fr « fils de Noé » : voir a_decider
+attendu('11I62(NOAH\'S SONS)', ['NOAH\'S SONS', 'SONS OF NOAH'], ['NOAH\'S SONS', 'FILS DE NOE']).     % § 7.1
 attendu('98C(DION\'S WIFE)', ['DION\'S WIFE', 'WIFE OF DION'], ['DION\'S WIFE', 'FEMME DE DION']).
 attendu('98C(HASDRUBAL\'S WIFE)', ['HASDRUBAL\'S WIFE', 'WIFE OF HASDRUBAL'], ['HASDRUBAL\'S WIFE', 'FEMME D\'HASDRUBAL']).
 attendu('82A(FILIPPO\'S SON)', ['FILIPPO\'S SON', 'SON OF FILIPPO'], ['FILIPPO\'S SON', 'FILS DE FILIPPE']).
@@ -220,12 +229,33 @@ attendu('95B(ORION\'S DAUGHTERS)1', ['ORION\'S DAUGHTERS', 'DAUGHTERS OF ORION']
 attendu('95B(PANDAREUS\' DAUGHTERS)2', ['PANDAREUS\' DAUGHTERS', 'DAUGHTERS OF PANDAREUS'],
         ['PANDAREUS\' DAUGHTERS', 'FILLES DE PANDAREUS']).
 attendu('95B(CECROPS\' DAUGHTERS)1', ['CECROPS\' DAUGHTERS', 'DAUGHTERS OF CECROPS'], ['CECROPS\' DAUGHTERS', 'FILLES DE CECROPS']).
-% « filles de Protée » : Protée n'est ni Proetus, ni une forme au sens de D-a (prefixe commun « PRO », 3 lettres) : pas ajoutee
-attendu('95B(PROETUS\' DAUGHTERS)1', ['PROETUS\' DAUGHTERS', 'DAUGHTERS OF PROETUS'], ['PROETUS\' DAUGHTERS']).
+% « filles de Protée » : admise (§ 7.1, complement de la meme relation dans le libelle fr de la meme notation ; limite declaree)
+attendu('95B(PROETUS\' DAUGHTERS)1', ['PROETUS\' DAUGHTERS', 'DAUGHTERS OF PROETUS'], ['PROETUS\' DAUGHTERS', 'FILLES DE PROTEE']).
+% § 7.1, formes partagees : la racine 95B recoit les formes attestees sur ses descendantes du meme nom
+attendu('95B(ORION\'S DAUGHTERS)', ['ORION\'S DAUGHTERS', 'DAUGHTERS OF ORION'], ['ORION\'S DAUGHTERS', 'FILLES D\'ORION']).
+attendu('95B(PANDAREUS\' DAUGHTERS)', ['PANDAREUS\' DAUGHTERS', 'DAUGHTERS OF PANDAREUS'],
+        ['PANDAREUS\' DAUGHTERS', 'FILLES DE PANDAREUS']).
+attendu('95B(CECROPS\' DAUGHTERS)', ['CECROPS\' DAUGHTERS', 'DAUGHTERS OF CECROPS'], ['CECROPS\' DAUGHTERS', 'FILLES DE CECROPS']).
+attendu('95B(PROETUS\' DAUGHTERS)', ['PROETUS\' DAUGHTERS', 'DAUGHTERS OF PROETUS'], ['PROETUS\' DAUGHTERS', 'FILLES DE PROTEE']).
+attendu('82AA(LADY OF VERGI)', ['LADY OF VERGI', 'VERGI\'S LADY'], ['LADY OF VERGI']).   % fr « Chastelaine » : a decider
+
+% § 7.1, « Etendue » : les oeuvres litteraires recoivent les formes de leurs mots cles (alternant : ni exige ni interdit)
+oeuvre_attendue('83(BYRON, Bride of Abydos)', ['BRIDE OF ABYDOS'], []).                    % fr « Fiancée » : a decider
+oeuvre_attendue('83(MACPHERSON, Poems of Ossian)', ['POEMS OF OSSIAN'], ['POEMES D\'OSSIAN']).
+oeuvre_attendue('83(SWIFT, Gulliver\'s Travels)', ['GULLIVER\'S TRAVELS'], ['VOYAGES DE GULLIVER']).
+oeuvre_attendue('83(TENNYSON, Lady of Shalott)', ['LADY OF SHALOTT'], ['DAME DE SHALOTT']).
+
+% A DECIDER : § 7 exige « la meme relation (tete R, ou sa traduction au sens du § 6 : meme synset WordNet/WOLF) ». Dans WOLF, « dame »
+% traduit LADY et « mariée » traduit BRIDE, mais ni « châtelaine » / « chastelaine » ni « fiancée ». Ces deux mots cles fr d'Iconclass
+% ne sont donc pas des formes au sens strict (permis, pas exiges par les autres groupes) ; le groupe rp_v3_a_decider_relation les demande.
+non_tranche('CHASTELAINE DE VERGI').
+non_tranche('FIANCEE D\'ABYDOS').
 
 % les tetes : leurs descendants recoivent leurs formes (§ 7, « comme elles recoivent Kn aujourd'hui »)
 tete('11I62(NOAH\'S SONS)'). tete('98C(DION\'S WIFE)'). tete('98C(HASDRUBAL\'S WIFE)'). tete('11H(MARTYRS OF MAROC)').
 tete('11H(MARTYRS OF GORKUM)'). tete('11H(MARTYRS OF SEBASTE, FORTY)').
+tete('95B(ORION\'S DAUGHTERS)'). tete('95B(PANDAREUS\' DAUGHTERS)'). tete('95B(CECROPS\' DAUGHTERS)').
+tete('95B(PROETUS\' DAUGHTERS)').
 
 % les mots cles que la table cite, ecrits comme dans iconclass.pl
 prerequis('11I62(NOAH\'S SONS)', en, 'Noah\'s sons').
@@ -250,6 +280,22 @@ prerequis('95B(CECROPS\' DAUGHTERS)', en, 'Cecrops\' daughters').
 prerequis('95B(CECROPS\' DAUGHTERS)1', fr, 'filles de Cécrops').
 prerequis('95B(PROETUS\' DAUGHTERS)', en, 'Proetus\' daughters').
 prerequis('95B(PROETUS\' DAUGHTERS)1', fr, 'filles de Protée').
+prerequis('82AA(LADY OF VERGI)', en, 'Lady of Vergi').
+prerequis('82AA(LADY OF VERGI)', fr, 'Chastelaine de Vergi (la)').
+prerequis('83(BYRON, Bride of Abydos)', en, 'Bride of Abydos').
+prerequis('83(BYRON, Bride of Abydos)', fr, 'Fiancée d\'Abydos (la)').
+prerequis('83(MACPHERSON, Poems of Ossian)', en, 'Poems of Ossian').
+prerequis('83(MACPHERSON, Poems of Ossian)', fr, 'Poèmes d\'Ossian').
+prerequis('83(SWIFT, Gulliver\'s Travels)', en, 'Gulliver\'s Travels').
+prerequis('83(SWIFT, Gulliver\'s Travels)', fr, 'Voyages de Gulliver (les)').
+prerequis('83(TENNYSON, Lady of Shalott)', en, 'Lady of Shalott').
+prerequis('83(TENNYSON, Lady of Shalott)', fr, 'Dame de Shalott (la)').
+
+% les tetes 95B ne portent pas elles-memes le mot cle fr « filles de … » : leur forme fr vient des descendantes (§ 7.1)
+sans_mot_cle_propre('95B(ORION\'S DAUGHTERS)', fr, 'filles d\'Orion').
+sans_mot_cle_propre('95B(PANDAREUS\' DAUGHTERS)', fr, 'filles de Pandaréus').
+sans_mot_cle_propre('95B(CECROPS\' DAUGHTERS)', fr, 'filles de Cécrops').
+sans_mot_cle_propre('95B(PROETUS\' DAUGHTERS)', fr, 'filles de Protée').
 
 % la liste des noms d'une notation : les listes nom/1 de sa definition qui contiennent Kn
 listes_de_noms(Tag, N, L, Listes) :-
@@ -282,15 +328,19 @@ sous_arbre(N, M) :- iconclass:enfant(N, C, _), atom_concat(N, _, C), C \== N, ( 
 % ================================================================================================================================
 :- begin_tests(rp_v3_preconditions, [condition(deux_bases), setup(charger)]).
 test(mot_cle_present, [forall(prerequis(N, L, M))]) :- assertion(iconclass:mot_cle(N, L, M)).
+test(tete_sans_mot_cle_propre, [forall(sans_mot_cle_propre(N, L, M))]) :- assertion(\+ iconclass:mot_cle(N, L, M)).
 % non vide : avant R-P, les listes de la table portaient la cle de X que la v2 retire
 test(avant_porte_x, [forall(attendu(N, _, _))]) :-
     nom_de_code(N, Kn), nom_rp(Kn, Xs, _),
-    (   memberchk(Kn, ['MARTYRS OF GORKUM', 'MARTYRS OF SEBASTE, FORTY']) -> true      % aucune cle de X avant
+    (   memberchk(Kn, ['MARTYRS OF GORKUM', 'MARTYRS OF SEBASTE, FORTY', 'LADY OF VERGI']) -> true      % aucune cle de X avant
     ;   liste_de_noms(avant, N, en, Ks), intersection(Ks, Xs, I), assertion(I \== []) ).
 test(avant_sans_forme_nouvelle) :-
     forall(member(K, ['SONS OF NOAH', 'FILS DE NOE', 'WIFE OF DION', 'FEMME DE DION', 'MARTYRS DU MAROC', 'NOAH\'S SONS']),
            assertion(\+ cle_lexique(avant, K))).
 :- end_tests(rp_v3_preconditions).
+
+montrer(Xs) :- ( Xs == [] -> true ; length(Xs, N), length(P0, 12), ( append(P0, _, Xs) -> P = P0 ; P = Xs ),
+                 format(user_error, "~w cas, dont ~q~n", [N, P]) ).
 
 % ================================================================================================================================
 % Ce qui doit etre vrai de toute base conforme (et l'est trivialement de la base AVANT)
@@ -337,11 +387,16 @@ test(ajouts_permis_seulement) :-
 test(filtre_refuse, [forall(member(Kn-L-K, [ 'NOAH\'S SONS'-en-'NOAH', 'NOAH\'S SONS'-en-'FILS DE NOE',
                                              'NOAH\'S SONS'-fr-'SONS OF NOAH', 'DION\'S WIFE'-fr-'WIFE OF DION',
                                              'MARTYRS OF MAROC'-fr-'MAROC\'S MARTYRS', 'MARTYRS OF MAROC'-en-'MARTYRS DU MAROC',
-                                             'PROETUS\' DAUGHTERS'-fr-'FILLES DE PROTEE',
+                                             % v3 : « PROETUS… »-fr-'FILLES DE PROTEE' (admise par le § 7.1) ; a sa place :
+                                             'PROETUS\' DAUGHTERS'-en-'FILLES DE PROTEE',
+                                             'PROETUS\' DAUGHTERS'-fr-'FILLES DE PROMETHEE',
+                                             'SHAKESPEARE, THE MERCHANT OF VENICE'-en-'VENICE\'S SHAKESPEARE, THE MERCHANT',
                                              'FILIPPO\'S SON'-fr-'FILS DE PHILIPPE' ]))]) :-
     assertion(\+ permis(Kn, L, K)).
-montrer(Xs) :- ( Xs == [] -> true ; length(Xs, N), length(P, 12), ( append(P, _, Xs) -> true ; P = Xs ),
-                 format(user_error, "~w cas, dont ~q~n", [N, P]) ).
+% positif : les formes que le § 7.1 admet
+test(filtre_admet, [forall(member(Kn-L-K, [ 'NOAH\'S SONS'-fr-'FILS DE NOE', 'PROETUS\' DAUGHTERS'-fr-'FILLES DE PROTEE',
+                                             'ORION\'S DAUGHTERS'-fr-'FILLES D\'ORION', 'NOAH\'S SONS'-en-'SONS OF NOAH' ]))]) :-
+    assertion(permis(Kn, L, K)).
 :- end_tests(rp_v3_invariants).
 
 % ================================================================================================================================
@@ -359,9 +414,18 @@ test(toutes_les_notations_rp) :-
 :- begin_tests(rp_v3_listes, [condition(deux_bases), setup(charger)]).
 test(formes_en, [forall(attendu(N, En, _))]) :- contient_formes(N, en, En).
 test(formes_fr, [forall(attendu(N, _, Fr))]) :- contient_formes(N, fr, Fr).
-% exacte : retrait de X et ajout des formes, rien d'autre (11I62 fr : voir a_decider)
+% exacte : retrait de X et ajout des formes, rien d'autre
 test(exacte_en, [forall(attendu(N, En, _))]) :- exacte(N, en, En).
-test(exacte_fr, [forall(( attendu(N, _, Fr), N \== '11I62(NOAH\'S SONS)' ))]) :- exacte(N, fr, Fr).
+test(exacte_fr, [forall(( attendu(N, _, Fr), N \== '82AA(LADY OF VERGI)' ))]) :- exacte(N, fr, Fr).
+% 82AA fr : la liste d'avant, plus au besoin la seule forme non tranchee
+test(vergi_fr_rien_d_autre) :- N = '82AA(LADY OF VERGI)', liste_de_noms(avant, N, fr, A), liste_de_noms(nouvelle, N, fr, B),
+    subtract(A, B, P), assertion(P == []), subtract(B, A, Aj), assertion(subset(Aj, ['CHASTELAINE DE VERGI'])).
+% (anciens rp_v3_a_decider_listes, tranches par le § 7.1)
+test(fils_de_noe_liste) :- exacte('11I62(NOAH\'S SONS)', fr, ['NOAH\'S SONS', 'FILS DE NOE']).
+test(tete_orion_filles) :- contient_formes('95B(ORION\'S DAUGHTERS)', fr, ['FILLES D\'ORION']).
+% § 7.1 « Etendue » : les oeuvres litteraires recoivent les formes ; X seul n'y est pas
+test(oeuvres_en, [forall(oeuvre_attendue(N, En, _))]) :- contient_formes(N, en, En), sans_x(nouvelle, N, en).
+test(oeuvres_fr, [forall(oeuvre_attendue(N, _, Fr))]) :- contient_formes(N, fr, Fr), sans_x(nouvelle, N, fr).
 % tete d'ORION : l'alternant de son mot cle anglais
 test(tete_orion_alternant) :- contient_formes('95B(ORION\'S DAUGHTERS)', en, ['ORION\'S DAUGHTERS', 'DAUGHTERS OF ORION']).
 % limite : les descendants, de tout type, recoivent les formes de la tete, sans la cle de X
@@ -381,10 +445,64 @@ test(descendants_non_vide, [forall(tete(N))]) :-
 :- end_tests(rp_v3_listes).
 
 % ================================================================================================================================
+% § 7.1 « Formes partagees par les notations du meme nom » et § 7 « R-P3 », « Alternance » : propriete generale, sur TOUS les noms ou
+% R-P s'applique et TOUTES les notations qui portent ce nom (aucun exemple choisi).
+forme_du_nom(Kn, L, F) :-
+    nom_rp(Kn, _, _), member(L, [en, fr]),
+    findall(K, ( mot_cle_du_nom(Kn, L, K), K \== Kn, source_relationnelle(Kn, L, K), \+ non_tranche(K) ), Ks0),
+    sort(Ks0, Ks), member(F, Ks).
+% les attestations anglaises qui demandent un alternant : Kn (hors nom a virgule, § 7.1) et les mots cles en des noms non litteraires
+a_alterner(Kn, K) :- nom_rp(Kn, _, _), \+ sub_atom(Kn, _, _, _, ', '), forme(Kn, Lien, _, _), memberchk(Lien, [genitif, of]), K = Kn.
+a_alterner(Kn, K) :- nom_rp(Kn, _, _), \+ oeuvre(Kn), forme_du_nom(Kn, en, K).
+alternants_de(K, As) :- findall(A, alternance(K, A), As0), sort(As0, As).
+listes_du_nom(Kn, N, L, Ks) :- def_rp(nouvelle, N, L, _), nom_de_code(N, Kn), liste_de_noms(nouvelle, N, L, Ks).
+listes_d_avant(Kn, N, L) :- def_rp(avant, N, L, _), nom_de_code(N, Kn), liste_de_noms(avant, N, L, _).
+
+:- begin_tests(rp_v3_partage, [condition(deux_bases), setup(charger)]).
+% non vide : 14 noms ont au moins un mot cle fr qui est une forme (releve dans iconclass.pl : NOAH, DION, HASDRUBAL, FILIPPO, MAROC,
+% GORKUM, SEBASTE, ORION, PANDAREUS, CECROPS, PROETUS, OSSIAN, GULLIVER, SHALOTT), dont les trois du § 7.1
+test(non_vide) :-
+    findall(Kn, forme_du_nom(Kn, fr, _), Kns0), sort(Kns0, Kns), length(Kns, Nb), assertion(Nb == 14),
+    assertion(once(forme_du_nom('NOAH\'S SONS', fr, 'FILS DE NOE'))),
+    assertion(once(forme_du_nom('PROETUS\' DAUGHTERS', fr, 'FILLES DE PROTEE'))),
+    assertion(once(forme_du_nom('ORION\'S DAUGHTERS', fr, 'FILLES D\'ORION'))).
+test(formes_dans_toutes_les_listes) :-
+    findall(N-L-F, ( forme_du_nom(Kn, L, F), listes_du_nom(Kn, N, L, Ks), \+ memberchk(F, Ks) ), Ms0),
+    sort(Ms0, Ms), montrer(Ms), length(Ms, Nb), assertion(Nb == 0).
+test(alternant_dans_toutes_les_listes_en) :-
+    findall(N-K, ( a_alterner(Kn, K), alternants_de(K, As), listes_du_nom(Kn, N, en, Ks),
+                   \+ ( member(A, As), memberchk(A, Ks) ) ), Ms0),
+    sort(Ms0, Ms), montrer(Ms), length(Ms, Nb), assertion(Nb == 0).
+% limite : la liste ne disparait pas (sinon les deux tests precedents seraient vrais a vide)
+test(listes_non_disparues) :-
+    findall(N-L, ( nom_rp(Kn, _, _), listes_d_avant(Kn, N, L), \+ listes_du_nom(Kn, N, L, _) ), Ms), assertion(Ms == []).
+% negatif : une forme d'un nom ne passe pas aux listes d'un autre nom
+test(pas_de_forme_d_un_autre_nom) :-
+    findall(N-L-F, ( forme_du_nom(Kn, L, F), listes_du_nom(Kn2, N, L, Ks), Kn2 \== Kn,
+                     \+ sub_atom(N, _, _, _, Kn), memberchk(F, Ks) ), Ms0),
+    sort(Ms0, Ms), montrer(Ms), assertion(Ms == []).
+% § 7.1 « un nom Auteur, Titre ne recoit pas d'alternant » : aucune cle ajoutee d'une oeuvre n'est un genitif bati sur le nom entier
+test(oeuvre_sans_alternant_du_nom) :-
+    findall(N-K, ( listes_du_nom(Kn, N, L, Ks), oeuvre(Kn),
+                   ( liste_de_noms(avant, N, L, A) -> true ; A = [] ),
+                   member(K, Ks), \+ memberchk(K, A), K \== Kn,
+                   member(Auteur, ['BYRON', 'MACPHERSON', 'SHAKESPEARE', 'SWIFT', 'TENNYSON']), sub_atom(K, _, _, _, Auteur) ), Ms),
+    assertion(Ms == []).
+:- end_tests(rp_v3_partage).
+
+% ================================================================================================================================
 % § 7 « Lexique des noms joints. Ces formes entrent dans noms_joints_index comme une source de plus »
 :- begin_tests(rp_v3_lexique, [condition(deux_bases), setup(charger)]).
 test(formes, [forall(( attendu(_, En, Fr), append(En, Fr, Fs0), sort(Fs0, Fs), member(K, Fs) ))]) :-
     assertion(cle_lexique(nouvelle, K)).
+% (ancien rp_v3_a_decider_listes, tranche par le § 7.1)
+test(fils_de_noe_lexique) :- cle_lexique(nouvelle, 'FILS DE NOE').
+% propriete generale : toute forme d'un nom (partagee, § 7.1) et l'alternant de chaque attestation anglaise sont au lexique
+test(formes_partagees) :-
+    findall(F, ( forme_du_nom(_, _, F), \+ cle_lexique(nouvelle, F) ), Ms0), sort(Ms0, Ms), montrer(Ms), assertion(Ms == []).
+test(alternants) :-
+    findall(K, ( a_alterner(_, K), alternants_de(K, As), \+ ( member(A, As), cle_lexique(nouvelle, A) ) ), Ms0),
+    sort(Ms0, Ms), montrer(Ms), assertion(Ms == []).
 % limite : rien de l'ancien lexique n'est perdu
 test(ancien_garde) :- findall(K, ( cle_lexique(avant, K), \+ cle_lexique(nouvelle, K) ), P), assertion(P == []).
 % negatif : aucune cle de X seul ; toute cle ajoutee est une forme permise d'un nom R-P
@@ -407,16 +525,11 @@ test(liste_changee_a_une_cle_du_lexique) :-
 :- end_tests(rp_v3_lexique).
 
 % ================================================================================================================================
-% A DECIDER. (1) § 7 exige « une forme de X au sens de D-a ou sa variante » : NOE n'est ni l'un ni l'autre pour NOAH (prefixe commun
-% « NO »), alors que le meme § 7 donne « fils de Noé (les) » en exemple et que la sonde « mot cle fr » est demandee au compte.
-% Lecture testee : le mot cle fr de la meme relation est le complement de rang egal (D-c, § 1) : FILS DE NOE est une forme.
-% (2) « les mots cles de la notation » : la tete 95B(ORION'S DAUGHTERS) ne porte pas « filles d'Orion », ses descendants oui.
-% Lecture testee : ce sont des formes relationnelles « de l'individu », la tete les recoit aussi.
-:- begin_tests(rp_v3_a_decider_listes, [condition(deux_bases), setup(charger)]).
-test(fils_de_noe_liste) :- exacte('11I62(NOAH\'S SONS)', fr, ['NOAH\'S SONS', 'FILS DE NOE']).
-test(fils_de_noe_lexique) :- cle_lexique(nouvelle, 'FILS DE NOE').
-test(tete_orion_filles) :- contient_formes('95B(ORION\'S DAUGHTERS)', fr, ['FILLES D\'ORION']).
-:- end_tests(rp_v3_a_decider_listes).
+% A DECIDER (voir non_tranche/1) : un echec ici n'est pas un defaut certain
+:- begin_tests(rp_v3_a_decider_relation, [condition(deux_bases), setup(charger)]).
+test(chastelaine_de_vergi) :- contient_formes('82AA(LADY OF VERGI)', fr, ['CHASTELAINE DE VERGI']).
+test(fiancee_d_abydos) :- contient_formes('83(BYRON, Bride of Abydos)', fr, ['FIANCEE D\'ABYDOS']).
+:- end_tests(rp_v3_a_decider_relation).
 
 % ================================================================================================================================
 % DE BOUT EN BOUT (I-P5 se verifie par le texte)
@@ -475,6 +588,11 @@ sonde('Maroc\'s martyrs.', en, '11H(MARTYRS OF MAROC)', ['MAROC\'S MARTYRS', 'MA
 % controle du harnais : une forme deja au lexique avant la v3 est trouvee (reussit sur la v2 comme sur la v3)
 test(controle) :- trouve('Martyrs of Gorkum.', en, '11H(MARTYRS OF GORKUM)', ['MARTYRS OF GORKUM', 'MARTYRS DE GORKUM']).
 test(sonde, [forall(sonde(T, L, N, F))]) :- trouve(T, L, N, F).
+% (anciens rp_v3_a_decider_texte, tranches par le § 7.1)
+test(les_fils_de_noe) :- trouve('Les fils de Noé.', fr, '11I62(NOAH\'S SONS)', ['FILS DE NOE']).
+test(les_filles_d_orion) :- trouve('Les filles d\'Orion.', fr, '95B(ORION\'S DAUGHTERS)', ['FILLES D\'ORION']).
+% § 7.1, limite declaree : la traduction fautive d'Iconclass passe telle quelle, le code reste conditionnel
+test(les_filles_de_protee) :- trouve('Les filles de Protée.', fr, '95B(PROETUS\' DAUGHTERS)', ['FILLES DE PROTEE']).
 :- end_tests(rp_v3_bout_en_bout).
 
 % negatif : les trois faux mesures (PR 132) et « X seul » ne reviennent pas
@@ -503,6 +621,9 @@ presentation(fr, '98C(DION\'S WIFE)', 'Femme de Dion', 'La femme de Dion', ['FEM
 presentation(fr, '98C(HASDRUBAL\'S WIFE)', 'Femme d\'Hasdrubal', 'La femme d\'Hasdrubal', ['FEMME D\'HASDRUBAL']).
 presentation(fr, '82A(FILIPPO\'S SON)', 'Fils de Filippe', 'Le fils de Filippe', ['FILS DE FILIPPE']).
 presentation(fr, '11H(MARTYRS OF MAROC)', 'Martyrs du Maroc', 'Les martyrs du Maroc', ['MARTYRS DU MAROC', 'MARTYRS OF MAROC']).
+presentation(fr, '11I62(NOAH\'S SONS)', 'Fils de Noé', 'Les fils de Noé', ['FILS DE NOE']).
+presentation(fr, '95B(ORION\'S DAUGHTERS)', 'Filles d\'Orion', 'Les filles d\'Orion', ['FILLES D\'ORION']).
+presentation(fr, '95B(PROETUS\' DAUGHTERS)', 'Filles de Protée', 'Les filles de Protée', ['FILLES DE PROTEE']).
 
 jouer(Graine, Nb) :-
     set_random(seed(Graine)),
@@ -521,8 +642,32 @@ test(graine_variable) :-
     format(user_error, "OEDIPAMAAS_GRAINE=~w~n", [G]), nombre_de_cas(N), jouer(G, N).
 :- end_tests(rp_v3_generateur).
 
-% A DECIDER, de bout en bout (memes points que rp_v3_a_decider_listes)
-:- begin_tests(rp_v3_a_decider_texte, [condition(base_donnee)]).
-test(les_fils_de_noe) :- trouve('Les fils de Noé.', fr, '11I62(NOAH\'S SONS)', ['FILS DE NOE']).
-test(les_filles_d_orion) :- trouve('Les filles d\'Orion.', fr, '95B(ORION\'S DAUGHTERS)', ['FILLES D\'ORION']).
-:- end_tests(rp_v3_a_decider_texte).
+% ================================================================================================================================
+% § 7.1, « Limites declarees » et « Jonction additive »
+% ================================================================================================================================
+% un referent nomme par la cle K seule : une hypothese de designation sur K, quel que soit le code qui la porte (conditionnel)
+designe_par(Doc, K, N) :-
+    member(Code, Doc.codes), member(H, Code.hypotheses), H.nature == "designation",
+    term_string(designation_supposee(_, K, _), H.contenu), atom_string(N, Code.notation).
+
+conditionnel(Doc, N) :- once(code_de(Doc, N, Code)), Statut = Code.satisfaction.statut, assertion(Statut == "conditionnel").
+
+:- begin_tests(rp_v3_limites, [condition(base_donnee)]).
+% « Une forme non contigue (« Noah's three sons ») n'est pas jointe. » Le positif est la sonde « Noah's sons. ».
+test(noah_s_three_sons_non_joint) :-
+    sans_notation('Noah\'s three sons.', en, '11I62(NOAH\'S SONS)'),
+    document('Noah\'s three sons.', en, Doc),
+    assertion(\+ ( member(K, ['NOAH\'S SONS', 'SONS OF NOAH']), designe_par(Doc, K, _) )).
+% « Jonction additive. [...] le possesseur reste un referent nomme du texte (« Noah's sons building the ark » garde Noah). »
+test(nom_joint_trouve) :-
+    trouve('Noah\'s sons building the ark.', en, '11I62(NOAH\'S SONS)', ['NOAH\'S SONS', 'SONS OF NOAH']).
+test(noah_reste_referent) :-
+    document('Noah\'s sons building the ark.', en, Doc),
+    findall(N, designe_par(Doc, 'NOAH', N), Ns),
+    ( Ns \== [] -> true ; format(user_error, "aucun code ne porte la designation NOAH~n", []), fail ),
+    maplist(conditionnel(Doc), Ns).
+% negatif : la designation par NOAH seul ne porte jamais le nom joint (X seul ne nomme pas les fils)
+test(noah_seul_ne_designe_pas_les_fils) :-
+    document('Noah\'s sons building the ark.', en, Doc),
+    assertion(\+ ( designe_par(Doc, 'NOAH', N), atom_concat('11I62(NOAH\'S SONS)', _, N) )).
+:- end_tests(rp_v3_limites).
