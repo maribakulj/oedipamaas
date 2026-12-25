@@ -26,6 +26,10 @@ Tests : `tests/plunit/test_accord_spec.pl`. Mesure : `docs/mesures/ATTESTATION_A
   était un accord Iconclass + WOLF. Les liens à témoins dépendants ont 7 faux et 15 douteux sur 100 ; ceux de WOLF seul,
   32 faux sur 100.
 - **L'accord est une condition d'attestation, pas une garantie de vérité** (§ 5).
+- **Mesure du 25/12 sur les 510 validées** (`docs/mesures/MESURE_ACCORD_2512.md`) : 0 faux sur 200, mais 25 non-équivalences
+  (seuil fixé : 4) : des inclusions que le pivot fait passer pour des équivalences. **Le critère n'est pas atteint : les
+  jugements `accord_0_1` ne vont pas en production certifiée.** Cause : le rattachement du mot anglais W à un concept
+  (`mono(W)`) est commun aux deux témoins et repose sur la clôture non justifiée de l'inventaire de WordNet (§ 2.3).
 
 ## 1. Décisions et consignes appliquées
 
@@ -80,7 +84,16 @@ jamais l'indépendance : un témoin sans lignée déclarée n'est indépendant d
 La lecture de l'inventaire du pivot (les lemmes de WordNet 3.0) est commune à toutes les dérivations. C'est une ressource
 éditoriale lue, comme partout dans K (`familles_editoriales`), et non une source de témoignage. Elle porte une prémisse
 qu'il faut nommer : **le concept que vise une traduction est dans le pivot.** Quand WordNet n'a pas ce sens, la
-détermination (a) conclut à tort. C'est la cause du seul faux de la mesure (§ 6).
+détermination (a) conclut à tort. C'est la cause du seul faux de la mesure du 24/12 (§ 6).
+
+**Clôture de l'inventaire (décision du 25/12, Q-C).** La détermination suppose l'inventaire de W clos : W n'a pas d'autre
+sens que ceux de WordNet. La propriétaire demande que toute clôture, y compris anglaise, soit justifiée dans un périmètre
+explicite. La mesure du 25/12 ne la justifie pas : sur les noms français à deux témoins indépendants, 7,5 à 12,5 % des
+déterminations `mono` donnent une inclusion au lieu d'une équivalence. En conséquence, un témoin dérivé atteste deux
+choses distinctes : (1) l'équivalence de traduction entre le mot et W, que l'accord de deux sources indépendantes atteste ;
+(2) le rattachement de W au concept, qui ne repose que sur WordNet et que l'accord n'atteste pas, puisque les deux
+témoins le partagent. Une version suivante de la règle traitera (2) comme une assertion à part, avec son propre
+témoignage indépendant de WordNet.
 
 ### 2.4 Les divergences
 
