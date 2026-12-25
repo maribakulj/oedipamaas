@@ -87,8 +87,13 @@ pas un mot à tous les sens d'un autre mot.
 - **Ce qu'on garde.** Un mot français ne reçoit un synset par traduction que si la traduction est attachée à un sens
   du mot. Dans DBnary, une traduction peut porter sur un sens (`ws_`) avec une glose, et le synset doit être choisi
   pour ce sens.
-- **Ce qu'on ne fait plus.** Sans attache au sens, la traduction ne donne aucun sens. On ne garde pas non plus ces liens
-  sous forme d'hypothèse.
+- **Côté anglais.** Une traduction anglaise polysémique donne encore tous ses synsets. Il faut donc en plus une
+  détermination sans choix : le mot anglais n'a qu'un sens, ou deux traductions convergent sur un seul synset.
+  `determination/3` de `oedipamaas/k/accord.pl` le fait déjà.
+- **Ce qu'on ne fait plus.** Sans attache au sens ni détermination, la traduction ne fonde plus aucun sens utilisable
+  dans une preuve certifiable. Selon la consigne du 17/12, « qualifier sans retirer », les relations restent dans K,
+  qualifiées comme non attestées, ce qui permet aussi de mesurer le rappel. Le fil « Attester les connaissances par deux
+  ressources » conduit cette correction.
 - **Ce qui reste représentable.** Les lectures restent multiples quand plusieurs sens sont attestés. Une divergence entre
   les versions linguistiques reste représentable, puisqu'on n'efface pas la traduction : on cesse seulement d'en
   déduire une identité de concepts.
