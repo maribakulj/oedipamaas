@@ -1,4 +1,4 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner : les règles F1 à F5 (docs/FIGURATION_ET_MENTION.md, 1.2),
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner : les règles F1 à F5 (docs/FIGURATION_ET_MENTION.md, 1.4),
     écrites d'après la seule spécification, avant et sans l'implémentation. Les analyses en dépendances sont faites à la
     main (sans analyseur) et le K est minuscule (synsets injectés), comme tests/plunit/test_surete_lecteur.pl. Toutes
     les phrases sont inventées.
@@ -15,15 +15,21 @@
       A4  sujet d'une représentation au passif (« a woodcut is shown on a wall ») : « la fonction de sujet » ;
       B1  l'exception de la représentation pour une tête de statut F2 (« the view of a harbour » sans antécédent sous
           [f2, f3]) : le complément partage le statut F2 (puce 1), ou la tête n'est ni « figurée ni de l'œuvre » ;
-      B2  un mot dont certains sens seulement sont de la classe non_visible, ou de la classe texte sans qu'aucun autre
-          sens n'atteste une partie, une représentation ou un contenant (« qu'aucun sens du mot n'atteste l'inverse ») ;
+      B2  (tranché par la 1.4 : « tous les sens » ; testé) ; reste le « sens retenu » par la sélection, non
+          reproductible à la main ;
       B3  la coréférence de F5 par le seul fait coref (apposition, attribut), sans même nom ni même lemme : l'apposé d'un
           complément supposé est-il « figuré par ailleurs » ? ;
       B4  l'amod nominalisé d'un nom de texte (pas d'analyse à la main sûre) ;
       B5  F3, puce 1 (partage du statut de l'œuvre) : la spécification n'y filtre pas les prépositions ; noté pour la
           suite ;
       B6  « is lost » analysé comme passif du verbe « lose » (VERB) : la 1.2 retire le verbe de la classe mais garde
-          l'adjectif « lost » ; seules les analyses adjectivales et les emplois actifs du verbe sont testés.
+          l'adjectif « lost » ; seules les analyses adjectivales et les emplois actifs du verbe sont testés ;
+      B7  1.4, à décider : les exemples « the abbot's chair », « une salve d'honneur », « une rage de dents » (supposés)
+          contre l'attestation d'événement de F5 (« noun.act », « noun.event » ou der/4 vers un verbe, « il suffit d'un
+          sens »). Dans WordNet 3.0, « chair » a un sens noun.act (100598056, professorship) et un der/4 vers le verbe
+          « chair » (110468962), « salvo » des sens noun.act et noun.event, « rage » un der/4 vers « rage » : la règle
+          littérale atteste ces trois exemples. Le K jouet ne donne à ces trois têtes NI sens d'action NI der/4, pour
+          tester la clause « sans aucune de ces attestations ». La contradiction n'est pas testée.
 
     Graines du générateur : 20261225 (fixée) et OEDIPAMAAS_GRAINE_FIGURATION (7 par défaut), affichées.  */
 :- use_module('../../oedipamaas/socle/interpretation').
@@ -67,6 +73,17 @@ racine(non_visible,               300000010).
 racine(non_visible,               300000020).
 racine(non_visible,               300000030).
 racine(non_visible,               300000040).                             % « lost » (adjectif, 1.2)
+% 1.4 : la sculpture et la statue (sous elle), le retable
+racine(support_ou_representation, 100000050).
+racine(support_ou_representation, 100000052).
+% 1.4 : des verbes et adjectifs à deux sens, dont l'un seulement (gnaw, essuyer, faded) ou chacun (hide, obliterated) est
+% non visible ; un nom à deux sens dont l'un seulement (column), ou chacun (bulletin), est de la classe texte
+racine(non_visible,               200000036).
+racine(non_visible,               200000051).
+racine(non_visible,               200000053).
+racine(non_visible,               300000050).
+racine(non_visible,               300000051).
+racine(non_visible,               300000052).
 
 % les racines nominales
 n(100000010, 'noun.artifact', [], [representation], ['représentation']).
@@ -143,7 +160,7 @@ n(100000316, 'noun.artifact', [], [hat], [chapeau]).
 n(100000317, 'noun.artifact', [], [letter], [lettre]).
 n(100000318, 'noun.artifact', [], [signature], [signature]).
 n(100000319, 'noun.artifact', [], [canvas], []).
-n(100000320, 'noun.artifact', [], [panel], []).
+n(100000320, 'noun.artifact', [100000010], [panel], [panneau]).          % « panneau peint » (§ 3)
 n(100000321, 'noun.artifact', [], [bottle], [bouteille]).
 n(100000330, 'noun.quantity', [100000042], [key], []).                    % « key » a aussi un sens de mesure (§ 6)
 n(100000401, 'noun.location', [], [harbour], [port]).
@@ -151,7 +168,7 @@ n(100000402, 'noun.location', [], [garden], [jardin]).
 n(100000403, 'noun.act', [], [hunt], [chasse]).
 n(100000404, 'noun.act', [], [battle], [bataille]).
 n(100000405, 'noun.act', [], [siege], ['siège']).
-n(100000406, 'noun.act', [], [salvo], [salve]).
+n(100000406, 'noun.artifact', [], [salvo], [salve]).                     % sans sens d'action : voir B7
 n(100000407, 'noun.state', [], [rage], [rage]).
 n(100000408, 'noun.attribute', [], [honour], [honneur]).
 n(100000409, 'noun.object', [], [comet], ['comète']).
@@ -163,6 +180,32 @@ n(100000414, 'noun.animal', [], [heron], ['héron']).
 n(100000415, 'noun.cognition', [], [falconry], [fauconnerie]).
 n(100000416, 'noun.possession', [], [debt], [dette]).
 n(100000417, 'noun.time', [], [date], [date]).
+
+% 1.4
+n(100000050, 'noun.artifact', [], [sculpture], [sculpture]).
+n(100000051, 'noun.artifact', [100000050], [statue], [statue]).
+n(100000052, 'noun.artifact', [], [altarpiece, reredos], [retable]).
+n(100000114, 'noun.location', [100000020], [edge], [bord]).               % partie de l'œuvre ; a un der/4 vers un verbe
+n(100000160, 'noun.artifact', [100000010], [plate], [planche]).
+n(100000230, 'noun.person', [], [apostle], ['apôtre']).
+n(100000231, 'noun.person', [], [virgin], [vierge]).
+n(100000232, 'noun.person', [], ['Christ'], ['Christ']).
+n(100000233, 'noun.person', [], [king], [roi]).
+n(100000340, 'noun.artifact', [], [window], ['fenêtre']).
+n(100000341, 'noun.artifact', [], [hall], [salle]).
+n(100000342, 'noun.object', [], [water], [eau]).
+n(100000343, 'noun.artifact', [], [temple], [temple]).
+n(100000344, 'noun.animal', [], [bone], [os]).
+n(100000345, 'noun.artifact', [], [tower], [tour]).
+n(100000346, 'noun.communication', [100000030], [column], [colonne]).     % la rubrique
+n(100000347, 'noun.artifact', [], [column], [colonne]).                   % le pilier : hors de la classe texte
+n(100000348, 'noun.communication', [100000030], [bulletin], [bulletin]).
+n(100000349, 'noun.communication', [100000030], [bulletin], [bulletin]).
+n(100000430, 'noun.act', [], [baptism], ['baptême']).
+n(100000431, 'noun.feeling', [], [adoration], [adoration]).               % ni act ni event : attesté par der/4
+n(100000432, 'noun.event', [], [birth], [naissance]).
+n(100000433, 'noun.act', [], [construction], [construction]).
+n(100000434, 'noun.artifact', [], [construction], [construction]).        % un seul des deux sens est une action
 
 % les verbes et les adjectifs
 vb(200000010, 'verb.creation', [], [show, depict, represent, portray], [montrer, 'représenter', 'dépeindre']).
@@ -185,14 +228,28 @@ vb(200000035, 'verb.change', [200000034], [die], [mourir]).               % trop
 % les autres verbes des phrases ont un sens, hors de la classe « communiquer » (aucun verbe sans sens : « tous ses
 % sens » n'est pas vrai à vide)
 vb(200000040, 'verb.stative', [],
-   [hang, lie, sleep, sing, stand, hold, carry, return, pray, ask],
-   [accrocher, pendre, reposer, poser, orner, tourmenter, retentir, prier, ignorer, dormir, porter, travailler]).
+   [hang, lie, sleep, sing, stand, hold, carry, return, pray, ask, read],
+   [accrocher, pendre, reposer, poser, orner, tourmenter, retentir, prier, ignorer, dormir, porter, travailler, lire,
+    rester]).
+vb(200000036, 'verb.contact', [], [hide], [cacher]).                      % second sens de « hide », non visible aussi
+vb(200000050, 'verb.consumption', [], [gnaw], [ronger]).
+vb(200000051, 'verb.change', [], [gnaw], [ronger]).                       % le sens d'usure
+vb(200000052, 'verb.contact', [], [wipe], [essuyer]).
+vb(200000053, 'verb.change', [], [wipe], [essuyer]).                      % le sens d'effacement
+vb(200000060, 'verb.emotion', [], [adore], [adorer]).
+vb(200000061, 'verb.social', [], [edge, border], [border]).
 
 adj(300000010, a, [illegible], [illisible]).
-adj(300000011, s, [undecipherable], ['indéchiffrable']).                 % satellite de « illegible » (sim)
+adj(300000011, s, [undecipherable], ['indéchiffrable']).                 % satellite de « illegible » (sim) : hors de la classe (1.3)
 adj(300000020, a, [hidden], ['caché']).
-adj(300000030, a, [invisible, absent, missing], [invisible, absent]).
+adj(300000030, a, [invisible], [invisible]).
+adj(300000035, a, [absent, missing], [absent]).                          % 1.4 : pas encore dans la ressource (§ 6)
 adj(300000040, a, [lost], [perdu]).
+adj(300000050, a, [faded], [fané]).                                       % sens de non-visibilité
+adj(300000053, a, [faded], [fané]).                                       % autre sens : hors de la classe
+adj(300000051, a, [obliterated], ['oblitéré']).                           % deux sens, tous deux de la classe
+adj(300000052, a, [obliterated], ['oblitéré']).
+adj(300000060, a, [sisterly], [fraternel]).
 
 % le seul prédicat de préparation : il remplace les racines et les faits de K, et rend les racines d'avant
 preparer_k(Avant) :-
@@ -209,6 +266,9 @@ preparer_k(Avant) :-
     assertz(wordnet:sim(300000010, 300000011)), assertz(wordnet:sim(300000011, 300000010)),
     % la méronymie de partie, dans le sens des données de WordNet : mp(Partie, Tout)
     assertz(wordnet:mp(100000312, 100000313)),
+    % les liens dérivationnels (§ 2, F5, 1.4) : vers un verbe (adoration, edge : comme dans WordNet 3.0), vers un adjectif
+    forall(member(N-V, [100000431-200000060, 100000114-200000061, 100000209-300000060]),
+           ( assertz(wordnet:der(N, 1, V, 1)), assertz(wordnet:der(V, 1, N, 1)) )),
     abolish_all_tables.
 
 synset(S, T, Lf, Hs, En, Fr) :-
@@ -264,13 +324,14 @@ statut(inchange, Q0, Q) :- Q == Q0.
 statut(oeuvre, q(_, _, Pol), q(oeuvre, _, Pol)).
 statut(oeuvre_affirme, q(_, _, Pol), q(oeuvre, affirme, Pol)).          % F1 prime sur F2 (§ 2)
 statut(source, q(_, _, Pol), q(source, _, Pol)).
+statut(source_affirme, q(_, _, Pol), q(source, affirme, Pol)).          % 1.4 : F5 ne s'ajoute pas à F3
 statut(non_affirme, q(Por, _, Pol), q(Por, non_affirme, Pol)).
 
 % verifier(+Cas, +Regles, +Attentes) : Attentes : liste de A-Statut ; avant tout, sans l'option, chaque assertion dont
 % on attend un changement est figurée (le test mesure bien un retrait d'appui)
 verifier(Id, Rs, Attentes) :-
     lire(noyau, Id, F0), lire(Rs, Id, Fs),
-    forall(( member(A-S, Attentes), memberchk(S, [oeuvre, oeuvre_affirme, source, non_affirme]) ), qualifs(F0, A, q(represente, affirme, _))),
+    forall(( member(A-S, Attentes), memberchk(S, [oeuvre, oeuvre_affirme, source, source_affirme, non_affirme]) ), qualifs(F0, A, q(represente, affirme, _))),
     forall(member(A-S, Attentes), attendu(Fs, F0, A, S)).
 
 % identique(+Cas, +Regles) : toutes les assertions sont celles du lecteur sans figuration
@@ -871,6 +932,407 @@ cas(f4_has_lost_battle, en, 'A man has lost a battle.', [[
     w(lost, lose, 'VERB', ['VerbForm'='Part'], 0, root), w(a, a, 'DET', ['Definite'='Ind'], 6, det),
     w(battle, battle, 'NOUN', [], 4, obj)]]).
 
+% F4 : coordination ; le sujet, porté par le premier verbe, est le thème du passif conjoint, non du verbe actif conjoint
+cas(f4_coord_passif_en, en, 'A monk stands and is hidden.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(monk, monk, 'NOUN', [], 3, nsubj), w(stands, stand, 'VERB', [], 0, root),
+    w(and, and, 'CCONJ', [], 6, cc), w(is, be, 'AUX', [], 6, 'aux:pass'),
+    w(hidden, hide, 'VERB', ['VerbForm'='Part'], 3, conj)]]).
+cas(f4_coord_passif_fr, fr, 'Un moine prie et est caché.', [[
+    w('Un', un, 'DET', ['Definite'='Ind'], 2, det), w(moine, moine, 'NOUN', [], 3, nsubj), w(prie, prier, 'VERB', [], 0, root),
+    w(et, et, 'CCONJ', [], 6, cc), w(est, 'être', 'AUX', [], 6, 'aux:pass'),
+    w('caché', cacher, 'VERB', ['VerbForm'='Part'], 3, conj)]]).
+cas(f4_coord_actif_en, en, 'A monk stands and hides a coin.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(monk, monk, 'NOUN', [], 3, nsubj), w(stands, stand, 'VERB', [], 0, root),
+    w(and, and, 'CCONJ', [], 5, cc), w(hides, hide, 'VERB', [], 3, conj), w(a, a, 'DET', ['Definite'='Ind'], 7, det),
+    w(coin, coin, 'NOUN', [], 5, obj)]]).
+cas(f4_coord_actif_fr, fr, 'Un moine prie et cache une pièce.', [[
+    w('Un', un, 'DET', ['Definite'='Ind'], 2, det), w(moine, moine, 'NOUN', [], 3, nsubj), w(prie, prier, 'VERB', [], 0, root),
+    w(et, et, 'CCONJ', [], 5, cc), w(cache, cacher, 'VERB', [], 3, conj), w(une, un, 'DET', ['Definite'='Ind'], 7, det),
+    w('pièce', 'pièce', 'NOUN', [], 5, obj)]]).
+
+
+% ---- spécification 1.4
+% F5 limité aux noms
+cas(f5_one_of_apostles, en, 'One of the apostles sleeps.', [[
+    w('One', 'one', 'NUM', [], 5, 'nsubj'),
+    w('of', 'of', 'ADP', [], 4, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 4, 'det'),
+    w('apostles', 'apostle', 'NOUN', ['Number'='Plur'], 1, 'nmod'),
+    w('sleeps', 'sleep', 'VERB', [], 0, 'root')]]).
+cas(f5_un_des_moines, fr, 'L\'un des moines dort.', [[
+    w('L\'', 'le', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('un', 'un', 'PRON', [], 5, 'nsubj'),
+    w('des', 'de', 'ADP', [], 4, 'case'),
+    w('moines', 'moine', 'NOUN', ['Number'='Plur'], 2, 'nmod'),
+    w('dort', 'dormir', 'VERB', [], 0, 'root')]]).
+cas(f5_sister_of_apostles, en, 'A sister of the apostles sleeps.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('sister', 'sister', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 5, 'det'),
+    w('apostles', 'apostle', 'NOUN', ['Number'='Plur'], 2, 'nmod'),
+    w('sleeps', 'sleep', 'VERB', [], 0, 'root')]]).
+cas(f5_soeur_des_moines, fr, 'La sœur des moines dort.', [[
+    w('La', 'le', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('sœur', 'sœur', 'NOUN', [], 5, 'nsubj'),
+    w('des', 'de', 'ADP', [], 4, 'case'),
+    w('moines', 'moine', 'NOUN', ['Number'='Plur'], 2, 'nmod'),
+    w('dort', 'dormir', 'VERB', [], 0, 'root')]]).
+cas(f5_chair_of_one, en, 'The chair of one of the apostles is empty.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('chair', 'chair', 'NOUN', [], 9, 'nsubj'),
+    w('of', 'of', 'ADP', [], 4, 'case'),
+    w('one', 'one', 'NUM', [], 2, 'nmod'),
+    w('of', 'of', 'ADP', [], 7, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 7, 'det'),
+    w('apostles', 'apostle', 'NOUN', ['Number'='Plur'], 4, 'nmod'),
+    w('is', 'be', 'AUX', [], 9, 'cop'),
+    w('empty', 'empty', 'ADJ', [], 0, 'root')]]).
+% la sculpture et le retable : supports ou représentations (§ 3)
+cas(f3_statue_of_king, en, 'A statue of a king stands in the hall.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('statue', 'statue', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('king', 'king', 'NOUN', [], 2, 'nmod'),
+    w('stands', 'stand', 'VERB', [], 0, 'root'),
+    w('in', 'in', 'ADP', [], 9, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 9, 'det'),
+    w('hall', 'hall', 'NOUN', [], 6, 'obl')]]).
+cas(f3_sculpture_of_king, en, 'A sculpture of a king stands in the hall.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('sculpture', 'sculpture', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('king', 'king', 'NOUN', [], 2, 'nmod'),
+    w('stands', 'stand', 'VERB', [], 0, 'root'),
+    w('in', 'in', 'ADP', [], 9, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 9, 'det'),
+    w('hall', 'hall', 'NOUN', [], 6, 'obl')]]).
+cas(f5_chair_of_king, en, 'A chair of a king stands in the hall.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('chair', 'chair', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('king', 'king', 'NOUN', [], 2, 'nmod'),
+    w('stands', 'stand', 'VERB', [], 0, 'root'),
+    w('in', 'in', 'ADP', [], 9, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 9, 'det'),
+    w('hall', 'hall', 'NOUN', [], 6, 'obl')]]).
+cas(f3_retable, fr, 'Un retable de la Vierge est posé sur une table.', [[
+    w('Un', 'un', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('retable', 'retable', 'NOUN', [], 7, 'nsubj:pass'),
+    w('de', 'de', 'ADP', [], 5, 'case'),
+    w('la', 'le', 'DET', ['Definite'='Def'], 5, 'det'),
+    w('Vierge', 'vierge', 'NOUN', [], 2, 'nmod'),
+    w('est', 'être', 'AUX', [], 7, 'aux:pass'),
+    w('posé', 'poser', 'VERB', ['VerbForm'='Part'], 0, 'root'),
+    w('sur', 'sur', 'ADP', [], 10, 'case'),
+    w('une', 'un', 'DET', ['Definite'='Ind'], 10, 'det'),
+    w('table', 'table', 'NOUN', [], 7, 'obl')]]).
+cas(f5_chaise_vierge, fr, 'Une chaise de la Vierge est posée sur une table.', [[
+    w('Une', 'un', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('chaise', 'chaise', 'NOUN', [], 7, 'nsubj:pass'),
+    w('de', 'de', 'ADP', [], 5, 'case'),
+    w('la', 'le', 'DET', ['Definite'='Def'], 5, 'det'),
+    w('Vierge', 'vierge', 'NOUN', [], 2, 'nmod'),
+    w('est', 'être', 'AUX', [], 7, 'aux:pass'),
+    w('posée', 'poser', 'VERB', ['VerbForm'='Part'], 0, 'root'),
+    w('sur', 'sur', 'ADP', [], 10, 'case'),
+    w('une', 'un', 'DET', ['Definite'='Ind'], 10, 'det'),
+    w('table', 'table', 'NOUN', [], 7, 'obl')]]).
+% un sens seulement / tous les sens
+cas(f4_gnaws, en, 'A dog gnaws a bone.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('dog', 'dog', 'NOUN', [], 3, 'nsubj'),
+    w('gnaws', 'gnaw', 'VERB', [], 0, 'root'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('bone', 'bone', 'NOUN', [], 3, 'obj')]]).
+cas(f4_essuie, fr, 'Un ange essuie le visage.', [[
+    w('Un', 'un', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('ange', 'ange', 'NOUN', [], 3, 'nsubj'),
+    w('essuie', 'essuyer', 'VERB', [], 0, 'root'),
+    w('le', 'le', 'DET', ['Definite'='Def'], 5, 'det'),
+    w('visage', 'visage', 'NOUN', [], 3, 'obj')]]).
+cas(f4_gnawed_passif, en, 'A bone is gnawed by a dog.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('bone', 'bone', 'NOUN', [], 4, 'nsubj:pass'),
+    w('is', 'be', 'AUX', [], 4, 'aux:pass'),
+    w('gnawed', 'gnaw', 'VERB', ['VerbForm'='Part'], 0, 'root'),
+    w('by', 'by', 'ADP', [], 7, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 7, 'det'),
+    w('dog', 'dog', 'NOUN', [], 4, 'obl:agent')]]).
+cas(f4_gnawed_epithete, en, 'A gnawed bone lies on a table.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 3, 'det'),
+    w('gnawed', 'gnaw', 'VERB', ['VerbForm'='Part'], 3, 'amod'),
+    w('bone', 'bone', 'NOUN', [], 4, 'nsubj'),
+    w('lies', 'lie', 'VERB', [], 0, 'root'),
+    w('on', 'on', 'ADP', [], 7, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 7, 'det'),
+    w('table', 'table', 'NOUN', [], 4, 'obl')]]).
+cas(f4_she_hides, en, 'She hides a coin.', [[
+    w('She', 'she', 'PRON', [], 2, 'nsubj'),
+    w('hides', 'hide', 'VERB', [], 0, 'root'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 4, 'det'),
+    w('coin', 'coin', 'NOUN', [], 2, 'obj')]]).
+cas(f4_elle_cache, fr, 'Elle cache une pièce.', [[
+    w('Elle', 'elle', 'PRON', [], 2, 'nsubj'),
+    w('cache', 'cacher', 'VERB', [], 0, 'root'),
+    w('une', 'un', 'DET', ['Definite'='Ind'], 4, 'det'),
+    w('pièce', 'pièce', 'NOUN', [], 2, 'obj')]]).
+cas(f4_faded, en, 'The signature is faded.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('signature', 'signature', 'NOUN', [], 4, 'nsubj'),
+    w('is', 'be', 'AUX', [], 4, 'cop'),
+    w('faded', 'faded', 'ADJ', [], 0, 'root')]]).
+cas(f4_obliterated, en, 'The signature is obliterated.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('signature', 'signature', 'NOUN', [], 4, 'nsubj'),
+    w('is', 'be', 'AUX', [], 4, 'cop'),
+    w('obliterated', 'obliterated', 'ADJ', [], 0, 'root')]]).
+cas(f3_column_of_temple, en, 'A column of a temple stands in a garden.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('column', 'column', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('temple', 'temple', 'NOUN', [], 2, 'nmod'),
+    w('stands', 'stand', 'VERB', [], 0, 'root'),
+    w('in', 'in', 'ADP', [], 9, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 9, 'det'),
+    w('garden', 'garden', 'NOUN', [], 6, 'obl')]]).
+cas(f3_temple_column, en, 'A temple column stands in a garden.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 3, 'det'),
+    w('temple', 'temple', 'NOUN', [], 3, 'compound'),
+    w('column', 'column', 'NOUN', [], 4, 'nsubj'),
+    w('stands', 'stand', 'VERB', [], 0, 'root'),
+    w('in', 'in', 'ADP', [], 7, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 7, 'det'),
+    w('garden', 'garden', 'NOUN', [], 4, 'obl')]]).
+cas(f3_colonne_de_temple, fr, 'Une colonne de temple repose sur une table.', [[
+    w('Une', 'un', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('colonne', 'colonne', 'NOUN', [], 5, 'nsubj'),
+    w('de', 'de', 'ADP', [], 4, 'case'),
+    w('temple', 'temple', 'NOUN', [], 2, 'nmod'),
+    w('repose', 'reposer', 'VERB', [], 0, 'root'),
+    w('sur', 'sur', 'ADP', [], 8, 'case'),
+    w('une', 'un', 'DET', ['Definite'='Ind'], 8, 'det'),
+    w('table', 'table', 'NOUN', [], 5, 'obl')]]).
+cas(f3_bulletin_about, en, 'A bulletin about a siege lies on a table.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('bulletin', 'bulletin', 'NOUN', [], 6, 'nsubj'),
+    w('about', 'about', 'ADP', [], 5, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('siege', 'siege', 'NOUN', [], 2, 'nmod'),
+    w('lies', 'lie', 'VERB', [], 0, 'root'),
+    w('on', 'on', 'ADP', [], 9, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 9, 'det'),
+    w('table', 'table', 'NOUN', [], 6, 'obl')]]).
+cas(f3_bulletin_de_chasse, fr, 'Un bulletin de chasse repose sur une table.', [[
+    w('Un', 'un', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('bulletin', 'bulletin', 'NOUN', [], 5, 'nsubj'),
+    w('de', 'de', 'ADP', [], 4, 'case'),
+    w('chasse', 'chasse', 'NOUN', [], 2, 'nmod'),
+    w('repose', 'reposer', 'VERB', [], 0, 'root'),
+    w('sur', 'sur', 'ADP', [], 8, 'case'),
+    w('une', 'un', 'DET', ['Definite'='Ind'], 8, 'det'),
+    w('table', 'table', 'NOUN', [], 5, 'obl')]]).
+% F2 : un défini ancré par un complément
+cas(f2_sur_le_bord, fr, 'Un homme sur le bord de l\'eau dort.', [[
+    w('Un', 'un', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('homme', 'homme', 'NOUN', [], 9, 'nsubj'),
+    w('sur', 'sur', 'ADP', [], 5, 'case'),
+    w('le', 'le', 'DET', ['Definite'='Def'], 5, 'det'),
+    w('bord', 'bord', 'NOUN', [], 2, 'nmod'),
+    w('de', 'de', 'ADP', [], 8, 'case'),
+    w('l\'', 'le', 'DET', ['Definite'='Def'], 8, 'det'),
+    w('eau', 'eau', 'NOUN', [], 5, 'nmod'),
+    w('dort', 'dormir', 'VERB', [], 0, 'root')]]).
+cas(f2_au_bord, fr, 'Un homme au bord de l\'eau dort.', [[
+    w('Un', 'un', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('homme', 'homme', 'NOUN', [], 8, 'nsubj'),
+    w('au', 'le', 'DET', ['Definite'='Def'], 4, 'det'),
+    w('bord', 'bord', 'NOUN', [], 2, 'nmod'),
+    w('de', 'de', 'ADP', [], 7, 'case'),
+    w('l\'', 'le', 'DET', ['Definite'='Def'], 7, 'det'),
+    w('eau', 'eau', 'NOUN', [], 4, 'nmod'),
+    w('dort', 'dormir', 'VERB', [], 0, 'root')]]).
+cas(f2_at_the_edge, en, 'A man stands at the edge of the water.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('man', 'man', 'NOUN', [], 3, 'nsubj'),
+    w('stands', 'stand', 'VERB', [], 0, 'root'),
+    w('at', 'at', 'ADP', [], 6, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 6, 'det'),
+    w('edge', 'edge', 'NOUN', [], 3, 'obl'),
+    w('of', 'of', 'ADP', [], 9, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 9, 'det'),
+    w('water', 'water', 'NOUN', [], 6, 'nmod')]]).
+cas(f2_bord_seul, fr, 'Le bord est large.', [[
+    w('Le', 'le', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('bord', 'bord', 'NOUN', [], 4, 'nsubj'),
+    w('est', 'être', 'AUX', [], 4, 'cop'),
+    w('large', 'large', 'ADJ', [], 0, 'root')]]).
+cas(f2_lower_edge_panel, en, 'The lower edge of the panel is torn.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 3, 'det'),
+    w('lower', 'lower', 'ADJ', [], 3, 'amod'),
+    w('edge', 'edge', 'NOUN', [], 8, 'nsubj'),
+    w('of', 'of', 'ADP', [], 6, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 6, 'det'),
+    w('panel', 'panel', 'NOUN', [], 3, 'nmod'),
+    w('is', 'be', 'AUX', [], 8, 'cop'),
+    w('torn', 'torn', 'ADJ', [], 0, 'root')]]).
+cas(f2_lower_edge_tapestry, en, 'The lower edge of the tapestry is torn.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 3, det), w(lower, lower, 'ADJ', [], 3, amod), w(edge, edge, 'NOUN', [], 8, nsubj),
+    w(of, of, 'ADP', [], 6, case), w(the, the, 'DET', ['Definite'='Def'], 6, det), w(tapestry, tapestry, 'NOUN', [], 3, nmod),
+    w(is, be, 'AUX', [], 8, cop), w(torn, torn, 'ADJ', [], 0, root)]]).
+cas(f2_bord_de_ce_panneau, fr, 'Le bord de ce panneau est sombre.', [[
+    w('Le', 'le', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('bord', 'bord', 'NOUN', [], 7, 'nsubj'),
+    w('de', 'de', 'ADP', [], 5, 'case'),
+    w('ce', 'ce', 'DET', ['PronType'='Dem'], 5, 'det'),
+    w('panneau', 'panneau', 'NOUN', [], 2, 'nmod'),
+    w('est', 'être', 'AUX', [], 7, 'cop'),
+    w('sombre', 'sombre', 'ADJ', [], 0, 'root')]]).
+cas(f2_margin_of_painting, en, 'The margin of a painting is torn.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('margin', 'margin', 'NOUN', [], 7, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('painting', 'painting', 'NOUN', [], 2, 'nmod'),
+    w('is', 'be', 'AUX', [], 7, 'cop'),
+    w('torn', 'torn', 'ADJ', [], 0, 'root')]]).
+cas(f2_water_s_edge, en, 'The water\'s edge is muddy.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('water', 'water', 'NOUN', [], 4, 'nmod:poss'),
+    w('\'s', '\'s', 'PART', [], 2, 'case'),
+    w('edge', 'edge', 'NOUN', [], 6, 'nsubj'),
+    w('is', 'be', 'AUX', [], 6, 'cop'),
+    w('muddy', 'muddy', 'ADJ', [], 0, 'root')]]).
+% F5 sans cumul
+cas(f5_planche_manuel, fr, 'Une planche d\'un manuel montre un navire.', [[
+    w('Une', 'un', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('planche', 'planche', 'NOUN', [], 6, 'nsubj'),
+    w('d\'', 'de', 'ADP', [], 5, 'case'),
+    w('un', 'un', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('manuel', 'manuel', 'NOUN', [], 2, 'nmod'),
+    w('montre', 'montrer', 'VERB', [], 0, 'root'),
+    w('un', 'un', 'DET', ['Definite'='Ind'], 8, 'det'),
+    w('navire', 'navire', 'NOUN', [], 6, 'obj')]]).
+cas(f5_plate_of_primer, en, 'A plate of a primer shows a ship.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('plate', 'plate', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('primer', 'primer', 'NOUN', [], 2, 'nmod'),
+    w('shows', 'show', 'VERB', [], 0, 'root'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 8, 'det'),
+    w('ship', 'ship', 'NOUN', [], 6, 'obj')]]).
+% F5 : noms d'action et d'événement
+cas(f5_baptism, en, 'The baptism of Christ.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('baptism', 'baptism', 'NOUN', [], 0, 'root'),
+    w('of', 'of', 'ADP', [], 4, 'case'),
+    w('Christ', 'Christ', 'PROPN', [], 2, 'nmod'),
+    w('.', '.', 'PUNCT', [], 2, 'punct')]]).
+cas(f5_birth, en, 'The birth of Christ.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('birth', 'birth', 'NOUN', [], 0, 'root'),
+    w('of', 'of', 'ADP', [], 4, 'case'),
+    w('Christ', 'Christ', 'PROPN', [], 2, 'nmod'),
+    w('.', '.', 'PUNCT', [], 2, 'punct')]]).
+cas(f5_adoration_bergers, fr, 'L\'adoration des bergers.', [[
+    w('L\'', 'le', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('adoration', 'adoration', 'NOUN', [], 0, 'root'),
+    w('des', 'de', 'ADP', [], 4, 'case'),
+    w('bergers', 'berger', 'NOUN', ['Number'='Plur'], 2, 'nmod'),
+    w('.', '.', 'PUNCT', [], 2, 'punct')]]).
+cas(f5_construction_tower, en, 'The construction of a tower.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('construction', 'construction', 'NOUN', [], 0, 'root'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('tower', 'tower', 'NOUN', [], 2, 'nmod'),
+    w('.', '.', 'PUNCT', [], 2, 'punct')]]).
+cas(f5_sister_of_monk, en, 'A sister of a monk sings.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('sister', 'sister', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('a', 'a', 'DET', ['Definite'='Ind'], 5, 'det'),
+    w('monk', 'monk', 'NOUN', [], 2, 'nmod'),
+    w('sings', 'sing', 'VERB', [], 0, 'root')]]).
+% F5 : coréférence par le titre
+cas(f5_jerome_saint, en, 'The chair of saint Jerome stands by the window; the saint reads.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('chair', 'chair', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('saint', 'saint', 'PROPN', [], 5, 'compound'),
+    w('Jerome', 'Jerome', 'PROPN', [], 2, 'nmod'),
+    w('stands', 'stand', 'VERB', [], 0, 'root'),
+    w('by', 'by', 'ADP', [], 9, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 9, 'det'),
+    w('window', 'window', 'NOUN', [], 6, 'obl'),
+    w(';', ';', 'PUNCT', [], 13, 'punct'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 12, 'det'),
+    w('saint', 'saint', 'NOUN', [], 13, 'nsubj'),
+    w('reads', 'read', 'VERB', [], 6, 'parataxis'),
+    w('.', '.', 'PUNCT', [], 6, 'punct')]]).
+cas(f5_jerome_monk, en, 'The chair of saint Jerome stands by the window; the monk reads.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('chair', 'chair', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('saint', 'saint', 'PROPN', [], 5, 'compound'),
+    w('Jerome', 'Jerome', 'PROPN', [], 2, 'nmod'),
+    w('stands', 'stand', 'VERB', [], 0, 'root'),
+    w('by', 'by', 'ADP', [], 9, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 9, 'det'),
+    w('window', 'window', 'NOUN', [], 6, 'obl'),
+    w(';', ';', 'PUNCT', [], 13, 'punct'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 12, 'det'),
+    w('monk', 'monk', 'NOUN', [], 13, 'nsubj'),
+    w('reads', 'read', 'VERB', [], 6, 'parataxis'),
+    w('.', '.', 'PUNCT', [], 6, 'punct')]]).
+cas(f5_jerome_nie, en, 'The chair of saint Jerome stands by the window; no saint reads.', [[
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('chair', 'chair', 'NOUN', [], 6, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('saint', 'saint', 'PROPN', [], 5, 'compound'),
+    w('Jerome', 'Jerome', 'PROPN', [], 2, 'nmod'),
+    w('stands', 'stand', 'VERB', [], 0, 'root'),
+    w('by', 'by', 'ADP', [], 9, 'case'),
+    w('the', 'the', 'DET', ['Definite'='Def'], 9, 'det'),
+    w('window', 'window', 'NOUN', [], 6, 'obl'),
+    w(';', ';', 'PUNCT', [], 13, 'punct'),
+    w('no', 'no', 'DET', ['PronType'='Neg'], 12, 'det'),
+    w('saint', 'saint', 'NOUN', [], 13, 'nsubj'),
+    w('reads', 'read', 'VERB', [], 6, 'parataxis'),
+    w('.', '.', 'PUNCT', [], 6, 'punct')]]).
+cas(f5_saint_avant, en, 'A saint reads. The chair of saint Jerome is empty.', [[
+    w('A', 'a', 'DET', ['Definite'='Ind'], 2, 'det'),
+    w('saint', 'saint', 'NOUN', [], 3, 'nsubj'),
+    w('reads', 'read', 'VERB', [], 0, 'root'),
+    w('.', '.', 'PUNCT', [], 3, 'punct')], [
+    w('The', 'the', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('chair', 'chair', 'NOUN', [], 7, 'nsubj'),
+    w('of', 'of', 'ADP', [], 5, 'case'),
+    w('saint', 'saint', 'PROPN', [], 5, 'compound'),
+    w('Jerome', 'Jerome', 'PROPN', [], 2, 'nmod'),
+    w('is', 'be', 'AUX', [], 7, 'cop'),
+    w('empty', 'empty', 'ADJ', [], 0, 'root')]]).
+cas(f5_jerome_fr, fr, 'La chaise de saint Jérôme est devant la fenêtre ; le saint lit.', [[
+    w('La', 'le', 'DET', ['Definite'='Def'], 2, 'det'),
+    w('chaise', 'chaise', 'NOUN', [], 9, 'nsubj'),
+    w('de', 'de', 'ADP', [], 4, 'case'),
+    w('saint', 'saint', 'NOUN', [], 2, 'nmod'),
+    w('Jérôme', 'Jérôme', 'PROPN', [], 4, 'flat:name'),
+    w('est', 'être', 'AUX', [], 9, 'cop'),
+    w('devant', 'devant', 'ADP', [], 9, 'case'),
+    w('la', 'le', 'DET', ['Definite'='Def'], 9, 'det'),
+    w('fenêtre', 'fenêtre', 'NOUN', [], 0, 'root'),
+    w(';', ';', 'PUNCT', [], 13, 'punct'),
+    w('le', 'le', 'DET', ['Definite'='Def'], 12, 'det'),
+    w('saint', 'saint', 'NOUN', [], 13, 'nsubj'),
+    w('lit', 'lire', 'VERB', [], 9, 'parataxis'),
+    w('.', '.', 'PUNCT', [], 9, 'punct')]]).
+
 % les phrases sans marqueur de récit (le chemin historique et le chemin du noyau les lisent de même)
 sans_marqueur(Id) :- cas(Id, _, _, _), \+ sub_atom(Id, 0, _, _, d_selon).
 
@@ -976,8 +1438,13 @@ test(f3_s2_complement_d_oeuvre_fr) :- verifier(f3_gravure_d_un_manuel, [f1, f3],
 % F3, § 2 (puce 1) : et ses conjoints
 test(f3_s2_complement_et_conjoint_en) :-
     verifier(f3_woodcut_from_primer, [f1, f3], [e_1_2-oeuvre, e_1_5-oeuvre, e_1_8-oeuvre, e_1_11-figure]).
-% F3, § 2 (puce 1) : le complément d'une tête de statut F2 partage ce statut
-test(f3_s2_complement_d_une_tete_f2) :- verifier(f3_margin_of_ledger, [f2, f3], [e_1_3-non_affirme, e_1_6-non_affirme]).
+% F3, § 2 (puce 1) : le complément d'une tête de statut F2 partage ce statut ; 1.4 : « the lower edge of the tapestry »
+% reste F2 parce que son complément est un nom de l'œuvre. (« panel » est déjà de portée oeuvre pour le lecteur : la
+% tapisserie, représentée sans l'option, rend le partage observable)
+test(f3_s2_complement_d_une_tete_f2) :- verifier(f2_lower_edge_tapestry, [f2, f3], [e_1_3-non_affirme, e_1_6-non_affirme]).
+% 1.4 (inverse le test de la 1.3) : « the left margin of the ledger » est ancrée par « the ledger », qui n'est pas un nom
+% de l'œuvre : ni F2 ni, par suite, F3
+test(f3_s2_tete_ancree_par_un_complement) :- identique(f3_margin_of_ledger, [f2, f3]).
 % F3, § 2 (puce 3) : objet d'un verbe dont tous les sens sont de communication : mentionné ; le sujet ne change pas
 test(f3_s2_objet_mentionne) :- verifier(f3_mentions, [f3], [e_1_5-source, e_1_2-figure]).
 % F3, § 2 (puce 3) : obl introduit par « about »
@@ -1066,9 +1533,9 @@ test(f4_s2_participe_epithete) :- verifier(f4_hidden_dagger, [f4], [e_1_6-non_af
 % F4, § 2 : sujet d'un attribut (en, fr)
 test(f4_s2_attribut_illegible) :- verifier(f4_date_illegible, [f4], [e_1_2-non_affirme]).
 test(f4_s2_attribut_illisible) :- verifier(f4_illisible, [f4], [e_1_2-non_affirme]).
-% F4, § 3 (cas limite) : les adjectifs sont fermés par les satellites (sim/2) ; les verbes de retrait ne sont PAS
-% fermés par troponymie (1.1) : « bury » (troponyme de « hide »), « die » (troponyme de « disappear ») ne retirent rien
-test(f4_s3_limite_satellite) :- verifier(f4_satellite, [f4], [e_1_2-non_affirme]).
+% F4, § 3 (cas limite, 1.3) : ni les satellites des adjectifs (sim/2 : « undecipherable » ne change pas), ni la troponymie
+% des verbes de retrait (1.1) : « bury » (troponyme de « hide »), « die » (troponyme de « disappear ») ne retirent rien
+test(f4_s3_limite_satellite) :- identique(f4_satellite, [f4]).
 test(f4_s3_limite_troponyme_de_hide) :- identique(f4_troponyme, [f4]).
 test(f4_s3_troponyme_dying_man) :- toutes(R), identique(f4_c_dying, R).
 test(f4_s3_troponyme_has_died) :- toutes(R), identique(f4_c_died, R).
@@ -1089,6 +1556,11 @@ test(f4_s2_verbe_perd_une_bataille) :- toutes(R), identique(f4_perd_bataille, R)
 test(f4_s2_limite_has_lost_a_battle) :- toutes(R), identique(f4_has_lost_battle, R).
 test(f4_s2_objet_actif_en) :- verifier(f4_hides, [f4], [e_1_5-non_affirme, e_1_2-figure]).
 test(f4_s2_objet_actif_fr) :- verifier(f4_cache_fr, [f4], [e_1_5-non_affirme, e_1_2-figure]).
+% F4, § 2 : le thème sous coordination (passif conjoint : le moine ; actif conjoint : la pièce seule)
+test(f4_s2_coordination_passif_en) :- verifier(f4_coord_passif_en, [f4], [e_1_2-non_affirme]).
+test(f4_s2_coordination_passif_fr) :- verifier(f4_coord_passif_fr, [f4], [e_1_2-non_affirme]).
+test(f4_s2_coordination_actif_en) :- verifier(f4_coord_actif_en, [f4], [e_1_2-figure, e_1_7-non_affirme]).
+test(f4_s2_coordination_actif_fr) :- verifier(f4_coord_actif_fr, [f4], [e_1_2-figure, e_1_7-non_affirme]).
 % F4, § 2 (1.1, contre-exemple) : « couvert » n'est pas non visible : « covered with flowers » montre les fleurs
 test(f4_s2_covered_with_flowers) :- toutes(R), identique(f4_c_covered, R).
 test(f4_s2_couverte_de_fleurs) :- toutes(R), identique(f4_c_couverte, R).
@@ -1297,6 +1769,100 @@ test(d_s4_modalite_conservee) :-
 
 :- end_tests(figuration_proprietes).
 
+% ------------------------------------------------------------------------------------------------------------------
+% Spécification 1.4
+
+:- begin_tests(figuration_1_4, [setup(preparer_k(A)), cleanup(restaurer_k(A))]).
+
+% F5 (§ 2) : « un nom en position de complément d'un nom » : la tête « one » est un numéral : les apôtres sont posés
+test(f5_s2_one_of_the_apostles) :- toutes(R), verifier(f5_one_of_apostles, R, [e_1_4-figure]).
+test(f5_s2_l_un_des_moines) :- toutes(R), verifier(f5_un_des_moines, R, [e_1_4-figure]).
+% contre-exemple : sous une tête nominale sans attestation, les mêmes référents sont supposés
+test(f5_s2_sister_of_the_apostles) :- toutes(R), verifier(f5_sister_of_apostles, R, [e_1_5-non_affirme, e_1_2-figure]).
+test(f5_s2_soeur_des_moines) :- toutes(R), verifier(f5_soeur_des_moines, R, [e_1_4-non_affirme, e_1_2-figure]).
+% cas limite : « the chair of one of the apostles » : les apôtres sont sous un numéral, donc posés
+test(f5_s2_limite_chair_of_one_of_the_apostles) :- verifier(f5_chair_of_one, [f5], [e_1_7-figure, e_1_2-figure]).
+
+% F3, § 2 (exception de la représentation) et § 3 (1.4) : la statue, la sculpture et le retable sont des représentations
+test(f3_s3_statue_of_a_king) :- toutes(R), verifier(f3_statue_of_king, R, [e_1_5-figure, e_1_2-figure]).
+test(f3_s3_sculpture_of_a_king) :- toutes(R), verifier(f3_sculpture_of_king, R, [e_1_5-figure, e_1_2-figure]).
+test(f3_s3_retable_de_la_vierge) :- toutes(R), verifier(f3_retable, R, [e_1_5-figure, e_1_2-figure]).
+% contre-exemples : sous un nom hors de la classe, le complément est supposé
+test(f5_s2_chair_of_a_king) :- toutes(R), verifier(f5_chair_of_king, R, [e_1_5-non_affirme, e_1_2-figure]).
+test(f5_s2_chaise_de_la_vierge) :- toutes(R), verifier(f5_chaise_vierge, R, [e_1_5-non_affirme, e_1_2-figure]).
+
+% § 2 (1.4) : une classe de retrait ne vaut que si TOUS les sens du mot en sont
+test(q_s2_gnaws_a_bone) :- toutes(R), verifier(f4_gnaws, R, [e_1_5-figure]), identique(f4_gnaws, R).
+test(q_s2_essuie_le_visage) :- toutes(R), verifier(f4_essuie, R, [e_1_5-figure]), identique(f4_essuie, R).
+test(q_s2_gnawed_au_passif) :- toutes(R), identique(f4_gnawed_passif, R).
+test(q_s2_gnawed_epithete) :- toutes(R), identique(f4_gnawed_epithete, R).
+test(q_s2_adjectif_a_sens_meles) :- toutes(R), identique(f4_faded, R).
+% tous les sens (deux) sont non visibles : retrait
+test(q_s2_she_hides_a_coin) :- verifier(f4_she_hides, [f4], [e_1_4-non_affirme]).
+test(q_s2_elle_cache_une_piece) :- verifier(f4_elle_cache, [f4], [e_1_4-non_affirme]).
+test(q_s2_adjectif_a_deux_sens_de_la_classe) :- verifier(f4_obliterated, [f4], [e_1_2-non_affirme]).
+% nom dont un sens seulement est de la classe texte (« column ») : le complément n'est pas mentionné
+test(q_s2_column_of_a_temple) :- identique(f3_column_of_temple, [f3]).
+test(q_s2_temple_column) :- toutes(R), identique(f3_temple_column, R).
+test(q_s2_colonne_de_temple) :- identique(f3_colonne_de_temple, [f3]).
+% nom dont tous les sens (deux) sont de la classe texte : contenu
+test(q_s2_bulletin_about_a_siege) :- verifier(f3_bulletin_about, [f3], [e_1_5-source, e_1_2-figure, e_1_9-figure]).
+test(q_s2_bulletin_de_chasse) :- verifier(f3_bulletin_de_chasse, [f3], [e_1_4-source, e_1_2-figure, e_1_8-figure]).
+
+% F2, § 2 (1.4) : un défini ancré par un complément de la scène n'est pas un pont, même si « bord » est une partie
+test(f2_s2_sur_le_bord_de_l_eau) :-
+    verifier(f2_sur_le_bord, [f2], [e_1_5-figure, e_1_8-figure]), identique(f2_sur_le_bord, [f2]),
+    identique(f2_sur_le_bord, [f1, f2, f3, f4]).
+test(f2_s2_au_bord_de_l_eau) :-
+    verifier(f2_au_bord, [f2], [e_1_4-figure, e_1_7-figure]), identique(f2_au_bord, [f1, f2, f3, f4]).
+% toutes règles : « bord » a un der/4 vers un verbe (comme dans WordNet 3.0), qui atteste « eau » pour F5 (événement)
+test(f2_f5_s2_bord_de_l_eau_toutes_les_regles) :- toutes(R), identique(f2_sur_le_bord, R), identique(f2_au_bord, R).
+test(f2_s2_at_the_edge_of_the_water) :- toutes(R), identique(f2_at_the_edge, R).
+test(f2_s2_limite_water_s_edge) :- identique(f2_water_s_edge, [f2]).
+% contre-exemples : sans complément, ou avec un complément qui est un nom de l'œuvre, F2 s'applique
+test(f2_s2_le_bord_sans_complement) :- verifier(f2_bord_seul, [f2], [e_1_2-non_affirme]).
+test(f2_s2_lower_edge_of_the_panel) :- verifier(f2_lower_edge_panel, [f2], [e_1_3-non_affirme]).
+test(f2_s2_lower_edge_of_the_tapestry) :- verifier(f2_lower_edge_tapestry, [f2], [e_1_3-non_affirme, e_1_6-non_affirme]).
+test(f2_s2_bord_de_ce_panneau) :- verifier(f2_bord_de_ce_panneau, [f2], [e_1_2-non_affirme]).
+test(f2_s2_limite_margin_of_a_painting) :- verifier(f2_margin_of_painting, [f2], [e_1_2-non_affirme, e_1_5-figure]).
+
+% F5, § 2 (1.4) : F5 ne s'ajoute pas à un statut déjà posé
+% (le lecteur donne déjà la portée oeuvre aux trois référents de « une planche d'un manuel montre un navire » : F5
+% ne doit rien y ajouter ; la variante « une gravure d'un manuel », représentée sans l'option, est plus exigeante)
+test(f5_s2_planche_d_un_manuel) :-
+    toutes(R), lire(R, f5_planche_manuel, Fs), qualifs(Fs, e_1_5, Q), Q == q(oeuvre, affirme, pos),
+    verifier(f5_planche_manuel, R, [e_1_8-inchange]).
+test(f5_s2_gravure_d_un_manuel) :-
+    toutes(R), verifier(f3_gravure_d_un_manuel, R, [e_1_2-oeuvre_affirme, e_1_5-oeuvre_affirme, e_1_8-figure]).
+test(f5_s2_plate_of_a_primer) :-
+    toutes(R), verifier(f5_plate_of_primer, R, [e_1_2-oeuvre_affirme, e_1_5-oeuvre_affirme, e_1_8-figure]).
+test(f5_s2_note_of_a_debt_sans_cumul) :-
+    verifier(f3_note_of_debt, [f3, f5], [e_1_5-source_affirme]),
+    toutes(R), verifier(f3_note_of_debt, R, [e_1_5-source_affirme]).
+
+% F5, § 2 (1.4) : nom d'action (noun.act), d'événement (noun.event) ou der/4 vers un verbe : le complément participe
+test(f5_s2_baptism_of_christ) :- toutes(R), verifier(f5_baptism, R, [e_1_4-figure, e_1_2-figure]).
+test(f5_s2_birth_of_christ) :- toutes(R), verifier(f5_birth, R, [e_1_4-figure]).
+test(f5_s2_adoration_des_bergers) :- toutes(R), verifier(f5_adoration_bergers, R, [e_1_4-figure, e_1_2-figure]).
+% cas limite : un seul des sens de « construction » est une action : il suffit d'un sens
+test(f5_s2_limite_construction_of_a_tower) :- toutes(R), verifier(f5_construction_tower, R, [e_1_5-figure]).
+% contre-exemple : un der/4 vers un adjectif n'atteste rien
+test(f5_s2_der_vers_un_adjectif) :- verifier(f5_sister_of_monk, [f5], [e_1_5-non_affirme, e_1_2-figure]).
+
+% F5, § 2 (1.4) : coréférence « même lemme de tête, titre compris »
+test(f5_s2_coreference_par_le_titre) :- toutes(R), verifier(f5_jerome_saint, R, [e_1_5-figure]).
+test(f5_s2_coreference_par_le_titre_fr, [nondet]) :-
+    lire(noyau, f5_jerome_fr, F0), lire([f5], f5_jerome_fr, Fs),
+    memberchk(nom(_, E, 'Jérôme', _), F0), !, qualifs(F0, E, q(represente, affirme, pos)), attendu(Fs, F0, E, figure).
+test(f5_s2_limite_coreference_mention_avant) :-
+    lire(noyau, f5_saint_avant, F0), memberchk(nom(_, E, 'Jerome', _), F0), !,
+    verifier(f5_saint_avant, [f5], [E-figure]).
+% contre-exemples : un autre titre, une mention niée
+test(f5_s2_coreference_autre_titre) :- verifier(f5_jerome_monk, [f5], [e_1_5-non_affirme]).
+test(f5_s2_coreference_titre_nie) :- verifier(f5_jerome_nie, [f5], [e_1_5-non_affirme]).
+
+:- end_tests(figuration_1_4).
+
 source_conservee(Id, Es) :-
     lire(noyau, Id, F0), forall(member(E, Es), qualifs(F0, E, q(source, _, _))),
     toutes(T), forall(sous_ensemble(T, R), ( lire(R, Id, Fs), forall(member(E, Es), qualifs(Fs, E, q(source, _, _))) )).
@@ -1452,6 +2018,40 @@ tirage_f5(Texte, Ws, C, Attendu) :-
     append(Ss, [j(x, is, be, 'AUX', [], v, cop), j(v, pale, pale, 'ADJ', [], 0, root)], Js), numeroter(Js, Texte, Ws),
     ( K == of -> Rel = nmod ; Rel = 'nmod:poss' ), indice(Ws, P, Rel, C).
 
+% F4 (§ 2, 1.4) : verbe dont tous les sens sont non visibles (hide : deux sens) : retrait ; dont un sens seulement l'est
+% (gnaw, wipe) : inchangé ; au passif, à l'actif et en épithète
+tirage_f4_sens(Texte, Ws, E, Attendu) :-
+    random_member(Attendu-L-Part-Fini, [non_affirme-hide-hidden-hides, non_affirme-conceal-concealed-conceals,
+                                        non_affirme-erase-erased-erases, inchange-gnaw-gnawed-gnaws,
+                                        inchange-wipe-wiped-wipes]),
+    random_member(N, [bone, coin, key, face, lantern]),
+    random_member(K, [passif, actif, epithete]),
+    f4s_(K, L, Part, Fini, N, Js, Rel), numeroter(Js, Texte, Ws), indice(Ws, N, Rel, E).
+f4s_(passif, L, Part, _, N, Js, 'nsubj:pass') :- f4_(passif(L, Part), N, Js, _).
+f4s_(actif, L, _, Fini, N, Js, obj) :- f4_(actif(L, Fini), N, Js, _).
+f4s_(epithete, L, Part, _, N, Js, nsubj) :-
+    Js = [j(d, a, a, 'DET', ['Definite'='Ind'], g, det), j(p, Part, L, 'VERB', ['VerbForm'='Part'], g, amod),
+          j(g, N, N, 'NOUN', [], v, nsubj), j(v, lies, lie, 'VERB', [], 0, root)].
+
+% F5 (§ 2, 1.4) : complément sous un nom d'action, d'événement ou à der/4 verbal : figuré ; sinon supposé
+tirage_f5_evenement(Texte, Ws, C, Attendu) :-
+    random_member(Attendu-N, [figure-baptism, figure-birth, figure-adoration, figure-construction,
+                              non_affirme-chair, non_affirme-sister, non_affirme-lantern]),
+    random_member(P, [king, monk, shepherd, abbot]), random_member(D, [a, the]), random_member(D2, [a, the]),
+    groupe(s, v, nsubj, de(D, N, D2, P), Ss),
+    append(Ss, [j(x, is, be, 'AUX', [], v, cop), j(v, pale, pale, 'ADJ', [], 0, root)], Js), numeroter(Js, Texte, Ws),
+    indice(Ws, P, nmod, C).
+
+% F2 (§ 2, 1.4) : partie de l'œuvre définie avec complément : un nom de l'œuvre ne l'ancre pas (non_affirme), un nom de
+% la scène l'ancre (inchangé)
+tirage_f2_complement(Texte, Ws, H, Attendu) :-
+    random_member(Attendu-C, [non_affirme-painting, non_affirme-panel, non_affirme-woodcut,
+                              inchange-water, inchange-garden, inchange-table, inchange-wall]),
+    random_member(N, [margin, corner, edge]), random_member(D2, [a, the]),
+    groupe(s, v, nsubj, de(the, N, D2, C), Ss),
+    append(Ss, [j(x, is, be, 'AUX', [], v, cop), j(v, dark, dark, 'ADJ', [], 0, root)], Js), numeroter(Js, Texte, Ws),
+    indice(Ws, N, nsubj, H).
+
 % F2 (§ 2, 1.2) : un nom de la classe, sans antécédent, sous un défini, un démonstratif ou « its » : non_affirme ; sous
 % « son », « sa », « ses », « his », « her », « my » : inchangé. En sujet d'un attribut ou dans un complément de lieu.
 determinant_f2(fr, sing, Attendu, D, Le, Tr) :-
@@ -1553,6 +2153,9 @@ test(gen_f2_s2_determinants) :-
 test(gen_f3_s2_verbes) :- propriete_tiree(tirage_f3_verbe, f3).
 test(gen_f3_s2_prepositions) :- propriete_tiree(tirage_f3_prep, f3).
 test(gen_f4_s2_theme) :- propriete_tiree(tirage_f4, f4).
+test(gen_q_s2_tous_les_sens) :- propriete_tiree(tirage_f4_sens, f4).
+test(gen_f5_s2_evenement) :- propriete_tiree(tirage_f5_evenement, f5).
+test(gen_f2_s2_complement) :- propriete_tiree(tirage_f2_complement, f2).
 % (c) et (d), § 1 et § 4 : phrases libres, listes de règles tirées au hasard et liste complète
 test(gen_c_d_s1_s4) :-
     graines(Gs), toutes(T5),
@@ -1590,6 +2193,15 @@ adjectif_lost(S) :-
     member(S, [301449564, 301450969, 301452266, 300535170, 301230616, 301684133, 301766133, 301956855, 302419159]).
 
 :- begin_tests(figuration_ressource).
+
+% § 3 (1.4) : la sculpture, la statue et le retable sont couverts par une racine (le synset ou un hyperonyme proche,
+% WordNet 3.0) ; contre-exemple : la classe ne remonte pas jusqu'à « artifact » ni « structure »
+test(s3_support_sculpture_statue_retable) :-
+    forall(member(Chaine, [[104306847, 104157320, 103958097], [104157320, 103958097], [102699770]]),
+           ( once(( member(S, Chaine), figuration_lexique:racine_figuration(support_ou_representation, S) )) -> true
+           ; throw(error(non_couvert(Chaine), _)) )).
+test(s3_support_sans_artifact_ni_structure, [fail]) :-
+    member(S, [100021939, 104341686]), figuration_lexique:racine_figuration(support_ou_representation, S).
 
 test(s3_non_visible_sans_le_verbe_lose) :-
     findall(S, ( verbe_lose(S), figuration_lexique:racine_figuration(non_visible, S) ), L), L == [].
