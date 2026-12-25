@@ -13,6 +13,11 @@
                         contredit/2     % +Faits, ?A
                       ]).
 :- encoding(utf8).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(ordsets)).
+:- use_module(requetes, [roles/1]).
+:- use_module(lectures, []).
 
 % --- Domaines -------------------------------------------------------------------------------------------------------
 
@@ -24,12 +29,7 @@ genre(notice).
 genre(description).
 genre(savant).
 genre(inconnu).
-role_permis(agent).
-role_permis(patient).
-role_permis(theme).
-role_permis(instrument).
-role_permis(destinataire).
-role_permis(lieu).
+role_permis(R) :- atom(R), requetes:roles(Rs), memberchk(R, Rs).
 
 qualificatif(polarite, [pos, neg]).
 qualificatif(modalite, [affirme, probable, possible, traditionnel, ancien, anterieur, non_affirme, titre]).
@@ -122,6 +122,62 @@ erreur(Fs, qualificatif(Q, A, assertion_inconnue)) :-
 erreur(Fs, alternative(G, moins_de_deux)) :- member(alternative(G, As), Fs), \+ ( is_list(As), length(As, L), L >= 2 ).
 erreur(Fs, alternative(G, assertion_inconnue(A))) :-
     member(alternative(G, As), Fs), is_list(As), member(A, As), \+ assertion(Fs, A).
+erreur(Fs, E) :- erreur_lectures(Fs, E).
+
+% --- La strate des lectures Λ (SPEC P3 v0.3, § 2.1) -----------------------------------------------------------------
+%
+% Λ est la sous-liste des termes de lectures.pl (choix/3, fait_en/2, exclu/2, prefere/2, exclusion_non_attestee/2). Leur forme
+% est celle que contrôle lectures:modele/2 ; s'y ajoutent Λ1 (dimension relation), Λ2 (valeurs role(R) ou bot), Λ3 (les seuls
+% faits sont role_de_complement/4, un par valeur role(R) d'un site, ou sans contexte), Λ4 (le complément est dans le graphe,
+% un seul par site), Λ5 (une exclusion ne cite qu'un site ; les sites sont indépendants : aucun site ouvert sous condition) et
+% Λ6 (aucun domaine vide).
+
+terme_de_lectures(T) :- nonvar(T), terme_de_lectures_(T).
+terme_de_lectures_(choix(_, _, _)).
+terme_de_lectures_(fait_en(_, _)).
+terme_de_lectures_(exclu(_, _)).
+terme_de_lectures_(prefere(_, _)).
+terme_de_lectures_(exclusion_non_attestee(_, _)).
+
+% la forme de lectures:modele/2 d'abord ; les règles Λ1 à Λ6 ne s'évaluent que sur une forme conforme
+erreur_lectures(Fs, E) :-
+    include(terme_de_lectures, Fs, Ls), Ls \== [], ground(Ls),
+    (   forme_non_conforme(Ls, F) -> E = lectures(F) ; erreur_lambda(Fs, Ls, E) ).
+forme_non_conforme(Ls, F) :-
+    catch(( lectures:modele(Ls, _), Ok = vrai ), error(F, _),
+          ( forme_refusee(F) -> Ok = faux ; throw(error(F, _)) )),
+    Ok == faux.
+forme_refusee(domain_error(_, _)).
+forme_refusee(type_error(_, _)).
+forme_refusee(existence_error(_, _)).
+
+erreur_lambda(_, Ls, lambda1(S)) :-
+    ( member(choix(S, D, _), Ls) ; member(fait_en(_, choix(S, D, _)), Ls) ), D \== relation.
+erreur_lambda(_, Ls, lambda2(S, V)) :-
+    member(choix(S, _, Vs), Ls), member(V, Vs), \+ valeur_de_site(V).
+erreur_lambda(_, Ls, lambda5(site_conditionnel(S))) :- member(fait_en(_, choix(S, _, _)), Ls).
+erreur_lambda(_, Ls, lambda3(F)) :-
+    member(fait_en(C, F), Ls), F \= choix(_, _, _),
+    \+ fait_de_lambda(C, F).
+erreur_lambda(_, Ls, lambda3(S, R)) :-                             % un fait et un seul par valeur role(R) d'un site
+    member(choix(S, _, Vs), Ls), member(role(R), Vs),
+    aggregate_all(count, member(fait_en([S=role(R)], role_de_complement(_, _, _, R)), Ls), N), N =\= 1.
+erreur_lambda(Fs, Ls, complement_absent(F)) :-
+    member(fait_en(_, F), Ls), F = role_de_complement(V, L, E, _), \+ memberchk(complement(V, L, E), Fs).
+erreur_lambda(_, Ls, lambda4(S)) :-                                % tous les faits d'un site portent le même complément
+    member(choix(S, _, _), Ls),
+    findall(V-L-E, member(fait_en([S=_], role_de_complement(V, L, E, _)), Ls), Cs0), sort(Cs0, [_, _|_]).
+erreur_lambda(_, Ls, lambda5(exclu(C))) :- member(exclu(C, _), Ls), \+ C = [_].
+erreur_lambda(_, Ls, aucune_lecture_admissible(S)) :-
+    member(choix(S, _, Vs), Ls),
+    \+ ( member(V, Vs), \+ memberchk(exclu([S=V], _), Ls) ).
+
+valeur_de_site(V) :- V == bot, !.
+valeur_de_site(V) :- nonvar(V), V = role(R), role_permis(R).
+
+fait_de_lambda(C, role_de_complement(V, L, E, R)) :-
+    atom(V), atom(L), atom(E), role_permis(R),
+    ( C == [] -> true ; C = [_=role(R0)], R0 == R ).
 
 terme_connu(texte(_)).
 terme_connu(doc(_, _)).
@@ -134,6 +190,7 @@ terme_connu(evenement(_, _, _)).
 terme_connu(role(_, _, _)).
 terme_connu(relation(_, _, _, _, _)).
 terme_connu(complement(_, _, _)).          % un complément d'un événement par une préposition : sans identifiant, comme un rôle
+terme_connu(T) :- terme_de_lectures(T).      % la strate des lectures Λ (ci-dessous)
 terme_connu(polarite(_, _)).
 terme_connu(modalite(_, _)).
 terme_connu(portee(_, _)).

@@ -77,7 +77,9 @@ main :-
     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
-    fidelite:corriger_lot3(Cs2, Cs),
+    fidelite:corriger_lot3(Cs2, Cs3),
+    % les rôles des compléments (SPEC P3 v0.3, § 4) : après la dernière correction, les jumeaux et role_non_decide
+    concurrent_maplist(requetes_iconclass:ajouter_roles_a_la_ligne, Cs3, Cs),
     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
@@ -105,7 +107,9 @@ main :-
     % P-9 : la trace comptée des atomes meme et contre/against que C16, C17 et C19 ne couvrent pas (variable sans position : variable d'aspect)
     fidelite:atomes_sans_position(Cs, SansPosition),
     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
-    comptes_du_lot3(Cs2, Cs),
+    comptes_du_lot3(Cs2, Cs3),                                   % avant les rôles : les jumeaux ne sont comptés par aucun détecteur
+    aggregate_all(count, ( member(compilation(_, _, _, _, _, St, Rs, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]), memberchk(role_non_decide(_), Rs) ), NRoles),
+    format(user_error, "roles : ~d lignes portent role_non_decide~n", [NRoles]),
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
 
 % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
@@ -167,7 +171,7 @@ releve_des_defauts(Base, Cs1, Cs, Opt) :-
 % R3 bis (docs/RENFORCEMENT_SUFFISANTE.md) : une note renforcee(R) hors registre (renforcement(regle_hors_registre(R))) arrête le lot : elle est
 % relancée, elle ne devient pas une ligne « invalide ». Les autres exceptions gardent leur traitement.
 compiler_un(N-L, C) :-
-    (   catch(requetes_iconclass:compiler(N, L, C0), E,
+    (   catch(requetes_iconclass:compiler_sans_roles(N, L, C0), E,
               ( renforcement:relancer_si_hors_registre(E),          % R3 bis : arrête le lot (sinon : réussit, et l'exception devient une ligne invalide)
                 C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
     ->  C = C0

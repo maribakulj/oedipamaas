@@ -8,7 +8,7 @@
     L'atome complement(E, L, X) (NOYAU, § 3) relie l'événement E à X par la préposition L : E est de sorte événement, X
     de sorte référent, L un atome non vide comparé par égalité (ni hiérarchie, ni traversée des langues).
 */
-:- module(requetes, [ bien_formee/2, atomes/2, sous_formule/3, variables/2, sorte/3, atome/1, contrainte/1 ]).
+:- module(requetes, [ bien_formee/2, atomes/2, sous_formule/3, variables/2, sorte/3, atome/1, contrainte/1, roles/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -25,7 +25,8 @@ contrainte(meme(_, _)).
 contrainte(distincts(_, _)).
 contrainte(nombre(_, _)).
 
-roles([agent, patient, theme, instrument, destinataire, lieu]).
+% le vocabulaire fermé des rôles (NOYAU, § 1) ; les cinq derniers viennent de la diathèse des compléments (SPEC P3 v0.3, D-R1 (b))
+roles([agent, patient, theme, instrument, destinataire, lieu, destination, source, accompagnement, beneficiaire, sujet]).
 
 atomes(F, As) :- atomes(F, [], As0), reverse(As0, As1), As = As1.
 atomes(F, Ch, As) :- atomes_(F, Ch, [], As).

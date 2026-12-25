@@ -134,6 +134,8 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %       le statut des entités est calculé et `portee` et `modalite` sont réécrites (une règle retire un appui, elle n'en crée pas). Sans cette option, rien ne
 %       change. figuration_trace(T), avec elle seulement : T, variable, reçoit la trace du diagnostic (des figuration(Assertion, Regle, Avant, Apres), hors des
 %       assertions).
+%   sites_des_complements(S) : S, variable, reçoit la liste triée des site(complement(V, L, E), Phrase, Rang) des compléments émis, Rang étant le
+%       jeton « case » du complément (SPEC P3 v0.3, Λ1 ; le compilateur des libellés). Les faits sont les mêmes avec et sans l'option.
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, _).
 
 % MarqueursSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (marqueur rattaché à un nom, parataxe, incise non
@@ -159,6 +161,7 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     recit_rapporte(Rs, Ts, Ents, Fs11, Fs12),
     figurer_si_demande(Options, Langue, Ts, Ents, Fs12, Fs1),             % figuré ou mentionné : après les portées et l'ancrage
     passages(Texte, Ts, Fs1, Ps),
+    sites_si_demandes(Options, Ts, Ents),
     append([[texte(Texte), doc(Langue, Genre)], Ps, Fs1], Faits0),
     sort(Faits0, Faits1),
     ordonner(Faits1, Faits).
@@ -171,6 +174,14 @@ figuration_valide(Options) :-
     ;   true
     ),
     (   memberchk(figuration_trace(T), Options) -> must_be(var, T) ; true ).
+
+sites_si_demandes(Options, Ts, Ents) :-
+    (   memberchk(sites_des_complements(Sites), Options)
+    ->  must_be(var, Sites),
+        findall(site(complement(V, Prep, E), S, IC), complement_lu(Ts, Ents, V, Prep, E, S, IC), Sites0),
+        sort(Sites0, Sites)
+    ;   true
+    ).
 
 figurer_si_demande(Options, Langue, Ts, Ents, Fs0, Fs) :-
     (   figuration:regles_figuration(Options, Regles)
@@ -566,14 +577,7 @@ fait(Ts, Ents, role(V, Role, E)) :-
 %   R4 la préposition est ce « case » et ses « fixed » ; R5 ni « sans »/« without » ni « après »/« after » ;
 %   R6 ni une citation (selon, according to, d'après) ; R7 le complément a un référent ; R8 les conjonctions ne sont pas
 %   suivies, comme pour un rôle. Aucun relation/5, aucun qualificatif, aucune clause d'ancrage.
-fait(Ts, Ents, complement(V, Prep, E)) :-
-    evenement_jeton(Ts, T), T = t(S, I, _, _, 'VERB', _, _, _, _, _),
-    enfant(Ts, S, I, obl, X), X = t(_, IX, _, _, _, _, _, RX, _, _), RX \== 'obl:agent',
-    \+ role_syntaxique(Ts, T, RX, S, IX, _),
-    preposition_du_complement(Ts, S, IX, C, Prep),
-    \+ citation(Ts, X), \+ cas_de_citation(Ts, S, C),
-    referent(Ts, Ents, X, E),
-    atomic_list_concat([v, S, I], '_', V).
+fait(Ts, Ents, complement(V, Prep, E)) :- complement_lu(Ts, Ents, V, Prep, E, _, _).
 % relations entre référents : un nom complément d'un autre par une préposition
 fait(Ts, Ents, relation(A, E1, Rel, E2, passage_de(T2))) :-
     member(T2, Ts), nominal(T2), T2 = t(S, I2, _, _, _, _, H, R, _, _), rel_de_base(R, nmod),
@@ -679,6 +683,17 @@ role_syntaxique(Ts, V, RX, S, IX, Role) :-
     ;   instrument_case(L) -> Role = instrument
     ;   lieu_case(L) -> Role = lieu
     ), !.
+
+% le complément émis (R1 à R8), avec le site de son rôle : la phrase S et le jeton « case » IC
+complement_lu(Ts, Ents, V, Prep, E, S, IC) :-
+    evenement_jeton(Ts, T), T = t(S, I, _, _, 'VERB', _, _, _, _, _),
+    enfant(Ts, S, I, obl, X), X = t(_, IX, _, _, _, _, _, RX, _, _), RX \== 'obl:agent',
+    \+ role_syntaxique(Ts, T, RX, S, IX, _),
+    preposition_du_complement(Ts, S, IX, C, Prep),
+    C = t(_, IC, _, _, _, _, _, _, _, _),
+    \+ citation(Ts, X), \+ cas_de_citation(Ts, S, C),
+    referent(Ts, Ents, X, E),
+    atomic_list_concat([v, S, I], '_', V).
 
 % la préposition d'un complément oblique (R3 à R5) : son unique « case » C et les « fixed » de C, dans l'ordre des jetons,
 % chacun en minuscules (les contractions ramenées à la préposition), joints par « _ » ; échoue pour « sans », « without »,

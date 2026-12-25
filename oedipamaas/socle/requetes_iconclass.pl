@@ -1,6 +1,6 @@
 /*  La compilation des libellés d'Iconclass en requêtes du noyau (docs/PLAN_V1.md, C3 ; docs/NOYAU.md, § 3).
 
-    compiler(+N, +Langue, -Compilation)
+    compiler(+N, +Langue, -Compilation)   compiler_sans_roles/3 puis ajouter_roles/2 (ci-dessous)
         Compilation = compilation(N, Langue, Type, Suff, Nec, Statut, Raisons, Famille)
           Suff, Nec   requete(N, Formule) | aucune   la condition suffisante, la condition nécessaire
           Statut      compilee | partielle | non_prise_en_charge | invalide
@@ -82,7 +82,8 @@
     raison finale en porte une dont la règle n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
     (R3), il ne la rend ni compilee ni partielle en silence. Au codage une compilation renforcée est au plus etablissable (R4).
 */
-:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
+:- module(requetes_iconclass, [ compiler/3, compiler_sans_roles/3, ajouter_roles/2, ajouter_roles_a_la_ligne/2,
+                                compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -100,8 +101,16 @@
 :- use_module(fidelite, []).
 :- use_module(necessaire_separee, []).
 :- use_module(empreinte_code, []).
+:- use_module(assertions, []).
+:- use_module(lectures, []).
 
 compiler(N, L, Compilation) :-
+    compiler_sans_roles(N, L, C0),
+    ajouter_roles_a_la_ligne(C0, Compilation).
+
+% compiler_sans_roles(+N, +L, -Compilation) : la compilation sans les rôles des compléments (SPEC P3 v0.3, § 4.4 : les détecteurs, les
+% corrections d'ensemble et la famille sont calculés sur elle ; ajouter_roles/2 vient après la dernière)
+compiler_sans_roles(N, L, Compilation) :-
     compiler_brute(N, L, C0),
     necessaire_separee:affiner_compilation(C0, Compilation),        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
@@ -304,7 +313,7 @@ compiler_avec_voisins(N, L, C) :-
     sort([N|Es0], Es),
     findall(M-Lg, ( member(M, Es), member(Lg, [en, fr]), libelles_lus:partie(M, Lg, 1, _, _, _, _) ), Ps0),
     sort([N-L|Ps0], Ps),
-    findall(C0, ( member(M-Lg, Ps), compiler(M, Lg, C0) ), Cs0),
+    findall(C0, ( member(M-Lg, Ps), compiler_sans_roles(M, Lg, C0) ), Cs0),
     univers_de_la_collision(Cs0, Univers),
     fidelite:corriger_voisinage(Cs0, Univers, Cs1),
     % C14 (défaut de la ressource), APRÈS C8 et C9 : ne change que les lignes qui portent un défaut du registre. Le registre est celui de la
@@ -314,7 +323,8 @@ compiler_avec_voisins(N, L, C) :-
     % lot 2 (C15 à C19), APRÈS C14, ligne par ligne : ajoute des raisons (la ligne devient partielle), ne change ni Q_s ni Q_n
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
-    fidelite:corriger_lot3(Cs2, Cs),
+    fidelite:corriger_lot3(Cs2, Cs3),
+    ajouter_roles(Cs3, Cs),                                 % SPEC P3 v0.3 : les jumeaux et role_non_decide, après la dernière correction
     renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
@@ -590,7 +600,7 @@ couvert_etendu(L, Ph, Cs, M, W) :-
     ), !.
 % R2 : un atome (l'un des mots de son argument, ou l'un des mots d'un de ses noms, en majuscules ou sans accents) qui porte toutes les parties
 un_atome_couvre_toutes(Cs, Ps) :-
-    (   member(C, Cs), arg(_, C, X), atom(X), mots_du_terme(X, Ms), forall(member(P, Ps), memberchk(P, Ms))
+    (   member(C, Cs), argument_de_mot(C, X), atom(X), mots_du_terme(X, Ms), forall(member(P, Ps), memberchk(P, Ms))
     ;   member(nom(_, Ks), Cs), member(K, Ks), mots_du_terme(K, Mt),
         forall(member(P, Ps), ( upcase_atom(P, Pu0), memberchk(Pu0, Mt) ; raisonnement:normaliser_nom(P, Pu), memberchk(Pu, Mt) ))
     ), !.
@@ -623,8 +633,13 @@ garde(Nom, But, Raison, Rs) :-
 % un mot est couvert par un atome qui le porte comme mot entier : l'argument lui-même, ou l'un des mots d'un composé
 % (séparés par une espace, un trait d'union ou une apostrophe) ; pour un nom, l'un de ses mots, en majuscules. Jamais
 % une sous-chaîne : « woman » ne couvre pas « man » (docs/QUALIFICATION_NOYAU.md, D17)
-couvert(Cs, W) :- member(C, Cs), arg(_, C, X), atom(X), mots_du_terme(X, Ms), memberchk(W, Ms), !.
+couvert(Cs, W) :- member(C, Cs), argument_de_mot(C, X), atom(X), mots_du_terme(X, Ms), memberchk(W, Ms), !.
 couvert(Cs, W) :- member(nom(_, Ks), Cs), member(K, Ks), upcase_atom(W, Wu), mots_du_terme(K, Ms), memberchk(Wu, Ms), !.
+% les arguments d'un atome qui peuvent porter un mot du libellé : le deuxième argument d'un rôle (le nom du rôle) et d'un complément (la
+% préposition) n'en sont pas (SPEC P3 v0.3, § 4.5)
+argument_de_mot(role(A, _, B), X) :- !, ( X = A ; X = B ).
+argument_de_mot(complement(A, _, B), X) :- !, ( X = A ; X = B ).
+argument_de_mot(C, X) :- arg(_, C, X).
 mots_du_terme(X, Ms) :- split_string(X, " -'’", " -'’", Ps), exclude(==(""), Ps, Ps1), maplist(atom_string, Ms, Ps1).
 
 debuts_du_segment(S, Ds) :- findall(X, member(mot(_, _, _, _, _, _, _, X, _), S), Ds).
@@ -649,15 +664,116 @@ verbe_seul_leve(N, L, F, Ra0, Ra, Rv) :-
 % une subdivision d'une notation de personne : du texte après la parenthèse du nom (11I62(ADAM)11, 11H(PETER)5)
 subdivision_de_personne(N) :- sub_atom(N, _, 1, A, ')'), A > 0, \+ sub_atom(N, _, _, _, '(+'), !.
 
+% --- Les rôles des compléments (SPEC P3 v0.3, § 4.3 et § 4.4 ; D-R2 (a)) ---------------------------------------------------
+%
+% Appliqué après toutes les corrections : les détecteurs, la famille et les corrections d'ensemble ne voient jamais les jumeaux
+% (T6 : la suffisante v0.3 est la suffisante v0.2 plus des jumeaux ; ses raisons sont celles de la v0.2 plus role_non_decide(_)).
+% Pour chaque complement(v(V), L, v(E)) de la suffisante : un rôle décidé par les lectures du libellé (Λ du lecteur) ajoute
+% role(v(V), R, v(E)) à côté de son complément ; sans rôle décidé, la raison role_non_decide(site(Partie, Phrase, Rang)) rend la
+% ligne partielle. Aujourd'hui le lecteur ne produit aucun Λ (la diathèse n'est pas écrite) : aucun rôle n'est décidé.
+
+ajouter_roles(Cs0, Cs) :- must_be(list, Cs0), maplist(ajouter_roles_a_la_ligne, Cs0, Cs).
+
+ajouter_roles_a_la_ligne(compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
+    memberchk(St, [compilee, partielle, non_prise_en_charge]), S = requete(Id, F),
+    formule_a_un_complement(F), !,
+    b_setval(definitions_langue, L),
+    complements_des_parties(N, L, Carte),
+    jumeler(F, Carte, F1, Raisons0, []),
+    sort(Raisons0, Raisons),
+    requetes:bien_formee(requete(Id, F1), Es),
+    (   Es == [] -> true
+    ;   throw(error(jumeaux_mal_formes(N-L, Es), context(ajouter_roles_a_la_ligne/2, 'une suffisante avec ses jumeaux doit rester bien formée')))
+    ),
+    (   Raisons == [] -> C = compilation(N, L, T, requete(Id, F1), Ne, St, Rs, Fa)
+    ;   append(Rs, Raisons, Rs1),
+        (   St == non_prise_en_charge -> C = compilation(N, L, T, requete(Id, F1), Ne, St, Rs1, Fa)
+        ;   fidelite:sans_recuperation(Rs1, Rs2), C = compilation(N, L, T, requete(Id, F1), Ne, partielle, Rs2, Fa)
+        )
+    ).
+ajouter_roles_a_la_ligne(C, C).
+
+formule_a_un_complement(F) :- requetes:atomes(F, As), member(_-complement(_, _, _), As), !.
+
+% complements_des_parties(+N, +L, -Carte) : complement(v(V), L, v(E))-d(Roles, Sites) pour chaque complément que lisent les parties dont
+% la compilation emploie les variables : la partie principale (variables telles quelles) et les aspects (préfixe a<I>_, comme
+% renommer_aspects/3). Roles : les rôles décidés ; Sites : ceux qui restent non décidés.
+complements_des_parties(N, L, Carte) :-
+    (   partie(N, L, Net, Ph) -> complements_de_la_partie(L, 1, Net, Ph, aucun, C1) ; C1 = [] ),
+    aspects_lus(N, L, As),
+    findall(Ci, ( nth1(I, As, a(R, NetA, PhA, _, _)), complements_de_la_partie(L, R, NetA, PhA, I, Ci) ), Cs2),
+    append([C1|Cs2], Carte).
+
+complements_de_la_partie(L, Partie, Net, Ph, I, Entrees) :-
+    interpretation:interpreter(Net, L, description, 0, Ph, Fs, [sites_des_complements(Sites)]),
+    include(terme_de_lambda, Fs, Ls),
+    (   Ls == [] -> true
+    ;   assertions:valider(Fs, []) -> true
+    ;   assertions:valider(Fs, Es), throw(error(lectures_invalides(Net, Es), context(ajouter_roles/2, 'Λ du libellé non conforme')))
+    ),
+    findall(complement(v(Vv), Prep, v(Ve))-d(Roles, Indecis),
+            ( member(site(complement(V, Prep, E), Ph0, Rang), Sites), variable_de_partie(I, V, Vv), variable_de_partie(I, E, Ve),
+              roles_decides(Ls, V, Prep, E, Roles), sites_indecis(Ls, V, Prep, E, Indecis0),
+              ( Roles == [], Indecis0 == [] -> Indecis = [site(Partie, Ph0, Rang)] ; Indecis = Indecis0 ) ),
+            Entrees).
+
+variable_de_partie(aucun, V, V) :- !.
+variable_de_partie(I, V, Vi) :- format(atom(Vi), "a~w_~w", [I, V]).
+
+terme_de_lambda(choix(_, _, _)).
+terme_de_lambda(fait_en(_, _)).
+terme_de_lambda(exclu(_, _)).
+terme_de_lambda(prefere(_, _)).
+terme_de_lambda(exclusion_non_attestee(_, _)).
+
+% un fait est décidé s'il est sans contexte, ou si aucune lecture admissible (lectures.pl) n'échappe à son contexte
+roles_decides(Ls, V, Prep, E, Roles) :-
+    findall(R, ( member(fait_en(C, role_de_complement(V, Prep, E, R)), Ls), decide_dans(Ls, C) ), Rs), sort(Rs, Roles).
+decide_dans(_, []) :- !.
+decide_dans(Ls, C) :- \+ lectures:temoin_admissible([exclu(C, justif(convention, requetes_iconclass, decision))|Ls], _).
+sites_indecis(Ls, V, Prep, E, Sites) :-
+    findall(S, ( member(fait_en([S=_], role_de_complement(V, Prep, E, _)), Ls),
+                 \+ ( member(fait_en([S=X], role_de_complement(V, Prep, E, _)), Ls), decide_dans(Ls, [S=X]) ) ), Ss),
+    sort(Ss, Sites).
+
+% jumeler(+F0, +Carte, -F, -Raisons, ?Queue) : les jumeaux dans les conjonctions, à côté de leur complément
+jumeler(et(Fs0), Carte, et(Fs), Rs, Rf) :- !, jumeler_conjoints(Fs0, Carte, Fs, Rs, Rf).
+jumeler(ou(Fs0), Carte, ou(Fs), Rs, Rf) :- !, jumeler_alternatives(Fs0, Carte, Fs, Rs, Rf).
+jumeler(complement(V, L, E), Carte, F, Rs, Rf) :- !,
+    jumeaux_de(complement(V, L, E), Carte, As, Rs, Rf), et_ou_un([complement(V, L, E)|As], F).
+jumeler(A, _, A, Rs, Rs).
+jumeler_conjoints([], _, [], Rs, Rs).
+jumeler_conjoints([complement(V, L, E)|Fs0], Carte, [complement(V, L, E)|Fs], Rs, Rf) :- !,
+    jumeaux_de(complement(V, L, E), Carte, As, Rs, R1), append(As, Fs1, Fs), jumeler_conjoints(Fs0, Carte, Fs1, R1, Rf).
+jumeler_conjoints([F0|Fs0], Carte, [F|Fs], Rs, Rf) :- jumeler(F0, Carte, F, Rs, R1), jumeler_conjoints(Fs0, Carte, Fs, R1, Rf).
+jumeler_alternatives([], _, [], Rs, Rs).
+jumeler_alternatives([F0|Fs0], Carte, [F|Fs], Rs, Rf) :- jumeler(F0, Carte, F, Rs, R1), jumeler_alternatives(Fs0, Carte, Fs, R1, Rf).
+
+% les jumeaux d'un complément et les raisons qu'il donne ; un complément de la suffisante que le lecteur ne retrouve pas est une erreur
+jumeaux_de(complement(v(V), L, v(E)), Carte, Atomes, Rs, Rf) :-
+    findall(D, member(complement(v(V), L, v(E))-D, Carte), Ds),
+    (   Ds == []
+    ->  throw(error(complement_sans_site(complement(v(V), L, v(E))), context(ajouter_roles/2, 'le complément n\'est pas retrouvé par le lecteur')))
+    ;   true
+    ),
+    findall(R, ( member(d(Ro, _), Ds), member(R, Ro) ), Ro0), sort(Ro0, Roles),
+    findall(role_non_decide(Si), ( member(d(_, In), Ds), member(Si, In) ), Nd0), sort(Nd0, Nd),
+    findall(role(v(V), R, v(E)), member(R, Roles), Atomes),
+    append(Nd, Rf, Rs).
+
 % --- Les noms, les aspects, l'héritage --------------------------------------------------------------------------------
 
 noms(N, L, Ks) :- definitions:definition(N, L, def(_, Ex, _, _, _)), member(un_de([[nom(Ks)]]), Ex), is_list(Ks), !.
 
 % les aspects d'une notation à personne (« - miraculous activities and events ») : le graphe de chaque partie de gabarit
+aspects_lus(N, L, As) :-
+    findall(a(R, Net, Ph, Cs, Ra0),
+            ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph0), R > 1, \+ definitions:lettres_doublees(Net),
+              analyse_corrigee(L, Net, Ph0, Ph), graphe(N, L, Net, Ph, Fs), graphe_requete(Fs, Ph, all, Cs, Ra0), Cs \== [] ),
+            As).
 aspects(N, L, Gs, Rs) :-
-    findall(F-Ra, ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph0), R > 1, \+ definitions:lettres_doublees(Net),
-                    analyse_corrigee(L, Net, Ph0, Ph), graphe(N, L, Net, Ph, Fs), graphe_requete(Fs, Ph, all, Cs, Ra0), Cs \== [],
-                    et_ou_un(Cs, F), Ra = [aspect_non_lie_a_la_personne|Ra0] ), Ps),
+    aspects_lus(N, L, As),
+    findall(F-Ra, ( member(a(_, _, _, Cs, Ra0), As), et_ou_un(Cs, F), Ra = [aspect_non_lie_a_la_personne|Ra0] ), Ps),
     pairs_keys_values(Ps, Gs0, Rss), renommer_aspects(Gs0, 1, Gs), append(Rss, Rs1),
     % une partie de gabarit dont la lecture ne donne aucune condition (« ~ cold », un adjectif seul) n'est pas lue :
     % la requête n'en dit pas tout

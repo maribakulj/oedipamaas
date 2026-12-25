@@ -191,15 +191,37 @@ empreinte(G, H) :- msort(G, Gs), variant_sha1(Gs, H).
 % --- Le graphe -------------------------------------------------------------------------------------------------------
 
 predicats([entite/3, nom/4, propriete/4, evenement/3, role/3, complement/3, relation/5, coref/2, distinct/2, nombre/2, polarite/2,
-           modalite/2, portee/2, enonciateur/2, alternative/2, passage/3, doc/2, classe/2, empreinte/1, cert/1, compteur/1,
+           modalite/2, portee/2, enonciateur/2, alternative/2, passage/3, doc/2, choix/3, fait_en/2, exclu/2, prefere/2,
+           exclusion_non_attestee/2, classe/2, empreinte/1, cert/1, compteur/1,
            limite/1, echeance/1, langues/2, memo_trie/1, preference/1]).
 
 charger(M, G) :-
     predicats(Ps), forall(member(P, Ps), dynamic(M:P)),
     forall(( member(F, G), functor(F, N, A), memberchk(N/A, Ps) ), assertz(M:F)),
     forall(M:entite(E, _, _), ( representant(M, E, R), assertz(M:classe(E, R)) )),
+    charger_lectures(M),
     empreinte(G, H), assertz(M:empreinte(H)),
     trie_new(T), assertz(M:memo_trie(T)).
+
+% La strate Λ (NOYAU 0.5, § 1 ; la forme est contrôlée par assertions:valider/2). dom(S) : les valeurs de S moins celles
+% qu'un exclu([S=v]) retire. Un fait role_de_complement(V, L, E, R) est DÉCIDÉ s'il est sans contexte, ou sous S=role(R) quand
+% dom(S) = {role(R)} : il est alors vrai dans toute lecture admissible. decide(V, L, E, R) : les faits décidés.
+% site_ind(S, V, E, Dom) : les sites qui portent des faits et ne sont pas décidés (V et E : ceux de leur complément).
+charger_lectures(M) :-
+    dynamic(M:decide/4), dynamic(M:site_ind/4),
+    findall(d(V, L, E, R), fait_decide(M, V, L, E, R), Ds0), sort(Ds0, Ds),
+    forall(member(d(V, L, E, R), Ds), assertz(M:decide(V, L, E, R))),
+    findall(s(S, V, E, Dom),
+            ( M:choix(S, relation, Vs), domaine_du_site(M, S, Vs, Dom), \+ Dom = [role(_)],
+              once(M:fait_en([S=_], role_de_complement(V, _, E, _))) ),
+            Ss0),
+    sort(Ss0, Ss),
+    forall(member(s(S, V, E, Dom), Ss), assertz(M:site_ind(S, V, E, Dom))).
+domaine_du_site(M, S, Vs, Dom) :- findall(X, ( member(X, Vs), \+ M:exclu([S=X], _) ), Xs), sort(Xs, Dom).
+fait_decide(M, V, L, E, R) :- M:fait_en([], role_de_complement(V, L, E, R)).
+fait_decide(M, V, L, E, R) :-
+    M:fait_en([S=role(R)], role_de_complement(V, L, E, R)),
+    M:choix(S, relation, Vs), domaine_du_site(M, S, Vs, [role(R)]).
 
 % les langues du document : celle du texte (doc/2) et celle de la requête (l'option obligatoire)
 poser_langues(M, Opts) :-
@@ -857,13 +879,17 @@ appui_core(K, M, _, L, evenement(V, Pr), pos, Q, appui(V, V, P, Lien)) :-
 appui_core(K, M, P0, L, evenement(V, Pr), neg, Q, appui(N, N, P, Lien)) :-
     M:evenement(N, W, P), qualifie(M, N, neg, represente, Q), lien_neg(K, M, P0, L, v, Pr, W, Lien),
     M:evenement(V, _, _), V \== N, qualifie(M, V, pos, represente, _),
-    forall(M:role(N, Ro, E), ( present(M, E), M:classe(E, C), M:role(V, Ro, E2), M:classe(E2, C) )),
-    forall(M:complement(N, Pn, E), ( present(M, E), M:classe(E, C), M:complement(V, Pn, E2), M:classe(E2, C) )).
+    sites_ind_de(M, N, V, Sites), temoin_certain(M, N, V, Sites).
 appui_core(_, M, _, _, role(V, Ro, R), pos, Q, appui(role(V, Ro, E), E, P, egal)) :-
     M:role(V, Ro, E), M:classe(E, R), M:evenement(V, _, P), qualifie(M, V, pos, represente, Q0), present(M, E),
     effectif(M, Q0, [E], Q1), Q = Q1.
 % un complément (NOYAU, § 3) : l'état de son événement, sans qualificatif propre, la préposition comparée par égalité, dans
 % la seule langue du texte (aucune traversée des langues) ; aucun appui négatif (un complément n'est pas nié seul)
+% (ρ2), NOYAU 0.5 : un rôle donné par un fait décidé de Λ, sur un complément du graphe (un complément seul ou un fait non décidé
+% n'appuie jamais un rôle)
+appui_core(_, M, _, _, role(V, Ro, R), pos, Q, appui(role_de_complement(V, L, E, Ro), E, P, egal)) :-
+    M:decide(V, L, E, Ro), M:complement(V, L, E), M:classe(E, R), M:evenement(V, _, P), qualifie(M, V, pos, represente, Q0), present(M, E),
+    effectif(M, Q0, [E], Q1), Q = Q1.
 appui_core(_, M, _, L, complement(V, Prep, R), pos, Q, appui(complement(V, Prep, E), E, P, egal)) :-
     M:langues(LT, _), L == LT,
     M:complement(V, Prep, E), M:classe(E, R), M:evenement(V, _, P), qualifie(M, V, pos, represente, Q0), present(M, E),
@@ -1398,6 +1424,58 @@ lecture_possible(K, M, Ai, Ap) :-
     ;   true
     ).
 
+% --- N1 étendue aux lectures (NOYAU 0.5, § 1.1) ----------------------------------------------------------------------
+%
+% V est un témoin de N sous une lecture si, dans cette lecture, il a chaque rôle de N et, pour chaque complément de N, la même
+% préposition vers un membre de la même classe. Les sites étant indépendants (Λ5), V est témoin dans TOUTE lecture si et
+% seulement si chaque requis de ReqTous(N) (les rôles de G0, les faits décidés, et chaque valeur role(R) du domaine d'un site
+% non décidé de N) est satisfait par RôlesCert(V) (les rôles de G0 et les faits décidés de V). Sans Λ, c'est la règle de N1 et N2
+% sur les seuls rôles et compléments de G0.
+sites_ind_de(M, N, V, Sites) :-
+    findall(s(S, X, E, Dom), ( ( X = N ; X = V ), M:site_ind(S, X, E, Dom) ), Sites0), sort(Sites0, Sites).
+
+% Sites porte les domaines : restreints à une valeur, ils décident cette valeur (temoin_de_la_non_certitude/4)
+temoin_certain(M, N, V, Sites) :-
+    forall(requis_tous(M, N, Sites, Ro, E), role_certain_de(M, V, Sites, Ro, E)),
+    complements_satisfaits(M, N, V).
+requis_certain(M, N, Ro, E) :- ( M:role(N, Ro, E) ; M:decide(N, _, E, Ro) ).
+requis_tous(M, N, _, Ro, E) :- requis_certain(M, N, Ro, E).
+requis_tous(_, N, Sites, Ro, E) :- member(s(_, N, E, Dom), Sites), member(role(Ro), Dom).
+role_certain_de(M, V, Sites, Ro, E) :-
+    present(M, E), M:classe(E, C),
+    ( M:role(V, Ro, E2) ; M:decide(V, _, E2, Ro) ; member(s(_, V, E2, [role(Ro)]), Sites) ),
+    M:classe(E2, C), !.
+role_possible_de(M, V, Sites, Ro, E) :-
+    present(M, E), M:classe(E, C),
+    ( M:role(V, Ro, E2) ; M:decide(V, _, E2, Ro) ; member(s(_, V, E2, Dom), Sites), memberchk(role(Ro), Dom) ),
+    M:classe(E2, C), !.
+complements_satisfaits(M, N, V) :-
+    forall(M:complement(N, Pn, E), ( present(M, E), M:classe(E, C), M:complement(V, Pn, E2), M:classe(E2, C) )).
+
+% N1-poss' : V n'est pas témoin dans toute lecture, et chaque requis certain de N est satisfait par un rôle possible de V
+% (sur-approximation sûre : elle n'ajoute que des hypothèses, jamais une conclusion). Une négation possible n'est jamais un
+% appui négatif : elle est l'hypothèse lecture_sans_negation(N, V, A).
+negation_possible_par_lecture(K, M, L, evenement(V, Pr), lecture_sans_negation(N, V, A)) :-
+    M:evenement(N, W, _), qualifie(M, N, neg, represente, _),
+    once(lien_neg(K, M, [], L, v, Pr, W, _)),
+    M:evenement(V, _, _), V \== N, qualifie(M, V, pos, represente, _),
+    sites_ind_de(M, N, V, Sites), Sites \== [],
+    \+ temoin_certain(M, N, V, Sites),
+    forall(requis_certain(M, N, Ro, E), role_possible_de(M, V, Sites, Ro, E)),
+    complements_satisfaits(M, N, V),
+    temoin_de_la_non_certitude(M, N-V, Sites, A).
+% A : la plus petite affectation (ordre standard, sites dans l'ordre) des sites non décidés de N et de V sous laquelle V n'est pas
+% témoin. Par le lemme N sur les domaines restreints, il suffit de prendre, site après site, la première valeur qui garde la
+% non-certitude : pas d'énumération du produit.
+temoin_de_la_non_certitude(M, N-V, Sites, A) :- affecter(M, N, V, Sites, [], A).
+affecter(_, _, _, [], _, []).
+affecter(M, N, V, [s(S, X, E, Dom)|Reste], Faits, [S=Val|A]) :-
+    once(( member(Val, Dom),
+           append(Faits, [s(S, X, E, [Val])|Reste], Sites1),
+           \+ temoin_certain(M, N, V, Sites1) )),
+    append(Faits, [s(S, X, E, [Val])], Faits1),
+    affecter(M, N, V, Reste, Faits1, A).
+
 % les hypothèses d'un appui : celles de son lien (connaissance, sens supposé, inventaire non exhaustif) et les négations
 % seulement possibles (par lecture, par connaissance) de l'atome, de l'assertion citée avec son mot, de l'existence de son
 % porteur, de l'événement d'un rôle ou d'un complément ; hyp(Nature, Contenu), triées
@@ -1438,6 +1516,8 @@ hyp_neg(K, M, L, A, H) :-
             H = hyp(Nat, negation_non_etablie(L, A, Faits))
         )
     ).
+hyp_neg(K, M, L, evenement(V, Pr), hyp(lecture(relation), H)) :-
+    negation_possible_par_lecture(K, M, L, evenement(V, Pr), H).
 % l'atome d'un nom, et ce que dit son hypothèse : l'atome lui-même, ou, pour la prémisse d'un appui de nom, nom(R, [C])
 nom_atome(nom(R, Ks), nom(R, Ks)).
 nom_atome(nom_prem(R, _, C), nom(R, [C])).

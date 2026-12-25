@@ -37,7 +37,7 @@
 version_attendue('noyau 0.4').
 % la liste fermée des natures d'hypothèses (§ 2)
 nature(lecture_sens). nature(inventaire_non_exhaustif). nature(connaissance_non_attestee).
-nature(connaissance_contestee). nature(identite). nature(designation).
+nature(connaissance_contestee). nature(identite). nature(designation). nature(lecture(relation)).
 
 verifier(_, _, _, _, _) :-
     throw(error(verificateur_appel_obsolete(verifier/5),
@@ -164,6 +164,10 @@ forme_preuve(P) :-
 % V1, la part de la forme : hyp(Nature, Contenu), de contenu connu ; la nature dictée par le contenu est un contrôle
 % (hypotheses), pour que la raison de rejet soit celle de la faute
 forme_hypothese(hyp(N, Ct)) :- atom(N), forme_contenu(Ct).
+% NOYAU 0.5 : la négation possible par lecture de rôle, avec son affectation (sa nature est fixée à sa naissance)
+forme_hypothese(hyp(lecture(relation), lecture_sans_negation(N, V, A))) :-
+    atom(N), atom(V), is_list(A),
+    forall(member(X, A), ( X = (site(_, _, _)=Val), ( Val == bot -> true ; Val = role(R), atom(R) ) )).
 forme_contenu(sens_suppose(O, W, T)) :- atom(O), atom(W), type_valide(T).
 forme_contenu(sens_inventorie(O, W)) :- atom(O), atom(W).
 forme_contenu(negation_autre_sens(L, A)) :- atom(L), compound(A).
@@ -273,7 +277,14 @@ niveau(3, C, S, Hs, Js) :-
     findall(H, ( member(j(_, A, Ap), Js), atome(A), hyp_requise(C, S, A, Ap, H) ), Hr1),
     findall(H, ( member(j(_, Co, contrainte(J)), Js), hyp_de_contrainte(C, S, Co, J, H) ), Hr2),
     append(Hr1, Hr2, Hr0), sort(Hr0, Hr),
-    Hs == Hr.
+    partition(est_de_lecture, Hr, Requises, Autres),
+    partition(est_de_lecture, Hs, Citees, Hs0),
+    Hs0 == Autres,
+    findall(N-V, member(hyp(_, lecture_sans_negation(N, V, _)), Requises), Cr0), sort(Cr0, Cr),
+    findall(N-V, member(hyp(_, lecture_sans_negation(N, V, _)), Citees), Cc0), msort(Cc0, Cc),
+    Cr == Cc,
+    C = c(_, G, _, _, _),
+    forall(member(hyp(_, lecture_sans_negation(N, V, A)), Citees), affectation_sans_temoin(G, N, V, A)).
 niveau(4, C, S, _, Js) :-
     C = c(_, _, LT, LQ, _),
     \+ ( member(j(_, A, Ap), Js), atome(A), premisse_citee(C, S, A, Ap, B, Es, Vs),
@@ -281,6 +292,8 @@ niveau(4, C, S, _, Js) :-
          ;   instancie(B, S, Bg), nie_certain(C, LT, Bg)
          ;   member(E, Es), inexistante(C, E)
          ;   member(V, Vs), evenement_nie(C, V) ) ).
+
+est_de_lecture(hyp(lecture(relation), lecture_sans_negation(_, _, _))).
 
 % --- La nature dictée par le contenu d'une hypothèse (§ 2) --------------------------------------------------------------
 
@@ -294,6 +307,7 @@ nature_dictee(c(K, _, _, _, _), negation_non_etablie(_, _, Fs), N) :-
 nature_dictee(_, distinction_supposee(_, _, _, _), identite).
 nature_dictee(_, designation_supposee(_, _, _), designation).
 nature_dictee(_, negation_autre_designation(_), designation).
+nature_dictee(_, lecture_sans_negation(_, _, _), lecture(relation)).
 
 % --- K : sens, nœuds, fondements --------------------------------------------------------------------------------------
 
@@ -489,6 +503,7 @@ premisse_(c(_, G, _, _, _), _, propriete(X, _), appui(A, E, _, _), propriete(X, 
 premisse_(c(_, G, _, _, _), _, evenement(X, _), appui(V, V, _, _), evenement(X, W), [], []) :-
     memberchk(evenement(V, W, _), G).
 premisse_(_, _, role(X, Ro, Y), appui(role(V, Ro, E), _, _, _), role(X, Ro, Y), [E], [V]).
+premisse_(_, _, role(X, Ro, Y), appui(role_de_complement(V, _, E, _), _, _, _), role(X, Ro, Y), [E], [V]).
 premisse_(_, _, complement(X, L, Y), appui(complement(V, L, E), _, _, _), complement(X, L, Y), [E], [V]).
 premisse_(c(_, G, _, _, _), _, relation(X, _, Y), appui(A, _, _, _), relation(X, W, Y), [E1, E2], []) :-
     memberchk(relation(A, E1, W, E2, _), G).
@@ -515,9 +530,7 @@ cible(c(_, G, _, _, _), propriete(R, P), a, P, A, W2) :-
     member(propriete(A, E, W2, _), G), meme_classe(G, E, R), qualifie(G, A, neg, represente, _), present(G, E).
 cible(c(_, G, _, _, _), evenement(V, P), v, P, N, W2) :-
     qualifie(G, V, pos, represente, _), member(evenement(N, W2, _), G), N \== V, qualifie(G, N, neg, represente, _),
-    forall(member(role(N, Ro, E), G), ( present(G, E), member(role(V, Ro, E2), G), meme_classe(G, E2, E) )),
-    % la description niée comprend les compléments (§ 1.1) : la même préposition, vers un membre de la même classe
-    forall(member(complement(N, Lp, E), G), ( present(G, E), member(complement(V, Lp, E2), G), meme_classe(G, E2, E) )).
+    temoin_dans_toute_lecture(G, N, V).
 cible(c(_, G, _, _, _), relation(R1, Re, R2), r, Re, A, W2) :-
     member(relation(A, E1, W2, E2, _), G), meme_classe(G, E1, R1), meme_classe(G, E2, R2),
     qualifie(G, A, neg, represente, _), present(G, E1), present(G, E2).
@@ -626,7 +639,18 @@ nies_possibles(C, L, nom_cite(R, Cl, Nom), Hs) :- !,
     ;   Hs = [] ).
 nies_possibles(C, L, Ag, Hs) :-
     findall(H, ( cible(C, Ag, Cat, T, _, W2), statut(C, L, Cat, T, W2, Stat), Stat \== certaine,
-                 hyp_negation(C, L, Ag, Stat, H) ), Hs0), sort(Hs0, Hs).
+                 hyp_negation(C, L, Ag, Stat, H) ), Hs0),
+    findall(H, negation_par_role(C, L, Ag, H), Hs1),
+    append(Hs0, Hs1, Hs2), sort(Hs2, Hs).
+% NOYAU 0.5 : un événement nié, lié lexicalement à l'atome, dont V n'est pas témoin dans toute lecture mais l'est dans une
+% au moins (sur-approximation : chaque requis certain de N par un rôle possible de V). L'affectation de la preuve n'est pas
+% recalculée ici : affectation_sans_temoin/4 contrôle celle qu'elle cite (l'atome requis porte le marqueur « toute »).
+negation_par_role(C, L, evenement(V, P), hyp(lecture(relation), lecture_sans_negation(N, V, toute))) :-
+    C = c(_, G, _, _, _),
+    qualifie(G, V, pos, represente, _), member(evenement(N, W2, _), G), N \== V, qualifie(G, N, neg, represente, _),
+    once(statut(C, L, v, P, W2, _)),
+    \+ temoin_dans_toute_lecture(G, N, V),
+    temoin_dans_une_lecture(G, N, V).
 hyp_negation(_, L, Ag, lecture, hyp(lecture_sens, negation_autre_sens(L, Ag))).
 hyp_negation(c(K, _, _, _, _), L, Ag, connaissance(Fs), hyp(N, negation_non_etablie(L, Ag, Fs))) :-
     (   member(F, Fs), fond_unique(K, F, hypothese(connaissance_contestee, _, _)) -> N = connaissance_contestee
@@ -637,6 +661,51 @@ instancie(v(N), S, X) :- !, memberchk(v(N)-X, S).
 % variable fraîche si yall était chargée avant ce module : codage.pl charge satisfaction avant lui)
 instancie(T, S, Ti) :- compound(T), !, T =.. [F|As], maplist({S}/[A, B]>>instancie(A, S, B), As, Bs), Ti =.. [F|Bs].
 instancie(T, _, T).
+
+% --- Les lectures de rôle (NOYAU 0.5, § 1.1 et § 6) : recalculées sur Λ, ici ---------------------------------------------
+% le domaine admissible d'un site cité : ses valeurs, moins celles qu'un exclu([S=v]) retire
+domaine_relu(G, S, Dom) :-
+    memberchk(choix(S, relation, Vs), G),
+    findall(X, ( member(X, Vs), \+ memberchk(exclu([S=X], _), G) ), Xs), sort(Xs, Dom).
+% un fait décidé : sans contexte, ou sous S=role(R) quand le domaine de S est {role(R)}
+fait_decide_relu(G, V, L, E, R) :-
+    member(fait_en(Cx, role_de_complement(V, L, E, R)), G),
+    (   Cx == [] -> true
+    ;   Cx = [S=role(R)], domaine_relu(G, S, [role(R)])
+    ).
+% le rôle certain de X ; le rôle que X peut avoir dans une lecture
+role_sur(G, X, R, E) :- member(role(X, R, E), G).
+role_sur(G, X, R, E) :- fait_decide_relu(G, X, _, E, R).
+role_envisageable(G, X, R, E) :- role_sur(G, X, R, E).
+role_envisageable(G, X, R, E) :-
+    member(fait_en([S=role(R)], role_de_complement(X, _, E, R)), G), domaine_relu(G, S, Dom), memberchk(role(R), Dom).
+% le requis de N dans une lecture au moins : ses rôles sûrs et ceux que ses sites peuvent lui donner (ReqTous)
+requis_de_tout(G, N, R, E) :- role_envisageable(G, N, R, E).
+temoin_dans_toute_lecture(G, N, V) :-
+    forall(requis_de_tout(G, N, R, E), ( present(G, E), role_sur(G, V, R, E2), meme_classe(G, E2, E) )),
+    complements_du_temoin(G, N, V).
+temoin_dans_une_lecture(G, N, V) :-
+    forall(role_sur(G, N, R, E), ( present(G, E), role_envisageable(G, V, R, E2), meme_classe(G, E2, E) )),
+    complements_du_temoin(G, N, V).
+% la description niée comprend les compléments (§ 1.1) : la même préposition, vers un membre de la même classe
+complements_du_temoin(G, N, V) :-
+    forall(member(complement(N, Lp, E), G), ( present(G, E), member(complement(V, Lp, E2), G), meme_classe(G, E2, E) )).
+
+% une affectation A des sites de N et de V sous laquelle V n'est pas témoin de N : chaque site une fois, de N ou de V, dans son
+% domaine ; chaque site non décidé est affecté ; la lecture ainsi fixée ne rend pas V témoin
+affectation_sans_temoin(G, N, V, A) :-
+    findall(S, member(S=_, A), Ss), sort(Ss, SsT), length(Ss, NS), length(SsT, NS),
+    sort(A, A1), A1 == A,
+    forall(member(S=Val, A), ( site_de(G, N, V, S), domaine_relu(G, S, Dom), memberchk(Val, Dom) )),
+    forall(( site_de(G, N, V, S), domaine_relu(G, S, Dom), Dom \= [role(_)] ), memberchk(S=_, A)),
+    \+ temoin_sous(G, A, N, V).
+site_de(G, N, V, S) :-
+    member(fait_en([S=_], role_de_complement(X, _, _, _)), G), ( X == N ; X == V ).
+role_sous(G, _, X, R, E) :- role_sur(G, X, R, E).
+role_sous(G, A, X, R, E) :- member(S=role(R), A), member(fait_en([S=role(R)], role_de_complement(X, _, E, R)), G).
+temoin_sous(G, A, N, V) :-
+    forall(role_sous(G, A, N, R, E), ( present(G, E), role_sous(G, A, V, R, E2), meme_classe(G, E2, E) )),
+    complements_du_temoin(G, N, V).
 
 % --- Les incompatibilités (§ 2) ------------------------------------------------------------------------------------------
 
@@ -761,6 +830,11 @@ appui_cite(c(_, G, _, _, _), S, evenement(X, _), appui(V, V, P, _)) :-
     val(S, X, V), member(evenement(V, _, P), G), qualifie(G, V, pos, represente, auteur).
 appui_cite(c(_, G, _, _, _), S, role(X, Ro, Y), appui(role(V, Ro, E), E, P, _)) :-
     val(S, X, V), val(S, Y, R), member(role(V, Ro, E), G), memberchk(evenement(V, _, P), G), meme_classe(G, E, R),
+    qualifie(G, V, pos, represente, auteur), porteur_admis(G, E).
+% (ρ2) : un rôle donné par un fait décidé de Λ (le fait est recalculé), sur un complément du graphe de même préposition
+appui_cite(c(_, G, _, _, _), S, role(X, Ro, Y), appui(role_de_complement(V, L, E, Ro), E, P, _)) :-
+    val(S, X, V), val(S, Y, R), member(complement(V, L, E), G), fait_decide_relu(G, V, L, E, Ro),
+    memberchk(evenement(V, _, P), G), meme_classe(G, E, R),
     qualifie(G, V, pos, represente, auteur), porteur_admis(G, E).
 % un complément cité : il existe avec la même préposition, dans la langue du texte (LT = LQ), son événement est positif et
 % de l'auteur, son participant est de la classe et présent selon l'auteur ; le passage est celui de l'événement
