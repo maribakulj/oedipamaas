@@ -123,3 +123,26 @@ la rend lisible, sans liste écrite à la main et sans traduction ajoutée.
 - **Hors de la v3.** Une désignation relationnelle générale (une entité de tête R, reliée à X par un génitif ou un
   complément, désigne R-de-X même sans forme dans Iconclass) fait l'objet d'une courte spécification séparée
   (`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`), sans implémentation.
+
+### 7.1 Décisions de lecture (orchestrateur, 25/12, après l'implémentation et les tests d'après la v3)
+
+- **Même possesseur.** Le possesseur d'une forme est X, une forme de X au sens de D-a, sa variante entre parenthèses
+  (§ 6), ou **le complément de la même relation dans le libellé de l'autre langue de la même notation**, de rang égal
+  (D-c, déjà au § 1 : « fils de Filippe » / « Filippo's son »). « Fils de Noé » est donc admis pour NOAH'S SONS. La
+  correspondance vient du libellé d'Iconclass de la même notation, sans traduction ajoutée. Conséquence déclarée : une
+  traduction fautive d'Iconclass passe telle quelle (« filles de Protée » pour PROETUS' DAUGHTERS). Le code reste
+  conditionnel.
+- **Formes partagées par les notations du même nom.** Les notations qui portent le même nom entre parenthèses (la
+  racine et ses descendantes) désignent le même individu. Une forme attestée par un mot clé de l'une d'elles vaut pour
+  toutes. Cela couvre la racine 95B(ORION'S DAUGHTERS), qui n'a pas le mot clé « filles d'Orion » que portent ses
+  descendantes.
+- **Jonction additive.** Le nom joint s'ajoute à la lecture : le possesseur reste un référent nommé du texte (« Noah's
+  sons building the ark » garde Noah). La jonction ne s'applique qu'aux textes, jamais aux libellés.
+- **Étendue.** Les formes valent pour toute notation où R-P s'applique, œuvres littéraires comprises. Un nom « Auteur,
+  Titre » ne reçoit pas d'alternant.
+- **Limites déclarées.** Une forme non contiguë (« Noah's three sons ») n'est pas jointe. Un titre sans article, si
+  l'analyseur ne l'étiquette pas comme nom (« Bride of Abydos »), non plus. Les deux relèvent de la désignation
+  relationnelle générale.
+- **Tests de la v2.** Les tests de `test_rp_spec.pl` qui exigent « aucune clé ajoutée » datent de la v2. Leur auteur les
+  met à jour selon I-P1' : seules les formes de R-P3 sont ajoutées. C'est la spécification qui a changé, pas les sorties
+  du moteur.
