@@ -761,24 +761,18 @@ autre_langue(N, L, Ka) :-
     ;   Ka = []
     ).
 
-% R-P3 (§ 7) : les formes relationnelles de la personne dans la langue L, quand R-P s'applique (Kn relationnel). Celles de
-% la notation N et celles des notations de même nom dont N descend (leur code préfixe le sien) : « les notations
-% descendantes reçoivent ces formes comme elles reçoivent Kn ». Retrait fait avant (sans_possesseur/4) : ces formes
-% contiennent R, elles ne seraient pas retirées.
+% R-P3 (§ 7) : les formes relationnelles de la personne dans la langue L, quand R-P s'applique (Kn relationnel). Elles sont
+% partagées par toutes les notations de même nom, racine et descendantes (§ 7.1) : elles ne dépendent que de Kn. Retrait
+% fait avant (sans_possesseur/4) : ces formes contiennent R, elles ne seraient pas retirées.
 formes_de_la_personne(_, _, [], []).
-formes_de_la_personne(N, L, [Kn], Fs) :-
+formes_de_la_personne(_, L, [Kn], Fs) :-
     (   relationnel(Kn, _, _)
-    ->  findall(F, ( porteur_des_formes(N, Kn, A),
-                     noms_relationnels:formes_propres(A, [Kn], definitions:cle_d_individu, En, Fr),
-                     ( L == en -> member(F, En) ; member(F, Fr) ) ),
-                Fs0),
-        sort(Fs0, Fs)
+    ->  formes_partagees(Kn, En, Fr),
+        ( L == en -> Fs = En ; Fs = Fr )
     ;   Fs = []
     ).
-porteur_des_formes(N, _, N).
-porteur_des_formes(N, Kn, A) :-
-    findall(P, ( notation:ancetre_syntaxique(N, P), P \== N ), Ps), member(A, Ps),
-    nom_de_la_notation(A, [Kn]), type_libelle(A, T), memberchk(T, [individu, recit]).
+:- table formes_partagees/3.                  % calculées une fois par nom (toutes les notations du nom y contribuent)
+formes_partagees(Kn, En, Fr) :- noms_relationnels:formes_du_nom(Kn, definitions:cle_d_individu, En, Fr).
 
 % --- L'héritage (§ 3.4) : la personne du récit ou de l'individu dont la notation fait partie ------------------------
 

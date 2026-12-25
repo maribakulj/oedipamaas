@@ -12,6 +12,8 @@
     fr de la notation qui ont la forme d'un nom relationnel (avec en plus « R DU X », « R DES X »), de même relation (tête R
     ou sa traduction) et de même possesseur ; en anglais seulement, l'alternant « X'S R » <=> « R OF X ». Aucune liste de
     noms, de relations ou de notations ; aucune traduction ajoutée ; aucune clé faite de X seul.
+    Ces formes sont PARTAGÉES par toutes les notations qui portent le même nom entre parenthèses, racine et descendantes
+    (§ 7.1), formes_du_nom/4 : le même individu.
 
     Demande : iconclass et wordnet chargés, la morphologie indexée ; ressources (WOLF) dès qu'une traduction est consultée :
     son absence lève une erreur, il n'y a pas de repli.  */
@@ -19,6 +21,7 @@
                                nom_commun/2,             % +Mot, :Individu
                                nom_de_la_notation/2,     % +N, -[K] ou []
                                formes_propres/5,         % +N, +Kn, :Individu, -En, -Fr
+                               formes_du_nom/4,          % +Kn, :Individu, -En, -Fr
                                tete_de_forme/3,          % +Cle, -Tete, -Sens (genitif | lien)
                                lemmes_de_r/2,            % +Tete, -Rs
                                contient_r/2,             % +Rs, +Cle
@@ -34,11 +37,12 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(pairs)).
 :- use_module(library(yall)).
 :- use_module(noms_propres, [normaliser_nom/2]).
 :- use_module(sujets, []).
 
-:- meta_predicate relationnel(+, 1, -, -), nom_commun(+, 1), formes_propres(+, +, 1, -, -).
+:- meta_predicate relationnel(+, 1, -, -), nom_commun(+, 1), formes_propres(+, +, 1, -, -), formes_du_nom(+, 1, -, -).
 
 % --- Mots -----------------------------------------------------------------------------------------------------------
 
@@ -164,6 +168,22 @@ formes_propres(N, [Kn], Individu, En, Fr) :-
         sort([Kn|McFr], Fr)
     ;   En = [], Fr = []
     ).
+
+% formes_du_nom(+Kn, :Individu, -En, -Fr) : § 7.1, les formes sont partagées par les notations du même nom : la réunion
+% des formes_propres/5 de toutes les notations qui portent (Kn). Une forme attestée par un mot clé de l'une vaut pour
+% toutes. Le possesseur d'un mot clé est jugé avec les libellés de la notation qui le porte (« la même notation », § 7.1).
+formes_du_nom(Kn, Individu, En, Fr) :-
+    must_be(atom, Kn),
+    notations_du_nom(Kn, Ns),
+    findall(E-F, ( member(N, Ns), formes_propres(N, [Kn], Individu, E, F) ), EFs),
+    pairs_keys_values(EFs, Es, Fs),
+    append(Es, E0), sort(E0, En),
+    append(Fs, F0), sort(F0, Fr).
+
+% toutes les notations qui portent le nom Kn ; aucune est une erreur (Iconclass non chargé, ou un nom qu'elle n'a pas)
+notations_du_nom(Kn, Ns) :-
+    findall(N, ( iconclass:n(N), nom_de_la_notation(N, [K]), K == Kn ), Ns),
+    ( Ns == [] -> throw(error(existence_error(notations_du_nom, Kn), _)) ; true ).
 
 % les mots clés de la langue L qui ont la forme d'un nom relationnel, avec la même relation (tête R ou sa traduction,
 % contient_r/2 : un mot clé français n'est pas soumis au critère « nom commun » du WordNet anglais) et le même possesseur

@@ -17,9 +17,9 @@
     Demande : iconclass et wordnet chargés, la morphologie indexée (outils/noms_joints/construire_noms_joints.pl).
 
     Une source de plus, à part (R-P3, docs/CAMPAGNE_B_RP.md, § 7) : les FORMES RELATIONNELLES des individus à nom
-    relationnel (noms_relationnels:formes_propres/5 : Kn, mots clés de la forme « X'S R » / « R OF X » / « R DE X »,
-    alternant anglais), que le lecteur joint aussi par le génitif et sous une tête nom commun, en gardant le possesseur
-    comme référent (interpretation.pl). Elles sont écrites comme nom_relationnel(Cle), et n'entrent pas dans nom_joint/1 :
+    relationnel (noms_relationnels:formes_du_nom/4 : Kn, mots clés de la forme « X'S R » / « R OF X » / « R DE X »,
+    alternant anglais, partagés par les notations de même nom), que le lecteur joint aussi par le génitif et sous une tête
+    nom commun, en gardant le possesseur comme référent (interpretation.pl). Elles sont écrites comme nom_relationnel(Cle), et n'entrent pas dans nom_joint/1 :
     la règle R-J et les libellés sont lus comme avant. Sans les libellés analysés (que le lexique précède), le type d'une
     notation est celui que donnent son code, son gabarit et la marque de récit de son libellé ; le test rp_base de
     tests/plunit/test_rp_impl.pl contrôle que ces formes sont celles que les définitions mettent dans les listes.
@@ -41,7 +41,7 @@
 :- use_module(noms_propres, [normaliser_nom/2, tete_mot_cle/2, particule_de_nom_joint/1, role_titre_de_saint/1]).
 :- use_module(notation).
 :- use_module(libelles_iconclass, []).
-:- use_module(noms_relationnels, [nom_de_la_notation/2, formes_propres/5]).
+:- use_module(noms_relationnels, [nom_de_la_notation/2, formes_du_nom/4]).
 
 cles_des_noms_joints(Cles) :-
     findall(N, notation_d_individu(N), Ns),
@@ -72,10 +72,12 @@ cle_de_mot_cle(N, K) :-
 
 % --- R-P3 : les formes relationnelles des individus à nom relationnel -----------------------------------------------
 
+% Un nom est retenu dès qu'un individu ou un récit le porte ; ses formes viennent de toutes les notations qui le portent
+% (formes partagées, § 7.1), comme dans les listes (definitions.pl).
 cles_des_noms_relationnels(Cles) :-
-    findall(Kn-N, ( iconclass:n(N), nom_de_la_notation(N, [Kn]) ), Ps),
-    findall(K, ( member(Kn-N, Ps), notation_relationnelle(N, Kn),
-                 formes_propres(N, [Kn], cle_d_individu_du_code, En, Fr), ( member(K, En) ; member(K, Fr) ) ),
+    findall(Kn, ( iconclass:n(N), nom_de_la_notation(N, [Kn]), notation_relationnelle(N, Kn) ), Kns0),
+    sort(Kns0, Kns),
+    findall(K, ( member(Kn, Kns), formes_du_nom(Kn, cle_d_individu_du_code, En, Fr), ( member(K, En) ; member(K, Fr) ) ),
             Ks),
     sort(Ks, Cles).
 

@@ -59,10 +59,12 @@ phrase_de(Texte, [phrase(Ms)]) :-
 etat(N, Labs, Kws) :-
     installer_lexique, abolish_all_tables,
     retractall(libelles_lus:partie(_, _, _, _, _, _, _)), retractall(iconclass:mot_cle(_, _, _)),
-    retractall(iconclass:libelle(_, _, _)),
+    retractall(iconclass:libelle(_, _, _)), retractall(iconclass:n(_)),
+    declarer(N),                                   % toute notation d'Iconclass a son fait n/1 (formes partagées, § 7.1)
     forall(member(lab(L, T, Ms, Brut), Labs),
            ( phrase_de(T, Ph), assertz(libelles_lus:partie(N, L, 1, propre, T, Ms, Ph)), assertz(iconclass:libelle(N, L, Brut)) )),
     forall(member(kw(L, K), Kws), assertz(iconclass:mot_cle(N, L, K))).
+declarer(N) :- ( iconclass:n(N) -> true ; assertz(iconclass:n(N)) ).
 
 % la liste de noms de (N, L) ; une seule solution attendue (déterminisme contrôlé par findall)
 liste(N, L, Ks) :-
@@ -283,10 +285,42 @@ test(descendantes,[true(En-Fr == ['DION\'S WIFE', 'WIFE OF DION']-['DION\'S WIFE
                  [ lab(en, 'the wife of Dion', [recit], '(story of) the wife of Dion'), lab(fr, 'la femme de Dion', [recit], '(histoire de) la femme de Dion') ],
                  [ kw(en, 'Dion\'s wife'), kw(fr, 'femme de Dion') ]),
     F = '98C(DION\'S WIFE)1',
+    declarer(F),
     phrase_de('birth of the wife of Dion', Ph),
     assertz(libelles_lus:partie(F, en, 1, propre, 'birth', [recit], Ph)),
     assertz(libelles_lus:partie(F, fr, 1, propre, 'naissance', [recit], Ph)),
     formes(F, En, Fr).
+% § 7.1 : la racine reçoit la forme qu'atteste un mot clé d'une descendante, comme les autres descendantes ; une notation d'un
+% autre nom ne donne rien
+descendante(N, L, Kw) :- declarer(N), forall(member(K, Kw), assertz(iconclass:mot_cle(N, L, K))).
+filles_d_orion :-
+    installer_v3('95B(ORION\'S DAUGHTERS)',
+                 [ lab(en, 'the daughters of Orion', [recit], '(story of) the daughters of Orion'),
+                   lab(fr, 'les filles d\' Orion', [recit], '(histoire de) les filles d\'Orion') ], []),
+    descendante('95B(ORION\'S DAUGHTERS)7', fr, []),
+    descendante('95B(ORION\'S DAUGHTERS)78', fr, ['filles d\'Orion']),
+    descendante('95B(CECROPS\' DAUGHTERS)78', fr, ['filles de Cécrops']),
+    abolish_all_tables.
+test(partage_de_la_descendante_a_la_racine,
+     [forall(member(N, ['95B(ORION\'S DAUGHTERS)', '95B(ORION\'S DAUGHTERS)7', '95B(ORION\'S DAUGHTERS)78'])),
+      true(En-Fr == ['DAUGHTERS OF ORION', 'ORION\'S DAUGHTERS']-['FILLES D\'ORION', 'ORION\'S DAUGHTERS'])]) :-
+    filles_d_orion, formes(N, En, Fr).
+% le possesseur d'un mot clé est jugé avec les libellés de la notation qui le porte : sans appui là, la forme n'est pas
+% attestée, même si une autre notation du nom traduit X
+test(possesseur_juge_sur_la_notation_porteuse, [true(Fr == ['PROETUS\' DAUGHTERS'])]) :-
+    installer_v3('95B(PROETUS\' DAUGHTERS)',
+                 [ lab(en, 'the daughters of Proetus', [], '(story of) the daughters of Proetus'),
+                   lab(fr, 'les filles de Protée', [], '(histoire de) les filles de Protée') ], []),
+    descendante('95B(PROETUS\' DAUGHTERS)7', fr, ['filles de Protée']),
+    abolish_all_tables,
+    formes('95B(PROETUS\' DAUGHTERS)', _, Fr).
+% un nom qu'aucune notation n'a : erreur, pas une liste vide
+test(nom_sans_notation, [error(existence_error(notations_du_nom, 'NOBODY\'S SON'))]) :-
+    etat(x, [], []), noms_relationnels:formes_du_nom('NOBODY\'S SON', definitions:cle_d_individu, _, _).
+% le lexique prend les mots clés de toutes les notations du nom, dès qu'une d'elles est un individu ou un récit
+test(lexique_partage, [true(Ks == ['DAUGHTERS OF ORION', 'FILLES D\'ORION', 'ORION\'S DAUGHTERS'])]) :-
+    filles_d_orion,
+    noms_joints:cles_des_noms_relationnels(Ks).
 % un nom non relationnel n'a pas de forme
 test(non_relationnel, [true(En-Fr == []-[])]) :-
     installer_v3('11H(JOHN OF GOD)', [ lab(en, 'John of God', [], 'John of God') ], [ kw(en, 'John of God') ]),
@@ -429,8 +463,10 @@ attendu('82A(FILIPPO\'S SON)', ['FILIPPO\'S SON', 'SON OF FILIPPO'], ['FILIPPO\'
 attendu('98C(DION\'S WIFE)', ['DION\'S WIFE', 'WIFE OF DION'], ['DION\'S WIFE', 'FEMME DE DION']).
 attendu('98C(HASDRUBAL\'S WIFE)', ['HASDRUBAL\'S WIFE', 'WIFE OF HASDRUBAL'], ['FEMME D\'HASDRUBAL', 'HASDRUBAL\'S WIFE']).
 attendu('11I62(NOAH\'S SONS)', ['NOAH\'S SONS', 'SONS OF NOAH'], ['FILS DE NOE', 'NOAH\'S SONS']).
-% la racine d'Orion n'a pas de mot clé français de forme relationnelle (« Pasiphaé ») : « filles d'Orion » est aux descendantes
-attendu('95B(ORION\'S DAUGHTERS)', ['DAUGHTERS OF ORION', 'ORION\'S DAUGHTERS', 'PASIPHAE'], ['ORION\'S DAUGHTERS', 'PASIPHAE']).
+% § 7.1 : la racine d'Orion n'a pas de mot clé français de forme relationnelle (« Pasiphaé ») ; elle reçoit « filles d'Orion »
+% de ses descendantes (v3 : fr ['ORION\'S DAUGHTERS', 'PASIPHAE']). De même Cécrops et Pandaréus
+attendu('95B(ORION\'S DAUGHTERS)', ['DAUGHTERS OF ORION', 'ORION\'S DAUGHTERS', 'PASIPHAE'],
+        ['FILLES D\'ORION', 'ORION\'S DAUGHTERS', 'PASIPHAE']).
 attendu('11H(MARTYRS OF MAROC)', ['MAROC\'S MARTYRS', 'MARTYRS', 'MARTYRS OF MAROC'],
         ['MARTYRS', 'MARTYRS DU MAROC', 'MARTYRS OF MAROC']).
 attendu('11H(PETER OF ALCANTARA)', K, K) :- K = ['PETER OF ALCANTARA', 'PIERRE D\'ALCANTARA'].
@@ -442,10 +478,17 @@ notation_a_formes(N, Kn) :-
     definitions:nom_de_la_notation(N, [Kn]), definitions:relationnel(Kn, _, _),
     definitions:type_libelle(N, T), memberchk(T, [individu, recit]).
 formes_des_definitions(Ks) :-
-    findall(K, ( notation_a_formes(N, Kn),
-                 noms_relationnels:formes_propres(N, [Kn], definitions:cle_d_individu, En, Fr), ( member(K, En) ; member(K, Fr) ) ),
+    findall(K, ( notation_a_formes(N, Kn), member(L, [en, fr]),
+                 definitions:formes_de_la_personne(N, L, [Kn], Fs), member(K, Fs) ),
             Ks0),
     sort(Ks0, Ks).
+% § 7.1 : les notations du même nom (individus et récits) ont les mêmes formes dans leurs listes ; Ecarts : les noms pour
+% lesquels une liste d'une notation manque d'une forme partagée
+formes_absentes_d_une_liste(Ecarts) :-
+    findall(Kn-N-L-K, ( notation_a_formes(N, Kn), member(L, [en, fr]), libelles_lus:partie(N, L, 1, _, _, _, _),
+                        definitions:definition(N, L, def(_, Ex, _, _, _)), once(member(un_de([[nom(Ks)]]), Ex)),
+                        definitions:formes_de_la_personne(N, L, [Kn], Fs), member(K, Fs), \+ memberchk(K, Ks) ),
+            Ecarts).
 lexique_de_la_base(Js, Rs) :-
     base(B), directory_file_path(B, 'noms_joints_index.pl', F), sans_lexique, load_files(F, [redefine_module(true)]),
     findall(J, noms_joints_index:nom_joint(J), Js), findall(R, noms_joints_index:nom_relationnel(R), Rs).
@@ -493,5 +536,11 @@ test(lexique_egal_aux_definitions, [true(Rs == Ks)]) :-
     lexique_de_la_base(_, Rs), formes_des_definitions(Ks), assertion(Ks \== []).
 test(comptes_du_lexique, [true(NJ-NR == 108-60)]) :-
     lexique_de_la_base(Js, Rs), length(Js, NJ), length(Rs, NR).
+test(formes_partagees_dans_chaque_liste, [true(Ecarts == [])]) :- formes_absentes_d_une_liste(Ecarts).
+test(racine_recoit_des_descendantes, [forall(member(N-K, ['95B(ORION\'S DAUGHTERS)'-'FILLES D\'ORION',
+                                                          '95B(CECROPS\' DAUGHTERS)'-'FILLES DE CECROPS',
+                                                          '95B(PANDAREUS\' DAUGHTERS)'-'FILLES DE PANDAREUS']))]) :-
+    once(( definitions:definition(N, fr, def(_, Ex, _, _, _)), member(un_de([[nom(Ks)]]), Ex) )),
+    assertion(memberchk(K, Ks)).
 test(i_p5_listes, [true(Vides == [])]) :- lexique_de_la_base(Js, Rs), listes_sans_nom_lisible(Js, Rs, Vides).
 :- end_tests(rp_base).
