@@ -81,3 +81,45 @@ servi au diagnostic est faite par le fil du banc comparatif avant intégration.
   Dion » ne la désigne plus par « Dion ». La représentation fidèle est relationnelle (individu p tel que wife(p) et p
   relié à un individu nommé Dion) ; elle relève de la compilation des rôles et sera proposée au fil qui les attribue.
   R-P choisit la précision : un nom qui désigne le parent ne désigne pas l'enfant.
+
+## 7. Amendement v3 (orchestrateur, 25/12, après la revue indépendante de la PR 132)
+
+La revue a relevé deux défauts, que l'orchestrateur a reproduits de bout en bout avec les moteurs de main et de la PR :
+
+- B1 : la clé gardée « X'S R » n'est lisible par aucun texte, car le lecteur ne joint en un nom que les clés du lexique
+  des noms joints. « Noah's sons. » ne trouve plus 11I62(NOAH'S SONS) (76 notations).
+- B2 : « Les martyrs du Maroc. » ne trouve plus 11H(MARTYRS OF MAROC), faute de clé française.
+
+L'hypothèse du § 1, « la liste garde une clé qui contient R », supposait cette clé lisible. Elle ne l'était pas. La v3
+la rend lisible, sans liste écrite à la main et sans traduction ajoutée.
+
+- **R-P3, formes relationnelles tirées d'Iconclass.** Pour toute notation où R-P s'applique, on prend comme formes
+  relationnelles de l'individu le nom entre parenthèses (Kn) et les **mots clés en et fr de la notation** qui ont la forme
+  « X'S R », « R OF X », « R DE X » ou « R D'X », ou la contraction « R DU X » / « R DES X ». Ces mots clés doivent porter
+  la même relation (tête R, ou sa traduction au sens du § 6) et le même possesseur (X, une forme de X au sens de D-a, ou
+  sa variante entre parenthèses au sens du § 6). On applique la convention d'inversion d'Iconclass : un article final
+  entre parenthèses, comme « fils de Noé (les) », est l'article initial « les fils de Noé ». L'article ne fait pas partie
+  de la clé. Les notations descendantes reçoivent ces formes comme elles reçoivent Kn aujourd'hui.
+- **Alternance du génitif anglais.** « X'S R » et « R OF X » sont la même construction de l'anglais. L'une des deux étant
+  attestée en anglais, l'autre est ajoutée à la liste anglaise. Ce n'est pas une traduction mais une équivalence de la
+  grammaire anglaise. Aucune alternance n'est ajoutée en français, où seule la forme « R de X » existe. Aucune forme d'une
+  langue n'est ajoutée à l'autre.
+- **Listes.** Chaque forme entre dans la liste de sa langue. Kn reste dans les deux. On n'ajoute jamais une clé faite
+  de X seul.
+- **Lexique des noms joints.** Ces formes entrent dans `noms_joints_index` comme une source de plus, construite depuis
+  Iconclass seul (même empreinte de base). Le lecteur joint une suite de mots du texte qui forme une clé du lexique, y
+  compris par le génitif « 's » ou « ' » et quand la tête est un nom commun. La désignation obtenue reste l'hypothèse
+  `designation_supposee`, et le code reste `conditionnel`, jamais certifié (D1c § 10).
+- **Invariants modifiés.**
+  - I-P1' : aucune clé n'est ajoutée sauf les formes de R-P3 ; aucune liste n'est vidée ; Kn est gardé.
+  - I-P4' : le noyau n'est pas touché. La lecture ne change que par le lexique et par le génitif comme jonction de
+    clés du lexique.
+  - I-P5 (nouveau) : toute liste changée par R-P contient au moins une clé que le lecteur peut produire depuis un texte
+    qui la cite. Cela se vérifie de bout en bout, en passant par le texte et pas seulement par les listes.
+- **Compte demandé avant l'intégration.** Pour chacune des notations changées par R-P, on mesure sur main et sur la tête
+  si la notation est trouvée par des sondes produites par une règle, et non écrites à la main : le mot clé en, le mot clé
+  fr, l'alternant anglais avec article (« the sons of Noah »), et le mot clé fr avec son article (« la femme de Dion »).
+  Ce qui reste perdu est listé, et devient la limite déclarée de la v3.
+- **Hors de la v3.** Une désignation relationnelle générale (une entité de tête R, reliée à X par un génitif ou un
+  complément, désigne R-de-X même sans forme dans Iconclass) fait l'objet d'une courte spécification séparée
+  (`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`), sans implémentation.
