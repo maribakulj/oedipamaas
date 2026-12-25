@@ -38,7 +38,8 @@ sens attaché ne donnent jamais de rang 1.
 ## 3. Qualifier sans retirer
 
 - **Rang 1.** L'alignement porte `alignement_automatique(pivot_sens_a_sens_0_2)`, le statut `proposee`, et dans sa
-  liste `Via` les traductions et le terme `determination(S, J)` de chaque sens qui le détermine. Il donne une relation de
+  liste `Via` les seules traductions attachées à un sens qui le détermine, suivies du terme `determination(S, J)` de
+  chacun de ces sens (précision 0.2.1, ci-dessous). Il donne une relation de
   lexicalisation et entre dans les votes, comme un alignement de la règle 0.1 aujourd'hui.
 - **Rang 2.** L'alignement est **gardé dans K** comme fait `alignement/10`, avec la méthode
   `alignement_automatique(pivot_forme_seule_0_2)`, le statut `rang_inferieur`, et dans `Via` ses traductions. Il ne donne
@@ -49,6 +50,23 @@ sens attaché ne donnent jamais de rang 1.
 - **Rien n'est certifié par cette règle.** Un sens de rang 1 reste une relation `proposee`, qui ne fonde qu'une
   hypothèse `connaissance_non_attestee`. La mesure du 25/12 (`docs/mesures/MESURE_ACCORD_2512.md`) montre que
   `mono(W)` donne encore 7,5 à 12,5 % d'inclusions au lieu d'équivalences, puisque WordNet n'est pas clos.
+
+**Précisions 0.2.1 (25/12, avant toute mesure de codes, sur les questions de l'implémentation).**
+- `Via` au rang 1 ne cite pas les traductions d'un sens qui ne détermine pas le synset. Le compilateur tient pour couverts
+  les sens des traductions citées : citer toutes les traductions du couple ferait passer pour couvert par ce synset un
+  sens qui ne le désigne pas (593 sens sur le K du 19/12). Ces sens restent ouverts (`ouvert(ws)`), ce qui ne clôt rien.
+  Limite déclarée : une traduction attachée à la fois à un sens qui détermine le synset et à un sens qui ne le détermine
+  pas reste citée, sinon la justification du premier ne se retrouverait plus (I3). Sur le K du 19/12, 529 des 593 sens
+  redeviennent ouverts, et 64 restent comptés comme couverts sans déterminer le synset (39 traductions, 29 couples). Ne
+  les rouvrir demanderait que le compilateur ne couvre que les sens nommés par `determination/2`, ce qui n'est pas fait.
+- Un jugement qui désigne une lexicalisation DBnary de rang 2 ne trouve pas de relation : la violation `INV-J1`
+  existante est gardée, sans repli. Les configurations Iconclass n'ont aucun jugement. Rétablir une relation par un
+  jugement serait une décision distincte, non prise ici.
+- Les outils qui lisent `alignement/10` pour d'autres fins ignorent le statut `rang_inferieur` et ne prennent dans `Via`
+  que des traductions.
+- Une traduction monosémique d'un sens détermine son synset même si une autre traduction du même sens, polysémique, n'a
+  pas ce synset : c'est la lecture de `accord:determination/3`. Deux déterminations différentes pour un même sens donnent
+  une divergence, et aucun rang 1.
 
 ## 4. Choix de la règle
 
