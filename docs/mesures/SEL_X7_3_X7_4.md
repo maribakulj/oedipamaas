@@ -219,3 +219,22 @@ python3 outils/sel/evaluer_x7_34.py mesurer --annotations JEU/annotations --arbi
 
 K utilisé : E11 de développement (le même que les candidats du jeu). WordNet 3.0, WOLF (OMW 1.4), DBnary
 `fr_dbnary_ontolex` et `_enhancement`, UDPipe et ses deux modèles : sommes dans `x7_3_4/SHA256_ENTREES`.
+
+## Revue indépendante et réserves (25/12)
+
+Une revue de code ne trouve aucun point bloquant (rapport archivé dans `revues_2412/sel_x7_34/`). Les classements et
+les résultats ont été rejoués et sont identiques à l'octet. Deux points majeurs ressortent.
+
+- **Tests.** Huit règles de la spécification n'étaient gardées par aucun test. Elles le sont depuis le commit
+  09c7ec7b : chaque mutation est tuée. Les tests ont été écrits par un autre agent que l'implémenteur.
+- **Ordre de composition.** Le verdict « X7.4 : arrêt » porte sur la composition préinscrite (Lesk, B2), pas sur Lesk
+  comme signal. Avec la composition (B2, Lesk), où Lesk ne départage que les ex æquo du rang de traduction, le
+  français gagne +4,1 points (IC [+1,7 ; +6,4]) en lecture stricte. Cette observation a été faite **après** la
+  mesure, sur ces mêmes données : le verdict préinscrit reste valable, et la composition (B2, Lesk) n'est qu'une
+  **hypothèse**. Elle est préinscrite pour être éprouvée sur des occurrences neuves du jeu de développement, tirées dans
+  des textes SEL non encore employés, avant tout usage (X7.9).
+
+D'autres mesures étaient préinscrites ou annoncées et n'ont pas été produites : l'ablation sur le sous-échantillon
+R-gloses (feuilles masquées prêtes, annotation à faire), A@1 sur toutes les occurrences, les strates de genre et de
+source. Aucune ne change un verdict. La suite complète donne 42 échecs, et non 31 : ce sont les mêmes sur `main`, faute
+de données dans le conteneur.

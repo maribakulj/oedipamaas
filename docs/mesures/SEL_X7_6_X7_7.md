@@ -280,3 +280,28 @@ python3 outils/sel/evaluer_x7_67.py mesurer --annotations JEU/annotations --arbi
 
 Personnifications : `preparer_nr.pl analyser`, `outils/sel/candidats_k.pl`, `preparer_nr.pl assembler`, clé B2 par
 l'outil `classer_pilote.pl` du jeu, `classer.sh DEPOT x7_6_7/nr/jeu aucune SORTIE`, puis `evaluer_x7_67.py nr`.
+
+## Revue indépendante et réserves (25/12)
+
+Une revue de code ne trouve aucun point bloquant (rapport archivé dans `revues_2412/sel_x7_67/`). Elle relève trois
+défauts majeurs dans la **réalisation** de X7.7. Le verdict « arrêt » juge donc cette réalisation, et non la méthode
+des préférences de sélection.
+
+1. L'union des classes ignore les classes qui n'attendent rien. Une classe au moins laisse la position libre dans 81
+   des 123 occurrences concernées, et la limite « restrictions larges » dit l'inverse de l'effet.
+2. La table des types : `+location & -region` est presque impossible à satisfaire avec ces synsets.
+3. La diathèse a trois défauts :
+   - le participe anglais en -ing, étiqueté `VerbForm=Ger` par UDPipe, n'est jamais reconnu ;
+   - le passif réduit, les participes `amod` et le sujet partagé par des verbes coordonnés ne sont pas traités ;
+   - deux tests masquaient ces défauts avec des jetons que l'analyseur ne produit pas.
+
+Le test-engineer a relevé en plus que le lecteur du moteur ne donne aucun rôle à un sujet pronom. La règle préinscrite
+« he/she : somebody ; it : something » ne s'applique donc jamais, et la mesure « rôles » ne contraint pas ces sujets.
+
+Il a aussi relevé deux points mineurs :
+- l'évaluateur refuse un X décidé à l'arbitrage, alors que la préinscription le prévoit ;
+- `evaluer_x7_34.py` lève une erreur si une langue n'a aucune occurrence à domaines différents.
+
+**Suite.** Ces défauts seront corrigés par un amendement daté de la préinscription. X7.7 corrigé sera remesuré sur des
+**occurrences neuves**, tirées dans des textes SEL non encore employés, et non sur ces données, déjà consultées. X7.6 et
+les rôles gardent leur verdict d'abandon. Tous les jugements sont des jugements de modèle.
