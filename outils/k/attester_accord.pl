@@ -134,7 +134,8 @@ noter(entree(aat, _, _, F, _, A)) :- !,
     ->  cle_recherche(F, K), forall(member(C, Cs), assertz(aat_(C, L, K)))
     ;   true
     ).
-noter(alignement(_, dbnary_fr, _, E, _, _, C, _, _, _)) :- !, assertz(dba_(E, C)).
+% un alignement de rang 2 (`rang_inferieur`, docs/PIVOT_SENS_A_SENS.md, § 3) ne porte aucune relation de K : il est ignoré
+noter(alignement(_, dbnary_fr, _, E, _, _, C, _, St, _)) :- !, ( St == rang_inferieur -> true ; assertz(dba_(E, C)) ).
 noter(_).
 
 % --- les témoins ---------------------------------------------------------------------------------------------------------------------

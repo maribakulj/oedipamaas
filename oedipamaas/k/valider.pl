@@ -264,10 +264,11 @@ a2(V) :-
     v('INV-A2', Nature, alignement(Id), Det, V).
 
 % --- INV-V1 / V2 -------------------------------------------------------------------------------------------------------
-% le vote attendu est recalculé à partir des entrées (clés) et des alignements, indépendamment de la transformation
+% le vote attendu est recalculé à partir des entrées (clés) et des alignements, indépendamment de la transformation ; un alignement de
+% rang 2 (`rang_inferieur`, docs/PIVOT_SENS_A_SENS.md, § 3) n'en donne aucun
 votes_attendus(Attendus) :-
     findall((K-C)-e(R, Ve, I),
-            ( t(alignement(_, R, Ve, I, _, _, C, _, _, _)), t(cle(R, Ve, I, _, K)) ), Ps0),
+            ( t(alignement(_, R, Ve, I, _, _, C, _, S, _)), S \== rang_inferieur, t(cle(R, Ve, I, _, K)) ), Ps0),
     keysort(Ps0, Ps), group_pairs_by_key(Ps, Gs),
     findall(att(K, C, Es, Fs),
             ( member((K-C)-Es0, Gs), sort(Es0, Es),
