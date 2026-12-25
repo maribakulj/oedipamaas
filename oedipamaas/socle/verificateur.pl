@@ -147,6 +147,7 @@ atome(nom(v(X), Ks)) :- atom(X), is_list(Ks), Ks \== [], maplist(atom, Ks).
 atome(propriete(v(X), P)) :- atom(X), type_valide(P).
 atome(evenement(v(X), P)) :- atom(X), type_valide(P).
 atome(role(v(X), R, v(Y))) :- atom(X), atom(R), atom(Y).
+atome(complement(v(X), L, v(Y))) :- atom(X), atom(L), L \== '', atom(Y).
 atome(relation(v(X), R, v(Y))) :- atom(X), type_valide(R), atom(Y).
 atome(genre(T)) :- type_valide(T).
 contrainte(meme(v(X), v(Y))) :- atom(X), atom(Y).
@@ -403,6 +404,7 @@ lien_cite_valide(C, S, A, Ap) :-
     (   mot_cite(C, S, A, Ap, Cat, W, T, _, Lien) -> lien_lexical_valide(C, Cat, W, T, Lien)
     ;   A = nom(_, Ks), Ap = appui(Ass, _, _, Lien) -> lien_de_nom(C, Ass, Ks, Lien)
     ;   A = role(_, _, _) -> Ap = appui(_, _, _, egal)
+    ;   A = complement(_, _, _) -> Ap = appui(_, _, _, egal)
     ).
 % un lien lexical : une couverture si chaque sens du mot atteint le type (recalculé), un chemin sinon
 lien_lexical_valide(C, Cat, W, T, Lien) :-
@@ -487,6 +489,7 @@ premisse_(c(_, G, _, _, _), _, propriete(X, _), appui(A, E, _, _), propriete(X, 
 premisse_(c(_, G, _, _, _), _, evenement(X, _), appui(V, V, _, _), evenement(X, W), [], []) :-
     memberchk(evenement(V, W, _), G).
 premisse_(_, _, role(X, Ro, Y), appui(role(V, Ro, E), _, _, _), role(X, Ro, Y), [E], [V]).
+premisse_(_, _, complement(X, L, Y), appui(complement(V, L, E), _, _, _), complement(X, L, Y), [E], [V]).
 premisse_(c(_, G, _, _, _), _, relation(X, _, Y), appui(A, _, _, _), relation(X, W, Y), [E1, E2], []) :-
     memberchk(relation(A, E1, W, E2, _), G).
 premisse_(c(_, G, _, _, _), _, genre(_), appui(E, E, _, _), genre(W), [], []) :- memberchk(entite(E, W, _), G).
@@ -512,7 +515,9 @@ cible(c(_, G, _, _, _), propriete(R, P), a, P, A, W2) :-
     member(propriete(A, E, W2, _), G), meme_classe(G, E, R), qualifie(G, A, neg, represente, _), present(G, E).
 cible(c(_, G, _, _, _), evenement(V, P), v, P, N, W2) :-
     qualifie(G, V, pos, represente, _), member(evenement(N, W2, _), G), N \== V, qualifie(G, N, neg, represente, _),
-    forall(member(role(N, Ro, E), G), ( present(G, E), member(role(V, Ro, E2), G), meme_classe(G, E2, E) )).
+    forall(member(role(N, Ro, E), G), ( present(G, E), member(role(V, Ro, E2), G), meme_classe(G, E2, E) )),
+    % la description niée comprend les compléments (§ 1.1) : la même préposition, vers un membre de la même classe
+    forall(member(complement(N, Lp, E), G), ( present(G, E), member(complement(V, Lp, E2), G), meme_classe(G, E2, E) )).
 cible(c(_, G, _, _, _), relation(R1, Re, R2), r, Re, A, W2) :-
     member(relation(A, E1, W2, E2, _), G), meme_classe(G, E1, R1), meme_classe(G, E2, R2),
     qualifie(G, A, neg, represente, _), present(G, E1), present(G, E2).
@@ -714,7 +719,8 @@ vars(v(N), [v(N)]) :- !.
 vars(T, Vs) :- compound(T), !, T =.. [_|As], foldl([A, V0, V]>>( vars(A, Va), append(V0, Va, V) ), As, [], Vs).
 vars(_, []).
 
-evenementielle(F, V) :- sous_formule(F, A), ( A = evenement(V0, _) ; A = role(V0, _, _) ), V0 == V, !.
+evenementielle(F, V) :-
+    sous_formule(F, A), ( A = evenement(V0, _) ; A = role(V0, _, _) ; A = complement(V0, _, _) ), V0 == V, !.
 bonne_sorte(G, F, V, X) :-
     (   evenementielle(F, V) -> memberchk(evenement(X, _, _), G)
     ;   memberchk(entite(X, _, _), G), representant(G, X)
@@ -738,7 +744,7 @@ present(G, E) :- qualifie(G, E, pos, represente, _).
 porteur_admis(G, E) :- qualifie(G, E, pos, represente, auteur).      % un porteur que l'auteur dit présent (§ 1)
 sans_autre_dit(G, E) :-
     \+ member(nom(_, E, _, _), G), \+ member(propriete(_, E, _, _), G), \+ member(relation(_, E, _, _, _), G),
-    \+ member(relation(_, _, _, E, _), G), \+ member(role(_, _, E), G), \+ member(nombre(E, _), G),
+    \+ member(relation(_, _, _, E, _), G), \+ member(role(_, _, E), G), \+ member(complement(_, _, E), G), \+ member(nombre(E, _), G),
     \+ member(distinct(E, _), G), \+ member(distinct(_, E), G).
 
 % un appui positif cité : il existe, de l'auteur, admissible, conforme à σ (le lien est contrôlé à part)
@@ -755,6 +761,12 @@ appui_cite(c(_, G, _, _, _), S, evenement(X, _), appui(V, V, P, _)) :-
     val(S, X, V), member(evenement(V, _, P), G), qualifie(G, V, pos, represente, auteur).
 appui_cite(c(_, G, _, _, _), S, role(X, Ro, Y), appui(role(V, Ro, E), E, P, _)) :-
     val(S, X, V), val(S, Y, R), member(role(V, Ro, E), G), memberchk(evenement(V, _, P), G), meme_classe(G, E, R),
+    qualifie(G, V, pos, represente, auteur), porteur_admis(G, E).
+% un complément cité : il existe avec la même préposition, dans la langue du texte (LT = LQ), son événement est positif et
+% de l'auteur, son participant est de la classe et présent selon l'auteur ; le passage est celui de l'événement
+appui_cite(c(_, G, LT, LQ, _), S, complement(X, Prep, Y), appui(complement(V, Prep, E), E, P, _)) :-
+    LT == LQ,
+    val(S, X, V), val(S, Y, R), member(complement(V, Prep, E), G), memberchk(evenement(V, _, P), G), meme_classe(G, E, R),
     qualifie(G, V, pos, represente, auteur), porteur_admis(G, E).
 appui_cite(c(_, G, _, _, _), S, relation(X, _, Y), appui(A, E1, P, _)) :-
     member(relation(A, E1, _, E2, P), G), val(S, X, R1), val(S, Y, R2), meme_classe(G, E1, R1), meme_classe(G, E2, R2),

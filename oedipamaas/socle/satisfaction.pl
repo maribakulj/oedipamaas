@@ -190,7 +190,7 @@ empreinte(G, H) :- msort(G, Gs), variant_sha1(Gs, H).
 
 % --- Le graphe -------------------------------------------------------------------------------------------------------
 
-predicats([entite/3, nom/4, propriete/4, evenement/3, role/3, relation/5, coref/2, distinct/2, nombre/2, polarite/2,
+predicats([entite/3, nom/4, propriete/4, evenement/3, role/3, complement/3, relation/5, coref/2, distinct/2, nombre/2, polarite/2,
            modalite/2, portee/2, enonciateur/2, alternative/2, passage/3, doc/2, classe/2, empreinte/1, cert/1, compteur/1,
            limite/1, echeance/1, langues/2, memo_trie/1, preference/1]).
 
@@ -232,12 +232,12 @@ effectif(M, Q0, Es, Q) :-
     (   Q0 == auteur, member(E, Es), \+ present_auteur(M, E) -> once(qualifie(M, E, pos, represente, Q1)), Q = Q1
     ;   Q = Q0
     ).
-% une entité niée nue : rien d'autre n'en est dit (ni nom, propriété, relation, rôle, nombre, distinction) ; niée, elle
+% une entité niée nue : rien d'autre n'en est dit (ni nom, propriété, relation, rôle, complément, nombre, distinction) ; niée, elle
 % nie le type seul (« pas de lion ») ; restreinte (« pas de lion mort »), elle nie une description, qui ne se répartit
 % pas sur ses atomes (§ 1, D23)
 nue(M, E) :-
     \+ M:nom(_, E, _, _), \+ M:propriete(_, E, _, _), \+ M:relation(_, E, _, _, _), \+ M:relation(_, _, _, E, _),
-    \+ M:role(_, _, E), \+ M:nombre(E, _), \+ M:distinct(E, _), \+ M:distinct(_, E).
+    \+ M:role(_, _, E), \+ M:complement(_, _, E), \+ M:nombre(E, _), \+ M:distinct(E, _), \+ M:distinct(_, E).
 % la classe a un membre présent : la négation y est prédicative (« ce personnage n'est pas un saint »)
 predicative(M, R) :- M:classe(E, R), present(M, E), !.
 
@@ -851,14 +851,22 @@ appui_core(K, M, P0, L, propriete(R, Pr), neg, Q, appui(A, E, P, Lien)) :-
     lien_neg(K, M, P0, L, a, Pr, W, Lien).
 appui_core(K, M, _, L, evenement(V, Pr), pos, Q, appui(V, V, P, Lien)) :-
     M:evenement(V, W, P), qualifie(M, V, pos, represente, Q), lien_pos(K, M, L, v, W, Pr, Lien).
-% un événement nié nie une description (son prédicat et ses rôles) : il nie le prédicat d'un événement présent qui a
-% les mêmes rôles vers les mêmes référents, et rien d'autre ; ses rôles ne sont pas niés un à un (§ 1, D23)
+% un événement nié nie une description (son prédicat, ses rôles et ses compléments) : il nie le prédicat d'un événement
+% présent qui a les mêmes rôles, et les mêmes compléments (même préposition), vers les mêmes référents, et rien d'autre ;
+% ses rôles et ses compléments ne sont pas niés un à un (§ 1, D23)
 appui_core(K, M, P0, L, evenement(V, Pr), neg, Q, appui(N, N, P, Lien)) :-
     M:evenement(N, W, P), qualifie(M, N, neg, represente, Q), lien_neg(K, M, P0, L, v, Pr, W, Lien),
     M:evenement(V, _, _), V \== N, qualifie(M, V, pos, represente, _),
-    forall(M:role(N, Ro, E), ( present(M, E), M:classe(E, C), M:role(V, Ro, E2), M:classe(E2, C) )).
+    forall(M:role(N, Ro, E), ( present(M, E), M:classe(E, C), M:role(V, Ro, E2), M:classe(E2, C) )),
+    forall(M:complement(N, Pn, E), ( present(M, E), M:classe(E, C), M:complement(V, Pn, E2), M:classe(E2, C) )).
 appui_core(_, M, _, _, role(V, Ro, R), pos, Q, appui(role(V, Ro, E), E, P, egal)) :-
     M:role(V, Ro, E), M:classe(E, R), M:evenement(V, _, P), qualifie(M, V, pos, represente, Q0), present(M, E),
+    effectif(M, Q0, [E], Q1), Q = Q1.
+% un complément (NOYAU, § 3) : l'état de son événement, sans qualificatif propre, la préposition comparée par égalité, dans
+% la seule langue du texte (aucune traversée des langues) ; aucun appui négatif (un complément n'est pas nié seul)
+appui_core(_, M, _, L, complement(V, Prep, R), pos, Q, appui(complement(V, Prep, E), E, P, egal)) :-
+    M:langues(LT, _), L == LT,
+    M:complement(V, Prep, E), M:classe(E, R), M:evenement(V, _, P), qualifie(M, V, pos, represente, Q0), present(M, E),
     effectif(M, Q0, [E], Q1), Q = Q1.
 appui_core(K, M, _, L, relation(R1, Re, R2), pos, Q, appui(A, E1, P, Lien)) :-
     M:relation(A, E1, W, E2, P), M:classe(E1, R1), M:classe(E2, R2), qualifie(M, A, pos, represente, Q0),
@@ -1356,7 +1364,7 @@ premisse_niee(K, M, P, Acc) :-
     (   L = LQ, At = Ai
     ;   base(M, Ai, Ap, At), L = LT
     ;   porteur(M, Ai, Ap, E), M:entite(E, W, _), W \== nom_propre, M:classe(E, R), L = LT, At = type(R, W)
-    ;   Ai = role(V, _, _), M:evenement(V, W, _), L = LT, At = evenement(V, W)
+    ;   ( Ai = role(V, _, _) ; Ai = complement(V, _, _) ), M:evenement(V, W, _), L = LT, At = evenement(V, W)
     ),
     appui_p(K, M, P, L, At, neg, _, _), !.
 % l'existence d'une entité citée par une contrainte : le type de son mot n'est pas nié de façon certaine sous P (correction 8)
@@ -1392,7 +1400,7 @@ lecture_possible(K, M, Ai, Ap) :-
 
 % les hypothèses d'un appui : celles de son lien (connaissance, sens supposé, inventaire non exhaustif) et les négations
 % seulement possibles (par lecture, par connaissance) de l'atome, de l'assertion citée avec son mot, de l'existence de son
-% porteur, de l'événement d'un rôle ; hyp(Nature, Contenu), triées
+% porteur, de l'événement d'un rôle ou d'un complément ; hyp(Nature, Contenu), triées
 hypotheses_d_appui(K, M, Ai, Ap, Hs) :-
     findall(H, hypothese_d_appui(K, M, Ai, Ap, H), Hs0), sort(Hs0, Hs).
 hypothese_d_appui(K, M, Ai, appui(O, _, _, Lien), H) :-
@@ -1415,7 +1423,8 @@ hypothese_d_appui(K, M, Ai, Ap, H) :- M:langues(LT, _), base(M, Ai, Ap, B), hyps
 hypothese_d_appui(K, M, Ai, Ap, H) :-
     M:langues(LT, _), porteur(M, Ai, Ap, E), M:entite(E, W, _), W \== nom_propre, M:classe(E, R),
     hyps_neg(K, M, LT, type(R, W), Hs), member(H, Hs).
-hypothese_d_appui(K, M, role(V, _, _), _, H) :-
+hypothese_d_appui(K, M, Ai, _, H) :-
+    ( Ai = role(V, _, _) ; Ai = complement(V, _, _) ),
     M:langues(LT, _), M:evenement(V, W, _), hyps_neg(K, M, LT, evenement(V, W), Hs), member(H, Hs).
 
 % les hypothèses des négations seulement possibles d'un atome (de langue L) : par lecture (negation_autre_sens) et par
@@ -1440,11 +1449,12 @@ au_sens(type(R, _), S, type(R, noeud(S))). au_sens(propriete(R, _), S, propriete
 au_sens(evenement(V, _), S, evenement(V, noeud(S))). au_sens(relation(R1, _, R2), S, relation(R1, noeud(S), R2)).
 au_sens(genre(_), S, genre(noeud(S))).
 % les prémisses d'un appui (cycle 7) : l'assertion avec son mot ; l'existence de chaque porteur (le type de son entité
-% n'est pas nié : « un homme nommé Pierre ; il n'y a pas d'homme ») ; pour un rôle, son événement (« la femme ne tient
-% pas l'enfant » contre le rôle de « la femme tient l'enfant »)
+% n'est pas nié : « un homme nommé Pierre ; il n'y a pas d'homme ») ; pour un rôle ou un complément, son événement (« la femme
+% ne tient pas l'enfant » contre le rôle de « la femme tient l'enfant »)
 conteste(K, M, Ai, Ap) :- M:langues(LT, _), base(M, Ai, Ap, B), once(appui_(K, M, LT, B, neg, _, _)), !.
 conteste(K, M, Ai, Ap) :- porteur(M, Ai, Ap, E), porteur_nie(K, M, E), !.
-conteste(K, M, role(V, _, _), _) :-
+conteste(K, M, Ai, _) :-
+    ( Ai = role(V, _, _) ; Ai = complement(V, _, _) ),
     M:langues(LT, _), M:evenement(V, W, _), once(appui_(K, M, LT, evenement(V, W), neg, _, _)), !.
 porteur(_, Ai, appui(_, E, _, _), E) :- Ai \= genre(_).     % le genre : sa prémisse est sa propre assertion
 porteur(M, relation(_, _, _), appui(A, _, _, _), E2) :- M:relation(A, _, _, E2, _).

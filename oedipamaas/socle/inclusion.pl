@@ -178,7 +178,7 @@ cas_liste([F|Fs], As) :- cas_de(F, A1), cas_liste(Fs, A2), append(A1, A2, As).
 % d'événement un événement porteur de prédicat neutre
 canonique(As, L, G) :-
     requetes:variables(As, Vs),
-    findall(V, ( member(A, As), ( A = evenement(V, _) ; A = role(V, _, _) ) ), Evs0), sort(Evs0, Evs),
+    findall(V, ( member(A, As), ( A = evenement(V, _) ; A = role(V, _, _) ; A = complement(V, _, _) ) ), Evs0), sort(Evs0, Evs),
     % un événement n'a qu'un prédicat : deux atomes evenement sur une même variable sortent du fragment
     (   member(evenement(V1, P1), As), member(evenement(V2, P2), As), V1 == V2, P1 \== P2
     ->  throw(fragment(deux_predicats_pour_un_evenement))
@@ -203,6 +203,8 @@ canon(Vs, nom(V, [K]), N-G, N1-[nom(A, I, M, '$p')|G]) :- id(Vs, V, I), num(n, N
 canon(Vs, propriete(V, P), N-G, N1-[propriete(A, I, M, '$p')|G]) :- id(Vs, V, I), num(q, N, A), mot(P, M), N1 is N + 1.
 canon(_, evenement(_, _), N-G, N1-G) :- N1 is N + 1.                 % porté par l'événement de la variable
 canon(Vs, role(V, R, X), N-G, N1-[role(I, R, J)|G]) :- id(Vs, V, I), id(Vs, X, J), N1 is N + 1.
+% la préposition telle quelle : son lien est l'égalité, pas un mot « $noeud:… » (§ 8)
+canon(Vs, complement(V, L, X), N-G, N1-[complement(I, L, J)|G]) :- id(Vs, V, I), id(Vs, X, J), N1 is N + 1.
 canon(Vs, relation(X, R, Y), N-G, N1-[relation(A, I, M, J, '$p')|G]) :-
     id(Vs, X, I), id(Vs, Y, J), num(r, N, A), mot(R, M), N1 is N + 1.
 canon(_, genre(T), N-G, N1-[entite(E, M, '$p')|G]) :- num(genre__, N, E), mot(T, M), N1 is N + 1.

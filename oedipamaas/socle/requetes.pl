@@ -5,6 +5,8 @@
     sous_formule(+Formule, +Chemin, -F) la sous-formule à cette position (indices à partir de 1)
     variables(+Terme, -Vs)              les variables v(_) d'un terme, sans doublon
     sorte(+Formule, +V, -Sorte)         referent | evenement
+    L'atome complement(E, L, X) (NOYAU, § 3) relie l'événement E à X par la préposition L : E est de sorte événement, X
+    de sorte référent, L un atome non vide comparé par égalité (ni hiérarchie, ni traversée des langues).
 */
 :- module(requetes, [ bien_formee/2, atomes/2, sous_formule/3, variables/2, sorte/3, atome/1, contrainte/1 ]).
 :- encoding(utf8).
@@ -17,6 +19,7 @@ atome(propriete(_, _)).
 atome(evenement(_, _)).
 atome(role(_, _, _)).
 atome(relation(_, _, _)).
+atome(complement(_, _, _)).
 atome(genre(_)).
 contrainte(meme(_, _)).
 contrainte(distincts(_, _)).
@@ -40,8 +43,15 @@ variables(T, Vs) :- findall(V, sous_terme_variable(T, V), Vs0), list_to_set(Vs0,
 sous_terme_variable(v(N), v(N)) :- !.
 sous_terme_variable(T, V) :- compound(T), T \= v(_), T =.. [_|As], member(A, As), sous_terme_variable(A, V).
 
-sorte(F, V, evenement) :- atomes(F, As), ( member(_-evenement(V, _), As) ; member(_-role(V, _, _), As) ), !.
+sorte(F, V, evenement) :- atomes(F, As), position_d_evenement(As, V), !.
 sorte(_, _, referent).
+% les positions de chaque sorte : un argument a une sorte fixe, sa bonne forme se vérifie atome par atome
+position_d_evenement(As, V) :-
+    ( member(_-evenement(V, _), As) ; member(_-role(V, _, _), As) ; member(_-complement(V, _, _), As) ).
+position_de_referent(As, V) :-
+    ( member(_-type(V, _), As) ; member(_-nom(V, _), As) ; member(_-propriete(V, _), As)
+    ; member(_-role(_, _, V), As) ; member(_-relation(V, _, _), As) ; member(_-relation(_, _, V), As)
+    ; member(_-complement(_, _, V), As) ).
 
 bien_formee(requete(_, F), Es) :- \+ acyclic_term(F), !, Es = [cyclique].
 bien_formee(requete(_, F), Es) :- \+ ground(F), !, Es = [non_close].       % une variable libre unifierait avec tout
@@ -58,9 +68,7 @@ erreur(F, variable_sans_atome(V)) :-
     \+ ( member(_-A, As), atome(A), variables(A, Va), memberchk(V, Va) ).
 erreur(F, deux_sortes(V)) :-
     atomes(F, As), variables(F, Vs), member(V, Vs),
-    ( member(_-evenement(V, _), As) ; member(_-role(V, _, _), As) ),
-    ( member(_-type(V, _), As) ; member(_-nom(V, _), As) ; member(_-propriete(V, _), As)
-    ; member(_-role(_, _, V), As) ; member(_-relation(V, _, _), As) ; member(_-relation(_, _, V), As) ).
+    position_d_evenement(As, V), position_de_referent(As, V).
 erreur(F, variable(V)) :- variables(F, Vs), member(V, Vs), V = v(N), \+ atom(N).
 % une contrainte ne lie aucune variable : dans chaque sélection qui la contient, ses variables sont celles d'atomes
 % de la même sélection (docs/NOYAU.md, § 3). Sans énumérer les sélections (leur nombre est exponentiel dans celui des
@@ -103,6 +111,7 @@ arguments_valides(propriete(v(_), P)) :- type_valide(P).
 arguments_valides(evenement(v(_), P)) :- type_valide(P).
 arguments_valides(role(v(_), R, v(_))) :- atom(R).
 arguments_valides(relation(v(_), R, v(_))) :- type_valide(R).
+arguments_valides(complement(v(_), L, v(_))) :- atom(L), L \== ''.
 arguments_valides(genre(T)) :- type_valide(T).
 arguments_valides(meme(v(_), v(_))).
 arguments_valides(distincts(v(_), v(_))).
