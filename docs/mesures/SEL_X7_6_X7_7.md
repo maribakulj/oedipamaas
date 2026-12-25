@@ -305,3 +305,34 @@ Il a aussi relevé deux points mineurs :
 **Suite.** Ces défauts seront corrigés par un amendement daté de la préinscription. X7.7 corrigé sera remesuré sur des
 **occurrences neuves**, tirées dans des textes SEL non encore employés, et non sur ces données, déjà consultées. X7.6 et
 les rôles gardent leur verdict d'abandon. Tous les jugements sont des jugements de modèle.
+
+## Corrections de la réalisation (25/12, amendement, non remesurées)
+
+Amendement daté, écrit avant le code : `PREINSCRIPTION_AMENDEMENT_2512.json` (à côté de `PREINSCRIPTION.json` ; SHA-256
+`ea0c6f0d9393b244aa692b1adf7e886618cedf076fb4871a19bbd89626ffabf6`). **Aucune mesure** n'a été refaite sur ce jeu,
+déjà consulté. Les chiffres des § 4 à § 6 sont ceux de l'ancienne réalisation (commit `0f1fd5b1`) ; le § 2.2 la décrit.
+
+- **Position libre.** Les types admis sont l'union sur les classes et les cadres : un cadre qui a la position avec un
+  rôle sans restriction la rend libre, et l'occurrence n'a alors aucune attente. Même union sur les positions et les
+  verbes d'un même nom.
+- **Table des types** (`types_verbnet_wn30_2`), refaite ligne à ligne d'après la
+  [figure des restrictions de VerbNet](https://verbs.colorado.edu/verbnet/images/selrestr.gif) et la hiérarchie de
+  WordNet ; chaque ligne est documentée dans `contexte_selection.pl`. `location` couvre les objets et les lieux ;
+  `region` (regionPP) est une propriété du syntagme, qu'aucun nom n'a ; `int_control` ne contient plus `organization`.
+  Reste insatisfiable, parce que VerbNet l'écrit ainsi : `animate` ET `organization`, `concrete` ET `organization`.
+- **Diathèse.** Participe en -ing (`Ger`), passif réduit (« crowned by angels »), participes `amod`, sujet partagé par
+  des verbes coordonnés de même voix.
+- **Pronom sujet** (mesure « rôles ») : lu dans l'arbre quand le lecteur ne donne pas l'argument. Le noyau n'est pas
+  touché.
+- **X à l'arbitrage.** Le fichier d'arbitrage (colonnes `sens`, `etiquette`, séparées par une tabulation) admet, pour
+  marquer une occurrence X, une ligne sur sa ligne M : `<occurrence>-M<TAB>X`, par exemple `SEL-fr-0001-M<TAB>X`. X
+  n'est admis que sur une ligne `-M`, et une ligne `-M` n'admet que X.
+- **`evaluer_x7_34.py`** (modifié ici) : une langue sans occurrence à domaines différents rend `sans_objet` pour X7.3.
+
+**Non traité.** Coordination à voix mixtes (« is crowned and holds ») : le § 4.1 partage l'argument a1, la syntaxe
+partage le sujet, et les deux divergent ; aucune fonction n'est ajoutée, le point reste à trancher. Restent aussi :
+objet partagé à droite, `advcl`, composé en -ing, nominalisation, « de » agent en français, participe étiqueté `ADJ`,
+coordination avec un prédicat non verbal, verbe sans classe VerbNet (il n'ajoute rien à l'union).
+
+**À savoir avant de remesurer.** La position libre réduit la couverture : sur les 4 577 lemmes de VerbNet, le sujet
+reste restreint pour 3 167 et l'objet pour 1 961. Le seuil de couverture de 10 % n'est pas acquis.

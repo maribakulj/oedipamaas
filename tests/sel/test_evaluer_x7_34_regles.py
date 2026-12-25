@@ -378,3 +378,30 @@ def test_holm_sur_les_quatre_comparaisons_principales(tmp_path):
     assert r["tests"]["x7_4_fr"]["p"] == pytest.approx(2 / 64)
     assert r["tests"]["x7_4_fr"]["p_holm"] == pytest.approx(4 * 2 / 64)
     assert [r["tests"][n]["p_holm"] for n in ("x7_3_en", "x7_3_fr", "x7_4_en")] == [1.0, 1.0, 1.0]
+
+
+# ------------------------------------------------------------------ X décidé à l'arbitrage ; X7.3 sans objet
+
+def test_x_decide_a_l_arbitrage_exclut_l_occurrence(tmp_path):
+    """reference.exclusion : « marquée X par un annotateur ou par l'arbitrage » ; ligne « <occurrence>-M » à X."""
+    occs = [occurrence("fr-1", "fr"), occurrence("fr-2", "fr", etiquettes=(("A", "N"), ("N", "N"))),
+            occurrence("en-1", "en")]
+    reference = lire_reference(tmp_path, occs, arbitrage=[("fr-2-M", "X")])
+    assert [reference[o]["x"] for o in ("fr-1", "fr-2", "en-1")] == [False, True, False]
+
+
+@pytest.mark.parametrize("sens, etiquette", [("fr-1-s01", "X"), ("fr-1-M", "A"), ("fr-1-M", "non"), ("fr-9-M", "X")])
+def test_arbitrage_x_seulement_sur_une_ligne_m_existante(tmp_path, sens, etiquette):
+    occs = [occurrence("fr-1", "fr", etiquettes=(("A", "N"), ("N", "N"))), occurrence("en-1", "en")]
+    with pytest.raises(ev.Erreur):
+        lire_reference(tmp_path, occs, arbitrage=[(sens, etiquette)])
+
+
+def test_x7_3_sans_objet_si_une_langue_n_a_pas_de_domaines_differents(tmp_path):
+    occs = [occurrence("fr-1", "fr", domaines="oui"), occurrence("en-1", "en", domaines="non")]
+    r = mesurer(tmp_path, occs)
+    for lecture in ("a_strict", "a_indulgent"):
+        v = r["verdicts"]["x7_3"][lecture]
+        assert v["delta"]["en"] == "sans_objet"
+        assert v["arret"]["en"] == v["succes_4_7"]["en"] == v["abandon_4_7"]["en"] == "sans_objet"
+        assert v["arret"]["fr"] is True and v["delta"]["fr"]["n"] == 1

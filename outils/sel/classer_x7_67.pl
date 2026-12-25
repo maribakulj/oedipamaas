@@ -129,13 +129,15 @@ fermeture_([X|Xs], Vus, F) :-
     ;   ord_add_element(Vus, X, Vus1), findall(P, hyper(X, P), Ps), append(Ps, Xs, Xs1), fermeture_(Xs1, Vus1, F) ).
 
 sous_un_type(Id, Trait, V) :-
-    (   types_synsets(Trait, Synsets)
-    ->  fermeture(Id, F),
-        (   member(S, Synsets), ord_memberchk(S, F) -> V = vrai ; V = faux )
-    ;   V = inconnu ).
+    fermeture(Id, F),
+    type_du_synset(F, Trait, V).
 
-% « somebody » : un sens sous person, animal, spiritual_being ou imaginary_being (les synsets de « animate »)
-somebody(Id) :- sous_un_type(Id, animate, vrai).
+% « somebody » (mesure « rôles », définition préinscrite) : un sens sous person, animal, spiritual_being ou imaginary_being ;
+% liste propre aux rôles, que la table des types de la sélection ne change pas
+somebody(Id) :-
+    fermeture(Id, F),
+    member(S, ['wn30:00007846-n', 'wn30:00015388-n', 'wn30:09504135-n', 'wn30:09483738-n']),
+    ord_memberchk(S, F), !.
 
 synset_de_nom(Id) :- sub_atom(Id, 0, _, _, 'wn30:'), sub_atom(Id, _, 2, 0, '-n').
 
@@ -300,9 +302,9 @@ egales(Ss, K, Paires) :- findall(SF-K, member(s(SF, _, _, _, _, _, _), Ss), Pair
 cles_selection(Candidats, L, n, Phrases, S-I, Ss, Cles, Conc, det(Args, Attendues)) :- !,
     nth1(S, Phrases, phrase(Ms)),
     fonctions_d_argument(Ms, I, Args),
-    findall(R, ( member(verbe(V, _)-F, Args), mot_de(Phrases, S-V, mot(_, _, Lv, _, _, _, _, _, _)),
-                 attendues_du_verbe(Candidats, L, Lv, F, Rs), member(R, Rs) ), R0),
-    sort(R0, Attendues),
+    findall(A, ( member(verbe(V, _)-F, Args), mot_de(Phrases, S-V, mot(_, _, Lv, _, _, _, _, _, _)),
+                 attente_du_verbe(Candidats, L, Lv, F, A) ), Attentes),
+    unir_attentes(Attentes, Attendues),
     ( Attendues == [] -> Conc = non ; Conc = oui ),
     maplist(cle_de_selection(Attendues), Ss, Cles).
 cles_selection(_, _, _, _, _, Ss, Cles, non, det([], [])) :-
@@ -313,19 +315,19 @@ cle_de_selection(Attendues, s(SF, _, _, _, I, _, _), SF-K) :-
 type_du_sens(I, Trait, V) :-
     (   synset_de_nom(I) -> sous_un_type(I, Trait, V) ; V = inconnu ).
 
-% les restrictions attendues à la fonction F par les classes du verbe (leurs cadres et ceux des classes mères)
-attendues_du_verbe(Candidats, L, Lemme, F0, Attendues) :-
+% l'attente à la fonction F des classes du verbe (leurs cadres et ceux des classes mères) : libre si une classe ou un cadre
+% laisse la position libre, sinon l'union des restrictions
+attente_du_verbe(Candidats, L, Lemme, F0, Attente) :-
     classes_du_verbe(Candidats, L, Lemme, Classes),
     transitivite(Classes, Tr),
     resoudre_fonction(F0, Tr, Fs0),
     ( L == fr -> exclude([X]>>(X = pp(_)), Fs0, Fs) ; Fs = Fs0 ),   % les prépositions de VerbNet sont anglaises
-    findall(R, ( member(C, Classes), member(F, Fs), attendues_de_la_classe(C, F, Rs), member(R, Rs) ), R0),
-    sort(R0, Attendues).
+    maplist(classe_lue, Classes, Lues),
+    attentes_des_classes(Fs, Lues, Attente).
 
-attendues_de_la_classe(C, F, Attendues) :-
+classe_lue(C, c(Cadres, Roles)) :-
     cadres_de_la_classe(C, Cadres),
-    findall(Role-R, cv_fait(vn_role(C, Role, R, _)), Roles),
-    restrictions_pour(F, Cadres, Roles, Attendues).
+    findall(Role-R, cv_fait(vn_role(C, Role, R, _)), Roles).
 
 cadres_de_la_classe(C, Cadres) :-
     ancetres(C, Cs),
@@ -372,10 +374,14 @@ cles_roles(Candidats, L, v, Phrases, Faits, S-I, Ss, Cles, Conc, det(a(A1, A2, A
     findall(E, member(role(V, agent, E), Faits), E1),
     findall(E, ( member(role(V, R, E), Faits), memberchk(R, [patient, theme]) ), E2),
     findall(E, member(role(V, destinataire, E), Faits), E3),
-    argument_present(Candidats, L, Phrases, E1, A1),
-    argument_present(Candidats, L, Phrases, E2, A2),
+    nth1(S, Phrases, phrase(Ms)),
+    sujets_pronoms(Ms, I, Pronoms),
+    argument_present(Candidats, L, Phrases, E1, P1),
+    argument_present(Candidats, L, Phrases, E2, P2),
     argument_present(Candidats, L, Phrases, E3, A3),
-    (   E1 == [], E2 == [], E3 == []
+    argument_du_pronom(L, a1, Pronoms, P1, A1),
+    argument_du_pronom(L, a2, Pronoms, P2, A2),
+    (   A1 == absent, A2 == absent, A3 == absent
     ->  Conc = non, egales(Ss, rv(0), Cles)
     ;   Conc = oui, maplist(cle_du_verbe(L, A1, A2), Ss, Cles)
     ).
@@ -416,6 +422,13 @@ argument_present(_, _, _, [], absent) :- !.
 argument_present(Candidats, L, Phrases, Es, present(Sortes)) :-
     findall(S, ( member(E, Es), sortes_de_l_entite(Candidats, L, Phrases, E, Sos), member(S, Sos) ), S0),
     sort(S0, Sortes).
+
+% le lecteur ne donne aucun rôle au pronom sujet : quand il ne donne pas l'argument, le pronom lu dans l'arbre le réalise
+argument_du_pronom(L, Arg, Pronoms, absent, present(Sortes)) :-
+    memberchk(_-Arg, Pronoms), !,
+    findall(So, ( member(Forme-Arg, Pronoms), sortes_du_mot(_, L, 'PRON', Forme, _, Sos), member(So, Sos) ), S0),
+    sort(S0, Sortes).
+argument_du_pronom(_, _, _, A, A).
 
 toutes_les_sortes([it, somebody, something]).
 

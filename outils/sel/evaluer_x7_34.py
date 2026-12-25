@@ -75,12 +75,13 @@ def lire_feuilles(dossier, langue):
 
 
 def lire_arbitrage(chemin):
+    """{sens: étiquette}. Une ligne « <occurrence>-M » porte X : l'arbitre marque l'occurrence ; X n'est admis que là."""
     decisions = {}
     for ligne in lire_tsv(chemin, ("sens", "etiquette")):
         sens, etiquette = ligne["sens"], ligne["etiquette"].strip()
         if sens in decisions:
             raise Erreur(f"{chemin} : décision en double pour {sens}")
-        if etiquette not in ETIQUETTES:
+        if etiquette not in (("X",) if sens.endswith("-M") else ETIQUETTES):
             raise Erreur(f"{chemin} : étiquette d'arbitrage inadmise « {etiquette} »")
         decisions[sens] = etiquette
     return decisions
@@ -108,7 +109,9 @@ def construire_reference(dossier_annotations, chemin_arbitrage):
             m = (occ, occ + "-M")
             if m not in cles:
                 raise Erreur(f"occurrence {occ} sans ligne M")
-            x = "X" in (f1[m], f2[m])
+            x = "X" in (f1[m], f2[m]) or decisions.get(m[1]) == "X"      # préinscrit : un annotateur ou l'arbitrage
+            if m[1] in decisions:
+                employees.add(m[1])
             if not x and (f1[m] == "" or f2[m] == ""):
                 raise Erreur(f"ligne M vide : {occ}")
             comptes["desaccords_m"] += int(f1[m] != f2[m])
@@ -351,13 +354,15 @@ def verdicts(mesures):
             "succes_4_7": {l: d[l]["ic95"][0] > 0 and d[l]["valeur"] >= 0.05 for l in LANGUES},
             "abandon_4_7": {l: d[l]["ic95"][1] < SEUIL_X7_4 for l in LANGUES},
         }
+        # une langue sans occurrence à domaines différents : X7.3 y est sans objet (ni arrêt, ni succès, ni abandon)
         d3 = {l: mesures[l]["domaines_differents"]["oui"]["ecarts_b2"]["domaines_puis_b2"]["sans_poids"][lecture]
-              for l in LANGUES}
+              for l in LANGUES if "oui" in mesures[l]["domaines_differents"]}
         res["x7_3"][lecture] = {
-            "delta": d3,
-            "arret": {l: d3[l]["valeur"] <= 0 for l in LANGUES},
-            "succes_4_7": {l: d3[l]["ic95"][0] > 0 and d3[l]["valeur"] >= 0.05 for l in LANGUES},
-            "abandon_4_7": {l: d3[l]["ic95"][1] < SEUIL_X7_4 for l in LANGUES},
+            "delta": {l: d3.get(l, "sans_objet") for l in LANGUES},
+            "arret": {l: d3[l]["valeur"] <= 0 if l in d3 else "sans_objet" for l in LANGUES},
+            "succes_4_7": {l: d3[l]["ic95"][0] > 0 and d3[l]["valeur"] >= 0.05 if l in d3 else "sans_objet"
+                           for l in LANGUES},
+            "abandon_4_7": {l: d3[l]["ic95"][1] < SEUIL_X7_4 if l in d3 else "sans_objet" for l in LANGUES},
         }
     return res
 

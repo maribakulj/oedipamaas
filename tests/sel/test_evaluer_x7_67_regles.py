@@ -458,3 +458,25 @@ def test_nr_sens_de_personne_par_hyperonymie_et_instance(tmp_path):
                       ("nr-019#v3", "fortitude", {"b2": [f"wn30:{JUGE}-n", AUTRE]}),
                       ("nr-019#v4", "fortitude", {"b2": [AUTRE]})])
     assert r["mots_de_personnification"]["b2_tete_de_personne"] == 2.5
+
+
+# ------------------------------------------------------------------ X décidé à l'arbitrage
+
+def test_x_decide_a_l_arbitrage_est_accepte(tmp_path):
+    """Préinscription : occurrence marquée X par un annotateur ou par l'arbitrage (ligne « <occurrence>-M » à X)."""
+    occs = [occurrence(f"{l}-{i}", l, texte=f"{l}-t", drapeaux=["selection_concernee"]) for l in ("fr", "en")
+            for i in (1, 2)]
+    ecrire_jeu(tmp_path, occs)
+    _tsv(tmp_path / "arbitrage.tsv", [("sens", "etiquette"), ("fr-2-M", "X")])
+    specifie = ev.ev.TIRAGES
+    ev.ev.TIRAGES = 200
+    try:
+        ev.main(["mesurer", "--annotations", str(tmp_path), "--arbitrage", str(tmp_path / "arbitrage.tsv"),
+                 "--classements", str(tmp_path / "classements.tsv"), "--classements-x7-34", str(tmp_path / "x7_34.tsv"),
+                 "--infos", str(tmp_path / "infos.tsv"), "--occurrences", str(tmp_path / "occ.tsv"),
+                 "--noeuds", str(tmp_path / "noeuds.tsv"), "--sortie", str(tmp_path / "r")])
+    finally:
+        ev.ev.TIRAGES = specifie
+    r = json.loads((tmp_path / "r" / "resultats.json").read_text(encoding="utf-8"))
+    assert r["couverture"]["fr"]["exclues_x"] == 1 and r["couverture"]["en"]["exclues_x"] == 0
+    assert r["mesures"]["fr"]["ensemble"]["ensemble"]["occurrences"] == 1
