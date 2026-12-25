@@ -139,6 +139,15 @@ test(iconclass_coordination_ecartee) :-
     forall(member(L, ['homme & femme', 'homme/femme', 'père et/ou mère', 'lion - tigre', 'brise-lames - HH - paysage idéal']),
            \+ terme_unique(L, _)).
 test(iconclass_trait_d_union_garde) :- terme_unique('brise-lames', K), K \== ''.
+% un écart entre versions est rapporté, jamais tranché ni compté comme contradiction (docs/ATTESTATION_ACCORD.md, § 2.6)
+test(ecart_entre_versions) :-
+    monde, inventaire(Inv), lignees_du_depot(Ls),
+    once(user:temoins(Inv, [libelle_bilingue(n1, horloge, pendule)], Ts, _, _)), once(assertions(Ts, Ls, As)),
+    user:ecarts_de_versions(As, Es), Es == [ecart_versions(fr, horloge, iconclass(n1), c_pendule, [c_horloge])].
+test(pas_d_ecart_si_concept_valide) :-
+    monde, inventaire(Inv), lignees_du_depot(Ls),
+    once(user:temoins(Inv, [libelle_bilingue(n2, horloge, clock)], Ts, _, _)), once(assertions(Ts, Ls, As)),
+    user:ecarts_de_versions(As, Es), Es == [].
 :- end_tests(attestation_commande).
 
 % --- l'import des cadres : membres, provenance (docs/CADRES_VERBAUX.md, § 1) -----------------------------------------------

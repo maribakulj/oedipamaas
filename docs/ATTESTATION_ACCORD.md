@@ -116,7 +116,7 @@ Wiktionnaire plus large que deux synsets). La règle ne tranche pas, elle rappor
 | Correspondance automatique | `temoin(…, automatique, wolf(Id))` ; l'alignement DBnary par pivot polysémique ne fait aucun témoin et reste une relation `proposee` de K |
 | Correspondance validée indépendamment | `assertion(…, validee_independamment, T1-T2, Temoins)` et un `jugement(…, attestee, ressource('T1+T2'), accord_independant_0_1, …)` par relation de K |
 | Contradiction au sein d'une source | `divergence(Lignee, Source, Concepts)` : une même assertion originale qui détermine plusieurs concepts |
-| Contradiction entre ressources | **non représentée en 0.1** (ci-dessous) |
+| Contradiction entre ressources | **non caractérisable sans clôture de l'inventaire français** (ci-dessous) ; les écarts entre versions d'une notation sont rapportés : `ecart_versions/5` |
 
 Tout est dans `provenance_lexicale.pl` (sortie de la commande, hors dépôt).
 
@@ -125,6 +125,18 @@ Quand l'AAT détermine c1 pour un mot et le Wiktionnaire c2 pour le même mot, l
 et ne note rien de plus. Ce n'est pas forcément une contradiction : un mot a plusieurs sens, et deux ressources peuvent en
 décrire chacune un. Pour parler de contradiction, il faudrait savoir que les deux ressources visent le même sens du mot
 français, ce qu'aucune ne dit. La définition demande donc une décision de méthode, qui n'est pas prise ici.
+
+**Examen du 25/12 (demande de la propriétaire : représenter les contradictions « lorsqu'elles peuvent être
+caractérisées »).** Une contradiction entre deux ressources demande qu'elles parlent du même sens. Le seul identifiant de
+sens commun aux deux versions d'un texte est la notation d'Iconclass : son libellé français et son libellé anglais visent la
+même chose. La commande rapporte donc `ecart_versions(fr, Mot, iconclass(N), C_en, Cs_valides)` quand le libellé anglais de
+N détermine un concept C_en qui n'est pas parmi les concepts validés indépendamment pour le mot français du libellé. Sur le
+K du 19/12, il y en a 6. Après lecture, on trouve une polysémie (« herse » : la herse agricole est validée, la notation
+45K1441 vise la herse de château, *portcullis*, et les deux sens sont justes) ; quatre écarts de granularité ou de
+quasi-synonymie (« loupe », « quai », « robe de chambre », « soufre ») ; et une vraie divergence de versions
+(« palanquin » contre *howdah*, 46C1316141). Aucun ne peut être qualifié de contradiction par la règle, car il faudrait
+savoir que le mot français n'a pas d'autre sens que ceux qui sont validés. Or c'est une clôture de l'inventaire français,
+que la décision du 25/12 (Q-C, option A) n'admet pas sans justification. Les écarts restent donc rapportés, sans verdict.
 
 ## 3. Les témoins de la version 0.1
 

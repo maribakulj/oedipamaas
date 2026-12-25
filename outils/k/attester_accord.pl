@@ -186,6 +186,20 @@ jugement_accord(Sel, T1, T2, Ts, VLig, Date, jugement(Etiq, Sel, attestee, resso
     format(atom(T), '~q', [Sel]), crypto_data_hash(T, H, [algorithm(sha256), encoding(utf8)]), sub_atom(H, 0, 20, _, H20),
     atom_concat(acc_, H20, Etiq).
 
+% --- les écarts entre versions d'une même notation --------------------------------------------------------------------------
+% ecart_versions(Langue, Cle, iconclass(Notation), ConceptDeLaVersionAnglaise, ConceptsValides) : le libellé anglais de la notation
+% détermine un concept qui n'est pas parmi les concepts validés indépendamment du mot français de son libellé. Ce n'est PAS une
+% contradiction : le mot peut avoir d'autres sens que ceux qui sont validés (aucune clôture de l'inventaire français, décision du
+% 25/12, Q-C). L'écart est rapporté pour que la divergence des versions reste représentable ; il n'est jamais tranché.
+ecarts_de_versions(Assertions, Ecarts) :-
+    findall(K-C, member(assertion(fr, K, C, validee_independamment, _, _), Assertions), KV0), sort(KV0, KV),
+    findall(ecart_versions(fr, K, iconclass(N), C2, Cs),
+            ( member(assertion(fr, K, C2, _, _, Ts), Assertions),
+              member(temoin(fr, K, C2, iconclass, derivee, preuve(iconclass(N), _)), Ts),
+              findall(C, member(K-C, KV), Cs), Cs \== [], \+ memberchk(C2, Cs) ),
+            E0),
+    sort(E0, Ecarts).
+
 % --- les sorties ---------------------------------------------------------------------------------------------------------------------
 ecrire_sorties(Sortie, Assertions, Divergences, Jugements, originales(NTr, NAat, NIc), entrees(FK, FData, FicIc, FLig, VLig), Date) :-
     directory_file_path(Sortie, 'jugements_accord.pl', FJ),
@@ -196,8 +210,9 @@ ecrire_sorties(Sortie, Assertions, Divergences, Jugements, originales(NTr, NAat,
     ecrire_termes(FJ, ['% Jugements d attestation par accord de deux temoins independants (outils/k/attester_accord.pl, ~w). NE PAS donner au K de production.'-[VA]], Jugements),
     findall(relations_k(fr, K, C, Sels), ( member(assertion(fr, K, C, validee_independamment, _, _), Assertions),
                                            findall(Sel, relation_de_k(K, C, Sel), Sels0), sort(Sels0, Sels) ), RelsK),
-    append(Divergences, RelsK, Annexes),
-    ecrire_termes(FP, ['% Provenance des assertions lexicales francaises nominales (accord.pl, ~w) : assertion(Langue, Cle, Concept, Statut, Paire, Temoins) ; divergence(Lignee, Source, Concepts) ; relations_k(Langue, Cle, Concept, Selecteurs) : les relations de K que porte une assertion validee ([] : aucune).'-[VA]],
+    ecarts_de_versions(Assertions, Ecarts),
+    append([Divergences, RelsK, Ecarts], Annexes),
+    ecrire_termes(FP, ['% Provenance des assertions lexicales francaises nominales (accord.pl, ~w) : assertion(Langue, Cle, Concept, Statut, Paire, Temoins) ; divergence(Lignee, Source, Concepts) ; relations_k(Langue, Cle, Concept, Selecteurs) : les relations de K que porte une assertion validee ([] : aucune) ; ecart_versions(Langue, Cle, iconclass(Notation), ConceptAnglais, ConceptsValides) : ecart rapporte, non une contradiction.'-[VA]],
                   [version(VA)|Assertions], Annexes),
     % comptes
     findall(St, member(assertion(_, _, _, St, _, _), Assertions), Sts), msort(Sts, StsM), clumped_compte(StsM, CSt),
@@ -217,6 +232,7 @@ ecrire_sorties(Sortie, Assertions, Divergences, Jugements, originales(NTr, NAat,
           format(S, '~nValidees independamment, par paire retenue :~n', []), forall(member(X-N, CPv), format(S, '  ~w : ~d~n', [X, N])),
           format(S, '~nValidees sans relation dans K (n ajoutent rien a K) : ~d~n', [NSans]),
           format(S, '~nDivergences (un sens source qui determine plusieurs concepts), par lignee :~n', []), forall(member(X-N, CDv), format(S, '  ~w : ~d~n', [X, N])),
+          length(Ecarts, NEc), format(S, '~nEcarts entre versions d une notation (rapportes, non des contradictions) : ~d~n', [NEc]),
           format(S, '~nJugements ecrits : ~d~n', [NJ]), forall(member(X-N, CJ), format(S, '  relations ~w : ~d~n', [X, N])) ),
         close(S)),
     % le manifeste
