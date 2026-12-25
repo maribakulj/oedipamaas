@@ -1,4 +1,4 @@
-# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.3, 25/12)
+# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.4, 25/12)
 
 **Pour qui.** La propriétaire, l'implémenteur et le testeur du lecteur des textes. **Statut.** Spécification d'un
 principe de lecture, rattachée à `docs/PRINCIPES_INTERPRETATION.md` (1.2). Elle ne touche ni le noyau ni le langage
@@ -45,8 +45,11 @@ gardent leurs propres qualificatifs, sauf mention contraire.
 **Ordre et quantificateurs (1.1).** F1 prime sur F2. Une attestation positive l'emporte sur une règle de retrait :
 **il suffit d'un sens** de la tête qui atteste une partie, une représentation ou un contenant (F3, F5) pour que le
 complément reste figuré, comme une lecture survit dès qu'un sens l'admet (`docs/PRINCIPES_INTERPRETATION.md`, § 3.4).
-Les règles de retrait par la classe d'un mot (F3 texte et communication, F4) demandent au contraire que la classe
-vaille pour le sens retenu, ou, sans sens retenu, qu'aucun sens du mot n'atteste l'inverse : « the hand of the
+Les règles de retrait par la classe d'un mot demandent au contraire que la classe vaille pour **tous** les sens du
+mot dans sa catégorie, ou pour le sens retenu quand la sélection en a retenu un : c'est déjà la règle des verbes de
+communication (F3), et elle vaut aussi pour `non_visible` (F4) et `texte` (« gnaw » a un sens d'usure, « essuyer » un
+sens d'effacement, « partir » un sens de disparition : aucun ne retire rien). Une attestation positive d'un seul sens
+l'emporte toujours : « the hand of the
 saint » garde le saint, car « hand » a un sens de partie du corps, même s'il a aussi un sens d'écriture.
 
 ### F1. L'œuvre comme sujet d'une représentation
@@ -63,7 +66,8 @@ qu'il représente qui est figurée par ce mot.
 
 ### F2. L'œuvre désignée par un défini sans antécédent
 
-Un groupe nominal défini (déterminant défini, démonstratif, ou possessif de troisième personne qui marque le non-humain, « its » ; les possessifs français « son », « sa », « ses » ne marquent pas l'humain et n'en font pas partie : « sur ses épaules » reste figuré) dont la tête a un sens de la classe
+Un groupe nominal défini sans complément de nom qui l'ancre dans la scène (« le bord de l'eau » est ancré par
+« l'eau » et n'est pas un pont vers l'œuvre ; « the lower edge of the panel » l'est par un nom de l'œuvre) (déterminant défini, démonstratif, ou possessif de troisième personne qui marque le non-humain, « its » ; les possessifs français « son », « sa », « ses » ne marquent pas l'humain et n'en font pas partie : « sur ses épaules » reste figuré) dont la tête a un sens de la classe
 `support_ou_representation` ou `partie_de_l_oeuvre`, et qui n'a pas d'antécédent figuré dans le texte (aucune mention
 antérieure de même lemme posée comme figurée), renvoie à l'œuvre par pont référentiel (Clark 1975) : « the frame cuts
 off », « outside the picture », « la marge ». Ce n'est pas certain (un tableau peut être figuré dans la scène, puis
@@ -105,21 +109,26 @@ représente. Cette exception ne s'applique pas aux noms de la classe `texte`.
   question, « si », « lequel », « quel », « quoi que ») est `non_affirme` : « no clue which saint it is ».
 - **Ce qui ne change pas.** La négation grammaticale (déterminant, adverbe, « sans », « without ») reste celle du
   lecteur, `polarite neg` ; F4 n'ajoute rien à « invisible », déjà nié. Les adjectifs d'absence aujourd'hui écrits dans le moteur (`negation_adj/1`) sont des mots
-  pleins : ils passent dans la classe `non_visible` de la ressource, avec la même lecture.
+  pleins : leur passage dans la ressource est à faire dans une version ultérieure (§ 6).
 
 ### F5. Le complément de nom qui qualifie
 
-Un nom en position de complément de nom (`nmod:poss`, génitif « 's », `nmod` introduit par « of » ou « de ») n'est pas
-posé par cette position : il est **supposé**, `non_affirme`, sauf si l'une des attestations positives suivantes vaut
+Un **nom** (catégorie `NOUN` ou `PROPN`, jamais un pronom ni un numéral : « one of the apostles » pose les apôtres) en
+position de complément d'un **nom** (`nmod:poss`, génitif « 's », `nmod` introduit par « of » ou « de ») n'est pas posé
+par cette position, s'il est encore `represente` et `affirme` (F5 ne s'ajoute pas à un statut déjà posé par F1 à F4) : il est **supposé**, `non_affirme`, sauf si l'une des attestations positives suivantes vaut
 pour un sens de la tête (il suffit d'un sens, `docs/PRINCIPES_INTERPRETATION.md`, § 3.4) :
 
 - **partie :** la tête est une partie du complément (méronymie de partie de WordNet, ou nom de partie du corps,
   fichier `noun.body`) : « the lady's face » pose la dame ;
 - **représentation :** l'exception de F3 ;
+- **événement :** la tête est un nom d'action ou d'événement (fichiers `noun.act` ou `noun.event`, ou lien
+  dérivationnel `der/4` vers un verbe) : son complément en est un argument, donc un participant (« the baptism of
+  Christ », « l'adoration des bergers » posent le Christ et les bergers ; `docs/PRINCIPES_INTERPRETATION.md`, § 4.1,
+  nominalisation) ;
 - **contenant, collection, quantité :** la tête a un sens de la classe `contenant_ou_collection` (« a basket of
   apples », « a group of monks », « un bouquet de fleurs ») ;
-- **coréférence :** le complément est coréférent (`coref`, ou même nom propre, ou même lemme de tête) d'une entité
-  figurée par ailleurs dans le texte.
+- **coréférence :** le complément est coréférent (`coref`, ou même nom propre, ou même lemme de tête, titre compris :
+  « the chair of saint Jerome … the saint sings ») d'une entité figurée par ailleurs dans le texte.
 
 Sans aucune de ces attestations (« the abbot's chair », « la sœur de X », « une salve d'honneur », « une rage de
 dents »), le complément est supposé. Ce n'est pas une exclusion : la dame d'un « face of the lady » non attesté reste
@@ -137,7 +146,7 @@ passe par les sens WOLF des mots, comme le reste du lexique. Provenance : `[word
 
 | Classe | Racines (à vérifier sur la glose par l'implémenteur, et consignées) |
 | --- | --- |
-| `support_ou_representation` | representation (104076846, « a creation that is a visual or tangible rendering »), graphic art (103453809), la feuille de papier (106255777), l'œuvre d'art (« work of art »), la tapisserie, le panneau peint, le cadre de tableau |
+| `support_ou_representation` | representation (104076846, « a creation that is a visual or tangible rendering »), graphic art (103453809), la sculpture et la statue, le retable, la feuille de papier (106255777), l'œuvre d'art (« work of art »), la tapisserie, le panneau peint, le cadre de tableau |
 | `partie_de_l_oeuvre` | la marge, le bord, le coin, le premier plan et le fond (sens de plan d'une image), le recto et le verso |
 | `texte` | written communication (106349220), written record (106502378), la publication (sens du livre et du manuel), le titre, l'étiquette |
 | `representer` | les sens de « represent », « depict », « portray », « show » qui ont pour objet ce qui est représenté |
@@ -160,6 +169,8 @@ prédicats de la ressource (`classe_figuration(Classe, Synset)`), jamais un mot.
   portée déjà autre que `represente` (`oeuvre`, `source`, `non_ancre`, `autre_oeuvre`, `histoire`) n'est jamais
   ramenée à `represente`, et une modalité déjà autre qu'`affirme` est conservée.
 - **Le chemin historique** (`interpreter/5` et `/6`, compilateurs des libellés) ne change pas.
+- **Coût.** La fermeture des classes est calculée une fois par session (table ou mémo), et le temps de lecture d'un
+  texte de 1 500 jetons avec l'option reste du même ordre que sans (au plus le double).
 - **Diagnostic.** Chaque requalification écrit un fait de trace `figuration(E, Regle, StatutAvant, StatutApres)`,
   hors des assertions, lisible par la commande en mode diagnostic.
 - **Tests** écrits d'après cette spécification, par un autre agent que l'implémenteur, sur des phrases inventées et des
@@ -177,8 +188,11 @@ mesure E11 joints par l'étape 0, avec leurs poids. Aucun texte du jeu de qualif
 `figuration([f1, f2, f3, f4, f5])`, mêmes base, K, délai et parallélisme. Pour mesurer chaque règle seule, on peut
 simuler : on relit les textes avec une seule règle et on retire, des codes de la référence, ceux dont aucune preuve ne
 garde tous ses appuis admissibles ; la simulation est validée si elle retrouve exactement l'exécution complète à
-toutes les règles. Un code « retiré » est un code de la référence qui n'est plus rendu, ou plus rendu que comme
-candidat.
+toutes les règles. Un code « retiré » est un code de la référence qui avait une preuve acceptée et qui, avec l'option,
+n'est plus rendu ou n'a plus aucune preuve acceptée (la sortie ne connaît pas de statut « candidat » ; les codes sans
+preuve acceptée ne comptent ni dans la référence ni dans `R`). Les poids sont ceux d'E11 partout (C1 et C2) ; les
+jugements « indécidable » sont hors de `T`, de `E` et du compte de C3 ; un code hors des quatre cases compte dans `R`
+et dans le compte des justes perdus, mais pas dans `E`.
 
 **Critère d'acceptation d'une règle** (et de l'ensemble), sur les codes jugés des textes retenus :
 
@@ -212,6 +226,10 @@ l'activer par défaut est une PR distincte, avec la mise à jour des référence
 
 ## Historique
 
+- 1.4 (25/12, avant toute mesure, après la revue du code) : retrait seulement si la classe vaut pour tous les sens ;
+  F2 sans les définis ancrés par un complément ; F5 limité aux noms, sans cumul, avec l'attestation d'événement
+  (nominalisations) et la coréférence par le titre ; racines de sculpture et de retable ; coût ; définition du retrait
+  et des poids dans la mesure.
 - 1.3 (25/12, avant toute mesure) : adjectifs de non-visibilité sans leurs satellites. « lost » ne compte que comme
   adjectif analysé tel (« the ring is lost », analysé en passif de « lose », reste figuré : perte de couverture assumée).
 - 1.2 (25/12, avant toute mesure) : possessifs français hors de F2 ; F4 sans l'intransitif fini ni le verbe « lose » ;
