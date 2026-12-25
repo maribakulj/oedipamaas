@@ -111,7 +111,7 @@ R3 ou R4.
 | `definitions:exigences_en_union/2` | l'union, lue par le typage de K (`adaptateur_iconclass:definition_classe/3`) |
 | `requetes_iconclass:compiler/3` | la suffisante, la note, les abstentions |
 | `requetes_iconclass:version_union/3` | dans le lot (`compiler_tout.pl`), l'union des lignes que la règle change, pour les étapes d'ensemble |
-| `requetes_iconclass:renforcer_ensemble/3` | la suffisante, la note et les abstentions après C8, C9, C14 et les lots 2 et 3 ; C8 et C9 repassent ensuite |
+| `requetes_iconclass:corriger_coordination/3` | la suffisante, la note et les abstentions après C8, C9, C14 et les lots 2 et 3 ; C8 et C9 repassent ensuite |
 
 La note est émise par le code ; tant que le registre est vide, `compiler/3` lève `regle_hors_registre` sur toute ligne que
 la règle renforce (R3 de F-28 : ni repli, ni ligne silencieuse).

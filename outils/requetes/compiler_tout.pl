@@ -38,7 +38,7 @@
     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
 
-    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md) : après le lot 3, requetes_iconclass:renforcer_ensemble/3 applique la suffisante
+    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md) : après le lot 3, requetes_iconclass:corriger_coordination/3 applique la suffisante
     renforcée (note renforcee(coordination_de_classe)) et les abstentions, puis repasse C8 et C9 sur les suffisantes changées ; les raisons acquises avant restent.
 
     F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3 et la coordination) passent par renforcement:controler_compilations/1 AVANT l'ouverture
@@ -49,6 +49,7 @@
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(renforcement), []).
+:- use_module(socle(requetes_iconclass), [corriger_coordination/3]).
 
 main :-
     current_prolog_flag(argv, [Base|Opt0]),
@@ -84,9 +85,9 @@ main :-
     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
     fidelite:corriger_lot3(Cs2, Cs3),
     % la coordination des classes (D1, étape 0), après toutes les étapes d'ensemble, sur la liste complète : la suffisante renforcée,
-    % puis C8 et C9 une seconde fois ; aucune ligne n'y gagne « compilee ». F-28 R3 : les raisons FINALES, avant toute écriture de l'index
-    % (erreur : la commande s'arrête, rien n'est écrit)
-    requetes_iconclass:renforcer_ensemble(Cs3, Coordinations, Cs),
+    % puis C8 et C9 une seconde fois ; aucune ligne n'y gagne « compilee »
+    corriger_coordination(Cs3, Coordinations, Cs),
+    renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),

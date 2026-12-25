@@ -85,13 +85,13 @@
     Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md). Une coordination conjonctive du libellé
     (chaîne « conj » dont un coordinateur est and, et ou &) exige chacun de ses termes dans la suffisante ; la nécessaire reste
     l'union. La compilation décrite ci-dessus, gardes comprises, se fait sur l'union ; la coordination est appliquée en dernier
-    (compiler/3 : appliquer_coordination/3 ; compiler_avec_voisins/3 et compiler_tout.pl : renforcer_ensemble/3, après les étapes
+    (compiler/3 : appliquer_coordination/3 ; compiler_avec_voisins/3 et compiler_tout.pl : corriger_coordination/3, après les étapes
     d'ensemble). Portée douteuse (coordinateurs mêlés, marqueur d'exception, expression figée de la ressource lexicale) : la
     suffisante est inchangée et la ligne est partielle (portee_coordination_ambigue, coordination_sous_exception,
     coordination_figee).
 */
 :- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, version_union/3,
-                                renforcer_ensemble/3, controler_morphologie/0, lecture_corrigee/3 ]).
+                                corriger_coordination/3, controler_morphologie/0, lecture_corrigee/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -116,7 +116,7 @@ compiler(N, L, Compilation) :-
     renforcement:controler_raisons(Raisons).                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
 
 % compiler_sans_coordination(+N, +L, -Compilation, -Coordination) : la compilation avec l'union des classes, sur laquelle les
-% gardes et les étapes d'ensemble décident comme avant, et la coordination à appliquer ensuite (renforcer_ensemble/3).
+% gardes et les étapes d'ensemble décident comme avant, et la coordination à appliquer ensuite (corriger_coordination/3).
 % Coordination : aucune | renforcee(Suffisante) | abstention(Raisons). Réservé aux traitements d'ensemble : compiler/3 et
 % compiler_avec_voisins/3 sont les interfaces d'une ligne.
 compiler_sans_coordination(N, L, Compilation, Coordination) :-
@@ -144,18 +144,18 @@ marque_de_coordination(portee_coordination_ambigue).
 marque_de_coordination(coordination_sous_exception).
 marque_de_coordination(coordination_figee).
 
-% renforcer_ensemble(+Compilations0, +Coordinations, -Compilations) : après les étapes d'ensemble, la coordination de chaque
-% ligne, puis C8 et C9 une seconde fois sur les suffisantes changées (docs/RENFORCEMENT_SUFFISANTE.md, § 2, R6 : les
+% corriger_coordination(+Compilations0, +Coordinations, -Compilations) : la dernière étape d'ensemble : la coordination de
+% chaque ligne, puis C8 et C9 une seconde fois sur les suffisantes changées (docs/RENFORCEMENT_SUFFISANTE.md, § 2, R6 : les
 % corrections s'appliquent après un renforcement). Les raisons déjà acquises sur l'union restent : une ligne n'y gagne jamais
-% « compilee » (une collision ou une divergence que le renforcement ferait disparaître est gardée)
-renforcer_ensemble(Cs0, Coordinations, Cs) :-
+% « compilee » (une collision ou une divergence que le renforcement ferait disparaître est gardée). L'appelant contrôle
+% ensuite les raisons finales (renforcement:controler_compilations/1), avant de rendre ou d'écrire la liste
+corriger_coordination(Cs0, Coordinations, Cs) :-
     maplist(appliquer_coordination, Coordinations, Cs0, Cs1),
     (   memberchk(renforcee(_), Coordinations)
     ->  fidelite:corriger_voisinage(Cs1, Cs2),
         maplist(ajouter_raisons_nouvelles, Cs1, Cs2, Cs)
     ;   Cs = Cs1
-    ),
-    renforcement:controler_compilations(Cs).
+    ).
 ajouter_raisons_nouvelles(compilation(N, L, T, S, Ne, _, Rs1, Fa), compilation(N, L, T, S, Ne, St, Rs2, Fa),
                           compilation(N, L, T, S, Ne, St, Rs, Fa)) :-
     subtract(Rs2, Rs1, Neuves), append(Rs1, Neuves, Rs).
@@ -182,7 +182,7 @@ appliquer_coordination(renforcee(F), compilation(N, L, T, S0, Ne, St, Rs0, Fa0),
 compiler_sans_garde_l11s(N, L, Compilation) :-
     compiler_brute(N, L, [l11s], C0),
     necessaire_separee:affiner_compilation(C0, C1),
-    separer_coordination(C1, Compilation, _),      % sur l'union, comme les lignes de l'ensemble : renforcer_ensemble/3 applique
+    separer_coordination(C1, Compilation, _),      % sur l'union, comme les lignes de l'ensemble : corriger_coordination/3 applique
     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
     renforcement:controler_raisons(Raisons).
 
@@ -471,7 +471,8 @@ compiler_avec_voisins(N, L, C) :-
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
     fidelite:corriger_lot3(Cs2, Cs3),
-    renforcer_ensemble(Cs3, Coordinations, Cs),            % la coordination des classes, puis R3 : les raisons FINALES, renforcee(R) hors registre = erreur
+    corriger_coordination(Cs3, Coordinations, Cs),         % la coordination des classes (docs/preuves/COORDINATION_DE_CLASSE.md)
+    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, coordination) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 
