@@ -580,9 +580,11 @@ article_de_complement(mot(_, F, _, _, _, _, _, _, _)) :-
 % une forme du nom de la notation : le premier mot de K et celui de Kn ont un préfixe commun d'au moins 4 lettres qui couvre
 % au moins la longueur du plus court moins 2 (NERO / NERON, HOMER / HOMERE, AUGUSTUS / AUGUSTE, FULVIA / FULVIE)
 forme_du_nom([Kn], K) :-
-    mots_de_kn(Kn, Bs0), sans_mots_du_possesseur(Kn, Bs0, [B|_]),       % R-P : le possesseur n'est pas un mot de Kn
-    premier_mot(K, A),
-    meme_forme(A, B).
+    mots_de_kn(Kn, Bs0), sans_mots_du_possesseur(Kn, Bs0, Bs),          % R-P : le possesseur n'est pas un mot de Kn
+    forme_du_premier_mot(Bs, K).
+% D-d (R-K) : comme avant R-P, sur le nom entier, possesseur compris (docs/CAMPAGNE_B_RP.md, § 6)
+forme_du_nom_entier([Kn], K) :- mots_de_kn(Kn, Bs), forme_du_premier_mot(Bs, K).
+forme_du_premier_mot([B|_], K) :- premier_mot(K, A), meme_forme(A, B).
 % deux mots dont l'un est une forme de l'autre au sens de D-a
 meme_forme(A, B) :-
     atom_codes(A, As), atom_codes(B, Bs), prefixe_commun(As, Bs, P),
@@ -605,15 +607,13 @@ mots_cles_de_la_personne(N, Kn, Kc) :-
     sort(Kc0, Kc).
 % les noms de la personne que les mots clés de la langue L2 apportent (R-K appliquée)
 mots_cles_de_la_langue(N, L2, Kn, Kc) :-
-    findall(Mc, iconclass:mot_cle(N, L2, Mc), Mcs), possesseur(N, Kn, P), noms_des_mots_cles(Kn, P, Mcs, Kc).
-% Mcs : les mots clés d'une notation dans une langue ; P : son possesseur (possesseur/3) ; Kc : les noms de la personne
-% qu'ils apportent. R-P : « X (St) » n'est pas compté comme une autre personne quand X est le possesseur.
-noms_des_mots_cles(Kn, P, Mcs, Kc) :-
+    findall(Mc, iconclass:mot_cle(N, L2, Mc), Mcs), noms_des_mots_cles(Kn, Mcs, Kc).
+% Mcs : les mots clés d'une notation dans une langue ; Kc : les noms de la personne qu'ils apportent
+noms_des_mots_cles(Kn, Mcs, Kc) :-
     findall(K-S-A, mot_cle_nom(Kn, Mcs, K, S, A), Ms),
-    findall(K, ( member(K-saint-_, Ms), \+ forme_du_nom(Kn, K), \+ nomme_le_possesseur(P, K) ), Comptes0),
-    sort(Comptes0, Comptes),
+    findall(K, ( member(K-saint-_, Ms), \+ forme_du_nom_entier(Kn, K) ), Comptes0), sort(Comptes0, Comptes),
     (   nomme_plusieurs_personnes(Kn, Comptes) -> Groupe = oui ; Groupe = non ),
-    findall(K, ( member(K-S-adm, Ms), ( Groupe == non ; S \== saint ; forme_du_nom(Kn, K) ) ), Kc0),
+    findall(K, ( member(K-S-adm, Ms), ( Groupe == non ; S \== saint ; forme_du_nom_entier(Kn, K) ) ), Kc0),
     sort(Kc0, Kc).
 % un mot clé « Nom (rôle) » : la clé K du nom, S = saint si le rôle est un titre de saint (A3), A = adm si c'est un nom de
 % la personne (nom_de_la_personne/3)
@@ -641,8 +641,8 @@ premier_segment(Ws, Ws).
 % ou le mot qui précède le lien (« R OF X »). Kn est lu segment par segment (les virgules) : « AEDON, WIFE OF ZETHUS »,
 % « SWIFT, GULLIVER'S TRAVELS ». Un mot de X n'est ni d'une classe fermée ni un nom commun (§ 6) ; un titre de saint
 % n'entre pas dans X : « OF THE ROUND TABLE » n'a pas de X.
-% X est le possesseur : ses mots ne sont pas des mots de Kn (règle 2, D-a, D-c, D-d, meme_personne/2), ses clés sont
-% retirées de la liste (sans_possesseur/4), et R-K ne le compte pas comme une autre personne (§ 6).
+% X est le possesseur : ses mots ne sont pas des mots de Kn (règle 2, D-a, D-c, meme_personne/2) et ses clés sont
+% retirées de la liste (sans_possesseur/4). R-K, D-d compris, s'applique comme avant R-P (§ 6).
 % La traduction de R (§ 6) : un mot du même synset nominal, de WordNet (anglais) ou de WOLF (français). WOLF
 % (ressources:wolf/2) doit être chargé dès qu'il est consulté : son absence lève une erreur, il n'y a pas de repli.
 

@@ -75,8 +75,8 @@ servi au diagnostic est faite par le fil du banc comparatif avant intégration.
   contrôlée sur la base à chaque reconstruction).
 - **Clé qui contient R** : une clé qui contient R ou sa traduction (« FILIPPO FILS ») est un nom relationnel et n'est
   jamais retirée par R-P.
-- **D-d et X** : un mot clé « X (St) » n'est pas compté comme une autre personne pour R-K quand X est le possesseur
-  (pas de retrait en chaîne d'une autre personne par R-K à cause de X).
+- **D-d et X : retiré (25/12).** Ce point contredisait I-P1 (retrait pur) : en gardant une autre personne que R-K
+  retirait avant, il ajoutait une clé. R-K s'applique comme avant le lot ; aucun cas dans la base.
 - **Limite déclarée : rappel.** Une notation relationnelle n'a plus que le nom « X'S R » : un texte qui dit « la femme de
   Dion » ne la désigne plus par « Dion ». La représentation fidèle est relationnelle (individu p tel que wife(p) et p
   relié à un individu nommé Dion) ; elle relève de la compilation des rôles et sera proposée au fil qui les attribue.

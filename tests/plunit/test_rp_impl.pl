@@ -189,9 +189,14 @@ test(ne_contient_pas_r, [forall(member(K, ['THOMSON', 'PERSON', 'SONG'])), fail]
 test(traduction_remplit_la_condition, [true(Ks == ['FILS DE FILIPPE'])]) :-
     N = '82A(FILIPPO\'S SON)', fiche(N, 'Filippo \'s son', 'le fils de Filippe', [], []),
     definitions:sans_possesseur(N, ['FILIPPO\'S SON'], ['FILIPPO', 'FILS DE FILIPPE'], Ks).
-% (3) « X (St) » n'est pas une autre personne pour R-K : Andrea, seule autre personne, reste
-test(dd_x_pas_une_autre_personne, [true(Ks == ['ANDREA', 'FILIPPO\'S SON'])]) :-
+% (3) R-K s'applique comme avant le lot : « X'S R », X est une forme du premier mot de Kn (D-d), Andrea reste
+test(rk_comme_avant_genitif, [true(Ks == ['ANDREA', 'FILIPPO\'S SON'])]) :-
     N = '82A(FILIPPO\'S SON)', fiche(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)')]),
+    liste(N, en, Ks).
+% « R OF X » : X n'est pas une forme du premier mot de Kn, « X (St) » et « Andrea (St) » font deux personnes : R-K retire les
+% deux, comme avant le lot (I-P1 : aucune clé gardée que R-K retirait)
+test(rk_comme_avant_r_of_x, [true(Ks == ['SON OF FILIPPO'])]) :-
+    N = '82A(SON OF FILIPPO)', fiche(N, 'a youth', 'un jeune', [], [kw(en, 'Filippo (St)'), kw(en, 'Andrea (St)')]),
     liste(N, en, Ks).
 % deux vraies autres personnes : R-K s'applique comme avant
 test(dd_deux_autres_personnes, [true(Ks == ['FILIPPO\'S SON'])]) :-
