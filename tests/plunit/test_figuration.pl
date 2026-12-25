@@ -1,4 +1,4 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner : les règles F1 à F5 (docs/FIGURATION_ET_MENTION.md, 1.1),
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner : les règles F1 à F5 (docs/FIGURATION_ET_MENTION.md, 1.2),
     écrites d'après la seule spécification, avant et sans l'implémentation. Les analyses en dépendances sont faites à la
     main (sans analyseur) et le K est minuscule (synsets injectés), comme tests/plunit/test_surete_lecteur.pl. Toutes
     les phrases sont inventées.
@@ -19,7 +19,11 @@
           sens n'atteste une partie, une représentation ou un contenant (« qu'aucun sens du mot n'atteste l'inverse ») ;
       B3  la coréférence de F5 par le seul fait coref (apposition, attribut), sans même nom ni même lemme : l'apposé d'un
           complément supposé est-il « figuré par ailleurs » ? ;
-      B4  l'amod nominalisé d'un nom de texte (pas d'analyse à la main sûre).
+      B4  l'amod nominalisé d'un nom de texte (pas d'analyse à la main sûre) ;
+      B5  F3, puce 1 (partage du statut de l'œuvre) : la spécification n'y filtre pas les prépositions ; noté pour la
+          suite ;
+      B6  « is lost » analysé comme passif du verbe « lose » (VERB) : la 1.2 retire le verbe de la classe mais garde
+          l'adjectif « lost » ; seules les analyses adjectivales et les emplois actifs du verbe sont testés.
 
     Graines du générateur : 20261225 (fixée) et OEDIPAMAAS_GRAINE_FIGURATION (7 par défaut), affichées.  */
 :- use_module('../../oedipamaas/socle/interpretation').
@@ -57,12 +61,12 @@ racine(representer,               200000010).
 racine(communiquer,               S) :- vb(S, 'verb.communication', _, _, _).
 racine(non_visible,               200000030).
 racine(non_visible,               200000031).
-racine(non_visible,               200000032).
 racine(non_visible,               200000034).
 racine(representer,               200000029).                             % « illustrate » : aussi verb.communication (A10)
 racine(non_visible,               300000010).
 racine(non_visible,               300000020).
 racine(non_visible,               300000030).
+racine(non_visible,               300000040).                             % « lost » (adjectif, 1.2)
 
 % les racines nominales
 n(100000010, 'noun.artifact', [], [representation], ['représentation']).
@@ -83,6 +87,15 @@ n(100000108, 'noun.artifact', [100000010], [sheet], [feuille]).
 % les parties de l'œuvre
 n(100000111, 'noun.location', [100000020], [margin], [marge]).
 n(100000112, 'noun.location', [100000020], [corner], [coin]).
+% 1.2 : des noms qui ont AUSSI un sens de la classe (sens ajoutés au K pour que le possessif seul décide)
+n(100000109, 'noun.artifact', [100000010], [study], ['étude']).
+n(100000113, 'noun.location', [100000020], [shoulder], ['épaule']).
+n(100000226, 'noun.body', [], [shoulder], ['épaule']).
+n(100000335, 'noun.artifact', [], [study], ['étude']).
+n(100000211, 'noun.person', [], [shepherd], [berger]).
+n(100000212, 'noun.person', [], [guard], [garde]).
+n(100000418, 'noun.animal', [], [lamb], [agneau]).
+n(100000419, 'noun.object', [], [part], [partie]).
 % les textes
 n(100000121, 'noun.communication', [100000030], [note], [note]).
 n(100000122, 'noun.communication', [100000030], [manual], [manuel]).
@@ -167,18 +180,19 @@ vb(200000030, 'verb.perception', [], [hide, conceal], [cacher]).
 vb(200000031, 'verb.change', [], [erase, efface], [effacer]).
 vb(200000032, 'verb.possession', [], [lose], [perdre]).
 vb(200000033, 'verb.contact', [200000030], [bury], [enfouir]).           % troponyme de « hide »
-vb(200000034, 'verb.motion', [], [disappear, vanish], ['disparaître']).
+vb(200000034, 'verb.motion', [], [disappear, vanish, leave], ['disparaître', partir, manquer]).   % sens de disparition
 vb(200000035, 'verb.change', [200000034], [die], [mourir]).               % troponyme de « disappear »
 % les autres verbes des phrases ont un sens, hors de la classe « communiquer » (aucun verbe sans sens : « tous ses
 % sens » n'est pas vrai à vide)
 vb(200000040, 'verb.stative', [],
    [hang, lie, sleep, sing, stand, hold, carry, return, pray, ask],
-   [accrocher, pendre, reposer, poser, orner, tourmenter, retentir, prier, ignorer, dormir]).
+   [accrocher, pendre, reposer, poser, orner, tourmenter, retentir, prier, ignorer, dormir, porter, travailler]).
 
 adj(300000010, a, [illegible], [illisible]).
 adj(300000011, s, [undecipherable], ['indéchiffrable']).                 % satellite de « illegible » (sim)
 adj(300000020, a, [hidden], ['caché']).
 adj(300000030, a, [invisible, absent, missing], [invisible, absent]).
+adj(300000040, a, [lost], [perdu]).
 
 % le seul prédicat de préparation : il remplace les racines et les faits de K, et rend les racines d'avant
 preparer_k(Avant) :-
@@ -461,8 +475,7 @@ cas(f4_key_hidden, en, 'A key is hidden in a sleeve.', [[
     w(a, a, 'DET', ['Definite'='Ind'], 7, det), w(sleeve, sleeve, 'NOUN', [], 4, obl)]]).
 cas(f4_hand_lost, en, 'The left hand is lost.', [[
     w('The', the, 'DET', ['Definite'='Def'], 3, det), w(left, left, 'ADJ', [], 3, amod),
-    w(hand, hand, 'NOUN', [], 5, 'nsubj:pass'), w(is, be, 'AUX', [], 5, 'aux:pass'),
-    w(lost, lose, 'VERB', ['VerbForm'='Part'], 0, root)]]).
+    w(hand, hand, 'NOUN', [], 5, nsubj), w(is, be, 'AUX', [], 5, cop), w(lost, lost, 'ADJ', [], 0, root)]]).
 cas(f4_hidden_dagger, en, 'A man holds a hidden dagger.', [[
     w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(man, man, 'NOUN', [], 3, nsubj), w(holds, hold, 'VERB', [], 0, root),
     w(a, a, 'DET', ['Definite'='Ind'], 6, det), w(hidden, hide, 'VERB', ['VerbForm'='Part'], 6, amod),
@@ -797,6 +810,67 @@ cas(f5_roue_inversee, en, 'The cart of a wheel is broken.', [[
     w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(wheel, wheel, 'NOUN', [], 2, nmod), w(is, be, 'AUX', [], 7, cop),
     w(broken, broken, 'ADJ', [], 0, root)]]).
 
+% ---- spécification 1.2
+% F2 : « son », « sa », « ses » ne marquent pas l'humain ; les mêmes noms avec un défini le déclenchent
+cas(f2_berger, fr, 'Un berger porte un agneau sur ses épaules.', [[
+    w('Un', un, 'DET', ['Definite'='Ind'], 2, det), w(berger, berger, 'NOUN', [], 3, nsubj),
+    w(porte, porter, 'VERB', [], 0, root), w(un, un, 'DET', ['Definite'='Ind'], 5, det), w(agneau, agneau, 'NOUN', [], 3, obj),
+    w(sur, sur, 'ADP', [], 8, case), w(ses, son, 'DET', ['Number'='Plur', 'Person'='3', 'Poss'='Yes', 'PronType'='Prs'], 8, det),
+    w('épaules', 'épaule', 'NOUN', ['Number'='Plur'], 3, obl)]]).
+cas(f2_jerome, fr, 'Saint Jérôme travaille dans son étude.', [[
+    w('Saint', saint, 'PROPN', [], 3, nsubj), w('Jérôme', 'Jérôme', 'PROPN', [], 1, 'flat:name'),
+    w(travaille, travailler, 'VERB', [], 0, root), w(dans, dans, 'ADP', [], 6, case),
+    w(son, son, 'DET', ['Person'='3', 'Poss'='Yes', 'PronType'='Prs'], 6, det), w('étude', 'étude', 'NOUN', [], 3, obl)]]).
+cas(f2_son_cadre, fr, 'Son cadre est doré.', [[
+    w('Son', son, 'DET', ['Person'='3', 'Poss'='Yes', 'PronType'='Prs'], 2, det), w(cadre, cadre, 'NOUN', [], 4, nsubj),
+    w(est, 'être', 'AUX', [], 4, cop), w('doré', 'doré', 'ADJ', [], 0, root)]]).
+cas(f2_ses_marges, fr, 'Ses marges sont larges.', [[
+    w('Ses', son, 'DET', ['Number'='Plur', 'Person'='3', 'Poss'='Yes', 'PronType'='Prs'], 2, det),
+    w(marges, marge, 'NOUN', ['Number'='Plur'], 4, nsubj), w(sont, 'être', 'AUX', [], 4, cop),
+    w(larges, large, 'ADJ', ['Number'='Plur'], 0, root)]]).
+cas(f2_les_epaules, fr, 'Les épaules sont larges.', [[
+    w('Les', le, 'DET', ['Definite'='Def', 'Number'='Plur'], 2, det), w('épaules', 'épaule', 'NOUN', ['Number'='Plur'], 4, nsubj),
+    w(sont, 'être', 'AUX', [], 4, cop), w(larges, large, 'ADJ', ['Number'='Plur'], 0, root)]]).
+cas(f2_cette_etude, fr, 'Cette étude est sombre.', [[
+    w('Cette', ce, 'DET', ['PronType'='Dem'], 2, det), w('étude', 'étude', 'NOUN', [], 4, nsubj),
+    w(est, 'être', 'AUX', [], 4, cop), w(sombre, sombre, 'ADJ', [], 0, root)]]).
+
+% F4 : le sujet d'un intransitif fini n'est pas retiré, même si le verbe a un sens de disparition
+cas(f4_guard_leaves, en, 'The guard leaves.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(guard, guard, 'NOUN', [], 3, nsubj),
+    w(leaves, leave, 'VERB', [], 0, root)]]).
+cas(f4_garde_part, fr, 'Le garde part.', [[
+    w('Le', le, 'DET', ['Definite'='Def'], 2, det), w(garde, garde, 'NOUN', [], 3, nsubj),
+    w(part, partir, 'VERB', [], 0, root)]]).
+cas(f4_clef_manque, fr, 'Une clef manque.', [[
+    w('Une', un, 'DET', ['Definite'='Ind'], 2, det), w(clef, clef, 'NOUN', [], 3, nsubj),
+    w(manque, manquer, 'VERB', [], 0, root)]]).
+% le même verbe au participe, modifiant un nom : retiré
+cas(f4_vanished_key, en, 'A vanished key lies on a table.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 3, det), w(vanished, vanish, 'VERB', ['VerbForm'='Part'], 3, amod),
+    w(key, key, 'NOUN', [], 4, nsubj), w(lies, lie, 'VERB', [], 0, root), w(on, on, 'ADP', [], 7, case),
+    w(a, a, 'DET', ['Definite'='Ind'], 7, det), w(table, table, 'NOUN', [], 4, obl)]]).
+% F4 : « lost » adjectif ; le verbe « lose » ne compte pas
+cas(f4_lower_part, en, 'The lower part is lost.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 3, det), w(lower, lower, 'ADJ', [], 3, amod),
+    w(part, part, 'NOUN', [], 5, nsubj), w(is, be, 'AUX', [], 5, cop), w(lost, lost, 'ADJ', [], 0, root)]]).
+cas(f4_partie_perdue, fr, 'La partie basse est perdue.', [[
+    w('La', le, 'DET', ['Definite'='Def'], 2, det), w(partie, partie, 'NOUN', [], 5, nsubj),
+    w(basse, bas, 'ADJ', [], 2, amod), w(est, 'être', 'AUX', [], 5, cop), w(perdue, perdu, 'ADJ', [], 0, root)]]).
+cas(f4_lost_letter, en, 'A man holds a lost letter.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(man, man, 'NOUN', [], 3, nsubj), w(holds, hold, 'VERB', [], 0, root),
+    w(a, a, 'DET', ['Definite'='Ind'], 6, det), w(lost, lost, 'ADJ', [], 6, amod), w(letter, letter, 'NOUN', [], 3, obj)]]).
+cas(f4_loses_battle, en, 'He loses a battle.', [[
+    w('He', he, 'PRON', [], 2, nsubj), w(loses, lose, 'VERB', [], 0, root), w(a, a, 'DET', ['Definite'='Ind'], 4, det),
+    w(battle, battle, 'NOUN', [], 2, obj)]]).
+cas(f4_perd_bataille, fr, 'Il perd une bataille.', [[
+    w('Il', il, 'PRON', [], 2, nsubj), w(perd, perdre, 'VERB', [], 0, root), w(une, un, 'DET', ['Definite'='Ind'], 4, det),
+    w(bataille, bataille, 'NOUN', [], 2, obj)]]).
+cas(f4_has_lost_battle, en, 'A man has lost a battle.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(man, man, 'NOUN', [], 4, nsubj), w(has, have, 'AUX', [], 4, aux),
+    w(lost, lose, 'VERB', ['VerbForm'='Part'], 0, root), w(a, a, 'DET', ['Definite'='Ind'], 6, det),
+    w(battle, battle, 'NOUN', [], 4, obj)]]).
+
 % les phrases sans marqueur de récit (le chemin historique et le chemin du noyau les lisent de même)
 sans_marqueur(Id) :- cas(Id, _, _, _), \+ sub_atom(Id, 0, _, _, d_selon).
 
@@ -853,9 +927,18 @@ test(f2_s2_outside_the_picture) :- verifier(f2_outside, [f2], [e_1_3-non_affirme
 test(f2_s2_demonstratif) :- verifier(f2_this_painting, [f2], [e_1_2-non_affirme]).
 % F2, § 2 : possessif de l'œuvre
 test(f2_s2_possessif) :- verifier(f2_its_margin, [f2], [e_1_2-non_affirme]).
-% F2, § 2 (1.1) : possessif de troisième personne non humain en français (« sa ») ; contre-exemples : un possessif
-% humain (« his ») ou de première personne (« my ») n'est pas un défini de la règle
-test(f2_s2_possessif_fr) :- verifier(f2_sa_marge, [f2], [e_1_2-non_affirme]).
+% F2, § 2 (1.2) : « son », « sa », « ses » ne marquent pas l'humain : ils ne déclenchent pas F2, même quand le nom a un
+% sens de la classe. Contre-exemples : « its » (ci-dessus), et les mêmes noms avec un défini ou un démonstratif
+test(f2_s2_possessif_francais_sa) :- toutes(R), verifier(f2_sa_marge, R, [e_1_2-figure]), identique(f2_sa_marge, R).
+test(f2_s2_possessif_francais_son) :- toutes(R), identique(f2_son_cadre, R).
+test(f2_s2_possessif_francais_ses_epaules) :-
+    toutes(R), verifier(f2_berger, R, [e_1_8-figure]), identique(f2_berger, R).
+test(f2_s2_possessif_francais_son_etude) :-
+    toutes(R), verifier(f2_jerome, R, [e_1_6-figure]), identique(f2_jerome, R).
+test(f2_s2_limite_possessif_francais_pluriel) :- identique(f2_ses_marges, [f2]).
+test(f2_s2_defini_les_epaules) :- verifier(f2_les_epaules, [f2], [e_1_2-non_affirme]).
+test(f2_s2_demonstratif_cette_etude) :- verifier(f2_cette_etude, [f2], [e_1_2-non_affirme]).
+% contre-exemples : un possessif humain ou de première personne
 test(f2_s2_possessif_humain) :- identique(f2_c_his_frame, [f2]).
 test(f2_s2_possessif_premiere_personne) :- identique(f2_c_my_frame, [f2]).
 % F2, § 2 : en français (« la marge », « le cadre »)
@@ -990,7 +1073,20 @@ test(f4_s3_limite_troponyme_de_hide) :- identique(f4_troponyme, [f4]).
 test(f4_s3_troponyme_dying_man) :- toutes(R), identique(f4_c_dying, R).
 test(f4_s3_troponyme_has_died) :- toutes(R), identique(f4_c_died, R).
 % F4, § 2 (1.1) : sujet d'un intransitif (« has disappeared ») ; objet d'un verbe actif (en, fr)
-test(f4_s2_intransitif) :- verifier(f4_disparu, [f4], [e_1_2-non_affirme]).
+% F4, § 2 (1.2) : le sujet d'un intransitif fini n'en est pas, même si le verbe a un sens de disparition
+test(f4_s2_intransitif_has_disappeared) :- toutes(R), identique(f4_disparu, R).
+test(f4_s2_intransitif_the_guard_leaves) :- toutes(R), identique(f4_guard_leaves, R).
+test(f4_s2_intransitif_le_garde_part) :- toutes(R), identique(f4_garde_part, R).
+test(f4_s2_intransitif_une_clef_manque) :- toutes(R), identique(f4_clef_manque, R).
+% (cas limite) le même sens au participe, nom modifié : retiré
+test(f4_s2_limite_participe_de_disparition) :- verifier(f4_vanished_key, [f4], [e_1_3-non_affirme, e_1_7-figure]).
+% F4, § 2 et § 3 (1.2) : l'adjectif « lost » (« perdu ») retire ; le verbe « lose » (« perdre ») non
+test(f4_s2_adjectif_lost_lower_part) :- verifier(f4_lower_part, [f4], [e_1_3-non_affirme]).
+test(f4_s2_adjectif_perdue) :- verifier(f4_partie_perdue, [f4], [e_1_2-non_affirme]).
+test(f4_s2_adjectif_lost_epithete) :- verifier(f4_lost_letter, [f4], [e_1_6-non_affirme, e_1_2-figure]).
+test(f4_s2_verbe_loses_a_battle) :- toutes(R), verifier(f4_loses_battle, R, [e_1_4-figure]), identique(f4_loses_battle, R).
+test(f4_s2_verbe_perd_une_bataille) :- toutes(R), identique(f4_perd_bataille, R).
+test(f4_s2_limite_has_lost_a_battle) :- toutes(R), identique(f4_has_lost_battle, R).
 test(f4_s2_objet_actif_en) :- verifier(f4_hides, [f4], [e_1_5-non_affirme, e_1_2-figure]).
 test(f4_s2_objet_actif_fr) :- verifier(f4_cache_fr, [f4], [e_1_5-non_affirme, e_1_2-figure]).
 % F4, § 2 (1.1, contre-exemple) : « couvert » n'est pas non visible : « covered with flowers » montre les fleurs
@@ -1254,6 +1350,7 @@ predicat(Js) :-
     forme_au_hasard(F2),
     random_member(P, [obj(show, shows), obj(mention, mentions), obj(write, writes), obj(hold, holds), intr(sleep, sleeps),
                       obj(hide, hides), obj(illustrate, illustrates), intr(disappear, disappears), intr(die, dies),
+                      obj(lose, loses), intr(leave, leaves), attribut(lost),
                       passif(hide, hidden), passif(lose, lost), passif(cover, covered), attribut(empty),
                       attribut(illegible), attribut(missing), attribut(invisible)]),
     predicat_(P, F2, Js).
@@ -1310,14 +1407,19 @@ tirage_f3_prep(Texte, Ws, C, Attendu) :-
           j(v, lies, lie, 'VERB', [], 0, root)],
     determinant(D, Tr), numeroter(Js, Texte, Ws), indice(Ws, X, nmod, C).
 
-% F4 (§ 2) : thème d'un prédicat de non-visibilité (passif, actif, intransitif) : non_affirme ; « die » (troponyme),
-% « cover » et « hold » : inchangé
+% F4 (§ 2, 1.2) : thème d'un prédicat de non-visibilité (passif, objet actif, attribut « lost ») : non_affirme ; sujet
+% d'un intransitif fini, verbe « lose », « die » (troponyme), « cover » et « hold » : inchangé
 tirage_f4(Texte, Ws, E, Attendu) :-
     random_member(N, [man, monk, coin, key, dog, boy]),
     random_member(Attendu-K, [non_affirme-passif(hide, hidden), non_affirme-actif(hide, hides),
-                              non_affirme-intr(disappear, disappears), inchange-intr(die, dies),
-                              inchange-passif(cover, covered), inchange-actif(hold, holds)]),
+                              non_affirme-passif(erase, erased), non_affirme-attribut(lost),
+                              inchange-intr(disappear, disappears), inchange-intr(leave, leaves),
+                              inchange-intr(die, dies), inchange-passif(cover, covered),
+                              inchange-actif(hold, holds), inchange-actif(lose, loses)]),
     f4_(K, N, Js, Rel), numeroter(Js, Texte, Ws), indice(Ws, N, Rel, E).
+f4_(attribut(A), N, Js, nsubj) :-
+    Js = [j(d, the, the, 'DET', ['Definite'='Def'], g, det), j(g, N, N, 'NOUN', [], v, nsubj),
+          j(x, is, be, 'AUX', [], v, cop), j(v, A, A, 'ADJ', [], 0, root)].
 f4_(passif(L, Fo), N, Js, 'nsubj:pass') :-
     Js = [j(d, a, a, 'DET', ['Definite'='Ind'], g, det), j(g, N, N, 'NOUN', [], v, 'nsubj:pass'),
           j(x, is, be, 'AUX', [], v, 'aux:pass'), j(v, Fo, L, 'VERB', ['VerbForm'='Part'], 0, root)].
@@ -1350,6 +1452,66 @@ tirage_f5(Texte, Ws, C, Attendu) :-
     append(Ss, [j(x, is, be, 'AUX', [], v, cop), j(v, pale, pale, 'ADJ', [], 0, root)], Js), numeroter(Js, Texte, Ws),
     ( K == of -> Rel = nmod ; Rel = 'nmod:poss' ), indice(Ws, P, Rel, C).
 
+% F2 (§ 2, 1.2) : un nom de la classe, sans antécédent, sous un défini, un démonstratif ou « its » : non_affirme ; sous
+% « son », « sa », « ses », « his », « her », « my » : inchangé. En sujet d'un attribut ou dans un complément de lieu.
+determinant_f2(fr, sing, Attendu, D, Le, Tr) :-
+    random_member(Attendu-K, [non_affirme-def, non_affirme-dem, inchange-poss]),
+    random_member(G-N, [f-marge, m-cadre, m-coin, m-tableau, f-gravure, f-'étude', f-'épaule', f-feuille]),
+    D = G-N-K, det_fr(K, G, N, Le, Tr).
+determinant_f2(fr, plur, Attendu, D, Le, Tr) :-
+    random_member(Attendu-K, [non_affirme-def, non_affirme-dem, inchange-poss]),
+    random_member(N, [marge, cadre, coin, gravure, 'étude', 'épaule', feuille]),
+    D = p-N-K, det_fr_pl(K, Le, Tr).
+det_fr(def, _, _, le, ['Definite'='Def']).
+det_fr(dem, _, _, ce, ['PronType'='Dem']).
+det_fr(poss, _, _, son, ['Person'='3', 'Poss'='Yes', 'PronType'='Prs']).
+det_fr_pl(def, le, ['Definite'='Def', 'Number'='Plur']).
+det_fr_pl(dem, ce, ['Number'='Plur', 'PronType'='Dem']).
+det_fr_pl(poss, son, ['Number'='Plur', 'Person'='3', 'Poss'='Yes', 'PronType'='Prs']).
+voyelle(N) :- sub_atom(N, 0, 1, _, C), memberchk(C, [a, e, i, o, u, 'é']).
+
+forme_fr(G-N-def, F) :- ( G == p -> F = 'Les' ; voyelle(N) -> F = 'L\'' ; G == m -> F = 'Le' ; F = 'La' ).
+forme_fr(G-N-dem, F) :- ( G == p -> F = 'Ces' ; G == f -> F = 'Cette' ; voyelle(N) -> F = 'Cet' ; F = 'Ce' ).
+forme_fr(G-N-poss, F) :- ( G == p -> F = 'Ses' ; G == m -> F = 'Son' ; voyelle(N) -> F = 'Son' ; F = 'Sa' ).
+
+tirage_f2(La, Texte, Ws, E, Attendu) :-
+    random_member(La, [fr, en]), random_member(Pos, [sujet, lieu]),
+    tirage_f2_(La, Pos, Attendu, Det, Nom, Js0),
+    ( Pos == sujet -> Rel = nsubj ; Rel = obl ),
+    phrase_f2(La, Pos, Det, Nom, Rel, Js0, Js),
+    numeroter(Js, Texte, Ws), Nom = n(_, L, _), indice(Ws, L, Rel, E).
+tirage_f2_(fr, Pos, Attendu, d(F, Le, Tr), n(Forme, N, Nb), []) :-
+    random_member(Nb, [sing, plur]),
+    determinant_f2(fr, Nb, Attendu, D, Le, Tr), D = _-N-_,
+    forme_fr(D, F0), ( Pos == sujet -> F = F0 ; downcase_atom(F0, F) ),
+    ( Nb == sing -> Forme = N ; N == tableau -> Forme = tableaux ; atom_concat(N, s, Forme) ).
+tirage_f2_(en, Pos, Attendu, d(F, Le, Tr), n(N, N, sing), []) :-
+    random_member(Attendu-Le-Tr,
+                  [non_affirme-the-['Definite'='Def'], non_affirme-this-['PronType'='Dem'],
+                   non_affirme-its-['Person'='3', 'Poss'='Yes', 'PronType'='Prs'],
+                   inchange-his-['Gender'='Masc', 'Person'='3', 'Poss'='Yes', 'PronType'='Prs'],
+                   inchange-her-['Gender'='Fem', 'Person'='3', 'Poss'='Yes', 'PronType'='Prs'],
+                   inchange-my-['Person'='1', 'Poss'='Yes', 'PronType'='Prs']]),
+    random_member(N, [margin, frame, corner, painting, woodcut, study, shoulder]),
+    ( Pos == sujet -> atom_chars(Le, [C|Cs]), upcase_atom(C, M), atom_chars(F, [M|Cs]) ; F = Le ).
+% relation du déterminant : det, sauf le possessif anglais (nmod:poss)
+phrase_f2(La, Pos, d(F, Le, Tr), n(Forme, N, Nb), Rel, _, Js) :-
+    ( La == en, memberchk('Poss'='Yes', Tr) -> C = 'PRON', R = 'nmod:poss' ; C = 'DET', R = det ),
+    Det = j(d, F, Le, C, Tr, g, R),
+    (   Pos == sujet
+    ->  copule(La, Nb, Cop, Lc, Adj, La_),
+        Js = [Det, j(g, Forme, N, 'NOUN', [], v, Rel), j(x, Cop, Lc, 'AUX', [], v, cop), j(v, Adj, La_, 'ADJ', [], 0, root)]
+    ;   dormeur(La, D0, L0, Ho, V, Lv, Sous),
+        Js = [j(s0, D0, L0, 'DET', ['Definite'='Ind'], s, det), j(s, Ho, Ho, 'NOUN', [], v, nsubj),
+              j(v, V, Lv, 'VERB', [], 0, root), j(p, Sous, Sous, 'ADP', [], g, case), Det,
+              j(g, Forme, N, 'NOUN', [], v, Rel)]
+    ).
+copule(fr, sing, est, 'être', sombre, sombre).
+copule(fr, plur, sont, 'être', sombres, sombre).
+copule(en, sing, is, be, dark, dark).
+dormeur(fr, 'Un', un, homme, dort, dormir, sous).
+dormeur(en, 'A', a, man, sleeps, sleep, under).
+
 tirages(N, G, But) :- set_random(seed(G)), forall(between(1, N, _), But).
 
 :- begin_tests(figuration_generateur, [setup(preparer_k(A)), cleanup(restaurer_k(A))]).
@@ -1378,6 +1540,15 @@ test(gen_f5_s2) :-
                      ( Attendu == figure -> M1 = affirme ; M1 = non_affirme ),
                      (   q(P, M, Pol) == q(represente, M1, pos) -> true
                      ;   throw(error(f5_viole(graine(G), T, attendu(M1), obtenu(P, M, Pol)), _))
+                     ) ))).
+test(gen_f2_s2_determinants) :-
+    graines(Gs),
+    forall(member(G, Gs),
+           tirages(200, G,
+                   ( tirage_f2(La, T, Ws, E, Attendu),
+                     lire_analyse(noyau, La, T, [Ws], F0), lire_analyse([f2], La, T, [Ws], Fs),
+                     (   qualifs(F0, E, q(represente, affirme, pos)), attendu(Fs, F0, E, Attendu) -> true
+                     ;   throw(error(propriete_violee(f2, graine(G), T, attendu(Attendu)), _))
                      ) ))).
 test(gen_f3_s2_verbes) :- propriete_tiree(tirage_f3_verbe, f3).
 test(gen_f3_s2_prepositions) :- propriete_tiree(tirage_f3_prep, f3).
@@ -1408,3 +1579,21 @@ test(gen_le_generateur_exerce_les_regles) :-
            )).
 
 :- end_tests(figuration_generateur).
+
+% ------------------------------------------------------------------------------------------------------------------
+% la ressource réelle (§ 3, 1.2), sans le K injecté. Les synsets sont ceux de WordNet 3.0 (wn_s.pl), relevés à part.
+
+verbe_lose(S) :-
+    member(S, [200204872, 201099592, 201113806, 201503101, 201795082, 202127853, 202197091, 202287618, 202287789,
+               202288155, 202288828]).
+adjectif_lost(S) :-
+    member(S, [301449564, 301450969, 301452266, 300535170, 301230616, 301684133, 301766133, 301956855, 302419159]).
+
+:- begin_tests(figuration_ressource).
+
+test(s3_non_visible_sans_le_verbe_lose) :-
+    findall(S, ( verbe_lose(S), figuration_lexique:racine_figuration(non_visible, S) ), L), L == [].
+test(s3_non_visible_avec_l_adjectif_lost, [nondet]) :-
+    adjectif_lost(S), figuration_lexique:racine_figuration(non_visible, S).
+
+:- end_tests(figuration_ressource).
