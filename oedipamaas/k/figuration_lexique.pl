@@ -1,4 +1,4 @@
-/*  La ressource lexicale de la figuration (docs/FIGURATION_ET_MENTION.md 1.1, § 3) : des FAITS sur des sens, jamais sur des formes.
+/*  La ressource lexicale de la figuration (docs/FIGURATION_ET_MENTION.md 1.2, § 3) : des FAITS sur des sens, jamais sur des formes.
 
     Chaque classe est définie par des synsets racines de WordNet 3.0, déclarés un à un avec leur glose et leur raison. Les classes
     de noms (et `representer`) sont fermées par hyponymie (wordnet:hyp/2). Les classes qui retirent un appui par le verbe ou
@@ -132,10 +132,7 @@ racine_figuration(non_visible, 200479391).                 % erase, wipe out
 racine_figuration(non_visible, 201254324).                 % wear away, wear off
 % « become ground down or deteriorate »
 racine_figuration(non_visible, 200275253).                 % erode, gnaw, gnaw at, eat at, wear away
-% « allow to go out of sight » : perdre de vue
-racine_figuration(non_visible, 202197091).                 % lose
-% « miss from one's possessions; lose sight of » : perdre de vue
-racine_figuration(non_visible, 202287618).                 % lose
+% le verbe « lose » n'est pas une racine (1.2) : « he loses a battle » montre la bataille ; seul l'adjectif « lost » compte
 % « cut off » (couper de la vue) : WordNet 3.0 n'a aucun synset de ce sens ; aucune racine (escaladé).
 
 % --- non_visible : adjectifs (et leurs satellites) ---------------------------------------------------------------------------
@@ -145,6 +142,9 @@ racine_figuration(non_visible, 302517265).                 % invisible, unseeabl
 racine_figuration(non_visible, 302517817).                 % concealed, hidden, out of sight
 % « (of handwriting, print, etc.) not legible »
 racine_figuration(non_visible, 301405214).                 % illegible
+% « no longer in your possession or control; unable to be found or recovered » : l'objet perdu. Les autres sens de « lost » ne sont
+% pas déclarés (pas gagné, condamné, désorienté, absorbé, non perçu)
+racine_figuration(non_visible, 301449564).                 % lost
 
 % --- contenant_ou_collection -------------------------------------------------------------------------------------------------
 % « any object that can be used to hold things »

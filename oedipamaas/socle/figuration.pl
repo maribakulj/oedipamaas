@@ -1,4 +1,4 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.1) : le statut des entités (règles F1
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.2) : le statut des entités (règles F1
     à F5) et la réécriture des qualificatifs `portee` et `modalite`, après les portées du discours, l'ancrage et le récit rapporté.
     Appelé par interpretation:interpreter/8 SEULEMENT avec l'option figuration(Regles).
 
@@ -206,16 +206,22 @@ themes_non_visibles(C, Statuts) :-
 
 predicat_non_visible(C, P) :-
     categorie(P, Cat), memberchk(Cat, ['VERB', 'ADJ']),
-    (   dans_la_classe(C, P, non_visible) -> true ; participe_adjectival(P), verbe_du_participe(C, P, non_visible) ).
+    (   dans_la_classe(C, P, non_visible) -> true
+    ;   participe_adjectival(P), ( verbe_du_participe(C, P, non_visible) -> true ; adjectif_du_participe(C, P, non_visible) )
+    ).
 
-% un participe rangé parmi les adjectifs avec le lemme de son verbe (« hidden », lemme « hide ») : les sens du verbe
+% un participe rangé parmi les adjectifs avec le lemme de son verbe (« hidden », lemme « hide ») : les sens du verbe, et ceux de
+% l'adjectif de même forme (« lost », lemme « lose » : seul l'adjectif est de la classe)
 participe_adjectival(P) :-
     categorie(P, 'ADJ'), lemme(P, L), forme_basse(P, F), F \== L, \+ trait(P, 'Degree', 'Cmp'), \+ trait(P, 'Degree', 'Sup').
 verbe_du_participe(C, P, Classe) :-
     once(( sens(C, P, v, S), classe_figuration(Classe, S) )).
+adjectif_du_participe(c(La, _, _, _, _), P, Classe) :-
+    forme_basse(P, F),
+    once(( sens_du_mot(La, a, F, S), classe_figuration(Classe, S) )).
 
-% le thème (§ 2, F4) : le sujet d'un attribut, d'un passif ou d'un intransitif, l'objet d'un verbe actif, le nom modifié par
-% l'adjectif ou le participe
+% le thème (§ 2, F4) : le sujet d'un attribut ou d'un passif, l'objet d'un verbe actif, le nom modifié par l'adjectif ou le
+% participe. Le sujet d'un intransitif fini n'en est pas (1.2) ; le passif est celui que pose l'analyse
 theme(C, P, X) :-
     C = c(_, _, Ts, _, _),
     enfant(Ts, P, S), rel(S, nsubj), sujet_theme(Ts, P, S), X = S.
@@ -231,10 +237,11 @@ theme(C, P, X) :-                                   % objet d'un verbe actif («
     C = c(_, _, Ts, _, _),
     categorie(P, 'VERB'), \+ passif(Ts, P),
     enfant(Ts, P, obj, X), \+ reflechi(X).
-theme(C, P, X) :-                                   % coordonné intransitif, sujet partagé (« he stands and vanishes »)
+theme(C, P, X) :-                                   % passif ou attribut coordonné, sujet partagé (« he stands and is hidden »)
     C = c(_, _, Ts, _, _),
-    rel(P, conj), intransitif(Ts, P), \+ enfant(Ts, P, nsubj, _),
-    tete(Ts, P, Q), categorie(Q, 'VERB'), enfant(Ts, Q, nsubj, X).
+    rel(P, conj), \+ enfant(Ts, P, nsubj, _),
+    ( passif(Ts, P), \+ enfant(Ts, P, obj, _) -> true ; enfant(Ts, P, cop, _) ),
+    tete(Ts, P, Q), enfant(Ts, Q, nsubj, X).
 theme(C, P, X) :-                                   % participiale intransitive (« a man hiding behind a curtain »)
     C = c(_, _, Ts, _, _),
     rel(P, acl), \+ relative(P), intransitif(Ts, P), \+ enfant(Ts, P, nsubj, _),
@@ -253,16 +260,13 @@ sujet_theme(Ts, P, S) :-
     (   rel_complete(S, 'nsubj:pass') -> true
     ;   categorie(P, 'ADJ') -> true
     ;   enfant(Ts, P, cop, _) -> true
-    ;   passif(Ts, P), \+ enfant(Ts, P, obj, _) -> true
-    ;   intransitif(Ts, P)
+    ;   passif(Ts, P), \+ enfant(Ts, P, obj, _)
     ).
 
-% un verbe actif sans objet ni complétive (un pronom réfléchi ne compte pas : « il se cache »). Dans une relative sans relatif exprimé
-% (« the coin she hides »), l'antécédent peut être l'objet manquant : on ne sait pas, rien n'est retiré du sujet
+% un verbe actif sans objet ni complétive (un pronom réfléchi ne compte pas : « il se cache »), pour la participiale
 intransitif(Ts, V) :-
     categorie(V, 'VERB'), \+ passif(Ts, V),
-    \+ ( enfant(Ts, V, X), rel(X, R), memberchk(R, [obj, iobj, ccomp]), \+ reflechi(X) ),
-    \+ ( relative(V), \+ ( enfant(Ts, V, Y), trait(Y, 'PronType', 'Rel') ) ).
+    \+ ( enfant(Ts, V, X), rel(X, R), memberchk(R, [obj, iobj, ccomp]), \+ reflechi(X) ).
 
 % un pronom réfléchi (classe fermée ; le modèle français ne pose pas le trait Reflex sur « se »)
 reflechi(X) :- trait(X, 'Reflex', 'Yes'), !.
@@ -470,11 +474,11 @@ posee(C, Zones, Statuts, E) :-
     position(T, S, I), \+ memberchk(z(S, I, _, _), Zones),
     \+ ( memberchk(f5, Regles), complement_qui_qualifie(C, T, H, G, P), \+ attestation(C, Zones, Statuts, T, H, G, P) ).
 
-% F2 : un déterminant défini ou démonstratif, ou un possessif qui peut être celui de l'œuvre
+% F2 : un déterminant défini ou démonstratif, ou le possessif « its » (les possessifs français ne marquent pas l'humain)
 defini(c(La, _, Ts, _, _), T) :-
     enfant(Ts, T, D), rel_complete(D, R),
     (   rel(D, det), determinant_defini(D) -> true
-    ;   memberchk(R, [det, 'det:poss', 'nmod:poss']), possessif_de_l_oeuvre(La, D)
+    ;   memberchk(R, [det, 'det:poss', 'nmod:poss']), La == en, forme_basse(D, its)
     ), !.
 
 determinant_defini(D) :-
@@ -483,10 +487,6 @@ determinant_defini(D) :-
     ;   trait(D, 'PronType', 'Dem') -> true
     ;   forme_basse(D, F), memberchk(F, [the, this, that, these, those, le, la, les, 'l\'', 'l’', ce, cet, cette, ces])
     ).
-
-% un possessif qui ne désigne pas une personne par sa forme : « its » ; « son », « sa », « ses » (ambigus en français)
-possessif_de_l_oeuvre(en, D) :- forme_basse(D, its).
-possessif_de_l_oeuvre(fr, D) :- forme_basse(D, F), memberchk(F, [son, sa, ses]).
 
 % --- F5 : le complément de nom qui qualifie ---------------------------------------------------------------------------------------
 
