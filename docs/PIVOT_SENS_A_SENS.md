@@ -1,8 +1,8 @@
 # Le pivot de traduction : un sens vers un sens (règle `pivot_sens_a_sens_0_2`, 25/12)
 
-Statut : spécification 0.2, écrite avant l'implémentation et avant la mesure. Elle répond à la première correction de
-l'analyse des 160 codes faux de l'étape 0 (`docs/mesures/CAUSES_FAUX_ETAPE0_2512.md`, § 3 et § 4). Le K de production
-n'en change pas tant que la mesure (`docs/mesures/PROTOCOLE_PIVOT_2512.md`) n'a pas conclu.
+Statut : spécification 0.2 (précisions 0.2.1), écrite avant l'implémentation et avant la mesure ; adoptée le 25/12 (§ 4). Elle répond à la première correction de
+l'analyse des 160 codes faux de l'étape 0 (`docs/mesures/CAUSES_FAUX_ETAPE0_2512.md`, § 3 et § 4). Elle est adoptée
+pour le K de production depuis la mesure du 25/12 (§ 4).
 
 ## 1. Le défaut de la règle 0.1
 
@@ -49,7 +49,7 @@ sens attaché ne donnent jamais de rang 1.
   (Q-C, option A du 25/12), et le noyau ne peut rien exclure de l'absence d'un sens de rang 2.
 - **Rien n'est certifié par cette règle.** Un sens de rang 1 reste une relation `proposee`, qui ne fonde qu'une
   hypothèse `connaissance_non_attestee`. La mesure du 25/12 (`docs/mesures/MESURE_ACCORD_2512.md`) montre que
-  `mono(W)` donne encore 7,5 à 12,5 % d'inclusions au lieu d'équivalences, puisque WordNet n'est pas clos.
+  `mono(W)` donne encore 6,5 % d'inclusions et 12,5 % de non-équivalences, puisque WordNet n'est pas clos.
 
 **Précisions 0.2.1 (25/12, avant toute mesure de codes, sur les questions de l'implémentation).**
 - `Via` au rang 1 ne cite pas les traductions d'un sens qui ne détermine pas le synset. Le compilateur tient pour couverts
@@ -72,6 +72,10 @@ sens attaché ne donnent jamais de rang 1.
 
 `config(regle_pivot_dbnary, R)` dans la configuration de K, avec R = `pivot_traduction_anglaise_0_1` (défaut, le
 comportement actuel, octet pour octet) ou `pivot_sens_a_sens_0_2`. Le manifeste de K nomme la règle employée.
+
+**Adoption (25/12).** La mesure (`docs/mesures/MESURE_PIVOT_2512.md`) satisfait le critère figé. La configuration de
+production `oedipamaas/k/configs/iconclass_04.pl` déclare donc la règle 0.2, ce qui reste réversible par la même option.
+Le défaut du code reste la règle 0.1, pour les configurations de CI et de test.
 
 ## 5. Invariants (contrôlés par les tests)
 

@@ -13,6 +13,10 @@
 % --- ce qu'on construit --------------------------------------------------------------------------------------------------
 config(nom_de_la_configuration, 'iconclass 0.4').
 config(pivot, wordnet30).
+% la règle du pivot de DBnary (docs/PIVOT_SENS_A_SENS.md) : un synset n'est donné au rang 1 que s'il est déterminé pour un sens ; le reste
+% est gardé au rang 2 (`rang_inferieur`), sans relation. Adoptée le 25/12 d'après docs/mesures/MESURE_PIVOT_2512.md (critère figé satisfait) ;
+% réversible : `pivot_traduction_anglaise_0_1` rend l'état antérieur.
+config(regle_pivot_dbnary, pivot_sens_a_sens_0_2).
 % un extrait des ressources, par graines de lemmes : le K déclare lexique_partiel/1 pour chacune de ses langues (NOYAU_0_4.md, point 13, INV-K6) ; donc vrai.
 config(perimetre_restreint, true).
 config(familles_editoriales, [wordnet, thesaurus]).      % une lecture de ces ressources est une décision éditoriale (§ 3.1)
