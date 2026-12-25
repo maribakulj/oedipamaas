@@ -6,7 +6,8 @@
 
     La chaîne complète construit K avec la configuration de la CI, copiée dans un dossier temporaire avec l'option et SANS le
     jugement j_db_lion1_lion : ce jugement vise la lexicalisation DBnary de « lion » (wn30:02129165-n), qui est au rang 2 sous
-    la règle 0.2 (« lion » anglais a plusieurs synsets) ; la relation n'existe plus, et INV-J1 le rapporte. Un test le constate. */
+    la règle 0.2 (« lion » anglais a plusieurs synsets). Avec lui, c'est une erreur de configuration (précision 0.3.2, § 3 bis),
+    en `cache` comme en `visible_marque` : code 2, aucun k.pl. Des tests le constatent. */
 :- use_module('../../oedipamaas/k/transformer').
 :- use_module('../../oedipamaas/k/format_k').
 :- use_module('../../oedipamaas/k/lire_k').
@@ -69,6 +70,12 @@ test(declaree_deux_fois, [throws(error(k_lecture('INV-E1', configuration(regle_p
     regle_pivot_config([config(regle_pivot_dbnary, pivot_sens_a_sens_0_2), config(regle_pivot_dbnary, pivot_traduction_anglaise_0_1)], _).
 
 :- end_tests(pivot_impl_choix).
+
+% transformer/3 sur le jeu inventé
+cfg(Regle, [config(pivot, wordnet30), config(regle_pivot_dbnary, Regle)]).
+termes(Cfg, R) :-
+    jeu(Es),
+    transformer(Cfg, [ressource(dbnary_fr, v1, l, dbnary, s, d), ressource(wordnet30, '3.0', l, wordnet, s, d)|Es], R).
 
 :- begin_tests(pivot_impl_rangs).
 
@@ -136,10 +143,6 @@ test(la_regle_0_1_ne_change_pas) :-
            ( M == alignement_automatique(pivot_traduction_anglaise_0_1), S == proposee, maplist(atom, Via) )).
 
 % --- transformer/3 : relations et votes au rang 1 seulement ---
-cfg(Regle, [config(pivot, wordnet30), config(regle_pivot_dbnary, Regle)]).
-termes(Cfg, R) :-
-    jeu(Es),
-    transformer(Cfg, [ressource(dbnary_fr, v1, l, dbnary, s, d), ressource(wordnet30, '3.0', l, wordnet, s, d)|Es], R).
 
 test(sans_option_ou_regle_0_1_sortie_identique) :-
     termes([config(pivot, wordnet30)], R0), cfg(pivot_traduction_anglaise_0_1, C), termes(C, R1), R0 == R1.
@@ -156,6 +159,67 @@ test(relations_et_votes_au_rang_1_seulement) :-
 test(determinisme) :- cfg(pivot_sens_a_sens_0_2, C), termes(C, R1), termes(C, R2), R1 == R2.
 
 :- end_tests(pivot_impl_rangs).
+
+% --- précision 0.3.2 : un jugement sur un couple de rang 2 est une erreur de configuration ------------------------------------
+jug(Etiq, Sel, Statut, Perimetre,
+    jugement(Etiq, Sel, Statut, personne(x), relecture_de_test, Perimetre, g, '2026-12-25', j, [])).
+jug(Etiq, Sel, J) :- jug(Etiq, Sel, attestee, iconographie_fr, J).
+lex(E, C, lexicalisation(dbnary_fr, E, C)).
+% l'identifiant que la relation d'un couple de rang 2 a en `visible_marque`
+id_rang_2(E, C, Id) :-
+    k_commun:id_relation(lexicalisation, [e(dbnary_fr, v1, E), C], alignement_automatique(pivot_forme_seule_0_2), ressource_externe, Id).
+mode_rang2([]).
+mode_rang2([config(pivot_rang_2, cache)]).
+mode_rang2([config(pivot_rang_2, visible_marque)]).
+
+erreur_de(Cfg, Detail) :-
+    catch(( termes(Cfg, _), Detail = aucune ),
+          error(k_lecture('INV-E1', configuration(jugements), Detail), _), true).
+
+:- begin_tests(pivot_impl_jugements_de_rang_2).
+
+test(selecteur_de_lexicalisation,
+     [forall(mode_rang2(M)), true(D == jugement_sur_un_couple_de_rang_2(j1, 'db:a', 'wn30:1-n'))]) :-
+    lex('db:a', 'wn30:1-n', S), jug(j1, S, J), cfg(pivot_sens_a_sens_0_2, C), append(C, [J|M], Cfg), erreur_de(Cfg, D).
+
+test(selecteur_par_identifiant_de_relation,
+     [forall(mode_rang2(M)), true(D == jugement_sur_un_couple_de_rang_2(j1, 'db:a', 'wn30:1-n'))]) :-
+    id_rang_2('db:a', 'wn30:1-n', Id), jug(j1, rel(Id), J), cfg(pivot_sens_a_sens_0_2, C), append(C, [J|M], Cfg),
+    erreur_de(Cfg, D).
+
+% l'identifiant calculé ci-dessus est bien celui de la relation construite (sans quoi le test précédent ne prouverait rien)
+test(identifiant_de_la_relation_de_rang_2) :-
+    cfg(pivot_sens_a_sens_0_2, C), append(C, [config(pivot_rang_2, visible_marque)], Cfg), termes(Cfg, R),
+    id_rang_2('db:a', 'wn30:1-n', Id),
+    aggregate_all(count, member(relation(Id, lexicalisation, [e(dbnary_fr, v1, 'db:a'), 'wn30:1-n'], _, _, _), R), 1).
+
+% quel que soit son statut ou son périmètre
+test(rejet_et_autre_perimetre,
+     [forall(member(St-P, [rejetee-iconographie_fr, proposee-iconographie_fr, attestee-autre])),
+      true(D == jugement_sur_un_couple_de_rang_2(j1, 'db:a', 'wn30:1-n'))]) :-
+    lex('db:a', 'wn30:1-n', S), jug(j1, S, St, P, J), cfg(pivot_sens_a_sens_0_2, C), append(C, [J], Cfg), erreur_de(Cfg, D).
+
+% le premier jugement fautif, dans l'ordre de la configuration ; les jugements sur un couple de rang 1 ne le sont pas
+test(premier_jugement_fautif, [true(D == jugement_sur_un_couple_de_rang_2(j2, 'db:e', 'wn30:4-n'))]) :-
+    lex('db:a', 'wn30:2-n', S1), lex('db:e', 'wn30:4-n', S2), lex('db:a', 'wn30:1-n', S3),
+    jug(j1, S1, J1), jug(j2, S2, J2), jug(j3, S3, J3),
+    cfg(pivot_sens_a_sens_0_2, C), append(C, [J1, J2, J3], Cfg), erreur_de(Cfg, D).
+
+test(couple_de_rang_1_accepte, [forall(mode_rang2(M)), true(D == aucune)]) :-
+    lex('db:a', 'wn30:2-n', S), jug(j1, S, J), cfg(pivot_sens_a_sens_0_2, C), append(C, [J|M], Cfg), erreur_de(Cfg, D).
+
+% un jugement qui ne désigne aucun couple de DBnary ne relève pas de ce contrôle
+test(hors_du_controle,
+     [forall(member(S, [lexicalisation(wolf, 'db:a', 'wn30:1-n'), lexicalisation(dbnary_fr, 'db:absente', 'wn30:1-n'),
+                        rel('rel:absente'), regle(r), alias(a, b)])), true(D == aucune)]) :-
+    jug(j1, S, J), cfg(pivot_sens_a_sens_0_2, C), append(C, [J], Cfg), erreur_de(Cfg, D).
+
+test(regle_0_1_inchangee,
+     [forall(member(Options, [[], [config(regle_pivot_dbnary, pivot_traduction_anglaise_0_1)]]))]) :-
+    lex('db:a', 'wn30:1-n', S), jug(j1, S, J),
+    termes([config(pivot, wordnet30), J|Options], R1), termes([config(pivot, wordnet30)|Options], R2), R1 == R2.
+
+:- end_tests(pivot_impl_jugements_de_rang_2).
 
 % --- le format de k.pl -------------------------------------------------------------------------------------------------------
 al_format(Statut, Via, alignement(i, dbnary_fr, v, e, wordnet30, '3.0', c, alignement_automatique(r), Statut, Via)).
@@ -195,11 +259,13 @@ sans_jugement_lion(S0, S) :-
     string_concat(Debut, Fin, S).
 ecrire(F, S) :- setup_call_cleanup(open(F, write, W, [encoding(utf8)]), format(W, "~s", [S]), close(W)).
 
-construire(Config, Sortie, Code) :-
+construire(Config, Sortie, Code) :- construire(Config, Sortie, Code, _).
+construire(Config, Sortie, Code, Err) :-
     racine(R), directory_file_path(R, 'oedipamaas/k/construire.pl', P),
     process_create(path(swipl), [P, '--config', Config, '--sortie', Sortie],
                    [cwd(R), environment(['LC_ALL'='C.UTF-8']), stdout(pipe(O)), stderr(pipe(E)), process(Pid)]),
-    read_string(O, _, _), read_string(E, _, _), close(O), close(E),
+    set_stream(E, encoding(utf8)),
+    read_string(O, _, _), read_string(E, _, Err), close(O), close(E),
     process_wait(Pid, exit(Code)).
 
 :- begin_tests(pivot_impl_chaine).
@@ -219,19 +285,16 @@ test(k_construit_charge_et_deterministe, [setup((config_ci_02(true, DC, Cfg), tm
            \+ member(relation(_, lexicalisation, [e(dbnary_fr, V, E), C], _, _, _), Ts)),
     connaissances_k:charger(D1).
 
-% comportement documenté (précision 0.2.1) : un jugement sur un couple de rang 2 ne trouve pas de relation ; la violation INV-J1
-% est la seule violation primaire, et aucun repli ne rétablit la relation
-test(le_jugement_sur_un_couple_de_rang_2_est_rapporte, [setup((config_ci_02(false, DC, Cfg), tmp_file(pivot_k3, D))),
-                                                        cleanup(maplist(delete_directory_and_contents, [DC, D]))]) :-
-    construire(Cfg, D, Code), Code == 1,
-    directory_file_path(D, 'violations.pl', FV), lire_termes(FV, violations, Vs),
-    findall(R-O, member(violation(R, primaire, O, _), Vs), [R1-_]), R1 == 'INV-J1',
-    directory_file_path(D, 'k.pl', FK), lire_termes(FK, k, Ts),
-    C = 'wn30:02129165-n',
-    findall(E-V, ( member(alignement(_, dbnary_fr, V, E, _, _, C, _, rang_inferieur, _), Ts),
-                   sub_atom(E, _, _, 0, '/lion__nom__1') ), [_-_|_]),
-    forall(( member(alignement(_, dbnary_fr, V, E, _, _, C, _, rang_inferieur, _), Ts), sub_atom(E, _, _, 0, '/lion__nom__1') ),
-           \+ member(relation(_, lexicalisation, [e(dbnary_fr, V, E), C], _, _, _), Ts)).
+% précision 0.3.2 : le jugement j_db_lion1_lion vise un couple de rang 2 : erreur de configuration (code 2), qui nomme le
+% jugement et le couple, et aucune sortie de K n'est écrite
+test(le_jugement_sur_un_couple_de_rang_2_est_une_erreur_de_configuration,
+     [setup((config_ci_02(false, DC, Cfg), tmp_file(pivot_k3, D))),
+      cleanup(( delete_directory_and_contents(DC), delete_directory_and_contents(D) ))]) :-
+    construire(Cfg, D, Code, Err), Code == 2,
+    forall(member(Mot, ["jugement_sur_un_couple_de_rang_2", "j_db_lion1_lion", "lion__nom__1", "wn30:02129165-n"]),
+           once(sub_string(Err, _, _, _, Mot))),
+    forall(member(F, ['k.pl', 'manifeste.pl', 'violations.pl', 'jugements.pl', 'rapport.txt']),
+           ( directory_file_path(D, F, P), \+ exists_file(P) )).
 
 :- end_tests(pivot_impl_chaine).
 

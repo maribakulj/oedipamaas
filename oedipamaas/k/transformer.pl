@@ -27,7 +27,11 @@
 
     Rang 2 visible et marqué (précision 0.3, § 3 bis), avec la règle 0.2 seulement : `config(pivot_rang_2, R2)`, R2 = `cache`
     (défaut : le comportement ci-dessus) ou `visible_marque` : un alignement de rang 2 reçoit le statut `proposee`, donc une
-    relation de lexicalisation et des votes, et sa relation est marquée par rang_relation(IdRelation, 2).  */
+    relation de lexicalisation et des votes, et sa relation est marquée par rang_relation(IdRelation, 2).
+
+    Précision 0.3.2 (§ 3 bis) : avec la règle 0.2, dans les deux modes, un jugement de la configuration qui désigne la
+    lexicalisation DBnary d'un couple de rang 2 est une erreur de configuration, levée ici, avant la qualification et toute
+    écriture de K (le rang d'un couple n'est connu qu'après les importations et le pivot).  */
 :- module(transformer, [ transformer/3, regle_pivot_dbnary/1, regle_pivot_config/2, pivot_rang_2_config/2, regle_wolf/1,
                          cle_de_l_entree/2, alignements_dbnary/4, alignements_dbnary/5 ]).
 :- use_module(library(lists)).
@@ -90,6 +94,30 @@ rang_2_propose(alignement(Id, R, V, E, P, VP, C, M, rang_inferieur, Via),
                alignement(Id, R, V, E, P, VP, C, M, proposee, Via)) :- !.
 rang_2_propose(A, A).
 
+%!  controler_jugements_de_rang_2(+Cfg, +Als)
+%   Als : les alignements tels que la règle du pivot les rend, avant le choix de `pivot_rang_2`. Le premier jugement de la
+%   configuration (ordre de lecture) qui désigne la lexicalisation DBnary d'un couple de rang 2 lève une erreur de
+%   configuration qui nomme le jugement et le couple (précision 0.3.2), quels que soient son statut et son périmètre.
+%   La règle 0.1 ne rend aucun alignement de rang 2 : elle n'est pas concernée.
+controler_jugements_de_rang_2(Cfg, Als) :-
+    (   member(jugement(Etiquette, Selecteur, _, _, _, _, _, _, _, _), Cfg),
+        designe_un_couple_de_rang_2(Selecteur, Als, Entree, Concept)
+    ->  erreur_config(jugements, jugement_sur_un_couple_de_rang_2(Etiquette, Entree, Concept))
+    ;   true
+    ).
+
+% les deux sélecteurs d'un jugement qui désignent une lexicalisation (qualifier.pl) : par la ressource, l'entrée et le concept, ou
+% par l'identifiant de la relation (celui que `visible_marque` lui donne, qu'elle existe ou non dans ce K)
+designe_un_couple_de_rang_2(lexicalisation(dbnary_fr, E, C), Als, E, C) :-
+    regle_pivot_rang_2(Regle2),
+    memberchk(alignement(_, dbnary_fr, _, E, _, _, C, alignement_automatique(Regle2), _, _), Als).
+designe_un_couple_de_rang_2(rel(Id), Als, E, C) :-
+    regle_pivot_rang_2(Regle2),
+    M = alignement_automatique(Regle2),
+    member(alignement(_, dbnary_fr, V, E, _, _, C, M, _, _), Als),
+    id_relation(lexicalisation, [e(dbnary_fr, V, E), C], M, ressource_externe, Id),
+    !.
+
 % les marques : une par relation dont la méthode est celle des alignements de rang 2 (I10)
 marques_de_rang_2(Rels, Marques) :-
     regle_pivot_rang_2(Regle2),
@@ -111,6 +139,7 @@ transformer(Cfg, Termes, Resultat) :-
     versions_du_pivot(Ress, Termes, Pivot, VPivot),
     alignements_wolf(Entrees, Pivot, VPivot, AlW),
     alignements_dbnary(ReglePivot, Entrees, Pivot, VPivot, AlD0),
+    controler_jugements_de_rang_2(Cfg, AlD0),
     selon_pivot_rang_2(Rang2, AlD0, AlD),
     append(AlW, AlD, Als),
     length(Als, NA), compter(transformer_alignements, NA),
