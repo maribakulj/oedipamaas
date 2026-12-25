@@ -17,9 +17,14 @@ import random
 import subprocess
 import sys
 
+# Correction postérieure au tirage du 25/12 (revue de la PR 126, I5) : la sortie standard de swipl suit la locale, alors que
+# Python la décode en UTF-8 ; sous une locale non UTF-8 les mots accentués étaient corrompus sans erreur. Elle est désormais
+# forcée en UTF-8. Le tirage du 25/12, fait en UTF-8, n'est pas changé ; seule l'empreinte de ce script l'est (la version
+# qui a servi est celle du manifeste du tirage).
 EXPORT = r"""
 :- initialization(main, main).
 main :-
+    set_stream(user_output, encoding(utf8)),
     current_prolog_flag(argv, [F]),
     setup_call_cleanup(open(F, read, S, [encoding(utf8)]), boucle(S), close(S)).
 boucle(S) :-

@@ -2,7 +2,9 @@
 /*  Tests des deux commandes (outils/k/attester_accord.pl, outils/k/importer_cadres_verbaux.pl), de leurs gardes
     (outils/k/garde_sortie.pl) et des lignées déclarées (oedipamaas/k/configs/lignees_0_2.pl), écrits d'après
     docs/ATTESTATION_ACCORD.md (§ 2 à § 4, § 7) et docs/CADRES_VERBAUX.md (§ 1 à § 3). Les commandes sont chargées comme
-    bibliothèques (sans lancer main) ; aucun fichier de données n'est lu, sauf le fichier des lignées du dépôt.  */
+    bibliothèques (sans lancer main) ; aucun fichier de données n'est lu, sauf le fichier des lignées du dépôt. La commande
+    d'attestation entière est aussi lancée sur un petit K, un petit inventaire et de petits libellés écrits dans un dossier
+    temporaire ; les deux lecteurs de sa provenance (oedipamaas/typage/) la relisent.  */
 :- set_prolog_flag(attester_accord_bibliotheque, true).
 :- set_prolog_flag(importer_cadres_bibliotheque, true).
 :- use_module(library(plunit)).
@@ -14,6 +16,7 @@
 :- use_module('../../outils/k/garde_sortie').
 :- use_module('../../outils/k/temoins_iconclass', [terme_unique/2]).
 :- use_module(library(readutil)).
+:- use_module('../../oedipamaas/k/flux', [empreinte_fichier/2]).
 :- ensure_loaded('../../outils/k/attester_accord').
 :- cadres_cmd:ensure_loaded('../../outils/k/importer_cadres_verbaux').     % module à part : main/0 et opt_ou/4 existent dans les deux
 
@@ -149,6 +152,174 @@ test(pas_d_ecart_si_concept_valide) :-
     once(user:temoins(Inv, [libelle_bilingue(n2, horloge, clock)], Ts, _, _)), once(assertions(Ts, Ls, As)),
     user:ecarts_de_versions(As, Es), Es == [].
 :- end_tests(attestation_commande).
+
+% --- la commande entière : sorties, écarts entre versions (docs/ATTESTATION_ACCORD.md, § 2.6, « Examen du 25/12 »), lecteurs ---
+% Le petit monde de monde/0, écrit comme des fichiers (K, data.noun, libellés d'Iconclass), complété par les faits de chaque test.
+synset(1, [attic, loft]).   % c_grenier
+synset(2, [attic]).
+synset(3, [loft]).
+synset(4, [clock]).         % c_horloge
+synset(5, [pendule]).       % c_pendule
+synset(6, [dial]).
+synset(7, [sundial]).
+synset(8, [clepsydra]).
+concept(N, C) :- format(atom(C), 'wn30:~|~`0t~d~8+-n', [N]).
+
+% wolf(Mot, N) ; nom(E, Mot, N) : entrée française de DBnary alignée sur le synset N (0 : aucune) ;
+% trad(E, Sens, Anglais) : une traduction (Sens = aucun : sans sens lié) ; aat(Id, TermeFr, TermeEn)
+monde_de_base([ nom(e_grenier, grenier, 1), trad(e_grenier, s1, attic), trad(e_grenier, s1, loft), wolf(grenier, 1),
+                aat(h, horloge, clock), wolf(horloge, 4),
+                nom(e_montre, montre, 0), trad(e_montre, aucun, pendule), aat(p, montre, pendule),
+                nom(e_pierre, pierre, 0), trad(e_pierre, s2, clock), trad(e_pierre, s2, pendule) ]).
+
+prov_(Id, prov('f:essai', ligne(1), Id)).
+terme_k(wolf(Mot, N), entree(wolf, v, Id, Mot, P, [categorie-n, concept-C])) :-
+    concept(N, C), format(atom(Id), '~w/~w', [N, Mot]), prov_(Id, P).
+terme_k(nom(E, Mot, _), entree(dbnary_fr, v, E, Mot, prov('f:essai', bloc(E), E), [categorie-noun, langue-fr])).
+terme_k(nom(E, _, N), alignement(Id, dbnary_fr, v, E, wordnet30, '3.0', C, alignement_automatique(pivot_traduction_anglaise_0_1), proposee, [])) :-
+    N > 0, concept(N, C), atom_concat('aln:', E, Id).
+terme_k(trad(E, Sens, En), entree(dbnary_fr, v, Id, En, prov('f:essai', bloc(Id), Id), [langue-en, traduction_de-E|S])) :-
+    format(atom(Id), '~w/~w/~w', [E, Sens, En]), ( Sens == aucun -> S = [] ; S = [sens-[Sens]] ).
+terme_k(aat(Ca, Fr, En), entree(aat, v, Id, F, P, [langue-L, concepts-[Concept]])) :-
+    atom_concat('aat:', Ca, Concept), member(L-F, [fr-Fr, en-En]), atomic_list_concat([Ca, F, L], '-', Id), prov_(Id, P).
+
+ecrire_fichier(F, But) :-
+    setup_call_cleanup(open(F, write, S, [encoding(utf8)]), call(But, S), close(S)).
+ecrire_k(Faits, S) :-
+    forall(( member(Fait, Faits), terme_k(Fait, T) ), ( write_term(S, T, [quoted(true), ignore_ops(true)]), write(S, '.\n') )).
+ecrire_data(S) :-
+    forall(synset(N, Ls),
+           ( length(Ls, NL), format(S, '~|~`0t~d~8+ 06 n ~|~`0t~16r~2+', [N, NL]),
+             forall(member(L, Ls), format(S, ' ~w 0', [L])), format(S, ' 000 | essai~n', []) )).
+ecrire_libelles(Libelles, L, S) :-
+    forall(member(ic(N, Fr, En), Libelles), ( ( L == fr -> T = Fr ; T = En ), format(S, '~w|~w~n', [N, T]) )).
+
+% lance la commande (options puis traitement) sur monde de base + Ajouts + Libelles ; Sortie : le dossier produit
+lancer(Ajouts, Libelles, Sortie) :-
+    tmp_file(accord_cmd, D),
+    forall(member(Sd, [k, dict, 'ic/fr', 'ic/en']), ( directory_file_path(D, Sd, P), make_directory_path(P) )),
+    monde_de_base(Base), append(Base, Ajouts, Faits),
+    directory_file_path(D, 'k/k.pl', FK), ecrire_fichier(FK, ecrire_k(Faits)),
+    directory_file_path(D, 'dict/data.noun', FD), ecrire_fichier(FD, ecrire_data),
+    forall(member(L, [fr, en]),
+           ( format(atom(Rel), 'ic/~w/txt_~w_0.txt', [L, L]), directory_file_path(D, Rel, FL),
+             ecrire_fichier(FL, ecrire_libelles(Libelles, L)) )),
+    maplist(directory_file_path(D), [k, dict, ic, sortie], [DK, DW, DI, Sortie]),
+    user:options(['--sortie', Sortie, '--k', DK, '--wordnet', DW, '--iconclass', DI, '--date', '2026-12-25'], Opts),
+    once(user:attester(Opts)).
+
+termes_de(Dossier, Nom, Ts) :-
+    directory_file_path(Dossier, Nom, F),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_tout(S, Ts), close(S)).
+lire_tout(S, Ts) :- read_term(S, T, []), ( T == end_of_file -> Ts = [] ; Ts = [T|R], lire_tout(S, R) ).
+
+% les écarts de ecarts_versions.pl, concepts désignés par le numéro du synset
+ecart(Mot, Notation, N, Ns, ecart_versions(fr, Mot, iconclass(Notation), C, Cs)) :- concept(N, C), maplist(concept, Ns, Cs).
+compte_au_rapport(Sortie, N) :-
+    directory_file_path(Sortie, 'rapport.txt', F), read_file_to_string(F, T, [encoding(utf8)]),
+    format(string(L), '~nEcarts entre versions d une notation (rapportes, non des contradictions) : ~d~n', [N]),
+    once(sub_string(T, _, _, _, L)).
+% les écarts attendus : dans ecarts_versions.pl, comptés au rapport
+ecarts_produits(Sortie, Attendus) :-
+    termes_de(Sortie, 'ecarts_versions.pl', Es), assertion(Es == Attendus),
+    length(Attendus, N), assertion(compte_au_rapport(Sortie, N)).
+
+validees_attendues([ fr-horloge-C4, fr-montre-C5 ]) :- concept(4, C4), concept(5, C5).
+
+% les deux lecteurs de la provenance, chargés à l'exécution : ils chargent library(yall), qui, présente à la compilation de ce
+% fichier, compilerait les lambdas des tests voisins
+charger_lecteurs :-
+    racine(R),
+    forall(member(M, [adaptateur_iconclass, verificateur_typage]),
+           ( format(atom(Rel), 'oedipamaas/typage/~w', [M]), directory_file_path(R, Rel, F), use_module(F, []) )).
+
+:- begin_tests(attestation_sorties).
+
+% le libellé anglais détermine un concept absent des concepts validés du mot : un écart, et lui seul ; un libellé anglais qui
+% donne le concept validé n'en fait pas
+test(ecart_ecrit_et_compte) :-
+    lancer([], [ic(n1, horloge, pendule), ic(n2, horloge, clock)], S),
+    ecart(horloge, n1, 5, [4], E), ecarts_produits(S, [E]).
+
+% sans écart : le fichier existe, sans fait, et le rapport dit 0
+test(aucun_ecart_fichier_vide) :-
+    lancer([], [ic(n2, horloge, clock)], S), ecarts_produits(S, []).
+
+% le mot n'a aucun concept validé (grenier : témoins dépendants ; pierre : divergence) : aucun écart. Des concepts validés pour
+% d'autres mots (montre) ne comptent pas
+test(pas_d_ecart_sans_concept_valide) :-
+    lancer([], [ic(n3, grenier, dial), ic(n4, pierre, dial)], S), ecarts_produits(S, []).
+
+% seul le libellé anglais d'Iconclass fait un écart : un témoin de WOLF, du Wiktionnaire ou de l'AAT sur un concept non validé
+% n'en fait aucun
+test(seul_le_temoin_iconclass_fait_un_ecart) :-
+    lancer([ wolf(horloge, 6),                                              % WOLF seul
+             nom(e_horloge, horloge, 0), trad(e_horloge, s3, sundial),      % Wiktionnaire seul
+             aat(h2, horloge, clepsydra) ],                                 % AAT seul
+           [], S),
+    % les trois témoins existent bien, et aucun de leurs concepts n'est validé
+    termes_de(S, 'provenance_lexicale.pl', Ts),
+    forall(member(N-L, [6-wolf, 7-wiktionnaire, 8-aat]),
+           ( concept(N, C),
+             assertion(memberchk(assertion(fr, horloge, C, temoin_unique, aucune, [temoin(_, _, _, L, _, _)]), Ts)) )),
+    ecarts_produits(S, []).
+
+% seuls les concepts VALIDÉS comptent : le concept du libellé, porté aussi par un témoin non validant (WOLF), reste un écart, et
+% la liste citée ne contient que les concepts validés
+test(seuls_les_concepts_valides_comptent) :-
+    lancer([wolf(horloge, 6)], [ic(n5, horloge, dial)], S),
+    ecart(horloge, n5, 6, [4], E), ecarts_produits(S, [E]).
+
+% deux concepts validés pour le mot : le libellé qui en donne un n'est pas un écart ; celui qui en donne un troisième cite les deux
+test(deux_concepts_valides) :-
+    lancer([aat(p2, montre, sundial), wolf(montre, 7)], [ic(n6, montre, dial), ic(n7, montre, sundial)], S),
+    ecart(montre, n6, 6, [5, 7], E), ecarts_produits(S, [E]).
+
+% l'écart est celui d'une notation : deux notations, deux écarts
+test(un_ecart_par_notation) :-
+    lancer([], [ic(n1, horloge, pendule), ic(n8, horloge, pendule)], S),
+    ecart(horloge, n1, 5, [4], E1), ecart(horloge, n8, 5, [4], E2), ecarts_produits(S, [E1, E2]).
+
+% les écarts n'ont aucun effet sur les jugements ni sur les divergences : mêmes octets de jugements et mêmes divergences avec et
+% sans les libellés qui les font
+test(sans_effet_sur_jugements_et_divergences) :-
+    Ajouts = [aat(p2, montre, sundial), wolf(montre, 7)],
+    lancer(Ajouts, [], S0), lancer(Ajouts, [ic(n1, horloge, pendule), ic(n6, montre, dial)], S1),
+    ecarts_produits(S0, []), termes_de(S1, 'ecarts_versions.pl', Es), assertion(length(Es, 2)),
+    maplist([S, T]>>( directory_file_path(S, 'jugements_accord.pl', F), read_file_to_string(F, T, [encoding(utf8)]) ), [S0, S1], [J0, J1]),
+    assertion(J0 == J1),
+    maplist([S, Ds]>>( termes_de(S, 'provenance_lexicale.pl', Ts), findall(D, ( member(D, Ts), D = divergence(_, _, _) ), Ds) ), [S0, S1], [D0, D1]),
+    assertion(D0 == D1), assertion(D0 = [divergence(wiktionnaire, pierre-_, _)]),
+    % les jugements attendus : les relations des concepts validés, attestées ; aucune pour le concept d'un écart
+    termes_de(S1, 'jugements_accord.pl', Js),
+    findall(Sel-St, member(jugement(_, Sel, St, _, _, _, _, _, _, _), Js), Obtenus0), msort(Obtenus0, Obtenus),
+    concept(4, C4), concept(7, C7), format(atom(Id4), '~w/~w', [4, horloge]), format(atom(Id7), '~w/~w', [7, montre]),
+    msort([lexicalisation(wolf, Id4, C4)-attestee, lexicalisation(wolf, Id7, C7)-attestee], Attendus),
+    assertion(Obtenus == Attendus).
+
+% aller et retour : la provenance écrite par la commande est lue par ses deux lecteurs (étape 4), même quand il y a des écarts
+test(provenance_lue_par_les_deux_lecteurs) :-
+    lancer([], [ic(n1, horloge, pendule)], S),
+    ecart(horloge, n1, 5, [4], E), ecarts_produits(S, [E]),
+    directory_file_path(S, 'provenance_lexicale.pl', F),
+    validees_attendues(Cles), charger_lecteurs,
+    typage_adaptateur_iconclass:lire_attestation(F, att(Regle, Assoc)),
+    assertion(Regle == accord_0_1), assoc_to_keys(Assoc, Ka), assertion(Ka == Cles),
+    setup_call_cleanup(
+        verificateur_typage:lire_attestation(F),
+        ( findall(Kv, verificateur_typage:attestee_par(Kv, _), Kvs0), msort(Kvs0, Kvs),
+          findall(R, verificateur_typage:regle_attestation(R), Rs) ),
+        verificateur_typage:lire_attestation(aucune)),
+    assertion(Kvs == Cles), assertion(Rs == [accord_0_1]).
+
+% le fichier des écarts est inscrit au manifeste avec son empreinte
+test(ecarts_au_manifeste) :-
+    lancer([], [ic(n1, horloge, pendule)], S),
+    termes_de(S, 'MANIFESTE.pl', Ts), memberchk(sorties(Fs), Ts),
+    directory_file_path(S, 'ecarts_versions.pl', F), empreinte_fichier(F, H),
+    assertion(memberchk(f(F, H), Fs)).
+
+:- end_tests(attestation_sorties).
 
 % --- l'import des cadres : membres, provenance (docs/CADRES_VERBAUX.md, § 1) -----------------------------------------------
 membres(MA, Faits) :-

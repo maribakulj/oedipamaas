@@ -13,7 +13,7 @@ l'aveugle, quatre annotateurs en contextes séparés ; aucune validation humaine
 - **Aucun faux** : 0 X sur 200 (borne supérieure à 95 % : 1,5 %). Le critère des faux est atteint.
 - **Les écarts sont des relations d'inclusion** : 9 spécialisations (le concept de WordNet est plus étroit que le mot),
   4 généralisations, 2 compatibilités, et 10 équivalences jugées douteuses.
-- **Leur cause commune est le pas du pivot, pas la traduction.** Les 25 passent toutes par une détermination `mono(W)` :
+- **Leur cause probable est le pas du pivot, pas la traduction** (lecture des cas, non classification ; voir la fin du § 3). Les 25 passent toutes par une détermination `mono(W)` :
   les deux sources indépendantes s'accordent sur le mot anglais W, puis W n'a dans WordNet qu'un sens, plus étroit ou plus
   large que ce que visent les deux sources (« drill bit » n'y est que le trépan pétrolier). Ce pas est commun aux deux
   témoins : l'accord ne l'atteste pas. C'est la prémisse de clôture de l'inventaire anglais, que la décision du 25/12 (Q-C)
@@ -78,8 +78,16 @@ n'atteste donc rien du pas (2) : celui-ci repose seulement sur l'inventaire de W
 inventaire est clos pour W (§ 2.3 de `ATTESTATION_ACCORD.md`).
 
 Ce que la mesure montre : sur le périmètre mesuré (noms français à deux témoins indépendants, détermination `mono`), la
-clôture de l'inventaire anglais est prise en défaut une fois sur 15 à 20 environ (13 G ou S sur 200, 15 à 25 non-E). Elle
+clôture de l'inventaire anglais donne une inclusion environ une fois sur 15 (13 G ou S sur 200), et une non-équivalence
+une fois sur 13 à une fois sur 8 (15 non-E strictes, 25 en comptant les équivalences douteuses). Elle
 ne crée pas de faux (0 X), mais elle transforme des inclusions en équivalences apparentes.
+
+**Écart au protocole (signalé après la revue du 25/12).** Le protocole prévoyait de classer la cause de chaque non-E de A
+(inventaire du pivot, granularité, catégorie, traduction fautive d'une source, autre), de donner des bornes par cote et
+de compter les certitudes de B et C. Cette classification n'est pas faite. Le constat que les 25 non-E passent par
+`mono(W)` ne l'établit pas à lui seul, puisque 199 des 200 assertions de A y passent. La cause « pas du pivot » est donc
+une **lecture** des 25 cas du § 2, qui n'est pas une classification selon le protocole. Elle est cohérente avec ces cas,
+mais elle n'est pas démontrée. Le résultat du critère (25 non-E pour un seuil de 4) n'en dépend pas.
 
 ## 4. Conséquences pour la règle (décision du 25/12, Q-C et § 4)
 
