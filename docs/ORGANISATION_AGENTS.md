@@ -452,3 +452,7 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 22-24/12 | campagne B, D1c : tests d'après la spécification (v1, v2, § 9), mutations | test-engineer (3) | Sonnet (rapports) | frontmatter | ambiguïtés de spécification remontées puis tranchées | 81 + 63 tests ; mutations 42/50 puis 63/71 tuées |
 | 23/12 | campagne B, D1c : revue ciblée | semantic-auditor | Opus (frontmatter) | frontmatter | homonymes laïcs, « d’ » : limites déclarées (§ 8) | accepté avec corrections, aucune bloquante |
 | 22-24/12 | campagne B, D1c : spécification, amendements, décisions § 8 et § 9 | orchestrateur | Opus 5.5 | — | — | `CAMPAGNE_B_D1C.md` |
+| 25/12 | vérification de `tirer_jeu_independant.py` par simulation (contexte séparé, données fictives) | test-engineer | Sonnet 5.6 (rapport) | frontmatter | contradiction d'objet § 7.3 / QUALIFICATION_SEMANTIQUE § 4 ; sort du jeu du 27/11 | non conforme (ni P1 ni P2) ; rapport privé `qualification/verif_tirage_independant_2512/` |
+| 25/12 | outil de tirage P1 `tirer_codes_qualification.py` : implémentation | python-engineer | Sonnet 5.6 (rapport) | frontmatter | clés du résumé, écriture décimale de π : choix confirmés | — |
+| 25/12 | outil de tirage P1 : tests d'après la spécification, Monte-Carlo, mutants | test-engineer | Sonnet 5.6 (rapport) | frontmatter | — | 111/111 (149 avec une seconde graine) ; chaque mutant tué |
+| 25/12 | outil de tirage P1 : spécification et revue ciblée | orchestrateur | Opus 5.5 | — | — | `SPEC_TIRAGE_CODES_QUALIFICATION.md` |
