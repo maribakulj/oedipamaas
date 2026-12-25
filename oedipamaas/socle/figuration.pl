@@ -1,4 +1,4 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.2) : le statut des entités (règles F1
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.3) : le statut des entités (règles F1
     à F5) et la réécriture des qualificatifs `portee` et `modalite`, après les portées du discours, l'ancrage et le récit rapporté.
     Appelé par interpretation:interpreter/8 SEULEMENT avec l'option figuration(Regles).
 

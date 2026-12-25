@@ -1,14 +1,14 @@
-/*  La ressource lexicale de la figuration (docs/FIGURATION_ET_MENTION.md 1.2, § 3) : des FAITS sur des sens, jamais sur des formes.
+/*  La ressource lexicale de la figuration (docs/FIGURATION_ET_MENTION.md 1.3, § 3) : des FAITS sur des sens, jamais sur des formes.
 
     Chaque classe est définie par des synsets racines de WordNet 3.0, déclarés un à un avec leur glose et leur raison. Les classes
     de noms (et `representer`) sont fermées par hyponymie (wordnet:hyp/2). Les classes qui retirent un appui par le verbe ou
-    l'adjectif ne sont PAS fermées par troponymie : `non_visible` est faite des synsets déclarés et, pour les adjectifs, de leurs
-    satellites (wordnet:sim/2, type `s` de wordnet:s/6) ; `communiquer` est le fichier `verb.communication` (wordnet:lexfile/2),
+    l'adjectif ne sont PAS fermées par troponymie : `non_visible` est faite des seuls synsets déclarés, sans les satellites des
+    adjectifs (wordnet:sim/2) ; `communiquer` est le fichier `verb.communication` (wordnet:lexfile/2),
     sans racine.
     Provenance : [wordnet, declaration(figuration_1_0)]. Une racine ajoutée après la mesure (§ 5) demande une nouvelle mesure sur des
     textes neufs.
 
-    Rien n'est précompilé : la classe est calculée à la demande à partir de wordnet:s/6, hyp/2, sim/2, lexfile/2 (et mp/2 pour la
+    Rien n'est précompilé : la classe est calculée à la demande à partir de wordnet:s/6, hyp/2, lexfile/2 (et mp/2 pour la
     méronymie de F5). Un prédicat de K absent lève son erreur : aucun repli.
 
     classe_figuration(?Classe, ?Synset)   Synset est dans la classe (les sept classes du § 3)
@@ -135,7 +135,7 @@ racine_figuration(non_visible, 200275253).                 % erode, gnaw, gnaw a
 % le verbe « lose » n'est pas une racine (1.2) : « he loses a battle » montre la bataille ; seul l'adjectif « lost » compte
 % « cut off » (couper de la vue) : WordNet 3.0 n'a aucun synset de ce sens ; aucune racine (escaladé).
 
-% --- non_visible : adjectifs (et leurs satellites) ---------------------------------------------------------------------------
+% --- non_visible : adjectifs (les synsets déclarés, sans leurs satellites : 1.3) ---------------------------------------------
 % « impossible or nearly impossible to see; imperceptible by the eye »
 racine_figuration(non_visible, 302517265).                 % invisible, unseeable
 % « not accessible to view » (satellite du précédent, déclaré pour lui-même)
@@ -175,23 +175,15 @@ membres(communiquer, Ss) :- !,
 membres(Classe, Ss) :-
     findall(R, racine_figuration(Classe, R), Rs),
     ( sans_fermeture(Classe) -> Ds = Rs ; descendants(Rs, Ds) ),
-    findall(S, ( member(R, Rs), satellite(R, S) ), Sats),
-    append(Ds, Sats, L), sort(L, Ss).
+    sort(Ds, Ss).
 
 membre(communiquer, S) :- !,
     wordnet:lexfile(S, 'verb.communication').
 membre(Classe, S) :-
     ( sans_fermeture(Classe) -> As = [S] ; ancetres(S, As) ),
     member(A, As), racine_figuration(Classe, A).
-membre(Classe, S) :-
-    adjectif(S), racine_figuration(Classe, R), satellite(R, S).
 
-sans_fermeture(non_visible).                               % § 3 : synsets déclarés (et satellites) seulement
-
-adjectif(S) :- S // 100000000 =:= 3.
-
-% un satellite d'une racine adjectivale (la tête de la grappe n'est jamais prise : sim/2 est symétrique dans la base)
-satellite(R, S) :- adjectif(R), wordnet:sim(R, S), once(wordnet:s(S, _, _, s, _, _)).
+sans_fermeture(non_visible).                               % § 3 : synsets déclarés seulement
 
 representation_figuration(Synset) :-
     must_be(integer, Synset),
