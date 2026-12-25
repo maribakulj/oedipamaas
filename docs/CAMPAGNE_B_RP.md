@@ -21,7 +21,7 @@ Pour une notation N de type `individu` ou `recit`, de nom Kn (nom entre parenth�
   mots dont la **tête est un nom commun** (lemme nom de WordNet, en minuscules, qui n'est pas lui-même la clé d'un
   individu de la base : SON, SONS, WIFE, DAUGHTERS, MOTHER, FATHER, BROTHER, SISTER, WIDOW, CHILDREN, HEAD…). Aucune
   liste de noms de relation n'est écrite : le critère est « tête nom commun ».
-- Alors **X est le possesseur** et n'est pas un mot de Kn pour les protections de D2 (règle 2, D-a, D-c, D-d) ni pour
+- Alors **X est le possesseur** et n'est pas un mot de Kn pour les protections de D2 (règle 2, D-a, D-c ; D-d est inchangé, § 6) ni pour
   `meme_personne/2` et `noms_de_la_personne/3`.
 - **Retrait** : toute clé K de la liste (les deux langues) qui est X, une forme de X au sens de D-a (préfixe commun), ou
   le complément de relation de rang égal dans l'autre langue (D-c : « fils de Filippe » / « Filippo's son »), est retirée,
