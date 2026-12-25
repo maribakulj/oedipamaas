@@ -30,6 +30,8 @@
           « chair » (110468962), « salvo » des sens noun.act et noun.event, « rage » un der/4 vers « rage » : la règle
           littérale atteste ces trois exemples. Le K jouet ne donne à ces trois têtes NI sens d'action NI der/4, pour
           tester la clause « sans aucune de ces attestations ». La contradiction n'est pas testée.
+          Fait observé, non testé : « the abbot's chair », « la salve d'honneur », « la rage de dents » ne sont PAS
+          supposés avec le vrai WordNet (sens d'action ou dérivation).
 
     Graines du générateur : 20261225 (fixée) et OEDIPAMAAS_GRAINE_FIGURATION (7 par défaut), affichées.  */
 :- use_module('../../oedipamaas/socle/interpretation').
@@ -1819,12 +1821,20 @@ test(f2_s2_au_bord_de_l_eau) :-
 test(f2_f5_s2_bord_de_l_eau_toutes_les_regles) :- toutes(R), identique(f2_sur_le_bord, R), identique(f2_au_bord, R).
 test(f2_s2_at_the_edge_of_the_water) :- toutes(R), identique(f2_at_the_edge, R).
 test(f2_s2_limite_water_s_edge) :- identique(f2_water_s_edge, [f2]).
-% contre-exemples : sans complément, ou avec un complément qui est un nom de l'œuvre, F2 s'applique
+% Arbitrage de l'orchestrateur sur F2 (§ 2, 1.4) : « un nom de l'œuvre » dans « l'est par un nom de l'œuvre » veut dire
+% un complément DE STATUT œuvre (posé par F1, F2 ou F3 dans la même lecture), et non un nom de la classe lexicale
+% support_ou_representation. « the margin of a painting » : « a painting », indéfini et non sujet d'une représentation,
+% est figuré, il ancre « the margin » dans la scène, F2 ne s'applique pas. « the lower edge of the panel », où
+% « the panel » est lui-même un pont F2 vers l'œuvre, reste F2.
+% contre-exemples : sans complément, ou avec un complément de statut œuvre, F2 s'applique
 test(f2_s2_le_bord_sans_complement) :- verifier(f2_bord_seul, [f2], [e_1_2-non_affirme]).
 test(f2_s2_lower_edge_of_the_panel) :- verifier(f2_lower_edge_panel, [f2], [e_1_3-non_affirme]).
 test(f2_s2_lower_edge_of_the_tapestry) :- verifier(f2_lower_edge_tapestry, [f2], [e_1_3-non_affirme, e_1_6-non_affirme]).
 test(f2_s2_bord_de_ce_panneau) :- verifier(f2_bord_de_ce_panneau, [f2], [e_1_2-non_affirme]).
-test(f2_s2_limite_margin_of_a_painting) :- verifier(f2_margin_of_painting, [f2], [e_1_2-non_affirme, e_1_5-figure]).
+% cas limite : le complément est de la classe support mais figuré (indéfini) : il ancre la tête
+test(f2_s2_limite_margin_of_a_painting) :-
+    verifier(f2_margin_of_painting, [f2], [e_1_2-figure, e_1_5-figure]), identique(f2_margin_of_painting, [f2]),
+    identique(f2_margin_of_painting, [f1, f2, f3, f4]).
 
 % F5, § 2 (1.4) : F5 ne s'ajoute pas à un statut déjà posé
 % (le lecteur donne déjà la portée oeuvre aux trois référents de « une planche d'un manuel montre un navire » : F5
@@ -2042,12 +2052,14 @@ tirage_f5_evenement(Texte, Ws, C, Attendu) :-
     append(Ss, [j(x, is, be, 'AUX', [], v, cop), j(v, pale, pale, 'ADJ', [], 0, root)], Js), numeroter(Js, Texte, Ws),
     indice(Ws, P, nmod, C).
 
-% F2 (§ 2, 1.4) : partie de l'œuvre définie avec complément : un nom de l'œuvre ne l'ancre pas (non_affirme), un nom de
-% la scène l'ancre (inchangé)
+% F2 (§ 2, 1.4) : partie de l'œuvre définie avec complément. Arbitrage de l'orchestrateur : seul un complément de statut
+% œuvre (posé par F1, F2 ou F3) n'ancre pas. Un nom de la classe support sous « the », sans antécédent, est lui-même un
+% pont F2 : la tête est non_affirme ; sous « a », il est figuré et ancre la tête (inchangé), comme tout nom de la scène.
 tirage_f2_complement(Texte, Ws, H, Attendu) :-
-    random_member(Attendu-C, [non_affirme-painting, non_affirme-panel, non_affirme-woodcut,
-                              inchange-water, inchange-garden, inchange-table, inchange-wall]),
+    random_member(Classe-C, [support-painting, support-panel, support-woodcut,
+                             scene-water, scene-garden, scene-table, scene-wall]),
     random_member(N, [margin, corner, edge]), random_member(D2, [a, the]),
+    ( Classe-D2 == support-the -> Attendu = non_affirme ; Attendu = inchange ),
     groupe(s, v, nsubj, de(the, N, D2, C), Ss),
     append(Ss, [j(x, is, be, 'AUX', [], v, cop), j(v, dark, dark, 'ADJ', [], 0, root)], Js), numeroter(Js, Texte, Ws),
     indice(Ws, N, nsubj, H).
