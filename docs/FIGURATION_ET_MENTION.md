@@ -1,4 +1,4 @@
-# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.2, 25/12)
+# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.3, 25/12)
 
 **Pour qui.** La propriétaire, l'implémenteur et le testeur du lecteur des textes. **Statut.** Spécification d'un
 principe de lecture, rattachée à `docs/PRINCIPES_INTERPRETATION.md` (1.2). Elle ne touche ni le noyau ni le langage
@@ -131,8 +131,8 @@ Les classes sont des **faits lexicaux**, dans une ressource nouvelle `oedipamaas
 le moteur. Chaque classe est définie par des **synsets racines de WordNet 3.0**, déclarés un à un avec leur glose et
 leur raison, et fermée par hyponymie (`hyp/2`) pour les classes de noms. **Les classes de verbes et d'adjectifs qui retirent
 (`non_visible`, `communiquer`) ne sont pas fermées par troponymie** : la troponymie de « disappear » contient « die » et
-« go », qui ne disent rien de la visibilité ; seuls les synsets déclarés et, pour les adjectifs, leurs satellites
-(`sim/2`) en font partie ; le français
+« go », qui ne disent rien de la visibilité ; seuls les synsets déclarés en font partie, sans les satellites des adjectifs (`sim/2` relie « illegible » à « dirty »
+et « invisible » à « infrared », « lost » à « stray ») ; le français
 passe par les sens WOLF des mots, comme le reste du lexique. Provenance : `[wordnet, declaration(figuration_1_0)]`.
 
 | Classe | Racines (à vérifier sur la glose par l'implémenteur, et consignées) |
@@ -142,7 +142,7 @@ passe par les sens WOLF des mots, comme le reste du lexique. Provenance : `[word
 | `texte` | written communication (106349220), written record (106502378), la publication (sens du livre et du manuel), le titre, l'étiquette |
 | `representer` | les sens de « represent », « depict », « portray », « show » qui ont pour objet ce qui est représenté |
 | `communiquer` | les verbes du fichier `verb.communication` |
-| `non_visible` | « hide » et « conceal » (verbes), « disappear », « erase » et « efface », « wear away », les adjectifs « invisible », « hidden », « illegible », « lost » (« cut off » n'a pas de synset de ce sens et n'est pas couvert) et leurs satellites (`sim/2`) |
+| `non_visible` | « hide » et « conceal » (verbes), « disappear », « erase » et « efface », « wear away », les adjectifs « invisible », « hidden », « illegible », « lost » (« cut off » n'a pas de synset de ce sens et n'est pas couvert), sans leurs satellites |
 | `contenant_ou_collection` | container, collection (« group » de membres), quantity et measure, bunch |
 
 Les racines sont une **déclaration** : elles nomment des sens, non des formes, et la liste est courte et motivée. Toute
@@ -212,6 +212,8 @@ l'activer par défaut est une PR distincte, avec la mise à jour des référence
 
 ## Historique
 
+- 1.3 (25/12, avant toute mesure) : adjectifs de non-visibilité sans leurs satellites. « lost » ne compte que comme
+  adjectif analysé tel (« the ring is lost », analysé en passif de « lose », reste figuré : perte de couverture assumée).
 - 1.2 (25/12, avant toute mesure) : possessifs français hors de F2 ; F4 sans l'intransitif fini ni le verbe « lose » ;
   « coupé par le cadre » retiré des exemples (non couvert).
 - 1.1 (25/12) : ambiguïtés relevées par l'implémenteur et le testeur tranchées avant toute mesure : ordre F1 avant F2 ;
