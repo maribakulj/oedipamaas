@@ -4,7 +4,8 @@
 
     Huit versions. La 1.7 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.7 (les propositions en
     deux rangs ; docs/USAGES_SORTIE.md, §§ 3 et 4) ajoute par preuve `rang` (1 ou 2), par code `usage.rang` (1 ou 2), et
-    `versions.k_rangs` (« publies » ou « absents » ; null pour la baseline) et, facultatif, `versions.rangs` {passe_1, passe_2} (écrit par
+    `versions.k_rangs` (« publies » ou « absents » ; null pour la baseline) et, facultatif, `versions.rangs` {passe_1, passe_2,
+    necessaires_interrompues_rang_2 (facultatif, 0 s'il manque)} (écrit par
     outils/sortie/fusion_rangs.pl seulement) ; elle contrôle : un code de rang 2 est `exploratoire` ou `hors_usage` ; sans preuve
     acceptée, il est `hors_usage` (un code que seule la passe 2 rend : fusion) ; avec des preuves acceptées, elles sont toutes de
     rang 2 ; un code de rang 1 a une preuve acceptée de rang 1 ou aucune preuve acceptée. Les règles de la 1.6 valent aussi pour elle. La 1.6 (étape 0 de la V1,
@@ -443,9 +444,15 @@ c_k_rangs(D, Ch, X, E) :-
 
 % 1.7 : versions.rangs (la fusion des deux passes) : {passe_1, passe_2} : la version de K de chaque passe ; passe_2 null sans passe 2
 c_rangs_fusionnes(Ch, X, E) :-
-    (   objet(Ch, X, [passe_1, passe_2], [], E)
+    (   objet(Ch, X, [passe_1, passe_2], [necessaires_interrompues_rang_2], E)
     ;   enfant(Ch, X, passe_1, t_chaine, E)
     ;   enfant(Ch, X, passe_2, t_chaine_ou_nul, E)
+    ;   enfant(Ch, X, necessaires_interrompues_rang_2, entier_positif_ou_nul, E)
+    ).
+% le second compte d'un document fusionné ; absent : 0 (la clause de coherence_document le rapproche des codes écrits)
+necessaires_du_rang_2(D, N) :-
+    (   noeud(D, versions, V), noeud(V, rangs, R), noeud(R, necessaires_interrompues_rang_2, N0), integer(N0) -> N = N0
+    ;   N = 0
     ).
 
 % langues : null avec la baseline ; {texte, requete} avec noyau-0.4 (deux chaînes dans un document, deux listes dans le manifeste) ;
@@ -1128,7 +1135,8 @@ coherence_document(D, E) :-
 % 1.3 : la complétude diagnostique du document. Hors erreur : complet_diagnostic vrai <=> interruption_diagnostique null ; un document
 % complet_diagnostic n'a aucun code écrit dont la nécessaire est interrompue ; necessaires_interrompues compte au moins ces codes (les codes
 % non écrits : usages_filtres, sans_suffisante, s'y ajoutent), et au moins un si le document est décisionnellement complet (sa seule
-% incomplétude est alors diagnostique). Un document en erreur n'a pas d'interruption diagnostique.
+% incomplétude est alors diagnostique). Dans un document fusionné (1.7), ces nombres sont la somme de necessaires_interrompues (la passe 1)
+% et de versions.rangs.necessaires_interrompues_rang_2 (les codes ajoutés ; necessaires_du_rang_2/2). Un document en erreur n'a pas d'interruption diagnostique.
 coherence_document(D, E) :-
     depuis_1_3(D), noeud(D, erreur, null), noeud(D, complet_diagnostic, Cd), noeud(D, interruption_diagnostique, Id),
     (   Cd == true, Id \== null
@@ -1139,11 +1147,19 @@ coherence_document(D, E) :-
     ->  atomic_list_concat([codes, I, complet_diagnostic], '/', P),
         err(P, "un code dont la nécessaire est interrompue rend le document incomplet au sens diagnostique", E)
     ;   Cd == false, is_dict(Id), noeud(Id, necessaires_interrompues, N), integer(N), noeud(D, codes, Cs), is_list(Cs),
-        findall(x, ( member(C, Cs), noeud(C, complet_diagnostic, false) ), Xs), length(Xs, Nc), N < Nc
+        findall(x, ( member(C, Cs), noeud(C, complet_diagnostic, false) ), Xs), length(Xs, Nc),
+        necessaires_du_rang_2(D, N2), N + N2 < Nc
     ->  E = erreur('interruption_diagnostique/necessaires_interrompues', "au moins autant que les codes écrits dont la nécessaire est interrompue")
-    ;   Cd == false, is_dict(Id), noeud(Id, necessaires_interrompues, 0), noeud(D, interruption, null)
+    ;   Cd == false, is_dict(Id), noeud(Id, necessaires_interrompues, 0), necessaires_du_rang_2(D, 0), noeud(D, interruption, null)
     ->  E = erreur('interruption_diagnostique/necessaires_interrompues', "un document complet (décisionnel) incomplet au sens diagnostique a au moins une nécessaire interrompue")
     ).
+% le second compte est celui des codes de rang 2 écrits dont la nécessaire est interrompue (la fusion les écrit tous)
+coherence_document(D, E) :-
+    depuis_1_7(D), noeud(D, erreur, null), noeud(D, versions, V), noeud(V, rangs, R), is_dict(R),
+    noeud(D, codes, Cs), is_list(Cs),
+    findall(x, ( member(C, Cs), noeud(C, usage, U), noeud(U, rang, 2), noeud(C, complet_diagnostic, false) ), Xs), length(Xs, Nc),
+    necessaires_du_rang_2(D, N2), N2 =\= Nc,
+    E = erreur('versions/rangs/necessaires_interrompues_rang_2', "le nombre des codes de rang 2 écrits dont la nécessaire est interrompue").
 coherence_document(D, E) :-
     depuis_1_3(D), noeud(D, erreur, Er), Er \== null, noeud(D, interruption_diagnostique, Id), Id \== null,
     E = erreur(interruption_diagnostique, "un document en erreur n'a pas d'interruption diagnostique").

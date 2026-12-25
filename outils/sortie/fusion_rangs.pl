@@ -12,18 +12,26 @@
     une erreur d'usage ou un fichier illisible donne le code 2. Les contrôles :
       - chaque ligne d'entrée est conforme au validateur, en protocole 1.7, raisonneur noyau-0.4, non déjà fusionnée ;
       - une passe n'est pas vide ; un identifiant de document n'y est pas répété ; un seul K par passe ;
+      - chaque passe, la passe 1 comprise sans seconde passe, a versions.k_rangs = "publies" (Révision 3, F1) ;
+      - avec une passe 2, les deux K ont des versions (empreinte comprise) différentes et le même versions.k_mode (F1, F2) ;
       - les deux passes ont le même code, la même base et les mêmes réglages : protocole, raisonneur, qualification et versions hors
         K (k, k_mode, k_rangs, langues) ; le commit n'est pas écrit dans la sortie : versions.moteur, noyau et regles (l'empreinte
         des sources exécutées) le remplacent ;
       - le même corpus : les mêmes identifiants de document, et, pour un document sans erreur des deux côtés, la même langue, le même
         genre, le même ancrage, le même mode strict, la même déclaration et la même figure ;
       - avec une passe 2, aucune sortie filtrée par l'option usages (un code omis de la passe 1 passerait pour absent) ;
-      - tout code de la passe 1 est de rang 1 ; tout code ajouté de la passe 2 qui a une preuve acceptée y a usage.rang = 2 (sans
+      - tout code et toute preuve de la passe 1, acceptée ou non, sont de rang 1 (Révision 4, F1) : preuves des codes et
+        preuves d'avant interruption ;
+      - tout code ajouté de la passe 2 qui a une preuve acceptée y a usage.rang = 2 (sans
         preuve acceptée, la fusion écrit usage.rang = 2 et le rapport compte le code à part) ;
       - chaque document fusionné est conforme au validateur 1.7.
     Un document interrompu (au sens décisionnel : interruption non nulle) ou en erreur dans l'une des passes garde les seuls codes
     de la passe 1 et figure au rapport (documents_sans_rang_2). Une nécessaire interrompue (complet_diagnostic) n'est pas une
-    interruption : les codes ajoutés la portent, et le document fusionné la compte (complet_diagnostic, interruption_diagnostique).
+    interruption : les codes ajoutés la portent. Deux comptes séparés (Révision 4, F3) : necessaires_interrompues reste celui de la
+    passe 1 ; les codes ajoutés dont la nécessaire est interrompue sont comptés dans versions.rangs.necessaires_interrompues_rang_2 ;
+    complet_diagnostic et interruption_diagnostique suivent la somme des deux.
+    Condition d'emploi, que l'outil ne contrôle pas (F4) : la passe 1 est le K de règle 0.2 sans les sens de second rang, la
+    passe 2 le même K marqué (mêmes configuration, graines et commit, hors l'option de marquage).
     Mémoire : une sortie réelle dépasse la pile (quelques Mo par document). Les entrées sont lues deux fois : d'abord un résumé par
     ligne (les contrôles entre les passes), puis un document à la fois pour la fusion, écrite au fil de l'eau dans un fichier
     « .partiel », renommé après le dernier contrôle et supprimé sinon. */
@@ -125,7 +133,7 @@ ligne(Passe, N, S, L) :-
 
 % ce que les contrôles entre les passes lisent d'une ligne
 resume(Pos, L, r{position: Pos, document: Id, hors_k: H, k: K, version: Version, filtree: Filtree, sans_erreur: SansErreur,
-                 entrees: Entrees, non_rang_1: Non}) :-
+                 entrees: Entrees, rang_2_visible: Non}) :-
     get_dict(document, L, Id),
     hors_k(L, H), k_de(L, K),
     get_dict(versions, L, V), get_dict(k, V, Version),
@@ -134,7 +142,20 @@ resume(Pos, L, r{position: Pos, document: Id, hors_k: H, k: K, version: Version,
     findall(Champ-X, ( member(Champ, [declarations, figure, lecture_genre, lecture_ancrage, lecture_strict, langues]),
                        entree(Champ, L, X) ), Entrees),
     codes_de(L, Cs),
-    ( member(C, Cs), \+ rang(C, 1) -> get_dict(notation, C, Non) ; Non = aucun ).
+    rang_2_visible(L, Cs, Non).
+
+% F1 : ce qu'une ligne montre d'une relation de second rang : un code, sinon une preuve (acceptée ou non), sinon rien
+rang_2_visible(L, Cs, Vu) :-
+    (   member(C, Cs), \+ rang(C, 1) -> get_dict(notation, C, N), Vu = code(N)
+    ;   preuve_de(L, Cs, N, P), \+ get_dict(rang, P, 1) -> Vu = preuve(N)
+    ;   Vu = aucun
+    ).
+% toutes les preuves écrites d'une ligne : celles des codes, puis celles d'avant interruption (diagnostic)
+preuve_de(_, Cs, N, P) :-
+    member(C, Cs), get_dict(notation, C, N), get_dict(satisfaction, C, S), get_dict(preuves, S, Ps), member(P, Ps).
+preuve_de(L, _, N, P) :-
+    get_dict(diagnostic, L, D), is_dict(D), get_dict(preuves_avant_interruption, D, Es), is_list(Es),
+    member(E, Es), get_dict(notation, E, N), get_dict(preuves, E, Ps), member(P, Ps).
 
 % --- Les contrôles entre les passes ------------------------------------------------------------------------------------
 
@@ -142,11 +163,15 @@ controler(L1s, L2s) :-
     L1s = [Premiere|_], Ref = Premiere.hors_k,
     maplist(memes_reglages(passe_1, Ref), L1s),
     un_seul_k(passe_1, L1s),
+    rangs_publies(passe_1, Premiere),
     identifiants(passe_1, L1s, Ids1, Nuls1),
-    maplist(codes_de_rang_1, L1s),
+    maplist(passe_1_de_rang_1, L1s),
     (   L2s == aucune -> true
     ;   maplist(memes_reglages(passe_2, Ref), L2s),
         un_seul_k(passe_2, L2s),
+        L2s = [Seconde|_],
+        rangs_publies(passe_2, Seconde),
+        k_compatibles(Premiere, Seconde),
         identifiants(passe_2, L2s, Ids2, Nuls2),
         (   Ids1 == Ids2, Nuls1 == Nuls2 -> true
         ;   ord_subtract(Ids1, Ids2, Seuls1), ord_subtract(Ids2, Ids1, Seuls2),
@@ -182,6 +207,17 @@ un_seul_k(Passe, Ls) :-
     ( Ks = [_] -> true ; erreur(plusieurs_k_dans_une_passe(Passe, Ks)) ).
 passe_de([R|_], K) :- get_dict(version, R, K).
 
+% F1 : une passe dont le K ne publie pas les rangs (un K antérieur au marquage) n'est pas une des deux passes
+rangs_publies(Passe, Resume) :-
+    get_dict(k, Resume, k(_, _, Publication)),
+    ( Publication == "publies" -> true ; erreur(rangs_non_publies(Passe, Publication)) ).
+
+% F2 puis F1 : même mode de K, et deux K distincts (versions.k porte l'empreinte du manifeste)
+k_compatibles(Premiere, Seconde) :-
+    get_dict(k, Premiere, k(K1, M1, _)), get_dict(k, Seconde, k(K2, M2, _)),
+    ( M1 == M2 -> true ; erreur(modes_de_k_differents(passe_1(M1), passe_2(M2))) ),
+    ( K1 \== K2 -> true ; erreur(meme_k_dans_les_deux_passes(K1)) ).
+
 % les identifiants (ordonnés, sans répétition : une répétition est une erreur) et le nombre de lignes sans identifiant (document null)
 identifiants(Passe, Ls, Ids, Nuls) :-
     findall(Id, ( member(L, Ls), get_dict(document, L, Id), Id \== null ), Tous),
@@ -213,10 +249,11 @@ entree(Champ, L, V) :-
 
 codes_de(L, Cs) :- ( get_dict(codes, L, Cs0), is_list(Cs0) -> Cs = Cs0 ; Cs = [] ).
 
-codes_de_rang_1(R) :-
-    (   get_dict(non_rang_1, R, aucun) -> true
-    ;   erreur(passe_1_avec_code_de_rang_2(R.document, R.non_rang_1))
-    ).
+passe_1_de_rang_1(R) :-
+    get_dict(document, R, Id), get_dict(rang_2_visible, R, Vu), rang_1_seul(Vu, Id).
+rang_1_seul(aucun, _).
+rang_1_seul(code(N), Id) :- erreur(passe_1_avec_code_de_rang_2(Id, N)).
+rang_1_seul(preuve(N), Id) :- erreur(passe_1_avec_preuve_de_rang_2(Id, N)).
 rang(C, R) :- get_dict(usage, C, U), get_dict(rang, U, R).
 
 preuve_acceptee(C) :-
@@ -256,16 +293,16 @@ relire(I, R, L) :-
 
 % fusionner_document(+Rangs, +FluxDePasse2, +LigneDePasse1, +LigneDePasse2, -Ligne, -SansRang2) : SansRang2 : [] ou [_{document, motifs}]
 fusionner_document(Rangs, I2, L1, L2, L, Sans) :-
-    get_dict(versions, L1, V),
-    L0 = L1.put(versions, V.put(rangs, Rangs)),
-    (   I2 == aucune -> L = L0, Sans = []
+    (   I2 == aucune -> L0 = L1, K = 0, Sans = []
     ;   motifs(L1, L2, Motifs),
         (   Motifs == []
         ->  ( L2 == aucune -> erreur(ligne_sans_identifiant_ni_erreur) ; true ),
-            ajouter_le_rang_2(L0, L2, L), Sans = []
-        ;   get_dict(document, L1, Id), L = L0, Sans = [_{document: Id, motifs: Motifs}]
+            ajouter_le_rang_2(L1, L2, L0, K), Sans = []
+        ;   get_dict(document, L1, Id), L0 = L1, K = 0, Sans = [_{document: Id, motifs: Motifs}]
         )
-    ).
+    ),
+    get_dict(versions, L0, V),
+    L = L0.put(versions, V.put(rangs, Rangs.put(necessaires_interrompues_rang_2, K))).
 
 % sans jumelle, la ligne est sans identifiant (document null : une ligne d'entrée illisible, en erreur)
 motifs(L1, L2, Ms) :-
@@ -275,14 +312,18 @@ motif(L, M) :-
     ;   \+ get_dict(interruption, L, null) -> M = "interrompu"
     ).
 
-ajouter_le_rang_2(L0, L2, L) :-
-    codes_de(L0, C1), codes_de(L2, C2),
+% ajouter_le_rang_2(+LigneDePasse1, +LigneDePasse2, -Ligne, -Interrompus) : Interrompus : les codes ajoutés dont la nécessaire est
+% interrompue
+ajouter_le_rang_2(L1, L2, L, K) :-
+    codes_de(L1, C1), codes_de(L2, C2),
     maplist([C, N]>>get_dict(notation, C, N), C1, N1),
     exclude(code_parmi(N1), C2, Ajout0),
-    get_dict(document, L0, Id),
+    get_dict(document, L1, Id),
     maplist(de_rang_2(Id), Ajout0, Ajout),
     append(C1, Ajout, Codes),
-    diagnostic_du_fusionne(L0.put(codes, Codes), L2, Ajout, L).
+    aggregate_all(count, ( member(C, Ajout), get_dict(complet_diagnostic, C, false) ), K),
+    diagnostic_du_fusionne(K, L1, L2, L3),
+    L = L3.put(codes, Codes).
 code_parmi(Notations, C) :- get_dict(notation, C, N), memberchk(N, Notations).
 
 % E3 : un code absent de la passe 1 est de rang 2 (le rang est celui de la passe). S'il a une preuve acceptée, la passe 2 doit
@@ -296,16 +337,15 @@ de_rang_2(Id, C0, C) :-
     ;   get_dict(usage, C0, U), C = C0.put(usage, U.put(rang, 2))
     ).
 
-% le document dit la complétude diagnostique de tous ses codes : les nécessaires interrompues des codes ajoutés s'y ajoutent
-diagnostic_du_fusionne(L0, L2, Ajout, L) :-
-    aggregate_all(count, ( member(C, Ajout), get_dict(complet_diagnostic, C, false) ), K),
-    (   K =:= 0 -> L = L0
-    ;   get_dict(interruption_diagnostique, L2, I2), get_dict(interruption_diagnostique, L0, I1),
-        (   I1 == null -> N = K, C0 = I2.cause
-        ;   N is I1.necessaires_interrompues + K, ( I2.cause == "delai" -> C0 = "delai" ; C0 = I1.cause )
-        ),
-        L = L0.put(_{complet_diagnostic: false, interruption_diagnostique: _{cause: C0, necessaires_interrompues: N}})
-    ).
+% F3 : complet_diagnostic et interruption_diagnostique suivent la somme des nécessaires interrompues des deux comptes ;
+% necessaires_interrompues reste celui de la passe 1 (0 si elle n'en a aucune), l'autre est versions.rangs.necessaires_interrompues_rang_2
+diagnostic_du_fusionne(0, L1, _, L1) :- !.
+diagnostic_du_fusionne(_, L1, L2, L) :-
+    get_dict(interruption_diagnostique, L2, I2), get_dict(interruption_diagnostique, L1, I1),
+    (   I1 == null -> N = 0, Cause = I2.cause
+    ;   N = I1.necessaires_interrompues, ( I2.cause == "delai" -> Cause = "delai" ; Cause = I1.cause )
+    ),
+    L = L1.put(_{complet_diagnostic: false, interruption_diagnostique: _{cause: Cause, necessaires_interrompues: N}}).
 
 % le document fusionné, tel que le relira un client, passe le validateur 1.7
 controler_fusion(L) :-

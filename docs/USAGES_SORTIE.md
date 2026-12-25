@@ -187,20 +187,33 @@ swipl outils/sortie/fusion_rangs.pl --passe1 S1.jsonl [--passe2 S2.jsonl] --sort
 ```
 
 Pour chaque document, dans l'ordre de la passe 1 : les codes de la passe 1 dans leur ordre, puis les codes de rang 2 dans
-l'ordre de la passe 2. Aucun code de la passe 1 n'est retiré ni modifié. `versions.rangs` = `{passe_1, passe_2}` donne la
+l'ordre de la passe 2. Aucun code de la passe 1 n'est retiré ni modifié. Dans `versions.rangs`, `passe_1` et `passe_2` donnent la
 version de K (empreinte comprise) de chaque passe, `passe_2` valant `null` sans seconde passe ; les autres champs de
 `versions` (dont `k`, `k_mode`, `k_rangs`), `couts_ms`, `ecartes` et `diagnostic` sont ceux de la passe 1. Sans `--passe2`,
 la sortie est la passe 1, tous les codes de rang 1. La fusion n'écrit pas de manifeste.
 
-Exception à « les autres champs restent ceux de la passe 1 », exigée par le validateur : quand un code ajouté a une
-nécessaire interrompue (`complet_diagnostic: false`), la fusion met à jour `complet_diagnostic` (`false`) et
-`interruption_diagnostique` (`necessaires_interrompues` compte en plus ces codes) du document.
+**Deux comptes de nécessaires interrompues.** `interruption_diagnostique.necessaires_interrompues` reste celui de la passe 1
+(codes non écrits compris). Les codes ajoutés au rang 2 dont la nécessaire est interrompue (`complet_diagnostic: false`)
+sont comptés à part, dans `versions.rangs.necessaires_interrompues_rang_2` (0 quand il n'y en a pas, et sans passe 2).
+`complet_diagnostic` et `interruption_diagnostique` du document suivent la somme des deux : quand seule la passe 2 en
+apporte, `complet_diagnostic` vaut `false` et `interruption_diagnostique` a `necessaires_interrompues: 0` ; la `cause` est
+celle de la passe 1 si elle en a une (`delai` l'emporte), celle de la passe 2 sinon. C'est la seule exception à « les autres
+champs restent ceux de la passe 1 ». Une notation de `sans_suffisante` de la passe 1 ajoutée au rang 2 peut donc figurer dans
+les deux comptes : leur somme n'est pas un nombre de codes distincts.
+
+**Condition d'emploi (non contrôlée par l'outil).** La passe 1 est le K de règle 0.2 sans les sens de second rang ; la
+passe 2 est le même K marqué (mêmes configuration, graines et commit, hors l'option de marquage). Les deux K publient les
+rangs : celui de la passe 1 définit donc aussi `rang_relation/2`. Les contrôles ci-dessous refusent certains écarts
+(rangs non publiés, même K, mode différent), pas tous.
 
 Contrôles, sans repli : une erreur nommée `fusion_rangs(…)`, code de sortie 1, rien n'est écrit (code 2 pour une erreur
 d'usage ou un fichier illisible).
 
 - Chaque ligne d'entrée est conforme au validateur, en 1.7, du noyau, et pas déjà fusionnée. Une passe n'est pas vide, ne
   répète pas un identifiant de document, et n'emploie qu'un K.
+- Chaque passe a `versions.k_rangs = "publies"`, la passe 1 comprise quand elle est seule.
+- Avec une passe 2 : le même `versions.k_mode` dans les deux passes, et deux K de versions (empreinte comprise)
+  différentes.
 - Mêmes code, base et réglages hors K : `protocole`, `raisonneur`, `qualification` et `versions` hors `k`, `k_mode`,
   `k_rangs`, `langues`. Le commit n'est pas écrit dans la sortie : `versions.moteur`, `noyau` et `regles` (l'empreinte des
   sources exécutées) en tiennent lieu.
@@ -208,7 +221,8 @@ d'usage ou un fichier illisible).
   mode strict, déclaration et figure.
 - Avec une passe 2, aucune des deux sorties n'est filtrée par l'option `usages` (un code omis de la passe 1 passerait pour
   absent).
-- Tout code de la passe 1 est de rang 1.
+- Tout code de la passe 1 est de rang 1, et toute preuve de la passe 1, acceptée ou non, est de rang 1 : preuves des codes
+  et `diagnostic.preuves_avant_interruption`. Une seule preuve de rang 2 montre qu'une relation de second rang y est visible.
 - Tout code ajouté depuis la passe 2 qui a au moins une preuve acceptée y a `usage.rang = 2` ; sinon erreur
   `code_absent_de_la_passe_1_sans_usage_rang_2`.
 - Chaque document fusionné passe le validateur 1.7.
@@ -216,7 +230,7 @@ d'usage ou un fichier illisible).
 Un document interrompu (`interruption` non nulle) ou en erreur dans l'une des passes garde les seuls codes de la passe 1 ;
 le rapport le liste (`documents_sans_rang_2`, avec la passe et le motif). Une nécessaire interrompue
 (`complet_diagnostic: false`) n'est pas une interruption : les codes ajoutés la gardent, et le document fusionné la compte
-(`complet_diagnostic`, `interruption_diagnostique`).
+(second compte, ci-dessus).
 
 **Limites.**
 
@@ -230,10 +244,13 @@ le rapport le liste (`documents_sans_rang_2`, avec la passe et le motif). Une n�
 **Version 1.7 (les deux rangs, 25/12).** La commande écrit `"protocole": "1.7"`. À la forme de la 1.6 s'ajoutent, tous
 obligatoires : `usage.rang` (1 ou 2) sur chaque code, `rang` (1 ou 2) sur chaque preuve, `versions.k_rangs` (`"publies"` ou
 `"absents"` ; `null` avec la référence historique, et sur une ligne en erreur). Facultatif, écrit par la seule fusion des deux
-passes (§ 3 bis) : `versions.rangs` = `{passe_1, passe_2}` (`passe_2` : chaîne ou `null`). Dans la liste `codes` d'un document, les
+passes (§ 3 bis) : `versions.rangs` = `{passe_1, passe_2, necessaires_interrompues_rang_2}` (`passe_2` : chaîne ou `null` ;
+le dernier, un entier positif ou nul, facultatif : absent, il vaut 0). Dans la liste `codes` d'un document, les
 codes de rang 1 précèdent ceux de rang 2 ; à l'intérieur d'un rang, l'ordre est celui d'avant. Le validateur contrôle en
 1.7 : rang 2 ⇒ classe `exploratoire` ou `hors_usage` ; rang 2 sans preuve acceptée ⇒ `hors_usage` ; rang 2 avec des
-preuves acceptées ⇒ toutes de rang 2 ; rang 1 ⇒ au moins une preuve acceptée de rang 1, ou aucune preuve acceptée. Il accepte 1.0 à 1.6 avec leurs règles, inchangées. L'entrée accepte `protocole` de « 1.0 » à
+preuves acceptées ⇒ toutes de rang 2 ; rang 1 ⇒ au moins une preuve acceptée de rang 1, ou aucune preuve acceptée.
+Dans un document fusionné, `necessaires_interrompues_rang_2` est le nombre des codes de rang 2 écrits dont la nécessaire est
+interrompue, et les règles de la 1.3 sur `necessaires_interrompues` portent sur la somme des deux comptes. Il accepte 1.0 à 1.6 avec leurs règles, inchangées. L'entrée accepte `protocole` de « 1.0 » à
 « 1.7 ».
 
 **Version 1.6 (étape 0 de la V1, 24/12).** La commande écrit `"protocole": "1.6"`. La forme est celle de la 1.5, sans
