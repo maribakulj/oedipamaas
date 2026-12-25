@@ -100,7 +100,8 @@
     Le protocole 1.7 : les propositions en deux rangs (docs/USAGES_SORTIE.md, § 3, règle 5). K peut publier `rang_relation(R, 2)` pour
     une relation R (l'identifiant atomique des `rel(R)` de ses provenances `prov_k/2`) ; aucun autre rang n'est publié (un autre
     nombre pour une relation citée par une preuve est un domain_error), et une relation sans ce fait est de rang 1. Chaque preuve
-    porte `rang` (2 si la provenance d'une de ses hypothèses cite une relation de second rang, sinon 1) ; chaque code porte
+    porte `rang` (2 si l'une de ses hypothèses est de rang 2 : sa provenance cite au moins une relation et toutes celles qu'elle
+    cite sont de second rang, docs/PIVOT_SENS_A_SENS.md, § 3 bis ; sinon 1) ; chaque code porte
     `usage.rang` (2 si toutes ses preuves acceptées, au moins une, sont de rang 2 ; sinon 1) ; les codes de rang 1 précèdent ceux
     de rang 2 dans `codes`. Aucun code n'est retiré ; aucun statut, preuve, hypothèse ni exploitabilité ne change. Un K qui ne
     définit pas rang_relation/2 n'a aucune relation de rang 2 : la sortie le dit (`versions.k_rangs`, k_rangs/2).
@@ -239,18 +240,25 @@ rangs_herites(K) :-
     predicate_property(M:rang_relation(_, _), defined),
     predicate_property(M:rang_relation(_, _), implementation_module(Impl)), !.
 
-% A1 : rang_d_une_preuve(+K, +Preuve, -Rang) : 2 si la provenance prov_k(L, _) d'au moins une hypothèse de la preuve (les siennes, pas
-% celles du code) cite dans L une relation de second rang ; 1 sinon
+% A1 : rang_d_une_preuve(+K, +Preuve, -Rang) : 2 si au moins une hypothèse de la preuve (les siennes, pas celles du code) porte sur un
+% fait de rang 2 ; 1 sinon. Le rang est celui du fait (docs/PIVOT_SENS_A_SENS.md, § 3 bis), lu dans la provenance prov_k(L, _) de son
+% fondement : 2 si L cite au moins une relation rel(R) et que toutes celles qu'elle cite sont de second rang ; les autres éléments de L
+% sont ignorés. Toutes les hypothèses et toutes leurs relations sont lues : un rang publié autre que 2 reste une erreur.
 rang_d_une_preuve(K, preuve(_, _, _, _, _, Hs), Rang) :- !,
     must_be(list, Hs),
     (   k_definit_les_rangs(K)
-    ->  findall(R, ( member(hyp(_, connaissance(_, prov_k(Items, _), _)), Hs), member(rel(R), Items) ), Rs0),
-        sort(Rs0, Rs),
-        include(relation_de_second_rang(K), Rs, Seconds),
-        ( Seconds == [] -> Rang = 1 ; Rang = 2 )
+    ->  findall(RangDuFait, ( member(hyp(_, connaissance(_, prov_k(Items, _), _)), Hs), rang_d_une_provenance(K, Items, RangDuFait) ),
+                Rangs),
+        ( memberchk(2, Rangs) -> Rang = 2 ; Rang = 1 )
     ;   Rang = 1
     ).
 rang_d_une_preuve(_, P, _) :- domain_error(preuve_du_noyau, P).
+
+rang_d_une_provenance(K, Items, Rang) :-
+    findall(R, member(rel(R), Items), Rs0),
+    sort(Rs0, Rs),
+    include(relation_de_second_rang(K), Rs, Seconds),
+    ( Rs \== [], Seconds == Rs -> Rang = 2 ; Rang = 1 ).
 
 % K publie rang_relation(R, 2) seulement : un autre rang pour une relation citée est une erreur, jamais ignoré
 relation_de_second_rang(K, R) :-

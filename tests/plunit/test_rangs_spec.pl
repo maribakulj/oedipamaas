@@ -49,7 +49,9 @@
       rangs_f1, rangs_f2 F1 (R3, R4) et F2 : rangs publiés, deux K distincts, même k_mode, aucune preuve de rang 2 en passe 1 ;
       rangs_f3, rangs_f5 F3 remplacé (R4) et F5 : deux comptes de nécessaires interrompues, champ obligatoire ;
       rangs_r5           les quatre contrôles de la réserve R5 ;
-      rangs_reserves_generative  F1, F2, F3, F5 sur des cas tirés au hasard (mêmes graine et variables que ci-dessus).  */
+      rangs_reserves_generative  F1, F2, F3, F5 sur des cas tirés au hasard (mêmes graine et variables que ci-dessus) ;
+      rangs_a1_par_fait  Révision 5 de A1 (docs/PIVOT_SENS_A_SENS.md § 3 bis) : le rang d'un fait, « toutes les relations
+                         citées » ; rang_relation(R, N) avec N différent de 2 ; générateur (marquage tiré au hasard).  */
 
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -262,10 +264,12 @@ test(plusieurs_hypotheses_une_de_rang_2) :-
     hk(1, [rel(r1a)], A), hk(2, [rel(r2a)], B), hl(3, C),
     forall(permutation([A, B, C], Hs), ( preuve_fx(1, Hs, P), rang_preuve(k_rg, P, R), assertion(R == 2) )).
 
-% « L contient rel(R) » : pas seulement le premier rel, ni le premier élément
+% Révision 5 (PIVOT_SENS_A_SENS § 3 bis) : TOUTES les relations citées, pas seulement la première ni une seule
+% (attendu corrigé : avant, une relation de rang 2 citée suffisait)
 test(plusieurs_rel_dans_une_provenance,
-     [forall(member(L, [[rel(r1a), rel(r2a)], [rel(r2a), rel(r1a)], [regle(x), rel(r1a), rel(r2b)], [individu(i), rel(r2a)]]))]) :-
-    hk(1, L, H), preuve_fx(1, [H], P), rang_preuve(k_rg, P, R), assertion(R == 2).
+     [forall(member(L-Att, [[rel(r1a), rel(r2a)]-1, [rel(r2a), rel(r1a)]-1, [regle(x), rel(r1a), rel(r2b)]-1,
+                            [individu(i), rel(r2a)]-2]))]) :-
+    hk(1, L, H), preuve_fx(1, [H], P), rang_preuve(k_rg, P, R), assertion(R == Att).
 
 % A1, négatif
 test(aucune_relation_de_rang_2,
@@ -501,11 +505,13 @@ test(de_bout_en_bout_rejete_avec_une_acceptee_de_rang_2) :-
     json1(k_rg, c('ra_1', rejete_par_le_verificateur, [A-"accepte", B-"rejete"], compilee), J),
     assertion(J.usage.rang == 2), assertion(J.usage.classe == "hors_usage").
 
-% R1 (A1 précisé) : un fait dont la provenance fusionnée cite une relation de rang 1 et une de rang 2 : rang 2
+% Révision 5 (§ 3 bis) : un fait porté par une relation de rang 1 ET une de rang 2 est de rang 1
+% (attendu corrigé : R1 demandait le rang 2)
 test(provenance_fusionnee_au_plus_prudent) :-
     hk(1, [rel(r1a), individu(i), rel(r2a)], H), preuve_fx(1, [H], P),
     json1(k_rg, c('ra_2', conditionnel, [P-"accepte"], compilee), J),
-    assertion(J.usage.rang == 2), assertion(J.usage.classe == "exploratoire").
+    % au rang 1, les règles 1 à 4 s'appliquent : règle 2 (conditionnel, complet, compilé, appui mot_egal_type)
+    assertion(J.usage.rang == 1), assertion(J.usage.classe == "appui_lexical_direct").
 
 :- end_tests(rangs_traduction_r1).
 
@@ -1515,8 +1521,9 @@ hyp_au_hasard(I, H) :-
         hk(I, L, Jugs, H) ).
 
 % la référence de A1 et de A2, écrite d'après la SPEC
-rang_ref_preuve(preuve(_, _, _, _, _, Hs), 2) :-
-    member(hyp(_, connaissance(_, prov_k(L, _), _)), Hs), member(rel(R), L), memberchk(R, [r2a, r2b]), !.
+rang_ref_preuve(preuve(_, _, _, _, _, Hs), 2) :-      % Révision 5 : toutes les relations citées, au moins une
+    member(hyp(_, connaissance(_, prov_k(L, _), _)), Hs),
+    findall(R, member(rel(R), L), Rels), Rels \== [], subtract(Rels, [r2a, r2b], []), !.
 rang_ref_preuve(_, 1).
 rang_ref_code(PVs, R) :-
     findall(Rp, ( member(P-"accepte", PVs), rang_ref_preuve(P, Rp) ), Rs),
@@ -1638,3 +1645,135 @@ observe(Goal, U, Obs) :-
     ;   Obs = echec ).
 
 :- end_tests(rangs_generatif).
+
+% ------------------------------------------------------------------------------------------------------------------
+% Révision 5 de A1 (docs/PIVOT_SENS_A_SENS.md § 3 bis, précision 0.3.1) : une hypothèse de connaissance est de rang 2 ssi
+% les relations rel(R) de prov_k(Items, _) sont en nombre non nul et TOUTES marquées rang_relation(R, 2) dans K.
+
+:- dynamic k_gen:rang_relation/2, k_gen:sens/4, k_gen:exhaustif/1, k_gen:inclus/2, k_gen:sous/2, k_gen:fondement/2.
+:- dynamic k_mauvais:rang_relation/2, k_mauvais:sens/4, k_mauvais:exhaustif/1, k_mauvais:inclus/2, k_mauvais:sous/2,
+           k_mauvais:fondement/2.
+k_gen:version(rangs_essai).      k_mauvais:version(rangs_essai).
+
+% une preuve ayant une hypothèse de connaissance par liste d'items
+preuve_de_provenances(Ls, P) :-
+    length(Ls, N), numlist_ou_vide(N, Is), maplist([I, L, H]>>hk(I, L, H), Is, Ls, Hs), preuve_fx(1, Hs, P).
+rang_de_provenances(K, Ls, R) :- preuve_de_provenances(Ls, P), rang_preuve(K, P, R).
+
+marquer(K, Faits) :- retractall(K:rang_relation(_, _)), forall(member(R-N, Faits), assertz(K:rang_relation(R, N))).
+
+:- begin_tests(rangs_a1_par_fait).
+
+test(tout_rang_2_est_de_rang_2,
+     [forall(member(L, [[rel(r2a)], [rel(r2a), rel(r2b)], [rel(r2b), rel(r2a)], [rel(r2a), rel(r2a)]]))]) :-
+    rang_de_provenances(k_rg, [L], R), assertion(R == 2).
+
+test(melange_de_rang_1_et_de_rang_2_est_de_rang_1,
+     [forall(member(L, [[rel(r1a), rel(r2a)], [rel(r2a), rel(r1a)], [rel(r2a), rel(r2b), rel(r1a)],
+                        [rel(r1a), rel(r2a), rel(r2b)], [rel(r2a), rel(autre)]]))]) :-
+    rang_de_provenances(k_rg, [L], R), assertion(R == 1).
+
+test(aucune_relation_citee_est_de_rang_1,          % « toutes » serait vrai à vide : rang 1 par convention (0.3.1)
+     [forall(member(L, [[], [individu(r2a)], [regle(r2a), individu(r2b)], [postulat(r2a, x)], [r2a]]))]) :-
+    rang_de_provenances(k_rg, [L], R), assertion(R == 1).
+
+test(les_items_non_rel_sont_ignores,
+     [forall(member(L-Att, [ [regle(x), individu(r1a), rel(r2a), postulat(r1a, x), rel(r2b)]-2,
+                             [rel(r2a), regle(r1a)]-2, [r1a, rel(r2a)]-2,
+                             [individu(r2a), rel(r1a), regle(r2b)]-1, [regle(r2a), rel(r1a)]-1 ]))]) :-
+    rang_de_provenances(k_rg, [L], R), assertion(R == Att).
+
+test(une_hypothese_toute_de_rang_2_suffit,
+     [forall(member(Autre, [[rel(r1a)], [rel(r1a), rel(r2a)], [], [individu(r1a)]]))]) :-
+    forall(permutation([Autre, [rel(r2a), rel(r2b)]], Ls), ( rang_de_provenances(k_rg, Ls, R), assertion(R == 2) )).
+
+% le rang se décide hypothèse par hypothèse : deux mélanges ne font pas un rang 2
+test(aucune_hypothese_toute_de_rang_2,
+     [forall(member(Ls, [ [[rel(r2a), rel(r1a)], [rel(r2b), rel(r1b)]], [[rel(r2a), rel(r1a)], []],
+                          [[rel(r1a)], [individu(r2a)]] ]))]) :-
+    rang_de_provenances(k_rg, Ls, R), assertion(R == 1).
+
+test(hypothese_contestee_mixte_est_de_rang_1) :-
+    hkc(1, [rel(r2a), rel(r1a)], H), preuve_fx(1, [H], P), rang_preuve(k_rg, P, R), assertion(R == 1).
+
+test(k_sans_aucun_marquage_tout_rang_1, [forall(member(K, [k_absent, k_vide]))]) :-
+    rang_de_provenances(K, [[rel(r2a)], [rel(r2a), rel(r2b)]], R), assertion(R == 1).
+
+% de bout en bout : le code (A2) suit le rang par fait
+test(code_dont_la_preuve_est_mixte_reste_de_rang_1) :-
+    preuve_de_provenances([[rel(r2a), rel(r1a)]], P),
+    json1(k_rg, c('a1_mixte', conditionnel, [P-"accepte"], compilee), J),
+    rangs_des_preuves_json(J, Rs),
+    assertion(Rs == [1]), assertion(J.usage.rang == 1), assertion(\+ contient(J.usage.raison, "règle 5")).
+
+test(code_dont_la_preuve_est_toute_de_rang_2) :-
+    preuve_de_provenances([[rel(r2a), individu(r1a), rel(r2b)]], P),
+    json1(k_rg, c('a1_deux', conditionnel, [P-"accepte"], compilee), J),
+    prefixe_regle_5(Pre),
+    assertion(J.usage.rang == 2), assertion(commence_par(J.usage.raison, Pre)).
+
+test(code_avec_une_preuve_mixte_et_une_de_rang_2) :-
+    preuve_de_provenances([[rel(r2a), rel(r1a)]], P1), preuve_de_provenances([[rel(r2b)]], P2),
+    json1(k_rg, c('a1_les_deux', conditionnel, [P2-"accepte", P1-"accepte"], compilee), J),
+    rangs_des_preuves_json(J, Rs), assertion(Rs == [2, 1]), assertion(J.usage.rang == 1).
+
+% rang_relation(R, N) avec N différent de 2 : erreur (témoin positif : N = 2)
+test(marquage_2_accepte, [cleanup(marquer(k_mauvais, []))]) :-
+    marquer(k_mauvais, [r2a-2]), rang_de_provenances(k_mauvais, [[rel(r2a)]], R), assertion(R == 2).
+
+test(marquage_autre_que_2_est_une_erreur,
+     [forall(member(N, [1, 3, 0, "2", '2', 2.0, null])), cleanup(marquer(k_mauvais, []))]) :-
+    marquer(k_mauvais, [r2a-N]), issue_de_rang(k_mauvais, [[rel(r2a)]], Issue), assertion(Issue = erreur(_)).
+
+test(deux_marquages_dont_un_autre_que_2_est_une_erreur,
+     [forall(member(Faits, [[r2a-2, r2a-1], [r2a-1, r2a-2]])), cleanup(marquer(k_mauvais, []))]) :-
+    marquer(k_mauvais, Faits), issue_de_rang(k_mauvais, [[rel(r2a)]], Issue), assertion(Issue = erreur(_)).
+
+% générateur : marquage, provenances et nombre d'hypothèses tirés au hasard ; oracle écrit ci-dessous
+test(generatif_rang_par_fait, [cleanup(marquer(k_gen, []))]) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N),
+    numlist(1, N, Is), maplist(cas_a1(G), Is, Classes0), append(Classes0, Classes),
+    % le tirage n'est pas vide de sens : chaque sorte de provenance et les deux rangs ont été rencontrés
+    ( N >= 200 -> forall(member(C, [tout_2, melange, tout_1, sans_rel, preuve_1, preuve_2]),
+                         assertion(memberchk(C, Classes)))
+    ; true ).
+
+:- end_tests(rangs_a1_par_fait).
+
+% un fait ou une erreur ; ni l'absence d'un prédicat ni une instanciation manquante ne comptent comme l'erreur attendue
+issue_de_rang(K, Ls, Issue) :-
+    preuve_de_provenances(Ls, P),
+    catch(( rang_preuve(K, P, R) -> Issue = rang(R) ; Issue = echec ), error(F, _),
+          ( nonvar(F), F \= existence_error(_, _), F \== instantiation_error -> Issue = erreur(F) ; Issue = autre(F) )).
+
+relations_a1([g1, g2, g3, g4, g5, g6]).
+
+item_a1(E) :-
+    relations_a1(Rs), un_de(Rs, X),
+    un_de([rel(X), rel(X), rel(X), regle(X), individu(X), postulat(X, a)], E).
+
+hyp_a1(I, H, Items) :-
+    random_between(1, 6, S),
+    (   S =:= 1 -> hl(I, H), Items = lecture
+    ;   random_between(0, 4, N), length(Items, N), maplist(item_a1, Items),
+        ( maybe -> relations_a1(Rs), un_de(Rs, X), Jugs = [rel(X)] ; Jugs = [] ),
+        ( maybe(0.2) -> H = hyp(connaissance_contestee, connaissance(inclus(c, I), prov_k(Items, Jugs), conditions(fr, p)))
+        ; hk(I, Items, Jugs, H) ) ).
+
+% l'oracle de la Révision 5 : la sorte d'une provenance, d'après l'ensemble des relations citées et l'ensemble marqué
+sorte_a1(Marquees, Items, Sorte) :-
+    findall(R, member(rel(R), Items), Rs0), sort(Rs0, Citees),
+    (   Citees == [] -> Sorte = sans_rel
+    ;   ord_subtract(Citees, Marquees, Non),
+        ( Non == [] -> Sorte = tout_2 ; Non == Citees -> Sorte = tout_1 ; Sorte = melange ) ).
+
+cas_a1(G, I, [Classe|Sortes]) :-
+    relations_a1(Rels), include([_]>>maybe(0.6), Rels, Marquees),
+    ( maybe(0.1) -> K = k_absent, Vues = [] ; K = k_gen, Vues = Marquees, findall(R-2, member(R, Marquees), Fs), marquer(k_gen, Fs) ),
+    random_between(0, 3, Nh), numlist_ou_vide(Nh, Xs), maplist(hyp_a1, Xs, Hs, Provs),
+    preuve_fx(I, Hs, P),
+    findall(S, ( member(L, Provs), L \== lecture, sorte_a1(Vues, L, S) ), Sortes),
+    ( memberchk(tout_2, Sortes) -> Att = 2, Classe = preuve_2 ; Att = 1, Classe = preuve_1 ),
+    ( rang_preuve(K, P, Obs) -> true ; Obs = echec ),
+    (   Obs == Att -> true
+    ;   echec_du_cas(G, I, rang_par_fait(k(K, Marquees), provenances(Provs), attendu(Att), observe(Obs))) ).

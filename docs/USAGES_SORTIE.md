@@ -144,8 +144,10 @@ ce fait est de rang 1 ; un autre rang publié pour une relation citée par une p
 second rang, et la sortie l'écrit : `versions.k_rangs` vaut `"publies"` si K définit le prédicat (même sans aucun fait),
 `"absents"` sinon.
 
-- **Rang d'une preuve** (`rang` sur chaque preuve) : 2 si au moins une de ses hypothèses a une provenance `prov_k(L, _)`
-  où `L` contient un `rel(R)` de second rang ; 1 sinon. Seules comptent les hypothèses de la preuve elle-même.
+- **Rang d'une preuve** (`rang` sur chaque preuve) : 2 si au moins une de ses hypothèses est de rang 2 ; 1 sinon. Une
+  hypothèse de provenance `prov_k(L, _)` est de rang 2 si `L` cite au moins un `rel(R)` et que **tous** les `rel(R)` qu'elle
+  cite sont de second rang (rang du fait, `docs/PIVOT_SENS_A_SENS.md`, § 3 bis) ; les autres éléments de `L` sont ignorés,
+  et un fait sans relation citée est de rang 1. Seules comptent les hypothèses de la preuve elle-même.
 - **Rang d'un code** (`usage.rang`) : 1 si au moins une preuve **acceptée par le vérificateur** est de rang 1, ou si le code
   n'a aucune preuve acceptée ; 2 si toutes ses preuves acceptées (au moins une) sont de rang 2. Cette définition vaut pour
   un passage unique ; dans un document fusionné (`versions.rangs` présent, § 3 bis), `usage.rang` est celui de la fusion.
