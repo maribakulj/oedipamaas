@@ -26,6 +26,11 @@ Tests : `tests/plunit/test_accord_spec.pl`. Mesure : `docs/mesures/ATTESTATION_A
   était un accord Iconclass + WOLF. Les liens à témoins dépendants ont 7 faux et 15 douteux sur 100 ; ceux de WOLF seul,
   32 faux sur 100.
 - **L'accord est une condition d'attestation, pas une garantie de vérité** (§ 5).
+- **Mesure du 25/12 sur les 510 validées** (`docs/mesures/MESURE_ACCORD_2512.md`) : 0 faux sur 200, mais 25 non-équivalences
+  (seuil fixé : 4), dont 13 inclusions que le pivot fait passer pour des équivalences. **Le critère n'est pas atteint : les
+  jugements `accord_0_1` ne vont pas en production certifiée.** Cause probable (lecture des cas, non démontrée) : le
+  rattachement du mot anglais W à un concept (`mono(W)`) est commun aux deux témoins et repose sur la clôture non
+  justifiée de l'inventaire de WordNet (§ 2.3).
 
 ## 1. Décisions et consignes appliquées
 
@@ -80,7 +85,17 @@ jamais l'indépendance : un témoin sans lignée déclarée n'est indépendant d
 La lecture de l'inventaire du pivot (les lemmes de WordNet 3.0) est commune à toutes les dérivations. C'est une ressource
 éditoriale lue, comme partout dans K (`familles_editoriales`), et non une source de témoignage. Elle porte une prémisse
 qu'il faut nommer : **le concept que vise une traduction est dans le pivot.** Quand WordNet n'a pas ce sens, la
-détermination (a) conclut à tort. C'est la cause du seul faux de la mesure (§ 6).
+détermination (a) conclut à tort. C'est la cause du seul faux de la mesure du 24/12 (§ 6).
+
+**Clôture de l'inventaire (décision du 25/12, Q-C).** La détermination suppose l'inventaire de W clos : W n'a pas d'autre
+sens que ceux de WordNet. La propriétaire demande que toute clôture, y compris anglaise, soit justifiée dans un périmètre
+explicite. La mesure du 25/12 ne la justifie pas : sur les noms français à deux témoins indépendants, 6,5 % des
+déterminations `mono` donnent une inclusion (13 généralisations ou spécialisations sur 200), et 12,5 % ne sont pas des
+équivalences sûres (avec 2 compatibilités et 10 équivalences douteuses). En conséquence, un témoin dérivé atteste deux
+choses distinctes : (1) l'équivalence de traduction entre le mot et W, que l'accord de deux sources indépendantes atteste ;
+(2) le rattachement de W au concept, qui ne repose que sur WordNet et que l'accord n'atteste pas, puisque les deux
+témoins le partagent. Une version suivante de la règle traitera (2) comme une assertion à part, avec son propre
+témoignage indépendant de WordNet.
 
 ### 2.4 Les divergences
 
@@ -103,15 +118,29 @@ Wiktionnaire plus large que deux synsets). La règle ne tranche pas, elle rappor
 | Correspondance automatique | `temoin(…, automatique, wolf(Id))` ; l'alignement DBnary par pivot polysémique ne fait aucun témoin et reste une relation `proposee` de K |
 | Correspondance validée indépendamment | `assertion(…, validee_independamment, T1-T2, Temoins)` et un `jugement(…, attestee, ressource('T1+T2'), accord_independant_0_1, …)` par relation de K |
 | Contradiction au sein d'une source | `divergence(Lignee, Source, Concepts)` : une même assertion originale qui détermine plusieurs concepts |
-| Contradiction entre ressources | **non représentée en 0.1** (ci-dessous) |
+| Contradiction entre ressources | **non caractérisable sans clôture de l'inventaire français** (ci-dessous) ; les écarts entre versions d'une notation sont rapportés : `ecart_versions/5` |
 
-Tout est dans `provenance_lexicale.pl` (sortie de la commande, hors dépôt).
+Tout est dans `provenance_lexicale.pl`, sauf les écarts entre versions d'une notation, écrits dans `ecarts_versions.pl`
+(deux sorties de la commande, hors dépôt).
 
 **Les contradictions entre ressources ne sont pas représentées dans la version 0.1, et leur définition reste ouverte.**
 Quand l'AAT détermine c1 pour un mot et le Wiktionnaire c2 pour le même mot, la 0.1 écrit deux assertions `temoin_unique`
 et ne note rien de plus. Ce n'est pas forcément une contradiction : un mot a plusieurs sens, et deux ressources peuvent en
 décrire chacune un. Pour parler de contradiction, il faudrait savoir que les deux ressources visent le même sens du mot
 français, ce qu'aucune ne dit. La définition demande donc une décision de méthode, qui n'est pas prise ici.
+
+**Examen du 25/12 (demande de la propriétaire : représenter les contradictions « lorsqu'elles peuvent être
+caractérisées »).** Une contradiction entre deux ressources demande qu'elles parlent du même sens. Le seul identifiant de
+sens commun aux deux versions d'un texte est la notation d'Iconclass : son libellé français et son libellé anglais visent la
+même chose. La commande rapporte donc `ecart_versions(fr, Mot, iconclass(N), C_en, Cs_valides)` quand le libellé anglais de
+N détermine un concept C_en qui n'est pas parmi les concepts validés indépendamment pour le mot français du libellé, ce
+mot ayant au moins un concept validé (sans concept validé, il n'y a rien à comparer, donc aucun écart). Sur le
+K du 19/12, il y en a 6. Après lecture, on trouve une polysémie (« herse » : la herse agricole est validée, la notation
+45K1441 vise la herse de château, *portcullis*, et les deux sens sont justes) ; quatre écarts de granularité ou de
+quasi-synonymie (« loupe », « quai », « robe de chambre », « soufre ») ; et une vraie divergence de versions
+(« palanquin » contre *howdah*, 46C1316141). Aucun ne peut être qualifié de contradiction par la règle, car il faudrait
+savoir que le mot français n'a pas d'autre sens que ceux qui sont validés. Or c'est une clôture de l'inventaire français,
+que la décision du 25/12 (Q-C, option A) n'admet pas sans justification. Les écarts restent donc rapportés, sans verdict.
 
 ## 3. Les témoins de la version 0.1
 
