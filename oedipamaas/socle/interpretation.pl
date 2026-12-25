@@ -17,6 +17,8 @@
       épithète (« un ange tenant une épée ») : le nom est l'agent ; participe passé : le patient ; relative (« qui
       tient ») : le pronom relatif est le nom qu'elle complète ;
     - relations : un nom complément d'un autre par une préposition (« un homme avec un chien ») ;
+    - compléments du verbe (`complement/3`) : le complément oblique d'un verbe dont la préposition n'est rangée sous
+      aucun rôle, gardée telle quelle (« is brought to Edessa » : complement(v, to, e)) ; il ne propage aucun ancrage ;
     - négation : « sans », « without », « no », « aucun », « ni … ni », « neither … nor », « absent », et la négation
       d'un verbe (« ne … pas », « not ») ; un verbe de présence nié (« n'est pas visible », « does not show ») nie ce
       qu'il présente ; l'objet d'un autre verbe nié est nié dans « pas de X », sinon non affirmé (D8) ;
@@ -36,6 +38,7 @@
 :- encoding(utf8).
 :- use_module(mondes, []).                 % l'ancrage, version 2
 :- use_module(marqueurs_recit).            % la liste M du récit rapporté (D-r)
+:- use_module(contractions).               % « au », « aux », « du », « des » : la préposition d'un complément
 :- use_module(satisfaction, []).           % les liens lexicaux de K, pour les options de sûreté (X2)
 :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
 :- use_module(connaissances_fr, []).       % K (WOLF)
@@ -526,6 +529,20 @@ fait(Ts, Ents, role(V, Role, E)) :-
     evenement_jeton(Ts, T), T = t(S, I, _, _, _, _, _, _, _, _),
     atomic_list_concat([v, S, I], '_', V),
     role_de(Ts, Ents, T, Role, E).
+% compléments du verbe (F-33 c ; docs/NOYAU.md, § 3 ; docs/PRINCIPES_INTERPRETATION.md, § 7) : un oblique d'un VERBE dont
+% la préposition n'est rangée sous aucun rôle devient complement(V, L, E). Huit conditions, sinon rien n'est émis :
+%   R1 un « obl » (jamais « obl:agent ») d'un événement verbal ; R2 aucun rôle pour ce jeton ; R3 exactement un « case » ;
+%   R4 la préposition est ce « case » et ses « fixed » ; R5 ni « sans »/« without » ni « après »/« after » ;
+%   R6 ni une citation (selon, according to, d'après) ; R7 le complément a un référent ; R8 les conjonctions ne sont pas
+%   suivies, comme pour un rôle. Aucun relation/5, aucun qualificatif, aucune clause d'ancrage.
+fait(Ts, Ents, complement(V, Prep, E)) :-
+    evenement_jeton(Ts, T), T = t(S, I, _, _, 'VERB', _, _, _, _, _),
+    enfant(Ts, S, I, obl, X), X = t(_, IX, _, _, _, _, _, RX, _, _), RX \== 'obl:agent',
+    \+ role_syntaxique(Ts, T, RX, S, IX, _),
+    preposition_du_complement(Ts, S, IX, C, Prep),
+    \+ citation(Ts, X), \+ cas_de_citation(Ts, S, C),
+    referent(Ts, Ents, X, E),
+    atomic_list_concat([v, S, I], '_', V).
 % relations entre référents : un nom complément d'un autre par une préposition
 fait(Ts, Ents, relation(A, E1, Rel, E2, passage_de(T2))) :-
     member(T2, Ts), nominal(T2), T2 = t(S, I2, _, _, _, _, H, R, _, _), rel_de_base(R, nmod),
@@ -631,6 +648,22 @@ role_syntaxique(Ts, V, RX, S, IX, Role) :-
     ;   instrument_case(L) -> Role = instrument
     ;   lieu_case(L) -> Role = lieu
     ), !.
+
+% la préposition d'un complément oblique (R3 à R5) : son unique « case » C et les « fixed » de C, dans l'ordre des jetons,
+% chacun en minuscules (les contractions ramenées à la préposition), joints par « _ » ; échoue pour « sans », « without »,
+% « après », « after » (le complément est dit absent, ou renvoie à une autre œuvre)
+preposition_du_complement(Ts, S, IX, C, Prep) :-
+    findall(C0, enfant(Ts, S, IX, case, C0), [C]),
+    C = t(_, IC, _, _, _, _, _, _, _, _),
+    findall(I-F, ( enfant(Ts, S, IC, fixed, F), F = t(_, I, _, _, _, _, _, _, _, _) ), Fixes),
+    keysort([IC-C|Fixes], Tries), pairs_values(Tries, Jetons),
+    b_getval(interpretation_langue, Langue),
+    maplist(composant_de_preposition(Langue), Jetons, Composants),
+    \+ ( member(W, Composants), ( negation_case(W) ; autre_oeuvre_case(W) ) ),
+    atomic_list_concat(Composants, '_', Prep).
+composant_de_preposition(Langue, t(_, _, _, Lemme, _, _, _, _, _, _), W) :-
+    downcase_atom(Lemme, W0),
+    ( contraction(Langue, W0, W1) -> W = W1 ; W = W0 ).
 
 % un complément d'agent : « obl:agent », ou « par »/« by » d'un prédicat passif ou adjectival (« is slain by »)
 complement_d_agent(Ts, V, X) :-

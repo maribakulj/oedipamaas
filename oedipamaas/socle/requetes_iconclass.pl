@@ -451,6 +451,7 @@ condition(Fs, Es, _, propriete(v(E), P)) :-
     member(E, Es), member(propriete(_, E, P0, _), Fs), mot(P0, P), \+ metalangage(P).
 condition(Fs, _, Vs, evenement(v(V), P)) :- member(V, Vs), member(evenement(V, P0, _), Fs), mot(P0, P).
 condition(Fs, Es, Vs, role(v(V), R, v(E))) :- member(V, Vs), member(role(V, R, E), Fs), memberchk(E, Es).
+condition(Fs, Es, Vs, complement(v(V), L, v(E))) :- member(V, Vs), member(complement(V, L, E), Fs), memberchk(E, Es).
 condition(Fs, Es, _, relation(v(E1), R, v(E2))) :-
     member(relation(_, E1, R0, E2, _), Fs), memberchk(E1, Es), memberchk(E2, Es), mot(R0, R).
 condition(Fs, Es, _, meme(v(E1), v(E2))) :- member(coref(E1, E2), Fs), memberchk(E1, Es), memberchk(E2, Es).
@@ -518,7 +519,7 @@ raison(Fs, Es, _, _, metalangage(W)) :- member(E, Es), member(propriete(_, E, P,
 raison(_, _, _, Cs, non_lie(Xs)) :- composantes(Cs, Ks), Ks = [_, _|_], maplist([K, X]>>( K = [X|_] ), Ks, Xs).
 raison(_, _, Vs, Cs, evenement_sans_participant(V)) :- member(V, Vs), \+ memberchk(role(v(V), _, _), Cs).
 
-% les composantes connexes du graphe de la requête (variables liées par rôle, relation, meme)
+% les composantes connexes du graphe de la requête (variables liées par rôle, complément, relation, meme)
 composantes(Cs, Ks) :-
     requetes:variables(Cs, Vs0), exclude(sans_atome(Cs), Vs0, Vs),
     composantes_(Vs, Cs, Ks).
@@ -529,7 +530,9 @@ composantes_([V|Vs], Cs, [K|Ks]) :- atteint(Cs, [V], [V], K), subtract(Vs, K, Vs
 atteint(Cs, Front, Vus, K) :-
     findall(Y, ( member(X, Front), lien(Cs, X, Y), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
     ( Ys == [] -> K = Vus ; append(Vus, Ys, V1), atteint(Cs, Ys, V1, K) ).
-lien(Cs, X, Y) :- member(C, Cs), ( C = role(A, _, B) ; C = relation(A, _, B) ; C = meme(A, B) ), ( X == A, Y = B ; X == B, Y = A ).
+lien(Cs, X, Y) :-
+    member(C, Cs), ( C = role(A, _, B) ; C = complement(A, _, B) ; C = relation(A, _, B) ; C = meme(A, B) ),
+    ( X == A, Y = B ; X == B, Y = A ).
 
 % la condition nécessaire : les seuls types et noms
 necessaire(Cs, Fn) :-
