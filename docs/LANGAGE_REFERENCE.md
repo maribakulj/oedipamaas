@@ -789,6 +789,11 @@ de NOYAU § 3) est le fragment suivant du langage :
   ¬∃x lion(x), de domaine le contexte ; « l'entité nue niée d'une classe qui a un membre présent » (« ce personnage
   n'est pas un saint ») ¬saint(e) ; un événement nié avec ses rôles, la proposition ¬∃v (evt(v) ∧ rôles), qui réfute
   par RS 13 sans exiger, comme le noyau, un autre événement présent ;
+- **le complément prépositionnel** (25/12, NOYAU § 3) : `complement(V, L, X)` se traduit par une assertion
+  `relation(v, x)` typée par le concept opaque `prep:L` (aucune inclusion dans K), qui porte la qualification de
+  l'événement ; dans un événement nié, il entre dans la proposition niée ¬∃v (evt(v) ∧ rôles ∧
+  `relation_prep:L`(v, x)). En syntaxe concrète (§ 4) : `{"pred": "relation", "args": ["v", "x"], "type": "prep:to"}`
+  dans la description, `{"pred": "relation", "args": ["?v", "?x"], "type": "prep:to"}` dans la définition ;
 - **les requêtes** : et, ou, les atomes, meme, distincts, nombre ; sans ¬, sans ∃ explicite, sans quantification,
   sans contexte nommé, sans situation ; un seul contexte d'évaluation ; aucune alternative ; aucune définition
   structurée (F_s = F_n).

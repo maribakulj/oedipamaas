@@ -315,9 +315,10 @@ On perd du rappel certifié par rapport à la v0.7, sans perdre de justesse. La 
   de « by ». Ces lignes donnent des propositions ordonnées, non des codes certifiés, tant que le texte, une classe
   fermée ou la logique ne tranchent pas, ou qu'un périmètre clos n'est pas déclaré et mesuré. Les 1 120 libellés
   anglais où un participe est suivi de « by » en font partie.
-- **P3 demande une extension du langage des requêtes.** Garder la préposition ne demande rien (`relation(_, by, _)`
-  existe) ; représenter la négation d'un atome ou une hiérarchie des relations demande une décision et une revue du
-  noyau. Ce n'est pas un prérequis de cette spécification.
+- **P3 demande une extension du langage des requêtes.** Garder la préposition ne demande rien entre deux entités
+  (`relation(_, by, _)` existe) ; entre un événement et une entité, il faut l'atome `complement(E, L, X)` (ajouté le
+  25/12, spécification P3 v0.2 ; NOYAU § 3). Représenter la négation d'un atome ou une hiérarchie des relations
+  demande toujours une décision et une revue du noyau. Ce n'est pas un prérequis de cette spécification.
 
 ## 8. Mise en œuvre et répartition
 
