@@ -1,4 +1,4 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.0) : le statut des entités (règles F1
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.1) : le statut des entités (règles F1
     à F5) et la réécriture des qualificatifs `portee` et `modalite`, après les portées du discours, l'ancrage et le récit rapporté.
     Appelé par interpretation:interpreter/8 SEULEMENT avec l'option figuration(Regles).
 
@@ -15,7 +15,9 @@
     événements et relations) : F3 (contenu d'un nom de texte, complément d'un verbe de communication), F4 (question, doute, relative
     libre).
 
-    La trace : une liste de figuration(Assertion, Regle, StatutAvant, StatutApres), un terme par qualificatif réécrit ; StatutAvant est
+    La trace : une liste de figuration(Assertion, Regle, StatutAvant, StatutApres), un terme par qualificatif réécrit (les entités,
+    e_P_J, s'y comptent à part des noms n_, des propriétés q_, des événements v_ et des relations r_ : une entité passée à l'œuvre est
+    un terme d'assertion e_ et de StatutApres oeuvre) ; StatutAvant est
     figure, nie_ou_cache (assertion niée), ou la portée ou la modalité d'avant si elle n'est pas celle par défaut.  */
 :- module(figuration, [ regles_figuration/2,     % +Options, -Regles : les règles demandées ; échoue sans figuration(_)
                         figurer/7                % +Langue, +Regles, +Jetons, +Entites, +Faits0, -Faits, -Trace
@@ -145,9 +147,22 @@ verbe_de(C, T, Classe) :- categorie(T, 'VERB'), dans_la_classe(C, T, Classe).
 nom_de_representation(C, T) :-
     categorie(T, 'NOUN'), once(( sens(C, T, n, S), representation_figuration(S) )).
 
-% F3 : TOUS les sens du verbe sont de communication (et il en a au moins un)
+% § 2, « Ordre et quantificateurs » : sans sens retenu, un mot n'est de la classe `texte` pour un retrait que si aucun de ses sens
+% n'atteste une partie du corps, une représentation ou un contenant (la partie par méronymie dépend du complément : contenu_de_texte)
+texte_pour_le_retrait(C, T) :-
+    nom_de(C, T, texte),
+    \+ partie_du_corps_possible(C, T),
+    \+ nom_de_representation(C, T),
+    \+ nom_de(C, T, contenant_ou_collection).
+
+partie_du_corps_possible(C, T) :-
+    categorie(T, 'NOUN'), once(( sens(C, T, n, S), partie_du_corps(S) )).
+
+% F3 : TOUS les sens du verbe sont de communication (et il en a au moins un), et aucun n'est un prédicat de représentation : celui-là
+% n'est jamais traité comme verbe de communication, ses objets restent figurés
 verbe_de_communication_seule(C, T) :-
     categorie(T, 'VERB'),
+    \+ dans_la_classe(C, T, representer),
     findall(S, sens(C, T, v, S), Ss), Ss \== [],
     forall(member(S, Ss), classe_figuration(communiquer, S)).
 
@@ -199,23 +214,38 @@ participe_adjectival(P) :-
 verbe_du_participe(C, P, Classe) :-
     once(( sens(C, P, v, S), classe_figuration(Classe, S) )).
 
-% le thème (§ 2, F4) : le sujet d'un attribut ou d'un passif, le nom modifié par l'adjectif ou le participe passé
+% le thème (§ 2, F4) : le sujet d'un attribut, d'un passif ou d'un intransitif, l'objet d'un verbe actif, le nom modifié par
+% l'adjectif ou le participe
 theme(C, P, X) :-
     C = c(_, _, Ts, _, _),
     enfant(Ts, P, S), rel(S, nsubj), sujet_theme(Ts, P, S), X = S.
 theme(C, P, X) :-                                   % épithète ou participe réduit : « a hidden key », « a key hidden in… »
     C = c(_, _, Ts, _, _),
     ( rel(P, amod) ; rel(P, acl), \+ relative(P) ),
-    forme_de_theme(Ts, P), tete(Ts, P, X).
+    forme_de_theme(Ts, P), \+ trait(P, 'VerbForm', 'Inf'), tete(Ts, P, X).     % « a place to hide » ne cache pas le lieu
 theme(C, P, X) :-                                   % attribut d'un verbe : « the face remains hidden »
     C = c(_, _, Ts, _, _),
     rel_complete(P, xcomp), forme_de_theme(Ts, P), tete(Ts, P, V),
     ( enfant(Ts, V, obj, X) -> true ; enfant(Ts, V, nsubj, X) ).
+theme(C, P, X) :-                                   % objet d'un verbe actif (« she hides a coin ») ; un pronom réfléchi n'en est pas un
+    C = c(_, _, Ts, _, _),
+    categorie(P, 'VERB'), \+ passif(Ts, P),
+    enfant(Ts, P, obj, X), \+ reflechi(X).
+theme(C, P, X) :-                                   % coordonné intransitif, sujet partagé (« he stands and vanishes »)
+    C = c(_, _, Ts, _, _),
+    rel(P, conj), intransitif(Ts, P), \+ enfant(Ts, P, nsubj, _),
+    tete(Ts, P, Q), categorie(Q, 'VERB'), enfant(Ts, Q, nsubj, X).
+theme(C, P, X) :-                                   % participiale intransitive (« a man hiding behind a curtain »)
+    C = c(_, _, Ts, _, _),
+    rel(P, acl), \+ relative(P), intransitif(Ts, P), \+ enfant(Ts, P, nsubj, _),
+    ( trait(P, 'Tense', 'Pres') -> true ; trait(P, 'VerbForm', 'Ger') ),
+    \+ trait(P, 'VerbForm', 'Fin'),
+    tete(Ts, P, X).
 theme(C, P, X) :-                                   % apposé (« an inscription, illegible ») ou coordonné (« worn and illegible »)
     C = c(_, _, Ts, _, _),
     rel(P, R), memberchk(R, [conj, appos]), categorie(P, Cp), memberchk(Cp, ['ADJ', 'VERB']),
     \+ enfant(Ts, P, nsubj, _), forme_de_theme(Ts, P), tete(Ts, P, Q),
-    (   categorie(Q, Cat), memberchk(Cat, ['VERB', 'ADJ']) -> theme(C, Q, X)
+    (   categorie(Q, Cat), memberchk(Cat, ['VERB', 'ADJ']) -> theme(C, Q, X), \+ enfant(Ts, Q, obj, X)     % pas l'objet de Q
     ;   categorie(Q, 'NOUN') -> X = Q
     ).
 
@@ -223,8 +253,21 @@ sujet_theme(Ts, P, S) :-
     (   rel_complete(S, 'nsubj:pass') -> true
     ;   categorie(P, 'ADJ') -> true
     ;   enfant(Ts, P, cop, _) -> true
-    ;   passif(Ts, P), \+ enfant(Ts, P, obj, _)
+    ;   passif(Ts, P), \+ enfant(Ts, P, obj, _) -> true
+    ;   intransitif(Ts, P)
     ).
+
+% un verbe actif sans objet ni complétive (un pronom réfléchi ne compte pas : « il se cache »). Dans une relative sans relatif exprimé
+% (« the coin she hides »), l'antécédent peut être l'objet manquant : on ne sait pas, rien n'est retiré du sujet
+intransitif(Ts, V) :-
+    categorie(V, 'VERB'), \+ passif(Ts, V),
+    \+ ( enfant(Ts, V, X), rel(X, R), memberchk(R, [obj, iobj, ccomp]), \+ reflechi(X) ),
+    \+ ( relative(V), \+ ( enfant(Ts, V, Y), trait(Y, 'PronType', 'Rel') ) ).
+
+% un pronom réfléchi (classe fermée ; le modèle français ne pose pas le trait Reflex sur « se »)
+reflechi(X) :- trait(X, 'Reflex', 'Yes'), !.
+reflechi(X) :-
+    categorie(X, 'PRON'), lemme(X, L), memberchk(L, [se, 's\'', 's’', himself, herself, itself, themselves, oneself]).
 
 % un adjectif, ou un participe qui n'est ni présent, ni gérondif, ni fini, sans objet ni sujet propre
 forme_de_theme(Ts, P) :-
@@ -248,7 +291,7 @@ zones(C, Zones) :-
 zone_de(C, Regles, T, mentionne, f3) :-             % le contenu d'un nom de texte
     memberchk(f3, Regles),
     C = c(_, _, Ts, _, _),
-    member(T, Ts), complement(Ts, T, H, Genre, _), Genre \== possessif, nom_de(C, H, texte).
+    member(T, Ts), contenu_de_texte(C, T).
 zone_de(C, Regles, T, mentionne, f3) :-             % l'objet ou la complétive d'un verbe de communication
     memberchk(f3, Regles),
     objet_de_communication(C, T).
@@ -256,6 +299,24 @@ zone_de(C, Regles, T, nie_ou_cache, f4) :-          % question, doute, relative 
     memberchk(f4, Regles),
     C = c(_, _, Ts, _, _),
     portee_de_question(Ts, T).
+
+% le complément ou le modifieur nominal qui dit le contenu d'un nom de texte : composé, modifieur nominal, ou `nmod` introduit par
+% « of », « about », « de » (jamais une préposition de lieu). Une attestation de partie, de représentation ou de contenant d'un seul
+% sens de la tête l'emporte (§ 2, « Ordre et quantificateurs »)
+contenu_de_texte(C, T) :-
+    C = c(_, _, Ts, _, _),
+    complement(Ts, T, H, Genre, Premier),
+    dit_le_contenu(Ts, Genre, Premier),
+    texte_pour_le_retrait(C, H),
+    \+ partie(C, H, T).
+
+dit_le_contenu(Ts, Genre, Premier) :-
+    (   memberchk(Genre, [compose, amod_nom]) -> true
+    ;   Genre == nmod,
+        findall(P, preposition(Ts, Premier, P), Ps), Ps \== [],
+        forall(member(P, Ps), de_contenu(P))
+    ).
+de_contenu(P) :- memberchk(P, [of, about, de, 'd\'', 'd’']).
 
 objet_de_communication(C, X) :-
     C = c(_, _, Ts, _, _),
@@ -331,16 +392,22 @@ dit_le_sujet(Ts, Genre, Premier) :-
 
 % --- L'exception de la représentation (F3) ----------------------------------------------------------------------------------------
 
-% Exceptes : les entités qui disent le sujet d'un nom de représentation figurée ou de l'œuvre (jamais d'un nom de texte)
+% Exceptes : les entités qui disent le sujet d'un nom de représentation figurée ou de l'œuvre. L'exception « ne s'applique pas aux noms
+% de la classe texte » (F3) : ni à la tête, ni au complément (« une planche d'un manuel » : le manuel partage le statut de la planche)
 exceptes(C, Zones, Directs, Es) :-
     C = c(_, _, Ts, Ents, _),
-    findall(E, ( member(ent(E, _, _, T, _), Ents), complement(Ts, T, H, G, P), dit_le_sujet(Ts, G, P),
+    findall(E, ( member(ent(E, _, _, T, _), Ents), complement(Ts, T, H, G, P), dit_le_sujet_figure(C, T, G, P),
                  representation_posee(C, Zones, Directs, H) ), Es0),
     sort(Es0, Es).
 
+dit_le_sujet_figure(C, T, G, P) :-
+    C = c(_, _, Ts, _, _),
+    dit_le_sujet(Ts, G, P),
+    \+ texte_pour_le_retrait(C, T).
+
 representation_posee(C, Zones, Directs, H) :-
     C = c(_, _, _, _, Fs),
-    nom_de_representation(C, H), \+ nom_de(C, H, texte),
+    nom_de_representation(C, H),
     position(H, S, I), \+ memberchk(z(S, I, _, _), Zones),
     (   entite(C, H, E)
     ->  \+ memberchk(e(E, nie_ou_cache, _), Directs),
@@ -432,9 +499,8 @@ complement_qui_qualifie(c(_, _, Ts, _, _), T, H, G, P) :-
 
 % les attestations positives qui ne passent pas par la coréférence
 attestation(C, Zones, Statuts, T, H, G, P) :-
-    C = c(_, _, Ts, _, _),
     (   partie(C, H, T) -> true
-    ;   dit_le_sujet(Ts, G, P), representation_posee(C, Zones, Statuts, H) -> true
+    ;   dit_le_sujet_figure(C, T, G, P), representation_posee(C, Zones, Statuts, H) -> true
     ;   nom_de(C, H, contenant_ou_collection)
     ).
 

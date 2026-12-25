@@ -1,8 +1,10 @@
-/*  La ressource lexicale de la figuration (docs/FIGURATION_ET_MENTION.md, § 3) : des FAITS sur des sens, jamais sur des formes.
+/*  La ressource lexicale de la figuration (docs/FIGURATION_ET_MENTION.md 1.1, § 3) : des FAITS sur des sens, jamais sur des formes.
 
-    Chaque classe est définie par des synsets racines de WordNet 3.0, déclarés un à un avec leur glose et leur raison, et fermée par
-    hyponymie (wordnet:hyp/2 ; pour les verbes, la troponymie de la même relation). Les adjectifs : les racines et leurs satellites
-    (wordnet:sim/2, type `s` de wordnet:s/6). `communiquer` : le fichier `verb.communication` (wordnet:lexfile/2), sans racine.
+    Chaque classe est définie par des synsets racines de WordNet 3.0, déclarés un à un avec leur glose et leur raison. Les classes
+    de noms (et `representer`) sont fermées par hyponymie (wordnet:hyp/2). Les classes qui retirent un appui par le verbe ou
+    l'adjectif ne sont PAS fermées par troponymie : `non_visible` est faite des synsets déclarés et, pour les adjectifs, de leurs
+    satellites (wordnet:sim/2, type `s` de wordnet:s/6) ; `communiquer` est le fichier `verb.communication` (wordnet:lexfile/2),
+    sans racine.
     Provenance : [wordnet, declaration(figuration_1_0)]. Une racine ajoutée après la mesure (§ 5) demande une nouvelle mesure sur des
     textes neufs.
 
@@ -11,7 +13,7 @@
 
     classe_figuration(?Classe, ?Synset)   Synset est dans la classe (les sept classes du § 3)
     racine_figuration(?Classe, ?Synset)   les racines déclarées
-    representation_figuration(+Synset)    le sens est celui d'une représentation (et non d'un support nu) : l'exception de F3
+    representation_figuration(+Synset)    le sens est celui d'une représentation : support_ou_representation, hors des supports nus
     partie_du_corps(+Synset)              F5, fichier `noun.body`
     partie_figuration(+Partie, +Tout)     F5, méronymie de partie (wordnet:mp(Partie, Tout)), héritée par hyponymie des deux côtés  */
 :- module(figuration_lexique, [ classe_figuration/2,
@@ -23,6 +25,8 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(error)).
+
+:- dynamic racine_figuration/2.          % les racines sont des faits de la ressource ; les tests en injectent de minuscules
 
 % --- Les classes ------------------------------------------------------------------------------------------------------------
 
@@ -110,8 +114,6 @@ racine_figuration(non_visible, 202144835).                 % hide, conceal
 racine_figuration(non_visible, 202145814).                 % hide, hide out
 % « make undecipherable or imperceptible by obscuring or concealing »
 racine_figuration(non_visible, 200313987).                 % obscure, blot out, obliterate, veil, hide
-% « cover as if with a shroud » : le « couvert » de F4
-racine_figuration(non_visible, 201582200).                 % shroud, enshroud, hide, cover
 % « hold back; keep from being perceived by others »
 racine_figuration(non_visible, 202146790).                 % conceal, hold back, hold in
 % « get lost, as without warning or explanation »
@@ -154,13 +156,12 @@ racine_figuration(contenant_ou_collection, 100033615).     % measure, quantity, 
 % « a grouping of a number of similar things » (déjà sous `group` ; déclaré comme le dit le § 3)
 racine_figuration(contenant_ou_collection, 107959943).     % bunch, clump, cluster, clustering
 
-% --- Les représentations parmi les supports (l'exception de F3) ---------------------------------------------------------------
-% Une feuille ou un cadre ne « disent » pas un sujet (« le cadre du tableau ») : seules ces racines le font.
-racine_de_representation(104076846).                       % representation
-racine_de_representation(104601690).                       % work of art
-racine_de_representation(103453809).                       % graphic art
-racine_de_representation(104393404).                       % tapestry, arras
-racine_de_representation(103882058).                       % panel (« a panel of the Nativity »)
+% --- Les supports nus -----------------------------------------------------------------------------------------------------------
+% Des racines de support_ou_representation qui ne sont pas des représentations : une feuille ou un cadre ne « disent » pas un sujet
+% (« le cadre du tableau »). L'exception de la représentation (F3) et l'attestation de F5 valent pour les autres racines de la classe.
+support_nu(106255777).                                     % sheet, piece of paper
+support_nu(103390983).                                     % frame, framing
+support_nu(103931765).                                     % picture frame
 
 % --- La fermeture ------------------------------------------------------------------------------------------------------------
 
@@ -173,16 +174,19 @@ membres(communiquer, Ss) :- !,
     findall(S, wordnet:lexfile(S, 'verb.communication'), L), sort(L, Ss).
 membres(Classe, Ss) :-
     findall(R, racine_figuration(Classe, R), Rs),
-    descendants(Rs, Ds),
+    ( sans_fermeture(Classe) -> Ds = Rs ; descendants(Rs, Ds) ),
     findall(S, ( member(R, Rs), satellite(R, S) ), Sats),
     append(Ds, Sats, L), sort(L, Ss).
 
 membre(communiquer, S) :- !,
     wordnet:lexfile(S, 'verb.communication').
 membre(Classe, S) :-
-    ancetres(S, As), member(A, As), racine_figuration(Classe, A).
+    ( sans_fermeture(Classe) -> As = [S] ; ancetres(S, As) ),
+    member(A, As), racine_figuration(Classe, A).
 membre(Classe, S) :-
     adjectif(S), racine_figuration(Classe, R), satellite(R, S).
+
+sans_fermeture(non_visible).                               % § 3 : synsets déclarés (et satellites) seulement
 
 adjectif(S) :- S // 100000000 =:= 3.
 
@@ -191,7 +195,8 @@ satellite(R, S) :- adjectif(R), wordnet:sim(R, S), once(wordnet:s(S, _, _, s, _,
 
 representation_figuration(Synset) :-
     must_be(integer, Synset),
-    ancetres(Synset, As), once(( member(A, As), racine_de_representation(A) )).
+    ancetres(Synset, As),
+    once(( member(A, As), racine_figuration(support_ou_representation, A), \+ support_nu(A) )).
 
 partie_du_corps(Synset) :-
     must_be(integer, Synset),
