@@ -7,15 +7,20 @@
         swipl outils/sortie/fusion_rangs.pl --passe1 S1.jsonl --k1 K1 [--passe2 S2.jsonl --k2 K2] --sortie F.jsonl --rapport R.json
 
     K1 et K2 sont les dossiers de sortie de oedipamaas/k/construire.pl des K des deux passes (--k2 si et seulement si --passe2) ;
-    seul leur manifeste.pl est lu, comme des termes, sans charger K.
+    seul leur manifeste.pl est lu, comme des termes, sans charger K (version_de_k/6 de commun_k recalcule la version de K).
     Sans --passe2, la sortie est la passe 1, chaque code de rang 1, avec versions.rangs.passe_2 = null.
 
     Aucun repli : chaque contrôle qui échoue est une erreur nommée fusion_rangs(Nom...) (code de sortie 1) et rien n'est écrit ;
     une erreur d'usage ou un fichier illisible donne le code 2 (un dossier de K sans manifeste.pl, ou au manifeste mal formé,
     est une erreur nommée, code 1 : aucun des termes exigés n'y est lu). Les contrôles :
       - le manifeste de chaque passe déclare, une seule fois chacun, regle_pivot_dbnary(pivot_sens_a_sens_0_2), le
-        pivot_rang_2 de sa passe (cache en passe 1, visible_marque en passe 2) et empreinte_k(H), H étant l'empreinte que porte
-        versions.k de chaque ligne de la passe (« empreinte(H) ») ;
+        pivot_rang_2 de sa passe (cache en passe 1, visible_marque en passe 2), empreinte_k, k_nomme, mode et usage ; versions.k de
+        chaque ligne de la passe est la version de K recalculée de ces quatre derniers termes, comme la commande la calcule
+        (Révision 7, G5) ;
+      - avec une passe 2, les deux manifestes déclarent les mêmes entrées (Révision 7, G4) : empreinte_code, version_constructeur,
+        version_specification, k_nomme, empreinte_jugements, mode, usage, ressource, licence, regle_passage, regle_statut,
+        regle_exhaustivite, regle_pivot_dbnary, index, obligation, historique_aucun et fichier, égaux comme ensembles de termes, sauf le fichier de la
+        configuration (voir memes_entrees/2) ; sinon erreur entrees_de_k_differentes ;
       - chaque ligne d'entrée est conforme au validateur, en protocole 1.7, raisonneur noyau-0.4, non déjà fusionnée ;
       - une passe n'est pas vide ; un identifiant de document n'y est pas répété ; un seul K par passe ;
       - chaque passe, la passe 1 comprise sans seconde passe, a versions.k_rangs = "publies" (Révision 3, F1) ;
@@ -37,8 +42,9 @@
     passe 1 ; les codes ajoutés dont la nécessaire est interrompue sont comptés dans versions.rangs.necessaires_interrompues_rang_2 ;
     complet_diagnostic et interruption_diagnostique suivent la somme des deux.
     Condition d'emploi (F4) : la passe 1 est le K de règle 0.2 sans les sens de second rang, la passe 2 le même K marqué. La
-    règle et le sort du rang 2 sont contrôlés par les manifestes ; l'outil ne contrôle pas que les deux K ont la même
-    configuration par ailleurs, les mêmes graines et le même commit, ni le manifeste contre sa propre empreinte.
+    règle, le sort du rang 2 et les entrées sont contrôlés par les manifestes ; l'outil ne contrôle pas une différence de
+    configuration qui ne lit aucun fichier et ne change aucun terme comparé (empreinte_configuration diffère nécessairement),
+    ni le manifeste contre sa propre empreinte.
     Mémoire : une sortie réelle dépasse la pile (quelques Mo par document). Les entrées sont lues deux fois : d'abord un résumé par
     ligne (les contrôles entre les passes), puis un document à la fois pour la fusion, écrite au fil de l'eau dans un fichier
     « .partiel », renommé après le dernier contrôle et supprimé sinon. */
@@ -53,6 +59,7 @@
 :- use_module(library(readutil)).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle/protocole', P), use_module(P, [valider_sortie/2]).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/k/lire_k', P), use_module(P, [lire_fichier_k/3]).
+:- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/k/commun_k', P), use_module(P, [version_de_k/6]).
 :- initialization(main, main).
 
 :- multifile prolog:message//1.
@@ -94,7 +101,7 @@ erreur(E) :- throw(error(fusion_rangs(E), _)).
 fusionner(F1, D1, F2, D2, Sortie, Rapport) :-
     must_be(atom, F1), must_be(atom, D1), must_be(atom, F2), must_be(atom, D2), must_be(atom, Sortie), must_be(atom, Rapport),
     manifeste_de(passe_1, D1, M1),
-    ( F2 == aucune -> M2 = aucun ; manifeste_de(passe_2, D2, M2) ),
+    ( F2 == aucune -> M2 = aucun ; manifeste_de(passe_2, D2, M2), memes_entrees(M1, M2) ),
     resumer_passe(passe_1, F1, L1s),
     ( F2 == aucune -> L2s = aucune ; resumer_passe(passe_2, F2, L2s) ),
     controler(M1, L1s, M2, L2s),
@@ -119,42 +126,105 @@ fusionner(F1, D1, F2, D2, Sortie, Rapport) :-
 
 % --- Les manifestes de K ---------------------------------------------------------------------------------------------
 
-% manifeste_de(+Passe, +Dossier, -Manifeste) : m(Fichier, Empreinte), après le contrôle de la règle du pivot et du sort du rang 2 ;
-% le manifeste est lu comme des termes (lire_k), K n'est pas chargé
-manifeste_de(Passe, Dossier, m(Fichier, H)) :-
+% manifeste_de(+Passe, +Dossier, -Manifeste) : m(Fichier, Empreinte, VersionDeK, Termes), après le contrôle de la règle du pivot et
+% du sort du rang 2 ; le manifeste est lu comme des termes (lire_k), K n'est pas chargé. VersionDeK est celle que la commande écrit
+% dans versions.k (connaissances_k:charger/1 : version_de_k/6, écrite par ~w)
+manifeste_de(Passe, Dossier, m(Fichier, H, Version, Termes)) :-
     directory_file_path(Dossier, 'manifeste.pl', Fichier),
     ( exists_file(Fichier) -> true ; erreur(manifeste_absent(Passe, Fichier)) ),
     catch(lire_fichier_k(Fichier, manifeste, Termes), error(k_lecture(_, _, Detail), _),
           erreur(manifeste_illisible(Passe, Fichier, Detail))),
     attendu_du_manifeste(Passe, Regle, Rang2),
-    terme_du_manifeste(Passe, Fichier, Termes, regle_pivot_dbnary, Regle0),
+    valeur_du_manifeste(Passe, Fichier, Termes, regle_pivot_dbnary, Regle0),
     ( Regle0 == Regle -> true ; erreur(manifeste_inattendu(Passe, Fichier, regle_pivot_dbnary(Regle0), attendu(Regle))) ),
-    terme_du_manifeste(Passe, Fichier, Termes, pivot_rang_2, Rang20),
+    valeur_du_manifeste(Passe, Fichier, Termes, pivot_rang_2, Rang20),
     ( Rang20 == Rang2 -> true ; erreur(manifeste_inattendu(Passe, Fichier, pivot_rang_2(Rang20), attendu(Rang2))) ),
-    terme_du_manifeste(Passe, Fichier, Termes, empreinte_k, H).
+    valeur_du_manifeste(Passe, Fichier, Termes, empreinte_k, H),
+    valeur_du_manifeste(Passe, Fichier, Termes, mode, Mode),
+    valeur_du_manifeste(Passe, Fichier, Termes, usage, Usage),
+    terme_du_manifeste(Passe, Fichier, Termes, k_nomme(NomK, _, _, _, Perimetre, _)),
+    version_de_k(NomK, H, Mode, Perimetre, Usage, V),
+    format(string(Version), "~w", [V]).
 attendu_du_manifeste(passe_1, pivot_sens_a_sens_0_2, cache).
 attendu_du_manifeste(passe_2, pivot_sens_a_sens_0_2, visible_marque).
-% le terme Nom/1 du manifeste, présent une seule fois : absent (un K antérieur aux rangs) ou répété, aucun choix n'est fait
-terme_du_manifeste(Passe, Fichier, Termes, Nom, Valeur) :-
-    findall(V, ( member(T, Termes), T =.. [Nom, V] ), Vs),
-    (   Vs = [Valeur] -> true
-    ;   Vs == [] -> erreur(manifeste_sans_terme(Passe, Fichier, Nom/1))
-    ;   erreur(manifeste_terme_repete(Passe, Fichier, Nom/1))
+% le terme du manifeste de ce foncteur, présent une seule fois : absent (un K antérieur aux rangs) ou répété, aucun choix n'est fait
+terme_du_manifeste(Passe, Fichier, Termes, Terme) :-
+    functor(Terme, Nom, Arite),
+    functor(Modele, Nom, Arite),
+    findall(Modele, member(Modele, Termes), Ts),
+    (   Ts = [Terme] -> true
+    ;   Ts == [] -> erreur(manifeste_sans_terme(Passe, Fichier, Nom/Arite))
+    ;   erreur(manifeste_terme_repete(Passe, Fichier, Nom/Arite))
     ).
+valeur_du_manifeste(Passe, Fichier, Termes, Nom, Valeur) :-
+    Terme =.. [Nom, Valeur],
+    terme_du_manifeste(Passe, Fichier, Termes, Terme).
 
-% chaque ligne de la passe est celle du K du manifeste : versions.k porte « empreinte(H) »
-lignes_du_manifeste(Passe, m(Fichier, H), Ls) :-
-    format(string(Marque), "empreinte(~w)", [H]),
-    maplist(ligne_du_manifeste(Passe, Fichier, Marque), Ls).
-ligne_du_manifeste(Passe, Fichier, Marque, R) :-
+% G4 : les deux K sont construits sur les mêmes entrées. Les termes de chaque foncteur, comparés comme des ensembles. Les comptes,
+% anomalies, signalements, violations, sorties, hors_extraction, empreinte_k, empreinte_configuration et pivot_rang_2 ne sont pas
+% comparés
+entree_de_k(empreinte_code/1).
+entree_de_k(version_constructeur/1).
+entree_de_k(version_specification/1).
+entree_de_k(k_nomme/6).
+entree_de_k(empreinte_jugements/1).
+entree_de_k(mode/1).
+entree_de_k(usage/1).
+entree_de_k(ressource/6).
+entree_de_k(licence/5).
+entree_de_k(regle_passage/7).
+entree_de_k(regle_statut/3).
+entree_de_k(regle_exhaustivite/7).
+entree_de_k(regle_pivot_dbnary/1).
+entree_de_k(index/4).
+entree_de_k(obligation/2).
+entree_de_k(historique_aucun/1).
+
+memes_entrees(m(_, _, _, T1), m(_, _, _, T2)) :-
+    forall(entree_de_k(Nom/Arite), memes_termes(Nom/Arite, T1, T2)),
+    fichiers_de(T1, Red1, Autres1), fichiers_de(T2, Red2, Autres2),
+    ( Autres1 == Autres2 -> true ; entrees_differentes(Autres1, Autres2) ),
+    fichiers_de_redaction(Red1, Red2).
+
+memes_termes(Nom/Arite, T1, T2) :-
+    termes_de(Nom/Arite, T1, E1), termes_de(Nom/Arite, T2, E2),
+    ( E1 == E2 -> true ; entrees_differentes(E1, E2) ).
+termes_de(Nom/Arite, Termes, Ensemble) :-
+    functor(Modele, Nom, Arite),
+    findall(Modele, member(Modele, Termes), Ts),
+    sort(Ts, Ensemble).
+% les fichiers lus, ceux de la ressource « redaction » (la configuration et les jugements) à part
+fichiers_de(Termes, Redaction, Autres) :-
+    termes_de(fichier/5, Termes, Fs),
+    partition([fichier(_, R, _, _, _)]>>(R == redaction), Fs, Redaction, Autres).
+
+% Le fichier de la configuration est le seul qui diffère. Le manifeste ne le désigne pas (construire.pl écrit la configuration et les
+% jugements sous la même forme, fichier(Id, redaction, Base, Empreinte, N), et empreinte_configuration porte sur les termes, pas sur
+% le fichier) ; mais les configurations des deux passes diffèrent nécessairement, leurs pivot_rang_2 étant différents (contrôlé
+% ci-dessus) : la configuration est donc parmi les fichiers de rédaction propres à chaque passe. Il y en a au plus un de chaque côté,
+% et autant des deux côtés ; au-delà, un autre fichier diffère aussi
+fichiers_de_redaction(Red1, Red2) :-
+    ord_subtract(Red1, Red2, Seuls1), ord_subtract(Red2, Red1, Seuls2),
+    length(Seuls1, N1), length(Seuls2, N2),
+    ( N1 =:= N2, N1 =< 1 -> true ; erreur(entrees_de_k_differentes(passe_1(Seuls1), passe_2(Seuls2))) ).
+
+% l'erreur cite les termes propres à chaque passe, le premier en tête
+entrees_differentes(E1, E2) :-
+    ord_subtract(E1, E2, Seuls1), ord_subtract(E2, E1, Seuls2),
+    erreur(entrees_de_k_differentes(passe_1(Seuls1), passe_2(Seuls2))).
+
+% chaque ligne de la passe est celle du K du manifeste : versions.k est la version recalculée
+lignes_du_manifeste(Passe, m(Fichier, _, Version, _), Ls) :-
+    maplist(ligne_du_manifeste(Passe, Fichier, Version), Ls).
+ligne_du_manifeste(Passe, Fichier, Version, R) :-
     get_dict(version, R, V),
-    (   string(V), sub_string(V, _, _, _, Marque) -> true
-    ;   get_dict(document, R, Id), erreur(empreinte_de_k_differente_du_manifeste(Passe, Id, Fichier, attendu(Marque), versions_k(V)))
+    (   V == Version -> true
+    ;   get_dict(document, R, Id), erreur(version_de_k_differente_du_manifeste(Passe, Id, Fichier, attendu(Version), versions_k(V)))
     ).
 
 % la citation d'un manifeste au rapport
 cite(aucun, null).
-cite(m(Fichier, H), _{chemin: C, empreinte_k: E}) :- atom_string(Fichier, C), atom_string(H, E).
+cite(m(Fichier, H, _, _), _{chemin: C, empreinte_k: E}) :- atom_string(Fichier, C), atom_string(H, E).
 
 % --- La lecture : chaque ligne est contrôlée à la frontière ------------------------------------------------------------
 

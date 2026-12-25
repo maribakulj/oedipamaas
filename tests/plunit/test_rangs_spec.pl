@@ -54,7 +54,10 @@
       rangs_a1_par_fait  Révision 5 de A1 (docs/PIVOT_SENS_A_SENS.md § 3 bis) : le rang d'un fait, « toutes les relations
                          citées » ; rang_relation(R, N) avec N différent de 2 ; générateur (marquage tiré au hasard) ;
       rangs_revision_6   Révision 6 : G1 (la fusion contrôle les manifestes des deux K) et G2 (un rang_relation(R, N) avec N
-                         différent de 2 refuse la sortie, même si R n'est cité par aucune preuve).
+                         différent de 2 refuse la sortie, même si R n'est cité par aucune preuve) ;
+      rangs_revision_7   Révision 7 : G4 (les deux K ont les mêmes entrées) et G5 (versions.k recalculée du manifeste) ;
+      rangs_revision_7_reel  trois documents des sorties réelles et les manifestes réels (OEDIPAMAAS_DONNEES_RANGS, défaut
+                         /home/user/donnees/rangs_2512) ; non exécuté, avec un avis au chargement, si les données sont absentes.
 
     Les appels de la fusion des autres groupes passent --k1 / --k2 avec des manifestes conformes, déduits de la première ligne
     de chaque passe (k_conforme/4) ; les versions.k de ces passes portent donc « empreinte(<hex>) ».  */
@@ -804,8 +807,9 @@ test(manifeste_1_7) :-
 % deux passes : même moteur, mêmes base et réglages ; K différent (version)
 % F1 (R3) : les deux passes ont k_rangs "publies" (le K de la passe 1 définit rang_relation/2, sans relation de rang 2 visible)
 % Révision 6 (G1 a) : versions.k contient « empreinte(<hex>) », l'empreinte_k du manifeste de la passe
-k_de_passe(1, "k-04/passe-1 sha256:11 ; empreinte(11)").
-k_de_passe(2, "k-04/passe-2 sha256:22 ; empreinte(22)").
+% Révision 7 (G5) : versions.k est la version de K recalculée du manifeste (k_nomme, mode, usage, empreinte_k)
+k_de_passe(1, "k_essai ; noyau 0.4 ; specification 0.3 ; mode(attestees_seules) ; perimetre(p) ; usage(normal) ; empreinte(11)").
+k_de_passe(2, "k_essai ; noyau 0.4 ; specification 0.3 ; mode(attestees_seules) ; perimetre(p) ; usage(normal) ; empreinte(22)").
 versions_de_passe(P, V) :- versions_16(V0), k_de_passe(P, K), V = V0.put(_{k: K, k_rangs: "publies"}).
 
 doc_de_passe(P, Id, Codes, D) :- versions_de_passe(P, V), document_de("1.7", V, Codes, D0), put_dict(document, D0, Id, D).
@@ -866,7 +870,8 @@ fusion_dans(Dos, Ds1, Ds2, Res) :-
     ;   ( exists_file(F) -> Presente = true ; Presente = false ), Res = refus(Code, Err, Presente) ).
 
 % Révision 6 (G1) : les manifestes jouets. Le manifeste conforme de la passe P d'empreinte H
-manifeste_conforme(P, H, [ version_specification('0.3'), mode(attestees_seules),
+manifeste_conforme(P, H, [ version_specification('0.3'), mode(attestees_seules), usage(normal),
+                           k_nomme(k_essai, [], [], [], p, attestees_seules),
                            regle_pivot_dbnary(pivot_sens_a_sens_0_2), pivot_rang_2(R2), empreinte_k(A) ]) :-
     rang_2_de_passe(P, R2), atom_string(A, H).
 rang_2_de_passe(1, cache).
@@ -2052,3 +2057,350 @@ cas_g2(G, I, Att) :-
     ;   echec_du_cas(G, I, g2(faits(Faits), codes(Cs), attendu(Att), observe(Issue))) ).
 
 :- end_tests(rangs_revision_6).
+
+% ------------------------------------------------------------------------------------------------------------------
+% Révision 7.
+% G4 : « Avec --passe2, les manifestes K1/manifeste.pl et K2/manifeste.pl doivent être égaux (ensembles de termes, ordre
+% indifférent) sur : empreinte_code/1, version_constructeur/1, version_specification/1, k_nomme/6, empreinte_jugements/1,
+% mode/1, usage/1, ressource/_, licence/_, regle_passage/_, regle_statut/_, regle_exhaustivite/7, regle_pivot_dbnary/1,
+% index/4, et tous les fichier/5 sauf le fichier de configuration (au plus un fichier/5 de catégorie redaction propre à chaque
+% passe, et autant des deux côtés). Ne sont PAS comparés : comptes, anomalie, signalement, violations, sortie,
+% hors_extraction, empreinte_k, empreinte_configuration, pivot_rang_2. Toute différence => code 1, message
+% "fusion_rangs : entrees_de_k_differentes(...)", aucune sortie écrite. »
+% G5 : « versions.k de chaque ligne doit être égale à la chaîne recalculée depuis le manifeste ; une ligne dont versions.k
+% diffère => code 1, rien d'écrit. »
+
+familles_comparees([ empreinte_code, version_constructeur, version_specification, k_nomme, empreinte_jugements, mode, usage,
+                     ressource, licence, regle_passage, regle_statut, regle_exhaustivite, regle_pivot_dbnary, index, obligation, historique_aucun, fichier ]).
+familles_non_comparees([ comptes, anomalie, signalement, violations, sortie, hors_extraction, empreinte_k,
+                         empreinte_configuration, pivot_rang_2 ]).
+% les familles que G1 / G5 exigent une fois chacune : leur retrait ou leur répétition est refusé avant G4
+famille_exigee(F) :- memberchk(F, [k_nomme, mode, usage, regle_pivot_dbnary]).
+
+configuration_r7(1, fichier('f:redaction:c04.pl', redaction, 'c04.pl', h_conf_1, 100)).
+configuration_r7(2, fichier('f:redaction:c04_marque.pl', redaction, 'c04_marque.pl', h_conf_2, 120)).
+
+termes_communs_r7([
+    version_constructeur('construire 0.2'), empreinte_code(h_code), empreinte_jugements(h_jugements),
+    ressource(wordnet30, '3.0', 'WordNet', wordnet, 'https://exemple', '2026-11-23'),
+    ressource(redaction, '0.1', 'propre', redaction, 'ecrit a la main', '2026-12-06'),
+    ressource(graines_iconclass, '0.4', 'CC0', redaction, 'graines', '2026-12-06'),
+    licence(wordnet30, 'WordNet', oui, non, avec_attribution),
+    regle_passage(rp, '0.1', enonce, justification, hyperonymie, inclusion, [contre_exemple]),
+    regle_statut(rs, '0.1', 'texte'),
+    regle_exhaustivite(re1, '0.1', enonce, justification, wordnet30, fr, [contre_exemple]),
+    index('i.trie', 'v1', h_index, 32),
+    obligation(wordnet30, attribution), historique_aucun('aucun jugement'),
+    fichier('f:wordnet30:data.noun', wordnet30, 'data.noun', h_noun, 1000),
+    fichier('f:redaction:jugements.pl', redaction, 'jugements.pl', h_jug, 47),
+    fichier('f:graines_iconclass:graines.pl', graines_iconclass, 'graines.pl', h_graines, 500),
+    comptes(c_un, 7), anomalie(a_une, b, c), signalement('INV-N1', 3), violations(0, 0, 9),
+    sortie('k.pl', h_sortie, 1234), hors_extraction(dbnary_fr, p, motif, 4) ]).
+
+base_r7(P, T) :-
+    h_r6(P, H), manifeste_conforme(P, H, T0), termes_communs_r7(C), configuration_r7(P, Conf),
+    atom_concat(h_empreinte_conf_, P, EC),
+    append([T0, C, [Conf, empreinte_configuration(EC)]], T).
+
+% la version de K recalculée du manifeste (G5) ; « noyau 0.4 ; specification 0.3 » est la forme des sorties (voir k_de_passe/2)
+version_r7(T, S) :-
+    once(member(k_nomme(N, _, _, _, P, _), T)), once(member(mode(M), T)), once(member(usage(U), T)),
+    once(member(empreinte_k(H), T)),
+    format(string(S), "~w ; noyau 0.4 ; specification 0.3 ; mode(~w) ; perimetre(~w) ; usage(~w) ; empreinte(~w)",
+           [N, M, P, U, H]).
+
+lignes_r7(P, T, [A, B]) :-
+    version_r7(T, S),
+    ( P == 1 -> base_1("d1", A0), base_1("d2", B0) ; base_2("d1", A0), base_2("d2", B0) ),
+    changer_version(k, S, A0, A), changer_version(k, S, B0, B).
+
+lancer_r7(T1, T2, Res) :- lignes_r7(1, T1, Ds1), lignes_r7(2, T2, Ds2), lancer_r6(Ds1, termes(T1), Ds2, termes(T2), Res).
+
+accepte_r7(T1, T2) :-
+    lancer_r7(T1, T2, res(Code, Err, Presente, _, Fs, _)),
+    ( Code == 0 -> true ; format(user_error, "refus inattendu : ~w~n", [Err]) ),
+    assertion(Code-Presente == 0-true), assertion(length(Fs, 2)),
+    forall(member(F, Fs), ( rangs_de_doc(F, Rs), assertion(Rs == ["1A"-1, "2B"-1, "3C"-2, "4D"-2]), doc_conforme(F) )).
+
+% rien d'écrit : ni la sortie ni le rapport
+rien_ecrit(res(Code, _, Presente, Rapport, _, _)) :- assertion(Code-Presente == 1-false), assertion(Rapport == "").
+
+refus_g4(T1, T2) :-
+    lancer_r7(T1, T2, Res), rien_ecrit(Res), Res = res(_, Err, _, _, _, _),
+    ( contient(Err, "fusion_rangs : entrees_de_k_differentes(") -> true
+    ; format(user_error, "message observé : ~w~n", [Err]), assertion(contient(Err, "entrees_de_k_differentes(")) ).
+
+refus_quelconque_r7(T1, T2) :-
+    lancer_r7(T1, T2, Res), rien_ecrit(Res), Res = res(_, Err, _, _, _, _), assertion(contient(Err, "fusion_rangs : ")).
+
+% le terme visé par une mutation : le premier de la famille ; pour fichier, le fichier de ressource non rédigée
+cible_r7(fichier, T, X) :- !, X = fichier(_, wordnet30, _, _, _), memberchk(X, T).
+cible_r7(F, T, X) :- member(X, T), functor(X, F, _), !.
+
+autre_valeur(X, Y) :- ( integer(X) -> Y is X + 1 ; is_list(X) -> Y = [autre|X] ; atom_concat(X, '_autre', Y) ).
+
+% remplace l'argument I du terme X de T
+muter_argument(T0, X, I, T) :-
+    X =.. [F|As0], nth1(I, As0, A0, R), autre_valeur(A0, A), nth1(I, As, A, R), Y =.. [F|As],
+    select(X, T0, Y, T), !.
+
+positions(Familles, F-I) :-
+    member(F, Familles), base_r7(2, T), cible_r7(F, T, X), functor(X, _, N), between(1, N, I).
+
+mutation_comparee(F-I) :- familles_comparees(Fs), positions(Fs, F-I).
+mutation_non_comparee(F-I) :- familles_non_comparees(Fs), positions(Fs, F-I).
+
+% les valeurs de pivot_rang_2 sont fixées par G1 : la différence entre les passes est déjà dans le manifeste conforme ;
+% empreinte_k doit rester une empreinte
+appliquer(pivot_rang_2-_, _, T, T) :- !.
+appliquer(empreinte_k-_, _, T0, T) :- !, h_r6(3, X), atom_string(A, X), select(empreinte_k(_), T0, empreinte_k(A), T), !.
+appliquer(F-I, _, T0, T) :- cible_r7(F, T0, X), muter_argument(T0, X, I, T).
+
+% un terme de plus, propre à la passe
+terme_en_plus(F, T, Y) :-
+    cible_r7(F, T, X), X =.. [F, A0|As], autre_valeur(A0, A), Y =.. [F, A|As].
+
+:- begin_tests(rangs_revision_7).
+
+% --- G4, positifs -----------------------------------------------------------------------------------------------------
+test(g4_conforme_accepte) :- base_r7(1, T1), base_r7(2, T2), accepte_r7(T1, T2).
+
+test(g4_temoin_chaque_famille_presente) :-
+    base_r7(1, T1), base_r7(2, T2), familles_comparees(A), familles_non_comparees(B),
+    forall(( member(F, A) ; member(F, B) ),
+           ( assertion(( member(X, T1), functor(X, F, _) )), assertion(( member(Y, T2), functor(Y, F, _) )) )),
+    assertion(memberchk(pivot_rang_2(cache), T1)), assertion(memberchk(pivot_rang_2(visible_marque), T2)).
+
+test(g4_ordre_des_termes_indifferent, [forall(member(Cas, [inverse_k2, inverse_k1, melange]))]) :-
+    base_r7(1, A), base_r7(2, B), graine(G), set_random(seed(G)),
+    ( Cas == inverse_k2 -> T1 = A, reverse(B, T2)
+    ; Cas == inverse_k1 -> reverse(A, T1), T2 = B
+    ; random_permutation(A, T1), random_permutation(B, T2) ),
+    accepte_r7(T1, T2).
+
+% limite : « ensembles de termes » : un terme comparé écrit deux fois d'un côté ne change pas l'ensemble
+test(g4_terme_repete_meme_ensemble_accepte, [forall(member(F, [index, ressource, licence, empreinte_code]))]) :-
+    base_r7(1, T1), base_r7(2, T2), cible_r7(F, T2, X), accepte_r7(T1, [X|T2]).
+
+% --- G4, négatifs : chaque famille comparée, chaque argument, dans K2 seul --------------------------------------------
+test(g4_famille_comparee_modifiee_refusee, [forall(mutation_comparee(F-I))]) :-
+    base_r7(1, T1), base_r7(2, T2), appliquer(F-I, 2, T2, X), assertion(X \== T2),
+    ( F == regle_pivot_dbnary -> refus_quelconque_r7(T1, X) ; refus_g4(T1, X) ).
+
+test(g4_famille_comparee_modifiee_dans_k1_refusee, [forall(member(F, [empreinte_code, index, fichier]))]) :-
+    base_r7(1, T1), base_r7(2, T2), appliquer(F-1, 1, T1, X), refus_g4(X, T2).
+
+test(g4_famille_comparee_retiree_de_k2_refusee, [forall(( familles_comparees(Fs), member(F, Fs) ))]) :-
+    base_r7(1, T1), base_r7(2, T2), cible_r7(F, T2, X), selectchk(X, T2, Y),
+    ( famille_exigee(F) -> refus_quelconque_r7_sans_lignes(T1, T2, Y) ; refus_g4(T1, Y) ).
+
+test(g4_famille_comparee_ajoutee_a_k2_refusee, [forall(( familles_comparees(Fs), member(F, Fs) ))]) :-
+    base_r7(1, T1), base_r7(2, T2), terme_en_plus(F, T2, Y),
+    ( famille_exigee(F) -> refus_quelconque_r7_sans_lignes(T1, T2, [Y|T2]) ; refus_g4(T1, [Y|T2]) ).
+
+% --- G4, familles non comparées : la mutation est acceptée ------------------------------------------------------------
+test(g4_famille_non_comparee_modifiee_acceptee, [forall(mutation_non_comparee(F-I))]) :-
+    base_r7(1, T1), base_r7(2, T2), appliquer(F-I, 2, T2, X), accepte_r7(T1, X).
+
+test(g4_famille_non_comparee_retiree_ou_ajoutee_acceptee,
+     [forall(( member(F, [comptes, anomalie, signalement, violations, sortie, hors_extraction, empreinte_configuration]),
+               member(Op, [retiree, ajoutee]) ))]) :-
+    base_r7(1, T1), base_r7(2, T2),
+    ( Op == retiree -> cible_r7(F, T2, X), selectchk(X, T2, Y) ; terme_en_plus(F, T2, Z), Y = [Z|T2] ),
+    accepte_r7(T1, Y).
+
+% --- G4, le fichier de configuration ----------------------------------------------------------------------------------
+test(g4_fichiers_de_redaction_acceptes, [forall(member(Cas, [noms_differents, meme_nom, identiques, absents]))]) :-
+    base_r7(1, T1), base_r7(2, T2), configuration_r7(1, C1), configuration_r7(2, C2),
+    (   Cas == noms_differents -> X1 = T1, X2 = T2
+    ;   Cas == meme_nom -> X1 = T1, selectchk(C2, T2, fichier('f:redaction:c04.pl', redaction, 'c04.pl', h_conf_2, 120), X2)
+    ;   Cas == identiques -> X1 = T1, selectchk(C2, T2, C1, X2)
+    ;   selectchk(C1, T1, X1), selectchk(C2, T2, X2) ),
+    accepte_r7(X1, X2).
+
+test(g4_deux_redactions_propres_refusees, [forall(member(Cas, [k2_en_plus, k1_en_plus, deux_contre_deux]))]) :-
+    base_r7(1, T1), base_r7(2, T2),
+    E1 = fichier('f:redaction:e1.pl', redaction, 'e1.pl', h_e1, 1), E2 = fichier('f:redaction:e2.pl', redaction, 'e2.pl', h_e2, 2),
+    (   Cas == k2_en_plus -> X1 = T1, X2 = [E2|T2]
+    ;   Cas == k1_en_plus -> X1 = [E1|T1], X2 = T2
+    ;   X1 = [E1|T1], X2 = [E2|T2] ),
+    refus_g4(X1, X2).
+
+test(g4_redaction_propre_d_un_seul_cote_refusee, [forall(member(Passe, [1, 2]))]) :-
+    base_r7(1, T1), base_r7(2, T2), configuration_r7(Passe, C),
+    ( Passe == 1 -> selectchk(C, T1, X), refus_g4(X, T2) ; selectchk(C, T2, X), refus_g4(T1, X) ).
+
+test(g4_jugements_ou_graines_differents_en_plus_de_la_configuration_refuses,
+     [forall(member(Id-H, ['f:redaction:jugements.pl'-h_jug, 'f:graines_iconclass:graines.pl'-h_graines]))]) :-
+    base_r7(1, T1), base_r7(2, T2), X = fichier(Id, R, N, H, L), selectchk(X, T2, fichier(Id, R, N, autre, L), Y),
+    refus_g4(T1, Y).
+
+% --- G4, générateur : mutations tirées au hasard d'un côté ; acceptée ssi aucune différence sur les entrées comparées ---
+test(g4_generatif) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N0), N is max(60, N0 // 16),
+    numlist(1, N, Is), maplist(cas_g4(G), Is, Attendus),
+    assertion(( memberchk(accepte, Attendus), memberchk(refus, Attendus) )).
+
+% --- G5 ---------------------------------------------------------------------------------------------------------------
+test(g5_versions_k_recalculees_acceptees, [forall(member(M-U, [complet-normal, attestees_seules-essai]))]) :-
+    base_r7(1, A), base_r7(2, B), maplist({M, U}/[T0, T]>>( selectchk(mode(_), T0, mode(M), T1), selectchk(usage(_), T1, usage(U), T) ), [A, B], [T1, T2]),
+    accepte_r7(T1, T2).
+
+% témoin : la chaîne recalculée des manifestes toy est celle de k_de_passe/2 quand l'empreinte et le nom sont les mêmes
+test(g5_temoin_forme_de_la_version) :-
+    k_de_passe(1, K), manifeste_conforme(1, "11", T), version_r7(T, S), assertion(S == K).
+
+test(g5_ligne_alteree_refusee,
+     [forall(( alteration(A), member(Passe, [1, 2]), member(Lignes, [premiere, seconde, toutes]) ))]) :-
+    base_r7(1, T1), base_r7(2, T2), lignes_r7(1, T1, L1), lignes_r7(2, T2, L2),
+    (   Passe == 1 -> alterer(A, Lignes, L1, X1), X2 = L2 ; X1 = L1, alterer(A, Lignes, L2, X2) ),
+    assertion(X1-X2 \== L1-L2),
+    lancer_r6(X1, termes(T1), X2, termes(T2), Res), rien_ecrit(Res),
+    Res = res(_, Err, _, _, _, _), assertion(contient(Err, "fusion_rangs : ")).
+
+test(g5_sans_passe2_ligne_alteree_refusee, [forall(alteration(A))]) :-
+    base_r7(1, T1), lignes_r7(1, T1, L1), alterer(A, toutes, L1, X1),
+    lancer_r6(X1, termes(T1), aucune, sans_option, Res), rien_ecrit(Res).
+
+% sens inverse : les lignes sont intactes, le manifeste d'un K dit un autre mode, usage, nom ou périmètre (même empreinte)
+test(g5_manifeste_d_un_autre_reglage_refuse,
+     [forall(( member(F-I, [mode-1, usage-1, k_nomme-1, k_nomme-5]), member(Passe, [1, 2, deux]) ))]) :-
+    base_r7(1, T1), base_r7(2, T2), lignes_r7(1, T1, L1), lignes_r7(2, T2, L2),
+    ( Passe == 2 -> X1 = T1 ; appliquer(F-I, 1, T1, X1) ),
+    ( Passe == 1 -> X2 = T2 ; appliquer(F-I, 2, T2, X2) ),
+    lancer_r6(L1, termes(X1), L2, termes(X2), Res), rien_ecrit(Res).
+
+test(g5_generatif) :-
+    graine(G), set_random(seed(G)), nombre_de_cas(N0), N is max(60, N0 // 16),
+    numlist(1, N, Is), maplist(cas_g5(G), Is, Attendus),
+    assertion(( memberchk(0, Attendus), memberchk(1, Attendus) )).
+
+:- end_tests(rangs_revision_7).
+
+% retrait ou répétition d'un terme exigé : les lignes restent celles du manifeste conforme (G1 refuse, quel que soit le message)
+refus_quelconque_r7_sans_lignes(T1, T2, X2) :-
+    lignes_r7(1, T1, L1), lignes_r7(2, T2, L2), lancer_r6(L1, termes(T1), L2, termes(X2), Res), rien_ecrit(Res),
+    Res = res(_, Err, _, _, _, _), assertion(contient(Err, "fusion_rangs : ")).
+
+% les altérations de versions.k (l'empreinte reste écrite, sauf la dernière)
+alteration(remplacer("mode(attestees_seules)", "mode(complet)")).
+alteration(remplacer("usage(normal)", "usage(essai)")).
+alteration(remplacer("k_essai", "k_autre")).
+alteration(remplacer("k_essai", "k_essa")).
+alteration(remplacer("perimetre(p)", "perimetre(q)")).
+alteration(remplacer("noyau 0.4", "noyau 0.5")).
+alteration(remplacer("specification 0.3", "specification 0.2")).
+alteration(remplacer(" ; usage(normal)", "")).
+alteration(remplacer("noyau 0.4 ; specification 0.3", "specification 0.3 ; noyau 0.4")).
+alteration(remplacer(" ; noyau", " ;  noyau")).
+alteration(suffixe(" ")).
+alteration(suffixe(" ; marque(x)")).
+alteration(prefixe(" ")).
+alteration(empreinte_seule).
+
+alterer_chaine(remplacer(A, B), S0, S) :- once(sub_string(S0, Av, L, Ap, A)), string_length(A, L),
+    sub_string(S0, 0, Av, _, P), sub_string(S0, _, Ap, 0, Q), atomics_to_string([P, B, Q], S).
+alterer_chaine(suffixe(X), S0, S) :- string_concat(S0, X, S).
+alterer_chaine(prefixe(X), S0, S) :- string_concat(X, S0, S).
+alterer_chaine(empreinte_seule, S0, S) :- once(sub_string(S0, B, _, _, "empreinte(")), sub_string(S0, B, _, 0, S).
+
+alterer_doc(A, D0, D) :- alterer_chaine(A, D0.versions.k, S), changer_version(k, S, D0, D).
+alterer(A, premiere, [X0, Y], [X, Y]) :- alterer_doc(A, X0, X).
+alterer(A, seconde, [X, Y0], [X, Y]) :- alterer_doc(A, Y0, Y).
+alterer(A, toutes, L0, L) :- maplist(alterer_doc(A), L0, L).
+
+cas_g5(G, I, Att) :-
+    base_r7(1, T1), base_r7(2, T2), lignes_r7(1, T1, L1), lignes_r7(2, T2, L2),
+    (   maybe(0.5) -> Att = 0, X1 = L1, X2 = L2, D = aucune
+    ;   Att = 1, findall(A, alteration(A), As), random_member(A, As), random_member(P, [1, 2]),
+        random_member(Q, [premiere, seconde, toutes]), D = A-P-Q,
+        ( P == 1 -> alterer(A, Q, L1, X1), X2 = L2 ; X1 = L1, alterer(A, Q, L2, X2) ) ),
+    random_permutation(T1, P1), random_permutation(T2, P2),
+    lancer_r6(X1, termes(P1), X2, termes(P2), res(Code, Err, Presente, _, _, _)),
+    ( Att == 0 -> PA = true ; PA = false ),
+    ( Code-Presente == Att-PA -> true ; echec_du_cas(G, I, g5(D, attendu(Att), observe(Code, Presente, Err))) ).
+
+% la référence de G4, sur des manifestes : les termes comparés comme ensembles ; les fichiers propres à une passe sont au plus
+% un de chaque côté, autant des deux, et de rédaction
+entrees_egales_ref(T1, T2) :-
+    familles_comparees(Fs),
+    findall(X, ( member(X, T1), functor(X, F, _), F \== fichier, memberchk(F, Fs) ), A0), sort(A0, A),
+    findall(Y, ( member(Y, T2), functor(Y, F2, _), F2 \== fichier, memberchk(F2, Fs) ), B0), sort(B0, B),
+    A == B,
+    fichiers_de(T1, F1), fichiers_de(T2, F2s), ord_subtract(F1, F2s, P1), ord_subtract(F2s, F1, P2),
+    length(P1, N), length(P2, N), N =< 1,
+    forall(( member(fichier(_, R, _, _, _), P1) ; member(fichier(_, R, _, _, _), P2) ), R == redaction).
+fichiers_de(T, Fs) :- findall(X, ( member(X, T), X = fichier(_, _, _, _, _) ), L), sort(L, Fs).
+
+% une modification au hasard ; regle_pivot_dbnary est laissée à G1, les termes exigés ne sont ni retirés ni répétés
+modification_r7(T0, T) :-
+    random_between(1, 4, S),
+    (   S =:= 1
+    ->  findall(M, mutation_comparee(M), Ms0), exclude([F-_]>>(F == regle_pivot_dbnary), Ms0, Ms),
+        random_member(M, Ms), ( appliquer(M, 2, T0, T) -> true ; T = T0 )
+    ;   S =:= 2
+    ->  findall(M, mutation_non_comparee(M), Ms), random_member(M, Ms), ( appliquer(M, 2, T0, T) -> true ; T = T0 )
+    ;   S =:= 3
+    ->  random_member(Op, [redaction_en_plus, retrait_index, retrait_licence, comptes_en_plus, index_repete]),
+        operation_r7(Op, T0, T)
+    ;   T = T0 ).
+operation_r7(redaction_en_plus, T, [fichier('f:redaction:e.pl', redaction, 'e.pl', h_e, 1)|T]).
+operation_r7(retrait_index, T0, T) :- ( select(index(_, _, _, _), T0, T) -> true ; T = T0 ).
+operation_r7(retrait_licence, T0, T) :- ( select(licence(_, _, _, _, _), T0, T) -> true ; T = T0 ).
+operation_r7(comptes_en_plus, T, [comptes(c_deux, 2)|T]).
+operation_r7(index_repete, T, [X|T]) :- ( memberchk(index(A, B, C, D), T) -> X = index(A, B, C, D) ; X = comptes(c_trois, 3) ).
+
+cas_g4(G, I, Att) :-
+    base_r7(1, B1), base_r7(2, B2), random_between(0, 2, Nm), length(Ms, Nm),
+    foldl([_, Ta, Tb]>>modification_r7(Ta, Tb), Ms, B2, M2), random_permutation(B1, T1), random_permutation(M2, T2),
+    ( entrees_egales_ref(T1, T2) -> Att = accepte, CA = 0, PA = true ; Att = refus, CA = 1, PA = false ),
+    lancer_r7(T1, T2, res(Code, Err, Presente, _, _, _)),
+    (   Code-Presente == CA-PA, ( Att == refus -> contient(Err, "fusion_rangs : entrees_de_k_differentes(") ; true )
+    ->  true
+    ;   echec_du_cas(G, I, g4(k2(M2), attendu(Att), observe(Code, Presente, Err))) ).
+
+% --- intégration : trois documents des sorties réelles, les manifestes réels (lecture seule) ----------------------------
+% Les données sont hors du dépôt ; absentes, le groupe n'est pas exécuté (CI) et un avis explicite le dit au chargement.
+donnees_rangs(D) :- ( getenv('OEDIPAMAAS_DONNEES_RANGS', D) -> true ; D = '/home/user/donnees/rangs_2512' ).
+donnees_reelles_presentes :-
+    donnees_rangs(D),
+    forall(member(F, ['/k1/manifeste.pl', '/k2/manifeste.pl', '/commande1/s.jsonl', '/commande2/s.jsonl']),
+           ( atom_concat(D, F, P), exists_file(P) )).
+
+extraire(Source, N, Dest) :-
+    setup_call_cleanup(open(Source, read, I, [encoding(utf8)]),
+        setup_call_cleanup(open(Dest, write, O, [encoding(utf8)]),
+            forall(between(1, N, _), ( read_line_to_string(I, L), L \== end_of_file, format(O, "~s~n", [L]) )),
+            close(O)),
+        close(I)).
+
+% essai_reel(+PasseK1, +PasseK2, -Code, -Err, -SortiePresente, -RapportPresent, -Ids1, -IdsFusion)
+essai_reel(A, B, Code, Err, Presente, Rapport, Ids1, Ids) :-
+    avec_dossier(Dos, essai_reel_dans(Dos, A, B, Code, Err, Presente, Rapport, Ids1, Ids)).
+essai_reel_dans(Dos, A, B, Code, Err, Presente, Rapport, Ids1, Ids) :-
+    donnees_rangs(D),
+    directory_file_path(Dos, 's1.jsonl', F1), directory_file_path(Dos, 's2.jsonl', F2),
+    directory_file_path(Dos, 'f.jsonl', F), directory_file_path(Dos, 'r.json', R),
+    atom_concat(D, '/commande1/s.jsonl', S1), atom_concat(D, '/commande2/s.jsonl', S2),
+    extraire(S1, 3, F1), extraire(S2, 3, F2),
+    atomic_list_concat([D, '/k', A], K1), atomic_list_concat([D, '/k', B], K2),
+    lancer_outil(['--passe1', F1, '--k1', K1, '--passe2', F2, '--k2', K2, '--sortie', F, '--rapport', R], Code, Err),
+    ( exists_file(F) -> Presente = true ; Presente = false ), ( exists_file(R) -> Rapport = true ; Rapport = false ),
+    lire_jsonl(F1, L1), findall(I, ( member(X, L1), I = X.document ), Ids1),
+    ( Presente == true -> lire_jsonl(F, Fs), findall(J, ( member(Y, Fs), J = Y.document ), Ids) ; Ids = [] ).
+
+:- (   donnees_reelles_presentes -> true
+   ;   donnees_rangs(D), format(user_error, "test_rangs_spec : rangs_revision_7_reel NON EXÉCUTÉ, données réelles absentes (~w)~n", [D]) ).
+
+:- begin_tests(rangs_revision_7_reel, [condition(donnees_reelles_presentes)]).
+
+test(trois_documents_reels_acceptes) :-
+    essai_reel(1, 2, Code, Err, Presente, Rapport, Ids1, Ids),
+    ( Code == 0 -> true ; format(user_error, "refus inattendu : ~w~n", [Err]) ),
+    assertion(Code-Presente-Rapport == 0-true-true), assertion(length(Ids1, 3)), assertion(Ids == Ids1).
+
+test(manifestes_reels_inverses_refuses) :-
+    essai_reel(2, 1, Code, Err, Presente, Rapport, _, _),
+    assertion(Code-Presente-Rapport == 1-false-false), assertion(contient(Err, "fusion_rangs : ")).
+
+:- end_tests(rangs_revision_7_reel).

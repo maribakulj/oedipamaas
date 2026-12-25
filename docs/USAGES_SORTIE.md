@@ -218,10 +218,14 @@ champs restent ceux de la passe 1 ». Une notation de `sans_suffisante` de la pa
 les deux comptes : leur somme n'est pas un nombre de codes distincts.
 
 **Condition d'emploi.** La passe 1 est le K de règle 0.2 sans les sens de second rang ; la passe 2 est le même K marqué
-(mêmes configuration, graines et commit, hors l'option de marquage). Les manifestes contrôlent la règle de pivot, le sort du
-rang 2 et l'appartenance de chaque ligne à son K. **Ne sont pas contrôlés** : que les deux K ont par ailleurs la même
-configuration, les mêmes graines et le même commit ; que chaque manifeste correspond à sa propre `empreinte_k` (un manifeste
-modifié à la main n'est pas détecté).
+(mêmes configuration, graines et commit, hors l'option de marquage). En production, les configurations des deux passes sont
+`oedipamaas/k/configs/iconclass_04.pl` (règle 0.2, `cache`) pour la passe 1 et `oedipamaas/k/configs/iconclass_04_marque.pl`
+(règle 0.2, `visible_marque`, même K nommé) pour la passe 2 ; elles sont apportées par la PR 133. Les manifestes contrôlent la
+règle de pivot, le sort du rang 2, les entrées des deux K (ci-dessous) et l'appartenance de chaque ligne à son K. **Ne sont pas
+contrôlés** : une différence entre les deux configurations qui ne lit aucun fichier et ne change aucun terme comparé
+(`empreinte_configuration` diffère nécessairement et le manifeste ne garde qu'elle) ; que chaque manifeste correspond à sa
+propre `empreinte_k` (un manifeste modifié à la main n'est pas détecté par ce contrôle) ; le commit, au-delà de
+`empreinte_code`.
 
 Contrôles, sans repli : une erreur nommée `fusion_rangs(…)`, code de sortie 1, rien n'est écrit (code 2 pour une erreur
 d'usage ou un fichier illisible).
@@ -229,9 +233,22 @@ d'usage ou un fichier illisible).
 - Chaque ligne d'entrée est conforme au validateur, en 1.7, du noyau, et pas déjà fusionnée. Une passe n'est pas vide, ne
   répète pas un identifiant de document, et n'emploie qu'un K.
 - Le manifeste de chaque passe déclare, une seule fois chacun, `regle_pivot_dbnary(pivot_sens_a_sens_0_2)`, le
-  `pivot_rang_2` de sa passe (`cache` en passe 1, `visible_marque` en passe 2) et `empreinte_k(H)` ; chaque ligne de la passe
-  porte « `empreinte(H)` » dans `versions.k`. Un terme absent (K antérieur aux rangs) ou répété, une autre valeur, une autre
-  empreinte, un manifeste absent ou mal formé : erreur nommée.
+  `pivot_rang_2` de sa passe (`cache` en passe 1, `visible_marque` en passe 2), `empreinte_k`, `k_nomme`, `mode` et `usage`.
+  `versions.k` de chaque ligne de la passe est égal à la version de K recalculée de ces quatre derniers termes comme la
+  commande la calcule (`version_de_k/6` : nom et périmètre du K nommé, mode, usage, `empreinte_k`), et non plus seulement
+  porteur de « `empreinte(H)` ». Un terme absent (K antérieur aux rangs) ou répété, une autre valeur, une autre version, un
+  manifeste absent ou mal formé : erreur nommée.
+- Avec une passe 2, **les deux K ont les mêmes entrées** : les termes suivants des deux manifestes sont égaux, comparés comme
+  des ensembles (ordre indifférent) : `empreinte_code`, `version_constructeur`, `version_specification`, `k_nomme`,
+  `empreinte_jugements`, `mode`, `usage`, `ressource`, `licence`, `regle_passage`, `regle_statut`, `regle_exhaustivite`,
+  `regle_pivot_dbnary`, `index`, `obligation`, `historique_aucun` et tous les `fichier` sauf celui de la configuration. Sinon
+  `entrees_de_k_differentes(passe_1(Termes), passe_2(Termes))`, qui donne les termes propres à chaque passe pour le premier
+  foncteur différent. Ne sont pas comparés : `comptes`, `anomalie`, `signalement`, `violations`, `sortie`,
+  `hors_extraction`, `empreinte_k`, `empreinte_configuration`, `pivot_rang_2`.
+  Le manifeste ne désigne pas le fichier de la configuration (la configuration et les jugements y sont deux `fichier` de la
+  ressource `redaction`). Les deux configurations diffèrent nécessairement, leur `pivot_rang_2` étant différent : la
+  configuration est le fichier de rédaction propre à sa passe. Il est admis au plus un fichier de rédaction propre à chaque
+  passe, et autant des deux côtés ; au-delà, un autre fichier (les jugements) diffère et la fusion s'arrête.
 - Chaque passe a `versions.k_rangs = "publies"`, la passe 1 comprise quand elle est seule. Ce contrôle ne refuse que
   l'adaptateur historique (§ 3 : tout K compilé publie) ; ce sont les manifestes qui distinguent les passes.
 - Avec une passe 2 : le même `versions.k_mode` dans les deux passes, et deux K de versions (empreinte comprise)
