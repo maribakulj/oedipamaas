@@ -1015,13 +1015,25 @@ test(le_differentiel_n_est_pas_vide) :-
 
 % la 1.3 se déduit de la 1.4 en retirant ses champs additifs ; la 1.2 en retirant en plus les champs de la 1.3 (docs/INTEGRATION_NOYAU.md, « Protocole 1.3 ») ;
 % la 1.1 en retirant en plus ceux de la 1.2 (usage par code, appui_lexical par preuve)
-en_version(L14, "1.3", L) :- sans_additifs(L14, L00), del(lecture, L00, L0), L = L0.put(protocole, "1.3").       % `lecture` est un champ de la 1.5
+en_version(L14, "1.3", L) :-                % `lecture` est un champ de la 1.5 ; versions.k_rangs, usage.rang et le rang des preuves, de la 1.7
+    sans_additifs(L14, L00), del(lecture, L00, L01), sans_champs_1_7(L01, L0), L = L0.put(protocole, "1.3").
 en_version(L14, "1.2", L) :-
     en_version(L14, "1.3", L0), del(complet_diagnostic, L0, L1), del(interruption_diagnostique, L1, L2),
     sur_codes(retirer_1_3, L2, L3), L = L3.put(protocole, "1.2").
 en_version(L14, "1.1", L) :-
     en_version(L14, "1.2", L0), sur_codes(retirer_1_2, L0, L1), L = L1.put(protocole, "1.1").
 
+% sans_champs_1_7(+L0, -L) : la ligne sans ce que la 1.7 ajoute (le rang vaut 1 ici : ces K ne publient aucun second rang)
+sans_champs_1_7(L0, L) :-
+    (   get_dict(versions, L0, V0) -> del(k_rangs, V0, V), L1 = L0.put(versions, V) ; L1 = L0 ),
+    sur_codes(sans_rang_1_7, L1, L).
+sans_rang_1_7(C0, C) :-
+    (   get_dict(usage, C0, U0), get_dict(rang, U0, R) -> assertion(R == 1), del(rang, U0, U), C1 = C0.put(usage, U) ; C1 = C0 ),
+    (   get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), is_list(Ps0)
+    ->  maplist(preuve_sans_rang_1_7, Ps0, Ps), C = C1.put(satisfaction, S0.put(preuves, Ps))
+    ;   C = C1
+    ).
+preuve_sans_rang_1_7(P0, P) :- ( get_dict(rang, P0, R) -> assertion(R == 1) ; true ), del(rang, P0, P).
 sur_codes(Goal, L0, L) :-
     (   get_dict(codes, L0, Cs), is_list(Cs) -> maplist(Goal, Cs, Cs1), L = L0.put(codes, Cs1) ; L = L0 ).
 retirer_1_3(C0, C) :-
