@@ -61,6 +61,52 @@ Une mesure préinscrite de F2 + F3 + F4 sur des textes de développement neufs, 
 critère, et F1 seulement après jugement de ses codes ajoutés. F5 attend une ressource qui atteste les noms d'événement
 et de partie en français.
 
+## Mesure préinscrite de F2 + F3 + F4 (écrite le 25/12 à 22 h 45 UTC, avant toute exécution)
+
+**Estimation de volume.** Sur les 288 textes, 95 % des retraits de F2 à F4 tombent dans les cases d'inclusion, dont la
+précision de référence est de 2,5 %. Là, 20 codes jugés contiennent en moyenne 0,5 juste par hasard : C1 y serait
+atteint sans aucun discernement, et la mesure n'apprendrait rien. Le seul test informatif est la meilleure case
+(compilée × mot égal, précision de référence 97 à 100 %). F2 à F4 n'y retirent que 8 codes sur 288 textes, tous
+français. Pour atteindre 20 retraits jugés, il faut environ 720 textes neufs. On en prend davantage pour la marge.
+
+**Textes.** Le corpus de la campagne B du 19/12 (notices réelles : Joconde en français, AIC et Cleveland en anglais ;
+archive privée `campagne_b_1912`). Il est disjoint de T-c5, et ses identifiants sont exclus de toute qualification
+(`exclusion_qualification.txt`). On retire les 241 textes de la mesure du 25/12 (PR #132). Tirage aléatoire simple,
+graine 20261226 : 1 000 textes français et 200 textes anglais. Le tirage ne regarde aucune sortie du moteur.
+
+**Exécutions.** Le même code (9e66c4d), la même base, le même K et les mêmes réglages que ci-dessus. Une passe de
+référence, puis une passe avec `--figuration f2,f3,f4`. Les textes en erreur ou incomplets sont comptés et listés, puis
+exclus des deux bras.
+
+**Jugements.** Ils couvrent la meilleure case seulement. On recense tous les codes retirés de cette case, plus un
+échantillon témoin tiré au hasard parmi les codes de la case que les deux bras gardent (60 en français, 40 en anglais,
+même graine). Les codes ajoutés par l'option dans cette case sont tous jugés s'il y en a. Les éléments sont mêlés dans
+un ordre aléatoire, sous un identifiant opaque. Deux annotateurs jugent chacun à l'aveugle, avec la feuille et la
+consigne de la mesure de précision E11 (même question, mêmes réponses). Ils ignorent quel bras a rendu quel code et
+pourquoi un élément est là. Un troisième agent adjuge leurs désaccords. Ce sont des **jugements par modèle**.
+
+**Pondération.** Un retrait ou un ajout recensé a le poids 1. Un témoin a le poids N/n de sa langue, avec N le nombre de
+codes gardés de la case et n la taille de l'échantillon. La précision de référence et les justes de la case (C2) se
+lisent donc en poids. Le compte brut de C2 n'a pas de sens sous échantillonnage : seul le verdict en poids fait foi. Ce
+choix est fixé ici, avant la mesure.
+
+**Critère** (celui du § 5 de la spécification, restreint à la meilleure case pour la raison donnée plus haut) :
+
+- C3 : au moins 20 codes retirés jugés `juste` ou `fausse` dans la case, toutes langues réunies. Sinon la mesure est non
+  concluante.
+- C1 : T ≤ 0,5 E sur ces retraits, où T est le nombre de justes retirés et E le nombre attendu sous la précision de
+  référence de la case.
+- C2 : dans chaque langue, les justes retirés de la case ne dépassent pas 5 % des justes de la case, en poids.
+- C4 : aucune erreur ni texte incomplet de plus que dans la référence.
+- C5 : au plus 10 codes ajoutés non jugés, toutes cases réunies. Au-delà, la mesure ne qualifie pas.
+- **Qualifié** si C1 à C5 tiennent. Les règles restent alors désactivées : activer l'option est une PR à part, après
+  revue. **Échec** si C1 ou C2 échoue. Les autres cases sont publiées à titre descriptif, sans verdict.
+
+**Limites connues avant la mesure.** Le recouvrement de ce corpus avec le jeu scellé du 27/11 et avec P-réel n'a pas été
+vérifié, car ni l'un ni l'autre ne s'ouvre ici. Rien n'y est ajusté : les règles et le critère sont fixés. Si ce
+recouvrement se révèle, la mesure reste valable comme mesure de développement, mais ces textes ne pourront plus servir à
+une qualification. Les textes Joconde restent en conservation privée.
+
 ## Archives
 
 `/mnt/project-files/figuration_2512/` (privé) : `figuration_mesure_2512.tar.xz` (sorties des sept exécutions,
