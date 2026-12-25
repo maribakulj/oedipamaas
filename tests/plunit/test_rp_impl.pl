@@ -10,6 +10,8 @@
 % (déclarées AVANT le chargement des modules : morphologie.pl indexe wordnet:s/6 à son chargement)
 :- dynamic iconclass:mot_cle/3, iconclass:libelle/3, libelles_lus:partie/7.
 :- dynamic wordnet:s/6, wordnet:lexfile/2, wordnet:hyp/2, wordnet:ins/2, wordnet:exc/3, wordnet:fr/3, ressources:wolf/2.
+:- use_module('../../oedipamaas/socle/oedipamaas', []).   % chargés au chargement du fichier (chemin relatif au fichier)
+:- use_module('../../oedipamaas/socle/fidelite', []).
 :- use_module('../../oedipamaas/socle/definitions', []).
 :- use_module('../../oedipamaas/socle/raisonnement', []).
 :- use_module('../../oedipamaas/socle/sujets', []).
@@ -222,11 +224,10 @@ charger_base_reelle :-
     forall(member(F, [s/6, lexfile/2, hyp/2, ins/2, exc/3, fr/3]), ( F = N/A, functor(H, N, A), retractall(wordnet:H) )),
     abolish_all_tables,
     retractall(ressources:wolf(_, _)),
-    use_module('../../oedipamaas/socle/oedipamaas', []),
     oedipamaas:charger_base(B),
     atom_concat(B, '/libelles_lus', Lus), load_files(Lus, []),
     atom_concat(B, '/ressources.qlf', Res), load_files(Res, []),
-    use_module('../../oedipamaas/socle/fidelite', []).
+    true.
 
 attendu('82A(FILIPPO\'S SON)', ['FILIPPO\'S SON']).
 attendu('98C(DION\'S WIFE)', ['DION\'S WIFE']).
