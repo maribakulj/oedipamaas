@@ -11,8 +11,8 @@ l'aveugle, quatre annotateurs en contextes séparés ; aucune validation humaine
   25 ne le sont pas (seuil fixé : 4 ; niveau B : 9). Même en comptant les équivalences douteuses comme justes, 15 sur 200
   ne sont pas des équivalences. **Aucune assertion n'entre dans la production certifiée** sous la règle `accord_0_1`.
 - **Aucun faux** : 0 X sur 200 (borne supérieure à 95 % : 1,5 %). Le critère des faux est atteint.
-- **Les écarts sont des relations d'inclusion** : 9 spécialisations (le concept de WordNet est plus étroit que le mot),
-  4 généralisations, 2 compatibilités, et 10 équivalences jugées douteuses.
+- **Les écarts** : 13 inclusions, soit 9 spécialisations (le concept de WordNet est plus étroit que le mot) et
+  4 généralisations ; 2 compatibilités ; et 10 équivalences jugées douteuses.
 - **Leur cause probable est le pas du pivot, pas la traduction** (lecture des cas, non classification ; voir la fin du § 3). Les 25 passent toutes par une détermination `mono(W)` :
   les deux sources indépendantes s'accordent sur le mot anglais W, puis W n'a dans WordNet qu'un sens, plus étroit ou plus
   large que ce que visent les deux sources (« drill bit » n'y est que le trépan pétrolier). Ce pas est commun aux deux

@@ -27,9 +27,10 @@ Tests : `tests/plunit/test_accord_spec.pl`. Mesure : `docs/mesures/ATTESTATION_A
   32 faux sur 100.
 - **L'accord est une condition d'attestation, pas une garantie de vérité** (§ 5).
 - **Mesure du 25/12 sur les 510 validées** (`docs/mesures/MESURE_ACCORD_2512.md`) : 0 faux sur 200, mais 25 non-équivalences
-  (seuil fixé : 4) : des inclusions que le pivot fait passer pour des équivalences. **Le critère n'est pas atteint : les
-  jugements `accord_0_1` ne vont pas en production certifiée.** Cause : le rattachement du mot anglais W à un concept
-  (`mono(W)`) est commun aux deux témoins et repose sur la clôture non justifiée de l'inventaire de WordNet (§ 2.3).
+  (seuil fixé : 4), dont 13 inclusions que le pivot fait passer pour des équivalences. **Le critère n'est pas atteint : les
+  jugements `accord_0_1` ne vont pas en production certifiée.** Cause probable (lecture des cas, non démontrée) : le
+  rattachement du mot anglais W à un concept (`mono(W)`) est commun aux deux témoins et repose sur la clôture non
+  justifiée de l'inventaire de WordNet (§ 2.3).
 
 ## 1. Décisions et consignes appliquées
 
