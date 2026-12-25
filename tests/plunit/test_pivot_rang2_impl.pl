@@ -122,7 +122,7 @@ racine(R) :- source_file(connaissances_k:charger(_), F), file_directory_name(F, 
 
 % la configuration de la CI, copiée avec des lignes ajoutées, son K nommé mis en mode `complet` (la CI est en `attestees_seules`,
 % où une relation `proposee` ne donne aucun fait visible : I8 et I9 y seraient vides sur le rang 2) ; SansLion : sans le jugement qui vise un couple de rang 2 (sous la
-% règle 0.2 et `cache`, ce jugement donne INV-J1 et le K n'est pas chargeable : précision 0.2.1)
+% règle 0.2, ce jugement est une erreur de configuration, dans les deux modes : précision 0.3.2)
 config_ci(Ajouts, SansLion, Dossier, Config) :-
     racine(R), tmp_file(rang2_cfg, Dossier), make_directory_path(Dossier),
     directory_file_path(R, 'oedipamaas/k/configs', Src),
@@ -144,21 +144,26 @@ sans_jugement_lion(S0, S) :-
     string_concat(Debut, Fin, S).
 ecrire(F, S) :- setup_call_cleanup(open(F, write, W, [encoding(utf8)]), format(W, "~s", [S]), close(W)).
 
-construire(Config, Sortie, Code) :-
+construire(Config, Sortie, Code) :- construire(Config, Sortie, Code, _).
+construire(Config, Sortie, Code, Err) :-
     racine(R), directory_file_path(R, 'oedipamaas/k/construire.pl', P),
     process_create(path(swipl), [P, '--config', Config, '--sortie', Sortie],
                    [cwd(R), environment(['LC_ALL'='C.UTF-8']), stdout(pipe(O)), stderr(pipe(E)), process(Pid)]),
-    read_string(O, _, _), read_string(E, _, _), close(O), close(E),
+    set_stream(E, encoding(utf8)),
+    read_string(O, _, _), read_string(E, _, Err), close(O), close(E),
     process_wait(Pid, exit(Code)).
 
 ligne_02("config(regle_pivot_dbnary, pivot_sens_a_sens_0_2).\n").
 ligne_vm("config(pivot_rang_2, visible_marque).\n").
 ligne_cache("config(pivot_rang_2, cache).\n").
+ligne_du_mode(sans_option, []).
+ligne_du_mode(cache, [L]) :- ligne_cache(L).
+ligne_du_mode(visible_marque, [L]) :- ligne_vm(L).
 
 % les K de la chaîne, construits une fois : K(Nom, Dossier, Code)
 :- dynamic k_de_test/3, a_nettoyer/1.
-variante(regle_0_1, [], false).
-variante(vm_jugements, [L2, V], false) :- ligne_02(L2), ligne_vm(V).
+variante(regle_0_1, [], false).                  % tous les jugements de la CI : la règle 0.1 les accepte
+variante(regle_0_1_sans_lion, [], true).
 variante(cache, [L2, C], true) :- ligne_02(L2), ligne_cache(C).
 variante(sans_option, [L2], true) :- ligne_02(L2).
 variante(vm, [L2, V], true) :- ligne_02(L2), ligne_vm(V).
@@ -206,7 +211,7 @@ mutation_i10(Ts, Attendu) :-
 
 test(codes_de_sortie) :-
     findall(N-C, k_de_test(N, _, C), L),
-    L == [regle_0_1-0, vm_jugements-0, cache-0, sans_option-0, vm-0, vm_bis-0].
+    L == [regle_0_1-0, regle_0_1_sans_lion-0, cache-0, sans_option-0, vm-0, vm_bis-0].
 
 test(valeur_invalide_code_2, [setup((config_ci(["config(pivot_rang_2, visible_marque).\n"], false, DC, Cfg), tmp_file(rang2_ko, D))),
                               cleanup(( delete_directory_and_contents(DC), ( exists_directory(D) -> delete_directory_and_contents(D) ; true ) ))]) :-
@@ -240,9 +245,28 @@ test(marques_dans_k_et_chargees) :-
     k_de_test(cache, D2, 0), connaissances_k:charger(D2),
     \+ connaissances_k:rang_relation(_, _).
 
-% I8, sur les nœuds de concept, avec tous les jugements de la CI
+% I8, sur les nœuds de concept, avec les jugements de la CI qui visent des couples de rang 1 ou d'autres ressources
 test(i8_faits_de_concept_de_la_regle_0_1) :-
-    faits_de_concept(regle_0_1, F1), faits_de_concept(vm_jugements, F2), F1 == F2.
+    faits_de_concept(regle_0_1_sans_lion, F1), faits_de_concept(vm, F2), F1 == F2.
+
+% précision 0.3.2 : le jugement sur le couple de rang 2 est une erreur de configuration (code 2), aucun k.pl
+test(jugement_sur_un_rang_2_erreur_de_configuration,
+     [forall(member(Mode, [cache, visible_marque, sans_option])),
+      setup(( ligne_02(L2), ligne_du_mode(Mode, L), config_ci([L2|L], false, DC, Cfg), tmp_file(rang2_j, D) )),
+      cleanup(( delete_directory_and_contents(DC), delete_directory_and_contents(D) ))]) :-
+    construire(Cfg, D, Code, Err), Code == 2,
+    forall(member(Mot, ["jugement_sur_un_couple_de_rang_2", "j_db_lion1_lion", "lion__nom__1", "wn30:02129165-n"]),
+           once(sub_string(Err, _, _, _, Mot))),
+    directory_file_path(D, 'k.pl', FK), \+ exists_file(FK).
+
+% le même jugement sous la règle 0.1, et celui de « licorne » (couple de rang 1) sous la règle 0.2, s'appliquent
+test(jugement_accepte_sous_la_0_1_et_sur_un_rang_1,
+     [forall(member(Nom-Mot-C, [regle_0_1-'/lion__nom__1'-'wn30:02129165-n', regle_0_1-'/licorne__nom__1'-'wn30:10737964-n',
+                                cache-'/licorne__nom__1'-'wn30:10737964-n', vm-'/licorne__nom__1'-'wn30:10737964-n']))]) :-
+    lire(Nom, 'k.pl', k, Ts),
+    once(( member(relation(Id, lexicalisation, [e(dbnary_fr, _, E), C], _, _, _), Ts), sub_atom(E, _, _, 0, Mot) )),
+    memberchk(qualification(Id, S, _, Eff, _), Ts), S == attestee, Eff \== [],
+    \+ memberchk(rang_relation(Id, 2), Ts).
 
 % I9, sur les nœuds de concept
 % (non vide : des faits de concept de rang 2 existent, sans quoi I9 ne contrôlerait rien)
