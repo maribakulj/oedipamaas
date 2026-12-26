@@ -560,12 +560,12 @@ test(le_registre_reel_donne_ce_que_dit_le_modele_et_les_comptes_de_la_specificat
     findall(N-L-I-C, member(defaut_ressource(N, L, I, C), Ts), F0), sort(F0, Faits),
     findall(I-N-L-M, member(defaut_ecarte(I, N, L, M), Ts), E0), sort(E0, Ec),
     assertion(Faits == Retenus), assertion(Ec == Ecartes),
-    % les comptes de la spécification (§ 8, version 1.0.1 ; décisions du 15/12) : 139 entrées, 17 + 3 + 1 exclues, 117 retenues
-    % (fr 115, de 1, en 1), 2 écartées : RES-0121 et RES-0122 (doublons à texte identique)
-    length(Es, NE), assertion(NE == 139),
+    % les comptes de la spécification (§ 8, version 1.1.0 ; décisions du 15/12, ajout du 26/12) : 157 entrées, 17 + 3 + 1 exclues,
+    % 135 retenues (fr 133, de 1, en 1), 2 écartées : RES-0121 et RES-0122 (doublons à texte identique)
+    length(Es, NE), assertion(NE == 157),
     assertion(Exclus == [ambiguite_du_referentiel-3, anomalie_suspectee-17, divergence_semantique-1]),
-    length(Faits, NR), assertion(NR == 117),
-    aggregate_all(count, member(_-fr-_-_, Faits), NFr), assertion(NFr == 115),
+    length(Faits, NR), assertion(NR == 135),
+    aggregate_all(count, member(_-fr-_-_, Faits), NFr), assertion(NFr == 133),
     aggregate_all(count, member(_-de-_-_, Faits), NDe), assertion(NDe == 1),
     aggregate_all(count, member(_-en-_-_, Faits), NEn), assertion(NEn == 1),
     assertion(Ecartes == ['RES-0121'-'49G359'-fr-doublon_identique, 'RES-0122'-'49G359(...)'-fr-doublon_identique]),
@@ -573,7 +573,10 @@ test(le_registre_reel_donne_ce_que_dit_le_modele_et_les_comptes_de_la_specificat
     assertion(memberchk('25G3(ORANGE-TREE)'-fr-'RES-0119'-erreur_confirmee, Faits)),
     assertion(memberchk('48A7211'-fr-'RES-0120'-erreur_confirmee, Faits)),
     assertion(memberchk('83(SHAKESPEARE, Othello, Act 4, scene 1)'-en-'RES-0125'-erreur_confirmee, Faits)),
-    memberchk(bilan_registre(bilan(BE, BR, _, _)), Ts), assertion(BE == 139), assertion(BR == 117),
+    % la famille F-PROETUS-PROTEE-FR (1.1.0) : « Protée » pour Proetus, erreur de traduction en fr
+    assertion(memberchk('94S21'-fr-'RES-0155'-erreur_de_traduction, Faits)),
+    assertion(memberchk('95A(MELAMPUS)53'-fr-'RES-0157'-erreur_de_traduction, Faits)),
+    memberchk(bilan_registre(bilan(BE, BR, _, _)), Ts), assertion(BE == 157), assertion(BR == 135),
     assertion(atom(Dir)).
 
 test(le_registre_reel_deux_executions_donnent_le_meme_fichier) :-
@@ -1205,7 +1208,7 @@ lancer_tout(Copie, Args, Exit, Err) :-
 % le registre réel ou, à défaut, un registre synthétique (sans ligne dans l'index) : le fichier de défauts qui va dans CopieAvec
 registre_pour_la_copie(Reg, Version) :-
     (   registre_du_niveau_base(R)
-    ->  Reg = R, Version = '1.0.1'                     % la version du registre réel (§ 8 : version 1.0.1)
+    ->  Reg = R, Version = '1.1.0'                     % la version du registre réel (§ 8 : version 1.1.0)
     ;   simple('RES-0001', 'ABSENT-DE-LA-BASE', fr, erreur_confirmee, E), registre_dossier([E], '0.0.1', _, Reg), Version = '0.0.1' ).
 
 :- dynamic etat/2.

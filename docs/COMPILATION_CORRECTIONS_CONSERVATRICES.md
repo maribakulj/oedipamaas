@@ -369,7 +369,7 @@ comme partielles les compilations dont une perte sémantique est démontrée » 
 entière si le défaut peut être localisé » ; les données originales restent inchangées, aucune correction de libellé n'est appliquée.
 
 **Critère (écrit, déterministe).** Le registre des défauts de la ressource Iconclass (`/home/user/donnees/registre_ressources/`,
-`registre.jsonl`, version 1.0.1, CC0 1.0 comme Iconclass) donne des lignes (notation, langue) dont le libellé est un défaut établi :
+`registre.jsonl`, version 1.1.0 depuis le 26/12, CC0 1.0 comme Iconclass) donne des lignes (notation, langue) dont le libellé est un défaut établi :
 libellé d'une autre notation (décalage de deux rangs des 49 racines `95B(NOM)` et de quelques blocs), libellé écrit dans une autre
 langue, traduction fautive, clé écrite deux fois. Une compilation qui serait `compilee` pour une ligne (notation, langue) qui a un
 `defaut_ressource/4` devient `partielle`, avec une raison `defaut_de_ressource(Id)` par entrée du registre (`Id` : RES-0001…). Seules
@@ -381,7 +381,7 @@ nouvelle) écrit `BASE/defauts_ressource.pl` (module `defauts_ressource`) : `ver
 `defaut_ressource(Notation, Langue, Id, Categorie)`, `defaut_ecarte(Id, Notation, Langue, Motif)`, `bilan_registre/1`. La version vient
 de l'option ou du fichier `VERSION` à côté du registre (sinon erreur). Sont retenues :
 - les catégories `erreur_confirmee`, `erreur_de_langue`, `erreur_de_traduction` ; les `anomalie_suspectee`, `ambiguite_du_referentiel`
-  et `divergence_semantique` ne sont pas des défauts établis : exclues et comptées (version 1.0.1 : 17 + 3 + 1 sur 139 entrées) ;
+  et `divergence_semantique` ne sont pas des défauts établis : exclues et comptées (version 1.1.0 : 17 + 3 + 1 sur 157 entrées ; 1.0.1 : sur 139) ;
 - les langues de `langues` (code de l'énumération du schéma, en minuscules, sinon erreur) dont le texte original défectueux (textes_originaux
   de rôle `concerne`, de la langue et de la notation de l'entrée) est le libellé (dossier `txt/`), pas un mot clé (`kw/`) ; si une entrée a
   des textes `txt/` et `kw/` dans la même langue, seuls les `txt/` comptent. Sinon l'entrée n'est pas devinée : elle est écartée et listée avec
@@ -391,7 +391,9 @@ de l'option ou du fichier `VERSION` à côté du registre (sinon erreur). Sont r
   l. 100721 à 100724 ; 48A7211 fr : l. 112957 à 112960, dont la suffisante contient `spectacle`, `air`, `plein`). Le libellé lu est contaminé :
   écarter ces entrées supposait le chargeur correct (décision de l'orchestrateur, option conservatrice). Seuls les doublons de texte identique
   (RES-0121 49G359 fr, RES-0122 49G359(...) fr) restent écartés : le libellé n'est pas fautif ;
-- résultat (version 1.0.1) : 117 `defaut_ressource` (fr 116, de 1, en 1), 2 écartés. La langue `de` n'est pas compilée : sans effet sur l'index.
+- résultat (version 1.1.0) : 135 `defaut_ressource` (fr 133, de 1, en 1), 2 écartés. Version 1.0.1 : 117 (fr 115, de 1, en 1) ;
+  la 1.1.0 ajoute les 18 entrées `erreur_de_traduction` de la famille F-PROETUS-PROTEE-FR (« Protée » pour Proetus). Les mesures
+  ci-dessous datées avec la 1.0.1 restent celles de la 1.0.1. La langue `de` n'est pas compilée : sans effet sur l'index.
 Le fichier produit déclare `defaut_ressource/4` et `defaut_ecarte/4` dynamiques (un prédicat exporté sans clause se charge sans message). Un registre sans aucun défaut établi, une ligne JSON illisible ou suivie d'octets après l'objet, un champ manquant, une langue hors du
 schéma, un identifiant en double sont des erreurs. Le registre n'est pas copié dans le dépôt ; le fichier produit est déterministe
 (trié, sans date).
