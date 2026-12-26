@@ -1,12 +1,12 @@
 /*  Lexique de la négation et de la modalité dans les ressources, étape A : le déplacement à sortie identique
-    (docs/LEXIQUE_LECTURE.md 1.0, §§ 2 et 3). Tests écrits d'après la spécification, sans l'implémentation.
+    (docs/LEXIQUE_LECTURE.md 1.1, §§ 2 et 3). Tests écrits d'après la spécification, sans l'implémentation.
 
     L'INVENTAIRE ci-dessous (inventaire/2) est l'état de départ fixé par le § 3 : les listes du § 1 telles que
-    oedipamaas/socle/interpretation.pl les écrivait avant le déplacement. Il est figé : on ne le recalcule jamais
-    d'après le code. Le § 3 ne nomme pas les classes de la ressource (second argument de mot_grammatical/3 et
-    troisième niveau de entree_lexicale/5) : les classes sont donc reconnues par leur CONTENU, jamais par leur nom. Il
-    ne fixe pas non plus la forme du terme de provenance : les termes declaration/1 et condition/1 y sont cherchés à
-    toute profondeur.
+    oedipamaas/socle/interpretation.pl les écrivait avant le déplacement, y compris la liste de nie_jeton/4 qui devient
+    la classe negation_nominale. Il est figé : on ne le recalcule jamais d'après le code. Le § 3 ne nomme que cette
+    dernière classe de la ressource (second argument de mot_grammatical/3 et de entree_lexicale/5) : les autres sont
+    reconnues par leur CONTENU. La provenance est comparée exactement : declaration(lecteur_historique), et pour les
+    entrées sous option [declaration(lecteur_historique), condition(option_surete(negations))].
 
     Les faits de lecture figés (attendu/3) ont été calculés avec le lecteur d'AVANT le déplacement : le § 3 exige des
     sorties identiques, avec et sans OEDIPAMAAS_SURETE. Les analyses en dépendances sont faites à la main (sans
@@ -49,10 +49,11 @@ inventaire(modal_verbe,    [pouvoir-possible, may-possible, might-possible, coul
                             sembler-probable, seem-probable, 'paraître'-probable, dire-traditionnel,
                             call-traditionnel]).
 inventaire(alternative_cc, [ou, or]).
+inventaire(negation_nominale, [not, pas]).                                    % nie_jeton/4, sous l'option negations
 
-% § 2 : les classes fermées de la grammaire et les classes ouvertes du lexique
-classe_fermee(negation_det). classe_fermee(negation_case). classe_fermee(negation_cc). classe_fermee(negation_adv).
-classe_fermee(alternative_cc).
+% § 2 et § 3 : les classes grammaticales (non déclarées closes) ; les autres classes sont les classes ouvertes
+classe_de_grammaire(negation_det). classe_de_grammaire(negation_case). classe_de_grammaire(negation_cc).
+classe_de_grammaire(negation_adv). classe_de_grammaire(alternative_cc). classe_de_grammaire(negation_nominale).
 
 % la langue de chaque mot (§ 3, « chaque entrée reçoit sa langue ») ; partages : les graphies des deux langues
 mots_de_langue(fr, [aucun, aucune, nul, nulle, sans, ni, pas, jamais, point, plus, nullement, absente, disparu, disparue,
@@ -77,10 +78,10 @@ tous_les_mots(Ms) :-
 
 % --- la ressource -------------------------------------------------------------------------------------------------------
 
+% la garde commune n'exige que les mots, pour qu'un défaut de clôture ne masque pas les autres résultats
 ressource_presente :-
     (   predicate_property(lecture_lexique:mot_grammatical(_, _, _), defined),
-        predicate_property(lecture_lexique:entree_lexicale(_, _, _, _, _), defined),
-        predicate_property(lecture_lexique:classe_close(_, _, _), defined)
+        predicate_property(lecture_lexique:entree_lexicale(_, _, _, _, _), defined)
     ->  true
     ;   throw(ressource_absente('oedipamaas/k/lecture_lexique.pl (§ 3)'))
     ).
@@ -93,8 +94,8 @@ ensembles_par_classe(Paires, Ensembles) :-
     findall(C, member(C-_, Paires), Cs0), sort(Cs0, Cs),
     findall(S, ( member(C, Cs), findall(X, member(C-X, Paires), Xs), sort(Xs, S) ), Ss), msort(Ss, Ensembles).
 
-ensembles_fermes(Attendus) :-
-    findall(S, ( classe_fermee(N), inventaire(N, L), sort(L, S) ), Ss), msort(Ss, Attendus).
+ensembles_grammaticaux(Attendus) :-
+    findall(S, ( classe_de_grammaire(N), inventaire(N, L), sort(L, S) ), Ss), msort(Ss, Attendus).
 ensembles_ouverts(Attendus) :-
     findall(S, ( member(N, [negation_adj, presence, modal_adv, modal_verbe]), entrees_attendues(N, L), sort(L, S) ), Ss),
     msort(Ss, Attendus).
@@ -108,12 +109,17 @@ mot_d_option(M) :- inventaire(negation_adj_option, L), memberchk(M, L).
 
 :- begin_tests(lexique_ressource).
 
-test(module_present) :- ressource_presente.
+test(module_present) :-
+    ressource_presente, assertion(predicate_property(lecture_lexique:classe_grammaticale(_, _, _), defined)).
 
-% § 3 : chaque mot des anciennes listes est dans la ressource, et aucun autre (classes fermées)
-test(classes_fermees_exactes) :-
+% § 3 : chaque mot des anciennes listes est dans la ressource, et aucun autre (classes grammaticales)
+test(classes_grammaticales_exactes) :-
     grammaticales(Ts), findall(C-F, member(t(_, C, F), Ts), Ps), ensembles_par_classe(Ps, Obtenus),
-    ensembles_fermes(Attendus), assertion(Obtenus == Attendus).
+    ensembles_grammaticaux(Attendus), assertion(Obtenus == Attendus).
+% § 3 : la liste de nie_jeton/4 est la classe negation_nominale, fr « pas », en « not », et rien d'autre
+test(negation_nominale_exacte) :-
+    grammaticales(Ts), findall(L-F, member(t(L, negation_nominale, F), Ts), P0), msort(P0, P),
+    assertion(P == [en-not, fr-pas]).
 % idem pour les classes ouvertes, avec la valeur des modaux
 test(classes_ouvertes_exactes) :-
     lexicales(Es), findall(C-(M-V), member(e(_, C, M, V, _), Es), Ps), ensembles_par_classe(Ps, Obtenus),
@@ -136,7 +142,7 @@ test(neither_dans_deux_classes) :-
 
 % § 3 : la langue est explicite
 test(langues_fr_ou_en) :-
-    grammaticales(Ts), lexicales(Es), findall(cj(L, C, J), lecture_lexique:classe_close(L, C, J), Cj),
+    grammaticales(Ts), lexicales(Es), findall(cj(L, C, J), lecture_lexique:classe_grammaticale(L, C, J), Cj),
     forall(( member(t(L, _, _), Ts) ; member(e(L, _, _, _, _), Es) ; member(cj(L, _, _), Cj) ),
            assertion(memberchk(L, [fr, en]))).
 test(chaque_mot_dans_sa_langue) :-
@@ -148,31 +154,48 @@ test(chaque_mot_dans_sa_langue) :-
 test(provenance_historique) :-
     lexicales(Es), assertion(Es \== []),
     forall(member(E, Es),
-           ( E = e(_, _, _, _, P), assertion(contient_sous_terme(P, declaration(lecteur_historique))) )).
+           ( E = e(_, _, M, _, P),
+             (   mot_d_option(M)
+             ->  assertion(M-P == M-[declaration(lecteur_historique), condition(option_surete(negations))])
+             ;   assertion(M-P == M-declaration(lecteur_historique))
+             ) )).
 test(entrees_sous_option_marquees) :-
     lexicales(Es),
     forall(inventaire(negation_adj_option, Os),
            forall(member(O, Os),
                   ( findall(P, member(e(_, _, O, _, P), Es), [P1|Prs]),
                     forall(member(P, [P1|Prs]),
-                           assertion(contient_sous_terme(P, condition(option_surete(negations))))) ))).
+                           assertion(P == [declaration(lecteur_historique), condition(option_surete(negations))])) ))).
 % négatif : aucune autre entrée n'est sous condition
 test(aucune_autre_condition) :-
     lexicales(Es),
     findall(M, ( member(e(_, _, M, _, P), Es), \+ mot_d_option(M), contient_sous_terme(P, condition(_)) ), Fautes),
     assertion(Fautes == []).
 
-% § 2 et § 3 : les classes fermées sont déclarées closes, langue par langue, avec une justification
-test(classes_closes_declarees) :-
+% § 3 : chaque classe grammaticale est déclarée, langue par langue, avec la clôture non_etablie
+test(classes_grammaticales_declarees) :-
     grammaticales(Ts), findall(L-C, member(t(L, C, _), Ts), P0), sort(P0, Ps), assertion(Ps \== []),
     forall(member(L-C, Ps),
-           ( findall(J, lecture_lexique:classe_close(L, C, J), Js),
-             assertion(Js = [_]),
-             forall(member(J, Js), assertion(( ground(J), J \== '', J \== "", J \== [] ))) )).
-% négatif : une classe ouverte n'est pas déclarée close
-test(classes_ouvertes_non_closes) :-
-    lexicales(Es), findall(C, member(e(_, C, _, _, _), Es), Cs0), sort(Cs0, Ouvertes),
-    forall(member(C, Ouvertes), assertion(\+ lecture_lexique:classe_close(_, C, _))).
+           ( findall(Cl, lecture_lexique:classe_grammaticale(L, C, Cl), Cls),
+             assertion(L-C-Cls == L-C-[non_etablie]) )).
+% § 2, négatif : aucune classe grammaticale n'est déclarée close, et classe_close/3 est remplacé
+test(aucune_classe_declaree_close) :-
+    ressource_presente,
+    forall(lecture_lexique:classe_grammaticale(L, C, Cl), assertion(L-C-Cl == L-C-non_etablie)),
+    assertion(\+ current_predicate(lecture_lexique:classe_close/3)).
+% limite : une classe ouverte n'est pas une classe grammaticale
+test(classes_ouvertes_non_grammaticales) :-
+    lexicales(Es), findall(C, member(e(_, C, _, _, _), Es), Cs0), sort(Cs0, Ouvertes), assertion(Ouvertes \== []),
+    forall(member(C, Ouvertes), assertion(\+ lecture_lexique:classe_grammaticale(_, C, _))).
+
+% § 3 : une graphie commune aux deux langues reçoit deux entrées, et un accès ne rend qu'une solution par mot
+test(graphie_commune_deux_entrees) :-
+    lexicales(Es), mots_partages(Ms),
+    forall(member(M, Ms),
+           ( findall(L, member(e(L, _, M, _, _), Es), L0), msort(L0, Ls), assertion(M-Ls == M-[en, fr]) )).
+test(graphie_commune_une_solution, [forall(member(S, [aucune, negations]))]) :-
+    avec_surete(S, forall(member(N-M, [negation_adj-absent, negation_adj-invisible, presence-visible]),
+                          ( solutions_liees(N, M, Sols), assertion(N-M-Sols == N-M-[oui]) ))).
 
 :- end_tests(lexique_ressource).
 
@@ -209,9 +232,9 @@ faute(C, Mots, Ms) :-
 fautes(Cs, Fs) :- tous_les_mots(Mots), findall(C-Ms, ( member(C, Cs), faute(C, Mots, Ms) ), Fs).
 
 % les mots de l'inventaire qui servent AUSSI à d'autres listes du lecteur, hors du § 1 (verbes de représentation, mots
-% spatiaux, négation d'un groupe nominal sous X3) : on ne les cherche que dans les neuf prédicats
+% spatiaux) : on ne les cherche que dans les neuf prédicats
 mots_d_autres_listes([montrer, show, 'représenter', figurer, voir, see, 'apparaître', appear, depict, represent, point,
-                      present, visible, not, pas]).
+                      present, visible]).
 
 :- begin_tests(lexique_hors_du_moteur).
 
@@ -229,6 +252,11 @@ test(aucun_mot_dans_les_clauses_d_acces) :-
 test(aucun_mot_ailleurs_dans_le_fichier) :-
     clauses_du_lecteur(Cs), tous_les_mots(Tous), mots_d_autres_listes(Autres), subtract(Tous, Autres, Mots),
     mots_dans(Cs, Mots, Restants), assertion(Restants == []).
+% § 3 : la liste de nie_jeton/4 a quitté le moteur
+test(nie_jeton_sans_liste_de_mots) :-
+    clauses_du_lecteur(Cs),
+    findall(C, ( member(C, Cs), tete_de(C, H), callable(H), functor(H, nie_jeton, 4) ), Ns), assertion(Ns \== []),
+    mots_dans(Ns, [not, pas], Restants), assertion(Restants == []).
 % le détecteur n'est pas aveugle : il voit un fait, un corps, un appel ; il ignore les autres mots
 test(detecteur_voit_les_mots) :-
     fautes([negation_det(no), (negation_adj(X) :- memberchk(X, [disparu])), (m:modal_adv(perhaps, possible) :- true),
@@ -382,6 +410,17 @@ cas(mot_francais_texte_anglais, en, 'Un chien sans collier ou un chat.',
      w(sans, sans, 'ADP', [], 4, case), w(collier, collier, 'NOUN', [], 2, nmod), w(ou, ou, 'CCONJ', [], 7, cc),
      w(un, un, 'DET', ['Definite'='Ind'], 7, det), w(chat, chat, 'NOUN', [], 2, conj)]).
 
+% groupe nominal nié (negation_nominale), dans les deux langues, mêlées, et « never » qui n'est pas de la classe
+cas(os_pas_corps, fr, 'Un os, pas un corps.', Ws) :- groupe_nominal('Un', os, pas, un, corps, Ws).
+cas(bone_not_body, en, 'A bone, not a body.', Ws) :- groupe_nominal('A', bone, not, a, body, Ws).
+cas(os_not_corps, fr, 'Un os, not un corps.', Ws) :- groupe_nominal('Un', os, not, un, corps, Ws).
+cas(bone_pas_body, en, 'A bone, pas a body.', Ws) :- groupe_nominal('A', bone, pas, a, body, Ws).
+cas(bone_never_body, en, 'A bone, never a body.', Ws) :- groupe_nominal('A', bone, never, a, body, Ws).
+
+groupe_nominal(D1, N1, Neg, D2, N2,
+    [w(D1, D1, 'DET', ['Definite'='Ind'], 2, det), w(N1, N1, 'NOUN', [], 0, root), w(',', ',', 'PUNCT', [], 6, punct),
+     w(Neg, Neg, 'ADV', [], 6, advmod), w(D2, D2, 'DET', ['Definite'='Ind'], 6, det), w(N2, N2, 'NOUN', [], 2, appos)]).
+
 % Les faits figés, calculés avec le lecteur d'avant le déplacement : attendu(Surete, Nom, Faits). Quand les faits sous
 % une valeur de OEDIPAMAAS_SURETE sont ceux sans option, meme_que_sans_option(Surete, Nom) le dit.
 attendu(aucune, no_dog,
@@ -511,6 +550,73 @@ attendu('modalites,negations', no_inscription,
      polarite(v_1_3, pos), portee(e_1_2, represente), portee(v_1_3, represente),
      entite(e_1_2, inscription, pn_1_2_2), evenement(v_1_3, explain, p_1_3), passage(p_1_3, 15, 23),
      passage(pn_1_2_2, 3, 14), role(v_1_3, agent, e_1_2)]).
+attendu(aucune, os_pas_corps,
+    [texte('Un os, pas un corps.'), coref(e_1_2, e_1_6), doc(fr, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, pos), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, os, pn_1_2_2),
+     entite(e_1_6, corps, pn_1_6_6), passage(pn_1_2_2, 3, 5), passage(pn_1_6_6, 14, 19)]).
+attendu(aucune, bone_not_body,
+    [texte('A bone, not a body.'), coref(e_1_2, e_1_6), doc(en, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, pos), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, bone, pn_1_2_2),
+     entite(e_1_6, body, pn_1_6_6), passage(pn_1_2_2, 2, 6), passage(pn_1_6_6, 14, 18)]).
+attendu(aucune, os_not_corps,
+    [texte('Un os, not un corps.'), coref(e_1_2, e_1_6), doc(fr, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, pos), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, os, pn_1_2_2),
+     entite(e_1_6, corps, pn_1_6_6), passage(pn_1_2_2, 3, 5), passage(pn_1_6_6, 14, 19)]).
+attendu(aucune, bone_pas_body,
+    [texte('A bone, pas a body.'), coref(e_1_2, e_1_6), doc(en, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, pos), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, bone, pn_1_2_2),
+     entite(e_1_6, body, pn_1_6_6), passage(pn_1_2_2, 2, 6), passage(pn_1_6_6, 14, 18)]).
+attendu(aucune, bone_never_body,
+    [texte('A bone, never a body.'), coref(e_1_2, e_1_6), doc(en, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, pos), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, bone, pn_1_2_2),
+     entite(e_1_6, body, pn_1_6_6), passage(pn_1_2_2, 2, 6), passage(pn_1_6_6, 16, 20)]).
+attendu(negations, os_pas_corps,
+    [texte('Un os, pas un corps.'), coref(e_1_2, e_1_6), doc(fr, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, neg), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, os, pn_1_2_2),
+     entite(e_1_6, corps, pn_1_6_6), passage(pn_1_2_2, 3, 5), passage(pn_1_6_6, 14, 19)]).
+attendu(negations, bone_not_body,
+    [texte('A bone, not a body.'), coref(e_1_2, e_1_6), doc(en, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, neg), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, bone, pn_1_2_2),
+     entite(e_1_6, body, pn_1_6_6), passage(pn_1_2_2, 2, 6), passage(pn_1_6_6, 14, 18)]).
+attendu(negations, os_not_corps,
+    [texte('Un os, not un corps.'), coref(e_1_2, e_1_6), doc(fr, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, neg), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, os, pn_1_2_2),
+     entite(e_1_6, corps, pn_1_6_6), passage(pn_1_2_2, 3, 5), passage(pn_1_6_6, 14, 19)]).
+attendu(negations, bone_pas_body,
+    [texte('A bone, pas a body.'), coref(e_1_2, e_1_6), doc(en, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, neg), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, bone, pn_1_2_2),
+     entite(e_1_6, body, pn_1_6_6), passage(pn_1_2_2, 2, 6), passage(pn_1_6_6, 14, 18)]).
+attendu('modalites,negations', os_pas_corps,
+    [texte('Un os, pas un corps.'), coref(e_1_2, e_1_6), doc(fr, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, neg), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, os, pn_1_2_2),
+     entite(e_1_6, corps, pn_1_6_6), passage(pn_1_2_2, 3, 5), passage(pn_1_6_6, 14, 19)]).
+attendu('modalites,negations', bone_not_body,
+    [texte('A bone, not a body.'), coref(e_1_2, e_1_6), doc(en, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, neg), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, bone, pn_1_2_2),
+     entite(e_1_6, body, pn_1_6_6), passage(pn_1_2_2, 2, 6), passage(pn_1_6_6, 14, 18)]).
+attendu('modalites,negations', os_not_corps,
+    [texte('Un os, not un corps.'), coref(e_1_2, e_1_6), doc(fr, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, neg), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, os, pn_1_2_2),
+     entite(e_1_6, corps, pn_1_6_6), passage(pn_1_2_2, 3, 5), passage(pn_1_6_6, 14, 19)]).
+attendu('modalites,negations', bone_pas_body,
+    [texte('A bone, pas a body.'), coref(e_1_2, e_1_6), doc(en, description), enonciateur(e_1_2, auteur),
+     enonciateur(e_1_6, auteur), modalite(e_1_2, affirme), modalite(e_1_6, affirme), polarite(e_1_2, pos),
+     polarite(e_1_6, neg), portee(e_1_2, represente), portee(e_1_6, represente), entite(e_1_2, bone, pn_1_2_2),
+     entite(e_1_6, body, pn_1_6_6), passage(pn_1_2_2, 2, 6), passage(pn_1_6_6, 14, 18)]).
+meme_que_sans_option(negations, bone_never_body).
+meme_que_sans_option('modalites,negations', bone_never_body).
 meme_que_sans_option(negations, no_dog).
 meme_que_sans_option(negations, sans_cadre).
 meme_que_sans_option(negations, pas_d_epee).
@@ -554,6 +660,12 @@ test(la_negation_et_la_modalite_jouent) :-
                         arm_is_missing-polarite(e_1_2, neg), autrefois-modalite(v_1_4, ancien),
                         neither_nor-polarite(e_1_6, neg), chien_ou_chat-alternative(g_1_2, [e_1_2, e_1_5])]),
            ( reference(aucune, N, Fs), assertion(memberchk(F, Fs)) )),
+    % groupe nominal : nié par « not » ou « pas » sous l'option seulement (§ 3, negation_nominale) ; « never » non
+    forall(member(N2, [os_pas_corps, bone_not_body, os_not_corps, bone_pas_body]),
+           ( reference(aucune, N2, F0), reference(negations, N2, F1),
+             assertion(memberchk(polarite(e_1_6, pos), F0)), assertion(memberchk(polarite(e_1_6, neg), F1)),
+             assertion(memberchk(polarite(e_1_2, pos), F1)) )),
+    reference(negations, bone_never_body, Nv), assertion(memberchk(polarite(e_1_6, pos), Nv)),
     % « le bras a disparu » : nié sous l'option seulement
     reference(aucune, bras_a_disparu, A), reference(negations, bras_a_disparu, B),
     assertion(memberchk(polarite(e_1_2, pos), A)), assertion(memberchk(polarite(e_1_2, neg), B)).
@@ -562,7 +674,9 @@ test(toutes_les_langues_consultees) :-
     reference(aucune, mot_anglais_texte_francais, A), assertion(memberchk(polarite(e_1_2, neg), A)),
     assertion(memberchk(modalite(e_1_6, possible), A)),
     reference(aucune, mot_francais_texte_anglais, B), assertion(memberchk(polarite(e_1_4, neg), B)),
-    assertion(memberchk(alternative(g_1_2, [e_1_2, e_1_7]), B)).
+    assertion(memberchk(alternative(g_1_2, [e_1_2, e_1_7]), B)),
+    reference(negations, os_not_corps, C), assertion(memberchk(polarite(e_1_6, neg), C)),
+    reference(negations, bone_pas_body, D), assertion(memberchk(polarite(e_1_6, neg), D)).
 
 :- end_tests(lexique_comportement_fige).
 
@@ -602,7 +716,13 @@ gabarit(presence_niee, X, Texte, [w('Dog', dog, 'NOUN', [], 4, nsubj), w(is, be,
                                   w(not, not, 'PART', [], 4, advmod), w(X, X, 'ADJ', [], 0, root)]) :-
     atomic_list_concat(['Dog is not ', X, '.'], Texte).
 
-nom_de_gabarit(G) :- member(G, [det, case, cc, adv, aux, principal, attribut, epithete, presence_niee]).
+% groupe nominal nié (negation_nominale) : « A bone, X a body. »
+gabarit(nominal, X, Texte, [w('A', a, 'DET', [], 2, det), w(bone, bone, 'NOUN', [], 0, root),
+                            w(',', ',', 'PUNCT', [], 6, punct), w(X, X, 'ADV', [], 6, advmod),
+                            w(a, a, 'DET', ['Definite'='Ind'], 6, det), w(body, body, 'NOUN', [], 2, appos)]) :-
+    atomic_list_concat(['A bone, ', X, ' a body.'], Texte).
+
+nom_de_gabarit(G) :- member(G, [det, case, cc, adv, aux, principal, attribut, epithete, presence_niee, nominal]).
 
 % verifier(+Gabarit, +Mot, +Surete, +Faits)
 verifier(det, X, _, Fs) :-
@@ -640,6 +760,10 @@ verifier(epithete, X, S, Fs) :-
     (   adjectif_d_absence(S, X) -> \+ memberchk(propriete(_, _, _, _), Fs)
     ;   memberchk(propriete(q_1_2, e_1_3, X, _), Fs)
     ).
+verifier(nominal, X, S, Fs) :-
+    ( option_active(S), dans_la_classe(negation_nominale, X) -> P = neg ; P = pos ),
+    inventaire(modal_adv, L), ( memberchk(X-M, L) -> true ; M = affirme ),
+    memberchk(polarite(e_1_2, pos), Fs), memberchk(polarite(e_1_6, P), Fs), memberchk(modalite(e_1_6, M), Fs).
 verifier(presence_niee, X, S, Fs) :-
     ( ( dans_la_classe(presence, X) ; adjectif_d_absence(S, X) ) -> P = neg ; P = pos ),
     memberchk(polarite(e_1_1, P), Fs).
@@ -683,6 +807,22 @@ essai_compose_(Graine, I, V) :-
     ;   assertion(essai_compose(graine(Graine), essai(I), Texte, Langue, S) == conforme)
     ).
 
+% groupes nominaux : mot, langue du texte et valeur de la variable tirés (la négation n'agit que sous `negations`)
+essai_nominal(Graine, N) :-
+    set_random(seed(Graine)),
+    vocabulaire(V),
+    format(user_error, "~n[lexique] graine ~w, ~w groupes nominaux~n", [Graine, N]),
+    forall(between(1, N, I), essai_nominal_(Graine, I, V)).
+essai_nominal_(Graine, I, V) :-
+    mot_tire(nominaux, V, X),
+    random_member(Langue, [fr, en]),
+    random_member(S, [aucune, negations, 'nombres,negations', nombres, negation, '']),
+    once(gabarit(nominal, X, Texte, Ws)),
+    lire(S, Langue, Texte, Ws, Fs),
+    (   verifier(nominal, X, S, Fs) -> true
+    ;   assertion(essai_nominal(graine(Graine), essai(I), Texte, Langue, S) == conforme)
+    ).
+
 % un mot : une fois sur deux de la classe visée, sinon de tout le vocabulaire
 mot_tire(Classe, V, X) :-
     (   maybe
@@ -691,6 +831,7 @@ mot_tire(Classe, V, X) :-
     ).
 classe_visee(adverbes, L) :- !, inventaire(negation_adv, A), inventaire(modal_adv, B), pairs_keys(B, C), append(A, C, L).
 classe_visee(modal_verbe, L) :- !, inventaire(modal_verbe, B), pairs_keys(B, L).
+classe_visee(nominaux, L) :- !, inventaire(negation_nominale, A), append(A, [never, jamais, nullement, point, plus], L).
 classe_visee(C, L) :- inventaire(C, L).
 
 :- begin_tests(lexique_comportement_general).
@@ -699,9 +840,11 @@ classe_visee(C, L) :- inventaire(C, L).
 test(chaque_mot_a_chaque_place, [forall(nom_de_gabarit(G))]) :-
     vocabulaire(V),
     forall(( member(X, V), member(Langue, [fr, en]) ), essai(aucune, Langue, G, X)).
-test(chaque_mot_sous_l_option, [forall(member(G, [attribut, epithete, presence_niee, det, adv]))]) :-
-    vocabulaire(V), forall(member(X, V), essai(negations, fr, G, X)).
+test(chaque_mot_sous_l_option, [forall(member(G, [attribut, epithete, presence_niee, det, adv, nominal]))]) :-
+    vocabulaire(V), forall(( member(X, V), member(Langue, [fr, en]) ), essai(negations, Langue, G, X)).
 test(phrases_composees_graine_fixee) :- essai_compose(20261226, 300).
 test(phrases_composees_graine_variable) :- graine_variable(G), essai_compose(G, 300).
+test(groupes_nominaux_graine_fixee) :- essai_nominal(20261226, 200).
+test(groupes_nominaux_graine_variable) :- graine_variable(G), essai_nominal(G, 200).
 
 :- end_tests(lexique_comportement_general).
