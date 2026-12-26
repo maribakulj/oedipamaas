@@ -264,3 +264,37 @@ conditions, et elles l'emportent sur les §§ 1 à 6 en cas de contradiction.
   jour par leur auteur, avec chaque fait ajouté justifié par ce § 8. Aucune assertion existante n'est changée ni retirée.
 - **Q-5, les références d'optimisation.** La référence de `optim_conformite` doit connaître le constructeur. Elle est mise
   à jour par l'auteur de l'oracle, et non par celui du moteur.
+
+## 9. Décisions après le second tour (orchestrateur, 26/12)
+
+**Mesure défavorable, gardée.** Avec Q-3 (jonction de R-P v3 retirée), les 932 sondes perdent 800 codes contre la v3.4
+et en gagnent 7 (`dr_moteur/tour2/`). Les causes sont l'analyse des étiquettes et des titres, le pluriel nu, et la
+portée P-6 sur les légendes (« A painting of the daughters of Orion »). Les décisions suivantes en tirent les
+conséquences.
+
+- **Q-3 est retiré : la jonction de R-P v3 est rétablie, et la branche s'y ajoute.** La branche relationnelle est un
+  chemin de plus, et non un remplacement. La jonction garde ses limites déclarées : elle désigne encore, comme
+  hypothèse, la coordination, le partitif et « adoptive son », comme main le faisait déjà par X. Ce n'est pas une
+  régression, mais une limite, à lever plus tard si les mesures le justifient. Les deux chemins se mesurent séparément
+  (N6). I-P5 de R-P reprend sa forme du § 7 (lisibilité par la jonction). `test_rp_v3_spec.pl` revient à ses attentes
+  d'avant le tour 2, et `test_rp_impl.pl` reprend les siennes.
+- **P-6 amendé, la portée.** Une tête e est écartée seulement si elle est le complément, par une marque de P-2, d'une
+  entité dont la tête est un **nom de personne** (un sens WordNet sous person.n.01 : « the wife of Noah's son »). Une
+  œuvre, un objet ou un lieu (« a painting of the daughters of Orion ») n'écarte pas. Cette exclusion vaut quelle que
+  soit la polarité de la relation (B) et quelle que soit la présence de l'entité qui gouverne (I) : dans le doute, pas de
+  désignation, et ce n'est jamais une exclusion.
+- **Divergences entre le moteur et l'oracle, tranchées.**
+  - A : les règles ordinaires des sens s'appliquent à la marque. Si K inventorie un sens de la marque sans exhaustivité,
+    l'hypothèse `sens_inventorie` est requise. Le moteur doit l'émettre.
+  - C et F : le contrôle des noms et la même forme d'origine portent sur la forme sans titre.
+  - D : l'énonciateur du porteur suit la règle ordinaire.
+  - E : la classe fermée des modifieurs se lit aussi sur les coréférents de la tête.
+  - G : deux relations de la tête par une marque de P-2 vers deux entités de classes différentes valent une
+    coordination, quelle que soit leur polarité. Pas de désignation. Une requête qui aurait deux branches au même X est
+    mal formée.
+  - H : x seulement mentionné veut dire **toute portée** (represente, source, autre_oeuvre, histoire, non_ancre). La
+    branche exige que x soit nommé, pas sa portée (D-R8). Le moteur et l'oracle s'alignent sur cette lecture.
+- **Apostrophe typographique.** ’ et ’s sont des variantes typographiques des marques de P-2. Le test qui les accepte
+  est conforme.
+- **Hors lot, déclarés.** Les formes sans article (« fils de Noé », « wife of Dion »), et une tête à majuscule lue comme
+  nom propre par l'analyseur, restent atteignables par la jonction, mais pas par la branche.
