@@ -493,7 +493,7 @@ CLO-26 (§ 5.1). Précisément :
    française qualifiée (CLO-26) couvre les points de D (T4), et, pour toute notation, que si chaque version présente
    l'établit, avec ses propres points clos (T5) et sa formalisation (§ 4). Aucune clôture n'étant déclarée au 26/12,
    aucun code n'est `etabli` aujourd'hui, ni pour une description française, ni pour une notation qui a un libellé
-   français. Ce n'est plus une impossibilité de principe en V1 : la lecture stricte de Q-C' est retirée (§ 5.1).
+   français. Ce n'est plus une impossibilité de principe en V1 : la lecture stricte de Q-C' est retirée (§ 5.1), selon une lecture du registre à confirmer par la propriétaire.
 
 **Les contre-exemples cherchés, et pourquoi ils n'en sont pas :**
 - *Une autre version couvre le cas.* Elle ne couvre que le ⊥ de Δ (point 2 ci-dessus). Le ⊥ de D reste (T4).

@@ -1383,7 +1383,7 @@ qu'elle change ici, ce qui devient caduc.
   l'appliquer » ; refus de toute déclaration de clôture arbitraire visant à débloquer la certification ; périmètre,
   justification, méthode de qualification et limites explicites ; clôtures révisables. CLO-26 ne nomme aucune langue,
   et ne tranche pas CLO-1. Son effet ici : une clôture française qualifiée est recevable, côté Δ comme côté D ; la
-  lecture stricte de Q-C' est retirée (§ 10.2) ; la forme d'une clôture et l'option B sont spécifiées dans
+  lecture stricte de Q-C' est retirée (§ 10.2), selon une lecture du registre à confirmer par la propriétaire ; la forme d'une clôture et l'option B sont spécifiées dans
   `docs/ARCHITECTURE_MULTILINGUE.md`, § 5.1 et § 7. Aucune clôture n'est déclarée au 26/12.
 - *Caduc.* Les options (B) et (C) pour le français, et la « précision » sur (B) ci-dessus. La proposition K1 de
   INTERPRETATIONS § 3.2 comme proposition générale : le § 11, point 5, devient une contradiction à corriger. L'attente
