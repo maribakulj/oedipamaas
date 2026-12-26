@@ -15,6 +15,7 @@
     Aucune base, aucune donnée : des K de test en mémoire (tests/plunit/donnees_noyau04/t_harnais.pl), un index de requêtes écrit ici.  */
 :- use_module(donnees_noyau04/t_harnais).
 :- use_module(inv_nec_relations, [ligne/6, installer_index/1, sauver_index/0, retablir_index/0]).
+:- use_module(familles_d_essai, []).
 :- use_module('../../oedipamaas/socle/codage', [coder/5]).
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/verificateur', []).
@@ -195,7 +196,7 @@ garde_complete(_, M) :-
     ligne('N1', en, F, aucune, compilee, L), installer_index([L]),
     oedipamaas:remettre_couts, oedipamaas:installer_verdicts,
     setup_call_cleanup(
-        ( retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])) ),
+        ( retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes ),
         (   coder(en, G, exhaustif, [k(M), normaliser(non), budget(100000)], R),
             findall(H-V, oedipamaas:verdict_preuve(H, V), Vs),
             findall(H-V, oedipamaas:verdict_preuve_moins(H, V), VsM) ),
@@ -236,7 +237,7 @@ document_en_panne(Panne, Exception, VsM, J) :-
     oedipamaas:remettre_couts, oedipamaas:installer_verdicts,
     retractall(message_vu(_)),
     setup_call_cleanup(
-        ( retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])),
+        ( retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes,
           asserta((user:message_hook(T, Kind, Ls) :- capter(T, Kind, Ls), fail)) ),
         avec_panne(Panne, Exception, coder(en, G, exhaustif, [k(M), normaliser(non), budget(100000)], R)),
         ( retractall(user:message_hook(_, _, _)), oedipamaas:retirer_verdicts, retractall(codage:familles_justifiees(_)) )),
@@ -309,7 +310,7 @@ document_json(M, J, VsM) :-
     ligne('N1', en, F, aucune, compilee, L), installer_index([L]),
     oedipamaas:remettre_couts, oedipamaas:installer_verdicts,
     setup_call_cleanup(
-        ( retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])) ),
+        ( retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes ),
         (   coder(en, G, exhaustif, [k(M), normaliser(non), budget(100000)], R),
             findall(H-V, oedipamaas:verdict_preuve(H, V), Vs),
             findall(H-V, oedipamaas:verdict_preuve_moins(H, V), VsM) ),

@@ -17,6 +17,7 @@
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../oedipamaas/socle/renforcement', []).
+:- use_module(familles_d_essai, []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -35,12 +36,18 @@
 k_limites:version(limites_essai).
 kc(kctx(k_limites, "limites-essai", "normal")).
 
-% inscrire(+N, +Raisons, +Famille) : la ligne fr de l'index d'essai (compilee)
-inscrire(N, Raisons, Famille) :-
+% inscrire(+N, +Raisons, +Famille) : la ligne fr de l'index d'essai (compilee). Protocole 1.9 : la famille est la signature exacte, type
+% du libellé compris : f est un libellé « classe », g la même formule sous un libellé « scene », une autre famille
+type_de_la_famille(f, classe).
+type_de_la_famille(g, scene).
+inscrire(N, Raisons, Fa) :-
     retractall(requetes_index:requete_compilee(N, fr, _, _, _, _, _, _)),
-    assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, type(v(x), a)), aucune, compilee, Raisons, Famille)).
+    type_de_la_famille(Fa, Ty), familles_d_essai:famille_de_l_index(Ty, type(v(x), a), Famille),
+    assertz(requetes_index:requete_compilee(N, fr, Ty, requete(N, type(v(x), a)), aucune, compilee, Raisons, Famille)).
 
-justifier(Fs) :- retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees(Fs)).
+justifier(Fs) :-
+    maplist([Fa, E]>>( type_de_la_famille(Fa, Ty), familles_d_essai:entree_de_politique(Ty, requete(n, type(v(x), a)), fr, E) ), Fs, Es),
+    retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees(Es)).
 oublier_justification :- retractall(codage:familles_justifiees(_)).
 
 code_etablissable(N, code(N, etablissable, [], annexe(complet, etablie))).
@@ -146,7 +153,10 @@ test(une_note_mal_formee_dans_la_sortie_est_une_erreur, [forall(member(Rs, [[ren
 :- dynamic ref_chargee/0.
 empreinte_ref_1_1('50b31e0689837c053a58545e6f1a6cbc5b01cbaf465f8f5c2d424faf099662dc').
 
+% la copie figée appelle codage:famille_justifiee/1 (la famille de l'index), qui n'existe plus depuis la 1.9 : un adaptateur explicite la
+% pose (familles_d_essai.pl) ; le fichier figé et son empreinte sont inchangés
 charger_ref :-
+    familles_d_essai:adaptateur_des_copies_figees,
     (   ref_chargee -> true
     ;   dossier_limites(D), absolute_file_name('references/sortie_noyau_1_1.pl.ref', F, [relative_to(D), access(read)]),
         crypto_file_hash(F, H, [algorithm(sha256), encoding(octet)]), empreinte_ref_1_1(Attendue),

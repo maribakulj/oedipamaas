@@ -177,9 +177,9 @@ etat_du_document(en_erreur, D0, D) :- en_erreur(D0, D).
 % ------------------------------------------------------------------------------------------------------------------
 :- begin_tests(modes_validateur).
 
-test(la_commande_ecrit_la_1_8) :- version_protocole(V), assertion(V == "1.8").
+test(la_commande_ecrit_la_1_9) :- version_protocole(V), assertion(V == "1.9").
 test(versions_acceptees) :-
-    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]).
+    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
 
 % positif : chaque forme conforme, avec et sans code
 test(forme_conforme_acceptee, [forall(( forme_conforme(V, R), member(S, [[], [r1], [r1, nu1]]) ))]) :-
@@ -757,7 +757,7 @@ document_de(Cas, Doc) :-
     split_string(Out, "\n", "", [L|_]), atom_json_dict(L, Doc, []).
 
 mode_ecrit(Cas, Attendu) :-
-    document_de(Cas, D), assertion(D.protocole == "1.8"), assertion(D.erreur == null),
+    document_de(Cas, D), assertion(D.protocole == "1.9"), assertion(D.erreur == null),
     ( get_dict(second_rang, D.versions, V) -> true ; V = absent ),
     assertion(V == Attendu), conforme_doc(D).
 
