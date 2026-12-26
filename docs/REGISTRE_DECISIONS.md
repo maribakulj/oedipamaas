@@ -1421,7 +1421,7 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
   rappel mesuré et un coût computationnel raisonnable.
 - Œdipamaas doit rester un moteur généraliste de raisonnement linguistique et sémantique, hors ligne, sans LLM à l'exécution et
   sans accumulation de règles ad hoc propres à Iconclass.
-- *Glose de l'orchestrateur :* complète PRI-25 (ordre des priorités), qui reste en vigueur.
+- *Glose de l'orchestrateur :* voir aussi PRI-25 (ordre des priorités du 25/12).
 
 ---
 
