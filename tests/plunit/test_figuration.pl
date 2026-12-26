@@ -7,8 +7,10 @@
     [f1, f2, f3, f4, f5], sur le chemin du noyau (ancrage(par_construction), recit_rapporte(true)) ; la ressource est le
     module figuration_lexique, ses racines les faits figuration_lexique:racine_figuration(Classe, Synset).
 
-    Statuts (§ 1) : figuré = portee represente, modalite affirme (inchangé) ; œuvre = portee oeuvre ; mentionné =
-    portee source ; nié ou caché, supposé = modalite non_affirme. La polarité reste celle du lecteur.
+    Statuts (§ 1) : figuré = portee represente, modalite affirme (inchangé) ; œuvre = portee non_ancre quand une règle
+    le reconnaît (1.5), la trace gardant `oeuvre` (portee oeuvre : seulement posée par le lecteur de base) ; mentionné =
+    portee source ; nié ou caché, supposé = modalite non_affirme. La polarité reste celle du lecteur. La section
+    « Spécification 1.5 », en fin de fichier, vérifie l'invariant I-RETRAIT (§ 1 et § 4).
 
     La version 1.1 tranche les ambiguïtés A1 à A3 et A5 à A12 relevées sur la 1.0. Restent SANS test (deux attentes
     contraires sont défendables, ou la phrase qui le provoquerait ne l'isole pas) :
@@ -41,6 +43,8 @@
 :- use_module(library(apply)).
 :- use_module(library(random)).
 :- use_module(library(solution_sequences)).
+:- use_module(library(prolog_wrap)).
+:- discontiguous n/5, cas/4.
 :- encoding(utf8).
 
 % la ressource de la spécification (§ 3), quand elle existe ; sinon les tests des règles échouent (attendu)
@@ -323,8 +327,9 @@ attendu(Fs, F0, A, S) :-
     ).
 statut(figure, Q0, Q) :- Q0 = q(represente, affirme, pos), Q == Q0.
 statut(inchange, Q0, Q) :- Q == Q0.
-statut(oeuvre, q(_, _, Pol), q(oeuvre, _, Pol)).
-statut(oeuvre_affirme, q(_, _, Pol), q(oeuvre, affirme, Pol)).          % F1 prime sur F2 (§ 2)
+% 1.5 (§ 1) : le statut œuvre qu'une règle reconnaît « perd seulement `represente` et passe à `non_ancre` »
+statut(oeuvre, q(represente, _, Pol), q(non_ancre, _, Pol)).
+statut(oeuvre_affirme, q(represente, _, Pol), q(non_ancre, affirme, Pol)).   % F1 prime sur F2 (§ 2)
 statut(source, q(_, _, Pol), q(source, _, Pol)).
 statut(source_affirme, q(_, _, Pol), q(source, affirme, Pol)).          % 1.4 : F5 ne s'ajoute pas à F3
 statut(non_affirme, q(Por, _, Pol), q(Por, non_affirme, Pol)).
@@ -334,7 +339,19 @@ statut(non_affirme, q(Por, _, Pol), q(Por, non_affirme, Pol)).
 verifier(Id, Rs, Attentes) :-
     lire(noyau, Id, F0), lire(Rs, Id, Fs),
     forall(( member(A-S, Attentes), memberchk(S, [oeuvre, oeuvre_affirme, source, source_affirme, non_affirme]) ), qualifs(F0, A, q(represente, affirme, _))),
-    forall(member(A-S, Attentes), attendu(Fs, F0, A, S)).
+    forall(member(A-S, Attentes), attendu(Fs, F0, A, S)),
+    forall(( member(E-S, Attentes), memberchk(S, [oeuvre, oeuvre_affirme]), sub_atom(E, 0, _, _, e_) ),
+           ( cas(Id, La, Texte, Wss), trace_garde_oeuvre(Rs, La, Texte, Wss, E) )).
+
+% 1.5 (§ 1) : « la trace garde le motif `oeuvre` » ; F1 et F3 sont les règles qui reconnaissent le statut œuvre ; § 4 :
+% la trace est un fait figuration(E, Regle, StatutAvant, StatutApres) (option figuration_trace(T) de interpreter/7)
+trace_garde_oeuvre(Rs, La, Texte, Wss, E) :-
+    atom_string(Texte, Chaine), phrases_de(Wss, Chaine, 0, _, Ps),
+    interpretation:interpreter(Chaine, La, description, 0, Ps, _,
+                               [ancrage(par_construction), recit_rapporte(true), figuration(Rs), figuration_trace(Tr)]),
+    (   member(figuration(E, R, _, oeuvre), Tr), memberchk(R, [f1, f3]) -> true
+    ;   throw(error(trace_sans_motif_oeuvre(E, Tr), _))
+    ).
 
 % identique(+Cas, +Regles) : toutes les assertions sont celles du lecteur sans figuration
 identique(Id, Rs) :-
@@ -2137,7 +2154,8 @@ test(gen_f1_s2) :-
                      lire_analyse(noyau, en, T, [Ws], F0), lire_analyse([f1], en, T, [Ws], Fs),
                      toutes(R), lire_analyse(R, en, T, [Ws], FT),
                      (   attendu(Fs, F0, S, oeuvre), attendu(Fs, F0, O, figure),
-                         attendu(FT, F0, S, oeuvre_affirme), attendu(FT, F0, O, figure) -> true
+                         attendu(FT, F0, S, oeuvre_affirme), attendu(FT, F0, O, figure),
+                         trace_garde_oeuvre([f1], en, T, [Ws], S) -> true
                      ;   throw(error(f1_viole(graine(G), T), _))
                      ) ))).
 % F5, § 2 : propriété générale sur des compléments tirés au hasard, attestés ou non
@@ -2221,3 +2239,320 @@ test(s3_non_visible_avec_l_adjectif_lost, [nondet]) :-
     adjectif_lost(S), figuration_lexique:racine_figuration(non_visible, S).
 
 :- end_tests(figuration_ressource).
+
+% ------------------------------------------------------------------------------------------------------------------
+% Spécification 1.5 : l'invariant I-RETRAIT (§ 1 « Le sens de la prudence », § 4)
+%
+% « Les règles n'ont droit qu'à trois réécritures : portee represente devient source ou non_ancre, et modalite affirme
+% devient non_affirme. Elles n'écrivent jamais represente ni oeuvre, et ne touchent ni la polarité ni l'énonciateur. »
+% Le noyau ne fonde un appui que sur modalite affirme et une portée represente (contenu) ou oeuvre (genre).
+
+% les mots des phrases de la section (§ 4 : « Gravure à l'eau-forte et aquarelle sur vélin ; vue d'un port »)
+n(100000501, 'noun.artifact', [], [etching], ['eau-forte']).
+n(100000502, 'noun.artifact', [], [watercolor], [aquarelle]).
+n(100000503, 'noun.substance', [], [vellum], ['vélin']).
+n(100000504, 'noun.artifact', [], [aquatint], [aquatinte]).
+n(100000505, 'noun.artifact', [], [satin], [satin]).
+
+% la phrase de la spécification, à l'identique
+cas(r15_gravure_vue, fr, 'Gravure à l\'eau-forte et aquarelle sur vélin ; vue d\'un port.', [[
+    w('Gravure', gravure, 'NOUN', [], 0, root), w('à', 'à', 'ADP', [], 4, case),
+    w('l\'', le, 'DET', ['Definite'='Def'], 4, det), w('eau-forte', 'eau-forte', 'NOUN', [], 1, nmod),
+    w(et, et, 'CCONJ', [], 6, cc), w(aquarelle, aquarelle, 'NOUN', [], 4, conj), w(sur, sur, 'ADP', [], 8, case),
+    w('vélin', 'vélin', 'NOUN', [], 1, nmod), w(';', ';', 'PUNCT', [], 10, punct), w(vue, vue, 'NOUN', [], 1, parataxis),
+    w('d\'', de, 'ADP', [], 13, case), w(un, un, 'DET', ['Definite'='Ind'], 13, det), w(port, port, 'NOUN', [], 10, nmod),
+    w('.', '.', 'PUNCT', [], 1, punct)]]).
+% la même, avec une tête que F1 reconnaît comme l'œuvre
+cas(r15_gravure_montre, fr, 'Une gravure à l\'eau-forte et aquarelle sur vélin montre un port.', [[
+    w('Une', un, 'DET', ['Definite'='Ind'], 2, det), w(gravure, gravure, 'NOUN', [], 10, nsubj),
+    w('à', 'à', 'ADP', [], 5, case), w('l\'', le, 'DET', ['Definite'='Def'], 5, det),
+    w('eau-forte', 'eau-forte', 'NOUN', [], 2, nmod), w(et, et, 'CCONJ', [], 7, cc),
+    w(aquarelle, aquarelle, 'NOUN', [], 5, conj), w(sur, sur, 'ADP', [], 9, case), w('vélin', 'vélin', 'NOUN', [], 2, nmod),
+    w(montre, montrer, 'VERB', [], 0, root), w(un, un, 'DET', ['Definite'='Ind'], 12, det),
+    w(port, port, 'NOUN', [], 10, obj)]]).
+% des compléments que le lecteur de base laisse tous figurés
+cas(r15_aquatinte_montre, fr, 'Une gravure à l\'eau-forte et à l\'aquatinte sur satin montre un port.', [[
+    w('Une', un, 'DET', ['Definite'='Ind'], 2, det), w(gravure, gravure, 'NOUN', [], 12, nsubj),
+    w('à', 'à', 'ADP', [], 5, case), w('l\'', le, 'DET', ['Definite'='Def'], 5, det),
+    w('eau-forte', 'eau-forte', 'NOUN', [], 2, nmod), w(et, et, 'CCONJ', [], 9, cc), w('à', 'à', 'ADP', [], 9, case),
+    w('l\'', le, 'DET', ['Definite'='Def'], 9, det), w(aquatinte, aquatinte, 'NOUN', [], 5, conj),
+    w(sur, sur, 'ADP', [], 11, case), w(satin, satin, 'NOUN', [], 2, nmod), w(montre, montrer, 'VERB', [], 0, root),
+    w(un, un, 'DET', ['Definite'='Ind'], 14, det), w(port, port, 'NOUN', [], 12, obj)]]).
+
+% ---- le contrôle
+permise(q(P0, M0, Pol), q(P1, M1, Pol)) :-
+    ( P1 == P0 -> true ; P0 == represente, memberchk(P1, [source, non_ancre]) ),
+    ( M1 == M0 -> true ; M0 == affirme, M1 == non_affirme ).
+
+% un appui possible : app(Assertion, contenu | genre, Polarité)
+sorte_d_appui(represente, contenu).
+sorte_d_appui(oeuvre, genre).
+appuis_possibles(Fs, As) :-
+    findall(app(A, S, Pol),
+            ( member(portee(A, P), Fs), sorte_d_appui(P, S), memberchk(modalite(A, affirme), Fs),
+              memberchk(polarite(A, Pol), Fs) ),
+            As0),
+    sort(As0, As).
+
+hors_portee_modalite(Fs, Autres) :-
+    exclude([F]>>( F = portee(_, _) ; F = modalite(_, _) ), Fs, Autres0), msort(Autres0, Autres).
+
+violation(F0, Fs, transition(A, Q0, Q1)) :-
+    member(portee(A, _), F0), qualifs(F0, A, Q0),
+    ( qualifs(Fs, A, Q1) -> \+ permise(Q0, Q1) ; Q1 = absente ).
+violation(F0, Fs, appuis_crees(Cs)) :-
+    appuis_possibles(F0, A0), appuis_possibles(Fs, A1), ord_subtract(A1, A0, Cs), Cs \== [].
+% polarité, énonciateur et tout autre fait
+violation(F0, Fs, autres_faits(moins(Moins), plus(Plus))) :-
+    hors_portee_modalite(F0, H0), hors_portee_modalite(Fs, H1), H0 \== H1,
+    subtract(H0, H1, Moins), subtract(H1, H0, Plus).
+
+violations(F0, Fs, Vs) :- findall(V, violation(F0, Fs, V), Vs).
+
+retrait_respecte(Contexte, F0, Fs) :-
+    violations(F0, Fs, Vs),
+    (   Vs == [] -> true ; throw(error(i_retrait_viole(Contexte, Vs), _)) ).
+
+% ---- les graphes engendrés : la lecture de base d'une phrase (jetons, entités, faits : les arguments que le lecteur passe
+% à figuration:figurer/7, interpretation.pl), dont on tire au hasard la portée, la modalité et la polarité
+entree_de_figurer(La, Texte, Wss, e(L, Ts, Ents, Fs0)) :-
+    setup_call_cleanup(
+        wrap_predicate(figuration:figurer(Lg, _, T, E, F, _, _), capture_retrait, W,
+                       ( nb_setval(entree_de_figurer, e(Lg, T, E, F)), W )),
+        lire_analyse([f1], La, Texte, Wss, _),
+        unwrap_predicate(figuration:figurer/7, capture_retrait)),
+    nb_getval(entree_de_figurer, e(L, Ts, Ents, Fs0)).
+
+figurer_graphe(e(L, Ts, Ents, _), Rs, G, Fs) :- figuration:figurer(L, Rs, Ts, Ents, G, Fs, _), !.
+
+tirer(Valeurs, V) :- random_member(V, Valeurs).
+portee_au_hasard(P) :-
+    tirer([represente, represente, represente, represente, represente, oeuvre, oeuvre, source, non_ancre, autre_oeuvre,
+           histoire], P).
+modalite_au_hasard(M) :- tirer([affirme, affirme, affirme, affirme, affirme, affirme, non_affirme, possible, probable], M).
+polarite_au_hasard(P) :- tirer([pos, pos, pos, neg], P).
+
+engendrer(Fs0, G) :- maplist(fait_au_hasard, Fs0, G).
+fait_au_hasard(portee(A, _), portee(A, P)) :- !, portee_au_hasard(P).
+fait_au_hasard(modalite(A, _), modalite(A, M)) :- !, modalite_au_hasard(M).
+fait_au_hasard(polarite(A, _), polarite(A, P)) :- !, polarite_au_hasard(P).
+fait_au_hasard(F, F).
+
+forcer_portees(P, Fs0, Fs) :- maplist(forcer_portee(P), Fs0, Fs).
+forcer_portee(P, portee(A, _), portee(A, P)) :- !.
+forcer_portee(_, F, F).
+
+% des têtes (de l'œuvre, d'un texte, d'un contenant, d'une représentation) avec compléments et conjoints
+tirage_tete(en, Texte, [Ws]) :-
+    random_member(H, [woodcut, engraving, painting, tapestry, portrait, view, note, manual, label, margin, corner,
+                      basket, chair]),
+    random_member(D, [a, the, this]), random_member(Prep, [of, on, with, from, about]),
+    random_member(C1, [abbot, ship, harbour, lantern, wall, primer, painting, margin]),
+    random_member(C2, [monk, key, dog, ledger, garden]), random_member(V-Fo, [show-shows, lie-lies, mention-mentions]),
+    Js = [j(d, D, D, 'DET', Tr, h, det), j(h, H, H, 'NOUN', [], v, nsubj), j(c, Prep, Prep, 'ADP', [], m, case),
+          j(e, a, a, 'DET', ['Definite'='Ind'], m, det), j(m, C1, C1, 'NOUN', [], h, nmod),
+          j(k, and, and, 'CCONJ', [], n, cc), j(f, a, a, 'DET', ['Definite'='Ind'], n, det),
+          j(n, C2, C2, 'NOUN', [], m, conj), j(v, Fo, V, 'VERB', [], 0, root),
+          j(g, a, a, 'DET', ['Definite'='Ind'], o, det), j(o, comet, comet, 'NOUN', [], v, obj)],
+    determinant(D, Tr), numeroter(Js, Texte, Ws).
+tirage_tete(fr, Texte, [Ws]) :-
+    random_member(D-Fd-H, [un-'Une'-gravure, le-'La'-gravure, un-'Un'-tableau, le-'Le'-tableau, un-'Un'-manuel,
+                           un-'Une'-'étiquette', le-'La'-marge, un-'Une'-vue]),
+    random_member(P1, [de, sur, 'à']),
+    random_member(C1, ['eau-forte', aquarelle, 'vélin', satin, navire, chasse, port, femme]),
+    random_member(C2, [aquatinte, pomme, chien, table]), random_member(V-Fo, [montrer-montre, reposer-repose]),
+    ( D == le -> Tr = ['Definite'='Def'] ; Tr = ['Definite'='Ind'] ),
+    Js = [j(d, Fd, D, 'DET', Tr, h, det), j(h, H, H, 'NOUN', [], v, nsubj), j(c, P1, P1, 'ADP', [], m, case),
+          j(e, un, un, 'DET', ['Definite'='Ind'], m, det), j(m, C1, C1, 'NOUN', [], h, nmod),
+          j(k, et, et, 'CCONJ', [], n, cc), j(n, C2, C2, 'NOUN', [], m, conj), j(v, Fo, V, 'VERB', [], 0, root),
+          j(g, un, un, 'DET', ['Definite'='Ind'], o, det), j(o, 'héron', 'héron', 'NOUN', [], v, obj)],
+    numeroter(Js, Texte, Ws).
+
+% les phrases sources des graphes : toutes celles du fichier, et des tirages
+source_de_graphe(G, La-Texte-Wss) :-
+    findall(L-T-W, cas(_, L, T, W), Fixes),
+    set_random(seed(G)),
+    findall(L-T-W, ( between(1, 60, _), random_member(L, [en, fr]), tirage_tete(L, T, W) ), Tetes),
+    findall(en-T-[W], ( between(1, 60, _), phrase_libre(T, W) ), Libres),
+    append([Fixes, Tetes, Libres], Sources),
+    member(La-Texte-Wss, Sources).
+
+ensembles_de_regles(Rss) :-
+    toutes(T), include([_]>>maybe, T, R1),
+    Rss = [[f1], [f2], [f3], [f4], [f5], [f1, f3], [f2, f3], T, R1].
+
+% un cas engendré : le graphe G et l'ensemble de règles R
+cas_engendre(Graine, La, Texte, Entree, G, Regles) :-
+    source_de_graphe(Graine, La-Texte-Wss),
+    entree_de_figurer(La, Texte, Wss, Entree), Entree = e(_, _, _, Fs0),
+    (   member(G, [Fs0]) ; between(1, 4, _), engendrer(Fs0, G) ),
+    ensembles_de_regles(Rss), member(Regles, Rss).
+
+% les contre-exemples sont tous relevés ; on rapporte le plus petit (moins de règles, texte le plus court)
+rapporter(_, []) :- !.
+rapporter(Contexte, Vs0) :-
+    msort(Vs0, [_-Min|_]), length(Vs0, N),
+    throw(error(i_retrait_viole(Contexte, nombre(N), minimal(Min)), _)).
+
+contre_exemple(Regles, Texte, F0, Fs, c(NR, L, V)-ex(Regles, Texte, V)) :-
+    violations(F0, Fs, [V|_]), length(Regles, NR), atom_length(Texte, L).
+
+:- begin_tests(figuration_retrait, [setup(preparer_k(A)), cleanup(restaurer_k(A))]).
+
+% le contrôle lui-même, positif : les seules réécritures permises sont acceptées
+test(i_retrait_controle_accepte_les_reecritures_permises) :-
+    forall(member(Q0-Q1, [q(represente, affirme, pos)-q(represente, affirme, pos),
+                          q(represente, affirme, pos)-q(non_ancre, affirme, pos),
+                          q(represente, affirme, neg)-q(source, affirme, neg),
+                          q(represente, affirme, pos)-q(represente, non_affirme, pos),
+                          q(represente, affirme, pos)-q(non_ancre, non_affirme, pos),
+                          q(oeuvre, affirme, pos)-q(oeuvre, non_affirme, pos),
+                          q(non_ancre, possible, neg)-q(non_ancre, possible, neg)]),
+           ( permise(Q0, Q1) -> true ; throw(error(refusee(Q0, Q1), _)) )).
+% négatif : chacune de ces réécritures est refusée
+test(i_retrait_controle_refuse_les_autres) :-
+    forall(member(Q0-Q1, [q(represente, affirme, pos)-q(oeuvre, affirme, pos),
+                          q(non_ancre, affirme, pos)-q(oeuvre, affirme, pos),
+                          q(source, affirme, pos)-q(represente, affirme, pos),
+                          q(oeuvre, affirme, pos)-q(non_ancre, affirme, pos),
+                          q(source, affirme, pos)-q(non_ancre, affirme, pos),
+                          q(represente, affirme, pos)-q(autre_oeuvre, affirme, pos),
+                          q(represente, non_affirme, pos)-q(represente, affirme, pos),
+                          q(represente, possible, pos)-q(represente, non_affirme, pos),
+                          q(represente, affirme, pos)-q(represente, affirme, neg)]),
+           ( permise(Q0, Q1) -> throw(error(acceptee(Q0, Q1), _)) ; true )).
+% cas limite : un appui genre ajouté, et un énonciateur changé, sont vus
+test(i_retrait_controle_voit_l_appui_et_l_enonciateur) :-
+    F0 = [entite(e, x, p), polarite(e, neg), modalite(e, affirme), portee(e, represente), enonciateur(e, auteur)],
+    F1 = [entite(e, x, p), polarite(e, neg), modalite(e, affirme), portee(e, oeuvre), enonciateur(e, cite(y))],
+    violations(F0, F1, Vs),
+    memberchk(appuis_crees([app(e, genre, neg)]), Vs), memberchk(transition(e, _, _), Vs),
+    memberchk(autres_faits(_, _), Vs).
+
+% § 4, « sur des lectures produites par le lecteur de base » : toutes les phrases du fichier, chaque règle seule et les
+% 32 ensembles
+test(i_retrait_lectures_du_lecteur) :-
+    toutes(T),
+    findall(Cx,
+            ( cas(_, La, Texte, Wss), lire_analyse(noyau, La, Texte, Wss, F0),
+              sous_ensemble(T, R), lire_analyse(R, La, Texte, Wss, Fs),
+              contre_exemple(R, Texte, F0, Fs, Cx) ),
+            Cxs),
+    rapporter(lecteur, Cxs).
+% le même, sur des têtes à compléments et des phrases libres tirées (graine fixée et graine variable)
+test(i_retrait_lectures_tirees) :-
+    graines(Gs),
+    findall(Cx,
+            ( member(Graine, Gs), set_random(seed(Graine)),
+              findall(L-Tx-W, ( between(1, 150, _), random_member(L, [en, fr]), tirage_tete(L, Tx, W) ), Tetes),
+              findall(en-Tx-[W], ( between(1, 150, _), phrase_libre(Tx, W) ), Libres),
+              append(Tetes, Libres, Ps),
+              member(La-Texte-Wss, Ps), lire_analyse(noyau, La, Texte, Wss, F0),
+              ensembles_de_regles(Rss), member(R, Rss), lire_analyse(R, La, Texte, Wss, Fs),
+              contre_exemple(R, Texte, F0, Fs, Cx) ),
+            Cxs),
+    rapporter(tirages(Gs), Cxs).
+% § 4, « et sur des graphes engendrés » : portée (dont oeuvre, source, non_ancre déjà posées), modalité et polarité tirées
+test(i_retrait_graphes_engendres) :-
+    graines(Gs),
+    findall(Cx,
+            ( member(Graine, Gs),
+              cas_engendre(Graine, _, Texte, Entree, G, R),
+              figurer_graphe(Entree, R, G, Fs),
+              contre_exemple(R, Texte, G, Fs, Cx) ),
+            Cxs),
+    rapporter(graphes(Gs), Cxs).
+% positif : le générateur n'est pas à vide (chaque règle réécrit au moins un graphe ; il y a des têtes de l'œuvre)
+test(i_retrait_le_generateur_exerce_les_regles) :-
+    set_random(seed(20261225)),
+    findall(R-oe,
+            ( cas_engendre(20261225, _, _, Entree, G, [R]), figurer_graphe(Entree, [R], G, Fs),
+              msort(G, G1), msort(Fs, F1), G1 \== F1, memberchk(portee(_, oeuvre), G) ),
+            L0),
+    sort(L0, L),
+    forall(member(R, [f1, f2, f3, f4, f5]), ( memberchk(R-oe, L) -> true ; throw(error(regle_jamais_exercee(R), _)) )).
+% cas limite : un graphe dont tout est déjà hors de `represente` garde ses portées, et aucune règle ne change rien
+test(i_retrait_limite_portees_deja_posees) :-
+    toutes(T),
+    findall(Cx,
+            ( member(P, [oeuvre, source, non_ancre, autre_oeuvre, histoire]),
+              cas(_, La, Texte, Wss), entree_de_figurer(La, Texte, Wss, Entree), Entree = e(_, _, _, Fs0),
+              forcer_portees(P, Fs0, G), figurer_graphe(Entree, T, G, Fs),
+              include([F]>>(F = portee(_, _)), G, P0), include([F]>>(F = portee(_, _)), Fs, P1),
+              msort(P0, S0), msort(P1, S1), S0 \== S1,
+              atom_length(Texte, Lg), subtract(Fs, G, Plus), Cx = c(Lg, P)-ex(P, Texte, Plus) ),
+            Cxs),
+    rapporter(portees_deja_posees, Cxs).
+% cas limite : la liste de règles vide, sur des graphes engendrés, ne change rien
+test(i_retrait_limite_liste_vide_sur_graphes) :-
+    graines([G0|_]), set_random(seed(G0)),
+    forall(cas(Id, La, Texte, Wss),
+           ( entree_de_figurer(La, Texte, Wss, Entree), Entree = e(_, _, _, Fs0), engendrer(Fs0, G),
+             figurer_graphe(Entree, [], G, Fs), msort(G, S), msort(Fs, S1),
+             ( S == S1 -> true ; throw(error(change_sans_regle(Id), _)) ) )).
+
+:- end_tests(figuration_retrait).
+
+% ---- non-régression (§ 4) et contre-exemple
+lecture_retrait(Id, Rs, F0, Fs) :- lire(noyau, Id, F0), lire(Rs, Id, Fs).
+
+genres_possibles(Fs, G) :- appuis_possibles(Fs, A), include([app(_, S, _)]>>(S == genre), A, G).
+
+aucun_genre_cree(F0, Fs) :-
+    genres_possibles(F0, G0), genres_possibles(Fs, G1),
+    (   ord_subset(G1, G0) -> true ; ord_subtract(G1, G0, C), throw(error(genre_cree(C), _)) ).
+
+% le graphe de la phrase de la spécification, la tête « Gravure » portant le statut œuvre du lecteur de base (F3 : « que la
+% tête le tienne du lecteur de base ou de F1 ») et tout le reste figuré : eau-forte, aquarelle, vélin et leurs relations
+graphe_gravure_oeuvre(Entree, G) :-
+    cas(r15_gravure_vue, La, Texte, Wss), entree_de_figurer(La, Texte, Wss, Entree), Entree = e(_, _, _, Fs0),
+    forcer_portees(represente, Fs0, Fs1),
+    selectchk(portee(e_1_1, _), Fs1, Fs2), G = [portee(e_1_1, oeuvre)|Fs2].
+
+:- begin_tests(figuration_retrait_non_regression, [setup(preparer_k(A)), cleanup(restaurer_k(A))]).
+
+% § 4 : la phrase de la spécification, lue par le lecteur de base : aucun appui genre créé, réécritures permises, le port
+% reste figuré
+test(nr_s4_gravure_vue_d_un_port, [forall(member(R, [[f1], [f3], [f1, f2, f3, f4, f5]]))]) :-
+    lecture_retrait(r15_gravure_vue, R, F0, Fs),
+    aucun_genre_cree(F0, Fs), retrait_respecte(r15_gravure_vue-R, F0, Fs),
+    attendu(Fs, F0, e_1_13, figure).
+% la même phrase, tête de l'œuvre posée avant les règles : eau-forte, aquarelle, vélin passent à non_ancre, aucun n'est de
+% portée oeuvre, le port reste figuré (exception de la représentation), aucun appui genre n'est créé
+test(nr_s2_f3_tete_oeuvre_du_lecteur, [forall(member(R, [[f3], [f1, f2, f3, f4, f5]]))]) :-
+    graphe_gravure_oeuvre(Entree, G), figurer_graphe(Entree, R, G, Fs),
+    aucun_genre_cree(G, Fs),
+    forall(member(E, [e_1_4, e_1_6, e_1_8]),
+           ( qualifs(Fs, E, Q),
+             ( Q == q(non_ancre, affirme, pos) -> true ; throw(error(attendu_non_ancre(E, obtenu(Q)), _)) ) )),
+    qualifs(Fs, e_1_1, q(oeuvre, affirme, pos)), qualifs(Fs, e_1_13, q(represente, affirme, pos)),
+    retrait_respecte(graphe_gravure-R, G, Fs).
+% la tête reconnue par F1 : l'eau-forte passe à non_ancre ; les référents que le lecteur de base avait déjà placés ne
+% changent que par les réécritures permises ; le port, objet de la représentation, reste figuré
+test(nr_s2_f1_f3_gravure_montre, [forall(member(R, [[f1, f3], [f1, f2, f3, f4, f5]]))]) :-
+    verifier(r15_gravure_montre, R, [e_1_2-oeuvre_affirme, e_1_5-oeuvre_affirme, e_1_12-figure]),
+    lecture_retrait(r15_gravure_montre, R, F0, Fs),
+    aucun_genre_cree(F0, Fs), retrait_respecte(r15_gravure_montre-R, F0, Fs),
+    forall(member(E, [e_1_5, e_1_7, e_1_9]), ( qualifs(Fs, E, q(P, _, _)), ( P == oeuvre -> qualifs(F0, E, q(oeuvre, _, _)) ; true ) )).
+% tous les compléments figurés avant : tous passent à non_ancre
+test(nr_s2_f1_f3_aquatinte_sur_satin, [forall(member(R, [[f1, f3], [f1, f2, f3, f4, f5]]))]) :-
+    verifier(r15_aquatinte_montre, R,
+             [e_1_2-oeuvre_affirme, e_1_5-oeuvre_affirme, e_1_9-oeuvre_affirme, e_1_11-oeuvre_affirme, e_1_14-figure]),
+    lecture_retrait(r15_aquatinte_montre, R, F0, Fs),
+    aucun_genre_cree(F0, Fs), genres_possibles(Fs, []), retrait_respecte(r15_aquatinte_montre-R, F0, Fs).
+% § 4 : la trace garde `oeuvre`
+test(nr_s1_trace_oeuvre) :-
+    cas(r15_aquatinte_montre, La, Texte, Wss),
+    forall(member(E, [e_1_2, e_1_5, e_1_9, e_1_11]), trace_garde_oeuvre([f1, f3], La, Texte, Wss, E)).
+
+% contre-exemple, § 4 : sans l'option (ou liste vide), rien ne change
+test(nr_s4_sans_option, [forall(member(Id, [r15_gravure_vue, r15_gravure_montre, r15_aquatinte_montre]))]) :-
+    lire(historique, Id, H), lire(noyau, Id, N), H == N,
+    identique(Id, []).
+test(nr_s4_sans_option_complements_figures) :-
+    lire(noyau, r15_aquatinte_montre, F),
+    forall(member(E, [e_1_2, e_1_5, e_1_9, e_1_11, e_1_14]), qualifs(F, E, q(represente, affirme, pos))).
+test(nr_s4_sans_regle_sur_le_graphe) :-
+    graphe_gravure_oeuvre(Entree, G), figurer_graphe(Entree, [], G, Fs), msort(G, S), msort(Fs, S).
+
+:- end_tests(figuration_retrait_non_regression).
