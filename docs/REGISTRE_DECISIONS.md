@@ -1341,7 +1341,7 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
   insuffisamment exprimés.
 - L'extension doit répondre à un **besoin général d'expressivité** du langage de représentation, non à la seule
   récupération de définitions Iconclass. Les 503 définitions supplémentaires potentiellement exploitables sont un résultat
-  encourageant, mais ne sont pas le seul critère de décision.
+  encourageant, mais ne doivent pas être le seul critère de décision.
 - Ses souhaits : une formalisation explicite de la nouvelle expressivité ; la conservation des garanties logiques
   existantes ; des contre-modèles et des tests indépendants ; une vérification de la compatibilité avec les anciennes
   représentations ; une mesure des effets sur des descriptions réelles.
@@ -1352,7 +1352,8 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
 
 ### VER-26. Versions divergentes des libellés (Q-H)
 - **Option A comme solution conservatoire** (toutes les versions doivent établir le code), **puis option C comme
-  orientation de fond** (fidélité déclarée version par version selon une provenance vérifiable). L'option B (une version suffit) n'est pas retenue.
+  orientation de fond** (fidélité déclarée version par version selon une provenance vérifiable). *Glose de l'orchestrateur :* l'option B (une
+  version suffit) n'est pas retenue par le message.
 - L'anglais ne doit pas devenir implicitement la langue de référence au seul motif que les ressources lexicales anglaises
   sont plus riches. Les versions linguistiques sont des **sources de connaissances**, dont la fidélité, la provenance et
   les éventuelles divergences sont représentables.
@@ -1372,7 +1373,7 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
 - Produire des résultats fiables à partir de **périmètres délimités et qualifiés**, sans prétendre à une connaissance
   exhaustive du langage.
 - **Refus de toute déclaration de clôture arbitraire** visant simplement à débloquer la certification : le périmètre, la
-  justification, la méthode de qualification et les limites doivent être explicites. Les clôtures admises restent
+  justification, la méthode de qualification et les limites doivent être explicites. Les clôtures admises doivent rester
   **révisables** lorsque de nouvelles connaissances apparaissent.
 - La relecture humaine (option C) peut apporter une validation supplémentaire, mais ne doit pas devenir une condition
   systématique de construction de l'ensemble des ressources.
@@ -1420,6 +1421,7 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
   rappel mesuré et un coût computationnel raisonnable.
 - Œdipamaas doit rester un moteur généraliste de raisonnement linguistique et sémantique, hors ligne, sans LLM à l'exécution et
   sans accumulation de règles ad hoc propres à Iconclass.
+- *Glose de l'orchestrateur :* complète PRI-25 (ordre des priorités), qui reste en vigueur.
 
 ---
 
@@ -1445,7 +1447,7 @@ Questions du bilan du 16/12 tranchées depuis :
 | F-12.lecture | F-12 | 17/12 |
 | Q-A, Q-B, Q-C, Q-D, Q-E, Q-F, Q-G (étape 2, `docs/ETAPE2_SENS_LIBELLES.md`) | E2-25 | 25/12 |
 | QC-4 : objectifs progressifs de rappel, de couverture et de volume | QC-4 | 25/12 |
-| extension du noyau aux relations entité–événement (prépositions) | NOY-26 : principe validé, avec cinq exigences | 26/12 |
+| extension du noyau aux relations entité–événement (prépositions) | NOY-26 : principe validé, avec cinq souhaits explicites | 26/12 |
 | Q-H : version d'un libellé qui fait foi quand les versions divergent | VER-26 : A à titre conservatoire, puis C | 26/12 |
 | codes certifiés sans clôture des inventaires de sens (options A, B, C) | CLO-26 : A dans des périmètres explicites et évalués indépendamment, B quand les garanties le permettent | 26/12 |
 | modes de la sortie à deux rangs | RNG-26 : mode opérationnel (premier rang seul, déclaré) et mode exploratoire | 26/12 |
