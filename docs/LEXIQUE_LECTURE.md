@@ -63,8 +63,8 @@ s'achèvent tous, et leurs sorties sont identiques dans les deux réglages. Les 
 archivées dans `/mnt/project-files/figuration_2512/lexique_288_2612.tar.xz`, à usage interne.
 
 **Classes ajoutées pour la portée (1.3, 1.4).** Ces classes grammaticales servent aux options `identites` et
-`oeuvre_sujet` de `docs/PORTEE_NEGATION_MODALITE.md` (0.5). Aucune n'est close, et leur provenance est
-`declaration(portee_0_5)`.
+`oeuvre_sujet` de `docs/PORTEE_NEGATION_MODALITE.md` (0.5). Aucune n'est close. Comme les autres classes grammaticales,
+elles n'ont pas de provenance par entrée : un commentaire du module renvoie à la portée.
 - `copule` : être (fr), be (en), comparée au **lemme**. C'est la seule classe du module qui sert à un **ajout** (la
   coréférence de I-a), et cet ajout est borné à la construction définie par la portée.
 - `focalisation` : seulement, uniquement (fr) ; only, just, merely (en).

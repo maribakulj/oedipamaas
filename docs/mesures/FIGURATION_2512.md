@@ -188,6 +188,43 @@ préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture
   à part, qui demande en plus I-REFUTATION et la disponibilité des référents retirés pour les propositions
   (spécification 1.6). Sinon, elles restent désactivées.
 
+## Résultats de la qualification préinscrite de F2 + F3 + F4 en 1.5 (26/12)
+
+- **Exécution.** Code de main 4149b22, après la fusion de la PR #139. Base `base_ref_2612e` et K de production passe 1
+  (k.pl 813f0ca2…), donc le premier rang seul (mode opérationnel). 848 notices tirées (348 fr, 500 en). Deux passes : la
+  référence (60 incomplets, 0 erreur) et l'option `--figuration f2,f3,f4` (45 incomplets, 0 erreur). Dans chaque
+  passe, un fils tué faute de mémoire a été relancé par la commande, et le document est complet. 787 documents sont
+  complets dans les deux passes.
+- **Jugements.** 202 éléments (102 retraits de la meilleure case, dont 28 fr et 74 en, et 100 témoins, 60 fr et 40 en ;
+  graine 20261227). Aucun ajout à juger. Deux annotateurs à l'aveugle, accord 197/202, cinq désaccords adjugés à
+  l'aveugle. **Jugements par modèle.** L'adjudication relève une convention que la préinscription ne fixait pas : un
+  code qui désigne le type d'objet de l'œuvre elle-même (« tapestry » pour une tapisserie) compte-t-il comme contenu ?
+  Deux éléments, deux retraits anglais, en dépendent. La lecture littérale de la consigne (« l'image montre le
+  contenu ») donne `fausse`, et l'autre lecture `juste`. Les deux variantes sont calculées.
+- **Précision de référence de la meilleure case.** 47,1 % en français, 23,3 % en anglais.
+- **Retraits jugés.** En français : 3 justes, 23 faux et 2 indécidables. En anglais : 10 justes, 61 faux et
+  3 indécidables (12 justes et 59 faux sous la seconde convention).
+
+| critère | convention littérale | convention « type d'objet » |
+|---|---|---|
+| C3 : retraits jugés ≥ 20 | 102, tenu | 102, tenu |
+| C1 : T ≤ 0,5 E | T = 13, E = 28,8 : **tenu** (13 ≤ 14,4) | T = 15, E = 28,9 : **non tenu** (15 > 14,4) |
+| C2 : justes retirés ≤ 5 % des justes de la case, en poids | fr 3/227 (1,3 %), en 10/431 (2,3 %) : tenu | fr 1,3 %, en 12/433 (2,8 %) : tenu |
+| C4 : pas plus d'erreurs ni d'incomplets | 0 et 45, contre 0 et 60 : tenu | tenu |
+| C5 : ajouts ≤ 10 | 0 : tenu | 0 : tenu |
+| C6 : aucune transition qui renforce un code | conditionnel → absent 5 245, → non_certifie 21 ; non_certifie → absent 24 : tenu | tenu |
+
+- **Verdict : non qualifiées de façon robuste.** Sous la lecture littérale de la consigne, les six critères tiennent.
+  Sous l'autre convention, C1 échoue de peu. La préinscription ne tranchait pas cette convention, et la choisir
+  maintenant, résultats connus, serait l'ajuster aux sorties. Les trois règles restent donc désactivées. La convention
+  est une question de méthode, posée à la propriétaire : un code qui désigne le type de l'œuvre décrite, et non ce
+  qu'elle montre, est-il juste ? L'activation demande de toute façon I-REFUTATION, hypothèses de doute comprises, et
+  la disponibilité des référents retirés pour les propositions (spécification 1.7).
+- **Ce que la mesure apprend.** Les règles ne font plus que retirer : 0 ajout, et aucun statut renforcé, sur 787
+  notices neuves. Dans la meilleure case, environ 85 % des retraits jugés sont faux (84 sur 97 décidés). La marge de C1
+  est faible : 13 justes perdus pour 14,4 permis.
+- **Sorties et jugements.** Archive interne `/mnt/project-files/figuration_2512/qualification15_2612.tar.xz`.
+
 ## Archives
 
 `/mnt/project-files/figuration_2512/` (privé) : `figuration_mesure_2512.tar.xz` (sorties des sept exécutions,
