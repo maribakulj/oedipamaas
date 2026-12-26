@@ -101,7 +101,7 @@ config(dbnary_lime, 'fr_dbnary_lime.ttl.bz2').
 config(dbnary_entrees, cles).
 % la règle du pivot de traduction : un sens vers un sens, le rang 2 gardé sans relation (`pivot_rang_2` absent : `cache`) ; passe 1 de la
 % sortie à deux rangs (docs/PIVOT_SENS_A_SENS.md, § 4)
-config(regle_pivot_dbnary, pivot_sens_a_sens_0_2).
+config(regle_pivot_dbnary, pivot_sens_a_sens_0_2_2).
 
 % --- l'AAT : la sélection (les concepts des graines et leurs ancêtres), dans son espace propre (aat:), broader = hiérarchie documentaire ----
 config(aat_zip, '/home/user/donnees/ressources/aat/explicit.zip').
