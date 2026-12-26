@@ -317,11 +317,11 @@ lexical ; 24 codes compilés de `descriptions_ci` ne changent que de raison. Auc
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`).
 
 **Provenance, dixième étape : la coordination de classe** (un « et » d'un libellé de classe exige ses termes ;
-`docs/preuves/COORDINATION_DE_CLASSE.md` ; PR #142, branche `claude/project-thread-fg1g4c-coord-classes`, tête `ce3c64d8`, qui contient main `c85995ac`). La sortie de la
+`docs/preuves/COORDINATION_DE_CLASSE.md` ; PR #142, branche `claude/project-thread-fg1g4c-coord-classes`, tête `d5b460f4e19d615ac0466a56fba217cf97b02203`, qui contient main `c85995ac`). La sortie de la
 commande change légitimement avec ce lot : **la règle retire des codes ou en plafonne, elle n'en ajoute aucun**. Même procédure : classes gelées AVANT toute production
 (`provenance_lot_coord/CLASSES_LOT_COORD.md`, sha256 `85806c2d…` ; leur auteur avait déjà vu le journal de la CI en échec et une première rédaction de cette étape, sans A16, le fichier le dit) ;
 l'arbre « après » de la neuvième étape (`6dd1c4fb…`, `arbre_apres_lot_etape0.json`, refait à l'identique), **augmenté du seul diff du lot**
-(`provenance_lot_coord/lot_coord.diff` : `git diff c85995ac ce3c64d8` restreint à `definitions.pl`, `necessaire_separee.pl`, `requetes_iconclass.pl` et `compiler_tout.pl` ;
+(`provenance_lot_coord/lot_coord.diff` : `git diff c85995ac d5b460f4e19d615ac0466a56fba217cf97b02203` restreint à `definitions.pl`, `necessaire_separee.pl`, `requetes_iconclass.pl` et `compiler_tout.pl` ;
 ni docs, ni tests), appliqué en trois voies. `renforcement.pl` (F-28) et `typage/adaptateur_iconclass.pl` (R7) n'existent pas dans l'arbre de référence : leurs lignes ne
 sont pas reprises. Chaque écart entre la résolution et le diff du lot est listé ligne par ligne dans `provenance_lot_coord/controle_hunks.txt` :
 
@@ -340,7 +340,7 @@ appels qualifiés (outil refait à cette étape, ses comptes ne se comparent pas
 `definitions.pl`, un module produit dans la base, chargé à l'exécution ; (3) **construction de la base** de la CI dans une copie de chacun des deux arbres ;
 (4) l'arbre AVANT le lot, avec sa base, reproduit les sept références **octet pour octet** ; (5) l'écart est tout entier dans les classes (aucune violation) ; sur les 194
 suffisantes changées de la base de la CI, `inclusion.pl` répond « oui » pour « la nouvelle implique l'ancienne » ; (6) **recoupement** : la base construite depuis
-l'arbre complet de la branche (`ce3c64d8`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de
+l'arbre complet de la branche (`d5b460f4e19d615ac0466a56fba217cf97b02203`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de
 l'arbre « après ».
 
 Écarts : l'index passe de `7abde957…` à `6f3a6ac9…`, avec **197 lignes** de `requetes_index.pl` modifiées sur 1 414, toutes de type `classe` (nécessaire et type

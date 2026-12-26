@@ -25,7 +25,7 @@
   {
    "fichier": "oedipamaas/socle/necessaire_separee.pl",
    "sha256": "040c5cbd49590365f5a4634ed1ddfe032d3c74b97c5c0bdcbb00f4428ae72cce",
-   "depuis": "ce3c64d82df5b190df0791d73d3dbc6c842eb7c8:oedipamaas/socle/necessaire_separee.pl"
+   "depuis": "d5b460f4e19d615ac0466a56fba217cf97b02203:oedipamaas/socle/necessaire_separee.pl"
   },
   {
    "fichier": "oedipamaas/socle/requetes_iconclass.pl",
@@ -55,7 +55,7 @@
  ],
  "lot": {
   "base_de_diff": "c85995ac851368bab23f147f531f26e354756f03",
-  "tete": "ce3c64d82df5b190df0791d73d3dbc6c842eb7c8",
+  "tete": "d5b460f4e19d615ac0466a56fba217cf97b02203",
   "diff": "provenance_lot_coord/lot_coord.diff",
   "fichiers": [
    "oedipamaas/socle/definitions.pl",
