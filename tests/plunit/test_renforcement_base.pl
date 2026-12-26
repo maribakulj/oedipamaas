@@ -173,7 +173,7 @@ lancer_compiler_tout(Copie, Limite, Err) :-
 
 test(part_renforcee_nulle_affichee_comptes_par_statut_gardes) :-
     getenv('OEDIPAMAAS_BASE', Base),
-    findall(R, renforcement:regle_de_renforcement(R, _, _), Rs0), assertion(Rs0 == []),   % le registre vide : l'état de l'introduction
+    % le registre n'est plus vide depuis la première inscription (26/12) : la part renforcée n'est plus nulle par construction
     copie_par_liens(Base, Copie),
     setup_call_cleanup(true, check_comptes(Copie), delete_directory_and_contents(Copie)).
 
@@ -182,12 +182,14 @@ check_comptes(Copie) :-
     split_string(Err, "\n", "", Lignes),
     % R6 : les comptes par statut sont toujours écrits (la liste clumped des statuts)
     assertion(( member(L, Lignes), sub_string(L, _, _, _, "compilee") )),
-    % R7 : une ligne de la part renforcée, avec un 0 isolé (« renforcée : 0 »), est affichée
-    assertion(( member(L1, Lignes), string_lower(L1, M), sub_string(M, _, _, _, "renforc"), jeton_zero(L1) )),
-    % R1 : l'index produit ne porte aucune note renforcee tant que le registre est vide
+    % R7 : une ligne de la part renforcée est affichée (elle était nulle tant que le registre était vide)
+    assertion(( member(L1, Lignes), string_lower(L1, M), sub_string(M, _, _, _, "renforc") )),
+    % R1, R3 : toute note renforcee de l'index nomme une règle du registre
     directory_file_path(Copie, 'requetes_index.pl', Index), assertion(exists_file(Index)),
     read_file_to_string(Index, Texte, [encoding(utf8)]),
-    assertion(\+ sub_string(Texte, _, _, _, "renforcee(")).
+    forall(( sub_string(Texte, B, _, _, "renforcee("), B1 is B + 10, sub_string(Texte, B1, 40, _, S0),
+             sub_string(S0, 0, F, _, R0), sub_string(S0, F, 1, _, ")") , \+ sub_string(R0, _, _, _, ")") ),
+           ( atom_string(R, R0), assertion(renforcement:regle_de_renforcement(R, _, _)) )).
 
 jeton_zero(Ligne) :-
     split_string(Ligne, " \t:=,;()[]{}-><", "", Jetons), memberchk("0", Jetons).

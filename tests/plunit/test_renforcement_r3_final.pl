@@ -154,8 +154,8 @@ r3f_corps_unique(Rel, NA, Corps) :-
 :- begin_tests(r3final_unitaire).
 
 test(liste_vide_reussit) :- renforcement:controler_compilations([]).
-test(registre_vide_et_aucune_renforcee_reussit) :-
-    \+ renforcement:regle_de_renforcement(_, _, _),         % pré-condition de ce test : le registre est vide à ce jour (spécification : R2)
+test(registre_inscrit_et_aucune_renforcee_reussit) :-
+    % le registre porte une règle depuis le 26/12 : des compilations sans note passent le contrôle quel que soit le registre
     renforcement:controler_compilations([compilation('11H', en, classe, requete(x, y), aucune, compilee, [], f), compilation('11I', en, classe, requete(x, y), aucune, partielle, [adjectif_perdu(a)], f), compilation('11J', en, classe, requete(x, y), aucune, invalide, [exception(e)], f)]).
 test(la_note_hors_registre_leve_l_erreur_nommee) :-
     catch(renforcement:controler_compilations([compilation(n1, en, classe, requete(x, y), aucune, compilee, [renforcee(hors_registre)], f)]), E, true),
