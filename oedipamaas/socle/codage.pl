@@ -142,6 +142,7 @@ reindexer :- retractall(indexe), indexer.
 
 cas_dnf(et(Fs), As) :- !, cas_liste(Fs, As).
 cas_dnf(ou(Fs), As) :- !, member(F, Fs), cas_dnf(F, As).
+cas_dnf(relationnelle(_, _, _, Fs), As) :- !, cas_liste(Fs, As).     % la branche relationnelle : une conjonction
 cas_dnf(A, [A]).
 cas_liste([], []).
 cas_liste([F|Fs], As) :- cas_dnf(F, A1), cas_liste(Fs, A2), append(A1, A2, As).
@@ -166,13 +167,16 @@ cle_mot(relation, relation(_, T, _), T).
 cles_du_graphe(K, L, G, Cs) :-
     satisfaction:ouvrir_session(K),
     findall(LT, ( LT = L ; member(doc(LT, _), G) ), LTs0), sort(LTs0, LTs),
-    findall(nom(C), ( member(nom(_, _, Nom, _), G), K:cle_de_nom(Nom, C0), cles_de_nom_du_graphe(K, L, LTs, C0, Ca), member(C, Ca) ), Cn),
+    findall(nom(C), ( nom_du_graphe(G, Nom), K:cle_de_nom(Nom, C0), cles_de_nom_du_graphe(K, L, LTs, C0, Ca), member(C, Ca) ), Cn),
     findall(Cat-W, mot_du_graphe(G, Cat, W), CW0), sort(CW0, CW),
     findall(X, ( member(Cat-W, CW), satisfaction:noeuds_de_type(K, L, Cat, W, S0s), member(S0, S0s), atteint(K, S0, X) ), Xs0),
     sort(Xs0, Xs),
     index_inverse(K, L),                          % une fois par document : la signature de K se calcule à chaque appel
     findall(mot(T), ( member(X, Xs), inv_noeud(K, L, X, T) ), Cm),
     append([[toujours], Cn, Cm], Cs0), sort(Cs0, Cs).
+% les noms du graphe, et le nom sans titre que la branche relationnelle lit (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, D-R7)
+nom_du_graphe(G, Nom) :- member(nom(_, _, Nom, _), G).
+nom_du_graphe(G, Nom) :- member(nom_sans_titre(_, Nom), G).
 mot_du_graphe(G, n, W) :- member(entite(_, W, _), G), atom(W), W \== nom_propre.
 mot_du_graphe(G, a, W) :- member(propriete(_, _, W, _), G), atom(W).
 mot_du_graphe(G, v, W) :- member(evenement(_, W, _), G), atom(W).

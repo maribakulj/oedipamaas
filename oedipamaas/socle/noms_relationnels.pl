@@ -25,6 +25,7 @@
                                tete_de_forme/3,          % +Cle, -Tete, -Sens (genitif | lien)
                                lemmes_de_r/2,            % +Tete, -Rs
                                contient_r/2,             % +Rs, +Cle
+                             relation_de_forme/4,      % +Cle, :Individu, -X, -Tete
                                mot_de_synset_de_r/3,     % +Langue, +Rs, -Mot
                                meme_forme/2,             % +Mot, +Mot
                                premier_mot/2,            % +Cle, -Mot
@@ -42,7 +43,8 @@
 :- use_module(noms_propres, [normaliser_nom/2]).
 :- use_module(sujets, []).
 
-:- meta_predicate relationnel(+, 1, -, -), nom_commun(+, 1), formes_propres(+, +, 1, -, -), formes_du_nom(+, 1, -, -).
+:- meta_predicate relationnel(+, 1, -, -), relation_de_forme(+, 1, -, -), nom_commun(+, 1), formes_propres(+, +, 1, -, -),
+                  formes_du_nom(+, 1, -, -).
 
 % --- Mots -----------------------------------------------------------------------------------------------------------
 

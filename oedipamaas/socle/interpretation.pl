@@ -45,6 +45,7 @@
 :- use_module(noms_propres, [normaliser_nom/2, particule_de_nom_joint/1]).   % R-J : la clé v1 et les particules
 :- use_module(noms_relationnels, [tete_de_forme/3]).   % R-P3 : la tête d'un nom relationnel ; § 7.3 : les mots d'un nom propre
 :- use_module(noms_joints, []).             % § 7.3 : le nom d'un individu d'Iconclass n'est pas un nom commun
+:- use_module(ressources_designation, []).  % les classes fermées de la désignation relationnelle
 
 % --- Les options de sûreté (expériences X1 à X3 de docs/EXPERIENCES_C7.md ; docs/mesures/SURETE_LECTEUR.md) --------
 % OEDIPAMAAS_SURETE : une liste d'options séparées par des virgules ; sans elle, le lecteur est celui d'avant les
@@ -125,6 +126,8 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %       requis). Exige l'option ancrage(_) (le chemin du noyau) ; toute autre valeur que passe_narratif est une erreur. Sans cette option, rien ne change.
 %   noms_relationnels(true) : la jonction des noms relationnels (R-P3, section « R-P3 » plus bas). Sans elle, rien ne change : la compilation des libellés
 %       (interpreter/5) lit comme avant.
+%   designation_relationnelle(true) : les traits de la tête et du relatum que la désignation relationnelle lit (section « La désignation
+%       relationnelle » plus bas) : des faits en plus, aucun retiré. Sans elle, rien ne change.
 %   figuration(Regles) : DÉSACTIVÉE par défaut (docs/FIGURATION_ET_MENTION.md ; figuration.pl) : Regles ⊆ [f1,f2,f3,f4,f5]. Après les portées et l'ancrage,
 %       le statut des entités est calculé et `portee` et `modalite` sont réécrites (une règle retire un appui, elle n'en crée pas). Sans cette option, rien ne
 %       change. figuration_trace(T), avec elle seulement : T, variable, reçoit la trace du diagnostic (des figuration(Assertion, Regle, Avant, Apres), hors des
@@ -146,7 +149,8 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     entites(Ts, Ents),                       % liste de ent(E, Tete, ToksDuNom, TokTete, TokNom-ou-rien)
     findall(F, fait(Ts, Ents, F), Fs000a),
     noms_relationnels_du_texte(Ts, Ents, Fs000b),      % R-P3 : des noms en plus, aucun fait retiré
-    append(Fs000a, Fs000b, Fs000),
+    traits_de_la_designation(Ts, Ents, Fs000a, Fs000c), % désignation relationnelle : des faits en plus, aucun retiré
+    append([Fs000a, Fs000b, Fs000c], Fs000),
     sort(Fs000, Fs00),                       % les doublons exacts (même fait trouvé deux fois) s'effacent
     maplist(nom_du_texte(Texte), Fs00, Fs01),
     identifiants_uniques(Fs01, Fs0),
@@ -731,6 +735,124 @@ deja_nomme(Texte, Ents, E, K) :-
     member(ent(E, _, Ns, _, _), Ents), Ns \== [],
     nom_du_texte(Texte, nom(_, _, texte_de(Ns), _), nom(_, _, Nom, _)),
     normaliser_nom(Nom, K0), apostrophe_droite(K0, K), !.
+
+% --- La désignation relationnelle : les traits de la tête et du relatum (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md) ------
+%
+% Des faits EN PLUS, seulement avec l'option designation_relationnelle(true) (le chemin du noyau), sur les entités que le lecteur
+% met en relation par un complément de nom (relation/5). E1 est la tête (celle qui porte le complément), E2 le complément :
+%     nombre_grammatical(E1, singulier|pluriel)   le trait Number de la tête (P-5) ; absent : aucun fait (nombre inconnu)
+%     determination(E1, defini|genitif)           un déterminant défini, ou un génitif possesseur (« Noah's sons »)
+%     quantification(E1, numeral|partitif)        un numéral (nummod) sur la tête, ou la tête complément (of, de, d') d'un
+%                                                 numéral, pronom, déterminant, adjectif ou adverbe (« two of », « some of »)
+%     modifieur_non_subsectif(E1)                 adoptif, ancien, faux, « ex- »… (D-R6 ; ressources_designation)
+%     coordonne(E2)                               le relatum est coordonné (« of Noah and Lot », « of Noah or Lot » ; P-7)
+%     nom_incomplet(A)                            le nom du relatum (A, son assertion de nom) ne se lit pas en entier :
+%                                                 il continue (« Dion of Syracuse », « Filippe de Champaigne », « Orion
+%                                                 Smith », « Rose Noah » ; §§ 7.2 à 7.4 de R-P, D-R7), un titre de
+%                                                 personne excepté avant lui
+% et, pour un nom propre écrit avec un titre de personne au sens de WordNet (D-R7 : « King Dion », « Prophet Noah ») :
+%     nom_sans_titre(A, Nom)                      le nom sans le titre, que la seule branche relationnelle lit (A, l'assertion
+%                                                 de nom) ; l'assertion nom/4 n'est pas changée.
+traits_de_la_designation(Ts, Ents, Fs, Ts1) :-
+    (   option_de_lecture(designation_relationnelle(true))
+    ->  findall(F, trait_de_designation(Ts, Ents, Fs, F), F0), sort(F0, Ts1)
+    ;   Ts1 = []
+    ).
+
+trait_de_designation(Ts, Ents, Fs, F) :-
+    member(relation(_, E1, _, _, _), Fs),
+    memberchk(ent(E1, _, _, T, _), Ents),
+    trait_de_la_tete(Ts, T, E1, F).
+trait_de_designation(Ts, Ents, Fs, coordonne(E2)) :-
+    member(relation(_, _, _, E2, _), Fs),
+    memberchk(ent(E2, _, _, T, _), Ents),
+    once(coordonnee(Ts, T)).
+trait_de_designation(Ts, Ents, Fs, nom_incomplet(A)) :-
+    member(relation(_, _, _, E2, _), Fs),
+    memberchk(ent(E2, _, Ns, _, _), Ents), Ns \== [],
+    once(nom_prolonge(Ts, Ns)),
+    atom_concat(n_, E2, A).
+trait_de_designation(_, Ents, _, nom_sans_titre(A, Nom)) :-
+    member(ent(E, _, Ns, _, _), Ents), Ns = [_, _|_],
+    sans_titre_de_personne(Ns, Reste), Reste \== Ns,
+    b_getval(interpretation_texte, Texte),
+    nom_du_texte(Texte, nom(_, _, texte_de(Reste), passage_nom(Reste)), nom(_, _, Nom, _)),
+    atom_concat(n_, E, A).
+
+trait_de_la_tete(_, T, E, nombre_grammatical(E, N)) :-
+    (   trait(T, 'Number', 'Plur') -> N = pluriel ; trait(T, 'Number', 'Sing') -> N = singulier ).
+trait_de_la_tete(Ts, T, E, determination(E, defini)) :-
+    T = t(S, I, _, _, _, _, _, _, _, _),
+    once(( enfant(Ts, S, I, det, D), trait(D, 'Definite', 'Def') )).
+trait_de_la_tete(Ts, T, E, determination(E, genitif)) :-
+    T = t(S, I, _, _, _, _, _, _, _, _),
+    once(( enfant(Ts, S, I, D), D = t(_, ID, _, _, C, _, _, 'nmod:poss', _, _), memberchk(C, ['NOUN', 'PROPN']),
+           enfant(Ts, S, ID, case, _) )).
+trait_de_la_tete(Ts, T, E, quantification(E, numeral)) :-
+    T = t(S, I, _, _, _, _, _, _, _, _),
+    once(enfant(Ts, S, I, nummod, _)).
+trait_de_la_tete(Ts, T, E, quantification(E, partitif)) :-
+    T = t(S, I, _, _, _, _, H, R, _, _), rel_de_base(R, nmod),
+    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), memberchk(LC, [of, de, 'd\'', 'd’']) )),
+    once(( jeton(Ts, S, H, G), G = t(_, _, _, _, CG, _, _, _, _, _), memberchk(CG, ['NUM', 'PRON', 'DET', 'ADJ', 'ADV']) )).
+trait_de_la_tete(Ts, T, E, modifieur_non_subsectif(E)) :-
+    once(modifie_non_subsectif(Ts, T)).
+
+modifie_non_subsectif(Ts, t(S, I, Fo, L, _, _, _, _, _, _)) :-
+    b_getval(interpretation_langue, Langue),
+    (   downcase_atom(Fo, F), ressources_designation:prefixe_non_subsectif(Langue, P), sub_atom(F, 0, _, _, P)
+    ;   downcase_atom(L, Lm), ressources_designation:prefixe_non_subsectif(Langue, P), sub_atom(Lm, 0, _, _, P)
+    ;   enfant(Ts, S, I, C), C = t(_, IC, FoC, LC, _, _, _, RC, _, _), rel_de_base(RC, RB),
+        memberchk(RB, [amod, compound, advmod]),
+        ( downcase_atom(FoC, W) ; downcase_atom(LC, W) ; forme_a_trait_d_union(Ts, S, IC, W) ),
+        ressources_designation:modifieur_non_subsectif(Langue, W)
+    ).
+% « so-called », « soi-disant », « would-be » : des mots à trait d'union, que l'analyseur découpe parfois
+forme_a_trait_d_union(Ts, S, I, W) :-
+    I0 is I - 2, I1 is I - 1,
+    jeton(Ts, S, I0, t(_, _, A, _, _, _, _, _, _, _)), jeton(Ts, S, I1, t(_, _, '-', _, _, _, _, _, _, _)),
+    jeton(Ts, S, I, t(_, _, B, _, _, _, _, _, _, _)),
+    atomic_list_concat([A, B], '-', W0), downcase_atom(W0, W).
+
+coordonnee(Ts, T) :-
+    T = t(S, I, _, _, _, _, _, R, _, _),
+    (   rel_de_base(R, conj)
+    ;   enfant(Ts, S, I, conj, _)
+    ;   enfant(Ts, S, I, RB, t(_, IA, _, _, _, _, _, _, _, _)), memberchk(RB, [appos, flat]),
+        enfant(Ts, S, IA, conj, _)
+    ).
+
+% le nom Ns du relatum se poursuit : après lui (mot à majuscule, ou particule de nom joint suivie d'un tel mot : le critère de
+% la suite « R OF X »), ou avant lui (mot à majuscule qui n'est pas un titre de personne au sens de WordNet, D-R7)
+nom_prolonge(Ts, Ns) :- nom_poursuivi_apres(Ts, Ns, lien, Ns).
+nom_prolonge(Ts, [t(S, I, _, _, _, _, _, _, _, _)|_]) :-
+    J is I - 1, jeton(Ts, S, J, P),
+    mot_du_cote_de_x(Ts, P), \+ titre_de_personne(P).
+
+% le nom sans les titres de personne qui le commencent (D-R7) : au moins un mot reste
+sans_titre_de_personne([T|Ts], Reste) :-
+    Ts \== [], titre_de_personne(T), !,
+    sans_titre_de_personne(Ts, Reste).
+sans_titre_de_personne(Ts, Ts).
+
+% un titre de personne au sens de WordNet (P-4) : un sens nominal commun (lemme en minuscules) descend, par les seules
+% hyperonymies, d'une racine de ressources_designation:racine_titre/1 ; ou la classe saint de R-P
+titre_de_personne(t(_, _, Fo, _, _, _, _, _, _, _)) :-
+    downcase_atom(Fo, W),
+    (   noms_relationnels:titre(W) -> true
+    ;   b_getval(interpretation_langue, Langue),
+        synset_du_mot(Langue, W, S), sous_un_titre(S)
+    ), !.
+synset_du_mot(en, W, S) :-
+    ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
+    wordnet:s(S, _, W, n, _, _).
+synset_du_mot(fr, W, S) :-
+    ( predicate_property(ressources:wolf(_, _), defined) -> true ; throw(error(existence_error(ressource, wolf), _)) ),
+    ressources:wolf(S, W).
+sous_un_titre(S) :- ressources_designation:racine_titre(S), !.
+sous_un_titre(S) :-
+    ( predicate_property(wordnet:hyp(_, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
+    wordnet:hyp(S, P), sous_un_titre(P), !.
 
 % --- Faits ----------------------------------------------------------------------------------------------------------
 

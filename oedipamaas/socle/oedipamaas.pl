@@ -1079,7 +1079,7 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
-                              connaissances_commun, connaissances_en, connaissances_fr, figuration]), Dx = Dir
+                              ressources_designation, connaissances_commun, connaissances_en, connaissances_fr, figuration]), Dx = Dir
                  ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
@@ -1333,8 +1333,9 @@ options_de_lecture(Ctx, Doc, G, Os) :-
     get_dict(genre, Doc, G0), genre_de_lecture(Ctx, G0, G),
     mode_strict(Ctx, Doc, Strict),
     interpretation:ancrage_du_genre(G, Strict, A),
-    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), variante_ancrage(v2)]
-    ;   Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true)]
+    (   getenv('OEDIPAMAAS_ANCRAGE', v2)
+    ->  Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), designation_relationnelle(true), variante_ancrage(v2)]
+    ;   Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), designation_relationnelle(true)]
     ),
     (   experience_demandee(Ctx, Xp) -> append(Os0, [experience(Xp)], Os1) ; Os1 = Os0 ),
     (   figuration_demandee(Ctx, Fg) -> append(Os1, [figuration(Fg)], Os) ; Os = Os1 ).

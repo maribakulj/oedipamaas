@@ -98,6 +98,7 @@
 :- use_module(arbre).
 :- use_module(fidelite, []).
 :- use_module(necessaire_separee, []).
+:- use_module(designation_relationnelle, []).
 :- use_module(empreinte_code, []).
 
 compiler(N, L, Compilation) :-
@@ -315,8 +316,10 @@ compiler_avec_voisins(N, L, C) :-
     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
     fidelite:corriger_lot3(Cs2, Cs),
     renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3) : renforcee(R) hors registre = erreur, avant de rendre C
-    (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
-    ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
+    (   member(C0b, Cs), C0b = compilation(N, L, _, _, _, _, _, _) -> true
+    ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ),
+    % la désignation relationnelle : après toutes les corrections, comme compiler_tout.pl
+    designation_relationnelle:ajouter_aux_compilations([C0b], [C]).
 
 % univers_de_la_collision(+Cs0, -Univers) : L11s, B4 (fidelite:lever_verbes_seuls/3) se décide sur un univers GLOBAL (PRECISIONS_1612, A1) : toutes les lignes
 % de l'index de la base CHARGÉ (requetes_index:requete_compilee/8), de même langue, de statut compilee ou partielle, quelle que soit leur place dans la

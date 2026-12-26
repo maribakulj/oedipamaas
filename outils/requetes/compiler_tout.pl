@@ -46,6 +46,7 @@
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(renforcement), []).
+:- use_module(socle(designation_relationnelle), []).
 
 main :-
     current_prolog_flag(argv, [Base|Opt0]),
@@ -80,10 +81,13 @@ main :-
     fidelite:corriger_lot3(Cs2, Cs),
     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
+    % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md) : la branche ajoutée aux suffisantes, APRÈS
+    % toutes les corrections et tous les relevés ci-dessus, qui ne la voient pas
+    designation_relationnelle:ajouter_aux_compilations(Cs, CsIndex),
     atom_concat(Base, '/requetes_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
         ( format(S, ":- module(requetes_index, [requete_compilee/8]).~n:- encoding(utf8).~n", []),
-          forall(member(C, Cs), ( C = compilation(A, B, T, Su, Ne, St, Rs, Fa),
+          forall(member(C, CsIndex), ( C = compilation(A, B, T, Su, Ne, St, Rs, Fa),
                                   format(S, "requete_compilee(~q, ~q, ~q, ~q, ~q, ~q, ~q, ~q).~n", [A, B, T, Su, Ne, St, Rs, Fa]) )) ),
         close(S)),
     % l'empreinte du code qui a compilé et de ses entrées : tout est chargé (le compilateur, ses modules, la commande qui charge la base)
