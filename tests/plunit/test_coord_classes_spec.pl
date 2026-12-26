@@ -41,6 +41,15 @@
           qui implique la lecture locale ; entre deux termes il reste local ; une disjonction ne distribue rien. Les lignes compilee gardent
           leur statut, avec la note. L'attendu « le dépendant sur le terme T » est la requête que le code d'AVANT produit pour la lecture
           réduite à « T et le dépendant » ; la lecture locale est l'union d'avant.
+      A20 (a) un comitatif dont le nom est la tête d'une coordination ne ferme pas de groupe (71M63, 71F512 en, « horse with lion, eagle and
+          bear » : R1) ; (b) pas de distribution vers un terme qui porte déjà un dépendant de même relation UD (73C841 fr, 11P911) ; (c)
+          l'inclusion se juge contre main (definitions, requetes_iconclass, inclusion et satisfaction sont identiques entre 7148226b, le code
+          d'avant, et origin/main b5d2d087) ; (d) 91E73 fr : « en prière » est distribué selon A19.
+          ATTENTION : le critère de A20 a) pris à la lettre (tête d'une chaîne « conj ») ne sépare pas les cas cités. Dans l'analyse UD, le
+          nom comitatif ne porte aucun conj en 71M63 et 71F512 (les termes sont conj de la tête de liste) et en porte en 42B741 fr, dont
+          A18 attend deux groupes. Les attendus suivent les cas cités, pas la phrase. Pour les montages « X avec Y, Z et W » : Z et W conj de
+          la tête de liste (« chaine_de_x ») = R1 ; Z et W conj du nom comitatif, après la virgule (« chaine_de_y », forme de 42B741 fr) et
+          apposition = deux groupes, inchangé. 42B113 (« avec son fils et sa fille », sans virgule) = R1.
     § 1 domaine : classe et genre, partie propre ; le reste (contexte avant « : », parenthèses, marques de fréquence, facultatif, gabarits,
           scènes, individus, récits, rubriques) ne change pas. § 4 : toute suffisante changée implique l'ancienne (inclusion.pl, K d30) ;
           indetermine est signalé ligne par ligne ; une suffisante devenue insatisfaisable est sûre mais signalée comme défaut antérieur.
@@ -73,12 +82,14 @@
     de possibilité absents des tables de F-5 a (maybe, perhaps, possibly : 11P117 en, 73A36 en, 92L122 en) ; la note sur une ligne partielle ;
     une chaîne conj qui couvre les deux côtés d'un « et » que l'analyse n'étiquette pas cc.
 
-    NON TRANCHÉ PAR A18 ET A19 : un comitatif dans une coordination sans second groupe (« X and Y with Z »), ou porté par le dernier terme ;
-    un dépendant hors étendue d'une juxtaposition de coordinations (A16) ; les possessifs pronominaux et les noms composés (compound).
+    NON TRANCHÉ PAR A18 À A20 : un comitatif dans une coordination sans second groupe (« X and Y with Z »), ou porté par le dernier terme ;
+    un dépendant hors étendue d'une juxtaposition de coordinations (A16) ; les possessifs pronominaux et les noms composés (compound) ;
+    les sous-types de relation d'A20 b (nmod:poss contre nmod : lus ici comme la même relation de base) ; 11P911 fr, cité par A20 b alors que
+    « à cheval » est un nmod et « monté » un acl (l'attendu d'A19 est gardé sur cette ligne : les relations diffèrent).
 
     GROUPES (préfixe coord_) : registre, registre_compile ; reference ; definition (R1, R2, R4, § 1) ; disjonction (R2) ; requete (R1, R5, R6) ;
-    genre (R6) ; hors_termes (A11) ; retire (A12) ; sous_frequence (A13) ; juxtaposition (A16, A18 pour 42B741 fr) ; comitatif (A18) ; distribution, distribution_reelle
-    (A19) ; abstention (R3, A1, A2, A5) ; synthetique (R1 à R4, A5, lectures écrites par le test, générateur) ; incomplete (A1,
+    genre (R6) ; hors_termes (A11) ; retire (A12) ; sous_frequence (A13) ; juxtaposition (A16, A18 pour 42B741 fr) ; comitatif (A18, A20 a) ; distribution, distribution_reelle
+    (A19, A20 b) ; abstention (R3, A1, A2, A5) ; synthetique (R1 à R4, A5, lectures écrites par le test, générateur) ; incomplete (A1,
     générateur) ; non_analysee (A2, générateur) ; frequence (A3, générateur) ; gabarit_de_genre (A4) ; balayage (A1, A2, A6, A7, exhaustif
     sur les classes et genres à « and » / « et » / « & ») ; forme (R1, R5, exhaustif) ; plafond (R5, F-28 R4) ; 11l61 (§ 4) ; inchanges
     (§ 1) ; metamorphique (R3, R4, R5, R6, § 4) ; typage (R7) ; determinisme.  */
@@ -1226,10 +1237,36 @@ tirer_retire(r(L, F, M, Ts)) :-
 
 :- begin_tests(coord_retire, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-test(la_91E73_dit_sanctuaire_ou_deucalion_et_pyrrha, [forall(retire_reel(N, L, Lieu))]) :-
+test(la_91E73_dit_sanctuaire_ou_deucalion_et_pyrrha, [forall(( retire_reel(N, L, Lieu), L == en ))]) :-
     lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, St, Rs),
     controle_retire(L, N, S0, nom('DEUCALION'), nom('PYRRHA'), type(Lieu), S, St, Rs),
     assertion(raison_nommee(coordination_sous_frequence, Rs)).    % A15 : aussi après une simple virgule (« shrine »)
+% A19, A20 d : en français, « en prière » est après la coordination (Deucalion et Pyrrha), le sanctuaire retiré par A12 n'en est pas un
+% terme : il est distribué sur Deucalion et sur Pyrrha, pas sur le sanctuaire. Attendu : sanctuaire ou (D(Deucalion) et D(Pyrrha)), D(T)
+% étant la requête du code d'avant pour la lecture réduite « T en prière »
+test(la_91E73_fr_distribue_en_priere) :-
+    N = '91E73', L = fr, lire_avant([N]), avant(N, L, S0, _, _, _),
+    once(libelles_lus:partie(N, L, 1, _, _, _, [phrase(Ms)])),
+    assertion(( memberchk(mot(1, 'Deucalion', _, _, _, _, _, _, _), Ms), memberchk(mot(3, 'Pyrrha', _, _, _, 1, conj, _, _), Ms),
+                memberchk(mot(5, 'prière', _, _, _, 1, nmod, _, _), Ms) )),          % témoin : prière, rattachée au seul Deucalion
+    findall(cas(d(T, Ids), N, L, [P]), ( member(T, [1, 3]), lecture_reduite(L, Ms, T, [1, 3], [5], P, Ids) ), Cas),
+    avant_parties(Cas, Avants),
+    findall(F, ( member(T, [1, 3]),
+                 memberchk(avant(d(T, Ids), compilation(_, _, _, requete(_, F0), _, _, _, _), _), Avants),
+                 rangs_d_origine(Ids, F0, F) ), Fs),
+    Fs = [FD, FP],
+    (   forme_retiree(S0, N, nom('DEUCALION'), nom('PYRRHA'), type(sanctuaire), _, DX, DY, DZ) -> true
+    ;   format(user_error, "montage A12 : l'union d'avant n'a pas la forme attendue : ~q~n", [S0]), fail ),
+    suffisante(N, L, S, _, St, Rs),
+    format(user_error, "  91E73 fr : ~w ~q~n    D = ~q~n    S = ~q~n", [St, Rs, Fs, S]),
+    assertion(St == partielle), assertion(raison_nommee(coordination_incomplete, Rs)),
+    assertion(raison_nommee(coordination_sous_frequence, Rs)),
+    assertion(s_implique(L, N, S, ou([DZ, FD]))), assertion(s_implique(L, N, S, ou([DZ, FP]))),     % distribuée
+    assertion(s_implique(L, N, S, ou([DZ, et([DX, DY])]))),                                          % implique la lecture locale
+    assertion(implique_formule(L, N, DZ, S)),                                                        % le sanctuaire seul suffit
+    assertion(implique_formule(L, N, et(Fs), S)),                                                    % rien de plus que la distribuée
+    assertion(n_implique_pas_formule(L, N, FD, S)), assertion(n_implique_pas_formule(L, N, FP, S)),  % ni l'un ni l'autre seul
+    incluse(L, S, S0, R), assertion(R == oui).                                                       % § 4, contre main (A20 c)
 test(quel_que_soit_le_rattachement, [forall(( member(L, [en, fr]) ))]) :-
     vocabulaire(L, [X, Y, Z|_]), ( L == en -> M = usually ; M = 'généralement' ),
     findall(r(L, F, M, [X, Y, Z]), attache(F, _, _), Rs), controle_retire_synth(Rs).
@@ -1615,10 +1652,18 @@ hors_etendue(Ms, Termes, D) :-
 dependants_hors(Ms, Termes, Hors) :-
     findall(D, ( dependant(Ms, Termes, D), hors_etendue(Ms, Termes, D) ), Hors).
 
-% lecture_reduite(+Langue, +Ms, +Terme, +Termes, +Hors, -Partie, -Ids) : la lecture « Terme, ses propres dépendants et les dépendants hors étendue », les
+% recoit(+Ms, +Terme, +Dependant) : le terme le porte, ou ne porte aucun dépendant de même relation UD de base (A20 b)
+recoit(Ms, T, H) :-
+    memberchk(mot(H, _, _, _, _, P, R, _, _), Ms),
+    (   P == T -> true
+    ;   base_de_relation(R, B),
+        \+ ( member(mot(D, _, _, U, _, T, R2, _, _), Ms), D \== H, base_de_relation(R2, B), \+ memberchk(U, ['PRON', 'DET']) ) ).
+
+% lecture_reduite(+Langue, +Ms, +Terme, +Termes, +Hors, -Partie, -Ids) : la lecture « Terme, ses propres dépendants et les dépendants hors étendue qu'il reçoit (A20 b) », les
 % autres termes, coordinateurs et virgules retirés. C'est « le dépendant sur ce terme » ; le code d'avant en donne la requête. Ids : les
 % jetons d'origine, dans l'ordre des nouveaux rangs.
-lecture_reduite(L, Ms, T, Termes, Hors, p(L, 1, propre, Net, [], [phrase(Ms1)]), Ids) :-
+lecture_reduite(L, Ms, T, Termes, Hors0, p(L, 1, propre, Net, [], [phrase(Ms1)]), Ids) :-
+    include(recoit(Ms, T), Hors0, Hors),
     findall(C, ( member(mot(C, _, _, _, _, T, R, _, _), Ms), \+ memberchk(C, Termes), base_de_relation(R, B), \+ memberchk(B, [cc, punct, conj]) ), Cs),
     append(Cs, Hors, Racines0), sort(Racines0, Racines),
     maplist(sous_arbre(Ms), Racines, Ss), append([[T]|Ss], Ids0), sort(Ids0, Ids),
@@ -1753,13 +1798,13 @@ test(temoin_le_comitatif_est_reconnu_sur_le_montage) :-
            ( vocabulaire(L, [X, Y, Z, W|_]), once(montage_comitatif(L, P, chaine_de_x, et, [X, Y, Z, W], Js)),
              analyse(Js, _, [phrase(Ms)]), termes_de_liste(Ms, Ts), Ts == [1, 5, 7],
              ( G == comitative -> assertion(a_un_comitatif(Ms, Ts)) ; assertion(\+ a_un_comitatif(Ms, Ts)) ) )).
-test(chaque_rattachement_du_second_groupe, [forall(( member(L, [en, fr]), rattachement_comitatif(F, _, _, _) ))]) :-
+test(chaque_rattachement_du_second_groupe, [forall(( member(L, [en, fr]), forme_a_groupes(F) ))]) :-
     preposition(comitative, L, P), vocabulaire(L, Ts0), length(Ts, 4), append(Ts, _, Ts0),
     controle_comitatif([m(L, P, F, et, Ts)]).
 % limite : le mot repris (42B741 : « enfant » dans les deux groupes), et « & »
 test(limite_terme_repris_et_esperluette, [forall(member(L, [en, fr]))]) :-
     preposition(comitative, L, P), vocabulaire(L, [X, Y, Z|_]),
-    findall(m(L, P, F, C, [X, Y, Z, Y]), ( rattachement_comitatif(F, _, _, _), member(C, [et, esperluette]) ), Ms),
+    findall(m(L, P, F, C, [X, Y, Z, Y]), ( forme_a_groupes(F), member(C, [et, esperluette]) ), Ms),
     controle_comitatif(Ms).
 % négatif : « of », « de », « in », « dans » ne ferment pas de groupe
 test(une_autre_preposition_ne_ferme_pas_de_groupe, [forall(( member(L, [en, fr]), preposition(autre, L, P) ))]) :-
@@ -1779,11 +1824,92 @@ test(comitatifs_tires_au_hasard) :-
     set_random(seed(G)),
     findall(Gr-M, ( between(1, K, _), comitatif_tire(Gr, M) ), Tires0),
     exclude([_-m(L, _, _, _, Ts)]>>lexicale(L, Ts), Tires0, Tires),
-    findall(M, member(comitative-M, Tires), Oui), findall(M, member(autre-M, Tires), Non),
-    assertion(Oui \== []), assertion(Non \== []),
-    controle_comitatif(Oui), controle_non_comitatif(Non).
+    findall(M, member(comitative-M, Tires), Comitatifs), findall(M, member(autre-M, Tires), Non),
+    partition([m(_, _, F, _, _)]>>forme_a_groupes(F), Comitatifs, Oui, R1),
+    length(Oui, KO), length(R1, KR), length(Non, KN),
+    format(user_error, "coord_comitatif : ~d à deux groupes, ~d sous R1, ~d autre préposition~n", [KO, KR, KN]),
+    assertion(Oui \== []), assertion(R1 \== []), assertion(Non \== []),
+    controle_comitatif(Oui), controle_r1_comitatif(R1), controle_non_comitatif(Non).
 
 :- end_tests(coord_comitatif).
+
+% ================================================================================================================================
+% A20 a : les cas cités qui restent sous R1, et les montages de leur forme (« chaine_de_x » : les termes sont conj de la tête de liste ;
+% voir l'en-tête pour l'écart entre la phrase d'A20 a et ces analyses)
+% ================================================================================================================================
+
+forme_r1(chaine_de_x).
+forme_a_groupes(chaine_de_y).
+forme_a_groupes(appos).
+
+% comitatif_reel_r1(Notation, Langue, Rangs des termes de la liste du libellé dans l'union d'avant) : « with his father, mother and
+% friends », « with his concubine, his servant, and two saddled asses » ; 42B113 « père avec son fils et sa fille » (liste dans le
+% complément : les deux sont exigés)
+comitatif_reel_r1('71M63', en, [7, 9, 11]).
+comitatif_reel_r1('71F512', en, [6, 9, 14]).
+comitatif_reel_r1('42B113', en, [3, 5]).
+comitatif_reel_r1('42B113', fr, [4, 7]).
+
+tous_sauf_un(Ds, Sans) :- select(_, Ds, Sans).
+
+controle_r1_reel(N, L, Rangs) :-
+    lire_avant([N]), avant(N, L, S0, Ne0, St0, _), suffisante(N, L, S, Ne, St, Rs),
+    union_d_avant(S0, Ds0),
+    (   maplist(disjoint_du_rang(Ds0), Rangs, Ds) -> true
+    ;   format(user_error, "montage A20 : union d'avant inattendue ~w ~w : ~q~n", [N, L, S0]), fail ),
+    format(user_error, "  ~w ~w : ~w ~q~n    S = ~q~n", [N, L, St, Rs, S]),
+    assertion(St0 \== compilee), assertion(St \== compilee),
+    assertion(s_implique(L, N, S, et(Ds))),                                                   % chaque terme est exigé
+    forall(tous_sauf_un(Ds, Sans),                                                            % aucun sous-ensemble propre ne suffit
+           ( formule(Sans, F), assertion(n_implique_pas_formule(L, N, F, S)) )),
+    incluse(L, S, S0, R), assertion(R == oui),                                                % A20 c : contre main
+    (   Ne0 = requete(_, _) -> assertion(equivalentes(L, Ne, Ne0)) ; assertion(Ne == aucune) ).
+
+% montages de la forme de 71M63 : « X avec Y, Z et W », Z et W conj de X : R1, comme sans comitatif. Comme controle_non_comitatif, mais
+% un sous-ensemble qui porte déjà tous les mots (terme repris) n'est pas un contre-exemple
+controle_r1_comitatif(Ms) :-
+    lectures_comitatives(Ms, Avants),
+    forall(nth1(I, Ms, m(L, P, F, C, Ts)),
+           ( memberchk(avant(I, compilation(_, _, _, S0, _, St0, _, _), _), Avants),
+             hote(N), once(montage_comitatif(L, P, F, C, Ts, Js)),
+             format(user_error, "  ~w ~w ~w ~w ~w~n", [L, P, F, C, Ts]),
+             assertion(dans_le_domaine(L, Js)),
+             lecture_synthetique(L, Js, suffisante(N, L, S, _, St, Rs)),
+             union_d_avant(S0, Ds),
+             (   maplist(disjoint_du_rang(Ds), [3, 5, 7], Trois) -> true
+             ;   format(user_error, "montage A20 : union d'avant inattendue ~q~n", [S0]), fail ),
+             assertion(\+ raison_nommee(coordination_incomplete, Rs)),
+             ( St0 == compilee -> assertion(St == compilee) ; assertion(St \== compilee) ),
+             assertion(s_implique(L, N, S, et(Trois))),
+             sort(Ts, Mots),
+             forall(( tous_sauf_un(Trois, Sans), mots_types(Sans, Ws), \+ ord_subset(Mots, Ws) ),
+                    ( formule(Sans, FS), assertion(n_implique_pas_formule(L, N, FS, S)) )),
+             Trois = [DX|_], assertion(n_implique_pas_formule(L, N, DX, S)) )).
+mots_types(Ds, Ws) :- findall(W, ( member(D, Ds), sub_term(T, D), nonvar(T), T = type(_, W) ), Ws0), sort(Ws0, Ws).
+
+% le nom comitatif porte-t-il lui-même une chaîne conj ?
+nom_comitatif_tete(Ms) :- comitatif(Ms, D), memberchk(mot(_, _, _, _, _, D, conj, _, _), Ms), !.
+
+:- begin_tests(coord_comitatif_r1, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+% témoin sur l'entrée (les analyses des cas cités) : c'est le fait qui rend la phrase d'A20 a insuffisante
+test(temoin_les_analyses_des_cas_cites) :-
+    forall(member(N, ['71M63', '71F512']),
+           ( once(libelles_lus:partie(N, en, 1, _, _, _, [phrase(Ms)])),
+             assertion(comitatif(Ms, _)), assertion(\+ nom_comitatif_tete(Ms)) )),
+    once(libelles_lus:partie('42B741', fr, 1, _, _, _, [phrase(M)])), assertion(nom_comitatif_tete(M)).
+test(les_cas_cites_restent_sous_r1, [forall(comitatif_reel_r1(N, L, Rangs))]) :- controle_r1_reel(N, L, Rangs).
+test(horse_with_lion_eagle_and_bear) :-
+    controle_r1_comitatif([m(en, with, chaine_de_x, et, [horse, lion, eagle, bear])]).
+test(la_forme_de_71M63_en_montage, [forall(( member(L, [en, fr]), forme_r1(F) ))]) :-
+    preparer_montage_r1(L, F).
+
+:- end_tests(coord_comitatif_r1).
+
+preparer_montage_r1(L, F) :-
+    preposition(comitative, L, P), vocabulaire(L, V), length(Ts, 4), append(Ts, _, V),
+    Ts = [X, Y, Z, _],
+    controle_r1_comitatif([m(L, P, F, et, Ts), m(L, P, F, esperluette, Ts), m(L, P, F, et, [X, Y, Z, Y])]).
 
 % ================================================================================================================================
 % A19 : un dépendant hors de l'étendue d'une coordination conjonctive est distribué sur chaque terme.
@@ -1864,7 +1990,7 @@ temoin_dep(r(_, L, Js, Rangs, Hors, S0, _, _, Fs), N, Ds) :-
     analyse(Js, _, [phrase(Ms)]),
     forall(( Hors \== [], nth1(I, Rangs, R) ),
            ( nth1(I, Fs, F), nth1(I, D0, D),
-             (   member(H, Hors), \+ memberchk(mot(H, _, _, _, _, R, _, _, _), Ms)
+             (   member(H, Hors), \+ memberchk(mot(H, _, _, _, _, R, _, _, _), Ms), recoit(Ms, R, H)
              ->  assertion(n_implique_pas_formule(L, N, D, requete(N, F)))       % le disjoint d'avant n'a pas le dépendant
              ;   assertion(implique_formule(L, N, F, requete(N, D))) ) )).
 
@@ -1874,16 +2000,29 @@ proprietes_en_echec(Paires, Echecs) :- include(echoue, Paires, E), pairs_keys(E,
 
 % controle_distribution(+Resultat, -Echecs) : un dépendant hors étendue au moins
 controle_distribution(R, Echecs) :-
-    R = r(Id, L, Js, _, Hors, S0, Ne0, St0, Fs), assertion(Hors \== []),
+    R = r(Id, L, Js, Rangs, Hors, S0, Ne0, St0, Fs), assertion(Hors \== []),
     temoin_dep(R, N, Ds),
     lecture_synthetique(L, Js, suffisante(N, L, S, Ne, St, Rs)),
     format(user_error, "  ~w ~q : ~w ~q~n    avant ~q~n    S = ~q~n", [L, Id, St, Rs, S0, S]),
+    analyse(Js, _, [phrase(Ms)]),
+    (   recus(Ms, Rangs, Hors, [_|_])
+    ->  Propres = [ la_locale_seule_ne_suffit_pas-n_implique_pas_formule(L, N, et(Ds), S),
+                    statut_et_note-statut_apres(St0, St, Rs) ]
+    ;   Propres = [ statut-statut_apres_local(St0, St) ] ),                  % A20 b : rien n'est distribué, la lecture locale
+    % A20 b : le dépendant n'est pas exigé du terme qui porte déjà la même relation
+    findall(non_distribue_sur_terme_bloque-s_n_implique_pas(L, N, S, FD),
+            ( member(H, Hors), member(T, Rangs), \+ recoit(Ms, T, H),
+              memberchk(mot(H, _, _, _, _, P, _, _, _), Ms), once(nth1(IP, Rangs, P)), once(nth1(IT, Rangs, T)),
+              nth1(IP, Fs, FP), nth1(IT, Fs, FT), sur_le_terme(FP, FT, FD) ), Bloques),
     proprietes_en_echec([ distribuee-forall(member(F, Fs), s_implique(L, N, S, F)),
                           implique_la_locale-s_implique(L, N, S, et(Ds)),
-                          la_locale_seule_ne_suffit_pas-n_implique_pas_formule(L, N, et(Ds), S),
                           rien_de_plus-implique_formule(L, N, et(Fs), S),                     % rien de plus que la distribuée
-                          necessaire_inchangee-equivalentes(L, Ne, Ne0),                     % R6
-                          statut_et_note-statut_apres(St0, St, Rs) ], Echecs).
+                          necessaire_inchangee-equivalentes(L, Ne, Ne0)                       % R6
+                        | Propres ], Locales),
+    proprietes_en_echec(Bloques, E2), append(Locales, E2, Echecs).
+% les couples (terme, dépendant) réellement distribués : un terme qui ne le portait pas le reçoit
+recus(Ms, Rangs, Hors, Cs) :-
+    findall(T-H, ( member(H, Hors), member(T, Rangs), \+ memberchk(mot(H, _, _, _, _, T, _, _, _), Ms), recoit(Ms, T, H) ), Cs).
 % R5 et A19 : une ligne compilee le reste, avec la note ; une autre ne le devient pas
 statut_apres(compilee, St, Rs) :- !, St == compilee, porte_la_note(Rs).
 statut_apres(_, St, _) :- St \== compilee.
@@ -1948,6 +2087,30 @@ forme_locale(trois_termes_entre,         3, L, [d(entre(2), 2, adj(A))]) :- once
 
 termes_du_vocabulaire(L, K, Ts) :- vocabulaire(L, V), length(Ts, K), append(Ts, _, V).
 
+% A20 b : formes à deux dépendants de même relation UD (le second est hors étendue)
+deux_adjectifs(L, A, B) :- findall(X, adjectif(L, X), [A, B|_]).
+deux_complements(L, P1-W1, P2-W2) :- findall(P-W, complement(L, P, W), [P1-W1, P2-W2|_]).
+forme_bloquee(vierges_sages_et_folles, 2, L, [d(entre(1), 1, adj(A)), d(apres, 2, adj(B))]) :- deux_adjectifs(L, A, B).   % 73C841 fr
+forme_bloquee(adjectif_apres_sur_tete_bloque, 2, L, [d(entre(1), 2, adj(A)), d(apres, 1, adj(B))]) :- deux_adjectifs(L, A, B).
+forme_bloquee(complement_de_chacun, 2, L, [d(entre(1), 1, compl(P, W)), d(apres, 2, compl(Q, V))]) :-                    % 11P911 en
+    deux_complements(L, P-W, Q-V).
+forme_bloquee(deux_hors_etendue, 2, L, [d(avant, 1, adj(A)), d(apres, 2, adj(B))]) :- deux_adjectifs(L, A, B).
+% limite : trois termes, le premier porte la relation, le deuxième non : distribué sur le deuxième seul
+forme_bloquee(bloque_sur_un_terme_de_trois, 3, L, [d(entre(1), 1, adj(A)), d(apres, 3, adj(B))]) :- deux_adjectifs(L, A, B).
+% négatif : relations différentes (amod porté, nmod hors étendue) : distribué comme en A19
+forme_autre_relation(adjectif_porte_complement_distribue, 2, L, [d(entre(1), 1, adj(A)), d(apres, 2, compl(P, W))]) :-
+    once(adjectif(L, A)), once(complement(L, P, W)).
+
+% générateur : un dépendant porté entre les deux premiers termes, un dépendant hors étendue après le dernier
+tirer_bloque(I, c(b(I, Genre), L, Coord, Ts, [d(entre(1), 1, F1), d(apres, K, F2)])) :-
+    random_member(L, [en, fr]), random_member(Genre, [meme_relation, meme_relation, autre_relation]),
+    random_between(2, 3, K), vocabulaire(L, V), random_permutation(V, P), length(Ts, K), append(Ts, _, P),
+    random_member(Coord, [et, et, esperluette]),
+    findall(adj(A), adjectif(L, A), As), findall(compl(Pr, W), complement(L, Pr, W), Cs),
+    random_member(Famille-Autre, [As-Cs, Cs-As]),
+    random_permutation(Famille, [F1, F2b|_]),
+    ( Genre == meme_relation -> F2 = F2b ; random_member(F2, Autre) ).
+
 cas_forme(Predicat, Coord, c(F-L, L, Coord, Ts, Deps)) :-
     member(L, [en, fr]), call(Predicat, F, K, L, Deps), termes_du_vocabulaire(L, K, Ts).
 
@@ -1978,6 +2141,37 @@ test(un_dependant_entre_les_termes_reste_local) :-
 test(une_disjonction_ne_distribue_rien) :-
     findall(C, cas_forme(forme_dep, ou, C), Cs), lectures_dep(Cs, Rs),
     defauts(controle_disjonction, Rs, D), assertion(D == []).
+% A20 b
+test(pas_de_distribution_sur_un_terme_qui_porte_la_meme_relation) :-
+    findall(C, cas_forme(forme_bloquee, et, C), Cs), lectures_dep(Cs, Rs),
+    defauts(controle_distribution, Rs, D), assertion(D == []).
+test(une_autre_relation_n_empeche_pas_la_distribution) :-
+    findall(C, cas_forme(forme_autre_relation, et, C), Cs), lectures_dep(Cs, Rs),
+    forall(member(r(_, _, Js, Rangs, Hors, _, _, _, _), Rs),
+           ( analyse(Js, _, [phrase(Ms)]), recus(Ms, Rangs, Hors, Recus), assertion(Recus \== []) )),       % témoin
+    defauts(controle_distribution, Rs, D), assertion(D == []).
+% lignes réelles citées : 73C841 fr « les vierges sages et les vierges folles », 11P911 en « the pope on horseback, and Christ on an ass » :
+% la lecture locale (la requête d'avant, son union devenue conjonction), rien de distribué
+test(les_cas_cites_restent_locaux, [forall(member(N-L-Rangs, ['73C841'-fr-[2, 6], '11P911'-en-[2, 7]]))]) :-
+    lire_avant([N]), avant(N, L, requete(Id, F0), Ne0, St0, _), suffisante(N, L, S, Ne, St, Rs),
+    union_des_termes(requete(Id, F0), Rangs, Ou, Ds, _), substituer(Ou, et(Ds), F0, Locale),
+    format(user_error, "  ~w ~w : ~w ~q~n    S = ~q~n", [N, L, St, Rs, S]),
+    assertion(St0 \== compilee), assertion(St \== compilee),
+    assertion(equivalentes(L, S, requete(N, Locale))),
+    incluse(L, S, requete(Id, F0), R), assertion(R == oui),
+    ( Ne0 = requete(_, _) -> assertion(equivalentes(L, Ne, Ne0)) ; assertion(Ne == aucune) ).
+test(dependants_bloques_tires_au_hasard) :-
+    graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
+    format(user_error, "coord_distribution (A20 b) : graine ~d, ~d cas (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n", [G, K]),
+    set_random(seed(G)),
+    findall(C, ( between(1, K, I), tirer_bloque(I, C) ), Cs0),
+    exclude([c(_, L, _, Ts, _)]>>lexicale(L, Ts), Cs0, Cs),
+    lectures_dep(Cs, Rs),
+    assertion(member(r(b(_, meme_relation), _, _, _, _, _, _, _, _), Rs)),
+    assertion(member(r(b(_, autre_relation), _, _, _, _, _, _, _, _), Rs)),
+    defauts(controle_distribution, Rs, D), length(Rs, NR), length(D, E),
+    format(user_error, "coord_distribution (A20 b) : ~d cas, ~d défauts~n", [NR, E]),
+    assertion(E == 0).
 % 25G49 : « fleurs et plantes artificielles » (après le dernier, rattaché à la tête), « artificial plants and flowers » (avant le premier).
 % « artificial flower » est aussi une entrée composée de WordNet, que le code d'avant lit comme un seul type pour « artificial flowers » : la
 % spécification ne dit pas laquelle des deux écritures prendre, les deux sont admises pour ce terme
