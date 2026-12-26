@@ -800,7 +800,8 @@ cle_importee(N, L, F, KsD) :-
     cles_nom(F, K), memberchk(K, KsD), \+ memberchk(K, Propres), !.
 
 % cles_propres(+N, +L, -Ks) : les noms que definitions:conditions/7 (individu, récit) tire de la langue L seule : nom de la notation, noms du
-% premier segment du libellé (sans les compléments de nom de relation, R-C), variantes, mots clés de la langue L (sauf ceux d'un groupe, R-K).
+% premier segment du libellé (sans les compléments de nom de relation, R-C), variantes, mots clés de la langue L (sauf ceux d'un groupe, R-K),
+% sans le possesseur d'un nom relationnel (R-P), avec les formes relationnelles de la langue L (R-P3).
 % (Même lecture : le code de conditions/7 sans autre_langue/3, par les mêmes prédicats de definitions.pl.)
 cles_propres(N, L, Ks) :-
     b_setval(definitions_langue, L),
@@ -811,7 +812,10 @@ cles_propres(N, L, Ks) :-
     definitions:sans_complements_de_relation(N, L, Kn, Ws1, [], Ks01, Ks0),                % D2, R-C (et D-c) : comme conditions/7
     findall(K, ( member(variante(V), Ms), definitions:variante_propre(L, V), raisonnement:normaliser_nom(V, K) ), Vs),
     definitions:mots_cles_de_la_langue(N, L, Kn, Kc),                                        % D2, R-K : comme conditions/7
-    append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks).
+    append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks2),
+    definitions:sans_possesseur(N, Kn, Ks2, Ks3),                                            % R-P : comme conditions/7
+    definitions:formes_de_la_personne(N, L, Kn, Fs),                                         % R-P3 : comme conditions/7
+    append(Ks3, Fs, Ks4), sort(Ks4, Ks).
 
 % --- Lot 2 : C15 à C19, les pertes démontrées que C1 à C14 laissent passer --------------------------------------------------------
 %
