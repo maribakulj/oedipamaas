@@ -10,7 +10,8 @@
     Statuts (§ 1) : figuré = portee represente, modalite affirme (inchangé) ; œuvre = portee non_ancre quand une règle
     le reconnaît (1.5), la trace gardant `oeuvre` (portee oeuvre : seulement posée par le lecteur de base) ; mentionné =
     portee source ; nié ou caché, supposé = modalite non_affirme. La polarité reste celle du lecteur. La section
-    « Spécification 1.5 », en fin de fichier, vérifie l'invariant I-RETRAIT (§ 1 et § 4).
+    « Spécification 1.5 », en fin de fichier, vérifie l'invariant I-RETRAIT (§ 1 et § 4), dont : aucune assertion de
+    polarité neg n'est réécrite, et les appuis négatifs sont les mêmes avant et après.
 
     La version 1.1 tranche les ambiguïtés A1 à A3 et A5 à A12 relevées sur la 1.0. Restent SANS test (deux attentes
     contraires sont défendables, ou la phrase qui le provoquerait ne l'isole pas) :
@@ -34,6 +35,8 @@
           tester la clause « sans aucune de ces attestations ». La contradiction n'est pas testée.
           Fait observé, non testé : « the abbot's chair », « la salve d'honneur », « la rage de dents » ne sont PAS
           supposés avec le vrai WordNet (sens d'action ou dérivation).
+      B8  1.5 : une tête niée de statut œuvre ou de texte, à complément positif : « les règles ne réécrivent pas une
+          assertion de polarite neg » ne dit pas si le complément positif en partage encore le statut. Non testé.
 
     Graines du générateur : 20261225 (fixée) et OEDIPAMAAS_GRAINE_FIGURATION (7 par défaut), affichées.  */
 :- use_module('../../oedipamaas/socle/interpretation').
@@ -44,7 +47,7 @@
 :- use_module(library(random)).
 :- use_module(library(solution_sequences)).
 :- use_module(library(prolog_wrap)).
-:- discontiguous n/5, cas/4.
+:- discontiguous n/5, cas/4, vb/5.
 :- encoding(utf8).
 
 % la ressource de la spécification (§ 3), quand elle existe ; sinon les tests des règles échouent (attendu)
@@ -2279,7 +2282,12 @@ cas(r15_aquatinte_montre, fr, 'Une gravure à l\'eau-forte et à l\'aquatinte su
     w(sur, sur, 'ADP', [], 11, case), w(satin, satin, 'NOUN', [], 2, nmod), w(montre, montrer, 'VERB', [], 0, root),
     w(un, un, 'DET', ['Definite'='Ind'], 14, det), w(port, port, 'NOUN', [], 12, obj)]]).
 
+% § 1 (1.5) : « Elles ne réécrivent pas non plus une assertion de polarite neg » ; § 4 : « aucune assertion niée n'est
+% réécrite, [...] l'ensemble des appuis positifs [...] après les règles est inclus dans celui d'avant, et [...]
+% l'ensemble des appuis négatifs est inchangé »
+
 % ---- le contrôle
+permise(q(P0, M0, neg), Q1) :- !, Q1 == q(P0, M0, neg).
 permise(q(P0, M0, Pol), q(P1, M1, Pol)) :-
     ( P1 == P0 -> true ; P0 == represente, memberchk(P1, [source, non_ancre]) ),
     ( M1 == M0 -> true ; M0 == affirme, M1 == non_affirme ).
@@ -2297,11 +2305,18 @@ appuis_possibles(Fs, As) :-
 hors_portee_modalite(Fs, Autres) :-
     exclude([F]>>( F = portee(_, _) ; F = modalite(_, _) ), Fs, Autres0), msort(Autres0, Autres).
 
-violation(F0, Fs, transition(A, Q0, Q1)) :-
+appuis_de_polarite(Pol, Fs, As) :- appuis_possibles(Fs, As0), findall(app(A, S, Pol), member(app(A, S, Pol), As0), As).
+
+violation(F0, Fs, V) :-
     member(portee(A, _), F0), qualifs(F0, A, Q0),
-    ( qualifs(Fs, A, Q1) -> \+ permise(Q0, Q1) ; Q1 = absente ).
+    ( qualifs(Fs, A, Q1) -> \+ permise(Q0, Q1) ; Q1 = absente ),
+    ( Q0 = q(_, _, neg) -> V = neg_reecrite(A, Q0, Q1) ; V = transition(A, Q0, Q1) ).
+% appuis positifs : inclusion ; appuis négatifs (contenu et genre) : égalité
 violation(F0, Fs, appuis_crees(Cs)) :-
-    appuis_possibles(F0, A0), appuis_possibles(Fs, A1), ord_subtract(A1, A0, Cs), Cs \== [].
+    appuis_de_polarite(pos, F0, A0), appuis_de_polarite(pos, Fs, A1), ord_subtract(A1, A0, Cs), Cs \== [].
+violation(F0, Fs, appuis_negatifs_changes(retires(Moins), crees(Plus))) :-
+    appuis_de_polarite(neg, F0, A0), appuis_de_polarite(neg, Fs, A1), A0 \== A1,
+    ord_subtract(A0, A1, Moins), ord_subtract(A1, A0, Plus).
 % polarité, énonciateur et tout autre fait
 violation(F0, Fs, autres_faits(moins(Moins), plus(Plus))) :-
     hors_portee_modalite(F0, H0), hors_portee_modalite(Fs, H1), H0 \== H1,
@@ -2337,6 +2352,15 @@ fait_au_hasard(portee(A, _), portee(A, P)) :- !, portee_au_hasard(P).
 fait_au_hasard(modalite(A, _), modalite(A, M)) :- !, modalite_au_hasard(M).
 fait_au_hasard(polarite(A, _), polarite(A, P)) :- !, polarite_au_hasard(P).
 fait_au_hasard(F, F).
+
+forcer_polarite(P, Fs0, Fs) :- maplist(forcer_polarite_(P), Fs0, Fs).
+forcer_polarite_(P, polarite(A, _), polarite(A, P)) :- !.
+forcer_polarite_(_, F, F).
+
+% trafiquer(+Qualificatif-Valeur, +Assertion, +Faits, -Trafiques)
+trafiquer(Q-V, A, F0, Fs) :-
+    Vieux =.. [Q, A, _], Neuf =.. [Q, A, V],
+    select(Vieux, F0, Neuf, Fs), !.
 
 forcer_portees(P, Fs0, Fs) :- maplist(forcer_portee(P), Fs0, Fs).
 forcer_portee(P, portee(A, _), portee(A, P)) :- !.
@@ -2374,7 +2398,8 @@ source_de_graphe(G, La-Texte-Wss) :-
     set_random(seed(G)),
     findall(L-T-W, ( between(1, 60, _), random_member(L, [en, fr]), tirage_tete(L, T, W) ), Tetes),
     findall(en-T-[W], ( between(1, 60, _), phrase_libre(T, W) ), Libres),
-    append([Fixes, Tetes, Libres], Sources),
+    sources_niees(8, Niees),
+    append([Fixes, Tetes, Libres, Niees], Sources),
     member(La-Texte-Wss, Sources).
 
 ensembles_de_regles(Rss) :-
@@ -2403,7 +2428,7 @@ contre_exemple(Regles, Texte, F0, Fs, c(NR, L, V)-ex(Regles, Texte, V)) :-
 test(i_retrait_controle_accepte_les_reecritures_permises) :-
     forall(member(Q0-Q1, [q(represente, affirme, pos)-q(represente, affirme, pos),
                           q(represente, affirme, pos)-q(non_ancre, affirme, pos),
-                          q(represente, affirme, neg)-q(source, affirme, neg),
+                          q(represente, affirme, neg)-q(represente, affirme, neg),
                           q(represente, affirme, pos)-q(represente, non_affirme, pos),
                           q(represente, affirme, pos)-q(non_ancre, non_affirme, pos),
                           q(oeuvre, affirme, pos)-q(oeuvre, non_affirme, pos),
@@ -2419,15 +2444,46 @@ test(i_retrait_controle_refuse_les_autres) :-
                           q(represente, affirme, pos)-q(autre_oeuvre, affirme, pos),
                           q(represente, non_affirme, pos)-q(represente, affirme, pos),
                           q(represente, possible, pos)-q(represente, non_affirme, pos),
-                          q(represente, affirme, pos)-q(represente, affirme, neg)]),
+                          q(represente, affirme, pos)-q(represente, affirme, neg),
+                          q(represente, affirme, neg)-q(source, affirme, neg),
+                          q(represente, affirme, neg)-q(non_ancre, affirme, neg),
+                          q(represente, affirme, neg)-q(represente, non_affirme, neg),
+                          q(oeuvre, affirme, neg)-q(oeuvre, non_affirme, neg),
+                          q(represente, affirme, neg)-q(represente, affirme, pos)]),
            ( permise(Q0, Q1) -> throw(error(acceptee(Q0, Q1), _)) ; true )).
 % cas limite : un appui genre ajouté, et un énonciateur changé, sont vus
 test(i_retrait_controle_voit_l_appui_et_l_enonciateur) :-
     F0 = [entite(e, x, p), polarite(e, neg), modalite(e, affirme), portee(e, represente), enonciateur(e, auteur)],
     F1 = [entite(e, x, p), polarite(e, neg), modalite(e, affirme), portee(e, oeuvre), enonciateur(e, cite(y))],
     violations(F0, F1, Vs),
-    memberchk(appuis_crees([app(e, genre, neg)]), Vs), memberchk(transition(e, _, _), Vs),
-    memberchk(autres_faits(_, _), Vs).
+    memberchk(appuis_negatifs_changes(retires([app(e, contenu, neg)]), crees([app(e, genre, neg)])), Vs),
+    memberchk(neg_reecrite(e, _, _), Vs), memberchk(autres_faits(_, _), Vs),
+    % un appui positif créé est vu aussi (modalité ramenée à affirme)
+    P0 = [polarite(a, pos), modalite(a, non_affirme), portee(a, represente)],
+    P1 = [polarite(a, pos), modalite(a, affirme), portee(a, represente)],
+    violations(P0, P1, Ws), memberchk(appuis_crees([app(a, contenu, pos)]), Ws).
+
+% le contrôle sur un graphe trafiqué : la lecture de « Un dessin sans cadre ; on ne voit pas le papier. », dont on
+% réécrit à la main une assertion niée qui est un appui (le cadre, l'événement « voir »), de chacune des trois façons
+% permises aux positives
+test(i_retrait_controle_voit_une_neg_reecrite, [forall(( member(E, [e_1_4, v_1_8]),
+                                                         member(Trafic, [portee-source, portee-non_ancre,
+                                                                         modalite-non_affirme]) ))]) :-
+    lire(noyau, neg_dessin, F0), qualifs(F0, E, q(represente, affirme, neg)),
+    trafiquer(Trafic, E, F0, Fs), violations(F0, Fs, Vs),
+    memberchk(neg_reecrite(E, q(represente, affirme, neg), _), Vs),
+    memberchk(appuis_negatifs_changes(retires([app(E, contenu, neg)]), crees([])), Vs),
+    catch(( retrait_respecte(trafic, F0, Fs), fail ), error(i_retrait_viole(trafic, _), _), true).
+% positif : le même graphe, intact puis avec la même réécriture sur une assertion positive (le dessin), est accepté
+test(i_retrait_controle_accepte_le_graphe_intact) :-
+    lire(noyau, neg_dessin, F0), violations(F0, F0, []), qualifs(F0, e_1_2, q(represente, affirme, pos)),
+    trafiquer(portee-non_ancre, e_1_2, F0, Fs), violations(F0, Fs, []).
+% cas limite : une assertion niée qui n'est pas un appui (portée source posée avant) : la réécriture de sa modalité ne
+% change aucun appui, elle est refusée quand même (§ 4 : « aucune assertion niée n'est réécrite »)
+test(i_retrait_controle_neg_sans_appui) :-
+    lire(noyau, neg_dessin, F1), trafiquer(portee-source, e_1_4, F1, F0),
+    trafiquer(modalite-non_affirme, e_1_4, F0, Fs), violations(F0, Fs, Vs),
+    Vs = [neg_reecrite(e_1_4, q(source, affirme, neg), q(source, non_affirme, neg))].
 
 % § 4, « sur des lectures produites par le lecteur de base » : toutes les phrases du fichier, chaque règle seule et les
 % 32 ensembles
@@ -2439,14 +2495,15 @@ test(i_retrait_lectures_du_lecteur) :-
               contre_exemple(R, Texte, F0, Fs, Cx) ),
             Cxs),
     rapporter(lecteur, Cxs).
-% le même, sur des têtes à compléments et des phrases libres tirées (graine fixée et graine variable)
+% le même, sur des têtes à compléments, des phrases libres et des phrases niées tirées (graine fixée et graine variable)
 test(i_retrait_lectures_tirees) :-
     graines(Gs),
     findall(Cx,
             ( member(Graine, Gs), set_random(seed(Graine)),
               findall(L-Tx-W, ( between(1, 150, _), random_member(L, [en, fr]), tirage_tete(L, Tx, W) ), Tetes),
               findall(en-Tx-[W], ( between(1, 150, _), phrase_libre(Tx, W) ), Libres),
-              append(Tetes, Libres, Ps),
+              sources_niees(8, Niees),
+              append([Tetes, Libres, Niees], Ps),
               member(La-Texte-Wss, Ps), lire_analyse(noyau, La, Texte, Wss, F0),
               ensembles_de_regles(Rss), member(R, Rss), lire_analyse(R, La, Texte, Wss, Fs),
               contre_exemple(R, Texte, F0, Fs, Cx) ),
@@ -2471,6 +2528,17 @@ test(i_retrait_le_generateur_exerce_les_regles) :-
             L0),
     sort(L0, L),
     forall(member(R, [f1, f2, f3, f4, f5]), ( memberchk(R-oe, L) -> true ; throw(error(regle_jamais_exercee(R), _)) )).
+% 1.5 : le générateur nie des assertions là où la règle s'appliquerait : pour chaque règle, une assertion niée d'un
+% graphe serait réécrite par elle si le même graphe était tout positif
+test(i_retrait_le_generateur_nie_des_positions_des_regles) :-
+    forall(member(R, [f1, f2, f3, f4, f5]),
+           (   once(( cas_engendre(20261225, _, _, Entree, G, [R]),
+                      member(polarite(A, neg), G), qualifs(G, A, q(represente, affirme, neg)),
+                      forcer_polarite(pos, G, GP), figurer_graphe(Entree, [R], GP, Fs),
+                      qualifs(Fs, A, Q), Q \== q(represente, affirme, pos) ))
+           ->  true
+           ;   throw(error(position_niee_jamais_engendree(R), _))
+           )).
 % cas limite : un graphe dont tout est déjà hors de `represente` garde ses portées, et aucune règle ne change rien
 test(i_retrait_limite_portees_deja_posees) :-
     toutes(T),
@@ -2492,6 +2560,257 @@ test(i_retrait_limite_liste_vide_sur_graphes) :-
              ( S == S1 -> true ; throw(error(change_sans_regle(Id), _)) ) )).
 
 :- end_tests(figuration_retrait).
+
+% ---- les assertions niées (1.5, § 1 et § 4)
+
+% la phrase inventée : « cadre » est nié par « sans », « papier » par « on ne voit pas » (prédicat de présence nié) ; le
+% papier est un défini sans antécédent (F2), le cadre le complément d'un nom (F3 si la tête a le statut œuvre). Le
+% lecteur de base donne déjà au papier (matériau) la portée oeuvre et la modalité non_affirme : sa position F2 ne se
+% mesure que sur le graphe construit du contre-exemple
+n(100000506, 'noun.artifact', [100000010], [drawing], [dessin]).
+n(100000507, 'noun.artifact', [100000010], [paper], [papier]).           % « la feuille de papier » (§ 3)
+vb(200000062, 'verb.perception', [], [see], [voir]).
+vb(200000063, 'verb.stative', [], [appear], ['apparaître']).
+
+cas(neg_dessin, fr, 'Un dessin sans cadre ; on ne voit pas le papier.', [[
+    w('Un', un, 'DET', ['Definite'='Ind'], 2, det), w(dessin, dessin, 'NOUN', [], 0, root),
+    w(sans, sans, 'ADP', [], 4, case), w(cadre, cadre, 'NOUN', [], 2, nmod), w(';', ';', 'PUNCT', [], 8, punct),
+    w(on, on, 'PRON', [], 8, nsubj), w(ne, ne, 'ADV', ['Polarity'='Neg'], 8, advmod),
+    w(voit, voir, 'VERB', [], 2, parataxis), w(pas, pas, 'ADV', ['Polarity'='Neg'], 8, advmod),
+    w(le, le, 'DET', ['Definite'='Def'], 11, det), w(papier, papier, 'NOUN', [], 8, obj),
+    w('.', '.', 'PUNCT', [], 2, punct)]]).
+
+% toute assertion niée de la lecture sans option garde ses qualificatifs
+niees_inchangees(Contexte, F0, Fs) :-
+    forall(member(polarite(A, neg), F0),
+           ( qualifs(F0, A, Q0),
+             ( qualifs(Fs, A, Q1), Q1 == Q0 -> true ; throw(error(neg_reecrite(Contexte, A, avant(Q0)), _)) ) )).
+
+% les positions niées : position(Nom, Règles qui s'y appliqueraient, statut attendu du jumeau positif)
+position(sujet_de_representation, [f1],     oeuvre).
+position(complement_de_l_oeuvre,  [f1, f3], oeuvre_affirme).
+position(complement_de_texte,     [f3],     source).
+position(objet_de_communication,  [f3],     source).
+position(theme_non_visible,       [f4],     non_affirme).
+position(complement_de_nom,       [f5],     non_affirme).
+position(defini_sans_antecedent,  [f2],     non_affirme).
+
+% tirage_nie(+Position, -Langue, -Nie, -Positif) : deux phrases jumelles, c(Texte, Wss, Cible), qui ne diffèrent que par
+% la négation
+tirage_nie(Pos, La, c(TN, [WsN], EN), c(TP, [WsP], EP)) :-
+    random_member(La, [en, fr]), choix(Pos, La, C),
+    phrase_nie(C, nie, JsN, L, Rel), numeroter(JsN, TN, WsN), indice(WsN, L, Rel, EN),
+    phrase_nie(C, pos, JsP0, L, RelP), articles(La, JsP0, JsP), numeroter(JsP, TP, WsP), indice(WsP, L, RelP, EP), !.
+
+% « an » devant voyelle (anglais)
+articles(fr, Js, Js).
+articles(en, Js0, Js) :- maplist(article(Js0), Js0, Js).
+article(Js, j(N, F0, a, 'DET', Tr, H, R), j(N, F, a, 'DET', Tr, H, R)) :-
+    member(j(H, Fo, _, _, _, _, _), Js), voyelle(Fo), !, ( F0 == 'A' -> F = 'An' ; F = an ).
+article(_, J, J).
+
+% le déterminant : indéfini, ou « no », « aucun » ; en tête de phrase avec la majuscule
+det_nie(en, pos, _, F-a-['Definite'='Ind'], Maj) :- ( Maj == maj -> F = 'A' ; F = a ).
+det_nie(en, nie, _, F-no-['PronType'='Neg'], Maj) :- ( Maj == maj -> F = 'No' ; F = no ).
+det_nie(fr, pos, G, F-un-['Definite'='Ind'], Maj) :- forme_un(G, Maj, F).
+det_nie(fr, nie, G, F-aucun-['PronType'='Neg'], Maj) :- forme_aucun(G, Maj, F).
+forme_un(m, maj, 'Un').   forme_un(m, min, un).   forme_un(f, maj, 'Une').    forme_un(f, min, une).
+forme_aucun(m, maj, 'Aucun'). forme_aucun(m, min, aucun). forme_aucun(f, maj, 'Aucune'). forme_aucun(f, min, aucune).
+dt(Nom, Tete, F-L-Tr, j(Nom, F, L, 'DET', Tr, Tete, det)).
+
+choix(sujet_de_representation, en, c(sr, en, N, m, V-Fo, Obj-m)) :-
+    random_member(N, [woodcut, engraving, tapestry, painting]), random_member(V-Fo, [show-shows, depict-depicts]),
+    random_member(Obj, [ship, dog, lantern, harbour]).
+choix(sujet_de_representation, fr, c(sr, fr, N, G, V-Fo, Obj-GO)) :-
+    random_member(N-G, [gravure-f, tapisserie-f, tableau-m]),
+    random_member(V-Fo, [montrer-montre, 'représenter'-'représente']),
+    random_member(Obj-GO, [navire-m, chien-m, lanterne-f, port-m]).
+choix(complement_de_l_oeuvre, en, c(co, en, H, M)) :-
+    random_member(H, [woodcut, engraving, painting]), random_member(M, [aquatint, satin]).
+choix(complement_de_l_oeuvre, fr, c(co, fr, H, M)) :-
+    random_member(H, [gravure]), random_member(M, [aquatinte, satin]).
+choix(complement_de_texte, en, c(ct, en, H, X-m)) :-
+    random_member(H, [note, label, caption, manual]), random_member(X, [siege, hunt, battle, harbour]).
+choix(complement_de_texte, fr, c(ct, fr, H-G, X-GX)) :-
+    % « étiquette » n'est pas tirée : le lecteur de base donne déjà la portée oeuvre à certains de ses compléments
+    random_member(H-G, [note-f, manuel-m]), random_member(X-GX, [chasse-f, bataille-f, port-m]).
+choix(objet_de_communication, en, c(oc, en, S-m, Obj-m)) :-
+    random_member(S, [scroll, caption, herald, monk]), random_member(Obj, [battle, comet, siege, dog]).
+choix(objet_de_communication, fr, c(oc, fr, S-G, Obj-GO)) :-
+    random_member(S-G, [rouleau-m, 'héraut'-m, moine-m, 'légende'-f]),
+    random_member(Obj-GO, [bataille-f, 'comète'-f, chien-m, femme-f]).
+choix(theme_non_visible, La, c(tn, La, Voix, N-G)) :-
+    random_member(Voix, [passif, actif]),
+    ( La == en -> random_member(N-G, [coin-m, key-m, lantern-m, dog-m])
+    ; random_member(N-G, ['pièce'-f, clef-f, lanterne-f, chien-m]) ).
+choix(complement_de_nom, en, c(cn, en, K, H-m, P-m)) :-
+    random_member(K, [of, genitif]), random_member(H, [chair, lantern, ship]), random_member(P, [abbot, monk, herald]).
+choix(complement_de_nom, fr, c(cn, fr, de, H-G, P-m)) :-
+    random_member(H-G, [chaise-f, lanterne-f, navire-m]), random_member(P, ['abbé', moine, 'héraut']).
+choix(defini_sans_antecedent, La, c(da, La, Voix, N-G)) :-
+    random_member(Voix, [vu, apparait]),
+    ( La == en -> random_member(N-G, [margin-m, corner-m, frame-m])
+    ; random_member(N-G, [marge-f, coin-m, cadre-m]) ).
+
+% phrase_nie(+Choix, +nie|pos, -Jetons, -LemmeCible, -RelationCible)
+phrase_nie(c(sr, La, N, G, V-Fo, Obj-GO), S, Js, N, nsubj) :-
+    det_nie(La, S, G, D, maj), det_nie(La, pos, GO, DO, min), dt(d, g, D, JD), dt(e, o, DO, JE),
+    ( La == fr, S == nie -> Ne = [j(ne, ne, ne, 'ADV', ['Polarity'='Neg'], v, advmod)] ; Ne = [] ),
+    append([[JD, j(g, N, N, 'NOUN', [], v, nsubj)], Ne,
+            [j(v, Fo, V, 'VERB', [], 0, root), JE, j(o, Obj, Obj, 'NOUN', [], v, obj)]], Js).
+% les prépositions de l'exemple du § 1 (« à l'encre … sur papier ») : à, sur ; in, on
+phrase_nie(c(co, La, H, M), S, Js, M, nmod) :-
+    preposition(La, M, P0, Art), ( S == nie -> sans(La, P), Arts = [] ; P = P0, Arts = Art ),
+    ( La == en -> D = 'A'-a-['Definite'='Ind'], V = show-shows, DO = a-a-['Definite'='Ind'], Obj = ship
+    ; D = 'Une'-un-['Definite'='Ind'], V = montrer-montre, DO = un-un-['Definite'='Ind'], Obj = port ),
+    V = VL-VF, dt(d, g, D, JD), dt(e, o, DO, JE),
+    append([[JD, j(g, H, H, 'NOUN', [], v, nsubj), j(c, P, P, 'ADP', [], m, case)], Arts,
+            [j(m, M, M, 'NOUN', [], g, nmod), j(v, VF, VL, 'VERB', [], 0, root), JE,
+             j(o, Obj, Obj, 'NOUN', [], v, obj)]], Js).
+phrase_nie(c(ct, en, H, X-G), S, Js, X, nmod) :-
+    det_nie(en, S, G, DX, min), dt(e, m, DX, JE),
+    Js = [j(d, 'A', a, 'DET', ['Definite'='Ind'], g, det), j(g, H, H, 'NOUN', [], v, nsubj),
+          j(c, about, about, 'ADP', [], m, case), JE, j(m, X, X, 'NOUN', [], g, nmod), j(v, lies, lie, 'VERB', [], 0, root)].
+phrase_nie(c(ct, fr, H-G, X-GX), S, Js, X, nmod) :-
+    det_nie(fr, pos, G, D, maj), det_nie(fr, S, GX, DX, min), dt(d, g, D, JD), dt(e, m, DX, JE),
+    Js = [JD, j(g, H, H, 'NOUN', [], v, nsubj), j(c, 'd\'', de, 'ADP', [], m, case), JE,
+          j(m, X, X, 'NOUN', [], g, nmod), j(v, repose, reposer, 'VERB', [], 0, root)].
+phrase_nie(c(oc, La, Suj-G, Obj-GO), S, Js, Obj, obj) :-
+    det_nie(La, pos, G, D, maj), det_nie(La, S, GO, DO, min), dt(d, g, D, JD), dt(e, o, DO, JE),
+    ( La == en -> VF = mentions, VL = mention ; VF = mentionne, VL = mentionner ),
+    ( La == fr, S == nie -> Ne = [j(ne, ne, ne, 'ADV', ['Polarity'='Neg'], v, advmod)] ; Ne = [] ),
+    append([[JD, j(g, Suj, Suj, 'NOUN', [], v, nsubj)], Ne,
+            [j(v, VF, VL, 'VERB', [], 0, root), JE, j(o, Obj, Obj, 'NOUN', [], v, obj)]], Js).
+phrase_nie(c(tn, La, passif, N-G), S, Js, N, 'nsubj:pass') :-
+    det_nie(La, S, G, D, maj), dt(d, g, D, JD),
+    ( La == en -> X = is-be, V = hidden-hide
+    ; X = est-'être', ( G == f -> V = 'cachée'-cacher ; V = 'caché'-cacher ) ),
+    X = XF-XL, V = VF-VL,
+    ( La == fr, S == nie -> Ne = [j(ne, 'n\'', ne, 'ADV', ['Polarity'='Neg'], v, advmod)] ; Ne = [] ),
+    append([[JD, j(g, N, N, 'NOUN', [], v, 'nsubj:pass')], Ne,
+            [j(x, XF, XL, 'AUX', [], v, 'aux:pass'), j(v, VF, VL, 'VERB', ['VerbForm'='Part'], 0, root)]], Js).
+phrase_nie(c(tn, La, actif, N-G), S, Js, N, obj) :-
+    ( La == en -> Femme = woman, GF = m, VF = hides, VL = hide ; Femme = femme, GF = f, VF = cache, VL = cacher ),
+    det_nie(La, pos, GF, D, maj), det_nie(La, S, G, DO, min), dt(d, g, D, JD), dt(e, m, DO, JE),
+    ( La == fr, S == nie -> Ne = [j(ne, ne, ne, 'ADV', ['Polarity'='Neg'], v, advmod)] ; Ne = [] ),
+    append([[JD, j(g, Femme, Femme, 'NOUN', [], v, nsubj)], Ne,
+            [j(v, VF, VL, 'VERB', [], 0, root), JE, j(m, N, N, 'NOUN', [], v, obj)]], Js).
+phrase_nie(c(cn, en, of, H-_, P-G), S, Js, P, nmod) :-
+    det_nie(en, S, G, D, min), dt(e, m, D, JE),
+    Js = [j(d, 'The', the, 'DET', ['Definite'='Def'], g, det), j(g, H, H, 'NOUN', [], v, nsubj),
+          j(c, of, of, 'ADP', [], m, case), JE, j(m, P, P, 'NOUN', [], g, nmod),
+          j(x, is, be, 'AUX', [], v, cop), j(v, pale, pale, 'ADJ', [], 0, root)].
+phrase_nie(c(cn, en, genitif, H-_, P-G), S, Js, P, 'nmod:poss') :-
+    det_nie(en, S, G, D, maj), dt(e, m, D, JE),
+    Js = [JE, j(m, P, P, 'NOUN', [], g, 'nmod:poss'), j(c, '\'s', '\'s', 'PART', [], m, case),
+          j(g, H, H, 'NOUN', [], v, nsubj), j(x, is, be, 'AUX', [], v, cop), j(v, pale, pale, 'ADJ', [], 0, root)].
+phrase_nie(c(cn, fr, de, H-G, P-GP), S, Js, P, nmod) :-
+    det_nie(fr, S, GP, D, min), dt(e, m, D, JE), ( G == f -> Le = 'La', Adj = 'pâle' ; Le = 'Le', Adj = 'pâle' ),
+    Js = [j(d, Le, le, 'DET', ['Definite'='Def'], g, det), j(g, H, H, 'NOUN', [], v, nsubj),
+          j(c, 'd\'', de, 'ADP', [], m, case), JE, j(m, P, P, 'NOUN', [], g, nmod),
+          j(x, est, 'être', 'AUX', [], v, cop), j(v, Adj, Adj, 'ADJ', [], 0, root)].
+phrase_nie(c(da, en, apparait, N-_), S, Js, N, nsubj) :-
+    Suj = [j(d, 'The', the, 'DET', ['Definite'='Def'], g, det), j(g, N, N, 'NOUN', [], v, nsubj)],
+    ( S == nie -> Vs = [j(x, does, do, 'AUX', [], v, aux), j(n, not, not, 'PART', [], v, advmod),
+                        j(v, appear, appear, 'VERB', [], 0, root)]
+    ; Vs = [j(v, appears, appear, 'VERB', [], 0, root)] ),
+    append(Suj, Vs, Js).
+phrase_nie(c(da, fr, apparait, N-G), S, Js, N, nsubj) :-
+    ( G == f -> Le = 'La' ; Le = 'Le' ),
+    Suj = [j(d, Le, le, 'DET', ['Definite'='Def'], g, det), j(g, N, N, 'NOUN', [], v, nsubj)],
+    ( S == nie -> Vs = [j(ne, 'n\'', ne, 'ADV', ['Polarity'='Neg'], v, advmod),
+                        j(v, 'apparaît', 'apparaître', 'VERB', [], 0, root),
+                        j(n, pas, pas, 'ADV', ['Polarity'='Neg'], v, advmod)]
+    ; Vs = [j(v, 'apparaît', 'apparaître', 'VERB', [], 0, root)] ),
+    append(Suj, Vs, Js).
+phrase_nie(c(da, en, vu, N-_), S, Js, N, obj) :-
+    ( S == nie -> Vs = [j(x, do, do, 'AUX', [], v, aux), j(n, not, not, 'PART', [], v, advmod)] ; Vs = [] ),
+    append([[j(s, 'We', we, 'PRON', [], v, nsubj)], Vs,
+            [j(v, see, see, 'VERB', [], 0, root), j(d, the, the, 'DET', ['Definite'='Def'], g, det),
+             j(g, N, N, 'NOUN', [], v, obj)]], Js).
+phrase_nie(c(da, fr, vu, N-G), S, Js, N, obj) :-
+    ( G == f -> Le = la ; Le = le ),
+    ( S == nie -> Ne = [j(ne, ne, ne, 'ADV', ['Polarity'='Neg'], v, advmod)],
+                  Pas = [j(n, pas, pas, 'ADV', ['Polarity'='Neg'], v, advmod)] ; Ne = [], Pas = [] ),
+    append([[j(s, 'On', on, 'PRON', [], v, nsubj)], Ne, [j(v, voit, voir, 'VERB', [], 0, root)], Pas,
+            [j(d, Le, le, 'DET', ['Definite'='Def'], g, det), j(g, N, N, 'NOUN', [], v, obj)]], Js).
+
+sans(en, without).
+sans(fr, sans).
+preposition(en, aquatint, in, []).
+preposition(en, satin, on, []).
+preposition(fr, aquatinte, 'à', [j(l, 'l\'', le, 'DET', ['Definite'='Def'], m, det)]).
+preposition(fr, satin, sur, []).
+
+% des phrases niées pour les sources des propriétés : N par position
+sources_niees(N, Sources) :-
+    findall(La-T-Wss,
+            ( position(P, _, _), between(1, N, _), tirage_nie(P, La, c(T, Wss, _), _) ),
+            Sources).
+
+% une position, toutes les graines : la cible est niée par le lecteur et garde ses qualificatifs (sous les règles de la
+% position et sous les cinq), I-RETRAIT tient ; la jumelle positive, elle, est réécrite (la position est bien celle
+% d'une règle)
+propriete_niee(Pos) :-
+    position(Pos, Regles, Attendu), toutes(T), graines(Gs),
+    forall(member(G, Gs),
+           tirages(40, G,
+                   ( tirage_nie(Pos, La, c(TN, WN, EN), c(TP, WP, EP)),
+                     lire_analyse(noyau, La, TN, WN, F0),
+                     (   qualifs(F0, EN, Q0), Q0 = q(represente, _, neg) -> true
+                     ;   throw(error(cible_pas_niee(Pos, graine(G), TN), _))
+                     ),
+                     forall(member(R, [Regles, T]),
+                            ( lire_analyse(R, La, TN, WN, Fs),
+                              ( qualifs(Fs, EN, Q), Q == Q0 -> true
+                              ; qualifs(Fs, EN, Q1), throw(error(neg_reecrite(Pos, graine(G), TN, R, obtenu(Q1)), _)) ),
+                              niees_inchangees(TN-R, F0, Fs), retrait_respecte(TN-R, F0, Fs) )),
+                     lire_analyse(noyau, La, TP, WP, P0), lire_analyse(Regles, La, TP, WP, PFs),
+                     (   qualifs(P0, EP, q(represente, affirme, pos)), attendu(PFs, P0, EP, Attendu) -> true
+                     ;   throw(error(jumelle_positive_non_reecrite(Pos, graine(G), TP, attendu(Attendu)), _))
+                     ) ))).
+
+:- begin_tests(figuration_retrait_neg, [setup(preparer_k(A)), cleanup(restaurer_k(A))]).
+
+% la phrase inventée « Un dessin sans cadre ; on ne voit pas le papier. » : avec f1 à f5 (et chaque ensemble de règles),
+% les qualificatifs des assertions niées sont inchangés
+test(neg_s1_dessin_sans_cadre) :-
+    lire(noyau, neg_dessin, F0),
+    qualifs(F0, e_1_4, q(represente, affirme, neg)), qualifs(F0, e_1_11, q(_, _, neg)),
+    toutes(T),
+    forall(sous_ensemble(T, R),
+           ( lire(R, neg_dessin, Fs), niees_inchangees(R, F0, Fs), retrait_respecte(neg_dessin-R, F0, Fs) )).
+% contre-exemple : un graphe construit (dessin de statut œuvre du lecteur de base, papier figuré avant toute règle),
+% le même tout positif : le papier est réécrit par F2 (défini sans antécédent), le cadre par F3 ; nié, aucun ne l'est
+test(neg_s1_dessin_contre_exemple_positif) :-
+    cas(neg_dessin, La, Texte, Wss), entree_de_figurer(La, Texte, Wss, Entree), Entree = e(_, _, _, Fs0),
+    trafiquer(portee-oeuvre, e_1_2, Fs0, Fs1), trafiquer(portee-represente, e_1_11, Fs1, Fs2),
+    trafiquer(modalite-affirme, e_1_11, Fs2, G),
+    toutes(T),
+    forcer_polarite(pos, G, GP), figurer_graphe(Entree, T, GP, FsP),
+    attendu(FsP, GP, e_1_11, non_affirme), attendu(FsP, GP, e_1_4, oeuvre_affirme),
+    figurer_graphe(Entree, T, G, Fs),
+    niees_inchangees(dessin_oeuvre, G, Fs), retrait_respecte(dessin_oeuvre, G, Fs).
+% cas limite : un graphe entièrement nié n'est réécrit par aucune règle, quelles que soient les phrases du fichier
+test(neg_s1_limite_graphe_tout_nie) :-
+    toutes(T),
+    findall(Cx,
+            ( cas(_, La, Texte, Wss), entree_de_figurer(La, Texte, Wss, Entree), Entree = e(_, _, _, Fs0),
+              forcer_polarite(neg, Fs0, G), figurer_graphe(Entree, T, G, Fs),
+              msort(G, S0), msort(Fs, S1), S0 \== S1,
+              atom_length(Texte, Lg), subtract(Fs, G, Plus), Cx = c(Lg, Texte)-ex(Texte, Plus) ),
+            Cxs),
+    rapporter(graphe_tout_nie, Cxs).
+% propriété générale (graine fixée et graine variable), par position niée
+test(gen_neg_s1_sujet_de_representation) :- propriete_niee(sujet_de_representation).
+test(gen_neg_s1_complement_de_l_oeuvre) :- propriete_niee(complement_de_l_oeuvre).
+test(gen_neg_s1_complement_de_texte) :- propriete_niee(complement_de_texte).
+test(gen_neg_s1_objet_de_communication) :- propriete_niee(objet_de_communication).
+test(gen_neg_s1_theme_non_visible) :- propriete_niee(theme_non_visible).
+test(gen_neg_s1_complement_de_nom) :- propriete_niee(complement_de_nom).
+test(gen_neg_s1_defini_sans_antecedent) :- propriete_niee(defini_sans_antecedent).
+
+:- end_tests(figuration_retrait_neg).
 
 % ---- non-régression (§ 4) et contre-exemple
 lecture_retrait(Id, Rs, F0, Fs) :- lire(noyau, Id, F0), lire(Rs, Id, Fs).
