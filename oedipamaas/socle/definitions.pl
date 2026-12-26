@@ -213,49 +213,116 @@ exigences_en_union(N, L, def(Type, Exige, _, _, _), Union) :-
 %   coordination_incomplete    Hors n'est pas vide, ou un terme a plus d'un segment : la conjonction lue n'est pas celle de
 %                              tous les termes de la liste
 %   coordination_non_analysee  un « and », « et », « & » qu'aucune chaîne conjonctive ne couvre des deux côtés
-%   coordination_sous_frequence  une chaîne à coordinateur conjonctif a un conjoint dans une région de fréquence ou de
-%                              facultatif (A13) : retrait seulement, la conjonction des autres termes n'en dépend pas
-% Un conjoint d'une région de fréquence ou de facultatif est retiré de sa chaîne : il n'est jamais exigé. Son segment est
-% juxtaposé à la coordination (Hors), de même qu'un segment qui ne dépend d'un terme qu'à travers lui, quel que soit le
-% rattachement de l'analyse (A12).
+%   coordination_sous_frequence  un « and », « et », « & » a un conjoint dans une région de fréquence ou de facultatif
+%                              (A13) : retrait seulement, la conjonction des autres termes n'en dépend pas
+% Un conjoint d'une région de fréquence ou de facultatif est retiré de sa chaîne : il n'est jamais exigé. Un segment marqué
+% (segments_marques/4) est juxtaposé à la coordination (Hors), de même qu'un segment qui ne dépend d'un terme qu'à travers
+% lui. Ni l'un ni les raisons ne dépendent du rattachement que l'analyse donne au segment marqué (A12, A13) : la liste lit
+% son coordinateur dans le texte, devant lui.
 % Les numéros sont ceux des segments de segments_de_base/2, donc de segments_complets/3.
 analyser_coordination(L, Ms, Ws, Conjonction, Raisons) :-
     segments_de_base(Ws, Ss),
     chaines_conjonctives(Ws, Toutes),
     necessaire_separee:regions_facultatives(L, [phrase(Ms)], Facultatifs),
-    maplist(sans_les_facultatifs(Facultatifs), Toutes, Reduites),
+    segments_marques(Ss, Toutes, Facultatifs, Marques),
+    chaines_hors_des_marques(L, Ws, Ss, Facultatifs, Marques, Toutes, Reduites),
     include(chaine_entre_segments(Ss), Reduites, Chaines),
     findall(R, ( member(C, Chaines), raison_d_abstention(L, Ms, Ws, C, R) ), Abstentions),
     (   Chaines \== [], Abstentions == []
-    ->  segments_retires(Ss, Toutes, Facultatifs, Retires),
-        termes_des_chaines(Ms, Ss, Chaines, Retires, Termes, Hors), Conjonction = conjonction(Termes, Hors)
+    ->  termes_des_chaines(Ms, Ss, Chaines, Marques, Termes, Hors), Conjonction = conjonction(Termes, Hors)
     ;   Conjonction = aucune
     ),
     findall(coordination_incomplete, incomplete(Conjonction), Incompletes),
-    findall(coordination_non_analysee, et_non_analyse(Ws, Facultatifs, Toutes), NonAnalyses),
-    findall(coordination_sous_frequence, sous_frequence(Ss, Facultatifs, Toutes), SousFrequence),
+    coordinateurs_des_marques(L, Ws, Ss, Marques, AuxMarques),
+    findall(I, ( member(I-c(conj, _), AuxMarques) ), EtsDesMarques),
+    append(Facultatifs, EtsDesMarques, SousMarque),
+    findall(coordination_non_analysee, et_non_analyse(Ws, SousMarque, Toutes), NonAnalyses),
+    findall(coordination_sous_frequence,
+            once(sous_frequence(Ss, Facultatifs, Toutes, Marques, Chaines, EtsDesMarques)), SousFrequence),
     append([Abstentions, Incompletes, NonAnalyses, SousFrequence], Raisons0), sort(Raisons0, Raisons).
-
-sans_les_facultatifs(Facultatifs, chaine(Membres0, Ks), chaine(Membres, Ks)) :- subtract(Membres0, Facultatifs, Membres).
 
 incomplete(conjonction(Termes, Hors)) :- once(( Hors \== [] ; member([_, _|_], Termes) )).
 
-% A13 : une chaîne conjonctive entre deux segments dont un conjoint est dans une région de fréquence ou de facultatif
-sous_frequence(Ss, Facultatifs, Chaines) :-
-    member(Chaine, Chaines), chaine_entre_segments(Ss, Chaine), Chaine = chaine(Membres, _),
-    member(M, Membres), memberchk(M, Facultatifs), !.
+% segments_marques(+Segments, +Chaines, +Facultatifs, -Numeros) : les segments sous une marque de fréquence ou de facultatif :
+% un conjoint ou tous les mots pleins de tête (ceux dont la tête est hors du segment, quelle qu'elle soit) sont dans la région,
+% et aucun conjoint hors de la région n'y est
+segments_marques(Ss, Chaines, Facultatifs, Marques) :-
+    findall(M, ( member(chaine(Membres, _), Chaines), member(M, Membres) ), Conjoints),
+    findall(I, ( nth1(I, Ss, S), segment_marque(S, Conjoints, Facultatifs) ), Marques).
 
-% les segments qui portent un conjoint retiré de sa chaîne par la région (A3, A12)
-segments_retires(Ss, Chaines, Facultatifs, Retires) :-
-    findall(I, ( member(chaine(Membres, _), Chaines), member(M, Membres), memberchk(M, Facultatifs),
-                 segment_du_mot(Ss, M, I) ), Is),
-    sort(Is, Retires).
+segment_marque(S, Conjoints, Facultatifs) :-
+    findall(I, member(mot(I, _, _, _, _, _, _, _, _), S), Is),
+    findall(I, ( member(I, Is), memberchk(I, Conjoints) ), Ici),
+    \+ ( member(I, Ici), \+ memberchk(I, Facultatifs) ),
+    (   Ici \== [] -> true
+    ;   findall(I, ( member(mot(I, F, _, _, _, H, _, _, _), S), \+ mot_ferme(F), alphabetique(F), \+ memberchk(H, Is) ),
+                Tetes),
+        Tetes \== [], subtract(Tetes, Facultatifs, [])
+    ).
 
-% un coordinateur conjonctif du texte, hors des régions facultatives, qu'aucune chaîne à coordinateur conjonctif ne couvre :
-% aucune n'a de conjoint avant lui et de conjoint après lui
-et_non_analyse(Ws, Facultatifs, Chaines) :-
+% chaines_hors_des_marques(+L, +Mots, +Segments, +Facultatifs, +Marques, +Chaines0, -Chaines) : les chaînes sans les mots des
+% régions ; un coordinateur d'une région, ou rattaché à un mot d'un segment marqué, ne dit rien de la liste : celle-ci lit
+% dans le texte le coordinateur qui précède un segment marqué, avec le dernier segment non marqué qui porte un de ses
+% conjoints
+chaines_hors_des_marques(L, Ws, Ss, Facultatifs, Marques, Toutes, Chaines) :-
+    findall(M, ( member(I, Marques), nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S) ), MotsMarques),
+    maplist(sans_les_marques(Ws, Facultatifs, MotsMarques), Toutes, Reduites),
+    coordinateurs_des_marques(L, Ws, Ss, Marques, AuxMarques),
+    findall(P-K, ( member(I, Marques), nth1(I, Ss, S), delimiteurs_avant(Ws, S, Ds),
+                   member(D, Ds), D = mot(Id, _, _, _, _, _, _, _, _), \+ memberchk(Id, Facultatifs),
+                   memberchk(Id-K, AuxMarques), segment_porteur_avant(Ss, Marques, Reduites, I, P) ), Ajouts),
+    maplist(avec_les_ajouts(Ss, Ajouts), Reduites, Chaines).
+
+sans_les_marques(Ws, Facultatifs, MotsMarques, chaine(Membres0, _), chaine(Membres, Ks)) :-
+    subtract(Membres0, Facultatifs, Membres),
+    findall(M, ( member(M, Ws), M = mot(I, _, _, _, _, H, _, _, _),
+                 \+ memberchk(I, Facultatifs), \+ memberchk(H, MotsMarques) ), Libres),
+    coordinateurs(Libres, Ws, Membres0, Ks).
+
+segment_porteur_avant(Ss, Marques, Chaines, I, P) :-
+    findall(J, ( member(chaine(Membres, _), Chaines), member(M, Membres), segment_du_mot(Ss, M, J), J < I,
+                 \+ memberchk(J, Marques) ), Js),
+    max_list(Js, P).
+
+avec_les_ajouts(Ss, Ajouts, chaine(Membres, Ks0), chaine(Membres, Ks)) :-
+    findall(K, ( member(P-K, Ajouts), once(( member(M, Membres), segment_du_mot(Ss, M, P) )) ), Plus),
+    append(Ks0, Plus, Ks).
+
+% coordinateurs_des_marques(+L, +Mots, +Segments, +Marques, -Paires) : Id-c(Nature, Lemme) pour les coordinateurs écrits
+% devant ou après un segment marqué ; le « ou » de « with or without », « or not » est le marqueur, pas un coordinateur
+coordinateurs_des_marques(L, Ws, Ss, Marques, Paires) :-
+    findall(Id-c(Nature, Lemme),
+            ( member(I, Marques), ( J = I ; J is I + 1 ), nth1(J, Ss, S), delimiteurs_avant(Ws, S, Ds),
+              member(mot(Id, F, _, C, Fs, H, D, P, E), Ds), \+ marqueur_d_option(L, Ws, Id),
+              nature_du_coordinateur(Ws, mot(Id, F, F, C, Fs, H, D, P, E), Nature, Lemme) ), Paires0),
+    sort(Paires0, Paires).
+
+% les séparateurs de segments écrits juste devant le segment
+delimiteurs_avant(Ws, [mot(I, _, _, _, _, _, _, _, _)|_], Ds) :- I0 is I - 1, delimiteurs_jusqu_a(Ws, I0, Ds).
+delimiteurs_jusqu_a(Ws, I, Ds) :-
+    (   memberchk(mot(I, F, L, C, Fs, H, D, P, E), Ws), downcase_atom(F, W), separateur_de_segments(W)
+    ->  Ds = [mot(I, F, L, C, Fs, H, D, P, E)|Ds1], I0 is I - 1, delimiteurs_jusqu_a(Ws, I0, Ds1)
+    ;   Ds = []
+    ).
+
+marqueur_d_option(L, Ws, I) :-
+    memberchk(mot(I, F, _, _, _, _, _, _, _), Ws), downcase_atom(F, Fm),
+    I1 is I + 1, memberchk(mot(I1, G, _, _, _, _, _, _, _), Ws), downcase_atom(G, Gm),
+    (   necessaire_separee:avec_ou_sans(L, [_, Fm, Gm]) -> true ; necessaire_separee:ou_non(L, [Fm, Gm]) ).
+
+% A13 : un « et » a un conjoint sous une marque : une chaîne conjonctive entre deux segments en a un dans la région ; un
+% segment marqué est mis à part d'une coordination lue ; ou un « et » est écrit devant ou après un segment marqué
+sous_frequence(Ss, Facultatifs, Toutes, _, _, _) :-
+    member(Chaine, Toutes), chaine_entre_segments(Ss, Chaine), Chaine = chaine(Membres, _),
+    member(M, Membres), memberchk(M, Facultatifs).
+sous_frequence(_, _, _, [_|_], [_|_], _).
+sous_frequence(_, _, _, _, _, [_|_]).
+
+% un coordinateur conjonctif du texte, hors des régions facultatives et non écrit à côté d'un segment marqué (A13), qu'aucune
+% chaîne à coordinateur conjonctif ne couvre : aucune n'a de conjoint avant lui et de conjoint après lui
+et_non_analyse(Ws, SousMarque, Chaines) :-
     member(mot(I, F, _, _, _, _, _, _, _), Ws), downcase_atom(F, Fm), memberchk(Fm, [and, et, '&']),
-    \+ memberchk(I, Facultatifs),
+    \+ memberchk(I, SousMarque),
     \+ suivi_de_barre_ou(Ws, I),
     \+ ( member(chaine(Membres, Ks), Chaines), memberchk(c(conj, _), Ks),
           once(( member(A, Membres), A < I )), once(( member(B, Membres), B > I )) ),
@@ -274,7 +341,7 @@ chaines_conjonctives(Ws, Chaines) :-
                    memberchk(mot(H, _, _, Ch, _, _, _, _, _), Ws), \+ memberchk(Ch, ['CCONJ', 'PUNCT', 'SYM']) ), Aretes),
     findall(N, ( member(H-I, Aretes), ( N = H ; N = I ) ), Ns0), sort(Ns0, Ns),
     composantes_conjointes(Ns, Aretes, Ensembles),
-    findall(chaine(E, Ks), ( member(E, Ensembles), coordinateurs(Ws, E, Ks) ), Chaines).
+    findall(chaine(E, Ks), ( member(E, Ensembles), coordinateurs(Ws, Ws, E, Ks) ), Chaines).
 
 relation_ud(D, R) :- atom(D), ( D == R -> true ; atom_concat(R, ':', P), atom_concat(P, _, D) ).
 
@@ -285,9 +352,10 @@ fermeture_conjointe(As, C0, C) :-
     findall(Y, ( member(X, C0), ( member(X-Y, As) ; member(Y-X, As) ), \+ memberchk(Y, C0) ), Ys0), sort(Ys0, Ys),
     ( Ys == [] -> msort(C0, C) ; append(C0, Ys, C1), fermeture_conjointe(As, C1, C) ).
 
-coordinateurs(Ws, Membres, Ks) :-
+% les « cc » des membres parmi les mots Candidats (Ws : tous les mots, pour « and / or »)
+coordinateurs(Candidats, Ws, Membres, Ks) :-
     findall(c(Nature, Lemme),
-            ( member(M, Ws), M = mot(_, _, _, _, _, H, D, _, _), relation_ud(D, cc), memberchk(H, Membres),
+            ( member(M, Candidats), M = mot(_, _, _, _, _, H, D, _, _), relation_ud(D, cc), memberchk(H, Membres),
               nature_du_coordinateur(Ws, M, Nature, Lemme) ), Ks).
 
 % « and/or », « et/ou » : une disjonction inclusive (R2)
@@ -307,14 +375,13 @@ chaine_entre_segments(Ss, chaine(Membres, Ks)) :-
 segment_du_mot(Ss, M, I) :- nth1(I, Ss, S), memberchk(mot(M, _, _, _, _, _, _, _, _), S), !.
 
 % R1 et R4 : un terme par segment qui porte un conjoint ; un autre segment va sous le terme dont il dépend (le premier
-% conjoint rencontré en remontant ses têtes), sinon il est juxtaposé à la coordination. A12 : un segment retiré (Retires)
-% qui ne porte pas d'autre conjoint est juxtaposé, et la remontée s'arrête à ses mots
-termes_des_chaines(Ms, Ss, Chaines, Retires, Termes, Hors) :-
+% conjoint rencontré en remontant ses têtes), sinon il est juxtaposé à la coordination. A12 : un segment marqué est
+% juxtaposé, et la remontée s'arrête à ses mots
+termes_des_chaines(Ms, Ss, Chaines, Marques, Termes, Hors) :-
     findall(M, ( member(chaine(Membres, _), Chaines), member(M, Membres) ), Conjoints0), sort(Conjoints0, Conjoints),
     findall(I, ( member(M, Conjoints), segment_du_mot(Ss, M, I) ), Is0), sort(Is0, Requis),
-    subtract(Retires, Requis, Juxtaposes),
-    findall(M, ( member(I, Juxtaposes), nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S) ), Barrieres),
-    findall(I-T, ( nth1(I, Ss, S), \+ memberchk(I, Requis), \+ memberchk(I, Juxtaposes),
+    findall(M, ( member(I, Marques), nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S) ), Barrieres),
+    findall(I-T, ( nth1(I, Ss, S), \+ memberchk(I, Requis), \+ memberchk(I, Marques),
                    terme_englobant(Ms, Ss, Conjoints, Barrieres, S, T) ), Sous),
     findall([J|Js], ( member(J, Requis), findall(I, member(I-J, Sous), Js) ), Termes),
     findall(I, ( nth1(I, Ss, _), \+ memberchk(I, Requis), \+ memberchk(I-_, Sous) ), Hors).
@@ -491,9 +558,11 @@ propre(mot(_, F, _, _, _, _, _, _, _)) :- sub_atom(F, 0, 1, _, C), char_type(C, 
 segments(Ms, Ss) :- segments_(Ms, [], Ss0), exclude(==([]), Ss0, Ss).
 segments_([], Acc, [S]) :- reverse(Acc, S).
 segments_([M|Ms], Acc, [S|Ss]) :-
-    M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, W), memberchk(W, [',', ';', and, or, et, ou, '&']), !,
+    M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, W), separateur_de_segments(W), !,
     reverse(Acc, S), segments_(Ms, [], Ss).
 segments_([M|Ms], Acc, Ss) :- segments_(Ms, [M|Acc], Ss).
+
+separateur_de_segments(W) :- memberchk(W, [',', ';', and, or, et, ou, '&']).
 
 % Les segments d'une énumération, lus de la façon la plus exigeante quand la coordination est ambiguë (sûr d'abord) :
 %   - un segment « e.g. … » (un exemple) n'est pas une alternative ;

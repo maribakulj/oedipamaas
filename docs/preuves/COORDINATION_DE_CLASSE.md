@@ -51,9 +51,9 @@ La preuve du § 3 (1) vaut pour les lignes qui restent `compilee` avec la note. 
 | Exclusion | Ce que fait la règle | Raison |
 |---|---|---|
 | **A1** segment juxtaposé à la coordination (`H ≠ ∅`), segment rattaché sous un conjoint, ou terme dont aucun segment n'est lu | suffisante renforcée gardée quand deux termes au moins se lisent, ligne `partielle` | `coordination_incomplete` |
-| **A2** un « and », « et », « & » qu'aucune chaîne à coordinateur conjonctif ne couvre (un conjoint avant, un conjoint après) | ce « et » ne change pas la suffisante ; ligne `partielle` | `coordination_non_analysee` |
-| **A3, A12** conjoint d'une région de fréquence ou de facultatif (`necessaire_separee:regions_facultatives/3`, F-5 a) | retiré de sa chaîne : n'est jamais un terme ; un « et » de la région n'est pas soumis à A2. S'il reste deux termes hors de la région, ils sont exigés. Un segment retiré (sans autre conjoint) est juxtaposé à la coordination, de même qu'un segment qui ne dépend d'un terme qu'à travers lui, quel que soit le rattachement de l'analyse : `91E73` fr donne `sanctuaire ∨ (Deucalion ∧ Pyrrha)` | `coordination_incomplete` (A1) quand des termes restent exigés ; voir A13 |
-| **A13** une chaîne à coordinateur conjonctif, entre deux segments, dont un conjoint est dans une région de A3 (« X and sometimes Y ») | retrait seulement : la suffisante est celle que donnent les autres règles | `coordination_sous_frequence` |
+| **A2** un « and », « et », « & » qu'aucune chaîne à coordinateur conjonctif ne couvre (un conjoint avant, un conjoint après) | ce « et » ne change pas la suffisante ; ligne `partielle`. Un « et » écrit devant ou après un segment marqué relève d'A13, non d'A2 | `coordination_non_analysee` |
+| **A3, A12** segment marqué : un conjoint, ou tous ses mots pleins de tête (ceux dont la tête est hors du segment), dans une région de fréquence ou de facultatif (`necessaire_separee:regions_facultatives/3`, F-5 a), et aucun conjoint hors de la région | n'est jamais un terme ; juxtaposé à la coordination, de même qu'un segment qui ne dépend d'un terme qu'à travers lui : `91E73` fr donne `sanctuaire ∨ (Deucalion ∧ Pyrrha)`. Le rattachement que l'analyse donne au segment marqué n'y change rien : un « cc » d'une région, ou rattaché à un mot d'un segment marqué, est ignoré, et la liste lit dans le texte le coordinateur écrit devant le segment marqué, hors région (le « ou » de « with or without » et de « or not » est un marqueur, pas un coordinateur). S'il reste deux termes, ils sont exigés ; une liste dont le seul « et » est dans la région reste lue en union | `coordination_incomplete` (A1) quand des termes restent exigés ; voir A13 |
+| **A13** un « et » a un conjoint sous une marque (« X and sometimes Y ») : une chaîne conjonctive entre deux segments en a un dans la région ; ou un « et » est écrit devant ou après un segment marqué ; ou un segment marqué est mis à part d'une coordination lue | retrait seulement : la suffisante est celle que donnent les autres règles | `coordination_sous_frequence` |
 | **A4, A11** genre dont la définition a des unités hors de la partie propre (aspects de gabarit, parenthèses, héritage) | ligne **entièrement hors domaine** : suffisante et définition inchangées, ni conjonction, ni note, ni raison de la coordination | aucune |
 | **R3 a, b, c** | abstention : suffisante inchangée, ligne `partielle` | `portee_coordination_ambigue`, `coordination_sous_exception`, `coordination_figee` |
 | **R4** juxtaposition sans coordinateur | inchangée | aucune |
@@ -61,8 +61,8 @@ La preuve du § 3 (1) vaut pour les lignes qui restent `compilee` avec la note. 
 
 **Ce que A1, A2, A11 et A13 garantissent.** Sur une ligne `compilee` qui porte la note, `H` est vide, chaque terme est un
 seul segment porteur d'un conjoint, chaque terme a une lecture, chaque « et » du texte (hors région de A3) est couvert par
-une chaîne conjonctive, aucune chaîne conjonctive n'a de conjoint dans une région de A3, et un genre n'a aucune unité hors
-de la partie propre. Un segment que l'analyse laisse hors de la chaîne est signalé (A1), de même qu'un « et » qu'aucune
+une chaîne conjonctive, aucune chaîne conjonctive n'a de conjoint dans une région de A3, aucun segment marqué n'est mis à
+part, aucun « et » n'est écrit à côté d'un segment marqué, et un genre n'a aucune unité hors de la partie propre. Un segment que l'analyse laisse hors de la chaîne est signalé (A1), de même qu'un « et » qu'aucune
 chaîne ne couvre (A2) et qu'une chaîne sous fréquence ou possibilité (A13).
 
 **A11 retire tout, y compris les raisons.** Un genre hors domaine reste tel qu'avant la règle : s'il était `compilee` en
@@ -145,7 +145,8 @@ de la seconde revue : « landscapes and seascapes » avec un aspect « portraits
 
 | Lieu | Rôle |
 |---|---|
-| `definitions:analyser_coordination/5` | chaînes, abstentions, régions facultatives, termes, segments juxtaposés, « et » non couverts, chaînes sous fréquence |
+| `definitions:analyser_coordination/5` | chaînes, abstentions, régions facultatives, termes, segments juxtaposés, « et » non couverts, « et » sous fréquence |
+| `definitions:segments_marques/4`, `chaines_hors_des_marques/7` | A12, A13 : les segments marqués ; les chaînes lues sans dépendre de leur rattachement |
 | `definitions:genre_hors_domaine/2` | A11 : les genres qui ont des unités hors de la partie propre |
 | `necessaire_separee:regions_facultatives/3` | les régions de fréquence et de facultatif (lecture seule de la table de F-5 (a)) |
 | `definitions:definition/3` | un groupe exigé par terme |
