@@ -1,9 +1,12 @@
-# Le sens d'un mot de libellé fixé par l'arbre, puis confronté au texte (note de conception 0.1, 26/12)
+# Le sens d'un mot de libellé fixé par l'arbre, puis confronté au texte (note de conception 0.2, 26/12)
 
 **Statut.** Spécification, écrite par l'architecte formel. Rien n'est implémenté ni branché. Le noyau, le vérificateur,
 l'oracle et l'interpréteur de référence ne changent pas. **Origine.** La PR #137 (`docs/mesures/REJEU_B2_LESK_2512.md`,
 § 5, branche `claude/rejeu-lesk-resultat`) montre que, dans une `couverture`, le sens du mot du libellé n'est pas fixé,
-si bien que tout sens du texte convient. **Cadre.** Les principes 1.1 et 1.2 (`docs/PRINCIPES_INTERPRETATION.md`, § 3) ;
+si bien que tout sens du texte convient. *Révision 0.2 (26/12), après la revue indépendante de la PR #137* : les
+couvertures ne sont pas « la moitié des erreurs de sens », mais 9 sur 55 (15 avec les mixtes), et trois des cinq
+exemples de la PR #137 sont des `chemin` depuis un autre mot du texte. Le § 6 compte ce que chaque côté, libellé ou
+texte, peut corriger ; **le côté texte pèse plus, et doit être mené en parallèle**, non après. **Cadre.** Les principes 1.1 et 1.2 (`docs/PRINCIPES_INTERPRETATION.md`, § 3) ;
 les arbitrages Q-A à Q-H (`docs/ETAPE2_SENS_LIBELLES.md`, § 10.1, branche `claude/etape2-sens-libelles`) ; le voisinage N
 du même document (§ 4.9.2), repris tel quel.
 
@@ -88,8 +91,9 @@ point qui a une hypothèse H_b. Le noyau accepte déjà un concept (étape 2, §
 Plusieurs points : la passe 2 les substitue tous, `contraire` cite leur conjonction. **Le statut ne change pas** (celui
 de la passe 1) ; les preuves de passe 2 s'y joignent, avec H_b et `choix(p, {s*})`, puisque ⊥ reste possible. Un code
 compatible reste **`conditionnel`** sous H_b. Il ne deviendrait `etabli` qu'avec trois conditions étrangères à cette
-note : H_b établie pour sa branche (D-2), l'inventaire du libellé clos dans un périmètre justifié (Q-C, autre fil), le
-côté du texte certain. En français, rien de cela en V1 (T4). Il gagne seulement une preuve où le sens du libellé est
+note : H_b établie pour sa branche (D-2), l'inventaire du libellé clos dans un périmètre explicite et évalué
+indépendamment (CLO-26), le côté du texte certain. Aucune clôture n'est déclarée au 26/12 ; sans clôture française, rien
+n'est `etabli` pour une description française (T4). Il gagne seulement une preuve où le sens du libellé est
 explicite et cité ; `compatible_direct`, il ne dépend plus du sens du texte.
 
 ### 2.5 La confrontation au texte
@@ -100,8 +104,9 @@ texte ne fait que **préférer** : B2 ou Lesk choisit la preuve affichée et pos
 - **Seul chemin par un sens du texte qui n'atteint pas s\*** : aucune preuve en passe 2, le code est `contraire`. Il
   reste émis, même statut ; ses preuves citent une lecture du libellé contraire à H_b, nommée. Rien n'est retiré
   (principes 1.1, Q-A, Q-B).
-- **Même lemme dans le texte et le libellé** (les cinq exemples de la PR #137) : si le mot du texte a aussi le sens s\*,
-  le code devient `compatible_par_lecture`. La couverture silencieuse cède la place à une lecture du texte visible et
+- **Même lemme dans le texte et le libellé** (deux des cinq exemples de la PR #137, « mistress » et « nursery » ; les
+  trois autres, « avocat », « opération » et « pièce », sont des `chemin` depuis un autre mot du texte, § 6) : si le mot
+  du texte a aussi le sens s\*, le code devient `compatible_par_lecture`. La couverture silencieuse cède la place à une lecture du texte visible et
   citée, condition pour qu'une préférence du texte joue (aucune couverture n'était rétrogradable, REJEU § 2). L'arbre
   fixe le libellé, à titre d'hypothèse ; le texte reste ouvert.
 
@@ -169,6 +174,73 @@ codes jugés à l'aveugle.
 **(A)** Rien en V1 : H_b reste une hypothèse. **(B)** Une mesure qualifiée au niveau A, par jugements de modèle, sur un
 tirage aveugle de la branche. **(C)** Une contre-annotation humaine (`docs/QUALIFICATION_HUMAINE.md`). Sous (B) ou (C),
 H_b devient certaine dans sa branche, sans donner aucun code `etabli` tant que l'inventaire du libellé n'est pas clos
-dans un périmètre justifié (Q-C, autre fil) ; en français, aucun en V1 (lecture (a) de Q-C′).
+dans un périmètre explicite et évalué indépendamment (CLO-26, qui tranche Q-C′) ; aucune clôture n'est déclarée au
+26/12.
 
 Ne relèvent pas de la propriétaire : les seuils du § 4 (orchestrateur) et le dénombrement préalable du côté codage.
+
+## 6. Ce que chaque côté peut corriger
+
+**Source.** Les 55 erreurs de sens (S1 46, S2 9) des 160 faux de l'étape 0 : les causes adjugées
+(`/mnt/project-files/causes_2512/causes_adjugees.json`) et le type de preuve de chaque fiche
+(`/mnt/project-files/classement_propositions_2512/comptes.txt`, « S2 et S1 : détail »). La pondération est celle de
+`docs/mesures/CAUSES_FAUX_ETAPE0_2512.md` (le nombre de faux jugés de la case, divisé par 20 ; puis les deux langues
+dans les proportions de la colonne « ensemble ») : les poids, retrouvés à partir du tableau publié, redonnent ses 45 %
+pour la famille « sens ». Les parts pondérées sont indicatives, pour les raisons que ce document donne (poids
+d'inclusion de E11 non appliqués, 37 faux français hors des quatre cases).
+
+**Les chiffres rectifiés (revue de la PR #137, B1 et B2).**
+- Les **couvertures** seules sont 9 erreurs de sens sur 55 (16 %), 15 sur 55 (27 %) avec les mixtes ; pondéré, 4 % des
+  erreurs de sens (7 % avec les mixtes). La PR #137 en disait « la moitié ».
+- Les **9 S2 sont toutes à `chemin`**.
+- « avocat », « opération » et « pièce » (de monnaie) **ne sont pas des couvertures** : leurs preuves sont des `chemin`
+  depuis un autre mot du texte (« bouche », « socle », « théâtre »). Trois de ces fiches (« avocat » et les deux
+  « opération ») sont même rétrogradées par la règle « alt », alors que la PR #137 disait qu'aucun choix de sens côté
+  texte ne pouvait les écarter. Des
+  cinq exemples, seuls « mistress » et « nursery » sont des couvertures.
+- La part anglaise des erreurs de sens pondérées est d'environ 53 % (48 % pour S1 seul), non 57 % : 57,3 % est la part
+  du sens **dans les erreurs anglaises**. Pour l'ensemble des erreurs, le français en porte environ 58 %.
+
+**Le partage.** Le côté **libellé** fixe le sens du mot du libellé (§ 2) : il peut corriger une erreur S2, et une S1
+dont la preuve est une couverture, puisque alors tout sens du texte atteint le libellé et que le sens fixé tranche. Le
+côté **texte** est nécessaire pour une S1 à `chemin` : la preuve passe par un sens précis d'un mot du texte, souvent
+d'un autre mot que le lemme du libellé, et fixer le libellé ne l'atteint pas si ce sens mène au bon sens du libellé.
+
+| erreurs de sens (55) | fiches | brut | pondéré (part des erreurs de sens) |
+|---|---|---|---|
+| **côté libellé seul** : S2 (toutes à `chemin`) et S1 en couverture | 9 + 9 = 18 | 33 % | 24 % (S2 20 %, couvertures 4 %) |
+| S1 mixtes (couverture et `chemin` dans la même preuve) | 6 | 11 % | 3 % |
+| **côté texte** : S1 à `chemin` | 31 | 56 % | 73 % |
+| dont : un classeur avait coté S2, la règle d'adjudication a retenu le texte (toutes en français) | 7 | 13 % | 18 % |
+
+**Les bornes.** Les 7 S1 à `chemin` cotées S2 par un classeur (la règle « S2 contre S1 : la cause la plus en amont,
+celle du texte ») et les 6 mixtes peuvent relever des deux côtés. En les donnant toutes au libellé, le côté libellé
+monte au plus à 31 sur 55 (56 %), **45 %** pondéré ; le côté texte descend au moins à 24 sur 55 (44 %), **55 %**
+pondéré. En les donnant toutes au texte, il monte à 37 sur 55 (67 %), 76 % pondéré. **Pondéré, le côté texte pèse
+plus que le côté libellé quelle que soit l'attribution des cas mixtes ou disputés** ; en brut, il pèse plus sous
+l'adjudication publiée (31 contre 18). Ce sont des bornes supérieures de ce que chaque côté *pourrait* corriger : le
+côté libellé ne fixe un sens que sous F1 à F3, et peu de points le seront (§ 3) ; aucun des deux côtés ne retire un code
+sous D-1 (A), il ne fait que le classer.
+
+**Conséquence pour l'ordre des travaux.** Le côté texte pèse plus pour la justesse. Il doit donc être **mené en
+parallèle** du côté libellé, et non après lui. Les deux sont indépendants (H_b ne dépend d'aucune description, D7),
+et la passe 2 (§ 2.4) accueille un sens du texte comme un sens du libellé.
+
+**En quoi le côté texte diffère de Lesk, qui a échoué** (PR #137 : critère non atteint, classement non retenu).
+- *Lesk choisit, le côté texte confronte.* B2-Lesk ordonne les sens de chaque mot du texte par un recouvrement de gloses
+  et en préfère un ; il ne répond qu'à « quel sens est le plus probable ». Le côté texte pose une question formelle,
+  pour le seul mot du texte qui porte un `chemin` vers le code : le contexte de la description relie-t-il, par le
+  voisinage N, un seul sens de ce mot, dans chaque lecture (les conditions F1 à F3 du § 2.2, lues sur la description) ?
+  Sinon, rien n'est fixé. Il n'y a ni score, ni seuil, ni premier sens par défaut.
+- *Les voisins ne sont pas séparés.* Le classement par Lesk rétrogradait trop de justes (mesure 2 de la PR #137) ; la
+  cause de ces rétrogradations n'est pas mesurée, et, en anglais, elles viennent de B2 (le rang de traduction), non de
+  Lesk (revue de la PR #137, constats mineurs). F2 refuse toute fixation entre deux sens voisins, ce qui écarte la
+  polysémie régulière, où un choix serait le plus souvent arbitraire.
+- *Le résultat est une hypothèse citée, et ⊥ reste possible.* Un sens du texte fixé ainsi serait une hypothèse
+  `sens_suppose`, de fondement `hypothese`, citée dans la preuve, comme H_b (§ 2.3) ; il ne retire aucun sens du domaine
+  et ne change aucun statut. Lesk, une préférence, changeait la preuve affichée, la qualification de 720 codes français
+  et le comportement sous budget (revue de la PR #137, I2), sans rien qui se lise dans le statut ; le côté texte
+  donnerait une strate (§ 2.4), lisible et testable.
+- *Ce qui reste à prouver.* Rien ne garantit que ce critère fasse mieux que Lesk : il se mesure, avec un critère fixé
+  avant, sur un tirage neuf. Les 195 justes de la mesure de la PR #137 ont déjà servi au diagnostic et ne sont pas
+  aveugles (revue de la PR #137, I3). Sa spécification est à écrire sur le modèle des § 2 et § 4 de cette note.
