@@ -3,7 +3,7 @@
 Cause D1 des 160 codes faux de l'étape 0 (29 fiches sur 160, environ 10 % des erreurs pondérées, `CAUSES_FAUX_ETAPE0_2512.md`) :
 un « and/et » d'un libellé de classe était compilé en disjonction (`un_de`), selon la convention « une classe est l'union de
 ses têtes », qui n'est qu'une hypothèse depuis la décision Q-A (option C) du 25/12. Spécification et amendements :
-`/mnt/project-files/coord_classes_2512/` (SPEC v0.2, AMENDEMENTS A1 à A21) ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md` ;
+`/mnt/project-files/coord_classes_2512/` (SPEC v0.2, AMENDEMENTS A1 à A22) ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md` ;
 revues `docs/revues/COORDINATION_DE_CLASSE.md`.
 
 ## Règle
@@ -16,11 +16,15 @@ revues `docs/revues/COORDINATION_DE_CLASSE.md`.
   de la ressource, coordination incomplète (juxtaposition ou terme hors de la chaîne), « et » sans analyse, « et parfois ».
 - Hors domaine, inchangés : juxtaposition par virgule seule (apposition), genres à gabarit, régions de fréquence.
 
-- Un libellé qui porte à la fois un comitatif (« with », « avec ») et une coordination est tenu pour ambigu (A21, qui
-  remplace A18) : abstention `coordination_portee_comitative`, union, ligne `partielle`.
+- Un libellé qui porte à la fois un comitatif (« with », « avec ») et une coordination, et où une virgule ou un
+  point-virgule **non suivi d'un coordinateur** ouvre un autre segment après le comitatif, est tenu pour ambigu (A21,
+  restreint par A22 D1 ; la condition se lit sur le texte) : abstention `coordination_portee_comitative`, union, ligne
+  `partielle`. Sinon la règle s'applique (« père avec son fils et sa fille » exige les trois).
 - Un dépendant placé hors de l'étendue d'une coordination et rattaché à un seul terme (A19) est distribué à chaque terme :
   « roses et lys dans un vase » exige le vase des roses et des lys (classes seulement), sauf à un terme qui a déjà un
-  dépendant de même étiquette UD (A20 b).
+  dépendant de même étiquette UD (A20 b) : le partage ainsi bloqué est dit (`partage_non_distribue`, A22 D2). Ce que le
+  dépendant apporte est seul ajouté au terme tel qu'il est compilé (A22 C1) et, pour un terme à plusieurs alternatives
+  qui le reçoit, dans chaque alternative (C2).
 
 ## Effet sur les définitions (base de référence de main 7148226b, 81 394 lignes)
 
@@ -156,17 +160,96 @@ Flux (extraits de la CI), contre l'état avec A18 et A19 : **six codes reviennen
   (`45C2` en) n'exige plus « military » de l'équipement. Toutes `partielle`. Cette relecture des 44 lignes n'est pas
   exhaustive.
 
+## Ce qu'A22 change (contre l'état avec A20 b) et A21)
+
+Base reconstruite avec la règle, même base de référence. 151 lignes sur 81 394 (78 en, 73 fr) : 95 suffisantes, 56 lignes
+où seules les raisons changent. Aucun statut ne change, aucun gain de `compilee`, nécessaire inchangée, typage de K
+identique hors la ligne de version. Une ligne relevant de plusieurs points est comptée une fois, sous leur combinaison.
+
+| Point | en | fr | Effet |
+|---|---|---|---|
+| D1 seul | 23 | 19 | l'abstention comitative est levée, la règle s'applique (suffisante renforcée) |
+| D1 et D2 | 3 | 2 | levée, avec un partage bloqué |
+| D2 seul | 28 | 27 | raison `partage_non_distribue` ajoutée, suffisante inchangée |
+| D2 et C1 | 0 | 12 | raison ajoutée, condition distribuée reprise sans relecture des noms |
+| C1 seul | 23 | 9 | condition distribuée : le terme compilé garde ses listes de noms |
+| C2 | 1 | 3 | condition posée dans chaque alternative, sur son référent (`33C89` fr, `73A221` en, `91C2` fr, `92L714` fr) |
+| raisons seules (autre langue) | 0 | 1 | `73G221` fr : `divergence_des_langues` disparaît, la ligne en n'étant plus abstenue |
+
+Définitions : 53 changées (30 en, 23 fr), toutes par D1, statuts inchangés. Aucune suffisante parmi les 1 655 lignes
+touchées ne porte deux noms d'une même variable dont l'un restreint l'autre (44 lignes en v0.8, revue) ; les 4 lignes où
+une condition reçue restait à côté d'une alternative ne l'ont plus.
+
+**Lignes `coordination_portee_comitative`** (8, toutes `partielle`) :
+
+- en : `11U4`, `71C1311`, `71D178`, `71F512`, `71M63`, `73B83211` ;
+- fr : `42B741`, `71C1311`.
+
+**Lignes `partage_non_distribue`** (72, toutes `partielle` ; sous-compte publié de la remesure, D2) :
+
+- en (31) : `11I4262`, `11P911`, `12B7`, `12D`, `12E7`, `12F7`, `12H7`, `12R7`, `12S7`, `31E113`, `32B382`, `45C2`, `71A`,
+  `71D182`, `71K21351`, `71P12`, `71Q7`, `71R11`, `71S226`, `71U431`, `73C72311`, `73C819`, `73C827`, `73C835`, `73C847`,
+  `73C865`, `73C879`, `73C88`, `73G57`, `94F54`, `94H2453` ;
+- fr (41) : `11I4262`, `12A6`, `13A37`, `31A254`, `44E5`, `46A23`, `46A6`, `47K1`, `71A`, `71A3212`, `71B4221`, `71E1212`,
+  `71G1161`, `71H871`, `71Q7`, `71S226`, `73B83211`, `73C72116`, `73C841`, `73C8411`, `73D6716`, `73G57`, `91B1114`,
+  `92B1224`, `92B14`, `92B24`, `92B323`, `92B34`, `92B44`, `92B54`, `92C44`, `92D14`, `92D414`, `92G44`, `92H14`, `92L14`,
+  `92L54`, `94M4`, `94P4`, `94R4`, `96A4`.
+
+## État avec A22, contre l'union d'avant la règle (main)
+
+1 655 lignes changées (836 en, 819 fr) ; 60 restent `compilee` avec la note (32 en, 28 fr) ; `11P31521` (en, fr) passe de
+`compilee` à `partielle` ; aucun gain ; aucune raison retirée ; nécessaire inchangée. Statuts après (en / fr) : `compilee`
+5 117 / 4 706, `partielle` 27 260 / 27 584, `invalide` 338 / 335, `non_prise_en_charge` 7 996 / 8 058.
+
+| Raison ou note ajoutée (lignes) | en | fr |
+|---|---|---|
+| `renforcee(coordination_de_classe)` | 787 | 784 |
+| `coordination_incomplete` | 110 | 114 |
+| `partage_non_distribue` | 31 | 41 |
+| `coordination_non_analysee` | 9 | 8 |
+| `coordination_portee_comitative` | 6 | 2 |
+| `coordination_figee` | 7 | 0 |
+| `coordination_sous_frequence` | 2 | 5 |
+| `coordination_sous_exception` | 1 | 5 |
+| `portee_coordination_ambigue` | 1 | 1 |
+
+Inclusion des suffisantes changées dans celles de main : `inclusion.pl` (K `d30`), 1 571 suffisantes : 1 569 « oui », 0
+« non », 2 « indetermine » (`12I213`, `12I6` en, antérieurs). Contrôle syntaxique : 1 571 sur 1 571. `joindre.pl` : 60
+`compilee` notées, aucune hors du domaine prouvé ; aucune raison de coordination sur une ligne `compilee`. A1 : 224 lignes
+(212 avec A21). A8 : 1 571 suffisantes renforcées, dont 178 (5 `compilee`) contiennent un type absent des ressources.
+A11 : index et définitions hors domaine inchangés.
+
+Flux (extraits de la CI), contre la rédaction avec A20 b) et A21 : **aucun code ne change** (seul `versions.base`
+diffère) ; neuf lignes d'index des extraits diffèrent (`31A254` fr par D1 et D2, huit autres par la seule raison
+`partage_non_distribue`) ; contre l'arbre d'avant le lot, 116 codes retirés, 19 changés, aucun ajouté.
+
+**Défavorable.**
+- **D1 lit la seule ponctuation** : 47 lignes à comitatif quittent l'abstention et exigent tous leurs termes ; `11U4` en et
+  `73B83211` en la gardent parce qu'un autre segment suit la virgule.
+- **Cinq lignes hors de la règle retrouvent des définitions renforcées** (`25FF952`, `92BB321` en, `31AA254` fr, lettres
+  doublées, `non_prise_en_charge` ; `83(OVID, Metamorphoses XIV:772-804)` en et fr, compilée par gabarit) : leurs requêtes
+  ne changent pas, et c'était l'état d'avant A21.
+- **D2 marque aussi des libellés où aucun partage n'était attendu** (`46A6` fr, « conseils d'administration et comité de
+  direction »). Sur la base intégrale les 72 lignes étaient déjà `partielle` ; une compilation d'une seule langue, sans
+  `divergence_des_langues`, passe `46A6` fr de `compilee` à `partielle`.
+- **Sept lignes gardent à côté d'une disjonction** ce que la compilation ne lit pas du dépendant du porteur (`11P31`,
+  `43A425`, `71F61`, `71U431`, `73F`, `94L3112` en, `94L3112` fr ; `partielle`) : la condition y est plus faible que posée
+  dans l'alternative (preuve § 3 (5)).
+- **A20 b) retire toujours les partages que le libellé dit** (ci-dessous) ; `partage_non_distribue` les nomme.
+- **Les six codes de `42B741` fr restent sans témoin d'enfant** (abstention maintenue).
+
 ## Effet sur les codes
 Mesuré par le banc comparatif sur des notices réelles de la campagne B (26/12, avant A16 ;
 `/mnt/project-files/coord_classes_2512/mesure_banc_2612/MESURE_D1_2612.md`) : codes faux évités et codes justes perdus
 par langue et par case de preuve ; le critère 1 du § 5 de la spécification n'y était pas tenu (libellés à alternatives
 séparées par une virgule), ce qui a donné A16. La mesure de la v0.6 (après A16 ;
-`mesure_banc_v06_2612/MESURE_D1_V06_2612.md`) a donné A18 et A19. **Elle n'a été rejouée ni après A18 et A19, ni après A20 et A21.**
+`mesure_banc_v06_2612/MESURE_D1_V06_2612.md`) a donné A18 et A19. **Elle n'a été rejouée ni après A18 et A19, ni après A20 à A22.**
 Repère des tests : « Le Sacrifice d'Isaac » perd trois codes conditionnels (11I6111, 71C25, 71C25212), jugés faux en revue.
 
 ## Limites
 - A16 ne distingue pas une coordination emboîtée d'une juxtaposition de coordinations (ci-dessus).
-- A21 ne regarde pas où est le comitatif ; A20 b) juge le parallélisme sur la seule étiquette UD (ci-dessus).
+- A21, restreint par A22, ne lit que la virgule ou le point-virgule libres après le comitatif ; A20 b) juge le
+  parallélisme sur la seule étiquette UD (ci-dessus).
 - Un dépendant lui-même coordonné n'est distribué que par son premier membre : « positions et gestes des bras et des
   mains » lie les bras aux positions, pas les mains.
 - La juxtaposition sans coordinateur (1 800 lignes en, 1 684 fr ; 116 et 91 `compilee`) reste lue en union : la
