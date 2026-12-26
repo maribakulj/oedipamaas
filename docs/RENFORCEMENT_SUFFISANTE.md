@@ -36,6 +36,11 @@ Le registre est vide à l'introduction : aucune règle de renforcement n'existe 
 cinq conditions de F-4 (preuve écrite et revue, tests écrits avant, contrôles mécaniques, mesure sur la partition de
 développement, statut au plus `etablissable`).
 
+**Règles inscrites.** `coordination_de_classe` (26/12) : un « and/et/& » d'un libellé de classe ou de genre exige ses
+termes ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md`, revues `docs/revues/COORDINATION_DE_CLASSE.md`, mesures dans
+`docs/mesures/COORDINATION_DE_CLASSE_2612.md`. Plafond `etablissable` (R4). La limite du § 5 bis sur la raison
+d'exploitabilité reste sans effet tant qu'aucune famille n'est justifiée (gel A8).
+
 **R3. Pas de repli silencieux.** Une compilation qui porterait `renforcee(R)` avec `R` absent du registre est une
 erreur du compilateur : elle lève une exception nommée, elle ne devient ni `compilee` ni `partielle` en silence. Un
 contrôle mécanique vérifie que chaque `Preuve` du registre existe dans le dépôt et que chaque `Revue` est non vide.
