@@ -1329,8 +1329,9 @@ résultats négatifs sont documentés. Les questions Q-A à Q-G sont celles de `
 ## XXII. Arbitrages et orientations du 26/12
 
 Message de la propriétaire du 26/12, 1 h 44 UTC, en réponse au bilan du 25/12. Il répond à trois questions formulées
-le 25/12 : l'extension du noyau aux relations entité–événement (prépositions) ; Q-H, la version d'un libellé qui fait foi
-quand le français et l'anglais divergent (exemple « howdah » et « palanquin », 46C1316141) ; la voie vers des codes
+le 25/12 (*glose de l'orchestrateur :* options telles que le coordinateur les a posées ; le message ne les recopie pas) : l'extension du noyau aux relations entité–événement (prépositions) ; Q-H, la version d'un libellé qui fait foi
+quand le français et l'anglais divergent (exemple « howdah » et « palanquin », 46C1316141), avec trois options (A, toutes les versions doivent établir le
+code ; B, une version suffit ; C, fidélité déclarée version par version selon une provenance vérifiable) ; la voie vers des codes
 certifiés sans clôture des inventaires de sens, avec trois options (A, clôture déclarée dans un périmètre explicite avec
 erreur mesurée ; B, liens employés seulement dans les preuves qui tolèrent une inclusion ; C, relecteur). Tous les points
 ci-dessous : **auteur :** propriétaire ; **état :** décidée.
@@ -1341,17 +1342,17 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
 - L'extension doit répondre à un **besoin général d'expressivité** du langage de représentation, non à la seule
   récupération de définitions Iconclass. Les 503 définitions supplémentaires potentiellement exploitables sont un résultat
   encourageant, mais ne sont pas le seul critère de décision.
-- Conditions exigées : une formalisation explicite de la nouvelle expressivité ; la conservation des garanties logiques
+- Ses souhaits : une formalisation explicite de la nouvelle expressivité ; la conservation des garanties logiques
   existantes ; des contre-modèles et des tests indépendants ; une vérification de la compatibilité avec les anciennes
   représentations ; une mesure des effets sur des descriptions réelles.
-- Il faut pouvoir **distinguer les différents rôles associés à un événement**, sans réduire tous les compléments à des
+- Il faut notamment pouvoir **distinguer les différents rôles associés à un événement**, sans réduire tous les compléments à des
   relations sémantiques interchangeables.
 - *Exécution (intégration, glose de l'orchestrateur) :* la PR de l'extension n'est fusionnée qu'une fois ces cinq
   conditions remplies et documentées, après une revue Opus ciblée (modification du noyau).
 
 ### VER-26. Versions divergentes des libellés (Q-H)
 - **Option A comme solution conservatoire** (toutes les versions doivent établir le code), **puis option C comme
-  orientation de fond** (fidélité déclarée version par version selon une provenance vérifiable).
+  orientation de fond** (fidélité déclarée version par version selon une provenance vérifiable). L'option B (une version suffit) n'est pas retenue.
 - L'anglais ne doit pas devenir implicitement la langue de référence au seul motif que les ressources lexicales anglaises
   sont plus riches. Les versions linguistiques sont des **sources de connaissances**, dont la fidélité, la provenance et
   les éventuelles divergences sont représentables.
@@ -1360,20 +1361,23 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
   autorité.
 - Il faut distinguer une divergence véritable d'une simple absence d'information : **l'absence d'une information ne
   constitue pas sa réfutation**.
+- *Glose de l'orchestrateur :* prolonge MUL-25 (aucune langue de référence, divergences représentables).
 
 ### CLO-26. Exhaustivité des inventaires et premiers codes certifiés
 - **Option A validée dans des périmètres explicitement définis et indépendamment évalués**, et **option B lorsque les
   garanties formelles permettent de l'appliquer**.
 - Distinguer : la validité formelle d'une conclusion relativement à une base de connaissances ; la fiabilité empirique
-  des connaissances et des hypothèses utilisées ; l'exhaustivité absolue des connaissances lexicales. Cette dernière n'est
-  pas un objectif réaliste pour un système généraliste de traitement du langage naturel.
+  des connaissances et des hypothèses utilisées ; l'exhaustivité absolue des connaissances lexicales. Cette dernière ne lui
+  semble pas constituer un objectif réaliste pour un système généraliste de traitement du langage naturel.
 - Produire des résultats fiables à partir de **périmètres délimités et qualifiés**, sans prétendre à une connaissance
   exhaustive du langage.
 - **Refus de toute déclaration de clôture arbitraire** visant simplement à débloquer la certification : le périmètre, la
   justification, la méthode de qualification et les limites doivent être explicites. Les clôtures admises restent
   **révisables** lorsque de nouvelles connaissances apparaissent.
-- La relecture humaine peut apporter une validation supplémentaire, mais ne devient pas une condition systématique de
-  construction des ressources.
+- La relecture humaine (option C) peut apporter une validation supplémentaire, mais ne doit pas devenir une condition
+  systématique de construction de l'ensemble des ressources.
+- *Glose de l'orchestrateur :* voir aussi E2-25 (Q-C, clôture justifiée dans un périmètre explicite) ; CLO-26 ne tranche
+  pas CLO-1 (raisonner relativement au périmètre d'une clôture), qui reste ouverte.
 
 ### CONS-26. Conservation des données et clés
 - **Principe validé** : chiffrement et séparation des clés du projet.
@@ -1385,33 +1389,36 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
   réalisée avec succès.
 
 ### DOC-26. PR documentaires
-- Les deux PR documentaires (rejeu de Lesk et architecture multilingue) peuvent être ouvertes et fusionnées selon la
+- Les deux PR documentaires peuvent être ouvertes et fusionnées selon la
   politique d'intégration (INT-20b), à condition qu'elles respectent les arbitrages rendus et ne modifient pas de nouvelles
   garanties scientifiques sans validation.
-- Les décisions documentaires et techniques réversibles relèvent de l'autonomie des agents (confirme CONS-25).
+- Les décisions documentaires et techniques réversibles relèvent de l'autonomie des agents.
+- *Glose de l'orchestrateur :* il s'agit des PR du rejeu de Lesk et de l'architecture multilingue ; le point confirme
+  CONS-25.
 
 ### RNG-26. Coût computationnel et sortie à deux rangs
 - Le gain de précision du premier rang est encourageant ; le coût de la sortie complète à deux passes mérite une
   attention particulière.
 - Distinguer clairement **un mode opérationnel**, qui n'emploie que le premier rang et déclare explicitement que les
   propositions du second rang n'ont pas été calculées, et **un mode exploratoire**, qui produit les deux rangs.
-- Ne pas imposer systématiquement une seconde exécution coûteuse pour des propositions dont la précision mesurée est de
-  1,1 %.
-- À terme, étudier la production des deux rangs au cours d'un même raisonnement (représentation factorisée des preuves,
-  recherche tenant compte de la qualité des prémisses), sans sacrifier les garanties logiques.
+- Il ne lui paraît pas souhaitable d'imposer systématiquement une seconde exécution coûteuse pour produire des
+  propositions dont la précision mesurée est de 1,1 %.
+- À terme, étudier la possibilité de produire les deux rangs au cours d'un même raisonnement, notamment par une
+  représentation factorisée des preuves ou une recherche tenant compte de la qualité des prémisses, sans sacrifier les
+  garanties logiques.
 
 ### PRI-26. Priorités scientifiques
-- Concentrer les efforts sur les problèmes linguistiques et sémantiques fondamentaux : la désambiguïsation lexicale ; les
+- Les résultats de l'analyse des 160 erreurs confirment qu'il faut désormais concentrer les efforts sur les problèmes linguistiques et sémantiques fondamentaux : la désambiguïsation lexicale ; les
   structures argumentatives et les rôles sémantiques ; la coordination ; les relations entre individus ; la distinction
   entre figuration, mention, négation et hypothèse ; les relations d'équivalence, de généralisation et de spécialisation
   entre concepts.
-- L'échec de Lesk sur les codes produits ne conduit pas à abandonner la désambiguïsation : **comprendre pourquoi les gains
+- L'échec de Lesk sur les codes produits ne doit pas conduire à abandonner la désambiguïsation : **comprendre pourquoi les gains
   observés sur la sélection des sens ne se traduisent pas en améliorations des classifications**.
-- Les corrections qui introduisent des **pertes de rappel injustifiées, notamment la PR #132, ne sont pas fusionnées**
+- Les corrections qui introduisent des **pertes de rappel injustifiées, notamment dans la PR #132, ne doivent pas être fusionnées**
   avant la résolution des problèmes identifiés.
 - Le prochain objectif demeure un **premier ensemble substantiel de codes certifiés**, avec une précision qualifiée, un
   rappel mesuré et un coût computationnel raisonnable.
-- Œdipamaas reste un moteur généraliste de raisonnement linguistique et sémantique, hors ligne, sans LLM à l'exécution et
+- Œdipamaas doit rester un moteur généraliste de raisonnement linguistique et sémantique, hors ligne, sans LLM à l'exécution et
   sans accumulation de règles ad hoc propres à Iconclass.
 
 ---
@@ -1438,7 +1445,7 @@ Questions du bilan du 16/12 tranchées depuis :
 | F-12.lecture | F-12 | 17/12 |
 | Q-A, Q-B, Q-C, Q-D, Q-E, Q-F, Q-G (étape 2, `docs/ETAPE2_SENS_LIBELLES.md`) | E2-25 | 25/12 |
 | QC-4 : objectifs progressifs de rappel, de couverture et de volume | QC-4 | 25/12 |
-| extension du noyau aux relations entité–événement (prépositions) | NOY-26 : principe validé, fusion sous cinq conditions | 26/12 |
+| extension du noyau aux relations entité–événement (prépositions) | NOY-26 : principe validé, avec cinq exigences | 26/12 |
 | Q-H : version d'un libellé qui fait foi quand les versions divergent | VER-26 : A à titre conservatoire, puis C | 26/12 |
 | codes certifiés sans clôture des inventaires de sens (options A, B, C) | CLO-26 : A dans des périmètres explicites et évalués indépendamment, B quand les garanties le permettent | 26/12 |
 | modes de la sortie à deux rangs | RNG-26 : mode opérationnel (premier rang seul, déclaré) et mode exploratoire | 26/12 |
