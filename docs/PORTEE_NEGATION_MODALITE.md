@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.4, 26/12, projet ; I et III prêts à implémenter)
+# La portée de la négation et de la modalité (spécification 0.5, 26/12, projet ; I et III prêts à implémenter)
 
 ## 1. Le principe
 
@@ -108,12 +108,11 @@ langue, et ces cas n'en sont que des exemples. Aucune règle n'est écrite avant
   Si le cas de l'audit se reproduit, le défaut est dans la lecture (coréférence ou portée) ou dans la définition
   compilée, et non dans le noyau. La reproduction le dira.
 
-### Mise en œuvre de I et III (0.4, d'après le diagnostic et la relecture du 26/12)
+### Mise en œuvre de I et III (0.5, d'après le diagnostic et deux relectures du 26/12)
 
 **Ce paragraphe remplace**, pour I et III, les phrases et les tests des principes I et III ci-dessus qui le
 contredisent : `polarite neg` de l'identité, proposition sans certification, identité supposée. L'identité supposée
-(M3) n'est pas mise en œuvre, et aucun test n'attend une proposition sans certification, que le moteur ne produit pas
-pour une assertion `non_affirme`.
+(M3) n'est pas mise en œuvre, et aucun test n'attend une proposition sans certification, que le moteur ne produit pas pour une assertion `non_affirme`. Ne sont pas non plus mis en œuvre : l'œuvre désignée par un nom en tête de notice, et le doute de coréférence entre l'œuvre et un objet figuré.
 
 **Constat.** Les cas de l'audit sont reproduits sur main b5d2d08 (`/mnt/project-files/verif_audit_astra_2612/`). Le
 diagnostic établit que la cause n'est pas dans le noyau. En description, l'entité de Georges reçoit `pos`, `affirme` et
@@ -130,7 +129,7 @@ conditions de la figuration 1.7 (I-RETRAIT, I-REFUTATION avec les hypothèses de
 appuis** : I-RETRAIT ne s'applique pas à elles, et la mesure compte leurs ajouts.
 
 **Les ressources** (`docs/LEXIQUE_LECTURE.md` 1.3). Les classes grammaticales `copule` (être, be), `focalisation`
-(seulement, uniquement, only, just, merely) et `correction` (mais, but) entrent dans `k/lecture_lexique.pl`. Elles ne
+(seulement, uniquement, only, just, merely) et `correction` (mais, but), ainsi que `negation_composee` (longer, dans « no longer ») et `adverbe_de_lieu` (derrière, devant, près, loin, behind, beside, near, far), entrent dans `k/lecture_lexique.pl`. Elles ne
 sont pas déclarées closes. Une classe qui sert à ajouter un appui (`copule`) n'en ajoute que dans la construction
 définie ici, et la mesure compte ces ajouts. Le test d'inventaire exact du lexique est étendu à ces mots, et à eux
 seuls. `titre/1` et `verbe_de_figuration/1` restent dans le moteur à cette étape. C'est déclaré : leur déplacement
@@ -138,35 +137,32 @@ suivra, comme à l'étape A.
 
 **I. L'identité (option `identites`).**
 - **Le groupe de désignation.** C'est la grappe d'un nom propre (`dans_grappe/2`), augmentée de tout titre
-  (`titre/1`) ou nom commun qui la gouverne ou qu'elle gouverne par `flat`, `flat:name`, `compound`, `amod`, `appos`,
-  `obj` ou `xcomp`, quelle que soit la catégorie que l'analyseur lui donne. Un nom propre seul est un groupe (« This is
+  (`titre/1`), quelle que soit la catégorie que l'analyseur lui donne, et de tout nom commun (`NOUN`), qui la gouverne
+  ou qu'elle gouverne par `flat`, `flat:name`, `appos`, `obj` ou `xcomp`. Par `compound` et `amod`, le lien n'entre dans
+  le groupe que si le nom propre est la tête. Le nom propre épithète d'un nom commun (« not a Saint George statue »,
+  « not a Rubens painting ») est hors de I. Un nom propre seul est un groupe (« This is
   not George »). Un nom commun sans nom propre n'en est pas un : I-d s'applique. P est le jeton du groupe dont la tête
   est hors du groupe.
 - **L'attribut.** Le groupe est attribut si P a un `nsubj` ou un `nsubj:pass`, et l'une de ces deux marques : un
   `cop` de la classe `copule`, ou, **seulement si P est un titre ou un nom commun du groupe**, un `aux`, `aux:pass` ou
   `aux:tense` de la classe `copule`. Cette seconde condition écarte le vrai passif (« est représenté »). Le groupe
   **n'est pas** attribut si P a un dépendant `case` (« est derrière saint Georges », « n'est pas avec saint Georges »,
-  « is not by Saint Luke ») ou un `advmod` qui n'est ni « ne », ni de la classe `negation_adv`, ni de la classe
-  `focalisation`.
+  « is not by Saint Luke ») ou un `advmod` de la classe `adverbe_de_lieu`. Les autres `advmod` ne l'empêchent pas d'être attribut : ils comptent dans les conditions de I-a, et non pour I-b.
 - **Le sujet et les conjoints.** Le sujet est l'entité du `nsubj` ou du `nsubj:pass` de P. Un relatif est résolu par
   `referent/4`. Si le sujet n'a pas d'entité, ce qui est le cas d'un pronom, aucune coréférence n'est émise, mais I-b
   s'applique quand même. Les conjoints sont les `conj` de P ou d'un jeton du groupe. La coréférence ne vise jamais
   qu'un seul groupe. Elle n'est pas émise si le sujet est pluriel ou coordonné, ni si plusieurs groupes affirmés sont
   coordonnés.
-- **I-a, l'attribut affirmé.** Le lecteur émet `coref(sujet, groupe)` dans les deux langues, à six conditions. P n'a
-  aucun `advmod` hors « ne » et `focalisation`. Il n'a aucun `cc` ni `det` de négation. Ni P ni sa copule n'ont d'`aux`
+- **I-a, l'attribut affirmé.** Le lecteur émet `coref(sujet, groupe)` dans les deux langues, à six conditions. P n'a aucun `advmod` hors « ne », `focalisation`, et un mot de négation que I-b n'a pas retenu parce qu'une particule de focalisation l'accompagne (« pas seulement »). Il n'a aucun `cc` ni `det` de négation. Ni P ni sa copule n'ont d'`aux`
   modal, de `mark` ou de trait `Mood=Cnd` ou `Mood=Sub`. Aucune modalité autre que `affirme` n'est déjà posée. La
   phrase n'est pas interrogative. Le groupe n'est pas dans le domaine d'une négation (I-b). Dans tous les autres cas
   (« serait saint Georges », « no longer », « ni … ni »), I-a ne s'applique pas, et la lecture actuelle reste, sauf si
   I-b s'applique.
-- **I-b, l'attribut nié.** P, ou sa copule, est nié au sens de `nie_jeton/4` : `advmod`, `cc` « ni »/« neither »,
-  `det` négatif, ou « no longer ». Aucun jeton de la classe `focalisation` ne précède ni ne suit immédiatement le mot de
-  négation. Dans ce cas, l'entité du groupe, son nom et ses propriétés reçoivent `modalite non_affirme`, et non
-  `polarite neg`. Le texte dit que la figure n'est pas Georges, pas que Georges est absent de l'image : nier l'entité
+- **I-b, l'attribut nié.** P, ou sa copule, a un `advmod` de la classe `negation_adv`, un `cc` de `negation_cc`, un `det` de `negation_det`, ou la tournure « no longer » (un `advmod` de la classe `negation_composee` qui a « no » pour dépendant). Ce prédicat est propre à I, et `nie_jeton/4` n'est pas modifié. Un autre adverbe à côté de la négation (« pas vraiment », « not actually », « certainly not », « pas forcément ») ne l'empêche pas. Aucun jeton de la classe `focalisation` ne précède ni ne suit immédiatement le mot de
+  négation. Dans ce cas, toutes les entités des jetons du groupe (« le roi David » en a deux), leurs noms et leurs propriétés reçoivent `modalite non_affirme`, et non `polarite neg`. I-b n'écrit que la modalité et ne change aucune polarité : une assertion déjà niée le reste. Le texte dit que la figure n'est pas Georges, pas que Georges est absent de l'image : nier l'entité
   réfuterait à tort un code appuyé ailleurs. Aucune modalité déjà posée autre que `affirme` n'est écrasée. Aucune
   coréférence n'est émise, y compris par la règle existante de la copule. Le conjoint introduit par un mot de la classe
-  `correction` (« mais saint Michel », « but Saint Michael ») est affirmé, et c'est lui qui reçoit la coréférence de
-  I-a. Les autres conjoints suivent le groupe nié.
+  `correction` (« mais saint Michel », « but Saint Michael ») est affirmé, et c'est lui qui reçoit la coréférence. Pour lui, les conditions 1, 2 et 6 de I-a, qui portent sur la négation de P, ne s'appliquent pas ; les conditions 3, 4 et 5, et celles du sujet, restent. Les autres conjoints suivent le groupe nié.
 - **I-c, le sujet d'une copule.** Quand le groupe est attribut, le sujet garde ses qualificatifs : une copule n'est
   pas un verbe nié au sens d'`argument_d_un_verbe_nie/2`. Cela ne vaut que pour la copule ainsi définie. Le passif nié
   d'un vrai verbe ne change pas : « saint Georges n'est pas peint ici » reste `non_affirme`, et « saint Georges n'est pas
@@ -188,12 +184,10 @@ suivra, comme à l'étape A.
   un `obl:arg` introduit par « de ». Si la tête du sujet a un sens dans la classe `support_ou_representation` du K
   (celle de F1), n'est pas une personne nommée et **n'a aucun sens de personne** (`noun.person`, ce qui exclut
   « figure » et « model »), alors l'entité du sujet, son nom et ses propriétés non niées passent de `represente` à
-  `non_ancre`. La règle s'applique que le verbe soit nié ou non. Elle ne réécrit aucune assertion niée, et elle n'écrit
+  `non_ancre`. La règle s'applique que le verbe soit nié ou non. En français, WOLF ne donne à « figure » aucun sens de personne : « une figure montre un livre » passe donc à `non_ancre`, perte déclarée. La garde ne couvre pas non plus « image », « relief », « poster » ; « estampe », « vitrail », « planche », « miniature », « affiche », « œuvre » et « work » ne sont pas dans la classe, et la règle ne les voit pas. Elle ne réécrit aucune assertion niée, hors du partitif ci-dessous, et elle n'écrit
   jamais `oeuvre` : le genre ne vient que de ce que pose le lecteur de base (figuration 1.5).
 - **Le partitif nié.** Sous l'option seulement, `presence_niee/2` lit l'`obl:arg` introduit par « de » sous un verbe
-  nié comme l'objet nié (N1), et ne nie plus le sujet. Ce n'est permis que si III s'applique à ce sujet, qui passe
-  alors de nié à `non_ancre`. Sinon, la lecture actuelle reste : aucun sujet ne passe d'une assertion niée à un appui
-  positif.
+  nié comme l'objet nié (N1), et ne nie plus le sujet. C'est une **correction de la lecture de base**, non une règle de retrait : le texte ne dit pas qu'il n'y a pas de tableau. Elle n'est permise que si III s'applique à ce sujet, qui passe alors de nié à `non_ancre`, sans aucun appui. Sinon, la lecture actuelle reste : aucun sujet ne passe d'une assertion niée à un appui positif. Pour ce seul sujet, I-REFUTATION ne s'applique pas : la réfutation tirée de sa négation disparaît (48C514 cesse d'être contredit dans « le tableau ne représente pas de lion ») sans qu'aucun appui apparaisse, et la mesure compte ces disparitions (décision de l'orchestrateur du 26/12, sur la seconde relecture).
 - **Hors de III.** Les sujets relatifs (« la gravure, qui représente un lion ») et les participes (« Gravure
   représentant un lion ») gardent leur appui. C'est une perte déclarée, à traiter ensuite. Une œuvre figurée sujet
   (« the painting on the wall shows a ship ») perd son appui de contenu. Le contenu qu'elle montre garde le sien. La
@@ -224,7 +218,9 @@ en anglais, avec et sans l'option.
     personnage n'est pas le roi David », avec l'option : le code de l'individu est absent du premier rang.
   - « n'est ni saint Georges ni saint Michel » : les deux sont absents.
 - **I, cas laissés à la lecture actuelle.**
-  - « serait saint Georges » et « no longer Saint George » : aucun `coref` ajouté par I-a.
+  - « serait saint Georges » : aucun `coref` ajouté par I-a.
+- **I, négation avec un autre adverbe.** « This figure is no longer Saint George », « n'est pas vraiment saint
+  Georges », « is not actually Saint George » : le code est absent avec l'option.
 - **I, prépositions.** « Le dragon est derrière saint Georges », « Le dragon n'est pas avec saint Georges », « The lion
   is not with Saint Jerome » : avec l'option, aucun `coref` entre le sujet et le saint, et le saint reste affirmé.
 - **I, sorte.** « n'est pas un saint » : sortie inchangée (I-d).
@@ -235,13 +231,15 @@ en anglais, avec et sans l'option.
   - « The painting does not depict a lion » : plus aucun 48C514.
   - « Le tableau ne représente pas de lion » : aucun 48C514, et le tableau n'est ni nié ni appuyant.
   - « Le tableau représente à droite un lion » : le tableau n'est cité dans aucune preuve.
-- **III, figures.** « The figure on the left shows a book » et « Une figure montre un livre » : la figure garde son
-  appui.
+- **III, figures.** « The figure on the left shows a book » : la figure garde son appui. En français, la perte est déclarée, et un test la fixe.
 - **Non-régression.** Sans les options, les sorties sont identiques à main hors `versions`.
-- **Propriétés.**
-  - Pour I-b, III et I-e : les appuis, regroupés par classe de coréférence, sont inclus dans ceux d'avant.
-  - Les réfutations et les hypothèses de doute sont incluses dans celles d'après, sur ces paires.
-  - Pour I-a et I-c : liste des appuis ajoutés, sans propriété d'inclusion.
+- **Conditions des tests.** Les tests sur les codes emploient le K de production, passe 1. « Au premier rang » veut
+  dire `usage.rang` 1. Chaque cas nié vérifie d'abord que la phrase propose le code sans l'option, pour ne pas passer à
+  vide. Les règles sont aussi testées sur les assertions (`coref`, `modalite`), qui ne dépendent pas du K.
+- **Propriétés.** On prend les deux options ensemble. Les appuis d'après, regroupés par classe de coréférence, sont
+  inclus dans la réunion de ceux d'avant et des **ajouts attendus** de I-a et de I-c, que le test écrit phrase par
+  phrase. Sur les phrases où ni I-a ni I-c ne s'applique, l'inclusion est stricte. Les réfutations et les hypothèses de
+  doute d'avant sont incluses dans celles d'après, sauf celles que porte le sujet d'un partitif nié corrigé.
 
 ### Mesure de ces principes
 
@@ -273,6 +271,7 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.5 (26/12, seconde relecture) : I-b défini par ses classes (« no longer » compris), adverbes autres que de lieu admis ; entités multiples du groupe ; polarité jamais changée ; conjoint de « mais » ; partitif nié déclaré correction de la lecture de base, sans I-REFUTATION pour ce sujet ; « figure » en français, perte déclarée ; propriétés avec ajouts attendus ; K de production pour les tests.
 - 0.4 (26/12, relecture indépendante) : groupe de désignation défini, `case` et compléments exclus, I-a restreint à l'affirmative simple, I-b sur toute négation lue, I-c limité à la copule, I-e (titre), III étendu au `xcomp` et au partitif sous condition, garde des noms de personne ; classes `copule`, `focalisation`, `correction` ; contradictions avec 0.2 levées.
 - 0.3 (26/12) : mise en œuvre de I et III d'après le diagnostic ; options de sûreté `identites` et `oeuvre_sujet` ; `non_affirme` et non `neg` pour l'identité niée ; notice : ancrage voulu (Q-R2), ancrage déictique laissé à un arbitrage.
 - 0.2 (26/12) : identité niée, discours rapporté, œuvre ou figure (principes I à III), avant toute implémentation et avant la reproduction des cas de l'audit.
