@@ -1,5 +1,5 @@
 /*  La désignation relationnelle : l'ORACLE (satisfaction_reference.pl) et le VÉRIFICATEUR (verificateur.pl), d'après la
-    spécification (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 9) et l'interface commune. Les contre-modèles c1 à c10
+    spécification (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 10) et l'interface commune. Les contre-modèles c1 à c10
     de la relecture, chacun avec son jumeau positif, sous un K ouvert (aucune désignation exhaustive) et un K clos ; l'accord
     oracle / vérificateur ; les rejets de preuves forgées. Le moteur optimisé n'est pas appelé. Les décisions du § 9 (portée,
     mention, deux relata, branches au même X) sont en fin de fichier. Sans base.
@@ -333,8 +333,8 @@ test(preuve_ordinaire_non_restreinte) :-
 
 % --- § 9, P-6 : la portée (un nom de personne gouverne) ------------------------------------------------------------------
 
-% § 9 : la tête de l'entité qui gouverne est un nom de personne quand le lecteur a écrit tete_personne/1 (un sens WordNet sous
-% person.n.01, jugé par le lecteur) ; l'oracle et le vérificateur ne lisent que ce fait
+% §§ 9 et 10 : la tête de l'entité qui gouverne est un nom de personne quand le lecteur a écrit tete_personne/1 (tous ses sens
+% nominaux de WordNet sous person.n.01, jugé par le lecteur) ; l'oracle et le vérificateur ne lisent que ce fait
 gouverneur(Mot, Extra, G) :- avec([entite(e5, Mot, p_8), relation(r3, e5, of, e1, p_9)|Extra], G).
 personne(Mot, Extra, G) :- gouverneur(Mot, [tete_personne(e5)|Extra], G).
 
@@ -363,6 +363,10 @@ test(p6_toute_polarite_et_presence,
 % la tête de personne se lit sur toutes les mentions de la classe qui gouverne
 test(p6_tete_sur_les_coreferents) :-
     gouverneur(nom_propre, [entite(e6, wife, p_7), coref(e5, e6), tete_personne(e6)], G), refus(G).
+% § 10 (E), l'écart du différentiel du tour 2 : la mention qui gouverne n'est pas un nom de personne, sa coréférente l'est
+test(p6_coreferent_d_un_gouverneur_qui_n_est_pas_une_personne) :-
+    avec([entite(j1, thing, p_8), entite(j2, wife, p_7), coref(j1, j2), tete_personne(j2), relation(r6, j1, of, e1, p_9)], G),
+    refus(G).
 % la mention d'une tête de personne qui ne gouverne pas la tête n'écarte rien
 test(p6_personne_ailleurs) :-
     gouverneur(portrait, [entite(e7, wife, p_7), tete_personne(e7)], G), admis(G).
