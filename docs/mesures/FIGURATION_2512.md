@@ -197,32 +197,45 @@ préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture
   complets dans les deux passes.
 - **Jugements.** 202 éléments (102 retraits de la meilleure case, dont 28 fr et 74 en, et 100 témoins, 60 fr et 40 en ;
   graine 20261227). Aucun ajout à juger. Deux annotateurs à l'aveugle, accord 197/202, cinq désaccords adjugés à
-  l'aveugle. **Jugements par modèle.** L'adjudication relève une convention que la préinscription ne fixait pas : un
-  code qui désigne le type d'objet de l'œuvre elle-même (« tapestry » pour une tapisserie) compte-t-il comme contenu ?
-  Deux éléments, deux retraits anglais, en dépendent. La lecture littérale de la consigne (« l'image montre le
-  contenu ») donne `fausse`, et l'autre lecture `juste`. Les deux variantes sont calculées.
-- **Précision de référence de la meilleure case.** 47,1 % en français, 23,3 % en anglais.
-- **Retraits jugés.** En français : 3 justes, 23 faux et 2 indécidables. En anglais : 10 justes, 61 faux et
-  3 indécidables (12 justes et 59 faux sous la seconde convention).
+  l'aveugle. **Jugements par modèle.** Les 102 retraits jugés ne sont qu'une petite part des 5 269 codes retirés :
+  les 5 167 autres, hors de la meilleure case, ne sont pas jugés (préinscription).
+- **Une convention que la préinscription ne fixait pas.** Un code qui désigne le type d'objet de l'œuvre elle-même
+  (« tapestry » pour une tapisserie, « drawing » pour un dessin, « sculpture » pour une sculpture) compte-t-il comme
+  contenu ? L'adjudication l'a relevée sur deux désaccords. La revue de la PR #154 a montré qu'elle ne s'y limite pas :
+  sur beaucoup d'autres éléments, les deux annotateurs ont répondu `fausse` de concert pour cette seule raison (« This
+  is the work's own medium », « nomme la technique de l'œuvre »). La première version de cette section ne basculait
+  que les deux désaccords. C'était une erreur de ma part, qui faisait croire à un enjeu de 15 contre 14,4.
+- **Précision de référence de la meilleure case** (lecture littérale) : 47,1 % en français, 23,3 % en anglais.
+- **Retraits jugés** (lecture littérale) : en français, 3 justes, 23 faux, 2 indécidables ; en anglais, 10 justes,
+  61 faux, 3 indécidables.
 
-| critère | convention littérale | convention « type d'objet » |
+| critère | lecture littérale de la consigne | convention « type d'objet », appliquée partout (estimation) |
 |---|---|---|
-| C3 : retraits jugés ≥ 20 | 102, tenu | 102, tenu |
-| C1 : T ≤ 0,5 E | T = 13, E = 28,8 : **tenu** (13 ≤ 14,4) | T = 15, E = 28,9 : **non tenu** (15 > 14,4) |
-| C2 : justes retirés ≤ 5 % des justes de la case, en poids | fr 3/227 (1,3 %), en 10/431 (2,3 %) : tenu | fr 1,3 %, en 12/433 (2,8 %) : tenu |
+| C3 : retraits jugés ≥ 20 | 102 : tenu | 102 : tenu |
+| C1 : T ≤ 0,5 E | T = 13, E = 28,8 : **tenu** (seuil 14,4) | T ≈ 38, E ≈ 32,0 : **non tenu** (seuil 16,0 ; T/E ≈ 1,2) |
+| C2 : justes retirés ≤ 5 % des justes de la case, en poids | fr 1,3 %, en 2,3 % : tenu | fr ≈ 5,4 %, en ≈ 5,2 % : **non tenu** |
 | C4 : pas plus d'erreurs ni d'incomplets | 0 et 45, contre 0 et 60 : tenu | tenu |
 | C5 : ajouts ≤ 10 | 0 : tenu | 0 : tenu |
 | C6 : aucune transition qui renforce un code | conditionnel → absent 5 245, → non_certifie 21 ; non_certifie → absent 24 : tenu | tenu |
 
-- **Verdict : non qualifiées de façon robuste.** Sous la lecture littérale de la consigne, les six critères tiennent.
-  Sous l'autre convention, C1 échoue de peu. La préinscription ne tranchait pas cette convention, et la choisir
-  maintenant, résultats connus, serait l'ajuster aux sorties. Les trois règles restent donc désactivées. La convention
-  est une question de méthode, posée à la propriétaire : un code qui désigne le type de l'œuvre décrite, et non ce
-  qu'elle montre, est-il juste ? L'activation demande de toute façon I-REFUTATION, hypothèses de doute comprises, et
-  la disponibilité des référents retirés pour les propositions (spécification 1.7).
+  La colonne de droite reprend le recalcul de la revue, fait avec les mêmes poids et la même formule de E. Les éléments
+  y sont classés d'après les justifications et les textes, et ce classement n'est pas adjugé. Deux contrôles plus
+  grossiers concluent de même : un filtre mécanique sur les justifications (T = 39, E = 35,3) et l'anglais seul
+  (T = 26, seuil 14,7). Sous cette convention, les règles retirent plus de justes que le hasard. La variante « en
+  buste », préinscrite, ne change rien (un témoin français : T = 13, E = 28,4, C2 fr 1,4 %).
+- **Verdict : non qualifiées. C'est un écart à la préinscription, que je nomme.** La règle préinscrite dit « si C1 à
+  C6 tiennent, les trois règles sont qualifiées ». Sous la lecture littérale de la feuille E11, qu'elle fixait, elles
+  le seraient. Je ne l'applique pas, pour trois raisons. Les deux annotateurs indépendants, puis l'adjudication, ont
+  eux-mêmes signalé que leur réponse dépendait de cette convention. Sous l'autre lecture, C1 et C2 échouent nettement,
+  et non de peu. Choisir la lecture, résultats connus, reviendrait à l'ajuster aux sorties. L'écart va dans le sens
+  prudent : les règles restent désactivées. Il est soumis à la propriétaire, avec la question de méthode : un code qui
+  désigne le type de l'œuvre décrite, et non ce qu'elle montre, est-il juste ? Quelle que soit la réponse, l'activation
+  demande en plus I-REFUTATION, hypothèses de doute comprises, et la disponibilité des référents retirés pour les
+  propositions (spécification 1.7).
 - **Ce que la mesure apprend.** Les règles ne font plus que retirer : 0 ajout, et aucun statut renforcé, sur 787
-  notices neuves. Dans la meilleure case, environ 85 % des retraits jugés sont faux (84 sur 97 décidés). La marge de C1
-  est faible : 13 justes perdus pour 14,4 permis.
+  notices neuves. La justesse des retraits dépend entièrement de la convention. En lecture littérale, 84 des
+  97 retraits décidés de la meilleure case sont faux (86,6 %). Sous l'autre convention, il n'y en a plus qu'environ
+  59 (61 %). Une bonne part de ce que les règles retirent est le type de l'œuvre elle-même.
 - **Sorties et jugements.** Archive interne `/mnt/project-files/figuration_2512/qualification15_2612.tar.xz`.
 
 ## Archives

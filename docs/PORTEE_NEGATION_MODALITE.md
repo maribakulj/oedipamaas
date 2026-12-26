@@ -128,7 +128,7 @@ par défaut se décide après la mesure, dans une PR à part. Les règles qui re
 conditions de la figuration 1.7 (I-RETRAIT, I-REFUTATION avec les hypothèses de doute). **I-a et I-c ajoutent des
 appuis** : I-RETRAIT ne s'applique pas à elles, et la mesure compte leurs ajouts.
 
-**Les ressources** (`docs/LEXIQUE_LECTURE.md` 1.3). Les classes grammaticales `copule` (être, be), `focalisation`
+**Les ressources** (`docs/LEXIQUE_LECTURE.md` 1.4). Les classes grammaticales `copule` (être, be), `focalisation`
 (seulement, uniquement, only, just, merely) et `correction` (mais, but), ainsi que `negation_composee` (longer, dans « no longer ») et `adverbe_de_lieu` (derrière, devant, près, loin, behind, beside, near, far), entrent dans `k/lecture_lexique.pl`. Elles ne
 sont pas déclarées closes. Une classe qui sert à ajouter un appui (`copule`) n'en ajoute que dans la construction
 définie ici, et la mesure compte ces ajouts. Le test d'inventaire exact du lexique est étendu à ces mots, et à eux
@@ -218,13 +218,16 @@ suivra, comme à l'étape A.
   déclaré « sans objet » et ne compte pas comme réussi. Les pertes déclarées (« but Saint Michael », mal analysé ;
   « saint Georges n'est pas armé ») sont fixées par un test de la lecture actuelle.
 
-**La notice (question du coordinateur).** En notice, « Ce personnage est saint Georges » ne donne rien, et c'est
-voulu. Q-R2 (b), décision de la propriétaire du 19/12, ne pose comme figuré que ce que le texte rattache à l'image (un
-verbe de représentation, un cadre, « visible »…). Un démonstratif n'est pas une ancre. Ancrer un déictique
-(« ce personnage », « this figure ») serait une règle d'ancrage nouvelle. Elle changerait la précision et le rappel des
-notices, et demanderait de dire quels noms sont déictiques (« cet artiste » ne l'est pas). Elle relève donc d'un
-arbitrage, et n'est pas implémentée ici. En revanche, l'asymétrie de « Le personnage représenté est saint Georges »,
-proposé en anglais mais pas en français, est une perte, et I-a la corrige.
+**La notice (question du coordinateur).** En notice, « Ce personnage est saint Georges » ne donne rien. C'est l'effet
+de l'ancrage v1 en vigueur. La décision Q-R2 (b) de la propriétaire, du 19/12, pose « portée `non_ancre` par défaut,
+avec traitement progressif des assertions selon leur portée ». La liste des ancres en vigueur (un verbe de
+représentation, un cadre, « visible »…) vient de la lecture que l'orchestrateur a faite de cette décision
+(`docs/REGISTRE_DECISIONS.md`, glose), et non de la décision elle-même. Un démonstratif ne figure pas dans cette liste.
+La question de l'ancrage déictique (« ce personnage », « this figure ») n'a jamais été posée : elle reste ouverte. Y
+répondre demanderait une règle d'ancrage nouvelle. Celle-ci changerait la précision et le rappel des notices, et il
+faudrait dire quels noms sont déictiques (« cet artiste » ne l'est pas). Elle relève donc d'un arbitrage, et elle n'est
+pas implémentée ici. En revanche, l'asymétrie de « Le personnage représenté est saint Georges », proposé en anglais
+mais pas en français, est une perte, et I-a la corrige.
 
 **Tests prescrits.** Ils sont écrits par un autre agent que l'implémenteur, sur des phrases construites, en français et
 en anglais, avec et sans l'option.
@@ -297,6 +300,6 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 - 0.6 (26/12, implémentation) : marques de l'attribut sur tout le groupe ; destinataire limité à `obl:arg` pour III ; I-b ne touche pas les assertions niées ; I-e correction de la lecture de base ; classes sans provenance par entrée ; options sans effet sur le chemin historique ; tests sans objet déclarés.
 - 0.5 (26/12, seconde relecture) : I-b défini par ses classes (« no longer » compris), adverbes autres que de lieu admis ; entités multiples du groupe ; polarité jamais changée ; conjoint de « mais » ; partitif nié déclaré correction de la lecture de base, sans I-REFUTATION pour ce sujet ; « figure » en français, perte déclarée ; propriétés avec ajouts attendus ; K de production pour les tests.
 - 0.4 (26/12, relecture indépendante) : groupe de désignation défini, `case` et compléments exclus, I-a restreint à l'affirmative simple, I-b sur toute négation lue, I-c limité à la copule, I-e (titre), III étendu au `xcomp` et au partitif sous condition, garde des noms de personne ; classes `copule`, `focalisation`, `correction` ; contradictions avec 0.2 levées.
-- 0.3 (26/12) : mise en œuvre de I et III d'après le diagnostic ; options de sûreté `identites` et `oeuvre_sujet` ; `non_affirme` et non `neg` pour l'identité niée ; notice : ancrage voulu (Q-R2), ancrage déictique laissé à un arbitrage.
+- 0.3 (26/12) : mise en œuvre de I et III d'après le diagnostic ; options de sûreté `identites` et `oeuvre_sujet` ; `non_affirme` et non `neg` pour l'identité niée ; notice : effet de l'ancrage v1 (Q-R2 et sa glose), ancrage déictique laissé à un arbitrage.
 - 0.2 (26/12) : identité niée, discours rapporté, œuvre ou figure (principes I à III), avant toute implémentation et avant la reproduction des cas de l'audit.
 - 0.1 (26/12) : projet, avant toute implémentation.
