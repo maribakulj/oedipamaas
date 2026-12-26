@@ -1,4 +1,4 @@
-# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.5, 26/12)
+# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.6, 26/12)
 
 **Pour qui.** La propriétaire, l'implémenteur et le testeur du lecteur des textes. **Statut.** Spécification d'un
 principe de lecture, rattachée à `docs/PRINCIPES_INTERPRETATION.md` (1.2). Elle ne touche ni le noyau ni le langage
@@ -25,8 +25,11 @@ Le statut d'un référent est l'un de cinq :
 | **supposé** | il le nomme pour qualifier un autre nom, sans le poser | « the abbot's chair stands empty » : l'abbé | `modalite non_affirme` |
 
 Aucun terme nouveau : les cinq statuts s'écrivent avec les qualificatifs existants. Un référent `non_affirme` ou de
-portée `source` n'appuie aucun code établi ; il reste disponible pour les candidats (`docs/ASSERTIONS.md`, « Prémisse
-admissible »). C'est la forme que prend ici la règle « dans le doute, proposer sans certifier ».
+portée `source` n'appuie aucun code établi. La 1.5 ajoutait qu'il « reste disponible pour les candidats »
+(`docs/ASSERTIONS.md`, « Prémisse admissible »), comme forme de la règle « dans le doute, proposer sans certifier ». **Ce
+n'est pas le cas en sortie** (revue du 26/12) : `qualifie/5` exige `affirme` et une portée `represente` ou `oeuvre`, et
+le code disparaît au lieu d'être proposé. Les règles retirent donc la proposition avec la certification. Rendre ces
+référents disponibles aux propositions est une **condition de l'activation**, au même titre qu'I-REFUTATION (§ 1).
 
 **Le sens de la prudence (1.5).** Chaque règle ci-dessous retire un appui, elle n'en crée jamais, ni de contenu ni
 d'œuvre. Le noyau ne fonde un appui que sur une assertion `modalite affirme` de portée `represente` (atomes de contenu)
@@ -39,9 +42,22 @@ des appuis positifs après une règle est inclus dans celui d'avant, et celui de
 l'invariant **I-RETRAIT**, vérifié par un test de propriété (§ 4). Un appui négatif peut disparaître sans que son
 assertion soit réécrite, quand son porteur perd sa présence (le noyau exige un porteur présent, `satisfaction.pl`,
 `present/2` : « a caption mentions that the hound, a dog that barks, does not bark » perd ensemble l'appui positif et l'appui négatif de
-l'aboiement). Il en découle qu'aucun code ne gagne un appui positif qu'il n'avait pas. Un code peut seulement changer
-de statut si une contradiction se lève parce qu'un appui négatif a disparu et qu'un appui positif ancien survit : la
-mesure compte ces transitions, et toute transition depuis `contradictoire` est examinée une à une (§ 5). Ce qu'une règle reconnaît comme relevant de l'œuvre (F1, F3)
+l'aboiement). Il en découle qu'aucun code ne gagne un appui positif qu'il n'avait pas.
+
+**Ce que l'inclusion des appuis ne garantit pas (1.6, revue du 26/12).** Un code peut pourtant se renforcer. Certaines
+contraintes du noyau sont réfutées par la présence **positive** d'un concurrent (`satisfaction.pl`, contraintes de
+nombre et `meme/2`) : retirer ce concurrent, réécriture permise, lève la réfutation sans qu'aucune assertion niée soit
+en cause. Exemple exécuté par la revue, avec F4 et l'option de sûreté `nombres` : « Three monks, two illegible monks »
+fait passer `nombre(x,3)` de contradictoire à établi, et `nombre(x,2)` à réfuté. Un appui négatif disparu avec son
+porteur a le même effet. La phrase de la 1.5, qui ne voyait que ce second chemin, était donc incomplète, et
+l'affirmation « jamais gagner un code faux » ne vaut qu'en l'absence de ces contraintes. La garantie complète demande
+une seconde propriété, **I-REFUTATION** : toute réfutation de la lecture de base reste une réfutation après les règles
+(les réfutations sont calculées sur le graphe d'avant les règles, ou sur la réunion des deux). Les appuis ne font alors
+que diminuer et les réfutations que croître, et aucun statut ne se renforce. Cette propriété touche le calcul du noyau :
+elle n'est pas mise en œuvre, et elle est une **condition de l'activation** de l'option. En attendant, la mesure compte
+toute transition qui renforce un code (vers `etabli` ou `conditionnel` depuis un autre statut, ou depuis `refute` ou
+`contradictoire`), et chacune est examinée une à une (§ 5). Sur les 1 044 notices de la vérification du 26/12, sans
+l'option `nombres`, il n'y en a aucune. Ce qu'une règle reconnaît comme relevant de l'œuvre (F1, F3)
 perd seulement `represente` et passe à `non_ancre` (« le texte ne rattache pas l'énoncé à l'image », `docs/ASSERTIONS.md`) ;
 la trace garde le motif `oeuvre`. Seul le lecteur de base pose `portee oeuvre`.
 
@@ -50,7 +66,7 @@ d'une tête de l'œuvre (« Dessin à l'encre et crayon de couleur sur papier »
 déjà de l'œuvre par le lecteur de base). L'atome `genre(T)` les acceptait alors comme genres de l'œuvre : 945 codes sont apparus sur 1 043 notices. F1 avait le même effet
 (217 codes sur T-c5).
 
-Une règle fausse fait donc perdre un code juste (du rappel), jamais gagner un code faux. C'est pourquoi une classe
+Sous I-RETRAIT et I-REFUTATION, une règle fausse fait donc perdre un code juste (du rappel), jamais gagner un code faux. C'est pourquoi une classe
 lexicale qui ne sert qu'à **retirer** un appui peut reposer sur une seule ressource, alors qu'une exclusion de lecture en
 demande deux (`docs/PRINCIPES_INTERPRETATION.md`, § 3.3) : l'erreur possible n'est pas du même côté. Le coût en codes
 justes perdus est mesuré (§ 5).
@@ -253,6 +269,9 @@ l'activer par défaut est une PR distincte, avec la mise à jour des référence
 
 ## Historique
 
+- 1.6 (26/12, après la revue indépendante de la PR #139, avant la qualification) : la levée d'une réfutation par le
+  retrait d'un concurrent positif est reconnue ; propriété I-REFUTATION et disponibilité des référents retirés pour les
+  propositions posées comme conditions de l'activation ; la mesure compte toute transition qui renforce un code.
 - 1.5 (26/12, après la mesure sur la campagne B) : I-RETRAIT. Les règles n'écrivent plus `portee oeuvre` ;
   le statut œuvre que reconnaissent F1 et F3 s'écrit `portee non_ancre`. Les assertions niées ne sont jamais réécrites ; appuis
   positifs et négatifs inclus dans ceux d'avant ; transitions depuis `contradictoire` comptées.

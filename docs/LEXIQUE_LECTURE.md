@@ -1,4 +1,4 @@
-# Le lexique de la négation et de la modalité dans les ressources (spécification 1.1, 26/12)
+# Le lexique de la négation et de la modalité dans les ressources (spécification 1.2, 26/12)
 
 ## 1. Objet
 
@@ -41,6 +41,13 @@ et se mesure.
   libre énumère toutes les entrées (le `memberchk` actuel n'en rendait qu'une : aucun appelant ne s'en servait).
 - **`interpretation.pl`** garde les prédicats `negation_det/1` et les autres comme simples accès au module de
   ressource. Il ne contient plus aucun mot de ces classes.
+- **Les verbes d'existence** (1.2, revue du 26/12) : `memberchk(LV, [exister, exist])`, à côté de `presence/1` dans
+  `interpretation.pl`, est déplacé aussi, dans une classe ouverte `existence` (`exister` fr, `exist` en), avec la même
+  provenance. Il n'est pas versé dans `presence` : les autres appelants de `presence/1` ne changent pas.
+- **Traçabilité** (1.2, revue du 26/12) : `k/lecture_lexique.pl` entre dans l'empreinte `versions.regles` sur **les
+  deux chemins**, celui du noyau (`regles_noyau/2`) et le chemin historique (`versions/2`). Avant le déplacement, ces mots
+  étaient dans `interpretation.pl`, haché sur les deux chemins. Un test vérifie que modifier le lexique change
+  l'empreinte de chaque chemin.
 - **Critère d'acceptation.** Sur les bancs de la CI et sur les 288 textes de T-c5 du 25/12, les sorties sont identiques
   hors `couts_ms` et `versions`, avec et sans `OEDIPAMAAS_SURETE`. Un test vérifie que chaque mot des anciennes listes
   est présent dans la ressource, et qu'aucun mot ne s'y ajoute. Un autre vérifie qu'`interpretation.pl` ne contient
@@ -63,6 +70,7 @@ notice, négation avec copule) fait l'objet d'une spécification à part.
 
 ## Historique
 
+- 1.2 (26/12, revue de la PR #139) : verbes d'existence déplacés ; lexique dans l'empreinte du chemin historique.
 - 1.1 (26/12, après l'implémentation et les tests de l'étape A, avant toute mesure) : classes grammaticales non
   déclarées closes ; `negation_nominale` ajoutée ; toutes les langues consultées à l'étape A ; forme de la provenance
   sous option.

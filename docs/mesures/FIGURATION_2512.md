@@ -180,10 +180,13 @@ préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture
   français et 40 en anglais (même graine), recensement des ajouts de la case. Deux annotateurs à l'aveugle, puis une
   adjudication, avec la même feuille. **Jugements par modèle.** La convention du portrait « en buste » reste ouverte :
   les deux variantes seront calculées.
-- **Critère.** C1 à C5, tels qu'en préinscription, avec C2 en poids. On ajoute **C6** : aucune transition depuis
-  `contradictoire`, ou bien chacune est examinée et expliquée avant tout verdict.
+- **Critère.** C1 à C5, tels qu'en préinscription, avec C2 en poids. On ajoute **C6** : aucune transition qui renforce
+  un code (vers `etabli` ou `conditionnel` depuis un autre statut, ou depuis `refute` ou `contradictoire`), ou bien
+  chacune est examinée et expliquée avant tout verdict. C6 a été élargi le 26/12, avant toute exécution, après la revue
+  de la PR #139 (spécification 1.6) : la première rédaction ne visait que les départs de `contradictoire`.
 - **Décision.** Si C1 à C6 tiennent, les trois règles sont qualifiées. Leur activation par défaut fait l'objet d'une PR
-  à part. Sinon, elles restent désactivées.
+  à part, qui demande en plus I-REFUTATION et la disponibilité des référents retirés pour les propositions
+  (spécification 1.6). Sinon, elles restent désactivées.
 
 ## Archives
 
