@@ -1200,7 +1200,7 @@ controle_retire_synth(Rs0) :-
              lecture_synthetique(L, Js, suffisante(N, L, S, _, St, Rs)),
              controle_retire(L, N, S0, type(X), type(Y), type(Z), S, St, Rs),
              ( F == conj_tete -> true ; F == conj_dernier -> true
-             ; assertion(\+ raison_nommee(coordination_sous_frequence, Rs)) ) )).
+             ; assertion(raison_nommee(coordination_sous_frequence, Rs)) ) )).        % A15 : quel que soit le rattachement
 
 tirer_retire(r(L, F, M, Ts)) :-
     random_member(L, [en, fr]), findall(F0, attache(F0, _, _), Fs), random_member(F, Fs),
@@ -1212,7 +1212,7 @@ tirer_retire(r(L, F, M, Ts)) :-
 test(la_91E73_dit_sanctuaire_ou_deucalion_et_pyrrha, [forall(retire_reel(N, L, Lieu))]) :-
     lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, St, Rs),
     controle_retire(L, N, S0, nom('DEUCALION'), nom('PYRRHA'), type(Lieu), S, St, Rs),
-    ( L == en -> assertion(\+ raison_nommee(coordination_sous_frequence, Rs)) ; true ).    % « shrine » n'est conjoint de rien
+    assertion(raison_nommee(coordination_sous_frequence, Rs)).    % A15 : aussi après une simple virgule (« shrine »)
 test(quel_que_soit_le_rattachement, [forall(( member(L, [en, fr]) ))]) :-
     vocabulaire(L, [X, Y, Z|_]), ( L == en -> M = usually ; M = 'généralement' ),
     findall(r(L, F, M, [X, Y, Z]), attache(F, _, _), Rs), controle_retire_synth(Rs).
@@ -1258,7 +1258,7 @@ forme_frequence(non, ou_marque, L, M, [X, Y], [j(X, X, 'NOUN', 0, root), j(C, C,
 forme_frequence(non, sans_marque, L, _, [X, Y], Js) :- once(simple(L, [et], [X, Y], Js)).
 forme_frequence(non, marque_sans_coordinateur, _, M, [X, Y], [j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 4, punct),
                                                               j(M, M, 'ADV', 4, advmod), j(Y, Y, 'NOUN', 1, appos)]).
-forme_frequence(non, marque_apres_la_coordination, L, M, [X, Y, Z], Js) :-
+forme_frequence(raison, marque_apres_la_coordination, L, M, [X, Y, Z], Js) :-
     once(retire_jetons(L, M, 1, appos, [X, Y, Z], Js)).
 
 controle_frequence_synth(Fs) :-
@@ -1284,6 +1284,9 @@ juger_frequence(liste, L, N, [X, Z, Y], S0-_-_, S-_-St, Rs) :-
     ;   format(user_error, "montage A13 : union d'avant inattendue ~q~n", [S0]), fail ),
     assertion(implique_formule(L, N, DY, S)), assertion(implique_formule(L, N, et([DX, DZ]), S)).
 juger_frequence(non, _, _, _, _, _, Rs) :- assertion(\+ raison_nommee(coordination_sous_frequence, Rs)).
+% A15 : un segment marqué qui suit une coordination conjonctive donne la raison, retrait seulement
+juger_frequence(raison, _, _, _, _, _-_-St, Rs) :-
+    assertion(St == partielle), assertion(raison_nommee(coordination_sous_frequence, Rs)).
 
 tirer_frequence(f(L, F, M, Ts)) :-
     random_member(L, [en, fr]),
