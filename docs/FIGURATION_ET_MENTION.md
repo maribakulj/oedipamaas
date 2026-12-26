@@ -1,4 +1,4 @@
-# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.4, 25/12)
+# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.5, 26/12)
 
 **Pour qui.** La propriétaire, l'implémenteur et le testeur du lecteur des textes. **Statut.** Spécification d'un
 principe de lecture, rattachée à `docs/PRINCIPES_INTERPRETATION.md` (1.2). Elle ne touche ni le noyau ni le langage
@@ -19,7 +19,7 @@ Le statut d'un référent est l'un de cinq :
 | Statut | Ce que le texte fait | Exemple inventé | Qualificatifs (`docs/ASSERTIONS.md`) |
 | --- | --- | --- | --- |
 | **figuré** | il pose le référent dans la scène | « a monk holds a lamp » : le moine, la lampe | `portee represente`, `modalite affirme` (inchangé) |
-| **œuvre** | il désigne l'œuvre ou une partie de l'œuvre | « a woodcut shows a ship » : la gravure | `portee oeuvre` |
+| **œuvre** | il désigne l'œuvre ou une partie de l'œuvre | « a woodcut shows a ship » : la gravure | `portee non_ancre` quand une règle ci-dessous le reconnaît (1.5) ; `portee oeuvre` seulement là où le lecteur de base l'a déjà posée |
 | **mentionné** | il rapporte le contenu d'un texte ou d'une parole | « a caption mentions the donor » | `portee source` |
 | **nié ou caché** | il dit le référent absent, effacé, caché, hors du champ, ou ne dit pas lequel | « the key is hidden in her sleeve » | `polarite neg` pour une négation grammaticale (inchangé), sinon `modalite non_affirme` |
 | **supposé** | il le nomme pour qualifier un autre nom, sans le poser | « the abbot's chair stands empty » : l'abbé | `modalite non_affirme` |
@@ -28,13 +28,25 @@ Aucun terme nouveau : les cinq statuts s'écrivent avec les qualificatifs exista
 portée `source` n'appuie aucun code établi ; il reste disponible pour les candidats (`docs/ASSERTIONS.md`, « Prémisse
 admissible »). C'est la forme que prend ici la règle « dans le doute, proposer sans certifier ».
 
-**Le sens de la prudence.** Chaque règle ci-dessous retire un appui de contenu, elle n'en crée jamais. F1 et F3
-peuvent faire passer un mot de la scène à l'œuvre (`portee oeuvre`), et donc appuyer un atome de l'œuvre (`genre`) qui
-ne l'était pas : ces codes ajoutés sont comptés à part (§ 5, C5). Une règle fausse fait donc
-perdre un code juste (du rappel), jamais gagner un code faux. C'est pourquoi une classe lexicale qui ne sert qu'à
-**retirer** un appui peut reposer sur une seule ressource, alors qu'une exclusion de lecture en demande deux
-(`docs/PRINCIPES_INTERPRETATION.md`, § 3.3) : l'erreur possible n'est pas du même côté. Le coût en codes justes perdus
-est mesuré (§ 5).
+**Le sens de la prudence (1.5).** Chaque règle ci-dessous retire un appui, elle n'en crée jamais, ni de contenu ni
+d'œuvre. Le noyau ne fonde un appui que sur une assertion `modalite affirme` de portée `represente` (atomes de contenu)
+ou `oeuvre` (atome `genre`, `oedipamaas/socle/satisfaction.pl`, `appui_core`), positive ou niée. Les règles n'ont donc
+droit qu'à trois réécritures : `portee represente` devient `source` ou `non_ancre`, et `modalite affirme` devient
+`non_affirme`. Elles n'écrivent jamais `represente` ni `oeuvre`, et ne touchent ni la polarité ni l'énonciateur. Avec ces
+seules réécritures, l'ensemble des appuis possibles après une règle est inclus dans celui d'avant : c'est l'invariant
+**I-RETRAIT**, vérifié par un test de propriété (§ 4). Ce qu'une règle reconnaît comme relevant de l'œuvre (F1, F3)
+perd seulement `represente` et passe à `non_ancre` (« le texte ne rattache pas l'énoncé à l'image », `docs/ASSERTIONS.md`) ;
+la trace garde le motif `oeuvre`. Seul le lecteur de base pose `portee oeuvre`.
+
+Pourquoi (mesure du 26/12, `docs/mesures/FIGURATION_2512.md`) : en 1.4, F3 donnait `portee oeuvre` aux compléments
+d'une tête de l'œuvre (« Dessin à l'encre et crayon de couleur sur papier » : l'encre, le crayon, la couleur). L'atome
+`genre(T)` les acceptait alors comme genres de l'œuvre : 945 codes sont apparus sur 1 043 notices. F1 avait le même effet
+(217 codes sur T-c5).
+
+Une règle fausse fait donc perdre un code juste (du rappel), jamais gagner un code faux. C'est pourquoi une classe
+lexicale qui ne sert qu'à **retirer** un appui peut reposer sur une seule ressource, alors qu'une exclusion de lecture en
+demande deux (`docs/PRINCIPES_INTERPRETATION.md`, § 3.3) : l'erreur possible n'est pas du même côté. Le coût en codes
+justes perdus est mesuré (§ 5).
 
 ## 2. Les cinq règles
 
@@ -56,7 +68,7 @@ saint » garde le saint, car « hand » a un sens de partie du corps, même s'il
 
 Le sujet d'un prédicat de représentation (`representer` au § 3 : « show », « depict », « montrer », « représenter »),
 quand ce sujet a un sens de la classe `support_ou_representation` et n'est pas une personne nommée, désigne l'œuvre :
-statut **œuvre**. Les objets du prédicat restent **figurés** (c'est le pont existant). La règle vaut pour un sujet
+statut **œuvre**, écrit `portee non_ancre` (§ 1, 1.5). Les objets du prédicat restent **figurés** (c'est le pont existant). La règle vaut pour un sujet
 défini ou indéfini : « A woodcut shows a ship » parle de l'œuvre, non d'une gravure posée dans la scène.
 
 Ce que la grammaire décide : la fonction de sujet. Ce que la ressource apporte : le prédicat de représentation et la
@@ -77,7 +89,9 @@ qui n'est pas sujet de représentation reste figuré (« a painting hangs on the
 ### F3. Les compléments d'un nom de l'œuvre ou d'un nom de texte
 
 - Les compléments de nom (`nmod`, `nmod:poss`, `compound`, et leurs conjoints) d'une tête de statut **œuvre**, ou de
-  statut F2, partagent son statut : « the lower edge of the panel », « une planche d'un manuel ».
+  statut F2, partagent son statut : « the lower edge of the panel », « une planche d'un manuel ». Le statut **œuvre** s'écrit
+  alors `portee non_ancre` (§ 1, 1.5), que la tête le tienne du lecteur de base ou de F1 ; un complément déjà de
+  portée autre que `represente` ne change pas.
 - Les compléments et modifieurs nominaux (`compound`, `amod` nominalisé, et `nmod` introduit par « of », « about »,
   « de », jamais par une préposition de lieu : « une étiquette sur une bouteille » laisse la bouteille figurée) d'une tête de la classe `texte` (une
   note, une légende, un titre, une étiquette, un manuel) disent son **contenu** : statut **mentionné** (« a weather
@@ -173,6 +187,12 @@ prédicats de la ressource (`classe_figuration(Classe, Synset)`), jamais un mot.
   texte de 1 500 jetons avec l'option reste du même ordre que sans (au plus le double).
 - **Diagnostic.** Chaque requalification écrit un fait de trace `figuration(E, Regle, StatutAvant, StatutApres)`,
   hors des assertions, lisible par la commande en mode diagnostic.
+- **I-RETRAIT (1.5).** Un test de propriété, sur des lectures produites par le lecteur de base (phrases inventées) et
+  sur des graphes engendrés, vérifie pour chaque assertion qu'on passe de (`portee`, `modalite`) avant à après par les
+  seules réécritures permises (§ 1), et que l'ensemble des appuis que le noyau peut tirer de la lecture (contenu et
+  `genre`, positifs et niés) après les règles est inclus dans celui d'avant. Un cas de non-régression : « Gravure à
+  l'eau-forte et aquarelle sur vélin ; vue d'un port » ne donne, avec l'option, aucun appui de `genre` que la lecture
+  sans option ne donne pas.
 - **Tests** écrits d'après cette spécification, par un autre agent que l'implémenteur, sur des phrases inventées et des
   analyses faites à la main (comme `tests/plunit/test_surete_lecteur.pl`), chacun avec un contre-exemple qui ne doit
   pas changer (« a painting hangs on the wall », « a basket of apples », « the lady's face », « the angel speaks to
@@ -226,6 +246,9 @@ l'activer par défaut est une PR distincte, avec la mise à jour des référence
 
 ## Historique
 
+- 1.5 (26/12, après la mesure sur la campagne B) : I-RETRAIT. Les règles n'écrivent plus `portee oeuvre` ;
+  le statut œuvre que reconnaissent F1 et F3 s'écrit `portee non_ancre`. Test de propriété. Raison : 945 codes de genre
+  apparus avec F3.
 - 1.4 (25/12, avant toute mesure, après la revue du code) : retrait seulement si la classe vaut pour tous les sens ;
   F2 sans les définis ancrés par un complément ; F5 limité aux noms, sans cumul, avec l'attestation d'événement
   (nominalisations) et la coréférence par le titre ; racines de sculpture et de retable ; coût ; définition du retrait
