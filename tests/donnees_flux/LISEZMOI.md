@@ -317,11 +317,11 @@ lexical ; 24 codes compilés de `descriptions_ci` ne changent que de raison. Auc
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`).
 
 **Provenance, dixième étape : la coordination de classe** (un « et » d'un libellé de classe exige ses termes ;
-`docs/preuves/COORDINATION_DE_CLASSE.md` ; PR #142, branche `claude/project-thread-fg1g4c-coord-classes`, tête `d9908d87`, qui contient main `c85995ac`). La sortie de la
+`docs/preuves/COORDINATION_DE_CLASSE.md` ; PR #142, branche `claude/project-thread-fg1g4c-coord-classes`, tête `ce3c64d8`, qui contient main `c85995ac`). La sortie de la
 commande change légitimement avec ce lot : **la règle retire des codes ou en plafonne, elle n'en ajoute aucun**. Même procédure : classes gelées AVANT toute production
-(`provenance_lot_coord/CLASSES_LOT_COORD.md`, sha256 `dbe9d5a1…` ; leur auteur avait déjà vu le journal de la CI en échec, le fichier le dit) ;
+(`provenance_lot_coord/CLASSES_LOT_COORD.md`, sha256 `85806c2d…` ; leur auteur avait déjà vu le journal de la CI en échec et une première rédaction de cette étape, sans A16, le fichier le dit) ;
 l'arbre « après » de la neuvième étape (`6dd1c4fb…`, `arbre_apres_lot_etape0.json`, refait à l'identique), **augmenté du seul diff du lot**
-(`provenance_lot_coord/lot_coord.diff` : `git diff c85995ac d9908d87` restreint à `definitions.pl`, `necessaire_separee.pl`, `requetes_iconclass.pl` et `compiler_tout.pl` ;
+(`provenance_lot_coord/lot_coord.diff` : `git diff c85995ac ce3c64d8` restreint à `definitions.pl`, `necessaire_separee.pl`, `requetes_iconclass.pl` et `compiler_tout.pl` ;
 ni docs, ni tests), appliqué en trois voies. `renforcement.pl` (F-28) et `typage/adaptateur_iconclass.pl` (R7) n'existent pas dans l'arbre de référence : leurs lignes ne
 sont pas reprises. Chaque écart entre la résolution et le diff du lot est listé ligne par ligne dans `provenance_lot_coord/controle_hunks.txt` :
 
@@ -340,14 +340,14 @@ appels qualifiés (outil refait à cette étape, ses comptes ne se comparent pas
 `definitions.pl`, un module produit dans la base, chargé à l'exécution ; (3) **construction de la base** de la CI dans une copie de chacun des deux arbres ;
 (4) l'arbre AVANT le lot, avec sa base, reproduit les sept références **octet pour octet** ; (5) l'écart est tout entier dans les classes (aucune violation) ; sur les 194
 suffisantes changées de la base de la CI, `inclusion.pl` répond « oui » pour « la nouvelle implique l'ancienne » ; (6) **recoupement** : la base construite depuis
-l'arbre complet de la branche (`d9908d87`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de
+l'arbre complet de la branche (`ce3c64d8`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de
 l'arbre « après ».
 
-Écarts : l'index passe de `7abde957…` à `2c7522b5…`, avec **197 lignes** de `requetes_index.pl` modifiées sur 1 414, toutes de type `classe` (nécessaire et type
+Écarts : l'index passe de `7abde957…` à `6f3a6ac9…`, avec **197 lignes** de `requetes_index.pl` modifiées sur 1 414, toutes de type `classe` (nécessaire et type
 identiques, aucune raison retirée, une seule passe de `compilee` à `partielle`, aucune ne gagne `compilee`) ; `definitions_index.pl` : 195 définitions sur 1 409,
-identiques à celles d'avant quand on les relit en union ; `libelles_lus.pl` inchangé. Dans les sorties : **125 codes retirés** (105 dans `descriptions_ci`, 15 dans
-`avec_fautes`, 5 dans le mode texte), tous `conditionnel` et `exploratoire` ; **10 codes gardés changent** (statut inchangé) ; **aucun code ajouté ni déplacé** ;
-`versions.base` change partout ; les manifestes ne changent que par elle et par `conditionnel` (490 -> 385 et 46 -> 31) ; les récapitulatifs sont identiques.
+identiques à celles d'avant quand on les relit en union ; `libelles_lus.pl` inchangé. Dans les sorties : **122 codes retirés** (102 dans `descriptions_ci`, 15 dans
+`avec_fautes`, 5 dans le mode texte), tous `conditionnel` et `exploratoire` ; **13 codes gardés changent** (statut inchangé) ; **aucun code ajouté ni déplacé** ;
+`versions.base` change partout ; les manifestes ne changent que par elle et par `conditionnel` (490 -> 388 et 46 -> 31) ; les récapitulatifs sont identiques.
 
 **`49L` et la liste des lignes touchées.** 21 des 197 lignes d'index n'apparaissent pas dans la mesure sur la base intégrale : leurs notations (`31F`, `42A`, `43A37`,
 `43C`, `43C2`, `46B`, `46C29`, `49L`, `71E1`, `91B`, `92I`) y sont typées `scene` (tout déjà exigé) et sont typées `classe` sur les extraits. Une seule change
@@ -384,14 +384,13 @@ suffisante est passée de la disjonction à la conjonction des termes (note `ren
 | `41A7` | en | « furniture and household effects » | household effects | 2 | en-01, en-02 |
 | `42B741` | fr | « le père avec son enfant, homme et enfant » | enfant | 6 | fr-01, fr-02, fr-03, fr-04, fr-05, fr-1 |
 | `42B7412` | fr | « père et fille » | père | 1 | fr-02 |
-| `42B742` | en | « mother and child , woman and child » | child / enfant | 1 | en-03 |
-| `42B742` | fr | « mère et enfant, femme et enfant » | child / enfant | 1 | fr-02 |
+| `42B742` | en | « mother and child , woman and child » | child / enfant (dans les deux coordinations) | 1 | en-03 |
+| `42B742` | fr | « mère et enfant, femme et enfant » | child / enfant (dans les deux coordinations) | 1 | fr-02 |
 | `42B7422` | fr | « mère et fille » | mère | 1 | fr-02 |
 | `42F32` | fr | « ustensiles et instruments » | ustensiles | 1 | fr-05 |
 | `43A3744` | en | « lions and tigers » | tiger / tigre | 5 | en-01, en-02, ok-1, ok-2, texte |
 | `43A3744` | fr | « lions et tigres » | tiger / tigre | 2 | fr-01, fr-1 |
-| `43A425` | fr | « décoration et illumination des rues, places, etc. » | décoration, illumination | 2 | fr-02, fr-05 |
-| `43C8` | en | « grounds, fields and accomodations for sports, games and physical performances » | sports, games, performances | 2 | en-02, en-03 |
+| `43C8` | en | « grounds, fields and accomodations for sports, games and physical performances » | grounds, fields, accommodations, et games ou performances (aucune des deux coordinations) | 2 | en-02, en-03 |
 | `44B127` | en | « ruler and his subjects » | ruler | 1 | en-02 |
 | `44B15` | fr | « la famille du souverain et sa cour » | famille du souverain | 1 | fr-02 |
 | `44C` | fr | « le citoyen et ses droits » | citoyen | 1 | fr-02 |
@@ -405,7 +404,6 @@ suffisante est passée de la disjonction à la conjonction des termes (note `ren
 | `47D` | fr | « machines, parties de machines; instruments et appareils » | instruments | 1 | fr-01 |
 | `47G6` | fr | « instruments et machines » | machines | 1 | fr-05 |
 | `48A` | fr | « l'art et le public; styles et décorations » | art, public, décorations | 1 | fr-01 |
-| `48B22` | fr | « l'artiste et sa famille, ses parents, etc. » | artiste, famille | 1 | fr-02 |
 | `48C81` | en | « the stage and its equipment » | stage / équipement | 1 | en-04 |
 | `48C81` | fr | « la scène et son installation » | stage / équipement | 1 | fr-05 |
 | `49E` | fr | « science et technologie » | technologie | 4 | fr-01, fr-02, fr-03, fr-05 |
@@ -419,14 +417,14 @@ suffisante est passée de la disjonction à la conjonction des termes (note `ren
 | `92D221` | fr | « Eunomia, personnification de la loi et de l'ordre » | loi | 1 | fr-05 |
 | `98A` | en | « events and situations from classical history » | situations from classical history | 2 | en-02, en-03 |
 
-**Lecture des retraits (jugement à la main sur les textes des extraits, non une mesure).** 118 codes : un terme du libellé n'a pas de témoin dans le texte
+**Lecture des retraits (jugement à la main sur les textes des extraits, non une mesure).** 115 codes : un terme du libellé n'a pas de témoin dans le texte
 (dont trois qu'un indexeur suivant la convention d'union d'Iconclass pourrait garder : `41A7` en en-01 et en-02, `49L` en en-02 ; c'est le coût de la décision Q-A).
 **6 codes `34F` en (`man and animal` ; en-01, en-02, en-04, en-05, ok-2, texte) : le texte atteste un homme et un animal, mais les connaissances ne donnent pas le
 type « man » à hermit, Saint Jerome, Saint George ni shepherd.** La limite est celle des connaissances, que l'union masquait (le code venait du seul animal) ; elle
 n'est pas corrigée ici. 1 code `34F` fr (fr-02, « femme … licorne ») reste à juger : la licorne n'a pas le type « animal ».
 
-**Les codes gardés qui changent** : la ligne d'index a changé. Sur `73D68`, seule la raison s'ajoute (la suffisante ne change pas) ; sur `34F` fr et `47D` fr, les
-preuves, et pour certains documents les hypothèses et la qualification, suivent la suffisante renforcée.
+**Les codes gardés qui changent** : la ligne d'index a changé. Sur `73D68`, seule la raison s'ajoute (la suffisante ne change pas) ; sur `34F` fr, `47D` fr, `43A425` fr et
+`48B22` fr, les preuves, et pour certains documents les hypothèses et la qualification, suivent la suffisante renforcée.
 
 | notation | document | raisons ajoutées à la ligne d'index | champs du code qui changent |
 |---|---|---|---|
@@ -434,15 +432,28 @@ preuves, et pour certains documents les hypothèses et la qualification, suivent
 | `73D68` (en) | en-03 | `[coordination_non_analysee]` | compilation.raisons, raisons_non_etablissement |
 | `34F` (fr) | fr-01 | `[renforcee(coordination_de_classe)]` | compilation.raisons, hypotheses, qualification.connaissances_non_attestees, raisons_non_etablissement, satisfaction.preuves |
 | `73D68` (fr) | fr-01 | `[coordination_non_analysee]` | compilation.raisons, raisons_non_etablissement |
+| `43A425` (fr) | fr-02 | `[renforcee(coordination_de_classe),coordination_incomplete,divergence_des_langues]` | compilation.raisons, raisons_non_etablissement, satisfaction.preuves |
+| `48B22` (fr) | fr-02 | `[renforcee(coordination_de_classe),coordination_incomplete]` | compilation.raisons, raisons_non_etablissement, satisfaction.preuves |
 | `34F` (fr) | fr-03 | `[renforcee(coordination_de_classe)]` | compilation.raisons, hypotheses, qualification.connaissances_non_attestees, raisons_non_etablissement, satisfaction.preuves |
 | `73D68` (fr) | fr-03 | `[coordination_non_analysee]` | compilation.raisons, raisons_non_etablissement |
 | `34F` (fr) | fr-04 | `[renforcee(coordination_de_classe)]` | compilation.raisons, raisons_non_etablissement, satisfaction.preuves |
 | `34F` (fr) | fr-05 | `[renforcee(coordination_de_classe)]` | compilation.raisons, raisons_non_etablissement, satisfaction.preuves |
+| `43A425` (fr) | fr-05 | `[renforcee(coordination_de_classe),coordination_incomplete,divergence_des_langues]` | compilation.raisons, raisons_non_etablissement, satisfaction.preuves |
 | `47D` (fr) | fr-05 | `[renforcee(coordination_de_classe),coordination_incomplete,divergence_des_langues]` | compilation.raisons, raisons_non_etablissement, satisfaction.preuves |
 | `34F` (fr) | fr-1 | `[renforcee(coordination_de_classe)]` | compilation.raisons, hypotheses, qualification.connaissances_non_attestees, raisons_non_etablissement, satisfaction.preuves |
 
+**A16 (juxtaposition de coordinations) : ce qui change par rapport à la première rédaction de cette étape.** Douze lignes d'index des extraits
+diffèrent (`42B741` en, `42B742`, `43A425`, `43C8`, `48A`, `48B22`, `71E113` fr). Dans les sorties, **trois codes seulement** changent : retirés alors,
+gardés maintenant (`provenance_lot_coord/contre_premiere_etape10.tsv`). Aucun autre code, aucun document, aucune raison ne diffère.
+
+- `43A425` fr (fr-02, fr-05), « décoration et illumination des rues, places, etc. » : **mauvaise lecture**. La règle telle qu'elle est écrite (un seul
+  coordinateur qui n'est pas devant le dernier terme) fait de `places` une alternative de tout le reste, alors que c'est un complément de
+  l'illumination ; la preuve prend « jardin » puis « aile » pour une place (sens de WOLF). Exploratoire, `conditionnel`. À arbitrer.
+- `48B22` fr (fr-02), « l'artiste et sa famille, ses parents, etc. » : « ses parents » est lu comme une alternative ; la preuve prend « femme » pour
+  « parent ».
+
 **Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_coord.json` (l'arbre de la neuvième étape, avec les quatre fichiers du lot) ; arbre résultant
-`d1669e294c7762489d0b2c3d1105980e4a5482e8`.
+`ff6afa09a1a03462841f88070bcb3717e232656a`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_coord.json`).
 

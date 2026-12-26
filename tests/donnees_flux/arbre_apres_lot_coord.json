@@ -9,7 +9,7 @@
   },
   {
    "fichier": "oedipamaas/socle/definitions.pl",
-   "sha256": "387d2703ef418f429bce1e398b9eb66343d085cece785123d572f9dbc8222096",
+   "sha256": "52bab406b0f3738fd8afb0f353143f34a8c216fcf8c6d9c5f0932c7ea640535c",
    "contenu": "provenance_lot_coord/definitions.pl.resolu"
   },
   {
@@ -25,11 +25,11 @@
   {
    "fichier": "oedipamaas/socle/necessaire_separee.pl",
    "sha256": "040c5cbd49590365f5a4634ed1ddfe032d3c74b97c5c0bdcbb00f4428ae72cce",
-   "depuis": "d9908d87bb92c7f49410955a8169e80457951a4e:oedipamaas/socle/necessaire_separee.pl"
+   "depuis": "ce3c64d82df5b190df0791d73d3dbc6c842eb7c8:oedipamaas/socle/necessaire_separee.pl"
   },
   {
    "fichier": "oedipamaas/socle/requetes_iconclass.pl",
-   "sha256": "099679d4e396c09a9e35db7bf21753250f36af8742fe67c9cd9212bec05f1e06",
+   "sha256": "0102a8a6ea266014afedc818060912c03834cf5f79b321196ba63251ee329d89",
    "contenu": "provenance_lot_coord/requetes_iconclass.pl.resolu"
   },
   {
@@ -55,7 +55,7 @@
  ],
  "lot": {
   "base_de_diff": "c85995ac851368bab23f147f531f26e354756f03",
-  "tete": "d9908d87bb92c7f49410955a8169e80457951a4e",
+  "tete": "ce3c64d82df5b190df0791d73d3dbc6c842eb7c8",
   "diff": "provenance_lot_coord/lot_coord.diff",
   "fichiers": [
    "oedipamaas/socle/definitions.pl",
@@ -84,5 +84,5 @@
    "sha256": "c7380599e3713073b5b264c22c38508e344248a5a1d6a90b8b02bef4e68259f3"
   }
  ],
- "arbre_resultant": "d1669e294c7762489d0b2c3d1105980e4a5482e8"
+ "arbre_resultant": "ff6afa09a1a03462841f88070bcb3717e232656a"
 }

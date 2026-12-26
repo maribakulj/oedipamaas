@@ -1,10 +1,10 @@
-== oedipamaas/socle/definitions.pl : lot 352 lignes ; résolution 352 ; du lot non reprises 2 ; hors du lot 2
+== oedipamaas/socle/definitions.pl : lot 411 lignes ; résolution 411 ; du lot non reprises 2 ; hors du lot 2
   NON REPRISE +                15/12, et § 3.3, révision du 16/12 ; décision F-12 (a)). Une coordination conjonctive (« and », « et », « & »)
   NON REPRISE -                15/12, et § 3.3, révision du 16/12 ; décision F-12 (a))
   HORS LOT    +                (« dead bird » : bird + dead) et ses compléments (« woman with a child »). Une coordination conjonctive (« and », « et », « & »)
   HORS LOT    -                (« dead bird » : bird + dead) et ses compléments (« woman with a child »)
 == oedipamaas/socle/necessaire_separee.pl : lot 18 lignes ; résolution 18 ; du lot non reprises 0 ; hors du lot 0
-== oedipamaas/socle/requetes_iconclass.pl : lot 232 lignes ; résolution 225 ; du lot non reprises 22 ; hors du lot 15
+== oedipamaas/socle/requetes_iconclass.pl : lot 277 lignes ; résolution 270 ; du lot non reprises 22 ; hors du lot 15
   NON REPRISE +
   NON REPRISE +                statut_apres_corrections(Nv, Rs0, Statut, Raisons1),
   NON REPRISE +            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons1), Suff = S0, Nec = N0

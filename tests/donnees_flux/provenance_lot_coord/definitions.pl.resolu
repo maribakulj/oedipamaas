@@ -3,7 +3,8 @@
 
       classe    une union de têtes : un référent dont le type est l'une d'elles, avec ses modificateurs exigés
                 (« dead bird » : bird + dead) et ses compléments (« woman with a child »). Une coordination conjonctive (« and », « et », « & »)
-                n'est pas une union : chacun de ses termes est un groupe exigé (docs/preuves/COORDINATION_DE_CLASSE.md)
+                n'est pas une union : chacun de ses termes est un groupe exigé ; une liste à plusieurs coordinateurs
+                conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations (docs/preuves/COORDINATION_DE_CLASSE.md)
       individu  un nom et ses variantes (« Lucy (Lucia) », le nom français) ; la description biographique (« apostle »,
                 « first bishop of Rome ») n'est qu'une contrainte de compatibilité
       recit     la personne du récit (« (story of) Hercules (Heracles) »)
@@ -28,7 +29,8 @@
           compatible(R, Mot)            une description qui ne doit pas être contredite (individus)
           personne([Nom…])              la personne du récit ou de l'individu dont la notation fait partie (héritage, § 3.4)
           assertions(Faits)             le graphe d'une scène, assertions du lecteur
-        Coordination conjonctive d'une classe ou d'un genre : les premiers groupes d'Exige sont les termes exigés ;
+        Coordination conjonctive d'une classe ou d'un genre : les premiers groupes d'Exige sont les termes exigés (dans une
+        juxtaposition de coordinations, les groupes de sa forme conjonctive : un terme de chaque coordination par groupe) ;
         exigences_en_union/4 rend les groupes avec l'union de la partie propre. Un genre dont la définition a des unités
         hors de la partie propre (aspects, héritage, parenthèses) garde l'union.
         Marques : celles du prétraitement (libelles_iconclass:pretraiter/3) de la partie propre.
@@ -41,6 +43,7 @@
 :- use_module(library(apply)).
 :- use_module(library(lists)).
 :- use_module(library(pairs)).
+:- use_module(library(aggregate)).
 :- use_module(raisonnement, []).
 :- use_module(interpretation, []).
 :- use_module(libelles_iconclass, []).
@@ -156,19 +159,43 @@ alternatives_par_segment(Type, L, Ph, Ws0, Ws, Paires) :-
 
 % coordonner_exigences(+Type, +L, +Ph, +Autres, +Union, -Exigences) : classe et genre : une coordination conjonctive donne un
 % groupe exigé par terme (R1), les segments juxtaposés hors de la coordination restant des alternatives de chaque terme (R4).
-% Sinon l'union est inchangée (R2, R4, abstentions de R3, régions de fréquence et de facultatif ; A11 : un genre qui a des
+% Une juxtaposition de coordinations (A16), disjonction de conjonctions, est écrite en forme conjonctive : un groupe par choix
+% d'un terme dans chaque coordination. Sinon l'union est inchangée (R2, R4, abstentions de R3, régions de fréquence et de facultatif ; A11 : un genre qui a des
 % groupes hors de la partie propre, Autres non vide). Les raisons d'abstention ou d'incomplétude sont données par la
 % compilation en requêtes : une définition n'en a pas.
 coordonner_exigences(genre, _, _, [_|_], Exigences, Exigences) :- !.
 coordonner_exigences(Type, L, Ph, _, [un_de(_)], Exigences) :-
     memberchk(Type, [classe, genre]),
-    alternatives_par_segment(Type, L, Ph, Ms, Ws, Paires),
-    analyser_coordination(L, Ms, Ws, conjonction(Termes, Hors), _),
-    findall(G, ( member(T, Termes), alternatives_des_segments(T, Paires, G), G \== [] ), Gs),
-    Gs = [_, _|_], !,
-    alternatives_des_segments(Hors, Paires, Juxtaposees),
-    findall(un_de(Alts), ( member(G, Gs), append(G, Juxtaposees, Alts) ), Exigences).
+    termes_coordonnes(Type, L, Ph, Groupes, Juxtaposees),
+    once(member([_, _|_], Groupes)), !,
+    findall(un_de(Alts), ( choisir_un_terme(Groupes, Choisies), append(Choisies, Juxtaposees, Alts) ), Exigences).
 coordonner_exigences(_, _, _, _, Exigences, Exigences).
+
+% termes_coordonnes(+Type, +L, +Ph, -Groupes, -Juxtaposees) : les termes lus d'une coordination conjonctive. Groupes, une liste
+% par coordination (une seule, sauf juxtaposition de coordinations) de termes, chacun la liste non vide de ses alternatives ;
+% Juxtaposees, les alternatives des segments hors des coordinations. Échoue sans coordination à exiger
+termes_coordonnes(Type, L, Ph, Groupes, Juxtaposees) :-
+    alternatives_par_segment(Type, L, Ph, Ms, Ws, Paires),
+    analyser_coordination(L, Ms, Ws, Conjonction, _),
+    coordinations(Conjonction, Coordinations, Hors), !,
+    findall(G, ( member(Termes, Coordinations),
+                 findall(A, ( member(T, Termes), alternatives_des_segments(T, Paires, A), A \== [] ), G), G \== [] ), Groupes),
+    alternatives_des_segments(Hors, Paires, Juxtaposees).
+
+coordinations(conjonction(Termes, Hors), [Termes], Hors).
+coordinations(juxtaposition(Groupes, Hors), Groupes, Hors).
+
+% un terme dans chaque coordination : leurs alternatives, mises bout à bout
+choisir_un_terme([], []).
+choisir_un_terme([Groupe|Groupes], Alts) :- member(A, Groupe), choisir_un_terme(Groupes, As), append(A, As, Alts).
+
+% termes_de_la_partie_propre(+N, +L, +Type, -Groupes, -Juxtaposees) : termes_coordonnes/5 sur la partie propre de (N, L)
+termes_de_la_partie_propre(N, L, Type, Groupes, Juxtaposees) :-
+    b_setval(definitions_langue, L),
+    (   libelles_lus:partie(N, L, 1, _, _, _, Ph) -> true ; existence_error(analyse_du_libelle, N-L) ),
+    (   termes_coordonnes(Type, L, Ph, Groupes, Juxtaposees) -> true
+    ;   throw(error(definition_incoherente(N-L, sans_coordination), context(definitions:termes_de_la_partie_propre/5, _)))
+    ).
 
 alternatives_des_segments(Is, Paires, Alts) :- findall(A, ( member(I, Is), memberchk(I-A, Paires) ), Alts).
 
@@ -204,10 +231,12 @@ exigences_en_union(N, L, def(Type, Exige, _, _, _), Union) :-
 %   conjonction(Termes, Hors)  R1 : Termes, une liste (au moins deux) de listes de numéros de segments, un terme exigé chacune
 %                              (le segment d'un conjoint, puis ceux que l'analyse rattache sous lui : des alternatives à
 %                              l'intérieur du terme) ; Hors, les segments juxtaposés à la coordination (R4)
+%   juxtaposition(Groupes, Hors)  A16 : une liste à plusieurs coordinations (« A and B, C and D ») ; Groupes, au moins deux
+%                              listes de termes (comme ci-dessus), l'une ou l'autre suffit ; Hors, comme ci-dessus
 % Raisons, triées, chacune rend la ligne partielle :
 %   portee_coordination_ambigue, coordination_sous_exception, coordination_figee    R3 : la suffisante ne change pas
-%   coordination_incomplete    Hors n'est pas vide, ou un terme a plus d'un segment : la conjonction lue n'est pas celle de
-%                              tous les termes de la liste
+%   coordination_incomplete    Hors n'est pas vide, un terme a plus d'un segment, ou la liste est une juxtaposition de
+%                              coordinations (A16) : la conjonction lue n'est pas celle de tous les termes de la liste
 %   coordination_non_analysee  un « and », « et », « & » qu'aucune chaîne conjonctive ne couvre des deux côtés
 %   coordination_sous_frequence  un « and », « et », « & » a un conjoint dans une région de fréquence ou de facultatif
 %                              (A13) : retrait seulement, la conjonction des autres termes n'en dépend pas
@@ -225,7 +254,9 @@ analyser_coordination(L, Ms, Ws, Conjonction, Raisons) :-
     include(chaine_entre_segments(Ss), Reduites, Chaines),
     findall(R, ( member(C, Chaines), raison_d_abstention(L, Ms, Ws, C, R) ), Abstentions),
     (   Chaines \== [], Abstentions == []
-    ->  termes_des_chaines(Ms, Ss, Chaines, Marques, Termes, Hors), Conjonction = conjonction(Termes, Hors)
+    ->  termes_des_chaines(Ms, Ss, Chaines, Marques, Termes, Hors),
+        grouper_les_termes(Ws, Ss, Termes, Groupes),
+        ( Groupes = [_, _|_] -> Conjonction = juxtaposition(Groupes, Hors) ; Conjonction = conjonction(Termes, Hors) )
     ;   Conjonction = aucune
     ),
     findall(coordination_incomplete, incomplete(Conjonction), Incompletes),
@@ -238,6 +269,34 @@ analyser_coordination(L, Ms, Ws, Conjonction, Raisons) :-
     append([Abstentions, Incompletes, NonAnalyses, SousFrequence], Raisons0), sort(Raisons0, Raisons).
 
 incomplete(conjonction(Termes, Hors)) :- once(( Hors \== [] ; member([_, _|_], Termes) )).
+incomplete(juxtaposition(_, _)).
+
+% A16 : chaque coordinateur conjonctif ferme un groupe ; la virgule (ou le point-virgule) qui suit un groupe fermé sépare
+% deux alternatives, sauf devant un coordinateur (« A, B, and C »). R1 (la virgule prend le coordinateur) ne vaut que pour
+% les virgules qu'un coordinateur suit dans le même groupe : un reste sans coordinateur (« A and B, C, D ») est une
+% juxtaposition, un terme par alternative. Lu dans le texte, donc indépendant des rattachements : que l'analyse fasse une
+% chaîne ou plusieurs ne change rien. Un terme est du groupe où commence son segment
+grouper_les_termes(Ws, Ss, Termes, Groupes) :-
+    separations(Ws, Ws, ouvert, Separations, Fin),
+    findall(G-T, ( member(T, Termes), T = [J|_], nth1(J, Ss, [mot(I, _, _, _, _, _, _, _, _)|_]),
+                   aggregate_all(count, ( member(V, Separations), V < I ), G) ), Paires),
+    group_pairs_by_key(Paires, ParGroupe),
+    length(Separations, Dernier),
+    findall(Gr, ( member(G-Ts, ParGroupe),
+                  (   G =:= Dernier, G > 0, Fin == ouvert -> member(T, Ts), Gr = [T] ; Gr = Ts ) ), Groupes).
+
+% les numéros des virgules et points-virgules qui séparent deux groupes ; Fin : ferme si le dernier groupe a son coordinateur
+separations([], _, Etat, [], Etat).
+separations([mot(I, F, _, _, _, _, _, _, _)|Ms], Ws, Etat, Vs, Fin) :-
+    downcase_atom(F, W),
+    (   memberchk(W, [and, et, '&']), \+ suivi_de_barre_ou(Ws, I) -> separations(Ms, Ws, ferme, Vs, Fin)
+    ;   Etat == ferme, memberchk(W, [',', ';']), \+ coordinateur_en(Ws, I)
+    ->  Vs = [I|Vs1], separations(Ms, Ws, ouvert, Vs1, Fin)
+    ;   separations(Ms, Ws, Etat, Vs, Fin)
+    ).
+% un coordinateur suit immédiatement le mot I
+coordinateur_en(Ws, I) :-
+    I1 is I + 1, memberchk(mot(I1, F, _, _, _, _, _, _, _), Ws), downcase_atom(F, W), memberchk(W, [and, et, '&', or, ou]).
 
 % segments_marques(+Segments, +Chaines, +Facultatifs, -Numeros) : les segments sous une marque de fréquence ou de facultatif :
 % un conjoint ou tous les mots pleins de tête (ceux dont la tête est hors du segment, quelle qu'elle soit) sont dans la région,

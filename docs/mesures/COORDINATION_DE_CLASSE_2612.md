@@ -3,13 +3,15 @@
 Cause D1 des 160 codes faux de l'étape 0 (29 fiches sur 160, environ 10 % des erreurs pondérées, `CAUSES_FAUX_ETAPE0_2512.md`) :
 un « and/et » d'un libellé de classe était compilé en disjonction (`un_de`), selon la convention « une classe est l'union de
 ses têtes », qui n'est qu'une hypothèse depuis la décision Q-A (option C) du 25/12. Spécification et amendements :
-`/mnt/project-files/coord_classes_2512/` (SPEC v0.2, AMENDEMENTS A1 à A15) ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md` ;
+`/mnt/project-files/coord_classes_2512/` (SPEC v0.2, AMENDEMENTS A1 à A16) ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md` ;
 revues `docs/revues/COORDINATION_DE_CLASSE.md`.
 
 ## Règle
 - « X and Y », « X, Y et Z » (chaîne UD `conj`, coordinateur `and`, `et`, `&`) : tous les termes sont exigés ; la suffisante
   porte `renforcee(coordination_de_classe)`, plafond `etablissable` au codage (F-28).
 - « or », « ou », « and/or » : inchangés (disjonction).
+- « A and B, C and D » (A16, plusieurs coordinateurs, ou un coordinateur qui n'est pas devant le dernier terme) :
+  juxtaposition de coordinations, `(A ∧ B) ∨ (C ∧ D)`, ligne `partielle` (`coordination_incomplete`).
 - Abstention (`partielle`, raison nommée, retrait seulement) : portée mêlée, coordination sous exception, expression figée
   de la ressource, coordination incomplète (juxtaposition ou terme hors de la chaîne), « et » sans analyse, « et parfois ».
 - Hors domaine, inchangés : juxtaposition par virgule seule (apposition), genres à gabarit, régions de fréquence.
@@ -24,20 +26,40 @@ revues `docs/revues/COORDINATION_DE_CLASSE.md`.
 | `partielle` restées `partielle` (suffisante renforcée ou raison ajoutée) | 803 | 790 |
 | Lignes gagnant `compilee` | 0 | 0 |
 
-Par règle (une ligne peut relever de plusieurs) : R1 793 en, 787 fr ; coordination incomplète 104 en, 96 fr ; « et » non
+Par règle (une ligne peut relever de plusieurs) : R1 793 en, 786 fr ; coordination incomplète 114 en, 115 fr ; « et » non
 analysé 9 en, 8 fr ; « et parfois » 2 en, 5 fr ; portée mêlée 1 et 1 ; sous exception 1 en, 5 fr ; figée 7 en.
 
-Invariants vérifiés : toute suffisante changée implique l'ancienne (`inclusion.pl`, K `d30` en français : 1 578 « oui »,
-0 « non », 2 « indetermine » sur `12I213` et `12I6` en, dont les suffisantes étaient déjà insatisfaisables) ; nécessaire
+Invariants vérifiés : toute suffisante changée implique l'ancienne (`inclusion.pl`, K `d30` en français, avant A16 : 1 578 « oui »,
+0 « non », 2 « indetermine » sur `12I213` et `12I6` en, dont les suffisantes étaient déjà insatisfaisables ; 1 577 « oui »
+et les mêmes 2 « indetermine » après A16) ; nécessaire
 inchangée ; typage K identique à l'octet ; aucune raison retirée. 182 suffisantes renforcées (5 `compilee`) contiennent un
 type absent des ressources : sûres, mais pratiquement insatisfaisables.
 
+## Ce qu'A16 change (contre l'état d'avant A16)
+
+46 lignes de classe (22 en, 24 fr) sur 81 394 : 41 suffisantes, 5 lignes où seules les raisons changent. Aucun statut ne
+change, nécessaire inchangée, typage de K identique à l'octet hors empreintes. Raisons ajoutées :
+`coordination_incomplete` 29, `divergence_des_langues` 10 ; une raison disparaît, la note de `94A61` fr, dont la
+suffisante redevient l'union. 41 lignes en tout sont des juxtapositions de coordinations (18 en, 23 fr). Définitions :
+46 changées, statuts inchangés.
+
+- Les cas qui l'ont motivée : `42B741` en donne `(father ∧ child) ∨ (man ∧ child)` et `42B742` (en, fr)
+  `(mère ∧ enfant) ∨ (femme ∧ enfant)`.
+- `11B22`, `11B23` (en, fr) et `42B741` fr, cités par l'amendement, n'ont qu'un coordinateur, devant le dernier terme :
+  inchangés.
+- **Défavorable.** La règle lit le texte : `43C8` (en, fr), `43A425` fr, `94L4` fr et `94A61` fr sont lus comme des
+  juxtapositions alors que la virgule est à l'intérieur d'un complément, d'une suite d'adjectifs ou d'une phrase. La
+  suffisante y exige moins qu'avant A16 (elle implique toujours l'union ; lignes `partielle`).
+
 ## Effet sur les codes
-À venir : mesure par le banc comparatif sur des notices réelles de la campagne B hors textes consommés (PR 140, § 7.7),
-codes faux évités et codes justes perdus par langue et par case de preuve, critère du § 5 de la spécification fixé avant.
+Mesuré par le banc comparatif sur des notices réelles de la campagne B (26/12, avant A16 ;
+`/mnt/project-files/coord_classes_2512/mesure_banc_2612/MESURE_D1_2612.md`) : codes faux évités et codes justes perdus
+par langue et par case de preuve ; le critère 1 du § 5 de la spécification n'y était pas tenu (libellés à alternatives
+séparées par une virgule), ce qui a donné A16. **La mesure n'a pas été rejouée après A16.**
 Repère des tests : « Le Sacrifice d'Isaac » perd trois codes conditionnels (11I6111, 71C25, 71C25212), jugés faux en revue.
 
 ## Limites
+- A16 ne distingue pas une coordination emboîtée d'une juxtaposition de coordinations (ci-dessus).
 - La juxtaposition sans coordinateur (1 800 lignes en, 1 684 fr ; 116 et 91 `compilee`) reste lue en union : la
   conjonction n'implique pas la lecture en identité d'une apposition. C'est encore la convention d'Iconclass, une hypothèse.
 - Une expression figée absente des ressources (« flint and steel ») est lue en conjonction ; la garde C1 en couvre une part.
