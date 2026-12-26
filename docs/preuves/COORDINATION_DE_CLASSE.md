@@ -1,117 +1,145 @@
 # La coordination des classes et des genres : règle et preuve (`coordination_de_classe`)
 
-Décision D1, étape 0. Spécification : « Un « et » d'un libellé de classe exige ses termes », v0.2 (25/12). Ce document est
-la preuve que demande le registre de renforcement (`docs/RENFORCEMENT_SUFFISANTE.md`, § 2, R2). La règle n'est inscrite au
-registre qu'après la revue ciblée de cette preuve.
+Décision D1, étape 0. Spécification : « Un « et » d'un libellé de classe exige ses termes », v0.2, amendée en v0.3
+(amendements A1 à A9, après la revue ciblée du 25/12). Ce document est la preuve que demande le registre de
+renforcement (`docs/RENFORCEMENT_SUFFISANTE.md`, § 2, R2). La règle n'est inscrite au registre qu'après la revue ciblée
+de cette preuve.
 
 ## 1. La règle
 
-**Domaine.** Les libellés de type `classe` et `genre`, partie propre (pour une classe, ce qui suit le dernier « : »). Les
-scènes, individus, récits, rubriques, gabarits, le contexte avant « : », les parenthèses, les marques de fréquence et le
-facultatif déclaré ne changent pas.
+**Segments et termes.** La partie propre d'un libellé de `classe` (ce qui suit le dernier « : ») ou de `genre` est
+coupée en segments aux virgules, points-virgules et coordinateurs (`definitions:segments_complets/3`). La lecture
+conjonctive est celle du libellé : **tous les termes de la liste**. L'analyse syntaxique (Universal Dependencies) ne la
+définit pas ; elle sert à reconnaître qu'une liste est coordonnée par « et », et la ligne n'est pas `compilee` quand
+l'analyse n'en rend pas compte en entier.
 
-**Segments et termes.** Le libellé est coupé en segments (virgules, points-virgules, coordinateurs), comme avant
-(`definitions:segments_complets/3`). Une chaîne de coordination est un ensemble de mots reliés par la dépendance `conj`
-(Universal Dependencies) ; ses coordinateurs sont les `cc` de ses membres.
-
-- **R1.** Une chaîne dont un coordinateur a pour lemme `and`, `et` ou `&`, et dont les conjoints sont dans deux segments
-  au moins, donne un terme exigé par segment qui porte un conjoint. Les virgules intérieures à la chaîne prennent son
-  coordinateur. Un segment sans conjoint qui dépend d'un conjoint (en remontant ses têtes) appartient à son terme, comme
-  alternative (« kings of Israel, Judah » à l'intérieur d'un terme). Un segment qui ne dépend d'aucun conjoint est
-  **juxtaposé** à la coordination et reste une alternative de l'ensemble (R4).
+- **R1.** Une chaîne `conj` dont un coordinateur (`cc`) a pour lemme `and`, `et` ou `&`, et dont les conjoints sont dans
+  deux segments au moins, donne un terme exigé par segment qui porte un conjoint. Les virgules intérieures à la chaîne
+  prennent son coordinateur.
 - **R2.** `or`, `ou`, `and/or`, `et/ou` : inchangés (une alternative par terme).
 - **R3.** Abstention : la suffisante ne change pas et la ligne est `partielle`, avec une raison nommée, quand
   (a) une même chaîne mêle coordinateurs conjonctif et disjonctif (« and/or » compte pour disjonctif) :
   `portee_coordination_ambigue` ;
   (b) la coordination dépend d'un marqueur d'exception ou de comparaison de la classe fermée `than, except, but, que,
-  sauf, excepté, hormis` (`definitions:marqueurs_d_exception/1`) : le marqueur porte sur un conjoint, ou précède la
-  coordination et porte sur un mot qui la domine ; le pronom « que » n'en est pas un : `coordination_sous_exception` ;
+  sauf, excepté, hormis, à part` (`definitions:marqueurs_d_exception/1`) : le marqueur porte sur un conjoint, ou précède
+  la coordination et porte sur un mot qui la domine ; le pronom « que » n'en est pas un :
+  `coordination_sous_exception` ;
   (c) « X and Y », pour deux conjoints consécutifs (formes ou lemmes), est une entrée composée de la ressource lexicale
   chargée (WordNet en anglais, WOLF en français) : `coordination_figee`.
 - **R4.** Juxtaposition sans coordinateur : inchangée (convention d'union).
 
-**La condition suffisante.** Soit `X₁, …, Xₙ` (n ≥ 2) les lectures des termes, chacune la disjonction des lectures des
-segments du terme, et `H` la disjonction des lectures des segments juxtaposés (vide pour une coordination seule). Avant :
-`Q_u = H ∨ X₁ ∨ … ∨ Xₙ`. Après :
-
-    Q_s = H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)
-
-Les variables de deux termes sont indépendantes : une variable qu'un contexte partagé mettrait dans les deux est renommée.
-La personne héritée d'un récit (`v(personne)`) reste une seule variable. Les aspects de gabarit restent conjoints à
-l'ensemble, comme avant. Pour un genre, chaque alternative d'un terme exige tous ses mots de genre, et les unités hors des
-termes (parenthèses, aspects) restent des alternatives, comme avant.
+**La condition suffisante.** Soit `X₁, …, Xₙ` (n ≥ 2) les lectures des termes et `H` la disjonction des lectures des
+segments juxtaposés. Avant : `Q_u = H ∨ X₁ ∨ … ∨ Xₙ`. Après : `Q_s = H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)`. Les variables de deux
+termes sont indépendantes : une variable qu'un contexte partagé mettrait dans les deux est renommée. La personne héritée
+d'un récit (`v(personne)`) reste une seule variable. Pour un genre, chaque alternative d'un terme exige tous ses mots de
+genre.
 
 **La condition nécessaire** ne change pas : c'est celle de l'union.
 
-**Statut et note.** La ligne garde son statut et porte la note `renforcee(coordination_de_classe)` (F-28 ; au codage, au
-plus `etablissable`). Les gardes existantes (C1, C5, etc.) et les étapes d'ensemble sont évaluées sur l'union, comme avant ;
-C8 (collision de sœurs) et C9 (divergence des deux langues) repassent ensuite sur les suffisantes changées (R6 de F-28) et
-leurs raisons nouvelles s'ajoutent. Aucune ligne ne gagne le statut `compilee` ; une ligne peut le perdre par cette seconde
-passe (sur la base de développement du 25/12 : `11P31521` en et fr, `divergence_des_langues` : « monk, friar » reste une
-union, « moines et frères » devient une conjonction).
+**Statut et note.** Une suffisante changée porte la note `renforcee(coordination_de_classe)` (F-28 ; au codage, au plus
+`etablissable`). La note ne change pas le statut ; les raisons de la coordination (R3, § 2) le font. Les gardes
+existantes (C1, C5, etc.) et les étapes d'ensemble sont évaluées sur l'union, comme avant ; C8 (collision de sœurs) et C9
+(divergence des deux langues) repassent ensuite sur les suffisantes changées (R6 de F-28) et leurs raisons nouvelles
+s'ajoutent. Aucune ligne ne gagne le statut `compilee`. Une ligne `non_prise_en_charge` ou `invalide` ne change pas : ni
+suffisante, ni note, ni raison (A6).
 
-## 2. La preuve
+## 2. Le domaine de la preuve
 
-**Lectures admissibles.** Pour la coordination conjonctive : la conjonction `∃X₁ ∧ … ∧ ∃Xₙ` (lecture de la langue) et
-l'union `X₁ ∨ … ∨ Xₙ` (convention d'Iconclass, hypothèse Q-A). Pour la juxtaposition : l'union (hypothèse Q-A, R4). Les
-lectures admissibles du libellé sont donc
+La preuve du § 3 (1) vaut pour les lignes qui restent `compilee` avec la note. Chaque exclusion est nommée ici.
 
-    Φ_c = H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)        Φ_u = H ∨ X₁ ∨ … ∨ Xₙ
+| Exclusion | Ce que fait la règle | Raison |
+|---|---|---|
+| **A1** segment juxtaposé à la coordination (`H ≠ ∅`), segment rattaché sous un conjoint, ou terme dont aucun segment n'est lu | suffisante renforcée gardée quand deux termes au moins se lisent, ligne `partielle` | `coordination_incomplete` |
+| **A2** un « and », « et », « & » qu'aucune chaîne à coordinateur conjonctif ne couvre (un conjoint avant, un conjoint après) | ce « et » ne change pas la suffisante ; ligne `partielle` | `coordination_non_analysee` |
+| **A3** conjoint d'une région de fréquence ou de facultatif (`necessaire_separee:regions_facultatives/3`, F-5 a) | retiré de sa chaîne : n'est jamais un terme ; un « et » de la région n'est pas soumis à A2. S'il reste deux termes hors de la région, ils sont exigés et le segment retiré relève de A1 | aucune, ou `coordination_incomplete` par A1 |
+| **A4** aspects d'un genre à gabarit | inchangés (alternatives, comme avant) | aucune |
+| **R3 a, b, c** | abstention : suffisante inchangée, ligne `partielle` | `portee_coordination_ambigue`, `coordination_sous_exception`, `coordination_figee` |
+| **R4** juxtaposition sans coordinateur | inchangée | aucune |
+| scènes, individus, récits, rubriques, gabarits, contexte avant « : », parenthèses | inchangés | aucune |
 
-**(1) Q_s implique toute lecture admissible.** `Q_s = Φ_c`, donc `Q_s ⊑ Φ_c`. Si `Q_s` est vraie, soit `H` l'est (et
-`Φ_u` aussi), soit tous les `Xᵢ` sont satisfaits, en particulier `X₁` (n ≥ 2), et `Φ_u` est vraie. Le renommage des
-variables partagées donne exactement la formule `∃X₁ ∧ … ∧ ∃Xₙ` ; garder une seule variable aurait ajouté une identité que
-le libellé ne dit pas.
+**Ce que A1 et A2 garantissent.** Sur une ligne `compilee` qui porte la note, `H` est vide, chaque terme est un seul
+segment porteur d'un conjoint, chaque terme a une lecture, et chaque « et » du texte (hors région de A3) est couvert par
+une chaîne conjonctive. Un segment que l'analyse laisse hors de la chaîne est signalé (A1), de même qu'un « et »
+qu'aucune chaîne ne couvre (A2).
 
-**(2) La suffisante nouvelle implique l'ancienne** : `Q_u = Φ_u`, donc `Q_s ⊑ Q_u` par (1). La coordination seule
-(`H` vide) est le cas de la spécification (§ 3) : la conjonction implique les deux lectures.
+**Ce qui n'est pas garanti pour une ligne `partielle`.** Sous A1, `Q_s = H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)`, ou une conjonction dont
+un terme est une disjonction : elle implique `Q_u` (la règle ne fait que retirer), mais **pas** la conjonction de tous
+les termes. La note y marque un changement de suffisante, non une preuve. Au codage, la suffisante établie d'une ligne
+`partielle` donne au plus `candidat`, jamais un code, comme avec l'union.
 
-**(3) La nécessaire.** Elle n'est pas modifiée. Toute lecture admissible `Φ` implique `Φ_u`, et `Φ_u` implique la
-nécessaire de l'union, comme avant : la règle n'exige rien de plus que `Φ` (INV-NEC).
+## 3. La preuve
+
+**Lectures admissibles**, sur le domaine, les termes du libellé étant ses segments `T₁ … Tₙ` :
+
+    Φ_c = ∃T₁ ∧ … ∧ ∃Tₙ          (lecture de la langue : tous les termes de la liste)
+    Φ_u = T₁ ∨ … ∨ Tₙ            (convention d'Iconclass, hypothèse Q-A)
+
+**(1) Q_s implique toute lecture admissible.** Sur le domaine, chaque segment porte un conjoint et donne un terme : la
+lecture `Xᵢ` du terme est celle du segment `Tᵢ`, et `Q_s = ∃X₁ ∧ … ∧ ∃Xₙ = Φ_c`. Donc `Q_s ⊑ Φ_c`. Si `Q_s` est vraie,
+`X₁` est satisfait (n ≥ 2), donc `Φ_u` l'est : `Q_s ⊑ Φ_u`. Le renommage des variables partagées donne exactement cette
+formule ; garder une seule variable ajouterait une identité que le libellé ne dit pas.
+
+**(2) La suffisante nouvelle implique l'ancienne**, sur le domaine et hors du domaine : `H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)`, même
+quand un terme illisible manque à la conjonction, implique `H ∨ X₁ ∨ … ∨ Xₙ`.
+
+**(3) La nécessaire** n'est pas modifiée. Toute lecture admissible implique `Φ_u`, et `Φ_u` implique la nécessaire de
+l'union, comme avant : la règle n'y exige rien de plus (INV-NEC).
 
 **(4) Genre.** L'union d'un genre est la disjonction de tous ses mots de genre. Chaque terme est une disjonction
-d'alternatives, chacune la conjonction non vide de ses mots : tout terme implique cette union, et la suffisante nouvelle
-implique l'ancienne. La preuve (1) s'applique avec ces `Xᵢ`.
+d'alternatives, chacune la conjonction non vide de ses mots : tout terme implique cette union. (1) et (2) s'appliquent
+avec ces `Xᵢ`. Les unités hors des termes (aspects, A4) restent des alternatives : un genre qui en a n'entre pas dans le
+domaine de (1).
 
-**Hypothèses de la preuve.** Ce sont celles sous lesquelles l'union était déjà certifiée, et la preuve ne les établit pas :
+## 4. Les hypothèses
 
-1. **La lecture d'un segment est celle de son terme.** Si la reprise d'un contexte partagé est incomplète (une tête commune
-   à droite qui n'est pas reprise : « skin and venereal diseases » lu « skin » et « venereal disease »), `Xᵢ` est plus
-   faible que le terme de la langue. `Q_s ⊑ Q_u` reste vrai (on n'est jamais plus faible qu'avant), mais `Q_s` peut ne pas
-   impliquer la conjonction des termes tels que la langue les dit.
-2. **La chaîne `conj` de l'analyse est celle de la phrase.** Un conjoint que l'analyse ne rattache pas reste une
-   alternative (juxtaposé, ou à l'intérieur d'un terme) ; `Q_s ⊑ Q_u` reste vrai, l'implication de la conjonction complète
-   non.
+**Partagée avec l'union** (elle conditionnait déjà la suffisante d'avant) :
 
-**Exclus du domaine.** L'identité d'apposition, l'expression figée, la portée sous exception et la portée mêlée le sont par
-R3 ou R4.
+1. Les concepts que la lecture donne à un mot (lemmes, types, propriétés) sont ceux du libellé.
 
-## 3. Limites connues
+**Propres à la règle.** L'union n'en dépend pas : toute analyse et toute coupe des mêmes mots donnent une disjonction.
+
+2. Ce que l'analyse relie par `conj` sont des termes distincts de la liste, et non une apposition ou une reprise d'un même
+   référent. La lecture « un même x est X et Y » (« king and priest », adjectifs coordonnés sur une même tête) n'est pas
+   rangée parmi les lectures admissibles par la spécification ; la question n'est pas tranchée.
+3. La lecture d'un segment est **tout** son terme. Si la reprise d'un contexte partagé est incomplète (« skin and venereal
+   diseases » lu « skin » et « venereal disease »), la conjonction exige la lecture incomplète : `Q_s` peut ne pas
+   impliquer les termes tels que la langue les dit, alors que l'union n'en demandait qu'un.
+4. La coupe en segments sépare les termes. Deux termes restés dans un même segment sont exigés ensemble (leurs mots sont
+   tous requis) ; un terme coupé en deux donne un segment sans conjoint (A1) ou un « et » non couvert (A2).
+5. Les tables fermées (marqueurs de R3 b, régions de A3) et la ressource lexicale (R3 c) couvrent les cas qu'elles
+   visent.
+
+## 5. Limites connues
 
 - **R4, à transmettre au coordinateur.** Les libellés de classe et de genre dont les segments ne sont séparés que par des
   virgules ou des points-virgules restent lus en union : 1 800 lignes en anglais (116 `compilee`), 1 684 en français
-  (91 `compilee`). Cette union est la convention d'Iconclass, une hypothèse au sens de Q-A, non une lecture établie.
-- **R3 (c) dépend de la couverture de la ressource.** L'exemple de la spécification, « flint and steel », n'est pas une
-  entrée de WordNet 3.0 : 41B111 reçoit la suffisante conjonctive. Elle reste `partielle` par C1 (le français « briquet »
-  n'a qu'un segment). Une expression figée que la ressource ignore et que C1 ne signale pas serait lue comme une
-  conjonction : la suffisante exige alors ses deux mots, plus que l'union d'avant.
+  (91 `compilee`), mesure de la v0.2. Cette union est la convention d'Iconclass, une hypothèse au sens de Q-A.
+- **Expression figée absente des ressources.** R3 (c) dépend de la ressource chargée. Une expression que WordNet et WOLF
+  ignorent est lue comme une conjonction : la suffisante exige alors ses deux mots, plus que l'union d'avant. La garde C1
+  en couvre une part, sans garantie.
+- **Marqueurs hors de la classe fermée** (« apart from », « besides », « outre »…) : la coordination qu'ils gouvernent
+  est lue comme une conjonction. La suffisante implique toujours l'union.
 - **R3 (b) prend « que » sans distinguer sa fonction** : « en tant que », « pour que » provoquent aussi l'abstention
   (retrait seulement).
-- **Un « et » que l'analyse ne met dans aucune chaîne `conj`** (mot mal étiqueté, citation latine) reste lu comme avant.
-  Sur la base de développement du 25/12, aucune de ces lignes n'est `compilee`.
-- **Les définitions** (`definitions_index`, projection historique) n'ont pas de raison d'abstention : en cas de R3 elles
-  gardent l'union, comme avant.
+- **A3 ne voit que les marques de la table de F-5 (a)** (fréquence, « with or without », « or not », « not necessarily »,
+  « at will »). Une autre marque de possibilité ne soustrait rien.
+- **Type absent des ressources.** Une conjonction dont un terme a un type que la ressource ignore est pratiquement
+  insatisfaisable : le code est perdu (retrait). Ces suffisantes sont listées dans la mesure (A8) comme défauts de
+  lecture antérieurs.
+- **Les définitions** (`definitions_index`, projection historique) n'ont pas de raison : sous R3 et A2 elles gardent
+  l'union, sous A1 elles gardent les groupes renforcés.
 
-## 4. Où la règle s'applique
+## 6. Où la règle s'applique
 
 | Lieu | Rôle |
 |---|---|
-| `definitions:analyser_coordination/4` | chaînes, abstentions, termes et segments juxtaposés |
-| `definitions:definition/3` | un groupe exigé par terme ; `coordination_de_classe(K, Union)` dans les contraintes |
-| `definitions:exigences_en_union/2` | l'union, lue par le typage de K (`adaptateur_iconclass:definition_classe/3`) |
-| `requetes_iconclass:compiler/3` | la suffisante, la note, les abstentions |
+| `definitions:analyser_coordination/5` | chaînes, abstentions, régions facultatives, termes, segments juxtaposés, « et » non couverts |
+| `necessaire_separee:regions_facultatives/3` | les régions de fréquence et de facultatif (lecture seule de la table de F-5 (a)) |
+| `definitions:definition/3` | un groupe exigé par terme |
+| `definitions:exigences_en_union/4` | l'union, recalculée, lue par le typage de K (`adaptateur_iconclass:definition_classe/3`) |
+| `requetes_iconclass:compiler/3` | la suffisante, la note, les raisons |
 | `requetes_iconclass:version_union/3` | dans le lot (`compiler_tout.pl`), l'union des lignes que la règle change, pour les étapes d'ensemble |
-| `requetes_iconclass:corriger_coordination/3` | la suffisante, la note et les abstentions après C8, C9, C14 et les lots 2 et 3 ; C8 et C9 repassent ensuite |
+| `requetes_iconclass:corriger_coordination/3` | la suffisante, la note et les raisons après C8, C9, C14 et les lots 2 et 3 ; C8 et C9 repassent ensuite |
 
 La note est émise par le code ; tant que le registre est vide, `compiler/3` lève `regle_hors_registre` sur toute ligne que
 la règle renforce (R3 de F-28 : ni repli, ni ligne silencieuse).
