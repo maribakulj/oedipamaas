@@ -32,9 +32,13 @@ admissible »). C'est la forme que prend ici la règle « dans le doute, propose
 d'œuvre. Le noyau ne fonde un appui que sur une assertion `modalite affirme` de portée `represente` (atomes de contenu)
 ou `oeuvre` (atome `genre`, `oedipamaas/socle/satisfaction.pl`, `appui_core`), positive ou niée. Les règles n'ont donc
 droit qu'à trois réécritures : `portee represente` devient `source` ou `non_ancre`, et `modalite affirme` devient
-`non_affirme`. Elles n'écrivent jamais `represente` ni `oeuvre`, et ne touchent ni la polarité ni l'énonciateur. Avec ces
-seules réécritures, l'ensemble des appuis possibles après une règle est inclus dans celui d'avant : c'est l'invariant
-**I-RETRAIT**, vérifié par un test de propriété (§ 4). Ce qu'une règle reconnaît comme relevant de l'œuvre (F1, F3)
+`non_affirme`. Elles n'écrivent jamais `represente` ni `oeuvre`, et ne touchent ni la polarité ni l'énonciateur. Elles ne réécrivent
+pas non plus une assertion de `polarite neg` : un appui négatif fonde une réfutation, et le retirer pourrait lever une
+contradiction, donc faire apparaître un code (relevé par l'implémenteur, 26/12). Avec ces seules réécritures, l'ensemble
+des appuis positifs après une règle est inclus dans celui d'avant, et l'ensemble des appuis négatifs est inchangé :
+c'est l'invariant **I-RETRAIT**, vérifié par un test de propriété (§ 4). Qu'aucun code n'apparaisse en découle tant que
+le noyau ne conclut rien de l'absence d'un appui positif (`docs/ASSERTIONS.md` : l'absence n'est pas une réfutation) ;
+la mesure le vérifie (C5). Ce qu'une règle reconnaît comme relevant de l'œuvre (F1, F3)
 perd seulement `represente` et passe à `non_ancre` (« le texte ne rattache pas l'énoncé à l'image », `docs/ASSERTIONS.md`) ;
 la trace garde le motif `oeuvre`. Seul le lecteur de base pose `portee oeuvre`.
 
@@ -189,8 +193,9 @@ prédicats de la ressource (`classe_figuration(Classe, Synset)`), jamais un mot.
   hors des assertions, lisible par la commande en mode diagnostic.
 - **I-RETRAIT (1.5).** Un test de propriété, sur des lectures produites par le lecteur de base (phrases inventées) et
   sur des graphes engendrés, vérifie pour chaque assertion qu'on passe de (`portee`, `modalite`) avant à après par les
-  seules réécritures permises (§ 1), et que l'ensemble des appuis que le noyau peut tirer de la lecture (contenu et
-  `genre`, positifs et niés) après les règles est inclus dans celui d'avant. Un cas de non-régression : « Gravure à
+  seules réécritures permises (§ 1), qu'aucune assertion niée n'est réécrite, que l'ensemble des appuis positifs que
+  le noyau peut tirer de la lecture (contenu et `genre`) après les règles est inclus dans celui d'avant, et que
+  l'ensemble des appuis négatifs est inchangé. Un cas de non-régression : « Gravure à
   l'eau-forte et aquarelle sur vélin ; vue d'un port » ne donne, avec l'option, aucun appui de `genre` que la lecture
   sans option ne donne pas.
 - **Tests** écrits d'après cette spécification, par un autre agent que l'implémenteur, sur des phrases inventées et des
@@ -247,8 +252,8 @@ l'activer par défaut est une PR distincte, avec la mise à jour des référence
 ## Historique
 
 - 1.5 (26/12, après la mesure sur la campagne B) : I-RETRAIT. Les règles n'écrivent plus `portee oeuvre` ;
-  le statut œuvre que reconnaissent F1 et F3 s'écrit `portee non_ancre`. Test de propriété. Raison : 945 codes de genre
-  apparus avec F3.
+  le statut œuvre que reconnaissent F1 et F3 s'écrit `portee non_ancre`. Les assertions niées ne sont jamais réécrites.
+  Test de propriété. Raison : 945 codes de genre apparus avec F3.
 - 1.4 (25/12, avant toute mesure, après la revue du code) : retrait seulement si la classe vaut pour tous les sens ;
   F2 sans les définis ancrés par un complément ; F5 limité aux noms, sans cumul, avec l'attestation d'événement
   (nominalisations) et la coréférence par le titre ; racines de sculpture et de retable ; coût ; définition du retrait
