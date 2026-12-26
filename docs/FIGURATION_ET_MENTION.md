@@ -1,4 +1,4 @@
-# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.6, 26/12)
+# Ce que le texte figure et ce qu'il ne fait que mentionner (spécification 1.7, 26/12)
 
 **Pour qui.** La propriétaire, l'implémenteur et le testeur du lecteur des textes. **Statut.** Spécification d'un
 principe de lecture, rattachée à `docs/PRINCIPES_INTERPRETATION.md` (1.2). Elle ne touche ni le noyau ni le langage
@@ -53,7 +53,12 @@ porteur a le même effet. La phrase de la 1.5, qui ne voyait que ce second chemi
 l'affirmation « jamais gagner un code faux » ne vaut qu'en l'absence de ces contraintes. La garantie complète demande
 une seconde propriété, **I-REFUTATION** : toute réfutation de la lecture de base reste une réfutation après les règles
 (les réfutations sont calculées sur le graphe d'avant les règles, ou sur la réunion des deux). Les appuis ne font alors
-que diminuer et les réfutations que croître, et aucun statut ne se renforce. Cette propriété touche le calcul du noyau :
+que diminuer et les réfutations que croître. **Cela ne suffit pas encore** (contre-vérification du 26/12) : une hypothèse
+de doute, comme `negation_autre_designation(meme)`, naît aussi de la présence positive d'un second nom. Si une règle
+retire ce nom (`portee source`), le doute disparaît, et le code passe de `etablie_sous_hypotheses` à `etablie`, donc de
+`conditionnel` à `etabli`. La propriété s'étend donc aux **hypothèses de doute** : elles sont calculées aussi sur le
+graphe d'avant les règles, et celles d'avant restent. C'est seulement sous cette forme complète
+qu'aucun statut ne se renforce. Cette propriété touche le calcul du noyau :
 elle n'est pas mise en œuvre, et elle est une **condition de l'activation** de l'option. En attendant, la mesure compte
 toute transition qui renforce un code (vers `etabli` ou `conditionnel` depuis un autre statut, ou depuis `refute` ou
 `contradictoire`), et chacune est examinée une à une (§ 5). Sur les 1 044 notices de la vérification du 26/12, sans
@@ -269,6 +274,9 @@ l'activer par défaut est une PR distincte, avec la mise à jour des référence
 
 ## Historique
 
+- 1.7 (26/12, contre-vérification de la PR #139, avant la qualification) : I-REFUTATION couvre aussi les hypothèses de
+  doute nées d'une présence positive (`negation_autre_designation`). La transition `conditionnel` vers `etabli` est déjà
+  comptée par C6.
 - 1.6 (26/12, après la revue indépendante de la PR #139, avant la qualification) : la levée d'une réfutation par le
   retrait d'un concurrent positif est reconnue ; propriété I-REFUTATION et disponibilité des référents retirés pour les
   propositions posées comme conditions de l'activation ; la mesure compte toute transition qui renforce un code.
