@@ -41,6 +41,7 @@
 :- use_module('../../oedipamaas/socle/inclusion', []).
 :- use_module('../../oedipamaas/socle/assertions', []).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
+:- use_module('../../oedipamaas/socle/renforcement', []).
 :- use_module(adaptation_04, [k04/3]).        % le K de test au format 0.4 (comme tests/plunit/test_codage.pl)
 :- use_module(connaissances_essai, []).
 :- use_module(library(plunit)).
@@ -71,8 +72,16 @@ charger_la_base :-
         forall(member(F, [ressources, libelles_lus, definitions_index]), charger_fichier(Base, F)),
         use_module('../../oedipamaas/socle/requetes_iconclass'),
         fidelite:charger_registre_de_la_base(Base),               % C14 : le registre de la base, ou son absence déclarée (compiler_avec_voisins/3)
+        injecter_la_regle_d_essai,
         graine(G), format(user_error, "test_compilation_fidelite : graine ~d (OEDIPAMAAS_GRAINE)~n", [G]),
         assertz(base_chargee)
+    ).
+% SPEC_COORD_CLASSES v0.2, § 3 : avant l'inscription au registre, les tests emploient une règle d'essai injectée ; une fois l'entrée
+% inscrite, rien n'est ajouté. Elle ne vaut que pour ce processus (les sous-processus lisent le registre du dépôt).
+injecter_la_regle_d_essai :-
+    (   renforcement:regle_de_renforcement(coordination_de_classe, _, _) -> true
+    ;   assertz(renforcement:regle_de_renforcement(coordination_de_classe, 'docs/preuves/COORDINATION_DE_CLASSE.md',
+                                                   'revue d''essai du test'))
     ).
 charger_fichier(Base, F) :-
     (   atomic_list_concat([Base, '/', F, '.qlf'], Q), exists_file(Q) -> load_files(Q, [])
@@ -247,9 +256,11 @@ cas_standard(C) :- gmin(C, _, _, _), C \== ce22.
 % ================================================================================================================================
 
 temoin(hearth_and_stove,  '41B2', en, [e(e1, hearth), e(e2, stove)]).
-temoin(hearth_seul,       '41B2', en, [e(e1, hearth)]).                % l'union : un des deux suffit (une énumération vraie)
+temoin(hearth_seul,       '41B2', en, [e(e1, hearth)]).                % une tête seule : n'établit pas (R1 de SPEC_COORD_CLASSES)
 temoin(monks_and_nuns,    '11P3152', en, [e(e1, monk), e(e2, nun)]).
 temoin(monks_seul,        '11P3152', en, [e(e1, monk)]).
+temoin(stove_seul,        '41B2', en, [e(e1, stove)]).
+temoin(nuns_seul,         '11P3152', en, [e(e1, nun)]).
 temoin(landscapes,        '25H', en, [e(e1, landscape), por(e1, oeuvre)]).               % un genre pur
 temoin(christ_craftsman,  '11D3279', en, [e(e1, nom_propre), n(n1, e1, 'Christ'), e(e2, tool), e(e3, craftsman),
                                           rel(r1, e1, with, e2), rel(r2, e2, '\'s', e3)]).   % « with » et « 's » gardées
@@ -410,12 +421,24 @@ temoin_de_pleine_force(Cle) :-
         fail
     ).
 
+% SPEC_COORD_CLASSES v0.2, R1 et R5, amendements v0.3 ; F-28 R4 : « X and Y » exige X et Y. Une tête seule ne donne ni `etabli` ni
+% `etablissable` ; les deux têtes donnent `etablissable` (la note de renforcement plafonne : jamais `etabli`).
+temoin_n_etablit_pas(Cle) :- temoin(Cle, N, L, I), t_fin(N, L, I).
+temoin_etablissable_seulement(Cle) :-
+    temoin(Cle, N, L, I), graphe_valide(L, I, G), code_de(N, L, G, S, _),
+    (   S == etablissable -> true
+    ;   format(user_error, "témoin ~w (~w ~w) : code ~w, attendu etablissable~n", [Cle, N, L, S]), fail ).
+
 :- begin_tests(temoins, [condition(base_disponible), setup(charger_la_base)]).
 test(hearth_and_stove_41B2)           :- temoin_etablissable(hearth_and_stove).
-test(hearth_and_stove_union_41B2)     :- temoin_etablissable(hearth_seul).
+test(hearth_seul_n_etablit_pas_41B2)  :- temoin_n_etablit_pas(hearth_seul).
+test(stove_seul_n_etablit_pas_41B2)   :- temoin_n_etablit_pas(stove_seul).
+test(hearth_and_stove_etablissable_jamais_etabli_41B2) :- temoin_etablissable_seulement(hearth_and_stove).
 test(hearth_and_stove_statut_41B2)    :- temoin_de_pleine_force(hearth_and_stove).
 test(monks_and_nuns_11P3152)          :- temoin_etablissable(monks_and_nuns).
-test(monks_and_nuns_union_11P3152)    :- temoin_etablissable(monks_seul).
+test(monks_seul_n_etablit_pas_11P3152) :- temoin_n_etablit_pas(monks_seul).
+test(nuns_seul_n_etablit_pas_11P3152) :- temoin_n_etablit_pas(nuns_seul).
+test(monks_and_nuns_etablissable_jamais_etabli_11P3152) :- temoin_etablissable_seulement(monks_and_nuns).
 test(monks_and_nuns_statut_11P3152)   :- temoin_de_pleine_force(monks_and_nuns).
 test(landscapes_25H)                  :- temoin_etablissable(landscapes).
 test(landscapes_statut_25H)           :- temoin_de_pleine_force(landscapes).
@@ -932,15 +955,21 @@ motif_present(contexte, Rs) :- memberchk(contexte_coupe, Rs), !.
 % le § 1 : le statut devient `partielle` avec la raison nommée ; les raisons d'avant sont conservées ; AUCUNE requête ne change
 apres_ok(Id) :-
     apres(Id, Statut, Motif),
-    golden(Id, N, L, Ty0, _, Rs0, Su0, Ne0),
+    golden(Id, N, L, Ty0, _, Rs0, Su0Ancien, Ne0),
+    suffisante_attendue(Id, Su0Ancien, Su0),
     compilation_de(N, L, compilation(_, _, Ty, Su, Ne, St, Rs, _)),
     (   St == Statut -> true
     ;   format(user_error, "~w ~w (~w) : statut ~w, attendu ~w (raisons ~q)~n", [Id, N, L, St, Statut, Rs]), fail ),
-    (   Motif == aucun -> ( Rs == Rs0 -> true ; format(user_error, "~w : raisons ~q au lieu de ~q~n", [Id, Rs, Rs0]), fail )
+    (   Motif == aucun
+    ->  (   golden_coordination(Id, _)                 % R5 : la ligne reste compilee et porte la note, et elle seule en plus
+        ->  findall(R, note_de_coordination(R), Notes), append(Rs0, Notes, Rs0N), msort(Rs, T1), msort(Rs0N, T2),
+            ( T1 == T2 -> true ; format(user_error, "~w : raisons ~q au lieu de ~q~n", [Id, Rs, Rs0N]), fail )
+        ;   Rs == Rs0 -> true
+        ;   format(user_error, "~w : raisons ~q au lieu de ~q~n", [Id, Rs, Rs0]), fail )
     ;   forall(member(R0, Rs0), memberchk(R0, Rs)), motif_present(Motif, Rs) -> true
     ;   format(user_error, "~w ~w (~w) : la raison ~q manque (raisons ~q)~n", [Id, N, L, Motif, Rs]), fail ),
     (   Ty == Ty0 -> true ; format(user_error, "~w : le type change : ~w -> ~w~n", [Id, Ty0, Ty]), fail ),
-    (   meme_requete(Su, Su0) -> true ; format(user_error, "~w : la suffisante change :~n  ~q~n  ~q~n", [Id, Su0, Su]), fail ),
+    (   meme_requete_aplatie(Su, Su0) -> true ; format(user_error, "~w : la suffisante change :~n  ~q~n  ~q~n", [Id, Su0, Su]), fail ),
     (   apres_necessaire_f5a(Id, NeA, NotesA)
     ->  % F-5 (a) : la nécessaire n'est pas celle d'avant (la règle est postérieure à C1-C13) : elle est celle que dérive SPEC_F5A
         (   Ne == NeA -> true ; format(user_error, "~w : la nécessaire est ~q, attendue (SPEC_F5A) ~q~n", [Id, Ne, NeA]), fail ),
@@ -964,6 +993,40 @@ apres_ok(Id) :-
 %   Simplification (§ 3.4.2) : un ou qui contient ⊤ est ⊤ (retirer un disjoint renforcerait la disjonction) : la racine est ⊤.
 %   § 3.4.3 : la racine ⊤ donne Nec = aucune (jamais invalide), limite necessaire_vide. Pas d'autre limite.
 apres_necessaire_f5a(ce39, aucune, [necessaire_vide]).
+
+% --- SPEC_COORD_CLASSES v0.2 (R1), amendements v0.3 (A10) : un « et » d'un libellé de classe exige ses termes ------------------------
+% golden_coordination(Id, Suffisante) : la suffisante attendue, écrite à la main d'après R1 : la CONJONCTION des lectures de segments du
+% golden ancien (les disjoints du golden, dans l'ordre du libellé, réunis par « et » au lieu de « ou »). Aucune sortie du moteur n'a été
+% copiée. Le golden ancien est gardé : il donne le type, la nécessaire (R6 : inchangée) et les raisons d'avant, et le nouveau doit
+% l'impliquer (groupe golden_coordination).
+% ce28 : « noms de villes et de villages ».  ce31 : « tasse et soucoupe » ; l'anglais « cup and saucer » est une entrée composée de la
+% ressource (R3 c : abstention, union gardée, golden p6) : l'asymétrie entre les langues est voulue.
+golden_coordination(ce28, requete('61E', et([et([type(v(e_1_1),nom), type(v(e_1_3),ville), relation(v(e_1_1),de,v(e_1_3))]),
+                                             type(v(e_1_6),village)]))).
+golden_coordination(ce31, requete('41C331', et([type(v(e_1_1),tasse), type(v(e_1_3),soucoupe)]))).
+golden_coordination(t9,   requete('41B2', et([type(v(e_1_1),hearth), type(v(e_1_3),stove)]))).
+golden_coordination(t10,  requete('41B2', et([type(v(e_1_1),foyer), type(v(e_1_3),poêle)]))).
+golden_coordination(t11,  requete('11P3152', et([type(v(e_1_1),monk), type(v(e_1_3),nun)]))).
+golden_coordination(p1,   requete('24C216', et([type(v(e_1_1),mercury), type(v(e_1_4),child)]))).          % « Mercury and his children »
+golden_coordination(n2,   requete('73C9', et([type(v(e_1_1),christ), type(v(e_1_3),prayer)]))).            % « Christ and prayer »
+
+suffisante_attendue(Id, _, Su) :- golden_coordination(Id, Su), !.
+suffisante_attendue(_, Su, Su).
+
+% « et » est associatif : les conjonctions imbriquées sont aplaties avant comparaison (l'ordre des conjoints est gardé)
+aplatie(requete(N, F0), requete(N, F)) :- !, aplatie_(F0, F).
+aplatie(X, X).
+aplatie_(et(Fs0), et(Fs)) :- !, maplist(aplatie_, Fs0, Fs1), findall(G, ( member(F1, Fs1), conjoint_de(F1, G) ), Fs).
+aplatie_(ou(Fs0), ou(Fs)) :- !, maplist(aplatie_, Fs0, Fs).
+aplatie_(F, F).
+conjoint_de(et(Fs), G) :- !, member(G, Fs).
+conjoint_de(F, F).
+meme_requete_aplatie(R1, R2) :- aplatie(R1, A1), aplatie(R2, A2), meme_requete(A1, A2).
+
+% la note de renforcement : exigée sur une ligne compilee renforcée (R5), tolérée sur une ligne partielle (la spécification ne la fixe pas)
+note_de_coordination(renforcee(coordination_de_classe)).
+sans_note_de_coordination(Id, Rs0, Rs) :-
+    (   golden_coordination(Id, _) -> exclude(note_de_coordination, Rs0, Rs) ; Rs = Rs0 ).
 
 % les graphes minimaux de la revue (§ 9 : la partie que la requête conserve, seule) : T-fin et T-statut
 gmin_revue(ce23, '11P1184', fr, [e(e1, nom_propre), n(n1, e1, 'Synagoga'), v(v1, dévoiler), r(v1, patient, e1)]).
@@ -1261,17 +1324,32 @@ ligne_jamais_compilee(requete_compilee(N, L, _, _, _, _, _, _)) :-
 
 % (a) cas nommés, déjà non `compilee` AVANT les corrections : statut, raisons et requêtes exacts
 inchangee_sur_golden(Id) :-
-    golden(Id, N, L, Ty0, St0, Rs0, Su0, Ne0),
+    golden(Id, N, L, Ty0, St0, Rs0, Su0Ancien, Ne0),
+    suffisante_attendue(Id, Su0Ancien, Su0),
     compilation_de(N, L, compilation(_, _, Ty, Su, Ne, St, Rs, _)),
-    (   Ty == Ty0, St == St0, Rs =@= Rs0, Su =@= Su0, Ne =@= Ne0 -> true
+    sans_note_de_coordination(Id, Rs, Rs1),
+    aplatie(Su, SuA), aplatie(Su0, Su0A),
+    (   Ty == Ty0, St == St0, Rs1 =@= Rs0, SuA =@= Su0A, Ne =@= Ne0 -> true
     ;   format(user_error, "~w ~w (~w) : ~w ~q (attendu : ~w ~q)~n", [Id, N, L, St, Rs, St0, Rs0]), fail ).
 % (c) cas nommés `compilee` avant, `partielle` après C1 à C9 : le statut reste, les requêtes ne changent pas, aucune raison n'est
 % retirée (une raison nouvelle de ce lot peut s'y ajouter : le code d'AVANT était `compilee`)
 conservee_sur_golden(Id) :-
-    golden(Id, N, L, Ty0, St0, Rs0, Su0, Ne0),
+    golden(Id, N, L, Ty0, St0, Rs0, Su0Ancien, Ne0),
+    suffisante_attendue(Id, Su0Ancien, Su0),
     compilation_de(N, L, compilation(_, _, Ty, Su, Ne, St, Rs, _)),
-    (   Ty == Ty0, St == St0, Su =@= Su0, Ne =@= Ne0, forall(member(R0, Rs0), ( member(R, Rs), R =@= R0 )) -> true
+    aplatie(Su, SuA), aplatie(Su0, Su0A),
+    (   Ty == Ty0, St == St0, SuA =@= Su0A, Ne =@= Ne0, forall(member(R0, Rs0), ( member(R, Rs), R =@= R0 )) -> true
     ;   format(user_error, "~w ~w (~w) : ~w ~q (attendu : ~w avec au moins ~q)~n", [Id, N, L, St, Rs, St0, Rs0]), fail ).
+
+% SPEC_COORD_CLASSES v0.2, § 4 : toute suffisante changée implique l'ancienne (les goldens récrits à la main compris)
+:- begin_tests(golden_coordination, [condition(base_disponible), setup(charger_la_base)]).
+test(le_golden_recrit_implique_l_ancien, [forall(golden_coordination(Id, Su))]) :-
+    golden(Id, _, L, _, _, _, Su0, _), k_de_test(K),
+    once(inclusion:inclusion(K, aucune, Su, Su0, [langue_requete(L)], R)), assertion(R == oui).
+test(l_ancien_n_implique_pas_le_golden_recrit, [forall(golden_coordination(Id, Su))]) :-   % négatif : la conjonction est plus forte
+    golden(Id, _, L, _, _, _, Su0, _), k_de_test(K),
+    once(inclusion:inclusion(K, aucune, Su0, Su, [langue_requete(L)], R)), assertion(R = non(_)).
+:- end_tests(golden_coordination).
 
 :- begin_tests(invariant_des_corrections, [condition(base_disponible), setup(charger_la_base)]).
 % (a) non `compilee` avant : INCHANGÉE ; § 3 : 24C216 reste `partielle` par parenthese_non_lue, sans coordination_non_resolue
