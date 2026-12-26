@@ -73,7 +73,7 @@
 
     La condition nécessaire (Nec) est compilée à part, après tout le reste (F-5 (a), necessaire_separee.pl ; docs/INTEGRATION_NOYAU.md, § 8) :
     compiler/3 appelle compiler_brute/3 (= compiler_brute/4 sans garde levée ; la compilation décrite ci-dessus, avec Nec = les seuls types, noms et genres de la
-    suffisante), puis necessaire_separee:affiner_compilation/2, qui remplace par ⊤ les atomes que le libellé ne donne que sous un marqueur
+    suffisante, ses noms hérités pris avant la restriction aux variantes déclarées : E-H, heritage/5), puis necessaire_separee:affiner_compilation/2, qui remplace par ⊤ les atomes que le libellé ne donne que sous un marqueur
     facultatif (« sometimes », « usually »…) ou comme un des termes d'une alternative (« (or X) », « A or B »). Elle ne change ni la
     suffisante, ni le statut, ni les raisons propres, ni le type, ni la famille : elle affaiblit Nec et ajoute à la fin des raisons des
     notes limite_necessaire(R) (analyse_corrigee:note/1) quand la portée d'un marqueur est incertaine.
@@ -264,7 +264,7 @@ compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
     graphe_requete(Fs, Ph, all, Cs0, Ra0),
     heritage(N, L, Cs0, Cs1, Ct), liens_apres_heritage(Cs0, Ct, Rh),
     aspects(N, L, Gs, Rg), append(Cs1, Gs, Cs),
-    Cs \== [], et_ou_un(Cs, F), necessaire(Cs1, Fn), mots_non_couverts(L, Ph, Cs1, Rm),
+    Cs \== [], et_ou_un(Cs, F), necessaire(Ct, Fn), mots_non_couverts(L, Ph, Cs1, Rm),
     couverture_etendue(L, Ph, Cs1, etendu, Rx),
     parentheses_non_lues(N, L, Rp),
     verbe_seul_leve(N, L, F, Ra0, Ra, Rv),
@@ -272,19 +272,21 @@ compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
 compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
     definitions:mots(Ph, Ws0), definitions:defini(Ws0, Ws), definitions:segments_complets(L, Ws, Ss),
-    findall(Cs1-Ra-S, ( member(S, Ss), debuts_du_segment(S, Ds), graphe_requete(Fs, Ph, debuts(Ds), Cs0, Ra0), Cs0 \== [],
+    % une alternative : (Cs-Ct)-Ra-S, les conditions émises, la forme à toutes les clés de l'ancêtre (heritage/5), les
+    % raisons et le segment
+    findall((Cs1-Ct)-Ra-S, ( member(S, Ss), debuts_du_segment(S, Ds), graphe_requete(Fs, Ph, debuts(Ds), Cs0, Ra0), Cs0 \== [],
                        heritage(N, L, Cs0, Cs1, Ct), liens_apres_heritage(Cs0, Ct, Rh), append(Ra0, Rh, Ra) ), Alts0),
     Alts0 \== [], tete_partagee_a_droite(L, Alts0, Alts),
-    findall(Fa, ( member(Cs-_-_, Alts), et_ou_un(Cs, Fa) ), Fas), ou_ou_un(Fas, F0),
+    findall(Fa, ( member((Cs-_)-_-_, Alts), et_ou_un(Cs, Fa) ), Fas), ou_ou_un(Fas, F0),
     aspects(N, L, Gs, Rg), ( Gs == [] -> F = F0 ; append([F0], Gs, Fg), F = et(Fg) ),
     parentheses_non_lues(N, L, Rp),
-    findall(Fn1, ( member(Cs-_-_, Alts), necessaire(Cs, Fn1) ), Fns), ou_ou_un(Fns, Fn),
+    findall(Fn1, ( member((_-Ct)-_-_, Alts), necessaire(Ct, Fn1) ), Fns), ou_ou_un(Fns, Fn),
     findall(R, ( member(_-Ra-_, Alts), member(R, Ra) ), Rs00),
     verbe_seul_leve(N, L, F, Rs00, Rs0, Rv),                        % L11s (lot 1) : un libellé qui est un seul verbe se range aussi en classe
-    findall(R, ( member(Cs-_-S, Alts), mots_non_couverts(L, [phrase(S)], Cs, Rm), member(R, Rm) ), Rs1),
+    findall(R, ( member((Cs-_)-_-S, Alts), mots_non_couverts(L, [phrase(S)], Cs, Rm), member(R, Rm) ), Rs1),
     % C2 : la couverture de tout mot alphabétique, quelle que soit son étiquette ; un segment sans condition (écarté de l'union)
     % ne couvre aucun de ses mots
-    findall(R, ( member(Cs-_-S, Alts), couverture_etendue(L, [phrase(S)], Ph, Cs, etendu, Rx0), member(R, Rx0) ), Rs3),
+    findall(R, ( member((Cs-_)-_-S, Alts), couverture_etendue(L, [phrase(S)], Ph, Cs, etendu, Rx0), member(R, Rx0) ), Rs3),
     findall(R, ( member(S, Ss), \+ ( member(_-_-S2, Alts), S2 == S ), couverture_etendue(L, [phrase(S)], Ph, [], tous, Rx1), member(R, Rx1) ), Rs4),
     % C1 : une union dont la fonction (énumération, alternative) n'est pas reconnue
     findall(S, member(S, Ss), SsTous),
@@ -493,12 +495,12 @@ lexicalise(fr, W) :- ressources:wolf(S, W), S // 100000000 =:= 1, !.
 % nom (« skin ») est le composé qu'il forme avec la tête du dernier segment, quand la langue le lexicalise (« skin
 % disease ») ; sinon le segment reste tel quel
 tete_partagee_a_droite(L, Alts0, Alts) :-
-    (   last(Alts0, Cd-_-_), member(type(_, Td0), Cd), tete_finale(Td0, Td)
+    (   last(Alts0, (Cd-_)-_-_), member(type(_, Td0), Cd), tete_finale(Td0, Td)
     ->  maplist(distribuer_a_droite(L, Td), Alts0, Alts)
     ;   Alts = Alts0
     ).
 tete_finale(T, H) :- atomic_list_concat(Ps, ' ', T), last(Ps, H).
-distribuer_a_droite(L, Td, [type(X, T)]-Ra-S, [type(X, W)]-Ra-S) :-
+distribuer_a_droite(L, Td, ([type(X, T)]-[type(X, T)])-Ra-S, ([type(X, W)]-[type(X, W)])-Ra-S) :-
     ( L == en -> atomic_list_concat([T, Td], ' ', W) ; atomic_list_concat([Td, T], ' ', W) ),
     lexicalise(L, W), !.
 distribuer_a_droite(_, _, A, A).
@@ -532,7 +534,9 @@ atteint(Cs, Front, Vus, K) :-
     ( Ys == [] -> K = Vus ; append(Vus, Ys, V1), atteint(Cs, Ys, V1, K) ).
 lien(Cs, X, Y) :- member(C, Cs), ( C = role(A, _, B) ; C = relation(A, _, B) ; C = meme(A, B) ), ( X == A, Y = B ; X == B, Y = A ).
 
-% la condition nécessaire : les seuls types et noms
+% la condition nécessaire : les seuls types et noms. E-H (26/12) : elle se tire de la forme à toutes les clés de
+% l'ancêtre (Ct de heritage/5), pas des conditions émises : retirer un nom d'une nécessaire la renforce, et une nécessaire
+% doit rester impliquée par toute lecture
 necessaire(Cs, Fn) :-
     include([C]>>( C = type(_, _) ; C = nom(_, _) ; C = genre(_) ), Cs, Ns0),
     ( Ns0 == [] -> include([C]>>( C = evenement(_, _) ), Cs, Ns) ; Ns = Ns0 ),
@@ -688,11 +692,12 @@ liens_apres_heritage(Cs0, Cs1, Rs) :-
     ).
 
 %
-% heritage(+N, +L, +Cs0, -Cs, -Ct) : Cs, les conditions émises ; Ct, la forme sur laquelle se juge la raison
-% personne_heritee_non_liee (liens_apres_heritage/3). E-H (26/12) : sur la variable qui porte déjà le nom K (forme H1),
-% l'héritage n'ajoute que les clés de l'ancêtre déclarées variantes du même individu (H-1) ; sans déclaration, la liste
-% reste [K] (H-2). La forme H3 et la raison ne changent pas (H-3) : Ct garde en H1 toutes les clés de l'ancêtre, comme
-% avant E-H, et Ct == Cs dans les autres formes.
+% heritage(+N, +L, +Cs0, -Cs, -Ct) : Cs, les conditions émises (la suffisante) ; Ct, la forme à toutes les clés de
+% l'ancêtre, d'où se tirent la condition nécessaire (necessaire/2) et la raison personne_heritee_non_liee
+% (liens_apres_heritage/3). E-H (26/12) : sur la variable qui porte déjà le nom K (forme H1), Cs n'ajoute que les clés de
+% l'ancêtre déclarées variantes du même individu (H-1) ; sans déclaration, la liste reste [K] (H-2). La nécessaire, la
+% forme H3 et la raison ne changent pas (H-3) : Ct garde en H1 toutes les clés de l'ancêtre, comme avant E-H, et
+% Ct == Cs dans les autres formes.
 heritage(N, L, Cs0, Cs, Ct) :-
     (   arbre:ancetre(N, A), personne_de(A, L, Ks, Declarees)
     ->  (   select(nom(X, [K]), Cs0, nom(X, Vs), Cs), memberchk(K, Ks)
