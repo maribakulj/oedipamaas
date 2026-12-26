@@ -151,6 +151,19 @@ préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture
   aucune prémisse que la référence n'avait pas. Il faut ensuite refaire cette mesure sur des textes neufs. La correction
   touche le lecteur commun : elle demande l'accord du fil des rôles.
 
+## Vérification de la correction 1.5 (26/12, sur les mêmes 1 200 notices, désormais vues)
+
+- **Conditions.** Le code mesuré (9e66c4d), avec le seul `figuration.pl` de la 1.5. La base est reconstruite pour ce code
+  et le K reste le même. On fait une passe avec `--figuration f2,f3,f4`, comparée à la passe de référence de la mesure.
+  Les deux sorties diffèrent par l'empreinte des règles. `mesure_figuration.py` refuse à juste titre de les comparer, et
+  la comparaison passe donc par un script d'usage interne, archivé avec les sorties. Il reprend les définitions de
+  « retiré », « ajouté » et des cases de l'outil, sur les 1 044 textes complets dans les deux passes.
+- **Résultat.** **0 code ajouté**, contre 945 avec la 1.4, dans les deux lectures (statut et appui). Les retraits de la
+  meilleure case sont les mêmes 46 codes, déjà jugés : 43 faux et 3 justes. Les seules transitions de statut vont de
+  `conditionnel` à `non_certifie` (62 codes). Aucune ne part de `contradictoire` : aucune contradiction n'a été levée.
+- **Ce que cela ne dit pas.** Ces textes ont servi au diagnostic du défaut : ce n'est pas une qualification. Celle-ci
+  demande des notices neuves, avec un critère préinscrit.
+
 ## Archives
 
 `/mnt/project-files/figuration_2512/` (privé) : `figuration_mesure_2512.tar.xz` (sorties des sept exécutions,
