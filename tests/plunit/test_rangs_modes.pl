@@ -6,6 +6,9 @@
         "non_calcule" exige la règle 0.2 et cache, "passage_unique" la règle 0.2 et visible_marque, autre règle / terme absent /
         pas de K donnent "sans_objet", valeur inconnue : erreur ; "interrompu" pour un document d'une fusion avec passe 2 qui n'a
         pas reçu son rang 2 ;
+      - « Révision 9 ter » : R1, le validateur refuse "calcule" sur un document dont `interruption` ou `erreur` est non nulle ou
+        dont `complet` est faux ; R2, un K de règle 0.2 sans terme pivot_rang_2 déclare "non_calcule" ("sans_objet" reste pour
+        une autre règle de pivot, l'absence de terme de règle, ou pas de K) ;
       - docs/USAGES_SORTIE.md § 3 et § 3 bis de main (les règles 1.7, les contrôles de la fusion).
 
     INTERFACES : protocole:versions_protocole/1, version_protocole/1, valider_sortie/2 ; format_k:empreinte_terme/2 ;
@@ -16,8 +19,7 @@
 
     CE QUE LA SPEC NE FIXE PAS :
       - la valeur sur une ligne en erreur produite par la commande (versions.k_rangs y vaut null) : non testée ;
-      - le manifeste du lot (versions.second_rang) : non testé ;
-      - "calcule" sur un document interrompu reçu en entrée du validateur : non testé (la 9 bis ne l'interdit pas en toutes lettres).
+      - le manifeste du lot (versions.second_rang) : non testé.
 
     Exécution :
       cd tests/plunit && LANG=C.UTF-8 OEDIPAMAAS_RACINE=/chemin OEDIPAMAAS_INDEX_PERIME=accepter swipl -g run_tests -t halt test_rangs_modes.pl
@@ -166,6 +168,12 @@ forme_conforme("sans_objet", sans).
 forme_conforme("calcule", chaine).
 forme_conforme("interrompu", chaine).
 
+% l'état du document (9 ter, R1)
+etat_du_document(complet, D, D).
+etat_du_document(interrompu, D0, D) :- interrompue(D0, D).
+etat_du_document(incomplet, D0, D) :- put_dict(_{complet: false, ecartes: null}, D0, D).   % interruption et erreur nulles
+etat_du_document(en_erreur, D0, D) :- en_erreur(D0, D).
+
 % ------------------------------------------------------------------------------------------------------------------
 :- begin_tests(modes_validateur).
 
@@ -218,6 +226,31 @@ test(interrompu_hors_fusion_a_deux_passes_refuse, [forall(( member(R, [sans, nul
 test(interrompu_sur_un_document_interrompu_admis) :-
     doc18("interrompu", chaine, [r1], D0),
     put_dict(_{complet: false, ecartes: null, interruption: _{cause: "delai", phase: "satisfaction"}}, D0, D), accepte(D).
+
+% 9 ter, R1 : "calcule" exige interruption et erreur nulles et complet vrai. Témoin : le même document déclaré "interrompu"
+% est accepté, le refus tient donc à la seule valeur "calcule".
+test(calcule_sur_un_document_non_complet_refuse,
+     [forall(( member(E, [interrompu, en_erreur]), member(S, [[], [r1], [r1, nu1]]) ))]) :-
+    doc18("calcule", chaine, S, C), accepte(C),
+    doc18("interrompu", chaine, S, T0), etat_du_document(E, T0, T), accepte(T),
+    doc18("calcule", chaine, S, D0), etat_du_document(E, D0, D), refuse(D, '').
+% avec du second rang : témoin, le même document complet
+test(calcule_avec_rang_2_sur_un_document_non_complet_refuse,
+     [forall(member(S, [[r2], [r1, mixte], [r2_nu]]))]) :-
+    doc18("calcule", chaine, S, T), accepte(T),
+    interrompue(T, D), refuse(D, '').
+% `complet` faux sans interruption ni erreur : un tel document est déjà refusé quelle que soit la valeur (un document
+% incomplet dit pourquoi, INTEGRATION_NOYAU) ; il n'y a donc pas de témoin accepté pour ce seul membre de R1
+test(complet_faux_sans_interruption_ni_erreur_refuse,
+     [forall(( member(V-R, ["calcule"-chaine, "interrompu"-chaine, "non_calcule"-nul]), member(S, [[], [r1]]) ))]) :-
+    doc18(V, R, S, T), accepte(T),
+    etat_du_document(incomplet, T, D), refuse(D, '').
+% limite : R1 ne porte pas sur le calcul diagnostique ; complet, sans interruption ni erreur, il reste "calcule"
+test(calcule_avec_diagnostic_interrompu_admis, [forall(member(S, [[], [r1], [r2]]))]) :-
+    doc18("calcule", chaine, S, D0),
+    I = _{complet_diagnostic: false, interruption_diagnostique: _{cause: "delai", necessaires_interrompues: 1}},
+    doc18("passage_unique", sans, S, T0), put_dict(I, T0, T), accepte(T),
+    put_dict(I, D0, D), accepte(D).
 
 % "non_calcule", "sans_objet" et "interrompu" : aucun code ni aucune preuve de rang 2 (témoin : le même en passage unique)
 test(rang_2_refuse_sans_second_rang,
@@ -281,7 +314,7 @@ test(champ_refuse_de_la_1_0_a_la_1_5, [forall(member(P, ["1.0", "1.1", "1.2", "1
 :- end_tests(modes_validateur).
 
 % ------------------------------------------------------------------------------------------------------------------
-% M2 sur des combinaisons tirées au hasard ; l'oracle est écrit d'après M2 (et 9 bis), C1 et R2
+% M2 sur des combinaisons tirées au hasard ; l'oracle est écrit d'après M2 (précisée par 9 bis et 9 ter R1), C1 et R2
 :- begin_tests(modes_validateur_generatif).
 
 test(le_validateur_suit_m2) :-
@@ -290,7 +323,9 @@ test(le_validateur_suit_m2) :-
     % le tirage n'est pas vide de sens : chaque valeur a été acceptée au moins une fois, et il y a des refus
     ( N >= 1000
     ->  forall(( valeurs(Vs), member(V, Vs) ), assertion(memberchk(accepte-V, Obs))),
-        assertion(memberchk(refuse-_, Obs))
+        assertion(memberchk(refuse-_, Obs)),
+        % R1 a été exercée : un refus qui ne tient qu'à l'état du document
+        assertion(memberchk(refuse_r1-"calcule", Obs))
     ; true ).
 
 un_cas(G, I, Obs-Second) :-
@@ -300,13 +335,19 @@ un_cas(G, I, Obs-Second) :-
     random_between(0, 3, Nc), length(Sortes, Nc),
     un_de([[r1, nu1], [r1, nu1, r2, mixte, r2_rejetee, r2_nu]], Palette),
     maplist(un_de(Palette), Sortes),
-    attendu(P, Second, Rangs, Sortes, Att),
-    versions_de(Second, Rangs, V), codes_de(Sortes, Cs), document(P, V, Cs, D),
-    valider_sortie(D, Es), ( Es == [] -> Obs = accepte ; Obs = refuse ),
-    ( Att == Obs -> true ; echec_du_cas(G, I, cas(P, second(Second), rangs(Rangs), Sortes, attendu(Att), Es)) ).
+    un_de([complet, complet, complet, interrompu, incomplet, en_erreur], Etat),
+    % un document en erreur n'a aucun code
+    ( Etat == en_erreur -> Effectives = [] ; Effectives = Sortes ),
+    attendu(P, Second, Rangs, Effectives, Etat, Att),
+    versions_de(Second, Rangs, V), codes_de(Sortes, Cs), document(P, V, Cs, D0), etat_du_document(Etat, D0, D),
+    valider_sortie(D, Es), ( Es == [] -> Vu = accepte ; Vu = refuse ),
+    ( Att == refuse_r1 -> Voulu = refuse, Obs = refuse_r1 ; Voulu = Att, Obs = Vu ),
+    ( Voulu == Vu -> true ; echec_du_cas(G, I, cas(P, second(Second), rangs(Rangs), Effectives, etat(Etat), attendu(Att), Es)) ).
 
-attendu(P, Second, Rangs, Sortes, Att) :-
-    ( conforme(P, Second, Rangs, Sortes) -> Att = accepte ; Att = refuse ).
+attendu(P, Second, Rangs, Sortes, Etat, Att) :-
+    (   ( Etat == incomplet ; \+ conforme(P, Second, Rangs, Sortes) ) -> Att = refuse
+    ;   Second == "calcule", Etat \== complet -> Att = refuse_r1
+    ;   Att = accepte ).
 % 1.7 : pas de champ ; un rang 2 sans preuve acceptée n'est admis que dans un document fusionné (versions.rangs)
 conforme("1.7", absent, Rangs, Sortes) :- ( memberchk(r2_nu, Sortes) -> Rangs \== sans ; true ).
 conforme("1.8", Second, Rangs, Sortes) :-
@@ -642,9 +683,10 @@ terme_de(visible_marque, [pivot_rang_2(visible_marque)]).
 terme_de(rang_absent, []).
 terme_de(rang_inconnu, [pivot_rang_2(valeur_non_prevue)]).
 
-% l'oracle de M1 + 9 bis : une valeur inconnue d'un des deux termes reste une erreur
+% l'oracle de M1 + 9 bis + 9 ter R2 : une valeur inconnue d'un des deux termes reste une erreur
 attendu_m1(Regle, Rang2, erreur) :- ( Regle == regle_inconnue ; Rang2 == rang_inconnu ), !.
 attendu_m1(regle_0_2, cache, "non_calcule") :- !.
+attendu_m1(regle_0_2, rang_absent, "non_calcule") :- !.
 attendu_m1(regle_0_2, visible_marque, "passage_unique") :- !.
 attendu_m1(_, _, "sans_objet").
 
@@ -739,8 +781,13 @@ test(k_historique_sans_objet) :- mode_ecrit(historique, "sans_objet").
 test(sans_option_k_sans_objet) :- mode_ecrit(sans_option_k, "sans_objet").
 test(baseline_sans_k_sans_objet) :- mode_ecrit(baseline, "sans_objet").
 
-% les seize combinaisons des deux termes (exhaustif, sans tirage) : terme absent => "sans_objet" ; valeur inconnue => erreur,
-% jamais un repli
+% 9 ter, R2 : positif (0.2 sans terme pivot_rang_2), négatif (0.1 sans terme), limite (aucun terme des deux)
+test(k_0_2_sans_terme_pivot_rang_2_non_calcule) :- mode_ecrit(k(t(regle_0_2, rang_absent)), "non_calcule").
+test(k_0_1_sans_terme_pivot_rang_2_sans_objet) :- mode_ecrit(k(t(regle_0_1, rang_absent)), "sans_objet").
+test(k_sans_aucun_terme_de_pivot_sans_objet) :- mode_ecrit(k(t(regle_absente, rang_absent)), "sans_objet").
+
+% les seize combinaisons des deux termes (exhaustif, sans tirage) : 0.2 sans terme pivot_rang_2 => "non_calcule" ; autre
+% règle ou règle absente => "sans_objet" ; valeur inconnue => erreur, jamais un repli
 test(table_des_deux_termes, [forall(( etat_regle(Regle), etat_rang_2(Rang2) ))]) :-
     attendu_m1(Regle, Rang2, Att),
     ( Att == erreur -> mode_en_erreur(Regle, Rang2) ; mode_ecrit(k(t(Regle, Rang2)), Att) ).

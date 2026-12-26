@@ -197,15 +197,19 @@ une option de la ligne de commande :
 
 | valeur | sens |
 |---|---|
-| `"non_calcule"` | la commande sur un K à la règle 0.2 (`pivot_sens_a_sens_0_2`) et au `pivot_rang_2(cache)` ; ou une fusion sans passe 2 |
+| `"non_calcule"` | la commande sur un K à la règle 0.2 (`pivot_sens_a_sens_0_2`) et au `pivot_rang_2(cache)`, ou sans terme `pivot_rang_2` (K construit avant ce terme, où le second rang était caché) ; ou une fusion sans passe 2 |
 | `"passage_unique"` | la commande sur un K à la règle 0.2 et `visible_marque` : une passe 2 avant fusion ; ce n'est pas un mode de certification |
-| `"sans_objet"` | une autre règle de pivot (0.1 : tous les sens sont visibles, il n'y a pas de second rang à calculer), un terme absent du manifeste, ou pas de K compilé (adaptateur historique, référence historique) |
+| `"sans_objet"` | une autre règle de pivot (0.1 : tous les sens sont visibles, il n'y a pas de second rang à calculer), pas de terme `regle_pivot_dbnary` au manifeste, ou pas de K compilé (adaptateur historique, référence historique) |
 | `"calcule"` | un document d'une fusion avec une passe 2, qui a reçu son rang 2 |
 | `"interrompu"` | un document d'une fusion avec une passe 2 resté sans rang 2 : interrompu ou en erreur dans l'une des passes (`documents_sans_rang_2`) |
 
 La valeur se lit sur les deux termes : `regle_pivot_dbnary` et `pivot_rang_2`. Le constructeur écrit `pivot_rang_2(cache)` pour
 tout K sans l'option, règle 0.1 comprise : un tel K donne `"sans_objet"`. Une valeur inconnue d'un des deux termes, ou un terme
 répété, est une erreur : il n'y a pas de repli.
+
+Le validateur refuse `"calcule"` sur un document dont `erreur` ou `interruption` est non nulle, ou `complet` faux : un tel
+document fusionné dit `"interrompu"`. Il ne voit que le document fusionné : pour un document propre en passe 1 et interrompu
+en passe 2 seulement, seul le rapport de la fusion (`documents_sans_rang_2`) fait foi.
 
 **Coût mesuré** (25/12, 400 textes de l'étape 0, 4 cœurs, 3 fils, délai 30 s ; `RESULTATS_CONTROLE_RANGS_2512.md`, protocole
 1.7) : mode opérationnel (passe 1) 461 s ; mode exploratoire 1 838 s (passe 1 461 s, passe 2 880 s, fusion 497 s), soit 4,0 fois

@@ -245,9 +245,10 @@ rangs_herites(K) :-
     predicate_property(M:rang_relation(_, _), implementation_module(Impl)), !.
 
 % second_rang(+K, -Valeur) (protocole 1.8) : ce que la sortie d'une passe unique dit du second rang, d'après les termes
-% regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé (K:manifeste/1). Règle 0.2 et cache -> "non_calcule" (mode
-% opérationnel) ; règle 0.2 et visible_marque -> "passage_unique" ; une autre règle (0.1, qui écrit aussi pivot_rang_2(cache) :
-% tous les sens y sont visibles), un terme absent, un K sans manifeste (adaptateur historique) ou K == none -> "sans_objet".
+% regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé (K:manifeste/1). Règle 0.2 et cache, ou règle 0.2 sans terme
+% pivot_rang_2 (K construit avant ce terme : le second rang y est caché ; Révision 9 ter) -> "non_calcule" (mode opérationnel) ;
+% règle 0.2 et visible_marque -> "passage_unique" ; une autre règle (0.1, qui écrit aussi pivot_rang_2(cache) : tous les sens y
+% sont visibles), pas de terme de règle, un K sans manifeste (adaptateur historique) ou K == none -> "sans_objet".
 % Aucun repli : une valeur inconnue d'un des deux termes, ou un terme répété, est une erreur. "calcule" et "interrompu" ne sont
 % écrits que par la fusion des deux passes (fusion_rangs.pl).
 second_rang(K, Valeur) :-
@@ -270,7 +271,7 @@ terme_du_pivot(Manifeste, Nom, Connues, Valeur) :-
     ;   atom_concat(Nom, '_du_manifeste', Domaine), domain_error(Domaine, Xs)
     ).
 second_rang_des_termes(Regle, Rang2, Valeur) :-
-    (   Regle == pivot_sens_a_sens_0_2, Rang2 == cache -> Valeur = "non_calcule"
+    (   Regle == pivot_sens_a_sens_0_2, memberchk(Rang2, [cache, absent]) -> Valeur = "non_calcule"
     ;   Regle == pivot_sens_a_sens_0_2, Rang2 == visible_marque -> Valeur = "passage_unique"
     ;   Valeur = "sans_objet"
     ).

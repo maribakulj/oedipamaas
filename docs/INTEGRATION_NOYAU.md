@@ -779,7 +779,7 @@ entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun
 
 **Protocole 1.8 : les deux modes (26/12 ; `docs/USAGES_SORTIE.md`, §§ 3 bis et 4).** La commande écrit `"protocole": "1.8"` sur toutes les lignes
 et dans le manifeste. À la forme de la 1.7 s'ajoute `versions.second_rang`, obligatoire : `"non_calcule"` (mode opérationnel, par défaut : K à la
-règle 0.2 et au `pivot_rang_2(cache)`), `"passage_unique"` (règle 0.2 et `visible_marque`), `"sans_objet"` (autre règle de pivot, terme absent du
+règle 0.2 et au `pivot_rang_2(cache)` ou sans ce terme), `"passage_unique"` (règle 0.2 et `visible_marque`), `"sans_objet"` (autre règle de pivot, terme de règle absent du
 manifeste, ou pas de K compilé) ; avec une passe 2, la fusion écrit `"calcule"`, ou `"interrompu"` pour un document resté sans rang 2. La valeur
 est lue dans le manifeste du K chargé. La 1.0 à la 1.7 restent valides, chacune avec sa forme, et les neuf
 versions sont acceptées en entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.

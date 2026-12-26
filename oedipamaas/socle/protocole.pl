@@ -4,11 +4,12 @@
 
     Neuf versions. La 1.8 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.8 (les deux modes,
     26/12 ; docs/USAGES_SORTIE.md, § 3 bis) est la 1.7 plus `versions.second_rang`, obligatoire : « non_calcule » (K à la règle
-    du pivot 0.2 et au pivot_rang_2 cache), « passage_unique » (règle 0.2 et visible_marque), « sans_objet » (autre règle, terme
-    absent du manifeste, ou pas de K), « calcule » (document fusionné avec une passe 2 qui a reçu son rang 2), « interrompu »
+    du pivot 0.2 et au pivot_rang_2 cache ou absent), « passage_unique » (règle 0.2 et visible_marque), « sans_objet » (autre
+    règle, pas de terme de règle au manifeste, ou pas de K), « calcule » (document fusionné avec une passe 2 qui a reçu son rang 2), « interrompu »
     (même fusion, document resté sans rang 2) ; elle contrôle : « calcule » ou « interrompu » si et seulement si
     `versions.rangs.passe_2` est non nulle ; `versions.rangs` à passe_2 nulle vaut « non_calcule » ; « non_calcule »,
-    « sans_objet » ou « interrompu » : aucun code ni aucune preuve de rang 2. Les règles de la 1.7 valent aussi pour elle. La 1.7 (les propositions en
+    « sans_objet » ou « interrompu » : aucun code ni aucune preuve de rang 2 ; « calcule » : ni erreur, ni interruption, ni
+    `complet` faux (un tel document fusionné dit « interrompu »). Les règles de la 1.7 valent aussi pour elle. La 1.7 (les propositions en
     deux rangs ; docs/USAGES_SORTIE.md, §§ 3 et 4) ajoute par preuve `rang` (1 ou 2), par code `usage.rang` (1 ou 2), et
     `versions.k_rangs` (« publies » ou « absents » ; null pour la baseline) et, facultatif, `versions.rangs` {passe_1, passe_2,
     necessaires_interrompues_rang_2 (obligatoire, entier >= 0)} (écrit par
@@ -1200,6 +1201,11 @@ coherence_document(D, E) :-
     depuis_1_8(D), noeud(D, versions, V), noeud(V, second_rang, S), memberchk(S, ["non_calcule", "sans_objet", "interrompu"]),
     element_de_rang_2(D, Ch),
     err(Ch, "avec second_rang « non_calcule », « sans_objet » ou « interrompu », aucun code ni aucune preuve n'est de rang 2", E).
+% 1.8 : « calcule » : le document a reçu son rang 2 ; en erreur, interrompu ou incomplet, la fusion dit « interrompu »
+coherence_document(D, E) :-
+    depuis_1_8(D), noeud(D, versions, V), noeud(V, second_rang, "calcule"),
+    (   noeud(D, erreur, Er), Er \== null -> true ; interrompu(D) -> true ; noeud(D, complet, false) ),
+    err('versions/second_rang', "un document en erreur, interrompu ou incomplet n'a pas second_rang « calcule » : « interrompu »", E).
 % le second compte est celui des codes de rang 2 écrits dont la nécessaire est interrompue (la fusion les écrit tous)
 coherence_document(D, E) :-
     depuis_1_7(D), noeud(D, erreur, null), noeud(D, versions, V), noeud(V, rangs, R), is_dict(R),
