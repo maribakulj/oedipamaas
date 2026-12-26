@@ -12,7 +12,8 @@
     Comment, par type de libellé (libelles_iconclass:type_de_libelle/4) :
       scene      le graphe que le lecteur des textes tire du libellé devient une requête : une variable par entité et
                  par événement, ses types, noms, propriétés, rôles et relations (un graphe conceptuel est une requête :
-                 Sowa) ; les noms de la personne dont la scène fait partie y sont ajoutés (héritage)
+                 Sowa) ; la personne dont la scène fait partie y est ajoutée (héritage) : sur la variable qui porte déjà
+                 l'un de ses noms, les seules variantes déclarées du même individu (E-H, heritage/5)
       classe     les segments de l'énumération après « : » (definitions.pl, segments_complets/3) sont les alternatives
                  d'un « ou » ; chacune est le graphe du lecteur restreint à ses mots
       gabarit    une notation à nom construite sur un gabarit (25G3(PEAR-TREE) : « trees ») : le nom est la tête, le
@@ -261,7 +262,7 @@ compiler_(N, L, genre, genre, F, F, Rs) :- !,
 compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
     graphe_requete(Fs, Ph, all, Cs0, Ra0),
-    heritage(N, L, Cs0, Cs1), liens_apres_heritage(Cs0, Cs1, Rh),
+    heritage(N, L, Cs0, Cs1, Ct), liens_apres_heritage(Cs0, Ct, Rh),
     aspects(N, L, Gs, Rg), append(Cs1, Gs, Cs),
     Cs \== [], et_ou_un(Cs, F), necessaire(Cs1, Fn), mots_non_couverts(L, Ph, Cs1, Rm),
     couverture_etendue(L, Ph, Cs1, etendu, Rx),
@@ -272,7 +273,7 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
     definitions:mots(Ph, Ws0), definitions:defini(Ws0, Ws), definitions:segments_complets(L, Ws, Ss),
     findall(Cs1-Ra-S, ( member(S, Ss), debuts_du_segment(S, Ds), graphe_requete(Fs, Ph, debuts(Ds), Cs0, Ra0), Cs0 \== [],
-                       heritage(N, L, Cs0, Cs1), liens_apres_heritage(Cs0, Cs1, Rh), append(Ra0, Rh, Ra) ), Alts0),
+                       heritage(N, L, Cs0, Cs1, Ct), liens_apres_heritage(Cs0, Ct, Rh), append(Ra0, Rh, Ra) ), Alts0),
     Alts0 \== [], tete_partagee_a_droite(L, Alts0, Alts),
     findall(Fa, ( member(Cs-_-_, Alts), et_ou_un(Cs, Fa) ), Fas), ou_ou_un(Fas, F0),
     aspects(N, L, Gs, Rg), ( Gs == [] -> F = F0 ; append([F0], Gs, Fg), F = et(Fg) ),
@@ -686,23 +687,47 @@ liens_apres_heritage(Cs0, Cs1, Rs) :-
     ;   Rs = []
     ).
 
-heritage(N, L, Cs0, Cs) :-
-    (   arbre:ancetre(N, A), personne_de(A, L, Ks)
-    ->  (   select(nom(X, [K]), Cs0, nom(X, Ks2), Cs), memberchk(K, Ks) -> union([K], Ks, Ks2)
-        ;   member(nom(_, Ks1), Cs0), intersection(Ks1, Ks, [_|_]) -> Cs = Cs0
-        ;   append(Cs0, [nom(v(personne), Ks)], Cs)
+%
+% heritage(+N, +L, +Cs0, -Cs, -Ct) : Cs, les conditions émises ; Ct, la forme sur laquelle se juge la raison
+% personne_heritee_non_liee (liens_apres_heritage/3). E-H (26/12) : sur la variable qui porte déjà le nom K (forme H1),
+% l'héritage n'ajoute que les clés de l'ancêtre déclarées variantes du même individu (H-1) ; sans déclaration, la liste
+% reste [K] (H-2). La forme H3 et la raison ne changent pas (H-3) : Ct garde en H1 toutes les clés de l'ancêtre, comme
+% avant E-H, et Ct == Cs dans les autres formes.
+heritage(N, L, Cs0, Cs, Ct) :-
+    (   arbre:ancetre(N, A), personne_de(A, L, Ks, Declarees)
+    ->  (   select(nom(X, [K]), Cs0, nom(X, Vs), Cs), memberchk(K, Ks)
+        ->  variantes_declarees(K, Declarees, Ks, Vs),
+            once(select(nom(X, [K]), Cs0, nom(X, Ks), Ct))
+        ;   member(nom(_, Ks1), Cs0), intersection(Ks1, Ks, [_|_]) -> Cs = Cs0, Ct = Cs0
+        ;   append(Cs0, [nom(v(personne), Ks)], Cs), Ct = Cs
         )
-    ;   Cs = Cs0
+    ;   Cs = Cs0, Ct = Cs0
     ).
+
+% variantes_declarees(+K, +Declarees, +Ks, -Vs) : Vs, les clés de Ks (dans l'ordre de Ks) qui désignent le même individu
+% que K : K, et, si K est dans la liste déclarée d'un individu, les autres clés de cette liste
+variantes_declarees(K, Declarees, Ks, Vs) :-
+    (   memberchk(K, Declarees) -> include([K1]>>memberchk(K1, Declarees), Ks, Vs) ; Vs = [K] ).
 
 % la personne d'une notation ancêtre : un individu, un récit « (story of) X », ou un libellé « story of X »,
 % « histoire de X » sans parenthèses (« story of Elijah (Elias) » : le même récit, que la typologie range en classe)
-personne_de(A, L, Ks) :- definitions:type_libelle(A, TA), memberchk(TA, [individu, recit]), noms(A, L, Ks), !.
-personne_de(A, L, Ks) :-
+%
+% personne_de(+A, +L, -Ks, -Declarees) : Ks, les noms de la personne de l'ancêtre ; Declarees, ceux que la ressource
+% déclare être les noms d'un même individu. Seule la liste des noms d'une notation d'individu (ou de récit d'une
+% personne) le déclare ; les noms propres qu'un libellé « story of X » cite ne déclarent rien (DAVID et GOLIATH sont deux
+% individus), et la liste d'une paire « A & B » est celle de deux individus, sans dire quelle clé va à qui : rien n'y est
+% déclaré (H-2).
+personne_de(A, L, Ks, Declarees) :-
+    definitions:type_libelle(A, TA), memberchk(TA, [individu, recit]), noms(A, L, Ks), !,
+    ( notation_de_paire(A) -> Declarees = [] ; Declarees = Ks ).
+personne_de(A, L, Ks, []) :-
     libelles_lus:partie(A, L, 1, _, Net, _, Ph),
     member(Debut, ['story of ', 'the story of ', 'histoire de ', 'histoire d\'', 'l\'histoire de ']), atom_concat(Debut, _, Net),
     graphe(A, L, Net, Ph, Fs), findall(K, ( member(nom(_, _, Nom, _), Fs), raisonnement:normaliser_nom(Nom, K) ), Ks0),
     sort(Ks0, Ks), Ks \== [], !.
+
+% une notation dont le nom est une paire « A & B » (11H(COSMAS & DAMIAN), 95A(PHILEMON & BAUCIS))
+notation_de_paire(A) :- definitions:nom_de_la_notation(A, [K]), sub_atom(K, _, _, _, ' & '), !.
 
 % --- Les notations à nom construites sur un gabarit -------------------------------------------------------------------
 
