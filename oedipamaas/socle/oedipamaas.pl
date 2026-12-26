@@ -1010,14 +1010,15 @@ versions_du_chemin(Ctx, Vs, V0) :-
         marqueurs_recit:descripteur_m(Mr),       % protocole 1.5 : la liste M du récit rapporté (version, empreinte du contenu)
         format(string(Bn), "~s ; requetes ~s", [V0.base, Rn.requetes]),
         k_rangs(KI.module, KRangs),              % protocole 1.7 : "publies" ou "absents" (K définit-il rang_relation/2 ?)
+        second_rang(KI.module, SecondRang),      % protocole 1.8 : le mode, lu dans le manifeste du K chargé (règle du pivot, rang 2)
         % protocole 1.1 : k (la version de K, empreinte comprise), k_mode (le mode, ses options, son usage), langues (par document :
         % ici null, la langue du texte et celle des requêtes sont dites par chaque document, traiter_un_noyau/6)
         % protocole 1.1 : preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique, sa version et son index
         Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
-               k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, k_rangs: KRangs, langues: null,
+               k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, k_rangs: KRangs, second_rang: SecondRang, langues: null,
                analyseur: V0.analyseur, reglages: Rg, preference: Ctx.preference_desc, marqueurs_recit: Mr}
-    ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, k_rangs: null, langues: null,
-               analyseur: V0.analyseur, reglages: Rg}
+    ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, k_rangs: null,
+               second_rang: "sans_objet", langues: null, analyseur: V0.analyseur, reglages: Rg}      % 1.8 : la baseline n'a pas de K
     ).
 
 % tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (noyau : v2, la comparaison ; baseline : v1),

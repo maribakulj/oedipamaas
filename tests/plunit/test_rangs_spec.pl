@@ -57,7 +57,8 @@
                          différent de 2 refuse la sortie, même si R n'est cité par aucune preuve) ;
       rangs_revision_7   Révision 7 : G4 (les deux K ont les mêmes entrées) et G5 (versions.k recalculée du manifeste) ;
       rangs_revision_7_reel  trois documents des sorties réelles et les manifestes réels (OEDIPAMAAS_DONNEES_RANGS, défaut
-                         /home/user/donnees/rangs_2512) ; non exécuté, avec un avis au chargement, si les données sont absentes.
+                         /home/user/donnees/modes_2612/essai : sorties en 1.8, que la fusion exige depuis la Révision 9) ; non
+                         exécuté, avec un avis au chargement, si les données sont absentes.
 
     Les appels de la fusion des autres groupes passent --k1 / --k2 avec des manifestes conformes, déduits de la première ligne
     de chaque passe (k_conforme/4) ; l'étiquette écrite dans versions.k (« empreinte(11) ») y est remplacée par l'empreinte du
@@ -667,7 +668,16 @@ avec_versions_rangs(R, D0, D) :- get_dict(versions, D0, V0), put_dict(rangs, V0,
 % F5 : versions.rangs.necessaires_interrompues_rang_2 est obligatoire dans un document fusionné
 fusionne(D0, D) :- fusionne_avec(0, D0, D).
 fusionne_avec(N2, D0, D) :-
-    avec_versions_rangs(_{passe_1: "k-passe-1", passe_2: "k-passe-2", necessaires_interrompues_rang_2: N2}, D0, D).
+    avec_versions_rangs(_{passe_1: "k-passe-1", passe_2: "k-passe-2", necessaires_interrompues_rang_2: N2}, D0, D1),
+    accorder_second_rang(D1, D).
+% protocole 1.8 (M2) : un document fusionné accorde second_rang à versions.rangs ; les versions antérieures n'ont pas ce champ
+accorder_second_rang(D0, D) :-
+    (   get_dict(protocole, D0, "1.8"), get_dict(versions, D0, V), get_dict(rangs, V, R)
+    ->  ( get_dict(passe_2, R, null) -> S = "non_calcule" ; S = "calcule" ), changer_version(second_rang, S, D0, D)
+    ;   D = D0 ).
+% protocole 1.8 (M2) : une passe 1 qui montre un rang 2 n'est conforme que si elle se dit « passage_unique » (la sortie d'un K marqué
+% présentée comme passe 1) ; le contrôle F1 de la fusion la refuse toujours pour ce qu'elle montre
+montrant_un_rang_2(D0, D) :- changer_version(second_rang, "passage_unique", D0, D).
 
 % un code de rang 2 sans aucune preuve acceptée : non vérifiée, rejetée, ou aucune preuve
 sans_acceptee_de_rang_2(non_verifiee, C) :- code_17("1A", sans_acceptee, 2, C).
@@ -680,9 +690,9 @@ code_sans_preuve(N, Rang, C) :-
 
 :- begin_tests(rangs_validateur).
 
-test(la_commande_ecrit_la_1_7) :- version_protocole(V), assertion(V == "1.7").
+test(la_commande_ecrit_la_1_8) :- version_protocole(V), assertion(V == "1.8").
 test(versions_acceptees) :-
-    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]).
+    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]).
 
 % témoin : la forme 1.6 des mêmes codes (sans rang) est toujours acceptée
 test(temoin_1_6_sans_rang,
@@ -816,7 +826,11 @@ test(manifeste_1_7) :-
 % Révision 7 (G5) : versions.k est la version de K recalculée du manifeste (k_nomme, mode, usage, empreinte_k)
 k_de_passe(1, "k_essai ; noyau 0.4 ; specification 0.3 ; mode(attestees_seules) ; perimetre(p) ; usage(normal) ; empreinte(11)").
 k_de_passe(2, "k_essai ; noyau 0.4 ; specification 0.3 ; mode(attestees_seules) ; perimetre(p) ; usage(normal) ; empreinte(22)").
-versions_de_passe(P, V) :- versions_16(V0), k_de_passe(P, K), V = V0.put(_{k: K, k_rangs: "publies"}).
+% protocole 1.8 (Révision 9, M3) : la passe 1 est « non_calcule » (K en cache), la passe 2 « passage_unique » (K marqué)
+second_rang_de_passe(1, "non_calcule").
+second_rang_de_passe(2, "passage_unique").
+versions_de_passe(P, V) :-
+    versions_16(V0), k_de_passe(P, K), second_rang_de_passe(P, S), V = V0.put(_{k: K, k_rangs: "publies", second_rang: S}).
 
 % la version de la passe P telle que l'outil la reçoit (étiquette remplacée par l'empreinte du manifeste jouet)
 k_scellee(P, S) :-
@@ -825,7 +839,7 @@ k_scellee(P, S) :-
 etiquette_de_passe(1, "11").
 etiquette_de_passe(2, "22").
 
-doc_de_passe(P, Id, Codes, D) :- versions_de_passe(P, V), document_de("1.7", V, Codes, D0), put_dict(document, D0, Id, D).
+doc_de_passe(P, Id, Codes, D) :- versions_de_passe(P, V), document_de("1.8", V, Codes, D0), put_dict(document, D0, Id, D).
 
 % les sortes de code d'une passe : p1(N, Sorte) est de rang 1 ; p2(N, Sorte, R) porte usage.rang et preuve.rang R
 c1(N, S, C) :- code_17(N, S, 1, C).
@@ -1005,7 +1019,10 @@ test(les_champs_du_document_sont_ceux_de_la_passe_1) :-
     k_scellee(1, K1), k_scellee(2, K2),
     assertion(F.versions.rangs.passe_1 == K1),
     assertion(F.versions.rangs.passe_2 == K2),
-    del_dict(rangs, F.versions, _, V), assertion(V =@= L1.versions),
+    % protocole 1.8 (M3) : avec une passe 2, la fusion écrit second_rang « calcule » ; les autres versions restent celles de la passe 1
+    assertion(F.versions.second_rang == "calcule"), assertion(L1.versions.second_rang == "non_calcule"),
+    del_dict(rangs, F.versions, _, Va), del_dict(second_rang, Va, _, V), del_dict(second_rang, L1.versions, _, V1),
+    assertion(V =@= V1),
     del_dict(versions, F, _, F1), del_dict(codes, F1, _, F2),
     del_dict(versions, L1, _, M1), del_dict(codes, M1, _, M2),
     assertion(F2 =@= M2), doc_conforme(F).
@@ -1072,7 +1089,8 @@ test(code_de_rang_1_de_la_passe_2_deja_en_passe_1_ignore) :-
 
 % E1 : « tous ses codes sont de rang 1 » : une passe 1 qui porte un rang 2 n'en est pas une
 test(passe_1_avec_un_code_de_rang_2) :-
-    c2("1A", sous_connaissance, C), doc_de_passe(1, "d1", [C], A0), completer(A0, A), base_2("d1", B), doc_conforme(A),
+    c2("1A", sous_connaissance, C), doc_de_passe(1, "d1", [C], A0), completer(A0, A1), montrant_un_rang_2(A1, A),
+    base_2("d1", B), doc_conforme(A),
     refus_nomme([A], [B], passe_1_avec_code_de_rang_2("d1", "1A")),
     refus_nomme([A], aucune, passe_1_avec_code_de_rang_2("d1", "1A")).
 
@@ -1135,7 +1153,7 @@ test(meme_identifiant_autre_langue_ou_genre_arret, [forall(member(Cas, [langue, 
     refus_nomme([A], [B], document_different("d1", Champ, _, _)).
 
 test(passe_d_un_protocole_anterieur_arret) :-
-    base_1("d1", A), code_16("3C", exploratoire, C), doc16([C], B0), avec_k("22", B0, B), refus_nomme([A], [B], ligne_hors_protocole_1_7_du_noyau(passe_2, 1)).
+    base_1("d1", A), code_16("3C", exploratoire, C), doc16([C], B0), avec_k("22", B0, B), refus_nomme([A], [B], ligne_hors_protocole_1_8_du_noyau(passe_2, 1)).
 
 test(ligne_illisible_arret) :-
     base_1("d1", A),
@@ -1242,7 +1260,8 @@ acceptee(Ds1, Ds2) :- maplist(doc_conforme, Ds1), ( Ds2 == aucune -> true ; mapl
 
 % une passe 1 dont le code 1A porte les preuves VRs (Verdict-Rang), rang du code 1
 passe1_avec_preuves(Id, Sorte, VRs, D) :-
-    code_17("1A", Sorte, 1, C0), avec_preuves(VRs, C0, C), doc_de_passe(1, Id, [C], D0), completer(D0, D).
+    code_17("1A", Sorte, 1, C0), avec_preuves(VRs, C0, C), doc_de_passe(1, Id, [C], D0), completer(D0, D1),
+    ( memberchk(_-2, VRs) -> montrant_un_rang_2(D1, D) ; D = D1 ).
 % une passe 1 interrompue avec des preuves d'avant interruption de rangs Rs (INTEGRATION_NOYAU : diagnostic par code)
 passe1_avant_interruption(Id, Rs, D) :-
     base_1(Id, D0), interrompu(D0, D1),
@@ -1250,7 +1269,8 @@ passe1_avant_interruption(Id, Rs, D) :-
     maplist({P0}/[R, P]>>put_dict(rang, P0, R, P), Rs, Ps),
     put_dict(diagnostic, D1, _{sans_suffisante: null, preuves_avant_interruption:
         [ _{notation: "9Z", mention: "calcul incomplet : d'autres solutions, peut-être sans hypothèse, n'ont pas été cherchées",
-            preuves: Ps} ]}, D).
+            preuves: Ps} ]}, D2),
+    ( memberchk(2, Rs) -> montrant_un_rang_2(D2, D) ; D = D2 ).
 
 :- begin_tests(rangs_f1).
 
@@ -1507,7 +1527,9 @@ test(passe_deja_fusionnee_arret) :-
 
 test(deux_passes_deja_fusionnees_arret) :-
     passe1(A), passe2(B), doc_fusionne_d_une_passe(A, FA),
-    put_dict(rangs, B.versions, FA.versions.rangs, VB), put_dict(versions, B, VB, FB),
+    % protocole 1.8 : B porte des codes de rang 2, son document « déjà fusionné » ne peut donc être qu'un document à passe 2 (« calcule »)
+    put_dict(passe_2, FA.versions.rangs, "k-passe-2", RB),
+    put_dict(rangs, B.versions, RB, VB), put_dict(versions, B, VB, FB0), accorder_second_rang(FB0, FB),
     refus_nomme([FA], [FB], passe_deja_fusionnee(passe_1, 1)).
 
 test(passe_2_seule_deja_fusionnee_arret) :-
@@ -2650,7 +2672,7 @@ cas_g4(G, I, Att) :-
 
 % --- intégration : trois documents des sorties réelles, les manifestes réels (lecture seule) ----------------------------
 % Les données sont hors du dépôt ; absentes, le groupe n'est pas exécuté (CI) et un avis explicite le dit au chargement.
-donnees_rangs(D) :- ( getenv('OEDIPAMAAS_DONNEES_RANGS', D) -> true ; D = '/home/user/donnees/rangs_2512' ).
+donnees_rangs(D) :- ( getenv('OEDIPAMAAS_DONNEES_RANGS', D) -> true ; D = '/home/user/donnees/modes_2612/essai' ).
 donnees_reelles_presentes :-
     donnees_rangs(D),
     forall(member(F, ['/k1/manifeste.pl', '/k2/manifeste.pl', '/commande1/s.jsonl', '/commande2/s.jsonl']),
