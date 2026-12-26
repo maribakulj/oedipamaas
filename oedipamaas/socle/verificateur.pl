@@ -22,6 +22,13 @@
     INV-K5 est contrôlée (raison fondements) ; D26 oppose les noms portés aux noms admissibles ; pas d'alias, I0 et témoin documentaire
     sous leurs formes canoniques.
 
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 8) : le constructeur
+    relationnelle(P, R, X, Atomes) se lit comme un « et » pour les chemins et la sélection. Avant les contrôles qui lisent les
+    appuis, chaque appui d'un atome d'une branche est marqué br(Chemin, R, Appui) (marquer_preuve/3), ce qui lui donne les
+    conditions de la branche (section « La désignation relationnelle »). V5 exige en plus, pour chaque branche que la preuve
+    traverse, hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) : aucune preuve passant par la branche
+    n'est acceptée sans elle, donc aucune n'est certifiée. Les négations restent celles des atomes ordinaires (N1).
+
     verifier(+K, +Graphe, +Requete, +Preuve, -Verdict)
         L'appel de 0.3 : lève une erreur verificateur_appel_obsolete. Aucune langue de requête n'est devinée ni lue dans
         la preuve ; aucun repli. Les appelants (codage.pl, la commande) passent à verifier/6 à l'intégration.
@@ -32,6 +39,7 @@
 :- use_module(library(apply)).
 :- use_module(library(error), [must_be/2]).
 :- use_module(assertions, [valider/2]).
+:- use_module(ressources_designation, [marque_relation/2, modifieur_non_subsectif/2, prefixe_non_subsectif/2]).
 
 % la version du noyau pour laquelle ce vérificateur est écrit
 version_attendue('noyau 0.4').
@@ -65,9 +73,15 @@ verifier_(K, G, Q, LQ, P, Verdict) :-
     ;   \+ forme_requete(Q)                             -> Verdict = rejete([requete_mal_formee])
     ;   \+ forme_preuve(P)                              -> Verdict = rejete([preuve_mal_formee])
     ;   langue_du_texte(G, LT), C = c(K, G, LT, LQ, []),
-        findall(Nom, ( controle(Nom), \+ catch(etabli(Nom, C, Q, P), E, echec_ou_ressource(E)) ), Rs),
+        marquer_preuve(Q, P, Pm),
+        findall(Nom, ( controle(Nom), preuve_du_controle(Nom, P, Pm, P1),
+                       \+ catch(etabli(Nom, C, Q, P1), E, echec_ou_ressource(E)) ), Rs),
         ( Rs == [] -> Verdict = accepte ; Verdict = rejete(Rs) )
     ).
+
+% les contrôles de la requête et de la forme lisent la preuve telle quelle ; ceux qui lisent les appuis, la preuve marquée
+preuve_du_controle(Nom, P, Pm, P1) :-
+    ( memberchk(Nom, [requete, versions, langues, regime, chemins, selection]) -> P1 = P ; P1 = Pm ).
 
 % La validation du graphe (assertions:valider/2), mémorisée par empreinte du graphe. Le vérificateur la calcule lui-même, une fois par
 % graphe : sa règle est celle de assertions.pl, que le vérificateur lit comme avant ; seul son résultat est gardé (le verdict est le même
@@ -136,8 +150,9 @@ controle(N) :- member(N, [requete, versions, langues, regime, chemins, selection
 % --- La forme (§ 4) --------------------------------------------------------------------------------------------------
 
 forme_requete(requete(Id, F)) :-
-    atom(Id), formule(F),
+    atom(Id), formule(F), variables_de_branche_fraiches(F),
     \+ ( sous_formule(F, Co), contrainte(Co), vars(Co, Vc), member(V, Vc), evenementielle(F, V) ).  % D35
+formule(relationnelle(P, R, X, As)) :- !, ground(P-R-X-As), branche_de_requete(P, R, X, As), maplist(formule, As).
 formule(et(Fs)) :- !, is_list(Fs), Fs \== [], maplist(formule, Fs).
 formule(ou(Fs)) :- !, is_list(Fs), Fs = [_, _|_], maplist(formule, Fs).
 formule(F) :- ground(F), ( atome(F) ; contrainte(F) ).
@@ -171,6 +186,8 @@ forme_contenu(connaissance(F, _, Cd)) :- compound(F), nonvar(Cd).
 forme_contenu(distinction_supposee(X, Y, N1, N2)) :- X = v(_), Y = v(_), is_list(N1), is_list(N2).
 forme_contenu(designation_supposee(O, Cl, Ks)) :- atom(O), atom(Cl), is_list(Ks), maplist(atom, Ks).
 forme_contenu(negation_autre_designation(A)) :- compound(A).
+forme_contenu(designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) :-
+    atom(Oe), atom(Tete), atom(Ox), is_list(Ks), Ks \== [], maplist(atom, Ks).
 forme_appui(A, appui(_, E, P, _)) :- atome(A), atom(E), atom(P).
 forme_appui(A, contrainte(_)) :- contrainte(A).
 
@@ -271,7 +288,8 @@ niveau(2, C, S, Hs, Js) :-
 niveau(3, C, S, Hs, Js) :-
     findall(H, ( member(j(_, A, Ap), Js), atome(A), hyp_requise(C, S, A, Ap, H) ), Hr1),
     findall(H, ( member(j(_, Co, contrainte(J)), Js), hyp_de_contrainte(C, S, Co, J, H) ), Hr2),
-    append(Hr1, Hr2, Hr0), sort(Hr0, Hr),
+    findall(H, hyp_de_branche(Js, H), Hr3),                                        % D-R1, D-R2
+    append([Hr1, Hr2, Hr3], Hr0), sort(Hr0, Hr),
     Hs == Hr.
 niveau(4, C, S, _, Js) :-
     C = c(_, _, LT, LQ, _),
@@ -293,6 +311,7 @@ nature_dictee(c(K, _, _, _, _), negation_non_etablie(_, _, Fs), N) :-
 nature_dictee(_, distinction_supposee(_, _, _, _), identite).
 nature_dictee(_, designation_supposee(_, _, _), designation).
 nature_dictee(_, negation_autre_designation(_), designation).
+nature_dictee(_, designation_relationnelle_supposee(_, _, _, _), designation).
 
 % --- K : sens, nœuds, fondements --------------------------------------------------------------------------------------
 
@@ -393,12 +412,14 @@ fondement_conforme(C, F, Hs) :-
 
 % mot_cite(C, S, A, Ap, Cat, W, T, O, Lien) : l'appui cite une assertion de mot W (catégorie Cat), pour un atome de type T ;
 % O est l'occurrence (l'assertion de l'appui) et Lien le lien cité
+mot_cite(C, S, A, br(_, _, Ap), Cat, W, T, O, L) :- mot_cite(C, S, A, Ap, Cat, W, T, O, L).
 mot_cite(c(_, G, _, _, _), _, type(_, T), appui(E, E, _, L), n, W, T, E, L) :- memberchk(entite(E, W, _), G).
 mot_cite(c(_, G, _, _, _), _, propriete(_, T), appui(A, _, _, L), a, W, T, A, L) :- memberchk(propriete(A, _, W, _), G).
 mot_cite(c(_, G, _, _, _), _, evenement(_, T), appui(V, V, _, L), v, W, T, V, L) :- memberchk(evenement(V, W, _), G).
 mot_cite(c(_, G, _, _, _), _, relation(_, T, _), appui(A, _, _, L), r, W, T, A, L) :- memberchk(relation(A, _, W, _, _), G).
 mot_cite(c(_, G, _, _, _), _, genre(T), appui(E, E, _, L), n, W, T, E, L) :- memberchk(entite(E, W, _), G).
 
+lien_cite_valide(C, _, A, br(_, R, Ap)) :- !, lien_de_branche(C, R, A, Ap).
 lien_cite_valide(C, S, A, Ap) :-
     (   mot_cite(C, S, A, Ap, Cat, W, T, _, Lien) -> lien_lexical_valide(C, Cat, W, T, Lien)
     ;   A = nom(_, Ks), Ap = appui(Ass, _, _, Lien) -> lien_de_nom(C, Ass, Ks, Lien)
@@ -417,7 +438,10 @@ lien_lexical_valide(C, Cat, W, T, Lien) :-
 % un lien de nom (§ 6, V3) : designation/3 si chaque individu de Dom(LT, Cle) a une chaîne (recalculé), designation_chaine/2 sinon ;
 % designation_par_cle/1 si Cle est la clé de Ks et qu'aucune des deux désignations de Cle n'est certainement exhaustive (vide ou non)
 lien_de_nom(C, Ass, Ks, Lien) :-
-    C = c(K, G, LT, LQ, _), memberchk(nom(Ass, _, Nom, _), G), K:cle_de_nom(Nom, Cl),
+    C = c(_, G, _, _, _), memberchk(nom(Ass, _, Nom, _), G),
+    lien_de_la_forme(C, Nom, Ks, Lien).
+lien_de_la_forme(C, Nom, Ks, Lien) :-
+    C = c(K, _, LT, LQ, _), K:cle_de_nom(Nom, Cl),
     individus(C, LT, Cl, Dom), individus_de(C, LQ, Ks, Cibles),
     (   Lien = designation_par_cle(Cl0)
     ->  Cl0 == Cl, memberchk(Cl, Ks), \+ designation_certaine(C, LT, Cl), \+ designation_certaine(C, LQ, Cl)
@@ -429,6 +453,11 @@ lien_de_nom(C, Ass, Ks, Lien) :-
     ).
 
 % les faits que cite un appui : ceux de ses chemins, et l'exhaustivité du mot pour une couverture
+% la marque de relation de la branche : le mot même, aucun chemin ; seule l'exhaustivité de son inventaire peut être citée
+faits_cites(C, _, relation(_, _, _), br(_, _, appui(A, _, _, _)), Fs) :- !,
+    C = c(K, G, LT, _, _), memberchk(relation(A, _, W, _, _), G),
+    (   \+ sans_sens_k(C, LT, r, W), K:exhaustif(sens(LT, r, W)) -> Fs = [exhaustif(sens(LT, r, W))] ; Fs = [] ).
+faits_cites(C, S, type(X, T), br(_, _, Ap), Fs) :- !, faits_cites(C, S, type(X, T), Ap, Fs).
 faits_cites(C, S, A, Ap, Fs) :-
     mot_cite(C, S, A, Ap, Cat, W, T, _, Lien), !, C = c(K, _, LT, _, _),
     (   Lien = couverture(_, _, Chs)
@@ -479,6 +508,9 @@ hyp_requise(C, S, A, Ap, H) :-
 
 % les prémisses d'un appui cité : l'assertion reformée avec son propre mot, les entités et les événements cités
 premisse_citee(C, S, A, Ap, B, Es, Vs) :- premisse_(C, S, A, Ap, B, Es, Vs).
+premisse_(c(K, G, _, _, _), _, nom(X, _), br(_, _, appui(A, E, _, _)), nom_cite(X, Cl, Nom), [E], []) :- !,
+    memberchk(nom(A, E, Nom0, _), G), nom_lu_par_la_branche(G, A, Nom0, Nom), K:cle_de_nom(Nom, Cl).
+premisse_(C, S, A, br(_, _, Ap), B, Es, Vs) :- premisse_(C, S, A, Ap, B, Es, Vs).
 premisse_(c(_, G, _, _, _), _, type(X, _), appui(E, E, _, _), type(X, W), [E], []) :- memberchk(entite(E, W, _), G).
 premisse_(c(K, G, _, _, _), _, nom(X, _), appui(A, E, _, _), nom_cite(X, Cl, Nom), [E], []) :-
     memberchk(nom(A, E, Nom, _), G), K:cle_de_nom(Nom, Cl).
@@ -688,23 +720,141 @@ inc4(C, S, Js, Hs) :-
 entites_citees(etablie(distinct(E1, E2)), [E1, E2]).
 entites_citees(nombre(E), [E]).
 
+% --- La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 8) -----------------------------
+
+% la forme d'une branche : P et X deux variables distinctes, les atomes type(P, Tete), relation(P, M, X) (ou leur disjonction
+% sur les marques), nom(X, ClesDuPossesseur)
+branche_de_requete(v(Np), r(Nb, Tete, Tetes, Ks), v(Nx), [type(v(Np), Tete), D, nom(v(Nx), KsX)]) :-
+    atom(Np), atom(Nx), Np \== Nx, memberchk(Nb, [singulier, pluriel]), atom(Tete),
+    maplist([L]>>( is_list(L), L \== [], maplist(atom, L) ), [Tetes, Ks, KsX]),
+    (   D = ou(Ds) -> is_list(Ds), Ds = [_, _|_], maplist(marque_de_requete(Np, Nx), Ds)
+    ;   marque_de_requete(Np, Nx, D)
+    ).
+marque_de_requete(Np, Nx, relation(v(Np), M, v(Nx))) :- atom(M).
+% N4 : la variable du possesseur d'une branche n'apparaît nulle part hors d'elle
+variables_de_branche_fraiches(F) :-
+    findall(Pos-L, feuille(F, [], Pos, L), Ls),
+    findall(Ch-X, branche(F, [], Ch, _, X), Bs),
+    \+ ( member(Ch-X, Bs), member(Pos-L, Ls), \+ append(Ch, _, Pos), vars(L, Vs), memberchk(X, Vs) ).
+feuille(et(Fs), P, Pos, L) :- !, nth1(I, Fs, F), append(P, [I], P1), feuille(F, P1, Pos, L).
+feuille(ou(Fs), P, Pos, L) :- !, nth1(I, Fs, F), append(P, [I], P1), feuille(F, P1, Pos, L).
+feuille(relationnelle(_, _, _, Fs), P, Pos, L) :- !, feuille(et(Fs), P, Pos, L).
+feuille(L, P, P, L).
+branche(relationnelle(_, R, X, _), P, P, R, X).
+branche(et(Fs), P, Ch, R, X) :- nth1(I, Fs, F), append(P, [I], P1), branche(F, P1, Ch, R, X).
+branche(ou(Fs), P, Ch, R, X) :- nth1(I, Fs, F), append(P, [I], P1), branche(F, P1, Ch, R, X).
+
+% la preuve marquée : l'appui d'un atome dont le chemin traverse une branche est br(CheminDeLaBranche, R, Appui)
+marquer_preuve(requete(_, F), preuve(Id, Vs, Rg, S, Js, Hs), preuve(Id, Vs, Rg, S, Js1, Hs)) :-
+    findall(Ch-R, branche(F, [], Ch, R, _), Bs),
+    maplist(marquer_j(Bs), Js, Js1).
+marquer_j(Bs, j(C, A, Ap), j(C, A, Ap1)) :-
+    (   Ap = appui(_, _, _, _), member(Ch-R, Bs), append(Ch, [_|_], C) -> Ap1 = br(Ch, R, Ap) ; Ap1 = Ap ).
+
+% le nom que la branche lit : sans titre de personne s'il y en a un (D-R7) ; au plus un, sinon le contrôle n'est pas établi
+nom_lu_par_la_branche(G, A, Nom0, Nom) :-
+    findall(N, member(nom_sans_titre(A, N), G), L), sort(L, Ns),
+    ( Ns = [] -> Nom = Nom0 ; Ns = [Nom] ).
+
+% l'appui positif d'un atome de la branche, de l'auteur
+appui_de_branche(C, S, R, type(X, _), appui(E, E, P, _)) :-
+    C = c(_, G, _, _, _),
+    member(entite(E, W, P), G), W \== nom_propre, val(S, X, Cl), meme_classe(G, E, Cl),
+    porteur_admis(G, E),
+    tete_de_branche(C, R, E, Cl).
+appui_de_branche(C, S, R, relation(X, M, Y), appui(A, E1, P, _)) :-
+    C = c(_, G, LT, LQ, _),
+    LT == LQ, marque_relation(LT, M),                                      % P-2 : la langue du texte est celle de la requête
+    member(relation(A, E1, M, E2, P), G), val(S, X, R1), val(S, Y, R2), meme_classe(G, E1, R1), meme_classe(G, E2, R2),
+    qualifie(G, A, pos, represente, auteur), porteur_admis(G, E1),         % Q-2 : seule la tête doit être présente
+    \+ memberchk(coordonne(E2), G),                                        % P-7
+    \+ un_second_relatum(G, LT, R1, R2),                                   % P-7, c5 : deux relata de la même tête
+    memberchk(entite(E1, W1, _), G), W1 \== nom_propre,
+    tete_de_branche(C, R, E1, R1),
+    meme_synset_que_la_tete(C, R, W1, _).
+appui_de_branche(c(_, G, _, _, _), S, _, nom(X, _), appui(A, E, P, _)) :-
+    member(nom(A, E, _, P), G), val(S, X, Cl), meme_classe(G, E, Cl),
+    nomme_par_l_auteur(G, A), nomme_par_l_auteur(G, E),                    % D-R8, P-6 : porteur nommé, pas forcément présent
+    \+ memberchk(nom_incomplet(A), G).
+un_second_relatum(G, LT, Cl1, Cl2) :-
+    member(relation(_, E, M, F, _), G), marque_relation(LT, M), meme_classe(G, E, Cl1), \+ meme_classe(G, F, Cl2), !.
+nomme_par_l_auteur(G, A) :-
+    once(( qualifie(G, A, pos, Ctx, auteur), memberchk(Ctx, [represente, source]) )).
+
+% le lien cité d'un atome de la branche (V3)
+lien_de_branche(C, R, type(_, T), appui(E, E, _, Lien)) :-
+    C = c(_, G, _, _, _), memberchk(entite(E, W, _), G),
+    lien_lexical_valide(C, n, W, T, Lien),
+    ( Lien = chemin(_, [S0]) -> true ; Lien = couverture(_, S0, Chs), memberchk([S0], Chs) ),     % aucun pas (D-R6)
+    meme_synset_que_la_tete(C, R, W, S0).
+lien_de_branche(c(_, G, LT, LQ, _), _, relation(_, M, _), appui(A, _, _, Lien)) :-
+    LT == LQ, marque_relation(LT, M), memberchk(relation(A, _, M, _, _), G),
+    Lien == couverture(M, mot(LT, M), [[mot(LT, M)]]).                     % le mot même, sans table de sens
+lien_de_branche(C, _, nom(_, Ks), appui(Ass, _, _, Lien)) :-
+    C = c(_, G, _, _, _), memberchk(nom(Ass, _, Nom0, _), G), nom_lu_par_la_branche(G, Ass, Nom0, Nom),
+    lien_de_la_forme(C, Nom, Ks, Lien).
+
+% un sens S0 du mot W est un nœud de la tête dans la langue de la requête et d'un des lemmes anglais (le même synset)
+meme_synset_que_la_tete(C, r(_, Tete, Tetes, _), W, S0) :-
+    C = c(_, _, LT, LQ, _),
+    sens_du_mot(C, LT, n, W, Ss), member(S0, Ss),
+    noeuds(C, LQ, n, Tete, Nq), memberchk(S0, Nq),
+    member(T, Tetes), noeuds(C, en, n, T, Ne), memberchk(S0, Ne), !.
+
+% la tête admise E, de classe Cl, pour une notation de nombre Nb et de clés Ks
+tete_de_branche(C, r(Nb, _, _, Ks), E, Cl) :-
+    C = c(_, G, _, _, _),
+    findall(N, member(nombre_grammatical(E, N), G), Ns0), sort(Ns0, [Nb]),       % P-5 : ce nombre et lui seul
+    memberchk(determination(E, _), G),                                            % défini ou génitif ; le numéral est admis (Q-1)
+    \+ memberchk(quantification(E, partitif), G),                                 % P-7 : la partie ne désigne pas
+    \+ memberchk(modifieur_non_subsectif(E), G),                                  % D-R6
+    \+ ( member(propriete(_, E2, W, _), G), meme_classe(G, E2, Cl), mot_non_subsectif(C, W) ),
+    \+ complement_d_une_autre_tete(C, Cl),                                        % P-6 : la portée
+    \+ nom_incompatible_porte(C, Cl, Ks).                                         % D-R2
+mot_non_subsectif(c(_, _, LT, _, _), W0) :-
+    atom(W0), downcase_atom(W0, W),
+    (   modifieur_non_subsectif(LT, W) -> true
+    ;   prefixe_non_subsectif(LT, Pre), atom_concat(Pre, _, W) ), !.
+complement_d_une_autre_tete(c(_, G, LT, _, _), Cl) :-
+    member(relation(_, Tr, M, Co, _), G), marque_relation(LT, M), meme_classe(G, Co, Cl),
+    \+ meme_classe(G, Tr, Cl), present(G, Tr), !.
+% un nom que la classe porte désigne des individus, tous certainement distincts de tous ceux des clés de la notation
+nom_incompatible_porte(C, Cl, Ks) :-
+    C = c(K, G, LT, LQ, _),
+    member(nom(A, E, Nom0, _), G), meme_classe(G, E, Cl), memberchk(polarite(A, pos), G),
+    ( Nom = Nom0 ; member(nom_sans_titre(A, Nom), G) ),
+    K:cle_de_nom(Nom, Clef),
+    individus(C, LT, Clef, Is), Is \== [], individus_de(C, LQ, Ks, Js), Js \== [],
+    \+ ( member(I, Is), member(J, Js), \+ couple_certain(C, I, J, _) ), !.
+
+% V5 : une hypothèse par branche que la preuve traverse ; Oe l'entité de l'appui de relation, Ox l'assertion de nom du possesseur
+hyp_de_branche(Js, hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks))) :-
+    findall(Ch-r(Tete0, Ks0), member(j(_, _, br(Ch, r(_, Tete0, _, Ks0), _)), Js), Bs0), sort(Bs0, Bs),
+    member(Ch-r(Tete, Ks), Bs),
+    memberchk(j(_, relation(_, _, _), br(Ch, _, appui(_, Oe, _, _))), Js),
+    memberchk(j(_, nom(_, _), br(Ch, _, appui(Ox, _, _, _))), Js).
+
 % --- La formule ------------------------------------------------------------------------------------------------------
 
 sous_formule(F, F).
+sous_formule(relationnelle(_, _, _, Fs), A) :- member(F, Fs), sous_formule(F, A).
 sous_formule(et(Fs), A) :- member(F, Fs), sous_formule(F, A).
 sous_formule(ou(Fs), A) :- member(F, Fs), sous_formule(F, A).
 
 position(F, [], F).
 position(et(Fs), [I|Is], A) :- nth1(I, Fs, F), position(F, Is, A).
 position(ou(Fs), [I|Is], A) :- nth1(I, Fs, F), position(F, Is, A).
+position(relationnelle(_, _, _, Fs), [I|Is], A) :- nth1(I, Fs, F), position(F, Is, A).
 
 satisfait(et(Fs), C, Cs) :- !, forall(nth1(I, Fs, F), ( append(C, [I], C1), satisfait(F, C1, Cs) )).
 satisfait(ou(Fs), C, Cs) :- !, once(( nth1(I, Fs, F), append(C, [I], C1), satisfait(F, C1, Cs) )).
+satisfait(relationnelle(_, _, _, Fs), C, Cs) :- !, satisfait(et(Fs), C, Cs).
 satisfait(_, C, Cs) :- memberchk(C, Cs).
 
 % un chemin justifié n'est pas dans une branche d'un « ou » autre que celle qui est justifiée
 dans_la_selection(_, _, [], _) :- !.
 dans_la_selection(et(Fs), P, [I|Is], Cs) :- !, nth1(I, Fs, F), append(P, [I], P1), dans_la_selection(F, P1, Is, Cs).
+dans_la_selection(relationnelle(_, _, _, Fs), P, Is, Cs) :- !, dans_la_selection(et(Fs), P, Is, Cs).
 dans_la_selection(ou(Fs), P, [I|Is], Cs) :-
     nth1(I, Fs, F), append(P, [I], P1),
     \+ ( member(C2, Cs), append(P, [J|_], C2), J \== I ),                   % une seule branche du « ou »
@@ -742,6 +892,7 @@ sans_autre_dit(G, E) :-
     \+ member(distinct(E, _), G), \+ member(distinct(_, E), G).
 
 % un appui positif cité : il existe, de l'auteur, admissible, conforme à σ (le lien est contrôlé à part)
+appui_cite(C, S, A, br(_, R, Ap)) :- appui_de_branche(C, S, R, A, Ap).
 appui_cite(c(_, G, _, _, _), S, type(X, _), appui(E, E, P, _)) :-
     member(entite(E, W, P), G), W \== nom_propre, val(S, X, R), meme_classe(G, E, R),
     qualifie(G, E, pos, represente, auteur).
@@ -826,6 +977,8 @@ faits_chaine(C, Cle, Ks, Ch, Fs) :-
 % un appui de nom cité : sa clé, ses clés, l'assertion, son nom et son lien
 appui_nom(c(K, G, _, _, _), _, nom(_, Ks), appui(Ass, _, _, Lien), Cl, Ks, Ass, Nom, Lien) :-
     memberchk(nom(Ass, _, Nom, _), G), K:cle_de_nom(Nom, Cl).
+appui_nom(c(K, G, _, _, _), _, nom(_, Ks), br(_, _, appui(Ass, _, _, Lien)), Cl, Ks, Ass, Nom, Lien) :-
+    memberchk(nom(Ass, _, Nom0, _), G), nom_lu_par_la_branche(G, Ass, Nom0, Nom), K:cle_de_nom(Nom, Cl).
 
 % Ret(O, Cle, Ks) : les individus de Dom(LT, Cle) reliés, par des alias quelconques, à un individu de Cibles(LQ, Ks). Il ne dépend que de
 % (Cle, Ks), jamais du lien cité.
