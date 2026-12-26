@@ -746,8 +746,9 @@ deja_nomme(Texte, Ents, E, K) :-
 %                                                 numéral, pronom, déterminant, adjectif ou adverbe (« two of », « some of »)
 %     modifieur_non_subsectif(E1)                 adoptif, ancien, faux, « ex- »… (D-R6 ; ressources_designation)
 %     coordonne(E2)                               le relatum est coordonné (« of Noah and Lot », « of Noah or Lot » ; P-7)
-%     tete_personne(E1)                           la tête (lemme) a un sens nominal de WordNet sous person.n.01, par les seules
-%                                                 hyperonymies (§ 9, P-6 amendé : « the wife of Noah's son »)
+%     tete_personne(E)                            E, la tête ou l'un de ses coréférents, est un nom de personne : son lemme a
+%                                                 des sens nominaux de WordNet, TOUS sous person.n.01 par les seules
+%                                                 hyperonymies (§ 10, P-6 : « the wife of Noah's son » ; « study » n'en est pas)
 %     nom_incomplet(A)                            le nom du relatum (A, son assertion de nom) ne se lit pas en entier :
 %                                                 il continue (« Dion of Syracuse », « Filippe de Champaigne », « Orion
 %                                                 Smith », « Rose Noah » ; §§ 7.2 à 7.4 de R-P, D-R7), un titre de
@@ -774,9 +775,10 @@ trait_de_designation(Ts, Ents, Fs, nom_incomplet(A)) :-
     memberchk(ent(E2, _, Ns, _, _), Ents), Ns \== [],
     once(nom_prolonge(Ts, Ns)),
     atom_concat(n_, E2, A).
-trait_de_designation(_, Ents, Fs, tete_personne(E1)) :-
+trait_de_designation(_, Ents, Fs, tete_personne(E)) :-
     member(relation(_, E1, _, _, _), Fs),
-    memberchk(ent(E1, _, _, T, _), Ents),
+    coref_atteint(Fs, [E1], Es), member(E, Es),             % la tête gouvernante se lit aussi sur ses coréférents (§ 10)
+    memberchk(ent(E, _, _, T, _), Ents),
     once(nom_de_personne(T)).
 trait_de_designation(_, Ents, _, nom_sans_titre(A, Nom)) :-
     member(ent(E, _, Ns, _, _), Ents), Ns = [_, _|_],
@@ -857,10 +859,12 @@ synset_du_mot(fr, W, S) :-
     ressources:wolf(S, W).
 sous_un_titre(S) :- sous_une_racine(ressources_designation:racine_titre, S).
 
-% un nom de personne (§ 9) : un sens nominal du lemme (WOLF en français) descend de person.n.01
+% un nom de personne (§ 10) : le lemme a des sens nominaux (WOLF en français) et TOUS descendent de person.n.01 ; un mot
+% sans aucun sens connu n'en est pas un
 nom_de_personne(t(_, _, _, L, _, _, _, _, _, _)) :-
     downcase_atom(L, W), b_getval(interpretation_langue, Langue),
-    synset_du_mot(Langue, W, S), sous_une_racine(ressources_designation:racine_personne, S), !.
+    findall(S, synset_du_mot(Langue, W, S), Ss), Ss \== [],
+    forall(member(S, Ss), sous_une_racine(ressources_designation:racine_personne, S)).
 
 % S est une racine, ou descend d'une racine par les seules hyperonymies (sans les instances, P-4)
 sous_une_racine(Racine, S) :- call(Racine, S), !.

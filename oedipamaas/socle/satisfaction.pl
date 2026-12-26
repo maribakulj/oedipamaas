@@ -952,8 +952,9 @@ nom_de_l_appui(K, M, O, Lien, Nom) :-
 %     défini ou un génitif, sans partitif (la définitude décide : un numéral donne le cardinal de la somme) ; un trait absent
 %     laisse le nombre inconnu : pas admise ;
 %   - sans modifieur non subsectif (D-R6) ;
-%   - sa classe n'est pas le complément, par une marque de P-2, d'une autre entité dont la tête est un nom de personne
-%     (P-6 amendé, § 9), quelles que soient la polarité de la relation et la présence de cette entité ;
+%   - sa classe n'est pas le complément, par une marque de P-2, d'une autre classe dont une mention, coréférentes
+%     comprises, est un nom de personne (P-6 amendé, §§ 9 et 10), quelles que soient la polarité de la relation et la
+%     présence de cette classe ;
 %   - sa classe n'a pas, par une marque de P-2, deux compléments de classes différentes : c'est une coordination (§ 9, G) ;
 %   - sa classe ne porte aucun nom dont les candidats sont certainement distincts de ceux des clés de la notation (D-R2),
 %     le nom lu sans son titre (§ 9, C).
@@ -977,7 +978,7 @@ modifiee_non_subsectivement(M, LT, R) :-
     !.
 complement_d_une_personne(M, LT, R) :-
     M:classe(E2, R), M:relation(_, E1, Mq, E2, _), ressources_designation:marque_relation(LT, Mq),
-    M:classe(E1, R1), R1 \== R, M:tete_personne(E1), !.
+    M:classe(E1, R1), R1 \== R, M:tete_personne(E3), M:classe(E3, R1), !.
 deux_relata(M, LT, R) :-
     findall(R2,
             ( M:classe(E, R), M:relation(_, E, Mq, E2, _), ressources_designation:marque_relation(LT, Mq), M:classe(E2, R2) ),

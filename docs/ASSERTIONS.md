@@ -40,7 +40,7 @@ d'une relation. Tous sont uniques dans le document.
 | `quantification(E, Q)` | désignation relationnelle : la tête porte un numéral (`numeral`) ou est le complément d'une quantité (`partitif`) |
 | `modifieur_non_subsectif(E)` | désignation relationnelle : la tête porte un modifieur d'une classe fermée (adoptif, ancien, faux, « ex- »…) |
 | `coordonne(E)` | désignation relationnelle : le complément d'une `relation/5` est coordonné |
-| `tete_personne(E)` | désignation relationnelle : la tête d'une `relation/5` est un nom de personne (un sens WordNet sous person.n.01) |
+| `tete_personne(E)` | désignation relationnelle : `E`, la tête d'une `relation/5` ou l'un de ses coréférents, est un nom de personne (tous ses sens nominaux WordNet sous person.n.01) |
 | `nom_incomplet(A)` | désignation relationnelle : le nom du complément (assertion `nom/4` `A`) continue avant ou après |
 | `nom_sans_titre(A, Nom)` | désignation relationnelle : le nom de l'assertion `A` sans le titre de personne qui le commence ; l'assertion `nom/4` n'est pas changée |
 

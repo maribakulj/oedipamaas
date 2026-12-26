@@ -220,6 +220,17 @@ test(nom_avec_prenom) :-
 test(p6_oeuvre_n_ecarte_pas) :-
     kmod(clos, K), avec([entite(e5, painting, p_8), relation(r3, e5, of, e1, p_9)], G), q_noe(Q),
     statut(K, G, Q, en, S), assertion(S == etablie_sous_hypotheses).
+% § 10 (E) : la tête gouvernante se lit sur ses coréférents (e5 n'est pas un nom de personne, e6, coréférent, l'est),
+% dans les deux sens de la coréférence ; jumeaux : sans le trait, ou sans la coréférence, rien n'est écarté
+test(p6_personne_par_un_coreferent, forall(member(C, [coref(e5, e6), coref(e6, e5)]))) :-
+    gouvernante_coreferente([C, tete_personne(e6)], inconnue).
+test(p6_coreferent_sans_trait) :- gouvernante_coreferente([coref(e5, e6)], etablie_sous_hypotheses).
+test(p6_trait_hors_de_la_classe) :- gouvernante_coreferente([tete_personne(e6)], etablie_sous_hypotheses).
+gouvernante_coreferente(Faits, Attendu) :-
+    kmod(clos, K),
+    avec([entite(e5, figure, p_8), entite(e6, woman, p_8), relation(r3, e5, of, e1, p_9)|Faits], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S == Attendu).
+
 % § 9, B et I : quelles que soient la polarité de la relation et la présence de l'entité qui gouverne
 test(p6_personne_quelle_que_soit_la_relation,
      forall(member(F, [neg(r3), mod(r3, possible), neg(e5), por(e5, source), mod(e5, possible)]))) :-
@@ -236,7 +247,7 @@ test(a_marque_exhaustive) :-
     hyps(Els, Hs), assertion(\+ memberchk(hyp(_, sens_inventorie(_, of)), Hs)).
 
 % § 9, H : x nommé, quelle que soit sa portée (celle du porteur et celle de l'assertion de nom)
-test(h_toute_portee, forall(member(P, [represente, source, autre_oeuvre, histoire, non_ancre]))) :-
+test(h_toute_portee, forall(member(P, [represente, source, autre_oeuvre, histoire, non_ancre, oeuvre]))) :- % § 10 : oeuvre
     kmod(clos, K), avec([por(e2, P), por(n2, P)], G), q_noe(Q), statut(K, G, Q, en, S),
     assertion(S == etablie_sous_hypotheses).
 % § 9, D : l'énonciateur du porteur suit la règle ordinaire : un porteur qu'une autre source seule dit là ne donne pas un
@@ -340,13 +351,23 @@ phrase_lue(en, "The ex-wife of Dion.", [nombre(singulier), det(defini), modifieu
 phrase_lue(en, "The sons of Rose Noah.", [nombre(pluriel), det(defini), personne]).
 % le nom continue après lui par une particule et un mot à majuscule : deux relations (la femme de Dion, Dion de Syracuse)
 phrase_lue(en, "The wife of Dion of Syracuse.", [nombre(singulier), nombre(singulier), det(defini), incomplet, personne]).
-phrase_lue(fr, "Le fils de Filippe de Champaigne.", [nombre(singulier), det(defini), incomplet, personne]).
-phrase_lue(fr, "Les cinq martyrs franciscains du Maroc.", [nombre(pluriel), det(defini), q(numeral), personne]).
-phrase_lue(fr, "Deux des fils de Noé.", [nombre(pluriel), det(defini), q(partitif), personne]).
+% § 10 (« tous les sens nominaux ») sur WOLF : « fils » a le sens « Son » hors de person.n.01, « martyr » deux sens hors
+% d'elle : plus de trait personne sur ces trois phrases
+phrase_lue(fr, "Le fils de Filippe de Champaigne.", [nombre(singulier), det(defini), incomplet]).   % avant le § 10 : …, personne
+phrase_lue(fr, "Les cinq martyrs franciscains du Maroc.", [nombre(pluriel), det(defini), q(numeral)]).   % avant le § 10 : …, personne
+phrase_lue(fr, "Deux des fils de Noé.", [nombre(pluriel), det(defini), q(partitif)]).   % avant le § 10 : …, personne
 % § 9 : une œuvre n'est pas un nom de personne ; « wife » et « son » le sont
 phrase_lue(en, "A painting of the daughters of Orion.",
            [nombre(singulier), nombre(pluriel), det(defini), personne]).
 phrase_lue(en, "The wife of Noah's son.",
+           [nombre(singulier), nombre(singulier), det(defini), det(genitif), personne, personne]).
+% § 10 : « study » a un sens sous person.n.01 parmi d'autres : pas un nom de personne (« daughters » l'est)
+phrase_lue(en, "A study of the daughters of Orion.", [nombre(singulier), nombre(pluriel), det(defini), personne]).
+% § 10 : le trait est écrit aussi sur le coréférent de la tête (apposition « a martyr », qui n'est la tête d'aucune
+% relation) ; jumeau : une apposition qui n'est pas une personne
+phrase_lue(en, "The wife of Noah's son, a martyr.",
+           [nombre(singulier), nombre(singulier), det(defini), det(genitif), personne, personne, personne]).
+phrase_lue(en, "The wife of Noah's son, a statue.",
            [nombre(singulier), nombre(singulier), det(defini), det(genitif), personne, personne]).
 
 % I-P6 (§§ 7.2 à 7.4 de R-P), avec le vrai analyseur : quand le nom continue, X seul n'est jamais un nom lu en entier du
@@ -389,7 +410,15 @@ compiler(N, L, F) :-
     designation_relationnelle:ajouter_branches(N, L, Nom, F).
 atom_concat_base(RI) :- base(Base), atom_concat(Base, '/requetes_index', RI).
 
+% § 10 : les exemples de la spécification, sur WordNet : tous les sens nominaux sous person.n.01, ou non
+de_personne(L, W) :-
+    b_setval(interpretation_langue, L), interpretation:nom_de_personne(t(1, 1, W, W, 'NOUN', _, 0, root, _, _)).
+
 :- begin_tests(dr_base, [condition(base_presente), setup(charger)]).
+
+test(nom_de_personne, forall(member(W, [wife, son, daughter]))) :- assertion(de_personne(en, W)).
+test(pas_un_nom_de_personne, forall(member(W, [study, figure, head, image, model, subject, painting, zzzz]))) :-
+    assertion(\+ de_personne(en, W)).
 
 test(lecteur, forall(phrase_lue(L, T, A))) :- traits(L, T, A).
 test(nom_qui_continue, forall(nom_continue(L, T, X))) :- noms_du_relatum(L, T, Ns), assertion(\+ memberchk(X, Ns)).

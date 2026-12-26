@@ -14,8 +14,8 @@
                                est un titre de personne (P-4) : souverain, aristocrate, dignitaire, chef religieux (« religious
                                leader » et « spiritual leader »), prophète (deux sens). La classe `saint` n'est pas ici :
                                WordNet ne la classe pas ; elle est celle de noms_relationnels:titre/1 (R-P, § 6).
-    racine_personne(S)         le synset WordNet 3.0 person.n.01 : un nom dont un sens en descend est un nom de personne (§ 9,
-                               P-6 amendé : seule une tête complément d'un nom de personne est écartée).
+    racine_personne(S)         le synset WordNet 3.0 person.n.01 : un nom dont TOUS les sens nominaux en descendent est un nom
+                               de personne (§ 10, P-6 amendé : seule une tête complément d'un nom de personne est écartée).
 */
 :- module(ressources_designation, [ marque_relation/2, suffixe_agentif/2, modifieur_non_subsectif/2, prefixe_non_subsectif/2,
                                     racine_titre/1, racine_personne/1 ]).
