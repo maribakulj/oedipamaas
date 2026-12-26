@@ -143,6 +143,10 @@ ce fait est de rang 1 ; un autre rang publié, pour n'importe quelle relation, c
 dès le premier document (`domain_error(rang_de_relation_publie, R-Rangs)` ; tout le prédicat est lu une fois par processus
 et par version de K). Un K qui ne définit pas `rang_relation/2` ne publie aucune relation de second rang, et la sortie
 l'écrit : `versions.k_rangs` vaut `"publies"` si K définit le prédicat (même sans aucun fait), `"absents"` sinon.
+« Définir » suit la règle de C_E : un prédicat que K définit lui-même ou qu'il importe d'un autre module est celui de K,
+même si `user` l'importe depuis K ; seul l'héritage de `user` ou de `system` ne compte pas (limite : un K qui importerait
+explicitement un prédicat que `user` importe aussi, du même module, est tenu pour héritier). La même règle vaut pour
+`manifeste/1` et donc pour `versions.second_rang`.
 
 **`k_rangs` ne dit pas que K est marqué.** Depuis la PR 130, le module `connaissances_k` exporte `rang_relation/2` : tout K
 compilé que charge la commande publie `"publies"`, quelles que soient sa règle de pivot et sa date de construction (un K
