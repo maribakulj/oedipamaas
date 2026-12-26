@@ -7,7 +7,8 @@
                 C1, fidelite:union_non_resolue/4) ; sinon la compilation est partielle (FONDEMENTS § 3.2, révision du
                 15/12, et § 3.3, révision du 16/12 ; décision F-12 (a)). Une coordination conjonctive (« and », « et », « & »)
                 n'est pas une union : chacun de ses termes est un groupe exigé ; une liste à plusieurs coordinateurs
-                conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations (docs/preuves/COORDINATION_DE_CLASSE.md)
+                conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations, et un terme à complément comitatif
+                (« with », « avec ») ferme un groupe comme un coordinateur (docs/preuves/COORDINATION_DE_CLASSE.md)
       individu  un nom et ses variantes (« Lucy (Lucia) », le nom français) ; la description biographique (« apostle »,
                 « first bishop of Rome ») n'est qu'une contrainte de compatibilité
       recit     la personne du récit (« (story of) Hercules (Heracles) »)
@@ -235,8 +236,9 @@ exigences_en_union(N, L, def(Type, Exige, _, _, _), Union) :-
 %   conjonction(Termes, Hors)  R1 : Termes, une liste (au moins deux) de listes de numéros de segments, un terme exigé chacune
 %                              (le segment d'un conjoint, puis ceux que l'analyse rattache sous lui : des alternatives à
 %                              l'intérieur du terme) ; Hors, les segments juxtaposés à la coordination (R4)
-%   juxtaposition(Groupes, Hors)  A16 : une liste à plusieurs coordinations (« A and B, C and D ») ; Groupes, au moins deux
-%                              listes de termes (comme ci-dessus), l'une ou l'autre suffit ; Hors, comme ci-dessus
+%   juxtaposition(Groupes, Hors)  A16, A18 : une liste à plusieurs groupes fermés (« A and B, C and D », « A with B, C and D ») ;
+%                              Groupes, au moins deux listes de termes (comme ci-dessus), l'une ou l'autre suffit ; Hors,
+%                              comme ci-dessus
 % Raisons, triées, chacune rend la ligne partielle :
 %   portee_coordination_ambigue, coordination_sous_exception, coordination_figee    R3 : la suffisante ne change pas
 %   coordination_incomplete    Hors n'est pas vide, un terme a plus d'un segment, ou la liste est une juxtaposition de
@@ -250,6 +252,12 @@ exigences_en_union(N, L, def(Type, Exige, _, _, _), Union) :-
 % son coordinateur dans le texte, devant lui.
 % Les numéros sont ceux des segments de segments_de_base/2, donc de segments_complets/3.
 analyser_coordination(L, Ms, Ws, Conjonction, Raisons) :-
+    analyser_les_chaines(L, Ms, Ws, Conjonction, Raisons, _, _, _, _).
+
+% analyser_les_chaines(+L, +Mots, +Definis, -Conjonction, -Raisons, -Segments, -Chaines, -Facultatifs, -Marques) :
+% analyser_coordination/5, avec ce qu'elle a lu : les segments, les chaînes conjonctives retenues, les régions facultatives et
+% les segments marqués (dependants_partages/4 les lit)
+analyser_les_chaines(L, Ms, Ws, Conjonction, Raisons, Ss, Chaines, Facultatifs, Marques) :-
     segments_de_base(Ws, Ss),
     chaines_conjonctives(Ws, Toutes),
     necessaire_separee:regions_facultatives(L, [phrase(Ms)], Facultatifs),
@@ -259,7 +267,8 @@ analyser_coordination(L, Ms, Ws, Conjonction, Raisons) :-
     findall(R, ( member(C, Chaines), raison_d_abstention(L, Ms, Ws, C, R) ), Abstentions),
     (   Chaines \== [], Abstentions == []
     ->  termes_des_chaines(Ms, Ss, Chaines, Marques, Termes, Hors),
-        grouper_les_termes(Ws, Ss, Termes, Groupes),
+        comitatifs_des_termes(L, Ms, Ss, Chaines, Facultatifs, Termes, Fermetures),
+        grouper_les_termes(Ws, Ss, Fermetures, Termes, Groupes),
         ( Groupes = [_, _|_] -> Conjonction = juxtaposition(Groupes, Hors) ; Conjonction = conjonction(Termes, Hors) )
     ;   Conjonction = aucune
     ),
@@ -279,9 +288,10 @@ incomplete(juxtaposition(_, _)).
 % deux alternatives, sauf devant un coordinateur (« A, B, and C »). R1 (la virgule prend le coordinateur) ne vaut que pour
 % les virgules qu'un coordinateur suit dans le même groupe : un reste sans coordinateur (« A and B, C, D ») est une
 % juxtaposition, un terme par alternative. Lu dans le texte, donc indépendant des rattachements : que l'analyse fasse une
-% chaîne ou plusieurs ne change rien. Un terme est du groupe où commence son segment
-grouper_les_termes(Ws, Ss, Termes, Groupes) :-
-    separations(Ws, Ws, ouvert, Separations, Fin),
+% chaîne ou plusieurs ne change rien. Un terme est du groupe où commence son segment. A18 : un terme dont la tête porte un
+% complément comitatif (Fermetures : le nom de ce complément) ferme un groupe, comme un coordinateur
+grouper_les_termes(Ws, Ss, Fermetures, Termes, Groupes) :-
+    separations(Ws, Ws, Fermetures, ouvert, Separations, Fin),
     findall(G-T, ( member(T, Termes), T = [J|_], nth1(J, Ss, [mot(I, _, _, _, _, _, _, _, _)|_]),
                    aggregate_all(count, ( member(V, Separations), V < I ), G) ), Paires),
     group_pairs_by_key(Paires, ParGroupe),
@@ -290,17 +300,106 @@ grouper_les_termes(Ws, Ss, Termes, Groupes) :-
                   (   G =:= Dernier, G > 0, Fin == ouvert -> member(T, Ts), Gr = [T] ; Gr = Ts ) ), Groupes).
 
 % les numéros des virgules et points-virgules qui séparent deux groupes ; Fin : ferme si le dernier groupe a son coordinateur
-separations([], _, Etat, [], Etat).
-separations([mot(I, F, _, _, _, _, _, _, _)|Ms], Ws, Etat, Vs, Fin) :-
+% ou son complément comitatif
+separations([], _, _, Etat, [], Etat).
+separations([mot(I, F, _, _, _, _, _, _, _)|Ms], Ws, Fermetures, Etat, Vs, Fin) :-
     downcase_atom(F, W),
-    (   memberchk(W, [and, et, '&']), \+ suivi_de_barre_ou(Ws, I) -> separations(Ms, Ws, ferme, Vs, Fin)
+    (   memberchk(W, [and, et, '&']), \+ suivi_de_barre_ou(Ws, I) -> separations(Ms, Ws, Fermetures, ferme, Vs, Fin)
+    ;   memberchk(I, Fermetures) -> separations(Ms, Ws, Fermetures, ferme, Vs, Fin)
     ;   Etat == ferme, memberchk(W, [',', ';']), \+ coordinateur_en(Ws, I)
-    ->  Vs = [I|Vs1], separations(Ms, Ws, ouvert, Vs1, Fin)
-    ;   separations(Ms, Ws, Etat, Vs, Fin)
+    ->  Vs = [I|Vs1], separations(Ms, Ws, Fermetures, ouvert, Vs1, Fin)
+    ;   separations(Ms, Ws, Fermetures, Etat, Vs, Fin)
     ).
 % un coordinateur suit immédiatement le mot I
 coordinateur_en(Ws, I) :-
     I1 is I + 1, memberchk(mot(I1, F, _, _, _, _, _, _, _), Ws), downcase_atom(F, W), memberchk(W, [and, et, '&', or, ou]).
+
+% A18 : les lemmes du complément comitatif, une classe grammaticale fermée (deux prépositions, aucun mot plein)
+comitatifs([with, avec]).
+
+% comitatifs_des_termes(+L, +Mots, +Segments, +Chaines, +Facultatifs, +Termes, -Fermetures) : Fermetures, les noms des
+% compléments comitatifs des têtes des termes : un « nmod » nominal d'une tête du terme, écrit après elle dans le segment
+% du terme, qui a un « case » de lemme comitatif (le marqueur d'option « with or without » n'en est pas un)
+comitatifs_des_termes(L, Ms, Ss, Chaines, Facultatifs, Termes, Fermetures) :-
+    findall(M, ( member(chaine(Membres0, _), Chaines), member(M, Membres0) ), Membres),
+    findall(N, ( member([J|_], Termes), nth1(J, Ss, S), complement_comitatif(L, Ms, S, Membres, Facultatifs, N) ), Ns),
+    sort(Ns, Fermetures).
+
+complement_comitatif(L, Ms, S, Membres, Facultatifs, N) :-
+    findall(I, member(mot(I, _, _, _, _, _, _, _, _), S), Is),
+    member(mot(N, _, _, C, _, H, D, _, _), S), memberchk(C, ['NOUN', 'PROPN']), relation_ud(D, nmod),
+    H < N, tete_du_terme(S, Is, Membres, H),
+    member(mot(K, _, Lemme0, _, _, N, Dc, _, _), S), relation_ud(Dc, case), downcase_atom(Lemme0, Lemme),
+    comitatifs(Comitatifs), memberchk(Lemme, Comitatifs),
+    \+ memberchk(K, Facultatifs), \+ marqueur_d_option(L, Ms, K).
+
+% les têtes nominales d'un terme : les conjoints de son segment, et les noms de son segment dont la tête est hors du segment
+tete_du_terme(S, Is, Membres, H) :-
+    member(mot(H, _, _, C, _, HH, _, _, _), S), memberchk(C, ['NOUN', 'PROPN']),
+    (   memberchk(H, Membres) -> true ; \+ memberchk(HH, Is) ).
+
+% --- A19 : le dépendant placé hors de l'étendue d'une coordination, et rattaché à un seul de ses termes -----------------
+
+% dependants_partages(+L, +Mots, +Definis, -Partages) : pour chaque coordination conjonctive lue (une chaîne, dans un groupe),
+% un dépendant (amod, nmod, acl, complément prépositionnel) d'un de ses conjoints, écrit avant le premier ou après le
+% dernier, est ambigu entre portée locale et portée partagée : la lecture distribuée le donne à chaque conjoint.
+% Partages, liste triée de partage(J, C, D, Is) : le terme de segment J, de conjoint C, reçoit le dépendant de racine D,
+% dont les mots sont Is. Un dépendant d'une région de fréquence ou de facultatif, d'un segment marqué (A3) ou qui porte
+% une disjonction ne se distribue pas ; sans coordination à exiger (aucune), rien ne se distribue
+dependants_partages(L, Ms, Ws, Partages) :-
+    analyser_les_chaines(L, Ms, Ws, Conjonction, _, Ss, Chaines, Facultatifs, Marques),
+    (   coordinations(Conjonction, Groupes, _)
+    ->  findall(M, ( member(I, Marques), nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S) ), MotsMarques),
+        append(Facultatifs, MotsMarques, Exclus),
+        findall(P, partage(Ms, Ss, Groupes, Chaines, Exclus, P), Ps),
+        sort(Ps, Partages)
+    ;   Partages = []
+    ).
+
+partage(Ms, Ss, Groupes, Chaines, Exclus, partage(J, C, D, Is)) :-
+    member(Groupe, Groupes), member(chaine(Membres, _), Chaines),
+    findall(M-I, ( member(M, Membres), segment_du_mot(Ss, M, I), memberchk([I|_], Groupe) ), Paires),
+    pairs_keys_values(Paires, Conjoints, Segments0), sort(Segments0, [_, _|_]),
+    min_list(Conjoints, Min), max_list(Conjoints, Max),
+    member(H, Conjoints), dependant(Ms, H, D),
+    sous_arbre(Ms, D, Sous), \+ ( member(M1, Membres), memberchk(M1, Sous) ),
+    hors_de_l_etendue(Ms, Sous, Min, Max),
+    \+ ( member(X, Sous), memberchk(X, Exclus) ),
+    \+ disjonction_parmi(Ms, Sous),
+    member(C-J, Paires),
+    mots_du_dependant(Ss, Chaines, Sous, Is).
+
+% les dépendants d'un conjoint qui peuvent porter sur toute la coordination
+dependant(Ms, H, D) :-
+    member(mot(D, _, _, _, _, H, R, _, _), Ms),
+    once(( relation_ud(R, amod) ; relation_ud(R, nmod) ; relation_ud(R, acl)
+         ; ( relation_ud(R, obl) ; relation_ud(R, advcl) ),
+           member(mot(_, _, _, _, _, D, Rc, _, _), Ms), relation_ud(Rc, case) )).
+
+% les numéros (triés) du mot D et de tout ce qui en dépend
+sous_arbre(Ms, D, Is) :- sous_arbre_(Ms, [D], [D], Is).
+sous_arbre_(Ms, Front, Vus, Is) :-
+    findall(I, ( member(mot(I, _, _, _, _, H, _, _, _), Ms), memberchk(H, Front), \+ memberchk(I, Vus) ), Nouveaux),
+    (   Nouveaux == [] -> sort(Vus, Is) ; append(Vus, Nouveaux, Vus1), sous_arbre_(Ms, Nouveaux, Vus1, Is) ).
+
+% hors de l'étendue : tous les mots du dépendant (la ponctuation ne compte pas) avant le premier conjoint, ou après le dernier
+hors_de_l_etendue(Ms, Sous, Min, Max) :-
+    findall(I, ( member(I, Sous), memberchk(mot(I, _, _, C, _, _, _, _, _), Ms), C \== 'PUNCT' ), Is),
+    Is \== [], min_list(Is, A), max_list(Is, B), ( B < Min -> true ; A > Max ).
+
+disjonction_parmi(Ms, Is) :-
+    member(M, Ms), M = mot(I, _, _, _, _, _, D, _, _), memberchk(I, Is), relation_ud(D, cc),
+    nature_du_coordinateur(Ms, M, disj, _), !.
+
+% les mots que le dépendant apporte à un terme : sans ceux des segments dont tous les conjoints sont dans le dépendant (« with
+% dog and cat » : « cat » est un terme à part, exigé comme tel)
+mots_du_dependant(Ss, Chaines, Sous, Is) :-
+    findall(M, ( member(S, Ss), segment_interne(S, Chaines, Sous), member(mot(M, _, _, _, _, _, _, _, _), S) ), Internes),
+    subtract(Sous, Internes, Is).
+
+segment_interne(S, Chaines, Sous) :-
+    findall(M, ( member(chaine(Membres, _), Chaines), member(M, Membres), memberchk(mot(M, _, _, _, _, _, _, _, _), S) ), Ci),
+    Ci \== [], subtract(Ci, Sous, []).
 
 % segments_marques(+Segments, +Chaines, +Facultatifs, -Numeros) : les segments sous une marque de fréquence ou de facultatif :
 % un conjoint ou tous les mots pleins de tête (ceux dont la tête est hors du segment, quelle qu'elle soit) sont dans la région,
