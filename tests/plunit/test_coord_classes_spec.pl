@@ -1220,13 +1220,15 @@ test(la_91E73_dit_sanctuaire_ou_deucalion_et_pyrrha, [forall(retire_reel(N, L, L
 test(quel_que_soit_le_rattachement, [forall(( member(L, [en, fr]) ))]) :-
     vocabulaire(L, [X, Y, Z|_]), ( L == en -> M = usually ; M = 'généralement' ),
     findall(r(L, F, M, [X, Y, Z]), attache(F, _, _), Rs), controle_retire_synth(Rs).
-% négatif : sans marque de fréquence, le même troisième terme rattaché par conj est un terme de la chaîne (R1) : il est exigé
-test(sans_marque_le_troisieme_terme_est_exige, [forall(member(L, [en, fr]))]) :-
+% A17 : sans marque de fréquence, « X et Y, Z » : le coordinateur ferme le groupe (X et Y) ; Z, juxtaposé, est une alternative
+test(sans_marque_le_terme_apres_le_groupe_ferme_est_une_alternative, [forall(member(L, [en, fr]))]) :-
     vocabulaire(L, [X, Y, Z|_]), once(coordinateur_conjonctif(L, et, C)), hote(N),
     Js = [j(X, X, 'NOUN', 0, root), j(C, C, 'CCONJ', 3, cc), j(Y, Y, 'NOUN', 1, conj), j(',', ',', 'PUNCT', 5, punct), j(Z, Z, 'NOUN', 1, conj)],
     lecture_synthetique(L, Js, suffisante(N, L, S, _, _, Rs)),
     assertion(\+ raison_nommee(coordination_sous_frequence, Rs)),
-    assertion(implique(L, S, type(v(z), Z))), assertion(n_implique_pas_formule(L, N, type(v(z), Z), S)).
+    assertion(implique_formule(L, N, type(v(z), Z), S)),                                   % Z seul suffit
+    assertion(implique_formule(L, N, et([type(v(x), X), type(v(y), Y)]), S)),             % le groupe fermé aussi
+    assertion(n_implique_pas_formule(L, N, type(v(x), X), S)).                             % X seul, non
 test(segments_retires_tires_au_hasard) :-
     graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
     format(user_error, "coord_retire : graine ~d, ~d cas (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n", [G, K]),
@@ -1340,16 +1342,14 @@ test(formes_tirees_au_hasard) :-
 
 % juxtapose_reel(Notation, Langue, Groupes) : Groupes = un par alternative, chacun la liste des a(Rang, Mot) ; Mot = - : le disjoint d'avant
 % n'est pas un terme nu (42B741 fr, « le père avec son enfant » : déjà une conjonction avec relation avant le changement)
-% 42B741 fr n'a qu'UN « et » (le premier groupe est lié par « avec ») : son attendu vient de la liste des cas réels d'A16 et de la forme
-% ou([G1, G2]), pas de la phrase générale de la règle, qui ne le couvre pas (à trancher si ce test échoue)
+% 42B741 fr n'a qu'UN « et » (le premier groupe est lié par « avec ») : A17 le range sous R1 (conjonction de tous les termes, trop
+% forte : limite écrite, le parallélisme des groupes n'est pas lu) ; il n'est donc pas dans cette liste
 juxtapose_reel('42B741', en, [[a(1, father), a(3, child)], [a(5, man), a(7, child)]]).
-juxtapose_reel('42B741', fr, [[a(2, -)], [a(7, homme), a(9, enfant)]]).
 juxtapose_reel('42B742', en, [[a(1, mother), a(3, child)], [a(5, woman), a(7, child)]]).
 juxtapose_reel('42B742', fr, [[a(1, 'mère'), a(3, enfant)], [a(5, femme), a(7, enfant)]]).
 
 % les unités de définition de chaque groupe, et les mots isolés qui ne doivent pas suffire (lus dans les libellés)
 unites_reelles('42B741', en, [[father, child], [man, child]], [father, man, child]).
-unites_reelles('42B741', fr, [['père', enfant], [homme, enfant]], ['père', homme, enfant]).
 unites_reelles('42B742', en, [[mother, child], [woman, child]], [mother, woman, child]).
 unites_reelles('42B742', fr, [['mère', enfant], [femme, enfant]], ['mère', femme, enfant]).
 
