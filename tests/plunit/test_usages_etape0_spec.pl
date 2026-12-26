@@ -238,13 +238,13 @@ test(la_retrogradation_ne_change_que_la_presentation, [forall(member(Cs, [partie
     assertion(A.hypotheses =@= B.hypotheses), assertion(A.exploitabilite.exploitable == B.exploitabilite.exploitable),
     assertion(A.complet == B.complet), assertion(A.usage.appui_lexical == B.usage.appui_lexical).
 
-% SPEC A4 : ce que la commande traduit est accepté par le validateur de la version qu'elle écrit, 1.7 depuis les deux rangs (un « etabli »
+% SPEC A4 : ce que la commande traduit est accepté par le validateur de la version qu'elle écrit, 1.8 depuis les deux modes (un « etabli »
 % est toujours compilé : IN, précision 2)
-test(les_codes_traduits_forment_un_document_1_7_valide,
+test(les_codes_traduits_forment_un_document_1_8_valide,
      [forall(member(t(St, H, Cs), [t(conditionnel, avec, compilee), t(conditionnel, avec, partielle),
                                    t(conditionnel, avec, non_prise_en_charge), t(etabli, sans, compilee)]))]) :-
     ( H == avec -> hyp_essai(Hs) ; Hs = [] ),
-    traduit(St, Hs, Cs, J), document("1.7", [J], D), valider_sortie(D, Es), assertion(Es == []).
+    traduit(St, Hs, Cs, J), document("1.8", [J], D), valider_sortie(D, Es), assertion(Es == []).
 
 :- end_tests(etape0_traduction).
 
@@ -316,6 +316,8 @@ forme("1.3", D, D) :- !.
 forme("1.4", D, D) :- !.
 forme("1.7", D0, D) :- !,                                     % 1.7 : la 1.6 plus versions.k_rangs (les codes traduits portent déjà les rangs)
     forme("1.6", D0, D1), D = D1.put(versions/k_rangs, "absents").
+forme("1.8", D0, D) :- !,                                     % 1.8 : la 1.7 plus versions.second_rang (pas de manifeste : « sans_objet »)
+    forme("1.7", D0, D1), D = D1.put(versions/second_rang, "sans_objet").
 forme(V, D0, D) :-                                            % 1.5 et 1.6 : la même forme
     memberchk(V, ["1.5", "1.6"]),
     Vs = D0.versions.put(marqueurs_recit, _{version: 1, empreinte: E}),
@@ -370,13 +372,13 @@ test(statut_de_compilation_inconnu_refuse_en_1_6, [forall(member(CS, ["inconnue"
     [C0] = D0.codes, C = C0.put(compilation/statut, CS), D = D0.put(codes, [C]),
     valider_sortie(D, Es), assertion(Es \== []), assertion(erreur_sur_le_code(Es)).
 
-test(la_commande_ecrit_la_1_7) :-                             % SPEC A4 ; deux rangs : la 1.7
-    version_protocole(V), assertion(V == "1.7").
+test(la_commande_ecrit_la_1_8) :-                             % SPEC A4 ; deux modes : la 1.8
+    version_protocole(V), assertion(V == "1.8").
 
 test(entree_acceptee_de_1_0_a_1_6, [forall(member(V, ["1.0", "1.5", "1.6"]))]) :-
     lire_entree(_{protocole: V, id: "a", texte: "Un lion."}, R, inconnu), assertion(R = ok(_)).
 test(entree_1_8_refusee) :-
-    lire_entree(_{protocole: "1.8", id: "a", texte: "Un lion."}, R, inconnu), assertion(R = erreur(protocole_inconnu, _, _)).
+    lire_entree(_{protocole: "1.9", id: "a", texte: "Un lion."}, R, inconnu), assertion(R = erreur(protocole_inconnu, _, _)).
 
 :- end_tests(etape0_validateur).
 
