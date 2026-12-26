@@ -245,9 +245,9 @@ rangs_herites(K) :-
     predicate_property(M:rang_relation(_, _), implementation_module(Impl)), !.
 
 % second_rang(+K, -Valeur) (protocole 1.8) : ce que la sortie d'une passe unique dit du second rang, d'après les termes
-% regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé (K:manifeste/1). Règle 0.2 et cache, ou règle 0.2 sans terme
-% pivot_rang_2 (K construit avant ce terme : le second rang y est caché ; Révision 9 ter) -> "non_calcule" (mode opérationnel) ;
-% règle 0.2 et visible_marque -> "passage_unique" ; une autre règle (0.1, qui écrit aussi pivot_rang_2(cache) : tous les sens y
+% regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé (K:manifeste/1). Règle à deux rangs (0.2 ou 0.2.2) et cache, ou
+% sans terme pivot_rang_2 (K construit avant ce terme : le second rang y est caché ; Révision 9 ter) -> "non_calcule" (mode
+% opérationnel) ; règle à deux rangs et visible_marque -> "passage_unique" ; une autre règle (0.1, qui écrit aussi pivot_rang_2(cache) : tous les sens y
 % sont visibles), pas de terme de règle, un K sans manifeste (adaptateur historique) ou K == none -> "sans_objet".
 % Aucun repli : une valeur inconnue d'un des deux termes, ou un terme répété, est une erreur. "calcule" et "interrompu" ne sont
 % écrits que par la fusion des deux passes (fusion_rangs.pl).
@@ -257,7 +257,8 @@ second_rang(K, Valeur) :-
     ->  K:manifeste(Manifeste),
         must_be(list, Manifeste),
         % les valeurs connues sont celles du constructeur (k/transformer.pl), que le chemin de la commande ne charge pas
-        terme_du_pivot(Manifeste, regle_pivot_dbnary, [pivot_traduction_anglaise_0_1, pivot_sens_a_sens_0_2], Regle),
+        terme_du_pivot(Manifeste, regle_pivot_dbnary,
+                       [pivot_traduction_anglaise_0_1, pivot_sens_a_sens_0_2, pivot_sens_a_sens_0_2_2], Regle),
         terme_du_pivot(Manifeste, pivot_rang_2, [cache, visible_marque], Rang2),
         second_rang_des_termes(Regle, Rang2, Valeur)
     ;   Valeur = "sans_objet"
@@ -271,10 +272,13 @@ terme_du_pivot(Manifeste, Nom, Connues, Valeur) :-
     ;   atom_concat(Nom, '_du_manifeste', Domaine), domain_error(Domaine, Xs)
     ).
 second_rang_des_termes(Regle, Rang2, Valeur) :-
-    (   Regle == pivot_sens_a_sens_0_2, memberchk(Rang2, [cache, absent]) -> Valeur = "non_calcule"
-    ;   Regle == pivot_sens_a_sens_0_2, Rang2 == visible_marque -> Valeur = "passage_unique"
+    (   regle_a_deux_rangs(Regle), memberchk(Rang2, [cache, absent]) -> Valeur = "non_calcule"
+    ;   regle_a_deux_rangs(Regle), Rang2 == visible_marque -> Valeur = "passage_unique"
     ;   Valeur = "sans_objet"
     ).
+% les règles du pivot dont le K garde un second rang (docs/PIVOT_SENS_A_SENS.md, précision 0.2.2)
+regle_a_deux_rangs(pivot_sens_a_sens_0_2).
+regle_a_deux_rangs(pivot_sens_a_sens_0_2_2).
 % comme pour rang_relation/2 : un prédicat hérité de `user` ou de `system` n'est pas celui de K
 k_definit_le_manifeste(K) :-
     K \== none,
