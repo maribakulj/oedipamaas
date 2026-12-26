@@ -85,15 +85,17 @@
     Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md). Une coordination conjonctive du libellé
     (chaîne « conj » dont un coordinateur est and, et ou &) exige chacun de ses termes dans la suffisante ; la nécessaire reste
     l'union. Une liste à plusieurs coordinateurs conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations : la
-    suffisante est la disjonction des conjonctions, et la ligne est partielle (coordination_incomplete). Un terme dont la tête
-    porte un complément comitatif (« with », « avec ») ferme un groupe comme un coordinateur. Un dépendant (amod, nmod, acl,
-    complément prépositionnel) écrit hors de l'étendue d'une coordination et rattaché à un seul de ses termes est distribué à
-    chacun (classes ; chaque terme le requiert en plus, et la suffisante implique celle de la lecture locale). La compilation décrite
-    ci-dessus, gardes comprises, se fait sur l'union ; la coordination est appliquée en dernier
+    suffisante est la disjonction des conjonctions, et la ligne est partielle (coordination_incomplete). Un dépendant
+    (amod, nmod, acl, complément prépositionnel) écrit hors de l'étendue d'une coordination et rattaché à un seul de ses termes
+    est distribué aux autres, sauf à un terme qui a déjà un dépendant de même relation (classes ; chaque terme qui le reçoit le
+    requiert en plus, et la suffisante implique celle de la lecture locale). La compilation décrite ci-dessus, gardes comprises,
+    se fait sur l'union ; la coordination est appliquée en dernier
     (compiler/3 : appliquer_coordination/3 ; compiler_avec_voisins/3 et compiler_tout.pl : corriger_coordination/3, après les étapes
     d'ensemble). Portée douteuse (coordinateurs mêlés, marqueur d'exception, expression figée de la ressource lexicale) : la
     suffisante est inchangée et la ligne est partielle (portee_coordination_ambigue, coordination_sous_exception,
-    coordination_figee). La ligne est aussi partielle quand la conjonction lue n'est pas celle de tous les termes (segments
+    coordination_figee). De même quand le libellé porte à la fois un comitatif (« with », « avec ») et une coordination
+    (coordination_portee_comitative) : le groupement est ambigu. La ligne est aussi partielle quand la conjonction lue
+    n'est pas celle de tous les termes (segments
     juxtaposés ou rattachés sous un conjoint, terme sans lecture : coordination_incomplete) et quand un « et » n'est couvert par
     aucune chaîne conjonctive (coordination_non_analysee). Les conjoints d'une région de fréquence ou de facultatif ne sont
     jamais exigés : leur segment est juxtaposé à la coordination, et la ligne est partielle (coordination_sous_frequence). Un
@@ -153,6 +155,7 @@ marque_de_coordination(renforcee(coordination_de_classe)).
 marque_de_coordination(portee_coordination_ambigue).
 marque_de_coordination(coordination_sous_exception).
 marque_de_coordination(coordination_figee).
+marque_de_coordination(coordination_portee_comitative).
 marque_de_coordination(coordination_incomplete).
 marque_de_coordination(coordination_non_analysee).
 marque_de_coordination(coordination_sous_frequence).
