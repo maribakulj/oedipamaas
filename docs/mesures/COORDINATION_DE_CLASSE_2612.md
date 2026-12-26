@@ -3,7 +3,7 @@
 Cause D1 des 160 codes faux de l'étape 0 (29 fiches sur 160, environ 10 % des erreurs pondérées, `CAUSES_FAUX_ETAPE0_2512.md`) :
 un « and/et » d'un libellé de classe était compilé en disjonction (`un_de`), selon la convention « une classe est l'union de
 ses têtes », qui n'est qu'une hypothèse depuis la décision Q-A (option C) du 25/12. Spécification et amendements :
-`/mnt/project-files/coord_classes_2512/` (SPEC v0.2, AMENDEMENTS A1 à A16) ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md` ;
+`/mnt/project-files/coord_classes_2512/` (SPEC v0.2, AMENDEMENTS A1 à A19) ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md` ;
 revues `docs/revues/COORDINATION_DE_CLASSE.md`.
 
 ## Règle
@@ -15,6 +15,11 @@ revues `docs/revues/COORDINATION_DE_CLASSE.md`.
 - Abstention (`partielle`, raison nommée, retrait seulement) : portée mêlée, coordination sous exception, expression figée
   de la ressource, coordination incomplète (juxtaposition ou terme hors de la chaîne), « et » sans analyse, « et parfois ».
 - Hors domaine, inchangés : juxtaposition par virgule seule (apposition), genres à gabarit, régions de fréquence.
+
+- Un terme à complément comitatif (A18 : « with », « avec ») ferme un groupe comme un coordinateur :
+  `(père avec enfant) ∨ (homme ∧ enfant)`.
+- Un dépendant placé hors de l'étendue d'une coordination et rattaché à un seul terme (A19) est distribué à chaque terme :
+  « roses et lys dans un vase » exige le vase des roses et des lys (classes seulement).
 
 ## Effet sur les définitions (base de référence de main 7148226b, 81 394 lignes)
 
@@ -51,15 +56,58 @@ suffisante redevient l'union. 41 lignes en tout sont des juxtapositions de coord
   juxtapositions alors que la virgule est à l'intérieur d'un complément, d'une suite d'adjectifs ou d'une phrase. La
   suffisante y exige moins qu'avant A16 (elle implique toujours l'union ; lignes `partielle`).
 
+## Ce qu'A18 et A19 changent (contre l'état avec A16)
+
+Même base que les mesures précédentes. 544 lignes de classe sur 81 394 (268 en, 276 fr) : 527 suffisantes, 17 lignes où
+seules les raisons changent. Aucun statut ne change, aucun gain de `compilee`, nécessaire inchangée, typage de K identique
+hors la ligne de version. Aucune ligne `compilee` ne change de suffisante.
+
+| Règle | en | fr | Effet |
+|---|---|---|---|
+| A18 | 2 (`71F512`, `71M63`) | 1 (`42B741`) | la conjonction devient une disjonction de groupes ; `coordination_incomplete` ajoutée |
+| A19 | 258 | 266 | des conditions ajoutées à des termes |
+
+Raisons : `divergence_des_langues` ajoutée 66 fois et retirée 4 fois (`12B91`, `31A254`), `collision_de_soeurs` ajoutée 4
+fois (`71L1`, `71L2`, `71L3` fr), second passage de C8 et C9. Par rapport à l'union d'avant la règle, aucune raison n'est
+retirée. Définitions : 5 changées (A18 seule : `42B741` fr, `71F512` en, `71M63` en, et `73A36` en, `95A(PHRIXUS)31` en,
+dont la requête ne change pas), statuts inchangés. A19 ne change pas les définitions ni les genres (les 4 genres concernés
+exigent déjà les mots de genre du dépendant).
+
+Inclusion (`inclusion.pl`, K `d30`) :
+- contre l'état avec A16, 527 suffisantes : 521 « oui », 2 « non » (`71F512`, `71M63` en, A18), 3 « indetermine » (`42B741`
+  fr, A18 ; `12I213`, `12I6` en, antérieurs) et `31A254` fr hors délai (60 s, puis 3 000 s) ;
+- contre l'union, 1 579 suffisantes : 1 576 « oui », 0 « non », 2 « indetermine » (`12I213`, `12I6` en, antérieurs) et
+  `31A254` fr hors délai (60 s).
+
+Contrôle complémentaire, syntaxique (un renommage des variables envoie une condition d'avant dans chaque disjoint d'après ;
+sans K, correct mais incomplet) : contre l'union, 1 579 sur 1 579, `31A254` compris ; contre l'état avec A16, 524 sur 527,
+les trois non établies étant celles d'A18.
+
+`joindre.pl` : 60 `compilee` notées, aucune hors du domaine prouvé. A1 : 232 lignes (229 avec A16). A8 (1 579 et 182) et
+A11 : inchangés.
+
+**Défavorable.**
+- A18 exige moins qu'avant sur les comitatifs eux-mêmes coordonnés : « with his concubine, his servant, and two saddled
+  asses » (`71F512` en) et « with his father, mother and friends » (`71M63` en) sont lus `(tête avec le premier) ∨ (les
+  suivants)`, lecture fausse. La suffisante d'avant implique la nouvelle, pas l'inverse ; elle implique toujours l'union.
+- A19 distribue selon la position : 69 lignes (en et fr) où le terme qui reçoit le dépendant en a déjà un de même relation.
+  Ce compte mêle des portées réellement partagées et des parallélismes : « les vierges sages et les vierges folles »
+  (`73C841` fr) exige des vierges sages qu'elles soient folles ; « the pope on horseback, and Christ on an ass » (`11P911`)
+  met le pape sur l'âne. Retrait seulement (code manqué), jamais un code de plus.
+
 ## Effet sur les codes
 Mesuré par le banc comparatif sur des notices réelles de la campagne B (26/12, avant A16 ;
 `/mnt/project-files/coord_classes_2512/mesure_banc_2612/MESURE_D1_2612.md`) : codes faux évités et codes justes perdus
 par langue et par case de preuve ; le critère 1 du § 5 de la spécification n'y était pas tenu (libellés à alternatives
-séparées par une virgule), ce qui a donné A16. **La mesure n'a pas été rejouée après A16.**
+séparées par une virgule), ce qui a donné A16. La mesure de la v0.6 (après A16 ;
+`mesure_banc_v06_2612/MESURE_D1_V06_2612.md`) a donné A18 et A19. **Elle n'a pas été rejouée après A18 et A19.**
 Repère des tests : « Le Sacrifice d'Isaac » perd trois codes conditionnels (11I6111, 71C25, 71C25212), jugés faux en revue.
 
 ## Limites
-- A16 ne distingue pas une coordination emboîtée d'une juxtaposition de coordinations (ci-dessus).
+- A16 ne distingue pas une coordination emboîtée d'une juxtaposition de coordinations (ci-dessus), ni A18 un comitatif
+  coordonné d'une liste dont un terme porte un comitatif.
+- Un dépendant lui-même coordonné n'est distribué que par son premier membre : « positions et gestes des bras et des
+  mains » lie les bras aux positions, pas les mains.
 - La juxtaposition sans coordinateur (1 800 lignes en, 1 684 fr ; 116 et 91 `compilee`) reste lue en union : la
   conjonction n'implique pas la lecture en identité d'une apposition. C'est encore la convention d'Iconclass, une hypothèse.
 - Une expression figée absente des ressources (« flint and steel ») est lue en conjonction ; la garde C1 en couvre une part.
