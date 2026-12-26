@@ -624,6 +624,31 @@ exclusion préalable d'aucune famille de notations Iconclass. Les jugements de m
 validées humainement ; les plans de qualification tiennent compte des dépendances et garantissent les probabilités
 d'inclusion déclarées (§ 7.3) ; le script de tirage indépendant est vérifié avant toute nouvelle qualification.
 
+### 7.7 Où se mesurent les améliorations (26/12)
+
+**Les mesures d'amélioration passent sur des notices réelles.** C'est un choix du coordinateur, modifiable. On mesure sur
+le corpus de développement de la campagne B : 4 000 descriptions réelles, dont 2 000 en français tirées de Joconde, 1 000 en
+anglais de l'AIC et 1 000 de Cleveland. On en retire les textes déjà consommés. T-c5 (les 400 textes de l'étape 0) reste
+un contrôle de non-régression.
+
+**La raison.** Sur la même case, définition compilée et mot égal, la précision vaut 61 % en français (29 sur 49) et 68 % en
+anglais (48 sur 71) sur T-c5, avec tous les jugements E11. Sur des notices réelles, elle tombe à 48 % et 31 %, d'après des
+jugements par modèle, à l'aveugle, sur un échantillon aléatoire de la mesure de la figuration. L'écart est significatif en
+anglais (test exact, p = 0,0003) et ne l'est pas en français (p = 0,33). Une précision sur T-c5 où l'on retire les textes des
+160 faux du diagnostic n'est pas une mesure : ce retrait vide la case de ses faux (97 à 100 %).
+
+**Les règles du lot :**
+- **La liste des textes consommés est tenue à part.** Elle est dans les fichiers privés du projet
+  (`corpus_dev_campagne_b/TEXTES_CONSOMMES.tsv`, avec son `LISEZMOI.md`), et non dans le dépôt, car ce sont des données.
+- **Le tirage précède la mesure.** On tire parmi les textes libres, avec une graine et un plan écrits avant, et on les inscrit
+  dans la liste avant de mesurer.
+- **Un texte consommé ne mesure plus une amélioration.** Il peut encore servir à contrôler une non-régression.
+- **Les corrections peuvent partager une passe.** Plusieurs corrections passent alors sur les mêmes textes, avec une passe de
+  référence et une passe par correction, et l'effet de chacune reste séparé.
+- **Le français libre est rare** : 896 textes au 26/12. On ne tire que la taille nécessaire.
+- **Recoupements non vérifiés :** avec le jeu scellé du 27/11 et avec P-réel. Aucun texte n'est publié : Joconde reste en
+  conservation privée, l'AIC exige l'attribution.
+
 ## 8. Reproductibilité (§ 11 de la demande)
 
 - **Avant tout lancement** : ce protocole est figé par un commit (empreinte reportée au journal) ; la liste des systèmes,
