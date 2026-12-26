@@ -22,6 +22,11 @@
     signale une erreur, par exemple de syntaxe) ou périmée (index_perime : la règle de la commande, dérogation
     OEDIPAMAAS_INDEX_PERIME=accepter, inscrite au manifeste et sur chaque ligne, champ index_perime), K refusé, sortie existante. Toute autre
     erreur arrête l'outil (code 1), sans sortie.
+    Sont aussi des refus du lot (code 2), propres aux options de substitution ci-dessous (Amendement 3, A3-2) :
+    sens_mot_non_normalise(Id, L, C, W, attendu(F)) (un mot restreint qui n'est pas la graphie que le noyau demande ou sa forme
+    canonique) ; ecrire_graphes_sur_un_autre_fichier_du_lot, ecrire_graphes_dans_la_base, ecrire_graphes_dans_le_k,
+    ecrire_graphes_est_un_dossier, ecrire_graphes_dossier_absent. Un fichier de --ecrire-graphes existant sans --ecraser est une
+    erreur de permission (code 2 aussi).
 
     OPTIONS DE SUBSTITUTION (version 1.1 ; diagnostic seulement, toutes facultatives ; aucune n'est accessible depuis la commande ni
     depuis le K de production). Chaque ligne de requete_fermee.jsonl porte, même sans option, graphe_source (lu | donne), requete_source
@@ -60,6 +65,11 @@
                      langue, texte hors des paires) doit être canonique (NFC, casse pliée, ni « _ » ni blanc irrégulier ; le trait
                      d'union est gardé) ; il est alors admis, ne filtre rien, et le manifeste le dit (restrictions_sans_mot, ou
                      identifiants_hors_des_paires). Ce contrôle suit la lecture du texte : il précède toute écriture.
+                     Il ne porte pas sur un texte dont le graphe donné est invalide (ses lignes sont graphe_invalide, priorités
+                     ci-dessus) ni sur un texte dont la lecture est interrompue (règle des lignes interrompues) : leurs restrictions
+                     ne refusent pas le lot pour ce motif et restent citées dans sens_restreints. Le refus d'une intersection vide, lui,
+                     ne dépend pas du graphe (sens_restriction_vide, ou sens_mot_non_normalise quand la forme canonique du mot a
+                     un des sens donnés).
                      Réalisation : un module dérivé de K par texte, qui délègue toute l'interface de K et ne filtre que sens/4 ; le module
                      K n'est pas modifié, rien n'est écrit. LIMITES :
                        - la restriction porte sur K:sens/4, qui sert aussi au TYPE d'un atome de la requête : si le mot restreint est aussi
@@ -71,8 +81,9 @@
                          manifeste ;
                        - les tables du noyau sont par module : un texte restreint les recalcule (dans son délai).
     --ecrire-graphes F   le graphe lu de chaque texte, au format de --graphes (refusé avec --graphes ; fichier existant : --ecraser).
-                     Refusés, même avec --ecraser : un chemin dans le dossier de la base, un fichier d'entrée (paires, entrées,
-                     --requetes, --sens) ou de sortie du lot, liens symboliques suivis. Un fichier qui ne s'ouvre pas refuse le lot
+                     Refusés, même avec --ecraser : un chemin dans le dossier de la base ou dans celui de --k (chemin direct, lien de
+                     dossier, lien dur, lien pendant), un fichier d'entrée (paires, entrées, --requetes, --sens) ou de sortie du lot,
+                     liens symboliques suivis, un dossier, un chemin dont le dossier n'existe pas. Un fichier qui ne s'ouvre pas refuse le lot
                      (ecrire_graphes_non_ouvrable) avant toute autre écriture.
                      Un texte sans description : faits "[]" ; un texte dont la lecture est interrompue n'a pas de graphe, donc pas de
                      ligne (dit sur la sortie d'erreur et au manifeste).
@@ -109,6 +120,8 @@
     atome satisfait vient du repli sans sens (le noyau satisfait alors l'atome sans chemin depuis un sens de K, seul compté par atteignant).
     satisfait: true se lit atome par atome : une ligne inconnue peut avoir tous ses atomes satisfaits pris isolément, quand ils ne le
     sont pas ensemble (variables partagées : même référent, même événement) ; la liste des manquants ne nomme pas alors l'échec conjoint.
+    Le champ atomes ne liste pas les contraintes (meme, distincts, nombre) : une ligne inconnue dont tous les atomes sont satisfaits
+    peut venir d'une contrainte comme d'un échec conjoint.
     Lancer avec LC_ALL=C.UTF-8 ; le K de E7 demande environ 6,6 Go au chargement (ulimit -v 9000000).  */
 :- module(requete_fermee, []).
 :- initialization(main, main).
@@ -282,6 +295,8 @@ verifier_ecriture_graphes(Propres, Opts, Sortie, Base, Entrees) :-
         ->  refus(ecrire_graphes_sur_un_autre_fichier_du_lot(F))
         ;   true ),
         (   dans_le_dossier(F, Base) -> refus(ecrire_graphes_dans_la_base(F)) ; true ),
+        get_dict(k, Opts, K0), absolute_file_name(K0, K),
+        (   dans_le_dossier(F, K) -> refus(ecrire_graphes_dans_le_k(F)) ; true ),
         (   exists_directory(F) -> refus(ecrire_graphes_est_un_dossier(F)) ; true ),
         file_directory_name(F, D),
         (   ( exists_directory(D) ; D == S ) -> true ; refus(ecrire_graphes_dossier_absent(D)) ),
@@ -491,6 +506,10 @@ mot_d_assertion(Fs, r, W) :- member(relation(_, _, W, _, _), Fs).
 mot_de_requete(pd(_, _, _, L, _, requete(_, F), _, _, _), d(L, C, T)) :-
     requetes:atomes(F, As), member(_-At, As), terme_de_atome(At, C, T), atom(T).
 
+% Amendement 3 (A3-3) : un graphe donné invalide ou une lecture interrompue ne sont pas évalués, leurs restrictions ne refusent pas le lot
+graphe_sans_controle_de_forme(invalide(_)).
+graphe_sans_controle_de_forme(interrompu).
+
 controler_formes(Id, Demandes, Restrictions) :-
     forall(member(r(L, C, W, _, _), Restrictions),
            (   forme_non_filtree(Demandes, Restrictions, L, C, W, Attendu)
@@ -634,7 +653,8 @@ evaluer_texte(K, Delai, Subst, Requetes, Analyses, NT, Id, Lignes-Graphe, I, I1)
     ;   module_restreint(K, Restrictions, Kt), satisfaction:ouvrir_session(Kt) ),
     get_time(T0), Echeance is T0 + Delai,
     graphe_du_texte(Graphes, Analyses, Id, Doc, Echeance, Graphe),
-    (   Restrictions == [] -> true ; mots_demandes(Graphe, Rs, Demandes), controler_formes(Id, Demandes, Restrictions) ),
+    (   ( Restrictions == [] ; graphe_sans_controle_de_forme(Graphe) ) -> true
+    ;   mots_demandes(Graphe, Rs, Demandes), controler_formes(Id, Demandes, Restrictions) ),
     maplist(evaluer_paire(Kt, Echeance, Graphe, Subst, Restrictions), Rs, Lignes),
     (   I mod 20 =:= 0 -> format(user_error, "textes ~d/~d~n", [I, NT]) ; true ).
 

@@ -1240,3 +1240,475 @@ test(la_commande_refuse_ces_options, [forall(member(O, ['--graphes', '--requetes
     Code == 2, sub_string(Err, _, _, _, "option inconnue"), \+ exists_file(Sortie), !.
 
 :- end_tests(rfss_isolation).
+
+% =================================================================================================================================
+% AJOUTS d'après les Amendements 2 et 3 et les points 1 à 5 de la revue de substitution (REVUE.md). Les statuts attendus viennent de
+% docs/NOYAU.md, § 3 (bonne forme), § 4.1 (appuis de nombre/2) et § 4.4 (statuts) ; les noms de refus, de l'Amendement 3 (A3-1, A3-2).
+
+% =================================================================================================================================
+% Aides des autres groupes de ce fichier (chaque groupe est un module plunit_<nom>) : elles sont appelées qualifiées.
+rfss_doc_en(Id, _{id: Id, description: "A lion and a unicorn.", langue: "en"}).
+
+% =================================================================================================================================
+% Amendement 2 : « nombre(V, K), contrainte du noyau (docs/NOYAU.md, § 3), est admis dans --requetes avec K entier >= 1 [...] Un K nul ou
+% non entier reste refusé. » « Au sommet » est lu comme : membre de la conjonction de plus haut niveau (seule, la contrainte ne lie aucune
+% variable : requête mal formée, NOYAU § 3 ; refus déjà contrôlé). § 4.1 : un membre présent a le nombre K (appui positif) ; il a un autre
+% nombre (appui négatif, statut ecartee, § 4.4) ; le graphe ne dit aucun nombre (inconnue). Sous un « ou » dont l'autre branche n'est pas
+% attestée, un autre nombre n'établit rien (§ 4.2).
+
+rfss_graphe_nombre(Nombre, Fs) :-
+    rfss_graphe(fr, 'Deux licornes sont couchées.', [licorne], F0),
+    ( Nombre == aucun -> Fs = F0 ; append(F0, [nombre(e1, Nombre)], Fs) ).
+
+rfss_corps_nombre(sommet, K, et([type(v(x), licorne), nombre(v(x), K)])).
+rfss_corps_nombre(sous_ou, K, ou([type(v(x), dragon), et([type(v(x), licorne), nombre(v(x), K)])])).
+rfss_corps_nombre(profond, K, et([type(v(x), licorne), ou([type(v(x), dragon), et([nombre(v(x), K), type(v(x), licorne)])])])).
+
+rfss_attendu_nombre(_, K, K, etablie) :- !.
+rfss_attendu_nombre(_, _, aucun, inconnue) :- !.
+rfss_attendu_nombre(sommet, _, _, ecartee) :- !.
+rfss_attendu_nombre(_, _, _, non_etablie).
+
+rfss_statut_conforme(etablie, L) :- rfss_etablie(L).
+rfss_statut_conforme(ecartee, L) :- L.statut == "ecartee".
+rfss_statut_conforme(inconnue, L) :- L.statut == "inconnue".
+rfss_statut_conforme(non_etablie, L) :- memberchk(L.statut, ["inconnue", "ecartee"]).
+
+% Cas : cas(Forme, K demandé, nombre du graphe) ; une notation 99B(NN) et un texte nNN par cas, tous dans une exécution
+rfss_lot_nombre(Cas, Ecarts) :-
+    rfss_charger_k, length(Cas, N), N >= 1, N =< 24,
+    findall(x(Id, Not, Corps, G, Att),
+            ( nth1(I, Cas, cas(Forme, K, Dit)), format(string(Id), "n~d", [I]), format(atom(Not), "99B(~|~`0t~d~2+)", [I]),
+              rfss_corps_nombre(Forme, K, Corps), rfss_graphe_nombre(Dit, G), rfss_attendu_nombre(Forme, K, Dit, Att) ),
+            Xs),
+    forall(member(x(_, Not, Corps, G, _), Xs),
+           ( requetes:bien_formee(requete(Not, Corps), []), assertions:valider(G, []) )),
+    findall(D, ( member(x(_, Not, C, _, _), Xs), rfss_req(Not, fr, C, D) ), Rs), rfss_jsonl(Rs, RF),
+    findall(D, ( member(x(Id, _, _, G, _), Xs), rfss_ligne_graphe(Id, G, D) ), Gs), rfss_jsonl(Gs, GF),
+    findall(_{id: Id, description: "Deux licornes sont couchées.", langue: "fr"}, member(x(Id, _, _, _, _), Xs), Docs),
+    findall(IdA-Not, ( member(x(Id, Not, _, _, _), Xs), atom_string(IdA, Id) ), Paires),
+    rfss_outil(Paires, Docs, ['--graphes', GF, '--requetes', RF], S), rfss_lignes(S, Ls), length(Ls, N),
+    findall(ecart(Id, Corps, Att, Vu),
+            ( member(x(Id, Not, Corps, G, Att), Xs),
+              \+ ( rfss_ligne_de(Ls, Id, Not, L), rfss_statut_conforme(Att, L), L.requete_source == "donnee",
+                   rfss_q(requete(Not, Corps), Q), L.requete == Q,
+                   plunit_rfss_requetes:rfss_direct(G, requete(Not, Corps), fr, St-_), L.statut == St ),
+              ( rfss_ligne_de(Ls, Id, Not, L2) -> Vu = L2.statut ; Vu = absente ) ),
+            Ecarts).
+
+:- begin_tests(rfss_amendement2, [condition(rfss_udpipe)]).
+
+% positif (au sommet et enfoui) : la ligne est évaluée, le nombre attesté établit la requête
+test(nombre_deux_admis_et_evalue, [true(E == [])]) :-
+    rfss_lot_nombre([cas(sommet, 2, 2), cas(sous_ou, 2, 2), cas(profond, 2, 2)], E), !.
+% négatif : un autre nombre attesté n'établit pas (au sommet : écartée) ; le nombre non dit laisse la requête inconnue
+test(autre_nombre_ou_nombre_absent, [true(E == [])]) :-
+    rfss_lot_nombre([cas(sommet, 2, 3), cas(sous_ou, 2, 3), cas(profond, 2, 3),
+                     cas(sommet, 2, aucun), cas(sous_ou, 2, aucun), cas(profond, 2, aucun)], E), !.
+% limite : K = 1 (borne) et un grand K sont admis et évalués
+test(bornes_un_et_grand_entier, [true(E == [])]) :-
+    rfss_lot_nombre([cas(sommet, 1, 1), cas(sous_ou, 1, 1), cas(sommet, 1, 2), cas(sommet, 1000000, 1000000),
+                     cas(profond, 1000000, 999999)], E), !.
+% propriété générale (graine) : statut selon la comparaison du nombre demandé et du nombre dit, à toute profondeur
+test(nombres_aleatoires, [true(E == [])]) :-
+    rfss_semer,
+    findall(cas(F, K, D),
+            ( between(1, 12, _), random_member(F, [sommet, sous_ou, profond]), random_between(1, 4, K),
+              random_between(1, 4, D0), random_member(D, [D0, K, aucun]) ),
+            Cas),
+    rfss_lot_nombre(Cas, E), !.
+
+:- end_tests(rfss_amendement2).
+
+% négatif de l'Amendement 2 (aucun UDPipe nécessaire) : K nul, négatif ou non entier, contrainte sur une variable qu'aucun atome ne lie
+:- begin_tests(rfss_amendement2_refus).
+
+rfss_nombre_refuse("et([type(v(x), lion), nombre(v(x), -2)])").
+rfss_nombre_refuse("et([type(v(x), lion), nombre(v(x), 2.0)])").
+rfss_nombre_refuse("et([type(v(x), lion), nombre(v(x), \"2\")])").
+rfss_nombre_refuse("ou([type(v(x), lion), et([type(v(x), licorne), nombre(v(x), 2.0)])])").
+rfss_nombre_refuse("ou([type(v(x), lion), et([type(v(x), licorne), nombre(v(x), 0)])])").
+rfss_nombre_refuse("et([type(v(x), lion), nombre(v(y), 2)])").
+test(nombre_refuse, [forall(rfss_nombre_refuse(C))]) :- plunit_rfss_refus_requetes:rfss_refus_corps(C).
+
+:- end_tests(rfss_amendement2_refus).
+
+% =================================================================================================================================
+% Dossiers protégés de --ecrire-graphes : le dossier de --k (A3-1) et la base (revue, point 4). Terrain jetable : copies du K de test et de
+% la base, un dossier extérieur, un voisin au nom préfixé ; les originaux partagés ne sont jamais donnés à l'outil ici.
+rfss_copier_dossier(Src, Dst) :-
+    make_directory_path(Dst),
+    forall(directory_member(Src, F, [recursive(true), file_type(regular), hidden(true)]),
+           ( directory_file_path(Src, Rel, F), directory_file_path(Dst, Rel, G), file_directory_name(G, DG),
+             make_directory_path(DG), copy_file(F, G) )).
+
+% t(Dossier, K, Base, Protege) : Protege est la copie (du K ou de la base) que --ecrire-graphes ne doit pas toucher
+rfss_terrain(Quoi, t(D, K, B, P)) :-
+    rfss_k(K0), rfss_base(B0), tmp_file(rfss_terrain, D), make_directory_path(D),
+    atomic_list_concat([D, '/k'], K), atomic_list_concat([D, '/base'], B),
+    rfss_copier_dossier(K0, K), rfss_copier_dossier(B0, B),
+    ( Quoi == k -> P = K, V = '/k_voisin' ; P = B, V = '/base_voisin' ),
+    atomic_list_concat([D, V], Voisin), atomic_list_concat([D, '/dehors'], Dehors),
+    make_directory_path(Voisin), make_directory_path(Dehors).
+
+% un fichier existant du dossier protégé
+rfss_fichier_protege(k, 'k.pl').
+rfss_fichier_protege(base, 'requetes_index.pl').
+
+% rfss_chemin(+Forme, +Terrain, +NomDansLeProtege, +Existe, -F, -ParLien) : F désigne le fichier Nom du dossier protégé
+rfss_chemin(direct, t(_, _, _, P), Nom, _, F, non) :- directory_file_path(P, Nom, F).
+rfss_chemin(point_point, t(D, _, _, P), Nom, _, F, non) :-
+    file_base_name(P, Base), atomic_list_concat([D, '/dehors/../', Base, '/', Nom], F).
+rfss_chemin(lien_de_dossier, t(D, _, _, P), Nom, _, F, non) :-
+    atomic_list_concat([D, '/dehors/lien'], L), link_file(P, L, symbolic), directory_file_path(L, Nom, F).
+rfss_chemin(protege_donne_par_un_lien, t(_, _, _, P), Nom, _, F, oui) :- directory_file_path(P, Nom, F).
+rfss_chemin(lien_dur, t(D, _, _, P), Nom, oui, F, non) :-
+    directory_file_path(P, Nom, A), atomic_list_concat([D, '/dehors/dur'], F), link_file(A, F, hard).
+rfss_chemin(lien_vers_un_fichier, t(D, _, _, P), Nom, oui, F, non) :-
+    directory_file_path(P, Nom, A), atomic_list_concat([D, '/dehors/symbolique'], F), link_file(A, F, symbolic).
+rfss_chemin(lien_pendant, t(D, _, _, P), Nom, non, F, non) :-
+    directory_file_path(P, Nom, A), atomic_list_concat([D, '/dehors/pendant'], F), link_file(A, F, symbolic).
+
+rfss_motif_protege(k, "ecrire_graphes_dans_le_k").
+rfss_motif_protege(base, "ecrire_graphes_dans_la_base").
+
+rfss_argv_terrain(Quoi, t(D, K0, B0, P), ParLien, F, Extra, Argv, Sortie) :-
+    (   ParLien == oui
+    ->  atomic_list_concat([D, '/lien_du_protege'], L), link_file(P, L, symbolic),
+        ( Quoi == k -> K = L, B = B0 ; K = K0, B = L )
+    ;   K = K0, B = B0 ),
+    rfss_paires(['a'-'99A(LICORNE)'], Pa), rfss_docs([a], Docs), rfss_jsonl(Docs, E), tmp_file(rfss_sortie_p, Sortie),
+    append([Pa, E, Sortie, '--base', B, '--k', K, '--k-essai', '--ecrire-graphes', F], Extra, Argv).
+
+% refus : code 2, motif, aucune sortie, K et base copiés intacts (contenu et liste des fichiers)
+rfss_refus_protege(Quoi, Forme, Nom, Existe) :-
+    rfss_terrain(Quoi, T), T = t(_, K, B, _), rfss_etat(K, K0), rfss_etat(B, B0),
+    rfss_chemin(Forme, T, Nom, Existe, F, ParLien),
+    ( Existe == oui -> Extra = ['--ecraser'] ; Extra = [] ),
+    rfss_argv_terrain(Quoi, T, ParLien, F, Extra, Argv, Sortie),
+    rfss_lancer(Argv, [], Code, Err),
+    rfss_motif_protege(Quoi, Motif),
+    (   Code == 2, sub_string(Err, _, _, _, Motif), \+ exists_directory(Sortie), \+ exists_file(Sortie),
+        rfss_etat(K, K0), rfss_etat(B, B0)
+    ->  true
+    ;   ( rfss_etat(K, K0), rfss_etat(B, B0) -> I = oui ; I = non ),
+        format(user_error, "refus ~s attendu (~w, ~w) : code=~w, K et base intacts : ~w~n~s~n", [Motif, Forme, Nom, Code, I, Err]),
+        fail ).
+
+rfss_forme_protegee(direct,                    non).
+rfss_forme_protegee(direct,                    oui).
+rfss_forme_protegee(point_point,               non).
+rfss_forme_protegee(lien_de_dossier,           non).
+rfss_forme_protegee(lien_de_dossier,           oui).
+rfss_forme_protegee(protege_donne_par_un_lien, non).
+rfss_forme_protegee(lien_dur,                  oui).
+rfss_forme_protegee(lien_vers_un_fichier,      oui).
+rfss_forme_protegee(lien_pendant,              non).
+
+rfss_nom_protege(Quoi, oui, N) :- rfss_fichier_protege(Quoi, N).
+rfss_nom_protege(_, non, 'graphes_neufs.jsonl').
+
+% accepté : un dossier voisin dont le nom a celui du dossier protégé pour préfixe, et un fichier extérieur
+rfss_accepte_hors(Quoi, Ou) :-
+    rfss_terrain(Quoi, T), T = t(D, K, B, _), rfss_etat(K, K0), rfss_etat(B, B0),
+    ( Ou == voisin -> ( Quoi == k -> V = '/k_voisin/g.jsonl' ; V = '/base_voisin/g.jsonl' ) ; V = '/dehors/g.jsonl' ),
+    atomic_list_concat([D, V], F),
+    rfss_argv_terrain(Quoi, T, non, F, [], Argv, Sortie),
+    rfss_lancer(Argv, [], Code, Err),
+    (   Code == 0, exists_file(F), exists_directory(Sortie), rfss_etat(K, K0), rfss_etat(B, B0) -> true
+    ;   format(user_error, "accepté attendu : code=~w~n~s~n", [Code, Err]), fail ).
+
+% générateur : un fichier quelconque du dossier protégé (ou un nom neuf, parfois dans un sous-dossier absent exclu), sous une forme quelconque
+rfss_tirages_proteges(Quoi, N, Tirages) :-
+    rfss_k(K0), rfss_base(B0), ( Quoi == k -> Src = K0 ; Src = B0 ),
+    findall(R, ( directory_member(Src, F, [file_type(regular)]), directory_file_path(Src, R, F) ), Rs0), msort(Rs0, Rs),
+    findall(t(Forme, Nom, Existe),
+            ( between(1, N, I),
+              findall(Fo-Ex, rfss_forme_protegee(Fo, Ex), Formes), random_member(Forme-Existe, Formes),
+              ( Existe == oui -> random_member(Nom, Rs) ; format(atom(Nom), "neuf_~d.jsonl", [I]) ) ),
+            Tirages).
+
+% A3-1 : « --ecrire-graphes F est refusé (code 2, avant toute écriture) si F est dans le dossier de --k [...] : refus
+% ecrire_graphes_dans_le_k(F), mêmes cas que pour la base (chemin direct, lien de dossier, lien dur, lien pendant). »
+:- begin_tests(rfss_a3_k_protege).
+
+test(ecrire_graphes_dans_le_k_refuse, [forall(rfss_forme_protegee(Forme, Existe))]) :-
+    rfss_nom_protege(k, Existe, Nom), rfss_refus_protege(k, Forme, Nom, Existe).
+test(chaque_fichier_du_k_protege,
+     [forall(member(Nom, ['manifeste.pl', 'jugements.pl', 'violations.pl', 'rapport.txt']))]) :-
+    rfss_refus_protege(k, direct, Nom, oui).
+test(tirages_aleatoires_dans_le_k) :-
+    rfss_semer, rfss_tirages_proteges(k, 6, Ts),
+    forall(member(t(F, N, E), Ts), rfss_refus_protege(k, F, N, E)).
+% négatif et limite : hors du K, même sous un nom préfixé, le fichier est écrit
+test(hors_du_k_accepte, [condition(rfss_udpipe), forall(member(Ou, [voisin, dehors]))]) :- rfss_accepte_hors(k, Ou).
+
+:- end_tests(rfss_a3_k_protege).
+
+% revue, point 4 : « --ecrire-graphes peut écraser un fichier de la base » ; A3-2 : ecrire_graphes_dans_la_base
+:- begin_tests(rfss_revue_base_protegee).
+
+test(ecrire_graphes_dans_la_base_refuse, [forall(rfss_forme_protegee(Forme, Existe))]) :-
+    rfss_nom_protege(base, Existe, Nom), rfss_refus_protege(base, Forme, Nom, Existe).
+test(tirages_aleatoires_dans_la_base) :-
+    rfss_semer, rfss_tirages_proteges(base, 6, Ts),
+    forall(member(t(F, N, E), Ts), rfss_refus_protege(base, F, N, E)).
+test(hors_de_la_base_accepte, [condition(rfss_udpipe), forall(member(Ou, [voisin, dehors]))]) :- rfss_accepte_hors(base, Ou).
+
+:- end_tests(rfss_revue_base_protegee).
+
+% =================================================================================================================================
+% revue, point 5 : « sortie partielle si le fichier de graphes ne s'ouvre pas ». Attendu : code 2 (refus avant toute écriture), aucun
+% requete_fermee.jsonl ni manifeste ; une sortie ancienne (--ecraser) reste telle quelle.
+:- begin_tests(rfss_revue_sortie_partielle, [condition(rfss_udpipe)]).
+
+rfss_inouvrable(proc, '/proc/rfss_graphes_inouvrable.jsonl').
+rfss_inouvrable(nom_trop_long(N), F) :-
+    tmp_file(rfss_long, D), make_directory_path(D), length(Cs, N), maplist(=(0'x), Cs), atom_codes(A, Cs),
+    directory_file_path(D, A, F).
+
+rfss_lancer_graphes(F, Sortie, Extra, Code, Err) :-
+    rfss_paires(['a'-'99A(LICORNE)'], P), rfss_docs([a], Docs), rfss_jsonl(Docs, E), rfss_base(B), rfss_k(K),
+    rfss_lancer([P, E, Sortie, '--base', B, '--k', K, '--k-essai', '--ecrire-graphes', F|Extra], [], Code, Err).
+
+rfss_aucune_sortie_partielle(F) :-
+    tmp_file(rfss_partielle, S), rfss_lancer_graphes(F, S, [], Code, Err),
+    (   Code == 2, Err \== "", \+ exists_directory(S), \+ exists_file(S) -> true
+    ;   format(user_error, "~w : code=~w sortie=~w~n~s~n", [F, Code, S, Err]), fail ).
+
+test(fichier_de_graphes_inouvrable_aucune_sortie, [forall(member(Cas, [proc, nom_trop_long(300)]))]) :-
+    rfss_inouvrable(Cas, F), rfss_aucune_sortie_partielle(F).
+% limite : une sortie ancienne n'est ni effacée ni remplacée
+test(sortie_ancienne_intacte, [forall(member(Cas, [proc, nom_trop_long(300)]))]) :-
+    rfss_inouvrable(Cas, F), tmp_file(rfss_ancienne, S), make_directory_path(S),
+    forall(member(N, ['requete_fermee.jsonl', 'MANIFESTE_requete_fermee.json', 'autre.txt']),
+           ( directory_file_path(S, N, P), setup_call_cleanup(open(P, write, St), write(St, ancien), close(St)) )),
+    rfss_etat(S, Avant), rfss_lancer_graphes(F, S, ['--ecraser'], 2, _), rfss_etat(S, Apres), Avant == Apres.
+% générateur : des noms de fichier au-delà de la limite du système de fichiers, de longueur tirée
+test(noms_trop_longs_tires) :-
+    rfss_semer,
+    forall(between(1, 3, _),
+           ( random_between(256, 2000, N), rfss_inouvrable(nom_trop_long(N), F), rfss_aucune_sortie_partielle(F) )).
+% négatif : un fichier qui s'ouvre donne les trois écritures
+test(fichier_ouvrable_tout_est_ecrit) :-
+    tmp_file(rfss_w, F), tmp_file(rfss_partielle, S), rfss_lancer_graphes(F, S, [], 0, _),
+    exists_file(F), directory_files(S, Fs0), msort(Fs0, ['.', '..', 'MANIFESTE_requete_fermee.json', 'requete_fermee.jsonl']), !.
+
+:- end_tests(rfss_revue_sortie_partielle).
+
+% =================================================================================================================================
+% A3-3 : « le contrôle de forme des mots restreints (sens_mot_non_normalise) ne porte que sur un texte dont le graphe est évalué. Si le
+% graphe donné du texte est invalide, ses lignes sont graphe_invalide (priorités A6) et ses restrictions ne refusent pas le lot ; elles
+% restent citées dans sens_restreints. Une lecture interrompue [...] ne refuse pas non plus le lot pour ce motif. »
+:- begin_tests(rfss_a3_graphe_non_evalue, [condition(rfss_udpipe)]).
+
+% des casses seulement : K:sens/4 ne rend aucun sens pour « lion » entouré de blancs (la prémisse l'a montré), ce qui relèverait aussi du
+% refus d'intersection vide (A3), que A3-3 ne vise pas explicitement
+rfss_variante("Lion").
+rfss_variante("LION").
+rfss_variante("LiOn").
+rfss_variante("lioN").
+
+% prémisse : K lit chaque variante comme le mot lion (l'intersection de la restriction n'est donc pas vide)
+test(premisse_variantes_dans_k, [forall(rfss_variante(V))]) :-
+    rfss_charger_k, atom_string(A, V), findall(S, connaissances_k:sens(en, n, A, S), S0), sort(S0, Ss),
+    memberchk(102129165, Ss), !.
+
+rfss_graphe_invalide(avec_la_variante(V), Fs) :-
+    atom_string(W, V), rfss_graphe(en, 'A lion and a unicorn.', [W], F0), exclude([X]>>(X = polarite(_, _)), F0, Fs).
+rfss_graphe_invalide(avec_le_mot_canonique, Fs) :-
+    rfss_graphe(en, 'A lion and a unicorn.', [lion], F0), exclude([X]>>(X = polarite(_, _)), F0, Fs).
+rfss_graphe_invalide(entite_seule, [entite(e1, 'Lion', p1)]).
+rfss_graphe_invalide(liste_vide, []).
+
+rfss_restriction_citee(L, Mot) :- L.sens_restreints \== [], rfss_q(L.sens_restreints, S), sub_string(S, _, _, _, Mot).
+% un lot : un texte par cas Id-Variante-Graphe (invalide, restreint), et le texte « ok » au graphe valide restreint à la forme canonique
+rfss_lot_invalide(Cas, Ls) :-
+    findall(t(Id, V, Fs), member(Id-V-Fs, Cas), Ts),
+    forall(member(t(_, _, Fs), Ts), ( assertions:valider(Fs, E), E \== [] )),
+    rfss_graphe(en, 'A lion and a unicorn.', [lion], Valide),
+    findall(D, ( member(t(Id, _, Fs), Ts), rfss_ligne_graphe(Id, Fs, D) ), Gs0), rfss_ligne_graphe("ok", Valide, Gok),
+    rfss_jsonl([Gok|Gs0], GF),
+    findall(D, ( member(t(Id, V, _), Ts), rfss_s(Id, "en", V, "n", [102129165], D) ), Ss0),
+    rfss_s("ok", "en", "lion", "n", [102129165], Sok), rfss_jsonl([Sok|Ss0], SF),
+    findall(D, ( member(t(Id, _, _), Ts), rfss_doc_en(Id, D) ), Ds0), rfss_doc_en("ok", Dok),
+    findall(IdA-N, ( member(t(Id, _, _), Ts), atom_string(IdA, Id), member(N, ['99A(LION)', '99A(PERSONNE)']) ), Pa0),
+    append(Pa0, [ok-'99A(PERSONNE)', ok-'99A(ANIMAL)'], Pa),
+    rfss_outil(Pa, [Dok|Ds0], ['--graphes', GF, '--sens', SF], S), rfss_lignes(S, Ls).
+
+rfss_verifier_lot_invalide(Cas) :-
+    rfss_lot_invalide(Cas, Ls),
+    forall(member(Id-V-_, Cas),
+           forall(member(N, ['99A(LION)', '99A(PERSONNE)']),
+                  ( rfss_ligne_de(Ls, Id, N, L), L.statut == "graphe_invalide", L.graphe_source == "donne",
+                    rfss_restriction_citee(L, V) ))),
+    rfss_ligne_de(Ls, ok, '99A(PERSONNE)', P), rfss_non_satisfaite(P),
+    rfss_ligne_de(Ls, ok, '99A(ANIMAL)', A), rfss_etablie(A).
+
+% positif : le scénario de la contre-vérification (mot non canonique dans un graphe invalide), et les graphes invalides voisins
+test(graphe_invalide_restriction_non_canonique_pas_de_refus,
+     [forall(member(Forme, [avec_la_variante("Lion"), avec_le_mot_canonique, entite_seule, liste_vide]))]) :-
+    rfss_graphe_invalide(Forme, Fs), rfss_verifier_lot_invalide(["e"-"Lion"-Fs]), !.
+% propriété générale (graine) : plusieurs textes invalides, variante et graphe tirés, dans un même lot
+test(textes_invalides_aleatoires) :-
+    rfss_semer,
+    findall(Id-V-Fs,
+            ( between(1, 5, I), format(string(Id), "i~d", [I]), findall(X, rfss_variante(X), Vs), random_member(V, Vs),
+              random_member(Forme, [avec_la_variante(V), avec_le_mot_canonique, entite_seule, liste_vide]),
+              rfss_graphe_invalide(Forme, Fs) ),
+            Cas),
+    rfss_verifier_lot_invalide(Cas), !.
+
+% négatif : la même restriction sur un graphe valide (donc évalué) reste refusée, avec la forme attendue (A3-2)
+rfss_refus_forme(Extra, Paires, Docs, Sens, Motif) :-
+    rfss_jsonl(Sens, SF), rfss_refus(Paires, Docs, ['--sens', SF|Extra], sans_ecriture_de_graphes, Motif).
+test(graphe_valide_reste_controle) :-
+    rfss_graphes([g("e", en, 'A lion and a unicorn.', [lion])], G), rfss_docs([e], D),
+    rfss_s("e", "en", "Lion", "n", [102129165], L),
+    rfss_refus_forme(['--graphes', G], ['e'-'99A(PERSONNE)', 'e'-'99A(LION)'], D, [L], "sens_mot_non_normalise(\"e\"").
+% limite : un texte invalide ne couvre pas un texte valide du même lot (le refus nomme le texte évalué)
+test(un_texte_invalide_ne_couvre_pas_le_texte_valide) :-
+    rfss_graphe_invalide(entite_seule, Fi), rfss_ligne_graphe("e", Fi, Ge),
+    rfss_graphe_de("f", en, 'A lion and a unicorn.', [lion], Gf), rfss_jsonl([Ge, Gf], G),
+    rfss_doc_en("e", De), rfss_doc_en("f", Df),
+    rfss_s("e", "en", "Lion", "n", [102129165], Se), rfss_s("f", "en", "Lion", "n", [102129165], Sf),
+    rfss_refus_forme(['--graphes', G], ['e'-'99A(LION)', 'f'-'99A(LION)'], [De, Df], [Se, Sf], "sens_mot_non_normalise(\"f\"").
+
+% lecture interrompue (graphe lu ou graphe donné) : pas de refus pour ce motif, lignes interrompu, restriction citée
+test(lecture_interrompue_pas_de_refus, [forall(member(Cas-V, [lu-"Lion", donne-"Lion", lu-"LION"]))]) :-
+    rfss_docs([e], D), rfss_s("e", "en", V, "n", [102129165], Se), rfss_jsonl([Se], SF),
+    (   Cas == lu -> Extra = []
+    ;   rfss_graphes([g("e", en, 'A lion and a unicorn.', [lion])], G), Extra = ['--graphes', G] ),
+    rfss_outil(['e'-'99A(LION)', 'e'-'99A(PERSONNE)'], D, ['--sens', SF, '--delai', '0.000001'|Extra], S),
+    rfss_lignes(S, Ls), length(Ls, 2),
+    forall(member(L, Ls), ( L.statut == "interrompu", rfss_restriction_citee(L, V) )), !.
+
+:- end_tests(rfss_a3_graphe_non_evalue).
+
+% =================================================================================================================================
+% revue, point 1 : A5 pour un atome genre(T) (« Mot restreint qui est aussi le terme d'un atome de la requête » ; NOYAU § 3 : genre(T) est
+% un atome) : la ligne porte aussi_terme_de_la_requete: true.
+:- begin_tests(rfss_revue_genre, [condition(rfss_udpipe)]).
+
+% le graphe de la revue : l'entité de portée « oeuvre »
+rfss_graphe_oeuvre(L, Texte, Fs) :-
+    rfss_graphe(L, Texte, [lion], F0),
+    maplist([X, Y]>>( X = portee(E, represente) -> Y = portee(E, oeuvre) ; Y = X ), F0, Fs).
+
+test(genre_du_mot_restreint_porte_le_champ) :-
+    rfss_graphe_oeuvre(en, 'A lion and a unicorn.', Fs), assertions:valider(Fs, []),
+    rfss_ligne_graphe("e", Fs, G), rfss_jsonl([G], GF), rfss_docs([e], D),
+    rfss_s("e", "en", "lion", "n", [110265070], Se), rfss_jsonl([Se], SF),
+    rfss_jsonl([ _{notation: "99A(LION)", langue: "en", requete: "genre(lion)"},
+                 _{notation: "99A(LICORNE)", langue: "en",
+                   requete: "ou([type(v(x), dragon), et([type(v(x), 100007846), genre(lion)])])"} ], RF),
+    rfss_outil(['e'-'99A(LION)', 'e'-'99A(LICORNE)'], D, ['--graphes', GF, '--requetes', RF, '--sens', SF], S),
+    rfss_lignes(S, Ls),
+    forall(member(N, ['99A(LION)', '99A(LICORNE)']),
+           ( rfss_ligne_de(Ls, e, N, L), L.statut \== "graphe_invalide", plunit_rfss_sens:rfss_exiger(rfss_aussi, L) )), !.
+% négatif : genre d'un autre mot, atome désigné par un concept ; limite : genre(lion) d'un texte dont seul le « lion » français est restreint
+test(genre_d_un_autre_mot_ou_d_une_autre_langue) :-
+    rfss_docs([e], D), rfss_doc_en("f", Df),
+    rfss_s("e", "en", "lion", "n", [110265070], Se), rfss_s("f", "fr", "lion", "n", [102129165], Sf), rfss_jsonl([Se, Sf], SF),
+    rfss_jsonl([ _{notation: "99A(ANIMAL)", langue: "en", requete: "genre(portrait)"},
+                 _{notation: "99A(PERSONNE)", langue: "en", requete: "type(v(x), 100007846)"},
+                 _{notation: "99A(LION)", langue: "en", requete: "genre(lion)"} ], RF),
+    rfss_outil(['e'-'99A(ANIMAL)', 'e'-'99A(PERSONNE)', 'f'-'99A(LION)'], [Df|D], ['--requetes', RF, '--sens', SF], S),
+    rfss_lignes(S, Ls),
+    forall(member(I-N, [e-'99A(ANIMAL)', e-'99A(PERSONNE)', f-'99A(LION)']),
+           ( rfss_ligne_de(Ls, I, N, L), plunit_rfss_sens:rfss_exiger(rfss_pas_aussi, L) )), !.
+% des corps « et » / « ou » autour d'un atome, dont les autres termes (femme, table) ne sont pas le mot restreint
+rfss_envelopper(0, F, F) :- !.
+rfss_envelopper(N, F, G) :-
+    N1 is N - 1, rfss_envelopper(N1, F, F1),
+    random_member(G, [et([type(v(x), femme), F1]), et([F1, type(v(x), femme)]), ou([type(v(x), table), F1]), ou([F1, type(v(x), table)])]).
+% propriété générale (graine) : genre(lion) à toute profondeur porte le champ ; genre(portrait) à toute profondeur ne le porte pas
+test(genre_a_toute_profondeur, [true(Ecarts == [])]) :-
+    rfss_semer,
+    findall(N-T-Corps,
+            ( between(1, 8, I), format(atom(N), "99B(~|~`0t~d~2+)", [I]), random_member(T, [lion, portrait]),
+              random_between(0, 3, P), rfss_envelopper(P, genre(T), Corps) ),
+            Cas),
+    findall(D, ( member(N-_-C, Cas), rfss_req(N, fr, C, D) ), Rs), rfss_jsonl(Rs, RF),
+    rfss_s("a", "fr", "lion", "n", [102129165], Se), rfss_jsonl([Se], SF),
+    rfss_docs([a], D), findall(a-N, member(N-_-_, Cas), Pa),
+    rfss_outil(Pa, D, ['--requetes', RF, '--sens', SF], S), rfss_lignes(S, Ls), length(Ls, 8),
+    findall(N-T-C,
+            ( member(N-T-C, Cas),
+              \+ ( rfss_ligne_de(Ls, a, N, L),
+                   ( T == lion -> plunit_rfss_sens:rfss_aussi(L) ; plunit_rfss_sens:rfss_pas_aussi(L) ) ) ),
+            Ecarts), !.
+
+:- end_tests(rfss_revue_genre).
+
+% =================================================================================================================================
+% revue, point 2 : une restriction écrite sous une autre graphie ne filtrait rien tout en étant inscrite ; A3-2 : « sens_mot_non_normalise
+% (Id, L, C, W, attendu(F)) (un mot restreint qui n'est pas la graphie que le noyau demande ou sa forme canonique) », refus du lot, code 2.
+:- begin_tests(rfss_revue_restriction_sans_effet, [condition(rfss_udpipe)]).
+
+rfss_refus_graphie(V, Paires) :-
+    rfss_docs([e], D), rfss_s("e", "en", V, "n", [102129165], L), rfss_jsonl([L], F),
+    rfss_refus(Paires, D, ['--sens', F], avec_ecriture_de_graphes, "attendu(lion)").
+
+test(autre_graphie_du_mot_refusee, [forall(member(V, ["Lion", "LION", " lion", "lion "]))]) :-
+    rfss_refus_graphie(V, ['e'-'99A(PERSONNE)']),
+    rfss_refus_graphie(V, ['e'-'99A(ANIMAL)', 'e'-'99A(LION)']), !.
+% limite : un mot canonique que le noyau ne demande pas est admis, sans effet sur les statuts
+test(mot_canonique_non_demande_admis) :-
+    rfss_doc_en_lion(D), Pa = ['e'-'99A(PERSONNE)', 'e'-'99A(ANIMAL)'],
+    rfss_s("e", "en", "unicorn", "n", [110737964], U), rfss_jsonl([U], F),
+    rfss_outil(Pa, [D], [], S0), rfss_outil(Pa, [D], ['--sens', F], S1),
+    rfss_essentiels(S0, E), rfss_essentiels(S1, E), !.
+rfss_doc_en_lion(_{id: "e", description: "A lion.", langue: "en"}).
+% limite : la graphie que le noyau demande (« Lion » dans le graphe donné) est admise et filtre réellement
+test(graphie_du_graphe_admise_et_effective, [forall(member(S-Att, [102129165-non, 110265070-oui]))]) :-
+    rfss_graphes([g("e", en, 'A lion.', ['Lion'])], G), rfss_doc_en_lion(D),
+    rfss_s("e", "en", "Lion", "n", [S], L0), rfss_jsonl([L0], F),
+    rfss_outil(['e'-'99A(PERSONNE)'], [D], ['--graphes', G, '--sens', F], So), rfss_lignes(So, [L]),
+    ( Att == oui -> rfss_etablie(L) ; rfss_non_satisfaite(L) ), !.
+% propriété générale (graine) : toute casse de « lion » autre que la casse minuscule est refusée
+test(casses_aleatoires_refusees) :-
+    rfss_semer,
+    forall(between(1, 6, _),
+           ( repeat, maplist([C, D]>>( random_member(D0, [min, maj]), ( D0 == maj -> upcase_atom(C, D) ; D = C ) ), [l, i, o, n], Cs),
+             atomic_list_concat(Cs, A), A \== lion, !, atom_string(A, V),
+             rfss_refus_graphie(V, ['e'-'99A(PERSONNE)']) )), !.
+
+:- end_tests(rfss_revue_restriction_sans_effet).
+
+% =================================================================================================================================
+% revue, point 3 ; A4 : « Faits ou corps vides ou non analysables (y compris [...] deux termes à la suite) : refus. » Un texte qui continue
+% après « end_of_file. » est un texte à deux termes ou plus.
+:- begin_tests(rfss_revue_fin_du_texte).
+
+rfss_apres_fin("[]. end_of_file. reste ignore [").
+rfss_apres_fin("[]. end_of_file.").
+rfss_apres_fin("[]. end_of_file. [].").
+rfss_apres_fin("[] . end_of_file . halt.").
+rfss_apres_fin("[].\nend_of_file.\n[entite(e1").
+rfss_apres_fin("end_of_file. []").
+test(faits_apres_end_of_file, [forall(rfss_apres_fin(F))]) :-
+    rfss_jsonl([_{id: "a", faits: F}], G), rfss_docs([a], D), rfss_refus(['a'-'99A(LION)'], D, ['--graphes', G]).
+
+test(corps_apres_end_of_file,
+     [forall(member(C, ["type(v(x), lion). end_of_file. reste ignore [", "type(v(x), lion). end_of_file.",
+                        "type(v(x), lion). end_of_file. call(halt).", "type(v(x), lion).\nend_of_file.\n[",
+                        "end_of_file. type(v(x), lion)"]))]) :-
+    plunit_rfss_refus_requetes:rfss_refus_corps(C).
+
+% générateur : « terme valide. end_of_file. reste » avec un reste tiré
+test(restes_aleatoires_refuses) :-
+    rfss_semer,
+    forall(between(1, 6, _),
+           ( random_member(R, ["", " x", " [", " ).", " halt.", " \"", " end_of_file.", " type(v(x), lion).", " /* ", " 'a"]),
+             random_member(Sep, [" ", "\n", "\t", "  \n  "]),
+             atomics_to_string(["type(v(x), lion).", Sep, "end_of_file.", R], C),
+             plunit_rfss_refus_requetes:rfss_refus_corps(C) )), !.
+
+% limite : end_of_file écrit À L'INTÉRIEUR du terme n'est pas une fin de texte
+test(end_of_file_dans_le_terme_admis, [condition(rfss_udpipe)]) :-
+    rfss_docs([a], D),
+    rfss_jsonl([_{notation: "99A(LION)", langue: "fr", requete: "nom(v(x), [end_of_file])"}], R),
+    rfss_outil(['a'-'99A(LION)'], D, ['--requetes', R], S), rfss_lignes(S, [L]), L.requete_source == "donnee", !.
+
+:- end_tests(rfss_revue_fin_du_texte).
