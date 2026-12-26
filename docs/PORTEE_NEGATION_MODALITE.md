@@ -233,7 +233,14 @@ représentation, un cadre, « visible »…) vient de la lecture que l'orchestra
 La question de l'ancrage déictique (« ce personnage », « this figure ») n'a jamais été posée : elle reste ouverte. Y
 répondre demanderait une règle d'ancrage nouvelle. Celle-ci changerait la précision et le rappel des notices, et il
 faudrait dire quels noms sont déictiques (« cet artiste » ne l'est pas). Elle relève donc d'un arbitrage, et elle n'est
-pas implémentée ici. En revanche, l'asymétrie de « Le personnage représenté est saint Georges », proposé en anglais
+pas implémentée ici. Les options à soumettre à la propriétaire sont les suivantes.
+- (a) Garder l'ancrage v1. Un démonstratif n'ancre rien.
+- (b) Ancrer un groupe démonstratif dont la tête est un nom de figure, tiré d'une classe de la ressource : « ce
+  personnage », « this figure », mais pas « cet artiste ». La mesure, faite sur des notices, compterait les codes
+  ajoutés et leur justesse.
+- (c) Ne pas trancher avant la mesure de (b) sous une option désactivée.
+
+L'orchestrateur recommande (c). En revanche, l'asymétrie de « Le personnage représenté est saint Georges », proposé en anglais
 mais pas en français, est une perte, et I-a la corrige.
 
 **Tests prescrits.** Ils sont écrits par un autre agent que l'implémenteur, sur des phrases construites, en français et
