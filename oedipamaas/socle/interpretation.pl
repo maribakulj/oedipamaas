@@ -9,7 +9,7 @@
       un nom propre complément d'un autre par une particule, attesté par le lexique des noms joints de la base
       (« Joseph of Arimathaea » ; R-J), est joint à ce nom ; avec l'option noms_relationnels(true), une suite de mots qui
       forme un nom relationnel du lexique (« Noah's sons », « la femme de Dion » ; R-P3) nomme de plus le référent de la tête,
-      si le possesseur est un nom propre complet (§ 7.2, I-P6 : « the son of Filippo Lippi » n'est pas joint) ;
+      si le possesseur est un nom propre complet (§§ 7.2, 7.3, I-P6 : « the son of Filippo Lippi » n'est pas joint) ;
       un titre (« saint », « Saint ») rattaché à un nom propre en devient la tête (« Saint Jérôme » : entite saint,
       nom Jérôme) ;
     - propriétés : adjectifs épithètes (amod), participes sans complément (« agenouillé », « kneeling »), attributs
@@ -42,7 +42,8 @@
 :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
 :- use_module(connaissances_fr, []).       % K (WOLF)
 :- use_module(noms_propres, [normaliser_nom/2, particule_de_nom_joint/1]).   % R-J : la clé v1 et les particules
-:- use_module(noms_relationnels, [tete_de_forme/3]).   % R-P3 : la tête d'un nom relationnel
+:- use_module(noms_relationnels, [tete_de_forme/3]).   % R-P3 : la tête d'un nom relationnel ; § 7.3 : les mots d'un nom propre
+:- use_module(noms_joints, []).             % § 7.3 : le nom d'un individu d'Iconclass n'est pas un nom commun
 
 % --- Les options de sûreté (expériences X1 à X3 de docs/EXPERIENCES_C7.md ; docs/mesures/SURETE_LECTEUR.md) --------
 % OEDIPAMAAS_SURETE : une liste d'options séparées par des virgules ; sans elle, le lecteur est celui d'avant les
@@ -587,10 +588,9 @@ jeton_de_tete(Ns, Tete, Sens, H) :-
     (   Sens == genitif -> last(Hs, H) ; Hs = [H|_] ).
 
 % § 7.2 (I-P6) : un nom propre du texte se lit en entier. La suite Ns n'est jointe que si le possesseur, tel qu'il est
-% écrit dans la forme (les jetons Xs), est un nom complet : il ne se poursuit ni après la suite (mot suivant lié à X par
-% flat ou compound ; et, quand la suite finit par X, nom propre contigu), ni avant X dans le cas « X'S R » (mot précédent
-% lié à X par flat ou compound). Aucune liste de noms. La ponctuation est un jeton : un nom qu'elle sépare n'est pas
-% contigu ; la phrase de l'analyseur borne le nom.
+% écrit dans la forme (les jetons Xs), est un nom complet. La fin du nom se juge par les mots (§ 7.3), section « Où finit
+% le nom » ci-dessous. La ponctuation est un jeton : un nom qu'elle sépare n'est pas contigu ; la phrase de l'analyseur
+% borne le nom.
 possesseur_complet(Ts, Ns, Sens) :-
     jetons_du_possesseur(Sens, Ns, Xs),
     \+ nom_poursuivi_apres(Ts, Ns, Sens, Xs),
@@ -620,16 +620,58 @@ bornes_du_possesseur(lien, G, A, B) :-
     findall(E, ( member(L, [' of ', ' de ', ' du ', ' des ', ' d\'']), sub_atom(G, P, N, _, L), E is P + N ), Es),
     max_list(Es, A), atom_length(G, B).
 
+% --- Où finit le nom (§ 7.3) ----------------------------------------------------------------------------------------
+%
+% Le nom continue si le mot voisin (après la suite jointe, ou avant X pour « X'S R ») est un mot de nom propre, contigu à
+% X ou relié à X par flat ou compound, quelle que soit son étiquette. Après la suite :
+%   - « R OF X » (la suite finit par X) : le mot suivant est contigu à X ; il continue aussi le nom s'il est une particule
+%     de nom joint suivie d'un mot de nom propre, avec au plus un article entre eux, comme dans R-J (« de Champaigne ») ;
+%   - « X'S R » (la suite finit par R) : le mot suivant ne compte que s'il est relié à X par flat ou compound (le « nom
+%     propre contigu » ne compte que du côté de X : « Noah's sons Shem » est une apposition).
+% Avant X (« X'S R ») : le mot précédent est contigu à X.
 nom_poursuivi_apres(Ts, Ns, Sens, Xs) :-
     last(Ns, t(S, I, _, _, _, _, _, _, _, _)), J is I + 1, jeton(Ts, S, J, N),
-    (   lie_au_nom(N, Xs) -> true
-    ;   Sens == lien, propre(N), \+ particule_elidee(N)
+    (   mot_de_nom_propre(N), ( Sens == lien -> true ; lie_au_nom(N, Xs) ) -> true
+    ;   Sens == lien, particule_puis_nom(Ts, N)
     ).
 nom_poursuivi_avant(Ts, genitif, Xs) :-
     Xs = [t(S, I, _, _, _, _, _, _, _, _)|_], J is I - 1, jeton(Ts, S, J, P),
-    lie_au_nom(P, Xs).
-% « d’ », que l'analyseur range parfois en nom propre, est une particule, pas un nom
-particule_elidee(t(_, _, Fo, _, _, _, _, _, _, _)) :- apostrophe_droite(Fo, F), sub_atom(F, _, 1, 0, '\'').
+    mot_de_nom_propre(P).
+
+% un mot de nom propre au sens du § 6, comme le possesseur d'une forme (noms_relationnels:relationnel/4) : un mot écrit
+% avec une majuscule (limite déclarée du § 7.3 : « noah webster » n'est pas reconnu), ni titre, ni mot d'une classe
+% fermée, ni nom commun de WordNet (un nom d'individu d'Iconclass, « John », n'est pas un nom commun). La marque du
+% génitif n'est pas une partie du mot. Demande WordNet et la morphologie indexée (leur absence lève une erreur).
+mot_de_nom_propre(T) :-
+    mot_sans_genitif(T, F),
+    mot_propre(F),
+    \+ est_titre(T).
+mot_propre(F) :-
+    noms_relationnels:alphabetique(F), capitale(F),
+    \+ noms_relationnels:titre(F), \+ mot_clos(F),
+    \+ noms_relationnels:nom_commun(F, noms_joints:cle_d_individu_du_code).
+% un mot d'une classe fermée, ou une élision seule (« d' ») ; un mot à apostrophe intérieure (« O'Brien ») est lu entier :
+% noms_relationnels:mot_ferme/1 n'en lirait que le début
+mot_clos(F) :-
+    (   sub_atom(F, B, 1, A, '\''), B > 0, A > 0
+    ->  downcase_atom(F, W), ( sujets:ferme(en, W) ; sujets:ferme(fr, W) )
+    ;   noms_relationnels:mot_ferme(F)
+    ), !.
+% la forme du jeton, apostrophe droite, sans la marque du génitif (« Smith's », que le modèle français ne sépare pas)
+mot_sans_genitif(t(_, _, Fo, _, _, _, _, _, _, _), F) :-
+    apostrophe_droite(Fo, F0),
+    (   member(M, ['\'s', '\'S']), atom_concat(F1, M, F0), F1 \== '' -> F = F1 ; F = F0 ).
+
+% C est une particule de nom joint suivie d'un mot de nom propre ; « d' » peut être collé au nom (« d'Orléans »)
+particule_puis_nom(Ts, C) :-
+    C = t(S, I, Fo, _, _, _, _, _, _, _), apostrophe_droite(Fo, F0),
+    (   downcase_atom(F0, F), particule_de_nom_joint(F)
+    ->  J is I + 1, jeton(Ts, S, J, A),
+        (   article(A) -> K is J + 1, jeton(Ts, S, K, N) ; N = A ),
+        mot_de_nom_propre(N)
+    ;   sub_atom(F0, 0, 2, _, P), downcase_atom(P, 'd\''), sub_atom(F0, 2, _, 0, Nom), Nom \== '',
+        mot_propre(Nom)
+    ).
 
 % W fait partie du même nom qu'un jeton de X : l'un dépend de l'autre par flat ou compound, ou les deux sont des parties
 % flat d'un même nom (« Lucius Cassius Dion » : Cassius et Dion dépendent de Lucius)

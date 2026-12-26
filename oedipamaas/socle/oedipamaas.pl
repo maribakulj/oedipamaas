@@ -95,19 +95,19 @@ version_moteur('1.0.0-j1').
 % La séparation est sans changement de comportement : même ordre, mêmes gardes.
 charger_base(Base) :-
     (   current_predicate(iconclass:n/1) -> true
-    ;   charger_ressources(Base),
-        charger_morphologie
+    ;   charger_ressources(Base)
     ),
     preparer_t1t2.
 
-% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass, WordNet et, s'il y est, le
-% lexique des noms joints. Ni la
-% morphologie, ni l'index de T1/T2, ni la couche de sens n'y sont : ils ne sont pas chargés, et le module
+% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass, WordNet, la morphologie
+% (les noms communs : la fin du nom d'un possesseur, docs/CAMPAGNE_B_RP.md, § 7.3) et, s'il y est, le
+% lexique des noms joints. Ni l'index de T1/T2, ni la couche de sens n'y sont : ils ne sont pas chargés, et le module
 % raisonnement n'est pas nécessaire (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
 charger_ressources(Base) :-
     (   current_predicate(iconclass:n/1) -> true
     ;   forall(member(F, ['iconclass.qlf', 'wordnet.qlf']),
-               ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) ))
+               ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) )),
+        charger_morphologie
     ),
     charger_noms_joints(Base).
 
@@ -138,7 +138,7 @@ exiger_noms_joints(Base) :-
                     context(exiger_noms_joints/1, 'lexique des noms joints absent de la base : swipl outils/base/reconstruire_chaine.pl BASE (docs/INSTALLATION.md)')))
     ).
 
-% la morphologie (T1/T2 et outils de compilation) : après WordNet, son index se construit au chargement
+% la morphologie (lecteur, T1/T2 et outils de compilation) : après WordNet, son index se construit au chargement
 charger_morphologie :-
     module_property(oedipamaas, file(Ici)), file_directory_name(Ici, Dir),
     directory_file_path(Dir, 'morphologie.pl', Morpho),
@@ -598,8 +598,8 @@ charger_chemin(Ctx, Langues) :-
 mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 - T0) * 1000000) / 1000.0.
 
 % la base du noyau : ce que le lecteur et le noyau demandent (charger_ressources), le lexique du français, l'index des
-% requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par phase). Ni la
-% morphologie, ni l'index de T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas chargé.
+% requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par phase). Ni l'index de
+% T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas préparé.
 charger_noyau(Base) :- charger_noyau(Base, [], aucun).
 charger_noyau(Base, Langues) :- charger_noyau(Base, Langues, aucun).
 charger_noyau(Base, Langues, KInfo) :-

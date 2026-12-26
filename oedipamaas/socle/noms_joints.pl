@@ -31,6 +31,7 @@
     erreur (au lecteur).  */
 :- module(noms_joints, [ cles_des_noms_joints/1,      % -Cles (triées, sans doublon)
                          cles_des_noms_relationnels/1,   % -Cles (triées, sans doublon)
+                         cle_d_individu_du_code/1,   % +U (capitales) : le nom d'une notation d'individu (aussi pour le lecteur, § 7.3)
                          cle_a_particule/1,           % +Cle
                          ecrire_noms_joints/2,        % +Fichier, +Cles (sans forme relationnelle)
                          ecrire_noms_joints/3         % +Fichier, +Cles, +ClesRelationnelles
