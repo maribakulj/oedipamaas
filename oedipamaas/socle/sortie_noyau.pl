@@ -241,18 +241,13 @@ k_definit_les_rangs(K) :-
 rangs_herites(K) :-
     herite_de_user_ou_system(K, rang_relation(_, _)).
 
-% H est HÉRITÉ par K de `user` ou de `system` : K le résout par ce chemin sans le définir ni l'importer lui-même. Même règle que
-% alias_refutes:herite_de_user_ou_system/2 (C_E). Un prédicat que K définit lui-même (module d'implémentation K) n'est jamais hérité,
-% même si `user` l'importe depuis K (use_module de connaissances_k sans liste vide) : sans cette garde, ce K était pris pour un
-% héritier et la sortie disait "sans_objet" et "absents" sans erreur. Limite (celle de C_E) : un K qui importerait EXPLICITEMENT un
-% prédicat que `user` importe aussi, du même module, est tenu pour héritier ; aucun K de production ne le fait.
+% Héritage de `user` ou de `system` : la règle de C_E, alias_refutes:herite_de_user_ou_system/2 (une seule copie). Un prédicat
+% que K définit lui-même, ou qu'il importe d'un autre module, est celui de K, même si `user` l'importe depuis K (use_module de
+% connaissances_k sans liste vide) ; avant cette règle, ce K était pris pour un héritier et la sortie disait "sans_objet" et
+% "absents" sans erreur. Limite (celle de C_E) : un K qui importerait EXPLICITEMENT un prédicat que `user` importe aussi, du même
+% module, est tenu pour héritier ; aucun K passé à la sortie ne le fait.
 herite_de_user_ou_system(K, H) :-
-    predicate_property(K:H, implementation_module(M)),
-    M \== K,
-    (   memberchk(M, [user, system])
-    ->  true
-    ;   K \== user, predicate_property(user:H, implementation_module(M))
-    ), !.
+    alias_refutes:herite_de_user_ou_system(K, H), !.
 
 % second_rang(+K, -Valeur) (protocole 1.8) : ce que la sortie d'une passe unique dit du second rang, d'après les termes
 % regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé (K:manifeste/1). Règle 0.2 et cache, ou règle 0.2 sans terme

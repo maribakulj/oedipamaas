@@ -2,16 +2,17 @@
 /*  Ce que « le module K définit » veut dire quand `user` ou `system` portent les mêmes prédicats (protocole 1.8).
 
     SPÉCIFICATION (docs/USAGES_SORTIE.md, § 3 règle 5 et § 3 bis, et le contrat de la correction), seule source des attendus :
-      - sortie_noyau:k_rangs(K, P) : "publies" si le module K définit lui-même rang_relation/2 (même sans aucun fait),
-        "absents" sinon (K == none compris) ;
+      - sortie_noyau:k_rangs(K, P) : "publies" si le module K définit rang_relation/2 (même sans aucun fait), "absents" sinon
+        (K == none compris) ;
       - sortie_noyau:second_rang(K, V), d'après regle_pivot_dbnary/1 et pivot_rang_2/1 de K:manifeste/1 : règle
         pivot_sens_a_sens_0_2 avec cache ou sans terme pivot_rang_2 : "non_calcule" ; avec visible_marque : "passage_unique" ;
         autre règle, pas de terme de règle, K sans manifeste ou K == none : "sans_objet" ; valeur inconnue ou terme répété :
         domain_error ;
-      - un prédicat que K ne définit pas mais qu'il résout par héritage de `user` ou de `system` n'est pas celui de K ;
-      - quand `user` IMPORTE ces prédicats depuis K, K les définit toujours lui-même : même réponse que sans l'import.
-    LIMITE DÉCLARÉE, non testée : un K qui importerait explicitement un prédicat que `user` importe aussi, du même module, est
-    tenu pour héritier.
+      - « défini par K » suit la règle de C_E : un prédicat que K définit lui-même OU QU'IL IMPORTE D'UN AUTRE MODULE est
+        celui de K, même si `user` l'importe depuis K ; seul l'héritage de `user` ou de `system` ne compte pas. La règle vaut
+        pour rang_relation/2 (k_rangs) comme pour manifeste/1 (second_rang), chaque prédicat jugé pour lui-même.
+    LIMITE DÉCLARÉE, figée par le groupe heritage_k_limite (écrite dans la spécification, non souhaitée) : un K qui importerait
+    explicitement un prédicat que `user` importe aussi, du même module, est tenu pour héritier.
 
     INTERFACES lues dans le code : sortie_noyau:k_rangs/2 et second_rang/2 ; connaissances_k:charger/1 ;
     swipl oedipamaas/k/construire.pl --config C --sortie D (depuis la racine du dépôt).
@@ -241,6 +242,146 @@ test(k_definit_le_manifeste_seul_user_le_rang, [forall(combo(_, T, V)), setup(pr
 :- end_tests(heritage_k_herite).
 
 % ------------------------------------------------------------------------------------------------------------------
+% K importe d'un autre module X (ni `user` ni `system`) : le prédicat importé est celui de K
+
+% creer_importeur(+Sources, +ManLocal, +RangsLocal, +Reexport, -K, -Fichier) : Sources = [src(Fx, Quoi)], Quoi = tout | manifeste
+% | rang (la liste d'import de K) ; ManLocal, RangsLocal : ce que K définit lui-même ; Reexport = oui : K réexporte ce qu'il importe.
+liste_d_import(manifeste, [manifeste/1]).
+liste_d_import(rang, [rang_relation/2]).
+ecrire_import(S, Reexport, src(F, Quoi)) :-
+    ( Reexport == oui -> Dir = reexport ; Dir = use_module ),
+    ( Quoi == tout -> G =.. [Dir, F] ; liste_d_import(Quoi, L), G =.. [Dir, F, L] ),
+    portray_clause(S, (:- G)).
+
+creer_importeur(Sources, Man, Rangs, Reexport, K, Fichier) :-
+    gensym(k_importeur_essai_, K), dossier_k(D), format(atom(Fichier), "~w/~w.pl", [D, K]),
+    ( Man = termes(_) -> ExpM = [manifeste/1] ; ExpM = [] ),
+    ( Rangs == sans -> ExpR = [] ; ExpR = [rang_relation/2] ),
+    append([ExpM, ExpR, [temoin_essai/0]], Exports),
+    setup_call_cleanup(
+        open(Fichier, write, S, [encoding(utf8)]),
+        (   format(S, ":- module(~q, ~q).~n", [K, Exports]),
+            maplist(ecrire_import(S, Reexport), Sources),
+            format(S, "temoin_essai.~n", []),
+            ( Man = termes(T) -> manifeste_de(T, M), portray_clause(S, manifeste(M)) ; true ),
+            ( Rangs == sans -> true ; format(S, ":- dynamic rang_relation/2.~n", []) ),
+            ( Rangs == faits -> format(S, "rang_relation(r_essai, 2).~n", []) ; true )
+        ),
+        close(S)),
+    user:use_module(Fichier, []).
+
+% le montage est bien celui qu'on veut tester : K voit H, implémenté dans X, et `user` ne le voit pas de X
+vient_de(K, X, H) :-
+    assertion(predicate_property(K:H, implementation_module(X))),
+    assertion(\+ predicate_property(user:H, implementation_module(X))).
+
+:- begin_tests(heritage_k_importe).
+
+test(les_deux_de_x, [forall(combo(_, T, V)), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), faits, X, Fx),
+    creer_importeur([src(Fx, tout)], sans, sans, non, K, _),
+    vient_de(K, X, manifeste(_)), vient_de(K, X, rang_relation(_, _)),
+    verifier(K, "publies", V).
+
+% X définit les deux, K n'importe que manifeste/1 et n'a pas de rang_relation/2
+test(manifeste_seul_de_x_sans_rang, [forall(combo(_, T, V)), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), faits, X, Fx),
+    creer_importeur([src(Fx, manifeste)], sans, sans, non, K, _),
+    vient_de(K, X, manifeste(_)),
+    assertion(\+ predicate_property(K:rang_relation(_, _), defined)),
+    verifier(K, "absents", V).
+
+test(manifeste_seul_de_x_rang_local, [forall((combo(_, T, V), member(Rg, [vide, faits]))), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), faits, X, Fx),
+    creer_importeur([src(Fx, manifeste)], sans, Rg, non, K, _),
+    vient_de(K, X, manifeste(_)),
+    verifier(K, "publies", V).
+
+% X a un manifeste que K n'importe pas : il n'est pas celui de K, même avec une valeur inconnue
+test(rang_seul_de_x_sans_manifeste, [forall(combo(_, T, _)), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), faits, X, Fx),
+    creer_importeur([src(Fx, rang)], sans, sans, non, K, _),
+    vient_de(K, X, rang_relation(_, _)),
+    assertion(\+ predicate_property(K:manifeste(_), defined)),
+    verifier(K, "publies", "sans_objet").
+
+% le manifeste local de K compte, pas celui de X (différent) resté hors de la liste d'import
+test(rang_seul_de_x_manifeste_local, [forall(combo(_, T, V)), setup(preparer), cleanup(nettoyer)]) :-
+    r02(R), marque(P),
+    creer_k(termes([R, P]), faits, X, Fx),
+    creer_importeur([src(Fx, rang)], termes(T), sans, non, K, _),
+    vient_de(K, X, rang_relation(_, _)),
+    verifier(K, "publies", V).
+
+% cas limite : rang_relation/2 importé sans aucun fait
+test(rang_de_x_sans_fait, [setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(sans, vide, X, Fx),
+    creer_importeur([src(Fx, tout)], sans, sans, non, K, _),
+    vient_de(K, X, rang_relation(_, _)),
+    verifier(K, "publies", "sans_objet").
+
+test(deux_modules_sources, [forall(combo(_, T, V)), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), sans, X1, F1),
+    creer_k(sans, faits, X2, F2),
+    creer_importeur([src(F1, tout), src(F2, tout)], sans, sans, non, K, _),
+    vient_de(K, X1, manifeste(_)), vient_de(K, X2, rang_relation(_, _)),
+    verifier(K, "publies", V).
+
+% `user` et `system` ont les leurs, ou `user` en importe d'un AUTRE module : ceux que K tire de X restent les siens
+test(user_ou_system_ont_les_leurs,
+     [forall((combo(_, T, V), member(Ou, [user, system, user_d_un_autre]))), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), faits, X, Fx),
+    creer_importeur([src(Fx, tout)], sans, sans, non, K, _),
+    r02(R), marque(P),
+    (   Ou == user_d_un_autre
+    ->  creer_k(termes([R, P]), faits, _, Fy), importer_dans_user(Fy, tout)
+    ;   definir_dans(Ou, termes([R, P]), faits)
+    ),
+    vient_de(K, X, manifeste(_)), vient_de(K, X, rang_relation(_, _)),
+    verifier(K, "publies", V).
+
+:- end_tests(heritage_k_importe).
+
+% ------------------------------------------------------------------------------------------------------------------
+% LA LIMITE ÉCRITE dans la spécification (docs/USAGES_SORTIE.md, § de k_rangs), figée ici : ce n'est PAS un comportement
+% souhaité. K importe explicitement de X un prédicat que `user` importe aussi de X : K est tenu pour héritier, et la sortie le
+% dit « absents » / « sans_objet » sans erreur. Si la règle est un jour affinée, ces attendus changent AVEC la spécification.
+
+:- begin_tests(heritage_k_limite).
+
+% même les manifestes fautifs (valeur inconnue, terme répété) donnent "sans_objet" sans erreur : ils ne sont pas lus
+test(k_et_user_importent_de_x, [forall(combo(_, T, V)), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), faits, _, Fx),
+    creer_importeur([src(Fx, tout)], sans, sans, non, K, _),
+    verifier(K, "publies", V),
+    importer_dans_user(Fx, tout),
+    verifier(K, "absents", "sans_objet").
+
+test(user_n_importe_que_le_manifeste_de_x, [forall(combo(_, T, _)), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), faits, _, Fx),
+    creer_importeur([src(Fx, tout)], sans, sans, non, K, _),
+    importer_dans_user(Fx, manifeste),
+    verifier(K, "publies", "sans_objet").
+
+test(user_n_importe_que_le_rang_de_x, [forall(combo(_, T, V)), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), faits, _, Fx),
+    creer_importeur([src(Fx, tout)], sans, sans, non, K, _),
+    importer_dans_user(Fx, rang),
+    verifier(K, "absents", V).
+
+% K réexporte X et `user` importe K : `user` tient alors ces prédicats de X, comme K ; la limite écrite s'applique aussi
+test(k_reexporte_x_et_user_importe_k, [forall(combo(_, T, V)), setup(preparer), cleanup(nettoyer)]) :-
+    creer_k(termes(T), faits, X, Fx),
+    creer_importeur([src(Fx, tout)], sans, sans, oui, K, F),
+    vient_de(K, X, manifeste(_)),
+    verifier(K, "publies", V),
+    importer_dans_user(F, tout),
+    assertion(predicate_property(user:manifeste(_), implementation_module(X))),
+    verifier(K, "absents", "sans_objet").
+
+:- end_tests(heritage_k_limite).
+
+% ------------------------------------------------------------------------------------------------------------------
 % K == none
 
 :- begin_tests(heritage_k_none).
@@ -328,6 +469,32 @@ un_cas(G, I) :-
         fail
     ).
 
+% Même propriété, K tirant chaque prédicat de nulle part, de lui-même ou d'un module source ; `user` n'importe jamais la
+% source (ce serait la limite écrite)
+tirer_origine(O) :- random_member(O, [local, importe]).
+
+un_cas_importe(G, I) :-
+    tirer_manifeste(Man), random_member(Rangs, [sans, vide, faits]),
+    tirer_origine(OM), tirer_origine(OR),
+    tirer_manifeste(M2), random_member(R2, [sans, vide, faits]),
+    random_member(U, [rien, local(M2, R2), autre(M2, R2)]),
+    spec_k_rangs(Rangs, AttR), spec_second_rang(Man, AttS),
+    setup_call_cleanup(
+        preparer,
+        (   ( OM == importe, Man \== sans -> creer_k(Man, sans, _, FM), SM = [src(FM, tout)], ML = sans ; SM = [], ML = Man ),
+            ( OR == importe, Rangs \== sans -> creer_k(sans, Rangs, _, FR), SR = [src(FR, tout)], RL = sans ; SR = [], RL = Rangs ),
+            append(SM, SR, Sources),
+            creer_importeur(Sources, ML, RL, non, K, F),
+            mettre_dans_user(U, F),
+            observe(K, R, S)
+        ),
+        nettoyer),
+    (   R-S == AttR-AttS -> true
+    ;   format(user_error, "graine ~w, cas importé ~w : K(~q ~w, ~q ~w), user ~q : obtenu ~q, attendu ~q~n",
+               [G, I, Man, OM, Rangs, OR, U, R-S, AttR-AttS]),
+        fail
+    ).
+
 :- begin_tests(heritage_k_propriete).
 
 test(la_reponse_ne_depend_que_de_k) :-
@@ -335,6 +502,13 @@ test(la_reponse_ne_depend_que_de_k) :-
     findall(I, ( between(1, N, I), \+ un_cas(G, I) ), Echecs),
     length(Echecs, NE),
     ( NE =:= 0 -> true ; format(user_error, "~w cas en échec sur ~w (graine ~w)~n", [NE, N, G]) ),
+    assertion(Echecs == []).
+
+test(les_predicats_importes_sont_ceux_de_k) :-
+    graine(G), nombre_de_cas(N), set_random(seed(G)),
+    findall(I, ( between(1, N, I), \+ un_cas_importe(G, I) ), Echecs),
+    length(Echecs, NE),
+    ( NE =:= 0 -> true ; format(user_error, "~w cas importés en échec sur ~w (graine ~w)~n", [NE, N, G]) ),
     assertion(Echecs == []).
 
 :- end_tests(heritage_k_propriete).
