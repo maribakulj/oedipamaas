@@ -1064,7 +1064,7 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
                               connaissances_commun, connaissances_en, connaissances_fr, figuration]), Dx = Dir
-                 ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique]), Dx = DirK ),
+                 ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, lecture_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     directory_file_path(Base, 'requetes_index.pl', Rq),

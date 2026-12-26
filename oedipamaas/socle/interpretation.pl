@@ -37,6 +37,7 @@
 :- use_module(mondes, []).                 % l'ancrage, version 2
 :- use_module(marqueurs_recit).            % la liste M du récit rapporté (D-r)
 :- use_module(figuration, []).             % figuré ou seulement mentionné (option figuration(_), docs/FIGURATION_ET_MENTION.md)
+:- use_module('../k/lecture_lexique').      % les mots de la négation, de la modalité et de l'alternative
 :- use_module(satisfaction, []).           % les liens lexicaux de K, pour les options de sûreté (X2)
 :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
 :- use_module(connaissances_fr, []).       % K (WOLF)
@@ -54,34 +55,39 @@ option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', 
 titre(saint). titre(sainte). titre(st). titre(ste). titre('st.'). titre(san). titre(santa). titre(santo).
 titre(sankt).
 
-negation_det(no). negation_det(neither). negation_det(aucun). negation_det(aucune). negation_det(nul). negation_det(nulle).
-negation_case(sans). negation_case(without).
-negation_cc(ni). negation_cc(nor). negation_cc(neither).
-negation_adv(pas). negation_adv(not). negation_adv(jamais). negation_adv(never). negation_adv(point).
-negation_adv(plus). negation_adv(nullement).
-negation_adj(absent). negation_adj(absente). negation_adj(missing). negation_adj(invisible).
-% X3 (option negations) : les autres adjectifs d'absence (« le bras a disparu ») ; pas « gone » (« his lantern gone
-% out » : éteinte)
-negation_adj(X) :- option_surete(negations), memberchk(X, [disparu, disparue, manquant, manquante]).
+% La négation, la modalité et l'alternative : les mots sont dans la ressource (k/lecture_lexique.pl ;
+% docs/LEXIQUE_LECTURE.md, § 3). Ces prédicats n'en sont que les accès, toutes langues confondues.
+negation_det(F) :- mot_de_classe(negation_det, F).
+negation_case(F) :- mot_de_classe(negation_case, F).
+negation_cc(F) :- mot_de_classe(negation_cc, F).
+negation_adv(F) :- mot_de_classe(negation_adv, F).
+negation_adj(L) :- lemme_de_classe(negation_adj, L, oui).
 
-% verbes et adjectifs de présence : nier la présence nie ce qui est présenté
-presence(visible). presence(présent). presence(present). presence(représenter). presence(represent).
-presence(figurer). presence(montrer). presence(show). presence(depict). presence(apparaître). presence(appear).
-presence(voir). presence(see). presence(représenté). presence(depicted). presence(shown).
+presence(L) :- lemme_de_classe(presence, L, oui).
 
-modal_adv('peut-être', possible). modal_adv(perhaps, possible). modal_adv(possibly, possible).
-modal_adv(maybe, possible). modal_adv(possiblement, possible).
-modal_adv(probablement, probable). modal_adv(probably, probable). modal_adv(likely, probable).
-modal_adv(vraisemblablement, probable). modal_adv(apparemment, probable). modal_adv(apparently, probable).
-modal_adv(traditionnellement, traditionnel). modal_adv(traditionally, traditionnel).
-modal_adv(autrefois, ancien). modal_adv(formerly, ancien). modal_adv(anciennement, ancien).
-modal_adv(jadis, ancien). modal_adv(previously, ancien).
-modal_verbe(pouvoir, possible). modal_verbe(may, possible). modal_verbe(might, possible).
-modal_verbe(could, possible). modal_verbe(can, possible). modal_verbe(sembler, probable).
-modal_verbe(seem, probable). modal_verbe(paraître, probable).
-modal_verbe(dire, traditionnel). modal_verbe(call, traditionnel).
+modal_adv(L, M) :- lemme_de_classe(modal_adv, L, M).
+modal_verbe(L, M) :- lemme_de_classe(modal_verbe, L, M).
 
-alternative_cc(ou). alternative_cc(or).
+alternative_cc(F) :- mot_de_classe(alternative_cc, F).
+
+% les solutions dans l'ordre de la ressource, une seule fois chacune (une forme commune aux deux langues a deux
+% entrées) ; une entrée sous condition n'agit que si la condition est tenue, et une condition inconnue est une erreur
+mot_de_classe(Classe, Forme) :-
+    findall(Forme, mot_grammatical(_, Classe, Forme), Formes0),
+    list_to_set(Formes0, Formes),
+    member(Forme, Formes).
+
+lemme_de_classe(Classe, Lemme, Valeur) :-
+    findall(Lemme-Valeur, entree_active(Classe, Lemme, Valeur), Entrees0),
+    list_to_set(Entrees0, Entrees),
+    member(Lemme-Valeur, Entrees).
+
+entree_active(Classe, Lemme, Valeur) :-
+    entree_lexicale(_, Classe, Lemme, Valeur, Provenance),
+    (   is_list(Provenance) -> forall(member(condition(C), Provenance), condition_tenue(C)) ; true ).
+
+condition_tenue(C) :-
+    (   C = option_surete(O) -> option_surete(O) ; domain_error(condition_lexicale, C) ).
 
 autre_oeuvre_case(après). autre_oeuvre_case(after).
 
