@@ -201,7 +201,7 @@ une option de la ligne de commande :
 
 | valeur | sens |
 |---|---|
-| `"non_calcule"` | la commande sur un K à la règle 0.2 (`pivot_sens_a_sens_0_2`) et au `pivot_rang_2(cache)`, ou sans terme `pivot_rang_2` (K construit avant ce terme, où le second rang était caché) ; ou une fusion sans passe 2 |
+| `"non_calcule"` | la commande sur un K à la règle 0.2 (`pivot_sens_a_sens_0_2` ou `pivot_sens_a_sens_0_2_2`) et au `pivot_rang_2(cache)`, ou sans terme `pivot_rang_2` (K construit avant ce terme, où le second rang était caché) ; ou une fusion sans passe 2 |
 | `"passage_unique"` | la commande sur un K à la règle 0.2 et `visible_marque` : une passe 2 avant fusion ; ce n'est pas un mode de certification |
 | `"sans_objet"` | une autre règle de pivot (0.1 : tous les sens sont visibles, il n'y a pas de second rang à calculer), pas de terme `regle_pivot_dbnary` au manifeste, ou pas de K compilé (adaptateur historique, référence historique) |
 | `"calcule"` | un document d'une fusion avec une passe 2, qui a reçu son rang 2 |
@@ -275,7 +275,9 @@ d'usage ou un fichier illisible).
 - Chaque ligne de la passe 1 a `versions.second_rang = "non_calcule"`, chaque ligne de la passe 2 `"passage_unique"` ; sinon
   erreur `second_rang_inattendu`. Ce contrôle vient après les autres, pour que chacun garde son erreur propre. Une passe 1 qui
   porte un rang 2 sous `"non_calcule"` est déjà refusée par le validateur (`ligne_non_conforme`).
-- Le manifeste de chaque passe déclare, une seule fois chacun, `regle_pivot_dbnary(pivot_sens_a_sens_0_2)`, le
+- Le manifeste de chaque passe déclare, une seule fois chacun, `regle_pivot_dbnary(R)` avec R = `pivot_sens_a_sens_0_2` ou
+  `pivot_sens_a_sens_0_2_2` (précision 0.2.2 de `PIVOT_SENS_A_SENS.md`, la même dans les deux passes, sinon
+  `entrees_de_k_differentes`), le
   `pivot_rang_2` de sa passe (`cache` en passe 1, `visible_marque` en passe 2), `empreinte_k`, `k_nomme`, `mode` et `usage`.
   `versions.k` de chaque ligne de la passe est égal à la version de K recalculée de ces quatre derniers termes comme la
   commande la calcule (`version_de_k/6` : nom et périmètre du K nommé, mode, usage, `empreinte_k`), et non plus seulement
