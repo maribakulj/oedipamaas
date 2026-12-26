@@ -298,3 +298,19 @@ conséquences.
   est conforme.
 - **Hors lot, déclarés.** Les formes sans article (« fils de Noé », « wife of Dion »), et une tête à majuscule lue comme
   nom propre par l'analyseur, restent atteignables par la jonction, mais pas par la branche.
+
+## 10. Derniers alignements (orchestrateur, 26/12)
+
+- **Nom de personne (P-6).** Une tête gouvernante n'écarte e que si **tous** ses sens nominaux de WordNet descendent de
+  person.n.01 (wife, son, daughter). Un nom qui a aussi un sens d'œuvre, d'objet ou de partie (study, figure, head,
+  image, model, subject) n'écarte pas : « A study of the daughters of Orion » est désigné par la branche, comme
+  hypothèse. La tête gouvernante se lit aussi sur ses coréférents (E). Le moteur s'aligne sur l'oracle pour l'écart
+  restant du différentiel.
+- **Portée de x (H).** Toute portée, y compris `oeuvre`.
+- **Tests de R-P v3 (escalade 1 du tour 3), option (a).** Une preuve par la branche cite la désignation du possesseur
+  (`designation_supposee` sur X) en plus de l'hypothèse relationnelle. C'est exact : x est identifié par son nom, sous
+  hypothèse. Les tests de `test_rp_v3_spec.pl` qui exigent l'absence de toute désignation du possesseur portent sur le
+  chemin de la jonction seule. Leur auteur les restreint à ce chemin. Les trois limites déclarées que la branche lève
+  (« Noah's three sons », « les fils de Noah ») deviennent des tests positifs.
+- **Graphes figés (Q-4).** Leur auteur met à jour les deux références de `test_d_r_recit`, R3, d'après la liste des
+  termes ajoutés.
