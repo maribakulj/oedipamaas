@@ -181,3 +181,61 @@ remplacent ce qui les contredit aux §§ 1 à 5.
   la preuve la plus forte par l'ordre existant des statuts. On mesure si la jonction de la v3 devient redondante (§ 3).
 - **Contre-modèles.** Ce sont ceux du § 4, ceux de l'annexe et de la liste « à ajouter » du rapport de relecture, chacun
   avec un jumeau positif, sous un K ouvert et sous un K clos.
+
+## 7. Précisions après la seconde relecture (orchestrateur, 26/12)
+
+La seconde relecture lève B1 à B8 sur le fond, chacun sous condition. Les précisions suivantes remplissent ces
+conditions, et elles l'emportent sur les §§ 1 à 6 en cas de contradiction.
+
+- **P-1, composants (D-R1).** Les composants qui doivent connaître le constructeur `relationnelle(P, R, X, Atomes)` sont :
+  - la grammaire des requêtes (`requetes.pl` : `atomes_`, `sous_formule`, `forme_connue`, donc les chemins et la
+    sélection) ;
+  - la compilation des requêtes (définitions R-P) ;
+  - le moteur (`satisfaction.pl`) ;
+  - l'**oracle** (`satisfaction_reference.pl`), écrit par un autre auteur que le moteur ;
+  - le vérificateur (`niveau(3)` : un collecteur d'hypothèses requises par constructeur ; `forme_contenu/1` ; V5) ;
+  - l'index (`codage.pl`, `cle_de_clause`) ;
+  - `outils/mesure/requete_fermee.pl`.
+  Les variables de la branche sont fraîches (N4).
+- **P-2, relation d'argument : D-R4 est remplacé.** La relation ne passe pas par `sens/4`, que le compilateur ne range
+  pas (catégorie `r`), et qui, sans exhaustivité, affaiblirait des atomes existants (contre-exemple PN-2). La branche
+  emploie les **mots du texte** : une disjonction `relation(v(p), M, v(x))` sur les marques du génitif et du complément de
+  nom de la langue de la requête (en : 's, ', of ; fr : de, d', du, des). Ces marques forment une classe grammaticale
+  fermée, tenue dans les ressources linguistiques. Les atomes `relation` existants des libellés ne changent pas, aucune
+  table de sens n'est ajoutée, et il n'y a donc aucun affaiblissement hors de la branche. **Limite déclarée** : la
+  branche n'agit que si la langue du texte est celle de la requête (le mot se compare par `mot(L, W)`). Entre langues,
+  elle est inerte, ce qui est sûr. La polysémie des prépositions (décision 35) reste couverte par l'hypothèse obligatoire
+  de D-R1 : la lecture comme argument est toujours supposée.
+- **P-3, déverbaux (D-R6).** N'est déverbal qu'un nom formé par un **suffixe agentif** (en : -er, -or, -ant, -ent ; fr :
+  -eur, -euse, -teur, -trice, -ant) et lié dans WordNet à un verbe dont il est l'agent (lien dérivationnel vers un sens
+  verbal). martyr, father, mother, orphan, widow, son, wife, daughter ne sont pas déverbaux. Les suffixes sont une classe
+  grammaticale fermée, tenue dans les ressources.
+- **P-4, titres (D-R7).** On monte par les **seules hyperonymies**, sans les instances. Les racines sont des synsets
+  WordNet 3.0 fixés par identifiant dans les ressources : souverain, aristocrate, dignitaire, chef religieux, prophète,
+  et la classe `saint` du § 6 de R-P, que WordNet ne classe pas. Résidu déclaré : Earl, Duke, Prince et leurs semblables
+  sont aussi des prénoms. Ils sont lus comme titres : le nom ne continue pas, et cela peut créer un faux, toujours
+  conditionnel.
+- **P-5, nombre et définitude (D-R5).** Le lecteur est modifié **de façon additive** : il expose le trait `Number` de
+  l'analyseur sur l'assertion de la tête. Ce changement du contrat des assertions est listé et testé. Cela lève la
+  contradiction avec « le lecteur n'est pas modifié », qui ne vaut que pour la relation (P-2). La tête est un **pluriel
+  défini** quand trois conditions sont réunies :
+  - le trait est `Plur` ;
+  - un déterminant défini ou un génitif possesseur est présent (« the sons of Noah », « Noah's sons », « les fils de
+    Noé ») ;
+  - aucun numéral ni partitif n'est présent.
+  Un trait absent (« fils » invariable sans déterminant) laisse le nombre inconnu, et la branche ne vaut pas. Le nombre de
+  la notation est celui de la tête de R dans Kn (lemme et forme de WordNet : SONS est un pluriel). Au singulier, la
+  notation demande une tête au singulier avec un déterminant défini ou un génitif. (P1) est amendé : le déterminant et le
+  numéral comptent pour le nombre, les adjectifs subsectifs n'interviennent pas.
+- **P-6, présence et portée (D-R8).** L'exception « x nommé, pas présent » s'écrit à l'identique dans le moteur, l'oracle
+  et le vérificateur : dans la branche, l'atome `nom(v(x), …)` admet un porteur seulement mentionné, et aucun autre atome
+  ne reçoit cette exception. La tête e doit être un porteur présent. **Nom relationnel** au sens de la règle de portée :
+  une entité qui a une relation par une marque de P-2 vers une autre entité. La branche ne vaut pas pour une tête e qui
+  est elle-même le complément, par une marque de P-2, d'une autre entité (« the wife of Noah's son » : « son » n'est pas
+  la figure codée).
+- **P-7, somme de groupes et partitif.** Décision provisoire du coordinateur, modifiable par Marcel : un membre seul ne
+  désigne pas le groupe (D-R5), et une coordination de possesseurs (« the sons of Noah and Lot », « the sons of Noah and
+  of Lot ») ou un partitif (« two of Noah's sons ») ne désigne pas non plus la notation. Ces cas restent des pertes
+  déclarées, présentées comme une politique de codage en attente de la décision de la propriétaire, et non comme des
+  pertes résolues. Le § 4 est corrigé en ce sens. La relation de partie (option (b)) n'est pas engagée avant sa réponse.
+- **N5.** Les têtes coordonnées (« the wife and sons of Noah ») sont une limite déclarée.
