@@ -453,11 +453,7 @@ lien_de_la_forme(C, Nom, Ks, Lien) :-
     ).
 
 % les faits que cite un appui : ceux de ses chemins, et l'exhaustivité du mot pour une couverture
-% la marque de relation de la branche : le mot même, aucun chemin ; seule l'exhaustivité de son inventaire peut être citée
-faits_cites(C, _, relation(_, _, _), br(_, _, appui(A, _, _, _)), Fs) :- !,
-    C = c(K, G, LT, _, _), memberchk(relation(A, _, W, _, _), G),
-    (   \+ sans_sens_k(C, LT, r, W), K:exhaustif(sens(LT, r, W)) -> Fs = [exhaustif(sens(LT, r, W))] ; Fs = [] ).
-faits_cites(C, S, type(X, T), br(_, _, Ap), Fs) :- !, faits_cites(C, S, type(X, T), Ap, Fs).
+faits_cites(C, S, A, br(_, _, Ap), Fs) :- A \= nom(_, _), !, faits_cites(C, S, A, Ap, Fs).
 faits_cites(C, S, A, Ap, Fs) :-
     mot_cite(C, S, A, Ap, Cat, W, T, _, Lien), !, C = c(K, _, LT, _, _),
     (   Lien = couverture(_, _, Chs)
@@ -786,9 +782,9 @@ lien_de_branche(C, R, type(_, T), appui(E, E, _, Lien)) :-
     lien_lexical_valide(C, n, W, T, Lien),
     ( Lien = chemin(_, [S0]) -> true ; Lien = couverture(_, S0, Chs), memberchk([S0], Chs) ),     % aucun pas (D-R6)
     meme_synset_que_la_tete(C, R, W, S0).
-lien_de_branche(c(_, G, LT, LQ, _), _, relation(_, M, _), appui(A, _, _, Lien)) :-
-    LT == LQ, marque_relation(LT, M), memberchk(relation(A, _, M, _, _), G),
-    Lien == couverture(M, mot(LT, M), [[mot(LT, M)]]).                     % le mot même, sans table de sens
+lien_de_branche(C, _, relation(_, M, _), appui(A, _, _, Lien)) :-
+    C = c(_, G, LT, LQ, _), LT == LQ, marque_relation(LT, M), memberchk(relation(A, _, M, _, _), G),
+    lien_lexical_valide(C, r, M, M, Lien).                                 % § 9, A : les règles ordinaires des sens
 lien_de_branche(C, _, nom(_, Ks), appui(Ass, _, _, Lien)) :-
     C = c(_, G, _, _, _), memberchk(nom(Ass, _, Nom0, _), G), nom_lu_par_la_branche(G, Ass, Nom0, Nom),
     lien_de_la_forme(C, Nom, Ks, Lien).
@@ -824,7 +820,7 @@ complement_d_une_personne(c(_, G, LT, _, _), Cl) :-
 nom_incompatible_porte(C, Cl, Ks) :-
     C = c(K, G, LT, LQ, _),
     member(nom(A, E, Nom0, _), G), meme_classe(G, E, Cl), memberchk(polarite(A, pos), G),
-    ( Nom = Nom0 ; member(nom_sans_titre(A, Nom), G) ),
+    nom_lu_par_la_branche(G, A, Nom0, Nom),                                % § 9, C : la forme sans titre
     K:cle_de_nom(Nom, Clef),
     individus(C, LT, Clef, Is), Is \== [], individus_de(C, LQ, Ks, Js), Js \== [],
     \+ ( member(I, Is), member(J, Js), \+ couple_certain(C, I, J, _) ), !.

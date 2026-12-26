@@ -44,6 +44,12 @@ faits_k(mere_clos, [att(exhaustif(designe(en, 'DION')))|F]) :- faits_k(mere_ouve
 faits_k(bilingue, [ att(sens(fr, n, son, c_son)), att(exhaustif(sens(fr, n, son))), att(designe(fr, 'NOAH', i_noah)),
                     att(sens(fr, n, fils, c_son)), att(exhaustif(sens(fr, n, fils))) | F ]) :- faits_k(clos, F).
 faits_k(partiel, [lexique_partiel(en)|F]) :- faits_k(clos, F).
+% § 9, A : la marque a un sens dans K, déclaré non exhaustif, exhaustif, ou incertain
+faits_k(marque_sens, [att(sens(en, r, of, c_of))|F]) :- faits_k(clos, F).
+faits_k(marque_exh, [att(sens(en, r, of, c_of)), att(exhaustif(sens(en, r, of)))|F]) :- faits_k(clos, F).
+faits_k(marque_prop, [prop(sens(en, r, of, c_of))|F]) :- faits_k(clos, F).
+% § 9, C : la forme titrée d'un nom porté par la tête désigne un individu distinct, la forme sans titre non
+faits_k(roi, [att(designe(en, 'KING HAM', i_kh)), att(distincts(i_kh, i_ns, bible))|F]) :- faits_k(clos, F).
 % l'ordre des faits n'importe pas ; les K sont reconstruits sous un module par nom
 k(Nom, M) :-
     faits_k(Nom, F), atom_concat(m_dro_, Nom, M),
@@ -386,3 +392,36 @@ test(g_deux_branches_au_meme_x_verificateur) :-
     rejets(K, G, Q, P, Rs), assertion(Rs == [requete_mal_formee]).
 
 :- end_tests(dr_oracle_s9).
+
+% --- § 9 : A (la marque suit les règles ordinaires des sens), C (le contrôle des noms lit la forme sans titre) ---------
+
+lien_de_la_marque(P, L) :- P = preuve(_, _, _, _, Js, _), member(j(_, relation(_, _, _), appui(_, _, _, L)), Js), !.
+
+:- begin_tests(dr_oracle_s9_marque_et_titre).
+
+test(a_sens_non_exhaustif) :-
+    k(marque_sens, K), avec([], G), q_noe(Q), accord(K, G, Q, [P]), lien_de_la_marque(P, L),
+    assertion(L == couverture(of, c_of, [[c_of]])), hyps(P, Hs),
+    assertion(memberchk(hyp(inventaire_non_exhaustif, sens_inventorie(r1, of)), Hs)).
+test(a_sens_exhaustif) :-
+    k(marque_exh, K), avec([], G), q_noe(Q), accord(K, G, Q, [P]), lien_de_la_marque(P, L),
+    assertion(L == couverture(of, c_of, [[c_of]])), hyps(P, Hs),
+    assertion(\+ memberchk(hyp(_, sens_inventorie(r1, _)), Hs)).
+test(a_sens_incertain_hypothese_du_fait) :-
+    k(marque_prop, K), avec([], G), q_noe(Q), accord(K, G, Q, [P]), hyps(P, Hs),
+    assertion(member(hyp(_, connaissance(sens(en, r, of, c_of), _, _)), Hs)).
+test(a_lien_litteral_refuse_quand_k_a_un_sens) :-
+    k(marque_sens, K), avec([], G), q_noe(Q), preuves(K, G, Q, [preuve(I, V, R, S, J0, Hs)]),
+    maplist(litterale, J0, J), rejets(K, G, Q, preuve(I, V, R, S, J, Hs), Rs), assertion(memberchk(liens, Rs)).
+litterale(j(C, relation(X, M, Y), appui(A, E, P, _)), j(C, relation(X, M, Y), appui(A, E, P, L))) :- !,
+    L = couverture(M, mot(en, M), [[mot(en, M)]]).
+litterale(J, J).
+
+ham_titre(G) :-
+    avec([entite(e3, homme, p_5), nom(n3, e3, 'King Ham', p_6), nom_sans_titre(n3, 'Ham'), coref(e1, e3)], G).
+test(c_la_forme_titree_n_est_pas_lue) :- k(roi, K), ham_titre(G), q_noe(Q), accord(K, G, Q, Ps), assertion(Ps \== []),
+    statut(K, G, Q, S), assertion(S == etablie_sous_hypotheses).
+test(c_la_forme_sans_titre_est_lue) :- k(ham_clos, K), ham_titre(G), q_noe(Q), statut(K, G, Q, S),
+    assertion(S == inconnue), preuves(K, G, Q, Ps), assertion(Ps == []).
+
+:- end_tests(dr_oracle_s9_marque_et_titre).

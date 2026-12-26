@@ -361,24 +361,20 @@ positif(C, Cat, W, T) :-
     member(S0, Ss), atteint_sous(K, S0, Ns).
 
 % liens_lex(C, Cat, W, T, O, Liens) : les liens lien(Lien, Hypotheses, S0) d'un appui d'occurrence O, de mot W, vers T
-% l'inventaire des sens d'un mot W (NOYAU 0.4, points 9 et 13) : les hypothèses qu'il demande
-hyps_inventaire(C, Cat, W, O, Hs) :-
-    C = ctx(K, _, LT, _, _),
-    (   repli(C, LT, Cat, W)
-    ->  ( repli_ouvert(K, LT, Cat, W) -> Hs = [hyp(inventaire_non_exhaustif, sens_inventorie(O, W))] ; Hs = [] )
-    ;   I = sens(LT, Cat, W),
-        (   K:exhaustif(I) -> ( certain(C, exhaustif(I)) -> Hs = [] ; hyps_faits(C, [exhaustif(I)], Hs) )
-        ;   Hs = [hyp(inventaire_non_exhaustif, sens_inventorie(O, W))]
-        )
-    ).
 liens_lex(C, Cat, W, T, O, Liens) :-
-    C = ctx(_, _, LT, LQ, _), sens_k(C, LT, Cat, W, Ss), noeuds_k(C, LQ, Cat, T, Ns),
+    C = ctx(K, _, LT, LQ, _), sens_k(C, LT, Cat, W, Ss), noeuds_k(C, LQ, Cat, T, Ns),
     findall(S-P, ( member(S, Ss), chemin_canonique(C, Cat, W, T, Ns, S, P) ), SPs),
     (   length(Ss, N), length(SPs, N)
     ->  pairs_values(SPs, Chs),                                                        % R1 : la couverture
         findall(F, ( member(P, Chs), faits_chemin(C, Cat, W, T, P, Fs), member(F, Fs) ), Fs0), sort(Fs0, Fs1),
         hyps_faits(C, Fs1, Hk),
-        hyps_inventaire(C, Cat, W, O, He),
+        (   repli(C, LT, Cat, W)
+        ->  ( repli_ouvert(K, LT, Cat, W) -> He = [hyp(inventaire_non_exhaustif, sens_inventorie(O, W))] ; He = [] )
+        ;   I = sens(LT, Cat, W),
+            (   K:exhaustif(I) -> ( certain(C, exhaustif(I)) -> He = [] ; hyps_faits(C, [exhaustif(I)], He) )
+            ;   He = [hyp(inventaire_non_exhaustif, sens_inventorie(O, W))]
+            )
+        ),
         append(Hk, He, Hs0), sort(Hs0, Hs),
         findall(lien(couverture(W, S0, Chs), Hs, S0), member(S0, Ss), Liens)
     ;   findall(lien(chemin(W, P), Hs, S0),                                            % R2 : la lecture supposée
@@ -473,7 +469,7 @@ appui(C, S, A, pos) :-
     (   Lex = lex(Cat, W, T) -> positif(C, Cat, W, T)
     ;   Lex = nom(Cl, Ks) -> liens_nom(C, _, Cl, Ks, [_|_])
     ;   Lex = meme_sens(W, Tete, Tetes) -> once(lien_meme_sens(C, O, W, Tete, Tetes, _, _, _))
-    ;   true ).                                                     % litteral(L, M) : le mot même, déjà comparé par base
+    ;   true ).
 appui(C, S, A, neg) :- C = ctx(_, _, _, LQ, _), neg_q(C, LQ, S, A, certaine, _).
 
 % base(C, S, A, Mode, b(Assertion, Entite, Passage, Occurrence, B, Es, Vs, Lex)) : les appuis de la forme de A ;
@@ -517,10 +513,11 @@ base_branche(C, S, R, type(X, T), Mo, b(E, E, P, E, type(X, W), [E], [], meme_se
     val(S, X, Cl), member(entite(E, W, P), G), W \== nom_propre, dans_la_classe(G, E, Cl),
     qual(G, Mo, E, pos, represente),
     tete_admise(C, R, E, Cl).
-% relation(P, M, X) : le mot du texte, dans la langue de la requête (P-2) ; la tête E1 est présente, admise et au même
+% relation(P, M, X) : le mot du texte, dans la langue de la requête (P-2), lié à la marque par les règles ordinaires des sens
+% (§ 9, A) ; la tête E1 est présente, admise et au même
 % synset ; le complément E2 n'a pas à être présent (Q-2) et n'est pas coordonné ; la tête n'a pas d'autre relatum (P-7, c5)
 base_branche(C, S, R, relation(X, M, Y), Mo,
-             b(A, E1, P, A, relation(X, M, Y), [E1, E2], [], litteral(LT, M))) :-
+             b(A, E1, P, A, relation(X, M, Y), [E1, E2], [], lex(r, M, M))) :-
     C = ctx(_, G, LT, LQ, _), R = r(_, Tete, Tetes, _),
     LT == LQ, marque_relation(LT, M),
     val(S, X, R1), val(S, Y, R2),
@@ -586,12 +583,12 @@ complement_d_une_personne(C, Cl) :-
     \+ dans_la_classe(G, E1, Cl), dans_la_classe(G, E1, R1),
     member(tete_personne(E), G), dans_la_classe(G, E, R1), !.
 
-% D-R2 : un nom porté par la classe (assertion positive ; avec et sans titre de personne) désigne des individus tous
+% D-R2 : un nom porté par la classe (assertion positive ; lu sans son titre de personne, § 9 C) désigne des individus tous
 % certainement distincts de tous ceux des clés de la notation
 nom_porte_distinct(C, Cl, Ks) :-
     C = ctx(K, G, LT, LQ, _),
     member(nom(A, E, Nom0, _), G), dans_la_classe(G, E, Cl), memberchk(polarite(A, pos), G),
-    ( Nom = Nom0 ; member(nom_sans_titre(A, Nom), G) ),
+    nom_effectif(G, A, Nom0, Nom),
     K:cle_de_nom(Nom, Clef), dom_k(C, LT, Clef, Is), Is \== [],
     cibles_k(C, LQ, Ks, Js), Js \== [],
     forall(( member(I, Is), member(J, Js) ), distincts_certains(C, I, J, _)), !.
@@ -982,10 +979,6 @@ lien_de(C, nom(Cl, Ks), O, _, Lien, Hs, nomocc(O, Cl, Ks)) :-
     liens_nom(C, O, Cl, Ks, Liens), member(lien(Lien, Hs), Liens).
 lien_de(C, meme_sens(W, Tete, Tetes), O, B, Lien, Hs, occ(O, n, W, S0, B)) :-
     lien_meme_sens(C, O, W, Tete, Tetes, Lien, Hs, S0).
-% la marque de relation est comparée comme un mot, sans table de sens (P-2) ; les hypothèses ordinaires d'inventaire de l'atome
-% restent (D-R1, interface § 2.4)
-lien_de(C, litteral(L, M), O, B, couverture(M, mot(L, M), [[mot(L, M)]]), Hs, occ(O, r, M, mot(L, M), B)) :-
-    hyps_inventaire(C, r, M, O, Hs).
 lien_de(_, role, _, _, egal, [], nolex).
 
 % les combinaisons de candidats, dans l'ordre lexicographique des atomes ; la première qui satisfait les
