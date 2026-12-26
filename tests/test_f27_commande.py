@@ -77,8 +77,8 @@ def invariants_1_3(ligne):
         if ligne.get("interruption_diagnostique", "absent") is not None:
             v.append(f"ligne en erreur : interruption_diagnostique {ligne.get('interruption_diagnostique', 'absent')!r} au lieu de null (A-1)")
         return v
-    if ligne.get("protocole") != "1.7":      # deux rangs : la commande écrit la 1.7 (la 1.6 plus les rangs)
-        v.append(f"protocole {ligne.get('protocole')!r} au lieu de '1.7'")
+    if ligne.get("protocole") != "1.8":      # deux modes : la commande écrit la 1.8 (la 1.7 plus versions.second_rang)
+        v.append(f"protocole {ligne.get('protocole')!r} au lieu de '1.8'")
     for ch in ("complet", "complet_diagnostic"):
         if not isinstance(ligne.get(ch), bool):
             v.append(f"{ch} n'est pas un booléen : {ligne.get(ch)!r}")
@@ -236,7 +236,7 @@ def _code(notation, statut="etabli", etat="calculee", nec=True, complet=True, cd
 
 
 def _ligne(codes, complet=True, cd=True, interruption=None, diag=None, ecartes=(), sans=()):
-    return {"protocole": "1.7", "document": "d", "erreur": None, "complet": complet, "complet_diagnostic": cd,
+    return {"protocole": "1.8", "document": "d", "erreur": None, "complet": complet, "complet_diagnostic": cd,
             "interruption": interruption, "interruption_diagnostique": diag, "codes": codes, "ecartes": None if ecartes is None else list(ecartes),
             "diagnostic": {"sans_suffisante": None if sans is None else list(sans)}}
 
@@ -314,7 +314,7 @@ def test_verificateur_a1_refuse_la_completude_par_vacuite_et_les_formes_voisines
 def test_verificateur_a1_la_ligne_en_erreur_est_false_et_null():
     """SPEC § 7, A-1 : une ligne en erreur : complet_diagnostic false, interruption_diagnostique null."""
     erreur = {"code": "id_manquant", "champ": "id", "message": "m"}
-    bonne = {"protocole": "1.7", "document": "d", "erreur": erreur, "complet_diagnostic": False, "interruption_diagnostique": None}
+    bonne = {"protocole": "1.8", "document": "d", "erreur": erreur, "complet_diagnostic": False, "interruption_diagnostique": None}
     assert invariants_1_3(bonne) == []
     assert invariants_1_3({**bonne, "complet_diagnostic": True}) != []                                           # la baseline n'est pas celle d'une erreur
     assert invariants_1_3({**bonne, "interruption_diagnostique": {"cause": "budget", "necessaires_interrompues": 0}}) != []
@@ -465,10 +465,10 @@ def _lignes(sorties):
 
 
 @bout_en_bout
-def test_la_commande_ecrit_le_protocole_1_7(r1):      # deux rangs : la 1.7 ; les invariants 1.3 de ce fichier y restent vrais
+def test_la_commande_ecrit_le_protocole_1_8(r1):      # deux modes : la 1.8 ; les invariants 1.3 de ce fichier y restent vrais
     for k, (lignes, manif) in ((k, v) for k, v in r1.items() if k != "dossier"):
-        assert manif["protocole"] == "1.7", (k, manif["protocole"])
-        assert all(l["protocole"] == "1.7" for l in lignes), k
+        assert manif["protocole"] == "1.8", (k, manif["protocole"])
+        assert all(l["protocole"] == "1.8" for l in lignes), k
 
 
 @bout_en_bout
