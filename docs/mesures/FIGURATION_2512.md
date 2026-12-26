@@ -225,15 +225,24 @@ préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture
   buste », préinscrite, ne change rien (un témoin français : T = 13, E = 28,4, C2 fr 1,4 %).
 - **Verdict : non qualifiées. C'est un écart à la préinscription, que je nomme.** La règle préinscrite dit « si C1 à
   C6 tiennent, les trois règles sont qualifiées ». Sous la lecture littérale de la feuille E11, qu'elle fixait, elles
-  le seraient. Je ne l'applique pas, pour trois raisons. Les deux annotateurs indépendants, puis l'adjudication, ont
-  eux-mêmes signalé que leur réponse dépendait de cette convention. Sous l'autre lecture, C1 et C2 échouent nettement,
-  et non de peu. Choisir la lecture, résultats connus, reviendrait à l'ajuster aux sorties. L'écart va dans le sens
+  le seraient. L'auteur de l'écart est l'orchestrateur du fil « Distinguer figuré et simplement
+  mentionné », qui ne l'applique pas, pour trois raisons. Les deux annotateurs ont divergé sur deux éléments, et
+  l'adjudication a signalé que la réponse dépendait de cette convention. Sous l'autre lecture, C1 échoue nettement et C2
+  de peu (5,4 % et 5,2 % pour un seuil de 5 %). Choisir la lecture, résultats connus, reviendrait à l'ajuster aux sorties. L'écart va dans le sens
   prudent : les règles restent désactivées. Il est soumis à la propriétaire, avec la question de méthode : un code qui
   désigne le type de l'œuvre décrite, et non ce qu'elle montre, est-il juste ? Quelle que soit la réponse, l'activation
   demande en plus I-REFUTATION, hypothèses de doute comprises, et la disponibilité des référents retirés pour les
   propositions (spécification 1.7).
+- **Options soumises à la propriétaire.**
+  - (a) Le type de l'œuvre décrite n'est pas un contenu, ce qui est la lecture littérale. Les règles passent alors les
+    critères préinscrits, et leur activation reste soumise à la spécification 1.7.
+  - (b) Il en est un. Les règles échouent, et elles restent désactivées.
+  - (c) La question est laissée ouverte. Les règles restent désactivées, et une prochaine préinscription fixera la
+    convention avant toute mesure.
+
+  Recommandation de l'orchestrateur : (c), puis (a) ou (b) par une décision écrite au registre.
 - **Ce que la mesure apprend.** Les règles ne font plus que retirer : 0 ajout, et aucun statut renforcé, sur 787
-  notices neuves. La justesse des retraits dépend entièrement de la convention. En lecture littérale, 84 des
+  notices neuves. La justesse des retraits dépend fortement de la convention. En lecture littérale, 84 des
   97 retraits décidés de la meilleure case sont faux (86,6 %). Sous l'autre convention, il n'y en a plus qu'environ
   59 (61 %). Une bonne part de ce que les règles retirent est le type de l'œuvre elle-même.
 - **Sorties et jugements.** Archive interne `/mnt/project-files/figuration_2512/qualification15_2612.tar.xz`.
