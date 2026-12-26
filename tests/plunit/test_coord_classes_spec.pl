@@ -2259,6 +2259,20 @@ test(deux_rattachements_d_un_libelle_reel_decident_de_meme) :-
     findall(N-L, member(r(N, L, _, _), Faux), Ids),
     format(user_error, "coord_comitatif_metamorphique : ~d décisions qui dépendent du rattachement : ~q~n", [E, Ids]),
     assertion(E == 0).
+% général, deux genres tirés avec la même graine : paires à séparateur (même définition, abstention) et paires sans séparateur (tous les
+% termes exigés sous les deux rattachements)
+test(rattachements_tires_au_hasard) :-
+    graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
+    format(user_error, "coord_comitatif_metamorphique : graine ~d, ~d paires de chaque genre (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n",
+           [G, K]),
+    set_random(seed(G)),
+    findall(Pa, ( between(1, K, _), rattachement_tire(Pa) ), Pas0),
+    exclude([p(L, _, _, Ts, _, _, _)]>>lexicale(L, Ts), Pas0, Pas), assertion(Pas \== []),
+    findall(Ms, ( between(1, K, _), paire_sans_tiree(Ms) ), Mss0),
+    exclude([[m(L, _, _, _, Ts)|_]]>>lexicale(L, Ts), Mss0, Mss), assertion(Mss \== []),
+    append(Mss, Sans),
+    controle_rattachements(Pas),
+    controle_sans_abstention(Sans).
 % les cas nommés sans séparateur exigent tous les termes sous l'autre rattachement aussi
 test(le_cas_sans_separateur_rattache_autrement_exige_tous_les_termes, [forall(member(N-L, ['42B113'-en, '42B113'-fr, '11I4262'-en]))]) :-
     lire_avant([N]), avant(N, L, S0, _, _, _),
@@ -2275,6 +2289,10 @@ rattachement_tire(p(L, P, C, Ts, F1, F2, Genre)) :-
     random_member(L, [en, fr]), preposition(comitative, L, P),
     findall(a(A, B, Gr), paire_de_rattachements(A, B, Gr), As), random_member(a(F1, F2, Genre), As),
     random_member(C, [et, et, esperluette]),
+    vocabulaire(L, V), random_permutation(V, Perm), length(Ts, 4), append(Ts, _, Perm).
+paire_sans_tiree([m(L, P, F1, et, Ts), m(L, P, F2, et, Ts)]) :-
+    random_member(L, [en, fr]), preposition(comitative, L, P),
+    findall(A-B, paire_sans_abstention(A, B), As), random_member(F1-F2, As),
     vocabulaire(L, V), random_permutation(V, Perm), length(Ts, 4), append(Ts, _, Perm).
 
 % ================================================================================================================================
