@@ -279,12 +279,25 @@ Aucune probabilité dans la V1 : la décision est déterministe, fondée sur les
 |---|---|
 | Validité des codes émis (syntaxe, existence, parent) | 100 % |
 | Codes établis avec preuve complète et passages vérifiés | 100 % |
-| **Précision des codes établis**, par type de preuve certifié, jugée sur le texte | **≥ 95 %**, borne inférieure à 95 % de confiance ≥ 90 % (≈ 150 à 200 jugements par type) |
+| **Précision des codes établis**, par type de preuve certifié, jugée sur le texte | **borne inférieure de confiance à 95 % ≥ 95 %** (niveau A de QC-1b : au plus 4 erreurs sur 200 jugements indépendants) ; voir la note ci-dessous |
 | Paires minimales (§ 12.3) | 100 % des invariants critiques |
 | Déterminisme | sorties identiques à versions identiques |
 | Couverture | part des documents ayant au moins un code établi : mesurée et rapportée, sans seuil en V1 |
 | Rappel des candidats | rappel@N des codes que le texte permet de soutenir, en courbe selon le budget |
 | Qualité d'ensemble | H-F1 et F1 exact contre le catalogue, comparés à BM25 et à la version 0.2 |
+
+**Seuil de précision : valeur en vigueur et valeur d'origine.** Le 23/11, ce tableau demandait une précision d'au moins
+95 % avec une borne inférieure de confiance à 95 % d'au moins 90 % (environ 150 à 200 jugements par type). Les décisions
+de la propriétaire l'ont remplacé (`docs/REGISTRE_DECISIONS.md`) :
+- **QC-1b** (22/12) : deux niveaux. Le niveau **A**, celui de la V1, exige une borne inférieure de confiance à 95 % d'au
+  moins 0,95. Le niveau **B**, opérationnel, exige une borne d'au moins 0,92 (au plus 9 erreurs sur 200). Il ne doit pas
+  être présenté comme garantissant 95 %. Les intervalles tiennent compte des dépendances entre couples texte–notation et
+  des probabilités d'inclusion du plan d'échantillonnage ;
+- **QC-4** (25/12) : des planchers de rappel, de couverture et de volume s'ajoutent à la précision, pour 1 000 notices. Ce
+  sont 10 %, 25 % et 400 codes certifiés justes pour J1 (niveau B), 20 %, 45 % et 750 pour J2 (niveau B), puis 25 %, 55 %
+  et 1 000 pour la V1 (niveau A). Ils sont détaillés dans `docs/mesures/BANC_COMPARATIF_CODAGE_LIBRE.md`, § 7.6.
+
+Les jalons J1 et J2 de QC-4 ne sont pas ceux du § 14, qui datent de novembre.
 
 La précision des codes établis se juge **sur ce que le texte soutient**, par jugement à la main, et non par simple
 comparaison au catalogue : les catalogueurs ne s'accordent qu'à moitié, et un code juste absent du catalogue n'est pas
