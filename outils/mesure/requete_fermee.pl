@@ -107,6 +107,8 @@
         l'énonciateur n'est pas l'auteur.
     LECTURE DES CHAMPS : satisfait: null ne veut PAS dire « tous satisfaits » (le noyau ne le dit pas pour ce statut) ; atteignant: 0 sur un
     atome satisfait vient du repli sans sens (le noyau satisfait alors l'atome sans chemin depuis un sens de K, seul compté par atteignant).
+    satisfait: true se lit atome par atome : une ligne inconnue peut avoir tous ses atomes satisfaits pris isolément, quand ils ne le
+    sont pas ensemble (variables partagées : même référent, même événement) ; la liste des manquants ne nomme pas alors l'échec conjoint.
     Lancer avec LC_ALL=C.UTF-8 ; le K de E7 demande environ 6,6 Go au chargement (ulimit -v 9000000).  */
 :- module(requete_fermee, []).
 :- initialization(main, main).
