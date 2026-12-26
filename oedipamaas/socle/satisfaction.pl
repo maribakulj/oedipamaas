@@ -828,7 +828,8 @@ lien_neg(K, M, P, L, Cat, T, W, negation(Cl, Faits, Cat, T, W, L)) :-
 %   type    une tête admise (tete_admise/7), son mot lu dans un sens qui est un nœud de Tete ET d'une tête anglaise de Tetes
 %           (le même synset, D-R6), sans aucun pas ;
 %   relation  le mot de l'assertion est la marque de l'atome, lue mot(L, W) (P-2 : la branche est inerte si la langue du
-%           texte n'est pas celle de la requête) ; la tête E1 admise et de ce synset ; le relatum E2 non coordonné (P-7) ;
+%           texte n'est pas celle de la requête) ; la tête E1 admise, de ce synset et présente ; le relatum E2 non coordonné
+%           (P-7), qui peut n'être que mentionné : sa présence n'est pas demandée (P-6 amendé, § 8, Q-2) ;
 %   nom     du possesseur : le porteur peut n'être que mentionné (portee source, P-6) ; le nom sans son titre (D-R7), et
 %           seulement s'il est lu en entier (nom_incomplet/1 : il ne continue ni avant ni après ; §§ 7.2 à 7.4 de R-P).
 % L'appui négatif est celui de A.
@@ -839,11 +840,11 @@ appui_core(K, M, _, L, dr(r(Nb, Tete, Tetes, Ks), type(R, Tete)), pos, Q, appui(
 appui_core(K, M, _, L, dr(r(Nb, Tete, Tetes, Ks), relation(R1, Mq, R2)), pos, Q, appui(A, E1, P, Lien)) :-
     M:langues(LT, LQ), LT == LQ, L == LT,
     M:relation(A, E1, Mq, E2, P), M:classe(E1, R1), M:classe(E2, R2), \+ M:coordonne(E2),
-    qualifie(M, A, pos, represente, Q0), present(M, E1), present(M, E2),
+    qualifie(M, A, pos, represente, Q0), present(M, E1),
     tete_admise(K, M, E1, R1, Nb, Ks),
     M:entite(E1, W1, _), W1 \== nom_propre, once(lien_meme_synset(K, M, L, W1, Tete, Tetes, _)),
     Lien = couverture(Mq, mot(LT, Mq), [[mot(LT, Mq)]]),
-    effectif(M, Q0, [E1, E2], Q1), Q = Q1.
+    effectif(M, Q0, [E1], Q1), Q = Q1.
 appui_core(K, M, _, _, dr(_, nom(R, Ks)), pos, Q, appui(A, E, P, Lien)) :-
     nom_de_relatum(M, A, E, Nom, P), \+ M:nom_incomplet(A), M:classe(E, R),
     qualifie(M, A, pos, Ctx, Q), mentionne(Ctx), qualifie(M, E, pos, CtxE, _), mentionne(CtxE),
@@ -936,8 +937,8 @@ nom_de_l_appui(K, M, O, Lien, Nom) :-
     (   M:nom_sans_titre(O, N1), lien_nom_cle(Lien, C), \+ K:cle_de_nom(N0, C), K:cle_de_nom(N1, C) -> Nom = N1 ; Nom = N0 ).
 
 % tete_admise(+K, +M, +E, +Classe, +Nombre, +Ks) : la mention E peut être la tête d'une désignation relationnelle
-%   - le nombre de la notation (P-5) : au pluriel, un pluriel défini (Number=Plur, déterminant défini ou génitif, ni numéral
-%     ni partitif) ; au singulier, un singulier avec un déterminant défini ou un génitif, sans partitif ; un trait absent
+%   - le nombre de la notation (P-5 amendé, § 8, Q-1) : le Number de la tête est celui de la notation, avec un déterminant
+%     défini ou un génitif, sans partitif (la définitude décide : un numéral donne le cardinal de la somme) ; un trait absent
 %     laisse le nombre inconnu : pas admise ;
 %   - sans modifieur non subsectif (D-R6) ;
 %   - sa classe n'est pas elle-même le complément, par une marque de P-2, d'une autre entité figurée (P-6) ;
@@ -951,7 +952,7 @@ tete_admise(K, M, E, R, Nb, Ks) :-
 nombre_admis(M, E, Nb) :-
     once(M:nombre_grammatical(E, Nb)), \+ ( M:nombre_grammatical(E, N2), N2 \== Nb ),
     once(M:determination(E, _)),
-    ( Nb == pluriel -> \+ M:quantification(E, _) ; \+ M:quantification(E, partitif) ).
+    \+ M:quantification(E, partitif).
 modifiee_non_subsectivement(M, _, E) :- M:modifieur_non_subsectif(E), !.
 modifiee_non_subsectivement(M, LT, E) :-
     M:propriete(_, E, W, _), ressources_designation:modifieur_non_subsectif(LT, W), !.

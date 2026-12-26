@@ -1334,8 +1334,8 @@ options_de_lecture(Ctx, Doc, G, Os) :-
     mode_strict(Ctx, Doc, Strict),
     interpretation:ancrage_du_genre(G, Strict, A),
     (   getenv('OEDIPAMAAS_ANCRAGE', v2)
-    ->  Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), designation_relationnelle(true), variante_ancrage(v2)]
-    ;   Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), designation_relationnelle(true)]
+    ->  Os0 = [ancrage(A), recit_rapporte(true), designation_relationnelle(true), variante_ancrage(v2)]
+    ;   Os0 = [ancrage(A), recit_rapporte(true), designation_relationnelle(true)]
     ),
     (   experience_demandee(Ctx, Xp) -> append(Os0, [experience(Xp)], Os1) ; Os1 = Os0 ),
     (   figuration_demandee(Ctx, Fg) -> append(Os1, [figuration(Fg)], Os) ; Os = Os1 ).
