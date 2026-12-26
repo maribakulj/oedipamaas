@@ -30,6 +30,7 @@
 nom_wn(son). nom_wn(wife). nom_wn(daughter). nom_wn(martyr). nom_wn(head). nom_wn(god). nom_wn(table). nom_wn(round).
 nom_wn(travel). nom_wn(knight). nom_wn(friend). nom_wn(house). nom_wn(page).
 nom_wn(king). nom_wn(prophet). nom_wn(building). nom_wn(ark). nom_wn(young). nom_wn(person).   % § 7.3
+nom_wn(city). nom_wn(smith). nom_wn(tower). nom_wn(tour).                                     % § 7.4
 % le petit WOLF : les traductions françaises (mêmes synsets)
 traduction_wn(son, fils). traduction_wn(wife, femme). traduction_wn(wife, 'épouse'). traduction_wn(daughter, fille).
 traduction_wn(friend, ami). traduction_wn(friend, amie). traduction_wn(house, maison). traduction_wn(page, page).
@@ -436,7 +437,7 @@ genitif_de(Marque, X, R, [m(X, X, 'PROPN', 3, 'nmod:poss'), m(Marque, '\'s', 'PA
 
 lex(['SON OF FILIPPO', 'FILIPPO\'S SON', 'WIFE OF DION', 'DION\'S WIFE', 'SONS OF NOAH', 'NOAH\'S SONS',
      'DAUGHTERS OF ORION', 'FILLES D\'ORION', 'ORION\'S DAUGHTERS', 'FEMME DE DION', 'PROETUS\' DAUGHTERS',
-     'SWIFT, GULLIVER\'S TRAVELS']).
+     'SWIFT, GULLIVER\'S TRAVELS', 'MARTYRS OF MAROC']).
 
 :- begin_tests(rp_nom_complet, [setup(installer_lexique), cleanup(sans_lexique)]).
 
@@ -536,28 +537,54 @@ ajoutes_apres(Tete, X, Mots, Ns) :-
     apres_x(Tete, X, Mots, S), lex(L), ajoutes(L, T, S, Ns).
 % nom propre contigu : continue, sans aucun lien flat
 test(sept3_propre_contigu, [true(Ns == [])]) :- ajoutes_apres(sons, 'Noah', ['Webster'-'NOUN'-dep], Ns).
-% nom commun (« Ark »), titre (« Saint »), mot en minuscules (limite déclarée), mot d'une classe fermée : n'allongent pas
-test(sept3_voisin_sans_effet, [forall(member(F, ['Ark', ark, 'Saint', 'St.', webster, gathered, 'In', 'The'])),
+% nom commun en minuscules, titre (« Saint »), autre mot en minuscules (limite déclarée), mot d'une classe fermée :
+% n'allongent pas
+% v3.3 : la liste portait aussi 'Ark' (nom commun à majuscule) ; § 7.4 : il prolonge (sept4_majuscule)
+test(sept3_voisin_sans_effet, [forall(member(F, [ark, 'Saint', 'St.', webster, gathered, 'In', 'The'])),
                                true(Ns == ['sons of Noah'])]) :-
     ajoutes_apres(sons, 'Noah', [F-'PROPN'-flat], Ns).
-% la lettre du critère : un patronyme qui est aussi un nom commun de WordNet (« Smith ») ne prolonge pas le nom.
-% CONTRADICTION avec l'exemple « the daughters of Orion Smith » de la v3.2 (escaladée) : ce test constate le comportement
-test(sept3_patronyme_nom_commun_escalade,
-     [setup(assertz(wordnet:s(900001, 1, smith, n, 1, 5), R)), cleanup(erase(R)), true(Ns == ['daughters of Orion'])]) :-
-    morphologie:indexer, ajoutes_apres(daughters, 'Orion', ['Smith'-'PROPN'-flat], Ns).
-% un nom d'individu d'Iconclass qui est aussi un nom commun de WordNet (« John ») reste un nom
+% § 7.4 : du côté de X, hors tête de phrase, la majuscule prolonge le nom même si le mot est un nom commun de WordNet
+% v3.3 (sept3_patronyme_nom_commun_escalade) : Ns == ['daughters of Orion']
+test(sept4_majuscule, [forall(member(Tete-X-F, [daughters-'Orion'-'Smith', sons-'Noah'-'Ark', sons-'Noah'-'Young',
+                                                  wife-'Dion'-'King'])),
+                       true(Ns == [])]) :-
+    ajoutes_apres(Tete, X, [F-'NOUN'-dep], Ns).
+test(sept4_maroc_city, [true(Ns == [])]) :- ajoutes_apres(martyrs, 'Maroc', ['City'-'PROPN'-flat], Ns).
+% le même en minuscules : un nom commun, joint
+test(sept4_maroc_city_minuscule, [true(Ns == ['martyrs of Maroc'])]) :-
+    ajoutes_apres(martyrs, 'Maroc', [city-'NOUN'-compound], Ns).
+% un nom d'individu d'Iconclass qui est aussi un nom commun de WordNet (« John ») reste un nom, même en tête de phrase
+% v3.3 : le texte était « The sons of Noah John » ; hors tête de phrase l'individu ne décide plus (§ 7.4)
+jean_en_tete(Ns) :-
+    lex(L), ajoutes(L, 'John Noah\'s sons', [m('John', 'John', 'PROPN', 4, 'nmod:poss'), m('Noah', 'Noah', 'PROPN', 1, flat),
+                                             m('\'s', '\'s', 'PART', 1, case), m(sons, son, 'NOUN', 0, root)], Ns).
 test(sept3_individu_nom_commun,
      [setup(( assertz(wordnet:s(900002, 1, john, n, 1, 5), R4), morphologie:indexer,
               nom_wn_numero(person, I), assertz(wordnet:lexfile(I, 'noun.person'), R0),
               assertz(iconclass:n('11H(JOHN)'), R1), assertz(iconclass:enfant('11H(...)', '11H(JOHN)', 1), R2),
               assertz(iconclass:libelle('11H(...)', en, 'male persons (with NAME)'), R3), abolish_all_tables )),
       cleanup(( maplist(erase, [R0, R1, R2, R3, R4]), abolish_all_tables )), true(Ns == [])]) :-
-    ajoutes_apres(sons, 'Noah', ['John'-'PROPN'-flat], Ns).
-% le même sans la notation : « John » n'est qu'un nom commun de WordNet, il ne prolonge pas le nom
+    jean_en_tete(Ns).
+% le même sans la notation : « John » n'est qu'un nom commun de WordNet ; en tête de phrase, il ne prolonge pas le nom
 test(sept3_nom_commun_sans_individu,
      [setup(( assertz(wordnet:s(900002, 1, john, n, 1, 5), R), morphologie:indexer, abolish_all_tables )),
-      cleanup(( erase(R), abolish_all_tables )), true(Ns == ['sons of Noah'])]) :-
-    ajoutes_apres(sons, 'Noah', ['John'-'PROPN'-flat], Ns).
+      cleanup(( erase(R), abolish_all_tables )), true(Ns == ['Noah\'s sons'])]) :-
+    jean_en_tete(Ns).
+% § 7.4 : un nom commun à majuscule en tête de phrase ne prolonge pas le nom (un guillemet avant lui n'est pas un mot)
+test(sept4_tete_de_phrase, [forall(member(F, ['King', 'Young', 'Smith'])), true(Ns == ['Noah\'s sons'])]) :-
+    atomic_list_concat(['" ', F, ' Noah\'s sons'], T), lex(L),
+    ajoutes(L, T, [m('"', '"', 'PUNCT', 5, punct), m(F, F, 'PROPN', 3, compound), m('Noah', 'Noah', 'PROPN', 5, 'nmod:poss'),
+                   m('\'s', '\'s', 'PART', 3, case), m(sons, son, 'NOUN', 0, root)], Ns).
+% § 7.4 : hors tête de phrase, le même mot prolonge le nom ; « King » n'est pas un titre du § 6
+test(sept4_hors_tete, [forall(member(F, ['King', 'Young', 'Smith'])), true(Ns == [])]) :-
+    atomic_list_concat(['View of ', F, ' Noah\'s sons'], T), lex(L),
+    ajoutes(L, T, [m('View', view, 'NOUN', 0, root), m(of, of, 'ADP', 6, case), m(F, F, 'PROPN', 4, compound),
+                   m('Noah', 'Noah', 'PROPN', 6, 'nmod:poss'), m('\'s', '\'s', 'PART', 4, case),
+                   m(sons, son, 'NOUN', 1, nmod)], Ns).
+% § 7.4 : « du côté de X » seulement : après « X'S R », un nom commun à majuscule relié à X reste sans effet (§ 7.3)
+test(sept4_apres_r, [true(Ns == ['Noah\'s sons'])]) :-
+    genitif_de('\'s', 'Noah', sons, S0), append(S0, [m('Building', building, 'NOUN', 1, compound)], S),
+    lex(L), ajoutes(L, 'Noah\'s sons Building', S, Ns).
 % « O'Brien » est lu entier (mot_ferme/1 n'en lirait que « o »)
 test(sept3_apostrophe_interieure, [true(Ns == [])]) :- ajoutes_apres(sons, 'Noah', ['O\'Brien'-'PROPN'-flat], Ns).
 % particule suivie d'un mot de nom propre, avec au plus un article ; « d' » collé
@@ -571,9 +598,15 @@ test(sept3_particule_article, [true(Ns == [])]) :-
     lex(L), de(son, 'Filippo', [m(de, de, 'ADP', 7, case), m(la, le, 'DET', 7, det), m('Tour', 'Tour', 'PROPN', 4, nmod)], S),
     ajoutes(L, 'The son of Filippo de la Tour', S, Ns).
 % particule sans mot de nom propre : le nom ne continue pas
-test(sept3_particule_sans_nom, [forall(member(Mots, [[of-'ADP'-case, 'Ark'-'NOUN'-nmod], [of-'ADP'-case],
+% v3.3 : le premier cas était 'Ark' (à majuscule) ; § 7.4 : il prolonge (sept4_particule)
+test(sept3_particule_sans_nom, [forall(member(Mots, [[of-'ADP'-case, ark-'NOUN'-nmod], [of-'ADP'-case],
                                                      [de-'ADP'-case, ',' -'PUNCT'-punct]])),
                                 true(Ns == ['son of Filippo'])]) :-
+    ajoutes_apres(son, 'Filippo', Mots, Ns).
+% § 7.4 : après la particule, un nom commun à majuscule prolonge aussi le nom (lecture à confirmer)
+test(sept4_particule, [forall(member(Mots, [[of-'ADP'-case, 'Ark'-'NOUN'-nmod], [de-'ADP'-case, 'Tower'-'PROPN'-nmod],
+                                            ['d\''-'PROPN'-case, 'Tour'-'PROPN'-nmod], ['d’Tour'-'PROPN'-nmod]])),
+                       true(Ns == [])]) :-
     ajoutes_apres(son, 'Filippo', Mots, Ns).
 % « X'S R » : avant X, un mot de nom propre contigu continue le nom, sans lien flat ; un nom commun non
 test(sept3_avant_propre_contigu, [true(Ns == [])]) :-

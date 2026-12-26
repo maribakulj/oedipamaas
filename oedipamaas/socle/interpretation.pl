@@ -9,7 +9,7 @@
       un nom propre complément d'un autre par une particule, attesté par le lexique des noms joints de la base
       (« Joseph of Arimathaea » ; R-J), est joint à ce nom ; avec l'option noms_relationnels(true), une suite de mots qui
       forme un nom relationnel du lexique (« Noah's sons », « la femme de Dion » ; R-P3) nomme de plus le référent de la tête,
-      si le possesseur est un nom propre complet (§§ 7.2, 7.3, I-P6 : « the son of Filippo Lippi » n'est pas joint) ;
+      si le possesseur est un nom propre complet (§§ 7.2 à 7.4, I-P6 : « the son of Filippo Lippi » n'est pas joint) ;
       un titre (« saint », « Saint ») rattaché à un nom propre en devient la tête (« Saint Jérôme » : entite saint,
       nom Jérôme) ;
     - propriétés : adjectifs épithètes (amod), participes sans complément (« agenouillé », « kneeling »), attributs
@@ -611,8 +611,8 @@ jeton_de_tete(Ns, Tete, Sens, H) :-
     (   Sens == genitif -> last(Hs, H) ; Hs = [H|_] ).
 
 % § 7.2 (I-P6) : un nom propre du texte se lit en entier. La suite Ns n'est jointe que si le possesseur, tel qu'il est
-% écrit dans la forme (les jetons Xs), est un nom complet. La fin du nom se juge par les mots (§ 7.3), section « Où finit
-% le nom » ci-dessous. La ponctuation est un jeton : un nom qu'elle sépare n'est pas contigu ; la phrase de l'analyseur
+% écrit dans la forme (les jetons Xs), est un nom complet. La fin du nom se juge par les mots (§§ 7.3 et 7.4), section
+% « Où finit le nom » ci-dessous. La ponctuation est un jeton : un nom qu'elle sépare n'est pas contigu ; la phrase de l'analyseur
 % borne le nom.
 possesseur_complet(Ts, Ns, Sens) :-
     jetons_du_possesseur(Sens, Ns, Xs),
@@ -643,35 +643,54 @@ bornes_du_possesseur(lien, G, A, B) :-
     findall(E, ( member(L, [' of ', ' de ', ' du ', ' des ', ' d\'']), sub_atom(G, P, N, _, L), E is P + N ), Es),
     max_list(Es, A), atom_length(G, B).
 
-% --- Où finit le nom (§ 7.3) ----------------------------------------------------------------------------------------
+% --- Où finit le nom (§§ 7.3 et 7.4) --------------------------------------------------------------------------------
 %
-% Le nom continue si le mot voisin (après la suite jointe, ou avant X pour « X'S R ») est un mot de nom propre, contigu à
-% X ou relié à X par flat ou compound, quelle que soit son étiquette. Après la suite :
-%   - « R OF X » (la suite finit par X) : le mot suivant est contigu à X ; il continue aussi le nom s'il est une particule
-%     de nom joint suivie d'un mot de nom propre, avec au plus un article entre eux, comme dans R-J (« de Champaigne ») ;
-%   - « X'S R » (la suite finit par R) : le mot suivant ne compte que s'il est relié à X par flat ou compound (le « nom
-%     propre contigu » ne compte que du côté de X : « Noah's sons Shem » est une apposition).
-% Avant X (« X'S R ») : le mot précédent est contigu à X.
+% Deux critères, selon le côté du mot voisin.
+%   - Du côté de X (§ 7.4 : mot_du_cote_de_x/2) : après la suite « R OF X » (elle finit par X), ou avant X pour « X'S R ».
+%     Un mot à majuscule initiale, de classe ouverte, hors titre, prolonge le nom ; hors tête de phrase, même s'il est un
+%     nom commun de WordNet (« Orion Smith », « Maroc City ») ; en tête de phrase, la majuscule ne dit rien et le critère
+%     du § 6 reste (« King Dion's wife », « Young Noah's sons »).
+%   - De l'autre côté (§ 7.3 : mot_de_nom_propre/1, le critère du § 6) : après la suite « X'S R » (elle finit par R), le
+%     mot suivant ne compte que s'il est aussi relié à X par flat ou compound (le « nom propre contigu » ne compte que du
+%     côté de X : « Noah's sons Shem » est une apposition).
+% Après « R OF X », le nom continue aussi par une particule de nom joint suivie d'un mot du côté de X, avec au plus un
+% article entre eux, comme dans R-J (« de Champaigne »).
 nom_poursuivi_apres(Ts, Ns, Sens, Xs) :-
     last(Ns, t(S, I, _, _, _, _, _, _, _, _)), J is I + 1, jeton(Ts, S, J, N),
-    (   mot_de_nom_propre(N), ( Sens == lien -> true ; lie_au_nom(N, Xs) ) -> true
-    ;   Sens == lien, particule_puis_nom(Ts, N)
+    (   Sens == lien
+    ->  ( mot_du_cote_de_x(Ts, N) -> true ; particule_puis_nom(Ts, N) )
+    ;   mot_de_nom_propre(N), lie_au_nom(N, Xs)
     ).
 nom_poursuivi_avant(Ts, genitif, Xs) :-
     Xs = [t(S, I, _, _, _, _, _, _, _, _)|_], J is I - 1, jeton(Ts, S, J, P),
-    mot_de_nom_propre(P).
+    mot_du_cote_de_x(Ts, P).
 
-% un mot de nom propre au sens du § 6, comme le possesseur d'une forme (noms_relationnels:relationnel/4) : un mot écrit
-% avec une majuscule (limite déclarée du § 7.3 : « noah webster » n'est pas reconnu), ni titre, ni mot d'une classe
-% fermée, ni nom commun de WordNet (un nom d'individu d'Iconclass, « John », n'est pas un nom commun). La marque du
-% génitif n'est pas une partie du mot. Demande WordNet et la morphologie indexée (leur absence lève une erreur).
+% § 7.4 : le mot T, voisin de X, est employé comme nom propre. La marque du génitif n'est pas une partie du mot.
+mot_du_cote_de_x(Ts, T) :-
+    mot_sans_genitif(T, F),
+    mot_a_majuscule(F),
+    \+ est_titre(T),
+    (   en_tete_de_phrase(Ts, T) -> mot_propre(F) ; true ).
+
+% aucun mot (jeton qui porte une lettre ou un chiffre : un guillemet n'en est pas un) avant T dans sa phrase
+en_tete_de_phrase(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
+    \+ ( member(t(S, K, Fo, _, _, _, _, _, _, _), Ts), K < I, porte_un_mot(Fo) ).
+porte_un_mot(Fo) :- atom_codes(Fo, Cs), member(C, Cs), code_type(C, alnum), !.
+
+% un mot à majuscule initiale de classe ouverte : ni titre, ni mot d'une classe fermée. Le mot écrit sans majuscule n'est
+% pas reconnu (limite déclarée du § 7.3 : « noah webster »).
+mot_a_majuscule(F) :-
+    noms_relationnels:alphabetique(F), capitale(F),
+    \+ noms_relationnels:titre(F), \+ mot_clos(F).
+% un mot de nom propre au sens du § 6, comme le possesseur d'une forme (noms_relationnels:relationnel/4) : le précédent,
+% qui n'est pas un nom commun de WordNet (un nom d'individu d'Iconclass, « John », n'est pas un nom commun). Demande
+% WordNet et la morphologie indexée (leur absence lève une erreur).
 mot_de_nom_propre(T) :-
     mot_sans_genitif(T, F),
     mot_propre(F),
     \+ est_titre(T).
 mot_propre(F) :-
-    noms_relationnels:alphabetique(F), capitale(F),
-    \+ noms_relationnels:titre(F), \+ mot_clos(F),
+    mot_a_majuscule(F),
     \+ noms_relationnels:nom_commun(F, noms_joints:cle_d_individu_du_code).
 % un mot d'une classe fermée, ou une élision seule (« d' ») ; un mot à apostrophe intérieure (« O'Brien ») est lu entier :
 % noms_relationnels:mot_ferme/1 n'en lirait que le début
@@ -685,15 +704,16 @@ mot_sans_genitif(t(_, _, Fo, _, _, _, _, _, _, _), F) :-
     apostrophe_droite(Fo, F0),
     (   member(M, ['\'s', '\'S']), atom_concat(F1, M, F0), F1 \== '' -> F = F1 ; F = F0 ).
 
-% C est une particule de nom joint suivie d'un mot de nom propre ; « d' » peut être collé au nom (« d'Orléans »)
+% C est une particule de nom joint suivie d'un mot à majuscule du côté de X (jamais en tête de phrase : § 7.4) ; « d' »
+% peut être collé au nom (« d'Orléans »)
 particule_puis_nom(Ts, C) :-
     C = t(S, I, Fo, _, _, _, _, _, _, _), apostrophe_droite(Fo, F0),
     (   downcase_atom(F0, F), particule_de_nom_joint(F)
     ->  J is I + 1, jeton(Ts, S, J, A),
         (   article(A) -> K is J + 1, jeton(Ts, S, K, N) ; N = A ),
-        mot_de_nom_propre(N)
+        mot_du_cote_de_x(Ts, N)
     ;   sub_atom(F0, 0, 2, _, P), downcase_atom(P, 'd\''), sub_atom(F0, 2, _, 0, Nom), Nom \== '',
-        mot_propre(Nom)
+        mot_a_majuscule(Nom)
     ).
 
 % W fait partie du même nom qu'un jeton de X : l'un dépend de l'autre par flat ou compound, ou les deux sont des parties
