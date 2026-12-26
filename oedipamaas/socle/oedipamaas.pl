@@ -98,38 +98,30 @@ version_moteur('1.0.0-j1').
 % La séparation est sans changement de comportement : même ordre, mêmes gardes.
 charger_base(Base) :-
     (   current_predicate(iconclass:n/1) -> true
-    ;   charger_ressources(Base)
+    ;   charger_ressources(Base),
+        charger_morphologie
     ),
     preparer_t1t2.
 
-% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass, WordNet, la morphologie
-% (les noms communs : la fin du nom d'un possesseur, docs/CAMPAGNE_B_RP.md, § 7.3) et, s'il y est, le
-% lexique des noms joints. Ni l'index de T1/T2, ni la couche de sens n'y sont : ils ne sont pas chargés, et le module
+% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass, WordNet et, s'il y est, le
+% lexique des noms joints. Ni la
+% morphologie, ni l'index de T1/T2, ni la couche de sens n'y sont : ils ne sont pas chargés, et le module
 % raisonnement n'est pas nécessaire (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
 charger_ressources(Base) :-
     (   current_predicate(iconclass:n/1) -> true
     ;   forall(member(F, ['iconclass.qlf', 'wordnet.qlf']),
-               ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) )),
-        charger_morphologie
+               ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) ))
     ),
     charger_noms_joints(Base).
 
-% le lexique des noms joints par une particule (R-J, interpretation.pl) et des noms relationnels (R-P3) : chargé s'il est
-% dans la base ; un lexique de la base sans les noms relationnels (produit par un code antérieur) est refusé. Absent, rien n'est
+% le lexique des noms joints par une particule (R-J, interpretation.pl) : chargé s'il est dans la base. Absent, rien n'est
 % mis à sa place : le lecteur lève son erreur au premier texte qui le demande (interpretation:nom_joint_atteste/1) ; la
 % commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà
 % présent (un test qui le fournit) est gardé.
 charger_noms_joints(Base) :-
     (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
     ;   directory_file_path(Base, 'noms_joints_index.pl', F),
-        (   exists_file(F)
-        ->  load_files(F, [redefine_module(true)]),
-            (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
-            ;   throw(error(existence_error(noms_relationnels, F),
-                            context(charger_noms_joints/1, 'lexique sans noms relationnels (R-P3), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
-            )
-        ;   true
-        )
+        (   exists_file(F) -> load_files(F, [redefine_module(true)]) ; true )
     ).
 
 % la commande : le lexique est demandé au chargement, avant tout document
@@ -141,7 +133,7 @@ exiger_noms_joints(Base) :-
                     context(exiger_noms_joints/1, 'lexique des noms joints absent de la base : swipl outils/base/reconstruire_chaine.pl BASE (docs/INSTALLATION.md)')))
     ).
 
-% la morphologie (lecteur, T1/T2 et outils de compilation) : après WordNet, son index se construit au chargement
+% la morphologie (T1/T2 et outils de compilation) : après WordNet, son index se construit au chargement
 charger_morphologie :-
     module_property(oedipamaas, file(Ici)), file_directory_name(Ici, Dir),
     directory_file_path(Dir, 'morphologie.pl', Morpho),
@@ -623,14 +615,16 @@ charger_chemin(Ctx, Langues) :-
 
 mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 - T0) * 1000000) / 1000.0.
 
-% la base du noyau : ce que le lecteur et le noyau demandent (charger_ressources), le lexique du français, l'index des
-% requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par phase). Ni l'index de
-% T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas préparé.
+% la base du noyau : ce que le lecteur et le noyau demandent (charger_ressources), la morphologie (le lecteur juge les noms
+% communs : la fin du nom d'un possesseur, docs/CAMPAGNE_B_RP.md, § 7.3 ; charger_ressources ne la charge pas), le lexique du
+% français, l'index des requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par
+% phase). Ni l'index de T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas préparé.
 charger_noyau(Base) :- charger_noyau(Base, [], aucun).
 charger_noyau(Base, Langues) :- charger_noyau(Base, Langues, aucun).
 charger_noyau(Base, Langues, KInfo) :-
     controler_index_requetes(Base),
     charger_ressources(Base),
+    charger_morphologie_du_noyau,
     (   current_predicate(requetes_index:requete_compilee/8) -> true
     ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)]),
         charger_requetes(Base, _)
@@ -640,6 +634,12 @@ charger_noyau(Base, Langues, KInfo) :-
     codage:indexer,
     installer_mesures,
     echauffer_noyau(Langues, KInfo).
+
+% la morphologie du chemin du noyau, indexée une fois (un index vide ne compte pas : sujets:morphologie_exigee/0)
+charger_morphologie_du_noyau :-
+    (   predicate_property(morphologie:forme_connue(_, _), number_of_clauses(K)), K > 0 -> true
+    ;   charger_morphologie
+    ).
 
 % --- La chaîne de la base a été produite par le code chargé -----------------------------------------------------------------------
 %
@@ -1324,8 +1324,8 @@ options_de_lecture(Ctx, Doc, G, Os) :-
     get_dict(genre, Doc, G0), genre_de_lecture(Ctx, G0, G),
     mode_strict(Ctx, Doc, Strict),
     interpretation:ancrage_du_genre(G, Strict, A),
-    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), variante_ancrage(v2)]
-    ;   Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true)]
+    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os0 = [ancrage(A), recit_rapporte(true), variante_ancrage(v2)]
+    ;   Os0 = [ancrage(A), recit_rapporte(true)]
     ),
     (   experience_demandee(Ctx, Xp) -> append(Os0, [experience(Xp)], Os1) ; Os1 = Os0 ),
     (   figuration_demandee(Ctx, Fg) -> append(Os1, [figuration(Fg)], Os) ; Os = Os1 ).
