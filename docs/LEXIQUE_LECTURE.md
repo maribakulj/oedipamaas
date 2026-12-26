@@ -53,6 +53,15 @@ et se mesure.
   est présent dans la ressource, et qu'aucun mot ne s'y ajoute. Un autre vérifie qu'`interpretation.pl` ne contient
   plus ces mots.
 
+**Critère exécuté (26/12, sur la tête 2245c2cc contre main e210223f).** Les 288 textes de T-c5 du 25/12 sont passés
+quatre fois : main et la branche, sans `OEDIPAMAAS_SURETE` et avec ses sept options (`certain`, `citations`, `doute`,
+`modalites`, `negations`, `nombres`, `portees`). Les deux bras emploient la même base, une copie de
+`base_ref_2612b` acceptée périmée (`OEDIPAMAAS_INDEX_PERIME=accepter`), dont la revue de la PR #139 a montré que la
+reconstruction donne des index identiques à l'octet. 280 sorties sur 288 sont identiques, hors `couts_ms` et `versions`.
+Les 8 autres sont des documents interrompus par le délai d'un côté au moins. Relancés seuls avec un délai de 300 s, ils
+s'achèvent tous, et leurs sorties sont identiques dans les deux réglages. Les bancs de la CI passent. Les sorties sont
+archivées dans `/mnt/project-files/figuration_2512/lexique_288_2612.tar.xz`, à usage interne.
+
 ## 4. Étape B : des classes ouvertes tirées des ressources (après l'étape A, mesurée)
 
 - Les adjectifs d'absence, les verbes de présence et les modaux sont définis par des synsets racines de WordNet 3.0,
