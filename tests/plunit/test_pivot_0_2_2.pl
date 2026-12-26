@@ -1005,6 +1005,13 @@ forme_022([regle_pivot_dbnary(pivot_sens_a_sens_0_2_2), pivot_rang_2(cache)], "n
 forme_022([regle_pivot_dbnary(pivot_sens_a_sens_0_2_2), pivot_rang_2(visible_marque)], "passage_unique").
 forme_022([regle_pivot_dbnary(pivot_sens_a_sens_0_2_2)], "non_calcule").                    % limite : sans terme pivot_rang_2
 
+% sans second rang (§ 3 bis, ligne "sans_objet") : la règle 0.1, que le constructeur écrit avec pivot_rang_2(cache), et un
+% manifeste sans terme regle_pivot_dbnary
+forme_sans_second_rang([regle_pivot_dbnary(pivot_traduction_anglaise_0_1), pivot_rang_2(cache)]).
+forme_sans_second_rang([regle_pivot_dbnary(pivot_traduction_anglaise_0_1)]).              % limite : sans terme pivot_rang_2
+forme_sans_second_rang([pivot_rang_2(cache)]).
+forme_sans_second_rang([]).                                                                % limite : manifeste vide
+
 forme_fautive([regle_pivot_dbnary(pivot_sens_a_sens_0_2_3), pivot_rang_2(cache)]).
 forme_fautive([regle_pivot_dbnary(pivot_sens_a_sens_0_2_2), regle_pivot_dbnary(pivot_sens_a_sens_0_2_2), pivot_rang_2(cache)]).
 forme_fautive([regle_pivot_dbnary(pivot_sens_a_sens_0_2_2), pivot_rang_2(autre)]).
@@ -1013,6 +1020,8 @@ forme_fautive([regle_pivot_dbnary(pivot_sens_a_sens_0_2_2), pivot_rang_2(autre)]
 
 test(second_rang_d_un_k_0_2_2, [forall(forme_022(M, Att)), true(V == Att)]) :-
     k_jouet(k_p022_second, M, []), sortie_noyau:second_rang(k_p022_second, V).
+test(second_rang_d_un_k_sans_second_rang, [forall(forme_sans_second_rang(M)), true(V == "sans_objet")]) :-
+    k_jouet(k_p022_sans_rang_2, M, []), sortie_noyau:second_rang(k_p022_sans_rang_2, V).
 % négatif : aucun repli sur une valeur inconnue ou répétée (déjà vrai avant l'implémentation)
 test(second_rang_forme_fautive_est_une_erreur, [forall(forme_fautive(M)), true(R == erreur)]) :-
     k_jouet(k_p022_fautif, M, []),
