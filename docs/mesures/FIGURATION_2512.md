@@ -138,7 +138,7 @@ préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture
 
 **Ce que la mesure apprend.**
 - **Le retrait est juste.** Sur ces notices réelles, la meilleure case n'est précise qu'à 47 % en français et 30 % en
-  anglais, contre 97 à 100 % sur T-c5. Les règles en retirent 46 codes, dont 42 ou 43 faux. Elles perdent 3 ou 4 justes,
+  anglais. Sur les 400 textes de T-c5, avec tous les jugements E11, la même case vaut 61 % en français et 68 % en anglais (étape 0). Les 97 à 100 % d'abord obtenus sur les 288 textes retenus sont un artefact : en écartant les documents des 160 erreurs du diagnostic, on vide la case de ses faux. L'écart avec les notices réelles est significatif en anglais (p = 0,0003), mais pas en français (p = 0,33). Les règles en retirent 46 codes, dont 42 ou 43 faux. Elles perdent 3 ou 4 justes,
   soit moins de 1 % des justes de la case.
 - **Les règles ne sont pas purement soustractives.** L'option fait apparaître 945 codes absents de la référence, dans 50
   textes. 897 sont dans la case partielle × inclusion. Un texte relancé seul reproduit l'effet : ce n'est ni le temps
@@ -166,10 +166,13 @@ préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture
 
 ## Qualification préinscrite de F2 + F3 + F4 en 1.5 (écrite le 26/12, avant toute exécution)
 
-- **Textes.** Le corpus de la campagne B, moins les 241 textes de la PR #132 et les 1 200 des mesures ci-dessus. On prend
-  les 896 textes français qui restent et 300 textes anglais tirés au hasard (graine 20261227). Le tirage ne regarde
-  aucune sortie. Volume attendu, d'après la mesure précédente : environ 25 retraits jugeables dans la meilleure case en
-  français et 35 en anglais, assez pour C3.
+- **Textes** (amendé le 26/12 à 8 h UTC, avant toute exécution, d'accord avec le fil du banc). On tire parmi les textes
+  libres du registre `/mnt/project-files/corpus_dev_campagne_b/TEXTES_CONSOMMES.tsv` : 596 français et 1 163 anglais à
+  cet instant. Le tirage prend 348 français et 500 anglais au hasard (graine 20261227, sur la liste triée des
+  identifiants libres), et ne regarde aucune sortie. Ces textes sont inscrits au registre avant l'exécution. Les 248
+  français et 663 anglais restants sont réservés aux mesures suivantes, à commencer par celle du « et ». Volume attendu,
+  d'après la mesure précédente : environ 10 retraits jugeables dans la meilleure case en français et 55 en anglais. C3
+  demande 20 retraits, toutes langues réunies.
 - **Code.** Celui de main au moment de l'exécution, avec la 1.5 : la PR qui la porte doit être fusionnée. Les deux bras
   tournent sur le même code, la même base et le même K, l'un sans l'option, l'autre avec `--figuration f2,f3,f4`.
   Seuls comptent les codes du premier rang (mode opérationnel, arbitrage du 26/12, point 6).
