@@ -1,12 +1,13 @@
 /*  La portée, parties I et III : les propriétés, la non-régression et le lexique.
-    docs/PORTEE_NEGATION_MODALITE.md 0.7, § « Mise en œuvre de I et III » (« Propriétés », « Non-régression ») et
+    docs/PORTEE_NEGATION_MODALITE.md 0.8, § « Mise en œuvre de I et III » (« Propriétés », « Non-régression ») et
     « Décisions de l'implémentation » ; docs/LEXIQUE_LECTURE.md 1.4, « Classes ajoutées pour la portée ».
 
     1. Inclusion, les deux options ensemble : les appuis d'après, regroupés par classe de coréférence, sont inclus dans
        la réunion de ceux d'avant et des ajouts attendus de I-a et de I-c, écrits ici phrase par phrase ; là où ni I-a ni
        I-c ne s'applique, l'inclusion est stricte. Elle est vérifiée au niveau de l'assertion (entité par entité), et la
        coréférence à part : c'est plus exigeant que par classe. Les réfutations et les hypothèses de doute se vérifient
-       sur la sortie du noyau (test_portee_codes.pl).
+       sur la sortie du noyau (test_portee_codes.pl) ; 0.8 : sur les assertions, toute assertion niée d'avant reste, à
+       l'identique, titres compris (I-b et I-e ne la touchent pas, III non plus hors du partitif).
     2. Un générateur d'analyses, graine fixée 20261226 et graine variable OEDIPAMAAS_GRAINE_PORTEE (7 par défaut) ; les
        attendus sont calculés des paramètres de la phrase, d'après les règles de la spécification.
     3. Non-régression : sans les options, les assertions sont celles de main (donnees_portee/lecture_sans_option.pl,
@@ -87,12 +88,33 @@ attendue(Id, F, X, Y) :-
     ia(Id, Su, Gr), entites_du_mot(F, Id, Su, Ss), mots_presents(F, Id, Gr, Gs),
     ( memberchk(X, Ss), memberchk(Y, Gs) ; memberchk(Y, Ss), memberchk(X, Gs) ).
 
+% les assertions niées, repérées par leur contenu (les identifiants des propriétés et des relations peuvent bouger)
+nies(Fs, L) :-
+    findall(n(C, Q), ( contenu(Fs, A, C), qualif(Fs, A, Q), Q = q(neg, _, _) ), L0), sort(L0, L).
+contenu(Fs, E, entite(E, T)) :- member(entite(E, T, _), Fs).
+contenu(Fs, A, nom(E, N)) :- member(nom(A, E, N, _), Fs).
+contenu(Fs, A, propriete(E, P)) :- member(propriete(A, E, P, _), Fs).
+contenu(Fs, V, evenement(V, P)) :- member(evenement(V, P, _), Fs).
+contenu(Fs, A, relation(E1, R, E2)) :- member(relation(A, E1, R, E2, _), Fs).
+
 :- begin_tests(portee_inclusion, [setup(installer), cleanup(ranger)]).
 
 test(appuis_inclus, [forall(cas_de_portee(Id, _, _, _))]) :-
     lire(sans, Id, F0), lire(deux, Id, F),
     hors_attendu(Id, F0, F, Appuis, Corefs),
     assertion(Id-Appuis-Corefs == Id-[]-[]).
+
+% 0.8 : les assertions niées d'avant restent, avec leurs qualificatifs (ce qui porte les réfutations) ; seule exception,
+% le sujet du partitif nié corrigé
+test(assertions_niees_incluses, [forall(( cas_de_portee(Id, _, _, _), Id \== partitif_fr ))]) :-
+    lire(sans, Id, F0), lire(deux, Id, F),
+    nies(F0, N0), nies(F, N), subtract(N0, N, Perdues),
+    assertion(Id-Perdues == Id-[]).
+% la propriété n'est pas vide : des titres niés comptent parmi ces assertions
+test(des_titres_nies_sans_option) :-
+    findall(Id, ( cas_de_portee(Id, _, _, _), lire(sans, Id, F0), nies(F0, N0),
+                  ( memberchk(n(propriete(_, P), _), N0) ; memberchk(n(evenement(_, P), _), N0) ), lemme_de_titre(P) ), Ids),
+    assertion(Ids \== []).
 
 % témoin que la propriété n'est pas vide : avec les deux options, quelque chose change bien sur les phrases visées
 test(les_options_agissent, [forall(member(Id, [neg_fr, neg_en, this_en, autre_en, nodepfr, mais_fr, rep_fr]))]) :-
@@ -220,9 +242,12 @@ mot_entites(F, Texte, Mot, Es) :-
                  D2 < Fin, D < F2 ), Es0),
     sort(Es0, Es).
 
-sans_titre(Fs) :-
-    \+ ( member(propriete(_, _, P, _), Fs), lemme_de_titre(P) ),
-    \+ ( member(evenement(_, P, _), Fs), lemme_de_titre(P) ).
+sans_titre_non_nie(Fs) :-
+    \+ ( member(propriete(A, _, P, _), Fs), lemme_de_titre(P), \+ memberchk(polarite(A, neg), Fs) ),
+    \+ ( member(evenement(V, P2, _), Fs), lemme_de_titre(P2), \+ memberchk(polarite(V, neg), Fs) ).
+titres_nies(Fs, L) :-
+    nies(Fs, N),
+    findall(n(X, Q), ( member(n(X, Q), N), ( X = propriete(_, P) ; X = evenement(_, P) ), lemme_de_titre(P) ), L).
 
 % verifier_i(+Cas) : lève une assertion échouée avec la phrase et les paramètres
 verifier_i(C) :-
@@ -231,8 +256,12 @@ verifier_i(C) :-
     ( La == fr -> Su = personnage, Qui = 'Georges', Autre = 'Michel' ; Su = figure, Qui = 'George', Autre = 'Michael' ),
     mot_entites(F, Texte, Su, Ss), mot_entites(F, Texte, Qui, Gs),
     verifier_gen(C-Texte-presence, ( Ss = [_|_], Gs = [_|_] )),
+    nies(F0, Nies0), nies(F, Nies), subtract(Nies0, Nies, NiesPerdues),                            % 0.8 : réfutations
+    verifier_gen(C-Texte-assertions_niees_perdues(NiesPerdues), NiesPerdues == []),
     (   attribut(C)
-    ->  verifier_gen(C-Texte-titre, sans_titre(F)),                                                % I-e
+    ->  verifier_gen(C-Texte-titre_affirme, sans_titre_non_nie(F)),                                % I-e
+        titres_nies(F0, TN0), titres_nies(F, TN),
+        verifier_gen(C-Texte-titre_nie(TN0, TN), TN == TN0),                                       % I-e, 0.8
         (   nie(C)
         ->  forall(member(G, Gs),                                                                  % I-b
                    ( qualif(F, G, q(Pol, Mod, Por)), qualif(F0, G, q(Pol0, Mod0, Por0)),
@@ -410,6 +439,15 @@ test(formes_tirees, [forall(graine(_, G))]) :-
     forall(( member(La-Forme, [fr-copule, fr-passif, fr-epithete, en-copule, en-objet, en-epithete]),
              member(Nie, [nie, non_nie]) ),
            assertion(memberchk(La-Forme-Nie, L))).
+% et le tirage met bien, sur des groupes attribut, des titres niés et des titres affirmés (0.8 : I-e ne passe pas à vide)
+test(titres_nies_et_affirmes_tires, [forall(graine(_, G))]) :-
+    set_random(seed(G)),
+    findall(Pol,
+            ( between(1, 200, _), tirer(_, C), attribut(C), C = i(La, _, _, _, _, _, _, _), phrase_i(C, T, Ws),
+              lire_genere([], La, T, Ws, F0),
+              ( titres_nies(F0, [_|_]), Pol = nie ; \+ sans_titre_non_nie(F0), Pol = affirme ) ),
+            L0),
+    sort(L0, L), assertion(L == [affirme, nie]).
 % et le tirage met bien des adverbes de lieu et des « case » hors de P (0.7)
 test(exclusions_hors_de_p_tirees, [forall(graine(_, G))]) :-
     set_random(seed(G)),

@@ -1,5 +1,5 @@
 /*  La portée, parties I et III, sur les CODES : la commande publique, avec le K de production, passe 1.
-    docs/PORTEE_NEGATION_MODALITE.md 0.7, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
+    docs/PORTEE_NEGATION_MODALITE.md 0.8, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
     « Propriétés », « Non-régression ») et « Décisions de l'implémentation ». « Au premier rang » veut dire usage.rang 1.
     Les phrases sont celles de donnees_portee/arbres.pl (mêmes textes).
 
@@ -202,8 +202,9 @@ saint_apres_preposition(ndr_en, contient("(GEORGE)")).       saint_apres_preposi
 
 sortie_inchangee(unsaint_fr).  sortie_inchangee(asaint_en).                                    % I-d
 sortie_inchangee(rubens_fr).   sortie_inchangee(rubens_en).   sortie_inchangee(statue_en).     % hors de I
-sortie_inchangee(peint_fr).    sortie_inchangee(painted_en).  sortie_inchangee(arme_fr).       % passif, propriété
-sortie_inchangee(armed_en).    sortie_inchangee(quiarme_fr).  sortie_inchangee(whoarmed_en).
+sortie_inchangee(peint_fr).    sortie_inchangee(painted_en).                                   % passif
+sortie_inchangee(quiarme_fr).  sortie_inchangee(whoarmed_en).                                  % propriété niée
+% « saint Georges n'est pas armé » (arme_fr, armed_en) est hors de I : 0.8, aucun test ne fige sa lecture
 
 % --- les cas à précondition -------------------------------------------------------------------------------------------
 % cas_de(Test, Cas) ; precondition(Test, Cas) : ce que la sortie SANS l'option doit montrer ; corps(Test, Cas)
@@ -389,9 +390,8 @@ doutes(D, Hs) :-
                    sub_string(H, 0, _, _, "negation_autre") ), Hs0),
     sort(Hs0, Hs).
 
-% cas exceptés : le sujet d'un partitif nié corrigé. 0.6 excepte aussi les réfutations portées par un titre nié (I-e) :
-% sur les phrases de ces lots au titre nié, la sortie sans option n'en porte aucune (constaté le 26/12) ; aucune exception
-% n'est donc ajoutée pour elles, et leur disparition est fixée sur les assertions (test_portee_identite.pl)
+% cas exceptés : le sujet d'un partitif nié corrigé, et lui seul (0.8 : I-e ne touche pas une assertion niée, l'inclusion
+% des réfutations vaut pour elle)
 excepte(partitif_fr).
 excepte(doute4).
 
