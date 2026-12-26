@@ -15,9 +15,15 @@
                 outils/definitions/compiler_definitions.pl écrit ces mêmes termes) ;
         coupe   contrôle de sensibilité : celles de l'index, chaque groupe de plusieurs alternatives coupé en groupes séparés, sans
                 que rien ne les réunisse.
-    Toute entrée absente arrête la commande avec un code non nul.  */
+    Toute entrée absente arrête la commande avec un code non nul.
+
+        swipl aide_coord_classes.pl CODE BASE CAS SORTIE synthetique                                (lectures synthétiques)
+    CAS (fast_write) est une liste de cas(Id, N, L, Parties) ; Parties, des p(Langue, Rang, Genre, Net, Marques, Phrases) qui remplacent,
+    le temps du cas, toutes les parties de (N, Langue) dans libelles_lus:partie/7. Écrit la liste des avant(Id, Compilation, Definition)
+    du code sous CODE : la valeur « d'avant » d'une lecture synthétique, que l'index ne peut pas donner.  */
 :- set_prolog_flag(stack_limit, 4_294_967_296).
 :- initialization(main, main).
+:- use_module(library(prolog_wrap)).
 
 main([Code, Base, FPaires, Sortie, compiler]) :- !,
     forall(member(Rel, ['socle/oedipamaas', 'socle/requetes_iconclass']), charger_code(Code, Rel, [])),
@@ -26,6 +32,17 @@ main([Code, Base, FPaires, Sortie, compiler]) :- !,
     setup_call_cleanup(open(FPaires, read, E, [type(binary)]), fast_read(E, Paires), close(E)),
     findall(C, ( member(N-L, Paires), compiler_un(N, L, C) ), Cs),
     setup_call_cleanup(open(Sortie, write, S, [type(binary)]), fast_write(S, Cs), close(S)).
+main([Code, Base, FCas, Sortie, synthetique]) :- !,
+    forall(member(Rel, ['socle/oedipamaas', 'socle/definitions', 'socle/requetes_iconclass']), charger_code(Code, Rel, [])),
+    oedipamaas:charger_base(Base),
+    forall(member(F, [ressources, libelles_lus]), charger_fichier(Base, F)),
+    wrap_predicate(libelles_lus:partie(N, L, R, G, Net, Ms, Ph), aide_synthetique, Reel,
+                   (   nonvar(N), nonvar(L), user:partie_synthetique(N, L, _, _, _, _, _)
+                   ->  user:partie_synthetique(N, L, R, G, Net, Ms, Ph)
+                   ;   Reel )),
+    setup_call_cleanup(open(FCas, read, E, [type(binary)]), fast_read(E, Cas), close(E)),
+    findall(avant(Id, C, D), ( member(cas(Id, N1, L1, Parties), Cas), compiler_synthetique(N1, L1, Parties, C, D) ), Rs),
+    setup_call_cleanup(open(Sortie, write, S, [type(binary)]), fast_write(S, Rs), close(S)).
 main([Code, Base, Avant, Sortie, Mode]) :-
     forall(member(Rel-Imports, ['socle/oedipamaas'-[], 'socle/definitions'-[], 'k/sortes'-all, 'k/adaptateur_historique'-[],
                                 'typage/k_sans_casse'-[], 'typage/composes'-[], 'typage/adaptateur_iconclass'-[]]),
@@ -43,6 +60,16 @@ main([Code, Base, Avant, Sortie, Mode]) :-
     typage_adaptateur_iconclass:probleme_typage(Config, Unites, Extra),
     resume(Parents, Unites, Resume),
     setup_call_cleanup(open(Sortie, write, S, [type(binary)]), fast_write(S, resultat(Resume, Unites, Extra)), close(S)).
+
+:- dynamic partie_synthetique/7.
+compiler_synthetique(N, L, Parties, C, D) :-
+    retractall(partie_synthetique(_, _, _, _, _, _, _)),
+    forall(member(p(Lg, R, G, Net, Ms, Ph), Parties), assertz(partie_synthetique(N, Lg, R, G, Net, Ms, Ph))),
+    abolish_all_tables,
+    compiler_un(N, L, C),
+    ( definitions:definition(N, L, D0) -> D = D0 ; D = aucune ),
+    retractall(partie_synthetique(_, _, _, _, _, _, _)),
+    abolish_all_tables.
 
 compiler_un(N, L, C) :-
     (   catch(requetes_iconclass:compiler(N, L, C0), E, C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune))

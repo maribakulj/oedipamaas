@@ -22,6 +22,14 @@
           change pas.
       A4  les aspects d'un genre à gabarit sont hors domaine : inchangés (lu ici, d'après le contrat de la tâche : 48C30 reste inchangé).
       A6  aucune note sur une ligne non_prise_en_charge.      A7  pas de marqueur coordination_de_classe/2 dans Contraintes.
+    Compléments du 26/12 (AMENDEMENTS_v03.md, après REVUE_v03.md) :
+      A11 un genre dont la définition a des unités hors des termes coordonnés (aspects de gabarit, parenthèses, héritage) est
+          entièrement hors domaine : ligne inchangée, ni conjonction ni note (48C30, 48C90111 ; contre-exemple N9).
+      A12 un segment retiré d'une chaîne par A3 est traité comme juxtaposé, quel que soit son rattachement UD :
+          sanctuaire ou (Deucalion et Pyrrha) (91E73 fr).
+      A13 « X and sometimes Y » (coordinateur conjonctif dont un conjoint est sous une marque de fréquence ou de possibilité) :
+          partielle, raison coordination_sous_frequence (retrait seulement). Marques : les tables de F-5 a.
+      A14 le montage A2 anglais « punct_verbe » sortait du domaine (lu en scène) : corrigé.
       § 1 domaine : classe et genre, partie propre ; le reste (contexte avant « : », parenthèses, marques de fréquence, facultatif, gabarits,
           scènes, individus, récits, rubriques) ne change pas. § 4 : toute suffisante changée implique l'ancienne (inclusion.pl, K d30) ;
           indetermine est signalé ligne par ligne ; une suffisante devenue insatisfaisable est sûre mais signalée comme défaut antérieur.
@@ -48,12 +56,14 @@
     60). Graine et tailles sont écrites sur la sortie d'erreur.
 
     NON TRANCHÉ PAR LA SPÉCIFICATION, DONC SANS ATTENDU : la suffisante d'une ligne qui s'abstient (R3, A1, A2), hors « elle implique
-    l'ancienne » ; la definitions:definition/3 des notations à nom sur gabarit ; un marqueur de (b) qui porte sur une disjonction ; les mots
+    l'ancienne » et la forme d'A12 ; A13 pour un segment retiré qu'UD rattache par conj à la chaîne (91E73 fr : A12 le dit juxtaposé) ;
+    après A12, l'exigence conjointe des termes restants quand le coordinateur est parti avec le segment retiré (« horse, lion and
+    sometimes eagle » : le cheval seul) ; la definitions:definition/3 des notations à nom sur gabarit ; un marqueur de (b) qui porte sur une disjonction ; les mots
     de possibilité absents des tables de F-5 a (maybe, perhaps, possibly : 11P117 en, 73A36 en, 92L122 en) ; la note sur une ligne partielle ;
     une chaîne conj qui couvre les deux côtés d'un « et » que l'analyse n'étiquette pas cc.
 
     GROUPES (préfixe coord_) : registre, registre_compile ; reference ; definition (R1, R2, R4, § 1) ; disjonction (R2) ; requete (R1, R5, R6) ;
-    genre (R6) ; abstention (R3, A1, A2, A5) ; synthetique (R1 à R4, A5, lectures écrites par le test, générateur) ; incomplete (A1,
+    genre (R6) ; hors_termes (A11) ; retire (A12) ; sous_frequence (A13) ; abstention (R3, A1, A2, A5) ; synthetique (R1 à R4, A5, lectures écrites par le test, générateur) ; incomplete (A1,
     générateur) ; non_analysee (A2, générateur) ; frequence (A3, générateur) ; gabarit_de_genre (A4) ; balayage (A1, A2, A6, A7, exhaustif
     sur les classes et genres à « and » / « et » / « & ») ; forme (R1, R5, exhaustif) ; plafond (R5, F-28 R4) ; 11l61 (§ 4) ; inchanges
     (§ 1) ; metamorphique (R3, R4, R5, R6, § 4) ; typage (R7) ; determinisme.  */
@@ -78,7 +88,7 @@
 :- use_module(library(filesex)).
 :- encoding(utf8).
 
-:- dynamic base_chargee/0, avant_definition/3, avant_requete/6, avant_lu/1, avant_compile/1, echantillon_memo/3, synth_injecte/4,
+:- dynamic base_chargee/0, avant_definition/3, avant_requete/6, avant_lu/1, avant_compile/1, echantillon_memo/3, synth_injecte/7,
            essai_ajoute/1, typage_memo/1, code_avant_memo/1, dossier_temporaire/1.
 :- dynamic requetes_index:requete_compilee/8.
 
@@ -129,7 +139,8 @@ lire_les_cas :-
     findall(N, ( conj(N, _, _, _) ; inchange_cas(N, _, _) ; liste_ou(N, _, _, _, _) ; exige(N, _, _) ; paire(N, _, _, _)
                ; genre_coord(N, _, _) ; abstention(N, _, _) ; sans_abstention(N, _)
                ; frequence_entiere(N, _) ; non_exige_sous_frequence(N, _, _) ; aspect_de(N, _, _)
-               ; memberchk(N, ['43A343', '43C743', '49E32', '11L61']) ), Ns),
+               ; sous_frequence_reelle(N, _)
+               ; memberchk(N, ['43A343', '43C743', '49E32', '11L61', '91E73']) ), Ns),
     lire_avant(Ns).
 
 % un registre SANS la règle de coordination, pour la durée du but ; l'état d'avant est restauré
@@ -214,9 +225,9 @@ note_coord(renforcee(coordination_de_classe)).
 porte_la_note(Rs) :- note_coord(N), memberchk(N, Rs).
 nombre_de_notes(Rs, K) :- aggregate_all(count, ( member(R, Rs), R = renforcee(_) ), K).
 
-% les raisons de retrait : R3 (a, b, c), A1, A2
+% les raisons de retrait : R3 (a, b, c), A1, A2, A13
 raisons_de_retrait([portee_coordination_ambigue, coordination_sous_exception, coordination_figee,
-                    coordination_incomplete, coordination_non_analysee]).
+                    coordination_incomplete, coordination_non_analysee, coordination_sous_frequence]).
 raison_nommee(Nom, Rs) :- member(R, Rs), nonvar(R), functor(R, Nom, _), !.
 une_raison_de_retrait(Rs) :- raisons_de_retrait(Ns), member(Nom, Ns), raison_nommee(Nom, Rs), !.
 
@@ -646,19 +657,40 @@ marqueur(fr, que). marqueur(fr, sauf). marqueur(fr, 'excepté'). marqueur(fr, ho
 
 % lecture_synthetique(+Langue, +Jetons, :But) : la partie propre de l'hôte est la phrase synthétique pendant But
 % lectures_synthetiques(+[Langue-Jetons, ...], :But) : de même pour plusieurs langues à la fois
-:- meta_predicate lecture_synthetique(+, +, 0), lectures_synthetiques(+, 0).
+% lectures_de_parties(+Notation, +Parties, :But) : Parties = partie(Langue, Rang, Genre, Marques, Jetons) ; elles remplacent toutes les
+% parties de (Notation, Langue) pendant But
+:- meta_predicate lecture_synthetique(+, +, 0), lectures_synthetiques(+, 0), lectures_de_parties(+, +, 0).
 lecture_synthetique(L, Js, But) :- lectures_synthetiques([L-Js], But).
 lectures_synthetiques(LJs, But) :-
     hote(N),
+    findall(partie(L, 1, propre, [], Js), member(L-Js, LJs), Parties),
+    lectures_de_parties(N, Parties, But).
+lectures_de_parties(N, Parties, But) :-
+    parties_lues(Parties, Ps),
     setup_call_cleanup(
-        ( forall(member(L-Js, LJs), ( analyse(Js, Net, Ph), assertz(synth_injecte(N, L, Net, Ph)) )),
+        ( forall(member(p(L, R, G, Net, Ms, Ph), Ps), assertz(synth_injecte(N, L, R, G, Net, Ms, Ph))),
           wrap_predicate(libelles_lus:partie(N1, L1, R1, G1, Net1, Ms1, Ph1), coord_synthetique, Reel,
-                         (   nonvar(N1), nonvar(L1), user:synth_injecte(N1, L1, Net2, Ph2)
-                         ->  R1 = 1, G1 = propre, Net1 = Net2, Ms1 = [], Ph1 = Ph2
+                         (   nonvar(N1), nonvar(L1), user:synth_injecte(N1, L1, _, _, _, _, _)
+                         ->  user:synth_injecte(N1, L1, R1, G1, Net1, Ms1, Ph1)
                          ;   Reel )),
           abolish_all_tables ),
         once(But),
-        ( unwrap_predicate(libelles_lus:partie/7, coord_synthetique), retractall(synth_injecte(_, _, _, _)), abolish_all_tables )).
+        ( unwrap_predicate(libelles_lus:partie/7, coord_synthetique), retractall(synth_injecte(_, _, _, _, _, _, _)), abolish_all_tables )).
+parties_lues(Parties, Ps) :-
+    findall(p(L, R, G, Net, Ms, Ph), ( member(partie(L, R, G, Ms, Js), Parties), analyse(Js, Net, Ph) ), Ps).
+
+% la valeur d'AVANT de lectures synthétiques, en un seul sous-processus : avant_synthetique(+[cas(Id, N, L, Parties)], -[avant(Id, C, D)])
+avant_synthetique(Cas0, Avants) :-
+    findall(cas(Id, N, L, Ps), ( member(cas(Id, N, L, Parties), Cas0), parties_lues(Parties, Ps) ), Cas),
+    length(Cas, K), assertion(K > 0),
+    code_avant(Code), getenv('OEDIPAMAAS_BASE', Base),
+    tmp_file(coord_synth_cas, FC), tmp_file(coord_synth_avant, FS),
+    setup_call_cleanup(open(FC, write, W, [type(binary)]), fast_write(W, Cas), close(W)),
+    aide([Code, Base, FC, FS, synthetique], Pid), process_wait(Pid, St),
+    ( St == exit(0) -> true ; throw(error(compilation_synthetique_d_avant_en_echec(St), _)) ),
+    lire_resultat(FS, Avants),
+    delete_file(FC), delete_file(FS),
+    length(Avants, K1), assertion(K1 == K).
 
 termes_de(Js, Termes) :- findall(T, member(j(T, T, 'NOUN', _, _), Js), Termes).
 
@@ -898,21 +930,31 @@ tirer_casse(L, Type, Coord, Termes, Pos) :-
 % couvre X et Y, pas le troisième terme.
 % ================================================================================================================================
 
-sans_conj(nmod, C, [X, Y], [j(X, X, 'NOUN', 3, nmod), j(C, C, 'CCONJ', 3, cc), j(Y, Y, 'NOUN', 0, root)]).
-sans_conj(punct_verbe, C, [X, Y], [j(X, X, 'NOUN', 3, nsubj), j(C, C, 'CCONJ', 1, punct), j(Y, Y, 'VERB', 0, root)]).
-sans_conj(appos, C, [X, Y], [j(X, X, 'NOUN', 0, root), j(C, C, 'CCONJ', 3, cc), j(Y, Y, 'NOUN', 1, appos)]).
-sans_conj(dep, C, [X, Y], [j(X, X, 'NOUN', 0, root), j(C, C, 'CCONJ', 3, cc), j(Y, Y, 'NOUN', 1, dep)]).
-sans_conj(chaine_partielle, C, [X, Y, Z], [j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 3, punct), j(Y, Y, 'NOUN', 1, conj),
-                                           j(C, C, 'CCONJ', 5, cc), j(Z, Z, 'NOUN', 1, dep)]).
+% sans_conj(+Langue, +Forme, +Coordinateur, ?Termes, -Jetons)
+sans_conj(_, nmod, C, [X, Y], [j(X, X, 'NOUN', 3, nmod), j(C, C, 'CCONJ', 3, cc), j(Y, Y, 'NOUN', 0, root)]).
+% A14 : la forme de 12A73 fr (« et » en punct, second terme lu comme un verbe). En anglais, un VERB fait du libellé une scène, hors du
+% domaine (§ 1) : le second terme reste un nom, le « and » reste en punct et aucune chaîne conj n'existe
+sans_conj(fr, punct_verbe, C, [X, Y], [j(X, X, 'NOUN', 3, nsubj), j(C, C, 'CCONJ', 1, punct), j(Y, Y, 'VERB', 0, root)]).
+sans_conj(en, punct_verbe, C, [X, Y], [j(X, X, 'NOUN', 3, nsubj), j(C, C, 'CCONJ', 1, punct), j(Y, Y, 'NOUN', 0, root)]).
+sans_conj(_, appos, C, [X, Y], [j(X, X, 'NOUN', 0, root), j(C, C, 'CCONJ', 3, cc), j(Y, Y, 'NOUN', 1, appos)]).
+sans_conj(_, dep, C, [X, Y], [j(X, X, 'NOUN', 0, root), j(C, C, 'CCONJ', 3, cc), j(Y, Y, 'NOUN', 1, dep)]).
+sans_conj(_, chaine_partielle, C, [X, Y, Z], [j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 3, punct), j(Y, Y, 'NOUN', 1, conj),
+                                              j(C, C, 'CCONJ', 5, cc), j(Z, Z, 'NOUN', 1, dep)]).
 
 cas_a2(L, Forme, Termes, Js) :-
     member(L-Forme-Coord, [en-nmod-et, fr-nmod-et, en-punct_verbe-et, fr-punct_verbe-et, en-appos-et, fr-appos-et, en-dep-et, fr-dep-et,
                            en-chaine_partielle-et, fr-chaine_partielle-et, en-nmod-esperluette, fr-dep-esperluette]),
     coordinateur_conjonctif(L, Coord, C), vocabulaire(L, V),
-    once(sans_conj(Forme, C, Termes, Js)), append(Termes, _, V).
+    once(sans_conj(L, Forme, C, Termes, Js)), append(Termes, _, V).
+
+% témoin de domaine (§ 1) : le montage est une classe ou un genre ; sinon la raison n'est pas due et le test ne prouverait rien
+dans_le_domaine(L, Js) :-
+    hote(N), lecture_synthetique(L, Js, definitions:type_libelle(N, T)),
+    ( memberchk(T, [classe, genre]) -> true ; format(user_error, "montage hors domaine (~w) : ~w ~q~n", [T, L, Js]), fail ).
 
 :- begin_tests(coord_non_analysee, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
+test(le_montage_reste_dans_le_domaine, [forall(cas_a2(L, _, _, Js))]) :- assertion(dans_le_domaine(L, Js)).
 test(et_sans_chaine_conj, [forall(cas_a2(L, _, Termes, Js))]) :-
     controle_retrait_jetons(L, Js, Termes, coordination_non_analysee).
 % négatif : « sand » contient « and » sans être un coordinateur
@@ -928,6 +970,7 @@ test(et_non_analyses_tires_au_hasard) :-
     findall(c(L, Forme, Termes, Js), ( between(1, K, _), tirer_sans_conj(L, Forme, Termes, Js) ), Cas),
     forall(( member(c(L, Forme, Termes, Js), Cas), \+ lexicale(L, Termes) ),
            ( format(user_error, "  ~w ~w ~w~n", [L, Forme, Termes]),
+             assertion(dans_le_domaine(L, Js)),
              controle_retrait_jetons(L, Js, Termes, coordination_non_analysee) )).
 
 :- end_tests(coord_non_analysee).
@@ -935,7 +978,7 @@ test(et_non_analyses_tires_au_hasard) :-
 tirer_sans_conj(L, Forme, Termes, Js) :-
     random_member(L, [en, fr]), random_member(Forme, [nmod, punct_verbe, appos, dep, chaine_partielle]),
     random_member(Coord, [et, et, esperluette]), coordinateur_conjonctif(L, Coord, C),
-    vocabulaire(L, V), random_permutation(V, P), once(sans_conj(Forme, C, Termes, Js)), append(Termes, _, P).
+    vocabulaire(L, V), random_permutation(V, P), once(sans_conj(L, Forme, C, Termes, Js)), append(Termes, _, P).
 
 % ================================================================================================================================
 % A3 : les régions marquées par une fréquence (F-5 a, docs/NECESSAIRE_SEPAREE.md, § 2.3) sont hors domaine : leur coordination ne change
@@ -991,8 +1034,8 @@ test(sans_marqueur_la_coordination_est_exigee, [forall(member(L, [en, fr]))]) :-
 :- end_tests(coord_frequence).
 
 % ================================================================================================================================
-% A4 : les genres à gabarit. 48C30 et 48C90111 restent inchangés (aussi dans inchange_cas). Test séparé, valable quelle que soit la
-% lecture de A4 (ligne entière ou aspects seuls) : chaque aspect vaut ce qu'il valait avant.
+% A4, A11 : les genres à gabarit. 48C30 et 48C90111 restent inchangés (aussi dans inchange_cas) : suffisante, nécessaire, statut et
+% raisons. Et chaque aspect vaut ce qu'il valait avant.
 % ================================================================================================================================
 
 aspect_de('48C30', en, genre(arts)).
@@ -1007,14 +1050,277 @@ classe_d_inclusion(L, Q1, Q2, C) :- incluse_essai(L, Q1, Q2, R), functor(R, C, _
 
 test(le_genre_a_gabarit_est_inchange, [forall(member(N-L, ['48C30'-en, '48C30'-fr, '48C90111'-en, '48C90111'-fr]))]) :-
     lire_avant([N]), controle_inchange(N, L),
-    avant(N, L, S0, Ne0, St0, _), suffisante(N, L, S, Ne, St, Rs),
-    assertion(S-Ne =@= S0-Ne0), assertion(St == St0), nombre_de_notes(Rs, K), assertion(K == 0).
+    avant(N, L, S0, Ne0, St0, Rs0), suffisante(N, L, S, Ne, St, Rs),
+    assertion(S-Ne =@= S0-Ne0), assertion(St == St0), assertion(Rs =@= Rs0), nombre_de_notes(Rs, K), assertion(K == 0).
 test(l_aspect_vaut_ce_qu_il_valait, [forall(aspect_de(N, L, A))]) :-
     lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, _, _),
     classe_d_inclusion(L, requete(ref, A), S0, C0), classe_d_inclusion(L, requete(ref, A), S, C),
     assertion(C == C0).
 
 :- end_tests(coord_gabarit_de_genre).
+
+% ================================================================================================================================
+% A11 : un genre dont la définition a des unités hors des termes coordonnés (aspects de gabarit, parenthèses, héritage) est entièrement
+% hors domaine : ligne inchangée (définition, suffisante, nécessaire, statut, raisons), ni conjonction ni note. Contre-exemple N9 de
+% REVUE_v03.md : « landscapes and seascapes » avec l'aspect « portraits ».
+% ================================================================================================================================
+
+lignes_hors_termes(Ls) :-
+    findall(N-L, ( libelles_lus:partie(N, L, 1, _, _, _, _), definitions:type_libelle(N, genre), a_un_coordinateur_conjonctif(N, L) ), Ps0),
+    sort(Ps0, Ps), pairs_keys(Ps, Ns), lire_avant(Ns),
+    findall(N-L, ( member(N-L, Ps), genre_hors_termes(N, L) ), Ls).
+
+ligne_inchangee(N-L) :-
+    avant_def(N, L, D0), definition_de(N, L, D),
+    avant(N, L, S0, Ne0, St0, Rs0), suffisante(N, L, S, Ne, St, Rs),
+    (   D =@= D0, q(S, Ne, St, Rs) =@= q(S0, Ne0, St0, Rs0), nombre_de_notes(Rs, 0) -> true
+    ;   format(user_error, "coord_hors_termes : ~w ~w : avant ~q~n  après ~q~n", [N, L, q(D0, S0, Ne0, St0, Rs0), q(D, S, Ne, St, Rs)]), fail ).
+
+% hors_termes(+Source, +Langue, +W1, +W2, +A, -Hote, -Parties) : « W1 and W2 » et une unité A hors des termes
+hors_termes(aspect, L, W1, W2, A, '48C30', [partie(L, 1, propre, [], J), partie(L, 2, gabarit, [], [j(A, A, 'NOUN', 0, root)])]) :-
+    simple(L, [et], [W1, W2], J).
+hors_termes(parenthese, L, W1, W2, A, '48C30', [partie(L, 1, propre, [facultatif(T)], J)]) :- atom_string(A, T), simple(L, [et], [W1, W2], J).
+% héritage : 91B1112 (« love-affairs of Saturn ») hérite de la personne de Saturne. Le type se lit sur la partie anglaise : pour le
+% français, la même coordination est aussi placée en anglais
+hors_termes(heritage, en, W1, W2, _, '91B1112', [partie(en, 1, propre, [], J)]) :- simple(en, [et], [W1, W2], J).
+hors_termes(heritage, fr, W1, W2, _, '91B1112', [partie(en, 1, propre, [], Je), partie(fr, 1, propre, [], J)]) :-
+    simple(en, [et], [landscape, seascape], Je), simple(fr, [et], [W1, W2], J).
+% le témoin : la même coordination sans rien hors des termes
+hors_termes(rien, L, W1, W2, _, '48C30', [partie(L, 1, propre, [], J)]) :- simple(L, [et], [W1, W2], J).
+
+mots_de_genre(en, [landscape, seascape, portrait, view, cityscape, townscape, panorama]).
+mots_de_genre(fr, [paysage, marine, vue, 'représentation', portraiture]).
+
+% controle_hors_termes(+[h(Source, Langue, W1, W2, A)]) : l'avant en un seul sous-processus, puis chaque cas
+controle_hors_termes(Hs) :-
+    findall(cas(I, N, L, P), ( nth1(I, Hs, h(S, L, W1, W2, A)), once(hors_termes(S, L, W1, W2, A, N, P)) ), Cas),
+    avant_synthetique(Cas, Avants),
+    forall(nth1(I, Hs, H), ( memberchk(avant(I, C0, D0), Avants), memberchk(cas(I, N, L, P), Cas), juger_hors_termes(H, N, L, P, C0, D0) )).
+
+% (le domaine est celui de la définition d'avant, def(genre, …))
+juger_hors_termes(h(Source, L, W1, W2, A), N, L, Parties, compilation(_, _, _, S0, Ne0, St0, Rs0, _), D0) :-
+    lectures_de_parties(N, Parties, ( definition_de(N, L, D), suffisante(N, L, S, Ne, St, Rs) )),
+    format(user_error, "  ~w ~w ~w ~w ~w : avant ~w, après ~w ~q~n", [Source, L, W1, W2, A, St0, St, Rs]),
+    assertion(D0 = def(genre, _, _, _, _)), D0 = def(_, E0, _, _, _), length(E0, K0),
+    (   Source == rien                                                 % témoin : sans unité hors des termes, la conjonction et la note
+    ->  assertion(K0 == 1),
+        assertion(porte_la_note(Rs)),
+        forall(member(W, [W1, W2]), assertion(n_implique_pas_formule(L, N, genre(W), S)))
+    ;   assertion(K0 >= 2),                                            % témoin : il y a bien une unité hors des termes
+        assertion(D =@= D0),
+        assertion(q(S, Ne, St, Rs) =@= q(S0, Ne0, St0, Rs0)),
+        nombre_de_notes(Rs, K), assertion(K == 0),
+        forall(member(W, [W1, W2]), assertion(implique_formule(L, N, genre(W), S))),      % ni conjonction
+        (   memberchk(Source, [aspect, parenthese]) -> assertion(implique_formule(L, N, genre(A), S)) ; true )
+    ).
+
+implique_formule(L, N, F, Q) :- incluse_essai(L, requete(N, F), Q, R), R == oui.
+n_implique_pas_formule(L, N, F, Q) :- incluse_essai(L, requete(N, F), Q, R), R = non(_).
+
+tirer_hors_termes(h(Source, L, W1, W2, A)) :-
+    random_member(L, [en, fr]), random_member(Source, [aspect, parenthese, heritage]),
+    mots_de_genre(L, V), random_permutation(V, [W1, W2, A|_]).
+
+:- begin_tests(coord_hors_termes, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+test(temoin_les_mots_de_genre_ne_forment_aucun_mot_compose) :-
+    findall(L-X-Y, ( mots_de_genre(L, V), member(X, V), member(Y, V), X \== Y, paire_reunie(L, X, Y) ), Ps),
+    assertion(Ps == []).
+% exhaustif sur la base : tous les genres à « and » / « et » dont la définition a des unités hors des termes
+test(les_genres_reels_hors_termes_sont_inchanges) :-
+    lignes_hors_termes(Ls), length(Ls, K), format(user_error, "coord_hors_termes : ~d lignes~n", [K]),
+    assertion(K >= 50), assertion(memberchk('48C30'-en, Ls)), assertion(memberchk('11B21'-en, Ls)),     % aspects et parenthèses
+    exclude(ligne_inchangee, Ls, Faux), assertion(Faux == []).
+test(n9_genre_a_aspect_inchange) :-
+    controle_hors_termes([h(aspect, en, landscape, seascape, portrait), h(aspect, fr, paysage, marine, vue)]).
+test(genre_a_parenthese_inchange) :-
+    controle_hors_termes([h(parenthese, en, landscape, seascape, portrait), h(parenthese, fr, paysage, marine, vue)]).
+test(genre_a_heritage_inchange) :-
+    controle_hors_termes([h(heritage, en, landscape, seascape, aucun), h(heritage, fr, paysage, marine, aucun)]).
+% négatif (N10) : sans unité hors des termes, le genre est bien du domaine
+test(genre_sans_unite_hors_des_termes_est_conjoint) :-
+    controle_hors_termes([h(rien, en, landscape, seascape, aucun), h(rien, fr, paysage, marine, aucun)]).
+test(genres_hors_termes_tires_au_hasard) :-
+    graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
+    format(user_error, "coord_hors_termes : graine ~d, ~d cas (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n", [G, K]),
+    set_random(seed(G)),
+    findall(H, ( between(1, K, _), tirer_hors_termes(H) ), Hs),
+    controle_hors_termes(Hs).
+
+:- end_tests(coord_hors_termes).
+
+% ================================================================================================================================
+% A12 : un segment retiré d'une chaîne par A3 est traité comme juxtaposé, quel que soit son rattachement UD : Z ou (X et Y).
+% L'attendu est composé des disjoints de la suffisante d'AVANT (l'union), jamais d'une sortie du code testé.
+% ================================================================================================================================
+
+% le disjoint de l'union d'avant qui porte le terme ; l'union a exactement trois disjoints
+disjoint_de(requete(_, ou(Ds)), Atome, D) :-
+    length(Ds, 3), include({Atome}/[X]>>porte(X, Atome), Ds, [D]).
+porte(D, type(W)) :- sub_term(type(_, W1), D), W1 == W, !.
+porte(D, nom(K)) :- sub_term(nom(_, Ks), D), memberchk(K, Ks), !.
+
+forme_retiree(S0, Id, AX, AY, AZ, requete(Id, ou([DZ, et([DX, DY])])), DX, DY, DZ) :-
+    disjoint_de(S0, AX, DX), disjoint_de(S0, AY, DY), disjoint_de(S0, AZ, DZ).
+
+controle_retire(L, N, S0, AX, AY, AZ, S, St, Rs) :-
+    (   forme_retiree(S0, N, AX, AY, AZ, Attendu, DX, DY, DZ) -> true
+    ;   format(user_error, "montage A12 : l'union d'avant n'a pas la forme attendue : ~q~n", [S0]), fail ),
+    format(user_error, "  ~w : ~w ~q~n    S = ~q~n", [L, St, Rs, S]),
+    assertion(St == partielle), assertion(raison_nommee(coordination_incomplete, Rs)),
+    assertion(equivalentes(L, S, Attendu)),
+    assertion(implique_formule(L, N, DZ, S)),                      % le segment retiré suffit seul
+    assertion(implique_formule(L, N, et([DX, DY]), S)),            % la conjonction des deux autres aussi
+    assertion(n_implique_pas_formule(L, N, DX, S)),                % ni l'un
+    assertion(n_implique_pas_formule(L, N, DY, S)).                % ni l'autre
+
+retire_reel('91E73', fr, sanctuaire).
+retire_reel('91E73', en, shrine).
+
+% attache(Forme, Tete, Relation) : où UD accroche le segment retiré Z (X en 1, Y en 3)
+attache(conj_tete, 1, conj).                   % 91E73 fr
+attache(conj_dernier, 3, conj).
+attache(nmod_tete, 1, nmod).
+attache(list_tete, 1, list).                   % 91E73 en
+attache(appos_dernier, 3, appos).
+attache(parataxis_tete, 1, parataxis).
+
+% « X and Y, <marqueur> Z » : la virgule puis le marqueur, sans virgule ensuite (R-b : de la marque à la fin)
+retire_jetons(L, M, H, Rel, [X, Y, Z], [j(X, X, 'NOUN', 0, root), j(C, C, 'CCONJ', 3, cc), j(Y, Y, 'NOUN', 1, conj),
+                                        j(',', ',', 'PUNCT', 6, punct), j(M, M, 'ADV', 6, advmod), j(Z, Z, 'NOUN', H, Rel)]) :-
+    coordinateur_conjonctif(L, et, C).
+
+controle_retire_synth(Rs0) :-
+    findall(cas(I, N, L, [partie(L, 1, propre, [], Js)]),
+            ( nth1(I, Rs0, r(L, F, M, Ts)), hote(N), attache(F, H, Rel), once(retire_jetons(L, M, H, Rel, Ts, Js)) ), Cas),
+    avant_synthetique(Cas, Avants),
+    forall(nth1(I, Rs0, r(L, F, M, [X, Y, Z])),
+           ( memberchk(avant(I, compilation(_, _, _, S0, _, _, _, _), _), Avants), memberchk(cas(I, N, L, [partie(_, _, _, _, Js)]), Cas),
+             format(user_error, "  ~w ~w ~w ~w~n", [L, F, M, [X, Y, Z]]),
+             lecture_synthetique(L, Js, suffisante(N, L, S, _, St, Rs)),
+             controle_retire(L, N, S0, type(X), type(Y), type(Z), S, St, Rs),
+             ( F == conj_tete -> true ; F == conj_dernier -> true
+             ; assertion(\+ raison_nommee(coordination_sous_frequence, Rs)) ) )).
+
+tirer_retire(r(L, F, M, Ts)) :-
+    random_member(L, [en, fr]), findall(F0, attache(F0, _, _), Fs), random_member(F, Fs),
+    findall(M0, mot_de_frequence(L, M0), Ms), random_member(M, Ms),
+    vocabulaire(L, V), random_permutation(V, P), length(Ts, 3), append(Ts, _, P).
+
+:- begin_tests(coord_retire, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+test(la_91E73_dit_sanctuaire_ou_deucalion_et_pyrrha, [forall(retire_reel(N, L, Lieu))]) :-
+    lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, St, Rs),
+    controle_retire(L, N, S0, nom('DEUCALION'), nom('PYRRHA'), type(Lieu), S, St, Rs),
+    ( L == en -> assertion(\+ raison_nommee(coordination_sous_frequence, Rs)) ; true ).    % « shrine » n'est conjoint de rien
+test(quel_que_soit_le_rattachement, [forall(( member(L, [en, fr]) ))]) :-
+    vocabulaire(L, [X, Y, Z|_]), ( L == en -> M = usually ; M = 'généralement' ),
+    findall(r(L, F, M, [X, Y, Z]), attache(F, _, _), Rs), controle_retire_synth(Rs).
+% négatif : sans marque de fréquence, le même troisième terme rattaché par conj est un terme de la chaîne (R1) : il est exigé
+test(sans_marque_le_troisieme_terme_est_exige, [forall(member(L, [en, fr]))]) :-
+    vocabulaire(L, [X, Y, Z|_]), once(coordinateur_conjonctif(L, et, C)), hote(N),
+    Js = [j(X, X, 'NOUN', 0, root), j(C, C, 'CCONJ', 3, cc), j(Y, Y, 'NOUN', 1, conj), j(',', ',', 'PUNCT', 5, punct), j(Z, Z, 'NOUN', 1, conj)],
+    lecture_synthetique(L, Js, suffisante(N, L, S, _, _, Rs)),
+    assertion(\+ raison_nommee(coordination_sous_frequence, Rs)),
+    assertion(implique(L, S, type(v(z), Z))), assertion(n_implique_pas_formule(L, N, type(v(z), Z), S)).
+test(segments_retires_tires_au_hasard) :-
+    graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
+    format(user_error, "coord_retire : graine ~d, ~d cas (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n", [G, K]),
+    set_random(seed(G)),
+    findall(R, ( between(1, K, _), tirer_retire(R) ), Rs0),
+    exclude([r(L, _, _, Ts)]>>lexicale(L, Ts), Rs0, Rs), controle_retire_synth(Rs).
+
+:- end_tests(coord_retire).
+
+% ================================================================================================================================
+% A13 : un coordinateur conjonctif dont un conjoint est sous une marque de fréquence : partielle, coordination_sous_frequence ; retrait
+% seulement (aucune note ; la suffisante, quand rien n'est retiré d'une chaîne restée à deux termes, est celle d'avant).
+% ================================================================================================================================
+
+% les cinq lignes citées par REVUE_v03.md (§ 3.2) ; toutes partielles avant
+sous_frequence_reelle('11P117', fr).        % ..., éventuellement avec Moïse et Paul
+sous_frequence_reelle('73A36', fr).         % ... et parfois de Dieu le Père
+sous_frequence_reelle('92L122', fr).        % Érigone et Bacchus, celui-ci éventuellement ...
+sous_frequence_reelle('94L3331', en).       % ..., sometimes with Minerva and Mercury
+sous_frequence_reelle('94L3331', fr).       % ..., parfois en compagnie de Minerve et de Mercure
+
+% forme_frequence(Attendu, Forme, Langue, Marqueur, Mots, Jetons)
+forme_frequence(oui, et_marque, L, M, [X, Y], [j(X, X, 'NOUN', 0, root), j(C, C, 'CCONJ', 4, cc), j(M, M, 'ADV', 4, advmod),
+                                               j(Y, Y, 'NOUN', 1, conj)]) :- coordinateur_conjonctif(L, et, C).          % N12
+forme_frequence(oui, en_tete, L, M, [Y, Z], Js) :- once(sous_frequence(en_tete, L, M, [Y, Z], Js, _)).
+forme_frequence(oui, avec, L, M, [X, Y, Z], Js) :- once(sous_frequence(apres_virgule, L, M, [X, Y, Z], Js, _)).        % 94L3331
+forme_frequence(liste, liste_et_marque, L, M, [X, Z, Y], [j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 3, punct), j(Z, Z, 'NOUN', 1, conj),
+                                                          j(C, C, 'CCONJ', 6, cc), j(M, M, 'ADV', 6, advmod), j(Y, Y, 'NOUN', 1, conj)]) :-
+    coordinateur_conjonctif(L, et, C).                                                                                  % N1
+% négatifs : disjonction sous la marque ; pas de marque ; marque sans coordinateur ; marque après une coordination close
+forme_frequence(non, ou_marque, L, M, [X, Y], [j(X, X, 'NOUN', 0, root), j(C, C, 'CCONJ', 4, cc), j(M, M, 'ADV', 4, advmod),
+                                               j(Y, Y, 'NOUN', 1, conj)]) :- lien(L, ou, [j0(C, _, _)]).
+forme_frequence(non, sans_marque, L, _, [X, Y], Js) :- once(simple(L, [et], [X, Y], Js)).
+forme_frequence(non, marque_sans_coordinateur, _, M, [X, Y], [j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 4, punct),
+                                                              j(M, M, 'ADV', 4, advmod), j(Y, Y, 'NOUN', 1, appos)]).
+forme_frequence(non, marque_apres_la_coordination, L, M, [X, Y, Z], Js) :-
+    once(retire_jetons(L, M, 1, appos, [X, Y, Z], Js)).
+
+controle_frequence_synth(Fs) :-
+    findall(cas(I, N, L, [partie(L, 1, propre, [], Js)]),
+            ( nth1(I, Fs, f(L, F, M, Ts)), hote(N), once(forme_frequence(_, F, L, M, Ts, Js)) ), Cas),
+    avant_synthetique(Cas, Avants),
+    forall(nth1(I, Fs, f(L, F, M, Ts)),
+           ( memberchk(avant(I, compilation(_, _, _, S0, Ne0, St0, _, _), _), Avants), memberchk(cas(I, N, L, [partie(_, _, _, _, Js)]), Cas),
+             once(forme_frequence(Attendu, F, L, M, Ts, _)),
+             lecture_synthetique(L, Js, suffisante(N, L, S, Ne, St, Rs)),
+             format(user_error, "  ~w ~w ~w ~w : ~w -> ~w ~q~n", [L, F, M, Ts, St0, St, Rs]),
+             juger_frequence(Attendu, L, N, Ts, S0-Ne0-St0, S-Ne-St, Rs) )).
+
+juger_frequence(oui, _, _, _, S0-Ne0-_, S-Ne-St, Rs) :-
+    assertion(St == partielle), assertion(raison_nommee(coordination_sous_frequence, Rs)),
+    nombre_de_notes(Rs, K), assertion(K == 0),
+    assertion(S-Ne =@= S0-Ne0).                                          % retrait seulement
+% N1 : le segment retiré est juxtaposé (A12) ; les deux autres restent ensemble une lecture suffisante
+juger_frequence(liste, L, N, [X, Z, Y], S0-_-_, S-_-St, Rs) :-
+    assertion(St == partielle), assertion(raison_nommee(coordination_sous_frequence, Rs)),
+    assertion(raison_nommee(coordination_incomplete, Rs)),
+    (   disjoint_de(S0, type(X), DX), disjoint_de(S0, type(Z), DZ), disjoint_de(S0, type(Y), DY) -> true
+    ;   format(user_error, "montage A13 : union d'avant inattendue ~q~n", [S0]), fail ),
+    assertion(implique_formule(L, N, DY, S)), assertion(implique_formule(L, N, et([DX, DZ]), S)).
+juger_frequence(non, _, _, _, _, _, Rs) :- assertion(\+ raison_nommee(coordination_sous_frequence, Rs)).
+
+tirer_frequence(f(L, F, M, Ts)) :-
+    random_member(L, [en, fr]),
+    random_member(F, [et_marque, en_tete, avec, liste_et_marque, ou_marque, sans_marque, marque_sans_coordinateur, marque_apres_la_coordination]),
+    findall(M0, mot_de_frequence(L, M0), Ms), random_member(M, Ms),
+    vocabulaire(L, V), random_permutation(V, P), once(forme_frequence(_, F, L, M, Ts, _)), append(Ts, _, P).
+
+:- begin_tests(coord_sous_frequence, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+test(les_lignes_reelles_sont_partielles_avec_la_raison, [forall(sous_frequence_reelle(N, L))]) :-
+    lire_avant([N]), avant(N, L, S0, Ne0, St0, Rs0), suffisante(N, L, S, Ne, St, Rs),
+    format(user_error, "coord_sous_frequence : ~w ~w : ~w ~q~n", [N, L, St, Rs]),
+    assertion(St0 == partielle),                                         % témoin
+    assertion(St == partielle), assertion(raison_nommee(coordination_sous_frequence, Rs)),
+    assertion(S-Ne =@= S0-Ne0), nombre_de_notes(Rs, K), assertion(K == 0),
+    assertion(forall(member(R, Rs0), memberchk(R, Rs))).                 % aucune raison retirée
+test(les_lignes_sans_marque_n_ont_pas_la_raison, [forall(paire(N, L, _, _))]) :-
+    suffisante(N, L, _, _, _, Rs), assertion(\+ raison_nommee(coordination_sous_frequence, Rs)).
+test(chaque_marqueur_et_chaque_forme) :-
+    findall(f(L, F, M, Ts),
+            ( member(L, [en, fr]), mot_de_frequence(L, M), member(F, [et_marque, en_tete, avec, liste_et_marque]),
+              vocabulaire(L, V), once(forme_frequence(_, F, L, M, Ts, _)), append(Ts, _, V) ), Fs),
+    controle_frequence_synth(Fs).
+test(les_formes_hors_de_la_regle, [forall(member(L, [en, fr]))]) :-
+    ( L == en -> M = sometimes ; M = parfois ),
+    findall(f(L, F, M, Ts),
+            ( member(F, [ou_marque, sans_marque, marque_sans_coordinateur, marque_apres_la_coordination]),
+              vocabulaire(L, V), once(forme_frequence(_, F, L, M, Ts, _)), append(Ts, _, V) ), Fs),
+    controle_frequence_synth(Fs).
+test(formes_tirees_au_hasard) :-
+    graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
+    format(user_error, "coord_sous_frequence : graine ~d, ~d cas (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n", [G, K]),
+    set_random(seed(G)),
+    findall(F, ( between(1, K, _), tirer_frequence(F) ), Fs0),
+    exclude([f(L, _, _, Ts)]>>lexicale(L, Ts), Fs0, Fs), controle_frequence_synth(Fs).
+
+:- end_tests(coord_sous_frequence).
 
 % ================================================================================================================================
 % Balayage : toutes les lignes de classe et de genre dont la partie propre a un « and », « et » ou « & ».
@@ -1065,7 +1371,8 @@ test(aucun_marqueur_dans_les_definitions) :-
     findall(N-L, ( balayee(N, L, _, _, _, D), sub_term(M, D), nonvar(M), M = coordination_de_classe(_, _) ), Ds0), sort(Ds0, Ds),
     afficher(a7, Ds), assertion(Ds == []).
 test(un_et_sans_conj_n_est_jamais_une_union_certifiee) :-
-    findall(N-L-St-Rs, ( balayee(N, L, Ty, St, Rs, _), Ty \== gabarit, et_non_couvert(N, L), ancienne_union(N, L, _), \+ a_une_entree_lexicale(N, L) ), Ls),
+    findall(N-L-St-Rs, ( balayee(N, L, Ty, St, Rs, _), Ty \== gabarit, et_non_couvert(N, L), ancienne_union(N, L, _), \+ a_une_entree_lexicale(N, L),
+                         \+ genre_hors_termes(N, L) ), Ls),                                                          % A11
     length(Ls, K), format(user_error, "coord_balayage : ~d lignes à union et « et » hors de toute chaîne conj~n", [K]), assertion(K >= 8),      % témoin de non-vacuité
     findall(N-L-compilee-Rs, member(N-L-compilee-Rs, Ls), Certifiees),
     afficher(a2_certifiees, Certifiees), assertion(Certifiees == []),
@@ -1077,8 +1384,15 @@ test(une_ligne_compilee_renforcee_exige_chaque_ancienne_alternative) :-
     sort(Ds0, Ds),
     aggregate_all(count, ( balayee(_, _, _, compilee, Rs1, _), porte_la_note(Rs1) ), Kr), assertion(Kr >= 20),
     afficher(a1_groupe_reuni, Ds), assertion(Ds == []).
+% A13, retrait seulement : la raison n'apparaît que sur une ligne partielle qui a une marque de fréquence
+test(la_raison_de_frequence_n_est_que_sur_une_ligne_marquee_et_partielle) :-
+    findall(N-L-St, ( balayee(N, L, _, St, Rs, _), raison_nommee(coordination_sous_frequence, Rs),
+                      ( St \== partielle ; \+ a_une_marque_de_frequence(N, L) ) ), Ds),
+    afficher(a13, Ds), assertion(Ds == []).
 
 :- end_tests(coord_balayage).
+
+a_une_marque_de_frequence(N, L) :- jetons(N, L, Js), mot_de_frequence(L, M), memberchk(M, Js), !.
 
 % ================================================================================================================================
 % Les échantillons à graine
@@ -1153,8 +1467,9 @@ noms_coordonnes(Ms, K) :-
     \+ ( member(mot(_, O, _, _, _, _, _, _, _), Ms), downcase_atom(O, Od), memberchk(Od, [or, ou, '/']) ),
     length(Ts, K0), K is K0 + 1.
 
-% A4 : un genre à gabarit est hors domaine
-genre_a_gabarit(N) :- definitions:type_libelle(N, genre), once(( libelles_lus:partie(N, _, R, gabarit, _, _, _), R > 1 )).
+% A4, A11 : un genre dont la définition a des unités hors des termes de sa partie propre (aspects de gabarit, parenthèses, héritage :
+% un groupe de plus que celui de la partie propre, dans la définition d'avant) est entièrement hors domaine
+genre_hors_termes(N, L) :- avant_def(N, L, def(genre, [_, _|_], _, _, _)).
 
 lignes_de_forme(Ls) :-
     findall(Forme, ( libelles_lus:partie(Forme, _, 1, _, _, [], [phrase(Ms)]), noms_coordonnes(Ms, _) ), Ns0),
@@ -1164,7 +1479,7 @@ lignes_de_forme(Ls) :-
                      definitions:type_libelle(N, T), memberchk(T, [classe, genre]),
                      avant_definition(N, L, def(T, [un_de(As)|_], _, _, _)), length(As, K),
                      avant_requete(N, L, _, _, _, _),
-                     \+ a_une_entree_lexicale(N, L), \+ a_un_marqueur(N, L), \+ genre_a_gabarit(N) ), Ls0),
+                     \+ a_une_entree_lexicale(N, L), \+ a_un_marqueur(N, L), \+ genre_hors_termes(N, L) ), Ls0),
     sort(Ls0, Ls).
 
 defaut_forme(N-L-_, D) :-
@@ -1339,7 +1654,8 @@ defaut_requete(N-L, Defaut, Forte) :-
     once(avant_requete(N, L, S0, Ne0, St0, _)),
     suffisante(N, L, S, Ne, St, Rs),
     juger_suffisante(N-L, S0, S, Forte, D1),
-    premier_defaut([D1, statut(N-L, S0, S, St0, St, Rs), r3(N-L, Rs), necessaire(L, Ne0, Ne), inchangee(N-L, S0-Ne0, S-Ne, Rs)], Defaut).
+    premier_defaut([D1, statut(N-L, S0, S, St0, St, Rs), r3(N-L, Rs), necessaire(L, Ne0, Ne), inchangee(N-L, S0-Ne0, S-Ne, Rs),
+                    hors_termes(N-L, S0-Ne0-St0, S-Ne-St, Rs)], Defaut).
 
 premier_defaut([], aucun).
 premier_defaut([C|Cs], D) :-
@@ -1357,6 +1673,11 @@ controle(r3(N-L, Rs), D) :-
     ;   raison_nommee(coordination_figee, Rs), \+ a_une_entree_lexicale(N, L) -> D = figee_sans_entree_lexicale
     ;   raison_nommee(coordination_incomplete, Rs), \+ a_une_conjonction(N, L) -> D = incomplete_sans_conjonction
     ;   raison_nommee(coordination_non_analysee, Rs), \+ a_une_conjonction(N, L) -> D = non_analysee_sans_conjonction
+    ;   raison_nommee(coordination_sous_frequence, Rs), \+ a_une_marque_de_frequence(N, L) -> D = sous_frequence_sans_marque
+    ;   D = aucun ).
+controle(hors_termes(N-L, A, B, Rs), D) :-                % A11
+    (   genre_hors_termes(N, L)
+    ->  ( B =@= A, nombre_de_notes(Rs, 0), \+ une_raison_de_retrait(Rs) -> D = aucun ; D = genre_hors_termes_change(A, B, Rs) )
     ;   D = aucun ).
 controle(necessaire(L, Ne0, Ne), D) :-                  % R6
     (   Ne0 == aucune -> ( Ne == aucune -> D = aucun ; D = necessaire_apparue(Ne) )
@@ -1367,7 +1688,8 @@ controle(inchangee(N-L, A, B, Rs), D) :-                % R2, R4 : sans coordina
     (   disjonction_ou_rien(N, L)
     ->  ( B =@= A, nombre_de_notes(Rs, 0) -> D = aucun ; D = change_sans_conjonction(A, B, Rs) )
     ;   D = aucun ).
-controle(D, D) :- \+ functor(D, statut, _), \+ functor(D, r3, _), \+ functor(D, necessaire, _), \+ functor(D, inchangee, _).
+controle(D, D) :- \+ functor(D, statut, _), \+ functor(D, r3, _), \+ functor(D, necessaire, _), \+ functor(D, inchangee, _),
+    \+ functor(D, hors_termes, _).
 
 juger_suffisante(_, aucune, S, 0, D) :- !, ( S == aucune -> D = aucun ; D = suffisante_apparue(S) ).
 juger_suffisante(_, _, aucune, 0, aucun) :- !.          % aucune requête n'implique toute requête
