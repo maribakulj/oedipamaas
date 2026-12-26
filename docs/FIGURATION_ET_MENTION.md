@@ -35,10 +35,13 @@ droit qu'à trois réécritures : `portee represente` devient `source` ou `non_a
 `non_affirme`. Elles n'écrivent jamais `represente` ni `oeuvre`, et ne touchent ni la polarité ni l'énonciateur. Elles ne réécrivent
 pas non plus une assertion de `polarite neg` : un appui négatif fonde une réfutation, et le retirer pourrait lever une
 contradiction, donc faire apparaître un code (relevé par l'implémenteur, 26/12). Avec ces seules réécritures, l'ensemble
-des appuis positifs après une règle est inclus dans celui d'avant, et l'ensemble des appuis négatifs est inchangé :
-c'est l'invariant **I-RETRAIT**, vérifié par un test de propriété (§ 4). Qu'aucun code n'apparaisse en découle tant que
-le noyau ne conclut rien de l'absence d'un appui positif (`docs/ASSERTIONS.md` : l'absence n'est pas une réfutation) ;
-la mesure le vérifie (C5). Ce qu'une règle reconnaît comme relevant de l'œuvre (F1, F3)
+des appuis positifs après une règle est inclus dans celui d'avant, et celui des appuis négatifs aussi : c'est
+l'invariant **I-RETRAIT**, vérifié par un test de propriété (§ 4). Un appui négatif peut disparaître sans que son
+assertion soit réécrite, quand son porteur perd sa présence (le noyau exige un porteur présent, `satisfaction.pl`,
+`present/2` : « a caption mentions that the hound does not bark » perd ensemble l'appui positif et l'appui négatif de
+l'aboiement). Il en découle qu'aucun code ne gagne un appui positif qu'il n'avait pas. Un code peut seulement changer
+de statut si une contradiction se lève parce qu'un appui négatif a disparu et qu'un appui positif ancien survit : la
+mesure compte ces transitions, et toute transition depuis `contradictoire` est examinée une à une (§ 5). Ce qu'une règle reconnaît comme relevant de l'œuvre (F1, F3)
 perd seulement `represente` et passe à `non_ancre` (« le texte ne rattache pas l'énoncé à l'image », `docs/ASSERTIONS.md`) ;
 la trace garde le motif `oeuvre`. Seul le lecteur de base pose `portee oeuvre`.
 
@@ -193,9 +196,8 @@ prédicats de la ressource (`classe_figuration(Classe, Synset)`), jamais un mot.
   hors des assertions, lisible par la commande en mode diagnostic.
 - **I-RETRAIT (1.5).** Un test de propriété, sur des lectures produites par le lecteur de base (phrases inventées) et
   sur des graphes engendrés, vérifie pour chaque assertion qu'on passe de (`portee`, `modalite`) avant à après par les
-  seules réécritures permises (§ 1), qu'aucune assertion niée n'est réécrite, que l'ensemble des appuis positifs que
-  le noyau peut tirer de la lecture (contenu et `genre`) après les règles est inclus dans celui d'avant, et que
-  l'ensemble des appuis négatifs est inchangé. Un cas de non-régression : « Gravure à
+  seules réécritures permises (§ 1), qu'aucune assertion niée n'est réécrite, et que les ensembles d'appuis positifs et
+  négatifs que le noyau peut tirer de la lecture (contenu et `genre`) après les règles sont inclus dans ceux d'avant. Un cas de non-régression : « Gravure à
   l'eau-forte et aquarelle sur vélin ; vue d'un port » ne donne, avec l'option, aucun appui de `genre` que la lecture
   sans option ne donne pas.
 - **Tests** écrits d'après cette spécification, par un autre agent que l'implémenteur, sur des phrases inventées et des
@@ -252,7 +254,8 @@ l'activer par défaut est une PR distincte, avec la mise à jour des référence
 ## Historique
 
 - 1.5 (26/12, après la mesure sur la campagne B) : I-RETRAIT. Les règles n'écrivent plus `portee oeuvre` ;
-  le statut œuvre que reconnaissent F1 et F3 s'écrit `portee non_ancre`. Les assertions niées ne sont jamais réécrites.
+  le statut œuvre que reconnaissent F1 et F3 s'écrit `portee non_ancre`. Les assertions niées ne sont jamais réécrites ; appuis
+  positifs et négatifs inclus dans ceux d'avant ; transitions depuis `contradictoire` comptées.
   Test de propriété. Raison : 945 codes de genre apparus avec F3.
 - 1.4 (25/12, avant toute mesure, après la revue du code) : retrait seulement si la classe vaut pour tous les sens ;
   F2 sans les définis ancrés par un complément ; F5 limité aux noms, sans cumul, avec l'attestation d'événement
