@@ -65,6 +65,7 @@ negation_nominale(F) :- mot_de_classe(negation_nominale, F).
 negation_adj(L) :- lemme_de_classe(negation_adj, L, oui).
 
 presence(L) :- lemme_de_classe(presence, L, oui).
+existence(L) :- lemme_de_classe(existence, L, oui).
 
 modal_adv(L, M) :- lemme_de_classe(modal_adv, L, M).
 modal_verbe(L, M) :- lemme_de_classe(modal_verbe, L, M).
@@ -874,7 +875,7 @@ modalite_jeton(Ts, T, non_affirme) :- option_surete(modalites), dans_un_contenu_
 modalite_jeton(Ts, T, M) :-
     option_surete(modalites),
     T = t(S, _, _, _, _, _, H, R, _, _), H > 0, rel_de_base(R, nsubj),
-    jeton(Ts, S, H, V), V = t(_, IV, _, LV, _, _, _, _, _, _), ( presence(LV) ; memberchk(LV, [exister, exist]) ),
+    jeton(Ts, S, H, V), V = t(_, IV, _, LV, _, _, _, _, _, _), ( presence(LV) ; existence(LV) ),
     (   enfant(Ts, S, IV, advmod, X), X = t(_, _, _, L, _, _, _, _, _, _), modal_adv(L, M)
     ;   enfant(Ts, S, IV, aux, X), X = t(_, _, _, L, _, _, _, _, _, _), modal_verbe(L, M)
     ), !.

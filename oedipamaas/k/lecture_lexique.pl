@@ -1,4 +1,4 @@
-/*  La ressource lexicale de la négation et de la modalité (docs/LEXIQUE_LECTURE.md 1.1, § 3, étape A).
+/*  La ressource lexicale de la négation et de la modalité (docs/LEXIQUE_LECTURE.md 1.2, § 3, étape A).
 
     Les mots que le lecteur (socle/interpretation.pl) consulte pour nier, modaliser et lire une alternative : ce sont ceux que ses listes
     portaient, ni plus ni moins, dans le même ordre. Des faits seulement : aucune règle de lecture ici.
@@ -9,7 +9,7 @@
         les formes. Aucune de ces classes n'est déclarée close (Cloture = non_etablie) : les listes sont finies mais pas complètes
         (« non », « guère » manquent), et elles ne servent qu'à retirer un appui, ce qui ne demande aucune clôture. Une clôture
         vérifiée serait une étape ultérieure.
-      - les classes ouvertes du lexique (adjectifs d'absence, mots de présence, adverbes et verbes de modalité) :
+      - les classes ouvertes du lexique (adjectifs d'absence, mots de présence, verbes d'existence, adverbes et verbes de modalité) :
         entree_lexicale(Langue, Classe, Lemme, Valeur, Provenance). Valeur : possible, probable, traditionnel ou ancien pour la
         modalité, oui ailleurs. Provenance : declaration(lecteur_historique) tant qu'aucune ressource n'atteste l'entrée ; une entrée
         sous option a pour provenance la liste [declaration(lecteur_historique), condition(option_surete(Option))] : elle n'agit
@@ -24,7 +24,7 @@
     mot_grammatical(?Langue, ?Classe, ?Forme)             Classe : negation_det, negation_case, negation_cc, negation_adv,
                                                           negation_nominale, alternative_cc
     entree_lexicale(?Langue, ?Classe, ?Lemme, ?Valeur, ?Provenance)
-                                                          Classe : negation_adj, presence, modal_adv, modal_verbe  */
+                                                          Classe : negation_adj, presence, existence, modal_adv, modal_verbe  */
 :- module(lecture_lexique, [ classe_grammaticale/3,
                              mot_grammatical/3,
                              entree_lexicale/5
@@ -109,6 +109,11 @@ entree_lexicale(en, presence, see, oui, declaration(lecteur_historique)).
 entree_lexicale(fr, presence, 'représenté', oui, declaration(lecteur_historique)).
 entree_lexicale(en, presence, depicted, oui, declaration(lecteur_historique)).
 entree_lexicale(en, presence, shown, oui, declaration(lecteur_historique)).
+
+% --- Les verbes d'existence : lus à côté de la présence, sans en être (le reste du lecteur ne les compte pas comme présence) ---
+
+entree_lexicale(fr, existence, exister, oui, declaration(lecteur_historique)).
+entree_lexicale(en, existence, exist, oui, declaration(lecteur_historique)).
 
 % --- Les adverbes de modalité -----------------------------------------------------------------------------------------------
 

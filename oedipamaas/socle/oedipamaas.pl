@@ -1775,7 +1775,9 @@ versions(Base, _{moteur: Vm, base: Vb, analyseur: Va, regles: Vr}) :-
     ;   Va = "non configuré"
     ),
     module_property(oedipamaas, file(F)), file_directory_name(F, Dir),
-    findall(C, ( member(X, [assertions, conllu, interpretation, raisonnement, noms_propres, udpipe, oedipamaas, arbre, notation, mondes]),
-                 atom_concat(X, '.pl', Fx), directory_file_path(Dir, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
+    file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
+    findall(C, ( ( member(X, [assertions, conllu, interpretation, raisonnement, noms_propres, udpipe, oedipamaas, arbre, notation, mondes]), Dx = Dir
+                 ; member(X, [lecture_lexique]), Dx = DirK ),         % les mots que le lecteur consulte (LEXIQUE_LECTURE.md, § 3)
+                 atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     string_concat("sha256:", H, Vr).
