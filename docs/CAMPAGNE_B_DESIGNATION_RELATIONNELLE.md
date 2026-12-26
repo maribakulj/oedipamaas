@@ -314,3 +314,16 @@ conséquences.
   (« Noah's three sons », « les fils de Noah ») deviennent des tests positifs.
 - **Graphes figés (Q-4).** Leur auteur met à jour les deux références de `test_d_r_recit`, R3, d'après la liste des
   termes ajoutés.
+
+## 11. Nom de personne : le sens dominant (orchestrateur, 26/12)
+
+La règle du § 10 (« tous les sens ») se révèle fausse à l'exécution. « Mother », « femme », « fils », « père » et
+« mère » ont aussi un sens hors de la personne : elles n'écartent plus, et « La femme du fils de Filippo » désigne alors
+FILIPPO'S SON. La règle juste est celle du **sens dominant**. Une tête gouvernante est un nom de personne si son
+**premier sens nominal dans WordNet 3.0** (l'ordre de fréquence de WordNet) descend de person.n.01. En français, on prend
+le premier rang WordNet parmi les synsets que WOLF associe au mot.
+
+Avec cette règle, wife, son, daughter, mother, femme, fils et mère écartent. Study, figure, head, image, model et subject
+n'écartent pas, car leur premier sens est une activité, un dessin, une partie du corps ou une représentation. Un mot
+sans aucun sens connu n'est pas un nom de personne : choix validé, puisque dans ce cas la branche reste possible comme
+hypothèse. Cela ne produit jamais d'exclusion, seulement l'absence ou la présence d'une désignation supposée.
