@@ -34,6 +34,11 @@
     Le bout en bout sur AVANT ne sert qu'a verifier que les negatifs ne sont pas vides ; il demande OEDIPAMAAS_INDEX_PERIME=accepter
     (index construits avec le code de main).
     v3.1 : les anciens groupes rp_v3_a_decider_* (tranches par le § 7.1) sont fondus dans les groupes ordinaires, noms de tests gardes.
+
+    v3.2 (§ 7.2, I-P6 : un nom joint relationnel ne coupe pas un nom propre plus long du texte), en fin de fichier :
+      groupe                    v3.1 (253524f1)     v3.2
+      rp_v32_nom_complet        negatifs echouent   reussit     (OEDIPAMAAS_CAS_RP_V32 : cas par graine du generateur, defaut 4 ; 14 = tous)
+      rp_v32_pertes_declarees   reussit             reussit     (pertes declarees du § 7.2 : les tests constatent la limite)
 */
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -672,3 +677,122 @@ test(noah_seul_ne_designe_pas_les_fils) :-
     document('Noah\'s sons building the ark.', en, Doc),
     assertion(\+ ( designe_par(Doc, 'NOAH', N), atom_concat('11I62(NOAH\'S SONS)', _, N) )).
 :- end_tests(rp_v3_limites).
+
+% ================================================================================================================================
+% § 7.2 (I-P6) « Aucune designation par un nom relationnel quand le nom du possesseur dans le texte est plus long que X. Cela se
+% teste de bout en bout. » Le nom ne doit se poursuivre ni apres la suite jointe (mot suivant flat ou compound, ou nom propre
+% contigu), ni avant elle dans le cas « X'S R » (mot precedent flat ou compound avec X).
+% ================================================================================================================================
+% cles_relationnelles(Notation, Cles) : les formes du nom relationnel, dans les deux langues (§ 7, § 7.1)
+cles_relationnelles('82A(FILIPPO\'S SON)', ['FILIPPO\'S SON', 'SON OF FILIPPO', 'FILS DE FILIPPE']).
+cles_relationnelles('98C(DION\'S WIFE)', ['DION\'S WIFE', 'WIFE OF DION', 'FEMME DE DION']).
+cles_relationnelles('98C(HASDRUBAL\'S WIFE)', ['HASDRUBAL\'S WIFE', 'WIFE OF HASDRUBAL', 'FEMME D\'HASDRUBAL']).
+cles_relationnelles('11I62(NOAH\'S SONS)', ['NOAH\'S SONS', 'SONS OF NOAH', 'FILS DE NOE']).
+cles_relationnelles('95B(ORION\'S DAUGHTERS)', ['ORION\'S DAUGHTERS', 'DAUGHTERS OF ORION', 'FILLES D\'ORION']).
+
+% negatif : ni la notation (ni ses descendantes), ni aucune designation par une forme relationnelle. lire_commande/3 exige un
+% document complet et sans erreur : l'absence ne vient pas d'une panne.
+nom_non_coupe(Texte, Langue, N) :-
+    sans_notation(Texte, Langue, N),
+    document(Texte, Langue, Doc),
+    cles_relationnelles(N, Cles),
+    findall(K-M, ( member(K, Cles), designe_par(Doc, K, M) ), Ds),
+    ( Ds == [] -> true ; format(user_error, "« ~w » : designations relationnelles ~q~n", [Texte, Ds]), fail ).
+
+% negatif_v32(Texte, Langue, Notation) : le nom se poursuit APRES la suite jointe
+negatif_v32('A portrait of the son of Filippo Lippi.', en, '82A(FILIPPO\'S SON)').
+negatif_v32('The wife of Dion Boucicault.', en, '98C(DION\'S WIFE)').
+negatif_v32('La femme de Dion Cassius.', fr, '98C(DION\'S WIFE)').
+negatif_v32('The sons of Noah Webster.', en, '11I62(NOAH\'S SONS)').
+negatif_v32('The daughters of Orion Smith.', en, '95B(ORION\'S DAUGHTERS)').
+negatif_v32('Les filles d\'Orion Dupont.', fr, '95B(ORION\'S DAUGHTERS)').
+% « X'S R » : le nom commence AVANT la suite jointe (§ 7.2, « ni avant elle »)
+negatif_v32('John Noah\'s sons.', en, '11I62(NOAH\'S SONS)').
+negatif_v32('A portrait of Giovanni Filippo\'s son.', en, '82A(FILIPPO\'S SON)').
+
+% controles positifs : le meme texte sans la suite du nom designe la notation (les negatifs ne passent pas par une panne)
+positif_v32('A portrait of Filippo\'s son.', en, '82A(FILIPPO\'S SON)').
+positif_v32('The sons of Noah.', en, '11I62(NOAH\'S SONS)').
+positif_v32('La femme de Dion.', fr, '98C(DION\'S WIFE)').
+positif_v32('Les filles d\'Orion.', fr, '95B(ORION\'S DAUGHTERS)').
+positif_v32('A portrait of the son of Filippo.', en, '82A(FILIPPO\'S SON)').
+positif_v32('The wife of Dion.', en, '98C(DION\'S WIFE)').
+positif_v32('The daughters of Orion.', en, '95B(ORION\'S DAUGHTERS)').
+positif_v32('Noah\'s sons.', en, '11I62(NOAH\'S SONS)').
+
+% cas limites : un autre nom propre ou un autre mot dans le texte, qui ne poursuit pas le nom du possesseur (ni contigu, ni flat,
+% ni compound) ; la designation doit rester
+limite_v32('The sons of Noah in Paris.', en, '11I62(NOAH\'S SONS)').
+limite_v32('The wife of Dion, in Rome.', en, '98C(DION\'S WIFE)').
+limite_v32('Les filles d\'Orion à Paris.', fr, '95B(ORION\'S DAUGHTERS)').
+limite_v32('The sons of Noah building the ark.', en, '11I62(NOAH\'S SONS)').
+limite_v32('A portrait of Mary and Filippo\'s son.', en, '82A(FILIPPO\'S SON)').
+
+trouve_relationnel(Texte, Langue, N) :- cles_relationnelles(N, Cles), trouve(Texte, Langue, N, Cles).
+
+% generateur (I-P6 est une propriete generale) : gabarit_v32(Ou, Langue, Suite, Notation) ; Ou dit de quel cote le nom se poursuit
+gabarit_v32(apres, en, 'The son of Filippo', '82A(FILIPPO\'S SON)').
+gabarit_v32(apres, en, 'The sons of Noah', '11I62(NOAH\'S SONS)').
+gabarit_v32(apres, en, 'The wife of Dion', '98C(DION\'S WIFE)').
+gabarit_v32(apres, en, 'The wife of Hasdrubal', '98C(HASDRUBAL\'S WIFE)').
+gabarit_v32(apres, en, 'The daughters of Orion', '95B(ORION\'S DAUGHTERS)').
+gabarit_v32(apres, fr, 'Le fils de Filippe', '82A(FILIPPO\'S SON)').
+gabarit_v32(apres, fr, 'Les fils de Noé', '11I62(NOAH\'S SONS)').
+gabarit_v32(apres, fr, 'La femme de Dion', '98C(DION\'S WIFE)').
+gabarit_v32(apres, fr, 'La femme d\'Hasdrubal', '98C(HASDRUBAL\'S WIFE)').
+gabarit_v32(apres, fr, 'Les filles d\'Orion', '95B(ORION\'S DAUGHTERS)').
+gabarit_v32(avant, en, 'Filippo\'s son', '82A(FILIPPO\'S SON)').
+gabarit_v32(avant, en, 'Noah\'s sons', '11I62(NOAH\'S SONS)').
+gabarit_v32(avant, en, 'Dion\'s wife', '98C(DION\'S WIFE)').
+gabarit_v32(avant, en, 'Orion\'s daughters', '95B(ORION\'S DAUGHTERS)').
+
+% noms ajoutes : donnees de test seulement (le § 7.2 exclut toute liste de noms de la regle, pas des essais)
+autre_nom(apres, ['Lippi', 'Boucicault', 'Cassius', 'Webster', 'Smith', 'Dupont', 'Martin', 'Durand', 'Barca', 'Taylor']).
+autre_nom(avant, ['John', 'Giovanni', 'Mary', 'Paul', 'Anna', 'Peter']).
+
+texte_long(apres, S, Nom, T) :- atomic_list_concat([S, ' ', Nom, '.'], T).
+texte_long(avant, S, Nom, T) :- atomic_list_concat([Nom, ' ', S, '.'], T).
+
+% chaque cas : le texte au nom plus long ne designe pas ; le jumeau sans le nom ajoute designe
+jouer_v32(Graine, Nb) :-
+    set_random(seed(Graine)),
+    findall(g(O, L, S, N), gabarit_v32(O, L, S, N), Gs), random_permutation(Gs, Q), length(Q, Max),
+    Nb1 is min(Nb, Max), length(Tires, Nb1), append(Tires, _, Q),
+    findall(Long-N-Ou,
+            ( member(g(O, L, S, N), Tires), autre_nom(O, Noms), random_member(Nom, Noms), texte_long(O, S, Nom, Long),
+              atom_concat(S, '.', Court),
+              ( \+ catch(nom_non_coupe(Long, L, N), _, fail), Ou = nom_long
+              ; \+ catch(trouve_relationnel(Court, L, N), _, fail), Ou = jumeau(Court) ) ),
+            Echecs),
+    format(user_error, "graine ~w : ~w cas, echecs ~q~n", [Graine, Nb1, Echecs]),
+    assertion(Echecs == []).
+nombre_de_cas_v32(N) :- ( getenv('OEDIPAMAAS_CAS_RP_V32', A), atom_number(A, N) -> true ; N = 4 ).
+
+:- begin_tests(rp_v32_nom_complet, [condition(base_donnee)]).
+test(nom_plus_long, [forall(negatif_v32(T, L, N))]) :- nom_non_coupe(T, L, N).
+test(nom_exact, [forall(positif_v32(T, L, N))]) :- trouve_relationnel(T, L, N).
+test(nom_non_poursuivi, [forall(limite_v32(T, L, N))]) :- trouve_relationnel(T, L, N).
+test(graine_fixee) :- nombre_de_cas_v32(N), jouer_v32(20261226, N).
+test(graine_variable) :-
+    ( getenv('OEDIPAMAAS_GRAINE', A), atom_number(A, G) -> true ; get_time(T), G is truncate(T) mod 1000000000 ),
+    format(user_error, "OEDIPAMAAS_GRAINE=~w~n", [G]), nombre_de_cas_v32(N), jouer_v32(G, N).
+:- end_tests(rp_v32_nom_complet).
+
+% ================================================================================================================================
+% § 7.2, « Pertes declarees » : ces textes parlent bien des fils de Noe, mais la v3 ne les lit pas par le nom relationnel. Ils
+% etaient trouves sur main par le seul X (« NOAH »), donc par le mauvais chemin ; ils relevent de la designation relationnelle
+% generale (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md). Ces tests CONSTATENT la limite : ils ne disent pas que l'absence est
+% le resultat souhaitable. Le jour ou la designation relationnelle generale est implementee, c'est la specification qui change
+% d'abord, puis ces attendus.
+% ================================================================================================================================
+perte_declaree('Ham, son of Noah.', en).                  % singulier en apposition : « SON OF NOAH » n'est pas une forme
+perte_declaree('Noah\'s son Ham.', en).                   % singulier au genitif : « NOAH'S SON » n'est pas une forme
+perte_declaree('Les fils de Noah.', fr).                  % forme mixte : texte francais, nom anglais
+perte_declaree('Noah\'s three sons.', en).                % forme non contigue (deja au § 7.1)
+
+:- begin_tests(rp_v32_pertes_declarees, [condition(base_donnee)]).
+test(non_trouve, [forall(perte_declaree(T, L))]) :- nom_non_coupe(T, L, '11I62(NOAH\'S SONS)').
+% controle : les formes contigues et de la langue du texte, elles, sont lues
+test(temoin, [forall(member(T-L, ['The sons of Noah.'-en, 'Les fils de Noé.'-fr]))]) :-
+    trouve_relationnel(T, L, '11I62(NOAH\'S SONS)').
+:- end_tests(rp_v32_pertes_declarees).
