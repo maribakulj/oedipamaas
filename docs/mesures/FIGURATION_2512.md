@@ -61,7 +61,7 @@ Une mesure préinscrite de F2 + F3 + F4 sur des textes de développement neufs, 
 critère, et F1 seulement après jugement de ses codes ajoutés. F5 attend une ressource qui atteste les noms d'événement
 et de partie en français.
 
-## Mesure préinscrite de F2 + F3 + F4 (écrite le 25/12 à 22 h 45 UTC, avant toute exécution)
+## Mesure préinscrite de F2 + F3 + F4 (écrite le 25/12 à 22 h 39 UTC, avant toute exécution)
 
 **Estimation de volume.** Sur les 288 textes, 95 % des retraits de F2 à F4 tombent dans les cases d'inclusion, dont la
 précision de référence est de 2,5 %. Là, 20 codes jugés contiennent en moyenne 0,5 juste par hasard : C1 y serait
@@ -106,6 +106,87 @@ choix est fixé ici, avant la mesure.
 vérifié, car ni l'un ni l'autre ne s'ouvre ici. Rien n'y est ajusté : les règles et le critère sont fixés. Si ce
 recouvrement se révèle, la mesure reste valable comme mesure de développement, mais ces textes ne pourront plus servir à
 une qualification. Les textes Joconde restent en conservation privée.
+
+## Résultats de la mesure préinscrite (26/12)
+
+**Exécution.** Les deux bras ont tourné l'un après l'autre, avec deux fils chacun et non trois. Lancés ensemble, ils
+saturaient la mémoire, et le premier essai a été abandonné avant toute lecture des sorties. Quatre fils ont été tués par
+manque de mémoire, deux par bras : chaque document a été relancé avec succès, et aucun n'a été abandonné. Sur 1 200
+textes, 1 043 sont complets et sans erreur dans les deux bras. Les 157 autres sont exclus des deux bras : la référence
+compte 12 erreurs et 137 incomplets, le bras F2 + F3 + F4 compte 11 erreurs et 118 incomplets. Huit textes complets dans
+la référence ne le sont plus avec l'option, et 28 font le chemin inverse.
+
+**Jugements.** 146 éléments (46 retraits de la meilleure case, 30 en français et 16 en anglais ; 100 témoins ; aucun
+ajout dans cette case). Les deux annotateurs s'accordent sur 140 éléments. Les 6 désaccords sont adjugés. Deux d'entre
+eux, un témoin et un retrait, dépendent d'une convention que la consigne ne règle pas : un portrait « en buste »
+justifie-t-il le code du buste ? Les deux conventions sont calculées et donnent le même verdict. Ce sont des
+**jugements par modèle**.
+
+| critère | valeur (convention « fausse » ; « juste ») | tenu |
+|---|---|---|
+| précision de référence de la meilleure case | fr 47,5 % ; 49,2 % · en 30,1 % | — |
+| C3 : retraits jugés | 46 (0 indécidable) | oui |
+| C1 : justes retirés T, attendus E | T = 3 ; 4 · E = 19,1 ; 19,6 | oui (T ≤ 0,5 E) |
+| C2 : justes retirés / justes de la case, en poids | fr 3 / 664 ; 4 / 689 · en 0 / 239 | oui (≤ 5 %) |
+| C4 : erreurs et incomplets | 129 avec l'option contre 149 sans | oui, au total |
+| C5 : codes ajoutés non jugés | 945, toutes hors de la meilleure case | **non** |
+
+Le décompte brut de C2 en français (3 sur 31 justes jugés) n'a pas de sens sous échantillonnage, comme le dit la
+préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture en poids qui fait foi.
+
+**Verdict : non qualifiée (C5).** F2 + F3 + F4 restent désactivées.
+
+**Ce que la mesure apprend.**
+- **Le retrait est juste.** Sur ces notices réelles, la meilleure case n'est précise qu'à 47 % en français et 30 % en
+  anglais. Sur les 400 textes de T-c5, avec tous les jugements E11, la même case vaut 61 % en français et 68 % en anglais (étape 0). Les 97 à 100 % d'abord obtenus sur les 288 textes retenus sont un artefact : en écartant les documents des 160 erreurs du diagnostic, on vide la case de ses faux. L'écart avec les notices réelles est significatif en anglais (p = 0,0003), mais pas en français (p = 0,33). Les règles en retirent 46 codes, dont 42 ou 43 faux. Elles perdent 3 ou 4 justes,
+  soit moins de 1 % des justes de la case.
+- **Les règles ne sont pas purement soustractives.** L'option fait apparaître 945 codes absents de la référence, dans 50
+  textes. 897 sont dans la case partielle × inclusion. Un texte relancé seul reproduit l'effet : ce n'est ni le temps
+  ni la mémoire. 733 des 945 codes, et presque tous les autres, portent la raison de compilation
+  `sujet_du_genre_non_representable` : ce sont des définitions de genre (« X représenté comme Y », « sur un carreau est
+  représenté… »). Hypothèse, à confirmer sur la trace : un référent que les règles font passer au statut de l'œuvre
+  devient une prémisse positive pour ces définitions. Changer `represente` en `oeuvre` n'est pas un retrait. C'est le
+  même phénomène que les 217 codes ajoutés par F1 sur T-c5.
+- **Suite.** Il faut corriger ce point dans la spécification, et faire en sorte qu'un changement de statut ne crée
+  aucune prémisse que la référence n'avait pas. Il faut ensuite refaire cette mesure sur des textes neufs. La correction
+  touche le lecteur commun : elle demande l'accord du fil des rôles.
+
+## Vérification de la correction 1.5 (26/12, sur les mêmes 1 200 notices, désormais vues)
+
+- **Conditions.** Le code mesuré (9e66c4d), avec le seul `figuration.pl` de la 1.5. La base est reconstruite pour ce code
+  et le K reste le même. On fait une passe avec `--figuration f2,f3,f4`, comparée à la passe de référence de la mesure.
+  Les deux sorties diffèrent par l'empreinte des règles. `mesure_figuration.py` refuse à juste titre de les comparer, et
+  la comparaison passe donc par un script d'usage interne, archivé avec les sorties. Il reprend les définitions de
+  « retiré », « ajouté » et des cases de l'outil, sur les 1 044 textes complets dans les deux passes.
+- **Résultat.** **0 code ajouté**, contre 945 avec la 1.4, dans les deux lectures (statut et appui). Les retraits de la
+  meilleure case sont les mêmes 46 codes, déjà jugés : 43 faux et 3 justes. Les seules transitions de statut vont de
+  `conditionnel` à `non_certifie` (62 codes). Aucune ne part de `contradictoire` : aucune contradiction n'a été levée.
+- **Ce que cela ne dit pas.** Ces textes ont servi au diagnostic du défaut : ce n'est pas une qualification. Celle-ci
+  demande des notices neuves, avec un critère préinscrit.
+
+## Qualification préinscrite de F2 + F3 + F4 en 1.5 (écrite le 26/12, avant toute exécution)
+
+- **Textes** (amendé le 26/12 à 8 h UTC, avant toute exécution, d'accord avec le fil du banc). On tire parmi les textes
+  libres du registre `/mnt/project-files/corpus_dev_campagne_b/TEXTES_CONSOMMES.tsv` : 596 français et 1 163 anglais à
+  cet instant. Le tirage prend 348 français et 500 anglais au hasard (graine 20261227, sur la liste triée des
+  identifiants libres), et ne regarde aucune sortie. Ces textes sont inscrits au registre avant l'exécution. Les 248
+  français et 663 anglais restants sont réservés aux mesures suivantes, à commencer par celle du « et ». Volume attendu,
+  d'après la mesure précédente : environ 10 retraits jugeables dans la meilleure case en français et 55 en anglais. C3
+  demande 20 retraits, toutes langues réunies.
+- **Code.** Celui de main au moment de l'exécution, avec la 1.5 : la PR qui la porte doit être fusionnée. Les deux bras
+  tournent sur le même code, la même base et le même K, l'un sans l'option, l'autre avec `--figuration f2,f3,f4`.
+  Seuls comptent les codes du premier rang (mode opérationnel, arbitrage du 26/12, point 6).
+- **Jugements.** Même plan qu'en préinscription : recensement des retraits de la meilleure case, 60 témoins en
+  français et 40 en anglais (même graine), recensement des ajouts de la case. Deux annotateurs à l'aveugle, puis une
+  adjudication, avec la même feuille. **Jugements par modèle.** La convention du portrait « en buste » reste ouverte :
+  les deux variantes seront calculées.
+- **Critère.** C1 à C5, tels qu'en préinscription, avec C2 en poids. On ajoute **C6** : aucune transition qui renforce
+  un code (vers `etabli` ou `conditionnel` depuis un autre statut, ou depuis `refute` ou `contradictoire`), ou bien
+  chacune est examinée et expliquée avant tout verdict. C6 a été élargi le 26/12, avant toute exécution, après la revue
+  de la PR #139 (spécification 1.6) : la première rédaction ne visait que les départs de `contradictoire`.
+- **Décision.** Si C1 à C6 tiennent, les trois règles sont qualifiées. Leur activation par défaut fait l'objet d'une PR
+  à part, qui demande en plus I-REFUTATION et la disponibilité des référents retirés pour les propositions
+  (spécification 1.6). Sinon, elles restent désactivées.
 
 ## Archives
 
