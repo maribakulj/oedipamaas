@@ -39,6 +39,13 @@
       groupe                    v3.1 (253524f1)     v3.2
       rp_v32_nom_complet        negatifs echouent   reussit     (OEDIPAMAAS_CAS_RP_V32 : cas par graine du generateur, defaut 4 ; 14 = tous)
       rp_v32_pertes_declarees   reussit             reussit     (pertes declarees du § 7.2 : les tests constatent la limite)
+
+    DESIGNATION RELATIONNELLE (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 8, Q-3) : la jonction lexicale des formes de R-P3
+    est RETIREE du lecteur, la branche relationnelle porte seule la designation. Les tests de bout en bout sont mis a jour d'apres
+    cette decision (le tableau ci-dessus decrit l'etat d'avant) :
+      - forme determinee (article ou genitif) : hypothese designation_relationnelle_supposee (trouve_rel/4) ;
+      - forme du lexique R-J de D1c, inchange (deja jointe dans la base AVANT) : designation_supposee, comme avant (trouve/4) ;
+      - forme nue (ni determinant, ni genitif) : plus de designation (§ 7, P-5 ; groupe rp_v3_pertes_sans_determinant).
 */
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -563,18 +570,47 @@ document(Texte, Langue, Doc) :- lire_commande(Texte, Langue, Doc), assertz(memo(
 
 code_de(Doc, N, Code) :- member(Code, Doc.codes), atom_string(N, Code.notation).
 
-% la notation est trouvee, par une designation supposee d'une des formes, et n'est jamais certifiee (D1c § 10)
-trouve(Texte, Langue, N, Formes) :-
+% la notation est rendue, conditionnelle et jamais certifiee (D1c § 10, D-R2)
+code_conditionnel(Texte, Langue, N, Code) :-
     document(Texte, Langue, Doc),
     (   code_de(Doc, N, Code) -> true
     ;   findall(M, code_de(Doc, M, _), Ms), format(user_error, "« ~w » : ~w absent (~q)~n", [Texte, N, Ms]), fail ),
     assertion(Code.satisfaction.statut == "conditionnel"),
     assertion(Code.exploitabilite.exploitable == false),
-    forall(member(P, Code.satisfaction.preuves), assertion(P.certification.positive == false)),
-    findall(K, ( member(H, Code.hypotheses), H.nature == "designation",
-                 term_string(designation_supposee(_, K, _), H.contenu) ), Ks),
-    assertion(Ks \== []),
-    forall(member(K, Ks), assertion(memberchk(K, Formes))).
+    forall(member(P, Code.satisfaction.preuves), assertion(P.certification.positive == false)).
+
+% la cle d'une hypothese de designation par le nom, dans une preuve
+cle_designee(P, K) :-
+    member(H, P.hypotheses), H.nature == "designation", term_string(designation_supposee(_, K, _), H.contenu).
+% l'hypothese relationnelle (D-R1) d'une preuve, avec les cles de la notation
+cles_relationnelles_de(P, Ks) :-
+    member(H, P.hypotheses), H.nature == "designation",
+    term_string(designation_relationnelle_supposee(_, _, _, Ks), H.contenu).
+preuve_relationnelle(P) :- once(cles_relationnelles_de(P, _)).
+% (hors des assertion/1 : SWI y hisse les acces pointes avant la liaison de la preuve)
+preuve_acceptee(P) :- V = P.verificateur, V == "accepte".
+% une preuve d'un code de la notation N (ou descendante) qui designe par la cle K hors de la branche
+designe_hors_branche(Doc, N, K) :-
+    member(Code, Doc.codes), atom_string(M, Code.notation), atom_concat(N, _, M),
+    member(P, Code.satisfaction.preuves), cle_designee(P, K), \+ preuve_relationnelle(P).
+
+% forme du lexique R-J (inchange, § 8 Q-3) : designation supposee d'une des formes. Une autre cle (le possesseur) n'est admise
+% que dans une preuve qui passe par la branche (N6, hypothese ordinaire du nom du possesseur, D-R1)
+trouve(Texte, Langue, N, Formes) :-
+    code_conditionnel(Texte, Langue, N, Code),
+    Preuves = Code.satisfaction.preuves,
+    assertion(( member(P0, Preuves), cle_designee(P0, K0), memberchk(K0, Formes) )),
+    forall(( member(P, Preuves), cle_designee(P, K), \+ memberchk(K, Formes) ), assertion(preuve_relationnelle(P))).
+
+% § 8 Q-3 : forme relationnelle determinee, hors lexique R-J : par la branche, et par elle seule ; aucune designation sur un nom
+% relationnel joint (la jonction de la v3 est retiree) ; preuve acceptee par le verificateur
+trouve_rel(Texte, Langue, N, Formes) :-
+    code_conditionnel(Texte, Langue, N, Code),
+    Preuves = Code.satisfaction.preuves,
+    assertion(( member(P0, Preuves), cles_relationnelles_de(P0, Ks), once(( member(K0, Ks), memberchk(K0, Formes) )),
+                preuve_acceptee(P0) )),
+    forall(member(P, Preuves), assertion(preuve_relationnelle(P))),
+    assertion(\+ ( member(P1, Preuves), cle_designee(P1, K1), memberchk(K1, Formes) )).
 
 sans_notation(Texte, Langue, Prefixe) :-
     document(Texte, Langue, Doc),
@@ -593,12 +629,12 @@ sonde('Maroc\'s martyrs.', en, '11H(MARTYRS OF MAROC)', ['MAROC\'S MARTYRS', 'MA
 :- begin_tests(rp_v3_bout_en_bout, [condition(base_donnee)]).
 % controle du harnais : une forme deja au lexique avant la v3 est trouvee (reussit sur la v2 comme sur la v3)
 test(controle) :- trouve('Martyrs of Gorkum.', en, '11H(MARTYRS OF GORKUM)', ['MARTYRS OF GORKUM', 'MARTYRS DE GORKUM']).
-test(sonde, [forall(sonde(T, L, N, F))]) :- trouve(T, L, N, F).
+test(sonde, [forall(sonde(T, L, N, F))]) :- trouve_rel(T, L, N, F).
 % (anciens rp_v3_a_decider_texte, tranches par le § 7.1)
-test(les_fils_de_noe) :- trouve('Les fils de Noé.', fr, '11I62(NOAH\'S SONS)', ['FILS DE NOE']).
-test(les_filles_d_orion) :- trouve('Les filles d\'Orion.', fr, '95B(ORION\'S DAUGHTERS)', ['FILLES D\'ORION']).
+test(les_fils_de_noe) :- trouve_rel('Les fils de Noé.', fr, '11I62(NOAH\'S SONS)', ['FILS DE NOE']).
+test(les_filles_d_orion) :- trouve_rel('Les filles d\'Orion.', fr, '95B(ORION\'S DAUGHTERS)', ['FILLES D\'ORION']).
 % § 7.1, limite declaree : la traduction fautive d'Iconclass passe telle quelle, le code reste conditionnel
-test(les_filles_de_protee) :- trouve('Les filles de Protée.', fr, '95B(PROETUS\' DAUGHTERS)', ['FILLES DE PROTEE']).
+test(les_filles_de_protee) :- trouve_rel('Les filles de Protée.', fr, '95B(PROETUS\' DAUGHTERS)', ['FILLES DE PROTEE']).
 :- end_tests(rp_v3_bout_en_bout).
 
 % negatif : les trois faux mesures (PR 132) et « X seul » ne reviennent pas
@@ -631,12 +667,27 @@ presentation(fr, '11I62(NOAH\'S SONS)', 'Fils de Noé', 'Les fils de Noé', ['FI
 presentation(fr, '95B(ORION\'S DAUGHTERS)', 'Filles d\'Orion', 'Les filles d\'Orion', ['FILLES D\'ORION']).
 presentation(fr, '95B(PROETUS\' DAUGHTERS)', 'Filles de Protée', 'Les filles de Protée', ['FILLES DE PROTEE']).
 
+% categorie d'un texte presente (sans le point final). rj : contient une cle du lexique de la base AVANT ; nue : ni determinant,
+% ni genitif ; les autres sont determines
+texte_rj('Martyrs of Maroc').   texte_rj('the martyrs of Maroc').   texte_rj('the martyrs of Gorkum').
+texte_nu('wife of Dion').       texte_nu('wife of Hasdrubal').      texte_nu('Femme de Dion').
+texte_nu('Femme d\'Hasdrubal'). texte_nu('Fils de Filippe').       texte_nu('Martyrs du Maroc').
+texte_nu('Fils de Noé').        texte_nu('Filles d\'Orion').        texte_nu('Filles de Protée').
+
+attendu_du_texte(T0, T, L, N, F) :-
+    (   texte_rj(T0) -> trouve(T, L, N, F)
+    ;   texte_nu(T0) -> perdu_sans_determinant(T, L, N)
+    ;   trouve_rel(T, L, N, F) ).
+
+% P-5 : sans determinant ni genitif, la branche ne vaut pas, et la jonction n'existe plus (§ 8 Q-3)
+perdu_sans_determinant(Texte, Langue, N) :- sans_notation(Texte, Langue, N).
+
 jouer(Graine, Nb) :-
     set_random(seed(Graine)),
     findall(p(L, N, S, A, F), presentation(L, N, S, A, F), Ps), random_permutation(Ps, Q), length(Q, Max),
     Nb1 is min(Nb, Max), length(Tires, Nb1), append(Tires, _, Q),
     findall(T-N, ( member(p(L, N, S, A, F), Tires), random_member(T0, [S, A]), random_member(Fin, ['.', '']), atom_concat(T0, Fin, T),
-                   \+ catch(trouve(T, L, N, F), _, fail) ), Echecs),
+                   \+ catch(attendu_du_texte(T0, T, L, N, F), _, fail) ), Echecs),
     format(user_error, "graine ~w : ~w cas, echecs ~q~n", [Graine, Nb1, Echecs]),
     assertion(Echecs == []).
 nombre_de_cas(N) :- ( getenv('OEDIPAMAAS_CAS_RP_V3', A), atom_number(A, N) -> true ; N = 4 ).
@@ -647,6 +698,23 @@ test(graine_variable) :-
     ( getenv('OEDIPAMAAS_GRAINE', A), atom_number(A, G) -> true ; get_time(T), G is truncate(T) mod 1000000000 ),
     format(user_error, "OEDIPAMAAS_GRAINE=~w~n", [G]), nombre_de_cas(N), jouer(G, N).
 :- end_tests(rp_v3_generateur).
+
+% § 8 Q-3 avec P-5 : les formes nues que la jonction de la v3 lisait ne sont plus designees. Ces tests CONSTATENT la perte ; ils
+% ne disent pas qu'elle est souhaitable. Le jumeau determine du meme nom est trouve (le negatif n'est pas juge seul).
+nue_et_jumeau('wife of Dion.', 'the wife of Dion.', en, '98C(DION\'S WIFE)', ['WIFE OF DION', 'DION\'S WIFE']).
+nue_et_jumeau('wife of Hasdrubal.', 'Hasdrubal\'s wife.', en, '98C(HASDRUBAL\'S WIFE)', ['WIFE OF HASDRUBAL', 'HASDRUBAL\'S WIFE']).
+nue_et_jumeau('Femme de Dion.', 'La femme de Dion.', fr, '98C(DION\'S WIFE)', ['FEMME DE DION']).
+nue_et_jumeau('Femme d\'Hasdrubal.', 'La femme d\'Hasdrubal.', fr, '98C(HASDRUBAL\'S WIFE)', ['FEMME D\'HASDRUBAL']).
+nue_et_jumeau('Fils de Filippe.', 'Le fils de Filippe.', fr, '82A(FILIPPO\'S SON)', ['FILS DE FILIPPE']).
+nue_et_jumeau('Martyrs du Maroc.', 'Les martyrs du Maroc.', fr, '11H(MARTYRS OF MAROC)', ['MARTYRS DU MAROC', 'MARTYRS OF MAROC']).
+nue_et_jumeau('Fils de Noé.', 'Les fils de Noé.', fr, '11I62(NOAH\'S SONS)', ['FILS DE NOE']).
+nue_et_jumeau('Filles d\'Orion.', 'Les filles d\'Orion.', fr, '95B(ORION\'S DAUGHTERS)', ['FILLES D\'ORION']).
+nue_et_jumeau('Filles de Protée.', 'Les filles de Protée.', fr, '95B(PROETUS\' DAUGHTERS)', ['FILLES DE PROTEE']).
+
+:- begin_tests(rp_v3_pertes_sans_determinant, [condition(base_donnee)]).
+test(forme_nue_non_designee, [forall(nue_et_jumeau(Nue, Det, L, N, F))]) :-
+    trouve_rel(Det, L, N, F), perdu_sans_determinant(Nue, L, N).
+:- end_tests(rp_v3_pertes_sans_determinant).
 
 % ================================================================================================================================
 % § 7.1, « Limites declarees » et « Jonction additive »
@@ -659,23 +727,26 @@ designe_par(Doc, K, N) :-
 conditionnel(Doc, N) :- once(code_de(Doc, N, Code)), Statut = Code.satisfaction.statut, assertion(Statut == "conditionnel").
 
 :- begin_tests(rp_v3_limites, [condition(base_donnee)]).
-% « Une forme non contigue (« Noah's three sons ») n'est pas jointe. » Le positif est la sonde « Noah's sons. ».
+% « Une forme non contigue (« Noah's three sons ») n'est pas jointe. » Toujours vrai ; mais elle est desormais designee par la
+% branche (§ 8 Q-1 : le numeral n'ecarte pas une tete definie).
 test(noah_s_three_sons_non_joint) :-
-    sans_notation('Noah\'s three sons.', en, '11I62(NOAH\'S SONS)'),
+    trouve_rel('Noah\'s three sons.', en, '11I62(NOAH\'S SONS)', ['NOAH\'S SONS', 'SONS OF NOAH']),
     document('Noah\'s three sons.', en, Doc),
     assertion(\+ ( member(K, ['NOAH\'S SONS', 'SONS OF NOAH']), designe_par(Doc, K, _) )).
 % « Jonction additive. [...] le possesseur reste un referent nomme du texte (« Noah's sons building the ark » garde Noah). »
 test(nom_joint_trouve) :-
-    trouve('Noah\'s sons building the ark.', en, '11I62(NOAH\'S SONS)', ['NOAH\'S SONS', 'SONS OF NOAH']).
+    trouve_rel('Noah\'s sons building the ark.', en, '11I62(NOAH\'S SONS)', ['NOAH\'S SONS', 'SONS OF NOAH']).
 test(noah_reste_referent) :-
     document('Noah\'s sons building the ark.', en, Doc),
     findall(N, designe_par(Doc, 'NOAH', N), Ns),
     ( Ns \== [] -> true ; format(user_error, "aucun code ne porte la designation NOAH~n", []), fail ),
     maplist(conditionnel(Doc), Ns).
-% negatif : la designation par NOAH seul ne porte jamais le nom joint (X seul ne nomme pas les fils)
+% negatif : la designation par NOAH seul ne porte jamais le nom joint (X seul ne nomme pas les fils). Depuis la branche, NOAH est
+% designe DANS la description relationnelle : aucune preuve ne le designe hors d'elle (D-R1)
 test(noah_seul_ne_designe_pas_les_fils) :-
     document('Noah\'s sons building the ark.', en, Doc),
-    assertion(\+ ( designe_par(Doc, 'NOAH', N), atom_concat('11I62(NOAH\'S SONS)', _, N) )).
+    assertion(once(( code_de(Doc, C0, _), atom_concat('11I62(NOAH\'S SONS)', _, C0) ))),
+    assertion(\+ designe_hors_branche(Doc, '11I62(NOAH\'S SONS)', 'NOAH')).
 :- end_tests(rp_v3_limites).
 
 % ================================================================================================================================
@@ -696,7 +767,11 @@ nom_non_coupe(Texte, Langue, N) :-
     sans_notation(Texte, Langue, N),
     document(Texte, Langue, Doc),
     cles_relationnelles(N, Cles),
-    findall(K-M, ( member(K, Cles), designe_par(Doc, K, M) ), Ds),
+    findall(K-M, ( member(K, Cles), designe_par(Doc, K, M) ), Ds1),
+    % ni par la branche (depuis le § 8, le seul chemin relationnel) : aucune hypothese relationnelle citant ces formes
+    findall(branche-M, ( code_de(Doc, M, Code), member(P, Code.satisfaction.preuves), cles_relationnelles_de(P, Ks),
+                         once(( member(K, Ks), memberchk(K, Cles) )) ), Ds2),
+    append(Ds1, Ds2, Ds),
     ( Ds == [] -> true ; format(user_error, "« ~w » : designations relationnelles ~q~n", [Texte, Ds]), fail ).
 
 % negatif_v32(Texte, Langue, Notation) : le nom se poursuit APRES la suite jointe
@@ -728,7 +803,7 @@ limite_v32('Les filles d\'Orion à Paris.', fr, '95B(ORION\'S DAUGHTERS)').
 limite_v32('The sons of Noah building the ark.', en, '11I62(NOAH\'S SONS)').
 limite_v32('A portrait of Mary and Filippo\'s son.', en, '82A(FILIPPO\'S SON)').
 
-trouve_relationnel(Texte, Langue, N) :- cles_relationnelles(N, Cles), trouve(Texte, Langue, N, Cles).
+trouve_relationnel(Texte, Langue, N) :- cles_relationnelles(N, Cles), trouve_rel(Texte, Langue, N, Cles).
 
 % generateur (I-P6 est une propriete generale) : gabarit_v32(Ou, Langue, Suite, Notation) ; Ou dit de quel cote le nom se poursuit
 gabarit_v32(apres, en, 'The son of Filippo', '82A(FILIPPO\'S SON)').
@@ -788,10 +863,11 @@ test(graine_variable) :-
 perte_declaree('Ham, son of Noah.', en).                  % singulier en apposition : « SON OF NOAH » n'est pas une forme
 perte_declaree('Noah\'s son Ham.', en).                   % singulier au genitif : « NOAH'S SON » n'est pas une forme
 perte_declaree('Les fils de Noah.', fr).                  % forme mixte : texte francais, nom anglais
-perte_declaree('Noah\'s three sons.', en).                % forme non contigue (deja au § 7.1)
+% « Noah's three sons. » (forme non contigue, § 7.1) n'est plus une perte : § 8 Q-1, voir le test perte_levee_trois_fils
 
 :- begin_tests(rp_v32_pertes_declarees, [condition(base_donnee)]).
 test(non_trouve, [forall(perte_declaree(T, L))]) :- nom_non_coupe(T, L, '11I62(NOAH\'S SONS)').
+test(perte_levee_trois_fils) :- trouve_relationnel('Noah\'s three sons.', en, '11I62(NOAH\'S SONS)').
 % controle : les formes contigues et de la langue du texte, elles, sont lues
 test(temoin, [forall(member(T-L, ['The sons of Noah.'-en, 'Les fils de Noé.'-fr]))]) :-
     trouve_relationnel(T, L, '11I62(NOAH\'S SONS)').

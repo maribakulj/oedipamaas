@@ -4,22 +4,28 @@
     P-7) l'emportent sur les §§ 1 à 5. Contre-modèles : § 4 ; liste « à ajouter » et annexe de la relecture indépendante.
     Aucun attendu ne vient d'une sortie du code : le code n'est consulté que pour son interface (noms, formats).
 
-    Interfaces SUPPOSÉES, chacune isolée dans un prédicat (pour qu'une divergence se corrige à un seul endroit) :
-      - la branche (branche_de/5) : `ou([nom(v(p), Ks), relationnelle(v(p), R, v(x), Atomes)])`, où Atomes est la liste (ou,
-        à défaut, `et` de la liste) `type(v(p), R)`, `ou([relation(v(p), M, v(x)), …])` sur les marques de P-2 de la langue
-        de la requête, `nom(v(x), Xs)` ; la forme retenue est la première que requetes:bien_formee/2 accepte ;
-      - le trait de nombre (marques/4) : le nom du terme n'est pas fixé par P-5. On lit avec le lecteur une phrase de
-        référence, analysée à la main, et on reporte sur la tête du graphe écrit à la main les termes nouveaux (hors du
-        contrat actuel des assertions, et `nombre/2`) qui citent la tête ;
-      - l'hypothèse (D-R1) : `hyp(designation, designation_relationnelle_supposee(Oe, R, Ox, Ks))`.
+    Le § 8 (décisions après la première implémentation : Q-1 à Q-5) l'emporte sur les §§ 1 à 7.
+
+    INTERFACE : là où la spécification ne fixe rien (forme du constructeur, noms des faits du lecteur, option de lecture,
+    contenu de l'hypothèse), les tests suivent l'interface publiée par l'ingénieur du moteur
+    (donnees/campagne_b_1912/lot_rp/dr_moteur/INTERFACE.md), jamais le code :
+      - `relationnelle(P, r(Nombre, Tete, Tetes, Ks), X, [type(P, Tete), D, nom(X, KsX)])`, X variable propre à la branche,
+        D une relation ou `ou` des relations sur les marques de P-2 ;
+      - faits de la tête et du relatum : nombre_grammatical/2, determination/2, quantification/2,
+        modifieur_non_subsectif/1, coordonne/1, nom_sans_titre/2, nom_incomplet/1 (option designation_relationnelle(true)) ;
+      - l'hypothèse (D-R1) : `hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks))`.
+    Là où cette interface est plus étroite ou plus large que la spécification, les tests suivent la spécification : le nom
+    du relatum limité aux portées `represente` et `source` (§ 8, Q-2 : « x nommé, pas présent »), et la règle de portée
+    limitée à une autre entité « présente » (P-6).
 
     COUCHES
-      1a  graphes écrits à la main, K d'essai (ouvert et clos) : moteur, oracle, vérificateur et leur accord ;
+      1a  graphes écrits à la main (avec les faits du § 8), K d'essai (ouvert et clos) : moteur, oracle, vérificateur et leur
+          accord ;
       1b  analyses UD écrites à la main, lues par le lecteur, puis les mêmes moteurs (nombre, partitif, coordination) ;
       compilation  la base compilée (requetes_index.pl) : forme de la branche ;
       2   de bout en bout par commande.pl.
-    Les groupes `dr_a_decider_*` portent des points où la spécification se contredit (voir le rapport) : ils suivent la
-    liste du contrat de test, pas une lecture de l'implémentation.
+    Le groupe `dr_a_decider_portee` porte un point où la spécification et l'interface publiée divergent encore (voir le
+    rapport) : il suit la lettre de la spécification.
 
     DONNÉES ET LANCEMENT (locale UTF-8)
       OEDIPAMAAS_BASE_DR     base de la désignation (défaut : /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr). Les
@@ -42,7 +48,7 @@
 :- use_module('../../oedipamaas/socle/requetes').
 :- use_module(aide_r, []).
 
-:- dynamic k_fait/2, marques_memo/3, forme_memo/1, doc_memo/2.
+:- dynamic k_fait/2, marques_memo/3, doc_memo/2.
 
 % =================================================================================================================
 % Le K d'essai : `ouvert` (aucune désignation exhaustive) et `clos` (toute désignation exhaustive) ; les sens sont
@@ -113,23 +119,23 @@ notation(martyrs, fr, ['MARTYRS DU MAROC', 'MARTYRS OF MAROC'], ['MAROC'], marty
 marques_p2(en, ['\'s', '\'', of]).
 marques_p2(fr, [de, 'd\'', du, des]).
 
-atomes_branche(N, LQ, Atomes) :-
+% le nombre de la notation est celui de la tête de R (P-5) ; les lemmes anglais de R
+singuliere(noah_son).   singuliere(filippo_son).   singuliere(dion_wife).   singuliere(dion_mother).
+singuliere(job_child).  singuliere(job_brother).
+nombre_notation(N, singulier) :- singuliere(N), !.
+nombre_notation(_, pluriel).
+lemme_en(fils, son) :- !.
+lemme_en(R, R).
+
+atomes_branche(N, LQ, X, [type(v(p), R), D, nom(X, Xs)]) :-
     notation(N, LQ, _, Xs, R), !, marques_p2(LQ, Ms),
-    findall(relation(v(p), Mq, v(x)), member(Mq, Ms), Rels),
-    Atomes = [type(v(p), R), ou(Rels), nom(v(x), Xs)].
+    findall(relation(v(p), Mq, X), member(Mq, Ms), Rels),
+    ( Rels = [D] -> true ; D = ou(Rels) ).
 
-forme_de_branche(F) :- forme_memo(F), !.
-forme_de_branche(F) :-
-    atomes_branche(noah_sons, en, As),
-    (   member(F0, [liste, et]), une_branche(F0, As, son, B),
-        catch(bien_formee(requete(q, ou([nom(v(p), ['NOAH\'S SONS']), B])), []), _, fail)
-    ->  F = F0 ; F = liste ),
-    assertz(forme_memo(F)).
-une_branche(liste, As, R, relationnelle(v(p), R, v(x), As)).
-une_branche(et, As, R, relationnelle(v(p), R, v(x), et(As))).
-
-branche_de(N, LQ, B) :-
-    atomes_branche(N, LQ, As), notation(N, LQ, _, _, R), forme_de_branche(F), une_branche(F, As, R, B).
+% la branche sous la forme publiée ; X : la variable propre à la branche
+branche_x(N, LQ, X, relationnelle(v(p), r(Nb, R, [En], Ks), X, As)) :-
+    notation(N, LQ, Ks, _, R), !, nombre_notation(N, Nb), lemme_en(R, En), atomes_branche(N, LQ, X, As).
+branche_de(N, LQ, B) :- branche_x(N, LQ, v(dr_x1), B).
 branche_de(N, LQ, B, Ks) :- branche_de(N, LQ, B), notation(N, LQ, Ks, _, _).
 
 q_nom(N, LQ, requete(q, nom(v(p), Ks))) :- notation(N, LQ, Ks, _, _), !.
@@ -139,8 +145,8 @@ constructeur_connu :-
     q_dr(noah_sons, en, Q), catch(bien_formee(Q, []), _, fail).
 
 % =================================================================================================================
-% Les graphes. Faits à la main (harnais) ; `tete(E, Profil)` : les marques de nombre et de définitude de la tête, telles
-% que le lecteur les écrit pour la phrase de référence du profil (P-5)
+% Les graphes. Faits à la main (harnais) ; `tete(E, Profil)` est remplacé par les faits de la tête du profil (faits_tete/3),
+% écrits à la main d'après P-5, § 8 (Q-1, Q-4) et l'interface publiée pour le nom du trait de nombre
 % =================================================================================================================
 
 % profil(Nom, Langue, lemme de tête, analyse : w(Forme, Lemme, Cat, Traits, Tête (rang), Relation))
@@ -167,12 +173,24 @@ profil(fr_sg_def, fr, fils, [w(le, le, 'DET', ['Definite'='Def', 'Number'='Sing'
                        w(fils, fils, 'NOUN', ['Gender'='Masc', 'Number'='Sing'], 0, root), w(de, de, 'ADP', [], 4, case),
                        w('Noé', 'Noé', 'PROPN', [], 2, nmod)]).
 
+% les faits de la tête par profil : attendus du lecteur, et contenu des graphes de la couche 1a
+faits_tete(pl_def, E, [nombre_grammatical(E, pluriel), determination(E, defini)]).          % the sons of Noah
+faits_tete(pl_gen, E, [nombre_grammatical(E, pluriel), determination(E, genitif)]).         % Noah's sons
+faits_tete(sg_def, E, [nombre_grammatical(E, singulier), determination(E, defini)]).        % the son of Noah
+faits_tete(sg_gen, E, [nombre_grammatical(E, singulier), determination(E, genitif)]).       % Noah's son
+faits_tete(pl_nu,  E, [nombre_grammatical(E, pluriel)]).                                    % sons of Noah
+faits_tete(sg_nu,  E, [nombre_grammatical(E, singulier)]).                                  % son of Noah
+faits_tete(pl_num, E, [nombre_grammatical(E, pluriel), determination(E, genitif), quantification(E, numeral), nombre(E, 3)]).
+faits_tete(fr_pl_def, E, [nombre_grammatical(E, pluriel), determination(E, defini)]).       % les fils de Noé
+faits_tete(fr_sg_def, E, [nombre_grammatical(E, singulier), determination(E, defini)]).     % le fils de Noé
+faits_tete(fr_sans_det, _, []).                                                             % fils de Noé : nombre inconnu
+
 % le lecteur sur une analyse écrite à la main (positions : formes séparées par une espace), environnement sans option
 lire_analyse(L, Ws, Faits) :-
     unsetenv('OEDIPAMAAS_SURETE'), unsetenv('OEDIPAMAAS_REFONTE'), unsetenv('OEDIPAMAAS_ANCRAGE'),
     findall(Fo, member(w(Fo, _, _, _, _, _), Ws), Fos), atomic_list_concat(Fos, ' ', T0), atom_string(T0, T),
     mots(Ws, 1, 0, Ms),
-    once(interpretation:interpreter(T, L, description, [phrase(Ms)], Faits)).
+    once(interpretation:interpreter(T, L, description, [phrase(Ms), designation_relationnelle(true)], Faits)).
 mots([], _, _, []).
 mots([w(F, Le, C, Tr, H, R)|Ws], I, D, [mot(I, F, Le, C, Tr, H, R, D, Fin)|Ms]) :-
     atom_length(F, N), Fin is D + N, D1 is Fin + 1, I1 is I + 1, mots(Ws, I1, D1, Ms).
@@ -199,7 +217,7 @@ renommer(_, _, T, T).
 % g(Langue, Faits, G)
 graphe(L, Faits0, G) :-
     partition([F]>>( F = tete(_, _) ), Faits0, Tetes, Faits1),
-    findall(M, ( member(tete(E, P), Tetes), marques(P, E, Ms), member(M, Ms) ), Marques),
+    findall(M, ( member(tete(E, P), Tetes), faits_tete(P, E, Ms), member(M, Ms) ), Marques),
     graphe_de(L, Faits1, G0), append(G0, Marques, G).
 
 % le graphe de base « the sons of Noah » (e1 : la tête ; e2 : Noé ; r1 : de Noé), tête selon le profil
@@ -236,12 +254,12 @@ designe(KG, G, N, LQ, Oe, Ox, Autres, Pbs) :-
     (   \+ constructeur_connu -> Pbs = [constructeur_relationnelle_inconnu_de_requetes]
     ;   avec_exceptions(designe_(KG, G, N, LQ, Oe, Ox, Autres, Pbs), Pbs) ).
 designe_(KG, G, N, LQ, Oe, Ox, Autres, Pbs) :-
-    k_dr(KG, K), q_dr(N, LQ, Q), notation(N, LQ, Ks0, _, R), sens_k(LQ, R, C), !,
+    k_dr(KG, K), q_dr(N, LQ, Q), notation(N, LQ, Ks0, _, R), !,
     evaluer(K, G, Q, LQ, Ev), Ev = ev(S, _, _, _, Ps, _),
     accord(Ev, A),
     findall(P, ( S \== etablie_sous_hypotheses, P = statut(attendu(etablie_sous_hypotheses), obtenu(S)) ), P1),
     findall(P, ( Ps == [], P = aucune_preuve ), P2),
-    findall(P, ( member(Pr, Ps), pb_hyps(Pr, Oe, [R, C], Ox, Ks0, Autres, P) ), P3),
+    findall(P, ( member(Pr, Ps), pb_hyps(Pr, Oe, [R], Ox, Ks0, Autres, P) ), P3),
     append([A, P1, P2, P3], Pbs).
 pb_hyps(Pr, Oe, Rs, Ox, Ks0, Autres0, P) :-
     hyps_de(Pr, Hs), sort(Autres0, Autres),
@@ -442,6 +460,31 @@ test(pluriel_defini_par_determinant_et_par_genitif) :-
     findall(P, ( member(Pr, [pl_def, pl_gen]), base_noah(Pr, F), positif(en, F, noah_sons, en, 'NOAH', P0), member(P, P0) ), Pbs),
     conclure(pl_defini, Pbs).
 
+% Q-1 : la définitude décide, pas le numéral. « Noah's three sons » désigne le groupe
+test(noahs_three_sons_designe) :-
+    base_noah(pl_num, F), positif(en, F, noah_sons, en, 'NOAH', Pbs), conclure(trois_fils, Pbs).
+% cas limite de Q-1 : le cardinal, même faux, reste une préférence, jamais une exclusion
+test(le_cardinal_n_exclut_pas) :-
+    findall(N-P, ( member(N, [1, 2, 5, 40]), base_noah(pl_gen, F0),
+                   append(F0, [quantification(e1, numeral), nombre(e1, N)], F),
+                   positif(en, F, noah_sons, en, 'NOAH', P0), member(P, P0) ), Pbs),
+    conclure(cardinal, Pbs).
+test(les_cinq_martyrs_du_maroc_au_noyau) :-
+    base_de(martyr, 'Maroc', du, fr_pl_def, F0), append(F0, [quantification(e1, numeral), nombre(e1, 5)], F),
+    positif(fr, F, martyrs, fr, 'MAROC', Pbs), conclure(cinq_martyrs, Pbs).
+% négatif de Q-1 : le partitif dénote une partie, il ne désigne pas, même défini
+test(partitif_ne_designe_pas) :-
+    jumeau_noah(J),
+    forall(member(Pr, [pl_def, pl_gen]),
+           ( base_noah(Pr, F0), append(F0, [quantification(e1, partitif)], F),
+             paire(partitif(Pr), J, neg(en, F, noah_sons, en)) )),
+    base_noah(sg_def, Fs), append(Fs, [quantification(e1, partitif)], Fsn),
+    paire(partitif_singulier, pos(en, Fs, noah_son, en, 'NOAH'), neg(en, Fsn, noah_son, en)).
+% négatif : « three sons of Noah », numéral sans détermination : la définitude manque
+test(numeral_sans_determination_ne_designe_pas) :-
+    jumeau_noah(J), base_noah(pl_nu, F0), append(F0, [quantification(e1, numeral), nombre(e1, 3)], F),
+    paire(three_sons_of_noah, J, neg(en, F, noah_sons, en)).
+
 % au singulier, pas de désignation d'une notation au pluriel (D-R5)
 test(singulier_ne_designe_pas_le_groupe) :-
     jumeau_noah(J), base_noah(sg_def, F), paire(singulier, J, neg(en, F, noah_sons, en)).
@@ -608,6 +651,38 @@ test(possesseur_non_nomme) :-
 :- end_tests(dr_noyau_coordination_noms).
 
 % =================================================================================================================
+% Couche 1a : les faits du § 8 (Q-4) consommés par la branche (modifieur, coordination, titre, nom incomplet)
+% =================================================================================================================
+
+:- begin_tests(dr_noyau_traits).
+
+test(modifieur_non_subsectif_annule_la_branche) :-
+    base_de(son, 'Filippo', of, sg_def, Fp), append(Fp, [modifieur_non_subsectif(e1)], Fn),
+    paire(trait_modifieur, pos(en, Fp, filippo_son, en, 'FILIPPO'), neg(en, Fn, filippo_son, en)).
+
+% « the sons of Noah and (of) Lot » tel que le lecteur l'écrit : le relatum porte coordonne/1 ; ni l'un ni l'autre
+test(relatum_coordonne) :-
+    jumeau_noah(J), base_noah(pl_def, F0),
+    append(F0, [coordonne(e2)], F1), paire(coordonne_un_lien, J, neg(en, F1, noah_sons, en)),
+    append(F0, [coordonne(e2), entite(e4, homme, p_6), nom(n4, e4, 'Lot', p_7), relation(r2, e1, of, e4, p_8), coordonne(e4)], F2),
+    paire(coordonne_noah, J, neg(en, F2, noah_sons, en)),
+    paire(coordonne_lot, J, neg(en, F2, lot_sons, en)).
+
+% le titre : le nom sans titre désigne ; sans ce fait, « Prophet Noah » n'est pas « Noah » (I-P6, D-R7)
+test(nom_sans_titre) :-
+    Base = [entite(e1, son, p_1), entite(e2, homme, p_2), nom(n2, e2, 'Prophet Noah', p_3), relation(r1, e1, of, e2, p_4),
+            tete(e1, pl_def)],
+    append(Base, [nom_sans_titre(n2, 'Noah')], Fp),
+    paire(titre, pos(en, Fp, noah_sons, en, 'NOAH'), neg(en, Base, noah_sons, en)).
+
+% le nom qui continue ne désigne pas, même si sa forme est la clé (I-P6)
+test(nom_incomplet_annule_la_branche) :-
+    jumeau_noah(J), base_noah(pl_def, F0), append(F0, [nom_incomplet(n2)], F),
+    paire(incomplet, J, neg(en, F, noah_sons, en)).
+
+:- end_tests(dr_noyau_traits).
+
+% =================================================================================================================
 % Couche 1a : le vérificateur (V5, D-R1, revue ciblée) : preuves forgées à partir d'une preuve acceptée
 % =================================================================================================================
 
@@ -661,6 +736,12 @@ graphe_interdit(deux_relata, F0, F) :-
 graphe_interdit(complement_d_un_autre, F0, F) :- append(F0, [entite(e5, wife, p_10), relation(r3, e5, of, e1, p_11)], F).
 graphe_interdit(nom_porte_distinct, F0, F) :- append(F0, [entite(e3, homme, p_6), nom(n3, e3, 'Ham', p_7), coref(e1, e3)], F).
 graphe_interdit(non_subsectif, F0, F) :- append(F0, [propriete(q1, e1, adoptive, p_6)], F).
+graphe_interdit(partitif, F0, F) :- append(F0, [quantification(e1, partitif)], F).
+graphe_interdit(numeral_sans_determination, F0, F) :-
+    select(tete(e1, _), F0, F1), append(F1, [tete(e1, pl_nu), quantification(e1, numeral)], F).
+graphe_interdit(coordonne, F0, F) :- append(F0, [coordonne(e2)], F).
+graphe_interdit(trait_non_subsectif, F0, F) :- append(F0, [modifieur_non_subsectif(e1)], F).
+graphe_interdit(nom_incomplet, F0, F) :- append(F0, [nom_incomplet(n2)], F).
 graphe_interdit(autre_marque, F0, F) :-
     select(relation(r1, e1, of, e2, P), F0, F1), append(F1, [relation(r1, e1, with, e2, P)], F).
 
@@ -699,16 +780,30 @@ test(chemins_et_selection) :-
     q_dr(noah_sons, en, requete(_, F)),
     assertion(constructeur_connu),
     requetes:atomes(F, As),
-    assertion(member(_-nom(v(x), ['NOAH']), As)),
+    assertion(member(_-nom(v(dr_x1), ['NOAH']), As)),
     assertion(member(_-type(v(p), son), As)),
-    assertion(member(_-relation(v(p), of, v(x)), As)),
+    assertion(member(_-relation(v(p), of, v(dr_x1)), As)),
     forall(member(Ch-A, As), assertion(requetes:sous_formule(F, Ch, A))).
 % négatif : une branche dont un atome est mal formé n'est pas acceptée (le constructeur n'est pas opaque)
 test(branche_mal_formee_refusee) :-
     assertion(constructeur_connu),
-    forme_de_branche(Fm), une_branche(Fm, [type(e1, son), relation(v(p), of, v(x)), nom(v(x), [])], son, B),
+    B = relationnelle(v(p), r(pluriel, son, [son], ['NOAH\'S SONS']), v(dr_x1),
+                      [type(e1, son), relation(v(p), of, v(dr_x1)), nom(v(dr_x1), [])]),
     bien_formee(requete(q, ou([nom(v(p), ['NOAH\'S SONS']), B])), Es),
     assertion(Es \== []).
+% cas limite : une branche par tête, chacune avec sa variable (N4, P-1)
+test(deux_branches_a_variables_distinctes) :-
+    assertion(constructeur_connu),
+    branche_x(noah_sons, en, v(dr_x1), B1), branche_x(noah_sons, en, v(dr_x2), B2),
+    bien_formee(requete(q, ou([nom(v(p), ['NOAH\'S SONS']), B1, B2])), Es), assertion(Es == []).
+test(variable_de_branche_partagee_entre_branches_refusee) :-
+    assertion(constructeur_connu),
+    branche_x(noah_sons, en, v(dr_x1), B1), branche_x(noah_sons, en, v(dr_x1), B2),
+    bien_formee(requete(q, ou([nom(v(p), ['NOAH\'S SONS']), B1, B2])), Es), assertion(Es \== []).
+test(variable_de_branche_egale_a_p_refusee) :-
+    assertion(constructeur_connu),
+    branche_x(noah_sons, en, v(p), B),
+    bien_formee(requete(q, ou([nom(v(p), ['NOAH\'S SONS']), B])), Es), assertion(Es \== []).
 
 :- end_tests(dr_noyau_grammaire).
 
@@ -716,7 +811,17 @@ test(branche_mal_formee_refusee) :-
 % Couche 1a : générateur (graine fixée, et graine variable reproductible par OEDIPAMAAS_GRAINE_DR)
 % =================================================================================================================
 
-cas_dr(c(L, LQ, KG, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement, NomTete)) :-
+% un cas sur deux est tiré librement ; l'autre est un voisin d'un cas désigné, dont une seule dimension est tirée librement
+cas_dr(C) :-
+    cas_libre(Libre),
+    (   maybe -> C = Libre
+    ;   Libre = c(L, _, KG, _, _, _, _, _, _, _, _, _, _, _, _), cas_designe(L, KG, Base),
+        random_between(4, 15, I), arg(I, Libre, V), Base =.. [F|As], nth1(I, As, _, Reste), nth1(I, As2, V, Reste),
+        C =.. [F|As2] ).
+cas_designe(en, KG, c(en, en, KG, of, pl_def, son, aucun, aucun, represente, aucun, aucun, aucun, aucun, aucun, represente)).
+cas_designe(fr, KG, c(fr, fr, KG, de, fr_pl_def, fils, aucun, aucun, represente, aucun, aucun, aucun, aucun, aucun, represente)).
+
+cas_libre(c(L, LQ, KG, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement, NomTete, Quant, Coord, PortX)) :-
     random_member(L, [en, en, en, fr]),
     ( L == en -> LQ = en ; random_member(LQ, [fr, fr, en]) ),
     random_member(KG, [ouvert, clos]),
@@ -727,17 +832,22 @@ cas_dr(c(L, LQ, KG, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement, 
     peut(Neg, [e1, r1, n2]), peut(Mod, [e1, r1, n2]),
     random_member(Portee, [represente, represente, represente, autre_oeuvre, source]),
     peut(Second, [lot]), peut(Complement, [wife]),
-    ( L == en -> random_member(NomTete, [aucun, aucun, aucun, aucun, noah_sons, ham]) ; NomTete = aucun ).
+    ( L == en -> random_member(NomTete, [aucun, aucun, aucun, aucun, noah_sons, ham]) ; NomTete = aucun ),
+    peut(Quant, [numeral, partitif]), peut(Coord, [coordonne]),
+    random_member(PortX, [represente, represente, autre_oeuvre, source]).
 peut(V, Vs) :- ( random(R), R < 0.88 -> V = aucun ; random_member(V, Vs) ).
 
-faits_cas(c(L, _, _, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement, NomTete), Fs) :-
+faits_cas(c(L, _, _, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement, NomTete, Quant, Coord, PortX), Fs) :-
     ( L == en -> Nom = 'Noah' ; Nom = 'Noé' ),
     F0 = [entite(e1, Tete, p_1), entite(e2, homme, p_2), nom(n2, e2, Nom, p_3), relation(r1, e1, Marque, e2, p_4), tete(e1, Profil)],
     findall(F, qualif_cas(Neg, Mod, Portee, F), Q),
     ( Second == aucun -> S = [] ; S = [entite(e4, homme, p_6), nom(n4, e4, 'Lot', p_7), relation(r2, e1, Marque, e4, p_8)] ),
     ( Complement == aucun -> C = [] ; C = [entite(e5, wife, p_10), relation(r3, e5, Marque, e1, p_11)] ),
     nom_tete_faits(NomTete, N),
-    append([F0, Q, S, C, N], Fs).
+    ( Quant == aucun -> Qu = [] ; Qu = [quantification(e1, Quant)] ),
+    ( Coord == aucun -> Co = [] ; Co = [coordonne(e2)] ),
+    ( PortX == represente -> Px = [] ; Px = [por(e2, PortX), por(n2, PortX)] ),
+    append([F0, Q, S, C, N, Qu, Co, Px], Fs).
 qualif_cas(N, _, _, neg(N)) :- N \== aucun.
 qualif_cas(_, M, _, mod(M, possible)) :- M \== aucun.
 qualif_cas(_, _, P, por(e1, P)) :- P \== represente.
@@ -745,16 +855,18 @@ nom_tete_faits(aucun, []).
 nom_tete_faits(noah_sons, [nom(n1, e1, 'Noah\'s sons', p_12)]).
 nom_tete_faits(ham, [entite(e3, homme, p_13), nom(n3, e3, 'Ham', p_14), coref(e1, e3)]).
 
-% l'oracle de spécification : la branche désigne-t-elle NOAH'S SONS (D-R5, D-R6, D-R8, P-2, P-5, P-6, P-7) ?
-branche_designe(c(L, LQ, _, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement, NomTete)) :-
+% l'oracle de spécification : la branche désigne-t-elle NOAH'S SONS (D-R5, D-R6, D-R8, P-2, P-5, P-6, P-7, Q-1, Q-2) ?
+% La portée du relatum (PortX) n'intervient pas (Q-2) ; le numéral non plus (Q-1), le partitif et la coordination excluent.
+branche_designe(c(L, LQ, _, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement, NomTete, Quant, Coord, _)) :-
     L == LQ,                                     % P-2 : inerte entre langues
     marques_p2(LQ, Ms), memberchk(Marque, Ms),
     ( L == en -> memberchk(Profil, [pl_def, pl_gen]), memberchk(Tete, [son, boy]) ; Profil == fr_pl_def, Tete == fils ),
     Neg == aucun, Mod == aucun, Portee == represente,
-    Second == aucun, Complement == aucun, NomTete \== ham.
+    Second == aucun, Complement == aucun, NomTete \== ham,
+    Quant \== partitif, Coord == aucun.
 
 pb_cas(Cas, P) :-
-    Cas = c(L, LQ, KG, _, _, _, _, _, _, _, _, _),
+    Cas = c(L, LQ, KG, _, _, _, _, _, _, _, _, _, _, _, _),
     faits_cas(Cas, Fs), graphe(L, Fs, G), k_dr(KG, K), q_nom(noah_sons, LQ, QA), q_dr(noah_sons, LQ, QB),
     satisfaction:oublier_tables,
     catch(( evaluer(K, G, QA, LQ, EvA), evaluer(K, G, QB, LQ, EvB) ), E, true),
@@ -879,6 +991,53 @@ analyse(webster, en, [w(the, the, 'DET', ['Definite'='Def'], 2, det), w(sons, so
 analyse(les_fils, fr, A) :- profil(fr_pl_def, fr, _, A).
 analyse(fils_sans, fr, A) :- profil(fr_sans_det, fr, _, A).
 
+analyse(adoptive_son, en, [w(the, the, 'DET', ['Definite'='Def'], 3, det), w(adoptive, adoptive, 'ADJ', [], 3, amod),
+                      w(son, son, 'NOUN', ['Number'='Sing'], 0, root), w(of, of, 'ADP', [], 5, case),
+                      w('Filippo', 'Filippo', 'PROPN', [], 3, nmod)]).
+analyse(the_sons, en, [w(the, the, 'DET', ['Definite'='Def'], 2, det), w(sons, son, 'NOUN', ['Number'='Plur'], 0, root)]).
+
+% les faits du § 8 lus sur une analyse
+trait_nouveau(nombre_grammatical(_, _)).   trait_nouveau(determination(_, _)).   trait_nouveau(quantification(_, _)).
+trait_nouveau(modifieur_non_subsectif(_)). trait_nouveau(coordonne(_)).          trait_nouveau(nom_sans_titre(_, _)).
+trait_nouveau(nom_incomplet(_)).
+traits_lus(Nom, G, Ts) :-
+    lire_graphe(Nom, _, G), findall(T, ( member(T, G), est_trait(T) ), Ts0), sort(Ts0, Ts).
+est_trait(T) :- trait_nouveau(P), subsumes_term(P, T), !.
+
+:- begin_tests(dr_lecteur_traits).
+
+% positif : pour chaque phrase de référence, le lecteur écrit exactement les faits de la tête du profil (P-5, Q-4)
+test(faits_de_la_tete_par_profil) :-
+    findall(P, pb_traits(P), Pbs), conclure(traits_de_la_tete, Pbs).
+pb_traits(traits(Pr, attendus(Att), obtenus(Obt))) :-
+    member(Pr, [pl_def, pl_gen, sg_def, sg_gen, pl_nu, sg_nu, pl_num, fr_pl_def, fr_sg_def, fr_sans_det]),
+    profil_lu(Pr, L, Lemme, Ws), lire_analyse(L, Ws, G), once(member(entite(E, Lemme, _), G)),
+    faits_tete(Pr, E, F0), exclude([X]>>( X = nombre(_, _) ), F0, F1), sort(F1, Att),
+    findall(T, ( member(T, G), est_trait(T), arg(1, T, A), A == E ), T0), sort(T0, Obt),
+    Att \== Obt.
+profil_lu(Pr, L, Lemme, Ws) :- profil(Pr, L, Lemme, Ws).
+
+test(partitif_lu) :-
+    traits_lus(two_of, G, Ts), once(member(entite(E, son, _), G)), assertion(memberchk(quantification(E, partitif), Ts)).
+test(coordination_lue) :-
+    traits_lus(and_lot, G, Ts), once(member(nom(_, E, 'Noah', _), G)), assertion(memberchk(coordonne(E), Ts)).
+test(nom_incomplet_lu) :-
+    traits_lus(webster, G, Ts), once(( member(nom(A, _, N, _), G), sub_atom(N, 0, _, _, 'Noah') )),
+    assertion(( memberchk(nom_incomplet(A), Ts) ; N == 'Noah Webster' )).
+test(modifieur_non_subsectif_lu) :-
+    traits_lus(adoptive_son, G, Ts), once(member(entite(E, son, _), G)),
+    assertion(memberchk(modifieur_non_subsectif(E), Ts)).
+% négatif : la phrase de référence ne porte ni partitif, ni coordination, ni modifieur, ni nom incomplet, ni titre
+test(rien_de_trop_sur_the_sons_of_noah) :-
+    traits_lus(sons_of_noah, _, Ts),
+    forall(member(P, [quantification(_, _), modifieur_non_subsectif(_), coordonne(_), nom_incomplet(_), nom_sans_titre(_, _)]),
+           assertion(\+ ( member(T, Ts), subsumes_term(P, T) ))).
+% cas limite : sans relation, aucun fait de tête (interface publiée : émis pour la seule tête d'une relation)
+test(aucun_fait_sans_relation) :-
+    traits_lus(the_sons, _, Ts), assertion(Ts == []).
+
+:- end_tests(dr_lecteur_traits).
+
 % de la lecture à la preuve : la tête (lemme de la notation) et le nom de Noé donnent Oe et Ox
 lire_graphe(Nom, L, G) :- analyse(Nom, L, Ws), lire_analyse(L, Ws, G).
 
@@ -928,22 +1087,30 @@ test(invariable_fils_sans_determinant) :-
 :- end_tests(dr_lecteur_noyau).
 
 % =================================================================================================================
-% Points où la spécification se contredit (voir le rapport) : les attendus suivent D-R6, D-R8 et la liste du contrat
+% Couche 1a : le relatum mentionné (D-R8, P-6, § 8 Q-2)
 % =================================================================================================================
 
-:- begin_tests(dr_a_decider_numeral).
-% D-R6 (« les autres modifieurs (numéral, …) n'interviennent pas ») et § 0 contre P-5 (« aucun numéral ni partitif »)
-test(noahs_three_sons_designe) :-
-    base_noah(pl_num, F), positif(en, F, noah_sons, en, 'NOAH', Pbs), conclure(trois_fils, Pbs).
-:- end_tests(dr_a_decider_numeral).
-
-:- begin_tests(dr_a_decider_presence).
-% D-R8 (x peut n'être que mentionné) contre P-6 (l'exception ne vaut que pour l'atome nom : or l'atome relation exige
-% lui aussi la présence des deux entités)
+:- begin_tests(dr_noyau_presence_relatum).
+% « devant un portrait de leur père » : x nommé, pas présent ; le nom ET la relation l'admettent, seule la tête doit être
+% présente. L'interface publiée n'admet le nom qu'en `represente` ou `source` : autre_oeuvre, histoire et non_ancre suivent
+% la spécification, plus large.
 test(fils_devant_un_portrait_de_leur_pere) :-
     base_noah(pl_def, F0), append(F0, [por(e2, autre_oeuvre), por(n2, autre_oeuvre)], F),
     positif(en, F, noah_sons, en, 'NOAH', Pbs), conclure(portrait_du_pere, Pbs).
-% l'exception de nom seul ne vaut pas pour la tête ni pour le type : une tête seulement mentionnée ne désigne pas
+% cas limites : x seulement mentionné par une source, l'histoire de l'œuvre, ou un énoncé non rattaché à l'image
+test(relatum_dans_une_source) :- relatum_mentionne(source).
+test(relatum_dans_l_histoire) :- relatum_mentionne(histoire).
+test(relatum_non_ancre) :- relatum_mentionne(non_ancre).
+relatum_mentionne(Por) :-
+    base_noah(pl_def, F0), append(F0, [por(e2, Por), por(n2, Por)], F),
+    positif(en, F, noah_sons, en, 'NOAH', Pbs), conclure(relatum(Por), Pbs).
+% négatif : l'exception porte sur la présence, pas sur la polarité ni la modalité du nom ou de la relation
+test(relatum_mentionne_mais_nie_ou_modal) :-
+    base_noah(pl_def, F0), append(F0, [por(e2, autre_oeuvre), por(n2, autre_oeuvre)], Fp),
+    forall(member(Q, [neg(n2), mod(n2, possible), neg(r1), mod(r1, possible)]),
+           ( append(Fp, [Q], Fn),
+             paire(relatum_qualifie(Q), pos(en, Fp, noah_sons, en, 'NOAH'), neg(en, Fn, noah_sons, en)) )).
+% l'exception ne vaut pas pour la tête ni pour le type : une tête seulement mentionnée ne désigne pas
 test(mais_la_tete_doit_etre_presente) :-
     jumeau_noah(J), base_noah(pl_def, F0), append(F0, [por(e1, autre_oeuvre)], F),
     paire(tete_mentionnee, J, neg(en, F, noah_sons, en)).
@@ -951,7 +1118,16 @@ test(mais_la_tete_doit_etre_presente) :-
 test(aucun_autre_atome_ne_recoit_l_exception) :-
     graphe(en, [entite(e1, son, p_1), nom(n1, e1, 'Noah\'s sons', p_5), por(e1, autre_oeuvre), por(n1, autre_oeuvre)], G),
     absent(clos, G, noah_sons, en, Pbs), conclure(exception_reservee, Pbs).
-:- end_tests(dr_a_decider_presence).
+:- end_tests(dr_noyau_presence_relatum).
+
+% P-6 : « la branche ne vaut pas pour une tête e qui est elle-même le complément, par une marque de P-2, d'une autre
+% entité » : aucune condition de présence sur cette autre entité. L'interface publiée ajoute « présente » : à décider.
+:- begin_tests(dr_a_decider_portee).
+test(complement_d_une_entite_seulement_mentionnee) :-
+    jumeau_noah(J), base_noah(pl_gen, F0),
+    append(F0, [entite(e5, wife, p_10), relation(r3, e5, of, e1, p_11), por(e5, autre_oeuvre), por(r3, autre_oeuvre)], F),
+    paire(complement_non_present, J, neg(en, F, noah_sons, en)).
+:- end_tests(dr_a_decider_portee).
 
 % =================================================================================================================
 % La base compilée (P-1, P-2, P-3, N4) : forme de la branche, et la branche compilée jouée au noyau
@@ -994,14 +1170,22 @@ notation_attendue('11H(MARTYRS OF MAROC)', fr, ['MAROC', 'MOROCCO']).
 notation_attendue('82A(FILIPPO\'S SON)', en, ['FILIPPO', 'FILIPPE', 'PHILIPPE']).
 notation_attendue('82A(FILIPPO\'S SON)', fr, ['FILIPPO', 'FILIPPE', 'PHILIPPE']).
 
+nombre_attendu('11I62(NOAH\'S SONS)', pluriel).   nombre_attendu('11H(MARTYRS OF MAROC)', pluriel).
+nombre_attendu('98C(DION\'S WIFE)', singulier).    nombre_attendu('82A(FILIPPO\'S SON)', singulier).
+apostrophe_droite(M, N) :- atomic_list_concat(Morceaux, '’', M), atomic_list_concat(Morceaux, '\'', N).
+
 test(branche_presente_et_conforme) :-
     findall(P, ( notation_attendue(N, L, Xs), pb_branche(N, L, Xs, P) ), Pbs), conclure(compilation, Pbs).
 pb_branche(N, L, _, pas_de_branche(N, L)) :- \+ branche_compilee(N, L, _, _), !.
 pb_branche(N, L, Xs, P) :-
     branche_compilee(N, L, Br, Qs), Br = relationnelle(_, _, _, _), pb_une(N, L, Xs, Br, Qs, P).
+% les marques de P-2, toutes présentes ; en plus, seulement leurs graphies à apostrophe typographique (même mot)
 pb_une(N, L, _, Br, _, marques(N, L, Ms)) :-
     findall(M, sous(relation(_, M, _), relation(_, _, _), Br), Ms0), sort(Ms0, Ms),
-    marques_p2(L, Att0), sort(Att0, Att), Ms \== Att.
+    marques_p2(L, Att0), sort(Att0, Att), maplist(apostrophe_droite, Ms, Ns0), sort(Ns0, Ns),
+    ( Ns \== Att ; subtract(Att, Ms, Manque), Manque \== [] ).
+pb_une(N, L, _, Br, _, nombre_de_la_notation(N, L, Nb, attendu(Att))) :-       % P-5 : SONS est un pluriel, WIFE un singulier
+    nombre_attendu(N, Att), Br = relationnelle(_, r(Nb, _, _, _), _, _), Nb \== Att.
 pb_une(N, L, Xs, Br, _, possesseur(N, L, Ks)) :-
     findall(Kq, ( sous(nom(_, Ks0), nom(_, _), Br), member(Kq, Ks0) ), Ks), \+ ( member(X, Xs), memberchk(X, Ks) ).
 pb_une(N, L, _, Br, _, pas_de_type(N, L)) :- \+ sous(type(_, _), type(_, _), Br).
@@ -1060,6 +1244,8 @@ prerequis_commande :-
 % phrase(Id, Langue, Texte)
 phrase_dr(sons_noah, en, "The sons of Noah.").
 phrase_dr(three_sons, en, "Noah's three sons.").
+phrase_dr(five_sons, en, "Noah's five sons.").
+phrase_dr(three_sons_of, en, "Three sons of Noah.").
 phrase_dr(beloved_sons, en, "Noah's beloved sons.").
 phrase_dr(prophet_noah, en, "The sons of Prophet Noah.").
 phrase_dr(building, en, "The sons of Noah building the ark.").
@@ -1135,21 +1321,15 @@ non_designee(Id, Jumeau, NJ, CleJ) :-
     findall(par_la_branche(Id, N), code_relationnel(D, N), P2),
     append(P1, P2, Pbs), conclure(Id, Pbs).
 
-% la notation est rendue, conditionnelle, avec une hypothèse de désignation (quel que soit le chemin)
-pb_conditionnelle(Id, N, Pb) :-
-    doc(Id, D),
-    (   code_de(D, N, C) -> pb_cond(Id, N, C, Pb) ; Pb = code_absent(Id, N) ).
-code_de(D, N, C) :- member(C, D.codes), atom_string(N, C.notation), !.
-pb_cond(Id, N, C, statut(Id, N, S)) :- S = C.satisfaction.statut, S \== "conditionnel".
-pb_cond(Id, N, C, sans_hypothese_de_designation(Id, N, Hs)) :-
-    hyps_code(C, Hs), \+ ( member(H, Hs), H.nature == "designation" ).
-
 :- begin_tests(dr_commande_designees, [condition(prerequis_commande)]).
 
-test(sons_of_noah) :-                   % les deux chemins existent (N6) : désignation présente, jamais certifiée
-    findall(P, ( pb_conditionnelle(sons_noah, '11I62(NOAH\'S SONS)', P) ; pb_certification(sons_noah, P) ), Pbs),
-    conclure(sons_noah, Pbs).
+% § 8, Q-3 : la jonction est retirée ; la forme contiguë passe elle aussi par la branche
+test(sons_of_noah) :- designee(sons_noah, '11I62(NOAH\'S SONS)', "NOAH").
 test(noahs_beloved_sons) :- designee(beloved_sons, '11I62(NOAH\'S SONS)', "NOAH").
+% Q-1 : le numéral n'écarte pas une tête définie ; un cardinal douteux n'exclut pas
+test(noahs_three_sons) :- designee(three_sons, '11I62(NOAH\'S SONS)', "NOAH").
+test(noahs_five_sons) :- designee(five_sons, '11I62(NOAH\'S SONS)', "NOAH").
+test(les_cinq_martyrs_franciscains_du_maroc) :- designee(martyrs_fr, '11H(MARTYRS OF MAROC)', "MARTYRS").
 test(sons_of_prophet_noah) :- designee(prophet_noah, '11I62(NOAH\'S SONS)', "NOAH").
 test(les_fils_bien_aimes_de_noe) :- designee(fils_noe_adj, '11I62(NOAH\'S SONS)', "NOAH").
 test(les_martyrs_franciscains_du_maroc) :- designee(martyrs_sans_numeral, '11H(MARTYRS OF MAROC)', "MARTYRS").
@@ -1158,9 +1338,7 @@ test(femme_du_roi_dion) :- designee(femme_roi, '98C(DION\'S WIFE)', "DION").
 test(wife_of_earl_dion_residu_declare) :- designee(wife_earl, '98C(DION\'S WIFE)', "DION").
 test(son_of_king_filippo) :- designee(son_king, '82A(FILIPPO\'S SON)', "FILIPPO").
 test(daughters_of_king_pandareus) :- designee(daughters_king, '95B(PANDAREUS\' DAUGHTERS)', "PANDAREUS").
-test(sons_of_noah_building_the_ark) :-
-    findall(P, ( pb_conditionnelle(building, '11I62(NOAH\'S SONS)', P) ; pb_certification(building, P) ), Pbs),
-    conclure(building, Pbs).
+test(sons_of_noah_building_the_ark) :- designee(building, '11I62(NOAH\'S SONS)', "NOAH").
 
 :- end_tests(dr_commande_designees).
 
@@ -1169,6 +1347,19 @@ test(sons_of_noah_building_the_ark) :-
 test(ham_son_of_noah) :- non_designee(ham, beloved_sons, '11I62(NOAH\'S SONS)', "NOAH").
 test(sons_of_noah_and_lot) :- non_designee(and_lot, beloved_sons, '11I62(NOAH\'S SONS)', "NOAH").
 test(two_of_noahs_sons) :- non_designee(two_of, beloved_sons, '11I62(NOAH\'S SONS)', "NOAH").
+test(three_sons_of_noah_indefini) :- non_designee(three_sons_of, three_sons, '11I62(NOAH\'S SONS)', "NOAH").
+% Q-3 : la jonction de R-P v3 est retirée ; la coordination, le partitif et « adoptive son » ne sont plus désignés du tout
+test(la_jonction_ne_designe_plus) :-
+    findall(P, ( member(Id-N, [and_lot-'11I62(NOAH\'S SONS)', two_of-'11I62(NOAH\'S SONS)', adoptive-'82A(FILIPPO\'S SON)']),
+                 doc(Id, D), member(C, D.codes), atom_string(N, C.notation), hyps_code(C, Hs), member(H, Hs),
+                 H.nature == "designation", sous_chaine_de_la_notation(N, H.contenu), P = Id-H.contenu ), Pbs),
+    findall(J, ( member(Id-N-Cle, [beloved_sons-'11I62(NOAH\'S SONS)'-"NOAH", son_king-'82A(FILIPPO\'S SON)'-"FILIPPO"]),
+                 pb_designee(Id, N, Cle, J) ), Js),
+    append(Js, Pbs, Tout), conclure(jonction_retiree, Tout).
+% une hypothèse qui cite le nom relationnel de la notation (entre parenthèses), quelle que soit sa forme
+sous_chaine_de_la_notation('11I62(NOAH\'S SONS)', C) :- contient_une(C, ["NOAH\\'S SONS", "SONS OF NOAH"]).
+sous_chaine_de_la_notation('82A(FILIPPO\'S SON)', C) :- contient_une(C, ["FILIPPO\\'S SON", "SON OF FILIPPO"]).
+contient_une(C, Ks) :- member(K, Ks), sub_string(C, _, _, _, K), !.
 test(mother_in_law_of_dion) :- non_designee(mil, wife_king, '98C(DION\'S WIFE)', "DION").
 test(orphans_of_pandareus) :- non_designee(orphans, daughters_king, '95B(PANDAREUS\' DAUGHTERS)', "PANDAREUS").
 test(sons_of_rose_noah) :- non_designee(rose, prophet_noah, '11I62(NOAH\'S SONS)', "NOAH").
@@ -1191,9 +1382,3 @@ test(les_trois_faux_du_banc) :-
              assertion(Fx == []) )).
 
 :- end_tests(dr_commande_non_designees).
-
-:- begin_tests(dr_commande_a_decider_numeral, [condition(prerequis_commande)]).
-% contradiction P-5 / D-R6 (voir dr_a_decider_numeral) : la liste du contrat les attend désignées
-test(noahs_three_sons) :- designee(three_sons, '11I62(NOAH\'S SONS)', "NOAH").
-test(les_cinq_martyrs_franciscains_du_maroc) :- designee(martyrs_fr, '11H(MARTYRS OF MAROC)', "MARTYRS").
-:- end_tests(dr_commande_a_decider_numeral).
