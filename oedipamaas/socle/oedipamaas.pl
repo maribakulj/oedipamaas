@@ -1043,11 +1043,16 @@ reglages(Ctx, Reglages) :-
     ->  atomic_list_concat(As, ',', V), maplist([A, S]>>atom_string(A, S), As, Surete)
     ;   Surete = []
     ),
+    % les options de la portée ne valent que sur le chemin du noyau (docs/PORTEE_NEGATION_MODALITE.md) : la baseline les dit sans effet
+    (   get_dict(raisonneur, Ctx, noyau) -> SansEffet = []
+    ;   findall(S, ( member(S, ["identites", "oeuvre_sujet"]), memberchk(S, Surete) ), SansEffet)
+    ),
     % l'index accepté par dérogation (OEDIPAMAAS_INDEX_PERIME=accepter) marque chaque résultat ; absent sinon (champ facultatif) :
     % la chaîne des requêtes et l'index des rangs (la politique de préférence), réunis
     findall(M, ( member(Cle, [index_perime, index_rangs_perime]), nb_current(Cle, M), M \== aucun ), Marques),
-    (   Marques == [] -> Reglages1 = R0
-    ;   atomic_list_concat(Marques, ' ; ', Marque0), atom_string(Marque0, Marque), Reglages1 = R0.put(index_perime, Marque)
+    (   SansEffet == [] -> R1 = R0 ; R1 = R0.put(surete_sans_effet, SansEffet) ),
+    (   Marques == [] -> Reglages1 = R1
+    ;   atomic_list_concat(Marques, ' ; ', Marque0), atom_string(Marque0, Marque), Reglages1 = R1.put(index_perime, Marque)
     ),
     % l'expérience du lecteur (--experience), déclarée seulement quand elle est demandée (champ facultatif)
     (   experience_demandee(Ctx, Xp) -> atom_string(Xp, XpS), Reglages2 = Reglages1.put(experience, XpS) ; Reglages2 = Reglages1 ),

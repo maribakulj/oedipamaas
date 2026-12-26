@@ -49,7 +49,8 @@
 % expériences (aucune option). nombres (X1) ; portees, citations (X2, approche A) ; doute (X2, approche C : « dans le
 % doute, non admissible ») ; certain (exploratoire, défini après la lecture de la validation : l'œuvre seulement par un
 % lien certain dans K, D30).
-% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.5 (sections « I » et « III » plus bas).
+% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.6 (sections « I » et « III » plus bas), sur le
+% chemin du noyau seulement (option_de_portee/1).
 option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', V), memberchk(O, Os), !.
 
 % --- Lexique grammatical (FR, EN) -----------------------------------------------------------------------------------
@@ -535,16 +536,20 @@ referent(Ts, Ents, T, E) :-
         jeton(Ts, S, HN, N), entite_du_jeton(Ts, Ents, N, E)
     ).
 
-% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.5, « Mise en œuvre de I et III ») ---------
+% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.6, « Mise en œuvre de I et III ») ---------
 
 % Sans les options, aucune des règles de cette section n'agit : la lecture est celle d'avant. Ce que les deux options demandent à tout
 % le document est calculé une fois, avant les faits (preparer_la_portee/2), et gardé dans des variables globales que les prédicats ne
 % lisent que si l'option est là.
 preparer_la_portee(Ts, Ents) :-
-    (   option_surete(identites) -> identites(Ts, Ents, Id), b_setval(interpretation_identites, Id) ; true ),
-    (   option_surete(oeuvre_sujet) -> oeuvres_sujets(Ts, Ents, Os), b_setval(interpretation_oeuvres_sujets, Os) ; true ).
+    (   option_de_portee(identites) -> identites(Ts, Ents, Id), b_setval(interpretation_identites, Id) ; true ),
+    (   option_de_portee(oeuvre_sujet) -> oeuvres_sujets(Ts, Ents, Os), b_setval(interpretation_oeuvres_sujets, Os) ; true ).
 
-identites_lues(Id) :- option_surete(identites), b_getval(interpretation_identites, Id).
+% Ces deux options ne valent que sur le chemin du noyau, qui passe au lecteur l'option ancrage(_). Ailleurs (chemin historique,
+% compilateurs : interpreter/5 et /6), elles sont sans effet ; la commande le dit (versions.reglages.surete_sans_effet).
+option_de_portee(O) :- option_surete(O), b_getval(interpretation_options, Os), memberchk(ancrage(_), Os).
+
+identites_lues(Id) :- option_de_portee(identites), b_getval(interpretation_identites, Id).
 
 % --- I. L'identité (option identites) --------------------------------------------------------------------------------------------
 
@@ -552,7 +557,7 @@ identites_lues(Id) :- option_surete(identites), b_getval(interpretation_identite
 %   Attributs : attribut(Groupe, Nie, Corriges) pour chaque groupe de désignation attribut d'une copule ; Nie : I-b s'applique ;
 %       Corriges : les conjoints introduits par un mot de la classe correction (groupes niés seulement) ;
 %   DomaineNie : les S-I des jetons des groupes niés et de leurs autres conjoints ; EntitesNiees : leurs entités ;
-%   Predicats : les S-I des P des groupes attributs (I-c) ; Titres : les S-I des titres des groupes attributs et de leurs conjoints (I-e).
+%   Predicats : les S-I des jetons des groupes attributs (I-c) ; Titres : les S-I des titres des groupes attributs et de leurs conjoints (I-e).
 identites(Ts, Ents, id(Attributs, Domaine, EntitesNiees, Predicats, Titres)) :-
     groupes_de_designation(Ts, Ents, Groupes),
     findall(attribut(G, Nie, Corriges),
@@ -570,7 +575,7 @@ identites(Ts, Ents, id(Attributs, Domaine, EntitesNiees, Predicats, Titres)) :-
     sort(C0, C1),
     ord_subtract(D1, C1, Domaine),                                  % le conjoint corrigé est affirmé
     findall(E, ( member(S-I, Domaine), jeton(Ts, S, I, X), entite_du_jeton(Ts, Ents, X, E) ), E0), sort(E0, EntitesNiees),
-    findall(S-IP, member(attribut(g(S, IP, _), _, _), Attributs), P0), sort(P0, Predicats),
+    findall(S-I, ( member(attribut(g(S, _, Is), _, _), Attributs), member(I, Is) ), P0), sort(P0, Predicats),
     findall(S-I, ( member(attribut(G, _, _), Attributs), G = g(S, _, Is),
                    ( member(I, Is), jeton(Ts, S, I, X)
                    ; conjoint_du_groupe(Ts, G, C), jetons_du_groupe_de(Groupes, C, Ks), member(S-I, Ks), jeton(Ts, S, I, X) ),
@@ -610,35 +615,45 @@ tete_du_groupe(Ts, S, Is, IP) :-
     ;   throw(error(domain_error(groupe_de_designation_connexe, S-Is), context(interpretation:tete_du_groupe/4, 'un seul jeton doit avoir sa tête hors du groupe')))
     ).
 
-% L'attribut : P a un nsubj ou un nsubj:pass, et un cop de la classe copule, ou, si P est un titre ou un nom commun, un aux, aux:pass ou
-% aux:tense de la classe copule ; ni case, ni adverbe de lieu.
-groupe_attribut(Ts, g(S, IP, _)) :-
+% Le groupe est l'unité prédicative (0.6) : le sujet, la copule et la négation peuvent porter sur n'importe lequel de ses jetons, pas
+% seulement sur P (« n'est pas vraiment saint Georges » : Georges est la racine, et « saint », son amod, les porte). La construction
+% entière se lit donc sur le groupe, les exclusions comprises.
+
+% L'attribut : un jeton du groupe a un nsubj ou un nsubj:pass, et un jeton du groupe a un cop de la classe copule, ou, si P est un titre
+% ou un nom commun, un aux, aux:pass ou aux:tense de la classe copule ; aucun jeton du groupe n'a de case ni d'adverbe de lieu.
+groupe_attribut(Ts, G) :-
+    sujet_du_groupe(Ts, G, _), !,
+    copule_du_groupe(Ts, G, _), !,
+    \+ ( jeton_du_groupe(Ts, G, T), dependant(Ts, T, case, _) ),
+    \+ ( jeton_du_groupe(Ts, G, T), dependant(Ts, T, advmod, A), lemme_du_jeton(A, L), adverbe_de_lieu(L) ).
+
+jeton_du_groupe(Ts, g(S, _, Is), T) :- member(I, Is), jeton(Ts, S, I, T).
+
+dependant(Ts, t(S, I, _, _, _, _, _, _, _, _), Rel, D) :- enfant(Ts, S, I, Rel, D).
+
+sujet_du_groupe(Ts, G, Su) :- jeton_du_groupe(Ts, G, T), dependant(Ts, T, nsubj, Su).       % nsubj et nsubj:pass (relation de base)
+
+copule_du_groupe(Ts, G, C) :-
+    G = g(S, IP, _),
     jeton(Ts, S, IP, P),
-    sujet_du_predicat(Ts, S, IP, _), !,
-    copule_du_predicat(Ts, P, _), !,
-    \+ enfant(Ts, S, IP, case, _),
-    \+ ( enfant(Ts, S, IP, advmod, A), lemme_du_jeton(A, L), adverbe_de_lieu(L) ).
-
-sujet_du_predicat(Ts, S, IP, Su) :- enfant(Ts, S, IP, nsubj, Su).          % nsubj et nsubj:pass (relation de base)
-
-copule_du_predicat(Ts, P, C) :-
-    P = t(S, IP, _, _, _, _, _, _, _, _),
-    enfant(Ts, S, IP, C), C = t(_, _, _, L, _, _, _, R, _, _),
+    jeton_du_groupe(Ts, G, t(_, I, _, _, _, _, _, _, _, _)),
+    enfant(Ts, S, I, C), C = t(_, _, _, L, _, _, _, R, _, _),
     (   rel_de_base(R, cop) -> true ; memberchk(R, [aux, 'aux:pass', 'aux:tense']), titre_ou_nom_commun(P) ),
     copule(L).
 
 lemme_du_jeton(t(_, _, _, L, _, _, _, _, _, _), L).
 
-% I-b : P, ou sa copule, porte une négation qu'aucune particule de focalisation n'accompagne immédiatement
-identite_niee(Ts, g(S, IP, _)) :-
-    jeton(Ts, S, IP, P),
-    porteur_de_la_copule(Ts, P, Po),
+% I-b : un jeton du groupe, ou sa copule, porte une négation qu'aucune particule de focalisation n'accompagne immédiatement
+identite_niee(Ts, G) :-
+    G = g(S, _, _),
+    porteur_de_la_construction(Ts, G, Po),
     marque_de_negation(Ts, Po, Debut, Fin),
     Avant is Debut - 1, Apres is Fin + 1,
     \+ ( member(K, [Avant, Apres]), jeton(Ts, S, K, F), lemme_du_jeton(F, LF), focalisation(LF) ), !.
 
-porteur_de_la_copule(_, P, P).
-porteur_de_la_copule(Ts, P, C) :- copule_du_predicat(Ts, P, C).
+% les porteurs possibles d'une marque : les jetons du groupe et la copule
+porteur_de_la_construction(Ts, G, T) :- jeton_du_groupe(Ts, G, T).
+porteur_de_la_construction(Ts, G, C) :- copule_du_groupe(Ts, G, C).
 
 % la marque de négation d'un jeton : le mot N qui la porte, et les positions de son premier et de son dernier mot
 marque_de_negation(Ts, T, N) :- marque_de_negation(Ts, T, N, _, _), !.
@@ -691,10 +706,9 @@ coref_d_identite(Ts, Ents, E1, E2) :-
     identites_lues(id(Attributs, Domaine, _, _, _)),
     groupes_de_designation(Ts, Ents, Groupes),
     member(attribut(G, Nie, Corriges), Attributs), G = g(S, IP, Is),
-    jeton(Ts, S, IP, P),
     (   Nie == false
     ->  \+ memberchk(S-IP, Domaine),                                               % I-a, condition 6
-        affirmative_simple(Ts, P),                                                  % conditions 1 et 2
+        affirmative_simple(Ts, G),                                                  % conditions 1 et 2
         \+ autre_groupe_coordonne(Ts, Groupes, Attributs, G),
         Cible = Is
     ;   Corriges = [S-IX], jeton(Ts, S, IX, X),                                     % le conjoint corrigé, s'il est seul
@@ -702,28 +716,27 @@ coref_d_identite(Ts, Ents, E1, E2) :-
         \+ ( conjoint_du_groupe(Ts, g(S, IX, IsX), Y), groupal(Ts, Groupes, Y) ),
         jetons_du_groupe_de(Groupes, X, Ks), findall(J, member(S-J, Ks), Cible)
     ),
-    ni_modal_ni_dependant(Ts, P),                                                   % condition 3
+    ni_modal_ni_dependant(Ts, G),                                                   % condition 3
     \+ interrogative(Ts, S),                                                        % condition 5
-    sujet_d_identite(Ts, Ents, S, IP, E1),
+    sujet_d_identite(Ts, Ents, G, E1),
     findall(E-T, ( member(J, Cible), jeton(Ts, S, J, T), entite_du_jeton(Ts, Ents, T, E) ), ETs0),
     sort(1, @<, ETs0, ETs),
     \+ ( member(_-T, ETs), modalite_jeton(Ts, T, _) ),                              % condition 4 : le groupe
     \+ memberchk(E1-_, ETs),
     member(E2-_, ETs).
 
-% les adverbes admis sur P : « ne », une particule de focalisation, et un mot de négation que I-b n'a pas retenu (le groupe n'est pas
-% nié : toute marque de négation y est accompagnée d'une particule de focalisation)
-affirmative_simple(Ts, P) :-
-    P = t(S, IP, _, _, _, _, _, _, _, _),
-    \+ ( enfant(Ts, S, IP, advmod, A), lemme_du_jeton(A, L),
-         \+ ( L == ne ; focalisation(L) ) , \+ marque_de_negation(Ts, P, A) ),
-    \+ ( enfant(Ts, S, IP, cc, C), lemme_du_jeton(C, LC), negation_cc(LC) ),
-    \+ ( enfant(Ts, S, IP, det, D), lemme_du_jeton(D, LD), negation_det(LD) ).
+% les adverbes admis sur le groupe : « ne », une particule de focalisation, et un mot de négation que I-b n'a pas retenu (le groupe n'est
+% pas nié : toute marque de négation y est accompagnée d'une particule de focalisation)
+affirmative_simple(Ts, G) :-
+    \+ ( jeton_du_groupe(Ts, G, T), dependant(Ts, T, advmod, A), lemme_du_jeton(A, L),
+         \+ ( L == ne ; focalisation(L) ) , \+ marque_de_negation(Ts, T, A) ),
+    \+ ( jeton_du_groupe(Ts, G, T), dependant(Ts, T, cc, C), lemme_du_jeton(C, LC), negation_cc(LC) ),
+    \+ ( jeton_du_groupe(Ts, G, T), dependant(Ts, T, det, D), lemme_du_jeton(D, LD), negation_det(LD) ).
 
-% ni P ni sa copule n'ont d'auxiliaire modal (un aux qui n'est ni la copule, ni l'auxiliaire du temps composé), de mark, ni de mode
-% conditionnel ou subjonctif
-ni_modal_ni_dependant(Ts, P) :-
-    \+ ( porteur_de_la_copule(Ts, P, Po), Po = t(S, I, _, _, _, _, _, _, _, _),
+% ni le groupe ni sa copule n'ont d'auxiliaire modal (un aux qui n'est ni la copule, ni l'auxiliaire du temps composé), de mark, ni de
+% mode conditionnel ou subjonctif
+ni_modal_ni_dependant(Ts, G) :-
+    \+ ( porteur_de_la_construction(Ts, G, Po), Po = t(S, I, _, _, _, _, _, _, _, _),
          (   mode_non_affirme(Po)
          ;   enfant(Ts, S, I, mark, _)
          ;   enfant(Ts, S, I, aux, A), ( mode_non_affirme(A) -> true ; lemme_du_jeton(A, L), \+ copule(L), \+ memberchk(L, [have, avoir]) )
@@ -747,9 +760,9 @@ groupal(_, Groupes, t(S, I, Fo, L, C, Tr, H, R, D, F)) :-
     ;   member(g(S, _, Is), Groupes), memberchk(I, Is)
     ), !.
 
-% le sujet : l'entité du nsubj ou du nsubj:pass de P (le relatif par referent/4) ; ni pluriel, ni coordonné, et un seul ; affirmé
-sujet_d_identite(Ts, Ents, S, IP, E) :-
-    findall(E0-Su, ( sujet_du_predicat(Ts, S, IP, Su), referent(Ts, Ents, Su, E0) ), L),
+% le sujet : l'entité du nsubj ou du nsubj:pass du groupe (le relatif par referent/4) ; ni pluriel, ni coordonné, et un seul ; affirmé
+sujet_d_identite(Ts, Ents, G, E) :-
+    findall(E0-Su, ( sujet_du_groupe(Ts, G, Su), referent(Ts, Ents, Su, E0) ), L),
     L = [E-Su|_], forall(member(E2-_, L), E2 == E),
     memberchk(ent(E, _, _, T, _), Ents),
     \+ ( member(X, [Su, T]), trait(X, 'Number', 'Plur') ),
@@ -758,7 +771,8 @@ sujet_d_identite(Ts, Ents, S, IP, E) :-
 
 % --- III. L'œuvre sujet (option oeuvre_sujet) ------------------------------------------------------------------------------------
 
-% oeuvres_sujets(+Ts, +Ents, -Os) : o(S, I, E, Partitif) pour chaque sujet actif d'un verbe de figuration, sans destinataire, qui a un
+% oeuvres_sujets(+Ts, +Ents, -Os) : o(S, I, E, Partitif) pour chaque sujet actif d'un verbe de figuration, sans destinataire (ni iobj,
+% ni obl:arg introduit par « à » ou « to » ; un obl:mod, « à droite », n'en est pas un), qui a un
 % objet, dont la tête a un sens de la classe support_ou_representation de K, n'est pas une personne nommée et n'a aucun sens de
 % personne ; Partitif : le verbe est nié et a un obl:arg introduit par « de »
 oeuvres_sujets(Ts, Ents, Os) :-
@@ -767,13 +781,18 @@ oeuvres_sujets(Ts, Ents, Os) :-
     findall(o(S, I, E, Partitif),
             ( member(T, Ts), T = t(S, I, _, L, 'NOUN', _, H, R, _, _), H > 0, rel_de_base(R, nsubj), R \== 'nsubj:pass',
               jeton(Ts, S, H, V), V = t(_, IV, _, LV, 'VERB', _, _, _, _, _), verbe_de_figuration(LV),
-              \+ enfant(Ts, S, IV, iobj, _), \+ destinataire_oblique(Ts, S, IV),
+              \+ enfant(Ts, S, IV, iobj, _), \+ destinataire_de_l_oeuvre_sujet(Ts, S, IV),
               ( partitif_nie(Ts, V) -> Partitif = true ; Partitif = false ),
               once(( objet_de_figuration(Ts, V) ; Partitif == true )),
               entite_du_jeton(Ts, Ents, T, E), memberchk(ent(E, _, [], _, _), Ents),
               sens_de_support(La, L), \+ sens_de_personne(La, L) ),
             Os0),
     sort(Os0, Os).
+
+% pour III seulement : sujet_d_une_figuration/2 garde destinataire_oblique/3
+destinataire_de_l_oeuvre_sujet(Ts, S, IV) :-
+    member(X, Ts), X = t(S, IX, _, _, _, _, IV, 'obl:arg', _, _),
+    enfant(Ts, S, IX, case, C), lemme_du_jeton(C, L), memberchk(L, ['à', to]), !.
 
 objet_de_figuration(Ts, t(S, IV, _, _, _, _, _, _, _, _)) :-
     (   enfant(Ts, S, IV, obj, _) -> true ; enfant(Ts, S, IV, xcomp, X), nominal(X) ), !.
@@ -800,11 +819,11 @@ sens_de_personne(La, L) :- sens_nominal(La, L, S), wordnet:lexfile(S, 'noun.pers
 
 % le partitif nié : le sujet d'un verbe nié que III couvre n'est pas nié (presence_niee/2)
 sujet_d_un_partitif_corrige(t(S, I, _, _, _, _, _, _, _, _)) :-
-    option_surete(oeuvre_sujet), b_getval(interpretation_oeuvres_sujets, Os), memberchk(o(S, I, _, true), Os).
+    option_de_portee(oeuvre_sujet), b_getval(interpretation_oeuvres_sujets, Os), memberchk(o(S, I, _, true), Os).
 
 % l'entité du sujet, son nom et ses propriétés non niées passent de `represente` à `non_ancre` ; rien d'autre
 retirer_l_oeuvre_sujet(Fs0, Fs) :-
-    (   option_surete(oeuvre_sujet)
+    (   option_de_portee(oeuvre_sujet)
     ->  b_getval(interpretation_oeuvres_sujets, Os),
         findall(A, ( member(o(_, _, E, _), Os),
                      ( A = E ; member(nom(A, E, _, _), Fs0) ; member(propriete(A, E, _, _), Fs0) ),
@@ -989,7 +1008,8 @@ id_assertion(relation(A, _, _, _, _), A).
 qualificatif(Ts, Ents, Fs, A, polarite(A, Pol)) :- ( nie(Ts, Ents, Fs, A) -> Pol = neg ; Pol = pos ).
 qualificatif(Ts, Ents, Fs, A, modalite(A, Mod)) :-
     (   modalise(Ts, Ents, Fs, A, M) -> Mod = M
-    ;   dans_une_identite_niee(Ents, Fs, A) -> Mod = non_affirme     % I-b : la modalité seule, aucune polarité ; rien n'est écrasé
+    ;   dans_une_identite_niee(Ents, Fs, A), \+ nie(Ts, Ents, Fs, A)     % I-b : la modalité seule ; ni polarité, ni assertion niée
+    ->  Mod = non_affirme
     ;   Mod = affirme
     ).
 qualificatif(Ts, Ents, Fs, A, portee(A, Por)) :- ( porte(Ts, Ents, Fs, A, P) -> Por = P ; Por = represente ).

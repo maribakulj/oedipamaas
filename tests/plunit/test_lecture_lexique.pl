@@ -55,7 +55,7 @@ inventaire(modal_verbe,    [pouvoir-possible, may-possible, might-possible, coul
 inventaire(alternative_cc, [ou, or]).
 inventaire(negation_nominale, [not, pas]).                                    % nie_jeton/4, sous l'option negations
 inventaire(existence,      [exister, exist]).                                  % 1.2 : hors de presence
-% 1.4, « Classes ajoutées pour la portée » (provenance declaration(portee_0_5))
+% 1.4, « Classes ajoutées pour la portée » (docs/PORTEE_NEGATION_MODALITE.md ; sans provenance par entrée)
 inventaire(copule,         ['être', be]).
 inventaire(focalisation,   [seulement, uniquement, only, just, merely]).
 inventaire(correction,     [mais, but]).
