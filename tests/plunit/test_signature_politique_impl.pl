@@ -2,6 +2,7 @@
 % un graphe construit. Les tests d'après la spécification sont écrits à part.
 :- encoding(utf8).
 :- use_module(library(plunit)).
+:- use_module(library(process)).
 :- use_module('../../oedipamaas/socle/signature_famille').
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/codage', []).
@@ -28,6 +29,16 @@ test(beaucoup_de_variables_indiscernables, [true(string(S))]) :-
     findall(type(v(N), a), ( between(1, 12, I), atom_concat(x, I, N) ), As), sig(et(As), S).
 test(requete_mal_formee, [throws(error(requete_mal_formee(signature, _), _))]) :-
     sig(ou([type(v(x), lion)]), _).
+test(les_variantes_d_un_nom_sont_un_seul_emplacement, [true(S1-S2 == S3-S3)]) :-
+    sig(nom(v(x), [a]), S1), sig(nom(v(x), [a, b, c]), S2), sig(nom(v(y), [d, e]), S3).
+% avec library(yall) chargée avant le module, les lambdas sont compilées : les variables capturées doivent être déclarées
+test(yall_chargee_avant_le_module, [true(Exit-S == exit(0)-"signature(classe,type(v1,w))")]) :-
+    source_file(user:sig(_, _), F), file_directory_name(F, D), atom_concat(D, '/../../oedipamaas/socle/signature_famille', M0),
+    absolute_file_name(M0, M, [file_type(prolog), access(read)]),
+    format(atom(G), "use_module(library(yall)), use_module(~q, []), signature_famille:signature(classe, requete(n, type(v(x), lion)), S), write(S)", [M]),
+    process_create(path(swipl), ['-f', none, '-g', G, '-t', halt],
+                   [stdout(pipe(O)), stderr(null), process(P), environment(['LANG'='C.UTF-8'])]),
+    call_cleanup(read_string(O, _, S), close(O)), process_wait(P, Exit).
 
 :- end_tests(signature_impl).
 
@@ -49,6 +60,17 @@ test(deux_listes_de_meme_taille, [true(H1 \== H2)]) :-
     avec_politique([famille_justifiee(S, en)], sortie_noyau:politique_du_noyau(P1)),
     avec_politique([famille_justifiee(S, fr)], sortie_noyau:politique_du_noyau(P2)),
     get_dict(empreinte, P1, H1), get_dict(empreinte, P2, H2).
+test(toute_langue_atomique_est_acceptee, [true(L-HF == "essai"-Att)]) :-
+    sig(type(v(x), lion), S),
+    avec_politique([famille_justifiee(S, essai)], sortie_noyau:politique_du_noyau(P)),
+    get_dict(familles, P, [F]), get_dict(langue, F, L), get_dict(empreinte, F, HF),
+    format(string(T), "','(~q,essai)", [S]), empreinte_signature(T, Att).
+test(une_famille_par_langue_a_son_empreinte, [true(H1 \== H2)]) :-
+    sig(type(v(x), lion), S),
+    avec_politique([famille_justifiee(S, en), famille_justifiee(S, fr)], sortie_noyau:politique_du_noyau(P)),
+    get_dict(familles, P, [F1, F2]), get_dict(empreinte, F1, H1), get_dict(empreinte, F2, H2).
+test(langue_non_atomique_refusee, [throws(error(domain_error(famille_justifiee, _), _)), forall(member(L, [_, f(x), "en", 1]))]) :-
+    avec_politique([famille_justifiee("s", L)], sortie_noyau:politique_du_noyau(_)).
 
 :- end_tests(politique_impl).
 
@@ -84,5 +106,17 @@ test(graphe_d_une_autre_preuve, [throws(error(domain_error(graphe_de_la_preuve, 
     graphe("A painting.", G), preuve(G, P), graphe("A painting!", G2),
     sortie_noyau:lire_la_source(source(G2, "texte", "A painting!"), Lu),
     sortie_noyau:avec_temoins(Lu, P, _{}, _).
+
+% une contrainte a le type « contrainte » et n'entre pas dans le calcul de « mixte »
+test(contrainte_hors_du_type_de_preuve) :-
+    graphe("A painting.", G0), G = [distinct(e1, e2)|G0],
+    satisfaction:empreinte(G, H),
+    P = preuve(n, [noyau(v), connaissances(k), graphe(H), langues(en, en)], figuration, [v(x)-e1],
+               [ j([1], type(v(x), painting), appui(e1, e1, p1, couverture(painting, 1, [[1]]))),
+                 j([2], distincts(v(x), v(y)), contrainte(etablie(distinct(e1, e2)))) ], []),
+    sortie_noyau:lire_la_source(source(G, "texte", "A painting."), Lu),
+    sortie_noyau:avec_temoins(Lu, P, _{}, J), get_dict(temoins, J, [_, C]), get_dict(type_preuve, J, Ty),
+    get_dict(type_appui, C, TC), get_dict(debut, C, D), get_dict(raison, C, R), get_dict(raison_type, C, RT),
+    assertion(Ty-TC-D-RT == "mot_egal"-"contrainte"-null-null), assertion(string(R)).
 
 :- end_tests(temoins_impl).

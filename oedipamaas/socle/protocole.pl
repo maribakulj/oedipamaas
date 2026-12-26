@@ -499,7 +499,7 @@ identifiant_coherent(I, [_|_]) :- I \== "aucune".
 c_famille(Ch, X, E) :-
     (   objet(Ch, X, [signature, langue, empreinte], [], E)
     ;   enfant(Ch, X, signature, t_chaine, E)
-    ;   enfant(Ch, X, langue, t_vocabulaire_chaines(["fr", "en"]), E)
+    ;   enfant(Ch, X, langue, t_chaine, E)
     ;   enfant(Ch, X, empreinte, t_sha256, E)
     ).
 t_sha256(Ch, X, E) :-
@@ -798,6 +798,8 @@ c_preuve(_, Ch, P, E) :-
 % 1.9 : un témoin : ce que la preuve cite, ou null avec sa raison ; champ, debut, fin et mot vont ensemble (raison si et seulement s'ils
 % sont null) ; raison_type si et seulement si type_appui est null
 types_d_appui(["mot_egal", "chemin_de_sens", "couverture", "designation", "alias", "egalite"]).
+% « contrainte » est un type d'appui d'un témoin, jamais un type de preuve
+types_d_appui_d_un_temoin(["contrainte"|Ts]) :- types_d_appui(Ts).
 c_type_de_preuve(Ch, X, E) :- types_d_appui(Ts), t_vocabulaire_chaines(["mixte"|Ts], Ch, X, E).
 c_temoin(Ch, X, E) :-
     (   objet(Ch, X, [atome, referent, assertion, champ, debut, fin, mot, portee, type_appui, raison, raison_type], [], E)
@@ -806,7 +808,7 @@ c_temoin(Ch, X, E) :-
     ;   enfant(Ch, X, champ, nul_ou(t_vocabulaire_chaines(["description", "texte"])), E)
     ;   member(K, [debut, fin]), enfant(Ch, X, K, nul_ou(entier_positif_ou_nul), E)
     ;   enfant(Ch, X, portee, nul_ou(c_portee_du_temoin), E)
-    ;   types_d_appui(Ts), enfant(Ch, X, type_appui, nul_ou(t_vocabulaire_chaines(Ts)), E)
+    ;   types_d_appui_d_un_temoin(Ts), enfant(Ch, X, type_appui, nul_ou(t_vocabulaire_chaines(Ts)), E)
     ;   coherence_temoin(Ch, X, E)
     ).
 coherence_temoin(Ch, X, E) :-
@@ -819,6 +821,7 @@ coherence_temoin(Ch, X, E) :-
     ;   integer(D), integer(F), D >= F -> Motif = "debut < fin attendu"
     ;   T == null, RT == null -> Motif = "un type d'appui null porte sa raison (raison_type)"
     ;   T \== null, RT \== null -> Motif = "raison_type : seulement quand type_appui est null"
+    ;   T == "contrainte", C \== null -> Motif = "une contrainte n'a pas de passage : décalages null"
     ),
     err(Ch, Motif, E).
 c_portee_du_temoin(Ch, X, E) :-
@@ -826,13 +829,14 @@ c_portee_du_temoin(Ch, X, E) :-
     ;   enfant(Ch, X, negation, nul_ou(t_bool), E)
     ;   member(K, [modalite, citation, mention]), enfant(Ch, X, K, nul_ou(t_chaine), E)
     ).
-% type_preuve et sans_lien_lexical se lisent dans les témoins : le type commun, sinon « mixte » (null sans témoin) ; sans lien lexical si
-% aucun témoin n'est mot_egal, chemin_de_sens ou couverture (les seuls types d'un chemin ou d'une couverture)
+% type_preuve et sans_lien_lexical se lisent dans les témoins : le type commun des appuis qui ne sont pas des contraintes, sinon « mixte »
+% (null sans un tel appui) ; sans lien lexical si aucun témoin n'est mot_egal, chemin_de_sens ou couverture (les seuls types d'un chemin
+% ou d'une couverture)
 coherence_temoins(Ch, P, E) :-
     noeud(P, temoins, Ts), is_list(Ts), findall(T, ( member(Tm, Ts), noeud(Tm, type_appui, T) ), T0), same_length(Ts, T0),
-    sort(T0, Types),
-    (   noeud(P, type_preuve, TP), \+ type_de_preuve_coherent(Types, TP)
-    ->  sous(Ch, type_preuve, C), Motif = "type_preuve : le type commun des témoins, sinon « mixte »"
+    sort(T0, Types), exclude(==("contrainte"), Types, Appuis),
+    (   noeud(P, type_preuve, TP), \+ type_de_preuve_coherent(Appuis, TP)
+    ->  sous(Ch, type_preuve, C), Motif = "type_preuve : le type commun des témoins hors contraintes, sinon « mixte »"
     ;   noeud(P, sans_lien_lexical, S),
         ( member(L, Types), memberchk(L, ["mot_egal", "chemin_de_sens", "couverture"]) -> S \== false ; S \== true ),
         sous(Ch, sans_lien_lexical, C), Motif = "sans_lien_lexical : vrai si et seulement si aucun témoin n'a de lien lexical"

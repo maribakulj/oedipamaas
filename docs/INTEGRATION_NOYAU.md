@@ -791,12 +791,15 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
 - `versions.politique` (lignes et manifeste) : `{identifiant, empreinte, familles: [{signature, langue, empreinte}]}` ; `null` pour la
   référence historique. Les familles sont les entrées `famille_justifiee(Signature, Langue)` de `codage:familles_justifiees/1`, triées ;
   une entrée d'une autre forme (dont l'ancienne, `Type/NA/Formes`) est une erreur. `empreinte` : `sha256:` de la forme écrite
-  (`write_term` avec `quoted(true)` et `ignore_ops(true)`) de cette liste triée ; celle de chaque famille, `sha256:` de sa signature.
+  (`write_term` avec `quoted(true)` et `ignore_ops(true)`) de cette liste triée ; celle de chaque famille, `sha256:` de la forme écrite
+  (mêmes options) du couple `(Signature, Langue)`, pour que deux approbations de langues différentes aient deux empreintes. La langue
+  d'une entrée est un atome quelconque (le moteur n'a pas de liste close) ; une autre forme de terme est une erreur.
   `identifiant` : `"aucune"` pour la liste vide, sinon `"familles-"` et les douze premiers chiffres de l'empreinte. Aucune famille n'est
   approuvée à ce jour.
 - **La signature d'une famille** (`requetes_iconclass:signature/3`, `signature_famille.pl`) abstrait les seuls mots de la suffisante :
   le type du libellé, l'arbre des `et`/`ou`, les atomes et le partage des variables (renommées `v1`, `v2`… dans une forme canonique)
-  sont gardés. Une famille n'est approuvée que dans la langue de la requête ; la règle du statut (`etabli`) et
+  sont gardés. La liste de variantes d'un nom est un seul emplacement de mots, `w`, quelle que soit sa longueur.
+  Une famille n'est approuvée que dans la langue de la requête ; la règle du statut (`etabli`) et
   `qualification.famille_justifiee` lisent la signature exacte.
 - par preuve, `temoins` : un objet par jugement de la preuve (les atomes de la requête satisfaits, contraintes comprises) :
   `atome` (écrit), `referent` (null pour une contrainte), `assertion` (le fait du graphe qui l'appuie), `champ` (`"description"` ou
@@ -804,11 +807,11 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
   graphe porte : pour un rôle ou une relation, ce passage est celui de l'événement ou du terme lié, non le mot de la préposition),
   `portee` (`{negation, modalite, citation, mention}`, d'après `polarite`, `modalite`, `enonciateur` et `portee` de l'assertion ; un
   rôle prend celle de son événement ; `null` sans portée dans le graphe), `type_appui` (`mot_egal`, `chemin_de_sens`, `couverture`,
-  `designation`, `alias`, `egalite`), et `raison` / `raison_type`, qui disent pourquoi les décalages ou le type sont `null` (une
-  contrainte n'a pas de passage ; une justification de contrainte autre que l'égalité n'a pas de type). `mot_egal` : un seul nœud,
+  `designation`, `alias`, `egalite`, `contrainte`), et `raison` / `raison_type`, qui disent pourquoi les décalages ou le type sont
+  `null`. Une contrainte (`distincts`, `meme`, `nombre`) a le type `contrainte`, des décalages `null` et leur raison. `mot_egal` : un seul nœud,
   mêmes langues, mot égal (la classe `mot_egal_type`), que le lien soit un chemin ou une couverture ; `alias` : une chaîne de
   désignation de deux individus ou plus.
-- par preuve, `type_preuve` (le type commun des témoins, sinon `"mixte"`) et `sans_lien_lexical` (aucun chemin ni couverture, donc aucun
+- par preuve, `type_preuve` (le type commun des témoins qui ne sont pas des contraintes, sinon `"mixte"`) et `sans_lien_lexical` (aucun chemin ni couverture, donc aucun
   témoin `mot_egal`, `chemin_de_sens` ou `couverture`) ;
 - par code, `usage.sans_lien_lexical` : vrai si toutes les preuves acceptées qui donnent la classe `appui_lexical` du code sont sans lien
   lexical, faux sinon, `null` sans preuve acceptée.

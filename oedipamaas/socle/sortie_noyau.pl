@@ -140,7 +140,8 @@ qualification_du_noyau(Q) :-
 
 % politique_du_noyau(-Politique) (I-3 ; protocole 1.9, versions.politique) : {identifiant, empreinte, familles}. Les familles sont les
 % entrées de codage.pl, triées ; l'empreinte est le sha256 de la forme écrite de cette liste triée (la liste vide comprise). L'identifiant
-% est "aucune" pour la liste vide, sinon "familles-" et les douze premiers chiffres de l'empreinte : il change avec la liste.
+% est "aucune" pour la liste vide, sinon "familles-" et les douze premiers chiffres de l'empreinte : il change avec la liste. L'empreinte
+% d'une famille est le sha256 de la forme écrite de (Signature, Langue) : deux approbations de langues différentes en ont deux.
 politique_du_noyau(_{identifiant: Id, empreinte: H, familles: Fs}) :-
     codage:familles_de_la_politique(Es),
     with_output_to(string(S), write_term(Es, [quoted(true), ignore_ops(true)])),
@@ -149,7 +150,8 @@ politique_du_noyau(_{identifiant: Id, empreinte: H, familles: Fs}) :-
     identifiant_de_politique(Es, H, Id).
 famille_de_la_politique(famille_justifiee(Sig, LQ), _{signature: Sig, langue: L, empreinte: H}) :-
     atom_string(LQ, L),
-    empreinte_signature(Sig, H).
+    with_output_to(string(S), write_term((Sig, LQ), [quoted(true), ignore_ops(true)])),
+    empreinte_signature(S, H).
 identifiant_de_politique([], _, "aucune") :- !.
 identifiant_de_politique([_|_], H, Id) :-
     sub_string(H, 7, 12, _, Court),
@@ -974,14 +976,12 @@ negation_json(v(Pol), Neg) :- ( Pol == neg -> Neg = true ; Pol == pos -> Neg = f
 texte_de_portee(absent, null).
 texte_de_portee(v(V), S) :- format(string(S), "~q", [V]).
 
-% le type d'appui d'un jugement. Le même mot (un seul nœud, mêmes langues, mot égal : la classe mot_egal_type) est « mot_egal » que
-% son lien soit un chemin ou une couverture ; une désignation dont une chaîne passe par un alias (deux individus ou plus) est « alias ».
-% Une justification de contrainte autre que l'égalité, et un lien non lexical d'un autre genre, n'ont aucun type de la liste : null, dit.
+% le type d'appui d'un jugement. Une contrainte (distincts, meme, nombre…) est « contrainte », quelle que soit sa justification. Le même
+% mot (un seul nœud, mêmes langues, mot égal : la classe mot_egal_type) est « mot_egal » que son lien soit un chemin ou une couverture ;
+% une désignation dont une chaîne passe par un alias (deux individus ou plus) est « alias ». Un lien non lexical d'un autre genre n'a
+% aucun type de la liste : null, dit.
 type_d_appui(appui(_, _, _, L), Vs, A, Ty, Rt) :- !, type_du_lien(L, Vs, A, Ty, Rt).
-type_d_appui(contrainte(J), _, _, Ty, Rt) :-
-    (   J == egalite -> Ty = "egalite", Rt = null
-    ;   Ty = null, format(string(Rt), "justification de contrainte ~q : aucun type d'appui de la liste", [J])
-    ).
+type_d_appui(contrainte(_), _, _, "contrainte", null).
 
 type_du_lien(L, Vs, A, Ty, null) :-
     lien_lexical(L, W, Ch), !,
@@ -1007,9 +1007,9 @@ lien_sans_type(alias(_, _)).
 lien_sans_type(negation_nom(_)).
 lien_sans_type(negation(_, _, _, _, _, _)).
 
-% le type d'une preuve : celui de tous ses témoins, sinon « mixte » (null compris) ; null sans témoin
+% le type d'une preuve : celui de tous ses appuis qui ne sont pas des contraintes, sinon « mixte » (null compris) ; null sans un tel appui
 type_de_la_preuve(Ts, Type) :-
-    findall(T, ( member(Tm, Ts), get_dict(type_appui, Tm, T) ), Ty0), sort(Ty0, Ty),
+    findall(T, ( member(Tm, Ts), get_dict(type_appui, Tm, T), T \== "contrainte" ), Ty0), sort(Ty0, Ty),
     (   Ty == [] -> Type = null ; Ty = [Type] -> true ; Type = "mixte" ).
 
 % usage.sans_lien_lexical : vrai si toutes les preuves acceptées qui donnent la classe du code sont sans lien lexical ; null sans classe

@@ -455,7 +455,8 @@ statut(_, _, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
 % les familles de constructions dont la suffisance est justifiée (C3.3 : un échantillon jugé par famille, borne
 % supérieure de Wilson du taux de requêtes trop faibles ≤ 5 %) ; aucune ne l'est à ce jour. La politique : chaque clause de
 % familles_justifiees/1 est une liste d'entrées famille_justifiee(Sig, LQ), Sig la forme écrite (chaîne) de la signature exacte
-% (signature_famille.pl, I-5), LQ la langue de la requête (fr ou en : une approbation ne vaut que dans sa langue, I-4).
+% (signature_famille.pl, I-5), LQ la langue de la requête (tout atome : pas de liste close ; une approbation ne vaut que dans sa
+% langue, I-4).
 :- dynamic familles_justifiees/1.
 
 % familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes) est une
@@ -467,7 +468,7 @@ familles_de_la_politique(Entrees) :-
     maplist(controler_entree, Es),
     sort(Es, Entrees).
 controler_entree(E) :-
-    (   nonvar(E), E = famille_justifiee(Sig, LQ), string(Sig), atom(LQ), memberchk(LQ, [fr, en]) -> true
+    (   nonvar(E), E = famille_justifiee(Sig, LQ), string(Sig), atom(LQ) -> true
     ;   domain_error(famille_justifiee, E)
     ).
 

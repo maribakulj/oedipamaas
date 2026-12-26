@@ -6,7 +6,8 @@
     empreinte_signature(+Sig, -Empreinte)   "sha256:HEX" de la chaîne Sig
 
     La signature n'abstrait que les mots : l'argument mot de type/2, propriete/2, evenement/2, relation/3 et genre/1 (un lemme ou un
-    identifiant de concept) devient w ; chaque clé de la liste de nom/2 aussi (la longueur de la liste est gardée). Tout le reste est
+    identifiant de concept) devient w ; la liste de variantes de nom/2 est un seul emplacement de mots, qui devient w quelle que soit sa
+    longueur (le nombre de variantes est du lexique, pas du schéma). Tout le reste est
     gardé : le type du libellé, l'arbre des connecteurs et/1 et ou/1 (imbrications, conjonctions à un élément et répétitions comprises),
     le foncteur et l'arité de chaque atome et de chaque contrainte, le rôle de role/3, le nombre de nombre/2, le partage des variables.
 
@@ -27,6 +28,9 @@
 :- use_module(library(ordsets)).
 :- use_module(library(crypto)).
 :- use_module(library(error)).
+% chargée ici pour que les lambdas soient compilées de la même façon quel que soit l'ordre de chargement ; une variable capturée se
+% déclare par {V}/ (sans quoi la lambda compilée la perd)
+:- use_module(library(yall)).
 :- use_module(requetes, []).
 
 feuilles_max(100000).
@@ -53,7 +57,7 @@ empreinte_signature(Sig, Empreinte) :-
 abstraite(et(Fs0), et(Fs)) :- !, maplist(abstraite, Fs0, Fs).
 abstraite(ou(Fs0), ou(Fs)) :- !, maplist(abstraite, Fs0, Fs).
 abstraite(type(X, _), type(X, w)) :- !.
-abstraite(nom(X, Ks), nom(X, Ws)) :- !, maplist([_, W]>>(W = w), Ks, Ws).
+abstraite(nom(X, _), nom(X, w)) :- !.
 abstraite(propriete(X, _), propriete(X, w)) :- !.
 abstraite(evenement(E, _), evenement(E, w)) :- !.
 abstraite(role(E, R, X), role(E, R, X)) :- !.
@@ -193,8 +197,8 @@ occurrences_du_membre(Col, Chemin, F, Occs, Fin) :- occurrences(F, Col, Chemin, 
 
 % la forme d'un nœud sous un marquage : les variables remplacées par leur couleur, les membres des connecteurs triés
 forme(T, Col, F) :-
-    (   connecteur(T, C, Fs) -> maplist([X, Y]>>forme_(X, Col, Y), Fs, Gs0), msort(Gs0, Gs), F =.. [C, Gs]
-    ;   T =.. [N|Args], maplist([X, Y]>>argument(X, Col, Y), Args, Bs), F =.. [N|Bs]
+    (   connecteur(T, C, Fs) -> maplist({Col}/[X, Y]>>forme_(X, Col, Y), Fs, Gs0), msort(Gs0, Gs), F =.. [C, Gs]
+    ;   T =.. [N|Args], maplist({Col}/[X, Y]>>argument(X, Col, Y), Args, Bs), F =.. [N|Bs]
     ).
 forme_(T, Col, F) :- forme(T, Col, F).
 argument(X, Col, Y) :- ( X = v(_) -> get_assoc(X, Col, C), Y = c(C) ; Y = X ).
@@ -210,7 +214,7 @@ squelette(T, S) :-
 ordonner(T, Col, O) :-
     (   connecteur(T, C, Fs)
     ->  findall(k(S, F)-M, ( member(M, Fs), squelette(M, S), forme(M, Col, F) ), KMs), keysort(KMs, Tries),
-        pairs_values(Tries, Ms0), maplist([M, P]>>ordonner(M, Col, P), Ms0, Ms), O =.. [C, Ms]
+        pairs_values(Tries, Ms0), maplist({Col}/[M, P]>>ordonner(M, Col, P), Ms0, Ms), O =.. [C, Ms]
     ;   O = T
     ).
 
