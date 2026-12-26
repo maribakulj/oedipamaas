@@ -587,6 +587,10 @@ test(sept3_apres_r, [forall(member(Suite-T, [[m('Shem', 'Shem', 'PROPN', 3, appo
                                              [m(of, of, 'ADP', 5, case), m('Syracuse', 'Syracuse', 'PROPN', 3, nmod)]-'Noah\'s sons of Syracuse'])),
                      true(Ns == ['Noah\'s sons'])]) :-
     genitif_de('\'s', 'Noah', sons, S0), append(S0, Suite, S), lex(L), ajoutes(L, T, S, Ns).
+% la commande demande la jonction au lecteur : sans cette option, rien n'est joint, sans erreur
+test(chemin_du_noyau_demande_la_jonction) :-
+    oedipamaas:options_de_lecture(ctx{genre: inconnu, strict: false}, doc{genre: inconnu}, _, Os),
+    assertion(memberchk(noms_relationnels(true), Os)).
 % une suite sans la marque de sa construction est une erreur, pas un refus silencieux
 test(marque_absente, [forall(member(Sens, [genitif, lien])), error(existence_error(marque_de_la_forme, _))]) :-
     b_setval(interpretation_texte, 'Noah sons'),

@@ -114,14 +114,22 @@ charger_ressources(Base) :-
     ),
     charger_noms_joints(Base).
 
-% le lexique des noms joints par une particule (R-J, interpretation.pl) : chargé s'il est dans la base. Absent, rien n'est
+% le lexique des noms joints par une particule (R-J, interpretation.pl) et des noms relationnels (R-P3) : chargé s'il est
+% dans la base ; un lexique de la base sans les noms relationnels (produit par un code antérieur) est refusé. Absent, rien n'est
 % mis à sa place : le lecteur lève son erreur au premier texte qui le demande (interpretation:nom_joint_atteste/1) ; la
 % commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà
 % présent (un test qui le fournit) est gardé.
 charger_noms_joints(Base) :-
     (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
     ;   directory_file_path(Base, 'noms_joints_index.pl', F),
-        (   exists_file(F) -> load_files(F, [redefine_module(true)]) ; true )
+        (   exists_file(F)
+        ->  load_files(F, [redefine_module(true)]),
+            (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
+            ;   throw(error(existence_error(noms_relationnels, F),
+                            context(charger_noms_joints/1, 'lexique sans noms relationnels (R-P3), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
+            )
+        ;   true
+        )
     ).
 
 % la commande : le lexique est demandé au chargement, avant tout document
@@ -1324,8 +1332,8 @@ options_de_lecture(Ctx, Doc, G, Os) :-
     get_dict(genre, Doc, G0), genre_de_lecture(Ctx, G0, G),
     mode_strict(Ctx, Doc, Strict),
     interpretation:ancrage_du_genre(G, Strict, A),
-    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os0 = [ancrage(A), recit_rapporte(true), variante_ancrage(v2)]
-    ;   Os0 = [ancrage(A), recit_rapporte(true)]
+    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), variante_ancrage(v2)]
+    ;   Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true)]
     ),
     (   experience_demandee(Ctx, Xp) -> append(Os0, [experience(Xp)], Os1) ; Os1 = Os0 ),
     (   figuration_demandee(Ctx, Fg) -> append(Os1, [figuration(Fg)], Os) ; Os = Os1 ).
