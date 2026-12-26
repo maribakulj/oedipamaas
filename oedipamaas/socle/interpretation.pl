@@ -49,7 +49,7 @@
 % expériences (aucune option). nombres (X1) ; portees, citations (X2, approche A) ; doute (X2, approche C : « dans le
 % doute, non admissible ») ; certain (exploratoire, défini après la lecture de la validation : l'œuvre seulement par un
 % lien certain dans K, D30).
-% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.6 (sections « I » et « III » plus bas), sur le
+% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.8 (sections « I » et « III » plus bas), sur le
 % chemin du noyau seulement (option_de_portee/1).
 option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', V), memberchk(O, Os), !.
 
@@ -536,7 +536,7 @@ referent(Ts, Ents, T, E) :-
         jeton(Ts, S, HN, N), entite_du_jeton(Ts, Ents, N, E)
     ).
 
-% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.6, « Mise en œuvre de I et III ») ---------
+% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.8, « Mise en œuvre de I et III ») ---------
 
 % Sans les options, aucune des règles de cette section n'agit : la lecture est celle d'avant. Ce que les deux options demandent à tout
 % le document est calculé une fois, avant les faits (preparer_la_portee/2), et gardé dans des variables globales que les prédicats ne
@@ -697,7 +697,10 @@ dans_une_identite_niee(Ents, Fs, A) :-
 predicat_d_identite(t(S, I, _, _, _, _, _, _, _, _)) :-
     identites_lues(id(_, _, _, Predicats, _)), memberchk(S-I, Predicats).
 
-% I-e
+% I-e : le titre d'un groupe attribut ne donne ni propriété, ni événement, ni rôle affirmé. Nié, il reste (0.8) : la polarité d'une
+% assertion tirée d'un jeton T (hors nom) est celle de nie_jeton/4 sur ce jeton, qui ne lit ni les entités ni les faits.
+titre_retire(Ts, T) :- titre_d_attribut(T), \+ nie_jeton(Ts, _, _, T).
+
 titre_d_attribut(t(S, I, _, _, _, _, _, _, _, _)) :-
     identites_lues(id(_, _, _, _, Titres)), memberchk(S-I, Titres).
 
@@ -844,16 +847,16 @@ fait(Ts, Ents, propriete(A, E, P, passage_de(T))) :-
     ;   participe_epithete(Ts, T)
     ),
     \+ negation_adj(P),
-    \+ titre_d_attribut(T),
+    \+ titre_retire(Ts, T),
     jeton(Ts, S, H, N), entite_du_jeton(Ts, Ents, N, E),
     atomic_list_concat([q, S, I], '_', A).
 fait(Ts, Ents, propriete(A, E, P, passage_de(T))) :-
-    member(T, Ts), propriete_en_ing(T), T = t(S, I, _, P, _, _, H, _, _, _), \+ titre_d_attribut(T),
+    member(T, Ts), propriete_en_ing(T), T = t(S, I, _, P, _, _, H, _, _, _), \+ titre_retire(Ts, T),
     jeton(Ts, S, H, N), entite_du_jeton(Ts, Ents, N, E),
     atomic_list_concat([q, S, I], '_', A).
 fait(Ts, Ents, propriete(A, E, P, passage_de(T))) :-
     attribut(Ts, T, Sujet), T = t(S, I, _, P, _, _, _, _, _, _),
-    \+ presence(P), \+ negation_adj(P), \+ titre_d_attribut(T),
+    \+ presence(P), \+ negation_adj(P), \+ titre_retire(Ts, T),
     entite_du_jeton(Ts, Ents, Sujet, E),
     atomic_list_concat([q, S, I], '_', A).
 % événements
@@ -940,10 +943,10 @@ attribut(Ts, T, Sujet) :-
     once(( enfant(Ts, S, I, nsubj, Sujet) )).
 
 evenement_jeton(Ts, T) :-
-    member(T, Ts), T = t(_, _, _, _, 'ADJ', _, _, _, _, _), complement_d_agent(Ts, T, _), \+ titre_d_attribut(T).
+    member(T, Ts), T = t(_, _, _, _, 'ADJ', _, _, _, _, _), complement_d_agent(Ts, T, _), \+ titre_retire(Ts, T).
 evenement_jeton(Ts, T) :-
     member(T, Ts), T = t(_, _, _, L, 'VERB', _, _, R, _, _),
-    \+ modal_verbe(L, _), \+ titre_d_attribut(T),
+    \+ modal_verbe(L, _), \+ titre_retire(Ts, T),
     \+ ( rel_de_base(R, amod) ),
     \+ ( rel_de_base(R, acl), \+ a_complement(Ts, T), \+ relative(Ts, T) ),
     \+ participe_epithete(Ts, T),
