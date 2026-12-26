@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.6, 26/12, projet ; I et III implémentés sur branche, en revue)
+# La portée de la négation et de la modalité (spécification 0.7, 26/12, projet ; I et III implémentés sur branche, en revue)
 
 ## 1. Le principe
 
@@ -200,9 +200,12 @@ suivra, comme à l'étape A.
   sur n'importe quel jeton du groupe, et pas seulement sur P. Dans « n'est pas vraiment saint Georges », UDPipe prend
   Georges pour racine et rattache le sujet, la copule et « pas » à « saint », son `amod`. Le groupe est l'unité
   prédicative, et c'est sur lui que se lit la construction.
-- **Destinataire, pour III seulement.** Un destinataire est un `obl:arg` introduit par « à » ou « to ». Un `obl:mod`
-  (« à droite », « au premier plan ») n'en est pas un. `sujet_d_une_figuration/2` ne change pas pour ses autres
-  appelants.
+- **Destinataire, pour III seulement (0.7).** III ne tient plus compte du destinataire. Sa condition sert à écarter une
+  figure qui agit (« elle lui montre le livre »). Or, pour III, ce sont la classe du K et la garde de personne qui
+  écartent les figures. L'analyseur donne parfois `obl:arg` à « à droite » ou « à l'arrière-plan », et le prendre pour
+  un destinataire bloquait III à tort. `sujet_d_une_figuration/2` ne change pas pour ses autres appelants.
+- **Les exclusions et les conditions de I-a se lisent aussi sur tout le groupe** (0.7) : `case`, adverbe de lieu,
+  `advmod`, modalité, `mark`. Sur P seul, « n'est pas derrière saint Georges » retirait Georges.
 - **I-b ne touche aucune assertion de `polarite neg`.** Le noyau ne réfute que par une assertion `affirme` : écrire
   `non_affirme` sur une assertion niée retirerait une réfutation. Une assertion déjà niée garde donc sa modalité. C'est
   la règle de la figuration 1.5.
@@ -211,8 +214,10 @@ suivra, comme à l'étape A.
   I-REFUTATION ne s'applique pas, et la mesure compte les réfutations qui disparaissent.
 - **Les classes grammaticales n'ont pas de provenance par entrée** (`mot_grammatical/3`). Leur déclaration
   (`classe_grammaticale/3`) suffit, et un commentaire du module renvoie à la présente spécification.
-- **Le chemin historique.** Les deux options ne valent que sur le chemin du noyau. Sur le chemin historique, elles
-  sont sans effet, et la commande le dit (`versions.reglages`).
+- **Le chemin historique (0.7).** Les deux options ne valent que sur le chemin du noyau. Sur le chemin historique, elles
+  sont sans effet. `versions.reglages.surete` reporte la valeur d'`OEDIPAMAAS_SURETE` comme aujourd'hui, et le
+  protocole ne change pas : aucun champ nouveau, et `protocole.pl` n'est pas touché. La présente spécification et
+  l'aide de la commande le disent.
 - **Les tests.** Le test du partitif s'écrit sur ce qui se voit : le tableau n'est pas nié, et 48C514 est absent. Un
   cas dont la précondition ne tient pas (le code ne sort pas déjà sans l'option, comme « neither … nor ») est
   déclaré « sans objet » et ne compte pas comme réussi. Les pertes déclarées (« but Saint Michael », mal analysé ;
@@ -297,6 +302,7 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.7 (26/12, implémentation) : III sans condition de destinataire ; exclusions et conditions de I-a lues sur tout le groupe ; aucun champ de protocole nouveau pour le chemin historique.
 - 0.6 (26/12, implémentation) : marques de l'attribut sur tout le groupe ; destinataire limité à `obl:arg` pour III ; I-b ne touche pas les assertions niées ; I-e correction de la lecture de base ; classes sans provenance par entrée ; options sans effet sur le chemin historique ; tests sans objet déclarés.
 - 0.5 (26/12, seconde relecture) : I-b défini par ses classes (« no longer » compris), adverbes autres que de lieu admis ; entités multiples du groupe ; polarité jamais changée ; conjoint de « mais » ; partitif nié déclaré correction de la lecture de base, sans I-REFUTATION pour ce sujet ; « figure » en français, perte déclarée ; propriétés avec ajouts attendus ; K de production pour les tests.
 - 0.4 (26/12, relecture indépendante) : groupe de désignation défini, `case` et compléments exclus, I-a restreint à l'affirmative simple, I-b sur toute négation lue, I-c limité à la copule, I-e (titre), III étendu au `xcomp` et au partitif sous condition, garde des noms de personne ; classes `copule`, `focalisation`, `correction` ; contradictions avec 0.2 levées.
