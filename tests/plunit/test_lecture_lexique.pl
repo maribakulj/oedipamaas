@@ -12,6 +12,10 @@
     sorties identiques, avec et sans OEDIPAMAAS_SURETE. Les analyses en dépendances sont faites à la main (sans
     analyseur), comme tests/plunit/test_surete_lecteur.pl ; toutes les phrases sont inventées.
 
+    Version 1.2 (§ 3, revue du 26/12) : les deux verbes d'existence (`exister`, `exist`) rejoignent l'inventaire, dans la
+    classe `existence` ; la section finale (lexique_existence*) les teste. L'empreinte versions.regles est testée par
+    test_lecture_lexique_empreinte.pl.
+
     Graines du générateur : 20261226 (fixée) et OEDIPAMAAS_GRAINE_LEXIQUE (7 par défaut), reportées avec la phrase dans le
     message d'échec.  */
 :- use_module('../../oedipamaas/socle/interpretation').
@@ -50,6 +54,7 @@ inventaire(modal_verbe,    [pouvoir-possible, may-possible, might-possible, coul
                             call-traditionnel]).
 inventaire(alternative_cc, [ou, or]).
 inventaire(negation_nominale, [not, pas]).                                    % nie_jeton/4, sous l'option negations
+inventaire(existence,      [exister, exist]).                                  % 1.2 : hors de presence
 
 % § 2 et § 3 : les classes grammaticales (non déclarées closes) ; les autres classes sont les classes ouvertes
 classe_de_grammaire(negation_det). classe_de_grammaire(negation_case). classe_de_grammaire(negation_cc).
@@ -59,10 +64,10 @@ classe_de_grammaire(negation_adv). classe_de_grammaire(alternative_cc). classe_d
 mots_de_langue(fr, [aucun, aucune, nul, nulle, sans, ni, pas, jamais, point, plus, nullement, absente, disparu, disparue,
                     manquant, manquante, 'présent', 'représenter', figurer, montrer, 'apparaître', voir, 'représenté',
                     'peut-être', possiblement, probablement, vraisemblablement, apparemment, traditionnellement,
-                    autrefois, anciennement, jadis, pouvoir, sembler, 'paraître', dire, ou]).
+                    autrefois, anciennement, jadis, pouvoir, sembler, 'paraître', dire, ou, exister]).
 mots_de_langue(en, [no, neither, without, nor, not, never, missing, present, represent, show, depict, appear, see,
                     depicted, shown, perhaps, possibly, maybe, probably, likely, apparently, traditionally, formerly,
-                    previously, may, might, could, can, seem, call, or]).
+                    previously, may, might, could, can, seem, call, or, exist]).
 mots_partages([absent, invisible, visible]).
 
 % les entrées attendues de chaque classe de la ressource : Forme-Valeur (§ 3 : « oui » hors de la modalité)
@@ -70,6 +75,7 @@ entrees_attendues(negation_adj, Es) :- !,
     inventaire(negation_adj, A), inventaire(negation_adj_option, B), append(A, B, C),
     maplist([M, M-oui]>>true, C, Es).
 entrees_attendues(presence, Es) :- !, inventaire(presence, L), maplist([M, M-oui]>>true, L, Es).
+entrees_attendues(existence, Es) :- !, inventaire(existence, L), maplist([M, M-oui]>>true, L, Es).
 entrees_attendues(modal_adv, Es) :- !, inventaire(modal_adv, Es).
 entrees_attendues(modal_verbe, Es) :- !, inventaire(modal_verbe, Es).
 
@@ -97,7 +103,8 @@ ensembles_par_classe(Paires, Ensembles) :-
 ensembles_grammaticaux(Attendus) :-
     findall(S, ( classe_de_grammaire(N), inventaire(N, L), sort(L, S) ), Ss), msort(Ss, Attendus).
 ensembles_ouverts(Attendus) :-
-    findall(S, ( member(N, [negation_adj, presence, modal_adv, modal_verbe]), entrees_attendues(N, L), sort(L, S) ), Ss),
+    findall(S, ( member(N, [negation_adj, presence, modal_adv, modal_verbe, existence]), entrees_attendues(N, L),
+                 sort(L, S) ), Ss),
     msort(Ss, Attendus).
 
 contient_sous_terme(T, Motif) :- sub_term(S, T), nonvar(S), S = Motif, !.
@@ -848,3 +855,146 @@ test(groupes_nominaux_graine_fixee) :- essai_nominal(20261226, 200).
 test(groupes_nominaux_graine_variable) :- graine_variable(G), essai_nominal(G, 200).
 
 :- end_tests(lexique_comportement_general).
+
+% --- 1.2 (§ 3) : la classe ouverte `existence` ---------------------------------------------------------------------------
+
+% les entrées de la classe, telles quelles
+entrees_d_existence(Es) :-
+    ressource_presente,
+    findall(e(L, M, V, P), lecture_lexique:entree_lexicale(L, existence, M, V, P), Es0), msort(Es0, Es).
+
+:- begin_tests(lexique_existence).
+
+% positif : exactement `exister` (fr) et `exist` (en), valeur oui, même provenance que les autres entrées déplacées
+test(les_deux_entrees_exactement) :-
+    entrees_d_existence(Es),
+    assertion(Es == [e(en, exist, oui, declaration(lecteur_historique)),
+                     e(fr, exister, oui, declaration(lecteur_historique))]).
+% négatif : ni l'autre langue, ni une forme voisine, ni une classe grammaticale du même nom
+test(rien_d_autre) :-
+    ressource_presente,
+    forall(member(L-M, [en-exister, fr-exist, fr-existe, en-exists, en-'Exist', fr-'Exister', fr-existence, en-existed,
+                        fr-'préexister', en-coexist, fr-subsister, en-live, fr-'être', en-be]),
+           assertion(\+ lecture_lexique:entree_lexicale(L, existence, M, _, _))),
+    assertion(\+ lecture_lexique:classe_grammaticale(_, existence, _)),
+    assertion(\+ lecture_lexique:mot_grammatical(_, existence, _)).
+% § 3 : « il n'est pas versé dans presence »
+test(hors_de_presence_dans_la_ressource) :-
+    ressource_presente,
+    forall(member(M, [exister, exist]), assertion(\+ lecture_lexique:entree_lexicale(_, presence, M, _, _))).
+% limite : un appel à variable libre énumère les deux entrées, chaque mot une seule fois, dans une seule classe
+test(une_entree_par_mot) :-
+    ressource_presente,
+    forall(member(M, [exister, exist]),
+           ( findall(C-L, lecture_lexique:entree_lexicale(L, C, M, _, _), S), assertion(M-S = M-[existence-_]) )).
+% négatif : l'accès presence/1 ne les rend pas, avec ou sans option
+test(presence_ne_les_rend_pas, [forall(member(S, [aucune, negations, modalites, 'modalites,negations']))]) :-
+    avec_surete(S, forall(member(M, [exister, exist]), assertion(\+ interpretation:presence(M)))).
+
+% interpretation.pl ne contient plus ces deux mots (ni en liste, ni ailleurs dans ses clauses)
+test(le_lecteur_ne_les_contient_plus) :-
+    clauses_du_lecteur(Cs), mots_dans(Cs, [exister, exist], Restants), assertion(Restants == []).
+
+:- end_tests(lexique_existence).
+
+% --- 1.2 : le comportement, à sortie identique ----------------------------------------------------------------------------
+%
+% Étape A : le déplacement ne change aucune sortie. Deux faits de la spécification le fixent : les mots d'existence vont
+% avec presence dans la règle de l'existence modalisée (docs/mesures/SURETE_LECTEUR.md, X3 : « le sujet d'un verbe de
+% présence modalisé prend sa modalité » ; option modalites), et les autres appelants de presence/1 ne les voient pas.
+
+% « La terre X peut-être. » (adverbe) ; « Earth may X. » (auxiliaire)
+modalise_par(adverbe(Adv), X, Texte,
+             [w('La', le, 'DET', ['Definite'='Def'], 2, det), w(terre, terre, 'NOUN', [], 3, nsubj),
+              w(X, X, 'VERB', [], 0, root), w(Adv, Adv, 'ADV', [], 3, advmod)]) :-
+    atomic_list_concat(['La terre ', X, ' ', Adv, '.'], Texte).
+modalise_par(auxiliaire(Aux), X, Texte,
+             [w('Earth', earth, 'NOUN', [], 3, nsubj), w(Aux, Aux, 'AUX', [], 3, aux), w(X, X, 'VERB', [], 0, root)]) :-
+    atomic_list_concat(['Earth ', Aux, ' ', X, '.'], Texte).
+
+marque(adverbe(A), M) :- inventaire(modal_adv, L), member(A-M, L).
+marque(auxiliaire(A), M) :- inventaire(modal_verbe, L), member(A-M, L).
+
+sujet_de(adverbe(_), e_1_2).
+sujet_de(auxiliaire(_), e_1_1).
+
+existant(X) :- ( dans_la_classe(presence, X) -> true ; dans_la_classe(existence, X) ).
+
+% la modalité attendue du sujet
+modalite_du_sujet(S, X, Marque, M) :-
+    (   S \== aucune, atomic_list_concat(Os, ',', S), memberchk(modalites, Os), existant(X) -> marque(Marque, M0), !, M = M0
+    ;   M = affirme
+    ).
+
+essai_modalise(S, Langue, Marque, X, Etiquette) :-
+    once(modalise_par(Marque, X, Texte, Ws)),
+    lire(S, Langue, Texte, Ws, Fs),
+    modalite_du_sujet(S, X, Marque, M), sujet_de(Marque, E),
+    (   memberchk(modalite(E, M), Fs) -> true
+    ;   findall(Mo, member(modalite(E, Mo), Fs), Obtenu),
+        assertion(essai_modalise(Etiquette, Texte, Langue, S, attendu(M), obtenu(Obtenu)) == conforme)
+    ).
+
+% « Dog is not X » ne se construit pas pour un verbe : « Dog not X. » et « Man not X a dog. », la négation sur le verbe
+niee(intransitif, X, Texte, e_1_1,
+     [w('Dog', dog, 'NOUN', [], 3, nsubj), w(not, not, 'PART', [], 3, advmod), w(X, X, 'VERB', [], 0, root)]) :-
+    atomic_list_concat(['Dog not ', X, '.'], Texte).
+niee(objet, X, Texte, e_1_5,
+     [w('Man', man, 'NOUN', [], 3, nsubj), w(not, not, 'PART', [], 3, advmod), w(X, X, 'VERB', [], 0, root),
+      w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(dog, dog, 'NOUN', [], 3, obj)]) :-
+    atomic_list_concat(['Man not ', X, ' a dog.'], Texte).
+
+non_existants([dormir, marcher, existe, exists, existed, coexist, live, be, 'préexister']).
+
+vocabulaire_modalise(V) :-
+    inventaire(presence, P), inventaire(existence, E), non_existants(N), append([P, E, N], V).
+
+marques(Ms) :-
+    inventaire(modal_adv, A), inventaire(modal_verbe, B),
+    findall(adverbe(W), member(W-_, A), As), findall(auxiliaire(W), member(W-_, B), Bs), append(As, Bs, Ms).
+
+essais_d_existence(Graine, N) :-
+    set_random(seed(Graine)),
+    vocabulaire_modalise(V), marques(Ms), inventaire(existence, Ex), non_existants(Non),
+    format(user_error, "~n[existence] graine ~w, ~w phrases modalisées~n", [Graine, N]),
+    forall(between(1, N, I),
+           ( random_member(Groupe, [Ex, Non, V]), random_member(X, Groupe), random_member(Marque, Ms),
+             random_member(Langue, [fr, en]), random_member(S, [aucune, modalites, negations, 'modalites,negations']),
+             essai_modalise(S, Langue, Marque, X, graine(Graine)-essai(I)) )).
+
+:- begin_tests(lexique_existence_comportement).
+
+% positif : le sujet d'un verbe d'existence modalisé prend la modalité, sous l'option modalites
+test(existence_modalisee,
+     [forall((member(X, [exister, exist]), member(Langue, [fr, en]),
+              member(Marque, [adverbe('peut-être'), adverbe(probably), adverbe(jadis), auxiliaire(may)])))]) :-
+    essai_modalise(modalites, Langue, Marque, X, positif).
+% négatif : sans l'option, rien ; avec elle, un verbe hors des deux classes ne transmet rien
+test(existence_sans_l_option,
+     [forall((member(X, [exister, exist]), member(S, [aucune, negations])))]) :-
+    essai_modalise(S, fr, adverbe('peut-être'), X, sans_option).
+test(verbe_hors_classes, [forall((non_existants(N), member(X, N)))]) :-
+    essai_modalise(modalites, fr, adverbe('peut-être'), X, hors_classes),
+    essai_modalise(modalites, en, auxiliaire(may), X, hors_classes).
+% limite : un verbe d'existence non modalisé reste affirmé sous l'option
+test(existence_non_modalisee, [forall(member(X, [exister, exist]))]) :-
+    lire(modalites, fr, 'La terre tourne.',
+         [w('La', le, 'DET', ['Definite'='Def'], 2, det), w(terre, terre, 'NOUN', [], 3, nsubj),
+          w(tourne, X, 'VERB', [], 0, root)], Fs),
+    assertion(memberchk(modalite(e_1_2, affirme), Fs)).
+% § 3 : les autres appelants de presence/1 ne changent pas : nier un verbe d'existence ne nie ni son sujet ni son objet
+% (témoin : un verbe de présence les nie)
+test(presence_niee_inchangee,
+     [forall((member(Forme, [intransitif, objet]), member(S, [aucune, 'modalites,negations']),
+              member(X-P, [appear-neg, show-neg, exister-pos, exist-pos, dormir-pos])))]) :-
+    niee(Forme, X, Texte, E, Ws), lire(S, en, Texte, Ws, Fs),
+    assertion(memberchk(polarite(E, P), Fs)).
+
+% propriété générale : la modalité du sujet suit l'inventaire (presence ou existence), l'option et la marque
+test(exhaustif_toutes_les_marques) :-
+    vocabulaire_modalise(V), marques(Ms),
+    forall(( member(X, V), member(Marque, Ms) ), essai_modalise(modalites, fr, Marque, X, exhaustif)).
+test(phrases_tirees_graine_fixee) :- essais_d_existence(20261226, 300).
+test(phrases_tirees_graine_variable) :- graine_variable(G), essais_d_existence(G, 300).
+
+:- end_tests(lexique_existence_comportement).
