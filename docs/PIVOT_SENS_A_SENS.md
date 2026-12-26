@@ -131,7 +131,7 @@ deux rangs (fil du banc, `/mnt/project-files/rangs_2512/controle_reel/RESULTATS_
 égal à l'état B sur 399 documents sur 400 (le seul écart vient d'un document interrompu par le délai dans la mesure de
 B) et un rang 2 égal à A − B (39 688 codes). La production emploie donc deux configurations :
 `oedipamaas/k/configs/iconclass_04.pl` (règle 0.2, `cache` : passe 1) et `iconclass_04_marque.pl` (règle 0.2,
-`visible_marque` : passe 2), fusionnées par la sortie à deux rangs (protocole de sortie 1.7). **Ces configurations ne
+`visible_marque` : passe 2), fusionnées par la sortie à deux rangs (protocole de sortie 1.8). **Ces configurations ne
 s'emploient qu'avec cette sortie** : la passe 1 seule ferait disparaître les codes de rang 2. Pour revenir à l'état
 antérieur, on remet `pivot_traduction_anglaise_0_1` dans `iconclass_04.pl` et on n'emploie pas la passe 2. Le défaut du
 code reste la règle 0.1. Coût : environ 4,4 fois l'état B seul, ou 2,2 fois l'état A.
