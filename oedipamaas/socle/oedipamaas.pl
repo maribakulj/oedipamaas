@@ -1391,6 +1391,11 @@ assertions_de_figure(Base, Doc0, Fs) :-
     texte_de_figure(Doc, _),
     atom_string(BaseA, Base),
     (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> charger_ressources(BaseA) ; charger_noms_joints(BaseA) ),   % le lecteur lit le lexique (R-J)
+    % oeuvre_sujet interroge WOLF pour le français (docs/PORTEE_NEGATION_MODALITE.md, III) : charger_ressources ne le charge pas
+    (   interpretation:option_surete(oeuvre_sujet), \+ current_predicate(ressources:wolf/2)
+    ->  directory_file_path(BaseA, 'ressources.qlf', Wolf), load_files(Wolf, [redefine_module(true)])
+    ;   true
+    ),
     Ctx = ctx{genre: inconnu, strict: false},
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, Langue),
     udpipe:analyser_lot([Texte], Langue, [Phrases]),

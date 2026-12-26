@@ -55,19 +55,29 @@ inventaire(modal_verbe,    [pouvoir-possible, may-possible, might-possible, coul
 inventaire(alternative_cc, [ou, or]).
 inventaire(negation_nominale, [not, pas]).                                    % nie_jeton/4, sous l'option negations
 inventaire(existence,      [exister, exist]).                                  % 1.2 : hors de presence
+% 1.4, « Classes ajoutées pour la portée » (provenance declaration(portee_0_5))
+inventaire(copule,         ['être', be]).
+inventaire(focalisation,   [seulement, uniquement, only, just, merely]).
+inventaire(correction,     [mais, but]).
+inventaire(negation_composee, [longer]).
+inventaire(adverbe_de_lieu, ['derrière', devant, 'près', loin, behind, beside, near, far]).
 
 % § 2 et § 3 : les classes grammaticales (non déclarées closes) ; les autres classes sont les classes ouvertes
 classe_de_grammaire(negation_det). classe_de_grammaire(negation_case). classe_de_grammaire(negation_cc).
 classe_de_grammaire(negation_adv). classe_de_grammaire(alternative_cc). classe_de_grammaire(negation_nominale).
+classe_de_grammaire(copule). classe_de_grammaire(focalisation). classe_de_grammaire(correction).
+classe_de_grammaire(negation_composee). classe_de_grammaire(adverbe_de_lieu).
 
 % la langue de chaque mot (§ 3, « chaque entrée reçoit sa langue ») ; partages : les graphies des deux langues
 mots_de_langue(fr, [aucun, aucune, nul, nulle, sans, ni, pas, jamais, point, plus, nullement, absente, disparu, disparue,
                     manquant, manquante, 'présent', 'représenter', figurer, montrer, 'apparaître', voir, 'représenté',
                     'peut-être', possiblement, probablement, vraisemblablement, apparemment, traditionnellement,
-                    autrefois, anciennement, jadis, pouvoir, sembler, 'paraître', dire, ou, exister]).
+                    autrefois, anciennement, jadis, pouvoir, sembler, 'paraître', dire, ou, exister,
+                    'être', seulement, uniquement, mais, 'derrière', devant, 'près', loin]).
 mots_de_langue(en, [no, neither, without, nor, not, never, missing, present, represent, show, depict, appear, see,
                     depicted, shown, perhaps, possibly, maybe, probably, likely, apparently, traditionally, formerly,
-                    previously, may, might, could, can, seem, call, or, exist]).
+                    previously, may, might, could, can, seem, call, or, exist,
+                    be, only, just, merely, but, longer, behind, beside, near, far]).
 mots_partages([absent, invisible, visible]).
 
 % les entrées attendues de chaque classe de la ressource : Forme-Valeur (§ 3 : « oui » hors de la modalité)
@@ -241,7 +251,8 @@ fautes(Cs, Fs) :- tous_les_mots(Mots), findall(C-Ms, ( member(C, Cs), faute(C, M
 % les mots de l'inventaire qui servent AUSSI à d'autres listes du lecteur, hors du § 1 (verbes de représentation, mots
 % spatiaux) : on ne les cherche que dans les neuf prédicats
 mots_d_autres_listes([montrer, show, 'représenter', figurer, voir, see, 'apparaître', appear, depict, represent, point,
-                      present, visible]).
+                      present, visible,
+                      'derrière', devant, 'près', behind, beside, near]).              % lieu_case/1
 
 :- begin_tests(lexique_hors_du_moteur).
 

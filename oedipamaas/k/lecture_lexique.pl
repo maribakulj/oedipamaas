@@ -15,18 +15,27 @@
         sous option a pour provenance la liste [declaration(lecteur_historique), condition(option_surete(Option))] : elle n'agit
         que si l'option est dans OEDIPAMAAS_SURETE (le lecteur l'applique).
 
-    Toutes ces classes retirent un appui : une seule ressource leur suffit (docs/FIGURATION_ET_MENTION.md, § 1).
+    Toutes ces classes retirent un appui : une seule ressource leur suffit (docs/FIGURATION_ET_MENTION.md, § 1), sauf `copule`
+    (ci-dessous).
+
+    Les classes de la portée (docs/LEXIQUE_LECTURE.md 1.4 ; docs/PORTEE_NEGATION_MODALITE.md 0.5), lues seulement sous l'option de
+    sûreté `identites` : copule (comparée au lemme ; la seule classe du module qui sert à un AJOUT, la coréférence de I-a, bornée à
+    la construction définie par la portée), focalisation, correction, negation_composee, adverbe_de_lieu. Ce sont des classes
+    grammaticales, non closes ; leur provenance est declaration(portee_0_5) (provenance_classe/3).
 
     Chaque entrée a sa langue ; une forme commune aux deux langues a deux entrées, adjacentes. Le lecteur consulte toutes les langues
     (étape A : sortie identique). L'ordre des faits est celui des anciennes listes : ne pas le changer.
 
     classe_grammaticale(?Langue, ?Classe, ?Cloture)       Cloture : non_etablie
     mot_grammatical(?Langue, ?Classe, ?Forme)             Classe : negation_det, negation_case, negation_cc, negation_adv,
-                                                          negation_nominale, alternative_cc
+                                                          negation_nominale, alternative_cc, copule, focalisation, correction,
+                                                          negation_composee, adverbe_de_lieu
+    provenance_classe(?Langue, ?Classe, ?Provenance)      les classes de la portée seulement : declaration(portee_0_5)
     entree_lexicale(?Langue, ?Classe, ?Lemme, ?Valeur, ?Provenance)
                                                           Classe : negation_adj, presence, existence, modal_adv, modal_verbe  */
 :- module(lecture_lexique, [ classe_grammaticale/3,
                              mot_grammatical/3,
+                             provenance_classe/3,
                              entree_lexicale/5
                            ]).
 :- encoding(utf8).
@@ -45,6 +54,15 @@ classe_grammaticale(fr, negation_nominale,  non_etablie).
 classe_grammaticale(en, negation_nominale,  non_etablie).
 classe_grammaticale(fr, alternative_cc,     non_etablie).
 classe_grammaticale(en, alternative_cc,     non_etablie).
+classe_grammaticale(fr, copule,             non_etablie).
+classe_grammaticale(en, copule,             non_etablie).
+classe_grammaticale(fr, focalisation,       non_etablie).
+classe_grammaticale(en, focalisation,       non_etablie).
+classe_grammaticale(fr, correction,         non_etablie).
+classe_grammaticale(en, correction,         non_etablie).
+classe_grammaticale(en, negation_composee,  non_etablie).
+classe_grammaticale(fr, adverbe_de_lieu,    non_etablie).
+classe_grammaticale(en, adverbe_de_lieu,    non_etablie).
 
 mot_grammatical(en, negation_det, no).
 mot_grammatical(en, negation_det, neither).
@@ -74,6 +92,46 @@ mot_grammatical(fr, negation_nominale, pas).
 
 mot_grammatical(fr, alternative_cc, ou).
 mot_grammatical(en, alternative_cc, or).
+
+% --- Les classes de la portée (option de sûreté identites) ------------------------------------------------------------------
+
+% la copule, comparée au lemme : la seule classe qui sert à un ajout (la coréférence de I-a)
+mot_grammatical(fr, copule, 'être').
+mot_grammatical(en, copule, be).
+
+% les particules de focalisation (« pas seulement », « not only »)
+mot_grammatical(fr, focalisation, seulement).
+mot_grammatical(fr, focalisation, uniquement).
+mot_grammatical(en, focalisation, only).
+mot_grammatical(en, focalisation, just).
+mot_grammatical(en, focalisation, merely).
+
+% la correction (« n'est pas X mais Y »)
+mot_grammatical(fr, correction, mais).
+mot_grammatical(en, correction, but).
+
+% « no longer »
+mot_grammatical(en, negation_composee, longer).
+
+% les adverbes de lieu : ils n'écartent qu'une lecture d'identité
+mot_grammatical(fr, adverbe_de_lieu, 'derrière').
+mot_grammatical(fr, adverbe_de_lieu, devant).
+mot_grammatical(fr, adverbe_de_lieu, 'près').
+mot_grammatical(fr, adverbe_de_lieu, loin).
+mot_grammatical(en, adverbe_de_lieu, behind).
+mot_grammatical(en, adverbe_de_lieu, beside).
+mot_grammatical(en, adverbe_de_lieu, near).
+mot_grammatical(en, adverbe_de_lieu, far).
+
+provenance_classe(fr, copule,            declaration(portee_0_5)).
+provenance_classe(en, copule,            declaration(portee_0_5)).
+provenance_classe(fr, focalisation,      declaration(portee_0_5)).
+provenance_classe(en, focalisation,      declaration(portee_0_5)).
+provenance_classe(fr, correction,        declaration(portee_0_5)).
+provenance_classe(en, correction,        declaration(portee_0_5)).
+provenance_classe(en, negation_composee, declaration(portee_0_5)).
+provenance_classe(fr, adverbe_de_lieu,   declaration(portee_0_5)).
+provenance_classe(en, adverbe_de_lieu,   declaration(portee_0_5)).
 
 % --- Les adjectifs d'absence ------------------------------------------------------------------------------------------------
 
