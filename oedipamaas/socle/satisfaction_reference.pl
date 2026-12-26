@@ -30,7 +30,7 @@
     statut_reference(+K, +Graphe, +Requete, +Options, -Statut)
     preuves_reference(+K, +Graphe, +Requete, +Options, -Preuves)    une preuve 0.4 par solution certifiable, dans l ordre standard de preuve/6
     satisfaire_reference(+K, +Graphe, +Requete, +Options, -resultat(Statut, Preuves, complet))
-    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 10 ; les derniers l'emportent) :
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11 ; les derniers l'emportent) :
     le constructeur relationnelle(P, R, X, Atomes) est une conjonction dont les atomes portent une marque interne
     dr(Chemin, R, Atome) ; leurs appuis POSITIFS sont restreints (section « La désignation relationnelle »), leurs appuis
     négatifs sont ceux de l'atome ordinaire (N1). Toute preuve dont la sélection passe par la branche porte, en plus des
@@ -502,7 +502,7 @@ base(C, _, genre(T), Mo, b(E, E, P, E, genre(W), [], [], lex(n, W, T))) :-
     C = ctx(_, G, _, _, _),
     member(entite(E, W, P), G), W \== nom_propre, qual(G, Mo, E, pos, oeuvre).
 
-% --- La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 10) -----------------------------------
+% --- La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11) -----------------------------------
 %
 % Les appuis positifs d'un atome de la branche. R = r(Nombre, Tete, Tetes, Ks). Aucun appui négatif n'est défini ici : la
 % négation est celle de l'atome ordinaire (N1). Mo : any (la valeur de Belnap) ou auteur (la certification).
@@ -576,8 +576,9 @@ propriete_non_subsective(C, Cl) :-
 
 % P-6 (§§ 9 et 10) : la classe est le complément, par une marque du génitif ou du complément de nom, d'une autre classe dont
 % une mention, quelle qu'elle soit (coréférentes comprises), est un nom de personne (tete_personne/1) ; quelles que soient la
-% polarité de la relation et la présence de cette entité (B, I). Le critère lexical (§ 10 : tous les sens nominaux sous
-% person.n.01) est jugé par le lecteur, qui écrit le trait ; ici, seul ce fait est lu
+% polarité de la relation et la présence de cette entité (B, I). Le critère lexical (§ 11 : le premier sens nominal de
+% WordNet descend de person.n.01) est jugé par le lecteur, qui écrit le trait ; ici, seul ce fait est lu. Le mot se rejuge à
+% part depuis les sources de WordNet (tete_personne_reference.pl, que ce module ne charge pas)
 complement_d_une_personne(C, Cl) :-
     C = ctx(_, G, LT, _, _),
     member(relation(_, E1, M, E2, _), G), marque_relation(LT, M), dans_la_classe(G, E2, Cl),

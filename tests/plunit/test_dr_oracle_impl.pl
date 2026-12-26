@@ -1,5 +1,5 @@
 /*  La désignation relationnelle : l'ORACLE (satisfaction_reference.pl) et le VÉRIFICATEUR (verificateur.pl), d'après la
-    spécification (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 10) et l'interface commune. Les contre-modèles c1 à c10
+    spécification (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11) et l'interface commune. Les contre-modèles c1 à c10
     de la relecture, chacun avec son jumeau positif, sous un K ouvert (aucune désignation exhaustive) et un K clos ; l'accord
     oracle / vérificateur ; les rejets de preuves forgées. Le moteur optimisé n'est pas appelé. Les décisions du § 9 (portée,
     mention, deux relata, branches au même X) sont en fin de fichier. Sans base.
@@ -333,8 +333,8 @@ test(preuve_ordinaire_non_restreinte) :-
 
 % --- § 9, P-6 : la portée (un nom de personne gouverne) ------------------------------------------------------------------
 
-% §§ 9 et 10 : la tête de l'entité qui gouverne est un nom de personne quand le lecteur a écrit tete_personne/1 (tous ses sens
-% nominaux de WordNet sous person.n.01, jugé par le lecteur) ; l'oracle et le vérificateur ne lisent que ce fait
+% §§ 9 et 11 : la tête de l'entité qui gouverne est un nom de personne quand le lecteur a écrit tete_personne/1 (son premier
+% sens nominal de WordNet sous person.n.01, jugé par le lecteur) ; l'oracle et le vérificateur ne lisent que ce fait
 gouverneur(Mot, Extra, G) :- avec([entite(e5, Mot, p_8), relation(r3, e5, of, e1, p_9)|Extra], G).
 personne(Mot, Extra, G) :- gouverneur(Mot, [tete_personne(e5)|Extra], G).
 

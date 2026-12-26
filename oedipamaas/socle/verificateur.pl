@@ -22,7 +22,7 @@
     INV-K5 est contrôlée (raison fondements) ; D26 oppose les noms portés aux noms admissibles ; pas d'alias, I0 et témoin documentaire
     sous leurs formes canoniques.
 
-    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 10) : le constructeur
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11) : le constructeur
     relationnelle(P, R, X, Atomes) se lit comme un « et » pour les chemins et la sélection. Avant les contrôles qui lisent les
     appuis, chaque appui d'un atome d'une branche est marqué br(Chemin, R, Appui) (marquer_preuve/3), ce qui lui donne les
     conditions de la branche (section « La désignation relationnelle »). V5 exige en plus, pour chaque branche que la preuve
@@ -716,7 +716,7 @@ inc4(C, S, Js, Hs) :-
 entites_citees(etablie(distinct(E1, E2)), [E1, E2]).
 entites_citees(nombre(E), [E]).
 
-% --- La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 10) ----------------------------
+% --- La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11) ----------------------------
 
 % la forme d'une branche : P et X deux variables distinctes, les atomes type(P, Tete), relation(P, M, X) (ou leur disjonction
 % sur les marques), nom(X, ClesDuPossesseur)
@@ -811,7 +811,7 @@ mot_non_subsectif(c(_, _, LT, _, _), W0) :-
     (   modifieur_non_subsectif(LT, W) -> true
     ;   prefixe_non_subsectif(LT, Pre), atom_concat(Pre, _, W) ), !.
 % la classe Cl est le complément d'une autre classe dont une mention, coréférentes comprises, est un nom de personne
-% (tete_personne/1, § 10 : le critère lexical est celui du lecteur) ; ni la polarité de la relation ni la présence de cette
+% (tete_personne/1, § 11 : le critère lexical est celui du lecteur) ; ni la polarité de la relation ni la présence de cette
 % classe ne comptent
 complement_d_une_personne(c(_, G, LT, _, _), Cl) :-
     member(relation(_, Tr, M, Co, _), G), marque_relation(LT, M), meme_classe(G, Co, Cl),
