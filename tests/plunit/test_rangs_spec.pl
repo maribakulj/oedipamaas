@@ -1277,9 +1277,12 @@ test(rangs_non_publies_au_deuxieme_document_arret, [forall(member(Passe, [1, 2])
 test(deux_k_d_empreintes_differentes_accepte) :-
     passe1(A0), passe2(B0), avec_k("aa", A0, A), avec_k("bb", B0, B), acceptee([A], [B]).
 
-test(meme_k_dans_les_deux_passes_arret) :-
+% Les deux tests suivants donnent aux deux passes la même versions.k. Le refus obtenu vient de G5 : les lignes de la passe 2 ne
+% sont pas du K de --k2. Ils n'atteignent pas le contrôle meme_k_dans_les_deux_passes de la fusion. Celui-ci est une défense
+% redondante, inaccessible tant que tiennent G5 (versions.k de chaque ligne = version recalculée sur le manifeste de sa passe)
+% et G1 (empreinte_k recalculée sur le manifeste ; pivot_rang_2 différent d'une passe à l'autre, donc deux empreintes).
+test(lignes_de_passe_2_portant_le_k_de_passe_1_arret) :-
     passe1(A0), passe2(B0), avec_k("aa", A0, A), avec_k("aa", B0, B),
-    % avec des manifestes cohérents, deux K ne portent pas la même empreinte : les lignes de la passe 2 ne sont pas du K de --k2
     refus_nomme([A], [B], version_de_k_differente_du_manifeste(passe_2, "d1", _, _, _)).
 
 % limite : le même K, la passe 2 n'apportant aucun code : arrêt quand même
@@ -2245,6 +2248,23 @@ test(g2_fait_fautif_lu_tard_refuse,
     ;   Faits = [r2a-2, r2b-2, r2a-3] ),
     marquer(k_mauvais, Faits), codes_g2(S, Cs), issue_production(k_mauvais, Cs, Issue), assertion(Issue = erreur(_)).
 
+% « une erreur dès le premier document » (USAGES_SORTIE, « Entrée venant de K »), et pour chaque document : l'échec du
+% contrôle est rejoué à chaque appel. Un appelant peut écarter la première erreur (échauffement) : aucun appel suivant ne
+% rend pour autant une sortie.
+test(g2_succes_rendu_a_chaque_appel,
+     [forall(member(Docs, [[rang_1, rang_1], [sans_code, rang_2], [rang_2, sans_code, lecture_seule, sans_preuve]])),
+      cleanup(marquer(k_mauvais, []))]) :-
+    marquer(k_mauvais, [r2a-2, jamais_citee-2]), maplist(issue_du_document(k_mauvais), Docs, Issues),
+    assertion(forall(member(I, Issues), subsumes_term(sortie(_), I))).
+
+test(g2_echec_rejoue_a_chaque_appel,
+     [forall(( member(Docs, [[rang_1, rang_1], [sans_code, rang_1], [rang_1, sans_code],
+                             [sans_code, sans_code, rang_2, lecture_seule, sans_preuve]]),
+               member(N, [3, 1, "2", 2.0]) )),
+      cleanup(marquer(k_mauvais, []))]) :-
+    marquer(k_mauvais, [r2a-2, jamais_citee-N]), maplist(issue_du_document(k_mauvais), Docs, Issues),
+    assertion(forall(member(I, Issues), subsumes_term(erreur(_), I))).
+
 test(g2_generatif, [cleanup(marquer(k_mauvais, []))]) :-
     graine(G), set_random(seed(G)), nombre_de_cas(N0), N is max(100, N0 // 4),
     numlist(1, N, Is), maplist(cas_g2(G), Is, Attendus),
@@ -2259,9 +2279,11 @@ cas_g2(G, I, Att) :-
     ;   Att = sortie, Faits = Bons ),
     marquer(k_mauvais, Faits),
     random_between(0, 3, Nc), ( Nc =:= 0 -> Cs = [] ; melange(Nc, 0, Cs) ),
-    issue_production(k_mauvais, Cs, Issue),
-    (   functor(Issue, Att, 1) -> true
-    ;   echec_du_cas(G, I, g2(faits(Faits), codes(Cs), attendu(Att), observe(Issue))) ).
+    % deux appels successifs sur le même K : la même issue attendue aux deux
+    issue_production(k_mauvais, Cs, Issue1), issue_production(k_mauvais, Cs, Issue2),
+    (   functor(Issue1, Att, 1), functor(Issue2, Att, 1) -> true
+    ;   echec_du_cas(G, I, g2(faits(Faits), codes(Cs), attendu(Att), observe(Issue1, Issue2))) ).
+issue_du_document(K, Sorte, Issue) :- codes_g2(Sorte, Cs), issue_production(K, Cs, Issue).
 
 :- end_tests(rangs_revision_6).
 
