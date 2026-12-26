@@ -171,3 +171,19 @@ Ce sont des faux que main n'avait pas, même s'ils restent conditionnels.
   dieu marin).
 - **Hors du lot.** La jonction R-J de D1c (noms à particule) pourrait avoir le même défaut : c'est noté, et ce n'est pas
   traité ici.
+
+### 7.3 Où finit le nom du possesseur (orchestrateur, 26/12, après l'implémentation de la v3.2)
+
+La v3.2 jugeait la fin du nom sur les étiquettes `flat` et `compound` de l'analyseur. Cela refuse « King Dion's wife »,
+où le titre est étiqueté `compound`, et « The sons of Noah building the ark », où l'analyseur se trompe. Cela laisse
+passer « Filippe de Champaigne », où le nom continue par une particule. La v3.3 juge la fin du nom par les mots, avec
+le critère du § 6.
+
+- **Le nom continue** si le mot voisin (après la suite jointe, ou avant X pour « X'S R ») est un **mot de nom propre**
+  au sens du § 6 (ni classe fermée, ni titre, ni nom commun de WordNet), contigu ou relié par `flat`/`compound`. Il
+  continue aussi s'il est suivi d'une **particule de nom joint suivie d'un mot de nom propre** (« Filippe de
+  Champaigne »), comme dans R-J. Un titre ou un nom commun voisin (« King », « building ») ne prolonge pas le nom.
+- **Nom propre contigu** : ne compte que du côté de X. Les mots qui suivent R dans « Noah's sons Shem, Ham and
+  Japheth » sont une apposition, qui ne prolonge pas X.
+- **Limite déclarée** : un nom écrit en minuscules (« noah webster ») ne se reconnaît pas comme nom propre. Les textes de
+  catalogue écrivent les noms propres avec une majuscule.
