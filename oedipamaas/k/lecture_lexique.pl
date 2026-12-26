@@ -1,13 +1,14 @@
-/*  La ressource lexicale de la négation et de la modalité (docs/LEXIQUE_LECTURE.md 1.0, § 3, étape A).
+/*  La ressource lexicale de la négation et de la modalité (docs/LEXIQUE_LECTURE.md 1.1, § 3, étape A).
 
     Les mots que le lecteur (socle/interpretation.pl) consulte pour nier, modaliser et lire une alternative : ce sont ceux que ses listes
     portaient, ni plus ni moins, dans le même ordre. Des faits seulement : aucune règle de lecture ici.
 
     Deux sortes de classes (§ 2) :
-      - les classes fermées de la grammaire (déterminants, prépositions, conjonctions et adverbes de négation, conjonctions
-        d'alternative) : classe_close(Langue, Classe, Justification) déclare la classe close pour la langue, mot_grammatical(Langue,
-        Classe, Forme) en donne les formes. La justification `inventaire(ud, Langue)` est déclarée : la liste est celle du lecteur
-        historique ; elle n'a pas été vérifiée forme par forme contre un corpus ou une documentation UD (classe révisable).
+      - les classes grammaticales (déterminants, prépositions, conjonctions et adverbes de négation, négation d'un groupe nominal,
+        conjonctions d'alternative) : classe_grammaticale(Langue, Classe, Cloture), mot_grammatical(Langue, Classe, Forme) en donne
+        les formes. Aucune de ces classes n'est déclarée close (Cloture = non_etablie) : les listes sont finies mais pas complètes
+        (« non », « guère » manquent), et elles ne servent qu'à retirer un appui, ce qui ne demande aucune clôture. Une clôture
+        vérifiée serait une étape ultérieure.
       - les classes ouvertes du lexique (adjectifs d'absence, mots de présence, adverbes et verbes de modalité) :
         entree_lexicale(Langue, Classe, Lemme, Valeur, Provenance). Valeur : possible, probable, traditionnel ou ancien pour la
         modalité, oui ailleurs. Provenance : declaration(lecteur_historique) tant qu'aucune ressource n'atteste l'entrée ; une entrée
@@ -19,29 +20,31 @@
     Chaque entrée a sa langue ; une forme commune aux deux langues a deux entrées, adjacentes. Le lecteur consulte toutes les langues
     (étape A : sortie identique). L'ordre des faits est celui des anciennes listes : ne pas le changer.
 
-    classe_close(?Langue, ?Classe, ?Justification)
+    classe_grammaticale(?Langue, ?Classe, ?Cloture)       Cloture : non_etablie
     mot_grammatical(?Langue, ?Classe, ?Forme)             Classe : negation_det, negation_case, negation_cc, negation_adv,
-                                                          alternative_cc
+                                                          negation_nominale, alternative_cc
     entree_lexicale(?Langue, ?Classe, ?Lemme, ?Valeur, ?Provenance)
                                                           Classe : negation_adj, presence, modal_adv, modal_verbe  */
-:- module(lecture_lexique, [ classe_close/3,
+:- module(lecture_lexique, [ classe_grammaticale/3,
                              mot_grammatical/3,
                              entree_lexicale/5
                            ]).
 :- encoding(utf8).
 
-% --- Les classes fermées de la grammaire ------------------------------------------------------------------------------------
+% --- Les classes grammaticales ----------------------------------------------------------------------------------------------
 
-classe_close(fr, negation_det,   inventaire(ud, fr)).
-classe_close(en, negation_det,   inventaire(ud, en)).
-classe_close(fr, negation_case,  inventaire(ud, fr)).
-classe_close(en, negation_case,  inventaire(ud, en)).
-classe_close(fr, negation_cc,    inventaire(ud, fr)).
-classe_close(en, negation_cc,    inventaire(ud, en)).
-classe_close(fr, negation_adv,   inventaire(ud, fr)).
-classe_close(en, negation_adv,   inventaire(ud, en)).
-classe_close(fr, alternative_cc, inventaire(ud, fr)).
-classe_close(en, alternative_cc, inventaire(ud, en)).
+classe_grammaticale(fr, negation_det,       non_etablie).
+classe_grammaticale(en, negation_det,       non_etablie).
+classe_grammaticale(fr, negation_case,      non_etablie).
+classe_grammaticale(en, negation_case,      non_etablie).
+classe_grammaticale(fr, negation_cc,        non_etablie).
+classe_grammaticale(en, negation_cc,        non_etablie).
+classe_grammaticale(fr, negation_adv,       non_etablie).
+classe_grammaticale(en, negation_adv,       non_etablie).
+classe_grammaticale(fr, negation_nominale,  non_etablie).
+classe_grammaticale(en, negation_nominale,  non_etablie).
+classe_grammaticale(fr, alternative_cc,     non_etablie).
+classe_grammaticale(en, alternative_cc,     non_etablie).
 
 mot_grammatical(en, negation_det, no).
 mot_grammatical(en, negation_det, neither).
@@ -64,6 +67,10 @@ mot_grammatical(en, negation_adv, never).
 mot_grammatical(fr, negation_adv, point).
 mot_grammatical(fr, negation_adv, plus).
 mot_grammatical(fr, negation_adv, nullement).
+
+% la négation d'un groupe nominal (« not the body ») ; le lecteur ne la consulte que sous l'option negations
+mot_grammatical(en, negation_nominale, not).
+mot_grammatical(fr, negation_nominale, pas).
 
 mot_grammatical(fr, alternative_cc, ou).
 mot_grammatical(en, alternative_cc, or).

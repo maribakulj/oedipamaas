@@ -61,6 +61,7 @@ negation_det(F) :- mot_de_classe(negation_det, F).
 negation_case(F) :- mot_de_classe(negation_case, F).
 negation_cc(F) :- mot_de_classe(negation_cc, F).
 negation_adv(F) :- mot_de_classe(negation_adv, F).
+negation_nominale(F) :- mot_de_classe(negation_nominale, F).
 negation_adj(L) :- lemme_de_classe(negation_adj, L, oui).
 
 presence(L) :- lemme_de_classe(presence, L, oui).
@@ -738,7 +739,7 @@ nie_jeton(Ts, _, _, T) :-
     T = t(S, I, _, _, _, _, _, _, _, _),
     (   % X3 (option negations) : un groupe nominal nié par « not », « pas » (« only the bone is drawn, not the body »)
         option_surete(negations), nominal(T), enfant(Ts, S, I, advmod, N), N = t(_, _, _, LN, _, _, _, _, _, _),
-        memberchk(LN, [not, pas])
+        negation_nominale(LN)
     ;   enfant(Ts, S, I, det, D), D = t(_, _, _, L, _, _, _, _, _, _), negation_det(L)
     ;   enfant(Ts, S, I, case, C), C = t(_, _, _, L, _, _, _, _, _, _), negation_case(L)
     ;   enfant(Ts, S, I, cc, C), C = t(_, _, _, L, _, _, _, _, _, _), negation_cc(L)
