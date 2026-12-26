@@ -30,7 +30,11 @@
       A13 « X and sometimes Y » (coordinateur conjonctif dont un conjoint est sous une marque de fréquence ou de possibilité) :
           partielle, raison coordination_sous_frequence (retrait seulement). Marques : les tables de F-5 a.
       A14 le montage A2 anglais « punct_verbe » sortait du domaine (lu en scène) : corrigé.
-      § 1 domaine : classe et genre, partie propre ; le reste (contexte avant « : », parenthèses, marques de fréquence, facultatif, gabarits,
+        A16 une chaîne qui porte plusieurs coordinateurs conjonctifs est une juxtaposition de coordinations : chaque coordinateur ferme un
+          groupe, la virgule qui suit un groupe fermé sépare deux alternatives (« father and child, man and child » = ou([et([father, child]),
+          et([man, child])])), quel que soit le rattachement UD ; partielle selon A1. R1 ne vaut que pour une liste à un seul coordinateur,
+          placé avant son dernier terme.
+    § 1 domaine : classe et genre, partie propre ; le reste (contexte avant « : », parenthèses, marques de fréquence, facultatif, gabarits,
           scènes, individus, récits, rubriques) ne change pas. § 4 : toute suffisante changée implique l'ancienne (inclusion.pl, K d30) ;
           indetermine est signalé ligne par ligne ; une suffisante devenue insatisfaisable est sûre mais signalée comme défaut antérieur.
     Les attendus viennent de ces documents, des libellés et de leur analyse UD (libelles_lus, entrée que le changement ne touche pas), jamais
@@ -63,7 +67,7 @@
     une chaîne conj qui couvre les deux côtés d'un « et » que l'analyse n'étiquette pas cc.
 
     GROUPES (préfixe coord_) : registre, registre_compile ; reference ; definition (R1, R2, R4, § 1) ; disjonction (R2) ; requete (R1, R5, R6) ;
-    genre (R6) ; hors_termes (A11) ; retire (A12) ; sous_frequence (A13) ; abstention (R3, A1, A2, A5) ; synthetique (R1 à R4, A5, lectures écrites par le test, générateur) ; incomplete (A1,
+    genre (R6) ; hors_termes (A11) ; retire (A12) ; sous_frequence (A13) ; juxtaposition (A16) ; abstention (R3, A1, A2, A5) ; synthetique (R1 à R4, A5, lectures écrites par le test, générateur) ; incomplete (A1,
     générateur) ; non_analysee (A2, générateur) ; frequence (A3, générateur) ; gabarit_de_genre (A4) ; balayage (A1, A2, A6, A7, exhaustif
     sur les classes et genres à « and » / « et » / « & ») ; forme (R1, R5, exhaustif) ; plafond (R5, F-28 R4) ; 11l61 (§ 4) ; inchanges
     (§ 1) ; metamorphique (R3, R4, R5, R6, § 4) ; typage (R7) ; determinisme.  */
@@ -1326,6 +1330,243 @@ test(formes_tirees_au_hasard) :-
 :- end_tests(coord_sous_frequence).
 
 % ================================================================================================================================
+% A16 : une chaîne qui porte plusieurs coordinateurs conjonctifs est une juxtaposition de coordinations. Chaque coordinateur ferme un
+% groupe, la virgule qui suit un groupe fermé sépare deux alternatives, quel que soit le rattachement UD : « father and child(ren), man and
+% child(ren) » = ou([et([father, child]), et([man, child])]), ligne partielle (A1 : juxtaposition, raison coordination_incomplete).
+% R1 reste la règle d'une liste à un seul coordinateur placé avant son dernier terme (« X, Y and Z » : témoin négatif).
+% L'attendu est composé des disjoints de la suffisante d'AVANT (l'union), désignés par le rang de leur jeton dans l'analyse UD
+% (variable e_1_Rang) ; jamais d'une sortie du code testé.
+% ================================================================================================================================
+
+% juxtapose_reel(Notation, Langue, Groupes) : Groupes = un par alternative, chacun la liste des a(Rang, Mot) ; Mot = - : le disjoint d'avant
+% n'est pas un terme nu (42B741 fr, « le père avec son enfant » : déjà une conjonction avec relation avant le changement)
+% 42B741 fr n'a qu'UN « et » (le premier groupe est lié par « avec ») : son attendu vient de la liste des cas réels d'A16 et de la forme
+% ou([G1, G2]), pas de la phrase générale de la règle, qui ne le couvre pas (à trancher si ce test échoue)
+juxtapose_reel('42B741', en, [[a(1, father), a(3, child)], [a(5, man), a(7, child)]]).
+juxtapose_reel('42B741', fr, [[a(2, -)], [a(7, homme), a(9, enfant)]]).
+juxtapose_reel('42B742', en, [[a(1, mother), a(3, child)], [a(5, woman), a(7, child)]]).
+juxtapose_reel('42B742', fr, [[a(1, 'mère'), a(3, enfant)], [a(5, femme), a(7, enfant)]]).
+
+% les unités de définition de chaque groupe, et les mots isolés qui ne doivent pas suffire (lus dans les libellés)
+unites_reelles('42B741', en, [[father, child], [man, child]], [father, man, child]).
+unites_reelles('42B741', fr, [['père', enfant], [homme, enfant]], ['père', homme, enfant]).
+unites_reelles('42B742', en, [[mother, child], [woman, child]], [mother, woman, child]).
+unites_reelles('42B742', fr, [['mère', enfant], [femme, enfant]], ['mère', femme, enfant]).
+
+disjoint_au_rang(requete(_, ou(Ds)), Rang, D) :-
+    atom_concat('e_1_', Rang, E), include({E}/[X]>>(sub_term(T, X), T == v(E)), Ds, [D]).
+
+atome_de(S0, a(Rang, W), x(W, D)) :- disjoint_au_rang(S0, Rang, D).
+
+formule([D], D) :- !.
+formule(Ds, et(Ds)).
+
+% l'union d'avant a un disjoint par terme désigné, et aucun autre
+groupes_d_avant(S0, Groupes, Gs) :-
+    S0 = requete(_, ou(Ds)),
+    maplist({S0}/[G0, G]>>maplist(atome_de(S0), G0, G), Groupes, Gs),
+    append(Groupes, Termes), length(Termes, K), length(Ds, K), !.
+groupes_d_avant(S0, Groupes, _) :-
+    format(user_error, "montage A16 : union d'avant inattendue pour ~q : ~q~n", [Groupes, S0]), fail.
+
+mots_du_groupe(G, Ws) :- findall(W, member(x(W, _), G), Ws0), sort(Ws0, Ws).
+
+% aucun groupe complet : de chaque groupe, on retire un terme ; les couples croisés (« father, man ») en font partie
+groupes_amputes(Gs, Atomes) :-
+    maplist([G, R]>>( G = [_] -> R = [] ; select(_, G, R) ), Gs, Rs), append(Rs, Restes),
+    Restes \== [], mots_du_groupe(Restes, Ws),
+    \+ ( member(G1, Gs), G1 = [_, _|_], mots_du_groupe(G1, W1), ord_subset(W1, Ws) ),
+    findall(D, member(x(_, D), Restes), Atomes).
+
+controle_juxtaposes(L, N, S0, Ne0, Groupes, S, Ne, St, Rs) :-
+    groupes_d_avant(S0, Groupes, Gs),
+    maplist([G, F]>>( findall(D, member(x(_, D), G), Ds), formule(Ds, F) ), Gs, Fs),
+    format(user_error, "  ~w : ~w ~q~n    S = ~q~n", [L, St, Rs, S]),
+    assertion(St == partielle), assertion(raison_nommee(coordination_incomplete, Rs)),
+    assertion(S = requete(_, _)),
+    assertion(equivalentes(L, S, requete(N, ou(Fs)))),
+    forall(member(F, Fs), assertion(implique_formule(L, N, F, S))),                  % chaque groupe seul l'établit
+    forall(( member(G, Gs), G = [_, _|_], member(x(_, D), G) ),
+           assertion(n_implique_pas_formule(L, N, D, S))),                           % un terme isolé ne l'établit pas
+    forall(groupes_amputes(Gs, As),
+           ( formule(As, FA), assertion(n_implique_pas_formule(L, N, FA, S)) )),
+    incluse(L, S, S0, R), assertion(R == oui),                                       % § 4 : K d30
+    (   Ne0 = requete(_, _) -> assertion(Ne = requete(_, _)), assertion(equivalentes(L, Ne, Ne0))       % R6
+    ;   assertion(Ne == aucune) ).
+
+% la définition : chaque groupe d'unités la satisfait, aucun mot isolé ni aucun couple hors groupe (indépendant de sa représentation)
+controle_definition_juxtaposee(E, Groupes, Mots, Extras) :-
+    forall(member(G, Groupes),
+           ( findall(mot(W), member(W, G), Us0), append(Us0, Extras, Us), assertion(satisfait(E, Us)) )),
+    forall(member(W, Mots), assertion(\+ satisfait(E, [mot(W)|Extras]))),
+    forall(( member(W1, Mots), member(W2, Mots), W1 @< W2, \+ groupe_inclus(Groupes, [W1, W2]) ),
+           assertion(\+ satisfait(E, [mot(W1), mot(W2)|Extras]))).
+groupe_inclus(Groupes, Mots0) :- sort(Mots0, Mots), member(G0, Groupes), sort(G0, G), ord_subset(G, Mots), !.
+
+% 11B22, 11B23 : la liste du libellé (« hand, cross and dove » ; « main, croix et colombe ») a UN coordinateur, avant son dernier terme :
+% la phrase d'A16 sur R1 s'applique (les trois termes), bien que la liste des cas réels d'A16 les cite (voir le rapport)
+un_seul_reel('11B22', en, [a(6, hand), a(8, cross), a(10, dove)]).
+un_seul_reel('11B22', fr, [a(6, main), a(8, croix), a(10, colombe)]).
+un_seul_reel('11B23', en, [a(6, hand), a(8, chalice), a(10, dove)]).
+un_seul_reel('11B23', fr, [a(6, main), a(8, calice), a(10, colombe)]).
+
+% le disjoint d'avant d'un genre : genre(Lemme), Lemme lu dans l'analyse UD au rang dit (l'union d'un genre n'a pas de variables)
+disjoint_de_genre(N, L, requete(_, ou(Ds)), a(Rang, _), genre(Lm)) :-
+    once(libelles_lus:partie(N, L, 1, _, _, _, [phrase(Ms)])),
+    memberchk(mot(Rang, _, Lm, _, _, _, _, _, _), Ms),
+    memberchk(genre(Lm), Ds).
+
+% La tête d'avant les deux-points (« representation ») fait partie de chaque ancienne alternative (§ 1, inchangée) : elle est donnée dans
+% les images positives comme dans les négatives, pour qu'un refus ne vienne que d'un terme de la liste qui manque.
+tete_du_genre(en, genre(representation)).
+tete_du_genre(fr, genre('représentation')).
+
+controle_trois_exiges(N, L, Termes, S0, S, St) :-
+    tete_du_genre(L, R), S0 = requete(_, ou(Ds)),
+    (   memberchk(R, Ds), maplist(disjoint_de_genre(N, L, S0), Termes, [X, Y, Z]) -> true
+    ;   format(user_error, "montage A16 : union d'avant inattendue pour ~w ~w : ~q~n", [N, L, S0]), fail ),
+    format(user_error, "  ~w ~w : ~w S = ~q~n", [N, L, St, S]),
+    assertion(St \== compilee),                                                      % R5 : partielle avant, le reste
+    assertion(implique_formule(L, N, et([R, X, Y, Z]), S)),
+    forall(member(F, [et([R, X]), et([R, Y]), et([R, Z]), et([R, X, Y]), et([R, X, Z]), et([R, Y, Z])]),
+           assertion(n_implique_pas_formule(L, N, F, S))),
+    incluse(L, S, S0, Inclusion), assertion(Inclusion == oui).
+
+% --- montages synthétiques : montage_a16(+Rattachement, +Langue, +Groupes, +Coordinateurs, -Jetons, -Rangs) ----------------------------
+% Groupes : une liste de mots par alternative ; Coordinateurs : un par groupe (et, esperluette), placé avant son dernier terme
+rattachement(chaine_unique).          % une seule chaîne conj qui porte tous les termes (la forme de 42B741 en)
+rattachement(chaines_liees).          % la tête de chaque groupe conj de la première, ses termes conj d'elle
+rattachement(appos).                  % deux chaînes séparées : la tête du groupe suivant en apposition
+rattachement(parataxis).
+rattachement(list).
+rattachement(dep).
+rattachement(racines).                % deux chaînes sans lien
+rattachement(cascade).                % chaque terme conj du précédent
+
+montage_a16(Ratt, L, Groupes, Coords, Js, Rangs) :-
+    specs_a16(Groupes, Coords, Ratt, 1, Specs),
+    construire(L, Specs, Js), positions(Specs, 0, Ps),
+    rangs_par_groupe(Groupes, Ps, Rangs).
+rangs_par_groupe([], [], []).
+rangs_par_groupe([G|Gs], Ps, [Ag|As]) :-
+    length(G, K), length(Pg, K), append(Pg, Reste, Ps),
+    maplist([W, P, a(P, W)]>>true, G, Pg, Ag), rangs_par_groupe(Gs, Reste, As).
+specs_a16([], [], _, _, []).
+specs_a16([G|Gs], [C|Cs], Ratt, I0, Specs) :-
+    length(G, K),
+    findall(s(W, Sep, H, Rel),
+            ( nth1(J, G, W), I is I0 + J - 1,
+              separateur_a16(I0, J, K, C, Sep), lien_a16(Ratt, I0, J, I, H, Rel) ),
+            Ss),
+    I1 is I0 + K, specs_a16(Gs, Cs, Ratt, I1, Reste), append(Ss, Reste, Specs).
+separateur_a16(1, 1, _, _, debut) :- !.
+separateur_a16(_, 1, _, _, virgule) :- !.          % la virgule qui suit un groupe fermé
+separateur_a16(_, K, K, C, C) :- !.
+separateur_a16(_, _, _, _, virgule).
+lien_a16(racines, _, 1, _, 0, root) :- !.
+lien_a16(_, 1, 1, _, 0, root) :- !.
+lien_a16(chaine_unique, _, _, _, 1, conj) :- !.
+lien_a16(cascade, _, _, I, H, conj) :- !, H is I - 1.
+lien_a16(chaines_liees, _, 1, _, 1, conj) :- !.
+lien_a16(Ratt, _, 1, _, 1, Ratt) :- !.
+lien_a16(_, I0, _, _, I0, conj).
+
+% controle_a16(+[m(Ratt, Langue, Groupes, Coordinateurs)]) : l'avant en un seul sous-processus, puis chaque montage
+controle_a16(Ms) :-
+    findall(cas(I, N, L, [partie(L, 1, propre, [], Js)]),
+            ( nth1(I, Ms, m(F, L, Gs, Cs)), hote(N), once(montage_a16(F, L, Gs, Cs, Js, _)) ), Cas),
+    avant_synthetique(Cas, Avants),
+    forall(nth1(I, Ms, m(F, L, Gs, Cs)),
+           ( memberchk(avant(I, compilation(_, _, _, S0, Ne0, _, _, _), _), Avants), memberchk(cas(I, N, L, [partie(_, _, _, _, Js)]), Cas),
+             once(montage_a16(F, L, Gs, Cs, _, Rangs)),
+             format(user_error, "  ~w ~w ~w ~w~n", [L, F, Gs, Cs]),
+             assertion(dans_le_domaine(L, Js)),
+             lecture_synthetique(L, Js, ( definition_de(N, L, def(_, E, _, _, _)), suffisante(N, L, S, Ne, St, Rs) )),
+             controle_juxtaposes(L, N, S0, Ne0, Rangs, S, Ne, St, Rs),
+             append(Gs, Mots0), sort(Mots0, Mots),
+             controle_definition_juxtaposee(E, Gs, Mots, []) )).
+
+% tirage : 2 ou 3 groupes de 2 ou 3 termes (8 mots distincts au plus) ; une fois sur trois, le second groupe reprend le dernier terme du
+% premier (« father and child, man and child »)
+tirer_a16(m(F, L, Gs, Cs)) :-
+    random_member(L, [en, fr]), findall(F0, rattachement(F0), Fs), random_member(F, Fs),
+    tailles_a16(Ks),
+    vocabulaire(L, V), random_permutation(V, P), groupes_de_tailles(Ks, P, Gs0),
+    ( random_between(1, 3, 1) -> reprise(Gs0, Gs) ; Gs = Gs0 ),
+    maplist([_, C]>>random_member(C, [et, et, esperluette]), Ks, Cs).
+tailles_a16(Ks) :-
+    random_between(2, 3, G), length(Ks0, G), maplist([K]>>random_between(2, 3, K), Ks0),
+    sum_list(Ks0, Total), ( Total =< 8 -> Ks = Ks0 ; tailles_a16(Ks) ).
+groupes_de_tailles([], _, []).
+groupes_de_tailles([K|Ks], P, [G|Gs]) :- length(G, K), append(G, Reste, P), groupes_de_tailles(Ks, Reste, Gs).
+reprise([G1, G2|Gs], [G1, G2b|Gs]) :- last(G1, W), append(Debut, [_], G2), append(Debut, [W], G2b).
+
+paires_a16(L, [[X, Y], [Z, W]]) :- vocabulaire(L, [X, Y, Z, W|_]).
+
+:- begin_tests(coord_juxtaposition, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+% --- lignes réelles ---------------------------------------------------------------------------------------------------------------
+test(les_lignes_reelles_sont_une_disjonction_de_conjonctions, [forall(juxtapose_reel(N, L, Groupes))]) :-
+    lire_avant([N]), avant(N, L, S0, Ne0, _, _), suffisante(N, L, S, Ne, St, Rs),
+    controle_juxtaposes(L, N, S0, Ne0, Groupes, S, Ne, St, Rs).
+test(chaque_groupe_present_etablit_la_ligne_reelle, [forall(unites_reelles(N, L, Groupes, Mots))]) :-
+    suffisante(N, L, S, _, _, _),
+    forall(( member(G, Groupes), \+ ( N == '42B741', L == fr, memberchk('père', G) ) ),     % « avec » : une relation, hors du graphe d'essai
+           assertion(etablie(L, S, G))),
+    forall(member(W, Mots), assertion(\+ etablie(L, S, [W]))).
+test(la_definition_reelle_a_une_alternative_par_groupe, [forall(unites_reelles(N, L, Groupes, Mots))]) :-
+    avant_def(N, L, def(T, [_|Reste], C, K, M)),
+    definition_de(N, L, def(T1, E, C1, K1, M1)),
+    findall(U, ( member(un_de(As), Reste), member(A, As), member(U, A) ), Extras),          % les parenthèses, inchangées
+    controle_definition_juxtaposee(E, Groupes, Mots, Extras),
+    assertion(def(T1, C1, K1, M1) =@= def(T, C, K, M)).
+test(les_listes_reelles_a_un_coordinateur_exigent_les_trois_termes, [forall(un_seul_reel(N, L, Termes))]) :-
+    lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, St, _),
+    controle_trois_exiges(N, L, Termes, S0, S, St).
+
+% --- montages ---------------------------------------------------------------------------------------------------------------------
+test(chaque_rattachement_de_deux_groupes, [forall(( member(L, [en, fr]), rattachement(F) ))]) :-
+    paires_a16(L, Gs), controle_a16([m(F, L, Gs, [et, et])]).
+% limite : le terme repris (« child » dans les deux groupes)
+test(limite_terme_repris, [forall(member(L, [en, fr]))]) :-
+    vocabulaire(L, [X, Y, Z|_]),
+    findall(m(F, L, [[X, Y], [Z, Y]], [et, et]), rattachement(F), Ms), controle_a16(Ms).
+% limite : groupes inégaux ; dans un groupe, la virgule prend son coordinateur (« X, Y and Z, V and W ») ; et trois groupes
+test(limite_groupes_de_trois_termes_et_trois_groupes, [forall(member(L, [en, fr]))]) :-
+    vocabulaire(L, [X, Y, Z, V, W, U|_]),
+    findall(m(F, L, Gs, Cs),
+            ( member(F, [chaine_unique, chaines_liees, appos]),
+              member(Gs-Cs, [ [[X, Y, Z], [V, W]]-[et, et], [[X, Y], [Z, V, W]]-[et, et], [[X, Y], [Z, V], [W, U]]-[et, et, et] ]) ),
+            Ms),
+    controle_a16(Ms).
+test(limite_esperluette, [forall(member(L, [en, fr]))]) :-
+    paires_a16(L, Gs),
+    controle_a16([m(chaine_unique, L, Gs, [esperluette, esperluette]), m(chaine_unique, L, Gs, [et, esperluette]),
+                  m(appos, L, Gs, [esperluette, et])]).
+test(juxtapositions_de_coordinations_tirees_au_hasard) :-
+    graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
+    format(user_error, "coord_juxtaposition : graine ~d, ~d cas (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n", [G, K]),
+    set_random(seed(G)),
+    findall(M, ( between(1, K, _), tirer_a16(M) ), Ms0),
+    exclude([m(_, L, Gs, _)]>>( append(Gs, Ws), lexicale(L, Ws) ), Ms0, Ms),
+    controle_a16(Ms).
+
+% --- témoin négatif : un seul coordinateur avant le dernier terme reste la conjonction de tous (R1) ---------------------------------
+test(x_virgule_y_et_z_reste_la_conjonction_des_trois, [forall(( member(L, [en, fr]), member(C, [et, esperluette]) ))]) :-
+    vocabulaire(L, [X, Y, Z|_]), hote(N), simple(L, [virgule, C], [X, Y, Z], Js),
+    avant_synthetique([cas(1, N, L, [partie(L, 1, propre, [], Js)])], [avant(1, compilation(_, _, _, S0, _, St0, _, _), _)]),
+    lecture_synthetique(L, Js, ( definition_de(N, L, def(_, E, _, _, _)), suffisante(N, L, S, _, St, Rs) )),
+    once(( maplist(disjoint_au_rang(S0), [1, 3, 5], [DX, DY, DZ]) )),
+    assertion(\+ une_raison_de_retrait(Rs)),
+    ( St0 == compilee -> assertion(St == compilee), assertion(porte_la_note(Rs)) ; assertion(St == St0) ),
+    assertion(equivalentes(L, S, requete(N, et([DX, DY, DZ])))),
+    forall(member(F, [DX, DY, DZ, et([DX, DY]), et([DX, DZ]), et([DY, DZ])]), assertion(n_implique_pas_formule(L, N, F, S))),
+    assertion(etablie(L, S, [X, Y, Z])),
+    controle_definition_juxtaposee(E, [[X, Y, Z]], [X, Y, Z], []).
+
+:- end_tests(coord_juxtaposition).
+
+% ================================================================================================================================
 % Balayage : toutes les lignes de classe et de genre dont la partie propre a un « and », « et » ou « & ».
 %   A6 : aucune note sur une ligne non_prise_en_charge.   A7 : aucun coordination_de_classe/2 dans la définition.
 %   A2 : quand aucune chaîne conj n'encadre le « et », il ne reste jamais une union certifiée, et la ligne partielle le dit.
@@ -1463,12 +1704,16 @@ preparer_classes(Ps) :- classes(Ps), pairs_keys(Ps, Ns), lire_avant(Ns).
 % ================================================================================================================================
 
 noms_coordonnes(Ms, K) :-
+    \+ plusieurs_coordinateurs(Ms),                                       % A16 : R1 ne vaut que pour un seul coordinateur
     include([mot(_, _, _, U, _, _, _, _, _)]>>(U \== 'DET', U \== 'CCONJ', U \== 'PUNCT'), Ms, [mot(I, _, _, 'NOUN', _, 0, _, _, _)|Ts]),
     Ts \== [],
     forall(member(mot(_, _, _, U, _, H, D, _, _), Ts), ( U == 'NOUN', H == I, D == conj )),
     once(( member(mot(_, F, _, 'CCONJ', _, _, cc, _, _), Ms), downcase_atom(F, Fd), memberchk(Fd, [and, et, '&']) )),
     \+ ( member(mot(_, O, _, _, _, _, _, _, _), Ms), downcase_atom(O, Od), memberchk(Od, [or, ou, '/']) ),
     length(Ts, K0), K is K0 + 1.
+
+plusieurs_coordinateurs(Ms) :-
+    findall(x, ( member(mot(_, F, _, _, _, _, _, _, _), Ms), downcase_atom(F, Fd), memberchk(Fd, [and, et, '&']) ), [_, _|_]).
 
 % A4, A11 : un genre dont la définition a des unités hors des termes de sa partie propre (aspects de gabarit, parenthèses, héritage :
 % un groupe de plus que celui de la partie propre, dans la définition d'avant) est entièrement hors domaine
@@ -1647,10 +1892,17 @@ defaut_definition(N-L, Defaut) :-
     definition_de(N, L, def(T1, E, C, K, M)),
     E0 = [_|Reste],
     (   \+ def(T1, C, K, M) =@= def(T, C0, K0, M0) -> Defaut = autre_champ_change
-    ;   \+ forall(member(un_de(O), E0), ( member(un_de(G), E), subset(G, O) )) -> Defaut = n_implique_pas(E0, E)
+    ;   \+ forall(member(un_de(O), E0), ( member(un_de(G), E), sous_groupe(N-L, G, O) )) -> Defaut = n_implique_pas(E0, E)
     ;   \+ forall(member(un_de(O), Reste), ( member(un_de(G), E), msort(G, S), msort(O, S) )) -> Defaut = autre_groupe_perdu(E0, E)
     ;   disjonction_ou_rien(N, L), E \== E0 -> Defaut = change_sans_conjonction(E0, E)         % R2, R4
     ).
+
+% sous_groupe(+N-L, +Nouveau, +Ancien) : le groupe nouveau implique l'ancien. A16 : à plusieurs coordinateurs, une alternative nouvelle est
+% la conjonction d'un groupe ; elle doit contenir une alternative ancienne. Ailleurs, chaque alternative nouvelle est une ancienne.
+sous_groupe(N-L, G, O) :-
+    (   once(libelles_lus:partie(N, L, 1, _, _, _, [phrase(Ms)|_])), plusieurs_coordinateurs(Ms)
+    ->  forall(member(A, G), ( member(B, O), subset(B, A) ))
+    ;   subset(G, O) ).
 
 % defaut_requete(+N-L, -Defaut, -Forte) : Forte = 1 si la suffisante est strictement plus forte
 defaut_requete(N-L, Defaut, Forte) :-
