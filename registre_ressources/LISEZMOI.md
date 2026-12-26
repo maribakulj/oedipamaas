@@ -71,6 +71,7 @@ Exemple d'usage : `jq -c 'select(.notation=="95B(COMAETHO)")' registre.jsonl`.
 | F-TYPE-DISJOINT | 13 | écarts de type détectés automatiquement, **non relus** |
 | F-CLE-FR-DOUBLE, F-CLE-FR-ORPHELINE, F-CLE-EN-DOUBLE | 4, 2, 1 | clés dupliquées ou orphelines |
 | F-LETTRE-DOUBLEE-UN-PARENT | 2 | E-6 |
+| F-PROETUS-PROTEE-FR (1.1.0) | 18 | fr « Protée » (le dieu marin) pour « Proetus » (le roi de Tirynthe), constant dans la famille ; voir CHANGEMENTS, 1.1.0 |
 
 **Les mots-clés suivent le défaut.** Dans les cas relus, les mots-clés fr (`kw/fr`) sont ceux du libellé fr fautif : pour 48 des 49 racines 95B, ils contiennent le nom du libellé fr fautif (ex. 95B(HERO & LEANDER)|Ino, alors que 95B(HERO & LEANDER)1 a Héro, Léandre) ; ceux de 25F72(SQUID) (Gaia, Persès, Titans, Uranus, apothéose, cosmogonie…) relèvent de la mythologie de Persès, non des mollusques ; ceux de 11H(JOHN)4 (air, eau, dieu de fleuve…) relèvent de 97HH9. L'index fr par mots-clés est donc faux pour ces notations ; le champ `mots_cles` de chaque entrée permet de le contrôler. Le défaut des racines 95B est partagé par d'autres langues (de, fi, it pour 95B(HERO & LEANDER) et 95B(POLYXENA), par exemple) : le registre n'inventorie que fr et en ; les autres langues ne sont citées qu'à titre de comparaison.
 

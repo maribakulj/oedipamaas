@@ -2,6 +2,16 @@
 
 Règles : voir LISEZMOI.md, § 10 (semver ; un id n'est jamais réutilisé ; tout changement de catégorie, de statut ou de texte est consigné ici).
 
+## 1.1.0 : 26/12/2026 : famille F-PROETUS-PROTEE-FR
+
+- Numéro : la demande parlait d'une 1.0.2. Les règles du registre (LISEZMOI, § 10) classent un ajout d'entrées en version mineure : c'est donc la 1.1.0. Le schéma ne change pas.
+
+- Ajout de 18 entrées, RES-0140 à RES-0157, toutes `erreur_de_traduction`, `verifiee`, en langue fr, famille `F-PROETUS-PROTEE-FR` : les 15 enfants de 95B(PROETUS' DAUGHTERS), 94S21, 94S211 et 95A(MELAMPUS)53. Le libellé fr rend « Proetus » par « Protée », le dieu marin (92H4). Source : la proposition du fil campagne B (R-P) du 26/12, `/mnt/project-files/campagne_b_rp/defauts/PROPOSITION_REGISTRE_PROETUS.md`, entrée 1.
+- Catégorie tranchée : `erreur_de_traduction`, et non `ambiguite_du_referentiel`. La lecture de référence est établie de deux façons. Plusieurs langues indépendantes portent Proetus : cz, jp et pt partout, it et de sur une partie des notations. Un fait lexical s'y ajoute : Proétos (grec Προῖτος, latin Prœtus, parfois « Prétus ») n'est pas Protée (Πρωτεύς). Sources : https://fr.wikipedia.org/wiki/Prœtos (qui cite Grimal, *Dictionnaire de la mythologie grecque et romaine*, p. 64, sans lecture directe de Grimal ici) et https://fr.wikipedia.org/wiki/Protée_(mythologie), consultées le 26/12/2026. Aucune source consultée ne donne « Protée » pour Proetus. Le de partage le défaut sur une partie des notations : il est cité en comparaison, comme pour les racines 95B.
+- Aucune correction proposée : aucune forme française correcte n'existe dans la ressource (§ 4). `corrections_proposees.jsonl` est inchangé.
+- L'entrée 2 de la proposition (la racine 95B(PROETUS' DAUGHTERS), libellé fr « (histoire de) Sémélé ») existe déjà : RES-0054, `erreur_confirmee`, famille F-DECALAGE-95B-RACINES, depuis la 1.0.0. Elle a été revérifiée le 26/12 dans `iconclass-data/txt/fr/txt_fr_9.txt`, l. 5160, et n'est pas dupliquée.
+- Les 139 entrées de la 1.0.1 sont inchangées, octet pour octet. Le script d'ajout est `scripts/ajouter_proetus.py`. `verifier_registre.py` ne relève aucune erreur sur les 157 entrées. Les nouvelles entrées citent `iconclass-data/` (commit 0595358b, identique pour en et fr à la copie `ressources/iconclass/`).
+
 ## 1.0.1 : 15/12/2026 : licence
 
 - Le registre est placé sous CC0 1.0 Universal, comme la ressource Iconclass (décision de la propriétaire du 15/12). Ajout du fichier `LICENSE`. Aucune entrée modifiée ; `registre.jsonl` et `corrections_proposees.jsonl` sont inchangés.
