@@ -1,6 +1,6 @@
 /*  La portée, parties I et III : les propriétés, la non-régression et le lexique.
-    docs/PORTEE_NEGATION_MODALITE.md 0.5, § « Mise en œuvre de I et III » (« Propriétés », « Non-régression ») ;
-    docs/LEXIQUE_LECTURE.md 1.4, « Classes ajoutées pour la portée ».
+    docs/PORTEE_NEGATION_MODALITE.md 0.6, § « Mise en œuvre de I et III » (« Propriétés », « Non-régression ») et
+    « Décisions de l'implémentation » ; docs/LEXIQUE_LECTURE.md 1.4, « Classes ajoutées pour la portée ».
 
     1. Inclusion, les deux options ensemble : les appuis d'après, regroupés par classe de coréférence, sont inclus dans
        la réunion de ceux d'avant et des ajouts attendus de I-a et de I-c, écrits ici phrase par phrase ; là où ni I-a ni
@@ -19,6 +19,7 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(random)).
+:- use_module(library(readutil)).
 :- encoding(utf8).
 
 :- prolog_load_context(directory, D),
@@ -106,15 +107,24 @@ test(les_options_agissent, [forall(member(Id, [neg_fr, neg_en, this_en, autre_en
 % --- partie I : l'attribut d'une copule -------------------------------------------------------------------------------
 % i(Langue, Forme, Negation, Adverbe, Preposition, Correction)
 %   Forme : copule (nsubj, cop sur la tête du groupe), passif (français : saint en VERB, aux:pass, Georges en xcomp),
-%           objet (anglais : Saint en ADJ, George en obj) ; trois formes observées chez UDPipe
+%           objet (anglais : Saint en ADJ, George en obj), epithete (Georges est la racine ; nsubj, cop et la négation
+%           sont sur « saint », son amod : 0.6, les marques de l'attribut se cherchent sur tout le groupe) ; quatre formes
+%           observées chez UDPipe
 
 tirer(_, i(La, Forme, Neg, Adv, Prep, Corr)) :-
     random_member(La, [fr, en]),
-    ( La == fr -> random_member(Forme, [copule, passif]) ; random_member(Forme, [copule, objet]) ),
+    ( La == fr -> random_member(Forme, [copule, passif, epithete]) ; random_member(Forme, [copule, objet, epithete]) ),
     negations(La, Ns), random_member(Neg, [aucune, aucune|Ns]),
-    adverbes(La, As), random_member(Adv, [aucun, aucun, aucun|As]),
+    adverbes(La, As0),
+    % épithète : un adverbe de lieu porte sur P (la spécification écrit « P a … ») et les conditions de I-a sur les
+    % autres adverbes d'un jeton qui n'est pas P ne sont pas dites : sans négation, seuls les adverbes de focalisation
+    (   Forme == epithete
+    ->  ( Neg == aucune -> include(focalisation, As0, As) ; exclude(lieu, As0, As) )
+    ;   As = As0 ),
+    random_member(Adv, [aucun, aucun, aucun|As]),
     % une préposition seule (sans adverbe) sur la forme à copule : « n'est pas avec saint Georges »
-    ( random(P), P < 0.2, Forme == copule, Neg \== nolonger, Adv == aucun -> preposition(La, Prep) ; Prep = aucune ),
+    ( random(P), P < 0.2, memberchk(Forme, [copule, epithete]), Neg \== nolonger, Adv == aucun
+    -> preposition(La, Prep) ; Prep = aucune ),
     ( Neg \== aucune, Prep == aucune, random(Q), Q < 0.3 -> Corr = oui ; Corr = non ).
 
 negations(fr, [pas, pas, plus, jamais]).
@@ -148,8 +158,11 @@ phrase_i(i(La, Forme, Neg, Adv, Prep, Corr), Texte, Ws) :-
         append(Base, [mais(Mais), titre2(Titre), autre(Autre)], Ms0)
     ;   Ms0 = Base ),
     append(Ms0, [point], Ms),
-    position(titre(_), Ms, IT), position(sujet(_), Ms, IS),
-    maplist(mot_de(La, Forme, Ms, IT, IS), Ms, Ws),
+    position(titre(_), Ms, IT0), position(qui(_), Ms, IQ), position(sujet(_), Ms, IS),
+    % IT : le jeton qui porte le sujet, la copule, la négation et les adverbes (« saint » dans toutes les formes) ;
+    % IP : la tête du groupe (la racine), « saint » ou, en forme épithète, le nom propre
+    IT = IT0, ( Forme == epithete -> IP = IQ ; IP = IT0 ),
+    maplist(mot_de(La, Forme, Ms, IT-IP, IS), Ms, Ws),
     maplist([w(F, _, _, _, _, _), F]>>true, Ws, Formes),
     atomic_list_concat(Formes, ' ', A), atom_string(A, Texte).
 
@@ -161,24 +174,30 @@ negation_mots(en, N, [], [neg(N)]).
 position(M, Ms, I) :- nth1(I, Ms, X), subsumes_term(M, X), !.
 
 mot_de(_, _, _, _, IS, det(D), w(D, D, 'DET', [], IS, det)) :- !.
-mot_de(_, Forme, _, IT, _, sujet(N), w(N, N, 'NOUN', [], IT, R)) :- !,
+mot_de(_, Forme, _, IT-_, _, sujet(N), w(N, N, 'NOUN', [], IT, R)) :- !,
     ( Forme == passif -> R = 'nsubj:pass' ; R = nsubj ).
-mot_de(_, _, _, IT, _, ne, w(ne, ne, 'ADV', ['Polarity'='Neg'], IT, advmod)) :- !.
-mot_de(_, Forme, _, IT, _, etre(F, L), w(F, L, 'AUX', [], IT, R)) :- !,
+mot_de(_, _, _, IT-_, _, ne, w(ne, ne, 'ADV', ['Polarity'='Neg'], IT, advmod)) :- !.
+mot_de(_, Forme, _, IT-_, _, etre(F, L), w(F, L, 'AUX', [], IT, R)) :- !,
     ( Forme == passif -> R = 'aux:pass' ; R = cop ).
-mot_de(La, _, _, IT, _, neg(N), w(N, N, C, [], IT, advmod)) :- !, ( La == en -> C = 'PART' ; C = 'ADV' ).
+mot_de(La, _, _, IT-_, _, neg(N), w(N, N, C, [], IT, advmod)) :- !, ( La == en -> C = 'PART' ; C = 'ADV' ).
 mot_de(_, _, Ms, _, _, no, w(no, no, 'ADV', [], I, advmod)) :- !, position(longer, Ms, I).
-mot_de(_, _, _, IT, _, longer, w(longer, longer, 'ADV', [], IT, advmod)) :- !.
-mot_de(_, _, _, IT, _, adv(A), w(A, A, 'ADV', [], IT, advmod)) :- !.
-mot_de(_, _, _, IT, _, prep(P), w(P, P, 'ADP', [], IT, case)) :- !.
+mot_de(_, _, _, IT-_, _, longer, w(longer, longer, 'ADV', [], IT, advmod)) :- !.
+mot_de(_, _, _, IT-_, _, adv(A), w(A, A, 'ADV', [], IT, advmod)) :- !.
+mot_de(_, _, _, _-IP, _, prep(P), w(P, P, 'ADP', [], IP, case)) :- !.
+mot_de(_, epithete, _, _-IP, _, titre(T), w(T, L, 'ADJ', [], IP, amod)) :- !, ( T == 'Saint' -> L = T ; L = T ).
 mot_de(_, Forme, Ms, _, _, titre(T), w(T, L, C, [], 0, root)) :- !,
     length(Ms, _), downcase_atom(T, L0), ( T == 'Saint', Forme \== objet -> L = T, C = 'PROPN' ; L = L0, forme_titre(Forme, C) ).
-mot_de(_, Forme, _, IT, _, qui(Q), w(Q, Q, 'PROPN', [], IT, R)) :- !, relation_du_nom(Forme, R).
+mot_de(_, epithete, _, _, _, qui(Q), w(Q, Q, 'PROPN', [], 0, root)) :- !.
+mot_de(_, Forme, _, IT-_, _, qui(Q), w(Q, Q, 'PROPN', [], IT, R)) :- !, relation_du_nom(Forme, R).
+% correction : en épithète, « mais » et le titre du second conjoint dépendent de son nom, qui est conj du premier nom
+mot_de(_, epithete, Ms, _, _, mais(M), w(M, M, 'CCONJ', [], I, cc)) :- !, position(autre(_), Ms, I).
 mot_de(_, _, Ms, _, _, mais(M), w(M, M, 'CCONJ', [], I, cc)) :- !, position(titre2(_), Ms, I).
+mot_de(_, epithete, Ms, _, _, titre2(T), w(T, T, 'ADJ', [], I, amod)) :- !, position(autre(_), Ms, I).
 mot_de(_, _, Ms, _, _, titre2(T), w(T, L, 'PROPN', [], I, conj)) :- !,
     position(qui(_), Ms, I), ( T == 'Saint' -> L = T ; L = T ).
+mot_de(_, epithete, Ms, _, _, autre(Q), w(Q, Q, 'PROPN', [], I, conj)) :- !, position(qui(_), Ms, I).
 mot_de(_, _, Ms, _, _, autre(Q), w(Q, Q, 'PROPN', [], I, 'flat:name')) :- !, position(titre2(_), Ms, I).
-mot_de(_, _, _, IT, _, point, w('.', '.', 'PUNCT', [], IT, punct)).
+mot_de(_, _, _, _-IP, _, point, w('.', '.', 'PUNCT', [], IP, punct)).
 
 forme_titre(copule, 'ADJ').
 forme_titre(passif, 'VERB').
@@ -211,8 +230,9 @@ verifier_i(C) :-
     ->  verifier_gen(C-Texte-titre, sans_titre(F)),                                                % I-e
         (   nie(C)
         ->  forall(member(G, Gs),                                                                  % I-b
-                   ( qualif(F, G, q(Pol, Mod, Por)), qualif(F0, G, q(Pol0, _, Por0)),
-                     verifier_gen(C-Texte-groupe(G, Mod), Mod == non_affirme),
+                   ( qualif(F, G, q(Pol, Mod, Por)), qualif(F0, G, q(Pol0, Mod0, Por0)),
+                     ( Pol0 == neg -> Attendu = Mod0 ; Attendu = non_affirme ),                    % 0.6 : déjà niée
+                     verifier_gen(C-Texte-groupe(G, Mod), Mod == Attendu),
                      verifier_gen(C-Texte-polarite(G), Pol-Por == Pol0-Por0),
                      forall(member(S, Ss), verifier_gen(C-Texte-coref_nie, \+ lies(F, S, G))) )),
             forall(member(S, Ss), verifier_gen(C-Texte-sujet, figuree(F, S)))                      % I-c
@@ -324,6 +344,15 @@ test(oeuvre, [forall(graine(Nom, G))]) :-
 
 % le générateur produit des phrases bien lues par la lecture actuelle (il ne passe pas à vide) : sans option, chaque
 % phrase a son sujet et son groupe
+% les quatre formes, épithète comprise, sortent bien du tirage, chacune avec des cas niés et des cas affirmés
+test(formes_tirees, [forall(graine(_, G))]) :-
+    set_random(seed(G)),
+    findall(La-Forme-Nie, ( between(1, 400, _), tirer(_, C), C = i(La, Forme, _, _, _, _),
+                            ( nie(C) -> Nie = nie ; Nie = non_nie ) ), L0),
+    sort(L0, L),
+    forall(( member(La-Forme, [fr-copule, fr-passif, fr-epithete, en-copule, en-objet, en-epithete]),
+             member(Nie, [nie, non_nie]) ),
+           assertion(memberchk(La-Forme-Nie, L))).
 test(phrases_lues_sans_option, [forall(graine(_, G))]) :-
     set_random(seed(G)),
     forall(between(1, 200, _),
@@ -399,18 +428,21 @@ test(aucune_entree_en_plus) :-
 test(pas_de_negation_composee_francaise) :-
     mots(en, negation_composee, E), assertion(E == [longer]),
     mots(fr, negation_composee, F), assertion(F == []).
-% « aucune classe n'est close »
-test(non_closes, [forall(classe_ajoutee(L, C, _))]) :-
-    assertion(\+ ( lecture_lexique:classe_grammaticale(L, C, J), J \== non_etablie )),
-    assertion(( mot(L, C, _) )).
-% la provenance declaration(portee_0_5) figure dans la ressource ; toute entrée lexicale de ces classes la porte
-test(provenance) :-
-    fichier_du_lexique(F),
-    setup_call_cleanup(open(F, read, S, [encoding(utf8)]),
-                       ( repeat, read_term(S, T, []), ( T == end_of_file -> !, fail ; contient(T, portee_0_5) ) ),
-                       close(S)),
-    !,
-    forall(( lecture_lexique:entree_lexicale(_, C, _, _, P), nom_ajoute(C) ), assertion(P == declaration(portee_0_5))).
+% 0.6 : des classes grammaticales, déclarées par classe_grammaticale/3 (aucune n'est close) ; leurs mots sont des
+% mot_grammatical/3, sans provenance par entrée
+test(declarees_non_closes, [forall(classe_ajoutee(L, C, _))]) :-
+    assertion(lecture_lexique:classe_grammaticale(L, C, non_etablie)),
+    assertion(\+ ( lecture_lexique:classe_grammaticale(L, C, J), J \== non_etablie )).
+% négatif : aucune de ces classes n'est une classe ouverte (entree_lexicale/5, qui porte une provenance par entrée)
+test(pas_d_entree_lexicale) :-
+    findall(L-C-M, ( lecture_lexique:entree_lexicale(L, C, M, _, _), nom_ajoute(C) ), Es), assertion(Es == []).
+% limite : pas de classe déclarée pour une langue qui n'y a aucun mot (negation_composee en français)
+test(pas_de_declaration_vide, [forall(( lecture_lexique:classe_grammaticale(L, C, _), nom_ajoute(C) ))]) :-
+    mots(L, C, Ms), assertion(L-C-Ms \== L-C-[]).
+% « un commentaire du module renvoie à la présente spécification »
+test(commentaire_renvoie_a_la_specification) :-
+    fichier_du_lexique(F), read_file_to_string(F, Texte, [encoding(utf8)]),
+    assertion(sub_string(Texte, _, _, _, "PORTEE_NEGATION_MODALITE")).
 % l'inventaire : les classes du module sont celles d'avant et les cinq nouvelles, rien d'autre
 test(inventaire_des_classes) :-
     findall(C, mot(_, C, _), Cs0), sort(Cs0, Cs),
@@ -419,4 +451,3 @@ test(inventaire_des_classes) :-
 
 :- end_tests(portee_lexique).
 
-contient(T, A) :- sub_term(S, T), S == A, !.

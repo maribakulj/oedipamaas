@@ -1,5 +1,5 @@
 /*  La portée, partie I : l'identité niée, sur les ASSERTIONS (coref, polarite, modalite, portee ; propriétés et
-    événements du titre). docs/PORTEE_NEGATION_MODALITE.md 0.5, § « Mise en œuvre de I et III », option de sûreté
+    événements du titre). docs/PORTEE_NEGATION_MODALITE.md 0.6, § « Mise en œuvre de I et III » et « Décisions de l'implémentation », option de sûreté
     OEDIPAMAAS_SURETE=identites. Tests écrits d'après la spécification seule, avant et sans l'implémentation : ils ne
     dépendent ni d'un K ni d'un analyseur (arbres réels d'UDPipe recopiés dans donnees_portee/arbres.pl).
 
@@ -49,18 +49,10 @@ cas_affirme(rep_en,    figure,     ['George']).
 cas_affirme(seul_en,   figure,     ['George']).
 cas_affirme(just_en,   figure,     ['George']).
 cas_affirme(merely_en, figure,     ['George']).
-
-% « n'est pas seulement / pas uniquement saint Georges » : Georges présent. L'arbre réel met nsubj, cop et « pas » sur
-% « saint », épithète (amod) de « Georges » : la coréférence n'y est pas exigée (voir « arbre_epithete » ci-dessous)
-cas_present(seul_fr, 'Georges').
-cas_present(uniq_fr, 'Georges').
-
-% arbre_epithete(Id) : arbres réels où nsubj, cop et la négation dépendent de « saint », lui-même amod de « Georges ».
-% La définition littérale de P (« le jeton du groupe dont la tête est hors du groupe ») désigne alors « Georges », qui
-% n'a ni nsubj ni cop : le groupe ne serait pas attribut. Les tests prescrits (« n'est pas vraiment saint Georges » : le
-% code est absent) exigent pourtant I-b. Les cas nés de ces arbres sont gardés d'après le test prescrit ; contradiction
-% signalée dans le rapport.
-arbre_epithete(plus_fr). arbre_epithete(vraiment_fr). arbre_epithete(reell_fr). arbre_epithete(certes_fr).
+% « pas seulement / pas uniquement » : UDPipe prend Georges pour racine et met nsubj, cop et « pas » sur « saint », son
+% amod. 0.6 : les marques de l'attribut se cherchent sur tout le groupe ; I-b n'est pas retenu (focalisation), I-a vaut.
+cas_affirme(seul_fr,   personnage, ['Georges']).
+cas_affirme(uniq_fr,   personnage, ['Georges']).
 
 % prepositions(Id, MotDuSujet, MotDuSaint) : « I, prépositions » (le groupe n'est pas attribut)
 preposition(derriere_fr, dragon, 'Georges').
@@ -93,11 +85,17 @@ sans_ajout(si_fr). sans_ajout(if_en).
 % groupes attribut : le titre ne produit rien (I-e)
 titre_attribut(Id) :-
     member(Id, [aff_fr, neg_fr, seulfin_fr, ni_fr, il_fr, mais_fr, puis_fr, serait_fr, peutetre_fr, adv_fr, rep_fr,
-                coordgr_fr, plur_fr]).
+                coordgr_fr, plur_fr, seul_fr, uniq_fr, plus_fr, vraiment_fr, reell_fr, certes_fr]).
+
+% les phrases où la lecture sans option porte un titre NIÉ sur un groupe attribut : une réfutation qui doit disparaître
+% (0.6 : I-e est une correction de la lecture de base, sans I-REFUTATION)
+titre_nie(neg_fr). titre_nie(seulfin_fr). titre_nie(ni_fr). titre_nie(mais_fr). titre_nie(puis_fr).
 
 lemme_de_titre(saint). lemme_de_titre(sainte). lemme_de_titre(saindre). lemme_de_titre('Saint').
 titre_produit(Fs, P) :- member(propriete(_, _, P, _), Fs), lemme_de_titre(P).
 titre_produit(Fs, P) :- member(evenement(_, P, _), Fs), lemme_de_titre(P).
+titre_assertion(Fs, P, A) :- member(propriete(A, _, P, _), Fs), lemme_de_titre(P).
+titre_assertion(Fs, P, A) :- member(evenement(A, P, _), Fs), lemme_de_titre(P).
 
 groupe_entites(Id, Fs, Mots, Es) :- entites_du_groupe(Fs, Id, Mots, Es).
 sujet_entites(_, _, aucun, []) :- !.
@@ -109,19 +107,25 @@ sans_lien(Fs, Sujets, Groupe) :-
            assertion(\+ lies(Fs, S, G))).
 avec_lien(Fs, Sujets, Groupe) :- once(( member(S, Sujets), member(G, Groupe), lies(Fs, S, G) )).
 
-nom_non_affirme(Fs, A) :- qualif(Fs, A, q(_, non_affirme, _)).
+% les assertions du groupe, repérées de façon stable d'une lecture à l'autre : l'entité, son nom, ses propriétés (par
+% leur contenu : les identifiants des propriétés peuvent bouger quand I-e en retire une)
+assertion_du_groupe(Fs, E, entite(E), E) :- memberchk(entite(E, _, _), Fs).
+assertion_du_groupe(Fs, E, nom(E, N), A) :- member(nom(A, E, N, _), Fs).
+assertion_du_groupe(Fs, E, propriete(E, P), A) :- member(propriete(A, E, P, _), Fs).
 
 :- begin_tests(portee_identite_nie).
 
-% I-b : entités, noms et propriétés du groupe en modalite non_affirme
+% I-b : entités, noms et propriétés du groupe en modalite non_affirme ; 0.6 : une assertion déjà niée (dans la lecture
+% sans option) garde tous ses qualificatifs
 test(groupe_non_affirme, [forall(cas_nie(Id, _, Mots))]) :-
-    lire(identites, Id, Fs), groupe_entites(Id, Fs, Mots, Es),
-    forall(member(E, Es),
-           ( qualif(Fs, E, q(Pol, Mod, Por)),
-             assertion(Id-E-Mod == Id-E-non_affirme),
-             noms_de(Fs, E, Ns), proprietes_de(Fs, E, Qs), append(Ns, Qs, As),
-             forall(member(A, As), assertion(nom_non_affirme(Fs, A))),
-             assertion(Pol-Por \== neg-source) )).
+    lire(sans, Id, F0), lire(identites, Id, Fs), groupe_entites(Id, Fs, Mots, Es),
+    forall(( member(E, Es), assertion_du_groupe(Fs, E, Cle, A) ),
+           ( qualif(Fs, A, Q), Q = q(Pol, Mod, Por),
+             (   assertion_du_groupe(F0, E, Cle, A0), qualif(F0, A0, q(neg, Mod0, Por0))
+             ->  assertion(Id-Cle-Q == Id-Cle-q(neg, Mod0, Por0))
+             ;   assertion(Id-Cle-Mod == Id-Cle-non_affirme),
+                 assertion(Pol-Por \== neg-source)
+             ) )).
 % I-b n'écrit que la modalité : la polarité et la portée sont celles de la lecture sans option (une assertion déjà
 % niée le reste ; aucune n'est niée par I)
 test(polarite_et_portee_inchangees, [forall(cas_nie(Id, _, Mots))]) :-
@@ -174,6 +178,42 @@ test(sans_option_individu_affirme_lecture_actuelle,
 
 :- end_tests(portee_identite_nie).
 
+% 0.6 : « I-b ne touche aucune assertion de polarite neg » ; « ni … ni » est déjà nié par la lecture actuelle
+niees(Fs, Es, L) :-
+    findall(Cle-Q, ( member(E, Es), assertion_du_groupe(Fs, E, Cle, A), Cle \= propriete(_, _), qualif(Fs, A, Q),
+                     Q = q(neg, _, _) ), L0),
+    sort(L0, L).
+
+% les variantes « deux » activent aussi III, qui demande un K : le K minuscule d'aide_portee
+:- dynamic k_avant/1.
+installer_k :- preparer_mini_k(A), assertz(k_avant(A)).
+ranger_k :- retract(k_avant(A)), restaurer_mini_k(A).
+
+:- begin_tests(portee_identite_deja_niee, [setup(installer_k), cleanup(ranger_k)]).
+
+% positif : les assertions déjà niées des deux groupes restent niées, affirmées et figurées, avec identites (seule ou avec
+% oeuvre_sujet) comme sans option ; la précondition (il y en a) est vérifiée
+test(ni_ni_reste_nie, [forall(( member(Id-Mots, [ni_fr-['Georges', 'Michel'], ni_en-['George', 'Michael']]),
+                                member(O, [identites, deux]) ))]) :-
+    lire(sans, Id, F0), groupe_entites(Id, F0, Mots, E0), niees(F0, E0, N0),
+    assertion(Id-precondition-N0 \== Id-precondition-[]),
+    lire(O, Id, Fs), groupe_entites(Id, Fs, Mots, Es), niees(Fs, Es, N),
+    assertion(Id-O-N == Id-O-N0),
+    forall(member(_-q(_, Mod, _), N), assertion(Mod == affirme)).
+% négatif : dans la même phrase, l'entité du groupe que la lecture actuelle n'a pas niée, elle, reçoit I-b
+% (en anglais, l'arbre réel ne laisse au groupe de « George » aucune entité non niée : le contraste est en français)
+test(ni_ni_le_reste_du_groupe_non_affirme, [forall(member(Id-Mots, [ni_fr-['Georges']]))]) :-
+    lire(sans, Id, F0), lire(identites, Id, Fs), groupe_entites(Id, Fs, Mots, Es),
+    findall(E, ( member(E, Es), qualif(F0, E, q(pos, _, _)) ), Pos),
+    assertion(Id-precondition-Pos \== Id-precondition-[]),
+    forall(member(E, Pos), ( qualif(Fs, E, q(Pol, Mod, _)), assertion(Id-Pol-Mod == Id-pos-non_affirme) )).
+% limite : une négation portée par le déterminant (« aucun … ») hors de tout groupe de désignation n'est pas touchée
+test(negation_hors_du_groupe_inchangee, [forall(member(Id, [aucun_fr, aucun_en]))]) :-
+    lire(sans, Id, F0), lire(identites, Id, Fs),
+    subtract(F0, Fs, Moins), subtract(Fs, F0, Plus), assertion(Id-Moins-Plus == Id-[]-[]).
+
+:- end_tests(portee_identite_deja_niee).
+
 :- begin_tests(portee_identite_affirme).
 
 % témoins positifs : le groupe est affirmé, figuré, et lié au sujet (I-a)
@@ -182,10 +222,6 @@ test(groupe_affirme_et_lie, [forall(cas_affirme(Id, Su, Mots))]) :-
     forall(member(G, Gs), ( qualif(Fs, G, Q), assertion(Id-Q == Id-q(pos, affirme, represente)) )),
     forall(member(S, Ss), assertion(figuree(Fs, S))),
     assertion(avec_lien(Fs, Ss, Gs)).
-% « pas seulement » : Georges présent (arbre réel à épithète : la coréférence n'est pas exigée)
-test(focalisation_fr_present, [forall(cas_present(Id, Mot))]) :-
-    lire(identites, Id, Fs), entites_du_mot(Fs, Id, Mot, Gs),
-    forall(member(G, Gs), assertion(figuree(Fs, G))).
 % négatif : « seulement » ne fait rien nier
 test(focalisation_rien_de_non_affirme, [forall(member(Id, [seul_fr, uniq_fr, seul_en, just_en, merely_en]))]) :-
     lire(identites, Id, Fs),
@@ -258,7 +294,7 @@ test(propriete_niee_identite_affirmee, [forall(member(Id-Mot, [quiarme_fr-'Georg
 
 :- end_tests(portee_identite_inchange).
 
-:- begin_tests(portee_identite_titre).
+:- begin_tests(portee_identite_titre, [setup(installer_k), cleanup(ranger_k)]).
 
 % I-e : sous l'option, aucune propriété, aucun événement tiré du titre quand le groupe est attribut
 test(aucun_titre, [forall(titre_attribut(Id))]) :-
@@ -272,6 +308,25 @@ test(aucun_role_orphelin, [forall(titre_attribut(Id))]) :-
 test(hors_attribut_inchange) :-
     lire(sans, derriere_fr, F0), lire(identites, derriere_fr, Fs),
     findall(P, titre_produit(F0, P), P0), findall(P, titre_produit(Fs, P), P1), assertion(P1 == P0).
+% 0.6 : le titre NIÉ disparaît aussi ; la réfutation qu'il portait (polarite neg, affirmée) n'est plus là : attendu
+test(titre_nie_disparait, [forall(( titre_nie(Id), member(O, [identites, deux]) ))]) :-
+    lire(sans, Id, F0),
+    assertion(( titre_assertion(F0, _, A0), qualif(F0, A0, q(neg, affirme, _)) )),
+    lire(O, Id, Fs),
+    findall(P-Q, ( titre_assertion(Fs, P, A), qualif(Fs, A, Q) ), Restants),
+    assertion(Id-O-Restants == Id-O-[]).
+% négatif : hors d'un groupe attribut, même sous une négation (« ni lion ni saint Georges » : pas de nsubj ni de
+% copule), le titre n'est pas retiré
+test(titre_hors_attribut_nie_garde) :-
+    T = "Ni lion ni saint Georges.",
+    phrase_main([ w('Ni', ni, 'CCONJ', [], 2, cc), w(lion, lion, 'NOUN', [], 0, root), w(ni, ni, 'CCONJ', [], 5, cc),
+                  w(saint, saint, 'ADJ', [], 5, amod), w('Georges', 'Georges', 'PROPN', [], 2, conj) ], T, 0, _, P),
+    lire_analyse([], fr, description-par_construction, T, [P], F0),
+    findall(X-Q, ( titre_assertion(F0, X, A), qualif(F0, A, Q) ), L0),
+    assertion(L0 \== []), assertion(member(polarite(_, neg), F0)),
+    lire_analyse([identites], fr, description-par_construction, T, [P], Fs),
+    findall(X-Q, ( titre_assertion(Fs, X, A), qualif(Fs, A, Q) ), L),
+    assertion(L == L0).
 % la lecture actuelle : le titre produit bien une propriété ou un événement sans l'option
 test(sans_option_titre_lu_lecture_actuelle, [forall(member(Id, [aff_fr, neg_fr, ni_fr, rep_fr]))]) :-
     lire(sans, Id, Fs), assertion(titre_produit(Fs, _)).

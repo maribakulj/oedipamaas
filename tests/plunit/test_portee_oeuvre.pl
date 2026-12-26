@@ -1,6 +1,6 @@
 /*  La portée, partie III : l'œuvre ou la figure, sur les ASSERTIONS (portee, polarite, modalite, coref).
-    docs/PORTEE_NEGATION_MODALITE.md 0.5, § « Mise en œuvre de I et III », option de sûreté
-    OEDIPAMAAS_SURETE=oeuvre_sujet. Tests écrits d'après la spécification seule, avant et sans l'implémentation.
+    docs/PORTEE_NEGATION_MODALITE.md 0.6, § « Mise en œuvre de I et III » et « Décisions de l'implémentation », option de
+    sûreté OEDIPAMAAS_SURETE=oeuvre_sujet. Tests écrits d'après la spécification seule, avant et sans l'implémentation.
 
     Le K est minuscule (aide_portee:preparer_mini_k/1, comme test_figuration.pl) : la classe support_ou_representation
     et les sens noun.person sont injectés, pour que ces tests tournent sans base. Les mêmes phrases sont rejouées sur le
@@ -22,6 +22,7 @@ retire(vieux_en, painting).      retire(vieux_fr, tableau).
 retire(mur_en, painting).        retire(mur_fr, tableau).
 retire(gravure_fr, gravure).     retire(engr_en, engraving).
 retire(figure_fr, figure).                           % perte déclarée : « figure » sans sens de personne en français
+retire(plan3_fr, tableau).       retire(plan4_fr, tableau).   % « au premier plan » en obl:mod : pas un destinataire
 
 % identique(Id) : III ne s'applique pas ; la sortie est celle sans option
 identique(figure_en).            % sens noun.person de « figure »
@@ -29,7 +30,8 @@ identique(model_en).             % sens noun.person de « model »
 identique(nom_en).               % sujet hors de la classe
 identique(passif_en).            % nsubj:pass, pas d'objet
 identique(sansobj_en).           % pas d'objet
-identique(dest_en).              % destinataire
+identique(dest_en).              % destinataire (iobj : conditions de sujet_d_une_figuration/2)
+identique(dest3_fr).             % destinataire : obl:arg introduit par « à » (« montre au roi un lion »)
 identique(aucun_en).             identique(aucun_fr).         % sujet nié : aucune assertion niée réécrite
 identique(femmep_fr).            identique(femmep_en).        % le sujet n'est pas une œuvre : lecture actuelle
 identique(rel_fr).               identique(rel_en).           % sujet relatif : hors de III
@@ -45,6 +47,7 @@ contenu(autre_en, painting-2).  contenu(autre_fr, tableau-2).
 contenu(droite_fr, lion).    contenu(droite2_en, lion).  contenu(droite3_en, lion).  contenu(droite4_en, lion).
 contenu(vieux_en, lion).     contenu(vieux_fr, lion).    contenu(mur_en, ship).      contenu(mur_fr, navire).
 contenu(gravure_fr, navire). contenu(engr_en, ship).     contenu(figure_fr, livre).
+contenu(plan3_fr, lion).     contenu(plan4_fr, lion).
 
 en_mini_k(But) :- setup_call_cleanup(preparer_mini_k(A), call(But), restaurer_mini_k(A)).
 
@@ -100,7 +103,8 @@ test(sans_option_sujet_figure_lecture_actuelle,
 
 :- begin_tests(portee_oeuvre_partitif, [setup(installer), cleanup(ranger)]).
 
-% sous l'option : l'obl:arg « de lion » est l'objet nié, le sujet n'est ni nié ni appuyant
+% sous l'option : l'obl:arg « de lion » est l'objet nié, le sujet n'est ni nié ni appuyant. 0.6 : « le test du partitif
+% s'écrit sur ce qui se voit : le tableau n'est pas nié, et 48C514 est absent » (ce dernier : test_portee_codes.pl)
 test(tableau_ni_nie_ni_appuyant) :-
     lire(oeuvre, partitif_fr, Fs), entites_du_mot(Fs, partitif_fr, tableau, [T]), entites_du_mot(Fs, partitif_fr, lion, [L]),
     qualif(Fs, T, q(Pol, _, Por)), assertion(Pol == pos), assertion(Por == non_ancre),
@@ -132,6 +136,52 @@ test(personne_nommee_identique) :-
     lire_analyse([], en, description-par_construction, T, [P], F0),
     lire_analyse([oeuvre_sujet], en, description-par_construction, T, [P], Fs),
     assertion(Fs == F0).
+
+% 0.6 : « Un destinataire est un obl:arg introduit par « à » ou « to ». Un obl:mod n'en est pas un. » Analyses à la
+% main, pour fixer la relation : destinataire(Nom, Langue, Texte, Mots, AttenduSurLeSujet)
+dest_main(mod_a_droite, fr, "Le tableau montre un lion à droite.",
+    [ w('Le', le, 'DET', [], 2, det), w(tableau, tableau, 'NOUN', [], 3, nsubj), w(montre, montrer, 'VERB', [], 0, root),
+      w(un, un, 'DET', [], 5, det), w(lion, lion, 'NOUN', [], 3, obj), w('à', 'à', 'ADP', [], 7, case),
+      w(droite, droite, 'NOUN', [], 3, 'obl:mod') ], applique).
+dest_main(mod_au_plan, fr, "Le tableau montre un lion à le premier plan.",
+    [ w('Le', le, 'DET', [], 2, det), w(tableau, tableau, 'NOUN', [], 3, nsubj), w(montre, montrer, 'VERB', [], 0, root),
+      w(un, un, 'DET', [], 5, det), w(lion, lion, 'NOUN', [], 3, obj), w('à', 'à', 'ADP', [], 9, case),
+      w(le, le, 'DET', [], 9, det), w(premier, premier, 'ADJ', [], 9, amod), w(plan, plan, 'NOUN', [], 3, 'obl:mod') ],
+    applique).
+dest_main(mod_to_the_right, en, "The painting shows a lion to the right.",
+    [ w('The', the, 'DET', [], 2, det), w(painting, painting, 'NOUN', [], 3, nsubj), w(shows, show, 'VERB', [], 0, root),
+      w(a, a, 'DET', [], 5, det), w(lion, lion, 'NOUN', [], 3, obj), w(to, to, 'ADP', [], 8, case),
+      w(the, the, 'DET', [], 8, det), w(right, right, 'NOUN', [], 3, 'obl:mod') ], applique).
+dest_main(arg_a_la_femme, fr, "Le tableau montre un lion à la femme.",
+    [ w('Le', le, 'DET', [], 2, det), w(tableau, tableau, 'NOUN', [], 3, nsubj), w(montre, montrer, 'VERB', [], 0, root),
+      w(un, un, 'DET', [], 5, det), w(lion, lion, 'NOUN', [], 3, obj), w('à', 'à', 'ADP', [], 8, case),
+      w(la, le, 'DET', [], 8, det), w(femme, femme, 'NOUN', [], 3, 'obl:arg') ], identique).
+dest_main(arg_to_a_woman, en, "The painting shows a book to a woman.",
+    [ w('The', the, 'DET', [], 2, det), w(painting, painting, 'NOUN', [], 3, nsubj), w(shows, show, 'VERB', [], 0, root),
+      w(a, a, 'DET', [], 5, det), w(book, book, 'NOUN', [], 3, obj), w(to, to, 'ADP', [], 8, case),
+      w(a, a, 'DET', [], 8, det), w(woman, woman, 'NOUN', [], 3, 'obl:arg') ], identique).
+% limite : un obl:arg introduit par une autre préposition n'est pas un destinataire
+dest_main(arg_dans, fr, "Le tableau montre un lion dans le mur.",
+    [ w('Le', le, 'DET', [], 2, det), w(tableau, tableau, 'NOUN', [], 3, nsubj), w(montre, montrer, 'VERB', [], 0, root),
+      w(un, un, 'DET', [], 5, det), w(lion, lion, 'NOUN', [], 3, obj), w(dans, dans, 'ADP', [], 8, case),
+      w(le, le, 'DET', [], 8, det), w(mur, mur, 'NOUN', [], 3, 'obl:arg') ], applique).
+dest_main(arg_in, en, "The painting shows a lion in the wall.",
+    [ w('The', the, 'DET', [], 2, det), w(painting, painting, 'NOUN', [], 3, nsubj), w(shows, show, 'VERB', [], 0, root),
+      w(a, a, 'DET', [], 5, det), w(lion, lion, 'NOUN', [], 3, obj), w(in, in, 'ADP', [], 8, case),
+      w(the, the, 'DET', [], 8, det), w(wall, wall, 'NOUN', [], 3, 'obl:arg') ], applique).
+
+test(destinataire_obl_arg_seul, [forall(dest_main(Nom, La, T, Ws, Attendu))]) :-
+    phrase_main(Ws, T, 0, _, P),
+    lire_analyse([], La, description-par_construction, T, [P], F0),
+    lire_analyse([oeuvre_sujet], La, description-par_construction, T, [P], Fs),
+    ( La == fr -> Mot = tableau ; Mot = painting ),
+    (   Attendu == identique
+    ->  assertion(Nom-Fs == Nom-F0)
+    ;   atom_length(Mot, L), sub_string(T, D, L, _, Mot), !, Fin is D + L,
+        findall(S, ( member(entite(S, _, Pa), Fs), memberchk(passage(Pa, D2, F2), Fs), D2 < Fin, D < F2 ), Sujets),
+        assertion(Nom-Sujets \== Nom-[]),
+        forall(member(S1, Sujets), ( qualif(Fs, S1, Q), assertion(Nom-Q == Nom-q(pos, affirme, non_ancre)) ))
+    ).
 
 % sujet coordonné à un verbe de parole, qui n'est pas un verbe de figuration : rien ne change
 test(verbe_hors_de_la_liste_identique) :-

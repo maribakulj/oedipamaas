@@ -1,16 +1,22 @@
 /*  La portée, parties I et III, sur les CODES : la commande publique, avec le K de production, passe 1.
-    docs/PORTEE_NEGATION_MODALITE.md 0.5, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
-    « Propriétés », « Non-régression »). « Au premier rang » veut dire usage.rang 1. Chaque cas nié vérifie d'abord que
-    la phrase propose le code SANS l'option, pour ne pas passer à vide ; quand c'est impossible (la lecture actuelle nie
-    déjà), le test le dit. Les phrases sont celles de donnees_portee/arbres.pl (mêmes textes).
+    docs/PORTEE_NEGATION_MODALITE.md 0.6, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
+    « Propriétés », « Non-régression ») et « Décisions de l'implémentation ». « Au premier rang » veut dire usage.rang 1.
+    Les phrases sont celles de donnees_portee/arbres.pl (mêmes textes).
+
+    SANS OBJET (0.6 : « un cas dont la précondition ne tient pas est déclaré "sans objet" et ne compte pas comme
+    réussi »). La précondition (le code sort sans l'option) est évaluée au CHARGEMENT, à chaque exécution, sur la sortie
+    sans option : le test d'un cas qui ne la remplit pas est déclaré blocked('sans objet : …'). plunit le compte à part
+    (« N tests are blocked », détail avec run_tests(all, [show_blocked(true)])), jamais parmi les réussis, et la liste est
+    écrite sur la sortie d'erreur. Rien n'est désactivé à la main : si la précondition tient, le test s'exécute.
 
     Demande : OEDIPAMAAS_BASE (base compilée avec requetes_index.pl), OEDIPAMAAS_K_PRODUCTION (dossier du K de
     production, passe 1 : k.pl, manifeste.pl ; restauration :
     cat /mnt/project-files/k_production_2612/passe1.tar.xz.part* | tar -xJf -), OEDIPAMAAS_UDPIPE et
     OEDIPAMAAS_MODELES. Sinon tout est SAUTÉ avec un message (la CI n'a ni le K ni la base).
 
-    La commande est lancée au plus quatre fois par exécution de ce fichier, une à la fois (une configuration d'options
-    par lot, à la première demande).
+    La commande est lancée au plus quatre fois par exécution de ce fichier pour le noyau, une à la fois (une
+    configuration d'options par lot, à la première demande ; le lot sans option l'est au chargement, pour les
+    préconditions), et quatre fois pour le chemin historique, qui ne demande pas le K.
 
     Non-régression des sorties : donnees_portee/sorties_sans_option.pl porte, pour chaque phrase, une empreinte de la
     ligne de sortie de main (4149b221) hors « versions » et « couts_ms », avec le K et la base ci-dessus nommés par
@@ -169,11 +175,11 @@ nie(seulfin_fr, M) :- george(M).      nie(onlyfin_en, M) :- george(M).
 nie(ni_fr, M) :- george(M).
 nie(mais_fr, M) :- george(M).         nie(mais_en, M) :- george(M).
 
-% la lecture actuelle nie déjà (cc « ni », « neither … nor ») : la précondition « le code sort sans l'option » est
-% impossible ; on ne fixe que l'absence
-nie_sans_precondition(ni_fr, M) :- michel(M).
-nie_sans_precondition(ni_en, M) :- george(M).
-nie_sans_precondition(ni_en, M) :- michel(M).
+% « ni … ni », « neither … nor » : les deux sont absents ; la lecture actuelle nie déjà, la précondition ne tient pas
+% (0.6 : sans objet)
+nie(ni_fr, M) :- michel(M).
+nie(ni_en, M) :- george(M).
+nie(ni_en, M) :- michel(M).
 
 present(aff_fr).  present(aff_en).
 present(seul_fr). present(seul_en). present(uniq_fr). present(just_en). present(merely_en).
@@ -190,6 +196,89 @@ sortie_inchangee(rubens_fr).   sortie_inchangee(rubens_en).   sortie_inchangee(s
 sortie_inchangee(peint_fr).    sortie_inchangee(painted_en).  sortie_inchangee(arme_fr).       % passif, propriété
 sortie_inchangee(armed_en).    sortie_inchangee(quiarme_fr).  sortie_inchangee(whoarmed_en).
 
+% --- les cas à précondition -------------------------------------------------------------------------------------------
+% cas_de(Test, Cas) ; precondition(Test, Cas) : ce que la sortie SANS l'option doit montrer ; corps(Test, Cas)
+
+c48(egal('48C514')).
+
+% le nom du motif d'un cas nié, pour le titre du test (ni … ni : deux individus)
+individu(M, georges) :- george(M), !.
+individu(M, david) :- david(M), !.
+individu(_, michel).
+
+cas_de(individu_absent, c(Id, Qui, M, C)) :- nie(Id, M), individu(M, Qui), member(C, [identites, deux]).
+cas_de(michel_present, c(mais_fr, C)) :- member(C, [identites, deux]).
+cas_de(saint_apres_preposition, c(Id, M)) :- saint_apres_preposition(Id, M).
+cas_de(autre_tableau, c(Id, Su, Obj, C)) :-
+    member(Id-Su-Obj, [autre_en-painting-5, autre_fr-tableau-6]), member(C, [oeuvre, deux]).
+cas_de(nie_plus_de_48c514, c(Id, C)) :- member(Id, [nodep_en, nodepfr, anylion_en]), member(C, [oeuvre, deux]).
+cas_de(sujet_cite_nulle_part, c(Id, Su, C)) :-
+    member(Id-Su, [droite_fr-tableau, droite2_en-painting, droite3_en-painting, vieux_en-painting, mur_en-painting,
+                   mur_fr-tableau, gravure_fr-gravure, engr_en-engraving]),
+    member(C, [oeuvre, deux]).
+cas_de(contenu_appuie_encore, c(Id, Obj)) :-
+    member(Id-Obj, [droite_fr-lion, mur_en-ship, mur_fr-navire, engr_en-ship]).
+cas_de(figure_fr_perte_declaree, c(figure_fr)).
+
+precondition(individu_absent, c(Id, _, M, _)) :- rang1(sans, Id, M, N), N \== [].
+precondition(michel_present, c(Id, _)) :- michel(M), rang1(sans, Id, M, N), N \== [].
+precondition(saint_apres_preposition, c(Id, M)) :- rang1(sans, Id, M, N), N \== [].
+precondition(autre_tableau, c(Id, Su, _, _)) :-
+    entite_du_mot(Id, Su, S), c48(M), codes_citant(sans, Id, M, S, N), N \== [].
+precondition(nie_plus_de_48c514, c(Id, _)) :- c48(M), propose(sans, Id, M, N), N \== [].
+precondition(sujet_cite_nulle_part, c(Id, Su, _)) :-
+    entite_du_mot(Id, Su, S), codes_citant(sans, Id, contient(""), S, N), N \== [].
+precondition(contenu_appuie_encore, c(Id, Obj)) :-
+    entite_du_mot(Id, Obj, O), codes_citant(sans, Id, contient(""), O, N), N \== [].
+precondition(figure_fr_perte_declaree, c(Id)) :- codes_citant(sans, Id, contient(""), e_1_2, N), N \== [].
+
+corps(individu_absent, c(Id, _, M, C)) :- rang1(C, Id, M, N), assertion(Id-C-N == Id-C-[]).
+% « … n'est pas saint Georges mais saint Michel » : Michel présent (seul le français propose sans l'option un code qui
+% cite Michel : le groupe des trois archanges)
+corps(michel_present, c(Id, C)) :- michel(M), rang1(sans, Id, M, N0), rang1(C, Id, M, N), assertion(N == N0).
+% prépositions : le saint reste affirmé
+corps(saint_apres_preposition, c(Id, M)) :- rang1(sans, Id, M, N0), rang1(identites, Id, M, N), assertion(Id-N == Id-N0).
+% « The painting depicts another painting » : aucune preuve de 48C514 ne cite l'œuvre, l'objet l'appuie encore
+corps(autre_tableau, c(Id, Su, Obj, C)) :-
+    entite_du_mot(Id, Su, S), atomic_list_concat([e_1, Obj], '_', O), c48(M),
+    codes_citant(C, Id, M, S, NS), assertion(Id-C-sujet-NS == Id-C-sujet-[]),
+    codes_citant(C, Id, M, O, NO), assertion(Id-C-objet-NO == Id-C-objet-['48C514']).
+% « does not depict a lion » : plus aucun 48C514
+corps(nie_plus_de_48c514, c(Id, C)) :-
+    c48(M), propose(C, Id, M, N), ecartes(C, Id, M, E), assertion(Id-C-N-E == Id-C-[]-[]).
+% « représente à droite un lion » et les autres sujets : l'œuvre n'est citée dans aucune preuve
+corps(sujet_cite_nulle_part, c(Id, Su, C)) :-
+    entite_du_mot(Id, Su, S), codes_citant(C, Id, contient(""), S, N), assertion(Id-C-N == Id-C-[]).
+% le contenu montré garde son appui
+corps(contenu_appuie_encore, c(Id, Obj)) :-
+    entite_du_mot(Id, Obj, O), codes_citant(sans, Id, contient(""), O, N0),
+    codes_citant(oeuvre, Id, contient(""), O, N), assertion(Id-N == Id-N0).
+% figures : en français la perte est déclarée
+corps(figure_fr_perte_declaree, c(Id)) :- codes_citant(oeuvre, Id, contient(""), e_1_2, N), assertion(N == []).
+
+% au chargement : la précondition, évaluée sur la sortie sans option. Une erreur ne bloque pas le test : il s'exécute et
+% échoue (pas de repli silencieux)
+sans_objet(T, Cas) :-
+    prerequis,
+    catch(\+ precondition(T, Cas), E, ( print_message(warning, E), fail )).
+
+% le titre d'un test est un atome (plunit refuse un terme composé) : le nom du groupe et le cas, sans le motif des codes
+titre_du_cas(T, Cas, Titre) :-
+    Cas =.. [c|Args0], exclude(motif, Args0, Args), atomic_list_concat([T|Args], ' ', Titre).
+motif(M) :- compound(M).
+
+test_du_cas(T, Cas, (test(Titre, Options) :- corps(T, Cas))) :-
+    titre_du_cas(T, Cas, Titre),
+    (   sans_objet(T, Cas)
+    ->  format(string(R), "sans objet : sans l'option, la précondition de ~w ne tient pas", [Titre]),
+        atom_string(A, R), Options = [blocked(A)],
+        format(user_error, "test_portee_codes : SANS OBJET : ~w~n", [Titre])
+    ;   Options = [] ).
+
+% remplace « tests_a_precondition(T). » par un test par cas
+term_expansion(tests_a_precondition(T), Tests) :-
+    findall(Test, ( cas_de(T, Cas), test_du_cas(T, Cas, Test) ), Tests).
+
 :- begin_tests(portee_codes_identite, [condition(prerequis)]).
 
 % témoins : « Ce personnage est saint Georges » : 11H(GEORGE) au premier rang, avec et sans
@@ -205,18 +294,9 @@ test(notice_proposee, [forall(( member(Id, [rep_fr, rep_en]), member(C, [identit
     george(M), propose(C, Id, M, N), assertion(Id-C-N \== Id-C-[]).
 test(notice_fr_sans_option_lecture_actuelle) :- george(M), propose(sans, rep_fr, M, N), assertion(N == []).
 test(notice_en_sans_option_lecture_actuelle) :- george(M), propose(sans, rep_en, M, N), assertion(N \== []).
-% « … n'est pas saint Georges mais saint Michel » : Michel présent (seul le français propose sans l'option un code qui
-% cite Michel : le groupe des trois archanges)
-test(michel_present, [forall(member(C, [identites, deux]))]) :-
-    michel(M), rang1(sans, mais_fr, M, N0), assertion(N0 \== []),
-    rang1(C, mais_fr, M, N), assertion(N == N0).
-
-% cas niés : précondition sans l'option, puis absence au premier rang
-test(individu_absent, [forall(( nie(Id, M), member(C, [identites, deux]) ))]) :-
-    rang1(sans, Id, M, Sans), assertion(Id-precondition-Sans \== Id-precondition-[]),
-    rang1(C, Id, M, Avec), assertion(Id-C-Avec == Id-C-[]).
-test(individu_absent_sans_precondition, [forall(( nie_sans_precondition(Id, M), member(C, [sans, identites, deux]) ))]) :-
-    rang1(C, Id, M, N), assertion(Id-C-N == Id-C-[]).
+% les cas à précondition (« sans objet » quand le code ne sort pas sans l'option)
+tests_a_precondition(michel_present).
+tests_a_precondition(individu_absent).
 
 % « serait saint Georges » : la lecture actuelle reste
 test(serait_inchange, [forall(member(Id, [serait_fr, serait_en]))]) :-
@@ -224,10 +304,7 @@ test(serait_inchange, [forall(member(Id, [serait_fr, serait_en]))]) :-
     findall(N-R, ( code_de(identites, Id, contient(""), K), N = K.notation, R = K.usage.rang ), L),
     assertion(Id-L == Id-L0).
 
-% prépositions : le saint reste affirmé
-test(saint_apres_preposition, [forall(saint_apres_preposition(Id, M))]) :-
-    rang1(sans, Id, M, N0), assertion(Id-precondition-N0 \== Id-precondition-[]),
-    rang1(identites, Id, M, N), assertion(Id-N == Id-N0).
+tests_a_precondition(saint_apres_preposition).
 
 test(sortie_inchangee, [forall(sortie_inchangee(Id))]) :-
     sortie(sans, Id, D0), sortie(identites, Id, D), empreinte(D0, H0), empreinte(D, H), assertion(Id-H == Id-H0).
@@ -238,44 +315,22 @@ test(sortie_inchangee, [forall(sortie_inchangee(Id))]) :-
 % Partie III
 % =====================================================================================================================
 
-c48(egal('48C514')).
-
 :- begin_tests(portee_codes_oeuvre, [condition(prerequis)]).
 
-% « The painting depicts another painting » : aucune preuve de 48C514 ne cite l'œuvre, l'objet l'appuie encore
-test(autre_tableau, [forall(( member(Id-Su-Obj, [autre_en-painting-5, autre_fr-tableau-6]),
-                              member(C, [oeuvre, deux]) ))]) :-
-    entite_du_mot(Id, Su, S), atomic_list_concat([e_1, Obj], '_', O), c48(M),
-    codes_citant(sans, Id, M, S, N0), assertion(Id-precondition-N0 == Id-precondition-['48C514']),
-    codes_citant(C, Id, M, S, NS), assertion(Id-C-sujet-NS == Id-C-sujet-[]),
-    codes_citant(C, Id, M, O, NO), assertion(Id-C-objet-NO == Id-C-objet-['48C514']).
-% « does not depict a lion » : plus aucun 48C514
-test(nie_plus_de_48c514, [forall(( member(Id, [nodep_en, nodepfr, anylion_en]), member(C, [oeuvre, deux]) ))]) :-
-    c48(M), propose(sans, Id, M, N0), assertion(Id-precondition-N0 == Id-precondition-['48C514']),
-    propose(C, Id, M, N), ecartes(C, Id, M, E), assertion(Id-C-N-E == Id-C-[]-[]).
-% le partitif : la lecture actuelle ne propose déjà rien (aucune précondition possible)
+tests_a_precondition(autre_tableau).
+tests_a_precondition(nie_plus_de_48c514).
+% le partitif (0.6 : « s'écrit sur ce qui se voit : le tableau n'est pas nié, et 48C514 est absent ») : ici les codes ;
+% « le tableau n'est pas nié » se voit sur les assertions (test_portee_oeuvre.pl). La lecture actuelle ne propose déjà
+% pas 48C514 : ce test garde que la correction n'en fait apparaître aucun
 test(partitif_aucun_48c514, [forall(member(C, [oeuvre, deux]))]) :-
     c48(M), propose(C, partitif_fr, M, N), ecartes(C, partitif_fr, M, E), assertion(N-E == []-[]).
-% « représente à droite un lion » et les autres sujets : l'œuvre n'est citée dans aucune preuve
-test(sujet_cite_nulle_part,
-     [forall(( member(Id-Su, [droite_fr-tableau, droite2_en-painting, droite3_en-painting, vieux_en-painting,
-                              mur_en-painting, mur_fr-tableau, gravure_fr-gravure, engr_en-engraving]),
-               member(C, [oeuvre, deux]) ))]) :-
-    entite_du_mot(Id, Su, S),
-    codes_citant(sans, Id, contient(""), S, N0), assertion(Id-precondition-N0 \== Id-precondition-[]),
-    codes_citant(C, Id, contient(""), S, N), assertion(Id-C-N == Id-C-[]).
-% le contenu montré garde son appui
-test(contenu_appuie_encore, [forall(member(Id-Obj, [droite_fr-lion, mur_en-ship, mur_fr-navire, engr_en-ship]))]) :-
-    entite_du_mot(Id, Obj, O),
-    codes_citant(sans, Id, contient(""), O, N0), assertion(Id-precondition-N0 \== Id-precondition-[]),
-    codes_citant(oeuvre, Id, contient(""), O, N), assertion(Id-N == Id-N0).
+tests_a_precondition(sujet_cite_nulle_part).
+tests_a_precondition(contenu_appuie_encore).
 % figures : en anglais la figure garde son appui ; en français la perte est déclarée
 test(figure_en_inchangee) :-
     sortie(sans, figure_en, D0), sortie(oeuvre, figure_en, D), empreinte(D0, H0), empreinte(D, H), assertion(H == H0),
     codes_citant(oeuvre, figure_en, contient(""), e_1_2, N), assertion(N \== []).
-test(figure_fr_perte_declaree) :-
-    codes_citant(sans, figure_fr, contient(""), e_1_2, N0), assertion(N0 \== []),
-    codes_citant(oeuvre, figure_fr, contient(""), e_1_2, N), assertion(N == []).
+tests_a_precondition(figure_fr_perte_declaree).
 test(sortie_inchangee, [forall(member(Id, [model_en, aucun_en, femmep_fr, rel_en]))]) :-
     sortie(sans, Id, D0), sortie(oeuvre, Id, D), empreinte(D0, H0), empreinte(D, H), assertion(Id-H == Id-H0).
 
@@ -316,7 +371,9 @@ doutes(D, Hs) :-
                    sub_string(H, 0, _, _, "negation_autre") ), Hs0),
     sort(Hs0, Hs).
 
-% le seul cas excepté : le sujet d'un partitif nié corrigé
+% cas exceptés : le sujet d'un partitif nié corrigé. 0.6 excepte aussi les réfutations portées par un titre nié (I-e) :
+% sur les phrases de ces lots au titre nié, la sortie sans option n'en porte aucune (constaté le 26/12) ; aucune exception
+% n'est donc ajoutée pour elles, et leur disparition est fixée sur les assertions (test_portee_identite.pl)
 excepte(partitif_fr).
 excepte(doute4).
 
@@ -335,6 +392,65 @@ test(des_doutes_sans_option) :-
     findall(Id, ( doute(Id, _, _), sortie(sans, Id, D), doutes(D, H), H \== [] ), Ids), assertion(Ids \== []).
 
 :- end_tests(portee_codes_proprietes).
+
+% --- le chemin historique ----------------------------------------------------------------------------------------------
+% 0.6 : « les deux options ne valent que sur le chemin du noyau. Sur le chemin historique, elles sont sans effet, et la
+% commande le dit (versions.reglages) ». La forme de ce « dit » n'est pas écrite : on exige seulement que les réglages
+% nomment les options demandées (ni repli silencieux, ni champ imposé).
+
+prerequis_historique :-
+    base(_), env('OEDIPAMAAS_UDPIPE', U), access_file(U, execute), env('OEDIPAMAAS_MODELES', Mo), exists_directory(Mo).
+
+ids_historique([aff_fr, neg_fr, neg_en, this_en, nolonger_en, partitif_fr, nodep_en, autre_fr, derriere_fr, rep_fr]).
+
+:- dynamic ligne_h/3, lot_h/1.
+lot_historique(Config) :- lot_h(Config), !.
+lot_historique(Config) :-
+    ids_historique(Ids), options_de_nom(Config, Os), atomic_list_concat(Os, ',', Surete),
+    base(B), dossier_du_test(Dir), directory_file_path(Dir, '../../oedipamaas/socle/commande.pl', Cmd),
+    tmp_file(portee_hist, Tmp), make_directory(Tmp),
+    directory_file_path(Tmp, 'e.jsonl', E), directory_file_path(Tmp, 's.jsonl', S),
+    setup_call_cleanup(open(E, write, W, [encoding(utf8)]),
+                       forall(member(Id, Ids), ( document(Id, J), json_write_dict(W, J, [width(0)]), nl(W) )),
+                       close(W)),
+    process_create(path(swipl), [Cmd, '--base', B, '--raisonneur', 'historique-t1t2', '--delai-ms', '600000',
+                                 '--entree', E, '--sortie', S],
+                   [stdout(null), stderr(pipe(Err)), process(P),
+                    environment(['OEDIPAMAAS_SURETE'=Surete, 'OEDIPAMAAS_REFONTE'='', 'OEDIPAMAAS_ANCRAGE'='',
+                                 'LANG'='C.UTF-8', 'LC_ALL'='C.UTF-8'])]),
+    set_stream(Err, encoding(utf8)), read_string(Err, _, Msg), close(Err), process_wait(P, Statut),
+    (   exists_file(S) -> true ; throw(error(commande_en_echec(historique, Config, Statut, Msg), _)) ),
+    setup_call_cleanup(open(S, read, R, [encoding(utf8)]), lire_h(R, Config), close(R)),
+    assertz(lot_h(Config)).
+
+lire_h(R, Config) :-
+    read_line_to_string(R, L),
+    (   L == end_of_file -> true
+    ;   atom_string(A, L), atom_json_dict(A, D, []), atom_string(Id, D.document),
+        assertz(ligne_h(Config, Id, D)), lire_h(R, Config) ).
+
+historique(Config, Id, D) :- lot_historique(Config), ligne_h(Config, Id, D), !.
+
+:- begin_tests(portee_codes_historique, [condition(prerequis_historique)]).
+
+% les options ne mettent aucun document en erreur
+test(sans_erreur, [forall(( member(C, [sans, deux, identites, oeuvre]), ids_historique(Ids), member(Id, Ids) ))]) :-
+    historique(C, Id, D), assertion(Id-C-D.erreur == Id-C-null).
+% sans effet : la ligne, hors versions et coûts, est celle sans option
+test(sans_effet, [forall(( member(C, [deux, identites, oeuvre]), ids_historique(Ids), member(Id, Ids) ))]) :-
+    historique(sans, Id, D0), historique(C, Id, D), empreinte(D0, H0), empreinte(D, H), assertion(Id-C-H == Id-C-H0).
+% et la commande le dit : les réglages nomment les options demandées ; rien d'autre des versions ne change
+test(versions_le_disent, [forall(member(C, [deux, identites, oeuvre]))]) :-
+    historique(sans, neg_fr, D0), historique(C, neg_fr, D),
+    atom_json_dict(J, D.versions.reglages, [as(string)]), options_de_nom(C, Os),
+    forall(member(O, Os), assertion(sub_string(J, _, _, _, O))),
+    del_dict(reglages, D.versions, _, V), del_dict(reglages, D0.versions, _, V0),
+    canon(V, K), canon(V0, K0), assertion(K == K0).
+% limite : c'est bien le chemin historique qui a tourné (pas de noyau, pas de K)
+test(chemin_historique) :-
+    historique(deux, neg_fr, D), assertion(D.versions.noyau == null), assertion(D.versions.k == null).
+
+:- end_tests(portee_codes_historique).
 
 % --- non-régression ------------------------------------------------------------------------------------------------------
 
