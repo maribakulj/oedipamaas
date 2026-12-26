@@ -546,7 +546,7 @@ preparer_la_portee(Ts, Ents) :-
     (   option_de_portee(oeuvre_sujet) -> oeuvres_sujets(Ts, Ents, Os), b_setval(interpretation_oeuvres_sujets, Os) ; true ).
 
 % Ces deux options ne valent que sur le chemin du noyau, qui passe au lecteur l'option ancrage(_). Ailleurs (chemin historique,
-% compilateurs : interpreter/5 et /6), elles sont sans effet ; la commande le dit (versions.reglages.surete_sans_effet).
+% compilateurs : interpreter/5 et /6), elles sont sans effet ; l'aide de la commande le dit.
 option_de_portee(O) :- option_surete(O), b_getval(interpretation_options, Os), memberchk(ancrage(_), Os).
 
 identites_lues(Id) :- option_de_portee(identites), b_getval(interpretation_identites, Id).
@@ -721,7 +721,7 @@ coref_d_identite(Ts, Ents, E1, E2) :-
     sujet_d_identite(Ts, Ents, G, E1),
     findall(E-T, ( member(J, Cible), jeton(Ts, S, J, T), entite_du_jeton(Ts, Ents, T, E) ), ETs0),
     sort(1, @<, ETs0, ETs),
-    \+ ( member(_-T, ETs), modalite_jeton(Ts, T, _) ),                              % condition 4 : le groupe
+    \+ ( member(J, Cible), jeton(Ts, S, J, T), modalite_jeton(Ts, T, _) ),          % condition 4 : tout le groupe (0.7)
     \+ memberchk(E1-_, ETs),
     member(E2-_, ETs).
 
@@ -771,28 +771,22 @@ sujet_d_identite(Ts, Ents, G, E) :-
 
 % --- III. L'œuvre sujet (option oeuvre_sujet) ------------------------------------------------------------------------------------
 
-% oeuvres_sujets(+Ts, +Ents, -Os) : o(S, I, E, Partitif) pour chaque sujet actif d'un verbe de figuration, sans destinataire (ni iobj,
-% ni obl:arg introduit par « à » ou « to » ; un obl:mod, « à droite », n'en est pas un), qui a un
-% objet, dont la tête a un sens de la classe support_ou_representation de K, n'est pas une personne nommée et n'a aucun sens de
-% personne ; Partitif : le verbe est nié et a un obl:arg introduit par « de »
+% oeuvres_sujets(+Ts, +Ents, -Os) : o(S, I, E, Partitif) pour chaque sujet actif d'un verbe de figuration qui a un objet, dont la tête
+% a un sens de la classe support_ou_representation de K, n'est pas une personne nommée et n'a aucun sens de personne ; Partitif : le
+% verbe est nié et a un obl:arg introduit par « de ». III ne regarde pas le destinataire (0.7) : la classe de K et la garde de personne
+% écartent les figures, et l'analyseur donne parfois obl:arg à « à droite ». sujet_d_une_figuration/2 garde sa condition.
 oeuvres_sujets(Ts, Ents, Os) :-
     b_getval(interpretation_langue, La),
     verifier_k_des_sujets(La),
     findall(o(S, I, E, Partitif),
             ( member(T, Ts), T = t(S, I, _, L, 'NOUN', _, H, R, _, _), H > 0, rel_de_base(R, nsubj), R \== 'nsubj:pass',
-              jeton(Ts, S, H, V), V = t(_, IV, _, LV, 'VERB', _, _, _, _, _), verbe_de_figuration(LV),
-              \+ enfant(Ts, S, IV, iobj, _), \+ destinataire_de_l_oeuvre_sujet(Ts, S, IV),
+              jeton(Ts, S, H, V), V = t(_, _, _, LV, 'VERB', _, _, _, _, _), verbe_de_figuration(LV),
               ( partitif_nie(Ts, V) -> Partitif = true ; Partitif = false ),
               once(( objet_de_figuration(Ts, V) ; Partitif == true )),
               entite_du_jeton(Ts, Ents, T, E), memberchk(ent(E, _, [], _, _), Ents),
               sens_de_support(La, L), \+ sens_de_personne(La, L) ),
             Os0),
     sort(Os0, Os).
-
-% pour III seulement : sujet_d_une_figuration/2 garde destinataire_oblique/3
-destinataire_de_l_oeuvre_sujet(Ts, S, IV) :-
-    member(X, Ts), X = t(S, IX, _, _, _, _, IV, 'obl:arg', _, _),
-    enfant(Ts, S, IX, case, C), lemme_du_jeton(C, L), memberchk(L, ['à', to]), !.
 
 objet_de_figuration(Ts, t(S, IV, _, _, _, _, _, _, _, _)) :-
     (   enfant(Ts, S, IV, obj, _) -> true ; enfant(Ts, S, IV, xcomp, X), nominal(X) ), !.

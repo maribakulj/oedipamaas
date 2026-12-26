@@ -47,8 +47,6 @@
     Additifs facultatifs de même nature (docs/FIGURATION_ET_MENTION.md ; `--figuration`, désactivée par défaut) : `versions.reglages.figuration`
     (les règles, parmi f1 à f5, présentes seulement quand la commande a reçu l'option) et `lecture.figuration` (avec le diagnostic seulement : la
     liste des requalifications {assertion, regle, avant, apres} ; exige `versions.reglages.figuration`).
-    Additif facultatif de même nature (docs/PORTEE_NEGATION_MODALITE.md) : `versions.reglages.surete_sans_effet` (parmi identites et
-    oeuvre_sujet), présent seulement sur la baseline historique quand l'une de ces options est demandée : elle ne vaut que sur le noyau.
 
     Ce que la 1.4 ajoute (F-37, A1 : le titre est une déclaration, hors du processus de figure ; version mineure, schéma toujours fermé) :
     par document, `declarations` {titre, titre_texte?} (la déclaration de titre, rendue telle quelle ; `titre_texte` : le texte de genre titre
@@ -555,7 +553,7 @@ versions_noyau(D, Ch, X, E) :-
 % les réglages : le délai, le budget et la garde sont toujours donnés ; la garde vaut 2 * delai_ms + 5000 (4e précision) ;
 % les autres réglages qui changent la sortie (E10) sont facultatifs
 c_reglages(Ch, R, E) :-
-    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience, figuration, surete_sans_effet], E).
+    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience, figuration], E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, delai_doux, c_delai_doux, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, refonte, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, genre_par_defaut, genre_ch, E).
@@ -577,14 +575,6 @@ c_reglages(Ch, R, E) :- enfant(Ch, R, index_perime, t_chaine, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, experience, t_vocabulaire_chaines(["passe_narratif"]), E).
 % figuration : présent seulement si la commande a reçu --figuration ; les règles demandées, sans doublon
 c_reglages(Ch, R, E) :- enfant(Ch, R, figuration, c_regles_figuration, E).
-% surete_sans_effet : présent seulement sur la baseline historique, quand OEDIPAMAAS_SURETE demande une option qui ne vaut que sur le
-% chemin du noyau (docs/PORTEE_NEGATION_MODALITE.md) ; les options concernées, sans doublon
-c_reglages(Ch, R, E) :- enfant(Ch, R, surete_sans_effet, c_surete_sans_effet, E).
-c_surete_sans_effet(Ch, X, E) :-
-    (   X == [] -> err(Ch, "liste non vide attendue", E)
-    ;   t_liste_chaines_distinctes(Ch, X, E)
-    ;   t_liste(t_vocabulaire_chaines(["identites", "oeuvre_sujet"]), Ch, X, E)
-    ).
 c_regles_figuration(Ch, X, E) :-
     (   X == [] -> err(Ch, "liste non vide attendue", E)
     ;   t_liste_chaines_distinctes(Ch, X, E)
