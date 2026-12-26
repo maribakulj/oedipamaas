@@ -239,3 +239,28 @@ conditions, et elles l'emportent sur les §§ 1 à 6 en cas de contradiction.
   déclarées, présentées comme une politique de codage en attente de la décision de la propriétaire, et non comme des
   pertes résolues. Le § 4 est corrigé en ce sens. La relation de partie (option (b)) n'est pas engagée avant sa réponse.
 - **N5.** Les têtes coordonnées (« the wife and sons of Noah ») sont une limite déclarée.
+
+## 8. Décisions après la première implémentation (orchestrateur, 26/12)
+
+- **Q-1, le numéral défini (P-5 amendé).** La définitude décide, pas le numéral. Une tête définie (déterminant défini ou
+  génitif possesseur) avec un numéral dénote la somme maximale, dont elle donne le cardinal : « Noah's three sons »,
+  « les cinq martyrs franciscains du Maroc » désignent le groupe. Seul le **partitif** (« two of Noah's sons ») dénote
+  une partie, et il ne désigne pas (P-7). Un cardinal que K contredirait reste une préférence, jamais une exclusion.
+- **Q-2, relatum mentionné (P-6 amendé).** L'exception « x nommé, pas présent » vaut pour les deux atomes de la branche qui
+  portent x : `nom(v(x), …)` et la relation `relation(v(p), M, v(x))`. Pour la relation, seule la tête e doit être
+  présente. Aucun autre atome ne reçoit cette exception.
+- **Q-3, la jonction de R-P v3 est remplacée par la branche.** La jonction lexicale des formes relationnelles (§ 7 de
+  R-P) désigne encore la coordination, le partitif et « adoptive son ». Ce sont deux mécanismes pour une même
+  description. On garde le plus général : la jonction des formes de R-P3 dans le lecteur est **retirée**, et la branche
+  relationnelle porte seule la désignation relationnelle, avec ses règles (pluriel défini, partitif, coordination,
+  modifieurs, titres, portée). Les formes de R-P3 restent dans les listes de noms (lecture des libellés, compatibilité),
+  et le lexique des noms joints de D1c (R-J) est inchangé. I-P5 de R-P devient : toute notation changée par R-P reste
+  atteignable depuis un texte, par la branche. Les tests de bout en bout de `test_rp_v3_spec.pl` qui attendent
+  `designation_supposee` sur X attendent désormais l'hypothèse relationnelle. Leur auteur les met à jour d'après cette
+  décision.
+- **Q-4, les traits ajoutés (P-5) et les graphes figés.** Les faits nouveaux du lecteur (`determination/2`,
+  `quantification/2`, `modifieur_non_subsectif/1`, `coordonne/1`, `nom_sans_titre/2`, `nom_incomplet/1`) sont un ajout
+  listé au contrat des assertions. Les graphes figés de tests qui comparent le graphe entier (`d_r_recit`, R3) sont mis à
+  jour par leur auteur, avec chaque fait ajouté justifié par ce § 8. Aucune assertion existante n'est changée ni retirée.
+- **Q-5, les références d'optimisation.** La référence de `optim_conformite` doit connaître le constructeur. Elle est mise
+  à jour par l'auteur de l'oracle, et non par celui du moteur.
