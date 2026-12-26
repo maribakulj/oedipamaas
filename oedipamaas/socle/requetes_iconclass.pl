@@ -319,7 +319,7 @@ compiler_avec_voisins(N, L, C) :-
     (   member(C0b, Cs), C0b = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ),
     % la désignation relationnelle : après toutes les corrections, comme compiler_tout.pl
-    designation_relationnelle:ajouter_aux_compilations([C0b], [C]).
+    designation_relationnelle:corriger_designation_relationnelle([C0b], [C]).
 
 % univers_de_la_collision(+Cs0, -Univers) : L11s, B4 (fidelite:lever_verbes_seuls/3) se décide sur un univers GLOBAL (PRECISIONS_1612, A1) : toutes les lignes
 % de l'index de la base CHARGÉ (requetes_index:requete_compilee/8), de même langue, de statut compilee ou partielle, quelle que soit leur place dans la

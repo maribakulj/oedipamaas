@@ -1332,8 +1332,10 @@ candidats_d_atome(K, M, S, A, Ai-Cs) :-
     ),
     (   Pol == historique
     ->  msort(Cs0, Cs)                                       % le code d'avant, inchangé
-    ;   externe(Ai, nom(_, _))
+    ;   Ai = nom(_, _)
     ->  msort(Cs0, Cs)                                       % G1 (§ 4.1, point 6) : jamais de clé pour un atome nom ; l'ordre historique, quelle que soit la politique
+    ;   Ai = dr(_, nom(_, _))
+    ->  msort(Cs0, Cs)                                       % de même pour l'atome de nom de la branche relationnelle
     ;   M:langues(LT, LQ),
         findall(c(L, Cle, Hs, Ap-Ai2),
                 ( member((L-Hs)-(Ap-Ai2), Cs0),

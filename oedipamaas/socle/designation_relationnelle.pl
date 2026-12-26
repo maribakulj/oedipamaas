@@ -19,7 +19,7 @@
         françaises de Ks, parmi les mots WOLF des synsets de R) ;
       - aucune clé de possesseur.
 */
-:- module(designation_relationnelle, [ ajouter_aux_compilations/2,     % +Compilations, -Compilations
+:- module(designation_relationnelle, [ corriger_designation_relationnelle/2,  % +Compilations, -Compilations
                                        ajouter_branches/4,            % +N, +Langue, +Formule, -Formule
                                        deverbal/2,                    % +Langue, +Lemme
                                        nombre_de_la_tete/2            % +TeteDeKn, -singulier|pluriel
@@ -37,7 +37,9 @@
 
 % --- les compilations de l'index ---------------------------------------------------------------------------------------
 
-ajouter_aux_compilations(Cs0, Cs) :-
+% une étape d'ensemble de la compilation (la convention corriger_* de compiler_tout.pl) : les raisons et les statuts ne
+% changent pas, seules les suffisantes reçoivent la branche
+corriger_designation_relationnelle(Cs0, Cs) :-
     must_be(list, Cs0),
     maplist(ajouter_a_une, Cs0, Cs).
 ajouter_a_une(compilation(N, L, T, requete(Id, F0), Nec, St, Rs, Fa), compilation(N, L, T, requete(Id, F), Nec, St, Rs, Fa)) :-

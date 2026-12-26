@@ -1406,13 +1406,21 @@ assertions_de_figure(Base, Doc0, Fs) :-
     ),
     texte_de_figure(Doc, _),
     atom_string(BaseA, Base),
-    (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> charger_ressources(BaseA) ; charger_noms_joints(BaseA) ),   % le lecteur lit le lexique (R-J)
+    charger_ressources_du_lecteur(BaseA),                     % le lexique (R-J), WordNet et WOLF (les titres de personne, D-R7)
     Ctx = ctx{genre: inconnu, strict: false},
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, Langue),
     udpipe:analyser_lot([Texte], Langue, [Phrases]),
     (   lire_la_figure(Ctx, Doc, Phrases, Fs) -> true ; throw(error(lecteur_en_echec, _)) ),
     assertions:valider(Fs, Err),
     (   Err == [] -> true ; throw(error(assertions_invalides(Err), _)) ).
+
+% ce que le lecteur consulte sous les options de la commande : le lexique des noms joints, et WordNet et WOLF pour les titres de
+% personne de la désignation relationnelle. Une ressource absente de la base est une erreur (aucun repli).
+charger_ressources_du_lecteur(Base) :-
+    charger_ressources(Base),
+    (   predicate_property(ressources:wolf(_, _), defined) -> true
+    ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)])
+    ).
 
 % les valeurs textuelles d'une entrée données en atomes (langue, genre, id, textes) sont des chaînes, comme dans le JSON d'un lot ; les autres valeurs ne changent pas
 valeur_d_entree(K-V0, K-V) :-
