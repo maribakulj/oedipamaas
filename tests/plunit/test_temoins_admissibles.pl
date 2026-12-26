@@ -16,6 +16,10 @@
         avec.jsonl     le code de la branche, avec --temoins-admissibles
     Commandes (BASE_x : la base reconstruite pour le code x par outils/base/reconstruire_chaine.pl) :
         swipl x/oedipamaas/socle/commande.pl --base BASE_x --k K --entree entree.jsonl --sortie x.jsonl [--temoins-admissibles]
+        OEDIPAMAAS_EGALITE=DOSSIER swipl --stack-limit=6g -g "run_tests(egalite_lot_reel)" -t halt test_temoins_admissibles.pl
+    Une ligne du lot réel pèse jusqu'à des dizaines de Mo : la pile par défaut ne suffit pas. Le délai par document de la commande
+    rend la sortie d'un document interrompu dépendante de l'horloge : ces documents se comparent avec un délai plus long, le même
+    pour les trois passes.
     Comparaison sans/main : le texte de chaque ligne, octet pour octet, couts_ms retiré et l'empreinte des sources
     (versions.regles, qui change avec tout fichier source du noyau, par construction) remplacée ; les empreintes de main.jsonl et
     de sans.jsonl sont chacune uniques et différentes entre elles. Comparaison avec/sans : couts_ms retiré, puis, en retirant le
@@ -234,10 +238,13 @@ ligne_suivante(S, L) :-
     read_line_to_string(S, L0), ( L0 == "" -> ligne_suivante(S, L) ; L = L0 ).
 dict_de(L, D) :- atom_json_dict(L, D, []).
 
-% le texte d'une ligne sans l'objet couts_ms (un objet de nombres, sans accolade ni chaîne imbriquée)
+% le texte d'une ligne sans l'objet couts_ms (un objet de nombres, sans accolade ni chaîne imbriquée) ; l'écriture JSON met une
+% espace avant un objet ou une liste en valeur
 sans_couts(L0, L) :-
-    (   sub_string(L0, I, N, _, "\"couts_ms\":{")
-    ->  D is I + N, sub_string(L0, D, _, 0, Reste), once(sub_string(Reste, _, 1, Apres, "}")),
+    (   sub_string(L0, I, N, _, "\"couts_ms\":")
+    ->  D is I + N, sub_string(L0, D, _, 0, Reste),
+        ( ( sub_string(Reste, 0, _, _, " {") ; sub_string(Reste, 0, _, _, "{") ) -> true ; domain_error(objet_couts_ms, I) ),
+        once(sub_string(Reste, _, 1, Apres, "}")),
         sub_string(L0, 0, I, _, Avant), sub_string(Reste, _, Apres, 0, Suite), string_concat(Avant, Suite, L)
     ;   L = L0
     ).
@@ -250,10 +257,13 @@ sans_empreinte(L0, E, L) :-
 % le texte sans le champ temoins_admissibles : chaque occurrence, de la virgule qui la précède au crochet qui ferme sa liste
 % (les crochets des chaînes JSON ne comptent pas)
 sans_champ(L0, L) :-
-    atomic_list_concat(Parties, ',"temoins_admissibles":[', L0),
+    atomic_list_concat(Parties, ',"temoins_admissibles":', L0),
     Parties = [P0|Ps], maplist(apres_la_liste, Ps, Suites), atomics_to_string([P0|Suites], L).
 apres_la_liste(Partie, Suite) :-
-    atom_codes(Partie, Cs), fermer(Cs, 1, R), string_codes(Suite, R).
+    atom_codes(Partie, Cs0), ouvrir_la_liste(Cs0, Cs), fermer(Cs, 1, R), string_codes(Suite, R).
+ouvrir_la_liste([0' , 0'[|Cs], Cs) :- !.
+ouvrir_la_liste([0'[|Cs], Cs) :- !.
+ouvrir_la_liste(Cs, _) :- length(P, 40), ( append(P, _, Cs) -> true ; P = Cs ), atom_codes(A, P), domain_error(liste_temoins_admissibles, A).
 fermer(Cs, 0, Cs) :- !.
 fermer([0'"|Cs], N, R) :- !, chaine(Cs, Cs1), fermer(Cs1, N, R).
 fermer([0'[|Cs], N, R) :- !, N1 is N + 1, fermer(Cs, N1, R).
