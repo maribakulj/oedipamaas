@@ -1,7 +1,8 @@
 # La coordination des classes et des genres : règle et preuve (`coordination_de_classe`)
 
 Décision D1, étape 0. Spécification : « Un « et » d'un libellé de classe exige ses termes », v0.2, amendée en v0.3
-(amendements A1 à A9, après la revue ciblée du 25/12). Ce document est la preuve que demande le registre de
+(amendements A1 à A9, après la revue ciblée du 25/12), puis complétée (A11 à A13, après la seconde revue ciblée du
+26/12). Ce document est la preuve que demande le registre de
 renforcement (`docs/RENFORCEMENT_SUFFISANTE.md`, § 2, R2). La règle n'est inscrite au registre qu'après la revue ciblée
 de cette preuve.
 
@@ -51,16 +52,21 @@ La preuve du § 3 (1) vaut pour les lignes qui restent `compilee` avec la note. 
 |---|---|---|
 | **A1** segment juxtaposé à la coordination (`H ≠ ∅`), segment rattaché sous un conjoint, ou terme dont aucun segment n'est lu | suffisante renforcée gardée quand deux termes au moins se lisent, ligne `partielle` | `coordination_incomplete` |
 | **A2** un « and », « et », « & » qu'aucune chaîne à coordinateur conjonctif ne couvre (un conjoint avant, un conjoint après) | ce « et » ne change pas la suffisante ; ligne `partielle` | `coordination_non_analysee` |
-| **A3** conjoint d'une région de fréquence ou de facultatif (`necessaire_separee:regions_facultatives/3`, F-5 a) | retiré de sa chaîne : n'est jamais un terme ; un « et » de la région n'est pas soumis à A2. S'il reste deux termes hors de la région, ils sont exigés et le segment retiré relève de A1 | aucune, ou `coordination_incomplete` par A1 |
-| **A4** aspects d'un genre à gabarit | inchangés (alternatives, comme avant) | aucune |
+| **A3, A12** conjoint d'une région de fréquence ou de facultatif (`necessaire_separee:regions_facultatives/3`, F-5 a) | retiré de sa chaîne : n'est jamais un terme ; un « et » de la région n'est pas soumis à A2. S'il reste deux termes hors de la région, ils sont exigés. Un segment retiré (sans autre conjoint) est juxtaposé à la coordination, de même qu'un segment qui ne dépend d'un terme qu'à travers lui, quel que soit le rattachement de l'analyse : `91E73` fr donne `sanctuaire ∨ (Deucalion ∧ Pyrrha)` | `coordination_incomplete` (A1) quand des termes restent exigés ; voir A13 |
+| **A13** une chaîne à coordinateur conjonctif, entre deux segments, dont un conjoint est dans une région de A3 (« X and sometimes Y ») | retrait seulement : la suffisante est celle que donnent les autres règles | `coordination_sous_frequence` |
+| **A4, A11** genre dont la définition a des unités hors de la partie propre (aspects de gabarit, parenthèses, héritage) | ligne **entièrement hors domaine** : suffisante et définition inchangées, ni conjonction, ni note, ni raison de la coordination | aucune |
 | **R3 a, b, c** | abstention : suffisante inchangée, ligne `partielle` | `portee_coordination_ambigue`, `coordination_sous_exception`, `coordination_figee` |
 | **R4** juxtaposition sans coordinateur | inchangée | aucune |
 | scènes, individus, récits, rubriques, gabarits, contexte avant « : », parenthèses | inchangés | aucune |
 
-**Ce que A1 et A2 garantissent.** Sur une ligne `compilee` qui porte la note, `H` est vide, chaque terme est un seul
-segment porteur d'un conjoint, chaque terme a une lecture, et chaque « et » du texte (hors région de A3) est couvert par
-une chaîne conjonctive. Un segment que l'analyse laisse hors de la chaîne est signalé (A1), de même qu'un « et »
-qu'aucune chaîne ne couvre (A2).
+**Ce que A1, A2, A11 et A13 garantissent.** Sur une ligne `compilee` qui porte la note, `H` est vide, chaque terme est un
+seul segment porteur d'un conjoint, chaque terme a une lecture, chaque « et » du texte (hors région de A3) est couvert par
+une chaîne conjonctive, aucune chaîne conjonctive n'a de conjoint dans une région de A3, et un genre n'a aucune unité hors
+de la partie propre. Un segment que l'analyse laisse hors de la chaîne est signalé (A1), de même qu'un « et » qu'aucune
+chaîne ne couvre (A2) et qu'une chaîne sous fréquence ou possibilité (A13).
+
+**A11 retire tout, y compris les raisons.** Un genre hors domaine reste tel qu'avant la règle : s'il était `compilee` en
+union, il le reste, même avec un « et » (limite, § 5).
 
 **Ce qui n'est pas garanti pour une ligne `partielle`.** Sous A1, `Q_s = H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)`, ou une conjonction dont
 un terme est une disjonction : elle implique `Q_u` (la règle ne fait que retirer), mais **pas** la conjonction de tous
@@ -77,7 +83,9 @@ les termes. La note y marque un changement de suffisante, non une preuve. Au cod
 **(1) Q_s implique toute lecture admissible.** Sur le domaine, chaque segment porte un conjoint et donne un terme : la
 lecture `Xᵢ` du terme est celle du segment `Tᵢ`, et `Q_s = ∃X₁ ∧ … ∧ ∃Xₙ = Φ_c`. Donc `Q_s ⊑ Φ_c`. Si `Q_s` est vraie,
 `X₁` est satisfait (n ≥ 2), donc `Φ_u` l'est : `Q_s ⊑ Φ_u`. Le renommage des variables partagées donne exactement cette
-formule ; garder une seule variable ajouterait une identité que le libellé ne dit pas.
+formule ; garder une seule variable ajouterait une identité que le libellé ne dit pas. Pour une classe à aspects de
+gabarit, `Q_s = Φ_c ∧ G`, où `G` désigne les aspects, conjoints avant la règle comme après : `Q_s` implique toujours `Φ_c`
+et `Φ_u`.
 
 **(2) La suffisante nouvelle implique l'ancienne**, sur le domaine et hors du domaine : `H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)`, même
 quand un terme illisible manque à la conjonction, implique `H ∨ X₁ ∨ … ∨ Xₙ`.
@@ -87,8 +95,10 @@ l'union, comme avant : la règle n'y exige rien de plus (INV-NEC).
 
 **(4) Genre.** L'union d'un genre est la disjonction de tous ses mots de genre. Chaque terme est une disjonction
 d'alternatives, chacune la conjonction non vide de ses mots : tout terme implique cette union. (1) et (2) s'appliquent
-avec ces `Xᵢ`. Les unités hors des termes (aspects, A4) restent des alternatives : un genre qui en a n'entre pas dans le
-domaine de (1).
+avec ces `Xᵢ`. Sur le domaine, la définition n'a aucune unité hors de la partie propre : un genre qui en a (aspects,
+parenthèses, héritage) garde la disjonction de ses `genre(…)`, et la règle ne la change pas (A11). Sans cette
+exclusion, une alternative hors des termes établirait seule la suffisante, qui n'impliquerait pas `Φ_c` (contre-exemple
+de la seconde revue : « landscapes and seascapes » avec un aspect « portraits »).
 
 ## 4. Les hypothèses
 
@@ -111,6 +121,8 @@ domaine de (1).
 
 ## 5. Limites connues
 
+- **Genre hors domaine (A11).** Un genre à aspects, à parenthèses exigées ou à personne héritée garde l'union, sans
+  raison : un « et » de sa partie propre y reste une alternative, y compris sur une ligne `compilee`.
 - **R4, à transmettre au coordinateur.** Les libellés de classe et de genre dont les segments ne sont séparés que par des
   virgules ou des points-virgules restent lus en union : 1 800 lignes en anglais (116 `compilee`), 1 684 en français
   (91 `compilee`), mesure de la v0.2. Cette union est la convention d'Iconclass, une hypothèse au sens de Q-A.
@@ -127,13 +139,14 @@ domaine de (1).
   insatisfaisable : le code est perdu (retrait). Ces suffisantes sont listées dans la mesure (A8) comme défauts de
   lecture antérieurs.
 - **Les définitions** (`definitions_index`, projection historique) n'ont pas de raison : sous R3 et A2 elles gardent
-  l'union, sous A1 elles gardent les groupes renforcés.
+  l'union, sous A1 et A13 elles gardent les groupes renforcés quand il en reste deux.
 
 ## 6. Où la règle s'applique
 
 | Lieu | Rôle |
 |---|---|
-| `definitions:analyser_coordination/5` | chaînes, abstentions, régions facultatives, termes, segments juxtaposés, « et » non couverts |
+| `definitions:analyser_coordination/5` | chaînes, abstentions, régions facultatives, termes, segments juxtaposés, « et » non couverts, chaînes sous fréquence |
+| `definitions:genre_hors_domaine/2` | A11 : les genres qui ont des unités hors de la partie propre |
 | `necessaire_separee:regions_facultatives/3` | les régions de fréquence et de facultatif (lecture seule de la table de F-5 (a)) |
 | `definitions:definition/3` | un groupe exigé par terme |
 | `definitions:exigences_en_union/4` | l'union, recalculée, lue par le typage de K (`adaptateur_iconclass:definition_classe/3`) |
