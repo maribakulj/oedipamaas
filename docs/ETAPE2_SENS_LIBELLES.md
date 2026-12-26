@@ -22,7 +22,7 @@
 > comme orientation de fond. La fidélité binaire d'une version est remplacée par une relation typée entre la version et
 > le concept de la notation (`docs/ARCHITECTURE_MULTILINGUE.md`, § 3). **Les clôtures sont arbitrées** (CLO-26,
 > § 10.1) : une clôture déclarée dans un périmètre explicite et évalué indépendamment est recevable dans toute langue ;
-> la question Q-C' est tranchée par elle.
+> la question Q-C' est tranchée par elle, selon une lecture du registre à confirmer par la propriétaire (§ 10.2).
 >
 > **Révision du 26/12, après la revue indépendante de la PR #138** (architecture 0.3) : les libellés n'écartent aucun
 > code (F∨ seul, côté positif) ; une réfutation du noyau est locale et ne fonde aucun statut de code ; le point O2 est
@@ -665,9 +665,10 @@ tirage du § 4.9.8. Ils ne se règlent jamais sur une mesure. Agrandir N (k plus
   français garde donc ⊥ partout.
   *(25/12)* Q-C est tranchée : option (A) pour le français. ⊥ est gardé partout en V1 (lecture stricte ; question Q-C'
   du § 10.2).
-  *(26/12)* CLO-26 tranche Q-C' (§ 10.1, § 10.2) : une clôture française déclarée dans un périmètre explicite, justifiée,
-  évaluée indépendamment et révisable est recevable. Aucune n'est déclarée : ⊥ reste dans tout point français tant
-  qu'aucune ne l'est, et les points 1 à 5 ci-dessous valent dans cette mesure.
+  *(26/12)* CLO-26 tranche Q-C', selon une lecture du registre à confirmer par la propriétaire (§ 10.1, § 10.2) :
+  une clôture française déclarée dans un périmètre explicite, justifiée, évaluée indépendamment et révisable est
+  recevable. Aucune n'est déclarée : ⊥ reste dans tout point français tant qu'aucune ne l'est, et les points 1 à 5
+  ci-dessous valent dans cette mesure.
 - **Ce que cela implique pour la certification en V1.**
   1. Aucun point français n'est fixé. Tout point français a un cas ⊥, sans appui positif (§ 5.2). Une requête française
      n'a donc jamais tous ses cas `etablie`. Aucun code n'est `etabli` par un atome d'un libellé français. Au mieux, il
@@ -858,13 +859,13 @@ ne sert à aucun statut (même document, § 3.3 et § 4).
 *Révisé le 26/12.* Le statut d'un code est celui de `docs/ARCHITECTURE_MULTILINGUE.md`, § 4, dont le tableau ci-dessous
 est le cas d'une seule version. Un cas « négatif » y est une réfutation **locale** du noyau, pour des référents (NOYAU
 § 4.4) ; il ne fonde ni `divergent` ni un statut négatif du code (D1 de `docs/LANGAGE_REFERENCE.md`, § 3.13), et il est
-rapporté. Les mentions de cas négatifs dans le tableau (`divergent`, « aucun négatif ») se lisent donc : un code n'a
-jamais de statut négatif, divergent ni contradictoire par ses libellés.
+rapporté. Un code n'a donc jamais de statut négatif, divergent ni contradictoire par ses libellés ; le tableau est
+réécrit en ce sens (contre-vérification de la PR #138, N1).
 
 | état des points de Q_N | requête au noyau | statut du code (couche Iconclass) |
 |---|---|---|
-| tous fixés | un seul cas | celui du noyau sur ce cas, sous réserve du § 5.3 |
-| au moins un ouvert | un appel par cas, dans l'ordre standard des affectations (aucun classement) | `etabli` ssi tous les cas sont `etablie` ; `conditionnel` (couverture totale) ssi tous sont `etablie` ou `etablie_sous_hypotheses`, avec les hypothèses de chaque cas, par nature ; `conditionnel` (couverture h) si au moins un cas est positif et aucun négatif, avec h = `choix(p, W)`, de nature `lecture(sens)` ; `divergent` si un cas est positif et un autre négatif ; `incomplet` si un cas l'est ; sinon `contradictoire`, `non_certifie`, `sans_suffisante`, selon les lignes 10 à 12 de la définition 10 |
+| tous fixés | un seul cas | celui que donne la part positive du noyau sur ce cas (`docs/ARCHITECTURE_MULTILINGUE.md`, § 4), sous réserve du § 5.3 ; une réfutation du noyau est rapportée et ne donne jamais `ecartee` (sous (A), un cas réfuté sans part positive donne `inconnue`) ; un `contradictoire` du noyau est projeté en `non_certifiee`, avec la contradiction citée comme telle (même document, § 8) |
+| au moins un ouvert | un appel par cas, dans l'ordre standard des affectations (aucun classement) | `etabli` ssi tous les cas sont `etablie` ; `conditionnel` (couverture totale) ssi tous sont `etablie` ou `etablie_sous_hypotheses`, avec les hypothèses de chaque cas, par nature ; `conditionnel` (couverture h) si au moins un cas est positif, quelles que soient les réfutations des autres cas, avec h = `choix(p, W)`, de nature `lecture(sens)` ; `incomplet` si un cas l'est ; sinon, selon la définition 10 appliquée aux seules parts positives (`inconnue`, `non_certifie`, `sans_suffisante`). Jamais `divergent`, `contradictoire` ni un statut négatif : les réfutations des cas sont rapportées |
 | un point vide | aucun | `aucune_interpretation` (ligne 1) : ni certifié ni réfuté ; la sortie cite les contraintes qui vident la composante |
 | un point absent de la ressource | le lemme, pour diagnostic seulement | au plus `conditionnel`, raison `point_non_ferme(p)` : la décision 3 retire l'union du lemme ; elle ne peut plus certifier |
 | plus de B cas | aucun | `incomplet`, raison `borne_des_cas(B)` ; B est déclaré dans la version de la ressource ; jamais un choix |
@@ -909,7 +910,7 @@ jamais de statut négatif, divergent ni contradictoire par ses libellés.
 |---|---|---|---|
 | `sens/4` anglais (WordNet) | `attestee` | rien | inchangé : WordNet atteste qu'un mot **peut** désigner un synset (ATT-25), rien sur le sens en contexte |
 | `exhaustif(sens(en, n, w))` | absent | la proposition K1 (INTERPRETATIONS § 3.2) : WordNet, noms communs | **Q-C** : K1 n'est plus une proposition tenue. Une clôture n'est certaine que justifiée dans un périmètre explicite (langue, catégorie, lemmes, usage). Hors périmètre : `hypothese(inventaire_non_atteste, …)`, citée. Aucun périmètre n'est justifié au 25/12 ; la mesure de la PR #126 la réfute sur le sien (§ 10.1, Q-C) |
-| `exhaustif(sens(fr, …))` | absent | quand un inventaire français est clos (Q-C) ; sans cela, C-trad n'élimine aucun sens anglais (T1) | **Q-C, option A, et CLO-26** : aucune clôture n'est déclarée au 26/12 ; une clôture déclarée dans un périmètre explicite et évalué indépendamment est recevable (CLO-26, qui tranche Q-C', § 10.2). L'accord de WOLF et de DBnary ne fonde pas une clôture certaine ; il peut fonder une hypothèse de clôture citée, qui ne certifie rien, comme K1 pour l'anglais |
+| `exhaustif(sens(fr, …))` | absent | quand un inventaire français est clos (Q-C) ; sans cela, C-trad n'élimine aucun sens anglais (T1) | **Q-C, option A, et CLO-26** : aucune clôture n'est déclarée au 26/12 ; une clôture déclarée dans un périmètre explicite et évalué indépendamment est recevable (CLO-26, qui tranche Q-C' selon une lecture du registre à confirmer par la propriétaire, § 10.2). L'accord de WOLF et de DBnary ne fonde pas une clôture certaine ; il peut fonder une hypothèse de clôture citée, qui ne certifie rien, comme K1 pour l'anglais |
 | hyperonymie WordNet (`inclus`) | `attestee` (hiérarchie interne) | rien ; INV-S2 traite les désaccords internes | inchangé |
 | paires de sortes disjointes | à déclarer | Q-B | **Q-B, option C** : aucune table d'exclusion. La table reste une ressource de **préférence** (`indice`), contrôlée par INV-S1 et INV-S2 |
 | P_pref (instances) | hypothèse de compilation | Q-A | **postulat de référence** (SPECIFICATION_K § 2.5, INV-P1), limité à la forme stricte du § 4.7 |
@@ -1096,8 +1097,9 @@ contraintes. Il ne vérifie pas l'analyse du libellé (§ 3.3, deuxième précis
   intersection.
 - **Renommage.** Renommer les notations de manière cohérente donne une ressource isomorphe.
 - **Exactitude des cas.** Sur des requêtes de test à un ou deux points ouverts, le statut du § 5.2 égale celui de
-  l'énumération exhaustive par l'oracle (I_Δ × I_D) sur l'axe positif. Il ne dit jamais `ecartee` quand l'oracle dit
-  `divergent`.
+  l'énumération exhaustive par l'oracle (I_Δ × I_D) sur l'axe positif. Il ne dit jamais `ecartee`,
+  `ecartee_sous_hypotheses`, `divergent` ni `contradictoire`, quoi que dise l'oracle sur l'axe négatif (y compris
+  `ecartee`) : les réfutations sont rapportées (`docs/ARCHITECTURE_MULTILINGUE.md`, § 4).
 - **Contre-modèle 41D262** (§ 1.3) : le code n'est plus `etabli`.
 
 ### 7.3 Le banc de contre-exemples (BCE-Δ)
@@ -1288,7 +1290,7 @@ qu'elle change ici, ce qui devient caduc.
 | Q-F | option B, avec les réserves de MUL-25 | architecture multilingue symétrique (`docs/ARCHITECTURE_MULTILINGUE.md`) ; **lecture de l'orchestrateur, à confirmer** |
 | Q-G | option A | qualification de C-trad différée ; critère inchangé |
 | Q-H (26/12, VER-26) | option A à titre conservatoire, option C comme orientation | relation typée d'une version au concept ; l'absence n'est pas une réfutation ; les libellés n'écartent aucun code (F∨ seul) (`docs/ARCHITECTURE_MULTILINGUE.md`, § 3, § 9) |
-| clôtures (26/12, CLO-26) | option A dans des périmètres explicitement définis et indépendamment évalués ; option B quand les garanties formelles le permettent | une clôture qualifiée est recevable dans toute langue (Q-C' tranchée) ; un lien lexical peut entrer dans une preuve qui tolère une inclusion (`docs/ARCHITECTURE_MULTILINGUE.md`, § 5.1, § 7) |
+| clôtures (26/12, CLO-26) | option A dans des périmètres explicitement définis et indépendamment évalués ; option B quand les garanties formelles le permettent | une clôture qualifiée est recevable dans toute langue (Q-C' tranchée, lecture à confirmer par la propriétaire) ; un lien lexical peut entrer dans une preuve qui tolère une inclusion (`docs/ARCHITECTURE_MULTILINGUE.md`, § 5.1, § 7) |
 
 **Q-A. Le statut des prémisses de l'adaptateur.**
 - *Décision.* « Option C, en limitant les postulats aux identités structurelles effectivement garanties. Les conventions
@@ -1468,16 +1470,20 @@ qu'elle change ici, ce qui devient caduc.
   du registre (« questions ouvertes ») ; ce document ne l'y inscrit pas. En attendant, elle s'applique, parce qu'elle ne
   certifie rien de plus que l'option (A) de Q-F (T4 ; sous l'option (A) de Q-H, la version française doit établir le
   code, comme sous (A) de Q-F), et qu'elle n'écarte aucun code (F∨ seul).
-- **Q-C' est tranchée par CLO-26** (26/12). Rappel de la question : la lettre de l'option (A) de Q-C (« jamais en V1 »
+- **Q-C' est tranchée par CLO-26** (26/12), **lecture à confirmer par la propriétaire**. Rappel de la question : la
+  lettre de l'option (A) de Q-C (« jamais en V1 »
   pour le français) et le commentaire de la décision (toute clôture, « y compris anglaise », justifiée dans un périmètre
   explicite) ne disaient pas la même chose ; la lecture stricte (a) refusait toute clôture française en V1, « même
   justifiée » ; la lecture (b) n'excluait que la clôture tirée de l'accord de WOLF et de DBnary. CLO-26 valide la
   clôture « dans des périmètres explicitement définis et indépendamment évalués », sans exception de langue. C'est la
-  lecture (b), avec en plus l'évaluation indépendante. Trois raisons de la lire ainsi : CLO-26 est postérieure et
-  générale ; le commentaire de Q-C pose déjà la règle du périmètre pour toute langue ; une règle qui fermerait le
-  français seul nommerait une langue, ce que MUL-25 et VER-26 refusent. Ce que (A) de Q-C exclut toujours : une clôture
+  lecture (b), avec en plus l'évaluation indépendante. Deux raisons portent cette lecture : CLO-26 est
+  postérieure et générale ; le commentaire de Q-C pose déjà la règle du périmètre pour toute langue. Une troisième est
+  plus fragile : une règle qui fermerait le français seul nommerait une langue, ce que MUL-25 et VER-26 refusent, alors
+  qu'E2-25 dit lui-même « option A pour le français ». Ce que (A) de Q-C exclut toujours : une clôture
   tirée du seul accord des deux ressources, ou d'aucune justification. *Lecture du registre, déclarée* ; elle ne crée
-  aucun `etabli` aujourd'hui, puisque aucune clôture n'est déclarée.
+  aucun `etabli` aujourd'hui, puisque aucune clôture n'est déclarée. Comme elle assouplit la lettre d'une option que la
+  propriétaire a choisie (Q-C, option A, « jamais en V1 »), elle est **à confirmer par la propriétaire** ; comme pour
+  Q-F, elle serait alors à inscrire au § 4 du registre, et ce document ne l'y inscrit pas.
 - **O2 est retiré** (Q-H ci-dessus). Il ne serait reformulé qu'avec une réfutation globale et un lemme R⁻ démontré pour
   elle, si la question se pose encore.
 - **Reste ouverte, au registre :** CLO-1 (raisonner relativement au périmètre d'une clôture), que CLO-26 ne tranche pas.
@@ -1537,7 +1543,8 @@ qu'elle change ici, ce qui devient caduc.
     réfutation locale n'est jamais globale. Résolution : le statut d'un code suit l'architecture 0.3, § 4 ; un cas
     négatif est rapporté et ne fonde aucun statut. Le noyau ne change pas (NOYAU_0_4, N2).
 12. **La clôture française « jamais en V1 » (Q-C, option A, lecture stricte) et CLO-26 (26/12).** Résolution : CLO-26
-    tranche Q-C' (§ 10.2) ; une clôture française qualifiée est recevable.
+    tranche Q-C' selon une lecture du registre, à confirmer par la propriétaire (§ 10.2) ; une clôture française
+    qualifiée est recevable.
 
 ## 12. Risques
 

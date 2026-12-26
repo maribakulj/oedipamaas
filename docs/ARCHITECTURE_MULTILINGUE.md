@@ -343,8 +343,8 @@ changement. Aucun monde n'étant négatif ni B, les lignes 3 et 7 à 10 ne s'app
 `ecartee`, `ecartee_sous_hypotheses`, `divergent` ni `contradictoire` par ses libellés.** Ses réfutations locales, par
 version, sont dans les attributs du résultat.
 
-**Sous (A), la règle se lit simplement.** Si aucun type n'est attesté, le code est `etabli` si et seulement si chaque
-version présente (chaque L ∈ Λ_N) est `etablie` dans tous ses cas, sans hypothèse.
+**Sous (A), la règle se lit simplement.** Si aucun type n'est attesté **et que Λ_N n'est pas vide**, le code est
+`etabli` si et seulement si chaque version présente (chaque L ∈ Λ_N) est `etablie` dans tous ses cas, sans hypothèse.
 *Preuve.* (⇐) Dans tout monde, F∨ donne une version de portée +, dont la contribution est un V certifié. (⇒) Pour chaque
 L ∈ Λ_N, le monde où τ(L) = S et où les autres versions présentes sont X satisfait F∨ (S et X sont admissibles sous
 (A)) ; sa valeur est la contribution de L seule, qui doit être un V certifié, dans chaque cas de L, les cas des
@@ -394,17 +394,19 @@ sans classement.
 - *Ce qui reste ouvert.* CLO-1 (raisonner relativement au périmètre d'une clôture, sans supposer son extension globale),
   que CLO-26 ne tranche pas (glose du registre).
 
-Le texte de la propriétaire, transmis par l'orchestrateur avec cette élision, est : « Je valide l'option A dans des
-périmètres explicitement définis et indépendamment évalués, ainsi que l'option B lorsque les garanties formelles
-permettent de l'appliquer. […] Je refuse cependant toute déclaration de clôture arbitraire visant simplement à débloquer
-la certification. Le périmètre, la justification, la méthode de qualification et les limites doivent être explicites.
-Les clôtures admises doivent rester révisables lorsque de nouvelles connaissances apparaissent. »
+Le texte de la décision a été transmis par le coordinateur le 26/12, à consigner au registre. En substance, la
+propriétaire valide l'option A dans des périmètres explicitement définis et indépendamment évalués, et l'option B
+lorsque les garanties formelles permettent de l'appliquer ; elle refuse toute déclaration de clôture arbitraire visant à débloquer la certification ; elle demande que le périmètre, la justification, la méthode de
+qualification et les limites soient explicites, et que les clôtures admises restent révisables.
 
 **Aucune exception de langue.** CLO-26 ne nomme aucune langue. Une clôture française déclarée dans un périmètre qualifié
 est donc recevable, côté Δ comme côté D, au même titre qu'une clôture anglaise. La question Q-C' de la 0.2 (étape 2,
-§ 10.2) est **tranchée par CLO-26**, dans le sens de sa lecture (b), renforcée par l'évaluation indépendante. Trois
-raisons : CLO-26 est postérieure à Q-C et générale ; le commentaire même de Q-C pose la règle du périmètre pour toute
-langue ; une règle qui fermerait le français seul nommerait une langue, ce que MUL-25 et VER-26 refusent (E3, T6). Ce
+§ 10.2) est **tranchée par CLO-26 selon une lecture du registre**, dans le sens de sa lecture (b), renforcée par
+l'évaluation indépendante : **lecture à confirmer par la propriétaire**. Elle assouplit en effet la lettre d'une option
+que la propriétaire a choisie (Q-C, option A, « jamais en V1 »), et le registre ne la porte pas. Deux raisons la
+portent : CLO-26 est postérieure à Q-C et générale ; le commentaire même de Q-C pose la règle du périmètre pour toute
+langue. Une troisième est plus fragile : une règle qui fermerait le français seul nommerait une langue, ce que MUL-25
+et VER-26 refusent (E3, T6), alors qu'E2-25 dit lui-même « option A pour le français ». Ce
 que l'option (A) de Q-C exclut toujours : une clôture française tirée du seul accord de WOLF et de DBnary, ou d'aucune
 justification. *C'est une lecture du registre, déclarée comme telle* ; elle ne crée aucun `etabli` aujourd'hui, puisque
 aucune clôture n'est déclarée.
@@ -436,7 +438,8 @@ Un raisonnement plus fin, relatif à une partie du périmètre à l'intérieur d
 négation (NOYAU_0_4 § 3.3), qui ne sert ici qu'aux réfutations rapportées ; la détermination `mono(W)` (§ 7) ; le
 filtrage T2~ de C-trad (étape 2, § 4.9.3), dont les retraits restent différés (Q-G). **Au 26/12, aucune clôture n'est
 déclarée**, ni anglaise ni française. Le protocole de qualification détaillé (taille du tirage, niveau, évaluateur)
-reste à écrire avant la première déclaration ; il ne change rien aux principes ci-dessus, qui sont décidés.
+reste à écrire avant la première déclaration ; il ne change rien aux principes de CLO-26 ci-dessus (« Ce qui est
+décidé »).
 
 ### 5.2 Les deux théorèmes
 
@@ -600,8 +603,11 @@ lexicale (§ 9, C3) ; un ordre des versions qui changerait un statut ; une borne
 
 **Au noyau : rien de nouveau.** L'architecture n'emploie du noyau que ce qu'il rend déjà : son statut positif sur une
 requête et un cas (`etablie`, `etablie_sous_hypotheses`, `non_certifiee`, `inconnue`, `incomplet`), avec sa preuve, et
-ses réfutations locales, rapportées telles quelles. **Elle n'emploie aucune réfutation pour un statut**, et ne demande
-donc aucune réfutation globale : la réfutation reste locale (NOYAU_0_4, N2), et le contrat du noyau ne change pas. La 0.2
+ses réfutations locales, rapportées telles quelles. Le noyau peut aussi rendre `contradictoire` sur un cas (par
+exemple « il est roi et n'est pas roi ») : ce statut est projeté en `non_certifiee` pour ce cas, et la contradiction
+est citée comme telle dans les attributs du résultat ; elle ne fonde aucun statut du code. **L'architecture n'emploie
+aucune réfutation pour un statut**, et ne demande donc aucune réfutation globale : la réfutation reste locale
+(NOYAU_0_4, N2), et le contrat du noyau ne change pas. La 0.2
 n'était pas exacte sur ce point : son lemme R lisait une réfutation locale comme globale, ce qui aurait été le
 changement de contrat que N2 déclare non décidé. Une revue ciblée de la langue de requête suffit. Elle porte sur des
 propriétés existantes, à tester d'après cette spécification :
@@ -714,7 +720,8 @@ pour « verbatim » un texte à la première personne qui n'est pas au registre 
     ne fonde aucune réfutation (§ 3.3).
 - *Caduc.* L'option (B) ; les ensembles Fid_N et Infid_N de la 0.1 ; la fidélité binaire ; le postulat F± comme règle
   appliquée (§ 3.5).
-- **Les clôtures** sont arbitrées par CLO-26 (§ 5.1) ; la question Q-C' est tranchée par elle.
+- **Les clôtures** sont arbitrées par CLO-26 (§ 5.1) ; la question Q-C' est tranchée par elle selon une lecture du
+  registre, à confirmer par la propriétaire.
 
 ## 10. Propriétés à tester (sur des K et des notations construits d'après cette spécification)
 
@@ -796,7 +803,8 @@ qui rendent Q^{L2} vrai, faux pour un référent, puis contradictoire ; et une v
 - **Critère, fixé avant la première exécution.** Les attendus sont calculés à la main d'après ce document par l'auteur
   des tests, qui n'implémente pas, puis archivés avec leur somme avant tout calcul. Le critère est : 30 statuts sur 30
   conformes ; sous (A), aucun `etabli` (T4, T5) ; aucun statut `ecartee`, `ecartee_sous_hypotheses`, `divergent` ni
-  `contradictoire` ; les statuts permutés égaux ; M-abs et M-0.1 tués par au moins une entrée ; M-neg tué par au moins
-  une entrée, ou, si aucune entrée ne donne de réfutation à une version, cette absence constatée et déclarée, M-neg
-  restant tué par le § 10. Un écart est un défaut, de la spécification ou du code, qui remonte à l'orchestrateur. On ne
+  `contradictoire` ; les statuts permutés égaux ; M-abs tué par au moins une entrée ; M-neg et M-0.1 tués chacun par
+  au moins une entrée, ou, si aucune entrée ne donne de réfutation à une version, cette absence constatée et déclarée,
+  M-neg et M-0.1 restant tués par le § 10 (la dispense de M-0.1 suit celle de M-neg, dans le même cas seulement). Un
+  écart est un défaut, de la spécification ou du code, qui remonte à l'orchestrateur. On ne
   change pas un attendu.
