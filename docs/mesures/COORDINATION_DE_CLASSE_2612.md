@@ -65,3 +65,11 @@ Repère des tests : « Le Sacrifice d'Isaac » perd trois codes conditionnels (1
 - Une expression figée absente des ressources (« flint and steel ») est lue en conjonction ; la garde C1 en couvre une part.
 - `11L61` fr : défaut de lecture antérieur (suffisante contradictoire), test gardé rouge.
 - La règle ne fait que renforcer ou retirer : elle n'ajoute aucun code certifié ; son gain attendu est en précision.
+
+## Écarts connus au critère (1) du § 5 (26/12, revue v0.6)
+- Six codes 34F « man and animal » (en) sont perdus : le texte atteste un ermite, saint Jérôme, saint Georges ou un berger
+  avec un animal, mais « man » est lu comme homme adulte (premier sens de WordNet) et ne couvre pas ces noms. Ce n'est pas
+  un défaut de la règle (essais de la revue) : c'est une limite des connaissances, inscrite comme écart au critère, sans
+  assouplissement ; lot ouvert sur la lecture de « man » (être humain).
+- Listes emboîtées (A17) : lecture à plat retenue (sûre, plus faible que la v0.5 sur 43C8, 43A425 fr, 48A en,
+  95A(AMPHION & ZETHUS)4 fr ; toujours plus forte que l'union ou égale à elle).
