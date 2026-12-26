@@ -1,0 +1,834 @@
+diff --git a/oedipamaas/socle/definitions.pl b/oedipamaas/socle/definitions.pl
+index a1d59b43..d9616ace 100644
+--- a/oedipamaas/socle/definitions.pl
++++ b/oedipamaas/socle/definitions.pl
+@@ -5,7 +5,8 @@
+                 exigés (« dead bird » : bird + dead) et ses compléments (« woman with a child »). L'union n'est qu'une
+                 lecture : elle n'est exploitable que si la coordination est reconnue énumération ou alternative (critère
+                 C1, fidelite:union_non_resolue/4) ; sinon la compilation est partielle (FONDEMENTS § 3.2, révision du
+-                15/12, et § 3.3, révision du 16/12 ; décision F-12 (a))
++                15/12, et § 3.3, révision du 16/12 ; décision F-12 (a)). Une coordination conjonctive (« and », « et », « & »)
++                n'est pas une union : chacun de ses termes est un groupe exigé (docs/preuves/COORDINATION_DE_CLASSE.md)
+       individu  un nom et ses variantes (« Lucy (Lucia) », le nom français) ; la description biographique (« apostle »,
+                 « first bishop of Rome ») n'est qu'une contrainte de compatibilité
+       recit     la personne du récit (« (story of) Hercules (Heracles) »)
+@@ -30,18 +31,23 @@
+           compatible(R, Mot)            une description qui ne doit pas être contredite (individus)
+           personne([Nom…])              la personne du récit ou de l'individu dont la notation fait partie (héritage, § 3.4)
+           assertions(Faits)             le graphe d'une scène, assertions du lecteur
++        Coordination conjonctive d'une classe ou d'un genre : les premiers groupes d'Exige sont les termes exigés ;
++        exigences_en_union/4 rend les groupes avec l'union de la partie propre. Un genre dont la définition a des unités
++        hors de la partie propre (aspects, héritage, parenthèses) garde l'union.
+         Marques : celles du prétraitement (libelles_iconclass:pretraiter/3) de la partie propre.
+ */
+-:- module(definitions, [ definition/3, type_libelle/2 ]).
++:- module(definitions, [ definition/3, type_libelle/2, exigences_en_union/4 ]).
+ :- encoding(utf8).
+ :- use_module(arbre).
+ :- use_module(library(pcre)).
+ :- use_module(library(yall)).
+ :- use_module(library(apply)).
+ :- use_module(library(lists)).
++:- use_module(library(pairs)).
+ :- use_module(raisonnement, []).
+ :- use_module(interpretation, []).
+ :- use_module(libelles_iconclass, []).
++:- use_module(necessaire_separee, []).
+ :- use_module(sujets, []).
+ :- use_module(noms_propres, [role_titre_de_saint/1]).
+ 
+@@ -70,12 +76,10 @@ definition(N, L, def(Type, Exige, Compatible, Contraintes, Ms)) :-
+     type_libelle(N, Type),
+     libelles_lus:partie(N, L, 1, _, Net, Ms, Ph), !,
+     ( conditions(Type, N, L, Net, Ph, Ms, Cs0) -> true ; Cs0 = [] ),
+-    exigences_propres(Type, L, Ph, Cs0, Ms, E0),
+-    exigences_d_aspects(N, L, E1),
+-    heritage(Type, N, L, Hs),
+-    findall(un_de([[nom(Ks)]]), member(personne(Ks), Hs), E2),
+-    exigences_de_parentheses(L, Ms, E3),
+-    append([E0, E1, E2, E3], Exige),
++    exigences_propres(Type, L, Ph, Cs0, Ms, E00),
++    exigences_hors_partie_propre(Type, N, L, Ms, Autres),
++    coordonner_exigences(Type, L, Ph, Autres, E00, E0),
++    append(E0, Autres, Exige),
+     Exige \== [],
+     findall(W, member(compatible(_, W), Cs0), Compatible),
+     exclude(non_structurel, Cs0, Contraintes).
+@@ -85,6 +89,22 @@ definition(N, L, def(Type, Exige, Compatible, Contraintes, Ms)) :-
+ non_structurel(C) :- C =.. [F|_], memberchk(F, [compatible, genre, concept, aspect, personne]), !.
+ non_structurel(C) :- C =.. [F, r|_], memberchk(F, [tete, nom, propriete]).
+ 
++% exigences_hors_partie_propre(+Type, +N, +L, +Marques, -Groupes) : les groupes qui ne viennent pas de la partie propre :
++% aspects (parties de gabarit et de « ~ »), personne héritée, parenthèses
++exigences_hors_partie_propre(Type, N, L, Marques, Groupes) :-
++    exigences_d_aspects(N, L, E1),
++    heritage(Type, N, L, Hs),
++    findall(un_de([[nom(Ks)]]), member(personne(Ks), Hs), E2),
++    exigences_de_parentheses(L, Marques, E3),
++    append([E1, E2, E3], Groupes).
++
++% genre_hors_domaine(+N, +L) : la définition du genre (N, L) a des unités hors des termes coordonnés : il est entièrement hors
++% du domaine de la coordination (amendement A11 ; ni conjonction, ni note, ni raison)
++genre_hors_domaine(N, L) :-
++    b_setval(definitions_langue, L),
++    (   libelles_lus:partie(N, L, 1, _, _, Marques, _) -> true ; existence_error(analyse_du_libelle, N-L) ),
++    exigences_hors_partie_propre(genre, N, L, Marques, [_|_]).
++
+ % Une parenthèse en minuscules qui n'est ni une alternative, ni un exemple, ni une définition, ni un renvoi peut porter
+ % toute la distinction de la notation (« (female) » d'une lettre doublée, « (doctrine on) ») : elle est exigée (sûr
+ % d'abord ; quand elle n'est qu'un détail, « (high) hill », la définition n'est que trop forte). Ses mots pleins, tous.
+@@ -121,14 +141,313 @@ exigences_propres(attribut, L, Ph, Cs, _, [un_de(Alts)|Porteur]) :- !,
+     ;   Porteur = []
+     ).
+ exigences_propres(Type, L, Ph, _, _, Groupes) :-          % classe, genre, scène
+-    mots(Ph, Ws0), ( Type == classe -> defini(Ws0, Ws) ; Ws = Ws0 ),
+-    ( Type == scene -> segments(Ws, Ss) ; segments_complets(L, Ws, Ss) ),
+-    findall(A, ( member(S, Ss), unites(L, S, A0), genres(Type, A0, A), A \== [] ), As),
++    alternatives_par_segment(Type, L, Ph, _, _, Paires),
++    pairs_values(Paires, As),
+     As \== [],
+     (   Type == scene -> findall(un_de([A]), member(A, As), Groupes)      % une scène : tout ensemble
+     ;   Groupes = [un_de(As)]                                              % une classe, un genre : l'une des têtes
+     ).
+ 
++% alternatives_par_segment(+Type, +L, +Ph, -Mots, -Definis, -Paires) : Mots, tous les mots de la phrase lue ; Definis, ceux
++% que le libellé définit (pour une classe : après le dernier « : ») ; Paires, I-Alternative pour chaque segment I (au
++% numéro des segments de Definis) qui a des unités
++alternatives_par_segment(Type, L, Ph, Ws0, Ws, Paires) :-
++    mots(Ph, Ws0), ( Type == classe -> defini(Ws0, Ws) ; Ws = Ws0 ),
++    ( Type == scene -> segments(Ws, Ss) ; segments_complets(L, Ws, Ss) ),
++    findall(I-A, ( nth1(I, Ss, S), unites(L, S, A0), genres(Type, A0, A), A \== [] ), Paires).
++
++% --- La coordination des classes (docs/preuves/COORDINATION_DE_CLASSE.md) --------------------------------------------
++
++% coordonner_exigences(+Type, +L, +Ph, +Autres, +Union, -Exigences) : classe et genre : une coordination conjonctive donne un
++% groupe exigé par terme (R1), les segments juxtaposés hors de la coordination restant des alternatives de chaque terme (R4).
++% Sinon l'union est inchangée (R2, R4, abstentions de R3, régions de fréquence et de facultatif ; A11 : un genre qui a des
++% groupes hors de la partie propre, Autres non vide). Les raisons d'abstention ou d'incomplétude sont données par la
++% compilation en requêtes : une définition n'en a pas.
++coordonner_exigences(genre, _, _, [_|_], Exigences, Exigences) :- !.
++coordonner_exigences(Type, L, Ph, _, [un_de(_)], Exigences) :-
++    memberchk(Type, [classe, genre]),
++    alternatives_par_segment(Type, L, Ph, Ms, Ws, Paires),
++    analyser_coordination(L, Ms, Ws, conjonction(Termes, Hors), _),
++    findall(G, ( member(T, Termes), alternatives_des_segments(T, Paires, G), G \== [] ), Gs),
++    Gs = [_, _|_], !,
++    alternatives_des_segments(Hors, Paires, Juxtaposees),
++    findall(un_de(Alts), ( member(G, Gs), append(G, Juxtaposees, Alts) ), Exigences).
++coordonner_exigences(_, _, _, _, Exigences, Exigences).
++
++alternatives_des_segments(Is, Paires, Alts) :- findall(A, ( member(I, Is), memberchk(I-A, Paires) ), Alts).
++
++% groupes_de_la_partie_propre(+N, +L, +Type, -Union, -Coordonnes) : les groupes que la partie propre d'une classe ou d'un
++% genre donne à la définition : Union, lue en union ; Coordonnes, avec la coordination (Union si elle ne change rien ; la
++% règle A11, qui dépend des autres groupes de la définition, n'est pas appliquée ici : genre_hors_domaine/2)
++groupes_de_la_partie_propre(N, L, Type, Union, Coordonnes) :-
++    b_setval(definitions_langue, L),
++    (   libelles_lus:partie(N, L, 1, _, _, Ms, Ph) -> true ; existence_error(analyse_du_libelle, N-L) ),
++    exigences_propres(Type, L, Ph, [], Ms, Union),
++    coordonner_exigences(Type, L, Ph, [], Union, Coordonnes).
++
++% exigences_en_union(+N, +L, +Def, -Exigences) : les groupes de la définition Def de (N, L) avec la coordination relue en union,
++% comme avant le renforcement (le typage de K lit les têtes ici : R7). L'union est recalculée depuis la lecture du libellé
++% (libelles_lus doit être chargé) ; une définition dont les premiers groupes ne sont ni l'union ni la coordination recalculées
++% est une incohérence entre l'index et la lecture : une erreur, jamais un repli. Une définition d'un seul groupe n'a pas été
++% renforcée (un renforcement exige au moins deux groupes) : elle est rendue telle quelle.
++exigences_en_union(N, L, def(Type, Exige, _, _, _), Union) :-
++    (   Exige = [_] -> Union = Exige
++    ;   memberchk(Type, [classe, genre])
++    ->  groupes_de_la_partie_propre(N, L, Type, Propre, Coordonnes),
++        (   Coordonnes \== Propre, append(Coordonnes, Reste, Exige) -> append(Propre, Reste, Union)
++        ;   append(Propre, _, Exige) -> Union = Exige
++        ;   throw(error(definition_incoherente(N-L, Exige), context(definitions:exigences_en_union/4, _)))
++        )
++    ;   Union = Exige
++    ).
++
++% analyser_coordination(+L, +Mots, +Definis, -Conjonction, -Raisons) : la coordination des mots Definis, lue dans les chaînes
++% « conj » de l'analyse (Universal Dependencies). Mots : la phrase entière (rattachements, marqueurs, régions).
++% Conjonction :
++%   aucune                     rien à exiger : pas de chaîne conjonctive entre deux segments (R2, R4), ou abstention (R3)
++%   conjonction(Termes, Hors)  R1 : Termes, une liste (au moins deux) de listes de numéros de segments, un terme exigé chacune
++%                              (le segment d'un conjoint, puis ceux que l'analyse rattache sous lui : des alternatives à
++%                              l'intérieur du terme) ; Hors, les segments juxtaposés à la coordination (R4)
++% Raisons, triées, chacune rend la ligne partielle :
++%   portee_coordination_ambigue, coordination_sous_exception, coordination_figee    R3 : la suffisante ne change pas
++%   coordination_incomplete    Hors n'est pas vide, ou un terme a plus d'un segment : la conjonction lue n'est pas celle de
++%                              tous les termes de la liste
++%   coordination_non_analysee  un « and », « et », « & » qu'aucune chaîne conjonctive ne couvre des deux côtés
++%   coordination_sous_frequence  un « and », « et », « & » a un conjoint dans une région de fréquence ou de facultatif
++%                              (A13) : retrait seulement, la conjonction des autres termes n'en dépend pas
++% Un conjoint d'une région de fréquence ou de facultatif est retiré de sa chaîne : il n'est jamais exigé. Un segment marqué
++% (segments_marques/4) est juxtaposé à la coordination (Hors), de même qu'un segment qui ne dépend d'un terme qu'à travers
++% lui. Ni l'un ni les raisons ne dépendent du rattachement que l'analyse donne au segment marqué (A12, A13) : la liste lit
++% son coordinateur dans le texte, devant lui.
++% Les numéros sont ceux des segments de segments_de_base/2, donc de segments_complets/3.
++analyser_coordination(L, Ms, Ws, Conjonction, Raisons) :-
++    segments_de_base(Ws, Ss),
++    chaines_conjonctives(Ws, Toutes),
++    necessaire_separee:regions_facultatives(L, [phrase(Ms)], Facultatifs),
++    segments_marques(Ss, Toutes, Facultatifs, Marques),
++    chaines_hors_des_marques(L, Ws, Ss, Facultatifs, Marques, Toutes, Reduites),
++    include(chaine_entre_segments(Ss), Reduites, Chaines),
++    findall(R, ( member(C, Chaines), raison_d_abstention(L, Ms, Ws, C, R) ), Abstentions),
++    (   Chaines \== [], Abstentions == []
++    ->  termes_des_chaines(Ms, Ss, Chaines, Marques, Termes, Hors), Conjonction = conjonction(Termes, Hors)
++    ;   Conjonction = aucune
++    ),
++    findall(coordination_incomplete, incomplete(Conjonction), Incompletes),
++    coordinateurs_des_marques(L, Ws, Ss, Marques, AuxMarques),
++    findall(I, ( member(I-c(conj, _), AuxMarques) ), EtsDesMarques),
++    append(Facultatifs, EtsDesMarques, SousMarque),
++    findall(coordination_non_analysee, et_non_analyse(Ws, SousMarque, Toutes), NonAnalyses),
++    findall(coordination_sous_frequence,
++            once(sous_frequence(Ss, Facultatifs, Toutes, Marques, Chaines, EtsDesMarques)), SousFrequence),
++    append([Abstentions, Incompletes, NonAnalyses, SousFrequence], Raisons0), sort(Raisons0, Raisons).
++
++incomplete(conjonction(Termes, Hors)) :- once(( Hors \== [] ; member([_, _|_], Termes) )).
++
++% segments_marques(+Segments, +Chaines, +Facultatifs, -Numeros) : les segments sous une marque de fréquence ou de facultatif :
++% un conjoint ou tous les mots pleins de tête (ceux dont la tête est hors du segment, quelle qu'elle soit) sont dans la région,
++% et aucun conjoint hors de la région n'y est
++segments_marques(Ss, Chaines, Facultatifs, Marques) :-
++    findall(M, ( member(chaine(Membres, _), Chaines), member(M, Membres) ), Conjoints),
++    findall(I, ( nth1(I, Ss, S), segment_marque(S, Conjoints, Facultatifs) ), Marques).
++
++segment_marque(S, Conjoints, Facultatifs) :-
++    findall(I, member(mot(I, _, _, _, _, _, _, _, _), S), Is),
++    findall(I, ( member(I, Is), memberchk(I, Conjoints) ), Ici),
++    \+ ( member(I, Ici), \+ memberchk(I, Facultatifs) ),
++    (   Ici \== [] -> true
++    ;   findall(I, ( member(mot(I, F, _, _, _, H, _, _, _), S), \+ mot_ferme(F), alphabetique(F), \+ memberchk(H, Is) ),
++                Tetes),
++        Tetes \== [], subtract(Tetes, Facultatifs, [])
++    ).
++
++% chaines_hors_des_marques(+L, +Mots, +Segments, +Facultatifs, +Marques, +Chaines0, -Chaines) : les chaînes sans les mots des
++% régions ; un coordinateur d'une région, ou rattaché à un mot d'un segment marqué, ne dit rien de la liste : celle-ci lit
++% dans le texte le coordinateur qui précède un segment marqué, avec le dernier segment non marqué qui porte un de ses
++% conjoints
++chaines_hors_des_marques(L, Ws, Ss, Facultatifs, Marques, Toutes, Chaines) :-
++    findall(M, ( member(I, Marques), nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S) ), MotsMarques),
++    maplist(sans_les_marques(Ws, Facultatifs, MotsMarques), Toutes, Reduites),
++    coordinateurs_des_marques(L, Ws, Ss, Marques, AuxMarques),
++    findall(P-K, ( member(I, Marques), nth1(I, Ss, S), delimiteurs_avant(Ws, S, Ds),
++                   member(D, Ds), D = mot(Id, _, _, _, _, _, _, _, _), \+ memberchk(Id, Facultatifs),
++                   memberchk(Id-K, AuxMarques), segment_porteur_avant(Ss, Marques, Reduites, I, P) ), Ajouts),
++    maplist(avec_les_ajouts(Ss, Ajouts), Reduites, Chaines).
++
++sans_les_marques(Ws, Facultatifs, MotsMarques, chaine(Membres0, _), chaine(Membres, Ks)) :-
++    subtract(Membres0, Facultatifs, Membres),
++    findall(M, ( member(M, Ws), M = mot(I, _, _, _, _, H, _, _, _),
++                 \+ memberchk(I, Facultatifs), \+ memberchk(H, MotsMarques) ), Libres),
++    coordinateurs(Libres, Ws, Membres0, Ks).
++
++segment_porteur_avant(Ss, Marques, Chaines, I, P) :-
++    findall(J, ( member(chaine(Membres, _), Chaines), member(M, Membres), segment_du_mot(Ss, M, J), J < I,
++                 \+ memberchk(J, Marques) ), Js),
++    max_list(Js, P).
++
++avec_les_ajouts(Ss, Ajouts, chaine(Membres, Ks0), chaine(Membres, Ks)) :-
++    findall(K, ( member(P-K, Ajouts), once(( member(M, Membres), segment_du_mot(Ss, M, P) )) ), Plus),
++    append(Ks0, Plus, Ks).
++
++% coordinateurs_des_marques(+L, +Mots, +Segments, +Marques, -Paires) : Id-c(Nature, Lemme) pour les coordinateurs écrits
++% devant ou après un segment marqué ; le « ou » de « with or without », « or not » est le marqueur, pas un coordinateur
++coordinateurs_des_marques(L, Ws, Ss, Marques, Paires) :-
++    findall(Id-c(Nature, Lemme),
++            ( member(I, Marques), ( J = I ; J is I + 1 ), nth1(J, Ss, S), delimiteurs_avant(Ws, S, Ds),
++              member(mot(Id, F, _, C, Fs, H, D, P, E), Ds), \+ marqueur_d_option(L, Ws, Id),
++              nature_du_coordinateur(Ws, mot(Id, F, F, C, Fs, H, D, P, E), Nature, Lemme) ), Paires0),
++    sort(Paires0, Paires).
++
++% les séparateurs de segments écrits juste devant le segment
++delimiteurs_avant(Ws, [mot(I, _, _, _, _, _, _, _, _)|_], Ds) :- I0 is I - 1, delimiteurs_jusqu_a(Ws, I0, Ds).
++delimiteurs_jusqu_a(Ws, I, Ds) :-
++    (   memberchk(mot(I, F, L, C, Fs, H, D, P, E), Ws), downcase_atom(F, W), separateur_de_segments(W)
++    ->  Ds = [mot(I, F, L, C, Fs, H, D, P, E)|Ds1], I0 is I - 1, delimiteurs_jusqu_a(Ws, I0, Ds1)
++    ;   Ds = []
++    ).
++
++marqueur_d_option(L, Ws, I) :-
++    memberchk(mot(I, F, _, _, _, _, _, _, _), Ws), downcase_atom(F, Fm),
++    I1 is I + 1, memberchk(mot(I1, G, _, _, _, _, _, _, _), Ws), downcase_atom(G, Gm),
++    (   necessaire_separee:avec_ou_sans(L, [_, Fm, Gm]) -> true ; necessaire_separee:ou_non(L, [Fm, Gm]) ).
++
++% A13 : un « et » a un conjoint sous une marque : une chaîne conjonctive entre deux segments en a un dans la région ; un
++% segment marqué est mis à part d'une coordination lue ; ou un « et » est écrit devant ou après un segment marqué
++sous_frequence(Ss, Facultatifs, Toutes, _, _, _) :-
++    member(Chaine, Toutes), chaine_entre_segments(Ss, Chaine), Chaine = chaine(Membres, _),
++    member(M, Membres), memberchk(M, Facultatifs).
++sous_frequence(_, _, _, [_|_], [_|_], _).
++sous_frequence(_, _, _, _, _, [_|_]).
++
++% un coordinateur conjonctif du texte, hors des régions facultatives et non écrit à côté d'un segment marqué (A13), qu'aucune
++% chaîne à coordinateur conjonctif ne couvre : aucune n'a de conjoint avant lui et de conjoint après lui
++et_non_analyse(Ws, SousMarque, Chaines) :-
++    member(mot(I, F, _, _, _, _, _, _, _), Ws), downcase_atom(F, Fm), memberchk(Fm, [and, et, '&']),
++    \+ memberchk(I, SousMarque),
++    \+ suivi_de_barre_ou(Ws, I),
++    \+ ( member(chaine(Membres, Ks), Chaines), memberchk(c(conj, _), Ks),
++          once(( member(A, Membres), A < I )), once(( member(B, Membres), B > I )) ),
++    !.
++
++% « and / or », « et / ou » en trois jetons
++suivi_de_barre_ou(Ws, I) :-
++    I1 is I + 1, I2 is I + 2, memberchk(mot(I1, '/', _, _, _, _, _, _, _), Ws),
++    memberchk(mot(I2, O, _, _, _, _, _, _, _), Ws), downcase_atom(O, Om), memberchk(Om, [or, ou]).
++
++% une chaîne : chaine(Membres, Coordinateurs) ; Membres, les numéros (triés) des conjoints ; Coordinateurs, les
++% c(Nature, Lemme) de ses « cc » (Nature : conj | disj). La tête d'une chaîne n'est ni une conjonction ni une ponctuation
++% (« and/or » : « or » est analysé comme un conjoint de « and »)
++chaines_conjonctives(Ws, Chaines) :-
++    findall(H-I, ( member(mot(I, _, _, _, _, H, D, _, _), Ws), relation_ud(D, conj),
++                   memberchk(mot(H, _, _, Ch, _, _, _, _, _), Ws), \+ memberchk(Ch, ['CCONJ', 'PUNCT', 'SYM']) ), Aretes),
++    findall(N, ( member(H-I, Aretes), ( N = H ; N = I ) ), Ns0), sort(Ns0, Ns),
++    composantes_conjointes(Ns, Aretes, Ensembles),
++    findall(chaine(E, Ks), ( member(E, Ensembles), coordinateurs(Ws, Ws, E, Ks) ), Chaines).
++
++relation_ud(D, R) :- atom(D), ( D == R -> true ; atom_concat(R, ':', P), atom_concat(P, _, D) ).
++
++composantes_conjointes([], _, []).
++composantes_conjointes([N|Ns], As, [C|Cs]) :-
++    fermeture_conjointe(As, [N], C), subtract(Ns, C, Reste), composantes_conjointes(Reste, As, Cs).
++fermeture_conjointe(As, C0, C) :-
++    findall(Y, ( member(X, C0), ( member(X-Y, As) ; member(Y-X, As) ), \+ memberchk(Y, C0) ), Ys0), sort(Ys0, Ys),
++    ( Ys == [] -> msort(C0, C) ; append(C0, Ys, C1), fermeture_conjointe(As, C1, C) ).
++
++% les « cc » des membres parmi les mots Candidats (Ws : tous les mots, pour « and / or »)
++coordinateurs(Candidats, Ws, Membres, Ks) :-
++    findall(c(Nature, Lemme),
++            ( member(M, Candidats), M = mot(_, _, _, _, _, H, D, _, _), relation_ud(D, cc), memberchk(H, Membres),
++              nature_du_coordinateur(Ws, M, Nature, Lemme) ), Ks).
++
++% « and/or », « et/ou » : une disjonction inclusive (R2)
++nature_du_coordinateur(Ws, mot(I, F, L, _, _, _, _, _, _), Nature, Lemme) :-
++    downcase_atom(F, Fm), downcase_atom(L, Lemme),
++    (   memberchk(Fm, ['and/or', 'et/ou']) -> Nature = disj
++    ;   memberchk(Lemme, [and, et, '&'])
++    ->  ( suivi_de_barre_ou(Ws, I) -> Nature = disj ; Nature = conj )
++    ;   memberchk(Lemme, [or, ou]) -> Nature = disj
++    ).
++
++% une chaîne ne change quelque chose que si elle a un coordinateur conjonctif et des conjoints dans deux segments au moins
++chaine_entre_segments(Ss, chaine(Membres, Ks)) :-
++    memberchk(c(conj, _), Ks),
++    findall(I, ( member(M, Membres), segment_du_mot(Ss, M, I) ), Is0), sort(Is0, [_, _|_]).
++
++segment_du_mot(Ss, M, I) :- nth1(I, Ss, S), memberchk(mot(M, _, _, _, _, _, _, _, _), S), !.
++
++% R1 et R4 : un terme par segment qui porte un conjoint ; un autre segment va sous le terme dont il dépend (le premier
++% conjoint rencontré en remontant ses têtes), sinon il est juxtaposé à la coordination. A12 : un segment marqué est
++% juxtaposé, et la remontée s'arrête à ses mots
++termes_des_chaines(Ms, Ss, Chaines, Marques, Termes, Hors) :-
++    findall(M, ( member(chaine(Membres, _), Chaines), member(M, Membres) ), Conjoints0), sort(Conjoints0, Conjoints),
++    findall(I, ( member(M, Conjoints), segment_du_mot(Ss, M, I) ), Is0), sort(Is0, Requis),
++    findall(M, ( member(I, Marques), nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S) ), Barrieres),
++    findall(I-T, ( nth1(I, Ss, S), \+ memberchk(I, Requis), \+ memberchk(I, Marques),
++                   terme_englobant(Ms, Ss, Conjoints, Barrieres, S, T) ), Sous),
++    findall([J|Js], ( member(J, Requis), findall(I, member(I-J, Sous), Js) ), Termes),
++    findall(I, ( nth1(I, Ss, _), \+ memberchk(I, Requis), \+ memberchk(I-_, Sous) ), Hors).
++
++terme_englobant(Ms, Ss, Conjoints, Barrieres, S, J) :-
++    findall(I, member(mot(I, _, _, _, _, _, _, _, _), S), Is),
++    member(mot(_, _, _, C, _, H, _, _, _), S), C \== 'PUNCT', \+ memberchk(H, Is),
++    conjoint_au_dessus(Ms, Conjoints, Barrieres, H, [], M), segment_du_mot(Ss, M, J), !.
++
++conjoint_au_dessus(Ms, Conjoints, Barrieres, H, Vus, M) :-
++    H \== 0, \+ memberchk(H, Vus), \+ memberchk(H, Barrieres),
++    (   memberchk(H, Conjoints) -> M = H
++    ;   memberchk(mot(H, _, _, _, _, H2, _, _, _), Ms), conjoint_au_dessus(Ms, Conjoints, Barrieres, H2, [H|Vus], M)
++    ).
++
++% R3 : les trois cas d'abstention
++raison_d_abstention(_, _, _, chaine(_, Ks), portee_coordination_ambigue) :-
++    memberchk(c(disj, _), Ks).
++raison_d_abstention(_, Ms, _, chaine(Membres, _), coordination_sous_exception) :-
++    sous_marqueur(Ms, Membres).
++raison_d_abstention(L, _, Ws, chaine(Membres, Ks), coordination_figee) :-
++    coordination_figee(L, Ws, Membres, Ks).
++
++% (b) R3 : les marqueurs d'exception et de comparaison, une classe grammaticale fermée (spécification de la coordination
++% des classes, § 2, R3 b, et amendement A5) ; aucun mot plein. Une locution est écrite avec des espaces
++marqueurs_d_exception([than, except, but, que, sauf, 'excepté', hormis, 'à part']).
++
++% la coordination dépend d'un marqueur (le pronom « que » n'en est pas un) : il porte sur l'un des conjoints, ou il précède
++% la coordination et porte sur un mot qui la domine. Une locution porte par son dernier mot, qui peut lui-même la dominer
++sous_marqueur(Ms, Membres) :-
++    marqueurs_d_exception(Marqueurs), Membres = [Premier|_],
++    member(Marqueur, Marqueurs), atomic_list_concat(Formes, ' ', Marqueur),
++    occurrence_du_marqueur(Ms, Formes, mot(I, _, _, C, _, H, D, _, _)), C \== 'PRON',
++    porte_sur(Ms, D, H, Cible),
++    (   memberchk(Cible, Membres) -> true
++    ;   I < Premier, ( A = Cible ; Formes = [_, _|_], A = I ), member(M, Membres), domine(Ms, A, M, [])
++    ), !.
++
++% les mots consécutifs de Ms qui ont ces formes ; Dernier, le dernier d'entre eux
++occurrence_du_marqueur(Ms, Formes, Dernier) :-
++    append(_, Suite, Ms), prefixe_de_formes(Formes, Suite, Dernier).
++prefixe_de_formes([F|Fs], [M|Ms], Dernier) :-
++    M = mot(_, F0, _, _, _, _, _, _, _), downcase_atom(F0, F1), elision_retiree(F1, F),
++    ( Fs == [] -> Dernier = M ; prefixe_de_formes(Fs, Ms, Dernier) ).
++% « autre que » : le second mot d'une locution figée porte par sa tête
++porte_sur(Ms, D, H, Cible) :-
++    (   relation_ud(D, fixed), memberchk(mot(H, _, _, _, _, H2, D2, _, _), Ms) -> porte_sur(Ms, D2, H2, Cible) ; Cible = H ).
++domine(Ms, A, M, Vus) :-
++    M \== 0, \+ memberchk(M, Vus), memberchk(mot(M, _, _, _, _, H, _, _, _), Ms), H \== 0,
++    ( H == A -> true ; domine(Ms, A, H, [M|Vus]) ).
++
++% (c) R3 : « X and Y » est une entrée composée de la ressource lexicale (WordNet en anglais, WOLF en français), pour deux
++% conjoints consécutifs de la chaîne, formes ou lemmes
++coordination_figee(L, Ws, Membres, Ks) :-
++    append(_, [A, B|_], Membres),
++    memberchk(mot(A, FA, LA, _, _, _, _, _, _), Ws), memberchk(mot(B, FB, LB, _, _, _, _, _, _), Ws),
++    member(c(conj, K), Ks), conjonction_lexicale(L, K, Et),
++    forme_ou_lemme(FA, LA, X), forme_ou_lemme(FB, LB, Y),
++    atomic_list_concat([X, Et, Y], ' ', P),
++    entree_lexicale(L, P), !.
++conjonction_lexicale(en, K, Et) :- ( K == '&' -> member(Et, ['&', and]) ; Et = K ).
++conjonction_lexicale(fr, K, Et) :- ( K == '&' -> member(Et, ['&', et]) ; Et = K ).
++forme_ou_lemme(F, Lm, X) :- ( X = F ; downcase_atom(F, X) ; X = Lm ; downcase_atom(Lm, X) ).
++entree_lexicale(en, P) :- wordnet:s(_, _, P, _, _, _), !.
++entree_lexicale(fr, P) :- ressources:wolf(_, P), !.
++
+ % dans un libellé de genre, les mots de la représentation sont des prédicats sur l'œuvre
+ genres(genre, A0, A) :- !, maplist(genre_unite, A0, A).
+ genres(_, A, A).
+@@ -239,20 +558,25 @@ propre(mot(_, F, _, _, _, _, _, _, _)) :- sub_atom(F, 0, 1, _, C), char_type(C,
+ segments(Ms, Ss) :- segments_(Ms, [], Ss0), exclude(==([]), Ss0, Ss).
+ segments_([], Acc, [S]) :- reverse(Acc, S).
+ segments_([M|Ms], Acc, [S|Ss]) :-
+-    M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, W), memberchk(W, [',', ';', and, or, et, ou, '&']), !,
++    M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, W), separateur_de_segments(W), !,
+     reverse(Acc, S), segments_(Ms, [], Ss).
+ segments_([M|Ms], Acc, Ss) :- segments_(Ms, [M|Acc], Ss).
+ 
++separateur_de_segments(W) :- memberchk(W, [',', ';', and, or, et, ou, '&']).
++
+ % Les segments d'une énumération, lus de la façon la plus exigeante quand la coordination est ambiguë (sûr d'abord) :
+ %   - un segment « e.g. … » (un exemple) n'est pas une alternative ;
+ %   - un segment sans nom (« two », « miraculous ») n'est pas une alternative : il se joint au segment suivant (au
+ %     précédent s'il est le dernier) ;
+ %   - un segment elliptique reprend le contexte partagé (distribuer/3).
+ segments_complets(L, Ws, Ss) :-
++    segments_de_base(Ws, Ss2),
++    distribuer(L, Ss2, Ss).
++% les segments avant la reprise du contexte partagé : un à un ceux de segments_complets/3, sans mot emprunté
++segments_de_base(Ws, Ss) :-
+     segments(Ws, Ss0),
+     exclude(segment_exemple, Ss0, Ss1),
+-    joindre_sans_nom(Ss1, Ss2),
+-    distribuer(L, Ss2, Ss).
++    joindre_sans_nom(Ss1, Ss).
+ 
+ segment_exemple([mot(_, E, _, _, _, _, _, _, _), mot(_, '.', _, _, _, _, _, _, _), mot(_, G, _, _, _, _, _, _, _)|_]) :-
+     downcase_atom(E, e), downcase_atom(G, g), !.
+diff --git a/oedipamaas/socle/necessaire_separee.pl b/oedipamaas/socle/necessaire_separee.pl
+index c55b2d96..b1a9651d 100644
+--- a/oedipamaas/socle/necessaire_separee.pl
++++ b/oedipamaas/socle/necessaire_separee.pl
+@@ -36,9 +36,13 @@
+                                            formule de N0 ; F la formule de N, ou l'atome aucune ; Limites triées, sans doublon ;
+                                            Info = info(Causes, NbTop, NbOu) pour la mesure (affiner_formule/7)
+       coupes_des_marques(+N, +L, +Net, +Marques, -Alts)   les positions de coupe des marques alternative(_)
++      regions_facultatives(+Langue, +Ph, -Ids)            les mots (indices dans la première phrase de Ph) des régions de fréquence et
++                                           d'option, telles que la règle les calcule, quel que soit le palier actif. Lecture seule : la
++                                           coordination des classes n'y exige aucun conjoint (docs/preuves/COORDINATION_DE_CLASSE.md)
+     Une anomalie (exception, N non bien formée) laisse la ligne telle quelle et s'écrit sur la sortie d'erreur : elle n'est jamais tue.
+ */
+-:- module(necessaire_separee, [ affiner_compilation/2, affiner_formule/6, affiner_formule/7, affiner_ligne/6, coupes_des_marques/5, paliers_actifs/1 ]).
++:- module(necessaire_separee, [ affiner_compilation/2, affiner_formule/6, affiner_formule/7, affiner_ligne/6, coupes_des_marques/5, paliers_actifs/1,
++                                regions_facultatives/3 ]).
+ :- encoding(utf8).
+ :- use_module(library(lists)).
+ :- use_module(library(apply)).
+@@ -297,6 +301,18 @@ effets_proposition(L, Ws, Coupes, E) :-
+     ;   effet_conjonction(L, Ws, N, Claimed, Coupes, E)
+     ).
+ 
++% regions_facultatives(+L, +Ph, -Ids) : l'union des régions de fréquence (F) et d'option (O) des propositions de la première phrase ;
++% Ids : les indices des mots, triés. Les alternatives (A) n'en sont pas : « or » est une disjonction, lue comme telle ailleurs.
++regions_facultatives(L, Ph, Ids) :-
++    must_be(oneof([en, fr]), L),
++    propositions(Ph, Props),
++    findall(I, ( member(Ws, Props), effets_proposition(L, Ws, [], E), region_facultative(E, Rs), member(1-I, Rs) ), Ids0),
++    sort(Ids0, Ids).
++
++region_facultative(reg(Ids, _, Cause), Ids) :- cause_facultative(Cause).
++cause_facultative(frequence(_, _)).
++cause_facultative(option(_)).
++
+ % --- Les options (O) : « with or without X », « or not », « not necessarily », « at will » ---
+ 
+ options(L, Ws, N, Cl, E) :-
+diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
+index b2435d38..5cfe436e 100644
+--- a/oedipamaas/socle/requetes_iconclass.pl
++++ b/oedipamaas/socle/requetes_iconclass.pl
+@@ -78,11 +78,25 @@
+     notes limite_necessaire(R) (analyse_corrigee:note/1) quand la portée d'un marqueur est incertaine.
+     Une note de compilation (renforcement:note_de_compilation/1) est une note d'analyse (analyse_corrigee:note/1, liste fermée,
+     inchangée) ou une note de renforcement renforcee(Regle) (F-28, Q1 ; renforcement.pl ; docs/RENFORCEMENT_SUFFISANTE.md, R1) : elle
+-    ne rend pas la compilation partielle. Aucune partie de ce module n'émet renforcee/1 (le registre des règles est vide) ; si une
+-    raison finale en porte une dont la règle n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
++    ne rend pas la compilation partielle. La seule règle émise par ce module est coordination_de_classe (ci-dessous) ; si une
++    raison finale porte une règle qui n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
+     (R3), il ne la rend ni compilee ni partielle en silence. Au codage une compilation renforcée est au plus etablissable (R4).
++
++    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md). Une coordination conjonctive du libellé
++    (chaîne « conj » dont un coordinateur est and, et ou &) exige chacun de ses termes dans la suffisante ; la nécessaire reste
++    l'union. La compilation décrite ci-dessus, gardes comprises, se fait sur l'union ; la coordination est appliquée en dernier
++    (compiler/3 : appliquer_coordination/3 ; compiler_avec_voisins/3 et compiler_tout.pl : corriger_coordination/3, après les étapes
++    d'ensemble). Portée douteuse (coordinateurs mêlés, marqueur d'exception, expression figée de la ressource lexicale) : la
++    suffisante est inchangée et la ligne est partielle (portee_coordination_ambigue, coordination_sous_exception,
++    coordination_figee). La ligne est aussi partielle quand la conjonction lue n'est pas celle de tous les termes (segments
++    juxtaposés ou rattachés sous un conjoint, terme sans lecture : coordination_incomplete) et quand un « et » n'est couvert par
++    aucune chaîne conjonctive (coordination_non_analysee). Les conjoints d'une région de fréquence ou de facultatif ne sont
++    jamais exigés : leur segment est juxtaposé à la coordination, et la ligne est partielle (coordination_sous_frequence). Un
++    genre dont la définition a des unités hors de la partie propre (aspects, héritage, parenthèses) est entièrement hors
++    domaine. Rien ne s'applique à une ligne non_prise_en_charge ou invalide.
+ */
+-:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
++:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, version_union/3,
++                                corriger_coordination/3, controler_morphologie/0, lecture_corrigee/3 ]).
+ :- encoding(utf8).
+ :- use_module(library(lists)).
+ :- use_module(library(apply)).
+@@ -101,18 +115,89 @@
+ :- use_module(empreinte_code, []).
+ 
+ compiler(N, L, Compilation) :-
+-    compiler_brute(N, L, C0),
+-    necessaire_separee:affiner_compilation(C0, Compilation),        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
++    compiler_sans_coordination(N, L, C0, Coordination),
++    appliquer_coordination(Coordination, C0, Compilation),          % docs/preuves/COORDINATION_DE_CLASSE.md
+     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+     renforcement:controler_raisons(Raisons).                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
+ 
++% compiler_sans_coordination(+N, +L, -Compilation, -Coordination) : la compilation avec l'union des classes, sur laquelle les
++% gardes et les étapes d'ensemble décident comme avant, et la coordination à appliquer ensuite (corriger_coordination/3).
++% Coordination : aucune | appliquer(Suffisante, Raisons), Suffisante = inchangee | renforcee(Formule). Réservé aux traitements d'ensemble : compiler/3 et
++% compiler_avec_voisins/3 sont les interfaces d'une ligne.
++compiler_sans_coordination(N, L, Compilation, Coordination) :-
++    compiler_brute(N, L, C0),
++    necessaire_separee:affiner_compilation(C0, C1),                 % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
++    separer_coordination(C1, Compilation, Coordination),
++    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
++    renforcement:controler_raisons(Raisons).
++
++% compiler_brute/3 rend la coordination à appliquer comme un marqueur privé coordination(C), dernière des raisons
++separer_coordination(compilation(N, L, T, S, Ne, St, Rs0, Fa), compilation(N, L, T, S, Ne, St, Rs, Fa), Coordination) :-
++    extraire_coordination(Rs0, Coordination, Rs).
++
++% version_union(+Compilation, -Union, -Coordination) : d'une compilation rendue par compiler/3, la compilation sur l'union et la
++% coordination à appliquer après les étapes d'ensemble. compiler/3 ne change une ligne qu'en y laissant la note
++% renforcee(coordination_de_classe) ou une raison de la coordination : seules ces lignes sont recompilées
++version_union(C, Union, Coordination) :-
++    C = compilation(N, L, _, _, _, _, Raisons, _),
++    (   member(R, Raisons), marque_de_coordination(R)
++    ->  compiler_sans_coordination(N, L, Union, Coordination)
++    ;   Union = C, Coordination = aucune
++    ).
++marque_de_coordination(renforcee(coordination_de_classe)).
++marque_de_coordination(portee_coordination_ambigue).
++marque_de_coordination(coordination_sous_exception).
++marque_de_coordination(coordination_figee).
++marque_de_coordination(coordination_incomplete).
++marque_de_coordination(coordination_non_analysee).
++marque_de_coordination(coordination_sous_frequence).
++
++% corriger_coordination(+Compilations0, +Coordinations, -Compilations) : la dernière étape d'ensemble : la coordination de
++% chaque ligne, puis C8 et C9 une seconde fois sur les suffisantes changées (docs/RENFORCEMENT_SUFFISANTE.md, § 2, R6 : les
++% corrections s'appliquent après un renforcement). Les raisons déjà acquises sur l'union restent : une ligne n'y gagne jamais
++% « compilee » (une collision ou une divergence que le renforcement ferait disparaître est gardée). L'appelant contrôle
++% ensuite les raisons finales (renforcement:controler_compilations/1), avant de rendre ou d'écrire la liste
++corriger_coordination(Cs0, Coordinations, Cs) :-
++    maplist(appliquer_coordination, Coordinations, Cs0, Cs1),
++    (   memberchk(appliquer(renforcee(_), _), Coordinations)
++    ->  fidelite:corriger_voisinage(Cs1, Cs2),
++        maplist(ajouter_raisons_nouvelles, Cs1, Cs2, Cs)
++    ;   Cs = Cs1
++    ).
++ajouter_raisons_nouvelles(compilation(N, L, T, S, Ne, _, Rs1, Fa), compilation(N, L, T, S, Ne, St, Rs2, Fa),
++                          compilation(N, L, T, S, Ne, St, Rs, Fa)) :-
++    subtract(Rs2, Rs1, Neuves), append(Rs1, Neuves, Rs).
++
++% appliquer_coordination(+Coordination, +Compilation0, -Compilation) : ne touche que les lignes compilee et partielle (une
++% ligne non prise en charge ou invalide ne change pas, sans note ni raison). R5 : la suffisante renforcée porte la note
++% renforcee(coordination_de_classe) et ne change pas à elle seule le statut. Toute raison de la coordination (R3, incomplétude,
++% « et » non analysé) rend la ligne partielle et s'ajoute, même à une ligne déjà partielle
++appliquer_coordination(aucune, C, C).
++appliquer_coordination(appliquer(Suffisante, Ra), C0, C) :-
++    C0 = compilation(N, L, T, S0, Ne, St0, Rs0, Fa0),
++    (   memberchk(St0, [compilee, partielle])
++    ->  renforcer(Suffisante, N-L, T, S0, Fa0, S, Fa, Notes),
++        ( Ra == [] -> St = St0 ; St = partielle ),
++        append([Rs0, Notes, Ra], Rs),
++        C = compilation(N, L, T, S, Ne, St, Rs, Fa)
++    ;   C = C0
++    ).
++
++renforcer(inchangee, _, _, S, Fa, S, Fa, []).
++renforcer(renforcee(F), Ligne, T, S0, _, requete(Id, F), Fa, [renforcee(coordination_de_classe)]) :-
++    (   S0 = requete(Id, _), requetes:bien_formee(requete(Id, F), []) -> true
++    ;   throw(error(coordination_mal_formee(Ligne, S0-F), context(appliquer_coordination/3, _)))
++    ),
++    famille(T, F, Fa).
++
+ % compiler_sans_garde_l11s(+N, +L, -Compilation) : INTERNE (non exporté ; appelé par fidelite:lever_verbes_seuls/3, qui décide B4 sur l'ensemble et ne
+ % l'appelle que pour une ligne qui vérifie B1 à B3 et n'a aucune collision). compiler/3 SANS la garde evenement_sans_participant(V) (L11s, lot 1),
+ % levée seulement si la suffisante est exactement evenement(v(V), Lemme) pour le verbe seul de la lecture (B3, fidelite:verbe_seul/3). Sans B4
+ % vérifié, ne jamais l'appeler : il lève la garde sans collision. R3 (renforcement:controler_raisons/1) vaut aussi pour ce chemin.
+ compiler_sans_garde_l11s(N, L, Compilation) :-
+     compiler_brute(N, L, [l11s], C0),
+-    necessaire_separee:affiner_compilation(C0, Compilation),
++    necessaire_separee:affiner_compilation(C0, C1),
++    separer_coordination(C1, Compilation, _),      % sur l'union, comme les lignes de l'ensemble : corriger_coordination/3 applique
+     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+     renforcement:controler_raisons(Raisons).
+ 
+@@ -123,7 +208,8 @@ retirer_recuperations(_, Rs0, Rs) :- fidelite:sans_recuperation(Rs0, Rs).
+ % compiler_brute(+N, +L, -Compilation) : la compilation sans la séparation de Nec (F-5 (a)), sans garde levée
+ compiler_brute(N, L, C) :- compiler_brute(N, L, [], C).
+ 
+-% compiler_brute(+N, +L, +Levees, -Compilation) : Levees = [] ou [l11s] (lot 1) ; les notes recuperee(_) d'une ligne qui n'est pas compilee sont retirées
++% compiler_brute(+N, +L, +Levees, -Compilation) : Levees = [] ou [l11s] (lot 1) ; les notes recuperee(_) d'une ligne qui n'est pas compilee sont
++% retirées ; la compilation est sur l'union des classes, et un marqueur coordination(C) suit les raisons s'il y a une coordination à appliquer
+ compiler_brute(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+     compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons0, Famille)),
+     retirer_recuperations(Statut, Raisons0, Raisons).
+@@ -134,29 +220,36 @@ compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons
+     b_setval(definitions_langue, L),
+     b_setval(gardes_levees, Levees),                        % lot 1 : [] ou [l11s] (compiler_sans_garde_l11s/3)
+     (   pas_pris_en_charge(N, Type0, R)
+-    ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [R], Famille = Type0-aucune
+-    ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs00), E, ( Rs00 = [exception(E)], F = aucune, Type = Type0 ))
+-    ->  partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
+-        (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
++    ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons1 = [R], Famille = Type0-aucune,
++        Coordination = aucune
++    ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs000), E, ( Rs000 = [exception(E)], F = aucune, Type = Type0 ))
++    ->  extraire_coordination(Rs000, Coordination, Rs00),
++        partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
++        (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons1 = Rs0, Famille = Type-aucune
+         ;   S0 = requete(N, F), N0 = requete(N, Fn),
+             requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
+             append([Es, Esn], Ef),
+             Famille0 = Type,
+             decision_de_statut(Ef, Rs0, Decision),
+-            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
+-            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
++            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons1), Suff = S0, Nec = N0
++            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons1 = Rs0, Suff = S0, Nec = N0
+             ;   Decision == corriger                                         % compilee jusqu'ici : les corrections conservatrices
+             ->  corrections_conservatrices(N, L, Type, F, Nv0, Nv),
+-                statut_apres_corrections(Nv, Rs0, Statut, Raisons),
++                statut_apres_corrections(Nv, Rs0, Statut, Raisons1),
+                 (   Statut == non_prise_en_charge -> Suff = aucune, Nec = aucune        % C7 : jamais une requête
+                 ;   Suff = S0, Nec = N0
+                 )
+-            ;   Statut = partielle, Raisons = Rs0, Suff = S0, Nec = N0
++            ;   Statut = partielle, Raisons1 = Rs0, Suff = S0, Nec = N0
+             ),
+             (   Suff == aucune -> Famille = Famille0-aucune ; famille(Type, F, Famille) )
+         )
+-    ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons = [echec], Famille = Type0-aucune
+-    ).
++    ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons1 = [echec], Famille = Type0-aucune,
++        Coordination = aucune
++    ),
++    (   Coordination == aucune -> Raisons = Raisons1 ; append(Raisons1, [coordination(Coordination)], Raisons) ).
++
++extraire_coordination(Rs0, Coordination, Rs) :-
++    (   select(coordination(Coordination), Rs0, Rs) -> true ; Coordination = aucune, Rs = Rs0 ).
+ 
+ % decision_de_statut(+Mal_formees, +Raisons, -Decision) : la décision de statut de compiler/3 avant les corrections conservatrices, sur les
+ % raisons (sans les « nouvelle(_) ») d'une requête qui existe. Prédicat pur (sans base), point d'injection des tests de branchement.
+@@ -257,7 +350,9 @@ compiler_(N, L, genre, genre, F, F, Rs) :- !,
+     sort(Gs0, Gs), Gs \== [], ou_ou_un(Gs, F),
+     % C3 : seuls les mots de genre sont des prédicats sur l'œuvre ; tout autre mot plein (ou nom) est une condition de figuration
+     % (le sujet du genre, « portraits of Christ ») que genre/1 n'exprime pas
+-    garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rs).
++    garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rc3),
++    coordination_de_genre(N, L, Ex, F, Coordination),
++    append(Rc3, Coordination, Rs).
+ compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
+     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
+     graphe_requete(Fs, Ph, all, Cs0, Ra0),
+@@ -275,7 +370,8 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
+                        heritage(N, L, Cs0, Cs1), liens_apres_heritage(Cs0, Cs1, Rh), append(Ra0, Rh, Ra) ), Alts0),
+     Alts0 \== [], tete_partagee_a_droite(L, Alts0, Alts),
+     findall(Fa, ( member(Cs-_-_, Alts), et_ou_un(Cs, Fa) ), Fas), ou_ou_un(Fas, F0),
+-    aspects(N, L, Gs, Rg), ( Gs == [] -> F = F0 ; append([F0], Gs, Fg), F = et(Fg) ),
++    aspects(N, L, Gs, Rg), avec_aspects(F0, Gs, F),
++    coordination_de_classe(L, Ws0, Ws, Ss, Alts, Gs, F, Coordination),
+     parentheses_non_lues(N, L, Rp),
+     findall(Fn1, ( member(Cs-_-_, Alts), necessaire(Cs, Fn1) ), Fns), ou_ou_un(Fns, Fn),
+     findall(R, ( member(_-Ra-_, Alts), member(R, Ra) ), Rs00),
+@@ -290,7 +386,95 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
+     (   F0 = ou(_) -> garde(c1, fidelite:union_non_resolue(N, L, SsTous, Termes), coordination_non_resolue(Termes), Rc1) ; Rc1 = [] ),
+     % C5 : le contexte avant le dernier « : » n'est abandonné que si le terme défini en est un hyponyme
+     garde(c5, fidelite:contexte_coupe(L, Ws0, SsTous), contexte_coupe, Rc5),
+-    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv], Rs2), sort(Rs2, Rs).
++    append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv], Rs2), sort(Rs2, Rs5),
++    append(Rs5, Coordination, Rs).
++
++avec_aspects(F0, [], F0) :- !.
++avec_aspects(F0, Gs, et([F0|Gs])).
++
++% --- La coordination des classes et des genres (D1, étape 0 ; docs/preuves/COORDINATION_DE_CLASSE.md) -------------------
++%
++% La suffisante d'union reste la requête des gardes ; la coordination à appliquer est rendue comme un marqueur
++% coordination(C) parmi les raisons de compiler_/7 (extraire_coordination/3) : [] sans changement.
++
++% coordination_de_classe(+L, +Mots, +Definis, +Segments, +Alternatives, +Aspects, +SuffisanteUnion, -Marqueur) :
++% Segments, les segments distribués (un à un ceux que numérote definitions:analyser_coordination/5) ; Alternatives, les
++% Conditions-Raisons-Segment lues
++coordination_de_classe(L, Ms, Ws, Ss, Alts, Gs, F, Marqueur) :-
++    definitions:analyser_coordination(L, Ms, Ws, Conjonction, Ra0),
++    findall(I-Fa, ( member(Cs-_-S, Alts), nth1(I, Ss, S0), S0 == S, et_ou_un(Cs, Fa) ), Paires),
++    suffisante_de_classe(Conjonction, Paires, Gs, F, Suffisante, Ra1),
++    marqueur(Suffisante, Ra0, Ra1, Marqueur).
++
++% le marqueur de ce qui s'applique après les étapes d'ensemble : [] quand rien ne change
++marqueur(Suffisante, Ra0, Ra1, Marqueur) :-
++    append(Ra0, Ra1, Ra2), sort(Ra2, Ra),
++    (   Suffisante == inchangee, Ra == [] -> Marqueur = [] ; Marqueur = [coordination(appliquer(Suffisante, Ra))] ).
++
++% Paires : numéro de segment - sa formule. Un terme dont aucun segment n'a de condition ne peut pas être exigé : la
++% conjonction lue n'est alors pas celle de la liste (coordination_incomplete), et avec moins de deux termes rien ne s'exige
++suffisante_de_classe(aucune, _, _, _, inchangee, []).
++suffisante_de_classe(conjonction(Termes, Hors), Paires, Gs, F, Suffisante, Ra) :-
++    findall(Fas, ( member(T, Termes), formules_des_segments(T, Paires, Fas), Fas \== [] ), Fass),
++    length(Termes, Nt), length(Fass, Nl),
++    (   Nl < Nt -> Ra = [coordination_incomplete] ; Ra = [] ),
++    (   Fass = [_, _|_]
++    ->  maplist(ou_ou_un, Fass, Ts0),
++        termes_separes(Ts0, Ts),
++        formules_des_segments(Hors, Paires, Fh),
++        (   Fh == [] -> F0 = et(Ts) ; ou_ou_un([et(Ts)|Fh], F0) ),
++        avec_aspects(F0, Gs, Fr),
++        ( Fr == F -> Suffisante = inchangee ; Suffisante = renforcee(Fr) )
++    ;   Suffisante = inchangee
++    ).
++formules_des_segments(Is, Paires, Fs) :- findall(F, ( member(I, Is), memberchk(I-F, Paires) ), Fs).
++
++% deux termes d'une coordination sont deux référents, ni identiques ni distincts : une variable que la reprise d'un contexte
++% partagé mettrait dans les deux est renommée dans le second (la personne héritée, v(personne), est la même pour tous)
++termes_separes([], []).
++termes_separes([T|Ts], Sortie) :- requetes:variables(T, Vs), termes_separes_(Ts, Vs, 2, Ts1), Sortie = [T|Ts1].
++termes_separes_([], _, _, []).
++termes_separes_([T0|Ts0], Vues, I, [T|Ts]) :-
++    requetes:variables(T0, Vs),
++    findall(V-V1, ( member(V, Vs), V = v(Nom), Nom \== personne, memberchk(V, Vues), format(atom(Nom1), "~w_t~w", [Nom, I]), V1 = v(Nom1) ), Renommages),
++    renommer_terme(Renommages, T0, T),
++    requetes:variables(T, Vs1), append(Vues, Vs1, Vues1), I1 is I + 1,
++    termes_separes_(Ts0, Vues1, I1, Ts).
++renommer_terme([], T, T) :- !.
++renommer_terme(Rn, v(N), V) :- !, ( memberchk(v(N)-V1, Rn) -> V = V1 ; V = v(N) ).
++renommer_terme(Rn, T, T1) :- compound(T), !, T =.. [F|As], maplist(renommer_terme(Rn), As, As1), T1 =.. [F|As1].
++renommer_terme(_, T, T).
++
++% le genre : la suffisante d'union est « genre(M1) ou genre(M2)… » (la nécessaire) ; les termes d'une coordination sont
++% exigés, comme les groupes de la définition (chaque alternative d'un terme avec tous ses mots de genre). Un genre dont la
++% définition a des unités hors des termes (aspects, parenthèses, héritage) est entièrement hors domaine (A11)
++coordination_de_genre(N, L, Ex, F, Marqueur) :-
++    (   definitions:genre_hors_domaine(N, L)
++    ->  Marqueur = []
++    ;   libelles_lus:partie(N, L, 1, _, _, _, Ph), definitions:mots(Ph, Ms),
++        definitions:analyser_coordination(L, Ms, Ms, Conjonction, Ra0),
++        suffisante_de_genre(Conjonction, N-L, Ex, F, Suffisante, Ra1),
++        marqueur(Suffisante, Ra0, Ra1, Marqueur)
++    ).
++
++suffisante_de_genre(aucune, _, _, _, inchangee, []).
++suffisante_de_genre(conjonction(Termes, _), N-L, Ex, F, Suffisante, Ra) :-
++    definitions:groupes_de_la_partie_propre(N, L, genre, Union, Groupes),
++    (   Groupes == Ex -> true
++    ;   throw(error(definition_incoherente(N-L, Ex), context(suffisante_de_genre/6, _)))
++    ),
++    length(Termes, Nt), length(Groupes, K),
++    (   Groupes \== Union, maplist(genres_du_groupe, Groupes, Fss), \+ memberchk([], Fss)
++    ->  maplist(ou_ou_un, Fss, Ts),
++        ( et(Ts) == F -> Suffisante = inchangee ; Suffisante = renforcee(et(Ts)) ),
++        ( K < Nt -> Ra = [coordination_incomplete] ; Ra = [] )
++    ;   Suffisante = inchangee, Ra = [coordination_incomplete]
++    ).
++% les alternatives d'un terme : chacune, la conjonction de ses mots de genre (celles qui n'en ont pas ne se disent pas)
++genres_du_groupe(un_de(As), Fs) :-
++    findall(F, ( member(A, As), findall(G, genre_d_alternatives([A], G), Gs0), sort(Gs0, Gs), Gs \== [], et_ou_un(Gs, F) ), Fs0),
++    sort(Fs0, Fs).
++genre_d_alternatives(As, genre(W)) :- member(A, As), member(U, A), ( U = genre(W) ; U = mot(W) ).
+ 
+ % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
+ % demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/3, comme outils/requetes/compiler_tout.pl)
+@@ -303,7 +487,8 @@ compiler_avec_voisins(N, L, C) :-
+     sort([N|Es0], Es),
+     findall(M-Lg, ( member(M, Es), member(Lg, [en, fr]), libelles_lus:partie(M, Lg, 1, _, _, _, _) ), Ps0),
+     sort([N-L|Ps0], Ps),
+-    findall(C0, ( member(M-Lg, Ps), compiler(M, Lg, C0) ), Cs0),
++    findall(C0-K, ( member(M-Lg, Ps), compiler_sans_coordination(M, Lg, C0, K) ), CKs),
++    pairs_keys_values(CKs, Cs0, Coordinations),
+     univers_de_la_collision(Cs0, Univers),
+     fidelite:corriger_voisinage(Cs0, Univers, Cs1),
+     % C14 (défaut de la ressource), APRÈS C8 et C9 : ne change que les lignes qui portent un défaut du registre. Le registre est celui de la
+@@ -313,8 +498,9 @@ compiler_avec_voisins(N, L, C) :-
+     % lot 2 (C15 à C19), APRÈS C14, ligne par ligne : ajoute des raisons (la ligne devient partielle), ne change ni Q_s ni Q_n
+     fidelite:corriger_lot2(Cs14, Cs2),
+     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
+-    fidelite:corriger_lot3(Cs2, Cs),
+-    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3) : renforcee(R) hors registre = erreur, avant de rendre C
++    fidelite:corriger_lot3(Cs2, Cs3),
++    corriger_coordination(Cs3, Coordinations, Cs),         % la coordination des classes (docs/preuves/COORDINATION_DE_CLASSE.md)
++    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, coordination) : renforcee(R) hors registre = erreur, avant de rendre C
+     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
+     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
+ 
+diff --git a/outils/requetes/compiler_tout.pl b/outils/requetes/compiler_tout.pl
+index 781ac0a9..840518ee 100644
+--- a/outils/requetes/compiler_tout.pl
++++ b/outils/requetes/compiler_tout.pl
+@@ -38,14 +38,18 @@
+     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
+     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
+ 
+-    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2 et le lot 3) passent par renforcement:controler_compilations/1 AVANT l'ouverture
++    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md) : après le lot 3, requetes_iconclass:corriger_coordination/3 applique la suffisante
++    renforcée (note renforcee(coordination_de_classe)) et les raisons de la coordination, puis repasse C8 et C9 sur les suffisantes changées ; les raisons acquises avant restent.
++
++    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3 et la coordination) passent par renforcement:controler_compilations/1 AVANT l'ouverture
+     de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),
+-    la commande s'arrête et aucun fichier de l'index n'est écrit. Le registre est vide à ce jour : aucune sortie ne change.  */
++    la commande s'arrête et aucun fichier de l'index n'est écrit.  */
+ :- initialization(main, main).
+ :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
+ :- use_module(socle(oedipamaas)).
+ :- use_module(socle(empreinte_code)).
+ :- use_module(socle(renforcement), []).
++:- use_module(socle(requetes_iconclass), [corriger_coordination/3]).
+ 
+ main :-
+     current_prolog_flag(argv, [Base|Opt0]),
+@@ -62,7 +66,9 @@ main :-
+     ( Opt = [Lim0|_] -> atom_number(Lim0, Lim), length(Ps, Lim), append(Ps, _, Ps0) ; Ps = Ps0 ),
+     length(Ps, Total), format(user_error, "~d compilations~n", [Total]),
+     get_time(T0),
+-    concurrent_maplist(compiler_un, Ps, Cs0),
++    concurrent_maplist(compiler_un, Ps, Compilees),
++    % les lignes que la coordination des classes change sont reprises sur l'union : les étapes d'ensemble décident sur elle
++    concurrent_maplist(requetes_iconclass:version_union, Compilees, Cs0, Coordinations),
+     % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
+     % L11s (lot 1) : B4 se décide sur l'univers global : l'index COMPLET (Cs0, avant la levée : deux candidates se voient). Avec LIMITE l'index est
+     % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence).
+@@ -77,7 +83,10 @@ main :-
+     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
+     fidelite:corriger_lot2(Cs14, Cs2),
+     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
+-    fidelite:corriger_lot3(Cs2, Cs),
++    fidelite:corriger_lot3(Cs2, Cs3),
++    % la coordination des classes (D1, étape 0), après toutes les étapes d'ensemble, sur la liste complète : la suffisante renforcée,
++    % puis C8 et C9 une seconde fois ; aucune ligne n'y gagne « compilee »
++    corriger_coordination(Cs3, Coordinations, Cs),
+     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
+     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
+     atom_concat(Base, '/requetes_index.pl', Sortie),

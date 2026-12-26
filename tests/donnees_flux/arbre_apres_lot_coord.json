@@ -1,0 +1,88 @@
+{
+ "nom": "lot_coord",
+ "arbre": "0b6067c641d56264296ff91c3f14cd3c70693030",
+ "remplacements": [
+  {
+   "fichier": "oedipamaas/socle/analyse_corrigee.pl",
+   "sha256": "a5923e99273bb1c0ad8e6b278e9fbf1a78771542fef56ccfc5d509b21686b69c",
+   "depuis": "890a7a1c9ff758fe1684c00467dc5e921526a120:oedipamaas/socle/analyse_corrigee.pl"
+  },
+  {
+   "fichier": "oedipamaas/socle/definitions.pl",
+   "sha256": "387d2703ef418f429bce1e398b9eb66343d085cece785123d572f9dbc8222096",
+   "contenu": "provenance_lot_coord/definitions.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/empreinte_code.pl",
+   "sha256": "fe0457878527b56ea7bfb9707039256809ecb2bfa938a003ff4f8e50e072f6ed",
+   "contenu": "provenance_f5a/empreinte_code.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/fidelite.pl",
+   "sha256": "ee9e30879386e91003a73314543d9807d21a2ca05fe22ef665dd428dea088b13",
+   "contenu": "provenance_lot3/fidelite.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/necessaire_separee.pl",
+   "sha256": "040c5cbd49590365f5a4634ed1ddfe032d3c74b97c5c0bdcbb00f4428ae72cce",
+   "depuis": "d9908d87bb92c7f49410955a8169e80457951a4e:oedipamaas/socle/necessaire_separee.pl"
+  },
+  {
+   "fichier": "oedipamaas/socle/requetes_iconclass.pl",
+   "sha256": "099679d4e396c09a9e35db7bf21753250f36af8742fe67c9cd9212bec05f1e06",
+   "contenu": "provenance_lot_coord/requetes_iconclass.pl.resolu"
+  },
+  {
+   "fichier": "outils/requetes/compiler_tout.pl",
+   "sha256": "05999970f0dcff3935dd273a86488ae22a5d29869cca8405ada66b0d0dc6118c",
+   "contenu": "provenance_lot_coord/compiler_tout.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/udpipe.pl",
+   "sha256": "6b5d9744b2dd3c425e416b7413dede49a4e64d87d5490622b078ced521f57f52",
+   "contenu": "provenance_lot_debut/udpipe.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/oedipamaas.pl",
+   "sha256": "122beee9390e48456e3e1474c298a64b78f3035f4124428dcbc89532c43d7faf",
+   "contenu": "provenance_lot_debut/oedipamaas.pl.resolu"
+  },
+  {
+   "fichier": "oedipamaas/socle/sortie_noyau.pl",
+   "sha256": "769ae865769e3f9f412e63fa948f91628eccfb57ec47dd08244229943afb9590",
+   "contenu": "provenance_lot_etape0/sortie_noyau.pl.resolu"
+  }
+ ],
+ "lot": {
+  "base_de_diff": "c85995ac851368bab23f147f531f26e354756f03",
+  "tete": "d9908d87bb92c7f49410955a8169e80457951a4e",
+  "diff": "provenance_lot_coord/lot_coord.diff",
+  "fichiers": [
+   "oedipamaas/socle/definitions.pl",
+   "oedipamaas/socle/necessaire_separee.pl",
+   "oedipamaas/socle/requetes_iconclass.pl",
+   "outils/requetes/compiler_tout.pl"
+  ]
+ },
+ "avant": {
+  "arbre_resultant": "6dd1c4fb89b9957a4611c875e2db11fca60339d6"
+ },
+ "harnais": [
+  {
+   "fichier": "tests/test_chaine_ci_flux.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "5db43a235309dd9f3ed2c5ba00774a5dc341ddfdeee9ac25959d4e4c62d59b84"
+  },
+  {
+   "fichier": "tests/donnees_flux/produire_attendu.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "ea8bb89141c33119af8246f87b3f48bd1beda2b2d29bc6969a60ac9659247e66"
+  },
+  {
+   "fichier": "tests/donnees_flux/entree_avec_fautes.jsonl",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "c7380599e3713073b5b264c22c38508e344248a5a1d6a90b8b02bef4e68259f3"
+  }
+ ],
+ "arbre_resultant": "d1669e294c7762489d0b2c3d1105980e4a5482e8"
+}

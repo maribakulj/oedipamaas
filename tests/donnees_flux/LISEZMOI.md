@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du seul changement de la coordination de classe (un « et » exige ses termes)** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -315,6 +315,136 @@ lexical ; 24 codes compilés de `descriptions_ci` ne changent que de raison. Auc
 **Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_etape0.json` ; arbre résultant `6dd1c4fb89b9957a4611c875e2db11fca60339d6`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`).
+
+**Provenance, dixième étape : la coordination de classe** (un « et » d'un libellé de classe exige ses termes ;
+`docs/preuves/COORDINATION_DE_CLASSE.md` ; PR #142, branche `claude/project-thread-fg1g4c-coord-classes`, tête `d9908d87`, qui contient main `c85995ac`). La sortie de la
+commande change légitimement avec ce lot : **la règle retire des codes ou en plafonne, elle n'en ajoute aucun**. Même procédure : classes gelées AVANT toute production
+(`provenance_lot_coord/CLASSES_LOT_COORD.md`, sha256 `dbe9d5a1…` ; leur auteur avait déjà vu le journal de la CI en échec, le fichier le dit) ;
+l'arbre « après » de la neuvième étape (`6dd1c4fb…`, `arbre_apres_lot_etape0.json`, refait à l'identique), **augmenté du seul diff du lot**
+(`provenance_lot_coord/lot_coord.diff` : `git diff c85995ac d9908d87` restreint à `definitions.pl`, `necessaire_separee.pl`, `requetes_iconclass.pl` et `compiler_tout.pl` ;
+ni docs, ni tests), appliqué en trois voies. `renforcement.pl` (F-28) et `typage/adaptateur_iconclass.pl` (R7) n'existent pas dans l'arbre de référence : leurs lignes ne
+sont pas reprises. Chaque écart entre la résolution et le diff du lot est listé ligne par ligne dans `provenance_lot_coord/controle_hunks.txt` :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/definitions.pl` | diff du lot ; un conflit de contexte dans l'en-tête : les lignes de l'arbre de départ sont gardées, avec la seule phrase du lot (les lignes F-12 (a) de main, absentes ici, ne sont pas reprises) |
+| `oedipamaas/socle/necessaire_separee.pl` | diff du lot, sans conflit ; identique, octet pour octet, à celui de la branche |
+| `oedipamaas/socle/requetes_iconclass.pl` | diff du lot ; cinq conflits de contexte. (1) En-tête : le seul paragraphe de la coordination (celui de F-28 n'est pas repris). (2) `compiler/3` et (3) `compiler_sans_garde_l11s/3` : la coordination est séparée puis appliquée, **sans** `renforcement:controler_raisons/1`, retiré aussi de `compiler_sans_coordination/4`. (4) La décision de statut de l'arbre de départ (écrite en ligne ; `decision_de_statut/3` et `statut_apres_corrections/4` sont de F-28) est gardée ; le seul changement du lot y est reporté (`Raisons` -> `Raisons1`, cinq fois). (5) `compiler_avec_voisins/3` : `corriger_coordination/3`, sans `renforcement:controler_compilations/1` |
+| `outils/requetes/compiler_tout.pl` | diff du lot ; deux conflits de contexte : l'import de `corriger_coordination/3` et son appel ; aucune ligne du lot non reprise |
+| tous les autres fichiers, dont `oedipamaas/socle/oedipamaas.pl`, `sortie_noyau.pl` et `outils/preference/rangs_construction.pl` | inchangés |
+
+Les commentaires d'en-tête repris du lot citent encore le contrôle F-28 (`renforcement:…`), qui n'existe pas ici : aucun appel.
+
+Contrôles : (1) **périmètre** : seuls les quatre fichiers changent ; (2) **prédicats indéfinis** du code chargé : 56 -> 56, listes identiques ; la passe statique des
+appels qualifiés (outil refait à cette étape, ses comptes ne se comparent pas à ceux des étapes précédentes) passe de 450 à 451 : `ressources:wolf/2` dans
+`definitions.pl`, un module produit dans la base, chargé à l'exécution ; (3) **construction de la base** de la CI dans une copie de chacun des deux arbres ;
+(4) l'arbre AVANT le lot, avec sa base, reproduit les sept références **octet pour octet** ; (5) l'écart est tout entier dans les classes (aucune violation) ; sur les 194
+suffisantes changées de la base de la CI, `inclusion.pl` répond « oui » pour « la nouvelle implique l'ancienne » ; (6) **recoupement** : la base construite depuis
+l'arbre complet de la branche (`d9908d87`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de
+l'arbre « après ».
+
+Écarts : l'index passe de `7abde957…` à `2c7522b5…`, avec **197 lignes** de `requetes_index.pl` modifiées sur 1 414, toutes de type `classe` (nécessaire et type
+identiques, aucune raison retirée, une seule passe de `compilee` à `partielle`, aucune ne gagne `compilee`) ; `definitions_index.pl` : 195 définitions sur 1 409,
+identiques à celles d'avant quand on les relit en union ; `libelles_lus.pl` inchangé. Dans les sorties : **125 codes retirés** (105 dans `descriptions_ci`, 15 dans
+`avec_fautes`, 5 dans le mode texte), tous `conditionnel` et `exploratoire` ; **10 codes gardés changent** (statut inchangé) ; **aucun code ajouté ni déplacé** ;
+`versions.base` change partout ; les manifestes ne changent que par elle et par `conditionnel` (490 -> 385 et 46 -> 31) ; les récapitulatifs sont identiques.
+
+**`49L` et la liste des lignes touchées.** 21 des 197 lignes d'index n'apparaissent pas dans la mesure sur la base intégrale : leurs notations (`31F`, `42A`, `43A37`,
+`43C`, `43C2`, `46B`, `46C29`, `49L`, `71E1`, `91B`, `92I`) y sont typées `scene` (tout déjà exigé) et sont typées `classe` sur les extraits. Une seule change
+une sortie : `49L` en et fr (deux codes retirés) ; sur la base intégrale, sa requête exige déjà les deux termes.
+
+**Les codes retirés, un libellé par ligne** (une ligne par code, avec le jugement, dans `provenance_lot_coord/changements.tsv`). La raison est la même pour tous : la
+suffisante est passée de la disjonction à la conjonction des termes (note `renforcee(coordination_de_classe)`), et un terme exigé n'a pas de preuve dans le document.
+
+| notation | langue | libellé | terme sans témoin | codes | documents |
+|---|---|---|---|---:|---|
+| `11F243` | en | « Mary and the unicorn » | Mary / Marie (la femme n'est pas nommée) | 1 | en-03 |
+| `11F243` | fr | « Marie et la licorne » | Mary / Marie (la femme n'est pas nommée) | 1 | fr-02 |
+| `11I4261` | fr | « Tétramorphe : figure humaine à quatre têtes différentes, celle d'un homme, d'un boeuf, d'un d'aigle et d'un lion » | aigle, lion ou bœuf selon le document | 6 | fr-01, fr-02, fr-03, fr-04, fr-05, fr-1 |
+| `11P3` | en | « organization, functionaries and dignitaries in churches and in related institutions » | functionaries, dignitaries, institutions | 1 | en-02 |
+| `11P31` | en | « organization, functionaries and dignitaries in Roman Catholic church; clergy in general » | functionaries, dignitaries | 1 | en-02 |
+| `23K41` | fr | « octobre et ses 'travaux » | octobre | 1 | fr-01 |
+| `24D1` | fr | « étoiles et constellations » | étoiles | 1 | fr-03 |
+| `25G4` | en | « plants and herbs » | herbs | 1 | en-05 |
+| `31A25` | en | « postures and gestures of arms and hands » | gestes des bras | 1 | en-05 |
+| `31A25` | fr | « positions et gestes des bras et des mains » | gestes des bras | 3 | fr-02, fr-04, fr-05 |
+| `31A251` | en | « postures and gestures of arms and hands in general » | gestures of arms | 1 | en-05 |
+| `31A252` | fr | « positions et gestes corrélés des bras et des mains » | gestes corrélés des bras | 3 | fr-02, fr-04, fr-05 |
+| `31A255` | fr | « positions et gestes des mains et des doigts » | gestes des mains et des doigts | 2 | fr-02, fr-05 |
+| `31A2554` | fr | « positions et gestes du pouce et des autres doigts » | gestes du pouce et des doigts | 2 | fr-02, fr-05 |
+| `31A2556` | fr | « positions et gestes de l'index et du médius » | gestes de l'index et du médius | 2 | fr-02, fr-05 |
+| `31A28` | fr | « l'homme et son ombre » | ombre | 6 | fr-01, fr-02, fr-03, fr-04, fr-05, fr-1 |
+| `31D82` | en | « the individual and his name » | name / nom (un nom propre dans le texte n'est pas le thème « le nom ») | 8 | en-01, en-02, en-03, en-04, en-05, ok-1, ok-2, texte |
+| `31D82` | fr | « l'individu et son nom » | name / nom (un nom propre dans le texte n'est pas le thème « le nom ») | 6 | fr-01, fr-02, fr-03, fr-04, fr-05, fr-1 |
+| `32B3` | en | « peoples and nationalities » | nationalities | 1 | en-03 |
+| `32B383` | en | « persons of Spanish and indigenous South-American ancestry » | Spanish and indigenous South-American ancestry | 8 | en-01, en-02, en-03, en-04, en-05, ok-1, ok-2, texte |
+| `34B121` | en | « cat and mouse » | mouse | 5 | en-01, en-02, ok-1, ok-2, texte |
+| `34F` | en | « man and animal » | man / homme ou animal | 7 | en-01, en-02, en-04, en-05, ok-1, ok-2, texte |
+| `34F` | fr | « l'homme et l'animal » | man / homme ou animal | 1 | fr-02 |
+| `41A7` | en | « furniture and household effects » | household effects | 2 | en-01, en-02 |
+| `42B741` | fr | « le père avec son enfant, homme et enfant » | enfant | 6 | fr-01, fr-02, fr-03, fr-04, fr-05, fr-1 |
+| `42B7412` | fr | « père et fille » | père | 1 | fr-02 |
+| `42B742` | en | « mother and child , woman and child » | child / enfant | 1 | en-03 |
+| `42B742` | fr | « mère et enfant, femme et enfant » | child / enfant | 1 | fr-02 |
+| `42B7422` | fr | « mère et fille » | mère | 1 | fr-02 |
+| `42F32` | fr | « ustensiles et instruments » | ustensiles | 1 | fr-05 |
+| `43A3744` | en | « lions and tigers » | tiger / tigre | 5 | en-01, en-02, ok-1, ok-2, texte |
+| `43A3744` | fr | « lions et tigres » | tiger / tigre | 2 | fr-01, fr-1 |
+| `43A425` | fr | « décoration et illumination des rues, places, etc. » | décoration, illumination | 2 | fr-02, fr-05 |
+| `43C8` | en | « grounds, fields and accomodations for sports, games and physical performances » | sports, games, performances | 2 | en-02, en-03 |
+| `44B127` | en | « ruler and his subjects » | ruler | 1 | en-02 |
+| `44B15` | fr | « la famille du souverain et sa cour » | famille du souverain | 1 | fr-02 |
+| `44C` | fr | « le citoyen et ses droits » | citoyen | 1 | fr-02 |
+| `44F6` | fr | « l'ancien gouvernement et ses partisans » | ancien gouvernement | 1 | fr-04 |
+| `45C` | en | « equipment and supply » | supply | 1 | en-04 |
+| `45C2` | en | « military clothing and other equipment » | military clothing | 1 | en-04 |
+| `45E` | en | « communication and transport » | transport | 1 | en-02 |
+| `45E` | fr | « communication et transport » | transport | 1 | fr-01 |
+| `45M2` | fr | « soldats et civils » | civils (aucune scène de guerre) | 1 | fr-03 |
+| `46C2712` | en | « discipline and punishment » | punishment | 1 | en-02 |
+| `47D` | fr | « machines, parties de machines; instruments et appareils » | instruments | 1 | fr-01 |
+| `47G6` | fr | « instruments et machines » | machines | 1 | fr-05 |
+| `48A` | fr | « l'art et le public; styles et décorations » | art, public, décorations | 1 | fr-01 |
+| `48B22` | fr | « l'artiste et sa famille, ses parents, etc. » | artiste, famille | 1 | fr-02 |
+| `48C81` | en | « the stage and its equipment » | stage / équipement | 1 | en-04 |
+| `48C81` | fr | « la scène et son installation » | stage / équipement | 1 | fr-05 |
+| `49E` | fr | « science et technologie » | technologie | 4 | fr-01, fr-02, fr-03, fr-05 |
+| `49L` | en | « writing and letters » | letters / lettres | 1 | en-02 |
+| `49L` | fr | « écriture et lettres » | letters / lettres | 1 | fr-01 |
+| `61A` | en | « historical events and situations » | historical events / événements historiques | 1 | en-03 |
+| `61A` | fr | « événements et situations historiques » | historical events / événements historiques | 1 | fr-03 |
+| `71E113` | en | « Moses and his people; the flight to Midian » | Moses | 1 | en-03 |
+| `73F2131` | en | « Cornelius the Centurion and the angel » | Cornelius / Corneille | 2 | en-02, en-04 |
+| `73F2131` | fr | « Corneille, le centurion et l'ange » | Cornelius / Corneille | 2 | fr-01, fr-03 |
+| `92D221` | fr | « Eunomia, personnification de la loi et de l'ordre » | loi | 1 | fr-05 |
+| `98A` | en | « events and situations from classical history » | situations from classical history | 2 | en-02, en-03 |
+
+**Lecture des retraits (jugement à la main sur les textes des extraits, non une mesure).** 118 codes : un terme du libellé n'a pas de témoin dans le texte
+(dont trois qu'un indexeur suivant la convention d'union d'Iconclass pourrait garder : `41A7` en en-01 et en-02, `49L` en en-02 ; c'est le coût de la décision Q-A).
+**6 codes `34F` en (`man and animal` ; en-01, en-02, en-04, en-05, ok-2, texte) : le texte atteste un homme et un animal, mais les connaissances ne donnent pas le
+type « man » à hermit, Saint Jerome, Saint George ni shepherd.** La limite est celle des connaissances, que l'union masquait (le code venait du seul animal) ; elle
+n'est pas corrigée ici. 1 code `34F` fr (fr-02, « femme … licorne ») reste à juger : la licorne n'a pas le type « animal ».
+
+**Les codes gardés qui changent** : la ligne d'index a changé. Sur `73D68`, seule la raison s'ajoute (la suffisante ne change pas) ; sur `34F` fr et `47D` fr, les
+preuves, et pour certains documents les hypothèses et la qualification, suivent la suffisante renforcée.
+
+| notation | document | raisons ajoutées à la ligne d'index | champs du code qui changent |
+|---|---|---|---|
+| `73D68` (en) | en-02 | `[coordination_non_analysee]` | compilation.raisons, raisons_non_etablissement |
+| `73D68` (en) | en-03 | `[coordination_non_analysee]` | compilation.raisons, raisons_non_etablissement |
+| `34F` (fr) | fr-01 | `[renforcee(coordination_de_classe)]` | compilation.raisons, hypotheses, qualification.connaissances_non_attestees, raisons_non_etablissement, satisfaction.preuves |
+| `73D68` (fr) | fr-01 | `[coordination_non_analysee]` | compilation.raisons, raisons_non_etablissement |
+| `34F` (fr) | fr-03 | `[renforcee(coordination_de_classe)]` | compilation.raisons, hypotheses, qualification.connaissances_non_attestees, raisons_non_etablissement, satisfaction.preuves |
+| `73D68` (fr) | fr-03 | `[coordination_non_analysee]` | compilation.raisons, raisons_non_etablissement |
+| `34F` (fr) | fr-04 | `[renforcee(coordination_de_classe)]` | compilation.raisons, raisons_non_etablissement, satisfaction.preuves |
+| `34F` (fr) | fr-05 | `[renforcee(coordination_de_classe)]` | compilation.raisons, raisons_non_etablissement, satisfaction.preuves |
+| `47D` (fr) | fr-05 | `[renforcee(coordination_de_classe),coordination_incomplete,divergence_des_langues]` | compilation.raisons, raisons_non_etablissement, satisfaction.preuves |
+| `34F` (fr) | fr-1 | `[renforcee(coordination_de_classe)]` | compilation.raisons, hypotheses, qualification.connaissances_non_attestees, raisons_non_etablissement, satisfaction.preuves |
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_coord.json` (l'arbre de la neuvième étape, avec les quatre fichiers du lot) ; arbre résultant
+`d1669e294c7762489d0b2c3d1105980e4a5482e8`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_coord.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`

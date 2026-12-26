@@ -1,6 +1,6 @@
 {
  "codes": {
-  "conditionnel": 46
+  "conditionnel": 31
  },
  "codes_appui_lexical_direct_sans_appui_lexical": 0,
  "codes_omis_par_usage": {},
@@ -13,7 +13,7 @@
  "raisonneur": "noyau-0.4",
  "versions": {
   "analyseur": "udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
-  "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:7abde957f885f866c77b026d45aa0d325caebeb6eb3269d9c34b6daa730e745b",
+  "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:2c7522b5d26da851bf2be2a37ba9e61be70107d82cb86468c8a410c68fb0d087",
   "k": "adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
   "k_mode": {
    "mode": "historique",
